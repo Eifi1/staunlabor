@@ -10,6 +10,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/forest";
 import { ExhibitFrame } from "./exhibit-frame";
 import { ForestComputed, ForestModel, ForestTrick } from "./forest-sections";
 import { ForestView } from "./forest-views";
@@ -92,6 +93,7 @@ export function ForestPage() {
   return (
     <ExhibitFrame
       exhibit="forest"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.forest.at.forest")}</p>

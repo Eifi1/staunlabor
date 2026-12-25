@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "kelvin": {
+      "at": {
+        "build": "From a water tank two thin jets fall side by side. Each breaks into drops inside a metal ring, and the drops fall into a metal can on an insulating foot. The wires run crosswise: from the left ring to the right can, from the right ring to the left.",
+        "sparks": "Between the cans two metal balls stand a few millimetres apart. Nothing is switched on, and there is no battery. After some seconds a spark cracks across the gap, then another, every few seconds, for as long as the water runs.",
+        "origin": "Lord Kelvin described the device in 1867 and called it his “water-dropping condenser”. It is also known as Kelvin's thunderstorm."
+      },
+      "view": "Two jets of water drip through two rings into two cans, the wires crosswise; between the cans the spark gap",
+      "play": {
+        "title": "Let the water run",
+        "hint": "The water is running. The drops are coloured by their charge, the stronger the more. Change how many drops fall and how far apart the balls stand, also while it runs.",
+        "restart": "Discharge the cans",
+        "positive": "charged positive",
+        "negative": "charged negative",
+        "caption": "Drops, rings and cans are coloured by their charge. Below, the voltage between the cans over the last {{seconds}} s, dashed the breakdown voltage.",
+        "trace": "The voltage between the cans over the last {{seconds}} s; at {{kv}} kV the spark jumps",
+        "waiting": "No spark yet. At the start one can has {{start}} V more; from there the voltage grows.",
+        "rate": "Drops a second, each jet",
+        "rate_hint": "At the exhibit 50. Twice the drops bring twice the charge: everything goes twice as fast.",
+        "gap": "Gap between the balls",
+        "gap_hint": "At the exhibit 5 mm. Air holds about 3 kV a millimetre, then the spark breaks through.",
+        "time": "Time",
+        "between": "Voltage between the cans",
+        "sparks": "Sparks",
+        "next": "Next spark in",
+        "charge": "Charge of a drop"
+      },
+      "figures": {
+        "title": "What the build gives",
+        "hint": "For the number of drops and the gap you set above.",
+        "growth": "Growth rate α",
+        "breakdown": "Breakdown voltage",
+        "first": "First spark after",
+        "interval": "Time between two sparks",
+        "spark": "Energy of a spark",
+        "drop": "Charge of a drop at the spark",
+        "share": "Share of the fall's energy to the field"
+      },
+      "model": {
+        "intro": "A metal ring at a voltage pulls charge of the other sign into the jet of water inside it. A drop tearing off there takes it along and brings it into its can. Because each ring is wired to the other can, the two cans drive each other up.",
+        "drop": "The charge a drop takes along in the ring: the more, the higher the ring's voltage, with the opposite sign.",
+        "cans": "Each can collects the charge of its drops, n every second; the drops get it from the ring that is wired to the other can.",
+        "grows": "The difference between the two cans, the voltage between them, grows, and the faster the larger it already is. Their common part fades: in the end the cans stand equally high, with opposite signs.",
+        "exponential": "So the voltage grows by the same factor every second: exponentially, from the small difference that is always there.",
+        "breakdown": "The spark jumps when the voltage breaks down the air between the balls: at about 3 kV per millimetre of gap.",
+        "interval": "A spark leaves a small remainder. From there the voltage grows again up to the breakdown voltage, and that takes the same time every time.",
+        "energy": "What the cans gain in energy, the falling drops pay for: each carries its charge into a can that pushes it away."
+      },
+      "symbols": {
+        "q": "the charge a drop takes along",
+        "c": "how much charge a drop takes per volt on the ring (the coupling)",
+        "ring": "the ring's voltage, that is the other can's",
+        "C": "the capacitance of a can with its ring and wire",
+        "v": "the voltages of the left and the right can against the surroundings",
+        "n": "the drops a second from each jet",
+        "t": "time",
+        "U": "the voltage between the cans",
+        "S": "the sum of the two voltages",
+        "alpha": "the growth rate",
+        "U0": "the difference at the start",
+        "Vb": "the breakdown voltage",
+        "Eb": "the breakdown field of air, about 3 MV/m",
+        "d": "the gap between the balls",
+        "T": "the time between two sparks",
+        "Vr": "what a spark leaves",
+        "E": "the energy in both cans",
+        "qLR": "the charge of a drop on the left and on the right",
+        "m": "the mass of a drop",
+        "g": "the acceleration of gravity",
+        "h": "how far a drop falls"
+      },
+      "computed": {
+        "system": "The two equations can be solved exactly, the cans' sum and difference apart. The page computes with that frame by frame, some 60 times a second, and puts a spark exactly where the difference reaches the breakdown voltage. Change the number of drops or the gap, and the very next step computes with it.",
+        "exact": "Over a step the difference grows by e^(αΔt), the sum shrinks by e^(−αΔt). If the difference reaches the breakdown voltage before, a spark jumps after the time τ; it leaves the remainder, and the step goes on from there.",
+        "dt": "the length of a step, one frame",
+        "tau": "the time until the spark",
+        "check": "The page's tests hold this solution to the cans' two equations, computed step by step (Runge–Kutta), and to the energy account: what the cans gain is exactly the drops' work. It is computed in your browser, with the same formulas as in the site's engine.",
+        "drops": "The equations treat the charge as a steady current. In fact each pair of drops adds 2 % at once (c/C). Computed drop by drop, the first spark jumps about 1 % later.",
+        "left_out": "Left out: that the charged drops repel one another, that the jets fan out, that drops are pulled onto the rings or pushed away by the cans; that charge leaks away through the air and the feet; that over a few millimetres air holds somewhat more than 3 kV a millimetre, and that this depends on the humidity and the balls' shape. How much a spark leaves is assumed: 100 V. Ten times less would make the wait longer by ln 10/α, 2.3 s at the exhibit. The values are an example: a coupling of 0.2 pF, cans of 10 pF, drops of 0.05 g that fall 30 cm, and 1 V of difference at the start."
+      },
+      "sweet": {
+        "cross": "The trick is the crossing. A can with a little plus charges the ring on the other side through its wire. That ring pulls minus into the drops there, which make the other can negative – and that can's ring sends plus into the first can. Each can turns the other into its opposite, and the other way round.",
+        "numbers": "Because each drop brings the more charge the higher the voltage already is, it grows by the same factor every second, by e ≈ 2.7 at the exhibit. From 1 V to 15 kV that takes 9.6 s; the cans then stand at +7.5 kV and −7.5 kV. After the spark, from 100 V, it is 5.0 s to the next.",
+        "gap": "That is why a gap twice as wide hardly makes you wait longer: twice as wide means twice the voltage, but each doubling takes the voltage only ln 2/α = 0.69 s. The spark carries four times the energy for it. At 1 mm a spark jumps every 3.4 s at 3 kV, at 10 mm one every 5.7 s at 30 kV. Twice the drops halve every wait.",
+        "energy": "The energy comes from the falling water. Each drop falls into a can with the same charge as its own; the can pushes it away and brakes it. What the drop loses of its fall's energy is then in the cans. At the spark the field takes 7.6 % of each drop's fall energy (0.05 g from 30 cm); a spark sets 0.56 mJ free. At 54 kV between the cans it would be 100 %: the drops would no longer arrive.",
+        "share": "The share of its fall's energy the field takes from a drop at the spark: its charge times its can's voltage, over its fall's energy."
+      },
+      "chart": {
+        "hint": "The voltage between the cans from the start, on a logarithmic scale: each rise is a straight line of the same slope α, each spark a jump back. For the build you set above.",
+        "between": "Voltage between the cans",
+        "axis": "Voltage (V, logarithmic)",
+        "breakdown": "Breakdown",
+        "remainder": "Left after the spark",
+        "time": "Time since the start"
+      }
+    },
+    "checks": {
+      "cases": {
+        "kelvin": {
+          "growth": {
+            "title": "The voltage grows exponentially",
+            "setting": "The exhibit: 50 drops a second, a 5 mm gap; from 1 V of difference, for five seconds.",
+            "reads": "The two cans obey two coupled linear equations; their difference grows with the positive eigenvalue b = n·C_ind/C_L, that is as U₀·e^(bt).",
+            "why": "Checks that the page charges frame by frame exactly this fast: 148.41 V after 5 s. Had a drop's charge the wrong sign, the voltage would fade instead of grow.",
+            "step": "The source writes the equations with two resistors, R_L and R_g. In the classic build R_L = 0 and R_g is infinite: then m = 1 and a = 0, and the eigenvalues are −b and +b."
+          },
+          "fades": {
+            "title": "The common part fades",
+            "setting": "As above; after three seconds, the sum of the two cans.",
+            "reads": "The source's solution has two parts: the difference grows as e^(bt), the sum fades as e^(−bt). In the end the cans stand equally high, with opposite signs.",
+            "why": "Checks the second part, which no spark touches: 1 V of sum becomes 49.79 mV after 3 s. Were the page computing with the difference alone, the single cans would be wrong.",
+            "step": "With a = 0 as in the first case, c₁·e^((−a−b)t) becomes c₁·e^(−bt); at the start c₁ = ½·(1 V + 0 V)."
+          },
+          "breakdown": {
+            "title": "The spark jumps at 3 kV a millimetre",
+            "setting": "50 drops a second, an 8 mm gap; the first spark.",
+            "reads": "Air breaks down at about 3 MV/m, 3 kV a millimetre; then a spark bridges the whole gap.",
+            "why": "Checks the voltage at which the page's first spark jumps: 24 kV at 8 mm. A slip in the units, millimetres for metres, would show here a thousandfold."
+          },
+          "interval": {
+            "title": "The time between two sparks",
+            "setting": "80 drops a second, a 2 mm gap; the first four sparks.",
+            "reads": "A spark leaves V_r; the voltage grows as e^(bt) until it reaches V_b: T = ln(V_b/V_r)/b.",
+            "why": "Checks the sparks' beat, averaged over three gaps between them: 2.559 s at b = 1.6/s and 6 kV. A spark in the wrong place or a remainder of the wrong sign would shift it.",
+            "step": "The first source gives the exponential growth, the second the breakdown voltage. How much a spark leaves, V_r = 100 V, is an assumption of the model; solved for the time, the formula follows."
+          },
+          "energy": {
+            "title": "The energy comes from the falling water",
+            "setting": "The exhibit, from the start to 9 s, shortly before the first spark.",
+            "reads": "The falling drops do work against the field of the can they fall into; a capacitor stores the work V·dq that brings its charge in as ½CV².",
+            "why": "Checks the page's energy account: the drops' work, their charge times their can's voltage summed over the time, is 164.1 µJ, exactly what the cans gain. Had the page's drops the wrong sign, the work would be negative.",
+            "step": "The third source (2.4) gives the cans' voltages, the second the energy in each can; the first says where it comes from. Each drop brings its charge q into a can at the voltage V, so the work q·V, n drops a second from each jet."
+          }
+        }
+      },
+      "symbols": {
+        "kelvin_between": "voltage between the cans",
+        "kelvin_start": "difference at the start",
+        "kelvin_b": "growth rate",
+        "kelvin_n": "drops a second from each jet",
+        "kelvin_cind": "charge per drop and volt on the ring",
+        "kelvin_cl": "capacitance of a can",
+        "kelvin_resistors": "resistors of a build in the source, none here",
+        "kelvin_t": "time since the start",
+        "kelvin_cans": "voltages of the two cans",
+        "kelvin_x0": "voltages of the two cans at the start",
+        "kelvin_vb": "breakdown voltage",
+        "kelvin_eb": "breakdown field of air",
+        "kelvin_gap": "gap between the balls",
+        "kelvin_interval": "time between two sparks",
+        "kelvin_vr": "what a spark leaves",
+        "kelvin_q": "charge of a drop from each jet"
+      }
+    }
+  }
+}

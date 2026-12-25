@@ -1,0 +1,200 @@
+{
+  "experiments": {
+    "cloak": {
+      "at": {
+        "tank": "Dans un bac à paroi du fond rayée se tiennent six baguettes de verre qui se ressemblent. On les voit bien : leurs bords brillent, et à travers chaque baguette les rayures derrière elle paraissent décalées, plus étroites ou plus larges, voire retournées.",
+        "pour": "Versez un liquide limpide, et cinq des baguettes disparaissent aussi loin qu’elles plongent, comme si elles n’avaient jamais été là. Une seule reste visible. Les cinq sont en verre borosilicaté comme le Pyrex, et le liquide a leur indice de réfraction ; la sixième est en verre à vitre ordinaire.",
+        "colour": "Verre et liquide ne sont pourtant égaux que dans une couleur. En lumière blanche, en regardant de près, il reste un soupçon de bord coloré."
+      },
+      "view_tank": "Le bac vu de face avec les six baguettes devant la paroi rayée, dans l’air en haut, dans le liquide en bas",
+      "view_rays": "Vu d’en haut : des rayons de l’œil à travers une baguette de verre borosilicaté et une de verre à vitre jusqu’à la paroi du fond",
+      "view_trick": "Ce qu’une face de verre renvoie sous incidence normale, selon l’indice du liquide",
+      "tank": {
+        "air": "Air",
+        "liquid": "Liquide"
+      },
+      "rays": {
+        "boro": "Verre borosilicaté",
+        "soda": "Verre à vitre",
+        "wall": "Paroi du fond",
+        "eye": "depuis l’œil"
+      },
+      "trick": {
+        "caption": "Ce qu’une face renvoie sous incidence normale, selon l’indice de réfraction du liquide, en échelle logarithmique : verre borosilicaté (trait plein) et verre à vitre (tirets). Là où le liquide atteint l’indice du verre, la courbe plonge. L’eau et l’huile alimentaire sont marquées ; la ligne verticale est votre liquide.",
+        "water": "Eau",
+        "oil": "Huile",
+        "axis_n": "Indice du liquide",
+        "axis_r": "renvoyé par face"
+      },
+      "play": {
+        "title": "Verser un liquide",
+        "hint": "Choisissez un liquide ou réglez son indice de réfraction, et voyez quelles baguettes disparaissent. « Accorder » donne au liquide l’indice du verre borosilicaté dans la lumière choisie.",
+        "match": "Accorder",
+        "light": "Lumière",
+        "lights": {
+          "white": "blanche",
+          "one": "une couleur"
+        },
+        "liquid": "Liquide",
+        "liquids": {
+          "air": "Air, 1,0003",
+          "water": "Eau, 1,333",
+          "oil": "Huile alimentaire, 1,47",
+          "glycerol": "Glycérine, 1,4729",
+          "boro": "comme le borosilicate, 1,4713",
+          "soda": "comme le verre à vitre, 1,520",
+          "custom": "le vôtre"
+        },
+        "index": "Indice du liquide",
+        "index_hint": "À la raie jaune du sodium, 589 nm, comme le mesure un réfractomètre. Les repères : eau, verre borosilicaté et verre à vitre.",
+        "wavelength": "Longueur d’onde",
+        "wavelength_hint": "La couleur de la lumière. Les repères : bleu (F, 486 nm), jaune (D, 589 nm) et rouge (C, 656 nm).",
+        "acuity": "Acuité",
+        "acuity_hint": "Le plus petit angle que l’œil distingue à 50 cm. Les repères : 0,13′, la finesse avec laquelle l’œil aligne deux traits, et 1′, l’acuité normale.",
+        "caption": "Le bac vu de face : en haut les baguettes dans l’air, en bas dans le liquide, devant les rayures de la paroi du fond. Cinq baguettes sont en verre borosilicaté, la quatrième depuis la gauche en verre à vitre. Chaque rayure est dessinée là où le rayon à travers la baguette atteint la paroi.",
+        "rays_caption": "D’en haut : des rayons parallèles de l’œil (en bas) à travers une baguette de verre borosilicaté et une de verre à vitre jusqu’à la paroi du fond, en lumière blanche en rouge, vert et bleu.",
+        "status": {
+          "boro_seen": "Les baguettes en borosilicate sont visibles : les rayures sont visiblement décalées sur {{n}} % de leur largeur.",
+          "boro_edges": "Les baguettes en borosilicate ont presque disparu : seulement sur les bords, sur {{n}} % de leur largeur, les rayures sont décalées.",
+          "boro_gone": "Les baguettes en borosilicate ont disparu.",
+          "soda_seen": "La baguette de verre à vitre est visible ({{n}} % de sa largeur).",
+          "soda_edges": "De la baguette de verre à vitre, seuls les bords se voient ({{n}} % de sa largeur).",
+          "soda_gone": "La baguette de verre à vitre a disparu."
+        },
+        "n_liquid_tile": "Indice du liquide",
+        "n_boro_tile": "Indice du borosilicate",
+        "r_boro_tile": "Renvoyé par face, borosilicate",
+        "r_soda_tile": "Renvoyé par face, verre à vitre",
+        "share_boro_tile": "Visible, borosilicate",
+        "share_soda_tile": "Visible, verre à vitre",
+        "m_boro_tile": "Largeur des rayures, borosilicate",
+        "m_soda_tile": "Largeur des rayures, verre à vitre",
+        "cross_tile": "Égaux à",
+        "cross_none": "dans aucune couleur visible"
+      },
+      "model": {
+        "intro": "La page calcule ce qu’une baguette fait de la lumière : ce que sa surface renvoie, comment elle dévie les rayons vers la paroi du fond, où l’œil remarque les rayures décalées, et comment les indices de réfraction dépendent de la couleur. Partout, seul compte le rapport des indices du verre et du liquide.",
+        "fresnel_intro": "Quand la lumière passe d’une substance d’indice n₁ à une substance d’indice n₂, une partie est renvoyée. Combien, les équations de Fresnel le disent (Wikipedia, « Fresnel equations ») : sous incidence normale, environ 4 % pour le verre dans l’air.",
+        "r0": "La part renvoyée sous incidence normale est le carré de la différence des deux indices divisée par leur somme. Elle ne dépend que du saut d’indice et est nulle là où il n’y en a pas.",
+        "angled": "Sous incidence oblique, la part dépend de la direction de vibration de la lumière, s perpendiculaire et p parallèle au plan d’incidence ; la lumière ordinaire prend la moyenne. L’angle dans la seconde substance suit de la loi de Snell-Descartes ; au-delà de l’angle limite, tout est renvoyé.",
+        "r_numbers": "Le verre borosilicaté, ici le BOROFLOAT 33 de Schott à 1,4713 à 589 nm, renvoie 3,6 % par face dans l’air, 0,24 % dans l’eau, quinze fois moins, encore 0,00002 % dans une huile alimentaire de 1,47 et rien dans un liquide de son propre indice. Le verre à vitre (1,520) renvoie 0,43 % dans l’eau.",
+        "ray_intro": "Une baguette debout est un cercle en coupe. Un rayon venu d’un œil lointain qui passe à la distance b de l’axe atteint la surface sous l’angle θᵢ, est réfracté selon la loi de Snell-Descartes et quitte la baguette de l’autre côté sous les mêmes angles.",
+        "ray": "En entrant, le rayon est dévié de θᵢ − θₜ, et d’autant en sortant. Seul compte m, l’indice du verre divisé par celui du liquide : pour m = 1, il passe tout droit.",
+        "wall": "Où le rayon atteint la paroi du fond, à la distance d derrière l’axe, comparé au point sans baguette : les rayures y paraissent décalées de Δy. L’œil remarque un décalage qui, depuis sa distance E, fait au moins son angle de résolution α.",
+        "wall_numbers": "À 50 cm, un œil d’acuité normale distingue une minute d’arc (Wikipedia, « Visual acuity ») : 0,16 mm sur la paroi du fond, à 5 cm derrière les baguettes de 10 mm d’épaisseur. Dans l’eau, les rayures derrière une baguette de borosilicate sont visiblement décalées sur 98 % de sa largeur, dans l’huile alimentaire seulement sur les bords, sur 13 %, dans la glycérine sur 17 %, dans un liquide de son propre indice nulle part.",
+        "lens_intro": "Près de son axe, la baguette est une lentille convergente, en coupe une lentille boule ; dans un liquide plus dense, elle devient divergente (Wikipedia, « Lens »).",
+        "lens": "La distance focale d’une lentille boule, mesurée depuis son centre (Wikipedia, « Ball lens »), avec le rapport m des indices pour une lentille dans un liquide. À travers le milieu de la baguette, les rayures paraissent M fois plus larges, retournées là où M est négatif.",
+        "lens_numbers": "Une baguette de borosilicate a dans l’air une distance focale de 7,8 mm, les rayures retournées et réduites à 0,19 ; dans l’eau 26,6 mm, retournées et 1,14 fois plus larges. Dans le liquide où disparaît le borosilicate, la baguette de verre à vitre a une distance focale de 78 mm : à travers elle les rayures paraissent 2,78 fois plus larges, et on la voit sur 95,0 % de sa largeur.",
+        "colour_intro": "Tout indice dépend de la couleur. La page donne à chaque substance les deux termes de Cauchy (Wikipedia, « Cauchy's equation »), passés par son indice à une raie et par la différence entre la raie bleue F et la raie rouge C, celle que demande aussi le nombre d’Abbe (Wikipedia, « Abbe number »).",
+        "colour": "L’indice vaut A plus B divisé par le carré de la longueur d’onde. B suit de la différence entre bleu et rouge, A de l’indice n₀ à la raie λ₀ où il est donné.",
+        "crossing": "Verre et liquide n’ont le même indice qu’à la longueur d’onde où leurs deux courbes se croisent.",
+        "colour_numbers": "Verre borosilicaté : n_d = 1,47140 et n_F − n_C = 0,00714 selon Schott, nombre d’Abbe 66 ; verre à vitre : 1,520 et 0,00877 (Wikipedia, « Soda–lime glass »). Les liquides dispersent davantage les couleurs : la page leur donne à tous le nombre d’Abbe 56, supposé d’après l’eau à 55,8 (Daimon et Masumura, 2007) et les liquides d’immersion de Cargille de 56,3 à 57,1. Accordé dans le jaune, le liquide a dans le bleu 0,0009 de plus que le verre, dans le vert 0,0003 de plus et dans le rouge 0,0004 de moins : les bords restent visibles sur 6,6 % de la largeur dans le bleu, 0,9 % dans le vert, 1,2 % dans le rouge et 17 % dans le bleu profond à 436 nm. Une huile alimentaire de 1,47 égale le verre à 451 nm, dans le bleu ; la glycérine dans aucune couleur visible."
+      },
+      "computed": {
+        "system": "Rien ici ne change avec le temps : la page calcule des formules fermées et suit chaque rayon un par un, les mêmes dans le navigateur que dans le moteur. Pour l’image, elle envoie rayon après rayon à travers chaque baguette, en lumière blanche en rouge, vert et bleu, et peint chaque rayure là où le rayon atteint la paroi du fond, assombrie de ce que renvoient les deux faces.",
+        "share": "Quelle part de la baguette se voit : de l’axe au bord, le décalage croît. La page cherche par dichotomie la distance b* où il atteint le seuil de l’œil ; de là jusqu’au bord, la baguette se voit.",
+        "numbers": "Un œil qui aligne deux traits à 0,13′ près (Wikipedia, « Visual acuity ») voit la baguette de verre à vitre dans le liquide du borosilicate sur 99,4 % de sa largeur au lieu de 95,0 % ; le borosilicate reste disparu en lumière jaune.",
+        "left_out": "Laissés de côté : les bouts des baguettes et la lumière qui les parcourt dans leur longueur ; la lumière renvoyée d’un côté à l’autre dans la baguette ; les parois planes du bac, qui ne font que décaler un faisceau parallèle ; la perspective de l’œil (les rayons sont pris parallèles) ; le flou des rayures ; saleté, rayures et bulles sur le verre ; et le fait que l’indice d’un liquide change avec la température, si bien qu’un accord ne vaut qu’à une température."
+      },
+      "sweet": {
+        "trick": "Un corps transparent ne se voit qu’à sa limite : là, il renvoie un peu de lumière et dévie le reste, si bien que ce qui est derrière lui paraît décalé. Les deux viennent du saut d’indice de réfraction à la limite, non du verre lui-même. Si le liquide a l’indice du verre, il n’y a pas de saut : la lumière passe comme s’il n’y avait que du liquide. Cela ne vaut exactement que pour une couleur, car verre et liquide réfractent les couleurs différemment.",
+        "numbers": "Dans l’image : une face de borosilicate renvoie 3,6 % dans l’air, 0,24 % dans l’eau, 0,00002 % dans l’huile alimentaire, rien dans son propre liquide ; sur l’axe logarithmique la courbe y plonge. Le verre à vitre ne plonge qu’à 1,520."
+      },
+      "symbols": {
+        "R0": "part renvoyée sous incidence normale",
+        "n12": "indices de réfraction des deux substances",
+        "Rsp": "part renvoyée, vibration perpendiculaire (s) et parallèle (p) au plan d’incidence",
+        "R": "part renvoyée pour la lumière ordinaire",
+        "theta": "angle d’incidence et angle dans la seconde substance, depuis la normale",
+        "b": "distance du rayon à l’axe de la baguette",
+        "r": "rayon de la baguette",
+        "m": "indice du verre divisé par celui du liquide",
+        "ngl": "indice du verre et du liquide",
+        "D": "déviation du rayon par la baguette",
+        "dy": "décalage des rayures sur la paroi du fond",
+        "d": "distance de l’axe de la baguette à la paroi du fond",
+        "E": "distance de l’œil à la baguette",
+        "alpha": "plus petit angle que l’œil distingue",
+        "f": "distance focale de la baguette, depuis son axe",
+        "M": "combien de fois plus larges paraissent les rayures à travers le milieu",
+        "n": "indice de réfraction à la longueur d’onde λ",
+        "lambda": "longueur d’onde",
+        "A": "premier terme de Cauchy",
+        "B": "second terme de Cauchy",
+        "nFC": "indice à la raie bleue F et à la raie rouge C",
+        "n0": "indice par lequel une substance est donnée, et sa raie",
+        "V": "nombre d’Abbe",
+        "lstar": "longueur d’onde où verre et liquide sont égaux",
+        "ABg": "termes de Cauchy du verre",
+        "ABl": "termes de Cauchy du liquide",
+        "bstar": "distance à partir de laquelle le décalage atteint le seuil",
+        "s": "part visible de la largeur"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cloak": {
+          "air": {
+            "title": "Verre dans l’air : 3,632 % par face",
+            "setting": "Les baguettes dans l’air, lumière à la raie jaune du sodium (589 nm).",
+            "reads": "Wikipedia : sous incidence normale R₀ = |(n₁ − n₂)/(n₁ + n₂)|² ; pour un verre courant (n₂ ≈ 1,5) dans l’air (n₁ = 1) environ 4 %, 8 % pour les deux faces d’une vitre. Schott : le BOROFLOAT 33 a l’indice 1,47133 à 589,3 nm (valeurs de référence). Wikipedia : l’air a 1,000293 à 589,29 nm.",
+            "why": "Vérifie ce que renvoie une face du borosilicate dans l’air, avec l’indice mesuré par Schott au lieu de la courbe de la page : ((1,47133 − 1,000293)/(1,47133 + 1,000293))² = 0,036320. La courbe de la page est 6·10⁻⁶ au-dessus de la valeur de Schott à 589,3 nm. Admis : 10⁻⁴."
+          },
+          "water": {
+            "title": "Verre dans l’eau : 0,2433 % par face",
+            "setting": "Les baguettes dans l’eau (1,333), lumière à 589 nm.",
+            "reads": "Wikipedia : R₀ = |(n₁ − n₂)/(n₁ + n₂)|². Schott : le BOROFLOAT 33 a l’indice 1,47133 à 589,3 nm. Wikipedia : l’eau a 1,333 à 589,29 nm.",
+            "why": "Vérifie le saut entre verre et eau : ((1,47133 − 1,333)/(1,47133 + 1,333))² = 0,0024332, quinze fois moins que dans l’air. Les 6·10⁻⁶ de la page font 4·10⁻⁵ de ce saut, le double dans R₀. Admis : 2·10⁻⁴."
+          },
+          "lens": {
+            "title": "La baguette dans l’eau : f = 26,59 mm",
+            "setting": "Une baguette de borosilicate de 10 mm d’épaisseur dans l’eau ; lumière à 589 nm.",
+            "reads": "Wikipedia : une lentille boule de diamètre D et d’indice n a la distance focale effective EFL = nD/(4(n − 1)) et la distance focale arrière BFL = EFL − D/2, donc mesurée depuis son centre. Wikipedia : dans un milieu d’indice plus élevé, le comportement d’une lentille s’inverse.",
+            "why": "Vérifie la baguette comme lentille près de son axe : n = 1,47133/1,333 = 1,10377, EFL = 1,10377 · 10 mm/(4 · 0,10377) = 26,59 mm. La page calcule avec son propre indice, écarté de 6·10⁻⁵ du saut depuis 1. Admis : 2·10⁻⁴.",
+            "step": "La source donne la boule dans l’air. Dans une coupe passant par l’axe, un rayon dans la baguette suit le même cercle que dans une boule passant par son centre, et dans un liquide seule compte en réfraction le rapport des indices : n_g/n_w tient lieu de n."
+          },
+          "cauchy": {
+            "title": "Bleu profond, 435,8 nm : 1,48026 pour 1,48015",
+            "setting": "Lumière d’une couleur, 435,8 nm, la plus courte longueur d’onde de la table de Schott.",
+            "reads": "Schott : le BOROFLOAT 33 a l’indice 1,48015 à 435,8 nm, n_d (587,6 nm) = 1,47140 et n_F − n_C = 71,4·10⁻⁴ (valeurs de référence). Wikipedia : deux termes suffisent d’ordinaire, n(λ) = A + B/λ². Wikipedia : le nombre d’Abbe est (n_d − 1)/(n_F − n_C) avec les raies F, d et C.",
+            "why": "Vérifie les couleurs de la page sur une valeur mesurée qu’elle n’utilise pas : deux termes passés par n_d et n_F − n_C donnent 1,48026, Schott mesure 1,48015. Sur les six valeurs de Schott, les deux termes s’écartent au plus de 1,06·10⁻⁴, ici. Admis : 10⁻⁴ en relatif."
+          },
+          "christiansen": {
+            "title": "L’huile alimentaire égale le verre à 451,0 nm",
+            "setting": "Huile alimentaire (1,47 à 589 nm, nombre d’Abbe 56) et verre borosilicaté.",
+            "reads": "Wikipedia : le liquide est choisi pour que les courbes de dispersion coïncident à une longueur d’onde ; à celle-ci la cellule se comporte comme un disque homogène. Wikipedia : n(λ) = A + B/λ². Wikipedia : l’huile végétale a 1,47. Schott : n_d = 1,47140, n_F − n_C = 71,4·10⁻⁴.",
+            "why": "Vérifie à quelle couleur verre et huile sont égaux : A_g = 1,46057 et B_g = 0,0037389 µm² pour le verre, A_l = 1,45734 et B_l = 0,0043950 µm² pour l’huile ; les courbes se croisent à 451,0 nm. Admis : 10⁻⁹.",
+            "step": "Aucune source ne donne le croisement en formule : les deux indices égalés sous la forme A + B/λ² donnent 1/λ² = (A_l − A_g)/(B_g − B_l). B suit pour chaque substance de n_F − n_C, pour l’huile de son nombre d’Abbe supposé de 56, soit (n_D − 1)/56."
+          },
+          "vanish": {
+            "title": "Dans son propre liquide : rien à voir",
+            "setting": "Un liquide qui a l’indice du borosilicate à 589 nm, 1,47134.",
+            "reads": "Wikipedia : quand deux substances de même indice sont en contact, la lumière passe de l’une à l’autre sans réflexion ni réfraction ; dans une expérience maison répandue, une baguette de verre devient presque invisible dans un liquide limpide d’indice accordé. Wikipedia : R₀ = |(n₁ − n₂)/(n₁ + n₂)|².",
+            "why": "Vérifie que sans saut d’indice aucune rayure n’est décalée : la baguette se voit sur 0 % de sa largeur et ne renvoie rien. Admis : 10⁻¹²."
+          }
+        }
+      },
+      "symbols": {
+        "cloak_R0": "part renvoyée par face, incidence normale",
+        "cloak_ng": "indice de réfraction du verre",
+        "cloak_na": "indice de réfraction de l’air",
+        "cloak_nw": "indice de réfraction de l’eau",
+        "cloak_EFL": "distance focale, depuis le centre",
+        "cloak_Drod": "diamètre de la baguette",
+        "cloak_nrel": "indice du verre divisé par celui de l’eau",
+        "cloak_n": "indice de réfraction à la longueur d’onde λ",
+        "cloak_lambda": "longueur d’onde",
+        "cloak_A": "premier terme de Cauchy",
+        "cloak_B": "second terme de Cauchy",
+        "cloak_nFC": "indice à la raie bleue F et à la raie rouge C",
+        "cloak_nd": "indice à la raie jaune d",
+        "cloak_ABg": "termes de Cauchy du verre",
+        "cloak_ABl": "termes de Cauchy de l’huile",
+        "cloak_nD": "indice de l’huile à la raie D du sodium",
+        "cloak_V": "nombre d’Abbe de l’huile",
+        "cloak_nl": "indice de réfraction du liquide",
+        "cloak_D": "déviation d’un rayon"
+      }
+    }
+  }
+}

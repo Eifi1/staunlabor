@@ -9,6 +9,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/phi";
 import { ExhibitFrame } from "./exhibit-frame";
 import { PhiComputed, PhiModel, PhiTrick } from "./phi-sections";
 import { SceneView, SightMark, StrengthChart, type Sight } from "./phi-views";
@@ -61,6 +62,7 @@ export function PhiPage() {
   return (
     <ExhibitFrame
       exhibit="phi"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.phi.at.look")}</p>

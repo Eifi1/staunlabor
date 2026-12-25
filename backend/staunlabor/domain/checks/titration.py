@@ -14,7 +14,7 @@ for the color change is 9.50" leaves out that phenolphthalein must give off two
 hydrogens, whose two values stand in the sentence before; the page uses both.
 
 There is no time loop: the page draws the browser port (``simulate/titration.ts``),
-held to this engine by ``engine-cases.json``. The expected values are the sources'
+held to this engine by ``simulate/cases``. The expected values are the sources'
 formulas worked by hand, never the engine's one equation for all drops.
 """
 

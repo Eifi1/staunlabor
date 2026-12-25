@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/libration";
 import { ExhibitFrame } from "./exhibit-frame";
 import { LibrationComputed, LibrationModel, LibrationTrick } from "./libration-sections";
 import { MapView, SceneView, SeenChart } from "./libration-views";
@@ -49,6 +50,7 @@ export function LibrationPage() {
   return (
     <ExhibitFrame
       exhibit="libration"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.libration.at.sky")}</p>

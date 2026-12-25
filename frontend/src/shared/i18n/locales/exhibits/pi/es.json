@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "pi": {
+      "at": {
+        "station": "En el módulo hay un ordenador. Usted teclea seis cifras, por ejemplo una fecha, y él las busca entre los primeros diez millones de decimales de π. Casi siempre las encuentra y muestra en qué posición están.",
+        "date": "Así se convierte una fecha en cifras: día, mes y año, dos cifras cada uno. El 15 de julio de 1970 es 150770; con el año entero, 15071970, ocho cifras.",
+        "here": "Esta página calcula ella misma el primer millón de decimales de π, en su servidor, y busca allí. Es una décima parte de lo que busca el módulo, y eso marca una gran diferencia."
+      },
+      "view": "Los decimales de π alrededor del primer hallazgo de la fecha: arriba con seis cifras, abajo con ocho, las cifras buscadas enmarcadas y resaltadas; con trazo discontinuo donde no están en el primer millón",
+      "view_short": "6 cifras",
+      "view_long": "8 cifras",
+      "view_place": "desde la posición {{place}}",
+      "view_absent": "no está en el primer millón",
+      "view_searching": "buscando …",
+      "play": {
+        "title": "Buscar una fecha",
+        "hint": "Introduzca una fecha, por ejemplo su cumpleaños, o saque una al azar entre {{first}} y {{last}}. Se busca con seis cifras (DDMMAA) y con ocho (DDMMAAAA).",
+        "date": "Fecha",
+        "random": "Fecha al azar",
+        "strings": "Se busca: {{short}} y {{long}}",
+        "caption": "Las posiciones se cuentan desde la primera cifra tras la coma: el 1 de 3,14 está en la posición 1. Las cifras las calcula el servidor; su navegador nunca las descarga.",
+        "status": "{{date}}: {{short}}; {{long}}.",
+        "found_one": "{{string}} está desde la posición {{place}}, una vez en el primer millón",
+        "found_other": "{{string}} está desde la posición {{place}}, {{count}} veces en el primer millón",
+        "absent": "{{string}} no está en el primer millón",
+        "searching": "Buscando {{short}} y {{long}} …",
+        "first_time": "La primera pregunta tras arrancar el servidor espera unos segundos: entonces calcula el millón de cifras, una vez, y lo guarda.",
+        "expected": "Para cifras al azar: con seis cifras, una fecha está en un millón de posiciones con una probabilidad de algo menos de dos tercios; con ocho, solo más o menos una vez de cada cien."
+      },
+      "figures": {
+        "short": "Posición de {{string}}",
+        "long": "Posición de {{string}}",
+        "short_chance": "Probabilidad, 6 cifras (%)",
+        "long_chance": "Probabilidad, 8 cifras (%)"
+      },
+      "chance": {
+        "title": "Cuántas posiciones hacen falta",
+        "hint": "La probabilidad de encontrar una fecha frente al número de posiciones buscadas, en escala logarítmica: con seis cifras y con ocho. Marcados: el millón de esta página y los diez millones del módulo.",
+        "short": "6 cifras",
+        "long": "8 cifras",
+        "page": "página",
+        "station": "módulo",
+        "value": "Encontrada (%)",
+        "decimals": "Posiciones buscadas",
+        "read": "Cada curva sube más deprisa donde hay tantas posiciones como números posibles: en un millón para seis cifras, en cien millones para ocho. Diez veces más posiciones convierten el 63 % en casi una certeza."
+      },
+      "model": {
+        "intro": "Si las cifras de π se sacaran al azar, cada una tan a menudo como las demás e independiente de ellas, la cuenta sería sencilla: el número buscado puede empezar en cualquier posición, y empieza allí de verdad con la probabilidad 1/10ᵏ, siendo k el número de sus cifras.",
+        "finds": "El número esperado de hallazgos: tantos comienzos como caben, por la probabilidad de cada uno. Para seis cifras en un millón de posiciones es casi exactamente 1.",
+        "chance": "Muchas ocasiones raras e independientes: el número de hallazgos sigue la distribución de Poisson, y con la probabilidad e^(−λ) no hay ninguno. El resto es la probabilidad de encontrar el número al menos una vez.",
+        "six_page": "6 cifras, 1 millón de posiciones (%)",
+        "eight_page": "8 cifras, 1 millón de posiciones (%)",
+        "six_station": "6 cifras, 10 millones de posiciones (%)",
+        "eight_station": "8 cifras, 10 millones de posiciones (%)",
+        "station": "Por eso el módulo lo encuentra casi todo: en diez millones de posiciones λ vale 10 para seis cifras, y del millón de números de seis cifras faltan de media solo unos 45. Esta página busca en una décima parte: una fecha con seis cifras está ahí solo con el 63,2 %, con ocho con el 1,0 %.",
+        "real": "Nadie ha demostrado que las cifras de π se comporten de verdad como al azar. El primer millón se comporta así: cada cifra aparece entre 99 548 y 100 359 veces. Del millón de números de seis cifras, 631 548 están en él, el 63,15 %, donde la cuenta dice 63,21 %. De los 36 525 días de los años 1925 a 2024, 22 986 están con seis cifras (62,9 %) y 331 con ocho (0,91 %)."
+      },
+      "symbols": {
+        "N": "número de posiciones buscadas",
+        "k": "número de cifras del número buscado",
+        "lambda": "número esperado de hallazgos",
+        "P": "probabilidad de encontrar el número al menos una vez",
+        "W": "espera media: cuántas posiciones se leen hasta que el número aparece entero por primera vez",
+        "R": "las longitudes de los finales del número que son también su comienzo, incluida su longitud entera k",
+        "L": "longitud de uno de esos finales, en cifras"
+      },
+      "computed": {
+        "system": "Aquí nada se mueve según una ecuación diferencial. Lo que se calcula es el propio π: el servidor de la página obtiene el primer millón de decimales con la serie de los hermanos Chudnovsky. Cada término añade algo más de 14 posiciones.",
+        "series": "La serie para 1/π. Sus términos se hacen pequeños tan deprisa que bastan unos 70 500 términos para un millón de posiciones.",
+        "t": "el término j-ésimo de la serie",
+        "j": "número del término, desde 0",
+        "abc": "los números de la serie: A = 13591409, B = 545140134, C = 640320",
+        "split": "Los términos no se suman uno a uno, sino que se reparten en mitades: los términos de a a b se componen de las mitades de a a m y de m a b, como tres números enteros P, Q y T. Así, al final, el ordenador multiplica unos pocos números enormes en lugar de muchísimos pequeños.",
+        "join": "Dos mitades unidas. Con los n términos, Q entre T da π; la raíz de 10005 la aporta el método de Newton.",
+        "PQT": "números enteros que resumen los términos de a a b",
+        "amb": "primer término, mitad y final de una mitad",
+        "n": "número de términos",
+        "kept": "Eso tarda unos segundos y ocurre una vez, con la primera pregunta tras arrancar el servidor. Una segunda pregunta espera a ese mismo cálculo en lugar de lanzarlo de nuevo. Después, el servidor guarda el millón de cifras, un megabyte, y cada búsqueda es una consulta de milisegundos. Las probabilidades y las esperas las calcula su navegador, con las mismas fórmulas que el motor de cálculo de la página.",
+        "check": "Las pruebas comparan las cifras con las publicadas: las primeras mil posiciones, los seis nueves desde la posición 762 y cuántas veces aparece cada cifra en el primer millón. Y calculan π una segunda vez, con la fórmula de Machin, hasta 20 000 posiciones.",
+        "left_out": "Omitido: la demostración de que las cifras de π se comportan como al azar; nadie la tiene. Las probabilidades valen para cifras al azar; las reales solo se comprueban aquí en su primer millón. La aproximación de Poisson toma las posiciones como independientes; para un número que se solapa consigo mismo es algo demasiado alta. Y una fecha escrita de otra manera, por ejemplo sin los ceros, es otro número."
+      },
+      "sweet": {
+        "trick": "El truco: no todos los números de seis cifras se hacen esperar lo mismo. De media, cada uno aparece una vez por millón de posiciones. Pero 111111 llega en grupos: en cuanto aparece, el siguiente 1 ya lo completa por segunda vez. A cambio, entre los grupos quedan huecos mayores, y el primer hallazgo llega más tarde.",
+        "wait": "La espera media hasta que un número aparece por primera vez: 10 elevado a su longitud, más 10 elevado a la longitud de cada final que es también su comienzo.",
+        "table": "Números que se solapan consigo mismos",
+        "string": "Número",
+        "borders": "Finales iguales al comienzo",
+        "waits": "Espera W",
+        "first": "Primero en π desde la posición",
+        "none": "no está en el primer millón",
+        "clumps": "123456 no tiene ningún final así y espera de media 1 000 000 posiciones; 111111, en cambio, 1 111 110, un 11,1 % más. 121212 espera 1 010 100 posiciones, 123123 1 001 000.",
+        "luck": "Una media dice poco del caso concreto: 123456, que es el que menos espera, ni siquiera está en el primer millón, mientras que 111111 está desde la posición 255 945.",
+        "nines": "Y los seis nueves desde la posición 762, que llevan el nombre del físico Richard Feynman: un número dado de seis cifras está tan pronto solo con una probabilidad del 0,08 %. Aparecen una segunda vez desde la posición 193 034."
+      }
+    },
+    "checks": {
+      "cases": {
+        "pi": {
+          "feynman": {
+            "title": "Seis nueves desde la posición 762",
+            "setting": "El número 999999 en el primer millón de decimales.",
+            "reads": "Una serie de seis nueves empieza en la posición 762 tras la coma, el llamado punto de Feynman; una segunda vez desde la posición 193 034.",
+            "why": "Comprueba las primeras 767 posiciones de la página y cómo cuenta: encuentra 999999 desde la posición 762. Una cifra errónea antes, o contar desde el 3 delante de la coma, se notaría."
+          },
+          "counts": {
+            "title": "Cuántas veces aparece cada cifra",
+            "setting": "El primer millón de decimales.",
+            "reads": "El primer millón de posiciones contiene 99 959 ceros, 99 758 unos, 100 026 doses, 100 229 treses, 100 230 cuatros, 100 359 cincos, 99 548 seises, 99 800 sietes, 99 985 ochos y 100 106 nueves.",
+            "why": "Comprueba todas las cifras del millón: la página cuenta cada uno de los diez números exactamente así. Una sola cifra errónea en cualquier sitio cambiaría dos de ellos."
+          },
+          "million": {
+            "title": "Seis cifras en un millón de posiciones",
+            "setting": "Un número de seis cifras, un millón de cifras al azar.",
+            "reads": "En cada posición el número empieza con la probabilidad 0,1⁶; se encuentra con 1 − (1 − 0,1⁶)^N, es decir, para N = 1 000 000 con el 63,212 %. La tabla de la fuente da el 63 % para ocho cifras en cien millones de posiciones, la misma proporción.",
+            "why": "Comprueba la probabilidad de la página, 63,2119 %. Solo cuenta los N − 5 comienzos que caben y usa la exponencial en lugar de la potencia; juntos suponen 3,2 millonésimas, y se permiten 10."
+          },
+          "station": {
+            "title": "Seis cifras en diez millones de posiciones",
+            "setting": "Un número de seis cifras, diez millones de cifras al azar: tantas como busca el módulo.",
+            "reads": "La misma fórmula con N = 10 000 000 da 99,99546 %. La tabla de la fuente da 99,995 % para siete cifras en cien millones de posiciones, de nuevo la misma proporción.",
+            "why": "Comprueba la probabilidad para los diez millones del módulo: la página da 99,99546 %, igual en menos de una millonésima. Del millón de números de seis cifras faltan entonces de media solo unos 45."
+          },
+          "share": {
+            "title": "Las cifras reales frente a la cuenta",
+            "setting": "Todo el millón de números de seis cifras, de 000000 a 999999, buscados en el primer millón de decimales.",
+            "reads": "Si las cifras fueran al azar, cada número de seis cifras estaría en ellas con p = 63,212 %. La proporción encontrada se dispersa alrededor de p con el error estándar √(p·(1 − p)/M) para M = 1 000 000 números.",
+            "why": "Comprueba las cifras reales de π: 631 548 de los números están en ellas, el 63,155 %, 1,2 errores estándar por debajo de p. Se permiten tres, el 0,23 % de p.",
+            "step": "Cada número cuenta 1 si está, si no 0: de media p según la fórmula de la página Pi-Search, con la dispersión √(p·(1 − p)). La proporción de M números tiene el error estándar √(p·(1 − p)/M) si los números se encontraran independientemente unos de otros. No es del todo así, porque los números que se solapan comparten posiciones; la cuenta lo toma como aproximación."
+          },
+          "wait": {
+            "title": "111111 se hace esperar más",
+            "setting": "El número 111111, cifras al azar.",
+            "reads": "Un casino justo: antes de cada cifra, un jugador nuevo apuesta 1 franco a que es la primera cifra del número y apuesta cada ganancia a la siguiente. Cuando el número aparece, han ganado todos aquellos cuyas cifras coincidieron hasta el final: 10⁶ + 10⁵ + 10⁴ + 10³ + 10² + 10 = 1 111 110 francos. Esas son las cifras que caen de media hasta entonces.",
+            "why": "Comprueba la espera de la página: 1 111 110, exactamente. Una cuenta sin los solapamientos daría 1 000 000, como para 123456.",
+            "step": "La fuente lo calcula para ABRACADABRA con 26 letras: 26¹¹ + 26⁴ + 26, porque A y ABRA son finales que también son comienzos. Con diez cifras y 111111 todo final es también un comienzo, y cada uno de los seis últimos jugadores gana."
+          }
+        }
+      },
+      "symbols": {
+        "pi_place": "posición donde empieza el número, contada desde la primera cifra tras la coma",
+        "pi_count": "cuántas veces aparece la cifra d en el primer millón de la página",
+        "pi_published": "cuántas veces aparece según la fuente",
+        "pi_chance": "probabilidad de encontrar el número al menos una vez",
+        "pi_digits": "número de cifras del número buscado",
+        "pi_decimals": "número de posiciones buscadas",
+        "pi_share": "proporción de los números de seis cifras que están en el primer millón",
+        "pi_found": "número de números de seis cifras encontrados",
+        "pi_strings": "número de todos los números de seis cifras, 1 000 000",
+        "pi_p": "probabilidad para un número, según la fórmula de la página Pi-Search",
+        "pi_error": "error estándar de la proporción",
+        "pi_wait": "número medio de cifras hasta que 111111 aparece por primera vez"
+      }
+    }
+  }
+}

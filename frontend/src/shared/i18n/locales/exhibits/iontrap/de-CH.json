@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "iontrap": {
+      "at": {
+        "trap": "Zwischen vier Metallstäben schwebt ein einzelnes geladenes Atom, ein Ion, im luftleeren Raum. Nichts berührt es. Ein Laser bringt es zum Leuchten, und eine empfindliche Kamera zeigt es als Lichtpunkt.",
+        "field": "Festgehalten wird es von einem elektrischen Feld. Eines, das stillsteht, kann das nicht: Drückt es das Ion in der einen Richtung zur Mitte, so zieht es in der anderen hinaus. Also kehrt man das Feld um, viele Millionen Mal in der Sekunde.",
+        "you": "Hier halten Sie das Feld an oder lassen es wechseln und wählen das Ion, die Spannung und die Frequenz. Bei der Starteinstellung läuft alles 23.5 Millionen Mal langsamer als in Wirklichkeit."
+      },
+      "view_scene": "Ein Ion als Kugel auf einem Sattel, der auf und ab klappt, darunter sein Weg zwischen vier Stäben",
+      "view_chart": "Der Weg des Ions über der Zeit in beiden Richtungen, zwischen den Stäben",
+      "view_edge": "Die Zahl q der drei Ionen bei dieser Spannung und Frequenz und die Grenze, bis zu der das Feld hält",
+      "view_trick": "Zwei Wechsel des Felds: oben das Zittern des Ions, unten der Stoss nach innen und nach aussen",
+      "scene": {
+        "energy": "Energie des Ions im Feld",
+        "rods": "Die Falle, längs der Stäbe gesehen"
+      },
+      "chart": {
+        "rod": "Stab",
+        "a": "Richtung A",
+        "b": "Richtung B",
+        "flips": "{{n}} Wechsel",
+        "caption": "Der Weg des Ions nach dem Loslassen, einmal zu den Stäben A hin, einmal zu den Stäben B. Oben und unten stehen die Stäbe; ein Kreuz zeigt, wo das Ion anstösst."
+      },
+      "lanes": {
+        "caption": "Eine einzige Zahl q entscheidet. Getönt: So weit hält das wechselnde Feld. Leichte Ionen haben bei gleicher Spannung ein grösseres q als schwere; ein Pfeil heisst: noch weiter rechts."
+      },
+      "trick": {
+        "farther": "weiter aussen",
+        "nearer": "weiter innen",
+        "inwards": "Stoss nach innen: {{times}}-fach",
+        "outwards": "nach aussen: {{times}}-fach",
+        "caption": "Zwei Wechsel des Felds bei der Starteinstellung, in erster Näherung. Oben: wo das Ion gerade ist. Unten: wie stark das Feld dort stösst, verglichen mit einem Ion, das nicht zittert."
+      },
+      "play": {
+        "title": "Ein Ion loslassen",
+        "hint": "Halten Sie das Feld an: Das Ion entwischt. Lassen Sie es wieder wechseln und erhöhen Sie dann die Spannung, bis das Ion trotzdem verloren geht.",
+        "let_go": "Loslassen",
+        "caption": "Oben die Energie des Ions als Sattel: bergab wird es gezogen. Die Höhe ist keine Höhe im Raum. Losgelassen wird es rund 0.2 mm neben der Mitte, damit man den Weg sieht; ein mit Laserlicht gekühltes Ion bewegt sich viel weniger.",
+        "field": "Das Feld",
+        "fields": {
+          "still": "steht still",
+          "flip": "wechselt"
+        },
+        "ion": "Das Ion",
+        "ions": {
+          "magnesium": "Magnesium",
+          "calcium": "Kalzium",
+          "barium": "Barium"
+        },
+        "volts": "Spannung",
+        "volts_hint": "Der höchste Wert der Wechselspannung zwischen den beiden Stabpaaren. Die Marke, 1600 V, ist unsere Wahl für die Innsbrucker Falle.",
+        "mhz": "Frequenz",
+        "mhz_hint": "Wie viele Millionen Mal in der Sekunde das Feld hin und zurück wechselt. Die Marke, 23.5 MHz, ist die Frequenz der Innsbrucker Falle.",
+        "q": "Zahl q (hält unter 0.908)",
+        "edge": "Hält unter",
+        "swing": "Langsames Pendeln",
+        "swing_note": "einfache Formel: {{simple}} MHz",
+        "depth": "Halt bis zum Stab, rund",
+        "pair": "Zwei Ionen nebeneinander",
+        "pair_note": "längs mit {{mhz}} MHz gehalten",
+        "nothing": "nichts hält",
+        "status": {
+          "still": "Das Feld steht still: Das Ion rollt vom Sattel und stösst nach {{time}} ns an einen Stab.",
+          "held": "Das Ion bleibt gefangen: Es pendelt langsam um die Mitte, {{swing}} Millionen Mal in der Sekunde, und zittert dazu im Takt des Felds.",
+          "wide": "Nahe der Mitte bliebe das Ion gefangen. So weit aussen losgelassen, pendelt es breiter, als die Falle ist, und stösst nach {{time}} ns an einen Stab.",
+          "lost": "Verloren: Bei q = {{q}} hält das wechselnde Feld dieses Ion nicht. Nach {{time}} ns stösst es an einen Stab."
+        }
+      },
+      "model": {
+        "intro": "Das Ion ist hier ein Atom, dem ein Elektron fehlt: Es trägt eine positive Elementarladung. Das Modell verfolgt es quer zu den Stäben, in zwei Richtungen; längs der Stäbe halten es in einer echten Falle zwei Spitzen mit ruhender Spannung.",
+        "saddle": "Die elektrische Energie des Ions zwischen den Stäben: ein Sattel, bergauf zum einen Stabpaar, bergab zum anderen. Der Kosinus lässt ihn im Takt der Spannung umklappen.",
+        "still": "Warum es ohne Wechsel nie geht: Im leeren Raum heben sich die Krümmungen der elektrischen Energie in den drei Raumrichtungen immer auf. Geht es in einer Richtung bergauf, so in einer anderen bergab; eine Mulde gibt es nicht (Satz von Earnshaw). Bei 1600 V stösst das Kalzium-Ion dieser Seite nach 36 ns an einen Stab.",
+        "motion": "Masse mal Beschleunigung gleich Kraft, für jede Richtung einzeln. Die beiden Gleichungen unterscheiden sich nur im Vorzeichen: Was in x zur Mitte drückt, zieht in y hinaus, und eine halbe Schwingung später umgekehrt.",
+        "q": "Zählt man die Zeit in Wechseln des Felds, bleibt eine einzige Zahl übrig. Unter 0.908 bleibt das Ion nahe der Mitte gefangen, darüber geht es verloren, wie auch immer man es loslässt; erst weit über den Werten dieser Seite gäbe es wieder schmale Bereiche, die halten.",
+        "q_numbers": "Die Abmessungen der Falle folgen einer in Innsbruck: rund 0.8 mm von der Mitte zu den Stäben, 23.5 MHz, Kalzium-40. Mit 1600 V ist q = 0.554, und verloren geht das Ion ab 2624 V. Die Quelle nennt nur einige Kilovolt von Spitze zu Spitze. Die 1600 V haben wir so gewählt, dass das Ion nahe an den 5.0 MHz pendelt, die dort beobachtet wurden: im Modell mit 4.94. Eine Bestätigung des Modells ist das also nicht.",
+        "mass": "Je leichter das Ion, desto grösser q. Bei 23.5 MHz geht Magnesium schon ab 1575 V verloren, Barium erst ab 9055 V. So trennt man Atome nach ihrer Masse; ein Verwandter dieser Falle ist ein verbreitetes Massenspektrometer. Und es geht auch grösser: 1959 schwebten geladene Aluminiumkörner in einer solchen Falle, bei rund 50 Hz.",
+        "bowl": "Solange q klein ist, wirkt das wechselnde Feld im Mittel wie eine runde Schüssel. Das Ion pendelt darin mit der Kreisfrequenz ω; D ist, wie hoch sie bis zu den Stäben reicht. Dass sie dort diese Höhe hat, ist hier hergeleitet.",
+        "bowl_numbers": "Bei der Starteinstellung gibt die einfache Formel 4.60 MHz statt 4.94: q ist dafür schon etwas gross. Die Schüssel ist rund 111 eV tief (1 eV gewinnt eine Elementarladung, wenn sie 1 V durchläuft). Ein Atom bei Zimmertemperatur bringt im Mittel nur 0.04 eV Bewegungsenergie mit.",
+        "pair": "Zwei Ionen in derselben Falle stossen einander ab und kommen dort zur Ruhe, wo die Falle sie ebenso stark zusammendrückt.",
+        "pair_numbers": "Mit 1.2 MHz längs der Stäbe sind es bei Kalzium 5.0 µm. In Innsbruck standen Ionen so weit auseinander, dass ein Laserstrahl jedes einzeln treffen konnte.",
+        "disc": "Wolfgang Paul führte den Gedanken 1989 in seinem Nobelvortrag mit einer Stahlkugel auf einer sattelförmigen Scheibe vor, die sich drehte. Das ist verwandt, aber nicht dasselbe: In der Falle dreht sich der Sattel nicht, er klappt um, und dafür gilt eine andere Gleichung.",
+        "uses": "Für die Ionenfalle erhielten Hans Dehmelt und Wolfgang Paul 1989 die eine Hälfte des Physik-Nobelpreises, Norman Ramsey die andere. Gefangene Ionen dienen heute als sehr genaue Uhren und als Bausteine von Quantencomputern."
+      },
+      "computed": {
+        "system": "Jede der beiden Richtungen ist eine Differentialgleichung zweiter Ordnung, also zwei Zahlen: Ort und Geschwindigkeit. Der Vorfaktor schwankt im Takt des Felds; das ist Mathieus Gleichung.",
+        "matrix": "Weil die Gleichung linear ist, macht jeder Wechsel des Felds mit Ort und Geschwindigkeit dasselbe: Er multipliziert sie mit einer Matrix M. Ist die Summe ihrer Diagonale kleiner als 2 im Betrag, liegen ihre Eigenwerte auf dem Einheitskreis und nichts wächst.",
+        "solved": "Die Seite rechnet den Weg mit dem klassischen Runge-Kutta-Verfahren, 100 Schritte je Wechsel, 24 Wechsel lang oder bis zum Stab. Für M rechnet sie einen Wechsel in 400 Schritten mit den Starts (1, 0) und (0, 1). Die Grenze q = 0.908 ist durch Halbieren gefunden; aus M folgt auch das langsame Pendeln.",
+        "left_out": "Weggelassen sind die Spitzen am Ende der Stäbe, deren Feld das Ion quer etwas hinausdrückt; die wirkliche Form der Stäbe; Streufelder, die das Ion aus der Mitte schieben; der Laser, der es kühlt und leuchten lässt; und die Quantenmechanik, nach der sich ein fast zur Ruhe gekühltes Ion richtet."
+      },
+      "sweet": {
+        "trick": "Das Feld stösst das Ion gleich lang nach innen wie nach aussen, und man könnte meinen, das hebe sich auf. Doch aussen ist das Feld stärker als innen, und das Ion zittert im Takt mit. Stösst das Feld nach innen, ist das Ion gerade weiter aussen; stösst es nach aussen, ist es weiter innen. Darum gewinnt jedes Mal der Stoss nach innen.",
+        "numbers": "Bei der Starteinstellung ist der Stoss nach innen im stärksten Moment 1.28-mal so gross wie bei einem Ion, das nicht zittert, der nach aussen nur 0.72-mal: in erster Näherung, die für kleines q gilt.",
+        "limit": "Zu viel des Guten schadet: Mit mehr Spannung zittert das Ion stärker, und ab q = 0.908 schaukelt es sich auf, statt zu bleiben. Dann hilft weniger Spannung oder ein rascherer Wechsel.",
+        "kapitza": "Ein naher Verwandter dieses Tricks hält im Exponat «Das Pendel, das kopfüber steht» einen Stab aufrecht."
+      },
+      "symbols": {
+        "W": "elektrische Energie des Ions",
+        "e": "Elementarladung, die Ladung des Ions",
+        "V0": "höchster Wert der Spannung zwischen den Stabpaaren",
+        "r0": "Abstand von der Mitte zu den Stäben",
+        "Omega": "Kreisfrequenz des Felds, 2π mal die Frequenz",
+        "t": "Zeit",
+        "xy": "Ort des Ions, von der Mitte aus, zu den beiden Stabpaaren hin",
+        "m": "Masse des Ions",
+        "acc": "Beschleunigung in beiden Richtungen",
+        "q": "die Zahl, die entscheidet",
+        "omega": "Kreisfrequenz des langsamen Pendelns",
+        "D": "Höhe der Schüssel an den Stäben, als Spannung",
+        "d": "Abstand zweier ruhender Ionen",
+        "eps0": "elektrische Feldkonstante",
+        "omegaz": "Kreisfrequenz des Pendelns längs der Stäbe",
+        "M": "Matrix eines Wechsels",
+        "state": "Ort und Geschwindigkeit, vor und nach einem Wechsel"
+      }
+    },
+    "checks": {
+      "cases": {
+        "iontrap": {
+          "edge": {
+            "title": "Kalzium geht ab 2624 V verloren",
+            "setting": "Kalzium-40 bei 23.5 MHz, 0.8 mm von der Mitte zu den Stäben, die Spannung knapp unter der Grenze.",
+            "reads": "Ohne Gleichspannung endet der Bereich, in dem Mathieus Gleichung beschränkt bleibt, dort, wo b₁(q) null wird. Die Quelle gibt b₁ als Reihe bis q⁸.",
+            "why": "Prüft die Grenze, an der das Ion verloren geht. Von Hand: b₁(q) = 0 bei q = 0.90805, und dazu gehören bei Kalzium und 23.5 MHz 2623.9 V.",
+            "step": "Für a = 0 beginnt der stabile Bereich bei q = 0 und endet an der Kurve a = b₁(q). Deren Nullstelle, in q = 2eV₀/(m·r₀²·Ω²) eingesetzt und nach V₀ aufgelöst, gibt die Spannung."
+          },
+          "swing": {
+            "title": "Das langsame Pendeln: 4.94 MHz",
+            "setting": "Die Starteinstellung: Kalzium-40, 1600 V, 23.5 MHz.",
+            "reads": "Der Kettenbruch der Quelle verbindet a und q mit dem Exponenten ν von Mathieus Gleichung. Mit a = 0 und q = 0.5537 ist ν = 0.42013; das Ion pendelt ν/2-mal je Wechsel des Felds.",
+            "why": "Prüft den Schritt für Schritt gerechneten Wechsel gegen den Kettenbruch. Von Hand: 0.42013 · 23.5 MHz/2 = 4.9366 MHz. Beobachtet wurden in der Innsbrucker Falle 5.0 MHz, bei einer Spannung, die die Quelle nicht genau nennt. Unsere 1600 V sind so gewählt, dass das Pendeln nahe daran kommt; das bestätigt das Modell also nicht."
+          },
+          "simple": {
+            "title": "Barium: 1.33 MHz nach der einfachen Formel",
+            "setting": "Barium-138 bei 1600 V und 23.5 MHz, q = 0.16.",
+            "reads": "Ohne das Zittern bewegt sich das Ion, als läge es in einer Schüssel, mit der Kreisfrequenz eV₀/(√2·Ω·m·r₀²).",
+            "why": "Prüft, dass das wechselnde Feld bei kleinem q wie eine Schüssel wirkt. Von Hand 1.3331 MHz; die Seite rechnet genau und hat 1.3399, ein halbes Prozent mehr: Das ist das nächste Glied, 3q²/16."
+          },
+          "depth": {
+            "title": "Die Schüssel ist 111 eV tief",
+            "setting": "Die Starteinstellung: Kalzium-40, 1600 V, 23.5 MHz.",
+            "reads": "Die Schüssel hat die Energie ½·m·ω²·(x² + y²) mit ω = eV₀/(√2·Ω·m·r₀²). Paul gibt für seine runde Falle die Tiefe (q/8)·V an.",
+            "why": "Prüft, wie fest das Ion sitzt. Von Hand: ½·m·ω²·r₀² = 110.74 eV, dasselbe wie q·V₀/8.",
+            "step": "Am Stab ist x = r₀ und y = 0. Mit dem ω der Quelle wird ½·m·ω²·r₀² zu e²V₀²/(4·m·Ω²·r₀²), und das ist e·q·V₀/8."
+          },
+          "pair": {
+            "title": "Zwei Ionen, 5 µm auseinander",
+            "setting": "Zwei Kalzium-Ionen nebeneinander, längs der Stäbe mit 1.2 MHz gehalten.",
+            "reads": "In der Innsbrucker Kette standen die Ionen rund 5 µm auseinander, bei 1.2 MHz längs der Stäbe. Für zwei Ionen ist der Abstand (2·e²/(4πε₀·m·ω²))^(1/3).",
+            "why": "Prüft den Abstand gegen den Wert eines Labors. Von Hand gibt die Formel 4.96 µm; die Quelle nennt nur eine Stelle."
+          },
+          "still": {
+            "title": "Im stillen Feld: nach 36 ns am Stab",
+            "setting": "Kalzium-40, 1600 V, das Feld steht still.",
+            "reads": "Bei ruhender Spannung ist die Kraft im einen Stabpaar immer nach aussen gerichtet und wächst mit dem Abstand von der Mitte.",
+            "why": "Prüft den gerechneten Weg dort, wo es eine geschlossene Lösung gibt. Von Hand: arcosh(1/0.12)/√(eV₀/(m·r₀²)) = 36.17 ns.",
+            "step": "Aus m·ÿ = (eV₀/r₀²)·y folgt ÿ = κ²·y und, aus der Ruhe losgelassen, y = y₀·cosh(κt). Mit y₀ = 0.12·r₀ ist y = r₀, wenn cosh(κt) = 1/0.12."
+          }
+        }
+      },
+      "symbols": {
+        "iontrap_q": "die Zahl, die entscheidet",
+        "iontrap_V0": "höchster Wert der Spannung",
+        "iontrap_m": "Masse des Ions",
+        "iontrap_r0": "Abstand von der Mitte zu den Stäben",
+        "iontrap_Omega": "Kreisfrequenz des Felds",
+        "iontrap_e": "Elementarladung",
+        "iontrap_nu": "Exponent von Mathieus Gleichung",
+        "iontrap_f": "Frequenz des Felds",
+        "iontrap_fs": "Frequenz des langsamen Pendelns",
+        "iontrap_D": "Tiefe der Schüssel",
+        "iontrap_d": "Abstand der beiden Ionen",
+        "iontrap_eps0": "elektrische Feldkonstante",
+        "iontrap_omegaz": "Kreisfrequenz des Pendelns längs der Stäbe",
+        "iontrap_t": "Zeit bis zum Stab"
+      }
+    }
+  }
+}

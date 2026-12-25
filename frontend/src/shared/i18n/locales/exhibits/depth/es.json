@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "depth": {
+      "at": {
+        "mirrors": "Al aire libre hay una barra larga con un espejo grande en cada extremo y dos pequeños delante de sus ojos. Cada ojo ve el paisaje tal como se ve desde el espejo grande de su lado: sus ojos están ahora a casi tres metros uno del otro en lugar de 65 mm.",
+        "model": "A través de los espejos la profundidad resalta como nunca: los árboles se separan unos de otros, las casas quedan una detrás de otra. Y todo parece pequeño: el paisaje como una maqueta, las casas como juguetes.",
+        "far": "Incluso a lo lejos, donde el mundo suele parecer plano como un decorado, las colinas y las torres siguen viéndose en relieve."
+      },
+      "view_plan": "La escena desde arriba, las distancias en escala logarítmica: las cosas, a trazos donde las pone el cerebro, las dos líneas de visión y abajo los espejos y los ojos",
+      "view_seen": "La escena de lado tal como la construye el cerebro: cada cosa donde parece estar y tan grande como parece, y usted mismo a la izquierda",
+      "plan": {
+        "base": "b = {{base}} m",
+        "reach_eyes": "Ojos: profundidad hasta {{distance}}",
+        "reach_mirrors": "Espejos: hasta {{distance}}"
+      },
+      "seen": {
+        "label": "{{thing}}: a {{distance}}, {{height}} de alto",
+        "far": "{{thing}} {{distance}} →"
+      },
+      "kinds": {
+        "post": "Poste",
+        "tree": "Árbol",
+        "house": "Casa",
+        "tower": "Campanario",
+        "mountain": "Montaña"
+      },
+      "the": {
+        "post": "el poste",
+        "tree": "el árbol",
+        "house": "la casa",
+        "tower": "el campanario",
+        "mountain": "la montaña"
+      },
+      "play": {
+        "title": "Mirar a través de los espejos",
+        "hint": "Mire a través de los espejos o sepárelos, y elija una cosa de la escena: en el dibujo o con los botones.",
+        "caption_plan": "Desde arriba: las cosas donde están; a trazos, donde las pone el cerebro. Las distancias son logarítmicas, los espejos de abajo no están a escala.",
+        "caption_seen": "De lado, tal como el cerebro construye el mundo, todo a una misma escala: usted mismo a la izquierda, con su tamaño real.",
+        "mirrors_on": "Mirar a través de los espejos",
+        "mirrors_off": "Quitar los espejos",
+        "base": "Distancia entre los espejos grandes",
+        "base_hint": "De 65 mm, la distancia entre sus ojos, a 3 m. Así de separados ven la escena sus dos ojos.",
+        "thing": "Mirando",
+        "distance": "Distancia: {{thing}}",
+        "distance_hint": "A qué distancia de usted está la cosa que mira.",
+        "acuity": "Agudeza estereoscópica",
+        "acuity_hint": "La menor diferencia de ángulos que aún ve como profundidad. Al menos el 80 % de las personas alcanza 30″."
+      },
+      "status": {
+        "alone": "Sin espejos ve el mundo tal como es: {{thing}} está a {{distance}} y mide {{height}} de alto.",
+        "model": "A través de los espejos {{thing}} parece estar a solo {{seen_distance}} y medir {{seen_height}} de alto: el mundo como una maqueta a escala 1 : {{scale}}."
+      },
+      "depth": {
+        "alone_yes": "En relieve frente al horizonte: sí.",
+        "alone_no": "En relieve frente al horizonte: no – demasiado lejos para sus ojos, plano como un decorado.",
+        "both": "En relieve frente al horizonte: también a simple vista.",
+        "mirrors": "En relieve frente al horizonte: solo a través de los espejos.",
+        "neither": "En relieve frente al horizonte: ni siquiera a través de los espejos – demasiado lejos."
+      },
+      "figures": {
+        "scale": "Escala 1 :",
+        "seen_distance": "Distancia aparente",
+        "seen_height": "Altura aparente",
+        "angle": "Ángulo de las líneas de visión, espejos",
+        "eyes_angle": "Ángulo, solo los ojos",
+        "step": "Menor profundidad, espejos",
+        "eyes_step": "Menor profundidad, ojos",
+        "from_base": "En relieve desde una distancia entre espejos de",
+        "reach": "Profundidad hasta, espejos",
+        "eyes_reach": "Profundidad hasta, ojos"
+      },
+      "chart": {
+        "hint": "El ángulo entre las dos líneas de visión según la distancia, ambos ejes logarítmicos: a través de los espejos y a simple vista. Es también la diferencia con el horizonte lejano. Por debajo de la agudeza estereoscópica ya no se ve profundidad.",
+        "mirrors": "A través de los espejos",
+        "eyes": "Solo los ojos",
+        "acuity": "Agudeza estereoscópica",
+        "angle": "Ángulo de las líneas de visión",
+        "distance": "Distancia"
+      },
+      "model": {
+        "intro": "Dos ojos ven una cosa desde dos direcciones. Del ángulo entre las dos líneas de visión el cerebro lee a qué distancia está; de las diferencias de esos ángulos, qué está delante de qué. La página lo calcula en seis pasos.",
+        "angle": "Las líneas de visión desde dos puntos de vista separados b se encuentran en la cosa con el ángulo γ: el ángulo con que se ve desde allí el tramo b. Para cosas lejanas es b/D.",
+        "disparity": "La diferencia de esos ángulos entre dos cosas es su disparidad: de ella el cerebro lee la profundidad. Crece con b: los espejos hacen cada disparidad b/e veces mayor.",
+        "seen": "El cerebro solo conoce la distancia e entre sus propios ojos. Pone la cosa donde líneas de visión separadas e se encontrarían con el ángulo γ: a D·e/b.",
+        "size": "Una cosa conserva su tamaño angular. A la distancia D_s donde el cerebro la pone mide por tanto solo h·e/b. Todo junto: las dos imágenes son exactamente las que sus ojos recibirían de una maqueta del mundo a escala e/b.",
+        "reach": "Dos ángulos que difieren en menos que la agudeza estereoscópica η ya no se distinguen. Una cosa más lejana que D_max ya no resalta en relieve frente al horizonte.",
+        "step": "Cuánto más cerca debe estar una segunda cosa para verse delante: donde su ángulo es mayor en η. La menor profundidad visible crece con el cuadrado de la distancia y disminuye con b.",
+        "numbers": "Con el aparato, de 3 m de ancho, la escala es 1 : 46. La casa, a 200 m y de 12 m de alto, parece estar a 4,3 m y medir 26 cm; el campanario, a 800 m y de 60 m de alto, a 17 m y 1,3 m. Con una agudeza estereoscópica de 30″ la profundidad llega a 447 m a simple vista y a 20,6 km a través de los espejos."
+      },
+      "symbols": {
+        "gamma": "Ángulo entre las dos líneas de visión",
+        "b": "Distancia entre los puntos de vista: los espejos grandes, o sin ellos los ojos",
+        "D": "Distancia de la cosa",
+        "delta": "Disparidad de dos cosas",
+        "D12": "Distancias de las dos cosas",
+        "D_s": "Distancia a la que el cerebro pone la cosa",
+        "e": "Distancia entre sus ojos, 65 mm",
+        "h_s": "Altura que la cosa parece tener",
+        "h": "Altura real de la cosa",
+        "D_max": "Mayor distancia a la que aún se ve profundidad",
+        "eta": "Agudeza estereoscópica, la menor diferencia de ángulos visible",
+        "dz": "Menor profundidad visible a la distancia D"
+      },
+      "sweet": {
+        "ruler": "El truco: el cerebro mide distancias con una regla cuya longitud no conoce: siempre toma la distancia entre sus propios ojos. Los espejos la cambian por una regla de 3 m, 46 veces más larga. Cada ángulo se vuelve tan grande como en un mundo 46 veces más pequeño.",
+        "model": "Por eso el cerebro ve una maqueta: la casa a 200 m se ve con los mismos ángulos que una casa de juguete de 26 cm de alto a 4,3 m de usted, y eso es justo lo que el cerebro hace de ella. Hermann von Helmholtz construyó en 1857 un aparato así, el telestereoscopio, y escribió que a través de él el paisaje parece «una maqueta reducida».",
+        "far": "Y la profundidad llega más lejos: a simple vista nada más allá de 447 m resalta frente al horizonte, y el campanario a 800 m es plano. A partir de 11,6 cm entre los espejos resalta, la montaña a 10 km a partir de 1,45 m. Con 3 m la profundidad llega a 20,6 km.",
+        "chart_hint": "Hasta dónde llega la profundidad según la distancia entre los espejos, ambos ejes logarítmicos, para su agudeza estereoscópica. En horizontal: las cosas de su escena que sus ojos solos no separan del horizonte; en vertical: la distancia entre sus espejos.",
+        "reach": "Profundidad hasta",
+        "base": "Distancia entre los espejos",
+        "now": "ahora"
+      },
+      "computed": {
+        "system": "Ninguna ecuación de movimiento: nada se mueve. Para cada cosa de la escena la página calcula en forma cerrada el ángulo de las líneas de visión, la distancia y el tamaño que el cerebro deduce, la menor profundidad visible y hasta dónde llega la profundidad.",
+        "drawing": "Desde arriba las distancias se dibujan en escala logarítmica, si no 15 m y 10 km no cabrían en una imagen; los espejos y los ojos de abajo no están a escala. De lado todo se dibuja a una misma escala, lo bastante ancha para la cosa que mira.",
+        "left_out": "Se omite: que los espejos también desplazan cada punto de vista un poco hacia atrás, en el camino de la luz del espejo grande al ojo; la página mide las distancias desde los puntos de vista. Las demás pistas de distancia y tamaño que el cerebro también sopesa – la bruma sobre las cosas lejanas, el tamaño que se sabe que tiene una casa, el enfoque de los ojos – tiran en contra de la imagen de la maqueta; cuánto encogido ve alguien el mundo, el modelo no lo dice. La agudeza estereoscópica depende de la persona, la luz, el contraste y la práctica; aquí es un solo número. Y las cosas están de frente; hacia los lados los ángulos son algo distintos."
+      }
+    },
+    "checks": {
+      "cases": {
+        "depth": {
+          "vergence": {
+            "title": "La casa a través de los espejos: 3094″",
+            "setting": "Los espejos a 3 m uno del otro, la casa a 200 m.",
+            "reads": "El diámetro angular de un círculo a la distancia D es δ = 2 arctan(d/(2D)). El instrumento agranda artificialmente la distancia entre los ojos del observador hasta la de los espejos grandes.",
+            "why": "Comprueba el ángulo sobre el que descansa todo lo demás: el ángulo de las líneas de visión hacia la casa, 3094″ o 0,859°.",
+            "step": "El ángulo con que las dos líneas de visión se encuentran en la cosa es el ángulo con que desde la cosa se ve el tramo entre los puntos de vista: el diámetro angular, con b = 3 m como d y D = 200 m."
+          },
+          "step": {
+            "title": "Solo los ojos, 6 m: 8 cm",
+            "setting": "Sin espejos, agudeza estereoscópica de 30″, el poste a 6 m.",
+            "reads": "Para la distancia media entre los ojos de 6,5 cm, una distancia de 6 m y una agudeza estereoscópica típica de medio minuto de arco, la profundidad apenas visible es de 8 cm.",
+            "why": "Comprueba la menor profundidad visible con el ejemplo resuelto de la fuente: 7,95 cm según su fórmula; la página calcula con los ángulos exactos."
+          },
+          "farthest": {
+            "title": "Profundidad a simple vista: hasta 447 m",
+            "setting": "Sin espejos, agudeza estereoscópica de 30″, el campanario a 800 m.",
+            "reads": "Al menos el 80 % de las personas ve profundidad con una disparidad de 30 segundos de arco. Los ojos están a unos 6,5 cm. Para cosas lejanas el ángulo es δ ≈ d/D.",
+            "why": "Comprueba hasta dónde llega la visión estereoscópica sin espejos: 446,9 m. Más allá desaparece la diferencia entre las dos imágenes.",
+            "step": "Una cosa resalta frente al horizonte mientras su ángulo b/D sea al menos la agudeza estereoscópica η: D_max = b/η = 0,065 m / (30 · π/648 000) = 446,9 m."
+          },
+          "reach": {
+            "title": "Profundidad a través de los espejos: hasta 20,6 km",
+            "setting": "Los espejos a 3 m uno del otro, agudeza estereoscópica de 30″, la montaña a 10 km.",
+            "reads": "Cuanto mayor es la distancia entre los dos espejos grandes, más lejos muestra el instrumento las formas en relieve de las cosas.",
+            "why": "Comprueba el alcance con el aparato: 20 626 m, 46 veces más lejos que a simple vista.",
+            "step": "El mismo paso con b = 3 m: D_max = b/η = 3 m / (30 · π/648 000) = 20 626 m."
+          },
+          "house": {
+            "title": "La casa como juguete: 26 cm",
+            "setting": "Los espejos a 3 m uno del otro, la casa a 200 m, de 12 m de alto.",
+            "reads": "El observador cree ver una maqueta reducida del paisaje, cuyas dimensiones son a las del paisaje como la distancia entre los ojos del observador a la distancia entre los dos puntos de toma. A través del telestereoscopio el paisaje parece una maqueta reducida.",
+            "why": "Comprueba el tamaño que el cerebro da a la casa: 12 m · 65 mm / 3 m = 0,26 m. La página lo calcula a partir del ángulo, la distancia a la que el cerebro pone la casa y su tamaño angular."
+          },
+          "disparity": {
+            "title": "46 veces más disparidad",
+            "setting": "Los espejos a 3 m uno del otro, la casa a 200 m y el campanario a 800 m.",
+            "reads": "Con dos cámaras niveladas, el desplazamiento del mismo punto entre las dos imágenes es d = k/z, donde k es la distancia entre las cámaras por la distancia del objetivo a la imagen. Disparidad y distancia son inversamente proporcionales.",
+            "why": "Comprueba que los espejos aumentan la disparidad entre la casa y el campanario en b/e = 46,15; la página calcula con los ángulos exactos, 46,15 con cuatro cifras.",
+            "step": "El desplazamiento es proporcional a la distancia entre las cámaras, y también la diferencia de los desplazamientos de dos puntos. Con 3 m en lugar de 65 mm se hace 3/0,065 = 46,15 veces mayor."
+          }
+        }
+      },
+      "symbols": {
+        "depth_gamma": "ángulo entre las dos líneas de visión",
+        "depth_b": "distancia entre los puntos de vista",
+        "depth_D": "distancia de la cosa",
+        "depth_dgamma": "agudeza estereoscópica, en minutos de arco",
+        "depth_c": "minutos de arco en un radián, 3437,75",
+        "depth_a": "distancia entre los ojos, 6,5 cm",
+        "depth_z": "distancia de la varilla fija o de la cosa",
+        "depth_dz": "profundidad apenas visible",
+        "depth_Dmax": "mayor distancia a la que se ve profundidad",
+        "depth_eta": "agudeza estereoscópica, 30″",
+        "depth_hs": "altura que la cosa parece tener",
+        "depth_h": "altura real de la cosa",
+        "depth_e": "distancia entre los ojos, 65 mm",
+        "depth_delta": "disparidad entre dos cosas a través de los espejos y solo con los ojos",
+        "depth_d": "desplazamiento de un punto entre las dos imágenes",
+        "depth_k": "distancia entre las cámaras por la distancia del objetivo a la imagen"
+      }
+    }
+  }
+}

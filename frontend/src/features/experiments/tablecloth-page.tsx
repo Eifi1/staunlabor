@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/tablecloth";
 import { ExhibitFrame } from "./exhibit-frame";
 import { startsRunning, useRunning } from "./play";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
@@ -75,6 +76,7 @@ export function TableclothPage() {
   return (
     <ExhibitFrame
       exhibit="tablecloth"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.tablecloth.at.setup")}</p>

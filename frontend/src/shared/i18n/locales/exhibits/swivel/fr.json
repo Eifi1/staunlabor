@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "swivel": {
+      "front_view": "La personne sur la chaise vue de face, tenant la roue par son axe ; la vue tourne avec la chaise",
+      "top_view": "La chaise vue d’en haut, avec la personne et la roue ; les repères au sol restent immobiles",
+      "at": {
+        "sit": "Une chaise tourne librement sur sa colonne. On s’y assoit et on tient une roue de vélo par deux poignées aux bouts de son axe ; quelqu’un lance la roue à la main, l’axe vertical.",
+        "tilt": "Penchez l’axe sur le côté et la chaise se met à tourner. La roue à l’envers, elle tourne plus vite encore ; ramenez la roue et la chaise s’arrête de nouveau – presque."
+      },
+      "play": {
+        "title": "Sur la chaise tournante",
+        "hint": "Saisissez la poignée du haut et penchez l’axe, ou retournez la roue avec le bouton. La chaise tourne dès que la rotation de la roue ne pointe plus vers le haut.",
+        "turn_over": "Retourner",
+        "tilt": "Inclinaison de l’axe",
+        "tilt_hint": "Où les mains amènent l’axe, de vertical (0°) à l’envers (180°) ; un demi-tour par seconde au plus.",
+        "reach": "Roue devant le corps",
+        "reach_hint": "De la colonne au moyeu : près de la poitrine, ou tenue à bras tendus. Ramenez-la vers vous pendant que la chaise tourne, et elle tourne plus vite.",
+        "spin": "Rotation de la roue",
+        "spin_hint": "Tours par seconde, réglés avant de s’asseoir : une nouvelle rotation repart du repos.",
+        "caption": "À gauche, de face, la vue tourne avec la chaise ; à droite, d’en haut, le sol reste immobile. Le point coloré est le bout d’un rayon.",
+        "verdict": "Roue retournée, la chaise tourne à {{flip}} tour par seconde, dans le sens où tournait la roue au départ – un peu plus de deux fois plus vite qu’avec l’axe horizontal ({{level}})."
+      },
+      "figures": {
+        "turn": "Rotation de la chaise",
+        "per_s": "par s",
+        "tilt": "Inclinaison",
+        "torque": "Couple dans les mains",
+        "push": "Couple sur la chaise",
+        "chair_share": "Moment cinétique de la chaise",
+        "wheel_up": "Celui de la roue, vers le haut",
+        "wheel_inertia": "Moment d’inertie de la roue",
+        "wheel_momentum": "Moment cinétique de la roue",
+        "chair_inertia": "Moment d’inertie de la chaise",
+        "stops": "Retournée, s’arrête après"
+      },
+      "chart": {
+        "hint": "La rotation de la chaise en fonction de l’inclinaison, depuis le repos et sans frottement, pour la place de la roue réglée plus haut ; le trait marque l’inclinaison actuelle.",
+        "turn": "Rotation de la chaise",
+        "tilt": "Inclinaison",
+        "now": "maintenant",
+        "time": "Temps"
+      },
+      "change": {
+        "title": "Modifier l’exposition",
+        "hint": "Les valeurs de l’exposition ne sont pas publiées ; on suppose une roue de 28 pouces à jante lestée et une personne assise d’environ 70 kg. Chaque modification repart du repos.",
+        "rim": "Masse de la jante",
+        "rim_hint": "La jante avec son pneu, comme un anneau mince ; rayons et moyeu sont laissés de côté.",
+        "seated": "Chaise et personne assise",
+        "seated_hint": "Leur moment d’inertie autour de la colonne, sans les bras. Supposé : nous n’avons trouvé aucune mesure d’une personne assise autour de la verticale.",
+        "friction": "Frottement du palier",
+        "friction_hint": "Un couple constant contre la rotation de la chaise, supposé ; il ne la fait jamais tourner en arrière."
+      },
+      "model": {
+        "intro": "Le palier de la chaise retient la colonne contre toute poussée, sauf contre la rotation. Autour de la verticale, seul son petit frottement agit de l’extérieur : le moment cinétique autour de la verticale reste donc ce qu’il était.",
+        "kept": "Le moment cinétique autour de la verticale a deux parts : la rotation de la chaise avec tout ce qu’elle porte, et la part de la rotation de la roue qui pointe vers le haut. Ce que l’une perd, l’autre le gagne.",
+        "wheel": "Le moment cinétique de la roue est le long de son axe : la jante, un anneau mince, a autour de lui le moment d’inertie m·r². Son palier est supposé libre, la rotation autour de l’axe reste donc ; les mains ne font que tourner sa direction.",
+        "chair": "Ce qui tourne avec la chaise : la chaise avec la personne assise (supposée), chaque bras comme une tige de l’épaule au moyeu, la roue portée devant, et la rotation propre de la roue penchée autour de la verticale, qui n’est pas le long de son axe : la moitié de m·r², d’autant plus qu’elle est penchée.",
+        "turn": "Partie du repos avec l’axe vertical, la chaise tourne selon la seule inclinaison : pas du tout à la verticale, un peu moins de la moitié de sa vitesse maximale à l’horizontale, et au plus vite à l’envers, quand elle a deux fois le moment cinétique de la roue.",
+        "hands": "Pencher l’axe, c’est tourner la direction de la rotation, et cela demande un couple des mains. Sa part verticale est la poussée que la chaise reçoit en retour : nulle au début, entière avec l’axe horizontal.",
+        "left_out": "Laissés de côté : les rayons et le moyeu, le palier de la roue, le mouvement propre des bras en penchant, l’écart des poignées au moyeu, l’air. Tant que la chaise emporte la roue penchée en rond, les mains sentent en plus un couple transversal ; l’affichage le laisse de côté."
+      },
+      "symbols": {
+        "Lz": "moment cinétique autour de la verticale",
+        "Ic": "moment d’inertie de ce qui tourne avec la chaise",
+        "Omega": "la rotation de la chaise",
+        "Iw": "le moment d’inertie de la roue autour de son axe",
+        "omega": "la rotation de la roue",
+        "theta": "l’inclinaison de l’axe depuis la verticale",
+        "m": "la masse de la jante",
+        "r": "le rayon de la jante",
+        "n": "les tours par seconde de la roue",
+        "I0": "la chaise et la personne assise, sans les bras",
+        "ma": "la masse d’un bras",
+        "s": "à quelle distance chaque épaule est sur le côté de la colonne",
+        "d": "à quelle distance le moyeu est devant la colonne",
+        "tau": "le couple qui tourne l’axe",
+        "theta_dot": "la vitesse à laquelle l’axe est penché",
+        "tau_z": "sa part verticale, la poussée sur la chaise",
+        "Omega_flip": "la rotation de la chaise, roue retournée",
+        "h": "la part de la chaise dans le moment cinétique, son moment d’inertie fois sa rotation",
+        "tau_f": "le couple de frottement du palier",
+        "dt": "la durée d’une image"
+      },
+      "sweet": {
+        "flip": "À l’envers, la rotation de la roue pointe vers le bas : la chaise doit fournir le double de ce qui pointait vers le haut. Dans ce montage, elle tourne à {{flip}} tour par seconde, à {{level}} avec l’axe horizontal – roue retournée, donc {{ratio}} fois plus vite. Un peu plus du double, car à l’horizontale le diamètre propre de la roue tourne aussi avec la chaise.",
+        "formula": "Retournée depuis le repos : deux fois le moment cinétique de la roue, réparti sur tout ce qui tourne avec la chaise.",
+        "hands": "La rotation n’est pas gratuite. Retourner la roue en une seconde demande {{torque}} N·m dans les mains, et la chaise qui tourne a {{energy}} J d’énergie. Elle ne peut venir que des muscles de la personne, car la roue tourne aussi vite qu’avant.",
+        "replay_free": "Le graphique : retournée après une seconde, tenue dix secondes, ramenée. Sans frottement dans le palier, la chaise garde sa rotation tant que la roue reste retournée, et s’arrête exactement quand la roue est de nouveau verticale.",
+        "replay": "Le graphique : retournée après une seconde, tenue dix secondes, ramenée. Entre-temps, le palier a pris à la chaise un peu de moment cinétique ; ramenée, elle ne s’arrête donc pas : elle tourne en arrière à {{back}} tour par seconde, jusqu’à ce que le frottement l’arrête. Retournée et tenue, elle s’arrêterait après {{stops}} s."
+      },
+      "computed": {
+        "system": "Il n’y a pas d’équation différentielle à résoudre pour la rotation : ce qui se conserve donne directement la rotation de la chaise à chaque inclinaison. Seul le frottement du palier agit dans le temps, et un couple constant prend chaque seconde autant à la part de la chaise, jusqu’à ce qu’elle soit nulle – c’est exact. La page fait un pas par image, un soixantième de seconde :",
+        "step": "La part de la chaise dans le moment cinétique, ce que le palier en laisse, le moment cinétique après le pas, et la rotation de la chaise.",
+        "hands": "Les mains tournent l’axe vers l’inclinaison demandée, un demi-tour par seconde au plus : une roue retournée en une seconde, et le couple dans les mains est le couple gyroscopique de cette vitesse.",
+        "check": "Le même pas tourne en Python (le moteur de calcul) et dans le navigateur ; les deux doivent donner les mêmes nombres, et les vérifications ci-dessous font tourner la boucle du moteur au pas de la page."
+      }
+    },
+    "checks": {
+      "cases": {
+        "swivel": {
+          "wheel": {
+            "title": "Le moment cinétique de la roue",
+            "setting": "La roue de la page : 2 kg de jante à 33 cm, trois tours par seconde.",
+            "reads": "La jante, un anneau mince, a m·r² autour de son axe ; multiplié par la rotation, c’est le moment cinétique le long de l’axe.",
+            "why": "Vérifie le nombre sur lequel repose tout le reste : 4,11 kg·m²/s."
+          },
+          "flip": {
+            "title": "Retournée : le double de la roue",
+            "setting": "Depuis le repos, la roue verticale, retournée en une seconde ; pas de frottement dans le palier.",
+            "reads": "Verticale, la roue porte tout le moment cinétique ; à l’envers, le sien pointe dans l’autre sens, et la chaise reprend donc le double de celui de la roue.",
+            "why": "Vérifie la boucle de la page par rapport au résultat du manuel : 2,58 rad/s, 0,41 tour par seconde. Le moment d’inertie de la chaise est sommé ici, les bras avec le théorème de Huygens.",
+            "step": "La première source donne le double ; la deuxième, qu’une somme se conserve là où aucun couple n’agit – ici autour de la verticale, car le palier ne peut pas tourner la chaise ; la troisième, la tige autour de son milieu, déplacée à la colonne ; la quatrième, l’anneau."
+          },
+          "level": {
+            "title": "Penchée à l’horizontale",
+            "setting": "Depuis le repos, l’axe penché à l’horizontale en une demi-seconde ; sans frottement.",
+            "reads": "À l’horizontale, rien de la rotation ne pointe vers le haut : la chaise a tout. La roue horizontale tourne aussi avec la chaise autour de son propre diamètre, ½·m·r².",
+            "why": "Vérifie la rotation de la chaise avec l’axe horizontal, 1,25 rad/s : un peu moins de la moitié de celle après le retournement, comme le dit la page.",
+            "step": "Aucune source ne traite l’inclinaison à mi-chemin ; la part verticale conservée (les deux premières sources) et l’anneau autour d’un diamètre (la troisième) la donnent."
+          },
+          "push": {
+            "title": "La poussée avec l’axe horizontal",
+            "setting": "Retournée en une seconde, sans frottement : l’axe tourné à un demi-tour par seconde.",
+            "reads": "Tourner la direction de la rotation à θ̇ demande τ = θ̇·L ; avec l’axe horizontal, il agit tout entier autour de la verticale, et la chaise le reçoit.",
+            "why": "Vérifie la poussée que la boucle donne à la chaise avec l’axe horizontal : 12,9 N·m.",
+            "step": "Le τ = Ω × L de Tatum vaut pour une toupie tournée autour de la verticale ; ici l’axe est tourné en travers, Ω ⊥ L, donc τ = θ̇·L, et avec l’axe horizontal il pointe vers le haut."
+          },
+          "bearing": {
+            "title": "Ce que prend le palier",
+            "setting": "Retournée en une seconde et tenue, 0,1 N·m de frottement dans le palier.",
+            "reads": "Le couple du palier prend chaque seconde autant de moment cinétique : dix secondes après le début du retournement, la chaise a deux fois le moment cinétique de la roue, moins dix secondes de couple de frottement.",
+            "why": "Vérifie la lente baisse de la rotation sur la page : 2,27 rad/s après dix secondes, au lieu de 2,58.",
+            "step": "La première source donne dL/dt = Στ ; le frottement du palier est le seul couple autour de la verticale, et il agit dès le premier pas du retournement, quand la chaise commence à tourner."
+          }
+        }
+      },
+      "symbols": {
+        "swivel_L": "le moment cinétique de la roue le long de son axe",
+        "swivel_I": "le moment d’inertie de la jante autour de son axe",
+        "swivel_omega": "la rotation de la roue",
+        "swivel_m": "la masse de la jante",
+        "swivel_r": "le rayon de la jante",
+        "swivel_n": "les tours par seconde de la roue",
+        "swivel_Omega": "la rotation de la chaise",
+        "swivel_Ic": "ce qui tourne avec la chaise, l’axe vertical",
+        "swivel_I0": "la chaise et la personne assise, sans les bras",
+        "swivel_ma": "la masse d’un bras",
+        "swivel_l": "la longueur d’un bras, de l’épaule au moyeu",
+        "swivel_s": "à quelle distance chaque épaule est sur le côté de la colonne",
+        "swivel_d": "à quelle distance le moyeu est devant la colonne",
+        "swivel_tau": "la poussée sur la chaise",
+        "swivel_theta_dot": "la vitesse à laquelle l’axe est tourné",
+        "swivel_tauf": "le couple de frottement du palier",
+        "swivel_t": "le temps depuis le début du retournement"
+      }
+    }
+  }
+}

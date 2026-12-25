@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "penrose": {
+      "at": {
+        "pieces": "Ante usted hay piezas de dos formas: la cometa, un cuadrilátero con los ángulos 72°, 72°, 72° y 144°, y el dardo, con 36°, 72°, 36° y 216°. Ambas tienen las mismas dos longitudes de lado; la larga es 1,618 veces la corta.",
+        "lay": "Con ellas se puede colocar un suelo que sigue sin huecos para siempre, pero nunca de modo que un desplazamiento lo haga coincidir consigo mismo. Aquí el trozo no crece a mano: cada pieza se corta en cometas y dardos más pequeños, una y otra vez.",
+        "count": "Después de cada corte, cuente las cometas y los dardos."
+      },
+      "view_patch": "El trozo de suelo de cometas y dardos, visto desde arriba",
+      "play": {
+        "title": "Cortar y contar",
+        "hint": "Empiece con el sol o la estrella y corte paso a paso. Cada corte hace cada pieza 1,618 veces más pequeña; el contorno se mantiene.",
+        "start": "Inicio",
+        "starts": {
+          "sun": "Sol (5 cometas)",
+          "star": "Estrella (5 dardos)"
+        },
+        "cut": "Cortar",
+        "join": "Recomponer",
+        "steps": "Cortes",
+        "steps_hint": "La página empieza con el sol cortado tres veces. Hasta siete cortes: entonces son 9870 medias piezas.",
+        "marks": "Sobre las piezas",
+        "marks_of": {
+          "none": "Nada",
+          "arcs": "Arcos",
+          "halves": "Mitades"
+        },
+        "figure": "Marcar vértices",
+        "figures": {
+          "none": "Ninguno",
+          "sun": "Sol",
+          "star": "Estrella",
+          "ace": "As",
+          "deuce": "Dos",
+          "jack": "Sota",
+          "queen": "Reina",
+          "king": "Rey"
+        },
+        "zoom": "Aumento",
+        "zoom_hint": "Amplía el centro. Tras siete cortes cada pieza mide 1/29 de su tamaño inicial.",
+        "caption_none": "En el borde hay medias piezas; cuentan como mitad.",
+        "caption_arcs": "Los arcos de Penrose: dos en cada pieza, y deben continuar a través de cada arista. Así imponen las reglas de colocación; los cortes las cumplen por sí solos.",
+        "caption_halves": "En trazos, los ejes: cada pieza son dos triángulos, y la página corta triángulos, no piezas.",
+        "kites": "Cometas",
+        "darts": "Dardos",
+        "ratio": "Cometas por dardo",
+        "rim": "Mitades en el borde",
+        "side": "Lado, respecto al inicio",
+        "share": "Superficie de las cometas",
+        "vertices": "Vértices interiores",
+        "ringed": "De ellos {{name}}",
+        "status": {
+          "sun": "El sol: cinco cometas con las puntas en el centro, todavía ningún dardo.",
+          "star": "La estrella: cinco dardos con las puntas en el centro, todavía ninguna cometa.",
+          "cut": "Cortes: {{steps}}. {{kites}} cometas y {{darts}} dardos, {{ratio}} cometas por dardo (φ = {{phi}})."
+        }
+      },
+      "trick": {
+        "sun": "Desde el sol",
+        "star": "Desde la estrella",
+        "axis_ratio": "Cometas por dardo",
+        "axis_cuts": "Cortes",
+        "caption": "Cometas por dardo tras cada corte: desde el sol por arriba, desde la estrella por abajo, ambas hacia φ = 1,618."
+      },
+      "model": {
+        "intro": "Ambas piezas son dos triángulos que llevan el nombre de Raphael Robinson: la cometa, dos agudos (36°, 72°, 72°) unidos a lo largo de su eje; el dardo, dos obtusos (36°, 36°, 108°). En ambas, los lados largos y cortos guardan la razón áurea.",
+        "golden": "La razón áurea: el número cuyo cuadrado es una unidad mayor que él mismo.",
+        "tiles": "La cometa tiene los ángulos 72°, 72°, 72° y 144°; el dardo, 36°, 72°, 36° y 216°. Con el lado largo L, la cometa tiene la superficie 0,5878·L² y el dardo 0,3633·L².",
+        "areas": "La superficie de la cometa es φ veces la del dardo.",
+        "cut": "Un corte divide cada triángulo en otros más pequeños, cada uno 1/φ del tamaño: media cometa en dos medias cometas y medio dardo, medio dardo en media cometa y medio dardo. Las dos medias cometas que salen de una media cometa forman juntas una entera.",
+        "substitution": "Las medias cometas y los medios dardos tras el siguiente corte, a partir de los anteriores.",
+        "fibonacci": "Tras n cortes: la n-ésima potencia de la matriz, todo números de Fibonacci. El sol empieza con diez medias cometas, la estrella con diez medios dardos.",
+        "limit": "Con cada corte ambos números crecen aproximadamente φ² veces, 2,618 veces, y su razón se acerca cada vez más a φ.",
+        "eigen": "Al vector (φ, 1) la matriz solo lo estira, por φ². Por eso la razón entre medias cometas y medios dardos tiende a φ, se empiece con el sol o con la estrella.",
+        "vertices": "Donde se juntan las piezas, sus ángulos suman 360°. En el interior solo hay siete maneras de hacerlo, cada una con un apodo: sol (5 cometas), estrella (5 dardos), as (2 cometas, 1 dardo), dos (2 y 2), sota (3 y 2), reina (4 y 1) y rey (2 y 3). En la muesca de cada dardo caben exactamente dos cometas: forman un as. Tras cinco cortes del sol hay 681 vértices en el interior, todos de estas siete clases. En el centro se alternan sol y estrella: tras un corte hay allí una estrella, tras dos de nuevo un sol."
+      },
+      "computed": {
+        "system": "La página no necesita un bucle temporal: corta triángulos, hasta siete veces, en su navegador con los mismos pasos que el motor de cálculo de la página. Media cometa está dada por su cabeza A, su vértice lateral B y su cola C; medio dardo, por su muesca P, su punta Q y su ala R.",
+        "cut": "Los vértices nuevos: p y w dividen los lados de media cometa, s el lado largo de medio dardo. De ellos salen el medio dardo (p, A, w) y las medias cometas (B, w, p) y (B, w, C); del medio dardo, la media cometa (Q, P, s) y el medio dardo (s, R, P).",
+        "exact": "Cada vértice es una suma de múltiplos enteros de las diez direcciones del sol, separadas 36°. Como también 1/φ se puede escribir así, la página calcula solo con números enteros y encuentra el mismo vértice exactamente; solo para dibujar se convierte en x e y.",
+        "vertices": "Para cada vértice, la página suma los ángulos de los triángulos que hay allí, en pasos de 36°. Si suman 360°, el vértice está en el interior, y el número de cometas y dardos allí fija su clase. En el borde suman menos.",
+        "eigen": "Los números obedecen a una recursión lineal: cada corte multiplica el vector de medias piezas por la misma matriz. Su autovalor mayor, φ², fija el crecimiento; su autovector (φ, 1), la razón; el menor, 1/φ², hace que la distancia a ella se reduzca.",
+        "left_out": "Omitido: un suelo colocado a mano, con sus callejones sin salida (colocado solo según las reglas, un trozo puede atascarse; los cortes colocan bien cada pieza); los rombos, la tercera forma de Penrose, y las rejillas de De Bruijn de cinco familias de rectas paralelas, otro camino hacia los mismos mosaicos; y todo mosaico que no crezca del sol o de la estrella."
+      },
+      "sweet": {
+        "trick": "Cada media cometa se convierte en dos medias cometas y medio dardo; cada medio dardo, en media cometa y medio dardo. Así, k medias cometas y d medios dardos se convierten en 2k + d y k + d. Desde el sol son 10, 20, 50, 130, 340, 890 medias cometas, cada número un número de Fibonacci por diez.",
+        "numbers": "La razón entre dos números de Fibonacci consecutivos tiende a la razón áurea. Tras cinco cortes del sol hay 445 cometas y 275 dardos, 1,6182 cometas por dardo, solo un 0,009 % por encima de φ; cada corte más reduce la distancia 6,85 veces. Desde la estrella la razón se acerca por abajo: 1,6176 tras cinco cortes.",
+        "never": "Por eso el dibujo nunca se repite: un suelo que un desplazamiento hace coincidir consigo mismo está hecho de celdas idénticas, y la razón entre sus piezas es la de una celda, una fracción de números enteros. φ no es una fracción así."
+      },
+      "symbols": {
+        "phi": "razón áurea, 1,618…",
+        "AK": "superficie de una cometa",
+        "AD": "superficie de un dardo",
+        "L": "lado largo de las piezas (en cualquier unidad de longitud)",
+        "kn": "medias cometas tras n cortes",
+        "dn": "medios dardos tras n cortes",
+        "n": "número de cortes",
+        "M": "matriz de sustitución: la columna 1 es lo que da media cometa, la columna 2 lo que da medio dardo",
+        "F": "números de Fibonacci: 1, 1, 2, 3, 5, 8, …",
+        "phi2": "crecimiento por corte, el autovalor mayor de M",
+        "ratio": "medias cometas por medio dardo",
+        "ABC": "media cometa: cabeza, vértice lateral, cola",
+        "PQR": "medio dardo: muesca, punta, ala",
+        "pws": "los vértices nuevos",
+        "z": "un vértice como número complejo, el centro en cero, el primer lado largo 1",
+        "abcd": "números enteros",
+        "zeta": "el paso de 36°, de módulo 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "penrose": {
+          "sun_five": {
+            "title": "Sol, cortado cinco veces: 89/55",
+            "setting": "El sol, cortado cinco veces.",
+            "reads": "Wikipedia: el número de cometas y dardos tras la n-ésima iteración lo fija la n-ésima potencia de la matriz de sustitución, con los números de Fibonacci F_(2n+1), F_(2n) y F_(2n−1); por eso la razón entre cometas y dardos se aproxima a la razón áurea. Una cometa se descompone en dos cometas y dos medios dardos; un dardo, en una cometa y dos medios dardos. El sol es uno de los dos vértices alrededor de los cuales un mosaico puede tener simetría quíntuple.",
+            "why": "Comprueba el recuento de la página: sus cortes, calculados triángulo a triángulo, dan 890 medias cometas y 550 medios dardos. A mano: el sol son diez medias cometas, M⁵ las convierte en 10·F₁₁ = 890 y 10·F₁₀ = 550; 890/550 = 89/55 = 1,6181818. Media pieza más o menos lo movería en 2·10⁻³."
+          },
+          "star_five": {
+            "title": "Estrella, cortada cinco veces: 55/34",
+            "setting": "La estrella, cortada cinco veces.",
+            "reads": "Wikipedia: el número de cometas y dardos tras la n-ésima iteración lo fija la n-ésima potencia de la matriz de sustitución, con números de Fibonacci. La estrella es el otro vértice alrededor del cual un mosaico puede tener simetría quíntuple.",
+            "why": "Comprueba lo mismo desde la estrella, que empieza con diez medios dardos: M⁵ los convierte en 10·F₁₀ = 550 medias cometas y 10·F₉ = 340 medios dardos, 55/34 = 1,6176471, esta vez por debajo de φ. Medio dardo más o menos lo movería en 3·10⁻³."
+          },
+          "golden": {
+            "title": "Cortado siete veces, a través de los rombos de De Bruijn: φ",
+            "setting": "El sol, cortado siete veces.",
+            "reads": "De Bruijn: de un mosaico de rombos sale un mosaico de cometas y dardos; el rombo grueso se convierte en un dardo y dos medias cometas, el delgado en dos medias cometas. Austin: por cada rombo delgado hay τ ≈ 1,618 gruesos, la razón áurea. Wikipedia: en todo mosaico lo bastante grande, la razón entre cometas y dardos se aproxima a la razón áurea.",
+            "why": "Comprueba la razón en el trozo más grande de la página, 6100 medias cometas frente a 3770 medios dardos, 1,6180371, contra φ = 1,6180340. Queda 3,1·10⁻⁶ por encima, 1,9·10⁻⁶ de φ, como dice la fórmula de Binet para F₁₅/F₁₄; se permite 10⁻⁵. Media pieza más o menos la movería en 2·10⁻⁴.",
+            "step": "Ninguna de las fuentes calcula las cometas por dardo a partir de los rombos. El paso: cada rombo grueso da un dardo y una cometa (dos mitades), cada delgado una cometa. Con τ gruesos por cada delgado hay τ + 1 cometas por τ dardos, es decir, 1 + 1/τ = τ cometas por dardo, pues τ² = τ + 1."
+          },
+          "area": {
+            "title": "Cometa entre dardo: φ",
+            "setting": "El sol, tal como empieza.",
+            "reads": "Wikipedia: los lados largos y cortos guardan la razón φ = (1 + √5)/2; la superficie del triángulo de Robinson mayor es a la del menor como φ : 1, y por eso también la de la cometa a la del dardo. La cometa tiene los ángulos 72°, 72°, 72° y 144°; el dardo, 36°, 72°, 36° y 216°.",
+            "why": "Comprueba los vértices de la página: las superficies, calculadas como sumas de triángulos a partir de los vértices exactos, son 0,5878 y 0,3633 con el lado largo 1, y su razón 1,6180340, φ con una precisión de 10⁻¹⁴."
+          },
+          "seven": {
+            "title": "Siete clases de vértice",
+            "setting": "El sol, cortado cinco veces.",
+            "reads": "Wikipedia, según Gardner: solo hay siete maneras en que las piezas pueden encontrarse en un vértice; estrella y sol tienen simetría quíntuple, las demás un eje de simetría.",
+            "why": "Comprueba los cortes frente a las reglas de colocación: la página distingue los 681 vértices interiores solo por los ángulos que se juntan allí, sin conocer los nombres de las clases, y encuentra exactamente siete clases. Un corte erróneo traería una octava."
+          },
+          "ace": {
+            "title": "Dos cometas en cada muesca",
+            "setting": "El sol, cortado cinco veces.",
+            "reads": "Wikipedia, según Gardner: las reglas a menudo imponen qué pieza va dónde; así, el vértice cóncavo de cualquier dardo está necesariamente ocupado por dos cometas. Conway llamó a esta figura un as.",
+            "why": "Comprueba las reglas donde imponen una pieza: tras cinco cortes hay 265 muescas en el interior, y en las 265 hay exactamente dos cometas y nada más. Una muesca con la cola de una cometa sería el rombo prohibido y haría la proporción 264/265, 4·10⁻³ de diferencia."
+          }
+        }
+      },
+      "symbols": {
+        "penrose_kn": "medias cometas tras n cortes",
+        "penrose_dn": "medios dardos tras n cortes",
+        "penrose_F": "números de Fibonacci: 1, 1, 2, 3, 5, …",
+        "penrose_k": "cometas",
+        "penrose_d": "dardos",
+        "penrose_thick": "rombos gruesos",
+        "penrose_thin": "rombos delgados",
+        "penrose_tau": "razón áurea (τ en Austin)",
+        "penrose_AK": "superficie de una cometa",
+        "penrose_AD": "superficie de un dardo",
+        "penrose_phi": "razón áurea, 1,618…",
+        "penrose_alpha": "ángulos de las piezas en un vértice",
+        "penrose_ways": "clases de vértice en el interior",
+        "penrose_notches": "muescas de dardos en el interior",
+        "penrose_filled": "de ellas, con dos cometas y nada más"
+      }
+    }
+  }
+}

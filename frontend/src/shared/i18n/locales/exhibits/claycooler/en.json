@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "claycooler": {
+      "at": {
+        "pots": "A small clay pot stands in a large one, with wet sand between them. Vegetables lie in the small one, and a wet cloth covers both. There is no plug.",
+        "play": "Pour water on the sand and wait. How cool do the vegetables get? And what happens when the air is damp?"
+      },
+      "view_scene": "Two clay pots one inside the other, cut open, wet sand between them, vegetables inside; vapour rises from the wall and the cloth",
+      "view_chart": "Temperature of the air, the pot and the vegetables over 48 hours with one filling of water",
+      "view_trick": "Temperature of the wet pot from dry to damp air, in light and in strong wind",
+      "scene": {
+        "hour": "after {{h}} h",
+        "air": "Air",
+        "humidity": "Humidity",
+        "wind": "Wind",
+        "pot": "Pot",
+        "food": "Vegetables",
+        "water": "Water in the sand"
+      },
+      "chart": {
+        "up": "°C",
+        "hours": "hours",
+        "humidity": "humidity in %",
+        "air": "air",
+        "pot": "pot",
+        "food": "vegetables",
+        "wet": "wet thermometer",
+        "calm": "pot in a wind of 0.2 m/s",
+        "windy": "pot in a wind of 5 m/s",
+        "caption": "One filling of water, 48 hours. While the sand is wet the pot stays cool. After that it warms up to the air's temperature again."
+      },
+      "play": {
+        "title": "The pot in the pot",
+        "hint": "Let the two days run. Then compare the desert with the damp heat.",
+        "caption": "The pots cut open. The darker the sand, the more water it holds. The wavy lines are evaporating water: the more of them, the more water leaves.",
+        "desert": "Desert",
+        "damp": "Damp heat",
+        "mild": "Summer day",
+        "hour": "Time since watering",
+        "hour_hint": "At the start the pot and the vegetables are as warm as the air.",
+        "air": "Air temperature",
+        "air_hint": "The pot stands in the shade, and the walls around it are as warm as the air. The model has no day and night.",
+        "humidity": "Humidity",
+        "humidity_hint": "How much water vapour the air holds, compared with the most it can hold at this temperature.",
+        "wind": "Wind",
+        "wind_hint": "How fast the air passes the pot. Indoors it is often less than 1 m/s; 5 m/s is a gentle breeze outside (force 3).",
+        "water": "Water on the sand",
+        "water_hint": "It is poured once, at the start.",
+        "status": {
+          "dry": "The water has been used up since hour {{dry}}. The pot warms up to the air's temperature again; the vegetables are now at {{food}} °C.",
+          "damp": "The air is too damp: little evaporates, and the pot gets at most {{drop}} °C cooler than the air.",
+          "cooling": "Water evaporates and the pot cools. The vegetables are now at {{food}} °C and on their way to {{pot}} °C as long as the sand is wet.",
+          "cold": "Cool: the vegetables are at {{food}} °C, which is {{less}} °C less than the air. It stays like this as long as the sand is wet."
+        },
+        "pot_tile": "The wet pot gets as cool as",
+        "drop_tile": "Cooler than the air by",
+        "wet_tile": "Wet thermometer",
+        "litres_tile": "Water in a day",
+        "dry_tile": "The sand is dry after",
+        "lasts": "The water lasts longer than 48 hours",
+        "coldest_tile": "Coolest vegetables",
+        "from_air_tile": "Heat from the air",
+        "from_walls_tile": "Heat radiated by the surroundings"
+      },
+      "model": {
+        "intro": "Water needs heat to evaporate. The wet clay gives it up and gets colder. But the colder it gets, the more heat flows in from outside, and the less evaporates. At a certain temperature the two are equal. There the pot stays.",
+        "balance": "On the left is the heat the evaporating water takes away. On the right is what comes in from outside: the heat of the passing air and the radiation of the surroundings.",
+        "balance_numbers": "In this page's desert, at 38 °C, 15 % humidity and a wind of 0.5 m/s, that is 27 W from the air and 31 W from radiation. Together they evaporate 2.1 L of water a day. The pot stays at 23.1 °C.",
+        "loss": "How much evaporates depends on the vapour: right above the wet clay the air is full of it, further away it holds less. The larger the difference, the faster water leaves. In damp air it is small.",
+        "loss_numbers": "At 30 °C and 85 % the pot gets only 1.8 °C cooler than the air; at 30 °C and 40 % it is 8.0 °C.",
+        "analogy": "The same air carries heat to the pot and vapour away from it. So one follows from the other: twice as much heat also means twice as much vapour.",
+        "wet": "In this model the pot gets no colder than a wet thermometer. In this page's desert that shows 19.0 °C. The same limit holds for a person who sweats:",
+        "measured": "Real pots cool less than this model. In Mali in 2017 researchers measured such double pots at 6.7 °C below the air in the daily mean, with less than 40 % humidity and daily means of 29 to 37 °C. The model would give 11.2 °C at 33 °C and 25 %. Some of the pots stood in the sun or in a corner without a draught. Besides, the model is wet all over and knows no hot roofs.",
+        "cloth": "The cloth matters: in the same research group's more detailed calculation, 72 % of the cooling is lost with a dry cloth.",
+        "milk": "It is not a refrigerator. MIT D-Lab writes that such coolers are not suitable for things that must stay below 20 °C all the time, such as medicine, meat and dairy products. Tomatoes, aubergines and leafy greens keep longer in it, also because it is damp inside the pot.",
+        "history": "Porous jars that cool their water are very old. The pot in a pot with wet sand was made known in the 1990s by Mohamed Bah Abba in the north of Nigeria. He received a Rolex Award for it in 2001."
+      },
+      "computed": {
+        "system": "For the course of time the browser works with two bodies: the pot with its sand and cloth, and the vegetables inside. Each has the same temperature all through.",
+        "pot": "The pot is warmed by what comes from outside and from the vegetables, and cooled by what the water takes away. To cool it by 1 °C, 86.5 kJ must go. Once there is no water, the last part drops out.",
+        "food": "The vegetables, 3 kg and treated like water, trade heat only with the pot. How easily is assumed: 8 W for each square metre and each degree. So the vegetables lag behind: in this page's desert they are at 28.1 °C after 6 hours and 24.2 °C after 12.",
+        "share": "This is how such a cooler is rated: how much of the way from the air to the wet thermometer does it manage? In this page's desert it is 78 %. For their pots at 1 m/s the researchers calculated some 64 %, this simpler model 85 %.",
+        "solved": "The browser finds the settled state by halving the range it lies in 60 times. It works out the course of time in steps of one minute. After 19.1 hours the 2 L are used up.",
+        "left_out": "Not in the model: day and night, sun, sand that gives up its last water more slowly, dry patches, the opening of the lid, and air that rises or sinks along the pot even without wind. In light wind the calculation is therefore least certain."
+      },
+      "sweet": {
+        "trick": "Hot wind makes the pot colder, not warmer. It does bring more heat, but it carries off more vapour in the same measure. If there were only air and no radiation, the wind would not matter at all: its strength stands on both sides and cancels.",
+        "equation": "Without radiation only this is left. On the left is how much cooler the pot is, on the right how much vapour the air still lacks. The wind no longer appears.",
+        "numbers": "But the radiation of the warm surroundings does not grow with the wind. The harder it blows, the less the radiation counts. In this page's desert the pot gets to 25.1 °C at 0.2 m/s and to 19.7 °C at 5 m/s. That costs water: 6.1 instead of 1.5 L a day.",
+        "caption": "Air of 38 °C, dry on the left, damp on the right. In dry air the pot is far below the air; in damp air the gap closes. The dot is this page's desert.",
+        "chill": "Wind takes heat from dry skin too; in winter one feels it:"
+      },
+      "symbols": {
+        "mdot": "water that evaporates in a second",
+        "L": "heat a kilogram of water needs to evaporate",
+        "h": "heat the wind brings to a square metre for each degree",
+        "A": "wet surface, 0.43 m²",
+        "T": "temperature of the air; in kelvin for the radiation",
+        "Tp": "temperature of the pot; in kelvin for the radiation",
+        "eps": "how well clay radiates, 0.775 of at most 1",
+        "sigma": "radiation constant, 5.67 · 10⁻⁸",
+        "hm": "how fast the air carries the vapour away",
+        "rhos": "vapour in a cubic metre of saturated air, depending on temperature",
+        "phi": "humidity as a share",
+        "rho": "density of the air, 1.2",
+        "cp": "heat that warms a kilogram of air by 1 °C, 1007",
+        "Le": "Lewis number: how much faster heat spreads in air than vapour, 0.82",
+        "C": "heat that warms the pots and the sand by 1 °C",
+        "Cf": "heat that warms the vegetables by 1 °C, 12.6 kJ",
+        "Tf": "temperature of the vegetables",
+        "t": "time",
+        "Q": "heat that comes from outside",
+        "G": "heat between vegetables and pot for each degree, 1.4",
+        "eta": "share of the way covered",
+        "Tw": "temperature of the wet thermometer"
+      }
+    },
+    "checks": {
+      "cases": {
+        "claycooler": {
+          "wet": {
+            "title": "As cool as wet clay can get at most",
+            "setting": "Air of 32 °C with 15 % humidity.",
+            "reads": "Wikipedia: such air may be cooled to nearly 16 °C by evaporation.",
+            "why": "Checks the wet thermometer, the pot's limit: 15.5 °C. The source rounds; 3.5 % is allowed."
+          },
+          "kharkiv": {
+            "title": "A pot that was measured",
+            "setting": "Air of 18 °C with 55 % humidity, a wind of 1 m/s, 0.8 L of water.",
+            "reads": "Luniachek and colleagues (Kharkiv, 2017): after five hours their pot was at 13.5 °C, 4.5 °C cooler than the room, and went on cooling slowly. Their pot was narrower and taller than the page’s, and they added water every half hour.",
+            "why": "Checks the settled state against a measurement: 4.5 °C. The closeness is partly luck: they did not measure the draught but estimated 1 ± 0.7 m/s. Over that range the model gives 3.8 to 4.8 °C, so 16 % is allowed."
+          },
+          "water": {
+            "title": "Water for a day",
+            "setting": "Air of 31 °C with 30 % humidity, a wind of 1 m/s.",
+            "reads": "Rehman and colleagues (2020): in their tested calculation a pot-in-pot in Mali uses 1.96 L a day.",
+            "why": "Checks how much evaporates: 1.77 L. The air is the middle of the range the source gives for one of its pots; it does not give its wind, and 1 m/s is assumed. 12 % is allowed."
+          },
+          "pot": {
+            "title": "The pot in the desert",
+            "setting": "Air of 38 °C with 15 % humidity, a wind of 0.5 m/s.",
+            "reads": "Rehman and colleagues (2020), equations 4 and 5 and table 1: how much evaporates and what the pot is like. Churchill and Bernstein: how much heat the wind brings to a cylinder.",
+            "why": "Checks the page's answer: 23.1 °C.",
+            "step": "One looks for the temperature at which the heat of the evaporating water equals the heat from the air and from radiation. For one square metre, both sides are 137 W at 23.1 °C."
+          },
+          "litres": {
+            "title": "Water in the desert",
+            "setting": "Air of 38 °C with 15 % humidity, a wind of 0.5 m/s.",
+            "reads": "Rehman and colleagues (2020), equations 4 and 5: how much evaporates. Table 1: the size of the pot.",
+            "why": "Checks the way from the temperature to the water: 2.06 L a day.",
+            "step": "At 23.1 °C, 0.0559 g evaporates from a square metre each second. Times 0.426 m² and 86 400 seconds that is 2.06 kg, or 2.06 L."
+          },
+          "store": {
+            "title": "What clay and sand store",
+            "setting": "This page's pot, without vegetables.",
+            "reads": "Rehman and colleagues (2020), table 1: radius, height, density and heat capacity of each layer.",
+            "why": "Checks how sluggish the pot is: 86.5 kJ for 1 °C. How long the cooling takes depends on it.",
+            "step": "Each layer is a cylinder without the next one inside. Inner pot 6.2 kJ, sand 41.4 kJ, outer pot 39.0 kJ, together 86.5 kJ."
+          }
+        }
+      },
+      "symbols": {
+        "claycooler_mdot": "water that evaporates in a second",
+        "claycooler_L": "heat a kilogram of water needs to evaporate",
+        "claycooler_h": "heat the wind brings to a square metre for each degree",
+        "claycooler_A": "wet surface, 0.43 m²",
+        "claycooler_T": "temperature of the air; in kelvin for the radiation",
+        "claycooler_Tp": "temperature of the pot; in kelvin for the radiation",
+        "claycooler_eps": "how well clay radiates, 0.775 of at most 1",
+        "claycooler_sigma": "radiation constant, 5.67 · 10⁻⁸",
+        "claycooler_hm": "how fast the air carries the vapour away",
+        "claycooler_rhos": "vapour in a cubic metre of saturated air, depending on temperature",
+        "claycooler_phi": "humidity as a share",
+        "claycooler_Tw": "temperature of the wet thermometer",
+        "claycooler_C": "heat that warms the pots and the sand by 1 °C",
+        "claycooler_r": "vapour per kilogram of dry air",
+        "claycooler_psat": "highest pressure vapour can have at a temperature",
+        "claycooler_beta": "by this much vapour r grows when the air cools by 1 °C: 0.402",
+        "claycooler_rhoi": "density of a layer",
+        "claycooler_ci": "heat that warms a kilogram of the layer by 1 °C",
+        "claycooler_Vi": "volume of the layer"
+      }
+    }
+  }
+}

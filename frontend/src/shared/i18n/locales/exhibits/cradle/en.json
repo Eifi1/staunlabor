@@ -1,0 +1,124 @@
+{
+  "experiments": {
+    "cradle": {
+      "at": {
+        "row": "Five steel balls hang on strings in a row, just touching. Lift the first and let it fall: at the other end the last one flies off, and the three between seem to stand still.",
+        "two": "Let two fall and two fly off. After a while the balls in the middle begin to swing too."
+      },
+      "view": "Newton's cradle from the front: the beam, the strings and the balls",
+      "play": {
+        "title": "Lift and let go",
+        "hint": "Let one ball fall, then two, and count how many fly off at the other end.",
+        "drag_hint": "Or take one of the left balls with the mouse or a finger, pull it up and let go.",
+        "let_go": "Let go",
+        "lifted": "Balls lifted",
+        "spacing": "Between the balls",
+        "spacings": {
+          "touching": "Touching",
+          "gap": "0.1 mm of air"
+        },
+        "angle": "Lifted by",
+        "restitution": "What a collision gives back",
+        "restitution_hint": "About the share of their speed at which two balls part after meeting at 1 m/s. 1 means: nothing lost.",
+        "far": "Energy at the other end",
+        "far_hint": "After the first collision: the share of the energy in as many balls at the other end as were lifted.",
+        "duration": "Length of the collision",
+        "peak": "Largest force",
+        "after": "Speeds after the first collision, left to right: {{speeds}} m/s",
+        "ball": "Ball {{n}}"
+      },
+      "chart": {
+        "widest": "Widest swing",
+        "time": "Time",
+        "caption": "Second by second, each ball's widest swing since it was let go"
+      },
+      "model": {
+        "intro": "Each ball is a pendulum. Two balls push on each other only where they dent each other a little – by Hertz's law, which grows stiffer the deeper the dent.",
+        "hertz": "The force between two balls grows as the dent to the power 3/2; the second factor takes a little energy from the collision.",
+        "brief": "Let a 64 g ball fall from 30° and its collision lasts about 0.2 milliseconds; for that moment the balls press on each other with nearly 900 N – as much as the weight of 90 kg.",
+        "swing": "Each ball swings on its strings and is pushed by its neighbours.",
+        "why": "When balls meet one at a time, momentum and energy are kept, and for equal balls that means: they trade speeds. Two balls at half the speed would have the same momentum but only half the energy."
+      },
+      "symbols": {
+        "f": "the force between two balls",
+        "delta": "how far the two dent each other",
+        "k": "the stiffness of two balls by Hertz",
+        "e_star": "the steel's stiffness: Young's modulus E, Poisson's ratio ν",
+        "r_star": "the effective radius of two equal balls of diameter d",
+        "alpha": "the damping in the steel, set from e at 1 m/s",
+        "e": "the share of the speed a collision gives back",
+        "theta": "the angle of the i-th ball",
+        "l": "the length from the hanging point to the middle of the ball",
+        "m": "the mass of one ball",
+        "g": "the acceleration of gravity",
+        "fi": "the force between the i-th ball and its right-hand neighbour",
+        "v": "the falling ball's speed at the bottom"
+      },
+      "sweet": {
+        "wave": "The balls touch, so they do not meet one after another: the collision runs through the row as a wave. Because Hertz's contact grows stiffer as it dents, the wave stays short and arrives almost whole in the last ball – 97 % of the energy left after the collision, 89 % of what came in: 8 % goes into the dents. The others keep the rest; the first even bounces back a little.",
+        "gap": "With 0.1 mm of air between the balls they meet one at a time again, and the motion comes out as the sum says: 99.9 % of what is left in the last ball. But each hit takes its share, and the last ball carries only 87 % of what came in – less than touching.",
+        "two": "Let two fall and two waves run through the row one behind the other. The last ball flies off at 0.70 m/s, the one before it at 0.49 m/s – not both at the 0.63 m/s the two came in with. Together they still carry 97 % of the energy left after the collisions, 92 % of what came in.",
+        "together": "What stays in the row grows with every collision if the collisions lose a little energy: in the fourth second the middle ball already swings 2.5° wide. If every collision gives everything back (e = 1), it stays nearly still."
+      },
+      "computed": {
+        "system": "Each ball is stepped by Runge–Kutta: a millisecond at a time while all swing free, a microsecond while two touch or are about to. The collision's figures come from the falling balls' first meeting with the hanging ones. When the balls press on each other for long, the page does not always keep up and runs a little slower for a moment. The test holds the largest force between two balls to Hertz's closed form, and checks that with air between the balls exactly one flies off, as fast as the first came in."
+      }
+    },
+    "checks": {
+      "cases": {
+        "cradle": {
+          "one_out": {
+            "title": "One in, one out",
+            "setting": "Five balls 0.1 mm apart, no loss (e = 1), one lifted by 30° and let go; read after the first impact.",
+            "reads": "At the bottom the first ball is as fast as a pendulum falling from 30°. With air between them, each ball meets its neighbour on its own; equal balls trade speeds, until the speed is in the last one.",
+            "why": "Checks the pendulum and the impact at once: the last ball flies off at 0.63 m/s, as fast as the first came in. The 3 · 10⁻⁶ off: during the impact, gravity keeps pulling on the balls already leaving the bottom.",
+            "step": "The first source gives the speed of a pendulum falling from θ₀ to the bottom. By the second, two equal balls trade speeds; with air between them that happens four times, one after the other."
+          },
+          "momentum": {
+            "title": "Momentum is kept, losses and all",
+            "setting": "The exhibit as it hangs: five balls touching, e = 0.95, one lifted by 30° and let go; read after the first impact.",
+            "reads": "What one ball gives the other, it loses itself. The speeds after the impact add up to the speed the first came in at, even though the impact loses energy and not all of it goes into the last ball.",
+            "why": "Checks that every force between two balls acts on both alike, the damping included. The 6 · 10⁻⁶ off is gravity, pulling during the impact on the balls moving off the bottom.",
+            "step": "At the bottom, string and weight nearly cancel: during the short impact the row is nearly a closed system. With equal masses the sum of the momenta becomes the sum of the speeds; the first ball's speed is the second source's."
+          },
+          "energy": {
+            "title": "Without losses, energy is kept",
+            "setting": "Five balls touching, no loss (e = 1), one lifted by 30° and let go; read after 2 s.",
+            "reads": "Every ball carries energy of motion and of height; a Hertz contact stores what it takes and gives it all back. Once none presses, the sum is the start's again: the height the first ball fell from.",
+            "why": "Checks the page's time loop, a millisecond a step and a microsecond while two balls touch: after 2 s the energy is the same to 10⁻⁵. What is off, the microsecond steps miss where a contact closes.",
+            "step": "The first source gives a pendulum's energy: ½v² + gL(1 − cos θ) stays the same. The second gives the Hertz contact an elastic energy that depends on the dent alone, so without damping it gives back all it takes. Summed over the balls, once none presses."
+          },
+          "peak": {
+            "title": "The largest force, by Hertz",
+            "setting": "Five balls 0.1 mm apart, no loss (e = 1), one lifted by 30° and let go.",
+            "reads": "Two balls press on each other with a force growing as the dent to the power 3/2. The dent is deepest when all the pair's energy of motion is in it; there the force is largest.",
+            "why": "Checks Hertz's stiffness from Young's modulus, Poisson's ratio and the radius: 879 N at a dent of 18 µm. The page reads the force every microsecond, so just beside its top; hence the 4 · 10⁻⁵.",
+            "step": "The first source gives the force for any dent, the second the deepest dent when two balls meet; the one is put into the other. With air between them each pair meets on its own, and without loss each at the same speed."
+          },
+          "duration": {
+            "title": "How long the impact lasts",
+            "setting": "Five balls 0.1 mm apart, no loss (e = 1), one lifted by 30° and let go.",
+            "reads": "With air between them the four pairs meet one after the other. Each contact lasts τ; in between, the ball just struck flies through the air left to the next.",
+            "why": "Checks the duration the page gives, from the first touch until the last contact opens: by hand 689 µs, 84 µs of it each contact; the page counts whole microseconds and makes it 688.",
+            "step": "The first source gives one contact's duration. The pair's centre moves at v/2, so at the end of its contact the ball struck is v·τ/2 further and flies the remaining air s − v·τ/2 at the speed v it took over by the second source. From touch to touch that is τ/2 + s/v, three times; then the last contact."
+          }
+        }
+      },
+      "symbols": {
+        "v_in": "the falling ball's speed at the bottom",
+        "v_last": "the last ball's speed after the impact",
+        "v_after": "the i-th ball's speed after the impact",
+        "v_i": "the i-th ball's speed",
+        "L_string": "from the strings' top to the middle of a ball",
+        "theta_i": "the i-th ball's angle from the bottom",
+        "F_peak": "the largest force between two balls",
+        "K_hertz": "two balls' stiffness, by Hertz",
+        "mu_red": "the pair's reduced mass, m/2",
+        "E_star": "steel's stiffness, E/(2(1 − ν²)) from Young's modulus E and Poisson's ratio ν",
+        "R_eff": "the effective radius of two equal balls of diameter d, d/4",
+        "T_impact": "the impact's duration through the row",
+        "gap": "the air between two balls"
+      }
+    }
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "experiments": {
+    "doppler": {
+      "at": {
+        "road": "Ön egy egyenes út szélén áll. Egy autó 100 km/h-val halad el, és végig dudál. Amíg közeledik, a duda magasabban szól, mint amilyen; amint elhaladt, mélyebben – és minél közelebb áll az úthoz, annál hirtelenebb esik a hang.",
+        "faster": "Tegye az autót gyorsabbá a hangnál: ekkor lehagyja a saját hanghullámait. Semmit sem hall, amíg egy összetorlódott hullámokból álló kúp végig nem söpör Önön – a hangrobbanás."
+      },
+      "view": "Az út felülről, méretarányosan: az autó, Ön az út szélén és a duda hullámai körökként",
+      "pitch_view": "A hallott hangmagasság az elhaladás ideje alatt",
+      "play": {
+        "title": "Az autó elhaladása",
+        "hint": "Állítsa be a sebességet, és nézze – vagy hallgassa –, hogyan változik a hang, ahogy az autó elhalad. Húzza magát közelebb az úthoz vagy távolabb.",
+        "speed": "Az autó sebessége",
+        "speed_hint": "A hangsebesség másfélszereséig; a hang {{sound}} km/h-val terjed.",
+        "tone": "A duda hangja",
+        "tone_hint": "Ahogy a duda szól, amikor az autó áll.",
+        "sound_hint": "Lejátssza a hangot, amelyet az út szélén hall, tiszta szinuszhangként; visszafelé ugyanúgy szól, mint előre. 4000 Hz fölött 4000 Hz-en marad.",
+        "volume": "Hangerő",
+        "caption": "Fent az út felülről, méretarányosan; a körök a duda hullámai, 0,04 s-onként egy. Lent a hallott hangmagasság: szaggatottan maga a duda, a vonal a jelen. A hangnál gyorsabban két hangot hall; a színes szaggatott a közeledésből jön, visszafelé.",
+        "you": "Ön",
+        "passes": "elhalad",
+        "silent": "Még semmit sem hall: az autó gyorsabb a saját hangjánál.",
+        "nothing": "Ön éppen az autónál áll; ott a modellben a hangnak nincs magassága.",
+        "boom": "Most söpör végig Önön a kúp: a dörrenés.",
+        "two": "Két hangot hall egyszerre: {{going}} Hz-et a távolodásból és {{coming}} Hz-et, visszafelé, a közeledésből.",
+        "same": "{{hz}} Hz-et hall – a duda saját hangját.",
+        "higher": "{{hz}} Hz-et hall – magasabbat, mint a duda {{tone}} Hz-e.",
+        "lower": "{{hz}} Hz-et hall – mélyebbet, mint a duda {{tone}} Hz-e."
+      },
+      "figures": {
+        "mach": "Mach-szám",
+        "heard": "Ön hallja",
+        "car": "Az autó helye",
+        "passing": "Hang, amikor az autó Ön előtt van",
+        "own": "A duda saját hangját ennyi után hallja",
+        "approach": "Hang közeledéskor",
+        "approach_reversed": "Hang a közeledésből, visszafelé",
+        "recede": "Hang távolodáskor",
+        "cents": "A hangok távolsága",
+        "own_m": "Ennyivel jár előrébb az autó ekkor",
+        "cone": "A kúp félnyílásszöge",
+        "boom": "Dörrenés az elhaladás után"
+      },
+      "change": {
+        "title": "Az út mellé állni",
+        "hint": "Álljon közelebb az úthoz vagy távolabb.",
+        "distance": "Az Ön távolsága az úttól",
+        "distance_hint": "0 m-nél az úttesten áll: a hang magas marad, amíg az autó oda nem ér, aztán mélyre ugrik."
+      },
+      "chart": {
+        "hint": "A hangmagasság az idő függvényében a 100 km/h-val haladó autónál, az úttól 5, 20 és 80 m-re hallva; 0 s-nál halad el.",
+        "pitch": "Hangmagasság",
+        "time": "Idő"
+      },
+      "model": {
+        "intro": "A duda minden pillanatban onnan küldi ki a hangját, ahol az autó éppen van. Minden darabja körként terjed hangsebességgel, bármit tesz is utána az autó.",
+        "pitch": "Ha az autó Ön felé jön, minden hullámhegyet kicsit közelebb bocsát ki Önhöz, mint az előzőt: a hullámhegyek sűrűbben érkeznek, a hang magasabb. Ha távolodik, fordítva. Csak a sebességnek az Ön felé mutató része számít, v·cos θ.",
+        "far": "Messze az autó előtt teljes sebessége Ön felé mutat (θ = 0°), messze mögötte teljesen Öntől el (θ = 180°): a legmagasabb és a legmélyebb hang.",
+        "arrival": "Amit a t időpontban hall, az a korábbi τ időpontban hagyta el a dudát, amikor az autó még messzebb volt. Az oldal ezt az egyenletet τ-ra megoldja – egy másodfokú egyenlet –, és az akkori szöget az elsőbe helyettesíti.",
+        "cone": "A hangnál gyorsabban az autó lehagyja a hullámait. Ekkor minden kör érint egy kúpot, amelynek csúcsán az autó van; minél gyorsabb, annál hegyesebb. Amíg a széle el nem éri Önt, semmit sem hall."
+      },
+      "symbols": {
+        "f": "a duda hangja álló autónál",
+        "f_heard": "a hallott hangmagasság",
+        "c": "hangsebesség, 343 m/s",
+        "v": "az autó sebessége",
+        "theta": "a haladási irány és az autótól Önhöz húzott egyenes szöge abban a pillanatban, amikor a hang elhagyta az autót",
+        "f_coming": "hangmagasság messze az autó előtt",
+        "f_going": "hangmagasság messze az autó mögött",
+        "t": "az időpont, amikor a hangot hallja; 0-nál halad el az autó Ön előtt",
+        "tau": "az időpont, amikor ez a hang elhagyta a dudát",
+        "d": "az Ön távolsága az úttól",
+        "alpha": "a kúp félnyílásszöge",
+        "M": "Mach-szám: a sebesség hangsebességekben, v/c"
+      },
+      "sweet": {
+        "later": "A trükk: a hang nem akkor esik, amikor az autó elhalad Ön előtt, hanem amikor az elhaladáskor kibocsátott hangja odaér Önhöz. Amikor a 100 km/h-val haladó autó éppen Ön előtt van, 20 m-re, még 442,9 Hz-et hall; a duda saját 440 Hz-ét csak 0,058 s-mal később, amikor az autó már 1,6 m-rel arrébb jár. A hangsebesség hét tizedénél abban a pillanatban majdnem a kétszeresét hallja: a duda hangjának 1,96-szorosát.",
+        "near": "Minél közelebb áll az úthoz, annál hirtelenebb esik a hang: esésének középső fele 5 m-re az úttól 0,21 s, 80 m-re 3,3 s – tizenhatszor annyi tizenhatszoros távolságnál. Közeledéskor 478,8 Hz-ről távolodáskor 407,0 Hz-re esik, 281 centtel.",
+        "cone": "A hangnál gyorsabban minden megfordul: a hangsebesség másfélszeresénél semmit sem hall, amíg 0,043 s-mal az elhaladás után végig nem söpör Önön a 41,8°-os félnyílásszögű kúp. Utána két hangot hall egyszerre, a közeledésből jövőt visszafelé."
+      },
+      "computed": {
+        "system": "Itt nincs differenciálegyenlet: az oldal minden pillanatot zárt alakban számol ki – hol van az autó, mely hullámok vannak a levegőben, mikor hagyta el a dudát az, amit most hall, és milyen magassággal. Feltételezés: 343 m/s, száraz levegő 20 °C-on, 440 Hz-es duda, és Ön 20 m-re az úttól; 0,04 s-onként egy hullám van megrajzolva.",
+        "check": "Az oldal tesztjei a kibocsátás időpontját a másodfokú egyenlet nélkül is megkeresik, az érkezési idő végigpásztázásával, és ellenőrzik, hogy a hangmagasság az az időköz, amellyel két hullámhegy Önhöz ér. A hangnál gyorsabban minden megrajzolt hullám érinti a kúpot, lassabban mindegyik körülveszi az autót. A számítás az Ön böngészőjében fut, ugyanazokkal a képletekkel, mint az oldal számítómagja.",
+        "left_out": "Kimaradt: a szél, és hogy Ön mozog; hogy a közeledő autó hangosabb is lesz, nem csak magasabb (itt a hang csak a távolsággal halkul, 10 m fölött 1/r szerint); hogy a levegő elnyeli a magas hangokat; az út visszhangja; az autó mérete. A dörrenés itt a duda hullámainak összetorlódása. Az igazi hangrobbanás annak a lökéshullámnak a nyomásugrása, amelyet a jármű teste maga előtt tol; ezt pontszerű hangforrás nem tudja létrehozni."
+      }
+    },
+    "checks": {
+      "cases": {
+        "doppler": {
+          "approach": {
+            "title": "Egyenesen Ön felé",
+            "setting": "Ön az úttesten áll; az autó a hangsebesség hét tizedével (240,1 m/s) egyenesen Ön felé jön, fél másodperccel az érkezése előtt.",
+            "reads": "A forrás a nyugvó vevő felé mozog: a sebességét a nevezőben levonjuk a hangsebességből. A hangsebesség 0,7-szeresénél ez a forrás hangjának 3,33-szorosa.",
+            "why": "Ellenőrzi az érkezési időt és a szöget, amelyekkel az oldal a hangmagasságot számolja, ahol az autó egyenesen Ön felé jön: 1466,7 Hz egy 440 Hz-es dudánál. Így marad a hang, amíg az autó oda nem ér."
+          },
+          "recede": {
+            "title": "Egyenesen Öntől el",
+            "setting": "Mint fent, fél másodperccel azután, hogy az autó Önnél volt.",
+            "reads": "A forrás távolodik a vevőtől: a sebességét hozzáadjuk a hangsebességhez. A hangsebesség 0,7-szeresénél ez a forrás hangjának 0,59-szorosa.",
+            "why": "Ellenőrzi a másik oldalt: 258,8 Hz. Az úttesten a hang abban a pillanatban, amikor az autó Önnél van, 1466,7 Hz-ről 258,8 Hz-re ugrik."
+          },
+          "ratio": {
+            "title": "Jövés kontra menés",
+            "setting": "Az autó 100 km/h-val, Ön 20 m-re az úttól, ahogy az oldal indul.",
+            "reads": "Messze az autó előtt f₀·c/(c − v) hallható, messze mögötte f₀·c/(c + v). Arányuk csak a sebességtől függ, a duda hangjától nem.",
+            "why": "Ellenőrzi a számokat, amelyeket az oldal a közeledésre és a távolodásra ad: az arány 1,176, 281 cent.",
+            "step": "A forrás megadja a hangmagasságot közeledéskor (vₛ levonva) és távolodáskor (vₛ hozzáadva), mindkettőt nyugvó vevővel. Az egyiket a másikkal elosztva f₀ és c kiesik."
+          },
+          "perpendicular": {
+            "title": "A hang a legközelebbi pontból",
+            "setting": "Az autó 100 km/h-val, Ön 20 m-re az úttól; az óra d/c = 0,058 s-mal az elhaladás után áll.",
+            "reads": "Ha az autó az Önhöz vezető egyenesre merőlegesen halad, sebességének Ön felé mutató része nulla: a duda saját hangját hallja.",
+            "why": "Ellenőrzi, hogy az oldal a megfelelő időben a megfelelő hangot hallja: a legközelebbi pontból jövő hang d/c-vel az elhaladás után ér oda, pontosan 440 Hz-cel – az autó ekkor már 1,6 m-rel arrébb jár.",
+            "step": "Az első forrás szerint a forrás saját hangját halljuk, ha a mozgásra merőlegesen érkezik, a legközelebbi pontban kibocsátva. A második a vevő felé mutató sebességet vₛ·cos θ-ként adja meg, 90°-nál nulla; a Doppler-képletben f = f₀ marad. A legközelebbi pontból, d távolságról, a hangnak d/c idő kell."
+          },
+          "cone": {
+            "title": "A hullámok kúpja",
+            "setting": "Az autó a hangsebesség másfélszeresével (514,5 m/s), Ön 20 m-re az úttól; az óra 0,25 s-mal az elhaladás után áll.",
+            "reads": "A kúp félnyílásszögének szinusza 1/M: M = 1,5 esetén ez 41,8°.",
+            "why": "Ellenőrzi a hullámokat, amelyeket az oldal rajzol: a legrégebbi sugara osztva a középpontjának az autó mögötti távolságával annak a szögnek a szinusza, amelyben a csúcsból húzott egyenes érinti."
+          },
+          "boom": {
+            "title": "Mikor jön a dörrenés",
+            "setting": "Az autó a hangsebesség másfélszeresével, Ön 20 m-re az úttól; az óra a dörrenésnél áll.",
+            "reads": "A kúp széle α szögben követi az autót. Akkor éri el Önt, amikor az autó d/tan α-val Ön után jár, azaz d/(v·tan α) idő múlva.",
+            "why": "Ellenőrzi az oldal által számolt érkezési időt: 0,043 s előtt még semmilyen hang nem érte el Önt, utána kettő. Felezéssel keresve, mikor érkezik először hang, összevetve a kúppal.",
+            "step": "A források megadják a kúpot, sin α = c/v, és hogy semmit sem hallani, amíg a széle el nem halad. A szél egy a csúcson átmenő egyenes, α szögben az úthoz; akkor megy át az Ön helyén, amikor az autó d/tan α-val előrébb jár."
+          }
+        }
+      },
+      "symbols": {
+        "doppler_f": "a vevő által hallott hangmagasság",
+        "doppler_f0": "a forrás, a duda hangja",
+        "doppler_vm": "a hangsebesség a levegőben",
+        "doppler_vs": "a forrás, az autó sebessége",
+        "doppler_c": "hangsebesség, 343 m/s",
+        "doppler_v": "az autó sebessége",
+        "doppler_v_radial": "a sebességnek a vevő felé mutató része",
+        "doppler_theta": "a haladási irány és a vevő felé húzott egyenes szöge",
+        "doppler_alpha": "a kúp félnyílásszöge",
+        "doppler_M": "Mach-szám, v/c",
+        "doppler_d": "a hallgató távolsága az úttól",
+        "doppler_t": "idő az autó elhaladása után",
+        "doppler_f_coming": "hangmagasság messze az autó előtt",
+        "doppler_f_going": "hangmagasság messze az autó mögött"
+      }
+    }
+  }
+}

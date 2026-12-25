@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "boom": {
+      "at": {
+        "plane": "Un avion vole tout droit, très haut, deux fois plus vite que le son. En bas se tiennent trois personnes, à 25 km l’une de l’autre. Celle du milieu, c’est vous.",
+        "places": "Derrière lui, l’avion traîne un bord oblique de son. Là où ce bord balaie le sol, on entend un bang : d’abord en A, puis chez vous, puis en B. Chacun en entend un seul, à son heure.",
+        "you": "Changez la vitesse et l’altitude, et regardez quand le bang vous atteint, quelle est la largeur de la bande où on l’entend, et quand personne au sol ne l’entend."
+      },
+      "view_side": "L’avion vu de côté avec le bord de son qu’il traîne derrière lui, et trois lieux au sol",
+      "view_carpet": "Le même vol vu d’en haut : la bande de sol où l’on entend le bang",
+      "view_circles": "Le son que l’avion a envoyé en chemin, sous forme de cercles qui touchent tous le même bord",
+      "play": {
+        "title": "Volez plus vite que le son",
+        "hint": "En temps réel, vous pouvez compter vous-même le temps entre le passage de l’avion et le bang.",
+        "mach": "Vitesse en Mach",
+        "mach_hint": "Mach 1 est la vitesse du son dans l’air qui entoure l’avion.",
+        "height": "Altitude",
+        "height_hint": "Le Concorde finissait sa croisière à 18 km.",
+        "air": "Air",
+        "air_standard": "Froid en haut",
+        "air_even": "15 °C partout",
+        "caption": "Altitudes et distances à la même échelle ; seul l’avion est dessiné plus grand. L’air que le son a déjà atteint est teinté.",
+        "carpet_caption": "Vu d’en haut. En tirets, les limites de la bande : plus loin, on n’entend pas le bang.",
+        "none": "pas de bang au sol",
+        "endless": "sans limite",
+        "no_cone": "pas de bord de son",
+        "delay": "Du passage au bang",
+        "trail": "Avance de l’avion à ce moment",
+        "carpet": "Largeur de la bande",
+        "sent": "Envoyé avant le passage",
+        "speed": "Vitesse",
+        "cone": "Angle du bord près de l’avion",
+        "cutoff": "Bang au sol au-dessus de Mach",
+        "status": {
+          "slow": "L’avion n’est pas plus rapide que le son. Il n’y a ni bord ni bang.",
+          "turned": "Plus rapide que le son, mais trop lent pour le sol : à {{turn}} km d’altitude, le son se courbe de nouveau vers le haut. En bas, pas de bang.",
+          "coming": "L’avion arrive. Vous n’en entendez rien.",
+          "over": "L’avion est déjà passé au-dessus de vous. Vous n’entendez toujours rien.",
+          "heard": "Le bang a retenti : {{s}} s après le passage de l’avion. Il était alors déjà {{km}} km plus loin."
+        }
+      },
+      "scene": {
+        "before": "A",
+        "you": "Vous",
+        "after": "B",
+        "quiet": "encore calme",
+        "bang": "Bang !",
+        "ago": "il y a {{s}} s",
+        "turns": "Ici, le son se courbe vers le haut",
+        "none": "Pas de bang au sol",
+        "endless": "Sans limite",
+        "wide": "{{km}} km de large",
+        "sent": "envoyé d’ici",
+        "now": "avion maintenant"
+      },
+      "model": {
+        "intro": "L’avion émet du son à chaque instant. S’il est plus rapide que ce son, tout reste derrière lui, et les bords de toutes ces boules de son se trouvent sur un cône dont l’avion est la pointe.",
+        "cone": "Plus l’avion est rapide, plus le cône est pointu. À Mach 2, il y a 30° entre le bord et la trajectoire.",
+        "air_intro": "En haut, l’air est froid, et dans l’air froid le son est plus lent. La page prend l’atmosphère standard : 15 °C au sol, 6,5 °C de moins par kilomètre, et le même froid à partir de 11 km.",
+        "air": "La vitesse du son dépend de la température : plus il fait chaud, plus il va vite.",
+        "air_numbers": "Cela fait 340,3 m/s au sol et 295,1 m/s à 11 km, par −56,5 °C. Mais le bord avance partout aussi vite que l’avion. Donc sin μ = c/v vaut à chaque altitude avec le c de l’endroit, et le bord se redresse en descendant : 30° près de l’avion, 35,2° au sol, à Mach 2 et 18 km.",
+        "delay": "Voilà le temps entre le passage de l’avion et le bang : chaque couche d’air y ajoute sa part, et si l’avion y dépasse à peine le son, cette part est petite.",
+        "delay_numbers": "À Mach 2 et 18 km, cela fait 49,7 s. L’avion file à 590 m/s, 2125 km/h, et se trouve déjà 29,3 km plus loin. Le son qui claque chez vous est parti 11,1 km avant le point au-dessus de vous. Si l’air était partout à 15 °C, Mach 2 donnerait 45,8 s et 31,2 km.",
+        "cutoff": "Pour un bang au sol, l’avion doit être plus rapide que le son au sol, et pas seulement que le son là-haut.",
+        "cutoff_numbers": "À partir de 11 km, cela veut dire, dans ce modèle, plus vite que Mach 1,15. À Mach 1,1 et 11 km, le son fait demi-tour à 4,0 km du sol et remonte. Dans l’air réel, avec du vent et une autre météo, une synthèse publiée par la NASA place la limite entre Mach 1,0 et environ 1,3.",
+        "carpet": "Sur les côtés aussi, le son se courbe vers le haut. La bande s’arrête là où il ne fait plus que frôler le sol.",
+        "carpet_numbers": "À Mach 2 et 18 km, la bande fait 89 km de large dans le modèle, et à sa limite le bang n’arrive qu’environ 130 s après le passage de l’avion. Une fiche de la NASA donne une règle approximative : un mille de largeur par 1000 pieds d’altitude, soit 80 km pour 50 000 pieds. Le modèle y donne 63 km à Mach 1,5, 81 km à Mach 2 et 92 km à Mach 3 : la règle ignore la vitesse. Si l’air est partout aussi chaud, la bande n’a pas de limite.",
+        "real": "Un vrai avion fait deux cônes de ce genre, un au nez et un à la queue. Selon la NASA, la plupart des gens entendent les deux comme un seul bang ; avec la navette spatiale, il y en avait nettement deux. Le modèle ne calcule pas la force du bang.",
+        "doppler": "Comment sonne une voiture qui klaxonne en passant, et ce qui arrive quand elle dépasse son propre son :"
+      },
+      "symbols": {
+        "mu": "angle entre le bord et la trajectoire",
+        "c": "vitesse du son à cet endroit",
+        "v": "vitesse de l’avion",
+        "M": "nombre de Mach : combien de fois plus vite que le son",
+        "cz": "vitesse du son à l’altitude z",
+        "gamma": "rapport des capacités thermiques de l’air, 1,4",
+        "R": "constante de l’air comme gaz, 287,05",
+        "T": "température, comptée depuis −273,15 °C",
+        "z": "hauteur au-dessus du sol",
+        "t": "temps entre le passage et le bang",
+        "H": "altitude de vol",
+        "Mc": "plus petit nombre de Mach avec un bang au sol",
+        "c0": "vitesse du son au sol",
+        "cH": "vitesse du son à l’altitude de vol",
+        "W": "largeur de la bande",
+        "q": "obliquité vers le côté du son le plus extérieur, en temps par mètre",
+        "a": "1/(γR), de sorte que 1/c² = a/T",
+        "B": "1/v² ; pour le son vers le côté, 1/v² + q²",
+        "theta": "angle auxiliaire"
+      },
+      "computed": {
+        "system": "Ici, aucune simulation n’avance à petits pas. Comme la température baisse régulièrement ou reste la même dans chaque couche, les intégrales se résolvent à la main, et la page n’a qu’à y mettre les nombres.",
+        "closed": "Pour l’air jusqu’à 11 km ; divisé par 6,5 °C par kilomètre, cela donne le temps. Plus haut, tout est fixe sous la racine, et il reste un produit.",
+        "checked": "Les tests additionnent les mêmes intégrales sur 200 000 couches minces. Pour l’air partout aussi chaud, ils cherchent aussi, parmi tous les cercles envoyés, le premier qui arrive : c’est celui du bord.",
+        "left_out": "Laissés de côté : le vent, la courbure de la Terre, monter, virer et accélérer, la force du bruit, et le son qui se retourne plus haut et redescend pourtant, faible, très loin."
+      },
+      "sweet": {
+        "trick": "Le bang n’est pas un événement, c’est un bord. Il appartient à l’avion comme la vague d’étrave au bateau : sur la rive, on la reçoit une fois, mais elle est là pendant tout le trajet. Quand vous voyez l’avion juste au-dessus de vous, le bord est encore loin derrière lui.",
+        "numbers": "Le son qui claque chez vous est donc déjà en route avant que l’avion soit au-dessus de vous. Ce qu’il a envoyé un peu avant et un peu après arrive presque au même instant. Cette rencontre, c’est le bang.",
+        "caption": "À Mach 2 dans un air partout aussi chaud : chaque cercle a grandi de la moitié du chemin que l’avion a fait depuis. Sous le bord, c’est encore le silence.",
+        "cold": "Pourquoi n’entend-on jamais certains vols supersoniques ? Le son court plus vite dans l’air chaud d’en bas que dans l’air froid d’en haut. Cela le courbe vers le haut, et si l’avion ne dépasse le son que de peu, il n’atteint jamais le sol.",
+        "whip": "Le claquement d’un fouet et celui d’une balle de fusil qui passe sont aussi de petits bangs supersoniques."
+      }
+    },
+    "checks": {
+      "cases": {
+        "boom": {
+          "angle": {
+            "title": "Mach 2,92 : une pointe de 20°",
+            "setting": "Mach 2,92 à 18 km, air froid en haut.",
+            "reads": "Le sinus de l’angle est un divisé par le nombre de Mach.",
+            "why": "Vérifie la forme du cône. Pour un dessin à 20°, Wikipédia donne Mach 2,92 ; le calcul exact donne 20,03°."
+          },
+          "cutoff": {
+            "title": "Pas de bang au sol jusqu’à Mach 1,15",
+            "setting": "Mach 1,15 à 11 km, air froid en haut : un peu trop lent.",
+            "reads": "L’avion doit dépasser le son au sol, pas seulement celui qui l’entoure.",
+            "why": "Vérifie quand le bang atteint le sol. La synthèse de Maglieri et Plotkin donne environ 1,15 pour l’atmosphère standard ; le modèle a 1,153."
+          },
+          "carpet": {
+            "title": "Sous le Concorde : 88 km de large",
+            "setting": "Mach 2 à 18 km, air froid en haut.",
+            "reads": "Le son le plus extérieur frôle tout juste le sol.",
+            "why": "Vérifie la largeur de la bande. Le Centre aérospatial allemand donne environ 88 km ; ce modèle, avec une Terre plate, arrive à 89,0 km."
+          },
+          "rule": {
+            "title": "La règle approximative : un mille par 1000 pieds",
+            "setting": "Mach 2 à 15,24 km, soit 50 000 pieds, air froid en haut.",
+            "reads": "50 milles font 80,5 km, quelle que soit la vitesse de l’avion.",
+            "why": "Compare avec la règle de la NASA. À Mach 2, elle tombe bien, 81,1 km ; à Mach 1,5, le modèle a 63 km et à Mach 3, 92 km. C’est pourquoi un quart d’écart est permis ici."
+          },
+          "even": {
+            "title": "15 °C partout : 25,45 s",
+            "setting": "Mach 2 à 10 km, air partout aussi chaud.",
+            "reads": "Dans un air partout aussi chaud, le bord est droit, et le triangle se calcule à la main.",
+            "why": "Vérifie le temps du passage au bang sans courbure. À la main : 10 000 · 1,732 / (2 · 340,3) = 25,45 s.",
+            "step": "Au sol, le bord est à H/tan μ derrière l’avion. Avec sin μ = 1/M, cela fait H·√(M² − 1), et l’avion vole à M·c."
+          },
+          "standard": {
+            "title": "Froid en haut : 49,71 s",
+            "setting": "Mach 2 à 18 km, air froid en haut.",
+            "reads": "Chaque couche compte selon sa température ; à la main, trois températures suffisent.",
+            "why": "Vérifie l’intégrale de la page. À la main avec la règle de Simpson, 11 km en un seul pas : 49,71 s.",
+            "step": "Snell : sin μ = c/v à chaque altitude. Une couche d’épaisseur dz retarde le bord de √(1/c² − 1/v²)·dz. Les 7 km du haut sont à −56,5 °C ; en dessous comptent −56,5, −20,75 et 15 °C."
+          }
+        }
+      },
+      "symbols": {
+        "boom_mu": "angle entre le bord et la trajectoire",
+        "boom_M": "nombre de Mach",
+        "boom_Mc": "plus petit nombre de Mach avec un bang au sol",
+        "boom_c0": "vitesse du son au sol",
+        "boom_cH": "vitesse du son à l’altitude de vol",
+        "boom_W": "largeur de la bande",
+        "boom_q": "√(1/c₀² − 1/v²) : obliquité vers le côté du son le plus extérieur",
+        "boom_c": "vitesse du son à l’altitude considérée",
+        "boom_z": "hauteur au-dessus du sol",
+        "boom_H": "altitude de vol",
+        "boom_t": "temps entre le passage et le bang",
+        "boom_v": "vitesse de l’avion"
+      }
+    }
+  }
+}

@@ -10,6 +10,7 @@ import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
 import { useGlidingTones } from "./doppler-sound";
+import { CHECKS } from "./checks/rubens";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld } from "./held";
 import { useRunning } from "./play";
@@ -98,6 +99,7 @@ export function RubensPage() {
   return (
     <ExhibitFrame
       exhibit="rubens"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.rubens.at.pipe")}</p>

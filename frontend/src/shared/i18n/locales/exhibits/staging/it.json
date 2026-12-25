@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "staging": {
+      "at": {
+        "pad": "Sulla rampa c’è un razzo di 100 tonnellate. Di queste, 88 sono carburante, poco meno di 10 sono serbatoi e motori, e solo 2 sono ciò che deve salire: il carico utile.",
+        "flight": "Già dopo pochi minuti si smonta: la parte più bassa ha bruciato tutto e resta indietro, poi la successiva. Ciò che sembra un incidente è previsto.",
+        "you": "Costruisca il razzo con uno a quattro stadi e guardi quale velocità raggiunge. Oppure prenda il Saturn V del primo allunaggio e gli faccia tenere i serbatoi vuoti."
+      },
+      "view_scene": "Il razzo con i suoi stadi e il carburante dentro; accanto, una scala della velocità con i segni per l’orbita e la Luna",
+      "view_chart": "Il massimo carico utile fino all’orbita con uno, due, tre, quattro e quanti stadi si vuole",
+      "view_trick": "La velocità del Saturn V, una volta sganciando gli stadi e una volta con tutti i serbatoi vuoti a bordo",
+      "scene": {
+        "orbit": "orbita",
+        "moon": "verso la Luna"
+      },
+      "play": {
+        "title": "Costruire gli stadi e partire",
+        "hint": "Scelga il razzo e se sgancia i serbatoi vuoti. I cursori cambiano il carico utile, il peso a vuoto e il getto.",
+        "caption": "Nel razzo contano le superfici: a colori il carburante, in grigio serbatoi e motori, in cima il carico utile. La scala mostra la velocità che il razzo raggiungerebbe senza gravità né aria; quanto costano queste è compreso nei segni. La sequenza non è in scala nel tempo.",
+        "rocket": "Il razzo",
+        "one": "1 stadio",
+        "two": "2 stadi",
+        "three": "3 stadi",
+        "four": "4 stadi",
+        "saturn": "Saturn V",
+        "drop": "Sganciare gli stadi vuoti",
+        "drop_hint": "Se è disattivato, ogni serbatoio vuoto resta sul razzo fino alla fine.",
+        "payload": "Carico utile",
+        "payload_hint": "Ciò che deve arrivare, su 100 t alla partenza.",
+        "structure": "Peso a vuoto di uno stadio",
+        "structure_hint": "Serbatoi e motori come parte dello stadio pieno.",
+        "exhaust": "Getto di scarico",
+        "exhaust_hint": "La velocità con cui il gas esce da dietro. Il cherosene arriva a circa 3,4 km/s, con i motori migliori nel vuoto a poco più di 3,5 km/s, l’idrogeno a circa 4,5 km/s.",
+        "saturn_note": "Il Saturn V dell’Apollo 11 con i pesi della tabella della NASA. I suoi valori sono fissi.",
+        "status_short": "{{v}} km/s: per l’orbita mancano {{gap}} km/s.",
+        "status_orbit": "{{v}} km/s: basta per l’orbita, ma non per la Luna.",
+        "status_moon": "{{v}} km/s: basta per partire verso la Luna.",
+        "status_saturn": "{{v}} km/s in questo calcolo, un po’ meno dei 12,6 del segno. In realtà volò verso la Luna nel 1969: il primo stadio è calcolato qui con il suo getto al suolo, che più in alto è più veloce.",
+        "total_tile": "Velocità",
+        "kept_tile": "con tutti i serbatoi a bordo",
+        "launch_tile": "Peso alla partenza",
+        "fuel_tile": "di cui carburante",
+        "payload_tile": "di cui carico utile",
+        "dropped_tile": "buttato via per strada"
+      },
+      "chart": {
+        "axis": "Carico utile fino all’orbita, su 100 t",
+        "stages": "numero di stadi",
+        "caption": "Le tonnellate che arrivano al massimo in orbita con il peso a vuoto e il getto che ha scelto. ∞ sta per un serbatoio che si butta via da sé man mano che si svuota."
+      },
+      "trick": {
+        "flown": "stadi sganciati: {{n}} km/s",
+        "kept": "tenendo tutto: {{n}} km/s",
+        "caption": "Il Saturn V con lo stesso carburante, calcolato una volta come volò e una volta senza sganciare nulla. I tratti sono i suoi tre stadi."
+      },
+      "sweet": {
+        "trick": "L’ultimo carburante deve accelerare tutto ciò che c’è ancora. Se i serbatoi vuoti restano sul razzo, spinge soprattutto serbatoi vuoti. Se vengono buttati via, lo stesso carburante spinge molto meno peso e lo rende molto più veloce. Per questo i razzi si smontano.",
+        "numbers": "Il nostro razzo con 2 tonnellate di carico utile raggiunge in un pezzo solo 7,3 km/s, troppo poco per i 9,4 km/s fino all’orbita. Con lo stesso carburante diviso in due stadi arriva a 10,1 km/s, con tre a 10,9 e con quattro a 11,2. Ogni stadio in più aggiunge meno, e ognuno è un motore in più che deve accendersi.",
+        "saturn": "Per il Saturn V, buttare via significa 11,8 invece di 7,7 km/s. Con tutti i serbatoi a bordo, secondo questo calcolo, non avrebbe raggiunto nemmeno l’orbita, figurarsi la Luna.",
+        "single": "Il razzo in un pezzo solo non è del tutto escluso: con l’idrogeno e il 10 % di peso a vuoto porterebbe su in questo modello 2,6 tonnellate su 100, e due stadi ne porterebbero 7,8. Ma l’idrogeno vuole serbatoi grandi e pesanti. Fino a oggi nessun razzo a uno stadio ha raggiunto l’orbita dalla Terra."
+      },
+      "model": {
+        "intro": "Un razzo spinge gas all’indietro e per questo viene spinto in avanti. Quanta velocità guadagna dipende solo da quanto è veloce il gas e da quante volte il razzo diventa più leggero.",
+        "burn": "È l’equazione del razzo di Konstantin Ciolkovskij. Il logaritmo cresce lentamente: diventare dieci volte più leggero dà solo il doppio che diventarlo poco più di tre volte.",
+        "burn_numbers": "Per questo la velocità arriva solo alla fine. Nel nostro razzo in un pezzo solo la prima metà del carburante dà 2,0 km/s, la seconda 5,3 km/s: spinge un razzo molto più leggero.",
+        "goal": "Per restare in un’orbita bassa servono circa 7,8 km/s; ogni chilogrammo porta allora 30 megajoule di energia cinetica. Nella salita la gravità e l’aria consumano altri 1,5–2 km/s. La pagina conta 9,4 km/s in tutto, e 3,2 km/s in più per la strada verso la Luna.",
+        "limit": "Chi non butta via nulla tiene serbatoi e motori fino all’ultimo. Perciò, anche senza alcun carico utile, c’è una velocità che non si supera.",
+        "limit_numbers": "Con il 10 % di peso a vuoto e un getto di 3,4 km/s sono 7,8 km/s, troppo poco. Solo sotto il 6,3 % di peso a vuoto il razzo in un pezzo solo salirebbe, e ancora senza carico utile.",
+        "stages": "Con gli stadi il calcolo ricomincia ogni volta, con un razzo più piccolo liberato dal peso del precedente. Le velocità si sommano. Se gli stadi sono tutti simili, la cosa migliore è che ognuno contribuisca allo stesso modo.",
+        "stages_numbers": "Nel nostro razzo a tre stadi ognuno porta avanti 0,27 volte il suo peso iniziale e dà 3,6 km/s, in tutto 10,9 km/s."
+      },
+      "computed": {
+        "intro": "Non c’è nulla da simulare: ogni numero segue dall’equazione del razzo. Letta al contrario, dice quanto carico utile una meta permette al massimo.",
+        "most": "Se la parentesi è negativa, non arriva nulla. Con il 10 % di peso a vuoto e 3,4 km/s sono 0 con uno stadio, 2,8 con due, 3,6 con tre e 3,9 con quattro, su 100 tonnellate. Più di 4,6 tonnellate non è possibile nemmeno con quanti stadi si vuole.",
+        "saturn": "Gli stadi del Saturn V sono diversi, quindi ognuno è calcolato per sé. Risultano 3,3, 4,6 e 4,0 km/s, in tutto 11,8 km/s.",
+        "data": "I pesi e il carburante bruciato vengono dalla tabella della NASA per l’Apollo 11: 2938 tonnellate alla partenza, il 90 % delle quali carburante che fu bruciato, e 46 tonnellate di carico utile. Quanto restava in un serbatoio è contato con ciò che fu sganciato. Le velocità del getto sono valori nominali; per il primo stadio, quello al suolo.",
+        "left_out": "Il volo stesso è tralasciato. Gravità e aria contano con lo stesso numero per ogni razzo, anche se un razzo debole lotta più a lungo contro la gravità. Non sono calcolati i razzi laterali che bruciano allo stesso tempo né il carburante che uno stadio tiene da parte per atterrare. Stadi tutti simili sono una semplificazione.",
+        "water": "Come nasce il rinculo stesso lo mostra",
+        "orbit": "Perché lassù bisogna essere così veloci lo mostra"
+      },
+      "symbols": {
+        "v": "velocità che il razzo guadagna",
+        "ve": "velocità del getto di scarico",
+        "m0": "peso prima della combustione",
+        "m1": "peso dopo la combustione",
+        "ln": "logaritmo naturale",
+        "eps": "peso a vuoto: parte di serbatoio e motori nello stadio pieno",
+        "p": "parte del peso iniziale che ogni stadio porta avanti",
+        "n": "numero di stadi",
+        "pi": "carico utile come parte di tutto il peso iniziale",
+        "vk": "velocità del getto dello stadio k",
+        "mk": "peso del razzo quando si accende lo stadio k",
+        "fk": "carburante che brucia lo stadio k"
+      }
+    },
+    "checks": {
+      "cases": {
+        "staging": {
+          "three": {
+            "title": "Tre stadi: 4,83 volte il getto",
+            "setting": "Tre stadi simili, 11,1 % di peso a vuoto, 0,1 % di carico utile, getto di 3,4 km/s.",
+            "reads": "Ogni stadio è per l’80 % carburante e per il 10 % peso a vuoto; l’altro 10 % è il razzo che sta sopra. Diventa quindi cinque volte più leggero, tre volte di seguito.",
+            "why": "Verifica la somma degli stadi. A mano: 3 · 3,4 · ln 5 = 16,42 km/s."
+          },
+          "single": {
+            "title": "In un pezzo solo: 2,19 volte",
+            "setting": "Uno stadio, 11,1 % di peso a vuoto, 0,1 % di carico utile, getto di 3,4 km/s.",
+            "reads": "Lo stesso carico utile e lo stesso peso a vuoto, ma non si sgancia nulla. Resta l’11,2 % del peso iniziale.",
+            "why": "Verifica il razzo in un pezzo solo: 7,44 km/s, nemmeno la metà che con tre stadi. La fonte arrotonda il fattore a 2,19."
+          },
+          "saturn": {
+            "title": "Saturn V: basta per la Luna?",
+            "setting": "Il Saturn V dell’Apollo 11 con i pesi della NASA.",
+            "reads": "Fino all’orbita si contano 9,4 km/s, da lì alla Luna 3,2 km/s, in tutto 12,6.",
+            "why": "Verifica il calcolo su un razzo che ha volato. La pagina dà 11,8 km/s, il 6 % in meno: il getto del primo stadio è preso con il valore al suolo, e l’orbita della fonte è più alta di quella dell’Apollo 11."
+          },
+          "moon_burn": {
+            "title": "La spinta verso la Luna, misurata",
+            "setting": "Il terzo stadio del Saturn V, riacceso dall’orbita.",
+            "reads": "La NASA dà la velocità prima e dopo: 7,79 e 10,83 km/s. Nel frattempo il razzo salì di 143 km; senza quella salita avrebbe guadagnato 3,16 km/s.",
+            "why": "Verifica l’equazione del razzo dove l’aria non frena. Il passaggio: la salita è scontata attraverso l’energia. La pagina dà 3,10 km/s, il 2 % in meno.",
+            "step": "Senza la salita l’energia sarebbe stata la stessa: v² = v₂² + 2·GM·(1/r₁ − 1/r₂), con r₁ e r₂ prima e dopo l’accensione. Se ne toglie la velocità prima dell’accensione."
+          },
+          "most": {
+            "title": "Il massimo carico utile con due stadi",
+            "setting": "Due stadi, 10 % di peso a vuoto, getto di 3,4 km/s, 2,81 % di carico utile.",
+            "reads": "Ogni stadio dà la metà di 9,4 km/s. Dopo resta una parte di e^(−4,7/3,4) = 0,251, in cui ci sono anche serbatoio e motori.",
+            "why": "Verifica la formula letta al contrario: ((0,251 − 0,1)/0,9)² = 2,81 %. Con questo carico utile il razzo deve raggiungere esattamente 9,4 km/s.",
+            "step": "Della massa m di uno stadio con tutto ciò che porta resta m·e^(−Δv/vₑ) a carburante esaurito. Se a vuoto pesa un decimo di stadio e carburante insieme, porta la quota (e^(−Δv/vₑ) − 0,1)/0,9; due stadi uguali ne portano il quadrato."
+          },
+          "split": {
+            "title": "Due stadi si dividono il lavoro a metà",
+            "setting": "Due stadi simili, 2 % di carico utile.",
+            "reads": "La fonte dice: stadi simili devono dare velocità simili. A mano sono state provate tutte le divisioni in millesimi; la metà porta il massimo carico utile.",
+            "why": "Verifica che la pagina dia agli stadi la misura migliore. Il valore è la parte della velocità data dal primo stadio."
+          }
+        }
+      },
+      "symbols": {
+        "staging_v": "velocità che il razzo guadagna",
+        "staging_ve": "velocità del getto di scarico",
+        "staging_m0": "peso prima della combustione",
+        "staging_m1": "peso dopo la combustione",
+        "staging_eps": "peso a vuoto: parte di serbatoio e motori nello stadio pieno",
+        "staging_p": "parte del peso iniziale che ogni stadio porta avanti",
+        "staging_n": "numero di stadi",
+        "staging_pi": "carico utile come parte di tutto il peso iniziale",
+        "staging_vk": "velocità del getto dello stadio k",
+        "staging_mk": "peso del razzo quando si accende lo stadio k",
+        "staging_fk": "carburante che brucia lo stadio k"
+      }
+    }
+  }
+}

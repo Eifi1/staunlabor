@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "penrose": {
+      "at": {
+        "pieces": "Vor Ihnen liegen Steine in zwei Formen: der Drachen, ein Viereck mit den Winkeln 72°, 72°, 72° und 144°, und der Pfeil mit 36°, 72°, 36° und 216°. Beide haben dieselben zwei Seitenlängen; die lange ist 1.618-mal die kurze.",
+        "lay": "Mit ihnen lässt sich ein Boden legen, der ohne Lücke immer weitergeht, aber nie so, dass er sich durch Verschieben mit sich selbst deckt. Hier wächst das Stück nicht von Hand: Jeder Stein wird in kleinere Drachen und Pfeile zerlegt, immer wieder.",
+        "count": "Zählen Sie nach jedem Schnitt die Drachen und die Pfeile."
+      },
+      "view_patch": "Das Stück Boden aus Drachen und Pfeilen, von oben",
+      "play": {
+        "title": "Zerlegen und zählen",
+        "hint": "Beginnen Sie mit der Sonne oder dem Stern und zerlegen Sie Schritt für Schritt. Jeder Schnitt macht jeden Stein 1.618-mal kleiner; der Umriss bleibt.",
+        "start": "Beginn",
+        "starts": {
+          "sun": "Sonne (5 Drachen)",
+          "star": "Stern (5 Pfeile)"
+        },
+        "cut": "Zerlegen",
+        "join": "Zusammensetzen",
+        "steps": "Zerlegungen",
+        "steps_hint": "Die Seite beginnt mit der dreimal zerlegten Sonne. Bis zu sieben Schnitte: Dann sind es 9870 halbe Steine.",
+        "marks": "Auf den Steinen",
+        "marks_of": {
+          "none": "Nichts",
+          "arcs": "Bögen",
+          "halves": "Hälften"
+        },
+        "figure": "Ecken markieren",
+        "figures": {
+          "none": "Keine",
+          "sun": "Sonne",
+          "star": "Stern",
+          "ace": "Ass",
+          "deuce": "Zweier",
+          "jack": "Bube",
+          "queen": "Dame",
+          "king": "König"
+        },
+        "zoom": "Vergrösserung",
+        "zoom_hint": "Vergrössert die Mitte. Nach sieben Schnitten ist jeder Stein 1/29 so gross wie am Anfang.",
+        "caption_none": "Am Rand liegen halbe Steine; sie zählen halb.",
+        "caption_arcs": "Penroses Bögen: Auf jedem Stein liegen zwei, und sie müssen über jede Kante weiterlaufen. So erzwingen sie die Regeln des Legens; die Schnitte halten sie von selbst ein.",
+        "caption_halves": "Gestrichelt die Achsen: Jeder Stein besteht aus zwei Dreiecken, und die Seite zerlegt Dreiecke, nicht Steine.",
+        "kites": "Drachen",
+        "darts": "Pfeile",
+        "ratio": "Drachen je Pfeil",
+        "rim": "Halbe am Rand",
+        "side": "Seitenlänge, vom Anfang",
+        "share": "Fläche der Drachen",
+        "vertices": "Ecken im Innern",
+        "ringed": "Davon {{name}}",
+        "status": {
+          "sun": "Die Sonne: fünf Drachen mit den Spitzen in der Mitte, noch kein Pfeil.",
+          "star": "Der Stern: fünf Pfeile mit den Spitzen in der Mitte, noch kein Drachen.",
+          "cut": "{{steps}}-mal zerlegt: {{kites}} Drachen und {{darts}} Pfeile, {{ratio}} Drachen je Pfeil (φ = {{phi}})."
+        }
+      },
+      "trick": {
+        "sun": "Ab der Sonne",
+        "star": "Ab dem Stern",
+        "axis_ratio": "Drachen je Pfeil",
+        "axis_cuts": "Zerlegungen",
+        "caption": "Drachen je Pfeil nach jedem Schnitt: von der Sonne her von oben, vom Stern her von unten, beide auf φ = 1.618 zu."
+      },
+      "model": {
+        "intro": "Beide Steine bestehen aus zwei Dreiecken, nach Raphael Robinson benannt: der Drachen aus zwei spitzen (36°, 72°, 72°), längs seiner Achse aneinandergelegt, der Pfeil aus zwei stumpfen (36°, 36°, 108°). In beiden stehen lange und kurze Seiten im Verhältnis des goldenen Schnitts.",
+        "golden": "Der goldene Schnitt: die Zahl, deren Quadrat um eins grösser ist als sie selbst.",
+        "tiles": "Der Drachen hat die Winkel 72°, 72°, 72° und 144°, der Pfeil 36°, 72°, 36° und 216°. Mit der langen Seite L hat der Drachen die Fläche 0.5878·L², der Pfeil 0.3633·L².",
+        "areas": "Die Fläche des Drachens ist φ-mal die des Pfeils.",
+        "cut": "Ein Schnitt zerlegt jedes Dreieck in kleinere, jedes 1/φ so gross: einen halben Drachen in zwei halbe Drachen und einen halben Pfeil, einen halben Pfeil in einen halben Drachen und einen halben Pfeil. Die beiden halben Drachen aus einem halben Drachen bilden zusammen einen ganzen.",
+        "substitution": "Die halben Drachen und die halben Pfeile nach dem nächsten Schnitt, aus denen davor.",
+        "fibonacci": "Nach n Schnitten: die n-te Potenz der Matrix, lauter Fibonacci-Zahlen. Die Sonne beginnt mit zehn halben Drachen, der Stern mit zehn halben Pfeilen.",
+        "limit": "Mit jedem Schnitt wachsen beide Zahlen ungefähr um das φ²-fache, das 2.618-fache, und ihr Verhältnis kommt φ immer näher.",
+        "eigen": "Den Vektor (φ, 1) streckt die Matrix nur, um φ². Darum strebt das Verhältnis der halben Drachen zu den halben Pfeilen gegen φ, ob man mit der Sonne oder dem Stern beginnt.",
+        "vertices": "Wo Steine zusammenstossen, ergeben ihre Winkel 360°. Im Innern gibt es dafür nur sieben Arten, jede mit einem Spitznamen: Sonne (5 Drachen), Stern (5 Pfeile), Ass (2 Drachen, 1 Pfeil), Zweier (2 und 2), Bube (3 und 2), Dame (4 und 1) und König (2 und 3). In die Kerbe jedes Pfeils passen genau zwei Drachen: Sie bilden ein Ass. Nach fünf Schnitten der Sonne liegen 681 Ecken im Innern, alle von diesen sieben Arten. In der Mitte wechseln Sonne und Stern ab: Nach einem Schnitt steht dort ein Stern, nach zwei wieder eine Sonne."
+      },
+      "computed": {
+        "system": "Die Seite braucht keine Zeitschleife: Sie zerlegt Dreiecke, bis zu siebenmal, in Ihrem Browser mit denselben Rechenschritten wie im Rechenkern der Seite. Ein halber Drachen ist durch seinen Kopf A, seine Seitenecke B und seinen Schwanz C gegeben, ein halber Pfeil durch seine Kerbe P, seine Spitze Q und seinen Flügel R.",
+        "cut": "Die neuen Ecken: p und w teilen die Seiten eines halben Drachens, s die lange Seite eines halben Pfeils. Daraus werden der halbe Pfeil (p, A, w) und die halben Drachen (B, w, p) und (B, w, C); aus dem halben Pfeil der halbe Drachen (Q, P, s) und der halbe Pfeil (s, R, P).",
+        "exact": "Jede Ecke ist eine Summe ganzzahliger Vielfacher der zehn Richtungen der Sonne, 36° auseinander. Weil sich auch 1/φ so schreiben lässt, rechnet die Seite nur mit ganzen Zahlen und findet dieselbe Ecke exakt wieder; erst zum Zeichnen wird daraus x und y.",
+        "vertices": "Für jede Ecke zählt die Seite die Winkel der Dreiecke, die dort liegen, in Schritten von 36°. Ergeben sie 360°, liegt die Ecke im Innern, und die Zahl der Drachen und Pfeile dort bestimmt ihre Art. Am Rand ergeben sie weniger.",
+        "eigen": "Die Zahlen gehorchen einer linearen Rekursion: Jeder Schnitt multipliziert den Vektor der halben Steine mit derselben Matrix. Ihr grösserer Eigenwert, φ², bestimmt das Wachstum, sein Eigenvektor (φ, 1) das Verhältnis; der kleinere, 1/φ², lässt den Abstand dazu schrumpfen.",
+        "left_out": "Weggelassen: ein Boden, von Hand gelegt, mit seinen Sackgassen (nur nach den Regeln gelegt, kann ein Stück steckenbleiben; die Schnitte legen jeden Stein richtig); die Rauten, Penroses dritte Form, und de Bruijns Gitter aus fünf Scharen paralleler Geraden, ein anderer Weg zu denselben Mustern; und alle Muster, die nicht von Sonne oder Stern ausgehen."
+      },
+      "sweet": {
+        "trick": "Jeder halbe Drachen wird zu zwei halben Drachen und einem halben Pfeil, jeder halbe Pfeil zu einem halben Drachen und einem halben Pfeil. Aus k halben Drachen und d halben Pfeilen werden also 2k + d und k + d. Von der Sonne her sind das 10, 20, 50, 130, 340, 890 halbe Drachen, jede Zahl eine Fibonacci-Zahl mal zehn.",
+        "numbers": "Das Verhältnis zweier aufeinanderfolgender Fibonacci-Zahlen strebt dem goldenen Schnitt zu. Nach fünf Schnitten der Sonne sind es 445 Drachen und 275 Pfeile, 1.6182 Drachen je Pfeil, nur 0.009 % über φ; jeder weitere Schnitt verkleinert den Abstand 6.85-mal. Vom Stern her nähert sich das Verhältnis von unten: 1.6176 nach fünf Schnitten.",
+        "never": "Darum wiederholt sich das Muster nie: Ein Boden, der sich durch Verschieben mit sich selbst deckt, besteht aus lauter gleichen Grundzellen, und das Verhältnis seiner Steine ist das in einer Zelle, ein Bruch aus ganzen Zahlen. φ ist kein solcher Bruch."
+      },
+      "symbols": {
+        "phi": "goldener Schnitt, 1.618…",
+        "AK": "Fläche eines Drachens",
+        "AD": "Fläche eines Pfeils",
+        "L": "lange Seite der Steine (jede Längeneinheit)",
+        "kn": "halbe Drachen nach n Schnitten",
+        "dn": "halbe Pfeile nach n Schnitten",
+        "n": "Zahl der Schnitte",
+        "M": "Ersetzungsmatrix: Spalte 1 macht ein halber Drachen daraus, Spalte 2 ein halber Pfeil",
+        "F": "Fibonacci-Zahlen: 1, 1, 2, 3, 5, 8, …",
+        "phi2": "Wachstum je Schnitt, der grössere Eigenwert von M",
+        "ratio": "halbe Drachen je halbem Pfeil",
+        "ABC": "halber Drachen: Kopf, Seitenecke, Schwanz",
+        "PQR": "halber Pfeil: Kerbe, Spitze, Flügel",
+        "pws": "die neuen Ecken",
+        "z": "eine Ecke als komplexe Zahl, die Mitte bei null, die lange Seite des Anfangs 1",
+        "abcd": "ganze Zahlen",
+        "zeta": "der Schritt um 36°, Betrag 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "penrose": {
+          "sun_five": {
+            "title": "Sonne, fünfmal zerlegt: 89/55",
+            "setting": "Die Sonne, fünfmal zerlegt.",
+            "reads": "Wikipedia: Die Zahl der Drachen und Pfeile nach der n-ten Wiederholung ist durch die n-te Potenz der Ersetzungsmatrix bestimmt, mit den Fibonacci-Zahlen F_(2n+1), F_(2n) und F_(2n−1); das Verhältnis der Drachen zu den Pfeilen nähert sich darum dem goldenen Schnitt. Ein Drachen zerfällt in zwei Drachen und zwei halbe Pfeile, ein Pfeil in einen Drachen und zwei halbe Pfeile. Die Sonne ist eine der zwei Ecken, um die ein Muster fünfzählig symmetrisch sein kann.",
+            "why": "Prüft das Zählen der Seite: Ihre Schnitte, Dreieck für Dreieck gerechnet, ergeben 890 halbe Drachen und 550 halbe Pfeile. Von Hand: Die Sonne sind zehn halbe Drachen, M⁵ macht daraus 10·F₁₁ = 890 und 10·F₁₀ = 550; 890/550 = 89/55 = 1.6181818. Ein halber Stein mehr oder weniger verschöbe das um 2·10⁻³."
+          },
+          "star_five": {
+            "title": "Stern, fünfmal zerlegt: 55/34",
+            "setting": "Der Stern, fünfmal zerlegt.",
+            "reads": "Wikipedia: Die Zahl der Drachen und Pfeile nach der n-ten Wiederholung ist durch die n-te Potenz der Ersetzungsmatrix bestimmt, mit Fibonacci-Zahlen. Der Stern ist die andere Ecke, um die ein Muster fünfzählig symmetrisch sein kann.",
+            "why": "Prüft dasselbe vom Stern aus, der mit zehn halben Pfeilen beginnt: M⁵ macht daraus 10·F₁₀ = 550 halbe Drachen und 10·F₉ = 340 halbe Pfeile, 55/34 = 1.6176471, diesmal unter φ. Ein halber Pfeil mehr oder weniger verschöbe das um 3·10⁻³."
+          },
+          "golden": {
+            "title": "Siebenmal zerlegt, über de Bruijns Rauten: φ",
+            "setting": "Die Sonne, siebenmal zerlegt.",
+            "reads": "De Bruijn: Aus einem Muster aus Rauten wird ein Muster aus Drachen und Pfeilen; die dicke Raute wird zu einem Pfeil und zwei halben Drachen, die dünne zu zwei halben Drachen. Austin: Auf jede dünne Raute kommen τ ≈ 1.618 dicke, der goldene Schnitt. Wikipedia: Das Verhältnis der Drachen zu den Pfeilen nähert sich in jedem genügend grossen Muster dem goldenen Schnitt.",
+            "why": "Prüft das Verhältnis im grössten Stück der Seite, 6100 halbe Drachen zu 3770 halben Pfeilen, 1.6180371, gegen φ = 1.6180340. Es liegt 3.1·10⁻⁶ darüber, 1.9·10⁻⁶ von φ, wie Binets Formel für F₁₅/F₁₄ sagt; erlaubt sind 10⁻⁵. Ein halber Stein mehr oder weniger verschöbe es um 2·10⁻⁴.",
+            "step": "Keine der Quellen rechnet die Drachen je Pfeil aus den Rauten aus. Der Schritt: Jede dicke Raute gibt einen Pfeil und einen Drachen (zwei Hälften), jede dünne einen Drachen. Mit τ dicken auf jede dünne kommen τ + 1 Drachen auf τ Pfeile, also 1 + 1/τ = τ Drachen je Pfeil, denn τ² = τ + 1."
+          },
+          "area": {
+            "title": "Drachen durch Pfeil: φ",
+            "setting": "Die Sonne, wie sie beginnt.",
+            "reads": "Wikipedia: Lange und kurze Seiten stehen im Verhältnis φ = (1 + √5)/2; die Fläche des grösseren Robinson-Dreiecks verhält sich zu der des kleineren wie φ : 1, und darum auch die Fläche des Drachens zu der des Pfeils. Der Drachen hat die Winkel 72°, 72°, 72° und 144°, der Pfeil 36°, 72°, 36° und 216°.",
+            "why": "Prüft die Ecken der Seite: Die Flächen, als Summen von Dreiecken aus den exakten Ecken gerechnet, sind 0.5878 und 0.3633 bei der langen Seite 1, ihr Verhältnis 1.6180340, auf 10⁻¹⁴ genau φ."
+          },
+          "seven": {
+            "title": "Sieben Arten von Ecken",
+            "setting": "Die Sonne, fünfmal zerlegt.",
+            "reads": "Wikipedia, nach Gardner: Es gibt nur sieben Arten, wie die Steine an einer Ecke zusammenstossen können; Stern und Sonne sind fünfzählig symmetrisch, die übrigen haben eine Spiegelachse.",
+            "why": "Prüft die Schnitte gegen die Regeln des Legens: Die Seite unterscheidet die 681 Ecken im Innern nur nach den Winkeln, die dort zusammenkommen, ohne die Namen der Arten zu kennen, und findet genau sieben Arten. Ein falscher Schnitt brächte eine achte."
+          },
+          "ace": {
+            "title": "In jeder Kerbe zwei Drachen",
+            "setting": "Die Sonne, fünfmal zerlegt.",
+            "reads": "Wikipedia, nach Gardner: Die Regeln erzwingen oft, welcher Stein wohin kommt; so ist die einspringende Ecke jedes Pfeils notwendig mit zwei Drachen gefüllt. Conway nannte diese Figur ein Ass.",
+            "why": "Prüft die Regeln an einer Stelle, die sie erzwingen: Nach fünf Schnitten liegen 265 Kerben im Innern, und in allen 265 stecken genau zwei Drachen und nichts sonst. Eine Kerbe mit dem Schwanz eines Drachens wäre die verbotene Raute und machte den Anteil 264/265, 4·10⁻³ daneben."
+          }
+        }
+      },
+      "symbols": {
+        "penrose_kn": "halbe Drachen nach n Schnitten",
+        "penrose_dn": "halbe Pfeile nach n Schnitten",
+        "penrose_F": "Fibonacci-Zahlen: 1, 1, 2, 3, 5, …",
+        "penrose_k": "Drachen",
+        "penrose_d": "Pfeile",
+        "penrose_thick": "dicke Rauten",
+        "penrose_thin": "dünne Rauten",
+        "penrose_tau": "goldener Schnitt (bei Austin τ)",
+        "penrose_AK": "Fläche eines Drachens",
+        "penrose_AD": "Fläche eines Pfeils",
+        "penrose_phi": "goldener Schnitt, 1.618…",
+        "penrose_alpha": "Winkel der Steine an einer Ecke",
+        "penrose_ways": "Arten von Ecken im Innern",
+        "penrose_notches": "Kerben von Pfeilen im Innern",
+        "penrose_filled": "davon mit zwei Drachen und nichts sonst"
+      }
+    }
+  }
+}

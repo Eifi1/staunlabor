@@ -9,6 +9,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/pulfrich";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
@@ -52,6 +53,7 @@ export function PulfrichPage() {
   return (
     <ExhibitFrame
       exhibit="pulfrich"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.pulfrich.at.swing")}</p>

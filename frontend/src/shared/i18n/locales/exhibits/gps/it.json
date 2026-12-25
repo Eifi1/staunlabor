@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "gps": {
+      "at": {
+        "listen": "Sopra di noi girano satelliti con orologi atomici a bordo. Ognuno comunica di continuo dove si trova e che ora è. Il telefono non manda loro nulla, ascolta soltanto. Il messaggio arriva in ritardo, e il ritardo svela la distanza: la radio percorre 300 km in un millesimo di secondo.",
+        "clock": "Per questo il telefono dovrebbe sapere l’ora esatta. Ma il suo orologio non è atomico. Se va avanti di un solo millesimo di secondo, ogni satellite sembra 300 km troppo lontano.",
+        "you": "Qui l’orologio del telefono è sbagliato e lei lo rimette: prima con due satelliti, poi con tre. La pagina disegna tutto in un piano, dove ne bastano tre; nello spazio ne servono quattro. La pagina non chiede la sua posizione."
+      },
+      "view_sky": "La Terra con il telefono, sopra i satelliti sulla loro orbita, un anello attorno a ciascuno; a destra una lente sul telefono",
+      "view_fixes": "200 luoghi trovati, come nuvola di punti attorno al telefono",
+      "view_miss": "Di quanto l’anello 3 manca l’incrocio degli altri, secondo la correzione dell’orologio: una linea che scende e passa per lo zero una sola volta",
+      "scene": {
+        "lens": "Lente di {{km}} km"
+      },
+      "fixes": {
+        "caption": "Localizzato 200 volte di seguito, con l’orologio a posto. La croce è il telefono. L’alto è in alto; la scala, in basso a sinistra, si adatta alla nuvola."
+      },
+      "miss": {
+        "axis": "tolto all’orologio del telefono, ms"
+      },
+      "play": {
+        "title": "Regoli l’orologio del telefono",
+        "hint": "Ascolti prima due satelliti, poi tutti e tre, e tolga tempo all’orologio del telefono finché i tre anelli si incontrano in un punto. I satelliti si possono trascinare.",
+        "caption": "A sinistra la Terra e l’orbita in scala, a destra la zona del telefono ingrandita. Su ogni anello si troverebbe il telefono secondo l’orologio com’è ora. Il punto: dove si incrociano gli anelli 1 e 2; se cade fuori dalla lente, sta vuoto sul bordo.",
+        "taken": "Togliere all’orologio del telefono",
+        "taken_hint": "Ogni millisecondo riduce tutti gli anelli di {{km}} km. Sotto lo zero si aggiunge tempo.",
+        "satellite": "Satellite {{number}}",
+        "satellite_hint": "L’angolo al centro della Terra dalla verticale del telefono, positivo verso destra. A 60° il satellite è ancora 17° sopra l’orizzonte.",
+        "jitter": "Incertezza di una misura",
+        "jitter_hint": "Quanto si sparge un tempo di percorso misurato, in miliardesimi di secondo (una deviazione standard). Qui sono {{metres}} m su ogni distanza.",
+        "off": "Incrocio, distanza dal telefono",
+        "across": "Incertezza laterale",
+        "up": "Incertezza in altezza",
+        "blur": "Incertezza totale",
+        "heard": "Il telefono sente",
+        "heard_two": "due satelliti",
+        "heard_three": "tre satelliti",
+        "reckon": "Calcoli il telefono",
+        "random": "Un altro telefono",
+        "status": {
+          "apart": "Gli anelli 1 e 2 sono troppo piccoli e non si toccano più: è stato tolto troppo.",
+          "two": "I due anelli si incrociano, ma a {{off}} km dal telefono. Il telefono non si accorge di nulla: due anelli non svelano che l’orologio è sbagliato.",
+          "two_right": "I due anelli si incrociano proprio sul telefono. Ma non può saperlo: anche con l’orologio sbagliato si incrociavano, solo altrove.",
+          "open": "Gli anelli 1 e 2 si incrociano a {{off}} km dal telefono, e l’anello 3 manca quel punto di {{miss}} km. Quindi l’orologio è ancora sbagliato.",
+          "met_fast": "Tutti e tre gli anelli si incontrano sul telefono. Così sono certi il luogo e l’anticipo dell’orologio, {{ms}} ms.",
+          "met_slow": "Tutti e tre gli anelli si incontrano sul telefono. Così sono certi il luogo e il ritardo dell’orologio, {{ms}} ms."
+        }
+      },
+      "sweet": {
+        "trick": "Ecco come un telefono sa dov’è: ascolta un satellite in più di quanti ne servirebbero per il luogo. Nel piano due anelli si incrociano anche se l’orologio è sbagliato. Solo il terzo protesta. Poiché l’errore è uguale in tutte le distanze, c’è una sola correzione con cui tutti e tre si incontrano.",
+        "caption": "Il cielo dell’inizio della pagina, con l’orologio avanti di 3 ms: di quanti chilometri l’anello 3 manca l’incrocio degli anelli 1 e 2. Sotto lo zero l’incrocio sta dentro l’anello 3. Solo a 3 ms (punto) si incontrano tutti.",
+        "clock": "Così, di passaggio, il telefono ottiene anche l’ora esatta. Prende in prestito gli orologi atomici del cielo invece di portarne uno."
+      },
+      "model": {
+        "intro": "Ogni satellite comunica il suo luogo e la sua ora. Il telefono confronta l’ora con la propria. La differenza per la velocità della luce è la distanza, e il telefono deve stare da qualche parte sull’anello di quel raggio attorno al satellite. Un errore dell’orologio del telefono è uguale in ogni distanza.",
+        "ring": "C’è un’equazione così per ogni satellite: a sinistra la distanza, a destra il tempo di percorso secondo l’orologio del telefono, corretto del suo errore. Le incognite sono il luogo x, y e l’errore b, tre numeri; servono quindi tre equazioni.",
+        "ring_numbers": "Qui un segnale impiega da 67 a 80 millesimi di secondo. Con l’orologio avanti di 3 ms ogni anello è troppo grande di 900 km, e all’inizio della pagina gli anelli 1 e 2 si incrociano addirittura a 1470 km dal telefono, sotto terra.",
+        "space": "Nello spazio gli anelli diventano sfere e il luogo ha un numero in più. Per questo lì servono quattro satelliti. Gli Stati Uniti si impegnano a tenerne pronti per il loro GPS almeno 24 per il 95 % del tempo, quattro su ognuno di sei piani orbitali, distribuiti in modo che quasi ovunque sulla Terra ce ne siano quattro sopra l’orizzonte.",
+        "blur": "Di quanto si sparge il luogo trovato quando ogni tempo di percorso si sparge di τ per conto suo. D dice quanto il luogo è peggiore di una singola distanza. Dipende solo da come stanno i satelliti.",
+        "blur_numbers": "10 miliardesimi di secondo fanno 3 m su ogni distanza. All’inizio della pagina D = 3,2, quindi il luogo è incerto di 9,5 m, quasi tutto in altezza. Con due satelliti a 60° a sinistra e a destra e il terzo in alto sono 5,6 m; se i due si avvicinano a 10° sono 141 m, 25 volte tanto. Nello spazio un satellite sulla verticale e tre attorno a 30° di altezza danno D = 2,7; con i tre a 60°, D = 8,9. Secondo GPS.gov uno smartphone a cielo aperto è tipicamente preciso entro 4,9 m.",
+        "orbit": "La terza legge di Keplero per un’orbita circolare: dal tempo di un giro segue la distanza dal centro della Terra.",
+        "orbit_numbers": "Un satellite GPS gira attorno alla Terra due volte al giorno, per l’esattezza in mezzo giorno siderale. Ne risulta un’altezza di circa 20 200 km.",
+        "gain": "Secondo Einstein un orologio nel satellite va più veloce di uno al livello del mare di questa quota. Il primo termine rappresenta l’attrazione e la rotazione della Terra al livello del mare, il secondo l’attrazione e la velocità in orbita.",
+        "gain_numbers": "Sono 38,6 milionesimi di secondo al giorno: 45,8 in più perché lassù l’attrazione è minore, e 7,2 in meno perché vola così veloce. Per questo gli orologi vengono regolati un po’ più lenti prima del lancio, oppure il loro andamento viene comunicato e messo in conto.",
+        "gain_sober": "Per la velocità della luce sono 11,6 km al giorno, e spesso si dice che il luogo sarebbe sbagliato di altrettanto. In questo modello non è così: se tutti gli orologi dei satelliti fossero avanti allo stesso modo, il telefono lo prenderebbe per un errore del proprio orologio e troverebbe comunque il luogo. Sarebbero sbagliate la sua ora e, di circa 15 cm per ogni giorno, le posizioni dei satelliti, che intanto continuano a volare. Diventa grave quando gli orologi sbagliano in misura diversa."
+      },
+      "computed": {
+        "closed": "Una formula dice dove si incrociano due anelli. Il telefono del modello non conosce il suo luogo e lo cerca a passi, secondo Newton: parte dal centro della Terra con un orologio che crede giusto.",
+        "newton": "Un passo: attorno al luogo attuale gli anelli vengono sostituiti da rette. Le tre equazioni dicono allora di quanto spostare il luogo e l’orologio.",
+        "newton_numbers": "Con il cielo dell’inizio della pagina, dopo il primo passo il telefono sbaglia ancora di 1583 km, dopo il secondo di 86 km, dopo il terzo di 261 m e dopo il quarto di circa 2 mm.",
+        "dilution": "Le stesse rette dicono come i piccoli errori di misura passano al luogo. Di Q contano per D solo le due voci del luogo; la terza riguarda l’orologio.",
+        "cloud": "Per ogni localizzazione la nuvola estrae tre errori di misura dalla curva a campana, con un generatore casuale con seme (Mulberry32). Si assume che tutti i satelliti siano misurati con la stessa precisione e in modo indipendente.",
+        "left_out": "Sono tralasciati l’aria, che rallenta il segnale, gli echi sui muri, gli errori dei satelliti stessi e il fatto che satelliti e Terra continuano a muoversi mentre il segnale viaggia. La pagina non mostra neppure come il telefono estrae dal rumore i segnali deboli. Una localizzazione vera è quindi più di questo modello."
+      },
+      "symbols": {
+        "c": "velocità della luce, 299 792 458 m/s",
+        "GM": "attrazione della Terra: costante di gravitazione per massa, 3,986·10¹⁴",
+        "T": "tempo di un giro, mezzo giorno siderale, 43 082 s",
+        "a": "distanza del satellite dal centro della Terra, 26 562 km",
+        "g": "quota di cui l’orologio del satellite va più veloce",
+        "Phi": "attrazione e rotazione della Terra al livello del mare, come energia per chilogrammo",
+        "D": "quante volte il luogo è più incerto di una distanza",
+        "b": "errore dell’orologio del telefono, positivo se va avanti",
+        "xy": "luogo del telefono",
+        "xyj": "luogo del satellite numero j",
+        "tj": "tempo di percorso del suo segnale, secondo l’orologio del telefono",
+        "sigma": "incertezza del luogo",
+        "tau": "incertezza di un tempo di percorso",
+        "uv": "direzione dal satellite j al luogo attuale, come freccia di lunghezza uno",
+        "dxy": "spostamento del luogo in questo passo",
+        "db": "variazione dell’errore dell’orologio in questo passo",
+        "pj": "distanza misurata, c per il tempo secondo l’orologio del telefono",
+        "rj": "distanza dal satellite j al luogo attuale",
+        "b_so_far": "errore dell’orologio assunto finora",
+        "Q": "tabella con le dispersioni di luogo e orologio al quadrato",
+        "G": "tabella con una riga (u, v, 1) per satellite, T: trasposta"
+      }
+    },
+    "checks": {
+      "cases": {
+        "gps": {
+          "nanosecond": {
+            "title": "Un miliardesimo di secondo sono 30 cm",
+            "setting": "Incertezza di una misura: 1 ns.",
+            "reads": "Un errore di tempo di 1 ns fa un errore dell’ordine di 30 cm.",
+            "why": "Verifica la misura di tutte le distanze. A mano: 299 792 458 · 10⁻⁹ = 0,2998 m. È ammesso l’1 % perché la fonte arrotonda."
+          },
+          "orbit": {
+            "title": "Due giri della Terra al giorno: a 20 200 km",
+            "setting": "Il cielo dell’inizio della pagina, con tre satelliti.",
+            "reads": "I satelliti volano a circa 20 200 km e girano attorno alla Terra due volte al giorno.",
+            "why": "Verifica l’orbita su cui sono disegnati i satelliti. A mano, con 43 082 s: 26 562 km dal centro della Terra, cioè 20 191 km dal suolo. È ammesso lo 0,1 % perché la fonte arrotonda."
+          },
+          "rate": {
+            "title": "Gli orologi del satellite vanno avanti",
+            "setting": "Il cielo dell’inizio della pagina, con tre satelliti.",
+            "reads": "2,5046·10⁻¹⁰ − 6,9693·10⁻¹⁰ = −4,4647·10⁻¹⁰; il meno significa che l’orologio in orbita va troppo veloce.",
+            "why": "Verifica la formula di Einstein dello sfondo matematico. Per 86 400 s sono 38,6 milionesimi di secondo al giorno. La pagina dà la quota senza il meno."
+          },
+          "clock": {
+            "title": "L’orologio sbagliato, trovato a mano",
+            "setting": "Satelliti 1 e 2 a 40° a sinistra e a destra, satellite 3 sulla verticale. L’orologio del telefono è avanti di 3 ms.",
+            "reads": "Si misurano 22 964,27 km dai satelliti 1 e 2 e 21 090,38 km dal satellite 3. Quindi K = 28 435,89 km, y = 6371 km e b = 3,000 ms.",
+            "why": "Verifica la ricerca a passi con una soluzione in un colpo solo. Derivato: sulla verticale del telefono p₃ = a − y + c·b. Mettendo c·b nell’equazione del satellite 1, y² scompare.",
+            "step": "La fonte dà le equazioni, non la soluzione. Sulla verticale del telefono vale p₃ = a − y + c·b; mettendo questo c·b nell’equazione del satellite 1, y² sparisce, e y e b si calcolano direttamente."
+          },
+          "plane": {
+            "title": "Tre satelliti: il luogo 2,6 volte più incerto",
+            "setting": "Satelliti 1 e 2 a sinistra e a destra a 30° di altezza (48° al centro della Terra), satellite 3 sulla verticale.",
+            "reads": "Di lato è 1/(2·0,75) = 0,667, in altezza 1,5/0,25 = 6; D = √6,667 = 2,58.",
+            "why": "Verifica come gli errori di misura passano al luogo. Derivato: la differenza tra gli errori dei satelliti 1 e 2 sposta il luogo di lato; la loro media rispetto all’errore del satellite 3 lo alza o lo abbassa.",
+            "step": "La matrice della fonte, qui con tre incognite: lato, altezza e orologio. Di lato resta 1/(2·cos² 30°), in altezza 1,5/(1 − sin 30°)²; D è la radice della somma."
+          },
+          "space": {
+            "title": "Quattro satelliti nello spazio",
+            "setting": "Un satellite sulla verticale, tre attorno a 30° di altezza, a 120° l’uno dall’altro. È disegnato il caso piano, con due a 30° di altezza.",
+            "reads": "Di lato, le due direzioni insieme, (4/3)/0,75 = 1,78, in altezza (4/3)/0,25 = 5,33; D = √7,11 = 2,67.",
+            "why": "Verifica il passaggio dal piano allo spazio, con quattro incognite invece di tre. Derivato come nel caso piano.",
+            "step": "La stessa matrice della fonte con quattro incognite. Tre satelliti tutt’intorno danno di lato (4/3)/cos² 30°; la loro media rispetto a quello in alto, (4/3)/(1 − sin 30°)²; D è la radice della somma."
+          }
+        }
+      },
+      "symbols": {
+        "gps_c": "velocità della luce, 299 792 458 m/s",
+        "gps_GM": "attrazione della Terra: costante di gravitazione per massa, 3,986·10¹⁴",
+        "gps_T": "tempo di un giro, mezzo giorno siderale, 43 082 s",
+        "gps_a": "distanza del satellite dal centro della Terra, 26 562 km",
+        "gps_g": "quota di cui l’orologio del satellite va più veloce",
+        "gps_Phi": "attrazione e rotazione della Terra al livello del mare, come energia per chilogrammo",
+        "gps_D": "quante volte il luogo è più incerto di una distanza",
+        "gps_b": "errore dell’orologio del telefono, positivo se va avanti",
+        "gps_s": "percorso della luce",
+        "gps_t": "tempo",
+        "gps_h": "altezza dal suolo",
+        "gps_R": "raggio della Terra, 6371 km",
+        "gps_p1": "distanza misurata dal satellite 1 e dal satellite 2",
+        "gps_p3": "distanza misurata dal satellite 3",
+        "gps_y": "distanza del telefono dal centro della Terra",
+        "gps_theta": "angolo al centro della Terra verso i satelliti 1 e 2, 40°",
+        "gps_K": "abbreviazione in cui l’errore dell’orologio si annulla",
+        "gps_e": "altezza dei satelliti laterali sull’orizzonte, 30°"
+      }
+    }
+  }
+}

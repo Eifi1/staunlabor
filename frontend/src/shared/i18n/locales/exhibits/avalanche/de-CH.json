@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "avalanche": {
+      "at": {
+        "slab": "Auf einem Hang liegt ein Schneebrett: gebundener Schnee auf einer dünnen, schwachen Schicht. So kann es Wochen liegen. Dann genügt eine kleine Last, etwa ein Mensch auf Ski, und in der Schicht läuft ein Bruch los.",
+        "try": "Sie stellen ein, wie steil der Hang ist und wie dick das Brett, und lassen die Schicht brechen. Bleibt der Schnee liegen, oder fährt er ab?",
+        "sober": "Lawinen töten: in der Schweiz im Mittel 24 Menschen im Jahr seit 1936/37, 21 in den letzten 20 Jahren (Stand 2026). Diese Seite zeigt ein Modell. Für einen Entscheid im Gelände taugt sie nicht; dafür sind das Lawinenbulletin und eine Ausbildung da:"
+      },
+      "view_scene": "Ein Hang im Schnitt mit dem Schneebrett auf seiner schwachen Schicht, dazu als Balken der Zug hangabwärts und was ihn hält",
+      "view_chart": "Die Geschwindigkeit der Lawine entlang ihres Wegs",
+      "view_trick": "Wie rasch ein Brett auf gebrochener Schicht schneller wird, über der Hangneigung",
+      "play": {
+        "title": "Die Schicht brechen lassen",
+        "hint": "Lassen Sie die schwache Schicht brechen. Vergleichen Sie 29 und 31 Grad.",
+        "gentle": "Bei 29°",
+        "steep": "Bei 31°",
+        "big": "Grosse Lawine",
+        "slope": "Hangneigung",
+        "slope_hint": "Die Marke steht bei 30 Grad.",
+        "slab": "Dicke des Bretts",
+        "slab_hint": "Quer zum Hang gemessen. Von Menschen ausgelöste Bretter waren am Anriss im Mittel einen halben Meter dick.",
+        "friction": "Reibung nach dem Bruch",
+        "friction_hint": "Der Reibungswert der gebrochenen Schicht. In 34 Feldversuchen lag er zwischen 0.52 und 0.68, im Mittel bei 0.57 (Marke).",
+        "size": "Reibung unterwegs",
+        "small": "kleine Lawine",
+        "large": "grosse Lawine",
+        "caption": "Längen und Winkel sind massstäblich, der Schnee ist dicker gezeichnet. Die Linie unter dem Brett ist die schwache Schicht; bricht sie, fällt die Haftung weg, und nur die Reibung hält noch.",
+        "rest_tile": "Reibung allein hält bis",
+        "holds_tile": "Haltekraft zu Zug vor dem Bruch",
+        "start_tile": "Beschleunigung am Anfang",
+        "top_tile": "Höchste Geschwindigkeit",
+        "end_tile": "Auf endlosem Hang",
+        "beyond_tile": "Weg nach dem Hangfuss",
+        "status": {
+          "ready": "Die Schicht hält: Haftung und Reibung sind zusammen {{n}}-mal so gross wie der Zug. Lassen Sie sie brechen.",
+          "weak": "Der Zug ist grösser als Haftung und Reibung zusammen: Diese Schicht bricht im Modell von selbst.",
+          "cracking": "Der Bruch läuft durch die Schicht: Die Haftung ist weg, die Reibung bleibt.",
+          "stays": "Das Brett sackt ab und bleibt liegen: Der Hang hat {{slope}}°, und die Reibung allein hält bis {{rest}}°.",
+          "slides": "{{v}} km/h. Der Hang ist steiler als {{rest}}°: Die Reibung allein hält das Brett nicht.",
+          "landed": "Nach {{t}} s steht die Lawine, {{m}} m nach dem Hangfuss. Sie war bis {{v}} km/h schnell."
+        }
+      },
+      "scene": {
+        "pull": "Zug hangabwärts {{kpa}} kPa",
+        "grip": "Reibung {{kpa}} kPa",
+        "glue": "Haftung {{kpa}} kPa"
+      },
+      "film": {
+        "faster": "Zeitraffer: {{k}}-mal schneller",
+        "slower": "Zeitlupe: {{k}}-mal langsamer"
+      },
+      "chart": {
+        "axis_way": "Weg der Lawine in m",
+        "axis_speed": "Geschwindigkeit in km/h",
+        "foot": "Hangfuss",
+        "end": "auf endlosem Hang",
+        "stays": "Das Brett bleibt liegen.",
+        "caption": "Wie schnell der Schnee wo ist. Gestrichelt die Geschwindigkeit, bei der er auf einem endlosen Hang bliebe; gepunktet der Hangfuss, von dem an der Hang flacher wird."
+      },
+      "trick": {
+        "axis_slope": "Hangneigung",
+        "axis_start": "Beschleunigung nach dem Bruch in m/s²",
+        "slides": "fährt ab",
+        "stays": "bleibt liegen",
+        "half": "Hälfte der Auslösungen",
+        "loose": "lockerer Pulverschnee: ab etwa 40°",
+        "caption": "Über der Nulllinie fährt das Brett ab, darunter bleibt es liegen. Das Band ist die gemessene Reibung, die Linie ihr Mittel, der Ring Ihr Hang. Der Balken: Zwischen 36 und 40 Grad lag die Hälfte von 617 Lawinen, die Menschen in der Schweiz auslösten; der Strich ist ihr Median, 38 Grad."
+      },
+      "model": {
+        "intro": "Das Modell nimmt den Hang als schiefe Ebene, das Schneebrett als eine einzige Platte darauf und dazwischen eine dünne, schwache Schicht.",
+        "forces": "Das Gewicht des Bretts, aufgeteilt: Ein Teil zieht hangabwärts, der andere presst das Brett auf die Schicht. Je steiler der Hang, desto grösser der erste und desto kleiner der zweite.",
+        "glued": "Solange die Schicht ganz ist, halten zwei Dinge: die Haftung ihrer Eiskörner aneinander und die Reibung, die mit dem Druck wächst.",
+        "glued_numbers": "Beim Brett der Seite, 0.5 m dick auf 38 Grad, sind Haftung und Reibung zusammen 2.4-mal so gross wie der Zug. Bei 2 m Schnee auf 45 Grad reicht es im Modell nicht mehr. Die Haftung von 1 kPa ist ein Beispielwert; echte Schichten sind sehr verschieden, auch am selben Hang.",
+        "cracked": "Nach dem Bruch gibt es keine Haftung mehr. Gewicht, Dicke und Dichte kürzen sich weg: Es zählt nur noch, ob der Hang steiler ist als der Reibungswinkel.",
+        "cracked_numbers": "Alec van Herwijnen und Joachim Heierli filmten in 34 Feldversuchen, wie Schneeblöcke nach dem Bruch abfuhren oder stehen blieben. Der Reibungswert lag zwischen 0.52 und 0.68; das sind Winkel von 27.5 bis 34.2 Grad, im Mittel 29.7 Grad.",
+        "run_intro": "Fährt das Brett ab, zerbricht es bald in Brocken. Die Seite lässt es 20 m weit als Platte rutschen; von da an rechnet sie mit fliessendem Schnee, nach dem Ansatz des Schweizers Adolf Voellmy von 1955.",
+        "start": "Was von der Fallbeschleunigung übrig bleibt, wenn man die Reibung abzieht. Mit dieser Formel lasen die Forscher den Reibungswert aus ihren Filmen.",
+        "flow": "Der Widerstand des fliessenden Schnees, als Anteil seines Gewichts: eine trockene Reibung und ein Teil, der mit dem Quadrat der Geschwindigkeit wächst.",
+        "end": "Ist der Widerstand gleich dem Zug, wird die Lawine nicht mehr schneller. Viermal so dicker Schnee wird doppelt so schnell.",
+        "run_numbers": "Das Brett der Seite kommt so auf 50 km/h und steht nach 25 s, 50 m nach dem Hangfuss. Mit 2 m Schnee und der Reibung einer grossen Lawine sind es nach 12 s 100 km/h und höchstens 104. Für grosse trockene Lawinen nennen Forschende des SLF 50 bis 200 km/h. Staublawinen, die dieses Modell nicht kennt, erreichen laut SLF 300 km/h."
+      },
+      "computed": {
+        "system": "Der Weg der Lawine folgt aus zwei Differentialgleichungen erster Ordnung, eine für die Geschwindigkeit und eine für den Weg. Der Hang ist 200 m lang; danach wird er über 50 m gleichmässig flacher, bis er eben ist.",
+        "motion": "Der Schnee wird schneller, solange der Hang steil genug ist, und im Flachen bremsen ihn beide Widerstände, bis er steht.",
+        "solved": "Die ersten 20 m sind eine gleichmässig beschleunigte Bewegung und stehen als Formel da. Danach rechnet der Browser mit dem Verfahren von Runge und Kutta in Schritten von einer Zwanzigstelsekunde, bis die Geschwindigkeit null ist.",
+        "left_out": "Weggelassen: wie der Bruch beginnt und wie weit er läuft; dass das Brett auch seitlich und oben festhält; Schnee, den die Lawine mitnimmt oder liegen lässt; ihre Staubwolke; Mulden, Bäume und Felsen. Die Länge des Hangs und die 20 m sind Annahmen der Seite. Die Reibungswerte unterwegs sind an die Auslaufstrecken echter Lawinen angepasst, nicht vorhergesagt."
+      },
+      "sweet": {
+        "trick": "Der Bruch nimmt dem Brett die Haftung, und übrig bleibt die Reibung. Reibung und Zug wachsen beide mit dem Gewicht. Darum spielt es nach dem Bruch keine Rolle mehr, wie dick oder schwer das Brett ist: Es zählt nur, ob der Hang steiler ist als der Reibungswinkel der gebrochenen Schicht.",
+        "numbers": "Beim mittleren Reibungswert liegt die Grenze bei 29.7 Grad. Bei 29 Grad sackt das Brett nur ab, oft mit einem dumpfen «Wumm»; bei 31 Grad fährt es ab, zuerst langsam, dann mit bis zu 41 km/h.",
+        "steeper": "Nach oben kennt dieses Modell keine Grenze. Wirkliche Hänge schon eher: Lockerer Pulverschnee rutscht ab etwa 40 Grad von selbst ab, in kleinen Portionen. Das dürfte ein Grund sein, warum sehr steile Hänge seltener ein dickes Brett tragen. Dazu kommt, wo Menschen unterwegs sind: Gezählt sind hier Lawinen, die sie selbst auslösten.",
+        "real": "Die 30 Grad sind keine Garantie. Schneebretter brachen in einer älteren Untersuchung von 205 Lawinen schon ab 25 Grad an, nasser Schnee kann noch flacher abgehen, und ein Bruch, der im Flachen beginnt, kann den steilen Hang darüber auslösen."
+      },
+      "symbols": {
+        "tau": "Zug des Bretts hangabwärts, pro Fläche",
+        "sigma": "Druck des Bretts auf die Schicht",
+        "rho": "Dichte des Schnees, 200 kg/m³",
+        "g": "Fallbeschleunigung, 9.81 m/s²",
+        "h": "Dicke des Bretts, quer zum Hang",
+        "psi": "Hangneigung",
+        "c": "Haftung der ganzen Schicht, 1000 Pa",
+        "mu": "Reibungswert der Schicht, im Mittel 0.57",
+        "a": "Beschleunigung des Bretts nach dem Bruch",
+        "Sf": "Widerstand geteilt durch das Gewicht",
+        "muf": "Reibungswert des fliessenden Schnees, 0.300 bei kleinen und 0.155 bei grossen Lawinen",
+        "v": "Geschwindigkeit",
+        "xi": "Beiwert für die Rauheit des Bodens, 1000 m/s²",
+        "vend": "Geschwindigkeit auf einem endlosen Hang",
+        "s": "Weg entlang des Bodens",
+        "t": "Zeit",
+        "psis": "Neigung des Bodens an der Stelle s"
+      }
+    },
+    "checks": {
+      "cases": {
+        "avalanche": {
+          "rest": {
+            "title": "Die Grenze im Mittel: nahe bei 30 Grad",
+            "setting": "Ein Hang von 30 Grad, der mittlere Reibungswert 0.57.",
+            "reads": "Die Reibung der gebrochenen Schicht ist rund 0.6-mal so gross wie der Druck, was einem Reibungswinkel nahe bei 30 Grad entspricht. Die kleinste Neigung für eine Lawine hängt demnach nicht von der Festigkeit der Schicht ab, sondern von dieser Reibung. Das SLF nennt für Schneebrettlawinen mindestens 30 Grad.",
+            "why": "Prüft die Antwort der Seite. Von Hand: arctan 0.57 = 29.7 Grad. Bei 30 Grad fährt das Brett gerade noch ab, sehr langsam."
+          },
+          "roughest": {
+            "title": "Die rauste gemessene Schicht: 34 Grad",
+            "setting": "Ein Hang von 34 Grad, der höchste Reibungswert, 0.68.",
+            "reads": "Die gemessenen Reibungswerte reichten von 0.52 bis 0.68, das entspricht Winkeln von 28 bis 34 Grad. Knapp unter dem Reibungswinkel gibt ein Bruch ein «Wumm», knapp darüber eine Lawine.",
+            "why": "Prüft das obere Ende: arctan 0.68 = 34.2 Grad. Auf 34 Grad bleibt dieses Brett eben noch liegen, während das mittlere schon ab 29.7 Grad fährt."
+          },
+          "start": {
+            "title": "Das Brett fährt an: 1.63 m/s²",
+            "setting": "Das Brett der Seite auf 38 Grad, gleich nach dem Bruch.",
+            "reads": "Die Beschleunigung des Bretts ist a = g·(sin θ − μ·cos θ), mit θ als Hangneigung.",
+            "why": "Prüft, wie der Schnee losfährt. Von Hand: 9.81 · (0.6157 − 0.57 · 0.7880) = 1.63 m/s², ein Sechstel des freien Falls."
+          },
+          "intact": {
+            "title": "Vor dem Bruch: 2.39-mal so viel Halt wie Zug",
+            "setting": "Das Brett der Seite, 0.5 m dick auf 38 Grad, die Schicht noch ganz.",
+            "reads": "Die Scherfestigkeit der schwachen Schicht ist τp = c + μ·σn, mit dem Druck σn = ρ·g·h·cos θ; der Zug des Bretts ist τg = ρ·g·h·sin θ. h ist quer zum Hang gemessen.",
+            "why": "Prüft, dass das Brett ohne Bruch liegen bleibt. Von Hand: (1000 + 0.57 · 773) / 604 = 2.39."
+          },
+          "foot": {
+            "title": "Am Hangfuss: 13.8 m/s",
+            "setting": "Das Brett der Seite auf 38 Grad, mit der Reibung einer kleinen Lawine.",
+            "reads": "Der Widerstand eines Voellmy-Fluids ist Sf = μ·cos ψ + U²/(ξ·h), der Antrieb S0 = sin ψ. Die Schweizer Richtlinien nehmen μ = 0.300 für kleine und 0.155 für grosse Lawinen; gerechnet wurde ihr Modell mit ξ = 1000 m/s².",
+            "why": "Prüft die schrittweise Rechnung gegen die genaue Lösung: 13.8 m/s, 50 km/h. Eine gemessene Geschwindigkeit einer solchen Lawine steht in keiner der Quellen.",
+            "step": "Ein Schritt von der Quelle: Auf gleichmässigem Hang ist die Gleichung in v² linear. Nach den ersten 20 m nähert sich v² seinem Endwert ξ·h·(sin ψ − μ·cos ψ) wie eine e-Funktion des Wegs."
+          },
+          "thicker": {
+            "title": "Viermal so dick, doppelt so schnell",
+            "setting": "Ein Brett von 2 m statt 0.5 m auf 38 Grad, auf endlosem Hang.",
+            "reads": "Die Geschwindigkeit am Ende des Hangs wächst mit der Wurzel der Anrissdicke: U ∝ √h0.",
+            "why": "Prüft, was die Dicke unterwegs ausmacht: √(2/0.5) = 2, also 99 statt 50 km/h. Ob das Brett abfährt, ändert sie nicht."
+          }
+        }
+      },
+      "symbols": {
+        "avalanche_rest": "Neigung, bis zu der die Reibung allein hält",
+        "avalanche_mu": "Reibungswert der gebrochenen Schicht",
+        "avalanche_a": "Beschleunigung des Bretts nach dem Bruch",
+        "avalanche_psi": "Hangneigung",
+        "avalanche_n": "Haltekraft geteilt durch den Zug",
+        "avalanche_c": "Haftung der ganzen Schicht",
+        "avalanche_rho": "Dichte des Schnees",
+        "avalanche_h": "Dicke des Bretts, quer zum Hang",
+        "avalanche_v": "Geschwindigkeit am Hangfuss",
+        "avalanche_vend": "Geschwindigkeit auf einem endlosen Hang",
+        "avalanche_v1": "Geschwindigkeit nach den ersten 20 m",
+        "avalanche_muf": "Reibungswert des fliessenden Schnees",
+        "avalanche_xi": "Beiwert für die Rauheit des Bodens",
+        "avalanche_s": "Weg vom Zerbrechen bis zum Hangfuss",
+        "avalanche_ratio": "Verhältnis der beiden Geschwindigkeiten",
+        "avalanche_g": "Fallbeschleunigung, 9.81"
+      }
+    }
+  }
+}

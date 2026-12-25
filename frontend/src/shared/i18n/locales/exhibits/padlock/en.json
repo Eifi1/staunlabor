@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "padlock": {
+      "at": {
+        "lock": "Anna hands out open padlocks. Whoever wants to send her something puts it in a box and presses her padlock shut. Nobody needs a key for that, and whoever has pressed it shut cannot open it again. Only Anna has the key.",
+        "play": "Here the padlock is a calculation and what it guards is a number. Everybody knows the calculation. Press the padlock shut, then try it with the secret key and with the public one. Further down a burglar tries to work the padlock open.",
+        "small": "Real locks of this kind have numbers of hundreds of digits and further precautions. The numbers here are small enough to follow by hand: a demonstration, not for real secrets."
+      },
+      "view_lock": "A padlock with a number in it, on the left what everybody sees, on the right what only Anna knows",
+      "view_burglar": "The burglar divides the number n by one number after another, up to the root of n",
+      "view_round": "The powers of 2 modulo 143: a jumble that starts over after 60 steps",
+      "scene": {
+        "everyone": "everybody sees",
+        "owner": "only Anna knows",
+        "rest": "n ÷ {{divisor}}: remainder {{rest}}",
+        "exponent": "exponent k of 2ᵏ mod 143"
+      },
+      "play": {
+        "title": "Press it shut, open it again",
+        "hint": "Choose a number, press the padlock shut, then turn the key you have chosen. Two other primes make another padlock.",
+        "shut": "Press shut",
+        "turn": "Turn the key",
+        "key": "Key",
+        "keys": {
+          "secret": "secret: d",
+          "public": "public: e"
+        },
+        "caption": "The number in the padlock: first m, once it is shut c. On the left what everybody may see, on the right what only Anna knows.",
+        "steps_shut": "Pressing it shut, step by step: to the power {{e}}, always only the remainder after dividing by {{n}}",
+        "steps_open": "Opening it: to the power {{d}}, again only the remainder after dividing by {{n}}",
+        "m": "Number in the padlock m",
+        "m_hint": "What is locked up: a whole number below n. A text, too, is first turned into numbers.",
+        "p": "Prime p",
+        "q": "Prime q",
+        "prime_hint": "Secret. The slider moves from prime to prime; the two have to differ.",
+        "status": {
+          "open": "The padlock is open, with {{m}} in it.",
+          "locked": "Shut: {{m}} has become {{c}}. Everybody may see the {{c}}.",
+          "same": "Shut, and yet it says {{m}} again: some numbers this padlock leaves as they are.",
+          "opened": "Anna's key {{d}} turns {{c}} back into {{result}}: the padlock is open.",
+          "wrong": "The public key {{e}} turns {{c}} into {{result}}, not {{m}}. What shuts it does not open it.",
+          "lucky": "Chance: with {{m}} even the public key {{e}} leads back to the start here. With most numbers it does not.",
+          "alike": "Badly chosen primes: here the secret key is {{d}}, the public one. Anybody can open this padlock."
+        },
+        "n_tile": "n, public",
+        "c_tile": "c, the locked number",
+        "period_tile": "λ, secret",
+        "d_tile": "d, the secret key"
+      },
+      "race": {
+        "title": "The burglar divides",
+        "hint": "He knows only n and wants to find p and q. He divides by 2, by 3, by 5 and so on until one goes in. Let him run, then give the padlock more digits.",
+        "caption": "The track goes up to the root of n: the smaller prime has to come before that. Here both are nearly alike, so it comes only at the very end.",
+        "digits": "Digits of n",
+        "digits_hint": "Two digits more, and the dividing takes about ten times as long.",
+        "ready": "A padlock of {{digits}} digits. The burglar has not started yet.",
+        "busy": "{{divisions}} divisions, and none has gone in yet.",
+        "found": "After {{divisions}} divisions, {{seconds}} s at a million a second, he has {{p}} and {{q}}. From these he works out the key {{d}}, as Anna did. With it she needs {{steps}} steps.",
+        "divisions": "Divisions so far",
+        "steps": "Anna's steps"
+      },
+      "long": {
+        "title": "And with hundreds of digits?",
+        "hint": "Padlocks this long cannot be worked open here, only estimated. Lengthen the number n and compare Anna's work with the burglar's.",
+        "caption": "Every mark higher up stands for many more noughts. Anna's line stays almost on the ground; the line for dividing climbs with every digit.",
+        "length": "Length of n in digits",
+        "length_hint": "A number of 2048 bits, a usual length, has 617 digits.",
+        "by_dividing": "burglar, dividing",
+        "by_1978": "burglar, best method of 1978",
+        "by_owner": "Anna, at most",
+        "axis_steps": "steps",
+        "axis_digits": "digits of n",
+        "status": "With the best method the inventors knew in 1978 the burglar would need {{time}}, at a step a microsecond.",
+        "years": "{{value}} years",
+        "days": "{{value}} days",
+        "hours": "{{value}} hours",
+        "broken": "It turned out otherwise: a number of {{digits}} digits from the public contest was split in {{year}}, with better methods and many computers.",
+        "whole": "Numbers this long from the public contest nobody had split by December 2026.",
+        "owner_most": "Anna's steps, at most",
+        "paper_steps": "Steps, method of 1978",
+        "divisions": "Divisions"
+      },
+      "model": {
+        "intro": "Ronald Rivest, Adi Shamir and Leonard Adleman presented this lock in 1977; it is called RSA after them. At the British intelligence agency GCHQ Clifford Cocks had described something similar in 1973, which became known only in 1997. The sums are done with remainders: after every step only what is left over on dividing by n counts.",
+        "lock": "Anna chooses two primes p and q and tells everybody only their product n and the number e, here always 17. Pressing shut means: work out m to the power e and take the remainder after dividing by n. With 61 · 53 = 3233, 65 becomes 2790.",
+        "key": "Whoever knows p and q also knows λ, the least common multiple of p − 1 and q − 1. Anna looks for the d for which e · d is one more than a multiple of λ. For 61 and 53, λ = 780 and d = 413, since 17 · 413 = 7021 = 9 · 780 + 1.",
+        "open": "A theorem by Euler and Fermat says: after every λ steps the remainders of the powers are the same again. To the power e and then to the power d is together to the power e · d, and that is one step beyond full rounds: out comes m.",
+        "safe": "Everybody knows n, and p and q are inside it. Whoever splits n has the key. That splitting is hard for large numbers nobody has proved; there is merely no fast way published for ordinary computers. Whether there is a way round the splitting is open, too.",
+        "quantum": "A large and reliable enough quantum computer could split n quickly, by Peter Shor's method of 1994; up to 2026 that has worked only with small numbers.",
+        "to_caesar": "A lock where one and the same key shuts and opens:",
+        "to_keys": "How two people agree on the same key while everybody listens:",
+        "to_primes": "Where the primes come from:"
+      },
+      "computed": {
+        "steps": "A number to the power 413 does not take 412 multiplications. It is enough to square again and again and to multiply once more in some places: at most two steps for every binary digit of the exponent. With the padlock 3233 it takes 5 steps to shut and 13 to open.",
+        "squares": "17 is 10001 in binary: square four times, then once times m. After every step one divides by n and keeps only the remainder, so the numbers never grow long. The key d is found by Euclid's algorithm.",
+        "divide": "So many divisions the burglar of this page needs: by 2, then by every odd number up to p. If p and q are nearly alike, that is about half the root of n. With 12 digits it is 499,990, with 15 digits 15.8 million.",
+        "paper": "So many steps Rivest, Shamir and Adleman estimated in 1978 for the best method they knew, Richard Schroeppel's. For 100 digits they gave 74 years, for 200 digits 3.8 billion years. In 2005 a number of 200 digits was split, in 2026 one of 270: the methods and the computers got better. That is why the locks keep getting longer.",
+        "bad": "Small locks have weaknesses. With the padlock 3233, 25 of the 3233 numbers stay as they are when it is shut, 0 and 1 for instance. And for 15 of this page's 210 pairs of primes, such as 13 and 37, the secret key is 17 as well. Nearly equal primes hold out longest only against plain dividing: another old method, Fermat's, finds them at once. In real locks p and q must therefore not lie too close together.",
+        "left_out": "Not included: filling the message up with chance, without which the bare sum is not safe; signatures, for which Anna uses her key first; how large primes are found; and the better methods of splitting. The padlock is a picture, the calculation is the real thing."
+      },
+      "sweet": {
+        "easy": "The trick is a calculation that is easy one way and hard the other. Multiplying two primes is quick. Finding the two again from the result takes long if they are large.",
+        "round": "But why does the key fit? Multiply a number by itself again and again and keep only the remainder, and the remainders seem to jump about wildly. Yet after a fixed number of steps it all starts over. With the small padlock 11 · 13 = 143 that is 60.",
+        "rest": "Pressing shut goes 17 steps and stops in the middle of the jumble, at 84. Anna's key is 53, since 17 · 53 = 901 = 15 · 60 + 1: fifteen full rounds and one step, and that is the 2 from the start.",
+        "secret": "To work out d one has to know how long a round is. p and q give that away at once, n alone only when somebody splits it. That is why n, e and the locked number may stand on the blackboard."
+      },
+      "trick": {
+        "caption": "The remainder of 2ᵏ on dividing by 143. Ringed and dashed: the 2 at k = 1, 61 and 121. Ringed at k = 17: the locked number 84."
+      },
+      "symbols": {
+        "pq": "two different primes, secret",
+        "n": "their product, public",
+        "m": "the number that is locked up, below n",
+        "e": "the public exponent, here 17",
+        "c": "the locked number, public",
+        "mod": "the remainder on dividing by the number after it",
+        "lambda": "after so many steps the remainders of the powers start over, secret",
+        "lcm": "least common multiple",
+        "d": "the secret key",
+        "k": "a whole number: the full rounds",
+        "T": "divisions until one goes in",
+        "p_small": "the smaller of the two primes",
+        "S": "steps",
+        "ln": "natural logarithm"
+      }
+    },
+    "checks": {
+      "cases": {
+        "padlock": {
+          "locked": {
+            "title": "65 becomes 2790",
+            "setting": "p = 61, q = 53, with 65 in the padlock.",
+            "reads": "The locked number in Wikipedia’s example.",
+            "why": "Checks the shutting: 65 to the power 17, the remainder after dividing by 3233."
+          },
+          "secret": {
+            "title": "The secret key 413",
+            "setting": "p = 61, q = 53, with 65 in the padlock.",
+            "reads": "The key d of the same example.",
+            "why": "Checks λ = 780 and Euclid’s algorithm. 17 · 413 leaves the remainder 1 on dividing by 780."
+          },
+          "greek": {
+            "title": "The example of 1978: 948",
+            "setting": "p = 47, q = 59, with 920 in the padlock.",
+            "reads": "The first block of “ITS ALL GREEK TO ME” in the paper by Rivest, Shamir and Adleman.",
+            "why": "Holds the padlock to its inventors’ own example. 09 stands for I, 20 for T."
+          },
+          "burglar": {
+            "title": "499,990 divisions",
+            "setting": "The burglar at a padlock of 12 digits.",
+            "reads": "How often he divides until one goes in.",
+            "why": "Checks the page’s formula by really making every division and counting.",
+            "step": "n = 999,962,000,357 is divided by 2, then by 3, 5, 7 and every further odd number. At 999,979 it goes in. That is 1 + (999,979 − 1)/2 = 499,990 divisions."
+          },
+          "owner": {
+            "title": "Anna’s work: at most 1328 steps",
+            "setting": "A padlock of 200 digits.",
+            "reads": "How many steps Anna needs at most to open it.",
+            "why": "Checks the bound from the paper of 1978: twice the binary logarithm of the exponent.",
+            "step": "The key d is smaller than n, so smaller than 10²⁰⁰. Its binary logarithm is 200 · 3.3219 = 664.4, twice that 1328.8; whole steps are at most 1328."
+          },
+          "table": {
+            "title": "74 years for 100 digits",
+            "setting": "A padlock of 100 digits.",
+            "reads": "The time in the table of the 1978 paper, at a step a microsecond.",
+            "why": "Checks the formula for the best method of the day. The table is rounded to two digits; the formula gives 74.2 years."
+          }
+        }
+      },
+      "symbols": {
+        "padlock_c": "the locked number",
+        "padlock_d": "the secret key",
+        "padlock_T": "divisions until one goes in",
+        "padlock_p": "the smaller of the two primes",
+        "padlock_N": "Anna’s steps, at most",
+        "padlock_t": "time in years",
+        "padlock_n": "the padlock, here 10¹⁰⁰",
+        "padlock_a": "microseconds in a year: 3.156 · 10¹³"
+      }
+    }
+  }
+}

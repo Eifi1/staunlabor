@@ -1,0 +1,196 @@
+{
+  "experiments": {
+    "foehn": {
+      "at": {
+        "mountain": "Egy hegy metszetben, előtte álló levegő: a talajnál 15 °C, 3000 m magasan −3 °C. A szél levegőt nyom át a gerincen, és az a túloldalon lesüllyed a völgybe.",
+        "two": "Két út vezet át. Vagy a völgy aljáról emelkedik fel a levegő, és kiesik belőle az eső. Vagy az alsó levegő a hegy előtt marad, és csak a magasból jut át levegő, egyetlen csepp eső nélkül.",
+        "look": "Küldje át mindkettőt, és olvassa le a hőmérőt a hegy mögött. Elárulja, melyik úton jött a levegő?"
+      },
+      "view_scene": "Egy hegy metszetben: a levegő a választott magasságból a gerincen át a mögötte lévő völgybe jut, a hőmérsékletével együtt.",
+      "view_chart": "Mennyivel melegebben érkezik a levegő a hegy mögé, aszerint, milyen magasról jön.",
+      "view_trick": "Hőmérséklet a magasság szerint: a völgyből és a magasból jövő levegő útja a hegyen át.",
+      "scene": {
+        "wind": "Szél →",
+        "stays": "ott marad",
+        "before": "a hegy előtt",
+        "crest": "Gerinc",
+        "behind": "a hegy mögött"
+      },
+      "chart": {
+        "drawn": "a süllyedéstől",
+        "rain": "az esőtől",
+        "axis": "Magasság, ahonnan a levegő jön",
+        "caption": "Ennyi kelvinnel érkezik melegebben a levegő, mint a hegy előtt: az első szín a süllyedés, a második az eső része. A vonal az Ön által választott magasságnál áll."
+      },
+      "trick": {
+        "from_valley": "a völgyből: {{t}} °C",
+        "from_aloft": "a magasból: {{t}} °C",
+        "standing": "álló levegő",
+        "axis": "Hőmérséklet (°C)",
+        "caption": "Hőmérséklet a magasság szerint, az Ön által beállított levegővel. Szaggatottan a hegy előtt álló levegő. Második szín: a völgy aljáról jövő levegő, fel, majd le. Első szín: a gerinc magasságából jövő levegő, amely csak süllyed."
+      },
+      "play": {
+        "title": "Levegő a hegyen át",
+        "hint": "Válassza ki, milyen magasról jöjjön a levegő, és küldje át a hegyen. Ami lejjebb van, a hegy előtt marad.",
+        "from_valley": "A völgyből",
+        "from_aloft": "A magasból",
+        "caption": "A hegy metszetben. Színezve a hegy előtt maradó levegő, szaggatottan az átjutó levegő útja, a felhőjével és az esőjével. A magasságok méretarányosak, a szélesség nem.",
+        "source": "Magasság, ahonnan a levegő jön",
+        "source_hint": "A jel: 1800 m. Egy eső nélküli főn kiszámított lefolyásában, a svájci Rajna-völgyben, a levegő nagyobb része ennél magasabbról jött (Miltenberger és mások, 2016).",
+        "humidity": "Nedvesség a hegy előtt",
+        "humidity_hint": "Az álló levegő relatív nedvessége; az oldal minden magasságban azonosnak veszi.",
+        "lapse": "Lehűlés a magassággal",
+        "lapse_hint": "Mennyivel hidegebb a hegy előtt álló levegő kilométerenként felfelé. A jel: 6 K, mint a talajnál 15 °C és 3 km magasan −3 °C között.",
+        "temp": "Hőmérséklet a hegy előtt",
+        "crest": "A gerinc magassága",
+        "crest_hint": "A két völgy fölött, amelyek itt a tenger szintjén fekszenek.",
+        "lee_tile": "A hegy mögött",
+        "warmer_tile": "Melegebb, mint előtte",
+        "drawn_tile": "ebből a süllyedéstől",
+        "rain_k_tile": "ebből az esőtől",
+        "rain_tile": "Kiesett eső",
+        "lee_humidity_tile": "Nedvesség utána",
+        "crest_tile": "A gerincen",
+        "base_tile": "Felhőalap",
+        "no_cloud": "nincs felhő",
+        "status": {
+          "ready": "A levegő {{z}} m magasan áll készen, {{t}} °C. Küldje át a hegyen.",
+          "coming": "A levegő {{z}} m magasan közeledik a hegyhez, {{t}} °C.",
+          "rising": "{{z}} m-en: {{t}} °C. A levegő emelkedik, kitágul és lehűl.",
+          "cloud": "{{z}} m-en: {{t}} °C, a felhőben. Esik, és a levegő lassabban hűl.",
+          "sinking": "{{z}} m-en: {{t}} °C. A levegő süllyed, összenyomódik és felmelegszik.",
+          "rained": "A hegy mögötti völgyben: {{t}} °C, {{warmer}} K-nel melegebb, mint előtte. Ez az eső hője.",
+          "drawn": "A hegy mögötti völgyben: {{t}} °C, {{warmer}} K-nel melegebb, mint előtte, egyáltalán eső nélkül. Elég volt, hogy a levegő fentről jött.",
+          "both": "A hegy mögötti völgyben: {{t}} °C, {{warmer}} K-nel melegebb, mint előtte: {{drawn}} K a magasból való süllyedéstől, {{rain}} K az esőtől.",
+          "same": "A hegy mögötti völgyben: {{t}} °C, ugyanannyi, mint előtte. A levegő lentről jött, és semmit sem veszített."
+        }
+      },
+      "model": {
+        "intro": "A modell egy adag levegőt követ, amely nem cserél hőt a környezetével. Ha süllyed, nagyobb nyomás alá kerül, összenyomódik és felmelegszik, kilométerenként 9,8 K-nel. Ha emelkedik, ugyanígy hűl, amíg nem képződik felhő.",
+        "drawn": "A hegy előtt álló levegő is melegebb lent, mint fent, de kevésbé: itt kilométerenként 6 K-nel. A magasból a völgybe süllyedő levegő tehát kilométerenként a különbséget nyeri. Ezért melegebb, mint a lent maradt levegő.",
+        "drawn_numbers": "Ez kilométerenként 3,8 K. A 3000 m-ről −3 °C-kal induló levegő 26,3 °C-kal érkezik, 11,3 K-nel melegebben a hegy előtti 15 °C-nál. A kutatásban ez a főn osztrák típusa.",
+        "rain_intro": "Ha a levegő lejjebbről jön, először emelkedik. Magával viszi a vízgőzét, és ha elég hideg lesz, felhő képződik.",
+        "base": "A hideg levegő kevesebb gőzt bír el, mint a meleg. A felhő ott kezdődik, ahol a levegő már csak annyi gőzt bír el, amennyit magával hozott (August, Roche és Magnus képlete).",
+        "moist": "A felhőben a gőz vízzé válik, és átadja hőjét a levegőnek. Az ezért lassabban hűl, mint felhő nélkül.",
+        "sum": "A víz kiesik, és a levegő szárazon süllyed. Lefelé gyorsabban melegszik, mint ahogy a felhőben lehűlt, és ez a különbség megmarad neki. A magasból való süllyedéssel együtt ez a modellben az egész felmelegedés.",
+        "rain_numbers": "A völgy aljáról, 80 % nedvességgel, a felhő 429 m-en kezdődik. Benne a levegő átlagosan csak 5,6 K-nel hűl kilométerenként, a gerincen −3,6 °C-os, és minden kilogrammból 4,3 g víz esett ki. A völgybe 25,7 °C-kal érkezik, 10,7 K-nel melegebben, mint előtte. Ez a főn svájci típusa.",
+        "dry": "Lent a levegő már csak azt a gőzt viszi, amely a gerincen megmaradt neki, de melegen sokkal többet vihetne. Ezért száraz a főn.",
+        "dry_numbers": "A modellben a völgyből jövő levegő végül 21 % nedvességű, a 3000 m-ről jövő 17 %. A MeteoSwiss a jellemző főnre többnyire 30–40 %-ot ad meg; eső nélküli főnnél 10–20 %-ra is csökkenhet. A völgyből jövő levegő tehát a modellben szárazabb, mint egy jellemző főn. A modell kihagyja, ami nedvesebbé teheti: a keveredést nedvesebb levegővel és a szélárnyékos oldalon elpárolgó esőt.",
+        "found": "Melyik út számít többet a természetben? Sok esetben a kettő együtt hat. Steinacker az Alpokban a fő felmelegedést a süllyedésnek tulajdonítja; az eső szerinte csak keveset tesz hozzá. Egy 2016. novemberi, utólag hat alpesi völgyre kiszámított főnnél a levegőadagok 57 %-ánál a süllyedés, 35 %-ánál a felhők hője volt a legfontosabb (Jansing és Sprenger). Az időjáráson múlik.",
+        "earth": "Ahol a természet több a modellnél: a hegy fölött a levegő a fölötte lévő melegebb levegővel is keveredik; az Antarktiszi-félszigeten 15 esetből 3-ban ez volt a legnagyobb rész (Elvidge és Renfrew). Hogy mennyi levegő marad a hegy előtt, a széltől és a rétegződéstől függ; itt Ön állítja be. Azt pedig, hogy a meleg, könnyű levegő egyáltalán miért jut le a völgybe, és miért szorítja ki onnan a hideget, a modell nem válaszolja meg: ez sokáig a főnkutatás egyik fő kérdése volt.",
+        "link_mountain": "Hogy az emelkedő levegő miért hűl, és hogyan keletkezik a felhő, azt közelebbről mutatja:",
+        "link_front": "A levegő hegy nélkül is felemelkedhet és kieshet belőle az eső:"
+      },
+      "computed": {
+        "system": "A levegő hőmérséklete a magasság szerint elsőrendű differenciálegyenletet követ. Felhő nélkül a megoldása egyenes; a felhőben a lehűlés a hőmérséklettől és a nyomástól függ.",
+        "equation": "Felfelé (↑) a levegő a felhőig egyenletesen hűl, fölötte lassabban; lefelé (↓) végig egyenletesen melegszik.",
+        "solved": "A felhőalapot az oldal 50 felezéssel, a felhőn át vezető utat a klasszikus Runge–Kutta-módszerrel találja meg, legfeljebb 25 m-es lépésekben. Tízszer finomabb lépések a gerinc hőmérsékletét kevesebb mint egymilliomod kelvinnel változtatják meg. A nyomás a standard légköré.",
+        "left_out": "Kimarad: a keveredés más levegővel, a nap, a hó és a jég, a gerincen átfújt és elpárolgó eső, valamint maga a szél. A süllyedő levegőt az oldal olyan melegnek veszi, mint a környezetét; pontosabban számolva 3000 m-ről 0,7 K-nel melegebben érkezne."
+      },
+      "sweet": {
+        "trick": "A főn azért meleg, mert lefelé jön. A süllyedő levegő kilométerenként csaknem 10 K-nel melegszik, mégpedig mindkét úton. Csak az számít, hogy fent ne legyen túl hideg. Vagy eleve a magasból jött, vagy az eső hagyott neki hőt emelkedés közben.",
+        "numbers": "A kezdeti levegővel a hőmérő alig árulja el az utat: a völgyből 25,7 °C, a magasból 26,3 °C, közöttük sohasem kevesebb 24,7 °C-nál. Az álló levegő ugyanis felfelé nagyjából olyan lassan hidegszik, mint a felhőben emelkedő levegő. A különbséget a hegy előtti eső mutatja. Állítson be 40 % nedvességet, és az utak szétválnak: a völgyből 19,1 °C, a magasból továbbra is 26,3 °C."
+      },
+      "symbols": {
+        "TB": "a levegő hőmérséklete ott, ahonnan jön",
+        "T0": "hőmérséklet a hegy előtti völgyben",
+        "gamma": "az álló levegő lehűlése a magassággal",
+        "zB": "magasság, ahonnan a levegő jön",
+        "dTd": "felmelegedés a magasból való süllyedéstől",
+        "Gd": "az emelkedő levegő lehűlése és a süllyedő felmelegedése felhő nélkül",
+        "g": "nehézségi gyorsulás",
+        "cpd": "a száraz levegő hőkapacitása",
+        "es": "telítési gőznyomás: a legnagyobb, amelyet a levegő elbír",
+        "theta": "hőmérséklet Celsius-fokban",
+        "abc": "a képlet állandói: 610,94 Pa, 17,625 és 243,04 °C",
+        "rs": "gőz a telített levegőben, egy kilogramm száraz levegőre",
+        "eps": "a száraz levegő és a gőz gázállandójának aránya, 0,622",
+        "p": "légnyomás az adott magasságban",
+        "pB": "légnyomás ott, ahonnan a levegő jön",
+        "zW": "magasság, ahol a felhő kezdődik",
+        "phi": "relatív nedvesség a hegy előtt",
+        "Gw": "a felhőben emelkedő levegő lehűlése",
+        "Lv": "a víz párolgáshője, 2501 kJ/kg",
+        "Rsd": "a száraz levegő gázállandója, 287 J/(kg·K)",
+        "Rsw": "a vízgőz gázállandója, 461,5 J/(kg·K)",
+        "T": "a levegő hőmérséklete",
+        "dT": "mennyivel melegebben érkezik a levegő a hegy mögé, mint előtte",
+        "dTr": "felmelegedés az esőtől",
+        "zK": "a gerinc magassága",
+        "phiL": "relatív nedvesség a hegy mögötti völgyben",
+        "eL": "gőznyomás a hegy mögötti völgyben",
+        "TL": "hőmérséklet a hegy mögötti völgyben",
+        "rK": "a gerincen a levegőnek megmaradó gőz, egy kilogramm száraz levegőre",
+        "p0": "légnyomás a völgyben, 101 325 Pa",
+        "z": "magasság"
+      }
+    },
+    "checks": {
+      "cases": {
+        "foehn": {
+          "aloft": {
+            "title": "3 km magasról: 12 K-nel melegebb",
+            "setting": "A talajnál 15 °C, a 3000 m-es gerincen −3 °C; a levegő a gerinc magasságából jön.",
+            "reads": "Steinacker (promet 2006, a MeteoSwiss oldalán) példaértékekkel rajzolja le az eső nélküli főnt: 15 °C a hegy előtt, −3 °C 3 km-en, 27 °C mögötte. Elvidge és Renfrew a nagyobb magasságból való származást nevezi meg az ismert okok közül elsőként.",
+            "why": "Magát a süllyedést ellenőrzi: az oldal 12 K helyett 11,3 K-t talál. A rajz kilométerenként kerek 10 K-nel számol, az oldal 9,77 K-nel. A megengedett eltérés 7 %."
+          },
+          "poisson": {
+            "title": "Ugyanez a nyomásból számolva",
+            "setting": "Mint fent: levegő 3000 m-ről, −3 °C-kal.",
+            "reads": "Wikipédia: a θ = T (P₀/P)^0,286 potenciális hőmérséklet minden hőcsere nélküli mozgásban változatlan. A nyomás a standard légkör barometrikus képletéből következik.",
+            "why": "A kilométerenként rögzített 9,77 K-es számítást egy szigorúbbal ellenőrzi: a nyomásból 12,0 K adódik, az oldalon 11,3 K. A megengedett eltérés 7 %, mert az oldal a süllyedő levegőt olyan melegnek veszi, mint a környezetét.",
+            "step": "Így egyik forrás sem írja le a számítást. 3000 m-en a standard légkör nyomása 701,1 hPa. 1013,25 hPa-ra hozva a 270,15 K-ből a képlet szerint 300,16 K lesz, azaz 27,0 °C, 12,0 K-nel több 15 °C-nál."
+          },
+          "kilometre": {
+            "title": "Egy kilométer lefelé: 3,8 K nyereség",
+            "setting": "1000 m-es gerinc, a levegő annak magasságából jön; az álló levegő ott 6 K-nel hidegebb, mint a völgyben.",
+            "reads": "Wikipédia: felhő nélkül a levegő emelkedéskor kilométerenként 9,8 °C-ot hűl, süllyedéskor ugyanennyit melegszik.",
+            "why": "A kilométerenkénti nyereséget ellenőrzi: 9,8 K mínusz az álló levegő 6 K-je 3,8 K, az oldal 3,77 K-t talál. A különbség a forrás kerekítése."
+          },
+          "cloud": {
+            "title": "A felhőben: körülbelül 6 K kilométerenként",
+            "setting": "Levegő a völgy aljáról, 15 °C és 80 %, 3000 m fölött át.",
+            "reads": "A német Wikipédia: a felhőben az emelkedő levegő már csak körülbelül 0,6 °C-ot hűl 100 m-enként.",
+            "why": "A lassabb lehűlést ellenőrzi: a felhőalap és a gerinc között az oldalon átlagosan 5,6 K kilométerenként. A forrás „körülbelül”-t mond; egytized a megengedett eltérés."
+          },
+          "rain": {
+            "title": "4,3 g eső hője: 10,7 K",
+            "setting": "Levegő a völgy aljáról, 15 °C és 80 %, 3000 m fölött át.",
+            "reads": "A német Wikipédia: a süllyedő levegőből hiányzik a kiesett víz, de megtartja a hőt, amelyet az a lecsapódáskor leadott. Az állandók az angol Wikipédiában állnak.",
+            "why": "Az eső részét az energián ellenőrzi: kézzel számolva 10,70 K, az oldalon 10,68 K. A megengedett eltérés 2 %, mert a felhő képlete kis közelítéseket tartalmaz.",
+            "step": "Így egyik forrás sem írja le a számítást. A hő, a magasság és a gőz együtt, c_pd·T + g·z + L·r, emelkedés közben változatlan. A gerincen a levegő telített; ez megszabja a hőmérsékletét és vele a megmaradó gőzt. Kilogrammonként 4,29 g hiányzik, és L·Δr/c_pd értéke 10,70 K."
+          },
+          "humidity": {
+            "title": "Főn eső nélkül: 10–20 % nedvesség",
+            "setting": "Levegő 3000 m-ről, 80 % nedvességgel.",
+            "reads": "MeteoSwiss: jellemző főnnél a nedvesség többnyire 30–40 %; eső nélküli (anticiklonális) főnnél 10–20 %-ra csökkenhet, ritkán még lejjebb.",
+            "why": "A szárazságot a tapasztalattal veti össze: az oldal 16,6 %-ot talál. A megengedett eltérés a forrás teljes tartománya, a közepétől egyharmad mindkét irányban. A magasban a 80 % az oldal feltevése."
+          }
+        }
+      },
+      "symbols": {
+        "foehn_T0": "hőmérséklet a hegy előtti völgyben",
+        "foehn_TL": "hőmérséklet a hegy mögötti völgyben",
+        "foehn_TK": "hőmérséklet a gerincen",
+        "foehn_dT": "mennyivel melegebben érkezik a levegő a hegy mögé, mint előtte",
+        "foehn_p0": "légnyomás a völgyben, 101 325 Pa",
+        "foehn_pK": "légnyomás a gerincen",
+        "foehn_Gd": "az emelkedő levegő lehűlése és a süllyedő felmelegedése felhő nélkül",
+        "foehn_gamma": "az álló levegő lehűlése a magassággal",
+        "foehn_zB": "magasság, ahonnan a levegő jön",
+        "foehn_Gw": "átlagos lehűlés a felhőben",
+        "foehn_TW": "hőmérséklet ott, ahol a felhő kezdődik",
+        "foehn_zK": "a gerinc magassága",
+        "foehn_zW": "magasság, ahol a felhő kezdődik",
+        "foehn_cpd": "a száraz levegő hőkapacitása",
+        "foehn_Lv": "a víz párolgáshője, 2501 kJ/kg",
+        "foehn_r0": "a levegő gőze a völgyben, egy kilogramm száraz levegőre",
+        "foehn_rK": "a gerincen a levegőnek megmaradó gőz, egy kilogramm száraz levegőre",
+        "foehn_g": "nehézségi gyorsulás",
+        "foehn_phiL": "relatív nedvesség a hegy mögötti völgyben",
+        "foehn_eL": "gőznyomás a hegy mögötti völgyben",
+        "foehn_es": "telítési gőznyomás: a legnagyobb, amelyet a levegő elbír"
+      }
+    }
+  }
+}

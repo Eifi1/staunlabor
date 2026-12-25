@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "dome": {
+      "at": {
+        "dome": "Una cúpula de piedras, colocadas anillo sobre anillo, con las juntas sueltas. Solo carga con su propio peso. Arriba se sostiene como por sí sola; abajo se abren grietas.",
+        "you": "Usted elige hasta dónde baja la cúpula, qué grosor tiene y si lleva un agujero arriba. El color de cada anillo de piedras muestra si está comprimido o estirado. Con anillos de hierro la mantiene unida."
+      },
+      "view_scene": "Una cúpula de piedra vista desde fuera, con cada anillo coloreado según esté comprimido o estirado",
+      "view_section": "La cúpula en sección con su grosor, coloreada según compresión y tracción, con el ángulo donde empieza la tracción",
+      "view_trick": "Arriba: el empuje hacia fuera desde la clave hasta el pie. Abajo: la fuerza en el anillo, primero compresión, luego tracción",
+      "scene": {
+        "pressed": "anillo comprimido",
+        "pulled": "anillo estirado",
+        "radius": "radio {{m}} m"
+      },
+      "trick": {
+        "push": "empuje hacia fuera",
+        "ring": "fuerza en el anillo de piedras",
+        "pressed": "comprimido",
+        "pulled": "estirado",
+        "crown": "clave",
+        "foot": "pie",
+        "caption": "Desde la clave, a la izquierda, hasta el pie de una media esfera de grosor uniforme, a la derecha. Mientras el empuje crece, los anillos están comprimidos; donde disminuye, estirados."
+      },
+      "play": {
+        "title": "Construya la cúpula",
+        "hint": "Haga que la cúpula baje menos: ¿a partir de dónde deja de agrietarse? ¿Y qué sujeta entonces su borde?",
+        "caption": "La cúpula se dibuja siempre del mismo tamaño. Las grietas están donde este modelo encuentra tracción; se dibujan demasiado anchas.",
+        "section_caption": "La cúpula en sección, con el grosor a escala. En la línea discontinua el anillo no está ni comprimido ni estirado.",
+        "half": "Media esfera",
+        "flat": "Casquete plano",
+        "holed": "Con agujero, fina arriba",
+        "rings": "¿Qué sujeta la cúpula?",
+        "rings_stone": "Solo piedras",
+        "rings_iron": "Anillos de hierro",
+        "foot": "Pie de la cúpula",
+        "foot_hint": "Como ángulo desde la clave, medido en el centro de la esfera. 90° es media esfera.",
+        "hole": "Borde del agujero",
+        "hole_hint": "Como ángulo desde la clave. Con 0° la cúpula está cerrada arriba.",
+        "top_m": "Grosor arriba",
+        "top_m_hint": "En la clave o en el borde del agujero. Desde ahí el grosor cambia de modo uniforme hasta el pie.",
+        "base_m": "Grosor en el pie",
+        "base_m_hint": "Iguale los dos grosores y duplíquelos: la tracción en el pie no cambia.",
+        "radius": "Radio",
+        "radius_hint": "Hasta el medio del grosor. Una cúpula el doble de grande sufre en el pie el doble de tracción.",
+        "density": "Densidad de la piedra",
+        "density_hint": "Igual en todas partes. Se suponen 2000 kg/m³.",
+        "change": "La tracción empieza en",
+        "change_note": "desde la clave",
+        "change_none": "en ninguna parte, todo comprimido",
+        "at_top": "Anillo más alto",
+        "at_foot": "Anillo más bajo",
+        "is_pressed": "comprimido",
+        "is_pulled": "estirado",
+        "iron": "Tracción para los anillos",
+        "iron_note": "en total; como {{t}} t colgadas de ellos",
+        "edge": "De ella, en el borde",
+        "edge_note": "porque el borde empuja hacia fuera",
+        "weight": "Peso de la cúpula",
+        "status": {
+          "pressed_stone": "Todos los anillos de piedra están comprimidos, ninguno se agrieta. Pero el borde empuja hacia fuera: un muro o un anillo tiene que sujetarlo.",
+          "pressed_iron": "Todos los anillos de piedra están comprimidos. El anillo de hierro del pie sujeta el borde, con una tracción de {{kn}} kN.",
+          "pulled_stone": "Por debajo de {{deg}}° los anillos de piedra se separan. Las juntas sueltas no lo resisten: la cúpula se agrieta.",
+          "pulled_iron": "Por debajo de {{deg}}° los anillos de hierro resisten lo que las piedras no pueden: {{kn}} kN de tracción en total."
+        }
+      },
+      "sweet": {
+        "lean": "Una cúpula se compone de anillos. Arriba las piedras están casi tumbadas y quieren caer hacia dentro. Al hacerlo se acuñan entre sí: cada anillo se aprieta contra sí mismo y aguanta. Por eso una cúpula, a diferencia de un arco, no necesita piedra clave. También alrededor de un agujero aguanta el anillo más alto.",
+        "steep": "Pero las piedras inclinadas también empujan hacia fuera al anillo de debajo. Este empuje crece hasta 51,8° desde la clave. Más abajo la pared se empina, y una pared empinada apenas puede empujar hacia fuera; al pie de la media esfera está vertical. Por eso los anillos inferiores tienen que absorber el empuje de arriba. Al hacerlo se estiran.",
+        "thick": "Construirla uniformemente más gruesa no ayuda: el doble de piedra soporta el doble de carga. Al pie de esta media esfera de 10 m de radio la tracción sigue en 196 kPa, y los anillos de hierro tendrían que resistir 589 en vez de 294 kN. Ayuda ahorrar peso arriba: con 25 cm de grosor arriba, 1 m en el pie y un agujero hasta 15° quedan 131 kPa. Un casquete plano hasta 45° no se agrieta en ninguna parte. Pero su borde necesita casi el mismo anillo, para 287 kN."
+      },
+      "model": {
+        "intro": "El modelo toma la cúpula como una cáscara delgada, una parte de una esfera. Solo carga con su peso. Compresión y tracción actúan dentro de la cáscara; no se dobla. Bastan tres equilibrios: ladera abajo, a través de la cáscara y hacia fuera.",
+        "slope": "Ladera abajo: lo que hay encima de un anillo descansa sobre él. N es la compresión sobre cada metro de su contorno. Crece hacia el pie si la cúpula está cerrada arriba y tiene el mismo grosor en todas partes.",
+        "ring": "A través de la cáscara: el peso empuja el anillo hacia dentro, la compresión N levanta la cáscara curva hacia fuera. El anillo soporta lo que falta. Si H es negativa, está comprimido; si es positiva, estirado.",
+        "change": "Donde H es cero, la compresión pasa a tracción. Con grosor uniforme y sin agujero, eso no depende ni del tamaño ni de la piedra. Un agujero o una clave delgada llevan ese lugar más abajo.",
+        "pull": "El modelo calcula como si los anillos aguantaran cualquier tracción. Las juntas sueltas no aguantan ninguna. Así que donde H es positiva se abren, si nada más mantiene unida la cúpula.",
+        "foot": "La tracción al pie de una media esfera cerrada y de grosor uniforme. El grosor se cancela, solo cuentan la densidad y el radio. 100 kPa son más o menos el peso de 10 t en cada metro cuadrado.",
+        "outward": "Así de fuerte se estiraría un solo anillo que absorbiera él solo el empuje de la cúpula que tiene encima. R crece mientras los anillos de piedra están comprimidos y disminuye donde están estirados. Por eso su valor máximo es la tracción que deben resistir juntos todos los anillos de hierro.",
+        "cracked": "Las grietas no son el final. Dividen la parte inferior en cuñas que se apoyan unas en otras como arcos. Eso puede seguir en pie si la cúpula es bastante gruesa y su pie está sujeto; este modelo no dice cuándo. Los constructores rodearon cúpulas con cadenas o las apuntalaron desde fuera.",
+        "pantheon": "El Panteón de Roma salva 43,3 m sin hierro en el hormigón. Su cúpula tiene un agujero arriba y allí mide 1,2 m de grosor, al pie 6,4 m. Aun así tiene grietas. Suben unos 57° desde el pie, más que la tracción en la media esfera de este modelo, que termina 38° por encima del pie. Según un cálculo de 2018, la contracción del hormigón al endurecer y su peso bastan para explicarlas. No excluye otras causas.",
+        "to_arch": "Un arco no tiene anillos que lo sujeten. Cómo se mantiene en pie a pesar de ello:",
+        "to_truss": "Compresión y tracción, repartidas entre barras rectas:"
+      },
+      "computed": {
+        "closed": "No hace falta calcular nada paso a paso: el grosor cambia uniformemente con el ángulo, y el peso sobre cada anillo tiene entonces una fórmula cerrada.",
+        "weight": "El peso desde el borde del agujero hasta el anillo en el ángulo φ.",
+        "solved": "El lugar donde la compresión pasa a tracción se busca dividiendo por la mitad, en 60 pasos. Allí R alcanza su valor máximo. Si ningún anillo está estirado, cuenta solo el borde.",
+        "left_out": "No están en el modelo: la flexión de una cáscara gruesa, el muro bajo el pie, lo que ocurre tras agrietarse, el viento, las heladas, los terremotos, la contracción del hormigón, piedras que se aplastan o resbalan y una linterna sobre el agujero."
+      },
+      "symbols": {
+        "N": "compresión ladera abajo, por metro de contorno",
+        "W": "peso de la cúpula por encima del anillo",
+        "a": "radio de la esfera",
+        "phi": "ángulo del anillo desde la clave",
+        "H": "fuerza a lo largo del anillo, por metro ladera abajo, positiva si es tracción",
+        "rho": "densidad de la piedra",
+        "g": "aceleración de la gravedad",
+        "t": "grosor de la cúpula en el anillo",
+        "sigma": "tracción en el pie, por superficie",
+        "R": "tracción en un anillo que sujeta solo",
+        "t0": "grosor arriba",
+        "phi0": "ángulo desde la clave hasta el borde del agujero",
+        "beta": "aumento del grosor con el ángulo"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "dome_phi": "ángulo del anillo desde la clave",
+        "dome_H": "fuerza a lo largo del anillo, por metro ladera abajo, positiva si es tracción",
+        "dome_t": "grosor de la cúpula en el anillo",
+        "dome_rho": "densidad de la piedra",
+        "dome_g": "aceleración de la gravedad",
+        "dome_a": "radio de la esfera",
+        "dome_R": "tracción en un anillo que sujeta solo",
+        "dome_N": "compresión ladera abajo, por metro de contorno",
+        "dome_phi0": "ángulo desde la clave hasta el borde del agujero",
+        "dome_gamma": "peso de un metro cúbico"
+      },
+      "cases": {
+        "dome": {
+          "change": {
+            "title": "La tracción empieza en 51°49′",
+            "setting": "Una media esfera cerrada, del mismo grosor en todas partes.",
+            "reads": "El ángulo desde la clave en el que el anillo no está ni comprimido ni estirado.",
+            "why": "Comprueba el lugar donde la compresión pasa a tracción. La fuente redondea a minutos de arco enteros."
+          },
+          "foot": {
+            "title": "Tracción en el pie: 196 kPa",
+            "setting": "Una media esfera cerrada de 10 m de radio, de 2000 kg/m³.",
+            "reads": "La tracción a lo largo del anillo más bajo, dividida por el grosor.",
+            "why": "Comprueba que el grosor se cancela. La fuente da N₂ = pR, con el peso p de un metro cuadrado de cáscara."
+          },
+          "concrete": {
+            "title": "Cúpula de hormigón hasta 60°: 12,5 kN por metro",
+            "setting": "Radio 10 m, 30 cm de grosor, 2549 kg/m³; el pie está a 60° de la clave.",
+            "reads": "La tracción a lo largo del anillo más bajo, por metro ladera abajo.",
+            "why": "Compara con un ejercicio de la Universidad de Tecnología y Economía de Budapest. La casilla muestra la misma tracción por superficie: 42 kPa."
+          },
+          "edge_ring": {
+            "title": "Anillo en el borde: 216,5 kN",
+            "setting": "La misma cúpula de hormigón hasta 60°, apoyada en el borde solo verticalmente.",
+            "reads": "La tracción en un anillo que absorbe el empuje del borde hacia fuera.",
+            "why": "Comprueba el empuje hacia fuera. Es el valor «De ella, en el borde»; la fuente redondea a una décima."
+          },
+          "hole": {
+            "title": "Un agujero lleva la tracción a 60°",
+            "setting": "La misma media esfera con un agujero hasta 29,0° de la clave, donde el coseno es ⅞.",
+            "reads": "El ángulo desde la clave en el que empieza la tracción.",
+            "why": "Comprueba el agujero con un caso que se puede calcular a mano.",
+            "step": "Sobre el anillo solo está la parte a partir del agujero: en el peso figura cos φ₀ − cos φ en lugar de 1 − cos φ. H = 0 exige entonces cos φ₀ = cos φ·(2 − cos²φ). Con cos φ = ½ resulta ⅞."
+          },
+          "iron": {
+            "title": "Hierro para la media esfera: 294 kN",
+            "setting": "Una media esfera cerrada de 10 m de radio, 50 cm de grosor y 2000 kg/m³.",
+            "reads": "La tracción que resisten juntos todos los anillos de hierro.",
+            "why": "Comprueba el valor máximo de R con una fórmula que no necesita búsqueda.",
+            "step": "En el cambio H = 0, así que N = ϱ·g·t·a·cos φ y R = ϱ·g·t·a²·cos²φ·sen φ. Allí cos φ = (√5 − 1)/2 y sen²φ = 1 − cos²φ = cos φ. Así cos²φ·sen φ se convierte en la potencia 5/2 de cos φ."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "golfball": {
+      "at": {
+        "ball": "Une balle de golf porte 300 à 500 alvéoles, profondes chacune d’environ 0,25 mm. On croirait qu’elles la freinent. C’est le contraire.",
+        "origin": "On l’a découvert en jouant : aux débuts du golf en Écosse, on remarqua que les vieilles balles abîmées volaient plus loin que les neuves, lisses. Bientôt, on entailla exprès les neuves. Vers 1905, elles sortaient déjà de l’usine avec des alvéoles.",
+        "you": "Ici, deux balles partent du même coup, l’une lisse, l’autre à alvéoles. Vous choisissez la vitesse, la rotation et l’angle. Le vol est calculé sans vent, jusqu’au premier rebond."
+      },
+      "view_flight": "L’air autour de la balle lisse et de la balle à alvéoles, dessous les deux vols",
+      "view_drag": "Le coefficient de traînée des deux balles selon la vitesse",
+      "play": {
+        "title": "À vous de frapper",
+        "hint": "Chaque curseur relance le coup. Supprimez la rotation : que reste-t-il de l’avance des alvéoles ?",
+        "men": "Circuit masculin",
+        "women": "Circuit féminin",
+        "no_spin": "Sans rotation",
+        "smooth_lift": "Portance de la balle lisse",
+        "lift_none": "Aucune",
+        "lift_same": "Comme avec alvéoles",
+        "speed": "Vitesse après le coup",
+        "speed_hint": "269 km/h est la moyenne des coups de départ du circuit masculin américain, 225 km/h celle du circuit féminin.",
+        "spin": "Rotation",
+        "spin_hint": "Rotation arrière en tours par minute : le haut de la balle tourne vers l’arrière.",
+        "launch": "Angle de départ",
+        "launch_hint": "L’inclinaison du départ, à partir de l’horizontale.",
+        "dimpled_tile": "Portée avec alvéoles",
+        "smooth_tile": "Portée, lisse",
+        "share_tile": "Lisse, en comparaison",
+        "share_note": "de la portée avec alvéoles",
+        "drag_tile": "Coefficient de traînée avec alvéoles",
+        "smooth_drag_tile": "Coefficient de traînée, lisse",
+        "drag_note": "au départ",
+        "top_tile": "Point le plus haut avec alvéoles",
+        "caption": "En bas, les vols à l’échelle et en temps réel. En haut, l’air en croquis : l’endroit où il quitte la balle vient d’une simulation, le reste est dessiné librement. Les chiffres valent pour l’instant montré ; après l’atterrissage, ils restent.",
+        "status": {
+          "none": "Avec des alvéoles, la balle vole {{dimpled}} m ; lisse, seulement {{smooth}} m. C’est {{share}} %.",
+          "same": "Si la balle lisse était aussi bien portée, elle volerait {{smooth}} m, soit {{share}} % des {{dimpled}} m avec alvéoles. Ce qui manque encore, c’est sa traînée plus forte qui le coûte.",
+          "still": "Sans rotation, l’air ne porte aucune des deux. Avec des alvéoles, cela fait {{dimpled}} m ; lisse, {{smooth}} m, soit {{share}} %."
+        }
+      },
+      "scene": {
+        "smooth": "Lisse",
+        "dimpled": "Avec alvéoles",
+        "drag": "Traînée : {{n}} × poids",
+        "lift": "Portance : {{n}} × poids",
+        "no_lift": "Pas de portance",
+        "time": "{{t}} s"
+      },
+      "chart": {
+        "caption": "Plus la ligne est basse, moins l’air freine à vitesse égale. Pour les deux balles, elle chute à un moment, mais à des vitesses très différentes. En gris : les vitesses de la balle à alvéoles pendant ce vol. La chute est dessinée en marche ; en réalité, elle s’étale.",
+        "axis": "Vitesse d’une balle de golf en km/h",
+        "smooth": "lisse",
+        "dimpled": "avec alvéoles",
+        "falls": "dès {{v}} km/h"
+      },
+      "sweet": {
+        "answer": "Parce que les alvéoles retiennent l’air plus longtemps contre la balle. Ce qui freine une balle, c’est surtout le sillage de tourbillons derrière elle. Le long d’une peau lisse, l’air s’écoule calmement et se détache dès l’endroit le plus large : le sillage est aussi large que la balle. Les alvéoles agitent la mince couche près de la peau. Cet air suit la courbe plus loin vers l’arrière, et le sillage se resserre.",
+        "between": "Sur une balle lisse aussi, cette couche devient turbulente, mais seulement si elle va assez vite : une balle de golf devrait voler à quelque 456 km/h. Avec des alvéoles, quelque 62 km/h suffisent. Le coup de cette page part à 269 km/h et ne descend jamais sous 88 km/h. Il se trouve donc tout entier dans la plage où seules les alvéoles aident.",
+        "lift": "Le plus surprenant : la traînée plus faible n’est même pas l’essentiel. Sans rotation, dans ce modèle, la balle à alvéoles vole 124 m, la lisse 100 m. C’est la rotation qui fait passer de 124 m à 227 m. La balle qui tourne dévie l’air vers le bas et se trouve soulevée en retour, au début avec le double de son poids. La balle lisse n’a pas cette aide : dans une soufflerie, en 1949, elle était même poussée vers le bas à moins de 5000 tours par minute."
+      },
+      "model": {
+        "intro": "La balle en vol subit son poids et l’air. L’air la freine et, si elle tourne, il la soulève aussi.",
+        "forces": "La traînée et la portance croissent toutes deux avec le carré de la vitesse. Tout l’effet de la peau de la balle tient dans les deux coefficients.",
+        "reynolds": "C’est le nombre de Reynolds qui décide si la couche près de la peau reste calme ou tourbillonne : vitesse fois diamètre, divisé par la viscosité de l’air. Au-dessus d’un nombre critique, la traînée chute. Il en résulte une vitesse critique pour chaque balle.",
+        "crisis_numbers": "Pour des sphères lisses, le nombre critique est d’environ 370 000, pour des balles de golf à alvéoles d’environ 50 000 ; un autre motif d’alvéoles a donné environ 80 000. Au départ, la balle de cette page en est à 218 000. Dans une simulation sans rotation, à des nombres de Reynolds voisins, l’air quitte la balle lisse dès 87° derrière son point le plus avancé, la balle à alvéoles seulement entre 105 et 110°.",
+        "fit_intro": "Les coefficients de la balle à alvéoles ont été établis en 1994 par A. J. Smits et D. R. Smith d’après des mesures en soufflerie. La page reprend leurs formules d’un brevet qui les reproduit.",
+        "drag_fit": "Le coefficient de traînée reste proche de 0,3 pendant tout le vol. Il augmente un peu avec la rotation : S dit à quelle vitesse la peau se déplace par rapport au vol.",
+        "lift_fit": "Le coefficient de portance croît avec la rotation, mais pas en proportion : une rotation doublée ne donne qu’un tiers de plus environ.",
+        "start_numbers": "Au départ du coup masculin, le coefficient avec alvéoles est de 0,31, lisse de 0,50. L’air freine l’une avec 3,4 fois son poids, l’autre avec 5,4 fois. La portance de la balle à alvéoles vaut 2,1 fois son poids. C’est pourquoi elle monte d’abord encore plus raide.",
+        "smooth": "Pour la balle lisse, la portance est une hypothèse. En 1949, J. M. Davies en a mesuré une dirigée vers le bas, sous 5000 tours par minute. La page n’en compte aucune, ce qui est plutôt généreux. Le commutateur lui donne le coefficient de l’autre : elle vole alors 155 m, 68 % au lieu de 44 %.",
+        "measured": "Est-ce que cela correspond ? Mesurés, les coups de départ du circuit masculin américain portent en moyenne à 251 m ; le modèle donne 227 m. Pour les femmes, c’est 199 m, dans le modèle 193 m. Qu’une balle lisse n’irait qu’environ moitié moins loin, deux spécialistes d’un fabricant de balles l’ont aussi écrit en 2005."
+      },
+      "computed": {
+        "motion": "Trois flèches ensemble accélèrent la balle : le poids vers le bas, la traînée contre le vol, la portance en travers, vers le haut.",
+        "spin": "L’air freine aussi la rotation, d’autant plus que la balle vole vite. Dans le vol de cette page, elle passe de 2686 à 2145 tours par minute.",
+        "solved": "Le calcul se fait par la méthode de Runge-Kutta, par pas de 10 ms, jusqu’à ce que la balle touche le sol. La balle pèse 45,93 g et mesure 42,67 mm, les limites des règles du golf. L’air est celui du niveau de la mer à 15 °C.",
+        "range": "Les formules sont proposées pour des nombres de Reynolds de 70 000 à 210 000 et pour S de 0,08 à 0,2. Au-delà, la page garde le sinus à sa valeur au bord et laisse S continuer. Le vol de départ de la page est presque entièrement dedans : le nombre de Reynolds commence à 218 000 et S monte jusqu’à 0,21.",
+        "left_out": "Laissés de côté : le vent, la rotation latérale et le roulement après la chute. La traînée de la balle lisse est incertaine aussi : la page prend le coefficient 0,5 d’une sphère. Davies a mesuré en soufflerie 0,36 N là où cela donne 0,45 N. Avec sa valeur, la balle lisse irait à 111 m, 49 %. Comment la rotation courbe une trajectoire de côté, voyez"
+      },
+      "symbols": {
+        "D": "traînée, contre le vol",
+        "L": "portance, en travers du vol",
+        "rho": "masse volumique de l’air, 1,225",
+        "CD": "coefficient de traînée",
+        "CL": "coefficient de portance",
+        "A": "section de la balle",
+        "v": "vitesse de la balle",
+        "d": "diamètre de la balle, 0,04267",
+        "Re": "nombre de Reynolds",
+        "nu": "viscosité de l’air rapportée à sa masse volumique, 1,46·10⁻⁵",
+        "Rek": "nombre de Reynolds critique : 370 000 lisse, 50 000 avec alvéoles",
+        "vk": "vitesse critique",
+        "S": "facteur de rotation : vitesse de la peau sur celle de la balle",
+        "r": "rayon de la balle",
+        "omega": "vitesse de rotation ; avec un point, sa variation",
+        "m": "masse de la balle, 0,04593",
+        "vec_v": "vitesse sous forme de flèche ; avec un point, sa variation",
+        "g": "accélération de la pesanteur, vers le bas",
+        "vhat": "direction du vol, une flèche de longueur 1",
+        "nhat": "en travers du vol, vers le haut, une flèche de longueur 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "golfball": {
+          "men": {
+            "title": "Le coup masculin : 251 m",
+            "setting": "167 mph (269 km/h), 10,9°, 2686 tours par minute, avec alvéoles.",
+            "reads": "TrackMan mesure les balles au radar et indique pour le circuit masculin américain une portée moyenne de 251 m.",
+            "why": "Vérifie tout le modèle par des mesures. Il reste 9 % en dessous : les formules datent de 1994, les balles d’aujourd’hui, et ce sont des moyennes."
+          },
+          "women": {
+            "title": "Le coup féminin : 199 m",
+            "setting": "140 mph (225 km/h), 13,2°, 2611 tours par minute, avec alvéoles.",
+            "reads": "TrackMan indique pour le circuit féminin américain une portée moyenne de 199 m.",
+            "why": "Un coup plus lent et plus raide : vérifie que le modèle tient là aussi. Il donne 193 m, 3 % de moins."
+          },
+          "half": {
+            "title": "Lisse, environ moitié moins loin",
+            "setting": "Le coup masculin, la balle lisse sans portance.",
+            "reads": "Deux spécialistes d’un fabricant de balles dans « Scientific American » : une balle lisse n’irait qu’environ moitié moins loin.",
+            "why": "Vérifie la réponse de la page. Le modèle donne 0,44 ; « environ » laisse de la marge, et la portance de la balle lisse est une hypothèse."
+          },
+          "tunnel": {
+            "title": "La balle lisse en soufflerie : 0,36 N",
+            "setting": "Une balle lisse dans un vent de 105 pieds par seconde (115 km/h). Les curseurs montrent le coup masculin, car aucun ne part ici aussi lentement.",
+            "reads": "Davies mesura en 1949 environ 0,08 livre, soit 0,36 N.",
+            "why": "Ici, la page s’écarte visiblement : avec le coefficient 0,5 d’une sphère lisse, cela fait 0,45 N, un quart de plus. Avec la valeur de Davies, la balle lisse irait à 49 % au lieu de 44 %."
+          },
+          "decay": {
+            "title": "Combien de temps dure la rotation : 23,8 s",
+            "setting": "Une balle à 100 mph (161 km/h) constants. Les curseurs montrent le coup masculin.",
+            "reads": "Le brevet tire des mesures de Smits et Smith une constante de temps de 23,8 s.",
+            "why": "Vérifie le freinage de la rotation. Un vol ne dure que 7 s, la balle garde donc l’essentiel de sa rotation."
+          },
+          "steps": {
+            "title": "Les deux vols, recalculés",
+            "setting": "Le coup masculin. On compare la somme des deux portées.",
+            "reads": "Le même vol avec vitesse et pente au lieu de deux vitesses, en tout 327,1 m.",
+            "why": "Vérifie le calcul, pas la nature : une erreur dans les forces ou le pas de temps se verrait ici.",
+            "step": "Les forces décomposées le long et en travers de la trajectoire, par la méthode du point milieu, par pas de 1 ms."
+          }
+        }
+      },
+      "symbols": {
+        "golfball_D": "traînée, contre le vol",
+        "golfball_L": "portance, en travers du vol",
+        "golfball_rho": "masse volumique de l’air, 1,225",
+        "golfball_CD": "coefficient de traînée",
+        "golfball_CL": "coefficient de portance",
+        "golfball_A": "section de la balle",
+        "golfball_Re": "nombre de Reynolds",
+        "golfball_S": "facteur de rotation : vitesse de la peau sur celle de la balle",
+        "golfball_v": "vitesse de la balle",
+        "golfball_r": "rayon de la balle, 0,021335",
+        "golfball_m": "masse de la balle, 0,04593",
+        "golfball_g": "accélération de la pesanteur, 9,80665",
+        "golfball_xs": "portée de la balle lisse",
+        "golfball_xd": "portée de la balle à alvéoles",
+        "golfball_tau": "temps pour que la rotation tombe à un bon tiers",
+        "golfball_gamma": "pente de la trajectoire"
+      }
+    }
+  }
+}

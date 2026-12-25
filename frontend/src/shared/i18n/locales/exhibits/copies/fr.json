@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "copies": {
+      "at": {
+        "tube": "Dans un petit tube se trouve un seul morceau d’ADN : un double brin qui contient quelque part le passage recherché. On y ajoute des amorces, de courts morceaux qui ne vont qu’aux deux bouts de ce passage, des matériaux et une enzyme qui copie. Puis on chauffe et on refroidit, tour après tour.",
+        "play": "Démarrez et regardez le premier tour : à 95 °C, les deux brins se séparent, à 60 °C, les amorces se posent, à 72 °C, chaque brin reçoit le partenaire qui lui manque. Avancez ensuite avec « +10 » jusqu’à ce que le tube brille.",
+        "real": "C’est la réaction en chaîne par polymérase, la PCR. L’idée est venue à Kary Mullis en 1983, un vendredi soir au volant. Il s’est arrêté et a fait le calcul : doubler dix fois donne environ mille, vingt fois un million, trente fois un milliard."
+      },
+      "view_tube": "Les brins d’ADN pendant le tour en cours, et le tube, sombre ou brillant",
+      "view_curve": "Le nombre de copies au fil des tours, chaque pas vers le haut mille fois plus",
+      "view_starts": "La lumière de sept tubes au fil des tours, avec un morceau jusqu’à un million au départ",
+      "view_dilution": "Le tour où la lumière s’allume pour six solutions, chacune dix fois plus concentrée que la précédente, mesuré et calculé",
+      "scene": {
+        "begin": "Avant le premier tour",
+        "rest": "Après le tour {{n}}",
+        "heat": "Tour {{n}}, 95 °C : les brins se séparent",
+        "cool": "Tour {{n}}, 60 °C : les amorces se posent",
+        "copy": "Tour {{n}}, 72 °C : de nouveaux brins poussent",
+        "copies": "Copies : {{copies}}",
+        "dark": "sombre",
+        "lit": "brille",
+        "original": "du départ",
+        "long": "copie trop longue",
+        "wanted": "bonne longueur",
+        "drawn": "dans l’image : {{k}}"
+      },
+      "chart": {
+        "axis_copies": "copies",
+        "axis_rounds": "tours",
+        "light": "à partir d’ici, l’appareil voit la lumière",
+        "caption": "Chaque pas sur l’axe de gauche représente mille fois plus. En gras : votre tube jusqu’ici ; en fin : la suite. En tirets : la même chose si les amorces ne s’épuisaient jamais. En pointillé : le nombre qu’il faut à l’appareil et le tour où il est atteint."
+      },
+      "starts": {
+        "axis_light": "lumière",
+        "at_start": "morceaux au départ",
+        "shift": "{{rounds}} tours"
+      },
+      "dilution": {
+        "axis_round": "tour où la lumière s’allume",
+        "axis_start": "morceaux au départ, par rapport à la solution la plus diluée"
+      },
+      "play": {
+        "title": "Un tour après l’autre",
+        "hint": "Laissez défiler les tours, ou sautez avec « +1 tour » et « +10 » à la fin de l’un des suivants. Réglez aussi le nombre de morceaux au départ et la réussite de la copie.",
+        "one": "+1 tour",
+        "ten": "+10",
+        "start": "Morceaux au départ N₀",
+        "start_hint": "C’est le nombre de morceaux d’ADN avec le passage recherché dans le tube avant le premier tour.",
+        "efficiency": "Copiés par tour e",
+        "efficiency_hint": "Cette part des morceaux est copiée en un tour tant qu’il y a assez d’amorces. À 100 %, leur nombre double ; en dessous, tous les nombres sont des moyennes. Au laboratoire, il faudrait au moins 90 %. Le repère : 95,1 %, mesuré sur un appareil.",
+        "rounds": "Tours n",
+        "rounds_hint": "C’est le nombre de tours effectués. Au laboratoire, on en fait d’habitude 20 à 40 ; ici, on s’arrête après 60.",
+        "caption": "L’image suit un morceau du départ : tant qu’il y en a 16 au plus, tout ce qu’il devient ; ensuite 16 d’entre eux, dans les bonnes proportions. Sur fond teinté : le passage recherché. En pointillé : ici, le brin continue bien au-delà de l’image. Courtes et épaisses : les amorces. Un tour dure 4 secondes dans l’image. L’éclat du tube n’est dessiné qu’approximativement.",
+        "growth_tile": "Le prochain tour donne",
+        "short_tile": "Ont la bonne longueur",
+        "light_tile": "Tours jusqu’à la lumière",
+        "tenfold_tile": "Dix fois moins : tours en plus",
+        "used_tile": "Amorces consommées",
+        "minutes_tile": "Temps dans l’appareil, sans chauffe",
+        "speeds": {
+          "1": "Simple",
+          "10": "Dix fois"
+        },
+        "status": {
+          "begin": "Rien n’est encore copié. La lumière s’allume au tour {{light}}.",
+          "dark": "Après le tour {{n}}, copies : {{copies}}. L’appareil ne voit encore rien ; la lumière s’allume au tour {{light}}.",
+          "lit": "Après le tour {{n}}, copies : {{copies}}. La lumière s’est allumée au tour {{light}}.",
+          "spent": "Après le tour {{n}}, copies : {{copies}}. Les amorces sont presque épuisées ; il n’y aura plus beaucoup de copies nouvelles."
+        }
+      },
+      "model": {
+        "intro": "L’ADN a deux brins, et chacun détermine l’autre. Si on les sépare et qu’on donne à chacun le partenaire qui lui manque, un morceau en est devenu deux. Tous deux peuvent être copiés de nouveau au tour suivant.",
+        "law": "Voilà combien il y a de copies en moyenne après n tours, tant que les amorces suffisent ; les morceaux du départ sont comptés. Si chaque copie réussit, le nombre double.",
+        "law_numbers": "Un morceau en devient 1024 en 10 tours, 1 048 576 en 20 et 1 073 741 824 en 30. Si le passage recherché a 156 lettres, ces copies contiennent ensemble 54 fois autant de lettres que tout le génome humain avec ses 3,1 milliards.",
+        "place": "Seul ce qui se trouve entre les deux amorces est copié. Une amorce a le plus souvent 18 à 24 lettres. Avec 20 lettres, on peut en former 4²⁰ différentes, 177 fois plus que le génome humain n’a de places sur ses deux brins. Si ses lettres étaient tirées au sort, une amorce n’irait presque jamais par hasard à une seconde place. Un vrai génome n’est pas tiré au sort et se répète souvent ; c’est pourquoi on choisit les amorces avec soin.",
+        "short": "Voilà combien des 2ⁿ morceaux ont exactement la longueur recherchée après n tours, s’il y en avait un au départ et si chaque copie réussit. Les deux premiers apparaissent au troisième tour ; après le cinquième, il y en a 22 sur 32, après le dixième, 1004 sur 1024.",
+        "short_why": "Sur un brin du départ, la copie commence à l’amorce et continue jusqu’au bout du brin ou du temps : elle est trop longue. Il ne s’en ajoute que deux par tour, car les deux brins du départ ne deviennent jamais plus nombreux. Mais quand on copie une copie trop longue, le nouveau brin s’arrête à l’autre amorce et a exactement la longueur recherchée. Ces brins-là doublent.",
+        "light": "À ce tour, il y a assez de copies pour que l’appareil distingue leur lumière de l’obscurité. Un colorant brille d’autant plus qu’il y a de copies.",
+        "light_numbers": "Dans une expérience de Jansson et Hedman, il a fallu environ 10 milliards de copies ; la page calcule avec ce nombre. Un seul morceau brille alors au tour 34, avec e = 90 % au tour 36. D’autres appareils ont un autre seuil.",
+        "tenfold": "Voilà de combien de tours la lumière est retardée s’il n’y avait qu’un dixième au départ : 3,32 pour e = 100 %, 3,59 pour 90 %, 3,92 pour 80 %. Lu à l’envers, cet écart dit à quel point la copie réussit.",
+        "few": "Quand il y a très peu, c’est le hasard qui décide. Si l’on prélève dans une solution des échantillons qui contiennent 3 morceaux en moyenne, 5 sur 100 n’en contiennent aucun, et là où il n’y en a pas, copier ne sert à rien. À l’inverse, un seul morceau venu du dehors suffit : s’il a le passage recherché, il est copié tout autant."
+      },
+      "computed": {
+        "system": "La page calcule tour par tour, sans hasard : tous les nombres sont des moyennes. Elle distingue quatre sortes de morceaux, selon que leurs deux brins viennent du départ, sont trop longs ou ont la longueur recherchée.",
+        "step": "Chaque nouvelle copie consomme une paire d’amorces. La part copiée en un tour baisse ici dans la même mesure que leur réserve : au départ elle vaut e, à la fin zéro.",
+        "pairs": "0,3 micromole par litre dans 20 microlitres, cela fait 3600 milliards de paires. Il ne peut pas s’ajouter plus de copies, qu’il y ait eu au départ un morceau ou un million.",
+        "found": "Jansson et Hedman ont mesuré (publié en 2019) ce que contient le tube à la fin : dans le premier essai de leur tableau, 299 milliardièmes de gramme, soit 3310 milliards de copies ou 92 % de ce que permettent les amorces. Que ce sont surtout les amorces qui manquent, c’est leur résultat ; d’autres, comme Kainz en 2000, en voyaient la raison dans les nombreuses copies finies qui bloquent l’enzyme. Que la part copiée baisse exactement comme la réserve est une hypothèse de cette page.",
+        "measured": "Dix fois moins coûte-t-il toujours le même nombre de tours ? Une mesure de David Svec et de son groupe le montre. Ils ont dilué une solution cinq fois au dixième et mesuré quatre fois chacune des six solutions.",
+        "caption": "Points : mesuré. Ligne : calculé avec e = 95,1 %. En tirets : avec e = 100 %. Plus on va à droite, plus il y en avait au départ.",
+        "measured_numbers": "Les 24 mesures s’écartent de la ligne de 0,18 tour en moyenne (moyenne quadratique) ; un pas coûte 3,45 tours. La comparaison n’est indépendante qu’en partie : les 95,1 % viennent des mêmes mesures. Mais personne n’y a mis qu’elles s’alignent sur une droite.",
+        "rule": "Une règle empirique du laboratoire dit que 10 morceaux brillent après environ 35 tours. La page trouve 32,3 pour e = 90 %. Cela tient au seuil : s’il était 5,7 fois plus haut, ce serait 35 ici aussi.",
+        "left_out": "Sont laissés de côté : le hasard quand il y a peu de morceaux, les lettres mal copiées, les amorces qui se posent au mauvais endroit ou l’une sur l’autre, et le temps que met le tube à chauffer ou à refroidir. Est laissé de côté aussi le chemin de l’ADN, de la salive au tube."
+      },
+      "sweet": {
+        "needle": "Une goutte de salive de 0,05 ml contient environ 860 000 milliards de lettres d’ADN, d’après la moyenne d’une étude ; cela varie beaucoup d’une personne à l’autre, et une partie vient de bactéries. Ce qu’on cherche n’est peut-être qu’un seul passage de 156 lettres. On ne le cherche pas du tout, on le multiplie : seul ce qui se trouve entre les deux amorces double tour après tour, jusqu’à ce qu’il y ait assez de copies pour qu’on les voie.",
+        "trick": "Et les tours trahissent combien il y en avait au départ. Compter à la fin n’aide pas, car tous les tubes contiennent alors à peu près autant ; dans ce modèle, c’est parce que les amorces s’épuisent. Mais plus il y en avait au départ, plus tôt la lumière s’allume.",
+        "caption": "Sept tubes, chaque copie réussit. Le nombre au-dessus d’une courbe : les morceaux au départ.",
+        "numbers": "Dix fois plus au départ, 3,3 tours plus tôt, à chaque fois. Un seul morceau brille au tour 34, un million de morceaux dès le tour 14."
+      },
+      "symbols": {
+        "Nn": "copies après n tours, morceaux du départ compris",
+        "N0": "morceaux au départ",
+        "e": "part des morceaux copiée en un tour, 1 pour 100 %",
+        "n": "nombre de tours",
+        "Kn": "morceaux d’exactement la longueur recherchée",
+        "nL": "tours jusqu’à ce que l’appareil voie la lumière",
+        "NL": "copies qu’il faut à l’appareil, ici 10 milliards",
+        "dn": "tours de plus avec un dixième au départ",
+        "P": "paires d’amorces dans le tube",
+        "c": "concentration des amorces",
+        "V": "volume dans le tube",
+        "NA": "constante d’Avogadro, 6,022·10²³"
+      }
+    },
+    "checks": {
+      "cases": {
+        "copies": {
+          "billion": {
+            "title": "30 tours, un milliard",
+            "setting": "1 morceau au départ, 100 % copié, 30 tours.",
+            "reads": "Wikipédia : après n tours, il y a 2ⁿ copies, donc 1 073 741 824 après 30. Mullis a trouvé la même chose au bord de la route : environ un milliard.",
+            "why": "Vérifie le doublement sur 30 tours. La page compte les amorces consommées et trouve 0,015 % de moins ; on admet 0,1 %."
+          },
+          "wanted": {
+            "title": "22 sur 32 ont la bonne longueur",
+            "setting": "1 morceau au départ, 100 % copié, 5 tours.",
+            "reads": "Mullis : après quelques tours, la plupart des copies auraient la même taille.",
+            "why": "Vérifie la longueur de chaque brin : 32 morceaux, dont 10 avec un brin trop long. Exact à l’arrondi près.",
+            "step": "Aucune source ne donne la formule. Les 2 brins du départ restent 2 ; il s’y forme à chaque tour 2 brins trop longs, soit 2n après n tours. Jamais deux d’entre eux ne sont dans le même morceau, et les 2 brins du départ ont eux aussi chacun l’un d’eux à côté d’eux. Donc 2n morceaux ont un brin plus long, et des 2ⁿ morceaux il reste 2ⁿ − 2n."
+          },
+          "eighty": {
+            "title": "100 en deviennent 180",
+            "setting": "100 morceaux au départ, 80 % copié, 1 tour.",
+            "reads": "Svec et ses collègues : si 100 molécules sont devenues 180 après un tour, l’efficacité est de 80 %.",
+            "why": "Vérifie ce que veut dire le curseur « Copiés par tour ». Exact à l’arrondi près."
+          },
+          "tenfold": {
+            "title": "Dix fois moins, 3,3 tours plus tard",
+            "setting": "100 morceaux au départ, 100 % copié, 27 tours ; comparé à 1000 morceaux.",
+            "reads": "Svec et ses collègues : par pas de dix, la pente est de −3,33 à 100 %. Wikipédia : trois tours plus tôt signifie huit fois plus.",
+            "why": "Vérifie quand la lumière s’allume, sur deux séries entières : 3,32 tours d’écart. La source arrondit à 3,33 ; on admet 0,3 %."
+          },
+          "diluted": {
+            "title": "Mesuré : 17,2 tours pour cent mille fois moins",
+            "setting": "10 morceaux au départ, 95,1 % copié, 32 tours ; comparé à 1 000 000 de morceaux.",
+            "reads": "Tableau de Svec et de ses collègues, un appareil : la solution la plus diluée brille en moyenne après 25,55 tours, celle qui est cent mille fois plus concentrée après 8,35. Ils en ont tiré une efficacité de 95,1 %.",
+            "why": "Vérifie la page sur une mesure : 17,23 tours d’écart calculés, 17,20 mesurés. Les mesures d’une même solution diffèrent de 0,4 tour au plus ; on admet 0,2 tour, 1,2 %. L’efficacité vient des mêmes mesures."
+          },
+          "spent": {
+            "title": "Mesuré : 3300 milliards de copies à la fin",
+            "setting": "1000 morceaux au départ, 100 % copié, 45 tours.",
+            "reads": "Jansson et Hedman : 299 ng après 45 tours avec 0,3 µmol/l d’amorces, 92 % de ce qu’elles permettent. Une copie pèse 54 407 daltons.",
+            "why": "Vérifie où cela s’arrête. La page trouve 3610 milliards, 9 % de plus, car elle consomme toutes les amorces. Leurs six essais avec cette quantité ont donné 82 à 114 % ; on admet 20 %."
+          }
+        }
+      },
+      "symbols": {
+        "copies_N": "copies après 30 tours",
+        "copies_K": "morceaux d’exactement la longueur recherchée après 5 tours",
+        "copies_N1": "morceaux après un tour",
+        "copies_N0": "morceaux au départ",
+        "copies_e": "part copiée en un tour",
+        "copies_dn": "écart en tours",
+        "copies_thin": "tour de la lumière, solution la plus diluée, moyenne de quatre mesures",
+        "copies_strong": "tour de la lumière, solution la plus concentrée, moyenne de quatre mesures",
+        "copies_Ne": "copies à la fin",
+        "copies_m": "masse mesurée de toutes les copies",
+        "copies_M": "masse d’une copie, 54 407 daltons"
+      }
+    }
+  }
+}

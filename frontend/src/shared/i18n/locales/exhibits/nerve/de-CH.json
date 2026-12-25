@@ -1,0 +1,187 @@
+{
+  "experiments": {
+    "nerve": {
+      "at": {
+        "touch": "Eine Berührung an der Fingerspitze: Bevor Sie sie spüren, muss die Nachricht rund einen Meter weit, durch den Arm und das Rückenmark bis ins Gehirn. Sie reist als elektrischer Puls entlang von Nervenfasern, den langen Fortsätzen einzelner Nervenzellen. Wie schnell, hängt von der Faser ab.",
+        "play": "Hier liegt ein Stück einer solchen Faser. Reizen Sie ihr Ende mit einem kurzen Spannungsstoss und sehen Sie, wie der Puls entlangläuft; eine Elektrode zeichnet auf, wie die Spannung an ihrer Stelle steigt und fällt. Wählen Sie, wie dick die Faser ist und ob Myelin sie umhüllt, und reizen Sie ein zweites Mal kurz nach dem ersten.",
+        "life": "Der Puls ist kein Strom, der durch die Faser fliesst wie durch einen Draht: Ihre Wand öffnet für einen Augenblick Kanäle für Natrium und Kalium, und das erneuert ihn Stück für Stück. Gerechnet wird für jede Faser mit der Membran des Tintenfischs, die Hodgkin und Huxley 1952 vermessen haben; eine menschliche Faser ist wärmer und hat andere Kanäle."
+      },
+      "view_fibre": "Die Faser von der Seite, mit der Spannung entlang der Faser",
+      "view_trace": "Die Spannung an der Elektrode über die Zeit",
+      "view_trick": "Die Geschwindigkeit über den Durchmesser, mit und ohne Myelin",
+      "play": {
+        "title": "Reizen und laufen lassen",
+        "hint": "Lassen Sie die Zeit laufen, tausendfach verlangsamt: Unter der Schwelle sinkt die Spannung zurück, darüber läuft immer derselbe Puls. Oben wählen Sie eine von drei Fasern.",
+        "fibre": "Faser",
+        "fibres": {
+          "squid": "Tintenfisch",
+          "pain": "Schmerzfaser",
+          "touch": "Tastfaser"
+        },
+        "myelin": "Myelin",
+        "myelin_off": "ohne",
+        "myelin_on": "mit",
+        "diameter": "Durchmesser",
+        "diameter_hint": "Die ganze Faser, mit Myelin samt Hülle: ohne Myelin 0.2 µm bis 1 mm, mit Myelin 1 bis 20 µm. Die Marken sind die Schmerzfaser und der Tintenfisch, mit Myelin die Tastfaser.",
+        "strength": "Reiz",
+        "strength_hint": "So weit wird das gereizte Ende der Faser, ihre erste halbe Raumeinheit, auf einmal angehoben. Die Marke ist die Schwelle.",
+        "second": "Zweiter Reiz",
+        "second_off": "keiner",
+        "second_on": "gleich stark",
+        "delay": "Nach",
+        "delay_hint": "So lange nach dem ersten kommt der zweite, gleich starke Reiz.",
+        "speeds": {
+          "slow": "4000-mal langsamer",
+          "medium": "1000-mal langsamer",
+          "fast": "250-mal langsamer"
+        },
+        "caption": "Die Faser von der Seite: oben die Spannung entlang der Faser jetzt, darunter die Faser, gefärbt, wo sie erregt ist; links das gereizte Ende, der Punkt ist die Elektrode.",
+        "speed_tile": "Geschwindigkeit",
+        "path_tile": "Für 1 m",
+        "threshold_tile": "Schwelle",
+        "spike_tile": "Puls an der Elektrode",
+        "node_tile": "Von Knoten zu Knoten",
+        "space_tile": "Raumeinheit ℓ",
+        "length_tile": "Gezeigtes Stück",
+        "status": {
+          "start": "Bereit: ein Reiz von {{s}} mV; die Schwelle liegt bei {{thr}} mV.",
+          "below": "Der Reiz von {{s}} mV bleibt unter der Schwelle von {{thr}} mV: Die Spannung sinkt zurück, und es läuft kein Puls.",
+          "running": "{{t}} ms: Der Puls läuft zur Elektrode.",
+          "arrived": "Nach {{t}} ms ist der Puls an der Elektrode. Er läuft {{v}} m/s; einen Meter, vom Finger bis zum Gehirn, schafft er in {{path}} ms.",
+          "second": "Der zweite Reiz nach {{d}} ms löst einen zweiten Puls aus.",
+          "refractory": "Der zweite Reiz nach {{d}} ms kommt zu früh: Die Faser erholt sich noch vom ersten Puls, und es läuft kein zweiter."
+        }
+      },
+      "fibre": {
+        "axis_mv": "mV über der Ruhe",
+        "stimulus": "Reiz",
+        "electrode": "Elektrode",
+        "length": "{{mm}} mm Faser"
+      },
+      "trace": {
+        "caption": "Die Spannung an der Elektrode über die Zeit; die Dreiecke sind die Reize.",
+        "axis_ms": "ms"
+      },
+      "trick": {
+        "axis_um": "Durchmesser in µm",
+        "axis_speed": "m/s",
+        "c_fibres": "C-Fasern",
+        "bare": "ohne Myelin",
+        "sheathed": "mit Myelin",
+        "squid": "Tintenfisch, gemessen",
+        "caption": "Die Geschwindigkeit über den Durchmesser, beide Achsen logarithmisch: ohne Myelin wächst sie mit der Wurzel, mit Myelin im gleichen Mass. Gestrichelt die 5.6 m/s pro µm, die Boyd und Kalu in Hautnerven der Katze massen; das Feld sind die C-Fasern, der Ring die 21.2 m/s des Tintenfischs, der Punkt Ihre Faser."
+      },
+      "model": {
+        "intro": "Die Wand einer Nervenfaser ist eine dünne Haut, die Ladung trennt. In ihr sitzen Kanäle für Natrium und Kalium, die sich je nach Spannung öffnen und schliessen. Hodgkin und Huxley haben sie 1952 am Riesenaxon des Tintenfischs vermessen und in vier Gleichungen gefasst. Hier ist u, wie weit die Spannung über ihrem Ruhewert liegt.",
+        "membrane": "Die Wand wirkt wie ein Kondensator C_M, und drei Ströme laden ihn um: durch die Natriumkanäle, durch die Kaliumkanäle und ein kleines Leck. Jeder treibt u zu seinem Gleichgewicht E hin, umso stärker, je mehr Kanäle offen sind. Von den Natriumkanälen ist der Anteil m³h offen, von den Kaliumkanälen n⁴.",
+        "membrane_numbers": "Hodgkin und Huxley: C_M = 1 µF/cm², ḡ_Na = 120, ḡ_K = 36 und ḡ_l = 0.3 mS/cm², E_Na = 115, E_K = −12 und E_l = 10.613 mV über der Ruhe. In Ruhe sind m = 0.053, h = 0.596 und n = 0.318, und es fliesst kein Strom.",
+        "gates": "Jedes Tor m, h und n öffnet und schliesst sich mit Raten α und β, die von u abhängen: m öffnet bei Erregung schnell und lässt Natrium ein, das u weiter hebt; h schliesst langsamer und beendet das; n öffnet langsam, lässt Kalium hinaus und holt u zurück. Wärme beschleunigt alle Raten, um das Dreifache je 10 °C.",
+        "gates_numbers": "Die Raten von Hodgkin und Huxley gelten bei 6.3 °C. Die Seite rechnet bei 18.5 °C, wie sie selbst den laufenden Puls rechneten: φ = 3.82.",
+        "cable": "Ohne Myelin fliesst ein Teil des Stroms, der in den Puls hineinfliesst, in der Faser nach vorn und lädt die Wand vor ihm auf, bis sie selbst zündet. Das ist die Kabelgleichung von Hodgkin und Huxley: Wie leicht der Strom vorankommt, hängt vom Radius a und vom Widerstand R₂ des Faserinneren ab.",
+        "cable_numbers": "Misst man die Länge in der Raumeinheit ℓ = √(a/(2R₂C_M)·1 ms), ist die Gleichung für jede Dicke dieselbe: Die Dicke streckt nur die Länge. Für die Faser von Hodgkin und Huxley, a = 238 µm und R₂ = 35.4 Ω·cm, ist ℓ = 5.80 mm, für eine Faser von 1 µm 0.266 mm.",
+        "speed": "Darum läuft der Puls in jeder Faser gleich viele Raumeinheiten pro Millisekunde, und die Geschwindigkeit wächst mit der Wurzel der Dicke: Viermal so dick ist doppelt so schnell. Die Zahl K hängt nur von der Membran ab.",
+        "speed_numbers": "Die Kette der Seite ergibt K = 10.30 pro ms und für die Faser von Hodgkin und Huxley 18.61 m/s; sie selbst fanden 10.47 und rechneten 18.8 m/s, gemessen waren in dieser Faser 21.2 m/s. Eine Faser von 1 µm leitet 0.853 m/s, so schnell wie die C-Fasern, die Schmerz und Wärme melden.",
+        "myelin": "Mit Myelin ist die Faser fast überall dick umwickelt, und Kanäle gibt es nur in den schmalen Lücken, den Ranvier-Knoten. Die Seite nimmt die Hülle als vollkommenen Isolator: Der Strom fliesst im Inneren von Knoten zu Knoten und lädt nur deren kleine Wand auf. Die Knoten liegen rund 100 Faserdurchmesser auseinander (Ford und Kollegen nach Rushton), das Axon misst nach Rushton 0.6 davon, und ein Knoten ist rund 1 µm breit.",
+        "myelin_numbers": "Dann ist κ = 424 pro ms, für jede Dicke gleich: Von Knoten zu Knoten braucht der Puls immer 15.1 µs, und in einer doppelt so dicken Faser liegen die Knoten doppelt so weit auseinander. Eine Tastfaser von 10 µm leitet 66.2 m/s, eine von 20 µm doppelt so schnell."
+      },
+      "computed": {
+        "system": "Die Faser ist eine Kette aus 100 Abschnitten, jeder ein Stück Membran mit u, m, h und n; die Enden sind verschlossen. Ohne Myelin ist ein Abschnitt ein Zehntel der Raumeinheit lang, mit Myelin ist er ein Knoten. Zusammen sind es 400 Differentialgleichungen erster Ordnung.",
+        "step": "Ein Schritt in zwei Teilen: Erst bewegen sich die Tore, als bliebe u stehen; das ist exakt, eine abklingende Exponentialfunktion. Dann u, rückwärts nach Euler, mit der Leitfähigkeit der neuen Tore.",
+        "solved": "Rückwärts nach Euler hängt jedes neue u von seinen Nachbarn ab: eine Gleichung mit drei Bändern, die das Verfahren von Thomas in einem Zug löst. Das bleibt stabil, wie eng die Knoten auch gekoppelt sind, mit Schritten von 5 µs. Ein Reiz hebt die erste halbe Raumeinheit auf einmal an: 5 Abschnitte oder 10 Knoten. Dieselben Schritte rechnet der Browser.",
+        "measure": "Die Geschwindigkeit: wann der Puls beim 30. und beim 70. Abschnitt die halbe Höhe, 50 mV, überschreitet, zwischen zwei Schritten auf einer Geraden eingesetzt.",
+        "threshold": "Die Schwelle ist der schwächste Reiz, nach dem ein Puls den 70. Abschnitt erreicht, zwischen 0 und 40 mV elfmal halbiert: ohne Myelin 18.0 mV, mit Myelin 18.4 mV. Darüber kommt immer derselbe Puls, ob knapp darüber oder 100 mV. Zur Probe: Mit halb so langen Abschnitten und Schritten läuft der Puls 18.69 m/s, näher an den 18.8 von Hodgkin und Huxley.",
+        "left_out": "Weggelassen: die kleine Ladung und das Leck der Hülle selbst; das Stück Axon unter den Rändern der Hülle; der Widerstand der Flüssigkeit aussen; die Pumpen, die über Minuten die Ionen zurückschaffen. Und jede Faser hat hier die Membran des Tintenfischs bei 18.5 °C.",
+        "living": "Wo eine lebende Faser mehr ist als das Modell: Ein Mensch ist wärmer, seine Knoten haben viel dichtere und andere Kanäle, und dünne Fasern mit Myelin sind langsamer, als das Modell rechnet: Rushton fand, dass sich Myelin erst ab einer gewissen Dicke lohnt; im Modell lohnt es sich immer. Dass die Tastfaser 18 % schneller ist als die Messung von Boyd und Kalu, ist darum nichts, das man fein stellen müsste, sondern was zwei vereinfachte Annahmen zusammen ergeben."
+      },
+      "sweet": {
+        "trick": "Ohne Myelin muss der Puls die ganze Wand vor sich aufladen. Eine dickere Faser leitet den Strom besser, aber sie hat auch mehr Wand: Die Geschwindigkeit wächst nur mit der Wurzel des Durchmessers. Mit Myelin lädt der Puls nur die Knoten. Der Sprung von einem zum nächsten dauert in jeder Faser gleich lang, und in einer dickeren liegen sie weiter auseinander: Die Geschwindigkeit wächst mit dem Durchmesser selbst.",
+        "numbers": "Bei 10 µm leitet die Faser mit Myelin 66.2 m/s, ohne nur 2.70 m/s, 24.5-mal langsamer. Für einen Meter vom Finger bis zum Gehirn braucht die Tastfaser 15.1 ms, die Schmerzfaser von 1 µm ohne Myelin 1.17 s. Boyd und Kalu massen in Hautnerven der Katze 5.6 m/s pro µm; das Modell liegt 18 % darüber."
+      },
+      "symbols": {
+        "u": "Spannung über der Ruhe",
+        "C": "Kapazität der Wand pro Fläche",
+        "g": "Leitfähigkeiten der Kanäle, alle offen, pro Fläche",
+        "E": "Gleichgewichte von Natrium, Kalium und Leck, über der Ruhe",
+        "gates": "Tore, je zwischen 0 und 1: Natrium öffnen, Natrium schliessen, Kalium öffnen",
+        "t": "Zeit",
+        "rates": "Raten, mit denen das Tor öffnet und schliesst, bei 6.3 °C",
+        "phi": "Faktor der Temperatur",
+        "T": "Temperatur",
+        "a": "Radius der Faser",
+        "R2": "spezifischer Widerstand des Faserinneren",
+        "x": "Ort entlang der Faser",
+        "I": "Strom durch die Kanäle pro Fläche",
+        "theta": "Geschwindigkeit des Pulses",
+        "K": "Zahl der Membran für den laufenden Puls",
+        "d": "Durchmesser des Axons",
+        "uk": "Spannung am Knoten k",
+        "kappa": "Kopplung zweier Nachbarn",
+        "D": "Durchmesser der ganzen Faser samt Hülle",
+        "L": "Abstand zweier Knoten",
+        "w": "Breite eines Knotens",
+        "m_inf": "Wert, dem das Tor bei festem u zustrebt",
+        "dt": "Schritt",
+        "sk": "Zahl der Nachbarn: 1 an den Enden, sonst 2",
+        "G": "Summe der Leitfähigkeiten nach den neuen Toren",
+        "J": "Summe der Leitfähigkeiten mal ihren Gleichgewichten",
+        "u_new": "Spannung nach dem Schritt",
+        "dx": "Länge eines Abschnitts",
+        "t_marks": "Zeiten, zu denen der Puls den 30. und den 70. Abschnitt passiert"
+      }
+    },
+    "checks": {
+      "cases": {
+        "nerve": {
+          "velocity": {
+            "title": "Ihre Faser: 18.61 statt 18.8 m/s",
+            "setting": "Die Faser von Hodgkin und Huxley: 476 µm dick, ohne Myelin, ein Reiz von 40 mV.",
+            "reads": "Hodgkin und Huxley 1952: Der laufende Puls verlangt K = 10.47 pro ms; daraus folgt θ = √(K·a/(2R₂C_M)). Ihre Faser hatte a = 238 µm und R₂ = 35.4 Ω·cm, also 18.8 m/s.",
+            "why": "Prüft die Geschwindigkeit, die die Seite zeigt, gegen ihre Rechnung: (10470 · 0.0238/(2 · 35.4 · 10⁻⁶))^½ cm/s = 18.76 m/s. Die Abschnitte von einem Zehntel ℓ und die Schritte von 5 µs lassen den Puls etwas langsamer laufen: 0.8 % daneben. Erlaubt sind 2 %."
+          },
+          "measured": {
+            "title": "Gemessen: 21.2 m/s",
+            "setting": "Die Faser von Hodgkin und Huxley: 476 µm dick, ohne Myelin, ein Reiz von 40 mV.",
+            "reads": "Hodgkin und Huxley 1952: Die in dieser Faser gemessene Geschwindigkeit war 21.2 m/s.",
+            "why": "Prüft das Modell gegen die Messung: 18.61 gegen 21.2 m/s, 12 % zu langsam. Ihre eigene Rechnung, 18.8 m/s, lag 11 % darunter; erlaubt sind 15 %."
+          },
+          "spike": {
+            "title": "Ein Puls von 90.3 mV",
+            "setting": "Die Faser von Hodgkin und Huxley: 476 µm dick, ohne Myelin, ein Reiz von 40 mV.",
+            "reads": "Hodgkin und Huxley 1952, Tabelle 4: Der berechnete laufende Puls bei 18.5 °C ist 90.5 mV hoch.",
+            "why": "Prüft die Höhe des Pulses an der Elektrode: 90.29 gegen 90.5 mV, 0.2 % daneben. Die Schritte von 5 µs kappen die Spitze ein wenig; erlaubt sind 2 %."
+          },
+          "rise": {
+            "title": "Am steilsten 421 V/s",
+            "setting": "Die Faser von Hodgkin und Huxley: 476 µm dick, ohne Myelin, ein Reiz von 40 mV.",
+            "reads": "Hodgkin und Huxley 1952, Tabelle 4: Der berechnete laufende Puls steigt am steilsten mit 431 V/s.",
+            "why": "Prüft den steilsten Anstieg an der Elektrode: 420.7 gegen 431 V/s, 2.4 % darunter. Über einen Schritt von 5 µs gemittelt, wird die steilste Stelle flacher; erlaubt sind 5 %."
+          },
+          "myelin": {
+            "title": "Tastfaser: 66 statt 56 m/s",
+            "setting": "Eine Tastfaser von 10 µm mit Myelin, ein Reiz von 40 mV.",
+            "reads": "Boyd und Kalu 1979: In Hautnerven der Katze ist das Verhältnis der Geschwindigkeit in m/s zum ganzen Durchmesser in µm für die grossen Fasern (Aβ) 5.6. Rushton 1951: Mit Myelin wächst die Geschwindigkeit mit D, das Axon misst nahe 0.6 D. Ford und Kollegen 2015: L/D rund 100. Wikipedia: Ein Ranvier-Knoten ist rund einen Mikrometer lang.",
+            "why": "Prüft die Kette aus Knoten gegen die Messung: 66.2 gegen 5.6 · 10 = 56 m/s, 18 % zu schnell. Das Modell setzt die Membran des Tintenfischs bei 18.5 °C in die Knoten einer Katze und nimmt das Myelin als vollkommenen Isolator; erlaubt ist ein Viertel."
+          },
+          "pain": {
+            "title": "Schmerzfaser: 0.85 m/s",
+            "setting": "Eine Schmerzfaser von 1 µm ohne Myelin, ein Reiz von 40 mV.",
+            "reads": "Englische Wikipedia: C-Fasern, 0.2 bis 1.5 µm dick, ohne Myelin, leiten 0.5 bis 2.0 m/s. Rushton 1951: Ohne Myelin wächst die Geschwindigkeit mit √D.",
+            "why": "Prüft die Faser von 1 µm gegen den Bereich der C-Fasern: 0.853 m/s, 32 % unter seiner Mitte von 1.25 m/s. Erlaubt ist der ganze Bereich, 60 % um die Mitte."
+          }
+        }
+      },
+      "symbols": {
+        "nerve_theta": "Geschwindigkeit des Pulses",
+        "nerve_K": "Zahl der Membran für den laufenden Puls",
+        "nerve_a": "Radius der Faser",
+        "nerve_R2": "spezifischer Widerstand des Faserinneren",
+        "nerve_C": "Kapazität der Wand pro Fläche",
+        "nerve_theta_m": "in der Faser gemessene Geschwindigkeit",
+        "nerve_umax": "Höhe des Pulses über der Ruhe",
+        "nerve_rise": "steilster Anstieg des Pulses",
+        "nerve_D": "Durchmesser der ganzen Faser",
+        "nerve_theta_C": "Geschwindigkeit einer C-Faser"
+      }
+    }
+  }
+}

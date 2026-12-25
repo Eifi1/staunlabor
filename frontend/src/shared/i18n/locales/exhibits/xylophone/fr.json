@@ -1,0 +1,196 @@
+{
+  "experiments": {
+    "xylophone": {
+      "at": {
+        "run": "Une piste inclinée, des lames de bois posées en travers. Lâchez une bille en haut : elle roule sur les lames et les frappe l’une après l’autre.",
+        "bars": "Chaque lame sonne sa propre note : plus elle est courte et épaisse, plus elle est aiguë. Ses partiels ne se trouvent pas au double et au triple de sa note comme sur une corde – sauf si elle est creusée par en dessous comme les lames d’un xylophone et d’un marimba.",
+        "question": "Qui range bien les lames entend une mélodie. Mais de combien une lame doit-elle être plus courte pour sonner une octave plus haut ?"
+      },
+      "view_bar": "La lame de profil, avec la flexion de chaque mode",
+      "view_run": "La piste vue de dessus et de profil",
+      "view_spectrum": "Les trois sons de la lame",
+      "view_trick": "Comment la découpe déplace les partiels",
+      "play": {
+        "title": "Les lames sonores sur la piste",
+        "hint": "Touchez la lame pour la frapper à cet endroit, et une lame de la piste pour la monter d’un degré. Puis lâchez la bille.",
+        "strike": "Frapper",
+        "roll": "Lâcher la bille",
+        "caption": "À gauche, la lame de profil, à l’échelle dans sa longueur, son épaisseur dessinée 2,5 fois plus grande : dessous, la découpe ; dessus, la flexion de chaque mode aussi large qu’il oscille maintenant, très exagérée (la fondamentale en gras) ; les triangles : les cordons aux nœuds de la fondamentale. À droite, la piste vue de dessus, ses huit lames à la même échelle, numérotées selon leur degré de la gamme et claires tant qu’elles sonnent ; dessous, la piste de profil.",
+        "length": "Longueur de la lame",
+        "length_hint": "La page commence à 40 cm : 595,3 Hz. Le second repère, 28,28 cm, sonne une octave plus haut. La piste tire ses huit lames de celle-ci, plus courtes pour une note plus aiguë.",
+        "thickness": "Épaisseur de la lame",
+        "thickness_hint": "La page commence à 2 cm. Deux fois plus épaisse, elle sonne une octave plus haut. Au plus assez épaisse pour que la lame la plus courte de la piste reste cinq fois plus longue qu’épaisse.",
+        "depth": "Profondeur de la découpe",
+        "depth_hint": "La part de l’épaisseur ôtée au milieu ; 0 signifie sans découpe.",
+        "width": "Largeur de la découpe",
+        "width_hint": "La part de la longueur que couvre la découpe, une parabole en travers du milieu.",
+        "tune_xylophone": "Comme un xylophone : 1 : 3 : 6",
+        "tune_marimba": "Comme un marimba : 1 : 4 : 9",
+        "uncut": "Sans découpe",
+        "octave": "Une octave plus haut",
+        "at": "Où elle est frappée, part de la longueur",
+        "at_hint": "La page commence au milieu, là où frappe aussi la bille. Le repère à 22,4 % est un nœud de la fondamentale : frappée là, elle manque.",
+        "tunes": {
+          "scale": "Gamme",
+          "jacques": "Frère Jacques"
+        },
+        "slope": "Pente de la piste",
+        "slope_hint": "La page commence à 3°. Plus c’est raide, plus la bille roule vite et plus la mélodie est rapide.",
+        "fundamental": "Fondamentale",
+        "second": "Deuxième son",
+        "third": "Troisième son",
+        "times": "{{ratio}} × fondamentale",
+        "octave_length": "Longueur une octave plus haut",
+        "node": "Nœud de la fondamentale",
+        "decay": "Temps d’amortissement, fondamentale",
+        "tune_length": "Dernière lame après",
+        "speed": "Bille à la dernière lame",
+        "sound_hint": "Joue les trois sons de la dernière lame frappée et de la précédente, aussi forts qu’ils oscillent maintenant ; un son au-dessus de 4 kHz reste muet.",
+        "status": {
+          "rolling": "La bille roule vers la première lame.",
+          "struck": "La bille frappe la lame {{k}} (degré {{step}}) après {{t}} s, à {{v}} m/s.",
+          "middle": "Frappée au milieu : fondamentale {{hz}} Hz, les partiels à {{second}} et {{third}} fois. Le deuxième se tait : il a un nœud au milieu.",
+          "bar": "Frappée à {{at}} % de la longueur : fondamentale {{hz}} Hz, les partiels à {{second}} et {{third}} fois."
+        }
+      },
+      "spectrum": {
+        "axis": "× fondamentale",
+        "caption": "Les trois sons de la lame au-dessus de sa fondamentale, chacun aussi haut qu’il oscille maintenant ; en tirets, les multiples entiers où se trouvent les partiels d’une corde."
+      },
+      "trick": {
+        "axis_depth": "Profondeur de la découpe",
+        "axis_ratio": "× fondamentale",
+        "caption": "Le deuxième et le troisième son au-dessus de la fondamentale à mesure que la découpe sur 60 % de la longueur s’approfondit ; en tirets, les multiples entiers 3, 4, 6, 9 et 10 sur lesquels on accorde xylophones et marimbas."
+      },
+      "model": {
+        "intro": "La lame de la page est en palissandre du Honduras (22 GPa, 1025 kg/m³), longue de 40 cm et épaisse de 2 cm. Elle repose sur deux cordons et est libre aux deux bouts : une poutre qui fléchit.",
+        "beam": "L’équation de la poutre d’Euler et Bernoulli : la rigidité en flexion E·I ramène la lame, sa masse μ par mètre la maintient en mouvement. Là où elle est creusée par en dessous, les deux sont plus petites. Aux deux bouts libres, il n’y a ni moment de flexion ni effort tranchant.",
+        "tones": "Sans découpe, seules certaines valeurs λ_n remplissent les quatre conditions, chacune avec sa propre fréquence. Pour une lame rectangulaire d’épaisseur t, I/A = t²/12.",
+        "roots": "Les premières solutions sont λ₁ = 4,7300, λ₂ = 7,8532 et λ₃ = 10,9956. Les partiels se trouvent donc à 2,7565 et 5,4039 fois la fondamentale, pas au double et au triple comme sur une corde. Sur la lame de la page, cela fait 595,3, 1640,9 et 3216,8 Hz. Le son monte avec l’épaisseur et descend avec le carré de la longueur.",
+        "octave": "La longueur une octave plus haut et les longueurs d’une gamme : s demi-tons plus haut, c’est 2^(s/12) fois la fréquence, donc 2^(−s/24) fois la longueur.",
+        "nodes": "Une octave plus haut ne demande donc pas la moitié de la longueur, comme sur une corde, mais L/√2 : 28,28 cm au lieu de 40, 29,3 % plus court. Deux fois l’épaisseur y parvient aussi : 1190,6 Hz. Les huit lames de la piste vont ainsi de 40,00 à 28,28 cm. La fondamentale reste immobile à 22,4 % de chaque bout, 8,97 cm sur la lame de la page ; c’est là que la lame repose sur ses cordons. Le deuxième son a des nœuds à 13,2, 50 et 86,8 %, le troisième à 9,4, 35,6, 64,4 et 90,6 %.",
+        "cut": "La découpe : une parabole en travers du milieu, profonde de d de l’épaisseur au milieu et large de c de la longueur, comme la prend Orduña-Bustamante (1991).",
+        "tuning": "La découpe ôte de la rigidité au milieu, là où la fondamentale fléchit le plus : la fondamentale descend plus que les partiels. Bien découpée, la lame place son deuxième son à 3 fois et son troisième à 6 fois la fondamentale, comme un xylophone ; ou le deuxième à 4 fois, deux octaves plus haut, comme un marimba. La page cherche la profondeur et la largeur : 16,1 % et 53,8 % pour 1 : 3 : 6, 52,8 % et 47,5 % pour 1 : 4 : 9 ; la lame de la page sonne alors à 506,9 et 299,5 Hz. Le 10 sur lequel les facteurs de marimbas accordent le troisième son est hors de portée d’une parabole : accordé 1 : 4, le troisième se trouve au plus à 9,40 fois, pour une largeur proche de 70 %.",
+        "blow": "Un coup bref en ξ₀ donne à chaque mode autant d’énergie qu’il oscille lui-même à cet endroit, au carré. Ensuite chaque oscillation diminue à chaque période du décrément logarithmique δ. Pour la fondamentale d’une lame de palissandre, Murata, Matsumoto et Nakamura (2023) montrent environ 0,008 (lu sur leur figure) ; que tous les modes gardent le même δ est supposé – leur troisième mode perdait environ neuf fois plus par période.",
+        "blow_numbers": "Frappée au milieu, le deuxième son ne reçoit rien : il plie vers le haut à gauche et vers le bas à droite et a un nœud au milieu. Le troisième y oscille même plus que la fondamentale, 1 contre 0,85. Frappée au bout, les trois reçoivent autant ; frappée sur le nœud de la fondamentale, la fondamentale manque. Les oscillations tombent à 1/e en 0,210, 0,076 et 0,039 s ; après 1,45 s, la fondamentale a perdu 60 dB.",
+        "run": "La bille roule sans glisser : une partie de son énergie potentielle passe dans sa rotation, et elle n’accélère qu’aux 5/7 de ce qu’elle ferait en glissant (une boule pleine a le moment d’inertie 2/5·m·r²).",
+        "numbers": "Sur la piste de la page, inclinée de 3°, les lames espacées de 6 cm et la première à 6 cm sous le départ, cela fait 0,367 m/s². La bille frappe les lames entre 0,57 et 1,62 s, d’abord à 0,24 s d’intervalle, à la fin à 0,10 s : la mélodie accélère. À la dernière lame, 2,51 cm plus bas, elle roule à 0,59 m/s."
+      },
+      "computed": {
+        "system": "Chaque mode de la lame est une solution de l’équation de la poutre aux bouts libres, et il n’en existe que pour certaines ω : un problème aux valeurs propres. La page découpe la lame en morceaux de même section, les deux bouts non découpés et la découpe en 100 tranches, chacune avec la moyenne de h et de h³ sur elle.",
+        "krylov": "Dans un morceau à E·I et μ constants, la solution est une somme de cosh, sinh, cos et sin : les fonctions de Krylov portent la flèche, la pente, le moment de flexion et l’effort tranchant exactement à travers le morceau.",
+        "solved": "Au premier bout, la lame est libre (M = V = 0) ; la page porte deux départs, (w₀, w₀′) = (1, 0) et (0, 1), à travers tous les morceaux. Le second bout est libre aussi là où le déterminant de leurs M et V s’annule : la page cherche ces λ par quarts et coupe l’intervalle en deux jusqu’à ce qu’il ne se divise plus. La forme de chaque mode vient du même parcours, mise à l’échelle pour que son carré, pondéré par la masse, ait une moyenne de 1. La méthode de Newton trouve les découpes pour 1 : 3 : 6 et 1 : 4 : 9 en profondeur et en largeur.",
+        "drawing": "Le navigateur fait le même calcul (simulate/xylophone.ts), contrôlé sur les cas du serveur. La bille qui roule et l’amortissement sont des formules fermées ; il n’y a pas de boucle temporelle.",
+        "left_out": "Omis : le cisaillement et l’inertie de rotation, qui abaissent les partiels d’une lame épaisse (Murata et ses collègues ont mesuré le troisième son de leur lame rectangulaire en palissandre à 4,8 fois la fondamentale) ; la largeur de la lame et ses modes de torsion ; les cordons et le tube résonateur en dessous ; la façon dont chaque mode cède son son à l’air ; la durée du coup et un rebond de la bille ; les chocs que la bille reçoit sur les lames, et sa résistance au roulement."
+      },
+      "sweet": {
+        "trick": "Une lame n’est pas une corde. Une corde est ramenée par sa tension, et chacun de ses modes y loge des demi-ondes entières : les partiels sont au double, au triple de sa note. Une lame est ramenée par sa propre rigidité en flexion, qui agit d’autant plus que l’onde est courte : la fréquence croît avec le carré du nombre d’onde. Voilà pourquoi l’octave ne demande que L/√2, et pourquoi les partiels sont à 2,76 et 5,40 fois.",
+        "numbers": "Creuser par en dessous assouplit la lame là où la fondamentale fléchit le plus : la fondamentale descend, les partiels moins. À mesure que la découpe s’approfondit, ils grimpent au-delà des nombres entiers – le deuxième son atteint d’abord 3, puis 4. Le graphique le montre pour une découpe sur 60 % de la longueur."
+      },
+      "symbols": {
+        "E": "Module de Young du bois",
+        "I": "Moment quadratique de la section",
+        "w": "Flèche de la lame",
+        "x": "Position le long de la lame",
+        "omega": "Pulsation du mode",
+        "mu": "Masse par mètre de lame",
+        "L": "Longueur de la lame",
+        "lambda": "Valeur propre du n-ième mode, β_n·L",
+        "fn": "Fréquence du n-ième mode",
+        "t": "Épaisseur de la lame là où elle n’est pas découpée",
+        "rho": "Masse volumique du bois",
+        "Loct": "Longueur qui sonne une octave plus haut",
+        "s": "Demi-tons au-dessus de la note la plus grave",
+        "Ls": "Longueur pour s demi-tons plus haut",
+        "fs": "Fréquence s demi-tons plus haut",
+        "h": "Épaisseur de la lame en x",
+        "d": "Profondeur de la découpe au milieu, part de l’épaisseur",
+        "u": "Position dans la découpe, de −1 à 1",
+        "c": "Largeur de la découpe, part de la longueur",
+        "En": "Énergie du n-ième mode après le coup",
+        "phi": "Forme du n-ième mode",
+        "xi0": "Position du coup, part de la longueur",
+        "an": "Amplitude du n-ième mode",
+        "delta": "Décrément logarithmique, par période",
+        "a": "Accélération de la bille le long de la piste",
+        "g": "Accélération de la pesanteur",
+        "alpha": "Pente de la piste",
+        "tk": "Instant où la bille frappe la k-ième lame",
+        "sk": "Chemin de la bille du départ à la k-ième lame",
+        "v": "Vitesse de la bille à la k-ième lame",
+        "drop": "Hauteur dont la bille descend jusqu’à la k-ième lame",
+        "w0": "Flèche et pente au début d’un morceau",
+        "M": "Moment de flexion au début d’un morceau",
+        "V": "Effort tranchant au début d’un morceau",
+        "S": "Fonctions de Krylov de β·x",
+        "beta": "Nombre d’onde de la flexion dans le morceau"
+      }
+    },
+    "checks": {
+      "cases": {
+        "xylophone": {
+          "fundamental": {
+            "title": "La fondamentale de la lame : 595,277 Hz",
+            "setting": "La lame de la page : palissandre, 40 cm de long, 2 cm d’épaisseur, sans découpe, frappée au milieu.",
+            "reads": "Une poutre sans appuis a des modes libre–libre là où cosh(β_nL)·cos(β_nL) − 1 = 0 ; les premières racines sont β₁L = 1,50562π, β₂L = 2,49975π, β₃L = 3,50001π. La première pulsation est ω₁ = (22,3733/L²)·√(EI/μ). Un rectangle de base b et de hauteur h a I = b·h³/12. Palissandre du Honduras : 1025 kg/m³, module d’élasticité 22 GPa.",
+            "why": "Vérifie la fondamentale de la page par la formule de la source, avec les valeurs du bois. À la main : 22,3733/(2π · 0,4²) · 0,02 · √(22·10⁹/(12 · 1025)) = 595,277 Hz."
+          },
+          "second": {
+            "title": "Le deuxième son : 2,75653 fois",
+            "setting": "La lame de la page, frappée au bout, là où le deuxième son oscille le plus.",
+            "reads": "Les racines β₁L = 1,50562π et β₂L = 2,49975π ; la fréquence croît avec β².",
+            "why": "Vérifie que la page trouve les racines : le deuxième son n’est pas au double de la fondamentale comme sur une corde. À la main : (2,49975/1,50562)² = 2,75653."
+          },
+          "third": {
+            "title": "Le troisième son : 5,40391 fois",
+            "setting": "La lame de la page, frappée au milieu, là où le troisième son oscille le plus.",
+            "reads": "Les racines β₁L = 1,50562π et β₃L = 3,50001π.",
+            "why": "Le partiel qu’on entend quand la bille frappe la lame au milieu. À la main : (3,50001/1,50562)² = 5,40391, et non 3 comme sur une corde."
+          },
+          "node": {
+            "title": "Le nœud de la fondamentale : à 22,4 % du bout",
+            "setting": "La lame de la page, frappée sur le nœud de la fondamentale : la fondamentale manque.",
+            "reads": "Les trous pour le cordon d’une lame de vibraphone sont placés à peu près aux nœuds ; pour une lame uniforme, à 22,4 % de chaque bout. Murata et ses collègues ont suspendu leurs lames de 300 mm à 67 mm du bout, au nœud du mode de flexion.",
+            "why": "Vérifie la forme de la fondamentale : la lame de la page reste immobile à 0,22416 de sa longueur, à 0,07 % des 22,4 % de la source ; l’arrondi de celle-ci à trois chiffres est permis."
+          },
+          "cut": {
+            "title": "Creusée, environ une octave plus grave : 0,493 contre 0,521 mesuré",
+            "setting": "Les lames de Murata et ses collègues, longues de 30 cm et épaisses de 2 cm, creusées de 10 mm au milieu ; sur la page, une parabole de même profondeur et de même portée : 50 % de profondeur, 66,33 % de largeur.",
+            "reads": "Des lames de 300 × 40 × 20 mm, le type xylophone creusé en arc au milieu jusqu’à 10 mm, rayon de courbure 500 mm. Mesuré : la lame rectangulaire en palissandre 925,2 Hz, la lame creusée 481,6 Hz. Orduña-Bustamante prend la découpe comme une parabole avec une profondeur et une largeur.",
+            "why": "Vérifie sur une mesure de combien la découpe abaisse la fondamentale. La page donne 0,493, on a mesuré 481,6/925,2 = 0,521 : 5,3 % en dessous. 10 % sont permis, car la page traite la lame épaisse comme une poutre mince ; les éléments finis des auteurs eux-mêmes donnaient 453,3/906,6 = 0,500.",
+            "step": "L’arc de rayon 500 mm et de 10 mm de profondeur couvre 2·√(2 · 500 · 10 − 10²) = 199 mm, 0,6633 de la longueur ; la page met à sa place une parabole de même profondeur et de même portée. Aucune source ne calcule cette lame ainsi."
+          },
+          "rolling": {
+            "title": "La bille à la dernière lame : 0,59324 m/s",
+            "setting": "La piste de la page : inclinée de 3°, la dernière de huit lames à 48 cm sous le départ.",
+            "reads": "Un objet qui roule sans glisser sur un plan incliné accélère avec a = g·sin θ/(1 + (r_g/r)²). Une boule pleine a I = (2/5)·m·r².",
+            "why": "Vérifie la bille qui roule : avec (r_g/r)² = 2/5, a = 9,80665 · sin 3°/1,4 = 0,36660 m/s², et depuis le repos après 0,48 m, v = √(2 · 0,36660 · 0,48) = 0,59324 m/s.",
+            "step": "D’une accélération constante depuis le repos découle v = √(2·a·s) ; les sources donnent a, pas v."
+          }
+        }
+      },
+      "symbols": {
+        "xylophone_f1": "Fondamentale de la lame",
+        "xylophone_L": "Longueur de la lame",
+        "xylophone_E": "Module de Young du bois",
+        "xylophone_I": "Moment quadratique de la section",
+        "xylophone_mu": "Masse par mètre de lame",
+        "xylophone_b": "Largeur de la lame",
+        "xylophone_t": "Épaisseur de la lame",
+        "xylophone_fn": "Fréquence du n-ième mode",
+        "xylophone_betaL": "Racine de cosh βL · cos βL − 1 = 0",
+        "xylophone_x1": "Premier nœud de la fondamentale, depuis le bout",
+        "xylophone_farch": "Fondamentale de la lame creusée, mesurée",
+        "xylophone_frect": "Fondamentale de la lame rectangulaire, mesurée",
+        "xylophone_c": "Largeur de la parabole, part de la longueur",
+        "xylophone_R": "Rayon de courbure de l’arc",
+        "xylophone_dd": "Profondeur de l’arc",
+        "xylophone_v": "Vitesse de la bille",
+        "xylophone_a": "Accélération de la bille le long de la piste",
+        "xylophone_s": "Chemin parcouru depuis le repos",
+        "xylophone_theta": "Pente de la piste",
+        "xylophone_rg": "Rayon de giration de la bille sur son rayon"
+      }
+    }
+  }
+}

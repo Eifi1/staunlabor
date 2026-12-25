@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "sweetspot": {
+      "at": {
+        "rod": "Devant vous repose une barre libre, longue de 72 cm et lourde de 328 g, à peu près comme une raquette de tennis. Le manche est à gauche. Un coup bref frappe la barre par en dessous.",
+        "blow": "Frappez près de la pointe, et le manche bondit vers le coup. Frappez au milieu, et toute la barre cède, manche compris. Entre les deux se trouve un endroit pour lequel il reste où il est. La barre vibre pourtant encore ; elle ne cesse de vibrer que pour un coup un peu plus à l’extérieur, mais alors le manche bondit de nouveau.",
+        "weight": "Placez un poids sur la barre, et les deux endroits se déplacent. Une main est aussi un tel poids."
+      },
+      "view_scene": "La barre libre après le coup, avec le point de prise, le centre de percussion et le nœud",
+      "view_chart": "Secousse et vibration au point de prise pour chaque endroit du coup",
+      "view_trick": "Le coup décomposé : la barre est poussée, tournée, puis les deux à la fois",
+      "scene": {
+        "after": "{{ms}} ms après le coup",
+        "blow": "coup",
+        "hand": "main",
+        "percussion": "centre de percussion",
+        "node": "nœud"
+      },
+      "play": {
+        "title": "Frapper et sentir",
+        "hint": "Choisissez où tombe le coup et observez le point sur le manche.",
+        "caption": "200 fois plus lent que dans la réalité ; la flexion est dessinée quatre fois trop grande. En tirets : là où reposait la barre. Le point sur le manche est l’endroit où la main sent le coup.",
+        "to_percussion": "Sans secousse",
+        "to_node": "Sans vibrer",
+        "hit": "Endroit du coup",
+        "hit_hint": "Mesuré depuis le bout du manche, comme tous les endroits de cette page. La pointe est à 72 cm.",
+        "grip": "Point de prise",
+        "grip_hint": "Le point où la main sent le coup. Il n’a pas de masse propre et ne retient pas la barre.",
+        "weight": "Poids sur la barre",
+        "weight_hint": "Un petit bloc fixé à la barre.",
+        "weight_at": "Place du poids",
+        "weight_at_hint": "Depuis le bout du manche.",
+        "hand_on": "Ajouter la masse d’une main",
+        "hand_off": "Retirer le poids",
+        "status": {
+          "with": "Le manche part avec le coup, à {{v}} m/s.",
+          "against": "Le manche bondit vers le coup, à {{v}} m/s.",
+          "still": "Pas de secousse : le manche reste d’abord où il est.",
+          "buzzes": "De plus il vibre, au début jusqu’à {{v}} m/s.",
+          "quiet": "Rien ne vibre au manche."
+        },
+        "percussion_tile": "Centre de percussion",
+        "off_rod": "n’est pas sur la barre",
+        "node_tile": "Nœud",
+        "jolt_tile": "Secousse au manche",
+        "with_note": "avec le coup",
+        "against_note": "vers le coup",
+        "still_note": "pas de secousse",
+        "buzz_tile": "Vibration au manche",
+        "pitch_tile": "Fréquence de la vibration",
+        "axle_tile": "Impulsion sur un axe fixe",
+        "swing_tile": "En pendule, aller et retour",
+        "no_swing": "le centre de masse n’est pas au-delà du point de prise"
+      },
+      "chart": {
+        "caption": "À quelle vitesse un coup emporte le point de prise et à quelle vitesse il le fait vibrer, selon l’endroit où il tombe. Chacune des deux courbes descend à zéro à un endroit qui lui est propre. Tirets verticaux : votre coup.",
+        "axis_speed": "vitesse au point de prise (m/s)",
+        "axis_hit": "endroit du coup, cm depuis le manche",
+        "jolt": "secousse",
+        "buzz": "vibration"
+      },
+      "trick": {
+        "caption": "Un coup sur le centre de percussion, décomposé en deux mouvements. Les nombres : la vitesse au point de prise.",
+        "push": "pousser",
+        "turn": "tourner",
+        "both": "les deux"
+      },
+      "sweet": {
+        "trick": "Le coup fait deux choses à la fois : il pousse toute la barre et, comme il tombe à côté du centre de masse, il la fait aussi tourner. Au manche, les deux s’opposent : la poussée l’emporte, la rotation le rejette en arrière. Si le coup tombe sur le centre de percussion, elles s’y annulent exactement.",
+        "two": "Mais une barre n’est pas rigide. Elle plie sous le coup et continue de vibrer comme la lame d’un xylophone. Deux endroits, les nœuds, n’y prennent pas part, et qui frappe un nœud ne déclenche pas cette vibration. Dans ce modèle, le centre de percussion se trouve à 48,7 cm du bout du manche et le nœud extérieur à 55,9 cm : un même coup n’évite pas à la fois la secousse et la vibration.",
+        "real": "Où faut-il donc frapper ? Le physicien Rod Cross a frappé une telle barre avec une balle de tennis, d’abord suspendue librement, puis tenue en main. Libre, les deux endroits étaient là où le calcul les attend. En main, le centre de percussion est devenu flou, et le coup le plus agréable était celui sur le nœud, à un peu plus d’un cinquième de la longueur depuis la pointe. Sur une raquette de tennis, selon Cross, le nœud est le plus souvent proche du milieu du cordage, et c’est là que le coup est le plus agréable ; sur les raquettes très rigides, le meilleur endroit est plus près du manche. Sur une batte de baseball libre, le nœud et le centre de percussion ne sont distants que de 1 cm environ ; en main, le centre de percussion s’y déplace aussi vers le manche.",
+        "home": "On trouve aussi le centre de percussion d’un bâton sans le frapper : suspendez-le au point de prise pour qu’il oscille librement, et à côté un petit objet lourd au bout d’un fil. Quand les deux oscillent aussi vite, le fil est aussi long que le centre de percussion est loin du point de prise."
+      },
+      "model": {
+        "intro": "La barre repose librement et seul le coup agit sur elle, si bref que rien ne bouge entre-temps. On la suppose d’abord rigide.",
+        "jolt": "La vitesse du point de prise après le coup : la poussée donne le premier terme, la rotation le second, compté négativement de l’autre côté du centre de masse.",
+        "jolt_numbers": "Pour un coup de 1 N·s au milieu, le point de prise à 2 cm du bout part avec lui à 3,05 m/s ; pour un coup à 66 cm du bout du manche, il recule à 4,15 m/s. Le coup de 1 N·s est supposé : c’est la quantité de mouvement d’une balle de tennis de 57 g à 17,5 m/s.",
+        "percussion": "La parenthèse s’annule : voilà à quelle distance au-delà du centre de masse se trouve le centre de percussion.",
+        "percussion_numbers": "Si l’on tient une barre homogène tout au bout, cela fait deux tiers de sa longueur depuis la prise, ici 48 cm. Pour le point de prise à 2 cm, c’est 48,7 cm. À chaque point de prise correspond un autre endroit.",
+        "buzz_intro": "La barre peut maintenant plier. Elle oscille selon une forme fixe, le milieu montant quand les bouts descendent. Entre les deux se trouvent les deux nœuds, qui restent immobiles, sur la barre nue à 22,4 % de la longueur de chaque bout.",
+        "buzz": "La vitesse maximale à laquelle le point de prise vibre au début. Elle dépend de l’ampleur de la forme à l’endroit du coup et au point de prise. Si l’une des deux est nulle, rien n’y vibre.",
+        "buzz_numbers": "Dans ce modèle, un coup sur le centre de percussion fait encore vibrer le point de prise à 3,64 m/s, et un coup sur le nœud le rejette à 1,72 m/s. La vibration est ici la plus forte possible : une balle molle reste plus longtemps sur la barre et l’excite moins.",
+        "hand": "Une main a une masse. Si on la compte comme Cross, 0,5 kg à 7 cm du bout, le centre de percussion passe, pour le même point de prise, de 48,7 à 41,1 cm, le nœud seulement de 55,9 à 54,9 cm. Les deux endroits sont alors à 14 cm l’un de l’autre."
+      },
+      "computed": {
+        "intro": "La secousse et le centre de percussion sont des formules closes. Pour la vibration, il faut la forme selon laquelle oscille une barre libre aux deux bouts.",
+        "shape": "L’équation de la poutre pour la forme, l’endroit étant mesuré en longueurs de barre. Les deux bouts sont libres de force et de moment ; pour la barre nue, ce n’est possible que si la seconde équation est vérifiée. Sa plus petite solution au-dessus de zéro est λ = 4,730.",
+        "weight": "Au poids, la dérivée troisième de la forme fait un saut, car il faut une force pour l’entraîner dans l’oscillation. La page porte la forme du bout du manche à la pointe et coupe en deux un intervalle de λ jusqu’à ce que force et moment y disparaissent aussi. Les vibrations supérieures sont laissées de côté.",
+        "pitch": "La fréquence de la vibration. Cross a mesuré la barre nue, 193 Hz ; avec la masse de la main, la page calcule 167 Hz. Tenue en main, il a mesuré 171 Hz.",
+        "axle": "Si un axe fixe tient le point de prise, il doit fournir l’impulsion qui l’immobilise. Si le coup tombe sur le centre de percussion, elle est nulle : c’est pourquoi une butée aux deux tiers de la largeur d’une porte secoue le moins les gonds.",
+        "swing": "Suspendue au point de prise, la barre oscille comme un pendule à fil qui descend jusqu’au centre de percussion. Pour le point de prise à 2 cm, cela fait 46,7 cm et 1,37 s aller et retour.",
+        "sources": "La barre, la fréquence et la masse de la main viennent de Rod Cross, « Center of percussion of hand-held implements », American Journal of Physics 72 (2004) ; les équations de la barre rigide s’y trouvent aussi, celles de la poutre libre sur Wikipédia. La force avec laquelle un coup excite la vibration est déduite ici.",
+        "left_out": "Laissés de côté : le temps que la balle passe sur la barre (environ 8 ms chez Cross, plus qu’une oscillation de la barre) ; le fait qu’une main est large et molle, qu’elle pousse et amortit ; les vibrations supérieures ; le cordage et la forme d’une vraie raquette ; et l’élan de la raquette avant la frappe."
+      },
+      "symbols": {
+        "v": "vitesse du point de prise juste après le coup, positive dans le sens du coup",
+        "J": "impulsion du coup",
+        "M": "masse de la barre et du poids",
+        "p": "distance du point de prise au centre de masse",
+        "b": "distance du centre de masse à l’endroit du coup, de l’autre côté",
+        "I": "moment d’inertie autour du centre de masse",
+        "A": "plus grande vitesse de la vibration au point de prise",
+        "MS": "masse de la barre seule",
+        "phi": "forme de la vibration, 2 aux bouts de la barre nue",
+        "x": "endroit du coup",
+        "grip": "point de prise",
+        "lambda": "nombre propre à la forme ; plus il est grand, plus la fréquence est élevée",
+        "f": "fréquence de la vibration",
+        "f0": "fréquence de la barre nue, 193 Hz",
+        "lambda0": "λ de la barre nue, 4,730",
+        "S": "impulsion de l’axe sur la barre",
+        "T": "durée d’une oscillation, aller et retour",
+        "g0": "accélération de la pesanteur"
+      }
+    },
+    "checks": {
+      "cases": {
+        "sweetspot": {
+          "two_thirds": {
+            "title": "Tenue par le bout : 48 cm",
+            "setting": "La barre nue de 72 cm, le point de prise tout au bout.",
+            "reads": "Sur une barre homogène, le centre de percussion se trouve aux deux tiers de la longueur depuis le bout tenu.",
+            "why": "Vérifie la formule du centre de percussion. À la main : 2/3 · 72 cm = 48 cm."
+          },
+          "two_cm": {
+            "title": "À deux centimètres du bout : 48,7 cm",
+            "setting": "La même barre, le point de prise à 2 cm du bout, là où Cross avait collé un capteur.",
+            "reads": "La source donne 23,3 cm depuis l’autre bout.",
+            "why": "Vérifie que le point de prise est bien compté. À la main : 72 − 23,3 = 48,7 cm. Dans sa mesure, Cross a trouvé l’endroit près de 22 cm depuis l’autre bout."
+          },
+          "thrown": {
+            "title": "Coup sur la pointe : 5,59 m/s en arrière",
+            "setting": "La barre nue de 328 g, un coup de 1 N·s juste sur la pointe, le point de prise à 2 cm du bout.",
+            "reads": "La vitesse d’un point de l’autre côté du centre de masse, par poussée et rotation.",
+            "why": "Vérifie la grandeur et le sens de la secousse. À la main : I = 0,328 · 0,72²/12 = 0,01417 kg·m², donc 1/0,328 − 0,34 · 0,36/0,01417 = −5,59 m/s."
+          },
+          "node": {
+            "title": "Le nœud mesuré : 15,8 cm",
+            "setting": "La barre nue, frappée sur le nœud extérieur.",
+            "reads": "Cross a mesuré les nœuds de sa barre à 15,8 cm de chaque bout.",
+            "why": "Vérifie la forme de la vibration par une mesure. La page calcule 16,1 cm, soit 2,1 % de plus."
+          },
+          "hand": {
+            "title": "Avec la masse d’une main : 33 cm depuis la pointe",
+            "setting": "0,5 kg à 7 cm du bout du manche, le point de prise tout au bout.",
+            "reads": "Cross compte une main de 0,5 kg : le centre de percussion passe de 24 à 33 cm, depuis la pointe.",
+            "why": "Vérifie le centre de masse et le moment d’inertie avec un poids. La page calcule 33,4 cm ; la source arrondit en chemin."
+          },
+          "held_pitch": {
+            "title": "Mesuré en main : 171 Hz",
+            "setting": "0,5 kg à 7 cm du bout du manche, à la place de la main.",
+            "reads": "Tenue en main, la barre vibrait à 171 au lieu de 193 Hz.",
+            "why": "Vérifie comment un poids change la vibration. La page calcule 167 Hz, soit 2,5 % de moins ; une main est large et molle, le poids est ici un point."
+          }
+        }
+      },
+      "symbols": {
+        "sweetspot_ell": "place du centre de percussion, depuis le bout du manche",
+        "sweetspot_g": "point de prise, depuis le bout du manche",
+        "sweetspot_p": "distance du point de prise au centre de masse",
+        "sweetspot_I": "moment d’inertie autour du centre de masse",
+        "sweetspot_M": "masse de la barre et du poids",
+        "sweetspot_L": "longueur de la barre",
+        "sweetspot_v": "vitesse du point de prise",
+        "sweetspot_J": "impulsion du coup",
+        "sweetspot_b": "distance du centre de masse à l’endroit du coup",
+        "sweetspot_d": "distance du nœud au bout le plus proche",
+        "sweetspot_f": "fréquence de la vibration",
+        "sweetspot_f0": "fréquence de la barre nue",
+        "sweetspot_lambda": "λ avec le poids",
+        "sweetspot_lambda0": "λ de la barre nue"
+      }
+    }
+  }
+}

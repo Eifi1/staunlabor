@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "tsunami": {
+      "at": {
+        "sea": "En alta mar no se ve nada de un tsunami. El agua sube quizá medio metro y tarda cinco minutos en hacerlo. La cresta siguiente está a más de 200 km. A bordo de los barcos nadie lo nota.",
+        "coast": "Y sin embargo la ola cruza el océano a unos 700 km/h, casi tan deprisa como un avión de pasajeros. Cerca de la costa se hace más lenta, más corta y varias veces más alta. A tierra no suele llegar una rompiente, sino una inundación que sube durante minutos.",
+        "page": "Aquí una ola así va del mar profundo hasta delante de la costa. Usted elige cómo sube el fondo del mar, qué altura tiene la ola en alta mar y qué profundidad tiene el agua ante la costa, y compara lo que vive el barco con lo que vive la costa."
+      },
+      "view_sea": "Arriba, la superficie del agua con la ola, un barco y la costa a la derecha, la altura muy ampliada, y en trazos la altura según la ley de Green. Abajo, el corte del mar con la franja que la ola ocupa en este momento.",
+      "view_level": "El nivel del agua junto al barco y ante la costa durante los minutos de una ola.",
+      "view_chart": "Cuánto más alta se hace una ola cuanto menos profunda es el agua bajo ella: un tsunami y una ola de viento corriente, de 4000 m a 5 m de profundidad.",
+      "scene": {
+        "clock": "Tras {{minutes}} minutos",
+        "section": "Corte del mar",
+        "ship": "Junto al barco",
+        "coast": "Ante la costa",
+        "axis_minutes": "minutos desde que la ola empieza en ese lugar"
+      },
+      "chart": {
+        "axis_height": "Altura, comparada con la que tiene sobre 4000 m de agua",
+        "axis_depth": "profundidad del agua en m",
+        "tsunami": "Tsunami, 20 minutos",
+        "wind": "Ola de viento, 8 segundos",
+        "caption": "Qué altura alcanza una ola según la profundidad del agua bajo ella. Los puntos están en 20 m, el final del recorrido de arriba. Por debajo de 19 m, un tsunami de medio metro es demasiado alto para este modelo; allí la curva solo indica hacia dónde va."
+      },
+      "play": {
+        "title": "Del mar profundo hasta delante de la costa",
+        "hint": "Deje correr la ola y mire el barco y el borde derecho.",
+        "caption": "Arriba, la superficie del agua, con la altura ampliada muchos miles de veces; en trazos, la altura según la ley de Green. Abajo, el corte del mar, también estirado en altura; en oscuro, la franja que la ola ocupa en este momento.",
+        "caption_level": "El nivel del agua junto al barco y ante la costa. La ola dura lo mismo en los dos lugares, pero ante la costa es mucho más alta.",
+        "first": "¿Qué llega primero?",
+        "first_crest": "La cresta",
+        "first_trough": "El valle",
+        "minutes": "Minutos desde el inicio",
+        "minutes_hint": "Empuje la ola a mano.",
+        "coast_m": "Profundidad ante la costa",
+        "coast_m_hint": "Aquí termina el dibujo. Este modelo no muestra lo que ocurre en los últimos metros ni en tierra.",
+        "rise_km": "El fondo sube a lo largo de",
+        "rise_km_hint": "0 km es un escalón, como un muro bajo el agua. Allí una parte de la ola da la vuelta.",
+        "height_m": "Cresta en alta mar",
+        "height_m_hint": "Sobre el agua en calma. En el mar profundo los tsunamis rara vez pasan de 1 m.",
+        "period_min": "De cresta a cresta",
+        "period_min_hint": "El tiempo entre dos crestas. En los tsunamis son de cinco minutos a dos horas.",
+        "sea_m": "Profundidad del mar abierto",
+        "sea_m_hint": "El Pacífico tiene de media unos 4000 m de profundidad. Cuanto más profundo es el mar, más rápida es la ola.",
+        "sea_speed_tile": "Velocidad en alta mar",
+        "coast_speed_tile": "Velocidad ante la costa",
+        "sea_length_tile": "Longitud en alta mar",
+        "coast_length_tile": "Longitud ante la costa",
+        "crest_tile": "Cresta ante la costa",
+        "green_tile": "Según la ley de Green",
+        "back_tile": "Vuelve hacia el mar",
+        "current_tile": "Corriente ante la costa",
+        "water_tile": "Agua por metro de costa",
+        "warning_tile": "Del barco a la costa",
+        "hilo_tile": "De Chile a Hawái con esta profundidad",
+        "status": {
+          "start": "El mar está en calma. La ola viene de la izquierda, sobre {{depth}} m de agua.",
+          "sea": "La ola va a {{kmh}} km/h. Levanta el barco como mucho {{lift}} mm por segundo. A bordo nadie lo nota.",
+          "rise": "Bajo la cresta el agua tiene aún {{depth}} m de profundidad, y la cresta va a {{kmh}} km/h. Lo que viene detrás es todavía más rápido y se le acerca: la ola se hace más corta y más alta.",
+          "strip": "Ante la costa la ola va a {{kmh}} km/h. Mide {{length}} km de largo; en alta mar eran {{before}} km.",
+          "done": "Ante la costa la cresta mide {{crest}} m, {{times}} veces su altura en alta mar. Lleva {{water}} m³ de agua a cada metro de costa.",
+          "back": "El fondo sube de forma abrupta: una parte de la ola, de {{back}} m de altura, ha vuelto hacia el mar.",
+          "steep": "La cresta mide el {{share}} % de la profundidad del agua. A esa altura el modelo ya no vale: en la naturaleza el frente se haría ahora empinado y subiría por la tierra."
+        }
+      },
+      "model": {
+        "intro": "El modelo: una ola en un mar cuyo fondo es primero llano, sube luego a lo largo de 200 km y vuelve a ser llano ante la costa. La ola es muchísimo más larga que la profundidad del agua, y muchísimo más baja. Entonces el agua se mueve toda junta, de la superficie al fondo, y bastan dos ecuaciones.",
+        "speed": "Una ola larga va tanto más deprisa cuanto más profunda es el agua. Lo larga o lo alta que sea no importa.",
+        "speed_numbers": "Sobre 4000 m de agua son 198 m/s o 713 km/h, sobre 4600 m, 765 km/h. Sobre 20 m de agua quedan 50 km/h, la velocidad de un coche en la ciudad.",
+        "long": "Esta fórmula vale para cualquier ola sobre el agua. Si la ola es más larga que unas veinte profundidades, se convierte en la fórmula corta de arriba.",
+        "long_numbers": "Con 20 minutos de cresta a cresta, un tsunami mide 238 km de largo sobre 4000 m de agua, mucho más que veinte profundidades, 80 km. Para él hasta el mar profundo es poco profundo, y las dos fórmulas difieren en un 0,2 %. Una ola de viento de 8 segundos mide 100 m. Sobre 4000 m de agua no nota el fondo y va a 45 km/h.",
+        "green": "La energía de la ola sigue fluyendo sin disminuir. Donde la ola va más despacio, la misma energía cabe en una ola más corta y por eso más alta. Es la ley que George Green publicó en 1838. Vale donde el fondo sube suavemente.",
+        "green_numbers": "Según ella, sobre 20 m de agua la ola es 3,76 veces más alta que sobre 4000 m: de 0,5 m pasa a 1,88 m. Para que la altura se duplique, la profundidad debe bajar a la dieciseisava parte. De los 238 km de longitud quedan 17 km.",
+        "edge": "Si el fondo sube como un escalón, la ola no puede adaptarse. Se divide: una parte sigue adelante y la otra vuelve hacia el mar.",
+        "edge_numbers": "En un escalón de 4000 a 20 m, de 0,5 m salen solo 0,93 m, y 0,43 m vuelven atrás. Si el fondo sube a lo largo de 50 km, la cresta alcanza 1,53 m; con 200 km, 1,78 m. George, Ketcheson y LeVeque mostraron en 2019 que los tsunamis reales pueden quedar entre las dos leyes en los taludes continentales.",
+        "current": "El agua misma fluye mucho más despacio de lo que avanza la ola: hacia delante bajo la cresta, hacia atrás bajo el valle.",
+        "current_numbers": "En alta mar son 2,5 cm/s, ante la costa 1,2 m/s, y eso desde la superficie hasta el fondo. En diez minutos la cresta empuja unos 9200 m³ de agua hacia cada metro de costa. Con una ola de viento de 8 segundos y una cresta de 1 m son 28 m³ en el mismo lugar.",
+        "way": "Del camino y la profundidad sale el tiempo y, al revés, del tiempo la profundidad media del mar.",
+        "way_numbers": "El 22 de mayo de 1960 la tierra tembló en Chile con más fuerza que nunca desde que se mide. Hasta Hilo, en Hawái, hay 10 690 km, es decir, 15,0 horas sobre 4000 m de agua. El tsunami llegó a las 14,8 horas; eso corresponde a un mar de 4100 m de profundidad. En Hilo las sirenas sonaron más de tres horas antes. Aun así murieron allí 61 personas. Muchas habían vuelto tras las primeras olas, pequeñas.",
+        "trough": "Si el valle llega primero, el mar se retira. Es un aviso: quien lo vea debe subir enseguida a un lugar alto. Con 20 minutos de cresta a cresta, el agua vuelve a su nivel anterior a los diez minutos, y cinco minutos después llega la cresta.",
+        "lakes": "También los lagos conocen los tsunamis, casi siempre tras deslizamientos. En el año 563 el derrumbe de una montaña en el valle del Ródano provocó en el lago Lemán una ola de hasta 13 m según una simulación por ordenador; inundó partes de Ginebra. En 1601 un terremoto hizo deslizarse laderas en el lago de los Cuatro Cantones, y una ola de hasta 4 m inundó partes de Lucerna. Así consta en un manual que la ETH de Zúrich y la Universidad de Berna escribieron para la Oficina Federal suiza de Medio Ambiente.",
+        "more": "En la naturaleza hay más: son varias olas, y la primera no tiene por qué ser la más alta. Las bahías juntan el agua, las costas la devuelven. Y este modelo no dice hasta qué altura sube en tierra: en Hilo fueron hasta 10,7 m en 1960."
+      },
+      "computed": {
+        "system": "Se calculan dos magnitudes en cada lugar: a qué altura está el agua sobre el mar en calma y a qué velocidad fluye.",
+        "equations": "La primera ecuación cuenta el agua: si a un lugar entra más de la que sale, allí sube. La segunda es la ley de Newton: el agua es empujada del nivel más alto al más bajo.",
+        "grid": "Cada celda es tan ancha como lo que avanza la ola en un paso de tiempo. Con 20 minutos de cresta a cresta un paso dura 20 segundos; una celda mide 4,0 km en alta mar y 280 m ante la costa. Así la ola avanza una celda en cada paso, y el cálculo no la emborrona. Deducido; sobre un fondo llano es exacto.",
+        "wind": "En la ola de viento del diagrama de más arriba, la energía corre a su propia velocidad. Sobre agua profunda, esta no depende de la profundidad. De ahí se sigue cuánto más alta se hace la ola.",
+        "left_out": "Se dejan fuera la rotura y la subida por la tierra, el rozamiento, la reflexión en la costa, la propagación por el globo terráqueo y todo lo que queda fuera de la única línea del mar a la costa. La cresta debe ser baja; esta página admite hasta una décima parte de la profundidad del agua. Una ola de 0,5 m lo supera sobre 19 m de agua."
+      },
+      "sweet": {
+        "trick": "Un tsunami mueve el agua hasta el fondo, incluso en el mar profundo. Por eso frena en cuanto el fondo sube, y su energía se aprieta en cada vez menos agua: la ola se hace más corta y más alta. Una ola de viento mueve solo el agua cercana a la superficie. No nota el fondo hasta que el agua tiene menos de unos 50 m de profundidad, y apenas crece hasta poco antes de la playa.",
+        "numbers": "De 4000 m a 20 m de profundidad el tsunami crece hasta 3,8 veces su altura y la ola de viento encoge a 0,92 veces la suya. Solo el tiempo no cambia: de cresta a cresta siguen pasando 20 minutos. Por eso nadie lo nota en alta mar, y por eso en la costa el agua sube durante minutos y no solo durante segundos."
+      },
+      "symbols": {
+        "c": "velocidad de la ola",
+        "g": "aceleración de la gravedad, 9,81",
+        "h": "profundidad del agua",
+        "omega": "frecuencia angular de la ola",
+        "k": "número de onda",
+        "T": "tiempo de cresta a cresta",
+        "lambda": "longitud de la ola, de cresta a cresta",
+        "a": "altura de la cresta sobre el agua en calma",
+        "a12": "altura de la cresta en alta mar y ante la costa",
+        "h12": "profundidad del agua en alta mar y ante la costa",
+        "u": "velocidad del agua misma",
+        "t_way": "tiempo del recorrido",
+        "D": "camino de la ola",
+        "h_mean": "profundidad media del mar",
+        "eta": "altura del agua sobre el mar en calma",
+        "x": "lugar, del mar a la costa",
+        "t": "tiempo",
+        "dx": "anchura de una celda",
+        "dt": "duración de un paso de tiempo",
+        "cg": "velocidad a la que corre la energía"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tsunami": {
+          "speed": {
+            "title": "4600 m de agua: 765 km/h",
+            "setting": "El mar abierto tiene 4600 m de profundidad.",
+            "reads": "La agencia estadounidense del océano y la atmósfera, NOAA: la velocidad de un tsunami es la raíz de la aceleración de la gravedad por la profundidad del agua. Con 4600 m resultan 765 km/h.",
+            "why": "Comprueba la velocidad en alta mar, de la que depende todo lo demás."
+          },
+          "green": {
+            "title": "De 3200 a 200 m: el doble de alta",
+            "setting": "El mar tiene 3200 m de profundidad, 200 m ante la costa, y el fondo sube a lo largo de 400 km. La cresta mide 1 m en alta mar, y de cresta a cresta pasan 10 minutos.",
+            "reads": "George, Ketcheson y LeVeque: con la dieciseisava parte de la profundidad la ola se hace el doble de alta según la ley de Green, si es claramente más corta que la subida.",
+            "why": "Comprueba todo el cálculo sobre la subida suave: la cresta se lee del recorrido, no de la fórmula. Los 400 km no llegan a cuatro longitudes de onda; por eso falta medio por ciento."
+          },
+          "edge": {
+            "title": "Un escalón en vez de la subida: 1,6 veces más alta",
+            "setting": "La misma ola, pero el fondo salta de 3200 a 200 m.",
+            "reads": "George, Ketcheson y LeVeque: en un escalón de 3200 a 200 m sigue adelante 1,6 veces la ola y vuelve 0,6 veces.",
+            "why": "Comprueba el cálculo en el otro extremo, donde la ley de Green no vale."
+          },
+          "long": {
+            "title": "La fórmula para cualquier ola: 197,7 m/s",
+            "setting": "El inicio de la página: 4000 m de agua, 20 minutos de cresta a cresta.",
+            "reads": "Wikipedia: para las olas sobre el agua vale ω² = g · k · tanh(k · h). A mano se resuelve introduciendo k una y otra vez hasta que ya no cambia.",
+            "why": "Comprueba si la fórmula corta está permitida para esta ola: da 198,1 m/s."
+          },
+          "current": {
+            "title": "La corriente ante la costa: 1,32 m/s",
+            "setting": "De 4000 a 20 m de profundidad a lo largo de 400 km, la cresta de 0,5 m en alta mar, 10 minutos de cresta a cresta.",
+            "reads": "George, Ketcheson y LeVeque: bajo una ola que avanza en un solo sentido, el agua fluye a √(g/h) por su altura. Wikipedia: con la dieciseisava parte de la profundidad la ola es el doble de alta.",
+            "why": "Comprueba juntas la altura y la corriente ante la costa. La cresta del recorrido queda algo más de un uno por ciento por debajo de la ley de Green.",
+            "step": "La profundidad baja a 1/200, así que la altura sube a 200^(1/4) = 3,76 veces, a 1,88 m. Por √(9,81/20) = 0,700 por segundo son 1,32 m/s."
+          },
+          "hilo": {
+            "title": "De Chile a Hilo en 1960: 14,8 horas",
+            "setting": "El inicio de la página: un mar de 4000 m de profundidad.",
+            "reads": "University of Washington: el tsunami del 22 de mayo de 1960 llegó a Hilo a las 14,8 horas. Wikipedia da los lugares del terremoto y de la ciudad, y 4000 m como profundidad media del Pacífico.",
+            "why": "Comprueba el camino y la velocidad con un tsunami real.",
+            "step": "El camino más corto por el globo terráqueo del epicentro a Hilo mide 10 686 km. Dividido entre 713 km/h son 15,0 horas. El mar real no tiene la misma profundidad en todas partes; por eso se admite un 3,5 %."
+          }
+        }
+      },
+      "symbols": {
+        "tsunami_c": "velocidad de la ola",
+        "tsunami_g": "aceleración de la gravedad, 9,81",
+        "tsunami_h": "profundidad del agua",
+        "tsunami_a12": "altura de la cresta en alta mar y ante la costa",
+        "tsunami_h12": "profundidad del agua en alta mar y ante la costa",
+        "tsunami_omega": "frecuencia angular de la ola",
+        "tsunami_k": "número de onda",
+        "tsunami_u": "velocidad del agua misma",
+        "tsunami_a1": "altura de la cresta en alta mar",
+        "tsunami_t": "tiempo del recorrido",
+        "tsunami_D": "camino de la ola",
+        "tsunami_R": "radio de la Tierra, 6371",
+        "tsunami_phi": "latitud del epicentro y de Hilo",
+        "tsunami_dlambda": "diferencia de longitud geográfica"
+      }
+    }
+  }
+}

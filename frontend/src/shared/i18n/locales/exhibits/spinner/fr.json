@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "spinner": {
+      "at": {
+        "spinner": "Un hand spinner est un roulement à billes entouré de trois poids. On le tient par le milieu entre le pouce et un doigt, on lui donne une chiquenaude, et il tourne, il tourne. Si l’on retourne la main pendant ce temps, il pousse soudain contre les doigts.",
+        "page": "Ici, vous le lancez et vous le regardez ralentir : dans l’air, dans l’air raréfié ou sans air du tout. Vous choisissez la masse des poids, leur distance au centre et la vitesse à laquelle la main se retourne."
+      },
+      "view_scene": "Un hand spinner à trois poids entre le pouce et un doigt, le bras arrive de la gauche ; quand la main se retourne, deux flèches montrent où il pousse les doigts",
+      "view_chart": "Vitesse de rotation en fonction du temps : elle tombe d’abord vite, puis de plus en plus doucement jusqu’à l’arrêt",
+      "view_trick": "Trois lancers comparés : lancé deux fois plus vite, le hand spinner tourne à peine plus longtemps ; avec des poids deux fois plus lourds, bien plus longtemps",
+      "units": {
+        "seconds": "s",
+        "minutes": "min",
+        "hours": "h",
+        "rpm": "tr/min"
+      },
+      "scene": {
+        "rpm": "{{n}} tr/min",
+        "push": "Poussée : {{g}} g à 2 cm"
+      },
+      "chart": {
+        "axis": "Tours par minute",
+        "foot": "Temps, arrêt après {{time}}",
+        "caption": "Le point montre l’instant présent. Cercles ouverts : mesure de Somogyi et d’autres (2021), lue sur leur graphique. Ils n’apparaissent que pour le hand spinner du début, dans l’air et à 17 kPa."
+      },
+      "trick": {
+        "start": "comme au début : {{time}}",
+        "fast": "deux fois plus vite : {{time}}",
+        "heavy": "poids deux fois plus lourds : {{time}}",
+        "foot": "Temps en secondes",
+        "caption": "Trois lancers de ce modèle dans l’air. Des poids plus lourds apportent bien plus qu’une chiquenaude plus forte."
+      },
+      "play": {
+        "title": "Lancez-le",
+        "hint": "Retournez la main tant qu’il tourne vite. Alourdissez ensuite les poids : combien de temps tourne-t-il en plus ?",
+        "caption": "Vu de face et un peu d’en haut, le bras arrive de la gauche. Le hand spinner est dessiné 12 fois plus lent qu’il ne tourne. Pendant que la main se retourne, tout va encore quatre fois plus lentement. Plus les flèches sont longues, plus la poussée est forte.",
+        "turn_over": "Retourner la main",
+        "air": "Air",
+        "air_sea": "comme chez soi",
+        "air_thin": "raréfié (17 kPa)",
+        "air_none": "aucun",
+        "start_rpm": "Chiquenaude",
+        "start_rpm_hint": "Sa vitesse au début. Chaque changement le relance.",
+        "weight_g": "Masse d’un poids",
+        "weight_g_hint": "Il en a trois ; le corps pèse 15 g de plus.",
+        "distance_mm": "Distance des poids",
+        "distance_mm_hint": "De l’axe au milieu d’un poids. Plus loin, ils gardent plus d’élan, mais l’air les freine aussi davantage.",
+        "bearing": "Frottement du roulement",
+        "bearing_hint": "1 est le roulement mesuré, 0,5 freine deux fois moins.",
+        "turn_s": "Temps de retournement",
+        "turn_s_hint": "Le temps que met la main pour un demi-tour.",
+        "stop": "Durée",
+        "turns": "Tours jusqu’à l’arrêt",
+        "energy": "Énergie de la chiquenaude",
+        "inertia": "Moment d’inertie",
+        "bearing_share": "Le roulement en prend",
+        "air_share": "L’air en prend",
+        "ratio": "Air contre roulement au début, rapport des freins",
+        "torque": "Couple du retournement, au début",
+        "status": {
+          "runs": "Après {{time}}, il tourne à {{rpm}} tr/min. Il lui reste {{left}}.",
+          "stands": "Il est arrêté, après {{time}} et {{turns}} tours.",
+          "push": "La main se retourne, et il pousse aussi fort que {{g}} g suspendus à un levier de 2 cm : un doigt est poussé vers l’avant, l’autre vers l’arrière.",
+          "no_push": "La main se retourne et rien ne pousse : le hand spinner est arrêté."
+        }
+      },
+      "sweet": {
+        "answer": "Pourquoi tourne-t-il si longtemps ? Parce qu’il contient beaucoup d’élan et que peu de chose l’use. Les poids sont loin du centre, là où chaque gramme compte le plus. Et dans le roulement, des billes roulent au lieu que le métal frotte sur le métal : pour le hand spinner de cette page, son frein constant est aussi faible qu’un seul gramme suspendu à un levier d’un millimètre.",
+        "flick": "Une chiquenaude plus forte n’aide guère. Lancé deux fois plus vite, le hand spinner porte quatre fois plus d’énergie, mais dans ce modèle il ne tourne que 12 secondes de plus, 111 au lieu de 99. C’est l’air qui en prend le plus, car sa résistance croît avec le carré de la vitesse. Des poids deux fois plus lourds apportent en revanche 83 secondes, si le roulement les porte aussi facilement, comme on le suppose ici."
+      },
+      "model": {
+        "intro": "La difficulté de mettre un objet en rotation, puis de l’arrêter, se lit dans son moment d’inertie I. Chaque gramme y compte avec le carré de sa distance à l’axe.",
+        "inertia": "Trois poids et le corps léger, ici un disque uniforme. Pour le hand spinner du début, cela fait 363 g cm². Avec les poids à 22 mm au lieu de 28, il s’arrête dans le modèle après 73 s, à 45 mm après 162 s.",
+        "brakes": "Trois freins : un du roulement, toujours le même, un du roulement qui croît avec la vitesse, et celui de l’air, qui croît avec le carré de la vitesse. Au début, l’air freine 1,9 fois plus que le roulement ; au quart de la vitesse, même pas un tiers autant. C’est pourquoi la courbe tombe d’abord vite, puis doucement.",
+        "measured": "Les trois freins sont ajustés à une mesure. Anikó Somogyi et trois collègues ont amené un hand spinner avec un moteur à 110 rad/s, soit 1050 tr/min, et l’ont laissé ralentir dans une enceinte : cinq fois dans l’air et cinq fois à 17 kPa, un sixième de la pression de l’air. Dans l’air raréfié, il a tourné environ 40 s de plus ; dans le modèle, 30. Le modèle passe à moins de 60 tr/min de tous les points lus. Mais dans l’air, le vrai s’est arrêté après 80 s environ, ici seulement après 99 : vers la fin, un vrai roulement freine plus que ne le peuvent les trois nombres.",
+        "exponential": "On lit souvent que la vitesse décroît de façon exponentielle. Ce serait le cas s’il n’y avait que le frein qui croît avec la vitesse, et alors il ne s’arrêterait jamais tout à fait. Ce qui l’arrête, c’est le frein qui reste toujours le même.",
+        "energy": "L’énergie de la chiquenaude : 0,22 J, assez pour soulever de 44 cm le hand spinner de 51 g. Dans le modèle, le roulement en prend 48 %, l’air 52 %.",
+        "hand_intro": "Une toupie ne s’oppose pas à ce qu’on la déplace, mais à ce qu’on incline son axe. C’est justement ce qui se passe quand la main se retourne.",
+        "hand": "Voici le couple si la main se retourne régulièrement dans le temps T. À pleine vitesse et en une demi-seconde, il vaut 25 mN m, autant que 128 g sur un levier de 2 cm. Le hand spinner entier pèse moins de la moitié. Le couple est perpendiculaire à l’axe du hand spinner et au bras. Les doigts le sentent donc comme une poussée le long du bras : l’un est poussé vers l’avant, l’autre vers l’arrière. Quand la main revient, c’est l’inverse.",
+        "swivel": "Ce que fait la même poussée sur une chaise pivotante, voyez :",
+        "flywheel": "Combien d’énergie tient dans une grande roue, voyez :"
+      },
+      "computed": {
+        "system": "Divisée par I, il reste une équation pour la seule vitesse angulaire, dω/dt = −(a + b ω + c ω²). Elle a une solution fermée, la page n’a donc pas besoin de pas de temps.",
+        "speed": "La vitesse angulaire après le temps t. Pour le hand spinner du début, a = 0,28, b = 0,0128 et c = 0,00027. Si D est négatif, tan remplace tanh et |D| remplace D.",
+        "stop": "L’instant où ω devient nul. La page additionne ensuite les tours et les parts de l’énergie en 400 pas.",
+        "assumed": "Les chercheurs n’ont pas pesé leur hand spinner. Cette page suppose trois poids de 12 g chacun, larges de 22 mm et à 28 mm de l’axe, avec un corps de 15 g, et les laisse ralentir comme celui qui a été mesuré. Toutes les valeurs en g, J et N m dépendent de ce choix. Si vous changez les poids, les couples du roulement restent les mêmes, bien qu’un vrai roulement freine un peu plus sous une charge plus forte. Le frein de l’air croît avec la pression et avec la puissance trois de la distance.",
+        "left_out": "On néglige le tremblement et le bruit, la chaleur du roulement, l’air que le hand spinner entraîne et la secousse avec laquelle une main commence et finit son mouvement. Une vraie main cède et ne tourne pas tout à fait régulièrement."
+      },
+      "symbols": {
+        "I": "moment d’inertie",
+        "m": "masse d’un poids",
+        "r": "rayon d’un poids, 11 mm",
+        "d": "distance de l’axe au milieu d’un poids",
+        "mK": "masse du corps, 15 g",
+        "omega": "vitesse angulaire ; 1 tr/min vaut 0,105 rad/s",
+        "t": "temps depuis la chiquenaude",
+        "M0": "couple du roulement, toujours le même",
+        "k1": "frein du roulement qui croît avec ω",
+        "k2": "frein de l’air qui croît avec ω²",
+        "E": "énergie de la rotation",
+        "w0": "vitesse angulaire au début",
+        "M": "couple sur la main",
+        "L": "moment cinétique, le long de l’axe, aussi grand que I ω",
+        "T": "temps que met la main à se retourner",
+        "a": "M₀ divisé par I",
+        "b": "k₁ divisé par I",
+        "c": "k₂ divisé par I",
+        "q": "temps comprimé",
+        "D": "décide entre tanh et tan",
+        "ts": "durée jusqu’à l’arrêt",
+        "qs": "q à l’instant de l’arrêt"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spinner": {
+          "longer": {
+            "title": "Dans l’air raréfié : environ 40 s de plus",
+            "setting": "Hand spinner du début, 1050 tr/min, air à 17 kPa.",
+            "reads": "Combien de temps il tourne en plus à 17 kPa que dans l’air, d’après la mesure.",
+            "why": "Compare le modèle à la mesure à laquelle il est ajusté : il donne 30 s. L’écart naît à la fin, là où le vrai roulement freine davantage."
+          },
+          "turned": {
+            "title": "Jusqu’à l’arrêt : 485 tours",
+            "setting": "Hand spinner du début, 1050 tr/min, dans l’air.",
+            "reads": "L’angle à la fin des cinq lancers dans l’air, environ 3050 rad, lu sur le graphique.",
+            "why": "Vérifie la somme sur toute la durée. Le modèle donne 474. Ce n’est pas indépendant, car ses freins viennent de la même mesure."
+          },
+          "inertia": {
+            "title": "Le moment d’inertie : 363 g cm²",
+            "setting": "Trois poids de 12 g à 28 mm, corps de 15 g.",
+            "reads": "Des disques, ramenés à l’axe par le théorème de Huygens.",
+            "why": "Tout le reste dépend de ce nombre. Les poids eux-mêmes sont choisis, non mesurés."
+          },
+          "energy": {
+            "title": "L’énergie de la chiquenaude : 0,22 J",
+            "setting": "Hand spinner du début, 1050 tr/min.",
+            "reads": "La moitié du moment d’inertie fois le carré de la vitesse angulaire, 110 rad/s.",
+            "why": "C’est la réserve que se partagent le roulement et l’air."
+          },
+          "hand": {
+            "title": "La main se retourne : 25 mN m",
+            "setting": "Hand spinner du début, 1050 tr/min, un demi-tour en 0,5 s.",
+            "reads": "Moment cinétique fois vitesse angulaire de la main, les axes à angle droit.",
+            "why": "Vérifie la poussée sur les doigts : c’est la formule de la précession, résolue pour le couple."
+          },
+          "bare": {
+            "title": "Sans air du tout : 140 s",
+            "setting": "Hand spinner du début, 1050 tr/min, sans air.",
+            "reads": "Combien de temps il tourne si seul le roulement freine.",
+            "why": "Sans air, la solution est un logarithme. La formule de la page doit donner la même chose.",
+            "step": "Sans air, dω/dt = −(a + b ω). D’où dt = −dω/(a + b ω), sommé de ω₀ à 0 : t = ln(1 + b ω₀/a)/b. Avec a = 0,28 rad/s², b = 0,0128 1/s et ω₀ = 109,96 rad/s, cela fait 140,3 s."
+          }
+        }
+      },
+      "symbols": {
+        "spinner_t17": "durée à 17 kPa et à 101 kPa",
+        "spinner_N": "tours jusqu’à l’arrêt",
+        "spinner_I": "moment d’inertie",
+        "spinner_m": "masse d’un poids",
+        "spinner_r": "rayon d’un poids",
+        "spinner_d": "distance des poids à l’axe",
+        "spinner_mK": "masse du corps",
+        "spinner_E": "énergie de la rotation",
+        "spinner_w0": "vitesse angulaire au début",
+        "spinner_M": "couple sur la main",
+        "spinner_T": "temps que met la main à se retourner",
+        "spinner_ts": "durée jusqu’à l’arrêt",
+        "spinner_a": "frein constant du roulement, divisé par I",
+        "spinner_b": "frein du roulement qui croît avec ω, divisé par I"
+      }
+    }
+  }
+}

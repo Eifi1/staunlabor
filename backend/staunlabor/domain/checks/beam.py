@@ -5,7 +5,7 @@ turned gun's helix against its pitch, the magnet's two poles far off against
 the dipole, and the speed the magnetic force leaves alone.
 
 The page draws the browser port (``simulate/beam.ts``), held to this engine by
-``engine-cases.json``. What is measured here is what the page shows: the
+``simulate/cases``. What is measured here is what the page shows: the
 traced beam (:func:`trace`), the coils' field and the circle's radius as its
 figures give them (:func:`figures`), the magnet's field (:func:`magnet_field_t`).
 The expected values are worked out here from the sources' formulas, with the

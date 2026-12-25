@@ -1,0 +1,128 @@
+[
+ {
+  "key": "fold",
+  "unit": "Hz",
+  "expected": 4000.0,
+  "measured": 4000.0,
+  "deviation": 0.0,
+  "tolerance": 1e-12,
+  "derived": false,
+  "setting": {
+   "tone_hz": 6000.0,
+   "rate_hz": 10000.0,
+   "bits": 16.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Nyquist frequency”, §Folding frequency",
+    "url": "https://en.wikipedia.org/wiki/Nyquist_frequency",
+    "quote": "The black dot plotted at 0.6 fs represents the amplitude and frequency of a sinusoidal function whose frequency is 60% of the sample rate. The other three dots indicate the frequencies and amplitudes of three other sinusoids that would produce the same set of samples as the actual sinusoid that was sampled. Undersampling of the sinusoid at 0.6 fs is what allows there to be a lower-frequency alias."
+   }
+  ]
+ },
+ {
+  "key": "whistle",
+  "unit": "Hz",
+  "expected": 1000.0,
+  "measured": 1000.0,
+  "deviation": 0.0,
+  "tolerance": 1e-12,
+  "derived": false,
+  "setting": {
+   "tone_hz": 7000.0,
+   "rate_hz": 8000.0,
+   "bits": 16.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Aliasing”, §Sampling sinusoidal functions",
+    "url": "https://en.wikipedia.org/wiki/Aliasing",
+    "quote": "thus, we can write all the alias frequencies as positive values: fN(f)≜|f+Nfs|. … The most common reconstruction technique produces the smallest of the fN(f) frequencies."
+   }
+  ]
+ },
+ {
+  "key": "disc",
+  "unit": "Hz",
+  "expected": 22050.0,
+  "measured": 22050.0,
+  "deviation": 0.0,
+  "tolerance": 1e-12,
+  "derived": false,
+  "setting": {
+   "tone_hz": 7000.0,
+   "rate_hz": 44100.0,
+   "bits": 16.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Compact Disc Digital Audio”",
+    "url": "https://en.wikipedia.org/wiki/Compact_Disc_Digital_Audio",
+    "quote": "An audio CD can technically represent frequencies up to 22.05 kHz, the Nyquist frequency of the 44.1 kHz sample rate, although in practice an upper frequency limit of 20 kHz is specified in order to leave a transition band for the required low-pass anti-aliasing filter."
+   }
+  ]
+ },
+ {
+  "key": "sixteen",
+  "unit": "dB",
+  "expected": 98.09,
+  "measured": 98.1485643932,
+  "deviation": 0.000597047540493,
+  "tolerance": 0.0010194719135487819,
+  "derived": false,
+  "setting": {
+   "tone_hz": 997.0,
+   "rate_hz": 44100.0,
+   "bits": 16.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Quantization (signal processing)”, §Quantization noise model",
+    "url": "https://en.wikipedia.org/wiki/Quantization_(signal_processing)",
+    "quote": "When the input signal is a full-amplitude sine wave the distribution of the signal is no longer uniform, and the corresponding equation is instead SQNR≈1.761+6.02⋅Q dB … In this case a 16-bit ADC has a maximum signal-to-noise ratio of 98.09 dB."
+   }
+  ]
+ },
+ {
+  "key": "phone",
+  "unit": "bit/s",
+  "expected": 64000.0,
+  "measured": 64000.0,
+  "deviation": 0.0,
+  "tolerance": 1e-12,
+  "derived": false,
+  "setting": {
+   "tone_hz": 3400.0,
+   "rate_hz": 8000.0,
+   "bits": 8.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “G.711”, §Features",
+    "url": "https://en.wikipedia.org/wiki/G.711",
+    "quote": "64 kbit/s bit rate (8 kHz sampling frequency × 8 bits per sample)"
+   }
+  ]
+ },
+ {
+  "key": "one_bit",
+  "unit": "dB",
+  "expected": 6.44432679751,
+  "measured": 6.44432675626,
+  "deviation": 6.40104960409e-09,
+  "tolerance": 1e-06,
+  "derived": true,
+  "setting": {
+   "tone_hz": 997.0,
+   "rate_hz": 44100.0,
+   "bits": 1.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Quantization (signal processing)”, §Quantization noise model",
+    "url": "https://en.wikipedia.org/wiki/Quantization_(signal_processing)",
+    "quote": "For low-resolution ADCs, low-level signals in high-resolution ADCs, and for simple waveforms the quantization noise is not uniformly distributed, making this model inaccurate."
+   }
+  ]
+ }
+]

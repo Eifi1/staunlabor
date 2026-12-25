@@ -1,0 +1,194 @@
+{
+  "experiments": {
+    "inductionhob": {
+      "at": {
+        "hob": "Bajo una placa de vidrio hay una bobina plana de hilo de cobre. Aquí no hay nada al rojo ni arde ninguna llama. Con una sartén de acero encima, el agua hierve en pocos minutos. En el vidrio mismo no surge calor; lo calienta sobre todo la sartén caliente que está sobre él.",
+        "play": "Cambie la sartén por una de aluminio, levántela o haga su fondo tan fino como el papel de aluminio. ¿Cuándo se sigue calentando el agua?"
+      },
+      "view_scene": "La cocina en corte: la bobina bajo el vidrio, su campo y la sartén con agua encima",
+      "view_chart": "La intensidad de la corriente en el fondo de la sartén, desde la cara inferior hacia arriba",
+      "view_trick": "La resistencia que un fondo de acero o de aluminio añade a la bobina, según su grosor",
+      "scene": {
+        "pan": "Sartén: {{w}} W",
+        "coil": "Bobina: {{w}} W",
+        "glass": "Vidrio: 0 W",
+        "time": "tras {{min}} min"
+      },
+      "chart": {
+        "up": "Corriente en el fondo, respecto a la cara inferior",
+        "along": "Altura dentro del fondo en mm, desde abajo",
+        "skin": "profundidad de penetración {{mm}} mm",
+        "beyond": "penetración {{mm}} mm: el fondo es más fino",
+        "caption": "A la izquierda, la cara inferior; a la derecha, el lado del agua. Línea discontinua: hasta aquí, en un fondo grueso, la corriente ha caído a algo más de un tercio."
+      },
+      "trick": {
+        "up": "Resistencia que añade el fondo, en Ω",
+        "along": "Grosor del fondo en mm",
+        "steel": "acero",
+        "aluminium": "aluminio",
+        "foil": "papel de aluminio, {{mm}} mm",
+        "coil": "la propia bobina: {{ohm}} Ω",
+        "caption": "Cuanto más alta la curva, más calor surge en la sartén con la misma corriente. Los puntos: un fondo de 3 mm de cada metal y el papel de aluminio. Cada marca hacia la derecha significa diez veces más grueso."
+      },
+      "play": {
+        "title": "Probar sartenes",
+        "hint": "Un litro de agua a 20 °C, treinta veces más rápido que en la realidad. Cada cambio empieza con agua fresca.",
+        "caption": "Cuanto más intenso el color, más calor surge en ese lugar. Los anillos son el campo magnético, que cambia de sentido muchos miles de veces por segundo. El fondo no está dibujado a escala.",
+        "metal": "Fondo de la sartén de",
+        "metals": {
+          "steel": "Acero",
+          "magnetic": "Acero inoxidable magnético",
+          "stainless": "Acero inoxidable no magnético",
+          "aluminium": "Aluminio",
+          "copper": "Cobre"
+        },
+        "foil": "Fondo de papel de aluminio",
+        "thickness": "Grosor del fondo",
+        "thickness_hint": "Las marcas: el papel de aluminio, de 0,016 mm, y el fondo inicial, de 3 mm.",
+        "gap": "Distancia a la bobina",
+        "gap_hint": "A 5 mm la sartén está apoyada en el vidrio. Por encima, usted la levanta.",
+        "asked": "Potencia pedida",
+        "asked_hint": "Este calor debe surgir en la sartén. La cocina ajusta para ello su corriente, como máximo 30 A.",
+        "khz": "Frecuencia",
+        "khz_hint": "Cuántos miles de veces por segundo va y viene la corriente en la bobina. Lo habitual son unos 25 a 50 kHz.",
+        "pan_tile": "Calor en la sartén",
+        "coil_tile": "Calor en la bobina",
+        "share_tile": "Parte de la sartén",
+        "amps_tile": "Corriente en la bobina",
+        "skin_tile": "Profundidad de penetración",
+        "sheet_tile": "Resistencia de un cuadrado",
+        "ohm_tile": "Aporte a la bobina",
+        "boil_tile": "Tiempo hasta hervir",
+        "boil_note": "1 litro, sin pérdidas al aire",
+        "most": "la cocina no da más",
+        "status": {
+          "reached": "Con {{amps}} A en la bobina surgen en la sartén los {{pan}} W pedidos. La propia bobina se calienta con {{coil}} W.",
+          "limited": "La cocina da sus {{amps}} A completos y, aun así, en la sartén solo surgen {{pan}} W. En la bobina son {{coil}} W.",
+          "losing": "La cocina da sus {{amps}} A completos, pero la bobina se calienta a sí misma con {{coil}} W, más que la sartén con {{pan}} W. Una cocina real lo detecta y se apaga.",
+          "boils": "El agua hierve."
+        }
+      },
+      "model": {
+        "intro": "Por la bobina pasa una corriente que va y viene unas 24 000 veces por segundo. Con ella cambia el campo magnético. Un campo que cambia hace circular en cualquier metal corrientes en círculo, las llamadas corrientes parásitas. Calientan el metal por el que pasan. El vidrio no conduce la corriente, por eso en él no surge calor.",
+        "second_coil": "El fondo de la sartén actúa como una segunda bobina de una sola espira. Dos bobinas sin hilo entre ellas se ven también en:",
+        "skin": "Una corriente que cambia no ocupa todo el metal, sino que se apiña en el lado de la bobina. La profundidad de penetración δ dice más o menos el grosor de esa capa: ahí la corriente ha caído a algo más de un tercio. Un metal magnético hace la capa fina, uno buen conductor también, y una frecuencia más alta igualmente.",
+        "skin_numbers": "A 24 kHz son 0,11 mm en el acero de aquí y 0,55 mm en el aluminio, cinco veces más. El acero es magnético; el aluminio, no.",
+        "sheet": "La corriente pasa peor por una capa fina que por una gruesa. Eso se mide en un cuadrado del fondo; su tamaño no importa. En un fondo grueso cuenta la profundidad de penetración; en uno muy fino, el grosor del propio fondo.",
+        "sheet_numbers": "El acero tiene 2,09 mΩ; un fondo grueso de aluminio, 0,052 mΩ, una cuadragésima parte. El aluminio conduce unas ocho veces mejor que este acero, y la corriente tiene cinco veces más sitio.",
+        "heat": "La bobina nota la sartén como una resistencia añadida. Multiplicada por el cuadrado de la corriente, da el calor en la sartén. La misma corriente calienta también el hilo de cobre de la bobina. Cuanto mayor es el aporte de la sartén frente al del hilo, más calor acaba en ella.",
+        "heat_numbers": "El acero aporta 2,28 Ω; el aluminio, 0,118 Ω; el hilo de la bobina tiene 0,144 Ω. Por eso con el acero bastan 28,1 A para 1800 W, y el 94 por ciento del calor surge en la sartén. Con el aluminio, ni siquiera 30 A dan más de 106 W, y la bobina se lleva más, 129 W.",
+        "others": "Las corrientes parásitas no solo calientan, también frenan:",
+        "kitchen": "¿Gasta menos que una placa corriente? En mediciones de un instituto estadounidense de 2014, con dos aparatos de inducción llegó al agua del 75 al 78 por ciento de la energía. Con una resistencia en espiral descubierta fue el 83 por ciento bajo una olla grande y el 42 bajo una pequeña. El gas llegó al 35 y al 30 por ciento, aunque medido con aire más frío."
+      },
+      "computed": {
+        "system": "La página calcula a partir del campo magnético la resistencia que la sartén añade a la bobina. Después ajusta la corriente para que surja la potencia pedida, pero nunca por encima de 30 A. Con esa potencia, el agua se calienta imagen a imagen.",
+        "integral": "La fórmula es de Acero y otros (2020). Descompone el campo de la bobina en ondas de todas las anchuras. Las ondas estrechas se apagan pronto por encima de la bobina, por eso ayuda una distancia pequeña. S reúne las 25 espiras; φ dice qué hace el fondo con cada onda. La página calcula la suma en 200 pasos.",
+        "layer": "Así responde a una onda un fondo de grosor d. φ₁ vale para un fondo tan grueso como se quiera; la fracción que sigue, para lo que vuelve a salir por la cara superior.",
+        "between": "Entre grueso y fino, esta fórmula vale para la resistencia de un cuadrado y para la curva de la corriente. Está deducida aquí, para un campo que solo viene de abajo.",
+        "chosen": "La bobina es la del cálculo de Acero: 25 espiras entre 25 y 75 mm de radio, 5 mm por debajo de la sartén. Elegidos para esta página son el límite de 30 A, el litro de agua y los 1800 W. Los valores de los metales están en una tabla de Wikipedia; el del cobre tiene allí una errata de un factor diez.",
+        "left_out": "Faltan el núcleo magnético bajo la bobina, que refuerza su campo, y el calor de imantar el acero una y otra vez; según Wikipedia, es menos de una décima parte. El acero real se deja imantar peor en campos intensos; aquí es siempre igual. A alta frecuencia, los hilos de la bobina se calientan además por su cuenta; también eso falta, igual que las pérdidas de la electrónica y del agua hacia el aire."
+      },
+      "sweet": {
+        "trick": "¿Por qué el aluminio apenas se calienta? A menudo se dice que porque no es magnético. Es solo la mitad de la respuesta. Sencillamente conduce demasiado bien: la corriente encuentra tanto sitio que apenas halla resistencia. Con la misma corriente en la bobina, la sartén de acero recibe 19 veces más calor.",
+        "foil": "Si se le quita el sitio a la corriente, también el aluminio calienta. En este modelo, un fondo de papel de aluminio de 0,016 mm aporta 2,73 Ω, más que el acero. Aún más fino no siempre es mejor: por debajo de 0,009 mm pasa muy poca corriente. No es un experimento para casa: los fabricantes prohíben el papel de aluminio sobre la placa, puede fundirse.",
+        "steel": "El acero se hace él mismo su capa fina, porque es magnético. Por eso su fondo puede ser grueso. Una frecuencia más alta también ayuda al aluminio: a 100 kHz recibe en este modelo 219 W en vez de 106. Hay cocinas que así calientan también aluminio y cobre."
+      },
+      "symbols": {
+        "delta": "profundidad de penetración: hasta ahí la corriente cae a algo más de un tercio",
+        "rho": "resistividad del metal: lo mal que conduce",
+        "mur": "cuántas veces más fuerte se hace el campo magnético en el metal que en el espacio vacío: 200 en el acero, 1 en el aluminio",
+        "mu0": "constante magnética, 4π · 10⁻⁷",
+        "omega": "frecuencia angular: 2π por la frecuencia",
+        "f": "frecuencia de la corriente en la bobina",
+        "Rs": "resistencia de un cuadrado del fondo, de borde a borde",
+        "d": "grosor del fondo",
+        "P": "calor que surge en la sartén cada segundo",
+        "I": "corriente en la bobina (valor eficaz)",
+        "Rpan": "resistencia que la sartén añade a la bobina",
+        "Rcoil": "resistencia del hilo de cobre de la bobina",
+        "eta": "parte del calor que surge en la sartén",
+        "z": "distancia de la bobina al fondo de la sartén",
+        "ai": "radio de la espira i",
+        "beta": "lo estrechas que son las ondas en que se descompone el campo",
+        "J1": "función de Bessel: el patrón de ondas de un anillo",
+        "phi": "respuesta del fondo a una onda",
+        "j": "la unidad imaginaria: desplaza una oscilación un cuarto de su periodo",
+        "phi1": "respuesta de un fondo tan grueso como se quiera",
+        "kappa": "la rapidez con que una onda se apaga en el metal",
+        "gamma": "la rapidez con que el campo se apaga y se desfasa en el metal",
+        "x": "altura dentro del fondo, desde la cara inferior",
+        "J": "densidad de corriente: corriente por cada metro cuadrado de sección"
+      }
+    },
+    "checks": {
+      "cases": {
+        "inductionhob": {
+          "skin": {
+            "title": "Hasta dónde llega la corriente en el aluminio",
+            "setting": "Fondo de aluminio, 24 kHz.",
+            "reads": "La tabla de Wikipedia, según Moreland (1973): 0,022 pulgadas, es decir, 0,559 mm.",
+            "why": "Comprueba la fórmula de la profundidad de penetración: 0,548 mm. La tabla redondea a una milésima de pulgada; se admite esa desviación."
+          },
+          "square": {
+            "title": "Un cuadrado de acero inoxidable magnético",
+            "setting": "Fondo de acero inoxidable magnético de 3 mm, 24 kHz.",
+            "reads": "La misma tabla: 3,5 mΩ para el acero inoxidable 432.",
+            "why": "Comprueba la resistencia de un fondo grueso: 3,43 mΩ. La tabla redondea; se admite un tres por ciento."
+          },
+          "foil": {
+            "title": "Un fondo de papel de aluminio",
+            "setting": "Fondo de aluminio de 0,016 mm, 24 kHz.",
+            "reads": "Wikipedia: si el metal es más fino que la profundidad de penetración, cuenta su grosor. El papel de aluminio suele tener 0,016 mm.",
+            "why": "Comprueba el fondo fino: 1,78 mΩ, 34 veces más que con 3 mm."
+          },
+          "coil": {
+            "title": "Cuánto se calienta la bobina",
+            "setting": "Sartén de aluminio; la cocina da sus 30 A completos.",
+            "reads": "Acero y otros (2020): la resistencia de una bobina de 25 espiras con 30 hilos finos.",
+            "why": "Comprueba el calor que pierde la propia cocina: 129,3 W."
+          },
+          "pan": {
+            "title": "Lo que aporta la sartén de acero",
+            "setting": "Fondo de acero de 3 mm, a 5 mm de la bobina, 24 kHz.",
+            "reads": "Acero y otros (2020), ecuaciones 2 a 5.",
+            "why": "Calcula la integral por segunda vez, en otros puntos y con otros pasos: 2,277 Ω."
+          },
+          "boil": {
+            "title": "Un litro hasta hervir",
+            "setting": "Sartén de acero, 1800 W, un litro de agua a 20 °C.",
+            "reads": "Wikipedia: un kilogramo de agua necesita unos 4184 J para un grado.",
+            "why": "Comprueba el tiempo hasta hervir, sin pérdidas al aire: 186 s.",
+            "step": "Para 80 grados, un litro necesita 334 720 J. Con 1800 J por segundo, eso dura 186 s."
+          }
+        }
+      },
+      "symbols": {
+        "inductionhob_delta": "profundidad de penetración: hasta ahí la corriente cae a algo más de un tercio",
+        "inductionhob_rho": "resistividad del metal: lo mal que conduce",
+        "inductionhob_omega": "frecuencia angular: 2π por la frecuencia",
+        "inductionhob_mu0": "constante magnética, 4π · 10⁻⁷",
+        "inductionhob_mur": "cuántas veces más fuerte se hace el campo magnético en el metal que en el espacio vacío: 200 en el acero, 1 en el aluminio",
+        "inductionhob_Rs": "resistencia de un cuadrado del fondo, de borde a borde",
+        "inductionhob_d": "grosor del fondo",
+        "inductionhob_I": "corriente en la bobina (valor eficaz)",
+        "inductionhob_Rpan": "resistencia que la sartén añade a la bobina",
+        "inductionhob_phi": "respuesta del fondo a una onda",
+        "inductionhob_z": "distancia de la bobina al fondo de la sartén",
+        "inductionhob_ai": "radio de la espira i",
+        "inductionhob_J1": "función de Bessel: el patrón de ondas de un anillo",
+        "inductionhob_beta": "lo estrechas que son las ondas en que se descompone el campo",
+        "inductionhob_P": "calor que surge en la sartén cada segundo",
+        "inductionhob_Pcoil": "calor que surge en la bobina cada segundo",
+        "inductionhob_n": "número de espiras: 25",
+        "inductionhob_l": "longitud media de una espira",
+        "inductionhob_ns": "número de hilos finos en el cable de la bobina: 30",
+        "inductionhob_sigma": "conductividad del cobre",
+        "inductionhob_rs": "radio de un hilo fino: 0,1 mm",
+        "inductionhob_t": "tiempo hasta hervir",
+        "inductionhob_m": "masa del agua: 1 kg",
+        "inductionhob_c": "calor que calienta un kilogramo de agua un grado",
+        "inductionhob_dT": "calentamiento, de 20 a 100 °C"
+      }
+    }
+  }
+}

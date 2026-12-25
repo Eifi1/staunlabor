@@ -1,0 +1,201 @@
+{
+  "experiments": {
+    "bone": {
+      "at": {
+        "rod": "A metal rod sticks out of a box. A loudspeaker inside makes it tremble with the music, yet whoever stands beside it hears almost nothing.",
+        "bite": "Bite on the end of the rod: the music is suddenly loud, right inside your head. Cover your ears as well, and the low notes above all grow louder still.",
+        "why": "The rod moves by fractions of a micrometre. Its small end hardly pushes the air, but through the teeth it shakes the whole skull, and the inner ear shakes with it."
+      },
+      "view_scene": "The box with the rod and a head that listens or bites, with the level above the threshold of hearing",
+      "view_chart": "The level above the threshold of hearing at every tone, through the air, through the teeth and with the ears plugged",
+      "view_trick": "The share of a sound wave that passes from one material into another, over the ratio of their impedances",
+      "scene": {
+        "speaker": "Loudspeaker",
+        "above": "above the threshold of hearing",
+        "below": "below the threshold of hearing",
+        "at": "at the threshold of hearing"
+      },
+      "chart": {
+        "caption": "How far each way lies above the threshold of hearing, at every tone of the page, for the rod as you set it. Dashed, the threshold; the vertical line, your tone.",
+        "threshold": "Threshold",
+        "air": "Air",
+        "teeth": "Teeth",
+        "plugged": "Ears plugged",
+        "axis_f": "Tone (Hz)",
+        "axis_db": "dB above the threshold"
+      },
+      "trick": {
+        "caption": "Which share of a sound wave passes from one material into another, in dB, over the ratio of their impedances: all of it when they are equal, less and less the further apart they are. Marked: steel into water, air into water, steel into air.",
+        "steel_water": "Steel → water",
+        "air_water": "Air → water",
+        "steel_air": "Steel → air",
+        "axis_ratio": "Ratio of the impedances",
+        "axis_db": "passed (dB)"
+      },
+      "play": {
+        "title": "Listen and bite",
+        "hint": "Choose the way to the ear: through the air, through the teeth biting the rod, or that with the ears plugged. “Just audible” sets the rod's motion so that the chosen way lies exactly at the threshold of hearing.",
+        "just": "Just audible",
+        "way": "Way to the ear",
+        "ways": {
+          "air": "Air",
+          "teeth": "Teeth",
+          "plugged": "Ears plugged"
+        },
+        "paths": {
+          "air": "Through the air",
+          "teeth": "Through the teeth",
+          "plugged": "Through the teeth, ears plugged"
+        },
+        "frequency": "Tone",
+        "frequency_hint": "The pitch the rod vibrates at. The tables of the thresholds of hearing run from 250 to 4000 Hz. Marks: 500 Hz, as on this page, and 1000 Hz.",
+        "amplitude": "Motion of the rod's end",
+        "amplitude_hint": "How far the end of the rod moves back and forth, in nanometres, millionths of a millimetre. The mark: 100 nm, as on this page.",
+        "diameter": "Thickness of the rod",
+        "diameter_hint": "The thicker the end, the more air it pushes; to the teeth it makes no difference. The mark: 8 mm.",
+        "distance": "Distance to the ear",
+        "distance_hint": "How far your ear is from the end of the rod when you listen through the air. The mark: 30 cm.",
+        "caption": "On the left the box with the loudspeaker and the rod, on the right your head: at a distance when you listen through the air, the rings strong where the sound is heard; biting, with the way to the inner ear dashed; with a plug when the ears are plugged. Top right, the level above or below the threshold of hearing.",
+        "status": {
+          "air_quiet": "At {{cm}} cm, {{spl}} dB arrive, {{margin}} dB below the threshold of hearing: you hear nothing.",
+          "air_heard": "At {{cm}} cm, {{spl}} dB arrive, {{margin}} dB above the threshold of hearing: you hear the rod.",
+          "teeth_quiet": "Through the teeth the rod pushes with {{force}} N, {{margin}} dB below the threshold of hearing: nothing to hear yet.",
+          "teeth_heard": "Through the teeth the rod pushes the skull with {{force}} N: {{margin}} dB above the threshold of hearing.",
+          "plugged_quiet": "The plugged ears add {{occlusion}} dB, yet it stays {{margin}} dB below the threshold of hearing.",
+          "plugged_heard": "The plugged ears add {{occlusion}} dB: {{margin}} dB above the threshold of hearing.",
+          "just": "Right at the threshold of hearing: by this way the rod is just audible."
+        },
+        "spl_tile": "Sound at the ear",
+        "force_tile": "Force on the teeth",
+        "air_tile": "Air, above threshold",
+        "teeth_tile": "Teeth, above threshold",
+        "plugged_tile": "Ears plugged, above threshold",
+        "air_nm_tile": "Heard in the air from",
+        "teeth_nm_tile": "Heard through the teeth from",
+        "power_tile": "Power into the air"
+      },
+      "model": {
+        "intro": "The page compares three ways from the rod to the inner ear, each as a level above its threshold of hearing: through the air to an ear some way off, through the teeth biting the rod, and that with the ears plugged. The loudspeaker holds the rod's motion, whatever presses on it.",
+        "air_intro": "The end of the rod is a small disc that pushes the air in front of it back and forth. Small against the wavelength, it acts as a simple spherical source (Leach): the sound pressure grows with the frequency and with the air the end moves each second, and falls with the distance.",
+        "source": "The sound pressure at the distance r is the angular frequency times the air's density times the volume flow moved, divided by 4π·r; the volume flow is the end's area times its speed, as a root mean square.",
+        "air_level": "The level is twenty times the common logarithm of the pressure over 20 µPa. Subtracted is the threshold of hearing of ISO 389-7 for pure tones, heard with both ears from the front, read between the entries of its table.",
+        "air_numbers": "The rod on this page is 8 mm thick, its end moving by 100 nm at 500 Hz. At 30 cm, −5.0 dB arrive; the threshold of hearing there is 4.4 dB: 9.4 dB below it, nothing to hear.",
+        "power": "The power the end sends into the air grows with the square of the wavenumber and of the volume flow (Wikibooks, for a small sphere). Here it is 0.34 pW, millionths of a millionth of a watt.",
+        "teeth_intro": "Bite on the rod, and the head has to move with it. It pushes back with its mechanical impedance, the force over the speed. For the skull, Håkansson and colleagues (2020) measured it through bone anchors, the median 1931 N·s/m at 250 Hz and still 119 N·s/m at 4 kHz. The page takes the teeth as the skull itself. The threshold is the force ISO 389-3 gives for the bone behind the ear; at the teeth it is much the same below 1 kHz (Stenfelt and Håkansson, 1999).",
+        "teeth": "The force is the skull's impedance times the rod's speed. Its level is twenty times the common logarithm of the force over 1 µN, and subtracted is the threshold force of ISO 389-3, read between the entries of its table.",
+        "teeth_numbers": "At 500 Hz the skull pushes back with 743 N·s/m: the rod pushes with 0.165 N, 104.4 dB over 1 µN; the threshold is 58.0 dB, 46.4 dB below. So the teeth are 55.8 dB ahead of the air: through the air the rod would have to move 616 times as far to be just heard.",
+        "plug_intro": "Plugged ears make the sound from the bone louder, the low notes above all: the walls of the ear canal vibrate along and send sound into it, and the plug keeps it in (Wikipedia, “Occlusion effect”). Aazh and colleagues (2005) found 27.1 dB more at 250 Hz and 4.7 dB at 2 kHz (as given by Wang, Stenfelt and colleagues, 2022). The page draws a straight line between the two in the logarithm of the frequency until it reaches naught at 3.09 kHz; above, nothing.",
+        "plug": "With the ears plugged, the occlusion effect O(f) is added to the level through the teeth: 27.1 dB at 250 Hz, 7.47 dB less each octave, never below naught.",
+        "plug_numbers": "At 500 Hz that is 19.6 dB: 66.0 dB above the threshold of hearing.",
+        "media_intro": "Behind it is the impedance, how easily a material gives way to a sound wave: the density times the speed of sound. Where a wave meets a material of another impedance, most of it is thrown back (Moore).",
+        "media": "The share of the intensity that passes is four times the product of the two impedances divided by the square of their sum: all of it when they are equal, less and less the further apart they are, the same either way.",
+        "media_numbers": "Air at 20 °C has 413.3 Pa·s/m, water 1.48 MPa·s/m and soft tissue about as much (Physclips): from air into water 0.112 % passes, 29.5 dB less. Steel, 7700 kg/m³ at 6000 m/s (Wikipedia), gives the air 0.0036 %, 44.5 dB less, and water 12 %."
+      },
+      "computed": {
+        "system": "Nothing here changes with time: the page works closed formulas, the same in the browser as in the engine. The thresholds of hearing and the impedance come from tables; between two entries the page reads along a straight line in the logarithm of the frequency, the impedance in the logarithm of its value too.",
+        "between": "A table's value y between the entries at f_k and f_k+1 lies on the straight line in the logarithm of the frequency. Since every level grows by 20 dB for each tenfold motion, the motion that makes a way just audible is the one set times 10 to the power of minus a twentieth of its level above the threshold.",
+        "numbers": "At 1 kHz the rod on this page is heard through the air at 30 cm from a motion of 58.8 nm, through the teeth from 0.088 nm, 666 times less. The small end carries high notes better into the air: at 4 kHz the page's rod is heard there too, 36.5 dB above the threshold.",
+        "left_out": "Left out: the loudspeaker giving way as the head presses on the rod; the rod's resonances and the sound its sides and the box send out; the teeth's own give and the pressure of the bite; echoes and noise in the room, which hides quiet sounds (a museum is never still); a plug damping the way through the air too (plugged, the page shows the bone alone); the few dB between one ear and two. The elbow on the rod with a finger in the ear is not worked out: no source was found for it."
+      },
+      "sweet": {
+        "trick": "Sound passes from one material into another only where both give way alike, where their impedances match. Steel and air do not: the air simply slips aside from the rod's small end instead of being squeezed. The head does not slip aside. Bite, and the rod shakes the skull, and the inner ear, which sits in the skull, shakes with it. The other way round, sound from the air hardly enters the head: that is why the ear needs the middle ear, and why bone conduction is otherwise the weaker way (Stenfelt and Goode, 2005).",
+        "numbers": "In the picture: from the rod's steel into the air 0.0036 % of a wave would pass, from air into water 0.112 %, from steel into water as much as 12 %."
+      },
+      "symbols": {
+        "p": "sound pressure at the ear, root mean square",
+        "omega": "angular frequency, 2π·f",
+        "rho0": "density of the air, 1.2041 kg/m³ at 20 °C",
+        "U": "volume flow the end moves",
+        "r": "distance from the rod's end to the ear",
+        "a": "radius of the rod",
+        "v": "speed of the rod's end, root mean square",
+        "d": "how far the end moves back and forth",
+        "Lp": "sound pressure level",
+        "Tf": "threshold of hearing in the air (ISO 389-7)",
+        "f": "frequency of the tone",
+        "dL": "level above the threshold of hearing",
+        "W": "power going into the air",
+        "c": "speed of sound in the air, 343.21 m/s",
+        "k": "wavenumber",
+        "F": "force on the teeth, root mean square",
+        "Z": "mechanical impedance of the skull",
+        "LF": "force level",
+        "retfl": "threshold force at the bone (ISO 389-3)",
+        "O": "occlusion effect, what plugged ears add",
+        "T": "share of the intensity that passes",
+        "Z12": "impedances of the two materials",
+        "rho": "density of a material",
+        "y": "a table's value: threshold of hearing or threshold force",
+        "fk": "frequencies of the neighbouring entries",
+        "dstar": "motion that makes a way just audible"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bone": {
+          "air_heard": {
+            "title": "Just heard in the air: 58.8 nm",
+            "setting": "The page's rod at 1 kHz, 8 mm thick, the ear 30 cm off, through the air; its motion set so that it is just heard.",
+            "reads": "Leach (Wikibooks): with ka below ½, a small radiator acts as a simple spherical source, p = ω·ρ₀·U₀/(4π·r). Wikipedia: air at 20 °C has a density of 1.2041 kg/m³. ISO 389-7: the threshold of hearing for pure tones, heard with both ears from the front, is 2.4 dB at 1000 Hz.",
+            "why": "Checks the motion from which the page hears the rod in the air: 2.4 dB over 20 µPa is 26.4 µPa; at 30 cm that takes a volume flow of 1.31·10⁻⁸ m³/s, on the 8 mm end 0.261 mm/s: 58.8 nm back and forth. Allowed: 10⁻⁹."
+          },
+          "teeth_heard": {
+            "title": "Just heard through the teeth: 0.0883 nm",
+            "setting": "The page's rod at 1 kHz, bitten; its motion set so that it is just heard.",
+            "reads": "ISO 389-3: the threshold force at the bone behind the ear is 42.5 dB over 1 µN at 1000 Hz. Håkansson and colleagues: the mechanical impedance is the force over the speed; at the skull its median at 1 kHz is 340 N·s/m. Stenfelt and Håkansson: the teeth and the bone behind the ear are about equally sensitive below 1 kHz.",
+            "why": "Checks the motion from which the page hears the rod through the teeth: 42.5 dB over 1 µN is 133 µN; against 340 N·s/m that is 0.392 µm/s: 0.0883 nm back and forth. Allowed: 10⁻⁹."
+          },
+          "occlusion": {
+            "title": "Ears plugged at 500 Hz: 19.63 dB more",
+            "setting": "The page's rod at 500 Hz, bitten, the ears plugged.",
+            "reads": "Wang, Stenfelt and colleagues after Aazh and colleagues: with the ear canal closed, sound from the bone grows 27.1 dB louder at 0.25 kHz and 4.7 dB at 2.0 kHz. ISO 389-3: because of this effect a plug goes into the ear only above 2000 Hz. Wikipedia: at low frequencies, with the ear canal closed, the sound its walls send out dominates.",
+            "why": "Checks what the page adds for plugged ears at 500 Hz against the straight line between the two points, by hand. Allowed: 10⁻¹².",
+            "step": "No source gives a value between the two points. The page draws a straight line in the logarithm of the frequency: 22.4 dB over three octaves is 7.47 dB an octave, so 27.1 − 7.47 = 19.63 dB at 500 Hz, an octave above 250 Hz."
+          },
+          "power": {
+            "title": "Into the air: 0.343 pW",
+            "setting": "The page's rod at 500 Hz, through the air.",
+            "reads": "Wikibooks (aeroacoustics): a vibrating sphere of radius a with the volume flow Q radiates W = Q²·k²·Z₀/(4π·(1 + k²·a²)). Leach: a radiator with ka below ½ acts as such a sphere.",
+            "why": "Checks the power the page sends into the air against a sphere of the rod's radius: Q = 1.12·10⁻⁸ m³/s, k·a = 0.0366, W = 3.43·10⁻¹³ W. The page leaves out 1 + k²·a² = 1.0013 and takes ρ₀·c = 413.26 for 413.3 Pa·s/m: 0.12 % more. Allowed: 0.5 %."
+          },
+          "air_water": {
+            "title": "From air into water: 0.112 %",
+            "setting": "The page's rod; the trick shows the share.",
+            "reads": "Moore: from a material of impedance Z₁ into one of Z₂ the share 4·Z₁·Z₂/(Z₁ + Z₂)² of the intensity passes; from air into water only about 4/3500, almost 30 dB less. Physclips: water has 1.48 MPa·s/m, soft tissue about as much. Wikipedia: air at 20 °C has 413.3 Pa·s/m.",
+            "why": "Checks the share the trick shows for air into water: 4 · 413.3 · 1.48·10⁶ / (1.48·10⁶ + 413.3)² = 0.001116, 29.5 dB less. Allowed: 10⁻¹²."
+          },
+          "steel_air": {
+            "title": "From steel into air: 0.0036 %",
+            "setting": "The page's rod; the trick shows the share.",
+            "reads": "Moore: the same formula. Wikipedia: a typical steel of 7700 kg/m³ carries pressure waves at 6000 m/s; its impedance is thus 46.2 MPa·s/m.",
+            "why": "Checks the share the trick shows for the rod's steel into the air: 4 · 46.2·10⁶ · 413.3 / (46.2·10⁶ + 413.3)² = 3.58·10⁻⁵, 44.5 dB less. Allowed: 10⁻¹²."
+          }
+        }
+      },
+      "symbols": {
+        "bone_p": "sound pressure at the ear",
+        "bone_omega": "angular frequency",
+        "bone_rho0": "density of the air",
+        "bone_U": "volume flow of the rod's end",
+        "bone_r": "distance to the ear",
+        "bone_a": "radius of the rod",
+        "bone_v": "speed of the rod's end",
+        "bone_d": "motion of the rod's end",
+        "bone_Tf": "threshold of hearing in the air (ISO 389-7)",
+        "bone_F": "force on the teeth",
+        "bone_Z": "mechanical impedance of the skull",
+        "bone_retfl": "threshold force (ISO 389-3)",
+        "bone_O": "occlusion effect",
+        "bone_f": "frequency",
+        "bone_W": "power into the air",
+        "bone_Q": "volume flow",
+        "bone_k": "wavenumber",
+        "bone_Z0": "impedance of the air",
+        "bone_c": "speed of sound",
+        "bone_T": "share of the intensity passed",
+        "bone_Z12": "impedances of the two materials",
+        "bone_rho": "density"
+      }
+    }
+  }
+}

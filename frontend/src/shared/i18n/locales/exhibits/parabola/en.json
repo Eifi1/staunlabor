@@ -1,0 +1,142 @@
+{
+  "experiments": {
+    "parabola": {
+      "at": {
+        "vessel": "A round vessel of water stands on a turntable. As it turns, the water sinks in the middle and climbs the wall, the more the faster it turns.",
+        "dry": "For the default vessel – 30 cm across, filled 10 cm deep – the middle runs dry at 126 turns a minute."
+      },
+      "refused": "The water has to stand in the vessel: the depth of filling must be less than the vessel is high.",
+      "play": {
+        "title": "Turn the turntable",
+        "hint": "Set the speed. The vessel follows at once, the water takes its time – in fast motion you see it catch up.",
+        "stop": "Switch the turntable off",
+        "to_dry": "Exactly to a dry bottom: {{rpm}} rpm",
+        "frame": "View from above",
+        "frames": {
+          "outside": "From outside",
+          "turning": "Turning along"
+        },
+        "rate": "Turntable speed",
+        "rpm": "rpm",
+        "rate_hint": "Turns a minute.",
+        "spills": "This fast the water climbs over the rim: it spills.",
+        "water": "Water's speed",
+        "centre": "Height at the middle",
+        "rim": "Height at the rim",
+        "tau": "Spin-up time"
+      },
+      "views": {
+        "side": "The vessel cut through: the water under its hollowed surface, dashed its level at rest, and the focus of the bowl as a mirror",
+        "top": "The vessel from above: marks on the rim turn with the vessel, specks in the water with the water",
+        "side_caption": "Cut through, from the side",
+        "top_caption_outside": "From above, seen from outside",
+        "top_caption_turning": "From above, turning with the vessel: the specks show how far the water still lags"
+      },
+      "change": {
+        "title": "Change the exhibit",
+        "hint": "A wider vessel or less water runs dry sooner; a shallow one spills sooner.",
+        "radius": "Radius of the vessel",
+        "fill": "Depth at rest",
+        "height": "Height of the vessel"
+      },
+      "model": {
+        "intro": "When the water turns with the vessel as one body, its surface everywhere stands square to gravity and the centrifugal pull together. The centrifugal pull grows with the distance from the axis, so the surface grows steeper outwards.",
+        "surface": "That makes a paraboloid: the height grows with the square of the distance from the axis.",
+        "volume": "The water stays the same. So the middle sinks by exactly as much as the rim rises: by ω²R²/(4g).",
+        "dry": "From this speed on the middle touches the bottom. Faster, a dry patch opens there and grows with the speed."
+      },
+      "symbols": {
+        "z": "the surface's height above the bottom",
+        "r": "the distance from the axis",
+        "z0": "the height at the middle",
+        "omega": "the angular velocity: 2π times the turns a second",
+        "g": "gravitational acceleration, 9.81 m/s²",
+        "h": "the depth at rest",
+        "radius": "the vessel's radius",
+        "dry": "the angular velocity at which the middle runs dry",
+        "f": "the focal length of the bowl as a mirror"
+      },
+      "sweet": {
+        "equal": "At {{rpm}} turns a minute the middle sinks by {{drop}} cm – and the rim rises by exactly as much. The two lines part symmetrically until the middle reaches the bottom.",
+        "dry": "The middle is dry: from {{rpm}} turns a minute the water stands in a ring only.",
+        "mirror": "A turning bowl of a liquid that reflects is a telescope's mirror: light coming straight down meets at the focus. The speed sets the focal length – one turn in 8.5 s puts it 9 m up.",
+        "spin_up": "Switch the turntable on from rest to this speed, and the water takes about {{tau}} s to reach two thirds of it:"
+      },
+      "chart": {
+        "rim": "Height at the rim",
+        "centre": "Height at the middle",
+        "height": "Height",
+        "rate": "Speed",
+        "you": "Now",
+        "vessel": "Turntable",
+        "time": "Time"
+      },
+      "figures": {
+        "dry": "Dry from",
+        "spill": "Spills from",
+        "focus": "Focal length"
+      },
+      "computed": {
+        "system": "How long the water takes to follow the vessel: the bottom drags it along through a thin boundary layer (after Greenspan and Howard, one Ekman layer at the bottom). The page lets the water's speed follow the vessel's over this time, about half a minute for the default vessel, and draws the surface as if the water turned as one body. That is a model of how long it takes, not of the flow meanwhile.",
+        "omega_v": "the vessel's angular velocity",
+        "tau": "the spin-up time",
+        "nu": "the water's viscosity, 10⁻⁶ m²/s",
+        "big_omega": "the larger of the two angular velocities"
+      }
+    },
+    "checks": {
+      "cases": {
+        "parabola": {
+          "centre": {
+            "title": "The middle sinks",
+            "setting": "Vessel Ø 30 cm, 30 cm high, filled 10 cm deep; turntable at 90 turns a minute.",
+            "reads": "Water turning as one body has a paraboloid for its surface. As the water does not become more, the middle sinks ω²R²/(4g) below the depth at rest.",
+            "why": "Checks the shape and the volume together: 4.91 cm of the 10 cm of water are left at the middle."
+          },
+          "dry_rate": {
+            "title": "When the middle runs dry",
+            "setting": "The same vessel; turntable at 126 turns a minute, just short of the limit.",
+            "reads": "The middle reaches the bottom once it has sunk by the whole depth at rest: at ω₁ = (2/R)·√(h·g).",
+            "why": "Checks the limit at which the page turns from a bowl to a ring: ω₁ = 13.20 a second, 126.1 turns a minute."
+          },
+          "dry_rim": {
+            "title": "Dry in the middle: the rim",
+            "setting": "The same vessel; turntable at 160 turns a minute, past the limit of 126.",
+            "reads": "With the middle dry, the water stands in a ring round a dry patch of radius δ. The surface is the same paraboloid, set lower; at the wall it stands α·(R² − δ²) high.",
+            "why": "Checks the page's second case, where the dry patch, not the depth at the middle, keeps the volume: 25.38 cm at the rim. The page computes R·ω·√(h/g), the way here goes through δ; the two meet but for rounding.",
+            "step": "The source gives the dry patch's radius δ and the surface z = α·(r² − δ²); at the wall r = R."
+          },
+          "mirror": {
+            "title": "The bowl as a mirror",
+            "setting": "The same vessel; turntable at 7 turns a minute, one turn in 8.6 s.",
+            "reads": "A dish that is D deep out to a distance r gathers light coming straight down at f = r²/(4D). The water has D = α·r², so f = 1/(4α) = g/(2ω²), whatever the vessel's size.",
+            "why": "Checks the focal length the page shows: 9.13 m above the bowl's lowest point."
+          },
+          "spin_up": {
+            "title": "The water lags behind",
+            "setting": "The same vessel; turntable switched from rest to 90 turns a minute, the water at rest. Read after one spin-up time, at the page's step of 10 ms.",
+            "reads": "The bottom drags the water along through a thin boundary layer. After the spin-up time τ = h/√(ν·ω_v) it still lacks the share 1/e of the vessel's speed.",
+            "why": "Checks the page's time loop and spin-up time: after 32.58 s the water turns at 63.2 % of the vessel's speed, 56.9 of 90 turns a minute.",
+            "step": "The source does a closed cylinder 2L high, with one Ekman layer at the bottom and one at the top. By symmetry its middle plane carries no shear, as a flat free surface does: water h deep is the lower half, L = h. The source does small changes; the page lets large ones lag the same way, with Ω the larger of the two speeds."
+          }
+        }
+      },
+      "symbols": {
+        "surface_height": "the surface's height above the bottom",
+        "axis_distance": "distance from the axis",
+        "steepness": "the paraboloid's steepness",
+        "centre_depth": "the water's depth on the axis",
+        "vessel_rate": "the vessel's angular velocity",
+        "fill_depth": "the depth at rest",
+        "vessel_radius": "the vessel's radius",
+        "dry_rate": "the angular velocity at which the middle runs dry",
+        "rim_height": "the surface's height at the wall",
+        "dry_radius": "radius of the dry patch",
+        "focus": "focal length of the bowl as a mirror",
+        "dish_depth": "the bowl's depth out to the distance r",
+        "water_rate": "the water's angular velocity",
+        "nu": "the water's viscosity, 10⁻⁶ m²/s"
+      }
+    }
+  }
+}

@@ -9,6 +9,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/gps";
 import { ExhibitFrame } from "./exhibit-frame";
 import { GpsComputed, GpsModel, GpsTrick } from "./gps-sections";
 import { FixesView, SkyView } from "./gps-views";
@@ -93,6 +94,7 @@ export function GpsPage() {
   return (
     <ExhibitFrame
       exhibit="gps"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.gps.at.listen")}</p>

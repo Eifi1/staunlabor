@@ -1,6 +1,6 @@
 /**
  * Why the night is black, in the browser: the engine's free line of sight among trunks and stars
- * (`olbers_paradox.py`), ported function for function and held to it by `engine-cases.json`
+ * (`olbers_paradox.py`), ported function for function and held to it by `simulate/cases`
  * (`simulate.test.ts`). The page asks this file, not a route. What the model is, where its numbers come
  * from and what is left out stands in the engine's docstring.
  */

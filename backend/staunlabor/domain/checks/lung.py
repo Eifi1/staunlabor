@@ -14,7 +14,7 @@ was not read: its table is taken from two papers that reprint it. Murray 1926 an
 Hess 1914 were not read either.
 
 There is no time loop: the page draws the browser port (``simulate/lung.ts``), held
-to this engine by ``engine-cases.json``. The expected values are the sources'
+to this engine by ``simulate/cases``. The expected values are the sources'
 formulas worked by hand, never the engine's closed forms.
 """
 

@@ -1,0 +1,145 @@
+{
+  "experiments": {
+    "pianostretch": {
+      "at": {
+        "octave": "Deux touches du même nom, à une octave l’une de l’autre : la corde du haut devrait vibrer exactement deux fois plus vite que celle du bas. Réglée exactement ainsi, l’octave sonne agitée sur un piano. Elle bat, c’est-à-dire que le son devient tour à tour plus fort et plus faible.",
+        "tune": "Accordez la corde du haut une fois selon les nombres, une fois comme à l’oreille, et mettez le son. Qu’est-ce qui s’apaise, et quoi non ?"
+      },
+      "view_octave": "Cinq paires de partiels de deux cordes : à gauche leur écart, à droite deux secondes de leurs battements",
+      "view_keyboard": "Trois courbes le long du clavier : de combien chaque la (A), une fois accordé, est au-dessus ou au-dessous de sa place selon les nombres",
+      "view_partials": "De combien les dix premiers partiels des cordes A0 et A4 dépassent les multiples entiers",
+      "play": {
+        "title": "Accordez une octave",
+        "hint": "Choisissez selon quoi l’on accorde, ou élargissez l’octave vous-même. Observez les bandes.",
+        "tune": "Accorder",
+        "untune": "Retour à 2 : 1",
+        "strings": "Cordes",
+        "strings_grand": "piano à queue",
+        "strings_upright": "piano droit",
+        "strings_ideal": "sans raideur",
+        "rule": "Octave accordée",
+        "rule_numbers": "selon les nombres, 2 : 1",
+        "rule_first": "paire 2:1 calme",
+        "rule_second": "paire 4:2 calme",
+        "rule_tuner": "comme à l’oreille",
+        "key": "Touche du bas",
+        "key_hint": "Comptée depuis la gauche. A4 est la touche 49, à 440 Hz ; la corde du haut est celle de la touche douze places plus à droite. Les noms sont internationaux : A est la, B est si, C est do.",
+        "stretch": "Octave plus large que 2 : 1 de",
+        "stretch_hint": "En cents (ct), centièmes de demi-ton. La corde du bas reste où les nombres la placent ; celle du haut est accordée plus haut.",
+        "sound_hint": "Les deux cordes en son continu, les partiels plus faibles vers le haut : le n-ième a un n-ième de la force du premier, une hypothèse. Écoutez le son enfler et retomber.",
+        "upper": "Fondamental de la corde du haut",
+        "double": "Le double de celle du bas",
+        "second_partial": "Deuxième partiel de celle du bas",
+        "tuner_width": "Plus large, comme à l’oreille",
+        "caption": "Chaque ligne est une paire de partiels qui se rejoignent presque : 4:2 est le quatrième de la corde du bas et le deuxième de celle du haut. À gauche leur écart, foncé celui du bas, coloré celui du haut. À droite deux secondes : où la bande s’amincit, la paire est faible. Bande colorée : calme, moins d’un battement en 20 secondes. Barre grise : plus de 20 par seconde. Ligne pâle : au-delà de 20 000 Hz, inaudible.",
+        "keyboard_caption": "De combien de cents chaque A (la) dépasse sa place selon les nombres, ou reste au-dessous, quand on accorde octave par octave depuis A4. En gris : l’octave réglée plus haut.",
+        "status": {
+          "all": "Toutes les paires audibles sont calmes : cette octave est parfaitement tranquille.",
+          "some": "Calme : {{quiet}}. La paire qui bat le plus vite est {{fast}}, {{quickly}} fois par seconde.",
+          "none": "Aucune paire n’est calme. La plus lente est {{slow}}, avec {{slowly}} battements par seconde, la plus rapide {{fast}}, avec {{quickly}}."
+        }
+      },
+      "legend": {
+        "tuner": "comme à l’oreille, dans le modèle",
+        "second": "toujours la paire 4:2 calme",
+        "first": "toujours la paire 2:1 calme"
+      },
+      "sweet": {
+        "answer": "Parce que les cordes d’un piano sont raides. Le fil d’acier résiste à la flexion, et cela fait vibrer plus vite surtout les partiels élevés. Ils se trouvent donc un peu au-dessus du double, du triple, du quadruple du fondamental. Dans le modèle, le deuxième partiel de A4 a 880,9 Hz au lieu de 880. Un A5 d’exactement 880 Hz bat avec lui 0,9 fois par seconde. Cette paire ne se calme que si l’on accorde A5 plus haut.",
+        "caption": "De combien de cents les dix premiers partiels de deux cordes du piano à queue dépassent les multiples entiers, dans le modèle. Un demi-ton fait 100 cents.",
+        "compromise": "L’octave ne devient pourtant pas tout à fait calme. Chaque paire demande sa propre largeur : pour A4, la première 1,8 cent, la deuxième 3,6, la cinquième 15. Qui accorde à l’oreille cherche donc un compromis. Dans ce modèle, il se situe pour A4 entre les deux premières paires, et dans les graves vers des paires plus élevées.",
+        "sum": "Et les largeurs s’additionnent, car chaque octave s’accorde sur la précédente. Sur le piano à queue du modèle, le A le plus grave finit 13 cents trop bas et le plus aigu 25 cents trop haut, sur le piano droit 31 et 28. Sur de vrais instruments, jusqu’à une trentaine de cents de part et d’autre sont typiques. La ligne s’appelle courbe de Railsback, du nom du professeur de physique qui l’a mesurée le premier, dans les années 1930."
+      },
+      "model": {
+        "intro": "Le modèle ne connaît que deux cordes et leurs partiels. Il demande quels partiels se rejoignent presque, et combien de fois ils battent alors.",
+        "partials": "Partiel n d’une corde raide. Avec B = 0, ce seraient des multiples exacts. Comme n est au carré, ce sont les partiels élevés qui s’écartent le plus : le dixième de A4 est 59 cents trop haut, plus d’un demi demi-ton.",
+        "stiffness": "D’où vient B : un fil épais, court et peu tendu est raide. La formule vaut pour un fil nu. Les cordes graves doivent être lourdes ; on les entoure donc de cuivre au lieu de seulement épaissir le fil. La page ne calcule pas avec cette formule, elle prend B dans des mesures.",
+        "beats": "Le partiel 2ρ de la corde du bas est à côté du partiel ρ de celle du haut : le deuxième à côté du premier, le quatrième à côté du deuxième. Autant de hertz les séparent, autant de fois par seconde la paire bat.",
+        "width": "D’autant de cents l’octave doit être plus large que 2 : 1 pour que cette paire soit calme. 1200 cents font une octave. Chaque paire plus élevée en demande davantage : elles ne sont donc jamais toutes calmes à la fois tant que les cordes sont raides.",
+        "bass": "La première paire seule explique l’aigu, pas le grave : avec elle, le A le plus aigu du piano à queue serait 24 cents trop haut, mais le plus grave seulement 1,3 cent trop bas. Dans les notes graves, beaucoup de partiels sont forts, et des paires plus élevées comptent aussi quand on accorde.",
+        "ear": "L’oreille y contribue aussi. Lors d’une expérience (Jaatinen et Pätynen, 2022), des professionnels ont accordé des sons de piano artificiels dont les partiels étaient des multiples exacts. Quand les sons résonnaient ensemble, les octaves furent à peine élargies. Quand ils se succédaient, elles furent tout de même plus larges que 2 : 1. Le modèle n’en sait rien.",
+        "links": "Comment naissent les battements, et pourquoi les quintes d’un piano ne sont pas pures non plus :"
+      },
+      "computed": {
+        "intro": "Rien ne se déroule ici dans le temps ; chaque nombre découle aussitôt d’une formule. Les courbes des cordes et de l’oreille viennent d’une thèse de doctorat (François Rigaud, 2013), qui les a ajustées à des enregistrements de notes de piano isolées.",
+        "strings": "B le long du clavier ; m est le numéro de la touche plus 20, soit 69 pour A4. Une partie croît vers l’aigu, l’autre vers le grave. Pour le piano à queue, la partie grave a la pente −0,1239 et le départ −6,486, pour le piano droit −0,0864 et −6,336.",
+        "tuner": "Quelle paire on écoute en accordant : dans le grave une paire élevée, tout en haut la première ; les valeurs intermédiaires sont un compromis. κ, m₀ et α valent 3,470, 58,03 et 15,93 pour le piano à queue, 3,715, 56,59 et 25,15 pour le piano droit. C’est une courbe lissée ; les octaves isolées se dispersent nettement autour d’elle.",
+        "sum": "De combien une touche dépasse sa place selon les nombres : une octave plus haut, de la largeur de cette octave en plus. On part de A4 et l’on compte de même vers le bas.",
+        "pianos": "Le piano à queue est l’un des trois que la thèse tenait pour bien accordés, avec sa propre courbe. Le piano droit était désaccordé ; pour lui, la thèse prend la courbe moyenne des trois pianos à queue et propose ainsi un accord. Des cordes sans raideur n’existent pas ; avec elles, les nombres auraient raison.",
+        "left_out": "On laisse de côté que les cordes font bouger leur chevalet, que la plupart des touches ont plusieurs cordes, la force de chaque partiel et la façon dont il s’éteint. Et en accordant, on écoute aussi d’autres intervalles que l’octave. Chaque accord réel est donc un peu différent."
+      },
+      "symbols": {
+        "fn": "fréquence du partiel n",
+        "n": "numéro du partiel",
+        "F0": "fondamental de la même corde sans raideur",
+        "B": "indice de raideur de la corde",
+        "E": "module d’élasticité du fil",
+        "diameter": "diamètre du fil",
+        "T": "tension de la corde",
+        "L": "longueur vibrante",
+        "b": "battements de la paire par seconde",
+        "f2r": "partiel 2ρ de la corde du bas",
+        "fr": "partiel ρ de la corde du haut",
+        "rho": "numéro de la paire, 1 = 2:1, 2 = 4:2",
+        "s": "largeur au-delà de 2 : 1 qui calme la paire",
+        "Blow": "indice de raideur de la corde du bas",
+        "Bup": "indice de raideur de la corde du haut",
+        "m": "numéro de la touche plus 20",
+        "bassline": "pente et départ de la droite du grave",
+        "trebleline": "pente et départ de la droite de l’aigu",
+        "kappa": "de combien la paire est plus élevée dans l’extrême grave",
+        "m0": "milieu de la transition",
+        "alpha": "largeur de la transition",
+        "erf": "fonction d’erreur, un passage lisse de −1 à 1",
+        "d": "écart à la place selon les nombres",
+        "stuner": "largeur de cette octave au-delà de 2 : 1"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "pianostretch_B": "indice de raideur de la corde du bas",
+        "pianostretch_B2": "indice de raideur de la corde du haut",
+        "pianostretch_s": "largeur au-delà de 2 : 1 qui calme la paire",
+        "pianostretch_b": "battements de la paire par seconde",
+        "pianostretch_d": "écart à la place selon les nombres",
+        "pianostretch_f1": "fréquence de A4"
+      },
+      "cases": {
+        "pianostretch": {
+          "textbook": {
+            "title": "L’exemple du manuel : 1,3 cent",
+            "setting": "Piano à queue, touche 45 (F4), paire 2:1 calme.",
+            "reads": "De combien l’octave s’élargit quand la corde du haut rejoint le deuxième partiel de celle du bas.",
+            "why": "Vérifie la largeur de la première paire. Dans le modèle, la corde a B = 0,00049 au lieu des 0,0005 ronds de la source, qui arrondit aussi le résultat."
+          },
+          "fork": {
+            "title": "220 et 442 Hz : deux battements",
+            "setting": "Cordes sans raideur, touche 37 (A3), octave plus large de 7,85 cents.",
+            "reads": "Le deuxième partiel de la corde du bas a 440 Hz, celle du haut 442.",
+            "why": "Vérifie les battements dans le cas le plus simple, sans raideur."
+          },
+          "bass": {
+            "title": "Le A le plus grave : environ 30 cents trop bas",
+            "setting": "Piano droit, accordé comme à l’oreille de A4 à A0.",
+            "reads": "Quatre octaves, chacune un peu trop large, s’additionnent.",
+            "why": "Vérifie toute la chaîne vers le bas, l’extrémité gauche de la courbe. La source donne une valeur ronde et typique ; le modèle dit 30,7 cents, pour le piano à queue seulement 13."
+          },
+          "numbers": {
+            "title": "A4 et A5 selon les nombres : 0,94 battement",
+            "setting": "Piano à queue, touche 49 (A4), selon les nombres.",
+            "reads": "D’autant le deuxième partiel de A4 dépasse 880 Hz, la fréquence de A5.",
+            "why": "Vérifie qu’une octave exactement doublée bat sur des cordes raides.",
+            "step": "La source donne fₙ = n·F₀·√(1 + B·n²). Le deuxième partiel divisé par le premier vaut donc 2·√((1 + 4B)/(1 + B)). Avec B = 0,00071 tiré de sa courbe pour les cordes aiguës et 440 Hz pour le premier, il reste 0,94 Hz au-dessus de 880."
+          },
+          "four_two": {
+            "title": "Paire 4:2 calme : 3,6 cents",
+            "setting": "Piano à queue, touche 49 (A4), paire 4:2 calme.",
+            "reads": "De combien l’octave doit être plus large pour que le quatrième partiel du bas rejoigne le deuxième du haut.",
+            "why": "Vérifie que la deuxième paire demande environ deux fois plus que la première, avec ses 1,8 cent.",
+            "step": "L’équation 4.2 de la source avec ρ = 2 donne le rapport des fondamentaux sans raideur. Le premier partiel réel de chaque corde est plus haut du facteur √(1 + B) ; on obtient ainsi le rapport des premiers partiels, exprimé en cents."
+          }
+        }
+      }
+    }
+  }
+}

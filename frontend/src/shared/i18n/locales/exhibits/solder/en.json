@@ -1,0 +1,187 @@
+{
+  "experiments": {
+    "solder": {
+      "at": {
+        "crucible": "In the crucible are 100 grams of molten lead and tin at 350 °C. The melt cools. Lead alone begins to freeze at 327 °C, tin alone at 232 °C.",
+        "halt": "Mix the two in the right proportion and it happens later: with 62 % of tin everything stays liquid down to 182 °C in this model. Tables usually say 183 °C. There the thermometer stands still until the last of it is solid.",
+        "computed": "The crucible is computed. The temperatures follow from the energies of the two metals. How fast it cools is assumed."
+      },
+      "view_scene": "A crucible with a hundred grams of melt and crystals, beside it the phase diagram of lead and tin",
+      "view_curve": "The temperature in the crucible over time",
+      "view_ideal": "Where freezing begins, over the share of tin: computed, and by the simplest estimate",
+      "view_melting": "Four melting points compared",
+      "scene": {
+        "melt": "Melt",
+        "lead": "Lead crystals",
+        "tin": "Tin crystals",
+        "fine": "Fine mixture"
+      },
+      "chart": {
+        "melt": "liquid",
+        "paste": "paste",
+        "solid": "solid",
+        "lead": "lead only",
+        "tin": "tin only"
+      },
+      "curve": {
+        "axis": "minutes since the pouring",
+        "halt": "halt: {{n}} min",
+        "caption": "The cooling from 350 to 100 °C. Drawn thick: the halt, while the rest freezes. The dot is the moment in the crucible."
+      },
+      "ideal_view": {
+        "axis": "tin, % by weight",
+        "computed": "as the page computes it",
+        "estimate": "simplest estimate",
+        "caption": "Where the melt begins to freeze. Dashed: the estimate that knows only the metals’ melting points and heats of melting."
+      },
+      "melting_view": {
+        "lead": "Lead",
+        "tin": "Tin",
+        "lead_free": "Tin with a little silver and copper",
+        "both": "Tin and lead, 62 % tin",
+        "caption": "Where the melt freezes for good. Lead, tin and the two together from the model; the solder without lead as measured by the US standards institute NIST."
+      },
+      "play": {
+        "title": "The crucible cools",
+        "hint": "Choose the share of tin and start the cooling. When do crystals come, and where does the thermometer stand still?",
+        "tin": "Tin in the alloy",
+        "tin_hint": "Share of the weight; the rest is lead.",
+        "minutes": "Time since the pouring",
+        "minutes_hint": "The run shows it 30 times as fast.",
+        "caption": "On the left the crucible, a square for every gram; real crystals do not lie like that. On the right the phase diagram: dashed the share of tin, the large dot the temperature. In the paste the thick bar reaches from the crystals’ mixture to the melt’s.",
+        "begins_tile": "Freezing begins",
+        "ends_tile": "All solid from",
+        "melt_tile": "Still liquid",
+        "halt_tile": "Halt lasts",
+        "melt_tin_tile": "Tin in the melt",
+        "crystal_tin_tile": "Tin in the crystals",
+        "preset": {
+          "lead": "Lead",
+          "forty": "40 % tin",
+          "lowest": "62.1 % tin",
+          "tin": "Tin"
+        },
+        "status": {
+          "melt": "{{t}} °C: everything is liquid. Freezing begins at {{begins}} °C.",
+          "paste_lead": "{{t}} °C: a paste of {{crystals}} g of lead-rich crystals and {{melt}} g of melt.",
+          "paste_tin": "{{t}} °C: a paste of {{crystals}} g of tin-rich crystals and {{melt}} g of melt.",
+          "halt": "{{t}} °C, and the thermometer stands still until all is solid. {{melt}} g are still liquid.",
+          "solid": "{{t}} °C: all is solid. The last of it froze at {{ends}} °C."
+        }
+      },
+      "model": {
+        "intro": "As the melt cools, only part of it freezes at first. If it holds much lead, crystals of mostly lead form. The melt keeps the tin and grows richer in it; so it must get colder and colder for more crystals to come. If it holds much tin, the same happens with the roles swapped. That makes a paste. In the end whatever is left has the same mixture, with 62 % of tin: the eutectic. It freezes at 182 °C, all at one temperature. Here that holds from 19 to 96.5 % of tin; nearer to the pure metals all is solid before.",
+        "lever": "The lever rule: all the tin is either in the melt or in the crystals. From that follows how much of the weight is still liquid. The closer the alloy lies to the melt’s mixture, the more.",
+        "lever_numbers": "With 40 % of tin, freezing begins at 235 °C. When the paste reaches 182 °C, the melt holds 62.1 % of tin and the crystals 18.9 %. Of 100 g, 48.8 g are then still liquid.",
+        "halt": "This is how long the halt lasts: as it freezes, the rest gives off heat, just as much as the crucible loses to the room. So the temperature stays.",
+        "halt_numbers": "In the model the eutectic rest gives off 44.2 J per gram. We assume that the crucible loses 0.1 W for every degree it is warmer than the room. Then the thermometer stands still for 4.7 minutes with 62.1 % of tin, and for only 2.3 with 40 %. The other way round, the length of the halt tells how much melt was left; measured cooling curves are read that way too.",
+        "ideal": "Why an addition lowers the melting point is shown by the simplest estimate. x is the share of the melt’s atoms that belong to the metal that freezes. If it is less than 1, T is less than the melting point.",
+        "ideal_numbers": "Worked out for lead and for tin, the two lines cross at 35 % of tin and 80 °C. The alloy does not get that low. The estimate lets both metals freeze out pure and mix in the melt without any preference. By the data this page computes with, though, lead’s crystals take up to 19 % of tin, and in the melt the two mix reluctantly. So the estimate shows why the melting point falls, not how far."
+      },
+      "computed": {
+        "system": "The diagram is not copied but computed. The melt, the lead-rich and the tin-rich crystals each have an energy that depends on temperature and mixture. The numbers for it are in the solder database of the US standards institute NIST.",
+        "balance": "Melt and crystals last side by side when no atom gains by changing sides. That must hold for lead and for tin.",
+        "gibbs": "The energy of a mixture: that of the two metals, the gain from disorder, and what the two cost each other.",
+        "solved": "For every temperature Newton’s method finds the two mixtures that last side by side. Where the lines from both sides meet, the computer finds by halving. It finds 182.2 °C with 62.13 % of tin in the melt, 18.91 % and 96.59 % in the crystals, the same four numbers as NIST.",
+        "cooling": "The cooling: the crucible loses heat the faster, the warmer it is than the room.",
+        "steps": "The heat H of melt and crystals follows from the same energies. The computer goes down degree by degree and asks how long the crucible needs to lose the difference. K = 0.1 W/K and a room of 25 °C are assumed: all the minutes on this page hang on them, the temperatures and the grams at the halt do not.",
+        "left_out": "Left out: a real melt often cools a little below its freezing point before crystals come. Here the crystals always keep their mixture in balance with the melt; for that atoms would have to wander through the solid, and a casting leaves no time for it. So in reality rather more of the eutectic rest is left at the end. What still changes in the solid metal is missing too."
+      },
+      "sweet": {
+        "trick": "Because each of the two metals dilutes the other. In pure tin at 232 °C as many atoms leave the crystals as settle on them again. With lead in the melt, fewer tin atoms reach the tin’s crystals, but just as many go: the crystals melt. Only when it is colder do they last again. For lead’s crystals it is the tin that gets in the way.",
+        "both": "So more lead lowers the point at which tin’s crystals come, and more tin that of lead’s. At 62 % of tin the two lines meet, at 182 °C in the model. With these two metals it goes no lower. And only here does the solder turn solid at a single temperature, like a pure metal.",
+        "paste": "Any other mixture turns into a paste in between: with 60 % of tin only between 188 and 182 °C, with 40 % between 235 and 182 °C. In electronics that is a nuisance: if the joint moves while it is a paste, it may conduct badly afterwards. In joining pipes it was wanted: the paste could be shaped around the joint.",
+        "lead_free": "In the EU, lead has been restricted in most new consumer electronics since July 2006. Tin with a little silver and copper has often taken its place. There too the addition lowers the melting point, but only to 217 °C: 15 degrees below pure tin, 35 degrees above the solder with lead.",
+        "salt": "Salt does the same to ice:"
+      },
+      "symbols": {
+        "s": "the melt’s share of the weight",
+        "c": "tin in the alloy",
+        "cS": "tin in the melt",
+        "cK": "tin in the crystals",
+        "x": "a metal’s share of the atoms; in the energy G that of tin",
+        "dH": "heat of melting of the pure metal: lead 4774, tin 7029",
+        "R": "gas constant, 8.314",
+        "T": "temperature",
+        "Tm": "melting point of the pure metal: lead 600.6, tin 505.1",
+        "dt": "length of the halt",
+        "m": "weight of the alloy, 100 g",
+        "h": "heat a gram of the rest gives off as it freezes",
+        "K": "heat lost per degree above the room, 0.1 assumed",
+        "TE": "temperature of the halt, 182.2",
+        "TR": "temperature of the room, 25",
+        "mu": "chemical potential: energy per mole of i in the melt (S) and the crystals (K)",
+        "i": "the metal: lead (Pb) or tin (Sn)",
+        "G": "Gibbs energy per mole of the mixture",
+        "Gi": "the same for the pure metals in the same form",
+        "L": "what mixing costs, by the temperature",
+        "H": "heat in the crucible",
+        "t": "time since the pouring"
+      }
+    },
+    "checks": {
+      "cases": {
+        "solder": {
+          "lowest": {
+            "title": "The lowest melting point",
+            "setting": "62.1 % of tin, the moment the thermometer stops.",
+            "reads": "Wikipedia: 63/37, the eutectic solder, has the lowest melting point of all tin-lead alloys, 183 °C.",
+            "why": "Checks the computed temperature against the usual one. The page finds 182.2 °C, as NIST’s calculation does; that is 0.8 degrees less."
+          },
+          "crystals": {
+            "title": "Tin in the lead crystals",
+            "setting": "40 % of tin, the moment the halt begins.",
+            "reads": "NIST, Pb-Sn system: at 182.2 °C the lead-rich crystals hold 18.91 % of tin.",
+            "why": "Checks whether the page solves the balances rightly. Both compute with the same description of the metals."
+          },
+          "sixty": {
+            "title": "Solder with 60 % of tin",
+            "setting": "60 % of tin, just after the pouring.",
+            "reads": "Wikipedia: the solder 60/40 melts at 188 °C.",
+            "why": "Checks the line on which freezing begins, beside the lowest point. Below it the solder is still a paste, down to 182 °C."
+          },
+          "lever": {
+            "title": "How much is still liquid at the halt",
+            "setting": "40 % of tin, the moment the halt begins.",
+            "reads": "Wikipedia: the lever rule. NIST: 62.13 % of tin in the melt, 18.91 % in the crystals.",
+            "why": "Checks the grams in the crucible by hand.",
+            "step": "From the crystals to the alloy it is 40 − 18.91 = 21.09 percentage points, from the crystals to the melt 62.13 − 18.91 = 43.22. The melt’s share is 21.09/43.22; of 100 g that is 48.8 g."
+          },
+          "halt": {
+            "title": "Pure tin’s halt",
+            "setting": "Pure tin, the moment the halt begins.",
+            "reads": "Wikipedia: tin melts at 231.93 °C and takes 7.03 kJ/mol for it; a body loses heat in proportion to the difference in temperature; at the change of phase the temperature stays constant.",
+            "why": "Checks the time on the thermometer, for the assumed 0.1 W per degree.",
+            "step": "7030 J/mol over 118.71 g/mol is 59.2 J/g, so 5922 J for 100 g. The crucible is 206.93 degrees warmer than the room and loses 20.7 W. 5922 J over 20.7 W gives 286 s."
+          },
+          "ideal": {
+            "title": "Where the estimates cross",
+            "setting": "35.3 % of tin, just after the pouring. The estimate is in the picture below the experiment, not in the crucible.",
+            "reads": "Wikipedia: the formula for the ideal solution; tin 505.08 K and 7.03 kJ/mol, lead 600.61 K and 4.77 kJ/mol.",
+            "why": "Checks the simplest estimate with another source’s heats of melting. The alloy itself stays liquid only down to 182 °C, not to 80.",
+            "step": "Where the lines cross, both metals freeze out of the same melt. Then their shares of the atoms must add up to 1. At 353.4 K they are 0.487 for tin and 0.513 for lead; that is 80 °C."
+          }
+        }
+      },
+      "symbols": {
+        "solder_TE": "lowest melting point",
+        "solder_cK": "tin in the crystals",
+        "solder_cS": "tin in the melt",
+        "solder_c": "tin in the alloy",
+        "solder_dt": "length of the halt",
+        "solder_m": "weight of the alloy, 100 g",
+        "solder_h": "heat a gram of the rest gives off as it freezes",
+        "solder_K": "heat lost per degree above the room, 0.1 assumed",
+        "solder_TR": "temperature of the room, 25",
+        "solder_T": "temperature",
+        "solder_R": "gas constant, 8.314",
+        "solder_TS": "where freezing begins",
+        "solder_mS": "melt in the crucible",
+        "solder_Tm": "melting point of tin",
+        "solder_xi": "metal i’s share of the melt’s atoms",
+        "solder_dHi": "heat of melting of metal i",
+        "solder_Ti": "melting point of metal i"
+      }
+    }
+  }
+}

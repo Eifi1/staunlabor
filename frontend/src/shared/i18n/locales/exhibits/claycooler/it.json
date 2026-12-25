@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "claycooler": {
+      "at": {
+        "pots": "Un piccolo vaso di coccio sta dentro uno grande, con sabbia bagnata in mezzo. Nel piccolo ci sono verdure, e un panno bagnato copre entrambi. Non c’è nessuna spina.",
+        "play": "Versi acqua sulla sabbia e aspetti. Quanto si rinfrescano le verdure? E che cosa succede quando l’aria è umida?"
+      },
+      "view_scene": "Due vasi di coccio uno dentro l’altro, in sezione, con sabbia bagnata in mezzo e verdure dentro; dalla parete e dal panno sale vapore",
+      "view_chart": "Temperatura dell’aria, del vaso e delle verdure per 48 ore con un solo carico d’acqua",
+      "view_trick": "Temperatura del vaso bagnato dall’aria secca a quella umida, con vento debole e forte",
+      "scene": {
+        "hour": "dopo {{h}} h",
+        "air": "Aria",
+        "humidity": "Umidità",
+        "wind": "Vento",
+        "pot": "Vaso",
+        "food": "Verdure",
+        "water": "Acqua nella sabbia"
+      },
+      "chart": {
+        "up": "°C",
+        "hours": "ore",
+        "humidity": "umidità in %",
+        "air": "aria",
+        "pot": "vaso",
+        "food": "verdure",
+        "wet": "termometro bagnato",
+        "calm": "vaso, vento di 0,2 m/s",
+        "windy": "vaso, vento di 5 m/s",
+        "caption": "Un carico d’acqua, 48 ore. Finché la sabbia è bagnata il vaso resta fresco. Poi torna caldo come l’aria."
+      },
+      "play": {
+        "title": "Il vaso nel vaso",
+        "hint": "Lasci passare i due giorni. Poi confronti il deserto con il caldo umido.",
+        "caption": "I vasi in sezione. Più la sabbia è scura, più acqua contiene. Le linee ondulate sono acqua che evapora: più ce ne sono, più acqua se ne va.",
+        "desert": "Deserto",
+        "damp": "Caldo umido",
+        "mild": "Giorno d’estate",
+        "hour": "Tempo dall’annaffiatura",
+        "hour_hint": "All’inizio il vaso e le verdure sono caldi come l’aria.",
+        "air": "Temperatura dell’aria",
+        "air_hint": "Il vaso sta all’ombra, e le pareti intorno sono calde come l’aria. Nel modello non ci sono giorno e notte.",
+        "humidity": "Umidità dell’aria",
+        "humidity_hint": "Quanto vapore acqueo contiene l’aria, rispetto al massimo che può contenere a questa temperatura.",
+        "wind": "Vento",
+        "wind_hint": "Quanto veloce l’aria passa accanto al vaso. Al chiuso è spesso meno di 1 m/s; 5 m/s all’aperto sono una brezza tesa (forza 3).",
+        "water": "Acqua sulla sabbia",
+        "water_hint": "Si versa una sola volta, all’inizio.",
+        "status": {
+          "dry": "L’acqua è finita dall’ora {{dry}}. Il vaso torna caldo come l’aria; le verdure sono ora a {{food}} °C.",
+          "damp": "L’aria è troppo umida: evapora poco, e il vaso diventa al massimo {{drop}} °C più fresco dell’aria.",
+          "cooling": "L’acqua evapora e il vaso si raffredda. Le verdure sono ora a {{food}} °C e vanno verso {{pot}} °C finché la sabbia è bagnata.",
+          "cold": "Fresco: le verdure sono a {{food}} °C, cioè {{less}} °C meno dell’aria. Resta così finché la sabbia è bagnata."
+        },
+        "pot_tile": "Il vaso bagnato scende a",
+        "drop_tile": "Più fresco dell’aria di",
+        "wet_tile": "Termometro bagnato",
+        "litres_tile": "Acqua in un giorno",
+        "dry_tile": "La sabbia è asciutta dopo",
+        "lasts": "L’acqua dura più di 48 ore",
+        "coldest_tile": "Verdure più fresche",
+        "from_air_tile": "Calore dall’aria",
+        "from_walls_tile": "Calore irradiato dall’ambiente"
+      },
+      "model": {
+        "intro": "Per evaporare, l’acqua ha bisogno di calore. L’argilla bagnata glielo cede e si raffredda. Ma più si raffredda, più calore arriva da fuori e meno acqua evapora. A una certa temperatura le due cose si equivalgono. Lì il vaso si ferma.",
+        "balance": "A sinistra c’è il calore che l’acqua porta via evaporando. A destra ciò che arriva da fuori: il calore dell’aria che passa e la radiazione dell’ambiente.",
+        "balance_numbers": "Nel deserto della pagina, a 38 °C, 15 % di umidità e 0,5 m/s di vento, sono 27 W dall’aria e 31 W dalla radiazione. Insieme fanno evaporare 2,1 L d’acqua al giorno. Il vaso resta a 23,1 °C.",
+        "loss": "Quanto evapora dipende dal vapore: subito sopra l’argilla bagnata l’aria ne è piena, più lontano ne contiene meno. Più grande è la differenza, più in fretta l’acqua se ne va. Nell’aria umida è piccola.",
+        "loss_numbers": "A 30 °C e 85 % il vaso diventa solo 1,8 °C più fresco dell’aria; a 30 °C e 40 % sono 8,0 °C.",
+        "analogy": "La stessa aria porta calore al vaso e ne porta via il vapore. Perciò l’uno si ricava dall’altro: il doppio di calore vuol dire anche il doppio di vapore.",
+        "wet": "Nel modello il vaso non scende sotto un termometro bagnato. Nel deserto della pagina questo segna 19,0 °C. Lo stesso limite vale per una persona che suda:",
+        "measured": "I vasi veri raffreddano meno di questo modello. Nel Mali, nel 2017, dei ricercatori hanno misurato in questi doppi vasi in media giornaliera 6,7 °C meno che nell’aria, con meno del 40 % di umidità e medie giornaliere da 29 a 37 °C. Il modello darebbe 11,2 °C a 33 °C e 25 %. Alcuni vasi stavano al sole o in un angolo senza corrente d’aria. Inoltre il modello è bagnato dappertutto e non conosce tetti roventi.",
+        "cloth": "Il panno conta: nel calcolo più dettagliato dello stesso gruppo di ricerca, con un panno asciutto si perde il 72 % del raffreddamento.",
+        "milk": "Non è un frigorifero. Il MIT D-Lab scrive che questi raffreddatori non sono adatti a ciò che deve restare sempre sotto i 20 °C, come medicinali, carne e latticini. Pomodori, melanzane e verdure a foglia vi si conservano più a lungo, anche perché nel vaso è umido.",
+        "history": "Le giare porose che rinfrescano la loro acqua sono antichissime. Il vaso nel vaso con sabbia bagnata lo ha fatto conoscere negli anni Novanta Mohamed Bah Abba nel nord della Nigeria. Nel 2001 ha ricevuto per questo un premio Rolex."
+      },
+      "computed": {
+        "system": "Per l’andamento nel tempo il browser calcola con due corpi: il vaso con la sabbia e il panno, e le verdure dentro. Ognuno ha ovunque la stessa temperatura.",
+        "pot": "Il vaso si scalda con ciò che arriva da fuori e dalle verdure, e si raffredda con ciò che l’acqua porta via. Per raffreddarlo di 1 °C devono uscire 86,5 kJ. Quando l’acqua è finita, l’ultima parte sparisce.",
+        "food": "Le verdure, 3 kg trattati come acqua, scambiano calore solo con il vaso. Quanto facilmente è un’ipotesi: 8 W per metro quadrato e per grado. Perciò le verdure restano indietro: nel deserto della pagina sono a 28,1 °C dopo 6 ore e a 24,2 °C dopo 12.",
+        "share": "Così si valuta un raffreddatore del genere: quale parte del cammino dall’aria al termometro bagnato riesce a fare? Nel deserto della pagina è il 78 %. Per i loro vasi a 1 m/s i ricercatori hanno calcolato circa il 64 %, questo modello più semplice l’85 %.",
+        "solved": "Il browser trova lo stato di riposo dimezzando 60 volte l’intervallo in cui si trova. L’andamento lo calcola a passi di un minuto. Dopo 19,1 ore i 2 L sono finiti.",
+        "left_out": "Non sono nel modello: il giorno e la notte, il sole, la sabbia che cede più lentamente l’ultima acqua, i punti asciutti, l’apertura del coperchio e l’aria che sale o scende lungo il vaso anche senza vento. Perciò il calcolo è meno sicuro con vento debole."
+      },
+      "sweet": {
+        "trick": "Il vento caldo raffredda il vaso, non lo scalda. Porta sì più calore, ma nella stessa misura porta via più vapore. Se ci fosse solo aria e nessuna radiazione, il vento non conterebbe affatto: la sua forza sta da entrambe le parti e si semplifica.",
+        "equation": "Senza radiazione resta solo questo. A sinistra, di quanto il vaso è più fresco; a destra, quanto vapore manca ancora all’aria. Il vento non compare più.",
+        "numbers": "Ma la radiazione dell’ambiente caldo non cresce con il vento. Più soffia, meno essa conta. Nel deserto della pagina il vaso arriva a 25,1 °C con 0,2 m/s e a 19,7 °C con 5 m/s. Costa acqua: 6,1 invece di 1,5 L al giorno.",
+        "caption": "Aria a 38 °C, secca a sinistra, umida a destra. Nell’aria secca il vaso è molto più fresco dell’aria; in quella umida il divario si chiude. Il punto è il deserto della pagina.",
+        "chill": "Il vento toglie calore anche alla pelle asciutta; d’inverno lo si sente:"
+      },
+      "symbols": {
+        "mdot": "acqua che evapora in un secondo",
+        "L": "calore che serve a un chilogrammo d’acqua per evaporare",
+        "h": "calore che il vento porta a un metro quadrato per ogni grado",
+        "A": "superficie bagnata, 0,43 m²",
+        "T": "temperatura dell’aria; in kelvin nella radiazione",
+        "Tp": "temperatura del vaso; in kelvin nella radiazione",
+        "eps": "quanto bene irradia l’argilla, 0,775 su un massimo di 1",
+        "sigma": "costante della radiazione, 5,67 · 10⁻⁸",
+        "hm": "quanto in fretta l’aria porta via il vapore",
+        "rhos": "vapore in un metro cubo d’aria satura, secondo la temperatura",
+        "phi": "umidità dell’aria come frazione",
+        "rho": "densità dell’aria, 1,2",
+        "cp": "calore che scalda un chilogrammo d’aria di 1 °C, 1007",
+        "Le": "numero di Lewis: quanto più in fretta si diffonde nell’aria il calore rispetto al vapore, 0,82",
+        "C": "calore che scalda i vasi e la sabbia di 1 °C",
+        "Cf": "calore che scalda le verdure di 1 °C, 12,6 kJ",
+        "Tf": "temperatura delle verdure",
+        "t": "tempo",
+        "Q": "calore che arriva da fuori",
+        "G": "calore tra verdure e vaso per ogni grado, 1,4",
+        "eta": "parte del cammino percorsa",
+        "Tw": "temperatura del termometro bagnato"
+      }
+    },
+    "checks": {
+      "cases": {
+        "claycooler": {
+          "wet": {
+            "title": "Il massimo fresco per l’argilla bagnata",
+            "setting": "Aria a 32 °C con il 15 % di umidità.",
+            "reads": "Wikipedia: per evaporazione quest’aria si può raffreddare fino a quasi 16 °C.",
+            "why": "Controlla il termometro bagnato, il limite del vaso: 15,5 °C. La fonte arrotonda; è ammesso il 3,5 %."
+          },
+          "kharkiv": {
+            "title": "Un vaso misurato",
+            "setting": "Aria a 18 °C con il 55 % di umidità, vento di 1 m/s, 0,8 L d’acqua.",
+            "reads": "Luniachek e colleghi (Charkiv, 2017): dopo cinque ore il loro vaso era a 13,5 °C, 4,5 °C meno della stanza, e continuava a raffreddarsi lentamente. Il loro vaso era più stretto e più alto di quello della pagina, e aggiungevano acqua ogni mezz’ora.",
+            "why": "Controlla lo stato di riposo con una misura: 4,5 °C. La vicinanza è in parte fortuna: la corrente d’aria non l’hanno misurata, ma stimata in 1 ± 0,7 m/s. In questo intervallo il modello dà da 3,8 a 4,8 °C; perciò è ammesso il 16 %."
+          },
+          "water": {
+            "title": "Acqua per un giorno",
+            "setting": "Aria a 31 °C con il 30 % di umidità, vento di 1 m/s.",
+            "reads": "Rehman e colleghi (2020): nel loro calcolo verificato, un doppio vaso nel Mali consuma 1,96 L al giorno.",
+            "why": "Controlla quanto evapora: 1,77 L. L’aria è il centro dell’intervallo che la fonte dà per uno dei suoi vasi; il vento non lo indica, 1 m/s è un’ipotesi. È ammesso il 12 %."
+          },
+          "pot": {
+            "title": "Il vaso nel deserto",
+            "setting": "Aria a 38 °C con il 15 % di umidità, vento di 0,5 m/s.",
+            "reads": "Rehman e colleghi (2020), equazioni 4 e 5 e tabella 1: quanto evapora e com’è fatto il vaso. Churchill e Bernstein: quanto calore porta il vento a un cilindro.",
+            "why": "Controlla la risposta della pagina: 23,1 °C.",
+            "step": "Si cerca la temperatura alla quale il calore dell’acqua che evapora è uguale a quello dell’aria e della radiazione. Per metro quadrato sono 137 W da entrambe le parti a 23,1 °C."
+          },
+          "litres": {
+            "title": "Acqua nel deserto",
+            "setting": "Aria a 38 °C con il 15 % di umidità, vento di 0,5 m/s.",
+            "reads": "Rehman e colleghi (2020), equazioni 4 e 5: quanto evapora. Tabella 1: la grandezza del vaso.",
+            "why": "Controlla il passaggio dalla temperatura all’acqua: 2,06 L al giorno.",
+            "step": "A 23,1 °C evaporano 0,0559 g al secondo da un metro quadrato. Per 0,426 m² e 86 400 secondi fanno 2,06 kg, cioè 2,06 L."
+          },
+          "store": {
+            "title": "Ciò che immagazzinano argilla e sabbia",
+            "setting": "Il vaso della pagina, senza verdure.",
+            "reads": "Rehman e colleghi (2020), tabella 1: raggio, altezza, densità e capacità termica di ogni strato.",
+            "why": "Controlla quanto è lento il vaso: 86,5 kJ per 1 °C. Da questo dipende quanto dura il raffreddamento.",
+            "step": "Ogni strato è un cilindro senza quello successivo verso l’interno. Vaso interno 6,2 kJ, sabbia 41,4 kJ, vaso esterno 39,0 kJ, insieme 86,5 kJ."
+          }
+        }
+      },
+      "symbols": {
+        "claycooler_mdot": "acqua che evapora in un secondo",
+        "claycooler_L": "calore che serve a un chilogrammo d’acqua per evaporare",
+        "claycooler_h": "calore che il vento porta a un metro quadrato per ogni grado",
+        "claycooler_A": "superficie bagnata, 0,43 m²",
+        "claycooler_T": "temperatura dell’aria; in kelvin nella radiazione",
+        "claycooler_Tp": "temperatura del vaso; in kelvin nella radiazione",
+        "claycooler_eps": "quanto bene irradia l’argilla, 0,775 su un massimo di 1",
+        "claycooler_sigma": "costante della radiazione, 5,67 · 10⁻⁸",
+        "claycooler_hm": "quanto in fretta l’aria porta via il vapore",
+        "claycooler_rhos": "vapore in un metro cubo d’aria satura, secondo la temperatura",
+        "claycooler_phi": "umidità dell’aria come frazione",
+        "claycooler_Tw": "temperatura del termometro bagnato",
+        "claycooler_C": "calore che scalda i vasi e la sabbia di 1 °C",
+        "claycooler_r": "vapore per chilogrammo d’aria secca",
+        "claycooler_psat": "pressione massima che il vapore può avere a una temperatura",
+        "claycooler_beta": "di tanto vapore cresce r quando l’aria si raffredda di 1 °C: 0,402",
+        "claycooler_rhoi": "densità di uno strato",
+        "claycooler_ci": "calore che scalda un chilogrammo dello strato di 1 °C",
+        "claycooler_Vi": "volume dello strato"
+      }
+    }
+  }
+}

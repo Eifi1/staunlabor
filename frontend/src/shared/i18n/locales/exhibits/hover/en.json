@@ -1,0 +1,209 @@
+{
+  "experiments": {
+    "hover": {
+      "at": {
+        "table": "A table whose top is full of fine holes. Under it a blower drives air into a box, and the air streams up through the holes. Discs are laid on it: of paper, of plastic, of metal.",
+        "lift": "Some lift off and float on a thin cushion of air; others stay lying. What counts is not the weight but the weight per area.",
+        "glide": "Pushed, a floating disc glides far, as if there were no friction. Beside it the same disc lies on a table without air: it stops after a short way."
+      },
+      "view_lane": "The two lanes from above: the disc on the air table and on the table without air",
+      "view_side": "A cut through table and disc, under it the pressure under the disc",
+      "view_trick": "The forces braking the puck against its speed",
+      "lane": {
+        "air": "with air",
+        "lies": "with air – lying",
+        "bare": "without air"
+      },
+      "side": {
+        "box": "air box {{pa}} Pa",
+        "gap": "{{h}} mm up (exaggerated)",
+        "lies": "lying on the table",
+        "chart": "pressure under the disc",
+        "table": "box {{pa}} Pa",
+        "table_above": "box {{pa}} Pa ↑",
+        "need": "needed {{pa}} Pa"
+      },
+      "play": {
+        "title": "Discs on the air table",
+        "hint": "Pick a disc or build your own, set the blower and push: above, it glides on the cushion of air; below, the same disc slides on the table without air.",
+        "push": "Push",
+        "object": "Disc",
+        "objects": {
+          "paper": "Paper",
+          "puck": "Puck",
+          "coin": "Coin"
+        },
+        "caption_lane": "From above: on the air table at the top, on the table without air below, both pushed alike. The picture follows the floating disc; the marks stand every half metre.",
+        "caption_side": "In section: the air streams from the box through the holes under the disc and out at its rim; the gap is drawn much higher than it is. Below, the pressure across the disc (area), the pressure in the box (dashed) and what the disc needs on average (dotted).",
+        "diameter": "Diameter",
+        "diameter_hint": "The mark is the puck, 6 cm.",
+        "mass": "Mass",
+        "mass_hint": "The mark is the puck, 15 g. The round sheet of paper, 28 cm, weighs 4.9 g.",
+        "thickness": "Thickness",
+        "thickness_hint": "Only the air in front of the rim feels it: the thicker the disc, the more that air brakes it.",
+        "supply": "Pressure in the air box",
+        "supply_hint": "The table can build up no more pressure under any disc. The mark shows what the disc needs: its weight over its area.",
+        "speed_push": "Push",
+        "push_hint": "How fast the disc sets off. The mark is 1 m/s.",
+        "status": {
+          "floats": "The disc floats {{gap}} mm up: it needs {{need}} Pa, the table gives up to {{supply}} Pa.",
+          "lies": "Too heavy for this table: the disc needs {{need}} Pa, the table gives only {{supply}} Pa. It lies on the table and slides as without air."
+        }
+      },
+      "figures": {
+        "need": "Pressure needed",
+        "gap": "Floating height",
+        "flow": "Air under it",
+        "rim": "Air at the rim",
+        "x": "Distance",
+        "v": "Speed",
+        "slide": "Without air",
+        "glide": "Whole glide",
+        "tau": "Time constant",
+        "shorter": "Shorter with the air's momentum, at most"
+      },
+      "answer": {
+        "glides": "From {{push}} m/s the disc glides {{glide}} m on the cushion of air, on an endless level table; without air it slides {{slide}} cm, {{times}} times less far. How far exactly also depends on the air the table blows under the moving disc: if it took all the momentum Leishman estimates, the glide would be at most {{shorter}} % shorter.",
+        "lies": "This disc does not float: it needs {{need}} Pa, more than the table gives. It slides {{slide}} cm, as on the table without air."
+      },
+      "model": {
+        "intro": "What carries it: the air under the disc presses on its whole area. The disc floats when that pressure carries its weight on average, as under a hovercraft (Leishman). No more pressure than there is in the table's air box can build up under it.",
+        "lift": "The mean pressure under the disc is its weight over its area; it can float only where that is less than the pressure in the air box.",
+        "lift_numbers": "Only the weight per area counts: office paper of 80 g/m² needs 0.78 Pa, however large the sheet. The page's puck, 6 cm and 15 g, needs 52.0 Pa, the coin, 31 mm and 13 g, 169 Pa: with 150 Pa in the box it stays lying, with 300 Pa it floats 0.10 mm up.",
+        "feed_intro": "Where the air comes from: each hole lets air through as an orifice does, driven by the difference between the pressure in the box and that under the disc. The holes are 1.5 mm wide, one every 25 mm (assumed): 0.28 % of the top is hole. A sharp-edged orifice's discharge coefficient is 0.61.",
+        "feed": "How much air flows under the disc per square metre and second: the share of hole times the discharge coefficient times the speed the pressure difference gives the air. The pressure under the disc is taken at its mean.",
+        "gap_intro": "How high it floats: all the air must leave under the rim, through a gap h high. Two losses in a row hold the pressure up: the friction in the thin film and the speed at which the air leaves at the rim. In the film the air flows outwards as between two plates (plane Poiseuille flow).",
+        "profile": "Through the ring at radius r must pass all the air that comes in inside it; between two plates that takes a pressure gradient that falls with the cube of the gap. So the pressure rises from the rim to the middle like a parabola.",
+        "gap": "On the mean over the disc: the pressure the exit at the rim takes (Bernoulli) and the film's mean pressure together carry the disc. That fixes h.",
+        "gap_numbers": "Under the puck on 150 Pa 2.2 cm/s of air comes in, 3.7 litres a minute; it floats 0.22 mm up. The film holds 97 % of the pressure, the air leaves at 1.5 m/s, and under the middle the pressure is 103 Pa. The paper floats 3.0 mm up, its film holding 69 %.",
+        "glide_intro": "The glide: the disc drags along the air in the gap, which clings to the table. In the thin film the speed grows evenly from naught to the disc's (Couette flow), and the shear stress is the air's viscosity times the speed over the gap. In front of its rim it pushes the air aside as any blunt body does (drag coefficient about 1).",
+        "drag": "The braking force: the film over the whole area, growing with the speed, and the air in front of the rim, growing with the speed squared.",
+        "slide": "Without air the disc lies on the table and slides with kinetic friction, which does not depend on the speed (coefficient 0.3, assumed); after this distance it stands.",
+        "glide_numbers": "The puck, pushed at 1 m/s, glides 47.5 m, on an endless level table; after 116 s it still has a tenth of its speed. Without air it stops after 17 cm, after 0.34 s. At 1.3 m/s the air in front of its rim brakes it as hard as the film; from 3 m/s it glides 99.6 m, 2.1 times as far as from 1 m/s."
+      },
+      "computed": {
+        "system": "The model has two parts. The floating height follows from an equation in h alone, without time: both losses shrink as h grows, so there is exactly one solution; the page finds it by halving until the interval can be halved no more. The glide is a differential equation of the first order for the speed:",
+        "ode": "Mass times acceleration is the braking force, one part proportional to the speed (k = μA/h), one to its square (c = ρ·c_d·D·H/2). With 1/v in place of v the equation turns linear and is solved in closed form; the distance is the speed's integral.",
+        "solved": "Nothing is simulated step by step: every frame puts the time since the push into the closed form. Without the air in front of the rim it would be an exponential with the time constant τ = m/k, 64 s for the puck, and the distance v₀·τ.",
+        "left_out": "Left out: the air the table blows under the moving disc must be brought to its speed; Leishman estimates this momentum drag for a hovercraft at most ṁ·v. For the puck the glide would be at most 20 % shorter with it, for the light, large paper with its strong flow of air 84 %: there the page's figure is too large. Also left out: the holes one by one (the air is spread evenly; a disc over few holes is fed unevenly), a pressure under the middle above that in the box (where the holes then feed less), a sloping table (a slope of 1.6 mm a metre pulls on the puck as hard as its film brakes it at 1 m/s), a disc that tips or turns, the rails at the ends and the disc's buoyancy."
+      },
+      "sweet": {
+        "trick": "The trick: the cushion of air swaps friction for the air's viscosity. Kinetic friction brakes equally hard at every speed; the film of air brakes in proportion to the speed, and air is hardly viscous. The slower the disc gets, the less it is braked: computed, it never quite comes to a stop.",
+        "numbers": "For the puck at 1 m/s that is 0.41 mN against 44 mN of friction, 106 times less; at 1 cm/s more than 18,000 times less."
+      },
+      "trick": {
+        "caption": "The forces braking the puck on 150 Pa against its speed, both axes logarithmic: the friction without air (level), the film (with the speed), the air in front of the rim (with the speed squared) and both together. Dashed, the gap at 1 m/s.",
+        "friction": "friction",
+        "film": "film",
+        "front": "air in front",
+        "total": "together",
+        "axis_speed": "speed in m/s",
+        "axis_force": "force in N"
+      },
+      "symbols": {
+        "p": "mean pressure under the disc, over the surroundings'",
+        "m": "mass of the disc",
+        "g": "gravitational acceleration",
+        "A": "area of the disc",
+        "ps": "pressure in the table's air box",
+        "D": "diameter of the disc",
+        "q": "air flowing under the disc per square metre and second",
+        "phi": "share of the table's top that is hole",
+        "Cd": "discharge coefficient of a hole",
+        "rho": "density of air, 1.2041 kg/m³ at 20 °C",
+        "d": "diameter of a hole",
+        "s": "spacing of the holes",
+        "r": "distance from the disc's middle",
+        "R": "radius of the disc",
+        "mu": "viscosity of air, 18.2 µPa·s at 20 °C",
+        "h": "height of the gap under the disc",
+        "V": "speed of the air leaving at the rim",
+        "Q": "whole flow of air under the disc",
+        "F": "braking force",
+        "v": "speed of the disc",
+        "cd": "drag coefficient of the rim, 1",
+        "H": "thickness of the disc",
+        "d0": "distance to a stop without air",
+        "v0": "speed at the push",
+        "muk": "coefficient of kinetic friction, 0.3",
+        "k": "the film's braking force per speed, μA/h",
+        "c": "the air in front's braking force per speed squared",
+        "x": "distance since the push",
+        "t": "time since the push",
+        "E": "share of the speed the film alone would leave"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hover": {
+          "coin": {
+            "title": "The coin: 168.91 Pa needed",
+            "setting": "The page's coin, 31 mm and 13 g, on the table at 150 Pa.",
+            "reads": "Under a hovercraft the pressure difference over the cushion's effective area supports its weight: Δp_c = W/A_c = W/(π·R_c²).",
+            "why": "Checks the pressure the page gives a disc. By hand: 0.013 kg · 9.80665 m/s² / (π · (0.0155 m)²) = 168.91 Pa, more than the 150 Pa in the box: the coin stays lying."
+          },
+          "paper": {
+            "title": "A sheet of paper: 0.78453 Pa",
+            "setting": "The page's round sheet of office paper, 28 cm, 80 g/m², on the table at 150 Pa.",
+            "reads": "Typical office paper has 80 g/m², so an A4 sheet, a sixteenth of a square metre, weighs 5 g. The pressure that carries a hovercraft is its weight over the cushion's area.",
+            "why": "Checks that only the weight per area counts. By hand: 0.080 kg/m² · 9.80665 m/s² = 0.78453 Pa, less than a pascal, however large the sheet."
+          },
+          "feed": {
+            "title": "Air under the puck: 2.20 cm/s",
+            "setting": "The page's puck, 6 cm and 15 g, on the table at 150 Pa.",
+            "reads": "The discharge coefficient is the ratio of the actual discharge to the ideal one: C_d = ṁ/(A·√(2ρΔP)). Sharp-edged orifices have coefficients around 0.6 to 0.63. At 20 °C and 101.325 kPa dry air has a density of 1.2041 kg/m³.",
+            "why": "Checks how much air the holes let in under the disc. By hand, hole by hole: 0.61 · π · (0.75 mm)² · √(2 · 97.97 Pa / 1.2041 kg/m³) a hole, one on every (25 mm)²: 2.20 cm/s, that is 2.20 cm³ a second on every square centimetre."
+          },
+          "film": {
+            "title": "The film under the puck: 0.2202 mm",
+            "setting": "The page's puck on the table at 150 Pa.",
+            "reads": "Between two infinitely long parallel plates h apart, a constant pressure gradient G drives Q = G·h³/(12μ) per metre of width. At a hovercraft's skirt the air leaves at V_c = √(2Δp_c/ρ) (Bernoulli). Air's viscosity is 2.791·10⁻⁷·T^0.7355 Pa·s, T in kelvins.",
+            "why": "Checks the page's floating height against a reckoning by hand: ring by ring, 4000 rings, the gradient of plane Poiseuille flow summed from the rim to the middle and averaged over the area, with the exit at the rim on top; then h halved until the pressure carries the puck: 0.2202 mm. The sum differs from the integral by a part in 10⁸.",
+            "step": "No source reckons the film under a disc. Through the ring at radius r must pass the air that comes in inside it, q·π·r², so q·r/2 per metre of its rim; plane Poiseuille flow gives for that the gradient G = 12μ·(q·r/2)/h³. At the rim the pressure the exit takes remains; film and exit are two losses in a row and are added."
+          },
+          "slide": {
+            "title": "Without air: 0.16995 m",
+            "setting": "The page's puck on the table without air, pushed at 1 m/s.",
+            "reads": "The braking distance from an initial speed v follows from W = E: d = v²/(2μg). Most dry materials in combination have friction coefficients between 0.3 and 0.6.",
+            "why": "Checks the page's comparison, the table without air. By hand: (1 m/s)² / (2 · 0.3 · 9.80665 m/s²) = 0.16995 m."
+          },
+          "glide": {
+            "title": "From 3 m/s: 99.58 m",
+            "setting": "The page's puck on the table at 150 Pa, pushed at 3 m/s.",
+            "reads": "In Couette flow the shear stress is the same everywhere: the viscosity times U/h. The drag equation reads F_d = ½·ρ·u²·c_d·A, A the projection across the motion; a rough blunt body has a c_d of about 1.",
+            "why": "Checks the page's glide against its equation of motion, solved by hand step by step: classical Runge–Kutta in 400 steps a time constant over 60 time constants, the rest after them added: 99.58 m, 2.1 times as far as from 1 m/s. The page's film, 0.22 mm, is taken over.",
+            "step": "No source gives the motion of a gliding disc. The Couette stress μ·v/h over the area A and the rim's drag ½·ρ·v²·c_d·D·H are the forces; by Newton m·dv/dt = −(μA/h)·v − ½·ρ·c_d·D·H·v², and the distance is the speed's integral."
+          }
+        }
+      },
+      "symbols": {
+        "hover_p": "pressure difference under the disc",
+        "hover_W": "weight",
+        "hover_Ac": "effective area of the cushion",
+        "hover_m": "mass of the disc",
+        "hover_Rc": "radius of the cushion",
+        "hover_mA": "paper's mass per area",
+        "hover_q": "air per square metre and second under the disc",
+        "hover_s": "spacing of the holes",
+        "hover_Cd": "discharge coefficient of a hole",
+        "hover_d": "diameter of a hole",
+        "hover_ps": "pressure in the air box",
+        "hover_rho": "density of air",
+        "hover_r": "distance from the middle",
+        "hover_mu": "viscosity of air",
+        "hover_h": "height of the gap",
+        "hover_R": "radius of the disc",
+        "hover_V": "speed of the air at the rim",
+        "hover_d0": "distance to a stop",
+        "hover_v": "speed of the disc",
+        "hover_muk": "coefficient of kinetic friction",
+        "hover_t": "time",
+        "hover_A": "area of the disc",
+        "hover_cd": "drag coefficient of the rim",
+        "hover_D": "diameter of the disc",
+        "hover_H": "thickness of the disc",
+        "hover_x": "whole glide"
+      }
+    }
+  }
+}

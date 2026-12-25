@@ -6,6 +6,7 @@ import type { IsomersRequest } from "@/shared/types/experiments";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/isomers";
 import { ExhibitFrame } from "./exhibit-frame";
 import { begun, foundOf, join, missingOf, resized, revealed, takeOff, wiped, type Desk } from "./isomers-paper";
 import { IsomersComputed, IsomersModel, IsomersTrick } from "./isomers-sections";
@@ -51,6 +52,7 @@ export function IsomersPage() {
   return (
     <ExhibitFrame
       exhibit="isomers"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.isomers.at.arms")}</p>

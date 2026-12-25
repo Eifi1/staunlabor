@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "twinkle": {
+      "at": {
+        "sky": "A bright star flickers; Jupiter beside it shines steadily. To the naked eye both are points, and the light of both comes through the same air.",
+        "page": "Here the light of a star, and that of a disc whose size you choose, falls through a single restless layer of air 10 km up. Below it you see how bright it is on the ground and how much of it falls into the eye, a hundred times slower than in reality."
+      },
+      "view_sky": "On the left a star, on the right a disc, below them the layer of air with the light's way through it and the ground from above: light and dark patches for the star, almost even light for a wide disc",
+      "view_curve": "The light falling into the opening over the last tenth of a second: the star's curve and the disc's",
+      "view_size": "How strongly the light fluctuates over the width of the disc: up to about half an arcsecond almost as for a star, beyond that less and less",
+      "scene": {
+        "star": "Star",
+        "disc": "Disc, {{size}}″",
+        "layer": "restless air",
+        "light": "light varies by {{n}}%"
+      },
+      "bodies": {
+        "sirius": "Sirius",
+        "betelgeuse": "Betelgeuse",
+        "mars": "Mars",
+        "jupiter": "Jupiter",
+        "venus": "Venus"
+      },
+      "curve": {
+        "axis_light": "light, mean = 100",
+        "axis_time": "the last tenth of a second",
+        "star": "star",
+        "disc": "disc",
+        "caption": "The light falling into the opening, in per cent of its mean. Above 300 the curve is cut off."
+      },
+      "size": {
+        "axis_light": "varies by %",
+        "patch": "as wide as a patch",
+        "caption": "How strongly the light varies with the width of the disc in arcseconds, with the settings from the start. The dot is Jupiter at 40″."
+      },
+      "play": {
+        "title": "Turn the star into a disc",
+        "hint": "Choose a body or slide the width of the disc. From when on does the light grow calm?",
+        "caption": "At the top the light as it looks right now, in the middle the layer of air with the light's way through it, at the bottom 2.5 m of ground from above. The orange ring is the pupil or the telescope. A hundred times slowed down; the bodies at the top are drawn far too large.",
+        "size": "Width of the disc",
+        "size_hint": "In arcseconds; 3600 make a degree. The marks: Betelgeuse, Mars at its farthest, Jupiter at a middling distance, Venus at its nearest.",
+        "altitude": "Height above the horizon",
+        "altitude_hint": "The lower the star stands, the longer the way through the air and the farther away the layer.",
+        "aperture": "Opening",
+        "aperture_hint": "0.6 cm stands here for the pupil in the dark. Anything above is a pair of binoculars or a telescope.",
+        "fried": "Calm of the air (Fried parameter)",
+        "fried_hint": "Larger means calmer. The value is for this one layer, straight above you; it is chosen for the page, not measured.",
+        "star": "The star varies by",
+        "disc": "The disc varies by",
+        "patch": "A patch on the ground",
+        "width": "The disc in the layer",
+        "distance": "Way to the layer",
+        "status": {
+          "alike": "The disc twinkles like a star: in the layer of air it takes up only {{width}} cm, while a patch is {{patch}} cm in size. Its light varies by {{disc}}%, the star's by {{star}}%.",
+          "calmer": "In the layer of air the disc is {{width}} cm wide, a patch {{patch}} cm. Its light varies by {{disc}}%, the star's by {{star}}%.",
+          "strong": "For air this restless the formula no longer quite holds; the numbers are rather too high."
+        }
+      },
+      "sweet": {
+        "trick": "A star twinkles because to the air it is a point. Warm and cold air bend light differently and gather it like a weak, crooked lens: light and dark patches a few centimetres in size wander past on the ground. Your pupil is smaller than a patch, so it stands now in the light, now in the dark. A planet's disc is made of many points, and each throws the same patches slightly shifted. Together they blur.",
+        "numbers": "With the settings from the start, Jupiter's disc is 224 cm wide up there, 29 times as wide as a patch. In this model the star's light varies by 29%, Jupiter's by 0.5%. With this single layer 10 km up, that is even calmer than if every patch rolled its own dice; then a twenty-ninth would be left, here it is a fifty-fifth. For the air only shifts the light about: what one patch has too much of is missing right beside it.",
+        "mirror": "With its 40″ Jupiter, too, is a point to the naked eye, which only tells apart about 60″. Its calm light gives the disc away all the same. The limit is not a sharp one: Mars at its farthest, 3.5″ wide, still varies by 8% here. And a telescope calms the star in the same way: a mirror as wide as the disc is in the layer averages over as many patches."
+      },
+      "model": {
+        "intro": "Air bends light slightly differently depending on its temperature. A layer in which warm and cold air mix bends a star's light by next to nothing, yet over kilometres it gathers into patches. How light gathers off curved surfaces is shown by",
+        "patch": "This is roughly how large the patches are, however strongly the layer disturbs the light: 7 cm for 10 km and green light. Lower in the sky the way is longer, and the patches grow.",
+        "width": "This is how wide the planet's disc is where the layer lies: from across this width its rays meet in the eye.",
+        "width_numbers": "With the settings from the start, a disc of 1.4″ is as wide as a patch. Sirius has 0.006″, Jupiter 30 to 50″.",
+        "index": "The scintillation index: the mean squared deviation of the light from its mean. The pattern is made of waves of every fineness f. The sine says which of them arise on the way to the ground, and A what the disc and the opening leave of them. The page shows s, its root.",
+        "filter": "A round surface averages over all waves finer than its width. Whether the surface is the disc in the sky or the mirror on the ground makes no difference.",
+        "fried": "How strongly the layer disturbs is told by the Fried parameter: the smaller, the stronger. At good observatories all the air above has 10 to 20 cm. The one layer here, at 40 cm, is weaker.",
+        "weak": "The formula holds for weak twinkling, up to an index of about 0.1; that means variations of 32%. Nearer the horizon it grows beyond that. The twinkling then saturates and the formula says too much; the text under the drawing points it out."
+      },
+      "computed": {
+        "integral": "The integral is added up in 800 steps, evenly over the logarithm of the fineness. No time steps are needed: every moment is worked out by itself.",
+        "waves": "The pattern drawn: 96 waves whose strengths follow from the index, with directions and beginnings drawn at random. The wind carries it past unchanged at 20 m/s, a chosen value. The exponential keeps the brightness above naught.",
+        "left_out": "Left out: real air has many layers. Restless air lower down makes planets, too, vary more than here; they stay calmer than stars. The eye does not see every quick flicker; the numbers are for a single moment. The colours in which low stars flash are missing, too: here there is only one, 500 nm."
+      },
+      "symbols": {
+        "rF": "size of a patch (Fresnel radius)",
+        "lambda": "wavelength of the light, 500 nm",
+        "z": "way from the eye to the layer",
+        "h": "height of the layer, 10 km",
+        "gamma": "angle between the star and the zenith",
+        "w": "width of the disc in the layer",
+        "theta": "angle the disc is seen under",
+        "s": "typical variation of the light, over its mean",
+        "J": "strength of the layer: its fluctuations of refraction, added up over its thickness",
+        "f": "fineness of a wave: how many go to a metre",
+        "A": "share a round surface leaves over",
+        "D": "diameter of the pupil or the mirror",
+        "q": "width of the surface, in wavelengths of the pattern",
+        "J1": "Bessel function of the first order",
+        "r0": "Fried parameter of the layer, straight above",
+        "k": "wavenumber of the light",
+        "I": "brightness, over its mean",
+        "an": "strength of the n-th wave",
+        "fn": "its fineness and direction",
+        "phin": "its beginning, drawn at random",
+        "x": "place on the ground",
+        "v": "wind in the layer, 20 m/s",
+        "t": "time",
+        "gn": "the n-th wave at this place, at this moment"
+      }
+    },
+    "checks": {
+      "cases": {
+        "twinkle": {
+          "patch": {
+            "title": "A patch: 7 cm",
+            "setting": "Jupiter at 40″ in the zenith, pupil 0.6 cm, Fried parameter 40 cm.",
+            "reads": "For 10 km and 500 nm the source gives patches of about 0.07 m.",
+            "why": "Checks the size of the patches against a figure for exactly this layer. The tolerance allows for its single digit."
+          },
+          "point": {
+            "title": "A star in the zenith: 25%",
+            "setting": "Zenith, opening 0.2 cm, Fried parameter 40 cm.",
+            "reads": "The closed formula for a point and a very small opening; the root of the index.",
+            "why": "Checks the integral where neither disc nor opening averages. The page's 2 mm are not infinitely small, hence the tolerance."
+          },
+          "telescope": {
+            "title": "A star in the 2 m telescope: 0.5%",
+            "setting": "Zenith, opening 200 cm, Fried parameter 40 cm.",
+            "reads": "The formula for large telescopes; the root of the index.",
+            "why": "Checks how much a wide mirror averages. The formula is the limit for mirrors much wider than a patch; at 2 m just under 3% are still missing."
+          },
+          "horizon": {
+            "title": "30° up: 1.9 times as strong as in the zenith",
+            "setting": "30° above the horizon, opening 0.2 cm, Fried parameter 40 cm.",
+            "reads": "The index grows with (cos γ)^(−11/6), the variation with its root.",
+            "why": "Checks the longer way through the air. Two results of the same formula are compared; in reality the twinkling this low is already too strong for it."
+          },
+          "planet": {
+            "title": "Jupiter in the zenith: 0.5%",
+            "setting": "A disc of 40″ in the zenith, pupil 0.6 cm, Fried parameter 40 cm.",
+            "reads": "The formula for large telescopes, with the disc's width in the layer for the diameter.",
+            "why": "Checks what the page claims: a disc calms the light as a mirror does. The tolerance is, as for the telescope, the distance to the limit.",
+            "step": "The disc averages with the same function as an opening, only with θz in place of D. So the limit for large D holds for large θz as well: 40″ times 10 km are 1.94 m."
+          }
+        }
+      },
+      "symbols": {
+        "twinkle_rF": "size of a patch (Fresnel radius)",
+        "twinkle_lambda": "wavelength of the light, 500 nm",
+        "twinkle_z": "way to the layer, 10 km in the zenith",
+        "twinkle_s": "typical variation of the light, over its mean",
+        "twinkle_J": "strength of the layer, from the Fried parameter of 40 cm",
+        "twinkle_D": "diameter of the opening",
+        "twinkle_gamma": "angle between the star and the zenith",
+        "twinkle_theta": "angle the disc is seen under"
+      }
+    }
+  }
+}

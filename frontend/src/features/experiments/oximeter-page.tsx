@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/oximeter";
 import { ExhibitFrame } from "./exhibit-frame";
 import { OximeterComputed, OximeterModel, OximeterTrick } from "./oximeter-sections";
 import { BEATS, ClipView, ReadingChart, TraceChart, type Reads } from "./oximeter-views";
@@ -52,6 +53,7 @@ export function OximeterPage() {
   return (
     <ExhibitFrame
       exhibit="oximeter"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.oximeter.at.clip")}</p>

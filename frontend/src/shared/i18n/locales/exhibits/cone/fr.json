@@ -1,0 +1,131 @@
+{
+  "experiments": {
+    "cone": {
+      "at": {
+        "rails": "Deux rails droits s'écartent en V à partir d'un point et montent en même temps. À l'extrémité étroite et basse, un double cône repose en travers : deux cônes base contre base.",
+        "rolls": "Lâché, il roule tout seul jusqu'à l'extrémité large et haute – contre la pesanteur, semble-t-il."
+      },
+      "refused": {
+        "fall_through": "Écartés à ce point, les rails vont presque jusqu'aux pointes du cône : il passerait au travers. Des rails plus courts, moins d'écart ou un cône plus effilé aident.",
+        "too_wide": "Les rails commencent plus écartés que le cône n'est long : il ne reposerait pas sur eux."
+      },
+      "play": {
+        "title": "Lâcher le cône",
+        "hint_up": "Le cône est à l'extrémité basse. Lâchez-le et regardez où il roule.",
+        "hint_down": "Le cône est à l'extrémité haute. Lâchez-le et regardez où il roule.",
+        "hint_stays": "Le cône est à l'extrémité basse. Lâchez-le et regardez où il roule.",
+        "let_go": "Lâcher",
+        "verdict_up": "Les rails montent, l'axe du cône descend : il monte.",
+        "verdict_down": "Les rails montent plus que le cône ne s'enfonce : il descend.",
+        "verdict_stays": "Axe exactement horizontal : le cône reste immobile.",
+        "along": "Le long des rails",
+        "axis": "Hauteur de l'axe",
+        "speed_now": "Vitesse de l'axe",
+        "spin": "Rotation",
+        "spin_unit": "par s"
+      },
+      "views": {
+        "side": "Le double cône de côté : les rails qui montent, le cône avec le cercle sur lequel il roule et, en pointillé, le chemin de son axe",
+        "front": "Le double cône de face : les rails s'écartent en montant et le cône s'enfonce entre eux",
+        "side_caption": "De côté",
+        "front_caption": "De face, vers le haut des rails"
+      },
+      "change": {
+        "title": "Modifier l'objet exposé",
+        "hint": "Trois angles décident : la pente des rails, leur écartement et la pointe du cône.",
+        "slope": "Pente des rails γ",
+        "slope_hint": "À quel point les rails montent.",
+        "spread": "Écartement des rails β",
+        "spread_hint": "L'angle de chaque rail avec l'axe central, vu d'en haut.",
+        "cone": "Angle du cône α",
+        "cone_hint": "L'angle entre la surface du cône et son axe : plus il est grand, plus le cône s'amincit vite vers les pointes.",
+        "radius": "Rayon au milieu",
+        "length": "Longueur des rails",
+        "start_gap": "Écart des rails en bas",
+        "start_gap_hint": "La distance entre les rails à l'extrémité basse."
+      },
+      "model": {
+        "intro": "Le cône fait ce que fait tout corps : il roule là où son centre de gravité est plus bas. La seule question est de savoir où c'est.",
+        "thin": "Le double cône est le plus épais au milieu et s'amincit régulièrement vers les pointes.",
+        "rails": "Les rails s'écartent vers le haut et montent.",
+        "axis": "Là où les rails sont plus écartés, ils portent le cône plus à l'extérieur, là où il est plus mince : il se trouve plus bas entre eux. La hauteur de son axe est donc celle des rails plus un rayon qui diminue vers le haut.",
+        "condition": "Les deux parties varient régulièrement : l'axe suit une droite. S'il descend pendant que les rails montent, le cône monte – exactement quand tan γ est plus petit que tan α · tan β."
+      },
+      "symbols": {
+        "r": "le rayon du cône à une distance y de son milieu",
+        "radius": "le rayon au milieu",
+        "y": "la distance au milieu, le long de l'axe",
+        "alpha": "l'angle du cône, entre surface et axe",
+        "x": "la position le long des rails, depuis l'extrémité basse",
+        "d": "la distance de chaque rail à l'axe central",
+        "h": "la hauteur des rails",
+        "beta": "l'écartement de chaque rail",
+        "gamma": "la pente des rails",
+        "z": "la hauteur de l'axe du cône",
+        "c": "le facteur du contact exact, proche de 1"
+      },
+      "sweet": {
+        "heights": "Sur toute leur longueur, les rails montent de {{rise}} cm. L'axe du cône, lui, {{direction}} de {{fall}} cm.",
+        "falls": "descend",
+        "climbs": "monte",
+        "threshold": "Jusqu'à une pente de {{threshold}}°, ce cône monte ; ici les rails montent à {{slope}}°.",
+        "exact": "Calculé exactement, un rail oblique qui monte touche le cône un peu à côté du point situé sous son axe. Le moteur cherche ce point : pour l'objet standard, l'axe se trouve 1,002 fois aussi haut au-dessus du rail que le suppose le manuel. À la limite, en revanche, le contact est juste sous l'axe – là, la condition des manuels est exacte."
+      },
+      "chart": {
+        "rail": "Hauteur des rails",
+        "axis": "Hauteur de l'axe du cône",
+        "height": "Hauteur",
+        "along": "Le long des rails"
+      },
+      "figures": {
+        "threshold": "Pente limite",
+        "time": "Jusqu'au bout des rails"
+      },
+      "computed": {
+        "energy": "Une seule coordonnée, la position le long des rails. Le cône roule sans glisser : il tourne aussi vite que son axe avance, divisé par le rayon sur lequel il roule – qui diminue vers le haut. L'énergie de mouvement, de rotation et de hauteur reste la même. La méthode de Lagrange en tire une équation du second ordre, que le moteur résout par la méthode de Runge-Kutta, par pas d'une milliseconde.",
+        "m": "la pente du chemin de l'axe",
+        "rho": "le rayon sur lequel roule le cône",
+        "x_dot": "la vitesse le long des rails",
+        "g": "accélération de la pesanteur, 9,81 m/s²"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cone": {
+          "axis_path": {
+            "title": "L’axe descend, les rails montent",
+            "setting": "L’objet standard : rayon 6 cm, angle du cône 20°, écartement 20°, pente 4°, rails de 30 cm de long et écartés de 6 cm en bas.",
+            "reads": "La ligne allant de l’axe au contact est inclinée de l’angle δ, avec sin δ = tan β·cos γ·tan α. L’axe suit donc une droite qui descend de δ − γ.",
+            "why": "Vérifie le contact exact, que le moteur de calcul cherche par un autre chemin, par la distance du rail au cône : sur 30 cm, l’axe descend de 1,88426 cm ; les deux chemins concordent à 10⁻¹² près.",
+            "step": "La source mesure ses angles dans le plan des rails et appelle α ce qui est ici δ. Ce plan monte de γ ; un rail qui, vu d’en haut, s’écarte de tan β par mètre s’écarte de tan β·cos γ dans le plan. Avec tan φ = tan β·cos γ et l’angle du cône α comme ψ, on obtient sin δ, et vu d’en haut l’axe descend de l·tan(δ − γ) sur la longueur l."
+          },
+          "threshold": {
+            "title": "La limite entre monter et descendre",
+            "setting": "Le cône et l’écartement de l’objet standard ; on cherche par dichotomie entre 0° et 15° la pente à laquelle l’axe garde la même hauteur sur toute la longueur.",
+            "reads": "Le cône monte tant que δ est plus grand que la pente γ ; à la limite, les deux sont égaux. On en tire la condition des manuels, tan γ* = tan α·tan β, ici exacte.",
+            "why": "Vérifie la limite qu’indique la page : 7,54628°. Elle est cherchée avec le contact exact du moteur de calcul, et non avec la formule de la page ; les deux concordent à 10⁻¹² près.",
+            "step": "La première source donne la condition sin(δ − γ) > 0, donc δ = γ à la limite ; la seconde sin δ = tan φ·tan ψ, convertie comme ci-dessus en tan β·cos γ·tan α. Avec δ = γ, sin γ = tan β·cos γ·tan α, donc tan γ = tan α·tan β."
+          },
+          "speed": {
+            "title": "La vitesse tirée de l’énergie",
+            "setting": "L’objet standard, lâché à l’extrémité basse ; relevé après une seconde.",
+            "reads": "Ce que l’axe perd en hauteur devient mouvement et rotation : ½(1 + I/(M a²))·v² = g·Δz, avec a le rayon sur lequel roule le cône, et I = (3/10)·M·R² pour deux cônes pleins.",
+            "why": "Vérifie la boucle des pas de temps et le roulement sur le rayon a qui diminue : 28,5357 cm/s après une seconde, à 10⁻⁹ près. Plus on monte, plus l’énergie se trouve dans la rotation.",
+            "step": "La première source donne l’énergie et, avec ses équations (7) et (8), où se trouve l’axe et sur quel rayon a roule le cône, les angles étant convertis comme ci-dessus à la vue d’en haut. La seconde donne le moment d’inertie d’un cône ; deux cônes égaux, base contre base, ont le même I/(M·R²)."
+          }
+        }
+      },
+      "symbols": {
+        "delta_cone": "inclinaison de la ligne allant de l’axe au contact, par rapport à la normale au plan des rails",
+        "alpha_cone": "angle du cône, entre surface et axe",
+        "beta_rail": "écartement de chaque rail, vu d’en haut",
+        "gamma_rail": "pente des rails",
+        "gamma_star": "pente limite",
+        "dz_axis": "de combien l’axe descend",
+        "l_rails": "longueur des rails, vue d’en haut",
+        "a_roll": "rayon sur lequel roule le cône : de l’axe au contact",
+        "radius_cone": "rayon du cône au milieu"
+      }
+    }
+  }
+}

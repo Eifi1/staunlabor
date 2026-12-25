@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "quake": {
+      "at": {
+        "quake": "Lors d’un séisme, un morceau de croûte terrestre se rompt au plus profond de la roche. De là partent deux ondes à la fois : l’onde P, qui comprime et étire la roche dans sa direction de marche, et l’onde S, plus lente, qui la secoue de côté, en travers.",
+        "record": "Un sismographe inscrit d’abord l’onde P, puis l’onde S, plus forte. Plus le séisme est loin, plus l’onde S est en retard. Une station sait ainsi à quelle distance était le séisme, mais pas où ; seules trois stations trouvent le lieu.",
+        "page": "Vous voyez ici trois stations du réseau suisse. Touchez la carte, et la terre y tremble : vous voyez les ondes courir, les sismogrammes s’inscrire et les cercles trouver l’épicentre."
+      },
+      "view_map": "La carte de la Suisse avec trois stations, le séisme, les ondes et les cercles",
+      "view_records": "Les sismogrammes des trois stations",
+      "view_trick": "Les temps de parcours des ondes P et S selon la distance",
+      "stations": {
+        "ZUR": "Zurich",
+        "DAVOX": "Davos",
+        "SENIN": "Sanetsch"
+      },
+      "play": {
+        "title": "Séisme, ondes, cercles",
+        "hint": "Touchez la carte : la terre y tremble, et les ondes courent vers les stations cinq fois plus vite qu’en réalité. « Séisme au hasard » ne révèle son lieu qu’une fois que trois cercles l’ont trouvé.",
+        "random": "Séisme au hasard",
+        "reading": "Lire le retard",
+        "exact": "exactement",
+        "seconds": "à la seconde près",
+        "depth": "Profondeur du séisme",
+        "depth_hint": "La page prend 8 km. Le Service sismologique suisse trouve des séismes jusqu’à la limite du manteau, en Suisse jusqu’à 50 km de profondeur. Le repère à 33 km est la profondeur de la table de l’USGS.",
+        "magnitude": "Magnitude",
+        "magnitude_hint": "La page prend 4. Une magnitude de plus rend les oscillations dix fois plus grandes à chaque station.",
+        "vp": "Vitesse de l’onde P",
+        "vp_hint": "La croûte supérieure du modèle IASPEI : 5,80 km/s. Le Service sismologique suisse indique environ 6 à 8 km/s.",
+        "vs": "Vitesse de l’onde S",
+        "vs_hint": "La croûte supérieure du modèle IASPEI : 3,36 km/s. Le Service sismologique suisse indique environ 3 à 4 km/s.",
+        "caption": "La Suisse avec trois stations du Service sismologique suisse. L’étoile est l’épicentre, les anneaux sont les ondes P et S à la surface, les cercles en tirets les distances que les stations lisent dans le retard.",
+        "station_note": "{{km}} km · {{swing}}",
+        "factor_tile": "km par seconde de retard",
+        "miss_tile": "Trouvé : écart",
+        "depth_tile": "Trouvé : profondeur",
+        "magnitude_tile": "Magnitude lue",
+        "status": {
+          "waiting": "Les ondes sont en route ; aucune station n’a encore rien senti.",
+          "p": "{{station}} sent l’onde P. L’onde S arrive plus tard.",
+          "one": "{{station}} : {{lag}} s entre les ondes P et S, donc {{km}} km. Le séisme se trouve quelque part sur ce cercle.",
+          "two": "Deux cercles se coupent en deux lieux. La troisième station décide.",
+          "found": "Trois cercles, un lieu : les stations trouvent l’épicentre, le séisme à {{depth}} km de profondeur, magnitude {{ml}}.",
+          "read": "Lus à la seconde près, les cercles ne se rejoignent pas tout à fait : trouvé à {{miss}} km de l’épicentre et à {{depth}} km de profondeur, magnitude {{ml}}."
+        }
+      },
+      "records": {
+        "caption": "Les trois sismogrammes, tous à la même échelle : d’abord l’onde P, puis l’onde S, plus forte. À gauche, le retard de l’onde S sur l’onde P, la distance du séisme qui en découle et la plus grande oscillation. Les tracés sont dessinés ; où ils commencent et jusqu’où ils montent est calculé.",
+        "lag": "{{lag}} s → {{km}} km"
+      },
+      "trick": {
+        "caption": "Le temps de parcours des ondes P et S selon la distance à l’hypocentre : deux droites partant du même point. Les barres sont les retards aux trois stations pour le séisme de la page.",
+        "factor": "1 s de retard = {{km}} km",
+        "axis_km": "distance jusqu’à {{far}} km"
+      },
+      "model": {
+        "intro": "Un séisme commence en un point sous terre, l’hypocentre ; l’épicentre se trouve juste au-dessus, à la surface. De là, les ondes vont en ligne droite jusqu’aux stations, à travers une croûte partout la même.",
+        "times": "Les temps de parcours : le chemin droit r de l’hypocentre à la station, divisé par la vitesse de l’onde. d est la distance à la surface, h la profondeur.",
+        "speeds": "La page prend la croûte supérieure du modèle IASPEI de 1991 : 5,80 km/s pour l’onde P, 3,36 km/s pour l’onde S, 1,73 fois plus lente. Le Service sismologique suisse indique environ 6 à 8 et 3 à 4 km/s.",
+        "lag": "Aucune station ne sait quand le séisme a eu lieu. Le retard de l’onde S n’en a pas besoin : il croît avec le chemin et, inversement, donne le chemin.",
+        "lag_numbers": "À chaque kilomètre, l’onde S prend 0,125 s de retard : chaque seconde de retard vaut 7,99 km. Pour le séisme de la page, à 8 km sous le milieu de la carte, cela fait 8,77 s à Zurich, donc 70,1 km, 16,04 s à Davos, 128,1 km, et 10,57 s au Sanetsch, 84,4 km. Davos reçoit l’onde S en dernier, après 38,1 s.",
+        "spheres": "Chaque station ne connaît que sa distance : le séisme se trouve sur une sphère autour d’elle, sur la carte sur un cercle. Deux cercles se coupent en deux lieux ; le troisième en choisit un.",
+        "circles_numbers": "Si le séisme est profond, chaque cercle est un peu plus grand que la distance à la surface, et les cercles se chevauchent autour de l’épicentre. Si l’on ne lit les retards qu’à la seconde près, ils se manquent : pour le séisme de la page, le lieu trouvé est à 1,7 km, et la profondeur sort à 20,5 au lieu de 8 km.",
+        "magnitude": "La magnitude locale de Richter sous la forme de la norme IASPEI : A est la plus grande oscillation d’un sismographe Wood-Anderson, comptée sans son grossissement, R la distance en ligne droite. Plus loin, l’oscillation devient plus petite ; la magnitude reste.",
+        "magnitude_numbers": "Une magnitude de plus donne des oscillations dix fois plus grandes. Le séisme de la page, de magnitude 4, déplace le sol de 8,1 µm à Zurich et de 3,2 µm à Davos ; un sismographe Wood-Anderson l’inscrit grossi 2080 fois, à Zurich 16,9 mm. Le zéro de Richter, 1 µm sur le sismogramme à 100 km, vaut 0,998 µm avec cette formule.",
+        "real": "En réalité, la croûte est faite de couches : sous 20 km, les ondes vont plus vite, et à partir d’environ 100 km la première onde P arrive par le haut du manteau. La table de l’USGS (modèle IASPEI, un séisme à 33 km de profondeur) donne 13,5 s de retard à 111 km, l’unique couche de la page 14,5 s. Le Service sismologique suisse localise avec de nombreuses stations et un modèle de vitesses pour la Suisse, où les ondes vont plus vite dans les Alpes que dans les sédiments du Plateau."
+      },
+      "computed": {
+        "system": "Il n’y a rien à intégrer : temps de parcours, retards et oscillations sont des formules fermées, et la page les recalcule à chaque image. Les anneaux de la carte sont là où le chemin v·t depuis l’hypocentre atteint la surface, à √((v·t)² − h²) de l’épicentre.",
+        "chords": "Si l’on soustrait la sphère de la première station des deux autres, la profondeur et les carrés de x et de y disparaissent : deux droites, les cordes communes des cercles, qui se coupent à l’épicentre. Ce qui reste de chaque sphère en dessous est la profondeur.",
+        "solved": "La page résout les deux équations par la règle de Cramer et prend pour la profondeur la moyenne sur les trois stations ; s’il reste moins que rien, le séisme est à la surface. Les stations sont posées à plat sur la carte, dépliées d’une sphère de 6371 km autour de 46,8° N et 8,2° E.",
+        "left_out": "Sont laissés de côté les couches de la croûte et les chemins courbes des ondes, montagnes et sédiments, les ondes de surface après l’onde S, le bruit et les corrections propres à chaque station. Les tracés des sismogrammes sont dessinés ; seuls leur début et leur taille sont calculés."
+      },
+      "sweet": {
+        "trick": "L’astuce : les deux ondes partent au même instant, mais l’onde P est 1,73 fois plus rapide. Aucune station ne connaît l’heure du séisme, et cela ne fait rien : l’onde S prend le même retard à chaque kilomètre. Ainsi chaque seconde entre P et S est une distance fixe, environ 8 km, et trois de ces distances trouvent le lieu.",
+        "numbers": "Dans le diagramme, les deux droites de temps de parcours s’écartent : à 70 km, l’onde S arrive 8,8 s après l’onde P, à 128 km 16,0 s après."
+      },
+      "symbols": {
+        "tPS": "temps de parcours des ondes P et S",
+        "r": "chemin droit de l’hypocentre à la station",
+        "vPS": "vitesses des ondes P et S",
+        "d": "distance à la surface, de l’épicentre à la station",
+        "h": "profondeur du séisme",
+        "dt": "retard de l’onde S sur l’onde P",
+        "xy": "épicentre sur la carte, à l’est et au nord du milieu",
+        "xiyi": "station i sur la carte",
+        "ri": "distance que donne le retard à la station i",
+        "ML": "magnitude locale",
+        "A": "plus grande oscillation, sans le grossissement du sismographe",
+        "R": "distance en ligne droite depuis l’hypocentre"
+      }
+    },
+    "checks": {
+      "cases": {
+        "quake": {
+          "eight": {
+            "title": "Chaque seconde, 8 km : 7,987 km/s",
+            "setting": "Le séisme de la page dans la croûte supérieure du modèle IASPEI : v_P = 5,80 km/s, v_S = 3,36 km/s.",
+            "reads": "Pour un séisme à moins de 200 km, le retard de l’onde S sur l’onde P en secondes, multiplié par 8 km/s, donne la distance.",
+            "why": "Vérifie comment la page transforme le retard en distance. À la main : 5,80 · 3,36 / (5,80 − 3,36) = 7,987 km par seconde. La règle empirique a un chiffre ; une demi-unité, 0,5 sur 8, fait 6,25 %."
+          },
+          "straight_down": {
+            "title": "Juste au-dessus d’un séisme à 33 km de profondeur : 4,0 s",
+            "setting": "Le séisme à 33 km de profondeur sous la station Lac de Senin (SENIN), au Sanetsch.",
+            "reads": "La table de l’USGS selon le modèle IASPEI donne, pour un séisme à 33 km de profondeur mesuré juste au-dessus, 5,4 s jusqu’à l’onde P et 4,0 s de l’onde P à l’onde S.",
+            "why": "Vérifie les temps de parcours de la page avec une table publiée. À la main : 33 km · (1/3,36 − 1/5,80) s/km = 4,13 s, 3,3 % de plus. Le modèle de la table est plus rapide sous 20 km (6,50 et 3,75 km/s) ; sur les 13 km du bas, cela fait 0,16 s, 4 %. 5 % sont admis."
+          },
+          "richter_zero": {
+            "title": "Le zéro de Richter : 1 µm à 100 km",
+            "setting": "Un séisme de magnitude 0 à la surface, 100 km à l’est de la station Lac de Senin.",
+            "reads": "Un séisme de magnitude 0 inscrit, à 100 km sur un sismographe Wood-Anderson, une plus grande oscillation de 1 µm.",
+            "why": "Vérifie la formule avec laquelle la page calcule oscillations et magnitudes. À la main : 10^(0 − 1,11 · 2 − 0,00189 · 100 + 2,09) nm = 0,480 nm, fois le grossissement de 2080 de la norme, 0,998 µm. Le −2,09 a deux décimales ; une demi-unité sur la dernière fait 1,16 %."
+          },
+          "hundredfold": {
+            "title": "Deux magnitudes de plus : cent fois l’oscillation",
+            "setting": "Le séisme de la page avec la magnitude 5 au lieu de 3.",
+            "reads": "De la magnitude 3 à la magnitude 5, l’amplitude mesurée des ondes sismiques devient cent fois plus grande : chaque magnitude entière de plus la multiplie par dix.",
+            "why": "Vérifie que la page calcule la magnitude comme logarithme décimal de l’oscillation : à Zurich, l’oscillation à magnitude 5 est cent fois celle à magnitude 3."
+          },
+          "three_circles": {
+            "title": "Trois cercles se rejoignent à l’épicentre : 40 km à l’ouest",
+            "setting": "Un séisme à la surface, 40 km à l’ouest et 30 km au nord du milieu de la carte.",
+            "reads": "L’épicentre se trouve à l’intersection de trois cercles autour de trois stations ; le rayon de chaque cercle vient du retard de l’onde S sur l’onde P à sa station. Une station donne un cercle, deux donnent deux lieux, seule la troisième un lieu.",
+            "why": "Vérifie comment la page trouve le lieu à partir de trois cercles. Les retards sont 9,59 s à Zurich, 21,40 s à Davos et 10,46 s au Sanetsch ; fois 7,987 km/s, les rayons ; les trois cercles se rejoignent, aux arrondis près, 40 km à l’ouest du milieu."
+          },
+          "depth": {
+            "title": "Trois sphères donnent la profondeur : 30 km",
+            "setting": "Un séisme à 30 km de profondeur, 60 km à l’est et 30 km au sud du milieu de la carte.",
+            "reads": "L’hypocentre est le lieu du foyer du séisme sous terre, avec profondeur, longitude et latitude ; l’épicentre se trouve juste au-dessus, à la surface.",
+            "why": "Vérifie comment la page trouve la profondeur à partir de trois retards : les cercles du séisme sont plus grands que les distances à la surface, et ce qui reste de chaque sphère sous l’épicentre est la profondeur. La page trouve 30 km aux arrondis près.",
+            "step": "Aucune source ne donne la profondeur sous forme de formule. Chaque station est à la surface, et son retard donne le chemin droit r jusqu’à l’hypocentre : (x − x_i)² + (y − y_i)² + h² = r_i². En soustrayant l’équation de la première station des deux autres, h² et les carrés de x et de y disparaissent ; deux droites donnent l’épicentre, puis h = √(r_i² − d_i²)."
+          }
+        }
+      },
+      "symbols": {
+        "quake_d": "distance du séisme",
+        "quake_dt": "retard de l’onde S sur l’onde P",
+        "quake_vP": "vitesse de l’onde P",
+        "quake_vS": "vitesse de l’onde S",
+        "quake_h": "profondeur du séisme",
+        "quake_AWA": "plus grande oscillation sur le sismogramme d’un sismographe Wood-Anderson",
+        "quake_ML": "magnitude locale",
+        "quake_R": "distance en ligne droite depuis l’hypocentre",
+        "quake_A": "plus grande oscillation du mouvement du sol",
+        "quake_xy": "épicentre sur la carte",
+        "quake_xiyi": "station i sur la carte",
+        "quake_ri": "rayon du cercle autour de la station i",
+        "quake_dti": "retard à la station i",
+        "quake_di": "distance de l’épicentre à la station i à la surface"
+      }
+    }
+  }
+}

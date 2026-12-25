@@ -3,7 +3,7 @@ and the rider's pitch against a clamped prong's first mode and its mass as felt
 where the rider sits.
 
 The page draws the browser port (``simulate/beats.ts``), held to this engine by
-``engine-cases.json``. What is measured here is the engine the port copies: the
+``simulate/cases``. What is measured here is the engine the port copies: the
 sum the page draws and plays, :func:`sound`, and the second fork's pitch,
 :func:`frequency_hz`.
 """

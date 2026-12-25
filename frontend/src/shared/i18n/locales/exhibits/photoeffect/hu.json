@@ -1,0 +1,192 @@
+{
+  "experiments": {
+    "photoeffect": {
+      "at": {
+        "tube": "Egy légüres csőben fémlemez áll, vele szemben egy gyűjtő. A lemezre fény esik. Ha elektronokat üt ki belőle, azok átrepülnek, és a műszer áramot mutat.",
+        "play": "Kezdje az erős vörös lámpával: semmi. Aztán vegye az ultraibolyát, amely százezerszer gyengébb. Utána keresse meg azt a színt, amelynél elkezdődik, és fékezze az elektronokat, amíg egy sem ér át.",
+        "real": "Wilhelm Hallwachs a 19. században figyelte meg egy cinklemezen: frissen megtisztítva és negatív töltéssel a lemez ultraibolya fényben elvesztette a töltését."
+      },
+      "scene": {
+        "current": "Áram: {{i}}",
+        "brake": "Fék: {{u}} V",
+        "light": "{{nm}} nm",
+        "unseen": "{{nm}} nm, láthatatlan",
+        "plate": "Lemez",
+        "collector": "Gyűjtő"
+      },
+      "energy": {
+        "axis": "Energia, eV",
+        "inside": "a lemezben",
+        "between": "a lemez és a gyűjtő között",
+        "caption": "A nyíl egy fénykvantum energiája, a lépcső a lemez elhagyásának ára. A fékezőfeszültség lejtőt tesz rá. Ha a nyíl magasabb a lépcsőnél, a leggyorsabb elektron ezen a magasságon repül tovább, a gyűjtőig vagy a lejtőig."
+      },
+      "chart": {
+        "axis_current": "Áram a gyűjtőn",
+        "axis_brake": "U fékezőfeszültség, V",
+        "nothing": "Ez a fény semmit sem szabadít ki a lemezből.",
+        "caption": "Vastagon a beállított fény, vékonyan ugyanaz a fény fele teljesítménnyel: fele akkora áram, de mindkettő ugyanannál az U₀ feszültségnél ér véget. A vége Einstein egyenletéből következik, a görbe alakja a mi feltevésünk."
+      },
+      "line": {
+        "axis_volts": "Az összes elektront megállító U₀ feszültség, V",
+        "axis_frequency": "A fény frekvenciája, THz",
+        "sodium": "Nátrium, mérés 1916-ból",
+        "zinc": "Cink, számítva"
+      },
+      "play": {
+        "title": "Egy lemez, egy fény és egy fék",
+        "hint": "Válasszon egy fémet és a két lámpa egyikét, vagy állítsa be maga a fény színét és teljesítményét. A fékezőfeszültség visszafelé, a lemezhez hajtja az elektronokat.",
+        "red": "Erős vörös",
+        "uv": "Gyenge UV",
+        "metal": "A lemez féme",
+        "metals": {
+          "caesium": "Cézium",
+          "sodium": "Nátrium",
+          "zinc": "Cink",
+          "copper": "Réz"
+        },
+        "colour": "λ hullámhossz",
+        "colour_hint": "A fény színe: a 700 nm mélyvörös, a 400 nm ibolya, alatta van a láthatatlan ultraibolya. A jel ennek a fémnek a határa: csak rövidebb hullámok szabadítanak ki elektronokat.",
+        "power": "P teljesítmény",
+        "power_hint": "Ennyi fény esik a lemez egy négyzetcentiméterére. Tízszer akkora teljesítmény tízszer annyi kvantum, mindegyik akkora, mint előbb.",
+        "brake": "U fékezőfeszültség",
+        "brake_hint": "A gyűjtő ennyi volttal negatívabb a lemeznél. Az elektron csak akkor ér oda, ha az energiája elég ehhez.",
+        "work": "W kilépési munka",
+        "work_hint": "Ennyibe kerül egy elektronnak a lemez elhagyása, elektronvoltban (eV). Az elektron egy eV-ot nyer, amikor egy voltot fut be.",
+        "caption": "Lassítva, nem méretarányosan: egy kis hullám egy fénykvantumot, egy pont egy elektront jelöl. A modellben legfeljebb minden ötvenedik kvantum szabadít ki elektront; a képen jóval több, hogy látni is lehessen valamit.",
+        "quantum_tile": "Egy fénykvantum",
+        "quanta_tile": "Kvantumok a lemezre",
+        "current_tile": "Áram a gyűjtőn",
+        "stop_tile": "Mindet megállítja: U₀",
+        "speed_note": "a leggyorsabbak: {{v}} km/s",
+        "edge_tile": "A fém határa",
+        "wait_tile": "Ennyi kellene egy hullámnak",
+        "status": {
+          "none": "Egy fénykvantum {{quantum}} eV-ot hoz, egy elektronnak {{work}} eV kell. Egy sem jön ki, és ezen több ilyen színű fény sem változtat.",
+          "enough": "Egy fénykvantum {{quantum}} eV-ot hoz, {{over}} eV-tal többet, mint amennyi egy elektronnak a lemez elhagyásához kell.",
+          "arrive": "Elektronok érik el a gyűjtőt.",
+          "turned": "Jönnek ki elektronok, de a fékezőfeszültség mindet visszafordítja.",
+          "edge": "Itt a határ: egy fénykvantum éppen annyit hoz, amennyi egy elektronnak kell, {{work}} eV-ot."
+        }
+      },
+      "model": {
+        "intro": "Három dolgot mérnek. Minden fémnek van határa: a hosszabb hullámú fény nem szabadít ki elektronokat. Ugyanolyan színű fényből több több elektront szabadít ki, de nem gyorsabbakat. És szinte azonnal jönnek, a másodperc milliárdod részénél rövidebb idő alatt. Einstein 1905-ben így magyarázta: a fény adagokban, kvantumokban adja le az energiáját.",
+        "quantum": "Egy kvantum energiája csak a színtől függ. Az ibolya fény frekvenciája nagyobb a vörösénél, így a kvantumai is nagyobbak.",
+        "ev": "Ilyen kis energiákra az elektronvoltot (eV) használják: ennyit nyer egy elektron, amikor egy voltot fut be. A 650 nm-es vörös fény egy kvantuma 1,91 eV, a 253,7 nm-es ultraibolyáé 4,89 eV.",
+        "einstein": "Egy kvantum egy elektronnak adja át az energiáját. A fém elhagyása W-be kerül, K a leggyorsabbaknak marad. Ha h·f kisebb W-nél, egy sem jön ki.",
+        "edge": "Ez a határ. A cinké 4,3 eV mellett 288 nm, az ultraibolyában, a nátriumé 2,28 eV mellett 544 nm, a zöldben, a céziumé 2,1 eV mellett 590 nm, a sárgában.",
+        "stopping": "A fékezőfeszültség minden elektrontól energiát vesz el. U₀-nál már a leggyorsabbak sem érnek át. A frekvencia függvényében ábrázolva U₀ egyenest ad, és ennek h/e meredeksége minden fémnél ugyanaz.",
+        "count": "Ennyi kvantum éri a lemezt másodpercenként. Kétszer annyi azonos színű fény kétszer annyi kvantum, mindegyik ugyanakkora.",
+        "lamps": "A vörös lámpa másodpercenként 3,3·10¹⁷ kvantumot küld a cinkre, mindegyiket 1,91 eV-tal a szükséges 4,3 helyett: semmi sem jön ki. Az ultraibolya 1,3·10¹²-t küld, nagyjából 260 000-szer kevesebbet, mindegyiket 4,89 eV-tal. Ha ezekből, ahogy feltesszük, nagyjából minden 2900. szabadít ki egy elektront, az másodpercenként 440 millió elektron, vagyis 70,5 billiomod amper (pA) áram.",
+        "standing": "Bizonyítja ez, hogy a fény részecskékből áll? Szigorúan véve nem: az ilyen kísérleteket elvben egy kellően teljes anyagelmélet is megmagyarázhatná, adagok nélkül magában a fényben. Csak az a mérés, hogyan érkeznek együtt a fotonok, mutatta ki az 1970-es és 1980-as években a fény kvantumhatásait.",
+        "daily": "A napelemekben és a kamerákban is elektronokat mozdít meg a fény, de ott a félvezetőben maradnak. Ott is eleget kell hoznia egy kvantumnak, legalább az úgynevezett tiltott sávot."
+      },
+      "computed": {
+        "system": "A kvantum, a határ, U₀ és a sebesség Einstein egyenletéből és h, c és e rögzített értékéből következik. Hogy hány elektron jön, és hogyan rostálja meg őket a fékezőfeszültség, az becslés.",
+        "current": "A gyűjtő árama: a másodpercenkénti kvantumok száma, szorozva az elektront kiszabadító hányaddal és az elektron töltésével. A határ közelében ez a hányad a megmaradó energia négyzetével nő. A zárójel elektronvoltban számol; a fékezőfeszültséget úgy vesszük, mintha a lépcső e·U-val magasabb volna.",
+        "yield": "Az y tényező feltevés: egy ezred négyzet-elektronvoltonként. Erősen függ a felülettől. Egy elektronforrásokról szóló kézikönyv 266 nm-nél és erős elektromos térben a kvantumok 0,014 %-át adja meg rézre és 0,62 %-át magnéziumra. Ezért az oldal áramai példák, nem előrejelzések.",
+        "wait": "Ha a fény energiája egyenletesen elosztva érkezne, az elektronnak várnia kellene, amíg elég esik az atomja felületére. Egy 0,1 nm széles atommal becsülve ez a cinknél 1,9 óra volna a gyenge ultraibolya lámpa alatt és 0,07 másodperc a vörös alatt, és a vörösnek is elégnek kellene lennie. A mért idő a másodperc milliárdod részénél rövidebb.",
+        "flight": "Így repülnek a kép elektronjai az egyenletes fékezőtérben, mint egy feldobott kő: át vagy vissza.",
+        "surface": "A kilépési munka a felületé, nem csak a fémé. A nátriumé itt 2,28 eV, egy másik táblázatban 2,75, Millikan frissen vágott nátriumáé pedig 1,82 eV volt.",
+        "left_out": "Nem számoljuk a két különböző fém közötti érintkezési feszültséget, az elektronok hőjét, amely kissé elmossa a határt, a lemezről visszaverődő fényt, és azt, amikor két kvantum jut egy elektronra, ami nagyon erős lézereknél fordul elő."
+      },
+      "sweet": {
+        "trick": "Az egyes adag számít, nem az összeg. Az erős vörös fény rengeteg kvantumot hoz, de mindegyik túl kicsi, és az elektron nem gyűjti össze őket. Az ultraibolyából kevés jön, de mindegyik egymaga is elég.",
+        "numbers": "A cink 4,3 eV-ot kér. Egy 650 nm-es vörös kvantum 1,91-et hoz, egy 253,7 nm-es ultraibolya 4,89-et.",
+        "caption": "Pontok: Millikan 1916-os nátriuma, a görbéiről leolvasva, hozzáadva az általa mért 2,51 V érintkezési feszültséget. Egyenesek: h/e meredekség, a nátriumnál az általa talált határtól, a cinknél 288 nm-től.",
+        "millikan": "Robert Millikan 1916-ban a nátriumra 4,124·10⁻¹⁵ volt per hertzet kapott, fél százalék bizonytalansággal; h/e értéke 4,136·10⁻¹⁵. Einstein egyenlete, írta, úgy tűnik, minden esetben pontosan a megfigyelt eredményt jósolja meg. A mögötte álló elméletet, az adagokban érkező fényt ugyanabban a cikkben mégis „teljesen tarthatatlannak” látta. Einstein az 1921-es fizikai Nobel-díjat különösen ezért a törvényért kapta."
+      },
+      "symbols": {
+        "E": "egy fénykvantum energiája",
+        "h": "Planck-állandó, 6,626·10⁻³⁴ J·s",
+        "f": "a fény frekvenciája",
+        "c": "fénysebesség, 299 792 458 m/s",
+        "lambda": "a fény hullámhossza",
+        "K": "a leggyorsabb elektronok energiája a lemezen kívül",
+        "hf": "egy fénykvantum energiája",
+        "W": "kilépési munka: a fém elhagyásának ára",
+        "lambda0": "a leghosszabb hullámhossz, amely még kiszabadít elektronokat",
+        "U0": "az összes elektront megállító fékezőfeszültség",
+        "e": "egy elektron töltése, előjel nélkül, 1,602·10⁻¹⁹ C",
+        "f0": "a határ frekvenciája, W/h",
+        "n": "kvantumok másodpercenként",
+        "P": "a lemezre eső fény teljesítménye",
+        "I": "áram a gyűjtőn",
+        "y": "hozam, feltevés szerint 0,001",
+        "U": "a beállított fékezőfeszültség",
+        "t": "várakozás, ha a fény egyenletesen oszlana el",
+        "S": "a fény teljesítménye felületegységenként",
+        "a": "egy atom szélessége, 0,1 nm",
+        "s": "hely a lemez (0) és a gyűjtő (1) között",
+        "K_one": "ennek az elektronnak az energiája a lemeznél",
+        "tau": "idő, egy fékezetlen 1 eV-os elektron repülési idejében számolva"
+      },
+      "view_scene": "A cső: fénykvantumok repülnek a lámpától a fémlemezhez, a kiszabadult elektronok a lemeztől a gyűjtőhöz",
+      "view_energy": "Egy fénykvantum energiája a lépcső mellett, amelyet az elektronnak a lemez elhagyásához le kell győznie",
+      "view_current": "A gyűjtő árama a fékezőfeszültség függvényében, a beállított fényre és feleannyi fényre",
+      "view_millikan": "Az összes elektront megállító feszültség a fény frekvenciájának függvényében, Millikan 1916-os méréseivel"
+    },
+    "checks": {
+      "cases": {
+        "photoeffect": {
+          "zinc_edge": {
+            "title": "Cink 288,3 nm-től",
+            "setting": "Cink (4,3 eV), 288 nm-es fény, 100 mW, fékezőfeszültség nélkül.",
+            "reads": "Wikipédia: K = hν − W, és W = hν₀. HyperPhysics: cink 4,3 eV. NIST: h = 4,135 667 696·10⁻¹⁵ eV/Hz. Tehát λ₀ = hc/W = 288,34 nm.",
+            "why": "Azt a határt ellenőrzi, ahol az elektronok elkezdenek kijönni. A h levágott számjegyeitől eltekintve pontos."
+          },
+          "green": {
+            "title": "Egy zöld fénykvantum: 3,58·10⁻¹⁹ J",
+            "setting": "555 nm-es fény, 100 mW, cinken.",
+            "reads": "Wikipédia: az 555 nm-es zöld fényben minden foton energiája E = hf = 3,58·10⁻¹⁹ J.",
+            "why": "Egy kvantum energiáját ellenőrzi, amelyből minden más következik. A forrás három számjegyet ad."
+          },
+          "slope": {
+            "title": "Millikan meredeksége: 4,124·10⁻¹⁵ V/Hz",
+            "setting": "Nátrium (2,28 eV), 433,9 és 253,5 nm-es fény, 0,001 mW.",
+            "reads": "Millikan 1916: a nátrium egyenesének meredeksége 4,124·10⁻¹⁵, bizonytalansága legfeljebb nagyjából 1 a 200-hoz, vagyis 0,5 %.",
+            "why": "Méréssel veti össze, mennyire nő U₀ a frekvenciával: az oldal két feszültségének különbsége osztva a frekvenciák különbségével. A megengedett eltérés Millikan saját 0,5 %-a."
+          },
+          "line_2535": {
+            "title": "Millikan legrövidebb hulláma: 3,03 V",
+            "setting": "Millikan friss nátriuma (1,8156 eV), 253,5 nm-es fény, 0,001 mW.",
+            "reads": "Millikan 1916: a 2535 Å-ös vonalnál az áram 0,52 V-nál ért véget, ehhez jön a mért 2,51 V érintkezési feszültség. A határa 43,9·10¹³ Hz volt.",
+            "why": "Magát U₀-t veti össze méréssel, nem csak a meredekséget. A megengedett eltérés 2 %: a feszültség és a határ a görbéiről leolvasott érték."
+          },
+          "current": {
+            "title": "70,5 billiomod amper",
+            "setting": "Cink (4,3 eV), 253,7 nm-es fény, 0,001 mW, fékezőfeszültség nélkül.",
+            "reads": "Wikipédia: a kvantumhatásfok (áram/egy elektron töltése)/(a fény teljesítménye/egy foton energiája). Rao és Dowell: a határ közelében arányos (hν − W)²-tel.",
+            "why": "Azt ellenőrzi, hogyan számolja az oldal a kvantumokat és az elektronokat. A h levágott számjegyeitől eltekintve pontos.",
+            "step": "A két szabály együtt, a mi feltevésünkkel (egy ezred eV²-onként): 10⁻⁶ W osztva 4,887 eV-tal 1,277·10¹² kvantum másodpercenként, ennek 0,587² ezrede, szorozva egy elektron töltésével: 7,05·10⁻¹¹ A."
+          },
+          "wave_wait": {
+            "title": "Egy hullámnak 6889 másodperc kellene",
+            "setting": "Cink (4,3 eV), 253,7 nm-es fény, 0,001 mW.",
+            "reads": "NPTEL-előadás, 8. példa: egy 10⁻⁸ cm átmérőjű atomra a nyaláb 10⁻¹⁶ cm²-e esik; a szükséges energia osztva ezzel a teljesítménnyel a hullámelmélet szerinti várakozás.",
+            "why": "Azt a becslést ellenőrzi, amelyen a hullámkép elbukik: a mért idő a másodperc milliárdod részénél rövidebb. Kerekítési hibától eltekintve pontos.",
+            "step": "A példa 1 mW-ot vesz 0,1 cm²-re és 10 eV-ot. Itt 0,001 mW esik 1 cm²-re, vagyis 0,01 W/m², és a cinkhez 4,3 eV kell: 6,89·10⁻¹⁹ J osztva 10⁻²² W-tal."
+          }
+        }
+      },
+      "symbols": {
+        "photoeffect_lambda0": "a leghosszabb hullámhossz, amely még kiszabadít elektronokat",
+        "photoeffect_h": "Planck-állandó",
+        "photoeffect_c": "fénysebesség",
+        "photoeffect_W": "a fém kilépési munkája",
+        "photoeffect_E": "egy fénykvantum energiája",
+        "photoeffect_f": "a fény frekvenciája",
+        "photoeffect_lambda": "a fény hullámhossza",
+        "photoeffect_U0": "az összes elektront megállító fékezőfeszültség",
+        "photoeffect_e": "elemi töltés",
+        "photoeffect_V0": "leolvasott feszültség, amelynél az áram véget ér",
+        "photoeffect_UK": "érintkezési feszültség a két fém között",
+        "photoeffect_I": "áram a gyűjtőn",
+        "photoeffect_P": "a fény teljesítménye",
+        "photoeffect_y": "hozam, feltevés szerint 0,001",
+        "photoeffect_t": "várakozás",
+        "photoeffect_S": "a fény teljesítménye felületegységenként, 0,01 W/m²",
+        "photoeffect_a": "egy atom szélessége, 0,1 nm"
+      }
+    }
+  }
+}

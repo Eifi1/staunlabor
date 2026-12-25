@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "wheels": {
+      "at": {
+        "ride": "A tricycle with square wheels stands on a road made of identical bumps. You pedal, and it rolls smoothly over them: the axles stay at the same height the whole way – and so do you.",
+        "flat": "On flat ground the same ride would be a rattle: the square tips from corner to corner, and with every side it goes up and down."
+      },
+      "view": "The tricycle on the road, from the side",
+      "play": {
+        "title": "The tricycle on the bumpy road",
+        "hint": "Push the tricycle with the mouse or a finger, or let it ride. Change the wheel and the road, and switch on the axle's trace.",
+        "wheel": "Wheel",
+        "shapes": {
+          "triangle": "Triangle",
+          "square": "Square",
+          "pentagon": "Pentagon",
+          "hexagon": "Hexagon"
+        },
+        "road": "Road",
+        "roads": {
+          "catenary": "Bumps",
+          "flat": "Flat"
+        },
+        "trace": "Axle's trace",
+        "trace_hint": "Draws the path of the front axle, and dashed the height at which it stays on the bumps.",
+        "caption": "Both wheels roll without slipping, each at its own place on the road; the frame spans their axles. A dot marks one corner of the wheel.",
+        "stuck": "A triangle would get stuck: its corner goes up to {{cut}} cm deep into the next bump before it reaches its valley. The drawing lets the wheel pass through and colours what is inside the road.",
+        "level": "The axle stays at the same height, {{height}} cm above the valleys: the tricycle rides smoothly.",
+        "level_stuck": "The axle would stay at the same height, {{height}} cm above the valleys – if the triangle did not get stuck in the bumps.",
+        "bobs": "The axle goes up and down by {{bob}} cm with every side: the tricycle bumps along.",
+        "along": "Front axle along the road",
+        "axle": "Front axle's height",
+        "turn": "Front wheel's turn",
+        "bob": "Axle's rise and fall",
+        "cut": "Corner in the road"
+      },
+      "change": {
+        "title": "Change the wheel",
+        "hint": "Make the wheels bigger or smaller. The bumps grow with them: every wheel has a road of its own.",
+        "inradius": "Axle to side",
+        "inradius_hint": "From the axle to the middle of a side, a; half the side for a square."
+      },
+      "figures": {
+        "side": "Side",
+        "corner": "Axle to corner",
+        "bump_length": "Length of a bump",
+        "bump_height": "Height of a bump",
+        "arc": "Arc of a bump",
+        "flat_bob": "Rise and fall on flat ground",
+        "valley": "Angle in a valley"
+      },
+      "model": {
+        "intro": "A wheel that does not slip turns, at every instant, about the point where it touches the road. For the axle to move level, that point must lie straight below it – and two things must match: how far the wheel reaches below the axle, and how deep the road lies there.",
+        "reach": "How far a side reaches straight below the axle when the wheel is turned by φ from lying flat on that side: a when it lies flat, more the further the wheel tips towards a corner.",
+        "road": "The road: a bump in the shape of an upside-down catenary, the curve of a hanging chain. Heights are measured from the axle, x from the middle of the bump; there the road lies a below the axle, further out deeper.",
+        "roll": "Without slipping, as much of the side rolls off as road is rolled over: on the side, a·tan φ from its middle to the contact; on the road, the arc a·sinh(x/a) from the top. So tan φ = sinh(x/a), and then the wheel reaches exactly as deep as the road lies: a/cos φ = a·cosh(x/a). The axle stays at the same height.",
+        "cut": "A bump ends where its arc is half a side long. There the road rises at 180°/n, and two bumps meet in a valley at exactly the angle the wheel has at a corner: the corner fits in as the next side comes down. For every polygon with the same a it is the same catenary, only cut shorter the more sides it has.",
+        "flat": "On flat ground the wheel stands on a corner and tips over it: the axle moves on an arc of a circle about that corner, between a, when a side lies flat, and R, when the corner is straight below it. It rises and falls by R − a – exactly as much as a bump is high."
+      },
+      "symbols": {
+        "r": "how far the wheel reaches straight below the axle",
+        "a": "from the axle to the middle of a side (the inradius); half the side for a square",
+        "phi": "the wheel's turn from lying flat on a side",
+        "y": "the road's height, measured from the axle; negative: below it",
+        "x": "place on the road, from the middle of the bump",
+        "s": "length of the arc from the bump's top to the place x",
+        "x1": "half a bump's length, from its top to its valley",
+        "n": "the wheel's number of sides",
+        "h": "the axle's height above flat ground",
+        "R": "from the axle to a corner (the circumradius)",
+        "xE": "where the corner the wheel stands on is"
+      },
+      "sweet": {
+        "reach": "The trick is in the wheel itself: how far it reaches below the axle depends on how far it is tipped. With a side lying flat it is {{inradius}} cm; standing on a corner, {{corner}} cm. On flat ground the axle therefore rises and falls by {{bob}} cm with every side.",
+        "road": "The bumpy road takes exactly that away: where the wheel reaches deeper, the road lies deeper, by exactly as much. Each bump is {{height}} cm high – as much as the axle would rise and fall on flat ground – and {{length}} cm long. Its arc measures {{arc}} cm: exactly one side of the wheel.",
+        "same": "For the triangle the sums work just as well, only the wheel does not fit its road: before a corner reaches its valley, it swings past it and goes {{cut}} cm deep into the next bump. A real triangle would get stuck there. From four sides on, nothing of the wheel comes closer to the road than the side it rolls on."
+      },
+      "chart": {
+        "hint": "Your wheel over two bumps: how far it reaches below the axle, how high the road lies beneath, and the sum of the two, the axle's height – it stays the same. Dashed: the same wheel's axle on flat ground.",
+        "reach": "Wheel below the axle",
+        "road": "Road",
+        "axle": "Axle on the bumps",
+        "flat": "Axle on flat ground",
+        "height": "Height above the valleys",
+        "along": "Along the road"
+      },
+      "computed": {
+        "system": "There is no differential equation to solve here: it is all geometry, in closed formulas. For each place of the axle, the page works out which bump the wheel rests on, how much of its side has rolled off, how far it has turned and how high its axle stands. That the axle stays at one height is a result, not an assumption: the height comes from the road's height and the side's position, and on any other curve it would wander.",
+        "drawing": "The drawing sets each wheel down on the road separately, the front one where you push the tricycle, the rear one a little behind, and spans the frame between their axles. When the tricycle rides, it moves on evenly, as if someone were pedalling evenly. Whether a wheel cuts into the road the page checks edge by edge: for each straight side it looks, over each bump, for the place where the side comes closest to it.",
+        "check": "The page's tests check, for wheels of 3 to 12 sides, that the axle stays at the same height on the bumps to within 10⁻¹⁴, that a bump's arc, measured along the road as drawn, is as long as a side, and that from four sides on nothing of the wheel cuts into the road. It is computed in your browser, with the same formulas as the site's engine.",
+        "left_out": "Left out: everything but the geometry. The wheel never slips, wheel and road do not give, and the pace is an even pedalling, not a sum of forces. At an even pace the wheel turns faster over a top than in a valley – the square in a valley at only 71 % – and the legs on the pedals would have to make up for that. And the wheels must be in step with the road, with a side on a top or a corner in a valley; a wheel put down out of step fits nowhere."
+      }
+    },
+    "checks": {
+      "cases": {
+        "wheels": {
+          "road": {
+            "title": "The road for the square",
+            "setting": "The page's square, sides of 40 cm (20 cm from the axle to a side), on its bumps.",
+            "reads": "A square wheel rolls smoothly if the ground consists of evenly shaped, upside-down catenaries of the right size and curvature. For the square of side 2 it is the catenary y = −cosh x, cut off at x = ±sinh⁻¹ 1; for a polygon, y = −A·cosh(x/A) with A = r, the inradius.",
+            "why": "Checks the road the page draws: a bump runs from −a·sinh⁻¹ 1 to +a·sinh⁻¹ 1, so it is 2 · 20 cm · ln(1 + √2) = 35.25 cm long. By hand sinh⁻¹ 1 is written ln(1 + √2); the page computes arsinh(tan 45°).",
+            "step": "The source gives the square of side 2, that is a = 1. All catenaries are the same curve, only enlarged: for a = 20 cm it is y = −a·cosh(x/a), cut off at x = ±a·sinh⁻¹ 1, as the source's second formula says with A = r = a."
+          },
+          "arc": {
+            "title": "An arc as long as a side",
+            "setting": "The page's square on its bumps.",
+            "reads": "Since each catenary section of the road is exactly as long as one side of the square, the corners always roll over the low points of the road and the middles of the sides over the high points.",
+            "why": "Checks that the wheel rolls without slipping: the page measures the arc of the road as drawn over one bump, valley to valley, as a sum of many short chords – no formula for the arc, only the heights. It is 40 cm long, as a side is, to within 10⁻⁹."
+          },
+          "level": {
+            "title": "The axle stays at one height",
+            "setting": "The page's square on its bumps.",
+            "reads": "Wherever the wheel is along the road, its centre is always the same distance above the table. A square's circumscribed circle passes through all four corners; its radius is R = ℓ/√2.",
+            "why": "Checks the axle's height at many places over two bumps, as the page sets the wheel down: even the place furthest off is at 28.28 cm, to within 10⁻¹².",
+            "step": "With a corner in a valley, the corner is straight below the axle, the circumradius R = ℓ/√2 = 40 cm/√2 = 28.28 cm lower. By the first source this distance is the same everywhere."
+          },
+          "flat": {
+            "title": "On flat ground: up and down",
+            "setting": "The page's square on flat ground.",
+            "reads": "The centre of the inscribed circle is the centre of the square, its radius r = ℓ/2. The circumscribed circle passes through all four corners; its radius is R = ℓ/√2.",
+            "why": "Checks how far the axle goes up and down on flat ground while one side rolls: 28.28 cm − 20 cm = 8.28 cm. The road's bumps are exactly that high.",
+            "step": "With a side lying flat on the ground, the axle stands the inradius ℓ/2 above it; as the wheel tips over a corner, that corner comes straight below the axle once, the circumradius ℓ/√2 lower. The difference is the rise and fall: ℓ/√2 − ℓ/2 = (√2 − 1)·a."
+          },
+          "hexagon": {
+            "title": "The road for the hexagon",
+            "setting": "A hexagon, 20 cm from the axle to the middle of a side, on its bumps.",
+            "reads": "For a regular n-gon the road is the catenary y = −A·cosh(x/A) with A = r = R·cot(π/n), r the inradius, each side 2R long. Without slipping, the arcs of wheel and road between corresponding contact points are equal. The catenary's arc length is s = a·sinh(x/a). The wheels can be any regular polygon except a triangle.",
+            "why": "Checks that the page cuts the road right for any polygon: a bump of the hexagon is a·ln 3 = 21.97 cm long, shorter than the 23.09 cm of a side, because the road is curved.",
+            "step": "Half a side is R = a·tan 30° = a/√3 long and rolls over half a bump: a·sinh(x₁/a) = a/√3. So x₁ = a·sinh⁻¹(1/√3) = a·ln(1/√3 + 2/√3) = a·ln √3, and the whole bump is 2x₁ = a·ln 3 long."
+          },
+          "triangle": {
+            "title": "The triangle gets stuck",
+            "setting": "A triangle, 20 cm from the axle to the middle of a side, on its bumps; the tricycle where a corner is deepest in a bump.",
+            "reads": "The motion is smooth in the sense that the centre follows a straight line; for the equilateral triangle, though, no real model could be built, because the corners would get “stuck” in the ruts. The wheels can be any regular polygon except a triangle.",
+            "why": "Checks how deep the triangle's corner goes into the next bump: 1.90 cm, nearly a tenth of a. The page looks for the deepest place edge by edge over the whole wheel; by hand only the path of the leading corner is followed, place by place over half a bump.",
+            "step": "The axle stays 2a above the valleys (the triangle's circumradius); the wheel is turned by φ with tan φ = sinh(x/a), from the catenary's arc length. The leading corner is then at −30° − φ, 2a from the axle. The next bump has its top at 2x₁ with a·sinh(x₁/a) = a·√3, half a side, so x₁ = a·ln(√3 + 2); it lies 2a − a·cosh((x − 2x₁)/a) above the valleys. How deep the corner gets below it at most is the cut."
+          }
+        }
+      },
+      "symbols": {
+        "wheels_y": "the road's height, measured from the axle",
+        "wheels_x": "place on the road, from the middle of a bump",
+        "wheels_a": "from the axle to the middle of a side (the inradius)",
+        "wheels_bump": "a bump's length along the road",
+        "wheels_arc": "the length of a bump's arc",
+        "wheels_side": "the wheel's side",
+        "wheels_axle": "the axle's height above the valleys",
+        "wheels_R": "from the axle to a corner (the circumradius)",
+        "wheels_r": "from the axle to the middle of a side (the inradius)",
+        "wheels_bob": "the axle's rise and fall on flat ground",
+        "wheels_x1": "half a bump's length, from its top to its valley",
+        "wheels_cut": "how deep the corner goes into the next bump",
+        "wheels_corner_pos": "where the leading corner is",
+        "wheels_phi": "the wheel's turn from lying flat on a side"
+      }
+    }
+  }
+}

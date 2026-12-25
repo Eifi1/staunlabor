@@ -1,0 +1,194 @@
+{
+  "experiments": {
+    "faraday": {
+      "at": {
+        "bench": "A lamp shines through a polarising filter, a tube of water inside a long coil and a second filter, the analyser. Turn the analyser until it crosses the first one: the screen behind it goes dark.",
+        "current": "Now switch on the current in the coil. Light comes through again, faint and bluish. Turn the analyser a little further, and it is dark again. Reverse the current, and you have to turn the other way.",
+        "faraday": "Michael Faraday found this in 1845, first in a heavy glass of his own making between the poles of an electromagnet, then in water inside a coil: the first sign that light and magnetism belong together. Why does the current let the light through?"
+      },
+      "view_bench": "The bench from the side: lamp, polariser, coil with the sample, analyser and screen; above the coil the light's plane at five places through the sample",
+      "view_spectrum": "The light behind the analyser, colour by colour, and the colour seen",
+      "view_trick": "The light through the analyser over its angle, without and with current",
+      "play": {
+        "title": "Light through the coil",
+        "hint": "“Current on” switches the coil on and off, “Reverse” turns the current round, “Turn to dark” turns the analyser to where the least light comes through. The sliders set the current, the analyser's angle, the colour and the sample's length; above the drawing choose the sample, white light or one colour, and a mirror that sends the light back through the coil.",
+        "switch_on": "Current on",
+        "switch_off": "Current off",
+        "reverse": "Reverse",
+        "follow": "Turn to dark",
+        "sample": "In the coil",
+        "sample_water": "Water",
+        "sample_flint": "Flint glass",
+        "sample_heavy": "Heavy glass",
+        "sample_garnet": "Garnet",
+        "light": "Light",
+        "light_white": "White",
+        "light_line": "One colour",
+        "passes": "Through the coil",
+        "passes_once": "Once",
+        "passes_back": "There and back",
+        "current": "Current in the coil",
+        "current_hint": "3000 turns over 30 cm. Negative: the current goes round the other way. Moving the slider switches the current on.",
+        "analyser": "Analyser",
+        "analyser_hint": "The analyser's axis against the first filter's: at 0° parallel, at 90° crossed, the mark.",
+        "colour": "Colour",
+        "colour_hint": "The one colour's wavelength. The marks: blue 450 nm, sodium yellow 589 nm, red 650 nm.",
+        "length": "Sample's length",
+        "length_hint": "How long the sample is, in the coil's middle; the coil is 30 cm long. The marks: a garnet rod of 2 cm, and the whole coil.",
+        "caption": "The light's plane as a double arrow: over the coil at five places from the sample's start to its end, on the analyser as it arrives there; in white light for blue, green and red, white where the three still lie together. The analyser lets through only what swings along its lines.",
+        "turn_tile": "Turn at {{nm}} nm",
+        "blue_tile": "Turn of blue, 450 nm",
+        "red_tile": "Turn of red, 650 nm",
+        "through_tile": "Light through",
+        "dark_tile": "Darkest at",
+        "field_tile": "Field in the coil's middle",
+        "verdet_tile": "Verdet constant V",
+        "dn_tile": "Δn of the circular waves",
+        "isolator_tile": "Length for 45°",
+        "no_current": "no current",
+        "status": {
+          "dark": "No current, crossed filters: dark.",
+          "off": "No current: the analyser lets {{pct}} % through, by the angle between the filters alone.",
+          "on": "The coil's field turns the light by {{beta}}° (at {{nm}} nm): the analyser is no longer crossed to the light, and {{pct}} % comes through.",
+          "followed_white": "The analyser turned {{deg}}° further: nearly dark. As blue turns more than red, a coloured trace of {{rest}} % is left.",
+          "followed_line": "The analyser turned {{deg}}° further, as far as the light: dark again."
+        },
+        "labels": {
+          "lamp": "Lamp",
+          "polariser": "Polariser",
+          "coil": "Coil · {{sample}} {{cm}} cm",
+          "analyser": "Analyser",
+          "screen": "Screen",
+          "mirror": "Mirror"
+        }
+      },
+      "spectrum": {
+        "caption": "Each bar is the share of one colour that the analyser lets through, by Malus's law with that colour's own turn: blue turns more than red. Together they make the light seen, at the right as bright as it is and at full brightness. The scale reaches to the next step above the brightest colour: 1, 2, 5, 10 … 100 %.",
+        "axis": "wavelength",
+        "seen": "seen",
+        "hue": "colour"
+      },
+      "trick": {
+        "caption": "The light through the analyser over its angle: without current dashed, with this page's 10 A in water solid. The curve moves sideways by the turn, so at 90° it is no longer dark; the dot shows where it is darkest now.",
+        "crossed": "crossed",
+        "axis": "analyser's angle"
+      },
+      "sweet": {
+        "trick": "Crossed filters stop the light only as long as its plane stands across the analyser. The coil's field turns that plane while the light runs through the water, so the analyser no longer stands across the light that arrives. Its dark setting has turned with the light: turn it after the light, and it is dark again.",
+        "numbers": "In this page's coil, 10 A turn green light in water by 8.7°, and 2.1 % of white light comes through. Faraday's own trick (1846): set the analyser just short of dark. 5° short, 0.8 % comes through without current, 5.3 % with it, seven times as much, and 0.4 % with the current reversed."
+      },
+      "model": {
+        "intro": "Light is a wave whose electric field swings in one plane. The first filter lets through only light swinging along its axis; the analyser behind it, crossed, lets none of it through. In a magnetic field along the light, water, glass and many other transparent bodies turn that plane, the more the stronger the field and the longer the way (Faraday 1846).",
+        "turn": "The turn is the material's Verdet constant V times the field along the light, summed over the sample (Vojna and colleagues 2019); in an even field simply V·B·d.",
+        "coil_intro": "The coil's field is strongest in its middle and falls off towards its ends. On its axis it is:",
+        "field": "The field on a finite coil's axis (Wikipedia, “Solenoid”); deep inside a long coil it tends to μ₀NI/l.",
+        "sum": "Summed over a sample of length d in the coil's middle (derived). Along the whole axis the sum is μ₀NI, however long the coil: Ampère's law.",
+        "coil_numbers": "This page's coil: 3000 turns over 30 cm, of radius 2.5 cm. At 10 A, 30,000 ampere-turns, it gives 124 mT in its middle, 1.4 % less than the 126 mT of an endless coil. Summed over a 30 cm column of water filling it: 0.0347 T·m, 92 % of μ₀NI = 0.0377 T·m, 116 mT on average.",
+        "malus_intro": "Behind the analyser:",
+        "malus": "Malus's law with the light's plane turned by β: the analyser at θ lets through cos² of the angle between its axis and the light's plane.",
+        "malus_numbers": "With crossed filters, θ = 90°, sin²β comes through: of sodium yellow, turned by 7.6°, 1.7 %; of white light 2.1 %. Turned 7.6° further, sodium yellow is dark again; white light is darkest at 98.2°, where a coloured trace of 0.05 % is left. Reversed, the current turns the light the other way.",
+        "verdet_intro": "How strongly a material turns light is its Verdet constant. For water Turvey measured 3.98 µrad per ampere of field strength at 643.3 nm (1993); towards blue it grows about as λ^−2.1. Faraday compared other bodies with water, expressly without claiming exact numbers: flint glass 2.8 times, his heavy glass 6 times as strong (§2215).",
+        "water": "Water's Verdet constant, from Turvey's measurement and his survey's λ^−2.1, for the glasses times Faraday's factor k.",
+        "garnet": "Terbium gallium garnet, the crystal in isolators: Vojna and colleagues' fit (2019). It is paramagnetic and turns the light against the current: its V is negative.",
+        "verdet_numbers": "Water: 3.17 rad/(T·m) at 643.3 nm, 3.81 at 589 nm, 4.40 at 550 nm, 6.71 at 450 nm. With 10 A in this page's coil it turns green light by 8.7°, blue by 13.3°, red by 6.2°: blue 2.2 times as much as red. Heavy glass instead of water, 30 cm long: 52.5°, flint glass 24.5°. The garnet: 130.6 rad/(T·m) at 633 nm; a rod of 2 cm turns blue by 45.1°, green by 26.3°, red by 17.4°, the other way round: 17.7 % of white light comes through crossed filters, blue.",
+        "back_intro": "A mirror behind the coil sends the light back through it. A sugar solution's turn goes with the light: on the way back it is undone. Faraday's turn goes with the field, not with the light (Faraday §2232): the way back adds it a second time.",
+        "back": "Faraday's turn β is added on the way back, a natural turn α (sugar's) cancels itself (Wikipedia: the rotation doubles).",
+        "back_numbers": "With the mirror, water at 10 A turns green light by 17.5°. An optical isolator uses this: 45° there and 45° back lay returning light across the first filter, which stops it. A garnet rod of 6.0 mm does that in 1 T at 633 nm; in this page's coil it would have to be 3.4 cm long for green light, water 1.44 m.",
+        "circular": "Linearly polarised light is two circular waves turning opposite ways. The field makes one a little faster than the other; Δn is the difference of their refractive indices (Jain and colleagues 1999).",
+        "circular_numbers": "For sodium yellow in water at 10 A, Δn = 8.3·10⁻⁸: the two waves differ by eight parts in a hundred million."
+      },
+      "computed": {
+        "system": "Nothing moves here: every number is a closed formula. For white light the page sums over the visible wavelengths, 380 to 780 nm in steps of 5 nm: each colour turned by its own β, let through by Malus's law, weighted by the lamp's spectrum (a glowing body at 3000 K) and the eye's sensitivity.",
+        "white": "The brightness Y behind the analyser, and its darkest setting: as a sum of terms in cos 2(θ − β) it is least where this angle says (derived).",
+        "solved": "The colour seen is the CIE standard observer's three numbers for the light let through, turned into the screen's red, green and blue, as for the rainbow and the sky. The browser computes the same as the server.",
+        "left_out": "Left out: real filters, which let a little light through even crossed; an iron core, which would make the coil's field many times stronger (Faraday's helices were “very feeble” without one); the coil warming up, and the water with it; a sample off the axis; strain in the glass, which turns light too; absorption and light reflected inside."
+      },
+      "symbols": {
+        "beta": "turn of the light's plane",
+        "V": "Verdet constant of the sample",
+        "B": "magnetic field along the light",
+        "z": "place on the coil's axis, from its middle",
+        "d": "length of the sample",
+        "mu0": "magnetic constant",
+        "N": "number of turns",
+        "I": "current in the coil",
+        "l": "length of the coil",
+        "R": "radius of the coil",
+        "ampere": "the sum along the whole axis, Ampère's law",
+        "share": "share of the polarised light the analyser lets through",
+        "theta": "angle of the analyser's axis against the first filter's",
+        "lambda": "wavelength",
+        "k": "factor against water: 1 water, 2.8 flint glass, 6.0 heavy glass",
+        "FG": "constants of the fit",
+        "lambda0": "wavelength of the absorption the fit puts in",
+        "beta2": "turn there and back",
+        "alpha": "a natural turn, a sugar solution's",
+        "dn": "difference of the two circular waves' refractive indices",
+        "Y": "brightness seen, against parallel filters without current",
+        "S": "lamp's spectrum at λ",
+        "ybar": "eye's sensitivity at λ (CIE)",
+        "betal": "turn of the colour λ",
+        "thetamin": "analyser's darkest setting"
+      }
+    },
+    "checks": {
+      "cases": {
+        "faraday": {
+          "turvey": {
+            "title": "Water in the coil, 643.3 nm: 6.29°",
+            "setting": "Water filling this page's coil, 30 cm, at 10 A; red light of 643.3 nm, Turvey's wavelength.",
+            "reads": "Turvey: the plane of polarisation turns by V·H·dl in each element dl, H the field strength there; for water at 643.3 nm and 19 °C, V = 3.98 µrad/A. Vojna and colleagues: θ = ∫V·B dL. Wikipedia gives the field on a coil's axis.",
+            "why": "Checks the page's turn against Turvey's constant and the field on the coil's axis, summed by hand slice by slice: 3.98 µrad/A × 27,604 A = 6.29°. Of the 30,000 ampere-turns the column catches 92 %."
+          },
+          "malus": {
+            "title": "Crossed filters, sodium yellow: 1.74 %",
+            "setting": "The same water at 10 A, the analyser at 90°, crossed; sodium yellow, 589 nm.",
+            "reads": "Wikipedia: by Malus's law a perfect polariser lets I = I₀·cos²θᵢ through; crossed, in theory no light. Jain and colleagues: behind an analyser at φ to the polariser, I = cos²(φ − θ)·A₀². Turvey: for water V ∝ λ^−2.1.",
+            "why": "Checks the light the page lets through crossed filters: turned by 7.58° at 589 nm, cos²(90° − 7.58°) = 1.74 %."
+          },
+          "garnet": {
+            "title": "The garnet at 633 nm: 130.6 rad/(T·m)",
+            "setting": "A 2 cm rod of terbium gallium garnet in the coil, at 10 A; red light of 633 nm.",
+            "reads": "Vojna and colleagues: the single-transition model V(λ) = Fλ₀²/(λ² − λ₀²) + G; for TGG F = 820.3 and G = −6.2 rad/(T·m), λ₀ = 239.3 nm, |V| = 130.6 rad/(T·m) at 633 nm. Wikipedia: TGG ≈ −134 rad/(T·m) at 632 nm.",
+            "why": "Checks the garnet's constant the page uses against the table's value: the fit gives 130.58, the table 130.6; half a unit of the last digit is allowed. Negative, as Wikipedia writes it: the garnet turns against the current."
+          },
+          "there_and_back": {
+            "title": "There and back: 15.15°",
+            "setting": "The water at 10 A in sodium yellow, with a mirror behind the coil: the light passes twice.",
+            "reads": "Wikipedia: a positive Verdet constant turns anticlockwise along the field and clockwise against it; so light reflected back through the material is turned twice. Faraday: the induced turn is added to a natural one in one direction and subtracted from it in the other. Wikipedia, optical isolator: the direction of rotation does not depend on the direction of propagation.",
+            "why": "Checks that the page adds the turn on the way back instead of undoing it: 7.58° there, 7.58° back, 15.15°. A sugar solution would come back to 0°."
+          },
+          "heavy_glass": {
+            "title": "Faraday's heavy glass: six times water",
+            "setting": "Heavy glass instead of water, 30 cm, at 10 A, sodium yellow.",
+            "reads": "Faraday (1846, §2215), expressly without claiming exact numbers, water 1: oil of turpentine 11.8 (its own, natural turn), heavy glass 6.0, flint glass 2.8, rock salt 2.2.",
+            "why": "Checks that the page turns the light in heavy glass as much more as Faraday found: 6.0 times the turn in water at the same length and current."
+          },
+          "blue": {
+            "title": "Blue turns more: 2.04 times",
+            "setting": "The water at 10 A, blue light of 450 nm.",
+            "reads": "Jain and colleagues: the data agree with the λ⁻² dependence of the Verdet constant of diamagnetic materials where they do not absorb. Turvey: the earlier measurements of water showed V ∝ λ^−2.1.",
+            "why": "Checks how much more the page turns blue than red: by λ⁻², (643.3/450)² = 2.04; the page follows Turvey's λ^−2.1, 2.12. The two part by 3.6 % at 450 nm; 5 % is allowed."
+          }
+        }
+      },
+      "symbols": {
+        "faraday_beta": "turn of the light's plane",
+        "faraday_VH": "Verdet constant per field strength H, Turvey's",
+        "faraday_H": "field strength on the coil's axis",
+        "faraday_NI": "turns and current",
+        "faraday_lR": "coil's length and radius",
+        "faraday_z": "place on the axis",
+        "faraday_share": "share of the light let through",
+        "faraday_theta": "analyser's angle",
+        "faraday_lambda": "wavelength",
+        "faraday_V": "Verdet constant",
+        "faraday_FG": "constants of the fit",
+        "faraday_lambda0": "wavelength of the absorption in the fit",
+        "faraday_beta2": "turn once, and there and back",
+        "faraday_alpha": "a natural turn, once, and there and back",
+        "faraday_betaSW": "turn in heavy glass and in water"
+      }
+    }
+  }
+}

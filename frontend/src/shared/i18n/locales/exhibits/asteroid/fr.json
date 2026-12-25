@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "asteroid": {
+      "at": {
+        "rock": "Un astéroïde inventé vole droit vers la Terre. Des années avant, une sonde le percute et lui donne une petite poussée. Est-ce assez ?",
+        "play": "Vous choisissez combien d’années avant la sonde frappe, combien elle pèse et la taille de l’astéroïde. Puis laissez-le arriver près de la Terre.",
+        "real": "On l’a répété une fois : le 26 septembre 2022, la sonde DART de la NASA a percuté Dimorphos exprès. Il mesure environ 150 m et tourne autour d’un astéroïde plus grand, Didymos. Selon la NASA, les deux n’étaient un danger pour la Terre ni avant ni après. La page commence avec la masse et la vitesse de DART."
+      },
+      "late": {
+        "s": "{{n}} s",
+        "min": "{{n}} min",
+        "h": "{{n}} h",
+        "d": "{{n}} jours"
+      },
+      "view": {
+        "late": "{{late}} de retard",
+        "before": "sans poussée",
+        "earth": "Terre",
+        "radius": "1 rayon terrestre",
+        "radii": "{{n}} rayons terrestres"
+      },
+      "view_scene": "Le chemin de l’astéroïde, vu de la Terre",
+      "view_chart": "Retard de l’astéroïde selon le nombre d’années d’avance",
+      "view_lead": "Avance après une poussée vers l’avant, selon les jours",
+      "chart": {
+        "up": "Retard en rayons terrestres",
+        "along": "Années avant",
+        "caption": "Retard à la rencontre selon le nombre d’années avant laquelle la sonde frappe. Tirets : ce qu’il faut. Point : votre choix."
+      },
+      "lead": {
+        "up": "Avance en km",
+        "along": "Jours après la poussée",
+        "ahead": "en avance",
+        "behind": "en retard",
+        "caption": "Les 120 premiers jours après une poussée de 2,7 mm/s vers l’avant. Tirets : où serait l’astéroïde sans elle."
+      },
+      "play": {
+        "title": "Pousser l’astéroïde",
+        "hint": "Réglez combien de temps avant la sonde frappe et combien elle pèse.",
+        "arrive": "Le laisser arriver",
+        "skip": "Aller à la fin",
+        "like": "Commencer avec",
+        "likes": {
+          "late": "DART, 10 ans avant",
+          "early": "DART, 32 ans avant",
+          "heavy": "1900 kg, 10 ans avant"
+        },
+        "years": "Années avant",
+        "years_unit": "ans",
+        "years_hint": "Combien de temps avant la rencontre avec la Terre la sonde frappe. La page compte des années entières.",
+        "probe": "Masse de la sonde",
+        "probe_hint": "Le repère est DART avec 579 kg. La vitesse est toujours celle de DART, 6,1 km/s.",
+        "size": "Taille de l’astéroïde",
+        "size_hint": "Son diamètre. Deux fois plus grand, il est huit fois plus lourd. Le repère est un rocher comme Dimorphos.",
+        "beta": "Renfort β",
+        "beta_hint": "Combien de fois le choc pousse plus fort que la sonde seule, parce que de la roche jaillit. À 1, rien ne jaillit. Le repère est la valeur mesurée pour DART.",
+        "caption": "Vu de la Terre. Tirets : le chemin sans poussée. Pointillés : à quelle distance l’astéroïde doit viser, car la Terre l’attire. La Terre et les distances sont à l’échelle, l’astéroïde est dessiné bien trop grand. Le film ne va pas au rythme réel.",
+        "push": "Poussée",
+        "yearly": "Retard par an",
+        "behind": "Retard à la rencontre",
+        "enough_years": "Assez tôt dès",
+        "enough_kg": "Assez lourde dès",
+        "enough_kg_note": "avec autant d’années",
+        "energy": "Énergie par kilogramme",
+        "status": {
+          "hits": "Touché : l’astéroïde n’a que {{late}} de retard, il en faudrait {{enough}}. Cette poussée devrait venir au moins {{years}} ans avant.",
+          "misses": "Manqué : l’astéroïde a {{late}} de retard et passe à {{above}} km au-dessus du sol.",
+          "shatters": "Mais un choc aussi fort ({{energy}} J/kg) le briserait sans doute, et alors le calcul ne vaut plus."
+        }
+      },
+      "sweet": {
+        "trick": "La poussée est minuscule : à 2,7 mm/s, on avance de 10 m en une heure. Mais elle agit pendant des années. Et l’astéroïde n’a pas besoin de s’éloigner beaucoup de son orbite. Il suffit qu’il arrive quelques minutes trop tard là où il toucherait la Terre : elle ne met que 7 minutes environ pour parcourir sa propre largeur.",
+        "odd": "Le plus étrange : poussé vers l’avant, il arrive en retard. Au début, il prend vraiment de l’avance, au plus 6,6 km après 42 jours. Mais la poussée le hisse sur une orbite plus large, où un tour dure plus longtemps. Après 74 jours, l’avance a disparu, et le retard grandit d’année en année.",
+        "lead": "L’avance sur une orbite circulaire. La partie avec le sinus ne fait qu’osciller. La partie −3t grandit toujours et crée le retard.",
+        "dimorphos": "DART a montré la même chose à l’envers : la sonde a freiné Dimorphos, qui tournait autour de Didymos à 18 cm/s. C’est pourquoi il fait désormais son tour plus vite, en 11 h 22 min au lieu de 11 h 55 min. On a mesuré 33 ± 1 minutes de moins ; à partir de la poussée mesurée, la règle du 3 donne {{minutes}} minutes.",
+        "orbit": "Pourquoi quelque chose reste en l’air sur une orbite plus large :"
+      },
+      "model": {
+        "intro": "Le calcul a trois étapes : la poussée, les années qui suivent et la rencontre avec la Terre.",
+        "push": "La poussée : la sonde cède sa quantité de mouvement, sa masse fois sa vitesse. Le choc projette aussi de la roche vers l’arrière, ce qui pousse l’astéroïde encore plus fort. β dit combien de fois la poussée entière dépasse la quantité de mouvement de la sonde seule.",
+        "beta": "Pour DART, on a d’abord donné β = 3,6, mais avec une densité supposée de 2400 kg/m³. Une mesure de 2026 donne pour Dimorphos 1540 ± 220 kg/m³ et β = 2,1 ± 0,3. La poussée elle-même est connue plus directement : 2,70 ± 0,10 mm/s. La page prend les valeurs récentes et trouve aussi 2,7 mm/s. Pour un autre astéroïde, β peut être différent ; on attend environ 1 à 6.",
+        "years": "Les années : sur une orbite circulaire, une poussée vers l’avant allonge un peu chaque tour. Après le temps t, l’astéroïde a un retard de trois fois la poussée fois le temps. Deux fois plus tôt donne deux fois plus.",
+        "years_numbers": "Ainsi 2,7 mm/s deviennent 260 km en un an et 2600 km en dix ans. C’est exact après des tours entiers ; la page compte donc des années entières.",
+        "oblong": "Les vrais astéroïdes suivent des orbites allongées. Sur une orbite comme celle de Didymos, avec la rencontre au point le plus proche du Soleil, le 3 devient 6,7 si la sonde frappe aussi à cet endroit. Si elle frappe au point le plus éloigné du Soleil, il reste 3.",
+        "meet": "La rencontre : pendant que l’astéroïde prend du retard, la Terre continue. Vu d’elle, il vise donc à côté. Que les chemins se croisent à 30° et que les deux aillent aussi vite est notre choix. L’astéroïde s’approche alors de la Terre à 15,4 km/s.",
+        "needed": "Voici à quelle distance du centre de la Terre il doit viser. Un rayon terrestre ne suffit pas, car la Terre l’attire et courbe son chemin.",
+        "needed_numbers": "Dans le modèle, cela fait 7900 km, 24 % de plus que le rayon terrestre. Pour cela, il doit avoir 274 s de retard, soit 4,6 minutes.",
+        "shatter": "Le choc ne doit pas être trop fort. Vers 100 J pour chaque kilogramme de l’astéroïde, celui-ci se briserait sans doute ; ce n’est qu’un ordre de grandeur. Pour DART, la page donne 4 J/kg.",
+        "sun": "DART a aussi changé l’orbite du couple autour du Soleil : sa vitesse de 11,7 ± 1,3 µm/s, son tour de 2,1 ans de 0,15 s. Selon les auteurs de la mesure, c’est la première fois que l’être humain change de façon mesurable l’orbite d’un corps céleste autour du Soleil.",
+        "crater": "Ce que fait un rocher qui frappe quand même :"
+      },
+      "computed": {
+        "closed": "La page utilise des formules toutes faites, sans pas de temps. Le film ne montre que le chemin.",
+        "nearest": "Le chemin courbé est une hyperbole. La formule donne la plus petite distance entre l’astéroïde et le centre de la Terre. Si elle est inférieure au rayon terrestre, il frappe.",
+        "others": "D’autres calculs donnent des nombres semblables. Selon une règle approximative, 1 cm/s dix ans avant décale un astéroïde d’environ un rayon terrestre ; ici, c’est un et demi. Dans une étude qui choisit la meilleure poussée possible, 3,5 mm/s dix ans avant suffisent ; ici, il faut 8,6 mm/s.",
+        "left_out": "On laisse de côté les orbites allongées, l’attraction des autres planètes, la taille de l’astéroïde au passage, l’atmosphère et les chocs décentrés. En réalité, β dépend de la roche, de la vitesse et de la taille. Et le fait qu’on ne connaisse une orbite qu’à peu près des années à l’avance n’intervient pas."
+      },
+      "symbols": {
+        "M": "masse de l’astéroïde",
+        "dv": "poussée : changement de vitesse",
+        "beta": "renfort dû à la roche projetée",
+        "m": "masse de la sonde",
+        "U": "vitesse de la sonde par rapport à l’astéroïde",
+        "ds": "retard le long de l’orbite",
+        "t": "temps depuis la poussée",
+        "b": "distance du centre de la Terre que vise l’astéroïde",
+        "phi": "angle entre les deux chemins, 30°",
+        "vinf": "vitesse par rapport à la Terre avant qu’elle ne l’attire",
+        "v": "vitesse de la Terre et de l’astéroïde autour du Soleil",
+        "bmin": "distance à viser nécessaire",
+        "R": "rayon de la Terre, 6371 km",
+        "ve": "vitesse de libération de la Terre, 11,186 km/s",
+        "q": "énergie pour chaque kilogramme de l’astéroïde",
+        "r": "plus petite distance du centre de la Terre",
+        "k": "longueur qui dit combien la Terre courbe le chemin",
+        "x": "avance ; négative, c’est un retard",
+        "n": "vitesse angulaire, 2π en un an"
+      }
+    },
+    "checks": {
+      "cases": {
+        "asteroid": {
+          "push": {
+            "title": "La poussée de DART : 2,70 mm/s",
+            "setting": "DART avec 579,4 kg et 6,14 km/s, Dimorphos comme une boule de 150 m à 1540 kg/m³, β = 2,1.",
+            "reads": "Cheng et d’autres 2023 : Dimorphos a ralenti de 2,70 ± 0,10 mm/s.",
+            "why": "Vérifie le bilan de quantité de mouvement. On admet l’erreur de la mesure, 3,7 %. La densité et β viennent elles-mêmes du choc de DART, mais de l’orbite autour du Soleil."
+          },
+          "lap": {
+            "title": "Dimorphos fait son tour 33 minutes plus tôt",
+            "setting": "Une poussée de 2,70 mm/s contre la marche, à 1,206 km de distance et avec un tour de 11,92 h.",
+            "reads": "Thomas et d’autres 2023 : le tour a raccourci de 33,0 ± 1,0 minutes.",
+            "why": "Vérifie la règle du 3 sur une vraie orbite. On admet l’erreur de la mesure, 3 %. La poussée a été tirée de ce tour, avec un modèle plus fin que celui-ci."
+          },
+          "aim": {
+            "title": "À quelle distance il faut viser",
+            "setting": "Un corps s’approche de la Terre à 12,5 km/s.",
+            "reads": "Wikipédia : il doit viser au moins 8600 km à côté, 34 % de plus que le rayon terrestre.",
+            "why": "Vérifie comment la Terre courbe le chemin. On admet 1 %, car la source prend 6400 km pour la Terre et arrondit."
+          },
+          "minutes": {
+            "title": "Sept minutes pour la largeur de la Terre",
+            "setting": "Rayon de la Terre 6371 km, vitesse autour du Soleil 29,78 km/s.",
+            "reads": "Wikipédia : la Terre parcourt son diamètre en 425 s environ.",
+            "why": "Vérifie comment des kilomètres deviennent des minutes. On admet 1 %, car la source arrondit."
+          },
+          "kepler": {
+            "title": "Dix ans selon les lois de Kepler",
+            "setting": "La poussée de DART sur 150 m, dix ans avant.",
+            "reads": "Rathke et Izzo 2006 : seule la partie qui grandit avec le temps change l’orbite durablement.",
+            "why": "Vérifie la règle 3·Δv·t face à un calcul sans elle. On admet un millionième.",
+            "step": "La nouvelle vitesse donne, par l’énergie, la nouvelle largeur d’orbite w ; la troisième loi de Kepler donne le nouveau tour, w^(3/2) fois l’ancien. La différence sur dix tours, fois la vitesse, est le retard."
+          },
+          "enough": {
+            "title": "La poussée qui suffit en dix ans",
+            "setting": "Dix ans avant, chemins croisés à 30°.",
+            "reads": "Park et Mazanek : la distance nécessaire, R·√(1 + v_e²/v_∞²). Rathke et Izzo : le retard qui grandit avec le temps.",
+            "why": "Vérifie la réponse de la page, la poussée nécessaire. On admet un millionième.",
+            "step": "v_∞ = 2 · 29,78 · sin 15° = 15,4 km/s donne 7871 km. Divisé par cos 15° et par trois fois dix ans, cela fait 8,6 mm/s."
+          }
+        }
+      },
+      "symbols": {
+        "asteroid_dv": "poussée : changement de vitesse",
+        "asteroid_beta": "renfort dû à la roche projetée",
+        "asteroid_m": "masse de la sonde",
+        "asteroid_U": "vitesse de la sonde par rapport à l’astéroïde",
+        "asteroid_M": "masse de l’astéroïde",
+        "asteroid_bmin": "distance à viser nécessaire",
+        "asteroid_R": "rayon de la Terre, 6371 km",
+        "asteroid_ve": "vitesse de libération de la Terre, 11,186 km/s",
+        "asteroid_vinf": "vitesse par rapport à la Terre avant qu’elle ne l’attire",
+        "asteroid_v": "vitesse de la Terre et de l’astéroïde autour du Soleil",
+        "asteroid_ds": "retard le long de l’orbite",
+        "asteroid_t": "temps depuis la poussée",
+        "asteroid_phi": "angle entre les deux chemins, 30°",
+        "asteroid_dP": "raccourcissement du tour",
+        "asteroid_vpair": "vitesse de Dimorphos autour de Didymos, 177 mm/s",
+        "asteroid_P": "durée du tour avant, 715 min",
+        "asteroid_T": "temps pour sa propre largeur",
+        "asteroid_w": "largeur de la nouvelle orbite sur l’ancienne"
+      }
+    }
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "stirling": {
+      "at": {
+        "engine": "Su una tazza d’acqua calda c’è un motore piatto: due piastre metalliche rotonde una sopra l’altra, aria in mezzo e sopra un grande volano. Dopo un po’ il volano comincia a girare, a volte solo dopo una piccola spinta, e continua a girare finché l’acqua resta calda.",
+        "inside": "La piastra inferiore prende il calore della tazza, quella superiore resta alla temperatura della sala. Tra le due un dislocatore leggero di gommapiuma sposta l’aria su e giù, ora verso la piastra calda, ora verso quella fredda. Un piccolo pistone nel coperchio muove il volano tramite una manovella.",
+        "ice": "Metta il motore sul ghiaccio: gira anche lì – ma nell’altro senso."
+      },
+      "view": "Il motore Stirling su una base a {{plate}} °C",
+      "play": {
+        "title": "Il motore sulla tazza",
+        "hint": "Imposti quanto fa caldo sotto il motore, dal ghiaccio all’acqua calda, e dia al volano una spinta in un senso o nell’altro. «Ferma» lo blocca; se riparte da solo dipende da dove si è fermato.",
+        "push_clockwise": "Spinta in senso orario",
+        "push_anticlockwise": "Spinta in senso antiorario",
+        "hold": "Ferma",
+        "caption": "A sinistra il motore di lato e il volano di fronte, sopra la sala a {{room}} °C. A destra la pressione dell’aria in funzione del volume: l’area del ciclo è il lavoro di un giro; tratteggiato il ciclo di Stirling ideale, punteggiata la pressione della sala.",
+        "loop_view": "Pressione in funzione del volume; il ciclo racchiude {{work}} mJ per giro",
+        "volume": "Volume",
+        "pressure": "Pressione",
+        "clockwise": "Il volano gira in senso orario, {{rpm}} giri al minuto.",
+        "anticlockwise": "Il volano gira in senso antiorario, {{rpm}} giri al minuto.",
+        "still": "Il volano è fermo.",
+        "warmer": "La base è più calda della sala: in senso orario l’aria cede lavoro.",
+        "colder": "La base è più fredda della sala: in senso antiorario l’aria cede lavoro.",
+        "same": "La base ha la temperatura della sala: l’aria non cede lavoro.",
+        "plate": "Temperatura sotto il motore",
+        "plate_hint": "La piastra inferiore la prende subito; quella superiore resta ai 20 °C della sala.",
+        "marks": {
+          "ice": "Ghiaccio",
+          "hand": "Mano",
+          "water": "Acqua calda"
+        }
+      },
+      "figures": {
+        "speed": "Velocità",
+        "rpm": "giri/min",
+        "work": "Lavoro per giro",
+        "steady": "Velocità a regime",
+        "carnot": "Limite di Carnot",
+        "ideal": "Ciclo di Stirling ideale",
+        "power": "Potenza a regime"
+      },
+      "change": {
+        "title": "Cambiare il motore",
+        "hint": "Di quanto il pistone segue il dislocatore, di quanto si muove, quanta aria resta accanto al dislocatore e quanto attritano cuscinetti e pistone. La temperatura sotto il motore resta quella impostata sopra.",
+        "phase": "Pistone dietro il dislocatore",
+        "phase_hint": "Un quarto di giro, 90°, dà più lavoro; 30° o 150° la metà, 0° e 180° niente.",
+        "stroke": "Corsa del pistone",
+        "stroke_hint": "Corsa doppia, lavoro per giro quasi doppio.",
+        "clearance": "Aria sopra e sotto il dislocatore",
+        "clearance_hint": "Quest’aria viene solo spinta avanti e indietro e attenua il cambio di pressione: senza 46,3 mJ per giro, con 3 mm 26,8 mJ.",
+        "friction": "Attrito di cuscinetti e pistone",
+        "friction_hint": "Il motore continua a girare solo se il lavoro di un giro paga questo attrito.",
+        "volumes": "Il dislocatore sposta {{displacer}} cm³ d’aria, il pistone {{piston}} cm³; sopra e sotto il dislocatore restano {{dead}} cm³ ciascuno.",
+        "starts": "Il motore continua a girare se sotto fa meno di {{below}} °C o più di {{above}} °C.",
+        "never": "Tra −40 e 150 °C il lavoro non basta mai per l’attrito: il motore resta fermo."
+      },
+      "model": {
+        "intro": "Nel motore c’è una quantità chiusa d’aria, in due spazi: sotto il dislocatore, dove è calda come la piastra inferiore, e sopra, insieme al cilindro del pistone, dove ha la temperatura della sala. Dislocatore e pistone salgono e scendono con la manovella, il pistone un quarto di giro dopo.",
+        "volumes": "Così grandi sono i due spazi all’angolo di manovella θ. Il dislocatore sposta soltanto aria da uno spazio all’altro; il volume totale lo cambia solo il pistone, del 4 %: da 78,5 a 81,8 cm³.",
+        "pressure": "La legge dei gas per entrambi gli spazi, con la stessa pressione p: l’aria calda spinge più di quella fredda. Quando l’aria è soprattutto in basso, contro la piastra calda, la pressione sale. Così calcolava Gustav Schmidt, con un’aria che prende subito la temperatura di ogni spazio. Sull’acqua calda (80 °C) la pressione oscilla tra 939 e 1093 hPa; la sua media è quella della sala, 1013 hPa, perché il pistone non è del tutto a tenuta.",
+        "work": "Il lavoro di un giro è l’area del ciclo che pressione e volume descrivono insieme: all’andata l’aria spinge il pistone, al ritorno il pistone spinge l’aria. Sull’acqua calda restano 37,2 mJ per giro.",
+        "carnot": "Il rendimento è il lavoro diviso per il calore che l’aria prende in basso. Nessun motore tra due temperature supera il limite di Carnot: 17,0 % sull’acqua a 80 °C, 6,8 % sul ghiaccio. Il modello lo raggiunge esattamente, perché suppone che il calore ceduto dall’aria verso la piastra fredda torni sulla via del ritorno. Un vero motore da tavolo ne raggiunge solo una frazione.",
+        "ideal": "Per confronto, il ciclo di Stirling ideale tra gli stessi volumi: tutta l’aria calda mentre si espande, tutta fredda mentre viene compressa. Darebbe 61,0 mJ; i movimenti dolci della manovella ne ottengono il 61 %.",
+        "ice": "Sul ghiaccio la piastra inferiore è più fredda della sala, e tutto si capovolge: l’aria è fredda quando il pistone esce e calda quando rientra. Un giro in senso orario costa allora lavoro, −14,2 mJ. In senso antiorario è proprio il contrario: il motore gira all’indietro."
+      },
+      "symbols": {
+        "vu": "volume sotto il dislocatore, alla temperatura della piastra inferiore",
+        "vo": "volume sopra il dislocatore e nel cilindro, alla temperatura della sala",
+        "vd": "aria che resta sopra e sotto il dislocatore",
+        "v_displacer": "volume spostato dal dislocatore",
+        "v_piston": "volume spazzato dal pistone",
+        "theta": "angolo di manovella; a 0 il dislocatore è in basso",
+        "phi": "ritardo del pistone sul dislocatore, un quarto di giro",
+        "p": "pressione dell’aria, uguale nei due spazi",
+        "mr": "quantità d’aria nel motore per la costante dei gas",
+        "tu": "temperatura della piastra inferiore, assoluta",
+        "to": "temperatura della sala e della piastra superiore, assoluta",
+        "w": "lavoro per giro",
+        "v": "volume totale dell’aria, V_u + V_o",
+        "eta": "rendimento",
+        "qu": "calore che l’aria prende in basso, per giro",
+        "w_ideal": "lavoro per giro del ciclo di Stirling ideale",
+        "v_extremes": "volume massimo e minimo dell’aria",
+        "omega": "velocità angolare del volano",
+        "t": "tempo",
+        "i": "momento d’inerzia del volano",
+        "p0": "pressione della sala dietro il pistone",
+        "tau_r": "attrito secco di cuscinetti e pistone",
+        "b": "freno che cresce con la velocità",
+        "omega_bar": "velocità angolare media a regime"
+      },
+      "computed": {
+        "system": "Nel modello l’aria segue la manovella senza ritardo: la sua pressione dipende solo dall’angolo di manovella. Ciò che si muove nel tempo è il volano. L’aria spinge il pistone contro l’aria della sala dietro di esso, e l’attrito frena.",
+        "flywheel": "Il volano come equazione: la pressione dell’aria lo fa girare tramite la manovella, l’attrito secco τ_R frena ugualmente a ogni velocità, il freno b tanto più quanto più gira veloce. Da fermo, l’attrito secco lo trattiene finché l’aria spinge meno.",
+        "steps": "La pagina calcola il volano a passi di un millisecondo con il metodo classico di Runge-Kutta, nel Suo browser, con le stesse formule del motore di calcolo della pagina. Il lavoro di un giro lo somma su 360 passi della manovella (regola dei trapezi); per una curva liscia che si ripete è esatto fino alle ultime cifre, come la formula chiusa di Schmidt.",
+        "steady": "Dopo qualche secondo la ruota è a regime: il lavoro di un giro paga allora proprio l’attrito. Se girasse in modo del tutto uniforme, questa sarebbe la sua velocità: sull’acqua calda 148 giri al minuto, il 90 % raggiunto dopo poco più di 6 s; sulla mano 24; sul ghiaccio 48, all’indietro. Sotto 4,6 K di differenza dalla sala il lavoro non basta per l’attrito secco: il motore resta fermo.",
+        "left_out": "Lasciato fuori: che l’aria ha bisogno di tempo per scaldarsi e raffreddarsi – in un motore vero non tiene il passo dei giri veloci, e questo limita la velocità più dei cuscinetti; qui ne fa le veci il freno b. Che il dislocatore non restituisce tutto il calore che l’aria cede lungo la strada: un motore vero lo perde e raggiunge solo una frazione del rendimento di Carnot. Nel modello le piastre prendono subito la temperatura di ciò su cui poggia il motore; uno vero ha bisogno di un po’ di tempo. Inoltre: l’aria che sfugge accanto al pistone durante un giro; l’inclinazione delle bielle (i movimenti sono seni puri); l’oscillazione del volano."
+      },
+      "sweet": {
+        "loop": "Il trucco: il pistone esce mentre l’aria è soprattutto in basso, contro la piastra calda, e spinge forte, e rientra mentre è soprattutto in alto, contro quella fredda, e spinge poco. Uscendo guadagna più di quanto paga rientrando. Per questo segue il dislocatore di un quarto di giro: il dislocatore manda l’aria alla piastra calda poco prima che il pistone esca.",
+        "order": "Sul ghiaccio caldo e freddo si scambiano. In senso orario la pressione arriva allora nel momento sbagliato, in senso antiorario in quello giusto – la stessa manovella, solo girata all’indietro. Se sotto il motore fa caldo quanto nella sala, il pistone guadagna uscendo esattamente quanto paga rientrando: nessun lavoro.",
+        "chart_hint": "Il lavoro di un giro in senso orario e la velocità a regime in funzione della temperatura sotto il motore, negativa in senso antiorario; tratteggiato il ciclo di Stirling ideale. Intorno alla temperatura della sala il lavoro non basta per l’attrito e il motore resta fermo.",
+        "small": "Il ciclo è stretto: il pistone cambia il volume solo del 4 %, la pressione oscilla meno di un decimo. I 37,2 mJ di un giro sono pochi, ma arrivano 148 volte al minuto: circa 92 mW, che a regime finiscono nell’attrito."
+      },
+      "chart": {
+        "work": "Lavoro per giro",
+        "ideal": "Ciclo di Stirling ideale",
+        "speed": "Velocità",
+        "work_axis": "Lavoro",
+        "room": "Sala"
+      }
+    },
+    "checks": {
+      "cases": {
+        "stirling": {
+          "work": {
+            "title": "La formula di Schmidt per il lavoro",
+            "setting": "Il motore sull’acqua calda a 80 °C, la sala a 20 °C, il pistone un quarto di giro dietro il dislocatore.",
+            "reads": "L’analisi isoterma di Schmidt per un motore a due pistoni (tipo alfa): W = Wc + We, con Wc = π·Vswc·p_mean·sin β·(√(1 − b²) − 1)/b e We = π·Vswe·p_mean·sin(β − α)·(√(1 − b²) − 1)/b.",
+            "why": "Controlla il lavoro di un giro, l’area del ciclo: 37,25 mJ, sommati sulla pagina su 360 passi della manovella, contro la formula chiusa di Schmidt. Un segno sbagliato della fase o un volume morto dimenticato darebbero un altro numero.",
+            "step": "Le formule di Urieli valgono per il motore alfa; per un motore gamma come questo si prendono i moti sinusoidali equivalenti. Lo spazio sotto il dislocatore è quello di espansione (Vswe = V_D, Vcle = V_d). Lo spazio sopra, con il cilindro, oscilla come un unico seno, (V_D/2)·cos θ − (V_P/2)·cos(θ − φ) = A·cos(θ + δ): Vswc = 2A, e lo spazio di espansione lo precede di α = π − δ."
+          },
+          "carnot": {
+            "title": "Il rendimento di Carnot",
+            "setting": "Il motore sull’acqua calda a 80 °C (353,15 K), la sala a 20 °C (293,15 K).",
+            "reads": "η = W/Q_H = 1 − T_C/T_H; nessun motore tra due temperature ha un rendimento migliore.",
+            "why": "Controlla il calore che l’aria prende in basso e il lavoro, entrambi sommati sulla manovella: 16,99 %. L’analisi di Schmidt, in cui il calore torna tutto al ritorno, raggiunge esattamente il limite di Carnot. Con le temperature in °C si otterrebbe 75 %."
+          },
+          "ideal": {
+            "title": "Il ciclo di Stirling ideale",
+            "setting": "Il motore sull’acqua calda a 80 °C, tra il suo volume minimo e il suo volume massimo.",
+            "reads": "W = nR·(T_H − T_C)·ln CR, con CR = V2/V1, il volume massimo dell’aria diviso per il minimo.",
+            "why": "Controlla il ciclo tratteggiato e il suo lavoro, 60,99 mJ: la stessa aria, espansa tutta calda e compressa tutta fredda. Il ciclo di Schmidt ne racchiude il 61 %.",
+            "step": "La quantità d’aria, nR, è quella del motore: dalla pressione media di Urieli, p_mean = MR/(s·√(1 − b²)), con la pressione della sala come p_mean. V1 è il volume del dislocatore con i due volumi morti, V2 vi aggiunge quello del pistone."
+          },
+          "speed": {
+            "title": "La velocità a cui si assesta",
+            "setting": "Il motore sull’acqua calda a 80 °C, il volano lasciato andare da fermo.",
+            "reads": "Una coppia che agisce lungo un angolo compie il lavoro W = ∫ τ dθ; esso cambia l’energia di rotazione ½Iω².",
+            "why": "Controlla il volano della pagina, calcolato passo dopo passo: dopo 30 s gira in media a 15,51 rad/s, 148 giri al minuto. Poiché accelera e rallenta due volte per giro, frena un po’ più che con una marcia uniforme: 9 centomillesimi, consentito un millesimo.",
+            "step": "In un giro a regime l’energia di rotazione torna allo stesso valore. Il lavoro dell’aria, il W di Schmidt, paga dunque proprio l’attrito: con marcia uniforme W = 2π·τ_R + 2π·b·ω, quindi ω = (W/2π − τ_R)/b."
+          },
+          "ice": {
+            "title": "All’indietro sul ghiaccio",
+            "setting": "Il motore sul ghiaccio a 0 °C, il volano spinto in senso orario.",
+            "reads": "Se il ghiaccio secco raffredda la piastra superiore invece di quella inferiore, la ruota gira nell’altro senso, perché caldo e freddo sono scambiati.",
+            "why": "Controlla l’inversione: la spinta oraria si spegne, la ruota si gira e dopo 30 s gira in media a −5,02 rad/s, 48 giri al minuto in senso antiorario. Più lenta che sull’acqua calda, oscilla di più; questo costa lo 0,15 %, consentito lo 0,3 %.",
+            "step": "Il lavoro di Schmidt di un giro orario è negativo sul ghiaccio; in senso antiorario è positivo e paga l’attrito: ω = −(|W|/2π − τ_R)/b."
+          }
+        }
+      },
+      "symbols": {
+        "stirling_W": "lavoro per giro",
+        "stirling_WcWe": "lavoro dello spazio di compressione e di quello di espansione per giro",
+        "stirling_Vsw": "cilindrata dello spazio di compressione e di quello di espansione",
+        "stirling_p_mean": "pressione media, quella della sala",
+        "stirling_alpha": "anticipo dello spazio di espansione su quello di compressione",
+        "stirling_beta": "angolo ausiliario del triangolo rettangolo di Urieli",
+        "stirling_b": "oscillazione relativa del denominatore della legge dei gas, c/s",
+        "stirling_eta": "rendimento",
+        "stirling_QH": "calore che l’aria prende alla piastra calda",
+        "stirling_TH": "temperatura della piastra calda, assoluta",
+        "stirling_TC": "temperatura della piastra fredda, assoluta",
+        "stirling_nR": "quantità d’aria per la costante dei gas",
+        "stirling_V12": "volume minimo e massimo dell’aria",
+        "stirling_tau": "coppia dell’aria sulla manovella",
+        "stirling_theta": "angolo di manovella",
+        "stirling_omega": "velocità angolare del volano",
+        "stirling_tau_R": "attrito secco",
+        "stirling_brake": "freno che cresce con la velocità"
+      }
+    }
+  }
+}

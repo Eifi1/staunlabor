@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/noisewall";
 import { ExhibitFrame } from "./exhibit-frame";
 import { NoisewallComputed, NoisewallModel, NoisewallTrick } from "./noisewall-sections";
 import { useRoadNoise } from "./noisewall-sound";
@@ -52,6 +53,7 @@ export function NoisewallPage() {
   return (
     <ExhibitFrame
       exhibit="noisewall"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.noisewall.at.wall")}</p>

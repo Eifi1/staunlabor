@@ -1,0 +1,210 @@
+{
+  "experiments": {
+    "bandit": {
+      "at": {
+        "machines": "Dos máquinas aceptan una moneda cada vez y dan por ella un punto o nada. Una paga más a menudo que la otra, pero no dice cuál.",
+        "do": "Tiene 50 monedas. Cada una con la que prueba puede acabar en la peor máquina. ¿Cuándo se decide?",
+        "private": "Se juega por puntos, no por dinero. Su ronda se queda en esta página: no se guarda ni se envía nada."
+      },
+      "view": {
+        "machines": "Dos máquinas y debajo cada moneda como un círculo, relleno si dio un punto",
+        "bill": "Curva: puntos perdidos según la duración de la prueba, máximos en los dos extremos",
+        "players": "Tres líneas: puntos perdidos por cien jugadores de cada regla según el número de monedas",
+        "trick": "Tres líneas: el coste de la prueba sube, el del error baja y su suma tiene un mínimo en medio"
+      },
+      "machine": {
+        "name": "Máquina {{name}}",
+        "tally": "Puntos {{points}} / monedas {{coins}}",
+        "pays": "paga el {{pct}} % de las veces"
+      },
+      "round": {
+        "title": "Sus 50 monedas",
+        "hint": "Eche moneda tras moneda o deje que siga una regla. Las probabilidades de las máquinas difieren entre 10 y 35 puntos porcentuales; al final se descubren.",
+        "rule": "Regla que sigue jugando",
+        "rules": {
+          "test": "Primero probar",
+          "greedy": "Siempre la mejor hasta ahora",
+          "epsilon": "Una de cada diez al azar",
+          "ucb": "Con suplemento (UCB1)"
+        },
+        "says": {
+          "test": "Primero siete monedas en cada máquina y después todas las demás en la de mayor proporción.",
+          "greedy": "Una moneda en cada una y después siempre en la que tenga hasta ahora la mayor proporción.",
+          "epsilon": "Como «Siempre la mejor hasta ahora», pero de media una de cada diez monedas va a una máquina elegida al azar.",
+          "ucb": "Cada máquina recibe un suplemento sobre su proporción, tanto mayor cuantas menos monedas ha recibido. La moneda va a la de mayor suma."
+        },
+        "again": "Repetir la ronda",
+        "new": "Máquinas nuevas",
+        "put_a": "En A",
+        "put_b": "En B",
+        "caption": "En la ventanilla, el resultado de la última moneda. Relleno: un punto; vacío: nada. La barra muestra la proporción de monedas que dieron un punto; al final una raya marca la probabilidad real.",
+        "status": {
+          "first": "Tiene {{n}} monedas. ¿Qué máquina paga más a menudo?",
+          "left": "Monedas restantes: {{n}}. Puntos: {{points}}.",
+          "never": "La máquina {{name}} aún no se ha probado.",
+          "ahead": "Hasta ahora la máquina {{name}} tiene la mayor proporción; aún puede ser casualidad.",
+          "level": "Hasta ahora van igualadas.",
+          "over": "Se han jugado todas las monedas. Puntos: {{points}}. La máquina {{better}} paga más a menudo: todas las monedas allí habrían dado {{best}} puntos de media. Monedas en la peor: {{wasted}}."
+        }
+      },
+      "play": {
+        "title": "¿Cuánto tiempo probar?",
+        "hint": "Aquí conoce las probabilidades. Primero va el mismo número de monedas a cada máquina, después todas las demás a la que pagó más veces. Todos los números son medias sobre todas las rondas posibles.",
+        "best": "Mejor prueba",
+        "caption": "Puntos perdidos según la duración de la prueba. El punto es su prueba; la línea discontinua, la mejor.",
+        "status": {
+          "alike": "Las dos máquinas pagan con la misma frecuencia: aquí no hay nada que perder.",
+          "none": "Sin prueba: la suerte elige la máquina, y eso es lo que más cuesta.",
+          "all": "Todas las monedas van a la prueba: cuesta tanto como no probar nada.",
+          "best": "Esta es aquí la mejor prueba: ninguna otra pierde menos.",
+          "short": "Más corta que la mejor prueba: se elige demasiadas veces la máquina equivocada.",
+          "long": "Más larga que la mejor prueba: demasiadas monedas de prueba van a la peor máquina."
+        },
+        "tries": "Monedas de prueba por máquina",
+        "tries_hint": "Tantas monedas van primero a cada una de las dos máquinas.",
+        "coins": "Monedas en total",
+        "coins_hint": "Al cambiarlas, la prueba conserva su proporción de monedas.",
+        "chance_a": "La máquina A paga",
+        "chance_b": "La máquina B paga",
+        "chance_hint": "En tantos casos de cada cien, una moneda da un punto.",
+        "waste": "Puntos perdidos",
+        "waste_note": "frente a la mejor máquina desde el principio",
+        "testing": "de ellos, al probar",
+        "picking": "de ellos, por elegir mal",
+        "wrong": "La prueba elige la equivocada",
+        "points": "Puntos de media",
+        "best_waste": "Perdidos con la mejor prueba"
+      },
+      "players": {
+        "title": "Cien jugadores, 10 000 monedas",
+        "hint": "Tres reglas que no conocen ni las probabilidades ni el número de monedas juegan en las dos máquinas que ha ajustado arriba.",
+        "run": "Que jueguen cien",
+        "empty": "Todavía no ha jugado nadie.",
+        "caption": "Puntos perdidos de media por cien jugadores de cada regla. Hacia la derecha, las monedas se multiplican por diez en pasos iguales. Una línea que sale por arriba pierde aún más.",
+        "after": "Puntos perdidos tras 10 000 monedas",
+        "stuck": "Se quedan atascados",
+        "stuck_note": "«Siempre la mejor hasta ahora»: más de la mitad de las monedas en la peor máquina",
+        "ceiling": "Cota para UCB1",
+        "ceiling_note": "de media nunca pierde más",
+        "floor": "Límite inferior a la larga",
+        "floor_note": "solo vale para muchísimas monedas"
+      },
+      "chart": {
+        "axis_tries": "monedas de prueba por máquina",
+        "axis_waste": "puntos perdidos",
+        "axis_coins": "monedas",
+        "best": "mejor prueba: {{n}}",
+        "sum": "en total",
+        "testing": "al probar",
+        "picking": "por elegir mal"
+      },
+      "model": {
+        "intro": "En matemáticas el problema se llama «bandido multibrazo», por el bandido manco, apodo en inglés de la tragaperras. Se mide lo que se pierde: cuántos puntos se queda uno, de media, por detrás de quien solo alimenta la mejor máquina desde el principio.",
+        "waste": "Cada moneda en la peor máquina pierde de media la diferencia entre las dos probabilidades.",
+        "test": "De las monedas de prueba, m caen con seguridad en la peor máquina. Las N − 2m restantes caen allí si la prueba elige la equivocada.",
+        "wrong": "La prueba se equivoca cuando la peor máquina da en ella más puntos que la mejor. Un empate lo decide la suerte.",
+        "numbers": "Un ejemplo: 60 frente a 40 % y 100 monedas. Con 3 monedas de prueba por máquina se pierden 6,6 puntos; con 13, solo 4,9, y la prueba aún falla en el 15 % de los casos. No hace falta acertar el número exacto: de 7 a 21 cuesta como mucho una décima parte más que con la mejor prueba.",
+        "lasting": "Quien no conoce ni las probabilidades ni el número de monedas no puede calcular la mejor prueba. Pero hay reglas que nunca dejan de probar del todo. Una de ellas, UCB1, la estudiaron Peter Auer, Nicolò Cesa-Bianchi y Paul Fischer en 2002.",
+        "ucb": "Cada máquina recibe un suplemento sobre su proporción hasta el momento. Se reduce con cada moneda que recibe la máquina y crece despacio mientras no recibe ninguna. La siguiente moneda va a la de mayor suma.",
+        "bounds": "A la derecha, la cota que Auer y sus colegas demostraron para UCB1. A la izquierda, lo que según Lai y Robbins (1985) ninguna regla buena en todas las máquinas mejora a la larga. Ambos lados crecen con el logaritmo: diez veces más monedas cuestan solo una cantidad fija más.",
+        "players": "Cien jugadores calculados por regla, de nuevo 60 frente a 40 %: tras 10 000 monedas, «Siempre la mejor hasta ahora» ha perdido 560 puntos de media, pues 28 de 100 se quedaron con la peor máquina. «Una de cada diez al azar» perdió 107 y UCB1, 61. Tras 1000 monedas, sin embargo, UCB1 aún va por detrás, 26 frente a 17: al principio prueba mucho. Quien conoce las probabilidades y prueba con las 50 monedas óptimas por máquina se queda en 13,9 con 1000 monedas.",
+        "trials": "La misma pregunta surge al comparar dos tratamientos. En 2015 Sofía Villar, Jack Bowden y James Wason simularon un ensayo con 148 pacientes en el que un tratamiento ayudaba al 30 % y el otro al 50 %. Con un reparto fijo a partes iguales, la mitad recibió el mejor y el 81 % de los ensayos demostró la diferencia. Una regla que aprende sobre la marcha dio el mejor al 86 %, pero solo el 36 % de los ensayos la demostró. En ensayos reales, escribían entonces, se había usado aún poco de esta teoría; proponen también una regla que debería demostrar la diferencia más a menudo. Un ensayo no solo debe elegir bien, también debe probar."
+      },
+      "symbols": {
+        "points": "puntos",
+        "V": "puntos perdidos de media",
+        "gap": "diferencia de las dos probabilidades: lo que una moneda da de menos, de media, en la peor máquina",
+        "pbest": "probabilidad de que la mejor máquina dé un punto por una moneda",
+        "pworse": "probabilidad de la peor máquina",
+        "W": "número de monedas en la peor máquina, de media",
+        "N": "número total de monedas",
+        "m": "monedas de prueba en cada una de las dos máquinas",
+        "Pm": "probabilidad de que la prueba elija la peor máquina",
+        "X": "puntos de la mejor máquina en la prueba",
+        "Y": "puntos de la peor máquina en la prueba",
+        "Pr": "probabilidad del suceso entre paréntesis",
+        "mean": "proporción de la máquina j hasta ahora: sus puntos divididos por sus monedas",
+        "nj": "monedas en la máquina j hasta ahora",
+        "n": "monedas en total hasta ahora",
+        "index": "suma de proporción y suplemento de la máquina j",
+        "D": "distancia entre las dos probabilidades según Kullback y Leibler: lo rápido que se distinguen las máquinas",
+        "bm": "probabilidad de tener k puntos tras m monedas",
+        "k": "número de puntos",
+        "p": "probabilidad de la máquina"
+      },
+      "computed": {
+        "coin": "Moneda a moneda se lleva la cuenta de lo probable que es cada puntuación de una máquina: o la nueva moneda no da nada, o se suma un punto.",
+        "chance": "De ahí sale exactamente el error de la prueba para cada duración hasta la mitad de las monedas; la mejor prueba es la que menos puntos pierde. No hay ninguna ecuación diferencial. Solo su ronda y los cien jugadores se sortean, con un generador de semilla fija. Por eso las monedas caen igual cuando repite la misma ronda.",
+        "left_out": "No están en el modelo: probabilidades que cambian con el tiempo, más de dos máquinas, premios de distinto tamaño y resultados que llegan tarde. En todos esos casos valen otros números."
+      },
+      "sweet": {
+        "trick": "En el modelo, no probar nunca y probar hasta la última moneda cuestan lo mismo: en ambos casos la mitad de las monedas acaba de media en la peor máquina. Entre medias, dos costes van en sentido contrario. Cada moneda de prueba cuesta lo mismo, pero las primeras son las que más reducen el error.",
+        "caption": "60 frente a 40 %, 100 monedas: el coste de probar sube, el de elegir mal baja. Juntos son mínimos con 13 monedas de prueba por máquina.",
+        "length": "¿Cuánto tiempo, entonces? Hasta que otra moneda de prueba cueste más que el error que ahorra. Con 60 frente a 40 % son 13 monedas por máquina si tiene 100, y 50 si tiene 1000: cuanto más queda por jugar, más tiempo compensa probar, pero basta una parte menor, el 10 en vez del 26 %. Cuanto más parecidas son las máquinas, más larga es la mejor prueba y menos aporta. Con 55 frente a 50 % y 100 monedas son 17 por máquina, y se pierden 2,1 puntos en vez de 2,5. Con 90 frente a 10 % bastan 3.",
+        "unknown": "Ante la máquina nadie conoce de antemano la diferencia. Por eso las buenas reglas nunca se deciden del todo: siguen probando, pero cada vez menos, y sobre todo donde aún saben poco.",
+        "secretary": "Allí cada ocasión llega una sola vez:",
+        "descent": "Así aprende una máquina a la que cada paso le muestra por dónde se baja:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bandit": {
+          "pick": {
+            "title": "Diez monedas de prueba por máquina: 18,6092 % de error",
+            "setting": "60 frente a 40 %, 100 monedas, 10 de prueba por máquina.",
+            "reads": "La prueba falla con la misma frecuencia con que, entre 19 votos que fallan cada uno con 0,4, al menos 10 fallan.",
+            "why": "Comprueba el error de la prueba por otro camino. La página lleva dos distribuciones moneda a moneda; aquí se cuenta una sola votación.",
+            "step": "Una moneda cuenta como errónea si da un punto en la peor máquina o ninguno en la mejor. Ambas cosas tienen probabilidad 0,4, pues 1 − 0,6 = 0,4. Entre las 20 monedas de prueba decide la mayoría y, en caso de empate, la suerte. Eso es tan probable como una mayoría errónea entre 19: el vigésimo voto solo puede crear o deshacer un empate."
+          },
+          "ends": {
+            "title": "Sin prueba: 10 puntos perdidos",
+            "setting": "60 frente a 40 %, 100 monedas, ninguna de prueba.",
+            "reads": "Se pierde la mitad de la diferencia por el número de monedas.",
+            "why": "Comprueba el extremo izquierdo de la curva. El derecho, con 50 monedas de prueba por máquina, debe tener el mismo valor.",
+            "step": "Sin prueba, la suerte decide si las 100 monedas van a la peor máquina. De media son 50 monedas, y cada una pierde 0,6 − 0,4 = 0,2 puntos."
+          },
+          "best": {
+            "title": "La mejor prueba para 100 monedas: 13 por máquina",
+            "setting": "60 frente a 40 %, 100 monedas, la mejor prueba.",
+            "reads": "Se busca la duración con la que los costes de probar y de elegir mal suman lo mínimo.",
+            "why": "Comprueba la respuesta de la página a su pregunta. A mano se calculan las 51 duraciones en fracciones.",
+            "step": "En los costes se introduce el error como votación con 2m − 1 votos, igual que en el primer caso. De todas las duraciones de 0 a 50, 13 da el valor más pequeño."
+          },
+          "bound": {
+            "title": "Cota para UCB1: 369,27 puntos",
+            "setting": "60 frente a 40 %, cien jugadores con 10 000 monedas cada uno.",
+            "reads": "Teorema 1 de Auer, Cesa-Bianchi y Fischer: de media, UCB1 nunca pierde más.",
+            "why": "Comprueba la cota de la página con la fórmula del artículo. Los cien jugadores quedan muy por debajo, con 61 puntos."
+          },
+          "floor": {
+            "title": "Lai y Robbins: 22,72 puntos",
+            "setting": "60 frente a 40 %, cien jugadores con 10 000 monedas cada uno.",
+            "reads": "A la larga van a la peor máquina al menos ln n dividido por D monedas; cada una pierde la diferencia de las probabilidades.",
+            "why": "Comprueba el límite inferior de la página. Para 60 frente a 40 % la fórmula se reduce a ln 10 000 dividido por ln 1,5."
+          },
+          "explorer": {
+            "title": "Una de cada diez al azar: al menos 100 puntos",
+            "setting": "60 frente a 40 %, cien jugadores con 10 000 monedas cada uno.",
+            "reads": "Solo las monedas al azar pierden la mitad de la tasa por la diferencia por el número de monedas.",
+            "why": "Comprueba los jugadores al azar de la página con un cálculo sin azar. Pierden 106,7 puntos. El resto viene de las monedas echadas antes de encontrar la mejor máquina; por eso se admite un 10 %.",
+            "step": "De media, una de cada diez monedas va al azar, y la mitad de ellas cae en la peor máquina: 500 de 10 000. Cada una pierde 0,2 puntos."
+          }
+        }
+      },
+      "symbols": {
+        "bandit_Pm": "probabilidad de que la prueba elija la peor máquina",
+        "bandit_m": "monedas de prueba en cada una de las dos máquinas",
+        "bandit_V": "puntos perdidos de media",
+        "bandit_gap": "diferencia de las dos probabilidades: lo que una moneda da de menos, de media, en la peor máquina",
+        "bandit_N": "número total de monedas",
+        "bandit_D": "distancia entre las dos probabilidades según Kullback y Leibler: lo rápido que se distinguen las máquinas",
+        "bandit_pbest": "probabilidad de que la mejor máquina dé un punto por una moneda",
+        "bandit_pworse": "probabilidad de la peor máquina",
+        "bandit_q": "probabilidad de que una moneda de prueba falle",
+        "bandit_k": "número de votos erróneos",
+        "bandit_n": "número de monedas",
+        "bandit_eps": "proporción de monedas al azar, 0,1"
+      }
+    }
+  }
+}

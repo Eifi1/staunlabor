@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "greenhouse": {
+      "at": {
+        "board": "Su uno schermo c’è un pezzo di Terra in sezione: dall’alto entra la luce del Sole, una parte viene rimandata indietro, il resto scalda il suolo. Il suolo irradia il calore come infrarosso invisibile, e un termometro mostra quanto è caldo in media.",
+        "air": "Dei cursori regolano quanto splende il Sole, quanta luce rimanda la Terra e quanta radiazione termica assorbe l’aria. Se non assorbe nulla, il termometro segna −18,6 °C; se ne assorbe il 78 %, come l’aria vera nel modello più semplice, 14,9 °C.",
+        "co2": "Più CO₂ fa assorbire all’aria un po’ di più, e la Terra si scalda, ma non subito: il mare impiega anni a seguire."
+      },
+      "view_scene": "La radiazione attraverso un metro quadrato di Terra e, accanto, la temperatura del suolo negli anni",
+      "view_trick": "La temperatura del suolo all’equilibrio in funzione della quota che assorbe l’aria",
+      "scene": {
+        "space": "Spazio",
+        "air": "Strato d’aria {{t}} °C",
+        "ground": "Suolo e mare"
+      },
+      "chart": {
+        "axis_years": "anni",
+        "axis_temp": "°C"
+      },
+      "trick": {
+        "caption": "Quanto si scalda il suolo all’equilibrio, in funzione della quota della sua radiazione termica che l’aria assorbe, con il vostro Sole e il vostro albedo. Punti a 0 (nessuna aria che assorbe), 0,78 (la Terra nel modello) e 1 (l’aria assorbe tutto); l’anello è la vostra aria adesso.",
+        "axis_share": "quota assorbita dall’aria (ε)",
+        "axis_temp": "°C"
+      },
+      "play": {
+        "title": "Sole, aria e mare",
+        "hint": "All’inizio il suolo è freddo come se l’aria non assorbisse nulla. «Avvia» fa scorrere gli anni, e il suolo si scalda fino al suo equilibrio. Regolate il Sole, l’albedo, l’aria e la CO₂: il suolo va allora dalla sua temperatura verso il nuovo equilibrio.",
+        "sun": "Sole",
+        "sun_hint": "La radiazione su un metro quadrato rivolto verso il Sole. I segni: 1361 W/m² oggi e 953 W/m², il 70 %, come il Sole giovane all’inizio della storia della Terra: con l’aria di oggi la Terra sarebbe allora a −9,6 °C.",
+        "albedo": "Albedo",
+        "albedo_hint": "La quota della luce solare che nuvole, ghiaccio e suolo rimandano subito indietro. Il segno: 0,30, come la Terra. Con 0 sarebbe a 41,8 °C, con 0,6 a −22,7 °C.",
+        "absorbed": "L’aria assorbe (ε)",
+        "absorbed_hint": "Quale quota della radiazione termica del suolo resta nello strato d’aria, con 278 ppm di CO₂. Il segno: 0,78, la Terra nel modello. Con 1 l’aria assorbe tutto, e il suolo arriva a 29,6 °C.",
+        "co2": "CO₂",
+        "co2_hint": "I segni: 278 ppm come nel 1750 e il doppio, 556 ppm. Ogni raddoppio spinge allo stesso modo: 3,71 W/m².",
+        "vapour": "Vapore acqueo",
+        "vapour_off": "resta uguale",
+        "vapour_on": "amplifica",
+        "caption": "A sinistra la radiazione attraverso un metro quadrato, ogni freccia larga quanto i suoi W/m²: in giallo la luce solare, una parte rimandata indietro; in rosso la radiazione termica del suolo, di cui solo una parte attraversa lo strato d’aria; in arancione la radiazione dello strato stesso, verso l’alto e verso il basso. A destra la temperatura del suolo dall’ultimo cambiamento, il suo equilibrio tratteggiato, in basso τ.",
+        "capped": "Lo strato d’aria è al limite: assorbe tutto o niente, e più o meno CO₂ non cambia più nulla in questo modello. L’aria vera non ha questo limite: con più CO₂ irradia verso lo spazio da più in alto, dove fa più freddo.",
+        "years": "anni",
+        "absorbed_tile": "Sole trattenuto",
+        "bare_tile": "Senz’aria",
+        "surface_tile": "Equilibrio",
+        "greenhouse_tile": "Più caldo per l’aria",
+        "share_tile": "L’aria assorbe",
+        "forcing_tile": "Forzante della CO₂",
+        "warming_tile": "Più caldo per la CO₂",
+        "tau_tile": "Costante di tempo",
+        "speeds": {
+          "1": "1 anno al secondo",
+          "2": "2 anni al secondo",
+          "5": "5 anni al secondo"
+        },
+        "status": {
+          "balance": "In equilibrio: {{t}} °C. La Terra irradia verso lo spazio quanto trattiene della luce solare.",
+          "ready": "Il suolo è a {{t}} °C, il suo equilibrio a {{target}} °C. Avviate il tempo.",
+          "warming": "Anno {{year}}: {{t}} °C. Il suolo si scalda verso {{target}} °C.",
+          "cooling": "Anno {{year}}: {{t}} °C. Il suolo si raffredda verso {{target}} °C."
+        }
+      },
+      "model": {
+        "intro": "Il modello è il più semplice che mostri l’effetto serra, come Wikipedia lo descrive quale «modello idealizzato dell’effetto serra»: una Terra di una sola temperatura, mediata su giorno e notte, poli ed equatore, e sopra uno strato d’aria.",
+        "sun": "Il Sole illumina il disco della Terra, ma la sua luce si distribuisce su tutta la sfera, quattro volte la superficie. La quota α, l’albedo, la rimandano subito indietro nuvole, ghiaccio e suolo; il resto, Q, la Terra lo trattiene.",
+        "sun_numbers": "Con 1361 W/m², il valore nominale dell’Unione Astronomica Internazionale, arriva in media un quarto, 340,25 W/m², su ogni metro quadrato; con α = 0,30 ne trattiene 238,2 W/m².",
+        "bare": "Senz’aria che assorbe, il suolo irradia come un corpo nero secondo Stefan e Boltzmann, σT⁴; all’equilibrio, quanto trattiene.",
+        "bare_numbers": "Ne risultano 254,6 K, −18,6 °C. Wikipedia indica 255 K, −18 °C, calcolati con 1366 W/m². Così fredda sarebbe la Terra senza effetto serra, e a questa temperatura irradia, vista dallo spazio, anche con la sua aria.",
+        "air": "L’aria lascia passare la luce solare quasi senza ostacoli, ma assorbe una parte della radiazione termica: il vapore acqueo, la CO₂ e altri gas. Il modello lo riassume in uno strato che assorbe la quota ε della radiazione termica del suolo. Ciò che assorbe lo irradia di nuovo, secondo Kirchhoff, metà verso l’alto e metà verso il basso.",
+        "layer": "Lo strato d’aria è in equilibrio quando irradia, verso l’alto e verso il basso insieme, quanto assorbe dal suolo; perciò è più freddo del suolo del fattore 2^(1/4), qualunque quota assorba.",
+        "ground": "Il suolo riceve la luce solare e la radiazione dello strato verso il basso e deve irradiarle entrambe; perciò è più caldo che senz’aria, tanto più quanto più l’aria assorbe.",
+        "ground_numbers": "Wikipedia prende ε = 0,78: il suolo arriva a 288,1 K, 14,9 °C, 33,5 K più che senz’aria; lo strato d’aria è a 242,2 K, −30,9 °C. Se l’aria assorbe tutto, ε = 1, il suolo arriva a 302,7 K, 29,6 °C.",
+        "co2": "Più CO₂ assorbe un po’ più di radiazione termica: la forzante ΔF cresce con il logaritmo della CO₂ (Myhre e colleghi, 1998), e Wikipedia la traduce in una quota ε maggiore, maggiore quanto basta perché, alle temperature di prima, ΔF in meno vada verso lo spazio.",
+        "co2_numbers": "Il doppio della CO₂ del 1750, 556 invece di 278 ppm, spinge con 3,71 W/m²; lo strato assorbe 0,019 in più, e il suolo si scalda di 1,13 K, a 16,0 °C. L’aria più calda contiene più vapore acqueo, che assorbe anch’esso; Wikipedia conta per questo il passo della CO₂ una seconda volta: allora 2,29 K, 17,2 °C. La metà della CO₂ raffredda di 1,11 K, e quattro volte tanto scalda quanto il doppio con il vapore acqueo.",
+        "effect": "L’effetto serra in watt: la radiazione termica che lascia il suolo ma non raggiunge lo spazio; nel modello la sua quota è la metà di ciò che l’aria assorbe.",
+        "effect_numbers": "Il suolo di questa pagina irradia 390,5 W/m², verso lo spazio ne vanno 238,2 W/m²: 152,3 W/m², una quota di 0,39. L’IPCC indica dalle misure 398 e 239 W/m², cioè 159 W/m² e 0,40.",
+        "earth": "Dove la Terra è più del modello: l’aria vera non è uno strato di una sola temperatura; si raffredda salendo e irradia verso lo spazio da una quota che sale con più CO₂. Perciò non ha un limite come lo strato, che a un certo punto assorbe tutto. Le nuvole rimandano la luce e insieme trattengono il calore; ghiaccio e neve fondono quando fa più caldo, e la Terra rimanda meno luce; l’acqua evapora e porta calore verso l’alto. Il modello tralascia tutto questo, e la Terra vera non è ovunque ugualmente calda."
+      },
+      "computed": {
+        "system": "Quanto in fretta la Terra segue il suo equilibrio lo decide soprattutto il mare. La pagina prende il suo strato superiore rimescolato, profondo 70 m sul 70 % della Terra (Kleeman): 2,10·10⁸ J per ogni kelvin e ogni metro quadrato. L’aria segue subito il suolo; tutto il suo calore equivale a quello dei primi 2,5 m del mare.",
+        "equations": "Il suolo si scalda di ciò che riceve dal Sole e dall’aria, meno ciò che irradia; vicino al suo equilibrio vi si avvicina con la costante di tempo τ, come in ogni equazione del primo ordine.",
+        "solved": "Poiché la radiazione cresce con la quarta potenza della temperatura, l’equazione non è lineare, e la pagina calcola a passi: con il metodo classico di Runge-Kutta ogni 0,05 anni, un campione ogni decimo di anno, per cinque costanti di tempo. Per la Terra di questa pagina τ = 2,0 anni; dopo un raddoppio della CO₂, il suolo ha percorso il 63 % del cammino dopo 2 anni. Il browser fa gli stessi passi.",
+        "left_out": "Tralasciati: che l’aria si raffredda salendo e con più CO₂ irradia da più in alto; le diverse lunghezze d’onda della radiazione termica, un solo ε per tutte; le nuvole; ghiaccio e neve, il cui albedo dipende dalla temperatura; evaporazione e convezione; l’oceano profondo, che impiega secoli; giorno e notte, stagioni e latitudini; altri gas e polveri. Il vapore acqueo è un sostituto, non una retroazione sulla temperatura."
+      },
+      "sweet": {
+        "trick": "L’aria lascia passare la luce solare, ma ferma una parte della radiazione termica del suolo e ne rimanda metà verso il basso. Così il suolo riceve più della sola luce solare e deve essere più caldo per irradiare di nuovo tutto. Alla fine va verso lo spazio esattamente quanto la Terra trattiene dal Sole: solo che in parte viene dal freddo strato d’aria e in parte passa dalla finestra che lo strato lascia aperta.",
+        "numbers": "Sulla Terra di questa pagina il suolo riceve 238,2 W/m² dal Sole e 152,3 W/m² dall’aria, 390,5 W/m² in tutto. Per irradiarne tanti deve essere a 14,9 °C invece che a −18,6 °C. Verso lo spazio vanno 85,9 W/m² dalla finestra e 152,3 W/m² dallo strato d’aria, di nuovo 238,2 W/m²."
+      },
+      "symbols": {
+        "Q": "luce solare che un metro quadrato di Terra trattiene in media",
+        "S": "radiazione del Sole su un metro quadrato rivolto verso di esso",
+        "alpha": "albedo: la quota rimandata subito indietro",
+        "sigma": "costante di Stefan-Boltzmann",
+        "Te": "temperatura del suolo senz’aria che assorbe",
+        "eps": "quota della radiazione termica assorbita dallo strato d’aria",
+        "Ta": "temperatura dello strato d’aria",
+        "Ts": "temperatura del suolo",
+        "back": "radiazione dello strato verso il basso",
+        "dF": "forzante della CO₂: tanto meno va verso lo spazio",
+        "C": "CO₂ nell’aria",
+        "C0": "CO₂ del 1750, 278 ppm",
+        "deps": "quanto di più assorbe lo strato",
+        "G": "effetto serra: radiazione termica che non raggiunge lo spazio",
+        "cap": "capacità termica di un metro quadrato di Terra",
+        "t": "tempo",
+        "tau": "costante di tempo",
+        "f": "quota della Terra coperta dal mare",
+        "rho": "densità dell’acqua di mare",
+        "c": "capacità termica specifica dell’acqua",
+        "h": "profondità dello strato rimescolato"
+      }
+    },
+    "checks": {
+      "cases": {
+        "greenhouse": {
+          "bare": {
+            "title": "Senz’aria che assorbe, 254,8 K",
+            "setting": "Il Sole di Wikipedia, 1366 W/m², l’albedo 0,30, l’aria che non assorbe nulla (ε = 0).",
+            "reads": "Wikipedia calcola il modello con S₀ = 1366 W/m² e α = 0,30; senza atmosfera T_s è uguale a T_e = [S₀(1 − α)/(4σ)]^(1/4), 255 K, −18 °C, nella sua tabella 254,8 K. Penn State: con A = 0,3 e S = 1370 W/m², 255 K, «Too cold!».",
+            "why": "Verifica quanto la pagina scalda il suolo senz’aria che assorbe: la formula di Wikipedia a mano con 1366 W/m² dà 254,81 K, −18,3 °C; con i 1361 W/m² di questa pagina sono 254,6 K."
+          },
+          "earth": {
+            "title": "Sotto lo strato d’aria, 288,3 K",
+            "setting": "Il Sole di Wikipedia, 1366 W/m², l’albedo 0,30 e la sua aria, ε = 0,78, con 278 ppm di CO₂.",
+            "reads": "Wikipedia: lo strato irradia verso l’alto e verso il basso, 2εσT_a⁴ = εσT_s⁴; con ε = 0,78, T_s = 288,3 K e T_a = 242,5 K, vicino ai 287,2 K misurati. «Earth's energy budget» di Wikipedia: 288 K e 242 K, vicini alle medie osservate. Penn State: con ε = 0,77, 288 K, «Just right!».",
+            "why": "Verifica il suolo sotto lo strato d’aria: la formula di Wikipedia a mano dà 288,33 K e per lo strato 242,45 K, come Wikipedia al decimo."
+          },
+          "window": {
+            "title": "Il doppio di CO₂: lo strato assorbe 0,019 in più",
+            "setting": "Il Sole di Wikipedia, 1366 W/m², l’albedo 0,30 e la sua aria, ε = 0,78, con 556 ppm di CO₂, il doppio del 1750.",
+            "reads": "Wikipedia: la CO₂ raddoppiata spinge con 3,71 W/m²; ΔF↑ = Δε(σT_a⁴ − σT_s⁴) con le temperature per ε = 0,78 dà Δε = 0,019. «Radiative forcing» di Wikipedia, secondo Myhre e colleghi: ΔF = 5,35 · ln(C/C₀) W/m², C₀ = 278 ppm (1750). Myhre e colleghi: la loro forzante della CO₂ è del 15 % inferiore a quella precedente dell’IPCC.",
+            "why": "Verifica come la pagina porta la CO₂ nello strato d’aria: 5,35 · ln 2 = 3,71 W/m² diviso per σT_s⁴ − σT_a⁴ a 288,33 e 242,45 K dà a mano Δε = 0,01893, lo 0,019 di Wikipedia."
+          },
+          "vapour": {
+            "title": "Con il vapore acqueo, 2,28 K in più",
+            "setting": "Il Sole di Wikipedia, 1366 W/m², l’albedo 0,30 e la sua aria, ε = 0,78, con 556 ppm di CO₂; il vapore acqueo amplifica.",
+            "reads": "Wikipedia: un semplice sostituto della retroazione del vapore acqueo è un ulteriore Δε = 0,02, 0,04 in tutto; allora il modello prevede 2,4 K per il doppio di CO₂. «Climate change feedbacks» di Wikipedia: il vapore acqueo raddoppia all’incirca il riscaldamento della sola CO₂.",
+            "why": "Verifica il vapore acqueo della pagina: conta due volte il passo della CO₂, 0,0379, e il suolo si scalda di 2,28 K, il 5,0 % in meno dei 2,4 K di Wikipedia. È ammesso il 6 %: Wikipedia arrotonda due volte 0,019 a 0,02, e il suo 0,04 è il 5,7 % in più."
+          },
+          "effect": {
+            "title": "Effetto serra di 152,3 W/m²",
+            "setting": "La Terra di questa pagina: 1361 W/m², l’albedo 0,30, ε = 0,78, 278 ppm di CO₂.",
+            "reads": "Wikipedia, secondo l’IPCC: dalla superficie escono in media 398 W/m² di radiazione termica, solo 239 W/m² raggiungono lo spazio; l’effetto serra è di 159 W/m², una quota di 0,40. «Earth's energy budget» di Wikipedia: il modello a uno strato dà temperature vicine alle medie osservate.",
+            "why": "Verifica l’effetto serra della pagina rispetto a quello misurato: σT_s⁴ − Q = 390,5 − 238,2 = 152,3 W/m², il 4,2 % in meno di 159 W/m². È ammesso un ventesimo: la pagina ha una sola temperatura per tutto il suolo; quello vero è qui più caldo, là più freddo, e perciò irradia più che alla sua temperatura media."
+          },
+          "course": {
+            "title": "Dopo 2 anni 288,77 K",
+            "setting": "La Terra di questa pagina con 556 ppm di CO₂; il suolo parte dal suo equilibrio a 278 ppm.",
+            "reads": "Kleeman: la capacità termica di un metro quadrato di Terra da 0,7 di mare, 1025 kg/m³, 4186 J/(kg·K) e 70 m di strato rimescolato; δT = (P_gain − P_loss)δt/C_E; possono volerci molti anni perché la temperatura raggiunga il nuovo equilibrio. Wikipedia: l’equilibrio dello strato. Myhre e colleghi tramite Wikipedia: 5,35 · ln(C/C₀).",
+            "why": "Verifica i passi di tempo della pagina: l’equazione si risolve in forma chiusa; risolta a mano per la temperatura, dà 288,77 K dopo 2 anni, il 63 % del cammino; la pagina, con Runge-Kutta ogni 0,05 anni, lo stesso a più di dieci cifre.",
+            "step": "Nessuna fonte scrive l’equazione così. Un metro quadrato di mare con capacità termica C riceve Q dal Sole ed εσT_a⁴ dall’aria e irradia σT_s⁴; con T_a⁴ = T_s⁴/2 resta C·dT_s/dt = Q − (1 − ε/2)σT_s⁴. Scomponendo 1/(T∞⁴ − T⁴) in due frazioni, la si può integrare."
+          }
+        }
+      },
+      "symbols": {
+        "greenhouse_Te": "temperatura del suolo senz’aria che assorbe",
+        "greenhouse_S": "radiazione del Sole, 1366 W/m² in Wikipedia",
+        "greenhouse_alpha": "albedo, 0,30",
+        "greenhouse_sigma": "costante di Stefan-Boltzmann",
+        "greenhouse_Ts": "temperatura del suolo",
+        "greenhouse_Ta": "temperatura dello strato d’aria",
+        "greenhouse_eps": "quota assorbita dallo strato d’aria, 0,78",
+        "greenhouse_dF": "forzante: tanto meno va verso lo spazio",
+        "greenhouse_C": "CO₂, e quella del 1750, 278 ppm",
+        "greenhouse_deps": "quanto di più assorbe lo strato",
+        "greenhouse_dTs": "riscaldamento del suolo",
+        "greenhouse_G": "effetto serra",
+        "greenhouse_SLR": "radiazione termica del suolo",
+        "greenhouse_OLR": "radiazione termica verso lo spazio",
+        "greenhouse_cap": "capacità termica di un metro quadrato di Terra",
+        "greenhouse_b": "(1 − ε/2)·σ",
+        "greenhouse_T": "temperatura del suolo all’istante t, all’inizio T₀",
+        "greenhouse_Tinf": "equilibrio del suolo",
+        "greenhouse_t": "tempo"
+      }
+    }
+  }
+}

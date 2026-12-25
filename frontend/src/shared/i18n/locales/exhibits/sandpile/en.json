@@ -1,0 +1,205 @@
+{
+  "experiments": {
+    "sandpile": {
+      "at": {
+        "heap": "Sand trickles onto a heap. The heap gets higher and wider, but no steeper: where the flank is too steep some of it slides, now a little, now a lot.",
+        "play": "Here you do the pouring. Make the heap small and large, dry and wet, and compare its slope. The second picture is a simple model made of cells. There one grain falls after another, and each sets off a slide or none."
+      },
+      "view_heap": "A sand heap in section with the angle at its foot",
+      "view_slope": "The heap's steepest slope over its height, dry and as set",
+      "view_trick": "A small and a large block on the same flank, on each the pull downhill and the friction",
+      "view_grid": "A grid of cells from above, each with nought to three grains",
+      "view_level": "How many grains lie in a cell on average while they fall",
+      "view_sizes": "How often slides of each size occur, on logarithmic axes",
+      "scene": {
+        "high": "Height {{height}}",
+        "in_cell": "grains in the cell",
+        "last_slide": "last slide"
+      },
+      "chart": {
+        "axis_slope": "slope",
+        "axis_height": "height of the heap",
+        "dry": "dry",
+        "caption_slope": "The steepest slope at which the heap holds, over its height. Solid: your sand; dashed: the same sand dry. 90° means it stands as a wall.",
+        "axis_level": "grains per cell",
+        "axis_grains": "grains fallen",
+        "endless": "endless grid",
+        "caption_level": "How full the grid is, grain by grain. Shaded: from here on the slides are counted.",
+        "axis_share": "share of the slides",
+        "axis_size": "size: how often cells topple",
+        "not_yet": "No slide counted yet.",
+        "caption_sizes": "How often slides of each size occur, both axes logarithmic. Counting begins once the grid is full. The line appears after 1000 slides; it follows the points up to a quarter of the cells."
+      },
+      "trick": {
+        "pull": "pull downhill",
+        "grip": "most friction",
+        "caption": "Two blocks of sand on a flank of 34°, the large one four times as heavy. On each, the pull and the most friction are equally long: both only just hold."
+      },
+      "play": {
+        "title": "Pour until it slides",
+        "hint_heap": "Let the sand trickle, or set the height yourself. Then make it wet.",
+        "hint_grid": "Fill the grid up, then add single grains.",
+        "view": "What you see",
+        "view_heap": "Heap",
+        "view_grid": "Grid",
+        "wet_it": "Make it wet",
+        "dry_it": "Dry it",
+        "one": "+1 grain",
+        "thousand": "+1000 grains",
+        "fill": "Fill up",
+        "height": "Height of the heap",
+        "grip": "Grip of the water",
+        "grip_hint": "How strongly the water holds the grains together, no matter how hard the sand above presses. 0 is dry; the mark: 600 Pa, measured in a wet sand.",
+        "repose": "Angle of repose, dry",
+        "repose_hint": "How steep the stuff lies when dry. The mark: 34°, dry sand. Wheat lies at 27°, crushed stone at 45°.",
+        "caption_heap": "The heap in section. Dashed: the same sand at half and a quarter of the height, from 2 cm on. The scale changes with the height; the bar at the bottom right says how. The pouring gets faster and faster.",
+        "caption_grid": "The grid from above: the stronger the colour, the more grains. In another colour: the cells that toppled at the last grain.",
+        "slope": "Slope",
+        "friction": "Coefficient of friction µ",
+        "width": "Width at the foot",
+        "width_note": "for a wall, any width you like",
+        "sand": "Amount of sand",
+        "upright": "Stands as a wall up to",
+        "side": "Cells",
+        "since_full": "Counted since the grid was full",
+        "level": "Grains per cell",
+        "level_note": "endless grid: {{endless}}",
+        "mean": "Topplings per grain",
+        "mean_note": "computed: {{mean}}",
+        "largest": "Largest slide",
+        "none": "Grains without a slide",
+        "tau": "Fall of the line τ",
+        "tau_note": "endless grid: {{endless}}",
+        "status": {
+          "growing_dry": "The heap grows. Its flank stays at {{slope}}°.",
+          "growing_wet": "The heap grows, and its flank gets flatter as it does.",
+          "growing_wall": "The water still holds the sand as a wall.",
+          "dry": "Dry: {{height}} high, {{width}} wide, {{slope}}° steep. Twice as high it would be no steeper.",
+          "wet": "Wet: {{height}} high and {{slope}}° steep; dry it would be {{dry}}°. The higher, the flatter.",
+          "hardly": "Wet, but at a height of {{height}} that hardly helps any more: {{slope}}°, as when dry.",
+          "wall": "Wet: up to a height of {{upright}} this sand stands as a wall in the model. Yours is {{height}} high.",
+          "raining": "The grains are falling, each on a random cell.",
+          "empty": "The grid is empty. Let some grains fall.",
+          "still": "The last grain set nothing off.",
+          "slide": "The last slide: topplings {{size}}, cells involved {{cells}}, rounds {{sweeps}}, over the edge {{lost}}.",
+          "example": "Dhar's example: 4 by 4 cells, one grain into the second row, third column.",
+          "fallen": "Grains fallen: {{grains}}, on average {{level}} per cell.",
+          "full": "Full: on average as much falls over the edge as is added."
+        }
+      },
+      "model": {
+        "intro": "On a flank the sand's weight does two things: it pulls the sand down, and it presses it on. Only because it is pressed on does friction hold it. Both grow with the weight alike. So it does not matter how much sand lies there, only how steeply.",
+        "friction": "On the left the pull downhill, on the right the most friction can do. The mass m stands on both sides and cancels. The layer holds up to the angle φ, the angle of repose; its tangent is the coefficient of friction µ.",
+        "friction_numbers": "A table gives 34° for dry sand, so µ = 0.67. Wheat lies flatter, at 27°, crushed stone steeper, at 45°. It depends on the grains, not on how many there are.",
+        "cone": "The width and the sand of a heap that is as steep all round as it can be in the model: a cone.",
+        "cone_numbers": "Half a metre of dry sand is 1.48 m wide at its foot, a metre 2.97 m. The slope is the same, but it takes eight times as much sand.",
+        "wet_intro": "A little water between the grains holds them together as if by small bridges. This grip does not grow with the weight. In a small heap it does a lot, in a large one little.",
+        "wet": "The steepest slope of wet sand after Halsey and Levine (1998). To friction comes κ, the water's grip c against the pressure of the heap. The depth at which the sand gives way is this page's own choice: h·cos θ, from the middle of the foot square to the flank.",
+        "wall": "Below this height the equation has no solution, and in the model the sand stands as a wall. The same height follows from the pressure at the foot of a free column.",
+        "wet_numbers": "In one experiment the grip in wet sand reached about 600 Pa. With this value and 34° the sand here stands as a wall up to 14 cm. At a height of 20 cm it is still 48°, at half a metre 39°, at a metre 36°, at ten metres 34.2°, almost as when dry. For sandcastles one packs the sand down; this model does not reckon with that.",
+        "grid_intro": "And why does now a little slide, now a lot? In 1987 Per Bak, Chao Tang and Kurt Wiesenfeld put forward a model of this that only counts. Grains fall one at a time on random cells of a grid.",
+        "rule": "The only rule: if a cell i has four grains, it topples and gives one to each of its four neighbours j. That can topple these too, and so on until all is still. At the edge grains fall out. The order does not matter: in the end everything lies the same.",
+        "grid_numbers": "A grid of 30 by 30 cells fills until there are 2.08 grains in a cell on average. In the long run it gets no fuller, as the heap gets no steeper. From then on more than half of the grains set nothing off, but on average cells topple 35.9 times per grain, and single slides reach more than 1800. There is no typical size: slides of 1, of 2 to 3, of 4 to 7 and so on up to 127 topplings are about equally frequent.",
+        "real": "Real sand does not keep to this. Deepak Dhar tells of careful experiments in which this distribution did not appear. There a heap begins to slide only once it is a couple of degrees steeper than it then comes to rest at; then one large slide goes off, and almost regularly so. In heaps of long-grain rice, though, slides of every size occurred, with none typical. Nor are the cells the heights of a real heap.",
+        "others": "With snow there is a weak layer as well, which breaks:"
+      },
+      "computed": {
+        "system": "No differential equation runs here. The slope of the wet heap is the smaller solution of a quadratic equation for tan θ. Your browser reckons the grid in whole numbers. The cells are drawn by a random generator with a fixed seed, so after every restart the same sequence falls.",
+        "mean": "How often cells topple per grain on average is known without trying (Dhar): in the full grid every cell gives away as many grains on average as it gets. From this system of equations follow 5.0, 35.9 and 135 for sides of 10, 30 and 60 cells.",
+        "fit": "The line in the picture of the slides. On logarithmic axes a power law is a straight line, and τ is how fast it falls.",
+        "fit_numbers": "On 30 by 30 cells it comes to about 1 after 20,000 grains counted. In 1997 Lübeck and Usadel extrapolated from larger grids to an endless one and got 1.293. A grid as small as this one gives only a rough number.",
+        "sources": "The paper by Bak, Tang and Wiesenfeld and the experiments with sand and rice were not read in full here: the model and the account of the experiments come from Dhar's lectures of 1999. The grip of the water was measured by Richefeu, El Youssoufi and Radjaï (2006).",
+        "left_out": "Left out: the shape and size of the grains; the difference between the angle at which a heap begins to slide and the one at which it comes to rest; packing the sand down; water that drains or evaporates, and too much water. The density, 1600 kg/m³, is a round assumption of this page."
+      },
+      "sweet": {
+        "trick": "Pull and friction both grow with the weight. Sand four times as heavy is pulled down four times as hard and held four times as hard. Whether it slides is decided by the angle alone, and the largest that still holds is the same for any amount of the same dry sand. Whatever stands beyond it slides: the heap gets wider instead of steeper.",
+        "grid": "The grid does much the same. Nobody sets how full it is; what is too much finds its way over the edge, cell by cell. So it always stays at the limit, and a single grain can move nothing or a great deal."
+      },
+      "symbols": {
+        "m": "mass of the layer",
+        "g": "acceleration of gravity",
+        "theta": "slope of the flank",
+        "mu": "coefficient of friction",
+        "phi": "angle of repose of the dry sand",
+        "w": "width at the foot",
+        "h": "height of the heap",
+        "V": "amount of sand",
+        "kappa": "the water's grip against the pressure of the heap",
+        "c": "grip of the water (cohesion)",
+        "rho": "density of the sand, 1600",
+        "hw": "height up to which it stands as a wall",
+        "zi": "grains in the cell that topples",
+        "zj": "grains in each of its four neighbours",
+        "smean": "topplings per grain, on average",
+        "N": "cells along one side",
+        "Delta": "matrix of the rule: 4 for the cell itself, −1 for each neighbour",
+        "ij": "two cells: where the grain falls, which one topples",
+        "s": "size of a slide: how often cells topple",
+        "p": "share of the slides that have the size s",
+        "a": "share at size 1",
+        "tau": "how fast the line falls"
+      }
+    },
+    "checks": {
+      "cases": {
+        "sandpile": {
+          "funnel": {
+            "title": "A metre of sand is 2.97 m wide",
+            "setting": "Dry sand, 34°, 1 m high.",
+            "reads": "Wikipedia, angle of repose: divide the height of the cone by half the width of its base, and the inverse tangent of this is the angle. For dry sand the table there gives 34°.",
+            "why": "Checks the width of the cone. By hand: 2 m over tan 34°, that is 2 over 0.6745, is 2.965 m. Exact but for rounding."
+          },
+          "wet": {
+            "title": "Wet, half a metre: 37.6°",
+            "setting": "Wet sand, 33° and 600 Pa, 0.5 m high.",
+            "reads": "Halsey and Levine, 1998: in a pile of depth D humid sand fails at that depth at the latest; the critical angle gets smaller with D. Richefeu and others, 2006: in their wet sand it was 33° and at most about 600 Pa.",
+            "why": "Checks the solution of the quadratic equation: here the source's equation is solved by halving again and again. The same but for rounding.",
+            "step": "The source leaves the depth D open. This page takes h·cos θ, the way from the middle of the foot square to the flank."
+          },
+          "upright": {
+            "title": "Up to 14.1 cm it stands as a wall",
+            "setting": "Wet sand, 33° and 600 Pa, 0.14 m high.",
+            "reads": "Wikipedia, Mohr–Coulomb criterion: the sand gives way when half the difference of the principal stresses equals half their sum times sin φ plus c·cos φ. Richefeu and others, 2006: 33° and at most about 600 Pa.",
+            "why": "Checks the height below which the page's equation has no solution against the pressure at the foot of a free column: both 14.1 cm. Exact but for rounding.",
+            "step": "Nothing presses on a free column from the side, so the smaller principal stress is nought; the larger is the weight above the foot, ρ·g·h."
+          },
+          "example": {
+            "title": "One grain, four topplings",
+            "setting": "Dhar's grid of 4 by 4 cells and his grain into the second row, third column.",
+            "reads": "Dhar, 1999: the grain makes the cell unstable, it topples, and so on until all cells are stable. There are four topplings.",
+            "why": "Checks the grid's rule move by move. Dhar counts the grains in a cell from 1 to 4, the page from 0 to 3. Exact."
+          },
+          "level": {
+            "title": "Full means 2.08 grains per cell",
+            "setting": "30 by 30 cells, 12,700 grains.",
+            "reads": "Levine and Peres, 2011: on an endless square grid there are 17/8 grains in a cell on average.",
+            "why": "Checks how full the grid stays. 17/8 is 2.125; the page counts 2.08, 2 % less, for grains get lost at the edge. 3 % is allowed."
+          },
+          "mean": {
+            "title": "35.9 topplings per grain",
+            "setting": "30 by 30 cells; the value stands as “computed” under “Topplings per grain”.",
+            "reads": "Dhar, 1999: as the mean number of grains in each cell stays the same, what comes from the neighbours and what the cell gives away must balance.",
+            "why": "Checks the page's sum against this balance, solved for all 900 cells: 35.94. Exact but for rounding."
+          }
+        }
+      },
+      "symbols": {
+        "sandpile_w": "width at the foot",
+        "sandpile_h": "height of the heap",
+        "sandpile_phi": "angle of repose of the dry sand",
+        "sandpile_theta": "steepest slope of the wet heap",
+        "sandpile_mu": "coefficient of friction, tan φ",
+        "sandpile_c": "grip of the water (cohesion)",
+        "sandpile_rho": "density of the sand",
+        "sandpile_g": "acceleration of gravity",
+        "sandpile_sigma": "pressure at the foot of the column",
+        "sandpile_hw": "height of the wall",
+        "sandpile_s": "topplings",
+        "sandpile_level": "grains per cell, on average",
+        "sandpile_gi": "mean number of topplings in cell i per grain",
+        "sandpile_smean": "topplings per grain, on average",
+        "sandpile_N": "cells along one side"
+      }
+    }
+  }
+}

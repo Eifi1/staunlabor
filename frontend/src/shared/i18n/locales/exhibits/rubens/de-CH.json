@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "rubens": {
+      "at": {
+        "pipe": "Ein langes Rohr, an beiden Enden verschlossen, oben eine Reihe kleiner Löcher. Es ist mit Gas gefüllt, und das Gas, das aus den Löchern strömt, brennt: eine Reihe kleiner Flammen, alle gleich hoch.",
+        "tone": "Am einen Ende spielt ein Lautsprecher einen Ton. Drehen Sie langsam an der Tonhöhe: Bei bestimmten Tönen stehen die Flammen plötzlich in Wellen, hoch und niedrig, immer gleich weit auseinander. Dazwischen sind sie wieder fast gleich hoch."
+      },
+      "view": "Das Rohr von der Seite: links der Lautsprecher, rechts der Deckel, oben die Flammen, im Rohr, wie weit der Schall den Druck schwanken lässt",
+      "play": {
+        "title": "Den Ton suchen",
+        "hint": "Drehen Sie an der Tonhöhe, bis die Flammen in Wellen stehen. Machen Sie dann den Lautsprecher lauter und sehen Sie, was die Flammen tun.",
+        "tone": "Tonhöhe",
+        "tone_hint": "Wie oft die Membran des Lautsprechers in der Sekunde schwingt. Die Striche unter der Spur sind die Töne des Rohrs, n·c/(2L).",
+        "drive": "Lautsprecher",
+        "drive_hint": "Wie stark der Lautsprecher drückt: die Druckschwankung der Welle, die er ins Rohr schickt.",
+        "gas": "Gas im Rohr",
+        "gases": {
+          "propane": "Propan",
+          "methane": "Methan (Erdgas)",
+          "air": "Luft"
+        },
+        "caption": "Oben die Flammen, jede so hoch wie der Gasstrom, der sie nährt. Im Rohr die Fläche: wie weit der Schall dort den Druck schwanken lässt, so gezeichnet, dass sie bei einem Ton des Rohrs das Rohr füllt; die Linie darin zeigt den Druck, wie eine Stroboskoplampe knapp neben dem Ton ihn zeigt: verlangsamt. Gestrichelt der Gasdruck: Wo die Fläche darüber hinausreicht, kommt bei jedem Schwung eine Weile kein Gas heraus.",
+        "no_flames": "Luft brennt nicht: keine Flammen, nur der Schall im Rohr.",
+        "sound_hint": "Spielt den Ton des Lautsprechers als reinen Sinuston.",
+        "volume": "Lautstärke",
+        "nearest": "Nächster Ton des Rohrs, n = {{n}}",
+        "half_wave": "Halbe Wellenlänge",
+        "cap": "Druckschwankung am Deckel",
+        "level": "Schallpegel am Deckel",
+        "speed": "Schallgeschwindigkeit im Gas",
+        "verdict": {
+          "nodes": "Die höchsten Flammen stehen, wo der Druck ruhig bleibt: an den Knoten. Wo er am stärksten schwankt, sind die Flammen am niedrigsten.",
+          "antinodes": "So laut kippt das Bild: Die höchsten Flammen stehen jetzt, wo der Druck am stärksten schwankt."
+        },
+        "tallest": "Höchste Flamme, gemessen an einer ohne Schall",
+        "shortest": "Niedrigste Flamme, gemessen an einer ohne Schall",
+        "tall": "Flammen, höher als ihre Nachbarn"
+      },
+      "chart": {
+        "cap": "Druckschwankung am Deckel",
+        "tone": "Tonhöhe",
+        "caption": "Die Druckschwankung am Deckel über der Tonhöhe: Spitzen bei den Tönen des Rohrs, dazwischen kaum mehr als die Welle des Lautsprechers selbst. Die Linie steht bei Ihrem Ton."
+      },
+      "change": {
+        "title": "Das Rohr ändern",
+        "hint": "Ein anderes Rohr, andere Verluste, ein anderer Gasdruck.",
+        "length": "Länge",
+        "length_hint": "Vom Lautsprecher bis zum Deckel. Ein längeres Rohr hat tiefere Töne.",
+        "damping": "Verluste",
+        "damping_hint": "Wände, Löcher und Lautsprecher zusammen, als eine Rate: Je grösser, desto niedriger und breiter die Spitzen.",
+        "gas_pa": "Gasdruck",
+        "gas_pa_hint": "Wie weit der Druck im Rohr über dem des Raums steht. Je kleiner, desto früher kippen die Flammen.",
+        "f1": "Tiefster Ton",
+        "in_tune": "Schwankung am Deckel im Ton, etwa",
+        "turn": "Schwankung, ab der die Flammen kippen"
+      },
+      "model": {
+        "intro": "Im Rohr steht eine Schallwelle: Der Lautsprecher schickt sie los, der Deckel wirft sie zurück, der Lautsprecher wieder, hin und her. Nur bei bestimmten Tönen kommen die zurückgeworfenen Wellen im Gleichtakt mit den neuen an, und der Schall wird laut.",
+        "tones": "Die Töne eines Rohrs, das an beiden Enden verschlossen ist: Eine ganze Zahl halber Wellen passt hinein. An beiden Enden schwankt der Druck am stärksten; dazwischen liegen die Knoten, wo er ruhig bleibt, je eine halbe Welle auseinander.",
+        "speeds": "Wie hoch die Töne sind, hängt vom Gas ab: In Propan läuft der Schall mit 246.59 m/s, in Luft mit 343 m/s, in Methan mit 445.01 m/s (bei 20 °C). Im 1.5 m langen Rohr der Seite ist der tiefste Ton darum 82.2 Hz in Propan, 114.3 Hz in Luft und 148.3 Hz in Methan; der sechste in Propan liegt bei 493.2 Hz, eine halbe Welle ist dort 25 cm lang.",
+        "sound": "Der stetige Schall an der Stelle x. Passt eine ganze Zahl halber Wellen ins Rohr, wird der Nenner fast null: Am Deckel schwankt der Druck dann um etwa 2cP₀/(γL), im Rohr der Seite um 205 Pa, mehr als achtmal so weit wie die Welle des Lautsprechers. Zwischen zwei Tönen sind es kaum 25 Pa.",
+        "flames_intro": "Und die Flammen? Durch ein Loch strömt das Gas umso schneller, je grösser der Druckunterschied ist, aber nur mit dessen Wurzel (Bernoulli); eine Flamme steht so hoch, wie das Gas sie nährt. Ohne Schall steht das Gas 150 Pa über dem Druck im Raum, und alle Flammen sind gleich.",
+        "flames": "Die Höhe einer Flamme ist der Gasstrom, gemittelt über eine Schwingung des Schalls. Solange der Druck im Rohr unter dem des Raums liegt, kommt kein Gas heraus."
+      },
+      "symbols": {
+        "fn": "n-ter Ton des Rohrs",
+        "n": "Nummer des Tons: halbe Wellen im Rohr",
+        "c": "Schallgeschwindigkeit im Gas",
+        "l": "Länge vom Lautsprecher bis zum Deckel",
+        "lambda": "Wellenlänge des n-ten Tons",
+        "p_hat": "Stetige Druckschwankung an der Stelle x, komplex",
+        "x": "Ort entlang des Rohrs, vom Lautsprecher aus",
+        "p0": "Die Welle, die der Lautsprecher ins Rohr schickt",
+        "k": "Komplexe Wellenzahl",
+        "omega": "Kreisfrequenz des Lautsprechers",
+        "gamma": "Verluste, als eine Rate",
+        "h": "Höhe einer Flamme, mit und ohne Schall",
+        "q": "Gasstrom durch das Loch, im Mittel und ohne Schall",
+        "r": "Druckschwankung am Loch, geteilt durch den Gasdruck",
+        "theta": "Phase der Schwingung",
+        "pg": "Gasdruck über dem des Raums",
+        "p": "Druck des Schalls",
+        "t": "Zeit",
+        "ke": "Vollständige elliptische Integrale erster und zweiter Art",
+        "m": "Ihre Parameter"
+      },
+      "sweet": {
+        "trick": "Der Trick: Die Wurzel ist krumm. Steigt der Druck um ein Stück, wächst der Gasstrom weniger, als er schrumpft, wenn der Druck um dasselbe Stück fällt. Wo der Schall den Druck schwanken lässt, strömt darum im Mittel weniger Gas, und die Flammen dort sind niedriger. Hoch stehen sie an den Knoten, wo der Druck ruhig bleibt.",
+        "numbers": "Am niedrigsten ist eine Flamme, wo der Schall den Druck 1.53-mal so weit schwanken lässt, wie der Gasdruck beträgt: 0.844 ihrer Höhe ohne Schall. Beim sechsten Ton des Rohrs sind die Flammen an den Bäuchen 15 % niedriger als die höchsten.",
+        "turn": "Noch lauter fällt der Druck bei jedem Schwung eine Weile unter den des Raums, und es kommt kein Gas heraus; den Rest des Schwungs drückt er umso stärker. Ab dem 4.33-Fachen des Gasdrucks – mit den 150 Pa der Seite ein Schall von 147 dB – stehen die Flammen, wo der Druck schwankt, höher als ohne Schall: Das Bild kippt.",
+        "sources": "Ficken und Stephenson (1979) fanden die hohen Flammen an den Knoten und sahen das Bild bei wenig Gasdruck oder lautem Schall kippen; an den Bäuchen sahen sie das Rohr Gas, vielleicht auch Luft, ansaugen. Warum das Bild kippt, ist nicht ganz geklärt, schreiben Gardner, Gee und Dix (2009). Das Kippen im Modell ist das der Wurzel; mehr sagt die Seite darüber nicht."
+      },
+      "trick": {
+        "flame": "Flamme, gemessen an einer ohne Schall",
+        "ratio": "Druckschwankung am Loch / Gasdruck",
+        "caption": "Wie hoch eine Flamme steht, über der Druckschwankung an ihrem Loch, geteilt durch den Gasdruck. Gestrichelt: wo sie am niedrigsten ist und wo das Bild kippt."
+      },
+      "computed": {
+        "system": "Die Seite braucht keine Zeitschleife: Der Schall im Rohr ist eine geschlossene Formel, die stetige Lösung der gedämpften Wellengleichung zwischen den beiden Enden, und die Flammen sind ihr Mittel. Gerechnet wird in Ihrem Browser, mit denselben Formeln wie im Rechenkern der Seite.",
+        "wave": "Die gedämpfte Wellengleichung für den Druck. Am Deckel kann das Gas nicht ausweichen, am Lautsprecher kommt die Welle P₀ herein. Ihre Eigenschwingungen sind cos(nπx/L) mit den Eigenwerten (nπc/L)²: die Töne des Rohrs.",
+        "average": "Das Mittel der Wurzel ist eine geschlossene Formel in den vollständigen elliptischen Integralen K und E, die die Seite mit dem arithmetisch-geometrischen Mittel berechnet.",
+        "drawing": "Ein Schall, der Hunderte Male in der Sekunde schwingt, lässt sich nicht Bild für Bild zeigen. Die Zeichnung zeigt darum die Fläche zwischen den äussersten Drücken und darin den Druck, wie eine Stroboskoplampe knapp neben dem Ton ihn zeigt.",
+        "left_out": "Weggelassen: wie hoch eine echte Flamme bei ihrem Gasstrom steht und wie sie im Schall flackert – das Modell nimmt die Höhe im Gleichschritt mit dem Strom; die Löcher selbst, die die tiefen Töne eines echten Rohrs nach oben schieben (Gardner, Gee und Dix 2009), sodass dort die hohen Flammen mehr als eine halbe Welle auseinanderstehen; die Mechanik des Lautsprechers; Verluste, die mit der Tonhöhe wachsen (hier eine einzige Rate); die Wärme der Flammen, die das Gas und seine Schallgeschwindigkeit verändert."
+      }
+    },
+    "checks": {
+      "cases": {
+        "rubens": {
+          "fundamental": {
+            "title": "Der tiefste Ton in Propan",
+            "setting": "Das Rohr der Seite, 1.5 m, mit Propan; der Ton dort, wo der Druck am Deckel am stärksten schwankt.",
+            "reads": "Ein Rohr, an beiden Enden verschlossen, hat an beiden Enden Druckbäuche; sein n-ter Ton hat n halbe Wellen: f = nv/(2L). Die Tabelle gibt für Propan bei 20 °C v = 246.59 m/s.",
+            "why": "Prüft die Töne des Rohrs und die Schallgeschwindigkeit des Gases: Die Spitze liegt bei 82.13 Hz, die Formel sagt 82.20 Hz. Die Verluste rücken die Spitze um 0.08 % nach unten."
+          },
+          "air": {
+            "title": "Derselbe Ton in Luft",
+            "setting": "Dasselbe Rohr mit Luft; der Ton dort, wo der Druck am Deckel am stärksten schwankt.",
+            "reads": "Dieselbe Formel mit der Schallgeschwindigkeit der Luft, 343 m/s bei 20 °C.",
+            "why": "Prüft, dass das Gas zählt: In Luft liegt der tiefste Ton bei 114.29 Hz statt bei 82.13 Hz, wie die Formel mit 343 m/s sagt (114.33 Hz)."
+          },
+          "spacing": {
+            "title": "Der Abstand der hohen Flammen",
+            "setting": "Das Rohr der Seite mit Propan, beim sechsten Ton, 493.18 Hz.",
+            "reads": "Die hohen Flammen stehen an den Knoten des Drucks, zwei Knoten liegen eine halbe Welle auseinander, und c = λf.",
+            "why": "Prüft, was man an der Ausstellung mit dem Massstab misst: Die beiden hohen Flammen nächst dem Deckel stehen 24.998 cm auseinander, die Formel sagt 25 cm.",
+            "step": "Die erste Quelle gibt c = λf und den Abstand zweier Flammenspitzen, eine halbe Wellenlänge; die zweite den Abstand zweier Knoten, λ/2. Also d = λ/2 = c/(2f)."
+          },
+          "tall": {
+            "title": "Drei hohe Flammen",
+            "setting": "Das Rohr der Seite mit Propan, beim dritten Ton, 246.59 Hz.",
+            "reads": "Beim dritten Ton hat das Rohr drei Druckknoten und vier Druckbäuche, die Enden mitgezählt; an den Knoten sind die Flammen am höchsten.",
+            "why": "Prüft das Bild selbst: Die Seite zählt die Flammen, die höher stehen als ihre Nachbarn, und findet drei.",
+            "step": "Die erste Quelle zeigt den Ton mit vier Druckbäuchen und drei Knoten, die zweite die hohen Flammen an den Knoten, die dritte n halbe Wellen beim n-ten Ton eines an beiden Enden verschlossenen Rohrs. Also beim dritten Ton drei hohe Flammen."
+          },
+          "speed": {
+            "title": "Die Schallgeschwindigkeit in Methan",
+            "setting": "Das Rohr mit Methan, dem Hauptteil des Erdgases; der Lautsprecher auf 12 Pa, der sechste Ton, 890.02 Hz.",
+            "reads": "Die Tabelle gibt für Methan bei 20 °C 445.01 m/s. Aus den Flammen: c = λf = 2df.",
+            "why": "Prüft, ob die Flammen die Schallgeschwindigkeit des Gases verraten: Ihr Abstand ergibt 445.00 m/s. Der Lautsprecher ist von 25 Pa heruntergedreht, weil das Rohr in Methan lauter klingt und die hohen Flammen bei 25 Pa nicht mehr an den Knoten stünden.",
+            "step": "Die erste Quelle gibt die Schallgeschwindigkeit, die zweite c = λf und den Abstand zweier Flammenspitzen, eine halbe Wellenlänge. Also c = 2·d·f."
+          },
+          "flow": {
+            "title": "Die Flamme am Deckel",
+            "setting": "Das Rohr der Seite mit Propan beim sechsten Ton; der Lautsprecher so laut (36.59 Pa), dass der Druck am Deckel doppelt so weit schwankt, wie der Gasdruck beträgt.",
+            "reads": "Eine Flamme steht so hoch, wie Gas strömt, und Gas strömt mit der Wurzel des Druckunterschieds; gemittelt über eine Schwingung, solange der Druck innen über dem des Raums liegt.",
+            "why": "Prüft die geschlossene Formel der Seite gegen eine Summe von Hand über 100 000 Punkte einer Schwingung: 0.8555 der Höhe ohne Schall, beide auf sieben Stellen nach dem Komma gleich. Die Flamme ist niedriger, obwohl das Gas im Mittel gleich stark drückt.",
+            "step": "Die Quelle gibt: Flammenhöhe ∝ Gasstrom, Gasstrom ∝ √Δp. Mit Δp = p_g + |p̂|·sin θ, gemittelt über eine Schwingung, und null, wo Δp unter null fällt: h/h₀ = ⟨√max(0, 1 + r·sin θ)⟩ mit r = |p̂|/p_g."
+          }
+        }
+      },
+      "symbols": {
+        "rubens_lambda": "Wellenlänge",
+        "rubens_L": "Länge des Rohrs",
+        "rubens_n": "Nummer des Tons: halbe Wellen im Rohr",
+        "rubens_f": "Ton des Rohrs",
+        "rubens_v": "Schallgeschwindigkeit im Gas",
+        "rubens_v_air": "Schallgeschwindigkeit, in Luft",
+        "rubens_c": "Schallgeschwindigkeit im Gas",
+        "rubens_tone": "Ton des Lautsprechers",
+        "rubens_d": "Abstand zweier hoher Flammen",
+        "rubens_nodes": "Zahl der Druckknoten",
+        "rubens_antinodes": "Zahl der Druckbäuche, die Enden mitgezählt",
+        "rubens_h": "Höhe der Flamme, mit und ohne Schall",
+        "rubens_q": "Gasstrom durch das Loch, im Mittel und ohne Schall",
+        "rubens_r": "Druckschwankung, geteilt durch den Gasdruck",
+        "rubens_theta": "Phase der Schwingung",
+        "rubens_p": "Druckschwankung am Loch",
+        "rubens_pg": "Gasdruck über dem des Raums"
+      }
+    }
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "rcd": {
+      "at": {
+        "box": "Nel quadro elettrico, accanto agli interruttori automatici, ce n’è spesso uno più largo con un tasto di prova. Dentro c’è un anello di ferro in cui passano i due fili del circuito: quello che va all’apparecchio e quello che ritorna.",
+        "you": "Qui si apre una derivazione per la corrente, per esempio attraverso una persona verso terra. Lei sceglie quanta resistenza ha. L’interruttore se ne accorge? E quanto dev’essere rapido?"
+      },
+      "view_scene": "Due fili vanno dalla rete all’apparecchio attraverso un interruttore e un anello di ferro; dopo l’anello parte una derivazione",
+      "view_wave": "Sopra le correnti di andata e ritorno nell’anello, sotto ciò che resta delle due, nel tempo",
+      "view_zones": "Quanto può durare ogni corrente: la curva c1, i gradini dell’interruttore e la corrente nella derivazione",
+      "scene": {
+        "ring": "Anello di ferro",
+        "out": "va {{amps}} A",
+        "back": "torna {{amps}} A",
+        "load": "Apparecchio",
+        "trip": "Sgancio",
+        "mains": "230 V",
+        "time": "{{ms}} ms",
+        "astray": "{{ma}} mA",
+        "ground": "verso terra",
+        "wires": "da filo a filo"
+      },
+      "wave": {
+        "above": "Nell’anello, andata e ritorno, in A",
+        "below": "Ciò che resta, in mA",
+        "caption": "In basso scorre il tempo in millisecondi; a 0 si apre la derivazione. La corrente di ritorno conta al contrario, perché attraversa l’anello nell’altro senso. Il resto ha una scala propria, molto più fine, che si adatta; tratteggiata è la corrente nominale dell’interruttore."
+      },
+      "zones": {
+        "c1": "Curva c1: al di sotto la fibrillazione è improbabile",
+        "steps": "Il tempo massimo concesso a quello da {{ma}} mA",
+        "along": "Corrente nella derivazione, in mA",
+        "caption": "Verso l’alto la durata, entrambi gli assi in potenze di dieci. Il tratto spesso è la sua corrente, per quanto può scorrere al massimo; una freccia significa che l’interruttore non è tenuto a staccare. La curva vale per corrente alternata dalla mano sinistra ai piedi."
+      },
+      "compare": {
+        "view": "Due barre: quanto riceve ciascun interruttore rispetto alla sua regolazione",
+        "breaker": "Interruttore automatico da 16 A",
+        "breaker_says": "Passano {{amps}} A; deve reggere {{holds}} A per un’ora",
+        "ring": "Interruttore differenziale da 30 mA",
+        "ring_says": "Mancano {{ma}} mA; da {{rated}} mA deve staccare",
+        "caption": "Lo stesso istante per due interruttori: 10 A nell’apparecchio, 230 mA verso terra. La lineetta è il segno proprio di ciascuno, 18,1 A o 30 mA; le barre ne sono multipli."
+      },
+      "play": {
+        "title": "Aprire una derivazione",
+        "hint": "Faccia scorrere il tempo: dopo due oscillazioni si apre la derivazione. Poi cambi la sua resistenza, l’interruttore o dove porta la derivazione, e faccia scorrere di nuovo il tempo.",
+        "caption": "40 volte più lento che nella realtà. Le frecce mostrano la corrente in questo istante, i numeri il suo valore efficace. Se manca corrente, l’anello si illumina; quanto brilla è solo indicativo. Qui l’interruttore si prende tutto il tempo che gli è concesso.",
+        "path": "La derivazione porta",
+        "path_ground": "a terra",
+        "path_wires": "all’altro filo",
+        "rated": "Corrente nominale dell’interruttore",
+        "load": "Corrente nell’apparecchio",
+        "load_hint": "Quanto richiede l’apparecchio, come valore efficace. Un bollitore da 2300 W assorbe 10 A.",
+        "path_kohm": "Resistenza della derivazione",
+        "path_kohm_hint": "Tutto ciò che sta sulla derivazione, insieme. Più è alta, meno corrente la prende.",
+        "out": "Andata",
+        "back": "Ritorno",
+        "missing": "Manca",
+        "share": "Parte mancante",
+        "limit": "Stacca al più tardi dopo",
+        "curve": "Senza stacco, a c1 dopo",
+        "status": {
+          "must_high": "Mancano {{missing}} mA. L’interruttore deve staccare entro {{limit}} ms. Senza di lui la corrente raggiungerebbe la curva c1 dopo {{curve}} ms.",
+          "must_low": "Mancano {{missing}} mA. L’interruttore deve staccare entro {{limit}} ms. Anche senza di lui questa corrente non raggiungerebbe la curva c1.",
+          "may_high": "Mancano {{missing}} mA, più della metà di {{rated}} mA ma meno del totale: l’interruttore può staccare, ma non deve. Se non stacca, la curva c1 è raggiunta dopo {{curve}} ms.",
+          "may_low": "Mancano {{missing}} mA, più della metà di {{rated}} mA ma meno del totale: l’interruttore può staccare, ma non deve. Questa corrente non raggiunge la curva c1.",
+          "not_high": "Mancano {{missing}} mA, al massimo la metà di {{rated}} mA: l’interruttore non deve staccare. Dopo {{curve}} ms è raggiunta la curva c1.",
+          "not_low": "Mancano {{missing}} mA, al massimo la metà di {{rated}} mA: l’interruttore non deve staccare. Questa corrente non raggiunge la curva c1.",
+          "blind_high": "Ne torna quanta ne va, all’anello non manca nulla: l’interruttore non stacca, benché {{astray}} mA prendano la derivazione. Dopo {{curve}} ms è raggiunta la curva c1.",
+          "blind_low": "Ne torna quanta ne va, all’anello non manca nulla: l’interruttore non stacca, benché {{astray}} mA prendano la derivazione. Questa corrente non raggiunge la curva c1."
+        }
+      },
+      "model": {
+        "intro": "In un circuito la corrente non si perde: quanta ne va all’apparecchio per un filo, tanta ne torna per l’altro. L’interruttore fa passare entrambi nello stesso anello di ferro. Poiché lo attraversano in versi opposti, i loro campi magnetici nel ferro si annullano.",
+        "ring": "Lungo tutto l’anello conta solo la somma delle correnti che passano nel suo foro: andata meno ritorno, in ogni istante.",
+        "any_load": "Se 10 A passano nell’apparecchio e 230 mA nella derivazione verso terra, nell’anello ne vanno 10,23 A e ne tornano 10 A: manca il 2,2 %. Senza derivazione nel modello non resta nulla, a 16 A come a 1 A. Per questo l’interruttore può badare a correnti così piccole.",
+        "to_transformer": "Ciò che resta magnetizza il ferro al ritmo della rete. Un avvolgimento attorno all’anello ne ricava la corrente che fa scattare l’interruttore. È un trasformatore:",
+        "astray": "Nella derivazione scorre ciò che la tensione di rete spinge attraverso la sua resistenza. Se porta a terra, è proprio ciò che manca nell’anello.",
+        "resistance": "Il cursore parte da 1000 Ω. È quanto l’associazione BEAMA calcola per l’interno del corpo; la pelle può aggiungere diverse migliaia di ohm, a cui si sommano scarpe e pavimento. Un rapporto IEC del 1984 indica per 220 V, da mano a mano o da mano a piede, con ampia superficie di contatto e pelle asciutta: al massimo 1000 Ω per il 5 % delle persone, al massimo 1350 Ω per la metà.",
+        "times": "Questo è il tempo massimo concesso dalla norma EN 61008-1 a un interruttore senza ritardo incorporato. Fino alla metà della corrente nominale non deve staccare; tra la metà e il totale può farlo. Tra due gradini la pagina prende il tempo più lungo.",
+        "curve": "Il pericolo di una corrente dipende anche dalla sua durata. Nella fibrillazione ventricolare le fibre del muscolo cardiaco si contraggono in disordine e il cuore non pompa più. Il rapporto IEC traccia una curva, c1, sotto la quale ciò è improbabile: 500 mA per 10 ms, 50 mA per 1 s, 40 mA da 3 s in poi. Si basa soprattutto su esperimenti con animali. In questo calcolo 230 mA la raggiungono dopo circa 0,3 s; un interruttore da 30 mA deve aver staccato dopo 0,04 s."
+      },
+      "computed": {
+        "closed": "Nulla è calcolato passo per passo: le correnti sono sinusoidi di 50 Hz a 230 V, i tempi seguono dalle formule. Tranne che nelle frecce e nelle onde, tutti i valori sono efficaci; la cresta di un’onda è 1,41 volte più alta.",
+        "between": "Tra due punti noti la curva c1 qui è diritta, se entrambi gli assi vanno in potenze di dieci. Ne segue quando una corrente la raggiunge.",
+        "chosen": "Il rapporto indica 500 mA a 10 ms, 400 mA a 100 ms, 50 mA a 1 s e 40 mA da 3 s in poi. In mezzo parla solo di una curva regolare. Dalla sua figura abbiamo letto 365 mA a 200 ms, 200 mA a 350 ms e 100 mA a 500 ms, con un’approssimazione di circa un decimo.",
+        "left_out": "Sono tralasciati: la pelle, la cui resistenza cala mentre scorre la corrente; l’istante del battito in cui arriva la scossa; le piccole correnti che sfuggono a terra in ogni impianto; la corrente continua, che un anello così non nota; e l’arco tra i contatti.",
+        "to_mains": "Perché la corrente di rete oscilla cinquanta volte al secondo:"
+      },
+      "sweet": {
+        "trick": "L’interruttore non si accorge che qualcuno tocca il filo. Si accorge che manca corrente. Un normale interruttore automatico vede solo ciò che va: 10,23 A invece di 10 A. Uno da 16 A deve reggere 18,1 A per un’ora senza scattare. Qui non è troppo lento: non ha nulla di cui accorgersi, perché protegge la linea da troppa corrente. Nell’anello invece restano 230 mA, più di sette volte i 30 mA da cui l’interruttore deve staccare.",
+        "thirty": "Perché proprio 30 mA? Sotto la sua corrente nominale un interruttore non è mai tenuto a staccare, nemmeno dopo ore. Con 30 mA si resta sotto i 40 mA a cui finisce la curva c1. Con uno da 100 mA potrebbero scorrere quasi 100 mA, che in questo calcolo raggiungono c1 dopo mezzo secondo. Secondo la BEAMA quelli da 100 mA in su proteggono dagli incendi, ma non del tutto le persone.",
+        "limits": "L’interruttore non evita la scossa: finché non stacca, scorre tutta la corrente. Sotto la curva la fibrillazione è improbabile, non esclusa. E se la derivazione porta da un filo all’altro, tutta la corrente torna attraverso l’anello. Allora anche una persona è per l’interruttore un apparecchio come un altro."
+      },
+      "symbols": {
+        "H": "campo magnetico nel ferro",
+        "s": "piccolo tratto del giro attorno all’anello",
+        "i_out": "corrente nell’anello verso l’apparecchio, in questo istante",
+        "i_back": "corrente di ritorno nell’anello, in questo istante",
+        "t": "tempo",
+        "missing": "corrente mancante, valore efficace",
+        "U": "tensione di rete, 230 V",
+        "R": "resistenza di tutta la derivazione",
+        "t_off": "tempo fino allo stacco",
+        "rated": "corrente nominale dell’interruttore, per esempio 30 mA",
+        "t_curve": "tempo dopo il quale la corrente raggiunge la curva c1",
+        "I": "corrente nella derivazione",
+        "first": "il punto noto precedente: tempo e corrente",
+        "second": "il punto noto successivo: tempo e corrente",
+        "k": "quanta parte della distanza tra i due punti, da 0 a 1"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "rcd_i_out": "corrente nell’anello verso l’apparecchio, in questo istante",
+        "rcd_i_back": "corrente di ritorno nell’anello, in questo istante",
+        "rcd_missing": "corrente mancante, valore efficace",
+        "rcd_U": "tensione di rete, 230 V",
+        "rcd_R": "resistenza di tutta la derivazione",
+        "rcd_t_off": "tempo fino allo stacco",
+        "rcd_rated": "corrente nominale dell’interruttore, per esempio 30 mA",
+        "rcd_I_c1": "corrente della curva c1 per una durata"
+      },
+      "cases": {
+        "rcd": {
+          "body": {
+            "title": "La corrente attraverso 1000 Ω: 230 mA",
+            "setting": "Derivazione verso terra di 1,0 kΩ.",
+            "reads": "BEAMA: se qualcuno tocca la tensione di rete e la terra, la corrente è dell’ordine di 230 mA; l’interno del corpo ha circa 1000 Ω.",
+            "why": "Controlla la corrente nella derivazione. A mano: 230 V diviso 1000 Ω."
+          },
+          "fast": {
+            "title": "Cinque volte il necessario: 40 ms",
+            "setting": "Interruttore da 30 mA, derivazione da 1,5 kΩ: mancano 153 mA.",
+            "reads": "BEAMA: a 150 mA gli interruttori da 30 mA staccano entro 40 ms.",
+            "why": "Controlla il più breve dei tre gradini."
+          },
+          "half": {
+            "title": "Fino a 15 mA non stacca",
+            "setting": "Interruttore da 30 mA, derivazione da 15,4 kΩ: mancano 14,9 mA, appena sotto il limite.",
+            "reads": "Un interruttore può scattare solo sopra la metà della corrente nominale.",
+            "why": "Cerca la massima corrente mancante a cui non deve staccare."
+          },
+          "second": {
+            "title": "La curva c1 a 50 mA: un secondo",
+            "setting": "Derivazione da 4,6 kΩ: 50 mA.",
+            "reads": "Il rapporto IEC 479-1 del 1984 pone la curva a 50 mA per 1 s.",
+            "why": "Controlla quando una corrente raggiunge la curva."
+          },
+          "wires": {
+            "title": "Da filo a filo: non manca nulla",
+            "setting": "Derivazione da 1,0 kΩ, da un filo all’altro.",
+            "reads": "Un interruttore così non può distinguere la corrente in una persona da quella in un apparecchio.",
+            "why": "Controlla il limite dell’interruttore: corrente mancante 0."
+          },
+          "sum": {
+            "title": "Ciò che resta nell’anello",
+            "setting": "10 A nell’apparecchio, derivazione da 1,0 kΩ verso terra.",
+            "reads": "L’interruttore misura la differenza tra le correnti nei due conduttori; se la somma non è zero, della corrente va altrove.",
+            "why": "Controlla le onde del disegno: il valore efficace della loro differenza in 400 istanti di un’oscillazione.",
+            "step": "Vanno 10 A + 230 V/1000 Ω = 10,23 A, ne tornano 10 A. Restano 0,23 A = 230 mA."
+          }
+        }
+      }
+    }
+  }
+}

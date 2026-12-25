@@ -1,0 +1,203 @@
+{
+  "experiments": {
+    "ring": {
+      "at": {
+        "build": "Una bobina da cui sporge in verticale un lungo nucleo di ferro. Sul nucleo si infilano anelli: uno di alluminio, uno di rame, uno con una fessura, e uno appena tolto dall’azoto liquido.",
+        "press": "Si preme il pulsante, e l’anello di alluminio schizza su per più di un metro, quello raffreddato ancora più in alto. Quello con la fessura non si muove.",
+        "float": "Se si alza la corrente piano e la si lascia accesa, un anello fluttua qualche centimetro sopra la bobina."
+      },
+      "view": "La bobina con il nucleo di ferro e l’anello, fino a tre metri sopra la bobina",
+      "closeup": "La bobina e l’anello da vicino, con l’altezza a cui l’anello fluttua",
+      "kinds": {
+        "aluminium": "Alluminio",
+        "copper": "Rame",
+        "slit": "Con fessura",
+        "cold": "Raffreddato"
+      },
+      "play": {
+        "title": "Premere il pulsante",
+        "hint": "Scelga un anello e prema il pulsante: la corrente passa per un quinto di secondo. Oppure lasci la corrente accesa: sale in due secondi, e l’anello fluttua. Al rallentatore la vista da vicino mostra le correnti nella bobina e nell’anello che cambiano verso: • uscente dall’immagine, × entrante.",
+        "ring": "Anello",
+        "press": "Premere",
+        "reset": "Rimettere l’anello",
+        "hold": "Lasciare la corrente",
+        "hold_hint": "La corrente sale in due secondi e resta accesa finché non la spegne.",
+        "waiting": "L’anello poggia sulla bobina.",
+        "flew": "Punto più alto: {{m}} m sopra la bobina.",
+        "ramping": "La corrente sta salendo …",
+        "floating": "L’anello fluttua; in media la spinta regge il suo peso a {{cm}} cm sopra la bobina.",
+        "too_heavy": "La spinta non basta: l’anello resta sulla bobina.",
+        "released": "Corrente spenta: l’anello ricade sulla bobina.",
+        "still": "L’anello con la fessura resta fermo: intorno a lui non può circolare corrente.",
+        "flight_caption": "Fino a tre metri; tratteggiato il punto più alto dall’ultima pressione.",
+        "close_caption": "Tratteggiata l’altezza a cui fluttua questo anello: {{cm}} cm.",
+        "close_none": "Questo anello non fluttua: la spinta non lo regge da nessuna parte.",
+        "best": "I suoi salti, anello per anello"
+      },
+      "scope": {
+        "coil": "Bobina",
+        "ring": "Anello",
+        "coil_axis": "Corrente nella bobina",
+        "ring_axis": "Corrente nell’anello",
+        "time": "Tempo",
+        "caption": "Due periodi, da uno zero della corrente della bobina. La corrente nell’anello è in ritardo di {{lag}}° su quella della bobina, più di un quarto di periodo.",
+        "none": "Nell’anello con la fessura non passa corrente; solo la bobina ne mostra una."
+      },
+      "figures": {
+        "z": "Altezza ora",
+        "peak": "Punto più alto",
+        "coil": "Corrente della bobina (eff.)",
+        "ring": "Corrente dell’anello (eff.)",
+        "mass": "Massa",
+        "resistance": "Resistenza",
+        "inductance": "Induttanza",
+        "lag": "Ritardo φ",
+        "push": "Spinta sulla bobina, in pesi",
+        "float": "Altezza di fluttuazione",
+        "launch": "Altezza del salto",
+        "tau": "Costante di tempo L₂/R"
+      },
+      "change": {
+        "title": "Cambiare la tensione",
+        "hint": "Con meno tensione passa meno corrente, e la spinta cala con il suo quadrato. I valori sono per l’anello scelto sopra.",
+        "voltage": "Tensione",
+        "voltage_hint": "La tensione efficace di rete sulla bobina, 50 Hz. Si suppongono 230 V.",
+        "status": "{{ring}}: salta {{m}} m e fluttua a {{cm}} cm.",
+        "heavy": "{{ring}}: la spinta non regge l’anello, che resta sulla bobina.",
+        "slit": "{{ring}}: nessuna corrente intorno all’anello, nessuna spinta."
+      },
+      "model": {
+        "intro": "La bobina e l’anello sono due circuiti, accoppiati dal nucleo di ferro. La corrente alternata della bobina manda un flusso nel nucleo e quindi attraverso l’anello, avanti e indietro cinquanta volte al secondo. Questo fa circolare una corrente nell’anello, 4,4 kA in quello di alluminio.",
+        "ring": "La tensione dell’anello viene dal flusso variabile della bobina, M·I₁. Le si oppongono la resistenza dell’anello e la sua induttanza: la sua corrente non vuole cambiare in fretta.",
+        "lag": "Così la corrente dell’anello è in ritardo sulla sua tensione di φ: 58,9° nell’anello di alluminio, 69,1° in quello di rame, 86,8° in quello raffreddato. La tensione stessa è già in ritardo di un quarto di periodo, 90°, sulla corrente della bobina.",
+        "force": "La forza tra due circuiti. Se le loro correnti vanno nello stesso verso, punta dove l’accoppiamento M cresce; se vanno in versi opposti, nel verso contrario. Verso l’alto M diminuisce: correnti opposte spingono l’anello in su.",
+        "mean": "Mediata su un periodo. Senza l’induttanza dell’anello, L₂ = 0, la spinta sarebbe nulla: l’anello sarebbe respinto per un quarto di periodo e attratto per il successivo. Con l’anello di alluminio sulla bobina, questa lo spinge con 57 N, 98 volte il suo peso; la corrente della bobina è allora 14,4 A.",
+        "float": "Il flusso nel nucleo cala verso l’alto, qui supposto esponenziale: di un fattore e ogni 4 cm. La spinta cala più del doppio così in fretta, perché M vi compare due volte, e con l’anello più lontano la bobina assorbe anche meno corrente. Dove regge appena il peso, l’anello fluttua: quello di alluminio a 8,5 cm sopra la bobina.",
+        "cold": "Raffreddare abbassa la resistenza: l’alluminio conduce 10,8 volte meglio a 80 K, −193 °C, che a 20 °C. La corrente è allora in ritardo di quasi un quarto di periodo, e la spinta sale a 164 volte il peso. Una fessura invece rende R infinita: niente corrente, niente spinta."
+      },
+      "symbols": {
+        "i1": "la corrente nella bobina",
+        "i2": "la corrente nell’anello",
+        "l2": "l’induttanza dell’anello sul nucleo",
+        "r": "la resistenza dell’anello",
+        "m_mutual": "la mutua induttanza di bobina e anello",
+        "t": "il tempo",
+        "phi": "il ritardo della corrente dell’anello sulla sua tensione",
+        "omega": "la pulsazione della rete, 2π · 50 Hz",
+        "f": "la forza sull’anello, verso l’alto",
+        "z": "l’altezza dell’anello sopra la bobina",
+        "mean": "la forza, mediata su un periodo",
+        "i1_rms": "la corrente efficace nella bobina",
+        "k": "l’accoppiamento in cima alla bobina",
+        "l1": "l’induttanza della bobina",
+        "ell": "fin dove il flusso sale lungo il nucleo",
+        "zs": "l’altezza di fluttuazione",
+        "m": "la massa dell’anello",
+        "g": "l’accelerazione di gravità",
+        "rho": "la resistività del metallo",
+        "a": "il raggio medio dell’anello",
+        "w": "lo spessore della parete dell’anello",
+        "h": "l’altezza dell’anello",
+        "u": "la tensione di rete sulla bobina",
+        "r1": "la resistenza della bobina",
+        "m_prime": "quanto in fretta M cala con l’altezza, dM/dz",
+        "v": "la velocità dell’anello",
+        "mu": "l’attrito sul nucleo, come quota del peso (supposto 2 %)"
+      },
+      "computed": {
+        "intro": "Bobina, anello e volo come un solo sistema: due equazioni per le correnti, due per l’anello. Il metodo di Runge-Kutta le risolve a passi di 0,1 ms, 200 per periodo della rete, nel browser con gli stessi passi.",
+        "circuits": "La tensione di ogni circuito è la variazione del suo flusso; anche M cambia, perché l’anello vola.",
+        "motion": "L’anello sale finché la forza supera il suo peso e il suo attrito sul nucleo; sulla bobina resta fermo finché non lo fa.",
+        "switch": "Una pressione chiude l’interruttore al picco della tensione di rete, dove la corrente della bobina parte senza scossone, e lo apre dopo 0,2 s al successivo zero della corrente della bobina. Dopo 30 ms l’anello di alluminio è già a 12 cm e a 5,0 m/s. Se l’interruttore si chiudesse al passaggio per zero della tensione, si aggiungerebbe uno scossone di corrente continua che si spegne con L₁/R₁ = 30 ms: l’anello di alluminio volerebbe a 2,20 m, quello raffreddato a 7,48 m. Il bilancio di energia – la rete contro il calore nella bobina e nell’anello, il campo, il volo, gli atterraggi e l’interruttore – chiude a meno di 10⁻⁷.",
+        "build": "Le misure dell’esposizione non sono pubblicate e qui sono supposte: 230 V e 50 Hz attraverso una bobina di 60 mH e 2 Ω, un accoppiamento di 0,5 in cima alla bobina, anelli di 52 mm di diametro esterno, 36 mm interno e 20 mm di altezza, dei metalli puri. L’induttanza dell’anello, 0,121 µH, è il triplo di quella di un tale anello in aria, come Ladera e Donoso l’hanno misurata sul loro nucleo in cima alla bobina. L’anello sfrega sul nucleo con il 2 % del suo peso, anche questo supposto.",
+        "left_out": "Tralasciato: il ferro è lineare, senza saturazione né perdite – proprio uno scossone all’accensione è ciò che un nucleo vero smorzerebbe. L’induttanza dell’anello è la stessa a ogni altezza, e il nucleo non ha un’estremità superiore: nel modello l’anello vola lungo il nucleo fin dove arriva. Inoltre la corrente che si addensa alla superficie dell’anello freddo, il suo riscaldamento, che fa salire R mentre fluttua, e l’aria. Senza l’attrito sul nucleo l’anello che fluttua non si calmerebbe mai: la sua oscillazione crescerebbe piano, perché le correnti seguono la sua altezza con un attimo di ritardo. Con l’attrito l’anello si ferma appena la corrente è salita; a un salto costa il 2 % dell’altezza."
+      },
+      "sweet": {
+        "lag": "Il trucco è il ritardo. La tensione dell’anello segue la variazione della corrente della bobina, un quarto di periodo dietro di essa. Se l’anello fosse solo una resistenza, la sua corrente seguirebbe proprio così: sarebbe respinto per un quarto di periodo e attratto per il successivo, in media niente. La sua induttanza trattiene ancora la corrente, di 58,9° nell’anello di alluminio: ora le due correnti vanno quasi sempre in versi opposti, e la repulsione prevale.",
+        "copper": "Il rame conduce 1,6 volte meglio dell’alluminio. La sua corrente è più in ritardo, 69,1°, e la bobina spinge l’anello di rame con 75 N invece di 57 N. Ma il rame è 3,3 volte più pesante; l’anello pesa 198 g invece di 60 g. Sono solo 39 volte il suo peso invece di 98: l’anello di rame salta 0,61 m, quello di alluminio 1,38 m.",
+        "cold": "Raffreddata, la corrente dell’anello di alluminio è in ritardo di 86,8°, quasi un quarto di periodo: la spinta è 164 volte il suo peso, e l’anello salta 2,53 m. Fluttua solo un po’ più in alto, a 9,1 cm invece di 8,5 cm: la spinta cala così ripida verso l’alto che averne di più lo solleva appena."
+      },
+      "chart": {
+        "push": "Spinta media, in pesi",
+        "height": "Altezza sopra la bobina",
+        "weight": "Peso",
+        "caption": "L’anello tenuto fermo a ogni altezza, {{v}} V. Dove una linea incrocia l’1, la spinta regge il peso: lì l’anello fluttua. Quello con la fessura non sente alcuna spinta."
+      }
+    },
+    "checks": {
+      "cases": {
+        "ring": {
+          "lag": {
+            "title": "La corrente dell’anello è in ritardo",
+            "setting": "L’anello di alluminio tenuto sulla bobina, 230 V; le correnti su dieci periodi da 0,4 s.",
+            "reads": "La tensione dell’anello è in ritardo di un quarto di periodo sulla corrente della bobina; nell’anello, con resistenza R e induttanza L₂, la corrente è in ritardo sulla sua tensione di tan⁻¹(ωL₂/R).",
+            "why": "Verifica i due circuiti al passo della pagina: a mano 148,877°, dalle correnti calcolate lo stesso a 10⁻⁹. Senza l’induttanza dell’anello sarebbero 90°, e l’anello resterebbe fermo.",
+            "step": "Secondo la prima fonte, su una bobina la tensione è in anticipo di un quarto di periodo sulla corrente, anche la tensione M·dI₁/dt che la bobina genera nell’anello; con il meno della legge dell’induzione, la tensione motrice −M·dI₁/dt è in ritardo di un quarto di periodo. La seconda dà, senza condensatore e con X_L = ωL₂, il ritardo della corrente dietro di essa: tan⁻¹(ωL₂/R). L₂ secondo la terza: l’anello come un filo tondo della sua sezione, Y = 1, il triplo sul nucleo."
+          },
+          "push": {
+            "title": "La spinta media",
+            "setting": "L’anello di alluminio tenuto sulla bobina, 230 V; la forza mediata su dieci periodi da 0,4 s.",
+            "reads": "Mediata su un periodo, la bobina spinge l’anello con ⟨F⟩ = I₁²·ω²L₂·M·(−M′)/(R² + ω²L₂²); la corrente I₁ della bobina viene dalle equazioni dei due circuiti.",
+            "why": "Verifica la forza e l’accoppiamento al passo della pagina: a mano 57,296 N, calcolato lo stesso a 10⁻⁷. La corrente della bobina è allora 14,44 A, contro 12,13 A senza anello: l’anello lascia passare più corrente nella bobina.",
+            "step": "La prima fonte dà la forza tra due circuiti, F = I_p·I_s·∂M/∂g. La seconda la tensione di ogni circuito come variazione del suo flusso, λ = Σ L·i, e M = k·√(L₁L₂). In corrente alternata ciò dà U = Z₁·I₁ + jωM·I₂ e 0 = jωM·I₁ + Z₂·I₂, con Z = R + jωL come nella terza. La media di i₁·i₂ è la parte reale di I₁·I₂*, e ne segue la formula."
+          },
+          "float": {
+            "title": "Dove l’anello fluttua",
+            "setting": "L’anello di alluminio, corrente lasciata accesa e portata a 230 V in 2 s; la sua altezza media da 3 s a 4 s.",
+            "reads": "L’anello fluttua dove la spinta media regge il suo peso: ⟨F⟩(z) = m·g, con M(z) = k·√(L₁L₂)·e^(−z/ℓ).",
+            "why": "Verifica il volo contro la formula: a mano l’anello fluttua a 8,481 cm, sulla pagina a 8,482 cm in media, 10⁻⁴ più in alto. Trema a 100 Hz di qualche centesimo di millimetro, e sotto l’altezza di fluttuazione la spinta cresce più in fretta di quanto cali sopra.",
+            "step": "Con la spinta media del caso precedente, a ogni altezza con la corrente della bobina dai due circuiti, si dimezza l’intervallo da 0 a 40 cm finché ⟨F⟩ = m·g."
+          },
+          "cold": {
+            "title": "Alluminio freddo",
+            "setting": "L’anello raffreddato: alluminio a 80 K invece che a 20 °C.",
+            "reads": "La resistività di un metallo puro cala molto raffreddandolo: la tabella dà per l’alluminio 26,50 nΩ·m a 293 K e 2,45 nΩ·m a 80 K. La resistenza dell’anello cala nello stesso rapporto.",
+            "why": "Verifica i valori con cui calcola la pagina: l’anello raffreddato ha 10,82 volte meno resistenza. La dimostrazione conferma ciò che ne segue: l’anello raffreddato salta più in alto."
+          },
+          "slit": {
+            "title": "L’anello con la fessura",
+            "setting": "L’anello di alluminio con la fessura, una pressione del pulsante, 230 V.",
+            "reads": "Intorno a un anello con la fessura non può circolare corrente: I₂ = 0, e quindi nemmeno forza.",
+            "why": "Verifica che senza corrente nell’anello nulla spinge: l’anello resta a 0 m, come l’anello con la fessura della dimostrazione. Solo la bobina assorbe corrente, 12,13 A."
+          },
+          "energy": {
+            "title": "Il bilancio di energia",
+            "setting": "L’anello di alluminio, una pressione del pulsante, un secondo calcolato.",
+            "reads": "Ciò che la rete fornisce diventa calore nella bobina e nell’anello, campo dei due circuiti, altezza e velocità dell’anello, attrito sul nucleo e un piccolo resto nell’interruttore.",
+            "why": "Verifica il passo della pagina: la rete fornisce 65,50 J; 62,27 J scaldano la bobina, 2,41 J l’anello, 0,79 J portano l’anello a 1,38 m, 28 mJ vanno in attrito, 1,2 mJ restano nell’interruttore. Il bilancio chiude a 2 · 10⁻⁸.",
+            "step": "La prima fonte dà l’energia del campo di circuiti accoppiati, W = ½ Σ iₘ·Lₘₙ·iₙ, per due circuiti ½L₁I₁² + M·I₁I₂ + ½L₂I₂². Con la forza della seconda, il lavoro sull’anello è F·v = I₁I₂·M′·v, proprio la parte di cui il campo cambia altrimenti quando l’anello vola."
+          }
+        }
+      },
+      "symbols": {
+        "ring_lag": "il ritardo della corrente dell’anello su quella della bobina",
+        "ring_omega": "la pulsazione, 2π · 50 Hz",
+        "ring_L2": "l’induttanza dell’anello",
+        "ring_R": "la resistenza dell’anello",
+        "ring_F": "la spinta media sull’anello",
+        "ring_I1": "la corrente efficace nella bobina",
+        "ring_M": "la mutua induttanza di bobina e anello",
+        "ring_Mp": "come cambia M con l’altezza, dM/dz",
+        "ring_U": "la tensione efficace di rete",
+        "ring_Z1": "l’impedenza della bobina, R₁ + jωL₁",
+        "ring_Z2": "l’impedenza dell’anello, R + jωL₂",
+        "ring_zs": "l’altezza di fluttuazione",
+        "ring_m": "la massa dell’anello",
+        "ring_k": "l’accoppiamento in cima alla bobina",
+        "ring_L1": "l’induttanza della bobina",
+        "ring_ell": "fin dove il flusso sale lungo il nucleo",
+        "ring_rho": "la resistività",
+        "ring_I2": "la corrente nell’anello",
+        "ring_Fi": "la forza sull’anello",
+        "ring_mains": "la tensione di rete sulla bobina",
+        "ring_I12": "le correnti nella bobina e nell’anello",
+        "ring_t": "il tempo",
+        "ring_R1": "la resistenza della bobina",
+        "ring_L12": "le induttanze di bobina e anello",
+        "ring_v": "la velocità dell’anello",
+        "ring_z": "l’altezza dell’anello sopra la bobina",
+        "ring_W": "ciò che si perde per attrito, negli atterraggi e nell’interruttore"
+      }
+    }
+  }
+}

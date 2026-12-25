@@ -1,0 +1,149 @@
+{
+  "experiments": {
+    "mozart": {
+      "at": {
+        "game": "Két kocka, egy számtáblázat és egy kottalap 176 számozott ütemmel. Ön tizenhatszor dob: a táblázat minden oszlopában a dobott összeg adja meg, melyik ütem szól. Egymás után a tizenhat ütem keringőt alkot.",
+        "print": "N. Simrock az 1790-es években Bonnban nyomtatta ki a játékot Mozart neve alatt; hogy valóban Mozarté, sosem bizonyították.",
+        "seven": "A 7 hatszor olyan gyakran jön ki, mint a 2 vagy a 12. Mégis szinte minden keringő, amelyet Ön kidob, még sosem szólt."
+      },
+      "view": "A legutóbbi dobás két kockája és a számtáblázat, kiemelve az eddig kiválasztott ütemek",
+      "roll": "Az Ön keringője kottatekercsként, 16 ütemből {{bars}} kidobva",
+      "first_part": "1. rész",
+      "second_part": "2. rész",
+      "play": {
+        "title": "Dobás",
+        "hint": "Dobja a két kockát egyszer, vagy egyszerre mind a tizenhatszor. Minden dobás kiemeli a következő oszlopban azt az ütemet, amelyet az összege választ; ha mind a tizenhat megvan, hallgassa meg a keringőjét. Az „Új keringő” a következőt más véletlenszámokkal dobja, a „+10 keringő” egyszerre tízet az alábbi számláláshoz. Ugyanaz a keringő mindig ugyanúgy jön ki.",
+        "one": "Dobás",
+        "all": "Mind a tizenhat",
+        "new": "Új keringő",
+        "batch": "+{{n}} keringő",
+        "batch_label": "{{n}} keringő dobása",
+        "caption": "{{waltz}}. keringő: a legutóbbi dobás kockái a táblázat fölött, kiemelve az egyes dobások választotta ütem, legerősebben a legutóbbi; megjelölve a következő oszlop betűje. Vázlatos.",
+        "waiting": "Dobjon az első rész A oszlopához.",
+        "status_first": "{{throw}}. dobás: {{a}} + {{b}} = {{sum}}. Az első rész {{letter}} oszlopa: {{bar}}. ütem.",
+        "status_second": "{{throw}}. dobás: {{a}} + {{b}} = {{sum}}. A második rész {{letter}} oszlopa: {{bar}}. ütem.",
+        "roll": "Az Ön keringője kottatekercsként: minden billentyűnek egy sor, a felső szólam a basszus fölött, pontozva a középső C, minden ütem fölött a száma. A nyolcadik ütemben kitöltve az ismétlés előtti basszus, csak körvonallal a második részbe vezető. Lejátszás közben egy vonal mutatja, hol tart.",
+        "chance": "Tizenhat dobás pontosan ezt a keringőt {{chance}} valószínűséggel adja.",
+        "listen": "Meghallgatás",
+        "stop": "Leállítás",
+        "sound_hint": "Minden hang egy lágy hang; a keringő az ismétléssel {{seconds}} s hosszú.",
+        "volume": "Hangerő",
+        "answer": "{{count}} különböző keringő, nem 11¹⁶ = {{naive}}: két oszlopban a kockáknak szinte nincs mit választaniuk. Hogy miért, azt lent a trükk mutatja."
+      },
+      "figures": {
+        "throws": "Dobások",
+        "waltzes": "Kidobott keringők",
+        "sevens": "Hetesek (%)",
+        "seven": "Várható a 7-re (%)",
+        "different": "Különböző keringők"
+      },
+      "chart": {
+        "hint": "Hányszor jöttek ki az egyes összegek az Ön összes dobásában. Amint a válasz látható, szaggatottan: milyen gyakran jön ki átlagosan, 1 : 2 : 3 : 4 : 5 : 6 : 5 : 4 : 3 : 2 : 1.",
+        "thrown": "Kidobva",
+        "expected": "Várható",
+        "count": "Dobások",
+        "sum": "A két kocka összege"
+      },
+      "model": {
+        "intro": "A kocka minden lapja ugyanolyan gyakran kerül felülre, és a két kocka egymástól függetlenül esik: a 6 · 6 = 36 lappár mindegyike egyformán valószínű. Egy S összeg annyi párból jön ki, ahány kiadja: a 7 hatból (1 + 6, 2 + 5, … 6 + 1), a 2 és a 12 egy-egy párból.",
+        "sum": "Egy összeg valószínűsége párjainak száma osztva 36-tal: a 7 hatszor olyan gyakran jön ki, mint a 2 vagy a 12.",
+        "columns": "A táblázat 176 ütemet nevez meg, mindegyiket egyszer: tizenhat oszlop, mindegyikben tizenegy. Tizenhat oszlop tizenegy-tizenegy száma 11¹⁶ = 4,59 · 10¹⁶ keringőnek látszik. De nem minden szám másik ütem. Az első rész H oszlopában mind a tizenegy ugyanazt a zenét jelöli, egy G-dúr akkordot az ismétlés előtt. A második rész H oszlopában a tizenegyből tíz ugyanazt a záróütemet jelöli; csak a 11 választ másikat, a 78. ütemet.",
+        "count": "A különböző keringők száma az oszlopok különböző ütemeinek szorzata: tizennégy oszlopban tizenegy, a két rész utolsó oszlopában egy és kettő. Nagyjából hatvanszor kevesebb, mint 11¹⁶, és még így is 759 billió.",
+        "likely": "A kockák nem egyforma gyakran választják őket. A legvalószínűbb keringő minden oszlopban a legtöbb párral bíró ütemet veszi, a 7-ét: tizenhat hetes. Az első rész H oszlopában minden összeg ezt az ütemet adja, a második rész H oszlopában mind a 11 kivételével.",
+        "likeliest": "Még a legvalószínűbb keringő is csak ekkora valószínűséggel jön ki, {{chance}}: nagyjából 83 milliárd keringőből egyszer.",
+        "same": "Két ember dob egy-egy keringőt. Akkor kapják ugyanazt, ha minden oszlopban mindketten ugyanazt az ütemet választották: tizenegy különböző ütemű oszlopban 146/1296, nagyjából 11 % valószínűséggel. Mind a tizenhat oszlopra ez {{chance}}, {{one_in}} keringőpárból egyszer.",
+        "unheard": "Egy keringő, amelyet Ön kidob, ezért nagy valószínűséggel még sosem szólt: a kockák teszik újjá a darabot, az ütemek a nyomtatványéi."
+      },
+      "symbols": {
+        "p": "az S összeg valószínűsége két szabályos kockával",
+        "s": "a két kocka összege, 2-től 12-ig",
+        "n": "a különböző keringők száma",
+        "nk": "különböző ütemek a k-adik oszlopban: tizenegy, vagy egy és kettő a két rész utolsó oszlopában",
+        "pmax": "a legvalószínűbb keringő valószínűsége",
+        "psame": "annak valószínűsége, hogy kétszer tizenhat dobás ugyanazt a keringőt adja",
+        "pkg": "annak valószínűsége, hogy a k-adik oszlop dobása a g-edik különböző ütemét választja"
+      },
+      "computed": {
+        "system": "Itt semmi sem mozog differenciálegyenlet szerint: az oldal számol. A lappárokat egész számokban; egy oszlop különböző ütemeit a hangjaik összevetésével, felső szólam és basszus; a keringőket az oszlopokon vett szorzatként.",
+        "random": "A dobásokat egy kezdőértékes véletlenszám-generátor adja (Mulberry32, 32 bites egész számokon). Egy keringő i-edik dobása a 2i és a 2i + 1 számot veszi, az elsőt az egyik kockához, a másodikat a másikhoz; minden új keringő a következő kezdőértéket veszi. Ugyanaz a kezdőérték ugyanazokat a keringőket adja az Ön böngészőjében, az oldal számítómotorjában és a tesztjeiben.",
+        "face": "Az u számból lesz a felül lévő lap: ⌊6u⌋ + 1, egytől hatig.",
+        "a": "a felül lévő lap",
+        "u": "a véletlenszám-generátor száma, 0-tól 1 alattig",
+        "notes": "Minden ütem úgy van leírva, ahogy a nyomtatvány közli: felső szólam és basszus, minden hang egy billentyű és egy hossz tizenhatodokban, hat egy 3/8-os ütemben. Az első rész kétszer szól, először a nyomtatott H oszlopával zárva, másodszor a második befejezéssel; utána a második rész egyszer: 24 ütem.",
+        "pitch": "A k billentyű ezen a frekvencián szól: egyenletes temperálás, a középső A (k = 69) 440 Hz-en, a középső C (k = 60) 261,6 Hz-en.",
+        "f": "a hang frekvenciája",
+        "k": "a hang billentyűje, 60 a középső C, félhangonként eggyel több",
+        "sound": "Minden hang egy saját rövid hang, amely néhány milliszekundum alatt felfut és pengetett húrként lecseng, és kicsit előre átadódik a böngésző hangórájának, hogy a ritmus akkor is tartson, ha az oldal elfoglalt. A nyomtatvány nem ad tempót; az oldal egy ütemet 0,75 s alatt játszik, a keringőt 18 s alatt.",
+        "source": "A 176 ütem hangjai egy közkincsként felajánlott átiratból származnak (Tim Mendoza, 2016), ütemről ütemre összevetve egy második, független átirattal (Aswin van Woudenberg, 2023). Ahol a kettő eltért, a Simrock-kiadás szkennje döntött.",
+        "check": "Az oldal tesztjei egyenként felsorolják a 36 lappárt, egy második úton, a kotta szövegéből is megkeresik minden oszlop különböző ütemeit, és minden valószínűséget pontos törtekben számolnak. A dobásokat a generátorhoz mérik, amelyből származnak, és ezer keringőt számolnak le: 16 000 dobásban 2680 hetes, egy standard hibán belül az egyhatodtól. A számítás az Ön böngészőjében fut, ugyanazokkal a képletekkel, mint az oldal számítómotorjában.",
+        "left_out": "Kimaradt: a nyomtatvány díszítései, köztük trillák, és kötőívei: a hangok díszítés nélkül szólnak. Az 1790-es évek hangolása: az oldal a mait játssza, egyenletes temperálással, A = 440 Hz. Hogy a második részt is ismétlik-e: az útmutató csak az első rész után teszi ki az ismétlőjelet. És a nem szabályosan eső kockák."
+      },
+      "sweet": {
+        "columns": "A trükk: a táblázat 11¹⁶ keringőnek látszik, de tizenhat oszlopából kettőben szinte nincs mit választani. Az első rész H oszlopában mind a tizenegy összeg alatt ugyanaz az ütem áll, a második rész H oszlopában két különböző. A kockák csak tizennégy oszlopban választanak: 2 · 11¹⁴ keringő, még így is 759 billió.",
+        "strip_hint": "A tizenhat oszlop, az első és a második rész A-tól H-ig, mindegyik a különböző ütemei számával; színesen a kettő, amelyben tizenegynél kevesebb van.",
+        "strip": "A táblázat tizenhat oszlopa, mindegyik azzal, hány különböző ütemet tartalmaz",
+        "dice": "A kockák ráadásul a közepet kedvelik: a hetesek ütemei hatszor olyan gyakran jönnek, mint a ketteseké és tizenketteseké. Mégis, még a legvalószínűbb keringő, csupa hetes, is csak {{likeliest}} valószínűséggel jön ki, két ember pedig {{same}} valószínűséggel dob ugyanolyan keringőt. Tizenhat dobás szinte biztosan olyan keringőt ad, amelyet még senki sem hallott."
+      }
+    },
+    "checks": {
+      "cases": {
+        "mozart": {
+          "seven": {
+            "title": "Egy 7-es két kockával",
+            "setting": "Ezer keringő az oldal első kezdőértékétől: a számlálás megmutatja, hányszor jöttek ki az egyes összegek.",
+            "reads": "A 36 lappárból hat adja a 7-et: 1 + 6, 2 + 5, 3 + 4, 4 + 3, 5 + 2, 6 + 1. P(7) = 6/36 = 1/6, hatszor P(2) = 1/36.",
+            "why": "Azt a valószínűséget ellenőrzi, amelyen minden dobás áll: az oldal a párokat min(S − 1, 13 − S) alakban számolja; itt egyenként fel vannak sorolva."
+          },
+          "table_size": {
+            "title": "176 ütem",
+            "setting": "Nincs mit beállítani: a táblázat, ahogy nyomtatták.",
+            "reads": "Tizenegy összeg, 2-től 12-ig, tizenhat oszlopban: 11 · 16 = 176 szám, mindegyik a kotta egy másik üteméhez.",
+            "why": "Azt ellenőrzi, hogy táblázat és kotta összeillik: egy hiányzó vagy kétszer szereplő szám, vagy egy hiányzó ütem itt kiderülne. A forrás 176 együtemes töredéket számol Mozart kéziratában."
+          },
+          "different_waltzes": {
+            "title": "2 · 11¹⁴ különböző keringő",
+            "setting": "Nincs mit beállítani: a táblázat és a kotta, ahogy nyomtatták.",
+            "reads": "Tizenegy különböző ütem tizennégy oszlopban, egy a 8. és kettő a 16. oszlopban: 11¹⁴ · 1 · 2 = 759 499 667 166 482.",
+            "why": "Az oldal számlálását ellenőrzi, amely oszlopról oszlopra összeveti az ütemek hangjait: ha minden számot külön ütemnek venne, 11¹⁶-ot mondana; ha egy ütemet rosszul olvasna, egy oszlopban eggyel több vagy kevesebb ütem lenne."
+          },
+          "likeliest": {
+            "title": "A legvalószínűbb keringő",
+            "setting": "Nincs mit beállítani: tizenhat hetes.",
+            "reads": "A tizenegy ütemes tizennégy oszlop mindegyikében a 7 üteme 6/36 valószínűséggel jön; a 8. oszlop mindig ugyanazt az ütemet adja; a 16. oszlopban a 11 kivételével minden összeg ugyanazt adja, 34/36. (6/36)¹⁴ · 1 · 34/36 = 1,2 · 10⁻¹¹.",
+            "why": "Azt ellenőrzi, hogyan adja össze az oldal az ugyanazt az ütemet választó összegek valószínűségeit: egyenként véve a 16. oszlop 34/36 helyett 6/36-ot adna, egy majdnem hatszor ritkább keringőt.",
+            "step": "A források megadják minden összeg valószínűségét, min(S − 1, 13 − S)/36, és a táblázat felépítését: tizenegy különböző ütem minden oszlopban a 8. és a 16. kivételével, egy a 8.-ban, kettő a 16.-ban. Hogy melyik összeg választja a 16. oszlop másik ütemét, az a táblázatból olvasható le: a 11, a 78. ütem. A legvalószínűbb keringő minden oszlop legvalószínűbb ütemét veszi, és mivel a dobások függetlenek, valószínűségeik összeszorzódnak."
+          },
+          "same_waltz": {
+            "title": "Kétszer ugyanaz a keringő",
+            "setting": "Nincs mit beállítani: kétszer tizenhat dobás.",
+            "reads": "Egy tizenegy különböző ütemű oszlopban két keringő ΣP(S)² = (1 + 4 + 9 + 16 + 25 + 36 + 25 + 16 + 9 + 4 + 1)/1296 = 146/1296 valószínűséggel egyezik; a 8. oszlopban mindig; a 16.-ban (34/36)² + (2/36)² valószínűséggel. Összeszorozva: 4,7 · 10⁻¹⁴.",
+            "why": "Az oldal „szinte biztosan még sosem hallott” állítása mögötti valószínűséget ellenőrzi: nagyjából 21 billió keringőpárból egyszer.",
+            "step": "Két független dobássorozat akkor egyezik egy oszlopban, ha mindkettő ugyanazt választja az oszlop különböző ütemei közül: ezen ütemek valószínűségeinek négyzetösszege. Az oszlopok függetlenek, így ezek összeszorzódnak. A források megadják minden összeg valószínűségét és a táblázat felépítését; a többi ez az egy lépés."
+          },
+          "seeded_tally": {
+            "title": "Ezer keringő",
+            "setting": "Ezer keringő az oldal első kezdőértékétől, 1787: 16 000 dobás.",
+            "reads": "Egy dobás p = 1/6 valószínűséggel 7-es. A hetesek aránya N dobásban ezért √(p·(1 − p)/N) standard hibával szóródik p körül, 16 000 dobásnál 0,29 százalékponttal.",
+            "why": "Az oldal dobásait ellenőrzi: 16 000-ből 2680 hetes, 16,75 %, 0,50 %-kal 1/6 fölött. Három standard hiba megengedett, 1/6 5,30 %-a. Egy lapot előnyben részesítő generátor itt elbukna.",
+            "step": "A források megadják a binomiális eloszlás n·p átlagát és n·p·(1 − p) szórásnégyzetét, valamint N érték átlagának σ/√N standard hibáját. Egy dobás 1-et ér, ha 7-es, különben 0-t: átlag p, szórás σ = √(p·(1 − p)). A hetesek aránya N ilyen érték átlaga. Három standard hibánál messzebbre csak nagyjából ezer sorozatból háromszor kerül; ez a megengedett eltérés, 3 · √(5/36)/√16 000 osztva 1/6-dal = 5,30 %."
+          }
+        }
+      },
+      "symbols": {
+        "mozart_p": "az S összeg valószínűsége két szabályos kockával",
+        "mozart_s": "a két kocka összege, 2-től 12-ig",
+        "mozart_rows": "a táblázat sorai, a 2–12 összegek",
+        "mozart_columns": "a táblázat oszlopai, a keringő ütemei",
+        "mozart_n": "a különböző keringők száma",
+        "mozart_nk": "különböző ütemek a k-adik oszlopban",
+        "mozart_pmax": "a legvalószínűbb keringő valószínűsége",
+        "mozart_psame": "annak valószínűsége, hogy kétszer tizenhat dobás ugyanazt a keringőt adja",
+        "mozart_share": "a hetesek aránya N dobásban",
+        "mozart_sevens": "kidobott hetesek",
+        "mozart_throws": "dobások, keringőnként tizenhat",
+        "mozart_p7": "egy 7-es valószínűsége",
+        "mozart_error": "az arány standard hibája"
+      }
+    }
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "experiments": {
+    "galton": {
+      "at": {
+        "funnel": "Arriba un embudo lleno de bolas, debajo doce filas de clavos, abajo trece casillas. Las bolas salen una a una y rebotan a la izquierda o a la derecha en cada clavo.",
+        "heap": "Nadie puede predecir el camino de una bola. Y sin embargo, abajo crece cada vez el mismo montón: alto en el centro, plano hacia los bordes, una campana.",
+        "tilt": "Si el tablero se inclina, la campana se desplaza hacia un lado. Pero sigue siendo una campana."
+      },
+      "view": "El tablero de Galton: arriba el embudo, debajo los clavos, abajo las casillas con las bolas caídas",
+      "play": {
+        "title": "Soltar las bolas",
+        "hint": "Suelte las bolas: atraviesan los clavos una tras otra, cada una hacia la izquierda o la derecha en cada clavo. «Bolas nuevas» toma una nueva tanda con otros números aleatorios; la misma tanda cae siempre igual.",
+        "drop": "Soltar",
+        "all": "Todas a la vez",
+        "new": "Bolas nuevas",
+        "again": "De vuelta al embudo",
+        "caption": "{{rows}} filas, {{bins}} casillas, tanda {{run}} de {{balls}} bolas, esquemático. Las barras son las bolas en cada casilla.",
+        "waiting": "Las bolas esperan en el embudo.",
+        "falling": "Las bolas caen.",
+        "done": "Han caído las {{balls}} bolas. El centro del montón está en la casilla {{mean}}.",
+        "expected": "A trazos: el montón que los caminos hacen esperar."
+      },
+      "figures": {
+        "landed": "Caídas",
+        "mean": "Centro de la tanda (casilla)",
+        "spread": "Dispersión de la tanda (casillas)",
+        "expected_mean": "Centro esperado n·p",
+        "expected_spread": "Dispersión esperada σ"
+      },
+      "change": {
+        "title": "Modificar el tablero",
+        "hint": "Más o menos filas, un tablero inclinado, más bolas. Cada cambio devuelve las bolas al embudo.",
+        "rows": "Filas",
+        "rows_hint": "Cuántas filas de clavos tiene el tablero; tiene una casilla más que filas.",
+        "p": "Proporción a la derecha",
+        "p_hint": "Con qué frecuencia una bola va a la derecha en un clavo: 0,5 en un tablero horizontal, más en uno inclinado hacia la derecha.",
+        "balls": "Bolas",
+        "balls_hint": "Cuántas bolas tiene una tanda.",
+        "status": "{{rows}} filas, {{bins}} casillas, {{paths}} caminos a través del tablero."
+      },
+      "model": {
+        "intro": "Una bola que en n filas va k veces a la derecha cae en la casilla k, sea cual sea el orden. Las casillas se cuentan desde la izquierda, de 0 a n.",
+        "paths": "Tantos caminos llevan a la casilla k: con doce filas, uno a cada borde y 924 de los 4096 al centro.",
+        "binomial": "Cada camino con k pasos a la derecha tiene la misma probabilidad, pᵏ·(1 − p)ⁿ⁻ᵏ. Multiplicada por el número de caminos, es la proporción de la casilla: la distribución binomial.",
+        "moments": "El centro del montón y su anchura, en casillas: con doce filas en un tablero horizontal, la casilla 6 y 1,73 casillas.",
+        "normal": "Con muchas filas, la distribución binomial se acerca tanto como se quiera a la curva normal del mismo centro y la misma anchura (de Moivre y Laplace): la campana."
+      },
+      "symbols": {
+        "paths": "número de caminos a la casilla k",
+        "n": "número de filas",
+        "k": "casilla, contada desde la izquierda a partir de 0; cuántas veces fue la bola a la derecha",
+        "share": "proporción de las bolas en la casilla k",
+        "p": "proporción a la derecha en cada clavo",
+        "mu": "centro del montón",
+        "sigma": "dispersión del montón",
+        "e": "número de Euler, 2,718…"
+      },
+      "computed": {
+        "system": "Aquí nada se mueve según una ecuación diferencial: decide el azar, y la página calcula lo que hace en promedio. Calcula las proporciones fila a fila, tal como caen las bolas.",
+        "rows": "Lo que llega a un clavo sigue en la proporción p a la derecha y 1 − p a la izquierda: cada casilla de la fila siguiente recibe p de la casilla de arriba a la izquierda y 1 − p de la de arriba. Es la regla del triángulo de Pascal con pesos; con ambos pesos iguales a uno, cuenta los caminos.",
+        "pj": "proporción de las bolas que llega al lugar k tras j filas",
+        "j": "filas que las bolas ya han atravesado",
+        "random": "Las bolas mismas las sortea un generador aleatorio con semilla (Mulberry32, a partir de enteros de 32 bits): la bola i toma los números i·n a i·n + n − 1, uno por fila, y va a la derecha donde su número es menor que p. La misma semilla da las mismas bolas en su navegador, en el motor de cálculo de la página y en sus pruebas; «Bolas nuevas» toma la siguiente. El vuelo de las bolas solo está dibujado.",
+        "check": "Las pruebas de la página recalculan las proporciones de cada tablero de hasta 24 filas con fracciones exactas y comprueban el centro y la dispersión. En una tanda de 5000 bolas, cada casilla queda a menos de cuatro desviaciones típicas de su número esperado. Todo se calcula en su navegador, con las mismas fórmulas que en el motor de cálculo de la página.",
+        "left_out": "Se omite: cómo la inclinación o la forma de los clavos fija p, pues la página toma p como dado, igual en cada clavo; bolas que saltan sobre dos clavos o chocan entre sí, lo que en un tablero real ensancha el montón; casillas que se llenan."
+      },
+      "sweet": {
+        "paths": "El truco: cada bola sola es puro azar, pero el montón no. Lo decide el número de caminos. Doce filas tienen 4096 caminos, todos igual de probables: solo uno a cada casilla del borde, 924 a la del centro. Por eso casi un cuarto de las bolas cae en el centro, el 22,6 %, y solo una de cada 4096 en una casilla del borde.",
+        "middle": "Las tres casillas del centro reciben el 61 % de las bolas; las tres de cada borde juntas, solo el 3,9 %. El centro está en la casilla 6, la dispersión es de 1,73 casillas.",
+        "all": "Caminos a través de {{rows}} filas",
+        "peak": "Caminos a la casilla {{bin}}",
+        "edge": "Caminos al borde",
+        "normal": "Con más filas la campana se ensancha, pero más despacio que el tablero: la dispersión crece con la raíz del número de filas, con el doble solo 1,41 veces más ancha, de 1,73 a 2,45 casillas. Y se acerca cada vez más a la curva normal; con 24 filas la casilla del centro queda solo un 1,0 % por debajo."
+      },
+      "chart": {
+        "hint": "La proporción de cada casilla en el tablero que ha construido, y la curva normal con el mismo centro y la misma dispersión.",
+        "binomial": "proporción de la casilla",
+        "normal": "curva normal",
+        "share": "Proporción",
+        "bin": "Casilla"
+      }
+    },
+    "checks": {
+      "cases": {
+        "galton": {
+          "eight_rows": {
+            "title": "Ocho filas, la casilla del centro",
+            "setting": "Ocho filas, horizontal (p = 0,5).",
+            "reads": "C(8, 4) = 70 de los 2⁸ = 256 caminos llevan a la casilla del centro de ocho filas, cada uno con probabilidad 1/256.",
+            "why": "Comprueba las proporciones que la página calcula fila a fila frente a la fórmula cerrada: 70/256 = 0,2734375, exactamente."
+          },
+          "paths": {
+            "title": "Los caminos al centro",
+            "setting": "Doce filas, como el tablero de la exposición.",
+            "reads": "El número de caminos a la casilla k es el coeficiente binomial n!/(k!·(n − k)!).",
+            "why": "Comprueba el número que cita el truco: 924 caminos a la casilla del centro, calculados aquí con factoriales y en la página con sumas en el triángulo de Pascal."
+          },
+          "tilted_mean": {
+            "title": "Un tablero inclinado: el centro",
+            "setting": "Doce filas, siete rebotes de cada diez a la derecha (p = 0,7).",
+            "reads": "El centro de la distribución binomial es n·p = 12 · 0,7 = 8,4.",
+            "why": "Comprueba que las proporciones de la página tienen el centro correcto también en un tablero inclinado: Σ k·P(k) = 8,4 casillas."
+          },
+          "tilted_spread": {
+            "title": "Un tablero inclinado: la dispersión",
+            "setting": "Doce filas, p = 0,7.",
+            "reads": "La varianza es n·p·(1 − p) = 12 · 0,7 · 0,3 = 2,52; la dispersión es su raíz, 1,59 casillas.",
+            "why": "Comprueba la anchura del montón: Σ (k − μ)²·P(k) = 2,52, con precisión de 10⁻¹²."
+          },
+          "seeded_run": {
+            "title": "La tanda de la exposición",
+            "setting": "Doce filas, horizontal, 500 bolas, semilla 1874.",
+            "reads": "El centro esperado es n·p = 6. El centro de N bolas se dispersa a su alrededor con el error típico σ/√N, aquí √3/√500 = 0,077 casillas.",
+            "why": "Comprueba las bolas que suelta la página: su centro, 5,876, está a 1,6 errores típicos de 6. Se permiten tres, el 3,87 % de 6. Un generador aleatorio que favoreciera un lado fallaría aquí.",
+            "step": "Las fuentes dan el centro n·p y la dispersión σ = √(n·p·(1 − p)) de una bola, y el error típico σ/√N del centro de N bolas. El centro de una tanda se aleja más de tres errores típicos solo en unas tres tandas de cada mil; esa es la desviación permitida, 3·√3/(√500·6) = 3,87 %."
+          },
+          "de_moivre": {
+            "title": "24 filas y la curva normal",
+            "setting": "24 filas, horizontal, la casilla del centro.",
+            "reads": "La curva normal de centro n·p = 12 y varianza n·p·q = 6 tiene en el centro la altura 1/√(2π·6) = 0,16287.",
+            "why": "Comprueba cuánto se acerca la campana de la página a la curva normal: la casilla del centro tiene 0,16118, un 1,036 % menos.",
+            "step": "De Moivre y Laplace solo dicen que el cociente tiende a 1. Con qué rapidez lo dice la serie del coeficiente binomial central: con n = 2m filas, la casilla del centro es C(2m, m)/4ᵐ = (1 − 1/(8m) + 1/(128m²) + …)/√(πm), y 1/√(πm) es exactamente la altura de la curva normal. Queda, pues, 1/(8m) − 1/(128m²) − … por debajo; se permite el primer término, 1/(8m) = 1,042 % para m = 12."
+          }
+        }
+      },
+      "symbols": {
+        "galton_share": "proporción de las bolas en la casilla k",
+        "galton_rows": "número de filas",
+        "galton_bin": "casilla, contada desde la izquierda a partir de 0",
+        "galton_p": "proporción a la derecha en cada clavo",
+        "galton_mean": "centro de la distribución",
+        "galton_paths": "número de caminos a la casilla k",
+        "galton_variance": "varianza de la distribución, en casillas al cuadrado",
+        "galton_run_mean": "centro de una tanda",
+        "galton_balls": "número de bolas de una tanda",
+        "galton_ball_bin": "casilla de la bola i",
+        "galton_standard_error": "error típico del centro de una tanda",
+        "galton_q": "proporción a la izquierda, 1 − p",
+        "galton_half": "mitad del número de filas, n/2"
+      }
+    }
+  }
+}

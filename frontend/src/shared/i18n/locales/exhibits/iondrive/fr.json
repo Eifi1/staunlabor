@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "iondrive": {
+      "at": {
+        "ships": "Deux vaisseaux identiques partent côte à côte dans l’espace vide. L’un a un moteur chimique, qui brûle son ergol. L’autre a un moteur ionique : il charge électriquement les atomes d’un gaz, le xénon, et les projette vers l’arrière avec une tension élevée. Les atomes chargés s’appellent des ions.",
+        "page": "La masse, le réservoir et le moteur ionique sont ceux de la sonde Dawn, partie en 2007 vers Vesta et Cérès. Le moteur chimique reçoit autant d’ergol. Vous lancez la course et changez la tension, la puissance et les masses."
+      },
+      "view_scene": "Deux vaisseaux en course ; dessous, la poussée du moteur ionique en feuilles de papier",
+      "view_chart": "Graphique : vitesse des deux vaisseaux au fil des jours",
+      "view_trick": "Graphique : poussée selon la vitesse d’éjection à puissance égale",
+      "scene": {
+        "day": "Jour {{day}}",
+        "chemical": "Chimique",
+        "ion": "Ionique",
+        "lane": "{{v}} km/s · {{s}} mio km",
+        "unit": "mio km",
+        "sheets": "Poussée {{mn}} mN, comme {{n}} feuilles de papier"
+      },
+      "play": {
+        "title": "Lancez la course",
+        "hint": "Quel jour le vaisseau ionique rattrape-t-il l’autre ? Changez ensuite la tension.",
+        "caption": "L’échelle grandit avec le chemin du vaisseau de tête ; c’est pourquoi il reste à droite. La couleur dans le vaisseau montre ce qui reste dans le réservoir. Une feuille est du papier de bureau A4 de 80 g/m² et pèse 5 g.",
+        "day": "Jour",
+        "day_hint": "Depuis le départ. La course dure au moins jusqu’à ce que le réservoir de xénon soit vide.",
+        "voltage": "Tension",
+        "voltage_hint": "Elle accélère les ions. Le moteur de Dawn travaillait à 1100 V à pleine poussée.",
+        "power": "Puissance électrique",
+        "power_hint": "Elle vient de cellules solaires. Pour le moteur de Dawn, 2325 W était le niveau le plus haut.",
+        "xenon": "Ergol par vaisseau",
+        "xenon_hint": "Du xénon pour le moteur ionique, autant de kilogrammes d’ergol pour le moteur chimique.",
+        "ship": "Vaisseau sans ergol",
+        "ship_hint": "Pour Dawn 793 kg : 1218 kg au lancement moins 425 kg de xénon.",
+        "dawn": "Comme Dawn",
+        "slow": "Jet lent",
+        "fast": "Jet rapide",
+        "thrust_tile": "Poussée",
+        "ion_tile": "Vitesse d’un ion",
+        "exhaust_tile": "Vitesse d’éjection, moyenne",
+        "beam_tile": "Courant du faisceau",
+        "flow_tile": "Xénon par jour",
+        "burn_tile": "Réservoir de xénon vide le jour",
+        "level_tile": "Aussi rapides le jour",
+        "end_tile": "Vitesse réservoir vide",
+        "need_tile": "Nécessaire en chimique",
+        "status": {
+          "start": "Les deux vaisseaux sont prêts. Le moteur chimique pousse avec {{chemical}} N, soit {{times}} fois les {{mn}} mN du moteur ionique.",
+          "behind": "Le moteur chimique n’a brûlé que {{min}} minutes. Son vaisseau vole à {{chemical}} km/s et a {{lead}} millions de km d’avance. Le vaisseau ionique en est à {{v}} km/s et accélère toujours.",
+          "faster": "Le vaisseau ionique est maintenant plus rapide, {{v}} contre {{chemical}} km/s. Mais il a encore {{lead}} millions de km de retard. Il rattrape l’autre vers le jour {{day}}.",
+          "faster_empty": "Le réservoir de xénon est vide. Le vaisseau ionique continue à {{v}} km/s, plus vite que l’autre à {{chemical}} km/s. Il a encore {{lead}} millions de km de retard et le rattrape vers le jour {{day}}.",
+          "ahead": "Le vaisseau ionique a {{lead}} millions de km d’avance, vole à {{v}} km/s et pousse encore. Il a consommé {{kg}} kg de xénon.",
+          "over": "Le réservoir de xénon est vide. À {{v}} km/s, le vaisseau ionique va {{times}} fois aussi vite que l’autre. Pour cette vitesse, il aurait fallu {{need}} t d’ergol au moteur chimique."
+        }
+      },
+      "chart": {
+        "axis_speed": "Vitesse, km/s",
+        "axis_day": "Jours depuis le départ",
+        "caught": "rattrapé",
+        "chemical": "chimique",
+        "ion": "ionique",
+        "caption": "Le moteur chimique donne toute sa vitesse le premier jour. Le moteur ionique en ajoute un peu chaque jour, et toujours un peu plus, car le vaisseau s’allège. Il ne rattrape l’autre que bien après avoir atteint la même vitesse."
+      },
+      "trick": {
+        "axis_thrust": "Poussée, mN",
+        "axis_exhaust": "Vitesse d’éjection, km/s",
+        "caption": "Toujours 2325 W, de 400 à 2500 V, dans ce modèle : plus le jet est rapide, plus la poussée est faible."
+      },
+      "sweet": {
+        "fast": "Un vaisseau prend appui sur ce qu’il jette vers l’arrière. Plus il jette vite, plus il gagne de vitesse avec chaque kilogramme. Le moteur chimique jette à environ 3 km/s, le moteur ionique de Dawn à 31 km/s en moyenne. C’est pourquoi le vaisseau ionique devient dix fois plus rapide avec autant d’ergol. Dans l’espace vide, ce qui compte à la fin n’est pas la force de la poussée, mais la vitesse du jet.",
+        "weak": "La poussée est faible pour la même raison. Un jet rapide coûte beaucoup d’énergie, et ici elle vient de cellules solaires, non de l’ergol. À puissance égale, un jet plus rapide pousse donc moins fort : 114 mN à 500 V, 68 mN à 2500 V. À 500 V, le vaisseau ionique rattrape l’autre dès le jour 311, mais n’atteint que 8,9 km/s. À 2500 V, il lui faut jusqu’au jour 538, mais il finit à 19,8 km/s.",
+        "earth": "Un moteur ionique ne peut pas décoller de la Terre : sa poussée ne porte même pas 10 grammes. Pour les 489 N du moteur chimique, il faudrait à un tel faisceau d’ions environ 12 millions de watts. Dawn aussi a d’abord dû être emportée dans l’espace par une fusée ordinaire."
+      },
+      "model": {
+        "intro": "Dans le moteur, chaque atome de xénon perd un électron et devient positif. Entre deux grilles fines règne une tension qui entraîne l’ion vers l’arrière. Un second faisceau rajoute les électrons, sinon le vaisseau se chargerait et rappellerait les ions.",
+        "ion": "Voilà la vitesse d’un ion qui est tombé à travers la tension : toute l’énergie électrique devient mouvement. À 1100 V, cela fait 40,2 km/s.",
+        "thrust": "La poussée est la masse d’ions par seconde multipliée par leur vitesse. Le courant dit combien il y a d’ions, et la puissance le limite. Le facteur γ retranche ce que le faisceau perd parce qu’il s’élargit et que certains ions portent une double charge.",
+        "exhaust": "Dans ce modèle, environ un cinquième du xénon s’échappe sans jamais avoir été un ion. Pour le vaisseau ne compte donc qu’une vitesse d’éjection moyenne de 30,7 km/s.",
+        "fitted": "Deux nombres sont ajustés : ε = 221 V et η = 0,796. Ils donnent la poussée et la consommation du moteur de Dawn à son niveau le plus haut, 92,7 mN et 3127 s dans le tableau de la NASA. Nous les supposons les mêmes partout, même là où le moteur n’a jamais tourné.",
+        "jet": "La même chose vue du côté de l’énergie : Pₛ est la puissance utile du jet, ici 1414 W. Courant fois tension donneraient 1936 W ; le reste ne sert pas à la poussée, car le faisceau s’élargit et un peu de xénon sort lentement. À puissance utile égale, deux fois plus vite, c’est deux fois moins fort.",
+        "rocket": "L’équation des fusées dit combien de vitesse le vaisseau a gagné quand sa masse est passée de m₀ à m. La poussée n’y figure pas. On obtient ici 13,2 km/s, et 1,31 km/s avec le moteur chimique.",
+        "dawn": "Jusqu’en juin 2018, la vraie Dawn avait consommé environ 416 kg de xénon et changé ainsi sa vitesse de près de 11,5 km/s, tous les changements additionnés. Pour cela, le moteur a tourné 51 250 heures, presque six ans. Avec autant de xénon, notre modèle arrive à 12,8 km/s en 4,4 ans, car il a toujours la pleine puissance. Loin du Soleil, les cellules solaires donnent moins. Pour 11,5 km/s, un moteur chimique aurait eu besoin dans ce modèle d’environ 33 tonnes d’ergol.",
+        "to_staging": "Ce qu’exige l’équation des fusées au départ de la Terre, voyez",
+        "to_lightsail": "Sans aucun ergol pousse"
+      },
+      "computed": {
+        "way": "La consommation par seconde reste la même, la masse baisse donc régulièrement. Le chemin découle alors de l’équation des fusées sous forme fermée, sans petits pas de temps. Le réservoir vide, le vaisseau continue à la même vitesse.",
+        "solved": "Le jour où les deux vont aussi vite vient de l’équation des fusées retournée : le jour 196. Celui du rattrapage se cherche par dichotomie : le jour 390. Les deux vaisseaux sont alors à 44 millions de kilomètres. Le moteur chimique est le R-4D, qui orientait les vaisseaux Apollo, avec 489 N et une impulsion spécifique de 312 s, soit 3,06 km/s.",
+        "left_out": "Le Soleil est laissé de côté. Dawn avait surtout besoin de sa poussée pour s’en éloigner et freiner près de Vesta et de Cérès. Manquent aussi les panneaux solaires, qu’un vaisseau chimique n’aurait pas à emporter, le carburant des petits propulseurs de pilotage (de l’hydrazine pour Dawn) et l’usure des grilles. Le modèle ne vérifie pas si un moteur peut fournir autant de courant à 400 V ou supporter 2500 V."
+      },
+      "symbols": {
+        "vi": "vitesse d’un ion",
+        "e": "charge d’un ion, une charge élémentaire",
+        "V": "tension entre les grilles",
+        "M": "masse d’un atome de xénon",
+        "T": "poussée",
+        "gamma": "part de la poussée qui reste, 0,958",
+        "I": "courant des ions du faisceau",
+        "P": "puissance électrique du moteur",
+        "eps": "coût de la production des ions, 221 V",
+        "ve": "vitesse d’éjection moyenne",
+        "eta": "part du xénon qui sort sous forme d’ions, 0,796",
+        "Ps": "puissance utile du jet, T·vₑ/2",
+        "v": "vitesse gagnée",
+        "m0": "masse au départ, réservoir plein",
+        "m": "masse à l’instant",
+        "s": "chemin depuis le départ",
+        "t": "temps depuis le départ",
+        "mdot": "masse consommée par unité de temps"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "iondrive_vi": "vitesse d’un ion",
+        "iondrive_e": "charge d’un ion, une charge élémentaire",
+        "iondrive_V": "tension entre les grilles",
+        "iondrive_M": "masse d’un atome de xénon",
+        "iondrive_T": "poussée",
+        "iondrive_gamma": "part de la poussée qui reste, 0,958",
+        "iondrive_I": "courant des ions du faisceau",
+        "iondrive_P": "puissance électrique du moteur",
+        "iondrive_eps": "coût de la production des ions, 221 V",
+        "iondrive_v": "vitesse gagnée",
+        "iondrive_ve": "vitesse d’éjection moyenne",
+        "iondrive_m0": "masse au départ, réservoir plein",
+        "iondrive_mdot": "masse consommée par unité de temps",
+        "iondrive_t": "temps depuis le départ",
+        "iondrive_vc": "vitesse du vaisseau chimique après la combustion",
+        "iondrive_Isp": "impulsion spécifique du moteur chimique",
+        "iondrive_g0": "pesanteur normale, 9,80665 m/s²",
+        "iondrive_m1": "masse réservoir vide"
+      },
+      "cases": {
+        "iondrive": {
+          "ion": {
+            "title": "Un ion à 1100 V : 40,2 km/s",
+            "setting": "Le moteur de Dawn à 1100 V.",
+            "reads": "La vitesse d’un ion de xénon tombé à travers la tension.",
+            "why": "Il en découle la sobriété du moteur. Le manuel écrit la même formule avec des constantes arrondies, d’où un écart de 0,04 %."
+          },
+          "nstar": {
+            "title": "Le moteur de Dawn : 92,7 mN",
+            "setting": "1100 V et 2325 W, le niveau le plus haut.",
+            "reads": "La poussée, comparée au tableau du moteur.",
+            "why": "Le courant de 1,76 A est ajusté, la formule de la poussée ne l’est pas. Elle donne la valeur à 0,5 % près."
+          },
+          "xips": {
+            "title": "Un autre moteur : 165 mN",
+            "setting": "1200 V et 3 A dans le faisceau ; il faut pour cela 4263 W au modèle.",
+            "reads": "La poussée, comparée à celle du moteur XIPS de satellites de télécommunication.",
+            "why": "Rien dans le modèle n’est ajusté à ce moteur. La poussée concorde pourtant à 0,5 % près."
+          },
+          "leg": {
+            "title": "Les 270 premiers jours de poussée de Dawn : 1,81 km/s",
+            "setting": "Dawn avec 1218 kg au départ, 270 jours à pleine poussée.",
+            "reads": "La vitesse gagnée, comparée au vol. Le moteur a fonctionné 270 jours, soit 85 % de la première phase du vol.",
+            "why": "Ici, le modèle doit retrouver un vol réel. La consommation concorde aussi : 70 kg dans le modèle, moins de 72 kg pour Dawn."
+          },
+          "chemical": {
+            "title": "Le même vaisseau, chimique : 1,31 km/s",
+            "setting": "1218 kg, dont 425 kg d’ergol, le premier jour.",
+            "reads": "La vitesse du vaisseau chimique après la combustion.",
+            "why": "C’est la vitesse à laquelle se mesure le vaisseau ionique. Elle découle de l’équation des fusées et de l’impulsion spécifique du R-4D."
+          },
+          "level": {
+            "title": "Aussi rapides le jour 196",
+            "setting": "Les deux vaisseaux comme Dawn, le jour 196.",
+            "reads": "Le jour où le vaisseau ionique va aussi vite que le chimique.",
+            "why": "À partir de ce jour, le vaisseau ionique regagne du terrain. Aucune source ne le donne ; nous le déduisons des deux moteurs.",
+            "step": "L’équation des fusées résolue pour la masse consommée : pour 1,31 km/s, 51 kg de xénon doivent être partis. À 0,26 kg par jour, il faut 196 jours."
+          }
+        }
+      }
+    }
+  }
+}

@@ -9,6 +9,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/masking";
 import { ExhibitFrame } from "./exhibit-frame";
 import { MaskingComputed, MaskingModel, MaskingTrick } from "./masking-sections";
 import { BitsChart, SpectrumView } from "./masking-views";
@@ -67,6 +68,7 @@ export function MaskingPage() {
   return (
     <ExhibitFrame
       exhibit="masking"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.masking.at.tones")}</p>

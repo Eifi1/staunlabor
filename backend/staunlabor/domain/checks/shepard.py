@@ -11,7 +11,7 @@ example's peak "B4", but has F♯4 and F♯5 equally loud, which a raised cosine
 gives only centred between them, at C5; the case ``middle`` takes it so.
 
 The page draws the browser port (``simulate/shepard.ts``), held to this
-engine by ``engine-cases.json``. What is measured here is the engine the port
+engine by ``simulate/cases``. What is measured here is the engine the port
 copies: the partials the page draws as bars and plays, :func:`partials`, and
 the spectrum's centre, :func:`centre_hz`.
 """

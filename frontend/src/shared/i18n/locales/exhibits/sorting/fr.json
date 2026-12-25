@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "sorting": {
+      "at": {
+        "deck": "Vingt cartes numérotées de 1 à 20 sont posées en rang, mélangées. Quatre méthodes trient le même paquet côte à côte, et chacune n’a droit qu’à une chose : comparer deux cartes et apprendre laquelle est la plus grande. Ce sont ces comparaisons que l’on compte.",
+        "methods": "Le tri à bulles compare sans cesse deux voisines et les échange si elles sont dans le mauvais ordre. Le tri par insertion glisse chaque carte vers la gauche jusqu’à sa place, comme des cartes en main. Le tri fusion coupe le paquet en deux, trie les deux moitiés et les fusionne. Le tri rapide prend la dernière carte comme pivot et place les plus petites devant.",
+        "guess": "Devinez avant de commencer : quelle méthode finit la première, et combien de comparaisons faut-il à la plus lente ?"
+      },
+      "view_race": "Quatre cadres avec les mêmes cartes en barres, un par méthode",
+      "view_trick": "Ce qu’une comparaison révèle en moyenne, selon le nombre de cartes",
+      "methods": {
+        "bubble": "Tri à bulles",
+        "insertion": "Tri par insertion",
+        "merge": "Tri fusion",
+        "quick": "Tri rapide"
+      },
+      "play": {
+        "title": "Quatre méthodes, un paquet",
+        "hint": "Chaque pas est une comparaison, dans les quatre cadres à la fois ; en couleur les deux cartes qui viennent d’être comparées. « +1 » fait un seul pas.",
+        "caption": "Chaque carte est une barre aussi haute que son numéro : en haut le tri à bulles et le tri par insertion, en bas le tri fusion et le tri rapide. Le nombre à droite compte les comparaisons, ✓ signifie terminé ; en couleur les deux dernières cartes comparées, tout en couleur un cadre trié.",
+        "order": "Paquet",
+        "orders": {
+          "shuffled": "mélangé",
+          "sorted": "trié",
+          "reversed": "inversé"
+        },
+        "pace": "Allure",
+        "paces": {
+          "40": "Lente",
+          "15": "Moyenne",
+          "5": "Rapide"
+        },
+        "cards": "Cartes du paquet",
+        "cards_hint": "De 2 à 100. Un autre nombre donne un nouveau paquet du même genre.",
+        "again": "Encore",
+        "new": "Mélanger",
+        "step": "+1",
+        "bits": "Bits dans l’ordre",
+        "orders_note": "{{orders}} ordres possibles",
+        "bound": "Minimum nécessaire pour le pire paquet",
+        "wrong": "Paires dans le mauvais ordre",
+        "mean": "{{method}} en moyenne",
+        "worst": "au plus {{most}}",
+        "status": {
+          "ready": "{{n}} cartes, {{wrong}} paires dans le mauvais ordre. Prêt.",
+          "none": "Après {{k}} comparaisons, aucune méthode n’a encore fini.",
+          "some": "Terminé après {{k}} comparaisons : {{done}}.",
+          "over": "Tout est trié. La plus rapide : {{first}} avec {{fewest}} comparaisons ; la plus lente : {{last}} avec {{most}}."
+        }
+      },
+      "many": {
+        "title": "Beaucoup de cartes",
+        "hint": "Les moyennes sur tous les ordres, jusqu’à un milliard de cartes, et leur durée à une vitesse donnée.",
+        "cards": "Cartes",
+        "cards_hint": "De 2 à un milliard ; repères à 20 et à un million.",
+        "speed": "Comparaisons",
+        "per_second": "par s",
+        "speed_hint": "À la main environ une par seconde, un ordinateur quelque cent millions (les deux supposés).",
+        "status": "{{n}} cartes à {{v}} comparaisons par seconde : le tri à bulles prend {{slow}}, le tri fusion {{fast}}.",
+        "note": "{{q}} comparaisons, {{b}} bit chacune",
+        "bound": "Borne inférieure en moyenne",
+        "bound_note": "log₂ n! = {{q}} comparaisons"
+      },
+      "units": {
+        "us": "µs",
+        "ms": "ms",
+        "s": "s",
+        "min": "min",
+        "h": "h",
+        "d": "jours",
+        "y": "ans"
+      },
+      "trick": {
+        "axis_cards": "cartes",
+        "axis_bits": "bit par comparaison",
+        "caption": "Ce qu’une comparaison révèle en moyenne, log₂ n! divisé par le nombre moyen de comparaisons, de 2 cartes à un milliard ; en tirets un bit entier."
+      },
+      "sweet": {
+        "trick": "Chaque comparaison est une question à laquelle on répond par oui ou non et révèle au plus un bit. Vingt cartes peuvent être dans 20! = 2,43·10¹⁸ ordres ; pour les distinguer il faut log₂ 20! = 61,1 bits, donc en moyenne au moins 61,1 comparaisons et 62 pour le pire paquet. Est rapide qui pose des questions dont la réponse reste ouverte.",
+        "numbers": "Le tri fusion compare les premières cartes de deux moitiés triées, et la réponse est presque toujours ouverte : 0,96 bit par comparaison pour 20 cartes, 0,99 pour un million. Le tri à bulles compare encore et encore des voisines déjà dans l’ordre, et chaque échange ne répare qu’une des 95 paires fautives qu’il y a en moyenne : 0,34 bit pour 20 cartes, 0,000037 pour un million. Le tri par insertion révèle 0,55 et tend lui aussi vers zéro ; le tri rapide tend vers 1/(2 ln 2) = 0,72 pour un très grand nombre de cartes."
+      },
+      "model": {
+        "intro": "On ne compte que les comparaisons de deux cartes ; échanger et déplacer ne coûtent rien ici. Chaque méthode est écrite comme la donne en pseudo-code la Wikipédia anglophone.",
+        "bound": "Un paquet de n cartes différentes peut être dans n! ordres, et chaque comparaison n’a que deux réponses : après C comparaisons, on distingue au plus 2^C cas. Le pire paquet demande donc au moins ⌈log₂ n!⌉ comparaisons, et les paquets en moyenne au moins log₂ n! (Wikipédia anglophone, « Comparison sort »).",
+        "bound_numbers": "Vingt cartes : 20! = 2,43·10¹⁸ ordres, 61,1 bits, donc 62 comparaisons pour le pire paquet. Un paquet donné peut avoir de la chance : le tri fusion trie le premier paquet de la page en 61.",
+        "stirling": "Pour beaucoup de cartes, la formule de Stirling compte les bits : environ n·log₂ n, moins n·log₂ e.",
+        "stirling_numbers": "Pour un million de cartes, au moins 18 488 885 comparaisons, comme dans le tableau de la Wikipédia anglophone. Jusqu’à 1000 cartes la page additionne les logarithmes ; au-delà, elle prend la série de Stirling.",
+        "bubble": "Tri à bulles : sur un paquet inversé, il compare et échange chaque paire, n(n − 1)/2 fois, et aucune instruction ne tourne plus souvent (Wikipédia germanophone, « Bubblesort »). Chaque échange répare exactement une paire dans le mauvais ordre ; en moyenne il y en a n(n − 1)/4.",
+        "bubble_mean": "Chaque passage retire à chaque carte une plus grande de sa gauche. Il faut donc autant de passages que le plus grand nombre de cartes plus grandes qu’une carte a à sa gauche, plus un sans échange ; par rapport à n(n − 1)/2, le tri à bulles n’économise que les D(D − 1)/2 dernières comparaisons. Les comptes à gauche des cartes sont indépendants et uniformes, et D en découle (dérivé).",
+        "bubble_numbers": "Vingt cartes : au plus 190, en moyenne 181,0 comparaisons et 95 échanges. Le premier paquet de la page les demande toutes : le 2 est en dernier, avec 18 cartes plus grandes à sa gauche, et il n’avance que d’une place par passage.",
+        "insertion": "Tri par insertion : chaque paire dans le mauvais ordre coûte un échange, I en tout, et chaque carte pose une question de plus, sauf si elle va jusqu’au début parce qu’elle est la plus petite jusque-là (L cartes). En moyenne n(n − 1)/4 + n − H_n comparaisons (dérivé ; les échanges moyens d’après la Wikipédia germanophone).",
+        "insertion_numbers": "Vingt cartes : en moyenne 111,4 comparaisons, au plus 190. Le premier paquet : 88 paires fautives, 19 cartes à insérer, seul le 1 va jusqu’au début, donc 88 + 19 − 1 = 106.",
+        "merge": "Tri fusion : deux moitiés triées sont fusionnées en comparant leurs premières cartes et en prenant la plus petite ; quand une moitié est épuisée, le reste suit sans question. Au plus n·l − 2^l + 1 comparaisons (Wikipédia germanophone, « Mergesort ») ; en moyenne, fusionner a et b cartes coûte a + b moins les cartes qui restent à la fin (dérivé).",
+        "merge_numbers": "Vingt cartes : au plus 69, en moyenne 63,5. Seize : en moyenne 45,689, comme dans le tableau de la Wikipédia germanophone.",
+        "quick": "Tri rapide : chaque partition compare toutes les cartes d’une tranche avec sa dernière, n − 1 comparaisons, et le pivot atterrit à une place au hasard. Cela donne la récurrence de la Wikipédia anglophone ; résolue, 2(n + 1)·H_n − 4n, pour un très grand nombre de cartes environ 2n·ln n = 1,39·n·log₂ n.",
+        "quick_numbers": "Vingt cartes : en moyenne 71,1. Sur un paquet déjà trié, le pivot est chaque fois le plus grand : 19 + 18 + … + 1 = 190 comparaisons. Trié, le tri à bulles et le tri par insertion en demandent 19 chacun, le tri fusion 40."
+      },
+      "computed": {
+        "system": "Les quatre méthodes avancent pas à pas sur le paquet de la page : chaque comparaison, chaque échange et chaque carte déplacée. La course les montre au même pas, une comparaison par cadre et par pas ; les moyennes sur tous les ordres sont des formules et des sommes.",
+        "time": "Combien de temps : le nombre moyen de comparaisons divisé par les comparaisons par seconde.",
+        "bits": "Ce qu’une comparaison révèle en moyenne : les bits de l’ordre divisés par le nombre moyen de comparaisons.",
+        "solved": "Ni pas de temps ni équation différentielle, seulement des pas et des sommes. Un million de cartes à cent millions de comparaisons par seconde : tri à bulles 83,3 minutes, tri par insertion 41,7, tri fusion 0,187 seconde, tri rapide 0,248. À la main, une comparaison par seconde : vingt cartes prennent 3,0 minutes au tri à bulles, 64 secondes au tri fusion ; un million, 15 844 ans au tri à bulles, 216 jours au tri fusion.",
+        "deck": "Le paquet est mélangé selon Fisher et Yates, les nombres aléatoires venant de Mulberry32 et d’une graine. Le premier paquet de la page vient de 1945, l’année où John von Neumann inventa le tri fusion (Wikipédia anglophone, « Merge sort ») ; « Mélanger » prend la graine suivante.",
+        "left_out": "Laissé de côté : trier sans comparer, par exemple en rangeant les cartes dans des cases selon leur numéro, ce que la borne ne lie pas ; ce que coûtent les échanges, la mémoire et les caches d’un ordinateur ; les cartes égales ; d’autres pivots et la partition de Hoare ; les méthodes mixtes en usage aujourd’hui (Timsort, introsort)."
+      },
+      "symbols": {
+        "n": "nombre de cartes",
+        "C": "nombre de comparaisons",
+        "Cbar": "nombre moyen de comparaisons sur tous les ordres",
+        "Cmax": "comparaisons pour le pire paquet",
+        "e": "nombre d’Euler",
+        "S": "nombre moyen d’échanges",
+        "D": "passages économisés par le tri à bulles",
+        "d": "indice des passages économisés",
+        "P": "probabilité sur tous les ordres",
+        "I": "paires dans le mauvais ordre",
+        "L": "cartes qui vont jusqu’au début",
+        "H": "nombre harmonique, 1 + 1/2 + … + 1/n",
+        "l": "niveaux de découpe, ⌈log₂ n⌉",
+        "M": "comparaisons moyennes d’une fusion",
+        "ab": "cartes des deux moitiés",
+        "i": "cartes à gauche du pivot",
+        "t": "durée",
+        "v": "comparaisons par seconde",
+        "b": "bit par comparaison"
+      }
+    },
+    "checks": {
+      "cases": {
+        "sorting": {
+          "reversed": {
+            "title": "Vingt inversées : tri à bulles 190",
+            "setting": "Vingt cartes posées à l’envers, au tri à bulles.",
+            "reads": "Wikipédia germanophone : sur la liste triée à l’envers, le tri à bulles fait n·(n − 1)/2 échanges, et comme il n’échange que des paires comparées avant, au moins autant de comparaisons ; aucune instruction ne peut tourner plus de ½(n² − n) fois.",
+            "why": "Vérifie les comparaisons comptées par la page contre la formule : 20·19/2 = 190 ; chaque passage échange tout ce qu’il compare."
+          },
+          "sorted": {
+            "title": "Vingt triées : tri rapide 190",
+            "setting": "Vingt cartes déjà triées, au tri rapide.",
+            "reads": "Wikipédia anglophone : la partition de Lomuto prend le dernier élément comme pivot, et sur une liste déjà dans l’ordre la partition devient la pire possible, O(n²). Une partition de n éléments fait n − 1 comparaisons ; dans le cas le plus déséquilibré, elle laisse des parts de 0 et n − 1 éléments.",
+            "why": "Vérifie le tri rapide de la page sur son pire paquet : 19 + 18 + … + 1 = 190, autant que le tri à bulles sur le paquet inversé.",
+            "step": "Aucune source ne donne le nombre. Sur un paquet trié, la dernière carte de chaque tranche est la plus grande : la partition compare toutes les autres avec elle, n − 1 comparaisons, et laisse une tranche de n − 1 cartes. En tout (n − 1) + (n − 2) + … + 1 = n(n − 1)/2."
+          },
+          "merge_mean": {
+            "title": "Seize cartes : tri fusion 45,689 en moyenne",
+            "setting": "Seize cartes, le tri fusion en moyenne sur tous les ordres.",
+            "reads": "Wikipédia germanophone : fusionner deux suites triées de même longueur l₀ demande en moyenne 2·l₀²/(l₀ + 1) comparaisons ; son tableau donne pour un tri fusion complet de 16 éléments 45,689 en moyenne et 49 au plus.",
+            "why": "Vérifie la moyenne de la page, additionnée niveau par niveau sur toutes les fusions, contre la formule de la source en fractions : 2·(2·(2·1 + 8/3) + 32/5) + 128/9 = 45,68889, le 45,689 du tableau."
+          },
+          "quick_mean": {
+            "title": "Vingt cartes : tri rapide 71,105066 en moyenne",
+            "setting": "Vingt cartes, le tri rapide en moyenne sur tous les ordres.",
+            "reads": "Wikipédia anglophone : la partition fait n − 1 comparaisons et le pivot tombe à une place au hasard, donc C(n) = n − 1 + (2/n)·Σ C(i), i de 0 à n − 1 ; résolue, C(n) ≈ 2n ln n ≈ 1,39·n·log₂ n.",
+            "why": "Vérifie la formule fermée de la page, 2(n + 1)·H_n − 4n, contre la récurrence de la source, vingt pas en fractions : 71,105066."
+          },
+          "twenty": {
+            "title": "Vingt cartes : au moins 62",
+            "setting": "Les vingt cartes de la page.",
+            "reads": "Wikipédia anglophone : une méthode qui finit toujours après au plus f(n) pas ne peut distinguer plus de 2^f(n) cas, donc 2^f(n) ≥ n!, soit f(n) ≥ log₂(n!) ; son tableau donne ⌈log₂(n!)⌉ = 62 pour 20 éléments.",
+            "why": "Vérifie la borne inférieure de la page en nombres entiers : 20! = 2 432 902 008 176 640 000 est entre 2⁶¹ et 2⁶², donc 62."
+          },
+          "million": {
+            "title": "Un million de cartes : au moins 18 488 885",
+            "setting": "Beaucoup de cartes : un million.",
+            "reads": "Wikipédia anglophone, le même tableau : pour n = 1 000 000, ⌈log₂(n!)⌉ = 18 488 885, bien approché par n·log₂ n − n/ln 2.",
+            "why": "Vérifie la série de Stirling, que la page prend à partir de 1001 cartes, contre le tableau : le même nombre entier."
+          }
+        }
+      },
+      "symbols": {
+        "sorting_n": "nombre de cartes",
+        "sorting_Cmax": "comparaisons pour le pire paquet",
+        "sorting_C": "nombre de comparaisons",
+        "sorting_V": "comparaisons moyennes pour fusionner deux suites",
+        "sorting_l0": "longueur de chacune des deux suites",
+        "sorting_S": "comparaisons moyennes d’un tri fusion complet",
+        "sorting_Cn": "comparaisons moyennes du tri rapide pour n cartes",
+        "sorting_i": "cartes à gauche du pivot",
+        "sorting_f": "comparaisons après lesquelles une méthode a sûrement fini"
+      }
+    }
+  }
+}

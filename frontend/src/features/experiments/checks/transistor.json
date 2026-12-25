@@ -1,0 +1,164 @@
+[
+ {
+  "key": "open",
+  "unit": "V",
+  "expected": 0.14,
+  "measured": 0.126162305648,
+  "deviation": 0.0988406739451,
+  "tolerance": 0.15,
+  "derived": false,
+  "setting": {
+   "kind": "one",
+   "gate_v": 4.5,
+   "supply_v": 3.9,
+   "load_ohm": 50.0
+  },
+  "sources": [
+   {
+    "cite": "onsemi, 2N7000, 2N7002, NDS7002A, data sheet NDS7002A/D, rev. 11 (March 2025), “On characteristics”, p. 3",
+    "url": "https://www.onsemi.com/pdf/datasheet/nds7002a-d.pdf",
+    "quote": "VDS(on) Drain−Source On−Voltage … VGS = 4.5 V, ID = 75 mA [2N7000] − 0.14 0.4 [Min Typ Max, V]"
+   },
+   {
+    "cite": "onsemi, 2N7000, 2N7002, NDS7002A, data sheet NDS7002A/D, rev. 11 (March 2025), “On characteristics”, pp. 2–3",
+    "url": "https://www.onsemi.com/pdf/datasheet/nds7002a-d.pdf",
+    "quote": "VGS(th) Gate Threshold Voltage VDS = VGS, ID = 1 mA 2N7000 0.8 2.1 3 V … gFS Forward Transconductance VDS = 10 V, ID = 200 mA 2N7000 100 320 − mS"
+   }
+  ]
+ },
+ {
+  "key": "pinched",
+  "unit": "A",
+  "expected": 0.02048,
+  "measured": 0.02048,
+  "deviation": 0.0,
+  "tolerance": 1e-09,
+  "derived": false,
+  "setting": {
+   "kind": "one",
+   "gate_v": 2.5,
+   "supply_v": 5.0,
+   "load_ohm": 50.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “MOSFET”, §Saturation or active mode",
+    "url": "https://en.wikipedia.org/wiki/MOSFET",
+    "quote": "The drain current is now weakly dependent upon drain voltage and controlled primarily by the gate-source voltage, and modeled approximately as: I_D = (μn Cox/2)(W/L)[V_GS − V_th]²[1 + λV_DS]."
+   },
+   {
+    "cite": "onsemi, 2N7000, 2N7002, NDS7002A, data sheet NDS7002A/D, rev. 11 (March 2025), “On characteristics”, pp. 2–3",
+    "url": "https://www.onsemi.com/pdf/datasheet/nds7002a-d.pdf",
+    "quote": "VGS(th) Gate Threshold Voltage VDS = VGS, ID = 1 mA 2N7000 0.8 2.1 3 V … gFS Forward Transconductance VDS = 10 V, ID = 200 mA 2N7000 100 320 − mS"
+   }
+  ]
+ },
+ {
+  "key": "lamp",
+  "unit": "A",
+  "expected": 0.0973162430087,
+  "measured": 0.0973162430087,
+  "deviation": 0.0,
+  "tolerance": 1e-09,
+  "derived": true,
+  "setting": {
+   "kind": "one",
+   "gate_v": 5.0,
+   "supply_v": 5.0,
+   "load_ohm": 50.0
+  },
+  "sources": [
+   {
+    "cite": "MIT OpenCourseWare, 6.012 Microelectronic Devices and Circuits, fall 2005, lecture 9, slides 11–12",
+    "url": "https://ocw.mit.edu/courses/6-012-microelectronic-devices-and-circuits-fall-2005/5c5960f14ae37d0a65478c4f3f628d98_lec9.pdf",
+    "quote": "Simple linear first-order differential equation with one unknown, the channel voltage Vc(y). … Solve by separating variables: ID dy = W µnCox (VGS − Vc − VT) dVc"
+   },
+   {
+    "cite": "Wikipedia, “MOSFET”, §Triode mode or linear region",
+    "url": "https://en.wikipedia.org/wiki/MOSFET",
+    "quote": "The MOSFET operates like a resistor, controlled by the gate voltage relative to both the source and drain voltages. The current from drain to source is modeled as: I_D = μn Cox (W/L)((V_GS − V_th)V_DS − V_DS²/2)"
+   }
+  ]
+ },
+ {
+  "key": "pair",
+  "unit": "V",
+  "expected": 4.96568542495,
+  "measured": 4.96568542495,
+  "deviation": 0.0,
+  "tolerance": 1e-09,
+  "derived": true,
+  "setting": {
+   "kind": "pair",
+   "gate_v": 2.3,
+   "supply_v": 5.0,
+   "load_ohm": 50.0
+  },
+  "sources": [
+   {
+    "cite": "MIT OpenCourseWare, 6.012 Microelectronic Devices and Circuits, fall 2009, lecture 15, slides 5 and 8",
+    "url": "https://ocw.mit.edu/courses/6-012-microelectronic-devices-and-circuits-fall-2009/585bb75af34ebaad61ffa16a3b972718_MIT6_012F09_lec15.pdf",
+    "quote": "Transistor operating condition in each region: … II saturation linear … NOTE: We design CMOS inverters to have Kn = Kp and VTn = -VTp to obtain the optimum symmetrical characteristic."
+   },
+   {
+    "cite": "Wikipedia, “MOSFET”, §Triode mode or linear region",
+    "url": "https://en.wikipedia.org/wiki/MOSFET",
+    "quote": "The MOSFET operates like a resistor, controlled by the gate voltage relative to both the source and drain voltages. The current from drain to source is modeled as: I_D = μn Cox (W/L)((V_GS − V_th)V_DS − V_DS²/2)"
+   },
+   {
+    "cite": "Wikipedia, “MOSFET”, §Saturation or active mode",
+    "url": "https://en.wikipedia.org/wiki/MOSFET",
+    "quote": "The drain current is now weakly dependent upon drain voltage and controlled primarily by the gate-source voltage, and modeled approximately as: I_D = (μn Cox/2)(W/L)[V_GS − V_th]²[1 + λV_DS]."
+   }
+  ]
+ },
+ {
+  "key": "seep",
+  "unit": "",
+  "expected": 0.000436664490356,
+  "measured": 0.000436664490299,
+  "deviation": 1.30342772686e-10,
+  "tolerance": 1e-08,
+  "derived": false,
+  "setting": {
+   "kind": "one",
+   "gate_v": 1.9,
+   "supply_v": 5.0,
+   "load_ohm": 50.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Subthreshold slope”",
+    "url": "https://en.wikipedia.org/wiki/Subthreshold_slope",
+    "quote": "S_s-th,min = ln(10) kT/q (known as thermionic limit) and 60 mV/dec at room temperature (300 K). … A dec (decade) corresponds to a 10 times increase of the drain current ID."
+   }
+  ]
+ },
+ {
+  "key": "energy",
+  "unit": "J",
+  "expected": 1e-09,
+  "measured": 1e-09,
+  "deviation": 0.0,
+  "tolerance": 1e-09,
+  "derived": false,
+  "setting": {
+   "kind": "pair",
+   "gate_v": 0.0,
+   "supply_v": 5.0,
+   "load_ohm": 50.0
+  },
+  "sources": [
+   {
+    "cite": "MIT OpenCourseWare, 6.012 Microelectronic Devices and Circuits, fall 2009, lecture 15, slide 1",
+    "url": "https://ocw.mit.edu/courses/6-012-microelectronic-devices-and-circuits-fall-2009/585bb75af34ebaad61ffa16a3b972718_MIT6_012F09_lec15.pdf",
+    "quote": "Power: Pave, static + Pave, dynamic (= IONVDD/2 + f CLVDD²)"
+   },
+   {
+    "cite": "onsemi, 2N7000, 2N7002, NDS7002A, data sheet NDS7002A/D, rev. 11 (March 2025), “Dynamic characteristics”, p. 3",
+    "url": "https://www.onsemi.com/pdf/datasheet/nds7002a-d.pdf",
+    "quote": "Ciss Input Capacitance VDS = 25 V, VGS = 0 V, f = 1.0 MHz All − 20 50 pF"
+   }
+  ]
+ }
+]

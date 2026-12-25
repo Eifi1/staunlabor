@@ -14,7 +14,7 @@ ratios. The ratios the plan wrote, ``1 : 1.594 : 2.136 : 2.296``, are
 short, 2.295). Rayleigh's *Theory of Sound* was not read.
 
 There is no time loop: the page draws the browser port (``simulate/drum.ts``),
-held to this engine by ``engine-cases.json``; what is measured here is the
+held to this engine by ``simulate/cases``; what is measured here is the
 engine the port copies: :func:`bessel_zero`, :func:`frequency_hz`,
 :func:`ratio`, :func:`nodal_circles` and :func:`seen_hz`. The expected values
 are the sources' rounded roots worked by hand, never the engine's series.

@@ -1,0 +1,202 @@
+{
+  "experiments": {
+    "benford": {
+      "view_digits": "The list's numbers as dots on a logarithmic ruler from 1 to 10, below it each digit's share as a bar beside the law",
+      "at": {
+        "table": "A screen shows long lists: the populations of the world's 237 countries, the 355 constants of physics, the powers of two, the house numbers of a street.",
+        "count": "Count which digit the numbers start with. One would expect each of the nine digits to stand first equally often. Yet almost one number in three starts with a 1, and hardly one in twenty with a 9.",
+        "history": "The astronomer Simon Newcomb noticed it in 1881 in the worn first pages of his tables of logarithms. In 1938 the physicist Frank Benford counted 20,229 numbers from twenty sources."
+      },
+      "play": {
+        "title": "Counting first digits",
+        "hint": "Choose a list. Above, each number is a dot on a ruler from 1 to 10; below, each digit's share beside the law. Convert the numbers into another unit, or count the second digit.",
+        "list": "List",
+        "lists": {
+          "countries": "Populations of 237 countries (UN, 2023)",
+          "constants": "355 constants of nature (CODATA 2022)",
+          "benford": "Benford's 20 tables (1938)",
+          "powers": "Powers of two 1, 2, 4, 8 …",
+          "houses": "House numbers of a street",
+          "stick": "A stick, broken again and again"
+        },
+        "group": "Benford's table",
+        "place": "Digit counted",
+        "first": "First",
+        "second": "Second",
+        "powers": "Powers of two",
+        "powers_hint": "2⁰ to 2ⁿ⁻¹ are counted. Of the first 96, 29 start with a 1.",
+        "houses": "Houses in the street",
+        "houses_hint": "The house numbers 1 to N. With 999 houses one in nine starts with a 1, with 1999 more than one in two.",
+        "breaks": "Breaks per stick",
+        "breaks_hint": "A thousand sticks a metre long, each broken this many times at a random point; one piece is kept each time.",
+        "factor": "Every number times",
+        "factor_hint": "As in another unit: metres to feet is times 3.28084. After a factor of 10 the digits repeat.",
+        "new_sticks": "Break new sticks",
+        "caption": "Above, each number as a dot on a logarithmic ruler from 1 to 10: a digit's band is as wide as its share by the law. Below, the share of each first digit (bars) and the law (lines).",
+        "caption_second": "Above, each number as a dot on the logarithmic ruler, the tenths of each first digit as ticks. Below, the share of each second digit (bars) and the law (lines).",
+        "caption_exact": "Dashed, the exact shares for a stick broken this many times.",
+        "shares_only": "Benford gave shares only, not the numbers themselves.",
+        "verdict": {
+          "mean": "Benford's mean of his 20 tables: a mean of shares, so no test is possible.",
+          "fits": "In keeping with the law: {{numbers}} numbers, χ² = {{chi2}} stays below the limit of {{limit}}. Numbers that follow the law stray this far in {{chance}} % of cases.",
+          "strays": "Not in keeping with the law: {{numbers}} numbers, χ² = {{chi2}} is above the limit of {{limit}}. Numbers that follow the law stray this far in only {{chance}} % of cases.",
+          "far": "Far from the law: {{numbers}} numbers, χ² = {{chi2}} is far above the limit of {{limit}}. Numbers that follow the law stray this far in less than one case in a thousand."
+        },
+        "figures": {
+          "numbers": "Numbers counted",
+          "share": "Share of {{digit}} (law {{law}} %)",
+          "exact": "Exact, broken {{breaks}}×: share of {{digit}}",
+          "chi2": "χ²",
+          "limit": "Limit at 5 %",
+          "p": "Chance of straying this far"
+        }
+      },
+      "groups": {
+        "A": "A · Areas of rivers (335)",
+        "B": "B · Populations, USA (3259)",
+        "C": "C · Physical constants (104)",
+        "D": "D · Newspaper items (100)",
+        "E": "E · Specific heats (1389)",
+        "F": "F · Pressure lost in air flow (703)",
+        "G": "G · Horsepower lost in air flow (690)",
+        "H": "H · Molecular weights (1800)",
+        "I": "I · Drainage rates of rivers (159)",
+        "J": "J · Atomic weights (91)",
+        "K": "K · n⁻¹, √n … (5000)",
+        "L": "L · Design data of generators (560)",
+        "M": "M · Reader’s Digest (308)",
+        "N": "N · Cost data, concrete (741)",
+        "O": "O · X-ray voltages (707)",
+        "P": "P · American League 1936 (1458)",
+        "Q": "Q · Black-body radiation (1165)",
+        "R": "R · Street addresses (342)",
+        "S": "S · n¹, n² … n! (900)",
+        "T": "T · Death rates (418)",
+        "mean": "Mean of the 20 tables"
+      },
+      "model": {
+        "intro": "Every number can be written as s · 10ⁿ with s between 1 and 10: its digits are in s, and the power of ten only says where the point goes. On a logarithmic ruler the stretch from 1 to 2 already takes 30.1 % of the decade, the one from 9 to 10 only 4.6 %. Newcomb wrote in 1881: all mantissae of the logarithms are equally probable.",
+        "first": "The share of the first digit d is the width of its band on the logarithmic ruler: 30.1 % ones, 17.6 % twos, down to 4.6 % nines, 6.6 times fewer than ones. Newcomb gave exactly this table to four places in 1881, Benford the same formula in 1938.",
+        "ruler": "A number starts with d when its logarithm without its whole part lies between log₁₀ d and log₁₀(d + 1). The page, though, reads the digits as a person does, from the written number, to 15 places: 9.999999999999998 is written there as 10.0000000000000 and starts with a 1, although its logarithm is below 1.",
+        "second_intro": "The second digit follows the ruler too: each first digit's band falls into ten pieces that narrow to the right.",
+        "second": "The share of the second digit b is the sum of its pieces under all nine first digits: 12.0 % noughts, 8.5 % nines. It is spread far more evenly than the first; Newcomb gave it too.",
+        "unit_intro": "Why this ruler of all rulers? A length in metres or in feet, a price in francs or in euros: a law of first digits that holds in every unit must not change when every number is multiplied by the same factor c.",
+        "unit": "Multiplying by c shifts every logarithm by log₁₀ c. Only a spread that is equally dense all along the ruler stays the same under every shift. Hill (1995) states it as a theorem: a law of the digits does not depend on the unit exactly when it is the logarithmic one.",
+        "houses": "House numbers, by contrast, carry no unit, and their share of ones swings with the length of the street: with 999 houses one number in nine starts with a 1, with 1999 it is 1111, 55.6 %, almost 5/9. Hill names exactly this swing between 1/9 and 5/9.",
+        "stick_intro": "Where do lists come from that spread evenly over many powers of ten? From products: a stick a metre long is broken at a random point and one piece kept, that piece broken again, and so on. Its length is the product of the shares kept, its logarithm a sum that spreads wider with every break.",
+        "stick": "Broken once, the length is uniform, and each digit comes first in 1/9 of cases. The logarithm of k shares is gamma distributed: broken twice, 24.1 % of the sticks start with a 1, three times 30.07 %, ten times 30.10 %, as the law has it.",
+        "test_intro": "Whether a list follows the law is for a test to say, since even numbers that follow it exactly stray from it by chance in a finite list.",
+        "test": "Pearson's χ² adds up the shares' deviations, weighted by the count N of numbers. With eight degrees of freedom for the first digit the limit is 15.51: beyond it one comes by chance in only 5 % of cases. The 237 countries stay below it at 10.33, Benford's 3259 populations are far above at 118.6, although 33.9 % ones look close to the law: the more numbers, the finer the test.",
+        "fraud": "Auditors of accounts and of election results use this to look for lists that stand out. A deviation is no proof, though: an honest list fails in 5 % of cases too, as the countries' second digits do at 18.05 over 16.92. And many lists never follow the law at all, such as house numbers or prices that people set."
+      },
+      "computed": {
+        "system": "The page counts every list anew as soon as you change something: each number is multiplied by the factor, written to 15 places and its first or second digit counted. For the stick it works out the exact shares beside it, for the test the chance of χ².",
+        "exact": "The broken stick's exact shares (derived): −ln L is gamma distributed, and a digit's bands repeat in every decade. The page sums the chances G over the decades until less than 10⁻¹⁸ is left.",
+        "chance": "The chance of χ² is the regularized upper incomplete gamma function: as a series below h + 1, as a continued fraction above, Γ exactly, since h is whole or a half. The page finds the limit at 5 % by halving: 15.51 for the first digit, 16.92 for the second.",
+        "draw": "The sticks are broken by Mulberry32, a random number generator on whole 32-bit numbers that gives the same bits in the browser as in Python. Each stick has 50 random numbers of its own, so one break more only shortens every stick further.",
+        "left_out": "Not computed: lists with a floor or a ceiling, which break the law; rounding; tests made for small lists, such as Kolmogorov and Smirnov's. Benford's table stands as he printed it: the mean of his rows gives 12.3 % threes and 4.8 % nines where he printed 12.4 and 4.7."
+      },
+      "sweet": {
+        "trick": "The law measures not the numbers but their logarithms. Where numbers spread evenly over many powers of ten, 30.1 % fall into the wide band of the one. And only this spread survives a change of unit: it shifts everything along the ruler, and an even spread stays even.",
+        "numbers": "Convert the list into another unit: the populations stay between 22.8 and 37.1 % ones whatever the factor, as far as 237 numbers stray by chance. A stick broken once jumps from 11.1 % in metres to 55.6 % in half metres; the more often broken, the calmer the curve."
+      },
+      "trick": {
+        "law": "Law",
+        "countries": "Countries",
+        "stick": "Stick, broken {{breaks}}×",
+        "axis_ones": "Share of ones (%)",
+        "axis_factor": "Factor (every number times)",
+        "caption": "The share of ones when every number is multiplied by a factor from 1 to 10: flat for the law alone."
+      },
+      "symbols": {
+        "P": "share of the numbers with first digit d",
+        "d": "first digit, 1 to 9",
+        "x": "a number of the list",
+        "s": "its significand: the digits, the point after the first",
+        "n": "whole number, the power of ten",
+        "D1": "first digit of x",
+        "P2": "share of the numbers with second digit b",
+        "a": "first digit, 1 to 9",
+        "b": "second digit, 0 to 9",
+        "c": "factor every number is multiplied by: another unit",
+        "t": "place on the ruler, 1 to 10",
+        "fN": "share of the numbers 1 to N that start with a 1",
+        "N": "houses in the street",
+        "k_houses": "whole number",
+        "L": "length of the stick after k breaks",
+        "U": "share kept at the j-th break, uniform between 0 and 1",
+        "k": "number of breaks",
+        "y": "threshold for −ln L_k",
+        "chi2": "Pearson's test statistic",
+        "N_numbers": "count of the numbers counted",
+        "phat": "counted share of the digit d",
+        "p": "chance that numbers following the law stray at least this far",
+        "f": "degrees of freedom: the number of digits less one",
+        "G": "chance that −ln L is greater than y",
+        "gamma": "shift by the factor: log₁₀ c without its whole part",
+        "j": "number of the decade",
+        "Q": "regularized upper incomplete gamma function",
+        "h": "half the degrees of freedom",
+        "z": "half the χ²",
+        "Gamma": "gamma function",
+        "Lr": "length of stick r",
+        "u": "random number i of Mulberry32",
+        "r": "number of the stick, 0 to 999"
+      }
+    },
+    "checks": {
+      "cases": {
+        "benford": {
+          "nine": {
+            "title": "A nine in front: 4.58 %",
+            "setting": "The list of countries, first digit.",
+            "reads": "Newcomb: all mantissae of the logarithms are equally probable; his table gives 0.0458 for a first 9. Benford: 0.047 observed, compared with log 10/9 = 0.046; F_a = log((a + 1)/a).",
+            "why": "Checks the page's law at the ruler's narrowest place: the band from 9 to 10, worked out over natural logarithms, 0.045757."
+          },
+          "second": {
+            "title": "Nought as second digit: 11.97 %",
+            "setting": "The list of countries, second digit.",
+            "reads": "Newcomb gives 0.1197 for a second 0. Hill, equation (2): Prob(second significant digit = d) = Σ_{k=1}^{9} log₁₀(1 + (10k + d)⁻¹).",
+            "why": "Checks the second digit's law: the nine pieces from a.0 to a.1 on the ruler, each worked out and added up, 0.119679."
+          },
+          "powers": {
+            "title": "96 powers of two: 29 with a 1",
+            "setting": "The powers of two 2⁰ to 2⁹⁵.",
+            "reads": "Wikipedia: the first 96 leading digits of 2ⁿ (1, 2, 4, 8, 1, 3, 6, 1, …) follow the law more closely than random sequences; 29 of them are a 1, 30.2 %.",
+            "why": "Checks how the page reads digits: counted by hand in whole numbers, 29; one power read wrong would make it 28 or 30."
+          },
+          "houses": {
+            "title": "House numbers 1 to 1999: almost 5/9",
+            "setting": "A street of 1999 houses.",
+            "reads": "Hill: the share of whole numbers with first digit 1 has no limit; it oscillates repeatedly between 1/9 and 5/9.",
+            "why": "Checks the page's count at one end of the swing: 1 + 10 + 100 + 1000 = 1111 numbers of 1999 start with a 1, 0.04 % over 5/9; a thousandth is allowed."
+          },
+          "two_breaks": {
+            "title": "Broken twice: 24.13 % ones",
+            "setting": "A thousand sticks, each broken twice.",
+            "reads": "Wikipedia: the product of two numbers uniform on [0, 1] has the distribution function F(z) = z − z log z; the product of n of them is gamma distributed in −log z.",
+            "why": "Checks the stick's exact shares, which the page works out over the gamma distribution, against the product's distribution function: 0.241348.",
+            "step": "No source counts the product's first digits. The step: the length starts with a 1 when it lies between 10⁻ⁿ and 2 · 10⁻ⁿ metres, so F(2 · 10⁻ⁿ) − F(10⁻ⁿ), summed over every n."
+          },
+          "limit": {
+            "title": "The test's limit: 15.51",
+            "setting": "The list of countries, first digit: eight degrees of freedom.",
+            "reads": "Wikipedia, the table of χ² values after Fisher and Yates: 15.51 at 8 degrees of freedom for p = 0.05.",
+            "why": "Checks the limit the page judges by: halving on its chance of χ² gives 15.5073; the table has two decimals, half a hundredth is allowed."
+          }
+        }
+      },
+      "symbols": {
+        "benford_P": "share of the numbers with first digit d",
+        "benford_P2": "share of the numbers with second digit b",
+        "benford_a": "first digit, 1 to 9",
+        "benford_D1": "first digit of the number x",
+        "benford_n": "exponent of the power of two",
+        "benford_fN": "share of the house numbers 1 to N that start with a 1",
+        "benford_F": "chance that the stick broken twice is at most z long",
+        "benford_z": "length of the stick",
+        "benford_chi8": "χ² with eight degrees of freedom"
+      }
+    }
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "mirrormolecule": {
+      "at": {
+        "hands": "Your left hand does not fit the right-hand glove, however you turn it. Molecules can be left or right in the same way. Carvone is one of them: in one form it smells of caraway, in the mirror image of spearmint.",
+        "play": "On the left stands the molecule, on the right its mirror image. Turn the right one so that every ball comes to lie in the ring with its number. Can you do it with all four?",
+        "model": "Only the spot that matters is shown: one carbon atom, C, with four neighbours. Each ball stands for everything that hangs in that direction."
+      },
+      "view_twins": "Two molecules of one carbon atom and four numbered neighbours, on the right the turned one with the left one’s four places as dashed rings",
+      "view_formula": "The structural formulas of the two carvones, one the mirror image of the other",
+      "view_tally": "In how many of the twelve positions none to four neighbours fit, for the copy and for the mirror image",
+      "mirror": "mirror",
+      "names": {
+        "carvone": {
+          "left": "Caraway: (S)-carvone",
+          "right": "Mint: (R)-carvone"
+        },
+        "alanine": {
+          "left": "L-alanine (S)",
+          "right": "D-alanine (R)"
+        },
+        "glycine": {
+          "left": "Glycine",
+          "right": "Glycine, mirrored"
+        }
+      },
+      "chart": {
+        "copy": "copy",
+        "mirror": "mirror image",
+        "axis": "neighbours that fit"
+      },
+      "play": {
+        "title": "Turn the mirror image",
+        "hint": "Drag the picture to turn the molecule on the right.",
+        "next": "Next position",
+        "molecule": "Molecule",
+        "carvone": "Carvone",
+        "alanine": "Alanine",
+        "glycine": "Glycine",
+        "right": "On the right",
+        "mirror": "Mirror image",
+        "copy": "Copy",
+        "turn_deg": "Turn",
+        "tilt_deg": "Tilt",
+        "roll_deg": "Roll",
+        "caption": "On the left the original, on the right the molecule to turn. Dashed rings: where the original’s neighbours stand. A tick means: it fits.",
+        "fits_tile": "Neighbours that fit",
+        "fits_note": "of 4, to within {{deg}}°",
+        "apart_tile": "Distance d",
+        "apart_note": "in bond lengths",
+        "left_tile": "Handedness V, left",
+        "right_tile": "Handedness V, right",
+        "status": {
+          "fits": "Neighbours that fit: {{n}} of 4.",
+          "swapped": "The other two are swapped.",
+          "same": "It is the same molecule.",
+          "own_image": "Glycine is its own mirror image."
+        }
+      },
+      "sweet": {
+        "trick": "Turn the mirror image the right way and two neighbours are in their places, and then the other two are swapped. You never get further. To make mint out of caraway you would have to undo two bonds and swap the neighbours; turning never swaps just two.",
+        "tally_caption": "The twelve positions in which the balls come to lie on the original’s places, by the number of neighbours that fit.",
+        "count": "There are twelve ways to bring four balls onto the four places by turning. For a copy, all four fit in one of them. For the mirror image, two neighbours fit in six of the twelve positions and none in the other six. But if two neighbours are alike, as in glycine, nobody notices the swap: then the mirror image fits, too.",
+        "formula_caption": "The two carvones as formulas. Every corner is a carbon atom; the one with four different neighbours is ringed. The wedge points towards the viewer; the H behind it is left out.",
+        "nose": "So can you smell left from right? With carvone, yes: Friedman and Miller proved in 1971 that the two forms smell different, among other ways by turning one into the other chemically. The nose’s receptors for odours are themselves built left or right, like gloves. But it does not hold for every substance: in 1999 twenty people smelled ten pairs of mirror images, and as a group they reliably told only three apart, carvone among them. Some managed six, others a single one.",
+        "body": "The body, too, is not built the same both ways round. Of the twenty amino acids from which cells string together proteins to their genetic plan, nineteen are left-handed, like the L-alanine above; the twentieth, glycine, has no left and right. Why life took this side is not settled."
+      },
+      "model": {
+        "intro": "Four neighbours of a carbon atom stand at the corners of a tetrahedron, a pyramid of four equal triangles. That is how van ’t Hoff in 1874 (and Le Bel, independently of him) explained why some substances come in two mirror-image forms. Chemists call such molecules chiral, after the Greek word for hand.",
+        "why_corners": "Why it is just these corners:",
+        "ranks": "So that everyone means the same molecule, the neighbours get numbers by fixed rules, above all by the atomic number of their atoms. Look with 4 at the back: 1, 2, 3 run either clockwise, and the form is called R, or anticlockwise, and it is called S.",
+        "hand": "The same question as a sum: the directions to 1, 2 and 3 give one single number. Turning does not change it; the mirror reverses its sign. If it is negative, the form is R.",
+        "orders": "Four different neighbours can be put on four corners in 24 ways. Twelve of them turn into one another by rotation; the other twelve belong to the mirror image. So there are exactly two forms.",
+        "left_out": "The model knows only directions. In real molecules the bonds differ in length and the angles are not quite equal; in carvone two of the four neighbours belong to the same ring. That changes nothing about the handedness. That the forms smell different the model does not say; people smelled it.",
+        "light": "Light, too, tells the two forms apart: one turns its plane of vibration to the left, the other just as far to the right. See",
+        "other": "The same atoms, but joined differently:"
+      },
+      "computed": {
+        "turning": "Every position is made of three rotations in turn: about the molecule’s upright axis, then forwards or backwards, then in the plane of the picture. That reaches every position, but never the mirror image.",
+        "apart": "How far the two molecules are apart: the root mean square of the four distances to the right place. For the mirror image with four different neighbours at least 1.15 bond lengths always remain in the model.",
+        "fits": "A ball counts as fitting when it lies at most 20° beside the place of a like neighbour. For the count under “The trick” the program goes through the twelve positions one by one. There is no differential equation: nothing moves by itself."
+      },
+      "symbols": {
+        "abc": "directions from the carbon atom to the neighbours 1, 2 and 3, each one bond length long",
+        "V": "handedness: the triple product of the three directions, no unit",
+        "V_mirror": "handedness of the mirror image",
+        "orders": "1·2·3·4: ways to put four different neighbours on four corners",
+        "halves": "so many by turning, so many only through the mirror",
+        "p": "direction to a neighbour before and after the turning",
+        "R": "rotations about the upright axis, the crosswise axis and the line of sight",
+        "angles": "turn, tilt, roll",
+        "d": "distance of the two molecules, in bond lengths",
+        "pi": "where neighbour i of the right molecule stands, in bond lengths",
+        "qi": "where the like neighbour of the left molecule stands, in bond lengths"
+      }
+    },
+    "checks": {
+      "cases": {
+        "mirrormolecule": {
+          "angle": {
+            "title": "Between two bonds: 109.47°",
+            "setting": "Carvone, on the right the copy, not turned.",
+            "reads": "The angle at which two corners are seen from the middle of a tetrahedron.",
+            "why": "Tests whether the four balls really stand at the corners of a tetrahedron. Otherwise there would be no twelve positions."
+          },
+          "grips": {
+            "title": "Twelve positions",
+            "setting": "Carvone, on the right the copy, turned one corner further about the upright axis.",
+            "reads": "Each of the four corners can stand on top, and each time there are three turns about the upright axis.",
+            "why": "Tests whether the program leaves out no position in its count and takes none twice."
+          },
+          "glycine": {
+            "title": "Glycine: all four fit",
+            "setting": "Glycine, on the right the mirror image, in the one position in which it fits.",
+            "reads": "Glycine carries two hydrogen atoms, so two like neighbours.",
+            "why": "Tests the opposite case: a molecule without left and right must be able to lie on its mirror image."
+          },
+          "two": {
+            "title": "Mirror image: two fit at most",
+            "setting": "Carvone, on the right the mirror image, not turned.",
+            "reads": "So many of the four neighbours fit in the best of the twelve positions.",
+            "why": "Tests the heart of the page. Three or four that fit would mean the mirror image could be turned into place after all.",
+            "step": "Rotations are the even permutations: they are made of an even number of swaps of two. The mirror image needs an odd one. A single swap leaves 4 − 2 = 2 in place, passing all four round leaves none; with four there are no other odd ones."
+          },
+          "apart": {
+            "title": "Mirror image: 1.155 bond lengths off",
+            "setting": "Carvone, on the right the mirror image, not turned.",
+            "reads": "Two neighbours are in place, the other two each one edge of the tetrahedron away.",
+            "why": "Tests the distance d. It is also the least the mirror image ever reaches; a test with 20,000 random positions shows it.",
+            "step": "Two corners at distance 1 from the middle, at the angle whose cosine is −1/3, are √(2 + 2/3) apart. Two such distances and two noughts have the root mean square 2/√3."
+          },
+          "hand": {
+            "title": "Mint is R: V = −0.770",
+            "setting": "Carvone, on the right the mirror image, not turned.",
+            "reads": "Look with H at the back: in mint, 1, 2, 3 run clockwise.",
+            "why": "Tests whether the page does not mix up left and right. With the wrong sign, mint would be called caraway.",
+            "step": "In a cube of edge 2 three bonds point to (1, −1, 1), (1, 1, −1) and (−1, 1, 1), each √3 long. Their triple product is 4, so divided by (√3)³ it is 0.770. If 1, 2, 3 run clockwise, it is negative."
+          }
+        }
+      },
+      "symbols": {
+        "mirrormolecule_theta": "angle between two bonds",
+        "mirrormolecule_N": "number of positions",
+        "mirrormolecule_n": "number of neighbours that fit",
+        "mirrormolecule_d": "distance of the two molecules, in bond lengths",
+        "mirrormolecule_s": "edge of the tetrahedron, in bond lengths",
+        "mirrormolecule_V": "handedness of the right molecule, no unit"
+      }
+    }
+  }
+}

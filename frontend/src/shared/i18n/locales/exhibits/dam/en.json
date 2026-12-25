@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "dam": {
+      "at": {
+        "wall": "A concrete wall holds back a lake. It is not bolted to anything: only its weight keeps it in place. You see the wall cut through, with the water on the left.",
+        "play": "Make the lake long or short, deep or shallow, and shape the wall. Then fill the lake and see whether it stays standing."
+      },
+      "view_scene": "Section through the dam and its lake, with the water's pressure",
+      "view_chart": "Thickness needed at the foot over the water pressure under the wall",
+      "view_trick": "A short and a long lake before the same wall",
+      "play": {
+        "title": "A wall for the lake",
+        "hint": "First change the lake's length, then its depth. After that, make the wall thinner.",
+        "fill": "Fill the lake",
+        "skip": "To the end",
+        "enough": "Just thick enough",
+        "dixence": "Like Grande Dixence",
+        "caption": "Blue arrows: how the water presses on the wall and up against its foot. The thick arrow is all forces together. It should meet the ground in the marked middle third. Wall and depth are to the same scale.",
+        "lake_line": "Lake {{length}} long, {{depth}} m deep",
+        "foot_line": "Foot {{base}} m",
+        "push_word": "Push",
+        "weight_word": "Weight",
+        "uplift_word": "From below",
+        "lake": "Length of the lake",
+        "lake_hint": "How far the lake reaches back from the wall, equally deep all the way.",
+        "depth": "Depth of the water",
+        "depth_hint": "From the wall's foot to the water's surface, at most up to the crest.",
+        "uplift": "Water pressure under the wall",
+        "uplift_hint": "100 %: the water gets under the wall unhindered. Holes drilled in the rock drain it; by the manual they take away 25 to 50 % of the pressure.",
+        "base": "Thickness at the foot",
+        "base_hint": "The thicker the foot, the heavier the wall and the longer its lever against tipping.",
+        "height": "Height of the wall",
+        "height_hint": "If the water reaches the crest, it rises with the wall.",
+        "crest": "Width of the crest",
+        "crest_hint": "At the top the water hardly pushes. The crest is wide so that one can walk or drive on it.",
+        "friction": "Friction on the rock",
+        "friction_hint": "0.7 holds for concrete on clean, sound rock: only a push of 70 % of the load moves it.",
+        "tiles": "With {{depth}} m of water, on each metre of wall",
+        "needed_tile": "Thickness needed at the foot",
+        "gives_tile": "Gives way at",
+        "never": "holds up to the crest",
+        "push_tile": "Push of the water",
+        "under_tile": "Push from below",
+        "bottom_tile": "Water pressure at the bottom",
+        "grip_tile": "Friction needed",
+        "water_tile": "Water in the lake",
+        "status": {
+          "filling": "The lake is filling.",
+          "empty": "The lake is empty. Nothing pushes the wall.",
+          "stands": "The wall stands. On each metre of it the water pushes as hard as {{push}} t weigh, however long the lake is.",
+          "opens": "The wall still stands, but at its foot on the water's side nothing rests any more: the joint can open there. To prevent that, it needs {{needed}} m at the foot.",
+          "slides": "At {{depth}} m of water the wall slides away: the push is stronger than the friction. It needs {{needed}} m at the foot.",
+          "tips": "At {{depth}} m of water the wall tips over. It needs {{needed}} m at the foot."
+        }
+      },
+      "chart": {
+        "up": "Thickness at the foot, divided by the height",
+        "along": "Water pressure under the wall",
+        "holds": "thick enough",
+        "falls": "too thin",
+        "caption": "Line: how thick the wall must be with your height, crest and depth of water. Dot: your wall. Band: 0.7 to 0.8, which a US Army manual calls usual."
+      },
+      "trick": {
+        "short": "Lake 10 m long",
+        "long": "Lake 10 km long",
+        "push": "Push {{t}} t",
+        "caption": "Both lakes are 100 m deep, the walls alike. Dashed: the slab of water at the wall is pushed from behind as hard as it pushes forward. The lengths are not to scale. Push per metre of wall."
+      },
+      "sweet": {
+        "trick": "The wall feels only the water that touches it. That water's pressure comes from the weight of the water above it, not of what lies behind. Think of a thin slab of water at the wall: the rest of the lake pushes it forward, and it passes on just that push. A second wall ten metres behind would be pushed just as hard.",
+        "under": "More dangerous than a long lake is a little water in the wrong place. It seeps under the wall and presses it upwards; the wall then rests less heavily on the rock. In the model, the wall you began with, 100 m high and 75 m thick, stands as long as only half the pressure acts under it. At full pressure it slides once the water is 96 m deep. Forget the water under it and 61 m seem enough; even at half the pressure such a wall slides.",
+        "bouzey": "It has happened. The dam of Bouzey near Épinal in France, finished in 1880, slid in places by up to 35 cm downstream in 1884 and was strengthened. In 1895 a piece 180 m long collapsed, and 85 people died. Water at full pressure had entered horizontal cracks in the wall and made it overturn."
+      },
+      "model": {
+        "intro": "We reckon with a piece of the wall one metre long. That is how such walls are designed: each piece must stand by itself.",
+        "push": "The pressure p grows evenly with the depth y. Added up over the whole face, it gives the push F. It acts as if it took hold a third of the depth above the ground. The lake's length does not appear.",
+        "push_numbers": "Twice as deep means four times the push. At 100 m it is 49 MN on each metre of wall, as much as 5000 t weigh. The jet from a hole in a vessel, too, depends only on the depth:",
+        "weight": "Against it stands the wall's weight W. From below, the water that seeps into the joint presses with the force U. Its pressure is greatest on the water's side and falls to nothing towards the air side.",
+        "weight_numbers": "The wall you began with weighs 10,200 t a metre. At half the pressure the water carries 1875 t of that, at full pressure 3750 t. Drilled drains take away 25 to 50 % of the pressure, by the US Army's manual. The page starts with half; that is our assumption.",
+        "slide": "The wall does not slide as long as the friction holds the push. The more heavily it rests on the rock, the greater the friction.",
+        "tip": "All forces together meet the ground at the distance x from the water's side. Where that lies beyond the wall, at x > b, it tips over. As soon as x leaves the middle third, nothing rests on the water's side any more, and the joint can open.",
+        "foot": "For a wall that runs to a point at the top, with water up to there, this gives the thickness needed at the foot. The first condition keeps the joint shut, the second prevents sliding. Both give a fixed part of the height, however high the wall is.",
+        "foot_numbers": "With half the pressure under the wall and a friction of 0.7, it must be about three quarters as thick at the foot as it is high (0.75). Without water under it, 0.65 would do; at full pressure it takes 1.02.",
+        "manual": "The US Army's manual calls 0.7 to 0.8 usual. It also counts on the concrete sticking to the rock, but asks for a twofold margin against sliding. Our model leaves out both. It shows the principle and is not fit for planning a wall.",
+        "dixence": "A real example: Grande Dixence in the Valais is 285 m high, 200 m thick at the foot and 15 m at the crest. With 284 m of water, the lake pushes on each metre as hard as 40,300 t weigh. Our model asks for 197 m at the foot if half the pressure acts under the wall, 176 m without water there and 262 m at full pressure. So the good fit is also owed to our assumption.",
+        "arch": "In narrow valleys it can be much thinner. An arch dam curves towards the lake and passes the push on to the rock on either side. It is called thin if its foot is less than a fifth of its height. Its weight alone would not hold it: a wall like the first one, but with a foot of only 20 m, tips in the model at 62 m of water. How an arch carries:",
+        "use": "What the water is dammed up so high for:"
+      },
+      "computed": {
+        "system": "For each setting the page adds up forces and levers; no time steps are needed. The film reckons anew for every level of the water.",
+        "needed": "The thickness b needed with a crest of width c. Above: when the joint stays shut; below: when the wall does not slide. The stricter of the two holds.",
+        "gives": "The depth h at which the wall gives way: above for sliding, below for tipping. Whichever comes first happens. The page solves the second equation by halving again and again.",
+        "left_out": "Left out are: water that enters an open joint and forces it wider, the concrete sticking to the rock, the strength of concrete and rock, cracks in the wall, water on the air side, waves, ice, silt, earthquakes and heat. The density is 2400 kg/m³ for concrete and 1000 kg/m³ for water."
+      },
+      "symbols": {
+        "p": "pressure of the water",
+        "y": "depth below the water's surface",
+        "F": "push of the water on one metre of wall",
+        "W": "weight of one metre of wall",
+        "U": "force of the water from below on one metre of wall",
+        "rho": "density of water, 1000",
+        "rhoB": "density of concrete, 2400",
+        "g": "acceleration of free fall",
+        "H": "height of the wall",
+        "h": "depth of the water at the wall",
+        "b": "thickness of the wall at the foot",
+        "c": "width of the crest",
+        "u": "share of the water's pressure left under the wall, 0 to 1",
+        "mu": "coefficient of friction between concrete and rock, 0.7",
+        "s": "density of concrete over that of water, 2.4",
+        "x": "where all forces together meet the ground, from the water's side",
+        "xW": "distance of the wall's centre of gravity from the water's side"
+      }
+    },
+    "checks": {
+      "cases": {
+        "dam": {
+          "push": {
+            "title": "A lake 80 m deep: 31.4 MN on each metre",
+            "setting": "Wall and water 80 m high, foot 60 m, crest 10 m, lake 10 km long.",
+            "reads": "OpenStax: 80 m of water push on a dam 500 m wide with 1.57 · 10¹⁰ N, independent of the lake's width and length.",
+            "why": "Checks the water's push. Then change the lake's length: the number stays the same."
+          },
+          "slope": {
+            "title": "The usual thickness: 75 m for a height of 100 m",
+            "setting": "Wall and water 100 m high, pointed at the top, foot 76 m, 50 % pressure under the wall, friction 0.7.",
+            "reads": "US Army manual: the downstream face usually slopes 0.7 to 0.8 for each unit of height, depending on uplift and the seismic zone.",
+            "why": "Checks the answer to the page's question against practice. The 75 m are the middle of the range given; the page comes to 75.2 m."
+          },
+          "dixence": {
+            "title": "Grande Dixence: 200 m thick at the foot",
+            "setting": "Wall 285 m high, crest 15 m, foot 200 m, water 284 m deep, 50 % pressure under the wall, friction 0.7.",
+            "reads": "Grande Dixence SA: 285 m high, 200 m wide at the base and 15 m at the top. Wikipedia: the lake is up to 284 m deep.",
+            "why": "Compares the model with a wall as built. It asks for 197 m. That rests on the assumption of half the pressure under the wall; at full pressure it would be 262 m."
+          },
+          "under": {
+            "title": "The water under the wall: 36.8 MN upwards",
+            "setting": "Wall and water 100 m high, foot 75 m, crest 10 m, 100 % pressure under the wall.",
+            "reads": "US Army manual: without drains the pressure falls under the whole base in a straight line, from the full pressure of the water on its side to nothing on the air side. An account of Bouzey names full pressure in the cracks as the cause of the collapse.",
+            "why": "Checks the force that takes more than a third of its weight off the wall.",
+            "step": "At a depth of 100 m the pressure is 1000 · 9.80665 · 100 Pa = 981 kPa. On a straight line to nothing its mean is half that; times 75 m gives the force on one metre of wall."
+          },
+          "third": {
+            "title": "Without water under the wall: 64.5 m will do",
+            "setting": "Wall and water 100 m high, pointed at the top, foot 65 m, no pressure under the wall, friction 0.7.",
+            "reads": "US Army manual: the resultant of all forces should meet the middle third of the base, or a part of it carries no load. Concrete weighs 150, water 62.5 pounds a cubic foot.",
+            "why": "Checks the rule of the middle third without the other forces.",
+            "step": "The triangle weighs s · h · b/2, measured in water, with its centre of gravity b/3 from the water's side. The push h²/2 acts h/3 above the ground. For the sum to meet the ground no further than 2b/3, s · h · b/2 · b/3 must be at least h³/6. With s = 150/62.5 = 2.4, b = h/√2.4."
+          },
+          "tips": {
+            "title": "A slim wall tips at 91.6 m of water",
+            "setting": "Wall and water 100 m high, pointed at the top, foot 40 m, no pressure under the wall, friction 1.",
+            "reads": "US Army manual: overturning is checked with the moments of all forces about the edge on the air side.",
+            "why": "Checks at which level of the water the film lets the wall tip.",
+            "step": "About the edge the water turns with h³/6; the wall's weight holds against it with s · H · b/2 · 2b/3. They are equal at h³ = 2 · 2.4 · 100 · 40² m³."
+          }
+        }
+      },
+      "symbols": {
+        "dam_F": "push of the water on one metre of wall",
+        "dam_U": "force of the water from below on one metre of wall",
+        "dam_rho": "density of water, 1000",
+        "dam_g": "acceleration of free fall",
+        "dam_H": "height of the wall",
+        "dam_h": "depth of the water at the wall",
+        "dam_b": "thickness of the wall at the foot",
+        "dam_c": "width of the crest",
+        "dam_u": "share of the water's pressure left under the wall, 0 to 1",
+        "dam_mu": "coefficient of friction between concrete and rock, 0.7",
+        "dam_s": "density of concrete over that of water, 2.4"
+      }
+    }
+  }
+}

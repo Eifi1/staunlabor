@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "loop": {
+      "at": {
+        "track": "Un circuit à billes avec un looping : la bille dévale une rampe raide, passe un court tronçon plat, puis fait un tour par l’intérieur d’un cercle vertical avant de ressortir de l’autre côté.",
+        "try": "Lâchez la bille de différentes hauteurs. Partie trop bas, elle perd prise juste avant le sommet et tombe à travers le looping. De quelle hauteur doit-elle partir au moins ? Et une bille qui roule a-t-elle besoin de plus d’élan qu’un bloc qui glisse sans frottement ?"
+      },
+      "view_scene": "Le circuit vu de côté avec la rampe, le looping et la sortie, la bille et la poussée de la piste",
+      "view_push": "La poussée de la piste le long du looping",
+      "view_trick": "La hauteur de départ minimale selon l’écart des rails",
+      "play": {
+        "title": "Lâcher la bille",
+        "hint": "Réglez la hauteur de départ, le corps et la piste ; chaque changement relâche la bille. « Juste assez » règle la hauteur minimale d’où elle reste sur la piste en haut.",
+        "just_enough": "Juste assez",
+        "body": "Corps",
+        "solid": "Bille pleine",
+        "hollow": "Bille creuse",
+        "block": "Bloc",
+        "start": "Hauteur de départ",
+        "start_hint": "La hauteur à laquelle part le centre de la bille, au-dessus de son point le plus bas dans le looping.",
+        "gap": "Écart des rails",
+        "gap_hint": "L’écart auquel deux rails touchent la bille ; 0 est une piste plate. Plus la bille s’enfonce entre les rails, plus elle tourne vite. Le repère : comme les parois d’une gouttière à angle droit. Un bloc glisse dessus ; pour lui l’écart ne compte pas.",
+        "ball": "Diamètre de la bille",
+        "ball_hint": "La taille de la bille, pour le bloc sa hauteur. Son centre parcourt un cercle plus petit que le looping de son rayon de roulement. Le repère : 2 cm comme sur cette page.",
+        "radius": "Rayon du looping",
+        "radius_hint": "Le rayon de la piste sur laquelle roule la bille dans le looping. Le repère : 15 cm comme sur cette page.",
+        "caption": "La piste vue de côté, à l’échelle : à gauche la rampe, le looping, à droite la sortie. En tirets, la hauteur de départ minimale. La flèche colorée sur la bille est la poussée de la piste, la grise son poids ; une fois tombée, son vol en tirets.",
+        "push_caption": "La poussée de la piste le long du looping, en multiples du poids, du point le plus bas (0°) au sommet (180°). En trait plein là où la bille est sur la piste ; là où la courbe passerait sous zéro, la piste devrait tirer, et la bille tombe.",
+        "least_tile": "Hauteur minimale",
+        "ratio_tile": "Minimale, en rayons",
+        "path_tile": "Rayon de trajectoire ρ",
+        "spin_tile": "Énergie de rotation",
+        "foot_tile": "Poussée en bas",
+        "top_tile": "Poussée en haut",
+        "not_reached": "pas atteint",
+        "speed_tile": "Vitesse en bas",
+        "leave_tile": "Tombe à",
+        "status": {
+          "through": "Réussi : encore {{v}} m/s en haut, où la piste pousse avec {{g}} fois le poids. Il faut au moins {{least}} cm.",
+          "falls": "Trop bas : à {{phi}}°, à {{h}} cm de haut, la piste cesse de pousser. De là, vol libre à travers le looping, impact à {{land}}°. Il faudrait {{least}} cm.",
+          "back": "Pas au-delà du milieu : à {{phi}}° la vitesse est épuisée, et retour au départ. Il faudrait {{least}} cm."
+        }
+      },
+      "scene": {
+        "least": "nécessaire : {{h}} cm"
+      },
+      "chart": {
+        "axis_phi": "Angle φ depuis le point le plus bas",
+        "axis_push": "Poussée (× poids)"
+      },
+      "trick": {
+        "caption": "La hauteur de départ minimale en rayons ρ selon l’écart des rails divisé par le diamètre : pour la bille pleine, la creuse et le bloc, qui ne roule pas. Le point est le réglage ci-dessus.",
+        "axis_gap": "Écart des rails / diamètre",
+        "axis_least": "hauteur minimale / ρ",
+        "dot": "{{r}} ρ"
+      },
+      "model": {
+        "intro": "En haut du looping, la bille a la tête en bas. La piste ne peut que la pousser vers le bas, pas la retenir : la gravité seule doit au moins la garder sur son cercle. Pour cela, la bille a encore besoin de vitesse en haut, et elle doit l’apporter de son départ.",
+        "top": "En haut, la gravité doit au moins fournir la force qui garde la bille sur le cercle : v² ≥ g·ρ. ρ est le rayon du cercle que parcourt son centre, plus petit que le looping de son rayon de roulement.",
+        "spin": "Une bille qui roule tourne autour de la ligne sur laquelle elle repose, ω = v/r_c, et porte, outre l’énergie de mouvement ½mv², l’énergie de rotation ½Iω². Ensemble cela fait ½(1 + κ)mv² : de l’énergie de la hauteur qu’elle perd, la part κ/(1 + κ) part dans la rotation.",
+        "spin_numbers": "Sur une piste plate (r_c = r), cela fait 2/7, soit 28,6 %, pour la bille pleine, k = 2/5, et 40 % pour la creuse, k = 2/3. Un bloc qui glisse sans frottement ne tourne pas : κ = 0.",
+        "rails": "Sur deux rails qui touchent la bille à un écart w, elle repose sur une ligne plus proche de son centre. Elle roule sur le rayon plus court r_c et tourne plus vite à vitesse égale.",
+        "rails_numbers": "Si les rails touchent la bille de 2 cm à 14,1 mm l’un de l’autre, comme les parois d’une gouttière à angle droit, r_c = r/√2 et κ double : 44,4 % de l’énergie de mouvement part dans la rotation.",
+        "least": "L’énergie du départ jusqu’au sommet, 2ρ au-dessus du point le plus bas, avec la plus petite vitesse qui suffit là-haut : voilà la hauteur minimale d’où doit partir le centre de la bille, mesurée depuis son point le plus bas.",
+        "least_numbers": "Dans le looping de cette page, de 15 cm de rayon, ρ vaut 14 cm pour la bille de 2 cm : le bloc a besoin de 35,0 cm (2,5 ρ), la bille pleine de 37,8 cm (2,7 ρ), la creuse de 39,7 cm, la bille pleine dans la gouttière à angle droit de 41,4 cm (2,9 ρ).",
+        "push": "La force avec laquelle la piste pousse la bille, en multiples de son poids, à l’angle φ depuis le point le plus bas : la plus forte en bas, la plus faible en haut.",
+        "push_numbers": "Depuis sa hauteur minimale, le bloc est poussé en bas avec six fois son poids, sur le côté avec trois fois, en haut pas du tout. La bille pleine y est plus lente : en bas 4,86 fois, sur le côté 2,43 fois.",
+        "leave": "Partie plus bas, mais au-dessus du milieu du looping, la poussée tombe à zéro avant le sommet, à l’angle φ_a. De là, la bille vole comme une pierre lancée, en gardant sa rotation, et retouche le cercle après le temps τ (dérivé : ce n’est qu’alors que le vol revient à ρ du centre du cercle).",
+        "leave_numbers": "Depuis 36 cm, le départ de cette page, la bille pleine perd prise à 157,6°, à 26,9 cm au-dessus de son point le plus bas, vole 0,18 s et retouche la piste à 247,3°. Sous le milieu du looping, sous 14 cm, elle ne perd jamais prise : elle s’arrête et redescend, depuis 10 cm à 73,4°.",
+        "coaster_intro": "Les montagnes russes n’ont pas de loopings circulaires. Un cercle presse les passagers en bas avec six fois leur poids dès la hauteur d’entrée minimale, et à l’entrée la poussée saute d’un coup de un à six. C’est pourquoi les loopings sont étroits en haut et larges en bas, comme une goutte renversée ; Werner Stengel les a construits avec des clothoïdes, dont la courbure croît régulièrement le long du chemin.",
+        "coaster": "Pendrill (2005) : si le rayon de courbure d’une piste croît avec la profondeur sous le départ, l’accélération centripète reste partout la même, et le passager ressent au plus celle-ci et son poids."
+      },
+      "computed": {
+        "system": "Sur la piste, la bille n’a qu’une coordonnée, le chemin s de son centre le long de la piste. La gravité le long de la piste l’accélère, partagée avec la rotation : une équation différentielle du second ordre. La rampe, la courbe, le plat, le cercle et la sortie donnent en chaque point la pente θ et la courbure c.",
+        "motion": "Le mouvement le long de la piste et la poussée de la piste : là où elle atteindrait zéro, la bille quitte la piste.",
+        "solved": "La page résout l’équation par la méthode classique de Runge-Kutta, par pas d’une milliseconde, et coupe un pas là où deux pièces de la piste se rejoignent, pour qu’aucun pas n’enjambe un saut de la courbure. L’énergie se conserve ainsi à quelques milliardièmes près. L’endroit où la bille tombe, la page le prend de la formule ci-dessus ; le vol et l’impact, elle les calcule comme la parabole d’une pierre lancée.",
+        "left_out": "Omis : toutes les pertes. Mamola et Dittrich ont dû lâcher leur bille de 91 cm au lieu des 58 cm de ce calcul ; elle perdait le plus à l’entrée du cercle, avec un à-coup quand la poussée saute d’un coup. En outre : qu’une vraie bille glisse juste avant de tomber, car la faible poussée ne la retient plus ; l’impact après le vol ; l’air ; que sur un vrai circuit l’entrée et la sortie du looping sont côte à côte."
+      },
+      "sweet": {
+        "trick": "En haut du looping, seule la vitesse compte : v² ≥ g·ρ vaut pour le bloc comme pour la bille. Mais la bille doit apporter plus d’énergie, parce qu’elle tourne aussi. Plus elle s’enfonce entre deux rails, plus son rayon de roulement est court, plus elle tourne vite, et plus elle doit partir haut.",
+        "numbers": "Sur une piste plate, la bille pleine a besoin de 2,7 rayons de trajectoire au lieu de 2,5, la creuse de 2,83. Avec des rails qui touchent la bille à 0,8 de sa largeur, la pleine a besoin de 3,06, la creuse de 3,43."
+      },
+      "symbols": {
+        "v": "vitesse du centre",
+        "g": "accélération de la pesanteur",
+        "rho": "rayon du cercle que parcourt le centre",
+        "R": "rayon du looping là où repose la bille",
+        "rc": "rayon de roulement : distance du centre à la ligne sur laquelle repose la bille",
+        "m": "masse de la bille",
+        "h": "hauteur de départ du centre au-dessus de son point le plus bas",
+        "I": "moment d’inertie de la bille autour de son centre",
+        "omega": "vitesse angulaire de la bille",
+        "k": "facteur de la bille : 2/5 pleine, 2/3 creuse",
+        "r": "rayon de la bille",
+        "kappa": "énergie de rotation divisée par ½mv²",
+        "w": "écart auquel les rails touchent la bille",
+        "hmin": "hauteur de départ minimale",
+        "N": "poussée de la piste sur la bille",
+        "phi": "angle depuis le point le plus bas du looping",
+        "phia": "angle auquel la bille tombe",
+        "va": "vitesse au moment de tomber",
+        "tau": "durée du vol jusqu’à l’impact",
+        "theta": "pente de la piste",
+        "s": "chemin du centre le long de la piste",
+        "rk": "rayon de courbure de la piste",
+        "ht": "profondeur sous le départ",
+        "top0": "rayon de courbure et profondeur au sommet du looping",
+        "c": "courbure de la piste"
+      }
+    },
+    "checks": {
+      "cases": {
+        "loop": {
+          "block": {
+            "title": "Bloc : 35,0 cm, 2,5 ρ",
+            "setting": "Le bloc dans le looping de cette page : 15 cm de rayon, 2 cm de haut, son centre sur un cercle de 14 cm ; départ de 35 cm.",
+            "reads": "UCSB, démonstration 16.33 : en haut, v²/R doit égaler ou dépasser g, R le rayon que parcourt la bille. Sans le roulement, elle doit partir au moins R/2 au-dessus du sommet, (5/2)R au-dessus du point le plus bas, tout mesuré au centre.",
+            "why": "Vérifie la hauteur minimale de la page pour un corps qui ne roule pas avec le calcul de la source : 2 · 14 cm + 14 cm / 2 = 35,0 cm."
+          },
+          "solid": {
+            "title": "Bille pleine : 37,8 cm, 2,7 ρ",
+            "setting": "La bille pleine de la page, 2 cm, sur une piste plate dans le même looping ; départ de 37,8 cm.",
+            "reads": "UCSB 16.33 : la bille roule aussi, mgh = (1/2)mv² + (1/2)Iω² avec I = 2mr²/5 et ω = v/r ; depuis le point le plus bas, h = 2,5R sans et h = 2,7R avec la rotation. Wikipédia : I = 2/5·m·r² pour une sphère pleine.",
+            "why": "Vérifie comment la page compte la rotation dans l’énergie : 2 · 14 cm + (7/10) · 14 cm = 37,8 cm."
+          },
+          "ucsb": {
+            "title": "La bille de l’UCSB : 45,51 cm",
+            "setting": "La démonstration de l’UCSB : une bille de 2 pouces, r = 25 mm, qui roule dans sa gouttière avec r_c = 22 mm, son centre sur un cercle de 16,5 cm ; départ au repère de la source, 50,5 cm.",
+            "reads": "UCSB 16.33 : avec le rayon de roulement plus court r_c, ω = v/r_c et h = R·[(1/2) + (1/5)(r²/r_c²)] au-dessus du sommet ; depuis le point le plus bas 2R + 0,76R = 2,76R, 0,455 m pour R = 0,165 m.",
+            "why": "Vérifie le rayon de roulement sur des rails : la page les écarte de 23,7 mm, de sorte que r_c = 22 mm. À la main : 2 · 16,5 cm + 16,5 cm · (1/2 + (1/5) · 25²/22²) = 45,51 cm. Le repère de la source est 11 % plus haut, à 50,5 cm : les pertes."
+          },
+          "vee": {
+            "title": "Gouttière à angle droit : 2,9 ρ",
+            "setting": "La bille pleine de la page dans une gouttière à angle droit dont les parois la touchent à 14,1 mm l’une de l’autre, dans un looping de 20 cm ; départ de 58 cm.",
+            "reads": "Physics Today sur Mamola et Dittrich (2021) : leur piste était une bande d’aluminium pliée à angle droit, le rayon de roulement effectif plus petit que le rayon de la bille ; sans pertes, la bille devrait partir de 2,9 fois le rayon du looping, sur leur piste de 58 cm.",
+            "why": "Vérifie les rails avec une seconde source : dans un angle droit, les parois touchent la bille à 45°, r_c = r/√2 et r²/r_c² = 2, donc 2 + 1/2 + 2/5 = 2,9."
+          },
+          "six_g": {
+            "title": "Bloc en bas : six fois",
+            "setting": "Le bloc de la page depuis sa hauteur minimale, 35 cm.",
+            "reads": "Pendrill (2005) : si le trajet est tout juste en apesanteur au sommet, a₀ = g, l’accélération centripète est a₀ + 2g = 3g sur le côté et a₀ + 4g = 5g en bas ; les forces g sont 3g et 6g.",
+            "why": "Vérifie la poussée de la piste au point le plus bas : 5g pour le cercle et 1g contre le poids, en tout six fois le poids."
+          },
+          "leaves": {
+            "title": "Bloc depuis 28 cm : tombe à 131,81°",
+            "setting": "Le bloc de la page, lâché de 28 cm, deux fois le rayon du cercle que parcourt son centre.",
+            "reads": "UCSB 16.33 : en haut, v²/R doit égaler ou dépasser g. En général, la piste pousse avec N = m·v²/ρ + m·g·cos φ, et l’énergie donne v² = 2g·(h − ρ(1 − cos φ)).",
+            "why": "Vérifie où le parcours de la page, calculé pas à pas, quitte la piste, par rapport à l’endroit où N atteint zéro, cherché à la main par dichotomie : cos φ = −2/3, 131,81°, à 23,3 cm de haut. Dérivé : les sources ne nomment que le sommet.",
+            "step": "Aucune source ne donne l’endroit où le bloc tombe, seulement le sommet. En chemin, la piste pousse avec N = m·v²/ρ + m·g·cos φ, et l’énergie donne v² = 2g·(h − ρ(1 − cos φ)) ; N = 0 donne cos φ = −2(h − ρ)/(3ρ), donc −2/3 pour h = 2ρ."
+          }
+        }
+      },
+      "symbols": {
+        "loop_v": "vitesse du centre de la bille",
+        "loop_R": "rayon du cercle que parcourt le centre",
+        "loop_h": "hauteur de départ du centre au-dessus de son point le plus bas",
+        "loop_m": "masse de la bille",
+        "loop_I": "moment d’inertie de la bille",
+        "loop_omega": "vitesse angulaire de la bille",
+        "loop_r": "rayon de la bille",
+        "loop_rc": "rayon de roulement de la bille",
+        "loop_a0": "accélération centripète au sommet",
+        "loop_ab": "accélération centripète en bas",
+        "loop_N": "poussée de la piste",
+        "loop_phi": "angle depuis le point le plus bas",
+        "loop_rho": "rayon du cercle que parcourt le centre"
+      }
+    }
+  }
+}

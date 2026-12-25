@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "quartz": {
+      "at": {
+        "watch": "In einer Quarzuhr steckt eine winzige Stimmgabel aus Quarz, gut drei Millimeter lang. Hier liegt sie offen da, gross gezeichnet. Sie schwingt 32 768-mal in der Sekunde, zu schnell für das Auge und zu hoch für das Ohr.",
+        "push": "Quarz verbiegt sich, wenn man eine elektrische Spannung anlegt. Umgekehrt gibt er eine Spannung ab, wenn er sich verbiegt. So kann eine kleine Schaltung die Gabel anstossen und ihr zugleich zuhören.",
+        "look": "Von der Gabel führt eine Kette von Schaltern zum Zeiger. Verfolgen Sie den Takt von links nach rechts, und bremsen Sie die Zeit, bis Sie ihn sehen."
+      },
+      "view_scene": "Eine Quarzgabel, eine Kette von nummerierten Schaltern mit Lampen und ein Zifferblatt mit zwei Sekundenzeigern",
+      "view_chart": "Wie viele Sekunden die Temperatur die Uhr in 30 Tagen kostet, mit dem Gipfel bei 25 °C",
+      "view_trick": "Quarz und Stahl im Vergleich: Der Gang des Quarzes bleibt fast flach, der des Stahls fällt steil ab",
+      "play": {
+        "title": "Die Uhr, offen",
+        "hint": "Bremsen Sie die Zeit und sehen Sie der Kette beim Zählen zu. Wärmen oder kühlen Sie die Gabel, ändern Sie ihre Abmessungen oder die Zahl der Halbierungen. Bei jeder Änderung beginnen beide Zeiger wieder oben.",
+        "caption": "Der dicke Zeiger gehört der Uhr, der dünne zeigt die wahre Sekunde. Lampen und Zinken, die für das Auge zu schnell sind, stehen blass da. Die Gabel ist vergrössert, ihr Ausschlag stark übertrieben.",
+        "speeds": {
+          "1": "Echtzeit",
+          "1024": "1024× langsamer",
+          "32768": "32 768× langsamer"
+        },
+        "trim": "Gabel abstimmen",
+        "temperature": "Temperatur",
+        "temperature_hint": "Die Temperatur der Gabel. Am Handgelenk ist sie nahe bei der Ihrer Haut.",
+        "length": "Länge der Zinken",
+        "length_hint": "Längere Zinken schwingen langsamer. Schon ein Tausendstelmillimeter zählt.",
+        "thickness": "Dicke der Zinken",
+        "thickness_hint": "Gemessen in der Richtung, in der sie schwingen. Dickere Zinken sind steifer und schwingen schneller.",
+        "stages": "Halbierungen",
+        "stages_hint": "So viele Schalter stehen in der Kette. Jeder halbiert den Takt.",
+        "status": {
+          "right": "In diesem Modell geht die Uhr richtig: {{n}} Halbierungen machen aus {{hz}} Schwingungen einen Schritt.",
+          "fast": "Der Zeiger macht {{steps}} Schritte in der Sekunde. Die Uhr läuft viel zu schnell.",
+          "slow": "Der Zeiger macht nur {{steps}} Schritte in der Sekunde. Die Uhr läuft viel zu langsam.",
+          "gains_day": "Die Uhr geht vor, um {{s}} s am Tag.",
+          "loses_day": "Die Uhr geht nach, um {{s}} s am Tag.",
+          "gains_month": "Die Uhr geht vor, um {{s}} s in 30 Tagen.",
+          "loses_month": "Die Uhr geht nach, um {{s}} s in 30 Tagen."
+        },
+        "hz_tile": "Die Gabel schwingt mit",
+        "steps_tile": "Der Zeiger springt mit",
+        "day_tile": "Gang am Tag",
+        "gain_note": "Minus: Die Uhr geht nach.",
+        "month_tile": "Gang in 30 Tagen",
+        "shift_tile": "Wegen der Temperatur",
+        "ppm_note": "ppm: Millionstel",
+        "trimmed_tile": "Richtig wäre die Länge",
+        "nm_tile": "Länge für ein Millionstel"
+      },
+      "chart": {
+        "month": "Sekunden in 30 Tagen",
+        "day": "Sekunden am Tag",
+        "temperature": "Temperatur in °C",
+        "steel": "Stahl",
+        "quartz": "Quarz",
+        "caption": "Nur der Einfluss der Temperatur, für eine Gabel, die bei 25 °C stimmt. Wärmer oder kälter: Die Uhr geht immer nach."
+      },
+      "sweet": {
+        "answer": "Die Sekunden zählt eine Kette von Schaltern, und sie zählt in Wahrheit Schwingungen. Der erste Schalter kippt bei jeder Schwingung, der zweite bei jeder zweiten, der dritte bei jeder vierten. Nach fünfzehn Schaltern sind 32 768 Schwingungen vorbei, und der Zeiger bekommt einen Stoss. Darum ist die Gabel gerade auf diese Zahl abgestimmt: Sie entsteht, wenn man fünfzehn Zweien miteinander malnimmt.",
+        "top": "Zählen allein genügt nicht, der Takt muss auch gleich bleiben. Der Trick liegt im Schnitt: Man schneidet die Gabel so aus dem Kristall, dass sie bei etwa 25 °C am schnellsten schwingt. Rund um einen Gipfel ist es flach, und ein Grad daneben ändert fast nichts. Eine Gabel aus Stahl hat hier keinen Gipfel. Sie wird mit jedem Grad gleich viel langsamer.",
+        "caption": "Beide Gabeln stimmen bei 25 °C. Der Quarz verliert auch, aber so wenig, dass man es hier kaum sieht.",
+        "numbers": "Ein Grad wärmer kostet die Quarzgabel 0.003 s am Tag, eine typische Stahlgabel 7.4 s. Zehn Grad wärmer sind es 0.29 s und 74 s. Beim Quarz macht zehnmal so weit vom Gipfel hundertmal so viel aus, und nach beiden Seiten gleich: Auch in der Kälte geht die Uhr nach."
+      },
+      "model": {
+        "intro": "Jede Zinke ist ein Stab, der unten festhält und oben frei ist. Biegt man ihn, federt er zurück, und seine eigene Masse trägt ihn über die Mitte hinaus.",
+        "fork": "Wie schnell ein solcher Stab schwingt, sagen seine Abmessungen und das Material. Dicker heisst schneller, länger heisst langsamer. Wie breit er ist, spielt keine Rolle.",
+        "fork_numbers": "Mit Quarz und 0.402 mm Dicke braucht dieses Modell 3.284 mm Länge für 32 768 Hz. Eine Schwingung dauert dann 30.5 Millionstelsekunden.",
+        "length": "Die Länge zählt doppelt: Ist die Zinke um ein Millionstel zu lang, schwingt die Gabel um zwei Millionstel zu langsam.",
+        "length_numbers": "Ein Tausendstelmillimeter zu viel, und die Uhr geht am Tag 52.6 s nach. Für ein Millionstel Genauigkeit müsste die Länge auf 1.64 nm stimmen. Statt so genau zu schneiden, gleicht man echte Gabeln nachträglich ab, etwa mit dem Laser.",
+        "chain_intro": "Jeder Schalter der Kette hat zwei Stellungen. Er kippt, wenn sein Vorgänger zurückkippt, also halb so oft wie dieser.",
+        "chain": "Jede Halbierung teilt den Takt durch zwei. Nach n Schaltern ist er durch 2 hoch n geteilt.",
+        "chain_numbers": "Aus 32 768 werden 16 384, dann 8192 und so weiter bis 2 und 1. Mit einem Schalter weniger liefe der Zeiger doppelt so schnell, mit einem mehr halb so schnell.",
+        "temperature": "Neben dem Gipfel wird die Gabel langsamer, nach beiden Seiten gleich. Der Verlust wächst mit dem Quadrat des Abstands.",
+        "temperature_numbers": "Bei 5 °C fehlen 13.6 Millionstel, das sind 35.3 s in 30 Tagen. Bei 45 °C ist es gleich viel. Die Zahl β stammt aus dem Datenblatt eines Herstellers; von Stück zu Stück weicht sie etwas ab.",
+        "beside_fork": "Eine grosse Gabel aus Stahl, die man hören kann:",
+        "beside_clock": "Eine Uhr, der ein Pendel den Takt gibt:"
+      },
+      "computed": {
+        "system": "Die Seite rechnet mit geschlossenen Formeln und zählt ganze Schwingungen. Die Lampen zeigen diese Zahl, Schalter für Schalter.",
+        "count": "Der Zeiger hat so viele Schritte gemacht, wie 2 hoch n ganz in die Zahl der Schwingungen passt. Was der Takt neben einem Schritt pro Sekunde liegt, sammelt sich über den Tag an.",
+        "real": "Die Länge ist auf dieses Modell abgestimmt, nicht auf eine echte Uhr. Forscher haben eine echte Gabel ausgemessen: 3.12 mm lang, 0.402 mm dick. Die Formel gibt dafür 36 293 Hz, 11 % mehr als die 32 768 Hz, für die sie gebaut war. Als wahrscheinliche Gründe nennen sie das Gewicht der aufgedampften Elektroden, die Richtung im Kristall und kleine Abweichungen der Form.",
+        "factory": "Auch von Gabel zu Gabel gibt es Unterschiede. Ein Datenblatt lässt bei 25 °C 20 Millionstel nach oben und unten zu, das wären 52 s in 30 Tagen. Viele günstige Uhren lassen die Gabel darum mit Absicht etwas zu schnell schwingen und überspringen in festen Abständen einige Schwingungen.",
+        "left_out": "Weggelassen sind: die Schaltung, die die Gabel in Schwung hält, und ihr Einfluss auf den Takt, die Elektroden, die Streuung zwischen den Kristallen, das Altern und der kleine Motor am Zeiger. Ohne die Schaltung käme die Gabel bald zur Ruhe."
+      },
+      "symbols": {
+        "f0": "Frequenz der Gabel bei 25 °C",
+        "alpha": "erste Lösung von cos α · cosh α = −1, für einen einseitig gehaltenen Stab",
+        "a": "Dicke der Zinke in der Schwingrichtung",
+        "l": "Länge der Zinke",
+        "E": "Elastizitätsmodul von Quarz: wie steif er ist",
+        "rho": "Dichte von Quarz",
+        "df": "Abweichung der Frequenz",
+        "dl": "was die Zinke zu lang ist",
+        "fn": "Schritte des Zeigers pro Sekunde",
+        "f": "Frequenz der Gabel",
+        "n": "Zahl der Halbierungen",
+        "beta": "wie stark der Gipfel gekrümmt ist",
+        "T": "Temperatur der Gabel",
+        "T0": "Temperatur am Gipfel, 25 °C",
+        "N": "Schritte des Zeigers bis jetzt",
+        "t": "Zeit",
+        "G": "was die Uhr am Tag vorgeht",
+        "D": "Länge des Tages, 86 400 s"
+      }
+    },
+    "checks": {
+      "cases": {
+        "quartz": {
+          "chain": {
+            "title": "Fünfzehnmal halbiert: ein Schritt",
+            "setting": "Die abgestimmte Gabel bei 25 °C, 15 Schalter.",
+            "reads": "Der Takt wird fünfzehnmal durch zwei geteilt.",
+            "why": "Prüft, ob die Kette aus 32 768 Schwingungen genau einen Schritt pro Sekunde macht."
+          },
+          "real_fork": {
+            "title": "Eine ausgemessene Gabel",
+            "setting": "Zinken von 3.12 mm Länge und 0.402 mm Dicke bei 25 °C.",
+            "reads": "Die Frequenz folgt aus Länge, Dicke, Steifigkeit und Dichte.",
+            "why": "Prüft die Formel an der Rechnung einer Forschungsarbeit: 36 293 Hz. Gebaut war die Gabel für 32 768 Hz; die 11 % Unterschied erklärt die Seite unter «Wie es gerechnet wird»."
+          },
+          "example": {
+            "title": "Das Beispiel aus dem Datenblatt",
+            "setting": "Die abgestimmte Gabel bei 45 °C, 20 Grad über dem Gipfel.",
+            "reads": "Der Verlust ist β mal das Quadrat des Abstands vom Gipfel.",
+            "why": "Prüft die Kurve der Temperatur. Der Hersteller rechnet −13.6 Millionstel vor."
+          },
+          "year": {
+            "title": "Zehn Grad daneben, ein Jahr lang",
+            "setting": "Die abgestimmte Gabel bei 35 °C.",
+            "reads": "Der Verlust in Millionsteln, mal die Sekunden eines Jahres.",
+            "why": "Prüft den Schritt vom Millionstel zur Sekunde. Wikipedia gibt 110 s im Jahr an und nimmt β als −0.035; die Seite nimmt die −0.034 des Datenblatts und kommt auf 107 s."
+          },
+          "cold_month": {
+            "title": "Ein kalter Monat",
+            "setting": "Die abgestimmte Gabel bei 5 °C, 30 Tage lang.",
+            "reads": "Der Verlust in Millionsteln, mal die Sekunden von 30 Tagen.",
+            "why": "Prüft die kalte Seite der Kurve. Von Hand −35.25 s.",
+            "step": "Die Kurve steht in der Quelle, die Zahl ist unsere eigene: −0.034 Millionstel mal 20 mal 20, mal 30 Tage zu 86 400 s."
+          },
+          "micron": {
+            "title": "Ein Tausendstelmillimeter zu lang",
+            "setting": "Zinken, die 0.001 mm länger sind als abgestimmt, bei 25 °C.",
+            "reads": "Die Frequenz fällt mit dem Quadrat der Länge.",
+            "why": "Prüft, wie empfindlich die Gabel ist. Von Hand −52.6 s am Tag.",
+            "step": "Die Formel steht in der Quelle, die Zahl ist unsere eigene. Wir teilen die richtige Länge durch die zu grosse, nehmen das Quadrat und sehen, was zu 1 fehlt. Mal 86 400 s ist das der Verlust am Tag."
+          }
+        }
+      },
+      "symbols": {
+        "quartz_fn": "Schritte des Zeigers pro Sekunde",
+        "quartz_f": "Frequenz der Gabel",
+        "quartz_n": "Zahl der Halbierungen",
+        "quartz_a": "Dicke der Zinke in der Schwingrichtung",
+        "quartz_l": "Länge der Zinke",
+        "quartz_E": "Elastizitätsmodul von Quarz",
+        "quartz_rho": "Dichte von Quarz",
+        "quartz_rel": "Abweichung der Frequenz, als Anteil",
+        "quartz_beta": "wie stark der Gipfel gekrümmt ist",
+        "quartz_T": "Temperatur der Gabel",
+        "quartz_T0": "Temperatur am Gipfel, 25 °C",
+        "quartz_G": "was die Uhr vorgeht",
+        "quartz_D": "Sekunden im Zeitraum",
+        "quartz_l0": "abgestimmte Länge"
+      }
+    }
+  }
+}

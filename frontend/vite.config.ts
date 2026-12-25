@@ -6,9 +6,9 @@ import { kitManualChunks } from "@eifi1/ui-kit/vite";
 import path from "node:path";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { EXHIBITS, EXHIBITS_PATH } from "./src/features/experiments/exhibits";
-import de from "./src/shared/i18n/locales/de-CH.json";
 import { exhibitPages, notFoundPage, shellPages, sitePages } from "./link-pages";
 import { SITE_ROUTES } from "./site-routes";
+import { catalogue } from "./whole-catalogue";
 
 /** The dev server's port and the API's: off the sibling apps' (Keksdose's
  *  5174/8000, Kurvenschmiede's 5175/8001), so all of them can run at once. */
@@ -33,6 +33,7 @@ function linkPagesPlugin(): Plugin {
     },
     closeBundle() {
       const index = readFileSync(path.join(outDir, "index.html"), "utf8");
+      const de = catalogue("de-CH");
       const pages = [...exhibitPages(EXHIBITS, de, EXHIBITS_PATH), ...sitePages(EXHIBITS, de, SITE_ROUTES)];
       for (const page of [notFoundPage(index), ...shellPages(index, pages)]) {
         const file = path.join(outDir, page.file);

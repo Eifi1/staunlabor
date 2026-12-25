@@ -5,7 +5,7 @@ Young's; and the telephone's f-number for a large camera's depth, against the le
 comparison of formats, whose entries are rounded to half stops.
 
 There is no time loop here: the page draws the browser port (``simulate/camera.ts``), held to
-this engine by ``engine-cases.json``. The expected values are the sources' own or their
+this engine by ``simulate/cases``. The expected values are the sources' own or their
 formulas worked by hand, never the engine's.
 """
 

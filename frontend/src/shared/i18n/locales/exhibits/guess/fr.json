@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "guess": {
+      "at": {
+        "jar": "Un bocal plein de bonbons. Combien y en a-t-il ? Impossible de les compter : vous estimez – puis vous demandez aux autres.",
+        "one": "Une seule estimation tombe d’ordinaire loin, souvent d’un tiers et plus, trop bas ou trop haut.",
+        "middle": "Prenez le milieu de nombreuses estimations, la médiane – la moitié au-dessus, la moitié au-dessous –, et elle tombe près. Mais pas juste : quand tous se trompent dans le même sens, le milieu se trompe aussi."
+      },
+      "jar_view": "Un bocal plein de bonbons, vu de côté : chaque bonbon un cercle de couleur",
+      "histogram": "Les estimations des personnes interrogées, comptées en classes selon leur taille, sur un axe logarithmique ; à la verticale, la médiane, la moyenne, la moyenne géométrique, votre estimation et, dès que la réponse est sortie, le nombre dans le bocal",
+      "jars": {
+        "small": "Petit",
+        "medium": "Moyen",
+        "large": "Grand",
+        "huge": "Énorme"
+      },
+      "play": {
+        "title": "Faites votre estimation",
+        "hint": "Choisissez un bocal et estimez combien de bonbons il contient. Chaque bonbon est dessiné, aucun n’est caché. Votre estimation compte dès que vous quittez le champ ou appuyez sur Entrée ; la page montre alors le nombre dans le bocal.",
+        "jar": "Bocal",
+        "guess": "Votre estimation",
+        "unit": "bonbons",
+        "caption": "Schématique : les bonbons sont posés à plat en rangées, tous visibles.",
+        "ask": "Combien de bonbons y a-t-il dans le bocal ? Estimez avant de regarder la réponse.",
+        "revealed": "Le bocal contient {{count}} bonbons.",
+        "low": "Votre estimation : {{guess}}. Le bocal contient {{count}} bonbons – {{off}} % trop bas.",
+        "high": "Votre estimation : {{guess}}. Le bocal contient {{count}} bonbons – {{off}} % trop haut.",
+        "exact": "Votre estimation : {{guess}}. Le bocal contient exactement {{count}} bonbons – en plein dans le mille !",
+        "your_guess": "Votre estimation",
+        "count": "Dans le bocal",
+        "off": "Écart (%)"
+      },
+      "crowd": {
+        "title": "Interrogez les gens",
+        "hint": "Interrogez une personne de plus, dix, cent ou mille, jusqu’à dix mille. Chacune estime pour elle-même, sans entendre les autres. Les estimations viennent d’un modèle mesuré sur de vrais bocaux (Kao et ses collègues, 2018) ; « Autres gens » interroge un autre groupe, et le même groupe estime chaque fois pareil.",
+        "ask_one": "Interroger une personne de plus",
+        "ask_other": "Interroger {{people}} personnes de plus",
+        "new": "Autres gens",
+        "caption": "Les estimations, comptées en classes ; l’axe logarithmique, chaque classe un vingtième de puissance de dix.",
+        "chart_held": "Le graphique de l’écart de la médiane vient avec le nombre dans le bocal : estimez d’abord."
+      },
+      "figures": {
+        "people": "Interrogées N",
+        "median": "Médiane",
+        "mean": "Moyenne",
+        "geometric": "Moyenne géométrique",
+        "median_off": "Écart de la médiane (%)",
+        "mean_off": "Écart de la moyenne (%)",
+        "geometric_off": "Écart moy. géom. (%)",
+        "median_beats": "Plus loin que la médiane (%)",
+        "you_beat": "Plus loin que vous (%)"
+      },
+      "legend": {
+        "median": "Médiane",
+        "mean": "Moyenne",
+        "geometric": "Moyenne géométrique",
+        "guess": "Votre estimation",
+        "truth": "Nombre dans le bocal"
+      },
+      "chart": {
+        "hint": "Groupe {{run}} : l’écart de la médiane des n premières personnes, en fonction de n (logarithmique). En tirets, le biais commun du groupe et, à partir de dix personnes, la bande où tombe la médiane deux fois sur trois : elle se resserre, le biais reste.",
+        "median": "Médiane des n premières",
+        "lean": "Biais du groupe",
+        "band": "Bande, deux sur trois",
+        "people": "Personnes interrogées n",
+        "value": "Écart (%)"
+      },
+      "model": {
+        "intro": "Les estimations d’un nombre ne se dispersent pas d’autant vers le haut que vers le bas, mais par facteurs autour de leur milieu : le double du milieu revient aussi souvent que la moitié. Leurs logarithmes se dispersent normalement autour d’un milieu μ, avec la dispersion σ ; les estimations elles-mêmes suivent une loi log-normale.",
+        "lognormal": "Une estimation G est e puissance un nombre de loi normale : milieu μ, dispersion σ, z un nombre normal centré réduit.",
+        "kao": "Albert Kao et ses collègues ont fait estimer à Princeton et à Santa Fe des bocaux de 54, 139, 659, 5897 et 27 852 objets (publié en 2018), chaque personne un seul bocal. Le milieu et la dispersion des logarithmes croissent tous deux en ligne droite avec ln J ; les quatre bocaux de la page sont leurs quatre premiers.",
+        "fit": "Les droites que Kao et ses collègues ont ajustées à leurs mesures : avec le nombre dans le bocal, la dispersion croît, et le milieu reste en arrière.",
+        "middles": "Le biais b dit dans quel sens le groupe se trompe en commun. De nombreuses estimations ont la médiane et la moyenne géométrique e^μ, la moyenne e^(μ + σ²/2) : la longue queue des estimations hautes la tire vers le haut. Pour le bocal de 659 : médiane 559, 15,1 % trop bas ; moyenne 735, 11,5 % trop haut. Pour 139, la médiane n’est que 3,9 % trop haute.",
+        "median": "De combien s’approche la médiane de n estimations ? Elle est e puissance la médiane de leurs logarithmes, et celle-ci, pour de nombreuses estimations, se disperse normalement autour de μ – avec l’erreur type que Laplace a trouvée pour la médiane d’un échantillon.",
+        "scatter": "La dispersion de la médiane rétrécit comme 1/√n, jusqu’à ce qu’il ne reste que le biais b, commun à tous. Cent estimations du bocal de 659 : s = 0,093 ; deux fois sur trois, la médiane tombe entre 23 % et 7 % trop bas.",
+        "within": "À quelle fréquence la médiane de n estimations s’écarte de 5 % au plus. Pour 139 bonbons, où le biais est petit, à peu près une fois sur deux pour cent estimations (49 %) ; pour 659, une fois sur dix seulement (10 %) – et avec mille estimations presque jamais, car le biais reste."
+      },
+      "symbols": {
+        "G": "estimation d’une personne",
+        "mu": "milieu des logarithmes des estimations",
+        "sigma": "dispersion des logarithmes des estimations",
+        "z": "nombre de loi normale, milieu 0, dispersion 1",
+        "J": "nombre de bonbons dans le bocal",
+        "b": "biais du groupe : l’écart de son milieu, dans le logarithme",
+        "median": "médiane de nombreuses estimations",
+        "mean": "moyenne de nombreuses estimations",
+        "median_n": "médiane de n estimations",
+        "n": "nombre de personnes interrogées",
+        "s": "dispersion de la médiane de n estimations, dans le logarithme",
+        "P": "probabilité que la médiane s’écarte de 5 % au plus",
+        "Phi": "fonction de répartition de la loi normale"
+      },
+      "computed": {
+        "system": "Ici, rien ne bouge selon une équation différentielle : la page tire des estimations. Un générateur aléatoire à graine (Mulberry32, en nombres entiers de 32 bits) fournit des nombres u entre 0 et 1 ; deux à deux, ils donnent par la méthode polaire de Marsaglia deux nombres z de loi normale.",
+        "polar": "Un point du carré est tiré jusqu’à ce qu’il tombe dans le cercle de rayon 1 ; étiré, il donne deux nombres normaux indépendants, utilisés l’un après l’autre.",
+        "u": "nombres du générateur aléatoire, de 0 à moins de 1",
+        "xy": "le point dans le carré de −1 à 1",
+        "q": "sa distance au centre, au carré",
+        "z": "les deux nombres normaux",
+        "round": "Estimation i, arrondie à des bonbons entiers, au moins un.",
+        "G_i": "estimation de la i-ième personne interrogée",
+        "z_i": "le i-ième nombre normal",
+        "stream": "Interroger plus de gens donne les estimations suivantes du même flux : le groupe de dix commence par l’estimation de la première personne. Les mille groupes de cent de l’astuce sont mille tronçons d’un seul flux. La même graine donne les mêmes estimations dans votre navigateur, dans le moteur de calcul de la page et dans ses tests ; « Autres gens » prend la suivante. La page calcule Φ par la série de Marsaglia ½ + φ(x)·(x + x³/3 + x⁵/(3·5) + …).",
+        "check": "Les tests de la page confrontent les droites de Kao et de ses collègues à dix mille estimations tirées, l’erreur type de la médiane à mille groupes, Φ à la fonction d’erreur de la bibliothèque standard, et vérifient que chaque bocal dessine autant de bonbons qu’il en contient. Le calcul se fait dans votre navigateur, avec les mêmes formules que dans le moteur de calcul de la page.",
+        "left_out": "Laissé de côté : pourquoi les gens sous-estiment les grands nombres et comment ils estiment ; des gens qui se concertent ou voient d’autres estimations – Kao et ses collègues l’ont mesuré aussi, cela déplace le groupe ; les bocaux de moins de 54 ou de plus de 27 852 objets, dont les mesures ne disent rien. Et le bœuf de Galton est un autre cas : les estimations des bouchers et des fermiers étaient bien plus resserrées, et leur longue queue se trouvait du côté bas."
+      },
+      "sweet": {
+        "cancel": "L’astuce : les erreurs dues au hasard s’annulent, les erreurs communes non. Chacun se trompe autrement, l’un trop haut, l’autre trop bas, et au milieu de nombreuses estimations ces erreurs se compensent – la dispersion de la médiane rétrécit comme 1/√n. Ce que tous ont en commun reste : qui sous-estime les grands nombres le fait aussi en groupe. Interroger plus de monde n’aide donc que jusqu’au biais.",
+        "chart_hint": "À quelle fréquence la médiane de n estimations s’écarte de 5 % au plus, en fonction de n (logarithmique, à partir de dix personnes), pour chacun des quatre bocaux. Là où le biais dépasse 5 %, la courbe tombe vers zéro quand on interroge plus de monde ; là seulement où il est plus petit, elle monte vers un.",
+        "value": "Écart de 5 % au plus (%)",
+        "people": "Personnes interrogées n",
+        "figures": "Bocal « {{jar}} »",
+        "lean": "Biais du groupe (%)",
+        "sigma": "Dispersion σ",
+        "scatter": "Médiane de 100 : s",
+        "spread": "1000 groupes de 100 : dispersion",
+        "chance": "Médiane de 100 à 5 % près (%)",
+        "inside": "1000 groupes de 100 : aussi souvent (%)",
+        "galton": "Francis Galton l’a découvert en 1906 lors d’une foire au bétail à Plymouth : 787 personnes ont estimé le poids d’un bœuf abattu. L’estimation du milieu était de 1207 livres, le bœuf en pesait 1198 – la voix du peuple était 9 livres trop haute.",
+        "error": "L’écart d’une estimation, en part du nombre vrai : positif s’il est trop haut. La médiane de Galton était 0,75 % trop haute ; il a écrit « 0.8 per cent ».",
+        "e": "l’écart, en part",
+        "G_hat": "l’estimation : la médiane de Galton",
+        "J": "poids réel du bœuf",
+        "archive": "En 2014, Kenneth Wallis a trouvé dans les papiers de Galton que deux chiffres avaient été mal recopiés : la médiane était de 1208 livres, le bœuf en pesait 1197 – 11 livres ou 0,92 % d’écart. Et la moyenne des 787 estimations, que Galton a fournie quand on la lui a demandée, 1197 livres, tombait juste sur le bœuf."
+      }
+    },
+    "checks": {
+      "cases": {
+        "guess": {
+          "galton_ox": {
+            "title": "Le bœuf de Galton",
+            "setting": "Les chiffres de Galton ; rien à régler sur la page.",
+            "reads": "787 estimations du poids de carcasse d’un bœuf : la médiane était de 1207 livres, le bœuf en pesait 1198. Galton : « 9 lb., or 0.8 per cent. » de trop ; 9/1198 = 0,75 %.",
+            "why": "Vérifie comment la page mesure une erreur : en part du nombre vrai, non de l’estimation. Wallis a trouvé dans les papiers de Galton 1208 et 1197 livres, 11 livres ou 0,92 % ; la moyenne de toutes les estimations, 1197 livres, tombait juste."
+          },
+          "kao_median": {
+            "title": "La médiane de dix mille",
+            "setting": "Le grand bocal, dix mille personnes interrogées, graine 1906.",
+            "reads": "Kao et ses collègues : les logarithmes des estimations ont le milieu μ = 0,87·ln J + 0,68, et la médiane de nombreuses estimations vaut e^μ. Pour J = 659 : 559,4, soit 15,1 % de moins.",
+            "why": "Vérifie ensemble le générateur aléatoire et le modèle : les dix mille estimations de la page ont la médiane 556, 0,6 % sous e^μ. Trois erreurs types de la médiane sont admises, 2,8 %.",
+            "step": "Wikipédia donne la variance de la médiane, 1/(4n·f(m)²), et pour des valeurs normales (π/2)·σ²/n. Les logarithmes des estimations sont normaux, et leur médiane est le logarithme de la médiane : son erreur type est σ·√(π/(2n)), pour n = 10 000 et σ = 0,739 donc 0,0093. Trois d’entre elles, en facteur e^(3·0,0093) − 1, font 2,8 %."
+          },
+          "kao_mean": {
+            "title": "La moyenne de dix mille",
+            "setting": "Le grand bocal, dix mille personnes interrogées, graine 1906.",
+            "reads": "Kao et ses collègues : la moyenne de nombreuses estimations vaut e^(μ + σ²/2), avec σ = 0,16·ln J − 0,30. Pour J = 659 : σ = 0,739 et 734,8, soit 11,5 % de trop – la longue queue des estimations hautes.",
+            "why": "Vérifie la dispersion du modèle : les dix mille estimations de la page ont la moyenne 732,7, 0,3 % sous celle attendue. Trois erreurs types d’une moyenne sont admises, SD/√n avec SD = E[X]·√(e^(σ²) − 1) : 2,6 %."
+          },
+          "median_scatter": {
+            "title": "Mille médianes de cent",
+            "setting": "Le grand bocal, mille groupes de cent, graine 1906.",
+            "reads": "La médiane de n estimations se disperse dans le logarithme de σ·√(π/(2n)) : pour n = 100 et σ = 0,739, de 0,0926.",
+            "why": "Vérifie la formule avec laquelle la page dessine la bande : les logarithmes des mille médianes se dispersent de 0,0909, 1,8 % de moins. 6,7 % sont admis : la dispersion de 1000 valeurs varie elle-même de 1/√(2·999) = 2,2 % de sa taille, trois fois cela.",
+            "step": "Wikipédia donne la variance (π/2)·σ²/n pour la médiane de n valeurs normales. Les logarithmes des estimations sont normaux de dispersion σ, et le logarithme de la médiane est la médiane des logarithmes : sa dispersion est σ·√(π/(2n)). Que la dispersion de N valeurs varie de σ/√(2(N − 1)) découle du théorème de Cochran et de l’approximation de Fisher pour √(2χ²)."
+          },
+          "within_five": {
+            "title": "À 5 % près au plus",
+            "setting": "Le bocal moyen, mille groupes de cent, graine 1906.",
+            "reads": "La médiane de cent estimations du bocal de 139 s’écarte de 5 % au plus avec Φ((ln 1,05 − b)/s) − Φ((ln 0,95 − b)/s) : avec le biais b = 0,039 et s = 0,061, 49,5 %.",
+            "why": "Vérifie que la page donne la bonne attente : sur mille groupes de cent, 472 s’écartent de 5 % au plus, 47,2 %, 4,6 % sous la formule. Trois erreurs types d’une part de mille sont admises, √(p·(1 − p)/1000) divisé par p : 9,6 %.",
+            "step": "Wikipédia donne la probabilité qu’une grandeur normale se trouve entre a et b au moyen de la fonction d’erreur, et la variance de la médiane. Pour de nombreuses estimations, le logarithme de la médiane est normal autour de ln J + b, de dispersion s = σ·√(π/(2n)) ; s’écarter de 5 % au plus veut dire se trouver entre ln J + ln 0,95 et ln J + ln 1,05. Cela donne la formule. En comptant les groupes qui y parviennent, leur part est binomiale."
+          }
+        }
+      },
+      "symbols": {
+        "guess_e": "l’écart, en part du nombre vrai",
+        "guess_estimate": "l’estimation : la médiane de Galton",
+        "guess_ox": "poids du bœuf",
+        "guess_median": "médiane de nombreuses estimations",
+        "guess_mu": "milieu des logarithmes des estimations",
+        "guess_J": "nombre de bonbons dans le bocal",
+        "guess_mean": "moyenne de nombreuses estimations",
+        "guess_sigma": "dispersion des logarithmes des estimations",
+        "guess_n": "nombre de personnes interrogées",
+        "guess_median_n": "médiane de n estimations",
+        "guess_density": "densité des logarithmes en leur milieu",
+        "guess_P": "probabilité de s’écarter de 5 % au plus",
+        "guess_Phi": "fonction de répartition de la loi normale",
+        "guess_b": "biais du groupe, dans le logarithme",
+        "guess_s": "dispersion de la médiane de n estimations, dans le logarithme"
+      }
+    }
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "washboard": {
+      "at": {
+        "road": "Niemand baut sie, niemand will sie, und doch entstehen sie auf befahrenen Kiesstrassen immer wieder: Querrippen in gleichen Abständen, meist einen halben bis einen Meter lang und bis zu 5 cm hoch.",
+        "blade": "Physiker in Cambridge, Toronto und Lyon haben das Waschbrett ins Labor geholt: ein Ring aus trockenem Sand und darüber ein Rad an einem Arm, ohne Feder und ohne Motor. Selbst ein schräges Blatt statt des Rads macht Rippen.",
+        "here": "Hier schiebt ein solches Blatt über einen Ring von 2.5 m, Überfahrt um Überfahrt. Sie wählen, wie schnell es fährt und wie schwer es ist, und planieren die Strasse, wenn sie Ihnen zu holprig wird."
+      },
+      "view_scene": "Die Strasse von der Seite, mit dem Blatt, das über den Sand schiebt",
+      "view_history": "Die Strasse nach jeder Überfahrt, untereinander",
+      "view_chart": "Was eine Überfahrt aus Rippen jeder Länge macht",
+      "view_trick": "Der Weg des Blatts über dieselbe Rippe, langsam und schnell",
+      "play": {
+        "title": "Fahren und planieren",
+        "hint": "Lassen Sie das Blatt fahren, bis Rippen stehen. Fahren Sie dann unter der Grenze weiter, ohne zu planieren.",
+        "one": "1 Überfahrt",
+        "ten": "10 Überfahrten",
+        "grade": "Planieren",
+        "below": "Unter der Grenze",
+        "above": "Über der Grenze",
+        "speed": "Tempo",
+        "speed_hint": "Die Marke ist die Grenze für dieses Blatt. Bei einem Rad im Labor lag sie um 1.5 m/s, gut 5 km/h.",
+        "mass": "Masse des Blatts",
+        "mass_hint": "Was das Blatt in den Sand drückt. Die Werte der Arbeit reichen von 150 g bis 1.7 kg, nicht bis zu Autos.",
+        "limit": "Grenztempo",
+        "height": "Höhe jetzt",
+        "wave": "Schnellste Rippe",
+        "change": "Pro Überfahrt",
+        "caption": "Der Ring aus Sand, aufgeschnitten und flach gelegt: hinter dem Blatt die neue Strasse, vor ihm die alte. Die Zeit ist gerafft, die Höhen sind vergrössert.",
+        "heightened": "Höhen {{times}}-fach",
+        "pass": "Überfahrten: {{n}}",
+        "status": {
+          "fresh_fast": "Frisch planiert, höchstens {{height}} mm uneben. Das Blatt fährt schneller als die Grenze von {{limit}} m/s: Es werden Rippen wachsen.",
+          "fresh_slow": "Frisch planiert, höchstens {{height}} mm uneben. Das Blatt fährt langsamer als die Grenze von {{limit}} m/s: Die Strasse wird glatter.",
+          "grows": "Über der Grenze: Die schnellste Rippe wächst mit jeder Überfahrt um {{percent}} %. Zwischen Tal und Kamm liegen jetzt {{height}} mm.",
+          "shrinks": "Unter der Grenze: Jede Rippe verliert mit jeder Überfahrt mindestens {{percent}} %. Zwischen Tal und Kamm liegen jetzt {{height}} mm.",
+          "smooth": "Die Strasse ist glatt: Zwischen Tal und Kamm liegt weniger als ein Zehntelmillimeter.",
+          "leaves": "Nach {{n}} Überfahrten hebt das Blatt ab, die Strasse hat {{height}} mm zwischen Tal und Kamm. Hier endet das Modell. Fahren Sie langsamer, oder planieren Sie.",
+          "leaves_first": "So schnell hebt das Blatt schon auf der ersten Überfahrt ab. Hier endet das Modell. Fahren Sie langsamer."
+        }
+      },
+      "history": {
+        "caption": "Die Strasse nach jeder Überfahrt, die neuste zuunterst; links die Zahl der Überfahrten. Schräge Kämme heissen: Die Rippen wandern."
+      },
+      "chart": {
+        "caption": "Was eine Überfahrt aus einer Rippe macht, je nach ihrer Länge. Über der gestrichelten Linie wächst sie, darunter schrumpft sie. Jeder Punkt ist eine Rippe, die ganzzahlig oft in den Ring passt.",
+        "axis_change": "Änderung pro Überfahrt in %",
+        "axis_length": "Länge der Rippe in cm"
+      },
+      "trick": {
+        "caption": "Dieselbe Rippe (Fläche) und der Weg des Blatts darüber (Linie), mit 300 g. Schnell springt es höher und kommt später.",
+        "path": "Weg des Blatts:",
+        "left": "bleibt im Sand:"
+      },
+      "model": {
+        "intro": "Das Modell stammt von Percier, Manneville und Taberlet (2013). Sie massen, wie Sand ein schräges Blatt trägt, und rechneten daraus, was viele Überfahrten bewirken. Es gilt für kleine Rippen, solange das Blatt den Sand berührt.",
+        "motion": "Was das Blatt hebt und senkt: sein Gewicht nach unten, nach oben der Sandhaufen, den es schiebt. Dazu wirkt der Sand wie eine Feder und eine Bremse: Er drückt stärker, wenn die Strasse unter dem Blatt höher liegt oder ansteigt.",
+        "road": "Der Haufen wächst um das, was das Blatt abträgt, und schrumpft um das, was es liegen lässt. Zurück bleibt der Weg des Blatts, aber nur zu 90 % seiner Höhe.",
+        "ripple_intro": "Eine einzelne Rippe bleibt bei einer Überfahrt eine Rippe derselben Länge. Es genügt also eine Zahl: Was macht eine Überfahrt aus ihr?",
+        "gain": "Die Rippe nach einer Überfahrt, geteilt durch die Rippe davor, als komplexe Zahl. Ist ihr Betrag grösser als 1, wächst die Rippe, sonst schrumpft sie. Ihr Winkel sagt, wie weit sie wandert. Der Logarithmus des Betrags ist die Wachstumsrate der Arbeit.",
+        "parts": "Die drei Abkürzungen: der Haufen, die Feder und die Bremse des Sands, je geteilt durch die Trägheit des Blatts. Alle hängen vom Tempo ab.",
+        "numbers": "Mit 300 g liegt das Grenztempo bei 0.89 m/s, 3.2 km/h: So schnell geht man gemütlich. Mit 1.2 m/s wächst eine Rippe von 21 cm am schnellsten, 9.4 % pro Überfahrt. Mit 0.6 m/s verliert jede Rippe mindestens 5.9 %.",
+        "mass_numbers": "In diesem Modell darf ein schwereres Blatt schneller fahren: 0.58 m/s mit 100 g, 1.39 m/s mit 1 kg. Dafür werden seine Rippen länger, 50 statt 10 cm. Beim Rad fanden Taberlet und andere (2007) das Umgekehrte: Schwerere Räder machten höhere, aber kürzere Rippen. Hier wächst das Grenztempo mit der Masse hoch 0.38; die Arbeit nennt 0.35, ein früherer Versuch 0.25.",
+        "takeoff": "Der Sand kann das Blatt nur schieben, nie festhalten. Müsste es schneller fallen als ein Stein, hebt es ab. Für eine einzelne Rippe ist das die grösste Höhe zwischen Tal und Kamm; bei 1.2 m/s sind es 13 mm.",
+        "froude": "Die Froude-Zahl, nach der Bitbol und andere (2009) ihre Versuche ordnen: Sie vergleicht die Wucht des bewegten Sands mit seinem Gewicht. Rippen kamen bei ihrem Blatt ab etwa 2.6. In diesem Modell liegt die Grenze je nach Masse zwischen 1.3 und 2.4.",
+        "measured": "Das Grenztempo passt gut zu den Werten der Arbeit: bei 150 g und bei 900 g auf 3 %. Ob diese gemessen oder gerechnet sind, sagt sie nicht eindeutig. Die Länge der Rippen passt weniger: Mit 0.3 kg Sand vor dem Blatt, also einem Blatt von 168 g, wuchs im Versuch bei 1.1 m/s von den geprüften Rippen die von 19.5 cm am schnellsten, hier ist es die von 14.7 cm. Das Wandern passt nicht: Hier braucht eine Rippe für ihre eigene Länge 18 Überfahrten, in einer Simulation mit Rad 200 bis 300. Und unter einem Blatt knapp über der Grenze wanderten sie im Versuch sogar rückwärts."
+      },
+      "computed": {
+        "lap": "In den Ring passen nur Rippen, die ganzzahlig oft herumgehen, hier 4 bis 50 Stück, also 62.5 bis 5 cm lang. In diesem Bereich wurde gemessen. Die Strasse ist die Summe dieser 47 Wellen; nach dem Planieren ist jede ein wenig da, an zufälliger Stelle, zusammen 2.3 mm.",
+        "pass": "Eine Überfahrt nimmt jede Welle mit ihrer Zahl G mal: Das ändert ihre Höhe und verschiebt sie. Es wird nichts in kleinen Zeitschritten gerechnet. Danach prüft die Seite an 250 Stellen, ob das Blatt den Sand noch berührt.",
+        "sand": "Eine Zahl fehlt in der Arbeit: wie schwer der Sand ist. Die Seite nimmt 145 kg/m² (Dichte mal Breite des Blatts), damit das Grenztempo bei 300 g zu den 0.9 m/s der Arbeit passt. Mit der Dichte, die Bitbol und andere für ihren Sand nennen, wären es 1.02 m/s, ein Siebtel mehr.",
+        "left_out": "Weggelassen: was nach dem Abheben kommt, wenn die Rippen nicht mehr höher werden, verschmelzen und länger werden; wie ein Rad einsinkt und den Sand verdichtet; Federung und Reifen; Steine, Feuchtigkeit und Sand, der zur Seite fliegt. Die Zahlen gelten für ein Blatt von einigen hundert Gramm, nicht für ein Auto."
+      },
+      "sweet": {
+        "trick": "Es braucht kein Schlagloch, keine Feder und kein Rad, nur Tempo. Über jeden Buckel steigt das Blatt etwas zu spät und etwas zu hoch, denn seine Masse trägt es weiter. Was es liegen lässt, ist sein eigener Weg.",
+        "limit": "Der Sand behält nur 90 % dieses Wegs. Springt das Blatt also weniger als 11 % zu hoch, wird der Buckel kleiner, springt es höher, wird er grösser. Bei 0.6 m/s sind es 5 %, bei 1.2 m/s 22 %. Den Rest erledigt die Wiederholung: Im Modell machen 33 Überfahrten aus 2.3 mm Unebenheit Rippen von 12.7 mm.",
+        "roads": "Darum hilft langsames Fahren: Unter der Grenze glättet jede Überfahrt, was da ist, im Modell wie im Versuch. Auf echten Strassen liegt die Grenze aber tief. Für ein Rad im Labor waren es um 1.5 m/s, gut 5 km/h, und die Forscher schreiben, das sei ähnlich wie auf der Strasse."
+      },
+      "symbols": {
+        "m": "Masse des Blatts",
+        "y": "Höhe des Blatts; mit einem Punkt seine Geschwindigkeit nach oben, mit zweien die Beschleunigung",
+        "g": "Fallbeschleunigung",
+        "mu": "Reibungszahl des Blatts bei 45°, 0.56",
+        "heap": "Masse des Sandhaufens vor dem Blatt",
+        "h_before": "Höhe der Strasse vor der Überfahrt",
+        "b": "Feder des Sands, B₀·v",
+        "c": "Bremse des Sands, m·v·γ",
+        "rho": "Dichte des Sands mal Breite des Blatts, 145",
+        "v": "Tempo",
+        "h": "Höhe der Strasse nach der Überfahrt",
+        "chi": "Anteil des Wegs, der im Sand bleibt, 0.9",
+        "G": "was eine Überfahrt aus der Rippe macht",
+        "k": "Wellenzahl der Rippe",
+        "lambda": "Länge der Rippe",
+        "abc": "Haufen, Feder und Bremse des Sands, durch die Trägheit geteilt",
+        "i": "imaginäre Einheit",
+        "B0": "Messwert zur Feder, 560",
+        "C0": "Messwert zur Bremse, 0.087",
+        "v0": "Messwert zur Bremse, 0.1",
+        "H": "Höhe der Rippe zwischen Tal und Kamm",
+        "Fr": "Froude-Zahl",
+        "A": "Höhe und Lage der Welle j",
+        "j": "Zahl der Rippen im Ring",
+        "L": "Länge des Rings, 2.5",
+        "creep": "Weg der Rippe pro Überfahrt, vorwärts positiv"
+      }
+    },
+    "checks": {
+      "cases": {
+        "washboard": {
+          "light": {
+            "title": "Ein leichtes Blatt: 0.70 m/s",
+            "setting": "150 g mit 0.70 m/s, frisch planiert.",
+            "reads": "Percier und andere geben in ihrer Abbildung 10 das Grenztempo für verschiedene Massen an. Bei 150 g lesen wir 0.70 m/s ab. Ob die Punkte gemessen oder aus ihrem Modell gerechnet sind, sagt die Arbeit nicht eindeutig.",
+            "why": "Prüft das Grenztempo bei einer Masse, nach der nichts angepasst ist. Verglichen wird die Kachel «Grenztempo»."
+          },
+          "heavy": {
+            "title": "Ein schweres Blatt: 1.37 m/s",
+            "setting": "900 g mit 1.37 m/s, frisch planiert.",
+            "reads": "Aus derselben Abbildung abgelesen: ein Blatt von 900 g, 1.37 m/s.",
+            "why": "Prüft, dass ein schweres Blatt schneller fahren darf, so viel wie in der Arbeit."
+          },
+          "rate": {
+            "title": "Wachstum nach der Formel der Arbeit",
+            "setting": "300 g mit 1.1 m/s, zwölf Rippen im Ring.",
+            "reads": "Gleichung (10) der Arbeit, mit ihren Messwerten und der Sanddichte dieser Seite von Hand eingesetzt.",
+            "why": "Prüft, dass die Seite die veröffentlichte Formel rechnet. Verglichen wird die Wachstumsrate σ, der Logarithmus der Änderung pro Überfahrt."
+          },
+          "stepped": {
+            "title": "Dasselbe, Schritt für Schritt gefahren",
+            "setting": "300 g mit 1.1 m/s, zwölf Rippen im Ring.",
+            "reads": "Die Bewegungsgleichung (9) der Arbeit, in kleinen Zeitschritten über eine Rippe von 1 mm gerechnet, bis der Anfang vergessen ist.",
+            "why": "Prüft die Formel an der Bewegung, aus der sie folgt.",
+            "step": "Die Höhe des Kamms danach, mal 0.9 und geteilt durch die Höhe davor; davon der Logarithmus."
+          },
+          "takeoff": {
+            "title": "Wo das Blatt abhebt",
+            "setting": "300 g mit 1.1 m/s, zwölf Rippen im Ring.",
+            "reads": "Bitbol und andere: Die Kraft des Sands wird null, wenn das Blatt die Oberfläche verlässt.",
+            "why": "Prüft die Höhe, bei der das Modell endet.",
+            "step": "Über eine Welle der Höhe a beschleunigt der Weg höchstens mit a·(kv)²/χ nach unten. Gleich g gesetzt und verdoppelt, vom Tal zum Kamm."
+          }
+        }
+      },
+      "symbols": {
+        "washboard_vc": "Grenztempo",
+        "washboard_sigma": "Wachstumsrate pro Überfahrt",
+        "washboard_k": "Wellenzahl der Rippe",
+        "washboard_abc": "Haufen, Feder und Bremse des Sands, durch die Trägheit geteilt",
+        "washboard_chi": "Anteil des Wegs, der im Sand bleibt",
+        "washboard_m": "Masse des Blatts",
+        "washboard_y": "Höhe des Blatts",
+        "washboard_g": "Fallbeschleunigung",
+        "washboard_mu": "Reibungszahl des Blatts",
+        "washboard_heap": "Masse des Sandhaufens",
+        "washboard_b": "Feder des Sands",
+        "washboard_c": "Bremse des Sands",
+        "washboard_h": "Höhe der Strasse vor der Überfahrt",
+        "washboard_high": "Höhe der Rippe zwischen Tal und Kamm",
+        "washboard_v": "Tempo"
+      }
+    }
+  }
+}

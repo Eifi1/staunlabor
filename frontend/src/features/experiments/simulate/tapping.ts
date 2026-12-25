@@ -1,6 +1,6 @@
 /**
  * The browser's port of the beat in the head (`domain/experiments/beat_keeping.py`, the page `tapping`), held
- * to the engine by `simulate.test.ts` over `engine-cases.json`: Wing and Kristofferson's timekeeper and hand,
+ * to the engine by `simulate.test.ts` over `simulate/cases`: Wing and Kristofferson's timekeeper and hand,
  * what the click takes back and what adds up without it, the model's drawn taps, and the reading of the
  * visitor's own. What it leaves out stands in the engine's docstring.
  */

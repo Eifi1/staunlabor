@@ -18,7 +18,7 @@ was not reachable; the page names no fit of his.
 What is measured is the engine's :func:`~staunlabor.domain.experiments.epidemic_sir.run`
 and :func:`~staunlabor.domain.experiments.epidemic_sir.figures`, the numbers
 the page shows through its port (``simulate/epidemic.ts``, held to the engine
-by ``engine-cases.json``). The expected values are the sources' formulas worked
+by ``simulate/cases``). The expected values are the sources' formulas worked
 by hand, the school's numbers written out again.
 """
 

@@ -10,6 +10,7 @@ import { BubblesComputed, BubblesModel, BubblesTrick } from "./bubbles-sections"
 import { ENLARGED, SceneView } from "./bubbles-views";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/bubbles";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
@@ -58,6 +59,7 @@ export function BubblesPage() {
   return (
     <ExhibitFrame
       exhibit="bubbles"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.bubbles.at.column")}</p>

@@ -1,0 +1,210 @@
+{
+  "experiments": {
+    "bandit": {
+      "at": {
+        "machines": "Two machines take a coin each time and give a point for it, or nothing. One pays more often than the other, but nothing says which.",
+        "do": "You have 50 coins. Every one you try with may land in the worse machine. When do you settle?",
+        "private": "This is about points, not money. Your round stays on this page: nothing is stored, nothing is sent."
+      },
+      "view": {
+        "machines": "Two machines, below them every coin put in as a dot, filled where it brought a point",
+        "bill": "Curve: points given away by the length of the test, highest at both ends",
+        "players": "Three lines: points given away by a hundred players each, by the number of coins",
+        "trick": "Three lines: the cost of testing rises, the cost of a wrong pick falls, their sum has a low in between"
+      },
+      "machine": {
+        "name": "Machine {{name}}",
+        "tally": "Points {{points}} / coins {{coins}}",
+        "pays": "pays {{pct}} % of the time"
+      },
+      "round": {
+        "title": "Your 50 coins",
+        "hint": "Put in coin after coin, or let a rule play on. The machines’ chances lie 10 to 35 percentage points apart; at the end they are revealed.",
+        "rule": "Rule that plays on",
+        "rules": {
+          "test": "Test first",
+          "greedy": "Always the better so far",
+          "epsilon": "One in ten at random",
+          "ucb": "With a bonus (UCB1)"
+        },
+        "says": {
+          "test": "First seven coins into each machine, then all the rest into the one with the higher share.",
+          "greedy": "One coin each, then always into the machine with the higher share so far.",
+          "epsilon": "Like “Always the better so far”, but on average one coin in ten goes into a machine drawn at random.",
+          "ucb": "Each machine gets a bonus on top of its share, the larger the fewer coins it has had so far. The coin goes into the one with the larger sum."
+        },
+        "again": "Same round again",
+        "new": "New machines",
+        "put_a": "Into A",
+        "put_b": "Into B",
+        "caption": "In the window the last coin’s result. Filled: a point, empty: nothing. The bar shows the share of coins that brought a point; at the end a stroke marks the true chance.",
+        "status": {
+          "first": "You have {{n}} coins. Which machine pays more often?",
+          "left": "Coins left: {{n}}. Points: {{points}}.",
+          "never": "Machine {{name}} has not been tried yet.",
+          "ahead": "So far machine {{name}} has the higher share; that may still be chance.",
+          "level": "So far both are level.",
+          "over": "All coins are played. Points: {{points}}. Machine {{better}} pays more often: all the coins there would have brought {{best}} points on average. Coins in the worse one: {{wasted}}."
+        }
+      },
+      "play": {
+        "title": "How long to test?",
+        "hint": "Here you know the chances. First equally many coins go into each machine, then all the rest into the one that paid more often. All numbers are averages over every possible round.",
+        "best": "Best test",
+        "caption": "Points given away by the length of the test. The dot is your test, the dashed line the best one.",
+        "status": {
+          "alike": "Both machines pay equally often: there is nothing to give away here.",
+          "none": "No test: the toss picks the machine, and that costs the most.",
+          "all": "All coins go into the test: that costs as much as no test at all.",
+          "best": "This is the best test here: no other gives away less.",
+          "short": "Shorter than the best test: the wrong machine is picked too often.",
+          "long": "Longer than the best test: too many test coins go into the worse machine."
+        },
+        "tries": "Test coins per machine",
+        "tries_hint": "This many coins first go into each of the two machines.",
+        "coins": "Coins in all",
+        "coins_hint": "The test keeps its share of the coins as you change them.",
+        "chance_a": "Machine A pays",
+        "chance_b": "Machine B pays",
+        "chance_hint": "In this many cases out of a hundred a coin brings a point.",
+        "waste": "Points given away",
+        "waste_note": "against the better machine from the start",
+        "testing": "of these while testing",
+        "picking": "of these by a wrong pick",
+        "wrong": "The test picks the wrong one",
+        "points": "Points on average",
+        "best_waste": "Given away by the best test"
+      },
+      "players": {
+        "title": "A hundred players, 10,000 coins",
+        "hint": "Three rules that know neither the chances nor the number of coins play on the two machines you have set above.",
+        "run": "Let a hundred play",
+        "empty": "Nobody has played yet.",
+        "caption": "Points given away on average by a hundred players of each rule. To the right the coins grow tenfold in equal steps. A line that leaves at the top loses still more.",
+        "after": "Points given away after 10,000 coins",
+        "stuck": "Get stuck",
+        "stuck_note": "“Always the better so far”: more than half the coins in the worse machine",
+        "ceiling": "Bound for UCB1",
+        "ceiling_note": "it never gives away more on average",
+        "floor": "Lower limit in the long run",
+        "floor_note": "holds only for very many coins"
+      },
+      "chart": {
+        "axis_tries": "test coins per machine",
+        "axis_waste": "points given away",
+        "axis_coins": "coins",
+        "best": "best test: {{n}}",
+        "sum": "together",
+        "testing": "while testing",
+        "picking": "by a wrong pick"
+      },
+      "model": {
+        "intro": "In mathematics the problem is called the “multi-armed bandit”, after the one-armed bandit, the slot machine’s nickname. What is measured is what one gives away: by how many points one is, on average, behind someone who feeds only the better machine from the start.",
+        "waste": "Every coin in the worse machine gives away, on average, the difference of the two chances.",
+        "test": "Of the test coins, m certainly land in the worse machine. The other N − 2m land there if the test picks the wrong one.",
+        "wrong": "The test errs when the worse machine gives more points in it than the better one. A tie is decided by a toss.",
+        "numbers": "An example: 60 against 40 % and 100 coins. 3 test coins per machine give away 6.6 points, 13 only 4.9; the test then still errs in 15 % of cases. The number need not be exact: from 7 to 21 it costs at most a tenth more than with the best test.",
+        "lasting": "If you know neither the chances nor the number of coins, you cannot work out the best test. But there are rules that never quite stop testing. One of them, UCB1, was studied by Peter Auer, Nicolò Cesa-Bianchi and Paul Fischer in 2002.",
+        "ucb": "Each machine gets a bonus on top of its share so far. It shrinks with every coin the machine gets and grows slowly while it gets none. The next coin goes into the one with the larger sum.",
+        "bounds": "On the right the bound that Auer and his colleagues proved for UCB1. On the left what, by Lai and Robbins (1985), no rule that is good on every machine stays under in the long run. Both sides grow with the logarithm: ten times as many coins cost only a fixed amount more.",
+        "players": "A hundred computed players each, again 60 against 40 %: after 10,000 coins “Always the better so far” has given away 560 points on average, since 28 of 100 got stuck with the worse machine. “One in ten at random” gave away 107, UCB1 61. After 1000 coins, though, UCB1 is still behind, 26 against 17: it tests a lot at first. Whoever knows the chances and tests with the best 50 coins per machine gets by with 13.9 at 1000 coins.",
+        "trials": "The same question arises when two treatments are compared. In 2015 Sofía Villar, Jack Bowden and James Wason simulated a trial with 148 patients in which one treatment helped 30 %, the other 50 %. With a fixed equal split half got the better one, and 81 % of the trials showed the difference. A rule that keeps learning gave 86 % the better one, but only 36 % of the trials showed it. In real trials, they wrote then, little of this theory had yet been used; they also propose a rule meant to show the difference more often. A trial should not only choose well but also prove."
+      },
+      "symbols": {
+        "points": "points",
+        "V": "points given away on average",
+        "gap": "difference of the two chances: how much less a coin brings in the worse machine on average",
+        "pbest": "chance of the better machine to give a point for a coin",
+        "pworse": "chance of the worse machine",
+        "W": "number of coins in the worse machine, on average",
+        "N": "number of all coins",
+        "m": "test coins in each of the two machines",
+        "Pm": "chance that the test picks the worse machine",
+        "X": "points of the better machine in the test",
+        "Y": "points of the worse machine in the test",
+        "Pr": "probability of the event in brackets",
+        "mean": "share of machine j so far: its points divided by its coins",
+        "nj": "coins in machine j so far",
+        "n": "coins so far in all",
+        "index": "sum of share and bonus for machine j",
+        "D": "distance of the two chances after Kullback and Leibler: how fast the machines can be told apart",
+        "bm": "probability of having k points after m coins",
+        "k": "number of points",
+        "p": "chance of the machine"
+      },
+      "computed": {
+        "coin": "Coin by coin the page carries along how probable each number of points of a machine is: either the new coin brings nothing, or a point is added.",
+        "chance": "From this follows the test’s error exactly, for every length up to half the coins; the best test is the one that gives away the fewest points. There is no differential equation. Only your round and the hundred players are drawn at random, by a generator with a fixed seed. So the coins fall the same way when you play the same round again.",
+        "left_out": "Not in the model: chances that change with time, more than two machines, prizes of different sizes and results that come in late. In all these cases other numbers hold."
+      },
+      "sweet": {
+        "trick": "In the model, never testing and testing to the last coin cost the same: both times half the coins land in the worse machine on average. In between, two costs run against each other. Every test coin costs the same, but the first ones reduce the error the most.",
+        "caption": "60 against 40 %, 100 coins: the cost of testing rises, that of a wrong pick falls. Together they are smallest at 13 test coins per machine.",
+        "length": "So how long? Until a further test coin costs more than the error it saves. At 60 against 40 % that is 13 coins per machine if you have 100, and 50 if you have 1000: the more is still to come, the longer testing pays, but a smaller part is enough, 10 instead of 26 %. The more alike the machines, the longer the best test, and the less it brings. At 55 against 50 % and 100 coins it is 17 per machine, and one gives away 2.1 points instead of 2.5. At 90 against 10 %, 3 are enough.",
+        "unknown": "At the machine nobody knows the difference beforehand. That is why good rules never settle entirely: they go on testing, but ever more rarely, and most of all where they still know little.",
+        "secretary": "There every chance comes only once:",
+        "descent": "How a machine learns when every step shows it the way down:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bandit": {
+          "pick": {
+            "title": "Ten test coins per machine: 18.6092 % error",
+            "setting": "60 against 40 %, 100 coins, 10 test coins per machine.",
+            "reads": "The test errs as often as, among 19 votes that each go wrong with 0.4, at least 10 are wrong.",
+            "why": "Checks the test’s error by another way. The page carries two distributions along coin by coin; here a single vote is counted.",
+            "step": "A coin counts as wrong if it brings a point in the worse machine or none in the better one. Both have the chance 0.4, since 1 − 0.6 = 0.4. Among the 20 test coins the majority decides, at a tie the toss. That is as probable as a wrong majority among 19: the twentieth vote can only make or break a tie."
+          },
+          "ends": {
+            "title": "No test: 10 points given away",
+            "setting": "60 against 40 %, 100 coins, no test coin.",
+            "reads": "What is given away is half the difference times the number of coins.",
+            "why": "Checks the left end of the curve. The right one, with 50 test coins per machine, must have the same value.",
+            "step": "Without a test the toss decides whether all 100 coins go into the worse machine. On average that is 50 coins, and each gives away 0.6 − 0.4 = 0.2 points."
+          },
+          "best": {
+            "title": "The best test for 100 coins: 13 per machine",
+            "setting": "60 against 40 %, 100 coins, the best test.",
+            "reads": "Wanted is the test length at which the costs of testing and of a wrong pick are smallest together.",
+            "why": "Checks the page’s answer to its question. By hand all 51 lengths are worked through in fractions.",
+            "step": "Into the costs goes the error as a vote with 2m − 1 votes, as in the first case. Of all lengths from 0 to 50, 13 gives the smallest value."
+          },
+          "bound": {
+            "title": "Bound for UCB1: 369.27 points",
+            "setting": "60 against 40 %, a hundred players with 10,000 coins each.",
+            "reads": "Theorem 1 of Auer, Cesa-Bianchi and Fischer: UCB1 never gives away more on average.",
+            "why": "Checks the page’s bound against the paper’s formula. The hundred players lie far below it, at 61 points."
+          },
+          "floor": {
+            "title": "Lai and Robbins: 22.72 points",
+            "setting": "60 against 40 %, a hundred players with 10,000 coins each.",
+            "reads": "In the long run at least ln n divided by D coins go into the worse machine; each gives away the difference of the chances.",
+            "why": "Checks the page’s lower limit. For 60 against 40 % the formula simplifies to ln 10,000 divided by ln 1.5."
+          },
+          "explorer": {
+            "title": "One in ten at random: at least 100 points",
+            "setting": "60 against 40 %, a hundred players with 10,000 coins each.",
+            "reads": "The random coins alone give away half the rate times the difference times the number of coins.",
+            "why": "Checks the page’s random players against a calculation without chance. They give away 106.7 points. The rest comes from the coins put in before the better machine is found; so 10 % is allowed.",
+            "step": "On average one coin in ten is drawn at random, and half of those hit the worse machine: 500 of 10,000. Each gives away 0.2 points."
+          }
+        }
+      },
+      "symbols": {
+        "bandit_Pm": "chance that the test picks the worse machine",
+        "bandit_m": "test coins in each of the two machines",
+        "bandit_V": "points given away on average",
+        "bandit_gap": "difference of the two chances: how much less a coin brings in the worse machine on average",
+        "bandit_N": "number of all coins",
+        "bandit_D": "distance of the two chances after Kullback and Leibler: how fast the machines can be told apart",
+        "bandit_pbest": "chance of the better machine to give a point for a coin",
+        "bandit_pworse": "chance of the worse machine",
+        "bandit_q": "chance that a test coin goes wrong",
+        "bandit_k": "number of wrong votes",
+        "bandit_n": "number of coins",
+        "bandit_eps": "share of coins put in at random, 0.1"
+      }
+    }
+  }
+}

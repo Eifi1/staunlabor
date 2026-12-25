@@ -1,0 +1,197 @@
+{
+  "experiments": {
+    "hanoi": {
+      "at": {
+        "tower": "Three pegs stand on a board. On the left one lie five discs with holes, by size, the largest at the bottom: a tower.",
+        "least": "The whole tower is to move to another peg, one disc at a time, and a larger disc may never lie on a smaller one. It can be done in 31 moves, not in fewer.",
+        "legend": "Édouard Lucas brought the game out in 1883 with eight discs and made up a legend for it: in a temple at Benares, Brahmins were moving a tower of 64 golden discs, and when they finished, the world would end."
+      },
+      "view_scene": "The three pegs with the discs",
+      "view_counter": "The shortest way as a counter, in binary and in the Gray code",
+      "view_chart": "The time the shortest way takes against the number of discs",
+      "view_trick": "The shortest way in three parts",
+      "peg": "Peg {{peg}}, {{discs}} discs",
+      "play": {
+        "title": "Moving the tower",
+        "hint": "Tap a peg and its top disc lifts; then tap the peg it should go to. Or drag the disc across. Playing shows the shortest way from wherever the tower stands now.",
+        "step": "One move",
+        "caption": "The board from the front, the pegs A, B and C; the smallest disc is number 1. Top left, the moves made and the fewest it takes from the start.",
+        "counter": "Moves {{made}} · at least {{least}}",
+        "discs": "Discs",
+        "discs_hint": "The exhibit has 5, Lucas's game of 1883 had 8. A new number puts the tower back on peg A.",
+        "tempo": "Speed of playing",
+        "tempo_unit": "moves/s",
+        "tempo_hint": "How many moves of the shortest way run each second.",
+        "made_tile": "Moves made",
+        "least_tile": "Fewest, from the start",
+        "left_tile": "Still at least",
+        "left_note": "to peg {{peg}}",
+        "positions_tile": "Positions",
+        "status": {
+          "start": "Tap a peg to lift its top disc.",
+          "empty": "There is no disc on peg {{peg}}.",
+          "larger": "Disc {{disc}} may not go onto disc {{under}}: a larger disc never lies on a smaller one.",
+          "lifted": "Disc {{disc}} is lifted. Which peg should it go to?",
+          "watching": "The shortest way is running: {{left}} moves left to peg {{peg}}.",
+          "on_way": "On the shortest way: move {{step}} of {{least}}, {{left}} left to peg {{peg}}.",
+          "off_way": "Off the shortest way: still at least {{left}} moves to peg {{peg}}.",
+          "solved_least": "Done in {{made}} moves: the shortest way, and there is only this one.",
+          "solved_more": "The tower stands on peg {{peg}} after {{made}} moves; the shortest way from the start takes {{least}}.",
+          "solved": "The tower stands on peg {{peg}} after {{made}} moves."
+        }
+      },
+      "counter": {
+        "binary": "binary",
+        "gray": "Gray",
+        "step": "Step {{step}} of {{least}} of the shortest way",
+        "off": "Off the shortest way: no step",
+        "caption": "The shortest way as a counter: the step the tower stands at, in binary and in the Gray code, a box for each disc, the largest on the left. Ringed is the disc the next move moves: in binary its 0 turns 1 and every 1 to its right turns 0; in the Gray code only its bit changes."
+      },
+      "count": {
+        "title": "How long does a taller tower take?",
+        "hint": "One move a second, no mistakes and no rest.",
+        "discs": "Discs",
+        "discs_hint": "5 at the exhibit, 8 in Lucas's game, 64 in the legend.",
+        "status": "Discs: {{n}}. Moves: {{moves}}. At one move a second: {{time}}.",
+        "units": {
+          "seconds": "s",
+          "minutes": "min",
+          "hours": "h",
+          "days": "days",
+          "years": "years",
+          "billion_years": "billion years"
+        },
+        "beyond": {
+          "minute": "Longer than a minute.",
+          "hour": "Longer than an hour.",
+          "day": "Longer than a day.",
+          "year": "Longer than a year.",
+          "universe": "That is {{times}} times as long as the universe has existed."
+        }
+      },
+      "chart": {
+        "caption": "The time the shortest way takes at one move a second, on a scale of powers of ten: a straight line, since each disc doubles it. Dashed: a minute, an hour, a day, a year and the age of the universe, each with the first tower that takes longer; the dot is the tower set.",
+        "minute": "1 minute: from {{discs}} discs",
+        "hour": "1 hour: from {{discs}}",
+        "day": "1 day: from {{discs}}",
+        "year": "1 year: from {{discs}}",
+        "universe": "Age of the universe: from {{discs}}",
+        "axis_discs": "Discs",
+        "axis_time": "Time"
+      },
+      "trick": {
+        "away": "{{n}} discs to B: {{moves}} moves",
+        "largest": "the largest to C: 1 move",
+        "back": "{{n}} discs onto it: {{moves}} moves",
+        "sum": "{{below}} + 1 + {{below}} = {{least}} moves for {{n}} discs",
+        "caption": "The shortest way in three parts, for the tower played above: the tower over the largest disc moves twice, the largest once."
+      },
+      "sweet": {
+        "trick": "The trick: the largest disc can only move once all the others lie on the third peg; only then is it on top and its target free. So the tower above it must move away entirely and then back entirely, onto it. Each disc added at the bottom thus doubles the moves, and one more is added.",
+        "numbers": "For five discs: 15 moves away, one for the largest, 15 back, 31 in all. For 64 discs it is 18,446,744,073,709,551,615 moves."
+      },
+      "model": {
+        "intro": "A position is which peg each disc lies on; on each peg they lie by size anyway. With n discs there are thus 3ⁿ positions, 243 for five.",
+        "least": "To move the largest disc, the tower of the n − 1 smaller ones must stand on the third peg: it moves away, the largest moves once, it moves back. It cannot be done in fewer moves, and only this one way takes so few.",
+        "least_numbers": "Three discs thus take 7 moves, four 15, five 31, Lucas's eight 255, ten 1023.",
+        "disc_intro": "Which disc moves when is told by the move's number alone, written in binary.",
+        "disc": "At move m the disc moves whose number is one more than the times m can be halved: the place of the lowest 1 in m. Disc k moves 2ⁿ⁻ᵏ times, first at move 2ᵏ⁻¹, then every 2ᵏ moves.",
+        "pegs": "From which peg to which, by bit operations on m and m − 1: so for an odd number of discs; for an even one pegs 1 and 2 swap.",
+        "position": "Where disc k lies after m moves: it has moved this many times, each time one peg on round the circle, the largest backwards (from A to C), each smaller one the other way from the one below it.",
+        "disc_numbers": "With five discs the smallest moves every other move, 16 of 31, the largest just once, at move 16. At move 216 of eight discs, 11011000 in binary, disc 4 moves from C to B.",
+        "gray": "In the Gray code only one bit changes from one number to the next: exactly that of the disc that moves.",
+        "anywhere_intro": "From every position there is exactly one shortest way to a whole tower on a chosen peg. Its length follows from the largest disc down:",
+        "anywhere": "If disc k already lies on its target z, it needs nothing. Otherwise it moves once, and the smaller discs move to the third peg before and onto it after: 2ᵏ⁻¹ moves, and the smaller discs' target is the third peg. The page takes the nearer of the two targets B and C.",
+        "anywhere_numbers": "With the smallest disc on C, the second and the largest on B, the third and the fourth on A, it is 13 moves to the tower on B and 18 to C.",
+        "time": "At one move a second the shortest way takes 2ⁿ − 1 seconds; a year has 365.25 days, the universe is 13.787 billion years old.",
+        "time_numbers": "Eight discs take 4.25 minutes, “more than four”, as Lucas wrote. 64 discs take 584.5 billion years, 42.4 times as long as the universe has existed. Already with 59 discs it would take longer."
+      },
+      "computed": {
+        "system": "Nothing is integrated here and nothing is random: the page keeps each disc's peg and counts whole moves. A move is allowed when the lifted disc goes onto an empty peg or onto a larger disc.",
+        "step": "A position lies on the shortest way from the start when the moves back to the start and the moves on to the target Z add up to 2ⁿ − 1; the way has then come as far as it is back to the start. With five discs 32 of the 243 positions lie on it.",
+        "solved": "Playing takes, on each beat, the first move of the shortest way from the position the tower stands in, even in the middle of an attempt of your own. 2⁶⁴ − 1 has more digits than a floating-point number keeps: the page counts moves with whole numbers of any length.",
+        "left_out": "Left out are the hands: a move takes one second here. Variants with more pegs, or with moves only between neighbours, the page does not compute."
+      },
+      "symbols": {
+        "T": "fewest moves for n discs",
+        "n": "number of discs",
+        "m": "number of the move on the shortest way",
+        "k": "disc, 1 the smallest",
+        "nu": "how many times m can be halved",
+        "Nk": "how often disc k moves",
+        "x": "peg the disc leaves: 0 = A, 1 = B, 2 = C",
+        "y": "peg it goes to",
+        "bits": "bitwise and, bitwise or",
+        "pk": "peg of disc k after m moves; minus where n − k is even",
+        "floor": "rounded down to a whole number",
+        "g": "Gray code of m",
+        "xor": "bitwise exclusive or",
+        "L": "fewest moves bringing discs 1 to k onto peg z",
+        "pk_now": "peg disc k lies on",
+        "z": "target of discs 1 to k",
+        "tn": "time for the shortest way, one move a second",
+        "a": "a Julian year",
+        "AU": "age of the universe",
+        "p": "position: each disc's peg",
+        "s": "step on the shortest way",
+        "Lp": "fewest moves from p to the whole tower on peg X",
+        "Z": "target: the nearer of pegs B and C"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hanoi": {
+          "five": {
+            "title": "Five discs: 31 moves",
+            "setting": "The page's tower: five discs on peg A.",
+            "reads": "With each disc more the number of moves doubles, plus one: two discs take 3, three 7, four 15, five 31. For n discs it is at least 2ⁿ − 1.",
+            "why": "Checks the fewest moves the page names. By hand, with Lucas's rule: 1, 2 · 1 + 1 = 3, 7, 15, 31."
+          },
+          "four_discs": {
+            "title": "Four discs, move by move: 15 of 15",
+            "setting": "Four discs on peg A.",
+            "reads": "Four discs take 15 moves: disc 1 from A to B, disc 2 from A to C, disc 1 from B to C, disc 3 from A to B, and so on to disc 1 from B to C.",
+            "why": "Checks the way playing shows: each of the 15 moves the page makes from the start is the listed one."
+          },
+          "move_216": {
+            "title": "Move 216 of eight discs: all eight in place",
+            "setting": "Eight discs, 216 moves of the shortest way made.",
+            "reads": "216 is 11011000 in binary, and bit by bit this says where each disc lies: 8 and 7 on the target peg, 6, 3, 2 and 1 on the start peg, 5 and 4 on the middle one.",
+            "why": "Checks how the page finds a position from the move's number alone: all eight discs lie where the worked example puts them. Move 216 itself moves disc 4 from the target peg to the middle one."
+          },
+          "lucas_eight": {
+            "title": "Lucas's eight discs: more than four minutes",
+            "setting": "Eight discs, one move a second.",
+            "reads": "At one move a second a tower of eight discs takes more than four minutes.",
+            "why": "Checks the time the page names. By hand: 255 moves, 255 s, 4.25 minutes."
+          },
+          "brahma": {
+            "title": "64 discs: 585 billion years",
+            "setting": "64 discs, one move a second.",
+            "reads": "At one move a second the 64 discs take at least 2⁶⁴ − 1 seconds or 585 billion years, roughly 42 times the age of the universe.",
+            "why": "Checks the legend's time. By hand: 18,446,744,073,709,551,615 s divided by 365.25 · 86,400 s are 584.5 billion years. Lucas wrote in 1883 “more than five billion centuries”."
+          },
+          "anywhere": {
+            "title": "From a mixed position: 13 moves left",
+            "setting": "Disc 1 on C, discs 2 and 5 on B, 3 and 4 on A.",
+            "reads": "From every position there is exactly one shortest way to bring all the discs onto one of the three pegs. Before the bottom disc of a tower can move, all the discs above it must lie on the intermediate peg.",
+            "why": "Checks the moves the page calls “still at least” against a search that goes through all 243 positions move by move from this one: 13 moves to the tower on B, 18 to C.",
+            "step": "No source gives the number as a formula. From the largest disc down: if it already lies on the target, it needs nothing. Otherwise it moves once, and the smaller discs must go to the third peg before and onto it after: 2ᵏ⁻¹ moves for disc k, and their target is then the third peg."
+          }
+        }
+      },
+      "symbols": {
+        "hanoi_T": "fewest moves for n discs",
+        "hanoi_n": "number of discs",
+        "hanoi_m": "number of the move on the shortest way",
+        "hanoi_k": "disc that moves at move m, 1 the smallest",
+        "hanoi_nu": "how many times m can be halved",
+        "hanoi_t": "time, one move a second",
+        "hanoi_a": "a Julian year, 365.25 days",
+        "hanoi_L": "fewest moves bringing discs 1 to k onto peg z",
+        "hanoi_pk": "peg disc k lies on: 0 = A, 1 = B, 2 = C",
+        "hanoi_z": "target of discs 1 to k"
+      }
+    }
+  }
+}

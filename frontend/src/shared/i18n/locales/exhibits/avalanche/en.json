@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "avalanche": {
+      "at": {
+        "slab": "A slab of snow lies on a slope: bonded snow on a thin, weak layer. It can lie like that for weeks. Then a small load is enough, a person on skis for instance, and a crack runs through the layer.",
+        "try": "You choose how steep the slope is and how thick the slab, and let the layer crack. Does the snow stay, or does it go?",
+        "sober": "Avalanches kill: in Switzerland 24 people a year on average since 1936/37, 21 over the last 20 years (as of 2026). This page shows a model. It is no basis for a decision in the mountains; for that there are the avalanche bulletin and proper training:"
+      },
+      "view_scene": "A slope in section with the slab of snow on its weak layer, and as bars the pull down the slope and what holds it",
+      "view_chart": "The avalanche's speed along its way",
+      "view_trick": "How quickly a slab on a cracked layer gathers speed, over the slope's angle",
+      "play": {
+        "title": "Let the layer crack",
+        "hint": "Let the weak layer crack. Compare 29 with 31 degrees.",
+        "gentle": "At 29°",
+        "steep": "At 31°",
+        "big": "Large avalanche",
+        "slope": "Slope angle",
+        "slope_hint": "The mark stands at 30 degrees.",
+        "slab": "Thickness of the slab",
+        "slab_hint": "Measured square to the slope. Slabs set off by people were half a metre thick on average where they broke.",
+        "friction": "Friction after the crack",
+        "friction_hint": "The friction coefficient of the cracked layer. In 34 field tests it lay between 0.52 and 0.68, on average at 0.57 (mark).",
+        "size": "Friction on the way",
+        "small": "small avalanche",
+        "large": "large avalanche",
+        "caption": "Lengths and angles are to scale, the snow is drawn thicker. The line under the slab is the weak layer; once it cracks, the bond is gone and only friction still holds.",
+        "rest_tile": "Friction alone holds up to",
+        "holds_tile": "Hold to pull before the crack",
+        "start_tile": "Acceleration at the start",
+        "top_tile": "Highest speed",
+        "end_tile": "On an endless slope",
+        "beyond_tile": "Way beyond the slope's foot",
+        "status": {
+          "ready": "The layer holds: bond and friction together are {{n}} times the pull. Let it crack.",
+          "weak": "The pull is greater than bond and friction together: in the model this layer cracks by itself.",
+          "cracking": "The crack runs through the layer: the bond is gone, the friction remains.",
+          "stays": "The slab sinks a little and stays: the slope has {{slope}}°, and friction alone holds up to {{rest}}°.",
+          "slides": "{{v}} km/h. The slope is steeper than {{rest}}°: friction alone does not hold the slab.",
+          "landed": "After {{t}} s the avalanche stands still, {{m}} m beyond the slope's foot. It reached {{v}} km/h."
+        }
+      },
+      "scene": {
+        "pull": "Pull down the slope {{kpa}} kPa",
+        "grip": "Friction {{kpa}} kPa",
+        "glue": "Bond {{kpa}} kPa"
+      },
+      "film": {
+        "faster": "Time lapse: {{k}} times faster",
+        "slower": "Slow motion: {{k}} times slower"
+      },
+      "chart": {
+        "axis_way": "the avalanche's way in m",
+        "axis_speed": "speed in km/h",
+        "foot": "foot of the slope",
+        "end": "on an endless slope",
+        "stays": "The slab stays.",
+        "caption": "How fast the snow is at each place. Dashed, the speed it would keep on an endless slope; dotted, the slope's foot, from which the ground gets flatter."
+      },
+      "trick": {
+        "axis_slope": "slope angle",
+        "axis_start": "acceleration after the crack in m/s²",
+        "slides": "goes",
+        "stays": "stays",
+        "half": "half of those set off",
+        "loose": "loose powder: from about 40°",
+        "caption": "Above the zero line the slab goes, below it stays. The band is the friction measured, the line its mean, the ring your slope. The bar: half of 617 avalanches that people set off in Switzerland lay between 36 and 40 degrees; the stroke is their median, 38 degrees."
+      },
+      "model": {
+        "intro": "The model takes the slope as an inclined plane, the slab as one single plate on it, and between them a thin, weak layer.",
+        "forces": "The slab's weight, split in two: one part pulls down the slope, the other presses the slab onto the layer. The steeper the slope, the larger the first and the smaller the second.",
+        "glued": "While the layer is whole, two things hold: the bond between its grains of ice, and friction, which grows with the pressure.",
+        "glued_numbers": "For the page's slab, 0.5 m thick at 38 degrees, bond and friction together are 2.4 times the pull. With 2 m of snow at 45 degrees they no longer suffice in the model. The bond of 1 kPa is an example; real layers differ widely, even on one slope.",
+        "cracked": "After the crack there is no bond any more. Weight, thickness and density cancel out: all that counts is whether the slope is steeper than the angle of friction.",
+        "cracked_numbers": "In 34 field tests Alec van Herwijnen and Joachim Heierli filmed blocks of snow sliding off, or coming to rest, after the crack. The friction coefficient lay between 0.52 and 0.68; those are angles from 27.5 to 34.2 degrees, on average 29.7 degrees.",
+        "run_intro": "Once the slab goes, it soon breaks into lumps. The page lets it slide as a plate for 20 m; from there on it computes flowing snow, by the approach of the Swiss engineer Adolf Voellmy from 1955.",
+        "start": "What is left of gravity's acceleration once friction is taken off. By this formula the researchers read the friction coefficient from their films.",
+        "flow": "The resistance of the flowing snow, as a share of its weight: a dry friction, and a part that grows with the square of the speed.",
+        "end": "Once the resistance equals the pull, the avalanche gets no faster. Snow four times as thick gets twice as fast.",
+        "run_numbers": "The page's slab reaches 50 km/h this way and stands still after 25 s, 50 m beyond the slope's foot. With 2 m of snow and a large avalanche's friction it is 100 km/h after 12 s, and 104 at most. For large dry avalanches researchers at SLF, the Swiss avalanche institute, give 50 to 200 km/h. Powder avalanches, which this model does not know, reach 300 km/h according to SLF."
+      },
+      "computed": {
+        "system": "The avalanche's way follows from two first-order differential equations, one for the speed and one for the distance. The slope is 200 m long; then it flattens evenly over 50 m until it is level.",
+        "motion": "The snow speeds up while the slope is steep enough, and on the flat both resistances slow it down until it stands still.",
+        "solved": "The first 20 m are a motion of constant acceleration and stand there as a formula. After that the browser uses the method of Runge and Kutta in steps of a twentieth of a second, until the speed is zero.",
+        "left_out": "Left out: how the crack begins and how far it runs; that the slab is also held at its sides and its top; snow the avalanche takes along or leaves behind; its powder cloud; hollows, trees and rocks. The slope's length and the 20 m are the page's own assumptions. The friction values on the way are fitted to how far real avalanches ran, not predicted."
+      },
+      "sweet": {
+        "trick": "The crack takes the slab's bond away, and friction is what remains. Friction and pull both grow with the weight. So after the crack it no longer matters how thick or heavy the slab is: all that counts is whether the slope is steeper than the cracked layer's angle of friction.",
+        "numbers": "For the mean friction coefficient the limit lies at 29.7 degrees. At 29 degrees the slab only sinks a little, often with a dull \"whumpf\"; at 31 degrees it goes, slowly at first, then at up to 41 km/h.",
+        "steeper": "Upwards this model knows no limit. Real slopes rather do: loose powder snow runs off by itself from about 40 degrees, in small portions. That is probably one reason why very steep slopes less often carry a thick slab. Then there is where people go: the avalanches counted here are those they set off themselves.",
+        "real": "The 30 degrees are no guarantee. In an older study of 205 slab avalanches the snow broke from 25 degrees on, wet snow can go on gentler slopes still, and a crack that begins on the flat can release the steep slope above."
+      },
+      "symbols": {
+        "tau": "pull of the slab down the slope, per area",
+        "sigma": "pressure of the slab on the layer",
+        "rho": "density of the snow, 200 kg/m³",
+        "g": "acceleration of gravity, 9.81 m/s²",
+        "h": "thickness of the slab, square to the slope",
+        "psi": "slope angle",
+        "c": "bond of the whole layer, 1,000 Pa",
+        "mu": "friction coefficient of the layer, 0.57 on average",
+        "a": "acceleration of the slab after the crack",
+        "Sf": "resistance divided by weight",
+        "muf": "friction coefficient of the flowing snow, 0.300 for small and 0.155 for large avalanches",
+        "v": "speed",
+        "xi": "coefficient for the roughness of the ground, 1,000 m/s²",
+        "vend": "speed on an endless slope",
+        "s": "distance along the ground",
+        "t": "time",
+        "psis": "angle of the ground at the place s"
+      }
+    },
+    "checks": {
+      "cases": {
+        "avalanche": {
+          "rest": {
+            "title": "The limit on average: close to 30 degrees",
+            "setting": "A slope of 30 degrees, the mean friction coefficient 0.57.",
+            "reads": "The friction of the cracked layer is about 0.6 times the pressure, which is a friction angle close to 30 degrees. So the smallest angle for an avalanche does not depend on the layer's strength but on this friction. For slab avalanches SLF gives at least 30 degrees.",
+            "why": "Checks the page's answer. By hand: arctan 0.57 = 29.7 degrees. At 30 degrees the slab only just goes, very slowly."
+          },
+          "roughest": {
+            "title": "The roughest layer measured: 34 degrees",
+            "setting": "A slope of 34 degrees, the highest friction coefficient, 0.68.",
+            "reads": "The friction coefficients measured ran from 0.52 to 0.68, which is angles from 28 to 34 degrees. Just below the friction angle a crack gives a \"whumpf\", just above it an avalanche.",
+            "why": "Checks the upper end: arctan 0.68 = 34.2 degrees. At 34 degrees this slab just stays, while the average one goes from 29.7 degrees on."
+          },
+          "start": {
+            "title": "The slab sets off: 1.63 m/s²",
+            "setting": "The page's slab at 38 degrees, right after the crack.",
+            "reads": "The slab's acceleration is a = g·(sin θ − μ·cos θ), θ being the slope angle.",
+            "why": "Checks how the snow sets off. By hand: 9.81 · (0.6157 − 0.57 · 0.7880) = 1.63 m/s², a sixth of free fall."
+          },
+          "intact": {
+            "title": "Before the crack: 2.39 times as much hold as pull",
+            "setting": "The page's slab, 0.5 m thick at 38 degrees, the layer still whole.",
+            "reads": "The shear strength of the weak layer is τp = c + μ·σn, with the pressure σn = ρ·g·h·cos θ; the slab's pull is τg = ρ·g·h·sin θ. h is measured square to the slope.",
+            "why": "Checks that the slab stays without a crack. By hand: (1000 + 0.57 · 773) / 604 = 2.39."
+          },
+          "foot": {
+            "title": "At the slope's foot: 13.8 m/s",
+            "setting": "The page's slab at 38 degrees, with a small avalanche's friction.",
+            "reads": "The resistance of a Voellmy fluid is Sf = μ·cos ψ + U²/(ξ·h), what drives it S0 = sin ψ. The Swiss guidelines take μ = 0.300 for small and 0.155 for large avalanches; their model was run with ξ = 1000 m/s².",
+            "why": "Checks the step-by-step computation against the exact solution: 13.8 m/s, 50 km/h. None of the sources has a measured speed of such an avalanche.",
+            "step": "One step from the source: on an even slope the equation is linear in v². After the first 20 m, v² approaches its final value ξ·h·(sin ψ − μ·cos ψ) as an exponential of the distance."
+          },
+          "thicker": {
+            "title": "Four times as thick, twice as fast",
+            "setting": "A slab of 2 m instead of 0.5 m at 38 degrees, on an endless slope.",
+            "reads": "The speed at the end of the slope grows with the square root of the fracture height: U ∝ √h0.",
+            "why": "Checks what the thickness does on the way: √(2/0.5) = 2, so 99 instead of 50 km/h. Whether the slab goes, it does not change."
+          }
+        }
+      },
+      "symbols": {
+        "avalanche_rest": "angle up to which friction alone holds",
+        "avalanche_mu": "friction coefficient of the cracked layer",
+        "avalanche_a": "acceleration of the slab after the crack",
+        "avalanche_psi": "slope angle",
+        "avalanche_n": "hold divided by pull",
+        "avalanche_c": "bond of the whole layer",
+        "avalanche_rho": "density of the snow",
+        "avalanche_h": "thickness of the slab, square to the slope",
+        "avalanche_v": "speed at the slope's foot",
+        "avalanche_vend": "speed on an endless slope",
+        "avalanche_v1": "speed after the first 20 m",
+        "avalanche_muf": "friction coefficient of the flowing snow",
+        "avalanche_xi": "coefficient for the roughness of the ground",
+        "avalanche_s": "distance from breaking up to the slope's foot",
+        "avalanche_ratio": "ratio of the two speeds",
+        "avalanche_g": "acceleration of gravity, 9.81"
+      }
+    }
+  }
+}

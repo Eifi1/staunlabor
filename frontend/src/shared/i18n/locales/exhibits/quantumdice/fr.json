@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "quantumdice": {
+      "at": {
+        "sources": "Une suite de zéros et de uns naît, bit après bit. Vous choisissez d’où elle vient : d’une règle calculée par un ordinateur, de photons isolés sur un miroir semi-transparent ou des chiffres de π.",
+        "machine": "Avant chaque bit, une machine parie sur ce qui vient. Elle connaît la règle et sait combien il y a de graines, rien de plus. Après chaque bit, elle raye toutes les graines qui ne conviennent pas. C’est vous qui réglez la graine secrète.",
+        "stand_in": "Aucun photon ne vole dans un ordinateur. Les photons de cette page sont imités par un second générateur calculé, avec les probabilités de la théorie quantique. La page montre donc ce que dit la théorie, elle ne le prouve pas."
+      },
+      "view_scene": "D’où viennent les bits, les graines qui conviennent encore, les derniers bits et les paris de la machine",
+      "view_bets": "Part des paris gagnés selon le nombre de bits",
+      "view_pairs": "Bits par paires et ce qui reste de chaque paire",
+      "view_times": "Combien de temps il faut pour essayer toutes les graines",
+      "scene": {
+        "fitting": "Graines qui conviennent",
+        "only": "graine {{seed}}",
+        "none": "aucune ne convient",
+        "fell": "Tombé",
+        "bit": "Bit {{n}}",
+        "bet": "Pari de la machine",
+        "caption_computer": "L’ordinateur calcule chaque nombre à partir du précédent et donne 1 s’il se trouve dans la moitié supérieure. Plein : pari gagné. Tirets : perdu. La barre raccourcit d’autant à chaque division par deux.",
+        "caption_photon": "Chaque photon traverse le miroir (1) ou est renvoyé (0). Plein : pari gagné. Tirets : perdu. La barre raccourcit d’autant à chaque division par deux.",
+        "caption_pi": "Les chiffres de π en base deux, l’un après l’autre. Plein : pari gagné. Tirets : perdu. La barre raccourcit d’autant à chaque division par deux."
+      },
+      "bets": {
+        "axis": "Bits",
+        "caption": "Part des paris gagnés depuis le premier bit. Deviner au hasard donne 50 % à la longue."
+      },
+      "times": {
+        "bits": "{{n}} bits",
+        "years": "{{years}} ans"
+      },
+      "bent": {
+        "title": "Le miroir inégal",
+        "hint": "{{n}} photons sur un miroir qui ne laisse pas passer exactement la moitié. L’astuce de John von Neumann rend équilibrés leurs bits inégaux.",
+        "caption": "Les 16 premières paires. 01 et 10 viennent aussi souvent : leur premier bit reste. 00 et 11 sont écartées.",
+        "through": "Le miroir laisse passer",
+        "raw": "Uns avant",
+        "clean": "Uns après",
+        "kept": "Bits qui restent",
+        "passed": "Test d’égalité : réussi (P à partir de {{level}})",
+        "failed": "Test d’égalité : échoué (P sous {{level}})"
+      },
+      "play": {
+        "title": "Parier sur le bit suivant",
+        "hint": "Laissez venir les bits et regardez la machine parier. Remplacez ensuite l’ordinateur par le photon.",
+        "source": "D’où viennent les bits",
+        "sources": {
+          "computer": "Ordinateur",
+          "photon": "Photon",
+          "pi": "π"
+        },
+        "other_photons": "D’autres photons",
+        "seed": "Votre graine secrète",
+        "seed_hint": "L’ordinateur commence à calculer avec ce nombre. La même graine donne toujours la même suite.",
+        "seed_bits": "Longueur de la graine",
+        "seed_bits_hint": "Avec k bits, il y a 2ᵏ graines : 65 536 pour 16 bits. La machine les essaie toutes. Le repère à 15 : autant de clés qu’en a laissé une erreur dans Debian.",
+        "bits": "Bits jusqu’ici",
+        "one": "Un bit de plus",
+        "status": {
+          "start": "La machine commence avec {{seeds}} graines possibles.",
+          "many": "Après le bit {{n}}, {{left}} graines conviennent encore.",
+          "one": "Après le bit {{n}}, seule la graine {{seed}} convient encore. La machine parie sur elle.",
+          "none": "Après le bit {{n}}, aucune graine ne convient. Il ne reste à la machine qu’à deviner.",
+          "won": "Depuis le bit {{from}}, elle a gagné {{won}} paris sur {{counted}}."
+        }
+      },
+      "figures": {
+        "won": "Paris gagnés",
+        "usual": "Bits jusqu’à ce qu’une graine reste, avec l’ordinateur, en moyenne",
+        "ones": "Uns",
+        "frequency": "Valeur P : autant des deux ?",
+        "runs": "Valeur P : assez de changements ?",
+        "too_short": "seulement dès {{n}} bits",
+        "failed": "échoué, sous {{level}}",
+        "passed": "réussi, à partir de {{level}}",
+        "from": "compté dès le bit {{n}}"
+      },
+      "model": {
+        "answer": "Le vrai hasard existe-t-il ? Selon la lecture habituelle de la théorie quantique, oui. Le chemin que prend un photon isolé sur un miroir semi-transparent n’est, d’après elle, fixé nulle part à l’avance. Aucune suite de nombres ne peut le prouver. Le hasard ordinaire d’un ordinateur, lui, est calculé : qui connaît la règle et la graine connaît chaque bit d’avance.",
+        "generator": "La règle de Park et Miller (1988) : chaque nombre est le précédent multiplié par 16 807, dont on garde le reste de la division par m. Le bit vaut 1 si le nombre se trouve dans la moitié supérieure. X₀ est la graine ; le premier bit vient de X₂, car X₁ est toujours petit pour les petites graines.",
+        "left": "Une mauvaise graine survit à chaque bit avec une probabilité d’environ ½. Voilà combien de graines conviennent encore en moyenne après n bits. Avec la graine 1905, il y en a 273 après 8 bits, et après 18 seulement la bonne.",
+        "usual": "Voilà combien de bits il faut en moyenne pour que la bonne reste seule : 17,3 pour une longueur de 16 bits. Après 33 bits au plus tard, chacune des 65 536 graines est trouvée, et la machine gagne tous les paris suivants.",
+        "photon": "Sur le miroir semi-transparent, il n’y a pas de graine à trouver. Avec les premiers photons de cette page, il en reste une par hasard après le bit 18, et aucune après le bit 21. Dès le bit 34, la machine gagne 80 paris sur 167, environ la moitié. Le photon isolé ne se prédit pas, le motif de beaucoup d’entre eux, si :",
+        "independent": "Ce que dit la théorie quantique d’un miroir qui laisse passer exactement la moitié : toute suite de n bits est aussi probable. Ce qui est tombé avant ne dit rien du bit suivant. C’est pourquoi aucune façon de parier n’aide.",
+        "bell": "L’interprétation n’est pas tranchée. Dans celle de de Broglie et Bohm, tout est fixé, et pourtant les mêmes fréquences en sortent ; le photon n’y est pas plus prévisible, car son point de départ exact reste inconnu. Que les particules portent simplement en elles des réponses toutes faites, c’est ce que contredisent des expériences avec des paires intriquées :",
+        "tests": "Des tests examinent si une suite a l’air aléatoire. La page calcule deux des quinze tests du NIST, un organisme américain. Une valeur P sous 0,01 signifie échoué. Cela arrive aussi à une suite parfaitement aléatoire, environ une fois sur cent.",
+        "frequency": "Le premier test : y a-t-il à peu près autant de uns que de zéros ? P₁ est la probabilité qu’une suite aléatoire soit au moins aussi inégale.",
+        "runs": "Le second test : la suite change-t-elle à peu près aussi souvent qu’elle le devrait ? 0101… change trop souvent, 0000…1111 trop rarement.",
+        "pi": "Les cent premiers chiffres de π réussissent les deux tests, bien que chacun soit fixé. Après deux cents chiffres, π échoue au premier : il n’y a que 80 uns. Un test réussi ne prouve donc pas le hasard, et un test échoué ne le réfute pas. Les suites que les gens inventent se trahissent plus facilement :"
+      },
+      "computed": {
+        "machine": "La machine calcule avec toutes les graines à la fois, compare chaque bit et garde celles qui conviennent. Elle parie ce que dit la majorité ; si plus aucune ne convient, elle mise à nouveau sur le dernier bit. On compte dès le bit 34.",
+        "photons": "Les photons sont imités par le générateur Mulberry32. Lui aussi a une graine. La machine ne la trouve pas, simplement parce qu’elle cherche avec une autre règle.",
+        "pairs": "Sur le miroir inégal, 01 et 10 sont aussi probables tant que les photons sont indépendants. C’est pourquoi le premier bit de ces paires est équilibré. À 70 %, il reste en moyenne 42 paires sur 100, et autant de bits. Avec le meilleur miroir, à 50 %, c’est la moitié des paires, un quart des bits.",
+        "left_out": "Hors du modèle : photons perdus, clics sans photon et pause d’un détecteur après chaque clic. Ils rendent les bits des appareils réels inégaux ou dépendants les uns des autres. Les générateurs avec lesquels les ordinateurs protègent des secrets sont aussi bien plus solides que celui d’ici."
+      },
+      "sweet": {
+        "trick": "Le hasard calculé ne se trahit pas par son allure. Il n’y a qu’autant de suites que de graines, et chaque bit en raye environ la moitié. Deux fois plus de graines ne coûtent donc à la machine qu’un bit de plus. Ce qui la freine vraiment, c’est le temps de les essayer.",
+        "caption": "Toutes les graines essayées une fois, en supposant un milliard par seconde. La barre est la longueur de la graine, le temps est à côté. Cela ne vaut que si le générateur ne permet aucun raccourci.",
+        "debian": "Trop peu de graines, c’est vraiment arrivé : une modification du programme OpenSSL dans Debian Linux n’a laissé que 32 768 clés privées différentes, autant qu’en donnent 15 bits. Elle figurait dans la version de septembre 2006."
+      },
+      "symbols": {
+        "X": "nombre i du générateur ; X₀ est la graine",
+        "b": "bit numéro i, 0 ou 1",
+        "m": "nombre par lequel on divise, 2 147 483 647",
+        "R": "graines qui conviennent après n bits, en moyenne",
+        "k": "longueur de la graine en bits",
+        "n": "nombre de bits",
+        "N": "bits jusqu’à ce que seule la bonne graine convienne, en moyenne",
+        "P": "probabilité d’exactement cette suite",
+        "PF": "valeur P du premier test",
+        "PV": "valeur P du second test",
+        "S": "uns moins zéros",
+        "V": "tronçons de bits égaux",
+        "h": "part des uns",
+        "erfc": "aire sous les deux queues de la courbe en cloche (fonction d’erreur complémentaire)",
+        "p": "part que laisse passer le miroir",
+        "q": "part des paires qui donnent un bit"
+      }
+    },
+    "checks": {
+      "cases": {
+        "quantumdice": {
+          "minstd": {
+            "title": "Le dix-millième nombre",
+            "setting": "Graine 1, dix mille pas de la règle.",
+            "reads": "La norme C++ exige de ce générateur le nombre 1 043 618 065.",
+            "why": "Vérifie pas à pas la règle de l’ordinateur."
+          },
+          "frequency": {
+            "title": "Uns et zéros dans π",
+            "setting": "Les 100 premiers chiffres binaires de π, comme dans l’exemple du NIST.",
+            "reads": "NIST : 42 uns, S = −16, valeur P 0,109599.",
+            "why": "Vérifie le premier test sur l’exemple calculé de l’organisme qui le décrit."
+          },
+          "runs": {
+            "title": "Changements dans les chiffres de π",
+            "setting": "Les mêmes 100 chiffres binaires de π.",
+            "reads": "NIST : 52 tronçons, valeur P 0,500798.",
+            "why": "Vérifie le second test sur l’exemple calculé de l’organisme."
+          },
+          "alone": {
+            "title": "Quand la graine est trouvée",
+            "setting": "Graines de 12 bits, une sur seize des 4096 comme secret.",
+            "reads": "La somme donne 13,33 bits en moyenne.",
+            "why": "Vérifie que chaque bit raye environ la moitié des graines.",
+            "step": "Chacune des 4095 mauvaises graines survit à un bit avec une probabilité de ½. Après n bits, il n’en reste donc aucune avec la probabilité (1 − 2⁻ⁿ) puissance 4095. Les probabilités contraires pour n = 0, 1, 2 … additionnées donnent le nombre moyen de bits."
+          },
+          "kept": {
+            "title": "Ce que laisse l’astuce",
+            "setting": "Un miroir qui laisse passer 70 %, cent fois 1000 paires.",
+            "reads": "Wikipédia : la part p² + (1 − p)² des paires est écartée, ici 0,58. Il reste 0,42.",
+            "why": "Vérifie le rendement de l’astuce de John von Neumann."
+          },
+          "half": {
+            "title": "Paris sur le photon",
+            "setting": "Miroir semi-transparent, cent suites de 200 photons.",
+            "reads": "La moitié des paris est gagnée.",
+            "why": "Vérifie que rayer des graines ne sert à rien avec le photon.",
+            "step": "Chaque photon choisit avec une probabilité de ½, indépendamment de tout ce qui précède. Un pari sur 1 gagne donc avec ½, un pari sur 0 aussi, quelle que soit la fréquence de chacun."
+          }
+        }
+      },
+      "symbols": {
+        "quantumdice_X": "nombre i du générateur ; X₀ est la graine",
+        "quantumdice_P1": "valeur P du premier test",
+        "quantumdice_P2": "valeur P du second test",
+        "quantumdice_n": "nombre de bits",
+        "quantumdice_S": "uns moins zéros",
+        "quantumdice_erfc": "aire sous les deux queues de la courbe en cloche (fonction d’erreur complémentaire)",
+        "quantumdice_V": "tronçons de bits égaux",
+        "quantumdice_h": "part des uns",
+        "quantumdice_N": "bits jusqu’à ce que seule la bonne graine convienne, en moyenne",
+        "quantumdice_p": "part que laisse passer le miroir",
+        "quantumdice_q": "part des paires qui donnent un bit",
+        "quantumdice_w": "part des paris gagnés",
+        "quantumdice_g": "part des paris sur 1"
+      }
+    }
+  }
+}

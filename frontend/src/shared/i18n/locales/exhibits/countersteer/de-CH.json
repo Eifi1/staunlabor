@@ -1,0 +1,190 @@
+{
+  "experiments": {
+    "countersteer": {
+      "at": {
+        "ride": "Ein Motorrad rollt geradeaus und soll in eine Rechtskurve. Dafür muss es sich nach rechts neigen; aufrecht würde es in der Kurve nach aussen kippen. Aber was neigt es? Die Strasse fasst es nur an den Reifen an.",
+        "play": "Hier drücken Sie am Lenker, nach links oder nach rechts, und schauen zu, was Neigung und Lenker tun. Probieren Sie auch den direkten Weg und zwingen Sie den Lenker sofort in die Kurve. Das ist ein Rechenmodell, keine Fahranleitung."
+      },
+      "view_scene": "Die Maschine von hinten mit ihrer Neigung, daneben von oben mit dem Lenkerwinkel und dem Druck der Hände",
+      "view_chart": "Neigung, Lenkerwinkel und Druck der Hände über den letzten Sekunden",
+      "view_aside": "Wie weit Räder und Schwerpunkt nach einem Druck nach links zur Seite laufen",
+      "scene": {
+        "lean": "Neigung",
+        "bars": "Lenker",
+        "hands": "Hände",
+        "right": "rechts",
+        "left": "links",
+        "behind": "von hinten",
+        "above": "von oben, Winkel {{times}}-fach"
+      },
+      "chart": {
+        "lean": "Neigung bis ±{{most}}°, oben ist rechts",
+        "bars": "Lenker bis ±{{most}}°, gestrichelt die Hände, oben ist rechts",
+        "caption": "Acht Sekunden der Fahrt. Nach einem Druck nach links schlägt der Lenker erst nach links aus. Dann dreht er nach rechts, während die Hände noch nach links drücken."
+      },
+      "aside": {
+        "weight": "Schwerpunkt",
+        "wheels": "Räder",
+        "up": "cm neben der alten Linie, über null ist rechts",
+        "along": "Sekunden nach Beginn des Drucks",
+        "caption": "Motorrad bei 72 km/h, Druck nach links mit 12.7 N·m. Die Räder laufen 2.3 cm nach links. Der Schwerpunkt macht das nicht mit und zieht nach rechts."
+      },
+      "play": {
+        "title": "Am Lenker drücken",
+        "hint": "Drücken Sie den Lenker nach links. Ein Druck dauert anderthalb Sekunden; danach dämpfen die Hände nur noch. Ein Druck zur anderen Seite richtet die Maschine wieder auf. Ist er zu stark, neigt sie sich zur anderen Seite.",
+        "caption": "Links von hinten mit der wahren Neigung; der Punkt ist der gemeinsame Schwerpunkt von Maschine und Fahrer. Rechts von oben: Der Lenkerwinkel ist vergrössert, sonst sähe man ihn nicht. Der gezeichnete Lenker bleibt bei 65° stehen; die Zahl darüber stimmt weiter. Die Pfeile sind der Druck der Hände.",
+        "push_left": "Lenker links",
+        "push_right": "Lenker rechts",
+        "upright": "Aufstellen",
+        "machine": "Maschine",
+        "machines": {
+          "motorbike": "Motorrad",
+          "bicycle": "Velo"
+        },
+        "force": "Sofort rechts einschlagen",
+        "push": "Druck am Lenker",
+        "push_hint": "So stark drehen die Hände am Lenker, als Drehmoment. 12.7 N·m heisst bei Griffen im Abstand von einem halben Meter: 25 N an jedem Griff. Nach links drücken heisst hier: Der rechte Griff geht nach vorn, der linke nach hinten. Die Marke: der Druck aus der Quelle.",
+        "speed": "Geschwindigkeit",
+        "speed_hint": "{{kmh}} km/h. Die Marke: das Tempo aus der Quelle.",
+        "status": {
+          "ready": "Die Maschine rollt aufrecht oder fast aufrecht. Drücken Sie den Lenker auf eine Seite.",
+          "pushed_left": "Die Hände drücken den Lenker nach links.",
+          "pushed_right": "Die Hände drücken den Lenker nach rechts.",
+          "leans_right": "Die Maschine neigt sich nach rechts, der Lenker steht links oder fast gerade.",
+          "leans_left": "Die Maschine neigt sich nach links, der Lenker steht rechts oder fast gerade.",
+          "bend_right": "Rechtskurve: Neigung und Lenker zeigen nach rechts, der Radius ist rund {{m}} m.",
+          "bend_left": "Linkskurve: Neigung und Lenker zeigen nach links, der Radius ist rund {{m}} m.",
+          "falling": "Der Lenker steht fest nach rechts. Die Räder fahren nach rechts, und die Maschine kippt nach links.",
+          "fallen": "Nach {{s}} s ist die Maschine 30° nach links gekippt. So kommt sie nicht in die Rechtskurve. Hier endet das Modell.",
+          "limit": "30° Neigung: Weiter reicht das Modell nicht. Ein neuer Druck beginnt wieder aufrecht."
+        }
+      },
+      "figures": {
+        "first": "Lenker: zuerst in Druckrichtung",
+        "back": "Lenker wieder gerade nach",
+        "aside": "Räder weichen aus um",
+        "most": "Grösste Neigung, Gegenseite",
+        "past": "über 30°",
+        "bend_lean": "Neigung für {{m}} m Radius",
+        "bend_bars": "Lenker für {{m}} m Radius",
+        "hold": "Druck, der {{m}} m Radius hält",
+        "fall": "Sofort eingeschlagen: 30° nach",
+        "spin": "Kreiselkräfte, von der Fliehkraft"
+      },
+      "model": {
+        "intro": "Wer in der Kurve mitfährt, spürt die Fliehkraft: Sie zieht nach aussen. Damit die Maschine nicht umkippt, muss sie sich nach innen neigen, bis ihr Gewicht dagegenhält.",
+        "bend": "Der Tangens der Neigung ist das Quadrat der Geschwindigkeit, geteilt durch die Erdbeschleunigung mal den Radius der Kurve. Masse und Höhe kommen nicht vor.",
+        "bend_numbers": "Bei 20 m/s, das sind 72 km/h, und 200 m Radius ergibt das 11.5°. Das Modell dieser Seite kommt auf 12.0°: Es zählt die Kreiselkräfte der Räder mit und rechnet mit kleinen Winkeln. Breite Reifen verlangen etwas mehr Neigung; sie fehlen hier.",
+        "lean": "Drei Dinge kippen die Maschine. Steht sie schräg, zieht ihr Gewicht sie weiter hinunter. Steht der Lenker nach rechts, fahren die Räder unter ihr nach rechts weg, und sie kippt nach links. Und schon das Drehen des Lenkers gibt ihr einen Stoss zur Gegenseite. Ein Punkt über einem Buchstaben heisst: wie schnell er sich ändert; zwei Punkte: wie schnell sich das ändert.",
+        "lean_numbers": "Nach rechts zählt positiv, nach links negativ. Solange die Maschine aufrecht rollt und der Lenker gerade steht, sind alle drei Teile null: Von selbst beginnt nichts. Den Anfang macht hier der Lenker, und wegen der Minuszeichen kippt nur ein Lenker nach links die Maschine nach rechts.",
+        "bars_intro": "Am Lenker drehen nicht nur die Hände:",
+        "bars": "Die Hände drücken mit T. Kippt die Maschine, drehen die Kreiselkraft des Vorderrads und der Nachlauf den Lenker auf dieselbe Seite. Nachlauf heisst: Der Reifen berührt die Strasse ein Stück hinter der Lenkachse. Derselbe Nachlauf dreht ein eingeschlagenes Rad auch wieder gerade, und die Arme dämpfen.",
+        "course": "Ein Druck nach links mit 12.7 N·m verläuft so: Der Lenker geht nur 0.05° nach links. Nach 0.5 s steht er wieder gerade, obwohl die Hände weiter nach links drücken, und dreht nach rechts. Nach 1.8 s ist die Neigung am grössten, 11.3° nach rechts, und das Motorrad fährt eine Rechtskurve.",
+        "hold": "Um in der Kurve mit 200 m Radius zu bleiben, müssen die Hände im Modell weiter leicht nach links drücken, mit 1.0 N·m. Drücken die Hände nicht mehr und liegen nur noch dämpfend am Lenker, richtet sich das Motorrad langsam auf: 10 s nach Beginn des Drucks sind noch 5.8° übrig.",
+        "spin": "Neigen die Räder das Motorrad, weil sie Kreisel sind? H ist der Drehimpuls eines Rads. Teilt man die Kreiselkraft durch die Fliehkraft, kürzt sich das Tempo heraus.",
+        "spin_numbers": "Beim Motorrad sind es 3 %, beim Velo 0.5 %. Zum Neigen tragen die Kreisel also wenig bei. Sie helfen aber, den Lenker zurückzudrehen.",
+        "selfsteer": "Auch wenn niemand lenkt, dreht sich der Lenker eines Velos auf die Seite, auf die es kippt. Wann es sich damit fängt:"
+      },
+      "computed": {
+        "system": "Die beiden Gleichungen laufen in Schritten von einer Tausendstelsekunde, mit dem Verfahren von Runge und Kutta. Der Druck der Hände steigt eine halbe Sekunde lang an, hält eine halbe und fällt in einer halben wieder ab.",
+        "path": "Der Lenker dreht die Fahrtrichtung, und die Fahrtrichtung führt das Hinterrad zur Seite. Daraus folgt, wo die Räder unter dem Schwerpunkt laufen und wo der Schwerpunkt selbst ist.",
+        "source": "Gleichungen und Zahlen stammen von J. Fajans (University of California in Berkeley, 2000). Sein Motorrad ist eine Harley-Davidson, mit Fahrer 300 kg schwer. Ihre Werte hat er aus technischen Daten, Bildern und Gesprächen mit Händlern abgeleitet. Für die Kurve mit 200 m Radius zeichnet er 12° Neigung ein, so viel wie hier.",
+        "left_out": "Weggelassen ist der Schwung mit der Hüfte, der eine Maschine auch in die Kurve bringt. Es fehlen die Breite der Reifen und ihr Rutschen, das Nachgeben des Rahmens und der Luftwiderstand. Die Gleichungen gelten für kleine Winkel, darum endet jede Fahrt bei 30°. Und hier schaut niemand auf die Strasse und regelt nach, wie es ein Mensch ständig tut."
+      },
+      "sweet": {
+        "trick": "Damit das Motorrad nach rechts kippt, muss sein Schwerpunkt rechts von den Rädern liegen. Den Schwerpunkt kann man kaum hinüberschieben, die Räder schon: Man fährt sie unter ihm weg, nach links. Den Rest besorgt das Gewicht. Das Motorrad kippt nach rechts, der Lenker dreht hinterher, und aus dem Kippen wird eine Kurve.",
+        "numbers": "Viel braucht es nicht. Mit den Drücken aus der Quelle, 12.7 und 0.44 N·m, sind es im Modell 2.3 cm beim Motorrad mit 20 m/s, 5.8 cm beim Velo mit 7 m/s, das sich danach 11.2° neigt. Auch in Fajans’ eigenen Beispielen sind es weniger als 6 cm. Die meisten Velofahrer tun es, schreibt er, ohne es zu merken.",
+        "direct": "Und der direkte Weg? Für 200 m Radius muss der Lenker nur 0.44° nach rechts stehen. Zwingt man ihn sofort dorthin, ist das Motorrad im Modell nach 0.47 s schon 30° nach links gekippt."
+      },
+      "symbols": {
+        "phi": "Neigung, nach rechts positiv",
+        "v": "Geschwindigkeit",
+        "g": "Erdbeschleunigung",
+        "rho": "Radius der Kurve",
+        "I": "Trägheitsmoment der Maschine beim Neigen",
+        "h": "Höhe des Schwerpunkts",
+        "M": "Masse mit Fahrer",
+        "delta": "Lenkerwinkel, nach rechts positiv",
+        "L": "Abstand der beiden Räder am Boden",
+        "b": "wie weit der Schwerpunkt vor dem Hinterrad liegt",
+        "H": "Drehimpuls eines Rads",
+        "Is": "Trägheitsmoment von Lenker und Vorderrad beim Lenken",
+        "T": "Drehmoment der Hände am Lenker",
+        "Delta": "Nachlauf",
+        "Gamma": "Dämpfung durch die Arme",
+        "I0": "Trägheitsmoment eines Rads um seine Achse",
+        "r": "Radius eines Rads",
+        "psi": "Fahrtrichtung, gegen die alte gedreht",
+        "y": "Hinterrad: Abstand von der alten Linie",
+        "yW": "Räder unter dem Schwerpunkt: Abstand von der alten Linie",
+        "yS": "Schwerpunkt: Abstand von der alten Linie"
+      }
+    },
+    "checks": {
+      "cases": {
+        "countersteer": {
+          "spin_motorbike": {
+            "title": "Motorrad: Kreisel machen 3 % aus",
+            "setting": "Motorrad, 20 m/s, Druck nach links.",
+            "reads": "Fajans, Gleichung 4: zweimal Radmasse mal Radradius, geteilt durch Gesamtmasse mal Schwerpunkthöhe, 0.029.",
+            "why": "Prüft den Anteil der Kreiselkräfte: 0.0295 gegen 0.029. Die Quelle rundet die Masse des Rads auf 9.0 kg; aus ihrem Trägheitsmoment folgen 9.16 kg."
+          },
+          "spin_bicycle": {
+            "title": "Velo: ein halbes Prozent",
+            "setting": "Velo, 7 m/s, Druck nach links.",
+            "reads": "Fajans, Gleichung 4, mit einer Radmasse von 0.87 kg: 0.0046.",
+            "why": "Prüft denselben Anteil am Velo: 0.00461 gegen 0.00459. Auch hier ist die Radmasse gerundet."
+          },
+          "lean": {
+            "title": "Die Neigung für 200 m Radius",
+            "setting": "Motorrad, 20 m/s, Druck nach links.",
+            "reads": "Wikipedia, «Bicycle and motorcycle dynamics»: Die Neigung ist der Arkustangens von v²/(gr), hier 11.5°.",
+            "why": "Prüft die Neigung, bei der das Modell im Gleichgewicht ist: 12.0°. Das sind 4.4 % mehr, denn die Formel lässt die Kreiselkräfte weg, und das Modell nimmt kleine Winkel an."
+          },
+          "bars": {
+            "title": "Ein Lenker, der kaum einschlägt",
+            "setting": "Motorrad, 20 m/s, Druck nach links.",
+            "reads": "Wikipedia, derselbe Artikel: Bei kleinen Winkeln ist der Radius der Radabstand geteilt durch den Lenkerwinkel.",
+            "why": "Prüft den Lenkerwinkel in der Kurve: 1.54 m durch 200 m sind 0.44°."
+          },
+          "forced": {
+            "title": "Sofort nach rechts: 30° in 0.47 s",
+            "setting": "Motorrad, 20 m/s, Lenker sofort und fest nach rechts.",
+            "reads": "Fajans: Wer ohne Neigung in die Kurve lenkt, den wirft die Fliehkraft auf die Seite. Seine Gleichung 3 nennt die Teile.",
+            "why": "Prüft die Schritte des Rechners an einer Fahrt, die sich auch von Hand lösen lässt.",
+            "step": "Bleibt der Lenker fest, bleibt nur die Gleichung der Neigung. Ihre Lösung besteht aus Kosinus und Sinus hyperbolicus; die Zeit bis 30° folgt durch Halbieren."
+          },
+          "hold": {
+            "title": "Die Hand, die von der Kurve weg drückt",
+            "setting": "Motorrad, 20 m/s, Druck nach links.",
+            "reads": "Fajans über sein Beispiel mit dem Velo: Bis zum Ende der Kurve drückt man den Lenker nie in Richtung der Kurve. Beim Motorrad, schreibt er, verläuft sie ähnlich.",
+            "why": "Prüft Grösse und Richtung des Drucks, der die Kurve hält: 1.04 N·m, nach links in der Rechtskurve.",
+            "step": "Im Gleichgewicht ändert sich nichts mehr. Setzt man die Neigung aus Gleichung 3 in Gleichung 1 ein, heben sich die beiden Teile des Nachlaufs fast auf; übrig bleibt der Rest, den die Kreiselkräfte ausmachen."
+          }
+        }
+      },
+      "symbols": {
+        "countersteer_m": "Masse eines Rads, auf seinen Umfang gerechnet",
+        "countersteer_r": "Radius eines Rads",
+        "countersteer_M": "Masse mit Fahrer",
+        "countersteer_h": "Höhe des Schwerpunkts",
+        "countersteer_phi": "Neigung",
+        "countersteer_v": "Geschwindigkeit",
+        "countersteer_g": "Erdbeschleunigung",
+        "countersteer_rho": "Radius der Kurve",
+        "countersteer_delta": "Lenkerwinkel",
+        "countersteer_L": "Abstand der beiden Räder am Boden",
+        "countersteer_t": "Zeit seit dem Einschlagen",
+        "countersteer_A": "was der Lenkerwinkel kippt, je Radiant",
+        "countersteer_B": "was das Drehen des Lenkers kippt",
+        "countersteer_G": "was das Gewicht kippt, je Radiant Neigung",
+        "countersteer_I": "Trägheitsmoment beim Neigen",
+        "countersteer_T": "Druck der Hände",
+        "countersteer_I0": "Trägheitsmoment eines Rads um seine Achse",
+        "countersteer_b": "wie weit der Schwerpunkt vor dem Hinterrad liegt",
+        "countersteer_Delta": "Nachlauf",
+        "countersteer_k": "wie rasch die Neigung wächst"
+      }
+    }
+  }
+}

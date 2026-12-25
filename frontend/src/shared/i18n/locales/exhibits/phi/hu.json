@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "phi": {
+      "at": {
+        "look": "Ön előtt sötét van, csak két kis fény látszik. Először a bal villan fel, azután a jobb, egy sötét másodperc múlva pedig fordítva. Közben a keresztet nézze, ne valamelyik fényt.",
+        "find": "Állítsa be, mennyivel később jöjjön a második fény. Bizonyos időknél valószínűleg nem két fényt lát, hanem egyet, amely átugrik. Keresse meg, hol kezdődik ez, és hol ér véget.",
+        "own": "A két hely között soha semmi sem világít: a mozgást Ön teszi hozzá. A kép alatti görbe modell. A válaszai ezen az oldalon maradnak, nem tároljuk és nem küldjük el őket."
+      },
+      "view_scene": "Sötét mező két egymás melletti kis fénnyel, amelyek egymás után villannak fel, alattuk egy kereszt, amelyet nézni kell",
+      "view_chart": "Milyen erősen jelez mozgást a modell attól függően, mennyivel később jön a második fény, Wertheimer három idejével és az Ön válaszaival",
+      "view_trick": "Három késés egymás mellett: 0 ms-nál a sejt két fele kioltja egymást, 80 ms-nál az egyik kerül túlsúlyba, 300 ms-nál kevés marad",
+      "chart": {
+        "model": "erősség a modellben",
+        "window": "mozgás a modellben",
+        "wertheimer": "Wertheimer: 30, 56, 180 ms",
+        "own": "amit Ön látott",
+        "axis": "ennyivel később jön a második fény, ms",
+        "caption": "Milyen erősen válaszol a sejt a modellben; 100 % az ilyen hosszú villanásokra adott legerősebb válasz. A pont az Ön beállítása. A válaszai jelekként állnak fölötte."
+      },
+      "trick": {
+        "together": "egyszerre",
+        "moves": "mozgás",
+        "after": "egymás után",
+        "there": "előbb bal, aztán jobb",
+        "back": "előbb jobb, aztán bal",
+        "caption": "Fent a két villanás, a bal a jobb fölött. Alatta az, amit a sejt két fele jelez a modellben, 40 ms-os villanásokkal. A területek különbsége számít, a legerősebb százalékában."
+      },
+      "words": {
+        "together": "Mindkettő egyszerre",
+        "moves": "Egy fény ugrik",
+        "after": "Kettő egymás után"
+      },
+      "play": {
+        "title": "Bal, jobb, bal",
+        "hint": "Indítsa el, nézze a keresztet, és válassza ki, mit lát. Azután változtassa meg a késést, és nézze újra.",
+        "start": "Fények indítása",
+        "stop": "Leállítás",
+        "forget": "Válaszaim törlése",
+        "caption": "Két fény, amely soha nem hagyja el a helyét. A gyűrűk csak addig mutatják őket, amíg semmi sem villan.",
+        "safety": "Egyetlen másodpercben sincs kettőnél több villanás, és a fények kicsik. Bármikor leállíthatja őket.",
+        "you_see": "Mit lát?",
+        "delay": "A második fény ennyivel később jön",
+        "delay_hint": "Az első villanás kezdetétől a második kezdetéig. A 30, 80 és 180 ms-os jelek összehasonlításra hívnak.",
+        "flash": "Egy villanás hossza",
+        "flash_hint": "Ennyi ideig világít mindkét fény. Ha hosszabb a késésnél, egy ideig együtt világítanak.",
+        "apart": "A fények távolsága",
+        "apart_hint": "A képszélesség százalékában. A modell nem ismeri a távolságot: itt csak az Ön szeme mutatja meg, min változtat.",
+        "cell": "A sejt emlékezete τ",
+        "cell_hint": "Ilyen lomhán válaszol a sejt a modellben, és ennyi ideig emlékszik egy fényre. A 80 ms-ot úgy választottuk, hogy a határok illeszkedjenek Wertheimer időihez.",
+        "strength_tile": "A mozgás erőssége",
+        "pause_tile": "Sötét szünet közöttük",
+        "from_tile": "Mozgás ettől",
+        "until_tile": "Mozgás eddig",
+        "best_tile": "Legerősebb ennél",
+        "rate_tile": "Ennyi kép másodpercenként",
+        "status": {
+          "yours": "Ön ezt látta: {{own}}. A modell szerint: {{model}}.",
+          "together": "Ebben a modellben mindkettő egyszerre látszik: {{s}} ms túl rövid.",
+          "moves": "Ebben a modellben egyetlen fény ugrik, ha a második {{s}} ms-mal később jön.",
+          "after": "Ebben a modellben két fényt látunk egymás után: {{s}} ms múlva túl kevés marad az elsőből."
+        }
+      },
+      "model": {
+        "intro": "Miből veszi észre a szem, hogy valami mozog? Egy ismert modell Bernhard Hassensteintól és Werner Reichardttól származik. Egy sejt két szomszédos helyet hasonlít össze: mi volt itt az imént, és mi van ott most? A helyeket itt 1-nek és 2-nek nevezzük.",
+        "lag": "Mindkét hely lomhán válaszol az x fényére y-nal. Egy második, ugyanilyen lomha fokozat ennek késői másolatát, z-t őrzi meg. Hogy a kettő egyformán lomha, az feltevés.",
+        "compare": "A sejt az 1. hely másolatát megszorozza a 2. hely válaszával, és kivonja a fordítottját. Egy menet során összeadva ez adja az S erősséget. A pozitív jelentése: előbb 1, aztán 2.",
+        "short": "Nagyon rövid villanásoknál ebből egyszerű törvény marad. s = 0-nál az erősség nulla, s = τ-nál a legnagyobb, azután elhalványul.",
+        "numbers": "A modell ott lát mozgást, ahol S eléri legerősebb értékének legalább kétharmadát. A τ = 80 ms és a kétharmad választott, nem mért érték. 40 ms-os villanásokkal a mozgás így 31-től 178 ms-ig tart. Max Wertheimer 1912-es méréseihez a Würzburgi Egyetem archívuma három időt ad meg: 30 ms-nál mindkét fény egyszerre, körülbelül 56 ms-nál mozgás, 180 ms-nál már semmi. A modell csak 83 ms-nál a legerősebb, másfélszer annyinál, mint Wertheimernél. Hogy az ő idői kezdettől kezdetig számítanak-e, azt az archívum nem mondja meg; itt így olvassuk őket.",
+        "distance": "A modell nem ismeri a fények távolságát. Adolf Korte 1915-ben azt találta, hogy a hosszabb úthoz több idő kell. Burt és Sperling 1981-ben az ellenkezőjét találta. Gepshtein és Kubovy 2007-ben mindkettőt látta: Korte szabályát gyors ugrásoknál, a másikat lassúaknál.",
+        "real": "Gyors váltakozásnál Wertheimer megfigyelői mást is láttak: mozgást, anélkül hogy bármilyen tárgy mozgott volna. Ezt tiszta phinek nevezte. A modell nem tesz ilyen különbséget. A nagy ugrásokban pedig valószínűleg a látás magasabb fokozatai is részt vesznek, nem egyetlen sejt."
+      },
+      "computed": {
+        "system": "A két lomha fokozat és az összeadás zárt alakban megoldható. d hosszú villanásokra:",
+        "closed": "Az erősség s késésnél, háromszor ugyanabból a G függvényből. Ha a két fény egyszerre világít, a részek kioltják egymást.",
+        "solved": "A legjobb késés ott van, ahol S már nem nő, a két határ ott, ahol S ennek kétharmada. Mindkettőt ismételt felezés találja meg. A hosszabb villanásokhoz rövidebb szünet kell, ahogy Korte egyik szabálya mondja: 40 ms-os villanásoknál a modellben 43 ms szünet a legjobb, 150 ms-nál a villanásoknak 28 ms-ig át kell fedniük egymást.",
+        "screen": "Egy másodpercenként 60 képet mutató képernyőn csak 17 ms-onként jön új kép. A fények ezért akár egy képpel később gyulladnak ki és alszanak el a beállítottnál.",
+        "left_out": "Kimaradt a fények távolsága, fényessége, mérete és alakja, a tiszta phi és a figyelem."
+      },
+      "sweet": {
+        "trick": "Két egymás utáni fény hasonló nyomot hagy a szemben, mint egyetlen, amely elmozdult: előbb itt, röviddel később ott. A modell sejtje éppen ezt vizsgálja. Rövid ideig emlékszik arra, ami balra volt, és összeveti azzal, ami most jobbra van. A másik fele a fordítottját teszi, és azt kivonjuk. Ha a két fény egyszerre jön, a két fél kioltja egymást. Ha a második túl későn jön, az első már majdnem feledésbe merült. A kettő között a sejt mozgást jelez.",
+        "film": "Mikortól mozognak tehát az álló képek? Ebben a modellben 40 ms-os villanásoknál akkor, ha a következő 31–178 ms-mal az előző után jön, vagyis másodpercenként 5,6–32 képnél. A Wikipédia szerint másodpercenként 10–12 képet még egyenként érzékelünk, ennél többet mozgásként. A modell tehát már lassabb ütemnél is mozgást jelez: a határait Wertheimer két fényéhez választottuk, nem a filmhez. A mozifilm 24-et mutat, 42 ms-onként egyet. A lépései azonban kicsik, és nem tudjuk megkülönböztetni őket a valódi mozgástól. Egy ilyen nagy ugrást másképp dolgozunk fel.",
+        "strobe": "Mit tesznek a rövid villanások egy valóban forgó kerékkel:"
+      },
+      "symbols": {
+        "x": "fény egy helyen, 1 világít, 0 nem",
+        "y": "a hely válasza",
+        "z": "a válasz késői másolata",
+        "tau": "a sejt emlékezete",
+        "t": "idő",
+        "S": "a jelzett mozgás erőssége",
+        "y12": "az 1. és 2. hely válasza",
+        "z12": "ezek késői másolatai",
+        "s": "késés, kezdettől kezdetig",
+        "d": "egy villanás hossza",
+        "G": "segédfüggvény",
+        "u": "a G-be helyettesített idő"
+      }
+    },
+    "checks": {
+      "cases": {
+        "phi": {
+          "together": {
+            "title": "Mindkettő egyszerre: 30 ms",
+            "setting": "A második fény 30 ms-mal az első után jön. A „Mozgás ettől” csempét ellenőrizzük.",
+            "reads": "A Würzburgi Egyetem Wertheimerről (1912): 30 ms-nál mindkettő egyszerre látszik.",
+            "why": "Az alsó határt ellenőrzi. Ez és a felső alapján választottuk τ-t és a kétharmadot, kerek számokként; ezért 6 % eltérés megengedett."
+          },
+          "after": {
+            "title": "Már nincs mozgás: 180 ms",
+            "setting": "A második fény 180 ms-mal az első után jön. A „Mozgás eddig” csempét ellenőrizzük.",
+            "reads": "A Würzburgi Egyetem Wertheimerről (1912): 180 ms-nál nem látszik mozgás.",
+            "why": "A felső határt ellenőrzi. Ez is szolgált a két szám kiválasztásához."
+          },
+          "movement": {
+            "title": "A mozgás: 56 ms",
+            "setting": "A második fény 56 ms-mal az első után jön. A „Legerősebb ennél” csempét ellenőrizzük.",
+            "reads": "A Würzburgi Egyetem Wertheimerről (1912): körülbelül 56 ms-nál mozgás látszik.",
+            "why": "Itt látszik, mit nem tud a modell: csak 83 ms-nál a legerősebb, másfélszer annyinál. Ez az idő nem szolgált a számok kiválasztásához. A fele megengedett."
+          },
+          "nothing": {
+            "title": "Két fény egyszerre: semmi",
+            "setting": "A két fény ugyanabban a pillanatban villan.",
+            "reads": "Wikipédia: a sejt két szorzatát kivonjuk egymásból.",
+            "why": "Azt ellenőrzi, hogy a sejtnek sorrend kell. Az egyik fél hibája itt maradékot hagyna.",
+            "step": "A két hely egyformán válaszol, így a két szorzat is egyenlő, és a különbségük nulla."
+          },
+          "stepped": {
+            "title": "Ugyanaz a sejt, lépésről lépésre",
+            "setting": "A második fény 180 ms-mal az első után jön. „A mozgás erőssége” csempét ellenőrizzük.",
+            "reads": "Wikipédia: a jelet késleltetjük, megszorozzuk a másik hely jelével, és az eredményeket kivonjuk egymásból.",
+            "why": "A zárt képletet ellenőrzi: a legerősebb válasz 66 %-a, éppen a kétharmad alatt.",
+            "step": "Mindkét lomha fokozatot fél ezredmásodperces lépésekben követjük, és összeadjuk a szorzatokat, 180 ms-nál és a legjobb késésnél."
+          },
+          "long_flash": {
+            "title": "A hosszú villanásoknak át kell fedniük egymást",
+            "setting": "Mindkét fény 150 ms-ig világít. A legjobb késés és a villanás hosszának különbségét ellenőrizzük.",
+            "reads": "Wikipédia Korte szabályairól: a hosszabb villanásokhoz rövidebb időköz kell.",
+            "why": "Azt ellenőrzi, hogy a villanás hossza jól számít-e bele: 40 ms-nál 43 ms szünet a legjobb, 150 ms-nál 28 ms átfedés.",
+            "step": "A sejtet minden késésre 40-től 199 ms-ig lépésről lépésre kiszámítjuk. A legerősebb válasz 122 ms-nál jön, 28 ms-mal az első villanás vége előtt."
+          }
+        }
+      },
+      "symbols": {
+        "phi_S": "a jelzett mozgás erőssége",
+        "phi_s": "késés, kezdettől kezdetig",
+        "phi_best": "a legerősebb válaszhoz tartozó késés",
+        "phi_y": "az 1. és 2. hely válasza",
+        "phi_z": "ezek késői másolatai",
+        "phi_t": "idő",
+        "phi_d": "egy villanás hossza"
+      }
+    }
+  }
+}

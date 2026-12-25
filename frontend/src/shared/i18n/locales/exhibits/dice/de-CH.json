@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "dice": {
+      "at": {
+        "dice": "Vier Würfel mit seltsamen Zahlen: A zeigt viermal die 4 und zweimal die 0, B auf allen Seiten die 3, C zweimal die 6 und viermal die 2, D dreimal die 5 und dreimal die 1. Jeder wählt einen Würfel, beide werfen, die höhere Zahl gewinnt.",
+        "second": "Lassen Sie Ihr Gegenüber zuerst wählen, dann nehmen Sie Ihren: Sie gewinnen zwei von drei Spielen, welchen Würfel es auch nahm.",
+        "circle": "Einen besten Würfel gibt es nicht. A schlägt B, B schlägt C, C schlägt D – und D schlägt A."
+      },
+      "view": "Die beiden Würfel des letzten Spiels mit der Zahl, die oben liegt, darunter ihre sechs Seiten, und die letzten Spiele als Punkte",
+      "view_you": "Sie: {{die}}",
+      "view_them": "Gegenüber: {{die}}",
+      "play": {
+        "title": "Würfeln",
+        "hint": "Wählen Sie Ihren Würfel, Ihr Gegenüber wählt danach. Würfeln Sie ein Spiel, zehn oder hundert: Beide werfen einmal, die höhere Zahl gewinnt. «Neue Spiele» beginnt mit anderen Zufallszahlen von vorn; dieselben Spiele fallen jedes Mal gleich.",
+        "yours": "Ihr Würfel",
+        "theirs": "Würfel Ihres Gegenübers",
+        "counter": "Ihr Gegenüber nimmt {{against}}, den Würfel, der {{die}} am häufigsten schlägt.",
+        "chosen": "Sie haben Ihrem Gegenüber {{against}} gegeben. Selbst gewählt hätte es {{best}}, den Würfel, der {{die}} am häufigsten schlägt.",
+        "roll_one": "{{batch}} Spiel würfeln",
+        "roll_other": "{{batch}} Spiele würfeln",
+        "new": "Neue Spiele",
+        "caption": "Lauf {{run}}: das letzte Spiel, unter jedem Würfel seine sechs Seiten. Die Punkte: die letzten {{strip}} Spiele, gefüllt die, die Ihr Gegenüber gewann. Schematisch.",
+        "waiting": "Ihr Würfel {{die}} gegen {{against}} Ihres Gegenübers. Würfeln Sie.",
+        "status": "Spiel {{game}}: Sie {{mine}}, Ihr Gegenüber {{theirs}}. Bisher gewonnen: Sie {{you}}, Ihr Gegenüber {{them}}.",
+        "expected": "Gestrichelt in der Grafik: die Wahrscheinlichkeit p, dass Ihr Gegenüber ein Spiel gewinnt, und ein Standardfehler darüber und darunter."
+      },
+      "figures": {
+        "games": "Spiele N",
+        "you": "Von Ihnen gewonnen",
+        "them": "Vom Gegenüber gewonnen",
+        "share": "Anteil des Gegenübers (%)",
+        "expected": "Erwartet p (%)",
+        "error": "Standardfehler (Prozentpunkte)"
+      },
+      "chart": {
+        "hint": "Der Anteil der Spiele, die Ihr Gegenüber gewonnen hat, nach jedem Spiel, gegen die Zahl der Spiele (logarithmisch). Sobald die Antwort draussen ist: die Wahrscheinlichkeit p, gestrichelt, und ein Standardfehler zu beiden Seiten, der mit der Wurzel der Spiele schmaler wird.",
+        "share": "Anteil des Gegenübers",
+        "chance": "p",
+        "upper": "p + σ",
+        "lower": "p − σ",
+        "games": "Spiele N",
+        "value": "Vom Gegenüber gewonnen (%)"
+      },
+      "pairs": {
+        "title": "Alle Paare",
+        "hint": "Wie oft der Würfel links den Würfel oben schlägt, aus allen Paaren von Seiten ausgezählt. Fett: wo er öfter gewinnt als verliert; hinterlegt: das Paar, das Sie gerade spielen.",
+        "each": "Würfel pro Spieler",
+        "one": "Einer",
+        "two": "Zwei, zusammengezählt",
+        "corner": "↓ schlägt →",
+        "table": "Wahrscheinlichkeit, dass der Würfel der Zeile den Würfel der Spalte schlägt",
+        "level_one": "Keine zwei Würfel haben eine Zahl gemeinsam: Kein Spiel geht unentschieden aus.",
+        "level_two": "Unentschieden, wo beide Summen gleich sind: A gegen C in {{ac}} der Paare, B gegen D in {{bd}}."
+      },
+      "model": {
+        "intro": "Ein Spiel: Beide werfen einmal, die höhere Zahl gewinnt. Jede der sechs Seiten eines Würfels liegt gleich oft oben, und die beiden Würfel fallen unabhängig voneinander. So ist jedes der 6 · 6 = 36 Paare von Seiten gleich wahrscheinlich, und die Wahrscheinlichkeit, dass ein Würfel gewinnt, ist der Anteil der Paare, die er gewinnt.",
+        "count": "Man zählt die Paare, in denen X mehr zeigt als Y, und teilt durch 36.",
+        "circle": "Im Kreis herum: A gewinnt, wann immer es seine 4 zeigt; B, wann immer C eine 2 zeigt; C mit der 6 immer und mit der 2 gegen die 1; D mit der 5 immer und mit der 1 gegen die 0. Jedes Mal 24 der 36 Paare, zwei Drittel.",
+        "across": "Über den Kreis hinweg: C schlägt A in 20 der 36 Paare, 5/9; B und D gewinnen je die Hälfte.",
+        "level": "Keine zwei Würfel haben eine Zahl gemeinsam, darum geht kein Spiel unentschieden aus: Was der eine nicht gewinnt, gewinnt der andere.",
+        "tally": "Nach N Spielen streut der Anteil, den Ihr Gegenüber gewonnen hat, um p, mit dem Standardfehler σ der Binomialverteilung: nach 100 Spielen um 4.7 Prozentpunkte, nach 1000 um 1.5. Ein Spiel sagt darum nichts, hundert sagen schon viel."
+      },
+      "symbols": {
+        "chance": "Wahrscheinlichkeit, dass Würfel X in einem Spiel mehr zeigt als Würfel Y",
+        "x": "Zahl auf Seite i von X",
+        "y": "Zahl auf Seite j von Y",
+        "bracket": "1, wo die Bedingung gilt, sonst 0",
+        "dice": "die vier Würfel, mit den Zahlen oben",
+        "share": "Anteil der N Spiele, die Ihr Gegenüber gewonnen hat",
+        "wins": "Spiele, die Ihr Gegenüber gewonnen hat",
+        "games": "gespielte Spiele",
+        "p": "Wahrscheinlichkeit, dass Ihr Gegenüber ein Spiel gewinnt",
+        "sigma": "Standardfehler dieses Anteils"
+      },
+      "computed": {
+        "system": "Hier bewegt sich nichts nach einer Differentialgleichung: Die Seite zählt die Paare von Seiten aus, in ganzen Zahlen, mit zwei Würfeln pro Spieler die 6⁴ = 1296 Paare von Summen. So ist jede Wahrscheinlichkeit ein genauer Bruch.",
+        "random": "Die Spiele zieht ein Zufallsgenerator mit Startwert (Mulberry32, aus ganzen Zahlen mit 32 Bit). Spiel i nimmt die Zahlen 2i und 2i + 1, die erste für Ihren Würfel, die zweite für den Ihres Gegenübers. Derselbe Startwert gibt in Ihrem Browser, im Rechenkern der Seite und in ihren Tests dieselben Spiele; «Neue Spiele» nimmt den nächsten.",
+        "face": "Aus der Zahl u wird die Seite, die oben liegt: die an der Stelle ⌊6u⌋ + 1 der sechs.",
+        "a": "Zahl, die oben liegt",
+        "u": "Zahl des Zufallsgenerators, von 0 bis unter 1",
+        "x": "Zahl auf Seite k des Würfels",
+        "check": "Die Tests der Seite zählen jedes Paar von Seiten noch einmal einzeln ab, in genauen Brüchen, mit einem und mit zwei Würfeln pro Spieler. An je tausend Spielen jedes Würfels gegen den, der ihn schlägt, aus zehn Startwerten prüfen sie, dass der Anteil innerhalb von drei Standardfehlern bei zwei Dritteln liegt. Gerechnet wird in Ihrem Browser, mit denselben Formeln wie im Rechenkern der Seite.",
+        "left_out": "Weggelassen: Würfel, die nicht gerecht fallen, und eine Hand, die ungleich wirft. Und die Frage, welchen Würfel man nehmen soll, wenn beide zugleich wählen statt nacheinander: Das ist ein Spiel mit Strategie für sich."
+      },
+      "sweet": {
+        "circle": "Der Trick: «Schlägt» geht im Kreis herum, wie bei Schere, Stein, Papier. A schlägt B, B schlägt C, C schlägt D, D schlägt A, jedes Mal zwei von drei Malen. Darum gibt es keinen besten Würfel: Welchen Ihr Gegenüber auch nimmt, der vor ihm im Kreis schlägt ihn. Wer als Zweiter wählt, gewinnt.",
+        "grid_hint": "Die 36 Paare von Seiten: oben Ihr Würfel, links der Ihres Gegenübers, jedes Paar gleich wahrscheinlich. Gefüllt die Paare, die Ihr Gegenüber gewinnt.",
+        "grid": "Die 36 Paare von Seiten von {{die}} und {{against}}, gefüllt die, die {{against}} gewinnt",
+        "grid_count": "{{against}} gewinnt {{wins}} der 36 Paare gegen {{die}}, {{die}} gewinnt {{losses}}.",
+        "average": "Mittel von {{die}}",
+        "averages": "Am Durchschnitt liegt es nicht: A zeigt im Mittel 2.67, am wenigsten, und schlägt B mit seinen 3 doch zwei von drei Malen. C zeigt im Mittel am meisten, 3.33, und verliert gegen B. Es zählt nicht, wie viel ein Würfel zeigt, sondern wie oft er mehr zeigt als der andere.",
+        "two": "Werfen beide zwei Würfel und zählen zusammen, ist der Kreis weg. B und D schlagen nun A, je 5/9, C schlägt B und D, je 5/9, und A in 11/27 der Paare, gegen 16/81 für A; die übrigen 32/81 gehen unentschieden aus, wie die Hälfte der Spiele von B gegen D. Nun schlägt C jeden anderen Würfel, und A verliert gegen alle. Stellen Sie die Tabelle oben auf zwei Würfel."
+      }
+    },
+    "checks": {
+      "cases": {
+        "dice": {
+          "a_beats_b": {
+            "title": "A gegen B",
+            "setting": "Sie nehmen B, Ihr Gegenüber A.",
+            "reads": "B zeigt auf jeder Seite die 3. A gewinnt also, wann immer es seine 4 zeigt: auf vier von sechs Seiten, P = 4/6 = 2/3.",
+            "why": "Prüft den einfachsten Pfeil des Kreises. Die Seite zählt alle 36 Paare von Seiten aus, A gewinnt 24; die Quellen nennen 2/3, eine Chance von 2 zu 1."
+          },
+          "d_beats_a": {
+            "title": "D gegen A schliesst den Kreis",
+            "setting": "Sie nehmen A, Ihr Gegenüber D: der Würfel, mit dem die Seite beginnt, und der, der ihn schlägt.",
+            "reads": "Die 5 von D schlägt jede Seite von A, die 1 nur die 0: 3/6 + 3/6 · 2/6 = 2/3.",
+            "why": "Prüft den Pfeil, der den Kreis schliesst, einen aus zwei Teilen: die 18 Paare der 5 und die 6 Paare der 1 gegen die 0, zusammen 24 der 36."
+          },
+          "c_beats_a": {
+            "title": "Über den Kreis hinweg: C gegen A",
+            "setting": "Sie nehmen A, Ihr Gegenüber C.",
+            "reads": "Die 6 von C schlägt jede Seite von A, die 2 nur die 0: 2/6 + 4/6 · 2/6 = 5/9. A gewinnt also 4/9.",
+            "why": "Prüft ein Paar, das nicht im Kreis liegt: C schlägt A, aber knapper als im Kreis, in 20 statt 24 der 36 Paare."
+          },
+          "b_against_d": {
+            "title": "B und D sind gleich stark",
+            "setting": "Sie nehmen D, Ihr Gegenüber B.",
+            "reads": "Die 3 von B schlägt die 1 von D und verliert gegen die 5. B gewinnt also, wenn D die 1 zeigt: auf drei von sechs Seiten, 1/2.",
+            "why": "Prüft das zweite Paar über den Kreis hinweg: Hier gewinnt keiner öfter, jeder 18 der 36 Paare."
+          },
+          "two_dice": {
+            "title": "Zwei Würfel pro Spieler: B schlägt A",
+            "setting": "Sie nehmen A, Ihr Gegenüber B; die Tabelle mit zwei Würfeln pro Spieler, zusammengezählt.",
+            "reads": "Zwei B ergeben immer 6. Zwei A ergeben 0, 4 oder 8, und nur die 8 schlägt die 6: wenn beide A die 4 zeigen, 4/6 · 4/6 = 4/9. B gewinnt also 5/9.",
+            "why": "Prüft, wie die Seite zwei Würfel zusammenzählt: Mit einem Würfel pro Spieler schlägt A B, mit zweien B A, der Pfeil kehrt sich um. Dieselbe Fussnote der Quelle gibt an, zwei A schlügen zwei C nie; ausgezählt tun sie es in 256 der 1296 Paare, 16/81, wenn beide A die 4 und beide C die 2 zeigen."
+          },
+          "seeded_run": {
+            "title": "Tausend Spiele",
+            "setting": "Sie nehmen A, Ihr Gegenüber D, tausend Spiele, Startwert 1970.",
+            "reads": "Ihr Gegenüber gewinnt jedes Spiel mit p = 2/3. Der Anteil von N Spielen streut darum mit dem Standardfehler √(p·(1 − p)/N) um p, bei tausend Spielen 1.49 Prozentpunkte.",
+            "why": "Prüft die Spiele, die die Seite würfelt: Ihr Gegenüber gewinnt 637 der tausend, 63.7 %, 2.0 Standardfehler unter 2/3. Erlaubt sind drei, 6.71 % von 2/3. Ein Zufallsgenerator, der eine Seite der Würfel bevorzugte, fiele hier durch.",
+            "step": "Die Quellen geben das Mittel n·p und die Varianz n·p·(1 − p) der Binomialverteilung und den Standardfehler σ/√N eines Mittels aus N Werten. Ein Spiel zählt 1, wenn Ihr Gegenüber gewinnt, sonst 0: Mittel p, Streuung σ = √(p·(1 − p)). Der Anteil gewonnener Spiele ist das Mittel von N solchen Werten. Weiter als drei Standardfehler liegt er nur in etwa drei von tausend Läufen daneben; das ist die erlaubte Abweichung, 3·√(2/9)/√1000 geteilt durch 2/3 = 6.71 %."
+          }
+        }
+      },
+      "symbols": {
+        "dice_chance": "Wahrscheinlichkeit, dass Würfel X in einem Spiel mehr zeigt als Würfel Y",
+        "dice_face": "Anteil der Seiten von X mit der Zahl x",
+        "dice_two_b": "Summe der Zahlen zweier Würfel B",
+        "dice_two_a": "Summe der Zahlen zweier Würfel A",
+        "dice_share": "Anteil der N Spiele, die das Gegenüber gewonnen hat",
+        "dice_wins": "Spiele, die das Gegenüber gewonnen hat",
+        "dice_games": "gespielte Spiele",
+        "dice_p": "Wahrscheinlichkeit, dass das Gegenüber ein Spiel gewinnt",
+        "dice_error": "Standardfehler des Anteils"
+      }
+    }
+  }
+}

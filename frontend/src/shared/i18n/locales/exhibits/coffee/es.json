@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "coffee": {
+      "at": {
+        "mugs": "Dos tazas recién servidas, cada una con 200 g de café a 90 °C y un termómetro. Al lado, una jarrita de leche de la nevera, a 5 °C. Se bebe dentro de diez minutos.",
+        "question": "En la taza de la izquierda la leche entra enseguida; en la de la derecha, justo antes de beber. ¿Cuál está más caliente entonces? ¿Y sirve de algo sacar antes la leche a la mesa?"
+      },
+      "play": {
+        "title": "Dos tazas",
+        "hint": "Elija cuándo entra la leche en la taza de la derecha y dónde espera hasta entonces, y ponga en marcha el reloj.",
+        "pour": "Leche en la taza de la derecha a los",
+        "pour_hint": "Del todo a la derecha: justo antes de beber. La taza de la izquierda recibe su leche siempre enseguida.",
+        "milk": "La leche espera",
+        "milks": {
+          "fridge": "en la nevera",
+          "table": "sobre la mesa",
+          "room": "ya a temperatura ambiente"
+        },
+        "minute_a_second": "Un minuto por segundo",
+        "restart": "Servir de nuevo",
+        "ready": "Servido. Ponga en marcha el reloj.",
+        "running": "Desde que se sirvió: {{time}} min.",
+        "done": "Han pasado {{wait}} minutos: hora de beber.",
+        "caption": "En cada taza {{coffee}} g de café a {{hot}} °C, más {{milk}} g de leche de la nevera a {{fridge}} °C; la habitación está a {{room}} °C. Se bebe a los {{wait}} minutos.",
+        "left": "Leche enseguida",
+        "right": "Leche a los {{pour}} min",
+        "right_end": "Leche al final",
+        "jug": {
+          "fridge": "Nevera",
+          "table": "Mesa",
+          "room": "Ambiente"
+        },
+        "verdict_now": "A los {{wait}} minutos: izquierda {{left}} °C, derecha {{right}} °C. La leche enseguida mantiene el café {{gap}} °C más caliente.",
+        "verdict_later": "A los {{wait}} minutos: izquierda {{left}} °C, derecha {{right}} °C. Esta vez la taza de la derecha está {{gap}} °C más caliente: su leche tomó calor sobre la mesa.",
+        "verdict_same": "A los {{wait}} minutos: ambas tazas a {{left}} °C, igual de calientes.",
+        "view": "Izquierda {{left}} °C, derecha {{right}} °C, {{time}} minutos después de servir"
+      },
+      "figures": {
+        "time": "Tiempo",
+        "left": "Taza izquierda",
+        "right": "Taza derecha",
+        "black": "Derecha, el café antes de la leche",
+        "milk": "Leche para la derecha"
+      },
+      "chart": {
+        "temperature": "Temperatura",
+        "time": "Tiempo",
+        "left": "Izquierda: leche enseguida",
+        "right": "Derecha: leche después",
+        "later": "Derecha: leche al final",
+        "pour": "Leche, derecha",
+        "heat": "Calor cedido"
+      },
+      "change": {
+        "title": "Cambiar el café, la leche y la habitación",
+        "hint": "Más o menos café y leche, una habitación más cálida o más fresca, esperar más o menos, y cuán rápido se calienta la leche sobre la mesa.",
+        "coffee": "Café en cada taza",
+        "coffee_hint": "Más café en la misma taza se enfría más despacio.",
+        "milk": "Leche",
+        "milk_hint": "La página empieza con 50 g, un buen chorro.",
+        "room": "Temperatura de la habitación",
+        "room_hint": "La nevera sigue a 5 °C; el café empieza a 90 °C.",
+        "wait": "Se bebe a los",
+        "wait_hint": "La página empieza con diez minutos.",
+        "half": "Leche sobre la mesa: a medio calentar a los",
+        "half_hint": "Depende de la jarrita. La página empieza con 20 minutos, más o menos lo que tarda el café solo en enfriarse a medias (19,3 min). Solo cuenta mientras la leche espera sobre la mesa.",
+        "after": "A los {{wait}} minutos, leche {{milk}}",
+        "now": "Leche enseguida",
+        "later": "Leche justo antes de beber",
+        "warmer": "Ventaja de la leche enseguida",
+        "mass": "De ella, solo la masa",
+        "turning": "La leche de la mesa da la vuelta a la respuesta si se calienta a medio camino de la habitación en menos de {{half}} minutos; el café solo tarda {{black}} minutos en enfriarse a medias.",
+        "no_turning": "Aquí ninguna leche de la mesa da la vuelta a la respuesta: incluso la leche ya a temperatura ambiente deja la taza en la que entra justo antes de beber {{mass}} °C más fría."
+      },
+      "model": {
+        "intro": "Una taza de café cede calor a la habitación, tanto más cuanto más caliente está que ella. Es la ley de enfriamiento de Newton: la diferencia con la temperatura de la habitación se reduce en la misma proporción en tiempos iguales.",
+        "newton": "Lo rápido que ocurre lo dice k: hA es el calor que la taza cede por grado de diferencia, m·c el calor que su contenido necesita para un grado. Más líquido en la misma taza significa un k menor: solo, 200 g de café se enfrían a 0,036 por minuto; con 50 g de leche, a 0,029.",
+        "solution": "La solución: la diferencia con la habitación cae exponencialmente. El café solo la reduce a la mitad en 19,3 minutos; con la leche tarda 23,7 minutos. A los diez minutos el café solo aún está a 68,9 °C.",
+        "mix": "Cuando entra la leche, café y leche se encuentran en la temperatura de mezcla: sus temperaturas ponderadas por la masa por la capacidad calorífica específica (regla de Richmann). 50 g de leche a 5 °C en 200 g de café a 90 °C dan 74,4 °C.",
+        "budget": "Al final solo cuenta el calor: lo que café y leche traen al principio, menos el calor Q que la taza ha cedido a la habitación. Con la leche desde el principio cede 14,1 kJ en diez minutos; sola, 17,6 kJ, porque está más caliente todo el rato. Al beber, la taza con la leche desde el principio está a 60,6 °C; la de la leche justo antes de beber, a 57,2 °C.",
+        "table": "Si la leche espera sobre la mesa, se calienta hacia la habitación por la misma ley, a medias en el tiempo t½. Toma calor de la habitación, que luego entra con ella en la taza. Si se calienta a medias en 20 minutos, a los diez está a 9,4 °C."
+      },
+      "symbols": {
+        "T": "temperatura del café",
+        "t": "tiempo desde que se sirvió",
+        "TR": "temperatura de la habitación",
+        "k": "tasa de enfriamiento",
+        "hA": "calor que la taza cede por grado de diferencia (coeficiente de transferencia de calor por área)",
+        "m": "masa del contenido",
+        "c": "capacidad calorífica específica",
+        "T0": "temperatura al principio",
+        "Tmix": "temperatura de mezcla",
+        "coffee": "masa, capacidad calorífica específica y temperatura del café",
+        "milk": "masa, capacidad calorífica específica y temperatura de la leche",
+        "C": "capacidades caloríficas del café y de la leche, m·c",
+        "TE": "temperatura al beber",
+        "Q": "calor que la taza ha cedido a la habitación",
+        "tE": "tiempo hasta beber",
+        "TF": "temperatura en la nevera",
+        "half": "tiempo en que la leche se calienta a medio camino de la habitación"
+      },
+      "sweet": {
+        "heat": "El truco: ambas tazas ceden calor en proporción a cuánto más calientes están que la habitación. El café solo es el más caliente durante los diez minutos, así que cede más: 17,6 kJ en lugar de 14,1 kJ. La leche trae el mismo frío, pronto o tarde; lo que el café solo cedió de más falta al final: 3,5 kJ, 3,4 °C.",
+        "mass": "Unas cuatro quintas partes se deben a la masa: con la leche, la misma taza tiene más calor que perder y se enfría más despacio. Por eso la leche enseguida gana incluso con leche ya a temperatura ambiente, por 2,7 °C, donde el libro de texto, con un solo k para ambas, encuentra un empate. El resto, 0,7 °C, es el frío de la leche: echada enseguida, la habitación tiene diez minutos para compensarlo.",
+        "table": "Solo la leche que espera sobre la mesa, calentándose, puede darle la vuelta: toma calor de la habitación mientras espera. En el objeto expuesto no basta. Con cinco minutos de espera, en cambio, la leche después gana si se calienta a medio camino de la habitación en menos de 2,75 minutos, unas siete veces más rápido de lo que se enfría el café solo.",
+        "chart_hint": "El calor que cada taza ha cedido a la habitación desde que se sirvió, en kJ: la izquierda con la leche desde el principio, la derecha sola hasta su leche justo antes de beber."
+      },
+      "computed": {
+        "system": "Aquí no se calcula paso a paso: cada temperatura es una fórmula cerrada. Hasta que llega la leche, el café solo se enfría según Newton; al echarla vale la regla de Richmann; después la mezcla sigue enfriándose con su propio k, menor. La página introduce el tiempo que marca el reloj.",
+        "data": "El café cuenta como agua, 4184 J/(kg·K), la leche como leche entera, 3770 J/(kg·K) (Engineering ToolBox). La taza cede 0,5 W por grado de diferencia, igual con o sin leche: así 200 g de café solo se enfrían a 0,036 por minuto, la tasa que Kurzweg (Universidad de Florida) midió en una taza de café solo.",
+        "check": "Las pruebas de la página calculan taza y leche una segunda vez paso a paso con Runge-Kutta y comprueban el calor: al beber, cada taza tiene lo que trajeron café y leche, menos lo que cedió, más lo que la leche tomó sobre la mesa. Se calcula en su navegador, con las mismas fórmulas que el motor de cálculo del sitio.",
+        "left_out": "Se deja fuera: la evaporación y la radiación térmica, por las que el café caliente pierde más de lo que dice su diferencia con la habitación; en el café caliente la evaporación es incluso la mayor pérdida. No dan la vuelta a la respuesta: Israel, Saltzman y Wagon demostraron que la leche enseguida sigue más caliente siempre que la pérdida por grado crezca con la temperatura, si café y mezcla siguen la misma ley. También se deja fuera: que la leche sube el nivel y moja más pared de la taza, lo que aumenta algo hA; la propia taza, que al principio quita calor al café, a ambas por igual; el removido, aquí instantáneo."
+      }
+    },
+    "checks": {
+      "cases": {
+        "coffee": {
+          "black": {
+            "title": "Diez minutos solo",
+            "setting": "200 g de café a 90 °C en la taza (hA = 0,5 W/K), la habitación a 20 °C, a los 600 s, antes de que llegue la leche.",
+            "reads": "La ley de enfriamiento de Newton tiene la solución T(t) = T_env + (T(0) − T_env)·e^(−rt), con r = hA/C y C = m·c; el agua tiene 4184 J/(kg·K).",
+            "why": "Comprueba el café solo que muestra la taza de la derecha hasta que llega su leche: 68,91 °C. Con +rt en lugar de −rt en el exponente, el café subiría por encima de 90 °C en vez de bajar hacia la habitación."
+          },
+          "mix": {
+            "title": "La leche enseguida",
+            "setting": "50 g de leche a 5 °C en 200 g de café a 90 °C, en el instante de echarla.",
+            "reads": "Regla de mezclas de Richmann: T_m = (m₁·c₁·T₁ + m₂·c₂·T₂)/(m₁·c₁ + m₂·c₂); el agua tiene 4184 J/(kg·K), la leche entera 3,77 kJ/(kg·K).",
+            "why": "Comprueba la temperatura de mezcla con la que empieza la taza de la izquierda: 74,37 °C. Promediando solo las masas, sin las capacidades caloríficas, saldrían 73,0 °C."
+          },
+          "now": {
+            "title": "Leche enseguida, a los diez minutos",
+            "setting": "Mezclado como arriba, luego 600 s en la misma taza.",
+            "reads": "Para leche que entra enseguida, George da T(t) = T_R + ((V_c·T_c + V_m·T_m)/(V_c + V_m) − T_R)·e^(−kt), con un solo k para café y mezcla.",
+            "why": "Comprueba la taza de la izquierda al beber: 60,58 °C. Con el k del café solo también para la mezcla, como en el libro de texto, serían solo 57,99 °C.",
+            "step": "Dos pasos desde las fuentes: se mezcla con las capacidades caloríficas (Richmann) en lugar de los volúmenes, y la mezcla se enfría con su propio k = hA/(m_K·c_K + m_M·c_M), de τ = mc/(hA) para su masa y capacidad calorífica."
+          },
+          "later": {
+            "title": "Leche justo antes de beber",
+            "setting": "El café 600 s solo en la taza, luego se añaden 50 g de leche a 5 °C.",
+            "reads": "Para leche que entra después, George da T(t₁⁻) = T_R + (T_C − T_R)·e^(−kt₁) y T(t₁⁺) = (V_c·T(t₁⁻) + V_m·T_m)/(V_c + V_m).",
+            "why": "Comprueba la taza de la derecha al beber: 57,16 °C, 3,42 °C por debajo de la de la izquierda.",
+            "step": "El café solo se enfría con k = hA/(m_K·c_K), de τ = mc/(hA) para el café solo; se mezcla con las capacidades caloríficas (Richmann) en lugar de los volúmenes."
+          },
+          "room": {
+            "title": "Leche a temperatura ambiente",
+            "setting": "La leche a 20 °C, como la habitación, una vez echada enseguida, otra a los 600 s.",
+            "reads": "Con un solo k para café y mezcla, la leche a temperatura ambiente no cambia nada, entre cuando entre (George). Israel, Saltzman y Wagon señalan que la leche cambia la masa y con ella el tiempo para bajar un grado.",
+            "why": "Comprueba lo que hace la masa sola: la leche enseguida 2,72 °C por delante, donde un solo k para ambas daría 0.",
+            "step": "Con T_M = T_R las tazas difieren en ΔT = m_K·c_K·(T_K − T_R)/(m_K·c_K + m_M·c_M)·(e^(−r_KM·t) − e^(−r_K·t)), con r_K = hA/(m_K·c_K) y r_KM = hA/(m_K·c_K + m_M·c_M) de τ = mc/(hA). Solo es cero si ambos r son iguales."
+          },
+          "turn": {
+            "title": "Cuándo gana la leche de la mesa",
+            "setting": "Cinco minutos hasta beber; la leche espera sobre la mesa y entra en la taza de la derecha a los 300 s; se calienta justo lo bastante rápido para que ambas tazas acaben igual de calientes.",
+            "reads": "George: si la leche está más fría que la habitación, echarla después enfría más el café. Israel, Saltzman y Wagon: si la leche estuviera simplemente al lado no habría diferencia; mantenida fría, no toma calor mientras el café se enfría.",
+            "why": "Comprueba el límite que la página da en «Cambiar»: 165 s, 2,75 minutos hasta la mitad. Si se calienta más rápido, gana la leche después; más despacio, la leche enseguida.",
+            "step": "La leche se calienta hacia la habitación según la solución de Newton, con r_M = ln 2/t½. La página halla el t½ con el que ambas tazas acaban igual de calientes a los cinco minutos como fórmula cerrada; la comprobación divide para ello 200 veces un intervalo de un segundo a una hora."
+          }
+        }
+      },
+      "symbols": {
+        "coffee_T": "temperatura en el tiempo t",
+        "coffee_Tenv": "temperatura del entorno",
+        "coffee_T0": "temperatura al principio",
+        "coffee_r": "tasa de enfriamiento",
+        "coffee_t": "tiempo",
+        "coffee_hA": "calor que la taza cede por grado de diferencia",
+        "coffee_m": "masa",
+        "coffee_c": "capacidad calorífica específica",
+        "coffee_Tm": "temperatura de mezcla",
+        "coffee_m12": "masas de los dos líquidos",
+        "coffee_c12": "sus capacidades caloríficas específicas",
+        "coffee_T12": "sus temperaturas antes de mezclar",
+        "coffee_TR": "temperatura de la habitación",
+        "coffee_mKM": "masas del café y de la leche",
+        "coffee_cKM": "capacidades caloríficas específicas del café y de la leche",
+        "coffee_t1": "momento en que entra la leche",
+        "coffee_TK": "temperatura del café al principio",
+        "coffee_TM": "temperatura de la leche",
+        "coffee_rK": "tasa de enfriamiento del café solo",
+        "coffee_rKM": "tasa de enfriamiento de la mezcla",
+        "coffee_dT": "ventaja de la leche enseguida sobre la leche después",
+        "coffee_half": "tiempo en que la leche se calienta a medio camino de la habitación"
+      }
+    }
+  }
+}

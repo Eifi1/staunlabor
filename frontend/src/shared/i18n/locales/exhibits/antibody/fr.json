@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "antibody": {
+      "at": {
+        "antibody": "Les anticorps sont des protéines du sang qui se fixent à un endroit précis d’un germe. Pour que l’un d’eux tienne, sa pointe doit correspondre à cet endroit, comme une clé à une serrure.",
+        "cells": "Ils sont fabriqués par les lymphocytes B, une sorte de globules blancs. Chacun ne peut fabriquer qu’une seule sorte d’anticorps, qu’il porte à sa surface. Des milliards de ces cellules circulent dans votre sang. D’où tiennent-elles la clé d’un germe qui hier n’existait même pas ?",
+        "page": "Ici, à gauche, se trouve un germe avec une serrure tirée au hasard. Cellule après cellule vient y essayer sa clé."
+      },
+      "view_scene": "À gauche, un germe aux bosses de longueurs différentes ; contre lui, la clé d’une cellule aux entailles de profondeurs différentes ; à droite, la descendance de la cellule dont la clé convient ; en bas, les segments de gène de la cellule",
+      "view_growth": "Combien de cellules qui conviennent il y a après combien de jours, à la première rencontre avec le germe et à la deuxième",
+      "view_chance": "Quelle chance qu’au moins une cellule parmi tant d’autres convienne, pour des clés à quatre, cinq et six entailles",
+      "scene": {
+        "germ": "Germe",
+        "cell": "Cellule {{number}}",
+        "copies": "Cellules : {{copies}}",
+        "heavy": "Segments de gène, chaîne lourde",
+        "light": "chaîne légère"
+      },
+      "growth": {
+        "axis": "Cellules dont la clé convient",
+        "first": "première rencontre",
+        "second": "deuxième rencontre",
+        "days": "jours",
+        "caption": "Chaque cran vers le haut veut dire dix fois plus ; doubler donne donc ici une droite. En haut, il y en a assez. Si davantage de cellules qui conviennent attendent à la deuxième rencontre, la droite part de plus haut."
+      },
+      "chance": {
+        "axis": "Au moins une clé convient, en %",
+        "cells": "tant de cellules",
+        "caption": "Calculé dans ce modèle, pour 4, 5 et 6 entailles. Chaque entaille de plus demande dix fois plus de cellules, et alors l’une d’elles convient là aussi presque à coup sûr."
+      },
+      "play": {
+        "title": "Cherchez la clé qui convient",
+        "hint": "Essayez d’abord des cellules une à une, puis laissez courir la recherche. Dès qu’une clé convient, sa cellule se divise.",
+        "caption": "Pendant la recherche, l’image ne montre que deux cellules par seconde ; toutes sont essayées. Un point plein sur la clé signifie que cette entaille est aussi profonde que la bosse est longue. À droite, 400 cellules au plus sont dessinées.",
+        "one": "Essayer une cellule",
+        "many": "Essayer cent mille cellules",
+        "another": "Nouveau germe",
+        "days": "Jours depuis la rencontre",
+        "days_hint": "Réglable dès qu’une clé convient. Le temps défile d’un jour par seconde.",
+        "cuts": "Entailles de la clé",
+        "cuts_hint": "Chaque entaille a l’une de dix profondeurs. Avec cinq entailles, une clé sur cent mille convient : à peu près aussi rare qu’un anticorps quelconque qui correspond à un endroit quelconque.",
+        "division": "D’une division à la suivante",
+        "division_hint": "Les repères : 4 à 8 heures pour des lymphocytes B qui se divisent vite.",
+        "needed": "Nombre de cellules suffisant",
+        "needed_hint": "Combien de cellules qui conviennent il faut. Une hypothèse de cette page, pas un nombre mesuré.",
+        "memory": "Combien de fois plus de cellules la deuxième fois",
+        "memory_hint": "Combien de cellules qui conviennent sont restées de la première rencontre et attendent. C’est aussi une hypothèse.",
+        "tiles": {
+          "keys": "Clés différentes",
+          "fits": "Conviennent jusqu’ici",
+          "share": "Chance d’au moins une réussite",
+          "half": "Cellules pour une chance de 50 %",
+          "sure": "Cellules pour une chance de 99 %",
+          "blood": "Conviennent parmi 2 milliards",
+          "first": "Assez à la première rencontre après",
+          "second": "Assez à la deuxième rencontre après",
+          "saved": "Gagné"
+        },
+        "status": {
+          "none": "Le germe est là. Il y a {{keys}} clés différentes, et une seule convient.",
+          "search": "Cellules essayées : {{cells}}. Aucune clé ne convient encore. Dans {{share}} % des cas, l’une aurait déjà convenu.",
+          "growing": "La clé de la cellule {{first}} convient. Elle se divise. Cellules après {{days}} jours : {{copies}}.",
+          "enough": "La cellule {{first}} convenait, et après {{days}} jours il y a {{needed}} cellules : assez. À la deuxième rencontre, il faut {{second}} jours."
+        }
+      },
+      "model": {
+        "intro": "Trois étapes : le hasard fabrique des clés avant qu’un germe soit là. Le germe désigne celle qui convient. La cellule désignée se multiplie.",
+        "pieces_intro": "Le génome n’a pas la place de transmettre un gène propre à chaque clé. L’être humain possède à la place des segments de gène dans sept boîtes, et chaque lymphocyte B en tire un dans cinq d’entre elles. Un anticorps se compose de deux sortes de chaînes : la lourde, faite des segments V, D et J, et la légère, faite d’un V et d’un J. La légère existe en deux types, kappa (κ) et lambda (λ).",
+        "pieces": "Autant de paires d’une chaîne lourde et d’une chaîne légère sont possibles. Les segments s’additionnent quand on en hérite, mais se multiplient quand on les combine : 162 segments donnent près de 2,5 millions de paires.",
+        "joints": "Et ce n’est que la plus petite part. Là où deux segments se rejoignent, des lettres de l’ADN se perdent et d’autres s’ajoutent au hasard. C’est là que naît l’essentiel de la diversité. Quelle forme un gène donne au bout du compte, cette page ne sait pas le calculer. Elle tire donc la forme elle-même au sort : une clé aux entailles de dix profondeurs chacune, toutes aussi probables.",
+        "chance": "La chance qu’une clé quelconque convienne. Avec cinq entailles, c’est une sur 100 000. Les chercheurs estiment à peu près ainsi la chance qu’un anticorps quelconque s’accroche à un endroit quelconque. C’est pourquoi la clé a ici cinq entailles.",
+        "none": "La chance que pas une seule de n cellules ne convienne. Elle diminue un peu à chaque cellule et devient infime quand elles sont nombreuses.",
+        "none_numbers": "À 69 315 cellules, c’est une chance sur deux ; à 460 515, au moins une convient dans 99 cas sur 100. Le sang d’une personne contient 2 à 4 milliards de lymphocytes B. Si chacun portait une clé fraîchement tirée, environ 20 000 conviendraient déjà parmi 2 milliards. En réalité, beaucoup de cellules sont des copies les unes des autres ; il y en a donc moins de différentes.",
+        "copies_intro": "Une seule cellule qui convient ne protège pas encore ; il en faut beaucoup. C’est le germe lui-même qui le déclenche : la cellule dont la clé accroche se divise, et toute sa descendance hérite de la même clé. On appelle cela la sélection clonale. C’est un tri parmi des différences dues au hasard, comme chez les bactéries qui survivent à un médicament :",
+        "copies": "Le nombre de cellules qui conviennent double à chaque temps de division T.",
+        "days": "Voici combien de temps il faut pour que N₀ cellules deviennent M. S’il en attend k fois plus la deuxième fois, les premiers doublements sont épargnés. Le temps ainsi gagné ne dépend pas du nombre qu’il faut à la fin.",
+        "days_numbers": "D’une cellule à un million, il y a 20 doublements. À 8 heures par division, cela prend 6,6 jours dans ce modèle, à 4 heures 3,3. Si 100 cellules attendent au lieu d’une, c’est 4,4 jours au lieu de 6,6. Le million et la centaine sont des hypothèses. Que la deuxième fois soit plus rapide est bien établi ; les vaccins reposent là-dessus.",
+        "better": "S’y ajoute une chose que le modèle laisse de côté : pendant que les cellules se divisent, les gènes de leur clé changent exceptionnellement souvent. La plupart des changements nuisent ou n’apportent rien. Les cellules qui tiennent mieux s’imposent, et après bien des tours les anticorps tiennent environ mille fois plus fort qu’au début."
+      },
+      "computed": {
+        "draws": "Chaque cellule est vraiment tirée au sort : un nombre au hasard pour les entailles, un autre pour les segments de gène. Les deux ne sont pas liés ici. La page passe cellule après cellule jusqu’à ce qu’une clé soit juste à toutes les entailles.",
+        "enough": "Il faut autant de cellules pour qu’au moins une convienne avec la chance q, arrondi au nombre entier supérieur.",
+        "assumed": "Viennent de sources le nombre de segments de gène (un maximum ; d’autres listes en comptent un peu moins), la chance estimée à environ une sur cent mille et le temps de division de cellules qui se divisent vite. Sont supposés les cinq entailles à dix profondeurs, combien de cellules suffisent et combien attendent la deuxième fois.",
+        "left_out": "Laissés de côté : qu’une clé peut convenir plus ou moins bien ; qu’un germe offre beaucoup d’endroits où s’accrocher ; que les cellules qui attaqueraient le corps lui-même sont éliminées avant ; que certains segments sortent plus souvent ; l’élan avant la première division, l’aide des lymphocytes T et les cellules qui meurent ou cessent de se diviser. Les jours de la page sont donc les plus courts possibles, et ne prédisent pas combien dure une maladie."
+      },
+      "sweet": {
+        "trick": "L’astuce : le corps ne connaît pas le germe, et il n’a pas besoin de le connaître. Il fabrique des clés d’avance, à l’aveugle et en nombre immense. Puis il attend de voir laquelle convient et ne copie que celle-là.",
+        "numbers": "Une seule clé ne convient presque jamais, une sur 100 000. Avec un demi-million de clés, c’est l’inverse : ce serait un rare hasard qu’aucune ne convienne. Presque jamais devient presque toujours, par le seul nombre.",
+        "lock": "Sans aucune intention, une telle clé va dans une serrure pour laquelle personne ne l’a faite. Comment une vraie serrure reconnaît la bonne :"
+      },
+      "symbols": {
+        "pairs": "nombre de paires possibles d’une chaîne lourde et d’une chaîne légère",
+        "heavy": "segments de gène de la chaîne lourde : 51, 25 et 6",
+        "kappa": "segments de gène de la chaîne légère, type kappa : 40 et 5",
+        "lambda": "segments de gène de la chaîne légère, type lambda : 31 et 4",
+        "chance": "chance qu’une clé tirée au hasard convienne",
+        "cuts": "nombre d’entailles",
+        "none": "chance qu’aucune des n cellules ne convienne",
+        "cells": "nombre de cellules essayées",
+        "clone": "cellules portant la clé qui convient au temps t",
+        "start": "cellules qui conviennent au début",
+        "time": "temps depuis la rencontre",
+        "division": "temps d’une division à la suivante",
+        "until": "temps jusqu’à ce qu’il y en ait assez",
+        "enough": "nombre de cellules qui suffit",
+        "saved": "temps gagné à la deuxième rencontre",
+        "memory": "combien de fois plus de cellules attendent à la deuxième rencontre",
+        "cells_for": "nombre de cellules nécessaires",
+        "wanted": "chance voulue qu’au moins une convienne"
+      }
+    },
+    "checks": {
+      "cases": {
+        "antibody": {
+          "pieces": {
+            "title": "162 segments, 2,5 millions de paires",
+            "setting": "La page telle qu’elle commence. Les réglages ne jouent aucun rôle ici.",
+            "reads": "La liste des segments de gène utilisables de l’être humain, au plus : V 51, D 25, J 6 pour la chaîne lourde ; V 40 et J 5 pour kappa, V 31 et J 4 pour lambda. On tire au hasard un V, un D et un J pour la chaîne lourde, un V et un J pour la légère.",
+            "why": "Vérifie parmi combien de paires la page tire au sort. Le compte doit être juste à l’unité près.",
+            "step": "Chaînes lourdes : 51 · 25 · 6 = 7650. Chaînes légères : 40 · 5 + 31 · 4 = 324, car une chaîne légère est soit kappa, soit lambda. Multiplié : 2 478 600. La source donne les segments ; la multiplication est notre étape."
+          },
+          "none": {
+            "title": "Trois cent mille cellules, et aucune ne convient",
+            "setting": "Cinq entailles, 300 000 cellules essayées.",
+            "reads": "La chance qu’un endroit échappe au système immunitaire est (1 − p) puissance le nombre de clés, à peu près e puissance moins p fois ce nombre. La chance p pour une paire quelconque est estimée à environ 10⁻⁵.",
+            "why": "Vérifie la chance sur laquelle repose toute la page : e⁻³ = 0,0498, soit 5 cas sur 100. La page montre l’autre côté, 95,0 %. Elle calcule sans l’approximation de la source ; les deux diffèrent donc d’un cent-millième et demi."
+          },
+          "enough": {
+            "title": "Combien de clés suffisent",
+            "setting": "Cinq entailles, 46 052 cellules essayées.",
+            "reads": "99 % des germes offrant chacun 10 endroits où s’accrocher doivent être reconnus par au moins un anticorps. Il en découle, selon p, 5 · 10⁴ à 5 · 10⁵ clés différentes ; pour p = 10⁻⁵, c’est le plus petit nombre.",
+            "why": "Vérifie le chemin inverse : d’une chance voulue au nombre de cellules. À chaque endroit, 37 % suffisent alors, puisque le germe en a dix. La page calcule 46 052 ; la source arrondit à un chiffre, un dixième est donc admis."
+          },
+          "draws": {
+            "title": "Un million de cellules, vraiment tirées",
+            "setting": "Quatre entailles, un million de cellules essayées.",
+            "reads": "Avec la chance p par clé, un endroit échappe aux n clés avec (1 − p) puissance n : les clés sont tirées indépendamment les unes des autres.",
+            "why": "Vérifie le tirage lui-même et pas seulement la formule. Le hasard disperse un tel nombre d’environ 10 ; le triple est admis.",
+            "step": "Avec quatre entailles, une clé sur 10 000 convient. Sur un million tirées indépendamment, on en attend en moyenne 1 000 000 / 10 000 = 100 qui conviennent."
+          },
+          "doubling": {
+            "title": "Deux jours, six divisions",
+            "setting": "8 heures d’une division à la suivante, la cellule qui convient est trouvée, 2 jours après.",
+            "reads": "Le germe pousse justement la cellule qui lui correspond à se multiplier, et toute sa descendance est identique. Les lymphocytes B qui se divisent vite mettent 4 à 8 heures par division.",
+            "why": "Vérifie la croissance, comptée division par division.",
+            "step": "48 heures font six fois 8 heures : 2, 4, 8, 16, 32, 64 cellules. Les sources donnent la multiplication et le temps de division ; que toutes les cellules se divisent en même temps est supposé par le modèle."
+          },
+          "saved": {
+            "title": "Ce qu’épargnent cent cellules en attente",
+            "setting": "8 heures d’une division à la suivante, 100 fois plus de cellules la deuxième fois.",
+            "reads": "À une deuxième rencontre avec le même germe, le système immunitaire le reconnaît et répond plus vite et plus fort. Les lymphocytes B qui se divisent vite mettent 4 à 8 heures par division.",
+            "why": "Vérifie le temps que la mémoire fait gagner dans ce modèle. La source dit seulement que c’est plus rapide, pas de combien.",
+            "step": "La deuxième fois, les doublements de 1 à 100 sont épargnés : log₂ 100 = 6,64 de 8 heures, soit 53,2 heures ou 2,21 jours."
+          }
+        }
+      },
+      "symbols": {
+        "antibody_K": "nombre de paires possibles",
+        "antibody_P0": "chance qu’aucune cellule ne convienne",
+        "antibody_p": "chance qu’une clé convienne",
+        "antibody_n": "nombre de cellules essayées",
+        "antibody_R": "nombre de clés qui suffit",
+        "antibody_pe": "chance qu’un endroit échappe",
+        "antibody_F": "nombre moyen de clés qui conviennent",
+        "antibody_N": "cellules après le temps t",
+        "antibody_t": "temps depuis la rencontre",
+        "antibody_T": "temps d’une division à la suivante",
+        "antibody_dt": "temps gagné",
+        "antibody_k": "combien de fois plus de cellules attendent"
+      }
+    }
+  }
+}

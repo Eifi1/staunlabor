@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "cricket": {
+      "at": {
+        "sings": "C'est un soir d'été en Amérique du Nord. Dans les buissons chante un grillon thermomètre : un petit grillon arboricole clair, au chant très régulier.",
+        "count": "Comptez ses cris pendant 7 secondes et ajoutez 5. Regardez ensuite le thermomètre. En êtes-vous proche ?"
+      },
+      "view_scene": "Un grillon sur une brindille, à côté un point par cri et un thermomètre",
+      "view_chart": "Cris par minute selon la température, pour trois grillons",
+      "view_recipe": "Une échelle de température : d'abord 5 degrés, puis un point par cri jusqu'à 20 degrés",
+      "chart": {
+        "up": "Cris par minute",
+        "along": "Température en °C",
+        "east": "Est",
+        "west": "Ouest",
+        "riley": "Riley",
+        "caption": "Trois droites, trois grillons, celui choisi en trait fort. Anneaux : les enregistrements de Walker dans l'Ohio, relevés sur sa figure. En dessous et au-dessus, sa droite est seulement prolongée. En tirets : le même facteur tous les dix degrés. Point : votre soirée."
+      },
+      "recipe": {
+        "count": "{{n}} cris en {{s}} s",
+        "caption": "Chaque cri en 7 secondes vaut un degré. Le 5 remplit la partie du bas, où plus aucun grillon ne chante."
+      },
+      "play": {
+        "title": "Compter les cris",
+        "hint": "Faites chanter le grillon et comptez avec lui. Le dé amène une soirée dont vous ne connaissez pas encore la température.",
+        "dice": "Soirée inconnue",
+        "show": "Montrer le thermomètre",
+        "singer": "Qui chante ?",
+        "singers": {
+          "east": "Est des États-Unis",
+          "west": "Ouest des États-Unis",
+          "riley": "Grillon de Riley"
+        },
+        "recipe": "Recette",
+        "option": "{{s}} s, plus {{add}} : {{scale}}",
+        "who": {
+          "celsius": "Pour l'est, en Celsius : convertie de la droite de Walker et arrondie.",
+          "walker": "Pour l'est, en Fahrenheit : de Thomas Walker, 1962.",
+          "west": "Pour l'ouest, en Fahrenheit : aussi de Walker.",
+          "dolbear": "La célèbre règle d'Amos Dolbear, de 1897, en Fahrenheit. Il n'a pas nommé son grillon."
+        },
+        "temp": "Température",
+        "temp_hint": "Au-dessous de 8,9 °C, le grillon se tait dans ce modèle.",
+        "hidden": "La température est cachée jusqu'à la fin du temps.",
+        "sound_hint": "Chaque cri en un son bref et aigu.",
+        "caption": "À chaque cri, des arcs apparaissent près de l'aile et un point à droite. La barre du bas montre la durée du comptage. Lors d'une soirée inconnue, vous comptez seul, et les points ne viennent qu'à la fin.",
+        "count_tile": "Comptés",
+        "reading_tile": "Lecture",
+        "error_tile": "Lecture moins thermomètre",
+        "rate_tile": "Cris par minute",
+        "worth_tile": "Un cri de plus ajoute",
+        "spread_tile": "Les grillons de l'Ohio s'écartent d'environ",
+        "steady_tile": "Avec un facteur fixe tous les dix degrés",
+        "self": "Comptez vous-même",
+        "later": "Après le comptage seulement",
+        "silent": "Il se tait",
+        "in_f": "{{f}} °F, soit {{c}} °C",
+        "status": {
+          "ready": "Lancez le chant et comptez pendant {{s}} secondes.",
+          "counting": "Comptez avec lui pendant {{s}} secondes.",
+          "done": "{{count}} cris, plus {{add}} : {{reading}}. Le thermomètre indique {{temp}} °C.",
+          "silent": "À {{temp}} °C, il ne chante pas. Sans cris, il n'y a rien à lire.",
+          "wrong": "Cette recette ne convient pas à ce grillon.",
+          "beyond": "Aucun enregistrement de Walker dans l'Ohio n'a été fait par une telle chaleur. Ici, la droite est seulement prolongée.",
+          "below": "Aucun enregistrement de Walker dans l'Ohio n'a été fait par une telle fraîcheur. Ici, la droite est seulement prolongée."
+        }
+      },
+      "sweet": {
+        "why": "Pourquoi 13 secondes, et pourquoi 40 ? La droite de Walker atteint zéro cri à 40,5 °F. Et pour chaque degré Fahrenheit, 13,2 secondes donnent exactement un cri de plus. Compter 13 secondes, c'est donc compter les degrés au-dessus de 40.",
+        "celsius": "En Celsius, la même droite a son zéro à 4,7 °C, et il faut 7,3 secondes pour un cri par degré. Arrondi : 7 secondes, plus 5.",
+        "coarse": "Compter si peu de temps a un prix. On ne compte que des cris entiers, et un de plus ou de moins fait ici tout un degré. Qui compte plus longtemps lit plus finement."
+      },
+      "model": {
+        "intro": "Quand le grillon se réchauffe, il peut frotter ses ailes plus vite. Dans le modèle, il est toujours exactement à la température de l'air. Son rythme trahit alors la température.",
+        "line": "L'entomologiste Thomas Walker a enregistré des grillons de l'Ohio en laboratoire et tracé une droite à travers les mesures. Chaque degré Celsius ajoute 8,2 cris par minute, comptés à partir de 4,7 °C.",
+        "numbers": "À 20 °C, cela fait 126 cris par minute, à 25 °C déjà 167. Sur la figure de Walker, on distingue 35 enregistrements, entre 18 et 31 °C. Parmi eux, 32 sont à 1 °C au plus de la droite, le pire à 1,6 °C.",
+        "back": "La recette est la même droite, lue à l'envers. Si l'on compte exactement 60/k secondes, chaque cri est un degré, et il ne reste qu'à ajouter le point zéro.",
+        "factor": "Beaucoup de réactions chimiques accélèrent à peu près du même facteur tous les dix degrés, appelé Q₁₀. Sur la droite de Walker, le grillon chante à 25 °C 2,0 fois plus vite qu'à 15 °C, mais à 30 °C seulement 1,7 fois plus vite qu'à 20 °C. Un facteur fixe ne convient donc que sur une partie.",
+        "bend": "La nature n'est pas tout à fait droite non plus. Carl et Edward Bessey ont compté au Nebraska en 1897 et vu qu'au-dessous de 60 °F (15,6 °C) les grillons chantent un peu plus vite que ne le dit leur droite. Ils y ont dessiné une courbe.",
+        "others": "La recette ne vaut que pour le bon grillon. Dans l'ouest des États-Unis, la même espèce chante plus vite. Le grillon de Riley lui ressemble presque en tout et chante bien plus lentement : à 20 °C, la recette de l'est donne 15 °C.",
+        "dolbear": "La célèbre règle de Dolbear, 15 secondes plus 40, ne convient pas bien non plus à ce grillon. À 25 °C, elle donne 27,8 °C. Walker doutait de son exactitude. Il conseillait de comparer soi-même les grillons du lieu à un thermomètre. C'est encore plus vrai hors d'Amérique du Nord, où chantent d'autres espèces.",
+        "ends": "À 48 °F (8,9 °C), B. B. Fulton entendait encore chanter des grillons, près de leur limite inférieure. Au-dessous, le modèle les fait taire.",
+        "reaction": "Une horloge chimique qui bat toute seule :",
+        "enzyme": "Ce qui rend rapides les réactions du corps :"
+      },
+      "computed": {
+        "closed": "Tout ici est en formules directes, sans pas de temps. Le grillon de la page chante exactement au rythme de la droite.",
+        "count": "On ne compte que des cris entiers. Le comptage commence un demi-intervalle avant le premier, c'est donc le nombre arrondi.",
+        "steady": "La courbe en tirets a un facteur fixe tous les dix degrés. Elle rejoint la droite à 15 et 25 °C. À 10 °C, elle donnerait 60 cris par minute au lieu de 43, à 30 °C 234 au lieu de 208.",
+        "lines": "La droite de l'ouest est la recette de Walker pour cette région, retournée. Celle du grillon de Riley est relevée sur sa figure, qui montre les données de Fulton, à deux cris près environ.",
+        "left_out": "Sont laissés de côté : les différences d'un grillon à l'autre, un grillon plus chaud ou plus froid que l'air, la courbe des Bessey au froid et les pauses du chant. Les sons sont simplifiés : les huit ou onze impulsions d'un cri se suivent régulièrement, à hauteur fixe. Les vraies viennent par petits groupes, et par temps chaud elles sont plus aiguës."
+      },
+      "symbols": {
+        "N": "cris par minute",
+        "k": "pente de la droite : tant de cris par minute en plus par degré",
+        "T": "température",
+        "T0": "zéro de la droite : il n'y aurait là aucun cri",
+        "n": "cris comptés",
+        "t": "durée du comptage",
+        "Q": "facteur dont le grillon accélère avec dix degrés de plus",
+        "N15": "cris par minute à 15 °C",
+        "Ns": "cris par minute avec un facteur fixe",
+        "floor": "arrondi à l'entier inférieur"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cricket": {
+          "dolbear": {
+            "title": "L'exemple de Dolbear lui-même",
+            "setting": "Un grillon à 100 cris par minute, ici à 16,9 °C. Recette : 15 s, plus 40.",
+            "reads": "Dolbear, 1897 : 100 cris par minute signifient 65 °F. Cela fait 18,3 °C.",
+            "why": "Vérifie la recette. Si le thermomètre indique moins, cela tient à la règle de Dolbear, non au calcul."
+          },
+          "second": {
+            "title": "Le chant à 25 °C",
+            "setting": "Est des États-Unis, 25 °C.",
+            "reads": "Walker, « Singing Insects of North America » : environ 2,8 cris par seconde.",
+            "why": "Vérifie la droite avec une seconde indication du même chercheur. Son nombre est arrondi."
+          },
+          "nebraska": {
+            "title": "Quatre grillons du Nebraska",
+            "setting": "Est des États-Unis, 66,5 °F, soit 19,2 °C.",
+            "reads": "Les Bessey ont compté pour quatre grillons 122, 121, 122 et 118 cris par minute, 120,8 en moyenne. La droite donne 119.",
+            "why": "Vérifie la droite sur des grillons qui n'y sont pas entrés. Trois pour cent sont admis : ces quatre-là diffèrent déjà d'autant."
+          },
+          "oregon": {
+            "title": "Un grillon de l'Oregon",
+            "setting": "Ouest des États-Unis, 71 °F, soit 21,7 °C.",
+            "reads": "Fulton a compté 155 cris par minute dans une pièce. La droite de l'ouest donne 158.",
+            "why": "Vérifie la droite de l'ouest. Le grillon de l'Ohio de Fulton en faisait 130 dans la même pièce, où la droite de Walker donnerait 139 : chaque grillon s'écarte un peu."
+          },
+          "riley": {
+            "title": "Le sosie",
+            "setting": "Grillon de Riley, 70 °F, soit 21,1 °C.",
+            "reads": "Fulton : seulement 90 cris par minute, là où l'autre grillon de l'Oregon en fait 160. La droite donne 91.",
+            "why": "Vérifie que la droite relevée sur la figure s'accorde avec le texte de Fulton."
+          },
+          "doubling": {
+            "title": "Deux fois plus vite en dix degrés",
+            "setting": "Est des États-Unis, de 15 à 25 °C.",
+            "reads": "De la droite imprimée de Walker : un facteur de 1,97.",
+            "why": "Vérifie le facteur que suit la courbe en tirets.",
+            "step": "15 °C font 59 °F, 25 °C font 77 °F. Mis dans la droite de Walker, ils donnent 84,5 et 166,6 cris par minute. Divisé : 1,97."
+          }
+        }
+      },
+      "symbols": {
+        "cricket_N": "cris par minute",
+        "cricket_f": "cris par seconde",
+        "cricket_F": "température en Fahrenheit",
+        "cricket_k": "pente de la droite",
+        "cricket_b": "ordonnée de la droite, à 0 °F",
+        "cricket_Q": "facteur de 15 à 25 °C",
+        "cricket_N25": "cris par minute à 25 °C",
+        "cricket_N15": "cris par minute à 15 °C"
+      }
+    }
+  }
+}

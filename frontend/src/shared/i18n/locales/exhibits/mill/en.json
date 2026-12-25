@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "mill": {
+      "top_view": "The mill from above: the shaft in the middle, two wheels on their axles, the crank to turn it, and each wheel's angular momentum as an arrow",
+      "side_view": "One wheel from the side, square to its axle: the shaft, the hinge, the wheel on its piece of track and the scale under it, with the forces as arrows",
+      "at": {
+        "wheels": "Two heavy wheels stand upright on a circular track. Each turns on a level axle, and each axle hangs from an upright shaft by a hinge, so the wheel can rise and fall. That is how an edge mill is built, the kind that crushes nuts, ore or waste paper.",
+        "turn": "Turn the shaft and the wheels roll round the track. The track rests on springs; how far it sinks shows how hard the wheels press – and that depends on how fast they go."
+      },
+      "play": {
+        "title": "The mill",
+        "hint": "Start the mill, drag the crank round or set the shaft's turn. While the mill stands still, the scale shows the wheel's weight alone.",
+        "rpm": "The shaft's turn",
+        "rpm_unit": "rpm",
+        "rpm_hint": "Turns a minute; below zero the shaft turns the other way.",
+        "radius": "The wheel's radius",
+        "radius_hint": "From the axle to the wheel's rim.",
+        "track": "Distance from the shaft",
+        "track_hint": "From the shaft to the middle of the wheel, where it stands on the track.",
+        "mass": "Mass of one wheel",
+        "mass_hint": "Changes every force by the same factor, but not their ratio to the weight.",
+        "shape": "The wheel",
+        "shapes": {
+          "disc": "Disc",
+          "ring": "Ring"
+        },
+        "caption": "Left from above, right one wheel from the side. The arrows below show what the wheel presses on the track with – grey its weight m·g, coloured the extra ΔN –, the arrows at the hinge what the axle pulls on the shaft with: ΔN upwards and F outwards. L is each wheel's angular momentum.",
+        "verdict": "At {{rpm}} turns a minute the scale shows {{scale}} kg instead of {{mass}} kg: the wheel presses {{share}} % harder on the track than it weighs. Turned the other way, just the same.",
+        "verdict_still": "With the shaft standing still, the wheel presses on the track with its weight, no more. Turn the shaft, one way or the other.",
+        "scale": "Scale"
+      },
+      "figures": {
+        "scale": "The scale shows",
+        "extra": "More than the weight",
+        "spin": "The wheel's turn",
+        "torque": "Gyroscopic torque",
+        "pull": "Pull to the middle",
+        "lift": "Pull on the shaft, upwards",
+        "twice": "Twice the weight from"
+      },
+      "chart": {
+        "hint": "How hard the wheel presses on the track against the shaft's turn, both ways; the dashed line is its weight, the dot the mill now.",
+        "press": "Push on the track",
+        "rpm": "The shaft's turn",
+        "weight": "Weight",
+        "now": "now"
+      },
+      "model": {
+        "intro": "A rolling wheel turns about its axle. The shaft carries the axle round in a circle, so the direction the wheel turns about turns too – and that takes a torque.",
+        "rolling": "The wheel rolls without slipping: its middle runs round at Ω·R while the point on the track stands still. So it turns R/a times as fast as the shaft.",
+        "spin": "The wheel's angular momentum lies along its axle, pointing to the shaft. A solid disc has the moment of inertia ½·m·a² about its axle, a thin ring, its mass all at the rim, twice that: k is ½ or 1.",
+        "torque": "The shaft turns the axle and the angular momentum with it: its direction changes by Ω every second. That takes a torque L·Ω about the level line through the hinge, square to the axle.",
+        "press": "About that line the hinge lets the axle tip freely; it can give no torque. The weight turns the wheel down, the track pushes against it. Only the track can give the torque still missing: it pushes ΔN more, at the lever R – and R cancels.",
+        "hinge": "To run round in a circle, the wheel is pulled to the middle by the axle with F. And since nothing rises or falls, the hinge holds the axle down with ΔN: the scale shows more, the shaft is lifted by as much, and the mill as a whole weighs no more.",
+        "numbers": "In this build the wheel turns {{spin}} times a minute. Its angular momentum is {{momentum}} kg·m²/s, the shaft turns it with {{torque}} N·m, and at the lever of {{track}} m that is {{extra}} kN more on the track.",
+        "left_out": "Left out: the wheel's width – a wide cylinder cannot roll on a circle without slipping across, and that is just what grinds the material –, the axle's mass, rolling resistance, the air, the track's give and the tilt of the axle it brings. The turn is steady. Each wheel has a hinge of its own: two wheels on one stiff axle through the shaft would cancel each other's torques in the axle, which would only bend."
+      },
+      "symbols": {
+        "omega": "the wheel's turn about its axle",
+        "Omega": "the shaft's turn",
+        "R": "the distance of the wheel's middle from the shaft",
+        "a": "the wheel's radius",
+        "L": "the wheel's angular momentum",
+        "Is": "the wheel's moment of inertia about its axle",
+        "k": "½ for the disc, 1 for the ring",
+        "m": "the wheel's mass",
+        "M": "the torque that turns the angular momentum's direction",
+        "dN": "the push on the track beyond the weight",
+        "F": "the axle's pull to the middle",
+        "g": "the acceleration of gravity",
+        "Omega2": "the shaft's turn at which the wheel presses with twice its weight",
+        "phi": "the shaft's angle",
+        "psi": "the wheel's angle about its axle",
+        "dt": "the time of one frame"
+      },
+      "sweet": {
+        "ratio": "Divide the extra by the weight, and the mass and the distance from the shaft drop out. What is left is the wheel's radius and the turn, squared – which is why the mill presses just the same turned the other way.",
+        "formula": "The extra in proportion to the weight: half as much for the disc as for the ring.",
+        "numbers": "At {{rpm}} turns a minute a disc of {{radius}} m radius presses {{disc}} % more than it weighs, a ring of the same size {{ring}} % – twice as much, since its mass sits all at the rim.",
+        "twice_formula": "How fast the shaft must turn for the wheel to press with twice its weight.",
+        "twice": "The disc presses with twice its weight from {{disc}} turns a minute, the ring from {{ring}}. Big wheels need less: the turn falls with the square root of the radius.",
+        "magnus": "An example from Kurt Magnus's book on gyroscopes (1971): a wheel of 20 cm radius, led round 100 times a minute, presses on the track with more than its weight besides – {{share}} % more.",
+        "chart_hint": "The turn for twice the weight against the wheel's radius, for the disc and the ring; the dot is the wheel now."
+      },
+      "computed": {
+        "system": "There is no differential equation to solve here: with a steady turn every force is a closed formula. Each frame the drawing turns the shaft on by Ω·Δt and the wheel by ω·Δt about its axle:",
+        "step": "The shaft's angle and the wheel's after one frame.",
+        "hand": "Drag the crank and the shaft's angle follows the hand; the turn is what the hand kept up over about the last quarter of a second.",
+        "check": "The same formulas stand in Python (in the site's engine) and in the browser; both must give the same numbers."
+      }
+    },
+    "checks": {
+      "cases": {
+        "mill": {
+          "spin": {
+            "title": "How fast the wheel rolls",
+            "setting": "The page's mill: a disc of 50 cm radius and a tonne, 80 cm from the shaft, 30 turns a minute.",
+            "reads": "Rolling without slipping, the wheel's middle runs at Ω·R and its rim at the track stands still: ω = Ω·R/a.",
+            "why": "Checks the number everything else stands on: 5.03 a second, 48 turns a minute."
+          },
+          "magnus": {
+            "title": "Magnus's example",
+            "setting": "A disc of 20 cm radius, 100 turns a minute.",
+            "reads": "For a solid disc the extra in proportion to the weight is a·Ω²/(2g), whatever the distance from the shaft and the mass.",
+            "why": "Checks the extra against an example from the literature: 1.118 times the weight, so more than the weight, as the source says."
+          },
+          "twice": {
+            "title": "Twice the weight",
+            "setting": "The page's disc, turned so fast that it presses with twice its weight.",
+            "reads": "When the track pushes with twice the weight, the extra gives just m·g·R at the lever; with L·Ω = ½·m·a·R·Ω² that is Ω = √(2g/a).",
+            "why": "Checks the turn the page gives for twice the weight: 59.81 turns a minute."
+          },
+          "ring": {
+            "title": "A ring instead of a disc",
+            "setting": "The page's mill with a thin ring of the same mass and size.",
+            "reads": "A ring has all its mass at the rim: its moment of inertia is m·a², twice the disc's, and so is the extra.",
+            "why": "Checks the ring's extra: 0.5032 times the weight, twice the disc's.",
+            "step": "The first source gives N = C·ψ̇²/r for a runner with the moment of inertia C about its axle; put in is the thin ring's C = m·r² from the second, divided by G = m·g."
+          },
+          "couple": {
+            "title": "The hinge holds the axle down",
+            "setting": "The page's mill.",
+            "reads": "The shaft turns the angular momentum L at Ω: that takes the torque Ω·L. Track and hinge give it as a couple at the lever R: the track pushes ΔN more, the hinge pulls ΔN down.",
+            "why": "Checks that the extra on the track and the hinge's pull fit the gyroscopic torque over the lever R: 2467 N.",
+            "step": "Tatum's τ = Ω × L holds for any angular momentum a turn Ω carries along; here L = I·ω with the disc's I = ½·m·a² (third source) and ω from the rolling (fourth). That the hinge gives no torque and pulls down, the second says; the couple at the lever R is the one step."
+          },
+          "pull": {
+            "title": "The pull to the middle",
+            "setting": "The page's mill: a tonne, 80 cm from the shaft, 30 turns a minute.",
+            "reads": "The wheel's middle runs round a circle: that takes the centripetal force m·R·Ω², and the axle gives it.",
+            "why": "Checks the pull the page gives: 7896 N."
+          }
+        }
+      },
+      "symbols": {
+        "mill_omega": "the wheel's turn about its axle",
+        "mill_Omega": "the shaft's turn",
+        "mill_R": "the distance of the wheel's middle from the shaft",
+        "mill_a": "the wheel's radius",
+        "mill_dN": "the push on the track beyond the weight",
+        "mill_m": "the wheel's mass",
+        "mill_Omega2": "the shaft's turn at which the wheel presses with twice its weight",
+        "mill_Is_ring": "the thin ring's moment of inertia about its axle",
+        "mill_Is": "the disc's moment of inertia about its axle",
+        "mill_hold": "the extra on the track, and the hinge's pull down",
+        "mill_L": "the wheel's angular momentum",
+        "mill_F": "the axle's pull to the middle"
+      }
+    }
+  }
+}

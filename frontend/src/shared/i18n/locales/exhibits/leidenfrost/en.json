@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "leidenfrost": {
+      "at": {
+        "plate": "A metal plate is heated to a temperature you set, and a dropper over it lets water fall on it drop by drop. A little above 100 °C a drop spreads out on the metal, boils and is gone with a hiss within a second or two.",
+        "drop": "Turn the plate up past about 200 °C and the drops behave quite differently: they ball up, skitter about on the plate as if it were greased, and last a minute or more. Hotter still they go a little sooner again – but never as soon as on the cooler plate."
+      },
+      "view_hanging": "The drop hangs at the dropper over the plate at {{plate}} °C",
+      "view_floating": "The drop floats over the plate at {{plate}} °C on {{film}} µm of vapour",
+      "view_touching": "The drop lies spread on the plate at {{plate}} °C and boils",
+      "view_gone": "The drop is gone; the plate at {{plate}} °C",
+      "play": {
+        "title": "The hot plate",
+        "hint": "Set the plate's temperature and let a drop fall. You may turn the plate up or down while the drop lives.",
+        "plate": "Temperature of the plate",
+        "plate_hint": "Above {{point}} °C, the plate's Leidenfrost point, the drop floats.",
+        "drop": "Let a drop fall",
+        "caption": "A drop of {{radius}} mm radius. The vapour film under a floating drop is drawn ten times as thick as it is.",
+        "ready": "The drop hangs at the dropper. Set the plate and let it fall.",
+        "floating": "The drop floats on {{film}} µm of vapour. On this plate it lives {{life}} s.",
+        "touching": "The drop touches the metal and boils away with a hiss: in {{life}} s.",
+        "gone": "The drop was gone after {{time}} s."
+      },
+      "figures": {
+        "time": "Since the drop fell",
+        "radius": "Drop's radius",
+        "film": "Vapour film under it",
+        "life": "Lifetime on this plate"
+      },
+      "chart": {
+        "lifetime": "Lifetime",
+        "plate": "Plate's temperature",
+        "point": "Leidenfrost point",
+        "here": "you are here",
+        "flux": "Heat flux into the underside",
+        "lifetime_hint": "How long a fresh drop lives on the plate, against the plate's temperature, on a logarithmic scale: each decade is ten times the one below."
+      },
+      "change": {
+        "title": "Change the plate and the drop",
+        "hint": "A rough, scaled or tarnished plate raises the Leidenfrost point; a larger drop lives longer.",
+        "radius": "Drop's radius",
+        "radius_hint": "Above the capillary length, 2.5 mm, a real drop flattens into a puddle; the computation keeps it round.",
+        "point": "The plate's Leidenfrost point",
+        "point_hint": "About 193 °C for water on smooth metal.",
+        "at_point": "At the Leidenfrost point, {{point}} °C",
+        "peak": "Lifetime at the point, the longest",
+        "touching": "Just below it, touching",
+        "film": "Vapour film at the point",
+        "ratio": "Across the point the drop's life grows {{times}}-fold."
+      },
+      "model": {
+        "intro": "Where the drop's underside meets the hot plate, it boils at once. Above the Leidenfrost point the vapour it makes lifts the rest of the drop off the metal before it can touch again. From then on all the heat has to cross a thin layer of vapour, and vapour conducts heat poorly: the drop lives on its own insulation.",
+        "flux": "The heat conducted across the film, k·ΔT/e a square metre, boils water off the drop's underside: J kilograms a square metre and second. The thinner the film, the faster.",
+        "film": "How thick the film is, its own pressure decides: the vapour has to escape sideways through the narrow gap, which takes a pressure, and that pressure carries the drop's weight. More heat makes more vapour and a thicker film. Under a drop of 2 mm on the plate at 250 °C it is 62 µm.",
+        "shrink": "The water the drop loses gives one first-order equation for its radius r: heat through the film over the drop's whole width, πr², and from the hot vapour round it, as round a ball, 4πk·r·ΔT. At 250 °C 89 % comes through the film. A 2 mm drop lives 148 s there; at the point, 193 °C, 225 s, the longest.",
+        "touch": "Below the point the drop touches the metal. That is computed coarsely: the drop spreads into a pool s = 3 times its radius and takes heat through it at a fixed h = 40 000 W/(m²·K), so its radius falls at a steady speed. At 120 °C it is gone in 2.4 s, at 150 °C in 0.96 s; just below the point in 0.52 s, 436 times as soon as just above it."
+      },
+      "symbols": {
+        "J": "water boiled off the underside, per square metre and second",
+        "q": "heat flux across the film",
+        "k": "thermal conductivity of the vapour",
+        "dT": "the plate's temperature over the drop's 100 °C",
+        "L": "heat of vaporisation of water, 2256 kJ/kg",
+        "e": "thickness of the vapour film",
+        "mu": "viscosity of the vapour",
+        "r": "the drop's radius",
+        "rho_v": "density of the vapour",
+        "rho_w": "density of water at 100 °C, 958 kg/m³",
+        "g": "gravitational acceleration",
+        "t": "time",
+        "s": "the pool's radius over the drop's, 3",
+        "h": "heat-transfer coefficient of the touching pool, 40 000 W/(m²·K)",
+        "tau": "the drop's lifetime",
+        "r0": "the drop's radius as it falls",
+        "E": "evaporation number",
+        "gamma": "surface tension of water at 100 °C",
+        "lc": "capillary length, 2.5 mm"
+      },
+      "computed": {
+        "system": "The radius is stepped by classical Runge–Kutta every 10 ms, in r², whose rate stays finite as the drop vanishes, because the plate may be turned at any moment and the drop must answer at once; touching, the radius falls at its steady speed, exactly. For the chart, which asks the lifetime at three hundred temperatures, the same equation is summed by quadrature, Simpson's rule in r^(1/4); the two agree to a fraction of a millisecond.",
+        "lifetime": "The lifetime is the time the radius takes to fall from r₀ to nothing: each bit dr of the radius takes dr over the speed at which it falls.",
+        "number": "The film written with Sobac and colleagues' evaporation number E: the vapour's conductivity and viscosity times the plate's excess temperature, against the water's surface tension and heat of vaporisation. The film grows as the fourth root of E, the exponent Biance, Clanet and Quéré found under a puddle; under a small drop they found the cube root.",
+        "data": "The water's density, heat of vaporisation and surface tension at 100 °C, and the vapour's density, viscosity and conductivity at 1 atm, are NIST's; the vapour's are taken at the film's mean temperature, halfway between plate and drop, as Sobac and colleagues take them (175 °C over the plate at 250 °C).",
+        "check": "The page's tests hold the steps to the quadrature, and to a Runge–Kutta of their own in the radius itself; they write the film's pressure out as a sum of forces and find the drop's weight. At 370 °C the page's E is 1.214·10⁻⁶, 0.37 % over Sobac and colleagues' 1.21·10⁻⁶. It is computed in your browser, with the same formulas as the site's engine.",
+        "compare": "Sobac and colleagues compute the film's real shape, a thin ring round a thicker pocket, and the vapour all round the drop; they give a drop of 0.1 ml at 300 °C 230 s. This page gives it 189 s, 18 % less.",
+        "left_out": "Left out: the film's real shape (under a drop it is a thin ring, the neck, round a thicker pocket, and most of the water boils off at the neck; here the film is flat and as wide as the drop); a drop above the capillary length, 2.5 mm, flattening into a puddle; that under a small drop the film grows with the cube root of E rather than the fourth; air in the vapour round the drop, and the convection that warms its top; the plate cooling under the drop; radiation; the transition below the point, where a real drop touches now and then and its lifetime climbs over the last tens of degrees towards the peak – here it jumps; and that the point itself depends on the plate."
+      },
+      "sweet": {
+        "jump": "The trick: more heat brings less. Just below the point the metal pours 3.7 MW a square metre into the drop; just above it the vapour lets 51 kW through, 73 times less. The drop's lifetime mirrors it: from half a second to almost four minutes.",
+        "flux": "Above the point a hotter plate makes a thicker film, which lets the heat through a little worse, so the drop goes sooner, but only slowly: at 400 °C a 2 mm drop still lives 77 s, on 85 µm of vapour. At the point the evaporation number is {{number}}.",
+        "chart_hint": "The heat flux into the drop's underside against the plate's temperature, on a logarithmic scale: through the metal below the point, across the vapour above it. Its fall at the point is the minimum of the boiling curve."
+      }
+    },
+    "checks": {
+      "cases": {
+        "leidenfrost": {
+          "point": {
+            "title": "The longest life at the Leidenfrost point",
+            "setting": "The page's 2 mm drop; its chart scanned every half degree from 105 to 400 °C.",
+            "reads": "The Leidenfrost point of water is approximately 193 °C; it may also be taken as the temperature at which the hovering drop lasts longest.",
+            "why": "Checks that the page's lifetime peaks where the drop starts to float: at 193.0 °C, 225 s, against half a second just below. A film that thinned as the plate got hotter, or a touching drop that lasted, would move the peak."
+          },
+          "number": {
+            "title": "Sobac and colleagues' evaporation number",
+            "setting": "The plate at 370 °C; the vapour at the film's mean temperature, 235 °C.",
+            "reads": "E = λ_v·μ_v·ΔT/(γ·ρ_v·ℓ_c·L), the vapour's properties at the film's mean temperature, the liquid's at boiling; for water at 1 atm and 370 °C, E = 1.21·10⁻⁶.",
+            "why": "Checks the water and vapour data the film is built from: NIST's rows give 1.214·10⁻⁶, 0.37 % over the source's three digits. Vapour taken at the plate's temperature instead of the film's would give another E."
+          },
+          "film": {
+            "title": "The vapour film under the drop",
+            "setting": "A 2 mm drop on the plate at 250 °C; the vapour at 175 °C.",
+            "reads": "The vapour flows out of the film as a Stokes flow, q = −(e³/12μ_v)·∇P; it is made by the heat conducted across the film, J = λ_v·(T_w − T_sat)/(L·e). Biance and colleagues first measured the film: 30 to 100 µm.",
+            "why": "Checks the film the page draws and every lifetime stands on: 62.49 µm, inside the range measured. With 1/6 for 1/12, or without the drop's weight, it would be another.",
+            "step": "The vapour made over the drop's width πr² escapes sideways: with w = J/ρ_v the pressure under it is p = 3μ_v·w·(r² − x²)/e³ (x the distance from the middle), its force πr²·3μ_v·w·r²/(2e³). That force is the weight, (4/3)πr³·ρ_w·g: e⁴ = 9μ_v·λ_v·ΔT·r/(8ρ_v·L·ρ_w·g)."
+          },
+          "scaling": {
+            "title": "Biance and colleagues' fourth root",
+            "setting": "A 2 mm drop on the plate at 250 °C and at 400 °C.",
+            "reads": "The film's thickness grows as a power of E: as E^(1/4) under a puddle, Biance and colleagues found, as E^(1/3) under a small drop; Sobac and colleagues find E^(1/3) at the film's thinnest, the neck, for every size.",
+            "why": "Checks how the film grows with the plate's heat: from 250 to 400 °C, 1.365 times as thick. The page's film keeps the puddle's fourth root for every drop, a flat film as wide as the drop carrying its weight; the cube root under small drops is one of the things it leaves out.",
+            "step": "At one radius the film goes as e ∝ E^(1/4), and E ∝ λ_v·μ_v·ΔT/ρ_v (the water's γ, ℓ_c and L are the same at both plates), with NIST's vapour at 175 and 250 °C."
+          },
+          "lifetime": {
+            "title": "A 2 mm drop at 250 °C",
+            "setting": "A 2 mm drop let fall on the plate held at 250 °C, stepped until it is gone.",
+            "reads": "Across the film the heat goes by conduction, J = λ_v·ΔT/(L·e); round an isolated drop the vapour's temperature is T(r) = T₁ + (T₀ − T₁)·R/r, T₁ far away the plate's; the lifetime is τ = ρ_w∫dV/(−Ṁ). Sobac and colleagues' fuller model gives 0.1 ml at 300 °C 230 s.",
+            "why": "Checks the page's clock against the same law summed by hand: 148.41 s, to under a millionth. Steps that lost the drop's end within a step, or a rate in r² taken for one in r, would miss by a step or by a factor.",
+            "step": "The water lost, ρ_w·4πr²·dr/dt, is the heat through the film, πr²·λ_v·ΔT/e, and from the vapour round the drop, 4π·λ_v·r·ΔT, over L: dr/dt = −(λ_v·ΔT/(ρ_w·L))·(1/(4e) + 1/r). Then τ = ∫₀^r₀ dr/|dr/dt|, summed by the midpoint rule in 20 000 pieces."
+          }
+        }
+      },
+      "symbols": {
+        "leidenfrost_TL": "the Leidenfrost point",
+        "leidenfrost_tau": "the drop's lifetime",
+        "leidenfrost_Tw": "the plate's temperature",
+        "leidenfrost_T12": "the two plates' temperatures",
+        "leidenfrost_E": "evaporation number",
+        "leidenfrost_k": "thermal conductivity of the vapour",
+        "leidenfrost_mu": "viscosity of the vapour",
+        "leidenfrost_dT": "the plate's temperature over boiling, T_w − T_sat",
+        "leidenfrost_gamma": "surface tension of water",
+        "leidenfrost_rho_v": "density of the vapour",
+        "leidenfrost_lc": "capillary length",
+        "leidenfrost_L": "heat of vaporisation",
+        "leidenfrost_e": "thickness of the vapour film",
+        "leidenfrost_r": "the drop's radius",
+        "leidenfrost_r0": "the drop's radius as it falls",
+        "leidenfrost_rho_w": "density of water",
+        "leidenfrost_g": "gravitational acceleration",
+        "leidenfrost_q": "volume flux of vapour through the film",
+        "leidenfrost_P": "pressure in the film",
+        "leidenfrost_J": "water boiled off per square metre and second"
+      }
+    }
+  }
+}

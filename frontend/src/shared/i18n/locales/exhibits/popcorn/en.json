@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "popcorn": {
+      "at": {
+        "kernel": "A single kernel of popcorn lies in hot air, drawn cut open. There is a little water in its starch, and all round it sits a hard, tight hull. On the left you see how hot the kernel is, on the right the pressure inside it.",
+        "play": "Heat the kernel until the hull gives way. Then take a drier kernel, cooler air, or a hull with a crack."
+      },
+      "view_kernel": "The kernel in hot air, with its temperature and the pressure inside; after the pop, the flake",
+      "view_pressure": "The steam's pressure over the temperature, with the hull's limit",
+      "view_growth": "How many kernels the steam already there, the flake and all the water as steam would fill",
+      "view_moisture": "The temperature at which a kernel pops, by its water, with five measured values",
+      "view": {
+        "hull": "hull",
+        "kernel": "kernel",
+        "inside": "inside"
+      },
+      "play": {
+        "title": "Until the hull gives way",
+        "hint": "One second here shows ten seconds of heating. Any change to the kernel or the air starts with a cold kernel.",
+        "skip": "To the pop",
+        "hull": "Hull",
+        "whole": "whole",
+        "cracked": "cracked",
+        "seconds": "Time in the heat",
+        "moisture": "Water in the kernel",
+        "moisture_hint": "Grams of water in 100 g of kernels. In the measurements used here the flakes are largest at about 12 %.",
+        "air": "Hot air",
+        "holds": "The hull holds",
+        "holds_hint": "That much more than the air pressure outside. In this model the 8.8 bar follow from measured kernels. The flake drawn does not change with this slider.",
+        "inside_tile": "Pressure in the kernel",
+        "free_tile": "Steam over free water",
+        "pops_tile": "Pops at",
+        "when_tile": "Pops after",
+        "never": "not within five minutes",
+        "water_tile": "Water left before the pop",
+        "bound_tile": "Steam pressure against free water",
+        "caption": "Blue: the water and its pressure. The bar across the column on the right shows where the hull gives way. Kernel and flake are drawn to the same scale; how large the flake gets comes from measurements at five moistures, joined by straight lines.",
+        "status": {
+          "cold": "The steam in the kernel does not yet press harder than the air outside.",
+          "holds": "Hotter than boiling water in an open pot, and yet it does not boil: the hull does not let the steam out, and the pressure rises.",
+          "popped": "Popped, at {{temp}} °C after {{seconds}} s. The pressure falls, the water boils all at once and blows up the soft starch. By the measurements the flake is about {{times}} times the kernel’s size.",
+          "popped_dry": "Popped, at {{temp}} °C after {{seconds}} s. Kernels as dry as this were not measured; drawn is the flake of the driest one that was, about {{times}} times the size.",
+          "shut": "Five minutes in air of {{air}} °C, and the kernel is still shut: the steam presses too little for this hull.",
+          "cracked": "The hull has a crack. No pressure can build up inside.",
+          "leaks": "The steam escapes through the crack. Inside it presses no harder than outside, and in this model the kernel never pops."
+        }
+      },
+      "chart": {
+        "along": "Temperature in °C",
+        "up": "Pressure in bar",
+        "hull": "The hull gives way here",
+        "caption": "The hotter, the more steeply the pressure rises. Blue: in this kernel. Dashed: over free water in a sealed pot. The dot is the kernel now; at the pop it falls to the pressure of the air."
+      },
+      "growth": {
+        "one": "The kernel",
+        "steam": "Steam that was already there (at most)",
+        "flake": "The flake, from measurements",
+        "water": "All the kernel’s water as steam",
+        "caption": "How many kernels each would fill, with 13.5 % of water. The steam already there is never enough for the flake; the water would do twelve times over."
+      },
+      "moisture": {
+        "along": "Water in 100 g of kernels, g",
+        "up": "Pops at °C",
+        "air": "Air of 200 °C",
+        "caption": "Blue: the model with a hull for 8.8 bar. Dots: means of measured kernels, the bars their scatter (Wu and Schwartzberg 1992). Where the curve lies above the dashed line, the kernel stays shut in air of 200 °C."
+      },
+      "model": {
+        "intro": "Water boils when its steam presses as hard as whatever weighs on it. In an open pot that is the air, and it happens at 100 °C. In the kernel the hull holds the steam back. It presses on the water it comes from, and so the water does not boil even far above 100 °C.",
+        "free": "This is how hard steam presses over free water of the temperature T: a formula by Wagner and Pruss, fitted to measurements.",
+        "free_numbers": "At 100 °C it is 1.0 bar, at 150 °C 4.8 bar, and at 180 °C already 10.0 bar, ten times the pressure of the air.",
+        "bound": "In the kernel the water clings to the starch and presses a little less. The share a depends on how much water m there is to 100 g of dry starch.",
+        "bound_numbers": "The two numbers are fitted here to five values for 180 °C, all with at most 6.5 g of water. Beyond that and at other temperatures the formula is an assumption. A kernel loses some of its water before it pops, 19 % on average as measured; the model takes that off from the start. The kernel with 13.5 % of water thus gets 91 % of the pressure over free water.",
+        "pop": "The hull gives way as soon as the steam presses harder by Δp than the air outside. The temperature at which the kernel pops follows from this condition.",
+        "pop_numbers": "The 8.8 bar are not measured. They are the mean of what the model gives for five lots of kernels of different moisture whose popping temperature Wu and Schwartzberg measured. This one number gives back all five temperatures to within a third of their scatter. The two authors themselves reckon with less, 6.6 to 7.2 bar, since they put the share a lower.",
+        "growth_intro": "And where does the foam come from? Above: how far steam that was already there spreads until it presses only as hard as the air, if it takes up no heat. Below: how much room all the kernel's water would need as steam of 100 °C.",
+        "growth": "Both compared with the kernel's volume V₀. Quinn, Hong and Both use the upper formula for the whole flake; here it shows that steam alone is not enough.",
+        "growth_numbers": "If the whole kernel were full of steam, it would grow 5.7 times. The water would do for 286 kernels, and a flake, by the measurements, fills about 23. Whoever puts it all down to the steam already there arrives, for a flake sixty times as large, at 200 times the pressure of the air, far more than is possible at 180 °C.",
+        "open": "So the flake is blown up by water that turns to steam only after the pop. Most of it escapes. As it boils it cools the starch, which sets; according to Wu and Schwartzberg the starch gives off almost as much heat as the water needs, and the kernel cools by only about 6 °C.",
+        "geyser": "Where else water above 100 °C does not boil until the pressure lets up:"
+      },
+      "computed": {
+        "system": "The kernel has the same temperature throughout and nears that of the air the more slowly, the smaller the difference still is.",
+        "heating": "Newton's law of heating and its solution. The time constant of 44 s is chosen so that a kernel in air of 200 °C reaches 183.5 °C after 104 s, as 125 measured kernels did on average.",
+        "solved": "The temperature of the pop stands in the exponent of the pressure's formula and cannot simply be worked out. So the page halves the range from 100 to 370 °C sixty times. For the kernel with 13.5 % of water that gives 183 °C, in air of 200 °C after 103 s.",
+        "left_out": "Left out: that the starch must soften first and that very damp hulls are weaker; that steam escapes at the kernel's tip when it is heated slowly; the air in the kernel; that every kernel is a little different. Here a crack lets out all pressure. In truth more than half of the kernels that had been cut still popped, but to much smaller flakes. How the flake gets its shape, how it jumps and where the bang comes from, the model does not say."
+      },
+      "sweet": {
+        "trick": "The kernel pops because its water cannot boil as long as the hull is tight. At a little over 180 °C the hull can no longer take the pressure. Then only the air weighs on the water, and it boils everywhere in the soft starch at once. It is not the steam that was already there that makes the flake so large, but the steam that forms only now.",
+        "dry": "A dry kernel has to get hotter, for its little water clings to the starch more firmly and presses less. In air of 200 °C, in this model, whatever holds less than about 6.7 % of water stays shut. With 5 % it would take 211 °C."
+      },
+      "symbols": {
+        "ps": "pressure of steam over free water",
+        "p0": "pressure of the air outside, 101,325",
+        "dp": "what the hull holds beyond the pressure of the air",
+        "m": "water in the kernel before the pop, to 100 g of dry starch",
+        "T": "temperature",
+        "p": "pressure of the steam in the kernel",
+        "a": "share of the pressure over free water (water activity)",
+        "V": "volume of the steam once it has spread",
+        "V0": "volume of the kernel",
+        "VW": "volume of all the water as steam",
+        "gamma": "ratio of steam's heat capacities, 1.3",
+        "R": "gas constant, 8.314",
+        "M": "molar mass of water, 0.018",
+        "v0": "the kernel's volume for each mass of dry starch, 0.000752",
+        "pc": "pressure at water's critical point, 22,064,000",
+        "Tc": "temperature at the critical point, 647.096",
+        "ai": "six fitted numbers and their exponents",
+        "Tk": "temperature of the kernel",
+        "TL": "temperature of the air",
+        "T0": "temperature at the start, 25",
+        "t": "time in the heat",
+        "tau": "time constant, 44"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "popcorn_ps": "pressure of steam over free water",
+        "popcorn_p0": "pressure of the air outside, 101,325",
+        "popcorn_dp": "what the hull holds beyond the pressure of the air",
+        "popcorn_m": "water in the kernel before the pop, to 100 g of dry starch",
+        "popcorn_T": "temperature",
+        "popcorn_p": "pressure of the steam in the kernel",
+        "popcorn_a": "share of the pressure over free water (water activity)",
+        "popcorn_V": "volume of the steam once it has spread",
+        "popcorn_V0": "volume of the kernel",
+        "popcorn_VW": "volume of all the water as steam",
+        "popcorn_gamma": "ratio of steam's heat capacities, 1.3",
+        "popcorn_R": "gas constant, 8.314",
+        "popcorn_M": "molar mass of water, 0.018",
+        "popcorn_v0": "the kernel's volume for each mass of dry starch, 0.000752"
+      },
+      "cases": {
+        "popcorn": {
+          "free": {
+            "title": "Steam at 180 °C: 10 bar",
+            "setting": "Air of 180 °C, after five minutes.",
+            "reads": "Wu and Schwartzberg 1992: water's vapour pressure at 180 °C is 1.0021 MPa.",
+            "why": "Checks the pressure over free water. After five minutes the kernel is still 0.17 °C short; hence 9.99 here instead of 10.02 bar."
+          },
+          "bound": {
+            "title": "Bound water: 3.6 bar instead of 10",
+            "setting": "3.4 % of water, air of 180 °C, after five minutes.",
+            "reads": "Wu and Schwartzberg, Table VI: with 2.83 g of water to 100 g of dry starch the water activity is 0.36 and the pressure 0.3608 MPa.",
+            "why": "Checks that little water presses less. The value is one of the five the formula was fitted to; what is checked is the fit, not the measurement."
+          },
+          "middle": {
+            "title": "A fairly moist kernel: 184 °C",
+            "setting": "12.9 % of water, that is 14.8 g to 100 g dry.",
+            "reads": "Wu and Schwartzberg, Table I: in air of 200 °C such kernels popped at 184.3 ± 7.9 °C.",
+            "why": "Checks the temperature of the pop against a measurement. The model comes to 183.8 °C. But the hull's strength is the mean over five such measurements, and this is one of them."
+          },
+          "dry": {
+            "title": "A drier kernel: 189 °C",
+            "setting": "10.2 % of water, that is 11.4 g to 100 g dry.",
+            "reads": "Wu and Schwartzberg, Table I: the driest of the kernels measured popped at 188.8 ± 4.5 °C.",
+            "why": "Checks that a drier kernel has to get hotter with the same hull. The model comes to 188.0 °C."
+          },
+          "steam": {
+            "title": "Steam alone: 5.7 times as large",
+            "setting": "A hull for 8.8 bar; what is checked is the bar in the trick.",
+            "reads": "Quinn, Hong and Both, equation 3: the volume grows by the ratio of the pressures to the power 1/γ, with γ = 1.3 for steam.",
+            "why": "Checks how far the steam already there can go at most. 9.685 to the power 1/1.3 is 5.74; measured flakes are 10 to 25 times the size of the kernel."
+          },
+          "water": {
+            "title": "All the water as steam: 287 kernels full",
+            "setting": "13.5 % of water; what is checked is the lowest bar in the trick.",
+            "reads": "The gas law p · V = (m/M) · R · T from Wikipedia, “Ideal gas law”; the kernel's water and volume from Wu and Schwartzberg's Table VI.",
+            "why": "Checks that the water can give more than enough steam. The page reckons with rounded means and comes to 286.",
+            "step": "To 1 g of dry starch there is 0.156 g of water, 0.127 g of it left before the pop. A gram of steam fills 1.70 L at 100 °C, the kernel 0.752 mL for each gram dry. That gives about 287."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "experiments": {
+    "buffer": {
+      "at": {
+        "glasses": "Tres vasos de un litro cada uno, todos a la temperatura del cuerpo. En el primero hay agua pura. En los otros dos hay bicarbonato disuelto, tanto como en la sangre. El bicarbonato atrapa el ácido y se forma dióxido de carbono. Una mezcla así se llama tampón.",
+        "drip": "Deje caer el mismo ácido en los tres. El agua es ácida tras una gota. El vaso con tapa aguanta más, y el de los pulmones es el que más aguanta: allí el dióxido de carbono escapa, como al espirar.",
+        "model": "El pH dice lo ácido que es algo: cuanto más bajo, más ácido. A la temperatura del cuerpo el agua es neutra a 6,81; por debajo es ácida. La sangre tiene normalmente de 7,35 a 7,45. Los vasos están calculados y contienen solo este tampón; la sangre real tiene además otros."
+      },
+      "view_scene": "Tres vasos, cada uno bajo un cuentagotas: agua, un tampón con tapa y el mismo con pulmones, cada uno del color de su pH; debajo, el pH de los tres según las gotas",
+      "view_trick": "Cuánto ácido admite un litro por unidad de pH, según el pH: con tapa una colina en 6,1, con pulmones una curva ascendente",
+      "scene": {
+        "water": "Agua",
+        "lid": "con tapa",
+        "lungs": "con pulmones"
+      },
+      "chart": {
+        "neutral": "neutro",
+        "axis": "gotas de ácido"
+      },
+      "trick": {
+        "axis_acid": "mmol de ácido por litro y unidad de pH",
+        "blood": "sangre",
+        "lid": "con tapa",
+        "lungs": "con pulmones",
+        "caption": "Cuánto ácido admite un litro, calculado para una unidad entera de pH. Los puntos: la sangre a pH 7,40, sin y con pulmones. A trazos en 6,1: allí el tampón con tapa es más fuerte."
+      },
+      "play": {
+        "title": "Gota a gota",
+        "hint": "Deje caer el ácido, la misma cantidad en los tres vasos. Cambie luego la respiración y vea qué vaso responde.",
+        "one": "+1 gota",
+        "sprint": "Tras el esprint",
+        "caption": "Cada signo es un milimol en un litro: blanco, bicarbonato; oscuro, dióxido de carbono; una cruz, ácido libre. El color muestra el pH: rojo ácido, verde neutro, azul por encima.",
+        "drops": "Gotas de ácido",
+        "drops_hint": "Cada gota aporta 0,05 mmol de ácido al litro: 0,05 mL de un ácido de 1 mol/L.",
+        "breath": "Dióxido de carbono en la sangre",
+        "breath_hint": "Su presión, en milímetros de mercurio. Con respiración tranquila es de unos 40. Respirar deprisa la baja, contener el aliento la sube. La tapa se cerró a 40.",
+        "status": {
+          "start": "Todavía sin ácido. El agua es neutra, pH {{water}}; los dos tampones están en {{lid}}.",
+          "breath": "Todavía sin ácido, y aun así el vaso con pulmones está en pH {{lungs}} en vez de {{lid}}: eso lo hace solo la respiración.",
+          "neither": "Gotas: {{n}}. El agua es ácida, pH {{water}}. Los tampones todavía no: {{lid}} con tapa, {{lungs}} con pulmones.",
+          "lid": "Gotas: {{n}}. Con tapa es ácido desde la gota {{lid_drop}}, pH {{lid}}. Con pulmones el pH sigue en {{lungs}}; se volvería ácido en la gota {{lungs_drop}}.",
+          "both": "Gotas: {{n}}. Ahora también con pulmones es ácido, desde la gota {{lungs_drop}}: pH {{lungs}}, con tapa {{lid}}.",
+          "spent": "Gotas: {{n}}. El bicarbonato se ha agotado y los tres son ácidos: agua {{water}}, con tapa {{lid}}, con pulmones {{lungs}}."
+        },
+        "acid_tile": "Ácido en cada vaso",
+        "bicarbonate_tile": "Bicarbonato restante, con pulmones",
+        "dioxide_tile": "Dióxido de carbono bajo la tapa",
+        "hydrogen_tile": "Iones de hidrógeno, con pulmones",
+        "lid_tile": "Ácido por unidad de pH, con tapa",
+        "lungs_tile": "Ácido por unidad de pH, con pulmones"
+      },
+      "model": {
+        "intro": "El ácido cede iones de hidrógeno, H⁺. En agua pura quedan libres, y unos pocos bastan para acidificarla. El bicarbonato, HCO₃⁻, los atrapa, y se forman agua y dióxido de carbono, CO₂. El pH depende entonces solo de cuánto hay de ambos.",
+        "ph": "El pH sigue la proporción entre bicarbonato y dióxido de carbono disuelto. Diez veces más bicarbonato lo sube en 1. Cuánto dióxido de carbono hay disuelto lo determina su presión.",
+        "ph_numbers": "La sangre tiene 24 mmol/L de bicarbonato. A 40 mmHg hay 1,2 mmol/L de dióxido de carbono disuelto. La proporción es de 20 a 1, el pH 7,40.",
+        "lid": "Con tapa: cada milimol de ácido quita un bicarbonato arriba y añade un dióxido de carbono abajo.",
+        "lid_numbers": "Tras 100 gotas, 5 mmol/L, quedan 19 mmol/L de bicarbonato y ya hay 6,2 mmol/L de dióxido de carbono: pH 6,59. El pH baja del punto neutro con la gota 59.",
+        "lungs": "Con pulmones: arriba el ácido quita lo mismo. Abajo no cambia nada, porque el nuevo dióxido de carbono se espira.",
+        "lungs_numbers": "Tras 200 gotas este vaso sigue en 7,17; no llega a neutro hasta la gota 357. Tras 480 el bicarbonato se ha agotado y el pH se desploma. También la respiración sola desplaza el pH: a 7,70 con la mitad de presión, a 7,10 con el doble.",
+        "capacity": "La capacidad tampón dice cuánto ácido admite un litro, calculado para una unidad entera de pH. Con tapa es máxima donde h es igual a K, a pH 6,1. Con pulmones solo cuenta cuánto bicarbonato queda.",
+        "capacity_numbers": "A pH 7,40 son 2,6 mmol/L con tapa y 55 mmol/L con pulmones. Por debajo de pH 6,65 la tapa tendría ventaja, porque allí con pulmones solo quedan 4 de los 24 mmol/L de bicarbonato.",
+        "sprint": "«Tras el esprint» fija 273 gotas y 31,4 mmHg. La presión está medida; el ácido, 13,7 mmol/L, está elegido para que salga el pH medido de 7,14. El mismo ácido lleva el agua a 1,86 y el vaso con tapa a 5,94. A 40 mmHg, es decir, sin la respiración más intensa de después, con pulmones serían 7,04. El lactato en la sangre subió hasta 16,4 mmol/L como máximo. Si todo eso fuera ácido, el modelo daría 7,01: el cuerpo aguanta más que este vaso.",
+        "proteins": "Es que la sangre real tiene otros tampones, sobre todo la hemoglobina. En una muestra de sangre hacen la mayor parte: allí la sangre entera admite de 31 a 38 mmol/L por unidad de pH. Solo la respiración hace tan fuerte al bicarbonato. Los riñones reajustan, en horas o días."
+      },
+      "computed": {
+        "system": "Aquí no se calcula en pasos de tiempo. A cada número de gotas le corresponde, para cada vaso, una ecuación para h = [H⁺]. Sigue valiendo cuando el bicarbonato se ha agotado, donde fallan las fórmulas de arriba.",
+        "charges": "Las cargas se compensan, todas en la misma unidad. A la izquierda está lo que queda del sodio una vez restado el ácido, y el H⁺; a la derecha, el bicarbonato y el OH⁻ del agua. Con tapa (1) no cambia la suma de bicarbonato y dióxido de carbono; con pulmones (2) no cambia el dióxido de carbono.",
+        "solved": "Con pulmones es una ecuación cuadrática, igual que en el agua, donde falta el bicarbonato. Con tapa la solución se halla dividiendo por la mitad 56 veces. El producto iónico del agua a 37 °C, 10⁻¹³·⁶², se ha leído entre los valores de la tabla para 30 y 40 °C.",
+        "left_out": "Se dejan fuera los demás tampones de la sangre, los riñones y el tiempo que llevan la mezcla y la respiración. Ante el ácido, el cuerpo respira más por sí mismo; aquí la respiración la ajusta usted. También se dejan fuera el agua que traen las gotas, un 3 % tras 600, y el carbonato, menos de una centésima del bicarbonato."
+      },
+      "sweet": {
+        "trick": "Cuando entra un milimol de ácido en el litro, de 24 mmol de bicarbonato quedan 23, casi lo mismo. Pero bajo la tapa el dióxido de carbono sube de 1,2 a 2,2 mmol. El pH sigue la proporción entre ambos y baja de 7,40 a 7,12. Los pulmones espiran el nuevo dióxido de carbono. Se queda en 1,2 mmol, y el pH baja solo a 7,38.",
+        "numbers": "Bajo la tapa sería un tampón mal elegido: es más fuerte a pH 6,1, y la sangre está a 1,3 unidades de allí. Con los pulmones admite 21 veces más ácido a pH 7,40.",
+        "body": "Así que tras un esprint la sangre se vuelve más ácida, pero no ácida. 13 hombres pedalearon un minuto a tope; diez minutos después el pH había bajado de media a 7,14. Es claramente menos de lo habitual, pero sigue por encima de lo neutro. Los pulmones ayudaron: para entonces la presión del dióxido de carbono había caído a 31 mmHg."
+      },
+      "symbols": {
+        "pH": "medida de lo ácido que es algo: cuanto más bajo, más ácido",
+        "B": "bicarbonato; índice 1 con tapa, 2 con pulmones",
+        "C": "dióxido de carbono disuelto",
+        "s": "cuánto dióxido de carbono se disuelve por presión, 0,03",
+        "p": "presión del dióxido de carbono que mantienen los pulmones",
+        "p0": "presión del dióxido de carbono al cerrar la tapa, 40",
+        "c0": "bicarbonato al principio, 24",
+        "a": "ácido añadido",
+        "beta": "capacidad tampón, ácido por unidad de pH; 1 con tapa, 2 con pulmones",
+        "T": "bicarbonato y dióxido de carbono juntos, 25,2",
+        "K": "constante de disociación del dióxido de carbono disuelto, 10⁻⁶·¹",
+        "h": "concentración de los iones de hidrógeno",
+        "Kw": "producto iónico del agua a 37 °C"
+      }
+    },
+    "checks": {
+      "cases": {
+        "buffer": {
+          "blood": {
+            "title": "Sangre en reposo: pH 7,40",
+            "setting": "Sin ácido, 40 mmHg de dióxido de carbono.",
+            "reads": "Wikipedia: el pH es 6,1 más el logaritmo decimal de la proporción entre bicarbonato y dióxido de carbono, del que se disuelven 0,03 mmol/L por mmHg. 24 a 1,2 es 20 a 1.",
+            "why": "Comprueba que el tampón está en el pH de la sangre. La fórmula deja fuera los iones del agua, que solo se notan en el quinto decimal."
+          },
+          "lid": {
+            "title": "100 gotas con tapa: pH 6,59",
+            "setting": "100 gotas, 5 mmol/L de ácido; el vaso con tapa.",
+            "reads": "Wikipedia da la fórmula del pH, OpenStax la reacción: el bicarbonato atrapa el ácido y se forma dióxido de carbono.",
+            "why": "Comprueba el vaso del que nada escapa.",
+            "step": "Cada milimol de ácido convierte un milimol de bicarbonato en uno de dióxido de carbono. De 24 y 1,2 se pasa a 19 y 6,2 mmol/L."
+          },
+          "lungs": {
+            "title": "200 gotas con pulmones: pH 7,17",
+            "setting": "200 gotas, 10 mmol/L de ácido, 40 mmHg; el vaso con pulmones.",
+            "reads": "Wikipedia da la fórmula del pH. OpenStax: al espirar, los pulmones regulan cuánto dióxido de carbono hay en la sangre.",
+            "why": "Comprueba el vaso del que escapa el dióxido de carbono. El doble de ácido que en el caso anterior, y el pH queda más alto.",
+            "step": "El bicarbonato baja de 24 a 14 mmol/L. El dióxido de carbono sigue en 1,2, porque su presión se mantiene."
+          },
+          "capacity_lid": {
+            "title": "Capacidad tampón con tapa: 2,6 mmol/L",
+            "setting": "Sin ácido; el vaso con tapa a pH 7,40.",
+            "reads": "Wikipedia, según Van Slyke: 2,303 por la cantidad de tampón por K·h/(K + h)². Con una proporción de 20 a 1 la fracción es 20/21². Bellelli da 2,5 para el bicarbonato en una muestra de sangre.",
+            "why": "Comprueba lo débil que es el tampón sin pulmones. La página cuenta también los iones del agua, cerca de una milésima."
+          },
+          "capacity_lungs": {
+            "title": "Capacidad tampón con pulmones: 55 mmol/L",
+            "setting": "Sin ácido, 40 mmHg; el vaso con pulmones.",
+            "reads": "Wikipedia: la capacidad tampón es el ácido por cambio de pH. OpenStax: la espiración regula el dióxido de carbono.",
+            "why": "Comprueba el factor 21 que aportan los pulmones.",
+            "step": "Si el dióxido de carbono no cambia, pH = constante + log₁₀(c₀ − a). Derivado respecto a a e invertido, da ln 10 · (c₀ − a), al principio 2,303 · 24."
+          },
+          "sprint": {
+            "title": "Tras un esprint real: 74 nmol/L",
+            "setting": "328 gotas, 16,4 mmol/L de ácido, 31,4 mmHg; el vaso con pulmones.",
+            "reads": "En 13 hombres, diez minutos después de un esprint de un minuto, Merrells y otros midieron de media pH 7,14, 74 nmol/L de iones de hidrógeno y 31,4 mmHg, y como máximo 16,4 mmol/L de lactato.",
+            "why": "Compara el modelo con el cuerpo. Si se toma todo el lactato como ácido, la página calcula 98 en vez de 74 nmol/L de iones de hidrógeno, un tercio de más: le falta la hemoglobina, y no todo el ácido tiene que estar en la sangre. Los iones medidos varían en torno a una sexta parte."
+          }
+        }
+      },
+      "symbols": {
+        "buffer_pH": "medida de lo ácido que es algo",
+        "buffer_beta": "capacidad tampón, ácido por litro y unidad de pH",
+        "buffer_H": "concentración de los iones de hidrógeno"
+      }
+    }
+  }
+}

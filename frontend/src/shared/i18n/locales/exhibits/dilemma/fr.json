@@ -1,0 +1,207 @@
+{
+  "experiments": {
+    "dilemma": {
+      "at": {
+        "game": "Deux joueurs décident au même moment, sans se concerter : coopérer ou trahir. Si les deux coopèrent, chacun reçoit 3 points ; si les deux trahissent, 1 chacun. Qui trahit pendant que l’autre coopère reçoit 5 points, l’autre aucun.",
+        "dilemma": "Quoi que fasse l’autre, trahir rapporte plus dans cette manche. Mais si les deux trahissent, tous deux s’en sortent moins bien que s’ils avaient coopéré. C’est le dilemme.",
+        "repeated": "Ici on ne joue pas une fois, mais manche après manche, et chacun voit ce que l’autre a fait en dernier. Jouez vous-même contre une stratégie, puis faites s’affronter sept stratégies, comme dans les tournois sur ordinateur de Robert Axelrod vers 1980."
+      },
+      "view_game": "Les manches de la partie : en haut vos coups, en bas ceux de l’adversaire",
+      "view_table": "Le tournoi : les points par manche de chaque stratégie contre chacune",
+      "view_wins": "Parties gagnées et points par manche de chaque stratégie",
+      "view_duel": "Deux « {{name}} » après une seule erreur",
+      "strategy": {
+        "allc": "Toujours coopérer",
+        "alld": "Toujours trahir",
+        "tft": "Donnant-donnant",
+        "gtft": "Donnant-donnant généreux",
+        "wsls": "Pavlov",
+        "grim": "Rancunier",
+        "random": "Hasard"
+      },
+      "code": {
+        "allc": "ALLC",
+        "alld": "ALLD",
+        "tft": "TFT",
+        "gtft": "GTFT",
+        "wsls": "WSLS",
+        "grim": "GRIM",
+        "random": "RAND"
+      },
+      "about": {
+        "allc": "Coopère toujours, quoi qu’il arrive.",
+        "alld": "Trahit toujours, quoi qu’il arrive.",
+        "tft": "Coopère d’abord, puis fait ce que l’autre a fait à la manche précédente.",
+        "gtft": "Comme « Donnant-donnant », mais après une trahison coopère malgré tout dans {{g}} % des cas.",
+        "wsls": "Gagner, rester ; perdre, changer : après une bonne manche (tentation ou récompense) il répète son coup, après une mauvaise (punition ou salaire de la dupe) il change.",
+        "grim": "Ne coopère qu’après une manche où les deux ont coopéré : dès que quelqu’un a trahi, il trahit désormais, pour toujours sans erreurs.",
+        "random": "Tire à pile ou face à chaque manche."
+      },
+      "short": {
+        "C": "C",
+        "D": "T"
+      },
+      "play": {
+        "title": "Jouez contre une stratégie",
+        "hint": "Choisissez votre adversaire, puis, manche après manche, « Coopérer » ou « Trahir ». Après chaque manche la partie continue avec la probabilité réglée ; quand elle s’arrête, vous ne le savez pas.",
+        "cooperate": "Coopérer",
+        "defect": "Trahir",
+        "new": "Nouvelle partie",
+        "opponent": "Adversaire",
+        "you": "Vous",
+        "empty": "Aucune manche jouée",
+        "caption": "Les dernières manches : en haut vos coups, en bas ceux de l’adversaire, vert C pour coopérer, rouge T pour trahir ; un anneau marque un coup raté. Sous chaque coup, ses points.",
+        "mistake": "Erreurs par coup",
+        "mistake_hint": "La fréquence d’un coup raté : on voulait coopérer, on trahit, ou l’inverse, chez vous comme chez l’adversaire. Les repères : 1 et 5 %, les erreurs des exemples.",
+        "rounds": "Manches en moyenne",
+        "rounds_hint": "Après chaque manche la partie continue avec la probabilité w ; elle dure donc en moyenne 1/(1 − w) manches. Les repères : 3 manches, à partir desquelles « Donnant-donnant » résiste à tout intrus, et le second tournoi d’Axelrod, w = 0,99654, 289 manches en moyenne.",
+        "mine_tile": "Vos points",
+        "theirs_tile": "Points de l’adversaire",
+        "rounds_tile": "Manches",
+        "my_mean": "Vos points par manche",
+        "their_mean": "Adversaire par manche",
+        "status": {
+          "start": "Jouez le premier coup.",
+          "played": "Manche {{n}}, score : vous {{you}}, l’adversaire {{them}}.",
+          "over": "La partie s’est terminée à la manche {{n}}. Score : vous {{you}}, l’adversaire {{them}}.",
+          "slip_mine": "Votre dernier coup a raté.",
+          "slip_theirs": "Le dernier coup de l’adversaire a raté."
+        }
+      },
+      "tour": {
+        "title": "Tournoi et population",
+        "hint": "Chaque stratégie joue contre chacune, elle-même comprise, avec les erreurs et la durée réglées plus haut, et reçoit en moyenne tant de points par manche. Puis chacune croît dans une population en proportion de ses points, génération après génération.",
+        "taking_part": "Participent",
+        "temptation": "Tentation T",
+        "temptation_hint": "Ce que rapporte de trahir un coopérant ; récompense 3, punition 1 et salaire de la dupe 0 restent. Les repères : le 5 d’Axelrod, et 4,5, où « Pavlov » se maintient même avec des erreurs.",
+        "generations": "Générations",
+        "mean": "Moyenne",
+        "place": "Rang",
+        "rank": "{{rank}}e",
+        "table_caption": "Ce que la stratégie de la ligne reçoit par manche contre celle de la colonne, plus foncé pour plus ; un triangle là où elle a reçu plus que son adversaire, donc gagné la partie. À droite sa moyenne sur toutes et son rang au tournoi. ALLC toujours coopérer, ALLD toujours trahir, TFT donnant-donnant, GTFT donnant-donnant généreux, WSLS Pavlov, GRIM rancunier, RAND hasard.",
+        "status_first": "Premier : « {{name}} » avec {{score}} points par manche.",
+        "status_alld": "« Toujours trahir » ne perd pas une seule partie et se classe {{place}} sur {{of}}.",
+        "share_axis": "Part en %",
+        "generation_axis": "Génération",
+        "chart_caption": "Les parts des stratégies dans la population, à partir de parts égales, génération après génération.",
+        "status_leader": "Génération {{g}} : « {{name}} » mène avec {{share}} %.",
+        "status_gone": "« Toujours trahir » a disparu à partir de la génération {{g}} (moins d’un millième).",
+        "status_kept": "« Toujours trahir » garde {{share}} %."
+      },
+      "trick": {
+        "never_behind": "Qui trahit toujours reçoit dans chaque partie au moins autant de points que son adversaire : jamais le salaire de la dupe, et l’adversaire jamais la tentation. « Donnant-donnant », au contraire, ne reçoit jamais plus que son adversaire. Et pourtant, au tournoi de la page, il finit deuxième, et « Toujours trahir » sixième sur 7.",
+        "why": "Les points ne récompensent pas les victoires. Qui riposte ne laisse au traître, après la première manche, que la punition, 1 point par manche ; entre eux, les gentils reçoivent 3, manche après manche. Contre « Donnant-donnant », le traître reçoit 1,01 point par manche, « Donnant-donnant » contre lui-même 3,00.",
+        "wins_caption": "Chaque stratégie au tournoi de la page, sans erreurs et de 289 manches en moyenne : vers la droite les parties gagnées (plus de points que l’adversaire), vers le haut ses points par manche.",
+        "wins_axis": "parties gagnées",
+        "score_axis": "points par manche",
+        "mistakes": "Avec des erreurs, le tableau change. Une seule erreur fait riposter deux « Donnant-donnant » à tour de rôle jusqu’à l’erreur suivante ; deux « Pavlov » trahissent tous deux pendant une manche, puis coopèrent à nouveau. Avec une erreur sur cent coups, « Toujours trahir » gagne même le tournoi, avec 2,35 points par manche, mais disparaît de la population dès la génération 56 ; après 200 générations, « Pavlov » détient 99,7 %.",
+        "duels_caption": "Deux stratégies identiques, 16 manches sans hasard ; à la quatrième manche un coup rate (anneau)."
+      },
+      "model": {
+        "intro": "Chaque manche est le même petit tableau : la récompense R si les deux coopèrent, la punition P si les deux trahissent ; qui trahit seul reçoit la tentation T, l’autre le salaire de la dupe S. Axelrod et Hamilton ont donné en 1981 les conditions et les nombres avec lesquels leurs tournois se jouaient.",
+        "rules": "Trahir paie à chaque manche (T > R et P > S), la trahison mutuelle est pire que la coopération mutuelle (R > P), et s’exploiter à tour de rôle rapporte moins que coopérer (2R > T + S).",
+        "strategies": "Chacune des sept stratégies est un premier coup et quatre probabilités de coopérer : après chacune des quatre dernières manches possibles, son propre coup d’abord. « Donnant-donnant » est (1, 0, 1, 0), « Pavlov » (1, 0, 0, 1), « Rancunier » (1, 0, 0, 0), « Hasard » ½ partout.",
+        "generous": "Combien de fois « Donnant-donnant généreux » coopère encore après une trahison : aussi souvent que possible sans qu’un traître reçoive contre elle plus que contre « Donnant-donnant » (Molander 1985, Nowak et Sigmund). Avec les nombres d’Axelrod, un tiers.",
+        "trembling": "Une erreur inverse un coup avec la probabilité ε : la probabilité x de coopérer devient x′.",
+        "long_intro": "Après chaque manche la partie continue avec la probabilité w ; la n-ième manche a donc lieu avec la probabilité wⁿ⁻¹. En sommant :",
+        "long": "À gauche, « Donnant-donnant » contre lui-même reçoit R à chaque manche ; à droite, le traître contre « Donnant-donnant » reçoit T une fois, puis toujours P.",
+        "stable": "« Donnant-donnant » résiste à tout intrus si ni le traître, ni l’alternance de trahison et de coopération ne reçoivent contre lui plus que lui contre lui-même (Axelrod et Hamilton 1981, leur équation 1).",
+        "stable_numbers": "Avec les nombres d’Axelrod, cela signifie w ≥ 2/3 : la partie doit durer en moyenne au moins 3 manches. Pour w = ½, le traître reçoit contre « Donnant-donnant » exactement 3 points par manche, autant que « Donnant-donnant » contre lui-même. Contre « Pavlov », il reçoit (T + P)/2 = 3 par manche, exactement la récompense que « Pavlov » reçoit contre lui-même.",
+        "ecology_intro": "La population : chaque stratégie croît en proportion de ses points contre toute la population. Au-dessus de la moyenne elle augmente, en dessous elle diminue.",
+        "ecology": "La nouvelle part d’une stratégie : l’ancienne fois ses points contre la population, divisée par la moyenne de toutes (l’analyse écologique d’Axelrod, la dynamique du réplicateur).",
+        "mistakes_numbers": "Sans erreurs, « Toujours trahir » disparaît dès la génération 20, « Hasard » dès la 18 ; les cinq gentilles se partagent le reste. Avec une erreur sur cent coups, riposter coûte cher à « Donnant-donnant » : « Pavlov » l’évince et détient 99,7 % après 200 générations. Mais comme le traître reçoit contre « Pavlov » exactement R, et plus avec des erreurs, « Rancunier », qui devient traître après une erreur, s’impose ensuite : 99,99 % après 1000 générations. Avec une tentation de 4,5, « Pavlov » reste."
+      },
+      "symbols": {
+        "T": "tentation : trahir seul",
+        "R": "récompense : les deux coopèrent",
+        "P": "punition : les deux trahissent",
+        "S": "salaire de la dupe : coopérer seul",
+        "g": "probabilité de coopérer après une trahison",
+        "x": "probabilité de coopérer, telle que voulue",
+        "xp": "la même, telle que jouée",
+        "eps": "probabilité qu’un coup rate",
+        "w": "probabilité d’une manche de plus",
+        "p": "part de la stratégie i",
+        "pstar": "sa part à la génération suivante",
+        "V": "ses points par manche contre la population",
+        "Vbar": "moyenne de tous les points de la population",
+        "a": "points par manche de la stratégie i contre j",
+        "ubar": "points par manche, en moyenne sur la partie",
+        "pi0": "probabilités des quatre états à la première manche",
+        "M": "matrice de transition d’une manche à la suivante",
+        "I": "matrice identité",
+        "u": "points dans les quatre états",
+        "xi": "part de la stratégie i",
+        "fi": "ses points contre la population",
+        "phi": "moyenne de tous les points"
+      },
+      "computed": {
+        "system": "Une partie de deux stratégies est une chaîne de Markov sur quatre états, les coups de la dernière manche : les deux coopèrent, moi seul, l’autre seul, les deux trahissent. Du départ et de la matrice de transition découlent exactement les points attendus de toute la partie :",
+        "chain": "La somme sur toutes les manches, pondérée par w à la puissance de la manche, est une série géométrique de matrices ; sa valeur est une inverse, donc quatre équations linéaires.",
+        "solved": "La page les résout par l’élimination de Gauss sans échanger de lignes (la matrice est à diagonale dominante) : 28 paires pour tout le tournoi. Chaque génération est alors un pas de la règle ci-dessus, et c’est un pas d’Euler de l’équation du réplicateur :",
+        "euler": "Un pas d’Euler de longueur 1/φ de l’équation du réplicateur est exactement la règle des générations.",
+        "seeded": "Votre partie et les duels tirent leurs nombres aléatoires d’un générateur à graine (Mulberry32), comme les trois portes et les dés : la manche i prend les quatre nombres à partir de 4i, le choix de l’adversaire, son erreur, votre erreur et si la partie continue. La même partie donne ainsi le même hasard dans le navigateur et sur le serveur. Rien n’en est enregistré.",
+        "left_out": "Laissés de côté : les stratégies à plus longue mémoire, qui apprennent ou comptent les manches (avec une dernière manche connue, seul « Toujours trahir » est stable) ; les erreurs de perception plutôt que d’action ; les mutations qui ramènent une stratégie disparue ; une population finie et son hasard."
+      }
+    },
+    "checks": {
+      "cases": {
+        "dilemma": {
+          "invade": {
+            "title": "Le traître contre « Donnant-donnant », w = ½ : 3 points par manche",
+            "setting": "Sans erreurs, une manche de plus avec ½ après chacune, 2 manches en moyenne ; nombres d’Axelrod.",
+            "reads": "Quand « Donnant-donnant » joue contre un autre « Donnant-donnant », il reçoit R à chaque coup, au total R/(1 − w). Toujours trahir contre « Donnant-donnant » reçoit T au premier coup et P ensuite ; il ne peut donc pas envahir si R/(1 − w) ≥ T + wP/(1 − w). Aucune stratégie ne peut envahir « Donnant-donnant » si et seulement si w ≥ (T − R)/(T − P) et w ≥ (T − R)/(R − S).",
+            "why": "Vérifie la partie entière de la page à la limite de la première condition, w = (5 − 3)/(5 − 1) = ½. À la main : (1 − ½)·(5 + ½·1/(1 − ½)) = 2,5 + 0,5 = 3 points par manche, exactement R, autant que « Donnant-donnant » contre lui-même."
+          },
+          "echo": {
+            "title": "Deux « Donnant-donnant » avec erreurs : 2,25 points par manche",
+            "setting": "Une erreur sur 20 coups, 10 000 manches en moyenne.",
+            "reads": "Si deux « Donnant-donnant » jouent et que l’un trahit par erreur, l’autre riposte, et il s’ensuit une alternance de coopération et de trahison. Avec du bruit, dans un jeu répété à l’infini, « Donnant-donnant » contre lui-même ne reçoit que (R + S + T + P)/4 par manche.",
+            "why": "Vérifie la solution exacte de la page avec erreurs contre la moyenne des quatre états : (3 + 0 + 5 + 1)/4 = 2,25. La source parle d’un jeu infini ; avec 10 000 manches en moyenne, le départ se fait encore sentir, 0,035 % au-dessus."
+          },
+          "repair": {
+            "title": "Deux « Pavlov » avec une erreur sur cent : 2,95",
+            "setting": "Une erreur sur 100 coups, 10 000 manches en moyenne.",
+            "reads": "Une erreur de l’un de deux « Pavlov » entraîne une seule manche de punition, puis les deux reviennent à la coopération. Avec des erreurs de probabilité ε, « Pavlov » contre lui-même reçoit R + ε(T + 2P + S − 4R) par manche, les termes d’ordre ε² négligés.",
+            "why": "Vérifie la solution exacte contre le premier ordre de la source : 3 + 0,01·(5 + 2 + 0 − 12) = 2,95. Le second ordre pèse ici 0,04 %."
+          },
+          "exploited": {
+            "title": "Le traître contre « Pavlov » : 3 points par manche",
+            "setting": "Sans erreurs, 10 000 manches en moyenne.",
+            "reads": "Toujours trahir exploite « Pavlov » une manche sur deux, « Donnant-donnant » non. Toujours trahir reçoit contre lui (P + T)/2 par manche ; si (P + T)/2 dépasse R, il évince « Pavlov ».",
+            "why": "Vérifie la page contre la formule de la source : (1 + 5)/2 = 3, exactement R. Avec les nombres d’Axelrod, le traître contre « Pavlov » se tient donc juste à la limite. La partie commence par T ; avec 10 000 manches en moyenne, elle est 3,3·10⁻⁵ au-dessus."
+          },
+          "generous": {
+            "title": "« Donnant-donnant généreux » pardonne un tiers",
+            "setting": "Les nombres d’Axelrod 5, 3, 1, 0.",
+            "reads": "Molander a calculé que si, après une trahison, on coopère avec la probabilité g(R, P, T, S) = min{1 − (T − R)/(R − S), (R − P)/(T − P)}, les stratégies généreuses obtiennent entre elles le meilleur score possible sans que les avares fassent mieux contre elles que « Donnant-donnant ». D’après Nowak et Sigmund, on l’appelle GTFT.",
+            "why": "Vérifie la stratégie de la page contre la formule : min{1 − 2/3, 2/4} = 1/3. Pour 5, 3, 1, 0, la source indique « 25 % » ; sa propre formule donne un tiers."
+          },
+          "one_shot": {
+            "title": "Une seule manche : « Toujours trahir » monte à 21,6 %",
+            "setting": "Sans erreurs, une seule manche (w = 0), les sept à parts égales, une génération.",
+            "reads": "La part p* de chaque stratégie dans la population suivante est p·V/V̄, avec V son score et V̄ la moyenne de tous ; qui dépasse la moyenne augmente. Dans le dilemme du prisonnier joué une seule fois, toujours trahir est une stratégie évolutivement stable.",
+            "why": "Vérifie à la main les générations de la page : cinq des sept commencent par coopérer. Le traître reçoit (5·5 + 1 + 3)/7 = 29/7, les cinq (5·3 + 0 + 1,5)/7 = 16,5/7 chacune, « Hasard » 22,75/7 ; la moyenne est 134,25/49. Un septième devient 29/134,25 = 21,6 %."
+          }
+        }
+      },
+      "symbols": {
+        "dilemma_u": "points par manche du traître contre « Donnant-donnant »",
+        "dilemma_u_tft": "points par manche de « Donnant-donnant » contre lui-même",
+        "dilemma_u_wsls": "points par manche de « Pavlov » contre lui-même",
+        "dilemma_u_alld": "points par manche du traître contre « Pavlov »",
+        "dilemma_w": "probabilité d’une manche de plus",
+        "dilemma_T": "tentation",
+        "dilemma_R": "récompense",
+        "dilemma_P": "punition",
+        "dilemma_S": "salaire de la dupe",
+        "dilemma_eps": "probabilité qu’un coup rate",
+        "dilemma_g": "probabilité de coopérer après une trahison",
+        "dilemma_pstar": "part du traître après une génération",
+        "dilemma_p": "sa part avant",
+        "dilemma_V": "ses points contre la population",
+        "dilemma_Vbar": "moyenne de tous les points"
+      }
+    }
+  }
+}

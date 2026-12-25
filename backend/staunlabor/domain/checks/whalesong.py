@@ -11,7 +11,7 @@ Munk 1974, whose profile has the same shape but which the page does not use. Mac
 of 1981 was not read: his coefficients and his check value are Wikipedia's.
 
 The page draws the browser port (``simulate/whalesong.ts``), held to this engine by
-``engine-cases.json``; what is measured is the engine's :func:`figures` and, for the first
+``simulate/cases``; what is measured is the engine's :func:`figures` and, for the first
 case, :func:`sound_speed`.
 """
 

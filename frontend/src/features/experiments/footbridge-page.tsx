@@ -9,6 +9,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/footbridge";
 import { ExhibitFrame } from "./exhibit-frame";
 import { FootbridgeComputed, FootbridgeModel, FootbridgeTrick } from "./footbridge-sections";
 import { BridgeView, CrowdChart, type Moment } from "./footbridge-views";
@@ -109,6 +110,7 @@ export function FootbridgePage() {
   return (
     <ExhibitFrame
       exhibit="footbridge"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.footbridge.at.bridge")}</p>

@@ -1,0 +1,143 @@
+{
+  "experiments": {
+    "missingtone": {
+      "at": {
+        "note": "Una nota grave no es un solo tono, sino muchos a la vez: el fundamental y, por encima, parciales con el doble, el triple o el cuádruple de su frecuencia. Un altavoz pequeño, como el de un teléfono, apenas reproduce los más graves.",
+        "strike": "Tache un parcial tras otro, empezando por abajo, y active el sonido. La nota se vuelve más delgada. ¿También más aguda?"
+      },
+      "view_tone": "Arriba, doce parciales sobre su frecuencia y una flecha en la altura; abajo, la onda que forman",
+      "view_match": "Curva: cómo encaja la onda consigo misma tras un retardo de 0 a 33 milisegundos",
+      "view_trick": "La altura del modelo cuando tres parciales suben juntos de 0 a 200 hercios",
+      "play": {
+        "title": "Tachar el fundamental",
+        "hint": "Toque una barra o elija el altavoz pequeño. Fíjese en la flecha y en la duración de la repetición.",
+        "strike": "Tachar el más grave",
+        "whole": "Nota completa",
+        "speaker": "Altavoz",
+        "speaker_large": "grande",
+        "speaker_small": "pequeño, desde 300 Hz",
+        "partials": "Parciales que participan",
+        "partial": "Parcial {{n}}",
+        "partial_axis": "Parcial, según su frecuencia",
+        "note": "Frecuencia de la nota",
+        "speaker_from": "El altavoz suena desde",
+        "speaker_hint": "Por debajo no suena nada en este modelo. Uno real se va debilitando poco a poco hacia los graves.",
+        "shift": "Todos los parciales suben",
+        "shift_hint": "En porcentaje de la frecuencia de la nota. La distancia entre vecinos no cambia, pero los parciales ya no son múltiplos enteros, salvo al 0 y al 100 %.",
+        "sound_hint": "Un tono continuo con exactamente estos parciales. Puede que su propio altavoz ya omita los más graves; con auriculares se oye mejor la diferencia.",
+        "listen": "Escuchar",
+        "listen_mix": "los parciales",
+        "listen_pure": "tono puro en la flecha",
+        "caption": "Las barras llenas suenan, las discontinuas no. Gris: lo que el altavoz no reproduce. La flecha señala la altura que halla el modelo. Debajo, la onda con la medida de su mejor repetición.",
+        "match_caption": "Cómo encaja la onda consigo misma al desplazarla el tiempo indicado abajo: arriba del todo, en la línea media nada. Los retardos largos cuentan menos (línea discontinua) y los más cortos que un ciclo del parcial más grave que suena, nada (gris). El punto es la altura; un punto vacío encaja casi igual de bien.",
+        "pitch": "Altura en el modelo",
+        "lowest": "Parcial más grave que suena",
+        "delay": "Mejor repetición tras",
+        "match": "Así de bien encaja",
+        "status": {
+          "silent": "Silencio: no suena ningún parcial.",
+          "single": "Un solo parcial: un tono puro de {{hz}} Hz.",
+          "there": "El parcial más grave que suena está en la propia altura: {{hz}} Hz.",
+          "missing": "A {{hz}} Hz no suena nada y, sin embargo, la onda se repite {{hz}} veces por segundo.",
+          "nearly": "A {{hz}} Hz no suena nada. Tras {{ms}} ms la onda encaja mejor consigo misma, aunque no exactamente.",
+          "wavers": "Dos alturas encajan casi igual de bien: {{hz}} y {{other}} Hz.",
+          "few": "Con tan pocos parciales, algunas personas oyen más bien los tonos sueltos."
+        }
+      },
+      "sweet": {
+        "answer": "El altavoz diminuto no toca el bajo en absoluto. Toca los parciales de encima: de una nota de 100 Hz, por ejemplo, 300, 400 y 500 Hz. Todos vuelven a coincidir exactamente cada diez milisegundos, cien veces por segundo. El oído reconoce la nota aunque falte el fundamental; en este modelo la delata ese ritmo común.",
+        "test": "¿Oímos quizá solo la distancia entre vecinos? Tres parciales a 800, 1000 y 1200 Hz están separados 200 Hz. Si suben todos 90 Hz, la distancia sigue siendo de 200 Hz. Aun así la altura sube: unos 20 Hz según lo publicado, 18 en el modelo.",
+        "caption": "Tres parciales, al principio 800, 1000 y 1200 Hz. Hacia la derecha: cuántos hercios suben todos. Hacia arriba: la altura en el modelo, en hercios. Línea discontinua: la distancia entre vecinos. Círculo: el valor publicado.",
+        "jump": "Poco después de la mitad la altura del modelo salta hacia abajo, de 221 a 185 Hz, y vuelve a subir hasta 200: desplazados una nota entera son otra vez múltiplos exactos, cada uno con el número siguiente. Alrededor del salto dos alturas encajan casi igual de bien."
+      },
+      "model": {
+        "intro": "El modelo compara la onda consigo misma. La superpone desplazada un breve tiempo y mira cuándo vuelve a encajar. Cómo halla realmente el oído la altura sigue en discusión: con algunos sonidos esta comparación falla.",
+        "partials": "El parcial n está a n veces la nota. El desplazamiento es cero mientras no mueva su control. Aquí todos los parciales son igual de fuertes.",
+        "match": "Cómo encaja la onda consigo misma tras el retardo: la media de los cosenos, 1 si se repite exactamente. En ingeniería se llama autocorrelación. En qué punto de su oscilación empieza cada parcial no importa.",
+        "exact": "Tras un ciclo de la nota, el parcial n ha completado exactamente n ciclos y cada coseno vale 1. Vale para cualquier selección de parciales, también sin el primero.",
+        "pitch": "La altura del modelo corresponde al retardo que mejor encaja. Los retardos largos cuentan menos y, desde 33 milisegundos, nada. Con una ponderación así, un modelo del oído reprodujo el límite medido de unos 30 Hz, por debajo del cual ya no se reconocen melodías.",
+        "shift": "Para unos pocos parciales vecinos y desplazamientos pequeños: decide el del medio, el número k. La altura solo se mueve la k-ésima parte del desplazamiento, un quinto si k = 5. Las mediciones exactas hallaron algo más que esa parte.",
+        "listeners": "No todas las personas oyen igual. Con pocos parciales unas oyen la nota común y otras más bien los tonos sueltos. El modelo no sabe nada de esto.",
+        "distortion": "Durante mucho tiempo se creyó que el propio oído creaba el tono ausente, por distorsión. Luego se tapó con ruido el lugar donde tendría que surgir, y la altura seguía oyéndose.",
+        "links": "De qué se mezcla un sonido y una campana a la que le falta su propia nota:"
+      },
+      "computed": {
+        "search": "Aquí nada transcurre en el tiempo. Con cada cambio la página busca todos los picos de la curva, desde un ciclo del parcial más grave que suena hasta 33 milisegundos, y toma el de mayor valor ponderado.",
+        "peak": "En un pico la pendiente es cero. La página recorre la curva a pasos pequeños y, donde la pendiente pasa de más a menos, divide el paso por la mitad cincuenta veces.",
+        "astray": "Dos o tres parciales agudos de una nota grave confunden al modelo: si de una nota de 60 Hz solo suenan 600, 660 y 720 Hz, responde con 332 Hz. Ninguna de las fuentes dice que un oído haga lo mismo.",
+        "left_out": "Se omite el propio oído: que separa los parciales graves y agrupa los agudos, que unos cuentan más que otros, lo fuertes que son y cualquier ruido alrededor."
+      },
+      "symbols": {
+        "fn": "frecuencia del parcial n",
+        "n": "número del parcial",
+        "f0": "frecuencia de la nota",
+        "D": "desplazamiento de todos los parciales",
+        "r": "cómo encaja la onda consigo misma, 1 = exactamente",
+        "tau": "retardo",
+        "N": "número de parciales que suenan",
+        "P": "altura",
+        "taustar": "retardo que mejor encaja",
+        "T": "mayor retardo que cuenta, 0,033 s",
+        "k": "número del parcial central",
+        "fk": "frecuencia del parcial central",
+        "slope": "pendiente de la curva"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "missingtone_P": "altura",
+        "missingtone_f0": "frecuencia de la nota",
+        "missingtone_n": "número del parcial",
+        "missingtone_D": "desplazamiento de todos los parciales",
+        "missingtone_k": "número del parcial central",
+        "missingtone_tau": "retardo",
+        "missingtone_T": "mayor retardo que cuenta",
+        "missingtone_gcd": "máximo común divisor",
+        "missingtone_dP": "subida publicada de la altura",
+        "missingtone_w": "peso de la repetición"
+      },
+      "cases": {
+        "missingtone": {
+          "telephone": {
+            "title": "Una voz de hombre al teléfono: 150 Hz",
+            "setting": "Nota de 150 Hz, todos los parciales, altavoz desde 300 Hz.",
+            "reads": "La altura sigue siendo la de la voz, aunque solo pasan el segundo parcial y los superiores.",
+            "why": "Comprueba el altavoz pequeño con el ejemplo de la fuente."
+          },
+          "fifth": {
+            "title": "Dos tonos, una nota más grave: 100 Hz",
+            "setting": "Nota de 100 Hz, solo los parciales 2 y 3.",
+            "reads": "200 y 300 Hz vuelven a coincidir tras diez milisegundos.",
+            "why": "Comprueba el caso mínimo: dos parciales sin fundamental."
+          },
+          "evens": {
+            "title": "Solo los pares: 200 Hz",
+            "setting": "Nota de 100 Hz, solo los parciales 2, 4 y 6.",
+            "reads": "El máximo común divisor de las tres frecuencias.",
+            "why": "Comprueba que la altura también puede subir: una octava."
+          },
+          "shifted": {
+            "title": "Desplazados 90 Hz: unos 220 Hz",
+            "setting": "Nota de 200 Hz, parciales 4, 5 y 6, un 45 % de la nota más arriba: 890, 1090 y 1290 Hz.",
+            "reads": "Los 200 Hz sin desplazamiento y la subida publicada de unos 20 Hz.",
+            "why": "Comprueba que no es la distancia entre vecinos lo que da la altura. La fuente redondea; el modelo dice 217,6 Hz."
+          },
+          "slope": {
+            "title": "Una décima parte del desplazamiento: 204 Hz",
+            "setting": "Nota de 200 Hz, parciales 9, 10 y 11, un 20 % de la nota más arriba: 1840, 2040 y 2240 Hz.",
+            "reads": "La altura se mueve el desplazamiento dividido por el número del parcial central.",
+            "why": "Comprueba la regla para parciales agudos. Los vecinos retrasan el pico 0,03 Hz.",
+            "step": "La fuente solo da la pendiente, aproximadamente uno dividido por el número del parcial central. Con 40 Hz de desplazamiento y el número 10 son 4 Hz por encima de 200."
+          },
+          "line": {
+            "title": "Diez milisegundos cuentan 0,697",
+            "setting": "Nota de 100 Hz, todos los parciales, altavoz desde 300 Hz.",
+            "reads": "Una repetición exacta cuenta lo que la línea recta deja todavía en su retardo.",
+            "why": "Comprueba la ponderación con la que el modelo prefiere repeticiones cortas.",
+            "step": "La fuente describe la línea con palabras: recta, y desde unos 33 ms ya no cuenta nada. Partiendo de 1 en cero, tras 10 ms queda 1 − 10/33."
+          }
+        }
+      }
+    }
+  }
+}

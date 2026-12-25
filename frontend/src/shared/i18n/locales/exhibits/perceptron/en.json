@@ -1,0 +1,224 @@
+{
+  "experiments": {
+    "perceptron": {
+      "at": {
+        "dots": "On a field lie twenty dots, circles and squares. A machine is to say which a dot is, and knows only its place. It divides the field with a straight line: on one side it says “circle”, on the other “square”.",
+        "play": "Show it one dot after another. If it guesses wrong, it moves its line a little; if it is right, it leaves everything as it is. After 21 mistakes every dot is right. Set dots of your own too, and look for a pattern that defeats it."
+      },
+      "view_plane": "The field with the dots and the machine's line",
+      "view_sum": "The sum behind the last answer",
+      "view_layers": "What two layers say to the four corners",
+      "view_rounds": "The mistakes in each round",
+      "view_length": "How long the weights grow with every mistake, between a straight line and a square-root curve",
+      "view_curve": "The share of right answers on new dots over the number of dots shown",
+      "kinds": {
+        "circle": "Circle",
+        "square": "Square"
+      },
+      "dot": "Dot {{k}}: {{kind}}",
+      "axes": {
+        "iris_x": "length of the sepal, cm",
+        "iris_y": "length of the petal, cm",
+        "mixed_x": "width of the sepal, cm",
+        "mixed_y": "width of the petal, cm",
+        "mistakes": "mistakes",
+        "round": "round",
+        "length": "length of the weights",
+        "taught": "dots shown",
+        "fresh": "new dots right, %"
+      },
+      "sum": {
+        "sum": "sum",
+        "says": "says",
+        "is": "is",
+        "wrong": "wrong",
+        "right": "right"
+      },
+      "table": {
+        "corner": "corner",
+        "first": "at least one 1",
+        "second": "not both",
+        "last": "says"
+      },
+      "play": {
+        "title": "Show the machine dots",
+        "hint": "“Show” puts one dot after another before the machine, round after round. “Next mistake” jumps to where it guesses wrong the next time.",
+        "show": "Show",
+        "forget": "Forget everything",
+        "next": "Next mistake",
+        "shuffle": "New order",
+        "board": "Dots",
+        "boards": {
+          "rule": "Hidden rule",
+          "own": "Your own",
+          "corners": "Four corners",
+          "iris": "Flowers, apart",
+          "mixed": "Flowers, mixed"
+        },
+        "speed": "Dots per second",
+        "speeds": {
+          "3": "3",
+          "30": "30",
+          "1000": "1000"
+        },
+        "dots": "Dots shown",
+        "gap": "Distance from the rule",
+        "gap_hint": "Every dot stays at least so far from the hidden line. The narrower the strip, the more mistakes are possible.",
+        "new_rule": "New rule",
+        "reveal": "Show the rule",
+        "brush": "New dot",
+        "throw": "Random dot",
+        "wipe": "Clear the field",
+        "layers": "Machine",
+        "layer_one": "One",
+        "layer_two": "Two layers",
+        "step": "Step size η",
+        "step_hint": "Makes the weights larger or smaller, all in the same measure. The line stays the same, because the machine begins at zero.",
+        "captions": {
+          "rule": "Thick line: here the answer changes. Dashed: the line before the last mistake. Thick rim: this dot is still wrong. Ring: the dot shown last.",
+          "own": "Press in the field to set a dot. A press on a dot of the kind chosen takes it away, on one of the other kind changes it.",
+          "corners": "Press a corner to change its kind. Of 16 patterns only two cannot be learnt; one of them stands there at the start.",
+          "iris": "Square: Iris setosa. Circle: Iris versicolor. Fifty real flowers each; some lie on top of one another.",
+          "mixed": "Circle: Iris versicolor. Square: Iris virginica. Fifty real flowers each, and no line parts them entirely.",
+          "sum": "The dot shown last, with the weights as they were at that moment. If the sum is not below zero, the machine says “circle”.",
+          "rounds": "A round shows every dot once. Once the machine has them all right in a row, it is done.",
+          "layers": "1 means “yes”, 0 means “no”. Two machines look at the corner, the third looks only at those two."
+        },
+        "status": {
+          "empty": "The field is empty. Set circles and squares.",
+          "start": "The machine knows nothing yet: all its weights are zero, and it takes every dot for a circle.",
+          "joined": "One dot more. The machine keeps what it has learnt.",
+          "right": "Right; in a row so far: {{k}}. The line stays.",
+          "missed_circle": "Wrong: that was a circle. The line moves.",
+          "missed_square": "Wrong: that was a square. The line moves.",
+          "running": "{{looks}} dots shown, mistakes so far: {{m}}.",
+          "done": "Done: all {{n}} dots are right. Mistakes on the way: {{m}}.",
+          "endless": "Mistakes so far: {{m}}, and it never ends. No straight line parts these dots.",
+          "two": "Two lines instead of one: between them the net says “circle”, outside “square”. The weights are set by hand."
+        }
+      },
+      "figures": {
+        "mistakes": "Mistakes",
+        "limit": "At most possible",
+        "limit_none": "no line parts them",
+        "looks": "Shown",
+        "wrong": "Wrong now",
+        "of": "of {{n}} dots",
+        "fresh": "New dots right",
+        "fresh_note": "1000 never shown"
+      },
+      "length": {
+        "most": "at most so long",
+        "least": "at least so long",
+        "real": "{{k}} mistakes",
+        "limit": "over after {{k}} at most"
+      },
+      "sweet": {
+        "told": "Nobody tells the machine the rule. In the end it has a line of its own that fits all the dots, but is not necessarily the hidden one. It only learns whether a dot was a circle or a square. If it was right, it changes nothing. If it was wrong, it works the dot itself into its weights, and the line moves in the dot's favour. The rule is in the examples.",
+        "end": "Why does it come to an end? Every mistake pushes the weights by at least a certain amount in the direction of a line that would have everything right. So with every mistake they must grow like the straight line. But they grow at most like the square-root curve, because every correction goes against what the machine has just got wrong. Both together is possible only up to where the two meet: here at most 107 mistakes would be possible; it made 21.",
+        "caption_length": "The length of the weights after every mistake, for the twenty dots the page begins with, at step size 1.",
+        "fresh": "It has learnt more than the dots shown. Of 1000 new dots it has never seen, the machine recognises 84 % on average after 5 dots shown, 97 % after 20 and 99.5 % after 100.",
+        "caption_curve": "Average over 100 hidden rules. Each step to the right roughly doubles the dots shown. Those shown it has all right in the end, the new ones not quite.",
+        "limits": "That works because there really is a straight line behind these dots. Where none fits, no practice helps: with the four corners it never finishes learning."
+      },
+      "model": {
+        "intro": "The machine is a single sum. It is given two numbers, the dot's place, and has three weights, which it adjusts itself. That there is a rule, it does not know.",
+        "sum": "Each number is multiplied by its weight, then all is added up. If the sum is not below zero, the machine says “circle”, otherwise “square”. Where the sum is exactly zero, there runs its line.",
+        "rule": "Only after a mistake do the weights change. The dot it got wrong is added if it was a circle, and taken away if it was a square.",
+        "push": "By so much the same dot's sum moves towards its kind after the correction. For the first dot of the field, at −1.25 and 0.28, it is 2.64. Whether that is enough is not said, and other dots may become wrong again by it.",
+        "order": "It matters in which order the dots come: in 400 orders drawn by lot the machine needed between 2 and 30 mistakes for the same twenty dots. The beginning matters too, and in the end there are different lines, all of which fit. The step size changes none of this as long as everything begins at zero.",
+        "limit": "Albert Novikoff proved in 1962: if any line parts the kinds at all, the machine makes at most so many mistakes, in any order. The narrower the free strip, the larger the number. For the twenty dots it is 107.",
+        "corners": "Not everything can be parted by a straight line. Of the 16 patterns of the four corners the machine learns 14. The other two are the “either or”: a circle if exactly one of the two numbers is 1, or just the other way round. There it makes four mistakes in every round from the third on, and the same four sets of weights come back again and again.",
+        "xor": "So much three of the four corners demand: the corner 0, 0 is a square, 1, 0 and 0, 1 are circles. Together they force the sum of the fourth corner above zero, yet there too a square is wanted. No weights can do that.",
+        "layers": "A second layer helps. One machine reports “at least one 1”, another “not both”, and a third demands both. Here the nine weights are set by hand, for Rosenblatt's rule teaches only the last layer: nobody tells the machines in the middle what they should have reported.",
+        "irises": "Two fields show real irises, published by Ronald Fisher in 1936. Iris setosa and Iris versicolor the machine parts after ten mistakes; in the sixth round all is right. Versicolor and virginica overlap. After 25 rounds 47 of 100 flowers are wrong, shuffled once only 7: where it never finishes, what it saw last counts most.",
+        "history": "Frank Rosenblatt described the perceptron in 1958. His “Mark I” saw with 400 photocells, and electric motors adjusted the weights. The “New York Times” wrote of a computer that would one day walk, talk and write. In 1969 Marvin Minsky and Seymour Papert showed what a single layer cannot do, and interest declined for years.",
+        "today": "A perceptron is not a mind but a line that can be moved. Today's networks join a great many such sums in many layers, AlexNet of 2012 about 650,000 with 60 million weights. They learn differently: every weight moves a little in the direction in which the error of the whole network gets smaller."
+      },
+      "symbols": {
+        "s": "sum; its sign is the answer",
+        "x": "place of the dot, to the right and upwards",
+        "w": "weights of the two numbers",
+        "b": "third weight, it shifts the line",
+        "eta": "step size",
+        "y": "kind of the dot: +1 circle, −1 square",
+        "ds": "change of this dot's sum",
+        "k": "number of mistakes",
+        "R": "length of the longest dot, with a 1 as its third number",
+        "gamma": "margin: how far, for the best line, the closest dot lies on its own side, reckoned with a 1 as its third number",
+        "wb": "the three weights",
+        "lambda": "share of dot i in the mixture",
+        "yi": "kind of dot i: +1 or −1",
+        "xi": "place of dot i"
+      },
+      "computed": {
+        "counting": "No time runs here, and there is no differential equation: things are added and compared. The dots lie on a fine grid, and the page counts in whole parts of it. So no rounding error decides whether a dot lies exactly on the line.",
+        "margin": "The margin is the shortest distance from the origin to all mixtures of the dots, each with a 1 as its third number and with the sign of its kind. If the origin itself is among the mixtures, there is no line that parts them. That is how the page knows what the machine does not: whether it will ever finish.",
+        "boards": "For the hidden rule a fixed random generator draws a line, throws dots on the field and leaves out what comes too near the line. The 1000 new dots are from the same throw. The irises' measures come from the archive of the University of California, Irvine; for one of the flowers shown the length of the petal differs by 1 mm from Fisher's table.",
+        "left_out": "Left out: the cells Rosenblatt put in front, wired at random, dots with the wrong label, and learning in several layers. With a nerve cell the sum shares only the basic idea: inputs are weighted and added, and above a threshold there is a signal."
+      }
+    },
+    "checks": {
+      "cases": {
+        "perceptron": {
+          "iris": {
+            "title": "A hundred irises: weight 1.82",
+            "setting": "Flowers, apart; step size 0.2; in the table's order to the end.",
+            "reads": "Sebastian Raschka's program learns the weights −0.4, −0.68 and 1.82 from the same flowers and is done after the sixth round. His step size of 0.1 counts double, since he takes the difference of +1 and −1.",
+            "why": "Checks all ten mistakes at once. A single different one on the way would give other weights."
+          },
+          "corners": {
+            "title": "Four corners: 14 of 16 patterns",
+            "setting": "Four corners; each of the 16 patterns is taught.",
+            "reads": "Of the 16 ways to combine two yes-or-no values, 14 can be parted by a straight line.",
+            "why": "Checks what the machine can learn at all. What counts is where it has all four corners right in the end."
+          },
+          "colourings": {
+            "title": "Six dots: 32 of 64 colourings",
+            "setting": "Your own dots, the six from the start; each of the 64 colourings is taught.",
+            "reads": "Six dots of which no three lie on a straight line can be parted by a line in 32 ways. K is 3, because every dot's third number is a 1.",
+            "why": "Checks the machine on 64 tasks of which exactly half can be solved."
+          },
+          "pair": {
+            "title": "Two squares: two mistakes, no more is possible",
+            "setting": "Your own dots: two squares, 1 to the left and 1 to the right of the middle.",
+            "reads": "By Novikoff the machine makes at most (R/γ)² mistakes.",
+            "why": "Checks the limit where it is reached exactly.",
+            "step": "With the 1 as its third number each dot is √2 long. The best line calls everything “square”; the margin is then 1, and (√2/1)² is 2. From zero the machine begins with “circle”: the first mistake. The correction leaves the second dot's sum at exactly zero, so “circle” again: the second."
+          },
+          "push": {
+            "title": "One mistake moves the sum by 2.64",
+            "setting": "Hidden rule, the first dot shown, step size 1.",
+            "reads": "After a mistake the dot, multiplied by its kind, is added to the weights.",
+            "why": "Checks a single step of learning.",
+            "step": "To each weight is added y times the dot's own number. Working out the sum for the same dot again multiplies each of its numbers by itself: 1.25² + 0.28² + 1² = 2.64."
+          },
+          "layers": {
+            "title": "Two layers: 4 of 4 corners",
+            "setting": "Four corners, two layers.",
+            "reads": "“Either or” is the same as “at least one and not both”.",
+            "why": "Checks the nine weights set by hand on all four corners."
+          }
+        }
+      },
+      "symbols": {
+        "perceptron_w2": "weight of the petal's length at the end",
+        "perceptron_eta": "step size",
+        "perceptron_yk": "kind of the flower at the k-th mistake: +1 or −1",
+        "perceptron_x2k": "petal length of the flower at the k-th mistake",
+        "perceptron_Z": "number of colourings a line can part",
+        "perceptron_n": "number of dots, 6",
+        "perceptron_binom": "in so many ways k of n − 1 things can be chosen",
+        "perceptron_k": "number of mistakes",
+        "perceptron_R": "length of the longest dot, with a 1 as its third number",
+        "perceptron_gamma": "margin of the best line",
+        "perceptron_y": "kind of the dot: +1 circle, −1 square",
+        "perceptron_ds": "change of this dot's sum",
+        "perceptron_x": "place of the dot",
+        "perceptron_AB": "the corner's two numbers, 1 or 0",
+        "perceptron_xor": "either or",
+        "perceptron_gates": "at least one, both, not"
+      }
+    }
+  }
+}

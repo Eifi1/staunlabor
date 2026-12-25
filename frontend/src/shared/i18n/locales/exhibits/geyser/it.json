@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "geyser": {
+      "at": {
+        "shaft": "Un pozzo stretto nel terreno, sul modello del geyser Old Faithful nel parco nazionale di Yellowstone: si riempie d’acqua calda ed è scaldato dal basso. Per un’ora e mezza in alto non succede quasi nulla. Poi un getto sale a 40 m, e tutto ricomincia.",
+        "try": "Lei guarda dentro il pozzo e vede accanto quanto è calda l’acqua a ogni profondità e a quanto bollirebbe lì. Sceglie quanto è profonda l’acqua, quanto forte la si scalda e quanta ne entra.",
+        "weak": "Se scalda poco, l’eruzione non arriva. Allora l’acqua bolle davvero sempre, ma solo in alto."
+      },
+      "view_shaft": "Il pozzo del geyser in sezione e, accanto, la temperatura dell’acqua e il suo punto di ebollizione a ogni profondità",
+      "view_wait": "Le temperature in basso, a metà e in alto nel pozzo da un’eruzione alla successiva",
+      "view_trick": "Il punto di ebollizione a ogni profondità prima e dopo il primo traboccamento, con la temperatura dell’acqua",
+      "play": {
+        "title": "Guardare nel pozzo",
+        "hint": "Lasci riempire il pozzo e aspetti l’eruzione. Poi scaldi meno.",
+        "jump": "All’eruzione",
+        "faithful": "Come Old Faithful",
+        "weak": "Scaldato troppo poco",
+        "depth": "Profondità dell’acqua",
+        "depth_hint": "Quella dell’acqua quando il pozzo è pieno. Il segno sono i 15 m di Old Faithful.",
+        "power": "Calore dal basso",
+        "power_hint": "Lo portano acqua calda e vapore dalle profondità. Il segno è scelto in modo che le pause durino come a Old Faithful.",
+        "inflow": "Acqua in entrata",
+        "inflow_hint": "Acqua a 80 °C. Con 5 litri al secondo il pozzo di Old Faithful è pieno dopo 75 minuti.",
+        "eruption": "Le eruzioni sono",
+        "long": "lunghe: pozzo vuoto",
+        "short": "brevi: resta un terzo",
+        "caption": "A sinistra il pozzo, a destra, alla stessa altezza, la temperatura della sua acqua (barre) e il suo punto di ebollizione (linea). Dove una barra tocca la linea, l’acqua bolle; in colore pieno ciò che è più caldo del suo punto di ebollizione. I minuti si contano dall’inizio dell’ultima eruzione. Il getto è disegnato in scala più piccola del pozzo.",
+        "since": "dopo {{min}} min",
+        "interval_tile": "Da eruzione a eruzione",
+        "bottom_tile": "In basso, alla fine",
+        "floor_tile": "Ebollizione sul fondo",
+        "height_tile": "Altezza del getto",
+        "speed_tile": "Velocità al suolo",
+        "thrown_tile": "Acqua per eruzione",
+        "lasts_tile": "Durata dell’eruzione",
+        "steam_tile": "Diventa vapore",
+        "status": {
+          "filling": "Il pozzo si riempie: {{level}} di {{depth}} m.",
+          "heating": "Il pozzo è pieno e si scalda. All’acqua in alto mancano ancora {{k}} °C per bollire.",
+          "simmering": "In alto l’acqua bolle e schizza. A metà mancano ancora {{k}} °C perché un traboccamento scateni tutto.",
+          "spring": "In alto l’acqua bolle e schizza, e si resta lì: per un’eruzione servirebbero più di {{kw}} kW di calore.",
+          "splash": "Il primo traboccamento è fuori: 2 m d’acqua in meno premono verso il basso. A metà l’acqua è a {{hot}} °C, e lì ora bolle già a {{boils}} °C.",
+          "erupting": "Eruzione: a ogni profondità una parte dell’acqua diventa vapore e scaglia fuori il resto, fino a {{h}} m di altezza."
+        }
+      },
+      "scene": {
+        "heat": "calore dal basso",
+        "water": "Barre: quanto è calda l’acqua",
+        "curve": "Linea: a quanto bolle"
+      },
+      "film": {
+        "faster": "Accelerato: {{k}} volte più veloce",
+        "still": "Tempo fermo"
+      },
+      "wait": {
+        "axis_temp": "temperatura in °C",
+        "axis_time": "minuti dalla fine dell’ultima eruzione",
+        "full": "pieno",
+        "bottom": "basso",
+        "middle": "metà",
+        "top": "alto",
+        "caption": "Una pausa dall’inizio alla fine: quanto si scalda l’acqua in basso, a metà e in alto, da quando c’è. Tratteggiato, il punto di ebollizione in superficie, 92 °C. Quando l’acqua in alto lo raggiunge nel pozzo pieno, trabocca."
+      },
+      "trick": {
+        "axis_depth": "profondità sotto il livello pieno",
+        "axis_temp": "temperatura in °C",
+        "caption": "Il Suo pozzo alla fine della pausa, subito dopo il primo traboccamento. Tratteggiato il punto di ebollizione prima, continuo quello dopo. Dove una barra supera la linea continua (colore pieno), l’acqua ora è troppo calda."
+      },
+      "model": {
+        "intro": "Il pozzo è quello con cui Kieran O’Hara ed E. K. Esawi hanno calcolato Old Faithful nel 2013: 1,5 m² di sezione, 15 m d’acqua, in tre porzioni una sull’altra, ciascuna ben mescolata. È una forte semplificazione di un pozzo vero, stretto e tortuoso.",
+        "pressure": "Alla profondità z premono l’aria e in più l’acqua sovrastante. A Yellowstone, a 2240 m sul mare, sono 772 hPa in superficie e quasi il triplo a 15 m di profondità.",
+        "boiling": "Più alta è la pressione, più l’acqua deve scaldarsi prima di bollire (equazione di Clausius e Clapeyron).",
+        "curve": "Così l’acqua bolle in superficie già a 92 °C, a 5 m di profondità a 106 °C e a 10 m a 116 °C. Ogni porzione bolle prima in cima, dove ha meno acqua sopra di sé.",
+        "splash": "Quando bolle la porzione più alta del pozzo pieno, un traboccamento butta fuori due metri d’acqua. Di tanto, 0,2 bar, è scesa la pressione in Old Faithful subito prima di un’eruzione. Se ora bolle anche la porzione di mezzo, il pozzo si svuota. Altrimenti l’acqua ricade e si continua a scaldare.",
+        "threshold": "Per arrivare a quel punto deve venire abbastanza calore dal basso. Con 15 m di profondità sono 157 kW in questo modello. Con meno, il mezzo resta troppo freddo e bolle solo l’acqua in alto.",
+        "steam": "Quando la pressione viene meno, l’acqua è più calda di quanto possa essere. Il calore in eccesso ne trasforma una parte in vapore.",
+        "steam_numbers": "A 116 °C diventa vapore il 4,3 % dell’acqua più bassa; su tutto il pozzo è il 2,1 %. Sembra poco, ma un chilogrammo d’acqua dà così 47 litri di vapore.",
+        "jet": "Ciò che il vapore potrebbe fare nel migliore dei casi, e l’altezza e la velocità del getto, che ne riceve una parte η.",
+        "jet_numbers": "Sfruttato del tutto, questo lavoro lancerebbe l’acqua a 126 m di altezza. Old Faithful arriva in media a 40 m; η = 0,32 è regolato su questo. Il resto si perde, probabilmente soprattutto perché il getto sfrega, forma vortici e trascina aria. Qui l’acqua lascia il suolo a 101 km/h."
+      },
+      "computed": {
+        "system": "Nel pozzo pieno sono tre equazioni differenziali del primo ordine, una per ogni porzione d’acqua. Ognuna cede calore a quella sopra, tanto più quanto maggiore è la differenza.",
+        "balance": "In basso entra il calore; in alto resta finché l’acqua non bolle.",
+        "solved": "Il browser calcola a passi di due secondi: mescola l’acqua in entrata, passa il calore verso l’alto e controlla se una porzione ha raggiunto il suo punto di ebollizione. Se bolle, l’eccesso sale come vapore nella successiva e la scalda. Se per un giorno non c’è eruzione, il pozzo conta come sorgente bollente.",
+        "set": "Sono regolati, non previsti, i 470 kW di calore, perché passino 92 minuti, la parte η e la rapidità con cui il pozzo si svuota. Che dopo un’eruzione breve siano 66 minuti ne consegue. Perché alcune eruzioni siano brevi, il modello non lo spiega.",
+        "left_out": "Tralasciati: una camera laterale in cui si raccoglie vapore, come si sospetta sotto diversi geyser; le strettoie del pozzo; i gas nell’acqua; il calore perso nella roccia e nell’aria; l’acqua in entrata quando il pozzo è pieno. I geyser veri sono anche meno regolari: Old Faithful spesso schizza per minuti prima dell’eruzione, e le sue pause variano molto."
+      },
+      "sweet": {
+        "trick": "L’acqua non bolle sempre alla stessa temperatura: più la si preme, più può diventare calda. In cima al pozzo qui bolle a 92 °C, 15 m più in basso solo a 123 °C. Per questo l’acqua in basso arriva a 116 °C e resta calma. L’acqua sopra la tiene chiusa come un coperchio.",
+        "numbers": "Alla fine l’acqua in alto bolle e trabocca. Quando due metri sono fuori, a metà bolle già a 101 °C, ma l’acqua lì è a 104 °C. Una parte diventa vapore e butta fuori ciò che ha sopra. Così anche l’acqua più bassa perde il coperchio.",
+        "wait": "Dopo, il pozzo è vuoto, e da qui la pausa: si riempie in 75 minuti e gliene servono altri 14 perché in alto si torni a bollire. In questo modello bolle sempre solo se arriva troppo poco calore: allora lo perde in alto, e a metà l’acqua non è mai abbastanza calda.",
+        "rangers": "Se un’eruzione breve lascia nel pozzo il terzo più basso, questo è di nuovo pieno prima, e la successiva arriva in questo modello dopo 66 minuti invece di 92. Così la prevedevano anche i ranger di Old Faithful nel 2004: 65 minuti dopo un’eruzione breve, 92 dopo una lunga. Da allora le sue pause si sono allungate; all’inizio del 2025 la loro mediana era di 102 minuti."
+      },
+      "symbols": {
+        "p": "pressione alla profondità z",
+        "p0": "pressione dell’aria in superficie, 77 200 Pa",
+        "rho": "densità dell’acqua calda, 960 kg/m³",
+        "g": "accelerazione di gravità, 9,81 m/s²",
+        "z": "profondità sotto la superficie dell’acqua",
+        "Ts": "punto di ebollizione alla pressione p",
+        "hundred": "punto di ebollizione di 100 °C (373,15 K) a 101 325 Pa",
+        "R": "costante dei gas, 8,314 J/(mol K)",
+        "M": "massa di una mole d’acqua, 0,018 kg",
+        "L": "calore che trasforma un chilogrammo d’acqua in vapore, 2,257 MJ",
+        "P": "potenza termica dal basso",
+        "K": "calore che passa da una porzione alla successiva per ogni grado di differenza, 18 000 W/K",
+        "d": "profondità dell’acqua nel pozzo pieno",
+        "Tsz": "punto di ebollizione sotto tanta acqua",
+        "x": "parte dell’acqua che diventa vapore",
+        "c": "calore che scalda di 1 K un chilogrammo d’acqua, 4190 J",
+        "T": "temperatura dell’acqua prima dell’eruzione",
+        "T0": "punto di ebollizione in superficie, 365,5 K",
+        "w": "lavoro che un chilogrammo d’acqua compie nel migliore dei casi",
+        "wmean": "lo stesso, in media su tutto il pozzo, 1235 J/kg",
+        "eta": "parte che ne riceve il getto, 0,32",
+        "h": "altezza del getto",
+        "v": "velocità dell’acqua al suolo",
+        "T123": "temperatura in basso, a metà e in alto",
+        "m": "massa di una porzione, 7200 kg con 15 m",
+        "t": "tempo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "geyser": {
+          "thin_air": {
+            "title": "Punto di ebollizione a Old Faithful: 93 °C",
+            "setting": "La superficie dell’acqua, a 2240 m sul mare.",
+            "reads": "Il foglio informativo del parco nazionale dice che a questa quota, 2245 m, l’acqua bolle a 93 °C.",
+            "why": "Verifica l’estremo superiore della curva di ebollizione. La pagina calcola con l’atmosfera standard, 772 hPa, e sta 0,6 °C più in basso; il foglio arrotonda al grado."
+          },
+          "weight": {
+            "title": "Sotto quattro metri d’acqua: 105 °C",
+            "setting": "Il pozzo della pagina, 11 m sotto il suolo.",
+            "reads": "O’Hara ed Esawi danno un punto di ebollizione di 105 °C a 11 m di profondità nel pozzo. L’acqua lì non sale mai oltre circa 7 m sotto il suolo.",
+            "why": "Verifica quanto il peso dell’acqua alza il punto di ebollizione. A mano: 11 − 7 = 4 m d’acqua. La pagina trova 103,6 °C; mezzo metro in più o in meno fa poco più di 1 °C."
+          },
+          "long_wait": {
+            "title": "Dopo un’eruzione lunga: 92 minuti",
+            "setting": "Il pozzo della pagina, da un’eruzione lunga alla successiva.",
+            "reads": "Il foglio del 2004 indica 92 minuti fino all’eruzione successiva se l’ultima è durata più di 2,5 minuti. Acqua in entrata, sezione e profondità del pozzo sono quelle di O’Hara ed Esawi.",
+            "why": "Qui il modello è regolato, non messo alla prova: la potenza termica è stata scelta perché la pagina dia questo numero. Solo il caso seguente verifica qualcosa."
+          },
+          "short_wait": {
+            "title": "Dopo un’eruzione breve: 65 minuti",
+            "setting": "Il pozzo della pagina; dopo ogni eruzione vi resta il terzo più basso.",
+            "reads": "Il foglio del 2004 indica 65 minuti se l’ultima eruzione è durata meno di 2,5 minuti. Per gli anni dal 2000 al 2011 O’Hara ed Esawi hanno trovato un secondo picco a circa 60–65 minuti.",
+            "why": "Mette alla prova il modello con un numero che non è servito a regolarlo. Dà 66 minuti: un terzo in meno da riempire fa risparmiare 25 minuti. Che un’eruzione breve lasci proprio un terzo è un’ipotesi di O’Hara ed Esawi."
+          },
+          "steam": {
+            "title": "Vapore da acqua a 118 °C: 4,5 %",
+            "setting": "Acqua a 118 °C, il valore più alto a 21,7 m di profondità, brevi picchi a parte.",
+            "reads": "Hurwitz e altri calcolano che l’acqua a 118 °C, espandendosi senza attrito fino a 93 °C, dà il 4,5 % di vapore. Senza tabelle esatte vale X = c·(T − T₀)/L.",
+            "why": "Verifica la parte di vapore. La pagina trova il 4,8 %, un po’ di più, perché non toglie il calore che il vapore spende a scagliare fuori l’acqua."
+          },
+          "jet": {
+            "title": "Un getto di 40 m: 28 m/s",
+            "setting": "L’eruzione della pagina.",
+            "reads": "Senza resistenza dell’aria, altezza e velocità di un getto sono legate da v² = 2·g·h. Old Faithful lancia l’acqua in media a 40 m.",
+            "why": "Verifica la velocità rispetto all’altezza media. A mano: √(2 · 9,81 · 40) = 28,0 m/s, 101 km/h. L’altezza stessa è regolata nel modello, non prevista."
+          }
+        }
+      },
+      "symbols": {
+        "geyser_Ts": "punto di ebollizione",
+        "geyser_hundred": "punto di ebollizione di 100 °C (373,15 K) a 101 325 Pa",
+        "geyser_R": "costante dei gas",
+        "geyser_M": "massa di una mole d’acqua",
+        "geyser_L": "calore che trasforma un chilogrammo d’acqua in vapore",
+        "geyser_p": "pressione alla profondità z",
+        "geyser_p0": "pressione dell’aria a 2240 m sul mare",
+        "geyser_rho": "densità dell’acqua calda, 960 kg/m³",
+        "geyser_z": "acqua sovrastante",
+        "geyser_dt": "tempo da eruzione a eruzione",
+        "geyser_V": "acqua gettata fuori da un’eruzione",
+        "geyser_q": "acqua in entrata, 0,005 m³/s",
+        "geyser_th": "riscaldamento fino all’ebollizione, a pozzo pieno",
+        "geyser_Q": "deflusso durante l’eruzione, 0,11 m³/s",
+        "geyser_x": "parte dell’acqua che diventa vapore",
+        "geyser_c": "calore che scalda di 1 K un chilogrammo d’acqua",
+        "geyser_T": "temperatura dell’acqua",
+        "geyser_T0": "punto di ebollizione in superficie",
+        "geyser_v": "velocità al suolo",
+        "geyser_h": "altezza del getto"
+      }
+    }
+  }
+}

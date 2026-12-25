@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "radon": {
+      "at": {
+        "stone": "There is a little uranium in rock everywhere. It decays, but not in one go: in fourteen steps it becomes lead. Some take thousands of years, others minutes. All stations on this way stay in the stone but one: radon is a gas.",
+        "cellar": "The gas creeps through cracks in the ground into the cellar and goes on decaying there. You set how much comes in and how much air is exchanged, open the window and let the days run.",
+        "official": "The Swiss Federal Office of Public Health (FOPH) writes: “Radon is responsible for 200 to 300 deaths a year in Switzerland and is second only to smoking as a leading cause of lung cancer.” This page shows a model and measures no house. Radon map, measuring services and advice:"
+      },
+      "view_scene": "A house in section: in the ground the stations from uranium to radium, radon rising through a crack into the cellar; at the left how often each station decays in the cellar’s air",
+      "view_course": "The radon in the cellar over the last ten days",
+      "view_trick": "The level the radon ends at over the air changes, both axes in steps of ten",
+      "scene": {
+        "level": "radon in the cellar",
+        "ground": "in the rock",
+        "gas": "Rn-222, a gas",
+        "bars": "Decays per second in 1 m³ of air",
+        "stone": {
+          "0": "4.5 bn years",
+          "1": "24 days",
+          "2": "1.2 minutes",
+          "3": "246,000 years",
+          "4": "75,000 years",
+          "5": "1600 years"
+        },
+        "air": {
+          "0": "3.8 days",
+          "1": "3.1 minutes",
+          "2": "27 minutes",
+          "3": "20 minutes",
+          "4": "0.16 ms"
+        }
+      },
+      "chart": {
+        "axis": "days",
+        "reference": "Swiss reference value, a yearly average",
+        "caption": "The radon of the last ten days, in Bq/m³. Dotted: the level it is heading for."
+      },
+      "trick": {
+        "level": "final level, Bq/m³",
+        "axis": "air changes per hour",
+        "even": "airing takes as much as decay",
+        "sealed": "← sealed",
+        "caption": "Where the radon in this page’s cellar settles, depending on the air changes; both axes in steps of ten. Dotted: if radon did not decay. Level line: the reference value, 300 Bq/m³ as a yearly average."
+      },
+      "play": {
+        "title": "A cellar in section",
+        "hint": "Let the days run: radon gathers until as much vanishes as comes in. Air for an hour. Or exchange no air at all, and wait for a month.",
+        "month": "+30 days",
+        "open": "Air for 1 h",
+        "inflow": "Radon from ground and walls",
+        "inflow_hint": "A becquerel (Bq) is one decay per second. The slider says by how many Bq/m³ the level rises in an hour. 46 is what a model house of UNSCEAR has, the United Nations’ committee on radiation; 87 a masonry house in Finland. Both include the little radon that comes from tap water.",
+        "air": "Air changes",
+        "air_unit": "per hour",
+        "air_hint": "How often in an hour the cellar’s whole air is exchanged for outdoor air, through cracks as well. At the far left not at all. The 0.1 at the start is our choice for a tight cellar. For airing the page reckons with 10.",
+        "caption": "Below, the stations from uranium to radium, and how long it takes until half has decayed. A dot in the cellar stands for 10 Bq/m³ of radon; the page draws no more than 300 dots. At the left, what decays in the cellar’s air.",
+        "radon_tile": "Radon now",
+        "final_tile": "Final level at these air changes",
+        "decays_tile": "Decays per second and m³, all five",
+        "atoms_tile": "Radon atoms in 1 m³",
+        "million": "million",
+        "here_tile": "Decays in the cellar instead of escaping",
+        "half_tile": "Half the way to the final level",
+        "status": {
+          "rising": "After {{days}} days: {{radon}} Bq/m³ of radon. It is still rising, towards {{final}}.",
+          "falling": "After {{days}} days: {{radon}} Bq/m³ of radon. It is still falling, towards {{final}}.",
+          "settled": "After {{days}} days: {{radon}} Bq/m³ of radon, and there it stays. As much comes in as vanishes.",
+          "only_decay": "After {{days}} days: {{radon}} Bq/m³ of radon. Nothing comes in, nothing goes out. It only decays, half of it every 3.8 days.",
+          "open": "The window is wide open for an hour: {{radon}} Bq/m³ of radon."
+        }
+      },
+      "model": {
+        "intro": "The number after the name counts the particles in the atom’s nucleus. Uranium-238 throws out a packet of four particles, an alpha nucleus, and is thorium-234 afterwards. So it goes on; sometimes only an electron flies off, and then the number stays the same. At the end stands lead-206. When a single atom decays the model does not foretell. How many chances make a smooth curve is shown by “Decay with dice”.",
+        "activity": "The activity says how often there is a decay in a set of N atoms. A becquerel (Bq) is one decay per second. T is the half-life: after it, half is still there.",
+        "activity_numbers": "300 Bq/m³ means: in every cubic metre of air 300 radon atoms decay per second, in a litre about one in three seconds. 143 million atoms in the cubic metre are enough for that. For each of them there are more than 10¹⁷ molecules of air.",
+        "balance": "In old rock that loses nothing, every station decays equally often: it gets as many atoms as it passes on. So there are many of the long-lived ones and few of the short-lived.",
+        "balance_numbers": "For one radon atom there are 427 thousand million uranium atoms. In the ground under UNSCEAR’s model house 50 radium atoms decay per second in every kilogram. A fifth of the radon gets out of the grains: ten atoms per second.",
+        "cellar": "The cellar’s air is taken to be well mixed. S comes from ground and walls, v·C_out with the outdoor air. It goes in two ways: with the air (v) and by decay (λ).",
+        "end": "Here the radon settles: what comes in during an hour, divided by the share that vanishes in an hour.",
+        "end_numbers": "For radon λ = 0.0076 per hour. With S = 46 and v = 0.1 the cellar ends at 437 Bq/m³. Of a hundred radon atoms 7 then decay in the house, the others escape. With v = 0.5 it is 100 Bq/m³, and only 1.5 in a hundred decay here.",
+        "children": "Radon becomes polonium-218, that becomes lead-214, that bismuth-214. Each is made from the one before it, decays and goes out with the air.",
+        "children_numbers": "After bismuth comes polonium-214. It lasts 0.16 milliseconds and so decays equally often. In a cellar without any exchange of air all of them catch up with the radon, and for every decay of a radon atom there are four more. After three hours bismuth is only at 93 Bq/m³, radon at 146. With one air change per hour part of it escapes before its turn, and bismuth reaches only 38 % of the radon. What remains is lead-210, a dust with a half-life of 22 years.",
+        "reference": "In Switzerland a reference value of 300 Bq/m³ has applied since 2018. It means the average radon over a year in “premises where people stay regularly for several hours a day” (FOPH). A single reading in this model says nothing about that."
+      },
+      "computed": {
+        "system": "The model has four equations of first order: one for the radon and three for its decay products. Each depends only on the one before it.",
+        "solution": "The distance from the final level fades at the rate λ + v. Without air changes it halves every 3.82 days, with v = 0.1 every 6.4 hours.",
+        "chain": "For a whole chain Harry Bateman found the solution in 1910. Every station adds a part of its own that fades, here at the rate λ_i + v; these are the system’s eigenvalues. So every moment is computed directly, without steps in time. Change something, and the calculation starts afresh from the air there is.",
+        "houses": "For comparison: for two kinds of house in Finland, UNSCEAR gives 180 and 140 Bq/m³. With their inflows the model arrives at 181 and 142. In a cellar in Kazakhstan, a fan brought the radon down from about 3750 to about 330 Bq/m³ in some ten hours. The model ends at 381 there, 16 % higher.",
+        "left_out": "Left out: that the inflow changes with the weather and the heating, and that a fan can also draw in more air from the ground. The decay products settle on walls and furniture. In homes they therefore typically stand at 0.4 of their balance (UNSCEAR), here, with one air change per hour, at 0.53. Left out too are the radon of the thorium series, rare side branches of less than 0.03 %, and the radon’s way through the ground: S is given."
+      },
+      "sweet": {
+        "gas": "This is why cellar air is radioactive: one station on the way from uranium to lead is a gas, and half of it lasts longer than 3.8 days. That is enough to get from the ground into the house. The radon of the thorium series has only about a minute; little of it arrives from the depth.",
+        "airing": "In the cellar radon vanishes in two ways: it decays, or it goes out with the air. The decay is the slow one. In this model one air change in five and a half days already takes as much. Sealed, this page’s cellar would climb to 6089 Bq/m³ within weeks. If the air changes once in ten hours it ends at 437, once per hour at 56.",
+        "hour": "An hour’s airing, reckoned as ten air changes, brings it from 437 down to 14.6 Bq/m³. But radon keeps coming from the ground: a good ten hours later it is back at 300. In the long run it matters how much air is exchanged all the time."
+      },
+      "symbols": {
+        "A": "activity: decays per second",
+        "N": "number of atoms",
+        "lambda": "decay constant: the share that decays per unit of time",
+        "T": "half-life",
+        "Ni": "atoms of each station of the chain",
+        "lambdai": "each station’s decay constant",
+        "C": "radon in the cellar’s air",
+        "t": "time",
+        "S": "radon from ground and walls",
+        "v": "air changes per hour",
+        "Ca": "the outdoor air’s radon, 10 Bq/m³ (UNSCEAR)",
+        "lambdah": "radon’s decay constant, 0.0076 per hour",
+        "Cend": "final level",
+        "C0": "radon at the start",
+        "Ai": "a station’s activity in the cellar’s air",
+        "Aii": "activity of the station before it; at the head of the chain C",
+        "li": "the station’s decay constant"
+      }
+    },
+    "checks": {
+      "cases": {
+        "radon": {
+          "house": {
+            "title": "UNSCEAR’s model house",
+            "setting": "46 Bq/m³ per hour from ground and walls, one air change per hour, after 30 days.",
+            "reads": "UNSCEAR: With the outdoor air 56 Bq/m³ come in per hour, 10 of them from outside. At one air change per hour there are 56 Bq/m³ in the air.",
+            "why": "Checks the final level with plenty of fresh air. The report leaves out the radon’s decay, which makes 0.75 %."
+          },
+          "finland": {
+            "title": "A masonry house in Finland",
+            "setting": "87 Bq/m³ per hour from ground and walls, half an air change per hour, after 30 days.",
+            "reads": "UNSCEAR: Everything together brings 90 Bq/m³ per hour, 3 of them the outdoor air. At half an air change that is 180 Bq/m³.",
+            "why": "Checks the final level with less fresh air. The page’s outdoor air brings a little more, the decay takes a little away."
+          },
+          "basement": {
+            "title": "An aired cellar in Kazakhstan",
+            "setting": "300 Bq/m³ per hour, 0.8 air changes per hour, after 12 hours.",
+            "reads": "Spotar and others measured in a basement room while a fan was running. Their last three points, between 9 and 15 hours, lie at about 330 Bq/m³, read off the figure by eye.",
+            "why": "Checks the model against a real room. The authors estimated the 300 from the same readings. The page’s cellar starts with outdoor air; after 12 hours that no longer matters."
+          },
+          "half_life": {
+            "title": "Nothing comes, nothing goes",
+            "setting": "No inflow, no air changes, for 3.8232 days. At the start outdoor air with 10 Bq/m³.",
+            "reads": "LNHB: The half-life of radon-222 is 3.8232 days. After that half is there, 5 Bq/m³.",
+            "why": "Checks the decay alone, without anything else."
+          },
+          "month": {
+            "title": "After a month it is full",
+            "setting": "46 Bq/m³ per hour, no air changes, for 30 days.",
+            "reads": "Wikipedia: Bateman’s formula for a pair, here radium-226 and radon-222. The radium makes as much radon as the inflow brings.",
+            "why": "Checks the slow climb: after 30 days 99.6 % of the final level is there. The radium itself hardly dwindles in that time.",
+            "step": "Radium with the activity S/λ makes S of new radon per hour. Added to it is what is left after 30 days of the outdoor air’s 10 Bq/m³."
+          },
+          "chain": {
+            "title": "Bismuth lags behind",
+            "setting": "46 Bq/m³ per hour, no air changes, for 3 hours; bismuth-214 is compared.",
+            "reads": "Wikipedia: Bateman’s formula for a chain of any length, here with five stations: radium-226, radon-222, polonium-218, lead-214, bismuth-214.",
+            "why": "Checks the whole chain in the middle of its climb: radon stands at 146 Bq/m³, bismuth only at 93.",
+            "step": "The same formula twice: once for the radon that comes in, with radium as the first station, once for the outdoor air’s, with radon as the first. Both together give bismuth’s activity."
+          }
+        }
+      },
+      "symbols": {
+        "radon_C": "radon in the air",
+        "radon_S": "what comes in per hour, the outdoor air included",
+        "radon_v": "air changes per hour",
+        "radon_Cm": "measured radon, 9 to 15 hours after switching on",
+        "radon_C0": "the outdoor air’s radon at the start, 10 Bq/m³",
+        "radon_t": "time",
+        "radon_T": "half-life of radon-222, 3.8232 days",
+        "radon_Si": "inflow, 46 Bq/m³ per hour",
+        "radon_l": "decay constant of radon-222, 0.00755 per hour",
+        "radon_lRa": "decay constant of radium-226",
+        "radon_A5": "activity of bismuth-214",
+        "radon_li": "decay constants of the five stations, from radium to bismuth"
+      }
+    }
+  }
+}

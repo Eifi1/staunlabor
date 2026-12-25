@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "trebuchet": {
+      "at": {
+        "machine": "Una trave poggia su un asse come un’altalena sbilanciata. All’estremità corta pende una cassa piena di pietre, di poco più di cinque tonnellate. All’estremità lunga è legata una fionda, e nella fionda c’è una palla di 50 kg. Una macchina così si chiama trabucco.",
+        "puzzle": "Liberata la trave, la cassa scende di un metro e mezzo. Non supera mai i 2,8 m/s, il passo di una corsetta. La palla invece parte a 49 m/s, diciassette volte più veloce.",
+        "you": "Qui lancia al rallentatore e vede dove si trova l’energia in ogni istante. Poi cambi il gancio, la fionda, la palla e la cassa."
+      },
+      "view_scene": "La macchina vista di lato: la trave sul suo sostegno, la cassa all’estremità corta, la fionda con la palla a quella lunga e il percorso della palla",
+      "view_flight": "Il volo della palla dalla macchina fino a terra, senza aria e con l’aria",
+      "view_energy": "Quattro fasce che insieme sono sempre alte uguali: l’energia passa dalla cassa alla trave e alla palla",
+      "view_sling": "La gittata massima con fionde da 3 a 6 metri, con un picco a poco meno di 5 metri; sotto, tratteggiato, il lancio senza fionda",
+      "scene": {
+        "weight": "Cassa {{n}} t",
+        "ball": "Palla {{n}} kg",
+        "speed": "{{n}} m/s",
+        "time": "{{n}} s"
+      },
+      "chart": {
+        "free": "senza aria",
+        "air": "tratteggiato: con l’aria",
+        "axis_flight": "metri dall’asse",
+        "flight_caption": "Il volo, con altezza e distanza alla stessa scala. La linea verticale è la macchina, alta quanto il suo asse.",
+        "start": "inizio",
+        "release": "il gancio lascia",
+        "place_ball": "nella palla",
+        "place_beam": "nella trave",
+        "place_weight": "nel moto della cassa",
+        "place_to_fall": "nella cassa, ancora da cadere",
+        "energy_caption": "Dove si trova l’energia dall’inizio al rilascio, in per cento. La somma non cambia; i numeri valgono per l’istante segnato dalla linea.",
+        "bare": "senza fionda: 87 m",
+        "axis_range": "gittata in m",
+        "axis_sling": "lunghezza della fionda in m"
+      },
+      "play": {
+        "title": "Lanciare",
+        "hint": "Prema «Lancia» e guardi la cassa: a che velocità si muove ancora quando la palla parte?",
+        "throw": "Lancia",
+        "best": "Gancio migliore",
+        "caption": "Finché il gancio non lascia, il tempo scorre quattro volte più lento, poi alla velocità vera. Punteggiato: il percorso della palla. Dopo ogni modifica si vede l’istante del rilascio.",
+        "hook": "Angolo del gancio",
+        "hook_hint": "L’angolo tra il gancio e la trave. Quando la fionda è perpendicolare al gancio, il suo anello scivola via e la palla vola. Un angolo piccolo lascia presto, uno grande tardi.",
+        "ball": "Palla",
+        "ball_hint": "Una palla di pietra. A 50 kg ha un diametro di 33 cm.",
+        "weight": "Cassa",
+        "weight_hint": "La cassa pende da uno snodo e oscilla liberamente. La trave resta la stessa, anche se una vera dovrebbe essere più spessa per un carico maggiore.",
+        "sling": "Fionda",
+        "sling_hint": "La lunghezza dall’estremità della trave alla palla. Il braccio lungo della trave misura 4,72 m, quello corto 0,85 m.",
+        "range": "Gittata senza aria",
+        "air": "Gittata con l’aria",
+        "speed": "Velocità della palla",
+        "climb": "Angolo di salita",
+        "share": "Energia nella palla",
+        "pull": "Trazione massima della fionda",
+        "pull_note": "volte il peso della palla",
+        "top": "Cassa al massimo",
+        "end": "Cassa al rilascio",
+        "status": {
+          "good": "La cassa scende di {{fell}} m e, senza aria, la palla vola a {{range}} m.",
+          "early": "Il gancio lascia troppo presto: la palla sale troppo ripida e arriva a {{range}} m invece di {{best}} m.",
+          "late": "Il gancio lascia troppo tardi: la palla vola troppo tesa e arriva a {{range}} m invece di {{best}} m.",
+          "back": "Il gancio lascia davvero troppo presto: la palla cade {{range}} m dietro la macchina."
+        }
+      },
+      "model": {
+        "intro": "Si calcolano tre pendoli appesi l’uno all’altro: la trave sul suo asse, la cassa all’estremità corta e la palla nella fionda. Li muove soltanto la gravità. Le misure sono di una macchina che il fisico Erik Horsdal ha calcolato per pietre di 50 kg e una gittata di 250 m.",
+        "invested": "È l’energia massima che la macchina può dare: ciò che la cassa cede dall’inizio al suo punto più basso, meno ciò che serve per raddrizzare la trave.",
+        "invested_numbers": "Qui sono 71,7 kilojoule. Al rilascio 65,4 di questi sono nella palla, cioè il 91 %. Alla cassa restano 0,1 kilojoule del suo moto.",
+        "share": "Il rendimento è la parte che la palla porta con sé. Ne segue una regola approssimata per la gittata, se la palla parte a circa 45°.",
+        "share_numbers": "La regola dà 267 m, il calcolo completo 250 m. La m in basso nella frazione promette gittate enormi alle palle leggere. Queste però prendono meno energia: con il gancio migliore, 10 kg volano a 650 m e ricevono solo il 47 %. Con 100 kg sono 112 m e l’88 %.",
+        "hook": "Il gancio lascia appena la fionda gli è perpendicolare. Allora l’angolo della fionda meno quello della trave è uguale all’angolo del gancio.",
+        "hook_numbers": "A 60,5° la palla parte a 41° e arriva più lontano. A 20° sale quasi in verticale, a 84°, e cade a 31 m; a 0° cade addirittura 91 m dietro la macchina. A 90° vola tesa, a 13°, e arriva a 147 m. Tra 50° e 90° la sua velocità cambia appena. Lì conta solo la direzione.",
+        "real": "Una macchina vera lancia meno lontano. Ad Aarhus alcuni fisici hanno costruito un piccolo trabucco con un peso di 54 kg. Secondo il calcolo lancia una pietra di 717 g a circa 40 m, aria compresa. Sul campo una di 700 g è arrivata a 34,4 m con il gancio migliore, con un margine di 1,5 m. Circa il 5 % dell’energia era andato perso già prima del rilascio, soprattutto per attrito sull’asse.",
+        "history": "Queste macchine a contrappeso oscillante comparvero intorno al 1200 o prima e furono l’artiglieria più importante per oltre 200 anni. Nessuno ne conosce le misure esatte. Anche la macchina di questa pagina è calcolata, non dissotterrata."
+      },
+      "symbols": {
+        "DU": "energia massima che la macchina può dare",
+        "M": "massa della cassa",
+        "m": "massa della palla",
+        "L2": "braccio corto della trave",
+        "mb": "massa della trave",
+        "LCM": "distanza dall’asse al centro di massa della trave",
+        "g": "accelerazione di gravità",
+        "thetai": "angolo della trave con la verticale all’inizio, qui 30°",
+        "eps": "rendimento: la parte che la palla porta con sé",
+        "v": "velocità della palla al rilascio",
+        "h": "altezza della palla al rilascio",
+        "R": "gittata senza aria, dall’asse",
+        "phi": "angolo della fionda con l’orizzontale",
+        "theta": "angolo della trave con la verticale",
+        "alpha": "angolo del gancio con la trave",
+        "psi": "angolo del braccio della cassa con la verticale",
+        "L": "energia cinetica meno energia potenziale",
+        "T": "energia cinetica di cassa, trave e palla",
+        "U": "la loro energia potenziale",
+        "q": "uno dei tre angoli; il punto indica quanto in fretta cambia",
+        "t": "tempo",
+        "A": "angolo di salita al rilascio",
+        "x": "posizione della palla al rilascio, dall’asse"
+      },
+      "computed": {
+        "system": "Tre angoli descrivono tutta la macchina. A ciascuno corrisponde un’equazione del secondo ordine, e le tre sono legate: quando la fionda tira la trave, lo sente anche la cassa.",
+        "lagrange": "La ricetta di Lagrange ricava le tre equazioni dall’energia cinetica e da quella potenziale, senza dover conoscere le forze negli snodi.",
+        "trough": "All’inizio la palla scivola a terra in un canale. Si stacca appena il canale non deve più sostenerla, qui dopo 0,41 s.",
+        "range": "Dopo il rilascio la palla percorre una parabola. La parte con h sotto la radice tiene conto del fatto che parte sopra il suolo.",
+        "air": "Con l’aria la frena una resistenza che cresce con il quadrato della velocità; il coefficiente di una pietra rotonda è 0,5. Così 250 m diventano 228 m. La palla leggera di 10 kg perde di più: da 650 m scende a 469 m.",
+        "solved": "La pagina usa il metodo classico di Runge-Kutta a passi di 0,001 s. La somma delle energie resta uguale entro un milionesimo. Ritrova i 250 m di Horsdal a meno di mezzo metro, e le gittate della piccola macchina di Aarhus fino al decimetro stampato.",
+        "left_out": "Sono tralasciati l’attrito, la flessione della trave, il peso delle corde e il breve tempo che l’anello impiega a scivolare via. Il sostegno sta fermo. Per questo dopo il lancio la macchina qui continua a oscillare senza stancarsi."
+      },
+      "sweet": {
+        "slow": "La cassa è pesante, perciò porta molta energia anche quando scende piano. Dopo 0,72 s la cassa, la trave e la palla ne hanno parti simili: 20, 13 e 15 kilojoule. Solo negli ultimi tre decimi di secondo passa quasi tutto alla palla.",
+        "trick": "È opera della fionda. Segue la trave e poi la supera verso l’esterno, come la punta di una frusta. Così facendo tira indietro l’estremità della trave, alla fine con 37 volte il peso della palla, quanto 1,8 tonnellate. Questo frena la trave e con lei la cassa: al rilascio questa si muove a soli 0,16 m/s. La maggior parte dell’energia che ha ceduto ora è nella palla. Se stesse senza fionda all’estremità della trave, in questo modello arriverebbe al massimo a 87 m.",
+        "sling_caption": "La gittata massima secondo la lunghezza della fionda, con il gancio regolato ogni volta al meglio. Il picco, 260 m, è verso i 4,75 m, circa quanto misura il braccio lungo della trave.",
+        "light": "Il passaggio riesce solo se tutto si accorda. Una palla di 10 kg è troppo leggera per frenare la cassa: al rilascio questa si muove ancora a 1,7 m/s, e più della metà dell’energia resta nella macchina."
+      }
+    },
+    "checks": {
+      "cases": {
+        "trebuchet": {
+          "fall": {
+            "title": "Cassa di 3 t: al massimo 38,1 kJ",
+            "setting": "Cassa 3 t, palla 50 kg, fionda 4,19 m.",
+            "reads": "La cassa scende, la trave si raddrizza. La differenza è tutto ciò che la macchina può dare.",
+            "why": "Verifica le altezze di cassa e trave all’inizio e a riposo. A mano: (3000 · 0,85 − 242 · 1,935) · 9,80665 · 1,866 = 38 095 J."
+          },
+          "start": {
+            "title": "La cassa parte dolcemente: 3,34 m/s²",
+            "setting": "Cassa 10 t, palla 100 kg, fionda 4,19 m.",
+            "reads": "In caduta libera la cassa accelererebbe a 9,81 m/s². Deve però trascinare la trave e la palla.",
+            "why": "Verifica le equazioni del moto nel primo istante, letto dal primo millesimo di secondo. A mano: poco più di un terzo dell’accelerazione di gravità."
+          },
+          "reach": {
+            "title": "La macchina di Horsdal lancia a 250 m",
+            "setting": "Cassa 5,16 t, palla 50 kg, fionda 4,19 m, gancio 60,5°.",
+            "reads": "La gittata segue dalla velocità, dall’angolo di salita e dall’altezza al rilascio. Il valore atteso è nella tabella di Horsdal, che l’ha calcolata indipendentemente da questa pagina.",
+            "why": "Verifica tutto il lancio. Le misure di Horsdal sono arrotondate al centimetro e lui lascia in un istante un po’ diverso; da qui il margine di mezzo per cento."
+          },
+          "share": {
+            "title": "Il 91,4 % dell’energia nella palla",
+            "setting": "La stessa macchina.",
+            "reads": "L’energia cinetica e potenziale della palla al rilascio, divisa per tutto ciò che la macchina può dare.",
+            "why": "Verifica il passaggio dell’energia sulla stessa riga della tabella, di nuovo entro mezzo per cento."
+          },
+          "air": {
+            "title": "Con l’aria restano circa 225 m",
+            "setting": "La stessa macchina.",
+            "reads": "Una stima per pietre rotonde: la perdita cresce con la gittata e cala con la radice cubica della massa.",
+            "why": "Verifica il volo nell’aria. A mano: 250 · (1 − 0,0015 · 250/3,684) = 224,6 m. La fonte dice che la sua stima è un po’ severa; la pagina segue il volo passo per passo."
+          }
+        }
+      },
+      "symbols": {
+        "trebuchet_DU": "energia massima che la macchina può dare",
+        "trebuchet_M": "massa della cassa",
+        "trebuchet_m": "massa della palla",
+        "trebuchet_mb": "massa della trave",
+        "trebuchet_L1": "braccio lungo della trave",
+        "trebuchet_L2": "braccio corto della trave",
+        "trebuchet_LCM": "distanza dall’asse al centro di massa della trave",
+        "trebuchet_theta": "angolo della trave con la verticale all’inizio",
+        "trebuchet_g": "accelerazione di gravità",
+        "trebuchet_a": "accelerazione della cassa nel primo istante",
+        "trebuchet_I": "momento d’inerzia della trave rispetto all’asse",
+        "trebuchet_R": "gittata senza aria",
+        "trebuchet_v": "velocità della palla al rilascio",
+        "trebuchet_A": "angolo di salita al rilascio",
+        "trebuchet_h": "altezza della palla al rilascio",
+        "trebuchet_x": "posizione della palla al rilascio, dall’asse",
+        "trebuchet_eps": "parte dell’energia che la palla porta con sé",
+        "trebuchet_T": "energia della palla al rilascio",
+        "trebuchet_Rair": "gittata con l’aria"
+      }
+    }
+  }
+}

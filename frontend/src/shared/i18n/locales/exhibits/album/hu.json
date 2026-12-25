@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "album": {
+      "at": {
+        "album": "Egy album 680 hellyel focis matricáknak. A matricák ötös csomagokban kaphatók, mind különbözők; hogy melyik van benne, az a véletlenen múlik, és minden matrica ugyanolyan gyakori.",
+        "buy": "Az első csomagok gyorsan töltik az albumot. Hamarosan azonban szinte minden csomag csak olyan matricákat hoz, amelyek már be vannak ragasztva.",
+        "question": "Hány csomag kell, amíg megtelik az album? És fejenként hány, ha tíz barát elcseréli a duplákat?"
+      },
+      "view": "Az album oldala, minden matricának egy négyzet; kitöltött helyek: {{filled}}, összesen: {{places}}. Az utolsó kör matricái bekeretezve; az oldal alatt az utolsó csomag, a duplák szaggatottan.",
+      "play": {
+        "title": "Csomagok bontása",
+        "hint": "Bontson ki egy csomagot, tízet, vagy mindet a teli albumig. Válassza meg, hány matrica van az albumban, hány egy csomagban, és hány gyűjtő cserél: ekkor mindenki körönként egy csomagot bont ki, és minden dupla ahhoz kerül, akinek hiányzik.",
+        "open_one": "Fejenként egy csomag kibontása",
+        "open_ten": "Fejenként tíz csomag kibontása",
+        "end": "A végéig",
+        "new": "Új album",
+        "caption": "Fejenként ennyi csomag után: {{rounds}}. Vázlatos.",
+        "start": "Üres album. Bontsa ki az első csomagot.",
+        "status_alone": "Csomag: {{rounds}}. Az albumban: {{filled}} matrica a {{places}} közül; duplák: {{doubles}}.",
+        "status_group": "Kör: {{rounds}}. A {{collectors}} album telítettsége: {{percent}} %; megmaradt matricák: {{doubles}}.",
+        "full_alone": "Megtelt, csomagok: {{rounds}}. Vásárolt matricák: {{stickers}} a {{places}} helyre; ebből duplák: {{doubles}}.",
+        "full_group": "Mind a {{collectors}} album megtelt, fejenként ennyi csomag után: {{rounds}}; megmaradt matricák: {{doubles}}.",
+        "expected": "Szaggatottan a grafikonon: a sok gyűjtés átlagában kitöltött arány, és a vonal annál a fejenkénti csomagszámnál, amennyi átlagosan kell, amíg minden album megtelik."
+      },
+      "setting": {
+        "stickers": "Matricák az albumban",
+        "packet": "Matricák csomagonként",
+        "collectors": "Cserélő gyűjtők",
+        "collectors_hint": "1: egyedül gyűjt. Több: Ön és a barátai csomagokat vesznek és cserélnek, amíg minden album megtelik.",
+        "price": "Egy csomag ára"
+      },
+      "figures": {
+        "rounds": "Csomag fejenként",
+        "filled": "Kitöltve (%)",
+        "missing": "Még üres helyek",
+        "doubles": "Duplák, megmaradt",
+        "cost": "Költség fejenként",
+        "expected": "Átlagosan a megtelésig: csomag fejenként",
+        "sd": "Szórás egyedül (±)",
+        "expected_cost": "Várható költség fejenként"
+      },
+      "chart": {
+        "title": "Kitöltve a vásárlás függvényében",
+        "hint": "Az albumok kitöltött aránya minden fejenkénti csomag után, a fejenkénti csomagok függvényében. Amint kiderül a válasz: sok gyűjtés átlaga, szaggatottan.",
+        "album": "Album: {{album}}. Az „Új album” a következőt veszi.",
+        "run": "Ez az album",
+        "mean": "Átlagosan",
+        "packets": "Csomag fejenként",
+        "value": "Kitöltve (%)",
+        "expected": "átlag a megtelésig"
+      },
+      "symbols": {
+        "n": "matricák az albumban",
+        "k": "matricák csomagonként, mind különbözők",
+        "h_n": "az n-edik harmonikus szám, 1 + 1/2 + … + 1/n",
+        "m": "cserélő gyűjtők",
+        "e_t": "egyesével vett matricák a teli albumig, átlagosan",
+        "gamma": "az Euler–Mascheroni-állandó, 0,5772",
+        "var_t": "a teli albumig vett matricák varianciája",
+        "h2_n": "a négyzetek reciprokainak összege, 1 + 1/4 + … + 1/n²",
+        "e_p": "vett csomagok a teli albumig, átlagosan",
+        "j": "az összeg egy tagjában együtt hiányzó matricák száma",
+        "f_p": "az albumok kitöltött aránya fejenként p csomag után, átlagosan",
+        "p": "fejenként vett csomagok",
+        "b_p": "egy matrica példányai a csoport m·p csomagjában",
+        "e_r": "csomag fejenként, amíg minden album megtelik, átlagosan",
+        "r": "körök: csomag fejenként",
+        "b_r": "annak valószínűsége, hogy egy matricának r kör után m példánya van",
+        "short": "annak valószínűsége, hogy az album t csomag után még nincs tele",
+        "t": "vett csomagok"
+      },
+      "model": {
+        "intro": "Egyesével vásárolva, mindegyik matrica egyformán valószínű: eleinte szinte mind új; ha már csak néhány hiányzik, szinte mind dupla. Ha i − 1 különböző matrica van az albumban, a következő (n − i + 1)/n valószínűséggel új; az i-edik újra ezért átlagosan n/(n − i + 1) matricát kell várni.",
+        "singles": "Összeadva: n-szer a H_n harmonikus szám. 680 matricánál ez 4828 egyesével vett matrica, több mint hétszer annyi, amennyi az albumba fér.",
+        "variance": "A várakozások egymástól függetlenek, így a varianciáik is összeadódnak. 680 matricánál a szám ± 869 matricával szóródik: a szerencse sokat számít.",
+        "packets": "Egy csomag öt különböző matricát hoz, soha kétszer ugyanazt. Ez keveset változtat, de valamit: 660 matricás albumukra S. Sardy és Y. Velenik (Genfi Egyetem, 2010) ebből az összegből 930,84 ötös csomagot ad meg (W. Stadje, 1990). 680 matricára: 963 csomag, ± 173.",
+        "share": "Mennyire telt meg az album p csomag után? Minden matrica k/n valószínűséggel van egy csomagban, a többi csomagtól függetlenül; p csomag után (1 − k/n)^p valószínűséggel hiányzik még. Barátokkal egy matrica annyi albumban számít, ahány példánya van, legfeljebb m-ben: ezek a példányok pontosan binomiális eloszlásúak.",
+        "friends": "Amíg mind az m album megtelik, az oldal annak valószínűségét, hogy minden matricának m példánya van, az egyes matricák valószínűségeinek szorzataként veszi, mintha egymástól függetlenül érkeznének. Minden egyes matricát pontosan számol; azt, hogy egy csomagban pontosan k matrica van, kihagyja. Egyedül ez 0,06 %-kal a pontos számítás alatt marad, a legkisebb albumoknál 0,9 % alatt; ezért egyedül az oldal pontosan számol, és így csak barátokkal. Tíz gyűjtőnek 680 matricával fejenként 311 csomag kell 963 helyett.",
+        "tail": "Annak valószínűsége, hogy t csomag után még nincs vége, legfeljebb n-szerese annak, hogy egy adott matrica hiányzik. 680 matricánál és az átlag kétszeresénél több, 1926 csomag után: nagyjából minden 2200. gyűjtő."
+      },
+      "computed": {
+        "system": "Itt semmi sem mozog differenciálegyenlet szerint: az oldal Markov-lánccal számol. Állapota az albumban lévő különböző matricák c száma. Egy csomag j újat hoz az alábbi hipergeometrikus valószínűséggel. A teli albumtól visszafelé számolva a lánc megadja, hány csomag hiányzik még átlagosan c-től, és ezek varianciáját: a várakozást a következő, valami újat hozó csomagra, plusz azt, amit hoz. Előre számolva, csomagról csomagra, megadja a teljes eloszlást, és abból annak valószínűségét, hogy ennyi csomag után még nincs vége.",
+        "chain": "c különböző matricától egy k-s csomag akkor hoz j újat, ha j matricája az n − c hiányzó között van, a többi k − j a c beragasztott között. Az E_c átlagos várakozás az utána következő állapotokból adódik.",
+        "p_j": "annak valószínűsége, hogy egy csomag j új matricát hoz",
+        "e_c": "c matricától még hiányzó csomagok, átlagosan",
+        "c": "különböző matricák az albumban",
+        "j": "új matricák, amelyeket egy csomag hoz",
+        "n": "matricák az albumban",
+        "k": "matricák csomagonként",
+        "random": "A csomagok egy kezdőértékes véletlenszám-generátorból jönnek (Mulberry32, egész 32 bites számokkal). Az i-edik csomag k számot vesz a k·i helytől; a j-edik a csomagban még nem lévő matricák közül választ egy helyet. Barátokkal az r-edik körben minden gyűjtő kibont egyet, az m·r–m·r + m − 1 csomagokat. Ugyanaz a kezdőérték ugyanazokat a csomagokat adja az Ön böngészőjében, az oldal számítómagjában és a tesztjeiben; az „Új album” a következőt veszi.",
+        "draw": "Egy u szám a csomagban még nem lévő n − j matrica közül, sorrendjükben, a ⌊(n − j)·u⌋ + 1 helyen állót választja.",
+        "s": "a választott matrica helye a maradékok között",
+        "left": "a csomagban még nem lévő matricák",
+        "u": "szám a véletlenszám-generátorból, 0-tól 1 alattig",
+        "check": "Az oldal tesztjei a láncot másodszor is kiszámolják pontos törtekkel, és összevetik n·H_n-nel, a varianciával és Sardy és Velenik összegével; annak valószínűségét, hogy még nincs vége, a hiányzó matricákra vett szita-formulával; a barátokkal vett szorzatot pedig 400 kisorsolt gyűjtéssel. A számítás az Ön böngészőjében fut, ugyanazokkal a képletekkel, mint az oldal számítómagjában.",
+        "left_out": "Kihagyva: a ritka matricák – Sardy és Velenik sok doboz matricáit megszámolták, és semmit sem találtak az ellen, hogy mind egyformán gyakori; a csupa különböző matricát tartalmazó dobozok; az utolsó hiányzó matricák megrendelése a kiadótól, amellyel a jegyzetük számol, ez a modell nem; a csere, amely nem jön ki (mindenki csak a saját dupláit cseréli arra, ami neki hiányzik); és a gyűjtők, akik feladják."
+      },
+      "sweet": {
+        "last": "A trükk az utolsó matrica. Ha már csak egy hiányzik, minden csomag k/n valószínűséggel hozza: ez átlagosan n/k csomag, a 680 matricás albumnál 136 – több, mint az album egész első fele, amelyhez átlagosan 94 csomag kell.",
+        "last_reads": "Ha egy matrica hiányzik, minden csomag k/n valószínűséggel tartalmazza, bármi jött is előtte: átlagosan n/k csomagnyi geometriai várakozás.",
+        "e_last": "csomagok az utolsó matricáig, átlagosan",
+        "n": "matricák az albumban",
+        "k": "matricák csomagonként",
+        "friends": "A csere azért segít, mert az egyik gyűjtő duplái a másik hiányai. Tíz gyűjtőnek fejenként 311 csomag kell 963 helyett, több mint kétharmaddal kevesebb. Fejenként n/k csomagnál kevesebb soha nem lehet: ennyi kell ahhoz, hogy minden album egyáltalán elég matricát kapjon.",
+        "ten": "Sardy és Velenik kiszámolja: tíz barát fejenként 100 csomagot vesz, együtt 5000 matricát egy 660 matricás albumhoz – és mégis, az esetek valamivel több mint negyedében legalább egy matrica mind a tíznek hiányzik. Az oldal 28 %-ot számol.",
+        "chart_hint": "Csomag fejenként, amíg minden album megtelik, a cserélő gyűjtők számának függvényében, a beállított albumra; szaggatottan az n/k alsó korlát.",
+        "each": "Csomag fejenként",
+        "floor": "Alsó korlát n/k",
+        "value": "Csomag fejenként",
+        "collectors": "Gyűjtők m",
+        "figures": "Matricák: {{stickers}}, csomagonként: {{packet}}",
+        "alone": "Egyedül, átlagosan",
+        "group": "Gyűjtők: {{collectors}}, fejenként",
+        "half": "Az első fele egyedül",
+        "last_tile": "Az utolsó matrica egyedül",
+        "twice": "Az átlag kétszeresénél több (%)",
+        "tail": "És a balszerencse is hozzátartozik: a 680 matricás albumnál nagyjából minden 2200. gyűjtőnek több mint kétszer annyi csomag kell, mint átlagosan."
+      }
+    },
+    "checks": {
+      "cases": {
+        "album": {
+          "fifty": {
+            "title": "Ötven matrica, egyesével vásárolva",
+            "setting": "Egy 50 matricás album; minden matricát külön vesznek.",
+            "reads": "Wikipedia: 50 kupon esetén átlagosan 50·(1 + 1/2 + … + 1/50) = 224,9603 vásárlás kell, n-szer a H_n harmonikus szám, körülbelül 225.",
+            "why": "Az oldal láncát a legegyszerűbb esetben ellenőrzi: csomagonként egy matricával minden csomag legfeljebb egy újat hoz, és a lánc a várakozások összegévé válik."
+          },
+          "fifty_spread": {
+            "title": "A szórás ötvennél",
+            "setting": "Egy 50 matricás album; minden matricát külön vesznek.",
+            "reads": "Az első, második, … új matricára való várakozások függetlenek és geometriai eloszlásúak; varianciáik összege n²·H_n^(2) − n·H_n. 50 matricára: 61,95 vásárlásnyi szórás.",
+            "why": "Azt ellenőrzi, hogyan számolja az oldal a varianciát: egy valami újat hozó csomagra való várakozás varianciájából és abból, amit hoz. Egy ottani hiba itt kiderülne."
+          },
+          "packets": {
+            "title": "Sardy és Velenik: 660 matrica ötös csomagokban",
+            "setting": "Egy 660 matricás album, öt különböző matricát tartalmazó csomagok, egyedül gyűjtve.",
+            "reads": "Sardy és Velenik jegyzete (Genfi Egyetem, 2010) albumukra W. Stadje összegét adja meg: 930,84 csomag. Egyesével vásárolva 4666,3 matrica, azaz 933,27 csomag lenne: hogy egy csomagban soha nincs kétszer ugyanaz a matrica, 2,4 csomagot spórol.",
+            "why": "A csomagos láncot egy egészen más számítással ellenőrzi: váltakozó előjelű összeggel minden hiányozható matricacsoportra, itt pontos törtekkel."
+          },
+          "table": {
+            "title": "Egy album 699 csomag után",
+            "setting": "660 matrica, ötös csomagok, egyedül; 699 csomag kibontva.",
+            "reads": "Sardy és Velenik táblázata: 233 csomag után átlagosan 550 különböző matrica, 466 után 640, 699 után 657, 932 után 660. Minden matrica 5/660 valószínűséggel van egy csomagban, és p csomag után (1 − 5/660)^p valószínűséggel hiányzik.",
+            "why": "A kitöltött arányt ellenőrzi, amelyet az oldal szaggatott görbeként rajzol: 699 csomag után átlagosan 656,76 matrica van beragasztva; a jegyzet egész matricákra kerekít, ezért fél matrica megengedett. Első két száma durvábban kerekített: 547,8 és 640,9."
+          },
+          "exhibit": {
+            "title": "A kiállítás albuma: 680 matrica",
+            "setting": "680 matrica, ötös csomagok, egyedül.",
+            "reads": "Ugyanaz az összeg, mint Sardy és Velenik jegyzetében, 660 helyett 680 matricával: átlagosan 963,16 csomag.",
+            "why": "A kiállítás kérdésének számát ellenőrzi ugyanazzal a független összeggel.",
+            "step": "A forrás 660 matricára írja ki az összeget; 680-ra 680 áll ott, ahol ott 660. Más nem változik: a levezetés (Stadje 1990) minden n-re és minden k-ra érvényes."
+          },
+          "twice": {
+            "title": "Balszerencse: több mint kétszer annyi csomag",
+            "setting": "680 matrica, ötös csomagok, egyedül; több mint 1926 csomag, az átlag kétszerese.",
+            "reads": "Ha t csomag után még hiányzik egy matrica, akkor legalább egy adott hiányzik. Egy adott matrica (1 − k/n)^t valószínűséggel hiányzik, így a valószínűség legfeljebb n·(1 − k/n)^t: 680 matricára és 1926 csomagra 0,0456 %.",
+            "why": "Az oldal által csomagról csomagra előre számolt eloszlást ellenőrzi, messze a szélén: 0,0456 % a pontosan 0,0456 % ellen, a korlát 0,022 %-kal magasabb. Kétszer számolja azt az albumot, amelyből két matrica hiányzik; ezek itt a befejezetlenek nagyjából 2/10 000-e. Egy ezrelék megengedett.",
+            "step": "A források vásárlásonként egy kupont vesznek: egy adott T vásárlás után (1 − 1/n)^T valószínűséggel hiányzik, és annak valószínűsége, hogy bármelyik hiányzik, legfeljebb n-szer ekkora (Boole-egyenlőtlenség). k különböző matricát tartalmazó csomagokkal egy adott matrica k/n valószínűséggel van egy csomagban, a többi csomagtól függetlenül: t csomag után (1 − k/n)^t valószínűséggel hiányzik; a többi változatlan."
+          }
+        }
+      },
+      "symbols": {
+        "album_ET": "vásárlások, amíg minden matrica megvan, átlagosan",
+        "album_n": "matricák az albumban",
+        "album_H": "az n-edik harmonikus szám, 1 + 1/2 + … + 1/n",
+        "album_H2": "a négyzetek reciprokainak összege, 1 + 1/4 + … + 1/n²",
+        "album_sigma": "a vásárlások szórása",
+        "album_EP": "csomagok a teli albumig, átlagosan",
+        "album_j": "az összeg egy tagjában együtt hiányzó matricák",
+        "album_F": "különböző matricák az albumban p csomag után, átlagosan",
+        "album_p": "kibontott csomagok",
+        "album_short": "annak valószínűsége, hogy az album t csomag után nincs tele",
+        "album_k": "matricák csomagonként",
+        "album_t": "vett csomagok"
+      }
+    }
+  }
+}

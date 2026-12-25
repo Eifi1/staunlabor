@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "engine": {
+      "at": {
+        "cylinder": "Un cilindro di un motore a benzina, in sezione: un pistone, due valvole, una candela. Una biella collega il pistone all’albero a gomiti, che trasforma il su e giù in rotazione.",
+        "strokes": "Due giri, quattro tempi. Il pistone aspira aria e benzina, le comprime, la scintilla le accende, il gas caldo spinge giù il pistone e nella corsa seguente esce dallo scarico.",
+        "wheel": "Si spinge quindi solo in un tempo su quattro. Per comprimere, l’albero deve persino cedere qualcosa. Lo prende dal volano, un disco pesante sul suo asse."
+      },
+      "view_scene": "Cilindro, pistone, albero a gomiti e volano, accanto il tempo in corso e il ciclo di pressione e volume",
+      "view_chart": "La coppia sull’albero a gomiti durante due giri",
+      "view_trick": "Quanto calore diventa lavoro: nel modello e nelle auto su strada",
+      "play": {
+        "title": "Girare l’albero a gomiti",
+        "hint": "Lasci girare il motore o giri l’albero a mano. Poi alleggerisca sempre di più il volano.",
+        "cylinders": "Cilindri",
+        "caption": "A sinistra un cilindro, molto rallentato, con il volano rimpicciolito. A destra la pressione secondo il volume: l’area del ciclo è il lavoro di un giro completo, il cerchio è il gas in questo momento. Con più cilindri tutti fanno lo stesso, uno dopo l’altro.",
+        "crank": "Albero a gomiti",
+        "crank_hint": "Lo giri a mano: 720° sono due giri, ogni 180° un tempo. Il motore intanto si ferma.",
+        "ratio": "Compressione",
+        "ratio_hint": "Di quante volte il pistone riduce lo spazio. Le auto a benzina stanno per lo più tra i segni, da 8 a 12.",
+        "wheel": "Volano",
+        "wheel_hint": "La sua massa, un disco di 30 cm di diametro. Con 1 kg e compressione dieci, il motore si ferma fino a quattro cilindri.",
+        "share_tile": "Calore che diventa lavoro",
+        "spent_tile": "Gas all’apertura della valvola",
+        "push_tile": "La spinta dà",
+        "take_tile": "La compressione prende",
+        "mean_tile": "Coppia media",
+        "most_tile": "Coppia massima",
+        "swing_tile": "Il volano prende e rende",
+        "stored_tile": "Nel volano a 1000 giri/min",
+        "status": {
+          "heat": "Di {{heat}} J di calore per cilindro e ciclo, nel modello {{work}} J diventano lavoro e {{lost}} J escono con i gas di scarico.",
+          "turns": "A 1000 giri al minuto la velocità oscilla tra {{slowest}} e {{fastest}}.",
+          "stops": "Il motore si ferma: il volano è troppo leggero per portare l’albero fino alla spinta seguente. Se girasse:"
+        }
+      },
+      "scene": {
+        "draw": "Aspirazione",
+        "squeeze": "Compressione",
+        "push": "Spinta",
+        "blow": "Scarico",
+        "axis_pressure": "Pressione in bar",
+        "axis_volume": "Volume in L"
+      },
+      "chart": {
+        "caption": "La coppia di tutti i cilindri insieme, durante due giri. Sopra la linea dello zero spingono, sotto la compressione frena. Tratteggiata: la media, ciò che il motore fornisce. Quel che sta sopra lo prende il volano; quel che manca sotto lo restituisce.",
+        "axis_torque": "Coppia in N·m",
+        "axis_angle": "Angolo dell’albero"
+      },
+      "trick": {
+        "five": "Modello, compressione 5: {{least}} % lavoro",
+        "ten": "Modello, compressione 10: {{least}} % lavoro",
+        "burnt": "Compressione 10, γ = 1,3 (gas combusto): {{least}} % lavoro",
+        "road": "La maggior parte delle auto: dal {{least}} al {{most}} % lavoro",
+        "caption": "Ogni barra è tutto il calore della benzina. Intenso: ciò che muove l’albero. Pallido: ciò che resta calore."
+      },
+      "sweet": {
+        "trick": "Perché il gas non ha abbastanza spazio per raffreddarsi. Spinge il pistone e così si raffredda, ma solo fin dove il cilindro lo lascia espandere. Con compressione dieci, nel modello la sua temperatura scende da 1596 a 471 °C. Poi il pistone è in basso, la valvola si apre e ciò che è ancora caldo esce: 205 J su 516.",
+        "squeeze": "Chi comprime di più dà poi al gas più strada per raffreddarsi: con 5 il 47 % del calore diventa lavoro, con 10 il 60 %. Nel modello, quanta benzina bruci non cambia questa quota.",
+        "real": "Un motore vero resta al di sotto. Il gas combusto caldo, espandendosi, si raffredda meno dell’aria del modello; con il suo valore resterebbe il 50 %. Inoltre scalda le pareti, la combustione richiede tempo, e pistoni e cuscinetti sfregano. La maggior parte delle auto arriva al 20–40 %: la parte maggiore della benzina scalda quindi lo scarico e il radiatore."
+      },
+      "model": {
+        "intro": "Il modello è il ciclo Otto ideale: nel cilindro c’è aria al posto della miscela con la benzina. Mentre viene compressa e si espande non scambia calore; il calore della benzina arriva di colpo con il pistone in alto, e con il pistone in basso si apre la valvola.",
+        "gas": "Compressa, l’aria si scalda (T₂), la benzina la scalda ancora (T₃), ed espandendosi si raffredda dello stesso fattore di cui prima si era scaldata (T₄).",
+        "gas_numbers": "Con compressione dieci: aspirata a 27 °C, compressa 480 °C, combusta 1596 °C e 62 bar, 471 °C alla fine della spinta. In kelvin resta il 40 % della temperatura massima. Un cilindro pieno di miscela di benzina diventerebbe molto più caldo.",
+        "share": "Il rendimento: ciò che diventa lavoro diviso per il calore. È perso ciò che il gas ha ancora in più dell’aria esterna quando la valvola si apre. Il calore stesso si semplifica e resta solo la compressione.",
+        "share_numbers": "Con compressione dieci, 516 J di calore danno 311 J di lavoro, cioè il 60 %, e 205 J escono.",
+        "carnot": "Tra 1596 e 27 °C una macchina potrebbe raggiungere secondo Carnot al massimo l’84 %. Il ciclo Otto resta al di sotto: riceve il calore mentre il gas si sta scaldando, non tutto a 1596 °C, e lo cede mentre è ancora caldo, non tutto a 27 °C.",
+        "crank_intro": "Dalla pressione alla rotazione: il pistone è legato a biella e manovella. Dopo un quarto di giro è già sceso di 49,5 mm su 86, più della metà, perché la biella è allora inclinata.",
+        "crank": "Di quanto il pistone sta sotto il suo punto più alto quando l’albero è girato dell’angolo θ.",
+        "torque": "La coppia di un cilindro: la pressione del gas oltre quella dell’aria sotto il pistone, per l’area del pistone, per il suo percorso secondo l’angolo. Durante la compressione il percorso è negativo e la coppia frena.",
+        "torque_numbers": "La spinta dà all’albero 470 J, e la compressione gliene riprende poco più di un terzo, 160 J. In media restano 25 N·m. Nel frattempo la coppia di un cilindro oscilla da 444 a −172 N·m.",
+        "wheel_intro": "Ciò che il motore muove prende nel modello sempre lo stesso, la media. La differenza entra nel volano e ne riesce: con un cilindro 403 J per ciclo. Sei cilindri si accendono ogni 120° invece che ogni 720°, e bastano 175 J.",
+        "wheel": "Di quanto oscilla la velocità: l’energia che il volano prende e rende, divisa per il suo momento d’inerzia e la velocità angolare media. Un volano pesante oscilla meno.",
+        "wheel_numbers": "Con un cilindro, un volano di 10 kg e 1000 giri al minuto la velocità oscilla tra 837 e 1163, con sei cilindri tra 929 e 1071. Qui il volano porta tutto da solo; albero, pistoni e un’auto in marcia aiuterebbero.",
+        "knock": "Perché allora non comprimere 16 volte? Compressa, la miscela diventa così calda che, dopo la scintilla, la parte non ancora raggiunta dalla fiamma può esplodere da sola: il motore batte in testa, e questo può danneggiarlo. Il modello non ne sa nulla. Il motore diesel ne fa il suo metodo: comprime solo aria, più forte, e inietta il carburante nel calore. Come l’aria accenda con la sola pressione lo mostra «Il fuoco dall’aria»."
+      },
+      "computed": {
+        "intro": "Pressione, temperatura e lavoro sono dati da formule chiuse per ogni angolo dell’albero; qui nulla è calcolato a piccoli passi di tempo. Anche il lavoro che un cilindro ha dato dall’inizio del ciclo segue direttamente da pressione e volume.",
+        "speed": "La velocità segue dall’energia: ciò che i cilindri danno oltre la media accelera il volano, ciò che manca lo rallenta.",
+        "steps": "La riserva del volano è letta a ogni grado dell’albero. Il punto medio tra la velocità massima e la minima è sempre 1000. Se per questo la minima dovesse essere zero o meno, il motore si ferma.",
+        "assumed": "Le misure sono ipotizzate: alesaggio e corsa 86 mm, cioè mezzo litro per cilindro, una biella di 145 mm, un volano di 30 cm. L’aria a 1 bar e 27 °C e gli 800 kJ di calore per chilogrammo d’aria vengono da un problema di manuale, con cui gli esempi fanno il confronto. Un cilindro del tutto pieno di miscela di benzina riceverebbe da tre a quattro volte tanto calore, e pressione e coppia sarebbero molto più alte; la quota che nel modello diventa lavoro non cambia.",
+        "left_out": "Tralasciati: l’attrito, il calore alle pareti, una fiamma che richiede tempo, valvole che si aprono prima, la farfalla, l’inerzia dei pistoni e il battito in testa. Per questo il motore del modello spreca meno di uno vero del suo genere."
+      },
+      "symbols": {
+        "T1": "temperatura dell’aria aspirata",
+        "T2": "temperatura dopo la compressione",
+        "T3": "temperatura dopo la combustione",
+        "T4": "temperatura all’apertura della valvola",
+        "r": "compressione: volume massimo diviso minimo",
+        "gamma": "coefficiente adiabatico, 1,4 per l’aria",
+        "q": "calore per chilogrammo d’aria",
+        "cv": "capacità termica dell’aria a volume costante",
+        "eta": "rendimento: quota del calore che diventa lavoro",
+        "Tall": "le quattro temperature di sopra",
+        "x": "percorso del pistone dall’alto",
+        "R": "raggio della manovella, mezza corsa",
+        "l": "lunghezza della biella",
+        "theta": "angolo dell’albero, zero in alto",
+        "M": "coppia di un cilindro",
+        "p": "pressione del gas",
+        "p0": "pressione dell’aria sotto il pistone, 1 bar",
+        "A": "area del pistone",
+        "ends": "velocità angolare massima e minima",
+        "mean": "il loro punto medio, a 1000 giri al minuto",
+        "dE": "energia che il volano prende e rende",
+        "J": "momento d’inerzia del volano",
+        "omega": "velocità angolare dell’albero",
+        "slowest": "velocità angolare minima del ciclo",
+        "E": "ciò che il volano ha guadagnato dall’inizio del ciclo",
+        "Emin": "il suo valore minimo nel ciclo",
+        "Mn": "coppia di tutti i cilindri insieme",
+        "Mmean": "la sua media sul ciclo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "engine": {
+          "six": {
+            "title": "Compressione sei: 51 %",
+            "setting": "Un motore che comprime il gas a un sesto.",
+            "reads": "Mostri che per r = 6 e γ = 1,4, il valore per l’aria, il rendimento è del 51 %.",
+            "why": "Verifica il rendimento con il problema di un manuale. A mano: 6 elevato a −0,4 fa 0,488, restano 0,512."
+          },
+          "spent": {
+            "title": "Il gas esce ancora a 786 K",
+            "setting": "Compressione otto, l’albero alla fine della spinta.",
+            "reads": "Un motore Otto ideale comprime otto volte, aspira aria a 300 K e riceve 800 kJ per ogni chilogrammo. Quanto è calda l’aria quando la valvola si apre?",
+            "why": "Verifica la temperatura che fa la perdita con un esempio svolto. A mano: 689 K dopo la compressione, 1805 K dopo la combustione, diviso 2,30."
+          },
+          "net": {
+            "title": "Un chilogrammo d’aria dà 451,5 kJ",
+            "setting": "Compressione otto, 800 kJ di calore per chilogrammo d’aria.",
+            "reads": "Quale lavoro dà il motore Otto ideale in un ciclo per ogni chilogrammo d’aria?",
+            "why": "Verifica il lavoro con lo stesso problema. A mano: il 56,47 % di 800 kJ è 451,8 kJ; la fonte calcola con temperature arrotondate."
+          },
+          "rod": {
+            "title": "Un quarto di giro: 49,52 mm",
+            "setting": "L’albero 90° dopo il punto più alto.",
+            "reads": "Manovella, biella e asse del cilindro formano un triangolo. Dov’è il pistone quando la manovella è di traverso?",
+            "why": "Verifica il moto del pistone. A mano, con Pitagora: 188 mm meno la radice di 145² − 43², cioè meno 138,48 mm."
+          },
+          "torque": {
+            "title": "Quattro cilindri: 98,9 N·m in media",
+            "setting": "Quattro cilindri da mezzo litro, compressione dieci.",
+            "reads": "Il lavoro di un ciclo e la cilindrata danno una pressione media, e questa la coppia. La curva della pagina, mediata grado per grado, dà lo stesso?",
+            "why": "Verifica la curva della coppia con una formula che conosce solo lavoro e cilindrata. A mano: 6,22 bar su 1,998 litri, ogni due giri."
+          },
+          "wheel": {
+            "title": "Il volano contiene 617 J",
+            "setting": "Un disco di 10 kg e 30 cm di diametro a 1000 giri al minuto.",
+            "reads": "Quanta energia c’è in un disco pieno che gira?",
+            "why": "Verifica la riserva del volano. A mano: un mezzo per 0,1125 kg·m² per 104,72² al secondo quadrato."
+          }
+        }
+      },
+      "symbols": {
+        "engine_eta": "rendimento: quota del calore che diventa lavoro",
+        "engine_r": "compressione: volume massimo diviso minimo",
+        "engine_gamma": "coefficiente adiabatico, 1,4 per l’aria",
+        "engine_T1": "temperatura dell’aria aspirata",
+        "engine_T4": "temperatura all’apertura della valvola",
+        "engine_q": "calore per chilogrammo d’aria",
+        "engine_cv": "capacità termica dell’aria a volume costante",
+        "engine_x": "percorso del pistone dall’alto",
+        "engine_R": "raggio della manovella, mezza corsa",
+        "engine_l": "lunghezza della biella",
+        "engine_J": "momento d’inerzia del volano",
+        "engine_w": "lavoro per chilogrammo d’aria",
+        "engine_M": "coppia media",
+        "engine_pm": "pressione media: lavoro di un ciclo diviso la cilindrata",
+        "engine_Vd": "cilindrata di tutti i cilindri",
+        "engine_i": "spinte per giro e cilindro: mezza",
+        "engine_E": "energia del volano",
+        "engine_omega": "velocità angolare a 1000 giri al minuto",
+        "engine_m": "massa del volano",
+        "engine_Rw": "il suo raggio, 0,15 m"
+      }
+    }
+  }
+}

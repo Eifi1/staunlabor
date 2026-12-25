@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "bird": {
+      "at": {
+        "toy": "A glass bird stands on a stand in front of a glass of water: a bulb below for its body, above it a long neck and a head with felt, a beak and a hat. In the body is a red liquid. Dip its beak into the water once, and off it goes.",
+        "dips": "The red liquid slowly rises up the neck, the bird leans forward, tips, dips its beak into the glass and stands up again. Then it all begins again – for hours, with no battery and no spring."
+      },
+      "view_rising": "The drinking bird stands up; the red liquid is {{column}} cm up the neck, at {{tip}} cm it tips",
+      "view_dipping": "The drinking bird has tipped forward and dips its beak into the water",
+      "view_still": "The drinking bird stands still; the red liquid is {{column}} cm high, to tip it would need {{tip}} cm",
+      "play": {
+        "title": "The bird in the room",
+        "hint": "Set the air's temperature and humidity. The bird nods in the rhythm the water evaporating from its head sets.",
+        "air": "Air temperature",
+        "air_hint": "The bird's body is as warm as the air.",
+        "humidity": "Relative humidity",
+        "humidity_hint": "The drier the air, the faster the water on the felt evaporates.",
+        "caption": "The bird Güémez and colleagues measured: a neck of 6.68 cm, a head of 1.41 cm inside. The column is drawn to scale; the red mark shows where it tips the bird, {{tip}} cm above the level in the body.",
+        "works": "The bird drinks every {{interval}} s, {{dips}} times a minute.",
+        "still": "The bird stands still. In this air the wet head cools to {{wet}} °C at most: that lifts the liquid {{column}} cm, and it needs {{tip}} cm to tip."
+      },
+      "figures": {
+        "head": "Head",
+        "body": "Body",
+        "pressure": "Pressure difference",
+        "column": "Column in the neck",
+        "dips": "Nods a minute",
+        "still": "stands still",
+        "wet": "Wet-bulb temperature",
+        "carnot": "Carnot limit"
+      },
+      "chart": {
+        "dips": "Nods a minute",
+        "humidity": "Relative humidity",
+        "model": "Computed at {{air}} °C",
+        "measured": "Measured at {{air}} °C",
+        "here": "you are here",
+        "dips_hint": "How often the bird nods, against the humidity, at the temperature set. Dashed, what Güémez and colleagues measured in their room, from about 52 to 96 %: in humid air their bird nodded less often than the computation says.",
+        "column": "Column",
+        "colder": "Head colder than the body",
+        "tips": "tips",
+        "needs": "needed",
+        "column_hint": "The column the pressure difference holds when the head is colder than the body, down to the wet-bulb temperature. The horizontal line is the column that tips the bird, the vertical one how much colder the head must be for it."
+      },
+      "sweet": {
+        "intro": "The trick is the liquid in the bird. Dichloromethane boils at about 40 °C, and near room temperature its vapour pressure changes steeply: at {{air}} °C by {{slope}} kPa a degree. Let the head be only a little colder than the body, and the warmer vapour below pushes the liquid centimetres up the neck.",
+        "now": "At {{air}} °C and {{humidity}} % evaporation can cool the head to {{wet}} °C, {{depression}} °C below the air. That would hold a column of {{most}} cm. But the bird tips at {{tip}} cm already, when its head is {{need}} °C colder than its body.",
+        "now_still": "At {{air}} °C and {{humidity}} % evaporation can cool the head only to {{wet}} °C, {{depression}} °C below the air. That holds a column of {{most}} cm. To tip at {{tip}} cm the head would have to be {{need}} °C colder than the body: the bird stands still.",
+        "carnot": "As a heat engine between the air and the wet head, the bird could turn at most {{carnot}} % of the heat it passes into work: the Carnot limit. But it uses a difference of only {{need}} °C, and with that it would be {{working}} % at most."
+      },
+      "model": {
+        "intro": "The drinking bird is a heat engine. There is no air in its glass, only dichloromethane, a liquid that boils at about 40 °C, and its vapour. The engine's warm side is the air, which warms the body; its cold side the wet head, which the evaporating water cools.",
+        "air": "How cold the head can get, the wet-bulb temperature says: the temperature of a wet thermometer in a draught. The computation follows Stull's textbook of meteorology. The air carries r grams of water vapour a kilogram of dry air, from the vapour pressure e of its water; saturated air carries as much as the saturation vapour pressure e_s allows.",
+        "air_reads": "The saturation vapour pressure climbs steeply with the temperature; the humidity φ says what share of it is in the air, and from that follows how much water the air carries.",
+        "wet_bulb": "At the wet felt the air takes up water until it is saturated, and cools as it does: each gram more costs it 1/β degrees. Where the two balance lies the wet-bulb temperature T_w. At 22.5 °C and 50 % it is 15.8 °C; in saturated air it is the air's own temperature.",
+        "vapour": "Inside the bird the vapour pressure depends on the temperature alone. Antoine's equation with NIST's constants for dichloromethane gives 51.8 kPa at 22.5 °C and 57.3 kPa at 25 °C.",
+        "antoine": "The vapour pressure's logarithm falls with the reciprocal of the temperature: a little colder, markedly less pressure.",
+        "column": "If the head is colder than the body, the vapour pressure is lower above than below, and the difference holds a column of the liquid, z above its level in the body. The bird Güémez and colleagues measured starts each time with the neck half full, z_0 = 3.34 cm, and tips when the liquid has half filled the head, z_1 = 7.4 cm: that takes 438 and 968 Pa, and the head must be 0.21 and then 0.47 °C colder than the body.",
+        "evaporation": "The water on the felt evaporates by Fick's law, in proportion to the vapour the air lacks to be saturated. The constant is measured: Güémez and colleagues weighed their bird, which lost 0.0644 mg of water a second, at 50 % and, the computation takes it, the 22.5 °C of their room.",
+        "fick": "Drier and warmer air takes up water faster: evaporation grows with the missing share 1 − φ and with the density of the saturated vapour.",
+        "cooling": "Evaporation cools the head at full strength while it is as warm as the air, and no longer at all at T_w, where the air warms the felt as fast as the water cools it; between, the computation takes a straight line. So the head cools like a cup of tea by Newton's law of cooling, only towards the wet-bulb temperature, with the time constant τ: 220 s at 22.5 °C and 50 %.",
+        "interval": "The bird tips when the head reaches T_1, and lies in the water for about a second until it stands up. At 22.5 °C and 50 % it nods every 9.8 s, 6.1 times a minute; Güémez and colleagues measured 9 and 10 s.",
+        "heat": "Each nod takes the heat Q from the head, 1.22 J at 22.5 °C and 50 %; it leaves with 0.54 mg of evaporated water. No engine can turn more than the share η_C of it into work, the Carnot limit between the air and the wet bulb: 2.3 % here.",
+        "left_out": "What the computation leaves out: the nodding fans the head itself. Güémez and colleagues found the pause growing more steeply with humidity than by Fick, and put that down to this draught: at 65 % their bird nodded every 19.5 s, the computed one every 13.9 s, at 85 % every 76 against 35 s. At 22.5 °C the computed bird stands still from a little over 96 %. Also missing: a fan, the rocking and the pivot's friction, the warm vapour that rises into the head as the bird tips, the body's cooling, the air pressure (sea level's), and the glass that runs dry one day."
+      },
+      "symbols": {
+        "es": "saturation vapour pressure of water",
+        "T": "temperature of the air and the body",
+        "bca": "Stull's constants: b = 1.631 1/kPa, c = 17.67, α = 243.5 °C",
+        "r": "mixing ratio: grams of water vapour a kilogram of dry air",
+        "epsilon": "ratio of the molar masses of water and air, 622 g/kg",
+        "e": "vapour pressure of the water in the air",
+        "P": "air pressure, 101.325 kPa at sea level",
+        "phi": "relative humidity, as a share",
+        "rs": "mixing ratio of saturated air at T_w",
+        "beta": "Stull's psychrometric constant, 0.40224 g/(kg·K)",
+        "Tw": "wet-bulb temperature: the coldest the wet head gets",
+        "p": "vapour pressure of the dichloromethane",
+        "ABC": "NIST's Antoine constants: A = 4.53691, B = 1327.016, C_A = −20.474",
+        "Th": "temperature in the head",
+        "rho": "density of the dichloromethane, 1336 kg/m³",
+        "g": "gravitational acceleration",
+        "z": "height of the column above the level in the body",
+        "z01": "column as the bird stands up and as it tips",
+        "L": "length of the neck, 6.68 cm",
+        "d": "inner diameter of the head, 1.41 cm",
+        "mdot": "water evaporating a second",
+        "measured": "Güémez and colleagues' measurement: 0.0644 mg/s at 50 % and 22.5 °C",
+        "C": "effective heat capacity of the head, 4.75 J/K",
+        "Lv": "heat of vaporisation of water as Güémez and colleagues take it, 2257 J/g",
+        "t": "time since the bird stood up",
+        "t1": "time from standing up to tipping",
+        "tau": "time constant with which the head cools",
+        "T01": "temperature in the head as the bird stands up and as it tips",
+        "T0": "temperature in the head as the bird stands up",
+        "interval": "time from one nod to the next",
+        "td": "time the tipped bird drinks, about 1 s",
+        "Q": "heat the head gives off a nod",
+        "eta": "Carnot limit: the largest share of the heat that can become work",
+        "TK": "temperature of the air in kelvin"
+      },
+      "computed": {
+        "system": "Everything is a closed form, with no time steps. The first-order equation for the temperature in the head has a solution that falls exponentially towards the wet-bulb temperature; from it follows the time until the bird tips.",
+        "solution": "The head's distance from the wet-bulb temperature shrinks to a little over a third in each time constant τ.",
+        "halving": "Only the wet-bulb temperature is sought: the computation halves a bracket of 40 °C below the air sixty times, until the psychrometric equation balances.",
+        "drawing": "At every moment the head's temperature gives, through Antoine's equation, the pressure difference and with it the column the drawing shows. The bird's leaning, tipping and swinging back the page only draws after it: the computation says when it tips, not how it rocks."
+      }
+    },
+    "checks": {
+      "cases": {
+        "bird": {
+          "wet_bulb": {
+            "title": "Stull's example: 13.7 °C at 20 °C and 50 %",
+            "setting": "The air at 20 °C and 50 % humidity, at sea level.",
+            "reads": "Stull's approximation of the wet-bulb temperature from the air's temperature and humidity at sea level, found as a fit; for 20 °C and 50 % Stull works out 13.7 °C. Over its range it is off by −1 to +0.65 °C, by less than 0.3 °C on average.",
+            "why": "Checks the wet-bulb temperature the page seeks from the psychrometric equation: 13.71 °C, 0.11 % above Stull's approximation. A wrong β, kelvin for Celsius in e_s or the vapour pressure for the mixing ratio would be degrees out. Allowed: 2.2 %, Stull's mean error of 0.3 °C."
+          },
+          "vapour": {
+            "title": "Dichloromethane's vapour at 25 °C: 57.3 kPa",
+            "setting": "The air and the bird's body at 25 °C.",
+            "reads": "log₁₀ P = A − B/(T + C), P in bar, T in kelvin, with NIST's constants for dichloromethane: A = 4.53691, B = 1327.016, C = −20.474, from 233 to 313 K. Wikipedia gives 57.3 kPa at 25 °C and the boiling point 39.6 °C.",
+            "why": "Checks Antoine's equation, which every column and every temperature in the head stands on: 57.27 kPa, 0.06 % below the source's three digits. The same constants put the boiling point at 40.2 °C; at 35 °C they give 83.95 kPa, 5 % above the 79.99 kPa Wikipedia gives from another source: at the sliders' warm end the vapour is a little too strong."
+          },
+          "column": {
+            "title": "The column the coldest head holds: 96.3 cm",
+            "setting": "The room's air, 22.5 °C at 50 %.",
+            "reads": "The pressure difference between head and body is −ρ_I·g·z, z the height of the liquid in the neck above its level in the body (Güémez and colleagues); the vapour pressure by Antoine, the wet-bulb temperature by Stull's psychrometric equation.",
+            "why": "Checks how far below its limit the bird works: a head at the wet-bulb temperature, 15.76 °C, would hold 96.3 cm, and the bird tips at 7.4 cm already. A forgotten g, grams for kilograms in ρ or the air for the wet bulb in the head would give another column.",
+            "step": "The wet-bulb temperature solves r_w − β·(T − T_w) = r with r = ε·e/(P − e) and e = φ·e_s(T), sought again by hand; then z = (p(T) − p(T_w))/(ρ_I·g), p from Antoine's equation."
+          },
+          "carnot": {
+            "title": "The Carnot limit between the air and the wet bulb: 2.3 %",
+            "setting": "The room's air, 22.5 °C at 50 %.",
+            "reads": "A Carnot engine's efficiency is η = 1 − T_C/T_H, both temperatures absolute. The most work the water the bird drinks can give is worked out from the difference between the dry and the wet thermometer, with the Carnot limit and psychrometry.",
+            "why": "Checks the limit the page states: 2.28 %, the wet bulb the cold side and the air the warm one, both in kelvin. In Celsius it would be 30 %; the temperature at which the bird tips as the cold side would give only 0.16 %."
+          },
+          "heat": {
+            "title": "The heat a nod: 1.26 J measured",
+            "setting": "The bird in the room's air, 22.5 °C at 50 %.",
+            "reads": "C·ΔT = −Δm_E·Δh_v^E, C the head's effective heat capacity; for water at 50 % Güémez and colleagues measured C·ΔT = −1.30 ± 0.07 J and −1.22 ± 0.06 J, −1.26 J on average, and from it C = 4.75 J/K.",
+            "why": "Checks how far the head cools a nod, from the bird's neck and Antoine's equation: 0.256 °C, where Güémez and colleagues worked out 0.266 °C from the 4.2 cm they measured the liquid rise. Times their C that is 1.22 J, 3.4 % below 1.26 J. Allowed: 8 %, as far as their two measurements reach about the mean."
+          },
+          "interval": {
+            "title": "The pause at 65 %: 19.5 s measured",
+            "setting": "The bird at 22.5 °C and 65 % humidity.",
+            "reads": "By Fick water evaporates in proportion to 100 − H, but the nodding bird departs from that: up to about 75 % Güémez and colleagues found the pause growing as (100 − H)^−1.82, and put it down to the draught. Measured at 65 %: 19.5 ± 0.5 s.",
+            "why": "Checks the computation where it leaves out most: it nods every 13.9 s, 29 % too often. From 50 to 65 % its pause grows 1.42-fold, the measured one about twofold; the nodding bird's draught that makes the difference is not in the computation. Allowed: 35 %."
+          }
+        }
+      },
+      "symbols": {
+        "bird_Tw": "wet-bulb temperature",
+        "bird_T": "air temperature",
+        "bird_RH": "relative humidity in per cent",
+        "bird_P": "vapour pressure of the dichloromethane",
+        "bird_TK": "temperature",
+        "bird_ABC": "NIST's Antoine constants",
+        "bird_z": "column above the level in the body",
+        "bird_p": "vapour pressure of the dichloromethane by Antoine",
+        "bird_rhoI": "density of the dichloromethane",
+        "bird_rw": "mixing ratio of saturated air at T_w",
+        "bird_r": "mixing ratio of the air",
+        "bird_beta": "psychrometric constant",
+        "bird_eta": "Carnot limit",
+        "bird_TC": "cold side: the wet bulb",
+        "bird_TH": "warm side: the air",
+        "bird_C": "effective heat capacity of the head",
+        "bird_dT": "the head's cooling a nod",
+        "bird_dm": "water evaporated a nod",
+        "bird_dh": "heat of vaporisation of water",
+        "bird_T01": "temperature in the head as the bird stands up and as it tips",
+        "bird_tau": "time from one nod to the next",
+        "bird_H": "relative humidity in per cent",
+        "bird_kappa": "measured factor",
+        "bird_beta_fit": "measured exponent"
+      }
+    }
+  }
+}

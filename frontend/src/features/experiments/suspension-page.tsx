@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/suspension";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
@@ -46,6 +47,7 @@ export function SuspensionPage() {
   return (
     <ExhibitFrame
       exhibit="suspension"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.suspension.at.rope")}</p>

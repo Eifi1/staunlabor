@@ -9,6 +9,7 @@ import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { CausticBuild, CausticComputed, CausticModel, CausticTrick } from "./caustic-sections";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/caustic";
 import { ExhibitFrame } from "./exhibit-frame";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import { curve, figures, light, meets, toward, type Caustic, type Vec } from "./simulate/caustic";
@@ -63,6 +64,7 @@ export function CausticPage() {
   return (
     <ExhibitFrame
       exhibit="caustic"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.caustic.at.cup")}</p>

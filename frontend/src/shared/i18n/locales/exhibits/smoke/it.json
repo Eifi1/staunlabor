@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "smoke": {
+      "view": "Il tamburo di fumo in sezione, con la membrana abbassata dall'anello rigido attorno al foro, e l'anello di fumo che ne esce volando verso l'alto",
+      "at": {
+        "drum": "Un tamburo largo e piatto, di quasi due metri di diametro e pieno di fumo, sta all'altezza dei fianchi. Il suo lato superiore è una membrana tesa con un foro di 30 cm al centro, bordato da un anello rigido che si preme verso il basso.",
+        "press": "Se preme l'anello rigido, un anello di fumo esce volando dal foro e sale attraverso la sala. Se preme troppo forte, il fumo si limita a disperdersi in vortici; se preme troppo piano, non succede proprio nulla. Circa mezzo secondo è l'ideale."
+      },
+      "play": {
+        "title": "Al tamburo",
+        "hint": "Trascini giù l'anello rigido e lo lasci andare, in fretta o lentamente, oppure prema il pulsante: è la rapidità a decidere se un anello vola.",
+        "hint_auto": "Tre pressioni di seguito: un colpo secco, mezzo secondo e una spinta lenta. Guardi che cosa fa uscire ciascuna dal foro.",
+        "press": "Premi",
+        "auto": "Automatico: tre pressioni",
+        "auto_hint": "Un colpo secco di {{fast}} s, una pressione di {{best}} s e una spinta lenta di {{slow}} s, uno dopo l'altro.",
+        "duration": "Durata della pressione",
+        "depth": "Quanto a fondo",
+        "drag": "Oppure trascini giù l'anello rigido nel disegno e lo lasci andare.",
+        "last": "Ultima pressione",
+        "jet": "Aria che esce dal foro",
+        "reynolds": "Numero di Reynolds dell'anello",
+        "speed": "Velocità dell'anello",
+        "force": "Forza sulla mano",
+        "verdict": {
+          "ring": "Vola un anello",
+          "too_fast": "Troppo forte: il fumo si disperde in vortici",
+          "too_slow": "Troppo piano: il fumo va alla deriva",
+          "none": "Prema l'anello rigido"
+        }
+      },
+      "change": {
+        "title": "Modifichi l'exhibit",
+        "hint": "I valori reali dell'exhibit non sono pubblicati; questi corrispondono a ciò che vede un visitatore: un tamburo di circa 1,9 m, profondo 30 cm, un foro di 30 cm, premuto al massimo di 8 cm.",
+        "diameter": "Diametro del tamburo",
+        "hole": "Foro",
+        "ring": "Anello rigido attorno al foro",
+        "stroke": "Pressione più profonda",
+        "tension": "Tensione della membrana",
+        "tension_hint": "Assunta: quanto è tesa la membrana. Cambia solo la forza sulla mano, non l'anello.",
+        "draught": "Corrente d'aria nella sala (modello)",
+        "draught_hint": "Un anello più lento dell'aria nella sala viene portato via prima di formarsi. Impostata in modo che una pressione più lenta di circa 1,3 s non produca nulla.",
+        "turbulent": "Turbolento da (modello)",
+        "turbulent_hint": "Oltre questo numero di Reynolds l'anello è turbolento e sfuma il suo fumo. Impostato in modo che una pressione più rapida di circa 0,2 s non produca alcun anello visibile."
+      },
+      "model": {
+        "intro": "La pressione spinge l'aria fuori dal tamburo; l'aria che esce dal foro si arrotola in un anello; quanto è veloce e quanto è intenso l'anello decide se vola.",
+        "area": "L'anello rigido spinge giù la membrana, e la membrana tra l'anello rigido e il bordo assume la forma di una membrana tesa. Il tamburo perde questo volume per ogni centimetro di pressione.",
+        "jet": "Questo volume esce dal foro, che è undici volte più piccolo e scende con l'anello: l'aria ne esce dodici volte più veloce di quanto scenda la mano.",
+        "circulation": "L'aria spinta fuori si arrotola in un anello vorticoso; la sua circolazione, quanto forte vortica, è metà dell'integrale del quadrato della velocità dell'aria, meno il quadrato della velocità con cui scende il bordo del foro.",
+        "formation": "Un anello non assorbe più di una colonna d'aria lunga quattro diametri del foro; una più lunga si lascia dietro un getto. Qui una pressione completa ne dà 3,3.",
+        "speed": "Un anello vola a una velocità fissata dalla sua circolazione e dalle sue dimensioni, tanto più veloce quanto più forte vortica.",
+        "reynolds": "Il suo numero di Reynolds dice quanto è turbolento: oltre una soglia l'anello cede il suo fumo alla scia.",
+        "hand": "La mano sente la molla della membrana e la contropressione dell'aria, che cresce con il quadrato della rapidità."
+      },
+      "symbols": {
+        "v": "il volume spinto fuori",
+        "x": "quanto è premuto l'anello rigido",
+        "aeff": "l'area efficace del tamburo",
+        "rbig": "il raggio del tamburo",
+        "a": "il raggio dell'anello rigido attorno al foro",
+        "rh": "il raggio del foro",
+        "u": "la velocità dell'aria che esce dal foro",
+        "ah": "l'area del foro",
+        "gamma": "la circolazione dell'anello",
+        "t": "il tempo",
+        "l": "la lunghezza della colonna d'aria spinta fuori",
+        "d": "il diametro del foro",
+        "uring": "la velocità dell'anello",
+        "rring": "il raggio dell'anello",
+        "core": "il raggio del nucleo dell'anello",
+        "re": "il numero di Reynolds dell'anello",
+        "nu": "la viscosità cinematica dell'aria",
+        "f": "la forza sulla mano",
+        "k": "la rigidezza della membrana",
+        "tension": "la tensione della membrana",
+        "rho": "la densità dell'aria",
+        "z": "l'altezza dell'anello sopra il foro",
+        "alpha": "quanto rapidamente si allarga un anello turbolento"
+      },
+      "computed": {
+        "system": "La pressione in sé non richiede passi nel tempo: la circolazione dell'anello è una somma sulla pressione così come viene campionata, anche quando è Lei a trascinare l'anello rigido. Il volo è dato da due equazioni differenziali, altezza e raggio, risolte con il metodo di Runge–Kutta del quarto ordine ogni 10 ms: un anello laminare mantiene le sue dimensioni e rallenta solo perché la viscosità ne ispessisce il nucleo; uno turbolento si allarga in volo, conservando il suo impulso, e rallenta con il cubo delle sue dimensioni.",
+        "a0": "il raggio del nucleo quando l'anello si forma"
+      },
+      "sweet": {
+        "window": "La rapidità è tutto: una pressione completa produce un anello tra {{fastest}} s e {{slowest}} s, al meglio verso {{best}} s.",
+        "fast": "Più in fretta, l'anello vortica così forte da diventare turbolento e sparge il suo fumo nell'aria.",
+        "slow": "Più lentamente, si muove meno veloce dell'aria stessa della sala, che porta via lo sbuffo prima che si sia formato.",
+        "both": "Entrambe crescono insieme con la rapidità — l'intensità dell'anello e la sua velocità —, ed è per questo che la finestra ha due estremi.",
+        "force": "E la mano paga per una pressione rapida: la contropressione dell'aria cresce con il quadrato della rapidità, {{fast}} N per un colpo secco contro {{slow}} N per una spinta lenta, dove conta solo la membrana.",
+        "assumed": "Che cosa si assume: le due soglie, tarate sull'exhibit (un anello riesce meglio con circa mezzo secondo), le dimensioni dell'anello e del suo nucleo, come le hanno gli anelli misurati, e la tensione della membrana. L'oscillazione propria della membrana e il risucchio al rilascio sono tralasciati.",
+        "none": "Con queste impostazioni nessuna pressione produce un anello: la finestra si è chiusa.",
+        "open_slow": "Con così poca corrente d'aria una pressione completa fa un anello a qualsiasi ritmo più lento di {{fastest}} s: nessuno è troppo lento per l'aria della sala; solo un colpo più rapido diventa turbolento.",
+        "open_fast": "Con una soglia così alta una pressione completa fa un anello a qualsiasi ritmo più rapido di {{slowest}} s: nessun colpo diventa turbolento; solo una spinta più lenta viene portata via.",
+        "open_both": "Con queste impostazioni ogni pressione completa fa un anello, per quanto rapida o lenta."
+      },
+      "chart": {
+        "duration": "Durata della pressione",
+        "reynolds": "Numero di Reynolds",
+        "threshold": "Turbolento da",
+        "speed": "Velocità dell'anello",
+        "draught": "Corrente d'aria nella sala",
+        "force": "Forza sulla mano"
+      },
+      "figures": {
+        "fastest": "Pressione più rapida",
+        "slowest": "Pressione più lenta",
+        "best": "Pressione migliore",
+        "ratio": "Aria in uscita, per velocità della mano",
+        "stroke": "Colonna d'aria, in diametri del foro"
+      }
+    },
+    "checks": {
+      "cases": {
+        "smoke": {
+          "membrane_area": {
+            "title": "Quanta aria sposta una pressione",
+            "setting": "Il tamburo della pagina: largo 1,9 m, un foro di 30 cm in un anello rigido di 40 cm.",
+            "reads": "L'anello rigido trascina giù con sé la membrana; tra l'anello rigido e il bordo la membrana tesa assume la forma w(r) = x·ln(R/r)/ln(R/a). Sommando corona per corona, il tamburo perde 0,80 m² per metro di pressione, 11,3 volte l'area del foro.",
+            "why": "Verifica il numero «Aria in uscita, per velocità della mano» della pagina: 11,30. Qui la membrana è sommata su 4000 corone circolari; la pagina calcola l'integrale in forma chiusa.",
+            "step": "Con la membrana a riposo, nell'equazione della fonte il membro di sinistra si annulla: u″ + u′/r = 0, quindi (r·u′)′ = 0 e u = A + B·ln r. Al bordo u = 0, all'anello rigido u è pari a quanto è premuto."
+          },
+          "slug_length": {
+            "title": "La colonna d'aria di una pressione completa",
+            "setting": "Come sopra; una pressione completa di 8 cm in mezzo secondo.",
+            "reads": "Ciò che il tamburo perde deve passare dal foro: 11,3 volte più veloce della mano. Poiché il foro scende con la mano, l'aria ne esce a 12,3 volte la velocità della mano; nell'arco dell'intera pressione la colonna diventa 12,3 volte più lunga del percorso della mano.",
+            "why": "Verifica il numero «Colonna d'aria, in diametri del foro» della pagina: 98 cm d'aria, 3,28 diametri del foro.",
+            "step": "La prima fonte dà la continuità, A₁v₁ = A₂v₂; la seconda, che la velocità rispetto al foro è quella nella sala più quella del foro. L'area A_eff è quella del caso precedente, con la forma della membrana presa dalla terza fonte."
+          },
+          "ring_speed": {
+            "title": "La velocità dell'anello",
+            "setting": "Come sopra; l'anello di una pressione completa di mezzo secondo.",
+            "reads": "Un anello vorticoso con nucleo sottile vola a U = Γ/(4πR)·(ln(8R/a) − ¼): la formula di Kelvin. La pagina prende l'anello largo 0,6 diametri del foro e il suo nucleo pari a 0,35 volte questa larghezza.",
+            "why": "Verifica la formula con cui la pagina determina il volo e il «troppo lento»: 1,511 m/s dalla circolazione che la pagina trova per questa pressione. La circolazione in sé questo caso non la verifica."
+          }
+        }
+      },
+      "symbols": {
+        "a_eff": "volume che il tamburo perde per metro di pressione",
+        "a_hole": "area del foro",
+        "ring_radius": "raggio dell'anello rigido che si preme",
+        "hole_radius": "raggio del foro",
+        "drum_radius": "raggio del tamburo",
+        "r_skin": "distanza dal centro del tamburo",
+        "u_skin": "quanto è abbassata lì la membrana",
+        "AB_const": "due costanti, fissate dal bordo e dall'anello rigido",
+        "slug": "lunghezza della colonna d'aria",
+        "hole_d": "diametro del foro",
+        "press_depth": "quanto è premuto l'anello rigido",
+        "ring_u": "velocità dell'anello di fumo",
+        "circulation": "circolazione dell'anello",
+        "ring_r": "raggio dell'anello di fumo",
+        "core_a": "raggio del suo nucleo"
+      }
+    }
+  }
+}

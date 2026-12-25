@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "vote": {
+      "names": {
+        "mountain": "Montagna",
+        "lake": "Lago",
+        "town": "Città"
+      },
+      "at": {
+        "ballots": "Una classe con 21 voti decide dove andare in gita: in montagna, al lago o in città. Ognuno mette in ordine le tre mete sulla propria scheda. La classe e le schede sono inventate.",
+        "do": "Tre regole comuni contano le stesse schede: più primi posti, ballottaggio e punti per ogni posto. Accanto, ogni meta affronta ciascuna delle altre. Sposti i voti: quando le regole sono d’accordo, e quando nessuna meta batte entrambe le altre?"
+      },
+      "view": {
+        "ballots": "Sei schede con i sei ordini possibili delle tre mete, ognuna con il suo numero accanto",
+        "counts": "Quattro riquadri: il conteggio per più voti, con ballottaggio e a punti, più i tre duelli"
+      },
+      "panel": {
+        "most": "Più voti",
+        "runoff": "Ballottaggio",
+        "points": "Punti",
+        "duels": "Duelli",
+        "tied": "Parità: nessun vincitore",
+        "most_note": "Si contano i primi posti",
+        "points_note": "1º posto 2 punti, 2º posto 1",
+        "final": "Secondo turno senza: {{name}}",
+        "final_tied": "Secondo turno: parità",
+        "who_meets": "Parità: chi passa il turno?",
+        "at_once": "Subito oltre la metà",
+        "champion": "Vince entrambi: {{name}}",
+        "nobody": "Nessuna li vince entrambi",
+        "circle": "In cerchio: nessuna ne vince due"
+      },
+      "play": {
+        "title": "Contare",
+        "hint": "Ogni cursore stabilisce quante schede hanno quell’ordine.",
+        "circle": "In cerchio",
+        "year": "Condorcet 1785",
+        "counts_caption": "Le stesse schede, contate tre volte (✓ al vincitore), e ogni meta contro ogni altra (vincitore in grassetto).",
+        "ballots_caption": "Le sei schede possibili e quante ce ne sono.",
+        "ballots_tile": "Schede",
+        "turns_tile": "Cambia al valore",
+        "turns_note": "di un 1º posto: se un 2º vale tanto, la meta con più voti non è più sola in testa.",
+        "turns_never": "Nessun cambio tra 0 e 1, o nessuna è sola in testa.",
+        "status": {
+          "three": "Le stesse schede, tre conteggi, tre vincitori.",
+          "two": "I tre conteggi danno due vincitori diversi.",
+          "one": "Tutti e tre i conteggi hanno lo stesso vincitore: {{name}}.",
+          "tied": "Non ogni conteggio trova un vincitore: c’è parità.",
+          "champion": "Vince entrambi i suoi duelli: {{name}}.",
+          "nobody": "Nessuna meta vince entrambi i suoi duelli.",
+          "circle": "I duelli vanno in cerchio: {{a}} davanti a {{b}}, {{b}} davanti a {{c}}, {{c}} davanti a {{a}}."
+        }
+      },
+      "lots": {
+        "title": "Se tutti tirano a sorte",
+        "hint": "Qui ogni votante sorteggia uno dei sei ordini. Quanto spesso i duelli vanno in cerchio?",
+        "more": "Altre 1000 votazioni",
+        "caption": "La quota di cerchi tra le votazioni sorteggiate finora. La linea orizzontale è la quota calcolata.",
+        "voters": "Votanti per votazione",
+        "voters_hint": "Un numero dispari, così nessun duello finisce in parità.",
+        "drawn_tile": "Sorteggiato",
+        "expected_tile": "Calcolato",
+        "limit_tile": "Con sempre più voti",
+        "status": "{{circles}} votazioni su {{elections}} vanno in cerchio: {{share}} %. Calcolato: {{expected}} %."
+      },
+      "chart": {
+        "score": "Punti",
+        "worth": "Valore di un 2º posto (1º posto = 1)",
+        "points": "la metà",
+        "share": "Cerchi, %",
+        "elections": "Votazioni sorteggiate",
+        "expected": "calcolato",
+        "caption": "L’esempio iniziale. All’estrema sinistra contano solo i primi posti; al centro un secondo posto vale la metà."
+      },
+      "sweet": {
+        "worth": "Quanto vale un secondo posto? Nessuna scheda lo dice. Per più voti non conta nulla, a punti vale la metà di un primo. Nell’esempio iniziale la montagna è in testa solo finché un secondo posto vale meno di un settimo di un primo. Oltre, è in testa la città. Il lago non è mai in testa, eppure vince il ballottaggio.",
+        "withdraw": "Cancelli mentalmente il lago da tutte le schede. Nessuno cambia idea su montagna e città. Eppure per più voti non vince più la montagna, ma la città, per 13 a 8. La presenza di una meta che non vince decide tra le altre due.",
+        "fair": "Si può dunque contare in modo giusto? Con due possibilità decide chi ha più della metà. Da tre in poi ogni regola che conta solo ordini viola, con certe schede, una richiesta che sembrerebbe ovvia. A quale rinunciare, la matematica non lo dice. Su questo devono accordarsi le persone, meglio prima del voto.",
+        "seats": "Contati i voti, spesso bisogna ripartire dei seggi, e nemmeno questo torna:",
+        "dice": "Anche i dadi possono battersi in cerchio:"
+      },
+      "model": {
+        "intro": "Tre mete si possono ordinare in sei modi, quindi ci sono sei schede diverse. Nelle formule le mete si chiamano A, B e C; nella pagina sono montagna, lago e città. Se due sono pari in un punto decisivo, la pagina non indica un vincitore. Una vera votazione ha bisogno di un’altra regola, per esempio il sorteggio.",
+        "score": "Ogni primo posto dà un punto, ogni secondo g punti, l’ultimo nessuno. Con g = 0 è il conteggio per più voti, con g = 1/2 quello a punti.",
+        "points": "Di solito si danno due punti al primo posto e uno al secondo. Lo stesso risulta se su ogni scheda una meta riceve un punto per ogni altra che sta sotto: i suoi punti sono i voti dei suoi due duelli insieme. Jean-Charles de Borda descrisse questo conteggio in uno scritto del 1784.",
+        "circle": "Se valgono tutte e tre insieme, A batte B, B batte C e C batte A. Qualunque meta si scelga, più della metà ne preferirebbe un’altra ben precisa. Eppure nessuno è confuso, ogni singolo ordine è chiaro. Ne scrisse il marchese di Condorcet nel 1785.",
+        "arrow": "Nel 1951 l’economista Kenneth Arrow dimostrò che ciò non dipende da una singola regola. Chiedeva questo: una regola ricava un ordine comune da qualsiasi insieme di schede. Se tutti preferiscono X a Y, lo fa anche il risultato. Che stia più in alto X o Y dipende solo da come le persone ordinano questi due. E nessuno decide da solo. Da tre possibilità in poi nessuna regola soddisfa tutto insieme.",
+        "arrow_limits": "Il teorema non dice che ogni votazione vada male. Dice che per ogni regola di questo tipo ci sono schede con cui una richiesta è violata, non quanto spesso accada. E vale per regole che conoscono solo ordini. Se invece le persone danno dei voti in cifre, non si applica; sorgono però altre domande.",
+        "limit": "Se ogni votante sorteggia uno dei sei ordini, la quota di cerchi si avvicina all’8,77 % con sempre più votanti. Con tre votanti è il 5,6 %, con 101 l’8,69 %.",
+        "real": "I votanti reali non tirano a sorte; l’ipotesi è volutamente sfavorevole. In uno studio su 883 elezioni fra tre candidature, formate da schede reali, lo 0,7 % andava in cerchio."
+      },
+      "symbols": {
+        "S": "punteggio della meta X",
+        "e": "numero di primi posti di X",
+        "z": "numero di secondi posti di X",
+        "g": "valore di un secondo posto, da 0 a 1",
+        "P": "punti di X secondo la regola 2–1–0",
+        "nXY": "schede in cui X sta sopra Y",
+        "nXZ": "schede in cui X sta sopra Z, la terza meta",
+        "nAB": "schede in cui A sta sopra B",
+        "nBC": "schede in cui B sta sopra C",
+        "nCA": "schede in cui C sta sopra A",
+        "N": "numero di tutte le schede",
+        "pinf": "quota di cerchi a cui si tende con sempre più votanti",
+        "pn": "quota di votazioni che vanno in cerchio",
+        "qn": "probabilità che A batta B e B batta C",
+        "n": "numero di votanti",
+        "w": "probabilità che, su n votanti, i mettano A sopra B e j mettano B sopra C",
+        "ij": "questi due numeri, ciascuno da 0 a n"
+      },
+      "computed": {
+        "counts": "I conteggi sommano solo numeri interi. Chi ha più della metà dei primi posti vince senza ballottaggio. Altrimenti esce la meta con meno primi posti, e ogni scheda conta per quella delle altre due che vi sta più in alto.",
+        "step": "La quota di cerchi si costruisce votante dopo votante. Si segue quanti mettono A sopra B e quanti B sopra C. Dei sei ordini uno non aumenta nessuno dei due numeri, due solo il primo, due solo il secondo e uno entrambi.",
+        "share": "Dalla probabilità che A batta B e insieme B batta C segue la quota di cerchi. Vale per un numero dispari di votanti.",
+        "drawn": "Le votazioni a sorte vengono da un generatore con partenza fissa; tutti vedono le stesse. Con 101 votanti la quota sorteggiata si scosta da quella calcolata, nel 95 % dei casi, al massimo di 1,7 punti percentuali dopo 1000 votazioni e di 0,6 dopo 10 000.",
+        "left_out": "Non è nel modello: schede che omettono una meta o ne mettono due alla pari, più di tre possibilità, e persone che scrivono un ordine diverso dal proprio perché conoscono la regola. Non c’è un’equazione differenziale."
+      }
+    },
+    "checks": {
+      "cases": {
+        "vote": {
+          "duel": {
+            "title": "Città contro montagna: 13 a 8",
+            "setting": "Le schede iniziali: 1, 7, 0, 7, 0 e 6.",
+            "reads": "Le schede in cui C, la città, sta sopra A, la montagna.",
+            "why": "Verifica il duello che il vincitore per più voti perde. L’esempio sta così nella fonte."
+          },
+          "points": {
+            "title": "L’esempio di Condorcet: 109 punti",
+            "setting": "81 schede: 30, 1, 29, 10, 10 e 1.",
+            "reads": "Due punti per ogni primo posto e uno per ogni secondo di B, il lago.",
+            "why": "Verifica i punti su un esempio del 1785. Il lago vince a punti ma perde il duello con la montagna."
+          },
+          "three": {
+            "title": "Tre votanti a sorte: 5,556 % di cerchi",
+            "setting": "3 votanti per votazione.",
+            "reads": "La quota calcolata; la fonte la riporta nella sua tabella.",
+            "why": "Verifica la costruzione votante per votante sul caso più piccolo. Si può contare a mano: 12 possibilità su 216."
+          },
+          "hundred": {
+            "title": "101 votanti a sorte: 8,690 % di cerchi",
+            "setting": "101 votanti per votazione.",
+            "reads": "La quota calcolata; la fonte la riporta nella sua tabella.",
+            "why": "Verifica cento passi di seguito: qui un errore si accumulerebbe."
+          },
+          "worth": {
+            "title": "Da un settimo in poi la montagna non è più in testa",
+            "setting": "Le schede iniziali: 1, 7, 0, 7, 0 e 6.",
+            "reads": "Il valore g di un secondo posto per cui montagna e città hanno lo stesso punteggio.",
+            "why": "Verifica dove la regola cambia vincitore.",
+            "step": "La montagna ha 8 primi posti e nessun secondo, la città 6 primi e 14 secondi. Da 8 = 6 + 14·g segue g = 1/7. Anche il lago ha allora 7 + 7/7 = 8."
+          },
+          "drawn": {
+            "title": "10 000 votazioni a sorte: 5,75 % di cerchi",
+            "setting": "3 votanti per votazione, 10 000 votazioni sorteggiate.",
+            "reads": "La quota calcolata, 5,556 %, è nella tabella della fonte. La pagina sorteggia 575 cerchi.",
+            "why": "Verifica il sorteggio della pagina con il calcolo. Con così tante votazioni la quota sorteggiata si scosta, nel 95 % dei casi, al massimo di 0,45 punti percentuali."
+          }
+        }
+      },
+      "symbols": {
+        "vote_nCA": "schede in cui C sta sopra A",
+        "vote_PB": "punti di B secondo la regola 2–1–0",
+        "vote_eB": "numero di primi posti di B",
+        "vote_zB": "numero di secondi posti di B",
+        "vote_p": "quota di votazioni che vanno in cerchio",
+        "vote_q": "probabilità che A batta B e B batta C",
+        "vote_g": "valore di un secondo posto, da 0 a 1",
+        "vote_K": "votazioni a sorte che vanno in cerchio"
+      }
+    }
+  }
+}

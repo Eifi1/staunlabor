@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "regression": {
+      "view_crowd": "Two tests side by side: each dot is a person, lines join the results of the best and of the worst",
+      "view_change": "Bars: by how many points the best and the worst have changed",
+      "view_back": "On the left the best of the first test, on the right the best of the second, each with their means in both tests",
+      "view_galton": "Galton’s table: the children’s height over the mean height of their parents, with two lines",
+      "at": {
+        "test": "A hundred people take a test. The ten best are praised, the ten worst scolded. Then everybody takes another test, just as hard.",
+        "do": "Press “Second test” and follow the lines. At the start the words are set to do nothing at all. It still looks as if the praise had harmed and the blame had helped.",
+        "instructor": "A seasoned flight instructor once contradicted the psychologist Daniel Kahneman: cadets he had praised in general did worse when they tried again, cadets he had screamed at did better. What he had seen was right; what he made of it was not."
+      },
+      "play": {
+        "title": "Praise, scold, test again",
+        "hint": "In this model every score is skill and luck. The skill stays; the luck is drawn anew for each test.",
+        "people": "People",
+        "share": "Best and worst",
+        "spoken": "Spoken to",
+        "spoken_all": "all of them",
+        "spoken_half": "half, by lot",
+        "test": "Second test",
+        "new": "New people",
+        "points": "points",
+        "skill": "Share of skill",
+        "skill_hint": "0: all luck. 100: all skill, and then every result repeats exactly.",
+        "praise": "Effect of the praise",
+        "praise_hint": "So many points the praise really adds in the second test. At 0 it does nothing.",
+        "blame": "Effect of the blame",
+        "blame_hint": "With 50 % skill, do set it to −3: the blame harms, and the scolded mostly get better all the same.",
+        "best_tile": "The best: change",
+        "worst_tile": "The worst: change",
+        "from_to": "from {{from}} to {{to}} points",
+        "foreseen_tile": "To expect in the second test",
+        "foreseen_note": "after {{from}} points, without words",
+        "less_tile": "Worse the next time",
+        "less_note": "for someone with {{from}} points, without words",
+        "spread_first": "Spread in the first test",
+        "spread_second": "Spread in the second test",
+        "legend_best": "the best",
+        "legend_worst": "the worst",
+        "legend_left": "dotted: not spoken to",
+        "caption": "Each dot is a person. The thick lines are the means of the two groups, the broken one is the middle at 50 points.",
+        "caption_change": "The change in points. The broken mark shows what to expect in a very large crowd without a word.",
+        "status": {
+          "first": "First test: the {{n}} best have {{best}} points on average, the {{n}} worst {{worst}}.",
+          "second": "The {{n}} best: {{best}} points on average against the first test, {{down}} of them worse. The {{n}} worst: {{worst}} points on average, {{up}} of them better.",
+          "nothing": "The words had no part in it.",
+          "words": "The effect set for those spoken to: praise {{praise}}, blame {{blame}} points.",
+          "lot": "Spoken to against not spoken to in the second test: {{praise}} points among the best, {{blame}} among the worst. Chance alone makes up to {{doubt}} points here in about two cases out of three."
+        }
+      },
+      "chart": {
+        "first": "Test 1",
+        "second": "Test 2",
+        "praised": "The best, praised",
+        "best_left": "The best, not spoken to",
+        "scolded": "The worst, scolded",
+        "worst_left": "The worst, not spoken to",
+        "by_first": "Best of test 1",
+        "by_second": "Best of test 2",
+        "children": "children, cm",
+        "parents": "mean of both parents, cm"
+      },
+      "model": {
+        "intro": "Whoever comes out on top in the first test is good at it, and mostly was lucky too. The skill goes along into the second test, the luck does not. So the best fall back on average, and the worst, who mostly had bad luck too, catch up.",
+        "scores": "The two scores share the skill; the luck is another one each time. The mean is 50 and the spread 10; this page chose both.",
+        "foreseen": "Of the distance to the mean the share r remains on average. That share is also the correlation of the two tests.",
+        "foreseen_numbers": "With r = 0.5, 60 are to be expected after 70 points, and 40 after 30. Single people land far off; this holds only on average.",
+        "group": "So far the best tenth of a very large crowd lies ahead of the mean, measured in spreads, and so far it falls back. The worst rise by as much.",
+        "group_numbers": "For the best tenth that is a lead of 17.5 points. With r = 0.5 half of it is lost, about 8.8 points.",
+        "less": "The chance to do worse the next time after x points, as long as not everything is skill.",
+        "less_numbers": "With r = 0.5 it goes down in 72 of 100 cases after 60 points, and in 88 after 70. The better the day, the surer a less good one follows.",
+        "spread": "The crowd does not draw together: the second test is spread as widely as the first. Others, who were lucky this time, are now on top."
+      },
+      "computed": {
+        "drawn": "Each person’s skill and luck come from a random generator that makes the same people from the same starting number every time. So they stay the same people when you move a slider.",
+        "doubt": "So much the two halves of a group differ in the second test by the lot alone: in about two cases out of three by at most d.",
+        "table": "For Galton’s table the page works out the least-squares line over all 928 children. It puts his open ends, “above” and “below”, one step beyond the last cell; that is our choice.",
+        "left_out": "Left out is everything else that changes between two tests: practice, tiredness, ambition. How praise and blame really act on people this model does not say."
+      },
+      "symbols": {
+        "X": "score in the first and in the second test",
+        "S": "skill, in spreads",
+        "U": "luck in the first and in the second test, in spreads",
+        "r": "the skill’s share of the variance, from 0 to 1",
+        "E": "mean second score of all who first had x",
+        "x": "score in the first test",
+        "i": "lead of the picked over the mean, in spreads",
+        "p": "share of the picked, for example 0.1",
+        "alpha": "threshold above which the picked lie, in spreads",
+        "phi": "height of the standard bell curve",
+        "delta": "mean change of the best, in points",
+        "P": "probability",
+        "Phi": "area under the standard bell curve up to this place",
+        "d": "spread of the difference between the two halves, in points",
+        "n": "number of those spoken to and of those not"
+      },
+      "sweet": {
+        "trick": "Praise comes after a good day, blame after a bad one. Both are moments after which things move to the middle on average by themselves. In 1000 drawn crowds like the one at the start, the best got worse on average and the worst better 998 times. And even if the blame costs everyone 3 points, the scolded stood better afterwards in 983 of 1000 crowds.",
+        "back": "That no cause is needed shows when one looks back. Pick the best by the second test, and they had been less good in the first: 61.6 instead of 67.1 points. Praise given after the first test cannot be to blame for that.",
+        "caption_back": "The same hundred people, picked twice. The filled circle is the test they were picked by; the broken line is the middle at 50.",
+        "lot": "What a word really does only a comparison shows: the lot divides the group, one half is spoken to, the other is not. Both move to the middle; the difference between them comes from the word, but for chance. For the same reason every test of a treatment needs a group to compare with.",
+        "galton": "Francis Galton described it in people’s heights. In 1886 he published a table of 928 grown children and their parents, with the women’s heights multiplied by 1.08 to match the men’s. Parents who measured 181.6 cm on average had children of 178.1 cm on average; with parents of 163.8 cm the children were 166.0 cm tall. The middle lay at 173.4 cm, and of the parents’ distance from it the children kept about two thirds. Galton called it “regression”.",
+        "caption_galton": "Each circle stands for all children of parents of one height, larger circles for more children. Solid, the line through all the children; broken, children as tall as their parents.",
+        "heights": "Heights are no test, and luck here means everything that the parents’ height does not tell. Even so, people do not all become equally tall. And it holds backwards too: the parents of very tall children are on average less tall than they are."
+      }
+    },
+    "checks": {
+      "cases": {
+        "regression": {
+          "tenth_back": {
+            "title": "A tenth of the way back: 100 becomes 98",
+            "setting": "Share of skill 90 %. The sum uses the source’s mean of 80; the page has 50.",
+            "reads": "Whoever is 20 points above the mean keeps nine tenths of that distance.",
+            "why": "Checks the heart of the model: the distance to the mean shrinks, the mean stays."
+          },
+          "guessing": {
+            "title": "Everybody only guesses: the best end up in the middle",
+            "setting": "1000 people, share of skill 0 %, the best tenth picked.",
+            "reads": "Without skill the first test says nothing about the second: the mean is what to expect.",
+            "why": "Checks the drawn crowd at one end of the slider. A hundred random scores do not hit 50 exactly, so some deviation is allowed."
+          },
+          "best_tenth": {
+            "title": "The best tenth lies at 67.55 points",
+            "setting": "The page’s starting values, worked out for a very large crowd.",
+            "reads": "The mean of a bell curve of which only the top tenth is left.",
+            "why": "Checks how far ahead the best are in the first test. How far they fall back depends on it."
+          },
+          "fifty": {
+            "title": "Fifty of a thousand: 10.3 points with nothing done",
+            "setting": "1000 people, share of skill 50 %, the lowest 5 % picked. The words have no effect.",
+            "reads": "Half of the distance that the lowest five per cent have from the mean.",
+            "why": "Checks the drawn crowd on the source’s example: a group gets better although the treatment is worthless. Fifty people scatter, so a large deviation is allowed.",
+            "step": "The source gives only the direction. The number follows from two of its statements: how far the outermost twentieth of a bell curve lies from the mean, and that the share r of that remains."
+          },
+          "children": {
+            "title": "Galton’s children: two thirds",
+            "setting": "The share of skill is set to two thirds, so that the crowd falls back as far as Galton’s children. The sum uses his table.",
+            "reads": "The slope of the line through the heights of 928 children over the mean height of their parents.",
+            "why": "Checks the copied table and the line. Galton read his fraction off smoothed figures, so the sum does not hit it exactly."
+          },
+          "parents": {
+            "title": "And read backwards: one third",
+            "setting": "The share of skill is set to one third. The sum uses Galton’s table.",
+            "reads": "The same table from the other side: the parents over the height of their children.",
+            "why": "Checks that the falling back goes both ways: the parents of tall children, too, are on average less tall than they are."
+          }
+        }
+      },
+      "symbols": {
+        "regression_E": "score to expect in the second test",
+        "regression_m": "mean of all scores",
+        "regression_r": "share of skill",
+        "regression_x": "score in the first test",
+        "regression_M": "mean of the best tenth",
+        "regression_sigma": "spread of the scores",
+        "regression_phi": "height of the standard bell curve",
+        "regression_alpha": "threshold: so many spreads above the mean the picked begin",
+        "regression_p": "share of the picked",
+        "regression_delta": "mean change from the first test to the second",
+        "regression_b": "slope: centimetres of the child per centimetre of the parents",
+        "regression_bp": "slope: centimetres of the parents per centimetre of the child",
+        "regression_n": "number of children in one cell of the table",
+        "regression_e": "mean height of the two parents",
+        "regression_k": "height of the grown child",
+        "regression_bar": "means over all children"
+      }
+    }
+  }
+}

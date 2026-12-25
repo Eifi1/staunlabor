@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "planetary": {
+      "parts": {
+        "sun": "sol",
+        "carrier": "portador",
+        "ring": "corona"
+      },
+      "at": {
+        "parts": "En el centro hay una rueda dentada, el sol. A su alrededor giran otras más pequeñas, los planetas, todas en un mismo portador. Por fuera las rodea una corona con los dientes hacia dentro. Todo está siempre engranado.",
+        "play": "Sujete una de las tres piezas (sol, portador o corona), mueva otra y mire qué hace la tercera. Las marcas redondas empiezan todas arriba.",
+        "real": "En un buje sencillo de tres marchas, el sol está fijo en el eje de la bicicleta. Cambiar de marcha solo cambia qué pieza gira el piñón y cuál arrastra la rueda."
+      },
+      "view_gear": "El engranaje planetario de frente, con un contador para la entrada y otro para la salida",
+      "view_ways": "Los seis caminos por el mismo engranaje y la rapidez de la salida en cada uno",
+      "view_roll": "Un planeta entre el sol y la corona: la rapidez de su pie, su centro y su cabeza",
+      "play": {
+        "title": "Sujetar, mover, contar",
+        "hint": "Elija una marcha del buje o decida usted qué queda fijo, qué mueve y qué sale. «1 vuelta» gira la entrada exactamente una vez.",
+        "once": "1 vuelta",
+        "hub": "Buje",
+        "gears": {
+          "low": "1.ª",
+          "middle": "2.ª",
+          "high": "3.ª"
+        },
+        "held": "Fijo",
+        "driver": "Entrada",
+        "output": "Salida",
+        "sun": "Dientes del sol",
+        "sun_hint": "Al empezar, 20. Cuanto mayor es el sol frente a los planetas, más separadas quedan las marchas del buje.",
+        "planet": "Dientes de un planeta",
+        "planet_hint": "La corona crece con él: tiene tantos dientes como el sol y dos planetas juntos.",
+        "planets": "Planetas",
+        "planets_hint": "Tantos como quepan uno junto a otro. Su número no influye en las velocidades.",
+        "rpm": "Velocidad de la entrada",
+        "rpm_unit": "rpm",
+        "ratio": "Salida por vuelta de la entrada",
+        "torque": "Par en la salida",
+        "hold": "Par para sujetar la pieza fija",
+        "no_hold": "nada que sujetar",
+        "with_driver": "en el sentido de la entrada",
+        "against_driver": "contra la entrada",
+        "ring": "Dientes de la corona",
+        "spin": "Planeta sobre sí mismo, visto desde el portador",
+        "out_rpm": "Velocidad de la salida",
+        "turned": "{{turns}} vueltas",
+        "caption": "El engranaje de frente, con los dientes simplificados. También se ve lo que sujeta la pieza fija: el eje cuadrado en el sol, dos tacos en la corona o un tirante en el portador. A la derecha, dos agujas cuentan las vueltas.",
+        "status": {
+          "roles": "Fijo: {{held}}, entrada: {{driver}}, salida: {{output}}.",
+          "direct": "Uno a uno, sin pasar por el engranaje: las ruedas solo giran en vacío.",
+          "on_slow": "Por cada vuelta de la entrada, la salida da {{turns}} en el mismo sentido: más lenta, pero, sin contar el rozamiento, con {{torque}} veces el par.",
+          "on_fast": "Por cada vuelta de la entrada, la salida da {{turns}} en el mismo sentido: más rápida, pero, sin contar el rozamiento, solo con {{torque}} veces el par.",
+          "back_slow": "Por cada vuelta de la entrada, la salida da {{turns}} hacia atrás: más lenta, pero, sin contar el rozamiento, con {{torque}} veces el par.",
+          "back_fast": "Por cada vuelta de la entrada, la salida da {{turns}} hacia atrás: más rápida, pero, sin contar el rozamiento, solo con {{torque}} veces el par.",
+          "uneven": "Aquí {{n}} planetas no quedan repartidos del todo por igual: {{places}} sitios posibles no se pueden dividir entre {{n}}."
+        }
+      },
+      "ways": {
+        "slower": "más lento",
+        "faster": "más rápido",
+        "caption": "El mismo engranaje, seis caminos: a la izquierda lo que está fijo, luego entrada → salida. El número dice cuántas vueltas da la salida por cada vuelta de la entrada; el signo menos significa hacia atrás. El marco señala su elección; en 2.ª no lo hay, porque esa marcha no pasa por el engranaje."
+      },
+      "sweet": {
+        "trick": "Un planeta rueda como una rueda en la carretera. Si el sol es la carretera y está quieto, la cabeza del planeta se mueve el doble de rápido que su centro. El centro arrastra el portador; la cabeza, la corona: dos piezas van a distinta velocidad aunque todo esté engranado.",
+        "numbers": "Con las ruedas del comienzo: cuando el portador da una vuelta, el centro del planeta recorre 40 dientes y su cabeza, por tanto, 80. La corona tiene 60 dientes y por eso da 1,33 vueltas: la 3.ª marcha. Si se intercambian entrada y salida, resulta 0,75: la 1.ª. La 2.ª no pasa por el engranaje.",
+        "caption": "El planeta entre la corona (arriba) y el sol (abajo), ambos extendidos en plano, con sus ajustes. Las flechas muestran cuánto se mueve cada punto por vuelta de la entrada: dientes por vueltas. El centro queda siempre justo entre la cabeza y el pie.",
+        "held": "Cambiar de marcha no es aquí deslizar otras ruedas dentadas. Es sujetar, mover y arrastrar otras piezas. Si se sujeta la corona en vez del sol, el mismo engranaje gira la salida a un cuarto; si se sujeta el portador, va hacia atrás."
+      },
+      "model": {
+        "intro": "Donde dos ruedas dentadas engranan, sus dientes se mueven igual de rápido. Un planeta engrana en dos sitios: por dentro con el sol, por fuera con la corona. De ahí sale una sola relación entre las tres velocidades, la ecuación de Willis.",
+        "relation": "La velocidad del sol y la de la corona, cada una ponderada con su número de dientes, dan juntas la del portador. Conocidas dos velocidades, la tercera queda fijada; por eso hacen falta una pieza fija y otra movida.",
+        "sun_held": "Con el sol quieto, el portador gira más despacio que la corona. Con 20 y 60 dientes son 0,75 o, al revés, 1,33: la 1.ª y la 3.ª marcha.",
+        "others": "Con el sol fijo, la marcha rápida queda siempre entre 1 y 2, sea cual sea el tamaño de las ruedas. Con la corona quieta y el sol como entrada, el portador da 0,25 vueltas con las ruedas del comienzo. Con el portador quieto, el sol y la corona giran en sentidos contrarios, la corona a un tercio. Las tres marchas de un buje sencillo de tres velocidades no necesitan estos dos casos.",
+        "middle": "En 2.ª el piñón gira la corona, y la propia corona arrastra la rueda. Los planetas y el portador siguen girando, pero no transmiten nada.",
+        "teeth": "Entre el sol y la corona cabe justo un planeta a cada lado. Con dientes del mismo tamaño, la corona tiene, pues, tantos dientes como el sol y dos planetas.",
+        "real_teeth": "Los 20, 20 y 60 dientes del comienzo son una elección: dan el 3 a 4 de los bujes sencillos de tres marchas. Los bujes reales se apartan de la regla: el SW de Sturmey-Archer tiene 20 y 52 dientes, a los que corresponden planetas de 16; se hicieron de 15, con la forma del diente adaptada. Para las velocidades solo cuentan el sol y la corona.",
+        "even": "Un planeta solo entra donde el sol y la corona le ofrecen un hueco a la vez. Hay tantos sitios así como dientes suman el sol y la corona. Por eso n planetas solo quedan repartidos por igual si ese número se puede dividir entre n.",
+        "even_numbers": "Al empezar hay 80 sitios: 4 o 5 planetas quedan repartidos por igual, 3 no del todo; la página los pone entonces en los sitios más cercanos. Un sexto no cabría.",
+        "torque": "Sin rozamiento sale tanta potencia como entra: si la salida gira más despacio, tiene más par en la misma medida. La diferencia entre salida y entrada la debe soportar la pieza fija.",
+        "torque_numbers": "En 1.ª la rueda recibe 1,33 veces el par del piñón, y un tercio del par del piñón intenta girar el eje hacia atrás. En 3.ª recibe 0,75 veces, y un cuarto del par del piñón intenta arrastrar el eje hacia delante. Por eso el eje de un cambio de buje debe ir asegurado para que no gire; solo en la marcha directa no nota nada."
+      },
+      "computed": {
+        "system": "El modelo es una sola ecuación lineal: tres velocidades, cada una con un peso, y suma cero. La pieza fija desaparece, y la relación entre las otras dos es la de sus pesos.",
+        "weights": "La relación es el peso de la entrada dividido entre el de la salida, con signo menos. Como solo el portador tiene peso negativo, el engranaje va hacia atrás justo cuando el portador está fijo. El ángulo de la salida sigue al de la entrada en la misma proporción.",
+        "drawing": "Nada se simula paso a paso: del ángulo de la entrada salen todos los demás. El ángulo inicial de cada rueda se calcula con los números de dientes para que en cada contacto un diente quede en un hueco.",
+        "left_out": "Se deja fuera: el rozamiento y toda pérdida; la holgura entre los dientes; su forma real, aquí son simples cuñas; los trinquetes, el embrague y la rueda libre que unen las piezas en un buje real; los bujes de más de tres marchas, con planetas escalonados o varios engranajes así seguidos.",
+        "gears": "La forma real de los dientes tiene su propia página:"
+      },
+      "symbols": {
+        "N": "dientes del sol y de la corona",
+        "omega": "velocidades del sol, la corona y el portador",
+        "low": "portador por vuelta de la corona: 1.ª marcha",
+        "high": "corona por vuelta del portador: 3.ª marcha",
+        "Np": "dientes de un planeta",
+        "n": "número de planetas",
+        "Z": "los números enteros",
+        "Tin": "par de la entrada",
+        "Tout": "par en la salida",
+        "Theld": "par que sujeta la pieza fija; negativo: contra la entrada",
+        "i": "vueltas de la salida por vuelta de la entrada",
+        "w": "pesos del sol, el portador y la corona",
+        "winout": "pesos de la entrada y de la salida",
+        "phi": "ángulos girados por la entrada y la salida"
+      }
+    },
+    "checks": {
+      "cases": {
+        "planetary": {
+          "low": {
+            "title": "Primera marcha: 3 vueltas por cada 4",
+            "setting": "Sol fijo, la corona mueve, el portador arrastra la rueda; 20, 20 y 60 dientes.",
+            "reads": "En la marcha corta el piñón mueve la corona y el portador mueve el buje: la rueda da 3 vueltas por cada 4 del piñón, un 25 % más lenta. Algunos modelos tienen otras relaciones.",
+            "why": "Comprueba la marcha lenta de la página con la descripción de la fuente: 3/4 = 0,75, con los dientes 60/(20 + 60)."
+          },
+          "high": {
+            "title": "Tercera marcha: 4 vueltas por cada 3",
+            "setting": "Sol fijo, el portador mueve, la corona arrastra la rueda; 20, 20 y 60 dientes.",
+            "reads": "En la marcha larga el piñón mueve el portador y la corona mueve el buje: da 4 vueltas por cada 3 del piñón, un 33 % más rápido.",
+            "why": "Comprueba la marcha rápida de la página con la descripción de la fuente: 4/3 = 1,3333, con los dientes (20 + 60)/60."
+          },
+          "super_wide": {
+            "title": "El buje SW: un 38,4 % más rápido",
+            "setting": "La 3.ª del Sturmey-Archer SW: sol de 20, corona de 52 dientes, tres planetas; la página les da 16 dientes.",
+            "reads": "Frente al 25 % y al 33,33 % del AW, el SW tenía un escalonado algo más amplio: un 27,7 % más lento en primera y un 38,4 % más rápido en tercera. Su corona tiene 52 dientes; su sol, 20.",
+            "why": "Comprueba la fórmula en un buje real con otros dientes. De los dientes sale 72/52 = 1,3846; la fuente da tres cifras, 1,384."
+          },
+          "ring_held": {
+            "title": "Corona fija: 0,3",
+            "setting": "Corona fija, el sol mueve, el portador es la salida; 24, 16 y 56 dientes.",
+            "reads": "Con la corona quieta y el sol como entrada, la salida es el portador, en la relación Ns/(Ns + Nr). Un engranaje así no puede dar una menor.",
+            "why": "Comprueba el caso de la corona fija. A mano: 24/(24 + 56) = 0,3."
+          },
+          "backwards": {
+            "title": "Portador fijo: hacia atrás",
+            "setting": "Portador fijo, el sol mueve, la corona es la salida; 24, 16 y 56 dientes.",
+            "reads": "Con el portador bloqueado, una vuelta del sol da −Ns/Nr vueltas de la corona.",
+            "why": "Comprueba el valor y el sentido. A mano: −24/56 = −0,4286; un signo menos olvidado se notaría aquí."
+          },
+          "axle": {
+            "title": "Lo que aguanta el eje: un tercio",
+            "setting": "La 1.ª marcha de la página: sol fijo, la corona mueve.",
+            "reads": "Los pares que actúan desde fuera sobre el sol y la corona son como sus números de dientes: τs = τr·Ns/Nr. El eje de un cambio de buje soporta par en todas las marchas menos la directa y debe asegurarse para que no gire.",
+            "why": "Comprueba el par en la pieza fija. A mano: 20/60 = 0,3333 del de la entrada; la página lo calcula con la diferencia entre salida y entrada.",
+            "step": "La fuente da la relación entre los pares. Aquí mueve la corona, así que τr es el par de la entrada, y el sol fijo debe sujetarse con τs: por cada 1 en la entrada, 20/60."
+          }
+        }
+      },
+      "symbols": {
+        "planetary_i": "vueltas de la salida por vuelta de la entrada",
+        "planetary_Ns": "dientes del sol",
+        "planetary_Nr": "dientes de la corona",
+        "planetary_ts": "par que sujeta el sol",
+        "planetary_tr": "par en la corona, la entrada"
+      }
+    }
+  }
+}

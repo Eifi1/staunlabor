@@ -1,0 +1,143 @@
+{
+  "experiments": {
+    "buffer": {
+      "at": {
+        "glasses": "Három pohár, mindegyikben egy liter, testmelegen. Az elsőben tiszta víz van. A másik kettőben hidrogén-karbonát van feloldva, annyi, mint a vérben. Ez megköti a savat, és közben szén-dioxid keletkezik. Az ilyen keveréket puffernek hívják.",
+        "drip": "Csepegtesse mindháromba ugyanazt a savat. A víz egyetlen csepptől savas lesz. A fedeles pohár tovább bírja, a tüdős a legtovább: onnan a szén-dioxid elszökik, ahogy kilégzéskor.",
+        "model": "Hogy valami mennyire savas, azt a pH mondja meg: minél alacsonyabb, annál savasabb. Testmelegben a víz 6,81-nél semleges, az alatt savas. A vér pH-ja rendesen 7,35 és 7,45 közötti. A poharakat számítjuk, és csak ez az egy puffer van bennük; az igazi vérben van más is."
+      },
+      "view_scene": "Három pohár, mindegyik egy cseppentő alatt: víz, egy puffer fedél alatt és ugyanaz tüdővel, mindegyik a pH-ja színében; alatta a három pH a cseppek szerint",
+      "view_trick": "Mennyi savat vesz fel egy liter pH-egységenként, a pH szerint: fedéllel domb 6,1-nél, tüdővel emelkedő görbe",
+      "scene": {
+        "water": "Víz",
+        "lid": "fedéllel",
+        "lungs": "tüdővel"
+      },
+      "chart": {
+        "neutral": "semleges",
+        "axis": "csepp sav"
+      },
+      "trick": {
+        "axis_acid": "mmol sav literenként és pH-egységenként",
+        "blood": "vér",
+        "lid": "fedéllel",
+        "lungs": "tüdővel",
+        "caption": "Ennyi savat vesz fel egy liter, egy egész pH-egységre számítva. A pontok: a vér 7,40-es pH-n, tüdő nélkül és tüdővel. Szaggatva 6,1-nél: ott a legerősebb a puffer a fedél alatt."
+      },
+      "play": {
+        "title": "Cseppről cseppre",
+        "hint": "Csepegtesse a savat, mindhárom pohárba ugyanannyit. Azután állítson a légzésen, és nézze meg, melyik pohár válaszol rá.",
+        "one": "+1 csepp",
+        "sprint": "Sprint után",
+        "caption": "Minden jel egy millimol egy literben: fehér a hidrogén-karbonát, sötét a szén-dioxid, plusz a szabad sav. A szín a pH-t mutatja: piros savas, zöld semleges, kék a fölött.",
+        "drops": "Savcseppek",
+        "drops_hint": "Minden csepp 0,05 mmol savat visz a literbe: 0,05 mL 1 mol/L-es savat.",
+        "breath": "Szén-dioxid a vérben",
+        "breath_hint": "A nyomása higanymilliméterben. Nyugodt légzésnél mintegy 40. A gyors légzés csökkenti, a visszatartott lélegzet növeli. A fedelet 40-nél zárták le.",
+        "status": {
+          "start": "Még nincs sav. A víz semleges, pH {{water}}; a két puffer itt áll: {{lid}}.",
+          "breath": "Még nincs sav, a tüdős pohár mégis más pH-n áll: {{lungs}} a {{lid}} helyett. Ezt egyedül a légzés teszi.",
+          "neither": "Cseppek: {{n}}. A víz savas, pH {{water}}. A pufferek még nem: fedéllel {{lid}}, tüdővel {{lungs}}.",
+          "lid": "Cseppek: {{n}}. A fedél alatt már savas, pH {{lid}}; ehhez {{lid_drop}} csepp kellett. Tüdővel a pH még {{lungs}}; ott {{lungs_drop}} csepp kellene hozzá.",
+          "both": "Cseppek: {{n}}. Most már tüdővel is savas, ehhez {{lungs_drop}} csepp kellett: pH {{lungs}}, fedéllel {{lid}}.",
+          "spent": "Cseppek: {{n}}. A hidrogén-karbonát elfogyott, és mindhárom savas: víz {{water}}, fedéllel {{lid}}, tüdővel {{lungs}}."
+        },
+        "acid_tile": "Sav minden pohárban",
+        "bicarbonate_tile": "Maradék hidrogén-karbonát, tüdővel",
+        "dioxide_tile": "Szén-dioxid a fedél alatt",
+        "hydrogen_tile": "Hidrogénionok, tüdővel",
+        "lid_tile": "Sav pH-egységenként, fedéllel",
+        "lungs_tile": "Sav pH-egységenként, tüdővel"
+      },
+      "model": {
+        "intro": "A sav hidrogénionokat ad le, H⁺-t. Tiszta vízben ezek szabadon maradnak, és már kevés is savassá teszi. A hidrogén-karbonát, HCO₃⁻, megköti őket: víz és szén-dioxid, CO₂ lesz belőlük. A pH ekkor csak attól függ, mennyi van a kettőből.",
+        "ph": "A pH a hidrogén-karbonát és az oldott szén-dioxid arányát követi. Tízszer annyi hidrogén-karbonát 1-gyel emeli. Hogy mennyi szén-dioxid van feloldva, azt a nyomása szabja meg.",
+        "ph_numbers": "A vérben 24 mmol/L hidrogén-karbonát van. 40 Hgmm-nél 1,2 mmol/L szén-dioxid van feloldva. Az arány 20 az 1-hez, a pH 7,40.",
+        "lid": "Fedéllel: minden millimol sav fent elvesz egy hidrogén-karbonátot, és lent hozzáad egy szén-dioxidot.",
+        "lid_numbers": "100 csepp, 5 mmol/L után még 19 mmol/L hidrogén-karbonát van, és már 6,2 mmol/L szén-dioxid: pH 6,59. A semleges pont alá az 59. cseppel esik a pH.",
+        "lungs": "Tüdővel: fent a sav ugyanannyit vesz el. Lent nem változik semmi, mert az új szén-dioxidot kilélegezzük.",
+        "lungs_numbers": "200 csepp után ez a pohár még 7,17-en áll, és csak a 357. cseppnél semleges. 480 után a hidrogén-karbonát elfogyott, és a pH lezuhan. A légzés egymaga is eltolja a pH-t: fele nyomásnál 7,70-re, kétszeresnél 7,10-re.",
+        "capacity": "A pufferkapacitás azt mondja meg, mennyi savat vesz fel egy liter, egy egész pH-egységre számítva. Fedéllel ott a legnagyobb, ahol h egyenlő K-val, vagyis 6,1-es pH-n. Tüdővel csak az számít, mennyi hidrogén-karbonát maradt.",
+        "capacity_numbers": "7,40-es pH-n ez fedéllel 2,6 mmol/L, tüdővel 55 mmol/L. 6,65-ös pH alatt a fedél volna előnyben, mert ott tüdővel a 24 mmol/L hidrogén-karbonátból már csak 4 marad.",
+        "sprint": "A „Sprint után” 273 cseppet és 31,4 Hgmm-t állít be. A nyomás mért érték; a savat, 13,7 mmol/L-t, úgy választottuk, hogy a mért 7,14-es pH jöjjön ki. Ugyanez a sav a vizet 1,86-ra, a fedeles poharat 5,94-re viszi. 40 Hgmm-nél, vagyis az utána következő erősebb légzés nélkül, tüdővel 7,04 volna. A vérben a laktát legfeljebb 16,4 mmol/L-re emelkedett. Ha ez mind sav volna, a modell 7,01-et adna: a test többet kibír, mint ez a pohár.",
+        "proteins": "Az igazi vérben ugyanis más pufferek is vannak, mindenekelőtt a hemoglobin. Egy vérmintában ezek végzik a munka nagyját: a teljes vér ott 31–38 mmol/L-t vesz fel pH-egységenként. A hidrogén-karbonátot a légzés teszi ilyen erőssé. A vese órák vagy napok alatt igazít tovább."
+      },
+      "computed": {
+        "system": "Itt nem időlépésekben számolunk. Minden cseppszámhoz minden pohárnál egy egyenlet tartozik h = [H⁺]-ra. Akkor is érvényes, amikor a hidrogén-karbonát már elfogyott, ahol a fenti képletek csődöt mondanak.",
+        "charges": "A töltések kiegyenlítik egymást, mind ugyanabban a mértékegységben. Balra az áll, ami a nátriumból a sav levonása után marad, és a H⁺; jobbra a hidrogén-karbonát és a víz OH⁻-ja. Fedéllel (1) a hidrogén-karbonát és a szén-dioxid összege marad változatlan, tüdővel (2) a szén-dioxid.",
+        "solved": "Tüdővel ez másodfokú egyenlet, ahogy a vízben is, ahol nincs hidrogén-karbonát. Fedéllel a megoldást 56-szori felezéssel találjuk meg. A víz ionszorzatát 37 °C-on, 10⁻¹³·⁶², a táblázat 30 és 40 °C-os értékei között olvastuk le.",
+        "left_out": "Kimaradtak a vér többi pufferei, a vese, valamint az idő, amelyet a keveredés és a légzés igényel. Savra a test magától erősebben lélegzik; itt Ön állítja be a légzést. Kimaradt a cseppekkel érkező víz is, 600 után 3%, és a karbonát, a hidrogén-karbonát kevesebb mint századrésze."
+      },
+      "sweet": {
+        "trick": "Ha egy millimol sav kerül a literbe, 24 mmol hidrogén-karbonátból 23 marad, majdnem ugyanannyi. A szén-dioxid viszont a fedél alatt 1,2-ről 2,2 mmol-ra nő. A pH a kettő arányát követi, és 7,40-ről 7,12-re esik. A tüdő kilélegzi az új szén-dioxidot. Marad az 1,2 mmol, és a pH csak 7,38-ra esik.",
+        "numbers": "A fedél alatt ez rosszul választott puffer volna: 6,1-es pH-n a legerősebb, és a vér ettől 1,3 egységre van. A tüdővel 7,40-es pH-n 21-szer annyi savat vesz fel.",
+        "body": "Sprint után a vér tehát savasabb lesz, de nem savas. 13 férfi egy percig teljes erővel kerékpározott; tíz perccel később a pH átlagosan 7,14-re esett. Ez jóval kevesebb a szokásosnál, de még a semleges fölött van. A tüdő is segített: a szén-dioxid nyomása addigra 31 Hgmm-re csökkent."
+      },
+      "symbols": {
+        "pH": "annak mértéke, mennyire savas valami: minél alacsonyabb, annál savasabb",
+        "B": "hidrogén-karbonát; 1-es index fedéllel, 2-es tüdővel",
+        "C": "oldott szén-dioxid",
+        "s": "mennyi szén-dioxid oldódik nyomásegységenként, 0,03",
+        "p": "a szén-dioxid nyomása, amelyet a tüdő tart",
+        "p0": "a szén-dioxid nyomása a fedél lezárásakor, 40",
+        "c0": "hidrogén-karbonát kezdetben, 24",
+        "a": "hozzáadott sav",
+        "beta": "pufferkapacitás, sav pH-egységenként; 1 fedéllel, 2 tüdővel",
+        "T": "hidrogén-karbonát és szén-dioxid együtt, 25,2",
+        "K": "az oldott szén-dioxid disszociációs állandója, 10⁻⁶·¹",
+        "h": "a hidrogénionok koncentrációja",
+        "Kw": "a víz ionszorzata 37 °C-on"
+      }
+    },
+    "checks": {
+      "cases": {
+        "buffer": {
+          "blood": {
+            "title": "Vér nyugalomban: pH 7,40",
+            "setting": "Nincs sav, 40 Hgmm szén-dioxid.",
+            "reads": "Wikipédia: a pH 6,1 plusz a hidrogén-karbonát és a szén-dioxid arányának tízes alapú logaritmusa; ez utóbbiból 0,03 mmol/L oldódik Hgmm-enként. 24 az 1,2-hez annyi, mint 20 az 1-hez.",
+            "why": "Azt ellenőrzi, hogy a puffer a vér pH-ján áll-e. A képlet kihagyja a víz saját ionjait; ez csak az ötödik tizedesjegyben látszik."
+          },
+          "lid": {
+            "title": "100 csepp a fedél alatt: pH 6,59",
+            "setting": "100 csepp, 5 mmol/L sav; a fedeles pohár.",
+            "reads": "A Wikipédia a pH képletét adja, az OpenStax a reakciót: a hidrogén-karbonát megköti a savat, és szén-dioxid keletkezik.",
+            "why": "Azt a poharat ellenőrzi, amelyből semmi sem szökik el.",
+            "step": "Minden millimol sav egy millimol hidrogén-karbonátból egy millimol szén-dioxidot csinál. 24-ből és 1,2-ből 19 és 6,2 mmol/L lesz."
+          },
+          "lungs": {
+            "title": "200 csepp tüdővel: pH 7,17",
+            "setting": "200 csepp, 10 mmol/L sav, 40 Hgmm; a tüdős pohár.",
+            "reads": "A Wikipédia a pH képletét adja. OpenStax: a tüdő a kilégzéssel szabályozza, mennyi szén-dioxid van a vérben.",
+            "why": "Azt a poharat ellenőrzi, amelyből a szén-dioxid elszökik. Kétszer annyi sav, mint az előző esetben, és a pH mégis magasabb marad.",
+            "step": "A hidrogén-karbonát 24-ről 14 mmol/L-re csökken. A szén-dioxid 1,2 marad, mert a nyomását tartják."
+          },
+          "capacity_lid": {
+            "title": "Pufferkapacitás fedéllel: 2,6 mmol/L",
+            "setting": "Nincs sav; a fedeles pohár 7,40-es pH-n.",
+            "reads": "Wikipédia, Van Slyke nyomán: 2,303-szor a puffer mennyisége, szorozva K·h/(K + h)²-tel. 20 az 1-hez aránynál a tört 20/21². Bellelli egy vérminta hidrogén-karbonátjára 2,5-öt ad meg.",
+            "why": "Azt ellenőrzi, milyen gyenge a puffer tüdő nélkül. Az oldal a víz ionjait is számolja, ez mintegy egy ezred."
+          },
+          "capacity_lungs": {
+            "title": "Pufferkapacitás tüdővel: 55 mmol/L",
+            "setting": "Nincs sav, 40 Hgmm; a tüdős pohár.",
+            "reads": "Wikipédia: a pufferkapacitás a pH változására eső sav. OpenStax: a kilégzés szabályozza a szén-dioxidot.",
+            "why": "A 21-szeres erősítést ellenőrzi, amelyet a tüdő ad.",
+            "step": "Ha a szén-dioxid nem változik, pH = állandó + log₁₀(c₀ − a). Ezt a szerint deriválva és megfordítva ln 10 · (c₀ − a) adódik, kezdetben 2,303 · 24."
+          },
+          "sprint": {
+            "title": "Igazi sprint után: 74 nmol/L",
+            "setting": "328 csepp, 16,4 mmol/L sav, 31,4 Hgmm; a tüdős pohár.",
+            "reads": "Merrells és társai 13 férfinál, tíz perccel egy egyperces sprint után, átlagosan 7,14-es pH-t, 74 nmol/L hidrogéniont és 31,4 Hgmm-t mértek, a laktátból pedig legfeljebb 16,4 mmol/L-t.",
+            "why": "A modellt a testtel veti össze. Ha az összes laktátot savnak vesszük, az oldal 74 helyett 98 nmol/L hidrogéniont számol, egyharmaddal többet: hiányzik belőle a hemoglobin, és nem kell minden savnak a vérben lennie. A mért ionok szórása mintegy egyhatod."
+          }
+        }
+      },
+      "symbols": {
+        "buffer_pH": "annak mértéke, mennyire savas valami",
+        "buffer_beta": "pufferkapacitás, sav literenként és pH-egységenként",
+        "buffer_H": "a hidrogénionok koncentrációja"
+      }
+    }
+  }
+}

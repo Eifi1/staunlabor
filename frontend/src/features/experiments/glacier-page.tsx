@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/glacier";
 import { ExhibitFrame } from "./exhibit-frame";
 import { GlacierComputed, GlacierModel, GlacierTrick } from "./glacier-sections";
 import { SideView, TopView } from "./glacier-views";
@@ -66,6 +67,7 @@ export function GlacierPage() {
   return (
     <ExhibitFrame
       exhibit="glacier"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.glacier.at.solid")}</p>

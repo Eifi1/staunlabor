@@ -1,0 +1,214 @@
+{
+  "experiments": {
+    "hamming": {
+      "at": {
+        "circles": "Egy táblán három egymásba nyúló kör áll, bennük hét kártya 0-val vagy 1-gyel. Négy közülük az üzenet, a másik három ellenőrző bit: mindegyik gondoskodik róla, hogy a körében páros számú 1-es legyen.",
+        "flip": "Valaki megfordít egy kártyát, amíg Ön félrenéz, ahogy egy vonal átfordít egy bitet. A most páratlan körök a kártyára mutatnak, és azt visszafordítják. Két megfordított kártyánál a körök tévútra vezetnek.",
+        "history": "Richard Hamminget a Bell Labsnél bosszantották a jelfogós számítógépek, amelyek éjjel és hétvégén minden észlelt hibánál félbehagyták a munkájukat. 1950-ben közzétett egy kódot, amely maga találja meg a hibát."
+      },
+      "view_venn": "A hét bit a három ellenőrző körben",
+      "view_word": "A szó elküldve, megérkezve és kijavítva",
+      "view_trick": "Melyik hely melyik körben van, táblázatként",
+      "view_line": "A szöveg elküldve, védelem nélkül és Hamming-kóddal megérkezve",
+      "view_chart": "Annak esélye, hogy négy bit hibátlanul érkezik, a zaj függvényében",
+      "bit": "Bit a(z) {{position}}. helyen ({{role}}): {{bit}}",
+      "venn": {
+        "even": "Kör {{check}}: páros",
+        "odd": "Kör {{check}}: páratlan",
+        "extra": "mind a nyolc: {{parity}}",
+        "even_short": "páros",
+        "odd_short": "páratlan"
+      },
+      "word": {
+        "sent": "elküldve",
+        "received": "megérkezve",
+        "mended": "kijavítva",
+        "names": "Ellenőrző szám {{binary}} → hely: {{position}}",
+        "none": "Ellenőrző szám 000: nincs hely",
+        "refused": "Ellenőrző szám {{binary}}, mind a nyolc páros: elvetve",
+        "message": "Üzenet {{bits}} {{mark}}",
+        "no_message": "nincs üzenet",
+        "caption": "A szó egy sorban, minden oszlop fölött a helye tízes és kettes számrendszerben: ahogy elküldték, ahogy megérkezett (átfordítva: piros keret) és ahogy kijavították (a gyűrű: a visszafordított hely). Alatta az ellenőrző szám és a 3., 5., 6. és 7. helyről kiolvasott üzenet."
+      },
+      "play": {
+        "title": "Küldés, átfordítás, javítás",
+        "hint": "Koppintson egy bitre, és átfordul, mintha a vonal elrontotta volna. A páratlanná váló körök megadják a helyet, és a vevő visszafordítja. Próbálja ki kettővel.",
+        "unflip": "Mind vissza",
+        "caption": "A három ellenőrző kör a hét hellyel: az 1., 2. és 4. ellenőrző bit (színezve) egyedül a saját körében, a d₁–d₄ üzenet a 3., 5., 6. és 7. helyen, ahol a körök egymásba nyúlnak. Piros keret: átfordított bit; szaggatott: páratlan kör; a gyűrű: a hely, amelyet a vevő visszafordít.",
+        "message": "Üzenet (d₁ d₂ d₃ d₄)",
+        "message_bit": "Üzenetbit d{{i}}: {{bit}}",
+        "message_hint": "Koppintson az üzenet egy bitjére a módosításához. A Wikipédia 1011-gyel számol, Hamming 1100-zal.",
+        "extra": "Nyolcadik bit küldése",
+        "extra_hint": "Mind a nyolcat párossá teszi. Két átfordított bitet így észlel a vevő, de nem javít ki.",
+        "status": {
+          "clean": "Minden kör páros: az üzenet úgy érkezik, ahogy elküldték. Koppintson egy bitre az átfordításához.",
+          "mended": "A páratlan körök kiadják: {{binary}}, vagyis a(z) {{position}}. hely. A vevő visszafordítja, és az üzenet újra helyes.",
+          "mended_extra": "Minden kör páros, de mind a nyolc együtt páratlan: maga a nyolcadik bit fordult át. Az üzenet helyes.",
+          "unseen": "Átfordítva: {{flips}}. Mégis minden kör páros: a hiba észrevétlen marad, és az üzenet hibásan érkezik.",
+          "wrong": "Átfordítva: {{flips}}. A körök kiadják: {{binary}}, vagyis a(z) {{position}}. hely. A vevő azt fordítja át, és utána hibás bitek száma: {{wrong}}.",
+          "refused": "Átfordítva: {{flips}}. A körök kiadják: {{binary}}, de mind a nyolc együtt páros: páros számú hiba, legalább kettő. A vevő semmit sem javít, és elveti a blokkot."
+        },
+        "flips_tile": "Átfordított bitek",
+        "syndrome_tile": "Ellenőrző szám",
+        "syndrome_note": "binárisan {{binary}}",
+        "wrong_tile": "Hibás javítás után",
+        "rate_tile": "Az üzenet aránya"
+      },
+      "line": {
+        "title": "Szöveg egy zajos vonalon át",
+        "hint": "Írjon egy szöveget. Kétszer megy át ugyanazon a vonalon: védelem nélkül és Hamming-blokkokban. Több zaj több bitet fordít át; az „Új zaj” újrasorsolja a véletlen számokat.",
+        "again": "Új zaj",
+        "sample": "Szia! Egy hiba, amely elárulja magát.",
+        "text": "Szöveg",
+        "text_hint": "UTF-8-ként küldve, minden bájt két négybites blokként; legfeljebb {{most}} bájt.",
+        "noise": "Zaj: átfordított bitek",
+        "noise_hint": "Milyen gyakran fordít át a vonal egy bitet, mindegyiket külön. MacKay 10 %-kal számol.",
+        "rows": {
+          "sent": "elküldve",
+          "bare": "védelem nélkül",
+          "coded": "Hamming-kóddal"
+        },
+        "caption": "A szöveg, mezőnként egy karakter: ahogy elküldték, ahogy védelem nélkül megérkezik, és ahogy Hamming (7, 4) kóddal, kijavítva érkezik. Piros alapon: hibás bájtú karakter; „�”: karaktert nem alkotó bájtok; „·”: vezérlőkarakter.",
+        "status": "Védelem nélkül hibásan érkezik: {{bare}} / {{n}} karakter; Hamming-kóddal: {{coded}}, és a vevő kijavított blokkjai: {{mended}}.",
+        "status_empty": "Írjon egy szöveget, hogy elküldje.",
+        "bare_flips_tile": "Átfordítva védelem nélkül",
+        "coded_flips_tile": "Átfordítva Hamming-kóddal",
+        "of_bits": "összesen {{bits}} bitből",
+        "bare_block_tile": "4 bit hibátlan",
+        "coded_block_tile": "(7, 4) blokk hibátlan"
+      },
+      "chart": {
+        "caption": "Annak esélye, hogy az üzenet egy blokkjának négy bitje hibátlanul érkezik, a zaj függvényében 20 %-ig: védelem nélkül, hétbites Hamming-blokkokban, és a nyolcadik bittel hibátlanul vagy legalább hibásként felismerve (szaggatott). A függőleges vonal: a beállított zaj.",
+        "bare": "védelem nélkül",
+        "coded": "Hamming (7, 4)",
+        "extra": "(8, 4): hibátlan vagy felismert",
+        "axis_noise": "Zaj, %",
+        "axis_right": "hibátlan, %"
+      },
+      "trick": {
+        "check": "Kör {{check}}",
+        "odd": "Kör {{check}}: páratlan",
+        "named": "Hely {{position}} = {{binary}}: épp a hozzá tartozó körök válnak páratlanná",
+        "none": "Fordítson át fent egy bitet: az oszlopa megmutatja, mely körök válnak páratlanná.",
+        "caption": "Minden helynek egy oszlop, minden körnek egy sor, a 4-es kör felül: 1 ott, ahol a kör tartalmazza a helyet. Felülről olvasva minden oszlop a helye sorszáma kettes számrendszerben; nincs két egyforma, és egyik sem 000. Bekeretezve: a hely, amelyet a fenti ellenőrző szám megnevez."
+      },
+      "sweet": {
+        "trick": "A trükk: minden hely a körök más-más választékában fekszik, éppen azokban, amelyeket a sorszáma kettes számrendszerbeli 1-esei jelölnek. Ha egy bit átfordul, pontosan az ő körei válnak páratlanná, és a 4-es körtől az 1-esig olvasva a sorszámát írják le. Hét hely és a „semmi sem fordult át” nyolc válasz, és három igen–nem ellenőrzés éppen nyolcat ad.",
+        "numbers": "Az 5. hely 101: a 4-es és az 1-es kör páratlanná válik, a 2-es páros marad. A 7. hely = 111 mindhárom körben fekszik, a 2. hely = 010 csak a 2-esben."
+      },
+      "model": {
+        "intro": "Egy bit 0 vagy 1. Egy vonal, egy lemez vagy egy memóriachip időnként átfordít egyet. Hogy ez kiderüljön, a küldő olyan biteket tesz hozzá, amelyek csak megismétlik, amit a többi mond.",
+        "parity": "Egyetlen ellenőrző bit, a paritás, párossá teszi az 1-esek számát. Egy átfordult bit páratlanná teszi, és feltűnik; hogy melyik volt, azt nem mondja meg. Két átfordult bit kioltja egymást, és észrevétlen marad.",
+        "checks_intro": "Hamming három ilyen ellenőrzést tett egymásba nyúló csoportokra, úgy, hogy a hét hely mindegyike ezek más-más választékában feküdjön:",
+        "checks": "Az 1., 2. és 4. helyen állnak az ellenőrző bitek, a 3., 5., 6. és 7. helyen az üzenet. A c helyen álló ellenőrzés minden olyan helyet párossá tesz, amelynek sorszáma kettes számrendszerben tartalmazza c bitjét: az 1-es az 1., 3., 5., 7. helyet veszi, a 2-es a 2., 3., 6., 7.-et, a 4-es a 4., 5., 6., 7.-et.",
+        "checks_numbers": "Így az 1011 üzenet 0110011-ként utazik, Hamming 12-es szimbóluma, az 1100, 0111100-ként. Négy bit 16 üzenetet hordoz; a 2⁷ = 128 hétbites szóból 16-ot küldenek, 112 semmit sem jelent.",
+        "syndrome": "A vevő minden kört újraszámol: az ellenőrzése 1-et ad, ahol a kör páratlan. Jobbról balra leírva a három együtt egy bináris szám, az ellenőrző szám: az átfordult bit helye, nulla, ha egy sem fordult át.",
+        "syndrome_numbers": "Hamming saját példája: a 12-es szimbólum, 0111100, az 5. helyen álló 1-est 0-ra változtatva. Az 1-es és a 4-es kör páratlanná válik, a 2-es páros marad: 101, öt. Minden hely a sorszáma 1-eseihez tartozó körökben fekszik, így egyetlen átfordult bit pontosan ezeket teszi páratlanná.",
+        "bound": "k ellenőrzés 2ᵏ választ ad; meg kell tudniuk nevezni az m + k hely mindegyikét és azt, hogy „egyik sem”. Négy üzenetbithez ezért három ellenőrző bit kell (8 ≥ 8), és hét bit négyet hordoz: a vonal négyhetede, 57,1 %-a üzenet.",
+        "bound_numbers": "Tizenegy üzenetbithez négy ellenőrző bit kell, ez a (15, 11) kód, 26 bithez öt, a (31, 26) kód: minél hosszabb a blokk, annál kisebb a ráfordítás, de annál valószínűbb, hogy két bitje átfordul.",
+        "two": "Ha két bit fordul át, az i. és a j. helyen, az ellenőrző szám i ⊕ j (bitenként, átvitel nélkül), egy harmadik hely, amelyet a vevő most átfordít: a szó három hibás bittel érkezik, és így van mind a 21 párnál. A három bit átfordításának 35 módja közül 7 minden kört párosan hagy, és észrevétlen marad; az egy–hét átfordult bites mind a 127 minta közül 15.",
+        "extra": "Hamming nyolcadik bitje mind a nyolcat párossá teszi. Egy átfordult bit páratlanná teszi az egészet, és az ellenőrző szám megnevezi (nulla: maga a nyolcadik). Két átfordult bit párosan hagyja az egészet, az ellenőrző számot viszont nem nullán: a vevő tudja, hogy hibás bitek vannak, és egyet sem javít.",
+        "extra_numbers": "Így a nyolc bit közti mind a 28 pár felismerhető, egy sem javítódik. Cserébe négy bit most nyolcat foglal el, a vonal felét.",
+        "chance": "Egy olyan vonalon, amely minden bitet p eséllyel fordít át, a többitől függetlenül, egy hétbites blokk hibátlanul érkezik, ha egy bit sem vagy csak egy fordul át; négy bit védelem nélkül csak akkor, ha egy sem.",
+        "chance_numbers": "2 %-nál, ahogy az oldalon, négy védtelen bit százból 92,2-szer érkezik hibátlanul, Hamming hét bitje 99,2-szer. MacKay 10 %-ánál ez 65,6 a 85,0-val szemben, és az üzenet bitjeinek 6,69 %-a hibásan érkezik (MacKay: „about 7%”). Fél alatti bármely zajnál a hét jobban teljesít, mint a négy.",
+        "cousins_intro": "Az emberek által begépelt számok ugyanilyen ellenőrzést hordoznak, amely megtalálja a hibát, de azt nem, hogy hol van, mint egyetlen paritásbit.",
+        "isbn": "Egy ISBN-13 tizenhárom számjegye, felváltva 1-gyel és 3-mal súlyozva, összesen tízzel osztható számot ad.",
+        "isbn_numbers": "A 978-0-306-40615-? esetén a súlyozott összeg {{sum}}, az ellenőrző számjegy {{digit}}. Minden egyes hibás számjegy feltűnik, a 6-os és az 1-es felcserélése viszont nem: a 978-0-306-40165 ellenőrző számjegye szintén {{swapped}}.",
+        "iban": "Egy IBAN, első négy karakterét a végére téve és minden betűt 10-től 35-ig írva (A = 10), egyetlen hosszú szám, amely 97-tel osztva 1 maradékot ad.",
+        "iban_numbers": "A Wikipédia GB82 WEST 1234 5698 7654 32 számának maradéka {{iban}}; utolsó két számjegyét felcserélve {{swapped}}: észrevehető. Hogy hol a hiba, azt az ellenőrzés nem mondja meg."
+      },
+      "computed": {
+        "system": "Itt semmit sem integrálunk: az oldal biteket tárol és számol. A vevő minden kört egész számokkal számol; az esélyek a 2⁷ = 128 átfordításminta mindegyikén végigmennek (a nyolcadikkal 2⁸ = 256-on), mindegyiken a saját esélyével:",
+        "sum": "Egy kimenet (hibátlan, elvetett vagy hibás) esélye azon minták összege, amelyek után a vevő ezt adja. A kód lineáris: hogy a vevő mit kezd egy mintával, az nem függ az üzenettől.",
+        "line": "A vonal: a Mulberry32 minden elküldött bithez húz egy 0 és 1 közötti számot, és a bit ott fordul át, ahol ez kisebb p-nél. Mindkét küldés ugyanazokból a húzásokból veszi a bitjeit; a szöveg UTF-8-ként megy, minden bájt két négybites blokként.",
+        "left_out": "Kimaradnak a csomókban jelentkező hibák, az átfordulás helyett elvesző bitek, a két vagy több hibát javító kódok, és az a vevő, amely újra kéri a blokkot."
+      },
+      "symbols": {
+        "c": "ellenőrző bit (paritás)",
+        "di": "az üzenet i. bitje",
+        "xor": "kizáró vagy: 1 ⊕ 1 = 0",
+        "pc": "ellenőrző bit a c = 1, 2, 4 helyen",
+        "d14": "az üzenet négy bitje a 3., 5., 6., 7. helyen",
+        "ri": "az i. helyen érkezett bit",
+        "zc": "c ellenőrzés: 1, ahol a köre páratlan",
+        "s": "ellenőrző szám: az átfordult bit helye",
+        "and": "bitenkénti és",
+        "k": "az ellenőrző bitek száma",
+        "m": "az üzenet bitjeinek száma",
+        "p8": "nyolcadik bit: mind a hét paritása",
+        "p": "annak esélye, hogy a vonal átfordít egy bitet",
+        "P": "annak esélye, hogy egy hétbites blokk hibátlanul érkezik",
+        "P0": "annak esélye, hogy négy védtelen bit hibátlanul érkezik",
+        "r": "az átfordult bitek száma a blokkban",
+        "binom": "ahányféleképpen 7 bitből r választható",
+        "xi": "az ISBN i. számjegye",
+        "mod": "az osztás maradéka",
+        "N": "az átrendezett IBAN számként",
+        "A": "azok a minták, amelyek után egy kimenet bekövetkezik",
+        "e": "egy átfordításminta",
+        "w": "az átfordult bitek száma a mintában",
+        "n": "bitek blokkonként: 7 vagy 8"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hamming": {
+          "hamming_1950": {
+            "title": "Hamming példája: az 5. hely",
+            "setting": "1100 üzenet (Hamming 12-es szimbóluma), az 5. hely átfordítva.",
+            "reads": "Hamming a 12-es tízes értékű 0 1 1 1 1 0 0 szimbólumot veszi, és az ötödik helyen álló 1-est 0-ra változtatja. Három paritásellenőrzése az 1, 3, 5, 7; 2, 3, 6, 7 és 4, 5, 6, 7 helyeken, jobbról balra leírva 101-et ad, az 5-ös számot: a hiba az ötödik helyen van.",
+            "why": "Azt ellenőrzi, hogyan képzi az oldal az ellenőrző számot. Kézzel: az 1. ellenőrzés hibát jelez, a 2. rendben van, a 3. hibát jelez: 101 = 5."
+          },
+          "tables": {
+            "title": "Hamming táblázatai: 16 szimbólumból 16",
+            "setting": "1011 üzenet a nyolcadik bittel.",
+            "reads": "Hamming III. táblázata kiírja mind a tizenhat hétjegyű szimbólumot, a IV. táblázat a nyolcadik oszlopot, amely mind a nyolcat párossá teszi. A Wikipédia az 1011-et 0110011-ként küldi.",
+            "why": "Azt ellenőrzi, hogyan csomagol be az oldal egy üzenetet: a 16 szimbólum mindegyikének mind a nyolc bitje olyan, mint Hamming táblázataiban."
+          },
+          "two_flips": {
+            "title": "Két hiba: három hibás bit",
+            "setting": "1011 üzenet, a 4. és az 5. hely átfordítva.",
+            "reads": "A legjobb dekóderrel bármely két átfordult bitből álló minta három hibás szóhoz vezet (MacKay). A Wikipédia a 4. és az 5. bitet fordítja át: csak egy kör válik páratlanná, és a hibák nem javíthatók.",
+            "why": "Azt ellenőrzi, mit kezd az oldal vevője két hibával: a hét hely mind a 21 párjánál a szó három hibás bittel érkezik."
+          },
+          "eighth_bit": {
+            "title": "A nyolcadik bittel: 28 párból 28 felismerve",
+            "setting": "1011 üzenet a nyolcadik bittel, a 4. és az 5. hely átfordítva.",
+            "reads": "Hamming egy helyet tesz hozzá, amely az összes előzőt párossá teszi. Két hibánál ez az utolsó ellenőrzés rendben van, az ellenőrző szám pedig valamilyen hibát jelez. Wikipédia: egy egyszeres hiba felismerhető és javítható, egy kétszeres csak felismerhető.",
+            "why": "Azt ellenőrzi, hogy az oldal vevője a nyolc hely mind a 28 párját felismeri, és egyet sem javít."
+          },
+          "block_error": {
+            "title": "MacKay blokkhibája 10 %-nál: 0,150",
+            "setting": "10 % zaj.",
+            "reads": "Blokkhiba akkor lép fel, ha a zaj egy hétbites blokkban egynél több bitet fordít át; esélye a blokkbeli 2, 3, 4, 5, 6 vagy 7 hiba esélyeinek összege (MacKay).",
+            "why": "Az oldal esélyeit ellenőrzi. Kézzel: 1 − 0,9⁷ − 7 · 0,1 · 0,9⁶ = 0,1497; az oldal ehhez mind a 128 mintát egyenként végigszámolja."
+          },
+          "seven_percent": {
+            "title": "MacKay „about 7%”-a: 6,69 %",
+            "setting": "10 % zaj.",
+            "reads": "MacKay 10 000 bitet küld Hamming (7, 4) kóddal egy vonalon, amely 10 %-ukat átfordítja: a dekódolt bitek mintegy 7 %-a hibás.",
+            "why": "Az üzenet hibás bitjeinek arányát ellenőrzi, amelyet az oldal az összes mintából számol: 6,69 %. MacKay száma egy képen mért és kerekített érték; fél százalékpont eltérés megengedett."
+          }
+        }
+      },
+      "symbols": {
+        "hamming_zc": "c ellenőrzés: 1, ahol a köre páratlan",
+        "hamming_ri": "az i. helyen érkezett bit",
+        "hamming_s": "ellenőrző szám",
+        "hamming_x": "az elküldött szó, 1–8. hely",
+        "hamming_pc": "ellenőrző bit a c helyen",
+        "hamming_di": "az üzenet i. bitje",
+        "hamming_p8": "nyolcadik bit: mind a hét paritása",
+        "hamming_ij": "a két átfordult hely",
+        "hamming_xhat": "a szó javítás után",
+        "hamming_ei": "a szó egyetlen 1-essel az i. helyen",
+        "hamming_pB": "a blokkhiba esélye",
+        "hamming_f": "annak esélye, hogy a vonal átfordít egy bitet",
+        "hamming_r": "az átfordult bitek száma a blokkban",
+        "hamming_pb": "annak esélye, hogy az üzenet egy bitje hibásan érkezik",
+        "hamming_e": "egy átfordításminta",
+        "hamming_wd": "az üzenet hibás bitjei e javítása után"
+      }
+    }
+  }
+}

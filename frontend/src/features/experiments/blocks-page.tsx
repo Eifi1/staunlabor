@@ -10,6 +10,7 @@ import { BlocksComputed, BlocksModel, BlocksTrick } from "./blocks-sections";
 import { CircleView, nowOf, SceneView, type Now } from "./blocks-views";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/blocks";
 import { ExhibitFrame } from "./exhibit-frame";
 import { startsRunning, useRunning } from "./play";
 import { RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
@@ -64,6 +65,7 @@ export function BlocksPage() {
   return (
     <ExhibitFrame
       exhibit="blocks"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.blocks.at.blocks")}</p>

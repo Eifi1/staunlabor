@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "mill": {
+      "top_view": "Die Mühle von oben: die Welle in der Mitte, zwei Räder auf ihren Achsen, die Kurbel zum Drehen und der Drehimpuls jedes Rads als Pfeil",
+      "side_view": "Ein Rad von der Seite, quer zu seiner Achse: die Welle, das Gelenk, das Rad auf seinem Stück Bahn und darunter die Waage, dazu die Kräfte als Pfeile",
+      "at": {
+        "wheels": "Zwei schwere Räder stehen aufrecht auf einer runden Bahn. Jedes sitzt auf einer liegenden Achse, und jede Achse hängt mit einem Gelenk an einer senkrechten Welle: Das Rad kann sich heben und senken. So ist eine Kollermühle gebaut, mit der man Nüsse, Erz oder Altpapier zerquetscht.",
+        "turn": "Dreht man die Welle, rollen die Räder auf der Bahn im Kreis. Die Bahn ruht auf Federn; wie tief sie einsinkt, zeigt, wie fest die Räder drücken – und das hängt davon ab, wie schnell sie laufen."
+      },
+      "play": {
+        "title": "Die Mühle",
+        "hint": "Starten Sie die Mühle, ziehen Sie die Kurbel herum oder stellen Sie die Drehzahl ein. Steht die Mühle still, zeigt die Waage nur das Gewicht des Rads.",
+        "rpm": "Drehzahl der Welle",
+        "rpm_unit": "U/min",
+        "rpm_hint": "Umdrehungen pro Minute; unter null dreht die Welle andersherum.",
+        "radius": "Radius des Rads",
+        "radius_hint": "Von der Achse bis zum Rand des Rads.",
+        "track": "Abstand von der Welle",
+        "track_hint": "Von der Welle bis zur Mitte des Rads, wo es auf der Bahn steht.",
+        "mass": "Masse eines Rads",
+        "mass_hint": "Ändert alle Kräfte im selben Mass, ihr Verhältnis zum Gewicht aber nicht.",
+        "shape": "Das Rad",
+        "shapes": {
+          "disc": "Scheibe",
+          "ring": "Ring"
+        },
+        "caption": "Links von oben, rechts ein Rad von der Seite. Die Pfeile unten zeigen, womit das Rad auf die Bahn drückt – grau sein Gewicht m·g, farbig das Mehr ΔN –, die Pfeile am Gelenk, womit die Achse an der Welle zieht: um ΔN nach oben und um F nach aussen. L ist der Drehimpuls jedes Rads.",
+        "verdict": "Bei {{rpm}} Umdrehungen pro Minute zeigt die Waage {{scale}} kg statt {{mass}} kg: Das Rad drückt {{share}} % fester auf die Bahn, als es wiegt. Andersherum gedreht genau gleich viel.",
+        "verdict_still": "Steht die Welle still, drückt das Rad mit seinem Gewicht auf die Bahn, nicht mehr. Drehen Sie die Welle, in die eine oder die andere Richtung.",
+        "scale": "Waage"
+      },
+      "figures": {
+        "scale": "Die Waage zeigt",
+        "extra": "Mehr als das Gewicht",
+        "spin": "Drehzahl des Rads",
+        "torque": "Kreiselmoment",
+        "pull": "Zug zur Mitte",
+        "lift": "Zug an der Welle nach oben",
+        "twice": "Doppeltes Gewicht ab"
+      },
+      "chart": {
+        "hint": "Wie fest das Rad auf die Bahn drückt, gegen die Drehzahl der Welle in beide Richtungen; die gestrichelte Linie ist sein Gewicht, der Punkt die Mühle jetzt.",
+        "press": "Druck auf die Bahn",
+        "rpm": "Drehzahl der Welle",
+        "weight": "Gewicht",
+        "now": "jetzt"
+      },
+      "model": {
+        "intro": "Ein Rad, das rollt, dreht sich um seine Achse. Die Welle führt die Achse im Kreis herum, also dreht sich auch die Richtung, um die sich das Rad dreht – und dafür braucht es ein Drehmoment.",
+        "rolling": "Das Rad rollt, ohne zu rutschen: Seine Mitte läuft mit Ω·R im Kreis, der Punkt auf der Bahn steht still. Also dreht es sich R/a-mal so schnell wie die Welle.",
+        "spin": "Der Drehimpuls des Rads liegt in seiner Achse und zeigt zur Welle hin. Eine volle Scheibe hat um ihre Achse das Trägheitsmoment ½·m·a², ein dünner Ring, dessen Masse ganz am Rand sitzt, doppelt so viel: k ist ½ oder 1.",
+        "torque": "Die Welle dreht die Achse und mit ihr den Drehimpuls: Seine Richtung ändert sich jede Sekunde um Ω. Das verlangt ein Drehmoment L·Ω um die waagrechte Linie durch das Gelenk, quer zur Achse.",
+        "press": "Um diese Linie lässt das Gelenk die Achse frei kippen, es kann kein Drehmoment geben. Das Gewicht dreht das Rad nach unten, die Bahn drückt dagegen. Das fehlende Drehmoment kann nur die Bahn liefern: Sie drückt um ΔN mehr, am Hebel R – und R fällt heraus.",
+        "hinge": "Damit das Rad im Kreis läuft, zieht die Achse es mit F zur Mitte. Und weil sich nichts hebt oder senkt, hält das Gelenk die Achse um ΔN nach unten: Die Waage zeigt mehr, die Welle wird um ebenso viel angehoben, und die ganze Mühle wiegt nicht mehr.",
+        "numbers": "In diesem Aufbau dreht sich das Rad {{spin}}-mal pro Minute. Sein Drehimpuls ist {{momentum}} kg·m²/s, die Welle dreht ihn mit {{torque}} N·m, und am Hebel von {{track}} m sind das {{extra}} kN mehr auf der Bahn.",
+        "left_out": "Weggelassen: die Breite des Rads – ein breiter Zylinder kann auf einem Kreis nicht rollen, ohne quer zu rutschen, und gerade das zerreibt das Mahlgut –, die Masse der Achse, der Rollwiderstand, die Luft, das Nachgeben der Bahn und die Neigung der Achse, die es bringt. Gerechnet ist eine gleichmässige Drehung. Jedes Rad hat sein eigenes Gelenk: Sässen zwei Räder auf einer steifen Achse durch die Welle, höben sich ihre Drehmomente in der Achse auf, und sie würde nur gebogen."
+      },
+      "symbols": {
+        "omega": "die Drehung des Rads um seine Achse",
+        "Omega": "die Drehung der Welle",
+        "R": "der Abstand der Radmitte von der Welle",
+        "a": "der Radius des Rads",
+        "L": "der Drehimpuls des Rads",
+        "Is": "das Trägheitsmoment des Rads um seine Achse",
+        "k": "½ für die Scheibe, 1 für den Ring",
+        "m": "die Masse des Rads",
+        "M": "das Drehmoment, das die Richtung des Drehimpulses dreht",
+        "dN": "der Druck auf die Bahn über das Gewicht hinaus",
+        "F": "der Zug der Achse zur Mitte",
+        "g": "die Fallbeschleunigung",
+        "Omega2": "die Drehung der Welle, bei der das Rad mit dem doppelten Gewicht drückt",
+        "phi": "der Winkel der Welle",
+        "psi": "der Winkel des Rads um seine Achse",
+        "dt": "die Zeit eines Bilds"
+      },
+      "sweet": {
+        "ratio": "Teilt man das Mehr durch das Gewicht, fallen die Masse und der Abstand von der Welle heraus. Es bleiben der Radius des Rads und die Drehzahl, im Quadrat – darum drückt die Mühle andersherum gedreht genau gleich.",
+        "formula": "Das Mehr im Verhältnis zum Gewicht: für die Scheibe halb so viel wie für den Ring.",
+        "numbers": "Bei {{rpm}} Umdrehungen pro Minute drückt eine Scheibe von {{radius}} m Radius {{disc}} % mehr, als sie wiegt, ein Ring gleicher Grösse {{ring}} % – doppelt so viel, weil seine Masse ganz am Rand sitzt.",
+        "twice_formula": "So schnell muss die Welle drehen, damit das Rad mit dem doppelten Gewicht drückt.",
+        "twice": "Mit dem doppelten Gewicht drückt die Scheibe ab {{disc}} Umdrehungen pro Minute, der Ring ab {{ring}}. Grosse Räder brauchen weniger: Die Drehzahl fällt mit der Wurzel des Radius.",
+        "magnus": "Ein Beispiel aus dem Buch über Kreisel von Kurt Magnus (1971): Ein Rad von 20 cm Radius, 100-mal pro Minute herumgeführt, drückt zusätzlich schon mehr als sein Gewicht auf die Bahn – {{share}} % mehr.",
+        "chart_hint": "Die Drehzahl für das doppelte Gewicht gegen den Radius des Rads, für die Scheibe und den Ring; der Punkt ist das Rad jetzt."
+      },
+      "computed": {
+        "system": "Hier gibt es keine Differenzialgleichung zu lösen: Bei gleichmässiger Drehung ist jede Kraft eine geschlossene Formel. Die Zeichnung dreht die Welle in jedem Bild um Ω·Δt weiter und das Rad um ω·Δt um seine Achse:",
+        "step": "Der Winkel der Welle und der des Rads nach einem Bild.",
+        "hand": "Zieht man an der Kurbel, folgt der Winkel der Welle der Hand, und die Drehzahl ist das, was die Hand etwa in der letzten Viertelsekunde geschafft hat.",
+        "check": "Dieselben Formeln stehen in Python (im Rechenkern) und im Browser; beide müssen dieselben Zahlen liefern."
+      }
+    },
+    "checks": {
+      "cases": {
+        "mill": {
+          "spin": {
+            "title": "Wie schnell das Rad rollt",
+            "setting": "Die Mühle der Seite: eine Scheibe von 50 cm Radius und einer Tonne, 80 cm von der Welle, 30 Umdrehungen pro Minute.",
+            "reads": "Rollt das Rad, ohne zu rutschen, läuft seine Mitte mit Ω·R, und sein Rand an der Bahn steht still: ω = Ω·R/a.",
+            "why": "Prüft die Zahl, auf der alles andere steht: 5.03 pro Sekunde, 48 Umdrehungen pro Minute."
+          },
+          "magnus": {
+            "title": "Das Beispiel von Magnus",
+            "setting": "Eine Scheibe von 20 cm Radius, 100 Umdrehungen pro Minute.",
+            "reads": "Für eine volle Scheibe ist das Mehr im Verhältnis zum Gewicht a·Ω²/(2g), unabhängig vom Abstand zur Welle und von der Masse.",
+            "why": "Prüft das Mehr gegen ein Beispiel aus der Literatur: 1.118-mal das Gewicht, also mehr als das Gewicht, wie die Quelle sagt."
+          },
+          "twice": {
+            "title": "Mit dem doppelten Gewicht",
+            "setting": "Die Scheibe der Seite, so schnell gedreht, dass sie mit dem doppelten Gewicht drückt.",
+            "reads": "Drückt die Bahn mit dem doppelten Gewicht, liefert das Mehr am Hebel genau m·g·R; mit L·Ω = ½·m·a·R·Ω² folgt Ω = √(2g/a).",
+            "why": "Prüft die Drehzahl, die die Seite für das doppelte Gewicht nennt: 59.81 Umdrehungen pro Minute."
+          },
+          "ring": {
+            "title": "Ein Ring statt einer Scheibe",
+            "setting": "Die Mühle der Seite mit einem dünnen Ring gleicher Masse und Grösse.",
+            "reads": "Beim Ring sitzt die ganze Masse am Rand: Sein Trägheitsmoment ist m·a², doppelt so viel wie das der Scheibe, und so auch das Mehr.",
+            "why": "Prüft das Mehr des Rings: 0.5032-mal das Gewicht, doppelt so viel wie bei der Scheibe.",
+            "step": "Die erste Quelle gibt N = C·ψ̇²/r für einen Läufer mit dem Trägheitsmoment C um seine Achse; eingesetzt ist C = m·r² des dünnen Rings aus der zweiten, geteilt durch G = m·g."
+          },
+          "couple": {
+            "title": "Das Gelenk hält die Achse nieder",
+            "setting": "Die Mühle der Seite.",
+            "reads": "Die Welle dreht den Drehimpuls L mit Ω: Das braucht das Drehmoment Ω·L. Bahn und Gelenk liefern es als Kräftepaar am Hebel R: Die Bahn drückt um ΔN mehr, das Gelenk zieht um ΔN nach unten.",
+            "why": "Prüft, dass das Mehr auf der Bahn und der Zug am Gelenk zum Kreiselmoment über den Hebel R passen: 2467 N.",
+            "step": "Tatums τ = Ω × L gilt für jeden Drehimpuls, den eine Drehung Ω mitnimmt; hier ist L = I·ω mit I = ½·m·a² der Scheibe (dritte Quelle) und ω aus dem Rollen (vierte). Dass das Gelenk kein Drehmoment gibt und nach unten zieht, sagt die zweite; das Kräftepaar am Hebel R ist der eine Schritt."
+          },
+          "pull": {
+            "title": "Der Zug zur Mitte",
+            "setting": "Die Mühle der Seite: eine Tonne, 80 cm von der Welle, 30 Umdrehungen pro Minute.",
+            "reads": "Die Mitte des Rads läuft im Kreis: Dafür braucht es die Zentripetalkraft m·R·Ω², und die Achse liefert sie.",
+            "why": "Prüft den Zug, den die Seite nennt: 7896 N."
+          }
+        }
+      },
+      "symbols": {
+        "mill_omega": "die Drehung des Rads um seine Achse",
+        "mill_Omega": "die Drehung der Welle",
+        "mill_R": "der Abstand der Radmitte von der Welle",
+        "mill_a": "der Radius des Rads",
+        "mill_dN": "der Druck auf die Bahn über das Gewicht hinaus",
+        "mill_m": "die Masse des Rads",
+        "mill_Omega2": "die Drehung der Welle, bei der das Rad mit dem doppelten Gewicht drückt",
+        "mill_Is_ring": "das Trägheitsmoment des dünnen Rings um seine Achse",
+        "mill_Is": "das Trägheitsmoment der Scheibe um ihre Achse",
+        "mill_hold": "das Mehr auf der Bahn und der Zug des Gelenks nach unten",
+        "mill_L": "der Drehimpuls des Rads",
+        "mill_F": "der Zug der Achse zur Mitte"
+      }
+    }
+  }
+}

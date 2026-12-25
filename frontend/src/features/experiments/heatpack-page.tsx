@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/heatpack";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeatpackComputed, HeatpackModel, HeatpackTrick } from "./heatpack-sections";
 import { SceneView, courseOf, nowOf, type Course } from "./heatpack-views";
@@ -52,6 +53,7 @@ export function HeatpackPage() {
   return (
     <ExhibitFrame
       exhibit="heatpack"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.heatpack.at.pad")}</p>

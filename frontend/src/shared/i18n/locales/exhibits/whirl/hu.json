@@ -1,0 +1,189 @@
+{
+  "experiments": {
+    "whirl": {
+      "at": {
+        "motor": "A mennyezetről zsinór lóg három könnyű golyóval, a tetején egy motorral. Egy karral Ön állítja be, milyen gyorsan forog.",
+        "shapes": "Lassan forgatva a zsinór szinte mozdulatlanul lóg. Egy bizonyos fordulatszámnál a golyók hirtelen kirepülnek és köröznek, mind egy oldalon. Gyorsabban visszaesnek – míg egy második fordulatszámnál a zsinór két részben köröz, egy harmadiknál háromban.",
+        "question": "Hol vannak ezek a fordulatszámok, és miért éppen ott?"
+      },
+      "view_side": "A zsinór a golyókkal oldalról, ahogy a motorral forog",
+      "view_chart": "Minden körforgás a fordulatszám szerint: milyen messze köröz a legkülső golyó",
+      "view_modes": "A függő zsinór három sajátrezgése",
+      "parts_1": "egyrészes",
+      "parts_2": "kétrészes",
+      "parts_3": "háromrészes",
+      "play": {
+        "title": "A motor forgatása",
+        "hint": "Indítsa el a motort: lassan felpörög percenként 150 fordulatig, majd vissza. Vagy állítsa be Ön a fordulatszámot.",
+        "count": "Golyók a zsinóron",
+        "count_1": "egy",
+        "count_2": "kettő",
+        "count_3": "három",
+        "rate": "A felpörgés tempója",
+        "rate_2": "lassú",
+        "rate_5": "közepes",
+        "rate_10": "gyors",
+        "speed": "A motor fordulatszáma",
+        "speed_hint": "A jelek: a kritikus fordulatszámok. Egy alak addig tart, ameddig tud – felfelé tovább, mint lefelé.",
+        "link": "Egy zsinórdarab hossza",
+        "link_hint": "A motortól az első golyóig és golyótól golyóig. Négyszer olyan hosszú darabokkal fele olyan gyors: a kritikus fordulatszámok 1/√ℓ szerint változnak.",
+        "caption": "A zsinór oldalról és kissé felülről, ahogy a motorral forog. Szaggatottan a golyók körei; ami a tengely mögött van, halványabb. A fenti forgattyú nagyobbra van rajzolva, mint amekkora (2 cm).",
+        "rpm_unit": "ford./perc",
+        "rpm_now": "{{rpm}} ford./perc",
+        "critical": "{{k}}. kritikus fordulatszám",
+        "chain": "Ugyanolyan hosszú lánc",
+        "radius": "A(z) {{k}}. golyó köre",
+        "tension": "Húzás a motoron",
+        "power": "Teljesítmény a levegőnek",
+        "status": {
+          "still": "A zsinór szinte egyenesen lóg: a golyók legfeljebb {{r}} cm-re köröznek.",
+          "parts_1": "A zsinór egyrészes ingaként repül ki: minden golyó egy oldalon, a legkülső {{r}} cm-re.",
+          "parts_2": "A zsinór kétrészes ingaként repül ki: egyszer metszi a tengelyt, a legkülső golyó {{r}} cm-re köröz.",
+          "parts_3": "A zsinór háromrészes ingaként repül ki: kétszer metszi a tengelyt, az alsó golyó alig mozdul, a legkülső {{r}} cm-re köröz."
+        }
+      },
+      "chart": {
+        "caption": "Minden körforgás a fordulatszám szerint: milyen messze köröz a legkülső golyó, mindegyik egy pont annak a sajátrezgésnek a színében, amelyhez a leginkább hasonlít (mint lent a trükkben). Szaggatottan a kritikus fordulatszámok, pontozva a határ, amelytől a zsinór kirepül (hosszának 5 %-a), bekarikázva a körforgás, amelyben most van.",
+        "axis_x": "fordulatszám (ford./perc)",
+        "axis_y": "legkülső golyó (cm)"
+      },
+      "trick": {
+        "caption": "A háromgolyós függő zsinór sajátrezgései, ahogy a Laguerre-polinomok adják, és mindegyik alatt a fordulatszám, amelynél a zsinór ebben az alakban repül ki.",
+        "speed": "{{rpm}} ford./perc"
+      },
+      "model": {
+        "intro": "A motorral együtt forgó rendszerben az egyenletesen körző zsinór áll. Minden zsinórdarab egyenes, és a húzása két dolgot tart egyensúlyban: függőlegesen az alatta lévő golyók súlyát, vízszintesen azt az erőt, amely ezeket a golyókat a körükön tartja, és a légellenállást. Egy golyó helyét a síkban z komplex számként írjuk: a valós rész a forgattyú mentén, a képzetes rész keresztben.",
+        "balance": "Az i-edik darab húzásának függőleges része tartja az alatta lévő golyókat; a w meredeksége, vízszintes per függőleges, annak összege, amennyivel ezeket a golyókat befelé kell húzni, osztva a súlyukkal.",
+        "drag": "A levegő minden golyót a sugarára merőlegesen fékez, ω·|z| sebességének négyzetével: innen az i, egy negyed fordulat.",
+        "drag_numbers": "Az oldal golyói 15 cm-esek és 50 g-osak; 1,2041 kg/m³ sűrűségű levegővel és c_w = 0,47 értékkel k = 0,0050 kg/m: 1 m/s-nál a levegő 5,0 mN-nal fékez egy golyót, a súlya századával.",
+        "pass": "Az alsó golyótól darabról darabra megkapjuk a fölötte lévő következő golyót: minden darab olyan meredek, amilyet a meredeksége mond, és ℓ hosszú. Körforgás az, amelynél fent pontosan a forgattyú körére érkezünk.",
+        "pass_numbers": "A motor a felső véget egy kis körön mozgatja, egy 2 cm-es forgattyún: egy csak önmaga körül forgatott zsinór csupán megcsavarodna, mert a zsinór nem visz át forgatónyomatékot. Minden darab 0,8 m hosszú, az egész zsinór 2,4 m.",
+        "linear_intro": "A kis körök a függő lánc lineáris egyenleteinek engedelmeskednek. Egy kör nem más, mint két negyed periódussal eltolt rezgés; ezért kezd az egyenes zsinór forgattyú nélkül pontosan a zsinór sajátfrekvenciáin körözni.",
+        "linear": "Egyforma golyóknál egyforma darabokon a kritikus fordulatszámok az L_n Laguerre-polinom gyökei (Müller 2007, Braun 2003 nyomán).",
+        "linear_numbers": "Három golyóra 0,8 m-es darabokon: x = 0,416, 2,294 és 6,290, vagyis percenként 21,6, 50,6 és 83,9 fordulat. Egyetlen golyó 33,4-nél köröz, kettő 25,6-nál és 61,8-nál.",
+        "modes": "A k-adik rezgés alakja: mennyire tér ki a j-edik golyó, az alsót 1-nek véve.",
+        "modes_numbers": "Az első alakban minden golyó egy oldalon van (0,25 : 0,58 : 1), a másodikban a felső kettő az egyik, az alsó a másik oldalon (−0,96 : −1,29 : 1), a harmadikban a középső a másik kettővel szemben (8,20 : −5,29 : 1): az alsó csak nyolcadannyit mozdul, mint a felső (0,122).",
+        "chain": "Kolodner (1955) megmutatta, hogy egy függőleges tengely körül forgó egyenletes nehéz zsinór ott hagyja el a függőlegest, ahol J₀ eltűnik. n golyóval nx₁ a DLMF korlátja fölött van, amely n növekedésével Kolodner értékéhez tart.",
+        "chain_numbers": "Egy 2,4 m-es egyenletes lánc percenként 23,2, 53,3 és 83,5 fordulatnál hagyná el a függőlegest. A három golyó 7 %-kal és 5 %-kal alatta, 0,4 %-kal fölötte van; száz golyó ugyanazon a hosszon már csak 0,25 %-kal alatta. Forgattyú és levegő nélkül a háromgolyós zsinórnak az első és a második kritikus fordulatszám között pontosan egy alakja van az egyenesen kívül, a második és a harmadik között kettő, fölötte három, mint Kolodner láncának; percenként 131 fordulattól viszont öt.",
+        "follow": "Egy kritikus fordulatszám közelében három körforgás van: egy nagy, egy kicsi és egy köztes, amely sosem tart. Lassan forgatva a zsinór megtartja körforgását, amíg az létezik, és csak akkor esik át a legközelebbi megmaradóra. A nagy körforgások túlnyúlnak a kritikus fordulatszámukon, mert egy messze kilendült ingának nagyobb sebesség kell – amíg a levegő túlságosan le nem fékezi a golyókat, és a körforgás véget ér.",
+        "follow_numbers": "Lassan felpörgetve az oldal zsinórja percenként 19,5 és 23,5 fordulat között egyrészesen repül ki, az alsó golyó 54 cm-ig; 50 és 56 között kétrészesen, 28 cm-ig; 83 és 89,5 között háromrészesen, 26 cm-ig. Lefelé a háromrészes alak csak 87-nél jön, a kétrészes 53-nál.",
+        "power": "A motort húzó erő a golyók súlya, a legfelső darab mentén; a teljesítményt, amelyet a motor a forgattyún át bead, a levegő visszaveszi.",
+        "power_numbers": "Nyugalomban a zsinór 1,47 N-nal húzza a motort, a három golyó súlyával. Kétrészesen percenként 56 fordulatnál ez 1,54 N, és a motor 53 mW-ot ad a levegőnek; háromrészesen 89,5-nél 95 mW-ot."
+      },
+      "computed": {
+        "system": "Azokat a körforgásokat keressük, amelyek a motorral együtt járnak körbe. Ahelyett, hogy minden golyót egyszerre keresnénk, megadjuk az alsó golyó ρ körét, és darabról darabra felszámolunk a motorig – ez a belövéses módszer. Körforgás az a ρ, amellyel a forgattyú körére érkezünk.",
+        "scan": "Azt, hogy mennyivel tévesztjük el a forgattyú körét, 600 cellán értékeljük ki, a tengely közelében sűrűbben; minden előjelváltást 52-szer felezünk. Az alsó golyó nem lehet messzebb, mint a + L.",
+        "cost": "Így egy fordulatszám a legrosszabb esetben is legfeljebb 601 + 12 · 53 = 1237 menetbe kerül a zsinóron felfelé, egyenként három darabbal – körforgásonként 52 felezés és egy menet a feljegyzéséhez: a gép legfeljebb tizenkét körforgást keres, és kettőt, amelyek egy cellánál közelebb vannak, elnéz. A kritikus fordulatszámok a lánc mátrixának sajátértékei, Sturm előjelszámlálójával, 60 felezéssel megtalálva.",
+        "follow": "Ha a fordulatszám változik, a gép követi azt a körforgást, amelyben a zsinór van: 0,02 rad/s-os lépésekben a legközelebbi körforgáshoz, előbb az előző körüli 20 cella között, és csak ha ott véget ér, mind között. A böngésző ugyanazokat a sorokat számolja, mint a szerver.",
+        "checked": "Azt is kiszámoltuk, hogy a zsinór megtartja-e a körforgást: minden olyan körforgásból, amelyen lassú fel- és lepörgetés áthalad, egy kis lökés után 20 s-ig számoltuk a mozgást. Egy-három golyóval 0,5–1,2 m-es darabokon minden alkalommal megmaradt; a három közül a középső soha. Teniszlabdákkal vagy hosszabb forgattyúval nem: ott a nagy körforgások tovább mennek, mint ameddig tartanak. Ezért kínálja az oldal csak ezeket.",
+        "left_out": "Kimaradt: a zsinór súlya és merevsége; a golyók mérete, kivéve a légellenállásban, és a forgásuk; egy sebességgel változó ellenállási tényező, és a golyók által magukkal ragadott levegő; egy terhelés alatt lassuló motor; maguk az átmenetek, a két alak közötti „szabálytalan hurkok”, és minden mozgás, amely nem a motor ütemében köröz."
+      },
+      "sweet": {
+        "trick": "Egy golyós függő zsinór annyiféleképpen lenghet szabadon ide-oda, ahány golyója van, mindegyik a saját frekvenciájával: mind együtt, az alsó a felsők ellen, a középső a másik kettő ellen. Ha a motor éppen olyan gyorsan forog, ahogy valamelyik rezgés leng, a kis forgattyú felhintázza, és a zsinór pontosan ebben az alakban repül ki. Közben a levegő újra lefékezi.",
+        "numbers": "Az oldal zsinórjánál a három sajátfrekvencia percenként 21,6, 50,6 és 83,9 fordulatnál van – épp ott repülnek ki a golyók."
+      },
+      "symbols": {
+        "V": "a húzás függőleges része az i-edik darabban",
+        "g": "nehézségi gyorsulás",
+        "m": "egy golyó tömege",
+        "w": "az i-edik darab meredeksége, komplex: vízszintes per függőleges",
+        "omega": "a motor szögsebessége",
+        "z": "a j-edik golyó helye a forgó síkban, komplex",
+        "F": "a j-edik golyó légellenállása, komplex",
+        "k": "egy golyó légellenállása osztva a sebessége négyzetével",
+        "rho": "a levegő sűrűsége",
+        "cw": "egy golyó ellenállási tényezője",
+        "d": "egy golyó átmérője",
+        "h": "az i-edik darab magassága",
+        "ell": "egy zsinórdarab hossza",
+        "z0": "a zsinór felső vége",
+        "a": "a forgattyú sugara",
+        "omega_k": "k-adik kritikus szögsebesség",
+        "x": "Lₙ k-adik gyöke",
+        "L": "Laguerre-polinom",
+        "n": "a golyók száma",
+        "q": "a j-edik golyó kitérése, az alsóé 1",
+        "Lc": "az egész zsinór hossza",
+        "sigma": "a J₀ Bessel-függvény k-adik gyöke",
+        "J0": "nulladrendű Bessel-függvény",
+        "T": "húzás a motoron",
+        "P": "teljesítmény, amelyet a motor a levegőnek ad",
+        "r": "a j-edik golyó köre",
+        "rho_j": "a j-edik pont, ahol számolunk",
+        "f": "mennyivel tévesztjük el a forgattyú körét"
+      }
+    },
+    "checks": {
+      "cases": {
+        "whirl": {
+          "laguerre": {
+            "title": "Laguerre: 2,2576 rad/s",
+            "setting": "Az oldal zsinórja: három golyó 0,8 m-es darabokon, 21,6 ford./perc mellett.",
+            "reads": "Müller: N egyenlő tömeg a = L/N távolságra; a sajátfrekvenciák Ω² = (a/g)ω² mellett L_N gyökei (19. egyenlet).",
+            "why": "Az oldal első kritikus fordulatszámát veti össze L₃ legkisebb gyökével, kézzel: x³ − 9x² + 18x − 6 = 0 x = t + 3-mal t³ − 9t − 6 = 0 lesz; Viète szerint x₁ = 0,415775; √(0,415775 · 9,80665/0,8) = 2,2576 rad/s, 21,56 ford./perc."
+          },
+          "third_mode": {
+            "title": "A harmadik alak: 0,1219",
+            "setting": "Az oldal zsinórja 83,9 ford./percnél, a harmadik kritikus fordulatszámnál.",
+            "reads": "Müller: az alak q_j = L_{N−j}(ω²) (18. egyenlet). Phaeno: „Sometimes one of the balls is moving not at all.”",
+            "why": "A harmadik alakot ellenőrzi: L₂(6,28995) = 1 − 12,580 + 19,781 = 8,2018, az alsó golyó tehát 1/8,2018 = 0,1219-szer olyan messze van, mint a felső – az a golyó, amely alig mozdul."
+          },
+          "bound": {
+            "title": "A DLMF korlátja: 0,33 %-kal alatta",
+            "setting": "Az oldal zsinórja 21,5 ford./percnél, a korlátnál.",
+            "reads": "DLMF 18.16.10: x_{n,1} > j²_{0,1}/ν, ahol ν = 4n + 2; a két oldal aránya nagy n-re 1-hez tart. MathWorld: j_{0,1} = 2,4048.",
+            "why": "Az első kritikus fordulatszámot egy független korláttal veti össze: x₁ > 2,4048²/14 = 0,41308, tehát ω₁ > 2,2502 rad/s; az oldal 0,33 %-kal fölötte van, megengedett 0,5 %. Sok golyóval ebből lesz Kolodner lánca."
+          },
+          "kolodner": {
+            "title": "Száz golyó: Kolodner lánca",
+            "setting": "Száz golyó egymástól 2,4 cm-re, összesen 2,4 m (az oldal a maga hármát mutatja), 23,2 ford./percnél.",
+            "reads": "Kolodner, ahogy Amore, Boyd és Márquez idézi: az egyenletes zsinór ω²l/g = σₙ²/4-nél hagyja el a függőlegest, σₙ a J₀ gyökei; ezek a linearizált feladat sajátértékei.",
+            "why": "Azt ellenőrzi, hogy sok golyóból egyenletes lánc lesz-e: σ₁/2 · √(g/L) = 1,2024 · √(9,80665/2,4) = 2,4305 rad/s; száz golyó 0,25 %-kal alatta van, megengedett 1 %."
+          },
+          "conical": {
+            "title": "Egy golyó: a kúpinga, 0,7746 m",
+            "setting": "Egy golyó 0,8 m-en, forgattyú és levegő nélkül, 2·√(g/ℓ)-nél, 66,9 ford./perc (az oldal forgattyúval és levegővel mutatja).",
+            "reads": "T sin θ = mv²/r, T cos θ = mg; a keringési idő t = 2π√(L cos θ/g).",
+            "why": "Az alulról felfelé haladó számítást a legegyszerűbb esetben ellenőrzi: ω = 2√(g/L)-nél cos θ = 1/4, a kör r = 0,8 m · √(15/16) = 0,7746 m."
+          },
+          "power": {
+            "title": "Forgattyú és levegő: 6,75 mW",
+            "setting": "Az oldal zsinórja 50,6 ford./percnél, a második kritikus fordulatszámnál.",
+            "reads": "F = ½ρu²c_dA, gömbre A = πr²; a sima gömb c_d értéke turbulens áramlásban 0,47.",
+            "why": "Levezetett: egyenletes körforgásban a levegő pontosan azt veszi el, amit a forgattyú bead. A vége a·ω sebességgel fut a forgattyúra merőlegesen, és a legfelső darab n·m·g·(y₀ − y₁)/h₁ erővel húzza vissza keresztben; a golyók k·ω³·r³-t veszítenek. Mindkettő 6,75 mW.",
+            "step": "Ezt a mérleget egyik forrás sem adja meg. Egyenletes körforgásban a tengelyre vett perdület nem változik: a forgatónyomaték, amellyel a legfelső darab a forgattyút húzza, a·n·m·g·(y₀ − y₁)/h₁, kiegyenlíti a levegő forgatónyomatékait a golyókon, k·ω²·r³; ω-val szorozva mindkettő a teljesítményt adja."
+          }
+        }
+      },
+      "symbols": {
+        "whirl_omega1": "első kritikus szögsebesség",
+        "whirl_x1": "L₃ legkisebb gyöke",
+        "whirl_L3": "harmadfokú Laguerre-polinom",
+        "whirl_ell": "egy zsinórdarab hossza (Müller a-ja)",
+        "whirl_q13": "a felső és az alsó golyó kitérése",
+        "whirl_x3": "L₃ legnagyobb gyöke",
+        "whirl_Ln": "Laguerre-polinomok",
+        "whirl_xn1": "Lₙ legkisebb gyöke",
+        "whirl_j01": "J₀ első gyöke",
+        "whirl_nu": "a DLMF segédszáma",
+        "whirl_n": "a golyók száma",
+        "whirl_L": "a lánc hossza",
+        "whirl_sigma1": "J₀ első gyöke",
+        "whirl_t": "egy kör ideje",
+        "whirl_Lpend": "az inga hossza",
+        "whirl_theta": "a zsinór szöge a függőlegeshez",
+        "whirl_omega": "szögsebesség",
+        "whirl_r": "a golyó köre",
+        "whirl_rho": "a levegő sűrűsége",
+        "whirl_cd": "ellenállási tényező",
+        "whirl_A": "egy golyó keresztmetszete",
+        "whirl_d": "egy golyó átmérője",
+        "whirl_rj": "a j-edik golyó köre",
+        "whirl_a": "a forgattyú sugara",
+        "whirl_nm": "a golyók száma és tömege",
+        "whirl_y": "mennyire marad el az első golyó a forgattyútól",
+        "whirl_h1": "a legfelső darab magassága"
+      }
+    }
+  }
+}

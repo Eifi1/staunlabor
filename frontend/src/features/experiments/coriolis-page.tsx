@@ -5,6 +5,7 @@ import { Button, ToggleGroup, holdTouch, svgPoint, useFrameLoop } from "@eifi1/u
 import { useChartHue } from "@/shared/state/palette-store";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
+import { CHECKS } from "./checks/coriolis";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
@@ -39,6 +40,7 @@ export function CoriolisPage() {
   return (
     <ExhibitFrame
       exhibit="coriolis"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.coriolis.at.seats")}</p>

@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "zip": {
+      "at": {
+        "slips": "Az asztalon egy vers fekszik, amelyben sok minden kétszer szerepel. Ön kivágja az ismétléseket, és a helyükre cédulát tesz: ennyivel vissza, ennyi karaktert lemásolni.",
+        "back": "Aki elölről hátrafelé követi a cédulákat, visszakapja a verset, karakterről karakterre. Semmi sem hiányzik; csak éppen semmi sem áll ott kétszer.",
+        "history": "Az ilyen visszautalásokat Abraham Lempel és Jacob Ziv írta le 1977-ben, a gyakori dolgok legrövidebb szavait David Huffman 1952-ben. A kettőt Phil Katz egyesítette a PKZIP nevű programjában. Az eljárás neve Deflate, és ott van a zip-fájlokban és a PNG-képekben."
+      },
+      "view_text": "A szöveg karakterről karakterre: amit egy visszautalás másol, színezett, a hely, ahonnan másol, szaggatott keretű",
+      "view_sizes": "A szöveg és a fájlja: ennyi bájt úgy, ahogy van, csak rövid szavakkal, csak visszautalásokkal, mindkettővel",
+      "view_again": "A fájl, egyszer-ötször tömörítve",
+      "view_course": "A fájl bájtjai a szöveg beolvasott bájtjaihoz képest",
+      "text": {
+        "caption": "Színezett: visszautalás másolta, egy vonal jelzi minden másolat kezdetét. Erős: a kiválasztott visszautalás. Szaggatott: a hely, ahonnan másol. A „␣” a szóköz."
+      },
+      "file": {
+        "title": "Ami a fájlban áll:",
+        "pointer": "Visszautalás: {{back}} bájttal vissza, {{length}} bájt másolása",
+        "caption": "A „←5 ×18” azt jelenti: 5 bájttal vissza, és onnan 18 bájt másolása. Rányomva megmutatja a helyet a szövegben. Az olyan betűk, mint az á, két bájtosak; ha egy visszautalás kettévágja őket, a magányos bájt tizenhatos számrendszerben áll a ‹ › jelek között.",
+        "back": "A fájl bitjeiből újra kicsomagolva:"
+      },
+      "sizes": {
+        "raw": "úgy, ahogy van: {{n}} bájt",
+        "words": "csak rövid szavak: {{n}} bájt",
+        "pointers": "csak visszautalások: {{n}} bájt",
+        "packed": "tömörítve: {{n}} bájt",
+        "caption": "Minden sáv olyan hosszú, ahány bájtja van. A „csak rövid szavak” a szavak táblázatát is tartalmazza. A legalsó sávban az erős rész: a táblázat, ha a fájlnak saját kell. A zip-fájl burka a névvel és a dátummal mindenhol ráadás lenne."
+      },
+      "course": {
+        "axis_file": "a fájl bájtjai",
+        "axis_text": "a szöveg beolvasott bájtjai",
+        "caption": "Folytonos: a fenti szöveg fájlja. A táblázatával kezdődik, ha van neki. Szaggatott: a szöveg úgy, ahogy van, bájtonként egy bájt."
+      },
+      "play": {
+        "title": "Egy szöveg és a fájlja",
+        "hint": "Írjon egy ismétlésekkel teli szöveget, vagy válasszon egy készet. Elindítva a fájlból újra összeáll, a „+1” egy darabot olvas be.",
+        "empty_again": "Kiürítés",
+        "step": "Egy darab beolvasása",
+        "source": "Mit tömörítünk",
+        "text": "Szöveg",
+        "text_hint": "Legfeljebb {{most}} karakter. Amit ír, a böngészőjében marad, nem tároljuk és nem küldjük el.",
+        "back": "Ennyire nyúlhat vissza egy visszautalás",
+        "back_hint": "A bal szélen nincsenek visszautalások. A Deflate legfeljebb 32 768 bájtot enged.",
+        "bytes": "bájt",
+        "packed_tile": "Tömörítve",
+        "bits_note": "{{bits}} bit",
+        "share_tile": "A szöveghez képest",
+        "pointers_tile": "Visszautalások",
+        "copied_note": "{{n}} bájtot másolnak",
+        "plain_tile": "Kiírva",
+        "sample": "A patak átugrik az első kövön, a patak átugrik a második kövön, a patak átugrik a harmadik kövön, és az utolsó kő alatt alszik egy hal.",
+        "status": {
+          "empty": "Írjon egy szöveget, amelyet tömöríteni lehet.",
+          "start": "Itt még nincs semmi, csak a {{n}} bájtos fájl. Most beolvassuk.",
+          "pointer": "{{i}}. darab, összesen {{all}}: {{back}} bájttal vissza, és onnan {{length}} bájt másolása.",
+          "letter": "{{i}}. darab, összesen {{all}}: a „{{a}}” magában a fájlban áll.",
+          "shorter": "{{raw}} bájt elfér {{packed}} bájtban. Kicsomagolva a szöveg újra ugyanaz.",
+          "longer": "Ez a szöveg hosszabb lesz: {{raw}} helyett {{packed}} bájt. Túl kevés a megtakarítható.",
+          "same": "Itt nincs nyereség: {{packed}} bájt előtte és utána is."
+        }
+      },
+      "sources": {
+        "text": "Az Ön saját szövege",
+        "blah": "Blah blah blah",
+        "run": "Az a betű 300-szor",
+        "letters": "120 kisorsolt betű"
+      },
+      "credits": {
+        "blah": "Antaeus Feldspar Deflate-magyarázatának példája (1997).",
+        "run": "Egy a, majd két visszautalás az előző karakterre: egy visszautalás legfeljebb 258 bájtot másol.",
+        "letters": "Mind a 26 betű egyformán valószínű, egyszer kisorsolva. Semmi sem ismétlődik; csak azért van megtakarítás, mert 26 betűnek nem kell 8 bit."
+      },
+      "again": {
+        "title": "És még egyszer?",
+        "hint": "A tömörített fájlt újra tömörítjük, ötször egymás után.",
+        "raw": "a szöveg: {{n}} bájt",
+        "once": "egyszer tömörítve: {{n}} bájt",
+        "times": "{{k}}-szer tömörítve: {{n}} bájt",
+        "caption": "Minden sáv a fölötte lévő sáv fájlja, még egyszer tömörítve.",
+        "first": "Az első tömörítés {{raw}} bájtból {{once}} bájtot csinál. Utána már nem rövidül; az ötödik után {{last}} bájt.",
+        "later": "Itt az ismétlés is segít: az első tömörítés után {{once}} bájt, a(z) {{k}}. után {{least}}. Öt alkalom alatt ennél kisebb nem lesz. Ez a kivétel.",
+        "never": "Ezt a szöveget semmilyen tömörítés nem rövidíti: {{raw}} bájt, az ötödik után {{last}}.",
+        "rare": "Az összes {{raw}} bájtos fájl közül egy eljárás 10{{power}} közül egynél is kevesebbet tud {{saved}} bájttal megrövidíteni, bármelyik eljárás legyen is. Egy ismétlésekkel teli szöveg e kevesek közé tartozik.",
+        "rare_none": "Az azonos hosszúságú fájlok közül egy eljárás 255 közül egynél is kevesebbet tud egy bájttal megrövidíteni, bármelyik eljárás legyen is. A Deflate-nél ez nincs köztük."
+      },
+      "model": {
+        "intro": "A fájl bitek sora. Kiírt karakterek és visszautalások állnak benne. Mindkettő kódszó, és egyik sem egy másik kezdete, ezért nincs szükség hézagokra.",
+        "pointer": "Egy visszautalás két kódszó bitjeibe kerül, az egyik a hosszé, a másik a távolságé, és még néhány bitbe, amelyek a hosszak vagy távolságok egy csoportján belül a pontosat megnevezik.",
+        "pointer_numbers": "A „Blah blah blah blah blah!” szövegben a visszautalás 7 + 1 + 5 + 1 = 14 bitbe kerül. 18 karaktert helyettesít, amelyek 144 bitet kérnének. És önmagába nyúlik: 5 vissza, 18 hosszú. Másolás közben mindig ott áll már, ami következőnek kell.",
+        "words": "A második trükk: a gyakori rövid szavakat kap. A Deflate-nek erre van egy rögzített táblázata, vagy Huffman szerint sajátot készít a szöveghez. Hogy miként jön létre a fája, azt a „Mennyi rejlik egy üzenetben?” oldal mutatja. A saját táblázatnak is be kell kerülnie a fájlba; rövid szövegeknél gyakran többe kerül, mint amennyit megtakarít.",
+        "file": "Az egész fájl: 3 bit mondja meg, hogyan íródott, aztán jön a táblázat, ha van sajátja, az összes darab és egy szó a végére.",
+        "file_numbers": "A rögzített táblázatban egy szokásos karakter 8 bitbe kerül, a vég 7-be. A „Blah blah blah blah blah!” 3 + 7 · 8 + 14 + 7 = 80 bitet kér, vagyis 25 helyett 10 bájtot.",
+        "counting": "Egyetlen eljárás sem rövidít meg mindent. 256ⁿ darab n bájtos fájl van, de sokkal kevesebb olyan, amely k bájttal rövidebb. Egy rövid fájlból csak egyetlen hosszú csomagolható ki; ezért szinte mindegyiknek üres kézzel kell távoznia.",
+        "counting_numbers": "255 fájl közül egynél is kevesebb rövidíthető meg egy bájttal, 65 280 közül egynél is kevesebb kettővel. A szövegek, táblázatok és rajzok e kevesek közé tartoznak, mert sok minden ismétlődik bennük."
+      },
+      "symbols": {
+        "byte": "bájt",
+        "b": "egy visszautalás bitjei",
+        "cL": "a hossz kódszava",
+        "eL": "a hossz további bitjei",
+        "cD": "a távolság kódszava",
+        "eD": "a távolság további bitjei",
+        "B": "az egész fájl bitjei",
+        "T": "a saját táblázat bitjei, különben 0",
+        "bi": "az i-edik darab bitjei, karakter vagy visszautalás",
+        "m": "a darabok száma",
+        "E": "a végét jelző szó bitjei",
+        "n": "a fájl hossza",
+        "k": "legalább ennyivel rövidebb",
+        "L": "a visszautalás hossza",
+        "D": "távolság, ennyivel vissza",
+        "F": "legfeljebb ennyire nyúl vissza egy visszautalás",
+        "x": "a szöveg i-edik helyén álló bájt",
+        "l": "lehetséges hossz",
+        "j": "a lemásolt bájtokat számolja"
+      },
+      "computed": {
+        "system": "Nincs megoldandó mozgásegyenlet, csak keresni és számolni kell. Az oldal minden helyen a leghosszabb olyan darabot keresi, amely korábban már szerepelt.",
+        "longest": "Az i-edik helyen minden távolságra megszámoljuk, hány bájt egyezik. A leghosszabb darab nyer, egyformák közül a közelebbi; 3 bájttól visszautalás lesz belőle.",
+        "text": "Ezután az oldal többféleképpen írja meg a fájlt: rögzített és saját táblázattal, visszautalásokkal és nélkülük, valamint változatlanul egy 40 bites fej mögött. A legrövidebb számít. A bitek valódiak: a zlib könyvtár a tesztjeinkben hibátlanul kicsomagolja őket.",
+        "left_out": "Kimaradt: a zip-fájl burka a névvel, dátummal és ellenőrző összeggel; a valódi programok ügyesebb keresése, amelyek fájljai ezért valamivel rövidebbek lehetnek; és azok az eljárások, amelyek szándékosan elhagynak valamit, mint a képeknél és a hangnál."
+      },
+      "sweet": {
+        "trick": "A trükk: a fájl csak ott nő, ahol valami új jön. Ahol a szöveg ismétlődik, a vonala szinte vízszintes: a rögzített táblázatban egy azonos távolságú visszautalás 10 karakterért sem kerül többe, mint 3-ért.",
+        "again": "Ezért másodszorra többnyire nem segít. A fájlban már alig áll valami kétszer, majdnem olyan, mintha kockával dobták volna. Ha újra tömörítjük, csak egy új fej jön hozzá."
+      }
+    },
+    "checks": {
+      "cases": {
+        "zip": {
+          "blah": {
+            "title": "Blah blah: 18 karakter 5-ből",
+            "setting": "A „Blah blah blah blah blah!” szöveg.",
+            "reads": "Hat karakter áll ott, majd egy visszautalás: 5 vissza, 18 hosszú (Feldspar).",
+            "why": "A leghosszabb darab keresését ellenőrzi, ott is, ahol önmagába nyúlik."
+          },
+          "file": {
+            "title": "Ugyanaz a fájl: 80 bit",
+            "setting": "A „Blah blah blah blah blah!” szöveg.",
+            "reads": "Fej 3 bit, hét karakter egyenként 8, visszautalás 14, vég 7.",
+            "why": "Azt ellenőrzi, hogy minden darab annyi bitbe kerül-e, amennyit a szabvány mond.",
+            "step": "Az RFC 1951 táblázataiból: a 18-as hossz kódja a 268-as, 7 bittel és 1 továbbival, az 5-ös távolságé a 4-es, 5 bittel és 1 továbbival."
+          },
+          "run": {
+            "title": "300-szor a: 46 bit",
+            "setting": "A 300 a betűből álló szöveg.",
+            "reads": "Fej 3, egy a 8, 258 bájtos visszautalás 13, 41 bájtos visszautalás 15, vég 7.",
+            "why": "A legnagyobb hosszt ellenőrzi, amelyet egy visszautalás elérhet, és azt, ami utána marad.",
+            "step": "A 258-as hossznak saját, 8 bites kódja van, a 41-esé a 273-as, 7 bittel és 3 továbbival; az 1-es távolság mindkétszer 5 bitbe kerül."
+          },
+          "longer": {
+            "title": "Három betű: 24 helyett 34 bit",
+            "setting": "Az „xyz” szöveg.",
+            "reads": "Fej 3, három karakter egyenként 8, vég 7: a fájl 5 bájtos, a szöveg 3.",
+            "why": "Azt ellenőrzi, hogy az oldal megmutatja-e, ha a tömörítés nem használ.",
+            "step": "Ismétlés nélkül csak karakterek maradnak. A fej és a vég mindig ráadás."
+          },
+          "rarity": {
+            "title": "15 bájttal rövidebb: 10³⁶ közül egy fájl",
+            "setting": "A „Blah blah blah blah blah!” szöveg, 25 bájt, tömörítve 10.",
+            "reads": "Az összes 25 bájtos fájl osztva az összes legfeljebb 10 bájtossal, tízes hatványként.",
+            "why": "Azt ellenőrzi, ami a második kártya sávjai mellett áll. Az oldal képlettel számol; kézzel tizenegy tag.",
+            "step": "A skatulyaelv: két hosszú fájlból nem lehet ugyanaz a rövid. Ezért legfeljebb annyi megrövidíthető lehet, ahány rövid fájl van."
+          }
+        }
+      },
+      "symbols": {
+        "zip_L": "a visszautalás hossza",
+        "zip_D": "távolság, ennyivel vissza",
+        "zip_x": "az i-edik helyen álló bájt",
+        "zip_B": "az egész fájl bitjei",
+        "zip_p": "tízes hatvány: legfeljebb egy fájl 10 az x-ediken közül",
+        "zip_n": "a szöveg bájtjai",
+        "zip_k": "ennyi bájttal rövidebb",
+        "zip_j": "a rövid fájlok hosszait számolja"
+      }
+    }
+  }
+}

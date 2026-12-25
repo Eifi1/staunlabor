@@ -10,6 +10,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
 import { CurieComputed, CurieModel, CurieTrick } from "./curie-sections";
 import { SceneView } from "./curie-views";
+import { CHECKS } from "./checks/curie";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton } from "./play-controls";
@@ -61,6 +62,7 @@ export function CuriePage() {
   return (
     <ExhibitFrame
       exhibit="curie"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.curie.at.wheel")}</p>

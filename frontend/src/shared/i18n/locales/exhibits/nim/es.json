@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "nim": {
+      "at": {
+        "table": "Sobre la mesa hay tres montones de cerillas. Juegan dos, por turnos. A quien le toca, toma de un solo montón tantas cerillas como quiera, pero al menos una. Gana quien toma la última.",
+        "play": "Aquí juega usted contra la página, que no comete errores. Aun así se le puede ganar: con 3, 4 y 5 cerillas puede ganar quien empieza, si toma cada vez el número correcto. Muestre los grupos y verá cómo se hace."
+      },
+      "view_heaps": "Los montones como filas de cerillas",
+      "view_map": "Todos los tamaños de los montones A y B: relleno donde los cuatro montones juntos son seguros, y un anillo donde está la partida",
+      "scene": {
+        "heap": "Montón {{heap}}, cerillas: {{n}}",
+        "marked": "Marcadas para tomar: {{n}}",
+        "heap_axis": "cerillas en el montón {{heap}}"
+      },
+      "map": {
+        "caption": "Qué montones A y B son seguros con {{c}} en C y {{d}} en D. A cada A le corresponde exactamente un B. Anillo: su partida."
+      },
+      "trick": {
+        "before": "Antes de la jugada: 3, 4 y 5. Los cuatros y los unos tienen pareja, el dos está solo.",
+        "after": "Después de la jugada: 1, 4 y 5. Cada grupo tiene pareja.",
+        "view_before": "Montones de 3, 4 y 5 cerillas en grupos, con dos cerillas del primer montón marcadas",
+        "view_after": "Montones de 1, 4 y 5 cerillas en grupos"
+      },
+      "play": {
+        "title": "Juegue contra la página",
+        "hint": "Toque una cerilla: se marca junto con todas las que están a su derecha. Después, tómelas. Con el teclado: flechas y tecla Intro.",
+        "take": "Tomar",
+        "hint_button": "Buena jugada",
+        "groups": "Mostrar los grupos",
+        "groups_hint": "Reparte cada montón en ochos, cuatros, doses y unos.",
+        "caption": "Se toma por la derecha: un toque marca una cerilla y todas las que están a su derecha.",
+        "caption_groups": "Abajo: en cuántos montones aparece el grupo. Sombreado: un número impar, es decir, un grupo sin pareja.",
+        "sum": "Suma nim",
+        "sum_note": "los grupos sin pareja, sumados",
+        "good": "Buenas jugadas",
+        "this_start": "Este comienzo",
+        "guess": "Quien empieza y solo adivina gana una de tantas partidas",
+        "guess_note": "en promedio, contra esta página; cada jugada permitida, igual de probable",
+        "guess_never": "nunca: desde aquí gana siempre la página",
+        "guess_rare": "menos de una de {{n}}",
+        "last": "La última cerilla",
+        "lasts": {
+          "wins": "gana",
+          "loses": "pierde"
+        },
+        "first": "Empieza",
+        "firsts": {
+          "you": "Yo",
+          "page": "La página"
+        },
+        "size": "Montón {{heap}}",
+        "fourth_hint": "Con 0 se juega con tres montones.",
+        "status": {
+          "your_turn": "Le toca a usted.",
+          "page_takes": "La página toma {{n}} del montón {{heap}}.",
+          "page_took": "La página tomó {{n}} del montón {{heap}}. Le toca a usted.",
+          "good": "Una buena jugada: {{n}} del montón {{heap}}.",
+          "none": "Aquí no hay ninguna buena jugada. Ahora solo ayudaría un error del contrario, y la página no comete ninguno.",
+          "end": {
+            "wins_you": "Usted ha tomado la última cerilla y ha ganado.",
+            "wins_page": "La página ha tomado la última cerilla y ha ganado.",
+            "loses_you": "Usted ha tenido que tomar la última cerilla y ha perdido.",
+            "loses_page": "La página ha tenido que tomar la última cerilla. Ha ganado usted."
+          }
+        }
+      },
+      "model": {
+        "intro": "Con dos montones el truco se ve enseguida: si son iguales, se copia cada jugada del otro en el otro montón. Así se toma también la última cerilla. Con más montones funciona igual, solo que no se enfrentan montones enteros, sino grupos.",
+        "groups": "Todo montón de hasta 15 se puede repartir de una única manera en, como mucho, un ocho, un cuatro, un dos y un uno. Es su número en el sistema binario.",
+        "sum": "Dos grupos iguales se anulan. Quedan los grupos que aparecen en un número impar de montones. Sumados dan la suma nim. Para 3, 4 y 5 es 2.",
+        "leaving": "Si la suma nim es 0, la posición se llama segura, para quien la deja. El otro tiene que cambiar ahora un solo montón. Entonces desaparece o surge al menos un grupo solo en ese montón, y le falta la pareja. Así que de una posición segura ninguna jugada lleva a otra segura.",
+        "move": "Desde cualquier otra posición, en cambio, hay una buena jugada. Se busca el grupo más grande sin pareja y se elige un montón que lo contenga. Allí desaparece, y los grupos menores se disponen de modo que todo cuadre. El montón se hace más pequeño con seguridad, porque los grupos menores juntos son siempre menos que el grande.",
+        "so": "Y así hasta el final: uno deja siempre una posición segura, el otro nunca. La mesa vacía también es una posición segura, y llega con certeza, porque cada jugada quita cerillas. Con tres montones hay o bien ninguna buena jugada, o una, o tres.",
+        "misere": "A menudo se juega al revés: quien toma la última cerilla pierde. Entonces vale casi la misma regla. Solo cuando la buena jugada dejaría nada más que montones de una cerilla hay que dejar un número impar de ellos en lugar de uno par.",
+        "history": "Charles Bouton, de la Universidad de Harvard, publicó en 1901 el nombre Nim y la demostración. De dónde viene el juego no se sabe con seguridad. En 1940 había en la Exposición Universal de Nueva York una máquina que lo jugaba, el Nimatron. Quien le ganaba recibía una moneda con la inscripción «Nim Champ».",
+        "beyond": "El Nim es más que un solo juego. Roland Sprague y Patrick Grundy hallaron en 1936 y 1939, cada uno por su cuenta: todo juego para dos en el que ambos tienen las mismas jugadas, nada está oculto, siempre hay un final y pierde quien ya no puede jugar se comporta como un solo montón de Nim.",
+        "others": "Relacionados, pues también allí deciden lo par y lo impar, o una regla sencilla:"
+      },
+      "computed": {
+        "system": "Aquí no hay ninguna ecuación diferencial. La página reparte los montones en grupos, prueba cada jugada permitida y se queda con las que dejan una posición segura.",
+        "count": "Tantos comienzos seguros hay con tres montones, si en cada uno hay al menos una cerilla y menos de 2ⁿ, y el orden no cuenta. Con montones de hasta 15 son 35 de 680.",
+        "share": "Esta es la proporción de comienzos seguros: con hasta 15 cerillas, el 5,1 %. Quien conoce la regla y empieza puede, pues, forzar la victoria en 645 de 680 casos, con tres montones llenados al azar y todos esos comienzos igual de probables.",
+        "guess": "Quien solo adivina hace cada jugada permitida con la misma frecuencia. Su probabilidad es la media de las probabilidades tras cada jugada y la respuesta de la página. Con 3, 4 y 5 gana en promedio una de 11 340 partidas.",
+        "reply": "Si hay varias buenas jugadas, la página hace la que toma menos cerillas. Si no hay ninguna, toma una cerilla del montón más grande, para que la partida dure y usted aún pueda equivocarse.",
+        "left_out": "Se ha dejado fuera: montones más numerosos y más grandes, para los que vale la misma regla, juegos con un máximo por jugada, y cómo adivinan de verdad las personas. Nadie sortea sus jugadas. La regla y su demostración se leyeron en el trabajo de Bouton, la historia en Wikipedia."
+      },
+      "symbols": {
+        "h": "cerillas de un montón",
+        "digits": "1 si el montón contiene un ocho, un cuatro, un dos o un uno; si no, 0",
+        "X": "suma nim",
+        "heaps": "cerillas de los cuatro montones",
+        "xor": "sumar sin llevar: los grupos iguales se anulan",
+        "after": "cerillas del mismo montón tras la buena jugada",
+        "S": "número de comienzos seguros",
+        "n": "número de grupos: en cada montón hay menos de 2ⁿ cerillas",
+        "p": "proporción de comienzos seguros",
+        "W": "probabilidad de ganar solo adivinando",
+        "Z": "número de jugadas permitidas, igual al número de cerillas",
+        "Wi": "probabilidad tras la jugada i y la respuesta de la página"
+      },
+      "sweet": {
+        "trick": "No mire los montones, mire las parejas. Reparta cada montón en ochos, cuatros, doses y unos. Si cada grupo tiene su pareja en otro montón, cualquier jugada rompe una pareja. Y quien viene después puede volver a cerrarlas.",
+        "answer": "¿Se puede entonces ganar siempre? No desde cualquier comienzo. Pero antes de la primera jugada ya está decidido quién puede ganar: si a un grupo le falta la pareja, quien empieza; si no, el otro. Si ese jugador no comete después ningún error, ninguna jugada del contrario puede detenerlo."
+      }
+    },
+    "checks": {
+      "cases": {
+        "nim": {
+          "sum": {
+            "title": "3, 4 y 5 dan 2",
+            "setting": "Montones de 3, 4 y 5; el número está en «Suma nim».",
+            "reads": "Wikipedia, Nim: la suma nim de los montones 3, 4 y 5 es 2.",
+            "why": "Comprueba la suma sin llevar. Los cuatros y los unos aparecen dos veces y se anulan, el dos queda. Exactamente igual."
+          },
+          "move": {
+            "title": "El ejemplo de Bouton: tomar diez",
+            "setting": "Montones de 7, 5 y 12; pulse «Buena jugada».",
+            "reads": "Bouton, 1901: en el montón de doce hay que dejar dos, es decir, tomar diez.",
+            "why": "Comprueba la buena jugada con el ejemplo con el que Bouton explicó su regla. Exactamente igual."
+          },
+          "count": {
+            "title": "35 comienzos perdidos",
+            "setting": "Montones de 5, 9 y 12, uno de los 35.",
+            "reads": "Bouton, 1901: con tres montones de menos de 16 hay (2³ − 1)(2⁴ − 1)/3 posiciones seguras. Enumera las 35.",
+            "why": "Comprueba la regla en los 680 comienzos con tres montones de hasta 15 frente a la fórmula de Bouton. Exactamente igual."
+          },
+          "trying": {
+            "title": "Probado sin la regla: 64 posiciones",
+            "setting": "Montones de 2, 5 y 7, una de las 64.",
+            "reads": "Wikipedia, Nim: quien empieza puede ganar exactamente cuando la suma nim no es 0.",
+            "why": "Comprueba la regla sin usarla: en las 512 posiciones con tres montones de 0 a 7 se prueba cada partida hasta el final. En 64 pierde quien tiene el turno, y la regla da el mismo número."
+          },
+          "misere": {
+            "title": "Cuando la última pierde: cuatro en vez de cinco",
+            "setting": "Montones de 1, 1 y 5, la última cerilla pierde; pulse «Buena jugada».",
+            "reads": "Bouton, 1901: de 1, 1 y n se deja en este juego 1, 1 y 1.",
+            "why": "Comprueba el único lugar en que cambia la regla. Si no, se tomarían las cinco. Exactamente igual."
+          },
+          "guess": {
+            "title": "Adivinar sirve en una de cuatro partidas",
+            "setting": "Montones de 1, 1 y 2; el número está en «Este comienzo».",
+            "reads": "Wikipedia, Nim: con una suma nim mayor que 0 puede ganar quien tiene el turno; si no, el otro.",
+            "why": "Comprueba la suma sobre todas las partidas en un comienzo en el que se pueden escribir. Exactamente igual.",
+            "step": "Hay cuatro jugadas. Solo quien toma las dos del tercer montón deja 1 y 1 y gana; tras cualquier otra gana la página."
+          }
+        }
+      },
+      "symbols": {
+        "nim_X": "suma nim",
+        "nim_xor": "sumar sin llevar",
+        "nim_z": "cerillas que se toman",
+        "nim_S": "número de comienzos seguros",
+        "nim_n": "número de grupos, aquí 4",
+        "nim_V": "número de posiciones en que pierde quien tiene el turno",
+        "nim_abc": "cerillas de los tres montones, de 0 a 7 cada uno",
+        "nim_m": "cerillas del montón grande",
+        "nim_W": "probabilidad de ganar solo adivinando",
+        "nim_Z": "número de jugadas permitidas",
+        "nim_G": "jugadas tras las que se gana"
+      }
+    }
+  }
+}

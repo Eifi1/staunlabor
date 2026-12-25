@@ -7,6 +7,7 @@ import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
+import { CHECKS } from "./checks/slits";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -60,6 +61,7 @@ export function SlitsPage() {
   return (
     <ExhibitFrame
       exhibit="slits"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.slits.at.laser")}</p>

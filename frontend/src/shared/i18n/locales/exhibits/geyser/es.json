@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "geyser": {
+      "at": {
+        "shaft": "Un pozo estrecho en el suelo, hecho a imagen del géiser Old Faithful, en el parque nacional de Yellowstone: se llena de agua caliente y se calienta desde abajo. Durante hora y media arriba no pasa casi nada. Luego sube un chorro de 40 m, y todo vuelve a empezar.",
+        "try": "Usted ve el interior del pozo y, al lado, lo caliente que está el agua a cada profundidad y a cuánto herviría allí. Elige la profundidad del agua, la fuerza con que se calienta y cuánta agua entra.",
+        "weak": "Si calienta poco, no hay erupción. Entonces sí hierve todo el tiempo, pero solo arriba."
+      },
+      "view_shaft": "El pozo del géiser en corte y, al lado, la temperatura del agua y su punto de ebullición a cada profundidad",
+      "view_wait": "Las temperaturas abajo, en medio y arriba del pozo de una erupción a la siguiente",
+      "view_trick": "El punto de ebullición a cada profundidad antes y después del primer derrame, con la temperatura del agua",
+      "play": {
+        "title": "Mirar dentro del pozo",
+        "hint": "Deje que el pozo se llene y espere la erupción. Después caliente menos.",
+        "jump": "A la erupción",
+        "faithful": "Como Old Faithful",
+        "weak": "Calor insuficiente",
+        "depth": "Profundidad del agua",
+        "depth_hint": "La que tiene el agua cuando el pozo está lleno. La marca son los 15 m de Old Faithful.",
+        "power": "Calor desde abajo",
+        "power_hint": "Lo traen agua caliente y vapor de las profundidades. La marca está elegida para que las pausas duren como en Old Faithful.",
+        "inflow": "Agua que entra",
+        "inflow_hint": "Agua a 80 °C. Con 5 litros por segundo, el pozo de Old Faithful se llena en 75 minutos.",
+        "eruption": "Las erupciones son",
+        "long": "largas: pozo vacío",
+        "short": "cortas: queda un tercio",
+        "caption": "A la izquierda el pozo; a la derecha, a la misma altura, la temperatura de su agua (barras) y su punto de ebullición (línea). Donde una barra toca la línea, hierve; en color lleno, lo que está más caliente que su punto de ebullición. Los minutos se cuentan desde el comienzo de la última erupción. El chorro está dibujado a menor escala que el pozo.",
+        "since": "a los {{min}} min",
+        "interval_tile": "De erupción a erupción",
+        "bottom_tile": "Abajo, al final",
+        "floor_tile": "Ebullición en el fondo",
+        "height_tile": "Altura del chorro",
+        "speed_tile": "Velocidad en el suelo",
+        "thrown_tile": "Agua por erupción",
+        "lasts_tile": "Duración de la erupción",
+        "steam_tile": "Se hace vapor",
+        "status": {
+          "filling": "El pozo se llena: {{level}} de {{depth}} m.",
+          "heating": "El pozo está lleno y se calienta. Al agua de arriba le faltan aún {{k}} °C para hervir.",
+          "simmering": "Arriba hierve y salpica. En medio faltan aún {{k}} °C para que un derrame lo desencadene todo.",
+          "spring": "Arriba hierve y salpica, y ahí se queda: para una erupción harían falta más de {{kw}} kW de calor.",
+          "splash": "El primer derrame ya está fuera: 2 m menos de agua aprietan hacia abajo. En medio hay {{hot}} °C, y allí ahora hierve ya a {{boils}} °C.",
+          "erupting": "Erupción: a toda profundidad una parte del agua se hace vapor y lanza fuera el resto, hasta {{h}} m de altura."
+        }
+      },
+      "scene": {
+        "heat": "calor desde abajo",
+        "water": "Barras: lo caliente que está",
+        "curve": "Línea: a cuánto hierve"
+      },
+      "film": {
+        "faster": "Cámara rápida: {{k}} veces más rápido",
+        "still": "Tiempo detenido"
+      },
+      "wait": {
+        "axis_temp": "temperatura en °C",
+        "axis_time": "minutos desde el final de la última erupción",
+        "full": "lleno",
+        "bottom": "abajo",
+        "middle": "medio",
+        "top": "arriba",
+        "caption": "Una pausa de principio a fin: lo que se calienta el agua abajo, en medio y arriba desde que está allí. A trazos, el punto de ebullición en la superficie, 92 °C. Cuando lo alcanza el agua de arriba con el pozo lleno, se derrama."
+      },
+      "trick": {
+        "axis_depth": "profundidad bajo el nivel lleno",
+        "axis_temp": "temperatura en °C",
+        "caption": "Su pozo al final de la pausa, justo después del primer derrame. A trazos, el punto de ebullición antes; en línea continua, después. Donde una barra pasa de la línea continua (color lleno), el agua está ahora demasiado caliente."
+      },
+      "model": {
+        "intro": "El pozo es el que usaron Kieran O’Hara y E. K. Esawi en 2013 para calcular Old Faithful: 1,5 m² de sección, 15 m de agua, en tres porciones una sobre otra, cada una bien mezclada. Es una gran simplificación de un pozo real, estrecho y tortuoso.",
+        "pressure": "A la profundidad z aprietan el aire y además el agua de encima. En Yellowstone, a 2240 m sobre el mar, son 772 hPa en la superficie y casi el triple a 15 m de profundidad.",
+        "boiling": "Cuanto mayor es la presión, más se tiene que calentar el agua para hervir (ecuación de Clausius y Clapeyron).",
+        "curve": "Así, el agua hierve en la superficie ya a 92 °C, a 5 m de profundidad a 106 °C y a 10 m a 116 °C. Cada porción hierve primero en su parte de arriba, donde menos agua tiene encima.",
+        "splash": "Cuando hierve la porción superior del pozo lleno, un derrame echa fuera dos metros de agua. Eso, 0,2 bar, bajó la presión en Old Faithful justo antes de una erupción. Si ahora hierve también la porción del medio, el pozo se vacía. Si no, el agua vuelve a caer y se sigue calentando.",
+        "threshold": "Para llegar a ese punto tiene que venir bastante calor desde abajo. Con 15 m de profundidad son 157 kW en este modelo. Con menos, el medio queda demasiado frío y solo hierve arriba.",
+        "steam": "Al desaparecer la presión, el agua está más caliente de lo que puede estar. El calor sobrante convierte una parte en vapor.",
+        "steam_numbers": "A 116 °C se hace vapor el 4,3 % del agua más baja; en todo el pozo es el 2,1 %. Parece poco, pero un kilogramo de agua da así 47 litros de vapor.",
+        "jet": "Lo que el vapor podría hacer en el mejor de los casos, y la altura y la velocidad del chorro, que recibe una parte η de ello.",
+        "jet_numbers": "Aprovechado del todo, ese trabajo lanzaría el agua a 126 m de altura. Old Faithful llega a 40 m de media; para eso se ha ajustado η = 0,32. El resto se pierde, probablemente sobre todo porque el chorro roza, se arremolina y arrastra aire. Aquí el agua sale del suelo a 101 km/h."
+      },
+      "computed": {
+        "system": "En el pozo lleno son tres ecuaciones diferenciales de primer orden, una por porción de agua. Cada una pasa calor a la siguiente de encima, tanto más cuanto mayor es la diferencia.",
+        "balance": "Abajo entra el calor; arriba se queda hasta que el agua hierve.",
+        "solved": "El navegador calcula en pasos de dos segundos: mezcla el agua que entra, pasa el calor hacia arriba y comprueba si alguna porción ha llegado a su punto de ebullición. Si hierve, el sobrante sube como vapor a la siguiente y la calienta. Si en un día no hay erupción, el pozo cuenta como fuente hirviente.",
+        "set": "Están ajustados y no predichos los 470 kW de calor, para que pasen 92 minutos, la parte η y la rapidez con que se vacía el pozo. Que tras una erupción corta sean 66 minutos se deduce de ello. Por qué algunas erupciones son cortas, el modelo no lo explica.",
+        "left_out": "Se deja fuera: una cámara lateral donde se junta vapor, como se sospecha bajo varios géiseres; los estrechamientos del pozo; los gases del agua; el calor que se pierde en la roca y el aire; el agua que entra una vez lleno el pozo. Los géiseres reales son además menos regulares: Old Faithful suele salpicar durante minutos antes de la erupción, y sus pausas varían mucho."
+      },
+      "sweet": {
+        "trick": "El agua no hierve siempre a la misma temperatura: cuanto más se la aprieta, más se puede calentar. En lo alto del pozo hierve aquí a 92 °C, y 15 m más abajo solo a 123 °C. Por eso el agua de abajo llega a 116 °C y sigue tranquila. El agua de encima la mantiene cerrada como una tapa.",
+        "numbers": "Al final hierve el agua de arriba y se derrama. Con dos metros fuera, en medio hierve ya a 101 °C, pero allí el agua está a 104 °C. Una parte se hace vapor y echa fuera lo que tiene encima. Con eso también el agua más baja se queda sin tapa.",
+        "wait": "Después el pozo está vacío, y de ahí la pausa: se llena en 75 minutos y necesita otros 14 hasta que arriba vuelve a hervir. En este modelo solo hierve todo el tiempo si llega demasiado poco calor: entonces lo pierde arriba, y el medio nunca se calienta bastante.",
+        "rangers": "Si una erupción corta deja en el pozo el tercio más bajo, se vuelve a llenar antes, y la siguiente llega en este modelo a los 66 minutos en vez de 92. Así lo predecían también los guardas de Old Faithful en 2004: 65 minutos tras una erupción corta, 92 tras una larga. Desde entonces sus pausas se han alargado; a comienzos de 2025 su mediana era de 102 minutos."
+      },
+      "symbols": {
+        "p": "presión a la profundidad z",
+        "p0": "presión del aire en la superficie, 77 200 Pa",
+        "rho": "densidad del agua caliente, 960 kg/m³",
+        "g": "aceleración de la gravedad, 9,81 m/s²",
+        "z": "profundidad bajo la superficie del agua",
+        "Ts": "punto de ebullición a la presión p",
+        "hundred": "punto de ebullición de 100 °C (373,15 K) a 101 325 Pa",
+        "R": "constante de los gases, 8,314 J/(mol K)",
+        "M": "masa de un mol de agua, 0,018 kg",
+        "L": "calor que convierte un kilogramo de agua en vapor, 2,257 MJ",
+        "P": "potencia de calor desde abajo",
+        "K": "calor que pasa de una porción a la siguiente por grado de diferencia, 18 000 W/K",
+        "d": "profundidad del agua con el pozo lleno",
+        "Tsz": "punto de ebullición bajo esa cantidad de agua",
+        "x": "parte del agua que se hace vapor",
+        "c": "calor que calienta 1 K un kilogramo de agua, 4190 J",
+        "T": "temperatura del agua antes de la erupción",
+        "T0": "punto de ebullición en la superficie, 365,5 K",
+        "w": "trabajo que hace un kilogramo de agua en el mejor de los casos",
+        "wmean": "el mismo, promediado en todo el pozo, 1235 J/kg",
+        "eta": "parte de él que recibe el chorro, 0,32",
+        "h": "altura del chorro",
+        "v": "velocidad del agua en el suelo",
+        "T123": "temperatura abajo, en medio y arriba",
+        "m": "masa de una porción, 7200 kg con 15 m",
+        "t": "tiempo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "geyser": {
+          "thin_air": {
+            "title": "Punto de ebullición en Old Faithful: 93 °C",
+            "setting": "La superficie del agua, a 2240 m sobre el mar.",
+            "reads": "La hoja informativa del parque nacional dice que a esta altitud, 2245 m, el agua hierve a 93 °C.",
+            "why": "Comprueba el extremo superior de la curva de ebullición. La página calcula con la atmósfera estándar, 772 hPa, y queda 0,6 °C por debajo; la hoja redondea a grados enteros."
+          },
+          "weight": {
+            "title": "Bajo cuatro metros de agua: 105 °C",
+            "setting": "El pozo de la página, a 11 m bajo el suelo.",
+            "reads": "O’Hara y Esawi dan un punto de ebullición de 105 °C a 11 m de profundidad en el pozo. El agua nunca está allí a menos de unos 7 m bajo el suelo.",
+            "why": "Comprueba cuánto sube el punto de ebullición por el peso del agua. A mano: 11 − 7 = 4 m de agua. La página obtiene 103,6 °C; medio metro más o menos supone algo más de 1 °C."
+          },
+          "long_wait": {
+            "title": "Tras una erupción larga: 92 minutos",
+            "setting": "El pozo de la página, de una erupción larga a la siguiente.",
+            "reads": "La hoja de 2004 da 92 minutos hasta la siguiente erupción si la última duró más de 2,5 minutos. La entrada de agua, la sección y la profundidad del pozo son las de O’Hara y Esawi.",
+            "why": "Aquí el modelo está ajustado, no puesto a prueba: la potencia de calor se eligió para que la página dé este número. Solo el caso siguiente comprueba algo."
+          },
+          "short_wait": {
+            "title": "Tras una erupción corta: 65 minutos",
+            "setting": "El pozo de la página; tras cada erupción queda en él el tercio más bajo.",
+            "reads": "La hoja de 2004 da 65 minutos si la última erupción duró menos de 2,5 minutos. Para los años 2000 a 2011, O’Hara y Esawi encontraron un segundo máximo hacia los 60 a 65 minutos.",
+            "why": "Pone a prueba el modelo con un número que no se usó para ajustarlo. Obtiene 66 minutos: llenar un tercio menos ahorra 25 minutos. Que una erupción corta deje justo un tercio es una suposición de O’Hara y Esawi."
+          },
+          "steam": {
+            "title": "Vapor de agua a 118 °C: 4,5 %",
+            "setting": "Agua a 118 °C, el valor más alto a 21,7 m de profundidad, picos breves aparte.",
+            "reads": "Hurwitz y otros calculan que del agua a 118 °C que se expande sin rozamiento hasta 93 °C sale un 4,5 % de vapor. Sin tablas exactas vale X = c·(T − T₀)/L.",
+            "why": "Comprueba la parte de vapor. La página obtiene un 4,8 %, algo más, porque no descuenta el calor que el vapor gasta al lanzar el agua."
+          },
+          "jet": {
+            "title": "Un chorro de 40 m: 28 m/s",
+            "setting": "La erupción de la página.",
+            "reads": "Sin resistencia del aire, la altura y la velocidad de un chorro cumplen v² = 2·g·h. Old Faithful lanza el agua a 40 m de media.",
+            "why": "Comprueba la velocidad frente a la altura media. A mano: √(2 · 9,81 · 40) = 28,0 m/s, 101 km/h. La altura misma está ajustada en el modelo, no predicha."
+          }
+        }
+      },
+      "symbols": {
+        "geyser_Ts": "punto de ebullición",
+        "geyser_hundred": "punto de ebullición de 100 °C (373,15 K) a 101 325 Pa",
+        "geyser_R": "constante de los gases",
+        "geyser_M": "masa de un mol de agua",
+        "geyser_L": "calor que convierte un kilogramo de agua en vapor",
+        "geyser_p": "presión a la profundidad z",
+        "geyser_p0": "presión del aire a 2240 m sobre el mar",
+        "geyser_rho": "densidad del agua caliente, 960 kg/m³",
+        "geyser_z": "agua por encima",
+        "geyser_dt": "tiempo de erupción a erupción",
+        "geyser_V": "agua que lanza una erupción",
+        "geyser_q": "agua que entra, 0,005 m³/s",
+        "geyser_th": "calentamiento hasta hervir, con el pozo ya lleno",
+        "geyser_Q": "salida en la erupción, 0,11 m³/s",
+        "geyser_x": "parte del agua que se hace vapor",
+        "geyser_c": "calor que calienta 1 K un kilogramo de agua",
+        "geyser_T": "temperatura del agua",
+        "geyser_T0": "punto de ebullición en la superficie",
+        "geyser_v": "velocidad en el suelo",
+        "geyser_h": "altura del chorro"
+      }
+    }
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "experiments": {
+    "maxwell": {
+      "at": {
+        "wheel": "Una ruota pesante è montata su un asse sottile, attorno al quale sono avvolti due nastri che pendono dall'alto. Si gira la ruota verso l'alto finché i nastri sono avvolti, e la si lascia andare.",
+        "climbs": "La ruota si srotola lentamente, si inverte in basso con uno strappo e risale riavvolgendosi, quasi fin dove è stata lasciata. La ruota standard cade in 3,3 s e risale ogni volta al 94 % dell'altezza precedente."
+      },
+      "refused": "L'asse deve essere più sottile della ruota.",
+      "view": "La ruota di Maxwell di fronte, appesa ai suoi due nastri",
+      "play": {
+        "title": "Lasciare andare la ruota",
+        "hint": "Al rallentatore più lento si vede lo strappo in basso: i nastri si allungano di pochi millimetri e rilanciano la ruota.",
+        "let_go": "Lasciare",
+        "phases": {
+          "down": "Si sta srotolando.",
+          "jerk": "In basso: i nastri si allungano e la rilanciano.",
+          "up": "Risale riavvolgendosi."
+        },
+        "tension": "Trazione dei nastri",
+        "weight_times": "Volte il peso",
+        "speed_now": "Velocità dell'asse",
+        "energy": "Energia del moto",
+        "translation": "Nella caduta e nella salita",
+        "rotation": "Nella rotazione",
+        "spin_unit": "giri/s"
+      },
+      "change": {
+        "title": "Modificare l'oggetto esposto",
+        "hint": "Un asse più sottile o una ruota più pesante sul bordo cadono più lentamente – e rendono più dolce lo strappo in basso.",
+        "shape": "Ruota",
+        "shapes": {
+          "disc": "Disco pieno",
+          "ring": "Ruota a raggi (massa nel cerchione)"
+        },
+        "axle": "Raggio dell'asse",
+        "axle_hint": "Dove sono avvolti i nastri.",
+        "wheel": "Raggio della ruota",
+        "mass": "Massa della ruota",
+        "drop": "Lunghezza dei nastri",
+        "loss": "Attrito dei nastri",
+        "loss_hint": "I nastri si piegano attorno all'asse e sfregano: questa quota della loro trazione come momento frenante.",
+        "stiffness": "Rigidità dei nastri",
+        "stiffness_hint": "Con quanta forza tirerebbero i due nastri insieme se allungati di un metro. Più rigidi: uno strappo più breve e più duro."
+      },
+      "model": {
+        "intro": "I nastri si srotolano dall'asse senza strisciare: per ogni centimetro di caduta la ruota gira di un centimetro della circonferenza dell'asse. Poiché l'asse è sottile, ciò significa molta rotazione per poca caduta.",
+        "roll": "La ruota cade con accelerazione uniforme, ma solo con una piccola parte di quella di gravità: k dice quanto è più difficile mettere la ruota in rotazione che in moto. Lo sfregamento dei fili sull'asse, la quota c della loro trazione, frena la rotazione e la rende ancora un po' più lenta.",
+        "tension": "Per questo, mentre si srotola, i nastri reggono quasi tutto il peso.",
+        "share": "Questa quota dell'energia del moto è nella rotazione – il 98,8 % per la ruota standard."
+      },
+      "symbols": {
+        "a": "l'accelerazione della ruota mentre si srotola",
+        "g": "accelerazione di gravità, 9,81 m/s²",
+        "i": "il momento d'inerzia della ruota: ½·M·R² per un disco, M·R² per un anello",
+        "m": "la massa della ruota",
+        "r": "il raggio dell'asse",
+        "c": "lo sfregamento dei fili: questa quota della loro trazione frena la rotazione",
+        "t": "la trazione dei due nastri",
+        "s": "la rigidità dei due nastri insieme",
+        "v": "la velocità della ruota quando i nastri sono srotolati"
+      },
+      "sweet": {
+        "spin": "Quasi tutta l'energia è nella rotazione – qui il {{share}} % –, per questo la ruota cade così lentamente: ciò che dà l'altezza va nella rotazione, non nella caduta.",
+        "jerk": "In basso l'allungamento dei nastri ferma la caduta. Per {{ms}} ms la loro trazione sale a {{peak}} N, {{times}} volte il peso. La rotazione prosegue attraverso lo strappo e riavvolge i nastri dall'altro lato.",
+        "climbs": "Ogni volta la ruota risale al {{share}} % dell'altezza precedente: l'attrito dei nastri sull'asse le toglie qualcosa a ogni srotolarsi e riavvolgersi."
+      },
+      "chart": {
+        "height": "Altezza",
+        "tension": "Trazione dei nastri",
+        "time": "Tempo"
+      },
+      "figures": {
+        "fall": "Tempo di caduta",
+        "spin": "Rotazione in basso",
+        "peak": "Trazione massima",
+        "stretch": "Allungamento dei nastri"
+      },
+      "computed": {
+        "system": "Qui tutto ha una soluzione chiusa; nulla va calcolato passo dopo passo: caduta e salita sono uniformemente accelerate, e nello strappo la ruota compie mezza oscillazione di molla sui nastri allungati. A ogni immagine la pagina chiede dove si trova la ruota.",
+        "z": "quanto si allungano i nastri nello strappo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "maxwell": {
+          "fall_time": {
+            "title": "La caduta lenta",
+            "setting": "La ruota della pagina: disco pieno, 0,5 kg, raggio 6,5 cm, asse 5 mm, nastri lunghi 60 cm, senza attrito dei nastri; il tempo finché sono srotolati.",
+            "reads": "I nastri costringono la ruota a girare mentre cade. Poiché l'asse è così sottile, quasi tutta l'energia potenziale va nella rotazione, e la ruota cade come al rallentatore.",
+            "why": "Verifica lo srotolamento sull'asse sottile e il momento d'inerzia del disco: 3,2345 s per 60 cm, come la pagina a meno di 10⁻¹⁴."
+          },
+          "pull": {
+            "title": "I nastri reggono quasi tutto il peso",
+            "setting": "Come sopra, letto dopo 1 s di caduta.",
+            "reads": "Poiché la ruota cade così lentamente, i nastri tirano con quasi tutto il suo peso; ciò che manca accelera la caduta.",
+            "why": "Verifica la trazione dei nastri che indica la pagina: 4,846 N."
+          },
+          "back_up": {
+            "title": "Senza attrito, di nuovo fino in cima",
+            "setting": "Come sopra; letto nel punto più alto dopo il primo strappo.",
+            "reads": "Scendendo, l'energia potenziale diventa caduta e rotazione, lo strappo restituisce la velocità invariata, e salendo tutto torna energia potenziale.",
+            "why": "Verifica che caduta, strappo e salita si accordino: la ruota torna esattamente a 60 cm.",
+            "step": "La prima fonte dà l'energia nella caduta, MgL = ½Mv² + ½Iω². Lo strappo è un'oscillazione di molla la cui energia, secondo la seconda, resta la stessa: la ruota ne esce veloce quanto vi è entrata. In salita vale il calcolo della prima, a ritroso."
+          },
+          "jerk_time": {
+            "title": "Lo strappo: mezza oscillazione",
+            "setting": "Come sopra, i nastri insieme a 10 kN/m; dalla fine dei nastri finché la ruota risale.",
+            "reads": "In basso non è più lo srotolamento a frenare la ruota, ma i nastri, che si allungano: la ruota compie su di essi mezza oscillazione come su una molla e si inverte.",
+            "why": "Verifica lo strappo, il tempo in cui i nastri tirano più forte: 22,2 ms. I nastri assorbono anche il resto dell'accelerazione verso il basso, per questo dura 1,4 · 10⁻³ in più della mezza oscillazione.",
+            "step": "La fonte dà il periodo di una massa appesa a una molla. Lo strappo ne è la metà, purché la ruota arrivi così veloce che la sua piccola accelerazione verso il basso, al confronto, non conti."
+          },
+          "peak": {
+            "title": "La trazione massima nello strappo",
+            "setting": "Come sopra, i nastri insieme a 10 kN/m; la trazione massima durante lo strappo.",
+            "reads": "Nei nastri va solo l'energia della caduta, ½Mv², non quella della rotazione: questa prosegue attraverso lo strappo. Nel punto più basso i nastri tirano con il peso e in più con s·A.",
+            "why": "Verifica la trazione che la pagina indica nello strappo: 31,14 N, più di sei volte il peso di 4,90 N.",
+            "step": "La prima fonte dà la velocità v in basso. Nello strappo la ruota oscilla sui nastri attorno alla posizione in cui questi ne reggono il peso; secondo la seconda, nel punto più basso l'energia ½Mv² sta tutta nell'allungamento A oltre questa posizione: ½sA² = ½Mv²."
+          }
+        }
+      },
+      "symbols": {
+        "r_axle": "raggio dell'asse",
+        "R_wheel": "raggio della ruota",
+        "L_band": "lunghezza dei nastri",
+        "T_pull": "trazione dei due nastri insieme",
+        "omega_spin": "velocità di rotazione della ruota",
+        "h_top": "punto più alto dopo lo strappo, sopra l'estremità inferiore",
+        "dt_jerk": "durata dello strappo",
+        "s_band": "rigidità dei due nastri insieme",
+        "v_bottom": "velocità della ruota quando i nastri sono srotolati",
+        "F_band": "trazione massima dei nastri",
+        "A_stretch": "allungamento oltre la posizione in cui i nastri reggono il peso"
+      }
+    }
+  }
+}

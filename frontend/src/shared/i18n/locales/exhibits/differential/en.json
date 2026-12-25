@@ -1,0 +1,190 @@
+{
+  "experiments": {
+    "differential": {
+      "at": {
+        "bend": "A car drives round a right-hand bend. The left rear wheel rolls on the larger circle and has further to go than the right one. If both sat fixed on one axle, at least one would have to slip. Go-karts and some trams drive like that.",
+        "gears": "Beside it the rear axle's gearing lies open. The engine turns a toothed ring with a cage. In the cage two small bevel gears sit loose on a pin, and on the left and the right they mesh with a larger one that is joined to its wheel. Steer, and then put a wheel on ice."
+      },
+      "view_scene": "The car from above and beside it the bevel gears of its rear axle",
+      "view_trick": "The small bevel gear between the two large ones: straight on, in the bend, one wheel held",
+      "view_chart": "The steepest slope against one wheel's grip, open and locked",
+      "play": {
+        "title": "Steer, and one wheel on ice",
+        "hint": "Steer left and right and watch the small bevel gears. Then: “On ice”.",
+        "scene": "Drive",
+        "scene_bend": "Bend",
+        "scene_ice": "On ice",
+        "axle": "Differential",
+        "axle_open": "open",
+        "axle_locked": "locked",
+        "ice": "Ice under",
+        "ice_none": "neither",
+        "ice_left": "left",
+        "ice_right": "right",
+        "ice_both": "both",
+        "ice_short": "ice",
+        "steer": "Steering",
+        "steer_hint": "The front wheels' middle angle, positive to the right. At full lock, 32°, this page's car needs a circle of 11.7 m.",
+        "track": "Track",
+        "track_hint": "The distance between the two rear wheels, middle to middle. It alone sets how much further the outer wheel has to go.",
+        "slope": "Slope",
+        "slope_hint": "What the car is to climb. The marks: the steepest slope with one wheel on ice (grip 0.1), 5% open and 25% locked, and with both on asphalt 45%.",
+        "grip": "Grip on the ice",
+        "grip_hint": "What share of its load a wheel can at most put on the road as push. For ice 0.10 is the usual value; measured, it varies widely. Dry asphalt: 0.9.",
+        "caption_bend": "Left, the car from above: the rear wheels roll on two circles round one point, and at every quarter turn the tyre leaves a dab of paint. Right, the rear axle from behind, one tooth or spoke of each part painted dark.",
+        "caption_ice": "Left, the car from above on its slope; the arrows show what each rear wheel pushes with. If it cannot climb, the front wheels' brakes hold it. Right, the rear axle from behind.",
+        "above": "from above",
+        "behind": "from behind",
+        "per_ten": "for 10 m of the car",
+        "asks": "{{slope}}% takes {{need}} N",
+        "per_turn": "turns for one turn of the cage",
+        "tile_left": "Left has rolled",
+        "tile_right": "Right has rolled",
+        "tile_quarter": "Outer further, quarter bend",
+        "quarter_note": "the same at any radius",
+        "tile_circle": "Outermost wheel's circle",
+        "no_circle": "straight on, no circle",
+        "tile_front_left": "Front left, angle",
+        "tile_front_right": "Front right, angle",
+        "tile_need": "Push needed",
+        "tile_most": "Push possible",
+        "tile_left_nm": "Torque, left",
+        "tile_right_nm": "Torque, right",
+        "tile_open": "Steepest, open",
+        "tile_locked": "Steepest, locked",
+        "status": {
+          "straight": "Straight on: both wheels roll equally far, and the small bevel gears do not turn on their pin.",
+          "way_right": "Right-hand bend, radius {{radius}} m: for 10 m of the car the left wheel has {{outer}} m to go, the right one {{inner}} m.",
+          "way_left": "Left-hand bend, radius {{radius}} m: for 10 m of the car the right wheel has {{outer}} m to go, the left one {{inner}} m.",
+          "evens": "The small bevel gears turn on their pin and make up for it.",
+          "scrubs": "Locked, both turn equally fast: each tyre slips over {{scrub}}% of the way.",
+          "level": "On the level the car needs no push in this model to keep going: it rolls with any grip.",
+          "climbs": "The car climbs: it needs {{need}} N, and the rear wheels together could push with {{most}} N.",
+          "left_spins": "The left wheel spins, twice as fast as the cage, and the right one stands still. Both push equally little, {{most}} N together; it would take {{need}} N.",
+          "right_spins": "The right wheel spins, twice as fast as the cage, and the left one stands still. Both push equally little, {{most}} N together; it would take {{need}} N.",
+          "both_spin": "Both rear wheels spin: together they push with {{most}} N, and it would take {{need}} N."
+        }
+      },
+      "model": {
+        "bend_intro": "In a bend all four wheels roll on circles round the same point. It lies on the line of the rear axle. The two rear wheels stand a track apart, and so one circle is larger than the other.",
+        "ways": "The way is angle times radius. Taking one way from the other, the radius drops out: what is left is the angle the car turns through times the track.",
+        "bend_numbers": "With a track of 1.5 m that is 2.36 m in a quarter bend and 9.42 m in a full circle, as much in a car park as on a wide country road. Steered by 20°, the middle of the rear axle runs on a radius of 7.4 m: for 10 m the outer wheel has 11.0 m to go, the inner one 9.0 m.",
+        "ackermann": "So that no front tyre slips sideways either, each front wheel must stand square to its own radius. The inner one therefore turns further: at 20° in the middle, 22° against 18° (Ackermann steering).",
+        "gears_intro": "The engine turns the cage, not the wheels. The cage carries the small bevel gears round on their pin, and these push on a large one to the left and one to the right.",
+        "average": "Only the sum is fixed: the cage turns at the average of the two wheels. As much as one runs faster, the other runs slower. How the sum is shared out, the road decides.",
+        "small": "This is how fast the small bevel gears turn on their pin. Straight ahead they stand still on it and take both sides along like a wedge. This page reckons with 16 and 10 teeth.",
+        "torque": "A small bevel gear is a balance with arms of equal length: if it pressed harder on the left than on the right, it would simply turn away. So both wheels always get the same torque, however fast they go. Friction in the gearing is left out here.",
+        "ice_intro": "When one wheel stands on ice, the fairness turns against the car: the other wheel gets no more than this one can put on the road. Locked, both wheels are joined, and each pushes as hard as the ground under it allows.",
+        "push": "Open, twice the weaker grip counts; locked, the sum of both. Load times grip is the most a wheel can push with.",
+        "ice_numbers": "This page's numbers: grip 0.9 on dry asphalt, 0.1 on ice, 1400 kg, half of it on the rear axle (assumed). On a 10% slope the car needs 1366 N. Open, each wheel puts 342 N on the road, 683 N together, and the car stands. Locked, the wheel on asphalt pushes with 1025 N, and the car drives.",
+        "remedies": "Off-road vehicles, lorries and tractors therefore often have a lock. Other cars brake the spinning wheel: it then takes up more torque, and as much goes to the other."
+      },
+      "computed": {
+        "system": "Nothing has to be simulated step by step here: the steering angle, the track and the wheelbase give the ways, and these the speeds. On the slope a balance is enough: the rear wheels' push must carry what the slope pulls downhill of the weight.",
+        "slope": "Push against the pull of the slope: mass and gravity cancel out. With one wheel on ice it is at most 5% open and 25% locked, with both on dry asphalt 45%, as long as the engine is strong enough.",
+        "solved": "Assumed are a small car with a wheelbase of 2.7 m, a track of 1.5 m and tyres of 0.3 m rolling radius and 0.2 m width, and a walking pace, 1 m/s. At full lock it needs a circle of 11.7 m.",
+        "left_out": "Left out: the tyres' slip under load and at speed, where Ackermann's angles no longer hold; rolling resistance; the load's shift to the rear on a slope; that a spinning wheel grips less than one about to spin; friction in the gearing; the gear ratio from the engine to the cage. How a locked axle shares the push while both wheels still grip is assumed to be even."
+      },
+      "sweet": {
+        "trick": "The small bevel gear sits loose on its pin. Push the pin, and it takes both sides along. If one side lags, the gear rolls along it, and the other side gets ahead by just as much. That is how one shaft turns two wheels at different speeds: it only sets the average.",
+        "price": "The price: it also presses equally hard on both sides. When one wheel stands on ice, that wheel alone decides how much push both give. In this model, with one wheel on ice the car climbs 5% open and 25% locked."
+      },
+      "trick": {
+        "caption": "The small bevel gear face on, with the rims of the two large ones to the left and right. The arrows show how far each rim and the pin between them get: the pin is always at the middle.",
+        "straight": "straight on",
+        "bend": "in the bend",
+        "held": "right one stands"
+      },
+      "chart": {
+        "caption": "One wheel on the ground of the horizontal axis, the other on dry asphalt: how steep it can be at most. The dots show the grip on the ice as set.",
+        "slope": "Steepest slope in %",
+        "grip": "One wheel's grip"
+      },
+      "symbols": {
+        "s": "way of the outer and the inner rear wheel",
+        "phi": "angle the car turns through in the bend",
+        "R": "radius of the bend, at the middle of the rear axle",
+        "w": "track: distance between the rear wheels",
+        "delta": "front wheels' middle steering angle",
+        "delta_io": "steering angle of the inner and the outer front wheel",
+        "L": "wheelbase: distance between the axles",
+        "omega_lr": "turning speed of the left and the right wheel",
+        "omega_k": "turning speed of the cage",
+        "omega_z": "turning speed of the small bevel gears on their pin",
+        "Z": "teeth of a large bevel gear, here 16",
+        "z": "teeth of a small bevel gear, here 10",
+        "M_lr": "torque on the left and on the right wheel",
+        "M_k": "torque on the cage",
+        "F": "rear axle's largest push, open and locked",
+        "F_any": "rear axle's largest push: upper line open, lower line locked",
+        "mu": "grip under the left and the right wheel",
+        "N": "load on one rear wheel",
+        "m": "mass of the car",
+        "g": "acceleration of gravity",
+        "theta": "angle of the slope; its tangent times 100 is the slope in per cent"
+      }
+    },
+    "checks": {
+      "cases": {
+        "differential": {
+          "twice": {
+            "title": "One wheel stands: the other twice as fast",
+            "setting": "The left wheel on ice, a 10% slope, the differential open: the right one stands.",
+            "reads": "The rotational speed of one shaft is the average of the speeds of the others. In the extreme case one wheel stands still while the other turns twice as fast.",
+            "why": "Checks the average where it shows most. By hand: the cage turns at 1 m/s ÷ 0.3 m = 3.33 rad/s; with one wheel at naught, 6.67 rad/s are left for the other."
+          },
+          "inner": {
+            "title": "The inner front wheel on a radius of 5 m: 32.4°",
+            "setting": "A middle steering angle of 28.4° to the right, which puts the rear axle on a radius of 5 m.",
+            "reads": "The Ackermann equations follow from three right triangles with the wheelbase l and the distances r, r − w/2 and r + w/2 from the turning centre: tan φ = l/r, tan φᵢ = l/(r − w/2), tan φₒ = l/(r + w/2).",
+            "why": "Checks that the inner wheel turns further, and by how much. By hand: arctan(2.7 m ÷ (5 m − 0.75 m)) = 32.4°."
+          },
+          "circle": {
+            "title": "At full lock: a circle of 11.7 m",
+            "setting": "The largest steering angle of this page, 32° in the middle.",
+            "reads": "The curb-to-curb turning radius can be expressed in a simplified way as wheelbase over the sine of the steering angle, plus half the tyre width. The steering angle here is the outer front wheel's.",
+            "why": "Checks the outermost wheel's circle. By hand: rear axle at 4.32 m, outer wheel at 28.0°, 2 · (2.7 m ÷ sin 28.0° + 0.1 m) = 11.7 m."
+          },
+          "extra": {
+            "title": "A full circle: 9.42 m further outside",
+            "setting": "The page's bend, steered by 20°, a track of 1.5 m, once all the way round.",
+            "reads": "During cornering the outer wheels must travel farther than the inner ones, since they are on a larger radius.",
+            "why": "Checks both wheels' ways over a full circle. By hand: 2π · 8.17 m − 2π · 6.67 m = 9.42 m.",
+            "step": "The source says that the outer wheel has further to go, not how much. A circle's length is 2π times its radius; the radii differ by the track w, so the lengths differ by 2π·w."
+          },
+          "seventy": {
+            "title": "The wheel on ice spins at 70 N·m: the other gets only 70 too",
+            "setting": "The left wheel on ice so slippery that it spins at 70 N·m (grip 0.068), a 10% slope.",
+            "reads": "One tyre might begin to spin at as little as 70 N·m, since it is on ice. Since the same torque is always felt at both wheels, the wheel with traction cannot receive more than 70 N·m either, far less than is required to move the vehicle.",
+            "why": "Checks the equal torques on the source's own example. By hand: 70 N·m on the left, so 70 N·m on the right, although the right wheel stands on asphalt."
+          },
+          "locked": {
+            "title": "Locked with one wheel on ice: 25%",
+            "setting": "The left wheel on ice (0.1), the right one on dry asphalt (0.9), the differential locked, a 25% slope.",
+            "reads": "Locked, both wheels turn at the same speed, and each can apply as much force as the traction under it will allow. Grips: 0.1 on wet ice and 0.9 on dry asphalt; for ice 0.10 is the representative value, and measurements vary widely.",
+            "why": "Checks the steepest slope with the lock. By hand: (0.1 + 0.9) ÷ 4 = 0.25, five times the 5% without it.",
+            "step": "The source gives no slope. Each rear wheel carries a quarter of the weight (assumed), N = m·g·cos θ/4; the push (0.1 + 0.9)·N must carry m·g·sin θ, so tan θ = (0.1 + 0.9)/4."
+          }
+        }
+      },
+      "symbols": {
+        "differential_omega_lr": "turning speed of the left and the right wheel",
+        "differential_omega_K": "turning speed of the cage",
+        "differential_w": "track: distance between the rear wheels",
+        "differential_l": "wheelbase: distance between the axles",
+        "differential_r": "radius of the bend, at the middle of the rear axle",
+        "differential_M": "torque on the left and on the right wheel",
+        "differential_mu": "grip under the left and the right wheel",
+        "differential_N": "load on one rear wheel",
+        "differential_m": "mass of the car",
+        "differential_g": "acceleration of gravity",
+        "differential_theta": "angle of the slope; its tangent times 100 is the slope in per cent",
+        "differential_phi_i": "steering angle of the inner front wheel",
+        "differential_phi_o": "steering angle of the outer front wheel",
+        "differential_D": "diameter of the circle the outermost wheel needs",
+        "differential_b": "width of the tyre",
+        "differential_ds": "extra way of the outer rear wheel in a full circle"
+      }
+    }
+  }
+}

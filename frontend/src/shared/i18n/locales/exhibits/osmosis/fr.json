@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "osmosis": {
+      "at": {
+        "egg": "Du vinaigre a dissous la coquille d’un œuf. Il reste une peau fine où l’on ne voit aucun trou. Un tel œuf, de 75,5 grammes, a passé un jour dans l’eau lors d’une expérience scolaire et pesait ensuite 110 grammes.",
+        "syrup": "Un deuxième œuf était dans du sirop de maïs. Il a perdu de l’eau, pesait 66,5 grammes au lieu de 83,5 et était ridé.",
+        "cells": "Choisissez l’œuf, un globule rouge ou une cellule de feuille, et dissolvez du sel ou du sucre dans l’eau. Le verre est ici calculé, pour des solutions diluées : le sirop est trop fort pour le modèle."
+      },
+      "view_scene": "Une cellule dans un verre ; à côté, un morceau de sa peau très agrandi, avec de l’eau et des particules dissoutes",
+      "view_course": "Le volume de la cellule au cours du temps",
+      "view_trick": "La pression selon les grammes dissous, pour le sel de cuisine, le glucose et le sucre",
+      "scene": {
+        "inside": "dedans",
+        "outside": "dehors",
+        "in": "l’eau entre",
+        "out": "l’eau sort",
+        "even": "autant entre que sort",
+        "open": "la peau est ouverte",
+        "burst": "éclaté",
+        "after_h": "après {{t}} heures",
+        "after_s": "après {{t}} secondes"
+      },
+      "chart": {
+        "axis_h": "heures",
+        "axis_s": "secondes",
+        "rest": "repos",
+        "burst": "éclate",
+        "caption": "Le volume au cours du temps ; 100 % est la taille propre de la cellule, pour la feuille celle sans appui sur la paroi. En tirets horizontaux : là où l’eau trouve le repos ou la cellule éclate."
+      },
+      "trick": {
+        "axis": "grammes dans un litre",
+        "egg": "pression dans le blanc d’œuf",
+        "caption": "La pression osmotique à 20 °C. En travers, la pression dans le blanc d’œuf : 7 g de sel, 44 g de glucose ou 83 g de sucre par litre l’atteignent."
+      },
+      "play": {
+        "title": "L’eau passe, ce qui est dissous non",
+        "hint": "Dissolvez quelque chose dans l’eau et observez. Chaque changement commence avec une cellule neuve ; toute la course dure douze secondes.",
+        "water": "Eau",
+        "sea": "Mer",
+        "cell": "Dans le verre",
+        "cells": {
+          "egg": "Œuf sans coquille",
+          "red": "Globule rouge",
+          "leaf": "Cellule de feuille"
+        },
+        "solute": "Dissous",
+        "solutes": {
+          "salt": "Sel de cuisine",
+          "sugar": "Sucre",
+          "glucose": "Glucose"
+        },
+        "grams": "Dissous dans un litre",
+        "grams_hint": "Le sérum pour perfusions a 9 g de sel de cuisine, la mer 35 g. Au-delà d’environ 35 g de sel, la loi n’est plus qu’approchée.",
+        "celsius": "Température",
+        "celsius_hint": "De 0 à 40 °C la pression monte de 15 %. La vitesse à laquelle l’eau traverse la peau ne change pas ici.",
+        "caption": "À gauche la cellule, en tirets sa taille au début. À droite sa peau, très agrandie : l’eau passe, ce qui est dissous reste de son côté. Pas à l’échelle.",
+        "outside_tile": "Pression osmotique dehors",
+        "inside_tile": "Pression osmotique dedans, au début",
+        "now_tile": "Volume maintenant",
+        "end_tile": "Volume au repos",
+        "no_end": "pas de repos",
+        "half_tile": "Demi-temps jusqu’au repos",
+        "same_tile": "Aussi fort que dedans",
+        "mass_tile": "Un œuf de 75,5 g pèse",
+        "turgor_tile": "Pression sur la paroi",
+        "burst_tile": "Éclate au-dessous de",
+        "status": {
+          "endless": "Dans l’eau pure, il en entre toujours plus qu’il n’en sort ; dans ce modèle, l’œuf ne trouve jamais le repos. Il a maintenant {{now}} % de son volume.",
+          "swells": "Il y a moins de particules dissoutes dehors que dedans : l’eau entre jusqu’à ce que la cellule ait {{end}} % de son volume. C’est maintenant {{now}} %.",
+          "keeps": "Il y en a presque autant de dissoutes dehors que dedans : la cellule garde sa taille, {{end}} % à la fin. C’est maintenant {{now}} %.",
+          "shrinks": "Il y a plus de particules dissoutes dehors que dedans : l’eau sort jusqu’à ce qu’il reste {{end}} % du volume. C’est maintenant {{now}} %.",
+          "bursts": "Il y a trop peu de particules dissoutes dehors : le globule rouge gonfle en boule, puis éclate. Il a maintenant {{now}} % de son volume.",
+          "burst": "Après {{t}} s, le globule rouge était une boule. Sa peau ne grandit pas avec lui, il a donc éclaté.",
+          "crisp": "La cellule appuie contre sa paroi, maintenant avec {{now}} bar, à la fin avec {{end}} bar. C’est ce qui tient la feuille raide.",
+          "soft": "À la fin, la cellule n’appuie plus contre sa paroi qu’avec {{end}} bar : la feuille est presque molle. C’est maintenant {{now}} bar.",
+          "limp": "Il y a plus de particules dissoutes dehors que dans la cellule, qui est aussi forte que {{same}} g par litre. Elle perd de l’eau et finit par ne plus appuyer contre sa paroi : la feuille s’amollit. C’est maintenant {{now}} bar."
+        }
+      },
+      "model": {
+        "intro": "Les molécules d’eau traversent la peau, les particules dissoutes non. Elles se pressent contre elle et ne peuvent pas passer. Il en naît une différence de pression qui attire l’eau du côté où il y a le plus de particules dissoutes. C’est l’osmose. La pression qui retient tout juste l’eau est la pression osmotique.",
+        "pressure": "La pression osmotique suit le nombre des particules dissoutes, quelles qu’elles soient, et la température, comme la pression d’un gaz. Jacobus van ’t Hoff l’a trouvé dans les années 1880. Une mole, c’est 6,02·10²³ particules.",
+        "pressure_numbers": "Le blanc d’œuf gèle à −0,45 °C. Il en résulte 0,24 mol de particules dissoutes par litre et, à 20 °C, 5,9 bar : autant qu’au pied d’une colonne d’eau haute de 60 m.",
+        "flow": "Le volume v grandit tant qu’il y a plus de particules dissoutes dedans que dehors. Une paroi qui repousse compte en moins. Quand la cellule gonfle, son contenu se dilue et l’appel vers l’intérieur faiblit.",
+        "why": "On dit souvent que l’eau va simplement de là où il y a plus d’eau vers là où il y en a moins. Gerald Manning et Alan Kay ont exposé en 2023 pourquoi cela ne suffit pas comme explication : la peau repousse les particules dissoutes, et cela crée la différence de pression. Les formules sont les mêmes.",
+        "rest": "Sans paroi, l’eau est au repos quand il y a autant de particules dissoutes dedans que dehors. Dans l’eau pure, il n’y a pas de repos.",
+        "egg_numbers": "C’est pourquoi l’œuf gonfle toujours plus dans l’eau : dans le modèle, jusqu’à 178 % de son volume en deux jours. Un œuf réel tend sa peau et se déchire à un moment ; ce n’est pas calculé ici.",
+        "red_numbers": "Dans 9 g de sel par litre, un globule rouge garde 97 % de son volume. C’est pourquoi le sérum pour perfusions a cette force. Dans l’eau pure, il gonfle en boule, 1,45 fois son volume, et éclate dans le modèle après 0,5 s. La limite est à 4,6 g de sel par litre. Dans une étude sur 71 personnes, la moitié des globules a éclaté entre 4,2 et 4,7 g chez un groupe de 25 des 45 femmes, la zone centrale ; chez d’autres, la valeur était plus basse ou plus haute.",
+        "wall": "La cellule d’une plante a une paroi. Elle cède un peu et repousse. L’eau est au repos quand cette pression, la turgescence, compense la différence.",
+        "leaf_numbers": "Dans l’eau pure, la cellule appuie ici contre sa paroi avec 4,3 bar. Elle n’éclate pas, elle se tend. À partir de 5,8 g de sel par litre, elle n’appuie plus du tout. Cette limite découle d’une valeur supposée ici : 0,2 mol/L dans la cellule. La pression dans l’eau se situe alors entre les 3 et 5 bar mesurés chez le chénopode rouge. Aucune mesure de ce genre n’a été trouvée pour la laitue.",
+        "reverse": "Si l’on appuie plus fort que la pression osmotique, l’eau coule à l’envers. C’est ainsi que l’on fait de l’eau potable avec de l’eau de mer."
+      },
+      "computed": {
+        "system": "Une équation pour le volume, calculée en 4000 petits pas selon Runge et Kutta. Quand le globule rouge devient une boule, le calcul s’arrête.",
+        "half": "Près du repos, l’écart diminue de moitié toujours dans le même temps, comme dans la désintégration. Sans paroi, la deuxième fraction disparaît.",
+        "pace": "Dans 9 g de sel par litre, un globule rouge a un demi-temps de 0,24 s, calculé à partir de la perméabilité mesurée de sa peau. Pour la cellule de feuille, on a mis les 20 s mesurées. L’allure de l’œuf est ajustée au seul œuf de l’expérience scolaire qui est passé de 75,5 à 110 g ; elle ne vérifie donc rien. Dans une autre expérience, les œufs buvaient environ trois fois plus vite.",
+        "left_out": "La loi vaut pour les solutions diluées. Pour 35 g de sel par litre, elle donne 29,2 bar ; l’eau de mer a environ 27,4. On laisse de côté que la peau de l’œuf ne retient les petites particules qu’un moment, que de l’eau et de l’acide sont déjà entrés dans l’œuf dans le vinaigre, que tout n’est pas de l’eau non plus dans la cellule de feuille, que l’eau contre la peau ne se mélange que lentement, et ce que fait d’elle-même une cellule vivante."
+      },
+      "sweet": {
+        "salad": "Une feuille de salade est raide parce que ses cellules sont pleines d’eau et appuient contre leurs parois. S’il y a plus de particules dissoutes dans la vinaigrette que dans les cellules, du sel par exemple, l’eau sort. L’appui sur les parois disparaît et la feuille s’amollit. Des carottes molles redeviennent croquantes dans l’eau : là, l’eau revient.",
+        "count": "Ce sont les particules qui comptent, et non les grammes. Le sel de cuisine se sépare dans l’eau en deux ions, et ses particules sont légères : 9 g par litre font 7,5 bar. 9 g de sucre ne font que 0,6 bar. C’est pourquoi un peu de sel suffit à tirer l’eau d’une feuille.",
+        "dressing": "Dans une vraie salade, il y a autre chose. Une couche de cire protège la feuille de la vinaigrette, et l’huile la traverse. Dans un essai d’America’s Test Kitchen, la salade qui avait reçu l’huile en premier était la plus fanée après 15 minutes."
+      },
+      "symbols": {
+        "Pi": "pression osmotique",
+        "c": "particules dissoutes dans un litre",
+        "R": "constante des gaz, 0,08314",
+        "T": "température depuis le zéro absolu",
+        "i": "particules par molécule : 2 pour le sel de cuisine, 1 pour le sucre",
+        "m": "ce qui est dissous dans un litre",
+        "M": "masse d’une mole : sel de cuisine 58,44, sucre 342,3, glucose 180,16",
+        "v": "volume de la cellule, 1 étant sa taille propre",
+        "t": "temps",
+        "kappa": "facilité avec laquelle l’eau traverse la peau",
+        "ci": "particules dissoutes dedans",
+        "ca": "particules dissoutes dehors",
+        "P": "pression de la paroi, la turgescence ; sans paroi 0",
+        "n": "particules dans la cellule, divisées par son volume propre",
+        "b": "part de la cellule qui ne participe pas au gonflement et au rétrécissement",
+        "vend": "volume au repos",
+        "eps": "raideur de la paroi, ici 30 bar ; sans paroi 0",
+        "half": "demi-temps"
+      }
+    },
+    "checks": {
+      "cases": {
+        "osmosis": {
+          "glucose": {
+            "title": "Glucose à 37 °C : 7,6 atm",
+            "setting": "54,05 g de glucose par litre, 0,30 mol/L, à 37 °C.",
+            "reads": "OpenStax : 0,30 mol/L fois 0,08206 L·atm/(mol·K) fois 310 K donne 7,6 atm.",
+            "why": "Vérifie la pression osmotique sur un exemple résolu d’un manuel. Le livre arrondit 310,15 K à 310."
+          },
+          "pfeffer": {
+            "title": "Le sucre de Pfeffer : deux tiers d’atmosphère",
+            "setting": "10 g de sucre par litre, 15 °C.",
+            "reads": "Van ’t Hoff dans sa conférence Nobel : une solution de sucre à un pour cent n’a pas moins de 2/3 atm.",
+            "why": "Vérifie la pression sur la première mesure exacte, de Wilhelm Pfeffer en 1877. La conférence n’indique pas la température ; à 15 °C, la page est 3,6 % au-dessus."
+          },
+          "saline": {
+            "title": "Sérum physiologique : 308 mmol de particules",
+            "setting": "9 g de sel de cuisine par litre.",
+            "reads": "Wikipédia : 0,90 % de sel de cuisine font 308 mOsm/L, soit 308 mmol de particules dissoutes par litre.",
+            "why": "Vérifie que le sel de cuisine compte double : chaque molécule se sépare en deux ions."
+          },
+          "burst": {
+            "title": "Là où éclatent les globules rouges",
+            "setting": "Un globule rouge dans 4,6 g de sel de cuisine par litre.",
+            "reads": "Dans une étude sur 71 personnes, la moitié des globules a éclaté entre 4,2 et 4,7 g de sel par litre chez un groupe de 25 des 45 femmes, la zone centrale ; chez d’autres, la valeur était plus basse ou plus haute. On compare avec le milieu, 4,45.",
+            "why": "Vérifie grossièrement la limite du modèle sur des globules mesurés : l’intervalle est celui d’un groupe choisi, pas une moyenne de tous. La limite n’est pas ajustée. Elle découle de 137 µm² de peau autour de 104 µm³ et des 46 % du volume qui ne participent pas à l’osmose (39 % seulement ne sont pas de l’eau). La page est 3,9 % au-dessus du milieu."
+          },
+          "sea": {
+            "title": "Eau de mer : environ 27 atm",
+            "setting": "35 g de sel de cuisine par litre, 20 °C.",
+            "reads": "Wikipédia : la pression osmotique de l’eau de mer est d’environ 27 atm, avec environ 35 g de sel par litre.",
+            "why": "Montre où la loi des solutions diluées devient inexacte : la page est 6,7 % trop haut. La mer contient aussi d’autres sels que le sel de cuisine, et ses ions se gênent entre eux."
+          },
+          "halfday": {
+            "title": "L’œuf après douze heures : 94,7 g",
+            "setting": "Un œuf sans coquille, 75,5 g, 12 heures dans l’eau pure.",
+            "reads": "Sont mesurés 75,5 g au début et 110,0 g après l’expérience. Entre les deux, le carré de l’eau dans l’œuf grandit régulièrement : à la moitié du temps, il est exactement au milieu.",
+            "why": "Vérifie le calcul en petits pas avec une formule qui s’en passe. L’allure elle-même est ajustée à cet œuf.",
+            "step": "Avec w, l’eau dans l’œuf, l’équation dans l’eau pure s’écrit dw/dt = κ·n/w. Donc w² grandit d’autant chaque heure."
+          }
+        }
+      },
+      "symbols": {
+        "osmosis_Pi": "pression osmotique",
+        "osmosis_c": "particules dissoutes dans un litre",
+        "osmosis_b": "part qui ne participe pas au gonflement, 0,46",
+        "osmosis_ci": "particules dans un litre d’eau de la cellule, 0,29",
+        "osmosis_cb": "particules dehors pour lesquelles le globule éclate",
+        "osmosis_A": "surface de la peau, 137",
+        "osmosis_V": "volume du globule rouge, 104",
+        "osmosis_w": "eau dans l’œuf, divisée par le volume au début",
+        "osmosis_vb": "volume en boule, en multiples du sien"
+      }
+    }
+  }
+}

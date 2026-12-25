@@ -1,0 +1,193 @@
+{
+  "experiments": {
+    "concrete": {
+      "at": {
+        "cube": "Ciment, eau, sable et gravier viennent d’être mélangés. Un cube de ce mélange repose dans un bac d’eau. Il ne s’y dissout pas. Il durcit de jour en jour.",
+        "wall": "À côté se dresse un mur du même béton dans son coffrage. Personne ne le chauffe, et pourtant son milieu devient chaud.",
+        "model": "La page calcule avec un modèle de ciment courant. Elle montre le principe et n’est pas une recette de construction."
+      },
+      "view_scene": "Un mur de béton en coupe avec sa température, à côté un cube de béton dans l’eau ou séché",
+      "view_course": "La température du mur et la résistance du cube sur 28 jours",
+      "view_water": "Où se trouve l’eau d’un mètre cube de béton sur 28 jours",
+      "scene": {
+        "middle": "Milieu : {{t}} °C",
+        "wall": "Mur : {{d}} m d’épaisseur",
+        "air": "Air : {{t}} °C",
+        "cube": "Cube : {{f}} MPa",
+        "wet": "dans l’eau",
+        "dry": "séché"
+      },
+      "chart": {
+        "middle": "milieu du mur",
+        "face": "surface du mur",
+        "cube": "votre cube",
+        "wet": "toujours dans l’eau",
+        "days": "jours après le mélange",
+        "caption": "En haut, la température du mur, au milieu et à la surface. En bas, la résistance de votre cube ; en tirets, celle d’un cube qui reste toujours dans l’eau. Le trait vertical marque l’instant présent."
+      },
+      "water": {
+        "solid": "dans la pierre : {{kg}} kg",
+        "gel": "dans les pores les plus fins : {{kg}} kg",
+        "free": "en reste : {{kg}} kg",
+        "caption": "L’eau d’un mètre cube de béton avec 300 kg de ciment et 150 kg d’eau, sur 28 jours à 20 °C. Rien n’a disparu. Elle est seulement ailleurs."
+      },
+      "play": {
+        "title": "Attendre 28 jours en une demi-minute",
+        "hint": "Lancez l’horloge. Puis sortez le cube plus tôt de l’eau et séchez-le, ou épaississez le mur.",
+        "to_end": "28 jours",
+        "days": "jours",
+        "wet": "Cube dans l’eau",
+        "wet_hint": "Ensuite, il est sorti et séché. À 28, il reste dans l’eau jusqu’à la fin.",
+        "water": "Eau par kilogramme de ciment",
+        "water_hint": "C’est l’eau ajoutée au mélange. Le repère : à partir de 0,42, il y aurait, selon Powers, assez d’eau pour tout le ciment.",
+        "thick": "Épaisseur du mur",
+        "thick_hint": "Plus le mur est épais, plus le chemin de la chaleur vers l’extérieur est long.",
+        "air": "Air et eau",
+        "air_hint": "C’est la température de l’air, du bac et du béton frais.",
+        "caption": "À gauche, le mur en coupe : plus il est chaud, plus il est orange. Le trait épais est la température à travers le mur, les tirets celle de l’air. À droite, le cube : plus le ciment a réagi, plus il est foncé.",
+        "cube_title": "Le cube",
+        "now_tile": "Résistance actuelle",
+        "end_tile": "Après 28 jours",
+        "reacted_tile": "Ciment qui a réagi",
+        "solid_tile": "Eau devenue pierre",
+        "wall_title": "Le milieu du mur",
+        "peak_tile": "Au plus chaud",
+        "when_tile": "Temps après le mélange",
+        "gap_tile": "Alors plus chaud que la surface",
+        "most_tile": "Hausse sans perte de chaleur",
+        "speeds": {
+          "6": "6 heures par seconde",
+          "24": "1 jour par seconde",
+          "96": "4 jours par seconde"
+        },
+        "status": {
+          "mixed": "Fraîchement mélangés : le cube et le mur sont à {{t}} °C et encore mous.",
+          "wet": "Après {{d}} jours, le cube a {{f}} MPa. Il est dans l’eau et continue de durcir.",
+          "end": "Après {{d}} jours dans l’eau, le cube a {{f}} MPa.",
+          "dry": "Le cube est sec depuis le jour {{d}} et reste à {{f}} MPa. Dans l’eau, il atteindrait {{wet}} MPa en 28 jours.",
+          "wall": "Le milieu du mur est à {{t}} °C, {{over}} K de plus que l’air."
+        }
+      },
+      "sweet": {
+        "answer": "Le béton durcit parce que le ciment réagit avec l’eau. Entre les grains pousse une nouvelle matière solide, le gel de ciment. Pour cela, l’eau ne s’en va pas. Sur les 150 kg d’un mètre cube, dans ce modèle, 48 kg sont après 28 jours dans la pierre elle-même et 39 kg dans ses pores les plus fins.",
+        "under": "C’est pourquoi le béton durcit aussi sous l’eau. S’il sèche trop tôt, l’eau manque au ciment, et il cesse de gagner en résistance. Un cube sec au bout d’un jour reste dans le modèle à 5,7 MPa au lieu de 24,1 MPa.",
+        "too_much": "Trop d’eau nuit pourtant. Celle que le ciment ne fixe pas laisse des pores plus gros, qui affaiblissent le béton. Avec 0,4 kg d’eau par kilogramme de ciment, le cube du modèle a 32,0 MPa après 28 jours, avec 0,7 kg seulement 14,8 MPa. Le vrai béton est en général plus résistant que celui du modèle ; ici, c’est la comparaison qui compte.",
+        "dam": "Dans les ouvrages épais, la chaleur devient un problème, car le béton peut se fissurer s’il n’est pas aussi chaud dedans que dehors. Pour le barrage Hoover, aux États-Unis, les ingénieurs ont calculé que, coulé d’une seule pièce, il aurait mis 125 ans à refroidir. On l’a donc construit en colonnes séparées et refroidi par de l’eau dans des tuyaux."
+      },
+      "model": {
+        "intro": "Le ciment est finement moulu. Chaque grain réagit avec l’eau de l’extérieur vers l’intérieur. Le modèle demande d’abord quelle part du ciment a déjà réagi. L’eau fixée, la chaleur et la résistance en découlent.",
+        "degree": "La part α qui a réagi croît d’abord à peine, puis vite, puis de plus en plus lentement vers une limite. La limite dépend de la quantité d’eau.",
+        "degree_numbers": "Avec moitié moins d’eau que de ciment, 74 % peuvent réagir ; après 28 jours à 20 °C, c’est 69 %. La formule de la limite est une moyenne sur de nombreux ciments. Pour le ciment dont les autres valeurs servent ici, on a mesuré 0,887, plus que les 0,743 de la formule.",
+        "age": "La chaleur accélère la réaction. Ce qui compte n’est pas l’horloge mais l’âge équivalent : une heure à la température T compte pour tant d’heures à 20 °C.",
+        "age_numbers": "À 5 °C, une heure ne compte que pour 0,40 heure. Ainsi, 28 jours froids valent 11 jours à 20 °C. À 35 °C, elle compte pour 2,3 heures.",
+        "water": "Chaque gramme de ciment qui réagit intègre 0,23 g d’eau à la pierre et en retient 0,19 g dans les pores du gel. C’est le modèle de Powers.",
+        "water_numbers": "Ensemble, cela fait 0,42 g. Avec moins d’eau dans le mélange, il n’y en a pas assez pour tout le ciment, sauf si de l’eau vient du dehors. Même avec assez d’eau, tout le ciment ne réagit pas sur cette page : selon la formule de la limite, c’est au plus 71 % à 0,42 et 81 % à 0,7.",
+        "strength": "La résistance f est la pression à laquelle le cube se rompt. Elle dépend de la part de l’espace entre les grains que remplit le gel. Les nombres sont ajustés à des essais sur du béton conservé dans de l’eau de chaux.",
+        "strength_numbers": "1 MPa correspond à peu près au poids de 10 kg sur chaque centimètre carré. Dans ces essais, il y avait 0,30 à 0,40 kg d’eau pour 1 kg de ciment. Pour plus d’eau, la page prolonge la formule. Le cube d’ici est nettement plus faible que du vrai béton : avec 0,4 kg d’eau, il arrive à 32,0 MPa après 28 jours ; dans les essais, c’était 47,3. Avec 0,5 kg, c’est 24,1 MPa ; pour un béton typique, Wikipédia indique 35. Cela tient surtout à la limite moyenne : avec les 0,887 mesurés au lieu de 0,743, ce serait 33,2 MPa.",
+        "rise": "Sans perte de chaleur, le béton s’échaufferait d’autant jusqu’à ce que tout le ciment qui peut réagir l’ait fait.",
+        "rise_numbers": "Ce serait 48 K. Dans un air à 20 °C, le milieu d’un mur de 20 cm atteint 32 °C dans le modèle, celui d’un mur de 1 m 52 °C, celui d’un mur de 2 m 60 °C. En 28 jours à 20 °C, un mètre cube libère environ 30 kWh.",
+        "compost": "Ici aussi, quelque chose chauffe de l’intérieur, d’autant plus que c’est épais :",
+        "heatpack": "Ici, un liquide devient solide, et il chauffe :"
+      },
+      "computed": {
+        "system": "Le cube est partout à la température de son eau. Pour lui, les formules ci-dessus suffisent, sans pas de temps. Dans le mur, chaque endroit a sa température et donc son âge.",
+        "heat": "Le mur s’échauffe par la réaction et par la chaleur venue des endroits voisins. À la surface, la chaleur passe dans l’air à travers le coffrage.",
+        "solved": "On calcule la moitié du mur en 20 couches ; l’autre moitié en est le reflet. Un pas de temps dure une demi-heure. La conduction est calculée avec les nouvelles températures, pour qu’un mur mince reste stable lui aussi.",
+        "assumed": "On suppose 300 kg de ciment par mètre cube et, des deux côtés, un coffrage de 18 mm de contreplaqué qui reste 28 jours. Quand le cube sèche, la réaction s’arrête ici d’un coup. Un vrai cube sèche lentement, de l’extérieur vers l’intérieur.",
+        "left_out": "Sont laissés de côté : le béton qui durcit à chaud est souvent un peu moins résistant à la fin. Le repos des premières heures. L’acier du mur, ses extrémités et le sol. Le soleil, les fissures et le lent séchage du mur."
+      },
+      "symbols": {
+        "alpha": "part du ciment qui a réagi",
+        "alpha_u": "part qui peut réagir au plus",
+        "te": "âge équivalent, ramené à 20 °C",
+        "tau": "temps qui fixe le rythme de la réaction, 16,88 h",
+        "beta": "forme de la courbe, 0,719",
+        "w": "eau par kilogramme de ciment dans le mélange",
+        "t": "temps depuis le mélange",
+        "E": "énergie d’activation, 41 977 J/mol",
+        "R": "constante des gaz",
+        "T": "température du béton",
+        "Tr": "température de référence, 293,15 K (20 °C)",
+        "W": "eau fixée",
+        "C": "ciment par mètre cube de béton",
+        "X": "part de l’espace que remplit le gel",
+        "f": "résistance",
+        "dT": "hausse de température",
+        "H": "chaleur que libère le ciment, 513 000 J/kg",
+        "rho": "masse volumique du béton",
+        "c": "capacité thermique massique du béton",
+        "x": "position à travers le mur",
+        "k": "conductivité thermique du béton, 2,0 W/(m·K)",
+        "h": "transfert de chaleur à travers le coffrage, 7 W/(m²·K)",
+        "Ta": "température de l’air"
+      }
+    },
+    "checks": {
+      "cases": {
+        "concrete": {
+          "most": {
+            "title": "Peu d’eau : plus d’un tiers reste du ciment",
+            "setting": "0,3 kg d’eau par kilogramme de ciment.",
+            "reads": "Miarka et ses coauteurs le calculent pour ce rapport : au plus 0,6261 du ciment peut réagir.",
+            "why": "Vérifie la limite vers laquelle tend la réaction."
+          },
+          "water": {
+            "title": "48 kg d’eau deviennent pierre",
+            "setting": "0,5 kg d’eau par kilogramme de ciment, 20 °C, le cube 28 jours dans l’eau.",
+            "reads": "Selon Powers, chaque gramme de ciment qui réagit fixe 0,23 g d’eau. Cela donne 47,75 kg dans un mètre cube.",
+            "why": "Vérifie l’eau fixée.",
+            "step": "Des 300 kg de ciment, 0,7428 fois e puissance −(16,88/672)^0,719 ont réagi après 672 heures, soit 0,6921. Fois 300 kg et fois 0,23, cela fait 47,75 kg."
+          },
+          "week": {
+            "title": "Déjà loin après une semaine",
+            "setting": "0,5 kg d’eau par kilogramme de ciment, 20 °C, le cube 28 jours dans l’eau.",
+            "reads": "Pour un béton typique, Wikipédia donne 23 MPa après une semaine et 35 MPa après quatre. Le rapport est de 0,657. Ici, il est de 0,796.",
+            "why": "Compare le rythme à celui d’un béton typique. Le ciment de cette page est plus rapide la première semaine, d’où la large tolérance."
+          },
+          "cold": {
+            "title": "Le froid ralentit",
+            "setting": "Air et eau à 5 °C.",
+            "reads": "La formule de l’âge équivalent : une heure à 5 °C compte pour 0,395 heure à 20 °C.",
+            "why": "Vérifie comment la température change le rythme. La source calcule avec 273 au lieu de 273,15 K, ce qui fait 0,1 %."
+          },
+          "sealed": {
+            "title": "48 K si rien ne se perd",
+            "setting": "0,5 kg d’eau par kilogramme de ciment.",
+            "reads": "Toute la chaleur reste dans le béton. Il s’échauffe de 47,95 K.",
+            "why": "Vérifie la chaleur contenue dans le ciment.",
+            "step": "La source pose l’échauffement égal à la chaleur libérée, divisée par la masse volumique et la capacité thermique. Sommé sur toute la réaction : 513 kJ/kg fois 300 kg/m³ fois 0,7428, divisé par 2370 kg/m³ et 1,006 kJ/(kg·K)."
+          },
+          "middle": {
+            "title": "Le milieu d’un mur épais",
+            "setting": "Un mur de 2 m, air à 20 °C, 0,5 kg d’eau par kilogramme de ciment.",
+            "reads": "Siew, Puapansawat et Wu donnent pour le centre des ouvrages une hausse de 30 à 70 °C, selon la forme et le mélange. Le milieu en est 50. Ici, c’est 40,3 K.",
+            "why": "Vérifie tout le calcul du mur. La tolérance est la fourchette de la source."
+          }
+        }
+      },
+      "symbols": {
+        "concrete_alpha_u": "part du ciment qui peut réagir au plus",
+        "concrete_w": "eau par kilogramme de ciment",
+        "concrete_Ws": "eau fixée dans la pierre, par mètre cube",
+        "concrete_C": "ciment par mètre cube de béton",
+        "concrete_tau": "temps qui fixe le rythme de la réaction",
+        "concrete_beta": "forme de la courbe",
+        "concrete_t": "temps dans l’eau à 20 °C",
+        "concrete_v": "rapport des résistances",
+        "concrete_f7": "résistance après 7 jours",
+        "concrete_f28": "résistance après 28 jours",
+        "concrete_r": "heures à 20 °C pour lesquelles compte une heure",
+        "concrete_E": "énergie d’activation",
+        "concrete_R": "constante des gaz",
+        "concrete_T": "température du béton",
+        "concrete_Tr": "température de référence, 20 °C",
+        "concrete_dT": "hausse de température",
+        "concrete_H": "chaleur que libère le ciment",
+        "concrete_rho": "masse volumique du béton",
+        "concrete_c": "capacité thermique massique du béton",
+        "concrete_Tm": "température la plus haute au milieu",
+        "concrete_Ta": "température de l’air"
+      }
+    }
+  }
+}

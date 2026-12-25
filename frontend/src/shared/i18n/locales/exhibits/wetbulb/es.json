@@ -1,0 +1,189 @@
+{
+  "experiments": {
+    "wetbulb": {
+      "at": {
+        "room": "Una persona en camiseta y pantalón corto está en una sala calurosa. A su lado cuelgan dos termómetros en el mismo aire. Uno está seco; el otro lleva un calcetín mojado y casi siempre marca menos.",
+        "play": "Ajuste lo caliente y lo húmedo que está el aire. ¿Cuánto sudor se evapora y cuánto solo resbala?"
+      },
+      "view_scene": "Una persona entre dos termómetros y dos barras: el sudor sube como vapor o resbala en gotas",
+      "view_chart": "Temperatura y humedad del aire: dónde basta sudar y dónde no",
+      "view_trick": "A 35 °C: el máximo calor que puede llevarse el sudor, del aire seco al saturado",
+      "scene": {
+        "dry": "seco",
+        "wet": "mojado",
+        "need": "debe salir",
+        "gone": "se evapora"
+      },
+      "chart": {
+        "up": "humedad del aire en %",
+        "along": "temperatura del aire en °C",
+        "enough": "basta sudar",
+        "too_much": "no basta",
+        "deadly": "Aquí el termómetro mojado marca 35 °C",
+        "measured": "límite medido en adultos jóvenes (2025)",
+        "caption": "Cada punto del mapa es un tipo de aire. En la zona coloreada, la persona del modelo mantiene su temperatura. El punto grande es el aire ajustado. Las mediciones valen para una actividad mínima."
+      },
+      "trick": {
+        "along": "humedad del aire en %",
+        "most": "lo máximo que puede evaporarse",
+        "need": "Esto debe salir: {{w}} W",
+        "caption": "Aire a 35 °C, de totalmente seco a saturado. A la izquierda del punto basta sudar; a la derecha, ya no."
+      },
+      "play": {
+        "title": "Sudar",
+        "hint": "Compare primero los tres tipos de aire de los botones. Dos están a la misma temperatura.",
+        "caption": "A la izquierda, los dos termómetros. Las líneas onduladas son sudor que se evapora; las gotas, sudor que resbala. La barra izquierda es el calor que debe salir: abajo el del cuerpo, encima el del aire. La derecha es lo que se lleva el sudor.",
+        "air": "Temperatura del aire",
+        "air_hint": "Lo que marca el termómetro seco. La marca es la temperatura de la piel: por encima, el aire calienta el cuerpo.",
+        "humidity": "Humedad del aire",
+        "humidity_hint": "Cuánto vapor de agua contiene el aire, comparado con el máximo que admite a esta temperatura. La marca indica hasta dónde basta sudar en el modelo.",
+        "heat": "Calor del cuerpo",
+        "heat_hint": "Cuánto calor produce el cuerpo. Las marcas proceden de mediciones: unos 90 W sentado (personas mayores), 159 W con actividad mínima, 260 W paseando.",
+        "sweat": "Máximo sudor posible",
+        "sweat_hint": "La persona no suda más que esto. Se suponen 0,5 L por hora. Varía mucho de una persona a otra.",
+        "skin": "Temperatura de la piel",
+        "skin_hint": "En el modelo se queda donde usted la ponga. En las mediciones, la piel estaba en el límite a entre 36 y 39 °C.",
+        "per_hour": "L/h",
+        "degrees_per_hour": "°C/h",
+        "wet_tile": "Termómetro mojado",
+        "gained_tile": "Calor del aire",
+        "most_tile": "Máximo por evaporación",
+        "evaporated_tile": "Sudor que se evapora",
+        "runs_tile": "Sudor que resbala",
+        "warming_tile": "El cuerpo se calienta",
+        "limit_tile": "Sudar basta hasta",
+        "no_limit": "Con ningún aire a esta temperatura",
+        "deadly_tile": "Termómetro mojado a 35 °C con",
+        "too_cool": "Solo posible con aire desde 35 °C",
+        "status": {
+          "none": "No hace falta sudar: el aire ya le quita al cuerpo suficiente calor.",
+          "enough": "Basta sudar: se evaporan {{evaporated}} L por hora y el cuerpo no se calienta.",
+          "damp": "El aire es demasiado húmedo: de {{sweat}} L de sudor por hora solo se evaporan {{evaporated}} L. El resto resbala y el cuerpo se calienta.",
+          "shut": "Ya no se evapora nada: el aire contiene al menos tanto vapor como el que está sobre la piel mojada. El cuerpo se calienta, al principio {{warming}} °C por hora.",
+          "dry": "Falta sudor: los {{evaporated}} L por hora se evaporan todos, pero haría falta más. El cuerpo se calienta."
+        }
+      },
+      "model": {
+        "intro": "Un cuerpo produce calor sin cesar, aunque apenas se haga nada. Para que no se caliente, ese calor debe salir. Puede pasar directamente al aire, o llevárselo el sudor. El modelo compara lo que debe salir con lo que puede salir.",
+        "need": "Este es el calor que debe llevarse el sudor: el del propio cuerpo más el que el aire añade a través de la ropa. Si el aire está más frío que la piel, él mismo quita calor y la segunda parte es negativa.",
+        "need_numbers": "La persona del modelo produce 159 W, como unos adultos jóvenes en una medición con actividad mínima. Su piel está a 35 °C. Por eso, con aire a 35 °C no pasa nada directamente y todo depende del sudor. El aire a 45 °C añade otros 117 W.",
+        "most": "Esto es lo máximo que puede salir por evaporación. El vapor de agua ejerce presión como cualquier gas, y esa presión indica cuánto hay. Cuenta cuánto mayor es justo sobre la piel mojada que en el aire. La temperatura del aire no aparece aquí.",
+        "most_numbers": "Sobre la piel mojada a 35 °C, el vapor tiene 5,6 kPa. El aire a 35 °C y 40 % contiene vapor a 2,3 kPa; así podrían salir 372 W, más que suficiente. Al 90 % son 5,1 kPa y ya solo salen 62 W.",
+        "sweat": "Este es el sudor que debe evaporarse para ello. Para volverse vapor, el agua necesita calor, y se lo quita a la piel. El sudor que gotea no lo ha hecho y apenas refresca.",
+        "sweat_numbers": "Un litro se lleva 2418 kJ, lo que la persona produce en algo más de cuatro horas. Por eso, para 159 W bastan 0,24 L por hora. En el modelo puede sudar como mucho 0,5 L, un valor supuesto. En adultos jóvenes con actividad mínima, en su límite, se midieron de media entre 0,23 y 0,37 L. Según Wikipedia, los adultos llegan hasta 2 a 4 L por hora.",
+        "warm": "Lo que no sale se queda en el cuerpo y lo calienta. La fórmula vale para el comienzo; después también cambia la piel.",
+        "warm_numbers": "A 35 °C y 90 % son al principio 1,6 °C por hora; al 100 %, 2,6 °C.",
+        "wet": "El termómetro mojado también se enfría por evaporación. Baja hasta que el aire le aporta tanto calor como le quita la evaporación. Esa temperatura se llama temperatura de bulbo húmedo. r indica cuánto vapor lleva un kilogramo de aire seco.",
+        "wet_numbers": "En aire a 35 °C marca 23,8 °C con un 40 % de humedad, 33,4 °C con un 90 % y 35 °C con un 100 %. Un juguete vive de esta diferencia:",
+        "deadly": "En 2010, Steven Sherwood y Matthew Huber escribieron: si el termómetro mojado marca más de 35 °C durante largo tiempo, las personas se sobrecalientan, porque ya no pueden desprenderse de su propio calor. Un estudio de 2023 llama a este límite el caso más favorable: muy en forma, sin ropa, con viento y a la sombra.",
+        "measured": "Medido, el límite está más abajo. En adultos jóvenes y sanos, Daniel Vecellio y sus colegas hallaron en 2022 una media de 30,55 °C en el termómetro mojado, con aire húmedo de 36 a 40 °C. El modelo lo acierta con 30,0 a 30,6 °C, pero en parte por suerte: en el límite, la piel real estaba más caliente que en el modelo y se evaporaba menos de lo posible, el 71 y el 65 % a 34 y 36 °C. Ambas cosas casi se compensan.",
+        "measured_dry": "En calor seco de 44 a 49 °C concuerda peor: el modelo permite allí entre un cuarto y dos tercios más de humedad que la medición. Un único valor del termómetro mojado, escriben los investigadores, no vale para todos los climas.",
+        "official": "Esta página calcula, no aconseja. Las personas mayores o enfermas llegan a su límite antes que el modelo. La Organización Mundial de la Salud califica el golpe de calor de emergencia médica. Recomienda ventiladores solo por debajo de 40 °C; por encima, calientan el cuerpo."
+      },
+      "computed": {
+        "system": "Se calcula un estado, no un proceso: para cada aire hay una respuesta. Solo puede evaporarse lo que permiten tres límites.",
+        "least": "Vale el menor de los tres: lo que el cuerpo debe perder, lo que admite el aire y el sudor del que dispone. Si no debe salir nada, no suda. Si el aire es más húmedo que la piel, E es negativo: el agua se condensa en la piel y la calienta.",
+        "limit": "Al igualar lo que debe salir y lo que puede salir, se obtiene el aire más húmedo en el que todavía basta sudar. Es el borde de la zona coloreada. Donde ni todo el sudor alcanza, termina.",
+        "solved": "Solo el termómetro mojado no puede calcularse directamente. Para ello, el navegador divide por la mitad 60 veces el intervalo donde está la solución.",
+        "left_out": "No están en el modelo: el viento, el sol y las paredes calientes; una piel que se calienta con el cuerpo; el sudor que gotea ya antes del límite; la edad, la enfermedad, la aclimatación y la sed."
+      },
+      "sweet": {
+        "trick": "El termómetro seco solo dice cómo pasa el calor directamente. A 35 °C, en el modelo no pasa nada, pues la piel está igual de caliente. Queda el sudor, y cuánto se evapora lo decide el vapor del aire. Por eso 35 °C secos y 35 °C húmedos son dos cosas distintas.",
+        "numbers": "En aire totalmente seco a 35 °C, la evaporación podría llevarse 619 W; en aire saturado, nada. Deben salir 159 W, y eso funciona hasta un 74 % de humedad. Sentado, con 90 W, funciona hasta el 85 %; caminando, con 260 W, solo hasta el 58 %. En cambio, a 45 °C y 10 % la persona mantiene su temperatura: allí el termómetro mojado marca 21,0 °C.",
+        "chill": "En invierno es el viento el que hace distinta la misma temperatura:"
+      },
+      "symbols": {
+        "Q": "calor que debe llevarse el sudor",
+        "M": "calor que produce el cuerpo",
+        "A": "superficie de la piel, 1,9 m²",
+        "T": "temperatura del aire",
+        "Ts": "temperatura de la piel, 35 °C",
+        "I": "cuánto aíslan la ropa y el aire en calma, 0,163",
+        "Emax": "máximo calor que puede salir por evaporación",
+        "ps": "presión del vapor justo sobre la piel mojada",
+        "p": "presión del vapor en el aire",
+        "R": "cuánto frenan el vapor la ropa y el aire, 0,0173",
+        "S": "sudor que se evapora en un segundo",
+        "E": "calor que se lleva el sudor",
+        "L": "calor que necesita un kilogramo de agua para evaporarse",
+        "dT": "calentamiento del cuerpo",
+        "dt": "tiempo en que ocurre",
+        "m": "masa del cuerpo, 75 kg",
+        "c": "calor que calienta 1 °C un kilogramo de cuerpo, 2980",
+        "r": "vapor por kilogramo de aire seco",
+        "psat": "presión máxima que puede tener el vapor a una temperatura",
+        "Tw": "temperatura en el termómetro mojado",
+        "beta": "vapor que gana r cuando el aire se enfría 1 °C: 0,402",
+        "Smax": "máximo sudor posible",
+        "phi": "humedad máxima con la que basta sudar, como fracción"
+      }
+    },
+    "checks": {
+      "cases": {
+        "wetbulb": {
+          "wet": {
+            "title": "El termómetro mojado a 36 °C",
+            "setting": "Aire a 36,0 °C con un 66,5 % de humedad.",
+            "reads": "Fisher y colegas (2025) indican para este aire 30,4 °C en el termómetro mojado.",
+            "why": "Comprueba el termómetro mojado: 30,2 °C. El valor de la fuente es la media de muchos ensayos; se admite un 1 %."
+          },
+          "most": {
+            "title": "Lo máximo que admite el aire húmedo",
+            "setting": "Aire a 33,9 °C con un 79,7 % de humedad, piel a 36,2 °C.",
+            "reads": "Fisher y colegas (2025), ecuación 5 y tabla 2: 101 W por metro cuadrado de piel. En 1,9 m² son 192 W.",
+            "why": "Comprueba el máximo calor que sale por evaporación: 197 W. La fuente promedia personas con pieles a distinta temperatura; se admite un 6 %, aproximadamente su propio margen."
+          },
+          "limit": {
+            "title": "El límite en calor húmedo",
+            "setting": "Aire a 38 °C con un 58 % de humedad, justo por debajo del límite del modelo.",
+            "reads": "Vecellio y colegas (2022): en aire húmedo de 36 a 40 °C, el límite de los adultos jóvenes es de 30,55 ± 0,98 °C en el termómetro mojado.",
+            "why": "Comprueba el modelo entero frente a una medición: 30,3 °C. Se admite un 3,2 %, la dispersión de la medición. La cercanía es en parte suerte, como explica el trasfondo."
+          },
+          "share": {
+            "title": "A 35 °C funciona hasta el 74 %",
+            "setting": "Aire y piel a 35 °C, 74 % de humedad, 159 W.",
+            "reads": "Fisher y colegas (2025), ecuaciones 5 y 6: lo máximo que se evapora y lo que debe evaporarse. Cottle y colegas (2023): 159 W con actividad mínima.",
+            "why": "Comprueba la respuesta de la página: 74,3 %. A partir de aquí el sudor resbala.",
+            "step": "Aire y piel están igual de calientes, así que deben evaporarse exactamente M = 159 W. De A(p_s − φp_s)/R = M se sigue φ = 1 − MR/(A p_s) = 1 − 1,450/5,649."
+          },
+          "sweat": {
+            "title": "Sudor a 45 °C con aire seco",
+            "setting": "Aire a 45 °C con un 10 % de humedad, piel a 35 °C, 159 W.",
+            "reads": "Fisher y colegas (2025), ecuaciones 4 y 6: lo que añade el aire y lo que debe salir. Wikipedia: cuánto calor necesita el agua para evaporarse.",
+            "why": "Comprueba el paso del calor al sudor: 0,41 L por hora, y todo se evapora.",
+            "step": "El aire aporta 1,9 · 10/0,163 = 116,6 W; con los 159 W son 275,6 W. En una hora son 992 kJ. Dividido entre 2417,6 kJ por litro da 0,41 L."
+          },
+          "shut": {
+            "title": "Aire saturado a 35 °C",
+            "setting": "Aire y piel a 35 °C, 100 % de humedad, 159 W.",
+            "reads": "Sherwood y Huber (2010): por encima de 35 °C en el termómetro mojado ya no se puede ceder el propio calor. Vanos y colegas (2023): un kilogramo de cuerpo necesita 2,98 kJ para 1 °C.",
+            "why": "Comprueba el caso en que ambas vías están cerradas: al principio el cuerpo se calienta 2,56 °C por hora.",
+            "step": "Aire y piel están igual de calientes y tienen el mismo vapor, así que no sale nada. 159 W son 572 kJ en una hora. Repartidos entre 75 kg · 2,98 kJ dan 2,56 °C."
+          }
+        }
+      },
+      "symbols": {
+        "wetbulb_Q": "calor que debe llevarse el sudor",
+        "wetbulb_M": "calor que produce el cuerpo",
+        "wetbulb_A": "superficie de la piel, 1,9 m²",
+        "wetbulb_T": "temperatura del aire",
+        "wetbulb_I": "cuánto aíslan la ropa y el aire en calma, 0,163",
+        "wetbulb_Emax": "máximo calor que puede salir por evaporación",
+        "wetbulb_ps": "presión del vapor justo sobre la piel mojada",
+        "wetbulb_p": "presión del vapor en el aire",
+        "wetbulb_R": "cuánto frenan el vapor la ropa y el aire, 0,0173",
+        "wetbulb_L": "calor que necesita un kilogramo de agua para evaporarse",
+        "wetbulb_dT": "calentamiento del cuerpo",
+        "wetbulb_dt": "tiempo en que ocurre",
+        "wetbulb_m": "masa del cuerpo, 75 kg",
+        "wetbulb_c": "calor que calienta 1 °C un kilogramo de cuerpo, 2980",
+        "wetbulb_r": "vapor por kilogramo de aire seco",
+        "wetbulb_psat": "presión máxima que puede tener el vapor a una temperatura",
+        "wetbulb_Tw": "temperatura en el termómetro mojado",
+        "wetbulb_beta": "vapor que gana r cuando el aire se enfría 1 °C: 0,402",
+        "wetbulb_phi": "humedad máxima con la que basta sudar, como fracción",
+        "wetbulb_S": "sudor que se evapora en un segundo"
+      }
+    }
+  }
+}

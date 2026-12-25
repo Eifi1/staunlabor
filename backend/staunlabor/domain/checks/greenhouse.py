@@ -15,7 +15,7 @@ at ipcc.ch: its numbers come through Wikipedia, which cites them by page. NASA
 Earth Observatory's energy budget, now at science.nasa.gov, holds.
 
 The page draws the browser port (``simulate/greenhouse.ts``), held to this
-engine by ``engine-cases.json``; what is measured here is the engine's
+engine by ``simulate/cases``; what is measured here is the engine's
 :func:`~staunlabor.domain.experiments.greenhouse.figures` and
 :func:`~staunlabor.domain.experiments.greenhouse.course`, the numbers the page
 shows. The expected values are the sources' formulas worked by hand.

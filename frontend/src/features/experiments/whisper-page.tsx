@@ -9,6 +9,7 @@ import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
 import { useGlidingTones } from "./doppler-sound";
+import { CHECKS } from "./checks/whisper";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld } from "./held";
 import { SoundSwitch } from "./play-controls";
@@ -69,6 +70,7 @@ export function WhisperPage() {
   return (
     <ExhibitFrame
       exhibit="whisper"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.whisper.at.dishes")}</p>

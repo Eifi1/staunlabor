@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "electrons": {
+      "at": {
+        "dot": "Electrons fly singly towards a plate with two narrow slits. Behind it a film records every hit. Each electron makes exactly one dot, and no one can predict where.",
+        "play": "Ten dots look like mere chance. After some thousands stripes stand there, although every electron was on its way alone. Shut a slit, or set up a detector that gives away the electrons' way: the stripes vanish.",
+        "real": "Such experiments are real. Merli, Missiroli and Pozzi did one in Bologna in 1974, Tonomura and colleagues at Hitachi in 1989, both with a charged wire in place of two slits. In 2013 Bach and colleagues in Nebraska used two real slits, 62 nm wide and 272 nm apart. The page starts with their dimensions. The experiments of 1989 and 2013 had no detector at the slits; here it is pure theory."
+      },
+      "view_film": "The film from the front with a dot for every electron",
+      "view_setup": "Source, plate with two slits and film, seen from above",
+      "view_chart": "How many electrons landed where, and the chance by the theory",
+      "view_trick": "1000 electrons through each slit by itself and 2000 with both open, with the dark halves",
+      "scene": {
+        "source": "Source",
+        "slits": "Slits, {{nm}} nm",
+        "film": "Film",
+        "way": "1 m",
+        "watcher": "Detector"
+      },
+      "play": {
+        "title": "Dot by dot",
+        "hint": "While the experiment runs, electrons come one by one at first, then faster and faster, until {{full}} are on the film. “+1” and “+100” send more. Every change exposes a new film with as many.",
+        "one": "Send 1 electron",
+        "hundred": "Send 100 electrons",
+        "slits": "Open",
+        "both": "Both slits",
+        "one_open": "Only one",
+        "pictures": "As many electrons as in the pictures of 1989",
+        "picture": "Film with {{n}} electrons",
+        "volts": "Voltage",
+        "volts_hint": "It speeds the electrons up. The higher it is, the faster they are and the shorter is their wave.",
+        "spacing": "Distance of the slits",
+        "spacing_hint": "From middle to middle. A nanometre (nm) is a millionth of a millimetre.",
+        "known": "Detector: way can be told to",
+        "known_hint": "At 0% the way can only be guessed. At 100% the detector at the slits gives away for certain where the electron comes through.",
+        "caption": "The film from the front, 2 mm wide, enlarged. Every dot is an electron; while they are few, the newest is yellow.",
+        "chart_caption": "Bars: how many electrons landed where. Line: the chance by the theory. The bright halves are all places nearer to the middle of a bright stripe than of a dark one.",
+        "setup_caption": "From above, not to scale. The arcs hint at the wave the theory calculates with, the curve at the film at the chance at each place.",
+        "bright_tile": "In the bright halves",
+        "bright_note": "expected: {{n}}%",
+        "stripe_tile": "Spacing of the stripes",
+        "contrast_tile": "Contrast of the stripes",
+        "guess_tile": "Way guessed right",
+        "guess_note": "of 100 electrons",
+        "wave_tile": "Wavelength",
+        "speed_tile": "Speed",
+        "status": {
+          "none": "The film is empty.",
+          "single": "There is 1 electron on the film, a single dot.",
+          "many": "There are {{n}} electrons on the film, each sent by itself.",
+          "stripes": "The theory expects stripes every {{mm}} mm.",
+          "partly": "The way can be told in part. The theory expects stripes every {{mm}} mm, with {{v}}% of their contrast.",
+          "known": "Every electron's way can be told. The theory expects no stripes.",
+          "one_slit": "Only one slit is open. The theory expects no stripes.",
+          "fine": "In the picture they are too fine to be seen."
+        }
+      },
+      "trick": {
+        "apart": "First only one slit, then only the other: {{each}} + {{each}}",
+        "both": "Both open: {{all}}",
+        "dark": "in the dark halves: {{n}}",
+        "caption": "Above, two films laid on top of each other, a colour for each slit. Below, one film with both slits open. The bars underneath show where the dark halves lie."
+      },
+      "model": {
+        "intro": "In 1924 Louis de Broglie proposed that a wave belongs to every electron. How long it is depends only on the electron's momentum, that is, on mass times speed.",
+        "wave": "The wavelength is Planck's constant divided by the momentum: the faster the electron, the shorter. The bracket is what relativity adds.",
+        "stripes": "The stripes stand further apart when the wave is longer or the film further away, and closer when the slits are further apart.",
+        "numbers": "600 V bring an electron to 14,500 km/s. Its wavelength is then 50 picometres (pm, trillionths of a metre), and on a film 1 m away the stripes stand 0.18 mm apart. At the 50,000 V of 1989 it is 5.4 pm, at 41% of the speed of light. Without relativity the wave would come out 2.4% too long.",
+        "sum_intro": "In the theory a number ψ belongs to each of the two ways. The chance of a dot is the square of its size. What matters is what one does first: the two numbers are added, and only then squared.",
+        "sum": "The last term makes the stripes. If the two numbers are equally large and in step, the chance is four times that of one slit; out of step it is nought.",
+        "film": "On the film: a broad hill, set by the width of each slit, and in it the stripes with the contrast V.",
+        "way_intro": "If it can be told which way each electron takes, there are no stripes. No one has to look: it is enough that the electron leaves a trace at the slit. Between wholly and not at all there are degrees.",
+        "way": "The better the way can be told (D), the weaker the stripes (V). Daniel Greenberger and Allaine Yasin derived this limit in 1988 for a way guessed from the preparation, Berthold-Georg Englert in 1996 for one a device gives away.",
+        "way_numbers": "If the way can be told to 60%, a guess is right in 80 of 100 cases, and the stripes keep at most 80% of their contrast. At 90% it is still 44%. They are gone altogether only when the way can be told for certain.",
+        "light": "Light makes such stripes too. How they depend on the colour and the slits is shown on the page “The double slit”."
+      },
+      "computed": {
+        "system": "The film shown is 2 mm wide and divided into 2000 cells. For each the formula above gives a chance, and all together make 1. For every electron a random number then decides in which cell it lands; a second one says how far up.",
+        "draw": "The electron lands in the cell at which the sum of the chances first exceeds the random number u. Nothing of the other electrons enters this calculation.",
+        "watcher": "For the detector the page takes the best case, V = √(1 − D²), one that disturbs no more than it must. A worse one would leave less of the stripes.",
+        "left_out": "Left out are the thickness of the plate and that real electrons do not all fly equally fast and exactly straight, which blurs real stripes. In the experiment of 2013 an electric lens enlarged the pattern; here the film stands 1 m behind the slits instead. At 600 V 91% of the electrons land on the 2 mm shown. The others miss it and are not counted."
+      },
+      "sweet": {
+        "alone": "Do the stripes come from the electrons getting in each other's way? No. In 1989 about 1000 electrons came each second. At their speed that is 124 km from one to the next on average, and the way from the source to the screen measured 1.5 m. So almost always there was at most one on its way.",
+        "both": "It is the two slits. With the values the page starts with, the calculation gives this: with only one open, half the electrons land where the dark halves lie with both: about 500 of 1000. If the second is opened, twice as many come through, and yet only about 360 of 2000 land there. In the theory it is not two electrons that add up but the two possibilities of a single one. The pattern is called interference.",
+        "argued": "What is measured are the dots and the stripes, and the theory predicts them correctly. What happens in between is argued over. Some say that asking for the way makes no sense without a measurement. According to de Broglie and Bohm every electron flies through one slit, guided by a wave that goes through both. In the many-worlds interpretation both ways are part of reality. The pattern on the film is the same for all three.",
+        "others": "Electrons are not alone in this. In 2013 a group in Vienna showed such stripes with molecules of 810 atoms, at gratings instead of two slits. Their wave is about a hundred times shorter than that of an electron after 600 V."
+      },
+      "symbols": {
+        "lambda": "wavelength of the electron",
+        "p": "momentum of the electron",
+        "h": "Planck's constant, 6.626 · 10⁻³⁴ J·s",
+        "U": "voltage the electron has run through",
+        "e": "charge of the electron, 1.602 · 10⁻¹⁹ C",
+        "m": "mass of the electron, 9.109 · 10⁻³¹ kg",
+        "c": "speed of light, 299,792,458 m/s",
+        "s": "distance from one bright stripe to the next",
+        "L": "distance from the slits to the film, 1 m",
+        "d": "distance of the slits from middle to middle",
+        "P": "chance of a dot at a place",
+        "psi": "what the way through the first and the second slit contributes",
+        "phi": "by how much the two contributions are out of step",
+        "x": "place on the film, from the middle",
+        "a": "width of a slit, 62 nm",
+        "beta": "by how much a slit's edges are out of step with its middle",
+        "V": "contrast of the stripes, from 0 to 1",
+        "D": "how well the way can be told, from 0 to 1",
+        "Pmax": "greatest and smallest chance beside each other",
+        "Pj": "chance of cell j",
+        "u": "random number between 0 and 1",
+        "j": "number of the cell"
+      }
+    },
+    "checks": {
+      "cases": {
+        "electrons": {
+          "wave": {
+            "title": "600 V: 50 pm",
+            "setting": "The electrons the page starts with, as in the experiment of 2013.",
+            "reads": "An electron beam with an energy of 600 eV has a de Broglie wavelength of 50 pm.",
+            "why": "Tests the wavelength against the figure of Bach and colleagues. The page calculates 50.05 pm. The source gives two digits, so a deviation of 1% is allowed."
+          },
+          "stripe": {
+            "title": "Stripes every 0.184 mm",
+            "setting": "600 V, the slits 272 nm apart, the film 1 m behind them.",
+            "reads": "At a distance z from the slits the stripes stand w = z·λ/d apart.",
+            "why": "Tests the spacing of the stripes on the film. By hand: 1 m · 50 pm / 272 nm = 0.184 mm."
+          },
+          "mask": {
+            "title": "To the edge of the mask: 50 stripes",
+            "setting": "The mask in the experiment of 2013: 240 µm behind the slits, its edge 2250 nm beside the middle.",
+            "reads": "The mask's edges lie 2250 nm from the middle and would only touch orders above the 50th.",
+            "why": "Tests the stripes far from the middle. Up to the edge the page counts 50.9 stripes: the 50th still passes, the 51st no longer."
+          },
+          "fast": {
+            "title": "50,000 V: 5.4 pm",
+            "setting": "The voltage in the experiment of 1989.",
+            "reads": "λ = h/√(2meV₀·(1 + eV₀/2mc²)), in the experiment 0.054 Å, that is 5.4 pm.",
+            "why": "Tests the wavelength at high speed, where relativity counts. The page calculates 5.36 pm; without it, it would be 5.48 pm."
+          },
+          "biprism": {
+            "title": "The experiment of 1989: stripes every 700 nm",
+            "setting": "50,000 V and two beams that meet at 8 millionths of a radian, as if from two slits seen at that angle from the film. Only the voltage is set here.",
+            "reads": "The spacing of the stripes is d = λ/2β. With λ = 0.054 Å and 2β = 8 · 10⁻⁶ rad, d = 7000 Å, that is 700 nm.",
+            "why": "Tests the same rule at the charged wire instead of the double slit. The page arrives at 669 nm. The angle is given to one digit only, so a deviation of a little over 6% is allowed."
+          },
+          "known": {
+            "title": "Way told to 60%: 80% contrast",
+            "setting": "600 V, 272 nm, the detector at 60%.",
+            "reads": "D² + V² ≤ 1 with V = (I_max − I_min)/(I_max + I_min).",
+            "why": "Tests the contrast in the middle of the film, with the broad hill divided out. By hand: √(1 − 0.6²) = 0.8. The source gives a limit; the page takes the best case, in which it is reached."
+          }
+        }
+      },
+      "symbols": {
+        "electrons_lambda": "wavelength of the electron",
+        "electrons_h": "Planck's constant, 6.626 · 10⁻³⁴ J·s",
+        "electrons_m": "mass of the electron, 9.109 · 10⁻³¹ kg",
+        "electrons_e": "charge of the electron, 1.602 · 10⁻¹⁹ C",
+        "electrons_U": "voltage",
+        "electrons_c": "speed of light",
+        "electrons_s": "spacing of the stripes",
+        "electrons_L": "distance from the slits to the film",
+        "electrons_d": "distance of the slits",
+        "electrons_n": "how many stripes up to the edge",
+        "electrons_b": "edge of the mask, from the middle",
+        "electrons_z": "distance from the slits to the mask",
+        "electrons_beta": "angle between the two beams",
+        "electrons_D": "how well the way can be told",
+        "electrons_V": "contrast of the stripes"
+      }
+    }
+  }
+}

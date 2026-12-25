@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "polymer": {
+      "at": {
+        "hands": "In a beaker swim 1200 molecules, red ones and blue ones. Each has a hand at either end, and a red hand only takes a blue one. Nylon 6,6 works like this: one kind carries two acid groups, the other two amino groups.",
+        "rod": "Above it hangs a glass rod. Wallace Carothers describes the move in his nylon patent: touch the molten mass with a rod and draw it away. If a thread follows, the chains are long enough.",
+        "play": "Set how many hands are taken, whether red ones are missing and whether some molecules have three hands. The beaker is computed: a real one holds unimaginably many molecules."
+      },
+      "view_scene": "A beaker full of red and blue molecules linking up, a glass rod above it",
+      "view_lengths": "Which share of the small molecules sits in chains of which length",
+      "view_trick": "The mean chain length over the share of red hands taken, from 90 to 100 %",
+      "scene": {
+        "short": "no thread",
+        "thread": "a thread",
+        "net": "a net",
+        "longest": "largest: {{n}}"
+      },
+      "chart": {
+        "axis": "links in the molecule",
+        "counted": "counted",
+        "flory": "after Flory",
+        "caption": "How long the molecules are that the small ones sit in. Bars: counted in the beaker. Dots: Flory’s formula, only for molecules with two hands."
+      },
+      "trick": {
+        "axis": "red hands taken",
+        "length": "mean links",
+        "even": "as many of each",
+        "one": "1 in 100 missing",
+        "five": "5 in 100 missing",
+        "mark": "mark for a thread: 88",
+        "caption": "The mean length over the last ten per cent. To the left of it everything lies below ten links."
+      },
+      "play": {
+        "title": "Hand in hand",
+        "hint": "Run the film or drag the first slider. Watch the last few per cent.",
+        "again": "Mix again",
+        "even": "Exactly as many",
+        "few": "One in 100 missing",
+        "three": "With three-handed",
+        "mix": "Mixture",
+        "progress": "Red hands taken",
+        "progress_hint": "Up to 90 % little happens. The mark for a thread lies at 98.9 % if the mixture is right.",
+        "balance": "Red hands for 100 blue ones",
+        "balance_hint": "If red ones are missing, blue hands stay free in the end and the chains stop growing.",
+        "branched": "Red hands on three-handed molecules",
+        "branched_hint": "A molecule with three hands makes the chain branch.",
+        "caption": "Each stroke is a molecule, each one with three hands a star of three strokes. The largest structure is drawn bold, the dots are free hands. What hangs from the rod follows from the computed mean length.",
+        "left_tile": "Molecules left",
+        "left_note": "of {{start}}",
+        "mean_tile": "Mean number of links",
+        "largest_tile": "Links in the largest",
+        "mass_tile": "Molecular mass, if this were nylon 6,6",
+        "mass_note": "mark: 10,000",
+        "most_tile": "Mean at most",
+        "most_note": "no limit",
+        "net_tile": "Net from",
+        "net_note": "never",
+        "alone_tile": "Still alone",
+        "status": {
+          "none": "No molecule holds another yet.",
+          "short": "Of {{start}} molecules {{left}} are left, {{mean}} links long on average: too short for a thread by Carothers’ mark.",
+          "stuck": "Red hands are missing: even with all of them taken, the structures get no longer than {{most}} links on average, too short for a thread by Carothers’ mark. Now it is {{mean}}.",
+          "thread": "Of {{start}} molecules {{left}} are left, {{mean}} links long on average: long enough for a thread by Carothers’ mark.",
+          "net": "A net has been growing since {{gel}} %, and the melt no longer flows. The largest structure holds {{share}} % of the small molecules together.",
+          "one": "All {{start}} molecules hang on one single chain: long enough for a thread by Carothers’ mark."
+        }
+      },
+      "model": {
+        "intro": "A long molecule made of many small ones is called a polymer. In nylon it grows link by link: an acid group and an amino group join, and a water molecule is set free. The new molecule again has two free ends, and any piece can join any other, long ones with long ones too.",
+        "count": "Every join turns two molecules into one. The mean length needs nothing more. This is Wallace Carothers’ equation, for as many red hands as blue ones.",
+        "count_numbers": "At 50 % it is 2 links, at 90 % 10, at 99 % 100, at 99.5 % 200.",
+        "spread": "Not all chains are equally long. Paul Flory assumed that every hand is taken with the same probability, however long its chain already is. A chain is then n links long if n − 1 hands in a row are taken and the next one is free.",
+        "spread_numbers": "That is why single molecules always remain the most frequent. At 90 % every tenth molecule in the beaker is still alone. Yet only a hundredth of the small molecules sits in them.",
+        "excess": "If red hands are missing, the chains end up with blue ones at both ends. Then nothing goes on.",
+        "excess_numbers": "With one in 100 missing, the mean is 199 links at most, with five missing 39. In practice heating helps: in two examples Carothers added 5 % too much of one kind and still got a polymer fit for spinning. Part of the excess can evaporate until the mixture is almost exactly right in the end.",
+        "net_intro": "A molecule with three hands makes the chain branch. Two new ways lead on from every branching. If on average more than one of them reaches another branching, the molecule never ends.",
+        "net": "From this share on there is a net without an end in the model. It is tiny at first and grows fast. Paul Flory and Walter Stockmayer worked this out.",
+        "net_numbers": "If all red molecules have three hands, the point lies at 70.7 %. The mean length there is only 6.6, since so many small molecules are left. At 80 % the net already holds 81 % of the beaker. If only one red hand in ten sits on a three-handed molecule, it starts at 95.3 %. Bakelite is such a net.",
+        "net_measured": "A report for NASA of 1971 tested this in the laboratory. Where the net begins, the melt turns so viscous that it no longer flows; that is how it is recognised. In the simple mixtures with the two-handed kind in excess, the net appeared where Flory’s equation says. With another three-handed molecule it came later. The authors suspect that the parts got in each other’s way there."
+      },
+      "computed": {
+        "draw": "The beaker is counted. All red hands are put in a random order, all blue ones in another; then the first red one takes the first blue one, and so on. “Mix again” draws a new order. Two-handed chains do not close into rings here, as Flory assumed: a red hand that would do so takes the next blue one.",
+        "share": "How much the net holds follows from one question to every red hand: does the way through it end somewhere? The answer stands on both sides of an equation, which can be solved for it.",
+        "share_numbers": "A small molecule is not part of the net if all ways out of it end.",
+        "mark": "The mark for a thread is a number from a patent, not a measured limit. In reality the mass grows tougher and easier to spin little by little.",
+        "film": "The film is not a clock. In it the free red hands become ten times fewer every four seconds. With a catalyst the mean length grows evenly with time: from 10 to 100 links then takes ten times as long as from 1 to 10.",
+        "left_out": "Left out are rings, which real chains form too, and the water, which undoes joins again unless it is removed. Also left out is how the chains tangle; that is what holds a real thread together."
+      },
+      "sweet": {
+        "count": "Every handshake turns two molecules into one. With 90 of 100 red hands taken, one molecule in ten is left: the chains have ten links on average. With 99 of 100 they have a hundred, with 99.5 two hundred. Nearly all the length comes at the end.",
+        "thread": "When is that a thread? In a patent of 1937 Carothers claimed substances with a molecular weight from 10,000 up. Converted to nylon 6,6 that is 88 links, and 98.9 % of the hands have to be taken. It is not a sharp limit.",
+        "wax": "How close wax and thread lie together is shown by an ester from the same patent. At a molecular weight of about 3000 it was a brittle wax, by Carothers’ equation already 97.6 % done. Seven days of heat and high vacuum took out what was still volatile, such as water. After that it could be drawn into strong fibres.",
+        "factory": "Commercial nylon 6,6 had a molecular weight of 15,000 to 18,000 in 1966. That is 133 to 159 links on average, or 99.2 to 99.4 % of the hands taken."
+      },
+      "symbols": {
+        "X": "mean length of the chains, in links",
+        "p": "share of red hands taken",
+        "N0": "molecules at the start",
+        "N": "molecules now",
+        "n": "length of a chain, in links",
+        "Pn": "share of chains with n links among all chains",
+        "r": "red hands for each blue one, at most 1",
+        "rho": "share of the red hands that sit on three-handed molecules",
+        "pc": "share of red hands taken at which the net starts",
+        "a": "probability that the way through a red hand ends somewhere",
+        "q": "probability that the way through a red hand leads to the next red molecule"
+      }
+    },
+    "checks": {
+      "cases": {
+        "polymer": {
+          "hundred": {
+            "title": "99 % taken: 100 links",
+            "setting": "As many red hands as blue ones, 99 % taken.",
+            "reads": "Wikipedia: a mean length of 100 requires p = 99 %.",
+            "why": "Checks that the counted beaker follows Carothers’ equation: of 1200 molecules, 1188 joins leave 12."
+          },
+          "excess": {
+            "title": "One in 100 missing: 199 at most",
+            "setting": "99 red hands for 100 blue ones, 99.9 % taken.",
+            "reads": "Wikipedia: for a 1 % excess, r = 0.99, the limiting mean length is 199.",
+            "why": "Checks the limit an inexact mixture sets. Compared is the tile “Mean at most”."
+          },
+          "alone": {
+            "title": "At 90 % every tenth is still alone",
+            "setting": "As many red hands as blue ones, 90 % taken.",
+            "reads": "Wikipedia: the share of chains with x links is (1 − p)·p^(x−1). For x = 1 and p = 0.9 that is 0.1.",
+            "why": "Checks Flory’s distribution where it starts. Compared is the page’s formula; in this one draw 10 of 120 are alone."
+          },
+          "ten_thousand": {
+            "title": "Molecular mass 10,000: 98.9 % taken",
+            "setting": "As many red hands as blue ones, 98.9 % taken.",
+            "reads": "A pair in nylon 6,6, C₁₂H₂₂N₂O₂, weighs 226.32 g/mol, so one link weighs 113.16. Carothers’ mark of 10,000 is 88.4 links.",
+            "why": "Checks where the page lets the thread begin. The mark comes from Carothers’ patent, converting it to nylon 6,6 is ours.",
+            "step": "From X = 1/(1 − p) follows p = 1 − 1/X, with X = 10,000/113.16."
+          },
+          "net": {
+            "title": "All red ones with three hands: a net from 70.7 %",
+            "setting": "As many hands of each, all red molecules with three hands, 70 % taken: just before it.",
+            "reads": "Wikipedia: the point lies at 1/√(r·(1 + ρ·(f − 2))). With r = 1, ρ = 1 and f = 3 hands that is 1/√2.",
+            "why": "Checks where the net starts."
+          },
+          "edge": {
+            "title": "Measured: where the net fails to come",
+            "setting": "Half the red hands on three-handed molecules, two red ones for three blue ones, 99.9 % taken.",
+            "reads": "Report for NASA, 1971: the net began where there are 1 + P of the surplus hands for each of the others. P is the share on three-handed molecules. With P = 0.5 that is three blue ones for two red ones, and only the very last red hand brings the net.",
+            "why": "Checks the start of the net against measurements instead of the formula. For one of the kinds studied the measured branching lay up to 0.6 % off the theory. The page computes only up to 99.9 %, so the beaker stands just before it."
+          }
+        }
+      },
+      "symbols": {
+        "polymer_X": "mean length of the chains, in links",
+        "polymer_p": "share of red hands taken",
+        "polymer_r": "red hands for each blue one",
+        "polymer_P1": "share of single molecules",
+        "polymer_M": "molecular mass, mark for a thread",
+        "polymer_m": "mass of one link",
+        "polymer_pc": "share of red hands taken at which the net starts",
+        "polymer_rho": "share of the red hands on three-handed molecules"
+      }
+    }
+  }
+}

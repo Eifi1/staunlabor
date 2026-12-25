@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "hose": {
+      "view": "Una manguera cuelga de un brazo sobre un estanque; se curva hacia un lado, y de su extremo sale un chorro de agua que cae al estanque.",
+      "at": {
+        "hangs": "Sobre un estanque cuelga una manguera de un brazo, y por su extremo inferior sale el agua. Con poca agua, el extremo oscila despacio de un lado a otro, casi como un péndulo.",
+        "flow": "Si se abre el agua del todo, no se calma: la manguera empieza a serpentear y acaba dando latigazos, y el chorro salpica en todas direcciones.",
+        "here": "Aquí cuelga 1 m una manguera de jardín de 16 mm de diámetro interior. El control fija el agua en litros por minuto."
+      },
+      "play": {
+        "title": "La manguera sobre el estanque",
+        "hint": "Elija cuánta agua fluye y dé un empujón a la manguera. ¿Se calma, o empieza a dar latigazos?",
+        "nudge": "Empujar",
+        "still": "Detener",
+        "caption": "En trazos, la vertical bajo la abrazadera. El chorro sale del extremo en su dirección y cae al estanque.",
+        "caption_flat": "Sin gravedad, la manguera oscila como sobre una superficie lisa y horizontal, vista aquí desde arriba; el chorro sigue recto.",
+        "flow": "Agua",
+        "flow_hint": "El agua recorre la manguera a {{speed}} m/s.",
+        "hangs": "La manguera cuelga quieta. Dele un empujón.",
+        "sways": "Sin agua sigue oscilando: en el modelo nada la frena.",
+        "settles": "El agua la calma: cada oscilación se apaga.",
+        "whips": "Da latigazos: una oscilación crece por sí sola hasta que el dibujo la limita."
+      },
+      "verdict": {
+        "sways": "Sin agua, la manguera oscila sin amortiguación: en el modelo nada la frena.",
+        "settles": "Con {{flow}} L/min cada oscilación se apaga: el agua calma la manguera.",
+        "whips": "Con {{flow}} L/min una oscilación crece por sí sola: la manguera da latigazos."
+      },
+      "figures": {
+        "speed": "Velocidad del agua",
+        "push": "Empuje en el extremo",
+        "critical": "Latigazos desde",
+        "hz": "Oscila entonces a"
+      },
+      "argand": {
+        "label": "Las frecuencias de la manguera en el plano complejo mientras aumenta el agua: cada modo un camino, el caudal elegido un punto.",
+        "hint": "Cada modo de la manguera oscila como e^(iωτ): Re ω es su frecuencia, Im ω su amortiguación. Con más agua los ω se desplazan; donde Im ω de un modo baja de cero, el modo crece.",
+        "re": "Re ω (frecuencia)",
+        "im": "Im ω (amortiguación)",
+        "grows": "crece",
+        "crossing": "u_cr",
+        "mode": "Modo {{n}}",
+        "caption": "Desde la manguera sin agua hasta un tercio más allá de su límite, en tenue; en fuerte hasta el caudal elegido. En las unidades adimensionales de Païdoussis. Bajo el eje un modo crece; el anillo marca dónde lo cruza el primero."
+      },
+      "model": {
+        "intro": "La manguera se calcula como una viga elástica, empotrada arriba y libre abajo, por la que fluye agua (Gregory y Païdoussis, 1966). Oscila en un plano y se curva solo un poco. Su desplazamiento lateral, dividido por la longitud, obedece esta ecuación:",
+        "motion": "El primer término es la rigidez a flexión. u²η″ es el agua desviada con la manguera; en el extremo libre empuja en la dirección de la propia manguera, una fuerza seguidora. 2√β·u·η̇′ es la fuerza de Coriolis del agua en una manguera que gira. Los términos con γ son el peso bajo cada punto, que endereza la manguera colgante.",
+        "numbers_intro": "Tres números lo deciden todo: lo rápido que fluye el agua, lo pesada que es frente a la manguera y lo fuerte que su peso tira contra la rigidez.",
+        "numbers": "u es la velocidad del agua en unidades de la manguera, β la parte de la masa que es agua, γ el peso frente a la rigidez a flexión, τ el tiempo en unidades de la manguera.",
+        "hose": "La manguera de aquí es una manguera de jardín medida: 16 mm por dentro, 20 mm por fuera, su rigidez a flexión EI = 0,0634 N·m² (Guo y colegas, 2021). Su propia masa, 0,147 kg/m, se deduce de la pared con 1300 kg/m³ supuestos para PVC blando; el agua dentro pesa 0,201 kg/m. Así β = 0,58, con 1 m γ = 53,8, y u es 1,78 veces la velocidad en m/s.",
+        "push_intro": "El agua sale del extremo con su cantidad de movimiento y empuja la manguera hacia atrás, como el escape a un cohete:",
+        "push": "El empuje en el extremo apunta siempre a lo largo de la manguera. Con 95 L/min son 12,5 N, el peso de 1,27 kg.",
+        "omega_intro": "Todo pequeño movimiento de la manguera es una suma de modos, cada uno con una frecuencia compleja ω:",
+        "omega": "Re ω es la frecuencia de un modo, Im ω su amortiguación. Si Im ω es positiva, el modo se apaga. Si a la velocidad u_cr se vuelve negativa para un modo, ese modo crece por sí solo: la manguera aletea.",
+        "found": "Sin agua, la manguera colgante oscila despacio como un péndulo, 0,66 veces por segundo (cada 1,51 s; un péndulo de 1 m tarda 2,01 s). Un poco de agua la amortigua: con 40 L/min una oscilación cae a 1/e en 0,30 s, y lo más rápido con 74 L/min. Justo por encima de 95 L/min, con el agua a 7,89 m/s (u_cr = 14,04), crece el tercer modo, 3,66 veces por segundo. Sin gravedad, la manguera daría latigazos ya desde 67 L/min. Una más corta necesita más agua, 139 L/min con 50 cm, una más larga menos, 87 L/min con 1,20 m.",
+        "left_out": "Fuera del modelo: el viento que empuja la manguera, la amortiguación en la pared y por el aire (por eso sin agua la manguera oscila para siempre), las curvas grandes (el cálculo vale para pendientes pequeñas; cuando la manguera da latigazos, el dibujo fija su amplitud en vez de dejarla crecer sin fin), oscilar en todas direcciones en vez de en un plano, una boquilla, los remolinos del agua y la presión que estira una manguera real. Se calculan ocho modos; con doce, u_cr baja un 0,14 %."
+      },
+      "computed": {
+        "galerkin_intro": "El movimiento se compone de los modos de una viga empotrada sin agua:",
+        "modes": "Los modos de la viga: λ₁ = 1,8751, λ₂ = 4,6941 … son las raíces de la ecuación de frecuencias, halladas por bisección; σⱼ se deduce de λⱼ.",
+        "galerkin": "Ocho de estos modos, sustituidos y proyectados sobre cada uno, dan ocho ecuaciones acopladas. B, C y D son integrales de los modos y sus derivadas, con la regla de Gauss y Legendre.",
+        "roots_intro": "Con soluciones como e^(sτ) queda una ecuación de grado 16 en s:",
+        "roots": "Sus 16 raíces se buscan con el método de Durand y Kerner, evaluando el determinante en cada estimación. Desde la manguera sin agua, cada raíz sigue a su modo en pasos de 0,25 en u como mucho; donde una raíz cruza el eje, el paso se divide por la mitad 41 veces: u_cr.",
+        "loop": "El movimiento de la imagen: las 16 ecuaciones de primer orden, paso a paso con Runge-Kutta, 0,002 en τ cada vez. Por encima de u_cr las ecuaciones lineales crecerían sin fin; por eso el dibujo fija la pendiente media de la manguera en 0,5 rad reduciendo todo el estado: forma y ritmo se conservan. Un empujón da al extremo 0,5 m/s hacia un lado."
+      },
+      "symbols": {
+        "eta": "desplazamiento lateral, dividido por la longitud",
+        "xi": "posición a lo largo de la manguera desde la abrazadera, dividida por la longitud",
+        "primes": "derivadas respecto a ξ y a τ",
+        "u": "velocidad del agua en unidades de la manguera",
+        "beta": "parte de la masa que es agua",
+        "gamma": "peso frente a rigidez a flexión",
+        "U": "velocidad del agua en la manguera",
+        "L": "longitud de la manguera bajo la abrazadera",
+        "M": "masa del agua por metro",
+        "m": "masa de la manguera vacía por metro",
+        "EI": "rigidez a flexión de la manguera",
+        "g": "aceleración de la gravedad",
+        "t": "tiempo",
+        "tau": "tiempo en unidades de la manguera",
+        "F": "empuje en el extremo",
+        "rho": "densidad del agua, 1000",
+        "A": "sección interior",
+        "Q": "agua por unidad de tiempo",
+        "eta_hat": "forma de un modo",
+        "omega": "frecuencia compleja en unidades de la manguera",
+        "u_cr": "u a partir de la cual un modo crece",
+        "phi": "j-ésimo modo de la viga empotrada",
+        "lambda": "raíz de la ecuación de frecuencias",
+        "sigma": "medida del modo, a partir de λⱼ",
+        "q": "parte del j-ésimo modo en el movimiento",
+        "bcd": "integrales de los modos con sus derivadas",
+        "Lambda": "diagonal de las λⱼ⁴, la rigidez de los modos",
+        "s": "tasa de una solución como e^(sτ)",
+        "K": "la matriz delante de q",
+        "I": "matriz identidad"
+      },
+      "trick": {
+        "intro": "Lo rápido que una oscilación se apaga (bajo cero) o crece (sobre cero), frente al agua: primero más agua calma la manguera, luego todo cambia.",
+        "rate": "Tasa",
+        "flow": "Agua",
+        "here": "aquí",
+        "crossing": "latigazos desde",
+        "caption": "El movimiento más lento en apagarse, o el más rápido en crecer, de la manguera de la página, por segundo.",
+        "coriolis": "¿Por qué primero más calma? El agua que fluye por una manguera que gira sufre una fuerza de Coriolis contra el giro, y en el extremo el agua se lleva impulso. Eso frena todo movimiento, tanto más cuanto más rápido fluye el agua.",
+        "follower": "¿Y por qué luego el desenfreno? El empuje en el extremo apunta siempre a lo largo de la manguera, aunque el extremo esté inclinado: una fuerza seguidora, como en la columna de Beck. Introduce trabajo en la manguera, y por encima de u_cr vence a la amortiguación. La literatura lo llama la inestabilidad de la manguera de jardín."
+      },
+      "change": {
+        "title": "Cambiar la manguera",
+        "hint": "Más larga, cuelga más peso bajo cada punto; sin gravedad oscila como sobre una superficie lisa y horizontal.",
+        "length": "Longitud bajo la abrazadera",
+        "length_hint": "El doble de larga, ocho veces la γ.",
+        "gravity": "Gravedad",
+        "gravity_hint": "Desactivada: la manguera oscila en un plano horizontal, como en Gregory y Païdoussis.",
+        "never": "Esta manguera no da latigazos con ningún caudal de los que busca el cálculo.",
+        "whips_from": "Esta manguera da latigazos desde {{flow}} L/min.",
+        "u_per": "u por m/s",
+        "water": "Agua por metro",
+        "wall": "Manguera por metro"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hose": {
+          "root": {
+            "title": "La primera raíz de la viga: 1,8751",
+            "setting": "La manguera de la página, sin agua.",
+            "reads": "Una viga empotrada vibra solo donde cosh(βL) · cos(βL) + 1 = 0. La primera raíz está en β₁L = 0,596864π.",
+            "why": "Comprueba la raíz de la que parte el primer modo: la página coincide con la fuente en 3 · 10⁻⁷."
+          },
+          "second": {
+            "title": "La segunda raíz: 4,6941",
+            "setting": "La manguera de la página, sin agua.",
+            "reads": "La segunda raíz de la misma ecuación está en β₂L = 1,49418π.",
+            "why": "Comprueba el segundo modo, que participa en el aleteo: en 3 · 10⁻⁶, dentro de las seis cifras de la fuente."
+          },
+          "frequency": {
+            "title": "Sin agua ni gravedad: 3,5160",
+            "setting": "La manguera sin agua, la gravedad desactivada.",
+            "reads": "La frecuencia propia más baja de una viga empotrada es ω₁ = 3,5160/L² · √(EI/μ); en unidades de la manguera, 3,5160.",
+            "why": "Comprueba juntos los ocho modos, sus integrales y la búsqueda de raíces: sin agua ni gravedad la raíz más lenta debe ser λ₁². La página coincide con la fuente en 4 · 10⁻⁶."
+          },
+          "beck": {
+            "title": "Agua sin masa: la columna de Beck, 20,05",
+            "setting": "La gravedad desactivada, 70 L/min, justo por encima del límite de esta manguera. El caso mismo calcula con agua sin masa, β = 0.",
+            "reads": "Con β = 0 la manguera es una columna empotrada con una fuerza seguidora en el extremo, la columna de Beck. Es estable mientras p = PL²/EI quede por debajo de unos 20,05.",
+            "why": "Comprueba la fuerza seguidora sola, sin la fuerza de Coriolis que amortigua: u_cr² coincide con 20,05 en 1 · 10⁻⁵ (u_cr = 4,478)."
+          },
+          "hanging": {
+            "title": "El tubo colgante de la literatura: u_cr = 6,109",
+            "setting": "La manguera de 71 cm: así tiene casi la γ = 18,9 de la fuente (19,3; su β es 0,58, no 0,142); 110 L/min, justo por encima de su límite.",
+            "reads": "Para un tubo colgante con β = 0,142 y γ = 18,9, un cálculo con tres, cuatro y cinco funciones da u_cr = 6,175, 6,1425 y 6,1225.",
+            "why": "Comprueba juntas la gravedad, la fuerza de Coriolis y la fuerza seguidora: la página halla 6,109, un 0,22 % por debajo del valor con cinco funciones, menos que el último paso de ese valor, del 0,33 %."
+          },
+          "thrust": {
+            "title": "El empuje en el extremo: 12,5 N",
+            "setting": "95 L/min por la manguera de 16 mm.",
+            "reads": "A un cohete lo impulsa la cantidad de movimiento de su escape: empuje = velocidad del escape por masa expulsada por unidad de tiempo.",
+            "why": "Comprueba las unidades entre litros por minuto, sección y velocidad.",
+            "step": "Q = 95 L/min = 1,583 · 10⁻³ m³/s y A = π · (8 mm)² = 2,011 · 10⁻⁴ m², así que U = Q/A = 7,875 m/s. Se expulsan ρQ = 1,583 kg/s, y F = U · ρQ = ρAU² = 12,47 N."
+          }
+        }
+      },
+      "symbols": {
+        "hose_lambda": "raíz de la ecuación de frecuencias de la viga empotrada, por la longitud",
+        "hose_omega1": "frecuencia propia más baja de la viga",
+        "hose_L": "longitud de la manguera",
+        "hose_EI": "rigidez a flexión",
+        "hose_mu": "masa por metro",
+        "hose_beta": "parte de la masa por metro que es agua",
+        "hose_gamma": "peso frente a rigidez a flexión",
+        "hose_eta": "desplazamiento lateral dividido por la longitud",
+        "hose_xi": "posición a lo largo de la manguera desde la abrazadera, dividida por la longitud",
+        "hose_u": "velocidad del agua en unidades de la manguera",
+        "hose_ucr": "u a partir de la cual un modo crece",
+        "hose_p": "fuerza seguidora en unidades de la columna",
+        "hose_P": "fuerza seguidora en el extremo",
+        "hose_T": "empuje",
+        "hose_v": "velocidad del agua que sale",
+        "hose_dmdt": "masa expulsada por unidad de tiempo",
+        "hose_U": "velocidad del agua en la manguera",
+        "hose_Q": "agua por unidad de tiempo",
+        "hose_A": "sección interior",
+        "hose_rho": "densidad del agua"
+      }
+    }
+  }
+}

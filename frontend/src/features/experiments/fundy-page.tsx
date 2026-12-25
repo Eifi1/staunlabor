@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/fundy";
 import { ExhibitFrame } from "./exhibit-frame";
 import { FundyComputed, FundyModel, FundyTrick } from "./fundy-sections";
 import { BayView, LengthChart } from "./fundy-views";
@@ -54,6 +55,7 @@ export function FundyPage() {
   return (
     <ExhibitFrame
       exhibit="fundy"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.fundy.at.shore")}</p>

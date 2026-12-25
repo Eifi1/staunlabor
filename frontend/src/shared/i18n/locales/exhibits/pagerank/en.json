@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "pagerank": {
+      "at": {
+        "web": "Ten small web pages link to one another: the news, four on cooking, four on the sky, and a shop. None of the other nine links to the shop. So it has got itself a link farm: eight empty pages that point only to it.",
+        "start": "A surfer clicks his way through this web. Mostly he follows a link, now and then he starts over. The page he is on most often in the long run comes out on top. You decide where he may start over: anywhere, or only on pages you press.",
+        "surfer": "The reckoning is the one a search engine began with in 1998. Another page shows how it comes about; this one is only about the start pages:"
+      },
+      "view_web": "The web: pages as rings as large as their share, links as arrows, the surfer",
+      "view_bars": "Each page’s share from the start pages, beside its share with every page as a start",
+      "view_votes": "The shares seen from each single page, and their mean",
+      "page_label": "{{page}} {{name}}, share {{share}} %",
+      "farm_pages": "Farm pages",
+      "pages": {
+        "A": "News",
+        "B": "Bread",
+        "C": "Soup",
+        "D": "Spices",
+        "E": "Market",
+        "F": "Moon",
+        "G": "Telescope",
+        "H": "Planets",
+        "I": "Calendar",
+        "J": "Shop",
+        "plain": "Page {{page}}"
+      },
+      "play": {
+        "title": "Where does the surfer start?",
+        "hint": "Press a page, the news for instance: the surfer then starts over only there. You can choose several; pressing again takes one back.",
+        "step": "One click on",
+        "web": "Web",
+        "webs": {
+          "town": "Ten pages",
+          "four": "Four pages"
+        },
+        "speed": "Clicks per second",
+        "speeds": {
+          "2": "2",
+          "50": "50",
+          "5000": "5000"
+        },
+        "caption_web": "A ring’s area is the page’s share, its filling the run so far, from 20 clicks on. A house marks a chosen start page; without a house every page is one. Dashed: the surfer never gets there.",
+        "caption_bars": "Outline: the share in the long run, from your start pages. Filled: how often the surfer has been there so far. The stroke: the share when every page is a start page.",
+        "everywhere": "Every page a start page",
+        "farm": "Pages of the link farm",
+        "farm_hint": "So many empty pages link only to {{shop}}, and {{shop}} links only to them.",
+        "caught": "Link from {{page}} to {{shop}}",
+        "caught_hint": "Somebody was taken in by the shop, or left its link in a comment.",
+        "d": "Probability d of following a link",
+        "d_hint": "Otherwise the surfer starts over. 0.85 is the usual value.",
+        "status": {
+          "every": "Start: every page.",
+          "from": "Start only here: {{homes}}.",
+          "many": "Start on {{count}} pages.",
+          "front": "On top: {{page}} with {{share}} %.",
+          "level": "Level on top: {{count}} pages with {{share}} % each."
+        }
+      },
+      "figures": {
+        "clicks": "Clicks",
+        "begins": "begins here: {{page}}",
+        "followed": "last, by link: {{page}}",
+        "jumped": "last, started over: {{page}}",
+        "farm_page": "farm page {{page}}",
+        "first": "On top: {{page}}",
+        "several": "several",
+        "last": "Page {{page}}",
+        "unreached": "never reached; with every page a start: place {{before}}",
+        "place": "place {{place}}; with every page a start: {{before}}",
+        "entering": "{{page}}: links and starts, farm aside",
+        "boost": "the farm makes it {{factor}} times as much",
+        "boost_and_votes": "times {{factor}} by the farm, plus the farm’s own starts",
+        "no_farm": "no farm, so no more than that",
+        "never": "Pages he never sees",
+        "of": "of {{count}}, the farm aside",
+        "restart": "A new start, on average every",
+        "restart_unit": "clicks"
+      },
+      "votes": {
+        "from": "seen from",
+        "share": "share of the page, in %",
+        "farm": "{{count}} × farm page",
+        "farm_column": "Farm",
+        "mean": "Mean of all"
+      },
+      "sweet": {
+        "trick": "The trick is in starting over. If the surfer may start over anywhere, every page has a vote, and so does every farm page. In this web that makes 18 votes, and 9 of them are the shop’s: its own and those of its eight farm pages. So a page nobody else points to becomes the most important one, with 23.4 %. Without the farm it would have 1.5 %.",
+        "caption": "Each line is the web seen from one single page: that is how 100 % spread over the pages. Empty: no way leads there. At the foot the mean of all votes, which is the ranking with every page a start. Reckoned with the farm, the link and the d set above.",
+        "read": "With the settings at the start, read column J: from the nine other pages the shop is not to be seen, its votes all come from its own corner. It gives itself 54.1 %, each farm page gives it 45.9 %. Ask only the nine and you get a ranking without it. If all ten may vote but not the farm, it keeps 5.4 % and place 7.",
+        "mean": "A page’s share seen from several start pages is the mean of its shares seen from each single one. So to choose start pages is to decide whose votes count.",
+        "bubble": "That has another side. Whoever starts at the bread in this web never sees seven of the ten pages: no link leads from the kitchen to the sky. From the telescope, the telescope comes out on top with 38.4 % and the bread has 5.9 %. Both rankings are reckoned rightly; neither is the true one."
+      },
+      "model": {
+        "intro": "A page matters if pages that matter link to it. But the weight has to come from somewhere, and that is the new start: there it is put into the web, the links only hand it on.",
+        "share": "The surfer is on page i either because he started over there, or because a link brought him from a page j, which divides its share evenly among its links. With n chosen start pages v is 1/n for each of them and naught for all other pages. Together the shares add up to 1.",
+        "before": "If no page is chosen, v is the same for every page, those of the farm included. That is the ranking as it was first published.",
+        "farm_intro": "So the farm makes nothing as long as the surfer never starts there. It only holds on to what comes in: from the shop he goes to a farm page and from there back to the shop.",
+        "farm": "If the surfer starts neither at the shop nor on a farm page, the farm turns x, what comes in by links from outside, into 3.6 times as much at d = 0.85. Out of nothing it makes 3.6 times nothing.",
+        "caught": "That is why the soup is dangerous. If it sets a single link to the shop, 3.1 % come in with the news as the start page, and the farm turns them into 11.1 %: place 5 of 10.",
+        "votes": "If every page is a start page, though, and nobody outside links to the shop, its whole share comes from the votes of its own corner: one of its own and m from the farm, among N votes in the whole web.",
+        "history": "The inventors saw both as early as 1998. They let the surfer start over only on the page of the computer scientist John McCarthy, and then only on that of Netscape. The page of a professor of McCarthy’s department was at percentile 100.00 in the first case and at 93.89 in the second. Such personalized rankings, they wrote, are virtually immune to manipulation by commercial interests.",
+        "trust": "In 2004 Zoltán Gyöngyi, Hector Garcia-Molina and Jan Pedersen made TrustRank out of it: experts check a small set of good pages by hand, and the surfer starts over only there. Behind it is the assumption that good pages seldom link to bad ones.",
+        "price": "The price: somebody has to pick the start pages, and a good page that no way leads to from there gets as little as the farm. In a search engine of today such a ranking is only one of many criteria."
+      },
+      "computed": {
+        "web": "The web of ten pages is Staunlabor’s own invention, the gap between kitchen and sky included. The web of four pages is the example of a lecture at Stanford. Every page here has at least one link.",
+        "system": "No time runs here: the shares solve a system of linear equations with one unknown for each page, 20 at most. It is solved by elimination. For a real web one hands the shares on round after round instead, until nothing changes any more.",
+        "run": "The surfer throws a random number for each click. If it is below d he follows a link, else he starts over on one of the start pages. At d = 0.85 that happens every 6.7 clicks on average. The longer he runs, the nearer his visits come to the shares reckoned.",
+        "left_out": "Left out is everything else a search engine looks at, the words searched for first of all, and also how start pages are found and checked. Nobody clicks like this; the surfer is a picture for the reckoning."
+      },
+      "symbols": {
+        "x_i": "share of page i",
+        "d": "probability of following a link",
+        "v_i": "part of the new starts on page i: 1 over the number of start pages, else 0",
+        "j": "every page j with a link to page i",
+        "L_j": "number of links on page j",
+        "y": "share of the shop",
+        "x": "what comes to the shop by links from outside",
+        "N": "number of all pages, the farm’s included",
+        "m": "number of farm pages",
+        "vec": "all shares, written one below the other",
+        "vec_v": "all v, written likewise",
+        "M": "table of the links: column j, row i holds 1 over the number of links on page j if one of them leads to i, else 0",
+        "I": "the identity matrix: 1 on the diagonal, else 0",
+        "x_S": "share of page i seen from the start pages S",
+        "S": "the chosen start pages, s is one of them",
+        "size": "how many there are",
+        "x_s": "share of page i seen from page s alone"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "pagerank_x": "share of page i",
+        "pagerank_d": "probability of following a link",
+        "pagerank_v": "part of the new starts on page i: 1 over the number of start pages, else 0",
+        "pagerank_j": "every page j with a link to page i",
+        "pagerank_L": "number of links on page j",
+        "pagerank_y": "share of the shop",
+        "pagerank_in": "what comes to the shop by links from outside",
+        "pagerank_N": "number of all pages, the farm’s included",
+        "pagerank_m": "number of farm pages",
+        "pagerank_both": "share of B, the bread, with C and G as start pages",
+        "pagerank_single": "share of B seen from C alone or from G alone"
+      },
+      "cases": {
+        "pagerank": {
+          "one": {
+            "title": "From one page: A has 29.4 %",
+            "setting": "The web of four pages, d = 0.8, start only on A.",
+            "reads": "A lecture slide from Stanford gives 0.294, 0.118, 0.327 and 0.261 for this web.",
+            "why": "Checks the new start on a single page against somebody else’s example."
+          },
+          "pair": {
+            "title": "From two pages: C has 29.4 %",
+            "setting": "The web of four pages, d = 0.8, start on A and B.",
+            "reads": "The same slide gives 0.26, 0.20, 0.29 and 0.23 for it.",
+            "why": "Checks that the new starts are spread evenly over the start pages. The slide cuts off after two digits, so a hundredth may be missing."
+          },
+          "all": {
+            "title": "From all four: C has 39.7 %",
+            "setting": "The web of four pages, d = 0.8, every page a start.",
+            "reads": "The same slide gives 0.13, 0.10, 0.39 and 0.36 for it.",
+            "why": "Checks the case for comparison, the ranking without a chosen start page. Here too the slide cuts off after two digits."
+          },
+          "boost": {
+            "title": "The farm makes 3.6 times as much",
+            "setting": "Ten pages, eight farm pages, d = 0.85, start only on the news, a link from the soup to the shop.",
+            "reads": "The farm multiplies what comes from outside by 1/(1 − d²); for 0.85 the lecture gives 3.6.",
+            "why": "Checks that a farm once let in is as strong as ever: here the shop has 3.6036 times what comes in."
+          },
+          "farm": {
+            "title": "Every page a start: the shop has 23.4 %",
+            "setting": "As at the start: ten pages, eight farm pages, d = 0.85, no link to the shop.",
+            "reads": "The lecture adds up what comes from outside, what the farm pages give back, and the shop’s own new starts.",
+            "why": "Checks where the farm’s strength comes from when every page has a vote.",
+            "step": "The lecture drops the last term, (1 − d)/N, as very small. In a web of only N = 18 pages it counts, so it stays: 3.6036 · 0.15/18 = 3.0 % from the shop’s own starts and 0.85/1.85 · 8/18 = 20.4 % from the farm, together 23.4 %."
+          },
+          "blend": {
+            "title": "Two start pages are the mean: the bread has 20.7 %",
+            "setting": "Ten pages without a farm, d = 0.85, start on soup and telescope.",
+            "reads": "Haveliwala showed in 2003: mix the start pages, and the rankings mix in the same proportion.",
+            "why": "Checks the theorem this page’s trick stands on: 35.6 % from the soup and 5.9 % from the telescope, each reckoned round by round on its own, have the mean 20.7 %."
+          }
+        }
+      }
+    }
+  }
+}

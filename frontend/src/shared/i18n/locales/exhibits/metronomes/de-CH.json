@@ -1,0 +1,133 @@
+{
+  "experiments": {
+    "metronomes": {
+      "at": {
+        "board": "Auf einem leichten Brett stehen fünf Metronome, alle auf dasselbe Tempo gestellt. Das Brett liegt auf zwei leeren Getränkedosen und kann seitwärts rollen. Man startet die Metronome eines nach dem anderen, zu beliebigen Zeiten.",
+        "agree": "Zuerst ticken sie durcheinander. Nach weniger als einer Minute schwingen alle im Gleichtakt, und das Brett wiegt sich mit. Steht das Brett auf dem Tisch, finden sie nie zusammen."
+      },
+      "view": "Das Brett auf zwei Dosen von vorn, die Metronome darauf",
+      "play": {
+        "title": "Die Metronome starten",
+        "hint": "Tippen Sie auf ein Metronom, um es zu starten oder anzuhalten. Die Bewegung des Brettes ist {{times}}-mal vergrössert gezeichnet. Der Kreis zeigt, wo jedes Metronom in seiner Schwingung steht; der Pfeil ist ihr Mittel.",
+        "random": "Alle zufällig starten",
+        "stop_all": "Alle anhalten",
+        "each": "Die Metronome einzeln",
+        "start_one": "Metronom {{n}} starten",
+        "stop_one": "Metronom {{n}} anhalten",
+        "board": "Das Brett",
+        "free": "Auf den Dosen",
+        "held": "Auf dem Tisch",
+        "dial": "Wo jedes Metronom in seiner Schwingung steht, und ihr Mittel als Pfeil",
+        "trace": "Wie einig sie sich in der letzten Minute waren",
+        "answer": "Jetzt sind sie sich einig: R liegt über 0.99. Auf dem Tisch finden sie von selbst nie zusammen."
+      },
+      "figures": {
+        "order": "Einigkeit R",
+        "time": "Zeit",
+        "coupling": "Kopplung β"
+      },
+      "change": {
+        "title": "Das Exponat verändern",
+        "hint": "Ein leichteres Brett koppelt stärker. Liegen die Tempi zu weit auseinander, finden die Metronome nicht mehr zusammen.",
+        "count": "Anzahl Metronome",
+        "board": "Masse des Brettes",
+        "board_hint": "Ohne die Metronome. Ein schwereres Brett bewegt sich weniger, und die Kopplung wird schwächer.",
+        "spread": "Unterschied im Tempo",
+        "spread_hint": "Wie viel schneller das schnellste Metronom geht als das langsamste; die anderen liegen dazwischen."
+      },
+      "model": {
+        "intro": "James Pantaleone hat diesen Versuch 2002 mit zwei und mit sieben Metronomen gemacht und ein einfaches Modell dafür aufgestellt. Jedes Metronom ist ein Pendel; die Hemmung, die es antreibt, steckt in einem Term, der kleine Schwingungen anfacht und grosse bremst.",
+        "equation": "Die Gleichung des Metronoms i, die Zeit in Schwingungen gemessen: das Gewicht, der Antrieb, der die Schwingung bei etwa 45° hält (θ₀ = 0.39 rad, μ = 0.010), und die Trägheitskraft des Brettes, das sich unter dem Metronom bewegt.",
+        "board": "Von aussen schiebt niemand: Der Schwerpunkt von Brett und Metronomen bleibt, wo er ist. Schwingen die Pendel nach rechts, rollt das Brett nach links. β sagt, wie stark jedes Metronom das spürt; für Pantaleones zwei auf seinem Brett ist x₀ = 0.088 cm und β = 0.011.",
+        "order": "Wie einig sie sich sind, misst der Mittelwert ihrer Zeiger: R = 1, wenn alle im selben Takt schwingen, nahe 0, wenn sie verstreut sind.",
+        "lock": "Für zwei Metronome leitet Pantaleone daraus eine einzige Gleichung für ihren Phasenunterschied ψ her. Sie kommt zur Ruhe, wenn Δ klein genug ist: Dann eilt das schnellere um ψ* = arcsin(μΔ/(β(3γ + β))) voraus. Für seine zwei, ein halbes Prozent auseinander, sind das 3.1°; der Rechenkern findet 3.3°."
+      },
+      "symbols": {
+        "theta": "der Ausschlag des Pendels i",
+        "tau": "die Zeit, im Bogenmass der Schwingung gezählt",
+        "omega": "die Kreisfrequenz der Metronome, 10.9 1/s (208 Schläge pro Minute)",
+        "delta": "wie viel schneller oder langsamer Metronom i gestellt ist",
+        "mu": "die Stärke des Antriebs",
+        "theta0": "der Winkel, bei dem der Antrieb ins Bremsen umschlägt: die Hälfte des Ausschlags",
+        "beta": "die Kopplung durch das Brett",
+        "x": "wo das Brett steht",
+        "mr": "die Masse eines Pendels mal den Abstand seines Schwerpunkts von der Achse",
+        "M": "alles, was auf den Dosen rollt: Brett und Metronome",
+        "g": "Fallbeschleunigung, 9.81 m/s²",
+        "R": "wie einig sie sich sind, von 0 bis 1",
+        "phi": "wo Metronom j in seiner Schwingung steht",
+        "N": "die Anzahl laufender Metronome",
+        "psi": "der Phasenunterschied der beiden",
+        "gamma": "wie stark der grosse Ausschlag das Pendel verlangsamt",
+        "F": "was Gewicht und Antrieb allein beschleunigen",
+        "S": "die zweite Ableitung von Σ sin θⱼ: was das Brett bewegt"
+      },
+      "sweet": {
+        "push": "Jeder Schlag schiebt das Brett ein wenig – im Gleichtakt um etwa 1.4 mm hin und her –, und die Bewegung des Brettes schiebt jedes Metronom zur selben Phase hin.",
+        "in_step": "Von der Ausgangslage des Exponats aus sind sie auf den Dosen nach {{seconds}} s im Gleichtakt (R über 0.99). Auf dem Tisch erreicht R in denselben zwei Minuten höchstens {{most}}.",
+        "never": "Auf den Dosen finden sie in zwei Minuten nicht zusammen: Ihre Tempi liegen für diese Kopplung zu weit auseinander. Auf dem Tisch erreicht R höchstens {{most}}.",
+        "why": "Auf dem Tisch fehlt genau das: Das Brett steht still, keines spürt die anderen, und jedes behält sein eigenes Tempo. Ihre Abstände wandern langsam, so wie sich ihre Tempi unterscheiden."
+      },
+      "chart": {
+        "order": "Einigkeit R",
+        "time": "Zeit"
+      },
+      "computed": {
+        "solve": "Das Brett hängt an den Beschleunigungen aller Pendel, und jedes Pendel an der des Brettes. Weil alle dasselbe Brett teilen, lässt sich das in einem Zug auflösen: zuerst S aus einer Summe, dann jede Beschleunigung.",
+        "system": "So werden die 2N Gleichungen erster Ordnung, Ausschläge und ihre Geschwindigkeiten, explizit. Der Rechenkern löst sie mit dem Runge-Kutta-Verfahren in Schritten von 4 ms, 144 pro Schwingung; die Seite tut es mit denselben Schritten, einige pro Bild."
+      }
+    },
+    "checks": {
+      "cases": {
+        "metronomes": {
+          "lone": {
+            "title": "Ein Metronom allein schwingt bei 2θ₀",
+            "setting": "Ein Metronom, das Brett auf dem Tisch, aus 10° losgelassen; nach zwei Minuten der grösste Ausschlag der letzten fünf Sekunden.",
+            "reads": "Der Antrieb facht kleine Schwingungen an und bremst grosse. Ein Metronom allein kommt bei einem Ausschlag von etwa 2θ₀ zur Ruhe, mit Pantaleones θ₀ = 0.39 rad bei 44.69°.",
+            "why": "Prüft den Antrieb, das Vorzeichen seines Terms und seinen Winkel θ₀: Der Rechenkern schwingt bei 44.84°. Die 2θ₀ gelten in erster Ordnung in μ; der volle Sinus des Pendels macht den Ausschlag 0.3 % weiter."
+          },
+          "drift": {
+            "title": "Auf dem Tisch laufen zwei auseinander",
+            "setting": "Zwei Metronome, ein halbes Prozent auseinander (Δ = 0.005), das Brett auf dem Tisch, gemeinsam losgelassen; ihre Perioden über 200 s.",
+            "reads": "Ohne Kopplung wächst der Phasenunterschied gleichmässig, mit dem Unterschied der Frequenzen Δ: Das schnellere gewinnt in 2π/(ωΔ(1 − 3γ/2)) eine ganze Schwingung.",
+            "why": "Prüft, dass das Brett auf dem Tisch nichts koppelt und dass Δ dort steht, wo Pantaleone es hat: 119.95 s von Hand, 119.96 s im Rechenkern.",
+            "step": "Die erste Quelle gibt die Drift mit Δ, die zweite, dass ein Ausschlag von 2θ₀ jede Kreisfrequenz um den Faktor 1 − 3γ/2 verlangsamt, und damit auch ihren Unterschied; die dritte θ₀. Eine ganze Schwingung gewinnt das schnellere in 2π durch den Unterschied der Kreisfrequenzen."
+          },
+          "lag": {
+            "title": "Auf den Dosen eilt das schnellere voraus",
+            "setting": "Zwei Metronome auf Pantaleones Brett (58 g), ein halbes Prozent auseinander, auf den Dosen, gemeinsam losgelassen; nach 200 s.",
+            "reads": "Die beiden rasten ein, das schnellere um ψ* = arcsin(μΔ/(β(3γ + β))) voraus, mit β = x₀ω²/g aus Pantaleones x₀ = 0.088 cm.",
+            "why": "Prüft die Kopplung durch das Brett, ihre Stärke und ihr Vorzeichen: 3.11° nach der Formel, 3.27° im Rechenkern. Die Formel ist erste Ordnung und nimmt im Stoss des Brettes Sinus und Kosinus des 45°-Ausschlags wie für einen kleinen; das macht 5.4 % aus."
+          },
+          "inphase": {
+            "title": "Fast gegenläufig gestartet, schwingen zwei bald gleich",
+            "setting": "Zwei gleiche Metronome auf den Dosen, 170° auseinander losgelassen; ihr Phasenunterschied nach 200 s.",
+            "reads": "Gegenläufig zu schwingen ist auf dem freien Brett unstabil: Die beiden wandern zum Gleichtakt, eine halbe Schwingung weiter, wie Pantaleones Fig. 2 zeigt.",
+            "why": "Prüft, dass das freie Brett den Gleichtakt stabil macht und nicht den Gegentakt: Nach 200 s liegen die beiden 0.0006° auseinander."
+          },
+          "five": {
+            "title": "Fünf gleiche werden eins",
+            "setting": "Fünf gleiche Metronome auf Pantaleones Brett, auf den Dosen, in der verstreuten Ausgangslage des Exponats (R = 0.015); R nach zwei Minuten.",
+            "reads": "Der Ordnungsparameter R ist der Mittelwert der Zeiger aller Phasen: 1, wenn alle im selben Takt schwingen. Pantaleone sah sieben Metronome stets im Gleichtakt einrasten.",
+            "why": "Prüft das Brett mit mehr als zwei Metronomen und den Ordnungsparameter der Seite: Nach zwei Minuten fehlen R noch 5 · 10⁻⁶ an 1."
+          }
+        }
+      },
+      "symbols": {
+        "metronomes_amplitude": "der Ausschlag, bei dem ein Metronom allein schwingt",
+        "metronomes_theta0": "der Winkel, bei dem der Antrieb ins Bremsen umschlägt",
+        "metronomes_T_drift": "die Zeit, in der das schnellere eine Schwingung gewinnt",
+        "metronomes_omega": "die Kreisfrequenz der Metronome",
+        "metronomes_delta": "der Unterschied der beiden Kreisfrequenzen, in Einheiten von ω",
+        "metronomes_gamma": "wie stark der grosse Ausschlag das Pendel verlangsamt",
+        "metronomes_psi": "wie weit das schnellere vorauseilt",
+        "metronomes_mu": "die Stärke des Antriebs",
+        "metronomes_beta": "die Kopplung durch das Brett",
+        "metronomes_x0": "wie weit sich das Brett je Einheit von Σ sin θⱼ bewegt",
+        "metronomes_R": "der Ordnungsparameter: wie einig sie sich sind",
+        "metronomes_phi": "die Phase von Metronom j",
+        "metronomes_N": "die Anzahl Metronome"
+      }
+    }
+  }
+}

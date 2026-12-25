@@ -10,6 +10,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
 import { DyecolourComputed, DyecolourModel, DyecolourTrick } from "./dyecolour-sections";
 import { BoxView, SceneView } from "./dyecolour-views";
+import { CHECKS } from "./checks/dyecolour";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton } from "./play-controls";
@@ -53,6 +54,7 @@ export function DyecolourPage() {
   return (
     <ExhibitFrame
       exhibit="dyecolour"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.dyecolour.at.glass")}</p>

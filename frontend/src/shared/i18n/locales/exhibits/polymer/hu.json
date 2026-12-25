@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "polymer": {
+      "at": {
+        "hands": "Egy főzőpohárban 1200 molekula úszik, pirosak és kékek. Mindegyiknek mindkét végén van egy keze, és piros kéz csak kéket fog meg. A nejlon 6,6 is ilyen: az egyik fajtán két savcsoport van, a másikon két aminocsoport.",
+        "rod": "Fölötte egy üvegbot lóg. Wallace Carothers a nejlonszabadalmában leírja a mozdulatot: a megolvadt anyagot megérintjük egy bottal, majd elhúzzuk. Ha fonál követi, a láncok elég hosszúak.",
+        "play": "Állítsa be, hány kéz foglalt, hiányoznak-e pirosak, és van-e néhány molekulának három keze. A pohár számított: egy igaziban elképzelhetetlenül sok molekula van."
+      },
+      "view_scene": "Főzőpohár tele összekapcsolódó piros és kék molekulákkal, fölötte üvegbot",
+      "view_lengths": "A kis molekulák mekkora része milyen hosszú láncokban van",
+      "view_trick": "Az átlagos lánchossz a foglalt piros kezek aránya szerint, 90-től 100 %-ig",
+      "scene": {
+        "short": "nincs fonál",
+        "thread": "fonál",
+        "net": "háló",
+        "longest": "legnagyobb: {{n}}"
+      },
+      "chart": {
+        "axis": "láncszem a molekulában",
+        "counted": "megszámolva",
+        "flory": "Flory szerint",
+        "caption": "Milyen hosszú molekulákban vannak a kicsik. Oszlopok: a pohárban megszámolva. Pontok: Flory számítása, csak kétkezű molekulákra."
+      },
+      "trick": {
+        "axis": "foglalt piros kezek",
+        "length": "láncszem átlagosan",
+        "even": "egyforma sok",
+        "one": "100-ból 1 hiányzik",
+        "five": "100-ból 5 hiányzik",
+        "mark": "a fonál jele: 88",
+        "caption": "Az átlagos hossz az utolsó tíz százalékban. Ettől balra minden tíz láncszem alatt marad."
+      },
+      "play": {
+        "title": "Kéz a kézben",
+        "hint": "Indítsa el a filmet, vagy húzza az első csúszkát. Figyelje az utolsó néhány százalékot.",
+        "again": "Új keverés",
+        "even": "Pontosan ugyanannyi",
+        "few": "100-ból egy hiányzik",
+        "three": "Háromkezűekkel",
+        "mix": "Keverék",
+        "progress": "Foglalt piros kezek",
+        "progress_hint": "90 %-ig kevés történik. A fonál jele 98,9 %-nál van, ha a keverék pontos.",
+        "balance": "Piros kéz 100 kékre",
+        "balance_hint": "Ha pirosak hiányoznak, a végén kék kezek maradnak szabadon, és a láncok nem nőnek tovább.",
+        "branched": "Piros kezek háromkezű molekulákon",
+        "branched_hint": "A háromkezű molekula elágaztatja a láncot.",
+        "caption": "Minden vonás egy molekula, a háromkezűek három vonásból álló csillagok. A legnagyobb alakzat vastag, a pontok szabad kezek. Hogy mi lóg a boton, a számított átlagos hosszból következik.",
+        "left_tile": "Megmaradt molekulák",
+        "left_note": "ennyiből: {{start}}",
+        "mean_tile": "Láncszem átlagosan",
+        "largest_tile": "Láncszem a legnagyobban",
+        "mass_tile": "Molekulatömeg, ha nejlon 6,6 volna",
+        "mass_note": "jel: 10 000",
+        "most_tile": "Átlagosan legfeljebb",
+        "most_note": "nincs határ",
+        "net_tile": "Háló ettől",
+        "net_note": "soha",
+        "alone_tile": "Még egyedül",
+        "status": {
+          "none": "Még egyik molekula sem fog egy másikat.",
+          "short": "{{start}} molekulából {{left}} maradt, átlagosan {{mean}} láncszem hosszú: Carothers jele szerint túl rövid egy fonálhoz.",
+          "stuck": "Hiányoznak piros kezek: ha mind foglalt is, az alakzatok átlagosan legfeljebb {{most}} láncszemesek, Carothers jele szerint túl rövidek egy fonálhoz. Most {{mean}}.",
+          "thread": "{{start}} molekulából {{left}} maradt, átlagosan {{mean}} láncszem hosszú: Carothers jele szerint elég hosszú egy fonálhoz.",
+          "net": "{{gel}} % óta háló nő, és a massza már nem folyik. A legnagyobb alakzat a kis molekulák {{share}} %-át tartja össze.",
+          "one": "Mind a {{start}} molekula egyetlen láncon függ: Carothers jele szerint elég hosszú egy fonálhoz."
+        }
+      },
+      "model": {
+        "intro": "A sok kis molekulából álló hosszú molekula neve polimer. A nejlonban szemről szemre nő: egy savcsoport és egy aminocsoport összekapcsolódik, és felszabadul egy vízmolekula. Az új molekulának megint két szabad vége van, és bármelyik darab bármelyik másikkal összekapcsolódhat, hosszú a hosszúval is.",
+        "count": "Minden kapcsolat két molekulából egyet csinál. Az átlagos hosszhoz nem kell több. Ez Wallace Carothers egyenlete, ugyanannyi piros és kék kézre.",
+        "count_numbers": "50 %-nál ez 2 láncszem, 90 %-nál 10, 99 %-nál 100, 99,5 %-nál 200.",
+        "spread": "Nem minden lánc egyforma hosszú. Paul Flory feltette, hogy minden kéz ugyanakkora valószínűséggel foglalt, akármilyen hosszú már a lánca. Egy lánc akkor n szemes, ha n − 1 egymást követő kéz foglalt, a következő pedig szabad.",
+        "spread_numbers": "Ezért mindig az egyedülálló molekulák a leggyakoribbak. 90 %-nál a pohárban még minden tizedik molekula egyedül van. A kis molekuláknak azonban csak egy századrésze van bennük.",
+        "excess": "Ha piros kezek hiányoznak, a láncok mindkét végén kék kéz marad. Akkor nincs tovább.",
+        "excess_numbers": "Ha 100-ból egy hiányzik, átlagosan legfeljebb 199 láncszem lehet, ha öt, legfeljebb 39. A gyakorlatban segít a melegítés: Carothers két példában 5 %-kal többet adott az egyik fajtából, és mégis fonható polimert kapott. A fölösleg egy része elpárologhat, míg a végén a keverék majdnem pontos.",
+        "net_intro": "A háromkezű molekula elágaztatja a láncot. Minden elágazásból két új út indul. Ha átlagosan egynél több vezet újabb elágazáshoz, a molekulának nincs többé vége.",
+        "net": "Ettől az aránytól kezdve a modellben végtelen háló van. Eleinte parányi, és gyorsan nő. Paul Flory és Walter Stockmayer számította ki.",
+        "net_numbers": "Ha minden piros molekulának három keze van, ez a pont 70,7 %-nál van. Az átlagos hossz ott még csak 6,6, mert annyi kis molekula maradt. 80 %-nál a háló már a pohár 81 %-át tartja. Ha csak minden tizedik piros kéz ül háromkezű molekulán, 95,3 %-nál kezdődik. A bakelit ilyen háló.",
+        "net_measured": "A NASA számára 1971-ben készült jelentés laboratóriumban ellenőrizte ezt. Ahol a háló kezdődik, a massza olyan sűrűn folyóvá válik, hogy már nem folyik; erről ismerhető fel. Az egyszerű keverékekben, ahol a kétkezű fajtából volt fölösleg, a háló ott jelent meg, ahol Flory egyenlete mondja. Egy másik háromkezű molekulával később jött. A szerzők szerint ott valószínűleg egymás útjában álltak a részek."
+      },
+      "computed": {
+        "draw": "A poharat megszámoljuk. Minden piros kéz véletlen sorrendbe kerül, minden kék egy másikba; aztán az első piros megfogja az első kéket, és így tovább. Az „Új keverés” új sorrendet sorsol. A kétkezű láncok itt nem záródnak gyűrűvé, ahogy Flory is feltette: az a piros kéz, amely ezt tenné, a következő kéket fogja meg.",
+        "share": "Hogy mennyit tart a háló, az egy kérdésből következik, amelyet minden piros kézhez felteszünk: véget ér-e valahol a rajta átvezető út? A válasz egy egyenlet mindkét oldalán áll, és kifejezhető belőle.",
+        "share_numbers": "Egy kis molekula nem tartozik a hálóhoz, ha minden belőle kivezető út véget ér.",
+        "mark": "A fonál jele egy szabadalomból vett szám, nem mért határ. A valóságban az anyag apránként lesz szívósabb és jobban fonható.",
+        "film": "A film nem óra. Benne a szabad piros kezek négy másodpercenként tizedükre fogynak. Katalizátorral az átlagos hossz egyenletesen nő az idővel: 10-ről 100 láncszemre ekkor tízszer annyi ideig tart, mint 1-ről 10-re.",
+        "left_out": "Kimaradtak a gyűrűk, amelyeket a valódi láncok is alkotnak, és a víz, amely a kapcsolatokat újra felbontja, ha nem távolítják el. Kimaradt az is, hogyan gabalyodnak össze a láncok; ez tartja össze az igazi fonalat."
+      },
+      "sweet": {
+        "count": "Minden kézfogás két molekulából egyet csinál. Ha 100 piros kézből 90 foglalt, tíz molekulából egy marad: a láncok átlagosan tízszemesek. 100-ból 99-nél százszemesek, 99,5-nél kétszáz. Szinte az egész hossz a végén keletkezik.",
+        "thread": "Mikortól fonál ez? Carothers egy 1937-es szabadalomban 10 000-es vagy nagyobb molekulatömegű anyagokra tartott igényt. Nejlon 6,6-ra átszámítva ez 88 láncszem, és a kezek 98,9 %-ának foglaltnak kell lennie. Éles határ ez nem.",
+        "wax": "Hogy a viasz és a fonál milyen közel van egymáshoz, azt ugyanennek a szabadalomnak egy észtere mutatja. Körülbelül 3000-es molekulatömeggel törékeny viasz volt, Carothers egyenlete szerint már 97,6 %-ban kész. Hét nap meleg és nagy vákuum eltávolította, ami még illékony volt, például a vizet. Utána erős szálakká lehetett húzni.",
+        "factory": "A kereskedelmi nejlon 6,6 molekulatömege 1966-ban 15 000 és 18 000 között volt. Ez átlagosan 133–159 láncszem, azaz 99,2–99,4 % foglalt kéz."
+      },
+      "symbols": {
+        "X": "a láncok átlagos hossza, láncszemben",
+        "p": "a foglalt piros kezek aránya",
+        "N0": "molekulák az elején",
+        "N": "molekulák most",
+        "n": "egy lánc hossza, láncszemben",
+        "Pn": "az n szemes láncok aránya az összes lánc között",
+        "r": "piros kéz egy kékre, legfeljebb 1",
+        "rho": "a háromkezű molekulákon ülő piros kezek aránya",
+        "pc": "a foglalt piros kezek aránya, amelynél a háló kezdődik",
+        "a": "annak valószínűsége, hogy egy piros kézen át vezető út valahol véget ér",
+        "q": "annak valószínűsége, hogy egy piros kézen át vezető út eléri a következő piros molekulát"
+      }
+    },
+    "checks": {
+      "cases": {
+        "polymer": {
+          "hundred": {
+            "title": "99 % foglalt: 100 láncszem",
+            "setting": "Ugyanannyi piros és kék kéz, 99 % foglalt.",
+            "reads": "Wikipédia: 100-as átlagos hosszhoz p = 99 % kell.",
+            "why": "Ellenőrzi, hogy a megszámolt pohár követi Carothers egyenletét: 1200 molekulából 1188 kapcsolat 12-t hagy."
+          },
+          "excess": {
+            "title": "100-ból egy hiányzik: legfeljebb 199",
+            "setting": "99 piros kéz 100 kékre, 99,9 % foglalt.",
+            "reads": "Wikipédia: 1 % fölöslegnél, r = 0,99 mellett az átlagos hossz legfeljebb 199.",
+            "why": "Ellenőrzi a határt, amelyet a pontatlan keverék szab. Az „Átlagosan legfeljebb” mezőt hasonlítjuk össze."
+          },
+          "alone": {
+            "title": "90 %-nál minden tizedik még egyedül van",
+            "setting": "Ugyanannyi piros és kék kéz, 90 % foglalt.",
+            "reads": "Wikipédia: az x szemes láncok aránya (1 − p)·p^(x−1). Ha x = 1 és p = 0,9, ez 0,1.",
+            "why": "Ellenőrzi Flory eloszlását az elején. Az oldal számítását hasonlítjuk össze; ebben az egy sorsolásban 120-ból 10 van egyedül."
+          },
+          "ten_thousand": {
+            "title": "10 000-es molekulatömeg: 98,9 % foglalt",
+            "setting": "Ugyanannyi piros és kék kéz, 98,9 % foglalt.",
+            "reads": "Egy pár a nejlon 6,6-ban, C₁₂H₂₂N₂O₂, 226,32 g/mol, egy láncszem tehát 113,16. Carothers 10 000-es jele 88,4 láncszem.",
+            "why": "Ellenőrzi, hol kezdődik az oldalon a fonál. A jel Carothers szabadalmából való, az átszámítás nejlon 6,6-ra a miénk.",
+            "step": "Az X = 1/(1 − p) egyenletből p = 1 − 1/X, ahol X = 10 000/113,16."
+          },
+          "net": {
+            "title": "Minden piros háromkezű: háló 70,7 %-tól",
+            "setting": "Mindkét fajtából ugyanannyi kéz, minden piros molekula háromkezű, 70 % foglalt: éppen előtte.",
+            "reads": "Wikipédia: a pont 1/√(r·(1 + ρ·(f − 2))). Ha r = 1, ρ = 1 és f = 3 kéz, ez 1/√2.",
+            "why": "Ellenőrzi, hol kezdődik a háló."
+          },
+          "edge": {
+            "title": "Mérve: ahol a háló elmarad",
+            "setting": "A piros kezek fele háromkezű molekulákon, két piros három kékre, 99,9 % foglalt.",
+            "reads": "Jelentés a NASA számára, 1971: a háló ott kezdődött, ahol a fölös kezekből 1 + P jut a másik fajta egy kezére. P a háromkezű molekulákon ülők aránya. P = 0,5 esetén ez három kék két pirosra, és csak a legutolsó piros kéz hozza meg a hálót.",
+            "why": "A háló kezdetét a képlet helyett méréseken ellenőrzi. Az egyik vizsgált fajtánál a mért elágazás legfeljebb 0,6 %-kal tért el az elmélettől. Az oldal csak 99,9 %-ig számol, ezért a pohár éppen előtte áll."
+          }
+        }
+      },
+      "symbols": {
+        "polymer_X": "a láncok átlagos hossza, láncszemben",
+        "polymer_p": "a foglalt piros kezek aránya",
+        "polymer_r": "piros kéz egy kékre",
+        "polymer_P1": "az egyedülálló molekulák aránya",
+        "polymer_M": "molekulatömeg, a fonál jele",
+        "polymer_m": "egy láncszem tömege",
+        "polymer_pc": "a foglalt piros kezek aránya, amelynél a háló kezdődik",
+        "polymer_rho": "a háromkezű molekulákon ülő piros kezek aránya"
+      }
+    }
+  }
+}

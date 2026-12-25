@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "worldmap": {
+      "at": {
+        "wall": "Ön előtt egy világtérkép függ. Bal oldalt fent Grönland látható, és akkorának tűnik, mint Afrika. Mindkettőt helyesen rajzolták, a partvonalak jók. Valami mégsem stimmel: Afrika valójában 14-szer akkora.",
+        "you": "Fogja meg Grönlandot, és tolja végig a térképen. Mindig ugyanaz a földdarab marad, csak a térkép csinál belőle mást. Aztán váltson térképet. Három közül választhat, és mindegyik másban téved."
+      },
+      "view_map": "Világtérkép a Föld partvonalaival, rajta egy színes, eltolható földdarab, szaggatottan pedig a valódi helye",
+      "view_trick": "Balra egy gömb egy olyan háromszöggel, amelynek három derékszöge van, jobbra egy ugyanolyan hosszú oldalú sík háromszög háromszor 60 fokkal",
+      "scene": {
+        "zurich": "Zürich",
+        "los_angeles": "Los Angeles",
+        "ball": "A gömbön: {{sum}}",
+        "flat": "Síkban: {{sum}}"
+      },
+      "play": {
+        "title": "Egy földdarab eltolása",
+        "hint": "A színes darab húzható. A földgömbön közben pontosan ugyanaz marad, csak a képe változik a térképen. Mindhárom térkép ugyanakkora földgömbhöz tartozik.",
+        "map": "Térkép",
+        "maps": {
+          "mercator": "Mercator",
+          "equal_earth": "Equal Earth",
+          "winkel": "Winkel"
+        },
+        "piece": "Földdarab",
+        "pieces": {
+          "greenland": "Grönland",
+          "africa": "Afrika",
+          "south_america": "Dél-Amerika",
+          "australia": "Ausztrália"
+        },
+        "show": "Mutassa még",
+        "shows": {
+          "none": "Semmit",
+          "circles": "Köröket",
+          "flight": "Repülést"
+        },
+        "equator": "Az egyenlítőre",
+        "home": "Vissza",
+        "captions": {
+          "none": "Szaggatottan: a darab valódi helye. Mercator térképe az északi 84. és a déli 60. foknál le van vágva.",
+          "circles": "A gömbön ezek a foltok mind egyforma, 500 km sugarú körök. A térkép különböző nagyságú köröket vagy ellipsziseket csinál belőlük.",
+          "flight": "Színesen a legrövidebb út Zürichből Los Angelesbe, szaggatottan az, amelyik végig ugyanazt az iránytűirányt tartja."
+        },
+        "lat": "A közép szélessége",
+        "lat_hint": "Milyen messze van a darab közepe az egyenlítőtől északra (plusz) vagy délre (mínusz). Addig megy, amíg az egész darab elfér Mercator térképén.",
+        "lon": "A közép hosszúsága",
+        "lon_hint": "Milyen messze van a közép Greenwichtől keletre (plusz) vagy nyugatra (mínusz). Mercator térképén ez sem a méretet, sem az alakot nem változtatja.",
+        "million_km2": "millió km²",
+        "true_area": "Valódi terület",
+        "drawn_area": "Rajzolt terület",
+        "growth": "Rajzolt / valódi",
+        "stretch": "Torzítás középen",
+        "africa_drawn": "Ennyiszer fér Afrikába, ezen a térképen",
+        "africa_true": "Ennyiszer fér Afrikába, valójában",
+        "status": {
+          "size": "{{piece}}: itt a rajzolt és a valódi terület aránya {{times}}.",
+          "size_true": "{{piece}}: itt a méret helyes.",
+          "shape_true": "A közepén az alak helyes.",
+          "shape": "A közepén a nyújtás aránya az egyik irányban és keresztben {{times}}.",
+          "fits": "Ennyiszer fér bele e térkép Afrikájába: {{here}}, a valódiba: {{real}}.",
+          "flight": "A legrövidebb repülés {{great}} km, az állandó irányú {{rhumb}} km."
+        }
+      },
+      "sweet": {
+        "trick": "Induljon el gondolatban az Északi-sarkról egyenesen az egyenlítőig. Ott forduljon derékszögben, menjen körbe a Föld negyedén, majd forduljon újra derékszögben, vissza a sarkhoz. Mindhárom szakasz egyforma hosszú, nagyjából 10 000 km, és mindhárom sarok derékszög. Ez együtt 270°. Papíron viszont három egyforma szakaszból mindig háromszor 60° lesz. Egy térképnek, amelyen minden hossz helyes, egyszerre kellene 60°-ot és 90°-ot mutatnia. Ezt nem tudja.",
+        "caption": "Balra a gömbi háromszög három derékszöggel, jobbra az egyetlen sík háromszög három ugyanilyen hosszú oldallal.",
+        "why": "Nem a rajzolók hibája. Carl Friedrich Gauss bebizonyította, hogy a gömbhöz hasonló görbült felületet nem lehet síkba simítani úgy, hogy valahol ne nyúljon meg. Ezért minden térképnek választania kell. Mercatoré a szögeket tartja meg, cserébe felfújja a területeket. Az Equal Earth a területeket tartja meg, és az alakokat torzítja. Winkelé mindkettőben téved egy kicsit, de semmiben sem nagyon. Egyszerre minden csak a földgömbön helyes."
+      },
+      "model": {
+        "intro": "A világtérkép egy szabály: a gömb minden helyének kijelöl egy helyet a lapon. Mercator szabálya minden délkört függőlegesre állít, egyforma távolságra. A gömbön azonban a sarkon összefutnak. Északon ettől a földek széltében megnyúlnak. Hogy az alakok mégis helyesek legyenek, Mercator ugyanannyira nyújtja őket magasságban is.",
+        "mercator": "Mercator térképét így kell olvasni: jobbra a földrajzi hosszúság számít, felfelé egy magasság, amely a sark felé egyre gyorsabban nő. Magán a sarkon végtelen lenne, ezért minden ilyen térkép valahol le van vágva.",
+        "scale": "Ennyire nagyít Mercator térképe egy helyen: a hosszakat k-szorosra, minden irányban egyformán, a területeket tehát k-szor k-szorosra. Csak a szélesség számít.",
+        "scale_numbers": "Az északi 60. foknál a hosszak kétszeresek, a területek négyszeresek. Grönland még feljebb van, rajzolt és valódi területének aránya 16,6. Afrika az egyenlítőn fekszik, nála ez csak 1,1. Így lesz a 14 az 1-hez arányból majdnem döntetlen, a térképen Grönland még valamivel nagyobb is. Az egyenlítőre tolva már csak 1 %-kal túl nagy.",
+        "equal": "Ez a feltétel minden területet megtart, ha a szélességi körök a térképen vízszintesek: amennyit a térkép az egyik irányban nyújt, annyit kell a másikban összenyomnia. Mercatoré megsérti, az Equal Earth mindenütt teljesíti.",
+        "equal_numbers": "Ezért az alakkal fizet. Az egyenlítőnél a függőleges és a vízszintes nyújtás aránya 1,35, Grönland közepén a két irányé 3,8. Csak a középső délkörön, 40,4°-nál helyes mindkettő.",
+        "winkel": "Oswald Winkel középutat keresett, és két másik térkép átlagát vette. Kicsin akarta tartani a terület, az irány és a távolság hibáját. Az ő térképén a rajzolt és a valódi terület aránya Grönlandnál 1,9, Afrikánál csak 0,85. Itt tehát 6,3 Grönland fér Afrikába.",
+        "flight": "A térkép az utakat is meghajlítja. Aki Zürichből Los Angelesbe repül, a képernyőn nagy ívet lát észak felé. A gömbön éppen ez az ív a legrövidebb út.",
+        "great": "Ilyen hosszú a legrövidebb út a gömb két helye között. Azon a körön fekszik, amelynek közepe a Föld középpontja, és mindkét helyen átmegy.",
+        "rhumb": "Ilyen hosszú az az út, amelyen az iránytű mindig ugyanazt mutatja. Mercator térképén ez egyenes vonal, és az iránya adja meg az útirányt.",
+        "flight_numbers": "A legrövidebb út 9534 km, és az északi 63. fokig visz fel, Grönland déli része fölött. Mercator térképének egyenese 10 746 km, vagyis 1212 km-rel több.",
+        "which": "Melyik hát a legjobb térkép? A kérdéstől függ. Mercatoré az iránytű szerinti hajózásra készült, területek összehasonlítására nem jó. Kis vidékeken a hiba parányi: a svájci országos térkép is szögtartó, mint Mercatoré, de a hengere ferdén áll, és nem az egyenlítőből, hanem Bernből indul ki."
+      },
+      "computed": {
+        "land": "A partvonalak a Natural Earth közkincs adataiból valók, erősen megritkítva. Minden darab a közepéről nézve jegyzi meg a partját: milyen messze van egy-egy pont, és északhoz képest milyen irányban.",
+        "moved": "Ha a közép új helyre kerül, minden pontot onnan ugyanolyan messzire és ugyanabba az irányba mérünk fel újra. Ez az új szélessége, a hosszúság ugyanígy adódik. A gömbön így a darab merev marad.",
+        "ellipse": "Hogy a térkép mit tesz egy kis körrel, azt a négy meredeksége mondja meg. A körből ellipszis lesz, féltengelyei a legnagyobb és a legkisebb nyújtás. A szorzatuk megadja, hányszorosára nő a terület. Az ellipszist Nicolas Auguste Tissot-ról nevezték el.",
+        "area": "A rajzolt területet az oldal a kirajzolt pontokból méri, annak a földgömbnek a méretarányában, amelyhez a térkép tartozik. A valódi területet a gömbön adja össze, a közép és a part közötti háromszögekből.",
+        "left_out": "A Föld itt 6371 km sugarú gömb, a lapultsága kimaradt. A partvonalak durvák, és sok kis sziget hiányzik. Ezért fér itt Grönland 13,9-szer Afrikába; a szokásos területadatok szerint 14,0 az arány. A repülés nem tud szélről és légi útvonalakról."
+      },
+      "symbols": {
+        "xy": "hely a lapon, jobbra és felfelé, a térképhez tartozó földgömb sugarában mérve",
+        "lam": "földrajzi hosszúság",
+        "phi": "földrajzi szélesség",
+        "k": "a hosszak nagyítása",
+        "s": "a területek nagyítása",
+        "d": "a legrövidebb út hossza",
+        "c": "a két hely közötti szög a Föld középpontjából nézve",
+        "phi12": "Zürich és Los Angeles szélessége",
+        "lam12": "Zürich és Los Angeles hosszúsága",
+        "R": "a Föld sugara, 6371 km",
+        "l": "az állandó irányú út hossza",
+        "beta": "útirány, az északkal bezárt szög",
+        "y12": "a két hely magassága Mercator térképén",
+        "phi_new": "egy partpont új szélessége",
+        "phi0": "a darab közepének szélessége",
+        "delta": "a pont távolsága a középtől, a Föld középpontjából nézett szögként",
+        "alpha": "a pont iránya a középről, északtól mérve",
+        "M": "a térkép nyújtása ezen a helyen, kelet és észak felé",
+        "ab": "legnagyobb és legkisebb nyújtás, az ellipszis féltengelyei"
+      }
+    },
+    "checks": {
+      "cases": {
+        "worldmap": {
+          "scale": {
+            "title": "A lépték 35°-nál",
+            "setting": "Mercator térképe, Grönland közepe az északi 35. foknál.",
+            "reads": "1 / cos 35° = 1 / 0,8191520 = 1,2207746.",
+            "why": "Azt ellenőrzi, mennyire nagyítja Mercator térképe a hosszakat, Snyder kézikönyvének kidolgozott példáján."
+          },
+          "area": {
+            "title": "Grönland közepe, 11,7-szeres terület",
+            "setting": "Mercator térképe, Grönland a helyén, a közepe az északi 73. foknál.",
+            "reads": "1 / cos² 73° = 1 / 0,2924² = 11,70.",
+            "why": "A terület nagyítását ellenőrzi egy helyen. Egész Grönlandra 16,6 jön ki, mert a sziget északi része sokkal jobban megnő, mint a közepe."
+          },
+          "africa": {
+            "title": "Tizennégyszer Grönland",
+            "setting": "Az Equal Earth térkép, Grönland a helyén.",
+            "reads": "30 370 000 km² / 2 166 086 km² = 14,02. Az oldal 13,9-et ad.",
+            "why": "A partvonalakat és a gömbi területet ellenőrzi a szokásos területadatokkal. 2 % megengedett, mert a partok durvák, és kis szigetek hiányoznak."
+          },
+          "stretch": {
+            "title": "A helyes terület ára",
+            "setting": "Az Equal Earth térkép, Grönland közepe az egyenlítőn, a 0. hosszúsági foknál.",
+            "reads": "a / b = 1,161 / 0,862 = 1,347, kerekítve 1,35.",
+            "why": "A területtartó térkép torzítását ellenőrzi azon a helyen, amelyre a forrás megadja."
+          },
+          "great": {
+            "title": "A legrövidebb út Los Angelesbe",
+            "setting": "Winkel térképe a repüléssel.",
+            "reads": "cos c = 0,0742, c = 85,74°; 6371 km · 85,74° · π / 180° = 9534 km.",
+            "why": "A legrövidebb utat egy másik képlettel, a gömbi koszinusztétellel ellenőrzi."
+          },
+          "rhumb": {
+            "title": "Mindig ugyanaz az irány",
+            "setting": "Mercator térképe a repüléssel.",
+            "reads": "13,52° dél felé, az irány 81,96°-ra a déltől: 6371 km · 13,52° · π / 180° / cos 81,96° = 10 746 km.",
+            "why": "Azt az utat ellenőrzi, amely Mercator térképén egyenes. A számítás kerekítetlen szögekkel történik."
+          }
+        }
+      },
+      "symbols": {
+        "worldmap_k": "a hosszak nagyítása",
+        "worldmap_phi": "földrajzi szélesség",
+        "worldmap_s": "a területek nagyítása",
+        "worldmap_d": "a legrövidebb út hossza",
+        "worldmap_c": "a két hely közötti szög a Föld középpontjából nézve",
+        "worldmap_phi12": "Zürich és Los Angeles szélessége",
+        "worldmap_R": "a Föld sugara, 6371 km",
+        "worldmap_l": "az állandó irányú út hossza",
+        "worldmap_a": "legnagyobb nyújtás",
+        "worldmap_b": "legkisebb nyújtás",
+        "worldmap_v": "torzítás, a legnagyobb nyújtás osztva a legkisebbel",
+        "worldmap_n": "hányszor fér Grönland Afrikába",
+        "worldmap_AA": "Afrika területe",
+        "worldmap_AG": "Grönland területe",
+        "worldmap_dlam": "a két hosszúság különbsége",
+        "worldmap_dphi": "a két szélesség különbsége",
+        "worldmap_beta": "az útirány szöge északhoz vagy délhez képest"
+      }
+    }
+  }
+}

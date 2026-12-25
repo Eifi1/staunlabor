@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "reactor": {
+      "at": {
+        "core": "Ha egy neutron eltalál egy urán-235 atommagot, az széthasadhat. Ekkor hő és két-három új neutron szabadul fel. Ha átlagosan pontosan egy hasítja szét közülük a következő magot, a lánc fenntartja magát, és a lámpa nyugodtan ég.",
+        "play": "A szabályozórudak neutronokat nyelnek el. Húzza ki őket egy kicsit, hogy 1000 neutront 1001 kövessen, és figyelje a lámpát. Aztán ismételje meg a későn jövők nélkül. Így hívjuk itt azt a néhány neutront, amely késve érkezik, átlagosan 13 másodperccel a hasadás után.",
+        "oklo": "A természet megelőzött minket: a gaboni Oklóban mintegy 1,7 milliárd éve láncreakciók zajlottak az uránércben. Talajvíz kellett hozzájuk, amely lelassítja a neutronokat. Ha elforrt, a reakció leállt: fél óra működés, két és fél óra szünet, újra meg újra."
+      },
+      "scene": {
+        "power": "teljesítmény",
+        "free": "szabad neutronok",
+        "waiting": "várakozó magok"
+      },
+      "chart": {
+        "axis_power": "Teljesítmény, a kezdeti többszörösében",
+        "ago": "{{s}} s-mal ezelőtt",
+        "now": "most",
+        "caption": "Az utolsó két perc a modell óráján, függőlegesen tízszeres lépésekben. Folytonos vonal: a teljesítmény. Szaggatott: azok a magok, amelyek még adnak egy későn jövőt."
+      },
+      "times": {
+        "axis_time": "Hány másodperc alatt duplázódik a teljesítmény",
+        "axis_next": "1000 neutront ennyi követ",
+        "late": "későn jövőkkel: {{s}} s",
+        "bare": "nélkülük: {{s}} s",
+        "snap": "{{next}}-től"
+      },
+      "play": {
+        "title": "Rudak, neutronok, teljesítmény",
+        "hint": "A csúszka a rudakat mozgatja, és megmondja, hány neutron követ 1000-et. Hasonlítsa össze ugyanazt az állást a későn jövőkkel és nélkülük.",
+        "rods_in": "Egészen be",
+        "rods_out": "Kicsit ki",
+        "mode": "A lánc így fut",
+        "modes": {
+          "late": "Későn jövőkkel",
+          "none": "Későn jövők nélkül",
+          "warm": "Velük, és a hő fékez"
+        },
+        "rods": "1000 neutront ennyi követ",
+        "rods_hint": "Minél kijjebb vannak a rudak, annál több. Jelek: 1000, az egyensúly, és valamivel 1006,5 fölött. Onnantól az azonnali neutronok egyedül is elegendők.",
+        "caption": "A reaktormag metszete: fűtőelemek vízben, köztük felülről lógnak be a szabályozórudak. Egy pont nagyon sok neutront vagy atommagot jelöl. A rudak és a pályák csak képek, nem méretarányosak.",
+        "power_tile": "Teljesítmény, a kezdeti hányszorosa",
+        "waiting_tile": "Várakozó magok, a kezdeti hányszorosa",
+        "no_waiting": "nincs",
+        "now_tile": "1000-et azonnal követ",
+        "late_tile": "1000-et késve követ",
+        "doubles_late": "Későn jövőkkel duplázódik ennyi idő alatt",
+        "doubles_none": "Nélkülük duplázódik ennyi idő alatt",
+        "halves_late": "Későn jövőkkel feleződik ennyi idő alatt",
+        "halves_none": "Nélkülük feleződik ennyi idő alatt",
+        "never": "soha",
+        "status": {
+          "late_even": "1000 neutront 1000 követ: a lánc fenntartja magát, és hosszú távon a teljesítmény nem változik.",
+          "late_up": "1000 neutront {{next}} követ, de azonnal csak {{now}}. A láncnak meg kell várnia a későn jövőket: hosszú távon a teljesítmény {{t}} s alatt duplázódik.",
+          "snapped": "1000 neutront {{next}} követ, ebből {{now}} azonnal. A lánc már nem vár: a teljesítmény {{t}} s alatt duplázódik.",
+          "late_down": "1000 neutront csak {{next}} követ. A rudak minden mozdulatára a teljesítmény gyors ugrással felel, aztán a várakozó magok szabják meg a tempót: hosszú távon {{t}} s alatt feleződik.",
+          "none_even": "1000 neutront 1000 követ, mind azonnal. A teljesítmény ott marad, ahol van, amíg senki sem nyúl a rudakhoz.",
+          "none_up": "1000 neutront {{next}} követ, mind azonnal. A teljesítmény {{t}} s alatt duplázódik.",
+          "none_down": "1000 neutront csak {{next}} követ, mind azonnal. A teljesítmény {{t}} s alatt feleződik.",
+          "warm": "A hő is fékez: a teljesítmény a kezdeti {{power}}-szorosa felé tart, és ott marad.",
+          "cold": "Ilyen mélyen a rudak túl sokat nyelnek el: a lánc hidegebben sem tartja fenn magát, kialszik.",
+          "away": "Elszabadult: {{t}} s-mal az utolsó változtatás után a kezdeti ezerszerese. Itt a modell megáll.",
+          "out": "Kialudt: {{t}} s-mal az utolsó változtatás után a kezdeti ezredénél is kevesebb. Itt a modell megáll."
+        }
+      },
+      "model": {
+        "intro": "Számoljunk nemzedékekben: a neutronok magokat hasítanak, és az ezekből származó neutronok a következő nemzedék. Az urán-235 hasadásakor átlagosan 2,43 szabadul fel. A legtöbb elvész: kiszökik, vagy elnyeli valami, például a rudak. Hogy átlagosan hány követ egyet, azt a k sokszorozási tényező mondja meg.",
+        "chain": "A g-edik nemzedék után a neutronok száma g-szer szorzódott k-val. Egy reaktorban, amely előbb lelassítja a neutronjait, egy nemzedék körülbelül egy tízezred másodpercig tart. Ha mind azonnal jönne, k = 1,001 mellett már fél másodperc után 148-szor annyi lenne.",
+        "late": "Nem mind jön azonnal. 0,65 %-uk olyan hasadási töredékekből származik, amelyeknek előbb maguknak is el kell bomlaniuk. A szakmai nevük késő neutronok, itt későn jövők. Átlagosan 13 másodpercet késnek.",
+        "split": "Ez a póráz: az azonnali neutronok egymagukban, bal oldalt, kevesebben legyenek, mint egy az egyre. Akkor a lánc a későn jövők nélkül kihal, és meg kell várnia őket. Valamivel k = 1,0065 fölött már nem vár. Rendes üzemben a reaktort soha nem engedik ennek a határnak a közelébe, írja az Egyesült Államok Energiaügyi Minisztériumának kézikönyve.",
+        "kinetics": "Fent a teljesítmény: az azonnali neutronokból él, és abból, amit a várakozó magok adnak. Lent a várakozó magok hat csoportban, a leggyorsabb felezési ideje 0,23, a leglassúbbé majdnem 56 másodperc. Mindent a kezdeti érték többszörösében számolunk.",
+        "waiting": "Egyensúlyban minden szabad neutronra mintegy 850 ilyen mag vár, ha egy nemzedék egy tízezred másodpercig tart. Ezért esik a teljesítmény egészen betolt rudakkal előbb szinte azonnal valamivel negyed alá, aztán már csak lassan.",
+        "brake": "A második póráz, „a hő fékez” beállításnál: ha egy reaktort úgy építettek, hogy melegebben kevesebb neutron követi egymást, akkor önmagát fékezi. A teljesítmény ott nyugszik meg, ahol a hő visszaveszi, amit a rudak adtak. A feltételezett a = 0,005 és τ = 5 s értékkel ez k = 1,001 mellett a kezdeti 1,2-szerese.",
+        "real": "Nem minden reaktor fékezi így magát. Ha több víz vagy grafit van benne, mint amennyi a neutronok lassításához kell, a hő hajthatja is."
+      },
+      "computed": {
+        "system": "Nyolc mennyiség függ össze: a teljesítmény, a hő és a várakozó magok hat csoportja. A böngészője két ezred másodperces lépésekben számolja ki őket Runge és Kutta módszerével. Az egész reaktormag itt egyetlen pont.",
+        "inhour": "Hosszú távon a teljesítmény úgy nő vagy csökken, mint e az s·t hatványon. A rudak minden állásához ennek az egyenletnek hét megoldása van, és a legnagyobb győz; a számítógép felezéssel keresi meg. Másodpercenként −0,0124 alá sosem megy: a későn jövőkkel a teljesítmény hosszú távon nem feleződik gyorsabban, mint 56 másodpercenként.",
+        "jump": "Előtte a teljesítmény ugrik egyet, mert az azonnali neutronok századmásodpercek alatt válaszolnak, a várakozó magok pedig még nem. k = 1,001 mellett 1,18-szorosra ugrik.",
+        "ends": "Az ezerszeresnél a modell megáll, mert egy valódi reaktormag addigra rég megváltozott volna. Az ezredrésznél is megáll: olyan mélyen olyan neutronforrások számítanak, amelyeket nem ismer.",
+        "left_out": "Nem számoljuk: hol történik valami a reaktormagban; a véletlent, amely kevés neutronnál uralkodik; a plutóniumot, amelynek kevesebb a későn jövője; és a xenont, amely neutronokat nyel el.",
+        "afterheat": "A maradékhő is hiányzik. Ha a lánc kialudt, a töredékek tovább bomlanak: közvetlenül a leállítás után ez ugyanazon kézikönyv szerint még a teljesítmény mintegy 5–6 %-a, egy óra múlva mintegy 1 %-a. Ezért a reaktort akkor is hűteni kell."
+      },
+      "sweet": {
+        "trick": "A rudakat úgy állítják be, hogy az azonnali neutronok egymagukban ne legyenek elegendők. Ha 1000-et 1001 követ, azonnal csak 994,5 jön. A lánc kihalna, ha nem jönne hozzá a 6,5 későn jövő. Minden alkalommal meg kell várnia őket.",
+        "leash": "Így a teljesítmény hosszú távon 38 másodpercenként duplázódik 0,07 helyett. Ez elég lassú ahhoz, hogy utána lehessen állítani a rudakat. 1005-nél azonban már csak 0,9 másodperc marad, és valamivel 1006,5 fölött a póráz végleg elszakad: onnantól az azonnaliak is elegendők.",
+        "caption": "Mindkét vonal a modell szerint, függőlegesen tízszeres lépésekben. A pontok 1001-re vonatkoznak. Szaggatott: innentől a láncnak nincs szüksége a későn jövőkre, és a vonalak közelednek."
+      },
+      "symbols": {
+        "Ng": "neutronok g nemzedék után",
+        "N0": "neutronok kezdetben",
+        "k": "ennyi neutron követ egyet átlagosan",
+        "g": "a nemzedékek száma",
+        "beta": "a későn jövők aránya az összes neutronban, 0,0065",
+        "betai": "az i. csoport aránya",
+        "lambdai": "az i. csoport bomlási állandója",
+        "n": "teljesítmény, a kezdeti többszörösében",
+        "ci": "az i. csoport várakozó magjai, a kezdeti többszörösében",
+        "t": "idő",
+        "rho": "reaktivitás: milyen messze van a lánc az egyensúlytól",
+        "Lambda": "egy nemzedék hossza, 0,0001 s",
+        "rho0": "a rudakkal beállított reaktivitás",
+        "w": "a reaktormag hője, a kezdeti többszörösében",
+        "a": "mennyi reaktivitásba kerül a kezdeti hő, 0,005",
+        "tau": "mennyi idő alatt melegszik fel a reaktormag, 5 s",
+        "s": "milyen gyorsan nő a teljesítmény hosszú távon",
+        "T2": "a duplázódás vagy feleződés ideje",
+        "nplus": "teljesítmény az ugrás után",
+        "nbefore": "teljesítmény előtte"
+      },
+      "view_scene": "A reaktormag metszete: fűtőelemek, szabályozórudak, szabad neutronok és várakozó magok, mellette egy lámpa, amely a teljesítménnyel fényesedik",
+      "view_chart": "Teljesítmény és várakozó magok az utolsó két percben",
+      "view_times": "Az idő, amely alatt a teljesítmény duplázódik, a későn jövőkkel és nélkülük, aszerint, hány neutron követ 1000-et"
+    },
+    "checks": {
+      "cases": {
+        "reactor": {
+          "generations": {
+            "title": "5000 nemzedék: 148-szor annyi",
+            "setting": "Későn jövők nélkül, 1000-re 1001, fél másodperc után.",
+            "reads": "Az USA Energiaügyi Minisztériumának kézikönyve: a neutronok száma n nemzedék után N₀·kⁿ. Wikipedia: egy termikus reaktorban egy azonnali neutron mintegy 10⁻⁴ s-ig él.",
+            "why": "A későn jövők nélküli futást ellenőrzi. Fél százalék megengedett: kézzel nemzedékről nemzedékre haladunk, az oldal folytonosan számol.",
+            "step": "0,5 s-ba 5000 darab 0,0001 s-os nemzedék fér, tehát 1,001⁵⁰⁰⁰."
+          },
+          "period": {
+            "title": "14 másodperc 0,45 helyett",
+            "setting": "Nem a kiállított tárgyon: reaktivitás 0,0022, egy nemzedék 0,001 s.",
+            "reads": "Wikipedia, Glasstone és Sesonske nyomán: késő neutronok nélkül a periódus 0,45 s volna, velük 14 s.",
+            "why": "Azt ellenőrzi, milyen gyorsan nő a teljesítmény hosszú távon a későn jövőkkel. 10 % megengedett: a forrás nem mondja meg, mely csoportokkal számolt."
+          },
+          "jump": {
+            "title": "Ugrás 1,44-szorosra",
+            "setting": "Későn jövőkkel, 1000-re 1002,004, ez 0,002 reaktivitás.",
+            "reads": "Wikipedia: a teljesítmény P₀-ról P₀·β/(β − ρ)-ra ugrik; 200 pcm-nél körülbelül 1,44-szorosra.",
+            "why": "Az első pillanatot ellenőrzi, mielőtt a várakozó magok válaszolnának. Egy ezrelék megengedett: az oldal β-t hat csoportból adja össze.",
+            "step": "Egy pcm egy százezred, 200 pcm tehát 0,002. Kézzel β = 0,0065-tel."
+          },
+          "delay": {
+            "title": "Átlagosan 13 másodperc késés",
+            "setting": "Nincs beállítás: az urán-235 hat csoportja.",
+            "reads": "Az USA Energiaügyi Minisztériumának kézikönyve: a hat csoport felezési ideje és aránya, egy második táblázat amellett, amellyel az oldal számol.",
+            "why": "A későn jövők késését egy másik forrással ellenőrzi. 1 % megengedett, mert a táblázatokat másként kerekítették.",
+            "step": "Minden csoport átlagosan a felezési idejének ln 2-ed részével késik, az arányával súlyozva."
+          },
+          "shutdown": {
+            "title": "80 másodpercnél gyorsabban nem megy",
+            "setting": "Későn jövőkkel, a rudak egészen bent: 1000-re 980.",
+            "reads": "Wikipedia: mélyen az egyensúly alatt a leglassúbb csoport szabja meg az ütemet; a periódus −1/λ₁ felé tart, ez urán-235-nél körülbelül −80 s. Grafitos vagy vizes reaktoroknál ezt meg is figyelik.",
+            "why": "Azt ellenőrzi, milyen lassan alszik ki a lánc: az időt, amely alatt a teljesítmény hosszú távon 1/e részére esik. 3 % megengedett, mert a modell rúdjai nem érnek végtelenül mélyre."
+          },
+          "brake": {
+            "title": "A hő 1,2-szeresen tartja a teljesítményt",
+            "setting": "Későn jövőkkel, a hő fékez, 1000-re 1001, 40 s után.",
+            "reads": "Az USA Energiaügyi Minisztériumának kézikönyve: a nagyobb teljesítmény melegíti a reaktormagot, ez csökkenti a reaktivitást, és fékezi vagy megfordítja az emelkedést. A képletet ebből vezettük le.",
+            "why": "Azt ellenőrzi, hol nyugszik meg a fékezett lánc. 2 % megengedett: 40 s után a lassú csoportok még úton vannak.",
+            "step": "Nyugalomban a hő egyenlő a teljesítménnyel, és a reaktivitás nulla: 0,000999 = 0,005·(P/P₀ − 1)."
+          }
+        }
+      },
+      "symbols": {
+        "reactor_N": "neutronok g nemzedék után",
+        "reactor_N0": "neutronok kezdetben",
+        "reactor_k": "ennyi neutron követ egyet",
+        "reactor_g": "a nemzedékek száma",
+        "reactor_rho": "reaktivitás",
+        "reactor_l": "egy neutron élettartama",
+        "reactor_T": "periódus: az idő, amely alatt a teljesítmény e-szeresére nő",
+        "reactor_betai": "az i. csoport aránya az összes neutronban",
+        "reactor_lambdai": "az i. csoport bomlási állandója",
+        "reactor_P": "teljesítmény utána",
+        "reactor_P0": "kezdeti teljesítmény",
+        "reactor_beta": "a későn jövők aránya",
+        "reactor_delay": "átlagos késés",
+        "reactor_half": "az i. csoport felezési ideje",
+        "reactor_lambda1": "a leglassúbb csoport bomlási állandója",
+        "reactor_Tdown": "az idő, amely alatt a teljesítmény 1/e részére esik",
+        "reactor_a": "mennyi reaktivitásba kerül a kezdeti hő"
+      }
+    }
+  }
+}

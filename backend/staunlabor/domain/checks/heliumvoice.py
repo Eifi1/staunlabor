@@ -10,7 +10,7 @@ prints it, fed with Story's 325 Hz (derived).
 Fant and Lindqvist (1968) could not be fetched from their institute; their
 formula is read in Duncan (1987), whose scan was read by eye (its text layer
 has lost the equation). There is no time loop: the page draws the browser port
-(``simulate/heliumvoice.ts``), held to this engine by ``engine-cases.json``.
+(``simulate/heliumvoice.ts``), held to this engine by ``simulate/cases``.
 """
 
 from __future__ import annotations

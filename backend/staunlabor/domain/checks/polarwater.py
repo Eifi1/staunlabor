@@ -11,7 +11,7 @@ the water in the burette is grounded on purpose.
 Its water was distilled, the page's is from the tap: in the model even the purest gets 97 % of the charge.
 
 The page draws the browser port (``simulate/polarwater.ts``), held to this engine by
-``engine-cases.json``; what is measured is the engine's :func:`figures`.
+``simulate/cases``; what is measured is the engine's :func:`figures`.
 """
 
 from __future__ import annotations

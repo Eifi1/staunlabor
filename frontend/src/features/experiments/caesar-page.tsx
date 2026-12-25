@@ -12,6 +12,7 @@ import { BuildPending } from "./build-pending";
 import { CaesarComputed, CaesarModel, CaesarTrick } from "./caesar-sections";
 import { ChiView, ProfileView, TextsView, USED_HUE, WheelView } from "./caesar-views";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/caesar";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { PreviewPending, type PreviewProps } from "./preview-mode";
@@ -136,6 +137,7 @@ export function CaesarPage() {
   return (
     <ExhibitFrame
       exhibit="caesar"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.caesar.at.wheel")}</p>

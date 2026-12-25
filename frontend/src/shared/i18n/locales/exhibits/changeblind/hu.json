@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "changeblind": {
+      "at": {
+        "street": "Egy házsor két képe váltja egymást. Egyetlen ablak kivételével egyformák: a második képről hiányzik. A képek között a képernyő egy pillanatra üres, mintha Ön pislantott volna.",
+        "do": "Keresse meg az ablakot, amely hol ott van, hol nincs, és koppintson rá. Utána vegye el a pislantást, és keressen újra. A modellt is keresni hagyhatja: megmutatja, éppen mely ablakokat hasonlítja össze.",
+        "private": "A képek csak akkor kezdenek váltakozni, ha Ön elindítja őket, és bármikor megállíthatók. Az Ön idői ezen az oldalon maradnak: semmit sem tárolunk, semmit sem küldünk el. Egy menet kísérlet, nem az Ön vizsgája."
+      },
+      "view_street": "Három ház sok ablakkal; az egyik hol ott van, hol nincs",
+      "view_chance": "Mekkora valószínűséggel találta meg a modell az ablakot ennyi váltás után, emlékezettel és anélkül",
+      "view_measured": "Mért keresési idők oszlopokban: 0,9 másodperc üres kép nélkül, 4,7 és 10,9 másodperc üres képpel",
+      "chart": {
+        "remembers": "megjegyzi, hol keresett már",
+        "forgets": "elfelejti, és mindig találomra választ",
+        "axis": "váltások képről képre"
+      },
+      "trick": {
+        "no_blink": "Üres kép nélkül",
+        "central": "Üres képpel: olyasmi, amit a legtöbben megemlítenek",
+        "marginal": "Üres képpel: olyasmi, amit senki sem említ",
+        "caption": "Rensink, O’Regan és Clark 1997: átlagosan mennyi idő telt el, míg valaki megnevezte a változást egy fényképen."
+      },
+      "run": {
+        "title": "Melyik ablak hiányzik?",
+        "hint": "Indítsa el, és koppintson az ablakra, amely hol ott van, hol nincs. Billentyűzettel: nyilak és Enter. Az indítás mellett a modellt is keresni hagyhatja.",
+        "start": "Indítás",
+        "stop": "Állj",
+        "show": "Mutasd",
+        "model": "Keressen a modell",
+        "between": "A képek között",
+        "blink": "pislantás",
+        "no_blink": "semmi",
+        "caption": "A két kép felváltva. A végén a vastag keret mutatja az ablakot. Ha a modell keres, az összehasonlított ablakok vékony keretet kapnak, a már megnézettek egy pontot.",
+        "with_tile": "Pislantással",
+        "without_tile": "Pislantás nélkül",
+        "finds": "középső idő, találatok: {{n}}",
+        "status": {
+          "idle": "Kész. Minden indítás új házsort hoz.",
+          "running": "A képek váltakoznak. Egy ablak hol ott van, hol nincs.",
+          "missed": "Ez a hely nem változik. Keressen tovább.",
+          "model_on": "A modell keres. Csak a bekeretezett ablakokat hasonlítja össze.",
+          "model_flash": "A modell a felvillanásra vár.",
+          "found": "Megvan {{seconds}} s után, ez {{alternations}} váltás. A modellnek itt átlagosan {{mean}} kell. Nézze meg újra: most már nem lehet nem látni.",
+          "flashed": "Megvan {{seconds}} s után. Pislantás nélkül csak egy hely villan fel, és az magához vonzza a tekintetet.",
+          "model_found": "A modell {{seconds}} s alatt találta meg, {{looked}} ablak összehasonlításával.",
+          "model_flashed": "A modell az első váltáskor megtalálja, {{seconds}} s után: így építettük, mert csak egy hely villan fel.",
+          "late": "Letelt egy perc. A bekeretezett ablak hol ott van, hol nincs.",
+          "shown": "A bekeretezett ablak hol ott van, hol nincs. Ha már tudja az ember, nehéz nem látni."
+        }
+      },
+      "play": {
+        "title": "Egyszerre csak néhány",
+        "hint": "A keresés modellje: minden pislantásnál összehasonlít néhány ablakot, aztán továbbmegy. Új beállítás befejezi a fenti keresést.",
+        "caption": "Lépcsők: mekkora valószínűséggel van meg az ablak. Vonalkák a tengely alatt: az Ön saját találatai pislantással.",
+        "status": "A modell átlagosan {{mean}} váltás, azaz {{seconds}} s után találja meg az ablakot, legkésőbb {{latest}} váltás után.",
+        "things": "Ablakok a házsoron",
+        "things_hint": "Több ablak, hosszabb keresés.",
+        "held": "Egyszerre fejben tartott ablakok",
+        "held_hint": "Egyszerű téglalapokkal körülbelül 5-öt mértek.",
+        "shown": "Egy kép ennyi ideig áll",
+        "shown_hint": "Ehhez jön 80 ms pislantás.",
+        "mean_tile": "Átlagos keresés",
+        "forgetful_tile": "Emlékezet nélkül",
+        "per_tile": "Idő ablakonként",
+        "blinks_tile": "Pislantás"
+      },
+      "model": {
+        "intro": "Ha valami eltűnik a szemünk elől, ott felvillanást látunk, és ez magához vonzza a tekintetet. Ha közben üres a képernyő, minden egyszerre villan fel, és egyik hely sem hív többé. Ekkor nem marad más, mint darabonként összehasonlítani a képet. Az üres képen át csak néhány dolgot tartunk fejben. Modellünk kiszámítja, meddig tart egy ilyen keresés.",
+        "pace": "Egy váltás addig tart, ameddig egy kép áll, plusz a pislantás. Ha közben h ablakot hasonlítunk össze, mindegyik ennek az időnek a h-ad részébe kerül.",
+        "chance": "Egyetlen ablakot sem hasonlít össze kétszer, és a hiányzó ugyanakkora eséllyel az első, mint az utolsó. Ezért a valószínűség minden váltással ugyanannyival nő, amíg el nem éri az 1-et.",
+        "numbers": "48 ablaknál, egyszerre 5-tel a modell átlagosan 5,3 váltás, azaz 3,4 s után találja meg az ablakot, legkésőbb 10 váltás, azaz 6,4 s után. Egy ablak 128 ms-ba kerül. 24 ablaknál átlagosan 1,9 s kell.",
+        "forgets": "Összehasonlításul egy modell, amely elfelejti, hol keresett, és minden alkalommal h tetszőleges ablakot vesz. Ugyanazokat többször is elkaphatja, és sosem biztos, hogy végzett.",
+        "memory": "48 ablaknál a feledékeny modellnek átlagosan 9,6 váltás, azaz 6,1 s kell. Rensink téglalapos kísérletei arra utalnak, hogy a már átnézett helyeket megjegyezzük. Ez nem jelenti azt, hogy még tudjuk, mi volt ott.",
+        "scene": "Senki sem tudja, hány dolog van az 1997-es kísérlet fényképein. Ha modellünkkel és egyszerre 5 dologgal visszafelé számolunk, a mért 17,1 váltás egy 166 dolgot tartalmazó képnek felel meg. Ez a modell száma, nem megszámolt érték.",
+        "assumed": "Az 5 egyszerű téglalapokkal végzett kísérletekből való; rajzolt ablakokra csak feltevés. Az emberek nem is sorban keresnek: előbb azt nézik meg, amit fontosnak tartanak."
+      },
+      "symbols": {
+        "T": "idő egyik képtől a következőig",
+        "ts": "ennyi ideig áll egy kép",
+        "tb": "ennyi ideig üres a képernyő",
+        "tau": "idő ablakonként",
+        "h": "egyszerre fejben tartott ablakok",
+        "N": "ablakok a házsoron",
+        "k": "a váltások száma",
+        "P": "annak valószínűsége, hogy k váltás után megvan az ablak",
+        "Pz": "ugyanez a valószínűség a feledékeny modellnél",
+        "kbar": "váltások a találatig, átlagosan",
+        "kz": "ugyanez a feledékeny modellnél",
+        "r": "hányadikként kerül sorra a hiányzó ablak"
+      },
+      "computed": {
+        "mean": "A hiányzó ablak bármelyik helyen sorra kerülhet. Az r-edik helyen az r osztva h-val, felfelé kerekített váltásra esik. Az összes hely átlaga az átlagos keresés.",
+        "drawn": "A házsort sorsoljuk: a 60 helyből melyiken van ablak, milyen, és melyik hiányzik. A modell keresési sorrendje is sorsolt. Ezért mindenütt vannak üres helyek; egy hézag önmagában nem árulja el az ablakot.",
+        "clock": "Kezdetben egy kép 560 ms-ig áll, az üres képernyő 80 ms-ig, mint 1997 második kísérletében. Ez másodpercenként 1,6 pislantás. Az akadálymentes weboldalak irányelvei egy másodperc alatt legfeljebb három villanást engednek meg.",
+        "left_out": "A modellből kimarad: hogy egyes dolgok jobban érdekelnek minket, merre néz éppen a szem, hogy szomszédos ablakokat csoportként is láthatunk, valamint a tévedés és a fáradtság. Az Ön idejében az ujj útja is benne van az ablakig."
+      },
+      "sweet": {
+        "trick": "Az ablakot nem azért nem vesszük észre, mert kicsi vagy elmosódott. Azért nem, mert a pislantás elrejti a felvillanását. Máskor minden hirtelen változás magához vonzza a tekintetet. E hívás nélkül csak ott látunk változást, ahol éppen a figyelmünk van, és az csak néhány dologra elég.",
+        "numbers": "Ronald Rensink, Kevin O’Regan és James Clark 1997-ben 48 színes fényképpel mérte ezt meg. Üres kép nélkül átlagosan 0,9 s után nevezték meg a változást. 80 ms üres képpel 4,7 s kellett azokhoz a dolgokhoz, amelyeket a fénykép leírásakor a legtöbben megemlítenek, és 10,9 s azokhoz, amelyeket senki. Ha előre egy szó megmondta, miről van szó, sokkal gyorsabban ment: a változás tehát mindvégig látható volt.",
+        "phi": "Ott is a két kép közötti szünet dönti el, mit látunk:",
+        "stroop": "Ott is a figyelem irányít, és ott is önmagát méri:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "changeblind": {
+          "marginal": {
+            "title": "Amit senki sem említ: 10,9 s",
+            "setting": "Az oldal kezdőértékei: képről képre 640 ms.",
+            "reads": "17,1 váltás, mindegyik 640 ms.",
+            "why": "Ellenőrzi, hogy egy váltás az oldalon ugyanannyi ideig tart, mint az 1997-es kísérletben. A forrás mindkét számot kerekíti, innen a kis eltérés."
+          },
+          "central": {
+            "title": "Amit a legtöbben megemlítenek: 4,7 s",
+            "setting": "Az oldal kezdőértékei.",
+            "reads": "7,3 váltás, mindegyik 640 ms.",
+            "why": "Ugyanezt az átszámítást ellenőrzi a forrás második számán."
+          },
+          "rate": {
+            "title": "Ablakonként 128 ms",
+            "setting": "Az oldal kezdőértékei: egyszerre 5 ablak.",
+            "reads": "Egy váltás ideje osztva a fejben tartott dolgok számával.",
+            "why": "Rensink szabályát ellenőrzi, amellyel a keresési időből a fejben tartott dolgok számára következtetett."
+          },
+          "mean": {
+            "title": "24 ablak: 2,92 váltás",
+            "setting": "24 ablak, egyszerre 5.",
+            "reads": "Az átlag mind a 24 helyre, amelyen a hiányzó ablak sorra kerülhet.",
+            "why": "Az átlagos keresést ellenőrzi egy kézzel is leírható listán.",
+            "step": "A forrás olyan keresést ír le, amely a találattal véget ér, és megjegyzi a helyeket. Így az 1., 2., 3. és 4. váltásra 5-5 ablak jut, az 5.-re az utolsó 4. Összesen 70, osztva 24-gyel."
+          },
+          "forgets": {
+            "title": "Emlékezet nélkül: 12 váltás",
+            "setting": "48 ablak, egyszerre 4.",
+            "reads": "Minden váltás ugyanakkora valószínűséggel talál: 48-ból 4.",
+            "why": "A feledékeny modellt ellenőrzi a keresés összes lehetséges hosszának összegén.",
+            "step": "Az első találat a k-adik váltásnál p·(1 − p) a k − 1-ediken valószínűségű. Ezt k-val szorozva és minden k-ra összegezve 1/p jön ki, itt 48/4."
+          },
+          "blinks": {
+            "title": "Másodpercenként háromnál kevesebb villanás",
+            "setting": "Az oldal kezdőértékei.",
+            "reads": "0,64 s alatt egy pislantás.",
+            "why": "Ellenőrzi, hogy az oldal a másodpercenkénti három villanás határa alatt marad.",
+            "step": "Váltásonként egy üres képernyő: a másodpercenkénti szám 1 osztva egy váltás hosszával, 1,5625. Ha a képek tovább állnak, kevesebb."
+          }
+        }
+      },
+      "symbols": {
+        "changeblind_t": "idő a találatig",
+        "changeblind_k": "váltások a találatig, mérve",
+        "changeblind_T": "idő egyik képtől a következőig",
+        "changeblind_tau": "idő ablakonként",
+        "changeblind_h": "egyszerre fejben tartott ablakok",
+        "changeblind_kbar": "váltások a találatig, átlagosan",
+        "changeblind_kz": "ugyanez a feledékeny modellnél",
+        "changeblind_p": "a találat valószínűsége egy váltásnál",
+        "changeblind_i": "a váltás sorszáma",
+        "changeblind_f": "pislantás másodpercenként"
+      }
+    }
+  }
+}

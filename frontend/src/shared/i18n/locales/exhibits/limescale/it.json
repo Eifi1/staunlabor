@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "limescale": {
+      "at": {
+        "rain": "La pioggia non porta pietra. Nel suolo le radici e i piccoli esseri viventi emettono anidride carbonica (CO₂). La pioggia ne prende un po’ e diventa leggermente acida. Così scioglie pietra nel calcare sottostante, e all’acqua limpida non si vede nulla.",
+        "fork": "Poi le strade si dividono. Una goccia arriva in una grotta, un’altra nel bollitore. In tutti e due i posti l’acqua perde CO₂ e non può più trattenere tanta pietra. Nella grotta cresce una stalagmite, nel bollitore una crosta.",
+        "try": "Lasciate cadere una goccia. Regolate quanta CO₂ c’è nel suolo e nella grotta, oppure togliete del tutto il suolo. Il modello dà all’acqua dappertutto tempo a sufficienza; in realtà di solito se ne deposita meno."
+      },
+      "view_scene": "Una montagna in sezione: suolo, calcare, a sinistra una grotta con stalattite e stalagmite, a destra un rubinetto sopra un bollitore incrostato; in alto a destra la pietra sciolta in un litro",
+      "view_trick": "La pietra sciolta in funzione della CO₂ dell’aria, una curva per la montagna e una per il bollitore, con i tre luoghi della goccia",
+      "scene": {
+        "soil": "Suolo: {{n}} % di CO₂",
+        "bare": "niente suolo",
+        "rock": "calcare, {{t}} °C",
+        "cave": "{{n}} % di CO₂",
+        "leaves": "qui restano",
+        "in_rock": "sciolti in roccia",
+        "in_cave": "tenuti in grotta",
+        "in_kettle": "nel bollitore"
+      },
+      "trick": {
+        "stone": "mg di pietra per litro",
+        "axis": "% di CO₂ nell’aria (ogni potenza di dieci larga uguale)",
+        "ground": "a {{t}} °C",
+        "kettle_curve": "a {{t}} °C",
+        "at_soil": "suolo {{n}}",
+        "at_cave": "grotta {{n}}",
+        "at_kettle": "bollitore {{n}}",
+        "caption": "Quanta pietra trattiene un litro, a 10 °C nella montagna e a 90 °C nel bollitore. Nel suolo c’è il 2 % di CO₂, nella grotta lo 0,1 %, sopra il bollitore lo 0,042 % come all’aperto. Verso la grotta si segue la curva, verso il bollitore la linea tratteggiata."
+      },
+      "play": {
+        "title": "Il cammino di una goccia",
+        "hint": "Lasciate cadere la goccia e guardate in alto a destra quanta pietra porta un litro.",
+        "no_soil": "Senza suolo",
+        "with_soil": "Con suolo",
+        "soil": "CO₂ nell’aria del suolo",
+        "soil_hint": "All’estrema sinistra ce n’è quanta nell’aria aperta: roccia nuda.",
+        "ground": "Temperatura nella montagna",
+        "ground_hint": "Roccia e grotta. L’acqua fredda scioglie più calcare di quella tiepida.",
+        "cave": "CO₂ nella grotta",
+        "cave_hint": "Più una grotta è ventilata, meno CO₂ contiene.",
+        "kettle": "Temperatura nel bollitore",
+        "kettle_hint": "Fino a 90 °C: fin lì arrivano le misure su cui si basa il modello.",
+        "caption": "A sinistra la grotta, a destra il bollitore; il numero dice quanta pietra vi lascia al massimo un litro. Le barre mostrano quanto è sciolto in un litro. Le concrezioni e la crosta non sono in scala.",
+        "rock_tile": "Pietra nell’acqua",
+        "hard_tile": "Durezza da calcare",
+        "ph_tile": "pH nella roccia",
+        "tip_tile": "Stalagmite, in 100 anni",
+        "litre_tile": "Crosta da un litro",
+        "year_tile": "Crosta in un anno, 1 L al giorno",
+        "classes": {
+          "0": "molto dolce",
+          "1": "dolce",
+          "2": "mediamente dura",
+          "3": "piuttosto dura",
+          "4": "dura",
+          "5": "molto dura"
+        },
+        "status": {
+          "both": "Un litro porta {{rock}} mg di pietra fuori dalla montagna, cioè {{fh}} °fH: {{kind}}. Ne lascia al massimo {{cave}} mg nella grotta e al massimo {{kettle}} mg nel bollitore.",
+          "no_cave": "Un litro porta {{rock}} mg di pietra, {{fh}} °fH: {{kind}}. Nella grotta c’è appena meno CO₂ che nel suolo, o addirittura di più: lì non cresce nessuna stalagmite. Nel bollitore restano al massimo {{kettle}} mg.",
+          "bare": "Senza suolo un litro porta solo {{rock}} mg di pietra, {{fh}} °fH: {{kind}}. Nella grotta non se ne deposita, lì non cresce nessuna stalagmite. Nel bollitore restano al massimo {{kettle}} mg."
+        }
+      },
+      "model": {
+        "intro": "Il calcare è soprattutto carbonato di calcio, CaCO₃. L’acqua senza CO₂ ne scioglie pochissimo. Con la CO₂ la pietra si scompone in particelle cariche, ioni, che si distribuiscono nell’acqua.",
+        "dissolve": "Letta verso destra, la pietra si scioglie: nel suolo e nella roccia. Letta verso sinistra, si riforma e la CO₂ se ne va: nella grotta e nel bollitore.",
+        "air": "L’aria aperta contiene lo 0,042 % di CO₂. Nella roccia sopra la grotta di Milandre, nel Giura svizzero, si è misurato dallo 0,3 al 3,7 %; nella grotta stessa, secondo la stagione, tanto poco quanto fuori oppure fino al 3 %.",
+        "constants": "Quattro passi, quattro equilibri: la CO₂ entra nell’acqua, cede un H⁺, poi un secondo, e calcio e carbonato formano la pietra. I quattro numeri dipendono dalla temperatura.",
+        "cube": "Quasi tutto il carbonato è diventato HCO₃⁻, due per ogni calcio. Inserendo i quattro passi l’uno nell’altro resta una radice cubica. È un’approssimazione; la pagina calcola in modo più esatto.",
+        "cube_numbers": "Otto volte più CO₂ porta quindi circa il doppio della pietra: a 10 °C sono 129 mg per litro allo 0,25 % e 273 mg al 2 %.",
+        "hardness": "La Svizzera misura la durezza dell’acqua in gradi francesi (°fH). 10 mg di calcare per litro sono 1 °fH. 273 mg fanno 27 °fH, «piuttosto dura» nella scala svizzera. Nella vera acqua del rubinetto conta anche il magnesio.",
+        "kettle": "Nel bollitore agiscono due cose: l’acqua cede la sua CO₂ all’aria, e l’acqua calda trattiene meno calcare di quella fredda. In questo modello ciascuna da sola lascerebbe circa 70 dei 273 mg, tutte e due insieme 22. Da un litro al giorno nasce così in un anno una crosta di 92 g al massimo. L’aceto la scioglie: il suo acido trasforma il carbonato in CO₂, che se ne va.",
+        "growth": "Ecco quanto in fretta cresce la punta di una stalagmite, secondo Dreybrodt e Romanov. Conta quanto calcio in più l’acqua porta rispetto a quello che può trattenere nell’aria della grotta. t è la temperatura in °C.",
+        "growth_numbers": "A 10 °C e con 180 mg di troppo per litro sono 0,28 mm all’anno, un metro in circa 3600 anni se tutto restasse uguale. Per un’acqua simile Dreybrodt indica da 0,2 a 2 mm all’anno; valori così sono stati osservati anche nelle grotte."
+      },
+      "computed": {
+        "system": "Qui non si calcola a piccoli passi. Si cerca un solo numero, l’acidità dell’acqua. Da esso e dalla CO₂ seguono tutti gli ioni.",
+        "balance": "L’acqua nel suo insieme non è carica: a sinistra stanno le cariche positive, a destra le negative. Una piccola parte del calcio è legata a un HCO₃⁻ o a un carbonato.",
+        "activity": "Gli ioni si trattengono a vicenda, perciò ciascuno conta un po’ meno di uno. Senza questa correzione, secondo Debye e Hückel, risulterebbe troppo poca pietra sciolta.",
+        "solved": "Il computer dimezza cinquanta volte l’intervallo tra pH 3 e pH 12, finché le cariche tornano. Poi ricalcola la correzione e ricomincia, 14 volte.",
+        "checked": "Le costanti sono di Plummer e Busenberg, che nel 1982 hanno valutato circa 350 nuove misure tra 0 e 90 °C. Con le stesse costanti il programma PHREEQC del Servizio geologico degli Stati Uniti dà lo stesso entro lo 0,1 % fino a 50 °C ed entro lo 0,7 % fino a 90 °C.",
+        "left_out": "È tralasciato soprattutto il tempo: un bollitore bolle solo per minuti, e una parte del calcare resta nel tè. L’acqua nella roccia è spesso isolata dall’aria del suolo e allora scioglie di meno. Sono tralasciati anche il magnesio, il gesso e tutto il resto che c’è nell’acqua, e il fatto che in una cucina c’è più CO₂ nell’aria che fuori."
+      },
+      "sweet": {
+        "trick": "L’acqua trattiene tanta pietra quanta ne permette la sua CO₂. Il suolo gliene dà molta, e nella roccia scioglie quello che può trattenere. Dove la CO₂ se ne va nell’aria, la pietra si deposita di nuovo. Stalagmite e crosta sono quindi la stessa sostanza, dalla stessa montagna: carbonato di calcio.",
+        "numbers": "Sotto l’aria aperta un litro trattiene 69 mg a 10 °C. Un suolo con il 2 % di CO₂ li porta a 273 mg. Nella grotta con lo 0,1 % può ancora trattenere 94 mg, nel bollitore a 90 °C solo 22 mg. Quello che sta in mezzo diventa pietra."
+      },
+      "symbols": {
+        "CaCO3": "carbonato di calcio, il calcare",
+        "CO2": "anidride carbonica sciolta nell’acqua",
+        "Ca": "ione calcio",
+        "HCO3": "ione idrogenocarbonato",
+        "CO3": "ione carbonato",
+        "H": "ione idrogeno, ciò che è acido",
+        "OH": "ione idrossido",
+        "CaHCO3": "calcio legato a un HCO₃⁻",
+        "brackets": "quantità della sostanza in un litro",
+        "P": "pressione della CO₂ nell’aria; l’1 % sono 0,01 atm",
+        "KH": "quanta CO₂ prende l’acqua",
+        "K12": "con quanta facilità vengono ceduti il primo e il secondo H⁺",
+        "KC": "prodotto di solubilità del calcare",
+        "c": "calcio sciolto, tanto quanto il calcare sciolto",
+        "W": "crescita della punta",
+        "alpha": "quanto in fretta la pietra si deposita dal velo d’acqua",
+        "cc": "calcio nell’acqua che gocciola e quanto ne può trattenere nell’aria della grotta",
+        "gamma": "quanto conta uno ione",
+        "z": "carica dello ione, 1 o 2",
+        "size": "grandezza dello ione nell’acqua",
+        "I": "forza ionica: tutti gli ioni, ciascuno per la sua carica al quadrato, diviso 2",
+        "A": "un numero proprio dell’acqua, 0,51 a 25 °C",
+        "B": "un numero proprio dell’acqua, 0,33 a 25 °C",
+        "b": "un piccolo numero aggiuntivo, diverso da zero solo per il calcio"
+      }
+    },
+    "checks": {
+      "cases": {
+        "limescale": {
+          "manual": {
+            "title": "Un litro a 25 °C: 166 mg",
+            "setting": "1 % di CO₂ nel suolo, 25 °C nella montagna.",
+            "reads": "Manuale di PHREEQC, esempio 3: acqua pura con calcite e CO₂ a 0,01 atm scioglie 1,657 mmol di calcite in un chilogrammo. Una mmol pesa 100,087 mg.",
+            "why": "Verifica la pietra sciolta rispetto a un programma scritto da altri. Le sue costanti sono un po’ diverse; questo fa lo 0,6 %."
+          },
+          "acidity": {
+            "title": "La stessa acqua: pH 7,29",
+            "setting": "1 % di CO₂ nel suolo, 25 °C nella montagna.",
+            "reads": "Manuale di PHREEQC, esempio 3, tabella 16: pH 7,292.",
+            "why": "Verifica l’acidità, da cui seguono tutti gli ioni. È ammesso 0,015; lo scarto è 0,005."
+          },
+          "cube": {
+            "title": "Con la radice cubica: 268 mg",
+            "setting": "2 % di CO₂ nel suolo, 10 °C nella montagna.",
+            "reads": "Dreybrodt: la quantità di calcare cresce con la radice cubica della CO₂. I numeri di K_H, K_1, K_2 e K_C sono quelli di Plummer e Busenberg, γ viene dall’equazione di Davies.",
+            "why": "Verifica la pietra nell’acqua senza il bilancio delle cariche della pagina. A mano mancano il carbonato e le coppie; questo fa l’1,9 %.",
+            "step": "Vale [Ca²⁺]·[CO₃²⁻] = K_C, e [CO₃²⁻] segue da K_H, K_1, K_2 e P. A ogni calcio corrispondono due HCO₃⁻. Quindi 4c³·γ₁²·γ₂ = K_H·K_1·K_C·P/K_2."
+          },
+          "growth": {
+            "title": "La stalagmite: 0,27 mm all’anno",
+            "setting": "2 % di CO₂ nel suolo, 0,1 % nella grotta, 10 °C.",
+            "reads": "Dreybrodt e Romanov, equazioni 3 e 5: a 10 °C α = 1,32·10⁻⁵ cm/s; 1,168·10⁹ converte in centimetri all’anno.",
+            "why": "Verifica la crescita nella grotta. Lo scarto del 2 % viene dalle due quantità, calcolate qui a mano.",
+            "step": "La radice cubica dà 2,68 mmol per litro per il suolo e 0,92 per la grotta. La differenza è 1,76·10⁻⁶ mol/cm³. Fanno 0,0271 cm all’anno."
+          },
+          "year": {
+            "title": "Un anno di tè: 91 g di crosta",
+            "setting": "2 % di CO₂ nel suolo, 10 °C nella montagna, 90 °C nel bollitore; un litro al giorno.",
+            "reads": "Wikipedia: l’acqua calda scioglie meno calcare, e scaldando la CO₂ se ne va; tutte e due le cose fanno depositare calcare.",
+            "why": "Verifica il bollitore. È il massimo che può depositarsi se l’acqua ha abbastanza tempo.",
+            "step": "La radice cubica dà 268 mg per il suolo e 18 mg per 90 °C e lo 0,042 % di CO₂. La differenza per 365 litri fa 91 g."
+          }
+        }
+      },
+      "symbols": {
+        "limescale_m": "calcare sciolto",
+        "limescale_pH": "quanto è acida l’acqua",
+        "limescale_c": "calcio sciolto",
+        "limescale_KH": "CO₂ nell’acqua per ogni atmosfera",
+        "limescale_K12": "costanti dei due passi dell’acido carbonico",
+        "limescale_KC": "prodotto di solubilità della calcite",
+        "limescale_P": "pressione della CO₂, 0,02",
+        "limescale_gamma": "quanto contano uno ione con una carica e uno con due",
+        "limescale_W": "crescita della punta",
+        "limescale_alpha": "velocità della deposizione a 10 °C",
+        "limescale_cc": "calcio nell’acqua che gocciola e all’equilibrio nella grotta",
+        "limescale_M": "crosta in un anno"
+      }
+    }
+  }
+}

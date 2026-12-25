@@ -1,0 +1,165 @@
+[
+ {
+  "key": "own_roll",
+  "unit": "s",
+  "expected": 3.84634470199,
+  "measured": 3.84634470199,
+  "deviation": 1.15457465271e-16,
+  "tolerance": 1e-09,
+  "derived": false,
+  "setting": {
+   "height_m": 0.2,
+   "period_s": 3.85,
+   "brake_nms": 1000.0,
+   "spin_rpm": 7600.0,
+   "wheel": "free"
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Metacentric height”, §GM and rolling period",
+    "url": "https://en.wikipedia.org/wiki/Metacentric_height",
+    "quote": "The period of roll can be estimated from the following equation: T = 2π √((a₄₄² + k²)/(g GM)) where g is the gravitational acceleration, a44 is the added radius of gyration and k is the radius of gyration about the longitudinal axis through the centre of gravity and GM is the stability index."
+   }
+  ]
+ },
+ {
+  "key": "no_wheel",
+  "unit": "°",
+  "expected": 15.5730760942,
+  "measured": 15.573020364,
+  "deviation": 3.57862202009e-06,
+  "tolerance": 0.0001,
+  "derived": false,
+  "setting": {
+   "height_m": 0.2,
+   "period_s": 3.85,
+   "brake_nms": 1000.0,
+   "spin_rpm": 0.0,
+   "wheel": "free"
+  },
+  "sources": [
+   {
+    "cite": "P. Sathit, C. Chatchapol, I. Phansak, “Non-linearity Analysis of Ship Roll Gyro-stabilizer Control System”, Sustainable Marine Structures 3(1) (2021), eq. (22)",
+    "url": "https://doi.org/10.36956/sms.v3i1.316",
+    "quote": "the open loop transfer function is H_ol(s) = φ_ol(s)/τ_w(s) = 1/((I₄₄ + I₄₄ₐ)s² + B₄₄s + C₄₄)"
+   },
+   {
+    "cite": "Wikipedia, “Dispersion (water waves)”, §Frequency dispersion",
+    "url": "https://en.wikipedia.org/wiki/Dispersion_(water_waves)",
+    "quote": "wavelength and period (or frequency) are related. For instance in deep water: λ = g/(2π) T² (deep water)."
+   }
+  ]
+ },
+ {
+  "key": "small_roll",
+  "unit": "°",
+  "expected": 0.100313528785,
+  "measured": 0.100327149262,
+  "deviation": 0.000135779066456,
+  "tolerance": 0.001,
+  "derived": false,
+  "setting": {
+   "height_m": 0.01,
+   "period_s": 3.85,
+   "brake_nms": 1000.0,
+   "spin_rpm": 7600.0,
+   "wheel": "free"
+  },
+  "sources": [
+   {
+    "cite": "P. Sathit, C. Chatchapol, I. Phansak, “Non-linearity Analysis of Ship Roll Gyro-stabilizer Control System”, Sustainable Marine Structures 3(1) (2021), eq. (23)",
+    "url": "https://doi.org/10.36956/sms.v3i1.316",
+    "quote": "H_cl(s) = φ_cl(s)/τ_w(s) = (I_g s² + B'_g s + C'_g)/((I₄₄s² + B₄₄s + C₄₄)(I_g s² + B'_g s + C'_g) + nK_g²s²)"
+   },
+   {
+    "cite": "Wikipedia, “Dispersion (water waves)”, §Frequency dispersion",
+    "url": "https://en.wikipedia.org/wiki/Dispersion_(water_waves)",
+    "quote": "wavelength and period (or frequency) are related. For instance in deep water: λ = g/(2π) T² (deep water)."
+   }
+  ]
+ },
+ {
+  "key": "small_tip",
+  "unit": "°",
+  "expected": 0.941731746397,
+  "measured": 0.94172902581,
+  "deviation": 2.88891894523e-06,
+  "tolerance": 0.001,
+  "derived": false,
+  "setting": {
+   "height_m": 0.01,
+   "period_s": 5.0,
+   "brake_nms": 1000.0,
+   "spin_rpm": 7600.0,
+   "wheel": "free"
+  },
+  "sources": [
+   {
+    "cite": "P. Sathit, C. Chatchapol, I. Phansak, “Non-linearity Analysis of Ship Roll Gyro-stabilizer Control System”, Sustainable Marine Structures 3(1) (2021), eq. (27)",
+    "url": "https://doi.org/10.36956/sms.v3i1.316",
+    "quote": "The transfer function of precession angle to wave exciting roll moment … H_pw(s) = α(s)/τ_w(s) = H_pr(s)H_cl(s) = K_g s/((I₄₄s² + B₄₄s + C₄₄)(I_g s² + B'_g s + C'_g) + nK_g²s²)"
+   },
+   {
+    "cite": "Wikipedia, “Dispersion (water waves)”, §Frequency dispersion",
+    "url": "https://en.wikipedia.org/wiki/Dispersion_(water_waves)",
+    "quote": "wavelength and period (or frequency) are related. For instance in deep water: λ = g/(2π) T² (deep water)."
+   }
+  ]
+ },
+ {
+  "key": "torque",
+  "unit": "N·m",
+  "expected": 36648.8888889,
+  "measured": 36651.9142919,
+  "deviation": 8.25510154265e-05,
+  "tolerance": 0.0005,
+  "derived": true,
+  "setting": {
+   "height_m": 0.2,
+   "period_s": 3.85,
+   "brake_nms": 1000.0,
+   "spin_rpm": 7600.0,
+   "wheel": "free"
+  },
+  "sources": [
+   {
+    "cite": "Seakeeper 4.5 Operation Manual, 7.0 Seakeeper Specifications",
+    "url": "https://manuals.seakeeper.com/seakeeper/seakeeper-4-5-operation-manual/7-0-seakeeper-specifications/",
+    "quote": "Rated RPM 9,300 RPM Angular Momentum at Rated RPM 4,500 N-m-s Anti-Rolling Torque at Rated RPM 11,780 N-m"
+   },
+   {
+    "cite": "Seakeeper, “Seakeeper 14”, Technical Specifications",
+    "url": "https://www.seakeeper.com/seakeeper-products/seakeeper-14/",
+    "quote": "Max Rated Speed 7,600 RPM Angular Momentum at Max Rated RPM 14,000 N-M-S … Spool-up Time to Stabilization 24 minutes (5,700 RPM)"
+   },
+   {
+    "cite": "Seakeeper 14 Operation Manual (90874-1), 2.1 System Overview Introduction",
+    "url": "https://manuals.seakeeper.com/seakeeper/seakeeper-10-5-operation-manual-90874-1/system-overview-2/",
+    "quote": "At zero degree gimbal angle, the sphere is vertical; it can precess a maximum of +/- 60 degrees about this position. The amount of torque that the Seakeeper exerts on a boat’s hull to counter the wave induced roll is directly proportional to the precession rate. The farther the Seakeeper is from vertical (zero degrees) the lower the anti-roll torque."
+   }
+  ]
+ },
+ {
+  "key": "part_speed",
+  "unit": "N·m·s",
+  "expected": 10500.0,
+  "measured": 10500.0,
+  "deviation": 0.0,
+  "tolerance": 1e-12,
+  "derived": true,
+  "setting": {
+   "height_m": 0.2,
+   "period_s": 3.85,
+   "brake_nms": 1000.0,
+   "spin_rpm": 5700.0,
+   "wheel": "free"
+  },
+  "sources": [
+   {
+    "cite": "Seakeeper, “Seakeeper 14”, Technical Specifications",
+    "url": "https://www.seakeeper.com/seakeeper-products/seakeeper-14/",
+    "quote": "Max Rated Speed 7,600 RPM Angular Momentum at Max Rated RPM 14,000 N-M-S … Spool-up Time to Stabilization 24 minutes (5,700 RPM)"
+   }
+  ]
+ }
+]

@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "heatpump": {
+      "at": {
+        "house": "Fuera hace −7 °C, y aun así de allí viene el calor de la sala. Un aparato delante de la casa sopla aire sobre tubos fríos y manda agua caliente a la calefacción. Para ello necesita electricidad, pero menos que el calor que entrega.",
+        "ring": "Por los tubos circula un refrigerante. Fuera está aún más frío que el aire y hierve; al hacerlo toma calor. El compresor comprime el vapor hasta que está más caliente que el agua de la calefacción. Dentro se vuelve líquido y cede el calor. Una válvula lo deja volver.",
+        "fridge": "Seguramente usted también tiene un aparato así: la nevera saca calor de su interior y lo cede por detrás a la cocina. Cambie de aparato y mire cuánto le queda a la cocina."
+      },
+      "view_scene": "La bomba de calor entre el lado frío y el caliente: el calor del frío, la electricidad y el calor cedido como bandas, y entre ellos el circuito del refrigerante",
+      "view_chart": "Calor por kilovatio hora de electricidad con −20 a 15 °C en el lado frío, con valores medidos",
+      "view_trick": "Diez kilovatios hora de calor y su electricidad: con suelo radiante, con radiadores, con una resistencia",
+      "scene": {
+        "electricity": "electricidad",
+        "squeeze": "comprimir",
+        "let_go": "expandir",
+        "boils": "hierve",
+        "condenses": "se licúa",
+        "house": {
+          "cold": "aire de fuera",
+          "warm": "agua calefacción",
+          "drawn": "del aire",
+          "out": "a la casa",
+          "back": "{{n}} kWh vuelven a salir por las paredes"
+        },
+        "fridge": {
+          "cold": "en la nevera",
+          "warm": "rejilla trasera",
+          "drawn": "del interior",
+          "out": "a la cocina",
+          "back": "{{n}} kWh vuelven a entrar por paredes y puerta"
+        }
+      },
+      "play": {
+        "title": "Subir calor",
+        "hint": "Elija cuánto frío hace fuera y a qué temperatura debe estar el agua de la calefacción. O convierta la bomba de calor en una nevera.",
+        "caption": "Las bandas: lo que fluye con un kilovatio hora de electricidad, todas a la misma escala. En el circuito, las gotas llenas son líquido y los anillos, vapor. Línea discontinua: lo que vuelve si ambos lados han de seguir a la misma temperatura.",
+        "place": "El aparato",
+        "house": {
+          "name": "Calienta la casa",
+          "cold": "Aire de fuera",
+          "cold_hint": "−7 °C y 7 °C son puntos de ensayo de la norma para bombas de calor.",
+          "warm": "Agua de la calefacción",
+          "warm_hint": "La temperatura con que el agua va a la calefacción. A muchos suelos radiantes les bastan 35 °C; 55 °C representan aquí los radiadores.",
+          "gain_tile": "Calor para la casa",
+          "status": "1 kWh de electricidad sube {{drawn}} kWh de calor de un aire a {{cold}} °C. A la casa llegan {{heat}} kWh."
+        },
+        "fridge": {
+          "name": "Enfría como nevera",
+          "cold": "En la nevera",
+          "cold_hint": "Unos 4 °C en la nevera, unos −18 °C en el congelador.",
+          "warm": "Rejilla trasera",
+          "warm_hint": "La temperatura detrás de la nevera; se suponen 35 °C.",
+          "gain_tile": "Le queda a la cocina",
+          "status": "1 kWh de electricidad saca {{drawn}} kWh de calor, y por detrás salen {{heat}} kWh. A la cocina le queda 1 kWh, porque {{drawn}} kWh vuelven a entrar, con la puerta cerrada o abierta."
+        },
+        "share": "Parte de lo posible",
+        "share_hint": "Cuánto se acerca el aparato al límite de la física. El 38 % corresponde a 26 bombas de calor medidas; ninguna alcanza el 100 %.",
+        "cop_tile": "Calor por kWh de electricidad",
+        "limit_tile": "Nunca más de",
+        "lift_tile": "Diferencia de temperatura",
+        "ten_tile": "Electricidad para 10 kWh de calor",
+        "low_tile": "Presión donde hierve",
+        "high_tile": "Presión donde se licúa",
+        "squeeze_tile": "Relación de presiones"
+      },
+      "chart": {
+        "caption": "La línea: el agua que ha elegido; el anillo, su ajuste. Discontinuas: agua a 35 y 55 °C. Puntos: las medianas medidas en 19 a 26 bombas de calor del centro de ensayos suizo WPZ, llenos a 35 °C, huecos a 55 °C.",
+        "axis_heat": "kWh de calor por kWh de electricidad",
+        "axis_cold": "lado frío (°C)"
+      },
+      "trick": {
+        "caption": "Tres veces 10 kWh de calor con −7 °C fuera, calculado con el 38 % de lo posible. A la izquierda, la parte del enchufe; a la derecha, la parte del aire.",
+        "floor": "Suelo radiante, 35 °C: {{n}} kWh de electricidad",
+        "radiators": "Radiadores, 55 °C: {{n}} kWh de electricidad",
+        "rod": "Resistencia: {{n}} kWh de electricidad"
+      },
+      "sweet": {
+        "trick": "No se paga el calor, sino la altura. Calor hay de sobra también en el aire frío: el aire a −7 °C está 266 grados por encima del cero absoluto. Pero por sí solo únicamente fluye cuesta abajo, de lo caliente a lo frío. Cuesta arriba hay que subirlo, y cuanto mayor es la diferencia de temperatura, más trabajo cuesta cada kilovatio hora.",
+        "numbers": "Por eso el suelo radiante va tan bien con la bomba de calor: su gran superficie calienta ya con agua a 35 °C. Los radiadores a 55 °C exigen, con −7 °C fuera, una diferencia de 62 grados en vez de 42, y en este modelo el mismo calor cuesta un 39 % más de electricidad: 5,0 en vez de 3,6 kWh para 10 kWh de calor.",
+        "kitchen": "Con la nevera, la cocina no gana nada con la subida. La mayor parte de lo que cede por detrás se lo quitó antes a la cocina, pues por las paredes y la puerta siempre entra calor. Queda lo que salió del enchufe. Por eso ni siquiera una nevera abierta enfría la cocina a la larga: la calienta."
+      },
+      "model": {
+        "intro": "Seguimos un kilovatio hora de electricidad. Q es calor, W trabajo, el índice w el lado caliente y c el frío.",
+        "balance": "La energía no se pierde: caliente sale lo que vino del frío y además el trabajo. Cuántas veces más calor que electricidad resulta se llama coeficiente de rendimiento.",
+        "limit_intro": "¿Cuánto calor puede subir un kilovatio hora? El segundo principio de la termodinámica pone el límite. Las temperaturas cuentan aquí en kelvins, desde el cero absoluto.",
+        "limit": "Se divide el calor por su temperatura: en el lado caliente no puede salir menos de lo que entró en el frío. De ahí sale el mayor coeficiente de rendimiento posible, que lleva el nombre de Sadi Carnot.",
+        "limit_numbers": "De −7 °C a 35 °C son 308,15 K entre 42 K: como mucho 7,34 kWh de calor por kilovatio hora.",
+        "share": "Ningún aparato lo alcanza: el compresor roza, en la válvula se pierde trabajo y en ambos tubos hace falta un salto de temperatura para que el calor fluya. Todo junto está aquí en un solo número g.",
+        "share_numbers": "g = 0,38 está ajustado a las medidas del centro de ensayos WPZ: en ocho puntos, los aparatos medianos alcanzaron de 0,36 a 0,41 del límite. Con −7 °C y 35 °C resultan 2,79 kWh de calor, de ellos 1,79 kWh del aire. Los aparatos, uno a uno, estaban allí entre 2,2 y 3,6.",
+        "refrigerant": "Para que el calor pase por sí solo del aire al refrigerante, este debe estar más frío que el aire, y dentro más caliente que el agua. De ambas cosas se encarga la presión: a baja presión un líquido hierve ya a baja temperatura; a alta presión el vapor se licúa a una temperatura alta. Aquí se calcula con propano y con una distancia supuesta de 5 grados en ambos lados.",
+        "refrigerant_numbers": "Con −7 °C fuera, el propano hierve pues a −12 °C y 3,2 bar, y se licúa de nuevo a 40 °C y 13,7 bar. El compresor multiplica la presión por 4,2. Para radiadores a 55 °C hacen falta 21,2 bar, 6,6 veces.",
+        "fridge_intro": "La nevera es el mismo aparato, solo que tiene los dos lados en la cocina. Si dentro ha de seguir igual de frío, vuelve a entrar tanto calor como saca.",
+        "fridge": "A la cocina le queda la diferencia: exactamente la electricidad. Vale para cualquier coeficiente de rendimiento, con la puerta cerrada y con la puerta abierta; abierta, el aparato solo funciona más tiempo."
+      },
+      "computed": {
+        "intro": "No hay nada que simular: cada número sale de una fórmula. Para el calor deseado se pregunta cuánta electricidad cuesta.",
+        "work": "La electricidad para un calor Q crece con la diferencia de temperatura. Para 10 kWh de −7 °C a 35 °C son 3,6 kWh.",
+        "measured": "Los valores medidos proceden de la tabla del centro de ensayos WPZ del 29 de mayo de 2026, de la parte según la norma EN 14511 de 2011 y 2013: 26 bombas de calor de aire a agua y, en cada punto, su mediana. Con un solo g, la página acierta los ocho puntos con un margen del 8 %. Si se calcula entre las temperaturas del refrigerante en vez de entre aire y agua, la parte es mayor, de 0,43 a 0,52.",
+        "pressure": "Una tabla del instituto estadounidense NIST da la presión del propano cada 5 grados. Entre dos puntos, su logaritmo va casi recto frente a 1/T, y así se lee.",
+        "left_out": "Se omite: la escarcha en el aparato de fuera, salvo la que esté en las medidas; los aparatos que funcionan a media marcha; las bombas de la calefacción y el agua caliente de la ducha; cuánto calor puede dar el aparato; y el año con sus días suaves y fríos. Que también la nevera alcance el 38 % de lo posible es una suposición; lo que le queda a la cocina no depende de ello."
+      },
+      "symbols": {
+        "Qw": "calor que sale caliente",
+        "Qc": "calor del lado frío",
+        "W": "trabajo, aquí la electricidad",
+        "cop": "coeficiente de rendimiento: calor por electricidad",
+        "Tw": "temperatura del lado caliente, absoluta",
+        "Tc": "temperatura del lado frío, absoluta",
+        "max": "mayor coeficiente de rendimiento posible",
+        "g": "parte de lo posible que alcanza el aparato",
+        "Qw_fridge": "calor que la nevera cede por detrás",
+        "Qc_fridge": "calor que saca del interior y que vuelve a entrar de la cocina",
+        "ps": "presión a la que el propano hierve y se licúa",
+        "T": "temperatura del propano, absoluta",
+        "T12": "las dos temperaturas de la tabla, por debajo y por encima",
+        "p12": "las presiones correspondientes"
+      }
+    },
+    "checks": {
+      "cases": {
+        "heatpump": {
+          "textbook": {
+            "title": "De 0 a 35 °C: como mucho 8,8",
+            "setting": "0 °C en el lado frío, agua a 35 °C.",
+            "reads": "El mayor coeficiente de rendimiento posible es la temperatura caliente dividida por la diferencia, ambas en kelvins. La fuente calcula con 308 K y 273 K.",
+            "why": "Comprueba el límite de Carnot. A mano: 308/(308 − 273) = 8,8. La página toma 308,15 K y obtiene 8,804."
+          },
+          "frost": {
+            "title": "Medido a −7 °C, agua a 35 °C: 2,85",
+            "setting": "Aire a −7 °C, agua a 35 °C, 38 % de lo posible.",
+            "reads": "La mediana de 26 bombas de calor en la tabla del centro de ensayos WPZ. La mediana es nuestra; la tabla da cada aparato por separado.",
+            "why": "Comprueba el modelo en un día de helada. La parte 0,38 está ajustada a los ocho puntos de la tabla, así que no es una predicción. La página calcula 2,79, un 2,2 % menos."
+          },
+          "radiators": {
+            "title": "Medido a 7 °C, agua a 55 °C: 2,80",
+            "setting": "Aire a 7 °C, agua a 55 °C, 38 % de lo posible.",
+            "reads": "La mediana de las 24 bombas de calor medidas en este punto.",
+            "why": "Comprueba el modelo donde peor encaja. La página calcula 2,60, un 7,2 % menos: una sola parte para todos los puntos es una simplificación."
+          },
+          "boils": {
+            "title": "Propano a −12 °C: 3,23 bar",
+            "setting": "Aire a −7 °C; el propano hierve 5 grados más abajo.",
+            "reads": "La presión de vapor del propano a −12 °C según el Chemistry WebBook del NIST.",
+            "why": "Comprueba la lectura entre dos puntos de la tabla, −15 y −10 °C. La página calcula 3,2297 bar."
+          },
+          "condenses": {
+            "title": "Propano a 43 °C: 14,67 bar",
+            "setting": "Agua a 38 °C; el propano se licúa 5 grados más arriba.",
+            "reads": "La presión de vapor del propano a 43 °C según el Chemistry WebBook del NIST.",
+            "why": "Comprueba la lectura en el extremo caliente, entre 40 y 45 °C."
+          },
+          "kitchen": {
+            "title": "Lo que le queda a la cocina: 1 kWh",
+            "setting": "La nevera con 4 °C dentro y 35 °C detrás, sin pérdida alguna.",
+            "reads": "Al calentar cuenta el calor que sale caliente; al enfriar, el que se saca del frío. Los dos coeficientes de rendimiento se diferencian exactamente en 1: la electricidad.",
+            "why": "Comprueba el balance de la cocina. El paso: el calor sacado vuelve a entrar de la cocina, así que queda la diferencia. A mano: 308,15/31 − 277,15/31 = 1.",
+            "step": "Por cada kWh de electricidad salen por detrás T_w/(T_w − T_c) y desaparecen dentro T_c/(T_w − T_c). El calor extraído vuelve a entrar desde la cocina; queda la diferencia, exactamente 1."
+          }
+        }
+      },
+      "symbols": {
+        "heatpump_max": "mayor coeficiente de rendimiento posible",
+        "heatpump_cop": "coeficiente de rendimiento",
+        "heatpump_g": "parte de lo posible",
+        "heatpump_Tw": "temperatura del lado caliente",
+        "heatpump_Tc": "temperatura del lado frío",
+        "heatpump_ps": "presión de vapor del propano",
+        "heatpump_Qw": "calor que sale por detrás",
+        "heatpump_Qc": "calor sacado del interior",
+        "heatpump_W": "electricidad"
+      }
+    }
+  }
+}

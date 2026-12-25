@@ -15,7 +15,7 @@ and Xu's review of 2026 is open access and gives the same numbers again.
 What is measured is :func:`~staunlabor.domain.experiments.caffeine_kinetics.figures`
 and :func:`~staunlabor.domain.experiments.caffeine_kinetics.body_mg`, the numbers
 the page shows through its port (``simulate/dose.ts``, held to the engine by
-``engine-cases.json``). The expected values are the sources' own numbers and the
+``simulate/cases``). The expected values are the sources' own numbers and the
 half-life law worked by hand, never the engine's closed form.
 """
 

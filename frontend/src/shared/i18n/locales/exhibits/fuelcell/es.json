@@ -1,0 +1,194 @@
+{
+  "experiments": {
+    "fuelcell": {
+      "at": {
+        "cell": "Por la izquierda entra hidrógeno, por la derecha aire. Entre ambos hay una piel fina de plástico con un poco de platino en las dos caras. Un hilo va por fuera de un lado al otro y lleva una lámpara. La lámpara luce y por la derecha gotea agua. No hay ninguna llama.",
+        "play": "Elija cuánta corriente debe dar la celda y mire en qué se convierte la energía del hidrógeno. El cálculo es para una celda de 25 cm² que se midió en Ankara en 2012. ¿Con qué corriente da la mayor potencia, y cuánto se vuelve entonces calor?"
+      },
+      "view_scene": "Una pila de combustible en corte: hidrógeno a la izquierda, aire a la derecha, la piel en medio; arriba, el hilo con la lámpara",
+      "view_chart": "Tensión y potencia de una celda según la corriente, con una barra que reparte la energía del hidrógeno",
+      "view_split": "El mismo hidrógeno en una llama, en una celda sin pérdidas y en esta celda: electricidad y calor",
+      "view_ways": "Lo que queda de la electricidad de la central tras cada paso hasta la rueda, con hidrógeno y con batería",
+      "scene": {
+        "hydrogen": "Hidrógeno",
+        "air": "Aire",
+        "skin": "Piel",
+        "water": "Agua",
+        "stack": "1 de {{cells}} celdas"
+      },
+      "chart": {
+        "lamp": "tensión: va a la lámpara",
+        "reaction": "reacción en el platino: calor",
+        "skin": "paso por la piel: calor",
+        "supply": "llegada de los gases: calor",
+        "always": "calor, aun en el mejor caso",
+        "power": "potencia (altura propia)",
+        "measured": "medido, como en laboratorio",
+        "up": "tensión de una celda en V",
+        "along": "corriente en A",
+        "ideal": "como máximo {{v}} V",
+        "whole": "toda la energía: {{v}} V",
+        "caption": "Una celda. La barra está en la corriente elegida y reparte toda la energía del hidrógeno. Los anillos son medidas en la celda real; encajan mientras el platino, la piel y la llegada de los gases estén como se midieron."
+      },
+      "split": {
+        "flame": "En una llama",
+        "best": "Celda sin pérdidas",
+        "cell": "Esta celda a 6 A",
+        "parts": "{{work}} kJ de electricidad, {{heat}} kJ de calor",
+        "work": "electricidad",
+        "heat": "calor",
+        "caption": "Un mol de hidrógeno, que son 2 g, cede siempre 286 kJ. El camino decide cuánto de eso se vuelve electricidad."
+      },
+      "ways": {
+        "by_hydrogen": "Con hidrógeno",
+        "by_battery": "Con batería",
+        "start": "electricidad de la central",
+        "electrolysis": "electrólisis",
+        "transport": "compresión, transporte",
+        "cell": "pila de combustible",
+        "inverter": "inversor",
+        "motor": "motor",
+        "grid": "red eléctrica",
+        "charger": "cargador",
+        "battery": "batería",
+        "caption": "Lo que queda de la electricidad de la central tras cada paso. La parte de cada paso es la que la asociación Transport & Environment supuso en 2020 para el año 2030."
+      },
+      "play": {
+        "title": "Sacar corriente",
+        "hint": "Saque más corriente y la tensión baja. Busque la corriente con la mayor potencia y mire cuánto del hidrógeno se vuelve entonces calor. Cambie después el platino, la piel o la llegada de los gases.",
+        "caption": "Los núcleos de hidrógeno atraviesan la piel; los electrones van por fuera y pasan por la lámpara. A la derecha ambos forman agua con el oxígeno. El ritmo no es el real.",
+        "to_peak": "Mayor potencia",
+        "to_measured": "Como medido",
+        "catalyst": "Platino: ¿con qué facilidad va la reacción?",
+        "catalysts": {
+          "poorer": "100 veces peor",
+          "measured": "como medido",
+          "better": "100 veces mejor"
+        },
+        "current": "Corriente",
+        "current_hint": "La carga que pasa por la lámpara cada segundo. La marca está en la mayor potencia; el control termina en la mayor corriente que da la celda.",
+        "skin": "Resistencia de la piel",
+        "skin_hint": "Lo que les cuesta pasar a los núcleos de hidrógeno. Si la piel se seca, la resistencia sube. La marca: 19,8 mΩ, obtenida de las medidas.",
+        "supply": "Los gases alcanzan para",
+        "supply_hint": "Los gases que llegan al platino no dan más corriente que esta. La marca: 18 A, obtenida de las medidas.",
+        "cells": "Celdas en serie",
+        "cells_hint": "Por todas pasa la misma corriente y sus tensiones se suman. La marca: 20 celdas, algo más de 12 V a 6 A.",
+        "power_tile": "Potencia en la lámpara",
+        "heat_tile": "Calor",
+        "share_tile": "Del hidrógeno se vuelve electricidad",
+        "volts_tile": "Tensión por celda",
+        "hydrogen_tile": "Hidrógeno",
+        "water_tile": "Agua",
+        "kilogram_tile": "Electricidad de 1 kg de hidrógeno",
+        "most_tile": "Mayor potencia",
+        "status": {
+          "short": "Con {{a}} A no queda tensión para la lámpara: toda la energía del hidrógeno se vuelve calor en la celda.",
+          "runs": "{{a}} A a {{v}} V por celda: la lámpara recibe {{w}} W, el {{share}} % de la energía del hidrógeno.",
+          "peak": "Esta celda no puede dar más potencia.",
+          "under": "Más corriente daría más potencia, hasta {{peak}} A, pero menos energía por cada gramo de hidrógeno.",
+          "over": "Es demasiado: con {{peak}} A habría más potencia, y cada gramo de hidrógeno daría más electricidad."
+        }
+      },
+      "model": {
+        "intro": "En una llama, el hidrógeno y el oxígeno se encuentran directamente y todo se vuelve calor. La pila de combustible hace la misma agua con las mismas sustancias, pero separa la reacción en dos mitades.",
+        "halves": "A la izquierda, en el platino, el hidrógeno cede sus electrones (línea de arriba). A la derecha el oxígeno los toma y, con los núcleos de hidrógeno, se vuelve agua (línea de abajo). La piel deja pasar los núcleos, pero no los electrones. Estos tienen que ir por fuera, y eso es la corriente.",
+        "ideal": "Un mol de hidrógeno cede 286 kJ cuando se forma agua líquida. A 25 °C, como máximo 237 kJ pueden volverse electricidad, el 83 %. Repartidos entre dos electrones por molécula son 1,23 V. A 60 °C, la temperatura de la celda medida, quedan 1,20 V.",
+        "backwards": "La misma reacción va al revés cuando una corriente separa el agua. Allí 1,23 V es lo mínimo; aquí es lo máximo:",
+        "losses": "En cuanto pasa corriente falta tensión, por tres motivos: la reacción en el platino necesita un empuje, la piel tiene una resistencia y, con mucha corriente, los gases ya no llegan lo bastante deprisa.",
+        "curve": "De la tensión más alta se restan tres pérdidas. La primera crece con el logaritmo de la corriente: ya es grande con poca corriente y luego sube despacio. La segunda crece de manera uniforme. La tercera es pequeña hasta que la corriente casi agota los gases que llegan.",
+        "numbers": "Los cuatro números de la celda, α, I₀, Rₛ y la corriente para la que alcanza la llegada de los gases, vienen de una tesis de máster de la METU en Ankara (2012), ajustados a una celda real. La curva acierta sus doce medidas con corriente con un margen de 24 mV. A 6 A, el modelo pierde 0,46 V en la reacción, 0,12 V en la piel y 0,01 V en la llegada de los gases. Sin corriente la fórmula no vale: allí se midieron 0,97 V, no 1,20 V.",
+        "share": "La tensión dice qué parte de la energía se vuelve electricidad. 1,48 V sería toda. A 6 A quedan 0,61 V, es decir, el 41 %; a 1 A es el 53 %, pero solo 0,8 W.",
+        "stack": "Una celda da menos de un voltio. Para tener más se ponen muchas en serie: 20 de ellas dan 12,3 V y 74 W a 6 A.",
+        "round_trip": "El hidrógeno es aquí un almacén, no una fuente: el hidrógeno puro hay que fabricarlo antes. Si para ello se separa agua a 1,9 V, un kilogramo cuesta 50,5 kWh. A 6 A, esta celda devuelve 16,3 kWh, el 32 %.",
+        "ways": "¿Y un coche? Cada paso deja una parte, y las partes se multiplican. De 100 kWh de la central llegan a la rueda 36 con hidrógeno y 78 con batería, 2,2 veces más.",
+        "ways_real": "Son suposiciones para 2030, y su pila de combustible, con el 56 %, es mejor que nuestra pequeña celda. El Instituto Paul Scherrer halla en 2025 una distancia parecida: un coche de hidrógeno necesita dos veces y media más electricidad que uno con batería. Este cálculo no dice nada del peso, del tiempo de llenado ni del coste.",
+        "battery": "Cómo guarda la batería su electricidad:"
+      },
+      "computed": {
+        "system": "Aquí no corre el tiempo: a cada corriente le toca una tensión, y la fórmula la da directamente. Solo hay que buscar dos corrientes, la de mayor potencia y la mayor posible.",
+        "peak": "La potencia es tensión por corriente. Es máxima donde un poco más de corriente cuesta justo tanta tensión que ambas cosas se compensan.",
+        "solved": "De ahí no se puede despejar la corriente. Por eso se parte por la mitad sesenta veces un intervalo que contiene la solución. Para la celda medida salen 5,7 W a 14,7 A y 0,39 V; solo el 26 % de la energía del hidrógeno se vuelve entonces electricidad.",
+        "left_out": "Queda fuera lo que cambia con el tiempo: cómo se calienta la celda, cómo la piel sigue húmeda o se seca, cómo envejece el platino. Faltan también la electricidad de bombas y ventiladores y el hidrógeno que se cuela por la piel o sale sin usar. Por eso una instalación real da menos. Si cambia el platino, la piel o la llegada de los gases, el modelo sigue calculando; medida está solo esta celda."
+      },
+      "sweet": {
+        "trick": "Se impide que el hidrógeno y el oxígeno se encuentren. Pueden volverse agua, pero solo si los electrones dan un rodeo, y en ese rodeo se cuelga la lámpara. Lo que en una llama solo calienta, aquí impulsa en parte una corriente.",
+        "numbers": "Sin pérdidas, 237 de los 286 kJ se volverían electricidad, y 49 seguirían siendo calor. A 6 A nuestra celda da 118 kJ de electricidad y 168 kJ de calor. En una hora gasta 0,23 g de hidrógeno y hace 2,0 g de agua, unas nueve veces más, porque el oxígeno también pesa.",
+        "lemons": "También la batería de limones manda electrones por fuera. Allí se disuelve un clavo de zinc; aquí el combustible simplemente sigue llegando:"
+      },
+      "symbols": {
+        "H2": "hidrógeno, dos átomos por molécula",
+        "O2": "oxígeno, dos átomos por molécula",
+        "Hplus": "núcleo de hidrógeno, con carga positiva",
+        "e": "electrón",
+        "H2O": "agua",
+        "E": "tensión más alta, sin pérdidas",
+        "dG": "energía que como máximo se vuelve electricidad, por mol de hidrógeno",
+        "dH": "energía total por mol de hidrógeno",
+        "F": "constante de Faraday, la carga de un mol de electrones",
+        "U": "tensión de una celda",
+        "I": "corriente",
+        "alpha": "lo bien que una tensión de más impulsa la reacción, 0,778",
+        "I0": "corriente de intercambio: lo activo que es el platino sin empuje, 0,022 mA",
+        "Rs": "resistencia de la piel y de los contactos",
+        "IL": "corriente para la que los gases alcanzan justo",
+        "R": "constante de los gases",
+        "T": "temperatura, contada desde el cero absoluto",
+        "eta": "parte de la energía que se vuelve electricidad",
+        "etaH": "parte en la rueda con hidrógeno",
+        "etaB": "parte en la rueda con batería",
+        "P": "potencia"
+      }
+    },
+    "checks": {
+      "cases": {
+        "fuelcell": {
+          "ideal": {
+            "title": "Como máximo, el 83 % se vuelve electricidad",
+            "setting": "6 A, como se midió; la parte no depende de ello.",
+            "reads": "Departamento de Energía de EE. UU., Fuel Cell Handbook (2004): de 285,8 kJ por mol se pueden usar como trabajo 237,1 kJ a 25 °C, 0,83.",
+            "why": "Comprueba el límite de la página: 0,8300 frente a 0,8296. La página usa otros valores de tabla."
+          },
+          "rule": {
+            "title": "La regla práctica: 0,675 por la tensión",
+            "setting": "6 A, como se midió.",
+            "reads": "Fuel Cell Handbook: el rendimiento de una celda es 0,675 por su tensión. La tensión misma se vuelve a calcular con los números de la tesis.",
+            "why": "Comprueba la parte que da la página: 0,414 por ambos caminos."
+          },
+          "six_tenths": {
+            "title": "Medido a 0,60 V: 6,04 A",
+            "setting": "6,04 A, como se midió.",
+            "reads": "Tesis de máster de B. Özsan (METU, Ankara 2012), tabla A.1: a 0,60 V pasaban 6,04 A.",
+            "why": "Comprueba la curva en la celda real: 0,612 V. Los cuatro números se ajustaron a esta misma celda; se comprueba, pues, el ajuste, no una predicción. Se admite un 4 %."
+          },
+          "four_tenths": {
+            "title": "Medido a 0,40 V: 14,78 A",
+            "setting": "14,78 A, como se midió.",
+            "reads": "La misma tabla: a 0,40 V pasaban 14,78 A.",
+            "why": "Comprueba el otro extremo de la curva, cerca de la mayor potencia: 0,387 V. Se admite un 6 %."
+          },
+          "peak": {
+            "title": "La mayor potencia: 0,23 W por cm²",
+            "setting": "14,67 A, como se midió.",
+            "reads": "La misma tesis: la mayor potencia fue de 0,23 W por cm², o sea, 5,75 W con 25 cm².",
+            "why": "Comprueba el máximo que busca el ordenador: 5,73 W. La fuente da dos cifras; por eso se admite un 2,2 %."
+          },
+          "wheel": {
+            "title": "Dos veces y media más electricidad",
+            "setting": "6 A, como se midió; la cadena hasta la rueda no depende de ello.",
+            "reads": "Instituto Paul Scherrer (2025): un coche de hidrógeno necesita dos veces y media más electricidad que uno con batería. La parte de cada paso: Transport & Environment (2020), para 2030.",
+            "why": "Comprueba la comparación de los dos caminos: 2,2. Dos fuentes con supuestos propios; por eso se admite un 15 %."
+          }
+        }
+      },
+      "symbols": {
+        "fuelcell_dG": "energía que como máximo se vuelve electricidad",
+        "fuelcell_dH": "energía total del hidrógeno",
+        "fuelcell_eta": "parte de la energía que se vuelve electricidad",
+        "fuelcell_U": "tensión de una celda",
+        "fuelcell_P": "mayor potencia de la celda",
+        "fuelcell_etaB": "parte en la rueda con batería",
+        "fuelcell_etaH": "parte en la rueda con hidrógeno"
+      }
+    }
+  }
+}

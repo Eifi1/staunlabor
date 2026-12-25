@@ -10,7 +10,7 @@ publisher deposits it with Crossref, the paper itself not; Saroj and Thaokar
 190, 2018) from the University of São Paulo's repository; Wikipedia.
 
 There is no time loop: the page draws the browser port (``simulate/soundlift.ts``), held to
-this engine by ``engine-cases.json``. The expected values are worked here by hand.
+this engine by ``simulate/cases``. The expected values are worked here by hand.
 """
 
 from __future__ import annotations

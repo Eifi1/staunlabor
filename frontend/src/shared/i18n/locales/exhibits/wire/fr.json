@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "wire": {
+      "at": {
+        "block": "Un bloc de glace repose sur deux appuis, avec par-dessus une boucle de fil et un lourd poids. Le fil s’enfonce lentement dans la glace, traverse tout le bloc et ressort en bas – et le bloc reste d’un seul tenant.",
+        "track": "Sous le fil, la glace fond, car la pression abaisse son point de fusion. L’eau contourne le fil et regèle au-dessus ; il ne reste qu’une trace fine.",
+        "race": "Ici, deux fils pendent côte à côte dans le même bloc, aussi épais et aussi chargés l’un que l’autre, mais en matériaux différents. Lequel passe le premier ?"
+      },
+      "view_scene": "Le bloc de glace de côté, avec deux fils et leurs poids",
+      "view_chart": "La vitesse des cinq fils, comparée",
+      "view_cut": "Un fil en coupe : en dessous la glace fond, au-dessus elle regèle, la chaleur le traverse",
+      "play": {
+        "title": "Accrocher les poids et regarder",
+        "hint": "Choisissez les deux fils et lancez : les poids pendent, les fils s’enfoncent. L’horloge tourne en accéléré.",
+        "left": "Fil de gauche",
+        "right": "Fil de droite",
+        "materials": {
+          "copper": "Cuivre",
+          "aluminium": "Aluminium",
+          "steel": "Acier",
+          "stainless": "Acier inox",
+          "nylon": "Nylon"
+        },
+        "diameter": "Diamètre des fils",
+        "diameter_hint": "Un fil plus fin appuie plus fort, et la chaleur a moins de chemin à faire : deux fois plus fin, il s’enfonce quatre fois plus vite. Les repères : 0,45 mm comme chez Telford et Turner, 0,5 mm comme sur cette page.",
+        "load": "Poids sur chaque fil",
+        "load_hint": "Deux fois plus lourd, le fil s’enfonce deux fois plus vite. Le repère du bas est le saut à 1 bar de surpression : en dessous, dans les mesures, tous les fils s’enfonçaient beaucoup plus lentement que calculé.",
+        "width": "Épaisseur du bloc",
+        "width_hint": "C’est la longueur de chaque fil dans la glace ; réparti sur plus de longueur, le même poids appuie moins. Les repères : 1 cm comme chez Telford et Turner, 10 cm comme sur cette page. Le bloc fait 10 cm de haut.",
+        "lapse": "Accéléré",
+        "lapse_60": "1 s = 1 min",
+        "lapse_600": "1 s = 10 min",
+        "lapse_3600": "1 s = 1 h",
+        "caption": "Le bloc de glace de côté, vu le long des fils : chaque fil est un point, sa boucle pend devant et derrière le bloc jusqu’au poids. En tirets au-dessus du fil, la trace qui a regelé.",
+        "clock": "après {{time}}",
+        "through": "traversé après {{time}}",
+        "whole": "Le bloc reste entier.",
+        "minutes": "{{n}} min",
+        "hours": "{{n}} h",
+        "pressure": "Pression sous le fil",
+        "stress": "Surpression au pied",
+        "drop": "Point de fusion au pied",
+        "speed": "{{wire}} : vitesse",
+        "through_tile": "{{wire}} : à travers le bloc",
+        "heat": "{{wire}} : flux de chaleur",
+        "transition": "1 bar atteint à",
+        "status": {
+          "left_faster": "{{left}} à gauche a traversé après {{tl}}, {{right}} à droite après {{tr}} : le fil de gauche s’enfonce {{ratio}} fois plus vite.",
+          "right_faster": "{{left}} à gauche a traversé après {{tl}}, {{right}} à droite après {{tr}} : le fil de droite s’enfonce {{ratio}} fois plus vite.",
+          "same": "Les deux fils sont pareils ({{left}}) et vont aussi vite : traversés après {{tl}}.",
+          "fast": "Au pied, la surpression dépasse 1 bar. Dans les mesures, les fils peu conducteurs s’enfonçaient ici à peu près aussi vite que calculé, mais les fils de cuivre parfois à un huitième seulement (Drake et Shreve, 1973).",
+          "slow": "Au pied, la surpression reste sous 1 bar. Dans les mesures, tous les fils s’enfonçaient ici beaucoup plus lentement que calculé (Drake et Shreve, 1973)."
+        }
+      },
+      "chart": {
+        "caption": "La vitesse de chacun des cinq fils à ce diamètre, ce poids et ce bloc, selon le calcul, en millimètres par minute (échelle logarithmique). Les deux choisis sont en couleur ; en tirets pour le cuivre, combien plus lent il peut être mesuré : jusqu’à un huitième.",
+        "axis": "mm par minute"
+      },
+      "trick": {
+        "caption": "Un fil en coupe, fortement agrandi. En dessous, il appuie sur la glace, qui fond ; l’eau le contourne en un film mince et regèle au-dessus. La chaleur libérée au-dessus descend à travers le fil (flèches épaisses) et la glace à côté (fines).",
+        "freezes": "regèle à +{{dt}} °C",
+        "melts": "fond à −{{dt}} °C",
+        "water": "eau",
+        "heat": "chaleur"
+      },
+      "model": {
+        "intro": "La glace est plus légère que l’eau : en gelant, l’eau prend environ 9 % de place en plus. C’est pourquoi, sous pression, la glace fond déjà sous 0 °C – la pression la pousse vers l’eau, plus dense.",
+        "clapeyron": "De combien le point de fusion baisse par pascal de pression (Clausius-Clapeyron) : la température de fusion fois la différence des volumes massiques de l’eau et de la glace, divisée par la chaleur de fusion.",
+        "clapeyron_numbers": "Avec de l’eau à 999,84 kg/m³, de la glace à 916,7 kg/m³ et une chaleur de fusion de 333,55 kJ/kg, cela fait 0,0743 K par mégapascal, 0,0074 K par bar. La courbe de fusion de l’IAPWS, ajustée aux mesures, a la même pente à son début à 0,03 % près.",
+        "stress_intro": "Le fil n’appuie pas partout pareil : à son pied, il presse la glace le plus fort, sur ses flancs pas plus que l’entourage, en haut il la soulage. Selon Nye, la pression se répartit comme le cosinus de l’angle.",
+        "stress": "La pression autour du fil, l’angle compté depuis le haut. Son pic au pied est la charge par longueur répartie sur la moitié du pourtour du fil – Drake et Shreve l’appellent la contrainte motrice. Le poids divisé par l’ombre du fil est plus grand, d’un facteur π/2.",
+        "stress_numbers": "Avec 5 kg sur un fil de 0,5 mm dans un bloc de 10 cm d’épaisseur, cela fait 6,2 bar au pied ; divisé par l’ombre du fil, ce serait 9,8 bar.",
+        "drop": "Au pied, la glace fond donc ΔT sous son point de fusion, et en haut l’eau regèle d’autant au-dessus.",
+        "drop_numbers": "À 6,2 bar, cela ne fait que 0,046 K ; entre le pied et le haut du fil, il y a 0,093 K.",
+        "heat_intro": "La chaleur : là où la glace fond en bas, il faut à chaque seconde la chaleur de fusion d’une bande aussi large que le fil. En haut, le regel en libère exactement autant. Elle doit descendre par le minuscule écart de température, à travers le fil et à travers la glace à côté.",
+        "heat": "La chaleur qui doit passer chaque seconde du haut vers le bas, et l’écart de température qu’il lui faut pour cela. Pour un film d’eau mince, la conductivité thermique effective est la moyenne de celle du fil et de celle de la glace (Nye 1967, tel que l’écrivent Meyer, Bellamy et Rempel 2024).",
+        "speed": "Les deux ensemble donnent la vitesse de Nye : elle croît avec la conductivité thermique et avec le poids, et diminue avec le carré du diamètre.",
+        "speed_numbers": "Le cuivre, 401 W/(m·K), s’enfonce ainsi de 14,7 mm par minute, et 3,7 W passent du haut vers le bas. L’aluminium fait 8,7 mm, l’acier 2,0 mm, l’acier inox 0,60 mm et un fil de nylon encore 0,09 mm par minute – pour lui, c’est presque seulement la glace qui conduit, 2,22 W/(m·K).",
+        "measured": "Mesuré, c’est plus compliqué. En 1973, Drake et Shreve ont tiré des fils de cuivre, de chromel et de nylon à travers la glace : vers 1 bar de contrainte motrice, les vitesses font un saut, d’un facteur soixante pour le cuivre. En dessous, tous les fils étaient bien plus lents que calculé, car des substances dissoutes s’accumulent autour du fil. Au-dessus, le calcul tenait pour les fils peu conducteurs, et le cuivre était jusqu’à huit fois plus lent. Pour le fil de cette page, le saut se trouve à 0,80 kg.",
+        "cold": "Et sous 0 °C ? En 1963, Telford et Turner ont vu un fil d’acier s’enfoncer encore dans une glace bien en dessous de son point de fusion, seulement beaucoup plus lentement : entre fil et glace subsiste un film d’eau qui coule même sans fusion sous pression. Leur fil, de 0,45 mm, avec 2,1 kg sur 1 cm de glace, appuyait avec environ 45 atmosphères.",
+        "skating": "En patinage, la pression d’une lame est loin de suffire à cette fusion ; le regel n’explique pas pourquoi la glace glisse (Wikipédia en anglais, « Regelation »)."
+      },
+      "computed": {
+        "system": "Le modèle n’a pas besoin de pas de temps : tant que le poids et la glace restent les mêmes, le fil s’enfonce régulièrement. Sa profondeur croît linéairement avec le temps jusqu’à ce qu’il ressorte en bas.",
+        "motion": "La profondeur du fil après le temps t, et le temps à travers le bloc de hauteur H.",
+        "solved": "Le calcul est la formule fermée de Nye ; le navigateur calcule les mêmes lignes que le serveur et, à chaque image, la profondeur à partir de l’horloge. L’horloge tourne en accéléré : une seconde pour une minute, dix minutes ou une heure.",
+        "left_out": "Laissé de côté : ce que Drake et Shreve ont mesuré au-delà de Nye – les substances dissoutes qui freinent tout fil sous 1 bar, la surfusion et l’instabilité du front de gel qui freinent le cuivre au-dessus, les bulles dans sa trace ; la glace sous 0 °C, à travers laquelle un fil rampe beaucoup plus lentement ; la chaleur de la pièce qui arrive le long du fil ; le fil qui plie et s’il tient le poids ; le temps qu’un fil tiède met à se refroidir."
+      },
+      "sweet": {
+        "trick": "Fondre demande de la chaleur, et sous le fil il n’y a pas de flamme. La chaleur vient d’en haut, où l’eau regèle et en libère exactement autant. Elle doit traverser le fil vers le bas, par un écart de température de pas même un dixième de degré – et le cuivre conduit la chaleur 28 fois mieux que l’acier inox.",
+        "numbers": "Avec la glace à côté qui conduit aussi, le fil de cuivre de cette page s’enfonce 24 fois plus vite que celui en acier inox : 14,7 mm par minute contre 0,60 mm, 10 cm en 6,8 minutes au lieu de 2,8 heures. Mesuré, le cuivre peut être jusqu’à huit fois plus lent ; même un huitième irait encore trois fois plus vite que l’acier inox selon le calcul."
+      },
+      "symbols": {
+        "C": "pente de Clapeyron : de combien le point de fusion baisse par pascal",
+        "Tm": "température de fusion de la glace",
+        "rho_w": "masse volumique de l’eau à 0 °C",
+        "rho_i": "masse volumique de la glace à 0 °C",
+        "L": "chaleur de fusion",
+        "sigma": "pression de la glace sur le fil à l’angle θ",
+        "sigma0": "pression sur les flancs, celle de l’entourage",
+        "tau": "surpression au pied : la contrainte motrice",
+        "theta": "angle, compté depuis le haut du fil",
+        "F": "poids sur le fil",
+        "r": "rayon du fil",
+        "d": "diamètre du fil",
+        "ell": "épaisseur du bloc le long du fil",
+        "p": "poids divisé par l’ombre du fil",
+        "dT": "de combien sous son point de fusion la glace fond au pied",
+        "P": "chaleur qui passe chaque seconde du haut vers le bas",
+        "v": "vitesse du fil",
+        "k": "conductivité thermique effective",
+        "kD": "conductivité thermique du fil",
+        "kE": "conductivité thermique de la glace",
+        "y": "profondeur du fil dans le bloc",
+        "t": "temps depuis l’accrochage des poids",
+        "H": "hauteur du bloc",
+        "tH": "temps à travers le bloc"
+      }
+    },
+    "checks": {
+      "cases": {
+        "wire": {
+          "iapws": {
+            "title": "Sous le fil : 0,0464 K plus bas",
+            "setting": "Le fil de cuivre de cette page, 0,5 mm, 5 kg, dans le bloc de 10 cm : 6,243 bar de surpression au pied.",
+            "reads": "IAPWS : la pression de fusion de la glace Ih est π = 1 + Σ aᵢ(1 − θ^bᵢ), avec π = p/611,657 Pa et θ = T/273,16 K, à 2 % près. Meyer, Bellamy et Rempel : autour du fil, la contrainte varie comme f·cos θ/(πaℓ), et le changement de température pour fondre et regeler est ΔT = C₀·f/(πaℓ). Drake et Shreve : la contrainte motrice est la force par unité de longueur divisée par la moitié du pourtour.",
+            "why": "Vérifie la droite de la page contre la courbe de fusion mesurée. À la main, l’équation de l’IAPWS inversée : sous 101 325 Pa et 6,243 bar de plus, la glace fond 0,04644 K plus bas que sous l’air seul ; la page calcule 0,04638 K, 0,15 % de moins."
+          },
+          "nye": {
+            "title": "Le cuivre selon Nye : 0,2446 mm/s",
+            "setting": "Le fil de cuivre de cette page : 0,5 mm, 5 kg, bloc de 10 cm.",
+            "reads": "Les données sont mises à l’échelle de la vitesse de regel de Nye, v·a/(2k·C₀) = f/(πaℓ·ρᵢ·ℒ), la conductivité effective k étant la moyenne de celle de la glace et du fil, pour des films d’eau minces ; C₀ = Tₘ(ρw − ρᵢ)/(ρᵢρw·ℒ). Le cuivre conduit 401 W/(m·K) à 0 °C, la glace 2,22 ; la glace fait 0,9167 g/cm³ à 0 °C, l’eau 0,99984 g/mL ; fondre 1 kg de glace demande 333,55 kJ.",
+            "why": "Vérifie la vitesse de la page contre la formule de Nye, à la main : 2 · 201,61 W/(m·K) · 7,428·10⁻⁸ K/Pa · 49,03 N / (π · (0,25 mm)² · 0,1 m · 916,7 kg/m³ · 333 550 J/kg) = 0,2446 mm/s, 14,7 mm par minute."
+          },
+          "copper_steel": {
+            "title": "Cuivre contre acier inox : 24,26 fois",
+            "setting": "À gauche le cuivre, à droite l’acier inox, tout le reste pareil.",
+            "reads": "Le regel marche le mieux avec des matériaux de forte conductivité thermique comme le cuivre, puisque la chaleur de fusion doit passer du haut vers le bas. Le cuivre conduit 401 W/(m·K), l’acier inox (type 304) 14,4, la glace 2,22.",
+            "why": "Vérifie le rapport des deux vitesses : (401 + 2,22)/(14,4 + 2,22) = 24,26.",
+            "step": "Aucune source ne donne le rapport. Dans la formule de Nye, tout est pareil pour les deux fils sauf la conductivité effective k = (k_fil + k_glace)/2 ; les vitesses sont donc dans le rapport des k_fil + k_glace."
+          },
+          "telford": {
+            "title": "Telford et Turner : environ 45 atmosphères",
+            "setting": "Un fil d’acier de 0,45 mm avec 2,1 kg dans un bloc de 1 cm, comme chez Telford et Turner.",
+            "reads": "Un fil d’acier de 0,045 cm de diamètre, une charge de 2,1 kg, un bloc de 1,0 cm d’épaisseur en moyenne : la pression sous la surface projetée du fil était d’environ 45 atmosphères. Gilpin : la pression sur la section du fil, P = F/(2Rl).",
+            "why": "Vérifie la pression de la page contre la mesure : 2,1 kg · 9,80665 m/s² / (0,045 cm · 1,0 cm) = 4,58 MPa, 45,2 atm ; la source dit « environ 45 », à l’atmosphère près."
+          },
+          "transition": {
+            "title": "Le saut à 1 bar : 0,801 kg",
+            "setting": "Le fil de cette page, 0,5 mm dans 10 cm de glace, avec le poids pour lequel la contrainte motrice vaut 1 bar.",
+            "reads": "Le calcul simple prédit des vitesses proportionnelles à la contrainte motrice, la force par unité de longueur divisée par la moitié du pourtour. Mesurées, les vitesses font un saut vers 1 bar (10⁵ Pa), d’un facteur six pour le nylon, soixante pour le cuivre.",
+            "why": "Vérifie à partir de quel poids la page calcule au-dessus du saut : 10⁵ Pa · π · 0,25 mm · 0,1 m / 9,80665 m/s² = 0,801 kg."
+          }
+        }
+      },
+      "symbols": {
+        "wire_pmelt": "pression de fusion",
+        "wire_triple": "pression et température du point triple",
+        "wire_ab": "coefficients de l’équation de l’IAPWS",
+        "wire_T": "température de fusion",
+        "wire_dT": "de combien plus bas la glace fond au pied",
+        "wire_p0": "pression de l’air",
+        "wire_tau": "contrainte motrice",
+        "wire_v": "vitesse du fil",
+        "wire_k": "conductivité thermique effective",
+        "wire_kci": "conductivité thermique du fil et de la glace",
+        "wire_C0": "pente de Clapeyron",
+        "wire_f": "charge sur le fil",
+        "wire_a": "rayon du fil",
+        "wire_ell": "longueur du fil dans la glace",
+        "wire_rho": "masse volumique de la glace et de l’eau",
+        "wire_L": "chaleur de fusion",
+        "wire_Tm": "température de fusion",
+        "wire_v12": "vitesses des deux fils",
+        "wire_k12": "conductivité thermique des deux fils",
+        "wire_ki": "conductivité thermique de la glace",
+        "wire_P": "pression sur la section du fil",
+        "wire_F": "charge sur le fil",
+        "wire_R": "rayon du fil",
+        "wire_m": "masse pour laquelle la contrainte motrice vaut 1 bar"
+      }
+    }
+  }
+}

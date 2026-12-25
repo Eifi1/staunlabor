@@ -1,0 +1,181 @@
+[
+ {
+  "key": "memory",
+  "unit": "m",
+  "expected": 272.727272727,
+  "measured": 272.727272727,
+  "deviation": 0.0,
+  "tolerance": 1e-09,
+  "derived": false,
+  "setting": {
+   "start": "one",
+   "size_m": 100.0,
+   "bends": 5.0,
+   "width_m": 200.0,
+   "depth_m": 6.0,
+   "years": 0.0
+  },
+  "sources": [
+   {
+    "cite": "Z. Sylvester, meanderpy, meanderpy.py, migrate_one_step",
+    "url": "https://github.com/zsylvester/meanderpy/blob/master/meanderpy/meanderpy.py",
+    "quote": "alpha = k*2*Cf/D # exponent for convolution function G … k : float Constant for calculating the exponent alpha (= 1.0). … Cf : float Dimensionless Chezy friction factor. … D : float Channel depth."
+   },
+   {
+    "cite": "Z. Sylvester, meanderpy, README, Usage",
+    "url": "https://github.com/zsylvester/meanderpy",
+    "quote": "W = 200.0 # channel width (m) … D = 6.0 # channel depth (m) … Cfs = 0.011 * np.ones((nit,)) # dimensionless Chezy friction factor … kl = 60.0/(365*24*60*60.0) # migration rate constant (m/s)"
+   },
+   {
+    "cite": "A. D. Howard, T. R. Knutson, “Sufficient conditions for river meandering: A simulation approach”, Water Resources Research 20 (1984), 1659-1667, abstract",
+    "url": "https://doi.org/10.1029/WR020i011p01659",
+    "quote": "However, it is also necessary to assume that local migration rates are a weighted average of local and upstream nominal rates, with the weighting decreasing upstream."
+   }
+  ]
+ },
+ {
+  "key": "widths",
+  "unit": "",
+  "expected": 11.0,
+  "measured": 11.2392801063,
+  "deviation": 0.0217527369391,
+  "tolerance": 0.05,
+  "derived": false,
+  "setting": {
+   "start": "one",
+   "size_m": 100.0,
+   "bends": 5.0,
+   "width_m": 200.0,
+   "depth_m": 6.0,
+   "years": 0.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Meander”, §Geometry, after L. B. Leopold, W. B. Langbein, “River meanders”, Scientific American 214 (1966), 60-73",
+    "url": "https://en.wikipedia.org/wiki/Meander",
+    "quote": "In general the meander length is 10–14 times, with an average 11 times, the fullbank channel width"
+   },
+   {
+    "cite": "Z. Sylvester, meanderpy, README, Usage",
+    "url": "https://github.com/zsylvester/meanderpy",
+    "quote": "W = 200.0 # channel width (m) … D = 6.0 # channel depth (m) … Cfs = 0.011 * np.ones((nit,)) # dimensionless Chezy friction factor … kl = 60.0/(365*24*60*60.0) # migration rate constant (m/s)"
+   }
+  ]
+ },
+ {
+  "key": "sine",
+  "unit": "",
+  "expected": 1.21600672342,
+  "measured": 1.21576916623,
+  "deviation": 0.000195358453345,
+  "tolerance": 0.001,
+  "derived": false,
+  "setting": {
+   "start": "even",
+   "size_m": 381.9718634205488,
+   "bends": 5.0,
+   "width_m": 200.0,
+   "depth_m": 6.0,
+   "years": 0.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Sinuosity”, §Notable values",
+    "url": "https://en.wikipedia.org/wiki/Sinuosity",
+    "quote": "a sine function (over a whole number n of half-periods), which can be calculated by computing the sine curve's arclength on those periods, is S = 1/(nπ) ∫₀^nπ √(1 + (cos x)²) dx ≈ 1.216..."
+   },
+   {
+    "cite": "Wikipedia, “Meander”, the introduction",
+    "url": "https://en.wikipedia.org/wiki/Meander",
+    "quote": "The sinuosity of a watercourse is the ratio of the length of the channel to the straight line down-valley distance. Streams or rivers with a single channel and sinuosities of 1.5 or more are defined as meandering streams or rivers."
+   }
+  ]
+ },
+ {
+  "key": "grows",
+  "unit": "m",
+  "expected": 29.4126272301,
+  "measured": 29.2063175945,
+  "deviation": 0.00701432191019,
+  "tolerance": 0.01,
+  "derived": true,
+  "setting": {
+   "start": "even",
+   "size_m": 5.0,
+   "bends": 5.0,
+   "width_m": 200.0,
+   "depth_m": 6.0,
+   "years": 20.0
+  },
+  "sources": [
+   {
+    "cite": "Z. Sylvester, meanderpy, meanderpy.py, migrate_one_step and compute_migration_rate",
+    "url": "https://github.com/zsylvester/meanderpy/blob/master/meanderpy/meanderpy.py",
+    "quote": "curv = W*curv # dimensionless curvature … R0 = kl*curv # simple linear relationship between curvature and nominal migration rate … G = np.exp(-alpha * si2) # convolution vector … R1[i] = omega * R0[i] + gamma * np.sum(R0[i::-1] * G) / np.sum(G) # main equation … omega : float Constant in Howard & Knutson equation (= -1.0). … gamma : float Constant in Howard & Knutson equation (= 2.5)."
+   },
+   {
+    "cite": "Z. Sylvester, meanderpy, README, Usage",
+    "url": "https://github.com/zsylvester/meanderpy",
+    "quote": "W = 200.0 # channel width (m) … D = 6.0 # channel depth (m) … Cfs = 0.011 * np.ones((nit,)) # dimensionless Chezy friction factor … kl = 60.0/(365*24*60*60.0) # migration rate constant (m/s)"
+   }
+  ]
+ },
+ {
+  "key": "fades",
+  "unit": "m",
+  "expected": 7.10061023136,
+  "measured": 7.21738596941,
+  "deviation": 0.0164458735587,
+  "tolerance": 0.03,
+  "derived": true,
+  "setting": {
+   "start": "even",
+   "size_m": 20.0,
+   "bends": 12.0,
+   "width_m": 200.0,
+   "depth_m": 6.0,
+   "years": 10.0
+  },
+  "sources": [
+   {
+    "cite": "Z. Sylvester, meanderpy, meanderpy.py, migrate_one_step and compute_migration_rate",
+    "url": "https://github.com/zsylvester/meanderpy/blob/master/meanderpy/meanderpy.py",
+    "quote": "curv = W*curv # dimensionless curvature … R0 = kl*curv # simple linear relationship between curvature and nominal migration rate … G = np.exp(-alpha * si2) # convolution vector … R1[i] = omega * R0[i] + gamma * np.sum(R0[i::-1] * G) / np.sum(G) # main equation … omega : float Constant in Howard & Knutson equation (= -1.0). … gamma : float Constant in Howard & Knutson equation (= 2.5)."
+   },
+   {
+    "cite": "Z. Sylvester, meanderpy, README, Usage",
+    "url": "https://github.com/zsylvester/meanderpy",
+    "quote": "W = 200.0 # channel width (m) … D = 6.0 # channel depth (m) … Cfs = 0.011 * np.ones((nit,)) # dimensionless Chezy friction factor … kl = 60.0/(365*24*60*60.0) # migration rate constant (m/s)"
+   }
+  ]
+ },
+ {
+  "key": "drift",
+  "unit": "m/a",
+  "expected": 40.4298914763,
+  "measured": 40.4298914763,
+  "deviation": 3.50615029148e-13,
+  "tolerance": 1e-06,
+  "derived": true,
+  "setting": {
+   "start": "one",
+   "size_m": 100.0,
+   "bends": 5.0,
+   "width_m": 200.0,
+   "depth_m": 6.0,
+   "years": 0.0
+  },
+  "sources": [
+   {
+    "cite": "Z. Sylvester, meanderpy, meanderpy.py, migrate_one_step and compute_migration_rate",
+    "url": "https://github.com/zsylvester/meanderpy/blob/master/meanderpy/meanderpy.py",
+    "quote": "curv = W*curv # dimensionless curvature … R0 = kl*curv # simple linear relationship between curvature and nominal migration rate … G = np.exp(-alpha * si2) # convolution vector … R1[i] = omega * R0[i] + gamma * np.sum(R0[i::-1] * G) / np.sum(G) # main equation … omega : float Constant in Howard & Knutson equation (= -1.0). … gamma : float Constant in Howard & Knutson equation (= 2.5)."
+   },
+   {
+    "cite": "Z. Sylvester, meanderpy, README, Usage",
+    "url": "https://github.com/zsylvester/meanderpy",
+    "quote": "W = 200.0 # channel width (m) … D = 6.0 # channel depth (m) … Cfs = 0.011 * np.ones((nit,)) # dimensionless Chezy friction factor … kl = 60.0/(365*24*60*60.0) # migration rate constant (m/s)"
+   }
+  ]
+ }
+]

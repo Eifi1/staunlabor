@@ -1,0 +1,129 @@
+{
+  "experiments": {
+    "consonance": {
+      "at": {
+        "slide": "Zwei Töne klingen zusammen. Der tiefere bleibt liegen, den höheren schieben Sie langsam nach oben. Zuerst kratzt es. Dann wird es glatter, dann wieder rauer, und an einigen Stellen wird es auf einmal ruhig. Eine davon ist die Oktave.",
+        "partials": "Ein Ton eines Instruments besteht aus vielen reinen Tönen, den Teiltönen. Hier sehen Sie die Teiltöne beider Töne als zwei Kämme. Achten Sie darauf, was sie an den ruhigen Stellen tun."
+      },
+      "view_partials": "Oben die Teiltöne zweier Töne als zwei Kämme, unten eine Kurve: wie rau die beiden bei jedem Abstand zusammen sind",
+      "view_trick": "Drei Kurven der Rauigkeit untereinander: für ganze Vielfache, für gestreckte Teiltöne und für einen Stab",
+      "view": {
+        "higher": "höherer Ton, {{hz}} Hz",
+        "lower": "tieferer Ton, {{hz}} Hz",
+        "rough": "Rauigkeit, rauste Stelle = 100 %",
+        "axis": "Abstand der beiden Töne in Cent (100 Cent = ein Halbton)"
+      },
+      "play": {
+        "title": "Einen Ton über den anderen schieben",
+        "hint": "Ziehen Sie auf der Kurve, oder lassen Sie den höheren Ton von selbst gleiten. Schalten Sie den Klang ein, und hören Sie auf die Senken.",
+        "next": "Nächste Senke",
+        "tone": "Teiltöne",
+        "tone_pure": "keine, ein reiner Ton",
+        "tone_harmonic": "ganze Vielfache",
+        "tone_stretched": "gestreckt",
+        "tone_bar": "wie ein Stab",
+        "sound_hint": "Beide Töne als Dauerton, mit genau den gezeichneten Teiltönen.",
+        "cents": "Abstand",
+        "cents_hint": "1200 Cent sind eine Oktave, 100 ein Halbton auf dem Klavier. Die Striche stehen, wo Teiltöne sich treffen.",
+        "lower": "Tieferer Ton",
+        "lower_hint": "262 Hz ist das mittlere C des Klaviers. Bei tieferen Tönen kratzt es über grössere Abstände.",
+        "share": "Rauigkeit",
+        "ratio": "Verhältnis der Töne",
+        "upper": "Höherer Ton",
+        "worst": "Am raustesten bei",
+        "caption": "Oben: Ein Balken zwischen zwei Teiltönen heisst, dass sie aneinander kratzen, je kräftiger, desto mehr. Ein Ring heisst, dass sie sich treffen. Unten: die Rauigkeit bei jedem Abstand. Die Senken mit Namen stehen, wo Teiltöne sich treffen.",
+        "status": {
+          "unison": "Einklang: Beide Töne sind derselbe, jeder Teilton trifft seinen Zwilling.",
+          "meet": "Eine Senke: Teilton {{n}} des tieferen Tons trifft Teilton {{m}} des höheren. Knapp daneben ist es rauer.",
+          "rough": "Rau: Am stärksten kratzen Teilton {{n}} des tieferen und Teilton {{m}} des höheren Tons, {{hz}} Hz auseinander.",
+          "between": "Weniger als halb so rau wie an der raustesten Stelle. Am stärksten kratzen Teilton {{n}} unten und {{m}} oben, {{hz}} Hz auseinander.",
+          "near": "Fast getroffen: Teiltöne liegen so dicht beisammen, dass sie nur langsam schweben. Das zählt hier kaum als rau.",
+          "apart": "Ruhig: Keine zwei Teiltöne liegen nahe genug beisammen, um stark zu kratzen."
+        }
+      },
+      "trick": {
+        "octave": "reine Oktave: {{n}} %",
+        "caption": "Rauigkeit über dem Abstand, für drei Arten von Teiltönen auf 262 Hz. Der senkrechte Strich steht bei der reinen Oktave, 1200 Cent. Jede Kurve hat ihre eigene rauste Stelle als 100 %."
+      },
+      "sweet": {
+        "octave": "Bei der Oktave fallen die Teiltöne 1, 2 und 3 des höheren Tons genau auf 2, 4 und 6 des tieferen. Die übrigen liegen weit auseinander. Es kratzt also fast nichts mehr: Im Modell, mit 262 Hz als tieferem Ton, ist die Oktave 2.5 % so rau wie die rauste Stelle, einen Halbton tiefer sind es 47 %. Liegen beide Töne tiefer, bleibt mehr Rauigkeit. Töne passen hier zusammen, wenn ihre Teiltöne sich treffen.",
+        "moved": "Die Ruhe steckt demnach nicht in der Zahl 2. Zieht man die Teiltöne auseinander, so dass der zweite beim 2.1-Fachen liegt statt beim Doppelten, wandert die Senke mit, auf 1284 Cent. Die reine Oktave hat dann 48 %, wieder bei 262 Hz. Bei den Teiltönen eines Stabs liegt die tiefste Senke bei 1165 Cent.",
+        "listeners": "So hörten es auch Menschen. In einem Versuch, veröffentlicht 2024, bewerteten Personen aus den USA Paare solcher Töne. Bei gestreckten Teiltönen lag ihr Gipfel des Gefallens bei 1278 Cent, bei gewöhnlichen bei 1204."
+      },
+      "model": {
+        "intro": "Zwei reine Töne von fast gleicher Frequenz schweben: Sie werden zusammen lauter und leiser. Sind es viele Schwebungen in der Sekunde, hört man sie nicht mehr einzeln, sondern als Rauigkeit. Liegen die Töne weit genug auseinander, trennt das Ohr sie, und die Rauigkeit verschwindet. Reinier Plomp und Willem Levelt liessen 1965 solche Paare beurteilen, William Sethares fasste ihre Kurven 1993 in eine Formel.",
+        "grate": "Die Rauigkeit zweier gleich starker reiner Töne: null im Einklang, dann ein rascher Anstieg, dann ein langsamer Abfall. Bei höheren Tönen braucht es mehr Hertz bis zum Gipfel.",
+        "pure": "Über einem Ton von 440 Hz ist es bei 99 Cent am raustesten, einem Halbton, über 262 Hz bei 142 Cent und über 110 Hz bei 283 Cent, fast drei Halbtönen. Eine Senke hat diese Kurve nirgends, auch nicht bei der Oktave.",
+        "meet": "Erst die Teiltöne bringen die Senken. Sie liegen dort, wo das Verhältnis der beiden Töne gleich dem Verhältnis zweier Teiltöne ist: Dann fallen zwei Teiltöne zusammen, und dieses Paar kratzt nicht. Bei ganzen Vielfachen gibt das 6:5, 5:4, 4:3, 3:2, 5:3 und 2:1.",
+        "cents": "Der Abstand in Cent zählt Verhältnisse wie Schritte: 1200 für das Doppelte. Die Quinte 3:2 hat 702 Cent, die grosse Terz 5:4 hat 386.",
+        "stretch": "Die gestreckten Teiltöne. Mit 2 statt 2.1 kämen die ganzen Vielfachen heraus. Hier übernimmt das Verhältnis 2.1:1 die Rolle der Oktave.",
+        "limits": "Rauigkeit ist nicht alles. Im Versuch von 2024 gefielen Quinte und Oktave auch bei reinen Tönen, wo diese Rechnung keine Senke hat. Das Ohr mag anscheinend auch Töne, die zu einer gemeinsamen Reihe ganzer Vielfacher passen. Und leicht verstimmte Paare gefielen oft besser als reine, vermutlich wegen ihrer langsamen Schwebungen; die Rechnung zählt sie als rau.",
+        "culture": "Rau heisst auch nicht hässlich. Bei den Tsimane’ im Amazonasgebiet Boliviens, die westliche Musik kaum kennen, gefielen konsonante und dissonante Akkorde gleich gut (Versuch von 2016), obwohl sie auf Rauigkeit ähnlich reagierten wie Menschen aus dem Westen. Gamelan-Instrumente auf Bali stimmt man sogar paarweise so, dass sie schweben. Was als schön gilt, ist auch gelernt.",
+        "links": "Verwandt sind"
+      },
+      "computed": {
+        "sum": "Die Rauigkeit beider Töne zusammen ist die Summe über alle Paare von Teiltönen, auch die innerhalb eines Tons. Darum ist bei Teiltönen in ganzen Vielfachen selbst der Einklang nicht ganz null. Bei ihrer Oktave liegen die Teiltöne des höheren Tons doppelt so weit auseinander, und sie ist noch etwas ruhiger. Jedes Paar zählt so stark wie sein schwächerer Teilton. Jeder Teilton hat 0.88 der Stärke des vorigen; das ist eine Annahme.",
+        "curve": "Die Kurve wird alle 5 Cent ausgerechnet, die Senken und die rauste Stelle danach genau eingegrenzt. Die Einheit der Rauigkeit ist willkürlich. Darum steht hier nur ihr Anteil an der raustesten Stelle derselben Kurve.",
+        "left_out": "Weggelassen ist, was ausser der Rauigkeit mitspielt: die Lautstärke, das gegenseitige Verdecken von Tönen, die Töne, die das Ohr selbst hinzufügt, und alles, was Musik mit einem Akkord meint."
+      },
+      "symbols": {
+        "r": "Rauigkeit eines Paars reiner Töne",
+        "x": "Abstand des Paars, an der Hörbreite des Ohrs gemessen",
+        "df": "Frequenzunterschied des Paars",
+        "f": "Frequenz des tieferen der beiden",
+        "fh": "Grundfrequenz des höheren Tons",
+        "fl": "Grundfrequenz des tieferen Tons",
+        "p": "Lage eines Teiltons als Vielfaches des ersten",
+        "nm": "Nummer eines Teiltons",
+        "c": "Abstand der beiden Töne",
+        "R": "Rauigkeit beider Töne zusammen",
+        "fij": "Frequenzen zweier Teiltöne",
+        "a": "Stärke eines Teiltons, die des ersten gleich 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "consonance": {
+          "fifth": {
+            "title": "Die ruhige Quinte: 702 Cent",
+            "setting": "Ganze Vielfache, tieferer Ton 262 Hz, Abstand 702 Cent.",
+            "reads": "Das Verhältnis 3:2 in Cent.",
+            "why": "Prüft, ob die Senke genau beim einfachen Verhältnis liegt. Das Klavier hat dort 700 Cent."
+          },
+          "octave": {
+            "title": "Die Oktave, wie Menschen sie wählten: 1204 Cent",
+            "setting": "Ganze Vielfache, tieferer Ton 262 Hz, Abstand 1200 Cent.",
+            "reads": "12.04 Halbtöne: der Gipfel im Urteil der Versuchspersonen.",
+            "why": "Prüft, ob die tiefste Senke dort liegt, wo Menschen den Zusammenklang am liebsten hatten. Erlaubt ist der Vertrauensbereich der Messung, 7 Cent nach jeder Seite."
+          },
+          "stretched": {
+            "title": "Die gestreckte Oktave der Hörenden: 1278 Cent",
+            "setting": "Gestreckte Teiltöne, tieferer Ton 262 Hz, Abstand 1284 Cent.",
+            "reads": "12.78 Halbtöne: der Gipfel im Urteil, wenn der zweite Teilton beim 2.1-Fachen liegt.",
+            "why": "Prüft, ob die Senke mit den Teiltönen wandert wie das Gefallen. Die Seite hat 1284.5 Cent, innerhalb des Vertrauensbereichs von 10 Cent nach jeder Seite. Die Töne des Versuchs hatten zehn Teiltöne, die der Seite haben sechs."
+          },
+          "bar": {
+            "title": "Die «Oktave» eines Stabs: 1165 Cent",
+            "setting": "Teiltöne wie ein Stab, tieferer Ton 262 Hz, Abstand 1165 Cent.",
+            "reads": "Das Verhältnis des dritten zum zweiten Teilton in Cent.",
+            "why": "Prüft, ob die tiefste Senke auch bei Teiltönen, die keine ganzen Vielfachen sind, an einem Treffpunkt liegt.",
+            "step": "Die Quelle nennt die Teiltöne eines frei schwingenden Stabs: 2.758 und 5.406 mal den ersten. Nach der zweiten Quelle liegt eine Senke, wo zwei Teiltöne zusammenfallen, hier der dritte des tieferen Tons mit dem zweiten des höheren: 5.406/2.758 = 1.960, das sind 1165.1 Cent."
+          },
+          "pure": {
+            "title": "Am raustesten: 25.8 Hz auseinander",
+            "setting": "Reiner Ton, tieferer Ton 440 Hz, Abstand 99 Cent.",
+            "reads": "Der Frequenzunterschied, bei dem zwei reine Töne über 440 Hz am stärksten kratzen.",
+            "why": "Prüft den Gipfel der Kurve für zwei reine Töne.",
+            "step": "Am Gipfel ist die Steigung null. Das ergibt x = ln(5.75/3.51)/(5.75 − 3.51) = 0.2203. Mit den Zahlen des Programms ist Δf = x · (0.0207 · 440 + 18.96)/0.24 = 25.77 Hz."
+          }
+        }
+      },
+      "symbols": {
+        "consonance_c": "Abstand der Senke",
+        "consonance_s": "Gipfel im Urteil der Versuchspersonen, in Halbtönen",
+        "consonance_df": "Frequenzunterschied am Gipfel",
+        "consonance_f": "Frequenz des tieferen Tons"
+      }
+    }
+  }
+}

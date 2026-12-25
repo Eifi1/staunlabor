@@ -11,7 +11,7 @@ Rayleigh's paper in his collected papers (archive.org), Langmuir's in the scan a
 Zenodo, its Table I off the picture, since the text layer garbles it.
 
 There is no time loop: the page draws the browser port (``simulate/oilfilm.ts``), held
-to this engine by ``engine-cases.json``.
+to this engine by ``simulate/cases``.
 """
 
 from __future__ import annotations

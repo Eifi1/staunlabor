@@ -1,0 +1,228 @@
+{
+  "experiments": {
+    "keys": {
+      "at": {
+        "room": "Anna et Ben se trouvent dans une salle pleine de monde et ont besoin d’un nombre secret connu d’eux seuls. Ils ne se sont jamais rencontrés. Ils se crient quatre nombres, et toute la salle entend les quatre. Puis chacun calcule de son côté, et tous deux tiennent le même nombre.",
+        "listener": "Au milieu, une espionne note tout. Vous pouvez prendre sa place et chercher la clé. Ou y mettre une faussaire, qui ne se contente pas d’écouter, mais transmet ses propres nombres.",
+        "small": "C’est ainsi que l’on convient de clés sur internet, avec des nombres bien plus grands. Ceux d’ici sont assez petits pour suivre le calcul : une démonstration, pas pour de vrais secrets."
+      },
+      "view_room": {
+        "listens": "La salle : à gauche Anna, à droite Ben avec leurs nombres secrets, entre eux les nombres criés et l’espionne avec ses notes",
+        "you": "La salle : à gauche Anna, à droite Ben, leurs nombres secrets cachés, et vous au milieu avec vos notes",
+        "forges": "La salle : à gauche Anna, à droite Ben, au milieu la faussaire, qui remet aux deux son propre nombre"
+      },
+      "view_clock": "L’horloge à {{p}} nombres, avec les essais de l’espionne sous forme de sauts",
+      "view_paint": "L’échange en peinture : deux chemins par les trois mêmes couleurs vers le même brun",
+      "view_jumps": "Les puissances de la base l’une après l’autre, en points qui sautent",
+      "room": {
+        "public": "public",
+        "anna": "Anna",
+        "ben": "Ben",
+        "listener": "Notes de l’espionne",
+        "you": "Vos notes",
+        "forger": "La faussaire, m = {{m}}",
+        "both_keys": "avec Anna {{a}}, avec Ben {{b}}"
+      },
+      "play": {
+        "title": "Quatre nombres à travers la salle",
+        "hint": "Lancez l’échange ; ensuite l’espionne essaie un exposant après l’autre. Ou choisissez qui se tient au milieu.",
+        "step": "Un essai de plus",
+        "redraw": "Nouveaux secrets",
+        "middle": "Au milieu se tient",
+        "middles": {
+          "listens": "une espionne",
+          "you": "moi",
+          "forges": "une faussaire"
+        },
+        "captions": {
+          "listens": "En tirets, ce que seul son propriétaire voit. À travers la salle passent p, g, A et B ; la clé K n’y passe jamais.",
+          "you": "Vous entendez p, g, A et B. Trouvez l’exposant qui donne A, et vous avez aussi la clé.",
+          "forges": "La faussaire intercepte A et B et remet aux deux son propre M. Chacun calcule juste, mais avec elle."
+        },
+        "clock_caption": "L’horloge des restes, le 0 en haut : chaque essai multiplie une fois de plus par g et saute plus loin, en partant de 1. Les points pleins sont atteints par g tôt ou tard, les vides jamais. Cerclés, A et B, et K dès qu’il est trouvé.",
+        "p": "Nombre premier p",
+        "p_hint": "Public. L’horloge a autant de nombres ; le curseur saute d’un nombre premier à l’autre.",
+        "g": "Base g",
+        "g_hint": "Publique. C’est par elle que l’on multiplie. Certaines bases atteignent tous les nombres, d’autres seulement quelques-uns.",
+        "a": "Secret a d’Anna",
+        "a_hint": "L’exposant d’Anna. Il ne quitte pas sa tête ; seul A = gᵃ mod p est crié.",
+        "b": "Secret b de Ben",
+        "b_hint": "L’exposant de Ben. Seul B = gᵇ mod p est crié.",
+        "m": "Secret m de la faussaire",
+        "m_hint": "Son propre exposant : elle remet aux deux M = gᵐ mod p.",
+        "your_try": "Votre exposant",
+        "tried": "Exposant de l’espionne",
+        "tried_hint": "L’exposant que l’on essaie. S’il donne A, il vaut le vrai.",
+        "moments": {
+          "open": "Anna et Ben conviennent de p et g à voix haute ; tous deux sont au tableau pour tout le monde.",
+          "secrets": "Chacun pense à un nombre secret et ne le dit à personne.",
+          "calls_a": "Anna crie A à travers la salle.",
+          "calls_b": "Ben répond en criant B.",
+          "keys": "Tous deux calculent avec le nombre de l’autre et leur propre secret."
+        },
+        "status": {
+          "not": "Anna et Ben ont tous deux {{key}}. L’espionne essaie {{tried}} : {{power}} = {{value}}, on cherche {{call}}.",
+          "found": "L’exposant {{tried}} donne {{power}} = {{call}}. L’espionne a donc aussi la clé : {{sum}} = {{key}}.",
+          "you_not": "Vous essayez {{tried}} : {{power}} = {{value}}, on cherche {{call}}. Continuez.",
+          "you_found": "Trouvé : {{power}} = {{call}}. La clé est {{sum}} = {{key}}.",
+          "forged": "Anna prend {{a}} pour la clé commune, Ben {{b}}. Tous deux la partagent avec la faussaire, non entre eux, et ne s’en aperçoivent pas.",
+          "forged_same": "Anna et Ben prennent tous deux {{a}} pour la clé commune. Cette fois, c’est par hasard le même nombre, mais la faussaire le connaît aussi, et aucun des deux ne s’en aperçoit."
+        },
+        "clock_caption_forges": "L’horloge des restes, le 0 en haut : à partir de 1, la faussaire saute m fois, en multipliant chaque fois par g, jusqu’à son M. Cerclés, A, B et M."
+      },
+      "figures": {
+        "call_a": "Anna crie A",
+        "call_b": "Ben crie B",
+        "key": "Clé K",
+        "no_key": "aucune en commun",
+        "order": "Nombres atteints par g",
+        "order_full": "tous ; {{roots}} bases y parviennent ici",
+        "order_weak": "sur {{most}} : base faible",
+        "steps": "Multiplications d’Anna",
+        "steps_note": "pour A",
+        "tries": "Essais jusqu’à trouver",
+        "tries_note": "avec une table : {{table}} entrées, sauts : {{leaps}}",
+        "same_key": "la même par hasard, connue de la faussaire",
+        "order_some": "sur {{most}} : pas tous"
+      },
+      "duel": {
+        "title": "La même chose avec de plus grands nombres",
+        "hint": "Allongez le nombre premier et comparez ce qu’Anna doit calculer à ce que doit calculer l’espionne. Jusqu’à 26 bits, le calcul est réel ; au-delà, estimé.",
+        "again": "Nouveaux secrets",
+        "bits": "Longueur de p",
+        "bits_hint": "En chiffres binaires (bits). Jusqu’à 26 bits, la page prend le plus grand nombre premier sûr de cette longueur.",
+        "status_real": "p = {{p}}, g = {{g}} : Anna crie {{a}}, Ben {{b}}, la clé est {{key}}. L’espionne doit compter jusqu’à {{secret}}.",
+        "status_years": "Par le chemin court, à un milliard d’étapes par seconde, il faudrait à l’espionne {{years}} ans.",
+        "status_short": "Par le chemin court, à un milliard d’étapes par seconde, l’espionne a fini en moins d’un an.",
+        "steps": "Multiplications d’Anna",
+        "tries": "Essais de l’espionne",
+        "leaps": "Étapes avec une table",
+        "leaps_note": "{{table}} entrées, sauts : {{leaps}}",
+        "most_steps": "Multiplications d’Anna, au plus",
+        "most_tries": "Essais, au plus",
+        "most_leaps": "Étapes avec une table, environ"
+      },
+      "chart": {
+        "tries": "Espionne, en essayant chaque exposant",
+        "leaps": "Espionne, avec une table",
+        "steps": "Anna, au plus",
+        "axis_work": "Étapes de calcul",
+        "axis_bits": "Longueur de p (bits)",
+        "year": "un an à un milliard par seconde",
+        "caption": "Étapes de calcul en puissances de dix selon la longueur du nombre premier : la ligne d’Anna reste au sol, celles de l’espionne montent sans fin. À la verticale, la longueur choisie."
+      },
+      "paint": {
+        "common": "pour tous : jaune",
+        "anna": "couleur d’Anna",
+        "ben": "couleur de Ben",
+        "first": "mélange d’Anna",
+        "second": "mélange de Ben",
+        "open": "échange au grand jour",
+        "key": "la clé",
+        "again": "sa couleur en plus",
+        "caption": "En haut, du jaune pour tous et deux couleurs secrètes ; au milieu, les mélanges, échangés au grand jour ; en bas, chacun ajoute encore une fois sa propre couleur. Les deux pots contiennent les trois mêmes couleurs."
+      },
+      "jumps": {
+        "axis": "exposant k",
+        "caption": "Le reste de {{g}}ᵏ divisé par {{p}}, pour chaque exposant k (base et nombre premier réglés plus haut). La hauteur d’un point ne trahit pas son exposant."
+      },
+      "model": {
+        "intro": "On calcule avec des restes, comme sur une horloge : après p − 1 vient de nouveau 0. Un nombre premier p et une base g sont publics. Anna pense à un exposant secret a, Ben à un exposant b, et tous deux crient ce que la base donne avec lui :",
+        "call": "Avec p = 23, g = 5 et a = 6, 5⁶ = 15 625 = 679 · 23 + 8 : Anna crie 8. Ben, avec b = 15, crie 19.",
+        "key": "Chacun élève le nombre entendu à son propre secret. L’ordre des exposants ne comptant pas, tous deux ont la même chose : 19⁶ et 8¹⁵ laissent l’un et l’autre le reste 2 dans la division par 23.",
+        "listener": "Qui trouve un exposant donnant A a la clé, même si ce n’est pas celui d’Anna. Avec p = 23, il faut au plus 22 essais. On ne connaît pas de chemin de retour rapide ; personne n’a démontré qu’il n’y en a pas.",
+        "order": "Les puissances d’une base reviennent toujours à 1, et le nombre d’étapes divise p − 1. Modulo 23, le 5 atteint les 22 nombres, le 2 seulement 11 et le 22 seulement 2. Avec p = 31 et g = 5, seuls 5, 25 et 1 apparaissent : il n’y a que trois clés possibles. La page appelle faible une base qui atteint au plus un quart des nombres. Si p est très grand, la moitié suffit, comme pour la base 2 de la RFC 3526. Les bases qui atteignent tout s’appellent racines primitives ; 23 en a 10.",
+        "middle": "L’échange ne dit pas à qui l’on parle. Qui peut remplacer les nombres en route remet aux deux son propre M et a ensuite une clé avec chacun. Ce qui aide, par exemple, c’est que les nombres soient signés, ou que tous deux comparent la clé par une autre voie.",
+        "real": "On utilise des nombres premiers à partir de 2048 bits, soit 617 chiffres décimaux (RFC 3526 et RFC 7919). Il y faut à Anna au plus 4096 multiplications. Pour des nombres premiers aussi grands, la table n’est pas non plus la meilleure attaque ; c’est le crible du corps de nombres : il a permis de trouver en 2019 un exposant pour un nombre premier de 795 bits (240 chiffres), avec quelque 3200 années-cœur de calcul (Boudot et d’autres). Jusqu’en décembre 2026, nous n’avons pas trouvé de calcul plus grand de ce genre.",
+        "quantum": "Un ordinateur quantique assez grand trouverait vite l’exposant par la méthode de Shor, de 1994. C’est pourquoi on ajoute aujourd’hui des méthodes qui reposent sur d’autres problèmes.",
+        "history": "Whitfield Diffie et Martin Hellman ont publié la méthode en 1976, avec une idée de Ralph Merkle. En 1997, on a appris que James Ellis, Clifford Cocks et Malcolm Williamson, du service de renseignement britannique GCHQ, avaient trouvé auparavant des méthodes de ce genre."
+      },
+      "computed": {
+        "system": "Ici, rien n’est intégré ; tout est en nombres entiers. La page ne calcule pas une puissance avec a − 1 multiplications, mais en suivant les chiffres binaires de l’exposant : élever au carré pour chaque chiffre de plus, multiplier une fois par g pour chaque 1, et ne garder que le reste après chaque étape.",
+        "power": "L’exemple de Diffie et Hellman : pour g¹⁸, on élève quatre fois au carré et on multiplie une fois, cinq étapes au lieu de 17. L’exposant 18 s’écrit 10010 en binaire, avec deux uns.",
+        "leaps": "Le chemin court de l’espionne (Shanks) : elle dresse une table des s premières puissances et saute en arrière depuis A de s exposants à la fois, jusqu’à tomber dans la table. Pour 11ˣ mod 29 = 3, 6 entrées et 2 sauts suffisent : x = 17.",
+        "duel": "À 26 bits, cela fait 8192 entrées et au plus autant de sauts, au lieu de 67 millions d’essais au maximum. La page prend là le plus grand nombre premier sûr de la longueur choisie ((p − 1)/2 est premier aussi) et sa plus petite racine primitive ; elle indique les essais sans les faire, car ils sont alors égaux au secret d’Anna. Au-delà de 26 bits, les entiers du navigateur ne suffisent plus pour multiplier. Les secrets viennent d’un générateur aléatoire simple, qui ne vaudrait rien pour de vraies clés.",
+        "left_out": "Laissés de côté : le crible du corps de nombres, l’attaque par les diviseurs de p − 1 (Pohlig et Hellman), les courbes elliptiques, les signatures et ce que l’on chiffre ensuite avec la clé. Pour de très grands nombres premiers, la courbe « avec une table » place donc trop haut le travail de l’espionne."
+      },
+      "sweet": {
+        "paint": "En peinture, on le voit tout de suite. Tous deux partent du même jaune, y mêlent une couleur secrète et échangent les mélanges. Quand chacun ajoute encore sa couleur, les deux pots contiennent les trois mêmes. Mélanger va vite, et l’ordre est indifférent ; l’espionne ne peut pas démêler.",
+        "jumps": "Avec des nombres, c’est le reste qui mélange. Sans lui, ce serait facile : 5⁷ est plus grand que 5⁶, on pourrait donc cerner l’exposant. Mais modulo 23, à 5⁶, 5⁷ et 5⁸ correspondent les restes 8, 17 et 16. Un essai ne montre pas s’il est passé près du but.",
+        "numbers": "C’est pourquoi l’aller est court et le retour long. Chaque chiffre binaire de plus dans p coûte à Anna au plus deux multiplications ; à l’espionne, il double les essais. À 200 bits, c’est au plus 400 pour Anna et, pour l’espionne, environ 10³⁰ même avec une table : c’est le calcul de Diffie et Hellman en 1976."
+      },
+      "symbols": {
+        "p": "le nombre premier, entendu de tous",
+        "g": "la base, entendue de tous",
+        "ab": "les exposants secrets d’Anna et de Ben, entiers de 1 à p − 1",
+        "AB": "les nombres que crient Anna et Ben",
+        "mod": "le reste de la division",
+        "K": "la clé commune",
+        "x": "un exposant que trouve l’espionne",
+        "ord": "ordre de la base : après autant d’étapes, ses puissances reviennent à 1",
+        "m": "l’exposant secret de la faussaire",
+        "M": "le nombre qu’elle remet aux deux",
+        "KAKB": "les clés qu’Anna et Ben partagent avec elle",
+        "S": "carrés et multiplications pour la puissance d’exposant a",
+        "z": "nombre de uns de a écrit en binaire",
+        "s": "longueur de la table",
+        "i": "nombre de sauts",
+        "j": "place dans la table, à partir de 0"
+      }
+    },
+    "checks": {
+      "cases": {
+        "keys": {
+          "textbook": {
+            "title": "L’exemple des manuels : clé 18",
+            "setting": "p = 23, g = 5, a = 4, b = 3.",
+            "reads": "Anna crie 5⁴ mod 23 = 4, Ben 5³ mod 23 = 10. Tous deux arrivent à 18 (Wikipédia).",
+            "why": "Vérifie tout l’échange, nombre par nombre. Que le secret d’Anna et le nombre qu’elle crie soient ici tous deux 4 est un hasard."
+          },
+          "eighteen": {
+            "title": "À la puissance 18 en cinq étapes",
+            "setting": "p = 23, g = 5, a = 18.",
+            "reads": "Diffie et Hellman calculent la puissance 18 avec quatre carrés et une multiplication.",
+            "why": "Vérifie comment la page compte le travail d’Anna, sur l’exemple de l’article de 1976."
+          },
+          "comes_round": {
+            "title": "4 modulo 7 : de retour après trois étapes",
+            "setting": "p = 7, g = 4.",
+            "reads": "4, 16 et 64 laissent les restes 4, 2 et 1 dans la division par 7. Puis tout recommence : l’ordre est 3 (Wikipédia).",
+            "why": "Vérifie combien de nombres une base atteint. Avec cette base, il n’y a que trois clés possibles."
+          },
+          "ten_roots": {
+            "title": "Dix bonnes bases modulo 23",
+            "setting": "p = 23, g = 7.",
+            "reads": "Le tableau de Wikipédia donne pour 23 les racines primitives 5, 7, 10, 11, 14, 15, 17, 19, 20 et 21 ; il y en a φ(22) = 10.",
+            "why": "Vérifie l’ordre de toutes les bases d’un coup : la page compte celles qui atteignent les 22 nombres."
+          },
+          "leaps": {
+            "title": "Le chemin court : 11 à la puissance 17 modulo 29",
+            "setting": "p = 29, g = 11, a = 17.",
+            "reads": "On cherche x tel que 11ˣ mod 29 = 3. Avec une table de 6 puissances, 2 sauts suffisent, place 5 : x = 17 (Wikipédia en allemand).",
+            "why": "Vérifie le chemin de l’espionne avec une table : la table, les sauts et ce qui est trouvé."
+          },
+          "two_hundred": {
+            "title": "200 bits : 10³⁰ étapes",
+            "setting": "Longueur de p : 200 bits.",
+            "reads": "Diffie et Hellman estiment le travail de l’espionne à √p, soit 2¹⁰⁰ ou environ 10³⁰, contre au plus 400 multiplications pour Anna.",
+            "why": "Vérifie l’estimation derrière la courbe. On compare les puissances de dix, 30,10 contre 30 ; l’article arrondit."
+          }
+        }
+      },
+      "symbols": {
+        "keys_K": "la clé commune",
+        "keys_AB": "les nombres que crient Anna et Ben",
+        "keys_ab": "leurs exposants secrets",
+        "keys_p": "le nombre premier",
+        "keys_g": "la base",
+        "keys_ord": "ordre de la base g modulo p : après autant d’étapes vient 1",
+        "keys_phi": "fonction d’Euler : combien de nombres de 1 à n n’ont aucun diviseur commun avec n",
+        "keys_x": "l’exposant cherché",
+        "keys_s": "longueur de la table",
+        "keys_i": "nombre de sauts",
+        "keys_j": "place dans la table, à partir de 0",
+        "keys_n": "longueur de p en chiffres binaires"
+      }
+    }
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "phi": {
+      "at": {
+        "look": "It is dark in front of you except for two small lights. First the left one flashes, then the right one, and after a dark second the other way round. Look at the cross meanwhile, not at either of the lights.",
+        "find": "Set how much later the second light comes. At some times you will probably not see two lights but one that jumps across. Find where that begins and where it ends.",
+        "own": "Nothing ever lights up between the two places: you make the movement yourself. The curve below the picture is a model. Your answers stay on this page and are neither stored nor sent."
+      },
+      "view_scene": "A dark field with two small lights side by side that flash one after the other, and a cross below them to look at",
+      "view_chart": "How strongly the model reports movement, depending on how much later the second light comes, with Wertheimer's three times and your answers",
+      "view_trick": "Three delays side by side: at 0 ms the two halves of the cell cancel, at 80 ms one of them prevails, at 300 ms little is left",
+      "chart": {
+        "model": "strength in the model",
+        "window": "movement in the model",
+        "wertheimer": "Wertheimer: 30, 56, 180 ms",
+        "own": "what you saw",
+        "axis": "how much later the second light comes, in ms",
+        "caption": "How strongly the cell answers in the model; 100 % is the strongest answer for flashes of this length. The dot is your setting. Your answers stand above as marks."
+      },
+      "trick": {
+        "together": "at once",
+        "moves": "movement",
+        "after": "one by one",
+        "there": "first left, then right",
+        "back": "first right, then left",
+        "caption": "At the top the two flashes, the left one above the right one. Below, what the two halves of the cell report in the model, with flashes of 40 ms. What counts is the difference of the areas, in percent of the strongest."
+      },
+      "words": {
+        "together": "Both at once",
+        "moves": "One light jumps",
+        "after": "One after the other"
+      },
+      "play": {
+        "title": "Left, right, left",
+        "hint": "Start, look at the cross and choose what you see. Then change the delay and look again.",
+        "start": "Start the lights",
+        "stop": "Stop",
+        "forget": "Clear my answers",
+        "caption": "Two lights that never leave their places. The rings show them only while nothing flashes.",
+        "safety": "There are never more than two flashes in a second, and the lights are small. You can stop at any time.",
+        "you_see": "What do you see?",
+        "delay": "The second light comes later by",
+        "delay_hint": "From the start of the first flash to the start of the second. The marks at 30, 80 and 180 ms invite you to compare.",
+        "flash": "Length of a flash",
+        "flash_hint": "How long each light shines. If this is longer than the delay, both shine together for a while.",
+        "apart": "Distance between the lights",
+        "apart_hint": "In percent of the picture's width. The model does not know the distance: here only your eye shows what it changes.",
+        "cell": "Memory of the cell τ",
+        "cell_hint": "How sluggishly the cell answers in the model, and how long it remembers a light. The 80 ms are chosen so that the limits fit Wertheimer's times.",
+        "strength_tile": "Strength of the movement",
+        "pause_tile": "Dark pause between",
+        "from_tile": "Movement from",
+        "until_tile": "Movement up to",
+        "best_tile": "Strongest at",
+        "rate_tile": "That many pictures a second",
+        "status": {
+          "yours": "You saw: {{own}}. The model says: {{model}}.",
+          "together": "In this model one sees both at once: {{s}} ms are too short.",
+          "moves": "In this model a single light jumps when the second comes {{s}} ms later.",
+          "after": "In this model one sees two lights one after the other: after {{s}} ms too little is left of the first."
+        }
+      },
+      "model": {
+        "intro": "How does an eye notice that something moves? A well-known model comes from Bernhard Hassenstein and Werner Reichardt. A cell compares two neighbouring places: what was here just now, and what is there now? The places are called 1 and 2 here.",
+        "lag": "Each place answers its light x sluggishly with y. A second stage, just as sluggish, keeps a late copy z of it. That both are equally sluggish is assumed.",
+        "compare": "The cell multiplies the copy from place 1 with the answer of place 2 and subtracts the reverse. Added up over one pass, that gives the strength S. Positive means: first 1, then 2.",
+        "short": "For very short flashes a simple law is left of this. At s = 0 the strength is zero, it is greatest at s = τ, and after that it fades.",
+        "numbers": "The model sees movement where S reaches at least two thirds of its strongest value. τ = 80 ms and the two thirds are chosen, not measured. With flashes of 40 ms the movement then reaches from 31 to 178 ms. For Max Wertheimer's measurements of 1912 the archive of the University of Würzburg gives three times: both lights at once at 30 ms, movement at about 56 ms, none any more at 180 ms. The model is strongest only at 83 ms, half as late again as Wertheimer. Whether his times count from start to start the archive does not say; they are read that way here.",
+        "distance": "The model does not know the distance between the lights. Adolf Korte found in 1915 that a longer way needs more time. Burt and Sperling found the opposite in 1981. Gepshtein and Kubovy saw both in 2007: Korte's rule for fast jumps, the other for slow ones.",
+        "real": "With quick alternation Wertheimer's observers saw something else as well: movement without any thing that moved. He called it pure phi. The model does not make this distinction. And in wide jumps higher stages of seeing probably take part, not just a single cell."
+      },
+      "computed": {
+        "system": "The two sluggish stages and the adding up can be solved in closed form. For flashes of length d:",
+        "closed": "The strength at the delay s, from the same function G three times over. If both lights shine at once, the parts cancel.",
+        "solved": "The best delay lies where S no longer rises, the two limits where S is two thirds of that. Both are found by repeated halving. Longer flashes need a shorter pause, as one of Korte's rules says: with flashes of 40 ms a pause of 43 ms is best in the model, with 150 ms the flashes have to overlap by 28 ms.",
+        "screen": "A screen with 60 pictures a second shows a new one only every 17 ms. The lights therefore go on and off up to one picture later than set.",
+        "left_out": "Left out are the distance, brightness, size and shape of the lights, pure phi, and attention."
+      },
+      "sweet": {
+        "trick": "Two lights one after the other leave a similar trace in the eye to one that has travelled: first here, shortly afterwards there. The cell in the model checks exactly that. It briefly remembers what was on the left and compares it with what is on the right now. Its second half does the reverse and is subtracted. If both lights come at once, the halves cancel. If the second comes too late, the first is almost forgotten. In between, the cell reports movement.",
+        "film": "So from when on do still pictures move? In this model, with flashes of 40 ms, when the next one comes 31 to 178 ms after the last, that is at 5.6 to 32 pictures a second. According to Wikipedia, 10 to 12 pictures a second are still perceived one by one, and more than that as motion. So the model reports movement at slower rates already: its limits were chosen to fit Wertheimer's two lights, not film. A cinema film shows 24, one every 42 ms. But its steps are small, and we cannot tell them from real movement. A wide jump like this one is processed differently.",
+        "strobe": "What short flashes make of a wheel that really turns:"
+      },
+      "symbols": {
+        "x": "light at a place, 1 on, 0 off",
+        "y": "answer of the place",
+        "z": "late copy of the answer",
+        "tau": "memory of the cell",
+        "t": "time",
+        "S": "strength of the reported movement",
+        "y12": "answers of places 1 and 2",
+        "z12": "their late copies",
+        "s": "delay, from start to start",
+        "d": "length of a flash",
+        "G": "auxiliary function",
+        "u": "time put into G"
+      }
+    },
+    "checks": {
+      "cases": {
+        "phi": {
+          "together": {
+            "title": "Both at once: 30 ms",
+            "setting": "The second light comes 30 ms after the first. What is checked is the tile “Movement from”.",
+            "reads": "University of Würzburg on Wertheimer (1912): at 30 ms both are seen at once.",
+            "why": "Checks the lower limit. τ and the two thirds were chosen by this one and the upper one, as round numbers; that is why 6 % deviation is allowed."
+          },
+          "after": {
+            "title": "No movement any more: 180 ms",
+            "setting": "The second light comes 180 ms after the first. What is checked is the tile “Movement up to”.",
+            "reads": "University of Würzburg on Wertheimer (1912): at 180 ms no movement is seen.",
+            "why": "Checks the upper limit. It, too, was used to choose the two numbers."
+          },
+          "movement": {
+            "title": "The movement: 56 ms",
+            "setting": "The second light comes 56 ms after the first. What is checked is the tile “Strongest at”.",
+            "reads": "University of Würzburg on Wertheimer (1912): at about 56 ms movement is seen.",
+            "why": "This shows what the model cannot do: it is strongest only at 83 ms, half as late again. This time was not used to choose the numbers. Half is allowed."
+          },
+          "nothing": {
+            "title": "Two lights at once: nothing",
+            "setting": "Both lights flash at the same moment.",
+            "reads": "Wikipedia: the cell's two products are subtracted from each other.",
+            "why": "Checks that the cell needs an order. A mistake in one of the halves would leave something here.",
+            "step": "Both places answer alike, so the two products are alike too, and their difference is zero."
+          },
+          "stepped": {
+            "title": "The same cell, step by step",
+            "setting": "The second light comes 180 ms after the first. What is checked is the tile “Strength of the movement”.",
+            "reads": "Wikipedia: the signal is delayed, multiplied by that of the other place, and the results are subtracted.",
+            "why": "Checks the closed formula: 66 % of the strongest answer, just under the two thirds.",
+            "step": "Both sluggish stages are followed in steps of half a thousandth of a second and the products added up, at 180 ms and at the best delay."
+          },
+          "long_flash": {
+            "title": "Long flashes have to overlap",
+            "setting": "Each light shines for 150 ms. What is checked is the best delay minus the length of the flash.",
+            "reads": "Wikipedia on Korte's rules: longer flashes require shorter intervals.",
+            "why": "Checks that the length of the flash enters correctly: with 40 ms a pause of 43 ms is best, with 150 ms an overlap of 28 ms.",
+            "step": "The cell is computed step by step for every delay from 40 to 199 ms. The strongest answer comes at 122 ms, 28 ms before the first flash ends."
+          }
+        }
+      },
+      "symbols": {
+        "phi_S": "strength of the reported movement",
+        "phi_s": "delay, from start to start",
+        "phi_best": "delay with the strongest answer",
+        "phi_y": "answers of places 1 and 2",
+        "phi_z": "their late copies",
+        "phi_t": "time",
+        "phi_d": "length of a flash"
+      }
+    }
+  }
+}

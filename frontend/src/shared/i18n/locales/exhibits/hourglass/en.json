@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "hourglass": {
+      "at": {
+        "scale": "An hourglass stands on a scale. The scale is set so that it shows naught while the sand is at rest. Then the hole opens and the sand runs.",
+        "air": "From now on some of the sand is always in the air. It touches nothing, so it presses on nothing. You would expect the hourglass to be lighter for as long as it runs. Watch the display.",
+        "lab": "In an ordinary hourglass the differences are tiny. So the page starts with a glass like one from a laboratory: 801 g of heavy bronze powder run through in 1.16 seconds."
+      },
+      "view_scene": "An hourglass runs on a scale, beside it the forces that change the reading",
+      "view_chart": "What the scale shows too much or too little over the run",
+      "view_trick": "Too little and too much over the whole run, two bars of the same length",
+      "play": {
+        "title": "The hourglass on the scale",
+        "hint": "Let the glass run and watch the display. Change how long it runs, how far the sand falls and how much of it there is. Every change starts again from the beginning.",
+        "caption": "The display shows the difference to the weight at rest. The heights in the glass are to scale, the widths are not. The bars on the right show the three forces that make the difference, and their sum.",
+        "powder": "What runs",
+        "bronze": "bronze powder",
+        "sand": "sand",
+        "lab": "Laboratory glass",
+        "timer": "Three-minute glass",
+        "run": "Running time",
+        "run_hint": "How long it takes until the upper chamber is empty. The page chooses the hole to suit.",
+        "height": "Height of a chamber",
+        "height_hint": "How far the first grain falls. Both chambers are equally high.",
+        "fill": "Filling",
+        "fill_hint": "How much of the lower chamber is full in the end.",
+        "moment": "Moment",
+        "moment_hint": "Take the run to any point yourself. The first and the last grains are shown slowed down, the time between them in a long run speeded up.",
+        "clock": "{{s}} s",
+        "lighter": "lighter",
+        "heavier": "heavier",
+        "stages": {
+          "shut": "shut",
+          "start": "first grains",
+          "flow": "full flow",
+          "end": "last grains",
+          "rest": "at rest"
+        },
+        "forces": {
+          "air": "still in the air",
+          "neck": "set going above",
+          "land": "landing",
+          "sum": "together"
+        },
+        "status": {
+          "shut": "The hole is still shut. {{sand}} of sand lie above.",
+          "start": "The first grains are falling and have not landed yet. The scale shows too little, at the lowest by {{dip}}.",
+          "flow": "Sand is falling all the time, midway through the run {{air}} of it. Yet the scale shows too much, by {{flow}}.",
+          "end": "The upper chamber is empty, the last grains are landing. The scale shows too much, at the highest by {{peak}}.",
+          "rest": "All the sand is lying still. The scale shows the same as before."
+        },
+        "sand_tile": "Sand",
+        "rate_tile": "Runs through",
+        "air_tile": "At most in the air",
+        "hole_tile": "Hole, across",
+        "first_tile": "First grain lands after",
+        "land_tile": "It lands at",
+        "share": "In full flow the scale shows {{ppm}} millionths of the sand's weight too much."
+      },
+      "chart": {
+        "reading": "difference in {{unit}}",
+        "time": "time, each part at its own pace",
+        "caption": "Below the line the hourglass is too light, above it too heavy. The dashed line is the jolt at the opening, which in the model lasts no time at all."
+      },
+      "sweet": {
+        "trick": "At the beginning the sand is at rest, at the end it is at rest again. The scale shows something other than the weight only while the sand as a whole gets faster or slower. What it shows too little at first, it must show too much later: difference times duration comes out the same.",
+        "little": "too little",
+        "much": "too much",
+        "kick": "jolt at the opening",
+        "dip": "first grains",
+        "flow": "full flow",
+        "peak": "last grains",
+        "caption": "Difference times duration, for your glass. Both bars are always equally long.",
+        "answer": "So the answer is: only for a moment. While the first grains fall, the hourglass is lighter. As soon as they land, their impact makes up for all that is in the air, and a hair more. On average over the whole run it weighs exactly as much as at rest.",
+        "kitchen": "With the three-minute glass on this page, the 19.6 g of sand are at the lowest 11.1 mg too light, in full flow 3.1 µg too heavy. A kitchen scale that shows whole grams notices neither."
+      },
+      "model": {
+        "intro": "Two forces act on the sand: gravity pulls down, and the scale holds against it through the glass. If the two are not equal, the momentum of the sand changes, that is its mass times its speed. All numbers here are for the laboratory glass from the start of the page.",
+        "rule": "The scale shows the weight, less what the sand gains in downward momentum each second.",
+        "start_intro": "At the opening the sand above the hole sinks slowly, and in the hole it is faster. From there it falls freely. Until the first grain lands, each moment adds sand that nothing holds.",
+        "start": "The difference is negative and grows evenly with time.",
+        "start_numbers": "It begins at 25.7 g too little. After 0.17 s it is 143.8 g. Then the first grain lands, at 2.1 m/s.",
+        "flow_intro": "Now sand lands all the time. It is stopped, and for that the floor has to push harder than under sand at rest. The surface below also rises towards the grains.",
+        "flow": "Three forces: what is in the air is missing, what is set going above is missing, what lands is added. Almost everything cancels. What remains is the flow times the sum of the two slow speeds at which the surfaces sink and rise.",
+        "flow_numbers": "Midway through the run 108.4 g are missing in the air and 25.7 g above the hole. The landing adds 142.1 g. That leaves 7.9 g too much.",
+        "share": "Measured against the weight, almost only the depth of the sand and the running time count. What runs does not matter, and how wide the glass is hardly does.",
+        "share_numbers": "In the laboratory glass that is one per cent. If the same sand takes twice as long, it is only about a quarter of that.",
+        "end_intro": "When the upper chamber is empty, no more sand is set going, but there is still some landing. Less and less is in the air.",
+        "end": "The difference grows until the last grain has landed.",
+        "end_numbers": "The last grain lands 0.14 s after the upper chamber has emptied. Just then the scale shows 128.7 g too much, and straight afterwards nothing."
+      },
+      "computed": {
+        "system": "These are closed formulas; nothing is approximated step by step. The surface below rises, so the grains fall less and less far. How fast they land follows from the sand that has passed the hole up to then.",
+        "landing": "The landing speed at any time, and with it how fast the lower surface rises.",
+        "hole_intro": "Unlike water, sand runs evenly, however deep it lies above the hole. The page therefore works with a constant flow and chooses the hole that gives the running time you set.",
+        "hole": "Beverloo's law: the flow grows with the area of the hole to the power 5/4. The sand leaves the hole all the faster the wider it is.",
+        "measured": "Achim Sack and Thorsten Pöschel weighed such a glass in Erlangen as it ran and published it in 2017. In full flow their scale showed 0.087 N too much, that is about 9 g. For the lowest point we read about 138 g too little off their graph. With their dimensions this model gives 7.9 g and 143.6 g. In their experiment the bump at the end was smaller and rounder than in the calculation.",
+        "assumed": "The number C, 1.01, is worked out from their glass. Their upper chamber ended in a funnel, here it is flat. The dimensions of the three-minute glass are assumed.",
+        "left_out": "Left out are: that the flow needs a moment to start and thins out at the end, the heap below and the hollow above, the grains' bouncing, the air, and that a real scale swings."
+      },
+      "symbols": {
+        "N": "what the scale carries of the sand",
+        "M": "mass of the sand",
+        "g": "acceleration of free fall",
+        "P": "downward momentum of the sand",
+        "t": "time since the opening",
+        "dN": "difference to the weight at rest",
+        "F": "flow: sand per second",
+        "v0": "speed in the hole",
+        "w": "speed at which the sand above sinks",
+        "u": "speed on landing",
+        "h": "speed at which the surface below rises",
+        "d": "depth of the sand in the end",
+        "T": "running time",
+        "H": "height of a chamber",
+        "C": "number for the flow through the hole",
+        "rho": "density of the sand as it lies",
+        "a": "area of the hole"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hourglass": {
+          "landing": {
+            "title": "The first grain lands after 0.17 s",
+            "setting": "The glass from Erlangen: 0.8 kg of bronze powder, 0.69 kg per second, 21.5 cm of fall.",
+            "reads": "The sand leaves the hole at a speed that follows from the flow, the density and the hole's area. From there it falls freely to the floor.",
+            "why": "Checks the speed in the hole and the fall. By hand 0.1709 s; the source takes 9.81 m/s² for g, the page 9.80665."
+          },
+          "steady": {
+            "title": "Full flow: a hair too heavy",
+            "setting": "The same glass, midway through the run.",
+            "reads": "In a glass with equally wide, upright chambers the scale shows this force too much for as long as the flow is even.",
+            "why": "Checks what is left when the missing and the landing sand cancel. By hand 0.0766 N, the page gives 0.0777. The source leaves out the sand in the air when it works out how fast the lower surface rises."
+          },
+          "airborne": {
+            "title": "How much sand is in the air",
+            "setting": "The same glass, just as the first grain lands.",
+            "reads": "The mass in free fall is the flow times the time of fall.",
+            "why": "Checks the missing weight. By hand 118 g of the 800 g."
+          },
+          "measured": {
+            "title": "What the scale showed in the experiment",
+            "setting": "The same glass, midway through the run.",
+            "reads": "In the experiment the scale showed 0.087 N too much in full flow. The value stands in the published graph.",
+            "why": "Checks the model against a measurement. The page gives 0.0777 N, 11% less. The upper chamber in the experiment ended in a funnel, here it is flat."
+          },
+          "lightest": {
+            "title": "The lowest reading",
+            "setting": "The laboratory glass from the start of the page, just before the first grain lands.",
+            "reads": "The force on the scale follows from the acceleration of the sand's centre of mass.",
+            "why": "Checks the dip by another way. By hand −1.41 N, that is 143.8 g too little.",
+            "step": "The source gives the rule; the number is our own. We work out the centre of mass of the sand above and in the air at three moments a hundred-thousandth of a second apart. From those follows its acceleration."
+          },
+          "bump": {
+            "title": "The highest reading of the three-minute glass",
+            "setting": "19.6 g of sand, three minutes, 5 cm of fall, just before the last grain lies.",
+            "reads": "Here too the acceleration of the centre of mass decides.",
+            "why": "Checks the end of the run and small forces. By hand 0.0000771 N, that is 7.9 mg too much.",
+            "step": "As with the lowest reading, now for the sand in the air and below. How high it lies there follows from the grains that have already landed."
+          }
+        }
+      },
+      "symbols": {
+        "hourglass_t1": "time until the first grain lands",
+        "hourglass_v0": "speed in the hole",
+        "hourglass_g": "acceleration of free fall",
+        "hourglass_H": "height of a chamber",
+        "hourglass_dN": "difference to the weight at rest",
+        "hourglass_F": "flow: sand per second",
+        "hourglass_rho": "density of the sand as it lies",
+        "hourglass_A": "cross-section of a chamber",
+        "hourglass_m": "sand in the air",
+        "hourglass_u": "speed on landing",
+        "hourglass_w": "speed at which the sand above sinks",
+        "hourglass_h": "speed at which the surface below rises",
+        "hourglass_M": "mass of the sand",
+        "hourglass_Z": "height of the sand's centre of mass"
+      }
+    }
+  }
+}

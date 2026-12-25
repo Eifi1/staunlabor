@@ -1,0 +1,108 @@
+{
+  "experiments": {
+    "well": {
+      "at": {
+        "funnel": "Egy széles tölcsér, a szélén majdnem lapos, a közepe felé egyre meredekebb. A peremen meglökött golyó sokáig kering a középső lyuk körül.",
+        "faster": "Minden körrel mélyebben és gyorsabban kering, végül örvényben, míg bele nem esik."
+      },
+      "view_top": "A tölcsér felülről: szintvonalak 2 cm-enként, a lyuk, a golyó és a nyoma",
+      "view_side": "A tölcsér metszete oldalról, a golyóval a magasságában",
+      "play": {
+        "title": "Meglökni és keringeni hagyni",
+        "hint": "A «Körpálya» pontosan olyan gyorsan löki meg a golyót, hogy súrlódás nélkül körön maradna. Súrlódással körről körre süllyed; a grafikon minden kört Keplerhez mér.",
+        "launch": "Meglökni",
+        "circle": "Körpálya",
+        "push": "A lökés sebessége",
+        "aim": "Irány",
+        "aim_hint": "A perem irányához képest, a lyuk felé pozitív.",
+        "resistance": "Gördülési ellenállás",
+        "resistance_hint": "A fal nyomóerejének az a hányada, amely a golyót fékezi. 0 jelentése: nincs súrlódás.",
+        "laps": "Körök",
+        "last_lap": "Utolsó kör",
+        "distance": "Távolság a középtől",
+        "speed_now": "Sebesség",
+        "dropped": "{{t}} s és {{laps}} kör után a lyukba esett.",
+        "out": "Kigurult a peremen túl: túl gyorsan vagy túlságosan kifelé lökték meg."
+      },
+      "chart": {
+        "lap": "A golyó köre",
+        "kepler": "Körpálya Kepler szerint",
+        "period": "Keringési idő",
+        "radius": "A kör átlagos távolsága",
+        "caption": "A golyó minden köre az ugyanilyen távolságú körpálya keringési ideje mellett"
+      },
+      "model": {
+        "intro": "A golyó a tölcsér falán gurul. Mint egy bolygónál, az számít, mennyire húzza a közép felé – itt a fal lejtése.",
+        "wall": "A tölcsér fala: minél közelebb a középhez, annál mélyebb, és lejtése kifelé 1/r² szerint csökken.",
+        "circle": "Körpályán a lejtés adja a közép felé mutató erőt – 1/r² szerint, mint a Nap gravitációja. Az 5/7 a gördülésből jön: minden lökés egy része forgásba hozza a golyót.",
+        "kepler": "Ebből következik Kepler harmadik törvénye: a keringési idő négyzete a távolság köbével nő.",
+        "resistance": "A gördülési ellenállás annak az erőnek egy kis részével fékezi a golyót, amellyel a fal nyomja."
+      },
+      "symbols": {
+        "z": "a fal magassága, attól a magasságtól mérve, amelyhez kifelé közelít",
+        "r": "a távolság a középtől",
+        "k": "a tölcsér alakja",
+        "v": "a golyó sebessége",
+        "g": "a nehézségi gyorsulás",
+        "t": "a keringési idő",
+        "f": "a fékező erő",
+        "c": "a gördülési ellenállás",
+        "n": "az erő, amellyel a fal a golyót nyomja"
+      },
+      "sweet": {
+        "kepler": "Minél mélyebben, annál gyorsabban – mint a Merkúr a Neptunuszhoz képest. A kezdésnél, tizenkétszer olyan messze a középtől, mint a lyuk pereme, egy kör 5,1 s; a lyuknál csak 0,12 s, 42-szer kevesebb. Ez Kepler harmadik törvénye, és a tölcsér azért tartja be, mert lejtése kifelé úgy csökken, mint a Nap gravitációja: a golyó minden köre 3 %-on belül eltalálja a körpályája keringési idejét.",
+        "faster": "A súrlódás fékezi a golyót – mégis gyorsul. Energiát veszít, mélyebb körre süllyed, és ott nagyobb a körpálya sebessége. A kezdő körpályáról 46 s és 75 kör után esik a lyukba, ebből 42 kört az utolsó 10 másodpercben tesz meg, végül több mint háromszor olyan gyorsan, mint az elején. A ritka levegő által fékezett műhold is süllyed és gyorsul.",
+        "rosette": "Itt ér véget a hasonlat. Súrlódás nélkül, és nem pontosan körpályára lökve – 0,44 m/s helyett 0,30 m/s-mal – a pálya nem záródik ellipszissé, mint egy bolygóé: a középhez legközelebbi pontja minden körben 40°-kal továbbvándorol. A meredek fal és a görbülete is beleszól."
+      },
+      "computed": {
+        "system": "A golyó csúszás nélkül gurul; forgása 2/5-nyi többlet tehetetlenségnek számít, így minden, a fal mentén ható lökés 5/7 részben mozgatja. A felületen érvényes mozgásegyenleteket távolságban és szögben Runge–Kutta-módszerrel, egy ezredmásodperces lépésekben oldjuk meg. A gördülési ellenállás a fal teljes nyomóereje ellen hat, annak a résznek is, amely a golyót görbe pályáján tartja. A teszt ellenőrzi az energiát és a perdületet súrlódás nélkül, a körpályát, valamint a lyukig eltelt időt a körök energiájából számolt független eredménnyel szemben.",
+        "left_out": "Kimaradt: a golyó forgása a fal normálisa körül, mérete a fal görbületéhez képest, a levegő. Egy érme, amely az élén gurul és megdől, másik probléma."
+      }
+    },
+    "checks": {
+      "cases": {
+        "well": {
+          "kepler_period": {
+            "title": "Kepler harmadik törvénye a tölcsérben",
+            "setting": "Gördülési ellenállás nélkül, 36 cm-nél a körpálya sebességével, 0,4411 m/s-mal meglökve („Körpálya”); az első kört mérve.",
+            "reads": "A körpályán a fal lejtése (5/7)·g·k/r²-tel húzza a golyót a közép felé: ez fordított négyzetes, mint egy csillag gravitációja. Ezért érvényes Kepler T² = 4π²r³/(GM) törvénye, GM helyén (5/7)·g·k-val.",
+            "why": "A közép felé irányuló mozgást és a guruló golyó 5/7-es hányadát ellenőrzi: 5,127873 s egy kör. Csúszva, az 5/7 nélkül gyorsabb lenne.",
+            "step": "Az első forrás Kepler törvényét kilogrammonként GM/r² vonzásra adja meg. A második szerint egy lejtőn guruló tömör golyó csak g·sin α/(1 + 2/5) gyorsulást érez, a csúszásénak 5/7-ét, a tömör golyó 2/5·m·r² tehetetlenségi nyomatékával a harmadik forrásból. A körpályán ez a rész tartja a golyót: (v²/r)·cos α = (5/7)·g·sin α, és tan α = k/r² mellett ez v²/r = (5/7)·g·k/r²."
+          },
+          "equal_areas": {
+            "title": "Egyenlő idők alatt egyenlő területek",
+            "setting": "Gördülési ellenállás nélkül, 36 cm-nél a perem mentén 0,30 m/s-mal meglökve, lassabban, mint a körpálya; 20 s után leolvasva.",
+            "reads": "A fal a tengelyen átmenő síkban nyom, a nehézségi erő függőlegesen húz: semmi sem forgatja a golyót a tengely körül. Így r²·φ̇ változatlan marad; ez a középhez húzott vonal által egy másodperc alatt súrolt terület kétszerese.",
+            "why": "A keringés egyenletét ellenőrzi egy rozettán, amely messze befelé, majd újra kifelé visz: 20 s után 0,108 m²/s, 10⁻¹⁰ pontossággal ugyanannyi, mint a lökéskor, 0,36 m szorozva 0,30 m/s-mal.",
+            "step": "A forrás Kepler második törvényét a perdület megmaradásából vezeti le. Itt a tengely körüli perdületről van szó, a guruló golyó kilogrammonkénti (7/5)·r²·φ̇ perdületével; a 7/5-ös tényező állandó, tehát r²·φ̇ megmarad."
+          },
+          "energy": {
+            "title": "Az energia megmarad",
+            "setting": "Mint fent: gördülési ellenállás nélkül, 36 cm-nél 0,30 m/s-mal meglökve; 20 s, azaz 20 000 lépés után.",
+            "reads": "Veszteségek nélkül a mozgás, a forgás és a magasság összege változatlan; a tömör golyó forgása annak 2/5-ét hordozza, amit a mozgás.",
+            "why": "Az időléptető ciklust ellenőrzi egy rozettán, amely minden körben kicsit továbbfordul: −0,209407 J/kg a lökéskor és 20 s után, 10⁻¹⁰ pontossággal egyezően."
+          },
+          "brake": {
+            "title": "Mibe kerül a gördülési ellenállás",
+            "setting": "Gördülési ellenállás 0,002, mint az oldalon, 36 cm-nél a körpályán meglökve; az első lépés alatt leolvasva.",
+            "reads": "A gördülési ellenállás C·N erővel fékez a mozgással szemben; ez másodpercenként C·N·v-be kerül. N, a fal nyomóereje, a súlynak a falra merőleges része, és hozzá az, ami a golyót a körén tartja.",
+            "why": "A fékezést és a fal nyomóerejét ellenőrzi, amelyből a fékezés származik: kilogrammonként 8,6625 mW. Már az első ezredmásodpercben kissé lelassul a golyó, és vele a fékezés is, 1 mm/s alatt pedig az oldal fokozatosan kikapcsolja az ellenállást: együtt 2 · 10⁻⁵ eltérés.",
+            "step": "Az első forrás a C·N gördülési ellenállást adja meg. A második a döntött kanyart számolja: N·sin θ = mv²/r és N·cos θ = mg. A falra merőlegesen összeadva ezekből N = mg·cos α + (mv²/r)·sin α adódik; a guruló golyó tapadási súrlódása a fal síkjában hat, és merőlegesen semmit sem ad hozzá."
+          }
+        }
+      },
+      "symbols": {
+        "T_lap": "egy kör ideje",
+        "r_well": "a golyó távolsága a középtől",
+        "GM": "egy csillag vonzásának erőssége: a gravitációs állandó szorozva a tömegével",
+        "k_funnel": "a tölcsér alakja: a fal z = −k/r magasságban van",
+        "phidot": "szögsebesség a közép körül",
+        "r0_well": "távolság a lökéskor",
+        "v0_push": "a lökés sebessége",
+        "P_loss": "másodpercenkénti veszteség",
+        "C_rr": "gördülési ellenállás: a fal nyomóerejének fékező hányada",
+        "alpha_wall": "a fal lejtése"
+      }
+    }
+  }
+}

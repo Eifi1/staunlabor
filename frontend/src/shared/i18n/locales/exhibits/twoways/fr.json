@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "twoways": {
+      "at": {
+        "mirrors": "Une particule de lumière, un photon, rencontre un miroir semi-transparent. Derrière, il y a deux chemins : tout droit ou vers le haut. Deux miroirs ordinaires réunissent les deux chemins sur un second miroir semi-transparent.",
+        "exits": "Derrière se trouvent deux sorties, chacune avec un détecteur. Si les deux chemins sont libres et exactement de même longueur, cela clique toujours à la sortie 1. La sortie 2 reste sombre, bien que les photons voyagent un à un.",
+        "you": "Placez quelque chose sur l’un des chemins : cela clique alors aussi à la sortie sombre. Ou prenez la boîte couverte. Trouverez-vous s’il y a quelque chose dedans sans qu’un photon le touche ?"
+      },
+      "view_scene": "Deux chemins entre deux miroirs semi-transparents, avec deux sorties, leurs détecteurs et le nombre de clics",
+      "view_chart": "Part des photons à la sortie 2 selon le retard du chemin 2 : elle monte et descend si les deux sont libres, reste égale si l’un est fermé",
+      "view_trick": "Flèches de ce que les deux chemins apportent à chaque sortie : à la sortie sombre, elles s’annulent tant qu’aucun n’est fermé",
+      "scene": {
+        "source": "Photons un à un",
+        "way_one": "Chemin 1",
+        "way_two": "Chemin 2",
+        "exit_one": "Sortie 1",
+        "exit_two": "Sortie 2",
+        "hit": "Touché :"
+      },
+      "chart": {
+        "free": "les deux chemins libres",
+        "blocked": "chemin 2 fermé",
+        "axis": "Retard du chemin 2",
+        "caption": "Combien de photons arrivent à la sortie 2 selon le retard du chemin 2. 360° font une onde lumineuse entière. En tirets : votre réglage."
+      },
+      "trick": {
+        "free": "les deux libres",
+        "blocked": "chemin 2 fermé",
+        "caption": "En haut la flèche du chemin 1 ; dessous, à partir de sa pointe, celle du chemin 2. Le carré de ce qui reste est la part des photons à cette sortie."
+      },
+      "play": {
+        "title": "Mettre quelque chose sur le chemin",
+        "hint": "Envoyez des photons, un seul ou beaucoup. Fermez ensuite l’un des chemins, ou testez la boîte couverte.",
+        "send_one": "Envoyer {{photons}} photon",
+        "send_many": "Envoyer {{photons}} photons",
+        "caption": "Les diagonales en tirets sont des miroirs semi-transparents, les épaisses des miroirs ordinaires. Les taches sur les deux chemins sont les deux possibilités du calcul, pas deux photons. Chaque fois, cela clique à un seul endroit au plus.",
+        "place": "Qu’y a-t-il sur le chemin ?",
+        "places": {
+          "none": "rien",
+          "two": "un objet, chemin 2",
+          "one": "un objet, chemin 1",
+          "box": "boîte couverte"
+        },
+        "open": "Découvrir la boîte",
+        "through": "Le premier miroir laisse passer",
+        "through_hint": "Cette part de la probabilité va au chemin 1. Le second miroir est son pendant et en réfléchit autant ; la sortie 2 reste ainsi sombre.",
+        "phase": "Le chemin 2 est en retard de",
+        "phase_hint": "360° font une onde lumineuse entière. Avec des miroirs semi-transparents, à 180° les sorties échangent leurs rôles ; à 60°, il en arrive autant à la sortie 2 que si un chemin est fermé.",
+        "theory": "Selon la théorie",
+        "theory_box": "Selon la théorie, s’il y a quelque chose dans la boîte",
+        "exit_one": "À la sortie 1",
+        "exit_two": "À la sortie 2",
+        "hit": "Touche ce qui est sur le chemin",
+        "found": "Trouvé sans le toucher",
+        "photons": "Photons en moyenne avant d’être fixé",
+        "status": {
+          "none": "Aucun photon n’est encore arrivé.",
+          "all_one": "Envoyés : {{sent}}, tous à la sortie 1. La sortie 2 reste sombre.",
+          "free": "Envoyés : {{sent}}. Sortie 1 : {{one}}, sortie 2 : {{two}}. Les chemins n’ont plus la même longueur, la sortie 2 n’est donc plus sombre.",
+          "bright": "Envoyés : {{sent}}. Touché : {{hit}}, sortie 1 : {{one}}, sortie 2 : {{two}}. Avec ce retard, il en arriverait aussi à la sortie 2 sans obstacle. Un clic là ne prouve rien ici.",
+          "blocked": "Envoyés : {{sent}}. Touché : {{hit}}, sortie 1 : {{one}}. Aucun clic encore à la sortie 2.",
+          "found": "Envoyés : {{sent}}. Touché : {{hit}}, sortie 1 : {{one}}, sortie 2 : {{two}}. Chaque clic à la sortie 2 dit : il y a quelque chose sur le chemin, et ce photon ne l’a pas touché.",
+          "box_none": "Une boîte se trouve sur le chemin 2. Peut-être est-elle vide, peut-être contient-elle quelque chose.",
+          "box_open": "Envoyés : {{sent}}, tous à la sortie 1. Si la boîte est vide, c’est toujours ainsi ; s’il y a quelque chose, dans un cas sur {{odds}}.",
+          "box_found": "Envoyés : {{sent}}. Un clic à la sortie 2 : il y a quelque chose dans la boîte, et aucun photon ne l’a touché !",
+          "box_hit": "Envoyés : {{sent}}. Cette fois, aucun clic à aucune sortie : il y a quelque chose dans la boîte, et le dernier photon l’a touché.",
+          "box_empty": "Découverte, photons envoyés : {{sent}}. La boîte est vide.",
+          "box_full": "Découverte, photons envoyés : {{sent}}. Il y a quelque chose dans la boîte. Les photons ne l’avaient pas trahi."
+        }
+      },
+      "model": {
+        "intro": "Dans le calcul, à chaque chemin appartient un nombre, l’amplitude. On peut se la représenter comme une flèche avec une longueur et une direction. À chaque sortie, on met bout à bout les flèches des deux chemins. Le carré de la longueur obtenue est la probabilité que cela clique là.",
+        "amplitudes": "Ce que les deux chemins apportent à la sortie 1 et à la sortie 2. Le premier miroir laisse passer la part T et réfléchit R, le second l’inverse. Chaque réflexion tourne la flèche d’un quart de tour. Avec des chemins égaux, les flèches pointent donc dans le même sens à la sortie 1 et en sens opposés à la sortie 2. Une rotation commune aux deux chemins est omise.",
+        "free": "Les deux chemins libres. S’ils sont de même longueur, φ = 0, cela ne clique jamais à la sortie 2, quels que soient les miroirs. Si les miroirs laissent passer exactement la moitié, chaque photon y arrive à 180°.",
+        "wave": "180° font une demi-onde lumineuse. Pour de la lumière verte de 500 nm de longueur d’onde, c’est un quatre-millième de millimètre. Des différences aussi petites entre les deux chemins comptent.",
+        "blocked": "S’il y a quelque chose sur le chemin 2, sa flèche disparaît. Avec des miroirs semi-transparents, 50 photons sur 100 le touchent, et 25 arrivent à chacune des deux sorties. La longueur des chemins n’a alors plus d’importance.",
+        "again": "Si cela clique à la sortie 1, on ne sait encore rien ; on envoie alors le photon suivant. Soit cela clique un jour à la sortie 2, soit l’obstacle est touché.",
+        "found": "Voilà combien de fois la sortie 2 l’emporte s’il y a quelque chose sur le chemin 2 et que les chemins sont égaux. Avec des miroirs semi-transparents, c’est un tiers. Si le premier miroir laisse passer 95 %, c’est 49 cas sur 100, mais il faut 10 photons en moyenne. Ce montage n’atteint jamais la moitié.",
+        "history": "Le montage porte les noms de Ludwig Zehnder et Ludwig Mach, qui l’ont décrit en 1891 et 1892. En 1986, Philippe Grangier, Gérard Roger et Alain Aspect y ont envoyé des photons un à un et ont vu les deux sorties devenir claires et sombres tour à tour.",
+        "later": "En 1993, Avshalom Elitzur et Lev Vaidman ont proposé de chercher ainsi quelque chose. Leur exemple était une bombe imaginaire qu’un seul photon suffit à déclencher. L’expérience a depuis été faite avec des photons uniques, sans bombe. Avec une autre méthode, qui n’interroge que faiblement chaque fois, le groupe de Paul Kwiat a dépassé la moitié en 1999, jusqu’à 73 %."
+      },
+      "computed": {
+        "draws": "Il n’y a pas besoin de pas de temps. Pour chaque photon, un nombre aléatoire est tiré ; selon les trois probabilités, il décide où le photon finit. Un autre décide s’il y a quelque chose dans la boîte. Le générateur aléatoire a une graine (Mulberry32), chaque photon peut donc être recalculé seul. La première graine est choisie pour que les 100 premiers photons, chemin 2 fermé, donnent exactement 50, 25 et 25 ; d’autres centaines s’en écartent.",
+        "rounds": "Voilà la probabilité que n photons de suite cliquent tous à la sortie 1 alors qu’il y a quelque chose sur le chemin 2, et le nombre moyen de photons avant d’être fixé. Les deux valent pour des chemins égaux. Avec des miroirs semi-transparents, la question reste ouverte après cinq photons dans un cas sur 1024, et il faut en moyenne 4/3 de photon.",
+        "spots": "Les taches du dessin se déplacent seulement pour l’illustration. Le calcul connaît les probabilités des trois endroits où un photon peut finir, mais aucune trajectoire entre les deux.",
+        "left_out": "Ici, chaque photon arrive et chaque détecteur l’entend. La sortie sombre est tout à fait sombre, et l’obstacle avale tout ce qui le touche. Les appareils réels ne sont pas aussi bons. En 1986, le contraste entre clair et sombre dépassait 98 %. À 98 % exactement, un photon sur 100 arriverait encore à la sortie sombre, et un seul clic ne prouverait plus tout à fait autant."
+      },
+      "sweet": {
+        "trick": "Ici, plus de chemins donnent moins. À la sortie sombre, deux possibilités s’annulent, ½ du chemin 1 et −½ du chemin 2. Fermer le chemin 2 enlève l’une, et l’autre reste : ½ au carré fait ¼. Un photon sur quatre clique alors là où, sinon, aucun n’arrive.",
+        "found": "On peut ainsi trouver une chose sans qu’un photon la touche, mais pas à coup sûr. Si cela clique à la sortie 2, il y a quelque chose sur le chemin. Un seul photon était en route, et celui-ci est arrivé à la sortie. Sur 100 photons, 25 y réussissent en moyenne. 25 autres cliquent à la sortie 1 et ne révèlent rien, et 50 touchent tout de même.",
+        "laser": "Avec beaucoup de lumière à la fois, il n’y aurait là rien d’énigmatique. La moitié toucherait l’obstacle et, en même temps, un quart arriverait à la sortie 2. Mais un photon unique ne clique qu’à un seul endroit. C’est cela qui fait du clic une découverte sans contact.",
+        "touch": "« Sans toucher » veut dire ici : aucun photon n’a été absorbé ni dévié. Cela ne veut pas dire que la lumière et l’obstacle n’ont rien à voir l’un avec l’autre. Kwiat et ses collègues soulignent que l’obstacle doit pouvoir arrêter le photon, sinon il n’y aurait rien à trouver.",
+        "argued": "Ce qui est mesuré, ce sont les clics, et la théorie prédit correctement leur fréquence. Ce qui se passe entre les miroirs est discuté. Certains disent que la question du chemin n’a pas de sens sans mesure. Selon de Broglie et Bohm, chaque particule prend un chemin, guidée par une onde qui prend les deux. Dans l’interprétation des mondes multiples, l’obstacle est touché aussi, mais dans une autre branche du monde. Pour le nombre de clics, tous prédisent la même chose.",
+        "more": "Expériences voisines :"
+      },
+      "symbols": {
+        "A1": "amplitude à la sortie 1",
+        "A2": "amplitude à la sortie 2",
+        "T": "part que laisse passer le premier miroir",
+        "R": "part qu’il réfléchit, 1 − T",
+        "phi": "retard du chemin 2 ; 360° font une onde lumineuse",
+        "i": "unité imaginaire : un quart de tour de la flèche",
+        "P1": "probabilité de la sortie 1",
+        "P2": "probabilité de la sortie 2",
+        "PH": "probabilité de toucher l’obstacle",
+        "G": "probabilité de le trouver sans le toucher",
+        "W": "probabilité que les n cliquent tous à la sortie 1",
+        "n": "nombre de photons",
+        "m": "nombre moyen de photons avant d’être fixé"
+      }
+    },
+    "checks": {
+      "cases": {
+        "twoways": {
+          "dark": {
+            "title": "Les deux chemins libres : la sortie 2 reste sombre",
+            "setting": "Miroirs semi-transparents, chemins égaux, rien sur le chemin.",
+            "reads": "On peut placer les miroirs de sorte qu’aucune particule n’arrive à l’un des détecteurs et que toutes arrivent à l’autre.",
+            "why": "Vérifie l’annulation sur 40 000 photons tirés. Tous cliquent à la sortie 1, aucun à la sortie 2."
+          },
+          "quarter": {
+            "title": "Chemin 2 fermé : un quart à la sortie 2",
+            "setting": "Miroirs semi-transparents, chemins égaux, quelque chose sur le chemin 2.",
+            "reads": "Avec la probabilité 1/4, le détecteur sombre clique. On sait alors qu’il y a quelque chose sur le chemin sans l’avoir « touché ».",
+            "why": "Vérifie les photons un à un. Sur 40 000 tirés, 24,8 % cliquent à la sortie 2, un quart au hasard près."
+          },
+          "third": {
+            "title": "Envoyer jusqu’à être fixé : un tiers trouvé",
+            "setting": "Miroirs semi-transparents, chemins égaux, quelque chose sur le chemin 1.",
+            "reads": "Si l’on envoie un autre photon après chaque clic à la sortie 1, la somme de tous les 1/4ⁿ est la chance de trouver l’obstacle sans le toucher : 1/3.",
+            "why": "Vérifie la formule fermée de la page par la somme à la main : 1/4 + 1/16 + 1/64 + … = 1/3."
+          },
+          "almost": {
+            "title": "95 % laissés passer : 95 découvertes pour 100 touches",
+            "setting": "Le premier miroir laisse passer 95 %, quelque chose sur le chemin 2.",
+            "reads": "Les clics à la sortie 2 sont aux touches ce que la part laissée passer par le premier miroir est à un. Si elle est proche de un, on trouve environ la moitié sans toucher.",
+            "why": "Vérifie les miroirs inégaux. À la main : 0,95 · 0,05 à la sortie 2, 0,05 de touches, donc 0,95."
+          },
+          "turn": {
+            "title": "Chemin 2 en retard de 60° : un quart aussi",
+            "setting": "Miroirs semi-transparents, rien sur le chemin, chemin 2 en retard de 60°.",
+            "reads": "Les probabilités aux deux sorties sont cos² et sin² de la moitié du retard.",
+            "why": "Vérifie le passage du sombre au clair. À la main : sin² 30° = 0,25. Un clic à la sortie 2 ne prouve donc quelque chose que si les chemins sont exactement égaux."
+          },
+          "photons": {
+            "title": "4/3 de photon en moyenne avant d’être fixé",
+            "setting": "Miroirs semi-transparents, chemins égaux, quelque chose sur le chemin 2.",
+            "reads": "Chaque photon tranche avec 1/4 + 1/2 = 3/4 ; avec 1/4, la question reste ouverte, et le suivant a les mêmes chances.",
+            "why": "Vérifie le nombre moyen de photons, à la main comme série : 1 · 3/4 + 2 · 3/16 + 3 · 3/64 + … = 4/3.",
+            "step": "Le photon numéro n tranche si les n − 1 précédents n’ont rien révélé, (1/4)ⁿ⁻¹, et qu’il tranche lui-même, 3/4. Pondéré par n et additionné, cela donne la moyenne."
+          }
+        }
+      },
+      "symbols": {
+        "twoways_T": "part que laisse passer le premier miroir",
+        "twoways_R": "part qu’il réfléchit, 1 − T",
+        "twoways_phi": "retard du chemin 2 ; 360° font une onde lumineuse",
+        "twoways_P1": "probabilité de la sortie 1",
+        "twoways_P2": "probabilité de la sortie 2",
+        "twoways_PH": "probabilité de toucher l’obstacle",
+        "twoways_G": "probabilité de le trouver sans le toucher",
+        "twoways_n": "nombre de photons",
+        "twoways_m": "nombre moyen de photons avant d’être fixé"
+      }
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "experiments": {
+    "vessel": {
+      "at": {
+        "build": "On a stand over a long basin stands a clear tube, a metre high and 8 cm wide, filled with water to 90 cm. In its side are three holes one above the other, at 5, 35 and 65 cm, each closed with a plug.",
+        "drain": "Pull the bottom plug and a jet shoots far into the basin. Then it lands ever nearer the tube, and the water level falls ever more slowly; the last few centimetres take longest. With all three holes open, the middle jet reaches farthest, and the top and the bottom one land in the same spot.",
+        "origin": "A classic of the physics classroom, built tall enough here to watch the jet grow shorter."
+      },
+      "view": "The tube on its stand over the basin, drawn cut open: the water, the plugs and the jets, with a ruler along the basin's floor",
+      "play": {
+        "title": "Pull the plugs",
+        "hint": "Click a plug in the picture or one of the buttons to open a hole or close it again. The clock runs from the first open hole.",
+        "refill": "Fill again",
+        "caption": "A tube {{diameter}} cm wide with holes of {{hole}} mm; the dashed mark shows how high it was filled. All to the same scale.",
+        "plugs": "Holes, top to bottom",
+        "hole": "Hole at {{height}} cm",
+        "full": "The tube is filled to {{fill}} cm, every hole is plugged.",
+        "time": "Time",
+        "level": "Water level",
+        "flow": "Outflow",
+        "jet": "Farthest jet",
+        "halved": "At half height ({{height}} cm) after"
+      },
+      "change": {
+        "title": "Rebuild the tube",
+        "hint": "Change the tube, the holes, the filling and the stand. The tube is then filled again and every plug is back in; the holes stay at 5, 35 and 65 cm. The figures are for the bottom hole alone.",
+        "diameter": "Tube's width",
+        "diameter_hint": "Inner diameter. Twice as wide means four times the water: it takes four times as long. At the exhibit 8 cm.",
+        "hole": "Holes' width",
+        "hole_hint": "At most a quarter of the tube's width. Twice as wide, empty in a quarter of the time. At the exhibit 8 mm.",
+        "fill": "Filling",
+        "fill_hint": "How high the water stands above the tube's bottom at the start. At the exhibit 90 cm.",
+        "discharge": "Discharge coefficient μ",
+        "discharge_hint": "How much the jet narrows just past the hole: about 0.61 for a sharp-edged hole, over 0.9 when the water leaves through a short tube. At the exhibit 0.61.",
+        "stand": "Stand's height",
+        "stand_hint": "How high the tube's bottom stands above the basin's floor. The higher, the longer the jets fall and the farther they reach. At the exhibit 20 cm.",
+        "dry": "Holes above the water level stay dry."
+      },
+      "figures": {
+        "drain": "Empty to the bottom hole",
+        "half": "Half height after",
+        "speed": "First jet's speed",
+        "flow": "First outflow",
+        "volume": "Water above the bottom hole",
+        "farthest": "Farthest jet possible"
+      },
+      "chart": {
+        "range": "Range",
+        "hole": "Hole's height above the tube's bottom",
+        "range_hint": "How far a jet from the full tube reaches, depending on how high its hole sits: farthest from halfway between the water's surface and the basin's floor.",
+        "depth": "Water above the hole",
+        "time": "Time after opening",
+        "time_hint": "The bottom hole alone, for the build set above: the water level falls ever more slowly, the range shrinks at a steady pace, along a straight line."
+      },
+      "model": {
+        "intro": "The water presses on a hole the harder, the deeper the hole lies under the surface. It shoots out as fast as a stone would that fell from the surface down to the hole. Just past the hole the jet narrows: through a sharp-edged hole only a little over six tenths of what the hole's area would suggest flows out.",
+        "torricelli": "Torricelli's law: the jet's speed from the hole's depth under the surface.",
+        "flow": "What runs out each second: the hole's area, narrowed to the contracted jet, times its speed.",
+        "balance": "What runs out is missing from the tube: the surface falls as fast as all the open holes below it let water out together. A first-order differential equation for the water level.",
+        "range": "The jet leaves the wall level and falls like a stone thrown level: this far from the tube it lands on the basin's floor."
+      },
+      "symbols": {
+        "v": "the jet's speed",
+        "g": "gravity",
+        "h": "the water level above the tube's bottom",
+        "y": "the hole's height above the tube's bottom",
+        "q": "the outflow",
+        "mu": "the discharge coefficient, the jet's narrowing",
+        "a": "one hole's area",
+        "area": "the tube's cross-section",
+        "t": "time",
+        "yk": "the height of open hole k; the sum is over the open holes below the surface",
+        "x": "how far from the wall the jet lands on the basin's floor",
+        "s": "the stand's height",
+        "half": "the time until the depth above the hole has fallen to half"
+      },
+      "computed": {
+        "system": "The holes open and close whenever you like, so the page computes the water level step by step: a Runge–Kutta step of the equation above every 5 ms, in your browser, with the same formulas as the site's engine. With a single hole open there is an exact solution too.",
+        "exact": "The square root of the water's depth above the hole falls at a steady pace until the water has reached the hole, after the time T.",
+        "h0": "the water level when the hole is opened",
+        "T": "the time until the water above the hole has run out",
+        "check": "The page's tests hold the steps to this solution: until a second before the end the water level is off by less than a billionth of the depth, and the tube is empty to within one step.",
+        "left_out": "Left out: the speed at which the water in the tube itself sinks (here less than a ten-thousandth of the calculation); the jet's braking by viscosity and the air (measured at under a thousandth for fast jets from sharp-edged holes); the water column's inertia as a hole opens or closes; the surface tension that breaks the thin jet into drops at the end; the plugs' width."
+      },
+      "sweet": {
+        "root": "The trick is the square root. The water runs out the faster, the higher it stands – but only with the square root of the height. As the surface falls the jet slows, and the surface falls more slowly still. So the first half of the water is out much sooner than the second.",
+        "numbers": "At the exhibit, with the bottom hole alone: after 20 s the water stands only half as high above the hole, yet it is empty only after 68 s. Half the water takes not half the time but 29 % of it; the last tenth takes 32 %. With all three holes open the tube is down after 57 s – hardly sooner, since the upper holes soon run dry.",
+        "jet": "The jet, on the other hand, shortens at a steady pace: its range grows with the square root of the depth, and that very root falls steadily. At first it shoots out at 4.1 m/s, 7.5 litres a minute, and lands 0.92 m from the tube; after half the time, 34 s, it lands at 0.46 m.",
+        "half": "The depth above the hole falls with the square of the time left: half of it is out after (1 − 1/√2) T, after 29 % of the time, however wide the tube and the hole."
+      }
+    },
+    "checks": {
+      "cases": {
+        "vessel": {
+          "flow": {
+            "title": "The first jet",
+            "setting": "The page's tube: 8 cm wide, filled to 90 cm; the bottom hole at 5 cm open, 8 mm wide, μ = 0.61.",
+            "reads": "Torricelli: the water leaves the hole at v = √(2gH). Through the hole flows μ·A_A·v, with the contraction μ, about 0.611 for a sharp-edged hole.",
+            "why": "Checks the page's outflow at the first moment: 7.512 litres a minute from 85 cm of water above the hole. A factor 2 forgotten under the root, or a hole's area without its contraction, would show at once."
+          },
+          "drain_time": {
+            "title": "Until the tube is empty",
+            "setting": "As above; computed step by step until the water stands at the bottom hole.",
+            "reads": "A cylindrical vessel with a hole in its bottom is empty after T = (A/A_A)·√(2H/g).",
+            "why": "Checks the page's steps over the whole minute: 68.25 s. Counted in steps of 5 ms, hence to a ten-thousandth.",
+            "step": "The first source computes with the hole's full area A_A, the second puts the contracted jet's, μ·A_A, in its place. H is the water's depth above the hole, which sits 5 cm above the tube's bottom here."
+          },
+          "half": {
+            "title": "Half the height",
+            "setting": "As above; until the depth above the hole has fallen to half, to 42.5 cm.",
+            "reads": "The water level falls as h(t) = H·(1 − t/T)².",
+            "why": "Checks the page's point: half the height is reached after 19.99 s, after (1 − 1/√2) = 29 % of the 68.25 s. Measured within the step in which it happens, to a billionth.",
+            "step": "From h(t) = H·(1 − t/T)² = H/2 follows 1 − t/T = 1/√2. T is the second source's time, with the third's contraction."
+          },
+          "farthest": {
+            "title": "The farthest jet",
+            "setting": "The page's tube with all three plugs pulled. Measured from the basin's floor, the surface stands at 110 cm and the holes sit at 25, 55 and 85 cm.",
+            "reads": "A hole at height h under a surface at height H throws its jet D = 2√(h(H − h)) far; farthest, namely H, from h = H/2.",
+            "why": "Checks the page's jets, searched over every hole height for the longest range: 1.1 m from 55 cm above the basin's floor, exactly at the middle hole. The top and the bottom one lie as far above it as below and both reach 0.92 m."
+          }
+        }
+      },
+      "symbols": {
+        "vessel_flow": "outflow",
+        "vessel_mu": "discharge coefficient, A_C/A_A",
+        "vessel_hole": "the hole's area",
+        "vessel_speed": "the jet's speed at the hole",
+        "vessel_head": "water depth above the hole at the start",
+        "vessel_area": "the tube's cross-section",
+        "vessel_T": "time until the water above the hole has run out",
+        "vessel_depth": "water depth above the hole",
+        "vessel_D": "the jet's range on the basin's floor",
+        "vessel_orifice": "the hole's height above the basin's floor",
+        "vessel_surface": "the surface's height above the basin's floor"
+      }
+    }
+  }
+}

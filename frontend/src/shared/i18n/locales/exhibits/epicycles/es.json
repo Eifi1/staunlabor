@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "epicycles": {
+      "at": {
+        "machine": "Un círculo gira. Sobre su borde está el centro de un segundo círculo, sobre el borde de este el de un tercero, y así sucesivamente. En el extremo hay un lápiz. Cada círculo gira de manera uniforme, unos despacio, otros deprisa, y algunos al revés.",
+        "page": "Aquí elige una línea o la traza usted mismo. La página busca los círculos que le corresponden y usted decide cuántos participan. Su línea se queda en este navegador: no se guarda ni se envía nada."
+      },
+      "view_scene": "Una cadena de círculos, cada uno sobre el borde del anterior; el lápiz del extremo sigue la línea que se ve tenue detrás",
+      "view_board": "Un tablero vacío para una línea propia",
+      "view_chart": "A qué distancia está como mucho el lápiz del punto donde debería estar en ese momento, según el número de círculos",
+      "view_trick": "Una esquina del cuadrado, ampliada: cuantos más círculos, mejor se ajusta la línea, pero siempre queda redonda",
+      "play": {
+        "title": "Añada círculos",
+        "hint": "Dé al cuadrado cada vez más círculos y fíjese en sus esquinas. Después trace una línea propia.",
+        "caption": "Tenue y ancha: la línea como debe ser. En color: lo que dibujan los círculos, desde el centro y el mayor primero. Los círculos demasiado pequeños para verse también cuentan.",
+        "draw": "Dibujar yo",
+        "cancel": "Dejar de dibujar",
+        "draw_here": "Trace aquí una línea",
+        "line": "Línea",
+        "shape_square": "Cuadrado",
+        "shape_star": "Estrella",
+        "shape_heart": "Corazón",
+        "shape_eight": "Ocho",
+        "shape_own": "propia",
+        "circles": "Número de círculos",
+        "circles_hint": "Primero van los mayores. El control va de 1 a 200, con pasos más finos a la izquierda.",
+        "furthest": "Mayor distancia a su sitio",
+        "typical": "Distancia, media cuadrática",
+        "needed": "Círculos hasta quedar en el 1 %",
+        "needed_none": "más de 200",
+        "first": "Radio del círculo mayor",
+        "last": "Radio del último círculo",
+        "turns": "Vueltas del último círculo por ronda",
+        "with": "en sentido antihorario",
+        "against": "en sentido horario",
+        "status": {
+          "one": "Con un solo círculo, el lápiz está hasta un {{far}} % lejos del punto donde debería estar en ese momento.",
+          "many": "Con {{n}} círculos, el lápiz está hasta un {{far}} % lejos del punto donde debería estar en ese momento.",
+          "scale": "El 100 % es el camino desde el centro de la línea hasta su punto más lejano.",
+          "draw": "Trace una línea con el ratón o el dedo, de una sola vez. Al soltar, la página la cierra con un trazo recto."
+        }
+      },
+      "chart": {
+        "up": "Mayor distancia del lápiz a su sitio",
+        "along": "Número de círculos",
+        "caption": "Ambos ejes van en potencias de diez. En color: su línea. A trazos: el cuadrado, para comparar. Punteado: 1 %. El punto está en su número de círculos."
+      },
+      "trick": {
+        "curve": "{{n}} círculos: {{far}} %",
+        "caption": "La esquina superior derecha del cuadrado, ampliada. Tras cada número, a qué distancia está como mucho el lápiz de su sitio; siempre es mayor en las esquinas."
+      },
+      "sweet": {
+        "answer": "¿Pueden los círculos dibujar un cuadrado? Casi, y con la precisión que quiera, pero nunca del todo. Con 21 círculos el lápiz no se aparta de su sitio más del 1 % en ningún momento. Aun así, las esquinas quedan un poco redondas, incluso con 200 círculos.",
+        "corner": "En una esquina, el lápiz tendría que cambiar de dirección de golpe. Ningún círculo puede hacerlo, y muchos juntos tampoco: solo hacen girar el lápiz cada vez más deprisa. Además, en la esquina todos los círculos omitidos faltan en la misma dirección. Por eso hace falta el doble para reducir la distancia a la mitad: 5 círculos dejan un 4 %, 10 un 2 % y 20 un 1 %.",
+        "eight": "Un ocho no tiene esquinas, y con él se avanza mucho más rápido. De 20 a 40 círculos su distancia baja a menos de una decimoséptima parte; la del cuadrado, solo a la mitad."
+      },
+      "model": {
+        "intro": "El lápiz recorre la línea a ritmo uniforme, una vez en el tiempo 1. Su lugar se escribe como un solo número z con dos partes: x hacia la derecha, y hacia arriba. Girar una flecha significa entonces multiplicarla por un número. Por eso, un círculo sobre un círculo es simplemente una suma.",
+        "sum": "El centro de la línea más una flecha giratoria por cada círculo. Cada una da un número entero n de vueltas por ronda; si n es negativo, en sentido horario.",
+        "coefficient": "Así se halla la flecha de n: se gira toda la línea n veces hacia atrás y se toma el promedio. Todo lo que gira de otro modo se anula. Queda ese único círculo.",
+        "mean": "Los cuadrados de los radios se suman. Los círculos que faltan son, en promedio, exactamente el error. Por eso la página toma primero los mayores: ninguna otra elección de igual número de sus círculos se acerca más a la línea en promedio.",
+        "square": "En el cuadrado, los círculos dan 1, 3, 5, 7 vueltas y así sucesivamente, alternando el sentido. El primero alcanza el 81 % del camino a la esquina; el segundo es solo la novena parte de ese. A la derecha, lo que k círculos dejan más o menos en la esquina.",
+        "history": "Los círculos sobre círculos son una idea antigua: Ptolomeo describió así el movimiento de los planetas, con unos pocos círculos para cada uno. Suele decirse que los astrónomos posteriores añadieron cada vez más. Los historiadores no han hallado rastro de ello en los libros de la Edad Media. Que un número suficiente de círculos se acerca cuanto se quiera a cualquier curva suave solo lo mostró el análisis de Fourier. De dónde vienen los bucles de los planetas lo muestra:",
+        "sound": "La misma cuenta descompone un sonido en tonos puros:"
+      },
+      "computed": {
+        "system": "Aquí toda línea está hecha de tramos rectos, también el ocho y el corazón, con 360 cada uno. Para tramos rectos el promedio se calcula exactamente, y solo quedan las esquinas:",
+        "corners": "Las esquinas hacen los círculos. Cada una cuenta tanto como cambia en ella la dirección del lápiz. El cuadrado de n en el denominador hace pequeños los círculos rápidos.",
+        "solved": "La página calcula todos los círculos de hasta 400 vueltas por ronda y se queda con los 200 mayores. Después compara en 480 momentos el lápiz con el punto donde debería estar. La línea misma suele estar más cerca: en la esquina del cuadrado, el lápiz se queda corto en diagonal, y el lado más próximo está solo a unas 0,7 veces la distancia a la esquina.",
+        "left_out": "Aquí el lápiz recorre siempre la línea a ritmo uniforme. Con otro ritmo, la misma línea necesitaría otros círculos. No hay líneas con un hueco, porque la página cierra todas con un trazo recto. Una máquina real con tantas ruedas tendría además holgura y rozamiento."
+      },
+      "symbols": {
+        "z": "lugar del lápiz: x hacia la derecha, y hacia arriba",
+        "t": "parte de la ronda, de 0 a 1",
+        "n": "vueltas del círculo por ronda",
+        "cn": "flecha del círculo al inicio; su longitud es el radio",
+        "c0": "centro de la línea",
+        "i": "número que gira una flecha un cuarto de vuelta al multiplicarla por él",
+        "qk": "distancia en media cuadrática con k círculos",
+        "missing": "todos los círculos que faltan",
+        "rn": "radio del círculo de n vueltas",
+        "R": "distancia del centro a la esquina",
+        "fk": "distancia en la esquina con k círculos",
+        "k": "número de círculos",
+        "L": "longitud de la línea",
+        "j": "número de la esquina",
+        "uv": "dirección del lápiz antes de la esquina, una flecha de longitud 1",
+        "un": "dirección del lápiz después de la esquina, una flecha de longitud 1",
+        "tj": "parte de la ronda hasta la esquina"
+      }
+    },
+    "checks": {
+      "cases": {
+        "epicycles": {
+          "first": {
+            "title": "El círculo mayor del cuadrado: 0,81",
+            "setting": "Cuadrado, 1 círculo.",
+            "reads": "El primer término de la onda triangular, 8/π². Del centro a la esquina hay 1.",
+            "why": "Comprueba el primer círculo. La anchura y la altura de un cuadrado apoyado en un vértice siguen ambas una onda triangular."
+          },
+          "turns": {
+            "title": "El segundo da tres vueltas, al revés",
+            "setting": "Cuadrado, 2 círculos.",
+            "reads": "Los términos con n = 3 de anchura y altura, combinados. El signo menos significa sentido horario.",
+            "why": "Comprueba el sentido de giro. Tres vueltas en el mismo sentido no darían un cuadrado.",
+            "step": "En la onda triangular el signo cambia de término a término. Desplazada un cuarto, da la anchura, y ahí todos los signos son iguales. Por eso el punto formado por los dos terceros términos va hacia atrás."
+          },
+          "corner": {
+            "title": "Cinco círculos dejan 0,040 en la esquina",
+            "setting": "Cuadrado, 5 círculos.",
+            "reads": "Lo que los cinco primeros términos de la onda triangular dejan pendiente en su pico.",
+            "why": "Comprueba la mayor distancia: está en la esquina, un 4 % del camino al centro.",
+            "step": "En el pico la onda vale 1, y cada término aporta 1/n² por 8/π². Con el cuadrado apoyado en un vértice, su esquina es el pico de una onda, y la otra vale cero allí."
+          },
+          "needed": {
+            "title": "Hasta una centésima: 21 círculos",
+            "setting": "Cuadrado, 21 círculos.",
+            "reads": "Cuántos términos de la onda triangular hacen falta para que en el pico falte como mucho 0,01.",
+            "why": "Comprueba el número que responde a la pregunta de la página. Con 20 círculos aún falta un 1,013 %.",
+            "step": "Se suma término a término, como en el ejemplo anterior, hasta que el resto es bastante pequeño."
+          },
+          "mean": {
+            "title": "Un solo círculo: 0,098 de error medio",
+            "setting": "Cuadrado, 1 círculo.",
+            "reads": "El promedio del cuadrado de la distancia al centro, 2/3, menos el cuadrado del primer radio.",
+            "why": "Comprueba el teorema de Parseval, en el que se basa el orden de los círculos.",
+            "step": "Un lado está a √½ del centro y se extiende √½ a cada lado. El promedio del cuadrado de la distancia es, pues, 1/2 + 1/6 = 2/3. Según Parseval, el resto es la suma de los cuadrados de los demás radios."
+          },
+          "star": {
+            "title": "El segundo círculo de la estrella: 0,177",
+            "setting": "Estrella, 2 círculos.",
+            "reads": "La integral de la definición de la serie de Fourier, sumada en 20 000 pequeños pasos.",
+            "why": "Comprueba la fórmula de las esquinas en una línea sin serie conocida. El círculo da cuatro vueltas, en sentido horario."
+          }
+        }
+      },
+      "symbols": {
+        "epicycles_r1": "radio del círculo mayor, como parte del camino a la esquina",
+        "epicycles_xy": "anchura y altura de un cuadrado apoyado en un vértice",
+        "epicycles_n": "vueltas por ronda, impares",
+        "epicycles_alpha": "ángulo que da una vuelta por ronda",
+        "epicycles_f5": "distancia en la esquina con 5 círculos, como parte del camino a la esquina",
+        "epicycles_k": "número de círculos",
+        "epicycles_j": "número del círculo",
+        "epicycles_q1": "distancia en media cuadrática con 1 círculo, como parte del camino a la esquina",
+        "epicycles_r": "radio del círculo",
+        "epicycles_z": "lugar en la estrella, como número con dos partes",
+        "epicycles_t": "parte de la ronda",
+        "epicycles_i": "número que gira una flecha un cuarto de vuelta"
+      }
+    }
+  }
+}

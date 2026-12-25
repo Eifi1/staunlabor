@@ -1,0 +1,141 @@
+{
+  "experiments": {
+    "theremin": {
+      "notes": "C,Cis,D,Dis,E,F,Fis,G,Gis,A,Ais,H",
+      "at": {
+        "antenna": "Vor Ihnen steht ein Kasten mit einer senkrechten Metallstange, der Antenne. Nähern Sie ihr die Hand, ohne sie zu berühren: Aus dem Lautsprecher kommt ein Ton, ein tiefes Brummen, wenn die Hand weit weg ist, ein hohes Pfeifen, wenn sie nahe ist.",
+        "question": "Im Kasten bewegt sich nichts. Zwei Schwingkreise schwingen dort rund 284 000-mal in der Sekunde, und Ihre Hand verändert einen davon ein wenig. Wie wird daraus ein Ton, den man hört?"
+      },
+      "view_side": "Das Theremin von der Seite, massstäblich: der Kasten, die Antenne darauf, die Hand {{cm}} cm von der Antenne",
+      "play": {
+        "title": "Theremin spielen",
+        "hint": "Ziehen Sie die Hand zur Antenne hin oder von ihr weg, oder stellen Sie ihren Abstand unten ein. Ihre Hand macht den veränderlichen Oszillator langsamer: Steigt der Ton oder fällt er?",
+        "caption": "Von der Seite und massstäblich: der Kasten mit den beiden Oszillatoren, die Antenne darauf, die Hand als Kugel am Unterarm, gestrichelt das Feld zwischen Hand und Antenne. Auf dem Massstab die Vorderseite der Hand, darüber, wo die A erklingen: Die Oktaven drängen sich zur Antenne hin.",
+        "antenna": "Antenne",
+        "distance": "Abstand der Hand von der Antenne",
+        "distance_hint": "Von der Antenne bis zur Vorderseite der Hand, 5 mm bis 80 cm, auf einer logarithmischen Skala: Die letzten Zentimeter verändern den Ton am stärksten.",
+        "sound_hint": "Spielt den Ton als reinen Sinus, der Hand folgend, von {{low}} bis {{high}} Hz. Der Ton eines echten Theremins hat Obertöne.",
+        "volume": "Lautstärke",
+        "hand": "Kapazität der Hand",
+        "fixed": "Fester Oszillator",
+        "variable": "Veränderlicher Oszillator",
+        "tone": "Ton",
+        "status": "{{hz}} Hz: {{note}}, {{cents}} Cent",
+        "verdict": "Höher. Ihre Hand macht den veränderlichen Oszillator langsamer, um höchstens 1.4 %; der feste behält seinen Takt. Was Sie hören, ist der Unterschied der beiden: Je langsamer der veränderliche, desto grösser der Unterschied und desto höher der Ton.",
+        "fall": "Veränderlicher Oszillator, langsamer um"
+      },
+      "chart": {
+        "tone": "Ton",
+        "distance": "Abstand der Hand",
+        "here": "Hand",
+        "caption": "Der Ton über dem Abstand der Hand von der Antenne, der Ton auf einer logarithmischen Achse. Weit weg ändert er sich langsam, nahe der Antenne steil: Die Oktave von A2 zu A3 braucht 39 cm Weg der Hand, die von A5 zu A6 keine 5."
+      },
+      "change": {
+        "title": "Das Instrument ändern",
+        "hint": "Spule und Kondensator beider Schwingkreise, die Eigenkapazität der Antenne und die Grösse der Hand.",
+        "coil": "Spule",
+        "coil_hint": "Die Spule beider Schwingkreise. Die Seite nimmt 1.35 mH; weniger hebt beide Oszillatoren und den Ton.",
+        "tank": "Kondensator",
+        "tank_hint": "Der eigene Kondensator jedes Schwingkreises, 220 pF auf der Seite. Je kleiner er ist, desto mehr zählen die paar Picofarad der Hand: halb so gross spielt mehr als doppelt so hoch.",
+        "antenna": "Eigenkapazität der Antenne",
+        "antenna_hint": "Gegen Erde, ohne Hand in der Nähe: 10 bis 15 pF bei einem Theremin zum Spielen (markiert), 12 auf der Seite.",
+        "hand": "Hand als Kugel: Durchmesser",
+        "hand_hint": "10 cm auf der Seite, eine Faust. Eine grössere Hand fügt im selben Abstand mehr Kapazität hinzu.",
+        "fixed": "Fester Oszillator",
+        "far": "Ton bei 80 cm",
+        "near": "Ton bei 5 mm",
+        "octaves": "Oktaven dazwischen"
+      },
+      "model": {
+        "oscillators": "Im Kasten schwingen zwei Schwingkreise, jeder aus einer Spule und einem Kondensator. Der eine ist fest. Am anderen hängt auch die Antenne und mit ihr die Hand: Ihr Körper ist mit der Erde verbunden, also ist Ihre Hand die geerdete Platte eines kleinen Kondensators, dessen andere Platte die Antenne ist. Je näher die Hand, desto mehr Kapazität fügt sie hinzu und desto langsamer schwingt dieser Kreis.",
+        "lc": "Mit dieser Frequenz schwingt jeder Kreis. Auf der Seite haben beide eine Spule von 1.35 mH und selbst 232 pF, 220 pF im Kondensator und 12 pF in der Antenne: Der feste schwingt mit 284.4 kHz, der veränderliche mit der Hand in der Nähe etwas langsamer.",
+        "mixer": "Beide liegen weit über dem Hörbaren. Ein Mischer multipliziert die beiden Schwingungen, und das Produkt zweier Wellen ist die Summe zweier anderer: eine mit der Differenz der Frequenzen, eine mit ihrer Summe. Ein Filter lässt nur die Differenz zum Lautsprecher durch.",
+        "product": "Das Produkt im Mischer: eine halbe Welle mit der Differenz der beiden Frequenzen, eine halbe mit ihrer Summe.",
+        "tone": "Der Ton, den Sie hören: die Differenz. Mit der Hand weit weg stimmen die beiden Oszillatoren überein, und nichts klingt; mit der Hand in der Nähe bleibt der veränderliche zurück. Bei kleiner Kapazität wächst der Ton fast im selben Verhältnis wie sie: höchstens 2.1 % über der genauen Differenz, mit der Hand 5 mm vor der Antenne.",
+        "hand": "Wie viel Kapazität fügt die Hand hinzu? Die Seite nimmt die Hand als Kugel von 10 cm Durchmesser, eine Faust, und die Antenne, von so kleiner Hand aus so nah gesehen, als flachen Leiter, als Wand. Für eine Kugel vor einer Wand fand Maxwell die Kapazität als Summe von Spiegelbildern: die Ladung der Kugel in der Wand gespiegelt, dieses Bild zurück in der Kugel gespiegelt, und so fort.",
+        "series": "Was die Hand hinzufügt: Maxwells Summe ohne ihr erstes Glied, die Kapazität der Kugel allein, die sie auch fern von allem hat. 0.17 pF bei 80 cm, 0.43 pF bei 30 cm, 1.12 pF bei 10 cm, 4.81 pF bei 1 cm, 6.43 pF bei 5 mm: unter einem Picofarad ab 12 cm.",
+        "far": "Weit weg zählt nur das erste Spiegelbild: doppelt so weit von der Mitte der Hand, halb so viel Kapazität, und der Ton eine Oktave tiefer. Bei 80 cm liegt das 3 % unter der ganzen Summe.",
+        "numbers": "So spielt die Hand 103.3 Hz bei 80 cm, das eingestrichene C bei 30 cm (262.0 Hz), 683 Hz bei 10 cm, 2.9 kHz bei 1 cm und 3.86 kHz bei 5 mm: 5.2 Oktaven. Die A liegen 75, 36, 17, 7 und 2.6 cm vor der Antenne (A2 bis A6): je näher, desto dichter. Ein Theremin zum Spielen umfasst etwa fünf Oktaven auf rund zwei Fuss, sagt sein Hersteller."
+      },
+      "symbols": {
+        "f1": "Frequenz des festen Oszillators",
+        "f2": "Frequenz des veränderlichen Oszillators",
+        "L": "Induktivität der Spule",
+        "C": "Eigenkapazität jedes Kreises: Kondensator und Antenne",
+        "C_h": "Kapazität, die die Hand hinzufügt",
+        "t": "Zeit",
+        "f": "Frequenz des Tons",
+        "eps0": "elektrische Feldkonstante, 8.854 · 10⁻¹² F/m",
+        "b": "Radius der Hand als Kugel",
+        "s": "Abstand der Hand von der Antenne, bis zu ihrer Vorderseite",
+        "u": "ein Mass für den Abstand: cosh u ist der Abstand der Handmitte in Radien",
+        "n": "Nummer des Spiegelbilds in der Summe",
+        "q": "Nummer des Tons in Halbtönen, gezählt von C0 an; A4 ist 69",
+        "c": "wie weit vom nächsten Ton"
+      },
+      "computed": {
+        "system": "Die Seite braucht keine Zeitschleife: Frequenzen, Kapazität und Ton sind geschlossene Formeln, gerechnet in Ihrem Browser mit denselben Formeln wie im Rechenkern der Seite. Maxwells Summe wird Glied für Glied addiert, bis ein Glied sie nicht mehr ändert: rund 80 Glieder mit der Hand 5 mm vor der Antenne, weiter weg weniger. Den Ton rechnet die Seite in einer Form, die nicht zwei Zahlen von 284 kHz voneinander abzieht; das kostete Stellen.",
+        "note": "Der Name eines Tons: q zählt die Halbtöne von C0 an, A4 mit 440 Hz ist 69. Die nächste ganze Zahl gibt die Note, der Rest in Hundertsteln die Cent. 262.0 Hz ist C4 und 3 Cent höher.",
+        "sound": "Der Ton: ein Sinus mit der Frequenz des Tons, der gleitet, wenn sich die Hand bewegt. Der Lautsprecher spielt ihn von 20 bis 4000 Hz; die Hand der Seite bleibt darin, ein geändertes Instrument kann den Bereich verlassen und verstummt dann.",
+        "left_out": "Weggelassen: die wirkliche Form der Antenne, ein Stab, der weniger weit reicht als eine Wand, sodass der wirkliche Ton weit weg schneller fällt; der Arm und der Körper; die Lautstärkeantenne, die Seite spielt mit einer Lautstärke; die Spule, die klassische Instrumente zwischen Antenne und Schwingkreis setzen, um das Tonfeld auszugleichen, und mit der wenige Zehntel Picofarad der Hand genügen; wie wirkliche Oszillatoren driften und aneinander ziehen; die Wellenform des Tons und seine Obertöne; die Luft, deren Permittivität 0.06 % über der des Vakuums liegt."
+      },
+      "sweet": {
+        "trick": "Der Trick: eine Differenz zweier grosser Zahlen. Die Hand verändert den veränderlichen Oszillator um höchstens 1.4 %, 3.9 kHz von 284.4 kHz. Für sich allein würde das niemand hören. Vom festen Oszillator abgezogen aber bleiben nur diese paar Kilohertz übrig, und die liegen im Hörbaren.",
+        "numbers": "Ihre Hand macht den veränderlichen Oszillator langsamer, von 284.28 kHz bei 80 cm auf 280.53 kHz bei 5 mm – und der Ton steigt, von 103 Hz auf 3.86 kHz. Langsamer dort heisst höher hier.",
+        "sources": "Zwei hohe Frequenzen zu mischen, um ihre Differenz zu hören, stammt aus dem Funk: Reginald Fessenden beschrieb es 1908 als «Schwebungen von hörbarer Frequenz». Leon Theremin baute sein Instrument um 1920 darauf. Die Anleitung des Herstellers zu einem Theremin zum Spielen gibt dessen Oszillatoren mit etwa 285 und 282 bis 285 kHz an und die Antenne mit 10 bis 15 pF; Physics Today nennt für die Hand wenige Picofarad."
+      },
+      "trick": {
+        "fixed": "Fester Oszillator",
+        "variable": "Veränderlicher Oszillator",
+        "frequency": "Frequenz",
+        "caption": "Beide Oszillatoren über dem Abstand der Hand: Der feste bleibt, der veränderliche fällt, je näher die Hand kommt. Der Abstand zwischen den beiden Linien ist der Ton."
+      }
+    },
+    "checks": {
+      "cases": {
+        "theremin": {
+          "fixed": {
+            "title": "Der feste Oszillator: 284.39 kHz",
+            "setting": "Das Instrument der Seite: eine Spule von 1.35 mH, ein Kondensator von 220 pF und eine Antenne von 12 pF; die Hand bei 80 cm, die der feste Oszillator nicht spürt.",
+            "reads": "Die Resonanzfrequenz eines LC-Schwingkreises ist ω₀ = 1/√(LC), in Hertz f₀ = 1/(2π√(LC)), L in Henry, C in Farad. Die Antenne eines Theremins hat eine feste Kapazität gegen Erde, typischerweise 10 bis 15 Picofarad.",
+            "why": "Prüft die Formel des Oszillators von Hand: 1/(2π·√(1.35 mH · 232 pF)) = 284.39 kHz, nahe bei den 285 kHz eines Theremins, das für Spielerinnen und Spieler gebaut ist."
+          },
+          "etherwave": {
+            "title": "Ein Theremin zum Spielen: 285 weniger 282 kHz",
+            "setting": "Die Spule auf 1.344 mH gestellt, damit der feste Oszillator wie bei jenem Instrument mit 285 kHz schwingt; die Hand 9.4 mm vor der Antenne.",
+            "reads": "Jenes Instrument hat zwei Hochfrequenz-Oszillatoren und einen Detektor, der die Differenzfrequenz herausholt. Der feste läuft mit etwa 285 kHz, der veränderliche über etwa 282 bis 285 kHz; die Differenz reicht von null bis etwa 3 kHz. Der Mischer eines Theremins erzeugt die hörbare Differenz der Frequenzen beider Oszillatoren; das Mischen zweier Wellen gibt eine mit ihrer Summe und eine mit ihrer Differenz.",
+            "why": "Prüft den Ton als Differenz: Die Hand fügt 4.96 pF hinzu, der veränderliche Oszillator fällt auf 282 kHz, und der Ton des Rechenkerns muss 285 − 282 = 3 kHz sein, obwohl er ihn rechnet, ohne die beiden voneinander abzuziehen."
+          },
+          "hand": {
+            "title": "Die Hand bei 10 cm: 1.119 pF",
+            "setting": "Die Hand der Seite, eine Kugel von 10 cm Durchmesser, 10 cm vor der Antenne.",
+            "reads": "Eine Kugel mit Radius a vor einer Wand, ihre Mitte im Abstand d, D = d/a: C = 4πεa Σ sinh(ln(D + √(D² − 1)))/sinh(n ln(D + √(D² − 1))). Eine Kugel allein: C = 4πεa. Die Änderung der Kapazität durch die Hand beträgt typischerweise nur wenige Picofarad.",
+            "why": "Prüft Maxwells Summe, wie die Quelle sie schreibt, hier auf 2000 Glieder addiert mit ihrem eigenen Logarithmus, gegen die des Rechenkerns, der den Areakosinus nimmt und aufhört, wo ein Glied nicht mehr zählt: 1.119 pF."
+          },
+          "far": {
+            "title": "Weit weg: 0.169 pF bei 80 cm",
+            "setting": "Die Hand der Seite, 80 cm vor der Antenne, so weit, wie die Seite sie gehen lässt.",
+            "reads": "Für zwei gleich grosse Kugeln schreibt die Quelle dieselbe Summe und entwickelt sie: 1 + 1/(2D) + 1/(4D²) + 1/(8D³) + 1/(8D⁴) + 3/(32D⁵) + O(1/D⁶).",
+            "why": "Prüft die Summe, wo die Hand weit weg ist: ohne ihr erstes Glied gibt die Entwicklung 0.169 pF, wie die Summe des Rechenkerns, bis auf das Glied, das sie weglässt.",
+            "step": "Die Summe für eine Kugel vor einer Wand und die für zwei gleiche Kugeln sind dieselbe Funktion von D; die Quelle entwickelt sie für die zwei Kugeln. Für die Wand übernommen, mit D = 17 bei 80 cm, ist das erste weggelassene Glied, von der Ordnung 1/D⁶, etwa ein Millionstel dessen, was die Hand hinzufügt."
+          }
+        }
+      },
+      "symbols": {
+        "theremin_f1": "Frequenz des festen Oszillators",
+        "theremin_f2": "Frequenz des veränderlichen Oszillators",
+        "theremin_f": "Frequenz des Tons, ihre Differenz",
+        "theremin_L": "Induktivität der Spule",
+        "theremin_C": "Eigenkapazität jedes Kreises: Kondensator und Antenne",
+        "theremin_Ct": "Kondensator des Kreises",
+        "theremin_Ca": "Eigenkapazität der Antenne",
+        "theremin_Ch": "Kapazität, die die Hand hinzufügt",
+        "theremin_eps0": "elektrische Feldkonstante",
+        "theremin_a": "Radius der Hand als Kugel",
+        "theremin_d": "Abstand der Handmitte von der Antenne",
+        "theremin_D": "dieser Abstand in Radien, d/a",
+        "theremin_n": "Nummer des Glieds"
+      }
+    }
+  }
+}

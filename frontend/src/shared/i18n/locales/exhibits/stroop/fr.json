@@ -1,0 +1,195 @@
+{
+  "experiments": {
+    "stroop": {
+      "at": {
+        "card": "Une carte porte un nom de couleur, imprimé dans une couleur. Parfois les deux s’accordent, parfois non : on lit « Rouge », et l’encre est bleue.",
+        "do": "Nommez la couleur de l’encre, pas le mot. Répondez avec les quatre boutons de la page ou avec les chiffres 1 à 4. Quatre cartes d’essai ne comptent pas. Ensuite, vous voyez vos temps en deux tas.",
+        "private": "Chaque carte attend votre réponse. Vos temps restent sur cette page : rien n’est enregistré, rien n’est envoyé. Si vous distinguez mal les quatre couleurs, prenez les formes. Une série est une expérience, pas un test de votre personne."
+      },
+      "view_run": "Une carte avec un nom de couleur et, dessous, les temps de réponse en deux tas : mot et couleur s’accordent ou non",
+      "view_walk": "Le modèle : les indices errent entre deux barrières jusqu’à la réponse",
+      "view_times": "Les temps de réponse du modèle pour les mots assortis et en conflit",
+      "view_trick": "Le résultat de Stroop en deux barres : 2,3 secondes de plus pour lire, 47 pour nommer les couleurs",
+      "kinds": {
+        "fits": "assorti",
+        "clash": "en conflit"
+      },
+      "names": {
+        "red": "Rouge",
+        "blue": "Bleu",
+        "green": "Vert",
+        "yellow": "Jaune",
+        "circle": "Cercle",
+        "square": "Carré",
+        "triangle": "Triangle",
+        "diamond": "Losange"
+      },
+      "chart": {
+        "time": "temps de réponse, secondes",
+        "right": "bonne réponse",
+        "wrong": "mauvaise réponse"
+      },
+      "trick": {
+        "reading": "Lire 100 mots imprimés dans une autre couleur",
+        "naming": "Nommer 100 couleurs sur des mots en conflit",
+        "caption": "Stroop, 1935 : combien de secondes de plus pour 100 éléments dès que mot et couleur ne s’accordaient pas. En comparaison de mots imprimés en noir et de carrés de couleur."
+      },
+      "run": {
+        "title": "De quelle couleur est-ce ?",
+        "hint": "Choisissez la couleur de l’encre, aussi vite que possible sans deviner. Avec les formes, c’est la forme qui compte, pas le mot qu’elle contient. À côté du départ, vous pouvez faire répondre à votre place le modèle ci-dessous.",
+        "start": "Départ",
+        "stop": "Arrêter",
+        "model": "Faire répondre le modèle",
+        "answers": "Votre réponse",
+        "look": "À nommer",
+        "look_colour": "la couleur",
+        "look_shape": "la forme",
+        "count": "Cartes",
+        "practice": "Carte d’essai {{n}} sur {{all}}",
+        "progress": "Carte {{n}} sur {{all}}",
+        "caption": "Chaque point est une réponse, un anneau ouvert une erreur, le trait le temps médian des bonnes réponses. Au-delà de 5 secondes, le point est tout à droite.",
+        "fits_tile": "Mots assortis",
+        "clash_tile": "Mots en conflit",
+        "difference_tile": "Différence",
+        "wrong": "temps médian ; erreurs : {{wrong}} sur {{all}}",
+        "span": "incertaine entre {{low}} et {{high}} ms",
+        "status": {
+          "idle": "La carte dit rouge, et la bonne réponse serait bleu. Avec les formes, elle dit cercle, et ce serait carré.",
+          "running": "La série est en cours. Chaque carte attend votre réponse.",
+          "you": "Votre série :",
+          "model": "Une série du modèle :",
+          "few": "Trop peu de bonnes réponses pour comparer. Il en faut trois dans chaque tas.",
+          "slower": "Les mots en conflit ont pris {{ms}} ms de plus. Si peu de cartes ne le fixent que grossièrement : tout est bien possible entre {{low}} et {{high}} ms.",
+          "faster": "Ici, les mots en conflit sont allés {{ms}} ms plus vite. C’est rare ; une deuxième série dira si cela se confirme.",
+          "unsure": "La différence mesurée est de {{ms}} ms, mais tout est bien possible entre {{low}} et {{high}} ms. Même aucune : il y avait trop peu de cartes pour en être sûr."
+        }
+      },
+      "play": {
+        "title": "Deux tractions sur une réponse",
+        "hint": "Un modèle, pas une image du cerveau : des indices errent entre deux barrières. La couleur tire toujours vers le haut, le mot seulement s’il est assorti. En mélangeant, on tire d’autres exemples.",
+        "again": "Autres exemples",
+        "word": "Traction du mot",
+        "word_hint": "0 : le mot ne dit rien. À 1, chaque pas irait là où tire le mot. Plus la lecture est exercée, plus c’est fort.",
+        "colour": "Traction de la couleur",
+        "colour_hint": "Avec quelle netteté la couleur parle pour la bonne réponse.",
+        "first": "Attention au mot au début",
+        "first_hint": "Le reste va à la couleur.",
+        "shift": "Temps pour lâcher le mot",
+        "shift_hint": "Après ce temps, un bon tiers de la part initiale est encore au mot.",
+        "barrier": "Prudence",
+        "barrier_hint": "Une réponse demande autant de pas d’avance. Peu de pas : rapide et souvent fausse.",
+        "caption_walk": "En fin, quatre exemples tirés de chaque sorte ; en gras, le chemin moyen sans barrières. Les premières 0,3 seconde sont réservées à voir et à appuyer.",
+        "caption_times": "Comment se répartissent les temps du modèle : vers le haut les bonnes réponses, vers le bas les mauvaises, le trait au temps médian des bonnes.",
+        "wrong": "erreurs : {{pct}} %",
+        "fits_tile": "Moyenne, assorti",
+        "clash_tile": "Moyenne, en conflit",
+        "delay_tile": "Retard",
+        "rule_note": "règle simple : {{ms}} ms",
+        "turn_tile": "Le mot mène pendant",
+        "turn_note": "quand il est en conflit",
+        "status": {
+          "none": "Ici, le mot n’a aucune influence : les deux tas sont identiques.",
+          "lost": "Le mot l’emporte : en cas de conflit, le modèle se trompe dans {{wrong}} % des cas.",
+          "delay": "Quand le mot est en conflit, le modèle met en moyenne {{ms}} ms de plus et se trompe dans {{wrong}} % des cas."
+        }
+      },
+      "model": {
+        "intro": "Le modèle se représente la réponse comme une marche. Toutes les 5 millisecondes arrive un petit indice, et la marche fait un pas vers le haut, vers la bonne réponse, ou vers le bas, vers la mauvaise. Dès qu’elle atteint l’une des deux barrières, la réponse est donnée. Deux choses guident les pas : le mot et la couleur. Au début, l’attention va surtout au mot, puis elle passe à la couleur.",
+        "share": "La part d’attention du mot s’éteint : à chaque durée T, elle tombe à un bon tiers. Ce que perd le mot, la couleur le gagne.",
+        "lean": "Les deux tractions ensemble donnent le penchant de la marche. Le plus vaut pour un mot assorti, le moins pour un mot en conflit. Du penchant suit la probabilité que le pas suivant aille vers le haut.",
+        "turn": "Un mot en conflit tire d’abord plus fort que la couleur, et la marche va vers la mauvaise réponse. À cet instant, les deux s’équilibrent ; ensuite, la couleur mène.",
+        "delay": "Un mot assorti pousse la marche en avant, un mot en conflit la repousse d’autant. La couleur doit rattraper cet écart à son propre rythme. La règle vaut si les barrières sont loin et si le mot est lâché bien avant la réponse.",
+        "numbers": "Avec les nombres de la page, le mot en conflit mène pendant 55 ms. Le modèle met alors en moyenne 826 ms au lieu de 643, soit 183 ms de plus ; la règle simple dit 192. Si le mot tire deux fois plus fort, c’est 351 ms.",
+        "wrong": "À quelle fréquence la marche finit à la mauvaise barrière quand seule la couleur tire. C’est le vieux calcul du joueur qui joue avec une pièce truquée jusqu’à la ruine de l’un des deux. Plus de prudence réduit vite les erreurs et coûte du temps. Avec 5 pas au lieu de 15, le modèle se trompe sur 47 % des mots en conflit.",
+        "tail": "Dans le modèle, l’écart grandit pour les réponses lentes : 110 ms au dixième le plus rapide, 250 ms au plus lent. Il ne dit pas s’il en va de même chez les gens. Une étude de 1991 a trouvé la longue traîne des temps aussi longue pour les mots assortis que pour les mots en conflit, mais plus longue dans les deux cas que pour des mots neutres (Heathcote, Popiel et Mewhort, d’après Roelofs et Piai 2017).",
+        "assumed": "La forme du modèle est de Ping-Shien Lee et David Sewell (2024), qui l’ont éprouvée sur deux tâches voisines à deux touches, pas sur celle-ci. Les nombres des curseurs sont supposés ici, pour donner des temps de six à neuf dixièmes de seconde. Le modèle montre le sens et ce dont il dépend, pas la taille de l’effet chez les gens."
+      },
+      "computed": {
+        "recursion": "Pour les tas du modèle, l’ordinateur ne tire rien au sort. Il tient pour chaque position sa probabilité et fait avancer ces parts pas à pas. Ce qui atteint une barrière est une réponse à cet instant et est retiré.",
+        "sure": "Pour vos tas, c’est le temps médian des bonnes réponses qui compte ; une seule très tardive ne le change guère. La sûreté de la différence se vérifie ainsi : l’ordinateur retire mille fois au sort parmi vos propres temps, avec remise, et calcule chaque fois la différence. Les 95 % du milieu forment l’intervalle indiqué. Avec si peu de cartes, lui aussi n’est qu’une estimation.",
+        "few": "Le modèle, où la différence est certaine, montre ce que cela pèse : sur 100 séries tirées de 24 cartes, l’intervalle comprenait 48 fois « aucune différence » ; avec 48 cartes, encore 27 fois.",
+        "left_out": "Sont laissés de côté la parole, les quatre touches (le modèle ne connaît que juste et faux), l’exercice et la fatigue, et l’hésitation après une erreur. Vos temps contiennent aussi l’inertie de l’écran et de la touche ; elle est dans les deux tas et disparaît en grande partie de la différence."
+      },
+      "sweet": {
+        "trick": "La lecture est si exercée qu’on ne peut guère l’arrêter. Dans notre modèle, le mot a déjà parlé pour sa réponse quand l’attention arrive à la couleur. La couleur doit d’abord regagner ce que le mot a poussé du mauvais côté. Cela prend du temps, et qui n’attend pas dit le mot. L’effet n’est pas entièrement expliqué : une synthèse des recherches de 1991 a conclu que l’avance de la lecture exercée ne suffit pas à elle seule à en rendre compte.",
+        "numbers": "John Ridley Stroop l’a mesuré en 1935. Pour nommer 100 carrés de couleur, 100 étudiants mettaient en moyenne 63,3 secondes ; les mêmes couleurs sur des mots en conflit, 110,3 secondes, soit 74 % de plus. Dans une expérience à part avec 70 étudiants, la couleur gênait à peine la lecture : 2,3 secondes de plus pour 100 mots, une différence qu’il ne jugeait pas sûre. Il expliquait les deux par l’exercice : nous lisons des mots bien plus souvent que nous ne nommons des couleurs."
+      },
+      "symbols": {
+        "w": "part de l’attention au mot",
+        "w0": "cette part au début",
+        "t": "temps depuis que le mot est vu",
+        "T": "temps où la part tombe à 37 %",
+        "v": "penchant de la marche",
+        "vW": "traction du mot",
+        "vF": "traction de la couleur",
+        "p": "probabilité d’un pas vers le haut",
+        "turn": "durée où un mot en conflit tire plus que la couleur",
+        "D": "retard dû à un mot en conflit au lieu d’un mot assorti",
+        "F": "part de mauvaises réponses",
+        "q": "probabilité d’un pas vers le bas",
+        "M": "pas jusqu’à une barrière",
+        "P": "probabilité d’être à la position i après k pas",
+        "pk": "probabilité d’un pas vers le haut à cet instant",
+        "k": "nombre de pas, 5 ms chacun",
+        "i": "position des indices, en pas depuis le départ"
+      }
+    },
+    "checks": {
+      "cases": {
+        "stroop": {
+          "stroop": {
+            "title": "Stroop, 1935 : 74,3 % de plus",
+            "setting": "Les valeurs de départ de la page.",
+            "reads": "L’augmentation d’après les moyennes de Stroop lui-même, 63,3 et 110,3 secondes pour 100 couleurs.",
+            "why": "Vérifie que les barres de l’astuce montrent ses nombres. Cela n’a rien à voir avec le modèle."
+          },
+          "wrong": {
+            "title": "La couleur seule, faible : 11,85 % d’erreurs",
+            "setting": "Ni traction ni attention au mot, traction de la couleur 0,1, 10 pas jusqu’à chaque barrière.",
+            "reads": "Deux joueurs avec 10 pièces chacun et une pièce qui tombe pour l’un à 55 % : voilà combien de fois il est quand même ruiné le premier.",
+            "why": "Vérifie la marche, pas à pas, par une formule bien plus ancienne que le modèle."
+          },
+          "time": {
+            "title": "La couleur seule : 673 ms en moyenne",
+            "setting": "Ni traction ni attention au mot, sinon les valeurs de départ de la page.",
+            "reads": "Le chemin parcouru divisé par le chemin moyen par pas, plus 300 ms pour voir et appuyer.",
+            "why": "Vérifie les temps du modèle, pas seulement ses erreurs.",
+            "step": "À la fin, la marche est à +15 ou −15, en moyenne à 15·(1 − 2F). Un pas apporte en moyenne 0,2. Équation de Wald : la fin moyenne est le nombre moyen de pas fois cette valeur. Bonnes et mauvaises réponses durent ici en moyenne aussi longtemps."
+          },
+          "turn": {
+            "title": "Le mot mène pendant 55 ms",
+            "setting": "Les valeurs de départ de la page.",
+            "reads": "L’instant où les deux tractions s’annulent quand le mot est en conflit.",
+            "why": "Vérifie le point le plus bas du chemin moyen. Le modèle avance par pas de 5 ms et le trouve donc à 60 ms.",
+            "step": "Des équations 3 et 4 de la source : w·0,3 = (1 − w)·0,2, donc w = 0,4. La part tombe de 0,8 à 0,4 en 80 ms fois ln 2."
+          },
+          "delay": {
+            "title": "La règle simple : 192 ms de retard",
+            "setting": "Les valeurs de départ de la page, mais avec la plus grande prudence, 25 pas.",
+            "reads": "Deux fois la poussée du mot, divisée par le rythme de la couleur.",
+            "why": "Vérifie de quoi dépend le retard. Le modèle donne 197 ms ; le reste vient des pas de 5 ms et des quelques erreurs.",
+            "step": "Sommée sur tout le temps, la part w donne l’aire w₀·T. Le mot pousse en avant ou en arrière de v_W fois cette aire, la différence est le double. La couleur la rattrape avec v_F."
+          }
+        }
+      },
+      "symbols": {
+        "stroop_w0": "cette part au début",
+        "stroop_T": "temps où la part tombe à 37 %",
+        "stroop_vW": "traction du mot",
+        "stroop_vF": "traction de la couleur",
+        "stroop_p": "probabilité d’un pas vers le haut",
+        "stroop_turn": "durée où un mot en conflit tire plus que la couleur",
+        "stroop_D": "retard dû à un mot en conflit au lieu d’un mot assorti",
+        "stroop_F": "part de mauvaises réponses",
+        "stroop_q": "probabilité d’un pas vers le bas",
+        "stroop_M": "pas jusqu’à une barrière",
+        "stroop_Z": "augmentation du temps",
+        "stroop_tW": "100 couleurs sur des mots en conflit",
+        "stroop_tQ": "100 couleurs sur des carrés",
+        "stroop_tbar": "temps de réponse moyen",
+        "stroop_t0": "temps pour voir et appuyer",
+        "stroop_dt": "durée d’un pas"
+      }
+    }
+  }
+}

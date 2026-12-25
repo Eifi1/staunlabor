@@ -9,7 +9,7 @@ go into the lines the engine uses for those crickets, so their cases are held wi
 two to three in a hundred; Fulton's for Riley's cricket sums up the data its line was drawn from.
 
 There is no time loop: the page draws the browser port (``simulate/cricket.ts``), held to this engine by
-``engine-cases.json``; what is measured here is the engine's :func:`figures`.
+``simulate/cases``; what is measured here is the engine's :func:`figures`.
 """
 
 from __future__ import annotations

@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "footbridge": {
+      "at": {
+        "bridge": "Egy gyaloghíd felülről. Oldalra ki tud lengeni, és aki átmegy rajta, minden lépéssel kicsit balra vagy jobbra löki. A mintája a londoni Millennium Bridge: amikor 2000. június 10-én rengetegen mentek át az új hídon, annyira kilengett, hogy két nappal később lezárták.",
+        "page": "Engedjen át több vagy kevesebb embert. Egy bizonyos létszámig szinte semmi sem történik. Ha még néhányan jönnek, olyan kilengés nő, amelyet senki sem akar."
+      },
+      "view_bridge": "A híd felülről az emberekkel, oldalra kitérve, mellette egy számlap mindenki lépésével",
+      "view_chart": "Időbeli lefolyás: fent a létszám, lent a híd kilengése",
+      "view_steady": "A megmaradó kilengés a létszám függvényében két csillapításra: a kritikus számig nulla, utána gyorsan nő",
+      "scene": {
+        "now": "{{n}} ember, kilengés {{mm}} mm mindkét oldalra",
+        "push": "most arra lök",
+        "along": "a kilengéssel",
+        "against": "ellene"
+      },
+      "chart": {
+        "people": "emberek",
+        "sway": "kilengés (mm)",
+        "time": "idő (perc)",
+        "caption": "Fent a létszám, szaggatottan a modell kritikus száma, ha belefér a képbe. Lent, hogy mennyire leng ki a híd mindkét oldalra.",
+        "remains": "megmaradó kilengés (mm)",
+        "remains_caption": "Ennyire leng ki végül a híd a modellben nagy tömeg alatt: 0,75 % csillapítással (folytonos vonal) 149 embertől, 1 %-kal (szaggatott) csak 198-tól."
+      },
+      "play": {
+        "title": "Hány embert bír nyugodtan?",
+        "hint": "Állítsa be a létszámot. Percekbe telik, míg egy kilengés nagyra nő; a „+1 perc” egyet előreszámol. A kísérlet 100 emberrel indul a nyugvó hídon, és percenként tízet enged fel, 200-ig.",
+        "caption": "A híd északi nyílása felülről, erősen megrövidítve; a kilengés tízszeresre nagyítva. Szaggatottan: jelenleg eddig leng. A számlapon minden pont egy ember; felül az van, aki pontosan a kilengéssel együtt lök. A sáv az átlagukat mutatja, és a peremig ér, ha mindenki egyszerre lök.",
+        "people": "Emberek a hídon",
+        "people_hint": "Mind a 81 m hosszú északi nyíláson.",
+        "test": "Kísérlet: percenként 10-zel több",
+        "minute": "+1 perc",
+        "others": "Mások",
+        "damping": "Csillapítás",
+        "damping_hint": "Annak a csillapításnak a százalékában, amelynél a híd már egyáltalán nem lengene ide-oda. 2000-ben 0,6–0,8 %-ot mértek.",
+        "spread": "A lépésritmusok szórása",
+        "spread_hint": "Mennyire szóródnak az emberek ritmusai a hídé körül (szórás).",
+        "sway": "Kilengés most, mindkét oldalra",
+        "shake": "Legnagyobb gyorsulás, a nehézségi gyorsulás ezredeiben",
+        "together": "Egyszerre lépnek (100 %: mindenki)",
+        "carried": "Akiket ekkora kilengés magával visz",
+        "least": "A modellben a kilengés ennyi embertől nő",
+        "steady": "Megmaradó kilengés, nagy tömeg",
+        "arup": "Határ a mérnökök képlete szerint",
+        "status": {
+          "quiet": "{{n}} ember. Nagy tömegnél a kilengés ebben a modellben csak {{least}} embertől nő magától. A véletlen kicsit meglöki a hidat, sok nem lesz belőle.",
+          "calming": "{{n}} ember, kevesebb, mint az a {{least}}, amelytől a kilengés ebben a modellben magától nő. Nagy tömegnél most elhal.",
+          "growing": "{{n}} ember: ebben a modellben {{least}} embertől a kilengés magától nő. Nagy tömegnél a kicsi {{min}} percenként 2,7-szeresére nő, és végül {{mm}} mm marad mindkét oldalra."
+        }
+      },
+      "sweet": {
+        "trick": "Nem egy erős lökés a hibás, hanem egy számla, amely átbillen. A csillapítás minden kilengéstől elveszi az energiája rögzített hányadát. Közben a kilengés arra készteti az embereket, hogy kicsit vele együtt lökjenek, annál inkább, minél erősebb. A nyereség tehát szintén rögzített hányad, de a létszámmal nő. Amíg a veszteség nagyobb, a híd megnyugszik. Ha a nyereség a nagyobb, a legkisebb véletlenből is nagy kilengés lesz.",
+        "cause": "Miért löknek együtt az emberek a híddal? Sokáig az volt a válasz, hogy egyszerre kezdenek lépni, és így számol ennek az oldalnak a modellje is. Újabb munkák ezt vitatják. Aki kilengő talajon egyensúlyoz, átlagosan már vele együtt lök, akkor is, ha mindenki a maga ritmusában megy. Az egyszerre lépés akkor következmény volna, nem ok. A veszteség és a nyereség számlája mindkét esetben ugyanaz.",
+        "cure": "Nem akarták korlátozni a létszámot, ezért a csillapítást növelték; a modellben kétszeres csillapítás kétszer annyi embert bír. A kritikus csillapítás több mint 20 %-ára terveztek csillapítókat. A lezárás után mintegy húsz hónappal a híd újra megnyílt. Egy tornyot is meg lehet így nyugtatni:"
+      },
+      "model": {
+        "intro": "A híd északi nyílását számoljuk, ahogyan 2000-ben volt, egy modell szerint, amelyet Steven Strogatz és négy kollégája 2005-ben tett közzé. Két része van: egy híd, amely lengeni tud, és emberek, akiknek a lépését a kilengés eltolhatja. A második részt maguk a szerzők is sokkal feltételesebbnek mondják az elsőnél.",
+        "bridge": "A híd egyetlen tömegként leng: balra a tehetetlenség, a csillapítás és a visszahúzó erő, jobbra az összes oldalirányú lökés összege. Ha az emberek összevissza lépnek, a lökések szinte kioltják egymást.",
+        "numbers": "Az északi nyílás úgy viselkedik, mint 113 tonna, amely másodpercenként 1,03-szor leng, a kritikus csillapítás 0,75 %-ával. Mindenki felváltva balra és jobbra lök, legfeljebb 30 N erővel; ennyi nagyjából 3 kg súlya.",
+        "walker": "Mindenkinek saját ritmusa van. A kilengés úgy gyorsítja vagy lassítja a lépését, hogy a lökése a híd ütemébe kerüljön, annál erősebben, minél messzebb leng. Az emberek nem figyelnek egymásra; csak a híd köti össze őket.",
+        "fitted": "A C = 16 értéket senki sem mérte meg. A szerzők úgy választották, hogy a modelljük illeszkedjen egy hídon végzett kísérlethez. Hogy a kritikus szám közel esik a megfigyelthez, az tehát semmit sem bizonyít.",
+        "critical": "Ennél a kritikus számnál több ember, és a nagy tömeg lengésbe hozza a hidat. Kétszeres csillapításnál a szám kétszer akkora, és akkor is, ha az emberek ritmusai kétszer annyira szóródnak.",
+        "critical_numbers": "Az északi nyílásra ez 148; 149 embertől a kilengés nő. Egy hídon végzett kísérletben ez körülbelül 165-nél történt. Ott gyorsabban jöttek újabb emberek, mint ahogy a kilengés követni tudta; a szerzők szerint ettől látszik túl nagynak a kritikus szám.",
+        "balance": "Az Arup mérnökei lépések nélkül boldogultak. Meghatározták, milyen erősen lök valaki a híd ütemére: nagyjából 300 N-nal minden méter per másodpercre, amellyel a híd mozog. Ez fordított előjelű csillapításként hat.",
+        "arup": "Ennyi ember, egyenletesen elosztva a nyíláson, éppen kioltja a csillapítást.",
+        "arup_numbers": "Az északi nyílás adataival ez 73, fele annyi, mint a lépések modelljében. A mérnökök óvatosnak nevezik a módszerüket: a kísérletekben a valódi szám nagyobb volt.",
+        "seen": "Egyszerre lépő embereket alig láttak. A modellben 200 ember közül a híd végül tízből kilencet magával visz; egy másik, japán hídon videofelvételek alapján legfeljebb egyötödöt becsültek. Egy 2021-es munka (Belykh és mások) közel 30 híd megfigyeléseit tekinti át, és arra jut: előbb a híd leng ki, és csak azután lépnek az emberek, ha egyáltalán, ütemre.",
+        "metronomes": "Szerkezetek, amelyeket egy mozgó alap közös ütemre hoz:"
+      },
+      "computed": {
+        "loop": "A hidat és az embereket együtt számoljuk előre, legfeljebb 0,04 másodperces lépésekben (Runge–Kutta, negyedrend). Mindenkinek a ritmusát és első lépését kisorsoljuk, a ritmusokat a hídé körüli haranggörbe szerint.",
+        "steady": "A nagy tömegnél végül megmaradó kilengés ezt az egyenletet teljesíti. Jobbra az áll, mennyire jól hajtják még az emberek a hidat, amikor már A-val leng, egy parányi kilengéshez képest: annál kevésbé, minél messzebb. 160 embernél 31 mm marad, 200-nál 66 mm.",
+        "growth": "Egy kis kilengés 1/λ idő alatt 2,7-szeresére nő. Alig a kritikus szám fölött ez sokáig tart: 160 embernél 4,6 perc, 200-nál 1,1 perc.",
+        "chance": "Egy kisorsolt tömeg nem követi ezt pontosan. A kísérletben ennek az oldalnak az első tömege 150 emberig 7 mm alatt marad, és a végén, 200-nál 5 cm-t leng; egy másik ugyanennyi idő alatt nem jut 5 mm fölé. Attól függ, ki csatlakozik és mikor.",
+        "left_out": "Kihagytuk, hogy kilengő talajon az emberek szélesebb terpeszben járnak és erősebben löknek; ettől a kilengés gyorsabban nőne. Azt is kihagytuk, hogy megállnak, ha már sok. Nagyon sok embernél a modell túlzásba esik: 300-nál 119 mm marad, míg a megnyitás napján legfeljebb nagyjából 70 mm-t láttak, a középső nyílásban, jóval több emberrel. Hiányoznak a híd többi lengései és nyílásai is, meg az, hogy ki hol jár a hídon."
+      },
+      "symbols": {
+        "X": "a híd oldalirányú kitérése",
+        "M": "tömeg, amellyel a híd leng",
+        "B": "a híd csillapítása",
+        "K": "a híd merevsége",
+        "G": "egy ember legnagyobb oldalirányú lökése",
+        "N": "az emberek száma",
+        "Theta": "az i-edik ember helye a lépésében",
+        "Omegai": "az i-edik ember saját ritmusa",
+        "C": "mennyire tolja el a kilengés a lépést, 16/(m·s)",
+        "A": "kilengés mindkét oldalra",
+        "Psi": "hely a híd lengésében",
+        "Nc": "az emberek kritikus száma",
+        "zeta": "csillapítás a kritikus hányadaként",
+        "P0": "az emberek hányada ritmusszélességenként, a híd ritmusánál",
+        "sigma": "a ritmusok szórása",
+        "NL": "határ egyenletesen elosztott embereknél",
+        "f": "a híd lengései másodpercenként",
+        "k": "egy ember együttlökése a híd sebességére vetítve, 300 N·s/m",
+        "Omega0": "a híd saját üteme, 6,47 rad/s",
+        "Asteady": "megmaradó kilengés mindkét oldalra",
+        "theta": "hely a lépésben, amelyen összegzünk",
+        "lambda": "egy kis kilengés növekedése",
+        "erfc": "terület a haranggörbe szára alatt (kiegészítő hibafüggvény)"
+      }
+    },
+    "checks": {
+      "cases": {
+        "footbridge": {
+          "beat": {
+            "setting": "100 ember, 0,75 % csillapítás, 0,1 Hz szórású ritmusok.",
+            "title": "A híd üteme",
+            "reads": "Merevség osztva tömeggel, abból gyök: 6,47 rad/s másodpercenként 1,03 lengés.",
+            "why": "Az északi nyílás tömegét és merevségét ellenőrzi. Egy ezrelék megengedett, mert a forrás három számjegyet ad."
+          },
+          "critical": {
+            "setting": "149 ember, 0,75 % csillapítás, 0,1 Hz szórású ritmusok.",
+            "title": "A kritikus szám: 148",
+            "reads": "Eddig a létszámig a híd nagy tömeg alatt nyugodt marad.",
+            "why": "A kritikus szám képletét a szerzők által megadott értéken ellenőrzi. Fél százalék megengedett, mert egészre kerekítik; itt 148,2."
+          },
+          "onset": {
+            "setting": "164 ember, 0,75 % csillapítás, 0,1 Hz szórású ritmusok.",
+            "title": "Tizenhattal több: 200 másodperc",
+            "reads": "164 embernél ennyi idő kell, míg egy kis kilengés 2,7-szeresére nő.",
+            "why": "Azt ellenőrzi, milyen lassan nő a kilengés alig a kritikus szám fölött. 5 % megengedett: a forrás szabálya pontosan a kritikus számnál érvényes, és kerekített; az oldal 206 másodpercet számol."
+          },
+          "steady": {
+            "setting": "200 ember, 0,75 % csillapítás, 0,1 Hz szórású ritmusok.",
+            "title": "Ami 200 embernél marad: 66 mm",
+            "reads": "A mindkét oldalra megmaradó kilengés, ugyanabból az egyenletből más úton számolva.",
+            "why": "Azt ellenőrzi, mennyire leng ki végül a híd a modellben. Egy milliomod megengedett; mindkét út véges sok tagot összegez.",
+            "step": "A haranggörbét beírjuk a forrás egyenletébe. A cos²θ = (1 + cos 2θ)/2 és sin²θ = (1 − cos 2θ)/2 azonossággal az integrál két Bessel-függvénnyé válik, s pedig az N_c/N = 0,741 arányból következik."
+          },
+          "arup": {
+            "setting": "100 ember, 0,75 % csillapítás, 0,1 Hz szórású ritmusok.",
+            "title": "A mérnökök határa: 73",
+            "reads": "Ennyi egyenletesen elosztott ember oltja ki az északi nyílás csillapítását.",
+            "why": "A második, független képletet ellenőrzi, amely semmit sem tesz fel a lépésekről.",
+            "step": "A képlet és a k = 300 N·s/m Dallard és társai munkájában áll; az északi nyílás tömege, üteme és csillapítása Strogatz és társai adataiból származik."
+          },
+          "swing": {
+            "setting": "160 ember, 0,75 % csillapítás, 0,1 Hz szórású ritmusok.",
+            "title": "20 mm kilengés: nagyjából 80 milli-g",
+            "reads": "Egy mindkét oldalra 20 mm-t lengő híd legnagyobb gyorsulása, a nehézségi gyorsulás ezredeiben.",
+            "why": "A kilengés gyorsulásra való átszámítását a kísérlet leállítása előtti legnagyobb értéken ellenőrzi. 10 % megengedett, mert a forrás 20 mm-re kerekít: 80 milli-g 18,7 mm volna."
+          }
+        }
+      },
+      "symbols": {
+        "footbridge_Omega0": "a híd saját üteme, 6,47 rad/s",
+        "footbridge_K": "a híd merevsége",
+        "footbridge_M": "tömeg, amellyel a híd leng",
+        "footbridge_Nc": "az emberek kritikus száma",
+        "footbridge_zeta": "csillapítás a kritikus hányadaként",
+        "footbridge_sigma": "a ritmusok szórása",
+        "footbridge_G": "egy ember legnagyobb oldalirányú lökése",
+        "footbridge_C": "mennyire tolja el a kilengés a lépést, 16/(m·s)",
+        "footbridge_N": "az emberek száma",
+        "footbridge_A": "kilengés mindkét oldalra",
+        "footbridge_NL": "határ egyenletesen elosztott embereknél",
+        "footbridge_f": "a híd lengései másodpercenként",
+        "footbridge_k": "egy ember együttlökése a híd sebességére vetítve, 300 N·s/m",
+        "footbridge_T": "idő, amely alatt a kilengés 2,7-szeresére nő",
+        "footbridge_s": "a kilengés mértéke, (C·A/2σ)²",
+        "footbridge_I": "módosított Bessel-függvények, sorként összegezve",
+        "footbridge_a": "a híd legnagyobb gyorsulása"
+      }
+    }
+  }
+}

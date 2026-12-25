@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "elephant": {
+      "view": "L’éléphant vu de côté, soufflant vers le haut par sa trompe, avec le ballon en l’air au-dessus",
+      "at": {
+        "blow": "Un éléphant se tient là, la trompe levée, et souffle un courant d’air régulier droit vers le haut. À côté de lui est posé un ballon gonflable d’environ 15 cm de diamètre.",
+        "float": "Posez le ballon au bout de la trompe : il décolle, s’élève d’une largeur de main et reste là, en oscillant un peu. Donnez-lui une petite poussée, et il revient."
+      },
+      "play": {
+        "title": "Au bout de la trompe",
+        "hint": "Le ballon repose sur la trompe jusqu’à ce que l’air le soulève. Changez l’air, inclinez la trompe ou poussez le ballon, et regardez où l’air le maintient, et quand il ne le peut plus.",
+        "hint_auto": "La trompe s’incline de plus en plus, jusqu’à ce que l’air ne puisse plus retenir le ballon ; le ballon est alors reposé sur la trompe.",
+        "push_left": "Pousser à gauche",
+        "push_right": "Pousser à droite",
+        "air": "Air sortant de la trompe",
+        "air_hint": "{{flow}} m³ d’air par heure à travers la trompe",
+        "tilt": "Inclinaison de la trompe",
+        "tilt_hint": "La trompe de l’exposition ne s’incline pas ; ici, elle le fait, pour trouver où le ballon tombe.",
+        "auto": "Automatique : incliner jusqu’à la chute",
+        "auto_hint": "Incline la trompe de {{rate}}° par seconde à partir de la verticale jusqu’à ce que le ballon tombe hors du jet d’air, puis le repose.",
+        "height": "Centre du ballon au-dessus de la trompe",
+        "air_at_ball": "Air au niveau du ballon",
+        "off_axis": "Écart à l’axe du jet",
+        "falls_at": "Stable jusqu’à une inclinaison de",
+        "resting": "Sur la trompe : l’air ne peut pas le soulever",
+        "floating": "Flotte",
+        "fallen": "Tombé hors du jet d’air"
+      },
+      "change": {
+        "title": "Modifier l’exposition",
+        "hint": "Les vraies valeurs de l’exposition ne sont pas publiées ; celles-ci correspondent à ce que voit un visiteur : une trompe d’environ 10 cm de diamètre et un ballon d’environ 15 cm, qui flotte à quelque 30 cm de hauteur. Une modification agit aussitôt, sur le ballon en l’air.",
+        "opening": "Ouverture de la trompe",
+        "diameter": "Diamètre du ballon",
+        "mass": "Masse du ballon",
+        "coanda": "Aspiration latérale (modèle)",
+        "coanda_hint": "Le seul nombre supposé du modèle : la part de l’aspiration de l’air qui agit latéralement. Environ 1, c’est ce que donne la forme d’une sphère ; à 0, rien ne retient le ballon dans le jet."
+      },
+      "model": {
+        "intro": "Trois choses agissent sur le ballon : l’air qui le pousse vers le haut, l’air qui l’attire dans le jet, et son poids diminué de la poussée d’Archimède de l’air qu’il déplace.",
+        "jet": "L’air sort de la trompe en un jet qui s’élargit en montant : plus rapide sur son axe, plus lent vers son bord, et environ 12 cm plus large à chaque mètre.",
+        "momentum": "Ce que le jet emporte vers le haut, sa quantité de mouvement, reste ce que la trompe y a mis. En s’élargissant, le jet ralentit donc : la même poussée, répartie plus largement.",
+        "lift": "Le ballon ressent l’air qu’il couvre : la traînée d’une sphère, calculée avec la vitesse de l’air moyennée sur la section du ballon.",
+        "weight": "Vers le bas tire le poids, diminué du poids de l’air que le ballon déplace, ce qui, pour un ballon gonflable, n’est pas rien.",
+        "balance": "Le ballon flotte là où la poussée de l’air vaut exactement cela.",
+        "side": "Hors de l’axe, l’air s’écoule plus vite le long du côté le plus proche du centre, et un air plus rapide presse moins (Bernoulli) : le ballon est ramené vers le centre. La part de cet effet qui agit latéralement est le seul nombre supposé du modèle.",
+        "tilt": "Trompe inclinée, le poids se partage en deux : le long du jet, il est porté par la poussée ; en travers, par l’aspiration. Le ballon s’affaisse vers le côté bas jusqu’à ce que les deux s’équilibrent, ou tombe dès que l’aspiration n’y suffit plus."
+      },
+      "symbols": {
+        "u": "la vitesse de l’air",
+        "r": "la distance à l’axe du jet",
+        "s": "la distance depuis la trompe, le long de l’axe",
+        "b": "la largeur du jet",
+        "uc": "la vitesse sur l’axe",
+        "u0": "la vitesse de l’air à la sortie de la trompe",
+        "d": "l’ouverture de la trompe",
+        "k": "la rapidité avec laquelle le jet s’élargit",
+        "rho": "la masse volumique de l’air",
+        "cd": "le coefficient de traînée d’une sphère",
+        "f": "la poussée de l’air",
+        "area": "la section du ballon",
+        "m": "la masse du ballon",
+        "v": "le volume du ballon",
+        "g": "l’accélération de la pesanteur",
+        "cb": "la part de l’aspiration qui agit latéralement",
+        "phi": "la direction d’un point de la section, comptée depuis le côté le plus proche de l’axe",
+        "beta": "l’inclinaison de la trompe",
+        "fs": "l’attraction latérale",
+        "w": "la vitesse de l’air par rapport au ballon",
+        "p": "la position du ballon",
+        "mean": "la vitesse de l’air au niveau du ballon, moyennée sur sa section",
+        "a": "l’axe du jet",
+        "n": "en travers de l’axe, vers son côté bas",
+        "y": "droit vers le haut"
+      },
+      "computed": {
+        "system": "Quatre équations différentielles, la position et la vitesse du ballon à l’horizontale et à la verticale, résolues par la méthode de Runge–Kutta d’ordre quatre toutes les 2 ms. Les intégrales sur la section du ballon sont des sommes sur 288 points, les mêmes dans les valeurs et dans votre navigateur, si bien que le ballon s’immobilise exactement là où les valeurs l’indiquent.",
+        "inertia": "la masse du ballon, plus la moitié de la masse de l’air qu’il déplace, qui doit se déplacer avec lui"
+      },
+      "sweet": {
+        "height": "Pourquoi il reste à sa hauteur : plus haut, le jet est plus large que le ballon, qui en capte donc moins et descend ; plus bas, il en capte plus et monte. Il flotte là où la poussée croise son poids, à {{height}} cm au-dessus de la trompe, et oscille autour de ce point {{bob}} fois par seconde, tandis que l’air l’amortit.",
+        "middle": "Pourquoi il reste au milieu : écarté sur le côté, le ballon est ramené par l’air plus rapide de son côté intérieur, d’autant plus fort qu’il s’écarte, jusqu’à environ {{offset}} cm de l’axe. Au-delà, il quitte le jet.",
+        "rise": "De la trompe à sa hauteur : le ballon monte au-delà, revient et se stabilise, l’oscillation s’éteignant comme celle d’un ressort amorti. La courbe est la simulation du moteur de calcul pour le montage à l’écran, celle que la page joue plus haut.",
+        "tilt": "Jusqu’où la trompe peut s’incliner : jusqu’à {{limit}}°. Avant cela, le ballon pend plus bas et vers le côté bas. Au-delà, il ne tombe pas tout de suite : il se met à osciller, le long du jet et en travers, un peu plus à chaque fois, jusqu’à tomber. Cela prend du temps, et une trompe inclinée vite, comme en mode automatique, va plus loin avant que le ballon tombe.",
+        "lift_off": "L’air doit d’abord être assez rapide pour décoller le ballon de la trompe : à partir de {{speed}} m/s.",
+        "buoyancy": "Un ballon gonflable déplace une quantité d’air qui pèse {{share}} % de son propre poids : autant que le jet n’a pas à porter.",
+        "assumed": "Ce qui est supposé : la forme du jet juste à la sortie de la trompe (un vrai jet garde toute sa vitesse sur l’axe sur les premiers diamètres), un coefficient de traînée de 0.47 pour un ballon lisse, et la part latérale de l’aspiration. Les valeurs sont celles du modèle, pas celles de l’exposition au centimètre près.",
+        "none": "Ce ballon ne flotte pas : l’air ne le décolle de la trompe qu’à partir de {{speed}} m/s."
+      },
+      "chart": {
+        "lift": "Poussée de l’air",
+        "weight": "Poids moins poussée d’Archimède",
+        "height": "Centre du ballon au-dessus de la trompe",
+        "side": "Attraction vers l’axe",
+        "offset": "Écart à l’axe",
+        "tilt": "Inclinaison de la trompe",
+        "sag": "Écart du ballon à l’axe",
+        "sink": "Hauteur du ballon au-dessus de la trompe",
+        "force": "Force",
+        "time": "Temps"
+      },
+      "figures": {
+        "height": "Flotte à",
+        "lift_off": "Décolle à partir de",
+        "air": "Air au niveau du ballon",
+        "limit": "Stable jusqu’à une inclinaison de",
+        "bob": "Oscille",
+        "flow": "Air à travers la trompe"
+      }
+    },
+    "checks": {
+      "cases": {
+        "elephant": {
+          "momentum_flux": {
+            "title": "Le jet garde sa quantité de mouvement",
+            "setting": "L’éléphant de la page : 14,5 m/s par une trompe de 10 cm ; relevé à la hauteur où flotte le ballon.",
+            "reads": "Un jet libre s’élargit et ralentit, mais la quantité de mouvement qu’il emporte vers le haut chaque seconde, ∫2πr·ρ·u² dr, reste celle que l’ouverture y met : ρ·U₀²·πD²/4.",
+            "why": "Vérifie le jet dont la page tire la poussée et l’aspiration : 1,98 N à l’ouverture, autant 36 cm plus haut.",
+            "step": "La source montre que le flux de quantité de mouvement d’un jet rond ne change pas avec la hauteur. À l’ouverture, l’air s’écoule uniformément à U₀ à travers la surface πD²/4 ; plus haut, le jet a le profil de la page, u_c·e^(−r²/b²), ici sommé anneau par anneau."
+          },
+          "lift_off": {
+            "title": "À partir de quel courant d’air le ballon décolle",
+            "setting": "Comme ci-dessus ; le ballon repose sur le bord de la trompe.",
+            "reads": "Le ballon décolle dès que la traînée ½·ρ·⟨u²⟩·c_d·A dépasse son poids diminué de la poussée d’Archimède. ⟨u²⟩ est la moyenne sur sa section, ici intégrée sous forme fermée ; elle croît avec U₀².",
+            "why": "Vérifie le chiffre « Décolle à partir de » de la page : 12,07 m/s. La page somme la section en 288 points, ici elle est intégrée exactement ; les deux diffèrent de 5 · 10⁻⁴.",
+            "step": "La première source donne la quantité de mouvement conservée, dont la page tire la vitesse sur l’axe, u_c = U₀·D/(√2·b), pour la largeur b = D/√2 + s/(√2·6). Moyenné sur un disque de rayon r, cela donne ⟨u²⟩ = u_c²·b²/(2r²)·(1 − e^(−2r²/b²)). Les autres sources donnent la traînée, avec c_d = 0,47 pour une sphère, et la poussée d’Archimède."
+          },
+          "float_balance": {
+            "title": "Où le ballon flotte",
+            "setting": "Comme ci-dessus ; le ballon laissé à lui-même depuis le bord pendant 20 s.",
+            "reads": "Le ballon s’immobilise là où la traînée porte son poids diminué de la poussée d’Archimède : là où l’air au niveau du ballon va à u = √(2(m − ρV)g/(ρ·c_d·A)).",
+            "why": "Vérifie la boucle des pas de temps de la page : elle fait flotter le ballon là où l’air à son niveau va à 7,407 m/s, comme demandé. Après 20 s, l’oscillation s’est éteinte à 10⁻¹¹ près."
+          }
+        }
+      },
+      "symbols": {
+        "m_flux": "quantité de mouvement que le jet emporte vers le haut chaque seconde",
+        "r_jet": "distance à l’axe du jet",
+        "u_jet": "vitesse de l’air dans le jet",
+        "U0_jet": "vitesse de l’air à l’ouverture",
+        "opening_d": "diamètre de l’ouverture de la trompe",
+        "uc_jet": "vitesse de l’air sur l’axe du jet",
+        "b_jet": "largeur du jet",
+        "cd": "coefficient de traînée d’une sphère, 0,47",
+        "A_ball": "section du ballon",
+        "u2_mean": "moyenne de u² sur la section du ballon",
+        "m_ball": "masse du ballon",
+        "V_ball": "volume du ballon",
+        "s_jet": "hauteur du centre du ballon au-dessus de l’ouverture",
+        "B_decay": "constante de décroissance du jet rond, ici 6",
+        "u_ball": "vitesse de l’air au niveau du ballon",
+        "elephant_rho_air": "masse volumique de l’air"
+      }
+    }
+  }
+}

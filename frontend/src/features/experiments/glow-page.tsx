@@ -7,6 +7,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/glow";
 import { ExhibitFrame } from "./exhibit-frame";
 import { GlowComputed, GlowModel, GlowTrick } from "./glow-sections";
 import { CurveView, SceneView } from "./glow-views";
@@ -52,6 +53,7 @@ export function GlowPage() {
   return (
     <ExhibitFrame
       exhibit="glow"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.glow.at.body")}</p>

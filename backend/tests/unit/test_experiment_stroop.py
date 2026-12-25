@@ -4,16 +4,15 @@ crowd of drawn walks and the rule of thumb; the refusals; the checks."""
 
 from __future__ import annotations
 
-import json
 import math
 from collections import Counter
 from dataclasses import replace
-from pathlib import Path
 
 import pytest
 
 from staunlabor.domain.checks import results
 from staunlabor.domain.experiments import stroop_effect as e
+from tests.unit.written_files import words_of
 
 #: Stroop 1935: the students of his experiment 1 (reading) and of his experiment 2 (naming).
 READERS = 70
@@ -27,8 +26,7 @@ def test_stroops_own_numbers_are_the_pages() -> None:
     assert pytest.approx(47.0) == e.CLASH_S - e.SQUARES_S
     assert f"{e.increase_pct():.0f}" == "74"
     assert e.READING_MORE_S == 2.3
-    path = Path(__file__).parents[3] / "frontend/src/shared/i18n/locales/en.json"
-    numbers = json.loads(path.read_text(encoding="utf-8"))["experiments"]["stroop"]["sweet"]["numbers"]
+    numbers = words_of("en")["experiments"]["stroop"]["sweet"]["numbers"]
     assert f"{NAMERS} students took {e.SQUARES_S} seconds" in numbers
     assert f"with {READERS} students the colour hardly disturbed the reading: {e.READING_MORE_S} seconds" in numbers
     # A colour every 0.63 s, and every 1.10 s as the print of another word.

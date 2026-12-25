@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "radon": {
+      "at": {
+        "stone": "Nella roccia c’è dappertutto un po’ di uranio. Decade, ma non in un colpo solo: in quattordici passi diventa piombo. Alcuni durano migliaia di anni, altri minuti. Tutte le tappe di questo cammino restano nella pietra, tranne una: il radon è un gas.",
+        "cellar": "Il gas s’infila in cantina dalle fessure del suolo e lì continua a decadere. Regolate quanto ne arriva e quanta aria si ricambia, aprite la finestra e lasciate passare i giorni.",
+        "official": "L’Ufficio federale della sanità pubblica (UFSP) scrive: «In Svizzera il radon causa ogni anno 200-300 vittime ed è, dopo il fumo, la causa principale del cancro ai polmoni.» Questa pagina mostra un modello e non misura nessuna casa. Mappa del radon, servizi di misurazione e consulenza:"
+      },
+      "view_scene": "Una casa in sezione: nel suolo le tappe dall’uranio al radio, il radon che sale in cantina da una fessura; a sinistra quanto spesso decade ogni tappa nell’aria della cantina",
+      "view_course": "Il radon in cantina negli ultimi dieci giorni",
+      "view_trick": "Il valore finale del radon secondo i ricambi d’aria, entrambi gli assi di dieci in dieci volte",
+      "scene": {
+        "level": "radon in cantina",
+        "ground": "nella roccia",
+        "gas": "Rn-222, un gas",
+        "bars": "Decadimenti al secondo in 1 m³ d’aria",
+        "stone": {
+          "0": "4,5 mld di anni",
+          "1": "24 giorni",
+          "2": "1,2 minuti",
+          "3": "246 000 anni",
+          "4": "75 000 anni",
+          "5": "1600 anni"
+        },
+        "air": {
+          "0": "3,8 giorni",
+          "1": "3,1 minuti",
+          "2": "27 minuti",
+          "3": "20 minuti",
+          "4": "0,16 ms"
+        }
+      },
+      "chart": {
+        "axis": "giorni",
+        "reference": "livello di riferimento svizzero, una media annua",
+        "caption": "Il radon degli ultimi dieci giorni, in Bq/m³. Punteggiato: il valore verso cui va."
+      },
+      "trick": {
+        "level": "valore finale, Bq/m³",
+        "axis": "ricambi d’aria all’ora",
+        "even": "arieggiare toglie quanto il decadimento",
+        "sealed": "← a tenuta",
+        "caption": "Dove si ferma il radon nella cantina di questa pagina, secondo i ricambi d’aria; entrambi gli assi vanno di dieci in dieci volte. Punteggiato: se il radon non decadesse. Linea orizzontale: il livello di riferimento, 300 Bq/m³ come media annua."
+      },
+      "play": {
+        "title": "Una cantina in sezione",
+        "hint": "Lasciate passare i giorni: il radon si accumula finché ne sparisce tanto quanto ne arriva. Arieggiate per un’ora. Oppure non ricambiate affatto l’aria e aspettate un mese.",
+        "month": "+30 giorni",
+        "open": "Aria per 1 h",
+        "inflow": "Radon da suolo e pareti",
+        "inflow_hint": "Un becquerel (Bq) è un decadimento al secondo. Il cursore dice di quanti Bq/m³ sale il valore in un’ora. 46 è il valore di una casa modello dell’UNSCEAR, il comitato delle Nazioni Unite sulle radiazioni; 87 quello di una casa in muratura in Finlandia. Entrambi comprendono anche il poco radon che viene dall’acqua del rubinetto.",
+        "air": "Ricambi d’aria",
+        "air_unit": "all’ora",
+        "air_hint": "Quante volte in un’ora tutta l’aria della cantina si scambia con aria esterna, anche dalle fessure. Tutto a sinistra, mai. Lo 0,1 iniziale è una nostra scelta per una cantina ben chiusa. Quando si arieggia la pagina conta 10.",
+        "caption": "In basso le tappe dall’uranio al radio e quanto ci vuole perché ne decada la metà. Un punto in cantina vale 10 Bq/m³ di radon; la pagina non disegna più di 300 punti. A sinistra ciò che decade nell’aria della cantina.",
+        "radon_tile": "Radon ora",
+        "final_tile": "Valore finale con questi ricambi",
+        "decays_tile": "Decadimenti al secondo e m³, tutti e cinque",
+        "atoms_tile": "Atomi di radon in 1 m³",
+        "million": "milioni",
+        "here_tile": "Decade in cantina invece di uscire",
+        "half_tile": "Metà strada verso il valore finale",
+        "status": {
+          "rising": "Dopo {{days}} giorni: {{radon}} Bq/m³ di radon. Sale ancora, verso {{final}}.",
+          "falling": "Dopo {{days}} giorni: {{radon}} Bq/m³ di radon. Scende ancora, verso {{final}}.",
+          "settled": "Dopo {{days}} giorni: {{radon}} Bq/m³ di radon, e lì resta. Ne arriva tanto quanto ne sparisce.",
+          "only_decay": "Dopo {{days}} giorni: {{radon}} Bq/m³ di radon. Non arriva niente, non esce niente. Decade soltanto, della metà ogni 3,8 giorni.",
+          "open": "La finestra è spalancata per un’ora: {{radon}} Bq/m³ di radon."
+        }
+      },
+      "model": {
+        "intro": "Il numero dopo il nome conta le particelle nel nucleo dell’atomo. L’uranio-238 espelle un pacchetto di quattro particelle, un nucleo alfa, e poi è torio-234. E così via; a volte vola via solo un elettrone, e allora il numero resta uguale. Alla fine c’è il piombo-206. Quando decade un singolo atomo il modello non lo predice. Come da molti casi nasca una curva liscia lo mostra «Decadimento con i dadi».",
+        "activity": "L’attività dice quanto spesso c’è un decadimento in un insieme di N atomi. Un becquerel (Bq) è un decadimento al secondo. T è il tempo di dimezzamento: dopo di esso ne resta la metà.",
+        "activity_numbers": "300 Bq/m³ vuol dire: in ogni metro cubo d’aria decadono 300 atomi di radon al secondo, in un litro circa uno ogni tre secondi. Per questo bastano 143 milioni di atomi nel metro cubo. Per ognuno di loro ci sono più di 10¹⁷ molecole d’aria.",
+        "balance": "In una roccia antica che non perde niente ogni tappa decade con la stessa frequenza: riceve tanti atomi quanti ne passa avanti. Perciò di quelli che vivono a lungo ce ne sono molti, di quelli che vivono poco, pochi.",
+        "balance_numbers": "Per ogni atomo di radon ce ne sono lì 427 miliardi di uranio. Nel suolo sotto la casa modello dell’UNSCEAR, in ogni chilogrammo decadono 50 atomi di radio al secondo. Un quinto del radon esce dai grani: dieci atomi al secondo.",
+        "cellar": "L’aria della cantina si considera ben mescolata. S arriva da suolo e pareti, v·C_out con l’aria esterna. Se ne va in due modi: con l’aria (v) e per decadimento (λ).",
+        "end": "Qui il radon si ferma: ciò che arriva in un’ora, diviso per la parte che sparisce in un’ora.",
+        "end_numbers": "Per il radon λ = 0,0076 all’ora. Con S = 46 e v = 0,1 la cantina finisce a 437 Bq/m³. Di cento atomi di radon allora 7 decadono in casa, gli altri escono. Con v = 0,5 sono 100 Bq/m³, e solo 1,5 su cento decadono qui.",
+        "children": "Il radon diventa polonio-218, questo piombo-214, questo bismuto-214. Ognuno nasce dal precedente, decade ed esce con l’aria.",
+        "children_numbers": "Dopo il bismuto viene il polonio-214. Dura 0,16 millisecondi e perciò decade con la stessa frequenza. In una cantina senza ricambio d’aria tutti raggiungono il radon, e a ogni decadimento di un atomo di radon se ne aggiungono quattro. Dopo tre ore il bismuto è appena a 93 Bq/m³, il radon a 146. Con un ricambio all’ora una parte esce prima del suo turno, e il bismuto arriva solo al 38 % del radon. Resta il piombo-210, una polvere con un tempo di dimezzamento di 22 anni.",
+        "reference": "In Svizzera dal 2018 vale un livello di riferimento di 300 Bq/m³. Si intende il radon in media su un anno, nei «locali in cui si trattengono regolarmente persone per più ore al giorno» (UFSP). Un singolo valore di questo modello non ne dice niente."
+      },
+      "computed": {
+        "system": "Il modello ha quattro equazioni del primo ordine: una per il radon e tre per i suoi prodotti di decadimento. Ognuna dipende solo dalla precedente.",
+        "solution": "La distanza dal valore finale svanisce al tasso λ + v. Senza ricambi si dimezza ogni 3,82 giorni, con v = 0,1 ogni 6,4 ore.",
+        "chain": "Per un’intera catena Harry Bateman trovò la soluzione nel 1910. Ogni tappa porta una sua parte che si spegne, qui al tasso λ_i + v; sono gli autovalori del sistema. Così ogni istante si calcola direttamente, senza passi nel tempo. Se cambiate qualcosa, il calcolo riparte dall’aria che c’è.",
+        "houses": "Per confronto: per due tipi di case in Finlandia l’UNSCEAR dà 180 e 140 Bq/m³. Con i loro afflussi il modello arriva a 181 e 142. In una cantina in Kazakistan un ventilatore ha fatto scendere il radon da circa 3750 a circa 330 Bq/m³ in una decina di ore. Il modello lì finisce a 381, il 16 % più in alto.",
+        "left_out": "Tralasciato: l’afflusso cambia con il tempo e con il riscaldamento, e un ventilatore può anche aspirare più aria dal suolo. I prodotti di decadimento si depositano su pareti e mobili. Nelle abitazioni stanno perciò tipicamente a 0,4 del loro equilibrio (UNSCEAR), qui, con un ricambio all’ora, a 0,53. Tralasciati anche il radon della serie del torio, rare vie laterali sotto lo 0,03 % e il cammino del radon nel suolo: S è dato."
+      },
+      "sweet": {
+        "gas": "Ecco perché l’aria di una cantina è radioattiva: una tappa del cammino dall’uranio al piombo è un gas, e la metà dura più di 3,8 giorni. Basta per arrivare dal suolo in casa. Il radon della serie del torio ha solo un minuto circa; dal profondo ne arriva poco.",
+        "airing": "In cantina il radon sparisce in due modi: decade, o esce con l’aria. Il decadimento è il più lento. In questo modello un solo ricambio d’aria in cinque giorni e mezzo ne toglie già altrettanto. Del tutto a tenuta, la cantina di questa pagina salirebbe in qualche settimana a 6089 Bq/m³. Se l’aria si ricambia una volta in dieci ore finisce a 437, una volta all’ora a 56.",
+        "hour": "Un’ora di finestra aperta, contata come dieci ricambi, la porta da 437 a 14,6 Bq/m³. Ma dal suolo continua ad arrivare radon: dopo dieci ore abbondanti è di nuovo a 300. Alla lunga conta quanta aria si ricambia in continuazione."
+      },
+      "symbols": {
+        "A": "attività: decadimenti al secondo",
+        "N": "numero di atomi",
+        "lambda": "costante di decadimento: la parte che decade per unità di tempo",
+        "T": "tempo di dimezzamento",
+        "Ni": "atomi di ogni tappa della catena",
+        "lambdai": "costante di decadimento di ogni tappa",
+        "C": "radon nell’aria della cantina",
+        "t": "tempo",
+        "S": "radon da suolo e pareti",
+        "v": "ricambi d’aria all’ora",
+        "Ca": "radon dell’aria esterna, 10 Bq/m³ (UNSCEAR)",
+        "lambdah": "costante di decadimento del radon, 0,0076 all’ora",
+        "Cend": "valore finale",
+        "C0": "radon all’inizio",
+        "Ai": "attività di una tappa nell’aria della cantina",
+        "Aii": "attività della tappa precedente; in testa alla catena C",
+        "li": "costante di decadimento della tappa"
+      }
+    },
+    "checks": {
+      "cases": {
+        "radon": {
+          "house": {
+            "title": "La casa modello dell’UNSCEAR",
+            "setting": "46 Bq/m³ all’ora da suolo e pareti, un ricambio d’aria all’ora, dopo 30 giorni.",
+            "reads": "UNSCEAR: con l’aria esterna arrivano 56 Bq/m³ all’ora, 10 dei quali da fuori. Con un ricambio all’ora ci sono 56 Bq/m³ nell’aria.",
+            "why": "Controlla il valore finale quando l’aria si ricambia bene. Il rapporto tralascia il decadimento del radon, che fa lo 0,75 %."
+          },
+          "finland": {
+            "title": "Una casa in muratura in Finlandia",
+            "setting": "87 Bq/m³ all’ora da suolo e pareti, mezzo ricambio d’aria all’ora, dopo 30 giorni.",
+            "reads": "UNSCEAR: tutto insieme porta 90 Bq/m³ all’ora, 3 dei quali l’aria esterna. Con mezzo ricambio sono 180 Bq/m³.",
+            "why": "Controlla il valore finale con meno ricambio. L’aria esterna della pagina ne porta un po’ di più, il decadimento ne toglie un po’."
+          },
+          "basement": {
+            "title": "Una cantina arieggiata in Kazakistan",
+            "setting": "300 Bq/m³ all’ora, 0,8 ricambi d’aria all’ora, dopo 12 ore.",
+            "reads": "Spotar e altri hanno misurato in un locale interrato mentre girava un ventilatore. I loro ultimi tre punti, tra 9 e 15 ore, stanno intorno a 330 Bq/m³, letti a occhio dalla figura.",
+            "why": "Controlla il modello su un locale vero. Gli autori hanno stimato i 300 dalla stessa serie. La cantina della pagina parte dall’aria esterna; dopo 12 ore non conta più."
+          },
+          "half_life": {
+            "title": "Niente arriva, niente esce",
+            "setting": "Nessun afflusso, nessun ricambio, per 3,8232 giorni. All’inizio aria esterna con 10 Bq/m³.",
+            "reads": "LNHB: il tempo di dimezzamento del radon-222 è 3,8232 giorni. Poi ne resta la metà, 5 Bq/m³.",
+            "why": "Controlla il solo decadimento, senza nient’altro."
+          },
+          "month": {
+            "title": "Dopo un mese è piena",
+            "setting": "46 Bq/m³ all’ora, nessun ricambio d’aria, per 30 giorni.",
+            "reads": "Wikipedia: la formula di Bateman per una coppia, qui radio-226 e radon-222. Il radio fa tanto radon quanto ne porta l’afflusso.",
+            "why": "Controlla la lenta salita: dopo 30 giorni c’è il 99,6 % del valore finale. Il radio stesso in questo tempo quasi non cala.",
+            "step": "Radio di attività S/λ fa S di radon nuovo all’ora. Si aggiunge ciò che resta dopo 30 giorni dei 10 Bq/m³ dell’aria esterna."
+          },
+          "chain": {
+            "title": "Il bismuto è in ritardo",
+            "setting": "46 Bq/m³ all’ora, nessun ricambio d’aria, per 3 ore; si confronta il bismuto-214.",
+            "reads": "Wikipedia: la formula di Bateman per una catena di lunghezza qualsiasi, qui con cinque tappe: radio-226, radon-222, polonio-218, piombo-214, bismuto-214.",
+            "why": "Controlla l’intera catena in piena salita: il radon è a 146 Bq/m³, il bismuto appena a 93.",
+            "step": "Due volte la stessa formula: una per il radon che arriva, con il radio come prima tappa, una per quello dell’aria esterna, con il radon come prima. Insieme danno l’attività del bismuto."
+          }
+        }
+      },
+      "symbols": {
+        "radon_C": "radon nell’aria",
+        "radon_S": "ciò che arriva all’ora, aria esterna compresa",
+        "radon_v": "ricambi d’aria all’ora",
+        "radon_Cm": "radon misurato, da 9 a 15 ore dopo l’accensione",
+        "radon_C0": "radon dell’aria esterna all’inizio, 10 Bq/m³",
+        "radon_t": "tempo",
+        "radon_T": "tempo di dimezzamento del radon-222, 3,8232 giorni",
+        "radon_Si": "afflusso, 46 Bq/m³ all’ora",
+        "radon_l": "costante di decadimento del radon-222, 0,00755 all’ora",
+        "radon_lRa": "costante di decadimento del radio-226",
+        "radon_A5": "attività del bismuto-214",
+        "radon_li": "costanti di decadimento delle cinque tappe, dal radio al bismuto"
+      }
+    }
+  }
+}

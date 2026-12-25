@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "airbag": {
+      "at": {
+        "crash": "Egy autó merev falnak ütközik, mint egy törésteszten. Egy tesztbábu ül benne. Az ütközést harmincszorosan lassítva látja: az autó eleje összegyűrődik, mögötte az utastér ép marad.",
+        "hold": "Ön dönti el, mennyit gyűrődik az autó eleje, mennyire laza az öv, és mi tartja a bábut: öv, öv és légzsák, vagy semmi.",
+        "g": "A fékezés erősségét g-ben adjuk meg. Az 1 g azt jelenti: a sebesség olyan gyorsan változik, mint szabadesésben. 16 g-nél az öv a testsúly 16-szorosával nyom."
+      },
+      "view_scene": "Egy autó tesztbábuval falnak ütközik",
+      "view_speed": "Az autó és a bábu sebessége az időben",
+      "view_g": "Az autó és a bábu fékezése az időben",
+      "view_trick": "A bábu fékezése a gyűrődési út függvényében, övvel, légzsákkal és egyik nélkül sem",
+      "play": {
+        "title": "A falnak, harmincszorosan lassítva",
+        "hint": "Engedje az autót a falnak, és változtassa a gyűrődési utat, az övet és a sebességet. Minden változtatás visszaviszi az elejére.",
+        "caption": "Az autó, az utak és a bábu azonos méretarányban vannak rajzolva, az autó hátulja hiányzik. Alul a két sáv azt mutatja, mennyit haladt az autó és a bábu az érintés óta.",
+        "car": "Autó",
+        "person": "Bábu",
+        "clock": "{{ms}} ms",
+        "kmh": "Sebesség",
+        "kmh_hint": "Ennyivel ütközik az autó a falnak.",
+        "crumple": "Gyűrődési út",
+        "crumple_hint": "Ennyivel lesz rövidebb az autó eleje. Egy 57 km/h-s teszten egy 2025-ös autó körülbelül 45 cm-rel lett rövidebb.",
+        "slack": "Laza öv",
+        "slack_hint": "Ennyit csúszik előre a bábu, mielőtt az öv megtartja. Öv nélkül ez a csúszka nem számít.",
+        "hold": "Mi tartja a bábut",
+        "holds": {
+          "belt": "öv",
+          "bag": "öv és légzsák",
+          "none": "semmi",
+          "belt_note": "Az öv 15 cm-t enged, és közben egyenletesen fékez.",
+          "bag_note": "A légzsák segít megfogni a bábut, ezért az öv többet engedhet. Együtt 25 cm-t használnak ki az utastérből.",
+          "none_note": "A bábu 30,5 cm-t repül a kormányig, és ott 6 cm-en megáll."
+        },
+        "status": {
+          "start": "Az autó a falnak ütközik és lassul. A bábu csak akkor fékeződik, amikor valami megtartja.",
+          "held": "A bábu áll. {{g}} g fékezte, olyan erősen, mintha teljes sebességről {{way}} cm-en állt volna meg.",
+          "none": "A bábu {{u}} km/h-val ütközött a kormánynak, és {{g}} g fékezte, olyan erősen, mintha teljes sebességről {{way}} cm-en állt volna meg."
+        },
+        "person_tile": "A bábu fékezése",
+        "car_tile": "Az utastér fékezése",
+        "way_tile": "Ugyanilyen kemény megállás ennyi úton",
+        "caught_tile": "Sebesség az autóhoz képest, amikor valami megtartja",
+        "stop_tile": "A bábu áll ennyi idő után",
+        "fall_tile": "Ugyanilyen gyors ekkora esés után"
+      },
+      "chart": {
+        "time": "idő, ms",
+        "speed": "sebesség, km/h",
+        "g": "fékezés, g",
+        "crumple": "gyűrődési út, cm",
+        "speed_caption": "Minél enyhébben esik a vonal, annál szelídebb a megállás. Ahol a bábu gyorsabb az autónál, ott előrecsúszik az utastérben.",
+        "g_caption": "Ugyanaz a mozgás fékezésként: egy alacsony, hosszú sáv ugyanannyi sebességet vesz el, mint egy magas, rövid."
+      },
+      "sweet": {
+        "trick": "A bábunak két egymást követő útja van a megállásra: az autó gyűrődési útja és az, amennyit az öv enged az utastérben. Az oldal elején ez együtt 45 + 15 = 60 cm. Minél hosszabb az út, annál szelídebb a megállás. A gyűrődési zóna azonban igazán csak annak segít, aki az autóhoz van kötve.",
+        "caption": "Milyen erősen fékeződik a bábu attól függően, mennyit gyűrődik az autó. A pont az Ön beállítását mutatja.",
+        "slack": "A laza öv utat pazarol. Csupán 5 cm lazaságnál a bábu még 30 cm-t repül fékezés nélkül, mert amíg az öv nem tart, az autó nélküle fékez. Az útból 60 helyett 35 cm marad, és a 16 g-ből 28 lesz.",
+        "none": "Öv nélkül a bábu majdnem addig repül, ameddig az autó fékez. 53 ms után ér a kormányhoz, az autó 65 után áll. A gyűrődési út így szinte kárba vész: 45 cm-rel 131 g, 5 cm-rel 161 g lenne.",
+        "bag": "A légzsáknak tehát körülbelül 50 ms alatt készen kell állnia. Nagyjából 15 ms-mal az ütközés után gyújt, és 50 ms után tele van. Kiegészíti az övet, de nem pótolja: az amerikai közlekedésbiztonsági hivatal, az NHTSA becslése szerint a halál kockázata frontális ütközésben övvel és légzsákkal 61%-kal, csak övvel 50%-kal, csak légzsákkal 34%-kal csökken."
+      },
+      "model": {
+        "intro": "Először az autó. Teljes sebességét el kell veszítenie azon az úton, amennyivel az eleje rövidebb lesz.",
+        "car": "A fékezés a sebesség négyzete osztva az út kétszeresével. Kétszer akkora gyűrődési út a felére csökkenti.",
+        "car_numbers": "50 km/h-ról 45 cm-en ez 21,9 g. Ha az autó eleje csak 5 cm-t engedne, 197 g lenne. Az ütközés olyan, mint egy esés 9,8 m magasról.",
+        "momentum": "Ugyanez az idővel is elmondható. Az erő szorozva az idővel az a lendület, amelynek el kell tűnnie. Aki megnyújtja az időt, annak kisebb erő kell. Az autó 65 ms után áll, a bábu az övben 86 ms után, légzsákkal 101 ms után.",
+        "impulse": "Az átlagos erő szorozva az időtartammal egyenlő a tömeg és a sebesség szorzatával.",
+        "slack_intro": "Most a bábu. Amíg az öv meg nem tartja, vagy a kormányhoz nem ér, semmi sem fékezi. Közben az autó lemarad mögötte.",
+        "slack": "Ennyi ideig repül szabadon, és utána ekkora a sebessége az autóhoz képest. Ez addig igaz, amíg a szabad út rövidebb a gyűrődési útnál. Különben az autó már áll, és a bábu teljes sebességgel ütközik.",
+        "slack_numbers": "Öv nélkül 30,5 cm van a kormányig. A bábu 41 km/h-val ütközik neki, mert addigra az autó már sokat veszített a sebességéből.",
+        "person": "A talajhoz képest a bábu a megállásig s + d + p utat tesz meg. Ebből 2√(ds) utat fékezés nélkül repül. A maradékon kell teljes sebességét elveszítenie.",
+        "person_numbers": "Feszes övben ez 60 cm és 16,4 g, légzsákkal 70 cm és 14,1 g. 10 cm lazaságnál mindkettő ugyanazt a 25 cm-t használja ki az utastérből, és 35,7 g lesz.",
+        "early": "Ha a p út olyan rövid, hogy a bábu már az autó megállása előtt olyan lassú, mint az autó, a hátralévő utat vele együtt teszi meg. Ekkor ez a képlet érvényes. Így van ez öv nélkül: d ötször olyan hosszú, mint p, és a bábu hatszor olyan erősen fékeződik, mint az autó."
+      },
+      "computed": {
+        "system": "Mind zárt képlet, semmit sem közelítünk lépésenként. Az oldal minden pillanatra kiszámítja, hol tart az autó és a bábu. Itt a bábu útja, miközben fékeződik.",
+        "way": "Először szabad repülés a t₁ időpontig, aztán egyenletes fékezés a megállásig.",
+        "test": "A modell túl szelíd. Az NHTSA egyik 2025-ös tesztjén egy Nissan Murano 56,66 km/h-val ütközött a falnak. Az eleje 44,7 cm-rel lett rövidebb; az ajtóknál utána legfeljebb 3 mm eltérést mértek. A vezetőbábu mellkasát, övvel és légzsákkal, legfeljebb 46,5 g fékezte. A modell 18,1 g-t ad. Elejétől végéig egyformán erősen fékez, és egyetlen valódi ütközés sem ilyen egyenletes.",
+        "assumed": "A kormányig mért 30,5 cm ezen a tesztbábun mért érték. Az öv 15 cm-es engedése és a kormánynál lévő 6 cm a Georgia State University egyik számpéldáját követi. A légzsákkal használt 25 cm feltevés.",
+        "left_out": "Kimaradt: az autó visszapattanása, az övfeszítő, amely az első ezredmásodpercekben meghúzza az övet, a külön mozgó fej, és az, hogy a légzsák nagy felületen osztja el a nyomást. Azt, hogy egy ember mit bír ki, ez az oldal nem mondja meg."
+      },
+      "symbols": {
+        "a": "az autó fékezése",
+        "v": "sebesség az ütközéskor",
+        "s": "gyűrődési út",
+        "F": "a bábura ható átlagos erő",
+        "T": "idő, amíg megáll",
+        "m": "a bábu tömege",
+        "t1": "idő, amíg valami megtartja a bábut",
+        "u": "a bábu sebessége az autóhoz képest ebben a pillanatban",
+        "d": "szabad út az utastérben",
+        "ap": "a bábu fékezése",
+        "p": "út az utastérben, amelyen a bábu fékeződik",
+        "x": "a bábu útja az érintés óta",
+        "t": "idő az érintés óta"
+      }
+    },
+    "checks": {
+      "cases": {
+        "airbag": {
+          "foot": {
+            "title": "Megállni egy lábon: 30 g",
+            "setting": "48,3 km/h (30 mérföld óránként), gyűrődési út 30,5 cm (egy láb), feszes öv.",
+            "reads": "A Georgia State University számpéldájában egy autó 30 mérföld óránkénti sebességről egy lábon megáll; a fékezés körülbelül 30 g.",
+            "why": "Az autó fékezését ellenőrzi. Az oldal 30,09 g-t ad; a forrás kerekít."
+          },
+          "stretch": {
+            "title": "Fél láb öv hozzá: 20 g",
+            "setting": "Ugyanaz az autó; az öv 15 cm-t enged.",
+            "reads": "Ha az öv fél lábnyit megnyúlik, a vezető fékezése 20 g-re csökken.",
+            "why": "Azt ellenőrzi, hogy a gyűrődési út és az öv útja összeadódik. Az oldal 20,16 g-t ad: fél láb 15,24 cm, az oldal 15-tel számol."
+          },
+          "unbelted": {
+            "title": "Öv nélkül: ötször annyi",
+            "setting": "Ugyanaz az autó, semmi sem tartja a bábut.",
+            "reads": "Öv nélkül a megállási út körülbelül egyötöde annak, amekkora nem nyúló övvel lenne, és az átlagos erő körülbelül ötször akkora. Ötször 30 g az 150 g.",
+            "why": "A kormánynak ütközést ellenőrzi, amikor az autó már áll. Az oldal 150,3 g-t ad."
+          },
+          "fall": {
+            "title": "50 km/h: mint egy esés 10 m-ről",
+            "setting": "50 km/h.",
+            "reads": "10 m magasról esve nagyjából 50 km/h sebességet érünk el.",
+            "why": "Az esés magasságát ellenőrzi. Az oldal 9,84 m-t ad; a forrás azt mondja, „nagyjából”."
+          },
+          "slack": {
+            "title": "5 cm lazaság: 35 cm marad",
+            "setting": "50 km/h, 45 cm gyűrődési út, az öv 5 cm-rel laza.",
+            "reads": "A bábu teljes útja a talajhoz képest, levonva belőle, amennyit fékezés nélkül repül.",
+            "why": "Azt ellenőrzi, mibe kerül a laza öv. Kézzel: 45 + 5 + 15 − 2 · √(45 · 5) = 65 − 30 = 35 cm.",
+            "step": "Egyetlen forrás sem írja így a képletet. Amíg semmi sem tart, az autó ½at² úttal marad le. 2√(ds)/v idő után ez a d szabad út. Ezalatt a bábu 2√(ds) utat repül. A fékezésre s + d + p maradéka jut."
+          },
+          "early": {
+            "title": "Öv nélkül, 45 cm gyűrődéssel: 131 g",
+            "setting": "50 km/h, 45 cm gyűrődési út, semmi sem tartja a bábut.",
+            "reads": "A kormánynak ütközve a bábu elveszíti az autóhoz képesti sebességét, és az autó tovább fékez.",
+            "why": "Azt az esetet ellenőrzi, amikor a bábu az autó megállása előtt lelassul az autó sebességére. Kézzel: az autóhoz képest 41,16 km/h, 6,1 cm-en 109,3 g; ehhez jön az autó 21,9 g-je.",
+            "step": "Egyetlen forrás sem írja így a képletet. Az autóból nézve a bábu u sebességről p úton áll meg, ehhez u²/(2p) kell. Maga az autó a-val fékeződik. A kettő együtt a · (1 + d/p)."
+          }
+        }
+      },
+      "symbols": {
+        "airbag_a": "az autó fékezése",
+        "airbag_v": "sebesség az ütközéskor",
+        "airbag_s": "gyűrődési út",
+        "airbag_p": "amennyit az öv vagy a kormány enged",
+        "airbag_ap": "a bábu fékezése",
+        "airbag_h": "az esés magassága",
+        "airbag_g": "a szabadesés gyorsulása",
+        "airbag_w": "út, amelyen a bábu fékeződik",
+        "airbag_d": "szabad út az utastérben",
+        "airbag_u": "a bábu sebessége az autóhoz képest"
+      }
+    }
+  }
+}

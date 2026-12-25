@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "damper": {
+      "at": {
+        "tower": "Una torre alta no está quieta. Si el viento la empuja al ritmo justo, su vaivén crece, como un columpio al que se empuja siempre en el mismo momento. La torre lo aguanta; a las personas de arriba puede darles mareo.",
+        "ball": "Por eso en el Taipei 101, una torre de 508 m en Taiwán, cuelga con cables del piso 92 una bola de acero de 660 toneladas y 5,5 m de diámetro. Unos pistones la unen al edificio. Los visitantes pueden mirarla.",
+        "you": "Aquí cuelga usted mismo la bola y ve cómo se calma el vaivén. Después la desafina: con cables más largos o más cortos, con pistones demasiado flojos o demasiado fuertes, con otro viento."
+      },
+      "view_scene": "La sala bajo la punta de la torre, que oscila con el viento, y en ella la bola en sus cables; al lado, la torre entera en pequeño",
+      "view_trace": "El vaivén de la torre y el lugar de la bola durante el último minuto",
+      "view_response": "Cuánto oscila la torre con cada ritmo del viento, con bola y sin ella",
+      "view_lag": "Durante un vaivén: a qué velocidad se mueve la torre y dónde está la bola, en sentidos opuestos",
+      "view_points": "Tres curvas, con pistones flojos, adecuados y fuertes, que pasan por los mismos dos puntos",
+      "scene": {
+        "wind": "Viento",
+        "beyond": "más lejos de lo dibujado"
+      },
+      "chart": {
+        "tower": "Torre",
+        "ball": "Bola",
+        "now": "ahora",
+        "ago": "hace {{s}} s",
+        "axis": "El viento empuja en ambos sentidos una vez cada … s",
+        "without": "sin la bola (a trazos)",
+        "with": "con la bola",
+        "speed": "Torre: velocidad y sentido",
+        "place": "Bola: dónde está",
+        "one_sway": "un vaivén",
+        "weak": "pistones muy flojos",
+        "right": "pistones adecuados",
+        "strong": "pistones muy fuertes",
+        "trace_caption": "El último minuto, visto desde el suelo: cuánto se desplazan la torre y la bola a la derecha (arriba) y a la izquierda (abajo).",
+        "response_caption": "Cuánto oscila al final la torre hacia cada lado, según el ritmo del viento. El punto es el viento que ha ajustado. Lo que sobresale de la imagen está cortado arriba."
+      },
+      "play": {
+        "title": "Calmar la torre",
+        "hint": "Cuelgue la bola y espere un minuto del tiempo de la torre. Después alargue o acorte los cables, o ponga los pistones al 0 % y busque el peor viento.",
+        "hang": "Colgar la bola",
+        "take_out": "Quitar la bola",
+        "tune": "Mejor ajuste",
+        "in_beat": "Viento al ritmo de la torre",
+        "worst_wind": "Peor viento",
+        "caption": "A los lados, en centímetros según la escala de abajo, unas seis veces más grande que en altura. La línea a trazos está fija en el suelo; la flecha es el empuje del viento.",
+        "rope": "Longitud de los cables",
+        "rope_hint": "Ella sola fija el ritmo de la bola. Con 11,26 m, la bola de 660 t oscila casi al ritmo de la torre.",
+        "pistons": "Freno de los pistones",
+        "pistons_hint": "En porcentaje del freno con el que la bola dejaría justo de oscilar. A 660 t les va bien un 6 %.",
+        "mass": "Masa de la bola",
+        "mass_hint": "La marca, 660 t, es la bola del Taipei 101. En el modelo oscila en una torre de la que se mueven 66 000 t.",
+        "wind": "Ritmo del viento",
+        "wind_hint": "En este tiempo el viento empuja una vez en cada sentido. La marca, 6,67 s, es el ritmo de la torre.",
+        "own": "Amortiguación propia de la torre",
+        "own_hint": "También sin la bola la torre se come algo de su impulso, por rozamiento en su estructura. La marca, 1 %, es una suposición nuestra.",
+        "worst": "Peor viento: vaivén",
+        "worst_note": "con un ritmo de {{s}} s",
+        "ball": "Ritmo de la bola",
+        "swing": "Oscilación de la bola en la torre",
+        "behind": "Bola por detrás de la torre",
+        "behind_note": "parte de un vaivén",
+        "taken": "Absorbido por los pistones",
+        "gusts": "Con ráfagas, sin bola = 100 %",
+        "endless": "crece sin fin",
+        "status": {
+          "bare": "Sin la bola, la torre acaba oscilando {{bare}} cm hacia cada lado con este viento.",
+          "less": "Con la bola, la torre acaba oscilando {{house}} cm hacia cada lado en vez de {{bare}} cm.",
+          "no_help": "Con este viento la bola no ayuda: la torre acaba oscilando {{house}} cm hacia cada lado; sin ella, {{bare}} cm.",
+          "saved": "Con la bola, la torre acaba oscilando {{house}} cm hacia cada lado. Sin ella, en el modelo, el vaivén crecería sin fin.",
+          "endless": "Nada frena: en el modelo, este viento hace crecer sin fin el vaivén de la torre."
+        }
+      },
+      "model": {
+        "intro": "Se calcula con dos masas: la parte de la torre que oscila y la bola que cuelga dentro de ella. La torre tiene su propio ritmo; el Taipei 101 oscila unas 0,15 veces por segundo, una vez cada 6,7 s.",
+        "assumed": "Tres valores son suposiciones nuestras. Hacemos oscilar 66 000 t: la bola es el 0,24 % de todo el edificio, que pesa entonces unas 275 000 t, y en un mástil uniforme que se dobla cuenta en la punta una cuarta parte. La amortiguación propia la ponemos en el 1 %. Y el viento es tan fuerte que su empuje inclinaría la torre 1 cm si soplara constante.",
+        "tower": "La torre vuelve como un muelle, se frena un poco sola y recibe el empuje del viento. El último término es el tirón de la bola a través de cables y pistones.",
+        "ball": "En la torre que oscila, la bola se queda atrás, como si algo tirara de ella hacia un lado. Su ritmo depende solo de la longitud de los cables, no de su masa, como en todo péndulo que se aparta poco.",
+        "ball_numbers": "Cables de 11,26 m dan un ritmo de 6,7 s. Es la longitud de un péndulo simple; en el Taipei 101 unos topes desplazables en los cables ajustan el ritmo.",
+        "pull": "Al final todo oscila al ritmo del viento. Entonces la bola tira siempre de la torre hacia donde ella misma está en ese momento, y con más fuerza cuanto más lejos esté.",
+        "pull_numbers": "Con el ajuste inicial son hasta 470 kN, el peso de unas 48 t. La bola va un cuarto de vaivén por detrás de la torre (92°). La torre oscila aún 9,8 cm en vez de 50 cm; la bola oscila en ella 81 cm.",
+        "tuning_intro": "El viento no siempre acierta con el ritmo de la torre. Se busca la bola con la que incluso el peor ritmo haga el menor daño. Las reglas son de Jacob Pieter Den Hartog y John Brock.",
+        "best": "La bola debe oscilar algo más despacio que la torre y, cuanto más pesada sea, más fuerte hay que frenarla.",
+        "height": "Hasta aquí, más o menos, oscila entonces la torre con el peor viento si ella misma no frena nada. Una bola de una centésima deja 14,2 cm donde, si no, el vaivén crecería sin fin.",
+        "best_numbers": "Con la amortiguación propia del 1 % son 11,6 cm con el peor viento, a un ritmo de 7,0 s. Una bola cinco veces más pesada, ajustada de nuevo, lo deja en 5,9 cm.",
+        "wrong": "Mal ajustada ayuda poco. Con cables de 20 m son 41 cm con el peor viento. Con pistones casi rígidos (60 %) son 35 cm. Sin pistones, la torre casi se queda quieta a su propio ritmo, con 2,0 cm, pero a 7,0 s oscila 53 cm, más que sin la bola.",
+        "gusts": "El viento real viene en ráfagas y no tiene un ritmo fijo. Si empuja igual de fuerte a todos los ritmos, en este modelo la torre oscila de media un 44 % menos con la bola. Para el Taipei 101 se habla de hasta un 40 %. Concuerda, pero no confirma el modelo: nuestro número depende de la amortiguación supuesta del 1 %.",
+        "real": "Los pistones reales frenan con el cuadrado de la velocidad, así que con tiempo tranquilo apenas actúan. El 8 de agosto de 2015, en el tifón Soudelor, la bola osciló 1 m, más que nunca hasta entonces. En aquella tormenta el ritmo de la torre se hizo hasta un 7 % más lento, y una bola con cables fijos ya no encaja del todo.",
+        "elsewhere": "El Millennium Bridge de Londres empezó a oscilar de lado bajo la multitud en su inauguración, en junio de 2000, y muchos, sin querer, acabaron caminando a su ritmo. Si eso lo desencadenó o solo fue consecuencia del vaivén es objeto de debate. Después se montaron 37 amortiguadores viscosos, sobre todo contra el vaivén lateral, y 52 masas oscilantes contra el movimiento vertical."
+      },
+      "symbols": {
+        "x": "vaivén de la torre",
+        "r": "desviación de la bola, vista desde la torre",
+        "omega1": "ritmo de la torre (frecuencia angular)",
+        "omega2": "ritmo de la bola (frecuencia angular)",
+        "both": "ritmo de la torre y de la bola (frecuencia angular)",
+        "zeta1": "amortiguación propia de la torre",
+        "zeta2": "amortiguación de los pistones",
+        "s": "cuánto inclinaría el viento la torre si empujara constante",
+        "phi": "en qué punto de su ir y venir está el viento",
+        "mu": "masa de la bola dividida por la masa de la torre que oscila",
+        "g": "aceleración de la gravedad",
+        "L": "longitud de los cables",
+        "F": "tirón de la bola sobre la torre",
+        "m": "masa de la bola",
+        "omega": "ritmo del viento (frecuencia angular)",
+        "place": "lugar de la bola, visto desde el suelo",
+        "h": "altura de los dos puntos comunes: cuánto oscila allí la torre",
+        "X": "vaivén de la torre con su retraso, un número complejo",
+        "Omega": "ritmo del viento dividido por el de la torre",
+        "f": "ritmo de la bola dividido por el de la torre",
+        "P": "tirón de cables y pistones",
+        "i": "unidad imaginaria"
+      },
+      "computed": {
+        "system": "Dos ecuaciones diferenciales de segundo orden unidas por la bola: un oscilador de dos masas movido por el viento. Como cuatro ecuaciones de primer orden, más la fase del viento, la página las calcula con el método clásico de Runge-Kutta en pasos de 0,01 s como mucho.",
+        "steady": "Al cabo de un rato solo queda la oscilación al ritmo del viento. Para eso no hacen falta pasos: con números complejos las ecuaciones diferenciales se vuelven dos ecuaciones corrientes, y esta es su solución.",
+        "solved": "El estado, las cifras y la curva salen de esta fórmula. El peor ritmo lo busca la página en la curva, primero a grandes rasgos y luego estrechando el cerco. La cifra de las ráfagas es el área bajo el cuadrado de la curva, como fórmula cerrada.",
+        "left_out": "Se dejan fuera las oscilaciones más rápidas de la torre y su torsión, las oscilaciones amplias de la bola, el freno real de los pistones, los topes que sujetan la bola en un terremoto y dos amortiguadores menores en la aguja de la torre."
+      },
+      "sweet": {
+        "trick": "La bola cuelga de cables y nota con retraso que la torre se mueve. Si los dos ritmos son casi iguales y también el viento empuja a ese ritmo, va más o menos un cuarto de vaivén por detrás. Cuando la torre va a la derecha, la bola está aún a la izquierda, y al revés. Así tira siempre contra su movimiento: la frena sin estar sujeta al suelo.",
+        "heat": "La energía no ha desaparecido, está en la bola. Allí se la quitan los pistones y la convierten en calor: con el ajuste inicial, el 80 % de todo lo que mete el viento. El resto se lo come la propia torre.",
+        "lag_caption": "Un vaivén con el ajuste inicial, cada curva llevada a su propia altura. Mientras la torre va a la derecha, la bola cuelga a la izquierda.",
+        "points": "¿Y cómo de fuertes deben ser los pistones? En una torre sin amortiguación propia todas las curvas pasan por los mismos dos puntos, se frene lo que se frene. El pico más alto nunca baja, pues, de esos puntos. Con los cables adecuados los dos están igual de altos; con los pistones adecuados la curva es allí casi plana.",
+        "points_caption": "Cuánto oscila la torre sin amortiguación propia, con 660 t en los cables del ajuste inicial. Freno demasiado flojo: dos picos altos. Demasiado fuerte: bola y torre oscilan como una sola pieza. Los picos de las curvas finas están cortados arriba."
+      }
+    },
+    "checks": {
+      "cases": {
+        "damper": {
+          "bare": {
+            "title": "Sin la bola: 50 cm",
+            "setting": "Sin bola, amortiguación propia del 1 %, el viento al ritmo de la torre.",
+            "reads": "Empujado a su propio ritmo, algo oscila 1/(2ζ) veces lo que el mismo empuje lo desplazaría en reposo.",
+            "why": "Comprueba hasta dónde hace oscilar el viento la torre desnuda. A mano: 1 cm/(2 · 0,01) = 50 cm."
+          },
+          "ropes": {
+            "title": "Los mejores cables: 11,26 m",
+            "setting": "660 t en una torre de la que oscilan 66 000 t, 0,15 veces por segundo.",
+            "reads": "La bola debe oscilar 1/(1 + µ) veces tan rápido como la torre; la fórmula del péndulo lo convierte en una longitud.",
+            "why": "Comprueba la longitud que pone «Mejor ajuste». A mano: 0,990 veces el ritmo de la torre, es decir 11,262 m."
+          },
+          "pistons": {
+            "title": "Los mejores pistones: 13,4 %",
+            "setting": "Una bola de un veinteavo de la masa que oscila, 3300 t, con sus mejores cables.",
+            "reads": "La regla sencilla para la amortiguación de los pistones. La fuente usa la fórmula exacta, más larga.",
+            "why": "Comprueba la amortiguación que pone «Mejor ajuste» con el ejemplo numérico de un artículo: allí 0,134. La regla sencilla de esta página da 0,1336."
+          },
+          "points": {
+            "title": "Por este punto pasan todas las curvas: 14,2 cm",
+            "setting": "Sin amortiguación propia, 660 t con los mejores cables, pistones al 30 %, el viento a 6,48 s.",
+            "reads": "Con dos ritmos del viento los pistones no importan. Con los mejores cables la torre oscila lo mismo en ambos.",
+            "why": "Comprueba el núcleo del ajuste. A mano: 1 cm · √(1 + 200) = 14,177 cm. Mueva los pistones: la cifra no cambia.",
+            "step": "La fuente da la curva como fracción. Sin pistones y con pistones rígidos debe tener allí el mismo valor absoluto; con β = 1/(1 + µ) resulta Ω² = β·(1 ± √(µ/(2 + µ))) y de ahí la altura √(1 + 2/µ)."
+          },
+          "still": {
+            "title": "La torre queda quieta, la bola oscila 100 cm",
+            "setting": "Sin amortiguación, sin pistones, la bola justo al ritmo del viento.",
+            "reads": "Si la bola oscila sin freno al ritmo del viento, la torre se queda quieta: su tirón anula en cada momento el empuje del viento.",
+            "why": "Comprueba el absorbedor puro que propuso Hermann Frahm en 1909. A mano: 1 cm/0,01 = 100 cm.",
+            "step": "Si la torre está quieta, el tirón de la bola, m·ω²·A, debe igualar el empuje del viento, M·ω²·s. Por tanto A = s/µ."
+          },
+          "new_beat": {
+            "title": "Sin pistones, 7,04 s pasa a ser el peor ritmo",
+            "setting": "660 t con los mejores cables, pistones al 0 %, amortiguación propia del 1 %.",
+            "reads": "Torre y bola juntas tienen dos ritmos nuevos, uno más lento y otro más rápido. Allí se anula el denominador de la curva.",
+            "why": "Comprueba que una bola sin freno solo desplaza el vaivén. A mano: Ω = 0,94653, así que 6,667 s/0,94653 = 7,0433 s."
+          }
+        }
+      },
+      "symbols": {
+        "damper_A": "vaivén a su propio ritmo",
+        "damper_s": "desplazamiento con el mismo empuje si actúa constante",
+        "damper_zeta1": "amortiguación propia de la torre",
+        "damper_L": "longitud de los cables",
+        "damper_g": "aceleración de la gravedad",
+        "damper_f1": "vaivenes de la torre por segundo",
+        "damper_beta": "ritmo de la bola dividido por el de la torre",
+        "damper_mu": "masa de la bola dividida por la masa que oscila",
+        "damper_zeta2": "amortiguación de los pistones",
+        "damper_h": "vaivén en los puntos comunes",
+        "damper_r": "desviación de la bola",
+        "damper_Omega": "ritmo del viento dividido por el de la torre",
+        "damper_T": "tiempo de una ida y vuelta"
+      }
+    }
+  }
+}

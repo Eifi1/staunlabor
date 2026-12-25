@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "staging": {
+      "at": {
+        "pad": "A rocket of 100 tonnes stands on the pad. Of these, 88 tonnes are fuel, just under 10 tonnes are tanks and engines, and only 2 tonnes are what is meant to go up: the payload.",
+        "flight": "After only a few minutes it falls apart: the lowest part has burnt empty and stays behind, then the next one. What looks like an accident is planned.",
+        "you": "Build the rocket from one to four stages and see how fast it gets. Or take the Saturn V of the first Moon landing and make it keep its empty tanks."
+      },
+      "view_scene": "The rocket with its stages and the fuel in them, beside it a ladder of speed with marks for the orbit and the Moon",
+      "view_chart": "The largest payload to orbit with one, two, three, four and any number of stages",
+      "view_trick": "The speed of the Saturn V, once with its stages dropped and once with all empty tanks on board",
+      "scene": {
+        "orbit": "orbit",
+        "moon": "to the Moon"
+      },
+      "play": {
+        "title": "Build stages and launch",
+        "hint": "Choose the rocket and whether it drops empty tanks. The sliders change payload, empty weight and exhaust.",
+        "caption": "In the rocket the areas count: coloured the fuel, grey tanks and engines, on top the payload. The ladder shows how fast the rocket would get without gravity and air; what those cost is contained in the marks. The sequence is not to scale in time.",
+        "rocket": "The rocket",
+        "one": "1 stage",
+        "two": "2 stages",
+        "three": "3 stages",
+        "four": "4 stages",
+        "saturn": "Saturn V",
+        "drop": "Drop empty stages",
+        "drop_hint": "Switched off, every empty tank stays on the rocket to the end.",
+        "payload": "Payload",
+        "payload_hint": "What is meant to arrive, out of 100 t at launch.",
+        "structure": "Empty weight of a stage",
+        "structure_hint": "Tanks and engines as a share of the full stage.",
+        "exhaust": "Exhaust jet",
+        "exhaust_hint": "How fast the gas shoots out at the back. Kerosene gives about 3.4 km/s, in the best engines just over 3.5 km/s in empty space, hydrogen up to about 4.5 km/s.",
+        "saturn_note": "The Saturn V of Apollo 11 with the weights from NASA's table. Its values are fixed.",
+        "status_short": "{{v}} km/s: {{gap}} km/s short of orbit.",
+        "status_orbit": "{{v}} km/s: enough for orbit, but not for the Moon.",
+        "status_moon": "{{v}} km/s: enough to set off for the Moon.",
+        "status_saturn": "{{v}} km/s in this reckoning, a little less than the mark's 12.6. In reality it flew to the Moon in 1969: the first stage is reckoned here with its exhaust at ground level, which is faster higher up.",
+        "total_tile": "Speed",
+        "kept_tile": "with all tanks on board",
+        "launch_tile": "Weight at launch",
+        "fuel_tile": "of it fuel",
+        "payload_tile": "of it payload",
+        "dropped_tile": "thrown away on the way"
+      },
+      "chart": {
+        "axis": "Payload to orbit, out of 100 t",
+        "stages": "number of stages",
+        "caption": "The most tonnes that reach orbit with the empty weight and the exhaust you have chosen. ∞ stands for a tank that keeps throwing itself away as it empties."
+      },
+      "trick": {
+        "flown": "stages dropped: {{n}} km/s",
+        "kept": "everything kept: {{n}} km/s",
+        "caption": "The Saturn V with the same fuel, reckoned once as flown and once without dropping anything. The sections are its three stages."
+      },
+      "sweet": {
+        "trick": "The last of the fuel has to speed up everything that is still there. If the empty tanks stay on the rocket, it pushes mostly empty tanks. If they are thrown away, the same fuel pushes far less weight and makes it far faster. That is why rockets fall apart.",
+        "numbers": "Our rocket with 2 tonnes of payload reaches 7.3 km/s in one piece, too little for the 9.4 km/s to orbit. With the same fuel shared between two stages it reaches 10.1 km/s, with three 10.9 and with four 11.2. Every further stage adds less, and each is one more engine that has to ignite.",
+        "saturn": "For the Saturn V, throwing away makes 11.8 instead of 7.7 km/s. With all its tanks on board it would, in this reckoning, not even have reached orbit, let alone the Moon.",
+        "single": "The rocket in one piece is not quite ruled out: with hydrogen and 10 % empty weight it would, in this model, bring up 2.6 of 100 tonnes, and two stages would bring 7.8. But hydrogen needs large, heavy tanks. To this day no single-stage rocket has reached orbit from the Earth."
+      },
+      "model": {
+        "intro": "A rocket pushes gas backwards and is pushed forwards for it. How much faster it gets depends only on how fast the gas is and on how many times lighter the rocket becomes.",
+        "burn": "This is Konstantin Tsiolkovsky's rocket equation. The logarithm grows slowly: ten times lighter gives only twice as much as a good three times lighter.",
+        "burn_numbers": "That is why the speed comes only at the end. In our rocket in one piece the first half of the fuel gives 2.0 km/s, the second 5.3 km/s: it pushes a much lighter rocket.",
+        "goal": "Staying in a low orbit takes about 7.8 km/s; every kilogram then carries 30 megajoules of kinetic energy. On the way up gravity and air use up another 1.5 to 2 km/s. The page reckons with 9.4 km/s in all, and with 3.2 km/s more for the way to the Moon.",
+        "limit": "A rocket that throws nothing away keeps its tanks and engines to the last. Even without any payload it therefore stops at a fixed speed.",
+        "limit_numbers": "With 10 % empty weight and an exhaust of 3.4 km/s that is 7.8 km/s, too little. Only below 6.3 % empty weight would the rocket in one piece get up at all, and then still without payload.",
+        "stages": "With stages the reckoning starts afresh each time, with a smaller rocket freed of the old one's burden. The speeds add up. With stages all alike it is best if each contributes the same.",
+        "stages_numbers": "In our rocket with three stages each carries on 0.27 times its launch weight and gives 3.6 km/s, together 10.9 km/s."
+      },
+      "computed": {
+        "intro": "There is nothing to simulate: every number follows from the rocket equation. Read backwards, it says how much payload a goal allows at most.",
+        "most": "If the bracket is negative, nothing arrives. With 10 % empty weight and 3.4 km/s it is 0 with one stage, 2.8 with two, 3.6 with three and 3.9 with four, out of 100 tonnes. More than 4.6 tonnes is impossible even with any number of stages.",
+        "saturn": "The Saturn V's stages differ, so each is reckoned by itself. That gives 3.3, 4.6 and 4.0 km/s, together 11.8 km/s.",
+        "data": "The weights and the fuel burnt come from NASA's table for Apollo 11: 2938 tonnes at launch, 90 % of it fuel that was burnt, and 46 tonnes of payload. What was left in a tank is counted with what was dropped. The exhaust speeds are rated values, for the first stage the one at ground level.",
+        "left_out": "Left out is the flight itself. Gravity and air are put down with the same number for every rocket, though a weak rocket fights gravity for longer. Not reckoned are side boosters that burn at the same time, and the fuel a stage keeps back for landing. Stages all alike are a simplification.",
+        "water": "How the recoil itself comes about is shown by",
+        "orbit": "Why one has to be so fast up there is shown by"
+      },
+      "symbols": {
+        "v": "speed the rocket gains",
+        "ve": "speed of the exhaust jet",
+        "m0": "weight before the burn",
+        "m1": "weight after the burn",
+        "ln": "natural logarithm",
+        "eps": "empty weight: share of tank and engines in the full stage",
+        "p": "share of the launch weight each stage carries on",
+        "n": "number of stages",
+        "pi": "payload as a share of the whole launch weight",
+        "vk": "exhaust speed of stage k",
+        "mk": "weight of the rocket when stage k ignites",
+        "fk": "fuel that stage k burns"
+      }
+    },
+    "checks": {
+      "cases": {
+        "staging": {
+          "three": {
+            "title": "Three stages: 4.83 times the exhaust",
+            "setting": "Three like stages, 11.1 % empty weight, 0.1 % payload, exhaust 3.4 km/s.",
+            "reads": "Each stage is 80 % fuel and 10 % empty weight, the other 10 % are the rocket above it. So it becomes five times lighter, three times in a row.",
+            "why": "Checks the adding up of the stages. By hand: 3 · 3.4 · ln 5 = 16.42 km/s."
+          },
+          "single": {
+            "title": "In one piece: 2.19 times",
+            "setting": "One stage, 11.1 % empty weight, 0.1 % payload, exhaust 3.4 km/s.",
+            "reads": "The same payload and the same empty weight, but nothing is dropped. What remains is 11.2 % of the launch weight.",
+            "why": "Checks the rocket in one piece: 7.44 km/s, not even half as much as with three stages. The source rounds the factor to 2.19."
+          },
+          "saturn": {
+            "title": "Saturn V: enough for the Moon?",
+            "setting": "The Saturn V of Apollo 11 with NASA's weights.",
+            "reads": "To orbit one reckons with 9.4 km/s, from there to the Moon with 3.2 km/s, together 12.6.",
+            "why": "Checks the reckoning on a rocket that flew. The page gets 11.8 km/s, 6 % below: the first stage's exhaust is taken with its value at ground level, and the source's orbit is higher than Apollo 11's."
+          },
+          "moon_burn": {
+            "title": "The push to the Moon, measured",
+            "setting": "The third stage of the Saturn V, ignited once more from orbit.",
+            "reads": "NASA gives the speed before and after: 7.79 and 10.83 km/s. In between the rocket climbed 143 km; without that climb it would have gained 3.16 km/s.",
+            "why": "Checks the rocket equation where no air slows it. The step: the climb is reckoned back through the energy. The page gives 3.10 km/s, 2 % below.",
+            "step": "Without the climb the energy would have been the same: v² = v₂² + 2·GM·(1/r₁ − 1/r₂), with r₁ and r₂ before and after the burn. The speed before the burn is taken off that."
+          },
+          "most": {
+            "title": "The largest payload with two stages",
+            "setting": "Two stages, 10 % empty weight, exhaust 3.4 km/s, 2.81 % payload.",
+            "reads": "Each stage gives half of 9.4 km/s. After it a share of e^(−4.7/3.4) = 0.251 is left, and tank and engines have their part in it.",
+            "why": "Checks the formula read backwards: ((0.251 − 0.1)/0.9)² = 2.81 %. With this payload the rocket must reach exactly 9.4 km/s.",
+            "step": "Of the mass m of a stage with everything above it, m·e^(−Δv/vₑ) is left after burn-out. If its empty weight is a tenth of stage and propellant together, it carries the share (e^(−Δv/vₑ) − 0.1)/0.9; two like stages carry the square of that."
+          },
+          "split": {
+            "title": "Two stages share the work half and half",
+            "setting": "Two like stages, 2 % payload.",
+            "reads": "The source says: similar stages should give similar speed. By hand every split was tried in thousandths; half carries the most payload.",
+            "why": "Checks that the page makes the stages the size that is best. The value is the first stage's share of the speed."
+          }
+        }
+      },
+      "symbols": {
+        "staging_v": "speed the rocket gains",
+        "staging_ve": "speed of the exhaust jet",
+        "staging_m0": "weight before the burn",
+        "staging_m1": "weight after the burn",
+        "staging_eps": "empty weight: share of tank and engines in the full stage",
+        "staging_p": "share of the launch weight each stage carries on",
+        "staging_n": "number of stages",
+        "staging_pi": "payload as a share of the whole launch weight",
+        "staging_vk": "exhaust speed of stage k",
+        "staging_mk": "weight of the rocket when stage k ignites",
+        "staging_fk": "fuel that stage k burns"
+      }
+    }
+  }
+}

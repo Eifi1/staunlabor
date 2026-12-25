@@ -1,0 +1,210 @@
+{
+  "experiments": {
+    "shares": {
+      "at": {
+        "sheets": "Two clear sheets, each printed with black dots that look scattered at random: from a distance each is an even grey. Lay one exactly on the other, and a picture appears.",
+        "shift": "Move the top sheet by a few dots, and the picture is gone again.",
+        "naor": "The method is called visual cryptography (Moni Naor and Adi Shamir, 1994): it is decrypted by the eyes, without any computing. Every pixel of the picture becomes four dots on each sheet, two of them black."
+      },
+      "view_sheets": "Sheet 1 and sheet 2 on a light box, sheet 2 movable",
+      "view_counts": "How often each of the six patterns lies on light and on dark pixels",
+      "view_trick": "The six patterns: sheet 1, sheet 2 over light and over dark pixels, and what the two show stacked",
+      "play": {
+        "title": "Lay the sheets on",
+        "hint": "“Lay on” slides sheet 2 exactly onto sheet 1; the sliders move it dot by dot, and with the mouse you drag it directly (on a phone by its blue tab). “New sheets” draws a new pair. “On average” means over every sheet chance can draw.",
+        "lay": "Lay on",
+        "apart": "Beside",
+        "new": "New sheets",
+        "sheet1": "Sheet 1",
+        "sheet2": "Sheet 2",
+        "picture": "Picture",
+        "pictures": {
+          "heart": "Heart",
+          "key": "Key",
+          "star": "Star",
+          "eye": "Eye"
+        },
+        "scheme": "Patterns on sheet 1",
+        "schemes": {
+          "six": "Random of 6",
+          "two": "Random of 2",
+          "one": "Always the same"
+        },
+        "dx": "Sheet 2 to the right (dots)",
+        "dx_hint": "How far sheet 2 lies to the right of sheet 1, in dots: 0 exactly on it, 44 beside it. From 2 dots on, the picture is gone.",
+        "dy": "Sheet 2 down (dots)",
+        "dy_hint": "How far sheet 2 lies below sheet 1, in dots; negative is higher.",
+        "subpixel": "Size of a dot",
+        "subpixel_hint": "How wide one dot on the sheet is. The mark: 1.75 mm, the gap between edges a normal eye can just separate from 6 m.",
+        "distance": "Your distance",
+        "distance_hint": "From how many metres you look at the sheets. Once a dot looks smaller than a minute of arc, the dots merge into grey.",
+        "caption": "The two sheets on a light box, sheet 2 with a blue edge. Every pixel of the picture is a square of 2 × 2 dots on each sheet, two of them black. From afar the drawing shows each square as its grey.",
+        "status": {
+          "beside": "Side by side: each sheet on its own is even noise, two of the four dots black in every pixel.",
+          "exact": "Exactly on each other: light pixels are {{light}} % black, dark ones {{dark}} %.",
+          "shifted": "Shift right {{dx}}, down {{dy}}: light pixels {{light}} % black, dark ones {{dark}} %.",
+          "seen": {
+            "clear": "The picture is clearly there.",
+            "faint": "The picture is still faintly there.",
+            "negative": "What shows is a faint negative: on average light pixels are darker than dark ones.",
+            "gone": "The picture is gone: on average light and dark pixels are equally dark."
+          },
+          "far": "From {{distance}} m the dots merge into grey (from {{merge}} m on)."
+        },
+        "light": "Light: black",
+        "dark": "Dark: black",
+        "expected_light": "Light, on average",
+        "expected_dark": "Dark, on average",
+        "merge": "Dots merge from"
+      },
+      "test": {
+        "title": "Testing one sheet alone",
+        "hint": "Whoever has one sheet and a guess at the picture can count: how often each pattern lies on the light pixels and how often on the dark ones. If the patterns depend on the picture, Pearson's χ² test shows it. “Count the patterns” counts the sheet above and tests 1000 more pairs.",
+        "count": "Count the patterns",
+        "sheet": "Sheet",
+        "first": "Sheet 1",
+        "second": "Sheet 2",
+        "waiting": "Not counted yet. What do you think: does sheet 2, made from the picture after all, give any of it away?",
+        "caption": "How often each of the six patterns lies on the picture's light pixels and how often on its dark ones, each as a share; dashed, the share an even chance gives.",
+        "light_bars": "on light pixels",
+        "dark_bars": "on dark pixels",
+        "verdict": {
+          "same": "This sheet has the same pattern everywhere: there is nothing to count, and it gives nothing away.",
+          "leaks": "p ≤ {{p}}: chance is hardly ever spread this unevenly. This sheet gives the picture away.",
+          "flagged": "p = {{p}}: conspicuous – but pure chance does that to one sheet in twenty too. The 1000 pairs show how often.",
+          "quiet": "p = {{p}}: the patterns spread over light and dark pixels the way chance does. No hint of the picture."
+        },
+        "chi": "χ² of this sheet",
+        "dof": "Degrees of freedom",
+        "p": "p-value",
+        "flagged": "Conspicuous of 1000 (p ≤ 5 %)",
+        "mean": "Mean χ² of 1000",
+        "mean_note": "pure chance: {{dof}}"
+      },
+      "trick": {
+        "sheet1": "Sheet 1, 1/6 each",
+        "white2": "Sheet 2, light",
+        "white_stack": "stacked",
+        "black2": "Sheet 2, dark",
+        "black_stack": "stacked",
+        "caption": "The six patterns, each with probability 1/6 on sheet 1. Over a light pixel sheet 2 carries the same pattern, half black when stacked; over a dark one the complement, all black when stacked. Both rows of sheet 2 hold all six patterns once each."
+      },
+      "sweet": {
+        "trick": "Sheet 1 is a six-sided die, thrown before anyone looks at the picture. Sheet 2 shows the same face or the opposite one, depending on whether the pixel is light or dark. Because each of the six patterns has its complement among the six, sheet 2 is a fair die too – on light pixels and on dark ones alike. The picture is only in the pair: the same gives grey, the opposite gives black.",
+        "numbers": "Counted on 1000 pairs of sheets for the heart: the test flags 5.9 % of the sheets 2, where pure chance would flag 5 %; their mean χ² is 5.01, chance gives 5. Without chance, always the same pattern on sheet 1, sheet 2 gives the heart away with χ² = 400."
+      },
+      "model": {
+        "intro": "The picture has 20 × 20 pixels, light or dark. On each sheet every pixel becomes 2 × 2 dots, two black and two clear: one of Naor and Shamir's six patterns, two horizontal, two vertical, two diagonal. Sheet 1 takes one of them for every pixel at random, without looking at the picture; sheet 2 takes the same on light pixels and the complement on dark ones.",
+        "share": "The rule: the pattern on sheet 1 is one of the six, each with 1/6. Over a light pixel sheet 2 carries the same pattern, over a dark one its complement, with black and clear swapped.",
+        "stack": "Stacked, a black dot stays black whatever lies over it (an “or”). The same patterns give two black dots of four, complements all four. The difference, divided by the four dots, is Naor and Shamir's contrast α.",
+        "stack_numbers": "So a light pixel is half black when stacked, a medium grey, and a dark one all black: the contrast is 1/2. The page's heart has 178 dark pixels of 400.",
+        "alone_intro": "One sheet alone: sheet 1 is made before the picture is settled, so it cannot know anything about it. Sheet 2 is its pattern or that pattern's complement. Because the six patterns have their complements among them, the complement of an evenly drawn pattern is evenly drawn again.",
+        "alone": "On light pixels and on dark ones alike, sheet 2 carries each pattern with the same probability 1/6. Whoever has only this sheet cannot tell light pixels from dark ones, with any amount of computing power.",
+        "test_intro": "It can be checked with the picture in hand: count how often each pattern lies on light and on dark pixels, a table of 2 rows and 6 columns, and test by Pearson whether the patterns depend on the colour.",
+        "test": "Pearson's χ² measures how far the counted pixels O are from those expected if pattern and colour were independent, E. A table of 2 rows and 6 columns has 5 degrees of freedom; the p-value is the probability that pure chance gives a χ² this large or larger.",
+        "test_numbers": "At 5 degrees of freedom, χ² = 11.07 is the line for p = 5 %: pure chance crosses it for one sheet in twenty. The page's sheets give χ² = 9.11 for sheet 1 and 4.25 for sheet 2 (p = 0.10 and 0.51). Over 1000 pairs the test flags 5.7 % of the sheets 1 and 5.9 % of the sheets 2, as often as it flags pure noise. With only the two horizontal patterns it stays so; with always the same pattern, sheet 2 carries the picture itself, χ² = 400, as large as the number of pixels.",
+        "shift_intro": "Shifted: if sheet 2 lies off, a dot of sheet 1 meets a dot of sheet 2 that belongs to another pixel or to the same one. The patterns of two pixels are drawn independently, each dot black with 1/2.",
+        "shift": "Two dots from different pixels are black when stacked unless both are clear: with 3/4. Shifted by a whole pixel, that holds for every dot, whether the pixel is light or dark.",
+        "shift_numbers": "Shifted by two dots, every pixel is 75 % black on average, and the picture is gone. Shifted by one dot, two dots of each pixel still meet dots of the same pixel: light pixels are then 79.2 % black on average, dark ones 70.8 %, a faint negative; one dot diagonally, 77.1 % and 72.9 %.",
+        "eye_intro": "The eye: Naor and Shamir print the dots so close together that the eye averages them. A normal eye (20/20) separates two points of light a minute of arc apart.",
+        "eye": "A dot of width S seen from the distance D appears under the visual angle V. From the distance at which it appears under a minute of arc, the dots merge; the page takes that as a sharp line.",
+        "eye_numbers": "Dots of 2 mm merge from 6.9 m, dots of 1 mm from 3.4 m. From afar each sheet alone shows the same grey everywhere: two of four dots black."
+      },
+      "computed": {
+        "system": "Nothing here moves by an equation: the page draws random numbers, lays patterns and counts. The sheets come from a seeded random generator (Mulberry32): pixel i, row by row, gets the i-th number u_i and with it its pattern. So a seed is a pair of sheets; “New sheets” takes the next one.",
+        "draw": "The pattern of sheet 1 for pixel i: the i-th random number times six, rounded down.",
+        "pvalue": "The p-value, the upper tail of the χ² distribution with k degrees of freedom, in closed form for odd k: the complementary error function and a short sum.",
+        "solved": "What the sheets show stacked is counted dot by dot. What they show on average is summed exactly for every pixel over all of sheet 1's patterns: within one pixel over the patterns themselves, from different pixels as the product of two independent probabilities. The test's 1000 pairs have the seeds from the page's on.",
+        "left_out": "Left out: the eye's gradual blur (the page draws a sharp line); sheets that are not quite clear and dots that are not quite black; sheets laid on slanted or turned; schemes for three sheets and more, and for shades of grey. And a sheet 1 used twice: the two sheets 2 of two pictures show, stacked, where the pictures differ (all black) and where they do not (half). Like a one-time pad, sheet 1 serves once."
+      },
+      "symbols": {
+        "a": "pattern of sheet 1 for pixel i, one of the six",
+        "b": "pattern of sheet 2 for pixel i",
+        "abar": "the pattern's complement: black and clear swapped",
+        "x": "colour of pixel i: 0 light, 1 dark",
+        "j": "one of the six patterns",
+        "H": "number of black dots of a pixel, stacked",
+        "or": "stacked: black where either sheet is black",
+        "alpha": "contrast after Naor and Shamir",
+        "m": "dots per pixel",
+        "chi": "Pearson's test statistic",
+        "O": "counted pixels of colour r with pattern c",
+        "E": "number expected under independence",
+        "N": "number of pixels",
+        "k": "degrees of freedom",
+        "Ps": "probability that a dot is black when stacked, the two dots coming from different pixels",
+        "V": "visual angle",
+        "S": "width of a dot",
+        "D": "distance of the eye",
+        "u": "the generator's random number for pixel i",
+        "p": "p-value",
+        "y": "half of χ²",
+        "Gamma": "gamma function"
+      }
+    },
+    "checks": {
+      "cases": {
+        "shares": {
+          "contrast": {
+            "title": "Stacked: contrast 1/2",
+            "setting": "The page's sheets for the heart, exactly on each other.",
+            "reads": "Any single share is a random choice of two black and two white dots and looks medium grey. Stacked, the result is either medium grey (for white) or completely black (for black). The contrast α is the relative difference in black dots between the two.",
+            "why": "Checks that the page makes the sheets by the rule and stacks them correctly. By hand: (4 − 2)/4 = 1/2, as 1/2^(k−1) for k = 2 sheets."
+          },
+          "critical": {
+            "title": "χ² = 11.07 at 5 degrees of freedom: p = 0.05",
+            "setting": "The test the page runs on one sheet: 2 × 6 cells, so 5 degrees of freedom.",
+            "reads": "The source's table gives χ² = 11.07 at the p-value 0.05 for 5 degrees of freedom. The p-value is the probability of a value at least as extreme: 1 minus the cumulative distribution function.",
+            "why": "Checks the page's p-value where it calls a sheet “conspicuous”. By hand: the table; the page gives 0.05001, and the table rounds to hundredths, which moves p by 0.0001."
+          },
+          "mean_chi": {
+            "title": "1000 sheets 2: mean χ² = 5",
+            "setting": "1000 pairs of sheets for the heart from the page's seed on, each sheet 2 tested alone.",
+            "reads": "A χ²-distributed variable with k degrees of freedom has expectation k and variance 2k; the mean of n of them has variance 2k/n. A table of r rows and c columns has (r − 1)(c − 1) degrees of freedom.",
+            "why": "Checks that sheet 2 behaves like pure noise: if it depended on the picture, its χ² would be higher on average. By hand: (2 − 1)(6 − 1) = 5; the page gives 5.01, three standard errors are allowed, 3·√(10/1000)/5 = 6 %."
+          },
+          "one_subpixel": {
+            "title": "Shifted by one dot: a faint negative",
+            "setting": "The page's sheets for the heart, sheet 2 one dot to the right.",
+            "reads": "Every pixel becomes 2 × 2 dots on each sheet in one of six forms: horizontal, vertical, diagonal. Stacked, the “or” holds: a dot is black if it is black on either sheet.",
+            "why": "Checks what the page shows on average when the sheets do not fit. By hand: working through the six patterns gives dark pixels 17/24 and light ones 19/24, a difference of −1/12.",
+            "step": "No source computes the shift. One dot to the right, a pixel's right column on sheet 1 lies under the left column of the same pixel on sheet 2 (the same pattern over light, the complement over dark pixels); its left column under another pixel, whose dots are black independently with 1/2 each, together black with 3/4. Averaged over the six patterns: light 19/24, dark 17/24."
+          },
+          "no_chance": {
+            "title": "Without chance: sheet 2 gives the picture away, χ² = 400",
+            "setting": "Sheet 1 carries the same pattern everywhere; sheet 2 tested alone.",
+            "reads": "The phi coefficient, called MCC in machine learning, measures the association of two features with two values each: +1 is a perfect prediction. For a 2 × 2 table, |MCC| = √(χ²/n).",
+            "why": "Checks that the page's test finds a leak where there is one: without chance the pattern on sheet 2 predicts every pixel's colour, |φ| = 1. By hand: χ² = n = 400 pixels."
+          },
+          "acuity": {
+            "title": "Dots of 1.75 mm merge from 6 m",
+            "setting": "Dots of 1.75 mm, seen from 6 m.",
+            "reads": "6/6 or 20/20 vision means separating two points of light a minute of arc apart; from 6 m such an eye separates contours about 1.75 mm apart. The visual angle is V = 2·arctan(S/2D).",
+            "why": "Checks the distance from which the page merges the dots into grey. By hand: the source's 6 m; the page gives 6.016 m, 0.27 % more, and the source's 1.75 mm is rounded to within 0.29 %."
+          }
+        }
+      },
+      "symbols": {
+        "shares_alpha": "contrast after Naor and Shamir",
+        "shares_H1": "black dots of a dark pixel, stacked",
+        "shares_H0": "black dots of a light pixel, stacked",
+        "shares_m": "dots per pixel",
+        "shares_k": "number of sheets",
+        "shares_p": "p-value",
+        "shares_F": "cumulative distribution function of the χ² distribution",
+        "shares_chi": "Pearson's χ²",
+        "shares_dof": "degrees of freedom",
+        "shares_rc": "rows and columns of the table",
+        "shares_sigma": "variance of the mean",
+        "shares_sheets": "number of sheets tested",
+        "shares_d1": "share of black on dark pixels, on average",
+        "shares_d0": "share of black on light pixels, on average",
+        "shares_phi": "phi coefficient",
+        "shares_pixels": "number of pixels",
+        "shares_D": "distance from which the dots merge",
+        "shares_S": "width of a dot",
+        "shares_V": "visual angle, a minute of arc"
+      }
+    }
+  }
+}

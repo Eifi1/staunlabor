@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "triangles": {
+      "at": {
+        "lamp": "Egy kis izzós lámpa áll egy fal előtt, itt 2 m-re tőle. A falra szabályos háromszögekből álló minta van festve, itt mindegyik oldala 40 cm.",
+        "hold": "Ön egy kartonháromszöget tart a fénybe: szabályosat, derékszögűt, hosszú és keskenyet vagy tompaszögűt. Az árnyéka a falra esik, többnyire ferdén és torzan.",
+        "any": "Döntse, forgassa és mozgassa, amíg az árnyéka pontosan le nem fedi a fal egyik háromszögét. Mind a négy háromszöggel sikerül, a hosszú, keskennyel is."
+      },
+      "view_scene": "A lámpa, a háromszög és a fal oldalról és felülről",
+      "view_wall": "A fal elölről, az árnyékkal",
+      "view_map": "Mely háromszögalakokat vetheti ennek a lámpának a fénye szabályos háromszögként",
+      "scene": {
+        "lamp": "Lámpa",
+        "wall": "Fal"
+      },
+      "map": {
+        "corner": "{{corner}} 180°"
+      },
+      "play": {
+        "title": "A háromszög a fényben",
+        "hint": "Döntse és forgassa a síkot, amelyben a háromszöget tartja, és tolja a lámpa vagy a fal felé. Az oldal ebben a síkban oda teszi a háromszöget, ahol a sík és a fény metszetét a legjobban fedi.",
+        "find": "Helyzet keresése",
+        "flat": "Laposan tartani",
+        "triangle": "Háromszög",
+        "triangles": {
+          "equilateral": "Szabályos",
+          "right": "Derékszögű",
+          "thin": "Keskeny",
+          "obtuse": "Tompaszögű"
+        },
+        "tilt": "Döntés",
+        "tilt_hint": "Pozitív értéknél a felső él a fal felé dől. 0°-nál a sík párhuzamos a fallal.",
+        "turn": "Forgatás",
+        "turn_hint": "Pozitív értéknél a jobb él a lámpa felé fordul.",
+        "distance": "A sík távolsága a lámpától",
+        "distance_hint": "Ahol a sík metszi a lámpából a falra bocsátott merőlegest.",
+        "lamp": "A lámpa távolsága a faltól",
+        "lamp_hint": "Minél közelebb van a lámpa a falhoz, annál szélesebb legyezőben szóródik a fénye.",
+        "miss": "Legnagyobb eltérés",
+        "spread": "A fény legyezője, θ",
+        "mid": "AB felezőpontja az árnyékban",
+        "cross": "Kettősviszony az árnyékban",
+        "caption": "Balra a lámpa, a fénye a fali háromszög csúcsai felé (vonalak), ahol a sík ezt a fényt metszi (szaggatott), az Ön háromszöge és az árnyéka. Jobbra a fal elölről: a lámpa előtti háromszög körülrajzolva, az árnyék A, B, C csúcsaival és az úttal (szaggatott) azokhoz a csúcsokhoz, amelyeket le kell fedniük.",
+        "cut": {
+          "sides": "A sík a fényből egy háromszöget vág ki, oldalai: {{cut}} cm; az Öné: {{held}} cm.",
+          "none": "A sík nem éri el a fali háromszög csúcsa felé tartó fényt (csúcs: {{corner}})."
+        },
+        "poses": {
+          "none": "Erről a lámpáról nézve nincs olyan helyzet, amelyben ennek a háromszögnek az árnyéka fed.",
+          "one": "Erről a lámpáról nézve egy helyzet van, amelyben az árnyéka fed.",
+          "some": "Erről a lámpáról nézve több helyzet van, amelyben az árnyéka fed, összesen: {{n}}.",
+          "at": "Helyzet: {{k}} / {{n}}."
+        },
+        "status": {
+          "covers": "Az árnyék lefedi a fali háromszöget: egyik csúcs sem tér el 5 mm-t.",
+          "misses": "Az árnyék legfeljebb ennyivel tér el a fali háromszögtől: {{miss}} cm.",
+          "behind": "A háromszög a lámpa mögé nyúlik, és nem vet teljes árnyékot.",
+          "wall": "A háromszög átszúrja a falat."
+        }
+      },
+      "trick": {
+        "caption": "Minden pont egy háromszögalak, szögei 5° egész számú többszörösei: felül nagy az A-nál levő szög, balra a B-nél, jobbra a C-nél levő, középen a szabályos háromszög. Kitöltve, ahol a faltól {{lamp}} m-re álló lámpa fénye kivághatja: {{possible}} / {{all}}. Szaggatott: egy szög egyenlő a legyezővel, θ = {{theta}}°; pontozott: derékszög. A gyűrűk a négy kartonháromszög, kitöltve a tartott."
+      },
+      "sweet": {
+        "trick": "A fény csak az egyeneseket őrzi meg. Háromszögének minden csúcsa ott veti az árnyékát, ahol a sugara a falat éri; ha a három csúcs a fal egyik háromszögének csúcsai felé tartó három sugáron fekszik, az árnyék lefedi azt a háromszöget. Ami a lámpához közel van, nagy lesz, ami a falhoz közel van, alig nő: ferdén tartva a háromszög az egyik irányban megnyúlik, a másikban alig.",
+        "numbers": "A hosszú, keskeny háromszög, 15 cm széles és 60 cm hosszú, akkor fed, ha majdnem a fénnyel párhuzamosan áll: 70,9°-kal megdöntve, csúcsa 1,32 m-re, rövid oldala 0,755 m-re a lámpától, vagy 84,1°-kal a másik irányba döntve, csúcsa csak 15,9 cm-re a lámpától. Nem minden alak sikerül: 2 m-ről a két csúcs felé tartó fény θ = 11,4°-os legyezőben nyílik szét, és a lámpához tartott csúcsnál éppen ekkora a szög. A térkép minden olyan alakot megtalál, amelynek legfeljebb egy szöge kisebb θ-nál, 595-ből 583-at, és egyet sem, amelynek kettő. A 120°-os, két 30°-os szögű tompaszögű háromszög csak akkor sikerül, ha a lámpa legalább 0,74 m-re áll a faltól; 0,5 m-ről csak a szabályos talál helyzetet."
+      },
+      "model": {
+        "intro": "A lámpa egy pont, H-ra a faltól. Háromszögének egy pontja, z-re a lámpa előtt (a falra bocsátott merőleges mentén) és (x, y)-ra mellette, ott veti az árnyékát, ahol a lámpából rajta át húzott egyenes a falat éri. A párhuzamos szelők tétele szerint:",
+        "shadow": "Ami közelebb van a lámpához, nagyobb lesz, H/z-szeresére. A fal felé félúton tartva az árnyék kétszer akkora: az oldal elején 30 cm széles, és legfeljebb 56,3 cm-rel tér el a fali háromszögtől.",
+        "lines": "Az egyenesek egyenesek maradnak, a háromszögből ismét háromszög lesz. A hosszak, a szögek, sőt a hosszak arányai is megváltoznak, amint a háromszög ferdén áll. Csak egy egyenes négy pontjának kettősviszonya marad meg, az AB oldalon például A, B, a felezőpont M és a negyedelőpont Q kettősviszonya:",
+        "cross": "A kettősviszony: a kartonon 3, az árnyékban ismét 3, akárhogy áll is a háromszög. A szakaszok előjellel számítanak, az egyenes egyik irányában pozitívan.",
+        "midpoint": "A felezőpont viszont nem marad felezőpont. Az árnyéka a végpontok z mélységének arányában osztja az oldal árnyékát, ez egy lépés az árnyék képletéből. Ha a keskeny háromszög csúcsát 15,9 cm-re tartjuk a lámpától, AB felezőpontjának árnyéka A-tól az út 82,6 %-ánál van, a másik helyzetben 36,4 %-ánál.",
+        "pose_intro": "Mikor fed az árnyék? Pontosan akkor, ha minden csúcs a fal megfelelő csúcsa felé tartó sugáron fekszik, s₁, s₂ és s₃ távolságra a lámpától. A háromszög oldalai összekötik ezeket a pontokat, és a koszinusztétel három egyenletet ad a három távolságra:",
+        "pose": "A centrális perspektíva hárompontos feladata (P3P): adottak az a, b, c oldalak és a sugarak közti α, β, γ szögek a lámpánál, keressük a távolságokat. Grunert 1841-ben negyedfokú egyenletre vezette vissza; ennek legfeljebb négy valós megoldása van, többnyire kettő.",
+        "grunert": "Ezért többnyire két helyzet van: a keskeny, a derékszögű és a tompaszögű háromszögnek 2 m-ről kettő-kettő. A szabályosnak négy: laposan a falon, ahol önmaga árnyéka, és három 13,2°-kal megdöntött, amelyekben két csúcs a falon marad, a harmadik pedig 1,934 m-re áll a lámpától. Ha a lámpa a háromszög közepe előtt áll, a három sugár egyformán távol van egymástól, θ szöggel:",
+        "spread": "A fény legyezője, a két csúcs felé tartó sugarak szöge, a koszinusztételből a lámpa–csúcs–csúcs háromszögben. Minél közelebb áll a lámpa a falhoz, annál szélesebb a legyező.",
+        "numbers": "2 m-ről θ = 11,4°, 1 m-ről 22,5°, 0,5 m-ről 42,6°, 4 m-ről 5,7°."
+      },
+      "computed": {
+        "system": "Az oldalnak nincs szüksége időbeli ciklusra: mindent az Ön böngészőjében számol, ugyanazokkal a lépésekkel, mint az oldal számítómagja. A helyzetekhez a harmadik egyenlet mentén halad. Ha az 1. és 2. csúcs a sugarán c távolságra van egymástól, egy φ szög minden lehetőséget leír; a második egyenlet ehhez a 3. csúcs két távolságát adja, az elsőből pedig egy r(φ) maradék marad:",
+        "walk": "Az oldal 2000 lépésben halad végig φ-n, mindkét előjellel, és megfelez minden intervallumot, amelyben a maradék előjelet vált, amíg tovább nem felezhető. Két megoldást, amelyek egy lépésnél közelebb vannak egymáshoz, elvét; ez csak a lehetséges határán fordul elő, ahol két helyzet egybeesik.",
+        "fit_intro": "Hogy Önnek csak a síkot kelljen tartania, az oldal maga teszi bele a háromszöget: oda, ahol a sík és a fény metszetét a legjobban fedi, bármelyik csúcsot bármelyikre, elejével vagy hátával a fény felé.",
+        "fit": "A ϑ elforgatás, amely a csúcsok távolságnégyzeteinek összegét a legkisebbé teszi, és ez az E összeg: a síkbeli Prokrusztész-feladat, zárt alakban megoldva. A csúcsok hat párosítása és a két oldal közül az oldal a legkisebb E-jűt választja.",
+        "left_out": "Kihagyva: a lámpa mérete (egy pont, tehát éles árnyékok); a karton vastagsága; a kéz a fényben; a múzeum háromszögeinek méretei, amelyeket a leírása nem ad meg (az oldal a fali háromszögekre 40 cm-t vesz fel). Egy helyzet csak akkor számít, ha minden csúcs a lámpa és a fal között van, és a sík legfeljebb 89°-kal van megdöntve vagy elforgatva."
+      },
+      "symbols": {
+        "xy_wall": "a pont árnyéka a falon, az ottani háromszög közepétől",
+        "xy": "a pont oldalt, a lámpából a falra bocsátott merőlegeshez képest",
+        "z": "a pont a lámpa előtt, a merőleges mentén",
+        "H": "a lámpától a falig",
+        "AB": "háromszögének két csúcsa",
+        "MQ": "AB felezőpontja és az A-tól számított negyedelőpont",
+        "signed": "szakaszok az egyenesen, előjellel",
+        "t": "hol van a felezőpont árnyéka AB árnyékán, A-tól számított hányadként",
+        "zAB": "A és B mélysége a lámpa előtt",
+        "s": "a csúcsok távolsága a lámpától, a sugaraik mentén",
+        "abc": "a háromszög oldalai, a = |BC|, b = |CA|, c = |AB|",
+        "angles": "a lámpánál levő szögek a 2. és 3., az 1. és 3., az 1. és 2. csúcs felé tartó sugarak között",
+        "theta": "a legyező, a két csúcs felé tartó sugarak szöge",
+        "R": "a fali háromszög közepétől egy csúcsáig",
+        "side": "a fali háromszögek oldala, 40 cm",
+        "phi": "az 1. csúcsnál levő szög a lámpa–1. csúcs–2. csúcs háromszögben",
+        "r": "az első egyenlet maradéka",
+        "x_held": "háromszögének csúcsai, a súlypontjuktól",
+        "y_cut": "a metszet csúcsai, a súlypontjuktól",
+        "vartheta": "háromszögének elforgatása a síkban",
+        "E": "a csúcsok távolságnégyzeteinek összege"
+      }
+    },
+    "checks": {
+      "cases": {
+        "triangles": {
+          "parallel": {
+            "title": "A fallal párhuzamosan: 0,20 m-es metszet",
+            "setting": "Az oldal eleje: a keskeny háromszög laposan, a sík 1 m-re a lámpától, a lámpa 2 m-re a faltól.",
+            "reads": "Egy S pontból induló két sugarat két párhuzamos metsz: a párhuzamosokon levő szakaszok úgy aránylanak, mint az S-től mért távolságok, |AC|/|BD| = |SA|/|SB|; több sugárnál ez a párhuzamosok minden szakaszára áll. A képsík f távolságra van a perspektíva középpontja előtt.",
+            "why": "Ellenőrzi, hol metszi a sík a fényt. Kézzel: 0,40 m · 1 m/2 m = 0,20 m. A rossz távolságban vagy rossz méretben levő metszet itt kiderülne."
+          },
+          "grunert": {
+            "title": "A csúcs 0,15894 m-re a lámpától, Grunert egyenletéből",
+            "setting": "A keskeny háromszög, 15, 60 és 60 cm, a második helyzetében, csúcsával a lámpa felé; a lámpa 2 m-re a faltól.",
+            "reads": "Grunert (1841) az s₂ = u·s₁ és s₃ = v·s₁ helyettesítést a három koszinusztételbe teszi, és v-ben negyedfokú egyenletet kap A₄…A₀ együtthatókkal; minden v megoldáshoz (8) adja u-t és (5) s₁-et. Haralick és szerzőtársai kiírják az együtthatókat.",
+            "why": "Az oldal helyzeteit egy másik egyenleten ellenőrzi, mint amelyen az oldal végighalad. Kézzel: cos α = cos β = cos γ = 0,98026; az egyenlet megoldása v = 4,75, ehhez u = 4,75 és s₁ = 0,15894 m."
+          },
+          "two_poses": {
+            "title": "A derékszögű háromszög: két helyzet",
+            "setting": "A derékszögű háromszög, 30, 40 és 50 cm, az első helyzetében; a lámpa 2 m-re a faltól.",
+            "reads": "A negyedfokú egyenletnek legfeljebb négy valós megoldása lehet; többnyire kettőt ad.",
+            "why": "Ellenőrzi, hogy az oldal egy helyzetet sem hagy ki és egyet sem talál ki. Kézzel: megszámolva az egyenlet azon v > 0 megoldásai, amelyeknek mindhárom távolsága pozitív és a fal előtt végződik: kettő."
+          },
+          "four_poses": {
+            "title": "A szabályos háromszög ferdén: egy csúcs 1,93382 m-re a lámpától",
+            "setting": "A szabályos háromszög, 40 cm, a harmadik helyzetében, 13,2°-kal megdöntve; a lámpa 2 m-re a faltól.",
+            "reads": "A P3P-feladat három koszinusztétele, Y² + Z² − YZp = b′² és így tovább, p = 2 cos α. Legfeljebb négy valós megoldás.",
+            "why": "Ellenőrzi, hogy az oldal mind a négy helyzetet megtalálja, nem csak a falon fekvő laposat. Kézzel: ℓ = 2,01329 m, cos θ = 0,98026, s₁ = 0,96053 · 2,01329 m = 1,93382 m.",
+            "step": "Ha két csúcs a falon marad, s₂ = s₃ = ℓ, a köztük levő oldal négyzete 2ℓ²(1 − cos θ), és az s₁-re felírt koszinusztétel s₁² − 2ℓ·cos θ·s₁ − ℓ²(1 − 2cos θ) = 0 lesz: s₁ = ℓ (laposan a falon) vagy s₁ = (2cos θ − 1)·ℓ."
+          },
+          "cross_ratio": {
+            "title": "A kettősviszony megmarad: 3",
+            "setting": "A keskeny háromszög a második helyzetében, mint a második esetben.",
+            "reads": "Egy egyenes négy pontjának (A, B; C, D) = (AC·BD)/(BC·AD) kettősviszonya, előjeles szakaszokkal, centrális vetítésnél megmarad; a hosszak és arányaik nem.",
+            "why": "Az AB oldal árnyékát ellenőrzi az M felezőponttal és a Q negyedelőponttal. Kézzel: (½ · (−¾))/((−½) · ¼) = 3, a kartonon is, a falon is."
+          },
+          "midpoint": {
+            "title": "A felezőpont nem marad felezőpont: az út 0,82609 részénél",
+            "setting": "A keskeny háromszög a második helyzetében, mint a második esetben.",
+            "reads": "A centrális vetítés nem aránytartó; csak a kettősviszony marad meg. Egy (x̄, ȳ, z̄) pont a képsíkon az (x̄/(1 − z̄/d), ȳ/(1 − z̄/d)) helyre esik.",
+            "why": "AB felezőpontjának árnyékát ellenőrzi. Kézzel, Grunert távolságaival a második esetből: 0,75498/(0,15894 + 0,75498) = 0,82609.",
+            "step": "A vetítés képletéből: az A + t·(B − A) pont árnyéka az A'-től B'-ig tartó út t·z_B/((1 − t)·z_A + t·z_B) részénél van, a felezőponté tehát z_B/(z_A + z_B)-nél. A mélységek z = s·H/ℓ, mindhárom sugárra ugyanazzal a tényezővel."
+          }
+        }
+      },
+      "symbols": {
+        "tri_cut": "a sík és a fény metszetének oldala",
+        "tri_side": "a fali háromszögek oldala",
+        "tri_d": "a lámpától a síkig",
+        "tri_H": "a lámpától a falig",
+        "tri_uv": "a 2. és 3. csúcs távolsága osztva az 1. csúcséval",
+        "tri_A": "Grunert együtthatói, az oldalakból és a szögekből",
+        "tri_K": "(a² − c²)/b²",
+        "tri_s1": "az 1. csúcs távolsága a lámpától",
+        "tri_abc": "a háromszög oldalai, a = |BC|, b = |CA|, c = |AB|",
+        "tri_angles": "a lámpánál levő szögek a sugarak között",
+        "tri_N": "a helyzetek száma",
+        "tri_s": "a csúcsok távolsága a lámpától",
+        "tri_ell": "a lámpától a fali háromszög egy csúcsáig",
+        "tri_theta": "a két csúcs felé tartó sugarak szöge",
+        "tri_AB": "a háromszög két csúcsa",
+        "tri_MQ": "AB felezőpontja és A-tól számított negyedelőpontja",
+        "tri_primes": "az árnyékaik",
+        "tri_signed": "szakaszok az egyenesen, előjellel",
+        "tri_t": "a felezőpont árnyéka, az A'-től B'-ig tartó út hányadaként",
+        "tri_z": "A és B mélysége a lámpa előtt",
+        "tri_sAB": "A és B távolsága a lámpától"
+      }
+    }
+  }
+}

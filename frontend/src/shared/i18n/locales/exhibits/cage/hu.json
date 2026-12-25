@@ -1,0 +1,149 @@
+{
+  "experiments": {
+    "cage": {
+      "at": {
+        "cage": "Fémrudakból álló kalitka, elég nagy ahhoz, hogy egy ember egy széken üljön benne. Mellette nagyfeszültségű generátor áll.",
+        "sparks": "A generátor hosszú szikrákat szór a kalitkára. Csattanva csapnak a rudakba – bent minden nyugodt marad.",
+        "radio": "Egy rádió a kalitkában elnémul, pedig a rudak között ki lehet látni."
+      },
+      "view": "Metszet a kalitkán át: az elektromos tér erőssége színekkel, a rudak és a mérőszonda",
+      "probe": "Mérőszonda",
+      "play": {
+        "title": "A kalitka a térben",
+        "hint": "Válassza ki a rudak számát vagy egy zárt burkot, állítsa be a külső teret, és húzza végig a mérőszondát a téren.",
+        "shell": "Zárt burok",
+        "shell_hint": "Rudak helyett lemezből készült burok, lyukak nélkül.",
+        "bars": "Rudak körben",
+        "bars_hint": "Több rúd keskenyebb réseket jelent. A számítás rácsa ezeket a számokat engedi meg.",
+        "bars_value": "{{count}} rúd",
+        "field": "Külső tér",
+        "field_hint": "A generátor tere a kalitka körül, kalitka nélkül mérve.",
+        "relax": "A relaxáció megmutatása",
+        "outside_arrow": "Külső tér",
+        "key_outside": "E₀ (kint)",
+        "key_twice": "2 E₀",
+        "caption": "Metszet a kalitkán át, a tér balról jobbra halad: sötét – nincs tér, világos – erős tér. A pontok a rudak a vastagságukkal. Húzza a mérőszondát, vagy koppintson a képre.",
+        "status_shell": "Zárt burok: bent nincs tér.",
+        "status_bars": "{{count}} rúd: középen a külső tér {{share}} %-a marad.",
+        "probe_reads": "A mérőszondánál: {{field}} kV/m, a külső tér {{share}} %-a.",
+        "sweeping": "Relaxáció: {{done}}. menet / {{sweeps}}"
+      },
+      "figures": {
+        "centre": "Tér középen",
+        "surface": "A buroknál, a tér felé",
+        "spacing": "A rudak távolsága",
+        "bar": "A rudak vastagsága",
+        "settled": "Nyugalomban ennyi menet után"
+      },
+      "line": {
+        "title": "Keresztül a kalitkán",
+        "hint": "A térerősség egy, a közepen és két rúd közötti résen átmenő egyenes mentén, a zárt burokéval együtt; 100 % a külső tér.",
+        "shell": "Zárt burok",
+        "field": "Térerősség",
+        "along": "Hely az egyenesen"
+      },
+      "model": {
+        "intro": "A generátor elektromos teret kelt a kalitka körül. A fémben a töltések szabadon mozognak: a tér a kalitka egyik oldalára tolja őket, amíg az egész fém egy potenciálra nem kerül. Az eltolt töltések saját teret keltenek, és ez belül kioltja a külső teret – zárt buroknál teljesen, rudaknál nagyrészt.",
+        "laplace": "A rudak között a potenciálnak nincsenek dombjai és mélyedései: minden pontban a környezete átlaga. A tér a lejtése.",
+        "shell": "Zárt burok, egy hosszú henger keresztben a térben: kívül a tér ott a legerősebb, ahol a burkot éri, kétszer akkora, mint a külső tér; belül nulla.",
+        "ripple": "Egy rúdsor közelében a potenciál rúdtól résig fel-le hullámzik. Ez a hullámzás minden rúdtávolsággal, amennyivel távolodunk egy egyenes sortól, az 535-ödére esik (e^2π, Feynman). A kalitkában a sor gyűrűvé hajlik, és a hullámzás befelé r/R egy hatványaként csökken.",
+        "cage": "Ami marad, az egyenletes, gyenge tér az egész belsőben. Chapman, Hewett és Trefethen (2015) sok vékony rúdra adja meg: a rudak számával csak nagyjából fordított arányban csökken, és a vékonyabb rudak többet engednek be."
+      },
+      "symbols": {
+        "phi": "elektromos potenciál",
+        "xy": "hely a metszetben",
+        "e": "elektromos tér",
+        "e0": "külső tér, kalitka nélkül",
+        "r_cage": "a kalitka sugara",
+        "r": "távolság a középponttól",
+        "theta": "szög a tér irányához",
+        "ripple": "a potenciál hullámzása rúdtól résig",
+        "z": "távolság a rúdsortól",
+        "a": "a rudak távolsága",
+        "e_inside": "tér belül",
+        "n": "a rudak száma",
+        "r_bar": "egy rúd sugara",
+        "phi_ij": "potenciál az i, j rácspontban",
+        "omega": "túlrelaxáció, itt 1,92",
+        "u": "egy gyűrű helye a rácsban"
+      },
+      "sweet": {
+        "holes": "A trükk: nem a lyukak engedik be a teret. A rudak közelében a tér rúdtól résig fel-le hullámzik, de ez a hullámzás befelé gyorsan elhal. Csak egy egyenletes, gyenge tér jut be – és egy zárt burok még azt is kizárja.",
+        "linear": "12 rúddal középen a külső tér 26 %-a marad, 24 rúddal 10,5 %, 60 rúddal 1,8 %. Kétszer annyi rúd a tér 0,40-ét hagyja meg, nem egy parányi töredékét: a védelem csak nagyjából olyan gyorsan nő, mint a rudak száma.",
+        "thick": "Ez a rudak vastagságán múlik (Chapman, Hewett és Trefethen, 2015): töltést vinni egy vékony rúdra munkába kerül, ezért nem mozdul el elég töltés ahhoz, hogy teljesen kioltsa a teret. Képletük és az oldal rácsa 24 rúdig 1,2 %-on belül egyezik; 60 rúdnál, amelyek már csak egy rácslépésnyire vannak egymástól, a rács 18 %-kal többet ad.",
+        "grid": "Az oldal rácsa",
+        "formula": "Chapman, Hewett és Trefethen képlete",
+        "middle": "Tér középen",
+        "bars": "Rudak körben"
+      },
+      "computed": {
+        "grid": "Az oldal egy 1 m sugarú, hosszú kalitka keresztmetszetét számolja: a potenciált gyűrűkből és küllőkből álló rácson, körben 120 ponttal, a gyűrűk a távolság logaritmusa szerint egyenletesen elosztva, a középpont körüli 5 cm-től 54 m-ig kifelé. Így az egyenlet a rácson ugyanúgy írható, mint x-ben és y-ban, a rudak gyűrűje pedig egyenes sorrá válik. Mivel a tér tükörszimmetrikus, a kör negyede elég.",
+        "step": "A relaxáció egy menete: minden pont az út 1,92-szeresével lép a négy szomszédja átlaga felé. A külső térrel indul mindenütt, a kalitkán belül is, és 500 menetet tesz; legfeljebb 350 után egyetlen pont sem mozdul többet, mint E₀·R 10⁻¹²-szerese.",
+        "bars": "Minden rúd egy rácspont, amelyet a kalitka potenciálján tartunk. Egy ilyen pont úgy hat a térre, mint egy rácsállandó ötödének megfelelő sugarú kerek rúd: itt 2,1 cm vastag, 12 rúdnál 52,4 cm-re egymástól. A zárt burok mind a 120 pontban egy rúd. A középponttól 5 cm-en belül a teret egyenletesnek vesszük. „A relaxáció megmutatása” a szeme láttára újra kiszámítja a kalitkát, menetről menetre.",
+        "check": "Az oldal tesztjei ellenőrzik: a zárt burokban semmi sem marad abból a térből, amellyel a relaxáció indul; kívül a tér egy vezető hengeré, a buroknál kétszerese a külső térnek. A rudas kalitkában a tér középen egyenletes, több rúddal gyengül, és egyezik Chapman, Hewett és Trefethen képletével; a rudak közelében a hullámzás befelé r egy hatványaként csökken. A számítás az Ön böngészőjében fut, ugyanazokkal a lépésekkel, mint az oldal számítómagjában.",
+        "left_out": "Kimaradt: a harmadik dimenzió – egy hosszú rudas kalitka metszete van kiszámítva, a térrel keresztben a rudakra, míg egy valódi kalitka minden oldalról záró háló; a rudak vastagsága, amelyet a rács szab meg; az olyan hullámok, mint a rádióé, és a szikrák fénye, mert a kiszámított tér nyugvó; maguk a szikrák és a töltés, amelyet a kalitkára visznek."
+      }
+    },
+    "checks": {
+      "cases": {
+        "cage": {
+          "shell_inside": {
+            "title": "A zárt burokban: nincs tér",
+            "setting": "A zárt burok, 1 m sugarú, 100 kV/m-es térben; a relaxáció ezzel a térrel indul belül is. A belül megmaradó legerősebb tér.",
+            "reads": "Egy zárt fémburok belsejében nincs tér, akármilyen erős is kint.",
+            "why": "Ellenőrzi, hogy a burok tömör, és hogy a relaxáció végigfutott: a kiinduló térből kevesebb mint 10⁻¹² marad."
+          },
+          "shell_surface": {
+            "title": "A buroknál: kétszer olyan erős",
+            "setting": "A zárt burok a térben; a tér közvetlenül a burkon kívül, ahol a tér eléri.",
+            "reads": "Egyenletes térben keresztben álló vezető henger: ahol a tér eléri, ott a felületén a legerősebb, kétszerese a külső térnek.",
+            "why": "Egy kézzel ismert megoldáson ellenőrzi a számítómagot. Az 54 m-re lévő fal, ahol a tér rögzítve van, és a rács lépése 1,2 · 10⁻⁴-nel tolja el az eredményt."
+          },
+          "cage_centre": {
+            "title": "Tizenkét rúd egy negyedet enged be",
+            "setting": "A 12 rudas kalitka 100 kV/m-es térben; a tér középen.",
+            "reads": "Chapman, Hewett és Trefethen megadja a teret egy n vékony, r sugarú rúdból álló gyűrű közepén; a képlet sok vékony rúdra érvényes.",
+            "why": "Ellenőrzi, mennyi teret enged be a kalitka: a rács szerint 25,9 %, a képlet szerint 25,8 %, 0,6 % eltéréssel.",
+            "step": "A forrás egy |zs| távolságban lévő ponttöltéssel számol; egyenletes külső térben 1/|zs| a külső tér lesz. Egy rögzített rácspont úgy hat, mint egy e^(−γ)/√8 rácslépés sugarú rúd (a második forrás szerint így nő a potenciál egy rácspont körül), körben 120 pontnál 0,0104 sugárnyi."
+          },
+          "doubling": {
+            "title": "Kétszer annyi rúd: alig több, mint a tér fele",
+            "setting": "A 24 rudas kalitka a 12 rudashoz képest: a tér középen, az egyik osztva a másikkal.",
+            "reads": "A rudak számának minden megkétszerezésével a tér a kalitkában csak nagyjából a felére csökken – nem a rések szűkülésével exponenciálisan növő tényezővel.",
+            "why": "Ellenőrzi, hogy a védelem a rudak számával csak lassan nő: a rács szerint 0,405, a képlet szerint 0,403.",
+            "step": "Mint fent: a képlet 24 és 12 rúdra egy rácspont sugarával, az egyik osztva a másikkal."
+          },
+          "ripple": {
+            "title": "A rudak hullámzása befelé elhal",
+            "setting": "A 4 rudas kalitka; a potenciál cos 3θ része két gyűrűn, 10 és 30 rácslépéssel a rudakon belül, a középponttól 0,59 és 0,21 sugárnyira.",
+            "reads": "Egy egyenes rúdsor előtt a potenciál hullámzása a sortól mért távolsággal exponenciálisan csökken, e^(−2πy/a) hatványaiban; N rúdból álló gyűrűben (r/R)^N hatványaiban.",
+            "why": "Ellenőrzi, milyen gyorsan szűnnek meg befelé érezhetők lenni a rések. A rácson a hullámzás 0,7 %-kal lassabban csökken, mint a képlet szerint.",
+            "step": "A külső térben a rudak olyan töltéseket hordoznak, amelyek a gyűrű mentén cos θ szerint változnak. Az N rúddal ez a cos((N − 1)θ) és cos((N + 1)θ) részeket adja; az első befelé r^(N−1) szerint csökken, 4 rúdnál r³ szerint."
+          },
+          "settled": {
+            "title": "A relaxáció célba ért",
+            "setting": "A zárt burok 100 kV/m-es térben; a potenciál a középponttól 1,98 m-re, a tér irányában.",
+            "reads": "Az egymást követő túlrelaxáció (SOR) minden 0 és 2 közötti ω-ra konvergál, ha az egyenletek szimmetrikusak és pozitív definitek, mint a rácséi.",
+            "why": "Ellenőrzi, hogy 500 menet elég: az ottani potenciál, −147,04 kV, 10⁻¹² pontossággal egyezik a rácsegyenletek pontos megoldásával.",
+            "step": "A burok körül (A·λ^k + B·λ^−k)·cos θ pontosan megoldja a rácsegyenleteket, cosh(ln λ) = 2 − cos h mellett, h a rácslépés: minden pont ekkor négy szomszédja átlaga. A burkon a nulla és a legkülső gyűrűn a külső tér rögzíti A-t és B-t."
+          }
+        }
+      },
+      "symbols": {
+        "cage_E": "elektromos tér",
+        "cage_E0": "külső tér",
+        "cage_R": "a burok sugara",
+        "cage_share": "tér középen, a külső tér hányadaként",
+        "cage_n": "a rudak száma",
+        "cage_r": "egy rúd sugara, a kalitka sugarában mérve",
+        "cage_gamma": "Euler-állandó, 0,5772",
+        "cage_h": "rácslépés, 2π/120",
+        "cage_c": "a potenciál cos 3θ része",
+        "cage_r12": "a két gyűrű távolsága a középponttól",
+        "cage_phi": "potenciál",
+        "cage_lambda": "a rács tényezője gyűrűről gyűrűre",
+        "cage_k": "gyűrűk a burkon kívül"
+      }
+    }
+  }
+}

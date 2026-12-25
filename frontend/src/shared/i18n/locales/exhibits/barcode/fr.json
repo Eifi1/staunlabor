@@ -1,0 +1,187 @@
+{
+  "experiments": {
+    "barcode": {
+      "at": {
+        "till": "Sous le code-barres d’un emballage se trouvent des chiffres, le plus souvent treize. Si la caisse n’arrive pas à lire les barres, quelqu’un tape les chiffres, et une erreur est vite arrivée. La caisse peut la remarquer sans connaître le produit.",
+        "page": "Ici, c’est vous qui faites les erreurs : changez un chiffre, échangez deux voisins ou tapez le numéro d’un emballage de votre cuisine. Sous les barres s’affiche ce que calcule la caisse. Ce que vous tapez reste dans votre navigateur.",
+        "history": "Le code-barres de nos emballages vient de l’UPC américain. Le premier article muni d’un UPC lu à une caisse de magasin fut un paquet de chewing-gum, le 26 juin 1974 à Troy, dans l’Ohio. L’UPC a douze chiffres, et là aussi le dernier monte la garde."
+      },
+      "view_bars": "Code-barres avec ses treize chiffres ; dessous, combien de fois chacun compte, et la somme",
+      "view_steps": "Tableau : de combien une erreur de 1 à 9 déplace le dernier chiffre de la somme",
+      "view_pairs": "Tableau de toutes les paires de chiffres ; sont encadrées celles dont la règle ne remarque pas l’échange",
+      "digit": "Chiffre {{place}} : {{digit}}",
+      "sum_even": "Somme {{sum}} = {{tens}} · 10",
+      "sum_over": "Somme {{sum}} = {{tens}} · 10 + {{over}}",
+      "mend_one": "Un seul de ces chiffres, mis à sa place, rendrait la somme juste :",
+      "mend_none": "La somme est juste : aucune erreur n’est visible.",
+      "play": {
+        "title": "À la caisse",
+        "hint": "Touchez un chiffre, ou laissez le hasard faire une erreur avec « Faute de frappe ».",
+        "slip": "Faute de frappe",
+        "restart": "Comme imprimé",
+        "number": "Numéro",
+        "numbers": {
+          "pen": "Stylo",
+          "book": "Livre",
+          "ahv": "Numéro AVS",
+          "own": "Le vôtre"
+        },
+        "captions": {
+          "pen": "Le numéro d’un stylo.",
+          "book": "Le numéro d’un livre, un ISBN.",
+          "ahv": "Un numéro AVS inventé (assurance sociale suisse), dessiné ici en code-barres.",
+          "own": "Votre propre numéro."
+        },
+        "legend": "En jaune, les barres des derniers chiffres touchés ; en rouge, les chiffres qui diffèrent du numéro imprimé.",
+        "first": "Le premier chiffre n’a pas de barres à lui. Il se cache dans le choix des motifs A et B de la moitié gauche.",
+        "own": "Treize chiffres",
+        "own_hint": "D’un emballage ou d’un livre. Si le numéro n’a que douze chiffres, mettez un 0 devant.",
+        "tap": "Toucher veut dire",
+        "taps": {
+          "one": "Chiffre +1",
+          "swap": "Échanger avec celui de droite"
+        },
+        "mend": "Où pourrait être l’erreur ?",
+        "mend_note": "Montre pour chaque place le chiffre qui rendrait la somme juste.",
+        "sum": "Somme",
+        "over": "En trop",
+        "over_note": "au-dessus du multiple de dix inférieur",
+        "last": "Dernier chiffre qui convient",
+        "last_note": "pour les douze premiers",
+        "status": {
+          "missing": "Chiffres encore manquants : {{n}}.",
+          "twelve": "Le treizième chiffre qui va avec ces douze est {{digit}}.",
+          "equal": "Les deux chiffres sont égaux. Les échanger ne change pas le numéro.",
+          "fine": "La somme est {{sum}}, un multiple de dix. La caisse accepte le numéro.",
+          "wrong": "La somme est {{sum}}, qui n’est pas un multiple de dix. Le numéro ne peut pas être juste ainsi.",
+          "caught": "Remarqué ! La somme est {{sum}}, qui n’est pas un multiple de dix. La caisse refuse le numéro.",
+          "missed": "Pas remarqué ! Le numéro est faux, mais la somme est {{sum}}, un multiple de dix."
+        }
+      },
+      "rules": {
+        "title": "Qu’est-ce qui passe ?",
+        "hint": "Choisissez une règle. Sont encadrées les paires dont elle ne remarque pas l’échange.",
+        "rule": "Règle",
+        "names": {
+          "plain": "Simple somme",
+          "ean": "Code-barres",
+          "luhn": "Cartes",
+          "isbn": "Ancien ISBN",
+          "iban": "IBAN"
+        },
+        "left": "chiffre de gauche",
+        "right": "chiffre de droite",
+        "caption": "Toutes les paires de voisins. 16 veut dire 1 à gauche et 6 à droite ; échangés, ils donnent 61. Les paires de chiffres égaux sont pâles.",
+        "text": {
+          "plain": "Pour comparer : on additionne simplement tous les chiffres, et le dernier complète à un multiple de dix.",
+          "ean": "Les chiffres comptent tour à tour une fois et trois fois. Pour le stylo, la somme est {{sum}} = {{times}} · 10.",
+          "luhn": "Un chiffre sur deux est doublé ; si cela donne un nombre à deux chiffres, ce sont ces chiffres qui comptent. Exemple 17893729974 : somme {{sum}} = {{times}} · 10.",
+          "isbn": "Les dix places comptent 10 fois, 9 fois et ainsi de suite jusqu’à une fois ; on divise par onze. Exemple 0-306-40615-2 : somme {{sum}} = {{times}} · 11.",
+          "iban": "On divise le numéro entier par 97. Exemple GB82 WEST 1234 5698 7654 32 : il reste {{rest}}, comme il se doit. Les erreurs passées en revue sont celles des chiffres d’un IBAN suisse."
+        },
+        "digit_tile": "Un chiffre faux",
+        "digit_note": "part remarquée",
+        "swap_tile": "Voisins échangés",
+        "swap_note": "part remarquée, sans les paires égales",
+        "two_tile": "Deux chiffres faux",
+        "two_note": "part remarquée",
+        "random_tile": "Numéros au hasard",
+        "random_note": "part qui passe"
+      },
+      "steps": {
+        "error": "Erreur ; pour un échange, la différence",
+        "count1": "compte une fois",
+        "count3": "compte trois fois",
+        "count2": "échangés",
+        "moved": "Déplacement du dernier chiffre de la somme"
+      },
+      "sweet": {
+        "last": "Le dernier chiffre ne dit rien du produit. Il est choisi pour qu’une somme tombe juste : les chiffres comptent tour à tour une fois et trois fois, et le résultat doit être un multiple de dix. Sinon, au moins un chiffre est faux.",
+        "three": "Un chiffre faux déplace la somme de son erreur, ou de trois fois son erreur. Trois et dix n’ont pas de diviseur commun. Le triple d’une erreur de 1 à 9 n’est donc jamais un multiple de dix, et un seul chiffre faux est toujours remarqué. Avec le double, cela n’irait pas : une erreur de 5 passerait inaperçue, car 2 · 5 = 10.",
+        "caption": "À 0, la caisse ne remarque rien. Cela n’arrive qu’une fois : quand deux voisins échangés diffèrent de 5.",
+        "swap": "Pourquoi ne pas additionner simplement tous les chiffres ? Parce qu’aucun échange ne serait alors remarqué : la somme resterait la même. Avec une fois et trois fois, l’échange la déplace du double de la différence des deux chiffres. Ainsi, 80 paires sur 90 sont remarquées. Les dix autres diffèrent de 5, comme 3 et 8 dans le numéro du stylo.",
+        "where": "La caisse sait donc que quelque chose ne va pas, mais pas où. À chacune des treize places, il existe exactement un autre chiffre qui rendrait la somme juste. La page « Une erreur qui se trahit » montre comment des chiffres de contrôle peuvent aussi révéler la place."
+      },
+      "model": {
+        "intro": "Un numéro d’article (EAN, aujourd’hui GTIN-13) a treize chiffres. Douze désignent le produit, le treizième est le chiffre de contrôle.",
+        "sum": "Les chiffres comptent tour à tour une fois et trois fois, le dernier une fois. Ensemble, ils doivent donner un multiple de dix. Pour le stylo, les douze premiers donnent 89 ; le dernier chiffre est donc 1.",
+        "digit": "Un chiffre décalé de d déplace la somme de d ou de 3d. Pour un d de 1 à 9, vers le haut ou vers le bas, ce n’est jamais un multiple de dix.",
+        "swap": "Si deux voisins a et b sont échangés, l’un compte deux fois de plus et l’autre deux fois de moins. Cela donne un multiple de dix exactement quand a et b sont égaux ou diffèrent de 5. Deux chiffres séparés par un troisième comptent autant de fois l’un que l’autre. S’ils sont échangés, la règle ne le remarque jamais.",
+        "two": "Si deux chiffres quelconques sont faux, les deux déplacements peuvent s’annuler. Cela arrive dans une de ces erreurs sur neuf. Parmi des numéros tapés tout à fait au hasard, un sur dix passe.",
+        "often": "La règle vise les erreurs les plus fréquentes. Pour son travail de 1969, Jacobus Verhoeff a classé plus de 12 000 erreurs dans des numéros à six chiffres. Dans 79 % des cas, un seul chiffre était faux ; dans 10 %, deux voisins étaient échangés.",
+        "bars": "Le code-barres se compose de 95 bandes de même largeur, sombres ou claires. Aux deux bouts et au milieu se trouvent des repères fixes. Entre eux, sept bandes appartiennent à chaque chiffre : deux barres sombres et deux intervalles clairs. Dans la moitié gauche, il y a deux motifs par chiffre, A avec un nombre impair de bandes sombres et B avec un nombre pair. À droite vaut un troisième, C : le motif A avec le clair et le sombre échangés.",
+        "first": "Douze chiffres ont ainsi leurs propres barres. Le premier se cache dans le choix des motifs de gauche : ABAABB représente le 4 du stylo. Pour un 0, il n’y a que des A à gauche, comme dans le code-barres américain à douze chiffres. Tout à gauche, il y a toujours un A, tout à droite toujours un C. C’est ainsi que le lecteur reconnaît s’il lit le numéro à l’envers."
+      },
+      "computed": {
+        "all": "La page n’estime pas les parts. Pour chaque règle, elle passe en revue toutes les erreurs à chaque place : 90 façons de remplacer un chiffre par un autre et 90 façons d’échanger deux voisins différents. Les autres chiffres sont sans importance, car seul compte le déplacement de la somme.",
+        "isbn": "Les livres avaient autrefois des numéros à dix places. Celles-ci comptent 10 fois, 9 fois et ainsi de suite, et la somme doit être un multiple de onze. Onze est un nombre premier, et deux places ne comptent jamais autant de fois l’une que l’autre. Un seul chiffre faux est donc toujours remarqué, et tout échange de deux chiffres aussi. Le prix : la dernière place doit parfois valoir dix, et on y met alors un X.",
+        "iban": "Dans un IBAN, les quatre premiers caractères passent à la fin et les lettres deviennent des nombres, de 10 pour A à 35 pour Z. Le long nombre Z doit laisser le reste 1 quand on le divise par 97. 97 est aussi un nombre premier. Parmi des numéros pris au hasard, un sur 97 environ passe ; il faut pour cela deux chiffres de contrôle.",
+        "luhn": "Beaucoup de numéros de cartes portent le chiffre de contrôle de Hans Peter Luhn, un chercheur d’IBM. Il double un chiffre sur deux et, de 14, compte le 1 et le 4. Une erreur de 5 est ainsi remarquée elle aussi, et parmi les voisins échangés, seuls 09 et 90 passent inaperçus.",
+        "left_out": "Ne sont pas traités les chiffres manquants ou en trop ; la longueur les trahit. Un lecteur vérifie en outre si les barres elles-mêmes correspondent à un motif. Et une somme juste dit seulement que le numéro est bien formé : ni qu’il existe, ni qu’il se trouve sur le bon emballage."
+      },
+      "symbols": {
+        "S": "somme que calcule la caisse",
+        "x": "les treize chiffres de gauche à droite",
+        "k": "un nombre entier",
+        "dS": "déplacement de la somme dû à l’erreur",
+        "w": "nombre de fois que compte le chiffre",
+        "d": "écart du chiffre",
+        "ab": "les deux chiffres échangés",
+        "x10": "les dix places de gauche à droite ; X vaut 10",
+        "Z": "le nombre que devient l’IBAN réarrangé"
+      }
+    },
+    "checks": {
+      "cases": {
+        "barcode": {
+          "pen": {
+            "title": "Il manque un à quatre-vingt-neuf",
+            "setting": "Le stylo, comme imprimé.",
+            "reads": "Les douze premiers chiffres 4 0 0 6 3 8 1 3 3 3 9 3, comptés tour à tour une fois et trois fois, donnent 89. Il manque 1 pour arriver à 90, et c’est le dernier chiffre.",
+            "why": "Vérifie que la page compte trois fois les bons chiffres. Elle montre la somme avec le dernier chiffre : 90."
+          },
+          "swap": {
+            "title": "Une erreur que la caisse ne voit pas",
+            "setting": "Le livre, le 6 et le 1 échangés.",
+            "reads": "Dans le bon ordre, 6 et 1 comptent 3 · 6 + 1 = 19 ; échangés, 3 · 1 + 6 = 9. La somme baisse de 10, de 100 à 90, et tombe de nouveau juste.",
+            "why": "Vérifie la faille de la règle : deux voisins qui diffèrent de 5."
+          },
+          "missed": {
+            "title": "Dix sur quatre-vingt-dix",
+            "setting": "La règle du code-barres.",
+            "reads": "Des 100 paires, 10 ont deux chiffres égaux. Des 90 autres, 10 diffèrent de 5. Une paire sur neuf passe donc inaperçue, soit 11,1 %.",
+            "why": "Vérifie le passage en revue de toutes les paires. La page montre la part remarquée : 88,9 %."
+          },
+          "isbn": {
+            "title": "Douze fois onze",
+            "setting": "La règle de l’ancien ISBN avec son exemple 0-306-40615-2.",
+            "reads": "Les chiffres 0 3 0 6 4 0 6 1 5 2 comptent 10, 9, 8 fois et ainsi de suite jusqu’à une fois : 0 + 27 + 0 + 42 + 24 + 0 + 24 + 3 + 10 + 2 = 132 = 12 · 11.",
+            "why": "Vérifie les poids du numéro de livre à dix places sur un exemple publié."
+          },
+          "iban": {
+            "title": "Il reste un",
+            "setting": "La règle de l’IBAN avec son exemple GB82 WEST 1234 5698 7654 32.",
+            "reads": "L’IBAN devient 3214282912345698765432161182. Divisé par 97 morceau par morceau, il laisse 70, puis 29, puis 24 et à la fin 1.",
+            "why": "Vérifie le réarrangement, les nombres des lettres et la division sur un exemple publié, au compte inventé."
+          },
+          "ahv": {
+            "title": "Le chiffre de contrôle du numéro AVS",
+            "setting": "Le numéro AVS inventé : 756, puis 1 à 9.",
+            "reads": "7 + 15 + 6 + 3 + 2 + 9 + 4 + 15 + 6 + 21 + 8 + 27 = 123. Il manque 7 pour arriver à 130 ; le numéro se termine donc par 7.",
+            "why": "Vérifie que la même règle vaut aussi pour le numéro d’assuré suisse.",
+            "step": "La source dit que le numéro AVS est un code EAN-13 valable, sans calculer d’exemple. Les chiffres 1 à 9 sont choisis librement, le calcul est celui du code-barres."
+          }
+        }
+      },
+      "symbols": {
+        "barcode_S12": "somme des douze premiers chiffres, comptés une fois et trois fois",
+        "barcode_dS": "déplacement de la somme dû à l’échange",
+        "barcode_q": "part des paires échangées qui passent inaperçues",
+        "barcode_S10": "somme des dix places pondérées",
+        "barcode_r": "reste de la division par 97",
+        "barcode_Z": "le nombre que devient l’IBAN réarrangé",
+        "barcode_p": "dernier chiffre du numéro"
+      }
+    }
+  }
+}

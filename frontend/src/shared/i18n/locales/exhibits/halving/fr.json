@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "halving": {
+      "at": {
+        "number": "Pensez à un nombre entier de 1 à un million. La page demande « Est-il plus grand que … ? », et vous répondez honnêtement par oui ou non. Après vingt questions au plus, le nombre est là, sans aucune chance.",
+        "page": "Vous pouvez aussi échanger les rôles : la page pense à un nombre, et vous questionnez. Ou bien la page se dérobe. Elle ne se fixe alors sur aucun nombre et donne chaque fois la réponse qui en laisse le plus possible.",
+        "history": "Vingt questions par oui ou non, c’est un vieux jeu de société, auquel on jouait à Londres dès les années 1780. Les ordinateurs cherchent de la même façon dans des listes ordonnées ; cela s’appelle la recherche dichotomique. Pour un nom, la question est : vient-il dans l’alphabet après le nom du milieu ?"
+      },
+      "view_line": "Droite des nombres : ce qui reste après les dernières questions, agrandi chaque fois à toute la largeur",
+      "view_stairs": "Escalier : combien de nombres restent possibles après chaque question",
+      "view_tree": "Arbre de trois questions à huit extrémités",
+      "view_cut": "Courbe : questions en moyenne, selon l’endroit où l’on coupe",
+      "stairs_axis": "questions",
+      "cut_axis_questions": "questions en moyenne",
+      "cut_axis_share": "partie inférieure en pour cent",
+      "play": {
+        "title": "Le jeu de devinette",
+        "hint": "Pensez à un nombre et répondez par « Oui » ou « Non ». « Retour » retire la dernière réponse. Si c’est vous qui questionnez, réglez avec le curseur où coupe votre question. « Au milieu » le met à la moitié.",
+        "who": "Qui pense au nombre ?",
+        "whos": {
+          "reader": "Moi",
+          "page": "La page",
+          "dodge": "La page se dérobe"
+        },
+        "yes": "Oui",
+        "no": "Non",
+        "undo": "Retour",
+        "ask": "Demander",
+        "half": "Au milieu",
+        "restart": "Recommencer",
+        "line_caption": "En haut toute la rangée des nombres, en couleur ce qui reste. Dessous les dernières questions : la partie en couleur reste et s’agrandit à toute la largeur. Le trait montre où coupe la question suivante.",
+        "stairs_caption": "Nombres encore possibles après chaque question. L’échelle est logarithmique : des marches de même hauteur signifient des fractions égales. Les points montrent ce que donne la moitié chaque fois.",
+        "numbers": "Nombres de 1 à",
+        "sizes": {
+          "1000000": "1 million",
+          "1000000000": "1 milliard",
+          "10000000000": "10 milliards"
+        },
+        "share": "La page coupe à",
+        "share_hint": "Tant de pour cent de ce qui reste sont sous la coupure. 50 % est le milieu. Une nouvelle coupure commence une nouvelle partie.",
+        "cut": "Est-il plus grand que",
+        "asked": "Questions posées",
+        "asked_note": "avec cette coupure, {{most}} au plus",
+        "asked_note_own": "en coupant en deux, {{most}} au plus",
+        "left": "Encore possibles",
+        "left_note": "sur {{numbers}}",
+        "missing": "Au moins nécessaires",
+        "missing_note": "questions encore, pour être sûr",
+        "facts": "Coupé à {{share}} % : {{average}} questions en moyenne, {{most}} au plus.",
+        "facts_own": "En coupant en deux : {{average}} questions en moyenne, {{most}} au plus.",
+        "others": "Regardés l’un après l’autre : {{one}} en moyenne. Si une réponse peut être un mensonge : {{lie}} questions, pourvu que toute question par oui ou non soit permise.",
+        "status": {
+          "think": "Pensez à un nombre entier de 1 à {{numbers}}. Est-il plus grand que {{cut}} ?",
+          "question": "Question {{i}} : votre nombre est-il plus grand que {{cut}} ?",
+          "found_reader": "Votre nombre est {{x}}. Questions posées : {{i}}.",
+          "start_page": "La page a pensé à un nombre de 1 à {{numbers}}. À vous de questionner !",
+          "start_dodge": "La page ne se fixe sur aucun nombre de 1 à {{numbers}}. À vous de questionner !",
+          "yes": "Oui, plus grand que {{cut}}.",
+          "no": "Non, pas plus grand que {{cut}}.",
+          "found_page": "Trouvé : {{x}}. Questions posées : {{i}}. En coupant en deux, il en faut {{least}} au plus.",
+          "found_dodge": "Seul {{x}} est encore possible. Questions posées : {{i}}. Ici, on n’y arrive jamais en moins de {{least}}."
+        }
+      },
+      "sweet": {
+        "ways": "Une réponse, c’est oui ou non. Deux réponses peuvent tomber de quatre façons, trois de huit et vingt de 1 048 576. C’est assez pour donner à chacun d’un million de nombres sa propre suite de réponses. Avec dix-neuf questions, il n’y a que 524 288 suites. Deux nombres au moins en partageraient alors une, et aucune manière de questionner, si maligne soit-elle, ne pourrait les distinguer.",
+        "tree_caption": "Trois questions ont huit extrémités ; on ne distingue pas plus de huit nombres avec elles. Non continue à gauche, oui à droite. En gras : le chemin vers 6.",
+        "double": "C’est pourquoi le nombre de questions croît si lentement. Deux fois plus de nombres ne coûtent qu’une question de plus, mille fois plus en coûtent dix au plus. Pour mille, il en faut dix, pour un million vingt, pour un milliard trente. Parmi tous les humains de la Terre, environ 8,3 milliards, on trouverait n’importe qui en 33 questions.",
+        "cut": "Il n’est pas nécessaire de toucher exactement le milieu. Qui coupe toujours au tiers a besoin en moyenne d’un peu plus de deux questions supplémentaires, au quart de presque cinq. Cela coûte cher quand on devine au lieu de couper. « Est-ce le 7 ? » ne tombe presque jamais juste, et un non n’exclut qu’un seul nombre.",
+        "cut_caption": "Questions en moyenne pour trouver un nombre parmi un million, selon le pourcentage qui se trouve sous la coupure. Autour du milieu, la courbe est plate."
+      },
+      "model": {
+        "intro": "Ce qui est encore possible est toujours un morceau sans trou de la rangée des nombres. La question « plus grand que m ? » le coupe en deux parties, et la réponse en garde une. En coupant en deux, il reste d’un million, après dix questions, 977 nombres au plus, et après vingt un seul.",
+        "least": "Avec q questions, il y a 2 puissance q suites de réponses, et chacune mène à un nombre au plus. Il faut donc au moins autant de suites que de nombres. Couper en deux se contente du plus petit nombre de questions qui le permet, le logarithme binaire arrondi vers le haut.",
+        "average": "Tous les nombres n’ont pas besoin des vingt questions : 48 576 sont déjà trouvés après dix-neuf. En moyenne sur tout le million, c’est 19,95.",
+        "one": "Qui parcourt une liste entrée par entrée en regarde en moyenne la moitié. À un regard par seconde, cela dure presque six jours pour un million. Vingt regards durent vingt secondes.",
+        "sorted": "Couper en deux ne marche que si l’ordre y est. Dans une liste en désordre, le nom du milieu ne dit rien de l’endroit où se trouve celui qu’on cherche. Ranger a son prix : qui trie un million de noms par simples comparaisons en a besoin, dans le pire des cas, d’au moins 18,5 millions. Pour une seule recherche, cela ne vaut pas la peine, seulement à partir d’une quarantaine.",
+        "share": "Avec une coupure inégale, chaque réponse apprend en moyenne moins d’un bit, à savoir H(p). Au quart, c’est 0,81 bit, et l’approximation donne 24,6 questions pour un million. La page compte exactement et arrive à 24,8.",
+        "lie": "Si une des q réponses peut être un mensonge, q + 1 suites de réponses appartiennent à chaque nombre : une sans mensonge et q avec un. Pour un million, 24 questions ne suffisent alors pas, car 25 millions dépassent 2²⁴ = 16 777 216. Avec 25, le compte est bon : 26 millions sont moins que 2²⁵ = 33 554 432.",
+        "ulam": "La question du nombre et de l’unique mensonge est de Stanisław Ulam. Que 25 questions suffisent aussi, Andrzej Pelc l’a montré en 1987, mais avec des questions de toute sorte, comme « Est-ce l’un de ceux-ci ? ». Sa condition est exactement cette inégalité pour n pair, et un peu plus stricte pour n impair."
+      },
+      "computed": {
+        "steps": "La page ne retient que deux nombres : le plus petit, a, et le plus grand, b, qui sont encore possibles. La question suivante en découle. Un oui fait de m + 1 le nouveau a, un non fait de m le nouveau b. Quand a et b sont égaux, le nombre est trouvé.",
+        "cut": "La partie inférieure reçoit la part p de ce qui reste, arrondie vers le bas, mais au moins un nombre. En coupant en deux, p = 0,5.",
+        "sum": "Pour la moyenne, la page additionne les questions des n nombres. La première question les concerne tous, puis cela continue de la même façon dans la partie inférieure et dans la partie supérieure. Avec un seul nombre, il n’y a plus rien à demander : S(1) = 0.",
+        "dodge": "Quand la page se dérobe, elle garde après chaque question la plus grande partie. Ce n’est pas un mensonge : chacune de ses réponses est vraie pour tous les nombres qui restent. Contre elle, la chance n’aide pas. Avec un million, ce n’est jamais fini avant la vingtième question.",
+        "binary": "S’il y a exactement 16 nombres, ou une autre puissance de deux, les réponses obtenues en coupant en deux écrivent le nombre moins un en binaire, avec 1 pour oui et 0 pour non. Vingt réponses, ce sont vingt bits.",
+        "bug": "Si simple que soit la méthode, il est facile de se tromper. En 2006, l’informaticien Joshua Bloch a signalé une erreur dans la recherche dichotomique qu’il avait écrite pour le langage de programmation Java, où elle se trouvait depuis environ neuf ans. Avec environ un milliard d’entrées ou plus, la somme de deux positions, dont on tire le milieu, pouvait devenir trop grande pour sa place en mémoire.",
+        "left_out": "On a laissé de côté le fait que, dans une liste, on peut tomber plus tôt sur le nom cherché ; cela épargne en moyenne environ un regard. Qui ouvre un dictionnaire vers la fin pour un mot en Z utilise davantage encore et estime l’endroit. Avec des entrées réparties régulièrement, cette recherche par interpolation demande en moyenne encore moins de regards."
+      },
+      "symbols": {
+        "q": "nombre de questions qui suffit à coup sûr",
+        "n": "nombre de possibilités au début",
+        "mean": "questions en moyenne sur tous les nombres",
+        "looks": "entrées regardées en moyenne",
+        "p": "part de la partie inférieure dans ce qui reste",
+        "bits": "information moyenne d’une réponse, en bits",
+        "q_lie": "nombre de questions si une réponse au plus est un mensonge",
+        "m": "nombre que cite la question",
+        "ab": "plus petit et plus grand nombre encore possible",
+        "sum": "questions des n nombres additionnées",
+        "u": "nombres dans la partie inférieure"
+      }
+    },
+    "checks": {
+      "cases": {
+        "halving": {
+          "million": {
+            "title": "Vingt pour un million",
+            "setting": "Un million de nombres, coupés au milieu.",
+            "reads": "Vingt questions distinguent 2²⁰ = 1 048 576 choses, dix-neuf seulement 524 288 (Wikipédia).",
+            "why": "Vérifie combien de questions la page pose au plus : à la main, on double jusqu’à atteindre le million."
+          },
+          "average": {
+            "title": "19,95 en moyenne",
+            "setting": "Un million de nombres, coupés au milieu.",
+            "reads": "Une recherche parmi 999 999 entrées qui aboutit à un intervalle vide demande en moyenne 19 + 2 − 2²⁰/10⁶ = 19,951424 étapes (Wikipédia, d’après Knuth).",
+            "why": "Vérifie la moyenne sur tous les nombres : une liste de 999 999 entrées a exactement un million d’intervalles, un pour chaque nombre."
+          },
+          "one": {
+            "title": "L’un après l’autre",
+            "setting": "Un million de nombres.",
+            "reads": "Si chaque entrée est aussi probable, on en regarde en moyenne (n + 1)/2 : 500 000,5 (Wikipédia).",
+            "why": "Vérifie le nombre auquel on peut mesurer la coupure en deux."
+          },
+          "quarter": {
+            "title": "Coupé au quart",
+            "setting": "Un million de nombres, coupés à 25 %.",
+            "reads": "Une réponse apporte en moyenne H(1/4) = 0,811 bit (Wikipédia), il faut log₂ 10⁶ = 19,93 bits : 24,57 questions.",
+            "why": "Vérifie le compte de la page par un tout autre raisonnement. 2 % sont admis, car l’approximation ne connaît pas les nombres entiers : à la fin, un petit reste ne se partage pas exactement dans le rapport 1 à 3.",
+            "step": "La source ne donne que H(p). Diviser les bits nécessaires par les bits par réponse n’est exact que si chaque coupure tombe juste."
+          },
+          "dodge": {
+            "title": "Qui se dérobe tient trente questions",
+            "setting": "Un milliard de nombres, la page se dérobe, toujours coupé au milieu, jusqu’à la fin.",
+            "reads": "Qui répond n’a pas à se fixer d’avance (Osthus et Watkinson). 29 questions ne donnent que 2²⁹ = 536 870 912 suites de réponses, moins d’un milliard. Il en faut 30 pour en avoir assez : 2³⁰ = 1 073 741 824.",
+            "why": "Vérifie le jeu lui-même, question par question, et pas seulement la formule.",
+            "step": "La source décrit la réponse qui se dérobe pour le jeu avec un mensonge. Sans mensonge, il reste après chaque réponse au moins la moitié ; il faut donc au moins autant de questions que de doublements à partir de 1."
+          },
+          "lie": {
+            "title": "Un mensonge coûte cinq questions",
+            "setting": "Un million de nombres.",
+            "reads": "Pour n pair, c’est le plus petit nombre q tel que n ≤ 2^q/(q + 1), pour un million 25 (théorème de Pelc, d’après Osthus et Watkinson).",
+            "why": "Vérifie le nombre que la page donne pour au plus une réponse mensongère."
+          }
+        }
+      },
+      "symbols": {
+        "halving_q": "nombre de questions qui suffit à coup sûr",
+        "halving_mean": "questions en moyenne sur tous les nombres",
+        "halving_looks": "entrées regardées en moyenne",
+        "halving_bits": "information moyenne d’une réponse, en bits",
+        "halving_share": "part de la partie inférieure, ici 1/4"
+      }
+    }
+  }
+}

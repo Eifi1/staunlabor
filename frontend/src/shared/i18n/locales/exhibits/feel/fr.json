@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "feel": {
+      "at": {
+        "contacts": "Deux contacts métalliques ; sur chacun, on pose le bout d’un doigt. Un bouton augmente la tension, un afficheur indique le courant qui traverse les doigts. D’abord on ne sent rien, puis un léger picotement.",
+        "skin": "Ce qu’on sent, c’est le courant, pas la tension. La tension qu’il faut pour le pousser dépend de la peau : sèche, elle laisse passer peu ; mouillée, bien plus.",
+        "here": "Ici, vous tournez le bouton jusqu’à 25 V, avec des doigts secs ou mouillés, en courant alternatif ou continu. À qui sont les doigts, la page ne le sait pas : l’afficheur montre donc une plage, et les seuils sont ceux de nombreuses personnes mesurées."
+      },
+      "view_scene": "Deux bouts de doigts sur deux contacts, l’appareil avec son afficheur et son bouton",
+      "view_chart": "Le courant en fonction de la tension, les seuils des personnes mesurées et les lignes de la norme",
+      "view_trick": "Les tensions auxquelles les personnes mesurées sentent le courant alternatif, à sec et mouillé",
+      "play": {
+        "title": "Monter et sentir",
+        "hint": "Montez la tension, ou laissez-la monter lentement d’elle-même. La bande montre combien de courant passe selon la peau, la zone colorée à partir de quand les personnes mesurées le sentent. « Premier picotement » met le bouton là où les premières peuvent le sentir.",
+        "to_first": "Premier picotement",
+        "skin": "Bouts des doigts",
+        "dry": "secs",
+        "wet": "mouillés",
+        "kind": "Courant",
+        "ac": "Alternatif 50 Hz",
+        "dc": "Continu",
+        "volts": "Tension",
+        "volts_hint": "Le bouton va jusqu’à 25 V : la tension de contact qu’EMF-Portal indique, d’après la norme, comme limite pour les enfants (25 V alternatif, 60 V continu).",
+        "status": {
+          "band": "{{u}} V poussent {{low}} à {{high}} mA à travers les deux bouts de doigts.",
+          "none": "Aucune des personnes mesurées ne le sent encore ; les premières peut-être dès {{first}} V.",
+          "some": "Les plus sensibles peuvent déjà le sentir, toutes les personnes mesurées seulement dès {{all}} V.",
+          "all": "Toutes les personnes mesurées le sentent."
+        },
+        "low": "Courant de",
+        "high": "Courant jusqu’à",
+        "first": "Les premières dès",
+        "all": "Toutes dès",
+        "pooled": "Seuil moyen",
+        "resistance": "Résistance de",
+        "resistance_note": "à {{most}} kΩ",
+        "caption": "Deux bouts de doigts sur les contacts. L’afficheur montre la plage du courant, les zigzags aux doigts si quelqu’un parmi les personnes mesurées peut déjà le sentir.",
+        "groups": {
+          "women": "Femmes",
+          "men": "Hommes",
+          "ages": "Classes d’âge"
+        }
+      },
+      "chart": {
+        "caption": "Le courant en fonction de la tension pour des bouts de doigts secs et mouillés (bandes, celle choisie remplie) ; la zone colorée va du seuil le plus bas au plus haut des personnes mesurées, à droite chaque groupe avec sa moyenne ; en courant alternatif les lignes de la norme ; la ligne verticale est le bouton.",
+        "axis_volts": "Tension en V",
+        "axis_ma": "Courant en mA",
+        "dry": "secs",
+        "wet": "mouillés",
+        "perceived": "Norme : à peine perçu jusqu’à",
+        "let_go": "Norme : lâcher jusqu’à"
+      },
+      "trick": {
+        "caption": "Où les personnes mesurées sentent le courant alternatif : de la tension à laquelle les premières le peuvent à celle à laquelle toutes le font, pour des bouts de doigts mouillés et secs. La ligne est la fin du bouton.",
+        "knob": "Bouton"
+      },
+      "sweet": {
+        "trick": "Ce qu’on sent, c’est le courant, pas la tension : le bout du doigt le remarque dès 0,2 mA environ. La tension qu’il faut pour cela dépend de la couche supérieure de la peau. Sèche, c’est une résistance de 40 kΩ à 1 MΩ sous chaque doigt ; mouillée, seulement de 4 à 15 kΩ.",
+        "numbers": "Avec des bouts de doigts mouillés, les 70 personnes mesurées sentent toutes le courant alternatif au plus tard à 24,2 V, les premières dès 1,7 V. Avec des doigts secs, les premières peuvent le sentir dès 16,1 V – toutes seulement à 1,6 kV, bien au-delà du bouton."
+      },
+      "model": {
+        "intro": "Entre les contacts se suivent la peau sous un doigt, l’intérieur du corps avec quelque 300 Ω et la peau sous l’autre (Fish et Geddes). À qui sont les doigts, personne ne le sait, ni donc comment leur peau conduit : la page calcule donc avec des plages.",
+        "ohm": "Le courant est la tension divisée par toute la résistance : l’intérieur et deux fois la peau. Avec la plus grande et la plus petite résistance de la peau, on obtient la plage du courant.",
+        "numbers": "Pour un doigt touchant un fil, Ralph Lee donne 40 kΩ à 1 MΩ à sec et 4 à 15 kΩ mouillé. Entre deux bouts de doigts, cela fait 80,3 kΩ à 2,0 MΩ à sec et 8,3 à 30,3 kΩ mouillés ; à 25 V passent 0,012 à 0,31 mA à sec, 0,83 à 3,0 mA mouillés.",
+        "thresholds": "Les seuils du courant alternatif viennent de Thompson : 70 adultes tapotaient une surface métallique du bout de l’index, à 60 Hz. Les 28 femmes le sentaient dès 0,20 à 0,40 mA, en moyenne dès 0,27 mA ; les 42 hommes dès 0,20 à 0,80 mA, en moyenne dès 0,40 mA. La norme IEC TS 60479-1 tient ses valeurs pour 50 et 60 Hz pour valables de 15 à 100 Hz.",
+        "pooled": "La moyenne de tous est celle des groupes, chacun pondéré par son nombre de personnes : 0,348 mA, les 0,35 mA de Thompson.",
+        "dc": "Pour le courant continu, les 59 sujets de Carter et Coulter posaient la pulpe du pouce et de l’index sur 1 cm² de laiton chacune, à sec. Les moyennes de leurs six classes d’âge vont de 0,157 à 0,360 mA, pondérées par le nombre de personnes 0,306 mA ; la synthèse où la page les lit donne 0,291 mA, la simple moyenne des six groupes (0,2917). Combien il fallait à chacun, elle ne le dit pas. En moyenne, ils le sentaient à 0,291 mA et 101 kΩ, donc à 29,39 V.",
+        "volts": "Les premières d’un groupe peuvent sentir le courant là où leur seuil le plus bas passe par la plus petite résistance ; toutes le sentent là où le plus haut passe par la plus grande. Chacun se situe entre les deux.",
+        "volts_numbers": "Courant alternatif, à sec : les premières dès 16,06 V, toutes les femmes seulement à 800 V, tous les hommes à 1600 V. Mouillés : les premières dès 1,66 V, toutes les femmes à 12,1 V, tous les hommes à 24,2 V. Courant continu : à sec les premières dès 12,6 V, mouillés toutes les classes d’âge à 10,9 V.",
+        "skin": "Les valeurs de Lee valent pour de petites tensions ; la page les garde jusqu’à 25 V. Au-delà, la peau cède : les deux bouts de doigts secs de Biegelmeier, pressés avec 22 N sur quelque 250 mm², à 50 Hz, ont 67,3 kΩ à 25 V, 44,9 kΩ à 50 V et plus que 3,8 kΩ à 200 V. À 25 V, ils laissent passer 0,37 mA, plus que le contact sec le plus léger de Lee avec 0,31 mA.",
+        "contact": "Plus le contact est grand, plus il faut de courant : chez Thompson, en moyenne 0,35 mA du bout du doigt, 0,76 mA entre pouce et index, 1,05 mA la main autour d’une tige et 1,19 mA la main dans l’eau salée. Avec toute la main, les hommes de Dalziel et Mansfield ne sentaient le courant continu qu’à plusieurs fois l’alternatif ; au bout des doigts, Carter et Coulter les trouvaient presque égaux. Plus la fréquence monte, plus il faut de courant, dans la plage des kilohertz presque en proportion de la fréquence.",
+        "women": "Les femmes sentent le courant plus tôt : Dalziel indique environ deux tiers du seuil des hommes ; aux bouts des doigts de Thompson, c’est 0,27 contre 0,40 mA, 0,675 fois. La norme aussi note que des mesures montrent des seuils plus bas chez les femmes.",
+        "iec": "Les lignes de la norme (IEC TS 60479-1, telle qu’EMF-Portal la rend, pour 15 à 100 Hz) : jusqu’à 0,5 mA, le courant n’est pas ou à peine perçu, quelle que soit sa durée ; avec des doigts mouillés, on peut dépasser ce seuil dès 4,15 V. Le seuil de lâcher est à 5 mA quand il passe plus de 6 secondes ; au bout du bouton passent au plus 3,0 mA. Pour le courant continu, la page ne trace pas de ligne."
+      },
+      "computed": {
+        "system": "Pas d’équation différentielle : le modèle est la loi d’Ohm sur des plages. Pour chaque position du bouton, il y a deux courants, à travers la plus grande et la plus petite résistance, et pour chaque groupe deux tensions, auxquelles son seuil le plus bas et son seuil le plus haut sont atteints.",
+        "state": "Qui peut le sentir se voit dans la comparaison : le plus grand courant atteint le seuil le plus bas dès la tension des premières, le plus petit le seuil le plus haut dès celle de toutes. En dessous, personne ne le sent ; au-dessus, tout le monde ; entre les deux, certains, selon la peau et la personne.",
+        "solved": "Tout en forme fermée, calculé dans le navigateur, sans pas de temps ; la page est liée au moteur Python par des cas enregistrés.",
+        "left_out": "Laissé de côté : comment la peau cède avec la tension en dessous de 25 V ; la capacité de la peau, par laquelle le courant alternatif passe aussi (la page prend la même résistance pour les deux courants) ; la force et la durée de la pression du doigt, et la sueur que le courant fait venir ; l’âge, sauf pour les groupes du courant continu ; le circuit du musée, dont les limites ne sont pas publiées."
+      },
+      "symbols": {
+        "R": "résistance entre les contacts",
+        "Ri": "intérieur du corps, quelque 300 Ω",
+        "RH": "peau sous un doigt",
+        "RHrange": "plus petite et plus grande résistance de la peau",
+        "I": "courant",
+        "U": "tension au bouton",
+        "Ibar": "seuil moyen de tous",
+        "n": "nombre de femmes et d’hommes",
+        "Igroups": "seuil moyen des femmes et des hommes",
+        "Umin": "tension dès laquelle les premières peuvent le sentir",
+        "Umax": "tension dès laquelle toutes le sentent",
+        "Is": "seuil le plus bas et le plus haut du groupe",
+        "Urange": "les tensions des premières et de toutes"
+      }
+    },
+    "checks": {
+      "cases": {
+        "feel": {
+          "pooled_tap": {
+            "title": "Les 70 de Thompson ensemble : 0,348 mA",
+            "setting": "Courant alternatif, bouts des doigts : le seuil moyen de toutes les personnes mesurées.",
+            "reads": "Thompson a mesuré le seuil de perception à 60 Hz chez 70 adultes ; une main était dans de l’eau salée, l’autre tapotait une surface métallique du bout de l’index. Les 28 femmes le sentaient en moyenne dès 0,27 mA, les 42 hommes dès 0,40 mA, tous ensemble dès 0,35 mA.",
+            "why": "Vérifie comment la page fait la moyenne des groupes : chacun pondéré par son nombre de personnes. À la main : (28 · 0,27 + 42 · 0,40)/70 = 0,348 mA. La source donne des centièmes, 0,35 vaut pour 0,345 à 0,355 ; d’où les 1,5 % admis."
+          },
+          "two_thirds": {
+            "title": "Femmes contre hommes : 0,675 fois",
+            "setting": "Courant alternatif, bouts des doigts : le seuil moyen des femmes divisé par celui des hommes.",
+            "reads": "Dalziel : le seuil des femmes est environ deux tiers de celui des hommes. Son propre tableau à 60 Hz : léger picotement (seuil de perception) à 1,1 mA chez les hommes, à 0,7 mA chez les femmes. La norme : certaines mesures indiquent que les seuils de perception et de lâcher sont plus bas chez les femmes que chez les hommes.",
+            "why": "Vérifie les bouts de doigts de Thompson par la règle de Dalziel. À la main : 0,27/0,40 = 0,675, 1,25 % au-dessus de deux tiers. 5 % sont admis : le propre tableau de Dalziel donne 0,7/1,1 = 0,636, 4,5 % en dessous."
+          },
+          "dry_first": {
+            "title": "À sec, les premières : 16,06 V",
+            "setting": "Courant alternatif, bouts de doigts secs, le bouton à 16,1 V.",
+            "reads": "Les plus sensibles chez Thompson le sentaient dès 0,20 mA. Un fil touché du doigt : 40 000 Ω à 1 000 000 Ω à sec (Lee). La résistance totale du corps est la petite résistance interne, environ 300 Ω, plus les deux résistances de contact de la peau (Fish et Geddes) ; E = IR (Kuphaldt).",
+            "why": "Vérifie la première tension de la page. À la main : 0,20 mA · (300 Ω + 2 · 40 kΩ) = 16,06 V. En dessous, aucune des 70 personnes mesurées ne peut le sentir.",
+            "step": "Aucune source ne relie les résistances de Lee aux seuils de Thompson. La plus petite résistance entre deux bouts de doigts est l’intérieur plus deux fois la plus petite valeur sèche de Lee ; le seuil le plus bas y passe à U = I·R."
+          },
+          "wet_all": {
+            "title": "Mouillés, toutes : 24,24 V",
+            "setting": "Courant alternatif, bouts de doigts mouillés, le bouton à 24,3 V.",
+            "reads": "Le moins sensible chez Thompson ne le sentait qu’à 0,80 mA. Un fil touché du doigt : 4000 Ω à 15 000 Ω mouillé (Lee). L’intérieur environ 300 Ω plus les deux résistances de contact de la peau (Fish et Geddes) ; E = IR (Kuphaldt).",
+            "why": "Vérifie la dernière tension de la page pour des doigts mouillés. À la main : 0,80 mA · (300 Ω + 2 · 15 kΩ) = 24,24 V, encore sous la fin du bouton : à partir de là, les 70 le sentent toutes.",
+            "step": "Comme pour les premières : la plus grande résistance entre deux bouts de doigts mouillés est l’intérieur plus deux fois la plus grande valeur mouillée de Lee ; le seuil le plus haut y passe à U = I·R."
+          },
+          "fingertips_25": {
+            "title": "Deux bouts de doigts à 25 V : 0,3715 mA",
+            "setting": "Courant alternatif, bouts de doigts secs, le bouton au bout, 25 V.",
+            "reads": "Biegelmeier : du bout d’un doigt de la main gauche au bout d’un doigt de la main droite, pressés avec 22 N, environ 250 mm², peau sèche, 50 Hz : 67,3 kΩ à 25 V. I = U/R.",
+            "why": "Vérifie le tableau que la page cite pour les tensions au-delà du bouton. À la main : 25 V / 67,3 kΩ = 0,3715 mA. Le contact sec le plus léger de Lee ne laisse passer que 0,31 mA à 25 V : pressée fermement, la peau conduit mieux."
+          },
+          "iec_wet": {
+            "title": "Mouillés, au-dessus de la ligne de la norme : dès 4,15 V",
+            "setting": "Courant alternatif, bouts de doigts mouillés, le bouton à 4,2 V.",
+            "reads": "EMF-Portal d’après IEC TS 60479-1 : jusqu’à 0,5 mA, le courant n’est pas ou à peine perçu, quelle que soit sa durée (zone AC-1). Un doigt mouillé sur un fil : dès 4000 Ω (Lee) ; l’intérieur environ 300 Ω (Fish et Geddes) ; E = IR.",
+            "why": "Vérifie où se trouve la ligne de la norme dans le diagramme de la page. À la main : 0,5 mA · (300 Ω + 2 · 4 kΩ) = 4,15 V ; en dessous, tout courant à travers des bouts de doigts mouillés reste sous la ligne.",
+            "step": "Aucune source ne relie la ligne de la norme aux résistances de Lee : à travers la plus petite résistance mouillée, l’intérieur plus deux fois la plus petite valeur mouillée de Lee, 0,5 mA passent dès U = I·R."
+          }
+        }
+      },
+      "symbols": {
+        "feel_Ibar": "seuil moyen de tous",
+        "feel_n": "nombre de femmes et d’hommes",
+        "feel_Igroups": "seuil moyen des femmes et des hommes",
+        "feel_U": "tension",
+        "feel_I": "courant",
+        "feel_Ri": "intérieur du corps",
+        "feel_RH": "peau sous un doigt",
+        "feel_Z": "impédance de deux bouts de doigts"
+      }
+    }
+  }
+}

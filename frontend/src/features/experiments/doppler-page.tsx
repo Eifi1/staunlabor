@@ -10,6 +10,7 @@ import { settingNumber, useCheckSetting } from "./check-setting";
 import { DopplerBuild, DopplerComputed, DopplerModel, DopplerTrick } from "./doppler-sections";
 import { useGlidingTones } from "./doppler-sound";
 import { PitchView, RoadView, lines } from "./doppler-views";
+import { CHECKS } from "./checks/doppler";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld } from "./held";
 import { useRunning } from "./play";
@@ -47,6 +48,7 @@ export function DopplerPage() {
   return (
     <ExhibitFrame
       exhibit="doppler"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.doppler.at.road")}</p>

@@ -1,0 +1,189 @@
+{
+  "experiments": {
+    "wetbulb": {
+      "at": {
+        "room": "Egy ember pólóban és rövidnadrágban áll egy forró szobában. Mellette két hőmérő lóg ugyanabban a levegőben. Az egyik száraz, a másik nedves zokniban van, és többnyire kevesebbet mutat.",
+        "play": "Állítsa be, milyen meleg és milyen párás a levegő. Mennyi izzadság párolog el, és mennyi folyik csak le?"
+      },
+      "view_scene": "Egy ember két hőmérő és két oszlop között: az izzadság páraként felszáll vagy cseppekben lefolyik",
+      "view_chart": "A levegő hőmérséklete és páratartalma: hol elég az izzadás és hol nem",
+      "view_trick": "35 °C-on: legfeljebb mennyi hőt vihet el az izzadság, a száraz levegőtől a telítettig",
+      "scene": {
+        "dry": "száraz",
+        "wet": "nedves",
+        "need": "ennyi kell",
+        "gone": "elpárolog"
+      },
+      "chart": {
+        "up": "páratartalom, %",
+        "along": "a levegő hőmérséklete, °C",
+        "enough": "elég az izzadás",
+        "too_much": "nem elég",
+        "deadly": "Itt a nedves hőmérő 35 °C-ot mutat",
+        "measured": "fiatal felnőtteken mért határ (2025)",
+        "caption": "A térkép minden pontja egyfajta levegő. A színes területen a modellbeli ember tartja a hőmérsékletét. A nagy pont a beállított levegő. A mérések egészen könnyű tevékenységre vonatkoznak."
+      },
+      "trick": {
+        "along": "páratartalom, %",
+        "most": "legfeljebb ennyi párologhat el",
+        "need": "Ennyi hőnek kell távoznia: {{w}} W",
+        "caption": "35 °C-os levegő, a teljesen száraztól a telítettig. A ponttól balra elég az izzadás, jobbra már nem."
+      },
+      "play": {
+        "title": "Izzadás",
+        "hint": "Először hasonlítsa össze a gombokon szereplő három levegőt. Kettő közülük egyforma meleg.",
+        "caption": "Balra a két hőmérő. A hullámvonal az elpárolgó, a csepp a lefolyó izzadság. A bal oszlop az a hő, amelynek távoznia kell: alul a testé, fölötte a levegőé. A jobb oszlop az, amit az izzadság elvisz.",
+        "air": "A levegő hőmérséklete",
+        "air_hint": "Amit a száraz hőmérő mutat. A jel a bőr hőmérséklete: efölött a levegő fűti a testet.",
+        "humidity": "Páratartalom",
+        "humidity_hint": "Mennyi vízgőz van a levegőben ahhoz képest, amennyi ezen a hőmérsékleten legfeljebb lehet. A jel azt mutatja, meddig elég a modellben az izzadás.",
+        "heat": "A test hője",
+        "heat_hint": "Mennyi hőt termel a test. A jelek mérésekből valók: körülbelül 90 W ülve (idősebbeknél), 159 W egészen könnyű tevékenységnél, 260 W kényelmes járásnál.",
+        "sweat": "Ennyi izzadság lehetséges",
+        "sweat_hint": "Ennél többet nem izzad az illető. Az óránkénti 0,5 L feltevés. Emberenként nagyon eltérő.",
+        "skin": "A bőr hőmérséklete",
+        "skin_hint": "A modellben ott marad, ahová beállítja. A mérésekben a bőr a határon 36 és 39 °C között volt.",
+        "per_hour": "L/h",
+        "degrees_per_hour": "°C/h",
+        "wet_tile": "Nedves hőmérő",
+        "gained_tile": "Hő a levegőből",
+        "most_tile": "Párolgással legfeljebb",
+        "evaporated_tile": "Elpárolgó izzadság",
+        "runs_tile": "Lefolyó izzadság",
+        "warming_tile": "A test melegedése",
+        "limit_tile": "Az izzadás eddig elég",
+        "no_limit": "Ezen a hőmérsékleten semmilyen levegőben",
+        "deadly_tile": "A nedves hőmérő 35 °C-on ennyinél",
+        "too_cool": "Csak 35 °C-os levegőtől lehetséges",
+        "status": {
+          "none": "Izzadságra nincs szükség: a levegő már elég hőt vesz el a testtől.",
+          "enough": "Elég az izzadás: óránként {{evaporated}} L párolog el, és a test nem melegszik.",
+          "damp": "Túl párás a levegő: óránként {{sweat}} L izzadságból csak {{evaporated}} L párolog el. A többi lefolyik, és a test melegszik.",
+          "shut": "Már semmi sem párolog el: a levegőben legalább annyi a gőz, mint közvetlenül a nedves bőr fölött. A test melegszik, eleinte óránként {{warming}} °C a változás.",
+          "dry": "Kevés az izzadság: óránként mind a {{evaporated}} L elpárolog, de több kellene. A test melegszik."
+        }
+      },
+      "model": {
+        "intro": "A test folyton hőt termel, akkor is, ha alig csinálunk valamit. Hogy ne melegedjen, ennek a hőnek távoznia kell. Közvetlenül a levegőbe is mehet, vagy az izzadság viszi el. A modell összeveti, minek kell távoznia, azzal, ami távozni tud.",
+        "need": "Ennyi hőt kell elvinnie az izzadságnak: a testét, és azt, amit a levegő a ruhán át hozzáad. Ha a levegő hidegebb a bőrnél, maga is hőt vesz el, és a második rész negatív.",
+        "need_numbers": "A modellbeli ember 159 W hőt termel, mint a fiatal felnőttek egy mérésben, egészen könnyű tevékenységnél. A bőre 35 °C-os. Ezért 35 °C-os levegőben közvetlenül semmi sem áramlik, és minden az izzadságon múlik. A 45 °C-os levegő további 117 W hőt ad.",
+        "most": "Legfeljebb ennyi távozhat párolgással. A vízgőz nyomást fejt ki, mint minden gáz, és ez a nyomás mondja meg, mennyi van belőle. Az számít, mennyivel nagyobb közvetlenül a nedves bőr fölött, mint a levegőben. A levegő hőmérséklete nem szerepel benne.",
+        "most_numbers": "A 35 °C-os nedves bőr fölött a gőz nyomása 5,6 kPa. A 35 °C-os, 40 %-os levegőben 2,3 kPa; így 372 W távozhatna, bőven elég. 90 %-nál 5,1 kPa, és már csak 62 W távozik.",
+        "sweat": "Ennyi izzadságnak kell ehhez elpárolognia. Hogy gőzzé váljon, a víznek hő kell, és ezt a bőrtől veszi el. A lecsöpögő izzadság ezt nem tette meg, és alig hűt.",
+        "sweat_numbers": "Egy liter 2418 kJ hőt visz el, annyit, amennyit az illető bő négy óra alatt termel. 159 W-hoz ezért óránként 0,24 L elég. A modellben legfeljebb 0,5 L izzadság lehetséges, ez feltevés. Fiatal felnőtteknél, egészen könnyű tevékenységnél, a határukon átlagosan 0,23–0,37 L-t mértek. A felnőttek a Wikipédia szerint óránként akár 2–4 L-re is képesek.",
+        "warm": "Ami nem távozik, a testben marad, és melegíti. A képlet a kezdetre érvényes; később a bőr is változik.",
+        "warm_numbers": "35 °C-on és 90 %-nál ez eleinte óránként 1,6 °C, 100 %-nál 2,6 °C.",
+        "wet": "A nedves hőmérő is párolgással hűti magát. Addig hűl, amíg a levegő ugyanannyi hőt visz oda, amennyit a párolgás elvesz. Ezt nedves hőmérsékletnek hívják. Az r azt mondja meg, mennyi gőzt hordoz egy kilogramm száraz levegő.",
+        "wet_numbers": "35 °C-os levegőben 40 % páratartalomnál 23,8 °C-ot mutat, 90 %-nál 33,4 °C-ot, 100 %-nál 35 °C-ot. Egy játék ebből a különbségből él:",
+        "deadly": "2010-ben Steven Sherwood és Matthew Huber ezt írta: ha a nedves hőmérő hosszabb ideig 35 °C fölött áll, az ember túlhevül, mert már nem tud megszabadulni a saját hőjétől. Egy 2023-as tanulmány ezt a határt a legkedvezőbb esetnek nevezi: nagyon edzetten, ruha nélkül, szélben és árnyékban.",
+        "measured": "Mérve a határ alacsonyabb. Daniel Vecellio és munkatársai 2022-ben fiatal, egészséges felnőtteknél átlagosan 30,55 °C-ot találtak a nedves hőmérőn, 36–40 °C-os párás levegőben. A modell 30,0–30,6 °C-kal eltalálja ezt, de részben szerencsével: a határon a valódi bőr melegebb volt, mint a modellben, és kevesebb párolgott el a lehetségesnél, 34 és 36 °C-on 71 és 65 %. A kettő szinte kioltja egymást.",
+        "measured_dry": "44–49 °C-os száraz hőségben rosszabb az egyezés: a modell ott negyedével–kétharmadával nagyobb páratartalmat enged meg, mint a mérés. A nedves hőmérő egyetlen értéke, írják a kutatók, nem érvényes minden éghajlatra.",
+        "official": "Ez az oldal számol, nem tanácsol. Az idős vagy beteg emberek hamarabb elérik a határukat, mint a modell. Az Egészségügyi Világszervezet a hőgutát orvosi vészhelyzetnek nevezi. Ventilátort csak 40 °C alatt ajánl; efölött fűti a testet."
+      },
+      "computed": {
+        "system": "Állapotot számolunk, nem folyamatot: minden levegőhöz egy válasz tartozik. Csak annyi párologhat el, amennyit három határ enged.",
+        "least": "A három közül a legkisebb számít: amit a testnek le kell adnia, amit a levegő felvesz, és amennyi izzadsága egyáltalán van. Ha semminek sem kell távoznia, nem izzad. Ha a levegő párásabb a bőrnél, E negatív: a víz lecsapódik a bőrre, és fűti.",
+        "limit": "Ha egyenlővé tesszük, aminek távoznia kell, és ami távozhat, megkapjuk a legpárásabb levegőt, amelyben az izzadás még elég. Ez a színes terület széle. Ahol az összes izzadság sem elég, ott véget ér.",
+        "solved": "Csak a nedves hőmérő nem számolható ki közvetlenül. Ehhez a böngésző 60-szor felezi azt a tartományt, amelyben a megoldás van.",
+        "left_out": "Nincs a modellben: a szél, a nap és a forró falak; a testtel együtt melegedő bőr; a már a határ előtt lecsöpögő izzadság; a kor, a betegség, a hozzászokás és a szomjúság."
+      },
+      "sweet": {
+        "trick": "A száraz hőmérő csak azt mondja meg, hogyan áramlik közvetlenül a hő. 35 °C-on a modellben sehogy, hiszen a bőr ugyanolyan meleg. Marad az izzadság, és hogy mennyi párolog el belőle, azt a levegőben lévő gőz dönti el. Ezért a száraz 35 °C és a párás 35 °C két különböző dolog.",
+        "numbers": "Teljesen száraz, 35 °C-os levegőben a párolgás 619 W hőt vihetne el, telítettben semmit. 159 W-nak kell távoznia, ez 74 % páratartalomig megy. Ülve, 90 W mellett 85 %-ig, járva, 260 W mellett csak 58 %-ig. 45 °C-on és 10 %-nál viszont az illető tartja a hőmérsékletét: ott a nedves hőmérő 21,0 °C-ot mutat.",
+        "chill": "Télen a szél teszi mássá ugyanazt a hőmérsékletet:"
+      },
+      "symbols": {
+        "Q": "hő, amelyet az izzadságnak el kell vinnie",
+        "M": "a test által termelt hő",
+        "A": "a bőr felülete, 1,9 m²",
+        "T": "a levegő hőmérséklete",
+        "Ts": "a bőr hőmérséklete, 35 °C",
+        "I": "a ruha és az álló levegő szigetelése, 0,163",
+        "Emax": "párolgással legfeljebb távozó hő",
+        "ps": "a gőz nyomása közvetlenül a nedves bőr fölött",
+        "p": "a gőz nyomása a levegőben",
+        "R": "mennyire tartja vissza a gőzt a ruha és a levegő, 0,0173",
+        "S": "egy másodperc alatt elpárolgó izzadság",
+        "E": "az izzadság által elvitt hő",
+        "L": "egy kilogramm víz elpárolgásához kellő hő",
+        "dT": "a test melegedése",
+        "dt": "az ehhez szükséges idő",
+        "m": "a test tömege, 75 kg",
+        "c": "egy kilogramm testet 1 °C-kal melegítő hő, 2980",
+        "r": "gőz egy kilogramm száraz levegőre",
+        "psat": "a gőz legnagyobb lehetséges nyomása egy hőmérsékleten",
+        "Tw": "a nedves hőmérőn látható hőmérséklet",
+        "beta": "ennyi gőzzel nő r, ha a levegő 1 °C-kal hűl: 0,402",
+        "Smax": "a lehetséges legtöbb izzadság",
+        "phi": "a legnagyobb páratartalom, amelynél elég az izzadás, arányként"
+      }
+    },
+    "checks": {
+      "cases": {
+        "wetbulb": {
+          "wet": {
+            "title": "A nedves hőmérő 36 °C-on",
+            "setting": "36,0 °C-os levegő 66,5 % páratartalommal.",
+            "reads": "Fisher és munkatársai (2025) erre a levegőre 30,4 °C-ot adnak meg a nedves hőmérőn.",
+            "why": "A nedves hőmérőt ellenőrzi: 30,2 °C. A forrás értéke sok kísérlet átlaga; 1 % eltérés megengedett."
+          },
+          "most": {
+            "title": "Legfeljebb ennyit vesz fel a párás levegő",
+            "setting": "33,9 °C-os levegő 79,7 % páratartalommal, 36,2 °C-os bőr.",
+            "reads": "Fisher és munkatársai (2025), 5. egyenlet és 2. táblázat: 101 W a bőr minden négyzetméterén. 1,9 m²-en ez 192 W.",
+            "why": "A párolgással legfeljebb távozó hőt ellenőrzi: 197 W. A forrás különböző bőrhőmérsékletű emberekre átlagol; 6 % megengedett, nagyjából a saját tartománya."
+          },
+          "limit": {
+            "title": "A határ párás hőségben",
+            "setting": "38 °C-os levegő 58 % páratartalommal, közvetlenül a modell határa alatt.",
+            "reads": "Vecellio és munkatársai (2022): 36–40 °C-os párás levegőben a fiatal felnőttek határa 30,55 ± 0,98 °C a nedves hőmérőn.",
+            "why": "Az egész modellt egy méréssel veti össze: 30,3 °C. 3,2 % megengedett, ennyi a mérés szórása. A közelség részben szerencse, ahogy a háttér elmagyarázza."
+          },
+          "share": {
+            "title": "35 °C-on 74 %-ig elég",
+            "setting": "35 °C-os levegő és bőr, 74 % páratartalom, 159 W.",
+            "reads": "Fisher és munkatársai (2025), 5. és 6. egyenlet: mennyi párologhat el legfeljebb, és mennyinek kell. Cottle és munkatársai (2023): 159 W egészen könnyű tevékenységnél.",
+            "why": "Az oldal válaszát ellenőrzi: 74,3 %. Innentől lefolyik az izzadság.",
+            "step": "A levegő és a bőr egyforma meleg, tehát pontosan M = 159 W-nak kell elpárolognia. Az A(p_s − φp_s)/R = M egyenletből φ = 1 − MR/(A p_s) = 1 − 1,450/5,649."
+          },
+          "sweat": {
+            "title": "Izzadság 45 °C-on, száraz levegőben",
+            "setting": "45 °C-os levegő 10 % páratartalommal, 35 °C-os bőr, 159 W.",
+            "reads": "Fisher és munkatársai (2025), 4. és 6. egyenlet: mennyit ad hozzá a levegő, és minek kell távoznia. Wikipédia: mennyi hő kell a víz elpárolgásához.",
+            "why": "A hőtől az izzadságig vezető utat ellenőrzi: óránként 0,41 L, és mind elpárolog.",
+            "step": "A levegő 1,9 · 10/0,163 = 116,6 W-ot hoz; a 159 W-tal együtt 275,6 W. Egy óra alatt ez 992 kJ. Literenként 2417,6 kJ-lal osztva 0,41 L."
+          },
+          "shut": {
+            "title": "Telített levegő 35 °C-on",
+            "setting": "35 °C-os levegő és bőr, 100 % páratartalom, 159 W.",
+            "reads": "Sherwood és Huber (2010): a nedves hőmérőn 35 °C fölött a saját hő már nem adható le. Vanos és munkatársai (2023): egy kilogramm testnek 2,98 kJ kell 1 °C-hoz.",
+            "why": "Azt az esetet ellenőrzi, amikor mindkét út zárva van: a test eleinte óránként 2,56 °C-kal melegszik.",
+            "step": "A levegő és a bőr egyforma meleg, és ugyanannyi a gőzük, tehát semmi sem távozik. 159 W egy óra alatt 572 kJ. 75 kg · 2,98 kJ között elosztva ez 2,56 °C."
+          }
+        }
+      },
+      "symbols": {
+        "wetbulb_Q": "hő, amelyet az izzadságnak el kell vinnie",
+        "wetbulb_M": "a test által termelt hő",
+        "wetbulb_A": "a bőr felülete, 1,9 m²",
+        "wetbulb_T": "a levegő hőmérséklete",
+        "wetbulb_I": "a ruha és az álló levegő szigetelése, 0,163",
+        "wetbulb_Emax": "párolgással legfeljebb távozó hő",
+        "wetbulb_ps": "a gőz nyomása közvetlenül a nedves bőr fölött",
+        "wetbulb_p": "a gőz nyomása a levegőben",
+        "wetbulb_R": "mennyire tartja vissza a gőzt a ruha és a levegő, 0,0173",
+        "wetbulb_L": "egy kilogramm víz elpárolgásához kellő hő",
+        "wetbulb_dT": "a test melegedése",
+        "wetbulb_dt": "az ehhez szükséges idő",
+        "wetbulb_m": "a test tömege, 75 kg",
+        "wetbulb_c": "egy kilogramm testet 1 °C-kal melegítő hő, 2980",
+        "wetbulb_r": "gőz egy kilogramm száraz levegőre",
+        "wetbulb_psat": "a gőz legnagyobb lehetséges nyomása egy hőmérsékleten",
+        "wetbulb_Tw": "a nedves hőmérőn látható hőmérséklet",
+        "wetbulb_beta": "ennyi gőzzel nő r, ha a levegő 1 °C-kal hűl: 0,402",
+        "wetbulb_phi": "a legnagyobb páratartalom, amelynél elég az izzadás, arányként",
+        "wetbulb_S": "egy másodperc alatt elpárolgó izzadság"
+      }
+    }
+  }
+}

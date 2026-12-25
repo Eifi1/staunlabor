@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "fmradio": {
+      "at": {
+        "storm": "Listen to medium wave in a thunderstorm and you hear every lightning flash as a crack. FM mostly stays quiet. Both times a radio wave carries the music, but it carries it in a different way.",
+        "you": "Here a tune is sent both ways: once it makes the wave higher and lower (amplitude modulation, AM), once it makes the wave’s beat faster and slower (frequency modulation, FM). Both waves get the same kind of disturbance. You see and hear what two receivers read out of them."
+      },
+      "view_waves": "Two disturbed radio waves, the tune once in the height and once in the beat, and below each what its receiver reads",
+      "view_hands": "Both waves as clock hands; dots show where the disturbance pushes the hands’ tips",
+      "view_turn": "A small hand at the tip of one twice as long turns it by 30 degrees at most; beside it, how much that is of the movement the music makes",
+      "scene": {
+        "height": "Music in the wave’s height (AM)",
+        "beat": "Music in the wave’s beat (FM)",
+        "read": "read; wide and grey: the music as sent",
+        "hand_height": "In the height (AM)",
+        "hand_beat": "In the beat (FM)",
+        "reads_length": "what is read is the length",
+        "reads_turn": "what is read is the turning",
+        "thirty": "30°",
+        "hands": "disturbance half as strong",
+        "share_height": "Height: half of the whole",
+        "share_beat": "Beat: 30° out of 30 turns",
+        "share_foot": "filled: what the disturbance moves"
+      },
+      "play": {
+        "title": "Disturb the music",
+        "hint": "Switch the sound on and listen to the height first, then to the beat. Then turn the disturbance up: where does the beat give in as well?",
+        "caption": "The disturbance and what is read are computed. The wave’s own swings are drawn far too slow, since the real ones could not be seen. What would go over the edge is cut.",
+        "hands_caption": "You turn along with the undisturbed wave. The dots show where the disturbance put the hand’s tip during the stretch drawn. Dots outside the picture are missing.",
+        "kind": "What disturbs",
+        "kind_crackle": "Crackle",
+        "kind_hiss": "Hiss",
+        "kind_station": "Second station",
+        "way": "What you hear",
+        "way_height": "Height (AM)",
+        "way_beat": "Beat (FM)",
+        "strength": "Strength of the disturbance",
+        "strength_hint_crackle": "The start of each crack in the receiver for the height, compared with the station’s wave.",
+        "strength_hint_hiss": "The hiss in the receiver for the height, compared with the station’s wave. The wider receiver for the beat takes in more of it.",
+        "strength_hint_station": "The second station’s wave compared with the first one’s. At 100 % both are equally strong.",
+        "spread": "Deviation: how far the beat strays",
+        "spread_hint": "FM radio commonly uses 75 kHz. More deviation makes the music larger against a weak disturbance, but it needs more room on the air and lets in more noise.",
+        "height_tile": "Height: music above the disturbance",
+        "beat_tile": "Beat: music above the disturbance",
+        "gain_tile": "Lead of the beat in a weak hiss, by the formula",
+        "narrow_tile": "Width on the air, height",
+        "wide_tile": "Width on the air, beat",
+        "turn_tile": "The second station turns the hand by at most",
+        "still_note": "nothing disturbs",
+        "turn_note": "only for the second station",
+        "turn_all_note": "all the way round",
+        "sound_hint": "Start quietly: a strong disturbance is loud. A change is heard after a good second.",
+        "status": {
+          "none": "Nothing disturbs. Both receivers read the music as it was sent.",
+          "clear": "Music against disturbance: {{h}} dB in the height, {{b}} dB in the beat. The more, the clearer.",
+          "broken": "{{h}} dB in the height, {{b}} dB in the beat. The beat has lost much of its lead: in places the disturbance pulls the hand far round.",
+          "station": "{{h}} dB in the height, {{b}} dB in the beat. The second station turns the hand by at most {{a}}°.",
+          "tie": "Both stations are about equally strong. {{h}} dB in the height, {{b}} dB in the beat: neither wins clearly.",
+          "other": "The second station is now the stronger one. In the beat it wins, and the first tune is lost. In the height the two lie on top of each other."
+        }
+      },
+      "sweet": {
+        "hand": "Picture the wave as a long clock hand. The disturbance is a small hand at its tip, pointing anywhere. It makes the long hand longer or shorter, and that is just what a receiver that reads the height takes for music.",
+        "turn": "A receiver that reads the beat ignores the length. All that bothers it is that the small hand turns the long one a little to the side. If it is half as long, that is 30° at most. But at a deviation of 75 kHz a full tone of 392 Hz turns the hand back and forth by 30 whole turns. Against that, 30° is next to nothing.",
+        "caption": "A disturbance half as strong as the station. The lower bar is 0.3 % full. How loud the disturbance ends up also depends on how fast it turns the hand.",
+        "most": "This is the furthest the disturbance can turn the hand. It turns it furthest when the small hand stands at right angles to the new long one.",
+        "limit": "So FM crackles less because the music sits where a weak disturbance can do little. That holds only while the disturbance is much weaker than the station. At a deviation of 75 kHz the lead in the model shrinks from 19 dB at 20 % crackle to 3 dB at 50 %. A strong disturbance turns the hand all the way round, and the beat crackles too."
+      },
+      "model": {
+        "intro": "Both times the same tune is read, a number between −1 and 1. The transmitter writes it either into the wave’s height or into its beat.",
+        "two": "Above, the height: with the music it varies between nothing and double. Below, the beat: with the music it strays up and down, by the deviation at most.",
+        "width": "This much room on the air a wave needs whose beat strays. The rule is John Carson’s. With a deviation of 75 kHz and tones up to 15 kHz it is 180 kHz, six times as much as for music in the height.",
+        "gain": "The beat is this much clearer in a weak, even hiss with an equally strong carrier wave. At a deviation of 75 kHz it is 18.8 dB, which is 75 times less disturbing power. At 15 kHz it is only 4.8 dB.",
+        "wide": "The lead is bought with room, and it has a limit. The wide receiver takes in more hiss. At 10 % hiss the model reads 15.0 dB in the height and 34.3 dB in the beat. At 30 % the lead has melted to 3 dB. At 20 % the smaller deviation of 45 kHz is even clearer: 22 dB against 18.",
+        "station": "The same holds for a second station on almost the same frequency. Edwin Armstrong wrote in 1936 that in the height it interferes from about 1 % of the field strength on, in the beat only near 50 %. In the model, at 50 % the music in the beat still lies 26 dB above the disturbance. In the height the second station could have only two to three percent for that. If it is clearly stronger than the first, it wins in the beat. That is called the capture effect.",
+        "real": "In reality something else helps FM: it is sent at much higher frequencies, where thunderstorms disturb less to begin with, unless lightning strikes nearby. The page gives both ways the same disturbance, so that only the music’s place counts.",
+        "to_radio": "How a receiver finds its station in the first place:",
+        "to_sampling": "How music is written into numbers instead of a wave:"
+      },
+      "computed": {
+        "steps": "The calculation works with the hand, not with the single swings. The receiver for the height takes 30,000 values a second and reads the length each time. The one for the beat takes 180,000 at a deviation of 75 kHz and reads how far the hand has turned since the last one. Then all tones above 15 kHz are dropped.",
+        "noise": "The hiss is chance with a fixed start, so the same every time. The crackle is the same hiss in bursts: twenty a second, each dying away within thousandths of a second. That is an assumed crackle, not measured lightning. The second station sends a tune of its own 1000 Hz beside the first.",
+        "clear": "How clear the music is gets measured over the first 0.6 seconds: the power of the music as sent, divided by the power of how far the reading strays from it. 10 dB more means ten times less disturbance.",
+        "left_out": "Left out are the raising of high tones before sending, which helps FM further, stereo, echoes of the wave and the quirks of real filters. On medium wave, fewer high tones are really sent than here."
+      },
+      "symbols": {
+        "alpha": "largest turn of the long hand",
+        "r": "length of the small hand, compared with the long one",
+        "A": "height of the wave, 1 without music",
+        "f": "beat of the wave: swings per second",
+        "x": "music, from −1 to 1",
+        "f0": "beat of the wave without music",
+        "df": "deviation: the furthest the beat strays",
+        "t": "time",
+        "B": "width on the air",
+        "fm": "highest tone sent",
+        "G": "lead of the beat over the height",
+        "D": "deviation, compared with the highest tone"
+      }
+    },
+    "checks": {
+      "cases": {
+        "fmradio": {
+          "width": {
+            "title": "Width of an FM station: 180 kHz",
+            "setting": "Deviation 75 kHz, tones up to 15 kHz.",
+            "reads": "The width on the air, compared with Carson’s rule.",
+            "why": "Checks the price of the quiet reception: the room. Stereo and extra services need more and are not included here."
+          },
+          "least": {
+            "title": "Deviation equal to the highest tone: three times clearer",
+            "setting": "Hiss, deviation 15 kHz, tones up to 15 kHz.",
+            "reads": "The beat’s lead by the formula, compared with Armstrong’s figure of about 3 to 1.",
+            "why": "Checks the slider’s lower end: even without much deviation the beat has the advantage. Armstrong reckoned with 10 kHz for both; only the ratio counts."
+          },
+          "radio": {
+            "title": "FM radio’s deviation: some 19 dB clearer",
+            "setting": "Hiss, deviation 75 kHz, tones up to 15 kHz.",
+            "reads": "The beat’s lead by the formula, compared with a lecture at MIT.",
+            "why": "Checks the slider’s other end. The source rounds to whole decibels, so 2 % is allowed."
+          },
+          "height": {
+            "title": "Hiss read from the height: 15 dB",
+            "setting": "Hiss at 10 % of the station’s strength.",
+            "reads": "The music above the disturbance in 18,000 values read, compared with the formula for the receiver.",
+            "why": "Checks the receiver itself, not only a formula. The hiss is chance, so 1 % is allowed."
+          },
+          "beat": {
+            "title": "Hiss read from the beat: 34 dB",
+            "setting": "The same hiss, deviation 75 kHz.",
+            "reads": "The music above the disturbance in 18,000 values read, compared with the height and the lead together.",
+            "why": "Checks that the computed receiver really has the lead. The page’s filter also weakens the highest tones a little, where the beat has the most hiss. That makes it 0.6 dB better than the formula, and 3 % is allowed."
+          },
+          "thirty": {
+            "title": "A disturbance half as strong: 30° at most",
+            "setting": "Second station at 50 % of the strength.",
+            "reads": "The hand’s largest turn, compared with a hundred thousand directions of the small hand.",
+            "why": "Checks the reason why the beat stays quiet. Armstrong named the same 30°.",
+            "step": "The long hand has the length 1, the small one the length 0.5 in the direction θ. Together they point to the side by the angle whose tangent is 0.5 sin θ over 1 + 0.5 cos θ. One tries a hundred thousand directions θ and takes the largest turn."
+          }
+        }
+      },
+      "symbols": {
+        "fmradio_B": "width on the air",
+        "fmradio_df": "deviation: the furthest the beat strays",
+        "fmradio_fm": "highest tone sent",
+        "fmradio_G": "lead of the beat over the height",
+        "fmradio_D": "deviation, compared with the highest tone",
+        "fmradio_H": "music above the disturbance, read from the height",
+        "fmradio_T": "music above the disturbance, read from the beat",
+        "fmradio_x": "music, from −1 to 1; the bar means the average over time",
+        "fmradio_r": "strength of the disturbance, compared with the wave",
+        "fmradio_alpha": "largest turn of the long hand",
+        "fmradio_theta": "direction of the small hand"
+      }
+    }
+  }
+}

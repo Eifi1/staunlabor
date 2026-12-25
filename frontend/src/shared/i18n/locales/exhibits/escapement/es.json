@@ -1,0 +1,203 @@
+{
+  "experiments": {
+    "escapement": {
+      "at": {
+        "movement": "La máquina de un reloj de pie, abierta por delante: el péndulo de segundos, de casi un metro; encima, el áncora con sus dos paletas sobre la rueda de escape de 30 dientes, cuyo eje lleva el segundero. Al lado cuelga de su cuerda una pesa de 12 libras.",
+        "push": "Impulsado a mano, el péndulo oscila. En cada oscilación el áncora deja avanzar la rueda medio diente, y el diente da al péndulo un pequeño empujón. Sin la pesa la oscilación se apaga; con ella el reloj anda ocho días.",
+        "question": "El empujón viene de la pesa y, sin embargo, no debe alterar el compás. ¿En qué punto del vaivén tiene que llegar?"
+      },
+      "view_scene": "La máquina por delante: péndulo, áncora, rueda de escape con el segundero y la pesa",
+      "view_chart": "La amplitud del péndulo a lo largo del tiempo",
+      "view_phase": "La oscilación como un punto sobre un círculo, y tres empujones",
+      "view_places": "Lo que el escape cambia en la marcha, según dónde llega el empujón",
+      "scene": {
+        "unhooked": "descolgada",
+        "beats": "golpes: {{n}}"
+      },
+      "chart": {
+        "axis_h": "horas",
+        "axis_min": "minutos",
+        "axis_swing": "amplitud (°)"
+      },
+      "trick": {
+        "before": "antes: más pronto",
+        "middle": "centro: solo más amplio",
+        "after": "después: más tarde",
+        "round": "gira en sentido horario",
+        "anchor": "áncora",
+        "axis_place": "dónde llega el empujón (°, − antes del centro)",
+        "axis_rate": "s al día",
+        "caption": "A la izquierda, la oscilación como un punto que recorre un círculo: en horizontal el ángulo, en vertical la velocidad. Un empujón solo sube la velocidad. En el centro apunta recto hacia fuera: el círculo crece y el punto queda donde estaba. Antes del centro cae más adelante, después más atrás. A la derecha, lo que el escape supone en un día según dónde llega el empujón, para la pesa y la Q de arriba: los puntos calculados paso a paso, a trazos el promedio de Hoyng, punteada el áncora."
+      },
+      "play": {
+        "title": "Impulsar y dejar correr",
+        "hint": "El péndulo arranca a mano a 5°. «Graham» lo empuja una vez por golpe en el lugar elegido; el «áncora» lo empuja toda la oscilación. Descuelgue la pesa y verá morir la oscilación. Con el tempo pasan uno o diez minutos en un segundo.",
+        "caption": "A la izquierda, la máquina: el péndulo cuelga detrás de la rueda, del eje del áncora, dibujado en su ángulo real, a trazos su última amplitud; la rueda avanza medio diente por golpe y la aguja de su eje es el segundero. A la derecha, la amplitud en el tiempo, a trazos el promedio de Hoyng desde el último cambio, en horizontal la amplitud estable.",
+        "kind": "Escape",
+        "kind_deadbeat": "Graham",
+        "kind_anchor": "Áncora",
+        "hook": "Pesa",
+        "hooked": "colgada",
+        "unhooked": "descolgada",
+        "speeds": {
+          "1": "Tiempo real",
+          "60": "1 min por segundo",
+          "600": "10 min por segundo"
+        },
+        "weight": "Pesa en la cuerda",
+        "weight_hint": "Cae 1,52 m en ocho días. Una cuarta parte de su trabajo llega al péndulo; el resto se pierde en las ruedas y el escape. La marca: 12 libras, 5,44 kg.",
+        "place": "Dónde llega el empujón",
+        "place_hint": "Dónde empuja el escape de Graham al péndulo, medido en su sentido de marcha: negativo antes del centro, positivo después. El áncora empuja toda la oscilación; para ella no vale este control.",
+        "q": "Q del péndulo",
+        "q_hint": "Qué poco pierde el péndulo en el aire y la suspensión: Q/π oscilaciones hasta que la amplitud cae a 1/e. Un buen reloj doméstico tiene unos 10 000. Las marcas: el ejemplo de Hoyng, 2000, y el reloj Shortt en su vacío, 110 000.",
+        "status": {
+          "free": "Sin la pesa: la oscilación muere, a 1/e en {{h}} h.",
+          "stops": "Demasiado débil: el empujón solo mantendría {{deg}}° y ya no alcanza el lugar del empujón. El reloj se para.",
+          "stops_anchor": "Demasiado débil: el áncora solo mantendría {{deg}}°, menos que los 1,72° en que cambian sus paletas. El reloj se para.",
+          "settling": "Asentándose: ahora {{now}}°, estable en {{steady}}°.",
+          "steady_gains": "Estable en {{deg}}°: el reloj adelanta {{s}} s al día.",
+          "steady_loses": "Estable en {{deg}}°: el reloj atrasa {{s}} s al día."
+        },
+        "amplitude_tile": "Amplitud estable",
+        "gain_tile": "Marcha al día",
+        "gain_note": "frente a un péndulo pequeño y libre; + adelanta, − atrasa",
+        "circular_tile": "de ello, error circular",
+        "escapement_tile": "de ello, escape",
+        "escapement_note": "Promedio de Hoyng: {{s}} s",
+        "heavier_tile": "10 % más de pesa",
+        "power_tile": "Potencia de la pesa",
+        "beat_tile": "Empujón por golpe",
+        "decay_tile": "Sin pesa, a 1/e",
+        "decay_note": "{{n}} oscilaciones",
+        "settle_tile": "Estable tras"
+      },
+      "model": {
+        "intro": "El péndulo de esta página es un péndulo de segundos: una oscilación pequeña dura 2 s de ida y vuelta, cada golpe un segundo. La lenteja es un punto de 15 libras al final de una varilla sin masa. Se calcula con la ecuación de movimiento de la que parte Hoyng (2014) en su estudio de los péndulos de reloj.",
+        "motion": "La aceleración angular: la gravedad hacia el centro, el rozamiento contra el movimiento y el par τ del escape.",
+        "motion_numbers": "Para 2 s, L = 0,994 m. La lenteja pesa 6,80 kg; su momento de inercia es I = M·L² = 6,72 kg·m².",
+        "q_intro": "El rozamiento se resume en un número, el factor de calidad Q. Según Wikipedia es 2π veces la energía almacenada entre la pérdida en una oscilación, y se mide contando las oscilaciones hasta que la amplitud cae a 1/e y multiplicando por π.",
+        "q": "El factor de calidad: 2π veces la energía entre la pérdida por oscilación, o π veces las oscilaciones hasta 1/e.",
+        "q_numbers": "Un buen reloj doméstico tiene una Q de unos 10 000: sin la pesa su amplitud cae a 1/e en 3183 oscilaciones, 1 h 46 min. Con Q = 1000 el cálculo de esta página cuenta las oscilaciones y obtiene π · 318,2 = 999,6.",
+        "power_intro": "El trabajo viene de la pesa. Un reloj de pie de ocho días, según la Antiquarian Horological Society, anda típicamente con 12 libras que caen unos 5 pies en los ocho días: alrededor de 1/8500 W.",
+        "power": "La potencia de la pesa que cae, y el trabajo que llega al péndulo en cada golpe: la parte η de lo que la pesa cae en uno de los N_b golpes.",
+        "power_numbers": "Son 117,7 µW. Las ruedas dejan caer la pesa lo mismo en cada golpe, 2,2 µm, y cede 118 µJ. Una cuarta parte llega al péndulo, 29,4 µJ; el resto se lo llevan el rozamiento de las ruedas y las caídas del escape (supuesto; según Headrick, los escapes habituales solos transmiten menos de la mitad). Los 3° de Wikipedia con Q 10 000 y una lenteja de 15 libras necesitarían el 24 %.",
+        "balance_intro": "El reloj mantiene el compás si cada golpe repone lo que el péndulo pierde en él. Para una amplitud pequeña es la amplitud estable de Hoyng, λ = (e/2πε)^½, aquí en las magnitudes de la página.",
+        "balance": "Dos empujones por oscilación reponen la pérdida 2πE/Q; con la energía de una oscilación pequeña se obtiene la amplitud estable.",
+        "balance_numbers": "Con 12 libras y Q = 10 000 son 3,05°, y el péndulo lleva 93,6 mJ: cada empujón repone 3,1 diezmilésimas. Impulsado a mano a 5°, a las 3,9 h está estable hasta una centésima. Más pesa da más amplitud, con la raíz: el doble de pesada, 1,41 veces más amplia.",
+        "circular_intro": "Pero el compás no es del todo igual: una amplitud mayor dura un poco más, el error circular. Wikipedia da la serie.",
+        "circular": "El periodo con una amplitud λ, como múltiplo del periodo T₀ de una oscilación pequeña.",
+        "circular_numbers": "Con los 3° de Wikipedia para un reloj de pie pierde así 14,80 s al día, «unos 15». El péndulo de esta página pierde 15,26 s con 3,05°, y un 10 % más de pesa cuesta otros 1,53 s. Por eso los relojes de péndulo oscilan poco: con 0,4 rad, 23°, sería un uno por ciento entero, 14 minutos al día.",
+        "airy_intro": "Lo que el propio empujón cambia en el compás lo mostró Airy en 1826: un empujón en el punto más bajo deja el periodo intacto; antes lo acorta, después lo alarga. Hoyng lo escribe para un empujón en el lugar a.",
+        "airy": "Cuánto alargan los empujones la oscilación: la mitad del rozamiento, ε, por la tangente de la fase ψ₁ en que llega el empujón.",
+        "airy_numbers": "En el centro ψ₁ = 0 y el empujón no cambia nada: el reloj pierde exactamente su error circular, y el cálculo paso a paso halla para el escape menos de una milésima de segundo al día. Un grado antes del centro adelanta 1,50 s al día, cada golpe llega 17 µs antes; un grado después atrasa 1,50 s. Con Q = 2000 el rozamiento es cinco veces mayor y la amplitud solo 1,36°: allí un grado antes del centro da 23,4 s al día.",
+        "anchor_intro": "El áncora empuja el péndulo toda la oscilación. Hoyng la trata como un par de tamaño fijo que cambia de signo donde el péndulo pasa ϕ₀ = 0,03 rad hacia fuera: después el péndulo empuja la rueda hacia atrás hasta que da la vuelta, y luego el diente lo empuja a través del centro. Según Airy, la primera parte no mantiene nada y solo acorta la oscilación.",
+        "anchor": "Tanto acorta el áncora la oscilación: la mitad del rozamiento por una raíz que crece con la amplitud. Su par da por golpe el mismo trabajo que el empujón de Graham.",
+        "anchor_numbers": "Con la pesa y la Q de esta página el áncora adelanta 6,32 s al día, y el reloj atrasa 8,94 s en total. Con 2 kg oscila 1,85°, y un 10 % más de pesa cambia la marcha del áncora solo 0,01 s al día, la de Graham 0,56 s: el áncora casi compensa el error circular, como escribe Wikipedia según Rawlings. Con Q = 2000 ya no alcanza sus 1,72° y se para."
+      },
+      "computed": {
+        "system": "Todo el modelo es un sistema de primer orden: el ángulo y la velocidad angular. Entre medias interviene el escape: el empujón de Graham hace saltar la velocidad, el par del áncora cambia de signo.",
+        "equations": "La ecuación de movimiento como dos ecuaciones de primer orden; donde el péndulo pasa el lugar del empujón, la velocidad angular salta de modo que la energía crece en E_b.",
+        "events": "Resuelto con el método clásico de Runge-Kutta cada 5 ms, 400 pasos por oscilación. Donde el péndulo pasa dentro de un paso el lugar del empujón o del cambio de signo, el cálculo busca el instante partiendo el paso por la mitad 40 veces y actúa justo allí; igual halla los puntos de retorno. Un golpe lleva así de la velocidad tras un empujón a la velocidad tras el siguiente: B(ω).",
+        "secant": "El reloj está estable cuando un golpe devuelve la velocidad con la que empezó. El método de la secante busca ese punto fijo, partiendo de la amplitud promediada de Hoyng.",
+        "solved": "La duración del golpe da la marcha, 86 400·(T₀/T − 1) s al día; el error circular a partir del periodo exacto con esa amplitud (por la media aritmético-geométrica), el escape como resto. La curva del asentamiento es la promediada de Hoyng: λ² se acerca a su valor estable con e^(−ω₀t/Q). El navegador calcula las mismas líneas que el servidor.",
+        "left_out": "Omitido: el tamaño de la lenteja y la masa de la varilla; una resistencia del aire que crece con el cuadrado de la velocidad, y el resorte de suspensión; la forma real de las paletas (un áncora real mantiene la amplitud casi fija con sus caras curvas cuando cambia la pesa; aquí crece con la raíz de la pesa); el rozamiento de las caras de reposo y la caída de los dientes; la inercia de la rueda; la temperatura y la presión del aire."
+      },
+      "sweet": {
+        "trick": "Un empujón solo cambia la velocidad del péndulo, no su posición. En el punto más bajo la velocidad ya es la mayor: allí el empujón solo hace la oscilación más amplia, y el péndulo recorre el arco más amplio más deprisa, en el mismo tiempo. Antes del centro lo lleva allí antes; después, el péndulo vuelve más tarde. Por eso el escape de Graham empuja en el centro: lo fuerte que tire la pesa solo cambia entonces la amplitud. Y el péndulo oscila poco, para que otra amplitud apenas cambie el compás.",
+        "numbers": "Con la pesa y la Q de esta página: en el centro nada, un grado antes 1,50 s al día de adelanto, un grado después 1,50 s de atraso, el áncora 6,32 s de adelanto. Lo que queda es el error circular: un 10 % más de pesa amplía la oscilación y cuesta 1,53 s al día."
+      },
+      "symbols": {
+        "theta": "ángulo del péndulo",
+        "omega0": "frecuencia angular de las oscilaciones pequeñas",
+        "Q": "factor de calidad del péndulo",
+        "tau": "par del escape",
+        "I": "momento de inercia, M·L²",
+        "g": "aceleración de la gravedad",
+        "L": "longitud del péndulo",
+        "E": "energía del péndulo",
+        "dE": "pérdida en una oscilación",
+        "N": "oscilaciones hasta que la amplitud cae a 1/e",
+        "P": "potencia de la pesa",
+        "m": "masa de la pesa",
+        "h": "caída en ocho días",
+        "t": "tiempo de marcha, ocho días",
+        "Eb": "trabajo por golpe en el péndulo",
+        "eta": "parte que llega al péndulo",
+        "Nb": "golpes en ocho días",
+        "lambda": "amplitud",
+        "M": "masa de la lenteja",
+        "T": "periodo",
+        "T0": "periodo de una oscilación pequeña",
+        "dT": "cambio del periodo por el escape",
+        "eps": "mitad del rozamiento, 1/(2Q)",
+        "psi1": "fase en que llega el empujón",
+        "a": "dónde llega el empujón, en el sentido de marcha",
+        "phi0": "ángulo en que cambia de signo el par del áncora",
+        "omega": "velocidad angular",
+        "omegak": "velocidad tras el empujón, k-ésima estimación",
+        "B": "un golpe: de la velocidad tras un empujón a la velocidad tras el siguiente",
+        "F": "lo que un golpe cambia en la velocidad"
+      }
+    },
+    "checks": {
+      "cases": {
+        "escapement": {
+          "power": {
+            "title": "Potencia de la pesa: 117,7 µW",
+            "setting": "El reloj de la página: 12 libras que caen 5 pies en ocho días.",
+            "reads": "Antiquarian Horological Society: un reloj de pie de ocho días del siglo XVII anda típicamente con una pesa de 12 libras (5,44 kg) que cae unos 5 pies en los ocho días; un reloj así usa alrededor de 1/8500 de vatio.",
+            "why": "Comprueba la potencia que la página atribuye a la pesa con la cifra de la fuente: 5,443 kg · 9,807 m/s² · 1,524 m / 691 200 s = 117,7 µW, frente a 1/8500 W = 117,6 µW. La fuente dice «alrededor de»."
+          },
+          "decay": {
+            "title": "Sin pesa, Q = 1000: π · 318,2 oscilaciones = 999,6",
+            "setting": "Un péndulo con Q = 1000, la pesa descolgada, impulsado a mano a 5°.",
+            "reads": "Wikipedia: la Q de un péndulo se mide contando las oscilaciones hasta que la amplitud cae a 1/e = 36,8 % y multiplicando por π. Hoyng: ϕ̈ + 2εϕ̇ + sin ϕ = m(ϕ), con el tiempo escalado para que una oscilación pequeña dure 2π.",
+            "why": "Comprueba el rozamiento de la página: cuenta los puntos de retorno del péndulo calculado paso a paso hasta que la amplitud baja de 5°/e, 318,2 oscilaciones, por π 999,6. Una amplitud de 5° no es del todo pequeña, de ahí 4·10⁻⁴."
+          },
+          "circular": {
+            "title": "Error circular con 3°: −14,80 s al día",
+            "setting": "Un reloj cuyo péndulo oscila 3° una vez estable: 5,28 kg, Q = 10 000.",
+            "reads": "Wikipedia: T = 2π√(L/g)·(1 + θ₀²/16 + 11θ₀⁴/3072 + …). En un reloj de pie típico con un vaivén de 6°, una amplitud de 3°, la diferencia con el periodo de las oscilaciones pequeñas es de unos 15 segundos al día.",
+            "why": "Comprueba el error circular de la página, calculado con el periodo exacto, con la serie de la fuente: 3° = 0,05236 rad, T/T₀ = 1 + 1,7135·10⁻⁴ + …; el reloj pierde 86 400·(1 − T₀/T) = 14,80 s al día."
+          },
+          "airy": {
+            "title": "Empujón en el centro: solo el error circular, −15,26 s al día",
+            "setting": "El reloj de la página: 12 libras, Graham, el empujón en el centro, Q = 10 000.",
+            "reads": "Airy: si el impulso se da cuando el péndulo está en su punto más bajo, c es 0 y el tiempo de vibración no se altera; una fuerza antes del punto más bajo acorta el tiempo, después lo alarga. Wikipedia: un impulso simétrico respecto al punto más bajo deja el periodo independiente de la fuerza motriz. Hoyng: en estado estable, λ = (e/2πε)^½.",
+            "why": "Comprueba que el escape no aporta nada en el centro: la marcha que la página calcula paso a paso frente al error circular solo, con la amplitud de Hoyng de 3,045°, según la serie de Wikipedia 15,26 s al día. La amplitud promediada es 7·10⁻⁵ menor que la calculada paso a paso, de ahí 1,6·10⁻⁴."
+          },
+          "before": {
+            "title": "Un grado antes del centro, Q = 2000: +20,3 s al día",
+            "setting": "12 libras, Graham, el empujón 1° antes del centro, Q = 2000.",
+            "reads": "Hoyng, apéndice C: un escape que da un único impulso por periodo en un ángulo fijo ϕ₁; en estado estable λ = (e/2πε)^½ y la marcha ψ̇ − 1 = −e/(32πε) − ε·tan ψ₁. El último término es el error de escape: aumenta la marcha con un impulso antes del cero y la reduce con uno después. Airy y Wikipedia: un empujón antes del punto más bajo acorta el periodo.",
+            "why": "Comprueba la marcha que la página calcula paso a paso con el promedio de Hoyng: λ = 1,362°, sin ψ₁ = −1°/1,362°, ε = 1/4000; −3,05 s + 23,4 s = +20,3 s al día. Promediar sobre una oscilación deja fuera términos del orden ε², aquí 1,3·10⁻⁴."
+          },
+          "anchor": {
+            "title": "El áncora en el punto de trabajo de Hoyng: +9,79 s al día",
+            "setting": "El áncora con 14,72 kg y Q = 2000, de modo que ε = 2,5·10⁻⁴ y μ = 2·10⁻⁵ como en Hoyng.",
+            "reads": "Hoyng: un par constante μ que pasa a −μ tras medio periodo, en un ángulo fijo ϕ₀; en estado estable λ = ϕ₀·(2μ/(πεϕ₀))^½ y ψ̇ − 1 = −μϕ₀/(8πε) + ε·(2μ/(πεϕ₀) − 1)^½, para este escape modelo y otros parecidos como el de retroceso. Con ε = 2,5·10⁻⁴, ϕ₀ = 0,03 y μ = 2·10⁻⁵ el péndulo adelanta unos 1,1·10⁻⁴, unos 10 s al día. Airy: en el escape de retroceso, la parte de la fuerza que frena la subida y acelera la bajada siempre acorta el tiempo.",
+            "why": "Comprueba el áncora de la página con la fórmula de Hoyng en su propio ejemplo: −8,25 s + 18,04 s = +9,79 s al día, 1,13·10⁻⁴. La pesa se elige para que el par del áncora sea el μ = 2·10⁻⁵ de M·g·L de Hoyng."
+          }
+        }
+      },
+      "symbols": {
+        "escapement_P": "potencia de la pesa",
+        "escapement_m": "masa de la pesa",
+        "escapement_h": "caída en el tiempo de marcha",
+        "escapement_t": "tiempo de marcha, ocho días",
+        "escapement_Q": "factor de calidad del péndulo",
+        "escapement_N": "oscilaciones hasta que la amplitud cae a 1/e",
+        "escapement_D": "marcha del reloj al día (+ adelanta, − atrasa)",
+        "escapement_T": "periodo, T₀ con amplitud pequeña",
+        "escapement_lambda": "amplitud",
+        "escapement_e": "trabajo de los empujones por periodo, en unidades de M·g·L",
+        "escapement_eps": "coeficiente de rozamiento, 1/(2Q)",
+        "escapement_rate": "marcha del péndulo, 1 en una oscilación pequeña libre",
+        "escapement_psi1": "fase del empujón",
+        "escapement_phi1": "ángulo del empujón",
+        "escapement_mu": "par del áncora, en unidades de M·g·L",
+        "escapement_phi0": "ángulo en que el par cambia de signo"
+      }
+    }
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "yeast": {
+      "at": {
+        "flask": "1913 veröffentlichte T. Carlson, wie Hefe in Würze wächst, Stunde für Stunde gemessen: am Anfang 9.6 Einheiten, nach 18 Stunden 661.8. Erst kam jede Stunde mehr dazu als in der Stunde davor, dann weniger, zuletzt fast nichts mehr.",
+        "play": "Hier steht ein Kolben mit dieser Hefe, ein Punkt für je zwei Einheiten. Stellen Sie ein, wie schnell sie wächst, wie viel der Kolben fasst und wie viel am Anfang darin ist, und vergleichen Sie Ihre Kurve mit Carlsons Messpunkten.",
+        "end": "Dann ernten Sie: jede Stunde gleich viel. Wie viel geht, ohne dass der Kolben leer wird?"
+      },
+      "view_flask": "Der Kolben mit der Hefe als Punkten",
+      "view_course": "Die Hefe im Kolben über die Stunden, mit Carlsons Messpunkten",
+      "view_pace": "Was pro Stunde nachwächst, über der Menge im Kolben, mit der Ernte",
+      "view_trick": "Wie schnell eine Einheit Hefe wächst, über der Menge im Kolben",
+      "flask": {
+        "hour": "Stunde {{hour}}",
+        "amount": "{{n}} Einheiten",
+        "grows": "Zuwachs {{n}} / h",
+        "taken": "Ernte {{n}} / h"
+      },
+      "course": {
+        "axis_hours": "Stunden",
+        "axis_amount": "Hefe (Einheiten)",
+        "harvest": "Ernte {{n}} pro Stunde",
+        "watershed": "darunter läuft er leer: {{n}}",
+        "caption": "Die Linie ist das Modell, der dicke Punkt die Stunde jetzt; die kleinen Punkte hat Carlson gemessen. Steil gestrichelt: dieselbe Hefe ohne Grenze; waagrecht gestrichelt: was der Kolben fasst."
+      },
+      "pace": {
+        "axis_amount": "Hefe im Kolben (Einheiten)",
+        "axis_growth": "Zuwachs pro Stunde",
+        "caption": "Wie viel pro Stunde nachwächst, über der Menge im Kolben: am meisten, wenn er halb voll ist. Die kleinen Punkte sind Carlsons Stunden. Mit Ernte: Wo der Hügel über ihrer Linie liegt, wird es mehr, sonst weniger; liegt sie über dem Gipfel, wird der Kolben leer."
+      },
+      "trick": {
+        "axis_amount": "Hefe im Kolben (Einheiten)",
+        "axis_growth": "Wachstum je Einheit und Stunde",
+        "free": "ohne Grenze: immer r = {{r}}",
+        "caption": "Wie schnell eine Einheit Hefe wächst, über der Menge im Kolben: die gerade Linie des Modells und Carlsons 18 Stunden als Punkte, je ln(N₂/N₁) über dem Mittel der beiden Mengen. Gestrichelt: dieselbe Hefe ohne Grenze."
+      },
+      "play": {
+        "title": "Wachsen und ernten",
+        "hint": "«Starten» lässt die Stunden laufen, «Ans Ende» springt dorthin, wo sich nichts mehr ändert oder der Kolben leer ist. «Wie 1913» stellt Carlsons Hefe wieder ein, ohne Ernte. Suchen Sie die grösste Ernte, die hält.",
+        "as_1913": "Wie 1913",
+        "to_end": "Ans Ende",
+        "per_hour": "pro h",
+        "rate": "Wachstum r",
+        "rate_hint": "So schnell wächst Hefe, solange der Kolben fast leer ist: um diesen Teil von sich selbst pro Stunde. Die Marke: 0.5355, Carlsons Hefe nach Pearl.",
+        "capacity": "Der Kolben fasst K",
+        "capacity_hint": "So viel Hefe kann höchstens werden, in Carlsons Einheiten. Die Marken: 665 nach Pearl, und 432, 65 % davon, wie mit 1.2 % zugesetztem Alkohol bei Richards.",
+        "start": "Am Anfang",
+        "start_hint": "So viel Hefe kommt in der Stunde 0 in den Kolben. Mehr als K geht auch: Dann wird es weniger. Die Marke: 9.9, Pearls Kurve; gemessen hat Carlson 9.6.",
+        "harvest": "Ernte H",
+        "harvest_hint": "So viel nehmen Sie jede Stunde heraus, gleichmässig und immer gleich viel, solange etwas da ist.",
+        "from": "Ernte ab Stunde",
+        "from_hint": "In dieser Stunde beginnt die Ernte. Die Marke: 18, Carlsons letzte Messung, der Kolben ist fast voll. Fangen Sie auch einmal früh an.",
+        "caption": "Der Kolben, ein Punkt für je zwei Einheiten Hefe. Wie viele es sind, rechnet das Modell; wo sie schweben, wählt das Bild.",
+        "doubled_tile": "Erste Verdoppelung",
+        "turn_tile": "Halb voll nach",
+        "most_tile": "Höchster Zuwachs",
+        "settles_tile": "Bleibt am Ende bei",
+        "empty_tile": "Leer in der Stunde",
+        "misses_tile": "Neben den Messpunkten",
+        "free_tile": "Volle Kolben ohne Grenze nach 18 h",
+        "speeds": {
+          "1": "1 s = 1 h",
+          "3": "1 s = 3 h",
+          "10": "1 s = 10 h"
+        },
+        "status": {
+          "start": "{{n}} Einheiten Hefe im Kolben. Nach {{doubled}} Stunden sind es doppelt so viele.",
+          "growing": "Stunde {{hour}}: {{n}} Einheiten, pro Stunde wachsen {{grown}} dazu, und es werden immer mehr.",
+          "slowing": "Stunde {{hour}}: {{n}} Einheiten, mehr als halb voll. Pro Stunde wachsen noch {{grown}} dazu, und es werden immer weniger.",
+          "full": "Stunde {{hour}}: {{n}} Einheiten, {{share}} % von dem, was der Kolben fasst. Es wächst fast nichts mehr dazu.",
+          "above": "Stunde {{hour}}: {{n}} Einheiten, mehr als die {{k}}, die der Kolben fasst. Es wird weniger, bis es passt.",
+          "lasting": "Stunde {{hour}}: {{n}} Einheiten. Geerntet werden {{taken}} pro Stunde, es wachsen {{grown}} nach. Das hält: Am Ende bleiben {{settles}}.",
+          "emptying": "Stunde {{hour}}: {{n}} Einheiten. Geerntet werden {{taken}} pro Stunde, es wachsen nur {{grown}} nach. Das hält nicht: In der Stunde {{empty}} ist der Kolben leer.",
+          "empty": "Der Kolben ist leer, seit der Stunde {{empty}}. Wo keine Hefe mehr ist, wächst auch keine nach."
+        }
+      },
+      "model": {
+        "intro": "Das Modell zählt keine einzelnen Zellen, sondern die Menge N im Kolben, in Carlsons Einheiten. Er schleuderte die Hefe aus und mass Volumen und Masse; nach Raymond Pearl, der die Zahlen 1925 nachdruckte, sind sie sehr genau proportional zur Zahl der Zellen. Was Zucker, Wärme und Alkohol mit der Hefe machen, steckt in zwei Zahlen: wie schnell sie wächst, solange sie wenig ist (r), und wie viel der Kolben fasst (K).",
+        "free": "Solange genug Platz ist, wächst die Hefe im Verhältnis zu ihrer Menge: Doppelt so viel Hefe bringt doppelt so viel neue. Dann verdoppelt sie sich immer wieder in derselben Zeit t₂.",
+        "free_numbers": "Für Carlsons Hefe fand Pearl r = 0.5355 pro Stunde; damit ist t₂ = 1.29 Stunden. Ginge es so weiter, wären es nach 18 Stunden 229 volle Kolben statt einem.",
+        "logistic": "Die logistische Gleichung, 1838 von Pierre-François Verhulst aufgestellt, bremst das mit dem Anteil 1 − N/K, dem Platz, der noch frei ist: 1 im leeren Kolben, ½ im halb vollen, null bei N = K. Dann wächst nichts mehr dazu.",
+        "alcohol": "Woher kommt die Grenze? Wohl nicht davon, dass der Zucker aus ist. Die Hefe macht aus Zucker Alkohol, und der tötet nach Richards (1928) und Gause (1934) die jungen Knospen, während noch Zucker übrig ist; Klem (1933) widersprach, er sah bei so wenig Alkohol keine Wirkung. Mit 1.2 % zugesetztem Alkohol wurde es bei Richards nur 65 % so viel Hefe. Hier wäre das K = 432.",
+        "curve": "Die Lösung ist eine S-Kurve: erst fast wie ohne Grenze, am steilsten beim halb vollen Kolben, nach der Zeit t½, dann immer flacher gegen K.",
+        "curve_numbers": "Carlsons Hefe braucht in dieser Rechnung für die erste Verdoppelung 1.32 Stunden, von einem Viertel zur Hälfte 2.05, und von der Hälfte an verdoppelt sie sich nie mehr. Halb voll ist der Kolben nach 7.8 Stunden; dann wachsen 89 Einheiten pro Stunde dazu. Gemessen hat Carlson in der besten Stunde, der achten, 93.4, in der letzten 2.2.",
+        "harvest": "Wer jede Stunde H herausnimmt, zieht es vom Zuwachs ab. Der ist beim halb vollen Kolben am grössten, r·K/4. Mehr als das lässt sich auf die Dauer nicht ernten.",
+        "harvest_numbers": "Für Carlsons Hefe sind das 89.0 pro Stunde. Wird ab der Stunde 18 geerntet, so hält 89 gerade noch: Der Bestand sinkt langsam auf 338. Eine Einheit mehr, 90, und der Kolben ist in der Stunde 122.8 leer; mit 100 ist er es in der Stunde 44.2.",
+        "levels": "Darunter gibt es zwei Mengen, bei denen genau H nachwächst. Zur oberen, N₊, kehrt der Bestand von selbst zurück. Unter der unteren, N₋, wächst weniger nach, als geerntet wird, und er läuft leer.",
+        "levels_numbers": "Bei einer Ernte von 50 sind das 552.6 und 112.4. Darum zählt auch, wann man anfängt: In der Stunde 5 sind 120 Einheiten da, und dieselbe Ernte hält; in der Stunde 4 erst 76, und der Kolben ist in der Stunde 6.8 leer.",
+        "stock": "Mit Ernte beschreibt die Gleichung eher einen Fischbestand als einen Kolben; dort heisst r·K/4 der höchste Dauerertrag. Im echten Kolben bliebe der Alkohol zurück, und nach dem Ernten wüchse die Hefe nicht so nach. Auch im Fischfang gilt dieser Ertrag als gefährlich: Nach einem schlechten Jahr nimmt der Bestand bei gleicher Ernte immer weiter ab."
+      },
+      "computed": {
+        "system": "Das ganze Modell ist eine Differentialgleichung erster Ordnung für N. Weil r, K und H fest sind, lässt sie sich geschlossen lösen, ohne Zeitschritte: bis zur Ernte mit der S-Kurve, ab dann so:",
+        "solution": "u ist die Menge, von K/2 aus gemessen, s die Zeit seit dem Beginn der Ernte. Ist H grösser als r·K/4, so wird w² negativ und aus dem Tangens hyperbolicus ein Tangens: Dann gibt es keine Menge mehr, bei der der Bestand stehen bleibt.",
+        "solved": "Leer ist der Kolben bei u = −K/2; auch diese Stunde folgt aus der Formel. Zur Probe wurde dieselbe Gleichung in kleinen Schritten gerechnet (Runge-Kutta): Die Mengen stimmen auf zehn Stellen überein. Dieselben Formeln rechnet der Browser.",
+        "misses": "So weit liegt die Kurve im Mittel neben Carlsons 19 Messungen: das quadratische Mittel der Abstände.",
+        "fit_numbers": "Mit Pearls Zahlen sind es 3.6 Einheiten; er gibt 3.59 an. Eine eigene Anpassung mit den kleinsten Quadraten, K = 663.0, r = 0.5470 und 9.1 Einheiten am Anfang, kommt auf 3.2. Mit den Reglern können Sie selbst suchen.",
+        "source": "Carlsons Arbeit selbst ist hier nicht gelesen, nur Pearls Abdruck von 1925. Dort steht in der Gleichung 66.5 statt 665 und «Tage» statt Stunden; die Tabelle ist aber mit 665 gerechnet, und wer Carlsons Zahlen sonst nachdruckt, nennt Stunden.",
+        "left_out": "Weggelassen: die ersten Stunden, in denen frisch angesetzte Hefe oft kaum wächst; die Tage danach, in denen die Zellen sterben; Zucker und Alkohol als eigene Grössen; einzelne Zellen und der Zufall. Lebende Hefe ist mehr als zwei Zahlen: Ändern sich Würze, Wärme oder Sorte, so ändern sich r und K."
+      },
+      "sweet": {
+        "trick": "Niemand bremst die Hefe; sie nimmt sich selbst den Platz. Je mehr schon da ist, desto langsamer wächst jede Einheit, und zwar auf einer geraden Linie: von r im leeren Kolben bis null im vollen. Am Anfang ist das Tempo gross und die Hefe wenig, am Ende umgekehrt. Das Produkt der beiden, der Zuwachs, ist in der Mitte am grössten.",
+        "numbers": "Carlsons Messungen folgen der Linie: In der dritten Stunde wuchs eine Einheit mit 0.49 pro Stunde, in der achten, beim halb vollen Kolben, noch mit 0.31, in der letzten mit 0.003. Am Anfang streuen die Punkte am meisten: Bei so wenig Hefe macht ein kleiner Messfehler viel aus."
+      },
+      "symbols": {
+        "N": "Hefe im Kolben, in Carlsons Einheiten",
+        "N0": "Hefe am Anfang",
+        "r": "Wachstumsrate, solange wenig Hefe da ist",
+        "t": "Zeit seit dem Anfang",
+        "t2": "Verdoppelungszeit ohne Grenze",
+        "K": "was der Kolben höchstens fasst",
+        "thalf": "Zeit, bis der Kolben halb voll ist",
+        "H": "Ernte: was pro Stunde herausgenommen wird",
+        "Hmax": "grösste Ernte, die hält",
+        "Nplus": "Menge, bei der sich der Bestand einpendelt",
+        "Nminus": "Menge, unter der er leer läuft",
+        "u": "Menge, von K/2 aus gemessen: N − K/2",
+        "u0": "dasselbe, wenn die Ernte beginnt",
+        "s": "Zeit seit dem Beginn der Ernte",
+        "w": "Abstand der beiden Mengen N₊ und N₋ von K/2",
+        "tau": "Hilfsgrösse, die mit der Zeit wächst",
+        "Delta": "mittlerer Abstand der Kurve von den Messungen",
+        "C": "Carlsons Messung in der Stunde h",
+        "h": "Stunde der Messung, 0 bis 18"
+      }
+    },
+    "checks": {
+      "cases": {
+        "yeast": {
+          "pearl": {
+            "title": "506.9 nach zehn Stunden",
+            "setting": "Carlsons Hefe mit Pearls Zahlen: K = 665, r = 0.5355 pro Stunde, 9.9 am Anfang, ohne Ernte; nach 10 Stunden.",
+            "reads": "Pearl, 1925: Die glatte Kurve ist y = 66.5/(1 + e^(4.1896 − 0.5355x)), y die Menge der Hefe, x die Zeit in Tagen. Seine Tabelle: bei 10 beobachtet 513.3, berechnet 506.9; mittlere Abweichung 3.59. Lomen und Lovelock geben dieselben Messungen in Stunden.",
+            "why": "Prüft die Kurve der Seite gegen Pearls eigene Tabelle. Mit den gedruckten 66.5 käme 50.7 heraus: ein Druckfehler für 665. Erlaubt ist eine halbe letzte Stelle, 0.05 von 506.9."
+          },
+          "steepest": {
+            "title": "Carlsons beste Stunde: 93.4",
+            "setting": "Carlsons Hefe mit Pearls Zahlen: K = 665, r = 0.5355 pro Stunde, 9.9 am Anfang, ohne Ernte; nach 8 Stunden.",
+            "reads": "Carlsons Messungen in Pearls Tabelle: 257.3 nach 7 und 350.7 nach 8 Stunden, 93.4 mehr. In keiner anderen Stunde wuchs so viel dazu.",
+            "why": "Prüft das Modell gegen die Messung selbst: Die Kurve legt in dieser Stunde 87.8 zu, 5.9 % weniger. Im Mittel liegt sie 3.59 neben einer Messung, bei einer Differenz von zweien 5.1; erlaubt ist das Doppelte, 10.9 %."
+          },
+          "doubling": {
+            "title": "Doppelt so viel nach gut 1.3 Stunden",
+            "setting": "Carlsons Hefe mit Pearls Zahlen: K = 665, r = 0.5355 pro Stunde, 9.9 am Anfang, ohne Ernte; am Anfang.",
+            "reads": "Wikipedia: Wächst etwas mit gleich bleibender Rate, so verdoppelt es sich in einer festen Zeit: dem natürlichen Logarithmus von 2, geteilt durch die Rate. In der logistischen Gleichung ist das der Anfang, r·P.",
+            "why": "Prüft die erste Verdoppelung, die die Seite zeigt, gegen ln 2/0.5355 = 1.294 Stunden. Sie dauert 1.323 Stunden, 2.2 % länger, denn ganz leer ist der Kolben nicht: Erst sind 1.5 % des Platzes besetzt, am Ende 3.0 %. Um mehr kann es nicht bremsen; erlaubt sind 3 %."
+          },
+          "fastest": {
+            "title": "Höchstens 89 pro Stunde",
+            "setting": "Carlsons Hefe mit Pearls Zahlen: K = 665, r = 0.5355 pro Stunde, 9.9 am Anfang, ohne Ernte; nach 7.8 Stunden, halb voll.",
+            "reads": "Wikipedia: Der höchste Dauerertrag ist ein Viertel der Kapazität mal die Wachstumsrate, H = K·r/4. Er liegt dort, wo der Bestand am schnellsten wächst, bei der halben Kapazität.",
+            "why": "Prüft den Zuwachs, den die Seite beim halb vollen Kolben zeigt: 665·0.5355/4 = 89.03 pro Stunde. Mehr wächst nie nach, also ist es auch die grösste Ernte, die hält. Bis auf Rundungsfehler exakt."
+          },
+          "settles": {
+            "title": "Ernte 50: es bleiben 552.6",
+            "setting": "Carlsons Hefe mit Pearls Zahlen, ab der Stunde 18 eine Ernte von 50 pro Stunde; gezeigt in der Stunde 48.",
+            "reads": "Wikipedia: Mit einer festen Ernte H ist dN/dt = rN(1 − N/K) − H; im Gleichgewicht wächst genau so viel nach, wie geerntet wird. Unter dem höchsten Dauerertrag stellt sich ein stabiler Bestand ein, wenn der Anfang gross genug war.",
+            "why": "Prüft, wohin der Bestand der Seite nach langer Ernte sinkt, gegen das Gleichgewicht von Hand: 332.5·(1 + √(1 − 50/89.03)) = 552.6. Gerechnet ist 102 Stunden nach dem Beginn.",
+            "step": "Die Quelle nennt das Gleichgewicht, nicht seine Lösung. rN(1 − N/K) = H ist eine quadratische Gleichung für N mit den Lösungen K/2·(1 ± √(1 − 4H/(rK))); bei der grösseren wächst weniger nach, wenn der Bestand steigt, und mehr, wenn er sinkt: Sie ist die stabile."
+          },
+          "emptied": {
+            "title": "Ernte 100: leer in der Stunde 44.2",
+            "setting": "Carlsons Hefe mit Pearls Zahlen, ab der Stunde 18 eine Ernte von 100 pro Stunde; gezeigt, wenn sie beginnt.",
+            "reads": "Wikipedia: Wird einem Bestand ständig mehr entnommen als der höchste Dauerertrag, so nimmt er ab, bis er ausgestorben ist. Die Gleichung ist dN/dt = rN(1 − N/K) − H.",
+            "why": "Prüft die Stunde, in der die Seite den Kolben leer zeigt, gegen eine Summe von Hand: Jede Einheit braucht 1/(H − Zuwachs) Stunden, bis sie weg ist, von den 662.2 der Stunde 18 bis null zusammen 26.2 Stunden. Erlaubt sind 10⁻⁹.",
+            "step": "Keine Quelle gibt die Stunde. Aus dN/dt = rN(1 − N/K) − H folgt dt = dN/(rN(1 − N/K) − H); über N von 662.2 bis null summiert (Simpson-Regel mit 2000 Schritten) ergibt das die Zeit."
+          }
+        }
+      },
+      "symbols": {
+        "yeast_N": "Hefe im Kolben, in Carlsons Einheiten",
+        "yeast_K": "was der Kolben höchstens fasst",
+        "yeast_r": "Wachstumsrate, solange wenig Hefe da ist",
+        "yeast_t2": "Verdoppelungszeit ohne Grenze",
+        "yeast_Hmax": "grösste Ernte, die hält",
+        "yeast_H": "Ernte: was pro Stunde herausgenommen wird",
+        "yeast_Nplus": "Menge, bei der sich der Bestand einpendelt",
+        "yeast_N10": "Hefe nach 10 Stunden",
+        "yeast_C78": "Carlsons Messungen nach 7 und 8 Stunden",
+        "yeast_N78": "dasselbe im Modell",
+        "yeast_t0": "Stunde, in der der Kolben leer ist",
+        "yeast_N18": "Hefe, wenn die Ernte beginnt, in der Stunde 18"
+      }
+    }
+  }
+}

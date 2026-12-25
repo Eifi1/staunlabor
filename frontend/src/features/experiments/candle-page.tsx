@@ -10,6 +10,7 @@ import { BuildPending } from "./build-pending";
 import { CandleComputed, CandleModel, CandleTrick } from "./candle-sections";
 import { SceneView } from "./candle-views";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/candle";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton } from "./play-controls";
@@ -70,6 +71,7 @@ export function CandlePage() {
   return (
     <ExhibitFrame
       exhibit="candle"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.candle.at.balance")}</p>

@@ -9,7 +9,7 @@ was not found in full text: Wikipedia's account of it, whose 20.2″, 10,210 and
 from its 29.789 km/s, which gives 10,064, and is not used.
 
 The page draws the browser port (``simulate/aberration.ts``), held to this engine by
-``engine-cases.json``; what is measured is the engine's :func:`figures`.
+``simulate/cases``; what is measured is the engine's :func:`figures`.
 """
 
 from __future__ import annotations

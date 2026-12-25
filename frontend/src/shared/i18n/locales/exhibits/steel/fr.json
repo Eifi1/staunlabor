@@ -1,0 +1,190 @@
+{
+  "experiments": {
+    "steel": {
+      "at": {
+        "blade": "Une lame rougie, en acier au carbone ordinaire, coupée en travers : on voit l’intérieur de l’acier pendant qu’il refroidit. Laissé à refroidir dans le four, il devient tendre et se plie. Plongé dans l’eau, le même acier devient assez dur pour un tranchant.",
+        "play": "Choisissez dans quoi la lame refroidit et quelle est son épaisseur, puis laissez-la refroidir. Regardez le milieu : dans une pièce épaisse, l’eau arrive trop tard pour lui."
+      },
+      "view_cut": "La lame en coupe : structure, température et dureté d’un côté à l’autre",
+      "view_race": "Refroidissement du milieu et de l’extérieur, avec les temps où se forme la perlite",
+      "view_thick": "Dureté au milieu selon l’épaisseur de la lame, au four, à l’air, dans l’huile et dans l’eau",
+      "media": {
+        "furnace": "Four",
+        "air": "Air",
+        "oil": "Huile",
+        "water": "Eau"
+      },
+      "cut": {
+        "hardness": "Dureté, HRC",
+        "austenite": "Austénite",
+        "pearlite": "Perlite",
+        "martensite": "Martensite",
+        "middle": "milieu {{at}} °C",
+        "face": "extérieur {{at}} °C"
+      },
+      "play": {
+        "title": "Refroidir la lame",
+        "hint": "Le film dure toujours huit secondes et son horloge va de plus en plus vite. Dans la coupe, les couleurs montrent l’incandescence, les motifs la structure.",
+        "cool": "Refroidir",
+        "skip": "À la fin",
+        "thin": "Lame mince",
+        "thick": "Plaque épaisse",
+        "medium": "Refroidir dans",
+        "thickness": "Épaisseur",
+        "thickness_hint": "D’un côté à l’autre. Les repères : une lame de 4 mm et une plaque de 25 mm.",
+        "face_tile": "Dureté à l’extérieur",
+        "middle_tile": "Dureté au milieu",
+        "pearlite_tile": "Perlite au milieu",
+        "rate_tile": "Refroidissement du milieu à 720 °C",
+        "critical_tile": "Sans perlite dès",
+        "half_tile": "Moitié perlite à",
+        "caption": "Coupe de la lame, toujours dessinée à la même largeur. Dans chaque couche, la perlite monte du bas et la martensite descend du haut ; entre elles, ce qui est encore de l’austénite. Dessous, la dureté de la lame froide.",
+        "status": {
+          "cooling": "La lame refroidit.",
+          "hard": "Dure de part en part : {{face}} HRC à l’extérieur, {{middle}} au milieu. Mais tel qu’il est maintenant, un tel acier est aussi cassant.",
+          "skin": "Seule une peau de {{mm}} mm de chaque côté a durci, {{face}} HRC à l’extérieur. Pour le milieu, il était trop tard : {{middle}} HRC.",
+          "soft": "Trop lent : au milieu, {{share}} % de l’acier est devenu de la perlite. Il a {{middle}} HRC ; un acier entièrement trempé en a 64.",
+          "part": "Dure en partie seulement : au milieu, {{share}} % de l’acier est devenu de la perlite. Il a {{face}} HRC à l’extérieur et {{middle}} au milieu ; un acier entièrement trempé en a 64.",
+          "deep": "Dure à l’extérieur, {{face}} HRC : de chaque côté, jusqu’à {{mm}} mm de profondeur, moins de la moitié de l’acier est de la perlite. Au milieu, c’est {{share}} %, avec {{middle}} HRC."
+        }
+      },
+      "race": {
+        "up": "Température en °C",
+        "along": "Temps, chaque repère bien plus long",
+        "caption": "Trait épais : le milieu ; tirets : l’extérieur. Dans la zone grise, l’acier maintenu à une température devient de la perlite : cela commence au bord gauche et s’achève au bord droit. Sous l’horizontale en tirets se forme la martensite."
+      },
+      "thick": {
+        "up": "Dureté au milieu, HRC",
+        "along": "Épaisseur en mm",
+        "caption": "Plus la pièce est épaisse, plus son milieu refroidit lentement et plus il reste tendre. Dans l’huile, cela arrive à des lames plus minces que dans l’eau."
+      },
+      "model": {
+        "intro": "Au-dessus de 727 °C, cet acier est de l’austénite : les atomes de fer forment un réseau où le carbone est dissous. Au-dessous, il n’y a plus sa place. Il se rassemble en fines couches de carbure de fer, avec entre elles du fer presque pur et tendre. Cette structure en couches s’appelle perlite. Mais pour cela le carbone doit se déplacer, et cela prend du temps.",
+        "held": "Voilà le temps qu’il faut à un acier maintenu à la température T pour qu’une part X soit de la perlite. Juste sous 727 °C, peu de chose l’y pousse ; bien plus bas, le carbone n’avance presque plus ; entre les deux, c’est le plus rapide.",
+        "nose": "Dans ce modèle, c’est à 572 °C : le premier pour cent est là après 0,47 s, 99 % après 8,7 s. À 700 °C, le premier pour cent prend 10 s ; à 300 °C, 53 s.",
+        "sum": "En refroidissant, l’acier ne s’arrête nulle part. Chaque instant ne compte donc que selon la hâte qui règne à sa température, et tous ensemble donnent la part X. Au-dessous d’un pour cent, le modèle compte zéro.",
+        "critical": "Refroidi régulièrement, l’acier n’échappe à la perlite qu’à partir de 392 K/s ; à 40 K/s, la moitié devient de la perlite. Ces nombres valent pour un acier à 0,6 % de manganèse, valeur supposée. Avec 0,75 %, environ la moitié de l’allure suffirait, 204 K/s.",
+        "snap": "Ce qui est encore de l’austénite à 199 °C bascule : le réseau se déforme avec le carbone dedans, sans qu’aucun atome ait à se déplacer. C’est la martensite. Sa quantité ne dépend que de la température, pas du temps.",
+        "left": "À 20 °C, il reste 14 % de l’austénite dans le modèle. Wikipédia donne 6 à 10 % pour un tel acier.",
+        "mix": "La dureté d’un mélange, par parts, à partir de celle de la perlite et de celle de la martensite. Le calcul se fait en Vickers, l’affichage en Rockwell C (HRC) : moins un cône de diamant s’enfonce, plus le nombre est grand.",
+        "scale": "Les valeurs viennent d’un cours de l’IIT Kharagpur pour un acier de cette sorte : 10 à 20 HRC au four, 30 à 35 à l’air, 64 dans l’eau. La page prend 15 et 32,5 et trace entre les deux une droite sur le logarithme de l’allure : plus la perlite se forme vite, plus elle est fine et dure, ici jusqu’à 400 HV au plus.",
+        "temper": "L’acier qui vient d’être trempé est trop cassant pour la plupart des usages. On lui fait donc subir un revenu : réchauffé modérément, il cède un peu de dureté contre de la ténacité. Un acier qui a pris une teinte paille claire a été à environ 205 °C. Cette page ne calcule que jusqu’à la trempe.",
+        "glow": "Pourquoi la lame rougeoie d’abord :",
+        "film": "Pourquoi une peau de vapeur sépare d’abord l’acier chaud de l’eau :"
+      },
+      "computed": {
+        "system": "La lame est une plaque qui ne cède de la chaleur que par ses deux faces. Pour elle, l’équation de la chaleur a une solution en série : chaque terme est une onde dans l’épaisseur qui s’éteint d’elle-même de façon exponentielle, les courtes d’abord.",
+        "series": "La température à la distance x du milieu après le temps t. Les nombres μₙ viennent de la condition à la surface : ce qui arrive de l’intérieur, l’eau doit l’emporter.",
+        "numbers": "Pour l’eau au repos, h = 5000 W/(m²·K), tiré de l’ASM Handbook. Pour l’huile (1100) et l’air (70), h est choisi pour que le milieu refroidisse à peu près comme dans les barres mesurées par French et Klopsch en 1925. Au four, la température baisse de 1 K par minute, une hypothèse. La page calcule 13 couches du milieu vers l’extérieur, chacune en 280 pas.",
+        "left_out": "Laissés de côté : la chaleur que libère la transformation elle-même ; la peau de vapeur et l’ébullition dans l’eau ; le fait que h, k et la capacité thermique changent avec la température ; les bords et la pointe ; les tensions, les déformations et les fissures ; la bainite, qui se forme à plus basse température et compte ici comme perlite. La taille du grain et le manganèse sont supposés. Ce n’est pas un mode d’emploi pour tremper l’acier."
+      },
+      "sweet": {
+        "trick": "On plonge la lame dans l’eau pour que le carbone ne puisse plus s’en aller. Refroidi lentement, il se range en couches, et le fer entre elles reste tendre. Refroidi vite, il est pris au piège, il tend le réseau et l’acier devient dur. C’est le même acier ; seul le temps était différent.",
+        "thick": "Le milieu ne peut perdre sa chaleur qu’à travers l’acier qui l’entoure. Dans ce modèle, l’extérieur d’une plaque de 25 mm est à environ 325 °C après neuf secondes dans l’eau, et le milieu encore à environ 710 °C. Dans le modèle, le milieu durcit au moins à moitié dans l’eau jusqu’à 16,5 mm d’épaisseur, dans l’huile seulement jusqu’à 5,4 mm.",
+        "price": "La lame de 4 mm a 64 HRC après l’eau, 59 après l’huile, 35 à l’air et 15 après 14 heures au four."
+      },
+      "symbols": {
+        "T": "température",
+        "Tb": "température du bain, 20",
+        "X": "part de perlite",
+        "S": "avancement de la transformation : un nombre qui croît avec X",
+        "t": "temps depuis l’immersion",
+        "mu": "nombre du n-ième terme de la série",
+        "l": "moitié de l’épaisseur de la lame",
+        "tau": "temps jusqu’à la part X à température fixe",
+        "tau1": "échelle de temps de la transformation à cette température",
+        "F": "influence de la composition, 4,9 s·K³",
+        "G": "indice de grosseur du grain (ASTM), 6",
+        "T1": "température sous laquelle la perlite peut se former, 727",
+        "Q": "à quel point la chaleur rend le carbone mobile, 13 840",
+        "Y": "part de martensite",
+        "Ms": "température sous laquelle se forme la martensite",
+        "c": "carbone, 0,76",
+        "m": "manganèse, 0,6",
+        "H": "dureté du mélange",
+        "HP": "dureté de la perlite",
+        "HM": "dureté de l’acier trempé, 799",
+        "T0": "température au départ, 875",
+        "Cn": "poids du n-ième terme",
+        "x": "distance au milieu",
+        "a": "diffusivité thermique de l’acier chaud, 5,35 · 10⁻⁶",
+        "h": "transfert de chaleur à la surface",
+        "k": "conductivité thermique de l’acier chaud, 27,3"
+      }
+    },
+    "checks": {
+      "cases": {
+        "steel": {
+          "critical": {
+            "title": "Assez vite pour éviter la perlite : 430 K/s",
+            "setting": "Eau, 2 mm d’épaisseur.",
+            "reads": "Wikipédia, « Martensite », d’après Marks’ Standard Handbook : si un acier mince de cette sorte refroidit de 750 à 450 °C en 0,7 s, il ne se forme pas de perlite.",
+            "why": "Vérifie l’allure à partir de laquelle la lame échappe à la perlite. La source donne une allure qui suffit ; dans le modèle, 392 K/s suffisent déjà. Le nombre dépend fortement du manganèse supposé et de la taille du grain."
+          },
+          "plate": {
+            "title": "Plaque de 25,4 mm dans l’eau : 31 K/s au milieu",
+            "setting": "Eau, 25,4 mm d’épaisseur.",
+            "reads": "French et Klopsch, Bureau of Standards 1925 : une plaque d’acier de 1 · 4 · 4 pouces, plongée dans l’eau à 875 °C, refroidit au centre de 31 °C par seconde en passant 720 °C.",
+            "why": "Vérifie le refroidissement sur une mesure. Le modèle donne 27,6 K/s ; la plaque mesurée cédait aussi de la chaleur par ses bords, celle de la page n’en a pas."
+          },
+          "bar": {
+            "title": "Barre de 19 mm à l’air : 2,37 K/s",
+            "setting": "Air, 8,4 mm d’épaisseur.",
+            "reads": "French et Klopsch 1925 : une barre ronde de ¾ · 3 pouces refroidit à l’air de 2,37 °C par seconde à 720 °C. Des formes de même surface par volume refroidissent aussi vite.",
+            "why": "Vérifie le refroidissement à l’air. La plaque de 8,4 mm a autant de surface par volume que la barre. Le transfert de chaleur de la page est choisi d’après ces barres, un seul pour toutes les épaisseurs."
+          },
+          "half": {
+            "title": "Moitié perlite, moitié martensite : 54 HRC",
+            "setting": "Huile, 5,4 mm d’épaisseur.",
+            "reads": "R. N. Ghosh, NPTEL, IIT Kharagpur : 54 HRC est la dureté d’une structure de 50 % de martensite et 50 % de perlite.",
+            "why": "Vérifie la dureté du mélange. La page mélange par parts les duretés des deux structures pures et arrive à 55,3."
+          },
+          "left": {
+            "title": "Austénite restante : 13,9 %",
+            "setting": "Eau, 2 mm d’épaisseur, extérieur.",
+            "reads": "Andrews 1965 : la martensite commence à 539 − 423 · C − 30,4 · Mn. Bhadeshia : de l’austénite, il reste la part e^(−0,011 · (Ms − T)).",
+            "why": "Vérifie ce qui est encore de l’austénite après la trempe. Wikipédia donne 6 à 10 % pour un tel acier : le modèle en laisse un peu trop.",
+            "step": "Avec 0,76 % de carbone et 0,6 % de manganèse, Ms = 539 − 321,5 − 18,2 = 199,3 °C. À 20 °C, il reste e^(−0,011 · 179,3) = 0,139."
+          },
+          "held": {
+            "title": "Maintenu à 550 °C : moitié perlite après 4,78 s",
+            "setting": "Huile, 4 mm d’épaisseur ; on vérifie la zone du diagramme.",
+            "reads": "Wijnen et d’autres 2024, d’après Li et d’autres 1998 : la formule du temps jusqu’à la part X et l’intégrale S(X).",
+            "why": "Vérifie la zone grise du diagramme. L’intégrale est calculée ici par un autre chemin que sur la page, qui la lit dans une table.",
+            "step": "F = e^1,585 = 4,88. À 550 °C, 2^1,92 · 177³ · e^(−13 840/823,15) = 1,05, donc τ₁ = 4,66 s. Avec S(0,5) = 1,026, cela donne 4,78 s."
+          }
+        }
+      },
+      "symbols": {
+        "steel_tau": "temps jusqu’à la part X à température fixe",
+        "steel_X": "part de perlite",
+        "steel_T": "température",
+        "steel_F": "influence de la composition, 4,9 s·K³",
+        "steel_S": "avancement de la transformation : un nombre qui croît avec X",
+        "steel_G": "indice de grosseur du grain (ASTM), 6",
+        "steel_T1": "température sous laquelle la perlite peut se former, 727",
+        "steel_Q": "à quel point la chaleur rend le carbone mobile, 13 840",
+        "steel_v": "refroidissement du milieu",
+        "steel_T0": "température au départ, 875",
+        "steel_Tb": "température du bain, 20",
+        "steel_Cn": "poids du n-ième terme",
+        "steel_mu": "nombre du n-ième terme de la série",
+        "steel_a": "diffusivité thermique de l’acier chaud, 5,35 · 10⁻⁶",
+        "steel_l": "moitié de l’épaisseur de la lame",
+        "steel_t": "temps depuis l’immersion",
+        "steel_h": "transfert de chaleur à la surface",
+        "steel_k": "conductivité thermique de l’acier chaud, 27,3",
+        "steel_vc": "refroidissement régulier où se forme juste 1 % de perlite",
+        "steel_taup": "temps jusqu’à 1 % de perlite à température fixe",
+        "steel_H": "dureté du mélange",
+        "steel_HP": "dureté de la perlite",
+        "steel_HM": "dureté de l’acier trempé, 799",
+        "steel_A": "austénite restante",
+        "steel_Ms": "température sous laquelle se forme la martensite",
+        "steel_c": "carbone, 0,76",
+        "steel_m": "manganèse, 0,6",
+        "steel_x": "part sur laquelle on somme"
+      }
+    }
+  }
+}

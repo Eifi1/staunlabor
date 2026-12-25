@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/massspec";
 import { ExhibitFrame } from "./exhibit-frame";
 import { MassspecComputed, MassspecModel, MassspecTrick } from "./massspec-sections";
 import { FULL_S, PlateChart, SceneView, flightOf } from "./massspec-views";
@@ -60,6 +61,7 @@ export function MassspecPage() {
   return (
     <ExhibitFrame
       exhibit="massspec"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.massspec.at.scales")}</p>

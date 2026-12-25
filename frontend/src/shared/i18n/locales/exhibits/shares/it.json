@@ -1,0 +1,210 @@
+{
+  "experiments": {
+    "shares": {
+      "at": {
+        "sheets": "Due fogli trasparenti, ciascuno stampato con punti neri che sembrano sparsi a caso: da lontano ognuno è un grigio uniforme. Posate l’uno esattamente sull’altro, e appare un’immagine.",
+        "shift": "Spostate il foglio di sopra di qualche punto, e l’immagine è di nuovo sparita.",
+        "naor": "Il metodo si chiama crittografia visuale (Moni Naor e Adi Shamir, 1994): si decifra con gli occhi, senza calcolare. Ogni pixel dell’immagine diventa su ogni foglio quattro punti, due dei quali neri."
+      },
+      "view_sheets": "Foglio 1 e foglio 2 su un tavolo luminoso, il foglio 2 spostabile",
+      "view_counts": "Quante volte ciascuno dei sei motivi sta su pixel chiari e su pixel scuri",
+      "view_trick": "I sei motivi: foglio 1, foglio 2 su pixel chiari e su pixel scuri, e ciò che dà la sovrapposizione",
+      "play": {
+        "title": "Sovrapporre i fogli",
+        "hint": "«Sovrapponi» spinge il foglio 2 esattamente sul foglio 1; i cursori lo spostano punto per punto, e con il mouse lo trascinate direttamente (sul telefono dalla linguetta blu). «Nuovi fogli» estrae una nuova coppia. «In media» vuol dire: su tutti i fogli che il caso può estrarre.",
+        "lay": "Sovrapponi",
+        "apart": "Accanto",
+        "new": "Nuovi fogli",
+        "sheet1": "Foglio 1",
+        "sheet2": "Foglio 2",
+        "picture": "Immagine",
+        "pictures": {
+          "heart": "Cuore",
+          "key": "Chiave",
+          "star": "Stella",
+          "eye": "Occhio"
+        },
+        "scheme": "Motivi del foglio 1",
+        "schemes": {
+          "six": "A caso fra 6",
+          "two": "A caso fra 2",
+          "one": "Sempre uguale"
+        },
+        "dx": "Foglio 2 a destra (punti)",
+        "dx_hint": "Quanto a destra del foglio 1 sta il foglio 2, in punti: 0 esattamente sopra, 44 accanto. Da 2 punti in poi l’immagine è sparita.",
+        "dy": "Foglio 2 in basso (punti)",
+        "dy_hint": "Quanto più in basso del foglio 1 sta il foglio 2, in punti; negativo, più in alto.",
+        "subpixel": "Grandezza di un punto",
+        "subpixel_hint": "Quanto è largo un punto sul foglio. Il segno: 1,75 mm, la distanza fra due bordi che un occhio normale separa ancora appena da 6 m.",
+        "distance": "La vostra distanza",
+        "distance_hint": "Da quanti metri guardate i fogli. Quando un punto appare più piccolo di un minuto d’arco, i punti si fondono in grigio.",
+        "caption": "I due fogli su un tavolo luminoso, il foglio 2 bordato di blu. Ogni pixel dell’immagine è su ogni foglio un quadrato di 2 × 2 punti, due dei quali neri. Da lontano il disegno mostra ogni quadrato come il suo grigio.",
+        "status": {
+          "beside": "Affiancati: ogni foglio da solo è un rumore uniforme, due punti neri su quattro in ogni pixel.",
+          "exact": "Esattamente sovrapposti: i pixel chiari sono neri al {{light}} %, quelli scuri al {{dark}} %.",
+          "shifted": "Spostamento a destra {{dx}}, in basso {{dy}}: pixel chiari neri al {{light}} %, scuri al {{dark}} %.",
+          "seen": {
+            "clear": "L’immagine si vede chiaramente.",
+            "faint": "L’immagine si vede ancora debolmente.",
+            "negative": "Si vede un debole negativo: in media i pixel chiari sono più scuri di quelli scuri.",
+            "gone": "L’immagine è sparita: in media pixel chiari e scuri sono scuri allo stesso modo."
+          },
+          "far": "Da {{distance}} m i punti si fondono in grigio (da {{merge}} m in poi)."
+        },
+        "light": "Chiaro: nero",
+        "dark": "Scuro: nero",
+        "expected_light": "Chiaro, in media",
+        "expected_dark": "Scuro, in media",
+        "merge": "I punti si fondono da"
+      },
+      "test": {
+        "title": "Esaminare un foglio da solo",
+        "hint": "Chi ha un foglio e un sospetto sull’immagine può contare: quante volte ogni motivo sta sui pixel chiari e quante su quelli scuri. Se i motivi dipendono dall’immagine, lo mostra il test del χ² di Pearson. «Conta i motivi» conta il foglio qui sopra e prova altre 1000 coppie.",
+        "count": "Conta i motivi",
+        "sheet": "Foglio",
+        "first": "Foglio 1",
+        "second": "Foglio 2",
+        "waiting": "Non ancora contato. Che ne pensate: il foglio 2, che pure è fatto a partire dall’immagine, ne rivela qualcosa?",
+        "caption": "Quante volte ciascuno dei sei motivi sta sui pixel chiari dell’immagine e quante su quelli scuri, ogni volta come quota; tratteggiata, la quota che dà un caso uniforme.",
+        "light_bars": "su pixel chiari",
+        "dark_bars": "su pixel scuri",
+        "verdict": {
+          "same": "Questo foglio ha ovunque lo stesso motivo: non c’è nulla da contare, e non rivela nulla.",
+          "leaks": "p ≤ {{p}}: il caso non si distribuisce quasi mai in modo così disuguale. Questo foglio rivela l’immagine.",
+          "flagged": "p = {{p}}: sospetto – ma il puro caso lo fa anche per un foglio su venti. Quanto spesso, lo mostrano le 1000 coppie.",
+          "quiet": "p = {{p}}: i motivi si distribuiscono su pixel chiari e scuri come fa il caso. Nessun indizio dell’immagine."
+        },
+        "chi": "χ² di questo foglio",
+        "dof": "Gradi di libertà",
+        "p": "Valore p",
+        "flagged": "Sospetti su 1000 (p ≤ 5 %)",
+        "mean": "χ² medio su 1000",
+        "mean_note": "puro caso: {{dof}}"
+      },
+      "trick": {
+        "sheet1": "Foglio 1, 1/6 ciascuno",
+        "white2": "Foglio 2, chiaro",
+        "white_stack": "sovrapposti",
+        "black2": "Foglio 2, scuro",
+        "black_stack": "sovrapposti",
+        "caption": "I sei motivi, ciascuno con probabilità 1/6 sul foglio 1. Su un pixel chiaro il foglio 2 porta lo stesso motivo, sovrapposto nero a metà; su uno scuro il complementare, sovrapposto tutto nero. Entrambe le righe del foglio 2 contengono tutti e sei i motivi una volta."
+      },
+      "sweet": {
+        "trick": "Il foglio 1 è un dado a sei facce, lanciato prima che qualcuno guardi l’immagine. Il foglio 2 mostra la stessa faccia o quella opposta, a seconda che il pixel sia chiaro o scuro. Poiché ognuno dei sei motivi ha il suo complementare fra i sei, anche il foglio 2 è un dado onesto – sui pixel chiari come su quelli scuri. L’immagine sta solo nella coppia: uguale dà grigio, opposto dà nero.",
+        "numbers": "Contato su 1000 coppie di fogli del cuore: il test segnala il 5,9 % dei fogli 2, dove il puro caso ne segnalerebbe il 5 %; il loro χ² medio è 5,01, il caso dà 5. Senza caso, sempre lo stesso motivo sul foglio 1, il foglio 2 rivela il cuore con χ² = 400."
+      },
+      "model": {
+        "intro": "L’immagine ha 20 × 20 pixel, chiari o scuri. Su ogni foglio ogni pixel diventa 2 × 2 punti, due neri e due trasparenti: uno dei sei motivi di Naor e Shamir, due orizzontali, due verticali, due diagonali. Il foglio 1 ne prende uno a caso per ogni pixel, senza guardare l’immagine; il foglio 2 lo stesso sui pixel chiari e il complementare su quelli scuri.",
+        "share": "La regola: il motivo del foglio 1 è uno dei sei, ciascuno con 1/6. Su un pixel chiaro il foglio 2 porta lo stesso motivo, su uno scuro il suo complementare, con nero e trasparente scambiati.",
+        "stack": "Sovrapposto, un punto nero resta nero qualunque cosa ci sia sopra (un «o»). Motivi uguali danno due punti neri su quattro, complementari tutti e quattro. La differenza, divisa per i quattro punti, è il contrasto α di Naor e Shamir.",
+        "stack_numbers": "Così un pixel chiaro sovrapposto è nero a metà, un grigio medio, e uno scuro tutto nero: il contrasto vale 1/2. Il cuore della pagina ha 178 pixel scuri su 400.",
+        "alone_intro": "Un foglio da solo: il foglio 1 nasce prima che l’immagine sia fissata, quindi non può saperne nulla. Il foglio 2 è il suo motivo o il complementare di questo. Poiché i sei motivi hanno i loro complementari fra loro, il complementare di un motivo estratto uniformemente è di nuovo estratto uniformemente.",
+        "alone": "Sui pixel chiari come su quelli scuri il foglio 2 porta ogni motivo con la stessa probabilità 1/6. Chi ha solo questo foglio non può distinguere i pixel chiari dagli scuri, con qualunque potenza di calcolo.",
+        "test_intro": "Lo si può verificare con l’immagine in mano: si conta quante volte ogni motivo sta sui pixel chiari e su quelli scuri, una tabella di 2 righe e 6 colonne, e si verifica secondo Pearson se i motivi dipendono dal colore.",
+        "test": "Il χ² di Pearson misura quanto i pixel contati O si scostano da quelli attesi se motivo e colore fossero indipendenti, E. Una tabella di 2 righe e 6 colonne ha 5 gradi di libertà; il valore p è la probabilità che il puro caso dia un χ² così grande o più grande.",
+        "test_numbers": "Con 5 gradi di libertà, χ² = 11,07 è il limite per p = 5 %: il puro caso lo supera per un foglio su venti. I fogli della pagina danno χ² = 9,11 per il foglio 1 e 4,25 per il foglio 2 (p = 0,10 e 0,51). Su 1000 coppie il test segnala il 5,7 % dei fogli 1 e il 5,9 % dei fogli 2, tanto spesso quanto per puro rumore. Con i soli due motivi orizzontali resta così; con sempre lo stesso motivo il foglio 2 porta l’immagine stessa, χ² = 400, quanto il numero dei pixel.",
+        "shift_intro": "Spostato: se il foglio 2 sta di lato, un punto del foglio 1 incontra un punto del foglio 2 che appartiene a un altro pixel o allo stesso. I motivi di due pixel sono estratti in modo indipendente, ogni punto nero con 1/2.",
+        "shift": "Due punti di pixel diversi sovrapposti sono neri, a meno che entrambi siano trasparenti: con 3/4. Spostato di un pixel intero, ciò vale per ogni punto, che il pixel sia chiaro o scuro.",
+        "shift_numbers": "Spostato di due punti, ogni pixel è dunque nero in media al 75 %, e l’immagine è sparita. Spostato di un punto, due punti di ogni pixel incontrano ancora punti dello stesso pixel: i pixel chiari sono allora neri in media al 79,2 %, quelli scuri al 70,8 %, un debole negativo; di un punto in diagonale, 77,1 % e 72,9 %.",
+        "eye_intro": "L’occhio: Naor e Shamir stampano i punti così fitti che l’occhio ne fa la media. Un occhio normale (10/10) separa due punti di luce distanti un minuto d’arco.",
+        "eye": "Un punto di larghezza S visto dalla distanza D appare sotto l’angolo visivo V. Dalla distanza alla quale appare sotto un minuto d’arco, i punti si fondono; la pagina ne fa un limite netto.",
+        "eye_numbers": "Punti di 2 mm si fondono da 6,9 m, di 1 mm da 3,4 m. Da lontano ogni foglio da solo mostra ovunque lo stesso grigio: due punti neri su quattro."
+      },
+      "computed": {
+        "system": "Qui nulla si muove secondo un’equazione: la pagina estrae numeri a caso, posa motivi e conta. I fogli vengono da un generatore casuale con seme (Mulberry32): il pixel i, riga per riga, riceve l’i-esimo numero u_i e con esso il suo motivo. Un seme è dunque una coppia di fogli; «Nuovi fogli» prende il successivo.",
+        "draw": "Il motivo del foglio 1 per il pixel i: l’i-esimo numero casuale per sei, arrotondato per difetto.",
+        "pvalue": "Il valore p, la coda superiore della distribuzione del χ² con k gradi di libertà, in forma chiusa per k dispari: la funzione degli errori complementare e una breve somma.",
+        "solved": "Ciò che i fogli sovrapposti mostrano si conta punto per punto. Ciò che mostrano in media si somma esattamente per ogni pixel su tutti i motivi del foglio 1: nello stesso pixel sui motivi stessi, fra pixel diversi come prodotto di due probabilità indipendenti. Le 1000 coppie del test hanno i semi a partire da quello della pagina.",
+        "left_out": "Tralasciati: la sfocatura graduale dell’occhio (la pagina traccia un limite netto); fogli non del tutto trasparenti e punti non del tutto neri; fogli posati storti o ruotati; i metodi per tre o più fogli e per i toni di grigio. E un foglio 1 usato due volte: i due fogli 2 di due immagini mostrano, sovrapposti, dove le immagini differiscono (tutto nero) e dove no (a metà). Come un cifrario a uso singolo, il foglio 1 serve una volta sola."
+      },
+      "symbols": {
+        "a": "motivo del foglio 1 per il pixel i, uno dei sei",
+        "b": "motivo del foglio 2 per il pixel i",
+        "abar": "complementare del motivo: nero e trasparente scambiati",
+        "x": "colore del pixel i: 0 chiaro, 1 scuro",
+        "j": "uno dei sei motivi",
+        "H": "numero di punti neri di un pixel, sovrapposto",
+        "or": "sovrapposto: nero dove uno dei due fogli è nero",
+        "alpha": "contrasto secondo Naor e Shamir",
+        "m": "punti per pixel",
+        "chi": "statistica di Pearson",
+        "O": "pixel contati del colore r con il motivo c",
+        "E": "numero atteso in caso di indipendenza",
+        "N": "numero dei pixel",
+        "k": "gradi di libertà",
+        "Ps": "probabilità che un punto sovrapposto sia nero, se i due punti vengono da pixel diversi",
+        "V": "angolo visivo",
+        "S": "larghezza di un punto",
+        "D": "distanza dell’occhio",
+        "u": "numero casuale del generatore per il pixel i",
+        "p": "valore p",
+        "y": "metà del χ²",
+        "Gamma": "funzione gamma"
+      }
+    },
+    "checks": {
+      "cases": {
+        "shares": {
+          "contrast": {
+            "title": "Sovrapposti: contrasto 1/2",
+            "setting": "I fogli della pagina per il cuore, esattamente sovrapposti.",
+            "reads": "Ogni foglio da solo è una scelta a caso di due punti neri e due bianchi e appare grigio medio. Sovrapposti, il risultato è o grigio medio (per il bianco) o tutto nero (per il nero). Il contrasto α è la differenza relativa di punti neri fra i due.",
+            "why": "Verifica che la pagina faccia i fogli secondo la regola e li sovrapponga correttamente. A mano: (4 − 2)/4 = 1/2, come 1/2^(k−1) per k = 2 fogli."
+          },
+          "critical": {
+            "title": "χ² = 11,07 con 5 gradi di libertà: p = 0,05",
+            "setting": "Il test con cui la pagina esamina un foglio: 2 × 6 caselle, quindi 5 gradi di libertà.",
+            "reads": "La tabella della fonte dà χ² = 11,07 al valore p 0,05 per 5 gradi di libertà. Il valore p è la probabilità di un valore almeno altrettanto estremo: 1 meno la funzione di ripartizione.",
+            "why": "Verifica il valore p della pagina là dove chiama un foglio «sospetto». A mano: la tabella; la pagina dà 0,05001, e la tabella arrotonda ai centesimi, il che sposta p di 0,0001."
+          },
+          "mean_chi": {
+            "title": "1000 fogli 2: χ² medio = 5",
+            "setting": "1000 coppie di fogli per il cuore dal seme della pagina in poi, ogni foglio 2 provato da solo.",
+            "reads": "Una variabile distribuita come χ² con k gradi di libertà ha valore atteso k e varianza 2k; la media di n di esse ha varianza 2k/n. Una tabella di r righe e c colonne ha (r − 1)(c − 1) gradi di libertà.",
+            "why": "Verifica che il foglio 2 si comporti come puro rumore: se dipendesse dall’immagine, il suo χ² sarebbe in media più alto. A mano: (2 − 1)(6 − 1) = 5; la pagina dà 5,01, sono ammessi tre errori standard, 3·√(10/1000)/5 = 6 %."
+          },
+          "one_subpixel": {
+            "title": "Spostato di un punto: un debole negativo",
+            "setting": "I fogli della pagina per il cuore, il foglio 2 di un punto a destra.",
+            "reads": "Ogni pixel diventa su ogni foglio 2 × 2 punti in una di sei forme: orizzontale, verticale, diagonale. Sovrapposti vale l’«o»: un punto è nero se è nero su uno dei fogli.",
+            "why": "Verifica che cosa mostra la pagina in media quando i fogli non combaciano. A mano: i sei motivi calcolati uno per uno danno ai pixel scuri 17/24 e a quelli chiari 19/24, una differenza di −1/12.",
+            "step": "Nessuna fonte calcola lo spostamento. Di un punto a destra, la colonna destra di un pixel del foglio 1 sta sotto la colonna sinistra dello stesso pixel del foglio 2 (lo stesso motivo sui pixel chiari, il complementare sugli scuri); la sua colonna sinistra sotto un altro pixel, i cui punti sono neri in modo indipendente con 1/2 ciascuno, insieme neri con 3/4. In media sui sei motivi: chiaro 19/24, scuro 17/24."
+          },
+          "no_chance": {
+            "title": "Senza caso: il foglio 2 rivela l’immagine, χ² = 400",
+            "setting": "Il foglio 1 porta ovunque lo stesso motivo; il foglio 2 provato da solo.",
+            "reads": "Il coefficiente phi, detto MCC nell’apprendimento automatico, misura l’associazione di due caratteri a due valori ciascuno: +1 è una previsione perfetta. Per una tabella 2 × 2 vale |MCC| = √(χ²/n).",
+            "why": "Verifica che il test della pagina trovi una falla dove c’è: senza caso il motivo del foglio 2 predice il colore di ogni pixel, |φ| = 1. A mano: χ² = n = 400 pixel."
+          },
+          "acuity": {
+            "title": "Punti di 1,75 mm si fondono da 6 m",
+            "setting": "Punti di 1,75 mm, guardati da 6 m.",
+            "reads": "Una vista di 6/6 (20/20) significa separare due punti di luce distanti un minuto d’arco; da 6 m un tale occhio separa contorni distanti circa 1,75 mm. L’angolo visivo è V = 2·arctan(S/2D).",
+            "why": "Verifica la distanza da cui la pagina fonde i punti in grigio. A mano: i 6 m della fonte; la pagina dà 6,016 m, lo 0,27 % in più, e gli 1,75 mm della fonte sono arrotondati entro lo 0,29 %."
+          }
+        }
+      },
+      "symbols": {
+        "shares_alpha": "contrasto secondo Naor e Shamir",
+        "shares_H1": "punti neri di un pixel scuro, sovrapposto",
+        "shares_H0": "punti neri di un pixel chiaro, sovrapposto",
+        "shares_m": "punti per pixel",
+        "shares_k": "numero dei fogli",
+        "shares_p": "valore p",
+        "shares_F": "funzione di ripartizione della distribuzione del χ²",
+        "shares_chi": "χ² di Pearson",
+        "shares_dof": "gradi di libertà",
+        "shares_rc": "righe e colonne della tabella",
+        "shares_sigma": "varianza della media",
+        "shares_sheets": "numero dei fogli provati",
+        "shares_d1": "quota di nero sui pixel scuri, in media",
+        "shares_d0": "quota di nero sui pixel chiari, in media",
+        "shares_phi": "coefficiente phi",
+        "shares_pixels": "numero dei pixel",
+        "shares_D": "distanza da cui i punti si fondono",
+        "shares_S": "larghezza di un punto",
+        "shares_V": "angolo visivo, un minuto d’arco"
+      }
+    }
+  }
+}

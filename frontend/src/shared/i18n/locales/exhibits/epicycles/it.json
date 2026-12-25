@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "epicycles": {
+      "at": {
+        "machine": "Un cerchio gira. Sul suo bordo sta il centro di un secondo cerchio, sul bordo di questo quello di un terzo, e così via. All'estremità c'è una penna. Ogni cerchio gira in modo uniforme, alcuni piano, altri in fretta, e certi al contrario.",
+        "page": "Qui sceglie una linea o ne traccia una. La pagina trova i cerchi adatti e Lei decide quanti partecipano. La Sua linea resta in questo browser: nulla viene salvato o inviato."
+      },
+      "view_scene": "Una catena di cerchi, ciascuno sul bordo del precedente; la penna in fondo segue la linea visibile in chiaro",
+      "view_board": "Una superficie vuota per una linea propria",
+      "view_chart": "Quanto la penna dista al massimo dal punto in cui dovrebbe essere in quel momento, secondo il numero di cerchi",
+      "view_trick": "Un angolo del quadrato, ingrandito: più cerchi ci sono, meglio la linea vi si adatta, ma resta sempre arrotondata",
+      "play": {
+        "title": "Aggiunga cerchi",
+        "hint": "Dia al quadrato sempre più cerchi e osservi i suoi angoli. Poi tracci una linea Sua.",
+        "caption": "Chiara e larga: la linea come dovrebbe essere. A colori: ciò che disegnano i cerchi, a partire dal centro, il più grande per primo. Contano anche i cerchi troppo piccoli per essere visti.",
+        "draw": "Disegnare",
+        "cancel": "Smettere di disegnare",
+        "draw_here": "Tracci qui una linea",
+        "line": "Linea",
+        "shape_square": "Quadrato",
+        "shape_star": "Stella",
+        "shape_heart": "Cuore",
+        "shape_eight": "Otto",
+        "shape_own": "Sua",
+        "circles": "Numero di cerchi",
+        "circles_hint": "I più grandi vengono per primi. Il cursore va da 1 a 200, con passi più fini a sinistra.",
+        "furthest": "Massima distanza dal suo posto",
+        "typical": "Distanza quadratica media",
+        "needed": "Cerchi per scendere all'1 %",
+        "needed_none": "più di 200",
+        "first": "Raggio del cerchio più grande",
+        "last": "Raggio dell'ultimo cerchio",
+        "turns": "Rotazioni dell'ultimo cerchio per giro",
+        "with": "in senso antiorario",
+        "against": "in senso orario",
+        "status": {
+          "one": "Con un solo cerchio la penna dista fino al {{far}} % dal punto in cui dovrebbe essere in quel momento.",
+          "many": "Con {{n}} cerchi la penna dista fino al {{far}} % dal punto in cui dovrebbe essere in quel momento.",
+          "scale": "Il 100 % è il tratto dal centro della linea al suo punto più lontano.",
+          "draw": "Tracci una linea con il mouse o con il dito, senza staccare. Quando lascia, la pagina la chiude con un tratto dritto."
+        }
+      },
+      "chart": {
+        "up": "Massima distanza della penna dal suo posto",
+        "along": "Numero di cerchi",
+        "caption": "Entrambi gli assi vanno per potenze di dieci. A colori: la Sua linea. Tratteggiato: il quadrato, per confronto. Punteggiato: 1 %. Il punto sta al Suo numero di cerchi."
+      },
+      "trick": {
+        "curve": "{{n}} cerchi: {{far}} %",
+        "caption": "L'angolo in alto a destra del quadrato, ingrandito. Dopo ogni numero la massima distanza della penna dal suo posto, che sta sempre agli angoli."
+      },
+      "sweet": {
+        "answer": "I cerchi possono disegnare un quadrato? Quasi, e con la precisione che vuole, ma mai del tutto. Con 21 cerchi la penna non si scosta mai dal suo posto più dell'1 %. Gli angoli restano però un po' arrotondati, anche con 200 cerchi.",
+        "corner": "A un angolo la penna dovrebbe cambiare direzione di colpo. Nessun cerchio può farlo, e nemmeno molti insieme: fanno solo girare la penna sempre più in fretta. Inoltre all'angolo tutti i cerchi tralasciati mancano nella stessa direzione. Perciò ne serve il doppio per dimezzare la distanza: 5 cerchi lasciano il 4 %, 10 il 2 % e 20 l'1 %.",
+        "eight": "Un otto non ha angoli, e lì si va molto più in fretta. Da 20 a 40 cerchi la sua distanza scende a meno di un diciassettesimo, quella del quadrato solo alla metà."
+      },
+      "model": {
+        "intro": "La penna percorre la linea ad andatura uniforme, una volta nel tempo 1. Il suo posto si scrive come un solo numero z con due parti: x verso destra, y verso l'alto. Ruotare una freccia significa allora moltiplicarla per un numero. Per questo un cerchio su un cerchio è semplicemente una somma.",
+        "sum": "Il centro della linea, più una freccia che gira per ogni cerchio. Ciascuna compie un numero intero n di rotazioni per giro; se n è negativo, in senso orario.",
+        "coefficient": "Così si trova la freccia di n: si ruota tutta la linea n volte all'indietro e si prende la media. Tutto ciò che gira in modo diverso si annulla. Resta quel solo cerchio.",
+        "mean": "I quadrati dei raggi si sommano. I cerchi che mancano sono, in media, esattamente l'errore. Perciò la pagina prende prima i più grandi: nessun'altra scelta di altrettanti dei suoi cerchi si avvicina di più alla linea in media.",
+        "square": "Nel quadrato i cerchi compiono 1, 3, 5, 7 rotazioni e così via, alternando il verso. Il primo arriva all'81 % del tratto verso l'angolo, il secondo è solo un nono del primo. A destra, quanto lasciano all'incirca k cerchi all'angolo.",
+        "history": "Cerchi su cerchi sono un'idea antica: Tolomeo descriveva così il moto dei pianeti, con pochi cerchi per ciascuno. Si dice spesso che gli astronomi successivi ne abbiano aggiunti sempre di nuovi. Nei libri del Medioevo gli storici non ne hanno trovato traccia. Che un numero sufficiente di cerchi si avvicini quanto si vuole a qualsiasi curva liscia lo ha mostrato solo l'analisi di Fourier. Da dove vengono i cappi dei pianeti lo mostra:",
+        "sound": "Lo stesso calcolo scompone un suono in toni puri:"
+      },
+      "computed": {
+        "system": "Qui ogni linea è fatta di tratti dritti, anche l'otto e il cuore, con 360 ciascuno. Per i tratti dritti la media si calcola esattamente, e restano solo gli angoli:",
+        "corners": "Sono gli angoli a fare i cerchi. Ciascuno conta quanto vi cambia la direzione della penna. Il quadrato di n al denominatore rende piccoli i cerchi veloci.",
+        "solved": "La pagina calcola tutti i cerchi fino a 400 rotazioni per giro e tiene i 200 più grandi. Poi, in 480 istanti, confronta la penna con il punto in cui dovrebbe essere. La linea stessa è spesso più vicina: all'angolo del quadrato la penna resta indietro in diagonale, e il lato più vicino dista solo circa 0,7 volte quanto l'angolo.",
+        "left_out": "Qui la penna percorre la linea sempre ad andatura uniforme. Con un'altra andatura la stessa linea richiederebbe altri cerchi. Non ci sono linee interrotte, perché la pagina chiude ognuna con un tratto dritto. Una vera macchina con tante ruote avrebbe inoltre gioco e attrito."
+      },
+      "symbols": {
+        "z": "posto della penna: x verso destra, y verso l'alto",
+        "t": "parte del giro, da 0 a 1",
+        "n": "rotazioni del cerchio per giro",
+        "cn": "freccia del cerchio all'inizio; la sua lunghezza è il raggio",
+        "c0": "centro della linea",
+        "i": "numero che ruota una freccia di un quarto di giro quando la si moltiplica per esso",
+        "qk": "distanza quadratica media con k cerchi",
+        "missing": "tutti i cerchi che mancano",
+        "rn": "raggio del cerchio con n rotazioni",
+        "R": "distanza dal centro all'angolo",
+        "fk": "distanza all'angolo con k cerchi",
+        "k": "numero di cerchi",
+        "L": "lunghezza della linea",
+        "j": "numero dell'angolo",
+        "uv": "direzione della penna prima dell'angolo, una freccia di lunghezza 1",
+        "un": "direzione della penna dopo l'angolo, una freccia di lunghezza 1",
+        "tj": "parte del giro fino all'angolo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "epicycles": {
+          "first": {
+            "title": "Il cerchio più grande del quadrato: 0,81",
+            "setting": "Quadrato, 1 cerchio.",
+            "reads": "Il primo termine dell'onda triangolare, 8/π². Dal centro all'angolo c'è 1.",
+            "why": "Verifica il primo cerchio. Larghezza e altezza di un quadrato poggiato sulla punta seguono entrambe un'onda triangolare."
+          },
+          "turns": {
+            "title": "Il secondo gira tre volte, al contrario",
+            "setting": "Quadrato, 2 cerchi.",
+            "reads": "I termini con n = 3 in larghezza e altezza, messi insieme. Il segno meno indica il senso orario.",
+            "why": "Verifica il verso di rotazione. Tre rotazioni nello stesso verso non darebbero un quadrato.",
+            "step": "Nell'onda triangolare il segno cambia da un termine all'altro. Spostata di un quarto, dà la larghezza, e lì tutti i segni sono uguali. Il punto formato dai due terzi termini va perciò all'indietro."
+          },
+          "corner": {
+            "title": "Cinque cerchi lasciano 0,040 all'angolo",
+            "setting": "Quadrato, 5 cerchi.",
+            "reads": "Quanto lasciano scoperto i primi cinque termini dell'onda triangolare alla sua cresta.",
+            "why": "Verifica la massima distanza: sta all'angolo, il 4 % del tratto verso il centro.",
+            "step": "Alla cresta l'onda vale 1, e ogni termine porta 1/n² per 8/π². Con il quadrato poggiato sulla punta, il suo angolo è la cresta di un'onda, e l'altra lì vale zero."
+          },
+          "needed": {
+            "title": "Entro un centesimo: 21 cerchi",
+            "setting": "Quadrato, 21 cerchi.",
+            "reads": "Quanti termini dell'onda triangolare servono perché alla cresta manchi al massimo 0,01.",
+            "why": "Verifica il numero che risponde alla domanda della pagina. Con 20 cerchi manca ancora l'1,013 %.",
+            "step": "Si somma termine dopo termine, come nell'esempio precedente, finché il resto è abbastanza piccolo."
+          },
+          "mean": {
+            "title": "Un solo cerchio: 0,098 di scarto medio",
+            "setting": "Quadrato, 1 cerchio.",
+            "reads": "La media del quadrato della distanza dal centro, 2/3, meno il quadrato del primo raggio.",
+            "why": "Verifica il teorema di Parseval, su cui si basa l'ordine dei cerchi.",
+            "step": "Un lato dista √½ dal centro e si estende per √½ da entrambe le parti. La media del quadrato della distanza è dunque 1/2 + 1/6 = 2/3. Secondo Parseval, il resto è la somma dei quadrati di tutti gli altri raggi."
+          },
+          "star": {
+            "title": "Il secondo cerchio della stella: 0,177",
+            "setting": "Stella, 2 cerchi.",
+            "reads": "L'integrale della definizione della serie di Fourier, sommato in 20 000 piccoli passi.",
+            "why": "Verifica la formula degli angoli su una linea senza una serie già pronta. Il cerchio gira quattro volte, in senso orario."
+          }
+        }
+      },
+      "symbols": {
+        "epicycles_r1": "raggio del cerchio più grande, come parte del tratto verso l'angolo",
+        "epicycles_xy": "larghezza e altezza di un quadrato poggiato sulla punta",
+        "epicycles_n": "rotazioni per giro, dispari",
+        "epicycles_alpha": "angolo che compie una rotazione per giro",
+        "epicycles_f5": "distanza all'angolo con 5 cerchi, come parte del tratto verso l'angolo",
+        "epicycles_k": "numero di cerchi",
+        "epicycles_j": "numero del cerchio",
+        "epicycles_q1": "distanza quadratica media con 1 cerchio, come parte del tratto verso l'angolo",
+        "epicycles_r": "raggio del cerchio",
+        "epicycles_z": "posto sulla stella, come numero con due parti",
+        "epicycles_t": "parte del giro",
+        "epicycles_i": "numero che ruota una freccia di un quarto di giro"
+      }
+    }
+  }
+}

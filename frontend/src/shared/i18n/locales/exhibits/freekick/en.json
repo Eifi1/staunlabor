@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "freekick": {
+      "at": {
+        "wall": "A free kick, 22 m from goal. Six opponents line up as a wall 9.15 m from the ball; they may come no closer. From here they cover the whole goal: a low, straight shot hits the wall or goes wide.",
+        "way": "So the kicker aims well wide and gives the ball spin. The ball passes beside the wall, curves and comes back to the goal.",
+        "you": "Here you take the kick. You choose the spin, the direction, the angle and the speed. The dashed line is the same kick without spin. There is no goalkeeper."
+      },
+      "view_kick": "The free kick from above and from behind the ball, with the same kick without spin dashed beside it",
+      "view_drag": "The ball's drag coefficient against its speed",
+      "view_trick": "Sketch: behind the spinning ball the air is turned to the right, and the ball is pushed to the left",
+      "play": {
+        "title": "Take the kick",
+        "hint": "Every slider starts a new kick. Can you find a way into the goal without spin as well?",
+        "round": "Round the wall",
+        "over": "Over the wall",
+        "no_spin": "No spin",
+        "spin": "Spin",
+        "spin_hint": "Turns per second. Above zero the ball turns anticlockwise as seen from above, below zero clockwise.",
+        "direction": "Direction",
+        "direction_hint": "From the middle of the goal: above zero to the right, below zero to the left.",
+        "elevation": "Angle upwards",
+        "elevation_hint": "How steeply the ball sets off, measured from the horizontal.",
+        "speed": "Speed off the foot",
+        "distance": "Distance to goal",
+        "players": "Players in the wall",
+        "players_hint": "Assumed: each is 1.8 m tall, takes up 0.5 m and does not jump.",
+        "bend_tile": "Moved by the spin",
+        "bend_note": "on the goal line",
+        "bend_none": "does not reach the goal line",
+        "gap_tile": "Room beside the wall",
+        "gap_none": "does not pass beside a wall",
+        "lift_tile": "Sideways force",
+        "lift_note": "at the kick; the ball weighs 4.2 N",
+        "circle_tile": "Radius of the curve at the kick",
+        "end_tile": "Speed at the end",
+        "end_note": "in the goal, at the wall or on the ground",
+        "drag_tile": "Drag coefficient",
+        "start_note": "at the kick",
+        "caption": "Both pictures are to scale and in real time. Grey, from above: where low, straight shots cannot get because of the wall. The arrow on the ball is the sideways force of the air.",
+        "status": {
+          "goal_beside": "Goal! The ball passes {{gap}} cm beside the wall and is in the net after {{t}} s.",
+          "goal_over": "Goal! The ball clears the wall and is in the net after {{t}} s.",
+          "goal_free": "Goal! With no wall the ball is in the net after {{t}} s.",
+          "wall": "The ball hits the wall after {{t}} s.",
+          "frame": "The ball hits a post or the bar.",
+          "wide_left": "Wide on the left: at the goal line the ball is {{m}} m outside the post.",
+          "wide_right": "Wide on the right: at the goal line the ball is {{m}} m outside the post.",
+          "over": "Too high: the ball passes {{m}} m above the bar.",
+          "short": "Too short: the ball bounces {{m}} m before the goal line.",
+          "bent_left": "The spin has bent it {{m}} m to the left.",
+          "bent_right": "The spin has bent it {{m}} m to the right.",
+          "still": "Without spin it does not curve."
+        }
+      },
+      "scene": {
+        "above": "From above",
+        "behind": "Behind the ball",
+        "wall": "Wall",
+        "time": "{{t}} s",
+        "force": "Force",
+        "air": "Air"
+      },
+      "chart": {
+        "caption": "The lower the line, the less the air brakes the ball at the same speed. Solid: with this kick's spin; dashed: without. Grey: the speeds of this flight. The dot is the moment of the kick.",
+        "axis": "Speed of the ball in km/h",
+        "crisis": "Drop at {{v}} km/h"
+      },
+      "sweet": {
+        "answer": "Because the ball throws air to one side. If it turns anticlockwise as seen from above, its left side moves along with the air streaming past and its right side moves against it. So on the left the air stays on the ball for longer and is swung round to the right behind it. Whoever throws air to the right is pushed to the left. This is called the Magnus effect.",
+        "caption": "The ball from above; in the picture it flies upwards. The air is a sketch, not a calculation.",
+        "wide": "The force is large: in this page's kick it is 4.0 N, 95 % of the ball's weight. The ball is aimed 2.6 m wide of the post, passes 30 cm beside the wall and lands in the net 2.3 m right of the middle. Without spin, at this speed and angle, no direction scores. Steeper, over the wall, a straight ball can do it too.",
+        "myth": "In 1998 an article in “Physics World” explained the famous free kick by Roberto Carlos like this: halfway through its flight the ball had become so slow that the air suddenly braked it harder, and so it curved so sharply. With the measurements used here the drag jumps only at about 46 km/h. This page's ball is still doing 61 km/h in the goal, so it never gets there. Its curve does tighten a little, because the ball slows down and the spin stays: the radius falls from 67 m to 61 m. The physicist John Eric Goff, too, wrote in 2010 that a well-struck free kick always stays above that speed."
+      },
+      "model": {
+        "intro": "First the wall. For straight, low balls it casts a shadow on the goal line, as if a lamp stood where the ball is.",
+        "shade": "This is how far the shadow reaches to either side of the middle of the goal. With six players and 22 m it is 3.9 m; the goal reaches 3.66 m to either side. With five players the corners would be free.",
+        "forces": "In flight only the air acts besides the weight: it pushes the ball sideways and brakes it. Both grow with the square of the speed.",
+        "circle": "On its own, the sideways force would bend the ball on a circle. The speed cancels out: how tight the curve is depends only on the mass, the size, the density of the air and the coefficient. The coefficient itself still depends on the speed, though: in this page's kick it rises from 0.27 to 0.30 as the ball slows.",
+        "numbers": "For this page's kick the radius is 67 m. Over 22 m that sounds almost straight, yet at the goal it makes 4.0 m.",
+        "lift": "The coefficient of the sideways force grows with the spin factor S, but ever more slowly, and never above 0.35. This is how Carré, Goodwill and Haake fitted their measurements of a football in a wind tunnel in 2005.",
+        "drag": "The drag coefficient has three parts: a base value, an extra for slow balls that fades around the speed v_k, and one for the spin. h is a small rise towards high speed, below 0.03. The numbers are for a ball of 32 panels, from Kiratidis and Leinweber.",
+        "crisis": "That the drag suddenly falls as the speed grows is called the drag crisis: the air then leaves the ball later. On a golf ball the dimples see to that:",
+        "measured": "How well does this fit? From videos of real free kicks Bray and Kerwin found, in 2003, a drag coefficient of 0.25 to 0.30 and a sideways one of 0.23 to 0.29. This page's kick has 0.30 and 0.27."
+      },
+      "computed": {
+        "motion": "Three arrows accelerate the ball: the weight downwards, the drag against the flight, and the Magnus force at right angles to the flight and to the spin axis. Here the axis always stands upright.",
+        "solved": "It is worked out with the Runge–Kutta method in steps of 10 ms, once with spin and once without. The ball weighs 0.43 kg and is 22 cm across; the air is that at sea level at 15 °C.",
+        "range": "Carré, Goodwill and Haake measured the coefficient of the sideways force only up to a Reynolds number of 290,000. This page's kick starts at 377,000. For another ball Kiratidis and Leinweber show measurements at 364,000 and 394,000: at the same spin factor they are about 0.29, while the page reckons with 0.27. Outside 170,000 to 290,000 the page keeps the value at the edge, and likewise above a spin factor of 0.5, or 0.4 for the drag.",
+        "disagree": "On one point the measurements disagree: in one wind tunnel spin hardly changed the drag, in another it raised it clearly. The page follows the second, because only then does the drag of the filmed free kicks come out.",
+        "left_out": "Left out: wind, a tilted spin axis, which also makes the ball rise or dip, the slowing of the spin, and the wobble of balls with almost no spin. In the wind tunnel, very slow balls with little spin even curved the wrong way; that is missing here too. How two wheels give a baseball its spin is shown by"
+      },
+      "symbols": {
+        "L": "Magnus force, at right angles to the flight",
+        "D": "drag, against the flight",
+        "rho": "density of the air, 1.225",
+        "CL": "coefficient of the Magnus force",
+        "CD": "drag coefficient",
+        "A": "cross-section of the ball",
+        "v": "speed of the ball",
+        "R": "radius of the curve",
+        "m": "mass of the ball, 0.43",
+        "S": "spin factor: speed of the skin over speed of the ball",
+        "r": "radius of the ball, 0.11",
+        "omega": "angular speed, the spin",
+        "Re": "Reynolds number",
+        "nu": "viscosity of the air divided by its density, 1.46·10⁻⁵",
+        "C0": "drag coefficient without spin",
+        "vk": "speed of the drag crisis, 12.86",
+        "w": "how gradually the drag falls, 1.304",
+        "h": "small rise at high speed",
+        "s": "half the shadow's width on the goal line",
+        "n": "number of players in the wall",
+        "b": "room of one player, 0.5 (assumed)",
+        "d": "distance from the ball to the goal line",
+        "vec_v": "velocity as an arrow; with a dot its change",
+        "g": "gravitational acceleration, downwards",
+        "vhat": "direction of flight, an arrow of length 1",
+        "shat": "spin axis, an arrow of length 1, straight up or down"
+      }
+    },
+    "checks": {
+      "cases": {
+        "freekick": {
+          "filmed": {
+            "title": "The drag of real free kicks: 0.25 to 0.30",
+            "setting": "This page's kick: 90 km/h, 8 turns per second.",
+            "reads": "From videos of free kicks Bray and Kerwin worked out drag coefficients of 0.25 to 0.30. The comparison is with the middle, 0.275.",
+            "why": "Tests the drag against filmed kicks instead of a wind tunnel. The page gets 0.30, at the upper edge."
+          },
+          "tunnel": {
+            "title": "The coefficient of the sideways force: 0.32",
+            "setting": "18.5 m/s (67 km/h) and 10.2 turns per second. This slow, the ball does not reach the goal here.",
+            "reads": "Carré, Goodwill and Haake give 0.32 for this kick, from their measurements in a wind tunnel.",
+            "why": "Tests whether the formula was taken over correctly: the page gets the same two digits."
+          },
+          "force": {
+            "title": "The sideways force: about 3.5 N",
+            "setting": "This page's kick: 25 m/s, 8 turns per second.",
+            "reads": "In 1998 “Physics World” estimated about 3.5 N for 25 to 30 m/s and 8 to 10 turns per second.",
+            "why": "An independent estimate from older measurements. The page gets 4.0 N, 14 % more."
+          },
+          "straight": {
+            "title": "A straight kick takes 0.9 s",
+            "setting": "26 m/s (94 km/h) without spin, over 20.1 m, with no wall.",
+            "reads": "Carré, Goodwill and Haake calculated this kick with a model of their own: 0.9 s to the goal.",
+            "why": "Tests the flight and the braking without spin. The page gets 0.89 s. The angle is assumed; the source does not give it."
+          },
+          "bar": {
+            "title": "How steep may it be? 17.5°",
+            "setting": "25 m/s, 18.3 m from goal, 17.5° upwards. The source does not give the spin; here it is 8 turns per second.",
+            "reads": "Bray and Kerwin: over a conventional wall this kick scores only between 16.5° and 17.5°.",
+            "why": "So at 17.5° the ball should just pass under the bar. The page gets 2.27 m, 6 cm lower.",
+            "step": "The steepest angle gives the height on the goal line: the bar's height less one ball radius, 2.33 m."
+          },
+          "circle": {
+            "title": "The circle the air bends the ball on: 67.3 m",
+            "setting": "This page's kick, in its first moment.",
+            "reads": "Sideways force equals mass times speed squared over radius.",
+            "why": "Tests the calculation, not nature: a mistake in the area, the density or the spin factor would show here.",
+            "step": "The formula for the force put into the law of circular motion, the speed cancelled, every number by hand."
+          }
+        }
+      },
+      "symbols": {
+        "freekick_CD": "drag coefficient",
+        "freekick_C0": "drag coefficient without spin",
+        "freekick_S": "spin factor: speed of the skin over speed of the ball",
+        "freekick_r": "radius of the ball, 0.11",
+        "freekick_omega": "angular speed",
+        "freekick_v": "speed of the ball",
+        "freekick_CL": "coefficient of the Magnus force",
+        "freekick_Re": "Reynolds number, at most 290,000",
+        "freekick_L": "Magnus force",
+        "freekick_rho": "density of the air, 1.225",
+        "freekick_A": "cross-section of the ball",
+        "freekick_y": "distance covered towards the goal",
+        "freekick_T": "time to the goal line",
+        "freekick_z": "height of the ball's centre",
+        "freekick_h": "height of the bar",
+        "freekick_R": "radius of the curve",
+        "freekick_m": "mass of the ball, 0.43"
+      }
+    }
+  }
+}

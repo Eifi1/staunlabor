@@ -1,0 +1,194 @@
+{
+  "experiments": {
+    "rfid": {
+      "at": {
+        "card": "À gauche se trouve un lecteur : une boucle de fil où passe un courant qui change très vite de sens. De la droite arrive une carte avec une puce et une bobine. Elle n’a pas de pile. Et pourtant sa puce s’allume dès qu’elle est assez près.",
+        "play": "Approchez la carte et inclinez-la. Enlevez-lui son condensateur, ou donnez plus de courant au lecteur. Jusqu’où cela porte-t-il alors ?"
+      },
+      "view_scene": "La boucle du lecteur, le champ sur son axe et la carte devant ; en haut à droite, la carte de face",
+      "view_chart": "Le champ selon la distance, avec l’intensité qu’il faut à cette carte",
+      "view_answer": "Quatre bits de la réponse : ce que la carte commute et ce que le lecteur en remarque",
+      "view_trick": "Combien de courant fois spires il faut jusqu’à un mètre, avec la même boucle et avec la meilleure pour chaque distance",
+      "scene": {
+        "reader": "lecteur",
+        "reach": "marche jusqu’à {{cm}} cm"
+      },
+      "chart": {
+        "up": "champ en A/m",
+        "along": "distance en cm",
+        "need": "il faut {{field}} A/m à cette carte",
+        "caption": "Le champ sur l’axe de la boucle. Ombré : ici il suffit à la puce. Le point est la carte."
+      },
+      "answer": {
+        "switch": "La carte branche une résistance, puis l’enlève",
+        "voltage": "Tension sur la boucle, variation agrandie {{n}} fois",
+        "silent": "La carte se tait",
+        "steady": "Tension sur la boucle : toujours aussi haute",
+        "caption": "Quatre bits, séparés par des traits. Quatre impulsions remplissent la première ou la seconde moitié d’un bit. La variation est dessinée comme un changement de hauteur."
+      },
+      "trick": {
+        "same": "la même boucle, rayon 5 cm",
+        "best": "la meilleure boucle à chaque distance",
+        "now": "le lecteur ici : {{n}} A",
+        "up": "courant fois spires en A",
+        "caption": "Voilà ce qu’il faut de courant fois spires pour réveiller la carte à cette distance. Chaque repère à gauche vaut cent fois plus."
+      },
+      "play": {
+        "title": "Présenter la carte",
+        "hint": "La carte glisse vers le lecteur et revient. Si vous la déplacez vous-même, elle reste en place. Regardez quand la puce s’allume.",
+        "caption": "Les flèches montrent la force du champ sur l’axe ; à partir de 4 A/m elles ne s’allongent plus. Il va et vient 13,56 millions de fois par seconde. Dans la zone ombrée, cette carte marche.",
+        "circuit": "La carte",
+        "circuits": {
+          "tuned": "avec condensateur",
+          "bare": "sans condensateur"
+        },
+        "distance": "Distance",
+        "distance_hint": "Du centre de la boucle au centre de la carte. Le repère : la puce marche jusque-là.",
+        "tilt": "Inclinaison",
+        "tilt_hint": "À 0°, la carte est à plat face à la boucle ; à 90°, elle est sur la tranche.",
+        "amp_turns": "Courant fois spires",
+        "amp_turns_hint": "Courant dans la boucle, fois le nombre de ses spires. Les repères : le départ et huit fois plus.",
+        "loop": "Rayon de la boucle",
+        "loop_hint": "La moitié de la largeur de la boucle du lecteur. Une plus grande est plus faible en son centre, mais son champ baisse plus lentement. Avec assez de courant, elle porte plus loin.",
+        "tuned": "Accord de la carte",
+        "tuned_hint": "Le rythme auquel la carte oscille d’elle-même. Les repères : 13,56 MHz, le rythme du lecteur, et 15 MHz, comme le propose un fabricant pour les cartes.",
+        "field_tile": "Champ à la carte",
+        "need_tile": "Champ qu’il lui faut",
+        "induced_tile": "Tension dans la bobine",
+        "gain_tile": "Gain sans régulateur",
+        "chip_tile": "Tension sur la puce",
+        "power_tile": "Puissance dans la puce",
+        "reach_tile": "Portée",
+        "answer_tile": "Réponse dans le lecteur",
+        "over": "La norme permet au plus 7,5 A/m",
+        "no_field": "est sur la tranche",
+        "nowhere": "ne marche nulle part",
+        "silent_note": "la puce est éteinte",
+        "status": {
+          "edge": "La carte est sur la tranche. Le champ passe à côté, et aucune tension ne naît dans sa bobine.",
+          "never": "Trop faible : tenue ainsi, la puce ne démarre pas, même au milieu de la boucle.",
+          "awake": "La puce marche avec l’énergie du champ et répond. Tenue ainsi, elle marche jusqu’à {{reach}} cm.",
+          "silent": "Ici le champ est trop faible, la puce reste éteinte. Elle ne démarre que si la carte s’approche à moins de {{reach}} cm."
+        }
+      },
+      "model": {
+        "intro": "Le lecteur envoie un courant dans une boucle de fil. Il va et vient 13,56 millions de fois par seconde, et avec lui change le champ magnétique autour de la boucle. C’est ce champ qui donne son énergie à la carte.",
+        "field": "Voilà la force du champ sur l’axe de la boucle. Près de la boucle, il change peu. Loin d’elle, presque seule la distance compte : deux fois plus loin, il en reste un huitième.",
+        "field_numbers": "Le lecteur a ici une boucle de 5 cm de rayon et 0,4 A fois spires. En son centre cela fait 4 A/m, à 4 cm encore 1,9 et à 20 cm seulement 0,06. La norme de ces cartes demande des champs entre 1,5 et 7,5 A/m.",
+        "induced": "Un champ qui change crée une tension dans une bobine. Elle croît avec la fréquence, le nombre de spires et la surface. Si l’on incline la carte, moins de champ la traverse. Le champ est donné ici en valeur efficace ; la racine de 2 en fait la valeur de crête de la tension.",
+        "induced_numbers": "Au centre de la boucle, 8,3 V en crête naissent dans les quatre spires de cette carte, à 15 cm 0,26 V. Il faut ici 3 V à la puce. Inclinée de 60°, la carte ne marche que jusqu’à 6,0 cm. Comment l’énergie passe sans fil d’une bobine à l’autre, on le voit aussi ici :",
+        "tuned": "Voilà la part de la tension de la bobine qui arrive à la puce. Bobine et condensateur aiment osciller à leur propre rythme, comme une balançoire. S’il est proche de celui du lecteur, la tension s’amplifie, et la puce reçoit plus que ce qui naît dans la bobine.",
+        "tuned_numbers": "Avec 32 pF, la carte est accordée sur 15 MHz. La puce reçoit alors 2,8 fois plus et marche jusqu’à 8,5 cm, sans condensateur seulement jusqu’à 4,8 cm. Juste à 13,56 MHz, ce serait 3,2 fois et 9,1 cm. C’est ainsi qu’une radio trouve aussi sa station :",
+        "answer_intro": "La carte n’émet aucun signal à elle. Elle branche une résistance à côté de sa puce, puis l’enlève. Elle charge ainsi le champ tantôt plus, tantôt moins, et le lecteur le sent dans sa propre boucle.",
+        "answer": "C’est de cette part que la tension sur la boucle se décale. M dit à quel point les deux bobines sont liées. Loin, M baisse comme le champ, avec le cube de la distance. La réponse fait le chemin deux fois, elle baisse donc avec la puissance six : deux fois plus loin, il en reste un soixante-quatrième.",
+        "answer_numbers": "À 4 cm, c’est 0,18 pour cent, à la limite de portée 0,09, environ un millième. Le lecteur la reconnaît à son motif rapide : huit impulsions feraient un bit entier, et il arrive 106 000 bits par seconde. Ici aussi, un petit changement dans un champ trahit ce qui se trouve devant :",
+        "near": "Tout cela se passe près de la boucle. Une onde radio de cette fréquence mesure 22 m, et ce n’est qu’à partir de 3,5 m environ que l’emporte ce qui s’en va comme onde. Les étiquettes radio qu’on lit à plusieurs mètres utilisent des fréquences plus hautes et de telles ondes."
+      },
+      "computed": {
+        "system": "La page calcule avec les formules ci-dessus. Il n’y a pas de pas dans le temps. La portée vient de la première formule, résolue pour la distance.",
+        "regulator": "Près du lecteur, la puce recevrait trop. Un régulateur laisse alors passer plus de courant, jusqu’à ce qu’il reste juste 3 V. Cette équation dit quelle conductance G il règle pour cela. Il change le surplus en chaleur : 41 mW au milieu de la boucle au lieu de 4,5 mW à la limite de portée.",
+        "chosen": "Ce qui est choisi pour cette page : la boucle et son courant, la bobine de la carte (quatre spires, 76 sur 45 mm) et une puce de 1000 Ω qui marche à partir de 3 V. Les vraies puces sont très diverses, et la portée avec elles. Finkenzeller indique environ 7 cm pour un lecteur courant ; la norme est prévue pour 10 cm au plus.",
+        "left_out": "Le modèle prend sur toute la carte le champ de l’axe. Calculé exactement, il diffère jusqu’à un quart, et la portée serait de 8,1 au lieu de 8,5 cm. Le courant du lecteur reste le même dans le modèle, même quand la carte lui prend de l’énergie. Le métal, une main ou une seconde carte manquent. Ce que la carte et le lecteur se disent, et comment ils le protègent, la page ne le montre pas."
+      },
+      "sweet": {
+        "trick": "Pourquoi cela ne porte-t-il pas à travers toute la pièce ? Parce que plus de courant aide si peu. Huit fois plus de courant mène ici la carte de 8,5 à 19,1 cm, et au milieu de la boucle il y aurait 32 A/m, bien plus que ce que permet la norme.",
+        "best": "Une boucle plus grande aide mieux. Pour chaque distance, il y en a une qui se contente du plus faible courant : son rayon vaut 1,4 fois la distance. Le courant nécessaire ne croît alors pas plus vite que la distance elle-même.",
+        "numbers": "À 10 cm, il faut 0,27 au lieu de 0,58 A fois spires, à un mètre 2,7 au lieu de 417. Avec la petite boucle, cela demanderait un million de fois la puissance d’ici. Mais la grande boucle ferait 2,8 m de large, et la réponse de la carte y serait plus de 2000 fois plus faible qu’ici à la limite de portée. Finkenzeller a mesuré combien tout dépend de la réponse : avec une petite pile qui permet à la carte un signal à elle, le même lecteur l’a lue à 50 cm au lieu de 7."
+      },
+      "symbols": {
+        "H": "champ sur l’axe de la boucle, valeur efficace",
+        "NI": "courant dans la boucle fois le nombre de ses spires, valeur efficace",
+        "a": "rayon de la boucle",
+        "x": "distance de la carte au centre de la boucle",
+        "u": "tension qui naît dans la bobine de la carte, valeur de crête",
+        "f": "fréquence : 13,56 MHz",
+        "N2": "nombre de spires de la carte : 4",
+        "S": "surface de la bobine de la carte",
+        "mu0": "constante magnétique, 4π · 10⁻⁷",
+        "alpha": "angle dont la carte est inclinée",
+        "U": "tension sur la puce, valeur de crête",
+        "R2": "résistance de la bobine de la carte",
+        "L2": "inductance de la bobine de la carte : combien elle résiste aux changements du courant",
+        "R": "résistance de la puce",
+        "C": "capacité du condensateur",
+        "j": "unité imaginaire : tient compte de ce que courant et tension ne sont pas au plus haut au même moment",
+        "f0": "fréquence sur laquelle la carte est accordée",
+        "q": "réponse : variation de la tension sur la boucle, en part de celle-ci",
+        "M": "inductance mutuelle : à quel point boucle et carte sont liées, pour une spire dans le lecteur",
+        "L1": "inductance de la boucle du lecteur, pour une spire",
+        "Z2": "résistance de toute la carte au courant alternatif, sans et avec la résistance ajoutée",
+        "G": "conductance que règle le régulateur : 1 divisé par la résistance",
+        "omega": "pulsation du lecteur"
+      }
+    },
+    "checks": {
+      "cases": {
+        "rfid": {
+          "field": {
+            "title": "À 38 cm d’une boucle",
+            "setting": "Boucle de 10 cm de rayon, 0,43 A fois spires, carte à 38 cm.",
+            "reads": "Lee (Microchip, 2003) fait le calcul : pour 44,9 nT à 38 cm, il faut 0,43 A fois spires.",
+            "why": "Vérifie la formule du champ : 44,5 nT. La source arrondit à 0,43 ; un centième est admis."
+          },
+          "best_loop": {
+            "title": "La meilleure boucle",
+            "setting": "Carte à 8 cm, boucle de 11,3 cm de rayon.",
+            "reads": "Lee (Microchip, 2003) : le meilleur rayon vaut √2 fois la distance voulue.",
+            "why": "Cherche parmi toutes les boucles celle qui demande le moins de courant, et trouve 11,3 cm."
+          },
+          "induced": {
+            "title": "La tension dans la carte",
+            "setting": "Carte au milieu de la boucle, à plat, 4 A/m.",
+            "reads": "Lee (Microchip, 2003) : la tension vaut 2π fois la fréquence, les spires, la surface et le champ.",
+            "why": "Vérifie ce qui naît dans la bobine : 8,29 V en crête. Le gain dû à l’accord est calculé à part."
+          },
+          "capacitor": {
+            "title": "Un condensateur pour 15 MHz",
+            "setting": "La carte de la page, accordée sur 15 MHz.",
+            "reads": "Infineon (2026) : la fréquence à partir de l’inductance et de la capacité. Une carte devrait se situer autour de 15 MHz.",
+            "why": "Vérifie l’accord : à 3,5 µH correspondent 32,2 pF."
+          },
+          "limits": {
+            "title": "Du champ le plus fort de la norme au plus faible",
+            "setting": "0,75 A fois spires dans la boucle de 5 cm de rayon, carte à 6,94 cm.",
+            "reads": "Rohde & Schwarz : le champ est compris entre 1,5 et 7,5 A/m. S’y ajoute la formule de la boucle d’après Lee.",
+            "why": "Au milieu de la boucle règne le champ le plus fort permis. Le cas vérifie où il est tombé au plus faible.",
+            "step": "Le champ tombe à un cinquième là où (1 + x²/a²)^(3/2) = 5. Cela donne x = 1,387 · a, donc 6,94 cm pour un rayon de 5 cm."
+          },
+          "answer": {
+            "title": "La réponse à 4 cm",
+            "setting": "La carte de la page à 4 cm.",
+            "reads": "Atmel (2005) : quand la carte branche une résistance, la charge du lecteur change. S’y ajoutent les formules de Lee et l’inductance d’une boucle d’après Wikipédia.",
+            "why": "Vérifie la réponse par une seconde voie : 1793 millionièmes de la tension.",
+            "step": "Les deux circuits sont résolus comme deux équations, avec un courant fixe dans le lecteur. On trouve d’abord, en divisant par deux, la conductance pour laquelle la puce a 3 V. Puis on ajoute 400 Ω, et on soustrait l’une de l’autre les deux tensions sur la boucle."
+          }
+        }
+      },
+      "symbols": {
+        "rfid_B": "densité de flux magnétique à la carte",
+        "rfid_C": "capacité du condensateur",
+        "rfid_G": "conductance que règle le régulateur : 1 divisé par la résistance",
+        "rfid_H": "champ sur l’axe de la boucle, valeur efficace",
+        "rfid_I1": "courant dans la boucle du lecteur",
+        "rfid_L1": "inductance de la boucle du lecteur, pour une spire",
+        "rfid_L2": "inductance de la bobine de la carte : combien elle résiste aux changements du courant",
+        "rfid_M": "inductance mutuelle : à quel point boucle et carte sont liées, pour une spire dans le lecteur",
+        "rfid_N2": "nombre de spires de la carte : 4",
+        "rfid_NI": "courant dans la boucle fois le nombre de ses spires",
+        "rfid_R2": "résistance de la bobine de la carte",
+        "rfid_S": "surface de la bobine de la carte",
+        "rfid_U": "tension sur la puce",
+        "rfid_V1": "tension sur la boucle du lecteur, sans et avec la résistance ajoutée",
+        "rfid_a": "rayon de la boucle",
+        "rfid_f": "fréquence : 13,56 MHz",
+        "rfid_f0": "fréquence sur laquelle la carte est accordée",
+        "rfid_i2": "courant dans la bobine de la carte",
+        "rfid_mu0": "constante magnétique, 4π · 10⁻⁷",
+        "rfid_omega": "pulsation du lecteur",
+        "rfid_q": "réponse : variation de la tension sur la boucle, en part de celle-ci",
+        "rfid_u": "tension qui naît dans la bobine de la carte, valeur de crête",
+        "rfid_x": "distance de la carte au centre de la boucle"
+      }
+    }
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "experiments": {
+    "silo": {
+      "at": {
+        "silos": "Dos silos iguales están uno junto al otro. En uno entra trigo, en el otro agua, hasta la misma altura. Las superficies de color muestran con cuánta fuerza aprieta el contenido la pared y el fondo.",
+        "play": "Llene los dos, ensanche el silo o alise la pared, y compare lo que llega abajo."
+      },
+      "view_scene": "Un silo de trigo y otro de agua en sección, con la presión en pared y fondo",
+      "view_chart": "Presión en el fondo según la altura de llenado",
+      "view_layers": "Tres capas de trigo y lo que la pared sostiene de ellas",
+      "view_box": "Medidas de Janssen de 1895: carga en el fondo según el trigo vertido",
+      "scene": {
+        "wheat": "Trigo, {{height}} m",
+        "water": "Agua, {{height}} m",
+        "floor": "Presión en el fondo: {{kpa}} kPa",
+        "side": "Al pie de la pared: {{kpa}} kPa",
+        "carry": "Fondo {{floor}} t, pared {{wall}} t"
+      },
+      "play": {
+        "title": "Trigo junto a agua",
+        "hint": "Llene primero los dos silos. Cambie después la altura: al pie del trigo apenas pasa nada.",
+        "fill": "Llenar",
+        "skip": "Al final",
+        "smooth": "Sin rozamiento",
+        "cell": "La caja de Janssen",
+        "large": "Silo grande",
+        "caption": "Superficies de color: con cuánta fuerza aprieta el contenido hacia fuera la pared y hacia abajo el fondo, a la misma escala en ambos. El ancho de los silos no está a la escala de la altura.",
+        "height": "Altura de llenado",
+        "height_hint": "Hasta dónde llegan el trigo y el agua. Las mayores celdas de silo de hacia 1895 alcanzaban 25 m.",
+        "diameter": "Ancho del silo",
+        "diameter_hint": "En un silo ancho hay menos pared que ayude a sostener, en proporción al grano.",
+        "friction": "Rozamiento en la pared",
+        "friction_hint": "0,3: la pared puede sostener el trigo con el 30 % de la fuerza con que este la aprieta. Sobre una tabla de madera, Janssen midió de 0,302 a 0,346.",
+        "side": "Presión lateral",
+        "side_hint": "Qué parte de la presión hacia abajo actúa también hacia los lados. En el agua es toda, 1; para el trigo Janssen contó con cerca de 0,7.",
+        "share_tile": "Trigo que sostiene el fondo",
+        "ninety_tile": "90 % de la presión máxima abajo desde",
+        "never": "la presión sigue creciendo",
+        "rim_tile": "Carga por metro de contorno de pared",
+        "burst_tile": "Pared de acero contra el reventón",
+        "buckle_tile": "Pared de acero contra el abollado",
+        "water_tile": "Contra el reventón, con agua",
+        "status": {
+          "filling": "Entran el trigo y el agua.",
+          "empty": "Los dos silos están vacíos.",
+          "smooth": "Sin rozamiento la pared no sostiene nada. Las {{grain}} t de trigo descansan en el fondo.",
+          "holds": "De {{grain}} t de trigo, el fondo sostiene {{floor}} t, es decir, el {{share}} %. El resto lo sostiene la pared. El agua a la misma altura aprieta el pie de la pared {{times}} veces más fuerte."
+        }
+      },
+      "chart": {
+        "up": "Presión en el fondo (kPa)",
+        "along": "Altura de llenado (m)",
+        "water": "Agua",
+        "wheat": "Trigo",
+        "caption": "Con agua la presión sigue creciendo, incluso más allá del borde de la imagen. Con trigo se acerca al límite discontinuo. Punto: su silo."
+      },
+      "layers": {
+        "wall": "relleno: lo lleva la pared",
+        "down": "vacío: pasa abajo",
+        "depth": "A {{depth}} m",
+        "caption": "Tres capas de trigo igual de pesadas en el silo del comienzo, de 4 m de ancho. La barra es el peso de la capa; la parte rellena, lo que sostiene la pared."
+      },
+      "box": {
+        "up": "Carga en el fondo (kg)",
+        "along": "Trigo vertido (kg)",
+        "liquid": "como con un líquido",
+        "wheat": "fórmula de Janssen",
+        "caption": "Puntos: cuarto ensayo de Janssen en una caja de madera de 40 cm por 40 cm. La constante de la curva la sacó de la última medida de este ensayo."
+      },
+      "sweet": {
+        "trick": "Imagine el trigo en capas finas. Todas pesan lo mismo. Arriba, cada una descansa casi por completo en la siguiente. Más abajo el grano se aprieta más contra la pared, y el rozamiento sostiene más. A 5 m de profundidad la pared lleva ya el 63 % de cada capa nueva; a 25 m, el 99 %. Lo que la pared lleva entero, el fondo ya no lo nota. Por eso el trigo apenas aprieta hacia fuera más al pie que a media altura: 26 en vez de 24 kPa. El agua no se agarra a la pared: ahí son 245 kPa.",
+        "price": "El peso no ha desaparecido. De las 251 t de trigo, 202 t cuelgan de la pared y la comprimen a lo largo. Una pared fina de chapa lo soporta peor que la presión de dentro: según el cálculo de abajo, con un rozamiento de 0,3, contra el reventón bastan 0,22 mm de acero; contra el abollado hacen falta 1,6 mm. Este silo, hecho de acero, se arrugaría pues antes de reventar.",
+        "smooth": "La diferencia la hace el rozamiento. Con una pared sin rozamiento, las 251 t descansan en el fondo, y al pie el trigo aprieta la pared unas cinco veces más fuerte."
+      },
+      "model": {
+        "intro": "En 1895 el ingeniero H. A. Janssen, de Bremen, lo midió con trigo en cajas de madera y lo puso en una fórmula. Considera una capa fina del silo. La presión p es la carga sobre cada metro cuadrado: 10 kPa son aproximadamente una tonelada.",
+        "layer": "Con cada metro de profundidad x se suma el peso del grano, y el rozamiento en la pared quita una parte. Esa parte es mayor cuanto más aprieta ya el grano allí.",
+        "solved": "Esta es la presión a la profundidad x. La longitud λ dice cuántos metros de grano nota el fondo como máximo: más abajo la presión solo se acerca a ρgλ.",
+        "numbers": "El silo del comienzo mide 4 m de ancho y está lleno de trigo hasta 25 m. Con un rozamiento de 0,3 y una presión lateral de 0,67, λ es de unos 5 m. El fondo sostiene 49,7 de 251 t, una quinta parte. Desde 11,5 m de altura, abajo hay ya el 90 % de la presión máxima de 39 kPa.",
+        "wide": "Lo que cuenta es el ancho, no la altura. En un silo el doble de ancho, la presión máxima también es el doble, y con 25 m el fondo sostiene el 37 %.",
+        "janssen": "En la caja de Janssen, de 192 kg de trigo descansaban en el fondo 60 kg. Con el doble, 384 kg, eran 63 kg. Su fórmula se desvía como mucho un 4 % en cada una de estas medidas.",
+        "wall_intro": "Lo que no sostiene el fondo cuelga de la pared. Al pie, la pared tiene que llevar todo lo que se agarra a ella más arriba.",
+        "hangs": "Esta es la carga en cada metro del contorno de la pared, al pie: el peso del grano sin la parte que descansa en el fondo. En el silo del comienzo son 157 kN, lo que pesan 16 t.",
+        "steel": "Arriba: qué grosor necesita una pared de acero para que la presión de dentro no la estire para siempre. Abajo: cuál, para que la carga no la abolle.",
+        "steel_numbers": "Con acero de construcción resultan 0,22 mm contra el reventón y 1,6 mm contra el abollado. Si en el silo hubiera agua, harían falta 2,1 mm contra el reventón. Está calculado con un rozamiento de 0,3, más o menos el que Janssen midió sobre madera. Sobre acero puede ser otro, y con él ambos grosores para el trigo.",
+        "real": "Esto vale para una pared perfectamente redonda. Las reales nunca lo son, y las pequeñas abolladuras las hacen ceder mucho antes. El cálculo solo compara los dos peligros y no sirve para proyectar un silo.",
+        "flowing": "Todo esto vale para grano en reposo. Cuando el silo se vacía por abajo, el grano que fluye aprieta la pared bastante más; ya lo mostraron medidas tempranas. Los silos de metal se abollan a menudo justo al vaciarse.",
+        "heap": "El rozamiento también mantiene unido un montón sin pared:",
+        "runs": "Lo que marca la balanza mientras cae la arena:",
+        "water": "Con el agua solo cuenta la profundidad:"
+      },
+      "computed": {
+        "system": "Las fórmulas tienen solución cerrada. La página las calcula de nuevo con cada ajuste y en cada momento del llenado. El llenado es una película sin escala de tiempo: cada imagen muestra un silo en reposo, lleno en parte.",
+        "box": "Las cajas de Janssen eran cuadradas. Para la presión solo cuenta cuánta pared hay por cada metro cuadrado de fondo, y es la misma en un cuadrado de lado s que en un círculo de diámetro s. Vale, pues, la misma fórmula, aquí con masas en vez de presiones.",
+        "left_out": "No se tienen en cuenta: el rozamiento que tras el llenado no actúa del todo en todas partes (Janssen levantaba sus cajas para que lo hiciera), el grano más denso abajo, una salida lateral, el cono de arriba, la tolva de abajo, la humedad, el calor, el viento y el peso de la pared. La densidad es de 800 kg/m³ para el trigo, como en Janssen, y de 1000 kg/m³ para el agua."
+      },
+      "symbols": {
+        "p": "presión en la capa, hacia abajo",
+        "x": "profundidad bajo la superficie del grano",
+        "rho": "densidad del trigo, 800",
+        "g": "aceleración de la gravedad, 9,80665",
+        "f": "rozamiento del grano en la pared",
+        "k": "presión lateral, dividida por la presión hacia abajo",
+        "D": "ancho (diámetro) del silo",
+        "lambda": "metros de grano que el fondo nota como máximo",
+        "h": "altura de llenado",
+        "N": "carga en cada metro del contorno de la pared, al pie",
+        "R": "radio del silo, D/2",
+        "tb": "grosor contra el reventón",
+        "tk": "grosor contra el abollado",
+        "ps": "presión del grano en la pared, al pie",
+        "sigma": "tensión a partir de la cual el acero queda estirado, 235 MPa",
+        "nu": "coeficiente de Poisson del acero, 0,3: cuánto se estrecha al estirarlo",
+        "E": "rigidez del acero (módulo de Young), 200 GPa",
+        "P": "carga en el fondo de la caja",
+        "m": "trigo vertido",
+        "M": "mayor carga que llega a sostener el fondo",
+        "s": "lado de la caja cuadrada",
+        "K": "constante de Janssen, el producto f · k"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "silo_P": "carga en el fondo de la caja",
+        "silo_m": "trigo vertido",
+        "silo_M": "mayor carga que llega a sostener el fondo",
+        "silo_rho": "densidad del trigo, 800",
+        "silo_s": "lado de la caja cuadrada",
+        "silo_K": "constante de Janssen, el producto f · k",
+        "silo_x": "profundidad bajo la superficie del grano",
+        "silo_ps": "presión del grano en la pared, al pie",
+        "silo_g": "aceleración de la gravedad, 9,80665",
+        "silo_h": "altura de llenado",
+        "silo_N": "carga en cada metro del contorno de la pared, al pie",
+        "silo_E": "rigidez del acero (módulo de Young), 200 GPa",
+        "silo_nu": "coeficiente de Poisson del acero, 0,3: cuánto se estrecha al estirarlo",
+        "silo_R": "radio del silo, D/2",
+        "silo_f": "rozamiento del grano en la pared",
+        "silo_k": "presión lateral, dividida por la presión hacia abajo",
+        "silo_p": "presión en el fondo",
+        "silo_pg": "presión en la capa, hacia abajo",
+        "silo_pw": "presión del agua",
+        "silo_rhow": "densidad del agua, 1000",
+        "silo_t": "grosor de la pared de acero"
+      },
+      "cases": {
+        "silo": {
+          "midway": {
+            "title": "La caja de 40 cm de Janssen: 47 % en el fondo",
+            "setting": "Ancho 0,4 m, 0,83 m de trigo, rozamiento 0,302, presión lateral 0,67.",
+            "reads": "Janssen 1895, cuarto ensayo: de 106,8 kg de trigo, 50 kg descansan en el fondo.",
+            "why": "Comprueba la forma de la curva en mitad del ensayo. La constante 0,203 procede de la última medida del mismo ensayo."
+          },
+          "bigger": {
+            "title": "La caja mayor, de 60 cm: 21 % en el fondo",
+            "setting": "Ancho 0,6 m, 3,09 m de trigo, rozamiento 0,302, presión lateral 0,67.",
+            "reads": "Janssen 1895, sexto ensayo: de 890 kg de trigo, 190 kg descansan en el fondo.",
+            "why": "Comprueba si la constante de la caja pequeña sirve también para otra mayor. El modelo da un 10 % de más; las propias constantes de Janssen varían entre 0,203 y 0,235 de un ensayo a otro."
+          },
+          "four": {
+            "title": "Celda de 4 m, 10 m de trigo: 3,44 t por metro cuadrado de fondo",
+            "setting": "Ancho 4 m, 10 m de trigo, rozamiento 0,3, presión lateral 0,67.",
+            "reads": "Janssen 1895, ejemplo 1 (tabla 5): con 10 m de llenado, p = 3,44.",
+            "why": "Comprueba la presión en el fondo con el ejemplo de cálculo del propio Janssen. Lo leyó en una curva; la fórmula da 3,46."
+          },
+          "three": {
+            "title": "Celda de 3 m, 12 m de trigo: 2,16 t por metro cuadrado de pared",
+            "setting": "Ancho 3 m, 12 m de trigo, rozamiento 0,27, presión lateral 0,75.",
+            "reads": "Janssen 1895, ejemplo 2 (tabla 6): con 12 m de llenado, 2,16 t/m² de presión lateral.",
+            "why": "Comprueba la presión en la pared, de la que trata la pregunta de la página."
+          },
+          "water": {
+            "title": "25 m de agua: 245 kPa al pie",
+            "setting": "El silo del comienzo: 4 m de ancho, lleno hasta 25 m.",
+            "reads": "Wikipedia: la presión en un líquido de densidad uniforme es p = ρgh.",
+            "why": "Comprueba el segundo silo, con el que se compara el trigo."
+          },
+          "buckles": {
+            "title": "Abollado bajo la carga del trigo: 1,61 mm de acero",
+            "setting": "El silo del comienzo: 4 m de ancho, lleno hasta 25 m, rozamiento 0,3, presión lateral 0,67.",
+            "reads": "Gutiérrez y otros 2014: un cilindro fino perfecto se abolla cuando la tensión a lo largo de su pared supera E · t/(√(3(1 − ν²)) · R).",
+            "why": "Comprueba el grosor de la pared, que en el silo del comienzo, con este rozamiento, es siete veces el necesario contra el reventón.",
+            "step": "Se suma el rozamiento f · k · p en 20 000 anillos estrechos de la pared: 157 kN en cada metro de contorno. Dividido por el grosor t, es la tensión a lo largo de la pared. Igualada a la fórmula de la fuente y despejando t, da 1,61 mm."
+          }
+        }
+      }
+    }
+  }
+}

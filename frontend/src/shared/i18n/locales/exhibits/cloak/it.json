@@ -1,0 +1,200 @@
+{
+  "experiments": {
+    "cloak": {
+      "at": {
+        "tank": "In una vasca con la parete di fondo a strisce stanno sei bacchette di vetro che sembrano uguali. Si vedono bene: i loro bordi brillano, e attraverso ogni bacchetta le strisce dietro appaiono spostate, più strette o più larghe, persino capovolte.",
+        "pour": "Versate un liquido limpido, e cinque bacchette scompaiono fin dove sono immerse, come se non ci fossero mai state. Ne resta visibile una sola. Le cinque sono di vetro borosilicato come il Pyrex, e il liquido ha il loro indice di rifrazione; la sesta è di comune vetro da finestra.",
+        "colour": "Vetro e liquido sono però uguali in un solo colore. Alla luce bianca, guardando da vicino, resta un accenno di bordo colorato."
+      },
+      "view_tank": "La vasca di fronte con le sei bacchette davanti alla parete a strisce, in alto nell’aria, in basso nel liquido",
+      "view_rays": "Visto dall’alto: raggi dall’occhio attraverso una bacchetta di vetro borosilicato e una di vetro da finestra fino alla parete di fondo",
+      "view_trick": "Ciò che una faccia di vetro riflette a incidenza normale, secondo l’indice del liquido",
+      "tank": {
+        "air": "Aria",
+        "liquid": "Liquido"
+      },
+      "rays": {
+        "boro": "Vetro borosilicato",
+        "soda": "Vetro da finestra",
+        "wall": "Parete di fondo",
+        "eye": "dall’occhio"
+      },
+      "trick": {
+        "caption": "Ciò che una faccia riflette a incidenza normale, secondo l’indice di rifrazione del liquido, in scala logaritmica: vetro borosilicato (linea continua) e vetro da finestra (tratteggiata). Dove il liquido raggiunge l’indice del vetro, la curva precipita. Segnati l’acqua e l’olio alimentare; la linea verticale è il vostro liquido.",
+        "water": "Acqua",
+        "oil": "Olio",
+        "axis_n": "Indice del liquido",
+        "axis_r": "riflesso per faccia"
+      },
+      "play": {
+        "title": "Versare un liquido",
+        "hint": "Scegliete un liquido o regolate il suo indice di rifrazione, e guardate quali bacchette scompaiono. «Accordare» dà al liquido l’indice del vetro borosilicato nella luce scelta.",
+        "match": "Accordare",
+        "light": "Luce",
+        "lights": {
+          "white": "bianca",
+          "one": "un colore"
+        },
+        "liquid": "Liquido",
+        "liquids": {
+          "air": "Aria, 1,0003",
+          "water": "Acqua, 1,333",
+          "oil": "Olio alimentare, 1,47",
+          "glycerol": "Glicerina, 1,4729",
+          "boro": "come il borosilicato, 1,4713",
+          "soda": "come il vetro da finestra, 1,520",
+          "custom": "vostro"
+        },
+        "index": "Indice del liquido",
+        "index_hint": "Alla riga gialla del sodio, 589 nm, come lo misura un rifrattometro. I segni: acqua, vetro borosilicato e vetro da finestra.",
+        "wavelength": "Lunghezza d’onda",
+        "wavelength_hint": "Il colore della luce. I segni: blu (F, 486 nm), giallo (D, 589 nm) e rosso (C, 656 nm).",
+        "acuity": "Acuità visiva",
+        "acuity_hint": "L’angolo più piccolo che l’occhio distingue da 50 cm. I segni: 0,13′, la precisione con cui l’occhio allinea due tratti, e 1′, l’acuità normale.",
+        "caption": "La vasca di fronte: in alto le bacchette nell’aria, in basso nel liquido, davanti alle strisce della parete di fondo. Cinque bacchette sono di vetro borosilicato, la quarta da sinistra di vetro da finestra. Ogni striscia è disegnata dove il raggio attraverso la bacchetta incontra la parete.",
+        "rays_caption": "Dall’alto: raggi paralleli dall’occhio (in basso) attraverso una bacchetta di vetro borosilicato e una di vetro da finestra fino alla parete di fondo, alla luce bianca in rosso, verde e blu.",
+        "status": {
+          "boro_seen": "Le bacchette di borosilicato si vedono: le strisce sono visibilmente spostate sul {{n}} % della loro larghezza.",
+          "boro_edges": "Le bacchette di borosilicato sono quasi scomparse: solo ai bordi, sul {{n}} % della loro larghezza, le strisce sono spostate.",
+          "boro_gone": "Le bacchette di borosilicato sono scomparse.",
+          "soda_seen": "La bacchetta di vetro da finestra si vede ({{n}} % della sua larghezza).",
+          "soda_edges": "Della bacchetta di vetro da finestra si vedono solo i bordi ({{n}} % della sua larghezza).",
+          "soda_gone": "La bacchetta di vetro da finestra è scomparsa."
+        },
+        "n_liquid_tile": "Indice del liquido",
+        "n_boro_tile": "Indice del borosilicato",
+        "r_boro_tile": "Riflesso per faccia, borosilicato",
+        "r_soda_tile": "Riflesso per faccia, vetro da finestra",
+        "share_boro_tile": "Visibile, borosilicato",
+        "share_soda_tile": "Visibile, vetro da finestra",
+        "m_boro_tile": "Larghezza strisce, borosilicato",
+        "m_soda_tile": "Larghezza strisce, vetro da finestra",
+        "cross_tile": "Uguali a",
+        "cross_none": "in nessun colore visibile"
+      },
+      "model": {
+        "intro": "La pagina calcola che cosa fa una bacchetta con la luce: ciò che riflette la sua superficie, come devia i raggi verso la parete di fondo, dove l’occhio nota le strisce spostate e come gli indici di rifrazione dipendono dal colore. Ovunque conta solo il rapporto fra gli indici del vetro e del liquido.",
+        "fresnel_intro": "Quando la luce passa da una sostanza di indice n₁ a una di indice n₂, una parte viene riflessa. Quanta, lo dicono le equazioni di Fresnel (Wikipedia, «Fresnel equations»): a incidenza normale circa il 4 % per il vetro nell’aria.",
+        "r0": "La parte riflessa a incidenza normale è il quadrato della differenza dei due indici divisa per la loro somma. Dipende solo dal salto d’indice ed è nulla dove non ce n’è.",
+        "angled": "A incidenza obliqua la parte dipende dalla direzione di vibrazione della luce, s perpendicolare e p parallela al piano d’incidenza; la luce ordinaria prende la media. L’angolo nella seconda sostanza segue dalla legge di Snell; oltre l’angolo limite tutto viene riflesso.",
+        "r_numbers": "Il vetro borosilicato, qui il BOROFLOAT 33 di Schott con 1,4713 a 589 nm, riflette il 3,6 % per faccia nell’aria, lo 0,24 % nell’acqua, quindici volte meno, ancora lo 0,00002 % in un olio alimentare di 1,47 e nulla in un liquido del suo stesso indice. Il vetro da finestra (1,520) riflette lo 0,43 % nell’acqua.",
+        "ray_intro": "Una bacchetta verticale è in sezione un cerchio. Un raggio da un occhio lontano che passa alla distanza b dall’asse incontra la superficie con l’angolo θᵢ, viene rifratto secondo la legge di Snell e lascia la bacchetta dall’altra parte con gli stessi angoli.",
+        "ray": "Entrando, il raggio viene deviato di θᵢ − θₜ, e uscendo di altrettanto. Conta solo m, l’indice del vetro diviso per quello del liquido: con m = 1 passa diritto.",
+        "wall": "Dove il raggio incontra la parete di fondo, a distanza d dietro l’asse, rispetto al punto senza bacchetta: lì le strisce appaiono spostate di Δy. L’occhio nota uno spostamento che, dalla sua distanza E, copre almeno il suo angolo di risoluzione α.",
+        "wall_numbers": "Da 50 cm un occhio di acuità normale distingue un minuto d’arco (Wikipedia, «Visual acuity»): 0,16 mm sulla parete di fondo, 5 cm dietro le bacchette spesse 10 mm. Nell’acqua le strisce dietro una bacchetta di borosilicato sono visibilmente spostate sul 98 % della sua larghezza, nell’olio alimentare solo ai bordi, sul 13 %, nella glicerina sul 17 %, in un liquido del suo stesso indice da nessuna parte.",
+        "lens_intro": "Vicino all’asse la bacchetta è una lente convergente, in sezione una lente sferica; in un liquido più denso diventa divergente (Wikipedia, «Lens»).",
+        "lens": "La lunghezza focale di una lente sferica, misurata dal suo centro (Wikipedia, «Ball lens»), con il rapporto m degli indici per una lente in un liquido. Attraverso il centro della bacchetta le strisce appaiono M volte più larghe, capovolte dove M è negativo.",
+        "lens_numbers": "Una bacchetta di borosilicato ha nell’aria 7,8 mm di lunghezza focale, le strisce capovolte e ridotte a 0,19; nell’acqua 26,6 mm, capovolte e 1,14 volte più larghe. Nel liquido in cui scompare il borosilicato, la bacchetta di vetro da finestra ha 78 mm di lunghezza focale: attraverso di essa le strisce appaiono 2,78 volte più larghe, e la si vede sul 95,0 % della sua larghezza.",
+        "colour_intro": "Ogni indice dipende dal colore. La pagina dà a ogni sostanza i due termini di Cauchy (Wikipedia, «Cauchy's equation»), fatti passare per il suo indice a una riga e per la differenza tra la riga blu F e la riga rossa C, quella che chiede anche il numero di Abbe (Wikipedia, «Abbe number»).",
+        "colour": "L’indice è A più B diviso per il quadrato della lunghezza d’onda. B segue dalla differenza tra blu e rosso, A dall’indice n₀ alla riga λ₀ a cui è dato.",
+        "crossing": "Vetro e liquido hanno lo stesso indice solo alla lunghezza d’onda in cui le loro due curve si incrociano.",
+        "colour_numbers": "Vetro borosilicato: n_d = 1,47140 e n_F − n_C = 0,00714 secondo Schott, numero di Abbe 66; vetro da finestra: 1,520 e 0,00877 (Wikipedia, «Soda–lime glass»). I liquidi disperdono di più i colori: la pagina dà a tutti il numero di Abbe 56, assunto secondo l’acqua con 55,8 (Daimon e Masumura, 2007) e i liquidi a immersione di Cargille con 56,3–57,1. Accordato nel giallo, il liquido ha nel blu 0,0009 più del vetro, nel verde 0,0003 più e nel rosso 0,0004 meno: i bordi restano visibili sul 6,6 % della larghezza nel blu, sullo 0,9 % nel verde, sull’1,2 % nel rosso e sul 17 % nel blu profondo a 436 nm. Un olio alimentare di 1,47 eguaglia il vetro a 451 nm, nel blu; la glicerina in nessun colore visibile."
+      },
+      "computed": {
+        "system": "Qui niente cambia col tempo: la pagina calcola formule chiuse e segue ogni raggio da solo, le stesse nel browser e nel motore. Per l’immagine manda raggio dopo raggio attraverso ogni bacchetta, alla luce bianca in rosso, verde e blu, e dipinge ogni striscia dove il raggio incontra la parete di fondo, scurita di ciò che riflettono le due facce.",
+        "share": "Quanta parte della bacchetta si vede: dall’asse al bordo lo spostamento cresce. La pagina cerca per bisezione la distanza b* in cui raggiunge la soglia dell’occhio; da lì fino al bordo la bacchetta si vede.",
+        "numbers": "Un occhio che allinea due tratti con 0,13′ di precisione (Wikipedia, «Visual acuity») vede la bacchetta di vetro da finestra nel liquido del borosilicato sul 99,4 % della sua larghezza invece del 95,0 %; il borosilicato resta scomparso alla luce gialla.",
+        "left_out": "Tralasciati: le estremità delle bacchette e la luce che le percorre per il lungo; la luce riflessa avanti e indietro dentro la bacchetta; le pareti piane della vasca, che spostano soltanto un fascio parallelo; la prospettiva dell’occhio (i raggi sono presi paralleli); la sfocatura delle strisce; sporco, graffi e bollicine sul vetro; e il fatto che l’indice di un liquido cambia con la temperatura, così che un accordo vale a una sola temperatura."
+      },
+      "sweet": {
+        "trick": "Un corpo trasparente si vede solo al suo confine: lì riflette un po’ di luce e devia il resto, così che ciò che sta dietro appare spostato. Entrambe le cose vengono dal salto dell’indice di rifrazione al confine, non dal vetro stesso. Se il liquido ha l’indice del vetro, non c’è salto: la luce passa come se ci fosse solo liquido. Questo vale esattamente per un solo colore, perché vetro e liquido rifrangono i colori in modo diverso.",
+        "numbers": "Nell’immagine: una faccia di borosilicato riflette il 3,6 % nell’aria, lo 0,24 % nell’acqua, lo 0,00002 % nell’olio alimentare, nulla nel proprio liquido; sull’asse logaritmico la curva lì precipita. Il vetro da finestra scende solo a 1,520."
+      },
+      "symbols": {
+        "R0": "parte riflessa a incidenza normale",
+        "n12": "indici di rifrazione delle due sostanze",
+        "Rsp": "parte riflessa, vibrazione perpendicolare (s) e parallela (p) al piano d’incidenza",
+        "R": "parte riflessa per la luce ordinaria",
+        "theta": "angolo d’incidenza e angolo nella seconda sostanza, dalla normale",
+        "b": "distanza del raggio dall’asse della bacchetta",
+        "r": "raggio della bacchetta",
+        "m": "indice del vetro diviso per quello del liquido",
+        "ngl": "indice del vetro e del liquido",
+        "D": "deviazione del raggio attraverso la bacchetta",
+        "dy": "spostamento delle strisce sulla parete di fondo",
+        "d": "distanza dall’asse della bacchetta alla parete di fondo",
+        "E": "distanza dell’occhio dalla bacchetta",
+        "alpha": "angolo più piccolo che l’occhio distingue",
+        "f": "lunghezza focale della bacchetta, dal suo asse",
+        "M": "quante volte più larghe appaiono le strisce attraverso il centro",
+        "n": "indice di rifrazione alla lunghezza d’onda λ",
+        "lambda": "lunghezza d’onda",
+        "A": "primo termine di Cauchy",
+        "B": "secondo termine di Cauchy",
+        "nFC": "indice alla riga blu F e alla riga rossa C",
+        "n0": "indice con cui è data una sostanza, e la sua riga",
+        "V": "numero di Abbe",
+        "lstar": "lunghezza d’onda a cui vetro e liquido sono uguali",
+        "ABg": "termini di Cauchy del vetro",
+        "ABl": "termini di Cauchy del liquido",
+        "bstar": "distanza da cui lo spostamento raggiunge la soglia",
+        "s": "parte visibile della larghezza"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cloak": {
+          "air": {
+            "title": "Vetro nell’aria: 3,632 % per faccia",
+            "setting": "Le bacchette nell’aria, luce alla riga gialla del sodio (589 nm).",
+            "reads": "Wikipedia: a incidenza normale R₀ = |(n₁ − n₂)/(n₁ + n₂)|²; per un vetro comune (n₂ ≈ 1,5) nell’aria (n₁ = 1) circa il 4 %, l’8 % per le due facce di una lastra. Schott: il BOROFLOAT 33 ha l’indice 1,47133 a 589,3 nm (valori di riferimento). Wikipedia: l’aria ha 1,000293 a 589,29 nm.",
+            "why": "Controlla ciò che riflette una faccia del borosilicato nell’aria, con l’indice misurato da Schott invece della curva della pagina: ((1,47133 − 1,000293)/(1,47133 + 1,000293))² = 0,036320. La curva della pagina sta 6·10⁻⁶ sopra il valore di Schott a 589,3 nm. Ammesso: 10⁻⁴."
+          },
+          "water": {
+            "title": "Vetro nell’acqua: 0,2433 % per faccia",
+            "setting": "Le bacchette nell’acqua (1,333), luce a 589 nm.",
+            "reads": "Wikipedia: R₀ = |(n₁ − n₂)/(n₁ + n₂)|². Schott: il BOROFLOAT 33 ha l’indice 1,47133 a 589,3 nm. Wikipedia: l’acqua ha 1,333 a 589,29 nm.",
+            "why": "Controlla il salto tra vetro e acqua: ((1,47133 − 1,333)/(1,47133 + 1,333))² = 0,0024332, quindici volte meno che nell’aria. I 6·10⁻⁶ della pagina sono 4·10⁻⁵ di questo salto, il doppio in R₀. Ammesso: 2·10⁻⁴."
+          },
+          "lens": {
+            "title": "La bacchetta nell’acqua: f = 26,59 mm",
+            "setting": "Una bacchetta di borosilicato spessa 10 mm nell’acqua; luce a 589 nm.",
+            "reads": "Wikipedia: una lente sferica di diametro D e indice n ha la lunghezza focale effettiva EFL = nD/(4(n − 1)) e la lunghezza focale posteriore BFL = EFL − D/2, dunque misurata dal suo centro. Wikipedia: in un mezzo di indice più alto il comportamento di una lente si inverte.",
+            "why": "Controlla la bacchetta come lente vicino al suo asse: n = 1,47133/1,333 = 1,10377, EFL = 1,10377 · 10 mm/(4 · 0,10377) = 26,59 mm. La pagina calcola con il proprio indice, scostato di 6·10⁻⁵ del salto da 1. Ammesso: 2·10⁻⁴.",
+            "step": "La fonte dà la sfera nell’aria. In una sezione per l’asse, un raggio nella bacchetta segue lo stesso cerchio che in una sfera per il suo centro, e in un liquido nella rifrazione conta solo il rapporto degli indici: n_g/n_w prende il posto di n."
+          },
+          "cauchy": {
+            "title": "Blu profondo, 435,8 nm: 1,48026 per 1,48015",
+            "setting": "Luce di un colore, 435,8 nm, la lunghezza d’onda più corta della tabella di Schott.",
+            "reads": "Schott: il BOROFLOAT 33 ha l’indice 1,48015 a 435,8 nm, n_d (587,6 nm) = 1,47140 e n_F − n_C = 71,4·10⁻⁴ (valori di riferimento). Wikipedia: di solito bastano due termini, n(λ) = A + B/λ². Wikipedia: il numero di Abbe è (n_d − 1)/(n_F − n_C) con le righe F, d e C.",
+            "why": "Controlla i colori della pagina su un valore misurato che non usa: due termini fatti passare per n_d e n_F − n_C danno 1,48026, Schott misura 1,48015. Sui sei valori di Schott i due termini si scostano al massimo di 1,06·10⁻⁴, qui. Ammesso: 10⁻⁴ relativo."
+          },
+          "christiansen": {
+            "title": "L’olio alimentare eguaglia il vetro a 451,0 nm",
+            "setting": "Olio alimentare (1,47 a 589 nm, numero di Abbe 56) e vetro borosilicato.",
+            "reads": "Wikipedia: il liquido è scelto in modo che le curve di dispersione coincidano a una lunghezza d’onda; a essa la cella si comporta come un disco omogeneo. Wikipedia: n(λ) = A + B/λ². Wikipedia: l’olio vegetale ha 1,47. Schott: n_d = 1,47140, n_F − n_C = 71,4·10⁻⁴.",
+            "why": "Controlla a quale colore vetro e olio sono uguali: A_g = 1,46057 e B_g = 0,0037389 µm² per il vetro, A_l = 1,45734 e B_l = 0,0043950 µm² per l’olio; le curve si incrociano a 451,0 nm. Ammesso: 10⁻⁹.",
+            "step": "Nessuna fonte dà l’incrocio come formula: uguagliando i due indici nella forma A + B/λ² si ottiene 1/λ² = (A_l − A_g)/(B_g − B_l). B segue per ogni sostanza da n_F − n_C, per l’olio dal suo numero di Abbe assunto di 56, come (n_D − 1)/56."
+          },
+          "vanish": {
+            "title": "Nel proprio liquido: niente da vedere",
+            "setting": "Un liquido con l’indice del borosilicato a 589 nm, 1,47134.",
+            "reads": "Wikipedia: quando due sostanze dello stesso indice sono a contatto, la luce passa dall’una all’altra senza riflessione né rifrazione; in un esperimento casalingo diffuso una bacchetta di vetro diventa quasi invisibile in un liquido limpido di indice accordato. Wikipedia: R₀ = |(n₁ − n₂)/(n₁ + n₂)|².",
+            "why": "Controlla che senza salto d’indice nessuna striscia sia spostata: la bacchetta si vede sullo 0 % della sua larghezza e non riflette nulla. Ammesso: 10⁻¹²."
+          }
+        }
+      },
+      "symbols": {
+        "cloak_R0": "parte riflessa per faccia, incidenza normale",
+        "cloak_ng": "indice di rifrazione del vetro",
+        "cloak_na": "indice di rifrazione dell’aria",
+        "cloak_nw": "indice di rifrazione dell’acqua",
+        "cloak_EFL": "lunghezza focale, dal centro",
+        "cloak_Drod": "diametro della bacchetta",
+        "cloak_nrel": "indice del vetro diviso per quello dell’acqua",
+        "cloak_n": "indice di rifrazione alla lunghezza d’onda λ",
+        "cloak_lambda": "lunghezza d’onda",
+        "cloak_A": "primo termine di Cauchy",
+        "cloak_B": "secondo termine di Cauchy",
+        "cloak_nFC": "indice alla riga blu F e alla riga rossa C",
+        "cloak_nd": "indice alla riga gialla d",
+        "cloak_ABg": "termini di Cauchy del vetro",
+        "cloak_ABl": "termini di Cauchy dell’olio",
+        "cloak_nD": "indice dell’olio alla riga D del sodio",
+        "cloak_V": "numero di Abbe dell’olio",
+        "cloak_nl": "indice di rifrazione del liquido",
+        "cloak_D": "deviazione di un raggio"
+      }
+    }
+  }
+}

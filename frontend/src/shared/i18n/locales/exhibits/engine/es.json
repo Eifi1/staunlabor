@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "engine": {
+      "at": {
+        "cylinder": "Un cilindro de un motor de gasolina, cortado: un pistón, dos válvulas, una bujía. Una biela une el pistón al cigüeñal, que convierte el sube y baja en un giro.",
+        "strokes": "Dos vueltas, cuatro tiempos. El pistón aspira aire y gasolina, los comprime, la chispa los enciende, el gas caliente empuja el pistón hacia abajo y en la carrera siguiente sale por el escape.",
+        "wheel": "Así que solo se empuja en uno de cada cuatro tiempos. Para comprimir, el cigüeñal incluso tiene que poner algo de su parte. Lo saca del volante, un disco pesado en su eje."
+      },
+      "view_scene": "Cilindro, pistón, cigüeñal y volante, junto a ellos el tiempo y el ciclo de presión y volumen",
+      "view_chart": "El par en el cigüeñal durante dos vueltas",
+      "view_trick": "Cuánto calor se convierte en trabajo: en el modelo y en los coches de la calle",
+      "play": {
+        "title": "Girar el cigüeñal",
+        "hint": "Deje el motor en marcha o gire el cigüeñal a mano. Después haga el volante cada vez más ligero.",
+        "cylinders": "Cilindros",
+        "caption": "A la izquierda, un cilindro, muy ralentizado, con el volante reducido. A la derecha, la presión según el volumen: el área del ciclo es el trabajo de una ronda y el círculo es el gas en este momento. Con más cilindros, todos hacen lo mismo, uno tras otro.",
+        "crank": "Cigüeñal",
+        "crank_hint": "Gírelo a mano: 720° son dos vueltas, cada 180° un tiempo. El motor se detiene mientras tanto.",
+        "ratio": "Compresión",
+        "ratio_hint": "Cuántas veces más pequeño hace el pistón el espacio. Los turismos de gasolina suelen estar entre las marcas, de 8 a 12.",
+        "wheel": "Volante",
+        "wheel_hint": "Su masa, un disco de 30 cm de diámetro. Con 1 kg y compresión de diez, el motor se para con hasta cuatro cilindros.",
+        "share_tile": "Calor que se vuelve trabajo",
+        "spent_tile": "Gas al abrirse la válvula",
+        "push_tile": "El empuje da",
+        "take_tile": "La compresión toma",
+        "mean_tile": "Par medio",
+        "most_tile": "Par máximo",
+        "swing_tile": "El volante toma y devuelve",
+        "stored_tile": "En el volante a 1000 rpm",
+        "status": {
+          "heat": "De {{heat}} J de calor por cilindro y ronda, en el modelo {{work}} J se vuelven trabajo y {{lost}} J salen con los gases de escape.",
+          "turns": "A 1000 vueltas por minuto, la velocidad oscila entre {{slowest}} y {{fastest}}.",
+          "stops": "El motor se para: el volante es demasiado ligero para llevar el cigüeñal hasta el próximo empuje. Si funcionara:"
+        }
+      },
+      "scene": {
+        "draw": "Admisión",
+        "squeeze": "Compresión",
+        "push": "Empuje",
+        "blow": "Escape",
+        "axis_pressure": "Presión en bar",
+        "axis_volume": "Volumen en L"
+      },
+      "chart": {
+        "caption": "Con cuánto giran el cigüeñal todos los cilindros juntos, durante dos vueltas. Por encima de la línea de cero empujan; por debajo, la compresión frena. A trazos: la media, que es lo que entrega el motor. Lo que sobra por encima lo toma el volante; lo que falta por debajo, lo devuelve.",
+        "axis_torque": "Par en N·m",
+        "axis_angle": "Ángulo del cigüeñal"
+      },
+      "trick": {
+        "five": "Modelo, compresión 5: {{least}} % trabajo",
+        "ten": "Modelo, compresión 10: {{least}} % trabajo",
+        "burnt": "Compresión 10, γ = 1,3 (gas quemado): {{least}} % trabajo",
+        "road": "La mayoría de los coches: del {{least}} al {{most}} % trabajo",
+        "caption": "Cada barra es todo el calor de la gasolina. Intenso: lo que mueve el cigüeñal. Pálido: lo que se queda en calor."
+      },
+      "sweet": {
+        "trick": "Porque el gas no tiene sitio suficiente para enfriarse. Empuja el pistón y así se enfría, pero solo hasta donde el cilindro lo deja expandirse. Con compresión de diez, su temperatura baja en el modelo de 1596 a 471 °C. Entonces el pistón está abajo, la válvula se abre y lo que aún está caliente sale: 205 de 516 J.",
+        "squeeze": "Quien comprime más da luego al gas más recorrido para enfriarse: con 5, el 47 % del calor se vuelve trabajo; con 10, el 60 %. En el modelo, la cantidad de gasolina quemada no cambia esta parte.",
+        "real": "Un motor real se queda por debajo. El gas quemado caliente se enfría menos al expandirse que el aire del modelo; con su valor quedaría el 50 %. Además calienta las paredes, la combustión tarda y los pistones y cojinetes rozan. La mayoría de los coches llega del 20 al 40 %, así que la mayor parte de la gasolina calienta el escape y el radiador."
+      },
+      "model": {
+        "intro": "El modelo es el ciclo Otto ideal: en el cilindro hay aire en lugar de la mezcla con gasolina. Al comprimirse y expandirse no intercambia calor; el calor de la gasolina llega de golpe con el pistón arriba, y con el pistón abajo se abre la válvula.",
+        "gas": "Al comprimirse, el aire se calienta (T₂), la gasolina lo calienta más (T₃) y al expandirse se enfría por el mismo factor por el que antes se calentó (T₄).",
+        "gas_numbers": "Con compresión de diez: aspirado a 27 °C, comprimido 480 °C, quemado 1596 °C y 62 bar, al final del empuje 471 °C. En kelvin queda el 40 % de la temperatura máxima. Un cilindro lleno de mezcla de gasolina se calentaría mucho más.",
+        "share": "El rendimiento: lo que se vuelve trabajo, dividido por el calor. Se pierde lo que el gas aún tiene por encima del aire exterior al abrirse la válvula. El calor mismo se cancela y solo queda la compresión.",
+        "share_numbers": "Con compresión de diez, 516 J de calor dan 311 J de trabajo, es decir, el 60 %, y 205 J salen.",
+        "carnot": "Entre 1596 y 27 °C, una máquina podría alcanzar según Carnot como mucho el 84 %. El ciclo Otto queda por debajo: toma el calor mientras el gas apenas se está calentando, no todo a 1596 °C, y lo cede mientras aún está caliente, no todo a 27 °C.",
+        "crank_intro": "De la presión al giro: el pistón cuelga de la biela y el cigüeñal. Tras un cuarto de vuelta ya ha bajado 49,5 de 86 mm, más de la mitad, porque la biela está entonces inclinada.",
+        "crank": "A qué distancia está el pistón de su punto más alto cuando el cigüeñal ha girado un ángulo θ.",
+        "torque": "El par de un cilindro: la presión del gas por encima de la del aire bajo el pistón, por el área del pistón, por su recorrido según el ángulo. Mientras se comprime el gas, el recorrido es negativo y el par frena.",
+        "torque_numbers": "El empuje da al cigüeñal 470 J, y la compresión le quita algo más de un tercio, 160 J. De media quedan 25 N·m. Entretanto, el par de un cilindro oscila entre 444 y −172 N·m.",
+        "wheel_intro": "Lo que mueve el motor toma en el modelo siempre lo mismo, la media. La diferencia entra en el volante y vuelve a salir: con un cilindro, 403 J por ronda. Seis cilindros encienden cada 120° en vez de cada 720°, y son 175 J.",
+        "wheel": "Cuánto oscila la velocidad: la energía que el volante toma y devuelve, dividida por su momento de inercia y la velocidad angular media. Un volante pesado oscila menos.",
+        "wheel_numbers": "Con un cilindro, un volante de 10 kg y 1000 vueltas por minuto, la velocidad oscila entre 837 y 1163; con seis cilindros, entre 929 y 1071. Aquí el volante lo lleva todo solo; el cigüeñal, los pistones y un coche en marcha ayudarían.",
+        "knock": "¿Por qué no comprimir entonces 16 veces? Al comprimirse, la mezcla se calienta tanto que, tras la chispa, la parte a la que aún no ha llegado la llama puede explotar por sí sola: el motor pica, y eso puede dañarlo. El modelo no sabe nada de ello. El motor diésel lo convierte en su método: comprime solo aire, con más fuerza, e inyecta el combustible en el calor. Cómo el aire enciende solo por presión lo muestra «Fuego a partir del aire»."
+      },
+      "computed": {
+        "intro": "La presión, la temperatura y el trabajo están en fórmulas cerradas para cada ángulo del cigüeñal; aquí no se calcula nada en pequeños pasos de tiempo. También el trabajo que un cilindro ha dado desde el inicio de la ronda sale directamente de la presión y el volumen.",
+        "speed": "La velocidad sale de la energía: lo que los cilindros dan por encima de la media acelera el volante, lo que falta lo frena.",
+        "steps": "La reserva del volante se lee en cada grado del cigüeñal. El punto medio entre la velocidad más rápida y la más lenta es siempre 1000. Si para ello la más lenta tuviera que ser cero o menos, el motor se para.",
+        "assumed": "Las medidas son supuestas: diámetro y carrera de 86 mm, es decir, medio litro por cilindro, una biela de 145 mm, un volante de 30 cm. El aire a 1 bar y 27 °C y los 800 kJ de calor por kilogramo de aire vienen de un problema de libro, con el que comparan los ejemplos. Un cilindro del todo lleno de mezcla de gasolina recibiría de tres a cuatro veces más calor, y la presión y el par serían mucho mayores; la parte que en el modelo se convierte en trabajo no cambia.",
+        "left_out": "Se deja fuera: el rozamiento, el calor a las paredes, una llama que tarda, válvulas que abren antes, la mariposa, la inercia de los pistones y el picado. Por eso el motor del modelo derrocha menos que uno real de su clase."
+      },
+      "symbols": {
+        "T1": "temperatura del aire aspirado",
+        "T2": "temperatura tras la compresión",
+        "T3": "temperatura tras la combustión",
+        "T4": "temperatura al abrirse la válvula",
+        "r": "compresión: volumen máximo entre mínimo",
+        "gamma": "coeficiente adiabático, 1,4 para el aire",
+        "q": "calor por kilogramo de aire",
+        "cv": "capacidad calorífica del aire a volumen constante",
+        "eta": "rendimiento: parte del calor que se vuelve trabajo",
+        "Tall": "las cuatro temperaturas de arriba",
+        "x": "recorrido del pistón desde arriba",
+        "R": "radio de la manivela, media carrera",
+        "l": "longitud de la biela",
+        "theta": "ángulo del cigüeñal, cero arriba",
+        "M": "par de un cilindro",
+        "p": "presión del gas",
+        "p0": "presión del aire bajo el pistón, 1 bar",
+        "A": "área del pistón",
+        "ends": "velocidad angular máxima y mínima",
+        "mean": "su punto medio, a 1000 vueltas por minuto",
+        "dE": "energía que el volante toma y devuelve",
+        "J": "momento de inercia del volante",
+        "omega": "velocidad angular del cigüeñal",
+        "slowest": "velocidad angular mínima de la ronda",
+        "E": "lo que el volante ha ganado desde el inicio de la ronda",
+        "Emin": "su valor mínimo en la ronda",
+        "Mn": "par de todos los cilindros juntos",
+        "Mmean": "su media en la ronda"
+      }
+    },
+    "checks": {
+      "cases": {
+        "engine": {
+          "six": {
+            "title": "Compresión de seis: 51 %",
+            "setting": "Un motor que comprime el gas a una sexta parte.",
+            "reads": "Demuestre que para r = 6 y γ = 1,4, el valor del aire, el rendimiento es del 51 %.",
+            "why": "Comprueba el rendimiento con el problema de un libro. A mano: 6 elevado a −0,4 es 0,488; quedan 0,512."
+          },
+          "spent": {
+            "title": "El gas de escape aún está a 786 K",
+            "setting": "Compresión de ocho, el cigüeñal al final del empuje.",
+            "reads": "Un motor Otto ideal comprime ocho veces, aspira aire a 300 K y recibe 800 kJ por cada kilogramo. ¿A qué temperatura está el aire al abrirse la válvula?",
+            "why": "Comprueba la temperatura que causa la pérdida con un ejemplo resuelto. A mano: 689 K tras la compresión, 1805 K tras la combustión, dividido por 2,30."
+          },
+          "net": {
+            "title": "Un kilogramo de aire da 451,5 kJ",
+            "setting": "Compresión de ocho, 800 kJ de calor por kilogramo de aire.",
+            "reads": "¿Qué trabajo da el motor Otto ideal en una ronda por cada kilogramo de aire?",
+            "why": "Comprueba el trabajo con el mismo problema. A mano: el 56,47 % de 800 kJ son 451,8 kJ; la fuente calcula con temperaturas redondeadas."
+          },
+          "rod": {
+            "title": "Un cuarto de vuelta: 49,52 mm",
+            "setting": "El cigüeñal 90° después del punto más alto.",
+            "reads": "Manivela, biela y eje del cilindro forman un triángulo. ¿Dónde está el pistón cuando la manivela está de través?",
+            "why": "Comprueba el movimiento del pistón. A mano, por Pitágoras: 188 mm menos la raíz de 145² − 43², es decir, menos 138,48 mm."
+          },
+          "torque": {
+            "title": "Cuatro cilindros: 98,9 N·m de media",
+            "setting": "Cuatro cilindros de medio litro, compresión de diez.",
+            "reads": "El trabajo de una ronda y la cilindrada dan una presión media, y esta el par. ¿Da lo mismo la curva de la página, promediada grado a grado?",
+            "why": "Comprueba la curva del par con una fórmula que solo conoce trabajo y cilindrada. A mano: 6,22 bar sobre 1,998 litros, cada dos vueltas."
+          },
+          "wheel": {
+            "title": "El volante guarda 617 J",
+            "setting": "Un disco de 10 kg y 30 cm de diámetro a 1000 vueltas por minuto.",
+            "reads": "¿Cuánta energía hay en un disco macizo que gira?",
+            "why": "Comprueba la reserva del volante. A mano: un medio por 0,1125 kg·m² por 104,72² por segundo cuadrado."
+          }
+        }
+      },
+      "symbols": {
+        "engine_eta": "rendimiento: parte del calor que se vuelve trabajo",
+        "engine_r": "compresión: volumen máximo entre mínimo",
+        "engine_gamma": "coeficiente adiabático, 1,4 para el aire",
+        "engine_T1": "temperatura del aire aspirado",
+        "engine_T4": "temperatura al abrirse la válvula",
+        "engine_q": "calor por kilogramo de aire",
+        "engine_cv": "capacidad calorífica del aire a volumen constante",
+        "engine_x": "recorrido del pistón desde arriba",
+        "engine_R": "radio de la manivela, media carrera",
+        "engine_l": "longitud de la biela",
+        "engine_J": "momento de inercia del volante",
+        "engine_w": "trabajo por kilogramo de aire",
+        "engine_M": "par medio",
+        "engine_pm": "presión media: trabajo de una ronda entre la cilindrada",
+        "engine_Vd": "cilindrada de todos los cilindros",
+        "engine_i": "empujes por vuelta y cilindro: medio",
+        "engine_E": "energía del volante",
+        "engine_omega": "velocidad angular a 1000 vueltas por minuto",
+        "engine_m": "masa del volante",
+        "engine_Rw": "su radio, 0,15 m"
+      }
+    }
+  }
+}

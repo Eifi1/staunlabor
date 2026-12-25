@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "regression": {
+      "view_crowd": "Zwei Tests nebeneinander: Jeder Punkt ist eine Person, Linien verbinden die Ergebnisse der Besten und der Schlechtesten",
+      "view_change": "Balken: um wie viele Punkte sich die Besten und die Schlechtesten verändert haben",
+      "view_back": "Links die Besten des ersten Tests, rechts die Besten des zweiten, je mit ihren Mittelwerten in beiden Tests",
+      "view_galton": "Galtons Tabelle: die Grösse der Kinder über der mittleren Grösse ihrer Eltern, mit zwei Geraden",
+      "at": {
+        "test": "Hundert Leute machen einen Test. Die zehn Besten werden gelobt, die zehn Schlechtesten getadelt. Dann machen alle noch einmal einen gleich schweren Test.",
+        "do": "Drücken Sie auf «Zweiter Test» und verfolgen Sie die Linien. Am Anfang ist eingestellt, dass die Worte gar nichts bewirken. Trotzdem sieht es aus, als hätte das Lob geschadet und der Tadel geholfen.",
+        "instructor": "Dem Psychologen Daniel Kahneman widersprach einst ein erfahrener Fluglehrer: Gelobte Flugschüler flögen das Manöver beim nächsten Mal in der Regel schlechter, angeschriene besser. Die Beobachtung war richtig, der Schluss daraus nicht."
+      },
+      "play": {
+        "title": "Loben, tadeln, noch einmal testen",
+        "hint": "Jede Punktzahl ist in diesem Modell Können und Glück. Das Können bleibt, das Glück wird für jeden Test neu ausgelost.",
+        "people": "Leute",
+        "share": "Beste und Schlechteste",
+        "spoken": "Angesprochen werden",
+        "spoken_all": "alle davon",
+        "spoken_half": "die Hälfte, nach Los",
+        "test": "Zweiter Test",
+        "new": "Neue Leute",
+        "points": "Punkte",
+        "skill": "Anteil des Könnens",
+        "skill_hint": "0: alles Glück. 100: alles Können, dann wiederholt sich jedes Ergebnis genau.",
+        "praise": "Wirkung des Lobs",
+        "praise_hint": "So viele Punkte bringt das Lob im zweiten Test wirklich. Bei 0 bewirkt es nichts.",
+        "blame": "Wirkung des Tadels",
+        "blame_hint": "Stellen Sie ihn bei 50 % Können ruhig auf −3: Der Tadel schadet, und die Getadelten werden meist trotzdem besser.",
+        "best_tile": "Die Besten: Änderung",
+        "worst_tile": "Die Schlechtesten: Änderung",
+        "from_to": "von {{from}} auf {{to}} Punkte",
+        "foreseen_tile": "Zu erwarten im zweiten Test",
+        "foreseen_note": "nach {{from}} Punkten, ohne Worte",
+        "less_tile": "Nächstes Mal schlechter",
+        "less_note": "wer {{from}} Punkte hatte, ohne Worte",
+        "spread_first": "Streuung im ersten Test",
+        "spread_second": "Streuung im zweiten Test",
+        "legend_best": "die Besten",
+        "legend_worst": "die Schlechtesten",
+        "legend_left": "gepunktet: nicht angesprochen",
+        "caption": "Jeder Punkt ist eine Person. Die dicken Linien sind die Mittelwerte der beiden Gruppen, die gestrichelte ist die Mitte bei 50 Punkten.",
+        "caption_change": "Die Änderung in Punkten. Der gestrichelte Strich zeigt, was in einer sehr grossen Menge ohne jedes Wort zu erwarten ist.",
+        "status": {
+          "first": "Erster Test: Die {{n}} Besten liegen im Mittel bei {{best}} Punkten, die {{n}} Schlechtesten bei {{worst}}.",
+          "second": "Die {{n}} Besten: im Mittel {{best}} Punkte gegenüber dem ersten Test, {{down}} von ihnen schlechter. Die {{n}} Schlechtesten: im Mittel {{worst}} Punkte, {{up}} von ihnen besser.",
+          "nothing": "Die Worte haben dabei nichts bewirkt.",
+          "words": "Die eingestellte Wirkung auf die Angesprochenen: Lob {{praise}}, Tadel {{blame}} Punkte.",
+          "lot": "Angesprochene gegen nicht Angesprochene im zweiten Test: bei den Besten {{praise}}, bei den Schlechtesten {{blame}} Punkte. Der Zufall allein macht hier in etwa zwei von drei Fällen bis zu {{doubt}} Punkte aus."
+        }
+      },
+      "chart": {
+        "first": "1. Test",
+        "second": "2. Test",
+        "praised": "Die Besten, gelobt",
+        "best_left": "Die Besten, nicht angesprochen",
+        "scolded": "Die Schlechtesten, getadelt",
+        "worst_left": "Die Schlechtesten, nicht angesprochen",
+        "by_first": "Beste des 1. Tests",
+        "by_second": "Beste des 2. Tests",
+        "children": "Kinder, cm",
+        "parents": "beide Eltern im Mittel, cm"
+      },
+      "model": {
+        "intro": "Wer im ersten Test ganz vorne liegt, kann etwas, und er hatte meist auch Glück. Das Können nimmt er in den zweiten Test mit, das Glück nicht. Darum fallen die Besten im Mittel zurück, und die Schlechtesten, die meist auch Pech hatten, holen auf.",
+        "scores": "Beide Punktzahlen haben das Können gemeinsam, das Glück ist jedes Mal ein anderes. Die Mitte ist 50, die Streuung 10; beides hat diese Seite gewählt.",
+        "foreseen": "Vom Abstand zur Mitte bleibt im Mittel der Anteil r. Dieser Anteil ist zugleich die Korrelation der beiden Tests.",
+        "foreseen_numbers": "Bei r = 0.5 sind nach 70 Punkten 60 zu erwarten und nach 30 Punkten 40. Einzelne landen weit daneben, das gilt nur im Mittel.",
+        "group": "So weit liegt das beste Zehntel einer sehr grossen Menge vor der Mitte, gemessen in Streuungen, und so weit fällt es zurück. Die Schlechtesten steigen um gleich viel.",
+        "group_numbers": "Für das beste Zehntel sind das 17.5 Punkte Vorsprung. Bei r = 0.5 geht die Hälfte davon verloren, rund 8.8 Punkte.",
+        "less": "Die Wahrscheinlichkeit, nach x Punkten beim nächsten Mal schlechter zu sein, solange nicht alles Können ist.",
+        "less_numbers": "Bei r = 0.5 geht es nach 60 Punkten in 72 von 100 Fällen abwärts, nach 70 Punkten in 88. Je besser der Tag, desto sicherer folgt ein weniger guter.",
+        "spread": "Die Menge rückt dabei nicht zusammen: Der zweite Test streut so breit wie der erste. Andere, die diesmal Glück hatten, stehen jetzt vorne."
+      },
+      "computed": {
+        "drawn": "Können und Glück jeder Person kommen aus einem Zufallsgenerator, der aus derselben Startzahl immer dieselben Leute macht. Darum bleiben es dieselben, wenn Sie einen Regler bewegen.",
+        "doubt": "So stark unterscheiden sich die beiden Hälften einer Gruppe im zweiten Test durch das Los allein: in etwa zwei von drei Fällen um höchstens d.",
+        "table": "Für Galtons Tabelle rechnet die Seite die Gerade der kleinsten Quadrate über alle 928 Kinder. Seine Randfelder «darüber» und «darunter» setzt sie einen Schritt neben das letzte Feld; das ist unsere Wahl.",
+        "left_out": "Weggelassen ist alles, was sich zwischen zwei Tests sonst noch ändert: Übung, Müdigkeit, Ehrgeiz. Wie Lob und Tadel auf Menschen wirklich wirken, sagt dieses Modell nicht."
+      },
+      "symbols": {
+        "X": "Punktzahl im ersten und im zweiten Test",
+        "S": "Können, in Streuungen",
+        "U": "Glück im ersten und im zweiten Test, in Streuungen",
+        "r": "Anteil des Könnens an der Varianz, von 0 bis 1",
+        "E": "mittlere zweite Punktzahl aller, die zuerst x hatten",
+        "x": "Punktzahl im ersten Test",
+        "i": "Vorsprung der Ausgewählten vor der Mitte, in Streuungen",
+        "p": "Anteil der Ausgewählten, zum Beispiel 0.1",
+        "alpha": "Schwelle, über der die Ausgewählten liegen, in Streuungen",
+        "phi": "Höhe der normierten Glockenkurve",
+        "delta": "mittlere Änderung der Besten, in Punkten",
+        "P": "Wahrscheinlichkeit",
+        "Phi": "Fläche unter der normierten Glockenkurve bis zu dieser Stelle",
+        "d": "Streuung des Unterschieds der beiden Hälften, in Punkten",
+        "n": "Zahl der Angesprochenen und der nicht Angesprochenen"
+      },
+      "sweet": {
+        "trick": "Gelobt wird nach einem guten Tag, getadelt nach einem schlechten. Beides sind Augenblicke, nach denen es im Mittel von allein zur Mitte geht. In 1000 ausgelosten Mengen wie der am Anfang wurden 998-mal die Besten im Mittel schlechter und die Schlechtesten besser. Und selbst wenn der Tadel jeden 3 Punkte kostet, standen die Getadelten in 983 von 1000 Mengen nachher besser da.",
+        "back": "Dass es keine Ursache braucht, zeigt der Blick zurück. Wählt man die Besten nach dem zweiten Test aus, waren sie im ersten weniger gut: 61.6 statt 67.1 Punkte. Ein Lob nach dem ersten Test kann daran nicht schuld sein.",
+        "caption_back": "Dieselben hundert Leute, zweimal ausgewählt. Der gefüllte Kreis ist der Test, nach dem ausgewählt wurde; die gestrichelte Linie ist die Mitte bei 50.",
+        "lot": "Was ein Wort wirklich bewirkt, zeigt erst der Vergleich: Das Los teilt die Gruppe, eine Hälfte wird angesprochen, die andere nicht. Zur Mitte rücken beide, der Unterschied zwischen ihnen stammt vom Wort, bis auf den Zufall. Aus demselben Grund braucht jede Prüfung einer Behandlung eine Vergleichsgruppe.",
+        "galton": "Beschrieben hat das Francis Galton an Körpergrössen. 1886 veröffentlichte er eine Tabelle von 928 erwachsenen Kindern und ihren Eltern; die Grössen der Frauen rechnete er mit dem Faktor 1.08 auf Männergrösse um. Eltern, die im Mittel 181.6 cm massen, hatten Kinder von im Mittel 178.1 cm; bei Eltern von 163.8 cm waren die Kinder 166.0 cm gross. Die Mitte lag bei 173.4 cm, und vom Abstand der Eltern blieben den Kindern etwa zwei Drittel. Galton nannte das «regression».",
+        "caption_galton": "Jeder Kreis steht für alle Kinder gleich grosser Eltern, grössere Kreise für mehr Kinder. Ausgezogen die Gerade durch alle Kinder, gestrichelt: Kinder so gross wie ihre Eltern.",
+        "heights": "Körpergrössen sind kein Test, und Glück heisst hier: alles, was die Grösse der Eltern nicht verrät. Trotzdem werden die Menschen nicht alle gleich gross. Auch rückwärts gilt es: Die Eltern sehr grosser Kinder sind im Mittel weniger gross als diese."
+      }
+    },
+    "checks": {
+      "cases": {
+        "regression": {
+          "tenth_back": {
+            "title": "Ein Zehntel zurück: aus 100 werden 98",
+            "setting": "Anteil des Könnens 90 %. Gerechnet wird mit der Mitte 80 aus der Quelle, die Seite hat 50.",
+            "reads": "Wer 20 Punkte über der Mitte liegt, behält neun Zehntel dieses Abstands.",
+            "why": "Prüft den Kern des Modells: Der Abstand zur Mitte schrumpft, die Mitte bleibt."
+          },
+          "guessing": {
+            "title": "Alle raten nur: Die Besten landen in der Mitte",
+            "setting": "1000 Leute, Anteil des Könnens 0 %, ausgewählt wird das beste Zehntel.",
+            "reads": "Ohne Können sagt der erste Test nichts über den zweiten: Zu erwarten ist die Mitte.",
+            "why": "Prüft die ausgeloste Menge am einen Ende des Reglers. Hundert zufällige Punktzahlen treffen die 50 nicht genau, darum ist etwas Abweichung erlaubt."
+          },
+          "best_tenth": {
+            "title": "Das beste Zehntel liegt bei 67.55 Punkten",
+            "setting": "Die Anfangswerte der Seite, gerechnet für eine sehr grosse Menge.",
+            "reads": "Der Mittelwert einer Glockenkurve, von der nur das oberste Zehntel übrig ist.",
+            "why": "Prüft, wie weit vorne die Besten im ersten Test liegen. Davon hängt ab, wie weit sie zurückfallen."
+          },
+          "fifty": {
+            "title": "Fünfzig von tausend: 10.3 Punkte ohne jedes Zutun",
+            "setting": "1000 Leute, Anteil des Könnens 50 %, ausgewählt werden die untersten 5 %. Die Worte wirken nicht.",
+            "reads": "Die Hälfte des Abstands, den die untersten fünf Prozent zur Mitte haben.",
+            "why": "Prüft die ausgeloste Menge am Beispiel der Quelle: Eine Gruppe wird besser, obwohl die Behandlung nichts taugt. Fünfzig Leute streuen, darum ist viel Abweichung erlaubt.",
+            "step": "Die Quelle nennt nur die Richtung. Die Zahl folgt aus zwei ihrer Sätze: wie weit das äusserste Zwanzigstel einer Glockenkurve von der Mitte liegt, und dass davon der Anteil r bleibt."
+          },
+          "children": {
+            "title": "Galtons Kinder: zwei Drittel",
+            "setting": "Der Anteil des Könnens steht auf zwei Dritteln, damit die Menge so weit zurückfällt wie Galtons Kinder. Gerechnet wird mit seiner Tabelle.",
+            "reads": "Die Steigung der Geraden durch die Grössen von 928 Kindern über der mittleren Grösse ihrer Eltern.",
+            "why": "Prüft die abgeschriebene Tabelle und die Gerade. Galton las seinen Bruch an geglätteten Zahlen ab, darum trifft ihn die Rechnung nicht genau."
+          },
+          "parents": {
+            "title": "Und rückwärts gelesen: ein Drittel",
+            "setting": "Der Anteil des Könnens steht auf einem Drittel. Gerechnet wird mit Galtons Tabelle.",
+            "reads": "Dieselbe Tabelle von der anderen Seite: die Eltern über der Grösse ihrer Kinder.",
+            "why": "Prüft, dass der Rückfall in beide Richtungen geht: Auch die Eltern grosser Kinder sind im Mittel weniger gross als diese."
+          }
+        }
+      },
+      "symbols": {
+        "regression_E": "zu erwartende Punktzahl im zweiten Test",
+        "regression_m": "Mitte aller Punktzahlen",
+        "regression_r": "Anteil des Könnens",
+        "regression_x": "Punktzahl im ersten Test",
+        "regression_M": "Mittelwert des besten Zehntels",
+        "regression_sigma": "Streuung der Punktzahlen",
+        "regression_phi": "Höhe der normierten Glockenkurve",
+        "regression_alpha": "Schwelle: So viele Streuungen über der Mitte beginnen die Ausgewählten",
+        "regression_p": "Anteil der Ausgewählten",
+        "regression_delta": "mittlere Änderung vom ersten zum zweiten Test",
+        "regression_b": "Steigung: Zentimeter beim Kind je Zentimeter bei den Eltern",
+        "regression_bp": "Steigung: Zentimeter bei den Eltern je Zentimeter beim Kind",
+        "regression_n": "Zahl der Kinder in einem Feld der Tabelle",
+        "regression_e": "mittlere Grösse der beiden Eltern",
+        "regression_k": "Grösse des erwachsenen Kindes",
+        "regression_bar": "Mittelwerte über alle Kinder"
+      }
+    }
+  }
+}

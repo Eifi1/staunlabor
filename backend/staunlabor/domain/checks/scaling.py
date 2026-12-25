@@ -17,7 +17,7 @@ browser check) were read as their abstracts only, through Europe PMC.
 
 What is measured is the engine's :mod:`~staunlabor.domain.experiments.body_scaling`,
 the numbers the page shows through its port (``simulate/scaling.ts``, held to
-the engine by ``engine-cases.json``). The expected values are the sources'
+the engine by ``simulate/cases``). The expected values are the sources'
 numbers and formulas worked by hand, the mouse written out again.
 """
 

@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "countercurrent": {
+      "at": {
+        "duck": "Eine Ente steht auf dem Eis. Ihr Körper ist 40 °C warm, ihre Füsse sind nackt. Trotzdem brauchen sie Blut, und das kommt warm aus dem Körper.",
+        "vein": "Hier sehen Sie in ihr Bein: Eine Arterie bringt das Blut hinunter, eine Vene holt es zurück. Legen Sie die beiden nebeneinander und schauen Sie, was die Füsse dann noch an Wärme kosten."
+      },
+      "view_leg": "Das Bein der Ente mit Arterie und Vene, gefärbt nach der Temperatur des Blutes",
+      "view_chart": "Die Temperatur des Blutes in Arterie und Vene vom Körper bis zum Fuss",
+      "view_loss": "Der Wärmeverlust über dem Kontakt der Adern, für alle drei Anordnungen",
+      "scene": {
+        "body": "Körper {{c}} °C",
+        "arrives": "zum Fuss",
+        "leaves": "aus dem Fuss",
+        "returns": "zurück im Körper",
+        "ground": "Boden {{c}} °C",
+        "loss": "{{watts}} W gehen in den Boden"
+      },
+      "play": {
+        "title": "Verlegen Sie die Vene",
+        "hint": "Wählen Sie, wie Arterie und Vene im Bein liegen. Achten Sie auf die Watt, die in den Boden gehen.",
+        "arrangement": "Arterie und Vene",
+        "arrangements": {
+          "apart": "getrennt",
+          "same": "gleiche Richtung",
+          "opposite": "Gegenrichtung"
+        },
+        "caption": "Blau ist kaltes, rot warmes Blut; das Bein ist viel zu breit gezeichnet. Die Pfeilchen zeigen, wohin das Blut fliesst, nicht wie schnell. In gleicher Richtung muss die Vene erst hinauf, dann neben der Arterie hinunter und wieder hinauf.",
+        "contact": "Kontakt der Adern",
+        "contact_hint": "Wie viel Wärme für jedes Grad Unterschied von Ader zu Ader geht. Wirkt nur, wenn sie nebeneinander liegen.",
+        "flow": "Blut in die Füsse",
+        "flow_hint": "Für beide Füsse zusammen. Eine Ente kann die Adern enger stellen.",
+        "ground": "Boden",
+        "ground_hint": "0 °C ist schmelzendes Eis.",
+        "loss": "Die Füsse kosten",
+        "saved": "Gespart",
+        "exchanged": "Im Bein übergeben",
+        "arrives": "Blut zum Fuss",
+        "leaves": "Blut aus dem Fuss",
+        "returns": "Blut zurück im Körper",
+        "status": {
+          "frost": "Das Blut verlässt den Fuss mit {{leaves}} °C: In diesem Modell würde er erfrieren. Mehr Blut hält ihn warm, kostet aber mehr Wärme.",
+          "apart": "Getrennt kommt das Blut mit 40 °C im Fuss an. Warme Füsse, und sie kosten {{loss}} W.",
+          "none": "Ohne Kontakt geht von Ader zu Ader nichts hinüber: {{loss}} W, wie getrennt.",
+          "same": "Gleiche Richtung: {{loss}} W statt {{apart}} W. Unterwegs werden beide Ströme höchstens gleich warm, dann ist Schluss.",
+          "opposite": "Gegenrichtung: {{loss}} W statt {{apart}} W. Das Blut kommt mit {{arrives}} °C im Fuss an und mit {{returns}} °C in den Körper zurück."
+        }
+      },
+      "chart": {
+        "up": "Temperatur des Blutes, °C",
+        "body": "Körper",
+        "foot": "Fuss",
+        "artery": "in der Arterie",
+        "vein": "in der Vene",
+        "caption": "So warm ist das Blut entlang der beiden Adern. Der getönte Abstand treibt die Wärme hinüber, wenn sie sich berühren. Die Dreiecke zeigen, wohin es fliesst."
+      },
+      "loss": {
+        "up": "Verlust in W",
+        "along": "Kontakt der Adern in W/K",
+        "apart": "getrennt",
+        "same": "gleiche Richtung",
+        "opposite": "Gegenrichtung",
+        "measured": "an Stockenten in Wasser gemessen: {{watts}} W",
+        "caption": "5 ml Blut in der Minute, Boden 0 °C. In gleicher Richtung hilft mehr Kontakt bald nichts mehr, in Gegenrichtung immer weiter."
+      },
+      "model": {
+        "intro": "Zwei gleich starke Ströme aus Blut liegen nebeneinander, der eine warm, der andere kalt. Wie viel Wärme hinübergeht, hängt daran, wie gut sie sich berühren, wie viel Blut fliesst und in welche Richtung.",
+        "stream": "Links steht, wie viel Wärme das Blut für jedes Grad mitträgt. N sagt, wie gross der Kontakt der Adern im Vergleich dazu ist.",
+        "same": "Fliessen beide in die gleiche Richtung, geht dieser Anteil hinüber, gemessen am Unterschied beim Eintritt. Es ist höchstens die Hälfte: Dann sind beide gleich warm.",
+        "opposite": "Fliessen sie gegeneinander, ist es dieser Anteil. Mit genug Kontakt wird es fast alles.",
+        "loss": "Im Fuss gibt das Blut den Anteil φ von dem ab, was es wärmer ist als der Boden. Was in den Boden geht, hängt von beidem ab: vom Fuss und davon, was im Bein schon übergeben wurde.",
+        "numbers": "Mit 5 ml Blut in der Minute und Eis unter den Füssen kosten getrennte Adern 9.0 W, gleiche Richtung 5.2 W, Gegenrichtung 1.1 W. Weniger Blut spart noch mehr: Mit 2 ml in der Minute sind es in Gegenrichtung nur noch 0.2 W.",
+        "measured": "Bei Stockenten hat man 1975 gemessen: In Wasser von 0 bis 20 °C verloren die Füsse rund 0.49 W. Das seien 5 % der ganzen Wärme, schreibt Ducks Unlimited Canada; die ganze Ente gäbe demnach etwa 10 W ab. Unser Modell liegt mit seinen angenommenen Werten beim Start gut doppelt so hoch. Es träfe die Messung mit mehr Kontakt, 7.4 W/K, oder mit weniger Blut, 3.2 ml in der Minute.",
+        "frost": "Zu sparsam darf es nicht sein. Auf Boden von −10 °C käme das Blut in Gegenrichtung mit −8 °C aus dem Fuss, er würde erfrieren. Im Modell halten ihn 12 ml in der Minute knapp über null und kosten 5.8 W statt 1.4 W. Auch Wasservögel lassen laut Ducks Unlimited unter dem Gefrierpunkt wieder mehr Blut in die Füsse.",
+        "links": "Wie andere Tiere Wärme sparen, und ein Rohr, das sie möglichst gut leiten soll:"
+      },
+      "computed": {
+        "system": "Gerechnet wird ein Gleichgewicht: Überall im Bein bleibt die Temperatur mit der Zeit gleich, sie ändert sich nur von Ort zu Ort.",
+        "balance": "Was die Arterie auf einem Stück Weg verliert, gewinnt die Vene. Plus gilt für gleiche Richtung, minus für Gegenrichtung.",
+        "solved": "Beide Gleichungen haben eine genaue Lösung, nichts wird schrittweise genähert. Dann schliesst sich der Kreis: Wie kalt das Blut aus dem Fuss kommt, bestimmt, wie kalt das nächste dort ankommt.",
+        "assumed": "Angenommen sind: 5 ml Blut in der Minute für beide Füsse, 3 W/K zwischen den Adern und 0.4 W/K zwischen Füssen und Boden. Für eine Ente fanden wir dazu keine Messung.",
+        "left_out": "Nicht im Modell: was das Bein unterwegs an die Luft verliert, die Venen unter der Haut, die am Tausch vorbeiführen, und die Schübe warmen Blutes in kalten Füssen. Eine echte Stockente hat auch nicht zwei Adern, sondern ein ganzes Netz davon."
+      },
+      "sweet": {
+        "trick": "Der Trick ist die Richtung. Fliessen beide Ströme gleich, treffen sich zuerst das heisseste und das kälteste Blut. Der Unterschied schmilzt weg, und bei der Hälfte ist Schluss.",
+        "against": "Gegeneinander trifft das heisse Blut auf solches, das schon fast warm ist, und das abgekühlte auf ganz kaltes. So bleibt überall ein kleiner Unterschied, hier 3.6 °C, und auf dem ganzen Weg geht Wärme hinüber. Das Blut kommt mit 5.0 °C im Fuss an und mit 36 °C zurück. Kalte Füsse sind also nicht der Schaden, sondern der Schutz: Was schon kalt ist, verliert kaum noch Wärme.",
+        "gill": "Kiemen nutzen dasselbe für Sauerstoff: Das Blut fliesst dem Wasser entgegen und holt laut Wikipedia über 80 % heraus. In gleicher Richtung käme bei zwei gleich starken Strömen höchstens die Hälfte hinüber."
+      },
+      "symbols": {
+        "C": "Wärme, die das Blut für jedes Grad mitträgt",
+        "rho": "Dichte des Blutes, 1.06",
+        "c": "Wärmekapazität des Blutes, wie tierisches Gewebe, 3.5",
+        "V": "Blut in jeder Sekunde",
+        "k": "Kontakt der Adern",
+        "N": "Kontakt im Vergleich zum Blutstrom",
+        "eps_same": "übergebener Anteil, gleiche Richtung",
+        "eps_opposite": "übergebener Anteil, Gegenrichtung",
+        "phi": "Anteil, den das Blut im Fuss abgibt",
+        "G": "Wärme von den Füssen in den Boden, 0.4",
+        "Q": "Wärmeverlust der Füsse",
+        "Tb": "Temperatur des Körpers, 40",
+        "Tg": "Temperatur des Bodens",
+        "eps": "im Bein übergebener Anteil",
+        "Ta": "Temperatur in der Arterie",
+        "Tv": "Temperatur in der Vene",
+        "x": "Ort im Bein: 0 am Körper, 1 am Fuss"
+      }
+    },
+    "checks": {
+      "cases": {
+        "countercurrent": {
+          "half": {
+            "title": "Gleiche Richtung: nie mehr als die Hälfte",
+            "setting": "Gleiche Richtung, Kontakt 10 W/K, 1 ml Blut in der Minute.",
+            "reads": "Wikipedia: Bei gleichen Strömen geht nur die Hälfte hinüber, egal wie lang der Tauscher ist.",
+            "why": "Prüft die Grenze bei viel Kontakt: 50 %."
+          },
+          "same": {
+            "title": "Gleiche Richtung bei wenig Kontakt",
+            "setting": "Gleiche Richtung, Kontakt 0.3 W/K, 5 ml Blut in der Minute.",
+            "reads": "Wikipedia: ε = (1 − e^(−N(1+C_r)))/(1 + C_r). Für gleich starke Ströme ist C_r = 1.",
+            "why": "Prüft den übergebenen Anteil, bevor die Hälfte erreicht ist: 42.8 %."
+          },
+          "opposite": {
+            "title": "Gegenrichtung: über neun Zehntel",
+            "setting": "Gegenrichtung, Kontakt 3 W/K, 5 ml Blut in der Minute.",
+            "reads": "Wikipedia: Für gleich starke Ströme gegeneinander ist ε = N/(1 + N).",
+            "why": "Prüft den übergebenen Anteil in Gegenrichtung: 90.7 %."
+          },
+          "apart": {
+            "title": "Getrennte Adern: 8.98 W",
+            "setting": "Getrennt, 5 ml Blut in der Minute, Boden 0 °C.",
+            "reads": "Wikipedia: Gegen eine feste Temperatur gibt ein Strom den Anteil 1 − e^(−N) ab. Die Körpertemperatur von 104 °F, also 40 °C, nennen Ehrlich und andere.",
+            "why": "Prüft, was die Füsse ohne Tausch kosten.",
+            "step": "5 ml in der Minute tragen 1.06 · 3.5 · 5/60 = 0.309 W/K. Davon gibt der Fuss 1 − e^(−0.4/0.309) = 72.6 % ab. Mal 40 °C Unterschied ergibt 8.98 W."
+          },
+          "loop": {
+            "title": "Gegenrichtung: 1.12 W, Runde um Runde",
+            "setting": "Gegenrichtung, Kontakt 3 W/K, 5 ml Blut in der Minute, Boden 0 °C.",
+            "reads": "Wikipedia: die Anteile für Gegenrichtung und für einen Strom gegen eine feste Temperatur.",
+            "why": "Prüft den geschlossenen Kreis aus Bein und Fuss.",
+            "step": "Beginnen Sie mit 0 °C in der Vene. Das Blut zum Fuss hat dann 40 − 0.907 · 40 = 3.7 °C, nach dem Fuss noch 27.4 % davon. Damit wieder von vorn, bis sich nichts mehr ändert: 4.97 °C hin, 1.36 °C zurück, mal 0.309 W/K sind das 1.12 W."
+          }
+        }
+      },
+      "symbols": {
+        "countercurrent_N": "Kontakt im Vergleich zum Blutstrom",
+        "countercurrent_k": "Kontakt der Adern",
+        "countercurrent_C": "Wärme, die das Blut für jedes Grad mitträgt",
+        "countercurrent_Q": "Wärmeverlust der Füsse",
+        "countercurrent_G": "Wärme von den Füssen in den Boden, 0.4",
+        "countercurrent_Tb": "Temperatur des Körpers, 40",
+        "countercurrent_Tg": "Temperatur des Bodens",
+        "countercurrent_phi": "Anteil, den das Blut im Fuss abgibt",
+        "countercurrent_Ta": "Temperatur in der Arterie",
+        "countercurrent_Tv": "Temperatur in der Vene",
+        "countercurrent_epsilon": "im Bein übergebener Anteil"
+      }
+    }
+  }
+}

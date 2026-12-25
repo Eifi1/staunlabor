@@ -1,0 +1,224 @@
+{
+  "experiments": {
+    "pedal": {
+      "at": {
+        "bike": "Ein Velo auf einem Ständer, das Hinterrad treibt einen Generator. Mit Schaltern hängt man ihm einen Tauchsieder in einem Becher Wasser, eine Glühlampe oder eine LED-Lampe an.",
+        "heavy": "Ist nichts eingeschaltet, drehen die Pedale fast leer. Schaltet man den Tauchsieder ein, werden sie auf einen Schlag schwer: Erst der Strom im Generator bremst.",
+        "question": "Wie lange tritt man, bis das Wasser kocht? Und was kostet dieselbe Energie aus der Steckdose?"
+      },
+      "view_scene": "Das Velo auf dem Ständer mit Fahrer, Generator, Becher und Lampen",
+      "view_chart": "Die Leistung an den Pedalen über der Trittfrequenz, mit der Leistung der drei Fahrer",
+      "view_trick": "Wie lange der Becher braucht, bis er kocht: drei Fahrer und ein Wasserkocher",
+      "play": {
+        "title": "Treten und kochen",
+        "hint": "Wählen Sie, wer tritt, oder stellen Sie die Trittfrequenz selbst ein, und schalten Sie Tauchsieder und Lampen ein. Lassen Sie die Zeit im Zeitraffer laufen und sehen Sie dem Wasser zu.",
+        "riders": "So fest treten wie",
+        "riders_hint": "Nach Wikipedia («Human power»): Ein Arbeiter hält 75 W eine Schicht von acht Stunden durch, ein sportlicher Mensch 50 bis 150 W eine Stunde, ein Radprofi 440 W eine Stunde.",
+        "rider": {
+          "labourer": "Arbeiter, 75 W",
+          "fit": "Sportlich, 100 W",
+          "cyclist": "Radprofi, 440 W"
+        },
+        "minute": "Minute pro Sekunde",
+        "new_cup": "Neuer Becher",
+        "rated": "Lampen auf 12 V",
+        "heater": "Tauchsieder im Becher",
+        "heater_hint": "1.2 Ω: Was er bekommt, wärmt das Wasser.",
+        "bulb": "Glühlampe, 60 W bei 12 V",
+        "bulb_hint": "Ein Glühfaden, fest 2.4 Ω.",
+        "led": "LED-Lampe, 9 W bei 12 V",
+        "led_hint": "Etwa so hell wie die Glühlampe; hier fest 16 Ω.",
+        "cadence": "Trittfrequenz",
+        "cadence_hint": "Wie oft sich die Pedale in der Minute drehen. Der Generator dreht sich 30-mal so schnell.",
+        "rpm_unit": "U/min",
+        "water": "Wasser im Becher",
+        "water_hint": "Ab 15 °C. Die Marke: 2.5 dl, ein Becher.",
+        "caption": "Das Velo auf dem Ständer, vereinfacht: Das Hinterrad treibt den Generator (G), seine Spannung liegt an allem, was eingeschaltet ist. Der Pfeil am Pedal ist die mittlere Kraft.",
+        "force": "Kraft am Pedal",
+        "power": "Leistung an den Pedalen",
+        "volts": "Spannung",
+        "efficiency": "Davon in den Verbrauchern",
+        "water_now": "Wasser jetzt",
+        "clock": "Zeit",
+        "boil": "Kocht nach",
+        "boil_never": "nie",
+        "socket": "Dieselbe Wärme aus der Steckdose",
+        "hour_kcal": "Nahrung pro Stunde",
+        "hour_rp": "Eine Stunde Treten ist wert",
+        "rappen": "Rp.",
+        "status": {
+          "still": "Die Pedale stehen still.",
+          "pace": "{{rpm}} U/min, {{force}} N auf jedem Pedal: {{power}} W.",
+          "who": {
+            "labourer": "So viel hält ein Arbeiter eine Schicht lang durch.",
+            "fit": "So viel hält ein sportlicher Mensch eine Stunde lang durch.",
+            "cyclist": "So viel hält nur ein Radprofi eine Stunde lang durch.",
+            "nobody": "So viel hält niemand lange durch."
+          },
+          "capped": "Mehr nimmt der Generator so nicht auf: Selbst bei {{rpm}} U/min sind es nur {{power}} W.",
+          "free": "Nichts ist eingeschaltet: Ohne Strom bremst nur die Reibung des Generators.",
+          "boils": "Der Tauchsieder bekommt {{heat}} W: Das Wasser kocht nach {{time}}, und die Beine verbrennen dafür {{kcal}} kcal.",
+          "never": "Der Tauchsieder bekommt {{heat}} W, zu wenig: Das Wasser kommt nie über {{hottest}} °C, wo es so viel Wärme abgibt, wie es bekommt.",
+          "boiled": "Das Wasser kocht, nach {{time}}.",
+          "lamps": "Die Lampen bekommen {{share}} % ihrer Nennleistung."
+        },
+        "time": {
+          "s": "{{s}} s",
+          "ms": "{{min}} min {{s}} s",
+          "hm": "{{h}} h {{min}} min"
+        }
+      },
+      "chart": {
+        "caption": "Die Leistung, die die Pedale bei jeder Trittfrequenz brauchen: mit dem, was eingeschaltet ist (Kurve), und ohne alles (gestrichelt). Waagrecht die drei Fahrer; wo ihre Linie die Kurve kreuzt, treten sie. Der Punkt ist die jetzige Trittfrequenz.",
+        "axis_rpm": "Trittfrequenz in U/min",
+        "axis_power": "Leistung in W"
+      },
+      "trick": {
+        "caption": "Wie lange 2.5 dl Wasser von 15 °C brauchen, bis sie kochen: mit dem Tauchsieder allein bei den drei Fahrern und mit einem Wasserkocher von 2000 W aus der Steckdose. Die Zeitachse ist logarithmisch.",
+        "kettle": "Wasserkocher, 2000 W"
+      },
+      "model": {
+        "intro": "Vom Bein bis ins Wasser geht die Leistung durch drei Stationen: die Pedale, den Generator und die Verbraucher. Was unterwegs verloren geht, wird Wärme im Antrieb, in der Wicklung des Generators und in seinen Lagern.",
+        "rider": "Die Leistung an den Pedalen ist ihr Drehmoment mal ihre Winkelgeschwindigkeit; die Kraft am Pedal ist dieses Drehmoment geteilt durch die Kurbellänge, gemittelt über eine Umdrehung.",
+        "rider_numbers": "Die Fahrer nach Wikipedia («Human power»): Ein Arbeiter hält 75 W eine Schicht von acht Stunden durch, ein sportlicher Mensch 50 bis 150 W eine Stunde (die Seite nimmt 100 W), ein Radprofi 440 W eine Stunde. Die Muskeln machen etwa ein Viertel der Nahrung zu Arbeit, der Rest wird Wärme. Die Kurbel ist 170 mm lang, die häufigste Länge.",
+        "generator_intro": "Der Generator ist eine Gleichstrommaschine mit Dauermagnet. Kette und Rolle drehen ihn 30-mal so schnell wie die Pedale und geben 95 % der Leistung weiter (angenommen). Gedreht macht er eine Spannung im Verhältnis zur Drehzahl; fliesst ein Strom, bremst er im Verhältnis zum Strom. Ohne Strom keine Bremskraft, nur Reibung.",
+        "generator": "Die Spannung des Generators, der Strom durch Wicklung und Verbraucher, die Spannung an den Klemmen und das Drehmoment, das die Welle braucht. k ist zugleich Volt pro Winkelgeschwindigkeit und Newtonmeter pro Ampere.",
+        "balance": "Was an der Welle ankommt, geht in die Verbraucher, als Wärme in die Wicklung und in die Reibung der Lager.",
+        "loads": "Die Verbraucher liegen nebeneinander an derselben Spannung, und jeder nimmt V²/R. Eine Lampe für 12 V hat den Widerstand, bei dem sie bei 12 V ihre Nennleistung nimmt.",
+        "loads_numbers": "Angenommen: k = 0.06 V·s, eine Wicklung von 0.15 Ω, 0.02 N·m Reibung, ein Tauchsieder von 1.2 Ω. Tritt ein sportlicher Mensch 100 W, drehen die Pedale mit 59 U/min und 95 N; der Generator gibt 9.9 V und 8.2 A, der Tauchsieder bekommt 81 W, 81 % der Leistung. Bei 60 U/min braucht es ohne Verbraucher 3.7 N am Pedal, mit dem Tauchsieder 97 N. Die Glühlampe braucht bei ihren 12 V 72 W an den Pedalen, so viel hält ein Arbeiter eine Schicht lang durch; die LED-Lampe 14 W, davon 4 W allein für die Reibung des Generators.",
+        "cup_intro": "Der Becher: 2.5 dl Wasser, ab 15 °C. Bis 100 °C braucht er Wärme im Verhältnis zu Masse und Temperaturanstieg. Unterwegs gibt er Wärme an den Raum ab, umso mehr, je wärmer er ist (newtonsches Abkühlungsgesetz).",
+        "heat": "Die Wärme, die das Wasser bis zum Kochen braucht, wenn nichts verloren geht.",
+        "newton": "Die Wärme des Tauchsieders, weniger was der Becher an den Raum abgibt, erwärmt das Wasser. Das ist Newtons Abkühlungsgesetz mit einem Heizer: Der Becher strebt nicht zur Raumtemperatur, sondern zu T_R + P_h/hA (hergeleitet).",
+        "cup_numbers": "Das sind 88.9 kJ. Der Becher gibt 0.5 W pro Kelvin über der Raumtemperatur von 20 °C ab (angenommen), seine Zeitkonstante ist 34.9 Minuten. Mit 40 W oder weniger kocht er nie. Mit dem sportlichen Menschen kocht er nach 24.7 Minuten, mit dem Arbeiter nach 39.2, mit dem Radprofi nach 4.3.",
+        "money_intro": "Nahrung und Geld: Was die Beine leisten, kostet viermal so viel Nahrung. Was dieselbe Energie aus der Steckdose kostet, sagt der Strompreis; die Seite nimmt den Median der ElCom für 2027, 26.5 Rappen pro Kilowattstunde für einen typischen Haushalt mit 4500 kWh im Jahr.",
+        "money": "Die Nahrung für eine Leistung P über die Zeit t, wenn die Muskeln ein Viertel davon zu Arbeit machen; und was eine Energie W aus der Steckdose kostet."
+      },
+      "computed": {
+        "system": "Ausser der Uhr wird nichts Schritt für Schritt simuliert: Zu jeder Trittfrequenz folgen Spannung, Strom und Leistungen aus geschlossenen Formeln. Wählt man einen Fahrer, ist die Leistung gegeben und die Trittfrequenz gesucht; die Leistung an der Welle ist quadratisch in der Drehzahl.",
+        "cadence": "Die Drehzahl des Generators, bei der er die Leistung P_s an der Welle aufnimmt: die positive Lösung der quadratischen Gleichung, so geschrieben, dass bei kleiner Leistung keine Stellen verloren gehen.",
+        "cup": "Die Temperatur des Bechers als Lösung der Gleichung erster Ordnung, und die Zeit, bis er kocht.",
+        "solved": "Die Uhr läuft im Zeitraffer. Jedes Bild geht mit der geschlossenen Lösung von der Temperatur weiter, die das Wasser gerade hat, auch wenn sich Trittfrequenz oder Verbraucher unterwegs ändern.",
+        "left_out": "Weggelassen: der ungleichmässige Tritt (die Kraft ist gemittelt); die Ermüdung (jeder Fahrer hält seine Leistung seine Stunden lang, gleich ob eine Minute oder acht Stunden); der kalte Glühfaden, dessen Widerstand viel kleiner ist; der Treiber einer LED-Lampe, der ihre Leistung über einen Spannungsbereich hält; das Verdampfen, das einen heissen Becher schneller abkühlt; das Kochen selbst (das Wasser bleibt bei 100 °C); die Verluste des Wasserkochers ausser denen des Bechers; die Induktivität der Wicklung, die Bürsten und das Eisen."
+      },
+      "sweet": {
+        "trick": "Strom aus der Steckdose ist billig, weil Beine schwach sind. Ein sportlicher Mensch tritt eine Stunde lang 100 W, und 81 W davon kommen im Tauchsieder an. Für eine Kilowattstunde müsste er 12.3 Stunden treten; aus der Steckdose kostet sie 26.5 Rappen. Eine Stunde Treten ist 2.2 Rappen wert.",
+        "numbers": "Ein Wasserkocher von 2000 W bringt den Becher in 45 s zum Kochen; so viel Leistung geben 25 sportliche Menschen zusammen in den Tauchsieder. Ein Schweizer Haushalt braucht 4500 kWh im Jahr, im Mittel 513 W, Tag und Nacht: Dafür müssten gut sechs sportliche Menschen rund um die Uhr treten. Und je langsamer, desto mehr Wärme verliert der Becher unterwegs: Der Arbeiter braucht 39 Minuten und 168 kcal, der Radprofi 4.3 Minuten und 108 kcal."
+      },
+      "symbols": {
+        "P": "Leistung an den Pedalen",
+        "tau_c": "Drehmoment an den Pedalen",
+        "omega_c": "Winkelgeschwindigkeit der Pedale",
+        "n": "Trittfrequenz",
+        "F": "mittlere Kraft am Pedal",
+        "L": "Kurbellänge",
+        "E": "Spannung, die der Generator macht",
+        "k": "Konstante des Generators",
+        "omega": "Winkelgeschwindigkeit des Generators",
+        "G": "Übersetzung: Umdrehungen des Generators pro Umdrehung der Pedale",
+        "I": "Strom",
+        "R": "Widerstand der Wicklung",
+        "RL": "Widerstand der Verbraucher zusammen",
+        "V": "Spannung an den Klemmen",
+        "tau": "Drehmoment an der Welle des Generators",
+        "tau_f": "Reibung des Generators",
+        "eta_d": "Wirkungsgrad des Antriebs, 0.95",
+        "Ri": "Widerstand eines Verbrauchers",
+        "Pi": "Leistung eines Verbrauchers",
+        "PN": "Nennleistung einer Lampe bei 12 V",
+        "Q": "Wärme bis zum Kochen",
+        "m": "Masse des Wassers",
+        "c": "spezifische Wärmekapazität des Wassers, 4184 J/(kg·K)",
+        "Tb": "Siedepunkt, 100 °C",
+        "T0": "Temperatur des Wassers am Anfang",
+        "T": "Temperatur des Wassers",
+        "t": "Zeit",
+        "Ph": "Leistung des Tauchsieders",
+        "hA": "Wärmeabgabe des Bechers pro Kelvin über dem Raum",
+        "TR": "Raumtemperatur",
+        "Ef": "Nahrung",
+        "eta_m": "Wirkungsgrad der Muskeln, ein Viertel",
+        "K": "Preis aus der Steckdose",
+        "W": "Energie",
+        "Ps": "Leistung an der Welle des Generators",
+        "a": "Faktor des quadratischen Glieds",
+        "Tinf": "Temperatur, der der Becher zustrebt",
+        "tau_b": "Zeitkonstante des Bechers",
+        "tb": "Zeit bis zum Kochen"
+      }
+    },
+    "checks": {
+      "cases": {
+        "pedal": {
+          "cup_heat": {
+            "title": "Der Becher bis zum Kochen: 88.91 kJ",
+            "setting": "Der Becher der Seite: 2.5 dl Wasser ab 15 °C.",
+            "reads": "Wasser hat eine sehr hohe spezifische Wärmekapazität: 4184 J/(kg·K) bei 20 °C. Die spezifische Wärmekapazität ist die Wärme, die einer Einheit der Masse zugeführt werden muss, damit ihre Temperatur um eine Einheit steigt.",
+            "why": "Prüft die Wärme, mit der die Seite rechnet. Von Hand: 0.25 kg · 4184 J/(kg·K) · 85 K = 88 910 J."
+          },
+          "boil_time": {
+            "title": "Bei 60 U/min: kocht nach 1409.0 s",
+            "setting": "Der Becher der Seite, nur der Tauchsieder, die Pedale bei 60 U/min: Der Tauchsieder bekommt 84.22 W.",
+            "reads": "Newtons Abkühlungsgesetz für einen Körper mit einer einzigen Temperatur: dT/dt = −(hA/C)·(T − T_env), mit der Zeitkonstante τ = mc/(hA). Seine Lösung ist T(t) = T_env + (T(0) − T_env)·e^(−t/τ).",
+            "why": "Prüft die geschlossene Formel der Seite gegen die Gleichung selbst, von Hand Schritt für Schritt gelöst: klassisches Runge-Kutta alle 50 ms, der Durchgang durch 100 °C im letzten Schritt auf einer Geraden abgelesen. Beide geben 1409.0 s, 23.5 Minuten.",
+            "step": "Keine Quelle rechnet mit einem Heizer. Er bringt die Leistung P_h dazu: m·c·dT/dt = P_h − hA·(T − T_R). Das ist Newtons Gesetz mit T_env = T_R + P_h/hA: Der Becher strebt zu dieser Temperatur statt zur Raumtemperatur."
+          },
+          "food": {
+            "title": "Eine Stunde mit 100 W: 344.17 kcal",
+            "setting": "Ein sportlicher Mensch tritt 100 W, eine Stunde lang.",
+            "reads": "Ein Erwachsener in guter Form leistet eine Stunde lang meist 50 bis 150 W mechanische Leistung. Der Wirkungsgrad der Muskeln kann in den ersten 30 Sekunden 56 % erreichen und sinkt dann über viele Minuten auf im Mittel 25 %. Eine Kilokalorie sind genau 4184 J.",
+            "why": "Prüft die Nahrung, die die Seite den Beinen anrechnet. Von Hand: 100 W · 3600 s / 0.25 / 4184 J = 344.17 kcal."
+          },
+          "socket": {
+            "title": "Dieselbe Wärme aus der Steckdose: 0.6545 Rappen",
+            "setting": "Die Wärme für den Becher der Seite, 88 910 J, zum Strompreis 2027.",
+            "reads": "Ein typischer Haushalt (4500 kWh im Jahr, Verbrauchsprofil H4) bezahlt 2027 im Mittel (Median) 26.5 Rappen pro Kilowattstunde. Eine Kilowattstunde sind 3.6 MJ.",
+            "why": "Prüft den Preis, den die Seite nennt. Von Hand: 88 910 J / 3 600 000 J/kWh · 26.5 Rp./kWh = 0.6545 Rappen."
+          },
+          "generator": {
+            "title": "Bei 60 U/min mit dem Tauchsieder: 103.70 W",
+            "setting": "Nur der Tauchsieder, die Pedale bei 60 U/min.",
+            "reads": "Ein laufender Motor erzeugt eine Gegenspannung im Verhältnis zur Drehzahl, K_e = V/ω. K_T ist das Drehmoment geteilt durch den Ankerstrom; in SI-Einheiten haben beide dieselbe Einheit, 1 N·m/A = 1 V·s. Joulesche Wärme: P = I·V = I²·R = V²/R. Leistung ist Drehmoment mal Winkelgeschwindigkeit, P = τ·ω. Moderne Rennvelos übertragen mehr als 95 % der Leistung.",
+            "why": "Prüft die Leistung an den Pedalen, aus der die Seite Kraft und Fahrer ableitet. Von Hand: ω = 30 · 2π/s = 188.50 rad/s, E = 11.310 V, I = 8.378 A, τ = 0.5227 N·m, an der Welle 98.52 W, durch 0.95 an den Pedalen 103.70 W.",
+            "step": "Die Quellen geben die Konstanten und Gesetze einzeln. Zusammengesetzt für einen Generator an einem Widerstand: I = k·ω/(R + R_h), an der Welle τ = k·I + τ_f. Die Werte der Maschine und der Antrieb sind die Annahmen der Seite."
+          },
+          "pedal_force": {
+            "title": "100 W bei 59 U/min: 95.37 N am Pedal",
+            "setting": "Ein sportlicher Mensch tritt 100 W, nur der Tauchsieder; die Pedale drehen mit 58.898 U/min.",
+            "reads": "Leistung ist Drehmoment mal Winkelgeschwindigkeit, P = τ·ω; misst man die Drehzahl in Umdrehungen pro Minute, braucht es den Faktor 2π pro Umdrehung. Kurbeln sind meist 170 mm lang.",
+            "why": "Prüft die Kraft, die die Seite zeigt. Von Hand: 100 W / (2π · 58.898/60 s) / 0.17 m = 95.37 N, gemittelt über eine Umdrehung."
+          }
+        }
+      },
+      "symbols": {
+        "pedal_Q": "Wärme bis zum Kochen",
+        "pedal_m": "Masse des Wassers",
+        "pedal_c": "spezifische Wärmekapazität des Wassers",
+        "pedal_T0": "Temperatur des Wassers am Anfang",
+        "pedal_Tb": "Siedepunkt",
+        "pedal_T": "Temperatur des Wassers",
+        "pedal_t": "Zeit",
+        "pedal_Ph": "Leistung des Tauchsieders",
+        "pedal_hA": "Wärmeabgabe des Bechers pro Kelvin",
+        "pedal_TR": "Raumtemperatur",
+        "pedal_tb": "Zeit bis zum Kochen",
+        "pedal_food": "Nahrung",
+        "pedal_P": "Leistung an den Pedalen",
+        "pedal_eta_m": "Wirkungsgrad der Muskeln",
+        "pedal_K": "Preis aus der Steckdose",
+        "pedal_E": "Spannung des Generators",
+        "pedal_k": "Konstante des Generators",
+        "pedal_omega": "Winkelgeschwindigkeit des Generators",
+        "pedal_I": "Strom",
+        "pedal_R": "Widerstand der Wicklung",
+        "pedal_Rh": "Widerstand des Tauchsieders",
+        "pedal_torque": "Drehmoment an der Welle",
+        "pedal_tau_f": "Reibung des Generators",
+        "pedal_eta_d": "Wirkungsgrad des Antriebs",
+        "pedal_F": "mittlere Kraft am Pedal",
+        "pedal_omega_c": "Winkelgeschwindigkeit der Pedale",
+        "pedal_n": "Trittfrequenz",
+        "pedal_L": "Kurbellänge"
+      }
+    }
+  }
+}

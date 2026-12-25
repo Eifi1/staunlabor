@@ -1,0 +1,189 @@
+{
+  "experiments": {
+    "whirl": {
+      "at": {
+        "motor": "A string with three light balls hangs from the ceiling, its top on a motor. With a lever you set how fast it turns.",
+        "shapes": "Turned slowly, the string hangs nearly still. At one particular speed the balls suddenly fly out and circle, all on one side. Faster, they fall back – until at a second speed the string circles in two parts, and at a third in three.",
+        "question": "Where do these speeds lie, and why just there?"
+      },
+      "view_side": "The string with its balls from the side, turning with the motor",
+      "view_chart": "Every whirl over the speed: how far the farthest ball circles",
+      "view_modes": "The hanging string's three natural swings",
+      "parts_1": "one part",
+      "parts_2": "two parts",
+      "parts_3": "three parts",
+      "play": {
+        "title": "Turn the motor",
+        "hint": "Start the motor: it speeds up slowly to 150 turns a minute and back down. Or set the speed yourself.",
+        "count": "Balls on the string",
+        "count_1": "one",
+        "count_2": "two",
+        "count_3": "three",
+        "rate": "How fast it speeds up",
+        "rate_2": "slowly",
+        "rate_5": "medium",
+        "rate_10": "fast",
+        "speed": "Motor speed",
+        "speed_hint": "The marks: the critical speeds. A shape holds as long as it can – longer on the way up than on the way down.",
+        "link": "Length of each piece of string",
+        "link_hint": "From the motor to the first ball and from ball to ball. Four times as long, half as fast: the critical speeds go as 1/√ℓ.",
+        "caption": "The string from the side and a little from above, turning with the motor. Dashed, the balls' circles; what lies behind the axis is paler. The crank on top is drawn larger than it is (2 cm).",
+        "rpm_unit": "rpm",
+        "rpm_now": "{{rpm}} rpm",
+        "critical": "Critical speed {{k}}",
+        "chain": "Chain of the same length",
+        "radius": "Circle of ball {{k}}",
+        "tension": "Pull on the motor",
+        "power": "Power to the air",
+        "status": {
+          "still": "The string hangs nearly straight: the balls circle at most {{r}} cm out.",
+          "parts_1": "The string flies out as a pendulum of one part: all balls on one side, the farthest {{r}} cm out.",
+          "parts_2": "The string flies out as a pendulum of two parts: it crosses the axis once, the farthest ball circling {{r}} cm out.",
+          "parts_3": "The string flies out as a pendulum of three parts: it crosses the axis twice, the lowest ball hardly moves, the farthest circles {{r}} cm out."
+        }
+      },
+      "chart": {
+        "caption": "Every whirl over the speed: how far the farthest ball circles, each whirl a dot in the colour of the natural swing it is most like (as in the trick below). Dashed, the critical speeds; dotted, the line from which the string flies out (5 % of its length); ringed, the whirl it is in now.",
+        "axis_x": "speed (rpm)",
+        "axis_y": "farthest ball (cm)"
+      },
+      "trick": {
+        "caption": "The natural swings of the hanging string with three balls, as the Laguerre polynomials give them, and under each the speed at which the string flies out in that shape.",
+        "speed": "{{rpm}} rpm"
+      },
+      "model": {
+        "intro": "In the frame that turns with the motor, a string whirling steadily stands still. Each piece of string is straight, and its pull holds two things in balance: upright, the weight of the balls below; level, the force that keeps those balls on their circles, and the air's drag. A ball's place in the plane is written as a complex number z: the real part along the crank, the imaginary part across it.",
+        "balance": "The upright part of the pull in the i-th piece carries the balls below; its slope w, level over upright, is the sum of what those balls must be pulled inwards by, divided by their weight.",
+        "drag": "The air brakes each ball across its radius, quadratically with its speed ω·|z|: hence the i, a quarter turn.",
+        "drag_numbers": "This page's balls are 15 cm across and weigh 50 g; with air of 1.2041 kg/m³ and c_w = 0.47, k = 0.0050 kg/m: at 1 m/s the air brakes a ball with 5.0 mN, a hundredth of its weight.",
+        "pass": "From the lowest ball, piece by piece, one finds the next ball up: each piece as steep as its slope says, and ℓ long. A whirl is one where one arrives exactly on the crank's circle at the top.",
+        "pass_numbers": "The motor moves the top end on a small circle, a crank of 2 cm: a string only turned about itself would merely twist, since a string carries no torque. Each piece of string is 0.8 m long, the whole string 2.4 m.",
+        "linear_intro": "Small circles obey the hanging chain's linear equations. A circle is nothing but two swings a quarter period apart; so the straight string without a crank starts to circle exactly at the string's natural frequencies.",
+        "linear": "For equal balls on equal pieces, the critical speeds are the zeros of the Laguerre polynomial L_n (Müller 2007, after Braun 2003).",
+        "linear_numbers": "For three balls on pieces of 0.8 m: x = 0.416, 2.294 and 6.290, so 21.6, 50.6 and 83.9 turns a minute. One ball alone circles at 33.4, two at 25.6 and 61.8.",
+        "modes": "The shape of the k-th swing: how far the j-th ball swings out, the lowest set to 1.",
+        "modes_numbers": "In the first shape all balls lie on one side (0.25 : 0.58 : 1), in the second the upper two on one side and the lowest on the other (−0.96 : −1.29 : 1), in the third the middle one opposite the other two (8.20 : −5.29 : 1): the lowest moves only an eighth as far as the top one (0.122).",
+        "chain": "Kolodner (1955) showed for a uniform heavy string turning about the vertical: it leaves the vertical where J₀ vanishes. With n balls, nx₁ lies above the DLMF's bound, which goes to Kolodner's value as n grows.",
+        "chain_numbers": "A uniform chain of 2.4 m would leave the vertical at 23.2, 53.3 and 83.5 turns a minute. The three balls lie 7 % and 5 % below and 0.4 % above; a hundred balls on the same length only 0.25 % below. Without crank and air, the string of three balls has exactly one shape besides the straight one between the first critical speed and the second, two between the second and the third, three above, as Kolodner's chain does; from 131 turns a minute, though, five.",
+        "follow": "Near a critical speed there are three whirls: a large one, a small one and one between that never lasts. Turned slowly, the string keeps its whirl as long as it exists, and only then falls to the nearest one left. Large whirls reach beyond their critical speed, since a pendulum swung far out needs more speed – until the air brakes the balls too hard and the whirl ends.",
+        "follow_numbers": "Turned up slowly, this page's string flies out in one part from 19.5 to 23.5 turns a minute, the lowest ball up to 54 cm out; in two parts from 50 to 56, up to 28 cm; in three parts from 83 to 89.5, up to 26 cm. Turned down, the three-part whirl comes only at 87, the two-part one at 53.",
+        "power": "The pull on the motor is the balls' weight, along the top piece; the power the motor puts in through the crank, the air takes out again.",
+        "power_numbers": "At rest the string pulls on the motor with 1.47 N, the weight of the three balls. In two parts at 56 turns a minute it is 1.54 N, and the motor gives 53 mW to the air; in three parts at 89.5, 95 mW."
+      },
+      "computed": {
+        "system": "What is sought are the whirls that turn with the motor. Instead of seeking all balls at once, one sets the lowest ball's circle ρ and computes piece by piece up to the motor – the shooting method. A whirl is a ρ that arrives on the crank's circle.",
+        "scan": "How far one misses the crank's circle is evaluated on 600 cells, finer near the axis; every change of sign is halved 52 times. The lowest ball cannot be farther out than a + L.",
+        "cost": "So a speed costs at most 601 + 12 · 53 = 1237 passes up the string, three pieces each, even in the worst case – 52 halvings a whirl and one pass to set it down: the computer seeks no more than twelve whirls, and misses two that lie closer together than a cell. The critical speeds are the eigenvalues of the chain's matrix, found by 60 halvings on Sturm's sign count.",
+        "follow": "When the speed changes, the computer follows the whirl the string is in: in steps of 0.02 rad/s to the nearest whirl, first among the 20 cells round the old one, and only where it ends there, among all. The browser computes the same lines as the server.",
+        "checked": "Whether the string keeps a whirl was computed too: from every whirl a slow turn up and down passes, the motion was computed for 20 s after a small push. With one to three balls on pieces of 0.5 to 1.2 m it stayed every time, the middle one of the three whirls never. With tennis balls or a longer crank it does not: large whirls go on past where they last. That is why the page offers only these.",
+        "left_out": "Left out: the string's own weight and stiffness; the balls' size except in the drag, and their spin; a drag coefficient that changes with the speed, and air the balls set moving; a motor that slows under load; the transitions themselves, the «irregular loops» between two whirls, and every motion that does not circle in step with the motor."
+      },
+      "sweet": {
+        "trick": "A hanging string with balls can swing freely to and fro in as many ways as it has balls, each at its own frequency: all together, the lowest against the upper ones, the middle one against the other two. When the motor turns just as fast as one of these swings swings, the small crank rocks it up, and the string flies out in just that shape. In between, the air brakes it again.",
+        "numbers": "For this page's string, the three natural frequencies lie at 21.6, 50.6 and 83.9 turns a minute – just where the balls fly out."
+      },
+      "symbols": {
+        "V": "upright part of the pull in the i-th piece",
+        "g": "gravitational acceleration",
+        "m": "mass of a ball",
+        "w": "slope of the i-th piece, complex: level over upright",
+        "omega": "the motor's angular speed",
+        "z": "place of the j-th ball in the turning plane, complex",
+        "F": "drag on the j-th ball, complex",
+        "k": "a ball's drag over its speed squared",
+        "rho": "density of air",
+        "cw": "drag coefficient of a ball",
+        "d": "diameter of a ball",
+        "h": "height of the i-th piece",
+        "ell": "length of a piece of string",
+        "z0": "top end of the string",
+        "a": "radius of the crank",
+        "omega_k": "k-th critical angular speed",
+        "x": "k-th zero of Lₙ",
+        "L": "Laguerre polynomial",
+        "n": "number of balls",
+        "q": "swing of the j-th ball, the lowest 1",
+        "Lc": "length of the whole string",
+        "sigma": "k-th zero of the Bessel function J₀",
+        "J0": "Bessel function of order zero",
+        "T": "pull on the motor",
+        "P": "power the motor gives to the air",
+        "r": "circle of the j-th ball",
+        "rho_j": "j-th place where it is computed",
+        "f": "how far one misses the crank's circle"
+      }
+    },
+    "checks": {
+      "cases": {
+        "whirl": {
+          "laguerre": {
+            "title": "Laguerre: 2.2576 rad/s",
+            "setting": "This page's string: three balls on 0.8 m each, at 21.6 rpm.",
+            "reads": "Müller: N equal masses spaced a = L/N; the natural frequencies, with Ω² = (a/g)ω², are the roots of L_N (equation 19).",
+            "why": "Checks the page's first critical speed against the smallest zero of L₃, by hand: x³ − 9x² + 18x − 6 = 0 becomes t³ − 9t − 6 = 0 with x = t + 3, by Viète x₁ = 0.415775; √(0.415775 · 9.80665/0.8) = 2.2576 rad/s, 21.56 rpm."
+          },
+          "third_mode": {
+            "title": "The third shape: 0.1219",
+            "setting": "This page's string at 83.9 rpm, the third critical speed.",
+            "reads": "Müller: the shape is q_j = L_{N−j}(ω²) (equation 18). Phaeno: «Sometimes one of the balls is moving not at all.»",
+            "why": "Checks the third shape: L₂(6.28995) = 1 − 12.580 + 19.781 = 8.2018, so the lowest ball is 1/8.2018 = 0.1219 as far out as the top one – the ball that hardly moves."
+          },
+          "bound": {
+            "title": "The DLMF's bound: 0.33 % below",
+            "setting": "This page's string at 21.5 rpm, the bound.",
+            "reads": "DLMF 18.16.10: x_{n,1} > j²_{0,1}/ν with ν = 4n + 2; the ratio of the two sides tends to 1 for large n. MathWorld: j_{0,1} = 2.4048.",
+            "why": "Checks the first critical speed against an independent bound: x₁ > 2.4048²/14 = 0.41308, so ω₁ > 2.2502 rad/s; the page lies 0.33 % above it, 0.5 % allowed. With many balls it becomes Kolodner's chain."
+          },
+          "kolodner": {
+            "title": "A hundred balls: Kolodner's chain",
+            "setting": "A hundred balls 2.4 cm apart, 2.4 m in all (the page shows its three), at 23.2 rpm.",
+            "reads": "Kolodner, as Amore, Boyd and Márquez quote him: the uniform string leaves the vertical at ω²l/g = σₙ²/4, σₙ the zeros of J₀; these are the eigenvalues of the linearised problem.",
+            "why": "Checks whether many balls become the uniform chain: σ₁/2 · √(g/L) = 1.2024 · √(9.80665/2.4) = 2.4305 rad/s; a hundred balls lie 0.25 % below, 1 % allowed."
+          },
+          "conical": {
+            "title": "One ball: the conical pendulum, 0.7746 m",
+            "setting": "One ball on 0.8 m, without crank or air, at 2·√(g/ℓ), 66.9 rpm (the page shows it with crank and air).",
+            "reads": "T sin θ = mv²/r, T cos θ = mg; the period t = 2π√(L cos θ/g).",
+            "why": "Checks the pass from the bottom up on the simplest case: at ω = 2√(g/L), cos θ = 1/4, the circle r = 0.8 m · √(15/16) = 0.7746 m."
+          },
+          "power": {
+            "title": "Crank and air: 6.75 mW",
+            "setting": "This page's string at 50.6 rpm, the second critical speed.",
+            "reads": "F = ½ρu²c_dA, for a sphere A = πr²; a smooth sphere has c_d = 0.47 in turbulent flow.",
+            "why": "Derived: in a steady whirl the air takes exactly what the crank puts in. Its end runs at a·ω across the crank, and the top piece pulls it back across with n·m·g·(y₀ − y₁)/h₁; the balls lose k·ω³·r³. Both give 6.75 mW.",
+            "step": "No source gives this balance. In a steady whirl the angular momentum about the axis does not change: the torque with which the top piece pulls on the crank, a·n·m·g·(y₀ − y₁)/h₁, cancels the air's torques on the balls, k·ω²·r³; times ω, both give the power."
+          }
+        }
+      },
+      "symbols": {
+        "whirl_omega1": "first critical angular speed",
+        "whirl_x1": "smallest zero of L₃",
+        "whirl_L3": "Laguerre polynomial of degree three",
+        "whirl_ell": "length of a piece of string (Müller's a)",
+        "whirl_q13": "swing of the top and the lowest ball",
+        "whirl_x3": "largest zero of L₃",
+        "whirl_Ln": "Laguerre polynomials",
+        "whirl_xn1": "smallest zero of Lₙ",
+        "whirl_j01": "first zero of J₀",
+        "whirl_nu": "the DLMF's auxiliary number",
+        "whirl_n": "number of balls",
+        "whirl_L": "length of the chain",
+        "whirl_sigma1": "first zero of J₀",
+        "whirl_t": "period of a turn",
+        "whirl_Lpend": "length of the pendulum",
+        "whirl_theta": "angle of the string to the vertical",
+        "whirl_omega": "angular speed",
+        "whirl_r": "the ball's circle",
+        "whirl_rho": "density of air",
+        "whirl_cd": "drag coefficient",
+        "whirl_A": "cross-section of a ball",
+        "whirl_d": "diameter of a ball",
+        "whirl_rj": "circle of the j-th ball",
+        "whirl_a": "radius of the crank",
+        "whirl_nm": "number and mass of the balls",
+        "whirl_y": "how far the first ball lags behind the crank",
+        "whirl_h1": "height of the top piece"
+      }
+    }
+  }
+}

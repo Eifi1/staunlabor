@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/ultrasound";
 import { ExhibitFrame } from "./exhibit-frame";
 import { startsRunning, useRunning } from "./play";
 import { RestartButton, RunPauseButton } from "./play-controls";
@@ -91,6 +92,7 @@ export function UltrasoundPage() {
   return (
     <ExhibitFrame
       exhibit="ultrasound"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.ultrasound.at.click")}</p>

@@ -1,0 +1,209 @@
+{
+  "experiments": {
+    "hover": {
+      "at": {
+        "table": "Une table dont le plateau est plein de fins trous. Dessous, une soufflerie pousse de l’air dans un caisson, et l’air monte par les trous. On y pose des disques : en papier, en plastique, en métal.",
+        "lift": "Certains se soulèvent et flottent sur un mince coussin d’air ; d’autres restent posés. Ce n’est pas le poids qui compte, mais le poids par surface.",
+        "glide": "Lancé, un disque qui flotte glisse loin, comme s’il n’y avait pas de frottement. À côté, le même disque est posé sur une table sans air : il s’arrête au bout d’un court trajet."
+      },
+      "view_lane": "Les deux pistes vues d’en haut : le disque sur la table à air et sur la table sans air",
+      "view_side": "Coupe à travers la table et le disque, en dessous la pression sous le disque",
+      "view_trick": "Les forces qui freinent le palet en fonction de sa vitesse",
+      "lane": {
+        "air": "avec air",
+        "lies": "avec air – posé",
+        "bare": "sans air"
+      },
+      "side": {
+        "box": "caisson d’air {{pa}} Pa",
+        "gap": "à {{h}} mm (exagéré)",
+        "lies": "posé sur la table",
+        "chart": "pression sous le disque",
+        "table": "caisson {{pa}} Pa",
+        "table_above": "caisson {{pa}} Pa ↑",
+        "need": "nécessaire {{pa}} Pa"
+      },
+      "play": {
+        "title": "Des disques sur la table à air",
+        "hint": "Choisissez un disque ou construisez le vôtre, réglez la soufflerie et lancez : en haut, il glisse sur le coussin d’air ; en bas, le même disque glisse sur la table sans air.",
+        "push": "Lancer",
+        "object": "Disque",
+        "objects": {
+          "paper": "Papier",
+          "puck": "Palet",
+          "coin": "Pièce"
+        },
+        "caption_lane": "Vu d’en haut : en haut sur la table à air, en bas sur la table sans air, tous deux lancés de même. L’image suit le disque qui flotte ; les traits sont tous les demi-mètres.",
+        "caption_side": "En coupe : l’air passe du caisson par les trous sous le disque et sort au bord ; l’interstice est fortement exagéré. En dessous, la pression à travers le disque (surface), la pression dans le caisson (tirets) et ce dont le disque a besoin en moyenne (pointillé).",
+        "diameter": "Diamètre",
+        "diameter_hint": "Le repère est le palet, 6 cm.",
+        "mass": "Masse",
+        "mass_hint": "Le repère est le palet, 15 g. La feuille de papier ronde, 28 cm, pèse 4,9 g.",
+        "thickness": "Épaisseur",
+        "thickness_hint": "Seul l’air devant le bord la ressent : plus le disque est épais, plus cet air le freine.",
+        "supply": "Pression dans le caisson",
+        "supply_hint": "La table ne peut pas créer plus de pression sous aucun disque. Le repère montre ce dont le disque a besoin : son poids divisé par sa surface.",
+        "speed_push": "Lancer",
+        "push_hint": "La vitesse à laquelle le disque part. Le repère est 1 m/s.",
+        "status": {
+          "floats": "Le disque flotte à {{gap}} mm : il lui faut {{need}} Pa, la table donne jusqu’à {{supply}} Pa.",
+          "lies": "Trop lourd pour cette table : le disque a besoin de {{need}} Pa, la table ne donne que {{supply}} Pa. Il reste posé et glisse comme sans air."
+        }
+      },
+      "figures": {
+        "need": "Pression nécessaire",
+        "gap": "Hauteur de vol",
+        "flow": "Air dessous",
+        "rim": "Air au bord",
+        "x": "Distance",
+        "v": "Vitesse",
+        "slide": "Sans air",
+        "glide": "Glissade entière",
+        "tau": "Constante de temps",
+        "shorter": "Plus courte avec l’impulsion de l’air, au plus"
+      },
+      "answer": {
+        "glides": "Lancé à {{push}} m/s, le disque glisse {{glide}} m sur le coussin d’air, sur une table plane sans fin ; sans air, il glisse {{slide}} cm, {{times}} fois moins loin. La distance exacte dépend aussi de l’air que la table souffle sous le disque en mouvement : s’il lui prenait toute l’impulsion qu’estime Leishman, la glissade serait au plus {{shorter}} % plus courte.",
+        "lies": "Ce disque ne flotte pas : il lui faut {{need}} Pa, plus que la table ne donne. Il glisse {{slide}} cm, comme sur la table sans air."
+      },
+      "model": {
+        "intro": "Ce qui porte : l’air sous le disque presse sur toute sa surface. Le disque flotte quand cette pression porte en moyenne son poids, comme sous un aéroglisseur (Leishman). Il ne peut pas s’établir sous lui plus de pression qu’il n’y en a dans le caisson de la table.",
+        "lift": "La pression moyenne sous le disque est son poids divisé par sa surface ; il ne peut flotter que si elle est inférieure à la pression dans le caisson.",
+        "lift_numbers": "Seul le poids par surface compte : un papier de bureau de 80 g/m² demande 0,78 Pa, quelle que soit la taille de la feuille. Le palet de la page, 6 cm et 15 g, demande 52,0 Pa, la pièce, 31 mm et 13 g, 169 Pa : avec 150 Pa dans le caisson elle reste posée, avec 300 Pa elle flotte à 0,10 mm.",
+        "feed_intro": "D’où vient l’air : chaque trou laisse passer l’air comme un orifice, poussé par la différence entre la pression du caisson et celle sous le disque. Les trous font 1,5 mm et sont espacés de 25 mm (supposé) : 0,28 % du plateau est du trou. Le coefficient de débit d’un orifice à arête vive est 0,61.",
+        "feed": "La quantité d’air qui arrive sous le disque par mètre carré et par seconde : la part de trou fois le coefficient de débit fois la vitesse que la différence de pression donne à l’air. La pression sous le disque est prise à sa moyenne.",
+        "gap_intro": "À quelle hauteur il flotte : tout l’air doit sortir sous le bord, par un interstice de hauteur h. Deux pertes à la suite maintiennent la pression : le frottement dans le mince film et la vitesse à laquelle l’air sort au bord. Dans le film, l’air s’écoule vers l’extérieur comme entre deux plaques (écoulement de Poiseuille plan).",
+        "profile": "Par l’anneau de rayon r doit passer tout l’air qui entre à l’intérieur ; entre deux plaques, cela demande un gradient de pression qui diminue avec le cube de l’interstice. La pression monte ainsi du bord vers le centre comme une parabole.",
+        "gap": "En moyenne sur le disque : la pression que demande la sortie au bord (Bernoulli) et la pression moyenne du film portent ensemble le disque. Cela fixe h.",
+        "gap_numbers": "Sous le palet sur 150 Pa arrivent 2,2 cm/s d’air, 3,7 litres par minute ; il flotte à 0,22 mm. Le film tient 97 % de la pression, l’air sort à 1,5 m/s, et sous le centre la pression est de 103 Pa. Le papier flotte à 3,0 mm, son film tient 69 %.",
+        "glide_intro": "La glissade : le disque entraîne l’air de l’interstice, qui adhère à la table. Dans le mince film, la vitesse croît régulièrement de zéro à la sienne (écoulement de Couette), et la contrainte de cisaillement est la viscosité de l’air fois la vitesse divisée par l’interstice. Devant son bord, il repousse l’air comme tout corps non profilé (coefficient de traînée d’environ 1).",
+        "drag": "La force de freinage : le film sur toute la surface, qui croît avec la vitesse, et l’air devant le bord, qui croît avec le carré de la vitesse.",
+        "slide": "Sans air, le disque repose sur la table et glisse avec un frottement de glissement qui ne dépend pas de la vitesse (coefficient 0,3, supposé) ; après cette distance, il s’arrête.",
+        "glide_numbers": "Le palet, lancé à 1 m/s, glisse 47,5 m, sur une table plane sans fin ; après 116 s, il a encore un dixième de sa vitesse. Sans air, il s’arrête après 17 cm, au bout de 0,34 s. À 1,3 m/s, l’air devant son bord le freine autant que le film ; lancé à 3 m/s, il glisse 99,6 m, 2,1 fois plus loin qu’à 1 m/s."
+      },
+      "computed": {
+        "system": "Le modèle a deux parties. La hauteur de vol découle d’une équation en h seul, sans le temps : les deux pertes diminuent quand h augmente, il y a donc une seule solution ; la page la trouve par dichotomie, jusqu’à ce que l’intervalle ne puisse plus être coupé en deux. La glissade est une équation différentielle du premier ordre pour la vitesse :",
+        "ode": "La masse fois l’accélération est la force de freinage, une part proportionnelle à la vitesse (k = μA/h), une à son carré (c = ρ·c_d·D·H/2). Avec 1/v au lieu de v, l’équation devient linéaire et se résout de façon exacte ; la distance est l’intégrale de la vitesse.",
+        "solved": "Rien n’est simulé pas à pas : chaque image met le temps écoulé depuis le lancer dans la formule exacte. Sans l’air devant le bord, ce serait une exponentielle de constante de temps τ = m/k, 64 s pour le palet, et la distance v₀·τ.",
+        "left_out": "Laissé de côté : l’air que la table souffle sous le disque en mouvement doit être porté à sa vitesse ; Leishman estime cette traînée de quantité de mouvement d’un aéroglisseur à au plus ṁ·v. Pour le palet, la glissade serait au plus 20 % plus courte, pour le papier léger et grand avec son fort débit d’air, 84 % : là, le chiffre de la page est trop grand. Laissés de côté aussi : les trous un par un (l’air est réparti uniformément ; un disque sur peu de trous est alimenté inégalement), une pression sous le centre supérieure à celle du caisson (où les trous débitent alors moins), une table inclinée (une pente de 1,6 mm par mètre tire sur le palet aussi fort que son film le freine à 1 m/s), un disque qui bascule ou tourne, les bandes aux extrémités et la poussée d’Archimède sur le disque."
+      },
+      "sweet": {
+        "trick": "L’astuce : le coussin d’air échange le frottement contre la viscosité de l’air. Le frottement de glissement freine aussi fort à toute vitesse ; le film d’air freine proportionnellement à la vitesse, et l’air est très peu visqueux. Plus le disque ralentit, moins il est freiné : par le calcul, il ne s’arrête jamais tout à fait.",
+        "numbers": "Pour le palet, cela fait à 1 m/s 0,41 mN contre 44 mN de frottement, 106 fois moins ; à 1 cm/s plus de 18 000 fois moins."
+      },
+      "trick": {
+        "caption": "Les forces qui freinent le palet sur 150 Pa en fonction de sa vitesse, les deux axes logarithmiques : le frottement sans air (horizontal), le film (avec la vitesse), l’air devant le bord (avec le carré de la vitesse) et les deux ensemble. En tirets, l’écart à 1 m/s.",
+        "friction": "frottement",
+        "film": "film",
+        "front": "air devant",
+        "total": "ensemble",
+        "axis_speed": "vitesse en m/s",
+        "axis_force": "force en N"
+      },
+      "symbols": {
+        "p": "pression moyenne sous le disque, au-dessus de celle de l’air ambiant",
+        "m": "masse du disque",
+        "g": "accélération de la pesanteur",
+        "A": "surface du disque",
+        "ps": "pression dans le caisson d’air de la table",
+        "D": "diamètre du disque",
+        "q": "air qui arrive sous le disque par mètre carré et par seconde",
+        "phi": "part du plateau qui est du trou",
+        "Cd": "coefficient de débit d’un trou",
+        "rho": "masse volumique de l’air, 1,2041 kg/m³ à 20 °C",
+        "d": "diamètre d’un trou",
+        "s": "écartement des trous",
+        "r": "distance au centre du disque",
+        "R": "rayon du disque",
+        "mu": "viscosité de l’air, 18,2 µPa·s à 20 °C",
+        "h": "hauteur de l’interstice sous le disque",
+        "V": "vitesse de l’air à la sortie au bord",
+        "Q": "débit d’air total sous le disque",
+        "F": "force de freinage",
+        "v": "vitesse du disque",
+        "cd": "coefficient de traînée du bord, 1",
+        "H": "épaisseur du disque",
+        "d0": "distance jusqu’à l’arrêt sans air",
+        "v0": "vitesse au lancer",
+        "muk": "coefficient de frottement de glissement, 0,3",
+        "k": "force de freinage du film par unité de vitesse, μA/h",
+        "c": "force de freinage de l’air devant par vitesse au carré",
+        "x": "distance depuis le lancer",
+        "t": "temps depuis le lancer",
+        "E": "part de la vitesse que laisserait le film seul"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hover": {
+          "coin": {
+            "title": "La pièce : 168,91 Pa nécessaires",
+            "setting": "La pièce de la page, 31 mm et 13 g, sur la table à 150 Pa.",
+            "reads": "Sous un aéroglisseur, la différence de pression sur la surface effective du coussin porte son poids : Δp_c = W/A_c = W/(π·R_c²).",
+            "why": "Vérifie la pression que la page attribue à un disque. À la main : 0,013 kg · 9,80665 m/s² / (π · (0,0155 m)²) = 168,91 Pa, plus que les 150 Pa du caisson : la pièce reste posée."
+          },
+          "paper": {
+            "title": "Une feuille de papier : 0,78453 Pa",
+            "setting": "La feuille ronde de papier de bureau de la page, 28 cm, 80 g/m², sur la table à 150 Pa.",
+            "reads": "Le papier de bureau courant fait 80 g/m², une feuille A4, un seizième de mètre carré, pèse donc 5 g. La pression qui porte un aéroglisseur est son poids divisé par la surface du coussin.",
+            "why": "Vérifie que seul le poids par surface compte. À la main : 0,080 kg/m² · 9,80665 m/s² = 0,78453 Pa, moins d’un pascal, quelle que soit la taille de la feuille."
+          },
+          "feed": {
+            "title": "L’air sous le palet : 2,20 cm/s",
+            "setting": "Le palet de la page, 6 cm et 15 g, sur la table à 150 Pa.",
+            "reads": "Le coefficient de débit est le rapport du débit réel au débit idéal : C_d = ṁ/(A·√(2ρΔP)). Les orifices à arête vive ont des coefficients d’environ 0,6 à 0,63. À 20 °C et 101,325 kPa, l’air sec a une masse volumique de 1,2041 kg/m³.",
+            "why": "Vérifie combien d’air les trous laissent passer sous le disque. À la main, trou par trou : 0,61 · π · (0,75 mm)² · √(2 · 97,97 Pa / 1,2041 kg/m³) par trou, un trou par (25 mm)² : 2,20 cm/s, soit 2,20 cm³ par seconde sur chaque centimètre carré."
+          },
+          "film": {
+            "title": "Le film sous le palet : 0,2202 mm",
+            "setting": "Le palet de la page sur la table à 150 Pa.",
+            "reads": "Entre deux plaques parallèles infiniment longues distantes de h, un gradient de pression constant G fait passer Q = G·h³/(12μ) par mètre de largeur. À la jupe d’un aéroglisseur, l’air sort à V_c = √(2Δp_c/ρ) (Bernoulli). La viscosité de l’air vaut 2,791·10⁻⁷·T^0,7355 Pa·s, T en kelvins.",
+            "why": "Vérifie la hauteur de vol de la page par un calcul à la main : anneau par anneau, 4000 anneaux, le gradient de l’écoulement de Poiseuille plan sommé du bord au centre et moyenné sur la surface, plus la sortie au bord ; puis h coupé en deux jusqu’à ce que la pression porte le palet : 0,2202 mm. La somme diffère de l’intégrale d’une part sur 10⁸.",
+            "step": "Aucune source ne calcule le film sous un disque. Par l’anneau de rayon r doit passer l’air qui entre à l’intérieur, q·π·r², soit q·r/2 par mètre de pourtour ; l’écoulement de Poiseuille plan donne pour cela le gradient G = 12μ·(q·r/2)/h³. Au bord reste la pression que demande la sortie ; film et sortie sont deux pertes à la suite et s’additionnent."
+          },
+          "slide": {
+            "title": "Sans air : 0,16995 m",
+            "setting": "Le palet de la page sur la table sans air, lancé à 1 m/s.",
+            "reads": "La distance de freinage depuis une vitesse initiale v découle de W = E : d = v²/(2μg). La plupart des couples de matériaux secs ont des coefficients de frottement entre 0,3 et 0,6.",
+            "why": "Vérifie la comparaison de la page, la table sans air. À la main : (1 m/s)² / (2 · 0,3 · 9,80665 m/s²) = 0,16995 m."
+          },
+          "glide": {
+            "title": "Lancé à 3 m/s : 99,58 m",
+            "setting": "Le palet de la page sur la table à 150 Pa, lancé à 3 m/s.",
+            "reads": "Dans l’écoulement de Couette, la contrainte de cisaillement est partout la même : la viscosité fois U/h. L’équation de traînée s’écrit F_d = ½·ρ·u²·c_d·A, A la projection perpendiculaire au mouvement ; un corps rugueux non profilé a un c_d d’environ 1.",
+            "why": "Vérifie la glissade de la page par son équation du mouvement, résolue à la main pas à pas : Runge-Kutta classique avec 400 pas par constante de temps sur 60 constantes de temps, le reste ajouté ensuite : 99,58 m, 2,1 fois plus loin qu’à 1 m/s. Le film de la page, 0,22 mm, est repris.",
+            "step": "Aucune source ne donne le mouvement d’un disque qui glisse. La contrainte de Couette μ·v/h sur la surface A et la traînée ½·ρ·v²·c_d·D·H du bord sont les forces ; selon Newton m·dv/dt = −(μA/h)·v − ½·ρ·c_d·D·H·v², et la distance est l’intégrale de la vitesse."
+          }
+        }
+      },
+      "symbols": {
+        "hover_p": "différence de pression sous le disque",
+        "hover_W": "poids",
+        "hover_Ac": "surface effective du coussin",
+        "hover_m": "masse du disque",
+        "hover_Rc": "rayon du coussin",
+        "hover_mA": "masse surfacique du papier",
+        "hover_q": "air par mètre carré et par seconde sous le disque",
+        "hover_s": "écartement des trous",
+        "hover_Cd": "coefficient de débit d’un trou",
+        "hover_d": "diamètre d’un trou",
+        "hover_ps": "pression dans le caisson d’air",
+        "hover_rho": "masse volumique de l’air",
+        "hover_r": "distance au centre",
+        "hover_mu": "viscosité de l’air",
+        "hover_h": "hauteur de l’interstice",
+        "hover_R": "rayon du disque",
+        "hover_V": "vitesse de l’air au bord",
+        "hover_d0": "distance jusqu’à l’arrêt",
+        "hover_v": "vitesse du disque",
+        "hover_muk": "coefficient de frottement de glissement",
+        "hover_t": "temps",
+        "hover_A": "surface du disque",
+        "hover_cd": "coefficient de traînée du bord",
+        "hover_D": "diamètre du disque",
+        "hover_H": "épaisseur du disque",
+        "hover_x": "glissade entière"
+      }
+    }
+  }
+}

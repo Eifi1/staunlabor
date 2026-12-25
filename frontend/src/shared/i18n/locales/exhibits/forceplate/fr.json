@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "forceplate": {
+      "at": {
+        "scale": "Montez sur une balance à aiguille et fléchissez vite les genoux. L’aiguille descend d’abord, bien que vous ne soyez pas plus léger. C’est seulement en freinant en bas qu’elle monte bien au-delà de votre poids.",
+        "you": "Ici, un personnage saute sur une balance qui suit chaque instant. Vous décidez de la profondeur de sa flexion, de la force de sa poussée et de la douceur de sa réception."
+      },
+      "view_scene": "Un personnage saute sur une balance ; à côté, le cadran avec l’aiguille et le poids comme repère",
+      "view_chart": "L’affichage de la balance au fil du temps, de la station debout au retour à la station debout",
+      "view_trick": "Trois barres : l’impulsion donne de la quantité de mouvement, le vol en retire le double, la réception compense",
+      "scene": {
+        "standing": "debout",
+        "weight": "poids {{kg}} kg"
+      },
+      "chart": {
+        "reading": "affichage, en multiples du poids",
+        "weight": "poids",
+        "time": "temps en s",
+        "caption": "1 se laisser tomber, 2 se retenir (on ne freine qu’au-dessus de la ligne du poids), 3 pousser, 4 voler, 5 se recevoir, 6 se relever. Les surfaces sous la ligne du poids et au-dessus sont égales au total. Si une phase est trop courte, son numéro manque."
+      },
+      "bars": {
+        "push": "impulsion",
+        "flight": "vol",
+        "landing": "réception"
+      },
+      "play": {
+        "title": "Sautez",
+        "hint": "Faites sauter le personnage et observez l’aiguille juste avant l’impulsion. Le curseur « Instant » permet de figer chaque moment.",
+        "caption": "Hauteurs, temps et affichage sont calculés, les hauteurs à l’échelle. Le point est le centre de masse. La flexion des membres est seulement dessinée.",
+        "moment": "Instant",
+        "moment_hint": "Secondes écoulées depuis que le personnage se laisse tomber.",
+        "depth": "Profondeur de la flexion",
+        "depth_hint": "De combien le centre de masse descend avant l’impulsion.",
+        "most": "Affichage maximal à la poussée",
+        "most_hint": "En multiples du poids. Le modèle ne vérifie pas si des jambes y parviennent.",
+        "least": "Affichage minimal avant",
+        "least_hint": "En multiples du poids. Plus il est petit, plus le personnage se laisse tomber vite.",
+        "give": "Profondeur de la réception",
+        "give_hint": "De combien le centre de masse descend à la réception sous sa hauteur debout.",
+        "lower": "Plus bas au contact",
+        "lower_hint": "De combien le centre de masse est plus bas qu’au décollage quand les pieds retouchent la balance.",
+        "mass": "Masse",
+        "mass_hint": "Elle change les kilogrammes affichés, pas la hauteur du saut.",
+        "height": "Hauteur du saut",
+        "height_note": "depuis le décollage",
+        "clock": "Hauteur d’après le temps de vol",
+        "clock_note": "comme calcule un chronomètre",
+        "flight": "Temps de vol",
+        "takeoff": "Vitesse au décollage",
+        "contact": "Du repos au décollage",
+        "peak": "Affichage maximal à la réception",
+        "mean": "Affichage moyen",
+        "mean_note": "de la station debout à la station debout",
+        "status": {
+          "before": "Le personnage est immobile, la balance montre son poids : {{kg}} kg. Lancez le saut.",
+          "sinking": "Moins que le poids, jusqu’à {{least}} kg : le personnage se laisse tomber et descend de plus en plus vite.",
+          "braking": "Plus que le poids : les jambes freinent la descente.",
+          "pushing": "Plus que le poids, d’abord {{most}} kg : les jambes poussent le personnage vers le haut.",
+          "last": "Juste avant le décollage, de nouveau moins que le poids : le personnage monte encore, mais ralentit déjà.",
+          "flight": "En l’air, la balance ne montre rien. Le vol dure {{flight}} s et monte de {{height}} cm.",
+          "landing": "La réception : jusqu’à {{landing}} kg pendant que les jambes amortissent la chute.",
+          "rise": "Le personnage se relève : la balance montre d’abord un peu plus, puis un peu moins que le poids.",
+          "after": "De nouveau {{kg}} kg. En moyenne sur tout le saut, la balance a aussi montré {{mean}} kg."
+        }
+      },
+      "sweet": {
+        "answer": "Que montre donc la balance ? Pendant la flexion, moins que le poids : qui se laisse tomber appuie moins sur le sol. Pour le personnage du début, ce sont un instant 18 kg seulement au lieu de 70. Puis il freine et pousse, et la balance monte jusqu’à 196 kg. En l’air, elle ne montre rien ; à la réception, jusqu’à 213 kg dans ce modèle.",
+        "trick": "L’astuce : ce que la balance montre en moins à un moment, elle le montre en trop à un autre. Avant et après le saut, le personnage est immobile ; les deux doivent donc s’annuler. En vol seulement, il manque 378,8 N·s, force multipliée par temps. L’impulsion et la réception en apportent 189,4 chacune.",
+        "caption": "La quantité de mouvement du personnage du début, pas à pas : ce que donnent l’impulsion et la réception, le vol le reprend.",
+        "mean": "C’est pourquoi l’affichage moyen sur tout le saut est exactement le poids. Cela ne dépend pas du modèle : c’est vrai de tout saut qui commence et finit debout et immobile, si la balance est assez rapide.",
+        "dip": "Pourquoi descendre si bas ? Parce que compte la distance sur laquelle les jambes poussent. Si le personnage descend deux fois moins, 13 cm au lieu de 26, il monte dans ce modèle, à force égale, de 23 cm au lieu de 37. Et pourquoi un élan plutôt qu’un départ accroupi, immobile ? Qui freine sa descente pousse déjà fort au point le plus bas ; depuis la position accroupie, la force doit d’abord monter. C’est un avantage selon Linthorne ; la cause exacte est débattue."
+      },
+      "model": {
+        "intro": "Le modèle suit la courbe que le chercheur en sciences du sport Nicholas Linthorne a enregistrée avec une plateforme de force. C’est une balance dans le sol, qui mesurait ici mille fois par seconde. Tout se passe à la verticale, et chaque hauteur est celle du centre de masse.",
+        "reading": "Une balance ne mesure pas le poids, mais la force avec laquelle on appuie dessus. Si le corps est accéléré vers le bas, a est négatif et l’affichage M est plus petit que la masse. S’il est accéléré vers le haut, il est plus grand. En l’air, a = −g, et elle ne montre rien.",
+        "area": "Force fois temps, c’est de la quantité de mouvement. La surface accumulée par la courbe au-dessus du poids jusqu’à un instant, moins la surface au-dessous, est la masse multipliée par la vitesse du corps à cet instant.",
+        "area_numbers": "Pour le personnage du début, il reste 189 N·s au décollage, soit 2,71 m/s pour 70 kg. Dans les 0,02 s qui précèdent, la balance montre déjà de nouveau moins que le poids. C’est pourquoi le personnage est le plus rapide juste avant le décollage, et non au moment du décollage.",
+        "push": "À partir du point le plus bas, les jambes poussent d’abord avec p fois le poids, puis la force tombe à zéro au décollage. La distance est fixée : la profondeur de la flexion et encore 9 cm jusqu’à la pointe des pieds. Distance et force donnent la durée et la vitesse. La puissance cinq est notre choix, pour que la force tombe aussi tard et aussi vite que chez Linthorne.",
+        "push_numbers": "On monte donc plus haut avec plus de force ou plus de distance. Avec au plus 2,2 fois le poids au lieu de 2,8, ce sont 22 cm au lieu de 37. La rapidité avec laquelle le personnage se laisse d’abord tomber ne change que la durée dans ce modèle, car c’est vous qui réglez la force. Pour le sauteur de Linthorne, une flexion rapide aidait : en bas, les jambes poussaient plus fort.",
+        "flight": "La vitesse au décollage donne la hauteur. On peut aussi chronométrer seulement le vol, comme le font les tapis à contact. C’est exact si le corps se reçoit aussi tendu qu’il a décollé.",
+        "measured": "Le plus souvent, les genoux sont déjà un peu fléchis à la réception. Si le centre de masse est alors 4 cm plus bas, le chronomètre donne 39,3 cm au lieu de 37,3. Linthorne indique 0,5 à 2 cm comme erreur habituelle. Son sauteur montait de 37,5 cm avec élan, et de 3,8 cm de moins en partant accroupi, sans élan.",
+        "to_weightless": "Une balance qui ne montre plus rien, sans que personne ne saute :",
+        "to_moon": "Jusqu’où va un saut sur la Lune :",
+        "to_muscle": "Pourquoi un muscle ne tire pas à la fois vite et fort :"
+      },
+      "computed": {
+        "closed": "La courbe se compose de six morceaux, dont la vitesse et la hauteur s’écrivent en formules fermées. Vous choisissez l’affichage minimal, le maximal et la profondeur ; les durées résultent du fait que le personnage est immobile au point le plus bas. Un test intègre l’affichage deux fois par petits pas, comme Linthorne avec ses mesures, et retrouve le même mouvement.",
+        "dip": "Pendant la chute, l’affichage descend sur une demi-onde de cosinus du poids à sa plus petite valeur ; ensuite, il monte sur une seconde jusqu’à la plus grande. Le freinage commence dès qu’il dépasse le poids.",
+        "landing": "La réception est notre hypothèse : un arc dont la hauteur et la durée sont telles que le personnage s’immobilise à la profondeur réglée. Il se relève ensuite en une seconde.",
+        "left_out": "Ne sont pas dans le modèle : le choc bref du premier instant d’une vraie réception, les bras qui se balancent, le mouvement latéral, l’air, l’inertie d’un pèse-personne et la question de savoir si des jambes peuvent pousser si fort depuis cette profondeur. Les courbes réelles sont moins lisses et diffèrent d’une personne à l’autre."
+      },
+      "symbols": {
+        "F": "force entre les pieds et la balance",
+        "m": "masse du personnage",
+        "g": "accélération de la pesanteur",
+        "a": "accélération du centre de masse, positive vers le haut",
+        "M": "affichage de la balance",
+        "t": "temps ; dans la formule de la poussée, depuis le point le plus bas",
+        "v": "vitesse du centre de masse ; dans la formule de la hauteur, celle du décollage",
+        "p": "affichage maximal divisé par le poids",
+        "T": "durée de la poussée",
+        "D": "profondeur de la flexion",
+        "H": "hauteur au-dessus de la station debout au décollage, 0,09 m",
+        "h": "hauteur du saut depuis le décollage",
+        "hU": "hauteur donnée par un chronomètre",
+        "tF": "temps de vol",
+        "l": "affichage minimal divisé par le poids",
+        "s": "temps dans la phase divisé par sa durée, de 0 à 1",
+        "q": "hauteur de l’arc à la réception",
+        "Tg": "durée du saut entier, de la station debout à la station debout"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "forceplate_J": "quantité de mouvement au décollage",
+        "forceplate_m": "masse du personnage",
+        "forceplate_v": "vitesse au décollage",
+        "forceplate_vt": "vitesse du centre de masse pendant la poussée",
+        "forceplate_g": "accélération de la pesanteur",
+        "forceplate_t": "temps de vol",
+        "forceplate_down": "temps jusqu’au point le plus bas",
+        "forceplate_T1": "durée de la chute",
+        "forceplate_T2": "durée de la retenue, jusqu’au point le plus bas",
+        "forceplate_T3": "durée de la poussée",
+        "forceplate_dh": "erreur du chronomètre",
+        "forceplate_h": "hauteur du saut",
+        "forceplate_F": "force entre les pieds et la balance",
+        "forceplate_mean": "affichage moyen",
+        "forceplate_whole": "durée du saut entier"
+      },
+      "cases": {
+        "forceplate": {
+          "impulse": {
+            "setting": "Le personnage du début : 70 kg, 26 cm de profondeur, au plus 2,8 fois le poids.",
+            "title": "L’impulsion donne 188 N·s",
+            "reads": "La quantité de mouvement au décollage.",
+            "why": "Compare avec le saut mesuré par Linthorne. Profondeur, force et forme de la courbe ont été choisies d’après sa figure ; on vérifie que sa quantité de mouvement en découle aussi."
+          },
+          "airborne": {
+            "setting": "Le personnage du début : 70 kg, 26 cm de profondeur, au plus 2,8 fois le poids.",
+            "title": "0,553 s en l’air",
+            "reads": "Le temps du décollage au contact.",
+            "why": "Compare avec le temps de vol mesuré du même saut."
+          },
+          "down": {
+            "setting": "Le personnage du début : 70 kg, 26 cm de profondeur, au plus 2,8 fois le poids.",
+            "title": "0,45 s jusqu’au point le plus bas",
+            "reads": "Le temps du premier relâchement à l’arrêt en bas.",
+            "why": "Vérifie les durées que le modèle trouve lui-même. La valeur de comparaison est lue sur une courbe imprimée, à environ 0,01 s près."
+          },
+          "mean": {
+            "setting": "Le personnage du début : 70 kg, 26 cm de profondeur, au plus 2,8 fois le poids.",
+            "title": "En moyenne le poids : 70 kg",
+            "reads": "L’affichage moyen, de la station debout au retour à la station debout.",
+            "why": "Vérifie la réponse de la page : les surfaces sous les six morceaux de la courbe doivent donner ensemble le poids multiplié par la durée.",
+            "step": "Avant et après, le personnage est immobile, sa quantité de mouvement est nulle les deux fois. L’intégrale de la force moins le poids est donc nulle."
+          },
+          "clock": {
+            "title": "Réception 4 cm plus bas : 2 cm de trop",
+            "setting": "Au contact, le centre de masse est 4 cm plus bas qu’au décollage.",
+            "reads": "La hauteur d’après le temps de vol moins la hauteur du saut.",
+            "why": "Vérifie l’erreur que la source donne pour 1 à 4 cm : 0,5 à 2 cm."
+          },
+          "work": {
+            "title": "La hauteur d’après le travail : 24,6 cm",
+            "setting": "20 cm de profondeur, au plus 2,5 fois le poids.",
+            "reads": "La hauteur du saut.",
+            "why": "Vérifie la hauteur d’une seconde façon : par force fois distance au lieu de force fois temps.",
+            "step": "La force moins le poids, multipliée par la vitesse, est sommée numériquement sur la poussée de 29 cm. Ce travail divisé par le poids est la hauteur."
+          }
+        }
+      }
+    }
+  }
+}

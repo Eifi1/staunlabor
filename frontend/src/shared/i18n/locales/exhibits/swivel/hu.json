@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "swivel": {
+      "front_view": "A széken ülő ember elölről, a kereket a tengelyénél fogva tartja; a nézet a székkel együtt fordul",
+      "top_view": "A szék felülről, az emberrel és a kerékkel; a padló jelei állnak",
+      "at": {
+        "sit": "Egy szék szabadon forog az oszlopán. Az ember leül rá, és egy kerékpárkereket tart a tengelye két végén lévő fogantyúknál fogva; valaki kézzel megpörgeti a kereket, a tengely függőleges.",
+        "tilt": "Ha a tengelyt oldalra billentik, a szék forogni kezd. Fejjel lefelé fordított kerékkel még gyorsabban forog; ha a kereket visszafordítják, a szék újra megáll – majdnem."
+      },
+      "play": {
+        "title": "A forgószéken",
+        "hint": "Fogja meg a tengely felső fogantyúját, és billentse meg, vagy fordítsa át a kereket a gombbal. A szék forogni kezd, amint a kerék pörgése már nem felfelé mutat.",
+        "turn_over": "Átfordítás",
+        "tilt": "A tengely dőlése",
+        "tilt_hint": "Hová fordítja a kéz a tengelyt, függőlegestől (0°) fejjel lefelé (180°); legfeljebb fél fordulatot másodpercenként.",
+        "reach": "Kerék a test előtt",
+        "reach_hint": "Az oszloptól az agyig: közel a mellkashoz vagy nyújtott karral. Ha közelebb húzza, miközben a szék forog, gyorsabban forog.",
+        "spin": "A kerék pörgése",
+        "spin_hint": "Fordulat másodpercenként, leülés előtt beállítva: új pörgés nyugalomból indul újra.",
+        "caption": "Balra elölről, a nézet a székkel együtt fordul; jobbra felülről, a padló áll. A színes pont egy küllő vége.",
+        "verdict": "Átfordított kerékkel a szék {{flip}} fordulatot tesz meg másodpercenként, abba az irányba, amerre a kerék kezdetben forgott – valamivel több mint kétszer olyan gyorsan, mint vízszintes tengellyel ({{level}})."
+      },
+      "figures": {
+        "turn": "A szék forgása",
+        "per_s": "per s",
+        "tilt": "Dőlés",
+        "torque": "Forgatónyomaték a kézben",
+        "push": "Forgatónyomaték a széken",
+        "chair_share": "A szék perdülete",
+        "wheel_up": "A keréké, felfelé",
+        "wheel_inertia": "A kerék tehetetlenségi nyomatéka",
+        "wheel_momentum": "A kerék perdülete",
+        "chair_inertia": "A szék tehetetlenségi nyomatéka",
+        "stops": "Átfordítva megáll ennyi idő után"
+      },
+      "chart": {
+        "hint": "A szék forgása a dőlés függvényében, nyugalomból és súrlódás nélkül, a fent beállított kerékhelyzethez; a vonal a mostani dőlést jelöli.",
+        "turn": "A szék forgása",
+        "tilt": "Dőlés",
+        "now": "most",
+        "time": "Idő"
+      },
+      "change": {
+        "title": "Változtasson a kiállítási tárgyon",
+        "hint": "A kiállítási tárgy adatait nem tették közzé; 28 colos, nehezített abroncsú kereket és kb. 70 kg-os ülő embert feltételezünk. Minden változtatás után nyugalomból indul újra.",
+        "rim": "A kerékabroncs tömege",
+        "rim_hint": "Az abroncs a gumival, vékony gyűrűként; a küllők és az agy kimaradnak.",
+        "seated": "Szék és ülő ember",
+        "seated_hint": "Tehetetlenségi nyomatékuk az oszlop körül, karok nélkül. Feltételezett: ülő ember függőleges tengely körüli mérését nem találtuk.",
+        "friction": "Csapágysúrlódás",
+        "friction_hint": "Állandó nyomaték a szék forgása ellen, feltételezett; a széket sosem forgatja vissza."
+      },
+      "model": {
+        "intro": "A szék csapágya minden lökéssel szemben megtartja az oszlopot, csak a forgatással szemben nem. A függőleges körül kívülről csak a kis súrlódása hat, ezért a függőleges körüli perdület olyan marad, amilyen volt.",
+        "kept": "A függőleges körüli perdületnek két része van: a szék forgása mindazzal, ami rajta van, és a kerék pörgésének felfelé mutató része. Amit az egyik elveszít, azt a másik megnyeri.",
+        "wheel": "A kerék perdülete a tengelye mentén fekszik: az abroncs, egy vékony gyűrű, tehetetlenségi nyomatéka körülötte m·r². Csapágyát szabadnak tekintjük, így a tengely körüli pörgés megmarad; a kéz csak az irányát fordítja.",
+        "chair": "Ami a székkel együtt forog: a szék az ülő emberrel (feltételezett), minden kar mint rúd a válltól az agyig, az elöl vitt kerék, és a megdöntött kerék saját forgása a függőleges körül, amely nem a tengelye mentén van: m·r² fele, annál inkább, minél jobban meg van döntve.",
+        "turn": "Nyugalomból, függőleges tengellyel indulva a szék csak a dőlés szerint forog: függőlegesen egyáltalán nem, vízszintesen valamivel kevesebb mint a legnagyobb sebessége felével, és fejjel lefelé a leggyorsabban, amikor a kerék perdületének kétszerese az övé.",
+        "hands": "A tengely billentése a pörgés irányát fordítja, és ehhez forgatónyomaték kell a kézből. Függőleges része az a lökés, amelyet a szék visszakap: a billentés elején semmi, vízszintes tengellyel az egész.",
+        "left_out": "Kimarad: a küllők és az agy, a kerék csapágya, a karok saját mozgása billentés közben, a fogantyúk távolsága az agytól, a levegő. Amíg a szék körbeviszi a megdöntött kereket, a kéz ezen felül keresztirányú nyomatékot is érez; a kijelzés ezt kihagyja."
+      },
+      "symbols": {
+        "Lz": "a függőleges körüli perdület",
+        "Ic": "a székkel együtt forgó rész tehetetlenségi nyomatéka",
+        "Omega": "a szék forgása",
+        "Iw": "a kerék tehetetlenségi nyomatéka a tengelye körül",
+        "omega": "a kerék pörgése",
+        "theta": "a tengely dőlése a függőlegestől",
+        "m": "az abroncs tömege",
+        "r": "az abroncs sugara",
+        "n": "a kerék fordulatai másodpercenként",
+        "I0": "a szék és az ülő ember, karok nélkül",
+        "ma": "egy kar tömege",
+        "s": "milyen messze van oldalt az oszloptól mindkét váll",
+        "d": "milyen messze van az agy az oszlop előtt",
+        "tau": "a tengelyt fordító forgatónyomaték",
+        "theta_dot": "milyen gyorsan billentik a tengelyt",
+        "tau_z": "függőleges része, a széket érő lökés",
+        "Omega_flip": "a szék forgása átfordított kerékkel",
+        "h": "a szék része a perdületből, tehetetlenségi nyomatéka szorozva a forgásával",
+        "tau_f": "a csapágy súrlódási nyomatéka",
+        "dt": "egy képkocka ideje"
+      },
+      "sweet": {
+        "flip": "Fejjel lefelé a kerék pörgése lefelé mutat: a széknek a felfelé mutató rész kétszeresét kell pótolnia. Ebben az összeállításban másodpercenként {{flip}} fordulatot tesz meg, vízszintes tengellyel pedig {{level}} fordulatot – az átfordított és a vízszintes forgás aránya tehát {{ratio}}. Valamivel több mint kétszer, mert vízszintesen a kerék saját átmérője is forog a székkel.",
+        "formula": "Nyugalomból átfordítva: a kerék perdületének kétszerese, elosztva mindarra, ami a székkel együtt forog.",
+        "hands": "A forgás nincs ingyen. A kerék egy másodperc alatti átfordításához {{torque}} N·m kell a kézben, és a forgó széknek {{energy}} J energiája van. Ez csak az ember izmaiból jöhet, mert a kerék ugyanolyan gyorsan pörög, mint előtte.",
+        "replay_free": "A grafikon: egy másodperc után átfordítva, tíz másodpercig tartva, visszafordítva. Súrlódás nélküli csapággyal a szék megtartja a forgását, amíg a kerék átfordítva marad, és pontosan akkor áll meg, amikor a kerék újra függőleges.",
+        "replay": "A grafikon: egy másodperc után átfordítva, tíz másodpercig tartva, visszafordítva. A csapágy közben elvett a szék perdületéből, ezért visszafordításkor a szék nem áll meg: {{back}} fordulattal forog hátrafelé másodpercenként, amíg a súrlódás meg nem állítja. Átfordítva és tartva {{stops}} s után állna meg."
+      },
+      "computed": {
+        "system": "A forgáshoz nincs megoldandó differenciálegyenlet: ami megmarad, az közvetlenül megadja a szék forgását minden dőlésnél. Csak a csapágy súrlódása hat az időben, és egy állandó nyomaték minden másodpercben ugyanannyit vesz el a szék részéből, amíg az nulla nem lesz – ez pontos. Az oldal képkockánként egy lépést tesz, egy hatvanad másodpercet:",
+        "step": "A szék része a perdületből, amit a csapágy meghagy belőle, a perdület a lépés után, és a szék forgása.",
+        "hands": "A kéz a kért dőlés felé fordítja a tengelyt, legfeljebb fél fordulattal másodpercenként: a kerék egy másodperc alatt fordul át, és a kézben lévő nyomaték ennek a sebességnek a pörgettyűnyomatéka.",
+        "check": "Ugyanaz a lépés fut Pythonban (a számítómagban) és a böngészőben; mindkettőnek ugyanazokat a számokat kell adnia, és a lenti ellenőrzések a számítómag ciklusát az oldal lépésével futtatják."
+      }
+    },
+    "checks": {
+      "cases": {
+        "swivel": {
+          "wheel": {
+            "title": "A kerék perdülete",
+            "setting": "Az oldal kereke: 2 kg abroncs 33 cm-en, másodpercenként három fordulat.",
+            "reads": "Az abroncs, egy vékony gyűrű, tehetetlenségi nyomatéka a tengelye körül m·r²; a pörgéssel szorozva ez a tengely menti perdület.",
+            "why": "Azt a számot ellenőrzi, amelyre minden más épül: 4,11 kg·m²/s."
+          },
+          "flip": {
+            "title": "Átfordítva: a kerék kétszerese",
+            "setting": "Nyugalomból, függőleges kerékkel, egy másodperc alatt átfordítva; a csapágyban nincs súrlódás.",
+            "reads": "Függőlegesen a kerék hordozza az egész perdületet; fejjel lefelé a sajátja ellenkező irányba mutat, így a szék a kerékének kétszeresét veszi át.",
+            "why": "Az oldal ciklusát a tankönyvi eredménnyel veti össze: 2,58 rad/s, 0,41 fordulat másodpercenként. A szék tehetetlenségi nyomatékát itt összegezzük, a karokat a Steiner-tétellel.",
+            "step": "Az első forrás adja a kétszerest; a második, hogy egy összeg megmarad, ahol nem hat forgatónyomaték – itt a függőleges körül, mert a csapágy nem tudja forgatni a széket; a harmadik a rudat a közepe körül, az oszlophoz eltolva; a negyedik a gyűrűt."
+          },
+          "level": {
+            "title": "Vízszintesre billentve",
+            "setting": "Nyugalomból, a tengely fél másodperc alatt vízszintesre billentve; súrlódás nélkül.",
+            "reads": "Vízszintesen a pörgésből semmi sem mutat felfelé: a széké az egész. A vízszintes kerék ráadásul a saját átmérője körül is forog a székkel, ½·m·r².",
+            "why": "A szék forgását ellenőrzi vízszintes tengellyel, 1,25 rad/s: valamivel kevesebb, mint az átfordítás utáninak a fele, ahogy az oldal mondja.",
+            "step": "Egyik forrás sem tárgyalja a félúton lévő dőlést; a megmaradó függőleges rész (az első két forrás) és a gyűrű egy átmérő körül (a harmadik) adja meg."
+          },
+          "push": {
+            "title": "A lökés vízszintes tengellyel",
+            "setting": "Egy másodperc alatt átfordítva, súrlódás nélkül: a tengely fél fordulattal másodpercenként fordul.",
+            "reads": "A pörgés irányának θ̇ sebességű fordításához τ = θ̇·L kell; vízszintes tengellyel ez teljes egészében a függőleges körül hat, és a szék kapja meg.",
+            "why": "Azt a lökést ellenőrzi, amelyet a ciklus vízszintes tengellyel ad a széknek: 12,9 N·m.",
+            "step": "Tatum τ = Ω × L képlete a függőleges körül forgatott pörgettyűre szól; itt a tengelyt keresztben fordítják, Ω ⊥ L, tehát τ = θ̇·L, és vízszintes tengellyel felfelé mutat."
+          },
+          "bearing": {
+            "title": "Amit a csapágy elvesz",
+            "setting": "Egy másodperc alatt átfordítva és tartva, 0,1 N·m súrlódás a csapágyban.",
+            "reads": "A csapágy nyomatéka minden másodpercben ugyanannyi perdületet vesz el: tíz másodperccel az átfordítás kezdete után a széknek a kerék perdületének kétszerese jut, mínusz tíz másodpercnyi súrlódási nyomaték.",
+            "why": "A forgás lassú csökkenését ellenőrzi az oldalon: tíz másodperc után 2,27 rad/s a 2,58 helyett.",
+            "step": "Az első forrás adja a dL/dt = Στ összefüggést; a csapágy súrlódása az egyetlen nyomaték a függőleges körül, és az átfordítás első lépésétől hat, amikor a szék forogni kezd."
+          }
+        }
+      },
+      "symbols": {
+        "swivel_L": "a kerék perdülete a tengelye mentén",
+        "swivel_I": "az abroncs tehetetlenségi nyomatéka a tengelye körül",
+        "swivel_omega": "a kerék pörgése",
+        "swivel_m": "az abroncs tömege",
+        "swivel_r": "az abroncs sugara",
+        "swivel_n": "a kerék fordulatai másodpercenként",
+        "swivel_Omega": "a szék forgása",
+        "swivel_Ic": "ami a székkel együtt forog, függőleges tengellyel",
+        "swivel_I0": "a szék és az ülő ember, karok nélkül",
+        "swivel_ma": "egy kar tömege",
+        "swivel_l": "egy kar hossza a válltól az agyig",
+        "swivel_s": "milyen messze van oldalt az oszloptól mindkét váll",
+        "swivel_d": "milyen messze van az agy az oszlop előtt",
+        "swivel_tau": "a széket érő lökés",
+        "swivel_theta_dot": "milyen gyorsan fordítják a tengelyt",
+        "swivel_tauf": "a csapágy súrlódási nyomatéka",
+        "swivel_t": "az átfordítás kezdete óta eltelt idő"
+      }
+    }
+  }
+}

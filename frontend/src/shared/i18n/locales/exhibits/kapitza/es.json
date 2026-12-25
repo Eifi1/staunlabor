@@ -1,0 +1,130 @@
+{
+  "experiments": {
+    "kapitza": {
+      "at": {
+        "rod": "Una varilla rígida con un peso en el extremo cuelga de un pivote. Si se pone vertical y se suelta, se cae, como cualquier lápiz apoyado en su punta.",
+        "motor": "Entonces se enciende el motor: sacude el pivote arriba y abajo, un centímetro, unas 40 veces por segundo. Ahora la varilla se queda de pie, boca abajo. Si se la empuja, se tambalea y vuelve a enderezarse."
+      },
+      "view": "La varilla en su pivote sacudido, el peso en el extremo; a trazos, la vertical hacia arriba",
+      "play": {
+        "title": "Enderezar y sacudir",
+        "hint": "Enderece la varilla, primero sin motor y luego con él. Empújela o tire del peso hacia un lado.",
+        "upright": "Enderezar",
+        "nudge": "Empujar",
+        "motor": "Motor",
+        "motor_hint": "Sacude el pivote arriba y abajo",
+        "drag_hint": "El peso se puede sujetar con el ratón o con el dedo y soltar.",
+        "frequency": "Frecuencia del motor",
+        "amplitude": "Recorrido del pivote (arriba y abajo)",
+        "presets_label": "Ajustes:",
+        "presets": {
+          "fast": "Rápido y fino",
+          "slow": "Lento y amplio",
+          "swing": "Hacer oscilar"
+        },
+        "holds": "Sacudida así de rápido, la varilla se queda de pie arriba.",
+        "falls": "Sacudida así, la varilla se cae desde arriba.",
+        "swings": "Sacudida así, incluso la varilla colgada oscila cada vez más.",
+        "off": "Sin motor, la varilla se cae desde arriba."
+      },
+      "figures": {
+        "angle": "Ángulo con la vertical hacia arriba",
+        "least": "Frecuencia mínima, exacta",
+        "kapitza": "Frecuencia mínima según Kapitza",
+        "gap": "Diferencia",
+        "wobble": "Bamboleo arriba, periodo",
+        "multiplier": "Mayor multiplicador de Floquet (módulo)"
+      },
+      "change": {
+        "title": "Cambiar el objeto expuesto",
+        "hint": "La varilla sigue desde donde está.",
+        "length": "Longitud de la varilla",
+        "damping": "Amortiguamiento"
+      },
+      "model": {
+        "intro": "Moviéndose con el pivote, el peso siente, además de la gravedad, la aceleración del pivote: unas veces más pesado, otras más ligero, 40 veces por segundo. Promediadas sobre las sacudidas rápidas, estas fuerzas no se anulan.",
+        "motion": "La ecuación de movimiento de la varilla: la gravedad y las sacudidas la giran hacia abajo, el amortiguamiento la frena. El pivote está a a·cos ωt por debajo de su posición media.",
+        "potential": "El potencial promediado de Kapitza: a la energía de altura se suma una parte de las sacudidas que es máxima cuando la varilla está horizontal y mínima cuando está vertical, abajo igual que arriba.",
+        "bound": "Arriba este potencial es un valle en cuanto a²ω² supera 2gl: para la varilla de 20 cm sacudida 1 cm, a partir de 31,5 Hz. Alrededor de arriba la varilla se bambolea entonces lentamente con la frecuencia angular Ω."
+      },
+      "symbols": {
+        "theta": "el ángulo de la varilla desde la vertical hacia abajo (π: boca abajo)",
+        "g": "aceleración de la gravedad, 9,81 m/s²",
+        "a": "el recorrido del pivote",
+        "omega": "la frecuencia angular del motor, 2π por su frecuencia",
+        "l": "la longitud de la varilla hasta el peso",
+        "c": "el amortiguamiento",
+        "u": "el potencial promediado del movimiento lento",
+        "m": "la masa del peso",
+        "big_omega": "la frecuencia angular del bamboleo lento alrededor de arriba"
+      },
+      "computed": {
+        "system": "Dos ecuaciones de primer orden, ángulo y velocidad angular, con el método de Runge-Kutta, en pasos de una centésima de periodo del motor, nunca de más de 1 ms. Si la varilla se queda arriba lo dice un segundo cálculo, sin esperar: cerca de arriba la ecuación es lineal con un coeficiente periódico (ecuación de Mathieu). Según Floquet, cada periodo hace entonces lo mismo con cada pequeña desviación: la multiplica por una matriz fija M. El motor de cálculo encuentra M siguiendo dos desviaciones durante un periodo, en 1000 pasos; sus valores propios, los multiplicadores de Floquet, deciden. La frecuencia mínima la busca con 40 bisecciones.",
+        "floquet": "Un periodo del motor transforma la desviación respecto a arriba con la matriz M. Si ambos valores propios de M están dentro del círculo unidad, toda desviación pequeña sigue siendo pequeña: eso ocurre exactamente cuando el valor absoluto de la traza es menor que 1 más el determinante. El determinante es e^(−cT), menor que 1 con amortiguamiento.",
+        "phi": "la pequeña desviación respecto a la vertical hacia arriba",
+        "t": "un periodo del motor, 1/f",
+        "m": "la matriz de monodromía: lo que un periodo hace con la desviación"
+      },
+      "chart": {
+        "gravity": "Gravedad",
+        "shaking": "Sacudidas",
+        "sum": "Juntas",
+        "potential": "Potencial por masa",
+        "angle": "Ángulo desde abajo"
+      },
+      "sweet": {
+        "potential": "El truco: las sacudidas rápidas se promedian en un potencial adicional con su mínimo arriba. La gravedad sola tiene allí una colina; con sacudidas bastante fuertes, la suma la convierte en una hondonada donde la varilla se queda (a 180°, en el centro).",
+        "approach": "El límite de Kapitza es el primer término de una aproximación en a/l. Los multiplicadores de Floquet dan el límite exacto: sin amortiguamiento está un 0,002 % más alto con a/l = 0,01, un 0,055 % con 0,05 y un 0,86 % con 0,2; cuanto menor es el recorrido frente a la varilla, más acierta Kapitza.",
+        "band": "¿Y colgada? La varilla oscila por sí sola a {{own}} Hz. Si el motor sacude más o menos el doble de rápido, entre {{low}} y {{high}} Hz, oscila cada vez más (resonancia paramétrica): pruebe «Hacer oscilar».",
+        "no_band": "¿Y colgada? La varilla oscila por sí sola a {{own}} Hz. Con este recorrido y este amortiguamiento, ni la frecuencia doble la hace oscilar cada vez más."
+      }
+    },
+    "checks": {
+      "cases": {
+        "kapitza": {
+          "bound": {
+            "title": "El límite de Kapitza con un recorrido pequeño",
+            "setting": "Varilla de 20 cm, recorrido 2 mm (a/l = 0,01), sin amortiguamiento; motor a 160 Hz, justo por encima del límite, la varilla a 2° de arriba.",
+            "reads": "Arriba la varilla es estable cuando la mayor velocidad del pivote, aω, supera √(2gl), la velocidad tras una caída libre de la longitud de la varilla. Despejando la frecuencia: 157,61 Hz.",
+            "why": "Comprueba el cálculo de Floquet y la bisección de la página donde la aproximación de Kapitza es casi exacta: el límite exacto está 2,2 · 10⁻⁵ más alto, en (7/32)(a/l)², el siguiente término de la aproximación."
+          },
+          "mathieu": {
+            "title": "El límite exacto con un recorrido amplio",
+            "setting": "Varilla de 20 cm, recorrido 4 cm (a/l = 0,2), sin amortiguamiento; motor a 8,5 Hz, la varilla a 2° de arriba.",
+            "reads": "Cerca de arriba el movimiento sigue la ecuación de Mathieu. Su región estable empieza en la curva a₀(q), cuya serie da la fuente hasta q⁸. De ella: 7,9478 Hz, donde la aproximación de Kapitza dice 7,88 Hz.",
+            "why": "Comprueba la matriz de monodromía donde la aproximación de Kapitza se desvía un 0,86 %: la página coincide con la serie hasta 7,5 · 10⁻⁷, tanto como es exacta la propia serie cortada tras q⁸.",
+            "step": "Con ωt = 2z la ecuación de una pequeña desviación φ respecto a arriba, φ″ = (g + aω²·cos ωt)/l · φ, se convierte en la ecuación de Mathieu con λ = −4g/(lω²) y q = 2a/l. El borde de la región estable es λ = a₀(q); despejando ω: ω² = 4g/(l·|a₀(q)|)."
+          },
+          "wobble": {
+            "title": "El bamboleo lento alrededor de arriba",
+            "setting": "La varilla de la página, 20 cm, recorrido 1 cm, 40 Hz, sin amortiguamiento; soltada a 2° de arriba, durante 10 s.",
+            "reads": "Alrededor de arriba la varilla se bambolea lentamente, con Ω² = a²ω²/(2l²) − g/l: un periodo de 1,1486 s, mientras el motor sacude 46 veces.",
+            "why": "Comprueba el bucle temporal de la página: leída una vez por periodo del motor, como con un estroboscopio, la varilla se bambolea en 1,1483 s, a 3,0 · 10⁻⁴ de Kapitza. Su promedio omite términos en (a/l)² y (Ω/ω)², ambos de unas diezmilésimas."
+          },
+          "swing_up": {
+            "title": "La oscilación que crece colgada",
+            "setting": "Varilla de 20 cm, recorrido 1 cm (q = 0,1), sin amortiguamiento; motor a 2,23 Hz, la varilla colgada, desviada 5°.",
+            "reads": "Colgada, el pequeño movimiento vuelve a seguir la ecuación de Mathieu. Entre las curvas b₁(q) y a₁(q) está su primera región inestable: la varilla oscila cada vez más cuando el motor sacude entre 2,1264 y 2,3511 Hz, una banda de 0,22469 Hz alrededor del doble de su frecuencia propia.",
+            "why": "Comprueba el cálculo de Floquet para abajo, los dos bordes a la vez: la página coincide con la anchura de la banda hasta 3 · 10⁻¹².",
+            "step": "Con ωt = 2z la ecuación de una pequeña desviación φ respecto a abajo, φ″ = −(g + aω²·cos ωt)/l · φ, se convierte en la ecuación de Mathieu con λ = 4g/(lω²) y q = −2a/l. Como a₁(−q) = b₁(q), los bordes son λ = a₁(|q|) y λ = b₁(|q|); despejando ω: ω² = 4g/(l·λ)."
+          }
+        }
+      },
+      "symbols": {
+        "kap_a": "el recorrido del pivote",
+        "kap_omega": "la frecuencia angular del motor",
+        "kap_l": "la longitud de la varilla",
+        "kap_f": "la frecuencia mínima del motor",
+        "kap_lambda": "el parámetro a de Mathieu (a en la fuente, aquí λ para distinguirlo del recorrido)",
+        "kap_q": "el parámetro q de Mathieu",
+        "kap_z": "el tiempo en la medida de Mathieu, ωt/2",
+        "kap_w": "la pequeña desviación respecto a arriba o abajo",
+        "kap_period": "periodo del bamboleo alrededor de arriba",
+        "kap_Omega": "frecuencia angular del bamboleo alrededor de arriba",
+        "kap_band": "anchura de la banda en la que la varilla colgada oscila cada vez más",
+        "kap_a0": "el valor característico de Mathieu donde empieza la región estable",
+        "kap_a1b1": "los valores característicos de Mathieu entre los que está la primera región inestable"
+      }
+    }
+  }
+}

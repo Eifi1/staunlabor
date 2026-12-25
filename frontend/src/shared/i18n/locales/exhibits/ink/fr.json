@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "ink": {
+      "view": "L’amas d’encre vu d’en haut : chaque particule un carré du réseau, le dixième le plus récent en couleur ; tant qu’il pousse, en pointillé, l’anneau d’où partent les marcheurs.",
+      "at": {
+        "plates": "Entre deux plaques d’acrylique, de l’encre est pressée en une couche mince. Quand on écarte les plaques, l’encre est tirée vers l’intérieur, et l’air la suit depuis le bord.",
+        "fingers": "La frontière entre l’air et l’encre ne reste pas lisse. Des doigts d’air poussent dans l’encre, leurs pointes se divisent, et les moitiés se divisent encore.",
+        "fractal": "À la fin, l’encre ressemble à un arbre ramifié dont chaque petite partie ressemble à la plus grande à laquelle elle appartient : une fractale. Combien d’encre contient un motif deux fois plus large ?"
+      },
+      "play": {
+        "title": "Faire pousser l’encre",
+        "hint": "Une particule erre au hasard depuis loin jusqu’à toucher l’amas, et y reste collée ; puis la suivante. L’amas se ramifie comme l’encre entre les plaques. Choisissez combien de particules et avec quelle facilité elles collent ; « Nouvelle graine » fait pousser un autre amas, la même graine chaque fois le même.",
+        "grow": "Faire pousser",
+        "again": "Refaire pousser",
+        "finish": "Terminer",
+        "new": "Nouvelle graine",
+        "particles": "Particules",
+        "sticking": "Probabilité de collage",
+        "caption": "L’amas sur un réseau carré, vu d’en haut ; le dixième le plus récent de ses particules en couleur. Schématique.",
+        "waiting": "Seul le germe est là. « Faire pousser » envoie les marcheurs.",
+        "growing": "{{count}} particules ont collé.",
+        "grown": "Poussé : {{count}} particules. {{walkers}} marcheurs sont partis ; {{killed}} d’entre eux se sont trop éloignés et ont été remplacés.",
+        "expected": "Une droite sur des axes logarithmiques signifie N ∝ R^D, et sa pente est la dimension D : environ 1,71. Deux fois plus large, l’amas contient 2^1,71 ≈ 3,3 fois plus de particules, et non 4 fois comme un disque plein."
+      },
+      "figures": {
+        "particles": "Particules",
+        "reach": "Portée (pas du réseau)",
+        "gyration": "Rayon de giration (pas du réseau)",
+        "dimension": "Dimension mesurée"
+      },
+      "chart": {
+        "title": "Masse en fonction du rayon",
+        "hint": "Les particules N en fonction du rayon de giration R_g de l’amas pendant sa croissance, les deux axes logarithmiques. Une loi de puissance N ∝ R^D est une droite de pente D.",
+        "empty": "Un ajustement demande au moins 71 particules.",
+        "measured": "L’amas pendant sa croissance",
+        "dla": "Pente 1,71 (DLA)",
+        "disc": "Pente 2 (disque plein)",
+        "count_axis": "Particules N",
+        "radius_axis": "Rayon de giration R_g (pas du réseau)",
+        "fit": "La droite passant par les points à 50, 59, 71 et 84 particules et leurs doublements a la pente {{dimension}}."
+      },
+      "model": {
+        "intro": "Entre deux plaques proches, séparées d’un interstice b, un liquide s’écoule comme l’eau à travers une roche poreuse : sa vitesse moyenne suit la pente de la pression, selon la loi de Darcy avec la perméabilité b²/12 ; et comme rien ne s’en perd, la pression obéit à l’équation de Laplace.",
+        "darcy": "Plus l’interstice est étroit et le liquide épais, plus il descend lentement la pression ; et la pression est aussi lisse que possible, en chaque lieu la moyenne de son voisinage.",
+        "unstable": "Là où l’air repousse l’encre, une bosse de la frontière qui prend de l’avance rencontre une chute de pression plus raide et avance plus vite encore : la frontière plane est instable (Saffman et Taylor, 1958). La tension superficielle redresse les bosses courtes. Une ondulation de nombre d’onde k croît au taux",
+        "rate": "Les ondulations longues croissent proportionnellement à la vitesse de la frontière ; la tension superficielle aplatit les courtes, d’autant plus qu’elles sont courtes. Entre les deux, une longueur d’onde croît le plus vite : le λc de l’astuce.",
+        "channel": "Dans un canal long et étroit, un doigt l’emporte et devance les autres. Saffman et Taylor ont trouvé sa forme ; leurs expériences ont montré qu’à grande vitesse il remplit la moitié du canal.",
+        "finger_caption": "Le doigt d’air de Saffman et Taylor dans l’encre colorée d’un canal ; loin derrière la pointe, il remplit la moitié de la largeur. Schématique.",
+        "finger_view": "Un doigt d’air dans un canal rempli d’encre, la pointe à droite, loin derrière deux fois moins large que le canal.",
+        "finger": "Le bord du doigt, sa pointe en x = 0 ; loin derrière, là où le cosinus tombe à zéro, le doigt fait λ de la demi-largeur, ici la moitié.",
+        "walkers": "L’agrégation limitée par la diffusion (Witten et Sander, 1981) fait pousser les mêmes ramifications à partir du hasard : une particule erre au hasard jusqu’à toucher l’amas, et colle. La probabilité d’être touché en premier obéit à l’équation de Laplace comme la pression de l’encre, et l’amas croît le plus vite là où cette probabilité tombe le plus raide, comme la frontière entre les plaques. La DLA est cet écoulement avec du hasard dedans (Paterson, 1984).",
+        "mass": "Deux fois plus large, l’amas contient 2^D ≈ 3,3 fois plus de particules, et non 4 fois comme un disque plein : une fractale de dimension D, entre le 1 d’une ligne et le 2 d’une surface.",
+        "lattice": "Sur un réseau carré, les très grands amas s’étirent le long de ses axes et leur dimension dérive vers 3/2 (Halsey, 2000) ; 64 amas de 2000 particules, tels que la page les fait pousser, mesurent 1,707 en moyenne."
+      },
+      "symbols": {
+        "b": "interstice entre les plaques",
+        "mu": "viscosité du liquide",
+        "u": "vitesse moyenne du liquide",
+        "p": "pression",
+        "s": "taux de croissance de l’ondulation",
+        "k": "nombre d’onde de l’ondulation : 2π divisé par sa longueur d’onde",
+        "V": "vitesse de la frontière",
+        "sigma": "tension superficielle",
+        "x": "position le long du canal, en demi-largeurs, depuis la pointe du doigt",
+        "y": "position en travers du canal, en demi-largeurs",
+        "lambda": "part du canal que remplit le doigt",
+        "N": "particules de l’amas",
+        "Rg": "rayon de giration : la racine de la distance quadratique moyenne des particules à leur centre",
+        "D": "dimension fractale",
+        "lattice": "pas du réseau",
+        "lambda_c": "longueur d’onde de croissance la plus rapide"
+      },
+      "computed": {
+        "system": "Rien ici ne se meut selon une équation différentielle. L’amas pousse sur un réseau carré à partir d’un germe en son milieu, une particule après l’autre, chacune un marcheur qui fait des pas au hasard. Chaque marcheur part d’un anneau situé cinq pas du réseau au-delà de la particule la plus lointaine, en un point du réseau tiré avec la même probabilité parmi ceux de l’anneau.",
+        "ring": "L’anneau de départ : les points du réseau dont la distance au germe est comprise entre R_l et R_l + 1.",
+        "xy": "place sur le réseau",
+        "Rl": "rayon de départ",
+        "rmax": "distance de la particule la plus lointaine au germe",
+        "walk": "Le marcheur passe à l’un de ses quatre voisins, chacun avec la probabilité 1/4 ; un pas sur l’amas n’est pas fait. À côté de l’amas, il colle avec la probabilité de collage s, à s = 1 dès le premier contact. Un marcheur qui s’éloigne à trois fois R_l du germe est retiré, et un autre est lancé.",
+        "far": "Là où k pas ne peuvent pas l’amener à côté d’une particule (comptés depuis le cercle de la particule la plus lointaine, ou d’après une carte de la distance de chaque place à l’amas), le marcheur fait les k pas d’un coup : tourné de 45°, chaque pas déplace x + y et x − y de ±1 chacun, indépendamment.",
+        "jump": "Après k pas, chaque diagonale s’est déplacée du double du nombre de uns parmi k bits aléatoires, moins k : la même marche que pas à pas, seulement plus vite.",
+        "k": "pas faits d’un coup",
+        "steps": "pas",
+        "B": "uns parmi k bits aléatoires, chacun 0 ou 1 avec la probabilité 1/2",
+        "fit": "La dimension est ajustée pendant la croissance de l’amas : ln N en fonction de ln R_g à N = 50, 59, 71 et 84 particules et leurs doublements, une droite par les moindres carrés.",
+        "least": "La pente de la droite des moindres carrés passant par les points (ξ_j, η_j).",
+        "Nj": "particules au j-ième point : 50, 59, 71, 84, puis chacun doublé",
+        "RgN": "rayon de giration des N_j premières particules",
+        "random": "Tous les tirages viennent d’un générateur aléatoire à graine (Mulberry32, sur des entiers de 32 bits) : les directions deux bits à la fois, seize par tirage. La même graine fait pousser le même amas dans votre navigateur, dans le moteur de la page et dans ses tests, place pour place.",
+        "check": "Les tests de la page comptent, sur chaque paire de tirages, où atterrit un saut de jusqu’à huit pas, et trouvent exactement où mènent les pas isolés ; ils confrontent la carte des distances à la distance de chaque place à chaque particule, et le départ à chaque point de son anneau. Une ligne mesure 1 et un disque plein 2. Le calcul se fait dans votre navigateur, avec les mêmes formules que dans le moteur de la page.",
+        "left_out": "Laissés de côté : l’encre elle-même, sa viscosité et sa tension superficielle, le film qu’elle laisse sur les plaques et la vitesse à laquelle les plaques s’écartent ; les marcheurs n’en savent rien. Leur pas de réseau tient lieu de la largeur en dessous de laquelle la tension superficielle lisse chaque bosse. Laissés de côté aussi : le réseau carré, que la DLA ressent, et les marcheurs retirés au loin, qui dans le plan reviendraient tôt ou tard."
+      },
+      "sweet": {
+        "tips": "Les pointes attrapent les marcheurs. Un marcheur venu de l’extérieur rencontre la pointe d’une branche bien avant de trouver son chemin dans un fjord entre deux branches : ainsi les pointes poussent et les fjords restent vides, à toutes les échelles. C’est pourquoi l’amas se ramifie et ne se remplit jamais.",
+        "newest_title": "Où le dixième le plus récent a collé, dans l’amas de l’exposition de {{particles}}",
+        "all_inside": "Toutes les particules dans la moitié de la portée",
+        "inside": "Dixième le plus récent dans la moitié de la portée à son arrivée",
+        "outside": "Dixième le plus récent dans le cinquième extérieur",
+        "ink": "Entre les plaques, la tension superficielle fixe une largeur minimale : une ondulation de longueur d’onde λc croît le plus vite. Un doigt beaucoup plus large devient instable à sa pointe et se divise ; les moitiés croissent et se divisent encore. Bischofberger et ses collègues mesurent λc comme la moitié de la largeur d’un doigt juste avant qu’il se divise.",
+        "fastest_reads": "Un interstice plus étroit ou une frontière plus rapide donnent des doigts plus fins ; une tension superficielle plus forte, des doigts plus larges.",
+        "oil": "Calculé pour l’huile silicone de la cellule de Ristroph et de ses collègues, {{viscosity}} mPa·s et {{tension}} mN/m ; l’encre de l’exposition ne nous est pas connue. Ils ont mesuré les fjords entre les doigts deux fois moins larges que λc.",
+        "gap": "Interstice entre les plaques",
+        "speed": "Vitesse de la frontière",
+        "fastest": "Longueur d’onde de croissance la plus rapide λc",
+        "split": "Doigt le plus large avant division, 2λc",
+        "walkers": "Les marcheurs n’ont pas de tension superficielle : leur largeur minimale est un pas du réseau, et leurs branches se divisent donc à toutes les échelles jusqu’à lui."
+      }
+    },
+    "checks": {
+      "cases": {
+        "ink": {
+          "dimension": {
+            "title": "L’amas de l’exposition a la dimension de la DLA",
+            "setting": "L’amas de l’exposition : 2000 particules, qui collent au premier contact, depuis la graine 1981.",
+            "reads": "Dans le plan, les amas DLA ont la dimension fractale D ≈ 1,71 : le nombre de particules croît avec la taille de l’amas comme N ∝ R^D. Witten et Sander ont pris le rayon de giration pour taille.",
+            "why": "Vérifie ensemble la marche, le départ, le collage et l’ajustement : l’amas de l’exposition mesure 1,729, 1,1 % au-dessus de 1,71. Admis : trois fois la dispersion d’un amas, 14 %. Une marche favorisant une direction, ou des marcheurs se glissant dans les fjords, le déplaceraient beaucoup.",
+            "step": "Les sources donnent D pour de grands amas hors réseau ; un seul amas de 2000 se disperse autour. Poussés depuis les graines 0 à 63, 64 amas de 2000 mesurent 1,707 en moyenne et se dispersent de σ_D = 0,081 ; trois fois cela, divisé par 1,71, donne les 14 % admis. Sur un réseau carré, les très grands amas dérivent vers 3/2 ; à 2000 particules, la moyenne ne le montre pas."
+          },
+          "sticking": {
+            "title": "À une demie, la moitié des essais collent",
+            "setting": "1000 particules à la probabilité de collage 1/2, depuis la graine 1981.",
+            "reads": "Chaque fois qu’un marcheur se trouve à côté de l’amas, il colle avec la probabilité s : une épreuve de Bernoulli. Sur T essais, s·T collent en moyenne, et la part qui colle a l’erreur type √(s(1 − s)/T).",
+            "why": "Vérifie l’essai de collage : sur 2027 essais, 999 ont collé, 49,28 %, 1,4 % sous la moitié. Admis : trois erreurs types de la part, 6,7 %.",
+            "step": "Chaque particule sauf le germe a collé à exactement un essai, la part est donc (N − 1)/T. Avec environ 2000 essais, une part proche de la moitié a l’erreur type √(1/(4·2000)) = 1,1 point ; trois d’entre elles, divisées par la moitié, font 6,7 %."
+          },
+          "fastest": {
+            "title": "L’ondulation la plus rapide, trouvée en cherchant dans le taux de croissance",
+            "setting": "Un interstice de 0,508 mm, la frontière à 2,5 mm/s, une huile silicone de 50,6 mPa·s et 20,5 mN/m.",
+            "reads": "La longueur d’onde la plus instable de Saffman et Taylor dans une cellule de Hele-Shaw d’interstice b, telle que l’écrivent Bischofberger, Ramachandran et Nagel et Ristroph et ses collègues : λc = π·b·√(σ/(µV)).",
+            "why": "Vérifie le taux de croissance que la page écrit : son maximum, cherché par sections dorées, est à 20,32 mm, là où la formule le place, à un millionième près.",
+            "step": "La dérivation de Wikipédia donne le taux de croissance d’une ondulation de nombre d’onde k sur une frontière plane, avec le saut de pression σk² de la tension superficielle ; avec la perméabilité b²/12 de la cellule (écoulement de Hele-Shaw) et sans la viscosité de l’air, il s’écrit s(k) = kV − (σb²/(12µ))k³. Il est maximal là où V = (σb²/(4µ))k², à λ = 2π/k = π·b·√(σ/(µV))."
+          },
+          "fjord": {
+            "title": "La moitié de la longueur d’onde la plus rapide : la largeur des fjords",
+            "setting": "Un interstice de 0,508 mm, la frontière à 2,5 mm/s, une huile silicone de 50,6 mPa·s et 20,5 mN/m.",
+            "reads": "Ristroph et ses collègues ont poussé de l’air dans de l’huile silicone, dans un canal d’interstice 0,0508 cm, et mesuré les fjords d’huile laissés entre les doigts : là où l’un naissait, la frontière avançait à V0 = 0,25 cm/s, et sa base mesurait W0 = 1,08 cm. Ils ont trouvé les fjords deux fois moins larges que λc.",
+            "why": "Vérifie λc face à une mesure : sa moitié vaut 10,16 mm, 5,9 % sous les 10,8 mm mesurés. Admis : les incertitudes de l’article sur λc et sur W0, 9 % et 6 %, ensemble 10,8 %.",
+            "step": "Le λc de la page avec l’interstice, la vitesse, la viscosité et la tension superficielle de l’article, divisé par deux. Les deux incertitudes sont indépendantes et s’ajoutent donc comme √(0,09² + 0,06²) = 0,108."
+          },
+          "finger": {
+            "title": "Le doigt de Saffman et Taylor remplit la moitié du canal",
+            "setting": "Le doigt dessiné sous « Contexte mathématique », λ = 1/2, trois demi-largeurs du canal derrière sa pointe.",
+            "reads": "Dans un long canal, un doigt l’emporte, et à grande vitesse il fait la moitié de la largeur du canal. La forme de Saffman et Taylor pour un doigt qui remplit la part λ est x = (2(1 − λ)/π)·ln cos(πy/(2λ)), les parois en y = ±1.",
+            "why": "Vérifie la formule du doigt dessiné : trois demi-largeurs derrière sa pointe, il remplit 49,997 % du canal. Admis : 0,01 %. Ce qui choisit la moitié, la tension superficielle, la page ne le calcule pas.",
+            "step": "Résolu en y : y = (2λ/π)·arccos(e^(πx/(2(1 − λ)))). Quand x descend, l’arccosinus s’approche de π/2 et y de λ ; en x = −3, il en manque (2λ/π)·e^(−3π) = 2,6·10⁻⁵."
+          }
+        }
+      },
+      "symbols": {
+        "ink_N": "particules",
+        "ink_Rg": "rayon de giration de l’amas",
+        "ink_D": "dimension fractale",
+        "ink_sigma_D": "dispersion de la dimension d’un amas",
+        "ink_tries": "essais de collage : fois où un marcheur s’est trouvé à côté de l’amas",
+        "ink_s": "probabilité de collage",
+        "ink_error": "erreur type de la part qui colle",
+        "ink_k": "nombre d’onde d’une ondulation de la frontière",
+        "ink_V": "vitesse de la frontière",
+        "ink_sigma": "tension superficielle",
+        "ink_b": "interstice entre les plaques",
+        "ink_mu": "viscosité de l’huile",
+        "ink_lambda_c": "longueur d’onde de croissance la plus rapide",
+        "ink_W0": "largeur d’un fjord à sa base",
+        "ink_x": "position le long du canal, en demi-largeurs, depuis la pointe du doigt",
+        "ink_y": "position en travers du canal, en demi-largeurs",
+        "ink_lambda": "part du canal que remplit le doigt"
+      }
+    }
+  }
+}

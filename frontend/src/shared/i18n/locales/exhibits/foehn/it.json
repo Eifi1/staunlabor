@@ -1,0 +1,196 @@
+{
+  "experiments": {
+    "foehn": {
+      "at": {
+        "mountain": "Una montagna in sezione e, davanti, aria ferma: 15 °C al suolo, −3 °C a 3000 m. Il vento spinge aria oltre la cresta, e dall’altra parte essa scende nella valle.",
+        "two": "Ci sono due vie per passare. O l’aria sale dal fondovalle e scarica la sua pioggia. Oppure l’aria in basso resta davanti alla montagna e passa solo aria dall’alto, senza una goccia di pioggia.",
+        "look": "Faccia passare entrambe e legga il termometro dietro la montagna. Rivela quale via ha preso l’aria?"
+      },
+      "view_scene": "Una montagna in sezione: l’aria passa dalla quota scelta oltre la cresta nella valle dietro, con la sua temperatura.",
+      "view_chart": "Di quanto l’aria arriva più calda dietro la montagna, secondo la quota da cui viene.",
+      "view_trick": "Temperatura secondo la quota: aria della valle e aria dall’alto nel loro cammino oltre la montagna.",
+      "scene": {
+        "wind": "Vento →",
+        "stays": "resta ferma",
+        "before": "prima del monte",
+        "crest": "Cresta",
+        "behind": "dietro il monte"
+      },
+      "chart": {
+        "drawn": "con la discesa",
+        "rain": "con la pioggia",
+        "axis": "Quota da cui viene l’aria",
+        "caption": "Di quanti kelvin l’aria arriva più calda che davanti alla montagna: primo colore con la discesa, secondo con la pioggia. La linea sta alla Sua quota."
+      },
+      "trick": {
+        "from_valley": "dalla valle: {{t}} °C",
+        "from_aloft": "dall’alto: {{t}} °C",
+        "standing": "aria ferma",
+        "axis": "Temperatura (°C)",
+        "caption": "Temperatura secondo la quota, con l’aria che ha impostato. Tratteggiata l’aria ferma davanti alla montagna. Secondo colore: aria del fondovalle, che sale e ridiscende. Primo colore: aria dalla quota della cresta, che scende soltanto."
+      },
+      "play": {
+        "title": "Aria oltre la montagna",
+        "hint": "Scelga da quale quota viene l’aria e la mandi oltre la montagna. Ciò che sta più in basso resta davanti.",
+        "from_valley": "Dalla valle",
+        "from_aloft": "Dall’alto",
+        "caption": "La montagna in sezione. Colorata l’aria che resta davanti alla montagna, tratteggiata la via dell’aria che passa, con la sua nuvola e la sua pioggia. Le altezze sono in scala, la larghezza no.",
+        "source": "Quota da cui viene l’aria",
+        "source_hint": "Il segno: 1800 m. Nel decorso calcolato di un favonio senza pioggia nella valle svizzera del Reno, la maggior parte dell’aria veniva da più in alto (Miltenberger e altri 2016).",
+        "humidity": "Umidità davanti alla montagna",
+        "humidity_hint": "L’umidità relativa dell’aria ferma; la pagina la suppone uguale a ogni quota.",
+        "lapse": "Raffreddamento con la quota",
+        "lapse_hint": "Di quanto l’aria ferma davanti alla montagna è più fredda a ogni chilometro di quota. Il segno: 6 K, come tra 15 °C al suolo e −3 °C a 3 km.",
+        "temp": "Temperatura davanti alla montagna",
+        "crest": "Altezza della cresta",
+        "crest_hint": "Sopra le due valli, che qui stanno al livello del mare.",
+        "lee_tile": "Dietro la montagna",
+        "warmer_tile": "Più calda che davanti",
+        "drawn_tile": "di cui con la discesa",
+        "rain_k_tile": "di cui con la pioggia",
+        "rain_tile": "Pioggia caduta",
+        "lee_humidity_tile": "Umidità dopo",
+        "crest_tile": "Sulla cresta",
+        "base_tile": "Base della nuvola",
+        "no_cloud": "nessuna nuvola",
+        "status": {
+          "ready": "L’aria è pronta a {{z}} m, a {{t}} °C. La mandi oltre la montagna.",
+          "coming": "L’aria si avvicina alla montagna a {{z}} m, a {{t}} °C.",
+          "rising": "A {{z}} m: {{t}} °C. L’aria sale, si espande e si raffredda.",
+          "cloud": "A {{z}} m: {{t}} °C, nella nuvola. Piove, e l’aria si raffredda più lentamente.",
+          "sinking": "A {{z}} m: {{t}} °C. L’aria scende, viene compressa e si scalda.",
+          "rained": "Nella valle dietro la montagna: {{t}} °C, {{warmer}} K in più che davanti. È il calore della pioggia.",
+          "drawn": "Nella valle dietro la montagna: {{t}} °C, {{warmer}} K in più che davanti, senza alcuna pioggia. È bastato che l’aria venisse dall’alto.",
+          "both": "Nella valle dietro la montagna: {{t}} °C, {{warmer}} K in più che davanti: {{drawn}} K con la discesa dall’alto, {{rain}} K con la pioggia.",
+          "same": "Nella valle dietro la montagna: {{t}} °C, come davanti. L’aria veniva dal basso e non ha perso nulla."
+        }
+      },
+      "model": {
+        "intro": "Il modello segue una porzione d’aria che non scambia calore con ciò che la circonda. Scendendo finisce sotto una pressione maggiore, viene compressa e si scalda di 9,8 K per chilometro. Salendo si raffredda altrettanto, finché non si forma una nuvola.",
+        "drawn": "Anche l’aria ferma davanti alla montagna è più calda in basso che in alto, ma di meno: qui 6 K per chilometro. L’aria che scende dall’alto nella valle guadagna dunque la differenza a ogni chilometro. Per questo è più calda dell’aria rimasta in basso.",
+        "drawn_numbers": "Sono 3,8 K per chilometro. Da 3000 m e −3 °C l’aria arriva a 26,3 °C, 11,3 K più dei 15 °C davanti alla montagna. Nella ricerca si chiama tipo austriaco del favonio.",
+        "rain_intro": "Se l’aria viene da più in basso, prima sale. Porta con sé il suo vapore acqueo, e quando è abbastanza fredda si forma una nuvola.",
+        "base": "L’aria fredda contiene meno vapore di quella calda. La nuvola comincia dove l’aria può contenere solo il vapore che ha portato con sé (formula di August, Roche e Magnus).",
+        "moist": "Nella nuvola il vapore diventa acqua e cede il suo calore all’aria. Questa perciò si raffredda più lentamente che senza nuvola.",
+        "sum": "L’acqua cade come pioggia e l’aria scende asciutta. Scendendo si scalda più in fretta di quanto si sia raffreddata nella nuvola, e la differenza le resta. Insieme alla discesa dall’alto è tutto il riscaldamento del modello.",
+        "rain_numbers": "Dal fondovalle, con l’80 % di umidità, la nuvola comincia a 429 m. In essa l’aria si raffredda in media solo di 5,6 K per chilometro; sulla cresta è a −3,6 °C, e da ogni chilogrammo sono caduti 4,3 g d’acqua. Arriva nella valle a 25,7 °C, 10,7 K in più che davanti. È il tipo svizzero del favonio.",
+        "dry": "In basso l’aria porta solo il vapore che le è rimasto sulla cresta, ma così calda potrebbe portarne molto di più. Per questo il favonio è secco.",
+        "dry_numbers": "Nel modello l’aria della valle finisce al 21 % di umidità, l’aria di 3000 m al 17 %. MeteoSvizzera indica per il favonio tipico per lo più dal 30 al 40 %; con il favonio senza pioggia può scendere al 10–20 %. Nel modello, dunque, l’aria della valle è più secca di un favonio tipico. Il modello tralascia ciò che può renderla più umida: il mescolamento con aria più umida e la pioggia che evapora sottovento.",
+        "found": "Quale via conta di più in natura? In molti casi agiscono insieme. Steinacker attribuisce alla discesa il riscaldamento principale nelle Alpi; la pioggia, secondo lui, aggiunge solo poco. In un favonio del novembre 2016, calcolato a posteriori per sei valli alpine, la discesa contò di più per il 57 % delle porzioni d’aria, e per il 35 % il calore delle nuvole (Jansing e Sprenger). Dipende dal tempo che fa.",
+        "earth": "Dove la natura è più del modello: sopra la montagna l’aria si mescola anche con aria più calda che le sta sopra; in 3 casi su 15 nella Penisola Antartica fu questa la parte maggiore (Elvidge e Renfrew). Quanta aria resta davanti alla montagna dipende dal vento e dalla stratificazione; qui la imposta Lei. E perché l’aria calda e leggera scenda fino nella valle e ne scacci quella fredda, il modello non lo dice: fu a lungo una domanda centrale della ricerca sul favonio.",
+        "link_mountain": "Perché l’aria che sale si raffredda e come nasce la nuvola lo mostra più da vicino:",
+        "link_front": "L’aria può essere sollevata e perdere pioggia anche senza montagna:"
+      },
+      "computed": {
+        "system": "La temperatura dell’aria secondo la quota segue un’equazione differenziale del primo ordine. Senza nuvola la soluzione è una retta; nella nuvola il raffreddamento dipende dalla temperatura e dalla pressione.",
+        "equation": "In salita (↑) l’aria si raffredda in modo uniforme fino alla nuvola e più lentamente al di sopra; in discesa (↓) si scalda in modo uniforme per tutto il cammino.",
+        "solved": "La pagina trova la base della nuvola con 50 dimezzamenti e il cammino nella nuvola con il metodo classico di Runge-Kutta, a passi di 25 m al massimo. Passi dieci volte più fini cambiano la temperatura sulla cresta di meno di un milionesimo di kelvin. La pressione è quella dell’atmosfera standard.",
+        "left_out": "Tralasciati: il mescolamento con altra aria, il sole, la neve e il ghiaccio, la pioggia spinta oltre la cresta che evapora, e il vento stesso. L’aria che scende è supposta calda quanto ciò che la circonda; con un calcolo più esatto arriverebbe da 3000 m più calda di 0,7 K."
+      },
+      "sweet": {
+        "trick": "Il favonio è caldo perché scende. L’aria che scende si scalda di quasi 10 K per chilometro, e lo fa su entrambe le vie. Conta solo che lassù non fosse troppo fredda. O veniva già dall’alto, oppure la pioggia le ha lasciato calore durante la salita.",
+        "numbers": "Con l’aria dell’inizio il termometro rivela appena la via: 25,7 °C dalla valle, 26,3 °C dall’alto e, in mezzo, mai meno di 24,7 °C. L’aria ferma, infatti, con la quota si raffredda all’incirca così lentamente come l’aria che sale nella nuvola. A mostrare la differenza è la pioggia davanti alla montagna. Imposti il 40 % di umidità e le vie si separano: 19,1 °C dalla valle, ancora 26,3 °C dall’alto."
+      },
+      "symbols": {
+        "TB": "temperatura dell’aria nel luogo da cui viene",
+        "T0": "temperatura nella valle davanti alla montagna",
+        "gamma": "raffreddamento dell’aria ferma con la quota",
+        "zB": "quota da cui viene l’aria",
+        "dTd": "riscaldamento con la discesa dall’alto",
+        "Gd": "raffreddamento dell’aria che sale e riscaldamento di quella che scende, senza nuvola",
+        "g": "accelerazione di gravità",
+        "cpd": "capacità termica dell’aria secca",
+        "es": "pressione di vapore saturo: la più alta che l’aria possa contenere",
+        "theta": "temperatura in gradi Celsius",
+        "abc": "costanti della formula: 610,94 Pa, 17,625 e 243,04 °C",
+        "rs": "vapore nell’aria satura, per chilogrammo di aria secca",
+        "eps": "rapporto tra le costanti dei gas di aria secca e vapore, 0,622",
+        "p": "pressione dell’aria alla quota considerata",
+        "pB": "pressione dell’aria nel luogo da cui viene",
+        "zW": "quota a cui comincia la nuvola",
+        "phi": "umidità relativa davanti alla montagna",
+        "Gw": "raffreddamento dell’aria che sale nella nuvola",
+        "Lv": "calore di vaporizzazione dell’acqua, 2501 kJ/kg",
+        "Rsd": "costante dei gas dell’aria secca, 287 J/(kg·K)",
+        "Rsw": "costante dei gas del vapore acqueo, 461,5 J/(kg·K)",
+        "T": "temperatura dell’aria",
+        "dT": "di quanto l’aria arriva più calda dietro la montagna che davanti",
+        "dTr": "riscaldamento con la pioggia",
+        "zK": "altezza della cresta",
+        "phiL": "umidità relativa nella valle dietro la montagna",
+        "eL": "pressione di vapore nella valle dietro la montagna",
+        "TL": "temperatura nella valle dietro la montagna",
+        "rK": "vapore rimasto all’aria sulla cresta, per chilogrammo di aria secca",
+        "p0": "pressione dell’aria nella valle, 101 325 Pa",
+        "z": "quota"
+      }
+    },
+    "checks": {
+      "cases": {
+        "foehn": {
+          "aloft": {
+            "title": "Da 3 km di quota: 12 K in più",
+            "setting": "15 °C al suolo, −3 °C sulla cresta a 3000 m; l’aria viene dalla quota della cresta.",
+            "reads": "Steinacker (promet 2006, sul sito di MeteoSvizzera) disegna il favonio senza pioggia con valori d’esempio: 15 °C davanti alla montagna, −3 °C a 3 km, 27 °C dietro. Elvidge e Renfrew indicano l’origine a quota maggiore come prima delle cause note.",
+            "why": "Verifica la sola discesa: la pagina trova 11,3 K invece di 12 K. Il disegno conta 10 K tondi per chilometro, la pagina 9,77 K. È ammesso il 7 %."
+          },
+          "poisson": {
+            "title": "Lo stesso, calcolato con la pressione",
+            "setting": "Come sopra: aria da 3000 m a −3 °C.",
+            "reads": "Wikipedia: la temperatura potenziale θ = T (P₀/P)^0,286 non cambia in nessun movimento senza scambio di calore. La pressione segue dalla formula barometrica dell’atmosfera standard.",
+            "why": "Verifica il calcolo con 9,77 K fissi per chilometro con uno più rigoroso: con la pressione risultano 12,0 K, sulla pagina 11,3 K. È ammesso il 7 %, perché la pagina suppone l’aria che scende calda quanto ciò che la circonda.",
+            "step": "Nessuna fonte scrive così il calcolo. A 3000 m la pressione dell’atmosfera standard è di 701,1 hPa. Portati a 1013,25 hPa, 270,15 K diventano secondo la formula 300,16 K, cioè 27,0 °C, 12,0 K più di 15 °C."
+          },
+          "kilometre": {
+            "title": "Un chilometro in giù: 3,8 K guadagnati",
+            "setting": "Una cresta di 1000 m, l’aria viene dalla sua quota; l’aria ferma lassù è più fredda di 6 K che nella valle.",
+            "reads": "Wikipedia: senza nuvola l’aria si raffredda di 9,8 °C per chilometro salendo e si scalda altrettanto scendendo.",
+            "why": "Verifica il guadagno per chilometro: 9,8 K meno i 6 K dell’aria ferma fanno 3,8 K, la pagina trova 3,77 K. La differenza è l’arrotondamento della fonte."
+          },
+          "cloud": {
+            "title": "Nella nuvola: circa 6 K per chilometro",
+            "setting": "Aria del fondovalle, 15 °C e 80 %, oltre 3000 m.",
+            "reads": "Wikipedia in tedesco: nella nuvola l’aria che sale si raffredda ormai solo di circa 0,6 °C ogni 100 m.",
+            "why": "Verifica il raffreddamento più lento: tra la base della nuvola e la cresta è sulla pagina in media di 5,6 K per chilometro. La fonte dice «circa»; è ammesso un decimo."
+          },
+          "rain": {
+            "title": "Il calore di 4,3 g di pioggia: 10,7 K",
+            "setting": "Aria del fondovalle, 15 °C e 80 %, oltre 3000 m.",
+            "reads": "Wikipedia in tedesco: all’aria che scende manca l’acqua caduta come pioggia, ma le resta il calore che questa ha ceduto condensando. Le costanti sono in Wikipedia in inglese.",
+            "why": "Verifica la parte della pioggia con l’energia: a mano risultano 10,70 K, sulla pagina 10,68 K. È ammesso il 2 %, perché la formula per la nuvola contiene piccole approssimazioni.",
+            "step": "Nessuna fonte scrive così il calcolo. Calore, quota e vapore insieme, c_pd·T + g·z + L·r, non cambiano durante la salita. Sulla cresta l’aria è satura; ciò ne fissa la temperatura e quindi il vapore che le resta. Mancano 4,29 g per chilogrammo, e L·Δr/c_pd fa 10,70 K."
+          },
+          "humidity": {
+            "title": "Favonio senza pioggia: umidità dal 10 al 20 %",
+            "setting": "Aria da 3000 m con l’80 % di umidità.",
+            "reads": "MeteoSvizzera: nel favonio tipico l’umidità sta per lo più tra il 30 e il 40 %; nel favonio senza pioggia (anticiclonico) può scendere al 10–20 %, di rado ancora più in basso.",
+            "why": "Confronta la secchezza con l’esperienza: la pagina trova il 16,6 %. È ammesso tutto l’intervallo della fonte, un terzo da una parte e dall’altra del centro. L’80 % in quota è un’ipotesi della pagina."
+          }
+        }
+      },
+      "symbols": {
+        "foehn_T0": "temperatura nella valle davanti alla montagna",
+        "foehn_TL": "temperatura nella valle dietro la montagna",
+        "foehn_TK": "temperatura sulla cresta",
+        "foehn_dT": "di quanto l’aria arriva più calda dietro la montagna che davanti",
+        "foehn_p0": "pressione dell’aria nella valle, 101 325 Pa",
+        "foehn_pK": "pressione dell’aria sulla cresta",
+        "foehn_Gd": "raffreddamento dell’aria che sale e riscaldamento di quella che scende, senza nuvola",
+        "foehn_gamma": "raffreddamento dell’aria ferma con la quota",
+        "foehn_zB": "quota da cui viene l’aria",
+        "foehn_Gw": "raffreddamento medio nella nuvola",
+        "foehn_TW": "temperatura dove comincia la nuvola",
+        "foehn_zK": "altezza della cresta",
+        "foehn_zW": "quota a cui comincia la nuvola",
+        "foehn_cpd": "capacità termica dell’aria secca",
+        "foehn_Lv": "calore di vaporizzazione dell’acqua, 2501 kJ/kg",
+        "foehn_r0": "vapore dell’aria nella valle, per chilogrammo di aria secca",
+        "foehn_rK": "vapore rimasto all’aria sulla cresta, per chilogrammo di aria secca",
+        "foehn_g": "accelerazione di gravità",
+        "foehn_phiL": "umidità relativa nella valle dietro la montagna",
+        "foehn_eL": "pressione di vapore nella valle dietro la montagna",
+        "foehn_es": "pressione di vapore saturo: la più alta che l’aria possa contenere"
+      }
+    }
+  }
+}

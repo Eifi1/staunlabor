@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "penrose": {
+      "at": {
+        "pieces": "Before you lie tiles of two shapes: the kite, a quadrilateral with the angles 72°, 72°, 72° and 144°, and the dart with 36°, 72°, 36° and 216°. Both have the same two side lengths; the long one is 1.618 times the short one.",
+        "lay": "With them you can lay a floor that goes on without a gap for ever, but never so that a shift lays it onto itself. Here the patch does not grow by hand: every tile is cut into smaller kites and darts, again and again.",
+        "count": "After every cut, count the kites and the darts."
+      },
+      "view_patch": "The patch of floor of kites and darts, from above",
+      "play": {
+        "title": "Cut and count",
+        "hint": "Start with the sun or the star and cut step by step. Every cut makes every tile 1.618 times smaller; the outline stays.",
+        "start": "Start",
+        "starts": {
+          "sun": "Sun (5 kites)",
+          "star": "Star (5 darts)"
+        },
+        "cut": "Cut",
+        "join": "Put together",
+        "steps": "Cuts",
+        "steps_hint": "The page starts with the sun cut three times. Up to seven cuts: then there are 9870 half tiles.",
+        "marks": "On the tiles",
+        "marks_of": {
+          "none": "Nothing",
+          "arcs": "Arcs",
+          "halves": "Halves"
+        },
+        "figure": "Mark vertices",
+        "figures": {
+          "none": "None",
+          "sun": "Sun",
+          "star": "Star",
+          "ace": "Ace",
+          "deuce": "Deuce",
+          "jack": "Jack",
+          "queen": "Queen",
+          "king": "King"
+        },
+        "zoom": "Zoom",
+        "zoom_hint": "Enlarges the middle. After seven cuts every tile is 1/29 of its first size.",
+        "caption_none": "At the rim lie half tiles; they count as halves.",
+        "caption_arcs": "Penrose's arcs: two on every tile, and they must run on across every edge. That is how they enforce the rules of laying; the cuts keep them by themselves.",
+        "caption_halves": "Dashed, the axes: every tile is two triangles, and the page cuts triangles, not tiles.",
+        "kites": "Kites",
+        "darts": "Darts",
+        "ratio": "Kites per dart",
+        "rim": "Halves at the rim",
+        "side": "Side length, of the first",
+        "share": "Area of the kites",
+        "vertices": "Vertices inside",
+        "ringed": "Of them {{name}}",
+        "status": {
+          "sun": "The sun: five kites with their tips in the middle, no dart yet.",
+          "star": "The star: five darts with their tips in the middle, no kite yet.",
+          "cut": "Cuts: {{steps}}. {{kites}} kites and {{darts}} darts, {{ratio}} kites per dart (φ = {{phi}})."
+        }
+      },
+      "trick": {
+        "sun": "From the sun",
+        "star": "From the star",
+        "axis_ratio": "Kites per dart",
+        "axis_cuts": "Cuts",
+        "caption": "Kites per dart after each cut: from the sun from above, from the star from below, both towards φ = 1.618."
+      },
+      "model": {
+        "intro": "Both tiles are two triangles, named after Raphael Robinson: the kite two acute ones (36°, 72°, 72°) laid together along its axis, the dart two obtuse ones (36°, 36°, 108°). In both, long and short sides stand in the golden ratio.",
+        "golden": "The golden ratio: the number whose square is one more than itself.",
+        "tiles": "The kite has the angles 72°, 72°, 72° and 144°, the dart 36°, 72°, 36° and 216°. With the long side L the kite's area is 0.5878·L², the dart's 0.3633·L².",
+        "areas": "The kite's area is φ times the dart's.",
+        "cut": "A cut splits every triangle into smaller ones, each 1/φ the size: a half kite into two half kites and a half dart, a half dart into a half kite and a half dart. The two half kites from one half kite make a whole one together.",
+        "substitution": "The half kites and half darts after the next cut, from those before it.",
+        "fibonacci": "After n cuts: the matrix's n-th power, Fibonacci numbers throughout. The sun starts with ten half kites, the star with ten half darts.",
+        "limit": "With every cut both numbers grow about φ² = 2.618 times, and their ratio comes ever closer to φ.",
+        "eigen": "The vector (φ, 1) the matrix only stretches, by φ². That is why the ratio of half kites to half darts tends to φ, whether one starts with the sun or the star.",
+        "vertices": "Where tiles meet, their angles make 360°. Inside there are only seven ways of doing so, each with a nickname: sun (5 kites), star (5 darts), ace (2 kites, 1 dart), deuce (2 and 2), jack (3 and 2), queen (4 and 1) and king (2 and 3). Exactly two kites fit into every dart's notch: they make an ace. After five cuts of the sun 681 vertices lie inside, all of these seven kinds. In the middle sun and star take turns: after one cut a star stands there, after two a sun again."
+      },
+      "computed": {
+        "system": "The page needs no time loop: it cuts triangles, up to seven times, in your browser with the same steps as the page's engine. A half kite is given by its head A, its side corner B and its tail C, a half dart by its notch P, its tip Q and its wing R.",
+        "cut": "The new corners: p and w divide the sides of a half kite, s the long side of a half dart. From them come the half dart (p, A, w) and the half kites (B, w, p) and (B, w, C); from the half dart the half kite (Q, P, s) and the half dart (s, R, P).",
+        "exact": "Every corner is a sum of whole multiples of the sun's ten directions, 36° apart. Since 1/φ can be written so too, the page works with whole numbers only and finds the same corner again exactly; only for drawing does it become x and y.",
+        "vertices": "For every corner the page adds up the angles of the triangles lying there, in steps of 36°. If they make 360°, the corner lies inside, and the number of kites and darts there fixes its kind. At the rim they make less.",
+        "eigen": "The numbers obey a linear recursion: every cut multiplies the vector of half tiles by the same matrix. Its larger eigenvalue, φ², sets the growth, its eigenvector (φ, 1) the ratio; the smaller, 1/φ², makes the gap to it shrink.",
+        "left_out": "Left out: a floor laid by hand, with its dead ends (laid by the rules alone, a patch can get stuck; the cuts lay every tile right); the rhombs, Penrose's third shape, and de Bruijn's grids of five families of parallel lines, another way to the same patterns; and every pattern that does not grow from the sun or the star."
+      },
+      "sweet": {
+        "trick": "Every half kite becomes two half kites and a half dart, every half dart a half kite and a half dart. So k half kites and d half darts become 2k + d and k + d. From the sun that is 10, 20, 50, 130, 340, 890 half kites, each a Fibonacci number times ten.",
+        "numbers": "The ratio of two Fibonacci numbers in a row tends to the golden ratio. After five cuts of the sun there are 445 kites and 275 darts, 1.6182 kites per dart, only 0.009 % above φ; every further cut makes the gap 6.85 times smaller. From the star the ratio comes from below: 1.6176 after five cuts.",
+        "never": "That is why the pattern never repeats: a floor that a shift lays onto itself is made of identical cells, and the ratio of its tiles is that in one cell, a fraction of whole numbers. φ is no such fraction."
+      },
+      "symbols": {
+        "phi": "golden ratio, 1.618…",
+        "AK": "area of a kite",
+        "AD": "area of a dart",
+        "L": "the tiles' long side (any unit of length)",
+        "kn": "half kites after n cuts",
+        "dn": "half darts after n cuts",
+        "n": "number of cuts",
+        "M": "substitution matrix: column 1 is what a half kite becomes, column 2 a half dart",
+        "F": "Fibonacci numbers: 1, 1, 2, 3, 5, 8, …",
+        "phi2": "growth per cut, the larger eigenvalue of M",
+        "ratio": "half kites per half dart",
+        "ABC": "half kite: head, side corner, tail",
+        "PQR": "half dart: notch, tip, wing",
+        "pws": "the new corners",
+        "z": "a corner as a complex number, the middle at naught, the first long side 1",
+        "abcd": "whole numbers",
+        "zeta": "the step by 36°, of size 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "penrose": {
+          "sun_five": {
+            "title": "Sun, cut five times: 89/55",
+            "setting": "The sun, cut five times.",
+            "reads": "Wikipedia: the number of kites and darts after the n-th iteration is fixed by the n-th power of the substitution matrix, with the Fibonacci numbers F_(2n+1), F_(2n) and F_(2n−1); the ratio of kites to darts therefore approaches the golden ratio. A kite decomposes into two kites and two half darts, a dart into a kite and two half darts. The sun is one of the two vertices round which a pattern can have fivefold symmetry.",
+            "why": "Checks the page's counting: its cuts, worked triangle by triangle, give 890 half kites and 550 half darts. By hand: the sun is ten half kites, M⁵ makes them 10·F₁₁ = 890 and 10·F₁₀ = 550; 890/550 = 89/55 = 1.6181818. One half tile more or less would move it by 2·10⁻³."
+          },
+          "star_five": {
+            "title": "Star, cut five times: 55/34",
+            "setting": "The star, cut five times.",
+            "reads": "Wikipedia: the number of kites and darts after the n-th iteration is fixed by the n-th power of the substitution matrix, with Fibonacci numbers. The star is the other vertex round which a pattern can have fivefold symmetry.",
+            "why": "Checks the same from the star, which starts as ten half darts: M⁵ makes them 10·F₁₀ = 550 half kites and 10·F₉ = 340 half darts, 55/34 = 1.6176471, below φ this time. One half dart more or less would move it by 3·10⁻³."
+          },
+          "golden": {
+            "title": "Cut seven times, by way of de Bruijn's rhombs: φ",
+            "setting": "The sun, cut seven times.",
+            "reads": "De Bruijn: a pattern of rhombs gives a pattern of kites and darts; the thick rhomb becomes a dart plus two half kites, the thin one two half kites. Austin: for every thin rhomb there are τ ≈ 1.618 thick ones, the golden ratio. Wikipedia: the ratio of kites to darts in any large enough pattern approaches the golden ratio.",
+            "why": "Checks the ratio in the page's largest patch, 6100 half kites to 3770 half darts, 1.6180371, against φ = 1.6180340. It lies 3.1·10⁻⁶ above, 1.9·10⁻⁶ of φ, as Binet's formula says for F₁₅/F₁₄; 10⁻⁵ is allowed. One half tile more or less would move it by 2·10⁻⁴.",
+            "step": "None of the sources works out the kites per dart from the rhombs. The step: every thick rhomb gives a dart and a kite (two halves), every thin one a kite. With τ thick ones to every thin one there are τ + 1 kites to τ darts, so 1 + 1/τ = τ kites per dart, since τ² = τ + 1."
+          },
+          "area": {
+            "title": "Kite over dart: φ",
+            "setting": "The sun as it starts.",
+            "reads": "Wikipedia: long and short sides stand in the ratio φ = (1 + √5)/2; the area of the larger Robinson triangle is to the smaller's as φ : 1, and so is the kite's to the dart's. The kite has the angles 72°, 72°, 72° and 144°, the dart 36°, 72°, 36° and 216°.",
+            "why": "Checks the page's corners: the areas, worked as sums of triangles from the exact corners, are 0.5878 and 0.3633 with the long side 1, their ratio 1.6180340, φ to 10⁻¹⁴."
+          },
+          "seven": {
+            "title": "Seven kinds of vertex",
+            "setting": "The sun, cut five times.",
+            "reads": "Wikipedia, after Gardner: there are only seven ways for the tiles to meet at a vertex; star and sun have fivefold symmetry, the rest one mirror axis.",
+            "why": "Checks the cuts against the rules of laying: the page tells the 681 vertices inside apart only by the angles meeting there, without knowing the kinds' names, and finds exactly seven kinds. A wrong cut would bring an eighth."
+          },
+          "ace": {
+            "title": "Two kites in every notch",
+            "setting": "The sun, cut five times.",
+            "reads": "Wikipedia, after Gardner: the rules often force which tile goes where; so the concave corner of any dart is necessarily filled by two kites. Conway called the figure an ace.",
+            "why": "Checks the rules where they force a tile: after five cuts 265 notches lie inside, and every one of the 265 holds exactly two kites and nothing else. A notch with a kite's tail would be the forbidden rhomb and make the share 264/265, 4·10⁻³ off."
+          }
+        }
+      },
+      "symbols": {
+        "penrose_kn": "half kites after n cuts",
+        "penrose_dn": "half darts after n cuts",
+        "penrose_F": "Fibonacci numbers: 1, 1, 2, 3, 5, …",
+        "penrose_k": "kites",
+        "penrose_d": "darts",
+        "penrose_thick": "thick rhombs",
+        "penrose_thin": "thin rhombs",
+        "penrose_tau": "golden ratio (Austin's τ)",
+        "penrose_AK": "area of a kite",
+        "penrose_AD": "area of a dart",
+        "penrose_phi": "golden ratio, 1.618…",
+        "penrose_alpha": "the tiles' angles at a vertex",
+        "penrose_ways": "kinds of vertex inside",
+        "penrose_notches": "darts' notches inside",
+        "penrose_filled": "of them with two kites and nothing else"
+      }
+    }
+  }
+}

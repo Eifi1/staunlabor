@@ -1,0 +1,192 @@
+{
+  "experiments": {
+    "thermalbridge": {
+      "at": {
+        "wall": "The wall of a house, cut open: concrete blocks inside, bricks outside, glass wool between them. It is 20 °C indoors and −5 °C outdoors.",
+        "gap": "A strip runs right through the wall: the concrete floor, 20 cm thick. There the wool is missing. Such a place is called a thermal bridge. Make the wool thicker, or close the gap. Which keeps more heat in the house?",
+        "computed": "The wall is computed, one storey high with one strip. Windows, corners and air that blows through cracks are not part of it."
+      },
+      "view_wall": "A cut through the wall with the temperatures as colours: the room on the left, the air outdoors on the right, the strip in the middle",
+      "view_help": "Three bars: the heat the wall loses as it is, with 10 cm more wool and with the gap closed",
+      "view_face": "The temperature of the wall’s inner side over its height, with two limits for the humidity",
+      "view_loss": "The heat lost over the thickness of the wool, with and without the concrete floor",
+      "scene": {
+        "room": "Room",
+        "outside": "Outdoors",
+        "strip": {
+          "wood": "Wood",
+          "concrete": "Concrete",
+          "steel": "Steel"
+        }
+      },
+      "help": {
+        "now": "The wall as it is",
+        "thicker": "With 10 cm more wool",
+        "closed": "Gap closed",
+        "caption": "Heat that one metre of wall loses over one storey, in watts."
+      },
+      "face": {
+        "mould": "80 % humidity:",
+        "dew": "Water settles:",
+        "axis": "Height above the middle of the strip, m",
+        "caption": "How warm the wall is inside. Under the upper dashed line the room’s air at the wall has more than 80 % humidity, under the lower one water settles. Grey: the strip."
+      },
+      "loss": {
+        "gap": "with the concrete floor",
+        "closed": "without a gap",
+        "watts": "Watts",
+        "axis": "Thickness of the wool, cm",
+        "caption": "Loss of one metre of wall at −5 °C outdoors. The two dots lie at the same height: 40 cm of wool with the concrete floor, 10 cm without a gap."
+      },
+      "play": {
+        "title": "Wool or gap?",
+        "hint": "Add wool or close the gap. Watch the three bars and the cold place inside.",
+        "bridge": "What runs through the wool?",
+        "bridges": {
+          "none": "Nothing",
+          "wood": "Wood",
+          "concrete": "Concrete",
+          "steel": "Steel"
+        },
+        "more": "+{{cm}} cm of wool",
+        "close": "Close the gap",
+        "caption": "Red is warm, blue is cold; between two white lines lie 5 °C. On the left stands the coldest temperature on the wall. An orange bar on the wall means over 80 % humidity, a blue one that water settles.",
+        "wool": "Thickness of the wool",
+        "width": "Thickness of the strip",
+        "width_hint": "A concrete floor has about 20 cm, a steel plate 1 cm, a wooden post 6 cm.",
+        "outside": "Air outdoors",
+        "inside": "Air in the room",
+        "humidity": "Humidity in the room",
+        "humidity_hint": "Relative humidity in the middle of the room.",
+        "heat_tile": "Loss per metre of wall",
+        "strips_tile": "The simple sum",
+        "face_share_tile": "The strip’s area",
+        "heat_share_tile": "Extra loss through it",
+        "u_tile": "U-value of the whole wall",
+        "psi_tile": "Surcharge ψ",
+        "plain_face_tile": "Wall far from the gap",
+        "damp_tile": "Humidity at the coldest place",
+        "status": {
+          "none": "The wool has no gap. 10 cm more of it saves {{wool}} W.",
+          "better": "Here the strip holds heat back better than the wall beside it: without it {{more}} W more would be lost. 10 cm more wool saves {{wool}} W.",
+          "closing": "Closing the gap saves {{closing}} W, 10 cm more wool saves {{wool}} W.",
+          "wool": "10 cm more wool saves {{wool}} W, closing the gap saves {{closing}} W.",
+          "wet": "The coldest place inside is at {{t}} °C: water from the room’s air settles there.",
+          "damp": "The coldest place inside is at {{t}} °C: there the room’s air has 80 % humidity or more.",
+          "dry": "The coldest place inside is at {{t}} °C: there the room’s air has less than 80 % humidity."
+        }
+      },
+      "model": {
+        "layers": "Every layer holds heat back, the more, the thicker it is and the worse it conducts. That is called its thermal resistance. For layers one behind the other the resistances add up. The air at the two surfaces has one too.",
+        "sum": "The loss P of a wall without a gap. U is the U-value, one over all the resistances together.",
+        "first": "With 10 cm of wool the whole resistance is 2.89 m²·K/W, 2.5 of it in the wool. One metre of this wall loses 21.6 W over a storey of 2.5 m. Without wool it would be 160.9 W. So the first 10 cm save 139 W, the next 10.0 W, the ones after that 3.7 W.",
+        "gap": "With the concrete floor running through the wool, the loss rises from 21.6 to 44.9 W. The strip takes up 8 % of the area, and 52 % of the loss is due to it. Closing the gap saves a good 23 W, 10 cm more wool saves just under 13 W. That does not hold for every wall: if it has only 5 cm of wool or less, 10 cm more wool helps more than closing the gap.",
+        "psi": "Engineers state the gap as a surcharge: ψ (psi) is the extra loss for each metre of the gap’s length and each degree of difference. The concrete floor here has a ψ of 0.93 W/(m·K).",
+        "sideways": "If one works out strip and wall separately and adds them, one gets 37.1 W, which is too little. For heat also flows sideways: inside from the wall into the strip, outside from the strip back into the wall. The lines in the picture show it: they bend round the strip.",
+        "steel": "Steel shows it most. A plate of 1 cm takes up 0.4 % of the area. By the simple sum it costs 1.3 W, in the model 16.0 W: 43 % of the whole loss. Inside it gathers the heat from the concrete blocks above and below it, outside it hands it on to the bricks. A wooden post of 6 cm costs only 0.5 W.",
+        "cold": "Where much heat drains away, the wall is cold inside: 11.4 °C in front of the concrete floor, 18.9 °C far from it. Cold air holds less water vapour. At the cold place the same room air therefore has a higher relative humidity.",
+        "damp": "The humidity at the wall. The vapour in the air stays the same; only the most it can hold depends on the temperature.",
+        "mould": "Room air at 20 °C and 50 % humidity reaches 80 % at a surface of 12.6 °C; at 9.3 °C water settles. The mould guide of the Austrian ministry says: 70 to 80 % on the surface is enough for mould if that lasts for some time; at 80 % the conditions for many kinds are met. The line here stands at 80 %. Whether mould grows on a real wall, this page does not say.",
+        "thermal": "Heat pictures show such places from outside and inside. What a heat camera sees and what it does not:",
+        "thermos": "How to close heat’s three ways in a flask:",
+        "igloo": "How even snow insulates:"
+      },
+      "computed": {
+        "grid": "The wall is divided into small rectangles, fine ones at the strip and at the borders of the layers. In each we look for the temperature that sets in when it stays equally cold for a long time.",
+        "balance": "Then as much heat flows into each rectangle as out of it. The sum runs over the four neighbours n. At the two surfaces the air takes the neighbour’s place.",
+        "solved": "These are several hundred equations, one for each rectangle. The computer solves them in one pass by substitution, not by approaching the answer. As the wall is the same above and below the strip, half of it is enough.",
+        "held": "The same method is checked against the second test case of the standard ISO 10211, a small aluminium profile in insulation: it meets all nine temperatures within 0.1 °C and the heat flow of 9.5 W per metre within 0.1 W.",
+        "left_out": "We assume one strip in every storey of 2.5 m, and concrete with 2.5 W/(m·K). The strip ends here at the wall’s surfaces. In reality a floor goes on inside, and outside often as a balcony. Also left out are corners, windows, draughts, sun and water in the wall. Whoever really cuts through a floor must still hold it up; part of the gap remains."
+      },
+      "sweet": {
+        "trick": "For the wall as it starts, closing the gap saves more, 23 against 13 W, because wool only helps where it is. More of it lessens the loss through the wool. But that is small already, and the gap remains.",
+        "slab": "The concrete floor does get longer as the wall gets thicker. But 10 cm of concrete hold heat back only as well as 1.6 mm of glass wool.",
+        "same": "That is why this wall loses 21.6 W with the concrete floor and 40 cm of wool, as much as with 10 cm of wool and no gap.",
+        "thin": "The other way round: where there is hardly any wool yet, wool helps first. And the better a house is insulated, the larger the share of its gaps becomes."
+      },
+      "symbols": {
+        "P": "heat lost by the wall",
+        "U": "U-value of the wall without a gap",
+        "A": "area of the wall, 2.5 m² for one metre of length",
+        "Ti": "temperature in the room",
+        "Te": "temperature outdoors",
+        "R": "resistance of the air at the wall inside (0.13) and outside (0.04)",
+        "d": "thickness of layer k",
+        "psi": "surcharge of the gap",
+        "Pgap": "loss of the wall with the gap, for one metre of length",
+        "phis": "relative humidity at the wall",
+        "phi": "relative humidity in the room",
+        "es": "vapour pressure at which air is saturated",
+        "Ts": "temperature of the wall inside",
+        "Tn": "temperature of the rectangle and of its neighbour n",
+        "G": "how well heat gets to neighbour n, for one metre of depth",
+        "b": "width of the side they share",
+        "h": "size of the rectangle and of its neighbour, measured from one to the other",
+        "lambdan": "conductivity in the rectangle and in its neighbour",
+        "lambda": "conductivity of layer k: concrete block 1.13, glass wool 0.04, brick 0.77"
+      }
+    },
+    "checks": {
+      "cases": {
+        "thermalbridge": {
+          "cavity": {
+            "title": "The U-value of a wall with 5 cm of wool",
+            "setting": "5 cm of glass wool, no gap.",
+            "reads": "Wikipedia, “Thermal transmittance”: bricks, 5 cm of glass wool and concrete blocks have 1.64 m²·K/W together, so 0.61 W/(m²·K).",
+            "why": "Checks the layers and the two surfaces. This wall is the page’s wall."
+          },
+          "mould": {
+            "title": "Where the air reaches 80 % humidity",
+            "setting": "A room at 22 °C and 50 % humidity.",
+            "reads": "Mould guide of the Austrian ministry: at a surface of 14.5 °C this air has 80 %.",
+            "why": "Checks the formula for the humidity at the wall. It is the upper dashed line in the picture of the temperatures."
+          },
+          "dew": {
+            "title": "Where water settles",
+            "setting": "A room at 22 °C and 50 % humidity.",
+            "reads": "The same guide: the dew point is at about 11 °C.",
+            "why": "Checks the same formula at 100 %. It is the lower dashed line."
+          },
+          "face": {
+            "title": "How warm the wall is inside",
+            "setting": "5 cm of glass wool, no gap, 20 °C and −5 °C.",
+            "reads": "The guide: Θsi = Θi − U·Rsi·(Θi − Θe). Wikipedia: 1.64 m²·K/W, 0.13 of it at the inner surface.",
+            "why": "Checks the temperature the grid finds at the surface.",
+            "step": "Of the 25 degrees, 0.13 parts in 1.64 fall at the surface, which is 1.98 degrees. 20 − 1.98 gives 18.0 °C."
+          },
+          "plain": {
+            "title": "The grid without a gap",
+            "setting": "10 cm of glass wool, no gap, 20 °C and −5 °C.",
+            "reads": "Wikipedia: Φ = A·U·(T₁ − T₂), and the resistances of the layers.",
+            "why": "Without a gap the grid must give the same as the simple sum.",
+            "step": "The resistances add up to 2.89 m²·K/W. 2.5 m² times 25 degrees, divided by 2.89, is 21.6 W."
+          },
+          "strips": {
+            "title": "A steel plate by the simple sum",
+            "setting": "10 cm of glass wool, a steel plate of 1 cm, 20 °C and −5 °C.",
+            "reads": "Wikipedia, “R-value”: first the U-value of each part, then the average by area.",
+            "why": "Checks the simple sum the page compares its grid with. The true loss in the model is higher, 37.7 W.",
+            "step": "Through the steel: 0.13 + 0.006 + 0.04 = 0.176 m²·K/W; 0.01 m² divided by 0.176, times 25 degrees, is 1.42 W. Through the rest: 2.49 m² divided by 2.89, times 25 degrees, is 21.55 W. Together 23.0 W."
+          }
+        }
+      },
+      "symbols": {
+        "thermalbridge_Ti": "temperature in the room",
+        "thermalbridge_Te": "temperature outdoors",
+        "thermalbridge_Ri": "resistance of the air at the wall inside, 0.13",
+        "thermalbridge_Re": "resistance of the air at the wall outside, 0.04",
+        "thermalbridge_RW": "resistance of the three layers",
+        "thermalbridge_phi": "relative humidity in the room",
+        "thermalbridge_es": "vapour pressure at which air is saturated",
+        "thermalbridge_U": "U-value of the wall",
+        "thermalbridge_T80": "temperature at which the air has 80 % humidity",
+        "thermalbridge_Td": "dew point",
+        "thermalbridge_Ts": "temperature of the wall inside",
+        "thermalbridge_P": "heat lost by one metre of wall",
+        "thermalbridge_A": "area of the wall, 2.5",
+        "thermalbridge_UA1": "U-value and area of the strip",
+        "thermalbridge_UA2": "U-value and area of the rest of the wall"
+      }
+    }
+  }
+}

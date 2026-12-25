@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "pisa": {
+      "at": {
+        "tower": "The Leaning Tower of Pisa stands on soft ground, 58 m high from the floor of its foundation. In 1990 the foundation leant 5.5° to the south. The top moved on by about 1.5 mm every year.",
+        "you": "You build the tower higher or lower, make the ground softer or stiffer, and see how far it leans before it comes to rest. Or whether it falls."
+      },
+      "view_scene": "The tower from the side on soft ground, with its lean, its centre of gravity and the ground’s push under the foundation",
+      "view_chart": "The tower’s lean over its height: small for a long while, then rising steeply up to the critical height",
+      "view_history": "The foundation’s lean from 1173 to 2001, with the three periods of building",
+      "scene": {
+        "centre": "centre of gravity",
+        "lean": "Lean {{deg}}°",
+        "offset": "Centre {{m}} m from the middle",
+        "room": "Middle to edge {{m}} m",
+        "falls": "It topples",
+        "north": "North",
+        "south": "South"
+      },
+      "chart": {
+        "lean": "Lean",
+        "height": "Height of the tower in m",
+        "critical": "critical height {{m}} m",
+        "caption": "The lower curve shows how far the tower would lean on this ground, the upper one where its centre would pass the edge. The dot is your tower; if it falls, there is no dot. After the digging it lies below the curve."
+      },
+      "history": {
+        "lean": "Lean of the foundation to the south",
+        "year": "Year",
+        "caption": "Before 1817 the lean is deduced from the masons’ corrections, not measured. Between the dots there are only straight lines. The stripes are the three periods of building."
+      },
+      "play": {
+        "title": "Build the tower",
+        "hint": "Build the tower higher, metre by metre. How much more can the ground take?",
+        "caption": "To scale, from the side. The line under the centre of gravity shows where the weight pulls down. The arrows show only how the ground’s push is spread; if the north edge would lift, they are missing. A tower that falls is drawn as its centre stands just over the edge. The slanting tube stands for the digging.",
+        "year_1990": "Pisa 1990",
+        "year_2001": "Pisa 2001",
+        "higher": "5 m higher",
+        "stiffer": "Ground twice as stiff",
+        "height": "Height of the tower",
+        "height_hint": "From the floor of the foundation. The weight and the height of the centre of gravity grow in the same proportion.",
+        "ground": "Stiffness of the ground",
+        "ground_hint": "How little the ground gives under pressure, not how much it bears. The engineers put in 2.85 MPa for Pisa.",
+        "width": "Width of the foundation",
+        "width_hint": "The diameter. The weight of the tower stays the same. Twice as wide, the ground would hold against it eight times as strongly.",
+        "flaw": "Slant from uneven ground",
+        "flaw_hint": "How far a tower of almost no weight would lean. 0.58° is chosen so that the tower of Pisa reaches 5.5°.",
+        "eased": "Turned back by digging",
+        "eased_hint": "In arc seconds; 3600 make one degree. In Pisa it was about 1800 by 2001. The model only takes them off the lean.",
+        "safety": "Holding against tipping",
+        "safety_more": "above 1: the ground gains on the weight",
+        "safety_less": "at most 1: the weight wins",
+        "critical": "Critical height",
+        "offset": "Centre out from the middle",
+        "offset_note": "the edge is at {{m}} m",
+        "edge": "Over the edge only at",
+        "moment": "Overturning moment",
+        "moment_note": "weight {{mn}} MN",
+        "north": "Push at the north edge",
+        "south": "Push at the south edge",
+        "lifts": "the edge would lift",
+        "status": {
+          "leaning": "It stands, leaning {{deg}}°: the ground holds it, and its centre of gravity is over the foundation.",
+          "upright": "It stands upright, and the ground holds it there.",
+          "lifted": "At {{deg}}° it would still come to rest in this model. But the north edge would lift, and for that the reckoning no longer holds.",
+          "ground": "It topples: as the lean grows, the tipping grows at least as fast as the ground’s holding. The centre would be over the edge only at {{edge}}°.",
+          "edge": "It topples: before the ground can catch it, its centre is over the edge, at {{edge}}°."
+        }
+      },
+      "sweet": {
+        "holds": "Two things hold it. First, its centre of gravity is still over the foundation: in the model of 1990 it is 2.2 m from the middle, and the edge is at 9.8 m. Second, the ground holds against it. When the tower leans, it presses the ground harder on the low side, and there the ground pushes back harder.",
+        "nearly": "Still it nearly fell. As the lean grows, not only the holding grows but the tipping too. In this model the holding grows only 1.12 times as fast. Once both grow equally fast, nothing holds any more, although the centre would be over the edge only at 23.4°. Here 3.3 m more of tower would do it.",
+        "saved": "A small turn back saved it. From 1999 to 2001 engineers took soil out from under the high north side. The tower settled there and straightened by about 1800 arc seconds, half a degree. It now stands about as it did at the beginning of the 19th century. Should it begin to lean further again, the engineers estimate at least 200 years until it is back at its lean of 1993."
+      },
+      "model": {
+        "intro": "The model takes the tower as a rigid body on elastic ground. Two turns stand against each other: the weight tips it, the ground sets it upright.",
+        "over": "The weight acts at the centre of gravity, in Pisa 22.6 m above the floor of the foundation. The more the tower leans, the further this point is from the middle and the harder the weight tips it.",
+        "back": "The ground holds against it the harder, the further the tower leans beyond α₀. That is how far it would lean only because the ground is a little softer on one side. The formula is that of a rigid round plate on elastic ground.",
+        "safety": "Both turns compared, degree for degree and for small angles. If FS is more than 1, the tower can come to rest. Otherwise it topples. What counts is how stiff the ground is, not how strong.",
+        "nearly": "With the engineers’ numbers FS = 1.12. If they take the ground as a bed of separate springs instead, it comes out as 0.36, and the tower would have fallen. This second picture fits less well. Both are rough; what they conclude: the tower was almost exactly between standing and falling.",
+        "edge": "The other limit: at this angle the centre of gravity is over the edge of the foundation. Then the tower topples even on rock. For Pisa it is 23.4°.",
+        "push": "The push under the south and the north edge, as if it were spread in a straight line. For 1990 this gives 886 kPa in the south and 54 kPa in the north. From 6.2° on the ground would have to hold the north edge down, and it cannot. A more exact reckoning by the engineers found about 1000 kPa in the south and almost nothing in the north.",
+        "built": "That the tower was finished it owes to two long pauses. It was built from 1173 to 1178, from 1272 to 1278 and from about 1360 to 1370. In between, the ground grew stronger under the load. Had building gone on in 1278, the tower would have fallen, in the engineers’ judgement. This model knows no time and so does not match the building: with the weight of 1278, that is 55.5 m high, the tower would already lean 3.1° in it. In reality it was about 0.6°.",
+        "digging": "The model does not reckon the digging: it only takes off what was measured. Real ground gives much less when it is turned back. When lead weighing 6.9 MN was laid on the north edge in 1993 and 1994, the tower turned back by only 48 arc seconds. The ground was then about 53 times as stiff as this model takes it to be. So even a small turn back makes the tower stand much more safely.",
+        "to_buckling": "A ruler under pressure gives way suddenly too, though nothing breaks:",
+        "to_crane": "On hard ground only the edge counts:"
+      },
+      "computed": {
+        "rest": "The tower rests where both turns are equal. The program looks for this angle between α₀ and the edge by halving, in 60 steps. If it finds none before the edge, the tower topples. If FS is at most 1, it does not look at all.",
+        "critical": "A tower built only in part has here that part of the weight, and its centre is lower in the same proportion. So FS falls with the square of the height. At the critical height FS = 1. For Pisa that is 61.7 m in the model.",
+        "chosen": "α₀ = 0.58° is chosen, not measured: with it the tower comes to 5.5°. The real tower is also slightly bent, because the masons built against the lean as they went on. So its axis leans less than its foundation. Today 3.97° is given for it.",
+        "left_out": "Not in the model: time, that is creep, the hardening of the clay and the rise and fall of the groundwater; ground that gives ever more easily under a great load; the bend of the tower, the strength of its walls, wind and earthquakes."
+      },
+      "symbols": {
+        "Mo": "the weight’s turn, the overturning moment",
+        "Ms": "the ground’s turn against it, the holding moment",
+        "W": "weight of the tower",
+        "h": "height of the centre of gravity above the foundation’s floor",
+        "alpha": "lean",
+        "alpha0": "slant from the uneven ground alone",
+        "E": "stiffness of the ground, E/(1 − ν²)",
+        "D": "diameter of the foundation",
+        "FS": "holding against tipping, the safety factor",
+        "alphaK": "lean at which the centre is over the edge",
+        "pS": "push at the south edge",
+        "pN": "push at the north edge",
+        "e": "distance of the centre of gravity from the middle, level",
+        "H": "height of the tower",
+        "Hc": "critical height"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "pisa_FS": "holding against tipping, the safety factor",
+        "pisa_E": "stiffness of the ground, E/(1 − ν²)",
+        "pisa_D": "diameter of the foundation",
+        "pisa_W": "weight of the tower",
+        "pisa_h": "height of the centre of gravity above the foundation’s floor",
+        "pisa_alpha": "lean",
+        "pisa_alpha0": "slant from the uneven ground alone",
+        "pisa_alphaK": "lean at which the centre is over the edge",
+        "pisa_pS": "push at the south edge",
+        "pisa_H": "height of the tower",
+        "pisa_Hc": "critical height",
+        "pisa_M": "overturning moment"
+      },
+      "cases": {
+        "pisa": {
+          "safety": {
+            "title": "Holding against tipping: 1.12",
+            "setting": "The tower of Pisa on its ground, 1990.",
+            "reads": "How much faster the holding grows than the tipping.",
+            "why": "Compares with the figure of the engineers who saved the tower. They round to hundredths."
+          },
+          "moment": {
+            "title": "Overturning moment: 327 MNm",
+            "setting": "The tower of Pisa on its ground, 1990.",
+            "reads": "How hard the weight tips the tower.",
+            "why": "Compares with the engineers’ figure for 1993. Their value means a centre 2.3 m from the middle. The model’s straight tower comes to 2.2 m, so 6 % are missing."
+          },
+          "south": {
+            "title": "Push at the south edge: about 1000 kPa",
+            "setting": "The tower of Pisa on its ground, 1990.",
+            "reads": "The ground’s push under the lowest edge.",
+            "why": "Compares with a computer analysis that takes the soil layer by layer. The model spreads the push in a straight line and comes out 11 % lower."
+          },
+          "edge": {
+            "title": "Over the edge at 23.4°",
+            "setting": "The tower of Pisa on its ground, 1990.",
+            "reads": "The lean at which the centre of gravity would be over the edge.",
+            "why": "Checks the limit one thinks of first. It lies far beyond 5.5°.",
+            "step": "The edge is 19.6 m / 2 = 9.8 m from the middle, the centre of gravity 22.6 m above it. The tower must lean until the line from the centre to the edge is vertical: tan α = 9.8 / 22.6."
+          },
+          "critical": {
+            "title": "Critical height: 61.7 m",
+            "setting": "The tower of Pisa on its ground, 1990.",
+            "reads": "The height from which the ground no longer holds the tower.",
+            "why": "Checks how FS falls with the height. The source describes the critical height but gives no number.",
+            "step": "Weight and centre’s height both grow with the height, so W·h grows with its square. FS = 1.116 at 58.36 m becomes 1 when the height is √1.116 times as great."
+          },
+          "rest": {
+            "title": "A lower tower on more uneven ground",
+            "setting": "50 m high, on ground that alone sets it 1° aslant.",
+            "reads": "The lean at which the tower comes to rest.",
+            "why": "Checks the search by halving with another method.",
+            "step": "Begin at α = 1°. The weight pushes the tower on by sin α / FS, there it pushes a little harder, and so on. With FS = 1.52 the steps grow ever smaller and end at 2.9°."
+          }
+        }
+      }
+    }
+  }
+}

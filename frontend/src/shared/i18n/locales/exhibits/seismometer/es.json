@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "seismometer": {
+      "at": {
+        "instrument": "En un marco cuelga un peso de un muelle blando. El peso lleva un lápiz y el marco un papel. Si el suelo tiembla, el marco tiembla con él y el lápiz traza una línea en el papel. Los sismógrafos siguen funcionando con este principio, aunque casi siempre sin papel.",
+        "page": "Aquí el suelo sube y baja primero dos veces por segundo. Mire el peso y la línea discontinua. Después haga el suelo más lento, o muévalo usted."
+      },
+      "view_scene": "Un marco sobre un suelo que oscila, con un peso colgado de un muelle, su lápiz y un papel con su línea",
+      "view_strip": "El recorrido del suelo y la línea del lápiz en los últimos 12 segundos",
+      "view_chart": "Cuánto del recorrido del suelo queda en el papel y cuánto se mueve la masa con él, según el ritmo del suelo",
+      "view_trick": "Con el suelo rápido, el papel da bien el recorrido; con el lento, la aceleración",
+      "scene": {
+        "mass": "Masa: {{mm}} mm",
+        "floor": "Suelo: {{mm}} mm",
+        "caption": "La línea discontinua no se mueve: marca la altura de la masa en reposo. Si el suelo sube, el papel sube con él y el lápiz traza hacia abajo. No pasa de 18 mm, donde acaba el papel."
+      },
+      "strip": {
+        "floor": "El suelo",
+        "written": "Línea del lápiz, invertida",
+        "ago": "hace {{s}} s",
+        "now": "ahora",
+        "caption": "El trazo grueso es el suelo; el fino, la línea del papel con arriba y abajo cambiados. Si coinciden, el aparato ha medido bien."
+      },
+      "chart": {
+        "title": "Parte del recorrido del suelo, ya estabilizado",
+        "paper": "en el papel",
+        "mass": "movimiento de la masa",
+        "push": "leído como aceleración",
+        "own": "ritmo propio",
+        "foot": "Ritmo del suelo, en segundos",
+        "foot_trick": "Ritmo del suelo entre el ritmo propio",
+        "caption": "A la izquierda el suelo oscila deprisa, a la derecha despacio. En 1 la oscilación en el papel es tan grande como la del suelo; si además van a la vez, se ve en la tira de arriba. A la derecha del ritmo propio de la masa queda cada vez menos en él, porque la masa se mueve con el suelo."
+      },
+      "play": {
+        "title": "Haga temblar el suelo",
+        "hint": "Ponga el ritmo del suelo en 10 s y mire qué hace la masa. O arrastre usted el suelo del dibujo arriba y abajo. «Tirón» lo levanta de golpe.",
+        "jerk": "Tirón",
+        "shake": "¿Quién mueve el suelo?",
+        "wave": "oscila solo",
+        "hand": "su mano",
+        "ground": "Ritmo del suelo",
+        "ground_hint": "Lo que tarda el suelo en subir y bajar una vez.",
+        "amplitude": "Recorrido del suelo",
+        "amplitude_hint": "Lo que se aleja el suelo del centro hacia arriba y hacia abajo.",
+        "height": "Altura del suelo",
+        "height_hint": "Adónde lleva su mano el suelo. La sigue a 100 mm por segundo como mucho.",
+        "own": "Ritmo propio de la masa",
+        "own_hint": "Lo que tarda la masa en una oscilación de su muelle si se la empuja. Más largo: un muelle más blando o más masa.",
+        "damping": "Amortiguación",
+        "damping_hint": "Cuánto frena el amortiguador que hay bajo la masa. A partir del 100 %, ya no oscila de un lado a otro tras un empujón.",
+        "written": "Papel, ya estabilizado",
+        "mass": "Masa, ya estabilizada",
+        "accel": "Aceleración máxima del suelo",
+        "next": "Tras un empujón: oscilación siguiente",
+        "string": "Péndulo de cuerda con el mismo ritmo",
+        "status": {
+          "true": "Una vez estabilizado, la oscilación del lápiz es tan grande como la del suelo, con un error del 5 % como mucho: ±{{written}} mm por ±{{floor}} mm. La masa se mueve ±{{mass}} mm.",
+          "more": "El lápiz escribe de más: ya estabilizado, ±{{written}} mm por ±{{floor}} mm. Con tan poca amortiguación, este ritmo hace oscilar la masa, que se mueve ±{{mass}} mm.",
+          "less": "El lápiz escribe de menos: ya estabilizado, ±{{written}} mm por ±{{floor}} mm. La masa se mueve con el suelo, ±{{mass}} mm.",
+          "off": "El lápiz choca con el borde del papel. Ya estabilizado tendría que escribir ±{{written}} mm por ±{{floor}} mm del suelo: la masa oscila cada vez más, hasta ±{{mass}} mm.",
+          "hand": "Ahora su mano mueve el suelo. El lápiz escribe los movimientos rápidos. Si deja el suelo quieto a otra altura, vuelve con el tiempo a su línea cero como si nada hubiera pasado.",
+          "late": "Una vez estabilizado, el lápiz oscila más o menos tanto como el suelo, ±{{written}} mm por ±{{floor}} mm, pero desplazado en el tiempo: las dos líneas no coinciden. La masa se mueve ±{{mass}} mm."
+        }
+      },
+      "model": {
+        "intro": "El marco está sobre el suelo, así que se mueve con él. La masa cuelga de un muelle y, por su inercia, tiende a quedarse donde está. El lápiz solo puede escribir cuánto se separan ambos. Las cifras de aquí valen para el aparato del principio, con 5 s y un 70 % de amortiguación.",
+        "motion": "z dice cuánto más alto está el suelo que la masa, medido desde el reposo. Es la línea del papel. La impulsa la aceleración del suelo; el muelle y el amortiguador la devuelven.",
+        "settled": "Este es el tamaño de la línea si el suelo oscila de forma regular. Dos veces por segundo es diez veces más rápido que la masa por sí sola: entonces 5 mm son 5,0 mm en el papel. Con 10 s quedan 1,2 mm.",
+        "mass": "Tampoco la masa está del todo quieta. Con dos oscilaciones por segundo aún se mueve 0,7 mm, el 14 % del recorrido del suelo. La culpa es sobre todo del amortiguador, que la arrastra. Con 10 s son 5,9 mm, más que el propio suelo.",
+        "slow": "Si el suelo oscila mucho más despacio que la masa, la ecuación se simplifica. Entonces el papel ya no muestra el recorrido del suelo, sino su aceleración. Cuanto más rígido el muelle, más pequeña la línea.",
+        "damping": "¿Por qué frenar la masa? Con solo un 5 % de amortiguación estaría más quieta sobre un suelo rápido: se movería 0,07 mm. Pero a su propio ritmo oscilaría diez veces más que el suelo, y tras cada empujón seguiría oscilando mucho tiempo.",
+        "swings": "Este es el tamaño de cada oscilación tras un empujón, comparada con la anterior al otro lado. Con un 70 % de amortiguación queda el 4,6 %; con un 5 %, aún el 85 %. A partir del 100 %, la masa ya no oscila de un lado a otro.",
+        "real": "Los sismómetros modernos no tienen papel ni lápiz. Muchos mantienen la masa casi inmóvil en su caja con una fuerza eléctrica y miden cuánta fuerza hace falta. Suelen ir tres juntos: arriba-abajo, norte-sur y este-oeste."
+      },
+      "computed": {
+        "lines": "El recorrido del suelo se toma cada 0,002 s y entre medias va en línea recta. En una recta el suelo no acelera, así que la masa oscila libremente respecto al marco. Para eso hay una solución exacta.",
+        "step": "Un paso: de la distancia y la velocidad del principio salen las del final. Por encima del 100 % de amortiguación, cosh y sinh sustituyen a cos y sin.",
+        "exact": "En cada esquina de las rectas solo salta la velocidad del suelo, nunca la de la masa. Así se puede calcular cualquier movimiento, también el de su mano. Tras un tirón de 5 mm, el lápiz del aparato inicial traza 4,8 mm, se va 1,05 mm al otro lado y a los 4,2 s ha vuelto con 0,05 mm de margen.",
+        "left_out": "No están en el modelo: el rozamiento del lápiz, el peso del muelle ni un suelo que se inclina. Un sismógrafo horizontal apenas distingue una inclinación de una aceleración. En el borde del papel el lápiz se detiene en el dibujo; el cálculo sigue."
+      },
+      "sweet": {
+        "answer": "¿Cómo se mide un suelo que tiembla si todo tiembla con él? Se cuelga algo tan suelto que casi no lo sigue. Respecto a esa masa se ve entonces cómo se mueve el suelo.",
+        "limit": "Pero la masa solo está bastante suelta para movimientos más rápidos que su propio ritmo. A un suelo lento lo sigue, y en el papel queda poco. Un suelo que sube y se queda arriba, el lápiz lo olvida del todo.",
+        "two": "A cambio, el mismo aparato sirve para dos cosas, aquí con un 70 % de amortiguación. Si el suelo es cinco veces más rápido que la masa, el papel da bien el recorrido. Si es cinco veces más lento, solo queda el 4 % del recorrido, pero la línea muestra ahora la aceleración, y la muestra bien.",
+        "gate": "Para que también las ondas sísmicas lentas lleguen al papel, la masa debe ser aún más lenta. Un péndulo de cuerda mediría ya 6,2 m para 5 s y unos 100 m para 20 s. Por eso muchos sismógrafos cuelgan la masa como una puerta de jardín, de un eje casi vertical. Con 30 cm de largo y 0,2 grados de inclinación, oscila tan despacio como el péndulo de 100 m.",
+        "quake": "Lo que se puede leer en las líneas de varios sismógrafos:",
+        "house": "Una casa entera tan suelta como esta masa:"
+      },
+      "trick": {
+        "caption": "Con un 70 % de amortiguación. A la izquierda el suelo es más rápido que la masa y acierta el recorrido. A la derecha es más lento y acierta la aceleración. Las dos curvas son simétricas como en un espejo."
+      },
+      "symbols": {
+        "z": "la línea del papel: suelo menos masa",
+        "xdd": "aceleración del suelo",
+        "omega0": "frecuencia angular de la masa en su muelle",
+        "T0": "ritmo propio de la masa",
+        "T": "ritmo del suelo",
+        "h": "amortiguación, 1 es 100 %",
+        "Z": "oscilación máxima en el papel",
+        "X": "recorrido máximo del suelo",
+        "Y": "recorrido máximo de la masa",
+        "r": "cuántas veces más rápido oscila el suelo que la masa por sí sola",
+        "q": "una oscilación entre la anterior del otro lado",
+        "z01": "la línea del papel al principio y al final del paso",
+        "w01": "velocidad del suelo respecto a la masa al principio y al final",
+        "tau": "duración de un paso, 0,002 s",
+        "E": "lo que deja la amortiguación de un paso",
+        "C": "abreviatura del coseno",
+        "S": "abreviatura del seno entre la frecuencia angular",
+        "omegad": "frecuencia angular de la masa amortiguada"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "seismometer_xdd": "aceleración del suelo",
+        "seismometer_omega0": "frecuencia angular de la masa en su muelle",
+        "seismometer_T0": "ritmo propio de la masa",
+        "seismometer_T": "ritmo del suelo",
+        "seismometer_h": "amortiguación, 1 es 100 %",
+        "seismometer_Z": "oscilación máxima en el papel",
+        "seismometer_X": "recorrido máximo del suelo",
+        "seismometer_Y": "recorrido máximo de la masa",
+        "seismometer_q": "una oscilación entre la anterior del otro lado",
+        "seismometer_omega": "frecuencia angular del suelo",
+        "seismometer_j": "unidad imaginaria, j² = −1",
+        "seismometer_M": "la masa que lleva el lápiz",
+        "seismometer_D": "fuerza del amortiguador por velocidad",
+        "seismometer_dz": "oscilación en el papel",
+        "seismometer_l": "longitud de la cuerda del péndulo",
+        "seismometer_g": "aceleración de caída libre"
+      },
+      "cases": {
+        "seismometer": {
+          "fast": {
+            "title": "Suelo rápido: 5,0 mm por 5 mm",
+            "setting": "El suelo oscila 5 mm dos veces por segundo; la masa por sí sola, en 5 s, con un 70 % de amortiguación.",
+            "reads": "La oscilación máxima en el papel.",
+            "why": "Comprueba con la fórmula del manual que el papel muestra bien un suelo rápido. La fuente usa números complejos; la página, no."
+          },
+          "mass": {
+            "title": "La masa se mueve 0,70 mm",
+            "setting": "El suelo oscila 5 mm dos veces por segundo; la masa por sí sola, en 5 s, con un 70 % de amortiguación.",
+            "reads": "El recorrido máximo de la masa, visto desde la sala.",
+            "why": "Comprueba lo quieta que está de verdad la masa. Es el 14 % del recorrido del suelo.",
+            "step": "El manual da el movimiento de la masa respecto al suelo. Si se le suma el recorrido del suelo, se obtiene el de la masa en la sala: Y = X + Z, sumados como números complejos."
+          },
+          "corner": {
+            "title": "A su propio ritmo: diez veces de más",
+            "setting": "El suelo y la masa tienen ambos un ritmo de 5 s; el suelo se mueve 1 mm y la amortiguación es del 5 %.",
+            "reads": "La oscilación en el papel entre el recorrido del suelo.",
+            "why": "Comprueba qué pasa sin una amortiguación fuerte. Al ritmo propio solo cuenta el amortiguador."
+          },
+          "slow": {
+            "title": "Suelo lento: el papel muestra la aceleración",
+            "setting": "El suelo sube y baja 10 mm una vez en 10 s; la masa oscila por sí sola en 0,5 s, con un 70 % de amortiguación.",
+            "reads": "La oscilación en el papel, convertida con la fórmula en la aceleración del suelo.",
+            "why": "Comprueba la segunda lectura del papel. La fórmula solo vale para movimientos lentos; por eso se admite una diezmilésima de desviación."
+          },
+          "halfwave": {
+            "title": "Tras un tirón: cada oscilación, el 4,3 % de la anterior",
+            "setting": "El suelo sube 5 mm de un tirón y se queda arriba. La amortiguación es del 71 %, exactamente 1 entre la raíz de 2.",
+            "reads": "El tercer punto de retorno del lápiz entre el segundo.",
+            "why": "Comprueba el cálculo por pasos con el que la página sigue también su mano. Se lee cada 0,002 s; de ahí la pequeña desviación."
+          },
+          "string": {
+            "title": "2 s requieren 1 m de cuerda",
+            "setting": "El ritmo propio de la masa es de 2 s.",
+            "reads": "La longitud del péndulo de cuerda con el mismo ritmo.",
+            "why": "Comprueba por qué los sismógrafos lentos no son simples péndulos. La fuente dice «casi 2 segundos» para 1 m; por eso se admite un 1 %."
+          }
+        }
+      }
+    }
+  }
+}

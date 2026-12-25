@@ -1,0 +1,135 @@
+{
+  "experiments": {
+    "platform": {
+      "view": "A forgókorong felülről, a rajta álló látogatóval",
+      "at": {
+        "stand": "Egy kerek korong forog egy padlószinten lévő csapágyon, a közepén keresztben rögzített kapaszkodórúddal. Egy látogató rááll, két kézzel a kapaszkodót fogja, és meglökik. A lába ott marad, ahol van.",
+        "pull": "Egész testével hátradőlve, nyújtott karral lassan forog; egyenesen állva egyre gyorsabban. Ha újra kifelé dől, a forgás lelassul. Senki sem lök erősebben — a sebesség abból adódik, hol van a test."
+      },
+      "play": {
+        "title": "A forgókorongon",
+        "hint": "Lökje meg, hogy forogni kezdjen, aztán dőljön kifelé, vagy egyenesedjen fel. A korong annál gyorsabban forog, minél egyenesebben áll.",
+        "hint_auto": "A látogató kifelé dől, felegyenesedik, kitart, majd újra kifelé dől, újra meg újra — figyelje, ahogy a sebesség követi.",
+        "push": "Lökés",
+        "auto": "Automatikus: kidőlés és felegyenesedés",
+        "auto_hint": "Három másodpercig kifelé dőlve, két és felig egyenesen állva, majd vissza — egy lökéssel, ha a korong áll.",
+        "lean": "Kifelé dőlés",
+        "rate": "Fordulat",
+        "rate_unit": "per s",
+        "inertia": "Tehetetlenségi nyomaték",
+        "momentum": "Perdület",
+        "energy": "A forgás energiája",
+        "pull": "Befelé húzás a kapaszkodón",
+        "times": "Gyorsabb, mint kifelé dőlve",
+        "reading": "Minden lökés {{push}} kg·m²/s perdületet ad. Két lökés között csak a csapágy vesz el belőle valamennyit — akárhogy dől is, a perdület megmarad.",
+        "lean_hint": "Mennyire dől hátra a törzs a tengelytől, a kezek a kapaszkodón, a lábak a helyükön."
+      },
+      "change": {
+        "title": "Változtasson a kiállítási tárgyon",
+        "hint": "A kiállítási tárgy valódi adatait nem tették közzé; könnyű korongot és 70 kg-os látogatót feltételezünk. Minden változtatás után elölről indul.",
+        "mass": "A látogató tömege",
+        "platform_mass": "A korong tömege",
+        "diameter": "A korong átmérője",
+        "friction": "Csapágysúrlódás",
+        "friction_hint": "Egyenletes nyomaték a forgás ellen: állandó ütemben vesz el perdületet, amíg a korong meg nem áll."
+      },
+      "model": {
+        "intro": "A csapágyon kívül semmi sem hat kívülről a látogató forgására. A sebességet ezért az dönti el, hogyan oszlik el a látogató tömege a tengely körül.",
+        "momentum": "A perdület: a tehetetlenségi nyomaték szorozva a szögsebességgel. Lökés nélkül csak a csapágy súrlódása változtat rajta, lassan és egyenletesen.",
+        "rate": "A szögsebesség tehát a perdület elosztva a tehetetlenségi nyomatékkal: fele akkora nyomaték, kétszer akkora sebesség.",
+        "sum": "A tehetetlenségi nyomaték minden tömegdarabot összead, mindegyiket a tengelytől mért távolsága négyzetével számítva: a távoli tömeg sokat számít, a tengely közelében lévő alig.",
+        "disc": "Maga a korong, egy tárcsa.",
+        "arm": "Egy kar, egy rúd a kapaszkodón nyugvó kéztől a vállig: egyenes testtartásnál a kapaszkodó mentén fekszik; kifelé dőlve a vállal együtt kinyúlik, és többet számít.",
+        "lean": "A kifelé dőlés eltávolítja a törzset a tengelytől: a saját része plusz a tömege szorozva a távolság négyzetével (a Steiner-tétel). A lábak a tengelynél maradnak."
+      },
+      "symbols": {
+        "momentum": "perdület",
+        "inertia": "tehetetlenségi nyomaték",
+        "omega": "szögsebesség (a másodpercenkénti fordulatok 2π-szerese)",
+        "friction": "a csapágy súrlódási nyomatéka",
+        "piece": "egy tömegdarab",
+        "r": "a tengelytől mért távolsága",
+        "platform_mass": "a korong tömege",
+        "platform_radius": "a korong sugara",
+        "arm_mass": "egy kar tömege",
+        "shoulder": "mindkét kéz és váll oldalirányú távolsága a tengelytől",
+        "lean": "mennyire dől ki a törzs",
+        "own": "az adott rész saját tehetetlenségi nyomatéka",
+        "energy": "a forgás energiája",
+        "pull": "a befelé irányuló húzás, amelyet a kezek a kapaszkodón át adnak, hogy a kidőlt test a körpályáján maradjon; a súlya elleni megtartás ehhez jön hozzá",
+        "trunk_mass": "a törzs tömege, a fejjel együtt"
+      },
+      "sweet": {
+        "faster": "Egyenesen állva a látogató {{ratio}}× olyan gyorsan forog, mint kifelé dőlve — ugyanazzal a perdülettel.",
+        "energy": "A forgás energiája azonos perdület mellett: kisebb tehetetlenségi nyomaték, több energia. Az összehúzódás nemcsak gyorsabbá, hanem energiadúsabbá is teszi a forgást.",
+        "pull": "Ennek az energiának valahonnan jönnie kell: a karokból. Kifelé dőlve a testnek szüksége van erre a befelé irányuló húzóerőre, hogy a körpályáján maradjon, és ezt a kezek adják a kapaszkodón keresztül — a szögsebesség négyzetével nő, és a látogató úgy érzi, mintha a kapaszkodó húzná a kezét. Ráadásul a karok a kidőlt testet a saját súlya ellen is tartják; ez a rész nem nő a forgással.",
+        "paid": "Kifelé dőlt helyzetből felegyenesedve a karok {{work}} J munkát végeznek e húzóerő ellenében, és a forgás energiája pontosan ennyivel nő, {{from}} J-ról {{to}} J-ra. A számítómotor ezt úgy ellenőrzi, hogy a befelé vezető út mentén összegzi a húzóerőt.",
+        "replay": "Itt az automatikus mód tizenhat másodpercen át, egy {{push}} kg·m²/s-os lökés után: a sebesség minden felegyenesedésnél megugrik, kifelé dőléskor visszaesik, miközben a perdület csak csökken, lassan és egyenletesen, a csapágy miatt."
+      },
+      "chart": {
+        "rate": "Fordulat",
+        "lean": "Kifelé dőlés",
+        "time": "Idő"
+      },
+      "figures": {
+        "work": "A felegyenesedés munkája",
+        "stops": "Megállásig",
+        "leaning": "Kifelé dőlve",
+        "upright": "Egyenesen állva",
+        "pull_leaning": "Húzóerő, kifelé dőlve"
+      },
+      "computed": {
+        "system": "Itt egyetlen differenciálegyenlet van, és ennek pontos megoldása van: a perdület egyenes vonalban csökken, amíg el nem éri a nullát — a csapágy soha nem forgatja vissza a korongot. Ezért semmit sem kell lépésenként számolni: a szögsebesség minden pillanatban L/I, egyszerű algebra. Ez a lehető legegyszerűbb elsőrendű egyenlet.",
+        "l0": "a perdület közvetlenül az utolsó lökés után",
+        "t": "az azóta eltelt idő"
+      }
+    },
+    "checks": {
+      "cases": {
+        "platform": {
+          "leaning_inertia": {
+            "title": "A tehetetlenségi nyomaték, darabról darabra",
+            "setting": "Az oldal látogatója, 70 kg, 30 cm-re kifelé dőlve, kezével a kapaszkodón; a korong 15 kg, 60 cm.",
+            "reads": "Minden darab az alakja szerint: a korong ½MR², a lábak a tengelyen, a törzs d-vel kijjebb, minden kar egy rúd a kapaszkodótól a vállig, d²/12 a közepe körül, és odáig eltolva.",
+            "why": "Az oldal által mutatott tehetetlenségi nyomatékot ellenőrzi: 5,34 kg·m² kifelé dőlve. A karokat itt a Steiner-tétellel számoljuk, nem s² + d²/3 alakban, ahogy a számítómotor.",
+            "step": "Az első forrás megadja a Steiner-tételt és a közepe körül forgó rúd nyomatékát, mL²/12, a második a tárcsáét, és azt, hogy a darabok az egészre összeadódnak."
+          },
+          "faster_upright": {
+            "title": "Egyenesen állva gyorsabban forog",
+            "setting": "Csapágysúrlódás nélkül: egy lökés, kifelé dőlve, 2 s után 1,5 s alatt felegyenesedve.",
+            "reads": "Külső nyomaték nélkül az I·ω perdület változatlan: a fordulatszám ugyanolyan arányban nő, ahogy a tehetetlenségi nyomaték csökken.",
+            "why": "Az oldal futását a perdületmegmaradáshoz méri: 3,21-szer gyorsabb, a tehetetlenségi nyomaték 5,34-ről 1,67 kg·m²-re csökkent."
+          },
+          "pull": {
+            "title": "Amit a kezek a kapaszkodón tartanak",
+            "setting": "Kifelé dőlve, másodpercenként fél fordulat.",
+            "reads": "Ami körpályán fut, annak m·r·ω² erő kell a középpont felé; a törzsnél és a karoknál a tömegközéppontjuk helyén: a törzs d-vel kint, minden kar d/2-vel.",
+            "why": "A kapaszkodón ébredő húzóerőt ellenőrzi, amelyet az oldal a másodpercenkénti fél fordulatra megad: 124,4 N.",
+            "step": "A forrás egy körpályán mozgó tömegre adja meg az erőt. Egy testre összegezve a tömegközéppontjának távolsága számít; egy kar a kapaszkodótól a vállig ér, így tömegközéppontja d/2-vel van kint."
+          },
+          "bearing_stops": {
+            "title": "A csapágy lefékezi",
+            "setting": "Egy lökés, 17 kg·m²/s, kifelé dőlve, 0,2 N·m csapágysúrlódással.",
+            "reads": "Egy állandó nyomaték minden másodpercben ugyanannyit vesz el a perdületből: L/τ után elfogy.",
+            "why": "Az oldal csapágyát ellenőrzi: 85 s után a korong megáll."
+          }
+        }
+      },
+      "symbols": {
+        "spin_M": "a korong tömege",
+        "spin_R": "a korong sugara",
+        "spin_ml": "a lábak tömege",
+        "spin_kl": "a lábak tehetetlenségi sugara",
+        "spin_mt": "a törzs és a fej tömege",
+        "spin_kt": "a törzs tehetetlenségi sugara",
+        "spin_d": "mennyire dől ki a törzs",
+        "spin_ma": "egy kar tömege",
+        "spin_s": "mindkét kéz távolsága a tengelytől",
+        "spin_omega": "szögsebesség",
+        "spin_F": "a kezek húzóereje a kapaszkodón",
+        "spin_L": "perdület",
+        "spin_tau": "a csapágy súrlódása, nyomatékként"
+      }
+    }
+  }
+}

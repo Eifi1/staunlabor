@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "still": {
+      "at": {
+        "pot": "Im Topf kocht eine Mischung aus Wasser und Alkohol, zehn Prozent Alkohol nach Gewicht, etwa so stark wie ein leichter Wein. Mit Alkohol ist hier Ethanol gemeint, der Trinkalkohol. Der Dampf darüber ist viel stärker als die Flüssigkeit: Rund die Hälfte davon ist Alkohol.",
+        "again": "Kühlt man den Dampf, wird er wieder flüssig. Kocht man diese Flüssigkeit, so ist ihr Dampf noch stärker. Lassen Sie es immer wieder kochen: Jeder Boden über dem Topf ist einmal Kochen. Knapp unter 96 Prozent geht es nicht mehr weiter.",
+        "law": "Das Exponat zeigt das Prinzip, gerechnet für zwei reine Flüssigkeiten bei gewöhnlichem Luftdruck. In der Schweiz dürfen Privatpersonen keinen Brennapparat besitzen, erwerben oder verwenden, schreibt das Bundesamt für Zoll und Grenzsicherheit."
+      },
+      "view_scene": "Links ein Topf und darüber für jedes Kochen ein Boden, jeder geteilt in seine zwei Flüssigkeiten; rechts die Stärke des Dampfes über der Stärke der Flüssigkeit, mit der Treppe dazwischen",
+      "view_trick": "Wievielmal so leicht Alkohol die kochende Flüssigkeit verlässt wie Wasser, über ihrer Stärke; dazu dasselbe für Benzol und Toluol",
+      "scene": {
+        "spirit_first": "Alkohol",
+        "spirit_second": "Wasser",
+        "alike_first": "Benzol",
+        "alike_second": "Toluol"
+      },
+      "chart": {
+        "vapour": "im Dampf, %",
+        "liquid": "in der Flüssigkeit, Gewichts-%",
+        "stop": "Halt bei {{w}} %"
+      },
+      "trick": {
+        "times": "wievielmal so leicht",
+        "axis": "Alkohol (oder Benzol) in der Flüssigkeit, Gewichts-%",
+        "spirit": "Alkohol gegen Wasser",
+        "alike": "Benzol gegen Toluol",
+        "above": "Alkohol geht leichter",
+        "below": "Wasser geht leichter",
+        "caption": "Bei 1 gehen beide gleich leicht, und der Dampf ist so stark wie die Flüssigkeit. Die Linie für Alkohol und Wasser fällt kurz vor dem Ende unter 1 (Kreis), die für Benzol und Toluol nie. Jede Verdoppelung ist gleich hoch gezeichnet."
+      },
+      "play": {
+        "title": "Kochen, kühlen, wieder kochen",
+        "hint": "Lassen Sie es laufen oder kochen Sie von Hand ein Mal ums andere. Jedes Mal wird der erste Dampf aufgefangen und zur nächsten Flüssigkeit.",
+        "once": "Noch einmal",
+        "pair": "Was im Topf ist",
+        "pairs": {
+          "spirit": "Alkohol und Wasser",
+          "alike": "Benzol und Toluol"
+        },
+        "view": "Diagramm",
+        "views": {
+          "whole": "ganz",
+          "end": "nur 88 bis 100 %"
+        },
+        "caption_spirit": "Links der Topf und seine Böden, jeder ganz gefüllt gezeichnet: so viel Alkohol, so viel Wasser. Rechts die Stärke des Dampfes; auf der gestrichelten Linie wäre er so stark wie die Flüssigkeit. Kreise: 1933 gemessen.",
+        "caption_alike": "Links der Topf und seine Böden, jeder ganz gefüllt gezeichnet: so viel Benzol, so viel Toluol. Rechts die Stärke des Dampfes; auf der gestrichelten Linie wäre er so stark wie die Flüssigkeit. Diese Kurve erreicht sie erst bei 100 %.",
+        "times": "Wie oft gekocht",
+        "times_hint": "Jedes Mal wird der erste Dampf zur nächsten Flüssigkeit.",
+        "start_spirit": "Alkohol im Topf",
+        "start_alike": "Benzol im Topf",
+        "start_hint_spirit": "Nach Gewicht. 10 % sind 12.4 Volumenprozent. Versuchen Sie auch 99 %.",
+        "start_hint_alike": "Nach Gewicht.",
+        "liquid_tile": "Flüssigkeit jetzt",
+        "vapour_tile": "Dampf darüber",
+        "boils_tile": "Sie kocht bei",
+        "other_tile": "{{name}} darin",
+        "ease_tile": "So leicht geht der erste, gemessen am zweiten",
+        "stop_tile": "Hier ist Schluss",
+        "no_stop": "kein Halt vor 100 %",
+        "stop_note": "im Modell; gemessen 95.6",
+        "status": {
+          "start": "Im Topf: {{w}} %. Er kocht bei {{t}} °C, und der erste Dampf hat {{next}} %.",
+          "richer": "Nach dem {{n}}. Kochen: {{w}} %. Das nächste Mal bringt {{gain}} Punkte dazu.",
+          "stuck": "{{w}} %, und noch einmal Kochen bringt nur {{gain}} Punkte. In diesem Modell ist bei {{stop}} % Schluss, gemessen bei 95.6 %.",
+          "stuck_above": "{{w}} %, und der Dampf ist schwächer als die Flüssigkeit, um {{gain}} Punkte: Über {{stop}} % geht in diesem Modell das Wasser leichter.",
+          "alike_start": "Im Topf: {{w}} % Benzol, {{rest}} % Toluol. Im ersten Dampf ist noch {{then}} % Toluol.",
+          "alike": "Nach dem {{n}}. Kochen: noch {{rest}} % Toluol, nach dem nächsten Mal {{then}} %. Einen Halt gibt es hier nicht."
+        },
+        "rounded": "gerundet, ein Rest bleibt immer"
+      },
+      "model": {
+        "intro": "Eine Flüssigkeit kocht, wenn ihr Dampf so stark drückt wie die Luft. In einer Mischung drücken beide Stoffe zusammen. Wer mehr zum Druck beiträgt, ist im Dampf stärker vertreten als in der Flüssigkeit.",
+        "boil": "Jeder Stoff trägt so viel bei, wie von ihm da ist (x, sein Anteil an den Molekülen), mal dem Dampfdruck, den er allein hätte, mal γ. Die Mischung kocht bei der Temperatur, bei der die Summe den Luftdruck ergibt. Mit γ = 1 ist das Raoults Gesetz.",
+        "boil_numbers": "Wasser allein kocht hier bei 100.0 °C, Alkohol allein bei 78.3 °C, die Mischung mit 10 % Alkohol bei 91.6 °C. Am tiefsten liegt nicht reiner Alkohol, sondern die Mischung mit 96.5 %: 78.2 °C.",
+        "laar": "γ sagt, wievielmal so leicht ein Molekül die Mischung verlässt wie seine eigene Flüssigkeit. Johannes van Laars Gleichung beschreibt das mit zwei Zahlen, die aus Messungen stammen. Sie erklärt es nicht, sie fasst es zusammen.",
+        "laar_numbers": "Für Alkohol und Wasser sind es 1.6798 und 0.9227. Das heisst: Ein wenig Alkohol in viel Wasser verlässt es 5.4-mal so leicht wie reinen Alkohol, ein wenig Wasser in viel Alkohol 2.5-mal so leicht wie reines Wasser. Benzol und Toluol sind einander ähnlich, dort ist γ = 1.",
+        "ease": "α sagt, wievielmal so leicht der erste Stoff geht wie der zweite. Um so viel ändert sich das Verhältnis der beiden vom Topf zum Dampf. Bei α = 1 ändert sich nichts mehr: Das ist das Azeotrop.",
+        "ease_numbers": "Bei 10 % Alkohol im Topf ist α 9.5: Aus 10 zu 90 wird rund 95 zu 90, also 51.4 % im Dampf. Bei 96.5 % ist α 1.",
+        "again": "Der Dampf wird zur nächsten Flüssigkeit. Im Diagramm ist das eine Treppe: hinauf zur Kurve, hinüber zur gestrichelten Linie. So zeichnen sie auch Ingenieurinnen und Ingenieure, nach McCabe und Thiele, und zählen damit die Böden einer Kolonne.",
+        "again_numbers": "Aus 10 % werden 51.4, dann 77.9, 85.2, 88.6 und nach dem fünften Mal 90.5 %. Zehnmal ergibt 94.2 %, zwanzigmal 95.9 %. Je näher das Azeotrop, desto kleiner die Stufe.",
+        "beyond": "Ganz ohne Wasser geht es nur auf anderem Weg. Ein Molekularsieb zum Beispiel, ein Stoff mit winzigen Poren, nimmt das Wasser auf und lässt den Alkohol."
+      },
+      "computed": {
+        "system": "Die Seite rechnet nicht in Zeitschritten, sondern Mal um Mal. Zu jeder Stärke sucht sie die Temperatur, bei der die Mischung kocht, und daraus den Dampf.",
+        "alone": "Antoines Gleichung gibt den Dampfdruck eines Stoffes allein, x den Anteil an den Molekülen aus dem Anteil am Gewicht.",
+        "solved": "Die Temperatur wird durch Halbieren gefunden, zwischen 60 und 120 °C, 42-mal. Ebenso das Azeotrop: die Stärke, bei der α durch 1 geht.",
+        "table": "Cornell und Montonna haben 1933 Flüssigkeit und Dampf gemessen. Von ihren 46 Paaren weicht das Modell höchstens 2.2 Prozentpunkte ab, im Mittel 0.6; am meisten bei sehr wenig Alkohol. Ihr Dampf ist bei 95.5 % so stark wie die Flüssigkeit, eine andere Quelle nennt 95.63 %, das Modell 96.5 %: Dort laufen Kurve und Linie so nahe beieinander, dass wenig viel ausmacht.",
+        "left_out": "Weggelassen ist, dass der Topf schwächer wird: So stark wie hier ist nur der erste Dampf über einem vollen Topf. Echte Böden leisten weniger als die gerechneten, und wer oben etwas entnimmt, braucht mehr davon. Weggelassen sind auch ein anderer Luftdruck und alles, was im Wein ausser Wasser und Alkohol noch ist. Die Zahlen für den Dampfdruck von Ethanol gelten laut Quelle bis 80 °C, die für Benzol bis 81 °C; die Seite rechnet damit bis zu Temperaturen um 100 und 111 °C."
+      },
+      "sweet": {
+        "trick": "Kochen trennt nur, solange der eine Stoff leichter geht als der andere. Bei Wasser und Alkohol zeigen die Messungen: Allein unter lauter Fremden geht jeder der beiden leichter weg als unter seinesgleichen. Zuerst hilft das dem Alkohol. Am Ende ist es das Wasser, das unter lauter Alkohol sitzt, und dann kocht es mit.",
+        "numbers": "Allein hätte Wasser bei 78.3 °C nur 0.44-mal den Dampfdruck von Alkohol. Unter lauter Alkohol verlässt es die Flüssigkeit aber 2.5-mal so leicht, zusammen 1.1-mal so leicht wie der Alkohol. Bei 10 % ist es umgekehrt: Dort geht der Alkohol 9.5-mal so leicht. Dazwischen, bei 96.5 % in diesem Modell und bei 95.6 % gemessen, gehen beide gleich leicht. Durch Kochen allein, bei gewöhnlichem Luftdruck, kommt man also nicht zu reinem Alkohol. Benzol und Toluol gleichen einander: Benzol geht immer 2.3- bis 2.6-mal so leicht, und nach achtmal Kochen sind aus 10 % 99.4 geworden."
+      },
+      "symbols": {
+        "P": "Luftdruck, 1 atm = 101 325 Pa",
+        "x": "Anteil des ersten und des zweiten Stoffes an den Molekülen der Flüssigkeit",
+        "gamma": "wievielmal so leicht ein Molekül die Mischung verlässt wie seine eigene Flüssigkeit",
+        "p": "Dampfdruck, den jeder Stoff allein hätte",
+        "T": "Temperatur, bei der die Mischung kocht",
+        "A": "van Laars zwei Zahlen, aus Messungen",
+        "alpha": "wievielmal so leicht der erste Stoff geht wie der zweite",
+        "w": "Anteil des ersten Stoffes am Gewicht der Flüssigkeit",
+        "wv": "derselbe Anteil im Dampf darüber",
+        "wn": "Anteil am Gewicht nach n-mal Kochen",
+        "ABC": "drei Zahlen für jeden Stoff, aus Messungen; B und C in °C, A passend zur Einheit des Drucks",
+        "M": "Gewicht von einem Mol: Ethanol 46.07, Wasser 18.02, Benzol 78.11, Toluol 92.14"
+      }
+    },
+    "checks": {
+      "cases": {
+        "still": {
+          "vapour": {
+            "title": "Der erste Dampf",
+            "setting": "Im Topf 10.08 % Alkohol nach Gewicht, noch nicht gekocht.",
+            "reads": "Cornell und Montonna massen 1933 über dieser Flüssigkeit 53.10 % im Dampf. Das Modell rechnet mit Raoults Gesetz und van Laars Zahlen aus Perrys Handbuch.",
+            "why": "Prüft, wie viel stärker der Dampf ist als die Flüssigkeit. Erlaubt ist, was das Modell bei der schlechtesten der 46 Messungen abweicht."
+          },
+          "thrice": {
+            "title": "Dreimal gekocht",
+            "setting": "Im Topf 10.08 % Alkohol nach Gewicht, dreimal gekocht.",
+            "reads": "Dieselbe Tabelle, dreimal hintereinander gelesen: Der Dampf der einen Zeile ist die Flüssigkeit der nächsten.",
+            "why": "Prüft die Treppe. Über 20 % Alkohol weicht das Modell von keiner Messung mehr als 0.6 Punkte ab.",
+            "step": "53.10 liegt zwischen den Zeilen 52.86 und 56.94: Dazwischen gelesen ergibt das 77.70. Das liegt zwischen 74.77 und 77.99 und ergibt 84.95."
+          },
+          "stop": {
+            "title": "Hier ist Schluss",
+            "setting": "Im Topf 95.63 % Alkohol nach Gewicht.",
+            "reads": "Wikipedia nach dem amerikanischen Normeninstitut NIST: 95.63 % Ethanol und 4.37 % Wasser; Flüssigkeit und Dampf sind gleich, weiter trennt es nicht.",
+            "why": "Prüft, bei welcher Stärke der Dampf so stark ist wie die Flüssigkeit. Kurve und Linie laufen dort fast gleich: Ein Zehntelpunkt im Dampf verschiebt den Halt um einen ganzen."
+          },
+          "coldest": {
+            "title": "Kälter als beide",
+            "setting": "Im Topf 95.63 % Alkohol nach Gewicht.",
+            "reads": "Wikipedia: Diese Mischung kocht bei 78.2 °C, tiefer als Ethanol und tiefer als Wasser.",
+            "why": "Prüft, wo die Mischung kocht. Erlaubt ist die letzte Stelle der Quelle."
+          },
+          "above": {
+            "title": "Jenseits des Halts",
+            "setting": "Im Topf 98.07 % Alkohol nach Gewicht.",
+            "reads": "Cornell und Montonna massen über 98.07 % einen Dampf mit 97.90 %.",
+            "why": "Prüft, dass Kochen dort schwächer macht. Erlaubt ist weniger als die 0.17 Punkte, um die der gemessene Dampf schwächer ist."
+          },
+          "alike": {
+            "title": "Zwei, die sich gleichen",
+            "setting": "Im Topf 10 % Benzol und 90 % Toluol nach Gewicht, sechsmal gekocht.",
+            "reads": "Fenskes Gleichung: Jeder Boden vervielfacht das Verhältnis der beiden Stoffe um α. Ist α unten und oben verschieden, nimmt man die Wurzel aus dem Produkt.",
+            "why": "Prüft das Paar ohne Halt. Fenske nimmt für alle sechs Male denselben Mittelwert, darum bleibt ein kleiner Unterschied.",
+            "step": "Mit Antoines Gleichung nach NIST ist α unten, bei 105.5 °C, 2.385 und oben, bei 80.7 °C, 2.594. Aus 10 zu 90 wird nach sechsmal Kochen 26.3 zu 1, das sind 96.34 %."
+          }
+        }
+      },
+      "symbols": {
+        "still_y": "Anteil des Alkohols an den Molekülen im Dampf",
+        "still_P": "Luftdruck, 1 atm",
+        "still_x": "Anteil des Alkohols an den Molekülen der Flüssigkeit",
+        "still_gamma": "wievielmal so leicht Alkohol die Mischung verlässt wie reinen Alkohol",
+        "still_p1": "Dampfdruck von reinem Alkohol",
+        "still_T": "Temperatur, bei der die Mischung kocht",
+        "still_w": "Alkohol in der Flüssigkeit, nach Gewicht",
+        "still_wv": "Alkohol im Dampf, nach Gewicht",
+        "still_wstar": "Stärke, bei der Dampf und Flüssigkeit gleich sind",
+        "still_w3": "Alkohol nach ein-, zwei- und dreimal Kochen, nach Gewicht",
+        "still_w6": "Benzol nach sechsmal Kochen, Anteil am Gewicht"
+      }
+    }
+  }
+}

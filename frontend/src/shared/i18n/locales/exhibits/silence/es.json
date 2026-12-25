@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "silence": {
+      "at": {
+        "phones": "Por fuera de los auriculares hay un micrófono. Oye el ruido, por ejemplo el zumbido de un avión. El altavoz de la almohadilla toca el mismo ruido otra vez, pero invertido: donde el ruido comprime el aire, el altavoz lo estira.",
+        "answer": "Apague el contrasonido, luego póngalo «tal como es» y después «invertido». Una vez se oye más fuerte, la otra se hace el silencio.",
+        "late": "El contrasonido llega siempre un poco tarde. Elija primero 100 Hz y luego 3000 Hz, sin tocar el retraso: el zumbido grave desaparece, el pitido agudo no del todo. Aquí los auriculares y el oído están calculados, no medidos."
+      },
+      "view_scene": "A la izquierda, el auricular con micrófono, altavoz y oído; a la derecha, tres ondas: el ruido, el contrasonido y lo que ambos dan juntos en el oído",
+      "view_chart": "Cuánto baja o sube el sonido en el oído para cada tono de 50 a 20 000 Hz",
+      "view_trick": "Una cabeza vista desde arriba y, en la oreja derecha, tres zonas de silencio: grande a 300 Hz, pequeña a 1000 Hz, diminuta a 3000 Hz",
+      "scene": {
+        "noise": "el ruido",
+        "counter": "el contrasonido",
+        "ear": "juntos en el oído",
+        "silent": "silencio",
+        "even": "igual de fuerte",
+        "quieter": "{{db}} dB menos",
+        "louder": "{{db}} dB más",
+        "swing": "una oscilación: {{ms}} ms"
+      },
+      "chart": {
+        "axis": "tono en Hz",
+        "alone": "tan fuerte como el ruido solo",
+        "caption": "Lo fuerte que suena en el oído, en decibelios respecto al ruido solo, con el retraso y la intensidad elegidos. El punto es su tono. Por debajo de −40 dB la curva está cortada."
+      },
+      "trick": {
+        "patch": "{{hz}} Hz: {{cm}} cm de ancho",
+        "speaker": "altavoz",
+        "caption": "Desde arriba, todo a la misma escala: una cabeza, 21,5 cm de oreja a oreja, y dónde hay en la sala al menos 10 dB menos. El ancho es el que va hacia el altavoz. No se tiene en cuenta que la propia cabeza altera el sonido."
+      },
+      "play": {
+        "title": "Ruido y contrasonido",
+        "hint": "Elija qué toca el altavoz, luego el tono y cuánto se retrasa. La línea discontinua va de una cresta del ruido a lo que el altavoz hace de ella: cuanto más inclinada, más tarde llega.",
+        "counter": "El altavoz toca",
+        "counters": {
+          "off": "nada",
+          "same": "el ruido tal como es",
+          "inverted": "el ruido invertido"
+        },
+        "kind": "Ruido",
+        "kinds": {
+          "tone": "tono continuo",
+          "knock": "un golpe"
+        },
+        "whole": "Una oscilación tarde",
+        "pitch": "Tono",
+        "pitch_hint": "Oscilaciones por segundo. 100 Hz es un zumbido grave, 3000 Hz un pitido agudo. En el golpe: lo rápido que oscila su presión.",
+        "delay": "Retraso del contrasonido",
+        "delay_hint": "En millonésimas de segundo. Los 20 µs del principio son un supuesto; es lo que tarda el sonido en recorrer 7 mm.",
+        "strength": "Intensidad del contrasonido",
+        "strength_hint": "100 % es exactamente tan fuerte como el ruido. Quedarse corto o pasarse perjudica por igual si nada llega tarde.",
+        "caption": "Arriba, lo que oye el micrófono; en medio, lo que toca el altavoz; abajo, los dos juntos. El número del auricular es el factor por el que se multiplica el ruido. La imagen muestra siempre cuatro oscilaciones, muy ralentizadas.",
+        "level_tile": "En el oído, respecto al ruido solo",
+        "silent_note": "no queda nada",
+        "left_tile": "Queda de la presión",
+        "energy_note": "en el golpe, la raíz de su energía",
+        "way_tile": "Lo que recorre el sonido en ese tiempo",
+        "quiet_tile": "10 dB menos hasta un tono de",
+        "gain_tile": "Algo menos hasta un tono de",
+        "steady_note": "solo para el tono continuo, invertido",
+        "every_note": "con cualquier tono",
+        "never_note": "con ninguno: la intensidad no es la justa",
+        "patch_tile": "Zona de silencio en una sala, 10 dB menos",
+        "sound_hint": "Solo el tono continuo, con la fuerza que le queda en el oído. Los altavoces pequeños apenas reproducen 100 Hz; con 440 Hz se nota mejor la diferencia.",
+        "status": {
+          "off": "Solo se oye el ruido. Añada el contrasonido.",
+          "silent": "En el oído no queda nada.",
+          "even": "En el oído suena igual de fuerte que sin contrasonido.",
+          "quieter": "En el oído hay {{db}} dB menos que sin contrasonido.",
+          "louder": "En el oído hay {{db}} dB más que sin contrasonido.",
+          "late": "El retraso es el {{late}} % de una oscilación."
+        }
+      },
+      "model": {
+        "intro": "El sonido es un pequeño sube y baja de la presión del aire. Donde coinciden dos ondas sonoras, sus presiones se suman, con su signo. Una sobrepresión y una depresión igual de grande dan la presión normal del aire, y esa no se oye.",
+        "sum": "Al oído llega el ruido y, además, su imagen invertida, g veces igual de fuerte y con un retraso τ. El signo menos es la inversión. Sin retraso y con g = 1 no queda nada.",
+        "left": "Esto es lo que queda de un tono continuo que por sí solo tendría intensidad 1. Solo cuenta el producto fτ: qué parte de una oscilación es el retraso.",
+        "level": "Lo mismo en decibelios. 20 dB menos es una décima parte de la presión, 10 dB menos una décima parte de la energía; el doble de presión son 6 dB más.",
+        "numbers": "Con un retraso de 20 millonésimas de segundo, como se supone aquí: a 100 Hz es una quingentésima parte de una oscilación y queda el 1,3 % de la presión, 38 dB menos. A 3000 Hz es más o menos una decimoséptima parte y queda el 37 %, solo 8,5 dB menos. También la intensidad ha de ser la justa: si falla en una décima parte, lo máximo que se gana son 20 dB.",
+        "limits": "Se ganan diez decibelios mientras el retraso no pase de una vigésima parte de la oscilación. A partir de una sexta parte ya no se gana nada, y más allá suena más fuerte. Ambas cosas valen para g = 1 y retrasos de menos de media oscilación.",
+        "limits_numbers": "Con 20 µs los límites están en unos 2500 y 8300 Hz. Con la mitad de retraso, los dos están al doble.",
+        "knock_intro": "Un tono continuo tiene una particularidad: se repite. Si el contrasonido llega una oscilación entera tarde, se encuentra con la siguiente, que es igual. Un golpe no se repite.",
+        "knock": "El golpe de esta página: una oscilación que se apaga deprisa hacia ambos lados y termina tras unas tres oscilaciones.",
+        "knock_numbers": "Con una oscilación entera de retraso, el tono continuo vuelve a callar, pero el golpe suena 1 dB más fuerte que sin contrasonido. Por eso el ruido regular de motores y hélices es más fácil de anular: lo que viene ahora acaba de pasar.",
+        "room_intro": "En una sala en vez de unos auriculares: el ruido viene de todas partes, el contrasonido de un altavoz. En un punto los dos encajan. Al lado, cada sonido recorre otro camino y de nuevo algo llega demasiado pronto o demasiado tarde.",
+        "room": "Esta parte de la energía queda a la distancia Δ del punto de silencio. En la línea hacia el altavoz, la zona con al menos 10 dB menos mide 0,088 longitudes de onda de ancho; de través, más o menos el doble.",
+        "room_numbers": "A 100 Hz son 30 cm, a 1000 Hz 3 cm, a 3000 Hz solo 1 cm. La regla general de los libros es una décima parte de la longitud de onda.",
+        "real": "Los 38 dB son de este modelo, no de unos auriculares reales: el micrófono, el altavoz y el conducto auditivo alteran el sonido, cada tono de un modo algo distinto. Una orejera de 1957 lograba como mucho unos 20 dB, más o menos entre 50 y 500 Hz. Los tonos agudos los amortigua el acolchado. Paul Lueg había solicitado la patente del procedimiento en Alemania en 1933; la patente estadounidense se concedió en 1936."
+      },
+      "computed": {
+        "system": "Aquí no se calcula nada a pasos pequeños. Para el tono continuo vale la fórmula de arriba; para el golpe, la misma con otra medida de cuánto se parece el ruido a sí mismo cuando se desplaza.",
+        "energy": "En el golpe, r² es la parte de la energía que queda. ρ es 1 sin retraso y tiende a cero cuando el golpe y su contragolpe ya no se encuentran: entonces se oyen los dos, 3 dB más fuerte.",
+        "solved": "El ancho de la zona de silencio se halla por bisección: el ordenador toma una distancia, mira si allí queda más de una décima parte de la energía y divide el intervalo en dos, 52 veces. Lo que está por debajo de una millonésima de la presión cuenta como silencio.",
+        "left_out": "Se dejan fuera el acolchado, las peculiaridades del micrófono, el altavoz y el conducto auditivo, y el ruido de fondo de la electrónica. Muchos auriculares tienen un segundo micrófono dentro, junto al oído, y se reajustan sin cesar; eso también falta aquí. En la sala se deja fuera que el altavoz suena más fuerte de cerca."
+      },
+      "sweet": {
+        "trick": "El sonido no es solo más o menos, tiene signo: empuja o tira. Por eso más sonido puede ser menos ruido, si el segundo tira justo cuando el primero empuja. Pero «justo cuando» se mide con la oscilación. 20 millonésimas de segundo, el retraso supuesto aquí, no son casi nada para un zumbido grave y son un trozo apreciable para un pitido agudo.",
+        "space": "Lo mismo vale para el lugar. A unos centímetros del oído, el contrasonido llega antes o después que el ruido. Para los tonos graves la zona de silencio es tan grande como una cabeza; para los agudos, tan pequeña como una uña, y más lejos suena en algunos sitios más fuerte que antes. Por eso el silencio se logra mucho mejor en unos auriculares que en una habitación: bajo la almohadilla, el oído está siempre en el mismo sitio."
+      },
+      "symbols": {
+        "pear": "presión en el oído, respecto a la presión normal del aire; la cresta del ruido es 1",
+        "p": "presión del ruido solo, su cresta es 1",
+        "t": "tiempo",
+        "g": "intensidad del contrasonido; 1 es tan fuerte como el ruido",
+        "tau": "retraso del contrasonido",
+        "r": "lo que queda en el oído; el ruido solo es 1",
+        "f": "tono: oscilaciones por segundo",
+        "L": "cuánto más fuerte suena que el ruido solo; por debajo de cero, menos",
+        "f10": "hasta aquí, 10 dB menos",
+        "f0": "hasta aquí, algo menos",
+        "eps": "parte de la energía que queda",
+        "k": "2π dividido por la longitud de onda",
+        "Delta": "distancia al punto de silencio",
+        "phi": "ángulo con la línea hacia el altavoz",
+        "lambda": "longitud de onda: lo que recorre el sonido en una oscilación",
+        "rho": "cuánto se parece el golpe a sí mismo desplazado en τ; 1 es igual",
+        "q": "un número de alrededor de 0,00005"
+      }
+    },
+    "checks": {
+      "cases": {
+        "silence": {
+          "late": {
+            "title": "Tarde a 3000 Hz: queda más de un tercio",
+            "setting": "Tono continuo de 3000 Hz, invertido, 20 µs tarde, igual de fuerte.",
+            "reads": "Un trabajo de 2023 sobre errores de reloj: el cuadrado del error es 2·[1 − cos(ωΔt)] si el ruido tiene intensidad 1; ω es 2π por el tono.",
+            "why": "Comprueba lo que un pequeño retraso deja de un tono agudo: 0,375, es decir, 8,5 dB menos. Exacto salvo redondeo."
+          },
+          "doubled": {
+            "title": "Tal como es: 6 dB más",
+            "setting": "Tono continuo de 100 Hz, sin invertir, sin retraso, igual de fuerte.",
+            "reads": "Wikipedia: dos ondas iguales en fase dan una del doble de altura. Los decibelios son 20 veces el logaritmo decimal de la razón.",
+            "why": "Comprueba lo contrario del silencio: el mismo altavoz, sin invertir, suma sonido."
+          },
+          "weak": {
+            "title": "Una décima parte más débil: 20 dB",
+            "setting": "Tono continuo de 100 Hz, invertido, sin retraso, al 90 % de intensidad.",
+            "reads": "Wikipedia: el contrasonido necesita la misma altura que el ruido. Si falta una décima parte, queda una décima parte.",
+            "why": "Comprueba lo que hace por sí sola una intensidad equivocada. Así no se ganan más de 20 dB con ningún tono.",
+            "step": "En el oído queda 1 − 0,9 = 0,1 de la presión. 20 veces el logaritmo decimal de 0,1 son −20 dB."
+          },
+          "ears": {
+            "title": "Silencio en una oreja, el doble en la otra",
+            "setting": "Tono continuo de 800 Hz, invertido, 627 µs tarde: lo que tarda el sonido en los 21,5 cm de oreja a oreja.",
+            "reads": "Wikipedia: un tono de 800 Hz que viene de lado está justo al revés en las dos orejas. Lo que lo anula en una lo refuerza en la otra.",
+            "why": "Comprueba lo que hace un retraso de media oscilación: la presión se dobla, 6 dB más.",
+            "step": "El camino de 0,215 m requiere el tiempo d/c a 343 m/s. De dos ondas igual de fuertes queda 2·|sen(πf·d/c)|."
+          },
+          "knock": {
+            "title": "Un golpe, una oscilación tarde",
+            "setting": "Un golpe de 2000 Hz, invertido, 500 µs tarde, igual de fuerte.",
+            "reads": "Wikipedia: el ruido que se repite es más fácil de anular. La forma del golpe la elige esta página.",
+            "why": "Comprueba que a un golpe no le sirve esperar a la siguiente oscilación: suena 1 dB más fuerte, cuando el tono continuo callaría.",
+            "step": "Se suman la presión del golpe y la de su réplica tardía en pasos de una milésima de oscilación, se elevan al cuadrado y se dividen por la energía del golpe solo; r es la raíz."
+          },
+          "patch": {
+            "title": "La zona de silencio a 300 Hz: 10 cm",
+            "setting": "Tono continuo de 300 Hz, en una sala, ruido de todas partes.",
+            "reads": "Rafaely (2001): la zona con 10 dB menos mide a 300 Hz unas 0,088 longitudes de onda, algo menos que la regla general de una décima parte.",
+            "why": "Comprueba el tamaño de la zona de silencio. Se admite lo que deja abierto la última cifra de 0,088."
+          }
+        }
+      },
+      "symbols": {
+        "silence_r": "lo que queda en el oído; el ruido solo es 1",
+        "silence_f": "tono",
+        "silence_tau": "retraso del contrasonido",
+        "silence_L": "nivel respecto al ruido solo",
+        "silence_g": "intensidad del contrasonido, 0,9",
+        "silence_d": "de oreja a oreja, 0,215 m",
+        "silence_c": "velocidad del sonido, 343 m/s",
+        "silence_p": "presión del golpe",
+        "silence_t": "tiempo",
+        "silence_b": "ancho de la zona de silencio",
+        "silence_lambda": "longitud de onda"
+      }
+    }
+  }
+}

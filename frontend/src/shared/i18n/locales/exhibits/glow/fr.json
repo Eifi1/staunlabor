@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "glow": {
+      "at": {
+        "body": "Dans une pièce sombre est suspendu un corps qui ne luit que parce qu’il est chaud. À côté, un prisme décompose sa lumière en couleurs.",
+        "play": "Chauffez-le et cherchez le vert. Calculez ensuite sans quanta, selon la physique ancienne : le corps luit alors toujours en bleu clair, même froid.",
+        "smith": "Les forgerons lisent dans la lueur la chaleur de l’acier : rouge sombre dès 705 °C, orange dès 982 °C, blanc dès 1315 °C, selon le tableau d’un manuel d’atelier. Notre image y est encore orange. Elle montre la couleur telle qu’on la verrait à côté de la lumière du jour, sans tenir compte du fait que l’œil s’habitue à une lumière."
+      },
+      "scene": {
+        "wave": "longueur d’onde en nm",
+        "nothing": "encore rien à voir"
+      },
+      "curve": {
+        "up": "lumière par longueur d’onde",
+        "along": "longueur d’onde en µm",
+        "visible": "visible",
+        "caption": "Toute la lumière du corps, l’invisible aussi. En trait épais, le calcul choisi ; en tirets, l’autre. La colline du calcul avec quanta est toujours dessinée à la même hauteur. Sans quanta, la ligne monte sans fin vers la gauche et sort de l’image."
+      },
+      "lead": {
+        "up": "force en %, la lumière la plus forte = 100",
+        "along": "température en K",
+        "green_leads": "le vert domine",
+        "red": "rouge",
+        "green": "vert",
+        "blue": "bleu"
+      },
+      "play": {
+        "title": "Un corps chauffe",
+        "hint": "Chauffez-le, ou choisissez un corps et réglez vous-même la température.",
+        "heat": "Chauffer",
+        "body": "Corps",
+        "bodies": {
+          "you": "Vous",
+          "steel": "Acier",
+          "bulb": "Ampoule",
+          "sun": "Soleil",
+          "sirius": "Sirius"
+        },
+        "law": "Calcul",
+        "laws": {
+          "planck": "avec quanta",
+          "old": "sans quanta"
+        },
+        "temperature": "Température",
+        "temperature_hint": "Le kelvin (K) compte à partir du zéro absolu : degrés Celsius plus {{c}}. Les repères sont les cinq corps.",
+        "caption": "À gauche, le corps dans la couleur que donne toute sa lumière ; à droite, cette lumière derrière le prisme. Les deux images compensent en grande partie la luminosité : en réalité, un corps à 2700 K brille environ 500 000 fois plus qu’à 1100 K.",
+        "peak": "Maximum à",
+        "peak_old": "nulle part : plus c’est court, plus c’est fort",
+        "visible": "Part visible",
+        "power": "Toute la lumière",
+        "power_old": "infinie",
+        "lumens": "Clarté par watt",
+        "portion": "Prix d’une portion bleue",
+        "portion_red": "une rouge : {{red}} kT (voir l’arrière-plan)",
+        "status": {
+          "cold": "Trop froid pour luire visiblement : la lumière est presque toute infrarouge, avec un maximum à {{peak}} µm.",
+          "red": "La lumière rouge est {{n}} fois plus forte que la bleue. Le corps luit en rouge.",
+          "warm": "La lumière rouge est encore {{n}} fois plus forte que la bleue. Cela donne un orange, de plus en plus pâle quand on chauffe.",
+          "white": "Le rouge, le vert et le bleu sont presque aussi forts, le plus faible a {{share}} % du plus fort. Ensemble, ils font du blanc.",
+          "green": "Maintenant, le vert est le plus fort. Mais le rouge et le bleu en ont au moins {{share}} %, et ensemble cela fait du blanc.",
+          "blue": "La lumière bleue est {{n}} fois plus forte que la rouge. Cela donne un blanc bleuté.",
+          "old": "Calculé sans quanta, tout corps luit en bleu clair, même froid. Celui-ci émet {{n}} fois la lumière visible de la même surface du Soleil."
+        }
+      },
+      "model": {
+        "intro": "Tout corps émet de la lumière parce qu’il est chaud, vous aussi : la vôtre est simplement invisible. Nous calculons avec un corps noir, qui absorbe toute lumière et dont la couleur ne dépend que de la température. Quand il chauffe, la lumière visible arrive par le bout rouge, le bleu en dernier. Le vert est au milieu : quand il prend la tête, il y a déjà beaucoup de lumière des deux côtés.",
+        "old": "Voici comment la physique calculait sans quanta : à chaque vibration de la lumière revient la même énergie thermique, et il y a bien plus de sortes d’ondes courtes que de longues.",
+        "catastrophe": "D’après cela, un corps aurait le même bleu clair à toute température. Dès 300 K, la chaleur d’une pièce, il émettrait 1,5 fois la lumière visible de la même surface du Soleil, et toute sa lumière réunie serait infinie.",
+        "portion": "Mais la lumière d’une couleur n’existe qu’en portions entières. Chacune coûte hc/λ, une bleue plus qu’une rouge. Le nombre x dit combien coûte une portion, mesurée à l’énergie thermique kT.",
+        "planck": "La loi de Planck est l’ancien calcul multiplié par une fraction. Aux grandes longueurs d’onde, une portion est bon marché et la fraction vaut presque 1. Dès qu’elle coûte plus que ne donne la chaleur, elle n’apparaît presque plus, et la fraction tend vers zéro.",
+        "steel": "À 1100 K, une portion rouge coûte 20,1 kT, une bleue 29,1 kT. Du rouge de l’ancien calcul, il reste une part sur 27 millions, du bleu une sur 145 milliards. C’est pourquoi le rouge est environ 1200 fois plus fort que le bleu, et l’acier luit en rouge.",
+        "wien": "Avec la chaleur, le sommet de la colline glisse vers les ondes plus courtes : à 1100 K, il est à 2,6 µm, dans l’infrarouge ; pour le Soleil, à 502 nm, dans le vert.",
+        "you": "La peau à 34 °C rayonne le plus à 9,4 µm. Des caméras en font des images :",
+        "stefan": "Toute la lumière réunie, sur toutes les longueurs d’onde : une température double en donne 16 fois plus.",
+        "history": "En 1900, Planck ne cherchait pas à échapper au calcul infini, qui ne fut nommé catastrophe ultraviolette qu’en 1911. Il ajusta une formule à de nouvelles mesures dans l’infrarouge, puis en chercha la raison. Il la trouva dans des portions d’énergie ; que la lumière elle-même en soit faite, il ne le dit pas.",
+        "measured": "En 1901, il tira la constante h de deux mesures sur des corps incandescents : 6,55·10⁻³⁴ J·s, un peu plus d’un pour cent sous la valeur actuelle.",
+        "stars": "Les couleurs des étoiles suivent aussi cette série : Bételgeuse, à environ 3800 K, serait orange pâle comme corps noir, Sirius, à 9845 K, d’un blanc bleuté. Aucun vert n’apparaît dans la série."
+      },
+      "symbols": {
+        "B_old": "intensité de la lumière par longueur d’onde sans quanta",
+        "B": "intensité de la lumière par longueur d’onde (luminance énergétique spectrale)",
+        "c": "vitesse de la lumière",
+        "k": "constante de Boltzmann",
+        "T": "température du corps",
+        "lambda": "longueur d’onde",
+        "x": "prix d’une portion, en kT",
+        "h": "constante de Planck",
+        "kT": "énergie thermique à la température T",
+        "e": "nombre d’Euler, 2,718",
+        "lambda_max": "longueur d’onde de la lumière la plus forte",
+        "b": "constante de Wien, 2,898·10⁻³",
+        "M": "toute la lumière d’une surface",
+        "sigma": "constante de Stefan-Boltzmann, 5,670·10⁻⁸",
+        "Y": "lumière telle que l’œil la voit claire",
+        "ybar": "sensibilité de l’œil, au plus 1 à 555 nm",
+        "K": "clarté par watt de lumière"
+      },
+      "computed": {
+        "sum": "Pour la couleur, nous découpons la lumière de 380 à 780 nm en pas de 5 nm et pondérons chacun par les trois sensibilités de l’observateur de référence de 1931. La deuxième est la clarté.",
+        "eye": "La clarté est la lumière pondérée par la sensibilité de l’œil.",
+        "screen": "Nous convertissons les trois sommes en couleurs de votre écran et mettons la plus forte au maximum. Un écran ne peut pas montrer un rouge très saturé ; vous voyez alors le plus proche possible.",
+        "efficacy": "Combien de clarté donne un watt de lumière : un watt de vert à 555 nm donnerait 683 lumens.",
+        "bulb": "À 2700 K, l’ampoule, seuls 7 % de la lumière sont visibles, et un watt donne 12,4 lumens ; une vraie ampoule change moins de 5 % de son électricité en lumière visible. À la température du Soleil, ce sont 44 % et 92 lumens. Aucun corps noir ne dépasse environ 95 lumens par watt, qu’il atteint vers 6600 K.",
+        "left_out": "Laissé de côté : un vrai métal rayonne moins qu’un corps noir, et pas dans la même mesure à chaque longueur d’onde. Il manque certaines couleurs à la lumière des étoiles. L’œil voit grise une lueur très faible et s’habitue à une lumière chaude. Et la place du sommet dépend de ce que nous comptons par longueur d’onde, non par fréquence."
+      },
+      "sweet": {
+        "trick": "Le vert prend bien la tête, mais jamais seul. La lumière d’un corps chaud est une large colline, pas un trait fin. Quand son sommet est dans le vert, le rouge et le bleu sont tout près, encore presque en haut.",
+        "numbers": "Du rouge (650 nm), du vert (550 nm) et du bleu (450 nm), le vert n’est le plus fort qu’entre 4860 et 5830 K. Le rouge et le bleu en ont alors toujours au moins 82 %, et on voit cela blanc. Le Soleil est dans cet intervalle.",
+        "caption": "Rouge, vert et bleu selon la température, le plus fort toujours à 100. La bande au-dessous est la couleur que donne toute la lumière : nulle part du vert.",
+        "quanta": "Que le rouge vienne d’abord trahit les quanta : les portions rouges sont les moins chères que l’on voie. Et c’est grâce aux quanta qu’il peut faire noir : un mètre carré noir à 300 K n’émet en moyenne qu’un quantum de lumière visible toutes les 82 secondes."
+      },
+      "view_scene": "Un corps incandescent et sa lumière derrière un prisme",
+      "view_curve": "Toute la lumière selon la longueur d’onde, calculée avec et sans quanta",
+      "view_lead": "Lumière rouge, verte et bleue selon la température"
+    },
+    "checks": {
+      "cases": {
+        "glow": {
+          "sun_peak": {
+            "title": "Le Soleil est le plus fort dans le vert : 502 nm",
+            "setting": "5772 K, avec quanta.",
+            "reads": "NIST : b = 2,897 771 955·10⁻³ m·K. Wikipédia : λ = b/T, et le Soleil a 5772 K. Donc 502,04 nm.",
+            "why": "Vérifie où la lumière est la plus forte. Exact aux erreurs d’arrondi près."
+          },
+          "measured_1900": {
+            "title": "Mesuré en 1900 : 2940 µm·K",
+            "setting": "1600 K, avec quanta.",
+            "reads": "Planck 1901 : Lummer et Pringsheim ont trouvé 2940 µm·K pour le produit de la longueur d’onde de la lumière la plus forte et de la température.",
+            "why": "Compare avec une mesure, non avec une formule. La page est 1,4 % plus bas, comme la valeur actuelle ; 2 % sont admis."
+          },
+          "lamp_colour": {
+            "title": "La couleur de la lampe étalon",
+            "setting": "2855,54 K, avec quanta.",
+            "reads": "Wikipédia : l’illuminant A est un corps noir à 2855,54 K, de coordonnées de couleur x = 0,44758 et y = 0,40745.",
+            "why": "Vérifie le passage de la lumière à la couleur. Un dix-millième est admis, car la page additionne par pas de 5 nm."
+          },
+          "old_colour": {
+            "title": "Sans quanta : toujours bleu clair",
+            "setting": "300 K, sans quanta.",
+            "reads": "Wikipédia : le trajet des couleurs d’un corps noir finit à x = 0,2399, y = 0,2340, un bleu clair. La raison en est la loi de Rayleigh et Jeans, B = 2ckT/λ⁴.",
+            "why": "Vérifie la couleur de l’ancien calcul, qui ne dépend pas de la température. La source donne quatre chiffres."
+          },
+          "efficacy": {
+            "title": "54,7 lumens par watt à 4000 K",
+            "setting": "4000 K, avec quanta.",
+            "reads": "Wikipédia, tableau : un corps noir idéal à 4000 K atteint 54,7 lumens par watt.",
+            "why": "Vérifie comment la page compte la clarté pour l’œil. La source donne trois chiffres."
+          },
+          "red_over_blue": {
+            "title": "Le rouge est 1218 fois plus fort que le bleu",
+            "setting": "1100 K, avec quanta.",
+            "reads": "Wikipédia : la loi de Planck, B = 2hc²/λ⁵ · 1/(exp(hc/(λkT)) − 1).",
+            "why": "Vérifie pourquoi l’acier luit en rouge. Exact aux erreurs d’arrondi près.",
+            "step": "Appliquée deux fois, pour 650 et 450 nm, puis divisée : (450/650)⁵ · e^29,066 / e^20,123 = 1217,8."
+          }
+        }
+      },
+      "symbols": {
+        "glow_lambda_max": "longueur d’onde de la lumière la plus forte",
+        "glow_b": "constante de Wien",
+        "glow_T": "température du corps",
+        "glow_K": "clarté par watt de lumière",
+        "glow_Y": "lumière telle que l’œil la voit claire",
+        "glow_M": "toute la lumière d’une surface, σT⁴",
+        "glow_B_old": "intensité de la lumière par longueur d’onde sans quanta",
+        "glow_c": "vitesse de la lumière",
+        "glow_k": "constante de Boltzmann",
+        "glow_lambda": "longueur d’onde",
+        "glow_B": "intensité de la lumière par longueur d’onde (luminance énergétique spectrale)",
+        "glow_h": "constante de Planck",
+        "glow_XYZ": "les trois sommes de l’œil sur toute la lumière visible",
+        "glow_x": "coordonnée de couleur : part de la première somme",
+        "glow_xbar": "première des trois sensibilités de l’œil"
+      }
+    }
+  }
+}

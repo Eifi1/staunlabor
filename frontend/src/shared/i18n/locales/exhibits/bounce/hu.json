@@ -1,0 +1,136 @@
+{
+  "experiments": {
+    "bounce": {
+      "at": {
+        "plate": "Egy kemény lap fölött egy acélgolyó és egy pingponglabda lóg. Elengedve visszapattannak, minden alkalommal valamivel alacsonyabbra.",
+        "rhythm": "A kattogásból hallani: az ütések egyre sűrűbben jönnek, míg zümmögéssé olvadnak és elhallgatnak.",
+        "steel": "Az acélgolyó sokkal tovább kattog, mint a pingponglabda."
+      },
+      "view": "A lap, fölötte az acélgolyóval és a pingponglabdával",
+      "strip": "A két golyó minden ütése egy időtengelyen",
+      "short": {
+        "steel": "Acélgolyó",
+        "tennis": "Pingponglabda"
+      },
+      "play": {
+        "title": "Elengedni",
+        "hint": "Mindkét golyó a lap fölött lóg. Engedje el őket és hallgassa: bekapcsolt hanggal minden ütés kattan. Alatta minden ütés egy időtengelyen.",
+        "drop": "Elengedés",
+        "top": "Újra felemelni",
+        "sound_hint": "Minden ütésnél egy kattanás, olyan hangos, mint az ütés. Néma, amíg be nem kapcsolja.",
+        "waiting": "A golyók a lap fölött lógnak, és várnak.",
+        "caption": "A golyók valódi méretben a lap fölött, {{height}} cm-ről; alattuk minden ütés az időtengelyen, amíg mindkettő meg nem nyugszik.",
+        "time": "Idő",
+        "strikes": "Ütések: {{ball}}"
+      },
+      "change": {
+        "title": "Saját golyó",
+        "hint": "Válasszon golyót, változtassa meg az ütközési számát és az esési magasságot. A magasság a fenti két golyóra is érvényes.",
+        "kind": "Golyó",
+        "restitution": "Ütközési szám",
+        "restitution_hint": "A sebességnek az a hányada, amelyet egy ütés visszaad.",
+        "height": "Esési magasság",
+        "height_hint": "Milyen magasan a lap fölött engedjük el a golyót.",
+        "status": "Az Ön golyója {{time}} s után nyugszik meg; {{count}} pattanása tart tovább egy századmásodpercnél."
+      },
+      "figures": {
+        "still": "A megnyugvásig",
+        "counted": "0,01 s-nál hosszabb pattanások",
+        "apex": "Első pattanás, magasság",
+        "flight": "Első pattanás, időtartam",
+        "rhythm": "Második pattanás per első",
+        "terminal": "Határsebesség levegőben"
+      },
+      "chart": {
+        "height": "Magasság",
+        "time": "Idő",
+        "still": "A megnyugvásig",
+        "restitution": "Ütközési szám",
+        "still_hint": "Meddig pattog a két golyó az ütközési szám szerint, a beállított magasságból; szaggatottan levegő nélkül. 1 közelében az idő határ nélkül nő.",
+        "no_air": "levegő nélkül"
+      },
+      "model": {
+        "intro": "Minden ütésnél a golyó sebességének egy rögzített hányadát elveszíti: ő és a lap kissé deformálódik, és a mozgás hővé és hanggá válik. Ami megmarad, azt az ütközési szám adja meg.",
+        "bounce": "Egy ütés a sebesség e hányadát adja vissza; ezért a golyó az előző magasság e²-szeresére emelkedik.",
+        "series": "Levegő nélkül minden pattanás e-szer olyan hosszú, mint az előző.",
+        "sum": "Az összes pattanás időtartama együtt mértani sor: végtelen sok tag, de véges összeg.",
+        "air": "A levegő a sebesség négyzetével fékez. A nehéz acélgolyónál ez szinte semmi, a könnyű pingponglabdánál érezhető."
+      },
+      "symbols": {
+        "e": "ütközési szám",
+        "v": "sebesség az ütésnél",
+        "h": "az n-edik pattanás magassága",
+        "tn": "az n-edik pattanás időtartama",
+        "still": "idő, amíg a golyó megnyugszik",
+        "t0": "az esés időtartama az első ütésig",
+        "m": "a golyó tömege",
+        "g": "nehézségi gyorsulás",
+        "rho": "a levegő sűrűsége",
+        "cd": "a gömb ellenállási tényezője",
+        "a": "a golyó keresztmetszete",
+        "vt": "határsebesség levegőben"
+      },
+      "sweet": {
+        "zeno": "A trükk: a pattanások nemcsak alacsonyabbak, hanem rövidebbek is lesznek, mindegyik ugyanazzal a hányaddal. Így fér el végtelen sok pattanás véges időben, mint Zénón paradoxonában Akhilleuszról és a teknősről.",
+        "steel": "30 cm-ről a 0,95-ös ütközési számú acélgolyó 9,6 s után nyugszik meg, 75 olyan pattanással, amely egy századmásodpercnél tovább tart; a 0,92-es pingponglabda 5,2 s után, 44-gyel. Az ütközési szám kis különbsége sokat számít, mert az idő 1/(1 − e)-vel nő.",
+        "rhythm": "Az ütközési szám a ritmusból hallható: az acélgolyó második pattanása 0,95-ször olyan hosszú, mint az első, pontosan az ütközési száma. A pingponglabdánál 0,89 a 0,92 helyett, mert a levegő is fékezi, amely már 8,6 m/s-nál egészen megtartja; az acélgolyót csak 60 m/s-nál.",
+        "rules": "Az asztalitenisz szabályai szerint a 305 mm-ről acéltömbre ejtett labdának 240 és 265 mm közé kell visszapattannia. 0,92-es ütközési számmal és a levegővel ez 240 mm-re pattan, az alsó határra."
+      },
+      "computed": {
+        "system": "Két ütés között a golyó függőlegesen repül, csak a súlyával és a légellenállással. Erre pontos megoldás van: felfelé a tangenssel, lefelé a hiperbolikus tangenssel. Az oldal repülésről repülésre számol; ha a repülések egy tized ezredmásodpercnél rövidebbek, a sor maradékát zárt alakban adja össze, ahol a levegő már rég nem számít.",
+        "exact": "v₀-lal felfelé dobva: a sebesség és a csúcsmagasság; lefelé a sebesség t idővel az esés kezdete után.",
+        "v0": "sebesség az ütés után",
+        "top": "csúcsmagasság",
+        "check": "Az oldal tesztjei minden repülést a levegős mozgásegyenlettel vetnek össze lépésenként számolva (Runge–Kutta), az összeget pedig egy olyan golyónál, amelyet a levegő alig érint, a √(2h/g)·(1 + e)/(1 − e) mértani sorral. A számítás az Ön böngészőjében fut, ugyanazokkal a képletekkel, mint az oldal számítómagja.",
+        "left_out": "Kimaradt: hogy az ütközési szám függ a sebességtől (itt rögzített); az idő, amelyet a golyó minden ütésnél a lapon tölt, kevesebb mint egy tízezred másodperc, amely a valóságban zümmögéssel zárja le a sort az összege előtt; a pörgés; a lap engedése. Az értékek: egy 20 mm-es (33 g) acélgolyó 0,95-ös ütközési számmal edzett acélon, feltételezés; egy szabályos pingponglabda (2,7 g, 40 mm) 0,92-vel."
+      }
+    },
+    "checks": {
+      "cases": {
+        "bounce": {
+          "landing": {
+            "title": "Az esés a levegőben",
+            "setting": "A pingponglabda (2,7 g, Ø 40 mm) 30 cm-ről; az idő az első ütésig.",
+            "reads": "A levegő a sebesség négyzetével fékez. A labda ezért (v∞²/g)·ln cosh(gt/v∞) utat esik, és közelít a v∞ határsebességhez, ahol a levegő ugyanolyan erősen fékez, mint amennyire a súly húz.",
+            "why": "A levegőben való esést és a könnyű labda határsebességét ellenőrzi: 0,24898 s. Az oldal ugyanezt a mozgást más alakban oldja meg; a kettő 10⁻¹⁵ pontossággal egyezik."
+          },
+          "apex": {
+            "title": "Az első emelkedés",
+            "setting": "Mint fent, e = 0,92; a magasság az első ütés után.",
+            "reads": "A labda az érkezési sebességének e-szeresével pattan vissza, és a súly meg a levegő ellenében (v∞²/2g)·ln(1 + u²/v∞²) magasra emelkedik.",
+            "why": "Az ütést és a levegőben való emelkedést ellenőrzi: 23,66 cm, az a szám, amelyet az oldal az első pattanás magasságaként mutat.",
+            "step": "Az első forrás az esési időből megadja a sebességet az ütéskor, a második azt, hogy a labda ennek e-szeresét kapja vissza, a harmadik egy légellenállásos függőleges hajítás magasságát; ott μ = g/v∞²."
+          },
+          "flight": {
+            "title": "Az első repülés",
+            "setting": "Mint fent, e = 0,92; az idő az első ütéstől a másodikig.",
+            "reads": "Felfelé a súly és a levegő együtt fékez, lefelé egymás ellen hatnak. Az emelkedés és az esés ideje együtt adja a repülést.",
+            "why": "Azt az időt ellenőrzi, amelyet az oldal az első pattanás időtartamaként mutat: 0,4394 s.",
+            "step": "Az első forrás megadja a sebességet az ütéskor, a második azt, hogy a labda ennek e-szeresét kapja vissza. A harmadik megadja az emelkedés idejét, t_f·arctan(u/v∞), és a magasságot; lefelé a labda e forrás szerint ln cosh(t/t_f)/μ utat esik, amíg a teljes magasságot le nem esett."
+          },
+          "still": {
+            "title": "Végtelen sok pattanás, véges idő",
+            "setting": "Az acélgolyó e = 0,5-del 5 cm-ről: olyan lassú, hogy a levegő alig fékezi.",
+            "reads": "Minden repülés e-szer olyan hosszú, mint az előző. Végtelen sok repülés, akár egy mértani sor, véges idővé összegződik: √(2h/g)·(1 + e)/(1 − e).",
+            "why": "Az oldal sorát ellenőrzi, amely utolsó, legrövidebb pattanásait zárt alakban összegzi: 0,3029 s. A levegő, amelyet a képlet elhagy, 6 · 10⁻⁵-t tesz ki.",
+            "step": "Az első forrás megadja az esési időt, √(2h/g), és a sebességet lent, √(2gh); a második azt, hogy minden repülés e-szer olyan hosszú, mint az előző. Az első 2e·√(2gh)/g ideig tart; a mértani sor ezeket mind összegezve 2e·√(2h/g)/(1 − e)-t ad, ehhez jön még az esés."
+          }
+        }
+      },
+      "symbols": {
+        "v_inf": "határsebesség: ahol a levegő ugyanolyan erősen fékez, mint amennyire a súly húz",
+        "e_rest": "a sebességnek az a hányada, amelyet egy ütés visszaad",
+        "u_up": "a sebesség az első ütés után",
+        "y_peak": "az első emelkedés magassága",
+        "h_drop": "a magasság, ahonnan a golyó esik",
+        "rho_air": "a levegő sűrűsége",
+        "c_drag": "egy sima gömb ellenállási tényezője, 0,47",
+        "A_cross": "a golyó keresztmetszete",
+        "t_land": "az idő az első ütésig",
+        "T_flight": "az első repülés időtartama",
+        "t_f": "a levegő időállandója, v∞/g",
+        "T_still": "az idő, amíg a golyó megnyugszik"
+      }
+    }
+  }
+}

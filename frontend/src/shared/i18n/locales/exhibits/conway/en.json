@@ -1,0 +1,187 @@
+{
+  "experiments": {
+    "conway": {
+      "at": {
+        "field": "A field of 112 × 56 cells, each alive or dead. At every tick each cell counts its eight neighbours: with two or three alive it lives on, with fewer or more it dies; a dead cell with exactly three live neighbours comes alive. All cells change at once.",
+        "play": "Tap cells alive or dead, pick a pattern or a random soup, and let the generations run: one at a time, a hundred at once, or on and on.",
+        "conway": "John Horton Conway devised the game in 1970; Martin Gardner presented it in his column in Scientific American that October."
+      },
+      "view_field": "The field of cells",
+      "view_chart": "Live cells over the generations",
+      "view_trick": "The R-pentomino's and the glider gun's live cells over 1200 generations",
+      "view_glider": "The glider in generations 0 to 4",
+      "patterns": {
+        "glider": "Glider",
+        "pulsar": "Pulsar seed",
+        "rpentomino": "R-pentomino",
+        "pi": "Pi heptomino",
+        "diehard": "Diehard",
+        "gun": "Glider gun",
+        "soup": "Random soup",
+        "empty": "Empty field",
+        "drawn": "Your drawing"
+      },
+      "worlds": {
+        "plane": "Open plane",
+        "torus": "Torus"
+      },
+      "play": {
+        "title": "Cells, four rules, generations",
+        "hint": "A tap brings a cell to life or clears it; with a mouse you can also draw by dragging. Let it run, take one generation, or a hundred at once.",
+        "pattern": "Pattern",
+        "world": "Edges",
+        "speeds": {
+          "slow": "Slow",
+          "medium": "Medium",
+          "fast": "Fast"
+        },
+        "density": "Soup's density",
+        "density_hint": "The share of cells alive at the start. Cornu and Hilhorst found the same final density for 15 to 75 %.",
+        "step": "One generation on",
+        "hundred": "A hundred generations on",
+        "new": "New soup",
+        "again": "From the start",
+        "caption": "The field, 112 × 56 cells: on the open plane a window onto it, on the torus all of it, its edges joined.",
+        "generation": "Generation",
+        "cells": "Live cells",
+        "peak": "Most so far",
+        "peak_note": "in generation {{g}}",
+        "density_tile": "Density",
+        "density_note": "Cornu & Hilhorst: {{rho}} %",
+        "status": {
+          "empty": "The field is empty: tap cells alive or pick a pattern.",
+          "start": "Generation 0: {{n}} live cells.",
+          "changing": "Generation {{g}}: {{n}} live cells, still changing.",
+          "dies": "In generation {{at}} the last cell died.",
+          "still": "Since generation {{at}} the pattern has stood still: a still life of {{n}} cells.",
+          "oscillates": "Since generation {{at}} the pattern has come back every {{p}} generations: an oscillator of {{n}} cells.",
+          "moves": "The pattern rebuilds itself shifted every {{p}} generations and so travels at {{v}}: a spaceship.",
+          "settles_one": "Since generation {{at}} the count has stayed at {{n}}: still lifes, blinkers and gliders flying off are left. A glider still on its way to the rest could change that.",
+          "settles": "Since generation {{at}} the count has come back every {{p}} generations: still lifes, oscillators and gliders flying off are left. A glider still on its way to the rest could change that.",
+          "grows": "It grows: every {{p}} generations {{k}} cells more, without end.",
+          "capped_generations": "The page computes at most {{max}} generations.",
+          "capped_cells": "Past {{max}} live cells: the page stops here."
+        }
+      },
+      "chart": {
+        "caption": "Live cells over the generations; dashed, since when the pattern or its count repeats.",
+        "axis_generation": "generation",
+        "axis_cells": "live cells"
+      },
+      "trick": {
+        "caption": "Live cells on the open plane: the R-pentomino, settled from generation 1103 at 116 (dashed), and the glider gun, five cells more every 30 generations.",
+        "axis_generation": "generation",
+        "axis_cells": "live cells",
+        "pentomino": "R-pentomino",
+        "gun": "Glider gun",
+        "glider": "The glider, generations 0 to 4: after two mirrored, after four itself again, one cell down and to the right (shaded, the corner it started from)."
+      },
+      "sweet": {
+        "trick": "Each cell sees only its eight neighbours, and yet a shape can rebuild itself a cell further on: four generations after it starts, the glider is the same five cells again, one cell diagonally on. That is motion made of nothing but counting, a quarter of the fastest anything can go.",
+        "numbers": "From such pieces the rest follows. The R-pentomino's five cells grow to 319 in generation 821 and settle after 1103 generations at 116, six gliders flying off. The glider gun lets a glider go every 30 generations, five cells more each time, and grows without end. Gliders can carry signals, guns and blocks serve as switches and memory: so the game can compute whatever a computer can, and whether a pattern will ever settle cannot in general be predicted."
+      },
+      "model": {
+        "intro": "Every cell is alive (1) or dead (0), and each generation follows from the one before by a single rule, applied to all cells at once.",
+        "rule": "A cell lives in the next generation if exactly three of its eight neighbours live now, or if it lives itself and two of them do: the rule B3/S23, born with three, surviving with two or three.",
+        "rule_numbers": "Gardner: all births and deaths happen at once, each cell counting its neighbours as they were before the step. A single cell and any pair die at once; three in a row turn about their middle, the blinker.",
+        "light": "A cell sees only its neighbours, so anything spreads at most a cell a generation, in any direction: Conway called this the speed of light, c. A pattern that rebuilds itself d cells further on every p generations travels at v = d/p · c.",
+        "light_numbers": "The glider: d = 1 cell diagonally, p = 4, so c/4, Gardner's “a fourth the speed of light”; it heads down and to the right.",
+        "gun": "The gun itself comes back every 30 generations, and each time one more glider of five cells is on its way: its count grows by five every 30 generations, a sixth of a cell a generation.",
+        "gun_numbers": "Its first glider comes free in generation 15 (Wikipedia); after 1200 generations there are 236 live cells. The prize Conway had offered for a pattern that grows without end was won in November 1970 by a group led by Bill Gosper at MIT, with this gun.",
+        "torus": "On the torus the field has finitely many states, 2 to the power of its cells. Sooner or later one must come back, and from then on everything runs in a circle: on the torus every pattern ends in a cycle. Not on the open plane, where the gun grows without end.",
+        "torus_numbers": "112 × 56 cells: 2⁶²⁷², a number of 1889 digits. On the torus the gun's gliders come back from the other side and wreck it: from generation 605 on 62 cells are left. The R-pentomino's gliders fly back into its ash too, which settles only after 1710 generations.",
+        "density": "A random soup on the torus settles too, and a steady share of live cells is left: Cornu and Hilhorst found ρ* = 0.02872 on large tori, the same for starting densities from about 0.15 to 0.75.",
+        "density_numbers": "The page's soup (seed 1970, 30 %): 1928 cells, 2133 after one generation, from generation 4253 a cycle of period 2 with 180 cells, 2.87 %. Twenty soups (seeds 0 to 19) end between 1.82 and 3.79 %, 2.96 % on average, a little above Cornu and Hilhorst's value from far larger tori. With 5 % at the start 0.29 % is left; with 90 % everything dies in generation 2.",
+        "universal": "Two gliders shot at a block in the right place pull it nearer, three push it away: a counter. From gliders one can build the logic gates AND, OR and NOT. With these the game can compute whatever a computer can (Wikipedia, after Berlekamp, Conway and Guy). The other side of it: whether a pattern will ever settle cannot in general be decided."
+      },
+      "computed": {
+        "system": "The system is the set of live cells. One generation: every live cell adds one to each of its eight neighbours' counts, then the rule is read off the counts; the work grows with the live cells, not with the field. On the torus the computation keeps the field as one long binary number, a bit a cell, and a generation is some sixty operations on it: the field shifted eight ways and added bit by bit.",
+        "sum": "The neighbours' count as the sum of the field shifted by one cell in each of the eight directions.",
+        "verdict": "What becomes of a pattern the page reads from its history: if a generation equals one of the 30 before it (on the plane, shifted too), it repeats for certain: a still life, an oscillator or a spaceship. Otherwise it counts as settled once its number of live cells has come back with a period of at most 30 for 120 generations, and as growing once it has grown evenly for as long. That is a judgement: a glider on its way to the rest could overturn it.",
+        "settled": "Settled: the count repeats with period p from generation t₀ to the generation g reached, for at least 120 generations.",
+        "verdict_numbers": "The rule meets the sources exactly: the R-pentomino settled from 1103 at 116 cells (judged in generation 1223), pi from 173, the pulsar from 32, the gun five cells every 30.",
+        "soup": "The soup: each cell of the field lives if its random number is below the density; the numbers come from Mulberry32 and a seed, row by row. The first soup comes from 1970, the year of Gardner's column; “New soup” takes the next seed.",
+        "left_out": "Left out: other rules (HighLife, Seeds) and other grids; Hashlife for huge patterns; a larger field; the computers built in the game, which the page describes but does not run."
+      },
+      "symbols": {
+        "s": "the cell's state, 1 alive, 0 dead",
+        "iverson": "1 where the statement holds, else 0",
+        "N": "the live neighbours of cell x",
+        "U": "the eight cells beside x, straight and diagonally",
+        "t": "the generation",
+        "v": "a spaceship's speed",
+        "d": "how far it has moved when it is itself again",
+        "p": "its period",
+        "c": "the speed of light, a cell a generation",
+        "vG": "the glider's speed",
+        "Nt": "the live cells",
+        "Z": "the states of the field on the torus",
+        "WH": "the field's width and height",
+        "rho": "the share of the field alive",
+        "rhostar": "the share a soup settles at on a large torus",
+        "sigma": "the field shifted i cells to the right and j down",
+        "ij": "the shift to the right and down",
+        "t0": "the generation from which the count repeats",
+        "g": "the generation reached",
+        "unit_speed": "cells/generation",
+        "unit_cells": "cells",
+        "unit_generations": "generations"
+      }
+    },
+    "checks": {
+      "cases": {
+        "conway": {
+          "glider": {
+            "title": "The glider: c/4",
+            "setting": "The glider on the open plane.",
+            "reads": "Gardner: after two moves the glider is mirrored, after two more it has righted itself and moved one cell diagonally down and to the right; replicating itself in four moves one cell further, it glides at a fourth the speed of light, the speed of a chess king.",
+            "why": "Checks the page's rule and its search for repeats: the glider equal to itself four generations later, one cell further, 1/4 = 0.25 of a cell a generation."
+          },
+          "rpentomino": {
+            "title": "R-pentomino: settled after 1103",
+            "setting": "The R-pentomino on the open plane, the page's start.",
+            "reads": "English Wikipedia: the R-pentomino takes 1103 generations to stabilise, by which time it has 116 cells and has sent off six gliders, the first spaceships ever found. Gardner in 1970: its fate still unknown after 460 moves.",
+            "why": "Checks the page's whole stepping over 1103 generations and its rule for settled against the source's number: from 1103 on the count stays at 116."
+          },
+          "pi": {
+            "title": "Pi: settled after 173",
+            "setting": "The pi heptomino on the open plane.",
+            "reads": "Gardner: move the H's centre counter up one cell to make an arch, pi, and the change is drastic; not until after 173 moves has it settled down to five blinkers, six blocks and two ponds.",
+            "why": "Checks the search for repeats on a long history: from generation 173 a cycle of period 2, 5·3 + 6·4 + 2·8 = 55 cells."
+          },
+          "pulsar": {
+            "title": "The pulsar: after 32",
+            "setting": "The pulsar's seed on the open plane: a row of five with a cell under each end.",
+            "reads": "Gardner: the pulsar CP 48-56-72 is an oscillator of period 3 with 48, 56 and 72 counters; it is generated in 32 moves by a heptomino, a row of five counters with one below each end.",
+            "why": "Checks the page's stepping and its search for repeats: from generation 32 the pattern repeats every 3, with 48, 56 and 72 cells."
+          },
+          "gun": {
+            "title": "The glider gun: one every 30",
+            "setting": "Gosper's glider gun on the open plane.",
+            "reads": "English Wikipedia: the Gosper glider gun produces its first glider in the 15th generation and another every 30th generation from then on; Gardner: the glider has five counters.",
+            "why": "Checks how the page tells growth: its count grows by five, one glider, every 30 generations."
+          },
+          "soup": {
+            "title": "A soup on the torus: 0.02872",
+            "setting": "The page's soup on the torus: 30 % alive, seed 1970.",
+            "reads": "Cornu and Hilhorst, soups of density 0.3 on L×L tori with their edges joined: the quiescent density, extrapolated to an infinite torus, is ρ* = 0.02872 ± 0.00001; for starting densities from about 0.15 to 0.75 it is the same.",
+            "why": "Checks the page's soup on its smaller torus against the large tori's density: a single soup, so the allowance is wide, a half; twenty soups on this torus spread by 17 % about 0.0296, and this one lies 0.07 % from the source by chance."
+          }
+        }
+      },
+      "symbols": {
+        "conway_v": "the glider's speed, cells a generation",
+        "conway_d": "the cells it has moved when it is itself again",
+        "conway_p": "the generations until it is itself again",
+        "conway_c": "the speed of light, a cell a generation",
+        "conway_N": "the live cells",
+        "conway_t": "the generation",
+        "conway_t0": "the generation from which it is settled",
+        "conway_P": "the pattern, its live cells",
+        "conway_rho": "the share of the torus alive",
+        "conway_rhostar": "the share on an infinite torus",
+        "conway_WH": "the torus's width and height, cells"
+      }
+    }
+  }
+}

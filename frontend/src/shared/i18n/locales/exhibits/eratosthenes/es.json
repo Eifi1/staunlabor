@@ -1,0 +1,191 @@
+{
+  "experiments": {
+    "eratosthenes": {
+      "at": {
+        "sticks": "Dos varas igual de largas están clavadas en vertical, una muy al norte de la otra. Al mediodía del mismo día se mide la sombra de cada una. Son distintas. Si el suelo bajo las varas es curvo, la diferencia revela cuánto.",
+        "syene": "Así midió Eratóstenes la Tierra hacia 240 a. C., según cuenta Cleomedes. En el solsticio de verano las agujas de los relojes de sol de Siena, la actual Asuán, no daban sombra; en Alejandría la sombra medía una quincuagésima parte de un círculo. Entre ambas hay 5000 estadios, así que la Tierra mide 250 000 estadios de contorno.",
+        "page": "Aquí usted mueve las varas, lee las sombras y calcula el perímetro de la Tierra. Y una tercera vara aclara lo que dos no pueden: si la Tierra es una esfera o un disco bajo un sol cercano."
+      },
+      "view_ball": "La Tierra en sección con rayos de sol paralelos y tres varas; el ángulo entre las dos primeras en el centro de la Tierra está relleno. A la derecha, cada vara de cerca con su sombra.",
+      "view_disc": "Una Tierra plana en sección con un sol cercano sobre tres varas. A la derecha, cada vara de cerca con su sombra, y en la tercera también la que espera el disco.",
+      "view_girth": "El perímetro calculado en una escala de 30 000 a 50 000 km, con el margen que deja la lectura y el valor verdadero.",
+      "view_chart": "La sombra a mediodía de una vara de un metro según la latitud, en la esfera y en el disco.",
+      "scene": {
+        "shadow": "Sombra {{length}}",
+        "expected": "Disco: {{length}}",
+        "sun_height": "a {{height}}",
+        "far_sun": "Esfera, sol muy lejano",
+        "near_sun": "Disco, sol cercano",
+        "n": "N",
+        "s": "S",
+        "girth": "Su perímetro: {{girth}}"
+      },
+      "chart": {
+        "ball": "Esfera",
+        "disc": "Disco",
+        "axis_lat": "latitud",
+        "axis_shadow": "Sombra hacia el norte (cm)",
+        "caption": "La sombra a mediodía de una vara de un metro el día del solsticio de verano de 240 a. C.: línea continua en la esfera, discontinua en el disco bajo un sol a 6 311 km de altura. En Siena y Alejandría (los dos primeros puntos) ambas coinciden; en San Petersburgo (el tercero) ya no."
+      },
+      "play": {
+        "title": "Dos varas a mediodía",
+        "hint": "Arrastre las varas por el globo o ajuste su latitud. Cada una mide un metro. Compare después la esfera con el disco y fíjese en la tercera vara.",
+        "caption_ball": "A la izquierda, la Tierra en sección, con el polo arriba y los rayos del sol lejano paralelos; las varas están dibujadas enormes. A la derecha, cada vara de cerca, de un metro, con su sombra a la misma escala y el norte a la derecha.",
+        "caption_disc": "A la izquierda, una Tierra plana con el norte a la derecha: el sol está donde da a las dos primeras varas exactamente las sombras medidas. Abajo a la derecha, en línea discontinua, la sombra que el disco espera de la tercera vara; encima, la medida.",
+        "caption_girth": "El punto es su perímetro, la banda el margen que deja la lectura, la raya el perímetro por los polos, 40 008 km.",
+        "places": "¿Dónde están las varas?",
+        "place_syene": "Siena y Alejandría",
+        "place_lugano": "Lugano y Hamburgo",
+        "world": "La Tierra es …",
+        "world_ball": "una esfera",
+        "world_disc": "un disco",
+        "measure": "Distancia medida",
+        "measure_north": "justo al norte",
+        "measure_direct": "de lugar a lugar",
+        "measure_stadia": "5000 estadios",
+        "south": "Vara 1, al sur",
+        "south_hint": "Su latitud. Las marcas: Siena, 24,09°, y Lugano, 46,0°.",
+        "north": "Vara 2, al norte",
+        "north_hint": "Su latitud, al menos un grado al norte de la vara 1. Las marcas: Alejandría, 31,2°, y Hamburgo, 53,55°.",
+        "third": "Vara 3",
+        "third_hint": "No cuenta para el perímetro: pone a prueba la esfera frente al disco. Las marcas: Siena, Hamburgo y San Petersburgo.",
+        "sun": "Sol en vertical sobre",
+        "sun_hint": "La latitud sobre la que el sol está en vertical a mediodía ese día: 23,44° en el solsticio de verano, 0° en los equinoccios, −23,44° en diciembre. En 240 a. C. el eje de la Tierra estaba algo más inclinado, 23,73°.",
+        "east": "La vara 2 está más al este en",
+        "east_hint": "La diferencia de longitud geográfica; Alejandría está 3° al oeste de Siena, es decir, −3°. Cada vara se lee en su propio mediodía.",
+        "error": "Error de lectura",
+        "error_hint": "Cuánto puede equivocarse usted en cada sombra. El borde de la sombra es borroso; 5 mm ya es una buena lectura.",
+        "stadion": "Longitud de un estadio",
+        "stadion_hint": "Nadie la conoce con exactitud; las estimaciones van de 150 a 210 m. Las marcas: 157 m y el estadio ático de 185 m.",
+        "shadow1_tile": "Sombra 1",
+        "shadow2_tile": "Sombra 2",
+        "apart_tile": "Ángulo entre ellas",
+        "ground_tile": "Distancia",
+        "girth_tile": "Perímetro terrestre",
+        "low_tile": "Como mínimo",
+        "high_tile": "Como máximo",
+        "no_most": "sin límite: las sombras podrían ser iguales",
+        "true_tile": "Perímetro por los polos",
+        "later_tile": "Mediodía en la vara 2 más tarde en",
+        "blur_tile": "Borde borroso de la sombra 2",
+        "status": {
+          "sum": "Las sombras difieren en {{apart}}°, que caben {{parts}} veces en el círculo. Tantas veces la distancia de {{ground}} km da {{girth}} km.",
+          "short": "Es un {{off}} % de menos.",
+          "over": "Es un {{off}} % de más.",
+          "disc_fails": "Un sol a {{height}} km de altura explica las dos primeras sombras también en un disco. De la tercera vara espera {{disc}} cm y se miden {{ball}} cm. Los errores de lectura explican como mucho {{slack}} cm de diferencia: el disco queda refutado.",
+          "disc_holds": "Un sol a {{height}} km de altura explica las dos primeras sombras también en un disco. De la tercera vara espera {{disc}} cm y se miden {{ball}} cm. Los errores de lectura explican hasta {{slack}} cm de diferencia: aquí no se distinguen la esfera y el disco. Póngala más lejos o lea con más precisión."
+        }
+      },
+      "model": {
+        "intro": "El modelo supone tres cosas que también nombra Cleomedes: ambos lugares están en un mismo meridiano, se conoce la distancia entre ellos y el sol está tan lejos que sus rayos llegan paralelos a todas partes. «Mediodía» es el momento en que el sol está más alto en ese lugar.",
+        "shadow": "A mediodía el sol se aparta del cenit tanto como difieren la latitud del lugar y aquella sobre la que está en vertical. La sombra de una vara vertical delata ese ángulo.",
+        "girth": "Dos varas verticales apuntan ambas al centro de la Tierra. Como los rayos son paralelos, el ángulo allí es la diferencia de los dos ángulos de sombra. Tantas veces como cabe en el círculo, cabe la distancia en el perímetro. El día desaparece de la cuenta: sirve cualquier mediodía soleado.",
+        "numbers": "Los números de Cleomedes: 7,2° son una quincuagésima parte del círculo, 50 × 5000 = 250 000 estadios. Con las latitudes reales son 7,11°, que caben 50,6 veces en el círculo, y 787,7 km hacia el norte: 39 893 km, un 0,3 % menos que el perímetro verdadero por los polos, 40 007,863 km. Lugano y Hamburgo dan 40 041 km cualquier día del año.",
+        "stadion": "Nadie sabe cuánto acertó Eratóstenes, porque se desconoce la longitud de su estadio: 250 000 estadios son 37 500 km con 150 m, 39 250 km con 157 m, 46 250 km con 185 m y 52 500 km con 210 m. El perímetro verdadero pide 160 m.",
+        "wrong": "Dos de sus supuestos no se cumplen del todo. Siena no está en el trópico: en 240 a. C. este se hallaba a 23,73° y una vara de un metro daba en Siena 6 mm de sombra. No importa si se miden ambas sombras. Y Alejandría está 3° al oeste, así que el camino de lugar a lugar mide 843 km; quien calcula con él obtiene 42 706 km, un 6,7 % de más.",
+        "reading": "Si cada sombra se lee solo con una precisión de e, el perímetro queda entre dos valores: en uno la sombra larga se lee demasiado larga y la corta demasiado corta, en el otro al revés.",
+        "reading_numbers": "Con 5 mm, Siena y Alejandría admiten de 36 942 a 43 359 km, un 7 % menos o un 9 % más. Apenas se puede afinar: el sol es un disco de 0,53° y el borde de la sombra de una vara de un metro en Alejandría es borroso en 9 mm. La distancia ayuda: de Siena a Hamburgo queda menos de un 2 %.",
+        "disc_intro": "Dos sombras no demuestran la esfera. En una Tierra plana bajo un sol cercano los rayos se abrirían y darían las mismas dos sombras. Así calculaban los sabios chinos del siglo II a. C. la altura del sol.",
+        "disc": "Para dos sombras cualesquiera hay siempre una altura desde la que un sol cercano las proyecta en suelo plano. Se deduce de dos triángulos rectángulos con el sol en el vértice.",
+        "third": "Decide la tercera vara. En el disco la sombra crece de manera uniforme con la distancia, en la esfera cada vez más deprisa. Las dos solo coinciden en las dos primeras varas.",
+        "disc_numbers": "Para Siena y Alejandría el sol cercano estaría a 6 311 km de altura. En San Petersburgo daría 63,7 cm de sombra y la esfera da 73,2 cm. En Hamburgo son 52,4 frente a 57,3 cm, y ahí va muy justo: el disco extrapola a partir de dos sombras que también pueden estar mal leídas. 5 mm en cada vara explican allí ya 42 de los 49 mm de diferencia. Y tendría que subir y bajar con las estaciones: Lugano y Hamburgo piden 5 105 km en junio, 2 637 km en los equinoccios y 505 km en diciembre.",
+        "earth": "Donde la Tierra es más que el modelo: está achatada por los polos; un grado de latitud mide 110,6 km en el ecuador y 111,5 km a 65° norte. Por eso no todos los pares de lugares dan exactamente el mismo perímetro. El aire levanta un poco el sol bajo, y ningún suelo es del todo llano."
+      },
+      "computed": {
+        "system": "Aquí no corre el tiempo: de las latitudes salen las sombras, de las sombras los ángulos y de los ángulos el perímetro. Para que no salga simplemente lo que se metió, la distancia es la real sobre el elipsoide terrestre WGS 84, con el que trabaja también la navegación por satélite.",
+        "arc": "El trozo de meridiano entre dos latitudes: cada trocito mide el radio de curvatura de ese punto por el pequeño ángulo, y la curvatura disminuye hacia el polo.",
+        "solved": "La página calcula la integral con la regla de Simpson en 200 pasos, en el navegador igual que en el cálculo de referencia. De polo a polo y vuelta da 40 007,863 km, como Wikipedia. El camino de lugar a lugar lo toma como círculo máximo en una esfera del mismo perímetro.",
+        "rays": "Los rayos no son del todo paralelos, pues el sol está a solo 149,6 millones de km. Entre Siena y Alejandría eso añade 1,1 segundos de arco al ángulo y quita 1,7 km al perímetro. La página no lo incluye en sus sombras.",
+        "left_out": "Se omite: la refracción de la luz en el aire, que levanta un sol bajo; montañas y varas torcidas; un error en la distancia, que falsea el perímetro en la misma proporción; que el sol se desplace un poco entre los dos mediodías."
+      },
+      "sweet": {
+        "trick": "Una sombra mide un ángulo, y los ángulos se consiguen sin dar la vuelta al mundo. Dos varas miden cuánto se inclina el suelo entre ellas; conocida la distancia, el círculo entero sale de un trozo pequeño. Que el suelo se curve lo dice solo la tercera vara.",
+        "numbers": "Siena, Alejandría y 5 mm de error de lectura: el perímetro con una precisión del 7 al 9 %. Una tercera vara en San Petersburgo: 73,2 cm de sombra en la esfera y 63,7 cm en el disco, 95 mm de diferencia. Los errores de lectura en las tres varas explican como mucho 51 mm: el disco queda refutado."
+      },
+      "symbols": {
+        "z": "ángulo del sol respecto al cenit a mediodía",
+        "phi": "latitud del lugar",
+        "delta": "latitud sobre la que el sol está en vertical ese día",
+        "s": "longitud de la sombra, positiva hacia el norte",
+        "l": "longitud de la vara, aquí 1 m",
+        "U": "perímetro de la Tierra",
+        "D": "distancia entre las varas, justo al norte",
+        "dz": "ángulo entre las varas en el centro de la Tierra",
+        "z12": "ángulo del sol en la vara del sur y en la del norte",
+        "s12": "sombra de la vara del sur y de la del norte",
+        "e": "error de lectura",
+        "H": "altura del sol cercano sobre el disco",
+        "s3": "sombra de la tercera vara",
+        "D13": "distancia de la primera a la tercera vara, positiva hacia el norte",
+        "phi3": "latitud de la tercera vara",
+        "a": "radio del ecuador",
+        "ecc": "excentricidad del meridiano, e² = 0,00669",
+        "f": "achatamiento de la Tierra",
+        "dzp": "ángulo entre las sombras con el sol a su distancia real",
+        "p": "cuánto más bajo se ve el sol desde el suelo que desde el centro de la Tierra",
+        "R": "radio medio del meridiano, 6 367 km",
+        "r": "distancia del sol, 149 597 870,7 km"
+      }
+    },
+    "checks": {
+      "cases": {
+        "eratosthenes": {
+          "cleomedes": {
+            "title": "Cleomedes: 250 000 estadios",
+            "setting": "El sol en vertical sobre la vara 1, la vara 2 7,2° más al norte y 5000 estadios entre ellas.",
+            "reads": "Cleomedes (en la traducción de Heath): Siena y Alejandría están bajo el mismo meridiano, a 5000 estadios, y los rayos del sol son paralelos. El arco de la sombra en Alejandría es una quincuagésima parte de su círculo; la distancia es, pues, una quincuagésima parte del de la Tierra: 250 000 estadios.",
+            "why": "Comprueba el método mismo: la página recupera 7,2° de la sombra de 12,6 cm y halla cincuenta veces la distancia."
+          },
+          "syene": {
+            "title": "Siena, 240 a. C.: 6 mm de sombra",
+            "setting": "Una vara de un metro en Siena al mediodía del solsticio de verano de 240 a. C.",
+            "reads": "Wikipedia: a mediodía el ángulo cenital del sol es la latitud menos su declinación. El eje de la Tierra está hoy inclinado 23,44° y la inclinación disminuye 46,8″ por siglo. Asuán está a 24°05′20″ norte.",
+            "why": "Comprueba la sombra: 24,0889° − 23,7311° = 0,3578°, 6,25 mm a mano y 6,26 mm en la página, que redondea el sol a 23,73°.",
+            "step": "En el solsticio de verano la declinación es igual a la inclinación del eje. 240 a. C. queda 22,39 siglos antes del año 2000, pues no hubo año cero: 23,44° + 22,39 · 46,8″ = 23,73°."
+          },
+          "ground": {
+            "title": "De Lugano a Hamburgo: 839 km al norte",
+            "setting": "Lugano a 46,005°, Hamburgo a 53,55° norte.",
+            "reads": "Wikipedia: en el elipsoide WGS 84 la distancia al ecuador a lo largo del meridiano es una serie de senos de la latitud. Lugano está a 46°00′18″ norte, Hamburgo a 53°33′ norte.",
+            "why": "Comprueba la distancia: la integral de la página frente a la serie impresa, 839 189 m en ambas."
+          },
+          "crow": {
+            "title": "De Siena a Alejandría: 843 km de lugar a lugar",
+            "setting": "Siena y Alejandría, separadas 3° de longitud, con la distancia medida de lugar a lugar.",
+            "reads": "Wikipedia: el ángulo entre dos lugares de una esfera sale del teorema esférico del coseno y la distancia es ese ángulo por el radio; un círculo tan largo como el meridiano tiene un radio de 6 367 449,146 m. Asuán 24°05′20″ N 32°53′59″ E, Alejandría 31°11′51″ N 29°53′33″ E.",
+            "why": "Comprueba el camino equivocado: es un 7 % más largo que los 788 km justo al norte, y en esa medida sale grande el perímetro."
+          },
+          "disc": {
+            "title": "El disco: un sol a 6 316 km de altura",
+            "setting": "El ángulo de 7,2° de Cleomedes, dibujado como Tierra plana.",
+            "reads": "El proyecto europeo eTwinning «Eratosthenes 2024»: en una Tierra plana el sol tendría que estar tan cerca que sus rayos divergieran de forma apreciable. Wikipedia: en el Huainanzi, siglo II a. C., se calcula así la altura del sol, el cálculo de Eratóstenes al revés.",
+            "why": "Comprueba el supuesto contrario: 797,86 km / tan 7,2° = 6 316 km.",
+            "step": "El sol está en vertical sobre la vara 1. El sol, la vara 1 y la vara 2 forman un triángulo rectángulo con la distancia como cateto; el ángulo en el sol es 7,2°, así que la altura es la distancia dividida por tan 7,2°."
+          },
+          "meridian": {
+            "title": "El meridiano entero: 40 007,863 km",
+            "setting": "Cualquiera; el valor figura entre los números como «Perímetro por los polos».",
+            "reads": "Wikipedia: el perímetro polar es de 40 007,863 km, el de una elipse; un círculo igual de largo tiene un radio de 6 367 449,146 m.",
+            "why": "Comprueba el elipsoide y la regla de Simpson: cuatro veces la integral del ecuador al polo da el valor de la fuente, redondeado al metro."
+          }
+        }
+      },
+      "symbols": {
+        "eratosthenes_Us": "perímetro de la Tierra en estadios",
+        "eratosthenes_Ds": "distancia de Siena a Alejandría en estadios",
+        "eratosthenes_s": "longitud de la sombra",
+        "eratosthenes_l": "longitud de la vara, 1 m",
+        "eratosthenes_phi": "latitud",
+        "eratosthenes_eps": "inclinación del eje de la Tierra en 240 a. C.",
+        "eratosthenes_D": "distancia justo al norte",
+        "eratosthenes_m": "distancia al ecuador a lo largo del meridiano",
+        "eratosthenes_d": "camino de lugar a lugar",
+        "eratosthenes_R": "radio de un círculo tan largo como el meridiano",
+        "eratosthenes_dl": "diferencia de longitud geográfica",
+        "eratosthenes_H": "altura del sol cercano",
+        "eratosthenes_z": "ángulo del sol respecto al cenit",
+        "eratosthenes_U": "perímetro de la Tierra por los polos"
+      }
+    }
+  }
+}

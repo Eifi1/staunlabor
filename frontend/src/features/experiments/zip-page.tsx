@@ -7,6 +7,7 @@ import type { ZipRequest } from "@/shared/types/experiments";
 import { Figures, Param, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/zip";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton } from "./play-controls";
@@ -95,6 +96,7 @@ export function ZipPage() {
   return (
     <ExhibitFrame
       exhibit="zip"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.zip.at.slips")}</p>

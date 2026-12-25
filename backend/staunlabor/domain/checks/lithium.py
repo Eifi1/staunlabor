@@ -7,7 +7,7 @@ at which charging ends, against Wikipedia's 3 per cent; and the time of a whole
 charge, against an integral over the level (derived).
 
 The page draws the browser port (``simulate/lithium.ts``), held to this engine
-by ``engine-cases.json``. The expected values are the sources' numbers or their
+by ``simulate/cases``. The expected values are the sources' numbers or their
 formulas worked by another way, never the engine's own functions. The Nobel
 Prize's own pages (nobelprize.org) answered 403 and were not read; the Academy's
 poster on the same prize was.

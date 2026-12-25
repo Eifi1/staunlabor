@@ -8,7 +8,7 @@ The Department of Agriculture's own entry was not read (its page needs scripts);
 those numbers are not used. The bath's 150 litres are the page's own.
 
 There is no time loop: the page draws the browser port (``simulate/foodenergy.ts``), held to this engine by
-``engine-cases.json``.
+``simulate/cases``.
 """
 
 from __future__ import annotations

@@ -3,7 +3,7 @@ Milankovitch's, the upside-down chain's push at the foot against the catenary's
 tension, and the stones' weight against their geometry.
 
 The page draws the browser port (``simulate/arch.ts``), held to this engine by
-``engine-cases.json``, the bisection and the golden section included. What is
+``simulate/cases``, the bisection and the golden section included. What is
 measured here is the engine the port copies: :func:`thrust`, which the page
 calls for its line, "stands" and its figures, and :func:`blocks`, whose weights
 the page adds up.

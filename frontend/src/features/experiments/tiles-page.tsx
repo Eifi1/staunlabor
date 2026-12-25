@@ -9,6 +9,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/tiles";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
@@ -47,6 +48,7 @@ export function TilesPage() {
   return (
     <ExhibitFrame
       exhibit="tiles"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.tiles.at.wall")}</p>

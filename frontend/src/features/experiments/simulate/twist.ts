@@ -1,6 +1,6 @@
 /**
  * The twisting somersault in the browser: the port of the engine's `twisting_somersault.py` (the page `twist`), held
- * to it by `engine-cases.json` (`simulate.test.ts`).
+ * to it by `simulate/cases` (`simulate.test.ts`).
  *
  * A rigid diver whose arms are a disc turning in the body's frontal plane ("The diver with a rotor",
  * arXiv:1510.02978): the swings stepped by Runge and Kutta, between them the tilt stands and the twist runs evenly.

@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "quake": {
+      "at": {
+        "quake": "En un terremoto se rompe un trozo de la corteza terrestre en lo hondo de la roca. Desde allí parten dos ondas a la vez: la onda P, que comprime y estira la roca en su dirección de avance, y la onda S, más lenta, que la sacude de un lado a otro, de través.",
+        "record": "Un sismógrafo registra primero la onda P y después la onda S, más fuerte. Cuanto más lejos está el terremoto, más se retrasa la onda S. Así una estación sabe a qué distancia fue el terremoto, pero no dónde; solo tres estaciones encuentran el lugar.",
+        "page": "Aquí ve tres estaciones de la red suiza. Toque el mapa y allí temblará la tierra: verá correr las ondas, escribir los sismogramas y los círculos encontrar el epicentro."
+      },
+      "view_map": "El mapa de Suiza con tres estaciones, el terremoto, las ondas y los círculos",
+      "view_records": "Los sismogramas de las tres estaciones",
+      "view_trick": "Los tiempos de recorrido de las ondas P y S según la distancia",
+      "stations": {
+        "ZUR": "Zúrich",
+        "DAVOX": "Davos",
+        "SENIN": "Sanetsch"
+      },
+      "play": {
+        "title": "Terremoto, ondas, círculos",
+        "hint": "Toque el mapa: allí tiembla la tierra, y las ondas corren hacia las estaciones cinco veces más rápido que en la realidad. «Terremoto al azar» no revela su lugar hasta que tres círculos lo han encontrado.",
+        "random": "Terremoto al azar",
+        "reading": "Leer el retraso",
+        "exact": "exacto",
+        "seconds": "en segundos enteros",
+        "depth": "Profundidad del terremoto",
+        "depth_hint": "La página toma 8 km. El Servicio Sismológico Suizo encuentra terremotos hasta el límite con el manto, en Suiza hasta 50 km de profundidad. La marca en 33 km es la profundidad de la tabla del USGS.",
+        "magnitude": "Magnitud",
+        "magnitude_hint": "La página toma 4. Una magnitud más hace diez veces mayores las oscilaciones en cada estación.",
+        "vp": "Velocidad de la onda P",
+        "vp_hint": "La corteza superior del modelo IASPEI: 5,80 km/s. El Servicio Sismológico Suizo indica unos 6 a 8 km/s.",
+        "vs": "Velocidad de la onda S",
+        "vs_hint": "La corteza superior del modelo IASPEI: 3,36 km/s. El Servicio Sismológico Suizo indica unos 3 a 4 km/s.",
+        "caption": "Suiza con tres estaciones del Servicio Sismológico Suizo. La estrella es el epicentro, los anillos son las ondas P y S en la superficie, los círculos discontinuos las distancias que las estaciones leen del retraso.",
+        "station_note": "{{km}} km · {{swing}}",
+        "factor_tile": "km por segundo de retraso",
+        "miss_tile": "Encontrado: desvío",
+        "depth_tile": "Encontrado: profundidad",
+        "magnitude_tile": "Magnitud leída",
+        "status": {
+          "waiting": "Las ondas están en camino; ninguna estación ha notado nada todavía.",
+          "p": "{{station}} nota la onda P. La onda S llega más tarde.",
+          "one": "{{station}}: {{lag}} s entre las ondas P y S, es decir, {{km}} km. El terremoto está en algún punto de este círculo.",
+          "two": "Dos círculos se cortan en dos lugares. La tercera estación decide.",
+          "found": "Tres círculos, un lugar: las estaciones encuentran el epicentro, el terremoto a {{depth}} km de profundidad, magnitud {{ml}}.",
+          "read": "Leídos en segundos enteros, los círculos no se encuentran del todo: hallado a {{miss}} km del epicentro y a {{depth}} km de profundidad, magnitud {{ml}}."
+        }
+      },
+      "records": {
+        "caption": "Los tres sismogramas, todos a la misma escala: primero la onda P, después la onda S, más fuerte. A la izquierda, cuánto tarda la onda S tras la onda P, a qué distancia sitúa eso el terremoto y la mayor oscilación. Los trazos están dibujados; dónde empiezan y cuánto crecen está calculado.",
+        "lag": "{{lag}} s → {{km}} km"
+      },
+      "trick": {
+        "caption": "El tiempo de recorrido de las ondas P y S según la distancia desde el hipocentro: dos rectas desde el mismo punto. Las barras son los retrasos en las tres estaciones para el terremoto de la página.",
+        "factor": "1 s de retraso = {{km}} km",
+        "axis_km": "distancia hasta {{far}} km"
+      },
+      "model": {
+        "intro": "Un terremoto empieza en un punto bajo tierra, el hipocentro; el epicentro está justo encima, en la superficie. Desde allí las ondas van en línea recta hasta las estaciones a través de una corteza que es igual en todas partes.",
+        "times": "Los tiempos de recorrido: el camino recto r del hipocentro a la estación, dividido por la velocidad de la onda. d es la distancia en la superficie, h la profundidad.",
+        "speeds": "La página toma la corteza superior del modelo IASPEI de 1991: 5,80 km/s para la onda P, 3,36 km/s para la onda S, 1,73 veces más lenta. El Servicio Sismológico Suizo indica unos 6 a 8 y 3 a 4 km/s.",
+        "lag": "Ninguna estación sabe cuándo ocurrió el terremoto. El retraso de la onda S no lo necesita: crece con el camino y, a la inversa, da el camino.",
+        "lag_numbers": "En cada kilómetro la onda S se retrasa 0,125 s: cada segundo de retraso son 7,99 km. Para el terremoto de la página, 8 km bajo el centro del mapa, son 8,77 s en Zúrich, es decir, 70,1 km, 16,04 s en Davos, 128,1 km, y 10,57 s en el Sanetsch, 84,4 km. Davos es la última estación en recibir la onda S, a los 38,1 s.",
+        "spheres": "Cada estación solo conoce su distancia: el terremoto está en una esfera a su alrededor, en el mapa en un círculo. Dos círculos se cortan en dos lugares; el tercero elige uno de ellos.",
+        "circles_numbers": "Si el terremoto es profundo, cada círculo es algo mayor que la distancia en la superficie, y los círculos se solapan alrededor del epicentro. Si los retrasos se leen solo en segundos enteros, no se encuentran: para el terremoto de la página el lugar hallado queda a 1,7 km, y la profundidad sale 20,5 en vez de 8 km.",
+        "magnitude": "La magnitud local de Richter en la forma del estándar IASPEI: A es la mayor oscilación de un sismógrafo Wood-Anderson, contada sin su amplificación, R la distancia en línea recta. Más lejos la oscilación se hace menor; la magnitud se mantiene.",
+        "magnitude_numbers": "Una magnitud más da oscilaciones diez veces mayores. El terremoto de la página, de magnitud 4, mueve el suelo 8,1 µm en Zúrich y 3,2 µm en Davos; un sismógrafo Wood-Anderson lo escribe amplificado 2080 veces, en Zúrich 16,9 mm. El cero de Richter, 1 µm en el sismograma a 100 km, es 0,998 µm con esta fórmula.",
+        "real": "En realidad la corteza tiene capas: por debajo de 20 km las ondas van más rápido, y a partir de unos 100 km la primera onda P llega por la parte alta del manto. La tabla del USGS (modelo IASPEI, un terremoto a 33 km de profundidad) da 13,5 s de retraso a 111 km, la única capa de la página 14,5 s. El Servicio Sismológico Suizo localiza con muchas estaciones y un modelo de velocidades para Suiza en el que las ondas van más rápido en los Alpes que en los sedimentos de la meseta."
+      },
+      "computed": {
+        "system": "No hay nada que integrar: tiempos de recorrido, retrasos y oscilaciones son fórmulas cerradas, y la página las calcula de nuevo en cada imagen. Los anillos del mapa están donde el camino v·t desde el hipocentro alcanza la superficie, a √((v·t)² − h²) del epicentro.",
+        "chords": "Si se resta la esfera de la primera estación de las otras dos, desaparecen la profundidad y los cuadrados de x e y: dos rectas, las cuerdas comunes de los círculos, que se cortan en el epicentro. Lo que queda de cada esfera por debajo es la profundidad.",
+        "solved": "La página resuelve las dos ecuaciones con la regla de Cramer y toma como profundidad la media de las tres estaciones; si queda menos que nada, el terremoto está en la superficie. Las estaciones están planas en el mapa, extendidas desde una esfera de 6371 km alrededor de 46,8° N y 8,2° E.",
+        "left_out": "Se dejan fuera las capas de la corteza y los caminos curvos de las ondas, montañas y sedimentos, las ondas superficiales tras la onda S, el ruido y las correcciones de cada estación. Los trazos de los sismogramas están dibujados; solo dónde empiezan y cuánto crecen está calculado."
+      },
+      "sweet": {
+        "trick": "El truco: ambas ondas salen en el mismo instante, pero la onda P es 1,73 veces más rápida. Ninguna estación conoce la hora del terremoto, y no importa: la onda S se retrasa lo mismo en cada kilómetro. Así cada segundo entre P y S es una distancia fija, unos 8 km, y tres de esas distancias encuentran el lugar.",
+        "numbers": "En el diagrama las dos rectas de tiempo de recorrido se separan: a 70 km la onda S llega 8,8 s después de la onda P, a 128 km 16,0 s después."
+      },
+      "symbols": {
+        "tPS": "tiempos de recorrido de las ondas P y S",
+        "r": "camino recto del hipocentro a la estación",
+        "vPS": "velocidades de las ondas P y S",
+        "d": "distancia en la superficie, del epicentro a la estación",
+        "h": "profundidad del terremoto",
+        "dt": "retraso de la onda S respecto a la onda P",
+        "xy": "epicentro en el mapa, al este y al norte del centro",
+        "xiyi": "estación i en el mapa",
+        "ri": "distancia que da el retraso en la estación i",
+        "ML": "magnitud local",
+        "A": "mayor oscilación, sin la amplificación del sismógrafo",
+        "R": "distancia en línea recta desde el hipocentro"
+      }
+    },
+    "checks": {
+      "cases": {
+        "quake": {
+          "eight": {
+            "title": "Cada segundo, 8 km: 7,987 km/s",
+            "setting": "El terremoto de la página en la corteza superior del modelo IASPEI: v_P = 5,80 km/s, v_S = 3,36 km/s.",
+            "reads": "Para un terremoto a menos de 200 km, el retraso de la onda S respecto a la onda P en segundos, multiplicado por 8 km/s, da la distancia.",
+            "why": "Comprueba cómo convierte la página el retraso en distancia. A mano: 5,80 · 3,36 / (5,80 − 3,36) = 7,987 km por segundo. La regla práctica tiene una cifra; media unidad, 0,5 de 8, es un 6,25 %."
+          },
+          "straight_down": {
+            "title": "Justo encima de un terremoto a 33 km de profundidad: 4,0 s",
+            "setting": "El terremoto a 33 km de profundidad bajo la estación Lac de Senin (SENIN), en el Sanetsch.",
+            "reads": "La tabla del USGS según el modelo IASPEI da, para un terremoto a 33 km de profundidad medido justo encima, 5,4 s hasta la onda P y 4,0 s de la onda P a la onda S.",
+            "why": "Comprueba los tiempos de recorrido de la página con una tabla publicada. A mano: 33 km · (1/3,36 − 1/5,80) s/km = 4,13 s, un 3,3 % más. El modelo de la tabla es más rápido por debajo de 20 km (6,50 y 3,75 km/s); en los 13 km inferiores eso supone 0,16 s, un 4 %. Se permite un 5 %."
+          },
+          "richter_zero": {
+            "title": "El cero de Richter: 1 µm a 100 km",
+            "setting": "Un terremoto de magnitud 0 en la superficie, 100 km al este de la estación Lac de Senin.",
+            "reads": "Un terremoto de magnitud 0 escribe, a 100 km en un sismógrafo Wood-Anderson, una oscilación máxima de 1 µm.",
+            "why": "Comprueba la fórmula con la que la página calcula oscilaciones y magnitudes. A mano: 10^(0 − 1,11 · 2 − 0,00189 · 100 + 2,09) nm = 0,480 nm, por la amplificación de 2080 del estándar, 0,998 µm. El −2,09 tiene dos decimales; media unidad en el último supone un 1,16 %."
+          },
+          "hundredfold": {
+            "title": "Dos magnitudes más: cien veces la oscilación",
+            "setting": "El terremoto de la página con magnitud 5 en vez de 3.",
+            "reads": "De magnitud 3 a magnitud 5 la amplitud medida de las ondas sísmicas se hace cien veces mayor: cada magnitud entera más la multiplica por diez.",
+            "why": "Comprueba que la página calcula la magnitud como logaritmo decimal de la oscilación: en Zúrich la oscilación con magnitud 5 es cien veces la de magnitud 3."
+          },
+          "three_circles": {
+            "title": "Tres círculos se encuentran en el epicentro: 40 km al oeste",
+            "setting": "Un terremoto en la superficie, 40 km al oeste y 30 km al norte del centro del mapa.",
+            "reads": "El epicentro está donde se cortan tres círculos alrededor de tres estaciones; el radio de cada círculo lo da el retraso de la onda S respecto a la onda P en su estación. Una estación da un círculo, dos dan dos lugares, solo la tercera uno.",
+            "why": "Comprueba cómo encuentra la página el lugar a partir de tres círculos. Los retrasos son 9,59 s en Zúrich, 21,40 s en Davos y 10,46 s en el Sanetsch; multiplicados por 7,987 km/s, los radios; los tres círculos se encuentran, salvo redondeo, 40 km al oeste del centro."
+          },
+          "depth": {
+            "title": "Tres esferas dan la profundidad: 30 km",
+            "setting": "Un terremoto a 30 km de profundidad, 60 km al este y 30 km al sur del centro del mapa.",
+            "reads": "El hipocentro es el lugar del foco del terremoto bajo tierra, con profundidad, longitud y latitud; el epicentro está justo encima, en la superficie.",
+            "why": "Comprueba cómo encuentra la página la profundidad a partir de tres retrasos: los círculos del terremoto son mayores que las distancias en la superficie, y lo que queda de cada esfera bajo el epicentro es la profundidad. La página encuentra 30 km salvo redondeo.",
+            "step": "Ninguna fuente da la profundidad como fórmula. Cada estación está en la superficie, y su retraso da el camino recto r al hipocentro: (x − x_i)² + (y − y_i)² + h² = r_i². Si se resta la ecuación de la primera estación de las otras dos, desaparecen h² y los cuadrados de x e y; dos rectas dan el epicentro, y entonces h = √(r_i² − d_i²)."
+          }
+        }
+      },
+      "symbols": {
+        "quake_d": "distancia del terremoto",
+        "quake_dt": "retraso de la onda S respecto a la onda P",
+        "quake_vP": "velocidad de la onda P",
+        "quake_vS": "velocidad de la onda S",
+        "quake_h": "profundidad del terremoto",
+        "quake_AWA": "oscilación máxima en el sismograma de un sismógrafo Wood-Anderson",
+        "quake_ML": "magnitud local",
+        "quake_R": "distancia en línea recta desde el hipocentro",
+        "quake_A": "oscilación máxima del movimiento del suelo",
+        "quake_xy": "epicentro en el mapa",
+        "quake_xiyi": "estación i en el mapa",
+        "quake_ri": "radio del círculo alrededor de la estación i",
+        "quake_dti": "retraso en la estación i",
+        "quake_di": "distancia del epicentro a la estación i en la superficie"
+      }
+    }
+  }
+}

@@ -1,0 +1,214 @@
+{
+  "experiments": {
+    "hamming": {
+      "at": {
+        "circles": "On a board stand three circles that overlap, and in them seven tiles showing 0 or 1. Four are the message, the other three check bits: each sees to it that its circle holds an even number of 1s.",
+        "flip": "Someone turns a tile over while you look away, as a line flips a bit. The circles that are now odd point to the tile, and it is turned back. With two tiles turned, the circles lead astray.",
+        "history": "At Bell Labs, Richard Hamming was annoyed by relay computers that dropped their work at every error they detected, at night and over weekends. In 1950 he published a code that finds the error itself."
+      },
+      "view_venn": "The seven bits in the three check circles",
+      "view_word": "The word, sent, received and mended",
+      "view_trick": "Which position lies in which circle, as a table",
+      "view_line": "The text, sent, received bare and with Hamming",
+      "view_chart": "The chance four bits arrive right, against the noise",
+      "bit": "Bit at position {{position}} ({{role}}): {{bit}}",
+      "venn": {
+        "even": "Circle {{check}}: even",
+        "odd": "Circle {{check}}: odd",
+        "extra": "all eight: {{parity}}",
+        "even_short": "even",
+        "odd_short": "odd"
+      },
+      "word": {
+        "sent": "sent",
+        "received": "received",
+        "mended": "mended",
+        "names": "Checking number {{binary}} → position {{position}}",
+        "none": "Checking number 000: no position",
+        "refused": "Checking number {{binary}}, all eight even: dropped",
+        "message": "Message {{bits}} {{mark}}",
+        "no_message": "no message",
+        "caption": "The word as a row, over each column its position in decimal and binary: as sent, as received (flipped: outlined red) and as mended (the ring: the position flipped back). Below, the checking number and the message read from positions 3, 5, 6 and 7."
+      },
+      "play": {
+        "title": "Send, flip, mend",
+        "hint": "Tap a bit and it flips, as if the line had garbled it. The circles that turn odd name the position, and the receiver flips it back. Try it with two.",
+        "unflip": "Undo flips",
+        "caption": "The three check circles with the seven positions: the check bits 1, 2 and 4 (tinted), each alone in its circle, the message d₁ to d₄ at positions 3, 5, 6 and 7, where circles overlap. Outlined red: a flipped bit; dashed: an odd circle; the ring: the position the receiver flips back.",
+        "message": "Message (d₁ d₂ d₃ d₄)",
+        "message_bit": "Message bit d{{i}}: {{bit}}",
+        "message_hint": "Tap a bit of the message to change it. Wikipedia works with 1011, Hamming with 1100.",
+        "extra": "Send an eighth bit",
+        "extra_hint": "It makes all eight even. Two flipped bits are then found, but not mended.",
+        "status": {
+          "clean": "Every circle even: the message arrives as it was sent. Tap a bit to flip it.",
+          "mended": "The odd circles spell {{binary}}, so position {{position}}: the receiver flips it back, and the message is right again.",
+          "mended_extra": "Every circle even, but all eight together odd: the eighth bit itself flipped. The message is right.",
+          "unseen": "Flipped: {{flips}}. Yet every circle is even: the error goes unnoticed, and the message arrives wrong.",
+          "wrong": "Flipped: {{flips}}. The circles spell {{binary}}, so position {{position}}: the receiver flips that one, and then {{wrong}} bits are wrong.",
+          "refused": "Flipped: {{flips}}. The circles spell {{binary}}, yet all eight together are even: an even number of errors, at least two. The receiver mends nothing and drops the block."
+        },
+        "flips_tile": "Bits flipped",
+        "syndrome_tile": "Checking number",
+        "syndrome_note": "binary {{binary}}",
+        "wrong_tile": "Wrong after mending",
+        "rate_tile": "Share of message"
+      },
+      "line": {
+        "title": "A text through a noisy line",
+        "hint": "Write a text. It crosses the same line twice: bare, and in Hamming's blocks. More noise flips more bits; “New noise” draws the random numbers anew.",
+        "again": "New noise",
+        "sample": "Hello! An error that gives itself away.",
+        "text": "Text",
+        "text_hint": "Sent as UTF-8, each byte as two blocks of four bits; at most {{most}} bytes.",
+        "noise": "Noise: bits flipped",
+        "noise_hint": "How often the line flips a bit, each on its own. MacKay works with 10 %.",
+        "rows": {
+          "sent": "sent",
+          "bare": "bare",
+          "coded": "with Hamming"
+        },
+        "caption": "The text, one character a cell: as sent, as it arrives bare, and as it arrives with Hamming (7, 4), mended. On red: a character with wrong bytes; “�”: bytes that make no character; “·”: a control character.",
+        "status": "Bare, {{bare}} of {{n}} characters arrive wrong; with Hamming {{coded}}, and the receiver mended {{mended}} blocks.",
+        "status_empty": "Write a text to send it.",
+        "bare_flips_tile": "Flipped, bare",
+        "coded_flips_tile": "Flipped, with Hamming",
+        "of_bits": "of {{bits}} bits",
+        "bare_block_tile": "4 bits right",
+        "coded_block_tile": "Block (7, 4) right"
+      },
+      "chart": {
+        "caption": "The chance that the four bits of a block of the message arrive right, against the noise up to 20 %: bare, in Hamming's blocks of seven bits, and with the eighth bit right or at least found wrong (dashed). The upright line: the noise set.",
+        "bare": "bare",
+        "coded": "Hamming (7, 4)",
+        "extra": "(8, 4): right or found",
+        "axis_noise": "Noise in %",
+        "axis_right": "Right in %"
+      },
+      "trick": {
+        "check": "Circle {{check}}",
+        "odd": "Circle {{check}}: odd",
+        "named": "Position {{position}} = {{binary}}: exactly its circles turn odd",
+        "none": "Flip a bit above: its column shows which circles turn odd.",
+        "caption": "A column for each position, a row for each circle, circle 4 on top: 1 where the circle takes the position. Read from the top, each column is its position's number in binary; no two are alike, none is 000. Framed: the position the checking number above names."
+      },
+      "sweet": {
+        "trick": "The trick: each position lies in a different choice of circles, exactly those of the 1s in its number written in binary. If a bit flips, exactly its circles turn odd, and read from circle 4 to circle 1 they write its number. Seven positions and “nothing flipped” are eight answers, and three checks with yes or no give exactly eight.",
+        "numbers": "Position 5 is 101: circles 4 and 1 turn odd, circle 2 stays even. Position 7 = 111 lies in all three, position 2 = 010 in circle 2 only."
+      },
+      "model": {
+        "intro": "A bit is 0 or 1. A line, a disk or a memory chip now and then flips one. To notice, the sender adds bits that only repeat what the others say.",
+        "parity": "A single check bit, the parity, makes the number of 1s even. One flipped bit makes it odd and is noticed; which bit it was, it does not say. Two flipped bits cancel and go unnoticed.",
+        "checks_intro": "Hamming laid three such checks over groups that overlap, so that each of the seven positions lies in a different choice of them:",
+        "checks": "Positions 1, 2 and 4 hold the check bits, 3, 5, 6 and 7 the message. The check at position c makes even every position whose number has c's bit in binary: 1 takes 1, 3, 5, 7; 2 takes 2, 3, 6, 7; 4 takes 4, 5, 6, 7.",
+        "checks_numbers": "So the message 1011 travels as 0110011, Hamming's symbol 12, 1100, as 0111100. Four bits carry 16 messages; of the 2⁷ = 128 words of seven bits, 16 are sent and 112 mean nothing.",
+        "syndrome": "The receiver counts each circle again: its check gives 1 where it is odd. Written from right to left, the three are a binary number, the checking number: the position of the flipped bit, naught if none flipped.",
+        "syndrome_numbers": "Hamming's own example: symbol 12, 0111100, with the 1 at position 5 changed to 0. Circles 1 and 4 turn odd, circle 2 stays even: 101, five. Each position lies in the circles of the 1s of its number, so one flipped bit makes exactly those odd.",
+        "bound": "k checks give 2ᵏ answers; they must be able to name each of the m + k positions and “none”. So four bits of message need three check bits (8 ≥ 8), and seven bits carry four: four sevenths of the line, 57.1 %, are message.",
+        "bound_numbers": "Eleven bits of message need four check bits, the code (15, 11), 26 bits five, the code (31, 26): the longer the block, the smaller the cost, but the likelier two bits in it flip.",
+        "two": "If two bits flip, at positions i and j, the checking number is i ⊕ j (bit by bit, without carry), a third position, which the receiver now flips: the word arrives with three wrong bits, and so for all 21 pairs. Of the 35 ways to flip three bits, 7 leave every circle even and go unnoticed; of all 127 patterns of one to seven flipped bits, 15 do.",
+        "extra": "Hamming's eighth bit makes all eight even. One flipped bit makes the whole odd, and the checking number names it (naught: the eighth itself). Two flipped bits leave the whole even but the checking number not naught: the receiver knows bits are wrong and mends none.",
+        "extra_numbers": "All 28 pairs among the eight bits are found this way, none mended. For it, four bits now take eight, half the line.",
+        "chance": "On a line that flips each bit with the chance p, independently of the others, a block of seven bits arrives right when none or one flips; four bare bits only when none flips.",
+        "chance_numbers": "At 2 %, as on the page, four bare bits arrive right 92.2 times in a hundred, Hamming's seven 99.2. At MacKay's 10 % it is 65.6 against 85.0, and 6.69 % of the message's bits arrive wrong (MacKay: “about 7%”). At every noise below a half, the seven do better than the four.",
+        "cousins_intro": "Numbers people type carry a check of the same kind, one that finds a mistake but not where it is, like a single parity bit.",
+        "isbn": "The thirteen digits of an ISBN-13, weighted 1 and 3 in turn, add up to a multiple of ten.",
+        "isbn_numbers": "For 978-0-306-40615-? the weighted sum is {{sum}}, the check digit {{digit}}. Every single wrong digit is noticed, but swapping the 6 and the 1 is not: 978-0-306-40165 has the check digit {{swapped}} too.",
+        "iban": "An IBAN, its first four characters moved to the end and each letter written as 10 to 35 (A = 10), is one long number that leaves 1 when divided by 97.",
+        "iban_numbers": "Wikipedia's GB82 WEST 1234 5698 7654 32 leaves {{iban}}; with its last two digits swapped, {{swapped}}: noticed. Where the mistake is, the check does not say."
+      },
+      "computed": {
+        "system": "Nothing is integrated here: the page keeps bits and counts them. The receiver counts each circle with whole numbers; the chances go through every one of the 2⁷ = 128 patterns of flipped bits (2⁸ = 256 with the eighth), each with its chance:",
+        "sum": "The chance of an outcome (right, dropped or wrong) is the sum over the patterns after which the receiver delivers it. The code is linear: what the receiver makes of a pattern does not depend on the message.",
+        "line": "The line: Mulberry32 draws a number between 0 and 1 for each bit sent, and the bit flips where it is below p. Both transmissions take their bits from the same draws; the text goes as UTF-8, each byte as two blocks of four bits.",
+        "left_out": "Left out are errors that come in bursts, bits that are lost rather than flipped, codes that mend two or more errors, and a receiver that asks for the block again."
+      },
+      "symbols": {
+        "c": "check bit (parity)",
+        "di": "bit i of the message",
+        "xor": "exclusive or: 1 ⊕ 1 = 0",
+        "pc": "check bit at position c = 1, 2, 4",
+        "d14": "the four bits of the message, at positions 3, 5, 6, 7",
+        "ri": "bit received at position i",
+        "zc": "check c: 1 where its circle is odd",
+        "s": "checking number: the position of the flipped bit",
+        "and": "bitwise and",
+        "k": "number of check bits",
+        "m": "number of bits of the message",
+        "p8": "eighth bit: the parity of all seven",
+        "p": "chance the line flips a bit",
+        "P": "chance a block of seven bits arrives right",
+        "P0": "chance four bare bits arrive right",
+        "r": "number of flipped bits in the block",
+        "binom": "ways to choose r of 7 bits",
+        "xi": "digit i of the ISBN",
+        "mod": "remainder of the division",
+        "N": "the rearranged IBAN as a number",
+        "A": "the patterns after which an outcome comes",
+        "e": "a pattern of flipped bits",
+        "w": "number of flipped bits in the pattern",
+        "n": "bits a block: 7 or 8"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hamming": {
+          "hamming_1950": {
+            "title": "Hamming's example: position 5",
+            "setting": "Message 1100 (Hamming's symbol 12), position 5 flipped.",
+            "reads": "Hamming takes the symbol 0 1 1 1 1 0 0, decimal value 12, and changes the 1 in the fifth position to a 0. His three parity checks over 1, 3, 5, 7; 2, 3, 6, 7 and 4, 5, 6, 7, written from right to left, give 101, the number 5: the error is in the fifth position.",
+            "why": "Checks how the page forms the checking number. By hand: check 1 fails, check 2 holds, check 3 fails: 101 = 5."
+          },
+          "tables": {
+            "title": "Hamming's tables: 16 of 16 symbols",
+            "setting": "Message 1011, with the eighth bit.",
+            "reads": "Hamming's Table III writes out all sixteen symbols of seven positions, Table IV the eighth column, which makes all eight even. Wikipedia sends 1011 as 0110011.",
+            "why": "Checks how the page packs a message: each of the 16 symbols has all eight bits as in Hamming's tables."
+          },
+          "two_flips": {
+            "title": "Two errors: three wrong bits",
+            "setting": "Message 1011, positions 4 and 5 flipped.",
+            "reads": "With the best decoder, any pattern of two flipped bits leads to a word with three errors (MacKay). Wikipedia flips bits 4 and 5: only one circle turns odd, and the errors cannot be recovered.",
+            "why": "Checks what the page's receiver makes of two errors: for all 21 pairs of the seven positions the word arrives with three wrong bits."
+          },
+          "eighth_bit": {
+            "title": "With the eighth bit: 28 of 28 pairs found",
+            "setting": "Message 1011 with the eighth bit, positions 4 and 5 flipped.",
+            "reads": "Hamming adds a position that makes all the previous ones even. With two errors this last check holds, and the checking number shows some kind of error. Wikipedia: a single error is found and corrected, a double one only found.",
+            "why": "Checks that the page's receiver finds each of the 28 pairs among the eight positions and mends none."
+          },
+          "block_error": {
+            "title": "MacKay's block error at 10 %: 0.150",
+            "setting": "Noise 10 %.",
+            "reads": "A block error happens whenever the noise flips more than one bit of a block of seven; its chance is the sum of the chances of 2, 3, 4, 5, 6 or 7 errors in the block (MacKay).",
+            "why": "Checks the page's chances. By hand: 1 − 0.9⁷ − 7 · 0.1 · 0.9⁶ = 0.1497; the page counts all 128 patterns one by one for it."
+          },
+          "seven_percent": {
+            "title": "MacKay's “about 7%”: 6.69 %",
+            "setting": "Noise 10 %.",
+            "reads": "MacKay sends 10,000 bits with Hamming (7, 4) over a line that flips 10 % of them: about 7 % of the decoded bits are wrong.",
+            "why": "Checks the share of wrong message bits the page works out from all patterns: 6.69 %. MacKay's number is measured on a picture and rounded; half a percentage point is allowed."
+          }
+        }
+      },
+      "symbols": {
+        "hamming_zc": "check c: 1 where its circle is odd",
+        "hamming_ri": "bit received at position i",
+        "hamming_s": "checking number",
+        "hamming_x": "the word sent, positions 1 to 8",
+        "hamming_pc": "check bit at position c",
+        "hamming_di": "bit i of the message",
+        "hamming_p8": "eighth bit: the parity of all seven",
+        "hamming_ij": "the two flipped positions",
+        "hamming_xhat": "the word after mending",
+        "hamming_ei": "the word with a single 1, at position i",
+        "hamming_pB": "chance of a block error",
+        "hamming_f": "chance the line flips a bit",
+        "hamming_r": "number of flipped bits in the block",
+        "hamming_pb": "chance a bit of the message arrives wrong",
+        "hamming_e": "a pattern of flipped bits",
+        "hamming_wd": "wrong bits of the message after mending e"
+      }
+    }
+  }
+}

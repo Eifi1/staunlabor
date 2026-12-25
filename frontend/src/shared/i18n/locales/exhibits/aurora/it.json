@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "aurora": {
+      "at": {
+        "look": "A sinistra c’è un’aurora secondo la quota, da 90 a 400 km. Dall’alto cadono elettroni e fanno brillare l’aria. In basso la cortina è verde, in alto è rossa. I due colori vengono dalla stessa sostanza: singoli atomi di ossigeno.",
+        "why": "Un atomo di ossigeno eccitato non brilla subito. Fino alla luce verde aspetta in media tre quarti di secondo, fino a quella rossa più di due minuti. Se prima un urto gli toglie l’energia, resta buio. Allo stato verde la maggior parte degli urti non fa nulla; quello rosso è molto più sensibile. In basso l’aria è così densa che lo stato rosso non resiste quasi mai fino a brillare. Perciò lì resta solo il verde.",
+        "stop": "Sposti la quota e guardi a destra quanti atomi su cento arrivano a brillare. Poi fermi gli elettroni: quale colore si spegne per primo?"
+      },
+      "view_scene": "Un’aurora secondo la quota, verde in basso e rossa in alto, e accanto cento atomi di ossigeno eccitati per colore, pieni quelli che brillano",
+      "view_chart": "Quanti atomi eccitati su cento brillano secondo la quota: in verde quasi tutti quasi ovunque, in rosso solo molto in alto",
+      "scene": {
+        "height": "Quota {{km}} km",
+        "green": "brillano in verde: {{n}} su 100",
+        "red": "brillano in rosso: {{n}} su 100"
+      },
+      "chart": {
+        "green": "verde",
+        "red": "rosso, la metà da {{km}} km",
+        "axis_share": "su 100 atomi eccitati brillano",
+        "axis_height": "Quota in km",
+        "caption": "A linea continua il verde, tratteggiato il rosso. Il punto sta dove la metà degli atomi rossi brilla prima che un urto le tolga l’energia."
+      },
+      "sweet": {
+        "trick": "Il colore rivela quanta quiete ha avuto un atomo. A 110 km una particella che toglie l’energia allo stato verde arriva in media dopo 30 s. L’atomo ha già brillato da un pezzo. Allo stato rosso la toglie un urto dopo appena 16 millesimi di secondo: su diecimila atomi ne brilla circa uno. A 300 km ci vogliono 167 s, e più della metà brilla in rosso.",
+        "height": "Per il colore conta dunque solo la quota. In questo modello il rosso prevale da 218 km in su, qualunque siano gli elettroni. Il numero dipende da un’ipotesi spiegata più sotto. Gli elettroni decidono a quale quota l’aria brilla: quelli veloci penetrano a fondo e danno luce verde, quelli lenti restano in alto e la danno rossa."
+      },
+      "model": {
+        "intro": "Un atomo eccitato ha due vie d’uscita: brilla, oppure un urto gli toglie l’energia. Vince ciò che accade più spesso.",
+        "share": "La quota P degli atomi che brillano è il tasso di emissione diviso per la somma dei due tassi. Per il verde A vale 1,34 al secondo, per il rosso 0,0075.",
+        "loss": "Le perdite sono, per ogni gas, il numero delle sue particelle per un numero k misurato o calcolato. Al rosso tolgono l’energia soprattutto le molecole di azoto. Al verde nuocciono appena; a lui la tolgono gli atomi e le molecole di ossigeno, e anche loro di rado.",
+        "numbers": "Secondo i tassi del NIST lo stato rosso aspetta 134 s, circa 180 volte più del verde. Altre fonti danno per il rosso 100 o 107 s.",
+        "energy": "Fin dove arrivano gli elettroni lo dice un’approssimazione di Fang e altri (2010): dall’energia E e dalla massa d’aria sopra una quota si ricava quante coppie di ioni vi nascono per chilometro. Più energia, più in basso. Qui gli elettroni da 1 keV danno il verde più brillante a 156 km, quelli da 5 keV a 114 km e quelli da 20 keV a 99 km.",
+        "light": "In rosso brilla l’ossigeno che un elettrone ha eccitato direttamente. Il verde fa un giro più lungo: un elettrone eccita una molecola di azoto, che passa l’energia a un atomo di ossigeno. W è la parte dei casi in cui riesce.",
+        "assumed": "Due ipotesi non hanno una fonte: azoto e ossigeno prendono l’energia secondo la loro parte della massa dell’aria, e a ogni coppia di ioni corrisponde una particella eccitata. Perciò le quote dei colori sono più affidabili della loro luminosità relativa. Che elettroni da 0,2 keV diano qui nove volte più fotoni rossi che verdi vale solo con queste ipotesi.",
+        "edge": "Perché il verde finisce in basso? Un articolo del National Park Service degli Stati Uniti indica gli urti, che sotto i 95 km circa non lasciano più verde. In questo modello a 90 km brillano ancora 70 atomi su 100. Lì mancano soprattutto gli atomi di ossigeno che prendono l’energia dall’azoto: a 90 km riesce solo in 9 casi su 100, a 110 km in 62. Anche Wikipedia dà questa ragione.",
+        "to_terrella": "Perché l’aurora forma anelli attorno ai poli lo mostra",
+        "to_balmer": "Perché ogni elemento ha solo i propri colori lo mostra"
+      },
+      "computed": {
+        "system": "Quando gli elettroni si fermano si svuotano due riserve: l’energia dell’azoto e quella degli atomi di ossigeno verdi. La prima riempie la seconda.",
+        "balance": "N diminuisce con il tasso a. Z riceve ciò che N perde e perde a sua volta con il tasso g.",
+        "solved": "Tanto verde resta dopo il tempo t se prima tutto era in equilibrio. Il rosso ha una sola riserva e cala semplicemente in modo esponenziale. A 114 km dopo 5 s resta meno di un centesimo del verde. A 285 km dopo un minuto resta ancora il 38 % del rosso.",
+        "sources": "L’aria è quella della U.S. Standard Atmosphere del 1976, a 21 quote della sua tabella, unite da rette nel logaritmo. I tassi di emissione vengono dal NIST, le perdite da un articolo di Chiang e altri (2018) e dal modello al computer GLOW. Non abbiamo potuto leggere l’articolo di Fang; i suoi numeri si trovano nel pacchetto software eppaurora. I numeri del giro attraverso l’azoto li danno Whiter e altri (2022) e Llewellyn e altri (1999).",
+        "left_out": "Sono tralasciate la luce blu e rossa dell’azoto, che orla di viola il basso delle aurore forti, e altre sorgenti dei due colori: gli ioni di ossigeno che catturano un elettrone, per esempio, li alimentano entrambi. Inoltre ogni lampo verde lascia un atomo nello stato rosso; non è contato. Gli elettroni veri hanno molte energie insieme, e l’aria sopra i poli non è sempre quella dell’atmosfera standard."
+      },
+      "symbols": {
+        "P": "parte degli atomi eccitati che brillano",
+        "A": "tasso di emissione",
+        "L": "tasso delle perdite per urti",
+        "k": "coefficiente di perdita del gas i",
+        "n": "particelle del gas i in un centimetro cubo",
+        "q": "coppie di ioni per chilometro di quota, per ogni keV dall’alto",
+        "R": "fotoni rossi per chilometro",
+        "G": "fotoni verdi per chilometro",
+        "mO": "parte degli atomi di ossigeno nella massa dell’aria",
+        "mN": "parte dell’azoto nella massa dell’aria",
+        "W": "parte dei casi in cui l’azoto dà la sua energia a un atomo di ossigeno che può brillare in verde",
+        "b": "parte del verde visibile nella luce di questo stato, 0,94",
+        "E": "energia di un elettrone",
+        "y": "massa d’aria sopra la quota, misurata con la portata dell’elettrone (senza unità)",
+        "f": "parte dell’energia che resta a questa profondità, come curva",
+        "rho": "densità dell’aria",
+        "H": "altezza di scala: a questa distanza verso l’alto la pressione è scesa a poco più di un terzo",
+        "eps": "energia per una coppia di ioni, 0,035 keV",
+        "N": "molecole di azoto eccitate la cui energia passerà ancora a un atomo verde",
+        "Z": "atomi di ossigeno nello stato verde",
+        "a": "tasso con cui l’azoto perde la sua energia",
+        "g": "tasso con cui finisce lo stato verde, per luce o per urto",
+        "t": "tempo da quando mancano gli elettroni"
+      },
+      "play": {
+        "title": "Un’aurora da spegnere",
+        "hint": "Porti la quota da 110 a 300 km. Poi fermi gli elettroni e aspetti.",
+        "stop": "Ferma gli elettroni",
+        "again": "Elettroni di nuovo",
+        "beam": "Quali elettroni arrivano",
+        "beams": {
+          "slow": "lenti",
+          "both": "entrambi",
+          "fast": "veloci"
+        },
+        "height": "Quota",
+        "height_hint": "Qui si guarda quanto presto un urto toglie l’energia a un atomo. I segni stanno a 110 e 300 km.",
+        "fast": "Energia dei veloci",
+        "fast_hint": "Con più energia arrivano più in basso. Gli elettroni lenti hanno sempre 0,2 keV. Con «entrambi» ogni tipo porta metà dell’energia.",
+        "off": "Tempo dall’arresto",
+        "off_hint": "A 0 s gli elettroni arrivano ancora. Poi il tempo scorre come su un orologio, fino a 120 s.",
+        "green_peak": "Verde più brillante a",
+        "red_peak": "Rosso più brillante a",
+        "green_wait": "Attesa della luce verde",
+        "red_wait": "Attesa della luce rossa",
+        "warm": "Temperatura dell’aria lì",
+        "pairs": "Coppie di ioni per keV",
+        "caption": "I colori sono brillanti quanto li dà il modello in quel punto; ciò che è debole è rialzato perché si veda il rosso. A destra ogni cerchio è un atomo eccitato.",
+        "status": {
+          "wait": "A {{km}} km un urto toglie l’energia allo stato verde in media dopo {{green}}, a quello rosso dopo {{red}}. Così arrivano a brillare {{green_share}} degli atomi verdi e {{red_share}} dei rossi.",
+          "off": "{{s}} s dopo l’arresto qui resta della luce verde: {{green}}, della rossa: {{red}}."
+        }
+      }
+    },
+    "checks": {
+      "cases": {
+        "aurora": {
+          "green_wait": {
+            "title": "Attesa del verde: 0,75 s",
+            "setting": "A 400 km di quota, dove quasi nulla disturba.",
+            "reads": "Lo stato che dà il verde dura in media 0,7 s.",
+            "why": "Verifica il tempo di attesa della pagina con uno specialista. La fonte dà una sola cifra, da qui il margine del 7 %."
+          },
+          "red_wait": {
+            "title": "Attesa del rosso: 134 s",
+            "setting": "A 400 km di quota, dove quasi nulla disturba.",
+            "reads": "Cinque transizioni escono dallo stato rosso; il NIST dà il tasso di ognuna.",
+            "why": "Verifica il secondo tempo di attesa. Il National Park Service indica circa 100 s; qui le fonti non concordano.",
+            "step": "I tassi sommati danno 0,007475 al secondo. Uno diviso per la somma è l’attesa media, 133,8 s."
+          },
+          "green_hit": {
+            "title": "A 100 km: energia persa dopo 9,03 s",
+            "setting": "A 100 km di quota, una riga dell’atmosfera standard.",
+            "reads": "Il numero di particelle viene dalla tabella, i coefficienti di perdita dal modello GLOW.",
+            "why": "Verifica perché il verde è possibile in basso: di solito brilla prima che un urto gli tolga l’energia.",
+            "step": "A 195,08 K sono 4,298·10¹¹ · 2·10⁻¹⁴ = 0,0086 al secondo per gli atomi e 2,151·10¹² · 4,75·10⁻¹⁴ = 0,1021 per le molecole. Uno diviso per la somma dà 9,03 s."
+          },
+          "red_hit": {
+            "title": "A 250 km: energia persa dopo 47,6 s",
+            "setting": "A 250 km di quota, una riga dell’atmosfera standard.",
+            "reads": "Il numero di particelle viene dalla tabella, i coefficienti di perdita da un articolo del 2018.",
+            "why": "Verifica perché il rosso ha bisogno di quota: anche qui un urto toglie spesso l’energia prima della luce.",
+            "step": "A 941,3 K sono 0,01082 al secondo per l’azoto, 0,00077 per le molecole di ossigeno e 0,00941 per gli atomi di ossigeno. Uno diviso per la somma dà 47,6 s."
+          },
+          "warm": {
+            "title": "A 200 km: 854,56 K",
+            "setting": "A 200 km di quota.",
+            "reads": "La temperatura che la tabella I dell’atmosfera standard stampa per 200 km.",
+            "why": "Dalla temperatura dipendono le perdite e la profondità degli elettroni."
+          },
+          "pairs": {
+            "title": "28,6 coppie di ioni per keV",
+            "setting": "Solo elettroni veloci, 5 keV.",
+            "reads": "Un elettrone cede 35 eV per ogni coppia di ioni, quindi 1000/35 per ogni keV.",
+            "why": "Verifica che la pagina distribuisca tutta l’energia nell’aria. La curva è un’approssimazione e coglie il valore entro mezzo punto percentuale."
+          }
+        }
+      },
+      "symbols": {
+        "aurora_tau": "attesa media fino alla luce",
+        "aurora_A": "tasso di emissione, tutte le righe insieme",
+        "aurora_t": "tempo finché un urto toglie l’energia, in media",
+        "aurora_k": "coefficiente di perdita del gas in questione",
+        "aurora_n": "particelle in un centimetro cubo",
+        "aurora_T": "temperatura dell’aria",
+        "aurora_Tinf": "temperatura in cima, 1000 K",
+        "aurora_T10": "temperatura a 120 km, 360 K",
+        "aurora_lambda": "ripidità della salita, 0,01875",
+        "aurora_xi": "quota sopra 120 km, corretta per la gravità che diminuisce",
+        "aurora_Z": "quota",
+        "aurora_r0": "raggio terrestre dell’atmosfera standard, 6356,766 km",
+        "aurora_N": "coppie di ioni per keV",
+        "aurora_E": "energia dall’alto",
+        "aurora_eps": "energia per una coppia di ioni"
+      }
+    }
+  }
+}

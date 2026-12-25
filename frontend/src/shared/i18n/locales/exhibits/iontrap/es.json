@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "iontrap": {
+      "at": {
+        "trap": "Entre cuatro varillas de metal flota un solo átomo cargado, un ion, en el vacío. Nada lo toca. Un láser lo hace brillar y una cámara sensible lo muestra como un punto de luz.",
+        "field": "Lo sujeta un campo eléctrico. Uno quieto no puede: si en una dirección empuja el ion hacia el centro, en la otra tira de él hacia fuera. Por eso se invierte el campo, muchos millones de veces por segundo.",
+        "you": "Aquí usted detiene el campo o lo deja alternar, y elige el ion, la tensión y la frecuencia. Con los valores iniciales todo va 23,5 millones de veces más lento que en la realidad."
+      },
+      "view_scene": "Un ion como bola sobre una silla de montar que se vuelca arriba y abajo, y debajo su camino entre cuatro varillas",
+      "view_chart": "El camino del ion en el tiempo en las dos direcciones, entre las varillas",
+      "view_edge": "El número q de los tres iones con esta tensión y frecuencia, y el límite hasta el que el campo sujeta",
+      "view_trick": "Dos ciclos del campo: arriba el temblor del ion, abajo el empuje hacia dentro y hacia fuera",
+      "scene": {
+        "energy": "Energía del ion en el campo",
+        "rods": "La trampa, vista a lo largo de las varillas"
+      },
+      "chart": {
+        "rod": "varilla",
+        "a": "dirección A",
+        "b": "dirección B",
+        "flips": "{{n}} ciclos",
+        "caption": "El camino del ion tras soltarlo, hacia las varillas A y hacia las varillas B. Las varillas están arriba y abajo; una cruz marca dónde choca el ion."
+      },
+      "lanes": {
+        "caption": "Un solo número, q, decide. Coloreado: hasta dónde sujeta el campo alterno. Con la misma tensión, los iones ligeros tienen un q mayor que los pesados; una flecha significa: aún más a la derecha."
+      },
+      "trick": {
+        "farther": "más afuera",
+        "nearer": "más adentro",
+        "inwards": "empuje hacia dentro: {{times}} veces",
+        "outwards": "hacia fuera: {{times}} veces",
+        "caption": "Dos ciclos del campo con los valores iniciales, en primera aproximación. Arriba: dónde está el ion. Abajo: con qué fuerza empuja allí el campo, comparado con un ion que no tiembla."
+      },
+      "play": {
+        "title": "Soltar un ion",
+        "hint": "Detenga el campo: el ion se escapa. Déjelo alternar de nuevo y suba la tensión hasta que el ion se pierda de todos modos.",
+        "let_go": "Soltar",
+        "caption": "Arriba, la energía del ion como silla de montar: el campo tira de él cuesta abajo. La altura no es una altura en el espacio. Se suelta a unos 0,2 mm del centro para que se vea el camino; un ion enfriado con luz láser se mueve mucho menos.",
+        "field": "El campo",
+        "fields": {
+          "still": "quieto",
+          "flip": "alterna"
+        },
+        "ion": "El ion",
+        "ions": {
+          "magnesium": "Magnesio",
+          "calcium": "Calcio",
+          "barium": "Bario"
+        },
+        "volts": "Tensión",
+        "volts_hint": "El valor máximo de la tensión alterna entre los dos pares de varillas. La marca, 1600 V, es nuestra elección para la trampa de Innsbruck.",
+        "mhz": "Frecuencia",
+        "mhz_hint": "Cuántos millones de veces por segundo va y vuelve el campo. La marca, 23,5 MHz, es la frecuencia de la trampa de Innsbruck.",
+        "q": "Número q (sujeta por debajo de 0,908)",
+        "edge": "Sujeta por debajo de",
+        "swing": "Vaivén lento",
+        "swing_note": "fórmula simple: {{simple}} MHz",
+        "depth": "Sujeción hasta la varilla, unos",
+        "pair": "Dos iones juntos",
+        "pair_note": "sujetos a {{mhz}} MHz a lo largo",
+        "nothing": "nada sujeta",
+        "status": {
+          "still": "El campo está quieto: el ion rueda silla abajo y choca con una varilla a los {{time}} ns.",
+          "held": "El ion queda atrapado: oscila despacio en torno al centro, {{swing}} millones de veces por segundo, y además tiembla al ritmo del campo.",
+          "wide": "Cerca del centro el ion quedaría atrapado. Soltado tan afuera, oscila más ancho que la trampa y choca con una varilla a los {{time}} ns.",
+          "lost": "Perdido: con q = {{q}} el campo alterno no sujeta este ion. Choca con una varilla a los {{time}} ns."
+        }
+      },
+      "model": {
+        "intro": "El ion es aquí un átomo al que le falta un electrón: lleva una carga elemental positiva. El modelo lo sigue de través a las varillas, en dos direcciones; a lo largo de ellas, en una trampa real, lo sujetan dos puntas con tensión constante.",
+        "saddle": "La energía eléctrica del ion entre las varillas: una silla de montar, cuesta arriba hacia un par de varillas y cuesta abajo hacia el otro. El coseno la vuelca al ritmo de la tensión.",
+        "still": "Por qué nunca funciona sin alternar: en el espacio vacío, las curvaturas de la energía eléctrica en las tres direcciones siempre se anulan. Si en una dirección va cuesta arriba, en otra va cuesta abajo; no hay ninguna hondonada (teorema de Earnshaw). A 1600 V, el ion de calcio de esta página choca con una varilla a los 36 ns.",
+        "motion": "Masa por aceleración igual a fuerza, para cada dirección por separado. Las dos ecuaciones solo se distinguen en el signo: lo que en x empuja hacia el centro, en y tira hacia fuera, y media oscilación después al revés.",
+        "q": "Si se cuenta el tiempo en ciclos del campo, queda un solo número. Por debajo de 0,908, un ion cerca del centro queda atrapado; por encima se pierde, se suelte como se suelte. Solo mucho más allá de los valores de esta página habría franjas estrechas que vuelven a sujetar.",
+        "q_numbers": "Las medidas de la trampa siguen una de Innsbruck: unos 0,8 mm del centro a las varillas, 23,5 MHz, calcio-40. Con 1600 V, q = 0,554, y el ion se pierde a partir de 2624 V. La fuente solo dice algunos kilovoltios de pico a pico. Hemos elegido los 1600 V para que el ion oscile cerca de los 5,0 MHz observados allí: en el modelo, a 4,94. Por tanto, esto no confirma el modelo.",
+        "mass": "Cuanto más ligero el ion, mayor q. A 23,5 MHz el magnesio se pierde ya desde 1575 V, el bario solo desde 9055 V. Así se separan los átomos por su masa; un pariente de esta trampa es un espectrómetro de masas muy extendido. Y también sirve para cosas más grandes: en 1959 flotaron granos de aluminio cargados en una trampa así, a unos 50 Hz.",
+        "bowl": "Mientras q sea pequeño, el campo alterno actúa en promedio como un cuenco redondo. El ion oscila en él con la frecuencia angular ω; D es la altura a la que llega el cuenco en las varillas. Esa altura está deducida aquí.",
+        "bowl_numbers": "Con los valores iniciales, la fórmula simple da 4,60 MHz en vez de 4,94: q ya es algo grande para ella. El cuenco tiene unos 111 eV de hondo (una carga elemental gana 1 eV al recorrer 1 V). Un átomo a temperatura ambiente trae de media solo 0,04 eV de energía cinética.",
+        "pair": "Dos iones en la misma trampa se repelen y quedan en reposo donde la trampa los aprieta con la misma fuerza.",
+        "pair_numbers": "Con 1,2 MHz a lo largo de las varillas, en el calcio son 5,0 µm. En Innsbruck los iones estaban así de separados, lo bastante para que un rayo láser diera en cada uno por separado.",
+        "disc": "En su conferencia Nobel de 1989, Wolfgang Paul mostró la idea con una bola de acero sobre un disco en forma de silla de montar que giraba. Es parecido, pero no lo mismo: en la trampa la silla no gira, se vuelca, y eso lo rige otra ecuación.",
+        "uses": "Por la trampa de iones, Hans Dehmelt y Wolfgang Paul recibieron en 1989 una mitad del Premio Nobel de Física; Norman Ramsey, la otra. Hoy los iones atrapados sirven de relojes muy exactos y de piezas de ordenadores cuánticos."
+      },
+      "computed": {
+        "system": "Cada una de las dos direcciones es una ecuación diferencial de segundo orden, es decir, dos números: posición y velocidad. Su coeficiente varía al ritmo del campo; es la ecuación de Mathieu.",
+        "matrix": "Como la ecuación es lineal, cada ciclo del campo hace lo mismo con la posición y la velocidad: las multiplica por una matriz M. Si la suma de su diagonal es menor que 2 en valor absoluto, sus valores propios están en el círculo unidad y nada crece.",
+        "solved": "La página calcula el camino con el método clásico de Runge-Kutta, 100 pasos por ciclo, durante 24 ciclos o hasta la varilla. Para M calcula un ciclo en 400 pasos desde los inicios (1, 0) y (0, 1). El límite q = 0,908 se halló por bisección; de M sale también el vaivén lento.",
+        "left_out": "Se omiten las puntas al final de las varillas, cuyo campo empuja el ion un poco hacia fuera; la forma real de las varillas; los campos parásitos que desplazan el ion del centro; el láser que lo enfría y lo hace brillar; y la mecánica cuántica, que rige un ion enfriado casi hasta el reposo."
+      },
+      "sweet": {
+        "trick": "El campo empuja el ion hacia dentro tanto tiempo como hacia fuera, y se diría que se anula. Pero más afuera el campo es más fuerte, y el ion tiembla a su ritmo. Cuando el campo empuja hacia dentro, el ion está justo más afuera; cuando empuja hacia fuera, está más adentro. Por eso gana cada vez el empuje hacia dentro.",
+        "numbers": "Con los valores iniciales, el empuje hacia dentro es, en su momento más fuerte, 1,28 veces el que sentiría un ion que no tiembla; el de fuera, solo 0,72 veces: en primera aproximación, válida para q pequeño.",
+        "limit": "En exceso hace daño: con más tensión el ion tiembla más, y desde q = 0,908 sus oscilaciones crecen en vez de quedarse pequeñas. Entonces ayuda bajar la tensión o alternar más deprisa.",
+        "kapitza": "Un pariente cercano de este truco mantiene derecha una varilla en el módulo «El péndulo que se sostiene boca abajo»."
+      },
+      "symbols": {
+        "W": "energía eléctrica del ion",
+        "e": "carga elemental, la carga del ion",
+        "V0": "valor máximo de la tensión entre los pares de varillas",
+        "r0": "distancia del centro a las varillas",
+        "Omega": "frecuencia angular del campo, 2π por su frecuencia",
+        "t": "tiempo",
+        "xy": "posición del ion desde el centro, hacia los dos pares de varillas",
+        "m": "masa del ion",
+        "acc": "aceleración en las dos direcciones",
+        "q": "el número que decide",
+        "omega": "frecuencia angular del vaivén lento",
+        "D": "altura del cuenco en las varillas, como tensión",
+        "d": "distancia entre dos iones en reposo",
+        "eps0": "constante eléctrica",
+        "omegaz": "frecuencia angular del vaivén a lo largo de las varillas",
+        "M": "matriz de un ciclo",
+        "state": "posición y velocidad, antes y después de un ciclo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "iontrap": {
+          "edge": {
+            "title": "El calcio se pierde desde 2624 V",
+            "setting": "Calcio-40 a 23,5 MHz, 0,8 mm del centro a las varillas, la tensión justo por debajo del límite.",
+            "reads": "Sin tensión continua, la zona en que la ecuación de Mathieu queda acotada termina donde b₁(q) se anula. La fuente da b₁ como serie hasta q⁸.",
+            "why": "Comprueba el límite a partir del cual se pierde el ion. A mano: b₁(q) = 0 en q = 0,90805, lo que para el calcio a 23,5 MHz son 2623,9 V.",
+            "step": "Para a = 0 la zona estable empieza en q = 0 y acaba en la curva a = b₁(q). Su cero, puesto en q = 2eV₀/(m·r₀²·Ω²) y despejando V₀, da la tensión."
+          },
+          "swing": {
+            "title": "El vaivén lento: 4,94 MHz",
+            "setting": "Los valores iniciales: calcio-40, 1600 V, 23,5 MHz.",
+            "reads": "La fracción continua de la fuente liga a y q con el exponente ν de la ecuación de Mathieu. Con a = 0 y q = 0,5537, ν = 0,42013; el ion oscila ν/2 veces por ciclo del campo.",
+            "why": "Comprueba el ciclo calculado paso a paso con la fracción continua. A mano: 0,42013 · 23,5 MHz/2 = 4,9366 MHz. En la trampa de Innsbruck se observaron 5,0 MHz, con una tensión que la fuente no da exacta. Nuestros 1600 V están elegidos para que el vaivén se acerque a ese valor; por tanto, esto no confirma el modelo."
+          },
+          "simple": {
+            "title": "Bario: 1,33 MHz con la fórmula simple",
+            "setting": "Bario-138 a 1600 V y 23,5 MHz, q = 0,16.",
+            "reads": "Si se deja aparte el temblor, el ion se mueve como si estuviera en un cuenco, con la frecuencia angular eV₀/(√2·Ω·m·r₀²).",
+            "why": "Comprueba que con q pequeño el campo alterno actúa como un cuenco. A mano 1,3331 MHz; la página calcula exacto y tiene 1,3399, medio por ciento más: es el término siguiente, 3q²/16."
+          },
+          "depth": {
+            "title": "El cuenco tiene 111 eV de hondo",
+            "setting": "Los valores iniciales: calcio-40, 1600 V, 23,5 MHz.",
+            "reads": "El cuenco tiene la energía ½·m·ω²·(x² + y²) con ω = eV₀/(√2·Ω·m·r₀²). Para su trampa redonda, Paul da la profundidad (q/8)·V.",
+            "why": "Comprueba con qué firmeza está sujeto el ion. A mano: ½·m·ω²·r₀² = 110,74 eV, lo mismo que q·V₀/8.",
+            "step": "En la varilla x = r₀ e y = 0. Con el ω de la fuente, ½·m·ω²·r₀² se vuelve e²V₀²/(4·m·Ω²·r₀²), y eso es e·q·V₀/8."
+          },
+          "pair": {
+            "title": "Dos iones, a 5 µm uno del otro",
+            "setting": "Dos iones de calcio juntos, sujetos a 1,2 MHz a lo largo de las varillas.",
+            "reads": "En la cadena de Innsbruck los iones estaban a unos 5 µm, con 1,2 MHz a lo largo de las varillas. Para dos iones la distancia es (2·e²/(4πε₀·m·ω²))^(1/3).",
+            "why": "Comprueba la distancia con el valor de un laboratorio. A mano la fórmula da 4,96 µm; la fuente solo tiene una cifra."
+          },
+          "still": {
+            "title": "En un campo quieto: en la varilla a los 36 ns",
+            "setting": "Calcio-40, 1600 V, el campo está quieto.",
+            "reads": "Con tensión constante, la fuerza hacia un par de varillas apunta siempre hacia fuera y crece con la distancia al centro.",
+            "why": "Comprueba el camino calculado por pasos allí donde hay una solución cerrada. A mano: arcosh(1/0,12)/√(eV₀/(m·r₀²)) = 36,17 ns.",
+            "step": "De m·ÿ = (eV₀/r₀²)·y sale ÿ = κ²·y y, soltado desde el reposo, y = y₀·cosh(κt). Con y₀ = 0,12·r₀, y = r₀ cuando cosh(κt) = 1/0,12."
+          }
+        }
+      },
+      "symbols": {
+        "iontrap_q": "el número que decide",
+        "iontrap_V0": "valor máximo de la tensión",
+        "iontrap_m": "masa del ion",
+        "iontrap_r0": "distancia del centro a las varillas",
+        "iontrap_Omega": "frecuencia angular del campo",
+        "iontrap_e": "carga elemental",
+        "iontrap_nu": "exponente de la ecuación de Mathieu",
+        "iontrap_f": "frecuencia del campo",
+        "iontrap_fs": "frecuencia del vaivén lento",
+        "iontrap_D": "profundidad del cuenco",
+        "iontrap_d": "distancia entre los dos iones",
+        "iontrap_eps0": "constante eléctrica",
+        "iontrap_omegaz": "frecuencia angular del vaivén a lo largo de las varillas",
+        "iontrap_t": "tiempo hasta la varilla"
+      }
+    }
+  }
+}

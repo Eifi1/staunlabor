@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "hermann": {
+      "at": {
+        "grid": "Una grande griglia di quadrati neri separati da linee bianche. Lasci scorrere lo sguardo: agli incroci compaiono macchie grigie, tranne che all’incrocio che sta guardando.",
+        "discs": "Su un secondo pannello le linee sono grigie e su ogni incrocio c’è un disco bianco. A ogni salto dello sguardo, nei dischi lampeggiano punti neri che poi scompaiono.",
+        "wavy": "Se le linee sono un po’ ondulate, le macchie e lo scintillio non compaiono più, benché a ogni incrocio si incontrino ancora quattro bracci bianchi."
+      },
+      "view_grid": "La griglia: quadrati neri separati da linee bianche",
+      "view_filtered": "La griglia, filtrata come da cellule con centro e periferia",
+      "play": {
+        "title": "La griglia",
+        "hint": "Lasci scorrere lo sguardo sulla prima immagine. La seconda mostra la stessa griglia come la trasmettono cellule che contano la luce in un centro e sottraggono quella della periferia, con il campo che hanno alla distanza scelta dal punto di fissazione.",
+        "caption_grid": "La griglia, larga 12°; le misure in gradi, come le vede l’occhio",
+        "caption_filtered": "Filtrata: chiara dove l’immagine è più chiara di ciò che la circonda, scura dove è più scura, grigia dove è uguale",
+        "square": "Lato dei quadrati",
+        "square_hint": "Quanto appare largo all’occhio un quadrato nero, in gradi di angolo visivo.",
+        "line": "Larghezza delle linee",
+        "line_hint": "Quanto appare larga all’occhio una linea, in gradi di angolo visivo; al massimo larga quanto un quadrato.",
+        "eccentricity": "Distanza dal punto di fissazione",
+        "eccentricity_hint": "A che distanza dal punto che guarda si trovano le cellule la cui immagine è mostrata e calcolata. Il loro campo cresce verso l’esterno: secondo Spillmann il suo centro misura 4,5′ nel punto di fissazione e 1,7° a 15° da esso.",
+        "discs": "Dischi sugli incroci",
+        "discs_hint": "Dischi bianchi su linee grigie, larghi 1,6 volte una linea: la griglia scintillante.",
+        "wavy": "Linee ondulate",
+        "wavy_hint": "Ogni linea oscilla come un seno da incrocio a incrocio, dell’8 % del periodo di lato; gli incroci restano dove sono.",
+        "wavy_note": "Con linee ondulate non si vedono più macchie (Geier e colleghi, 2008). Il filtro le conserva: qui il modello fallisce.",
+        "discs_note": "I punti neri nei dischi lampeggiano solo quando lo sguardo salta (Schrauf e colleghi, 1997). Un filtro fermo non conosce salti né lampi."
+      },
+      "status": {
+        "darker": "Nel modello l’incrocio è più scuro della linea di {{darkening}}: una macchia grigia.",
+        "brighter": "Nel modello l’incrocio è più chiaro della linea di {{darkening}}: nessuna macchia grigia.",
+        "discs": "Nel modello il disco è più chiaro della linea grigia di {{darkening}}: nessun punto scuro.",
+        "even": "Nel modello incrocio e linea sono quasi ugualmente chiari: nessuna macchia."
+      },
+      "figures": {
+        "centre": "Centro del campo",
+        "line": "Filtro sulla linea",
+        "crossing": "Filtro all’incrocio",
+        "disc": "Filtro nel disco",
+        "darkening": "Incrocio più scuro di"
+      },
+      "chart": {
+        "hint": "Ciò che dà il filtro lungo una linea attraverso tre incroci, per la Sua griglia e la Sua distanza dal punto di fissazione; con linee ondulate il taglio segue la linea.",
+        "place": "Posizione lungo la linea",
+        "response": "Filtro",
+        "crossing": "Incrocio"
+      },
+      "model": {
+        "intro": "Hermann descrisse le macchie grigie nel 1870. La spiegazione abituale risale a Baumgartner: una cellula gangliare della retina conta la luce in un piccolo centro e ne sottrae la luce della periferia intorno. Su un incrocio il bianco cade in quattro bracci della periferia, su una linea solo in due: la cellula viene inibita di più e l’incrocio appare più scuro.",
+        "dog": "Il campo come differenza di due campane di Gauss dello stesso peso, la periferia quattro volte più larga del centro: una superficie uniforme dà zero.",
+        "field": "Il campo cresce con la distanza dal punto di fissazione. Spillmann trovò centri di 4–5′ nel punto di fissazione, di 1,7° a 15° e di 3,4° a 60°; il modello prende 4,5′ e rette nel mezzo. La periferia è quattro volte più larga del centro, come il campo intero di Spillmann, 18′, rispetto al suo centro di 4,5′.",
+        "size": "Fino a 15° il centro cresce in modo uniforme. La sua larghezza è il cerchio su cui la differenza delle campane cambia segno: dentro conta in positivo, fuori in negativo.",
+        "lines": "La parte di una campana attorno a x che cade sulle linee di una direzione: per ogni linea la differenza di due funzioni degli errori.",
+        "closed": "Il nero sono i punti che stanno accanto alle linee sia di traverso sia in altezza. Una campana di Gauss è il prodotto di una campana di traverso e di una in altezza, quindi la sua parte sul nero è il prodotto delle sue parti accanto alle linee. L’immagine filtrata è la parte della periferia sul nero meno quella del centro, esatta in ogni punto.",
+        "lone": "Un incrocio isolato, le linee successive fuori portata: sulla linea conta quanto di ogni campana cade di traverso sul bianco; all’incrocio ogni campana sta accanto al bianco di traverso e in altezza. L’incrocio è più scuro finché b_c + b_s è maggiore di 1: il centro quasi tutto sul bianco, la periferia in buona parte.",
+        "numbers": "Sulla pagina (quadrati di 1,5°, linee di 0,3°, a 2° dal punto di fissazione) il centro misura 17,5′. Il filtro dà 0,518 sulla linea e 0,283 all’incrocio: è più scuro di 0,236. Nel punto di fissazione, con un centro di 4,5′, restano 0,015; il massimo è a 1,5° da esso, 0,245. Un incrocio isolato è più scuro quando la linea è larga 1,2 volte il centro: la regola di Spillmann secondo cui la linea deve corrispondere alla grandezza del centro. Da 4,25°, dove il centro misura 0,54°, 1,8 larghezze di linea, il modello rende gli incroci più chiari delle linee.",
+        "fails": "Dove fallisce: con linee ondulate il filtro dà 0,237 invece di 0,236; conserva le sue macchie, le persone non ne vedono (Geier e colleghi, 2008). Con dischi bianchi su linee grigie legge il disco a 0,524 e la linea a 0,127: il disco è chiaro, e del lampeggiare di punti neri, che arriva solo con i salti dello sguardo (Schrauf e colleghi, 1997), non sa nulla. Il modello spiega una parte: le macchie, il punto di fissazione libero, la larghezza di linea con cui sono più forti. Perché servano linee dritte, non lo spiega."
+      },
+      "symbols": {
+        "K": "peso con cui una cellula conta la luce alla distanza r",
+        "r": "distanza dal centro del campo",
+        "sigma_c": "larghezza della campana interna, il centro",
+        "sigma_s": "larghezza della campana esterna, la periferia",
+        "D_c": "diametro del centro",
+        "E": "distanza dal punto di fissazione, fino a 15°",
+        "k": "periferia su centro: 18′ su 4,5′",
+        "b": "parte di una campana di larghezza σ attorno a x che cade sulle linee di una direzione",
+        "x": "posizione di traverso alle linee, da un incrocio",
+        "i": "numero della linea",
+        "p": "periodo: quadrato e linea",
+        "w": "larghezza di una linea",
+        "sigma": "larghezza di una campana, σ_c o σ_s",
+        "F": "immagine filtrata: positiva più chiara di ciò che la circonda, negativa più scura",
+        "xy": "posizione nella griglia, di traverso e in altezza, da un incrocio",
+        "b_cs": "parti del centro e della periferia sulle linee",
+        "F_LX": "filtro sulla linea, a metà tra due incroci, e all’incrocio",
+        "x_erf": "punto in cui si calcola la funzione degli errori",
+        "n": "numero del termine della serie",
+        "c": "parte di una cella della griglia di calcolo all’interno di un bordo",
+        "d": "di quanto il centro della cella sta fuori dal bordo, negativo dentro",
+        "h_n": "estensione della cella di traverso al bordo",
+        "ell": "parte della cella sulle linee, verticali od orizzontali",
+        "c_lines": "parti della cella sulla linea verticale e su quella orizzontale",
+        "c_d": "parte della cella sul disco",
+        "L": "chiarezza della cella senza dischi: 0 nero, 1 bianco",
+        "L_disc": "chiarezza della cella con dischi: le linee grigie, un quarto del bianco"
+      },
+      "sweet": {
+        "arms": "Quattro bracci invece di due: su un incrocio il bianco occupa quattro bracci della periferia, su una linea due; nel centro ne cade appena di più. La cellula viene inibita di più e l’incrocio appare più scuro.",
+        "gaze": "E perché non dove guarda? Nel punto di fissazione i campi sono minuscoli, il loro centro misura 4,5′. Un campo così in mezzo a un incrocio vede quasi solo bianco, e l’incrocio è appena più scuro della linea. Solo più all’esterno, dove il centro è largo circa quanto una linea, la macchia diventa netta.",
+        "limits": "Se il centro diventa molto più largo delle linee, nel modello l’effetto si inverte: all’incrocio il centro abbraccia due linee invece di una, e l’incrocio diventa più chiaro della linea. Le fonti lette qui non ne dicono nulla; il modello ha una sola grandezza di campo in ogni punto.",
+        "chart_hint": "Di quanto l’incrocio è più scuro della linea nel modello, per ogni distanza dal punto di fissazione e per la Sua griglia.",
+        "eccentricity_axis": "Distanza dal punto di fissazione",
+        "darkening": "Incrocio più scuro di",
+        "now": "Lei"
+      },
+      "computed": {
+        "system": "Nessun passo di tempo e nessuna equazione differenziale: per linee dritte l’immagine filtrata è una formula chiusa di funzioni degli errori. La pagina calcola da sé la funzione degli errori, con una serie di termini positivi, uguale nel browser e nel modello Python; da x = 6 in poi vale 1 a meno di 2·10⁻¹⁷.",
+        "series": "La funzione degli errori come serie di termini positivi: nulla si annulla, e ogni termine segue dal precedente con una moltiplicazione e una divisione.",
+        "raster": "I dischi e le linee ondulate non sono più strisce; per loro non c’è una tale formula. La pagina posa un periodo della griglia su una griglia di calcolo di 128 per 128 celle e la filtra esattamente, cella per cella, con le campane avvolte attorno al periodo, perché la griglia si ripete. Su linee dritte la griglia di calcolo coincide con la formula fino a un millesimo.",
+        "cell": "Ogni cella prende la sua chiarezza dalla distanza del suo centro da ciascun bordo: metà sul bordo, intera dentro, nulla fuori. Dove si incrociano una linea verticale e una orizzontale, ogni punto conta una volta; con i dischi le linee sono grigie, un quarto del bianco.",
+        "left_out": "Tralasciato, e detto: la rettilineità delle linee, che secondo Geier e colleghi è ciò che conta; i salti dello sguardo, senza i quali nulla scintilla; le cellule della corteccia che rispondono a linee e bordi; il fatto che centro, periferia e il loro peso variano da cellula a cellula e che in ogni punto lavorano insieme molte grandezze di campo. I numeri sono quelli di un filtro, non una chiarezza misurata."
+      }
+    },
+    "checks": {
+      "cases": {
+        "hermann": {
+          "gaze": {
+            "title": "Dove guarda: nessuna macchia",
+            "setting": "Quadrati di 1,5°, linee larghe 1°; letto nel punto di fissazione, con un centro di 4,5′.",
+            "reads": "La differenza di due campane di Gauss ha somma nulla e non risponde a una superficie uniforme. Le macchie grigie scompaiono guardando direttamente un incrocio; secondo Spillmann i piccoli campi nel punto di fissazione spiegano perché lì l’illusione per lo più manca.",
+            "why": "Verifica che centro e periferia abbiano lo stesso peso: se uno pesasse troppo, un punto tutto bianco lascerebbe un resto, e ogni linea avrebbe una base falsa.",
+            "step": "Nel punto di fissazione la periferia misura 0,062°; il nero sta a 0,5° dal centro dell’incrocio, 8,1 larghezze della periferia. Fin dove arriva il filtro è tutto bianco: zero sulla linea e all’incrocio, salvo arrotondamenti di 10⁻¹⁵."
+          },
+          "line": {
+            "title": "Su una linea: 0,519",
+            "setting": "Quadrati di 4°, linee di 0,3°, a 2° dal punto di fissazione: le linee successive sono fuori portata del filtro.",
+            "reads": "La probabilità che una grandezza a distribuzione normale stia tra L_a e L_b è ½(erf((L_b − μ)/(√2σ)) − erf((L_a − μ)/(√2σ))); si filtra con la differenza di due campane di Gauss; i campi di Spillmann: centri di 4–5′ nel punto di fissazione e di 1,7° a 15°, il campo intero 18′.",
+            "why": "Verifica l’immagine filtrata stessa, con la funzione degli errori della libreria standard invece della serie della pagina e con i campi calcolati a mano dalle cifre di Spillmann: un fattore √2 sbagliato, le campane scambiate o una grandezza di campo errata sposterebbero il valore.",
+            "step": "A 2° dal punto di fissazione il centro misura 4,5′ + (1,7° − 4,5′)·2/15 = 17,5′, σ_c = 0,06°, σ_s = 0,24°. Lungo la linea ogni campana cade tutta sul bianco, di traverso la sua parte erf(w/(2√2σ)): erf 1,7689 − erf 0,4422 = 0,9876 − 0,4683 = 0,519."
+          },
+          "crossing": {
+            "title": "All’incrocio: più scuro di 0,237",
+            "setting": "Quadrati di 4°, linee di 0,3°, a 2° dal punto di fissazione; letto sulla linea e all’incrocio.",
+            "reads": "Nel centro di un campo i recettori eccitano la cellula gangliare quando c’è più luce, nella periferia la inibiscono; un incrocio è circondato da più chiarezza del centro di una linea e appare più scuro per l’inibizione più forte. Geier e colleghi: è l’ipotesi di Baumgartner, la spiegazione generalmente accettata.",
+            "why": "Verifica come il modello conta i quattro bracci: se contasse due volte il centro dell’incrocio o dimenticasse la periferia, l’oscuramento non tornerebbe.",
+            "step": "La parte di una campana sul nero è (1 − b)² all’incrocio e 1 − b sulla linea; si filtra la parte della periferia sul nero meno quella del centro. Linea meno incrocio: (b_c − b_s)(b_c + b_s − 1) = 0,519 · 0,456 = 0,237."
+          },
+          "fovea": {
+            "title": "Nel punto di fissazione, più scuro con linee di 5,4′",
+            "setting": "Quadrati di 4°, letto nel punto di fissazione; si cerca la larghezza di linea con cui l’incrocio è più scuro.",
+            "reads": "Spillmann: perché l’illusione sia forte, la larghezza delle linee deve corrispondere alla grandezza media dei centri; così si trovarono centri di 4–5′ nel punto di fissazione, il campo intero 18′, e 1,7° a 15°.",
+            "why": "Verifica la forma del filtro rispetto alla regola con cui Spillmann misurò i campi: se la periferia fosse molto più larga o più stretta, o la larghezza del centro presa in altro modo, la linea migliore starebbe lontano da 4,5′.",
+            "step": "Cercata con la sezione aurea tra 0,05° e 0,3°: più scuro a 5,42′, 1,2 volte il centro di 4,5′. È ammesso un quarto: «corrispondere» e «4–5′» non sono cifre esatte."
+          },
+          "wavy": {
+            "title": "Linee ondulate: il filtro conserva le sue macchie",
+            "setting": "La griglia della pagina con linee ondulate; confrontata con linee dritte.",
+            "reads": "Geier e colleghi fecero scomparire del tutto l’illusione con semplici distorsioni delle linee, mentre restano tutte le condizioni dell’ipotesi di Baumgartner: gli stimoli per i campi sono equivalenti a coppie; se l’ipotesi fosse giusta, anche la griglia ondulata mostrerebbe macchie, ma non le mostra.",
+            "why": "Verifica dove il modello fallisce, e che fallisce onestamente: un filtro che perdesse le sue macchie nella griglia ondulata contraddirebbe Geier e colleghi e avrebbe calcolato qualcosa che non è in lui.",
+            "step": "Oscuramento con linee ondulate, sulla griglia di calcolo: 0,237; con linee dritte, dalla formula: 0,236; il rapporto 1,006. È ammesso un decimo, per la griglia di calcolo rispetto alla formula e l’inclinazione delle linee agli incroci."
+          }
+        }
+      },
+      "symbols": {
+        "hermann_F": "immagine filtrata",
+        "hermann_K": "differenza delle due campane di Gauss",
+        "hermann_L": "chiarezza, ovunque uguale: bianco",
+        "hermann_FL": "filtro sulla linea, a metà tra due incroci",
+        "hermann_FX": "filtro all’incrocio",
+        "hermann_w": "larghezza della linea: 0,3°",
+        "hermann_sigma": "larghezze del centro e della periferia a 2° dal punto di fissazione: 0,06° e 0,24°",
+        "hermann_b": "parti del centro e della periferia sulla linea: erf(w/(2√2σ))",
+        "hermann_wstar": "larghezza di linea con cui l’incrocio nel punto di fissazione è più scuro",
+        "hermann_Dc": "diametro del centro nel punto di fissazione secondo Spillmann: 4–5′",
+        "hermann_ratio": "oscuramento con linee ondulate su quello con linee dritte"
+      }
+    }
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "penguins": {
+      "at": {
+        "winter": "Los pingüinos emperador crían en pleno invierno antártico. Los machos llevan el huevo sobre las patas, no comen durante meses y, cuando hace frío, se juntan muy apretados.",
+        "rule": "El que está fuera pasa frío; el que está dentro, calor. Aquí se ve un grupo así desde arriba, con el viento desde la izquierda. En cada turno, el ave que tiene más frío va adonde menos frío hace. No hay más reglas.",
+        "you": "Deje que las aves anden, déjelas quietas o quite el viento, y mire cómo se reparte el frío. Es un modelo, no el comportamiento de animales vivos."
+      },
+      "view_scene": "Los pingüinos desde arriba, el viento desde la izquierda",
+      "view_shares": "Frío por ave comparado con la media",
+      "view_trick": "Frío por ave tras cinco rondas, comparado tres veces",
+      "play": {
+        "title": "Pingüinos al viento",
+        "hint": "El botón de marcha hace andar a un ave tras otra. «Una ronda» calcula de una vez tantos turnos como aves hay.",
+        "round": "Una ronda",
+        "who": "El ave más fría",
+        "moving": "anda",
+        "still": "se queda",
+        "no_wind": "Sin viento",
+        "birds": "Aves",
+        "birds_hint": "Cuanto mayor es el grupo, menor es la parte que está fuera. Un cambio empieza de nuevo.",
+        "wind": "Viento",
+        "wind_hint": "Con qué fuerza se lleva el viento el aire caliente, comparado con lo fácil que este se mezcla con el frío. Un número sin unidad, no una fuerza del viento.",
+        "whim": "Capricho",
+        "whim_hint": "Cuánto se equivoca un ave al comparar. Con 0, cada una nota exactamente lo que pierde.",
+        "caption": "Azul: ha pasado mucho frío hasta ahora; ocre: poco. También el aire caliente está teñido de ocre. El ave con el anillo empezó justo en el centro. La imagen acompaña al grupo, la regla se queda en el suelo.",
+        "coldest": "La que más frío pasa",
+        "coldest_note": "veces el frío medio; la que menos, {{warmest}} veces",
+        "never_out": "Nunca en el borde",
+        "never_out_note": "aves desde el comienzo",
+        "wait": "Hasta que vuelve a andar",
+        "wait_note": "turnos de media; dispersión {{spread}} % de una ronda, por sorteo sería {{chance}} %",
+        "wait_none": "ninguna ha andado aún dos veces",
+        "loss": "Pérdida por ave",
+        "loss_note": "ahora, de lo que perdería una sola con el mismo viento; solo por los lados",
+        "open": "Lados libres",
+        "open_note": "cada una tiene seis; {{edge}} aves están en el borde",
+        "length": "Largo según el viento",
+        "length_note": "{{breadth}} m de través, con diez aves por metro cuadrado",
+        "drift": "Recorrido",
+        "drift_note": "con el viento, desde el comienzo",
+        "peclet": "Número de Péclet",
+        "peclet_note": "viento frente a mezcla, para todo el grupo",
+        "status": {
+          "start": "De {{birds}} aves, {{edge}} están en el borde y pierden calor. Las {{inside}} del centro no pierden nada en este modelo.",
+          "still": "Turno {{turn}}, y nadie se ha movido: a la que más frío pasa le toca {{cold}} veces el frío medio, y a {{inside}} aves, ninguno.",
+          "begun": "Turno {{turn}}: {{inside}} aves no han estado nunca en el borde. A la que más frío pasa le ha tocado hasta ahora {{cold}} veces el frío medio.",
+          "calm": "Turno {{turn}} sin viento: {{inside}} aves no han estado nunca en el borde, mientras una ya ha andado {{most}} veces.",
+          "all": "Turno {{turn}}: todas han estado ya en el borde. Cada una ha andado entre {{fewest}} y {{most}} veces, y a la que más frío pasa le ha tocado {{cold}} veces el frío medio."
+        },
+        "loss_note_calm": "ahora, de lo que perdería una sola; solo por los lados. Con tan poco viento la cifra depende de hasta dónde llega la cuadrícula"
+      },
+      "scene": {
+        "turn": "Turno {{n}}",
+        "wind": "viento desde la izquierda",
+        "calm": "sin viento",
+        "little": "poco frío",
+        "much": "mucho",
+        "metres": "{{n}} m"
+      },
+      "shares": {
+        "caption": "El frío que ha pasado cada ave desde el comienzo. La barra de otro color es del ave con el anillo; la línea discontinua es la media.",
+        "times": "{{n}}×",
+        "axis_cold": "frío comparado con la media",
+        "middle": "empezó en el centro",
+        "edge": "empezó en el borde"
+      },
+      "sweet": {
+        "peel": "La que más frío tiene suele estar delante, al viento. Si se va atrás, su vecina queda delante. Así el viento va quitando el grupo por delante, fila a fila, y por detrás vuelve a crecer. La que está en el centro llega adelante sin dar un paso.",
+        "numbers": "De sesenta aves, en este modelo todas habían estado ya en el borde antes de acabar la primera ronda. Tras cinco rondas, cada una ha andado de cuatro a seis veces, y a la que más frío pasa le ha tocado aún 1,8 veces el frío medio. Si todas se quedan quietas, son 4,5 veces, y a 36 aves no les toca nada.",
+        "calm": "Aquí nadie pretende ser justo; lo hace el viento. Sin él no hay delante ni detrás: andan una y otra vez las mismas del borde, una de ellas 96 veces en cinco rondas, y 32 de las sesenta no salen nunca. Basta una vigésima parte del viento más fuerte de esta página para que a todas les llegue el turno.",
+        "price": "Justo no quiere decir ahorrador. El viento alarga el grupo, y entonces hay más aves en el borde: de media, cada una pierde el 8,4 en vez del 7,5 % de lo que perdería una sola. También los investigadores vieron que sus grupos, en conjunto, no pierden tan poco como podrían."
+      },
+      "trick": {
+        "caption": "Sesenta aves tras cinco rondas, una barra para cada una, de la que más frío ha pasado a la que menos. Línea discontinua: la media de ese grupo.",
+        "still": "Todas quietas",
+        "wind": "Anda la más fría, con viento",
+        "calm": "Anda la más fría, sin viento",
+        "most": "la que más: {{n}} veces la media",
+        "coldest": "la que más frío",
+        "warmest": "la que menos"
+      },
+      "model": {
+        "intro": "El modelo sigue a Aaron Waters, François Blanchette y Arnold Kim, que lo publicaron en 2012. Las aves están como las celdas de un panal, cada una con hasta seis vecinas. El viento rodea el grupo, no lo atraviesa, y se lleva el aire caliente de su borde.",
+        "flow": "Así rodea el viento al grupo: sin rozamiento ni remolinos. Sopla hacia donde φ crece. La ecuación dice que a cada lugar libre llega tanto aire como sale.",
+        "warmth": "Así de caliente está el aire. A la izquierda, el calor que se lleva el viento; a la derecha, lo que se extiende al mezclarse; ambos se equilibran. Con viento fuerte solo queda aire caliente justo detrás del grupo.",
+        "loss": "Lo que pierde un ave: por cada lado libre, cuánto más frío hace allí que junto a ella. En el centro no hay ningún lado libre, así que la pérdida es cero.",
+        "rule": "En cada turno, el ave con la mayor pérdida va al lugar del borde donde perdería menos. Allí debe tener al menos dos vecinas. Después, el viento y el calor se ajustan de nuevo.",
+        "whim": "Ningún ave mide con exactitud. Lo que nota se aparta al azar de la pérdida verdadera, más o menos según su capricho.",
+        "size": "El tamaño ayuda. Al comienzo, cada una de veinte aves pierde de media el 16 % de lo que perdería una sola; cada una de cien, solo el 5 %. Se cuenta solo lo que se pierde por los lados. Un pingüino de verdad pierde calor también hacia arriba y por las patas, y por eso ahorra mucho menos.",
+        "real": "Se ha visto a pingüinos emperador ir por el borde hacia el lado resguardado, y las mediciones en ocho aves de una colonia hallaron que todas tenían más o menos el mismo acceso al calor. Pero en los grupos densos, cada medio minuto o minuto, una ola de pasitos recorre además a todos, incluso con poco viento. Eso mezcla aún más el grupo y no está en el modelo. Si los pingüinos no cuidan también unos de otros, queda abierto.",
+        "to_flock": "Otro orden sin jefe:"
+      },
+      "computed": {
+        "grid": "El viento y el calor se calculan en el mismo panal en el que están las aves, una celda por ave. Así, en cada lugar libre las ecuaciones se convierten en una media.",
+        "mean": "Cada lugar libre está tan caliente como la media de sus seis vecinos. Cuentan más aquellos de los que viene el viento. Junto a un ave T vale 1, muy lejos 0.",
+        "solved": "Estas medias se repiten hasta que ya nada cambia, primero para el viento y luego para el calor. Se hace de nuevo tras cada turno, en el navegador. El trabajo original, en cambio, transforma el contorno del grupo en un círculo.",
+        "compared": "En el original, el grupo se alarga cada vez más con el viento: unas ocho veces más largo que ancho con el número de Péclet que se espera al aire libre, más que en pingüinos vivos. Esta cuadrícula tosca no puede resolver un viento tan fuerte. Llega a un número de Péclet de 21, y por eso el control acaba ahí. Tampoco el capricho vuelve aquí el grupo tan redondo como en el original.",
+        "left_out": "Se deja fuera: las ráfagas y el viento que gira, el calor perdido hacia arriba y por las patas, el esfuerzo de andar, que dentro puede hacer demasiado calor y cuánto dura un turno. Sin viento o con muy poco, la pérdida por ave depende de hasta dónde llega la cuadrícula; ahí es solo orientativa. Los metros valen para diez aves por metro cuadrado; según el original, pueden estar así de juntas."
+      },
+      "symbols": {
+        "phi": "potencial del viento; crece en la dirección del viento",
+        "laplace": "cuánto se aparta un valor de la media de su entorno (laplaciano)",
+        "T": "calor del aire: 1 junto a un ave, 0 muy lejos",
+        "w": "viento frente a mezcla, el control",
+        "nabla": "con qué rapidez cambia algo de un lugar a otro, y hacia dónde",
+        "U": "velocidad del viento",
+        "a": "distancia entre dos aves, 0,34 m",
+        "D": "con qué facilidad se mezclan el aire caliente y el frío",
+        "q": "pérdida de calor del ave i",
+        "O": "los lugares libres junto al ave i",
+        "Tj": "calor en el lugar vecino j",
+        "felt": "lo que nota el ave",
+        "beta": "capricho, el control",
+        "r": "número al azar, nuevo cada vez",
+        "qbar": "pérdida media de las aves del borde",
+        "Ti": "calor en el lugar libre i",
+        "g": "peso del vecino j: 1 por la mezcla, más el viento que viene de él; 1 si es un ave",
+        "phii": "potencial del viento en los dos lugares"
+      }
+    },
+    "checks": {
+      "cases": {
+        "penguins": {
+          "turn": {
+            "title": "Cada una, cada 40 turnos",
+            "setting": "40 aves, viento 2, capricho 0,25, tras 200 turnos.",
+            "reads": "Si el frío se reparte por igual, los autores esperan que cada uno de N pingüinos ande más o menos cada N turnos.",
+            "why": "Comprueba cuánto espera un ave de media hasta que vuelve a andar. En la página son 39,9 turnos: solo cuentan las que ya han andado dos veces, y esas son más bien las esperas cortas."
+          },
+          "chance": {
+            "title": "Por sorteo, la dispersión es 0,987",
+            "setting": "40 aves, antes del primer turno.",
+            "reads": "Para comparar, los autores dan cuánto variarían las esperas si un sorteo decidiera quién anda: 0,987 de una ronda con 40 aves.",
+            "why": "Comprueba el valor de comparación de «Hasta que vuelve a andar» con la cifra de los autores. La página lo muestra redondeado, 99 %."
+          },
+          "sides": {
+            "title": "De 222 lados, 42 están libres",
+            "setting": "37 aves, antes del primer turno: un hexágono.",
+            "reads": "37 es un número hexagonal centrado: un punto en el centro y tres anillos alrededor. Cada ave tiene seis lugares vecinos.",
+            "why": "Comprueba a mano la parte de lados libres.",
+            "step": "El anillo exterior tiene 18 aves. Las seis de las esquinas tienen tres lados libres, las doce de en medio dos: 18 + 24 = 42. Dividido entre 37 · 6 = 222 da el 18,9 %."
+          },
+          "length": {
+            "title": "Siete aves son 2,38 m",
+            "setting": "37 aves, antes del primer turno: un hexágono.",
+            "reads": "Hasta diez aves están en un metro cuadrado, en una cuadrícula hexagonal.",
+            "why": "Comprueba a mano el largo del grupo en metros.",
+            "step": "En la cuadrícula, a cada ave le corresponde la superficie √3/2 · a², con diez por metro cuadrado 0,1 m². Eso da a = 0,340 m. La fila central del hexágono tiene siete aves: 7 · 0,340 m = 2,38 m."
+          },
+          "peclet": {
+            "title": "Número de Péclet de unos 10",
+            "setting": "100 aves, viento 1,9, sin capricho.",
+            "reads": "Los autores refieren el viento al radio L de un grupo redondo con las mismas aves. Su primer ejemplo tiene 100 aves y un número de Péclet de 10.",
+            "why": "Comprueba el paso del viento del control al número de Péclet de los autores.",
+            "step": "100 aves llenan 100 · √3/2 · a² = 86,6 a². Un círculo de esa superficie tiene el radio √(86,6/π) · a = 5,25 a, y 1,9 · 5,25 = 9,98."
+          }
+        }
+      },
+      "symbols": {
+        "penguins_t": "número medio de turnos hasta que la misma ave vuelve a andar",
+        "penguins_N": "número de aves",
+        "penguins_sigma": "dispersión de las esperas, dividida por el número de aves",
+        "penguins_s": "parte de lados libres",
+        "penguins_l": "largo del grupo",
+        "penguins_a": "distancia entre dos aves",
+        "penguins_n": "aves en un metro cuadrado",
+        "penguins_Pe": "número de Péclet",
+        "penguins_U": "velocidad del viento",
+        "penguins_L": "radio de un grupo redondo con las mismas aves",
+        "penguins_D": "con qué facilidad se mezclan el aire caliente y el frío",
+        "penguins_w": "viento, el control"
+      }
+    }
+  }
+}

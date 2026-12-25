@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "forceplate": {
+      "at": {
+        "scale": "Salite su una bilancia a lancetta e piegate in fretta le ginocchia. La lancetta prima scende, anche se non siete diventati più leggeri. Solo quando frenate in basso balza ben oltre il vostro peso.",
+        "you": "Qui una figura salta su una bilancia che segue ogni istante. Decidete voi quanto piega le ginocchia, con quanta forza spinge e quanto morbida è la ricaduta."
+      },
+      "view_scene": "Una figura salta su una bilancia; accanto, il quadrante con la lancetta e il peso come segno",
+      "view_chart": "La lettura della bilancia nel tempo, da fermi in piedi, attraverso il salto, fino a essere di nuovo in piedi",
+      "view_trick": "Tre barre: lo stacco dà quantità di moto, il volo ne toglie il doppio, la ricaduta pareggia",
+      "scene": {
+        "standing": "in piedi",
+        "weight": "peso {{kg}} kg"
+      },
+      "chart": {
+        "reading": "lettura, in multipli del peso",
+        "weight": "peso",
+        "time": "tempo in s",
+        "caption": "1 lasciarsi cadere, 2 trattenersi (si frena solo sopra la linea del peso), 3 spingere, 4 volare, 5 ricadere, 6 rialzarsi. Le aree sotto e sopra la linea del peso sono in totale uguali. Se una fase è troppo breve, il suo numero manca."
+      },
+      "bars": {
+        "push": "stacco",
+        "flight": "volo",
+        "landing": "ricaduta"
+      },
+      "play": {
+        "title": "Saltate",
+        "hint": "Fate saltare la figura e osservate la lancetta poco prima dello stacco. Con il cursore «Istante» potete fermare ogni momento.",
+        "caption": "Altezze, tempi e lettura sono calcolati, le altezze in scala. Il punto è il centro di massa. Come si piegano gli arti è solo disegnato.",
+        "moment": "Istante",
+        "moment_hint": "Secondi da quando la figura inizia a lasciarsi cadere.",
+        "depth": "Profondità del piegamento",
+        "depth_hint": "Di quanto scende il centro di massa prima dello stacco.",
+        "most": "Lettura massima nella spinta",
+        "most_hint": "In multipli del peso. Il modello non verifica se le gambe ce la fanno.",
+        "least": "Lettura minima prima",
+        "least_hint": "In multipli del peso. Più è piccola, più in fretta la figura si lascia cadere.",
+        "give": "Profondità della ricaduta",
+        "give_hint": "Di quanto il centro di massa scende nella ricaduta sotto la sua altezza in piedi.",
+        "lower": "Più basso al contatto",
+        "lower_hint": "Di quanto il centro di massa è più basso che allo stacco quando i piedi ritoccano la bilancia.",
+        "mass": "Massa",
+        "mass_hint": "Cambia i chilogrammi sulla bilancia, non l’altezza del salto.",
+        "height": "Altezza del salto",
+        "height_note": "dallo stacco",
+        "clock": "Altezza dal tempo di volo",
+        "clock_note": "come calcola un cronometro",
+        "flight": "Tempo di volo",
+        "takeoff": "Velocità allo stacco",
+        "contact": "Da fermi allo stacco",
+        "peak": "Lettura massima nella ricaduta",
+        "mean": "Lettura media",
+        "mean_note": "da fermi in piedi a fermi in piedi",
+        "status": {
+          "before": "La figura è ferma e la bilancia segna il suo peso: {{kg}} kg. Avviate il salto.",
+          "sinking": "Meno del peso, fino a {{least}} kg: la figura si lascia cadere e scende sempre più in fretta.",
+          "braking": "Più del peso: le gambe frenano la discesa.",
+          "pushing": "Più del peso, all’inizio {{most}} kg: le gambe spingono la figura verso l’alto.",
+          "last": "Poco prima dello stacco di nuovo meno del peso: la figura sale ancora, ma già rallenta.",
+          "flight": "In aria la bilancia non segna nulla. Il volo dura {{flight}} s e sale di {{height}} cm.",
+          "landing": "La ricaduta: fino a {{landing}} kg mentre le gambe ammortizzano la caduta.",
+          "rise": "La figura si rialza: la bilancia segna prima un po’ più, poi un po’ meno del peso.",
+          "after": "Di nuovo {{kg}} kg. In media, su tutto il salto, la bilancia ha segnato anch’essa {{mean}} kg."
+        }
+      },
+      "sweet": {
+        "answer": "Che cosa segna dunque la bilancia? Mentre ci si piega, meno del peso: chi si lascia cadere preme meno sul suolo. Per la figura iniziale sono per un attimo solo 18 kg invece di 70. Poi frena e spinge, e la bilancia arriva a 196 kg. In aria non segna nulla, nella ricaduta fino a 213 kg in questo modello.",
+        "trick": "Il trucco: quanto la bilancia segna in meno in un momento, lo segna in più in un altro. Prima e dopo il salto la figura è ferma, quindi le due cose devono annullarsi. Solo in volo mancano 378,8 N·s, forza per tempo. Stacco e ricaduta portano 189,4 N·s ciascuno.",
+        "caption": "La quantità di moto della figura iniziale, passo per passo: ciò che danno stacco e ricaduta, il volo lo toglie.",
+        "mean": "Perciò la lettura media su tutto il salto è esattamente il peso. Non dipende dal modello: vale per ogni salto che comincia e finisce fermi in piedi, se la bilancia è abbastanza rapida.",
+        "dip": "Perché scendere così in basso? Perché conta il tratto lungo il quale le gambe spingono. Se la figura scende solo della metà, 13 cm invece di 26, in questo modello sale, a parità di forza, di 23 cm invece di 37. E perché lo slancio, invece di partire fermi, accovacciati? Chi frena la discesa spinge già forte nel punto più basso; da accovacciati la forza deve prima crescere. Secondo Linthorne è un vantaggio; la causa esatta è discussa."
+      },
+      "model": {
+        "intro": "Il modello segue la curva che lo scienziato dello sport Nicholas Linthorne registrò con una pedana di forza. È una bilancia nel pavimento, che qui misurava mille volte al secondo. Tutto avviene in verticale, e ogni altezza è quella del centro di massa.",
+        "reading": "Una bilancia non misura il peso, ma quanto forte la si preme. Se il corpo è accelerato verso il basso, a è negativa e la lettura M è minore della massa. Se è accelerato verso l’alto, è maggiore. In aria a = −g, e non segna nulla.",
+        "area": "Forza per tempo è quantità di moto. L’area che la curva ha raccolto sopra il peso fino a un certo istante, meno l’area sotto, è la massa per la velocità del corpo in quell’istante.",
+        "area_numbers": "Per la figura iniziale allo stacco restano 189 N·s, cioè 2,71 m/s con 70 kg. Negli ultimi 0,02 s la bilancia segna già di nuovo meno del peso. Perciò la figura è più veloce poco prima dello stacco, non nell’istante dello stacco.",
+        "push": "Dal punto più basso le gambe spingono prima con p volte il peso, poi la forza scende a zero allo stacco. Il tratto è fissato: la profondità del piegamento e altri 9 cm fino alla punta dei piedi. Da tratto e forza seguono durata e velocità. La quinta potenza è una scelta nostra, perché la forza cada tanto tardi e ripida quanto in Linthorne.",
+        "push_numbers": "Si sale dunque di più con più forza o più tratto. Con al massimo 2,2 volte il peso invece di 2,8 sono 22 cm invece di 37. Quanto in fretta la figura si lascia prima cadere cambia, in questo modello, solo la durata, perché la forza la regolate voi. Al saltatore di Linthorne un piegamento rapido aiutava: in basso le gambe spingevano più forte.",
+        "flight": "Dalla velocità allo stacco segue l’altezza. Si può anche cronometrare solo il volo, come fanno i tappeti a contatto. È esatto se il corpo ricade disteso come quando si è staccato.",
+        "measured": "Di solito le ginocchia sono già un po’ piegate nella ricaduta. Se allora il centro di massa è 4 cm più basso, il cronometro dà 39,3 cm invece di 37,3. Linthorne indica da 0,5 a 2 cm come errore abituale. Il suo saltatore saliva di 37,5 cm piegandosi prima, e di 3,8 cm in meno partendo accovacciato, senza slancio.",
+        "to_weightless": "Una bilancia che non segna più nulla, senza che nessuno salti:",
+        "to_moon": "Quanto in alto porta un salto sulla Luna:",
+        "to_muscle": "Perché un muscolo non tira insieme in fretta e forte:"
+      },
+      "computed": {
+        "closed": "La curva è fatta di sei pezzi, per i quali velocità e altezza si scrivono in formule chiuse. Voi scegliete lettura minima, massima e profondità; i tempi seguono dal fatto che la figura è ferma nel punto più basso. Un test integra la lettura due volte a piccoli passi, come fece Linthorne con le sue misure, e arriva allo stesso moto.",
+        "dip": "Mentre la figura si lascia cadere, la lettura scende lungo mezza onda di coseno dal peso al valore minimo; poi sale lungo una seconda fino al massimo. La frenata comincia quando supera il peso.",
+        "landing": "La ricaduta è una nostra ipotesi: un arco la cui altezza e durata sono tali che la figura si fermi alla profondità impostata. Poi si rialza in un secondo.",
+        "left_out": "Non sono nel modello: l’urto secco del primo istante di una vera ricaduta, le braccia che oscillano, il moto laterale, l’aria, la lentezza di una bilancia da bagno e se le gambe possano spingere così forte da quella profondità. Le curve reali sono meno lisce e diverse da persona a persona."
+      },
+      "symbols": {
+        "F": "forza tra piedi e bilancia",
+        "m": "massa della figura",
+        "g": "accelerazione di gravità",
+        "a": "accelerazione del centro di massa, positiva verso l’alto",
+        "M": "lettura della bilancia",
+        "t": "tempo; nella formula della spinta, dal punto più basso",
+        "v": "velocità del centro di massa; nella formula dell’altezza, quella allo stacco",
+        "p": "lettura massima divisa per il peso",
+        "T": "durata della spinta",
+        "D": "profondità del piegamento",
+        "H": "altezza sopra la posizione in piedi allo stacco, 0,09 m",
+        "h": "altezza del salto dallo stacco",
+        "hU": "altezza data da un cronometro",
+        "tF": "tempo di volo",
+        "l": "lettura minima divisa per il peso",
+        "s": "tempo nella fase diviso per la sua durata, da 0 a 1",
+        "q": "altezza dell’arco nella ricaduta",
+        "Tg": "durata di tutto il salto, da fermi in piedi a fermi in piedi"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "forceplate_J": "quantità di moto allo stacco",
+        "forceplate_m": "massa della figura",
+        "forceplate_v": "velocità allo stacco",
+        "forceplate_vt": "velocità del centro di massa nella spinta",
+        "forceplate_g": "accelerazione di gravità",
+        "forceplate_t": "tempo di volo",
+        "forceplate_down": "tempo fino al punto più basso",
+        "forceplate_T1": "durata del lasciarsi cadere",
+        "forceplate_T2": "durata del trattenersi, fino al punto più basso",
+        "forceplate_T3": "durata della spinta",
+        "forceplate_dh": "errore del cronometro",
+        "forceplate_h": "altezza del salto",
+        "forceplate_F": "forza tra piedi e bilancia",
+        "forceplate_mean": "lettura media",
+        "forceplate_whole": "durata di tutto il salto"
+      },
+      "cases": {
+        "forceplate": {
+          "impulse": {
+            "setting": "La figura iniziale: 70 kg, 26 cm di profondità, al massimo 2,8 volte il peso.",
+            "title": "Lo stacco dà 188 N·s",
+            "reads": "La quantità di moto allo stacco.",
+            "why": "Confronta con il salto misurato da Linthorne. Profondità, forza e forma della curva sono scelte secondo la sua figura; si verifica che ne segua anche la sua quantità di moto."
+          },
+          "airborne": {
+            "setting": "La figura iniziale: 70 kg, 26 cm di profondità, al massimo 2,8 volte il peso.",
+            "title": "0,553 s in aria",
+            "reads": "Il tempo dallo stacco al contatto.",
+            "why": "Confronta con il tempo di volo misurato dello stesso salto."
+          },
+          "down": {
+            "setting": "La figura iniziale: 70 kg, 26 cm di profondità, al massimo 2,8 volte il peso.",
+            "title": "0,45 s fino al punto più basso",
+            "reads": "Il tempo dal primo cedimento all’arresto in basso.",
+            "why": "Verifica i tempi che il modello trova da sé. Il valore di confronto è letto da una curva stampata, con circa 0,01 s di precisione."
+          },
+          "mean": {
+            "setting": "La figura iniziale: 70 kg, 26 cm di profondità, al massimo 2,8 volte il peso.",
+            "title": "In media il peso: 70 kg",
+            "reads": "La lettura media da fermi in piedi a di nuovo fermi in piedi.",
+            "why": "Verifica la risposta della pagina: le aree sotto i sei pezzi della curva devono dare insieme il peso per la durata.",
+            "step": "Prima e dopo la figura è ferma, e la sua quantità di moto è zero entrambe le volte. Quindi l’integrale di forza meno peso è zero."
+          },
+          "clock": {
+            "title": "Ricaduta 4 cm più in basso: 2 cm di troppo",
+            "setting": "Al contatto il centro di massa è 4 cm più basso che allo stacco.",
+            "reads": "L’altezza dal tempo di volo meno l’altezza del salto.",
+            "why": "Verifica l’errore che la fonte dà per 1–4 cm: da 0,5 a 2 cm."
+          },
+          "work": {
+            "title": "L’altezza dal lavoro: 24,6 cm",
+            "setting": "20 cm di profondità, al massimo 2,5 volte il peso.",
+            "reads": "L’altezza del salto.",
+            "why": "Verifica l’altezza per una seconda via: con forza per spostamento invece di forza per tempo.",
+            "step": "Forza meno peso, per velocità, viene sommata numericamente lungo la spinta di 29 cm. Questo lavoro diviso per il peso è l’altezza."
+          }
+        }
+      }
+    }
+  }
+}

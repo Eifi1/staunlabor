@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "flywheel": {
+      "at": {
+        "train": "A train comes into the stop and brakes. In ordinary brakes all of its energy turns into heat. Half a minute later it sets off again and needs almost the same energy once more.",
+        "wheel": "Here the train brakes with its motors. They then deliver electricity, which spins up a ring beside the track. The ring runs in an airless housing, so that the air does not slow it. When the train leaves, the ring drives a generator and feeds the motors.",
+        "you": "You choose what the ring is made of, how heavy and how large it is, and which train comes. Find a wheel that catches the whole stop."
+      },
+      "view_scene": "Above, the train on the track; below it a bar showing where its energy is right now; on the right the ring in its housing",
+      "view_limit": "The energy per kilogram of ring over the speed of its rim, with where it stands now, the allowed limit and the point where it tears",
+      "view_materials": "One curve for four materials, with a cross on it where a ring of each tears: stainless steel first, carbon fibre last",
+      "scene": {
+        "energy": "The train’s energy: {{n}} MJ",
+        "moving": "in its motion: {{n}} MJ",
+        "wheel": "in the wheel: {{n}} MJ",
+        "brakes": "heat in the brakes: {{n}} MJ",
+        "lost": "lost on the way: {{n}} MJ",
+        "train": "{{v}} km/h, {{m}} t",
+        "turns": "{{n}} rpm"
+      },
+      "chart": {
+        "axis_rim": "Speed of the rim in m/s",
+        "tears": "tears at {{v}} m/s",
+        "limit_caption": "What a kilogram of ring holds, by the speed of its rim. The dot is now, the circle the allowed limit; at the cross the ring tears."
+      },
+      "play": {
+        "title": "Catch the train",
+        "hint": "Let the train brake and see when the wheel is full. Then swap the stainless steel for the same mass of carbon fibre.",
+        "fit": "Make it fit",
+        "material": "The ring is made of",
+        "materials": {
+          "steel": "Stainless steel",
+          "aluminium": "Aluminium",
+          "maraging": "Ultra-strong steel",
+          "carbon": "Carbon fibre"
+        },
+        "caption": "The train brakes, waits briefly and leaves on nothing but what is in the wheel; then the next one comes. In the picture the wheel turns 200 times slower than computed, and the stop is shortened.",
+        "ring": "Mass of the ring",
+        "ring_hint": "Twice as heavy holds twice as much.",
+        "radius": "Radius of the ring",
+        "radius_hint": "For the same mass, a larger ring holds no more. It only turns more slowly.",
+        "tension": "Allowed tension",
+        "tension_hint": "In per cent of the strength. At 100 % the ring tears; the gap before that is the reserve against tearing.",
+        "train": "Mass of the train",
+        "train_hint": "With everyone on board.",
+        "speed": "Speed before braking",
+        "speed_hint": "Twice as fast, the train brings four times the energy.",
+        "train_energy": "The train’s energy",
+        "stored": "Of it in the wheel, at most",
+        "rpm": "Turning speed then",
+        "burst": "The ring tears at",
+        "per_kg": "Per kg until it tears",
+        "needed": "Needed for the whole stop",
+        "length": "Length of the ring",
+        "length_note": "along the axle, wall 1/10 of the radius",
+        "status": {
+          "fits": "The wheel catches the whole stop: it then turns {{rpm}} times a minute, at {{strain}} % of its strength. On that alone the train gets back to {{back}} km/h.",
+          "full": "The wheel is full once it has taken {{taken}} % of the stop. The brakes turn the rest into heat. On the wheel alone the train only gets to {{back}} km/h.",
+          "edge": "No reserve: full, the ring is just about to tear."
+        }
+      },
+      "model": {
+        "intro": "The reckoning is for a thin ring: all of its mass sits at the rim. Hub and spokes have no mass in this model.",
+        "energy": "A spinning ring holds as much energy as the same mass flying straight at the speed of its rim.",
+        "tension": "Every piece of the ring wants to go straight on. Only its two neighbours keep it on the circle, so the whole ring is under pull. This tension grows with the square of the speed.",
+        "tension_numbers": "The radius does not appear in it. A thin ring of stainless steel tears when its rim reaches 251 m/s, whether it is small or large. The small one just turns more often for it.",
+        "per_kg": "Put the two together and the speed drops out. Per kilogram the ring holds half its tension divided by its density. Once the tension equals the strength, it is as full as it can be.",
+        "per_kg_numbers": "Stainless steel stands 505 MPa and weighs 8000 kg a cubic metre: that makes 32 kJ a kilogram. A composite of carbon fibre and resin stands 1240 MPa at 1580 kg a cubic metre: 392 kJ. It is that strong only along the fibres, which is why they are wound round and round.",
+        "shape": "For other shapes the same holds, with another number in front.",
+        "shape_numbers": "For the thin ring K = 0.5, for a disc of even thickness 0.606. So a disc of the same steel holds 21 % more a kilogram. No shape gets beyond K = 1.",
+        "standing": "A wheel that only waits loses energy too, in its bearings: the same share in equal times, we assume.",
+        "standing_numbers": "Wheels on mechanical bearings can lose 20 to 50 % in two hours. At 50 %, the half minute of a stop costs less than 0.3 %, but after eight hours only 6 % is left. The best installations can get down to 5 % a day. Such wheels are good for minutes, hardly for weeks.",
+        "bus": "In Switzerland, two buses with a flywheel on board ran from 1953 to 1960 between Yverdon and Grandson. At stops, electricity spun it up again. A disc 1.6 m across, at 3000 turns a minute, has a rim doing about 900 km/h. A thin ring of this page’s stainless steel would be on the point of tearing there; a disc of it would be at only 41 % of its limit.",
+        "lake": "For the electricity of a whole town one takes something else:"
+      },
+      "symbols": {
+        "E": "energy in the ring",
+        "I": "moment of inertia of the ring",
+        "omega": "angular speed",
+        "m": "mass of the ring",
+        "r": "radius of the ring",
+        "v": "speed of the rim",
+        "sigma": "tension in the ring, at most its strength",
+        "rho": "density of the material",
+        "K": "shape factor: 0.5 for the thin ring",
+        "Et": "energy after the time t",
+        "E0": "energy at the start",
+        "q": "share lost within the time T",
+        "T": "time that q stands for",
+        "t": "time of waiting",
+        "ER": "energy in the ring during braking",
+        "ERfull": "energy in the ring at the stop",
+        "eta": "share that arrives on one way: 0.922",
+        "M": "mass of the train",
+        "u0": "speed of the train before braking",
+        "u": "speed of the train now",
+        "a": "allowed share of the strength",
+        "u1": "speed of the train once the wheel is empty"
+      },
+      "computed": {
+        "system": "No differential equation is needed here; it is bookkeeping of energy. The train brakes evenly at 1 m/s² and sets off likewise. At every moment its energy is in its motion, in the wheel, in the brakes, or lost on the way.",
+        "in": "While braking, the share η of what the train gives up arrives in the ring, until the allowed tension is reached.",
+        "out": "On leaving, the same share is lost once more. The rest gives the speed.",
+        "numbers": "There and back we reckon with 85 %, the value Wikipedia gives for wheels with magnetic bearings in a high vacuum. That both ways cost the same is our assumption. A train of 200 t brings 11.1 MJ from 38 km/h. A ring of 100 kg of carbon fibre holds the whole stop, and the wheel gets the train back to 35 km/h. The same ring in stainless steel, loaded to half its strength, is full after 15 %; it would take 651 kg.",
+        "left_out": "Left out are hub, spokes, bearings and housing, the thickness of the ring’s wall, fatigue after many stops, gyroscopic forces and the train’s running resistance. Our wheel starts from rest and gives up everything. At half its speed a quarter of the energy is still in it, and getting that rest out as fast would take ever more torque. The reckoning goes as far as tearing. Soft stainless steel, though, stretches for good from 207 MPa on, at less than half its strength; an actual wheel would have to stay below that."
+      },
+      "sweet": {
+        "answer": "A kilogram holds half its strength divided by its density. No more than that, however large the ring is and however fast it turns. All rings lie on the same curve: the same speed at the rim means the same energy in a kilogram. The material only decides how far up it one gets before the ring tears.",
+        "caption": "Energy per kilogram in kJ over the speed of the rim. At its cross, a thin ring of that material tears.",
+        "light": "Being heavy does not help. A ring of the same size made of a material twice as dense does hold twice the energy at the same speed, but it also tugs at itself twice as hard. Aluminium is hardly stronger here than the stainless steel, yet it weighs little more than a third and holds over three times as much a kilogram. Carbon fibre holds twelve times as much.",
+        "real": "Installations actually built stay far below: Wikipedia gives 40 kJ a kilogram as an example, about a tenth of the most our ring of carbon fibre holds. Their wheel needs a reserve before it tears, and hub, motor and housing weigh in too."
+      }
+    },
+    "checks": {
+      "cases": {
+        "flywheel": {
+          "train": {
+            "title": "A train of 200 t brings 11 MJ",
+            "setting": "100 kg of stainless steel, 200 t from 38 km/h: as the page starts.",
+            "reads": "The train’s energy of motion. The source has it the other way round: a wheel beside the track stores that much, and it takes this train to this speed.",
+            "why": "Checks what the train brings. By hand: 11.14 MJ; the source rounds to 11 and writes “approximately”."
+          },
+          "steel": {
+            "title": "Stainless steel tears at 31.6 kJ a kilogram",
+            "setting": "100 kg of stainless steel, allowed up to 100 % of its strength.",
+            "reads": "Shape factor times strength over density: the limit of a thin ring.",
+            "why": "Checks the most that fits in. By hand: 0.5 · 505/8 = 31.56 kJ/kg."
+          },
+          "carbon": {
+            "title": "Carbon fibre tears only at 392 kJ a kilogram",
+            "setting": "100 kg of carbon fibre, allowed up to 100 % of its strength.",
+            "reads": "The same formula with the values for the composite of carbon fibre and resin.",
+            "why": "Checks that strength over density decides. By hand: 0.5 · 1240/1.58 = 392.4 kJ/kg."
+          },
+          "bus": {
+            "title": "The wheel of the bus: 900 km/h at the rim",
+            "setting": "Radius 0.8 m, stainless steel up to 100 %: full, this ring turns 2999 times a minute, almost exactly like the wheel in the bus.",
+            "reads": "In every turn the rim covers the whole circumference.",
+            "why": "Checks how turning speed and rim speed go together. By hand: 251.3 m/s, so 905 km/h; the source writes “etwa 900” (about 900)."
+          },
+          "whole": {
+            "title": "Stainless steel for the whole stop: 651 kg",
+            "setting": "A ring of 651 kg, allowed up to 50 %; the train from the start.",
+            "reads": "What arrives in the ring, divided by what a kilogram holds at the allowed tension.",
+            "why": "Checks the button “Make it fit”. By hand: 10.27 MJ/15.78 kJ/kg = 651 kg.",
+            "step": "The sources give the shape factor, the strength and 85 % for there and back. Here each way costs the same, so √0.85 arrives on the way in. Half the tension means half the energy."
+          },
+          "back": {
+            "title": "Out of the wheel, back to 35 km/h",
+            "setting": "100 kg of carbon fibre, otherwise as at the start: the whole stop fits in.",
+            "reads": "85 % of the energy comes back. Speed grows with the square root of the energy.",
+            "why": "Checks the whole run from braking to rolling on. By hand: 38 · 0.922 = 35.03 km/h.",
+            "step": "The source gives only the share of the energy. From ½·M·u₁² = 0.85 · ½·M·u₀² the mass drops out."
+          }
+        }
+      },
+      "symbols": {
+        "flywheel_E": "the train’s energy of motion",
+        "flywheel_Em": "energy per kilogram of ring",
+        "flywheel_sigma": "strength of the material",
+        "flywheel_n": "turns per second",
+        "flywheel_M": "mass of the train",
+        "flywheel_u0": "speed of the train before braking",
+        "flywheel_K": "shape factor: 0.5 for the thin ring",
+        "flywheel_rho": "density of the material",
+        "flywheel_v": "speed of the rim",
+        "flywheel_r": "radius of the ring",
+        "flywheel_m": "mass of the ring",
+        "flywheel_eta": "share that arrives on one way: 0.922",
+        "flywheel_a": "allowed share of the strength",
+        "flywheel_u1": "speed of the train once the wheel is empty"
+      }
+    }
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "experiments": {
+    "photometer": {
+      "at": {
+        "bench": "Two lamps face each other on a rail. Between them stands a white sheet of paper with a grease spot, which slides along the rail and can be looked at from both sides.",
+        "spot": "With the paper nearer one lamp, the spot shows: darker than the paper on that lamp's side, brighter on the other. Slide it until the spot vanishes. There both lamps send the same light, and the distances tell how bright the lamps are.",
+        "disc": "A disc with open sectors can be set spinning in front of the left lamp. It dims that lamp, and the spot comes back. With such a spot, lamps were compared with candles in the 19th century."
+      },
+      "view_scene": "The paper seen from the left and from the right, and the bench with the two lamps and the paper",
+      "view_chart": "How strongly the spot stands out from the left and from the right, wherever the paper stands on the bench",
+      "view_trick": "How bright the paper and the spot look from one side, over the ratio of the light from the front to the light from behind",
+      "scene": {
+        "left_view": "From the left",
+        "right_view": "From the right",
+        "darker": "{{n}} % darker",
+        "brighter": "{{n}} % brighter",
+        "gone": "invisible"
+      },
+      "chart": {
+        "caption": "How strongly the spot stands out, seen from the left (solid) and from the right (dashed), wherever the paper stands on the bench, on a logarithmic scale. Dashed across, the eye's threshold: below it the spot is not seen. Shaded, the stretch where it is seen from neither side; the upright line, your paper.",
+        "threshold": "eye's threshold",
+        "left": "from the left",
+        "right": "from the right",
+        "axis_x": "place of the paper on the bench",
+        "axis_c": "contrast of the spot"
+      },
+      "trick": {
+        "caption": "How bright the paper and the spot look from one side, over the ratio of the light from the front to the light from behind, both on logarithmic scales: the paper throws back more, the spot lets more through. Dashed, the same light from both sides, where the curves cross.",
+        "paper": "paper",
+        "spot": "spot",
+        "equal": "same light",
+        "behind": "more light from behind",
+        "behind_seen": "spot brighter",
+        "front": "more light from the front",
+        "front_seen": "spot darker",
+        "axis_ratio": "light from the front : from behind",
+        "axis_b": "brightness"
+      },
+      "play": {
+        "title": "Slide and compare",
+        "hint": "Slide the paper until the spot vanishes from both sides, and pick the lamps. The disc dims the left lamp. “Balance” puts the paper where the same light arrives from both sides.",
+        "balance": "Balance",
+        "disc": "Disc before the left lamp",
+        "discs": {
+          "none": "none",
+          "half": "½ open",
+          "quarter": "¼ open"
+        },
+        "left": "Left lamp",
+        "right": "Right lamp",
+        "lamps": {
+          "candle": "candle, 1 cd",
+          "hefner": "Hefner lamp, 0.92 cd",
+          "bulb25": "25 W bulb, 15.9 cd",
+          "bulb40": "40 W bulb, 35.8 cd",
+          "bulb60": "60 W bulb, 63.7 cd"
+        },
+        "position": "Distance from the left lamp",
+        "position_hint": "Where the paper stands on the bench, which measures 1.2 m from lamp to lamp. The mark: the middle.",
+        "grease": "Scattering in the spot",
+        "grease_hint": "How much of the paper's scattering the grease leaves in the spot: the less, the clearer the spot. The mark: a fifth, as the page assumes.",
+        "threshold": "Eye's threshold",
+        "threshold_hint": "The least contrast the eye still sees. The marks: 0.27 % for the best eye in the laboratory, 1 % as on this page, and 2 %.",
+        "caption": "On top the paper seen from the left and from the right, the spot as much darker or brighter as the page computes; below the bench from the side, with the two lamps, the paper and its distances. Coloured on the rail, the stretch where the spot is seen from neither side.",
+        "status": {
+          "gone": "The spot has vanished from both sides. By the distances the right lamp shines {{found}} times as bright as the left one, truly {{true}} times.",
+          "gone_disc": "The spot has vanished from both sides. By the distances and the disc the right lamp shines {{found}} times as bright as the left one, truly {{true}} times.",
+          "more_left": "{{n}} times as much light arrives from the left as from the right.",
+          "more_right": "{{n}} times as much light arrives from the right as from the left.",
+          "left_darker": "From the left the spot looks {{n}} % darker than the paper.",
+          "left_brighter": "From the left the spot looks {{n}} % brighter than the paper.",
+          "left_gone": "From the left it is not seen.",
+          "right_darker": "From the right it looks {{n}} % darker.",
+          "right_brighter": "From the right it looks {{n}} % brighter.",
+          "right_gone": "From the right it is not seen."
+        },
+        "left_lx_tile": "Light from the left",
+        "right_lx_tile": "Light from the right",
+        "c_left_tile": "Spot from the left",
+        "c_right_tile": "Spot from the right",
+        "stretch_tile": "Invisible over",
+        "error_tile": "Read to ±",
+        "never": "never seen",
+        "found_tile": "Right : left, read",
+        "true_tile": "Right : left, true"
+      },
+      "model": {
+        "intro": "The page computes how bright the paper and the spot look from each side and where the eye no longer sees the difference. Three steps: the lamps' light on the paper, what the paper and the spot throw back of it and let through, and the least difference the eye notices.",
+        "light_intro": "A lamp small against its distance lights a sheet facing it with its intensity over the square of the distance (Wikipedia, “Candela”). The disc before the left lamp lets the light through only part of the time; spinning fast enough, the eye sees the mean. This is Talbot's law: the brightness falls in the ratio t/(t + t′) (Encyclopædia Britannica, 1911).",
+        "light": "The illuminance from the left is the disc's open share times the left lamp's intensity over the square of its distance; that from the right is the right lamp's intensity over the square of the rest of the way.",
+        "light_numbers": "On this page's bench two 25 W bulbs stand 1.2 m apart. Each gives at least 200 lm (Wikipedia, “Lumen”), evenly in all directions 15.9 cd; a candle has about 1 cd, a Hefner lamp 0.92 cd. With the paper 40 cm from the left lamp, 99.5 lx arrive from the left and 24.9 lx from the right, four times less.",
+        "sheet_intro": "Paper is a felt of cellulose fibres and air. Light is scattered where it passes from one to the other, since their refractive indices differ (Hubbe and colleagues, 2008). Grease, whose index comes close to the fibres', fills the air between them: the spot scatters less. The page takes a sheet as Kubelka and Munk's layer, scattering with S and absorbing with K, both per mass, and weighing W per area.",
+        "sheet": "What a sheet throws back (R) and what it lets through (T), with nothing behind it, depends only on its scattering S·W and its absorption K·W. Without absorption R = S·W/(S·W + 1), and the rest gets through.",
+        "sheet_numbers": "The paper weighs 80 g/m² like office paper (Wikipedia), scatters 300 cm²/g and absorbs 3 cm²/g, within the values for bleached hardwood pulp (Hubbe and colleagues). It throws back 69.3 % and lets through 28.3 %. In the spot the grease leaves a fifth of the scattering, an assumption, since no source measured a grease spot: it throws back 31.7 % and lets through 65.9 %. Both absorb 2.3 to 2.4 %.",
+        "seen_intro": "Paper and spot are matt. Each looks from one side as bright as the light it sends to that side: what it throws back of the lamp on that side and what it lets through of the other's. How strongly the spot stands out is its Weber contrast, the difference divided by the paper's brightness (Wikipedia, “Weber–Fechner law”).",
+        "seen": "Seen from the left, the contrast is the spot's brightness over the paper's, less one. All that counts is how many times more light comes from the left, ρ; from the right the same holds with 1/ρ.",
+        "null": "The contrast is naught where the spot gains in light let through what it loses in light thrown back. If the spot absorbs as much as the paper, that is exactly at the same light from both sides.",
+        "null_numbers": "With more light from the front the spot looks darker, with more from behind brighter: lit from behind only, 133 % brighter, from the front only 54 % darker. Since the spot absorbs 0.018 % more than the paper, it vanishes from the left and from the right at two places, 0.14 mm apart on this page's bench. At the same light both sides look exactly alike, whatever the paper absorbs: so the screen was turned round and the middle of the two places taken (Encyclopædia Britannica, 1911), or two mirrors showed both sides at once.",
+        "eye_intro": "The eye no longer sees the spot when its contrast lies under a threshold. For brightness it is 1 to 2 % at middling brightness (German Wikipedia, “Weber-Fechner-Gesetz”); the page takes 1 %. In Blackwell's and Taylor's laboratory trials trained eyes saw a large disc in daylight from 0.272 % (after Crumey, 2014).",
+        "eye": "The spot is seen from neither side while both contrasts stay under c. As the contrast is a ratio of two straight lines in ρ, C = ±c give the bounds ρ± in closed form; from the right the same holds with 1/ρ.",
+        "eye_numbers": "On this page's bench the spot is not seen from 596.1 to 603.9 mm, over 7.7 mm about the middle. Whoever reads anywhere there has the lamps' ratio to −2.5 to +2.6 %. With a 2 % threshold it is 15.6 mm and about 5 %, with 0.272 % only 2.0 mm and 0.66 %.",
+        "read": "The distances give the lamps' ratio: the disc's open share times the square of the ratio of the distances. Read at a place where the light stands in the ratio ρ, it is off by the factor ρ."
+      },
+      "computed": {
+        "system": "Nothing here changes with time: the page computes closed forms, in the browser the same as in the engine. Each ratio of light ρ belongs to exactly one place on the bench, since the light from the left falls with distance and that from the right grows.",
+        "place": "The place where the light from the left is ρ times that from the right: the bench's length divided by one plus the root of ρ times the lamps' ratio over the disc's open share. This turns the middle, the two nulls and the ends of the invisible stretch into places on the rail.",
+        "numbers": "Half open, the disc moves the middle to 49.7 cm, a quarter open to 40.0 cm. A candle and a 25 W bulb give the same light at 24.05 cm, a candle and a 60 W bulb at 13.4 cm; the invisible stretch shrinks to 4.9 and 3.0 mm, its precision in per cent stays the same. A 60 W bulb gives four times the light of a 25 W one: the balance is at 40.0 cm. With the grease leaving half the scattering, the stretch is 18.5 mm long.",
+        "left_out": "Left out: that lamps have a size and do not shine equally in every direction (Encyclopædia Britannica, 1911); lamps of different colour, which the eye cannot match by brightness alone (German Wikipedia: reliable only if both sources have about the same colour); the light from the room's walls; the paper's gloss and two different faces of the paper; that the eye's threshold grows strongly in dim light; that a strong flicker looks brighter than Talbot's mean (Grünbaum, 1898); and that Kubelka and Munk's layer is meant for sheets that let little light through (Hubbe and colleagues), unlike the spot."
+      },
+      "sweet": {
+        "trick": "Every bit of the paper is seen in both lamps' light: in the light thrown back from its own side and in the light let through from the other. The paper throws back more, the spot lets more through. What the spot loses on the one it gains on the other, and with the same light from both sides the two cancel: it is as bright as the paper round it, from both sides at once. The eye is a poor judge of how bright a thing is, but a good one of whether two patches side by side are equally bright; so it finds that place to a few per cent.",
+        "numbers": "In the picture: the spot loses 37.6 percentage points of the light from the front and gains 37.6 percentage points of the light from behind. With more light from the front it lies under the paper, with more from behind above it; at the same light the curves cross."
+      },
+      "symbols": {
+        "E": "illuminance from the left and from the right",
+        "I": "intensity of the left and of the right lamp",
+        "x": "the paper's distance from the left lamp",
+        "L": "length of the bench, from lamp to lamp",
+        "s": "open share of the disc",
+        "t": "time open and time closed",
+        "R": "share a sheet throws back",
+        "T": "share a sheet lets through",
+        "S": "scattering per mass",
+        "K": "absorption per mass",
+        "W": "mass of the sheet per area",
+        "C": "Weber contrast of the spot, seen from the left",
+        "RTp": "paper: thrown back and let through",
+        "RTs": "spot: thrown back and let through",
+        "rho": "light from the left over light from the right",
+        "rho0": "ratio of light at which the spot vanishes from the left",
+        "c": "the eye's threshold",
+        "rhopm": "ratios of light at the ends of the invisible stretch",
+        "ratio": "the lamps' ratio, read from the distances"
+      }
+    },
+    "checks": {
+      "cases": {
+        "photometer": {
+          "equal_light": {
+            "title": "Candle against a bulb: 24.05 cm",
+            "setting": "A candle on the left, a 25 W bulb on the right, 1.2 m apart; the paper where both give the same light.",
+            "reads": "Encyclopædia Britannica (1911): if two lights of intensities A and B give equal illuminations at distances a and b, then A : B = a² : b². Wikipedia: when the spot is not visible from either side, the illuminance from the two sides is equal. A candle has roughly 1 cd, 1 cd spread evenly is 4π lm, and a 25 W bulb gives at least 200 lm.",
+            "why": "Checks that the spot vanishes where the lamps give the same light by the inverse square law: 200 lm are 15.9 cd, and a/(1.2 m − a) = 1/√15.9 gives 0.24051 m. The spot absorbs 0.018 % more than the paper and vanishes, seen from the left, 0.05 mm off. Allowed: 0.1 %."
+          },
+          "talbot": {
+            "title": "Disc half open: 49.71 cm",
+            "setting": "Two 25 W bulbs, 1.2 m apart, a disc before the left one that is open half the time.",
+            "reads": "Encyclopædia Britannica (1911), Talbot's law: a ray obstructed regularly for intervals t′ and let through for t has its apparent brightness reduced in the ratio t/(t + t′); a rotating disc perforated by sectors does it. Wikipedia: the longer the darkness, the weaker the light.",
+            "why": "Checks the middle when the left lamp counts only half: ½·I/a² = I/b² gives a = 1.2 m/(1 + √2) = 0.49706 m. Allowed: 10⁻¹²."
+          },
+          "sheet": {
+            "title": "The paper throws back 69.32 %",
+            "setting": "The page's paper: 80 g/m², scattering 300 cm²/g, absorption 3 cm²/g.",
+            "reads": "Hubbe and colleagues (2008): R∞ = 1 + K/S − √((K/S)² + 2K/S) and R₀ = (e^q − 1)/(e^q/R∞ − R∞) with q = S·W·(1/R∞ − R∞), R₀ for a single sheet backed by a perfect black; bleached hardwood pulp scatters 250 to 400 cm²/g and absorbs 1 to 10 cm²/g. Wikipedia: office paper has 80 g/m².",
+            "why": "Checks what the paper throws back, in the exponential form instead of the page's hyperbolic one: K/S = 0.01, R∞ = 0.8682, q = 0.6805, R₀ = 0.6932. Allowed: 10⁻¹²."
+          },
+          "art": {
+            "title": "The spot: A(R, T) = 0.1000",
+            "setting": "The page's spot: a fifth of the paper's scattering, so K/S = 0.05.",
+            "reads": "Wikipedia (Dahm): the ART function A(R, T) = ((1 − R)² − T²)/R is the same for a sample of any number of identical layers; for infinitesimal layers it is about 2a/r. Wikipedia (Kubelka–Munk): so it equals 2K/S.",
+            "why": "Checks what the spot throws back and lets through, both together: ((1 − 0.3175)² − 0.6588²)/0.3175 = 0.1000 = 2·0.05. Allowed: 10⁻⁹.",
+            "step": "The source writes “about”: for a layer of shares a and r, (2 − a − 2r)·a/r is 2a/r up to terms that grow small with a and r themselves. As the layers become infinitely thin, a and r become K·dx and S·dx, those terms vanish, and exactly 2K/S is left."
+          },
+          "turn_round": {
+            "title": "Turned round and averaged: 24.051 cm",
+            "setting": "As above: a candle against a 25 W bulb, 1.2 m apart.",
+            "reads": "Encyclopædia Britannica (1911): adjust first from the side of one source, then turn the screen round and adjust from the side of the other; take the mean of the two positions, which are usually very close together, and the amounts of light are as the squares of the distances from this point.",
+            "why": "Checks the middle of the two places where the spot vanishes from the left and from the right: they lie 0.09 mm apart, and their middle meets 0.24051 m to 10⁻⁸. Allowed: 10⁻⁶."
+          },
+          "weber": {
+            "title": "Invisible over 7.70 mm",
+            "setting": "The page's bench with two 25 W bulbs, the paper in the middle, an eye with a 1 % threshold.",
+            "reads": "Wikipedia: for brightness the Weber fraction is 0.01 to 0.02 at middling brightness. Wikipedia: the Weber contrast is C = ΔB/B. Wikipedia: greasy paper reflects light poorly but lets relatively much through. Hubbe and colleagues: R₀ of a sheet backed by black.",
+            "why": "Checks the stretch where the spot is seen from neither side: ρ from 0.9747 to 1.0260, on the bench from 596.15 to 603.85 mm. Allowed: 10⁻⁹.",
+            "step": "No source gives this stretch. Seen from the left, the spot is (R_s·ρ + T_s)/(R_p·ρ + T_p) − 1 brighter than the paper; set to ±c, that is a straight line in ρ. R comes from Hubbe's R₀, T from the ART function; from the right 1/ρ holds, and with two equal lamps ρ = ((L − x)/x)² at the place x."
+          }
+        }
+      },
+      "symbols": {
+        "photometer_IA": "intensity of lamp A",
+        "photometer_IB": "intensity of lamp B",
+        "photometer_a": "the paper's distance from lamp A (left)",
+        "photometer_b": "the paper's distance from lamp B (right)",
+        "photometer_L": "length of the bench, from lamp to lamp",
+        "photometer_t": "time the disc is open",
+        "photometer_tp": "time the disc is closed",
+        "photometer_I": "intensity of each of the two lamps",
+        "photometer_Rinf": "what an infinitely thick stack throws back",
+        "photometer_R0": "what a single sheet backed by black throws back",
+        "photometer_K": "absorption per mass",
+        "photometer_S": "scattering per mass",
+        "photometer_W": "mass of the sheet per area",
+        "photometer_q": "a step of the formula",
+        "photometer_A": "ART function",
+        "photometer_R": "share the sheet throws back",
+        "photometer_T": "share the sheet lets through",
+        "photometer_a12": "the two places where the spot vanishes from the left and from the right",
+        "photometer_abar": "their middle",
+        "photometer_C": "Weber contrast of the spot, seen from the left",
+        "photometer_c": "the eye's threshold",
+        "photometer_RTp": "paper: thrown back and let through",
+        "photometer_RTs": "spot: thrown back and let through",
+        "photometer_rho": "light from the left over light from the right",
+        "photometer_E": "illuminance from the left and from the right",
+        "photometer_x": "the paper's distance from the left lamp"
+      }
+    }
+  }
+}

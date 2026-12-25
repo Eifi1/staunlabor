@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "transformer": {
+      "at": {
+        "coils": "Sobre un anillo de hierro hay dos bobinas de hilo de cobre aislado. La izquierda está conectada a 6 V y de la derecha cuelga una pequeña lámpara. Ningún cable une las dos y, sin embargo, la lámpara luce.",
+        "you": "Usted elige cuántas espiras tiene cada bobina, separa la mitad derecha del hierro o conecta a la izquierda una pila en lugar de la tensión alterna.",
+        "history": "Michael Faraday bobinó un anillo así en 1831: de unos 15 cm, con hierro de 22 mm de grosor. Al conectar una batería en un lado, la aguja de su medidor en el otro dio un salto y pronto volvió al reposo. Al desconectarla saltó otra vez, en sentido contrario."
+      },
+      "view_scene": "Un anillo de hierro con dos bobinas, a la izquierda la fuente de tensión, a la derecha la lámpara, en el hierro el flujo magnético",
+      "view_chart": "La tensión de la lámpara según el número de espiras de la bobina derecha",
+      "view_trick": "Flujo magnético y tensión de la lámpara a lo largo del tiempo, a la izquierda con corriente alterna, a la derecha con una pila",
+      "play": {
+        "title": "Enviar corriente a través del hierro",
+        "hint": "Cambie las espiras, separe el hierro y conecte después la pila.",
+        "caption": "La banda de color en el hierro es el flujo magnético: las flechas muestran su sentido y el grosor su intensidad, pero no a escala. La corriente alterna va aquí 100 veces más lenta que en la realidad; la pila, 10 veces. Con corriente alterna, las tensiones y corrientes son valores eficaces. Solo se dibuja una parte de las espiras.",
+        "source": "En la bobina izquierda",
+        "alternating": "Alterna",
+        "battery": "Pila",
+        "alternating_long": "6 V, 50 Hz",
+        "battery_long": "Pila, 6 V",
+        "lamp": "Lámpara",
+        "turns": "{{n}} espiras",
+        "time": "Tiempo: {{ms}} ms",
+        "n1": "Espiras a la izquierda",
+        "n1_hint": "La bobina conectada a la fuente de tensión.",
+        "n2": "Espiras a la derecha",
+        "n2_hint": "La bobina de la lámpara. Según las espiras solas, la tensión baja con menos espiras que a la izquierda y sube con más. Un hueco en el hierro o una lámpara de poca resistencia la reduce.",
+        "gap": "Hueco en el hierro",
+        "gap_hint": "Lo que se ha separado la mitad derecha del anillo. El hueco aparece dos veces, arriba y abajo.",
+        "load": "Resistencia de la lámpara",
+        "load_hint": "Cuanto menor es la resistencia, más corriente toma la lámpara.",
+        "lamp_v": "Tensión de la lámpara",
+        "promised_v": "Solo según las espiras",
+        "i1": "Corriente a la izquierda",
+        "i2": "Corriente a la derecha",
+        "lamp_w": "Potencia de la lámpara",
+        "share": "Parte que llega",
+        "coupling": "Acoplamiento",
+        "flux": "Flujo magnético máximo",
+        "flash": "Lámpara, como máximo",
+        "fade": "Caída al 37 %",
+        "end_a": "Corriente final a la izquierda",
+        "end_w": "Calor final a la izquierda",
+        "end_flux": "Flujo magnético final",
+        "status": {
+          "mains": "{{n1}} espiras a la izquierda, {{n2}} a la derecha: 6 V se convierten en {{lamp}} V en la lámpara. Le llega el {{share}} % de la potencia que da la fuente.",
+          "flash": "La pila está conectada y el flujo magnético crece. La lámpara recibe tensión por poco tiempo, {{flash}} V como máximo.",
+          "still": "El flujo magnético ya casi no cambia, y la lámpara apenas recibe tensión. A la izquierda pasan al final {{current}} A, y sus {{heat}} W solo calientan el hilo."
+        }
+      },
+      "chart": {
+        "caption": "La tensión de la lámpara con corriente alterna cuando solo cambia la bobina derecha. A trazos, lo que prometen las espiras por sí solas; la línea de debajo vale para su lámpara y su hueco.",
+        "promised": "solo según las espiras",
+        "lamp": "con esta lámpara",
+        "axis_volts": "tensión en V",
+        "axis_turns": "espiras a la derecha"
+      },
+      "sweet": {
+        "trick": "La corriente no pasa al otro lado. Lo que pasa es un cambio: la corriente de la izquierda magnetiza el hierro, y solo mientras ese flujo magnético cambia surge en la bobina derecha una tensión, que impulsa allí una corriente propia.",
+        "caption": "Arriba, el flujo magnético en el hierro; abajo, la tensión de la lámpara, con las bobinas del comienzo de la página. La lámpara no sigue al flujo, sino a su pendiente. Las escalas de la izquierda y la derecha son distintas.",
+        "flux": "flujo magnético en µWb",
+        "volts": "lámpara en V",
+        "strong": "Para eso el flujo no tiene que ser intenso. En este modelo, la pila lo hace 48 veces más intenso que la tensión alterna, 2094 en vez de 43 µWb. Aun así, la lámpara queda a oscuras después del destello, porque el flujo está quieto. La tensión alterna lo invierte 100 veces por segundo.",
+        "grid": "Y como el mismo flujo atraviesa cada espira, cada espira tiene la misma tensión. Si la bobina derecha tiene más espiras que la izquierda, la tensión a la derecha es mayor, pero allí pasa menos corriente que a la izquierda, en la misma proporción. Así cambia de tensión la corriente en la red; por qué tiene que hacerlo lo muestra «Por qué la corriente tiene que subir tan alto»."
+      },
+      "model": {
+        "intro": "El flujo magnético dice cuánto campo magnético atraviesa una espira. Faraday descubrió que surge una tensión cuando cambia.",
+        "faraday": "Cada espira tiene la tensión con la que cambia el flujo que la atraviesa. En una bobina las espiras van una tras otra, así que sus tensiones se suman. Si el flujo está quieto, la tensión es cero.",
+        "ratio_intro": "El anillo de hierro lleva casi todo el flujo a través de las dos bobinas. Por eso ambas tienen la misma tensión por espira.",
+        "ratio": "Las tensiones guardan la proporción de las espiras, y las corrientes, la inversa. Vale exactamente solo sin pérdidas: entonces la potencia, tensión por corriente, es igual en los dos lados.",
+        "ratio_numbers": "600 y 1200 espiras prometen 12 V. En la página son 11,4 V, porque el hilo de ambas bobinas tiene resistencia y una pequeña parte del flujo no llega a la otra bobina. Una lámpara de 100 en vez de 1000 Ω toma más corriente y baja la tensión a 8,2 V.",
+        "seen_intro": "¿Qué nota la fuente de la lámpara? La corriente de la derecha debilita el flujo, y enseguida pasa a la izquierda tanta corriente de más que el flujo queda casi igual. Para la fuente es como si la lámpara estuviera conectada a ella directamente, solo que con otra resistencia.",
+        "seen": "La resistencia aparece con el cuadrado de la relación de espiras. Una lámpara de 1000 Ω tras el doble de espiras actúa como 250 Ω.",
+        "iron_intro": "¿Y para qué sirve el hierro? La misma corriente crea en él mucho más flujo que en el aire, y el hierro lo lleva hasta la otra bobina.",
+        "iron": "Este es el flujo por amperio que comparten dos espiras sueltas. En el denominador está el camino del flujo: el tramo de hierro cuenta solo una milésima; los dos huecos cuentan enteros.",
+        "iron_numbers": "Dos huecos de 1 mm frenan el flujo tanto como 2 m de este hierro. Con 20 mm la lámpara recibe aún 5,7 V. A la vez, la bobina izquierda necesita mucha más corriente para el flujo, 517 en vez de 26 mA. A la lámpara llega entonces solo el 1,7 % de la potencia; casi todo el resto calienta el hilo de la izquierda.",
+        "real": "El flujo cambiante también impulsa corrientes en el propio hierro, y estas lo calientan. Por eso los núcleos reales son de chapas finas aisladas entre sí. Los transformadores habituales de la red de distribución entregan del 98 al 99 % de la potencia. Las bobinas de esta página logran el 95 %, sin contar el calor en el hierro. Lo que hacen esas corrientes en un anillo de metal lo muestra «El anillo saltarín».",
+        "charging": "La carga sin cable funciona igual, solo que sin un anillo de hierro cerrado: una bobina en el cargador, otra en el teléfono y un hueco entre ellas. El flujo puede ser débil si cambia deprisa. Los cargadores del estándar Qi suelen trabajar entre 87 y 205 kHz. A 100 kHz, la misma tensión por espira necesita solo una dosmilésima parte del flujo que hace falta a 50 Hz."
+      },
+      "computed": {
+        "system": "A la izquierda y a la derecha hay un circuito en cada lado. Solo los acopla el flujo común. Un punto sobre una corriente significa su cambio por segundo.",
+        "circuits": "Arriba, la bobina izquierda: la tensión de la fuente cubre la resistencia del hilo y el cambio del flujo. Abajo, la derecha: lo que actúa desde la izquierda impulsa la corriente por el hilo y la lámpara.",
+        "solved": "Las dos ecuaciones son lineales y se resuelven de forma exacta, sin pasos de tiempo. Con tensión alterna, las dos corrientes oscilan a 50 Hz; el tamaño y el retraso son un número complejo para cada una. Con la pila son una suma de dos exponenciales decrecientes. En la página, la lámpara brilla más a los 0,65 ms; después su tensión cae al 37 % cada 0,22 s.",
+        "left_out": "Se omite: que el hierro no se deja magnetizar sin límite (con la pila son 1,3 teslas; el hierro de transformador se satura a partir de unos 1,6) y ya antes responde de forma desigual; el calor en el hierro; que el flujo se ensancha en el hueco; que la resistencia de una lámpara cambia al calentarse; la desconexión de la pila. Los 6 V, las medidas del anillo, su permeabilidad de 1000, el hilo y el flujo por el aire los ha elegido esta página."
+      },
+      "symbols": {
+        "U": "tensión de la bobina",
+        "N": "número de espiras",
+        "Phi": "flujo magnético a través de una espira",
+        "t": "tiempo",
+        "U12": "tensión a la izquierda y a la derecha",
+        "N12": "espiras a la izquierda y a la derecha",
+        "I12": "corriente a la izquierda y a la derecha",
+        "Rs": "resistencia que nota la fuente",
+        "R": "resistencia de la lámpara",
+        "Lambda": "flujo común por amperio, para una espira en cada lado",
+        "mu0": "constante magnética",
+        "A": "sección del hierro, aquí 16 cm²",
+        "l": "camino por el hierro, aquí 48 cm",
+        "mur": "permeabilidad relativa del hierro, aquí 1000",
+        "g": "anchura de un hueco",
+        "Us": "tensión de la fuente",
+        "i12": "corriente a la izquierda y a la derecha en este momento",
+        "R12": "resistencia del hilo a la izquierda y a la derecha",
+        "L12": "inductancia de las bobinas izquierda y derecha",
+        "M": "inductancia mutua de las dos bobinas"
+      }
+    },
+    "checks": {
+      "cases": {
+        "transformer": {
+          "pole": {
+            "title": "Una cincuentava parte de las espiras: de 12 kV a 240 V",
+            "setting": "1000 espiras a la izquierda, 20 a la derecha, una lámpara de 10 000 Ω.",
+            "reads": "Un transformador en un poste baja la tensión de 12 kV a 240 V. Su primera bobina tiene 50 veces más espiras que la segunda.",
+            "why": "Comprueba la relación de las tensiones. La página llega a 50,4 porque una pequeña parte del flujo no alcanza la bobina derecha."
+          },
+          "currents": {
+            "title": "Doble tensión, mitad de corriente",
+            "setting": "600 espiras a la izquierda, 1200 a la derecha, una lámpara de 100 Ω.",
+            "reads": "Si la tensión se eleva, la corriente se reduce, y al revés.",
+            "why": "Comprueba la relación de las corrientes: a la izquierda 2 veces más que a la derecha. La página llega a 2,02 porque la bobina izquierda necesita además algo de corriente para magnetizar el hierro."
+          },
+          "seen": {
+            "title": "Lo que nota la fuente: 0,144 W",
+            "setting": "Las bobinas del comienzo de la página con la lámpara de 1000 Ω.",
+            "reads": "Vista desde la primera bobina, la resistencia de la carga es su resistencia en el segundo lado por el cuadrado de la relación de espiras.",
+            "why": "Comprueba la potencia que da la fuente. A mano: (6 V)² / 250 Ω = 0,144 W. En la página son 0,137 W, porque el hilo de las bobinas también está en el circuito."
+          },
+          "emf": {
+            "title": "El flujo que hace falta para 6 V: 45 µWb",
+            "setting": "600 espiras en ambos lados, una lámpara de 10 000 Ω.",
+            "reads": "Si el flujo oscila como un seno, la tensión eficaz es 4,44 por la frecuencia, por el número de espiras y por el valor máximo del flujo.",
+            "why": "Comprueba el flujo magnético. A mano: 6 V / (4,44 · 50 Hz · 600) = 45,0 µWb. La página tiene 44,7 µWb porque el hilo se queda con una parte de los 6 V."
+          },
+          "idle": {
+            "title": "Con un hueco de 1 mm: 63 mA en vacío",
+            "setting": "600 espiras en ambos lados, el hierro separado 1 mm, una lámpara de 10 000 Ω.",
+            "reads": "La resistencia magnética de un tramo es su longitud dividida entre la permeabilidad por la sección.",
+            "why": "Comprueba la corriente que la bobina izquierda necesita solo para el flujo. A mano: 62,9 mA.",
+            "step": "Las resistencias magnéticas del hierro y de los huecos se suman. Su inverso, más el flujo por el aire, da la inductancia de la bobina izquierda, y de ella sale la corriente a 6 V y 50 Hz."
+          },
+          "flash": {
+            "title": "El destello de la pila: 11,4 V como máximo",
+            "setting": "Las bobinas del comienzo de la página, 0,65 ms después de conectar la pila: es cuando la lámpara tiene más tensión.",
+            "reads": "Faraday vio saltar la aguja al hacer contacto. Mientras la batería seguía conectada, la aguja pronto volvía al reposo, como si el montaje le fuera indiferente.",
+            "why": "Comprueba la fórmula del destello por otro camino: los dos circuitos se calculan en pasos de 5 microsegundos.",
+            "step": "De las dos ecuaciones se despejan los cambios de las corrientes. En cada pequeño paso, las corrientes varían ese cambio por la duración del paso."
+          }
+        }
+      },
+      "symbols": {
+        "transformer_U12": "tensión a la izquierda y a la derecha",
+        "transformer_N12": "espiras a la izquierda y a la derecha",
+        "transformer_I12": "corriente a la izquierda y a la derecha",
+        "transformer_P": "potencia de la fuente",
+        "transformer_U1": "tensión de la fuente",
+        "transformer_R": "resistencia de la lámpara",
+        "transformer_Phi": "valor máximo del flujo magnético",
+        "transformer_f": "frecuencia",
+        "transformer_N1": "espiras a la izquierda",
+        "transformer_I1": "corriente a la izquierda",
+        "transformer_R1": "resistencia del hilo de la izquierda",
+        "transformer_L1": "inductancia de la bobina izquierda",
+        "transformer_mu0": "constante magnética",
+        "transformer_A": "sección del hierro",
+        "transformer_l": "camino por el hierro",
+        "transformer_mur": "permeabilidad relativa del hierro",
+        "transformer_g": "anchura de un hueco",
+        "transformer_Ls": "flujo de una espira por el aire, por amperio",
+        "transformer_i12": "corriente a la izquierda y a la derecha en este momento",
+        "transformer_u12": "tensión que queda tras la resistencia, a la izquierda y a la derecha",
+        "transformer_L12": "inductancia de las bobinas izquierda y derecha",
+        "transformer_M": "inductancia mutua de las dos bobinas",
+        "transformer_dt": "duración de un paso"
+      }
+    }
+  }
+}

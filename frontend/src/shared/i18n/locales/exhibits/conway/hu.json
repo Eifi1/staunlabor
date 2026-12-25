@@ -1,0 +1,187 @@
+{
+  "experiments": {
+    "conway": {
+      "at": {
+        "field": "Egy 112 × 56 sejtből álló mező, minden sejt élő vagy halott. Minden ütemben minden sejt megszámolja nyolc szomszédját: két vagy három élővel tovább él, kevesebbel vagy többel meghal; az a halott sejt, amelynek pontosan három élő szomszédja van, életre kel. Minden sejt egyszerre változik.",
+        "play": "Koppintson sejtekre, hogy életre keljenek vagy eltűnjenek, válasszon alakzatot vagy véletlen levest, és hagyja futni a nemzedékeket: egyenként, százat egyszerre vagy folyamatosan.",
+        "conway": "John Horton Conway 1970-ben találta ki a játékot; Martin Gardner még abban az évben, októberben mutatta be a Scientific American rovatában."
+      },
+      "view_field": "A sejtek mezeje",
+      "view_chart": "Élő sejtek a nemzedékek során",
+      "view_trick": "Az R-pentominó és a siklóágyú élő sejtjei 1200 nemzedéken át",
+      "view_glider": "A sikló a 0–4. nemzedékben",
+      "patterns": {
+        "glider": "Sikló",
+        "pulsar": "Pulzár csírája",
+        "rpentomino": "R-pentominó",
+        "pi": "Pi-heptominó",
+        "diehard": "Diehard",
+        "gun": "Siklóágyú",
+        "soup": "Véletlen leves",
+        "empty": "Üres mező",
+        "drawn": "Saját rajz"
+      },
+      "worlds": {
+        "plane": "Nyitott sík",
+        "torus": "Tórusz"
+      },
+      "play": {
+        "title": "Sejtek, négy szabály, nemzedékek",
+        "hint": "Egy koppintás életre kelt vagy eltüntet egy sejtet; egérrel húzva rajzolni is lehet. Hagyja futni, lépjen egy nemzedéket vagy százat egyszerre.",
+        "pattern": "Alakzat",
+        "world": "Szélek",
+        "speeds": {
+          "slow": "Lassú",
+          "medium": "Közepes",
+          "fast": "Gyors"
+        },
+        "density": "A leves sűrűsége",
+        "density_hint": "Az induláskor élő sejtek aránya. Cornu és Hilhorst 15 és 75 % között ugyanazt a végső sűrűséget találta.",
+        "step": "Egy nemzedékkel tovább",
+        "hundred": "Száz nemzedékkel tovább",
+        "new": "Új leves",
+        "again": "Elölről",
+        "caption": "A mező, 112 × 56 sejt: a nyitott síkon egy kivágás belőle, a tóruszon az egész, összekötött szélekkel.",
+        "generation": "Nemzedék",
+        "cells": "Élő sejtek",
+        "peak": "Eddigi legtöbb",
+        "peak_note": "a(z) {{g}}. nemzedékben",
+        "density_tile": "Sűrűség",
+        "density_note": "Cornu és Hilhorst: {{rho}} %",
+        "status": {
+          "empty": "A mező üres: koppintson sejtekre, vagy válasszon alakzatot.",
+          "start": "0. nemzedék: {{n}} élő sejt.",
+          "changing": "{{g}}. nemzedék: {{n}} élő sejt, még változik.",
+          "dies": "A(z) {{at}}. nemzedékben meghalt az utolsó sejt.",
+          "still": "A(z) {{at}}. nemzedék óta az alakzat áll: {{n}} sejtből álló csendélet.",
+          "oscillates": "A(z) {{at}}. nemzedék óta az alakzat {{p}} nemzedékenként visszatér: {{n}} sejtből álló oszcillátor.",
+          "moves": "Az alakzat {{p}} nemzedékenként eltolva újraépíti magát, és így {{v}} sebességgel halad: egy űrhajó.",
+          "settles_one": "A(z) {{at}}. nemzedék óta a sejtek száma {{n}} marad: csendéletek, villogók és elrepülő siklók maradtak. Egy sikló, amely még a maradék felé tart, ezt megváltoztathatja.",
+          "settles": "A(z) {{at}}. nemzedék óta a sejtek száma {{p}} nemzedékenként visszatér: csendéletek, oszcillátorok és elrepülő siklók maradtak. Egy sikló, amely még a maradék felé tart, ezt megváltoztathatja.",
+          "grows": "Nő: {{p}} nemzedékenként {{k}} sejttel több, vég nélkül.",
+          "capped_generations": "Az oldal legfeljebb {{max}} nemzedéket számol.",
+          "capped_cells": "{{max}} élő sejt fölött az oldal itt megáll."
+        }
+      },
+      "chart": {
+        "caption": "Élő sejtek a nemzedékek során; szaggatottan, mióta ismétlődik az alakzat vagy a száma.",
+        "axis_generation": "nemzedék",
+        "axis_cells": "élő sejtek"
+      },
+      "trick": {
+        "caption": "Élő sejtek a nyitott síkon: az R-pentominó, amely az 1103. nemzedéktől 116-nál nyugszik (szaggatott), és a siklóágyú, 30 nemzedékenként öt sejttel több.",
+        "axis_generation": "nemzedék",
+        "axis_cells": "élő sejtek",
+        "pentomino": "R-pentominó",
+        "gun": "Siklóágyú",
+        "glider": "A sikló a 0–4. nemzedékben: kettő után tükrözve, négy után újra önmaga, egy sejttel lejjebb és jobbra (szürkén a sarok, ahonnan indult)."
+      },
+      "sweet": {
+        "trick": "Minden sejt csak a nyolc szomszédját látja, mégis egy forma egy sejttel arrébb újraépítheti önmagát: négy nemzedékkel az indulás után a sikló újra ugyanaz az öt sejt, egy sejttel átlósan eltolva. Ez mozgás, amely semmi másból nem áll, mint számolásból, negyede annak, ami a lehető leggyorsabb.",
+        "numbers": "Ilyen darabokból következik a többi. Az R-pentominó öt sejtje a 821. nemzedékig 319-re nő, és 1103 nemzedék után 116-nál nyugszik meg, miközben hat sikló elrepül. A siklóágyú 30 nemzedékenként elenged egy siklót, minden alkalommal öt sejttel többet, és vég nélkül nő. A siklók jeleket vihetnek, az ágyúk és a blokkok kapcsolóként és memóriaként szolgálhatnak: így a játék mindent ki tud számolni, amit egy számítógép, és hogy egy alakzat valaha megnyugszik-e, általában nem jósolható meg."
+      },
+      "model": {
+        "intro": "Minden sejt él (1) vagy halott (0), és minden nemzedék egyetlen szabály szerint következik az előzőből, egyszerre minden sejtre alkalmazva.",
+        "rule": "Egy sejt a következő nemzedékben él, ha most pontosan három szomszédja él a nyolcból, vagy ha maga is él és kettő él közülük: a B3/S23 szabály, születés hárommal, túlélés kettővel vagy hárommal.",
+        "rule_numbers": "Gardner: minden születés és halál egyszerre történik, minden sejt úgy számolja a szomszédait, ahogy a lépés előtt voltak. Egy magányos sejt és bármely pár azonnal meghal; három egy sorban a középső körül fordul, ez a villogó.",
+        "light": "Egy sejt csak a szomszédait látja, így bármi legfeljebb egy sejtnyit terjed nemzedékenként, bármely irányba: Conway ezt nevezte fénysebességnek, c-nek. Egy alakzat, amely p nemzedékenként d sejttel arrébb újraépíti magát, v = d/p · c sebességgel halad.",
+        "light_numbers": "A sikló: d = 1 sejt átlósan, p = 4, tehát c/4, Gardner „a fénysebesség negyede”; lefelé és jobbra tart.",
+        "gun": "Maga az ágyú 30 nemzedékenként visszatér, és minden alkalommal eggyel több sikló van úton, öt sejt: a száma 30 nemzedékenként öttel nő, nemzedékenként egy hatod sejttel.",
+        "gun_numbers": "Az első siklója a 15. nemzedékben válik le (Wikipédia); 1200 nemzedék után 236 élő sejt van. A díjat, amelyet Conway egy vég nélkül növő alakzatra tűzött ki, 1970 novemberében egy Bill Gosper vezette MIT-csoport nyerte el ezzel az ágyúval.",
+        "torus": "A tóruszon a mezőnek véges sok állapota van, 2 a sejtjei számának hatványán. Előbb-utóbb egynek vissza kell térnie, és onnantól minden körbe fut: a tóruszon minden alakzat ciklusban végződik. A nyitott síkon nem, ott az ágyú vég nélkül nő.",
+        "torus_numbers": "112 × 56 sejt: 2⁶²⁷², egy 1889 jegyű szám. A tóruszon az ágyú siklói a másik oldalról visszatérnek és szétlövik: a 605. nemzedéktől 62 sejt marad. Az R-pentominó siklói is visszahullanak a maradékába, amely csak 1710 nemzedék után nyugszik meg.",
+        "density": "Egy véletlen leves is megnyugszik a tóruszon, és az élő sejtek állandó aránya marad: Cornu és Hilhorst nagy tóruszokon ρ* = 0,02872-t talált, ugyanazt körülbelül 0,15 és 0,75 közötti kezdeti sűrűségekre.",
+        "density_numbers": "Az oldal levese (kezdőérték 1970, 30 %): 1928 sejt, egy nemzedék után 2133, a 4253. nemzedéktől 2-es periódusú ciklus 180 sejttel, 2,87 %. Húsz leves (kezdőértékek 0-tól 19-ig) 1,82 és 3,79 % között végződik, átlagosan 2,96 %-nál, kicsit Cornu és Hilhorst sokkal nagyobb tóruszokon mért értéke fölött. 5 %-os kezdetnél 0,29 % marad; 90 %-nál minden meghal a 2. nemzedékben.",
+        "universal": "Két sikló, jó helyre lőve egy blokkra, közelebb húzza, három eltolja: egy számláló. Siklókból felépíthetők az ÉS, VAGY és NEM logikai kapuk. Velük a játék mindent ki tud számolni, amit egy számítógép (Wikipédia, Berlekamp, Conway és Guy nyomán). A másik oldal: hogy egy alakzat valaha megnyugszik-e, általában nem dönthető el."
+      },
+      "computed": {
+        "system": "A rendszer az élő sejtek halmaza. Egy nemzedék: minden élő sejt eggyel növeli nyolc szomszédja számlálóját, majd a szabály a számlálókról olvasható le; a munka az élő sejtekkel nő, nem a mezővel. A tóruszon a számítás a mezőt egyetlen hosszú bináris számként tartja, sejtenként egy bittel, és egy nemzedék nagyjából hatvan művelet rajta: a mező nyolcféleképp eltolva és bitenként összeadva.",
+        "sum": "A szomszédok száma mint a mező összege, egy sejttel eltolva mind a nyolc irányba.",
+        "verdict": "Hogy mi lesz egy alakzatból, az oldal a történetéből olvassa ki: ha egy nemzedék megegyezik az előző 30 egyikével (a síkon eltolva is), biztosan ismétlődik: csendélet, oszcillátor vagy űrhajó. Különben nyugodtnak számít, ha élő sejtjeinek száma 120 nemzedék óta legfeljebb 30-as periódussal tér vissza, és növekvőnek, ha ugyanannyi ideje egyenletesen nő. Ez ítélet: egy sikló a maradék felé tartva felboríthatja.",
+        "settled": "Nyugodt: a szám p periódussal ismétlődik a t₀ nemzedéktől az elért g nemzedékig, legalább 120 nemzedéken át.",
+        "verdict_numbers": "A szabály pontosan eltalálja a forrásokat: az R-pentominó 1103-tól nyugodt 116 sejttel (felismerve az 1223. nemzedékben), a pi 173-tól, a pulzár 32-től, az ágyú 30-anként öt sejt.",
+        "soup": "A leves: a mező minden sejtje él, ha véletlen száma a sűrűség alatt van; a számok a Mulberry32-ből és egy kezdőértékből jönnek, soronként. Az első leves 1970-ből jön, Gardner rovatának évéből; az „Új leves” a következő kezdőértéket veszi.",
+        "left_out": "Kimaradt: más szabályok (HighLife, Seeds) és más rácsok; a Hashlife óriási alakzatokhoz; nagyobb mező; a játékban épített számítógépek, amelyeket az oldal leír, de nem futtat."
+      },
+      "symbols": {
+        "s": "a sejt állapota, 1 élő, 0 halott",
+        "iverson": "1, ahol az állítás igaz, különben 0",
+        "N": "az x sejt élő szomszédai",
+        "U": "az x melletti nyolc sejt, egyenesen és átlósan",
+        "t": "a nemzedék",
+        "v": "egy űrhajó sebessége",
+        "d": "mennyit haladt, amikor újra önmaga",
+        "p": "a periódusa",
+        "c": "a fénysebesség, nemzedékenként egy sejt",
+        "vG": "a sikló sebessége",
+        "Nt": "az élő sejtek",
+        "Z": "a mező állapotai a tóruszon",
+        "WH": "a mező szélessége és magassága",
+        "rho": "a mező élő része",
+        "rhostar": "az arány, amelynél egy leves nagy tóruszon megnyugszik",
+        "sigma": "a mező i sejttel jobbra és j sejttel lefelé eltolva",
+        "ij": "az eltolás jobbra és lefelé",
+        "t0": "a nemzedék, amelytől a szám ismétlődik",
+        "g": "az elért nemzedék",
+        "unit_speed": "sejt/nemzedék",
+        "unit_cells": "sejt",
+        "unit_generations": "nemzedék"
+      }
+    },
+    "checks": {
+      "cases": {
+        "conway": {
+          "glider": {
+            "title": "A sikló: c/4",
+            "setting": "A sikló a nyitott síkon.",
+            "reads": "Gardner: két lépés után a sikló tükrözött, két további után kiegyenesedett, és egy sejttel átlósan lefelé és jobbra került; mivel négy lépésben egy sejttel arrébb ismétli magát, a fénysebesség negyedével siklik, egy sakkbeli király sebességének negyedével.",
+            "why": "Ellenőrzi az oldal szabályát és ismétléskeresését: a sikló négy nemzedékkel később önmagával egyezik, egy sejttel arrébb, 1/4 = 0,25 sejt nemzedékenként."
+          },
+          "rpentomino": {
+            "title": "R-pentominó: nyugodt 1103 után",
+            "setting": "Az R-pentominó a nyitott síkon, az oldal kezdete.",
+            "reads": "Angol Wikipédia: az R-pentominónak 1103 nemzedék kell a stabilizálódáshoz; ekkor 116 sejtje van, és hat siklót bocsátott ki, az első valaha talált űrhajókat. Gardner 1970-ben: sorsa 460 lépés után még ismeretlen.",
+            "why": "Ellenőrzi az oldal teljes számítását 1103 nemzedéken át és nyugalmi szabályát a forrás számával szemben: 1103-tól a szám 116 marad."
+          },
+          "pi": {
+            "title": "Pi: nyugodt 173 után",
+            "setting": "A pi-heptominó a nyitott síkon.",
+            "reads": "Gardner: ha a H középső korongját egy sejttel feljebb toljuk, ívvé, pivé, a változás drasztikus; csak 173 lépés után nyugszik meg öt villogóvá, hat blokká és két tóvá.",
+            "why": "Ellenőrzi az ismétléskeresést egy hosszú történeten: a 173. nemzedéktől 2-es periódusú ciklus, 5·3 + 6·4 + 2·8 = 55 sejt."
+          },
+          "pulsar": {
+            "title": "A pulzár: 32 után",
+            "setting": "A pulzár csírája a nyitott síkon: öt egy sorban, mindkét vége alatt egy sejt.",
+            "reads": "Gardner: a CP 48-56-72 pulzár 3-as periódusú oszcillátor 48, 56 és 72 koronggal; 32 lépésben jön létre egy heptominóból, öt korong egy sorban, mindkét vég alatt egy-eggyel.",
+            "why": "Ellenőrzi az oldal számítását és ismétléskeresését: a 32. nemzedéktől az alakzat 3-anként ismétlődik, 48, 56 és 72 sejttel."
+          },
+          "gun": {
+            "title": "A siklóágyú: 30-anként egy",
+            "setting": "Gosper siklóágyúja a nyitott síkon.",
+            "reads": "Angol Wikipédia: a Gosper-féle siklóágyú az első siklóját a 15. nemzedékben adja, onnantól 30 nemzedékenként egy újabbat; Gardner: a siklónak öt korongja van.",
+            "why": "Ellenőrzi, hogyan ismeri fel az oldal a növekedést: a száma 30 nemzedékenként öttel nő, egy siklóval."
+          },
+          "soup": {
+            "title": "Egy leves a tóruszon: 0,02872",
+            "setting": "Az oldal levese a tóruszon: 30 % élő, kezdőérték 1970.",
+            "reads": "Cornu és Hilhorst, 0,3 sűrűségű levesek összekötött szélű L×L tóruszokon: a nyugalmi sűrűség végtelen tóruszra kivetítve ρ* = 0,02872 ± 0,00001; körülbelül 0,15 és 0,75 közötti kezdeti sűrűségekre ugyanaz.",
+            "why": "Ellenőrzi az oldal levesét a kisebb tóruszán a nagy tóruszok sűrűségével szemben: egyetlen leves, ezért a tűrés tág, a fele; húsz leves ezen a tóruszon 17 %-kal szóródik 0,0296 körül, és ez véletlenül 0,07 %-ra esik a forrástól."
+          }
+        }
+      },
+      "symbols": {
+        "conway_v": "a sikló sebessége, sejt nemzedékenként",
+        "conway_d": "ennyi sejtet haladt, amikor újra önmaga",
+        "conway_p": "ennyi nemzedék, amíg újra önmaga",
+        "conway_c": "fénysebesség, nemzedékenként egy sejt",
+        "conway_N": "élő sejtek",
+        "conway_t": "a nemzedék",
+        "conway_t0": "a nemzedék, amelytől nyugodt",
+        "conway_P": "az alakzat, élő sejtjei",
+        "conway_rho": "a tórusz élő része",
+        "conway_rhostar": "az arány végtelen tóruszon",
+        "conway_WH": "a tórusz szélessége és magassága, sejt"
+      }
+    }
+  }
+}

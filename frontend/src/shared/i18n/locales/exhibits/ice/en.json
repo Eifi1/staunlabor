@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "ice": {
+      "at": {
+        "lake": "A winter classic: after a few cold nights a lake freezes over. How thick is the ice after a week at −10 °C – and after two?",
+        "question": "Ice grows from below. The water under it stays at 0 °C, and the heat it gives off as it freezes has to get up through the ice to the cold air. The thicker the ice, the longer that way – so twice the time does not make twice the ice."
+      },
+      "play": {
+        "title": "The lake, cut open",
+        "hint": "Set the frost and let the days run. The ice grows at its bottom. This is not a safety guide: go only onto ice that the authorities have opened.",
+        "air": "Air temperature",
+        "air_hint": "The day's mean, held for the whole frost.",
+        "days": "Days of frost",
+        "days_hint": "From the first skin of ice on: 1 to 60 days.",
+        "snow": "Snow on the ice",
+        "snows": {
+          "none": "none",
+          "some": "5 cm"
+        },
+        "wind": "Wind, W/(m²·K)",
+        "wind_hint": "How much heat the air takes from the ice for each degree it is colder: between 10 and 25 W/(m²·K) in the literature, depending on the wind.",
+        "speeds": {
+          "12": "½ day a second",
+          "24": "1 day a second",
+          "48": "2 days a second"
+        },
+        "ready": "The lake has just frozen over. Start the frost.",
+        "running": "Day {{day}}: the ice is {{thickness}} cm thick.",
+        "restart": "New frost",
+        "air_at": "Air {{air}} °C",
+        "day_at": "Day {{day}}",
+        "top_at": "Top of the ice {{top}} °C",
+        "top_snow_at": "Ice under the snow {{top}} °C",
+        "water_at": "Water 0 °C",
+        "view": "The lake cut open on day {{day}}: ice {{thickness}} cm thick, its top at {{top}} °C, in air at {{air}} °C",
+        "caption": "The ice drawn to scale against the ruler, in cm from its top. Its bottom is at 0 °C, where the water freezes on; its top is colder, but warmer than the air."
+      },
+      "figures": {
+        "day": "Day",
+        "thickness": "Ice",
+        "top": "Top of the ice"
+      },
+      "chart": {
+        "thickness": "Ice",
+        "days": "Days of frost",
+        "lake": "This lake",
+        "stefan": "Stefan, √t",
+        "rule": "Rule of thumb",
+        "slrg": "SLRG: 10–12 cm",
+        "air": "{{air}} °C"
+      },
+      "numbers": {
+        "title": "The frost in numbers",
+        "hint": "On the frost's last day, by each of the page's laws.",
+        "ice": "The ice",
+        "degree_days": "Degree-days",
+        "lake": "This lake",
+        "stefan": "Stefan's √t",
+        "neumann": "Neumann, exact",
+        "rule": "Rule of thumb",
+        "why": "Why less than Stefan's",
+        "top": "Top of the ice",
+        "cover": "Air and snow, as ice",
+        "stefan_cm_day": "Stefan's coefficient",
+        "rule_cm_day": "The rule's coefficient",
+        "stefan_number": "Stefan number St"
+      },
+      "model": {
+        "intro": "Under the ice the water is at 0 °C, its freezing point. For every centimetre of ice to grow, the freezing water gives off heat, and that heat has to get through the ice to the air. Through ice h thick it flows only as fast as the difference across it allows: thick ice lets less through, so it grows more slowly.",
+        "balance": "The heat the freezing water gives off each second, on the left, is the heat that flows up through the ice, on the right – if the top of the ice is at the air's temperature and the ice's temperature falls evenly from its bottom to its top (Stefan's picture).",
+        "stefan": "From h = 0 this gives Stefan's law: the ice grows with the square root of the time – more precisely, of the frost's degree-days θ. With ice's values (2.22 W/(m·K), 916.2 kg/m³, 333.55 kJ/kg) that is 3.54 cm for every √(°C·day): a week at −10 °C, 70 degree-days, makes 29.6 cm.",
+        "neumann": "Stefan's picture leaves out that the ice itself has to cool below 0 °C. The exact solution, Franz Neumann's, takes that in: the edge lies at 2λ√(α_i t). At −10 °C, St = 0.061 and the ice is 29.3 cm thick after the week, only 1.0 % less. The ice's own warmth hardly counts.",
+        "air": "What slows a real lake is the air: it takes heat from the ice only at h_ia per degree of difference, between 10 and 25 W/(m²·K) in the literature, depending on the wind. On top of the ice the air is worth as much as 22.2 cm of ice at 10 W/(m²·K), 12.7 cm at the page's 17.5 and 8.9 cm at 25. Snow insulates far more: 5 cm of settled snow, 0.23 W/(m·K), are worth 48 cm of ice. Both add to the ice: after the week 19.6 cm at the page's 17.5, 14.8 cm at 10, 22.1 cm at 25 – and 6.8 cm under the snow.",
+        "rule": "Engineers estimate lake ice from the degree-days alone. The U.S. Army Corps of Engineers takes C = 0.8 inches per √(°F·day) for a windy lake without snow, 2.73 cm per √(°C·day), and 0.5 to 0.7 for an average lake with snow; the page takes 0.6, 2.04 cm. After the week that makes 22.8 cm and 17.1 cm.",
+        "guide": "This page is not a guide to going on the ice, and it says nothing of what ice carries. The Swiss Lifesaving Society SLRG recommends waiting for an ice thickness of 10 to 12 cm before a water body is opened to the public – the two lines across the chart – and to go only onto ice that the authorities have opened. Real ice is not even: it has cracks, air bubbles and white ice in it, it is thinner where streams come in and near the shore, and snow hides all of it."
+      },
+      "symbols": {
+        "h": "thickness of the ice",
+        "rho": "density of ice, 916.2 kg/m³",
+        "L": "heat of fusion of water, 333.55 kJ/kg",
+        "k": "thermal conductivity of ice, 2.22 W/(m·K)",
+        "t": "time since the lake froze over",
+        "TF": "freezing point of the water, 0 °C",
+        "TA": "temperature of the air",
+        "theta": "the frost's degree-days, in kelvin-seconds",
+        "lambda": "Neumann's number, from the equation beside it",
+        "alpha": "thermal diffusivity of ice, k_i/(ρ_i·c_i)",
+        "St": "Stefan number",
+        "c": "specific heat capacity of ice, 2.05 kJ/(kg·K)",
+        "R": "what lies on the ice: the resistance of the air and the snow",
+        "hia": "heat transfer from the ice to the air, 10 to 25 W/(m²·K)",
+        "ds": "depth of the snow on the ice",
+        "ks": "thermal conductivity of the snow, 0.23 W/(m·K)",
+        "C": "the rule's coefficient: 2.73 for a windy lake without snow, 2.04 for a lake with snow",
+        "theta_d": "degree-days of frost"
+      },
+      "sweet": {
+        "degree_days": "The trick: only the degree-days count, the frost's degrees times its days. 70 degree-days make 19.6 cm of ice on the page's lake, whether they come as a week at −10 °C, 3.5 days at −20 °C or two weeks at −5 °C.",
+        "root": "And twice the degree-days do not make twice the ice: every new centimetre has to give off its heat through all the ice above it. After two weeks at −10 °C the ice is 31.1 cm thick, not 39. Stefan's ice, its top at the air's temperature, goes exactly with the square root: √2 times as thick, 41.9 cm instead of 29.6. On a real lake the air still holds the ice back, the more so the thinner it is.",
+        "snow": "That is why snow matters so much: 5 cm of it on the ice are worth 48 cm of ice. Under them the week makes only 6.8 cm, about a third of the bare lake's.",
+        "chart_hint": "The ice against the days at −5, −10 and −20 °C, with your wind and snow. The lines across: the 10 to 12 cm the SLRG recommends waiting for before a lake is opened to the public."
+      },
+      "computed": {
+        "system": "The whole model is one first-order differential equation for the thickness: the heat the freezing water gives off goes through the ice and whatever lies on it, one resistance after the other. It can be separated and solved exactly; nothing is stepped in time.",
+        "solved": "Separated and integrated from h = 0: a quadratic in h whose positive root is the thickness at every moment of the frost. Turned round, the same line says when the ice is thick enough for a load.",
+        "neumann": "Neumann's λ is found by halving an interval 64 times; λ·e^(λ²)·erf λ is summed as its power series, whose terms are all positive.",
+        "data": "Ice's density, thermal conductivity and specific heat at 0 °C come from Engineering ToolBox's table, the heat of fusion from Wikipedia. The air's heat transfer, 10 to 25 W/(m²·K), and the snow's conductivity come from the review by Zhaka, Bridges, Riska and Cwirzen (2022), the rule of thumb from the U.S. Army Corps of Engineers (2004), the SLRG's recommendation as SRF reported it on 7 January 2026.",
+        "check": "The page's tests step the differential equation a second time by Runge–Kutta and compare it with the solution, and check Neumann's λ against the error function. The computing happens in your browser, with the same formulas as the site's engine.",
+        "left_out": "Left out: the time the lake takes to freeze over – the clock starts with the first skin of ice; the heat the water brings up from below, and currents; sunshine by day and the clear sky at night, which the air's temperature does not hold; that colder ice conducts a little better; snow falling over the winter instead of lying from the start, its weight pressing the ice under water, and the slush that freezes on top as white ice; ice that is not even. The air's heat transfer is taken for the top of the snow too."
+      }
+    },
+    "checks": {
+      "cases": {
+        "ice": {
+          "stefan": {
+            "title": "Stefan's coefficient",
+            "setting": "Pure ice from the review: k = 2.07 W/(m·K) by Yen's formula at 0 °C, 917 kg/m³, 3.88 W·d/kg. Measured is the page's √(2k/(ρL)) in mm per √(°C·day).",
+            "reads": "Zhaka et al.: H_I = √(2k_i·θ/(ρ_i·L_i)), θ the cumulative freezing degree-days, and Stefan's constant a = √(2k_i/(ρ_i·L_i)); for pure ice 34.12 mm °C^(−0.5) d^(−0.5).",
+            "why": "Checks the square-root law and its units: degree-days in kelvin-days, the latent heat in watt-days per kilogram (the review prints W d⁻¹ kg⁻¹). The page's own ice, 2.22 W/(m·K), gives 35.43 mm."
+          },
+          "neumann": {
+            "title": "Neumann's exact solution",
+            "setting": "A week at −10 °C, the top of the ice held at the air's temperature.",
+            "reads": "Wikipedia: s(t) = 2λ√(αt), βλ = e^(−λ²)/(√π·erf λ), β the latent heat over the specific sensible heat; ice 916.2 kg/m³, 2.22 W/(m·K), 2.050 kJ/(kg·K) (Engineering ToolBox), L = 333.55 kJ/kg (Wikipedia).",
+            "why": "Checks the exact thickness the page shows beside Stefan's: 29.35 cm, 1.0 % less than 29.64 cm. The engine sums erf as a series; the hand takes the library's erf.",
+            "step": "One step from the source: Wikipedia melts ice at 0 °C from a warm wall; here water at 0 °C freezes from a cold one. It is the same problem with the phases swapped: the ice conducts, its top is at the air's temperature, and β = L/(c·(0 °C − T_A))."
+          },
+          "windy": {
+            "title": "The rule of thumb, windy lake",
+            "setting": "A week at −10 °C on a lake without snow.",
+            "reads": "ERDC/CRREL TN 04-3: t_i = C·(AFDD)^0.5, the ice in inches, AFDD the sum over the days of 32 °F minus the day's mean in °F; C = 0.8 for a windy lake with no snow.",
+            "why": "Checks the conversion to the page's units: −10 °C is 14 °F, 18 °F·days a day, 126 in the week; 0.8·√126 = 8.98 inches, 22.81 cm."
+          },
+          "air": {
+            "title": "Ice under the air alone",
+            "setting": "A week at −10 °C without snow, at the low end of the air's heat transfer: h_ia = 10 W/(m²·K).",
+            "reads": "Zhaka et al.: H_I = √((k_i/h_ia)² + 2k_i·θ/(ρ_i·L_i)) − k_i/h_ia, with h_ia between 10 and 25 W m⁻² °C⁻¹, depending on the wind (after Ashton).",
+            "why": "Checks the thickness the page shows at the air's lowest heat transfer: 14.83 cm, half of Stefan's 29.64 cm. The engine writes the root so that thin ice loses no digits."
+          },
+          "snow": {
+            "title": "Ice under snow",
+            "setting": "The same week with 5 cm of settled snow on the ice and the page's wind, 17.5 W/(m²·K).",
+            "reads": "Zhaka et al.: H_I = √(k_i²·h_e² + 2k_i·θ/(ρ_i·L_i)) − k_i·h_e, h_e = H_S/k_s + 1/h_sa; k_s = 2.22362·ρ_s^1.885 (Yen), 0.23 W m⁻¹ °C⁻¹ at 300 kg m⁻³.",
+            "why": "Checks the snow's insulation: 6.82 cm after the week instead of 19.56 cm. The review leaves h_sa to the snow's surface; the page takes the air's h_ia for it."
+          }
+        }
+      },
+      "symbols": {
+        "ice_H": "thickness of the ice",
+        "ice_k": "thermal conductivity of ice",
+        "ice_theta_d": "cumulative freezing degree-days",
+        "ice_theta_s": "the frost's degrees times its duration",
+        "ice_rho": "density of ice",
+        "ice_L_wd": "heat freezing gives off, in watt-days per kilogram",
+        "ice_L": "heat freezing gives off",
+        "ice_a": "Stefan's coefficient",
+        "ice_s": "position of the edge between ice and water",
+        "ice_lambda": "Neumann's number",
+        "ice_alpha": "thermal diffusivity of ice",
+        "ice_t": "time",
+        "ice_beta": "Stefan number as Wikipedia writes it: latent over sensible heat",
+        "ice_c": "specific heat capacity of ice",
+        "ice_TA": "air temperature",
+        "ice_ti": "thickness of the ice in inches",
+        "ice_C": "the rule's coefficient",
+        "ice_afdd": "accumulated freezing degree-days",
+        "ice_Ta": "the day's mean air temperature",
+        "ice_hia": "heat transfer from the ice to the air",
+        "ice_he": "resistance of the snow and the air above it",
+        "ice_HS": "depth of the snow",
+        "ice_ks": "thermal conductivity of the snow",
+        "ice_hsa": "heat transfer from the snow to the air",
+        "ice_rhos": "density of the snow"
+      }
+    }
+  }
+}

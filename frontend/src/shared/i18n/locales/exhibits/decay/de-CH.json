@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "decay": {
+      "at": {
+        "box": "Hundert Würfel in einer Kiste. Werfen Sie alle, nehmen Sie jeden heraus, der eine Sechs zeigt, und werfen Sie den Rest wieder. Und wieder.",
+        "fall": "Welcher Würfel als nächster geht, weiss niemand. Und doch leert sich die Kiste jedes Mal gleich: Nach knapp vier Würfen ist etwa die Hälfte weg, nach knapp acht sind es drei Viertel.",
+        "atoms": "So zerfällt eine radioaktive Probe. Jedes Atom geht für sich, zufällig, und doch halbiert sich die Probe in immer derselben Zeit, ihrer Halbwertszeit."
+      },
+      "view": "Die Kiste von oben: die Würfel, die noch drin sind, mit der Augenzahl ihres letzten Wurfs; farbig die, die dieser Wurf herausnimmt",
+      "play": {
+        "title": "Würfeln",
+        "hint": "Werfen Sie einmal oder so lange, bis die Kiste leer ist. Farbig sind die Würfel, die der letzte Wurf herausnimmt; beim nächsten fehlen sie. «Neue Würfel» nimmt einen neuen Lauf mit anderen Zufallszahlen; derselbe Lauf fällt jedes Mal gleich.",
+        "once": "Werfen",
+        "until": "Werfen, bis leer",
+        "all": "Bis zum Ende",
+        "again": "Alle zurück in die Kiste",
+        "new": "Neue Würfel",
+        "caption": "{{dice}} Würfel ({{die}}), Lauf {{run}}, schematisch.",
+        "waiting": "{{dice}} Würfel liegen in der Kiste bereit.",
+        "status": "Wurf {{throw}}: {{out}} heraus, {{left}} noch in der Kiste.",
+        "done_one": "Die Kiste ist nach {{throws}} Wurf leer. Ein Würfel blieb im Mittel {{stay}} Würfe.",
+        "done_other": "Die Kiste ist nach {{throws}} Würfen leer. Ein Würfel blieb im Mittel {{stay}} Würfe.",
+        "expected": "Durchgezogen: die erwartete Zahl, das Gesetz des Zerfalls; gestrichelt: eine Streuung darüber und darunter."
+      },
+      "figures": {
+        "throws": "Würfe",
+        "left": "In der Kiste",
+        "out": "Beim letzten Wurf heraus",
+        "stay": "Würfe pro Würfel im Mittel",
+        "expected_left": "Erwartet in der Kiste",
+        "expected_spread": "Erwartete Streuung σₖ",
+        "half_life": "Halbwertszeit (Würfe)"
+      },
+      "chart": {
+        "hint": "Die Würfel in der Kiste nach jedem Wurf. Sobald die Antwort draussen ist, kommen die erwartete Zahl und ihr Band dazu.",
+        "count": "Würfel in der Kiste",
+        "expected": "Erwartet",
+        "upper": "Erwartet + σₖ",
+        "lower": "Erwartet − σₖ",
+        "half": "Hälfte",
+        "dice": "Würfel",
+        "throws": "Würfe",
+        "trick_hint": "Der Anteil, der noch in der Kiste liegt, für den Würfel, den Sie gewählt haben: die Würfel, ein Punkt nach jedem Wurf, und die Kurve, die mit p als Rate herauskäme.",
+        "law": "Würfel, (1 − p)ᵏ",
+        "continuous": "Rate p, e^(−p·t)",
+        "share": "Anteil in der Kiste (%)"
+      },
+      "change": {
+        "title": "Die Kiste füllen",
+        "hint": "Mehr oder weniger Würfel, ein anderer Würfel, mehr Augenzahlen, die herausnehmen. Jede Änderung legt alle Würfel zurück in die Kiste.",
+        "die": "Würfel",
+        "die_option": "W{{sides}}",
+        "dice": "Würfel in der Kiste",
+        "dice_hint": "Wie viele Würfel zu Beginn in der Kiste liegen.",
+        "marked": "Augenzahlen, die herausnehmen",
+        "marked_hint": "Wie viele Seiten eines Würfels ihn herausnehmen: die höchsten, beim W6 mit einer Seite die Sechs.",
+        "status": "Ein Würfel kommt heraus, wenn er {{faces}} zeigt: p = {{p}} pro Wurf.",
+        "faces_one": "{{face}}",
+        "faces_two": "{{a}} oder {{b}}",
+        "faces_range": "{{from}} bis {{to}}"
+      },
+      "model": {
+        "intro": "Ein Würfel hat kein Gedächtnis: Wie oft er schon geworfen wurde, ändert nichts an seinem nächsten Wurf. Darum geht jeder Wurf gleich mit ihm um, und alles Weitere folgt aus einer einzigen Zahl, der Wahrscheinlichkeit, dass er herauskommt.",
+        "chance": "Ein Würfel mit s Seiten kommt heraus, wenn er eine von m bestimmten zeigt: beim Würfel der Ausstellung eine von sechs, p = 1/6 = 0.167.",
+        "law": "Jeder Wurf lässt im Mittel fünf Sechstel der Würfel in der Kiste, k Würfe also (5/6)ᵏ. Das ist das Gesetz des radioaktiven Zerfalls, bei jedem ganzen Wurf genau, mit der Zerfallskonstante λ = ln(6/5) = 0.182 pro Wurf.",
+        "half_life": "Nach so vielen Würfen ist im Mittel die Hälfte weg: 3.80 bei den Sechsen, ob hundert Würfel in der Kiste liegen oder zehn. Nach doppelt so vielen ist noch ein Viertel da.",
+        "spread": "Ein Wurf von hundert Würfeln nimmt im Mittel 16.7 heraus, mit einer Streuung von 3.7: die Binomialverteilung. Die Würfel, die noch in der Kiste liegen, streuen ebenso: nach vier Würfen 48.2, plus oder minus 5.0.",
+        "limit": "Wirft man immer öfter, jedes Mal mit kleinerer Wahrscheinlichkeit, werden die Schritte zu dieser Differentialgleichung, dem Gesetz einer radioaktiven Probe, deren Atome in jedem Augenblick zerfallen können. Ihre Lösung ist die Kurve durch die Punkte der Würfel."
+      },
+      "symbols": {
+        "p": "Wahrscheinlichkeit, dass ein Würfel bei einem Wurf herauskommt",
+        "m": "Seiten, die ihn herausnehmen",
+        "s": "Seiten des Würfels",
+        "mean": "Würfel in der Kiste nach k Würfen, im Mittel",
+        "n0": "Würfel zu Beginn",
+        "k": "Würfe",
+        "lambda": "Zerfallskonstante",
+        "per_throw": "pro Wurf",
+        "throws": "Würfe",
+        "e": "eulersche Zahl, 2.718…",
+        "half": "Halbwertszeit",
+        "sigma": "Streuung der Würfel, die ein Wurf herausnimmt",
+        "n": "Würfel, die geworfen werden",
+        "sigma_k": "Streuung der Würfel in der Kiste nach k Würfen",
+        "rate": "wie schnell die Zahl der Würfel fällt",
+        "t": "Zeit, in Würfen gezählt"
+      },
+      "computed": {
+        "system": "Hier bewegt sich nichts nach einer Differentialgleichung: Der Zufall entscheidet über jeden Würfel, und die Seite rechnet, was er im Mittel tut, Wurf um Wurf.",
+        "steps": "Jeder Wurf nimmt dem Mittel den Anteil p. Die Varianz bekommt die Streuung des neuen Wurfs, p·(1 − p) mal die Würfel darin, zu der alten dazu, die mit (1 − p)² schrumpft (das Gesetz der totalen Varianz).",
+        "variance": "Varianz der Würfel in der Kiste nach k Würfen",
+        "random": "Die Würfe selbst zieht ein Zufallsgenerator mit Startwert (Mulberry32, aus ganzen Zahlen mit 32 Bit). Wurf um Wurf nehmen die Würfel, die noch in der Kiste liegen, der Reihe nach je die nächste Zahl. Derselbe Startwert gibt in Ihrem Browser, im Rechenkern der Seite und in ihren Tests dieselben Würfe; «Neue Würfel» nimmt den nächsten.",
+        "face": "Aus der Zahl u wird die Augenzahl a. Ein Würfel kommt heraus, wenn a eine der m höchsten ist, beim W6 mit einer Seite die Sechs.",
+        "a": "Augenzahl, die der Würfel zeigt",
+        "u": "Zahl des Zufallsgenerators, von 0 bis unter 1",
+        "check": "Die Tests der Seite rechnen die erwartete Zahl mit genauen Brüchen nach und die Streuung mit der Binomialverteilung der Würfel, die noch drin sind. An Läufen von tausend Würfeln prüfen sie, dass die Würfel der Kurve innerhalb von vier Streuungen folgen. Gerechnet wird in Ihrem Browser, mit denselben Formeln wie im Rechenkern der Seite.",
+        "left_out": "Weggelassen: Würfel, die nicht gerecht fallen oder auf einer Kante liegen bleiben; eine Hand, die sich verzählt. Und die Zeit zwischen den Würfen: Ein Würfel kann nur bei einem Wurf herauskommen, ein Atom in jedem Augenblick. Die Würfel sind ein Modell des Zerfalls, keine Probe."
+      },
+      "sweet": {
+        "memory": "Der Trick: Ein Würfel weiss nicht, wie lange er schon in der Kiste liegt. Darum nimmt jeder Wurf im Mittel denselben Anteil von dem, was noch da ist, und ein fester Anteil pro Schritt ergibt eine Exponentialfunktion: nach 3.80 Würfen die Hälfte weg, nach weiteren 3.80 die Hälfte vom Rest, gleich wie viele Würfel noch in der Kiste liegen. Ein Würfel bleibt im Mittel sechs Würfe, den letzten mitgezählt.",
+        "rate": "Ein Rätsel dazu: Nimmt man 1/6 als Rate, dN/dt = −N/6, kommt als Halbwertszeit 6·ln 2 = 4.16 Würfe heraus. Die Würfel sagen 3.80. Sie gehen nur beim Wurf, alle auf einmal, nicht nach und nach dazwischen: Fünf Sechstel pro Wurf entsprechen einer Rate von ln(6/5) = 0.182, etwas mehr als 1/6 = 0.167. Je kleiner die Wahrscheinlichkeit pro Wurf, desto näher kommen sich die beiden: beim W20 mit einer Seite 13.51 gegen 13.86 Würfe.",
+        "half": "Halbwertszeit der Würfel (Würfe)",
+        "continuous": "Mit p als Rate (Würfe)",
+        "life": "Würfe pro Würfel im Mittel",
+        "empty": "Bis {{dice}} Würfel weg sind (Würfe)",
+        "band": "Und der Zufall? Die Zahl der Würfel wächst mit N₀, ihre Streuung nur mit √N₀. Nach einer Halbwertszeit ist das Band ±√N₀/2 breit: 5 Würfel bei 100, 15.8 bei 1000. Darum folgt eine Kiste mit tausend Würfeln der Kurve, eine mit zehn springt um sie herum. Eine radioaktive Probe hat unvorstellbar viele Atome; ihre Kurve ist glatt.",
+        "empty_text": "Bis die Kiste ganz leer ist, dauert es viel länger als eine Halbwertszeit, und es hängt kaum an der Zahl der Würfel: Hundert sind im Mittel nach 29 Würfen alle weg, tausend nur 12.6 Würfe später."
+      }
+    },
+    "checks": {
+      "cases": {
+        "decay": {
+          "half_life": {
+            "title": "Die Halbwertszeit der Würfel",
+            "setting": "Hundert Würfel, die Sechsen kommen heraus.",
+            "reads": "Nach t Würfen sind (5/6)ᵗ·N₀ Würfel übrig; die Hälfte ist es bei τ = ln(2)/ln(6/5) ≈ 3.80 Würfen.",
+            "why": "Prüft die Halbwertszeit, die die Seite nennt: 3.8018 Würfe, dort aus dem Logarithmus von 1 − 1/6 gerechnet, hier aus dem von 6/5. Die Quelle stellt die falsche Antwort daneben: mit 1/6 als Rate 6·ln 2 = 4.16."
+          },
+          "four_throws": {
+            "title": "Nach vier Würfen",
+            "setting": "Hundert Würfel, die Sechsen kommen heraus, vier Würfe.",
+            "reads": "Nach t Würfen sind im Mittel (5/6)ᵗ·N₀ Würfel übrig: nach vier 100·625/1296 = 48.23.",
+            "why": "Prüft die erwartete Zahl, die die Seite Wurf um Wurf mit dem Faktor 5/6 rechnet, gegen den genauen Bruch."
+          },
+          "three_half_lives": {
+            "title": "Drei Halbwertszeiten",
+            "setting": "Hundert Würfel, die Sechsen kommen heraus; die Kurve nach drei Halbwertszeiten, 11.4 Würfen.",
+            "reads": "Nach drei Halbwertszeiten ist noch 1/2³ = 1/8 übrig: 12.5 von 100 Würfeln.",
+            "why": "Prüft, dass die Kurve, die die Seite zwischen den Würfen zeichnet, N₀·e^(−λt), zu ihrer Halbwertszeit passt: Bei 3 · 3.80 Würfen zeigt sie 12.5 Würfel."
+          },
+          "spread": {
+            "title": "Das Band nach vier Würfen",
+            "setting": "Hundert Würfel, die Sechsen kommen heraus, vier Würfe.",
+            "reads": "Jeder Würfel liegt nach vier Würfen mit der Wahrscheinlichkeit q⁴ = (5/6)⁴ noch in der Kiste, unabhängig von den anderen. Die Zahl der übrigen ist darum binomialverteilt, mit der Streuung √(N₀·q⁴·(1 − q⁴)) = 5.00 Würfel.",
+            "why": "Prüft das Band, das die Seite anders rechnet: Wurf um Wurf, jeder mit seiner eigenen Streuung √(N·p·(1 − p)). Beide Wege müssen dieselbe Breite geben, 4.997 Würfel.",
+            "step": "Die Quellen geben die Varianz n·p·(1 − p) der Binomialverteilung und das Gesetz der totalen Varianz. Ein Würfel bleibt vier Würfe lang mit q⁴ in der Kiste, also sind die übrigen binomialverteilt mit n = N₀ und der Wahrscheinlichkeit q⁴: Varianz N₀·q⁴·(1 − q⁴). Die Seite rechnet stattdessen Wurf um Wurf: Von N Würfeln nimmt der nächste Wurf eine binomiale Zahl heraus, Varianz N·p·q, und im Mittel bleiben q·N. Die totale Varianz nach dem Wurf ist also p·q·⟨N⟩ + q²·Var(N)."
+          },
+          "stay": {
+            "title": "Wie lange ein Würfel bleibt",
+            "setting": "Tausend Würfel, die Sechsen kommen heraus, Startwert 1907.",
+            "reads": "Bis zur ersten Sechs braucht ein Würfel im Mittel 1/p = 6 Würfe. Das Mittel von N Würfeln streut um 6 mit dem Standardfehler (√(1 − p)/p)/√N, bei tausend Würfeln 0.173 Würfe.",
+            "why": "Prüft die Würfel, die die Seite wirft: Die tausend bleiben im Mittel 6.017 Würfe, 0.1 Standardfehler über 6. Erlaubt sind drei, 8.66 % von 6. Ein Zufallsgenerator, der die Sechs bevorzugt oder meidet, fiele hier durch.",
+            "step": "Die Quellen geben das Mittel 1/p und die Varianz (1 − p)/p² der geometrischen Verteilung, der Würfe bis zur ersten Sechs, und den Standardfehler σ/√N des Mittels von N Würfeln. Weiter als drei Standardfehler liegt das Mittel nur in etwa drei von tausend Läufen daneben; das ist die erlaubte Abweichung, 3·√30/√1000/6 = 8.66 %."
+          },
+          "six_or_one": {
+            "title": "Die Sechs oder die Eins",
+            "setting": "Hundert Würfel, zwei der sechs Seiten nehmen heraus.",
+            "reads": "Kommen die Würfel bei einer Sechs oder einer Eins heraus, ist p = 2/6 = 1/3, und nach τ Würfen ist (2/3)^τ übrig: die Hälfte bei τ = ln 2/ln(3/2) = 1.71 Würfen.",
+            "why": "Prüft die Halbwertszeit für einen anderen Würfel, wie ihn die Quelle vorschlägt. Die Seite nimmt die höchsten Seiten heraus, hier die Fünf und die Sechs; für die Halbwertszeit zählt nur, wie viele es sind.",
+            "step": "Die Quelle fragt nach dieser Halbwertszeit, ohne sie zu nennen. Der Schritt ist derselbe wie bei den Sechsen: Ein Wurf lässt 1 − 1/3 = 2/3 der Würfel in der Kiste, also ist (2/3)^τ = 1/2 bei τ = ln 2/ln(3/2). Das ist ln 2/λ mit λ = ln(3/2), wie es das Gesetz des Zerfalls schreibt."
+          }
+        }
+      },
+      "symbols": {
+        "decay_tau": "Halbwertszeit, in Würfen",
+        "decay_n0": "Würfel zu Beginn",
+        "decay_left": "Würfel nach t Würfen",
+        "decay_throws": "Würfe",
+        "decay_curve": "Würfel auf der Kurve des Zerfalls zur Zeit t",
+        "decay_half": "Halbwertszeit",
+        "decay_spread": "Streuung der Würfel in der Kiste nach k Würfen",
+        "decay_k": "Würfe",
+        "decay_p": "Wahrscheinlichkeit, dass ein Würfel bei einem Wurf herauskommt",
+        "decay_q": "Wahrscheinlichkeit, dass er in der Kiste bleibt",
+        "decay_life": "Würfe eines Würfels bis zu dem, der ihn herausnimmt",
+        "decay_stay": "Mittel davon über N Würfel",
+        "decay_dice": "Zahl der Würfel",
+        "decay_standard_error": "Standardfehler dieses Mittels"
+      }
+    }
+  }
+}

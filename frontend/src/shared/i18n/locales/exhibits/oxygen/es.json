@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "oxygen": {
+      "at": {
+        "blood": "Casi todo el oxígeno viaja en la sangre unido a un pigmento, la hemoglobina. Cada una de sus moléculas tiene cuatro asientos para el oxígeno. En el pulmón se llenan casi todos; en el cuerpo en reposo se vacía casi uno de cada cuatro.",
+        "play": "Aquí circulan veinte de esas moléculas entre el pulmón y el tejido. Ajuste a qué altura está, cuánto respira y qué poco oxígeno queda en el tejido. O cambie el transportador.",
+        "end": "La sangre no sabe dónde está. ¿Por qué deja, aun así, más allí donde más falta?"
+      },
+      "view_blood": "Veinte moléculas de hemoglobina en su camino entre el pulmón y el tejido",
+      "view_curve": "Cuántos asientos están ocupados según la presión de oxígeno",
+      "view_climb": "Presión de oxígeno en el pulmón y carga de la sangre según la altura",
+      "view_trick": "Cuánto oxígeno cede un litro según la presión en el tejido, con tres transportadores",
+      "blood": {
+        "lung": "Pulmón: {{p}} mmHg",
+        "tissue": "Tejido: {{p}} mmHg",
+        "loaded": "cargada: {{share}} %",
+        "left": "queda: {{share}} %",
+        "given": "cede {{ml}} ml/l"
+      },
+      "curve": {
+        "axis_p": "presión de oxígeno (mmHg)",
+        "axis_s": "asientos ocupados (%)",
+        "lung": "pulmón",
+        "tissue": "tejido",
+        "caption": "La línea gruesa es el transportador elegido en el pulmón; a trazos, el mismo en un tejido ácido; la fina, uno con asientos independientes. Puntos pequeños: la curva estándar de la sangre humana. La banda sombreada es lo que se cede."
+      },
+      "climb": {
+        "axis_km": "altura (km)",
+        "axis_share": "parte (%)",
+        "caption": "A trazos: la presión de oxígeno en el pulmón, comparada con la que hay al nivel del mar con respiración tranquila. Línea continua: cuánto se llena la sangre. Ambas con la respiración y el transportador elegidos."
+      },
+      "trick": {
+        "axis_p": "presión en el tejido (mmHg)",
+        "axis_ml": "cedido (ml por litro de sangre)",
+        "blood": "el transportador elegido",
+        "lone": "el mismo, asientos sueltos",
+        "myoglobin": "mioglobina del músculo",
+        "caption": "Cuánto cede un litro de sangre cuando baja la presión en el tejido (hacia la izquierda). Los tres transportadores se cargan en el mismo pulmón, el suyo; el punto es su tejido."
+      },
+      "play": {
+        "title": "Cargar y descargar",
+        "hint": "«Trabajo» pone un músculo que necesita mucho oxígeno, «Everest» la cumbre con respiración fuerte, «Reposo» lo devuelve todo al principio. Luego busque usted: ¿dónde cede más la sangre?",
+        "at_rest": "Reposo",
+        "at_work": "Trabajo",
+        "everest": "Everest",
+        "carrier": "Transportador",
+        "carriers": {
+          "blood": "Sangre",
+          "lone": "Asientos sueltos",
+          "foetus": "Fetal",
+          "myoglobin": "Mioglobina"
+        },
+        "height": "Altura",
+        "height_hint": "Arriba el aire es más tenue. Las marcas: 3454 m, la estación del Jungfraujoch, y 8848 m, el Everest.",
+        "breathing": "Respiración",
+        "breathing_hint": "Tanto aire llega a los alvéolos, comparado con la respiración tranquila. Más aire diluye el dióxido de carbono y deja más sitio al oxígeno.",
+        "tissue": "Presión en el tejido",
+        "tissue_hint": "La presión de oxígeno donde la sangre descarga. Cuanto más gasta el tejido, más baja. Las marcas: 40, la media del cuerpo en reposo, y 20, un músculo en trabajo duro.",
+        "ph": "pH en el tejido",
+        "ph_hint": "El tejido que trabaja produce dióxido de carbono y ácido, y el pH baja. La sangre ácida retiene menos el oxígeno. Para los asientos sueltos el modelo no lo calcula.",
+        "p50": "Medio llena a (p₅₀)",
+        "p50_hint": "A esta presión está ocupada la mitad de los asientos. Cuanto menor, más fuerte retiene el transportador. La marca: 26,6, la sangre de adultos.",
+        "hill": "Cooperación (n)",
+        "hill_hint": "Cuánto ayudan los asientos ocupados a los vacíos: 1 significa nada, 4 sería todo o nada. La marca: 2,7, la sangre.",
+        "caption": "Veinte moléculas de cuatro asientos; en blanco, con oxígeno. Cada punto en el pulmón y el tejido son 2 mmHg de presión de oxígeno. Cuántos asientos están ocupados lo calcula el modelo; cuáles se vacían lo elige el dibujo.",
+        "air_tile": "Presión del aire",
+        "lung_tile": "Oxígeno en el pulmón",
+        "loaded_tile": "Carga en el pulmón",
+        "left_tile": "Queda tras el tejido",
+        "given_tile": "Cedido por litro",
+        "lone_tile": "Lo mismo con asientos sueltos",
+        "rest_tile": "Tanto como en reposo a",
+        "status": {
+          "gives": "En el pulmón {{lung}} mmHg: el {{loaded}} % de los asientos ocupados. En el tejido {{tissue}} mmHg: aún el {{left}} %. Cada litro de sangre cede {{ml}} ml de oxígeno, el {{share}} % de su carga.",
+          "gives_less": "En el pulmón {{lung}} mmHg: el {{loaded}} % de los asientos ocupados. En el tejido {{tissue}} mmHg: aún el {{left}} %. Cada litro de sangre cede {{ml}} ml de oxígeno, el {{share}} % de su carga. Es menos que en reposo al nivel del mar.",
+          "level": "En el tejido la presión de oxígeno es tan alta como en el pulmón, {{p}} mmHg: la sangre no cede nada. Baje la presión en el tejido.",
+          "breathless": "Con esta respiración no quedaría oxígeno en el pulmón. A tanta altura no basta respirar con calma: suba la respiración."
+        }
+      },
+      "model": {
+        "intro": "El oxígeno va hacia donde su presión es menor: del pulmón a la sangre, de la sangre al tejido. Esa presión se mide en milímetros de mercurio, mmHg; todo el aire junto empuja al nivel del mar con 760. El modelo solo calcula cuántos asientos están ocupados a cada presión.",
+        "hill": "La ecuación de Hill de 1910. A la presión p₅₀ está ocupada la mitad de los asientos. A la derecha, lo mismo como razón entre ocupados y vacíos: crece con la potencia n de la presión. Con n = 1 cada asiento va por su cuenta; en la hemoglobina, cada asiento ocupado facilita el siguiente.",
+        "hill_numbers": "En la sangre de adultos p₅₀ es de unos 26,6 mmHg y n de unos 2,7. Si la presión se duplica, la razón entre asientos ocupados y vacíos se hace 6,5 veces mayor; con asientos sueltos, solo 2 veces. Por eso la curva es tan empinada en el centro. En el pulmón, a 104 mmHg, está ocupado el 97,5 % de los asientos; a 40 mmHg, aún el 75,1 %.",
+        "acid": "La sangre ácida retiene menos: al bajar el pH crece p₅₀ y toda la curva se desplaza a la derecha. Es el efecto Bohr, descrito por Christian Bohr en 1904. En el pulmón el modelo usa pH 7,4.",
+        "acid_numbers": "A pH 7,2, p₅₀ sube de 26,6 a 33,8 mmHg. Con 20 mmHg en el músculo quedan entonces ocupados el 19,5 % de los asientos en vez del 31,6 %.",
+        "lung": "Cuánto oxígeno hay en el pulmón: el 21 % del aire, una vez que el vapor de agua ha tomado su parte, menos lo que la sangre cambia por dióxido de carbono. Quien respira a veces más diluye ese dióxido de carbono a 40/a. La presión del aire según la altura es la fórmula de John West para montañas altas.",
+        "lung_numbers": "Al nivel del mar son 104 mmHg. En el Jungfraujoch, a 3454 m, son 51 con respiración tranquila, la mitad; aun así la sangre se carga al 85 %. En el Everest no quedaría nada con respiración tranquila. Respirando 5,3 veces más se llega a 35 mmHg, como se midió en la cumbre en 1981, y a una carga del 67 %.",
+        "given": "Lo que cede un litro de sangre: 150 g de hemoglobina fijan 1,34 ml de oxígeno por gramo, en total 201 ml. De eso queda en el tejido la diferencia entre las dos cargas.",
+        "given_numbers": "En reposo son 45,2 ml por litro, el 23 % de la carga. En un músculo a 20 mmHg y pH 7,2 son 156,9 ml, el 80 %: 3,5 veces más con la misma sangre.",
+        "best": "¿Qué transportador cedería más entre dos presiones? Con el mismo pH, aquel cuyo p₅₀ está en su media geométrica.",
+        "best_numbers": "En reposo sería p₅₀ = 64,5 mmHg, y un litro cedería 114,3 ml, 2,5 veces más que nuestra sangre. Pero en el Everest, con un músculo a 20 mmHg, tal transportador se cargaría solo al 16 % y cedería 23 ml; nuestra sangre, 71. Allí arriba lo mejor sería 26,3, casi justo nuestros 26,6. Si es casualidad, el cálculo no lo dice.",
+        "others": "Otros dos transportadores: la sangre del feto está medio llena ya a 19 mmHg. A 30 mmHg está cargada al 77 %, la de la madre al 58 %. En la placenta la presión es menor del lado del feto, por eso el oxígeno pasa a él; y como su sangre lo agarra con más fuerza, se carga bien incluso con tan poca presión. La mioglobina de los músculos tiene un solo asiento y está medio llena a 2,39 mmHg, medido en caballos. A 20 mmHg retiene aún el 89 %: no es un transportador, sino una reserva."
+      },
+      "computed": {
+        "system": "Aquí no corre ninguna ecuación diferencial: todos los números salen directamente de fórmulas, primero la presión del aire, luego el oxígeno en el pulmón, luego las dos cargas y su diferencia. Para comparar sirve una curva que John Severinghaus ajustó en 1979 a mediciones de sangre humana:",
+        "standard": "La curva estándar. Severinghaus indica que acierta las mediciones en todas partes con un margen de 0,55 puntos porcentuales.",
+        "standard_numbers": "La curva de Hill, más sencilla, se aparta de ella como mucho 3,1 puntos, a 9 mmHg; desde 20 mmHg, menos de 0,7. Aun así, la página calcula con Hill, porque ahí se pueden cambiar n y p₅₀.",
+        "inverse": "La misma curva al revés: ¿a qué presión sigue ocupada la parte S? Así halla la página cuánto debe bajar la presión en el tejido para que el litro ceda tanto como en reposo al nivel del mar.",
+        "inverse_numbers": "Al nivel del mar son 40 mmHg, en el Jungfraujoch con respiración tranquila 32,4, en el Everest con 5,3 veces la respiración 24,6.",
+        "source": "Los trabajos de Hill de 1910 y de Severinghaus no se han leído aquí enteros: de este, solo el resumen, que contiene la fórmula; de aquel, solo lo que cuenta Wikipedia. La fórmula de presión de West vale para montañas más cercanas al ecuador; para los Alpes da un 2 % de más.",
+        "left_out": "Se omite: el poco oxígeno disuelto libremente en la sangre; que la sangre no alcanza del todo la presión del pulmón; el calor, que actúa como el ácido; cuánta sangre fluye. Un cuerpo es más que esta curva: regula la respiración y el corazón, y en altura cambia con el tiempo también su sangre. La página no es un consejo médico, tampoco para el alpinismo."
+      },
+      "sweet": {
+        "trick": "La sangre no necesita saber nada; la presión se lo dice. Arriba la curva es plana: haya algo más o algo menos de oxígeno en el pulmón, la sangre se llena casi por completo. Más abajo es empinada, justo donde está la presión del tejido. Cuanto más gasta un músculo, más baja su presión y más suelta la sangre.",
+        "numbers": "Si la presión en el pulmón baja 40 mmHg, de 104 a 64, la sangre pierde 6 puntos porcentuales de su carga. Si en el tejido baja la mitad, de 40 a 20, cede 43 puntos más. Con asientos sueltos serían 17. Asientos sueltos con el mismo p₅₀ cederían en reposo casi tanto como la sangre, 39 en vez de 45 ml por litro, pero a 20 mmHg solo 74 en vez de 132."
+      },
+      "symbols": {
+        "S": "parte de los asientos ocupados",
+        "p": "presión de oxígeno",
+        "p50": "presión de oxígeno a la que está ocupada la mitad",
+        "n": "coeficiente de Hill: cuánto se ayudan los asientos",
+        "p50s": "lo mismo en el tejido",
+        "pH": "acidez en el tejido: cuanto menor, más ácido",
+        "pL": "presión de oxígeno en el pulmón",
+        "p0": "presión del aire",
+        "a": "respiración, comparada con el reposo",
+        "h": "altura sobre el mar",
+        "dC": "oxígeno que cede un litro de sangre",
+        "pG": "presión de oxígeno en el tejido",
+        "dCmax": "lo máximo que podría ceder un litro",
+        "S79": "parte de asientos ocupados según Severinghaus, 1979",
+        "prest": "presión buscada en el tejido",
+        "Srest": "parte que puede quedar ocupada después"
+      }
+    },
+    "checks": {
+      "cases": {
+        "oxygen": {
+          "venous": {
+            "title": "En reposo quedan ocupados el 75 %",
+            "setting": "Sangre al nivel del mar, respiración tranquila; en el tejido 40 mmHg y pH 7,4.",
+            "reads": "Severinghaus, 1979: la curva estándar es S = 1/(23 400/(p³ + 150p) + 1), con un margen de 0,0055 en todas partes. Collins y otros, 2015: en la sangre que vuelve al corazón en reposo está ocupado típicamente cerca del 75 % de los asientos.",
+            "why": "Comprueba cuánto queda tras el tejido frente a una curva ajustada a mediciones. A mano: 70 000/93 400 = 74,95 %; la página calcula con Hill y halla 75,05 %. Se permite lo que indica el propio Severinghaus."
+          },
+          "muscle": {
+            "title": "En un músculo que trabaja quedan el 32 %",
+            "setting": "Sangre al nivel del mar, respiración tranquila; en el tejido 20 mmHg y pH 7,4.",
+            "reads": "Severinghaus, 1979: la curva estándar es S = 1/(23 400/(p³ + 150p) + 1), con un margen de 0,0055 en todas partes. Burchert y otros, 2025: en la sangre de las piernas de ciclistas la presión bajó a unos 21 mmHg en trabajo duro.",
+            "why": "Comprueba la parte empinada de la curva, donde está el músculo. A mano: 11 000/34 400 = 31,98 %; la página halla 31,65 %, un 1,0 % menos. Se permiten de nuevo ±0,0055, aquí el 1,7 %."
+          },
+          "given": {
+            "title": "En reposo un litro cede unos 46 ml",
+            "setting": "Sangre al nivel del mar, respiración tranquila; en el tejido 40 mmHg y pH 7,4.",
+            "reads": "Severinghaus, 1979: la curva estándar es S = 1/(23 400/(p³ + 150p) + 1), con un margen de 0,0055 en todas partes. Wikipedia: un gramo de hemoglobina fija 1,34 ml de oxígeno. Collins y otros: lo normal son 15 g en 100 ml de sangre; llena, lleva unos 20 ml.",
+            "why": "Comprueba el número del que trata la página: 201·(0,9799 − 0,7495) = 46,3 ml. Con Hill la página halla 45,2 ml, un 2,4 % menos. Se permiten ±0,0055 en ambos extremos, en total el 4,8 %.",
+            "step": "Ninguna fuente da la diferencia. Es la carga de un litro, 150 g por 1,34 ml, por la diferencia de las dos partes: en el pulmón a 104,05 mmHg, en el tejido a 40."
+          },
+          "summit": {
+            "title": "35 mmHg en el pulmón en el Everest",
+            "setting": "Sangre a 8848 m, 5,3 veces más respiración que en reposo, de modo que quedan 7,5 mmHg de dióxido de carbono; en el tejido 20 mmHg.",
+            "reads": "West y otros, 1983: en la cumbre midieron 7,5 mmHg de dióxido de carbono en el aire del pulmón; con una razón de intercambio de 0,85 resultaron 35 mmHg de oxígeno. La presión del aire la da la fórmula de West de 1996.",
+            "why": "Comprueba la presión del aire y la respiración juntas en un lugar donde apenas se puede vivir. La página halla 34,6 mmHg, un 1,0 % menos; se imprimió 35, así que se permite media última cifra."
+          },
+          "acid": {
+            "title": "Sangre ácida: medio llena solo a 33 mmHg",
+            "setting": "Sangre al nivel del mar, respiración tranquila; en el tejido 20 mmHg y pH 7,2.",
+            "reads": "Böning y otros, 2023: el logaritmo decimal de la presión cambia −0,48 por unidad de pH. Severinghaus, 1979: a 26,6 mmHg el natural cambia 1 − 2,2 = −1,2.",
+            "why": "Comprueba el desplazamiento por el ácido con un valor que la página no usa: 26,6·10^(0,48·0,2) = 33,2 mmHg. La página calcula con −1,2 y halla 33,8, un 1,9 % más. Se permite el 2 %, que es lo que distan los dos datos."
+          },
+          "best": {
+            "title": "El mejor transportador en reposo: 114 ml",
+            "setting": "Un transportador con n = 2,7, medio lleno a 64,5 mmHg, al nivel del mar con respiración tranquila; en el tejido 40 mmHg y pH 7,4.",
+            "reads": "Wikipedia: la ecuación de Hill describe cuánto oxígeno fija la hemoglobina a cada presión; un gramo fija como mucho 1,34 ml.",
+            "why": "Comprueba lo que cede la página frente al máximo hallado a mano: 201·tanh(0,675·ln(104,05/40)) = 114,3 ml. Si cambia un poco p₅₀, resulta menos. Exacto salvo redondeo.",
+            "step": "La fuente no da el máximo. S(p_L) − S(p_G) es máxima cuando ambas presiones distan lo mismo de p₅₀ en un eje logarítmico, es decir, con p₅₀ = √(p_L·p_G). Entonces S(p_G) = 1 − S(p_L), y la diferencia es tanh(n/4·ln(p_L/p_G))."
+          }
+        }
+      },
+      "symbols": {
+        "oxygen_S": "parte de los asientos ocupados",
+        "oxygen_p": "presión de oxígeno",
+        "oxygen_p50": "presión de oxígeno a la que está ocupada la mitad",
+        "oxygen_n": "coeficiente de Hill: cuánto se ayudan los asientos",
+        "oxygen_p50s": "lo mismo en el tejido",
+        "oxygen_pH": "acidez en el tejido: cuanto menor, más ácido",
+        "oxygen_pL": "presión de oxígeno en el pulmón",
+        "oxygen_p0": "presión del aire",
+        "oxygen_dC": "oxígeno que cede un litro de sangre",
+        "oxygen_pG": "presión de oxígeno en el tejido",
+        "oxygen_dCmax": "lo máximo que podría ceder un litro",
+        "oxygen_pCO2": "presión de dióxido de carbono en el pulmón",
+        "oxygen_R": "dióxido de carbono espirado por oxígeno absorbido, 0,85"
+      }
+    }
+  }
+}

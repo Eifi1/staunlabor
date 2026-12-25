@@ -3,7 +3,7 @@
 Begun on 2026-12-24, when ``experiments_defaults_newest`` (the seventeenth and the
 eighteenth) passed the size limit of 600 code lines: the same catalogue, one entry per
 exhibit, built once at import, merged into ``DEFAULTS`` in ``experiments_defaults``.
-A new exhibit adds its entry here, not there.
+The twentieth's stand in ``experiments_defaults_twentieth``.
 """
 
 from __future__ import annotations

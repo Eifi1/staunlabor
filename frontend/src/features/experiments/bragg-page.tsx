@@ -11,6 +11,7 @@ import { BraggComputed, BraggModel, BraggTrick } from "./bragg-sections";
 import { CrystalView, PowderChart } from "./bragg-views";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/bragg";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton } from "./play-controls";
@@ -82,6 +83,7 @@ export function BraggPage() {
   return (
     <ExhibitFrame
       exhibit="bragg"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.bragg.at.film")}</p>

@@ -1,0 +1,224 @@
+{
+  "experiments": {
+    "salesman": {
+      "at": {
+        "board": "Ten pins stand on a board, each a town in Switzerland. A string is to lead to every town exactly once and back to the first at the end. Wanted is the round trip that takes the least string.",
+        "play": "Lay the string by hand, pin by pin, and compare: with the rule “always on to the nearest town”, with the shortest round trip, and with a computer that tries all 181,440 ways one after the other."
+      },
+      "view_board": "The board with its pins and the string",
+      "view_lengths": "The round trips' lengths as bars",
+      "view_tried": "How many of the round trips tried are how long",
+      "view_crossing": "Four pins: on the left the string crosses itself, on the right it does not",
+      "view_growth": "The number of round trips and of steps in the reckoning over the number of towns",
+      "pin": "{{name}}",
+      "pin_stop": "{{name}}, stop {{k}}",
+      "towns": {
+        "zurich": "Zurich",
+        "geneva": "Geneva",
+        "basel": "Basel",
+        "bern": "Bern",
+        "lausanne": "Lausanne",
+        "lucerne": "Lucerne",
+        "st_gallen": "St. Gallen",
+        "chur": "Chur",
+        "lugano": "Lugano",
+        "sion": "Sion",
+        "neuchatel": "Neuchâtel",
+        "schaffhausen": "Schaffhausen"
+      },
+      "play": {
+        "title": "Lay the string",
+        "hint": "Press the pins one after another. A pin the string already hangs on undoes everything that came after it. “Try them all” goes through every round trip and keeps the best.",
+        "try_all": "Try them all",
+        "clear": "Start again",
+        "untangle": "Untangle",
+        "again": "New pins",
+        "board": "Board",
+        "boards": {
+          "swiss": "Switzerland",
+          "random": "Random",
+          "ring": "Circle",
+          "burma": "Burma",
+          "hundred": "100 pins"
+        },
+        "speed": "Round trips per second",
+        "speeds": {
+          "4": "4",
+          "1000": "1000",
+          "1000000": "1 million"
+        },
+        "pins": "Pins",
+        "nearest": "Always the nearest town",
+        "shortest": "Shortest round trip",
+        "caption_boards": {
+          "swiss": "Straight lines between Swiss towns, the border drawn only roughly. The ring marks the first town; where the string crosses itself there is a small circle.",
+          "random": "Pins put by chance into a square 200 km wide. The ring marks the first; where the string crosses itself there is a small circle.",
+          "ring": "Pins on a circle of radius 100 km. Here the shortest round trip is seen at once.",
+          "burma": "Fourteen towns in Burma from the TSPLIB, a collection of test problems. It is proven: shorter than 3323 km is not possible.",
+          "hundred": "A hundred pins in a square 200 km wide. This page does not find the shortest round trip here, only a length that none can go below."
+        },
+        "caption_lengths": "The rule and the untangling begin at your first pin, or else at number 1 of the board. Dashed: no round trip is shorter.",
+        "caption_tried": "Every round trip tried counts in the bar of its length.",
+        "status": {
+          "empty": "Press a pin: the string begins there.",
+          "laying": "{{k}} of {{n}} pins. On to the next one that is still free.",
+          "trying": "{{tried}} of {{all}} round trips tried. In colour: the best so far.",
+          "all": "All {{all}} tried. The shortest measures {{km}} km.",
+          "shortest": "{{km}} km: this is the shortest round trip.",
+          "crossed": "{{km}} km, and the string crosses itself: {{x}}×. Untangling makes it shorter.",
+          "longer": "{{km}} km, {{over}} % longer than need be. Untangling still helps.",
+          "stuck": "{{km}} km, {{over}} % longer than need be. Untangling gets no further here.",
+          "bound": "{{km}} km, at most {{over}} % longer than need be."
+        },
+        "count": "Through {{n}} pins there are {{all}} round trips. At a million a second, trying them takes {{time}}.",
+        "times": {
+          "none": "not even a tenth of a second",
+          "seconds": "{{n}} s",
+          "minutes": "{{n}} min",
+          "hours": "{{n}} h",
+          "days": "{{n}} days",
+          "years": "{{n}} years"
+        }
+      },
+      "figures": {
+        "string": "String",
+        "over": "Longer than need be",
+        "over_bound": "Longer than need be, at most",
+        "crossings": "Crossings",
+        "tried": "Tried",
+        "best": "Best of them",
+        "steps": "Steps to the proof",
+        "steps_none": "too many for this page"
+      },
+      "lengths": {
+        "yours": "Your string",
+        "nearest": "Always the nearest town",
+        "untangled": "Then untangled",
+        "tried": "Best of those tried",
+        "shortest": "Shortest round trip",
+        "bound": "No round trip is shorter"
+      },
+      "tried": {
+        "least": "shortest: {{km}} km",
+        "mean": "average of all: {{km}} km",
+        "axis": "length"
+      },
+      "crossing": {
+        "before": "crossed: longer",
+        "after": "untangled: shorter"
+      },
+      "growth": {
+        "second": "1 second",
+        "day": "1 day",
+        "year": "1 year",
+        "universe": "the age of the universe",
+        "axis": "towns",
+        "tours": "all round trips",
+        "steps": "Held and Karp's reckoning"
+      },
+      "sweet": {
+        "growth": "Every further town multiplies the work: the eleventh brings ten times as many round trips as ten towns have, the twelfth eleven times as many again. A million a second manages ten towns in 0.2 seconds, twelve in 20 seconds and fourteen in 52 minutes. For twenty towns it is 1,900 years, for twenty-five nearly ten thousand million.",
+        "caption_growth": "Upwards, each step of 10¹⁰ stands for ten thousand million times as many. Dashed: what a computer at a million a second manages in that time. The upright line is your board.",
+        "faster": "A faster computer only shifts the limit. One a thousand million times as fast would still need 140 million years for thirty towns.",
+        "cross": "A good round trip can be found quickly all the same. If the string crosses itself, it is certainly too long: take out the two legs that cross, join the four towns the other way, and it gets shorter. That is what “Untangle” does, and also where two legs do not cross but the swap pays.",
+        "caption_cross": "The ways from A to B and from C to D are together shorter than the two that cross. Dashed: the rest of the round trip, which stays the same.",
+        "clever": "And to prove that it cannot be shorter, one need not try everything. The sheer number of round trips does not make the task hard yet: on the circle there are just as many, and the answer is seen at once. What is hard is that nobody knows a short cut that helps on every map."
+      },
+      "model": {
+        "intro": "The model knows only pins and the lengths between them. Between the Swiss towns it is the straight line; mountains, roads and timetables do not occur. A real round trip by train therefore looks different.",
+        "length": "A round trip's length is the sum of its legs, the last leading back to the first town. The shortest through the ten towns goes by Zurich, Lucerne, Basel, Bern, Lausanne, Geneva, Sion, Lugano, Chur and St. Gallen and measures 768 km.",
+        "count": "The first town is chosen freely, since a round trip has no beginning. After it, with ten towns, nine are left to choose from, then eight, and so on. It is divided by two because every round trip is as long in either direction.",
+        "mean": "So long is a round trip on the average of all, with the ten towns 1388 km. Every leg occurs in equally many round trips. Good ones are rare: only 13 of the 181,440 are at most 10 % longer than the shortest.",
+        "nearest": "Whoever always goes on to the nearest town still missing is done quickly, but pays in the end for those left behind. From Zurich the round trip comes to 945 km, 23 % too long, and crosses itself twice. For a hundred random points it lies on average about 25 % above a bound that no round trip can go below (Johnson and McGeoch, 1997).",
+        "cross": "The crossed legs AC and BD meet in one point. With AB and CD they form two triangles, and in each of them one side is shorter than the other two together. So the shortest round trip never crosses itself.",
+        "two": "Undoing two legs and joining them the other way as long as it gets shorter: this method is called 2-opt and dates from 1958. From Zurich it finds the shortest round trip after three steps. It can also get stuck: with twelve towns and Lausanne as the first it ends 9 % too long, and no two legs help any more. For a hundred points about 5 % above the same bound remain on average.",
+        "hard": "Nobody knows a method that is sure to find the shortest round trip on every map and whose time grows only as a fixed power of the number of towns. Nor has anybody proven that there is none. If somebody found one, P would equal NP, and one of the great open questions of computer science would be answered; most expect the opposite.",
+        "records": "Hard does not mean unsolvable. In 1954 Dantzig, Fulkerson and Johnson proved the shortest round trip through 49 cities of the USA, in 2006 it was done for 85,900 points on a microchip. That was not done by trying but by ruling out: one works out a length that no round trip can go below, and raises it until it meets the best one found.",
+        "history": "The Viennese mathematician Karl Menger described the task around 1930 as the “messenger problem”, since every postman has to solve it. It is known as the travelling salesman problem. It is also there when circuit boards are drilled, and in the order in which a telescope turns to its targets.",
+        "ants": "Good round trips, though not surely the shortest, are also found by a method learnt from the ants: many walkers mark short ways more strongly. How that works with two ways is shown on the page “Ants find the shorter way”."
+      },
+      "symbols": {
+        "L": "length of the round trip, km",
+        "d": "leg from the first town to the second, km; the others likewise",
+        "n": "number of towns",
+        "Z": "number of round trips; 9! means 9 · 8 · 7 down to 1",
+        "mean": "average of all round trips, km",
+        "dij": "leg between towns i and j, each pair once, km",
+        "ABCD": "four towns, the ends of the two legs that cross",
+        "AB": "leg from A to B, km; the others likewise",
+        "W": "shortest way from the first town through all the towns of the set M that ends in k, km",
+        "M": "a selection of towns; M without k is the same without the town k",
+        "jk": "towns of the selection; j is the last but one, k the last",
+        "S": "number of additions"
+      },
+      "computed": {
+        "search": "No time runs here and nothing swings: things are counted and compared. “Try them all” keeps the first town and goes through the orders of the others like the words in a dictionary, of each round trip only one direction.",
+        "table": "The shortest round trip comes from a table (Bellman, and Held and Karp, 1962). For every selection of towns and every last town it keeps only the shortest way there. Whoever comes through the same towns to the same town has the same journey still ahead; the longer ways may be forgotten.",
+        "steps": "So many additions the table needs: for ten towns 9,216 instead of 181,440 round trips, for twelve 56,320 instead of 20 million. That grows fast too, to rather more than double with every town. Twenty towns would be 45 million additions, so 45 seconds instead of 1,900 years at a million a second.",
+        "bound": "For a hundred pins the table is too large as well. There the page works out a length that no round trip can go below (Held and Karp, 1970): the shortest net that joins all pins, with surcharges on pins where too many threads hang. For very many random points it lies only 0.6 % below the shortest round trip.",
+        "boards": "The twelve towns' places come from their Wikipedia articles, converted to the Swiss national grid and rounded to 0.1 km. The towns in Burma and their distances follow the rule of the TSPLIB, which rounds every leg up to whole kilometres. The random pins come from a fixed random generator, so they are the same on every device.",
+        "left_out": "Left out: roads, railways, one-way streets, travel times and breaks. Nor does the page show how the large problems are really solved; that takes far more mathematics and many computers."
+      }
+    },
+    "checks": {
+      "cases": {
+        "salesman": {
+          "burma": {
+            "title": "Fourteen towns in Burma: 3323 km",
+            "setting": "The board Burma, the shortest round trip.",
+            "reads": "The TSPLIB collects test problems with proven solutions. For burma14 it gives 3323 and lays down how the distances on the globe are to be worked out and rounded.",
+            "why": "Checks the shortest round trip on somebody else's map with somebody else's solution. Whole kilometres are added, so it has to agree exactly."
+          },
+          "tours": {
+            "title": "Ten towns: 181,440 round trips",
+            "setting": "Switzerland, 10 pins, all of them tried.",
+            "reads": "Through n towns there are (n − 1)!/2 round trips; where one starts and which way round do not count.",
+            "why": "Checks “Try them all”: what is counted is what really had its turn until nothing was left."
+          },
+          "nearest": {
+            "title": "Always the nearest town: about 25 % above the bound",
+            "setting": "200 boards of 100 random pins each; the first of them is set up.",
+            "reads": "Johnson and McGeoch measured, for 100 random points, 25.6 % over Held and Karp's bound, whose average they give as a formula.",
+            "why": "Checks the rule and the random pins. The average of 200 boards scatters by some 0.6 percentage points; 8 % of the value is allowed, since theirs is measured too."
+          },
+          "steps": {
+            "title": "Twelve towns: 56,320 additions",
+            "setting": "Switzerland, 12 pins, the shortest round trip.",
+            "reads": "Held and Karp's method needs (n − 1)(n − 2) · 2ⁿ⁻³ additions.",
+            "why": "Checks that the table leaves no selection out and works none out twice: the counter runs inside the method."
+          },
+          "mean": {
+            "title": "Average of all round trips through eight towns: 1077 km",
+            "setting": "Switzerland, 8 pins, all 2520 round trips tried.",
+            "reads": "There are (n − 1)!/2 round trips; every leg is in 2/(n − 1) of them.",
+            "why": "Checks the lengths tried all together: a wrong one among the 2520 would shift the average.",
+            "step": "Every round trip has n legs, and n(n − 1)/2 are possible. None is favoured, so each occurs in a share of n divided by n(n − 1)/2, which is 2/(n − 1)."
+          },
+          "ring": {
+            "title": "Twelve pins on the circle: 621 km",
+            "setting": "Circle, 12 pins, the shortest round trip.",
+            "reads": "The shortest round trip never crosses itself. On a circle that leaves only the way from neighbour to neighbour.",
+            "why": "Checks the method where the answer is known beforehand.",
+            "step": "If the round trip skips a pin on the circle, it has to fetch it later and cross the leg that skipped it. What is left are n equal chords, each 2r · sin(π/n) long."
+          }
+        }
+      },
+      "symbols": {
+        "salesman_L": "length of the round trip",
+        "salesman_dk": "length of the k-th leg, in whole kilometres",
+        "salesman_R": "the TSPLIB's radius of the earth, 6378.388 km",
+        "salesman_alpha": "angle between the two towns, seen from the earth's centre",
+        "salesman_Z": "number of round trips",
+        "salesman_n": "number of pins",
+        "salesman_q": "how much too long the rule is on average",
+        "salesman_Lbar": "average of the round trips by the rule",
+        "salesman_LHK": "length that no round trip can go below, on average over such boards",
+        "salesman_A": "area of the square, 200 km by 200 km",
+        "salesman_S": "number of additions",
+        "salesman_mean": "average of all round trips",
+        "salesman_dij": "leg between pins i and j",
+        "salesman_r": "radius of the circle, 100 km"
+      }
+    }
+  }
+}

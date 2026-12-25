@@ -10,6 +10,7 @@ import { BrowningComputed, BrowningModel, BrowningTrick } from "./browning-secti
 import { BowlsView, ShadeChart } from "./browning-views";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/browning";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton } from "./play-controls";
@@ -49,6 +50,7 @@ export function BrowningPage() {
   return (
     <ExhibitFrame
       exhibit="browning"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.browning.at.apple")}</p>

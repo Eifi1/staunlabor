@@ -1,0 +1,203 @@
+{
+  "experiments": {
+    "egg": {
+      "at": {
+        "kitchen": "Un classique de la cuisine : une casserole d’eau à gros bouillons, un œuf sorti du réfrigérateur et une montre. Combien de minutes jusqu’à ce que le blanc soit pris et le jaune encore coulant ?",
+        "question": "Un petit œuf est prêt avant un gros, un œuf posé sur la table avant un œuf du réfrigérateur. Et en montagne, le même œuf met plus de temps, alors que l’eau bouillonne tout autant : elle y bout moins chaude."
+      },
+      "places": {
+        "zurich": "Zurich",
+        "st_moritz": "Saint-Moritz",
+        "jungfraujoch": "Jungfraujoch",
+        "free": "Autre altitude"
+      },
+      "play": {
+        "title": "L’œuf dans la casserole",
+        "hint": "Choisissez l’œuf, le lieu et la cuisson souhaitée, et laissez tourner la montre. À gauche l’œuf coupé en deux en image thermique, à droite son aspect.",
+        "size": "Taille",
+        "size_of": "{{size}} ({{mass}} g)",
+        "start": "L’œuf sort",
+        "starts": {
+          "fridge": "du réfrigérateur (4 °C)",
+          "room": "de la table de la cuisine (20 °C)"
+        },
+        "place": "Où est la casserole",
+        "wish": "Comment l’aimez-vous ?",
+        "wishes": {
+          "soft": "à la coque",
+          "medium": "mollet",
+          "hard": "dur"
+        },
+        "speeds": {
+          "30": "½ min par seconde",
+          "60": "1 min par seconde",
+          "120": "2 min par seconde"
+        },
+        "ready": "L’œuf est dans l’eau bouillante. Lancez la montre.",
+        "running": "L’œuf cuit depuis {{time}} min.",
+        "done_soft": "Après {{time}} min, votre œuf est à la coque : le bord du jaune est à 63 °C, son centre à {{centre}} °C.",
+        "done_medium": "Après {{time}} min, votre œuf est mollet : le bord du jaune est pris à 70 °C, son centre est à {{centre}} °C.",
+        "done_hard": "Après {{time}} min, votre œuf est dur : le centre du jaune est lui aussi à 70 °C.",
+        "restart": "Nouvel œuf",
+        "heat": "Image thermique",
+        "look": "Coupé en deux",
+        "water_at": "Eau : {{water}} °C",
+        "view": "L’œuf coupé en deux après {{time}} min : {{centre}} °C au centre, {{edge}} °C au bord du jaune, dans de l’eau à {{water}} °C",
+        "caption": "Un œuf de {{mass}} g, calculé comme une boule de {{diameter}} cm, dans de l’eau à {{water}} °C. À gauche la température dans la coupe, le bord du jaune en tirets. À droite ce qui est pris : le blanc devient blanc entre 60 et 85 °C, le jaune prend entre 65 et 70 °C."
+      },
+      "figures": {
+        "time": "Temps de cuisson",
+        "centre": "Centre du jaune",
+        "edge": "Bord du jaune",
+        "water": "L’eau bout à",
+        "wish_soft": "À la coque après",
+        "wish_medium": "Mollet après",
+        "wish_hard": "Dur après"
+      },
+      "chart": {
+        "temperature": "Température",
+        "time": "Temps",
+        "centre": "Centre du jaune",
+        "edge": "Bord du jaune",
+        "water": "Eau",
+        "minutes": "Temps de cuisson",
+        "altitude": "Altitude"
+      },
+      "change": {
+        "title": "L’œuf et la casserole, précisément",
+        "hint": "Choisissez librement le poids, la température de départ et l’altitude.",
+        "mass": "Poids de l’œuf",
+        "mass_hint": "Les tailles de l’UE : S moins de 53 g, M de 53 à 63 g, L de 63 à 73 g, XL à partir de 73 g.",
+        "start": "Température quand on le plonge",
+        "start_hint": "Réfrigérateur 4 °C, cuisine 20 °C.",
+        "altitude": "Altitude",
+        "altitude_hint": "Jusqu’à 5000 m ; plus c’est haut, moins l’eau bout chaude.",
+        "diameter": "Diamètre de la boule",
+        "pressure": "Pression de l’air",
+        "water": "Point d’ébullition de l’eau",
+        "tau": "Constante de temps R²/(π²α)",
+        "times": "Temps de cuisson selon la série entière",
+        "formula": "Formule de l’œuf de Williams, à la coque"
+      },
+      "model": {
+        "intro": "L’œuf est calculé comme une boule d’une seule matière, le blanc : aussi lourde que l’œuf et aussi dense que le blanc, 1,038 g/cm³. Un œuf de taille M de 58 g devient ainsi une boule de 4,74 cm de diamètre, un œuf S de 48 g une de 4,45 cm, un œuf XL de 78 g une de 5,24 cm.",
+        "ball": "Le rayon de la boule aussi lourde que l’œuf : la masse divisée par la masse volumique donne son volume.",
+        "heat": "Dans l’eau bouillante, sa surface a dès le premier instant la température de l’eau. De là, la chaleur gagne l’intérieur aussi vite que le permet la diffusivité thermique α : 1,41·10⁻⁷ m²/s pour le blanc.",
+        "series": "Pour une boule qui part partout à la même température, cette équation a une solution exacte, une série. Ses termes diminuent d’autant plus vite que l’œuf cuit longtemps ; au centre, il reste de l’écart avec l’eau 2·Σ(−1)ⁿ⁺¹·e^(−n²π²αt/R²).",
+        "done": "L’œuf est prêt quand un endroit est assez chaud. Le jaune fait un tiers de l’œuf ; son bord se trouve donc à 0,691 du rayon. À la coque signifie ici : le bord du jaune à 63 °C, comme chez Williams. Mollet : le bord à 70 °C, où le jaune se solidifie, le centre encore tendre. Dur : le centre aussi à 70 °C.",
+        "formula": "En ne gardant que le premier terme de la série, on calcule le temps directement : c’est la formule de l’œuf du physicien Charles Williams. Pour un œuf de 57 g sorti du réfrigérateur dans de l’eau à 100 °C, elle donne 4,5 min, la série entière 4,9 min. Williams en nomme lui-même la limite : le premier terme seul suffit après 0,1·R²/α ; l’œuf à la coque est prêt dès 0,075·R²/α.",
+        "air": "L’eau bout dès que la pression de sa vapeur atteint celle de l’air. Comment la pression de l’air baisse avec l’altitude, c’est la formule barométrique pour la couche la plus basse de l’atmosphère standard américaine, où l’air se refroidit de 6,5 °C par kilomètre.",
+        "boil": "À quelle température la pression de vapeur de l’eau atteint cette pression, c’est l’équation d’Antoine. À Zurich (408 m), l’eau bout à 98,6 °C, à Saint-Moritz (1822 m) à 94,0 °C, à la gare du Jungfraujoch (3454 m) à 88,5 °C."
+      },
+      "symbols": {
+        "R": "rayon de la boule",
+        "M": "masse de l’œuf",
+        "rho": "masse volumique du blanc",
+        "T": "température dans l’œuf",
+        "t": "temps depuis que l’œuf est dans l’eau",
+        "r": "distance au centre",
+        "alpha": "diffusivité thermique du blanc",
+        "kappa": "conductivité thermique du blanc",
+        "c": "capacité thermique massique du blanc",
+        "TW": "température de l’eau bouillante",
+        "T0": "température de l’œuf quand on le plonge",
+        "n": "numéro du terme",
+        "TD": "température que doit atteindre le bord du jaune : 63 °C pour à la coque",
+        "p": "pression de l’air à cette altitude",
+        "p0": "pression de l’air au niveau de la mer, 101 325 Pa",
+        "Theta0": "température de l’air au niveau de la mer, 288,15 K",
+        "L": "variation de la température de l’air par mètre d’altitude, −0,0065 K/m",
+        "h": "altitude",
+        "g": "pesanteur",
+        "ML": "masse molaire de l’air",
+        "Rstar": "constante des gaz",
+        "p_mmhg": "pression de l’air en millimètres de mercure",
+        "ABC": "constantes d’Antoine pour l’eau : 8,07131, 1730,63, 233,426"
+      },
+      "sweet": {
+        "water": "L’astuce : l’œuf n’est pas prêt après un temps fixe, mais quand le bord du jaune atteint 63 °C. Ce qui compte, c’est de combien l’eau est plus chaude que ces 63 °C : 35,6 °C à Zurich, seulement 25,5 °C au Jungfraujoch. Plus l’écart est faible, plus le dernier bout dure. Un œuf M sorti du réfrigérateur est à la coque après 5,1 min à Zurich, après 6,5 min au Jungfraujoch, un bon quart plus tard.",
+        "size": "La taille compte aussi : le temps croît comme le carré du diamètre. À Zurich, un œuf XL de 78 g demande 6,2 min, un œuf S de 48 g 4,5 min.",
+        "start": "Et pris sur la table de la cuisine plutôt qu’au réfrigérateur, le même œuf M est à la coque à Zurich dès 4,1 min.",
+        "chart_hint": "Les minutes de cuisson – à la coque, mollet, dur – en fonction de l’altitude, pour votre œuf. Les trois lieux sont marqués."
+      },
+      "computed": {
+        "system": "Rien n’est calculé ici pas à pas dans le temps. Chaque température est la série, sommée jusqu’à ce que ses termes passent sous 10⁻¹⁸ ; chaque temps de cuisson, la page le trouve en coupant un intervalle de temps en deux 64 fois.",
+        "data": "Les propriétés du blanc – c = 3,7 J/(g·K), κ = 5,4·10⁻³ W/(cm·K), ρ = 1,038 g/cm³ – viennent de la table de Williams d’après Polley, Snyder et Kotnour (1980). L’atmosphère standard américaine, les constantes d’Antoine pour l’eau et les températures auxquelles le blanc et le jaune prennent viennent de Wikipédia. S, M, L et XL sont les classes de poids de l’UE, calculées avec 48, 58, 68 et 78 g.",
+        "check": "Les tests de la page calculent une seconde fois, pas à pas en volumes finis, la chaleur qui entre dans l’œuf et la comparent à la série. Le calcul se fait dans votre navigateur, avec les mêmes formules que le moteur du site.",
+        "left_out": "Laissé de côté : la coquille ; la forme de l’œuf – le calcul prend une boule de même poids ; que le jaune conduit la chaleur un peu plus lentement que le blanc ; que l’eau refroidit quand on y plonge l’œuf ; la chaleur que demande la coagulation ; que le blanc et le jaune ne prennent pas à une seule température mais sur une plage et avec le temps – Williams y voit la raison pour laquelle sa formule donne des temps trop courts en montagne ; et la météo, qui déplace la pression de l’air et avec elle le point d’ébullition."
+      }
+    },
+    "checks": {
+      "cases": {
+        "egg": {
+          "formula": {
+            "title": "La formule de l’œuf de Williams",
+            "setting": "Un œuf de 57 g sorti du réfrigérateur (4 °C) dans de l’eau à 100 °C, à la coque : le bord du jaune à 63 °C.",
+            "reads": "Williams : t = β·M^(2/3)·ln(0,76·(T_egg − T_water)/(T_yolk − T_water)) avec β = c·ρ^(1/3)/(κ·π²·(4π/3)^(2/3)) ; pour le blanc c = 3,7 J/(g·K), κ = 5,4·10⁻³ W/(cm·K), ρ = 1,038 g/cm³.",
+            "why": "Vérifie le premier terme de la série au bord du jaune, que la page montre comme formule de l’œuf : 272,0 s, un peu plus de quatre minutes et demie, comme l’écrit Williams. Il arrondit le facteur 0,76 ; pour un jaune de 33 % de l’œuf, il vaut 0,760."
+          },
+          "centre": {
+            "title": "Le centre après dix minutes",
+            "setting": "Le même œuf, 600 s dans de l’eau à 100 °C.",
+            "reads": "La série de Williams : T(r,t) = T_water + (T_egg − T_water)·(2a/(πr))·Σ (−1)^(N−1)/N·sin(Nπr/a)·exp(−N²π²t/τ₀), avec τ₀ = c·ρ·a²/κ et a le rayon de la boule de 57 g.",
+            "why": "Vérifie la température au centre que montre l’image thermique de la page : 57,53 °C. Avec le premier terme seul, ce serait 57,05 °C."
+          },
+          "scale": {
+            "title": "L’échelle de temps de Williams",
+            "setting": "Un œuf de 57 g ; on mesure R²/(π²α) divisé par la masse à la puissance deux tiers.",
+            "reads": "La table de Williams (d’après Polley, Snyder et Kotnour, 1980) donne pour le blanc β = 27 s·g^(−2/3), à partir de c = 3,7 J/(g·K), κ = 5,4·10⁻³ W/(cm·K) et ρ = 1,038 g/cm³.",
+            "why": "Vérifie le rayon et la diffusivité avec leurs unités : 27,05 s·g^(−2/3). Avec le rayon en mètres et α en cm²/s, le temps serait faux d’un facteur dix mille."
+          },
+          "jungfraujoch": {
+            "title": "Le point d’ébullition au Jungfraujoch",
+            "setting": "La casserole à la gare du Jungfraujoch, à 3454 m d’altitude.",
+            "reads": "La formule du nivellement barométrique de l’atmosphère standard américaine : P = P_b·(T_b/(T_b + L_b·(H − H_b)))^(g₀M₀/(R*·L_b)), avec 101 325 Pa, 288,15 K et −6,5 K/km au niveau de la mer ; l’équation d’Antoine pour l’eau : log₁₀ p = 8,07131 − 1730,63/(233,426 + T), p en mmHg.",
+            "why": "Vérifie la température de l’eau que la page prend pour le Jungfraujoch : 88,51 °C à 661,5 hPa.",
+            "step": "Un pas depuis les sources : l’eau bout là où sa pression de vapeur selon Antoine atteint la pression de l’air selon la formule barométrique. On résout donc l’équation d’Antoine pour T, T = B/(A − log₁₀ p) − C, et on y met la pression de l’air en mmHg (760 mmHg = 101 325 Pa)."
+          },
+          "noaa": {
+            "title": "Le point d’ébullition à 3048 m",
+            "setting": "La casserole à 10 000 pieds, 3048 m d’altitude.",
+            "reads": "La table de la NOAA dans Wikipédia : à 10 000 ft (3048 m), l’eau pure bout à 193,6 °F (89,8 °C).",
+            "why": "Vérifie la formule barométrique et l’équation d’Antoine contre une table qui n’en vient pas : la page dit 89,87 °C, 0,07 °C au-dessus de la table."
+          },
+          "hard": {
+            "title": "L’œuf dur",
+            "setting": "L’œuf de 57 g sorti du réfrigérateur dans de l’eau à 100 °C, dur : le centre à 70 °C.",
+            "reads": "Williams : pour t > 0,1·τ₀, le premier terme suffit, T(r,t) ≈ T_water + (T_egg − T_water)·(2a/(πr))·sin(πr/a)·exp(−π²t/τ₀). Le jaune se solidifie à 70 °C (Wikipédia).",
+            "why": "Vérifie le temps que la page donne pour un œuf dur, selon la série entière : 742,2 s, 12,4 min. Le premier terme seul dit 743,7 s ; l’œuf dur n’est prêt qu’à 0,19·τ₀, où les autres termes ne comptent presque plus.",
+            "step": "Un pas depuis les sources : au centre, (a/(πr))·sin(πr/a) tend vers 1, et l’on résout l’équation pour le temps : t = (τ₀/π²)·ln(2·(T_egg − T_water)/(70 °C − T_water))."
+          }
+        }
+      },
+      "symbols": {
+        "egg_t": "temps de cuisson",
+        "egg_beta": "échelle de temps de Williams",
+        "egg_M": "masse de l’œuf",
+        "egg_Tegg": "température de l’œuf quand on le plonge",
+        "egg_Twater": "température de l’eau",
+        "egg_Tyolk": "température au bord du jaune, 63 °C",
+        "egg_c": "capacité thermique massique du blanc",
+        "egg_rho": "masse volumique du blanc",
+        "egg_kappa": "conductivité thermique du blanc",
+        "egg_T": "température dans l’œuf",
+        "egg_r": "distance au centre",
+        "egg_a": "rayon de la boule",
+        "egg_N": "numéro du terme",
+        "egg_tau0": "temps de Williams c·ρ·a²/κ",
+        "egg_props": "capacité thermique, masse volumique et conductivité thermique du blanc",
+        "egg_alpha": "diffusivité thermique du blanc",
+        "egg_P": "pression de l’air à cette altitude",
+        "egg_Pb": "pression de l’air au niveau de la mer, 101 325 Pa",
+        "egg_Tb": "température de l’air au niveau de la mer, 288,15 K",
+        "egg_Lb": "variation de la température de l’air par mètre d’altitude, −0,0065 K/m",
+        "egg_H": "altitude",
+        "egg_g0M0R": "pesanteur, masse molaire de l’air et constante des gaz",
+        "egg_Tboil": "point d’ébullition de l’eau",
+        "egg_p": "pression de l’air en millimètres de mercure",
+        "egg_ABC": "constantes d’Antoine pour l’eau : 8,07131, 1730,63, 233,426",
+        "egg_Tset": "température à laquelle le jaune se solidifie, 70 °C"
+      }
+    }
+  }
+}

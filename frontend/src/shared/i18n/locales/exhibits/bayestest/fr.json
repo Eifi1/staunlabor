@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "bayestest": {
+      "at": {
+        "thousand": "Mille personnes passent un test pour une maladie. Trois d’entre elles l’ont. Le test est bon : il trouve 99 malades sur 100 et laisse passer 99 personnes saines sur 100. « Sain » veut dire ici : sans cette maladie.",
+        "rings": "Faites passer le test à tout le monde. Chaque point est une personne, chaque anneau un résultat positif. Regardez ensuite combien d’anneaux entourent un malade.",
+        "no_advice": "C’est un exemple de calcul, sans maladie ni test précis. La page ne donne aucun conseil : ce qu’un résultat signifie pour une personne dépend de ce que l’on sait d’elle par ailleurs."
+      },
+      "view_crowd": "Mille points, un anneau autour de chaque alarme et, dessous, les alarmes triées en justes et fausses",
+      "view_curve": "Part des alarmes justes selon la fréquence",
+      "view_arrows": "Une alarme comme flèche de même longueur depuis trois départs différents",
+      "crowd_caption": "Des moyennes, arrondies à des personnes ou des messages entiers. La barre partage toutes les alarmes : à gauche les justes, à droite les fausses.",
+      "curve_caption_1": "Le même test, une autre fréquence : voilà la part des alarmes justes. Le point est votre réglage. Vers la droite, chaque pas multiplie la fréquence d’autant.",
+      "curve_caption_2": "Voilà la part de malades parmi les personnes deux fois positives. En pointillé fin : après un seul test. Le point est votre réglage. Vers la droite, chaque pas multiplie la fréquence d’autant.",
+      "arrows": {
+        "row": "{{n}} sur 1000 → {{p}} %"
+      },
+      "status": {
+        "running": "Examinés : {{n}} sur 1000. Alarmes jusqu’ici : {{alarms}}, dont à raison : {{right}}.",
+        "few": "En moyenne, moins d’une personne sur 1000 est positive deux fois.",
+        "always": "Une telle alarme est ici toujours juste.",
+        "half": "Une telle alarme est juste dans {{p}} % des cas, donc une fois sur deux.",
+        "wrong": "Une telle alarme est juste dans {{p}} % des cas ; le plus souvent, elle est donc fausse.",
+        "right": "Une telle alarme est juste dans {{p}} % des cas, donc le plus souvent."
+      },
+      "play": {
+        "title": "Mille personnes passent le test",
+        "hint": "Regardez où apparaissent des anneaux. Changez ensuite la fréquence de la maladie et laissez le test tel quel.",
+        "kind": "Ce qu’on examine",
+        "kinds": {
+          "illness": "Personnes",
+          "mail": "E-mails"
+        },
+        "tests": "Alarme après",
+        "tests_1": "un test",
+        "tests_2": "deux tests"
+      },
+      "figures": {
+        "all_right": "Résultats justes",
+        "false_alarms": "Fausses alarmes sur 1000",
+        "factor": "Facteur d’une alarme",
+        "no_factor": "ici, pas de fausse alarme"
+      },
+      "words": {
+        "illness": {
+          "sick": "Malades sur 1000 personnes",
+          "sensitivity": "Malades trouvés",
+          "sensitivity_hint": "De tous les malades, un test déclare positif ce pourcentage. Le terme technique est la sensibilité.",
+          "specificity": "Personnes saines sans alarme",
+          "specificity_hint": "De toutes les personnes saines, un test déclare négatif ce pourcentage. Le terme technique est la spécificité.",
+          "alarm_right": "Positifs qui sont malades",
+          "quiet_right": "Les autres qui sont sains",
+          "missed": "Malades manqués sur 1000",
+          "alarms_1": "Positifs : {{n}}",
+          "alarms_2": "Deux fois positifs : {{n}}",
+          "right": "malades : {{n}}",
+          "wrong": "sains : {{n}}",
+          "count_1": "Sur 1000 personnes, environ {{alarms}} sont positives, dont environ {{right}} malades.",
+          "count_2": "Sur 1000 personnes, environ {{alarms}} sont deux fois positives, dont environ {{right}} malades.",
+          "key": {
+            "sick": "malade",
+            "healthy": "sain",
+            "alarm": "positif",
+            "once": "positif une seule fois",
+            "twice": "positif deux fois"
+          }
+        },
+        "mail": {
+          "sick": "Spams sur 1000 e-mails",
+          "sensitivity": "Spams attrapés",
+          "sensitivity_hint": "De tous les spams, le filtre écarte ce pourcentage.",
+          "specificity": "Bon courrier qui arrive",
+          "specificity_hint": "De tout le bon courrier, le filtre laisse passer ce pourcentage.",
+          "alarm_right": "Écartés qui sont des spams",
+          "quiet_right": "Arrivés qui sont bons",
+          "missed": "Spams passés sur 1000",
+          "alarms_1": "Écartés : {{n}}",
+          "right": "spams : {{n}}",
+          "wrong": "bon courrier : {{n}}",
+          "count_1": "Sur 1000 e-mails, le filtre en écarte environ {{alarms}}, dont environ {{right}} spams.",
+          "key": {
+            "sick": "spam",
+            "healthy": "bon courrier",
+            "alarm": "écarté"
+          }
+        }
+      },
+      "model": {
+        "answer": "Que dit vraiment un test positif ? Il dit que l’on fait partie des positifs. Combien d’entre eux sont malades dépend aussi de la fréquence de la maladie. Avec trois malades sur mille, 2,97 malades sont positifs en moyenne, et 9,97 personnes saines. Parmi les positifs, 23,0 % sont donc malades, un peu moins d’un quart, bien que 99 % de tous les résultats soient justes. Les personnes saines sont si nombreuses que la rare erreur en touche plus qu’il n’y a de malades en tout.",
+        "alarm": "La part des malades parmi les positifs. En haut, les malades au résultat positif ; en bas, tous ceux dont le résultat est positif. La fréquence h en fait partie : avec 500 malades sur mille, le même test donne 99,0 %.",
+        "quiet": "Et un résultat négatif ? Il est ici juste à 99,997 %. C’est moins étonnant qu’il n’y paraît : avant même le test, 99,7 % sont sains.",
+        "silence": "La part des personnes saines parmi les négatifs, par le même raisonnement.",
+        "again": "Si l’on teste les positifs une seconde fois et qu’ils sont de nouveau positifs, 96,7 % d’entre eux sont malades. Cela ne vaut que si les erreurs des deux tests n’ont rien à voir entre elles. Le même test, simplement répété, peut se tromper encore pour la même raison.",
+        "twice": "La part des malades parmi les personnes deux fois positives. Les deux parts, celle qui est trouvée et celle qui l’est par erreur, sont maintenant au carré ; la part erronée devient ainsi bien plus petite.",
+        "mail": "Le même calcul trie le courrier. En 2003, Paul Graham parlait d’un filtre qui attrapait 92 % des spams et retenait pour cela 1,16 % du bon courrier. Si la moitié du courrier est du spam, ce que nous supposons, 98,8 % de ce qui est écarté est vraiment du spam. Si ce n’était qu’un message sur cent, ce serait 44,5 %.",
+        "epidemic": "La fréquence d’une maladie ne reste pas la même. Pendant qu’une grippe circule, elle change de jour en jour :"
+      },
+      "computed": {
+        "means": "La page calcule des moyennes pour mille examinés. L’image les arrondit à des entiers : 2,97 devient 3. Un vrai groupe de mille s’en écarte, tantôt vers le haut, tantôt vers le bas. La place des malades dans l’image a été tirée au sort une fois et ne change plus.",
+        "left_out": "Hors du modèle : les maladies qui ont des degrés et les tests qui se trompent plus souvent chez certaines personnes que chez d’autres. De plus, on passe rarement un test par pur hasard. Et les filtres à spam continuent d’apprendre, tout comme ceux qui envoient les spams."
+      },
+      "sweet": {
+        "trick": "Une alarme ne dit pas où l’on se trouve, mais de combien on avance. Notez combien il y a de malades pour combien de personnes saines : 3 pour 997. Un résultat positif de ce test rend ce rapport 99 fois plus grand, quel que soit le départ. 3 pour 997 devient 297 pour 997, soit 23,0 %.",
+        "odds": "À gauche, le rapport des malades aux personnes saines après l’alarme ; à droite, celui d’avant, multiplié par le facteur du test : ici 0,99 divisé par 0,01, soit 99.",
+        "caption": "Malades pour personnes saines, chaque trait dix fois plus. Les flèches ont la même longueur ; seul leur départ décide si elles dépassent la moitié, à 1:1.",
+        "group": "C’est pourquoi il importe de savoir qui est testé. Dans un groupe où la maladie est plus fréquente, la flèche part plus à droite, et le même résultat en dit davantage.",
+        "survey": "Cela trompe aussi les spécialistes. En 2013, des chercheurs ont posé cette question à 61 médecins et étudiants d’un hôpital de la région de Boston : une personne sur 1000 est malade, le test signale par erreur 5 % des personnes saines ; quelle est la probabilité qu’une personne au résultat positif soit malade ? La bonne réponse est environ 2 %, et 14 l’ont donnée. La réponse la plus fréquente fut 95 %, 27 fois. Le groupe était petit et n’avait pas été tiré au sort.",
+        "doors": "Devant trois portes aussi, l’intuition se trompe souvent, et compter aide :"
+      },
+      "symbols": {
+        "P": "part des alarmes qui sont justes",
+        "Q": "part des résultats sans alarme qui sont justes",
+        "P2": "part des doubles alarmes qui sont justes",
+        "h": "fréquence : part des malades parmi tous",
+        "e": "part des malades que le test trouve (sensibilité)",
+        "z": "part des personnes saines que le test laisse passer (spécificité)"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bayestest": {
+          "asked": {
+            "title": "La question posée à 61 médecins et étudiants",
+            "setting": "Une personne sur 1000 est malade ; le test trouve tous les malades et signale 5 % des personnes saines.",
+            "reads": "L’étude calcule 1,96 %.",
+            "why": "Vérifie la part des malades parmi les positifs avec la question de Boston."
+          },
+          "rare": {
+            "title": "Trois sur mille",
+            "setting": "0,3 % sont concernés ; le test est juste à 99 % pour les uns et les autres.",
+            "reads": "Wikipédia calcule environ 23 %.",
+            "why": "Vérifie le départ de la page."
+          },
+          "even": {
+            "title": "Exactement moitié-moitié",
+            "setting": "1 % sont malades ; le test est juste à 99 %.",
+            "reads": "Wikipédia : le rapport est de un pour un, soit 50 %.",
+            "why": "Vérifie le cas où la rareté et la qualité du test se compensent."
+          },
+          "quiet": {
+            "title": "Ce que vaut un résultat négatif",
+            "setting": "2030 personnes, dont 30 malades ; 20 sont trouvées, 180 personnes saines signalées par erreur.",
+            "reads": "Wikipédia : 1820 négatifs sur 1830 sont sains, 99,45 %.",
+            "why": "Vérifie la part des personnes saines parmi les négatifs."
+          },
+          "twice": {
+            "title": "Deux fois positif",
+            "setting": "Trois malades sur 1000, deux tests indépendants à 99 % chacun.",
+            "reads": "La formule donne 96,72 %.",
+            "why": "Vérifie le second test.",
+            "step": "Pour un malade, les deux tests sonnent avec 0,99² ; pour une personne saine, avec 0,01². Multiplié par 0,003 et 0,997, puis mis en rapport : 0,0029403 divisé par 0,0029403 + 0,0000997."
+          },
+          "spam": {
+            "title": "Le filtre à spam",
+            "setting": "Le filtre attrape 92 % des spams et 1,16 % du bon courrier ; la moitié est du spam (supposé).",
+            "reads": "Le calcul donne 98,75 %.",
+            "why": "Vérifie la même formule sur le courrier.",
+            "step": "Avec autant de spams que de bon courrier, la moitié se simplifie : 0,92 divisé par 0,92 + 0,0116."
+          }
+        }
+      },
+      "symbols": {
+        "bayestest_P": "part des alarmes qui sont justes",
+        "bayestest_Q": "part des résultats sans alarme qui sont justes",
+        "bayestest_P2": "part des doubles alarmes qui sont justes",
+        "bayestest_h": "fréquence : part des malades parmi tous",
+        "bayestest_e": "part des malades que le test trouve (sensibilité)",
+        "bayestest_z": "part des personnes saines que le test laisse passer (spécificité)"
+      }
+    }
+  }
+}

@@ -11,6 +11,7 @@ import { BuildPending } from "./build-pending";
 import { sameBuild, settingNumber, useCheckSetting, useTakeCheckRequest, type CheckSetting } from "./check-setting";
 import { DiskBuildCard, DiskComputed, DiskModel, DiskTrick } from "./disk-sections";
 import { CONTACT_HUE, type Pose, Views } from "./disk-views";
+import { CHECKS } from "./checks/disk";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import { useRunning } from "./play";
@@ -74,6 +75,7 @@ export function DiskPage() {
   return (
     <ExhibitFrame
       exhibit="disk"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.disk.at.spin")}</p>

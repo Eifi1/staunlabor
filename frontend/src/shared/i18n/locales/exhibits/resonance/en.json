@@ -1,0 +1,130 @@
+{
+  "experiments": {
+    "resonance": {
+      "at": {
+        "rods": "Six steel rods of different lengths stand clamped in a table that a motor shakes a little from side to side.",
+        "one": "At one beat a single rod swings wide while the others stay almost still. A little faster, and another takes over."
+      },
+      "view": "The rods from the front on their table, each with its own frequency below it",
+      "play": {
+        "title": "Find the beat",
+        "hint": "Shake the table and move the beat slowly. “Sweep” raises it by itself and records how far each rod swings meanwhile.",
+        "shake": "Shake",
+        "stop": "Stop",
+        "sweep": "Sweep",
+        "calm": "Settle",
+        "beat": "The table's beat",
+        "beat_hint": "How many times a second the table goes to and fro.",
+        "sweeping": "The beat rises by 0.05 Hz a second; move the slider to stop it.",
+        "damping": "Damping",
+        "damping_hint": "How fast a rod comes to rest by itself: the share of the damping at which it would not swing at all.",
+        "sound_hint": "Each rod sounds at its own frequency, seven octaves up, as loud as it swings.",
+        "widest": "Widest swing",
+        "table": "The table, to and fro",
+        "rod": "Rod {{n}} ({{hz}} Hz)"
+      },
+      "chart": {
+        "swing": "The tip's swing",
+        "beat": "The table's beat",
+        "swept": "Rod {{n}}, swept",
+        "caption": "How far each rod swings when the table keeps one beat long enough; dashed, what of it arrives during a sweep"
+      },
+      "model": {
+        "intro": "Each rod is clamped at the bottom and free at the top. Of its ways to vibrate only the first counts here: the whole rod bending to one side.",
+        "frequency": "Its own frequency: the longer the rod, the lower – nearly as the square of its length. Standing upright, its own weight presses it along its length and lowers it a little more: the metre rod's by a tenth.",
+        "motion": "The table shakes, and its acceleration pushes each rod, weighted by Γ = 1.566 for the first mode's shape. The damping takes swing away.",
+        "steady": "Shaken at one beat long enough, the tip swings this far. In step (r = 1) that is Γ·Y/(2ζ)."
+      },
+      "symbols": {
+        "beta": "the first solution of cosh β · cos β = −1: 1.8751",
+        "lambda": "how much the rod's own weight softens its first mode: 1.571",
+        "g": "gravitational acceleration, 9.81 m/s²",
+        "l": "the rod's length",
+        "e": "the steel's Young's modulus",
+        "i": "the second moment of area of a round rod of diameter d",
+        "rho": "the steel's density",
+        "a": "the cross-section",
+        "q": "how far the tip swings against the table",
+        "omega": "the rod's own frequency, as an angular frequency",
+        "zeta": "the damping, as a share of the damping at which the rod would not swing at all",
+        "gamma": "how hard the shaking pushes the first mode's shape",
+        "yb": "where the table is",
+        "r": "the table's beat divided by the rod's own frequency",
+        "y": "how far the table goes to and fro"
+      },
+      "sweet": {
+        "step": "A small push at the right beat moves more than a big one at the wrong. The table goes only 1 mm to and fro; in step with the 80 cm rod, at 2.09 Hz, its tip swings 78 mm, its neighbours at most 4 mm. Three per cent off the beat, only 26 mm.",
+        "patience": "Resonance needs patience: at 2.09 Hz the swing grows in 7.6 s to just under two thirds. Sweep faster and you miss it: at 0.05 Hz a second the same rod swings at most 38 mm, half as far, and only at 2.3 Hz.",
+        "everywhere": "The same keeping in step shatters a glass at the right note, sets a bridge swinging under marching feet and lets a string take up an instrument's note."
+      },
+      "computed": {
+        "system": "Each rod is computed as a single vibration: its first mode at its own frequency, pushed by the table's shaking, by Runge–Kutta in steps of a millisecond. During a sweep the beat rises between the steps. The test holds the first mode's constants to every table's values (β₁² = 3.516, Γ = 1.566) and the stepped solution to the closed form.",
+        "sound": "The sound is made in the browser and stays off until you turn it on; nothing of it is stored or sent.",
+        "left_out": "Left out: the higher modes (the second lies 6.27 times higher), the rod's stiffening at wide swings, the table's give."
+      }
+    },
+    "checks": {
+      "cases": {
+        "resonance": {
+          "tone": {
+            "title": "The shortest rod's tone",
+            "setting": "The 50 cm rod, 2 mm steel; the table exactly in its beat.",
+            "reads": "A rod clamped at its foot swings at ω₀ = (β₁L)²/L²·√(EI/μ), β₁L = 0.596864π. Its weight presses it together and softens it: between no weight and Greenhill's buckling, ω² falls here along a straight line.",
+            "why": "Checks root, stiffness and weight in the tone the page writes under every rod: 5.58 Hz; the weight takes 2.5 % of ω². The page lowers ω² by Rayleigh 0.4 % more steeply than the line to Greenhill's exact buckling, hence 5 · 10⁻⁵.",
+            "step": "The first source gives the tone without weight, the second the length at which the rod buckles under its weight and its tone falls to nothing. In between, ω² is taken as a straight line in the load, an approximation; the tolerance carries it."
+          },
+          "buckling": {
+            "title": "Too long for its weight",
+            "setting": "A single rod of the same 2 mm steel, longer and longer, until the calculation refuses it because it buckles under its weight.",
+            "reads": "A free-standing column buckles under its own weight once it is taller than (9B²/4·EI/(ρgA))^(1/3), B the first zero of the Bessel function J₋₁/₃.",
+            "why": "Checks what the weight takes from the tone, where it takes all of it: 1.720 m by the source, 1.723 m by the page. The page works with the swinging shape, not the buckled one; that raises the buckling load by 0.4 % and the length by a third of that."
+          },
+          "in_step": {
+            "title": "In step: the rod swings wide",
+            "setting": "The table exactly in the 80 cm rod's beat, 2.09 Hz, 1 mm each way, damping 0.01; two minutes from rest.",
+            "reads": "The table pushes the rod's swing with Γ·Ω²·Y, Γ = ∫φ/∫φ²; in step the tip swings steadily by Γ·Y/(2ζ).",
+            "why": "Checks the time loop, the push and the damping: 78.3 mm from a 1 mm table. Γ = 1.566 is summed here from the source's shape, not taken from the engine.",
+            "step": "The first source gives the driven oscillator, the second the shape of the swing, the third the participation factor for a shape of unit mass; for a shape of 1 at the tip it becomes ∫φ/∫φ²."
+          },
+          "neighbour": {
+            "title": "Beside it: the neighbour hardly stirs",
+            "setting": "As above; read off the 90 cm rod, whose own beat is 1.61 Hz.",
+            "reads": "The same formula out of step: Γ·r²·Y/√((1 − r²)² + (2ζr)²), r = Ω/ω.",
+            "why": "Checks that the table pushes with its acceleration, Ω²·Y, not with a fixed force: 3.86 mm; with the force ω²·Y it would be 2.30 mm. After two minutes 6 · 10⁻⁶ of the start is left.",
+            "step": "As above: the first source's driven oscillator, with the shape and the participation factor of the other two."
+          },
+          "growth": {
+            "title": "From rest: how fast the swing grows",
+            "setting": "The table exactly in the 80 cm rod's beat, from rest; counted until the swing reaches 1 − 1/e of the steady one.",
+            "reads": "From rest the motion is the steady swing plus one dying away as e^(−ζωt); roughly it grows as 1 − e^(−ζωt), reaching 1 − 1/e after about 1/(2πζ) = 15.9 swings.",
+            "why": "Checks how the time loop joins damping and start: worked out exactly, 15.842 swings, 7.57 s at 2.09 Hz. The simple rule lies 0.5 % above, as the start itself has terms of size ζ.",
+            "step": "The source gives the solution as the steady swing plus a dying one at ω₁ = ω√(1 − ζ²) and the rate ζω; its two constants are chosen here so that place and speed start at zero."
+          }
+        }
+      },
+      "symbols": {
+        "rod_beta": "first root of cosh x·cos x = −1",
+        "rod_L": "the rod's length",
+        "rod_EI": "the rod's flexural rigidity, E·πd⁴/64",
+        "rod_mu": "the rod's mass per metre",
+        "rod_load": "weight against stiffness, μgL³/(EI)",
+        "rod_qc": "the load at which the rod buckles, 7.837",
+        "rod_B": "first zero of the Bessel function J₋₁/₃, 1.86635",
+        "rod_hc": "the length from which the rod buckles under its weight",
+        "rod_rho": "the steel's density, 7850",
+        "rod_A": "the rod's cross-section",
+        "rod_w": "the tip's swing against the table",
+        "rod_Gamma": "the first swing's participation factor, 1.566",
+        "rod_Omega": "the table's angular frequency",
+        "rod_Y": "the table's travel each way, 1 mm",
+        "rod_omega": "the rod's angular frequency",
+        "rod_zeta": "damping ratio, 0.01",
+        "rod_phi": "the first swing's shape, 1 at the tip",
+        "rod_xi": "place along the rod, x/L",
+        "rod_tip": "the tip's deflection",
+        "rod_X": "the steady swing in step",
+        "rod_omega1": "angular frequency of the dying swing"
+      }
+    }
+  }
+}

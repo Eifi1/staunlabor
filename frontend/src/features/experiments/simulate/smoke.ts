@@ -3,7 +3,7 @@
  * the volume a press squeezes out, the ring a press makes — from the reader's own
  * press as the page samples it — and the ring's flight.
  *
- * Line for line, as the other ports are: `engine-cases.json` holds the engine's
+ * Line for line, as the other ports are: `simulate/cases` holds the engine's
  * answers and `simulate.test.ts` holds this file to them. The page calls
  * `ringOf` when the reader lets go of the skin, and `flight` to draw what
  * follows; the figures and curves are the server's.

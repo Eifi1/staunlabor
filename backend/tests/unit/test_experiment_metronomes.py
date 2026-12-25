@@ -7,7 +7,6 @@ two minutes, on the cans and on the table, computed once for the module.
 
 from __future__ import annotations
 
-import json
 import math
 from typing import Any
 
@@ -179,7 +178,7 @@ def test_the_page_s_lag_of_his_two_is_3_1_by_the_formula_and_3_3_in_the_engine(c
 
 
 def test_the_port_s_cases_cross_every_branch_the_page_can_reach():
-    stored = json.loads(load_script("write-experiments-cases.py").TARGET.read_text(encoding="utf-8"))
+    stored = load_script("write-experiments-cases.py").stored()
     cases = stored["metronomes"]
     assert {c["start"] for c in cases} == {"scattered", "opposite", "together", "small"}, "every start"
     assert any(not c["mt"]["free"] for c in cases) and any(c["mt"]["free"] for c in cases), "held and free"

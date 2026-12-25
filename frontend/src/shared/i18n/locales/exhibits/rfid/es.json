@@ -1,0 +1,194 @@
+{
+  "experiments": {
+    "rfid": {
+      "at": {
+        "card": "A la izquierda hay un lector: una espira de alambre por la que pasa una corriente que cambia de sentido muy deprisa. Desde la derecha llega una tarjeta con un chip y una bobina. No tiene pila. Y sin embargo su chip se enciende en cuanto está lo bastante cerca.",
+        "play": "Acerque la tarjeta e inclínela. Quítele el condensador o dé más corriente al lector. ¿Hasta dónde llega entonces?"
+      },
+      "view_scene": "La espira del lector, el campo en su eje y la tarjeta delante; arriba a la derecha, la tarjeta de frente",
+      "view_chart": "El campo según la distancia, con la intensidad que necesita esta tarjeta",
+      "view_answer": "Cuatro bits de la respuesta: lo que conmuta la tarjeta y lo que nota el lector",
+      "view_trick": "Cuánta corriente por vueltas hace falta hasta un metro, con la misma espira y con la mejor para cada distancia",
+      "scene": {
+        "reader": "lector",
+        "reach": "funciona hasta {{cm}} cm"
+      },
+      "chart": {
+        "up": "campo en A/m",
+        "along": "distancia en cm",
+        "need": "esta tarjeta necesita {{field}} A/m",
+        "caption": "El campo en el eje de la espira. Sombreado: aquí basta para el chip. El punto es la tarjeta."
+      },
+      "answer": {
+        "switch": "La tarjeta conecta una resistencia y la vuelve a quitar",
+        "voltage": "Tensión en la espira, cambio ampliado {{n}} veces",
+        "silent": "La tarjeta calla",
+        "steady": "Tensión en la espira: siempre igual de alta",
+        "caption": "Cuatro bits, separados por líneas. Cuatro pulsos llenan la primera o la segunda mitad de un bit. El cambio se dibuja como cambio de altura."
+      },
+      "trick": {
+        "same": "la misma espira, radio 5 cm",
+        "best": "la mejor espira para cada distancia",
+        "now": "el lector de aquí: {{n}} A",
+        "up": "corriente por vueltas en A",
+        "caption": "Tanta corriente por vueltas despierta la tarjeta a esta distancia. Cada marca de la izquierda significa cien veces más."
+      },
+      "play": {
+        "title": "Acercar la tarjeta",
+        "hint": "La tarjeta se desliza hacia el lector y vuelve. Si la mueve usted, se queda donde está. Fíjese en cuándo se enciende el chip.",
+        "caption": "Las flechas muestran lo fuerte que es el campo en el eje; a partir de 4 A/m ya no se alargan. Va y viene 13,56 millones de veces por segundo. En la zona sombreada funciona esta tarjeta.",
+        "circuit": "La tarjeta",
+        "circuits": {
+          "tuned": "con condensador",
+          "bare": "sin condensador"
+        },
+        "distance": "Distancia",
+        "distance_hint": "Del centro de la espira al centro de la tarjeta. La marca: hasta ahí funciona el chip.",
+        "tilt": "Inclinación",
+        "tilt_hint": "A 0° la tarjeta mira de plano a la espira, a 90° está de canto.",
+        "amp_turns": "Corriente por vueltas",
+        "amp_turns_hint": "Corriente en la espira por el número de vueltas. Las marcas: el comienzo y ocho veces más.",
+        "loop": "Radio de la espira",
+        "loop_hint": "La mitad del ancho de la espira del lector. Una mayor es más débil en su centro, pero su campo cae más despacio. Con bastante corriente llega más lejos.",
+        "tuned": "Sintonía de la tarjeta",
+        "tuned_hint": "El ritmo en que la tarjeta oscila por sí sola. Las marcas: 13,56 MHz, el ritmo del lector, y 15 MHz, como propone un fabricante para las tarjetas.",
+        "field_tile": "Campo en la tarjeta",
+        "need_tile": "Campo que necesita",
+        "induced_tile": "Tensión en la bobina",
+        "gain_tile": "Ganancia sin regulador",
+        "chip_tile": "Tensión en el chip",
+        "power_tile": "Potencia en el chip",
+        "reach_tile": "Alcance",
+        "answer_tile": "Respuesta en el lector",
+        "over": "La norma permite como máximo 7,5 A/m",
+        "no_field": "está de canto",
+        "nowhere": "no funciona en ningún sitio",
+        "silent_note": "el chip está apagado",
+        "status": {
+          "edge": "La tarjeta está de canto. El campo pasa de largo y en su bobina no surge tensión.",
+          "never": "Demasiado débil: así el chip no arranca ni en el centro de la espira.",
+          "awake": "El chip funciona con la energía del campo y responde. Sujeta así, funciona hasta {{reach}} cm.",
+          "silent": "Aquí el campo es demasiado débil y el chip sigue apagado. Solo arranca cuando la tarjeta se acerca a menos de {{reach}} cm."
+        }
+      },
+      "model": {
+        "intro": "El lector envía corriente por una espira de alambre. Va y viene 13,56 millones de veces por segundo, y con ella cambia el campo magnético alrededor de la espira. Ese campo da a la tarjeta su energía.",
+        "field": "Así de fuerte es el campo en el eje de la espira. Cerca de ella cambia poco. Lejos casi solo cuenta la distancia: al doble de distancia queda un octavo.",
+        "field_numbers": "El lector de aquí tiene una espira de 5 cm de radio y 0,4 A por vueltas. En su centro son 4 A/m, a 4 cm todavía 1,9 y a 20 cm solo 0,06. La norma de estas tarjetas pide campos entre 1,5 y 7,5 A/m.",
+        "induced": "Un campo que cambia crea una tensión en una bobina. Crece con la frecuencia, el número de vueltas y la superficie. Si se inclina la tarjeta, la atraviesa menos campo. El campo se da aquí como valor eficaz; la raíz de 2 lo convierte en el valor de pico de la tensión.",
+        "induced_numbers": "En el centro de la espira surgen 8,3 V de pico en las cuatro vueltas de esta tarjeta, a 15 cm 0,26 V. El chip de aquí necesita 3 V. Inclinada 60°, la tarjeta solo funciona hasta 6,0 cm. Cómo pasa la energía de bobina a bobina sin cable se ve también en:",
+        "tuned": "Esta parte de la tensión de la bobina llega al chip. A la bobina y al condensador les gusta oscilar a su propio ritmo, como un columpio. Si está cerca del ritmo del lector, la tensión va creciendo y el chip recibe más de lo que surge en la bobina.",
+        "tuned_numbers": "Con 32 pF la tarjeta está sintonizada a 15 MHz. El chip recibe entonces 2,8 veces más y funciona hasta 8,5 cm; sin condensador, solo hasta 4,8 cm. Justo a 13,56 MHz serían 3,2 veces y 9,1 cm. Así encuentra también una radio su emisora:",
+        "answer_intro": "La tarjeta no emite ninguna señal propia. En su lugar conecta una resistencia junto a su chip y la vuelve a quitar. Así carga el campo unas veces más y otras menos, y el lector lo nota en su propia espira.",
+        "answer": "En esta proporción se desplaza la tensión en la espira. M dice lo unidas que están las dos bobinas. Lejos, M cae como el campo, con la tercera potencia de la distancia. La respuesta recorre el camino dos veces, por eso cae con la sexta: al doble de distancia queda una sesentaicuatroava parte.",
+        "answer_numbers": "A 4 cm es el 0,18 por ciento, en el límite del alcance el 0,09, más o menos una milésima. El lector la reconoce por su patrón rápido: ocho pulsos serían un bit entero, y llegan 106 000 bits por segundo. También aquí un pequeño cambio en un campo delata lo que hay delante:",
+        "near": "Todo esto ocurre cerca de la espira. Una onda de radio de esta frecuencia mide 22 m, y solo a partir de unos 3,5 m predomina lo que se aleja como onda. Las etiquetas de radio que se leen a varios metros usan frecuencias más altas y esas ondas."
+      },
+      "computed": {
+        "system": "La página calcula con las fórmulas de arriba. No hay pasos en el tiempo. El alcance sale de la primera fórmula, despejando la distancia.",
+        "regulator": "Cerca del lector el chip recibiría demasiado. Un regulador deja pasar entonces más corriente hasta que quedan justo 3 V. Esta ecuación dice qué conductancia G ajusta para ello. Lo que sobra lo convierte en calor: 41 mW en el centro de la espira en vez de 4,5 mW en el límite del alcance.",
+        "chosen": "Elegidos para esta página están la espira y su corriente, la bobina de la tarjeta (cuatro vueltas, 76 por 45 mm) y un chip de 1000 Ω que funciona a partir de 3 V. Los chips reales son muy distintos, y con ellos el alcance. Finkenzeller da unos 7 cm para un lector corriente; la norma está pensada para 10 cm como máximo.",
+        "left_out": "El modelo toma el campo del eje para toda la tarjeta. Calculado con exactitud difiere hasta en una cuarta parte, y el alcance sería de 8,1 en vez de 8,5 cm. La corriente del lector no cambia en el modelo, aunque la tarjeta le quite energía. Faltan el metal, una mano o una segunda tarjeta. La página no muestra lo que se dicen la tarjeta y el lector ni cómo lo protegen."
+      },
+      "sweet": {
+        "trick": "¿Por qué no llega a toda la habitación? Porque más corriente ayuda muy poco. Ocho veces la corriente lleva la tarjeta de 8,5 a 19,1 cm, y en el centro de la espira habría 32 A/m, mucho más de lo que permite la norma.",
+        "best": "Ayuda más una espira mayor. Para cada distancia hay una que se conforma con la menor corriente: su radio es 1,4 veces la distancia. Entonces la corriente necesaria solo crece tan deprisa como la propia distancia.",
+        "numbers": "A 10 cm hacen falta 0,27 en vez de 0,58 A por vueltas; a un metro, 2,7 en vez de 417. Con la espira pequeña eso exigiría un millón de veces la potencia de aquí. Pero la espira grande mediría 2,8 m de ancho, y en ella la respuesta de la tarjeta sería más de 2000 veces más débil que aquí en el límite del alcance. Finkenzeller midió cuánto depende de la respuesta: con una pequeña pila que permite a la tarjeta una señal propia, el mismo lector la leyó a 50 cm en vez de 7."
+      },
+      "symbols": {
+        "H": "campo en el eje de la espira, valor eficaz",
+        "NI": "corriente en la espira por el número de vueltas, valor eficaz",
+        "a": "radio de la espira",
+        "x": "distancia de la tarjeta al centro de la espira",
+        "u": "tensión que surge en la bobina de la tarjeta, valor de pico",
+        "f": "frecuencia: 13,56 MHz",
+        "N2": "número de vueltas de la tarjeta: 4",
+        "S": "superficie de la bobina de la tarjeta",
+        "mu0": "constante magnética, 4π · 10⁻⁷",
+        "alpha": "ángulo en que está inclinada la tarjeta",
+        "U": "tensión en el chip, valor de pico",
+        "R2": "resistencia de la bobina de la tarjeta",
+        "L2": "inductancia de la bobina de la tarjeta: cuánto se resiste a los cambios de corriente",
+        "R": "resistencia del chip",
+        "C": "capacidad del condensador",
+        "j": "unidad imaginaria: tiene en cuenta que corriente y tensión no son máximas en el mismo momento",
+        "f0": "frecuencia a la que está sintonizada la tarjeta",
+        "q": "respuesta: cambio de la tensión en la espira, como parte de ella",
+        "M": "inductancia mutua: lo unidas que están espira y tarjeta, para una vuelta en el lector",
+        "L1": "inductancia de la espira del lector, para una vuelta",
+        "Z2": "resistencia de toda la tarjeta a la corriente alterna, sin y con la resistencia añadida",
+        "G": "conductancia que ajusta el regulador: 1 dividido por la resistencia",
+        "omega": "frecuencia angular del lector"
+      }
+    },
+    "checks": {
+      "cases": {
+        "rfid": {
+          "field": {
+            "title": "A 38 cm de una espira",
+            "setting": "Espira de 10 cm de radio, 0,43 A por vueltas, tarjeta a 38 cm.",
+            "reads": "Lee (Microchip, 2003) lo calcula: para 44,9 nT a 38 cm hacen falta 0,43 A por vueltas.",
+            "why": "Comprueba la fórmula del campo: 44,5 nT. La fuente redondea a 0,43; se admite una centésima."
+          },
+          "best_loop": {
+            "title": "La mejor espira",
+            "setting": "Tarjeta a 8 cm, espira de 11,3 cm de radio.",
+            "reads": "Lee (Microchip, 2003): el mejor radio es √2 veces la distancia deseada.",
+            "why": "Busca entre todas las espiras la que necesita menos corriente y da con 11,3 cm."
+          },
+          "induced": {
+            "title": "La tensión en la tarjeta",
+            "setting": "Tarjeta en el centro de la espira, de plano, 4 A/m.",
+            "reads": "Lee (Microchip, 2003): la tensión es 2π por frecuencia, vueltas, superficie y campo.",
+            "why": "Comprueba lo que surge en la bobina: 8,29 V de pico. La ganancia por la sintonía se calcula aparte."
+          },
+          "capacitor": {
+            "title": "Un condensador para 15 MHz",
+            "setting": "La tarjeta de la página, sintonizada a 15 MHz.",
+            "reads": "Infineon (2026): la frecuencia a partir de inductancia y capacidad. Una tarjeta debe estar en torno a 15 MHz.",
+            "why": "Comprueba la sintonía: a 3,5 µH corresponden 32,2 pF."
+          },
+          "limits": {
+            "title": "Del campo más fuerte de la norma al más débil",
+            "setting": "0,75 A por vueltas en la espira de 5 cm de radio, tarjeta a 6,94 cm.",
+            "reads": "Rohde & Schwarz: el campo está entre 1,5 y 7,5 A/m. Además, la fórmula de la espira según Lee.",
+            "why": "En el centro de la espira reina el campo más fuerte permitido. El caso comprueba dónde ha bajado al más débil.",
+            "step": "El campo baja a un quinto donde (1 + x²/a²)^(3/2) = 5. Eso da x = 1,387 · a, es decir, 6,94 cm con un radio de 5 cm."
+          },
+          "answer": {
+            "title": "La respuesta a 4 cm",
+            "setting": "La tarjeta de la página a 4 cm.",
+            "reads": "Atmel (2005): cuando la tarjeta conecta una resistencia, cambia la carga en el lector. Además, las fórmulas de Lee y la inductancia de una espira según Wikipedia.",
+            "why": "Comprueba la respuesta por otro camino: 1793 millonésimas de la tensión.",
+            "step": "Los dos circuitos se resuelven como dos ecuaciones, con corriente fija en el lector. Dividiendo por la mitad se halla primero la conductancia con la que el chip tiene 3 V. Luego se añaden 400 Ω y se restan las dos tensiones en la espira."
+          }
+        }
+      },
+      "symbols": {
+        "rfid_B": "densidad de flujo magnético en la tarjeta",
+        "rfid_C": "capacidad del condensador",
+        "rfid_G": "conductancia que ajusta el regulador: 1 dividido por la resistencia",
+        "rfid_H": "campo en el eje de la espira, valor eficaz",
+        "rfid_I1": "corriente en la espira del lector",
+        "rfid_L1": "inductancia de la espira del lector, para una vuelta",
+        "rfid_L2": "inductancia de la bobina de la tarjeta: cuánto se resiste a los cambios de corriente",
+        "rfid_M": "inductancia mutua: lo unidas que están espira y tarjeta, para una vuelta en el lector",
+        "rfid_N2": "número de vueltas de la tarjeta: 4",
+        "rfid_NI": "corriente en la espira por el número de vueltas",
+        "rfid_R2": "resistencia de la bobina de la tarjeta",
+        "rfid_S": "superficie de la bobina de la tarjeta",
+        "rfid_U": "tensión en el chip",
+        "rfid_V1": "tensión en la espira del lector, sin y con la resistencia añadida",
+        "rfid_a": "radio de la espira",
+        "rfid_f": "frecuencia: 13,56 MHz",
+        "rfid_f0": "frecuencia a la que está sintonizada la tarjeta",
+        "rfid_i2": "corriente en la bobina de la tarjeta",
+        "rfid_mu0": "constante magnética, 4π · 10⁻⁷",
+        "rfid_omega": "frecuencia angular del lector",
+        "rfid_q": "respuesta: cambio de la tensión en la espira, como parte de ella",
+        "rfid_u": "tensión que surge en la bobina de la tarjeta, valor de pico",
+        "rfid_x": "distancia de la tarjeta al centro de la espira"
+      }
+    }
+  }
+}

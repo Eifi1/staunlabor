@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "ship": {
+      "at": {
+        "basin": "In una vasca galleggia lo scafo di un modellino. Un peso scorre su per un albero o giù in una chiglia sotto lo scafo.",
+        "low": "Con il peso in basso, si inclina lo scafo a mano e lo si lascia: oscilla indietro e si raddrizza.",
+        "high": "Con il peso in cima all’albero basta una piccola spinta: lo scafo si rovescia e galleggia con la chiglia in alto."
+      },
+      "view": "La vasca con lo scafo in sezione, il peso sull’albero o sulla chiglia, il baricentro G e il centro di carena B",
+      "play": {
+        "title": "Inclinare lo scafo",
+        "hint": "Afferri lo scafo, lo inclini e lo lasci. Poi sposti il peso in alto o in basso e riprovi.",
+        "push": "Spingere",
+        "upright": "Raddrizzare",
+        "tilt": "Sbandamento dello scafo: le frecce lo inclinano, lasciandolo oscilla libero",
+        "weight": "Altezza del peso",
+        "weight_hint": "Sopra il fondo dello scafo: sotto lo zero è nella chiglia, sopra 12 cm sull’albero.",
+        "caption": "Una sezione trasversale dello scafo. In tinta ciò che sta sott’acqua: la spinta sale per il suo centro B, il peso scende per G, e la loro distanza orizzontale è il braccio GZ.",
+        "motion": {
+          "held": "La sua mano tiene lo scafo.",
+          "upright": "Galleggia diritto.",
+          "on_edge": "È in equilibrio instabile: una piccola spinta e si rovescia.",
+          "loll": "Resta inclinato: diritto non sta.",
+          "keel_up": "Si è capovolto e galleggia con la chiglia in alto.",
+          "capsizing": "Si capovolge.",
+          "rolling": "Rolla."
+        },
+        "heel": "Sbandamento",
+        "arm": "Braccio GZ",
+        "gm": "Altezza metacentrica GM",
+        "period": "Periodo di rollio"
+      },
+      "change": {
+        "title": "Ricostruire lo scafo",
+        "hint": "Renda lo scafo più largo o più stretto, il peso più pesante o più leggero, e lasci che l’acqua freni di più o di meno.",
+        "beam": "Larghezza dello scafo",
+        "beam_hint": "Più larga la linea di galleggiamento, più alto il metacentro: BM cresce con il quadrato della larghezza.",
+        "weight": "Massa del peso",
+        "weight_hint": "Lo scafo da solo pesa 2 kg.",
+        "damping": "Smorzamento dell’acqua",
+        "damping_hint": "Quanto in fretta l’acqua frena il rollio; a zero rolla senza fine."
+      },
+      "figures": {
+        "draft": "Pescaggio",
+        "kb": "Centro di carena KB",
+        "bm": "Raggio metacentrico BM",
+        "kg": "Baricentro KG",
+        "limit": "Altezza del peso da cui si rovescia",
+        "vanishing": "Sbandamento fino al quale ritorna"
+      },
+      "chart": {
+        "curve_hint": "Il braccio GZ secondo lo sbandamento, con il peso all’altezza scelta; tratteggiato GM·sin φ, l’approssimazione per piccoli angoli. Dove la curva scende sotto lo zero, si capovolge.",
+        "arm": "Braccio GZ",
+        "small": "GM·sin φ",
+        "heel": "Sbandamento",
+        "trick_hint": "Il braccio GZ secondo lo sbandamento per tre altezze del peso: al piede della chiglia, sul ponte e in alto sull’albero.",
+        "weight_at": "Peso a {{cm}} cm"
+      },
+      "model": {
+        "intro": "Lo scafo qui è una scatola chiusa, un rettangolo in sezione. Affonda finché l’acqua spostata pesa quanto scafo e peso insieme.",
+        "draft": "Archimede per la scatola: l’acqua spostata pesa quanto scafo e peso. Qui affonda di 3,0 cm.",
+        "gravity": "Il baricentro di scafo e peso, misurato dal fondo K. Quando il peso si sposta, si sposta solo lui; il pescaggio resta lo stesso.",
+        "arm": "Inclinato, il centro di carena B, il centro della parte immersa, sta a una distanza orizzontale GZ dal baricentro. Se GZ è positivo, B è dal lato basso, e spinta e peso riportano indietro lo scafo.",
+        "metacentre": "Per piccoli angoli la verticale per B taglia sempre l’asse dello scafo nello stesso punto, il metacentro M; GM è la sua altezza sopra G. Per la scatola qui B sta 1,5 cm sopra il fondo, BM è 11,1 cm, e M sta 12,6 cm sopra il fondo.",
+        "wall": "Finché le pareti stanno verticali nell’acqua, questa formula è esatta per la scatola, qui fino a 16,7°, dove emerge il fondo; per piccoli angoli resta GM·sin φ. Oltre, la pagina calcola geometricamente la parte immersa, finché lo scafo giace sul fianco o con la chiglia in alto."
+      },
+      "symbols": {
+        "rho": "densità dell’acqua",
+        "l": "lunghezza dello scafo",
+        "b": "larghezza dello scafo",
+        "d": "pescaggio",
+        "mh": "massa dello scafo",
+        "mw": "massa del peso",
+        "kg": "altezza del baricentro G sopra il fondo K",
+        "zh": "altezza del baricentro dello scafo vuoto",
+        "zw": "altezza del peso",
+        "gz": "braccio tra spinta e peso",
+        "phi": "sbandamento",
+        "yzb": "posizione del centro di carena B nello scafo, in larghezza e in altezza",
+        "gm": "altezza metacentrica",
+        "kb": "altezza del centro di carena sopra il fondo",
+        "bm": "distanza dal centro di carena al metacentro",
+        "i": "momento d’inerzia della linea di galleggiamento",
+        "v": "volume spostato",
+        "inertia": "momento d’inerzia attorno all’asse longitudinale per G",
+        "m": "massa di scafo e peso",
+        "g": "accelerazione di gravità",
+        "beta": "smorzamento dell’acqua",
+        "kh": "raggio d’inerzia dello scafo vuoto",
+        "t": "periodo di rollio"
+      },
+      "sweet": {
+        "moves": "Il trucco: quando lo scafo s’inclina, il lato basso affonda e quello alto emerge. L’acqua spostata, e con essa il centro di carena B, passa al lato basso. Finché il metacentro M sta sopra il baricentro G, B sta più all’esterno di G, e spinta e peso riportano indietro lo scafo.",
+        "numbers": "Qui M sta 12,6 cm sopra il fondo. Con il peso sul ponte, G sta a 7,3 cm: GM è 5,3 cm, e ritorna fino a 75° di sbandamento. Al piede della chiglia G sta sotto il fondo, GM è 14,3 cm, e ritorna da qualsiasi posizione, perfino dal fianco, dove un braccio di 7,7 cm lo raddrizza.",
+        "high": "Alzare il peso solleva G e nient’altro: pescaggio, B e M restano dove sono. Da 27,8 cm sull’albero, G sta sopra M. Diritto è allora in equilibrio instabile, e una piccola spinta lo capovolge; a 35 cm GM è −2,4 cm. Con la chiglia in alto, invece, galleggia allora stabilmente."
+      },
+      "computed": {
+        "system": "La pagina calcola il rollio passo per passo, ogni 2 ms (Runge-Kutta). A ogni passo cerca, per lo sbandamento, la linea di galleggiamento che lascia sott’acqua esattamente il dislocamento, ritaglia la parte immersa dalla sezione e ne prende il centro come centro di carena.",
+        "roll": "La rotazione attorno al baricentro: il braccio GZ riporta indietro, l’acqua frena. Il momento d’inerzia è quello dello scafo, spostato in G con il teorema di Steiner, e quello del peso.",
+        "period": "Per piccoli angoli rolla come un pendolo: con il peso sul ponte ogni 0,58 s. Più piccolo GM, più lento: con il peso a 25 cm sull’albero GM è solo 0,9 cm, e rolla ogni 2,3 s.",
+        "check": "I test della pagina confrontano GM con KB + BM − KG, il braccio a 15° con la formula delle pareti verticali, lo scafo sul fianco con il centro del rettangolo immerso e il periodo di rollio con la formula per piccoli angoli. Il calcolo avviene nel suo browser, con le stesse formule del motore del sito.",
+        "left_out": "Omesso: l’acqua che lo scafo trascina rollando (allunga il periodo); lo scafo che sale e scende inclinandosi (qui galleggia subito sul suo dislocamento, a ogni angolo); la deriva laterale e le onde del rollio; volume e peso di chiglia e albero; l’acqua che entra. I valori sono un modello ipotetico: una scatola larga 20 cm, alta 12 cm, lunga 50 cm e di 2 kg, il suo baricentro 5 cm sopra il fondo; un peso di 1 kg, da 15 cm sotto lo scafo a 40 cm sull’albero."
+      }
+    },
+    "checks": {
+      "cases": {
+        "ship": {
+          "metacentric_height": {
+            "title": "L’altezza metacentrica della scatola",
+            "setting": "Lo scafo della pagina, largo 20 cm, 2 kg, con 1 kg sul ponte (12 cm); inclinato di 0,01°, calcolato come GZ/sin φ.",
+            "reads": "Il pescaggio segue da Archimede: d = m/(ρ·L·b) = 3,006 cm. La parte immersa è un rettangolo con il centro a metà altezza, KB = d/2. La linea di galleggiamento è un rettangolo di larghezza b, il suo momento d’inerzia L·b³/12, e BM = I_t/∇ = b²/(12·d) = 11,09 cm.",
+            "why": "Verifica la curva su cui calcola il ciclo temporale della pagina rispetto a GM = KB + BM − KG = 5,259 cm. A 0,01° sta sopra di ½·BM·tan²φ, 3 · 10⁻⁸ di GM.",
+            "step": "Le fonti danno GM = KB + I_t/∇ − KG e I_t = L·b³/12; KB = d/2 è il centro del rettangolo immerso."
+          },
+          "wall_sided": {
+            "title": "Il braccio a 15°: pareti verticali",
+            "setting": "Lo scafo con il peso sul ponte, inclinato di 15°.",
+            "reads": "Per uno scafo con pareti verticali al galleggiamento, il punto in cui la linea di spinta taglia l’asse sale con lo sbandamento: GN_φ = KB + BM·(1 + ½·tan²φ) − KG, e GZ = GN_φ·sin φ.",
+            "why": "Verifica la geometria della pagina a uno sbandamento in cui GM·sin φ da solo è già troppo piccolo del 7 %: 1,464 cm. Per la scatola la formula è esatta finché il fondo emerge a 16,7°.",
+            "step": "La fonte dà la formula (Scribanti) per 5–15°. Per una scatola è esatta finché entrambe le pareti stanno nell’acqua: allora i cunei che entrano ed escono sono triangoli."
+          },
+          "on_its_side": {
+            "title": "Sdraiato sul fianco",
+            "setting": "Il peso al piede della chiglia, 15 cm sotto il fondo; lo scafo inclinato di 90°, sul fianco.",
+            "reads": "Sul fianco, la parte immersa è un rettangolo lungo tutta l’altezza H dello scafo; il suo centro, il centro di carena, sta a metà altezza. Il braccio è la distanza orizzontale tra le due linee d’azione, ora lungo lo scafo: H/2 − KG.",
+            "why": "Verifica la sezione a 90°, dove due spigoli stanno alla stessa altezza: 7,667 cm, positivo perché G (−1,67 cm) sta sotto la metà dell’altezza. Si raddrizza, perfino dal fianco.",
+            "step": "La prima fonte dice che la spinta agisce nel centro della parte immersa, la seconda che GZ è la distanza orizzontale tra le due linee; il centro del rettangolo immerso sta a metà altezza."
+          },
+          "roll_period": {
+            "title": "Il periodo di rollio",
+            "setting": "Il peso sul ponte; lo scafo inclinato di 0,5° e lasciato, senza smorzamento; tre oscillazioni.",
+            "reads": "Per piccoli angoli lo scafo rolla come un pendolo: con il raggio d’inerzia k attorno all’asse longitudinale per G e l’altezza metacentrica come richiamo.",
+            "why": "Verifica il ciclo temporale della pagina rispetto al periodo di 0,5774 s. A 0,5° il braccio è più rigido di GM·sin φ di ½·BM·tan²φ, e il periodo più corto di 2,5 · 10⁻⁵.",
+            "step": "La fonte aggiunge l’acqua trascinata come a₄₄; la pagina la omette, a₄₄ = 0. k² = I/m, con I secondo Steiner: lo scafo, 2 kg con 7 cm di raggio d’inerzia attorno al proprio baricentro, spostato in G, e il peso come un punto."
+          }
+        }
+      },
+      "symbols": {
+        "ship_GM": "altezza metacentrica",
+        "ship_KB": "altezza del centro di carena sopra il fondo",
+        "ship_It": "momento d’inerzia della linea di galleggiamento attorno all’asse longitudinale",
+        "ship_volume": "volume spostato",
+        "ship_KG": "altezza del baricentro sopra il fondo",
+        "ship_d": "pescaggio",
+        "ship_L": "lunghezza dello scafo",
+        "ship_b": "larghezza dello scafo",
+        "ship_m": "massa di scafo e peso",
+        "ship_rho": "densità dell’acqua",
+        "ship_GZ": "braccio tra spinta e peso",
+        "ship_GN": "distanza da G al punto in cui la linea di spinta taglia l’asse",
+        "ship_phi": "sbandamento",
+        "ship_KB90": "altezza del centro di carena sopra il fondo, sul fianco",
+        "ship_H": "altezza dello scafo",
+        "ship_a44": "raggio d’inerzia dell’acqua trascinata",
+        "ship_k": "raggio d’inerzia attorno all’asse longitudinale per G",
+        "ship_I": "momento d’inerzia attorno all’asse longitudinale per G"
+      }
+    }
+  }
+}

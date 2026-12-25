@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "firefly": {
+      "at": {
+        "trees": "On some river banks in Thailand, thousands of fireflies sit in the trees and flash in the same instant. In between, the tree is completely dark. No animal sets the beat.",
+        "play": "Here is a meadow at night. Each firefly has a clock of its own and flashes when it runs out. At the start all the clocks stand differently. When one sees another flash, its clock jumps ahead a little. That is all anyone does. You decide how strong this push is, how far the fireflies see and how many there are.",
+        "pace": "An observer in Thailand counted about three flashes in two seconds. Here a round takes three times as long, two seconds, so that the meadow flashes calmly. Pause stops it."
+      },
+      "view_meadow": "The meadow at night with the flashing fireflies",
+      "view_chart": "How many fireflies flashed together over the last twelve rounds",
+      "view_jump": "How far a push moves the clock, depending on how much of the round has passed",
+      "view_pair": "Two fireflies: the second's clock at each flash of the first",
+      "play": {
+        "title": "A meadow without a conductor",
+        "hint": "Let the meadow run until all flash at once. Then try it with a weaker push, with short sight or with only two fireflies.",
+        "count": "Fireflies",
+        "again": "Clocks set anew",
+        "skip": "+{{rounds}} rounds",
+        "push": "Push",
+        "push_hint": "How much closer to the flash everything a firefly sees brings it, taken together, in per cent of its readiness. A single flash among a thousand gives only a thousandth of that. At 0 % nobody minds the others.",
+        "bend": "Bend",
+        "bend_hint": "In each round the readiness to flash climbs from nought to a hundred per cent, fast at first, then more slowly. The bend says how much it slows down. At 0 it climbs evenly.",
+        "reach": "Sight",
+        "reach_hint": "In per cent of the meadow's diagonal. At 100 % each firefly sees all the others; below that only those in the dashed circle around the one in the middle, and likewise around every one.",
+        "caption": "Each dot is a firefly. It lights up and fades. Where the sight does not span the whole meadow, the dashed circle shows how far the middle one sees.",
+        "caption_few": "The ring around each firefly is its clock: when it is full, the firefly flashes. At every flash it sees, its ring jumps ahead a little.",
+        "time_tile": "Rounds so far",
+        "largest_tile": "Largest joint flash",
+        "flashes_tile": "Separate flashes in the last round",
+        "together_tile": "Agreed after",
+        "not_yet": "not yet",
+        "second_tile": "Second one's clock as the first flashes",
+        "standoff_tile": "Where neither catches up",
+        "growth_tile": "Distance from it grows per round",
+        "status": {
+          "both": "After {{rounds}} rounds both flash at once, and so it stays.",
+          "together": "After {{rounds}} rounds all {{all}} flash at once, and so it stays.",
+          "alone": "Without a push nobody minds the others. Each keeps its own moment.",
+          "parts": "They do not see far enough: the meadow falls into {{parts}} parts that see nothing of one another. The largest flash of the last round: {{largest}} % of the fireflies.",
+          "start": "Each flashes when its own clock says so.",
+          "straight": "As the first flashes, the second's clock stands at {{second}} %, round after round. If the readiness climbs evenly, the gap between the two stays as it is.",
+          "pair": "As the first flashes, the second's clock stands at {{second}} %. This number moves away from {{still}} % until both flash at once.",
+          "crowd": "In the last round at most {{largest}} % flashed in the same instant. There were {{flashes}} separate flashes; the fewer, the closer the meadow is to agreeing."
+        }
+      },
+      "chart": {
+        "rounds": "rounds",
+        "share": "share that flashes, in %",
+        "caption": "How many flashed in each tenth of a round. A carpet of small bars turns into a few tall ones."
+      },
+      "jump": {
+        "clock": "how much of the round has passed, in %",
+        "jump": "jump of the clock, in % of a round",
+        "yours": "with your bend",
+        "straight": "if the readiness climbs evenly",
+        "caption": "One push from everything the firefly sees. The dots: after a tenth and after half of the round. On the right the line falls because the jump ends in the flash."
+      },
+      "pair": {
+        "rounds": "rounds",
+        "clock": "second's clock at the first's flash, in %",
+        "second": "from different starts",
+        "standoff": "here neither catches up",
+        "caption": "At the top and at the bottom, at 100 and at 0 %, both flash at once."
+      },
+      "sweet": {
+        "nobody": "Nobody sets the beat, and nobody has to agree with everyone. It is enough that each puts its clock forward a little when it sees a flash.",
+        "later": "The trick is when the same push does much. The readiness climbs fast at first, then ever more slowly. Shortly after a firefly's own flash a push is therefore worth little time; later it saves a lot. With the push and the bend of the start, the clock jumps ahead by 9 % after a tenth of the round and by 31 % after half of it.",
+        "pair": "Take two fireflies, one flashing just behind the other. When the one in front flashes, the round of the one behind is nearly over: it jumps far ahead. When the one behind then flashes, the one in front has only just begun and jumps a little. So the one behind catches up until it is swept along. In one single place the jumps cancel out, and even the smallest distance from it grows.",
+        "groups": "In a crowd something is added: those that once flash together push together, so more strongly, and sweep along even more. With the values of the start, at most 3 % flash at once in the first round, 27 % in the third, 66 % in the fourth and all thousand after ten rounds.",
+        "real": "Real fireflies are more intricate than this model. In some species a flash sets the clock back instead of forward, and no two animals keep exactly the same time. Why they flash together is a question of its own. For a species in Tennessee, scientists suggest: in the shared darkness afterwards the males can see the females' faint reply.",
+        "metronomes": "Metronomes on a board that can move find a common beat too. But there the board does the pushing, without a pause:",
+        "flock": "And this is how birds agree on a direction:"
+      },
+      "model": {
+        "intro": "The model is by Renato Mirollo and Steven Strogatz (1990); Charles Peskin had devised it for the cells that set the heart's beat. Each firefly has a readiness that climbs from 0 to 1 in each round. At 1 it flashes and starts again at 0.",
+        "rise": "This is how the readiness climbs with the clock: steeply at first, then more gently. The larger b, the stronger the bend; at b = 0 it is a straight line.",
+        "push_intro": "A flash lifts the readiness of all who see it by the same amount, up to 1 at most. Whoever reaches 1 flashes along in the same instant. Turned into time on the clock, the equal amount becomes an unequal jump.",
+        "push": "The clock is stretched and shifted a little. Because it is stretched, it jumps the further the later it already is. Dividing by n is our addition, so that ten fireflies and a thousand can be compared.",
+        "pair_intro": "With two fireflies everything can be worked out by hand. One always looks at the instant in which the first has just flashed and reads the second's clock.",
+        "pair": "From one particular place the distance grows by the same factor in every round, with the values of the start to 2.5 times itself. Soon it is so large that one flash sweeps the other along. Only the product of push and bend counts: without either of them the distance stays as it is.",
+        "still": "In this place neither catches up with the other. With the values of the start it lies at 62 % of the round. It is like a pencil standing on its tip.",
+        "crowd": "Two fireflies whose readiness climbs evenly never draw closer; only if they start so close that one push is enough do they flash together straight away. In this model a large crowd does come together all the same, only more slowly: groups of different sizes push one another with different strength. From the page's start the thousand then need 43 rounds instead of ten.",
+        "proof": "Mirollo and Strogatz proved: if each sees each and all clocks run equally fast, all flash at once in the end, from almost every start. For fireflies with short sight they only suspected it. Here the thousand need 19 rounds instead of ten with 5 % sight."
+      },
+      "computed": {
+        "system": "Between two flashes all clocks go on equally fast, so there is nothing to work out. The browser therefore jumps from flash to flash.",
+        "wait": "This is how long it takes to the next flash: until the clock that is furthest on has run out. Then all who see it get their push. Whoever is swept along pushes on at once, until nobody follows any more.",
+        "paper": "Mirollo and Strogatz show a run with 100 fireflies that agrees after nine rounds. With similar values our meadow needs 8.6 rounds on average over 40 starts, but single runs between 5 and 27. That the average fits so well is partly luck: the two calculations differ in details.",
+        "left_out": "Left out: no two animals keep exactly the same time. In the Thai species Pteroptyx malaccae a round varies by only about a two-hundredth, in the American Photinus pyralis, which seldom flashes in step, by a twentieth. Also missing are the time between seeing and flashing, species that flash in bursts and then pause, and that ten flashes at once hardly work ten times as strongly as one."
+      },
+      "symbols": {
+        "x": "readiness to flash, from 0 to 1",
+        "phi": "clock: the part of the round that has passed, from 0 to 1",
+        "after": "clock after the push, at most 1",
+        "b": "bend of the climb",
+        "eps": "push from the flashes of this instant",
+        "E": "push if all flash that the firefly sees",
+        "k": "how many of them flash in this instant",
+        "n": "how many fireflies it sees",
+        "phin": "second's clock after the first's flash in round r",
+        "r": "number of the round",
+        "still": "place where neither catches up",
+        "wait": "time to the next flash, in rounds",
+        "phimax": "the clock that is furthest on"
+      }
+    },
+    "checks": {
+      "cases": {
+        "firefly": {
+          "crowd": {
+            "title": "A hundred fireflies: nine rounds",
+            "setting": "100 fireflies, push 30 %, bend 0.7, each sees each.",
+            "reads": "Mirollo and Strogatz, 1990: in their run with 100 fireflies all flash at once after nine rounds.",
+            "why": "Checks how long a crowd needs, on average over 40 starts: 8.6 rounds. The run of that time is a single one, and its readiness climbs a little differently; the bend of 0.7 halves the slope over a round as it does there. 10 % is allowed. What is set up is a start that needs 8.4 rounds."
+          },
+          "standoff": {
+            "title": "Where neither catches up",
+            "setting": "2 fireflies, push 10 %, bend 3.",
+            "reads": "Mirollo and Strogatz, equation 2.17: the place where the two fireflies' jumps cancel out.",
+            "why": "Checks this place: 0.5822 of the round, worked out here in another way, from the stretch and the shift of the clock."
+          },
+          "growth": {
+            "title": "The distance grows",
+            "setting": "2 fireflies, push 10 %, bend 3.",
+            "reads": "Mirollo and Strogatz: the distance from this place grows to e^(2Eb) times itself in every round.",
+            "why": "Checks one round, worked out flash by flash: the distance grows to 1.822 times itself."
+          },
+          "product": {
+            "title": "Only the product counts",
+            "setting": "2 fireflies, push 20 %, bend 2, compared with push 10 % and bend 4.",
+            "reads": "Mirollo and Strogatz: how long it takes depends on the product of push and bend.",
+            "why": "Checks whether both meadows are equally fast: in both the distance grows to 2.226 times itself in a round."
+          },
+          "straight": {
+            "title": "A straight line: the gap stays",
+            "setting": "2 fireflies, push 10 %, bend 0.",
+            "reads": "Mirollo and Strogatz: if the readiness climbs evenly, the second's clock stands the same in every round.",
+            "why": "Checks the second's clock after one round and after fifty: 0.509 both times. Two such fireflies flash together only if one push is enough at the very start."
+          },
+          "meeting": {
+            "title": "The thirteenth flash",
+            "setting": "2 fireflies, push 10 %, bend 3, a start close to the place where neither catches up.",
+            "reads": "Mirollo and Strogatz: the place and the growth of the distance per round, so e^(Eb) per flash.",
+            "why": "Checks at which flash after the first the two flash together, against the run flash by flash.",
+            "step": "The second's clock stands at 0.5710 at the start, the place lies at 0.5822: distance 0.0113. By the joint flash it has to grow to 1 − 0.5822 = 0.4178. That takes ln(0.4178 / 0.0113) / 0.3 = 12.04 flashes. The distance changes sides at every flash and has to arrive on the upper one, so at an odd flash: the 13th."
+          }
+        }
+      },
+      "symbols": {
+        "firefly_rbar": "rounds until all flash at once, on average",
+        "firefly_ri": "rounds from the i-th start",
+        "firefly_i": "number of the start, 1 to 40",
+        "firefly_b": "bend of the climb",
+        "firefly_E": "push if all flash that the firefly sees",
+        "firefly_still": "place where neither catches up",
+        "firefly_phi1": "second's clock after the first's first flash",
+        "firefly_phi2": "the same clock one round later",
+        "firefly_phir": "second's clock after the first's flash in round r",
+        "firefly_r": "number of the round",
+        "firefly_bs": "bend in the one meadow and in the other",
+        "firefly_Es": "push in the one meadow and in the other",
+        "firefly_m": "number of flashes to the joint one, the next odd one"
+      }
+    }
+  }
+}

@@ -11,7 +11,7 @@ quoted as the commentary on its article 17 prints it, since the official collect
 page is empty without its scripts.
 
 The page runs the browser port (``simulate/seats.ts``), held to this engine by
-``engine-cases.json``.
+``simulate/cases``.
 """
 
 from __future__ import annotations

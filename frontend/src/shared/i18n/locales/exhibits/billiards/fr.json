@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "billiards": {
+      "at": {
+        "table": "Sur le tapis d’une table de billard reposent deux billes de même taille et de même poids. La queue lance la bille blanche contre la bille de couleur, qu’elle touche de côté.",
+        "rules": "Les joueurs connaissent deux règles sur la direction de la bille blanche. Frappée au centre, de sorte qu’elle glisse sans effet, elle part à angle droit de la bille de couleur. Frappée plus haut, de sorte qu’elle roule, elle continue d’abord sur cette ligne, puis s’incurve vers l’avant : après une attaque demi-bille, elle quitte sa propre ligne d’environ 30°.",
+        "coriolis": "Pourquoi elle s’incurve, Gaspard-Gustave Coriolis l’a calculé en 1835, dans un livre consacré au jeu de billard."
+      },
+      "table_view": "La table vue d’en haut : la bille blanche arrive de la gauche et touche la bille de couleur. En tirets : la ligne de la bille blanche et les lignes à 90° et à 30°.",
+      "cue_view": "La bille blanche vue de derrière : le point montre où la queue la frappe",
+      "trick_view": "Les vitesses après le choc : celle de la bille blanche elle-même le long de la tangente, v₀, celle que lui donnerait son effet, w₀, et où mènent cinq septièmes de l’une et deux septièmes de l’autre, v_f",
+      "play": {
+        "title": "La table",
+        "hint": "Faites glisser la poignée sur la ligne de la bille de couleur pour régler la finesse, choisissez où la queue frappe, et tirez. Vitesse et tapis se règlent plus bas.",
+        "shoot": "Tirer",
+        "caption": "Le chemin de la bille blanche est épais tant qu’elle glisse et fin dès qu’elle roule ; le point marque où elle commence à rouler. En tirets depuis le point de choc : la tangente, à 90° du chemin de la bille de couleur, et la ligne à 30° de sa propre ligne.",
+        "stroke": "Où la queue frappe",
+        "strokes": {
+          "draw": "Rétro",
+          "stun": "Coulé arrêté",
+          "follow": "Coulé"
+        },
+        "tip": "Hauteur du procédé au-dessus du centre",
+        "tip_hint": "En rayons de la bille. Au-dessus du centre, effet avant ; en dessous, effet arrière. À 0,4, deux cinquièmes du rayon, la bille roule dès le départ. La page prend cet effet comme l’effet au moment du choc.",
+        "cut": "Angle de coupe",
+        "cut_hint": "Entre la ligne de la bille blanche et la ligne qui joint les deux centres au moment du choc. 0° est une attaque pleine, 30° une attaque demi-bille.",
+        "phase": {
+          "ready": "Prête, avec une coupe de {{cut}}°. Tirez.",
+          "coming": "La bille blanche roule vers la bille de couleur.",
+          "sliding": "Choc. La bille blanche glisse sur le tapis.",
+          "rolling": "Les deux billes roulent tout droit.",
+          "done": "Terminé : les billes sont immobiles ou ont quitté l’image."
+        },
+        "verdict": {
+          "stop": "La bille blanche s’arrête net : elle a touché plein et sans effet, a donné toute sa vitesse à la bille de couleur et n’en a rien gardé.",
+          "full": "Touchée pleine, la bille blanche ne garde aucune vitesse propre, seulement son effet. Le tapis en fait du roulement : elle file tout droit en avant ou en arrière à {{speed}} m/s, deux septièmes de ce que portait son effet.",
+          "stun": "Un angle droit : sans effet, la bille blanche reste sur la tangente et se sépare de la bille de couleur à {{between}}°. Sur le tapis, elle ne fait que ralentir.",
+          "follow": "Plus fermé : la bille blanche glisse d’abord le long de la tangente, à angle droit de la bille de couleur, puis son effet l’incurve de {{bend}}° vers l’avant. Elle se sépare de la bille de couleur à {{between}}° et quitte sa propre ligne de {{cue}}°.",
+          "draw": "Plus ouvert : la bille blanche glisse d’abord le long de la tangente, puis son effet arrière l’incurve de {{bend}}° vers l’arrière. Elle se sépare de la bille de couleur à {{between}}° et quitte sa propre ligne de {{cue}}°."
+        }
+      },
+      "figures": {
+        "cut": "Angle de coupe φ",
+        "fraction": "Part de bille touchée",
+        "spin": "Effet au choc, R·ω/v",
+        "cue": "Bille blanche par rapport à sa ligne, θ",
+        "between": "Entre les deux billes",
+        "bend": "Incurvée pendant qu’elle glisse",
+        "stopped": "Elle s’arrête net.",
+        "slide": "La bille blanche glisse pendant",
+        "roll": "La bille blanche roule à partir de",
+        "speed": "La bille blanche roule ensuite à",
+        "target_roll": "La bille de couleur roule à partir de",
+        "stun_roll": "Frappée au centre, roule à partir de"
+      },
+      "chart": {
+        "hint": "Où va la bille blanche pour chaque coupe : sans effet, en roulant, et avec la queue là où vous l’avez réglée. Sans effet, elle reste sur la tangente, 90° − φ ; en roulant, elle reste près de 30° sur une large plage.",
+        "stun": "Sans effet",
+        "rolling": "En roulant",
+        "yours": "Votre coup",
+        "angle": "Bille blanche par rapport à sa ligne θ",
+        "cut": "Angle de coupe φ",
+        "now": "votre coupe"
+      },
+      "change": {
+        "title": "Changer le coup",
+        "hint": "La vitesse et le tapis changent combien de temps et sur quelle distance la bille blanche glisse, mais pas où elle finit par aller.",
+        "speed": "Vitesse de la bille blanche au choc",
+        "speed_hint": "La force avec laquelle la bille blanche est jouée. Deux fois plus vite, la courbe est quatre fois plus longue.",
+        "friction": "Frottement de glissement sur le tapis, μ",
+        "friction_hint": "Entre bille et tapis, de 0,15 à 0,4, typiquement {{typical}}. Deux fois plus de frottement, une courbe moitié moins longue."
+      },
+      "model": {
+        "intro": "La page calcule deux billes identiques sur un tapis horizontal en deux étapes : le choc, puis la course sur le tapis. Chacune a une solution exacte ; rien n’est calculé pas à pas.",
+        "hit": "Au choc, les billes ne se poussent que le long de la ligne qui joint leurs centres : on les prend lisses et parfaitement élastiques. La bille de couleur reprend donc la vitesse de la bille blanche le long de cette ligne, et la bille blanche garde la part transversale, le long de la tangente. Son effet, elle le garde entier : des billes lisses ne peuvent en transmettre aucun.",
+        "tip": "L’effet vient de la queue. Frappée à la hauteur h au-dessus du centre, la bille tourne en même temps qu’elle part. Pour h = 2R/5, sa rotation correspond à sa vitesse et elle roule dès le départ ; sous le centre, elle tourne en arrière.",
+        "slip": "Sur le tapis, le point de contact de la bille glisse tant que sa rotation ne correspond pas à sa vitesse. Le frottement agit contre ce glissement : il freine le centre de la bille et change sa rotation, les deux dans la direction même du glissement, si bien que celui-ci diminue sans tourner.",
+        "parabola": "Une force de grandeur et de direction constantes, comme sur une pierre lancée : le chemin est une parabole, comme l’a montré Coriolis en 1835. Elle dure Δt ; ensuite la bille roule tout droit.",
+        "final": "Où elle continue de rouler : cinq septièmes de la vitesse qu’elle avait après le choc, plus deux septièmes de la vitesse que lui donnerait son effet. Le frottement μ s’élimine.",
+        "rolling": "Pour une bille blanche qui roule au choc, on en tire son angle θ par rapport à sa propre ligne (Wallace et Schroeder). Il vaut au plus 33,7°, pour une coupe de 28,1°, et reste entre 27,3° et 33,7° d’un quart à trois quarts de bille : la règle des 30° des joueurs.",
+        "stun": "Une bille qui glisse sans effet – la bille de couleur après le choc, ou une bille frappée au centre – roule après la distance d et garde cinq septièmes de sa vitesse."
+      },
+      "symbols": {
+        "vO": "vitesse de la bille de couleur après le choc",
+        "vC": "vitesse de la bille blanche après le choc, le long de la tangente",
+        "v": "vitesse de la bille blanche au choc",
+        "phi": "angle de coupe, entre la ligne de la bille blanche et la ligne des centres",
+        "R": "rayon de la bille",
+        "omega": "rotation de la bille",
+        "h": "hauteur du procédé au-dessus du centre de la bille",
+        "u": "glissement du point de contact sur le tapis",
+        "w": "vitesse que la rotation seule donnerait à la bille en roulant",
+        "mu": "frottement de glissement entre bille et tapis",
+        "g": "accélération de la pesanteur",
+        "dt": "combien de temps la bille glisse",
+        "u0": "glissement juste après le choc",
+        "vf": "vitesse dès qu’elle roule",
+        "v0": "vitesse juste après le choc",
+        "w0": "vitesse que lui donnerait la rotation juste après le choc",
+        "theta": "angle de la bille blanche qui roule par rapport à sa propre ligne",
+        "d": "distance jusqu’à ce qu’elle roule",
+        "p": "position du centre de la bille",
+        "p0": "position au choc",
+        "t": "temps depuis le choc",
+        "u0hat": "direction du glissement, toujours la même"
+      },
+      "sweet": {
+        "intro": "Le tour, c’est le glissement au point de contact. Le frottement tire contre lui dans une direction fixe jusqu’à ce qu’il disparaisse, et ce avec quoi la bille blanche finit est déjà fixé au choc : cinq septièmes de sa vitesse et deux septièmes de ce que lui donnerait son effet.",
+        "view_hint": "En tirets : la vitesse de la bille blanche après le choc, v₀, et celle de son effet, w₀, toutes deux en unités de sa vitesse au choc. En traits pleins : cinq septièmes de l’une et deux septièmes de l’autre, mises bout à bout. La flèche v_f montre où elle continue de rouler.",
+        "now": "Ici, la bille blanche quitte le choc le long de la tangente à {{v0}} m/s, et son effet la porterait à {{w0}} m/s le long de son ancienne ligne, un moins signifiant vers l’arrière. Cinq septièmes de l’un et deux septièmes de l’autre : elle roule ensuite à {{vf}} m/s, à {{cue}}° de sa ligne.",
+        "stun": "Sans effet, il n’y a rien à ajouter : la bille blanche reste sur la tangente, à angle droit de la bille de couleur, et ralentit à cinq septièmes. En roulant, les deux septièmes de l’effet pointent le long de l’ancienne ligne et tirent le chemin vers l’avant ; avec un rétro, ils pointent vers l’arrière.",
+        "speed": "Ni la vitesse ni le tapis n’apparaissent dans les cinq et deux septièmes. Un coup plus fort ou un tapis plus lisse ne font qu’étirer la courbe : ici, la bille blanche glisse pendant {{slide}} s et roule à partir de {{roll}} cm. Une bille frappée au centre à {{speed}} m/s glisse {{stun}} cm avant de rouler.",
+        "approach": "Sur le chemin de la queue à la bille de couleur, le tapis transforme aussi peu à peu tout effet en roulement. C’est pourquoi les joueurs frappent un peu plus bas pour un coulé arrêté de loin. La page omet ce trajet et prend l’effet donné par la queue comme l’effet au choc."
+      },
+      "computed": {
+        "system": "Ici, rien n’est résolu pas à pas. La course de chaque bille a une forme exacte : tant qu’elle glisse, son centre se déplace avec une accélération constante ; ensuite en ligne droite, à vitesse constante.",
+        "position": "Où se trouve le centre au temps t après le choc, tant que la bille glisse ; à partir de Δt, elle avance tout droit à v_f.",
+        "drawing": "La page calcule ainsi la position des deux billes pour chaque image. La course de la bille blanche jusqu’à la bille de couleur est dessinée à la vitesse du choc ; ce que le tapis lui fait là est omis.",
+        "data": "Les billes sont des billes de pool de 57,15 mm (2,25 pouces) de diamètre. Le frottement de glissement du tapis vaut 0,2, la valeur typique donnée par Alciatore (de 0,15 à 0,4).",
+        "check": "Les tests de la page confrontent le calcul aux sources : l’angle droit du coulé arrêté et les 33,67° après une attaque demi-bille aux démonstrations techniques d’Alciatore, et l’angle le plus ouvert, 33,75°, trouvé par dichotomie ; l’angle d’une bille avec rétro à sa formule pour tout effet ; la distance jusqu’au roulement à ses 12/49 et à ceux de Coriolis ; et la durée de la courbe, lue sur les seules positions calculées. Le calcul se fait dans votre navigateur, avec les mêmes formules que dans le moteur de la page.",
+        "left_out": "Omis : le frottement entre les billes, qui écarte un peu la bille de couleur de la ligne des centres ; les petites pertes des billes au choc ; l’effet latéral ; l’inclinaison de la queue et la vitesse qu’elle garde ; la résistance au roulement, si bien que les billes roulent jusqu’à quitter l’image ; les bandes ; et le trajet de la queue à la bille de couleur."
+      }
+    },
+    "checks": {
+      "cases": {
+        "billiards": {
+          "stun": {
+            "title": "L’angle droit : 90°",
+            "setting": "Une coupe de 40°, la queue au centre : pas d’effet au choc ; 2 m/s, tapis 0,2.",
+            "reads": "Deux billes lisses de même masse, l’une au repos : après le choc, l’une ne se déplace que le long de la tangente, l’autre que le long de la ligne des centres. Leurs chemins sont perpendiculaires (Alciatore, TP 3.1 ; la tangente dans le glossaire de Wikipédia).",
+            "why": "Vérifie l’angle entre les chemins des deux billes une fois qu’elles roulent : 90°, bien que la bille blanche glisse d’abord."
+          },
+          "half_ball": {
+            "title": "La règle des 30° : 33,67°",
+            "setting": "Une attaque demi-bille, une coupe de 30° ; la queue deux cinquièmes du rayon au-dessus du centre, si bien que la bille blanche roule au choc.",
+            "reads": "Une bille blanche qui roule quitte sa ligne de θ avec tan θ = sin φ·cos φ/(sin² φ + 2/5), où φ = arcsin(1 − f) pour la part de bille touchée f (Wallace et Schroeder ; Alciatore, TP 3.3).",
+            "why": "Vérifie où va la bille blanche qui roule de la page après une attaque demi-bille : à 33,67° de sa ligne."
+          },
+          "widest": {
+            "title": "L’angle le plus ouvert : 33,75°",
+            "setting": "En roulant, une coupe de 28,13°.",
+            "reads": "L’angle de la bille blanche qui roule est le plus grand là où sin φ = √2/3, pour une coupe de 28,126° : 33,749° (Alciatore, TP 3.3).",
+            "why": "Vérifie le plus grand angle qu’atteint la bille blanche de la page sur toutes les coupes, trouvé par dichotomie entre 10° et 50° : 33,749°."
+          },
+          "draw": {
+            "title": "Cinq septièmes et deux septièmes",
+            "setting": "Une attaque demi-bille, la queue deux cinquièmes du rayon sous le centre : rétro.",
+            "reads": "La bille blanche finit avec cinq septièmes de sa vitesse après le choc et deux septièmes de ce que lui donnerait son effet, quel que soit le tapis (Alciatore, TP A.4 ; Coriolis 1835) : tan θ = 5v·sin φ·cos φ/(5v·sin² φ − 2Rω).",
+            "why": "Vérifie une bille blanche avec rétro, qui revient : à 109,11° de sa ligne."
+          },
+          "roll": {
+            "title": "Jusqu’à ce qu’elle roule : 49,95 cm",
+            "setting": "Une attaque pleine à 2 m/s, tapis 0,2 : la bille de couleur part à 2 m/s sans effet, comme une bille frappée au centre.",
+            "reads": "Une bille qui glisse sans effet roule après d = 12·v²/(49·μ·g) (Alciatore, TP 4.1 ; chez Coriolis, 24/49·W₀²/(2fg)).",
+            "why": "Vérifie sur quelle distance la bille de couleur de la page glisse avant de rouler : 49,95 cm."
+          },
+          "bend": {
+            "title": "La fin de la parabole : 0,2523 s",
+            "setting": "Le départ de la page : une attaque demi-bille, en roulant, 2 m/s, tapis 0,2.",
+            "reads": "Le glissement garde sa direction, donc le chemin est une parabole (Coriolis 1835) pendant Δt = 2u₀/(7μg) ; pour une bille blanche qui roule, Δt = (2v·sin φ/(7μg))·√(cos² φ + (sin φ − 1/sin φ)²) (Alciatore, TP A.4).",
+            "why": "Vérifie où le chemin calculé cesse de s’incurver, lu sur ses seules positions : 0,2523 s après le choc."
+          }
+        }
+      },
+      "symbols": {
+        "billiards_phi": "angle de coupe",
+        "billiards_theta": "angle de la bille blanche par rapport à sa ligne dès qu’elle roule",
+        "billiards_f": "part de bille touchée",
+        "billiards_v": "vitesse de la bille blanche au choc",
+        "billiards_vC": "vitesse de la bille blanche après le choc",
+        "billiards_vO": "vitesse de la bille de couleur après le choc",
+        "billiards_R": "rayon de la bille",
+        "billiards_omega": "rotation de la bille blanche, autour de l’axe transversal à sa ligne",
+        "billiards_omega0": "rotation juste après le choc",
+        "billiards_r": "du point de contact jusqu’au centre",
+        "billiards_mu": "frottement de glissement entre bille et tapis",
+        "billiards_d": "distance jusqu’à ce qu’elle roule",
+        "billiards_dt": "combien de temps le chemin s’incurve",
+        "billiards_u0": "glissement du point de contact après le choc",
+        "billiards_vf": "vitesse dès qu’elle roule",
+        "billiards_v0": "vitesse après le choc"
+      }
+    }
+  }
+}

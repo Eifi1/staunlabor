@@ -12,7 +12,7 @@ measures it. No source gives the pegs' unevenness in figures, only that it is
 there; the rods' thickness is this site's assumption.
 
 There is no time loop: the page draws the browser port (``simulate/gears.ts``),
-held to this engine by ``engine-cases.json``. The expected values are worked here
+held to this engine by ``simulate/cases``. The expected values are worked here
 from the sources' formulas, never taken from the engine.
 """
 

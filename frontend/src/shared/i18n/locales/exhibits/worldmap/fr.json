@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "worldmap": {
+      "at": {
+        "wall": "Devant vous, une carte du monde. En haut à gauche se trouve le Groenland, et il paraît aussi grand que l’Afrique. Les deux sont bien dessinés, les côtes sont justes. Pourtant, quelque chose cloche : en réalité, l’Afrique est 14 fois plus grande.",
+        "you": "Prenez le Groenland et faites-le glisser sur la carte. C’est toujours le même morceau de terre, seule la carte en fait autre chose. Changez ensuite de carte. Vous en avez trois au choix, et chacune commet une autre erreur."
+      },
+      "view_map": "Une carte du monde avec les côtes de la Terre ; dessus, un morceau de terre en couleur que l’on peut déplacer et, en tirets, sa vraie place",
+      "view_trick": "À gauche, une boule avec un triangle à trois angles droits ; à droite, un triangle plan aux côtés de même longueur, avec trois fois 60 degrés",
+      "scene": {
+        "zurich": "Zurich",
+        "los_angeles": "Los Angeles",
+        "ball": "Sur la boule : {{sum}}",
+        "flat": "À plat : {{sum}}"
+      },
+      "play": {
+        "title": "Déplacer un morceau de terre",
+        "hint": "Le morceau en couleur se laisse tirer. Sur le globe, il reste exactement le même ; seule son image sur la carte change. Les trois cartes correspondent à un globe de même taille.",
+        "map": "Carte",
+        "maps": {
+          "mercator": "Mercator",
+          "equal_earth": "Equal Earth",
+          "winkel": "Winkel"
+        },
+        "piece": "Morceau de terre",
+        "pieces": {
+          "greenland": "Groenland",
+          "africa": "Afrique",
+          "south_america": "Amérique du Sud",
+          "australia": "Australie"
+        },
+        "show": "Montrer aussi",
+        "shows": {
+          "none": "Rien",
+          "circles": "Cercles",
+          "flight": "Vol"
+        },
+        "equator": "À l’équateur",
+        "home": "À sa place",
+        "captions": {
+          "none": "En tirets : la vraie place du morceau. La carte de Mercator est coupée à 84° nord et 60° sud.",
+          "circles": "Sur la boule, toutes ces taches sont des cercles égaux de 500 km de rayon. La carte en fait des cercles de tailles différentes ou des ellipses.",
+          "flight": "En couleur, le plus court chemin de Zurich à Los Angeles ; en tirets, celui qui garde toujours le même cap."
+        },
+        "lat": "Latitude du centre",
+        "lat_hint": "À quelle distance au nord (plus) ou au sud (moins) de l’équateur se trouve le centre du morceau. On va aussi loin que le morceau entier tient sur la carte de Mercator.",
+        "lon": "Longitude du centre",
+        "lon_hint": "À quelle distance à l’est (plus) ou à l’ouest (moins) de Greenwich se trouve le centre. Sur la carte de Mercator, cela ne change ni la taille ni la forme.",
+        "million_km2": "M km²",
+        "true_area": "Surface réelle",
+        "drawn_area": "Surface dessinée",
+        "growth": "Dessinée sur réelle",
+        "stretch": "Déformation au centre",
+        "africa_drawn": "Fois dans l’Afrique, sur cette carte",
+        "africa_true": "Fois dans l’Afrique, en réalité",
+        "status": {
+          "size": "{{piece}} : la surface dessinée ici est {{times}} fois la vraie.",
+          "size_true": "{{piece}} : la surface dessinée ici est juste.",
+          "shape_true": "En son centre, la forme est juste.",
+          "shape": "En son centre, la carte étire {{times}} fois plus dans un sens que dans l’autre.",
+          "fits": "Dans l’Afrique de cette carte, il tient {{here}} fois ; en réalité, {{real}} fois.",
+          "flight": "Le vol le plus court fait {{great}} km, celui à cap constant {{rhumb}} km."
+        }
+      },
+      "sweet": {
+        "trick": "Marchez en pensée du pôle Nord tout droit jusqu’à l’équateur. Tournez-y à angle droit, faites un quart du tour de la Terre, et tournez encore à angle droit pour revenir au pôle. Les trois trajets ont la même longueur, environ 10 000 km, et les trois coins sont des angles droits. Au total, 270°. Sur une feuille pourtant, trois traits égaux donnent toujours trois fois 60°. Une carte où toutes les longueurs seraient justes devrait donc montrer à la fois 60° et 90°. Elle ne le peut pas.",
+        "caption": "À gauche, le triangle sur la boule avec trois angles droits ; à droite, le seul triangle plan à trois côtés égaux de cette longueur.",
+        "why": "Les dessinateurs n’y sont pour rien. Carl Friedrich Gauss a démontré qu’une surface courbe comme la boule ne peut pas être mise à plat sans l’étirer quelque part. Chaque carte doit donc choisir. Celle de Mercator garde les angles justes et gonfle les surfaces. La carte Equal Earth garde les surfaces justes et déforme les contours. Celle de Winkel se trompe un peu sur les deux, et sur rien gravement. Tout n’est juste à la fois que sur le globe."
+      },
+      "model": {
+        "intro": "Une carte du monde est une règle : elle donne à chaque lieu de la boule une place sur la feuille. Celle de Mercator dresse tous les méridiens à la verticale, à égale distance. Sur la boule pourtant, ils se rejoignent au pôle. Au nord, les terres sont donc étirées en largeur. Pour que les formes restent justes, Mercator les étire autant en hauteur.",
+        "mercator": "Voici comment lire la carte de Mercator : vers la droite, on compte la longitude ; vers le haut, une hauteur qui croît de plus en plus vite vers le pôle. Au pôle même, elle devient infinie ; c’est pourquoi toute carte de ce genre est coupée quelque part.",
+        "scale": "Voici de combien la carte de Mercator agrandit en un lieu : les longueurs de k, pareil dans toutes les directions, donc les surfaces de k fois k. Seule compte la latitude.",
+        "scale_numbers": "À 60° nord, les longueurs sont doublées et les surfaces quadruplées. Le Groenland est encore plus haut et ressort avec 16,6 fois sa surface. L’Afrique est à l’équateur et ne ressort qu’avec 1,1 fois la sienne. Un 14 contre 1 devient ainsi presque un match nul ; sur la carte, le Groenland est même un peu plus grand. Poussé à l’équateur, il n’est plus que 1 % trop grand.",
+        "equal": "Cette condition garde justes toutes les surfaces quand les parallèles sont horizontaux sur la carte : ce que la carte étire dans un sens, elle doit le comprimer dans l’autre. La carte de Mercator ne la respecte pas, la carte Equal Earth la respecte partout.",
+        "equal_numbers": "Elle le paie par la forme. À l’équateur, elle étire tout 1,35 fois plus en hauteur qu’en largeur, et au milieu du Groenland 3,8 fois plus dans un sens que dans l’autre. Les deux ne sont justes que sur le méridien central, à 40,4°.",
+        "winkel": "Oswald Winkel chercha une voie moyenne et prit la moyenne de deux autres cartes. Il voulait garder petites les erreurs de surface, de direction et de distance. Sur sa carte, le Groenland a 1,9 fois sa vraie surface, l’Afrique seulement 0,85 fois la sienne. Il y tient donc 6,3 fois.",
+        "flight": "La carte courbe aussi les chemins. Qui vole de Zurich à Los Angeles voit sur l’écran un grand arc vers le nord. Sur la boule, cet arc est justement le plus court chemin.",
+        "great": "Voici la longueur du plus court chemin entre deux lieux de la boule. Il suit le cercle autour du centre de la Terre qui passe par les deux.",
+        "rhumb": "Voici la longueur du chemin où la boussole indique toujours la même chose. Sur la carte de Mercator, c’est une ligne droite, et sa direction donne le cap.",
+        "flight_numbers": "Le plus court chemin fait 9534 km et monte jusqu’à 63° nord, au-dessus du sud du Groenland. La ligne droite sur la carte de Mercator fait 10 746 km, soit 1212 km de plus.",
+        "which": "Quelle est donc la meilleure carte ? Cela dépend de la question. Celle de Mercator est faite pour naviguer à la boussole ; pour comparer des surfaces, elle ne vaut rien. Pour de petites régions, l’erreur est minime : la carte nationale suisse garde elle aussi les angles, comme celle de Mercator, mais son cylindre est penché et part de Berne au lieu de l’équateur."
+      },
+      "computed": {
+        "land": "Les côtes viennent des données du domaine public de Natural Earth, fortement allégées. Chaque morceau retient sa côte vue de son centre : à quelle distance est chaque point et dans quelle direction à partir du nord.",
+        "moved": "Quand le centre est en un nouveau lieu, chaque point est reporté à la même distance et dans la même direction. Voici sa nouvelle latitude ; la longitude s’obtient de même. Sur la boule, le morceau reste ainsi rigide.",
+        "ellipse": "Ce que la carte fait d’un petit cercle tient dans ses quatre pentes. Le cercle devient une ellipse dont les demi-axes sont le plus grand et le plus petit étirement. Leur produit dit combien de fois la surface grandit. L’ellipse porte le nom de Nicolas Auguste Tissot.",
+        "area": "La page mesure la surface dessinée à partir des points dessinés, à l’échelle du globe auquel la carte correspond. La surface réelle, elle l’additionne sur la boule avec des triangles entre le centre et la côte.",
+        "left_out": "La Terre est ici une boule de 6371 km de rayon ; son aplatissement est laissé de côté. Les côtes sont grossières et beaucoup de petites îles manquent. C’est pourquoi le Groenland tient ici 13,9 fois dans l’Afrique ; d’après les surfaces habituelles, c’est 14,0. Le vol ignore le vent et les routes aériennes."
+      },
+      "symbols": {
+        "xy": "place sur la feuille, vers la droite et vers le haut, en rayons du globe auquel correspond la carte",
+        "lam": "longitude",
+        "phi": "latitude",
+        "k": "agrandissement des longueurs",
+        "s": "agrandissement des surfaces",
+        "d": "longueur du plus court chemin",
+        "c": "angle entre les deux lieux, vu du centre de la Terre",
+        "phi12": "latitudes de Zurich et de Los Angeles",
+        "lam12": "longitudes de Zurich et de Los Angeles",
+        "R": "rayon de la Terre, 6371 km",
+        "l": "longueur du chemin à cap constant",
+        "beta": "cap, l’angle par rapport au nord",
+        "y12": "hauteurs des deux lieux sur la carte de Mercator",
+        "phi_new": "nouvelle latitude d’un point de la côte",
+        "phi0": "latitude du centre du morceau",
+        "delta": "distance du point au centre, en angle vu du centre de la Terre",
+        "alpha": "direction du point vu du centre, mesurée depuis le nord",
+        "M": "étirement de la carte en ce lieu, vers l’est et vers le nord",
+        "ab": "plus grand et plus petit étirement, les demi-axes de l’ellipse"
+      }
+    },
+    "checks": {
+      "cases": {
+        "worldmap": {
+          "scale": {
+            "title": "L’échelle à 35°",
+            "setting": "Carte de Mercator, le centre du Groenland à 35° nord.",
+            "reads": "1 / cos 35° = 1 / 0,8191520 = 1,2207746.",
+            "why": "Vérifie de combien la carte de Mercator agrandit les longueurs, sur l’exemple calculé du manuel de Snyder."
+          },
+          "area": {
+            "title": "Le centre du Groenland, 11,7 fois",
+            "setting": "Carte de Mercator, le Groenland à sa place, le centre à 73° nord.",
+            "reads": "1 / cos² 73° = 1 / 0,2924² = 11,70.",
+            "why": "Vérifie l’agrandissement de la surface en un lieu. Le Groenland entier arrive à 16,6, car le nord de l’île grandit bien plus que son centre."
+          },
+          "africa": {
+            "title": "Quatorze fois le Groenland",
+            "setting": "La carte Equal Earth, le Groenland à sa place.",
+            "reads": "30 370 000 km² / 2 166 086 km² = 14,02. La page donne 13,9.",
+            "why": "Vérifie les côtes et la surface sur la boule avec les surfaces habituelles. 2 % sont permis, car les côtes sont grossières et de petites îles manquent."
+          },
+          "stretch": {
+            "title": "Le prix de la surface juste",
+            "setting": "La carte Equal Earth, le centre du Groenland sur l’équateur, à 0° de longitude.",
+            "reads": "a / b = 1,161 / 0,862 = 1,347, arrondi 1,35.",
+            "why": "Vérifie la déformation de la carte équivalente à l’endroit pour lequel la source la donne."
+          },
+          "great": {
+            "title": "Le plus court chemin vers Los Angeles",
+            "setting": "La carte de Winkel avec le vol.",
+            "reads": "cos c = 0,0742, c = 85,74° ; 6371 km · 85,74° · π / 180° = 9534 km.",
+            "why": "Vérifie le plus court chemin avec une autre formule, la loi des cosinus sur la boule."
+          },
+          "rhumb": {
+            "title": "Toujours le même cap",
+            "setting": "La carte de Mercator avec le vol.",
+            "reads": "13,52° vers le sud, le cap à 81,96° du sud : 6371 km · 13,52° · π / 180° / cos 81,96° = 10 746 km.",
+            "why": "Vérifie le chemin qui est droit sur la carte de Mercator. Le calcul se fait avec des angles non arrondis."
+          }
+        }
+      },
+      "symbols": {
+        "worldmap_k": "agrandissement des longueurs",
+        "worldmap_phi": "latitude",
+        "worldmap_s": "agrandissement des surfaces",
+        "worldmap_d": "longueur du plus court chemin",
+        "worldmap_c": "angle entre les deux lieux, vu du centre de la Terre",
+        "worldmap_phi12": "latitudes de Zurich et de Los Angeles",
+        "worldmap_R": "rayon de la Terre, 6371 km",
+        "worldmap_l": "longueur du chemin à cap constant",
+        "worldmap_a": "plus grand étirement",
+        "worldmap_b": "plus petit étirement",
+        "worldmap_v": "déformation, le plus grand étirement sur le plus petit",
+        "worldmap_n": "combien de fois le Groenland tient dans l’Afrique",
+        "worldmap_AA": "surface de l’Afrique",
+        "worldmap_AG": "surface du Groenland",
+        "worldmap_dlam": "différence des deux longitudes",
+        "worldmap_dphi": "différence des deux latitudes",
+        "worldmap_beta": "angle du cap par rapport au nord ou au sud"
+      }
+    }
+  }
+}

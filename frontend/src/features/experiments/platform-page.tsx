@@ -9,6 +9,7 @@ import { useChartHue } from "@/shared/state/palette-store";
 import type { PlatformExhibitRequest, PlatformFigures } from "@/shared/types";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
+import { CHECKS } from "./checks/platform";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, useTakeCheckRequest } from "./check-setting";
@@ -84,6 +85,7 @@ export function PlatformPage() {
   return (
     <ExhibitFrame
       exhibit="platform"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.platform.at.stand")}</p>

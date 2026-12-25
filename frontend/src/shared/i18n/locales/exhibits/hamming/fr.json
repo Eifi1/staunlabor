@@ -1,0 +1,214 @@
+{
+  "experiments": {
+    "hamming": {
+      "at": {
+        "circles": "Sur un tableau, trois cercles se chevauchent, et dedans sept cartes portant 0 ou 1. Quatre sont le message, les trois autres des bits de contrôle : chacun veille à ce que son cercle contienne un nombre pair de 1.",
+        "flip": "Quelqu’un retourne une carte pendant que vous regardez ailleurs, comme une ligne fait basculer un bit. Les cercles devenus impairs désignent la carte, et on la retourne à nouveau. Avec deux cartes retournées, les cercles se trompent.",
+        "history": "Aux Bell Labs, Richard Hamming s’agaçait des calculateurs à relais qui, la nuit et le week-end, abandonnaient leur travail à chaque erreur détectée. En 1950, il publia un code qui trouve l’erreur lui-même."
+      },
+      "view_venn": "Les sept bits dans les trois cercles de contrôle",
+      "view_word": "Le mot, envoyé, reçu et réparé",
+      "view_trick": "Quelle position se trouve dans quel cercle, en tableau",
+      "view_line": "Le texte, envoyé, reçu sans protection et avec Hamming",
+      "view_chart": "La probabilité que quatre bits arrivent justes, selon le bruit",
+      "bit": "Bit en position {{position}} ({{role}}) : {{bit}}",
+      "venn": {
+        "even": "Cercle {{check}} : pair",
+        "odd": "Cercle {{check}} : impair",
+        "extra": "les huit : {{parity}}",
+        "even_short": "pair",
+        "odd_short": "impair"
+      },
+      "word": {
+        "sent": "envoyé",
+        "received": "reçu",
+        "mended": "réparé",
+        "names": "Nombre de contrôle {{binary}} → position {{position}}",
+        "none": "Nombre de contrôle 000 : aucune position",
+        "refused": "Nombre de contrôle {{binary}}, les huit pairs : rejeté",
+        "message": "Message {{bits}} {{mark}}",
+        "no_message": "aucun message",
+        "caption": "Le mot en une rangée, au-dessus de chaque colonne sa position en décimal et en binaire : tel qu’envoyé, tel que reçu (basculé : bord rouge) et tel que réparé (l’anneau : la position rebasculée). En dessous, le nombre de contrôle et le message lu aux positions 3, 5, 6 et 7."
+      },
+      "play": {
+        "title": "Envoyer, basculer, réparer",
+        "hint": "Touchez un bit et il bascule, comme si la ligne l’avait faussé. Les cercles devenus impairs donnent la position, et le récepteur le rebascule. Essayez avec deux.",
+        "unflip": "Tout annuler",
+        "caption": "Les trois cercles de contrôle avec les sept positions : les bits de contrôle 1, 2 et 4 (teintés), chacun seul dans son cercle, le message d₁ à d₄ aux positions 3, 5, 6 et 7, là où les cercles se chevauchent. Bord rouge : un bit basculé ; en tirets : un cercle impair ; l’anneau : la position que le récepteur rebascule.",
+        "message": "Message (d₁ d₂ d₃ d₄)",
+        "message_bit": "Bit du message d{{i}} : {{bit}}",
+        "message_hint": "Touchez un bit du message pour le changer. Wikipédia calcule avec 1011, Hamming avec 1100.",
+        "extra": "Envoyer un huitième bit",
+        "extra_hint": "Il rend les huit pairs. Deux bits basculés sont alors détectés, mais pas réparés.",
+        "status": {
+          "clean": "Tous les cercles pairs : le message arrive tel qu’il a été envoyé. Touchez un bit pour le faire basculer.",
+          "mended": "Les cercles impairs donnent {{binary}}, donc la position {{position}} : le récepteur la rebascule, et le message est de nouveau juste.",
+          "mended_extra": "Tous les cercles pairs, mais les huit ensemble impairs : c’est le huitième bit lui-même qui a basculé. Le message est juste.",
+          "unseen": "Basculés : {{flips}}. Pourtant tous les cercles sont pairs : l’erreur passe inaperçue, et le message arrive faux.",
+          "wrong": "Basculés : {{flips}}. Les cercles donnent {{binary}}, donc la position {{position}} : le récepteur bascule celle-ci, et ensuite {{wrong}} bits sont faux.",
+          "refused": "Basculés : {{flips}}. Les cercles donnent {{binary}}, mais les huit ensemble sont pairs : un nombre pair d’erreurs, au moins deux. Le récepteur ne répare rien et rejette le bloc."
+        },
+        "flips_tile": "Bits basculés",
+        "syndrome_tile": "Nombre de contrôle",
+        "syndrome_note": "binaire {{binary}}",
+        "wrong_tile": "Faux après réparation",
+        "rate_tile": "Part du message"
+      },
+      "line": {
+        "title": "Un texte à travers une ligne bruitée",
+        "hint": "Écrivez un texte. Il traverse deux fois la même ligne : sans protection, et en blocs de Hamming. Plus de bruit fait basculer plus de bits ; « Nouveau bruit » tire de nouveaux nombres au hasard.",
+        "again": "Nouveau bruit",
+        "sample": "Bonjour ! Une erreur qui se trahit.",
+        "text": "Texte",
+        "text_hint": "Envoyé en UTF-8, chaque octet en deux blocs de quatre bits ; {{most}} octets au plus.",
+        "noise": "Bruit : bits basculés",
+        "noise_hint": "À quelle fréquence la ligne fait basculer un bit, chacun pour soi. MacKay calcule avec 10 %.",
+        "rows": {
+          "sent": "envoyé",
+          "bare": "sans protection",
+          "coded": "avec Hamming"
+        },
+        "caption": "Le texte, un caractère par case : tel qu’envoyé, tel qu’il arrive sans protection, et tel qu’il arrive avec Hamming (7, 4), réparé. Sur fond rouge : un caractère aux octets faux ; « � » : des octets qui ne forment aucun caractère ; « · » : un caractère de contrôle.",
+        "status": "Sans protection, {{bare}} caractères sur {{n}} arrivent faux ; avec Hamming, {{coded}}, et le récepteur a réparé {{mended}} blocs.",
+        "status_empty": "Écrivez un texte pour l’envoyer.",
+        "bare_flips_tile": "Basculés sans protection",
+        "coded_flips_tile": "Basculés avec Hamming",
+        "of_bits": "sur {{bits}} bits",
+        "bare_block_tile": "4 bits justes",
+        "coded_block_tile": "Bloc (7, 4) juste"
+      },
+      "chart": {
+        "caption": "La probabilité que les quatre bits d’un bloc du message arrivent justes, selon le bruit jusqu’à 20 % : sans protection, en blocs de Hamming de sept bits, et avec le huitième bit justes ou au moins reconnus faux (en tirets). La ligne verticale : le bruit choisi.",
+        "bare": "sans protection",
+        "coded": "Hamming (7, 4)",
+        "extra": "(8, 4) : juste ou détecté",
+        "axis_noise": "Bruit en %",
+        "axis_right": "juste en %"
+      },
+      "trick": {
+        "check": "Cercle {{check}}",
+        "odd": "Cercle {{check}} : impair",
+        "named": "Position {{position}} = {{binary}} : exactement ses cercles deviennent impairs",
+        "none": "Faites basculer un bit plus haut : sa colonne montre quels cercles deviennent impairs.",
+        "caption": "Une colonne par position, une ligne par cercle, le cercle 4 en haut : 1 là où le cercle contient la position. Lue de haut en bas, chaque colonne est le numéro de sa position en binaire ; il n’y en a pas deux pareilles, aucune n’est 000. Encadrée : la position que nomme le nombre de contrôle plus haut."
+      },
+      "sweet": {
+        "trick": "L’astuce : chaque position se trouve dans un choix différent de cercles, exactement ceux des 1 de son numéro écrit en binaire. Si un bit bascule, exactement ses cercles deviennent impairs, et lus du cercle 4 au cercle 1, ils écrivent son numéro. Sept positions et « rien n’a basculé » font huit réponses, et trois contrôles par oui ou non en donnent exactement huit.",
+        "numbers": "La position 5 est 101 : les cercles 4 et 1 deviennent impairs, le cercle 2 reste pair. La position 7 = 111 est dans les trois, la position 2 = 010 seulement dans le cercle 2."
+      },
+      "model": {
+        "intro": "Un bit vaut 0 ou 1. Une ligne, un disque ou une puce mémoire en fait basculer un de temps en temps. Pour s’en apercevoir, l’émetteur ajoute des bits qui ne font que répéter ce que disent les autres.",
+        "parity": "Un seul bit de contrôle, la parité, rend pair le nombre de 1. Un bit basculé le rend impair et se remarque ; lequel c’était, elle ne le dit pas. Deux bits basculés s’annulent et passent inaperçus.",
+        "checks_intro": "Hamming posa trois contrôles de ce genre sur des groupes qui se chevauchent, si bien que chacune des sept positions se trouve dans un choix différent d’entre eux :",
+        "checks": "Les positions 1, 2 et 4 portent les bits de contrôle, 3, 5, 6 et 7 le message. Le contrôle de la position c rend paire toute position dont le numéro en binaire a le bit de c : 1 prend 1, 3, 5, 7 ; 2 prend 2, 3, 6, 7 ; 4 prend 4, 5, 6, 7.",
+        "checks_numbers": "Ainsi le message 1011 voyage sous la forme 0110011, le symbole 12 de Hamming, 1100, sous la forme 0111100. Quatre bits portent 16 messages ; des 2⁷ = 128 mots de sept bits, 16 sont envoyés et 112 ne veulent rien dire.",
+        "syndrome": "Le récepteur recompte chaque cercle : son contrôle donne 1 là où il est impair. Écrits de droite à gauche, les trois forment un nombre binaire, le nombre de contrôle : la position du bit basculé, zéro si aucun n’a basculé.",
+        "syndrome_numbers": "L’exemple de Hamming lui-même : le symbole 12, 0111100, avec le 1 de la position 5 changé en 0. Les cercles 1 et 4 deviennent impairs, le cercle 2 reste pair : 101, cinq. Chaque position est dans les cercles des 1 de son numéro, si bien qu’un seul bit basculé rend impairs exactement ceux-là.",
+        "bound": "k contrôles donnent 2ᵏ réponses ; ils doivent pouvoir nommer chacune des m + k positions et « aucune ». Quatre bits de message demandent donc trois bits de contrôle (8 ≥ 8), et sept bits en portent quatre : quatre septièmes de la ligne, 57,1 %, sont du message.",
+        "bound_numbers": "Onze bits de message demandent quatre bits de contrôle, le code (15, 11), 26 bits en demandent cinq, le code (31, 26) : plus le bloc est long, plus le coût est faible, mais plus il est probable que deux de ses bits basculent.",
+        "two": "Si deux bits basculent, aux positions i et j, le nombre de contrôle vaut i ⊕ j (bit à bit, sans retenue), une troisième position, que le récepteur fait alors basculer : le mot arrive avec trois bits faux, et cela pour les 21 paires. Des 35 façons de faire basculer trois bits, 7 laissent tous les cercles pairs et passent inaperçues ; de tous les 127 motifs de un à sept bits basculés, 15.",
+        "extra": "Le huitième bit de Hamming rend les huit pairs. Un bit basculé rend l’ensemble impair, et le nombre de contrôle le nomme (zéro : le huitième lui-même). Deux bits basculés laissent l’ensemble pair, mais le nombre de contrôle non nul : le récepteur sait que des bits sont faux et n’en répare aucun.",
+        "extra_numbers": "Les 28 paires parmi les huit bits sont ainsi toutes détectées, aucune réparée. En échange, quatre bits en prennent désormais huit, la moitié de la ligne.",
+        "chance": "Sur une ligne qui fait basculer chaque bit avec la probabilité p, indépendamment des autres, un bloc de sept bits arrive juste si aucun ou un seul bascule ; quatre bits sans protection seulement si aucun ne bascule.",
+        "chance_numbers": "À 2 %, comme sur la page, quatre bits sans protection arrivent justes 92,2 fois sur cent, les sept de Hamming 99,2. Aux 10 % de MacKay, c’est 65,6 contre 85,0, et 6,69 % des bits du message arrivent faux (MacKay : « about 7% »). À tout bruit inférieur à la moitié, les sept font mieux que les quatre.",
+        "cousins_intro": "Les numéros que l’on tape portent un contrôle du même genre, qui trouve une faute mais pas où elle est, comme un seul bit de parité.",
+        "isbn": "Les treize chiffres d’un ISBN-13, pondérés tour à tour par 1 et 3, ont pour somme un multiple de dix.",
+        "isbn_numbers": "Pour 978-0-306-40615-?, la somme pondérée vaut {{sum}}, le chiffre de contrôle {{digit}}. Tout chiffre faux isolé se remarque, mais pas l’échange du 6 et du 1 : 978-0-306-40165 a lui aussi le chiffre de contrôle {{swapped}}.",
+        "iban": "Un IBAN, ses quatre premiers caractères placés à la fin et chaque lettre écrite de 10 à 35 (A = 10), est un long nombre qui, divisé par 97, laisse 1.",
+        "iban_numbers": "Le GB82 WEST 1234 5698 7654 32 de Wikipédia laisse {{iban}} ; avec ses deux derniers chiffres échangés, {{swapped}} : remarqué. Où se trouve la faute, le contrôle ne le dit pas."
+      },
+      "computed": {
+        "system": "Rien n’est intégré ici : la page garde des bits et les compte. Le récepteur compte chaque cercle avec des nombres entiers ; les probabilités parcourent chacun des 2⁷ = 128 motifs de bits basculés (2⁸ = 256 avec le huitième), chacun avec sa probabilité :",
+        "sum": "La probabilité d’un résultat (juste, rejeté ou faux) est la somme sur les motifs après lesquels le récepteur le livre. Le code est linéaire : ce que le récepteur fait d’un motif ne dépend pas du message.",
+        "line": "La ligne : Mulberry32 tire un nombre entre 0 et 1 pour chaque bit envoyé, et le bit bascule là où il est inférieur à p. Les deux envois prennent leurs bits dans les mêmes tirages ; le texte part en UTF-8, chaque octet en deux blocs de quatre bits.",
+        "left_out": "Sont laissées de côté les erreurs qui arrivent en rafales, les bits perdus plutôt que basculés, les codes qui réparent deux erreurs ou plus, et un récepteur qui redemande le bloc."
+      },
+      "symbols": {
+        "c": "bit de contrôle (parité)",
+        "di": "bit i du message",
+        "xor": "ou exclusif : 1 ⊕ 1 = 0",
+        "pc": "bit de contrôle en position c = 1, 2, 4",
+        "d14": "les quatre bits du message, aux positions 3, 5, 6, 7",
+        "ri": "bit reçu en position i",
+        "zc": "contrôle c : 1 là où son cercle est impair",
+        "s": "nombre de contrôle : la position du bit basculé",
+        "and": "et bit à bit",
+        "k": "nombre de bits de contrôle",
+        "m": "nombre de bits du message",
+        "p8": "huitième bit : la parité des sept",
+        "p": "probabilité que la ligne fasse basculer un bit",
+        "P": "probabilité qu’un bloc de sept bits arrive juste",
+        "P0": "probabilité que quatre bits sans protection arrivent justes",
+        "r": "nombre de bits basculés dans le bloc",
+        "binom": "façons de choisir r bits parmi 7",
+        "xi": "chiffre i de l’ISBN",
+        "mod": "reste de la division",
+        "N": "l’IBAN réarrangé en tant que nombre",
+        "A": "les motifs après lesquels un résultat se produit",
+        "e": "un motif de bits basculés",
+        "w": "nombre de bits basculés dans le motif",
+        "n": "bits par bloc : 7 ou 8"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hamming": {
+          "hamming_1950": {
+            "title": "L’exemple de Hamming : position 5",
+            "setting": "Message 1100 (le symbole 12 de Hamming), position 5 basculée.",
+            "reads": "Hamming prend le symbole 0 1 1 1 1 0 0, de valeur décimale 12, et change le 1 de la cinquième position en 0. Ses trois contrôles de parité sur 1, 3, 5, 7 ; 2, 3, 6, 7 et 4, 5, 6, 7, écrits de droite à gauche, donnent 101, le nombre 5 : l’erreur est en cinquième position.",
+            "why": "Vérifie comment la page forme le nombre de contrôle. À la main : le contrôle 1 échoue, le 2 tient, le 3 échoue : 101 = 5."
+          },
+          "tables": {
+            "title": "Les tables de Hamming : 16 symboles sur 16",
+            "setting": "Message 1011, avec le huitième bit.",
+            "reads": "La table III de Hamming écrit les seize symboles de sept positions, la table IV la huitième colonne, qui rend les huit pairs. Wikipédia envoie 1011 sous la forme 0110011.",
+            "why": "Vérifie comment la page emballe un message : chacun des 16 symboles a ses huit bits comme dans les tables de Hamming."
+          },
+          "two_flips": {
+            "title": "Deux erreurs : trois bits faux",
+            "setting": "Message 1011, positions 4 et 5 basculées.",
+            "reads": "Avec le meilleur décodeur, tout motif de deux bits basculés mène à un mot à trois erreurs (MacKay). Wikipédia fait basculer les bits 4 et 5 : un seul cercle devient impair, et les erreurs ne peuvent être corrigées.",
+            "why": "Vérifie ce que le récepteur de la page fait de deux erreurs : pour les 21 paires des sept positions, le mot arrive avec trois bits faux."
+          },
+          "eighth_bit": {
+            "title": "Avec le huitième bit : 28 paires sur 28 détectées",
+            "setting": "Message 1011 avec le huitième bit, positions 4 et 5 basculées.",
+            "reads": "Hamming ajoute une position qui rend paires toutes les précédentes. Avec deux erreurs, ce dernier contrôle tient, et le nombre de contrôle signale une erreur quelconque. Wikipédia : une erreur simple est détectée et corrigée, une double seulement détectée.",
+            "why": "Vérifie que le récepteur de la page détecte chacune des 28 paires parmi les huit positions et n’en répare aucune."
+          },
+          "block_error": {
+            "title": "L’erreur de bloc de MacKay à 10 % : 0,150",
+            "setting": "Bruit de 10 %.",
+            "reads": "Il y a erreur de bloc dès que le bruit fait basculer plus d’un bit d’un bloc de sept ; sa probabilité est la somme des probabilités de 2, 3, 4, 5, 6 ou 7 erreurs dans le bloc (MacKay).",
+            "why": "Vérifie les probabilités de la page. À la main : 1 − 0,9⁷ − 7 · 0,1 · 0,9⁶ = 0,1497 ; la page compte pour cela les 128 motifs un à un."
+          },
+          "seven_percent": {
+            "title": "Le « about 7% » de MacKay : 6,69 %",
+            "setting": "Bruit de 10 %.",
+            "reads": "MacKay envoie 10 000 bits avec Hamming (7, 4) sur une ligne qui en fait basculer 10 % : environ 7 % des bits décodés sont faux.",
+            "why": "Vérifie la part de bits faux du message que la page calcule à partir de tous les motifs : 6,69 %. Le chiffre de MacKay est mesuré sur une image et arrondi ; un demi-point de pourcentage est admis."
+          }
+        }
+      },
+      "symbols": {
+        "hamming_zc": "contrôle c : 1 là où son cercle est impair",
+        "hamming_ri": "bit reçu en position i",
+        "hamming_s": "nombre de contrôle",
+        "hamming_x": "le mot envoyé, positions 1 à 8",
+        "hamming_pc": "bit de contrôle en position c",
+        "hamming_di": "bit i du message",
+        "hamming_p8": "huitième bit : la parité des sept",
+        "hamming_ij": "les deux positions basculées",
+        "hamming_xhat": "le mot après réparation",
+        "hamming_ei": "le mot avec un seul 1, en position i",
+        "hamming_pB": "probabilité d’une erreur de bloc",
+        "hamming_f": "probabilité que la ligne fasse basculer un bit",
+        "hamming_r": "nombre de bits basculés dans le bloc",
+        "hamming_pb": "probabilité qu’un bit du message arrive faux",
+        "hamming_e": "un motif de bits basculés",
+        "hamming_wd": "bits faux du message après réparation de e"
+      }
+    }
+  }
+}

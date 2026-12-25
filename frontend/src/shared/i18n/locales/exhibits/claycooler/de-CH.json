@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "claycooler": {
+      "at": {
+        "pots": "Ein kleiner Tontopf steht in einem grossen, dazwischen ist nasser Sand. Im kleinen liegt Gemüse, und über beiden liegt ein nasses Tuch. Einen Stecker gibt es nicht.",
+        "play": "Giessen Sie Wasser auf den Sand und warten Sie. Wie kühl wird das Gemüse? Und was geschieht, wenn die Luft feucht ist?"
+      },
+      "view_scene": "Zwei ineinandergestellte Tontöpfe im Schnitt, dazwischen nasser Sand, darin Gemüse; aus Wand und Tuch steigt Dampf",
+      "view_chart": "Temperatur von Luft, Topf und Gemüse über 48 Stunden mit einer Füllung Wasser",
+      "view_trick": "Temperatur des nassen Topfs von trockener bis zu feuchter Luft, bei schwachem und starkem Wind",
+      "scene": {
+        "hour": "nach {{h}} h",
+        "air": "Luft",
+        "humidity": "Feuchtigkeit",
+        "wind": "Wind",
+        "pot": "Topf",
+        "food": "Gemüse",
+        "water": "Wasser im Sand"
+      },
+      "chart": {
+        "up": "°C",
+        "hours": "Stunden",
+        "humidity": "Luftfeuchtigkeit in %",
+        "air": "Luft",
+        "pot": "Topf",
+        "food": "Gemüse",
+        "wet": "nasses Thermometer",
+        "calm": "Topf bei 0.2 m/s Wind",
+        "windy": "Topf bei 5 m/s Wind",
+        "caption": "Eine Füllung Wasser, 48 Stunden. Solange der Sand nass ist, bleibt der Topf kühl. Danach wird er wieder so warm wie die Luft."
+      },
+      "play": {
+        "title": "Der Topf im Topf",
+        "hint": "Lassen Sie die zwei Tage laufen. Vergleichen Sie danach die Wüste mit der feuchten Hitze.",
+        "caption": "Die Töpfe im Schnitt. Je dunkler der Sand, desto mehr Wasser hält er. Schlangenlinien sind Wasser, das verdunstet: je mehr davon, desto mehr Wasser geht weg.",
+        "desert": "Wüste",
+        "damp": "Feuchte Hitze",
+        "mild": "Sommertag",
+        "hour": "Zeit seit dem Giessen",
+        "hour_hint": "Zu Beginn sind Topf und Gemüse so warm wie die Luft.",
+        "air": "Lufttemperatur",
+        "air_hint": "Der Topf steht im Schatten, und die Wände ringsum sind so warm wie die Luft. Tag und Nacht gibt es im Modell nicht.",
+        "humidity": "Luftfeuchtigkeit",
+        "humidity_hint": "Wie viel Wasserdampf die Luft enthält, verglichen mit dem Höchsten, das sie bei dieser Temperatur halten kann.",
+        "wind": "Wind",
+        "wind_hint": "Wie schnell die Luft am Topf vorbeizieht. In Räumen ist es oft weniger als 1 m/s, 5 m/s sind draussen eine schwache Brise (Windstärke 3).",
+        "water": "Wasser auf den Sand",
+        "water_hint": "Es wird einmal gegossen, zu Beginn.",
+        "status": {
+          "dry": "Das Wasser ist seit Stunde {{dry}} verbraucht. Der Topf wird wieder so warm wie die Luft; das Gemüse hat jetzt {{food}} °C.",
+          "damp": "Die Luft ist zu feucht: Es verdunstet wenig, und der Topf wird höchstens {{drop}} °C kühler als sie.",
+          "cooling": "Wasser verdunstet, und der Topf kühlt sich ab. Das Gemüse hat jetzt {{food}} °C und strebt gegen {{pot}} °C, solange der Sand nass ist.",
+          "cold": "Kühl: Das Gemüse hat {{food}} °C, das ist {{less}} °C weniger als die Luft. So bleibt es, solange der Sand nass ist."
+        },
+        "pot_tile": "So kühl wird der nasse Topf",
+        "drop_tile": "Kühler als die Luft um",
+        "wet_tile": "Nasses Thermometer",
+        "litres_tile": "Wasser an einem Tag",
+        "dry_tile": "Der Sand ist trocken nach",
+        "lasts": "Das Wasser reicht länger als 48 Stunden",
+        "coldest_tile": "Kühlstes Gemüse",
+        "from_air_tile": "Wärme aus der Luft",
+        "from_walls_tile": "Wärmestrahlung der Umgebung"
+      },
+      "model": {
+        "intro": "Um zu verdunsten, braucht Wasser Wärme. Der nasse Ton gibt sie her und wird kälter. Je kälter er wird, desto mehr Wärme strömt aber von aussen nach, und desto weniger verdunstet. Bei einer bestimmten Temperatur ist beides gleich gross. Dort bleibt der Topf.",
+        "balance": "Links steht die Wärme, die das verdunstende Wasser mitnimmt. Rechts steht, was von aussen kommt: die Wärme der vorbeiziehenden Luft und die Strahlung der Umgebung.",
+        "balance_numbers": "In der Wüste der Seite, bei 38 °C, 15 % Feuchtigkeit und 0.5 m/s Wind, sind das 27 W aus der Luft und 31 W aus Strahlung. Beides zusammen verdunstet 2.1 L Wasser am Tag. Der Topf bleibt bei 23.1 °C.",
+        "loss": "Wie viel verdunstet, hängt am Dampf: Direkt über dem nassen Ton ist die Luft voll davon, weiter weg enthält sie weniger. Je grösser der Unterschied, desto schneller geht Wasser weg. In feuchter Luft ist er klein.",
+        "loss_numbers": "Bei 30 °C und 85 % wird der Topf nur 1.8 °C kühler als die Luft, bei 30 °C und 40 % sind es 8.0 °C.",
+        "analogy": "Dieselbe Luft trägt Wärme zum Topf hin und Dampf von ihm weg. Darum folgt das eine aus dem anderen: Doppelt so viel Wärme heisst auch doppelt so viel Dampf.",
+        "wet": "Tiefer als ein nasses Thermometer kommt der Topf im Modell nicht. In der Wüste der Seite zeigt es 19.0 °C. Dieselbe Grenze gilt für einen schwitzenden Menschen:",
+        "measured": "Echte Töpfe kühlen weniger als dieses Modell. In Mali massen Forscher 2017 bei solchen Doppeltöpfen im Tagesmittel 6.7 °C weniger als in der Luft, bei unter 40 % Feuchtigkeit und Tagesmitteln von 29 bis 37 °C. Das Modell käme bei 33 °C und 25 % auf 11.2 °C. Manche der Töpfe standen in der Sonne oder in einer Ecke ohne Luftzug. Zudem ist das Modell überall nass und kennt keine heissen Dächer.",
+        "cloth": "Das Tuch gehört dazu: In der ausführlicheren Rechnung derselben Forschungsgruppe geht mit einem trockenen Tuch 72 % der Kühlung verloren.",
+        "milk": "Ein Kühlschrank ist es nicht. Das MIT D-Lab schreibt, solche Kühler eigneten sich nicht für Dinge, die dauernd unter 20 °C bleiben müssen, etwa Medikamente, Fleisch und Milchprodukte. Tomaten, Auberginen und Blattgemüse halten sich darin länger, auch weil es im Topf feucht ist.",
+        "history": "Poröse Krüge, die ihr Wasser kühlen, sind sehr alt. Den Topf im Topf mit nassem Sand machte in den 1990er-Jahren Mohamed Bah Abba im Norden Nigerias bekannt. 2001 erhielt er dafür einen Rolex-Preis."
+      },
+      "computed": {
+        "system": "Für den Verlauf rechnet der Browser mit zwei Körpern: dem Topf samt Sand und Tuch, und dem Gemüse darin. Jeder hat überall dieselbe Temperatur.",
+        "pot": "Der Topf erwärmt sich um das, was von aussen und vom Gemüse kommt, und kühlt sich um das, was das Wasser mitnimmt. Um ihn 1 °C zu kühlen, müssen 86.5 kJ weg. Ist kein Wasser mehr da, fällt der letzte Teil weg.",
+        "food": "Das Gemüse, 3 kg und gerechnet wie Wasser, tauscht nur mit dem Topf Wärme. Wie leicht das geht, ist angenommen: 8 W auf jeden Quadratmeter und jedes Grad. Darum hinkt das Gemüse hinterher: In der Wüste der Seite hat es nach 6 Stunden 28.1 °C, nach 12 Stunden 24.2 °C.",
+        "share": "So misst man die Güte eines solchen Kühlers: Welchen Teil des Wegs von der Luft bis zum nassen Thermometer schafft er? In der Wüste der Seite sind es 78 %. Die Forscher rechneten für ihre Töpfe bei 1 m/s rund 64 %, dieses einfachere Modell 85 %.",
+        "solved": "Den Ruhezustand findet der Browser, indem er den Bereich, in dem er liegt, 60-mal halbiert. Den Verlauf rechnet er in Schritten von einer Minute. Nach 19.1 Stunden sind die 2 L verbraucht.",
+        "left_out": "Nicht im Modell: Tag und Nacht, Sonne, Sand, der sein letztes Wasser langsamer hergibt, trockene Stellen, das Öffnen des Deckels und Luft, die auch ohne Wind am Topf auf- oder absteigt. Bei schwachem Wind ist die Rechnung darum am unsichersten."
+      },
+      "sweet": {
+        "trick": "Heisser Wind macht den Topf kälter, nicht wärmer. Er bringt zwar mehr Wärme, trägt aber im gleichen Mass mehr Dampf fort. Gäbe es nur Luft und keine Strahlung, käme es auf den Wind gar nicht an: Seine Stärke steht auf beiden Seiten und kürzt sich weg.",
+        "equation": "Ohne Strahlung bleibt nur das übrig. Links steht, wie viel kühler der Topf ist, rechts, wie viel Dampf der Luft noch fehlt. Der Wind kommt nicht mehr vor.",
+        "numbers": "Die Strahlung der warmen Umgebung wächst aber nicht mit dem Wind. Je stärker er weht, desto weniger zählt sie. In der Wüste der Seite kommt der Topf bei 0.2 m/s auf 25.1 °C, bei 5 m/s auf 19.7 °C. Das kostet Wasser: 6.1 statt 1.5 L am Tag.",
+        "caption": "Luft von 38 °C, links trocken, rechts feucht. In trockener Luft ist der Topf weit unter der Luft, in feuchter schliesst sich die Lücke. Der Punkt ist die Wüste der Seite.",
+        "chill": "Auch auf trockener Haut nimmt Wind Wärme mit, im Winter spürt man es:"
+      },
+      "symbols": {
+        "mdot": "Wasser, das in einer Sekunde verdunstet",
+        "L": "Wärme, die ein Kilogramm Wasser zum Verdunsten braucht",
+        "h": "Wärme, die der Wind auf einen Quadratmeter und für jedes Grad bringt",
+        "A": "nasse Oberfläche, 0.43 m²",
+        "T": "Temperatur der Luft; in der Strahlung in Kelvin",
+        "Tp": "Temperatur des Topfs; in der Strahlung in Kelvin",
+        "eps": "wie gut Ton strahlt, 0.775 von höchstens 1",
+        "sigma": "Strahlungskonstante, 5.67 · 10⁻⁸",
+        "hm": "wie schnell die Luft den Dampf wegträgt",
+        "rhos": "Dampf in einem Kubikmeter voller Luft, je nach Temperatur",
+        "phi": "Luftfeuchtigkeit als Anteil",
+        "rho": "Dichte der Luft, 1.2",
+        "cp": "Wärme, die ein Kilogramm Luft um 1 °C erwärmt, 1007",
+        "Le": "Lewis-Zahl: wie viel schneller sich Wärme in Luft ausbreitet als Dampf, 0.82",
+        "C": "Wärme, die Töpfe und Sand um 1 °C erwärmt",
+        "Cf": "Wärme, die das Gemüse um 1 °C erwärmt, 12.6 kJ",
+        "Tf": "Temperatur des Gemüses",
+        "t": "Zeit",
+        "Q": "Wärme, die von aussen kommt",
+        "G": "Wärme zwischen Gemüse und Topf für jedes Grad, 1.4",
+        "eta": "erreichter Teil des Wegs",
+        "Tw": "Temperatur am nassen Thermometer"
+      }
+    },
+    "checks": {
+      "cases": {
+        "claycooler": {
+          "wet": {
+            "title": "So kühl kann feuchter Ton höchstens werden",
+            "setting": "Luft von 32 °C mit 15 % Feuchtigkeit.",
+            "reads": "Wikipedia: Solche Luft lässt sich durch Verdunsten auf fast 16 °C kühlen.",
+            "why": "Prüft das nasse Thermometer, die Grenze des Topfs: 15.5 °C. Die Quelle rundet; erlaubt sind 3.5 %."
+          },
+          "kharkiv": {
+            "title": "Ein gemessener Topf",
+            "setting": "Luft von 18 °C mit 55 % Feuchtigkeit, Wind von 1 m/s, 0.8 L Wasser.",
+            "reads": "Luniachek und Kollegen (Charkiw, 2017): Nach fünf Stunden war ihr Topf 13.5 °C kalt, also 4.5 °C kühler als das Zimmer, und kühlte sich langsam weiter ab. Ihr Topf war schmaler und höher als der der Seite, und sie gossen jede halbe Stunde nach.",
+            "why": "Prüft den Ruhezustand gegen eine Messung: 4.5 °C. Die Nähe ist zum Teil Glück: Den Luftzug massen sie nicht, sie schätzten 1 ± 0.7 m/s. In diesem Bereich ergibt das Modell 3.8 bis 4.8 °C; erlaubt sind darum 16 %."
+          },
+          "water": {
+            "title": "Wasser für einen Tag",
+            "setting": "Luft von 31 °C mit 30 % Feuchtigkeit, Wind von 1 m/s.",
+            "reads": "Rehman und Kollegen (2020): Ein Topf im Topf in Mali braucht in ihrer geprüften Rechnung 1.96 L am Tag.",
+            "why": "Prüft, wie viel verdunstet: 1.77 L. Die Luft ist die Mitte des Bereichs, den die Quelle für einen ihrer Töpfe nennt; ihren Wind nennt sie nicht, 1 m/s ist angenommen. Erlaubt sind 12 %."
+          },
+          "pot": {
+            "title": "Der Topf in der Wüste",
+            "setting": "Luft von 38 °C mit 15 % Feuchtigkeit, Wind von 0.5 m/s.",
+            "reads": "Rehman und Kollegen (2020), Gleichungen 4 und 5 und Tabelle 1: wie viel verdunstet und wie der Topf beschaffen ist. Churchill und Bernstein: wie viel Wärme der Wind einem Zylinder bringt.",
+            "why": "Prüft die Antwort der Seite: 23.1 °C.",
+            "step": "Man sucht die Temperatur, bei der die Wärme des verdunstenden Wassers gleich der Wärme aus Luft und Strahlung ist. Auf einen Quadratmeter gerechnet sind es bei 23.1 °C auf beiden Seiten 137 W."
+          },
+          "litres": {
+            "title": "Wasser in der Wüste",
+            "setting": "Luft von 38 °C mit 15 % Feuchtigkeit, Wind von 0.5 m/s.",
+            "reads": "Rehman und Kollegen (2020), Gleichungen 4 und 5: wie viel verdunstet. Tabelle 1: die Grösse des Topfs.",
+            "why": "Prüft den Weg von der Temperatur zum Wasser: 2.06 L am Tag.",
+            "step": "Bei 23.1 °C verdunsten auf einem Quadratmeter 0.0559 g in der Sekunde. Mal 0.426 m² und 86 400 Sekunden ergibt 2.06 kg, also 2.06 L."
+          },
+          "store": {
+            "title": "Was Ton und Sand speichern",
+            "setting": "Der Topf der Seite, ohne Gemüse.",
+            "reads": "Rehman und Kollegen (2020), Tabelle 1: Radius, Höhe, Dichte und Wärmekapazität jeder Schicht.",
+            "why": "Prüft, wie träge der Topf ist: 86.5 kJ für 1 °C. Davon hängt ab, wie lange das Abkühlen dauert.",
+            "step": "Jede Schicht ist ein Zylinder ohne den nächstinneren. Innerer Topf 6.2 kJ, Sand 41.4 kJ, äusserer Topf 39.0 kJ, zusammen 86.5 kJ."
+          }
+        }
+      },
+      "symbols": {
+        "claycooler_mdot": "Wasser, das in einer Sekunde verdunstet",
+        "claycooler_L": "Wärme, die ein Kilogramm Wasser zum Verdunsten braucht",
+        "claycooler_h": "Wärme, die der Wind auf einen Quadratmeter und für jedes Grad bringt",
+        "claycooler_A": "nasse Oberfläche, 0.43 m²",
+        "claycooler_T": "Temperatur der Luft; in der Strahlung in Kelvin",
+        "claycooler_Tp": "Temperatur des Topfs; in der Strahlung in Kelvin",
+        "claycooler_eps": "wie gut Ton strahlt, 0.775 von höchstens 1",
+        "claycooler_sigma": "Strahlungskonstante, 5.67 · 10⁻⁸",
+        "claycooler_hm": "wie schnell die Luft den Dampf wegträgt",
+        "claycooler_rhos": "Dampf in einem Kubikmeter voller Luft, je nach Temperatur",
+        "claycooler_phi": "Luftfeuchtigkeit als Anteil",
+        "claycooler_Tw": "Temperatur am nassen Thermometer",
+        "claycooler_C": "Wärme, die Töpfe und Sand um 1 °C erwärmt",
+        "claycooler_r": "Dampf auf ein Kilogramm trockene Luft",
+        "claycooler_psat": "höchster Druck, den Dampf bei einer Temperatur haben kann",
+        "claycooler_beta": "um so viel Dampf steigt r, wenn sich die Luft um 1 °C abkühlt: 0.402",
+        "claycooler_rhoi": "Dichte einer Schicht",
+        "claycooler_ci": "Wärme, die ein Kilogramm der Schicht um 1 °C erwärmt",
+        "claycooler_Vi": "Rauminhalt der Schicht"
+      }
+    }
+  }
+}

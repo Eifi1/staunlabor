@@ -17,7 +17,7 @@ measured ripple is no check either: it is a third longer than the model's (the p
 says so, the engine's test holds both).
 
 There is no time loop in the engine: the page draws the browser port
-(``simulate/washboard.ts``), held to this engine by ``engine-cases.json``.
+(``simulate/washboard.ts``), held to this engine by ``simulate/cases``.
 """
 
 from __future__ import annotations

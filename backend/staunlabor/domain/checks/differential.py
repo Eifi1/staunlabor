@@ -8,7 +8,7 @@ of which reach the good one; and the steepest slope with the axle locked,
 against the balance of forces worked by hand (derived).
 
 There is no time loop: the page draws the browser port
-(``simulate/differential.ts``), held to this engine by ``engine-cases.json``.
+(``simulate/differential.ts``), held to this engine by ``simulate/cases``.
 The expected values are the sources' formulas worked by hand, never the
 engine's own functions.
 """

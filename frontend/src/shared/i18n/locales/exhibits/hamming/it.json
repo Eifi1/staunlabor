@@ -1,0 +1,214 @@
+{
+  "experiments": {
+    "hamming": {
+      "at": {
+        "circles": "Su una lavagna ci sono tre cerchi che si sovrappongono e, dentro, sette tessere con 0 o 1. Quattro sono il messaggio, le altre tre bit di controllo: ognuno fa sì che il suo cerchio contenga un numero pari di 1.",
+        "flip": "Qualcuno gira una tessera mentre guardate altrove, come una linea che inverte un bit. I cerchi diventati dispari indicano la tessera, che viene rigirata. Con due tessere girate, i cerchi sbagliano.",
+        "history": "Ai Bell Labs Richard Hamming si irritava per i calcolatori a relè che, di notte e nei fine settimana, abbandonavano il lavoro a ogni errore rilevato. Nel 1950 pubblicò un codice che trova l’errore da sé."
+      },
+      "view_venn": "I sette bit nei tre cerchi di controllo",
+      "view_word": "La parola, inviata, ricevuta e corretta",
+      "view_trick": "Quale posizione sta in quale cerchio, come tabella",
+      "view_line": "Il testo, inviato, ricevuto senza protezione e con Hamming",
+      "view_chart": "La probabilità che quattro bit arrivino giusti, rispetto al rumore",
+      "bit": "Bit in posizione {{position}} ({{role}}): {{bit}}",
+      "venn": {
+        "even": "Cerchio {{check}}: pari",
+        "odd": "Cerchio {{check}}: dispari",
+        "extra": "tutti e otto: {{parity}}",
+        "even_short": "pari",
+        "odd_short": "dispari"
+      },
+      "word": {
+        "sent": "inviata",
+        "received": "ricevuta",
+        "mended": "corretta",
+        "names": "Numero di controllo {{binary}} → posizione {{position}}",
+        "none": "Numero di controllo 000: nessuna posizione",
+        "refused": "Numero di controllo {{binary}}, tutti e otto pari: scartata",
+        "message": "Messaggio {{bits}} {{mark}}",
+        "no_message": "nessun messaggio",
+        "caption": "La parola in una riga, sopra ogni colonna la sua posizione in decimale e in binario: come inviata, come ricevuta (invertito: bordo rosso) e come corretta (l’anello: la posizione reinvertita). Sotto, il numero di controllo e il messaggio letto alle posizioni 3, 5, 6 e 7."
+      },
+      "play": {
+        "title": "Inviare, invertire, correggere",
+        "hint": "Toccate un bit e si inverte, come se la linea lo avesse alterato. I cerchi che diventano dispari danno la posizione, e il ricevitore lo reinverte. Provate con due.",
+        "unflip": "Annulla tutto",
+        "caption": "I tre cerchi di controllo con le sette posizioni: i bit di controllo 1, 2 e 4 (colorati), ciascuno da solo nel suo cerchio, il messaggio da d₁ a d₄ alle posizioni 3, 5, 6 e 7, dove i cerchi si sovrappongono. Bordo rosso: un bit invertito; tratteggiato: un cerchio dispari; l’anello: la posizione che il ricevitore reinverte.",
+        "message": "Messaggio (d₁ d₂ d₃ d₄)",
+        "message_bit": "Bit del messaggio d{{i}}: {{bit}}",
+        "message_hint": "Toccate un bit del messaggio per cambiarlo. Wikipedia calcola con 1011, Hamming con 1100.",
+        "extra": "Inviare un ottavo bit",
+        "extra_hint": "Rende pari tutti e otto. Due bit invertiti vengono allora rilevati, ma non corretti.",
+        "status": {
+          "clean": "Tutti i cerchi pari: il messaggio arriva così com’è stato inviato. Toccate un bit per invertirlo.",
+          "mended": "I cerchi dispari danno {{binary}}, cioè la posizione {{position}}: il ricevitore la reinverte, e il messaggio torna giusto.",
+          "mended_extra": "Tutti i cerchi pari, ma tutti e otto insieme dispari: si è invertito l’ottavo bit stesso. Il messaggio è giusto.",
+          "unseen": "Invertiti: {{flips}}. Eppure tutti i cerchi sono pari: l’errore passa inosservato, e il messaggio arriva sbagliato.",
+          "wrong": "Invertiti: {{flips}}. I cerchi danno {{binary}}, cioè la posizione {{position}}: il ricevitore inverte quella, e dopo {{wrong}} bit sono sbagliati.",
+          "refused": "Invertiti: {{flips}}. I cerchi danno {{binary}}, ma tutti e otto insieme sono pari: un numero pari di errori, almeno due. Il ricevitore non corregge nulla e scarta il blocco."
+        },
+        "flips_tile": "Bit invertiti",
+        "syndrome_tile": "Numero di controllo",
+        "syndrome_note": "binario {{binary}}",
+        "wrong_tile": "Sbagliati dopo la correzione",
+        "rate_tile": "Quota di messaggio"
+      },
+      "line": {
+        "title": "Un testo attraverso una linea rumorosa",
+        "hint": "Scrivete un testo. Attraversa due volte la stessa linea: senza protezione e in blocchi di Hamming. Più rumore inverte più bit; «Nuovo rumore» estrae di nuovo i numeri casuali.",
+        "again": "Nuovo rumore",
+        "sample": "Ciao! Un errore che si tradisce da sé.",
+        "text": "Testo",
+        "text_hint": "Inviato in UTF-8, ogni byte come due blocchi di quattro bit; al massimo {{most}} byte.",
+        "noise": "Rumore: bit invertiti",
+        "noise_hint": "Quanto spesso la linea inverte un bit, ciascuno per conto suo. MacKay calcola con il 10 %.",
+        "rows": {
+          "sent": "inviato",
+          "bare": "senza protezione",
+          "coded": "con Hamming"
+        },
+        "caption": "Il testo, un carattere per casella: come inviato, come arriva senza protezione e come arriva con Hamming (7, 4), corretto. Su fondo rosso: un carattere con byte sbagliati; «�»: byte che non formano alcun carattere; «·»: un carattere di controllo.",
+        "status": "Senza protezione arrivano sbagliati {{bare}} caratteri su {{n}}; con Hamming {{coded}}, e il ricevitore ha corretto {{mended}} blocchi.",
+        "status_empty": "Scrivete un testo per inviarlo.",
+        "bare_flips_tile": "Invertiti senza protezione",
+        "coded_flips_tile": "Invertiti con Hamming",
+        "of_bits": "su {{bits}} bit",
+        "bare_block_tile": "4 bit giusti",
+        "coded_block_tile": "Blocco (7, 4) giusto"
+      },
+      "chart": {
+        "caption": "La probabilità che i quattro bit di un blocco del messaggio arrivino giusti, rispetto al rumore fino al 20 %: senza protezione, in blocchi di Hamming da sette bit e, con l’ottavo bit, giusti o almeno riconosciuti sbagliati (tratteggiata). La linea verticale: il rumore impostato.",
+        "bare": "senza protezione",
+        "coded": "Hamming (7, 4)",
+        "extra": "(8, 4): giusto o rilevato",
+        "axis_noise": "Rumore in %",
+        "axis_right": "giusto in %"
+      },
+      "trick": {
+        "check": "Cerchio {{check}}",
+        "odd": "Cerchio {{check}}: dispari",
+        "named": "Posizione {{position}} = {{binary}}: proprio i suoi cerchi diventano dispari",
+        "none": "Invertite un bit qui sopra: la sua colonna mostra quali cerchi diventano dispari.",
+        "caption": "Una colonna per ogni posizione, una riga per ogni cerchio, il cerchio 4 in alto: 1 dove il cerchio contiene la posizione. Letta dall’alto, ogni colonna è il numero della sua posizione in binario; non ce ne sono due uguali e nessuna è 000. Incorniciata: la posizione che il numero di controllo qui sopra nomina."
+      },
+      "sweet": {
+        "trick": "Il trucco: ogni posizione sta in una scelta diversa di cerchi, proprio quelli degli 1 del suo numero scritto in binario. Se un bit si inverte, diventano dispari esattamente i suoi cerchi, e letti dal cerchio 4 al cerchio 1 scrivono il suo numero. Sette posizioni e «niente invertito» sono otto risposte, e tre controlli con sì o no ne danno esattamente otto.",
+        "numbers": "La posizione 5 è 101: i cerchi 4 e 1 diventano dispari, il cerchio 2 resta pari. La posizione 7 = 111 sta in tutti e tre, la posizione 2 = 010 solo nel cerchio 2."
+      },
+      "model": {
+        "intro": "Un bit vale 0 o 1. Una linea, un disco o un chip di memoria ogni tanto ne inverte uno. Per accorgersene, il mittente aggiunge bit che ripetono soltanto ciò che dicono gli altri.",
+        "parity": "Un solo bit di controllo, la parità, rende pari il numero di 1. Un bit invertito lo rende dispari e si nota; quale fosse, non lo dice. Due bit invertiti si annullano e passano inosservati.",
+        "checks_intro": "Hamming mise tre controlli di questo tipo su gruppi che si sovrappongono, in modo che ognuna delle sette posizioni stia in una scelta diversa di essi:",
+        "checks": "Le posizioni 1, 2 e 4 portano i bit di controllo, le 3, 5, 6 e 7 il messaggio. Il controllo in posizione c rende pari ogni posizione il cui numero in binario ha il bit di c: 1 prende 1, 3, 5, 7; 2 prende 2, 3, 6, 7; 4 prende 4, 5, 6, 7.",
+        "checks_numbers": "Così il messaggio 1011 viaggia come 0110011, il simbolo 12 di Hamming, 1100, come 0111100. Quattro bit portano 16 messaggi; delle 2⁷ = 128 parole di sette bit se ne inviano 16, e 112 non significano nulla.",
+        "syndrome": "Il ricevitore riconta ogni cerchio: il suo controllo dà 1 dove è dispari. Scritti da destra a sinistra, i tre formano un numero binario, il numero di controllo: la posizione del bit invertito, zero se non se n’è invertito nessuno.",
+        "syndrome_numbers": "L’esempio di Hamming stesso: il simbolo 12, 0111100, con l’1 in posizione 5 cambiato in 0. I cerchi 1 e 4 diventano dispari, il cerchio 2 resta pari: 101, cinque. Ogni posizione sta nei cerchi degli 1 del suo numero, quindi un solo bit invertito rende dispari esattamente quelli.",
+        "bound": "k controlli danno 2ᵏ risposte; devono poter nominare ciascuna delle m + k posizioni e «nessuna». Quattro bit di messaggio richiedono quindi tre bit di controllo (8 ≥ 8), e sette bit ne portano quattro: quattro settimi della linea, il 57,1 %, sono messaggio.",
+        "bound_numbers": "Undici bit di messaggio richiedono quattro bit di controllo, il codice (15, 11), 26 bit cinque, il codice (31, 26): più lungo il blocco, minore il costo, ma più probabile che due suoi bit si invertano.",
+        "two": "Se si invertono due bit, nelle posizioni i e j, il numero di controllo è i ⊕ j (bit per bit, senza riporto), una terza posizione, che il ricevitore ora inverte: la parola arriva con tre bit sbagliati, e così per tutte le 21 coppie. Dei 35 modi di invertire tre bit, 7 lasciano pari tutti i cerchi e passano inosservati; di tutti i 127 schemi da uno a sette bit invertiti, 15.",
+        "extra": "L’ottavo bit di Hamming rende pari tutti e otto. Un bit invertito rende dispari l’insieme, e il numero di controllo lo nomina (zero: l’ottavo stesso). Due bit invertiti lasciano pari l’insieme, ma il numero di controllo diverso da zero: il ricevitore sa che ci sono bit sbagliati e non ne corregge nessuno.",
+        "extra_numbers": "Così tutte le 28 coppie fra gli otto bit vengono rilevate, nessuna corretta. In cambio, quattro bit ne occupano ora otto, mezza linea.",
+        "chance": "Su una linea che inverte ogni bit con la probabilità p, indipendentemente dagli altri, un blocco di sette bit arriva giusto se non se ne inverte nessuno o uno solo; quattro bit senza protezione solo se non se ne inverte nessuno.",
+        "chance_numbers": "Al 2 %, come nella pagina, quattro bit senza protezione arrivano giusti 92,2 volte su cento, i sette di Hamming 99,2. Al 10 % di MacKay sono 65,6 contro 85,0, e il 6,69 % dei bit del messaggio arriva sbagliato (MacKay: «about 7%»). A qualunque rumore sotto la metà, i sette fanno meglio dei quattro.",
+        "cousins_intro": "I numeri che si digitano portano un controllo dello stesso tipo, che trova un errore ma non dove sia, come un solo bit di parità.",
+        "isbn": "Le tredici cifre di un ISBN-13, pesate alternatamente con 1 e 3, danno per somma un multiplo di dieci.",
+        "isbn_numbers": "Per 978-0-306-40615-? la somma pesata è {{sum}}, la cifra di controllo {{digit}}. Ogni singola cifra sbagliata si nota, ma lo scambio del 6 e dell’1 no: anche 978-0-306-40165 ha la cifra di controllo {{swapped}}.",
+        "iban": "Un IBAN, con i primi quattro caratteri spostati in fondo e ogni lettera scritta da 10 a 35 (A = 10), è un lungo numero che, diviso per 97, dà resto 1.",
+        "iban_numbers": "Il GB82 WEST 1234 5698 7654 32 di Wikipedia dà resto {{iban}}; con le ultime due cifre scambiate, {{swapped}}: notato. Dove sia l’errore, il controllo non lo dice."
+      },
+      "computed": {
+        "system": "Qui non si integra nulla: la pagina tiene dei bit e li conta. Il ricevitore conta ogni cerchio con numeri interi; le probabilità passano in rassegna ciascuno dei 2⁷ = 128 schemi di bit invertiti (2⁸ = 256 con l’ottavo), ognuno con la sua probabilità:",
+        "sum": "La probabilità di un esito (giusto, scartato o sbagliato) è la somma sugli schemi dopo i quali il ricevitore lo consegna. Il codice è lineare: ciò che il ricevitore fa di uno schema non dipende dal messaggio.",
+        "line": "La linea: Mulberry32 estrae un numero fra 0 e 1 per ogni bit inviato, e il bit si inverte dove è minore di p. Entrambi gli invii prendono i loro bit dalle stesse estrazioni; il testo va in UTF-8, ogni byte come due blocchi di quattro bit.",
+        "left_out": "Restano fuori gli errori che arrivano a raffiche, i bit persi anziché invertiti, i codici che correggono due o più errori e un ricevitore che richiede il blocco."
+      },
+      "symbols": {
+        "c": "bit di controllo (parità)",
+        "di": "bit i del messaggio",
+        "xor": "o esclusivo: 1 ⊕ 1 = 0",
+        "pc": "bit di controllo in posizione c = 1, 2, 4",
+        "d14": "i quattro bit del messaggio, alle posizioni 3, 5, 6, 7",
+        "ri": "bit ricevuto in posizione i",
+        "zc": "controllo c: 1 dove il suo cerchio è dispari",
+        "s": "numero di controllo: la posizione del bit invertito",
+        "and": "e bit per bit",
+        "k": "numero di bit di controllo",
+        "m": "numero di bit del messaggio",
+        "p8": "ottavo bit: la parità di tutti e sette",
+        "p": "probabilità che la linea inverta un bit",
+        "P": "probabilità che un blocco di sette bit arrivi giusto",
+        "P0": "probabilità che quattro bit senza protezione arrivino giusti",
+        "r": "numero di bit invertiti nel blocco",
+        "binom": "modi di scegliere r bit su 7",
+        "xi": "cifra i dell’ISBN",
+        "mod": "resto della divisione",
+        "N": "l’IBAN riordinato come numero",
+        "A": "gli schemi dopo i quali si ha un esito",
+        "e": "uno schema di bit invertiti",
+        "w": "numero di bit invertiti nello schema",
+        "n": "bit per blocco: 7 o 8"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hamming": {
+          "hamming_1950": {
+            "title": "L’esempio di Hamming: posizione 5",
+            "setting": "Messaggio 1100 (il simbolo 12 di Hamming), posizione 5 invertita.",
+            "reads": "Hamming prende il simbolo 0 1 1 1 1 0 0, di valore decimale 12, e cambia l’1 in quinta posizione in 0. I suoi tre controlli di parità su 1, 3, 5, 7; 2, 3, 6, 7 e 4, 5, 6, 7, scritti da destra a sinistra, danno 101, il numero 5: l’errore è in quinta posizione.",
+            "why": "Verifica come la pagina forma il numero di controllo. A mano: il controllo 1 fallisce, il 2 regge, il 3 fallisce: 101 = 5."
+          },
+          "tables": {
+            "title": "Le tabelle di Hamming: 16 simboli su 16",
+            "setting": "Messaggio 1011, con l’ottavo bit.",
+            "reads": "La tabella III di Hamming scrive tutti i sedici simboli di sette posizioni, la tabella IV l’ottava colonna, che rende pari tutti e otto. Wikipedia invia 1011 come 0110011.",
+            "why": "Verifica come la pagina impacchetta un messaggio: ognuno dei 16 simboli ha tutti gli otto bit come nelle tabelle di Hamming."
+          },
+          "two_flips": {
+            "title": "Due errori: tre bit sbagliati",
+            "setting": "Messaggio 1011, posizioni 4 e 5 invertite.",
+            "reads": "Con il decodificatore migliore, ogni schema di due bit invertiti porta a una parola con tre errori (MacKay). Wikipedia inverte i bit 4 e 5: un solo cerchio diventa dispari, e gli errori non si possono riparare.",
+            "why": "Verifica che cosa fa il ricevitore della pagina con due errori: per tutte le 21 coppie delle sette posizioni la parola arriva con tre bit sbagliati."
+          },
+          "eighth_bit": {
+            "title": "Con l’ottavo bit: 28 coppie su 28 rilevate",
+            "setting": "Messaggio 1011 con l’ottavo bit, posizioni 4 e 5 invertite.",
+            "reads": "Hamming aggiunge una posizione che rende pari tutte le precedenti. Con due errori quest’ultimo controllo regge, e il numero di controllo segnala un errore qualsiasi. Wikipedia: un errore singolo viene rilevato e corretto, uno doppio solo rilevato.",
+            "why": "Verifica che il ricevitore della pagina rilevi ognuna delle 28 coppie fra le otto posizioni e non ne corregga nessuna."
+          },
+          "block_error": {
+            "title": "L’errore di blocco di MacKay al 10 %: 0,150",
+            "setting": "Rumore del 10 %.",
+            "reads": "Si ha un errore di blocco ogni volta che il rumore inverte più di un bit di un blocco di sette; la sua probabilità è la somma delle probabilità di 2, 3, 4, 5, 6 o 7 errori nel blocco (MacKay).",
+            "why": "Verifica le probabilità della pagina. A mano: 1 − 0,9⁷ − 7 · 0,1 · 0,9⁶ = 0,1497; la pagina conta per questo tutti i 128 schemi uno per uno."
+          },
+          "seven_percent": {
+            "title": "L’«about 7%» di MacKay: 6,69 %",
+            "setting": "Rumore del 10 %.",
+            "reads": "MacKay invia 10 000 bit con Hamming (7, 4) su una linea che ne inverte il 10 %: circa il 7 % dei bit decodificati è sbagliato.",
+            "why": "Verifica la quota di bit sbagliati del messaggio che la pagina calcola da tutti gli schemi: 6,69 %. Il numero di MacKay è misurato su un’immagine e arrotondato; è ammesso mezzo punto percentuale."
+          }
+        }
+      },
+      "symbols": {
+        "hamming_zc": "controllo c: 1 dove il suo cerchio è dispari",
+        "hamming_ri": "bit ricevuto in posizione i",
+        "hamming_s": "numero di controllo",
+        "hamming_x": "la parola inviata, posizioni da 1 a 8",
+        "hamming_pc": "bit di controllo in posizione c",
+        "hamming_di": "bit i del messaggio",
+        "hamming_p8": "ottavo bit: la parità di tutti e sette",
+        "hamming_ij": "le due posizioni invertite",
+        "hamming_xhat": "la parola dopo la correzione",
+        "hamming_ei": "la parola con un solo 1, in posizione i",
+        "hamming_pB": "probabilità di un errore di blocco",
+        "hamming_f": "probabilità che la linea inverta un bit",
+        "hamming_r": "numero di bit invertiti nel blocco",
+        "hamming_pb": "probabilità che un bit del messaggio arrivi sbagliato",
+        "hamming_e": "uno schema di bit invertiti",
+        "hamming_wd": "bit sbagliati del messaggio dopo aver corretto e"
+      }
+    }
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "wander": {
+      "at": {
+        "walker": "Egy sétáló áll a háza kapujában. Minden kereszteződésnél véletlenszerűen választ irányt, mindegyiket ugyanakkora eséllyel, és megy egy háztömbnyit. Nem emlékszik, hol járt már.",
+        "three": "Három ilyen sétáló: az egyik egy hosszú utcán, előre vagy hátra; a másik egy város utcahálózatában, négy irányba; a harmadik egy madár egy térbeli rácsban, hat irányba, fel és le is.",
+        "home": "Hazaérnek-e? Hagyja őket menni, vagy küldjön el egyszerre ezret."
+      },
+      "view": {
+        "line": "A sétáló az utcán: felül az utca, közepén a ház, rajta a sétáló; alatta az útja, lépésről lépésre lefelé, egy ponttal ott, ahol ismét otthon volt",
+        "grid": "A sétáló a városban, felülről: az utcák, középen a ház, az eddigi útja és hogy hol áll",
+        "space": "A madár a térben: a rács egy kockája perspektívában a közepén lévő fészek körül, az eddigi útja és hogy hol repül"
+      },
+      "play": {
+        "title": "Három sétáló",
+        "hint": "Mindhárman ugyanannyit lépnek, ugyanazokkal a véletlen számokkal, de mindegyik a maga módján olvassa őket: 2, 4 vagy 6 irány egyikeként. Az „Új út” a következő kezdőértéket veszi; a sétálók (összesen {{walkers}}) ettől és a következő kezdőértékektől indulnak. Ugyanaz a kezdőérték mindig ugyanazt az utat adja. Vázlatos.",
+        "walk": "Indulás",
+        "end": "A végére",
+        "new": "Új út",
+        "crowd": "{{walkers}} sétáló",
+        "steps": "Lépések",
+        "line": "Az utcán",
+        "grid": "A városban",
+        "space": "A térben",
+        "home": "Távolság otthonról: {{distance}} háztömb; először ismét otthon {{first}} lépés után.",
+        "out": "Távolság otthonról: {{distance}} háztömb; még nem ért haza."
+      },
+      "figures": {
+        "title": "{{steps}} lépés után",
+        "step": "Mutatott lépés",
+        "now_line": "Otthon az N. lépésnél, utca (%)",
+        "now_grid": "Otthon az N. lépésnél, város (%)",
+        "now_space": "Otthon az N. lépésnél, tér (%)",
+        "typical": "Négyzetes közepes távolság √N (háztömb)"
+      },
+      "crowd": {
+        "title": "{{walkers}} sétáló: ki volt ismét otthon, és milyen messze végeznek (a négyzetes átlag gyöke)",
+        "home_line": "Ismét otthon, utca (%)",
+        "home_grid": "Ismét otthon, város (%)",
+        "home_space": "Ismét otthon, tér (%)",
+        "rms_line": "Távolság, utca (háztömb)",
+        "rms_grid": "Távolság, város (háztömb)",
+        "rms_space": "Távolság, tér (háztömb)"
+      },
+      "chance": {
+        "title": "Ki ér haza?",
+        "hint": "Annak valószínűsége, hogy valaki az N. lépésig legalább egyszer ismét otthon volt, pontosan kiszámítva a három sétálóra; szaggatottan a sétálók (összesen {{walkers}}) aránya, amint elindultak. A vízszintes vonalak: ahová a görbék hosszú távon tartanak. Függőleges szaggatott vonal: a beállított lépések.",
+        "value": "Ismét otthon (%)",
+        "steps": "Lépések N",
+        "certain": "biztos",
+        "crowd_line": "Utca, a sétálók",
+        "crowd_grid": "Város, a sétálók",
+        "crowd_space": "Tér, a sétálók",
+        "sum": "Lépések száma: {{steps}}. Eddig az utcai sétálók {{line}} %-a, a városiak {{grid}} %-a és a térbeliek {{space}} %-a volt ismét otthon. Hosszú távon az utcán és a városban mindenki, a térben csak {{limit}} %."
+      },
+      "model": {
+        "intro": "Minden lépés egy háztömbnyit visz 2d irány egyikébe, mindegyikbe 1/(2d) valószínűséggel: kettő az utcán, négy a városban, hat a térben. Ahhoz, hogy n lépés után otthon álljon, a sétálónak minden tengely mentén ugyanannyi háztömböt kell visszamennie, mint előre; n tehát páros.",
+        "line": "Az utcán 2n lépés után akkor van otthon, ha n lépés előre, n pedig hátra vitt.",
+        "line_reads": "Annak valószínűsége, hogy 2n lépés után otthon áll az utcán: a 4ⁿ út közül C(2n, n). 2 lépés után a fele, 10 lépés után 1024-ből 252, 24,6 %; sok lépésre közel 1/√(πn).",
+        "grid": "A városban, 45°-kal elforgatva nézve, minden lépés egyszerre két ferde tengely mentén viszi egy háztömbnyit: két független út egyeneseken, és akkor van otthon, ha mindkettő az.",
+        "grid_reads": "Az utcai valószínűség négyzete: 10 lépés után 6,06 %; sok lépésre közel 1/(πn).",
+        "space": "A térben a 2n lépés megoszlik a három tengely között: j előre és j hátra az elsőn, k és k a másodikon, a többi a harmadikon (Durrett).",
+        "space_reads": "A hazavezető utak, mindegyik egyszer számolva, osztva mind a 6²ⁿ úttal: 10 lépés után 1,94 %.",
+        "renewal": "Aki az n. lépésnél otthon áll, az valamely k. lépésnél ért haza először, és n − k lépéssel később ismét otthon állt. Így az otthonlét valószínűsége az első hazatérés szerint bomlik fel (Novak hurokfelbontása), és az első hazatérések egymás után adódnak.",
+        "renewal_reads": "f(k): annak valószínűsége, hogy a k. lépésnél ér haza először; F(N), ezek összege: annak valószínűsége, hogy az N. lépésig ismét otthon volt. 2 lépés után ez az utcán egy fél, a városban egy negyed, a térben egy hatod: az azonnal visszavezető lépés.",
+        "visits": "Minden hazatérés új kezdet: aki hazaér, az ugyanazzal a p valószínűséggel ér haza újra. Az otthoni látogatások tehát úgy számlálódnak, mint a pénzfeldobások az első hibáig, és átlaguk, az otthonlét összes valószínűségének összege, meghatározza p-t (Durrett).",
+        "visits_reads": "U: átlagosan hányszor van a sétáló otthon, az indulást is beleszámítva. Ha U végtelen, akkor p = 1: biztosan hazaér.",
+        "polya": "Az utcán és a városban U végtelen: a sétáló biztosan hazaér (Pólya, 1921). A térben U véges, 1,516: a madár 1 − 1/1,516 = 34,05 % valószínűséggel ér haza, és 65,95 % valószínűséggel végleg elvész.",
+        "distance": "És milyen messzire jut? Minden lépés egy háztömbnyi egy olyan irányba, amelynek semmi köze az előzőekhez, így a távolságok négyzetei összeadódnak: N lépés után a négyzetes átlag N, bármely dimenzióban.",
+        "distance_reads": "A távolság négyzetes átlagának gyöke N lépés után: 1000 lépés után 31,6 háztömb, 4000 után kétszer olyan messze.",
+        "history": "Pólya, úgy mondják, egy Zürich melletti parkban jutott a kérdéshez, ahol sétái során újra meg újra ugyanazzal a fiatal párral találkozott. Kakutani tréfát csinált a válaszból: „A részeg ember előbb-utóbb hazatalál, a részeg madár viszont talán örökre eltéved.” (Mindkettő Durrett tankönyvéből.)"
+      },
+      "symbols": {
+        "n": "a lépések fele: összesen 2n lépés",
+        "q1": "annak valószínűsége, hogy 2n lépés után otthon áll az utcán",
+        "q2": "annak valószínűsége, hogy 2n lépés után otthon áll a városban",
+        "q3": "annak valószínűsége, hogy 2n lépés után otthon áll a térben",
+        "jk": "lépések előre (és ugyanannyi hátra) az első és a második tengely mentén",
+        "q": "annak valószínűsége, hogy n lépés után otthon áll",
+        "f": "annak valószínűsége, hogy a k. lépésnél ér haza először",
+        "F": "annak valószínűsége, hogy az N. lépésig legalább egyszer ismét otthon volt",
+        "N": "lépések",
+        "U": "átlagosan hányszor van a sétáló otthon, az indulást is beleszámítva",
+        "p": "annak valószínűsége, hogy valaha hazaér",
+        "X": "a sétáló helye N lépés után, otthonról nézve",
+        "blocks": "háztömb",
+        "qd": "annak valószínűsége, hogy 2n lépés után otthon áll d dimenzióban"
+      },
+      "computed": {
+        "system": "Itt semmi sem mozog differenciálegyenlet szerint. A sétálókat egy kezdőértékes véletlengenerátor sorsolja; a valószínűségeket pontosan számoljuk.",
+        "draw_reads": "Az i. lépés a generátor i. számát veszi, és a 2d irány egyikeként olvassa: a ⌊k/2⌋ tengely mentén, páros k-nál előre, páratlannál hátra. A három sétáló ugyanazokat a számokat olvassa, mindegyik a maga módján.",
+        "ui": "a véletlengenerátor i. száma, 0-tól 1 alattig",
+        "d": "dimenziók: 1 az utcán, 2 a városban, 3 a térben",
+        "k": "a kisorsolt irány, 0 és 2d − 1 között",
+        "exact": "Az otthonlét valószínűségeit minden lépésre 4000-ig nagy számok nélkül számoljuk: az utcán mindegyiket az előzőből, (2n − 1)/(2n) szorzóval; a városban ennek négyzeteként; a térben az a(n) számokkal, amelyek megadják, hányféleképpen oszlanak meg a lépések a tengelyek között:",
+        "recursion_reads": "a(n) = Σ C(n, j)²·C(2j, j), 1, 3, 15, 93, …, egy előrehaladó rekurzióval, amely nem veszít jegyeket; az oldal a(n)/9ⁿ értékét tárolja.",
+        "a": "ahányféleképpen egy térbeli hazavezető út 2n lépése megoszlik a tengelyek között, osztva C(2n, n) értékével",
+        "n": "a lépések fele",
+        "first": "Az első hazatérések a felbontásból adódnak lépésről lépésre, és annak valószínűsége, hogy az N. lépésig ismét otthon volt, ezek összege. Csak összeadás, kivonás, szorzás és osztás, az Ön böngészőjében ugyanabban a sorrendben, mint az oldal motorjában, így mindkettő az utolsó jegyig ugyanazokat a számokat adja.",
+        "tail": "Annak valószínűsége, hogy a térben valaha hazaér: U pontosan összegezve az első 100 000 lépésre, a maradék a főtagjával, majd 1 − 1/U. Nyolc jegyre egyezik Watson értékével.",
+        "random": "A sétálók egy kezdőértékes véletlengenerátorból jönnek (Mulberry32, 32 bites egész számokon); a tömeg j. sétálója a kezdőérték plusz j értékből, így a mutatott sétáló a tömeg első tagja. Ugyanaz a kezdőérték ugyanazt az utat adja az Ön böngészőjében, az oldal motorjában és a tesztjeiben.",
+        "check": "Az oldal tesztjei egész számokban számolják meg a hazavezető utakat, a felbontást is egész számokban oldják meg, és ehhez a számláláshoz mérik a pontos valószínűségeket; a sétálókat a generátorhoz mérik. A számítás az Ön böngészőjében történik, ugyanazokkal a képletekkel, mint az oldal motorjában.",
+        "left_out": "Kimarad: a sétáló, aki emlékszik, hol járt, előnyben részesít egy irányt vagy megáll; az utcák, amelyek véget érnek vagy nem derékszögűek; az idő, amennyi egy lépéshez kell. Egy utat legfeljebb 4000 lépésig követünk: a városban addig több mint negyedük nem ér haza, bár végül mindenki hazaér."
+      },
+      "sweet": {
+        "places": "A trükk: n lépés után a sétáló jellemzően √n háztömbnyire van otthonról, bármely dimenzióban. Az utcán így mintegy √n hely közül egyen áll, a városban mintegy n, a térben mintegy n^(3/2) közül. Ezért annak valószínűsége, hogy éppen otthon áll, úgy csökken, mint 1/√n, 1/n és 1/n^(3/2).",
+        "local_reads": "Sok lépésre annak valószínűsége, hogy 2n lépés után otthon áll d dimenzióban; d = 1 és 2 esetén ez 1/√(πn) és 1/(πn). 4000 lépés után mindhárom ezredre egyezik vele.",
+        "sum": "Ha ezeket a valószínűségeket összeadjuk, megkapjuk, átlagosan hányszor van otthon. Az utcán az összeg vég nélkül nő, mint √N: 1000 lépés alatt 25 alkalommal, 4000 alatt 50 alkalommal. A városban is nő, de csak a logaritmus szerint: 3,0 és 3,5 alkalommal. A térben megáll: 1,516 alkalommal, az indulást is beleszámítva, akármeddig repül is a madár.",
+        "chart_hint": "Átlagosan hányszor van otthon, az indulást is beleszámítva, a lépések függvényében, mindkét tengely logaritmikus. Szaggatott vonal: a madár értéke, 1,516.",
+        "visits": "Alkalom otthon",
+        "fresh": "És minden hazatérés új kezdet. Aki átlagosan végtelen sokszor van otthon, az biztosan hazaér. A madár átlagosan 0,516 alkalommal ér haza, az indulást nem számítva; ez csak úgy lehetséges, ha egyáltalán csak 34 % valószínűséggel ér haza, mert 1/(1 − 0,3405) = 1,516. Háromból két madár soha nem ér haza."
+      }
+    },
+    "checks": {
+      "cases": {
+        "wander": {
+          "line": {
+            "title": "Otthon tíz lépés után az utcán",
+            "setting": "Tíz lépés az utcán.",
+            "reads": "Az n lépéses 2ⁿ út közül annyi végződik k háztömbnyire otthonról, ahányféleképpen kiválasztható az (n + k)/2 előre tett lépésük: otthon, k = 0, tíz lépés után 1024-ből 252.",
+            "why": "Az utcai otthonlét valószínűségét ellenőrzi: 24,609375 %, kézzel és az oldalon is az utolsó jegyig. Egy út, amely helyben is maradhatna, gyakrabban lenne otthon.",
+            "step": "Öt lépés előre és öt hátra, tetszőleges sorrendben: 2¹⁰ = 1024 közül C(10, 5) = 252 mód."
+          },
+          "grid": {
+            "title": "Otthon tíz lépés után a városban",
+            "setting": "Tíz lépés a városban.",
+            "reads": "Durrett megszámolja a városban a 2n lépéses hazavezető utakat: m fel és m le, n − m balra és n − m jobbra, m szerint összegezve; az összeg az utcai valószínűség négyzete.",
+            "why": "A várost az utcához méri: tíz lépés után 6,0562 %, 1 048 576 útból 63 504, az oldalon is ugyanannyi az utolsó jegyig. Az oldal a négyzetet veszi; az ellenőrzés egyenként számolja a módokat.",
+            "step": "n = 5 esetén 10!/(m!·m!·(5 − m)!·(5 − m)!) összege m szerint 63 504; osztva 4¹⁰ = 1 048 576 úttal."
+          },
+          "space": {
+            "title": "Annak valószínűsége, hogy a térben valaha hazaér",
+            "setting": "A madár a térben, örökké úton.",
+            "reads": "Pólya állandója három dimenzióban: p(3) = 1 − 1/u(3) = 0,3405373295…, ahol u(3) = 1,5163860592… Watson integráljából, négy gammafüggvény szorzataként felírva.",
+            "why": "Az oldal határértékét ellenőrzi, amely 100 000 lépés pontos összegéből és a maradék főtagjából adódik: 0,34053733, 7 milliárdod eltéréssel. Megengedett: 10⁻⁷, amennyit a főtag tévedhet.",
+            "step": "u(3) az, hogy a madár átlagosan hányszor van otthon, az indulást is beleszámítva (Durrett EV = 1/(1 − P(τ₁ < ∞)) képlete). Az oldal 100 000 lépésre pontosan összegzi az otthonlét valószínűségeit, és a maradékot 2·(3/(4π))^(3/2)·2/√(M + ½) alakban adja hozzá, ami a főtag összege n = M + 1-től."
+          },
+          "town": {
+            "title": "Ismét otthon az ezredik lépésig a városban",
+            "setting": "1000 lépés a városban.",
+            "reads": "Novak minden hazavezető utat az első hazatérésre és az utána következő hazavezető útra bont: ℓₙ = Σ rₖ·ℓₙ₋ₖ, osztva mind a (2d)ⁿ úttal. A hazavezető utak Durrett-éi.",
+            "why": "Az első hazatéréseket és összegüket ellenőrzi: a városi sétálók 67,82 %-a volt ismét otthon az 1000. lépésig, kézzel, egész számokban kilenc jegyre ugyanannyi. Egy kétszer számolt hazavezető út messze fölé vinné.",
+            "step": "Az ellenőrzés egész számokban számolja meg 1000-ig minden páros hosszra a hazavezető utakat, a felbontást az első hazatérésekre (rₙ) szintén egész számokban oldja meg, és csak a végén oszt 4ⁿ-nel. Az oldal lebegőpontosan számol, lépésről lépésre."
+          },
+          "walkers": {
+            "title": "Ezer madár a térben",
+            "setting": "1000 madár, egyenként 1000 lépés, 1921-től 2920-ig terjedő kezdőértékekkel.",
+            "reads": "Minden madár 1000 lépésen belül hazaér vagy nem, F = 33,15 % pontos valószínűséggel; W madár aránya √(F(1 − F)/W) standard hibával szóródik körülötte.",
+            "why": "Együtt ellenőrzi a generátort, a hat irányt és az első hazatéréseket: az 1000 madárból 370 ér haza, 11,6 %-kal a pontos 33,15 % fölött. Megengedett: három standard hiba, 13,5 %.",
+            "step": "A pontos valószínűség: a térbeli hazavezető utak Novak keveréseiként számolva, egy utcai és egy városi hazavezető útból, az első hazatérések egész számokban leválasztva. W = 1000 arányának standard hibája √(F(1 − F)/W) = 1,5 százalékpont."
+          },
+          "distance": {
+            "title": "Milyen messze ezer lépés után a városban",
+            "setting": "1000 sétáló a városban, egyenként 1000 lépés, 1921-től 2920-ig terjedő kezdőértékekkel.",
+            "reads": "A távolság négyzetes átlaga minden lépéssel eggyel nő: E(Sₙ²) = n, a négyzetes átlag gyöke pedig √n, itt √1000 = 31,62 háztömb.",
+            "why": "Ellenőrzi, hogy a lépések függetlenek és egy háztömb hosszúak: az 1000 sétáló négyzetes közepes távolsága a végén 31,94 háztömb, 0,99 %-kal √1000 fölött. Megengedett: három standard hiba, 4,7 %.",
+            "step": "d dimenzióban a távolság négyzete N lépés után √((2/d)·N·(N − 1)) értékkel szóródik N átlaga körül; W sétáló átlaga ennek √W-ed részével, a gyöke pedig ennek az aránynak a felével: W = 1000 esetén 1,6 %."
+          }
+        }
+      },
+      "symbols": {
+        "wander_S": "hely az utcán n lépés után, háztömbben otthonról",
+        "wander_n": "lépések",
+        "wander_k": "háztömb otthonról",
+        "wander_q1": "annak valószínűsége, hogy az utcán otthon áll",
+        "wander_rho": "annak valószínűsége, hogy 2n lépés után otthon áll a városban, illetve az utcán",
+        "wander_m": "lépések felfelé, és ugyanannyi lefelé",
+        "wander_p3": "annak valószínűsége, hogy a térben valaha hazaér",
+        "wander_u3": "átlagosan hányszor van otthon a térben, az indulást is beleszámítva",
+        "wander_gamma": "gammafüggvény",
+        "wander_loops": "n lépéses utak, amelyek otthon végződnek",
+        "wander_first_loops": "k lépéses utak, amelyek először végződnek ismét otthon",
+        "wander_F": "annak valószínűsége, hogy az N. lépésig ismét otthon volt",
+        "wander_N": "lépések",
+        "wander_d": "dimenziók",
+        "wander_share": "az N. lépésig ismét otthon lévő sétálók aránya",
+        "wander_home": "az N. lépésig ismét otthon lévő sétálók",
+        "wander_walkers": "sétálók",
+        "wander_error": "az arány standard hibája",
+        "wander_X": "hely N lépés után, otthonról nézve, háztömbben",
+        "wander_scatter": "a távolság négyzetének szórása N lépés után"
+      }
+    }
+  }
+}

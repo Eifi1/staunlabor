@@ -1,0 +1,187 @@
+{
+  "experiments": {
+    "conway": {
+      "at": {
+        "field": "Un champ de 112 × 56 cellules, chacune vivante ou morte. À chaque coup, chaque cellule compte ses huit voisines : avec deux ou trois vivantes, elle survit ; avec moins ou plus, elle meurt ; une cellule morte qui a exactement trois voisines vivantes naît. Toutes les cellules changent en même temps.",
+        "play": "Touchez des cellules pour les faire vivre ou les effacer, choisissez un motif ou une soupe au hasard et laissez défiler les générations : une à une, cent d’un coup ou sans arrêt.",
+        "conway": "John Horton Conway a inventé le jeu en 1970 ; Martin Gardner l’a présenté en octobre de la même année dans sa rubrique du Scientific American."
+      },
+      "view_field": "Le champ de cellules",
+      "view_chart": "Cellules vivantes au fil des générations",
+      "view_trick": "Cellules vivantes du R-pentomino et du canon à planeurs sur 1200 générations",
+      "view_glider": "Le planeur aux générations 0 à 4",
+      "patterns": {
+        "glider": "Planeur",
+        "pulsar": "Germe du pulsar",
+        "rpentomino": "R-pentomino",
+        "pi": "Heptomino pi",
+        "diehard": "Diehard",
+        "gun": "Canon à planeurs",
+        "soup": "Soupe au hasard",
+        "empty": "Champ vide",
+        "drawn": "Votre dessin"
+      },
+      "worlds": {
+        "plane": "Plan ouvert",
+        "torus": "Tore"
+      },
+      "play": {
+        "title": "Cellules, quatre règles, générations",
+        "hint": "Un toucher fait vivre une cellule ou l’efface ; à la souris, on peut aussi dessiner en glissant. Laissez tourner, avancez d’une génération ou de cent d’un coup.",
+        "pattern": "Motif",
+        "world": "Bords",
+        "speeds": {
+          "slow": "Lent",
+          "medium": "Moyen",
+          "fast": "Rapide"
+        },
+        "density": "Densité de la soupe",
+        "density_hint": "La part des cellules vivantes au départ. Cornu et Hilhorst ont trouvé la même densité finale de 15 à 75 %.",
+        "step": "Une génération de plus",
+        "hundred": "Cent générations de plus",
+        "new": "Nouvelle soupe",
+        "again": "Depuis le début",
+        "caption": "Le champ, 112 × 56 cellules : sur le plan ouvert, une fenêtre sur lui ; sur le tore, tout entier, ses bords réunis.",
+        "generation": "Génération",
+        "cells": "Cellules vivantes",
+        "peak": "Maximum jusqu’ici",
+        "peak_note": "à la génération {{g}}",
+        "density_tile": "Densité",
+        "density_note": "Cornu et Hilhorst : {{rho}} %",
+        "status": {
+          "empty": "Le champ est vide : touchez des cellules pour les faire vivre ou choisissez un motif.",
+          "start": "Génération 0 : {{n}} cellules vivantes.",
+          "changing": "Génération {{g}} : {{n}} cellules vivantes, encore en mouvement.",
+          "dies": "À la génération {{at}}, la dernière cellule est morte.",
+          "still": "Depuis la génération {{at}}, le motif est immobile : une nature morte de {{n}} cellules.",
+          "oscillates": "Depuis la génération {{at}}, le motif revient toutes les {{p}} générations : un oscillateur de {{n}} cellules.",
+          "moves": "Le motif se reconstruit décalé toutes les {{p}} générations et voyage ainsi à {{v}} : un vaisseau.",
+          "settles_one": "Depuis la génération {{at}}, le nombre de cellules reste à {{n}} : il reste des natures mortes, des clignotants et des planeurs qui s’éloignent. Un planeur encore en route vers le reste pourrait le changer.",
+          "settles": "Depuis la génération {{at}}, le nombre de cellules revient toutes les {{p}} générations : il reste des natures mortes, des oscillateurs et des planeurs qui s’éloignent. Un planeur encore en route vers le reste pourrait le changer.",
+          "grows": "Il grandit : toutes les {{p}} générations, {{k}} cellules de plus, sans fin.",
+          "capped_generations": "La page calcule au plus {{max}} générations.",
+          "capped_cells": "Au-delà de {{max}} cellules vivantes, la page s’arrête ici."
+        }
+      },
+      "chart": {
+        "caption": "Cellules vivantes au fil des générations ; en tirets, depuis quand le motif ou son nombre se répète.",
+        "axis_generation": "génération",
+        "axis_cells": "cellules vivantes"
+      },
+      "trick": {
+        "caption": "Cellules vivantes sur le plan ouvert : le R-pentomino, apaisé à 116 dès la génération 1103 (en tirets), et le canon à planeurs, cinq cellules de plus toutes les 30 générations.",
+        "axis_generation": "génération",
+        "axis_cells": "cellules vivantes",
+        "pentomino": "R-pentomino",
+        "gun": "Canon à planeurs",
+        "glider": "Le planeur, générations 0 à 4 : après deux, reflété ; après quatre, de nouveau lui-même, une cellule plus bas et à droite (en gris, le coin d’où il est parti)."
+      },
+      "sweet": {
+        "trick": "Chaque cellule ne voit que ses huit voisines, et pourtant une forme peut se reconstruire elle-même une cellule plus loin : quatre générations après le départ, le planeur est de nouveau les mêmes cinq cellules, décalé d’une cellule en diagonale. C’est du mouvement fait de rien d’autre que de comptage, le quart de ce qui peut aller le plus vite.",
+        "numbers": "De telles pièces, le reste découle. Les cinq cellules du R-pentomino montent à 319 à la génération 821 et s’apaisent après 1103 générations à 116, six planeurs s’envolant. Le canon à planeurs en lâche un toutes les 30 générations, cinq cellules de plus chaque fois, et grandit sans fin. Les planeurs peuvent porter des signaux, canons et blocs servir d’interrupteurs et de mémoire : ainsi le jeu peut calculer tout ce que calcule un ordinateur, et savoir si un motif s’apaisera un jour ne se prédit pas en général."
+      },
+      "model": {
+        "intro": "Chaque cellule est vivante (1) ou morte (0), et chaque génération découle de la précédente par une seule règle, appliquée à toutes les cellules à la fois.",
+        "rule": "Une cellule vit à la génération suivante si exactement trois de ses huit voisines vivent maintenant, ou si elle vit elle-même et que deux d’entre elles vivent : la règle B3/S23, naître avec trois, survivre avec deux ou trois.",
+        "rule_numbers": "Gardner : toutes les naissances et les morts ont lieu en même temps, chaque cellule comptant ses voisines telles qu’elles étaient avant le pas. Une cellule seule et toute paire meurent aussitôt ; trois en ligne tournent autour de celle du milieu, le clignotant.",
+        "light": "Une cellule ne voit que ses voisines, donc tout se propage d’au plus une cellule par génération, dans toutes les directions : Conway l’a appelé la vitesse de la lumière, c. Un motif qui se reconstruit d cellules plus loin toutes les p générations voyage à v = d/p · c.",
+        "light_numbers": "Le planeur : d = 1 cellule en diagonale, p = 4, donc c/4, « le quart de la vitesse de la lumière » de Gardner ; il file vers le bas et à droite.",
+        "gun": "Le canon lui-même revient toutes les 30 générations, et chaque fois un planeur de plus est en route, cinq cellules : son nombre croît de cinq toutes les 30 générations, d’un sixième de cellule par génération.",
+        "gun_numbers": "Son premier planeur se détache à la génération 15 (Wikipédia) ; après 1200 générations, on compte 236 cellules vivantes. Le prix que Conway avait promis pour un motif qui grandit sans fin a été gagné en novembre 1970 par un groupe mené par Bill Gosper au MIT, avec ce canon.",
+        "torus": "Sur le tore, le champ n’a qu’un nombre fini d’états, 2 à la puissance de ses cellules. Tôt ou tard, l’un doit revenir, et dès lors tout tourne en rond : sur le tore, tout motif finit dans un cycle. Pas sur le plan ouvert, où le canon grandit sans fin.",
+        "torus_numbers": "112 × 56 cellules : 2⁶²⁷², un nombre de 1889 chiffres. Sur le tore, les planeurs du canon reviennent par l’autre côté et le détruisent : dès la génération 605, il reste 62 cellules. Les planeurs du R-pentomino retombent eux aussi dans ses restes, qui ne s’apaisent qu’après 1710 générations.",
+        "density": "Une soupe au hasard sur le tore s’apaise elle aussi, et il reste une part fixe de cellules vivantes : Cornu et Hilhorst ont trouvé ρ* = 0,02872 sur de grands tores, la même pour des densités initiales d’environ 0,15 à 0,75.",
+        "density_numbers": "La soupe de la page (graine 1970, 30 %) : 1928 cellules, 2133 après une génération, dès la génération 4253 un cycle de période 2 à 180 cellules, 2,87 %. Vingt soupes (graines 0 à 19) finissent entre 1,82 et 3,79 %, 2,96 % en moyenne, un peu au-dessus de la valeur de Cornu et Hilhorst sur des tores bien plus grands. Avec 5 % au départ, il reste 0,29 % ; avec 90 %, tout meurt à la génération 2.",
+        "universal": "Deux planeurs tirés au bon endroit sur un bloc le rapprochent, trois l’éloignent : un compteur. Avec des planeurs, on peut construire les portes logiques ET, OU et NON. Avec elles, le jeu peut calculer tout ce que calcule un ordinateur (Wikipédia, d’après Berlekamp, Conway et Guy). Le revers : savoir si un motif s’apaisera un jour est indécidable en général."
+      },
+      "computed": {
+        "system": "Le système est l’ensemble des cellules vivantes. Une génération : chaque cellule vivante ajoute un au compteur de chacune de ses huit voisines, puis la règle se lit sur les compteurs ; le travail croît avec les cellules vivantes, non avec le champ. Sur le tore, le calcul garde le champ comme un seul long nombre binaire, un bit par cellule, et une génération fait une soixantaine d’opérations sur lui : le champ décalé de huit façons et additionné bit à bit.",
+        "sum": "Le nombre de voisines comme somme du champ décalé d’une cellule dans chacune des huit directions.",
+        "verdict": "Ce que devient un motif, la page le lit dans son histoire : si une génération égale l’une des 30 précédentes (sur le plan, aussi décalée), il se répète à coup sûr : une nature morte, un oscillateur ou un vaisseau. Sinon, il compte comme apaisé dès que son nombre de cellules vivantes revient avec une période d’au plus 30 depuis 120 générations, et comme croissant dès qu’il croît aussi régulièrement aussi longtemps. C’est un jugement : un planeur en route vers le reste pourrait le renverser.",
+        "settled": "Apaisé : le nombre se répète avec la période p de la génération t₀ jusqu’à la génération g atteinte, pendant au moins 120 générations.",
+        "verdict_numbers": "La règle retrouve exactement les sources : le R-pentomino apaisé dès 1103 à 116 cellules (jugé à la génération 1223), pi dès 173, le pulsar dès 32, le canon cinq cellules toutes les 30.",
+        "soup": "La soupe : chaque cellule du champ vit si son nombre aléatoire est sous la densité ; les nombres viennent de Mulberry32 et d’une graine, ligne par ligne. La première soupe vient de 1970, l’année de la rubrique de Gardner ; « Nouvelle soupe » prend la graine suivante.",
+        "left_out": "Laissés de côté : d’autres règles (HighLife, Seeds) et d’autres réseaux ; Hashlife pour les motifs géants ; un champ plus grand ; les ordinateurs construits dans le jeu, que la page décrit sans les faire tourner."
+      },
+      "symbols": {
+        "s": "état de la cellule, 1 vivante, 0 morte",
+        "iverson": "1 là où l’énoncé est vrai, sinon 0",
+        "N": "voisines vivantes de la cellule x",
+        "U": "les huit cellules à côté de x, droites et en diagonale",
+        "t": "la génération",
+        "v": "vitesse d’un vaisseau",
+        "d": "de combien il s’est déplacé quand il redevient lui-même",
+        "p": "sa période",
+        "c": "la vitesse de la lumière, une cellule par génération",
+        "vG": "vitesse du planeur",
+        "Nt": "les cellules vivantes",
+        "Z": "les états du champ sur le tore",
+        "WH": "largeur et hauteur du champ",
+        "rho": "part du champ qui est vivante",
+        "rhostar": "la part à laquelle une soupe s’apaise sur un grand tore",
+        "sigma": "le champ décalé de i cellules vers la droite et de j vers le bas",
+        "ij": "le décalage vers la droite et vers le bas",
+        "t0": "la génération depuis laquelle le nombre se répète",
+        "g": "la génération atteinte",
+        "unit_speed": "cellules/génération",
+        "unit_cells": "cellules",
+        "unit_generations": "générations"
+      }
+    },
+    "checks": {
+      "cases": {
+        "conway": {
+          "glider": {
+            "title": "Le planeur : c/4",
+            "setting": "Le planeur sur le plan ouvert.",
+            "reads": "Gardner : après deux coups, le planeur est reflété ; après deux autres, il s’est redressé et a avancé d’une cellule en diagonale vers le bas et à droite ; se reproduisant en quatre coups une cellule plus loin, il glisse au quart de la vitesse de la lumière, celle d’un roi aux échecs.",
+            "why": "Vérifie la règle de la page et sa recherche de répétitions : le planeur égal à lui-même quatre générations plus tard, une cellule plus loin, 1/4 = 0,25 cellule par génération."
+          },
+          "rpentomino": {
+            "title": "R-pentomino : apaisé après 1103",
+            "setting": "Le R-pentomino sur le plan ouvert, le départ de la page.",
+            "reads": "Wikipédia anglophone : le R-pentomino met 1103 générations à se stabiliser ; il a alors 116 cellules et a lancé six planeurs, les premiers vaisseaux jamais découverts. Gardner en 1970 : son sort est encore inconnu après 460 coups.",
+            "why": "Vérifie tout le calcul de la page sur 1103 générations et sa règle d’apaisement face au nombre de la source : dès 1103, le nombre reste à 116."
+          },
+          "pi": {
+            "title": "Pi : apaisé après 173",
+            "setting": "L’heptomino pi sur le plan ouvert.",
+            "reads": "Gardner : si l’on monte d’une cellule le pion central du H pour en faire une arche, pi, le changement est radical ; ce n’est qu’après 173 coups qu’il s’est apaisé en cinq clignotants, six blocs et deux mares.",
+            "why": "Vérifie la recherche de répétitions sur une longue histoire : dès la génération 173, un cycle de période 2, 5·3 + 6·4 + 2·8 = 55 cellules."
+          },
+          "pulsar": {
+            "title": "Le pulsar : après 32",
+            "setting": "Le germe du pulsar sur le plan ouvert : une rangée de cinq avec une cellule sous chaque bout.",
+            "reads": "Gardner : le pulsar CP 48-56-72 est un oscillateur de période 3 à 48, 56 et 72 pions ; il naît en 32 coups d’un heptomino, une rangée de cinq pions avec un pion sous chaque bout.",
+            "why": "Vérifie le calcul de la page et sa recherche de répétitions : dès la génération 32, le motif se répète toutes les 3, avec 48, 56 et 72 cellules."
+          },
+          "gun": {
+            "title": "Le canon à planeurs : un toutes les 30",
+            "setting": "Le canon à planeurs de Gosper sur le plan ouvert.",
+            "reads": "Wikipédia anglophone : le canon à planeurs de Gosper produit son premier planeur à la 15e génération, puis un autre toutes les 30 générations ; Gardner : le planeur a cinq pions.",
+            "why": "Vérifie comment la page reconnaît la croissance : son nombre croît de cinq, un planeur, toutes les 30 générations."
+          },
+          "soup": {
+            "title": "Une soupe sur le tore : 0,02872",
+            "setting": "La soupe de la page sur le tore : 30 % vivantes, graine 1970.",
+            "reads": "Cornu et Hilhorst, soupes de densité 0,3 sur des tores L×L aux bords réunis : la densité au repos, extrapolée à un tore infini, vaut ρ* = 0,02872 ± 0,00001 ; pour des densités initiales d’environ 0,15 à 0,75, elle est la même.",
+            "why": "Vérifie la soupe de la page sur son tore plus petit face à la densité des grands tores : une seule soupe, d’où une tolérance large, la moitié ; vingt soupes sur ce tore s’étalent de 17 % autour de 0,0296, et celle-ci tombe par hasard à 0,07 % de la source."
+          }
+        }
+      },
+      "symbols": {
+        "conway_v": "vitesse du planeur, cellules par génération",
+        "conway_d": "cellules parcourues quand il redevient lui-même",
+        "conway_p": "générations jusqu’à ce qu’il redevienne lui-même",
+        "conway_c": "vitesse de la lumière, une cellule par génération",
+        "conway_N": "cellules vivantes",
+        "conway_t": "la génération",
+        "conway_t0": "la génération depuis laquelle il est apaisé",
+        "conway_P": "le motif, ses cellules vivantes",
+        "conway_rho": "part du tore qui est vivante",
+        "conway_rhostar": "la part sur un tore infini",
+        "conway_WH": "largeur et hauteur du tore, cellules"
+      }
+    }
+  }
+}

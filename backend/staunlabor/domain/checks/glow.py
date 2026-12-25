@@ -14,7 +14,7 @@ here in two ways, gives one every 82 seconds, so the page states its own figure 
 case leans on that one.
 
 There is no time loop to check: the page draws the browser port (``simulate/glow.ts``),
-held to this engine by ``engine-cases.json``; what is measured here is the engine's
+held to this engine by ``simulate/cases``; what is measured here is the engine's
 :func:`figures`. The expected values are the sources' numbers and formulas worked by
 hand, never the engine's own.
 """

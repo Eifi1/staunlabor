@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/feel";
 import { ExhibitFrame } from "./exhibit-frame";
 import { FeelComputed, FeelModel, FeelTrick } from "./feel-sections";
 import { CurrentChart, SceneView } from "./feel-views";
@@ -60,6 +61,7 @@ export function FeelPage() {
   return (
     <ExhibitFrame
       exhibit="feel"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.feel.at.contacts")}</p>

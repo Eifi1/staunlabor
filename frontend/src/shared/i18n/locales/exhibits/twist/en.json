@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "twist": {
+      "at": {
+        "dive": "A diver leaves the 10-metre platform in a stretched somersault, one turn a second. Then she turns her outstretched arms like a steering wheel: one goes up, the other down. Her body tilts to the side, and she begins to turn about her own long axis. That is called a twist.",
+        "you": "You decide how far and how fast the arms turn and when they go back. That settles whether the twist stops again."
+      },
+      "view_diver": "The diver in the air, seen from the front, with the arrow of the angular momentum and her tilt",
+      "view_time": "Somersaults and twists during the flight",
+      "view_back": "Tilt at the end, by when the arms go back",
+      "drawing": {
+        "momentum": "angular momentum",
+        "tilt": "tilt {{degrees}}°",
+        "somersaults": "somersaults {{count}}",
+        "twists": "twists {{count}}"
+      },
+      "chart": {
+        "twists": "Twists",
+        "somersaults": "Somersaults",
+        "arms": "Arms turning",
+        "before": "Tilt before",
+        "after": "Tilt at the end",
+        "back_at": "twists until the arms go back",
+        "caption": "Between the two arm movements the twist runs evenly. The somersault hardly slows."
+      },
+      "play": {
+        "title": "The dive",
+        "hint": "Let the diver dive. Then choose when the arms go back, for example half a twist earlier or later.",
+        "caption": "The camera falls along with her. The dashed arrow is the angular momentum, which stays the same all through the flight. At the bottom right is the body's tilt, drawn without the somersault.",
+        "back": "Arms back after",
+        "back_unit": "twists",
+        "back_hint": "The movement back is timed so that its effect falls on this number of twists. If the water comes first, the arms stay as they are.",
+        "swing": "Time for one arm movement",
+        "swing_hint": "The model's source estimates at least 0.25 s for 180°. For 90° that would be 0.125 s.",
+        "angle": "Turn of the arms",
+        "angle_hint": "At 90° one arm ends beside the head and the other beside the body.",
+        "rate": "Somersaults per second",
+        "rate_hint": "The spin from the take-off. It fixes the angular momentum for the whole flight.",
+        "tilt": "Tilt after the first movement",
+        "per": "Twists per somersault",
+        "twists": "Twists by the water",
+        "somersaults": "Somersaults by the water",
+        "energy": "Energy of turning at the start",
+        "work": "Work done by the arms",
+        "status": {
+          "barely": "This way the arms hardly tilt the body: they do not turn far enough or fast enough.",
+          "water": "The water comes before the arms go back: the diver is still twisting, {{twists}} twists so far.",
+          "late": "The water comes while the arms are still turning back. A tilt of {{after}}° is left.",
+          "stopped": "The arms go back at the right moment: the tilt is gone, and the twisting has stopped at {{twists}}.",
+          "faster": "The arms go back at the wrong moment: the tilt grows from {{before}}° to {{after}}°, and the twist gets faster.",
+          "leans": "The arms do not go back at quite the right moment: of {{before}}° of tilt {{after}}° is left, and the twist goes on.",
+          "other_side": "The arms go back at the wrong moment: the body tilts over to the other side, by {{after}}°, and the twist runs backwards."
+        }
+      },
+      "sweet": {
+        "answer": "The diver pushes off from nothing. She only shares out what she brings from the platform. Her angular momentum, the momentum of her turning, is level and stays so. When the body tilts by 7.5°, 13% of it falls along the body's long axis. That is little. But the slender body is twenty times easier to turn about that axis, and so it becomes a fast twist.",
+        "stop": "When the arms turn back, the tilt goes away and the twist stops. By turning back, that works only after a whole number of twists. Half a twist off, the body has its back where its chest was, and turning back tilts it further still, in the model to 12.9°. In 2016 Tong and Dullin proposed using this to fit five twists into one and a half somersaults. To stop after one and a half twists, the arms would have to turn once more the same way as at the start; this page does not show that.",
+        "caption": "The tilt at the end of the flight when the arms turn back in the page's dive. After 1, 2 and 3 twists it is zero, in between it is greatest."
+      },
+      "model": {
+        "intro": "The model takes the body as rigid. The arms are a disc in it that turns in front of the chest like a steering wheel. When it turns one way, the body turns the other, because nothing outside helps to turn it.",
+        "lean": "This is how far a very fast arm movement tilts the body: the arms count 2, the body 20, so 90° of the arms become 9° of tilt.",
+        "quick": "The arms have to be fast because the twist already begins during the movement. After a quarter twist the chest faces sideways, and the arms no longer tilt the body. In 0.15 s it is still 7.5°, in 0.3 s only 4.7°.",
+        "twist": "This is how many twists there are to a somersault. At a tilt of 7.5° it is 2.5, at 10° already 3.3.",
+        "energy": "Tilted, the body turns with more energy, although the angular momentum stays the same. In the page's dive it is 395 J before the arm movement and 127 J more after it.",
+        "arms": "This extra third comes from the muscles of the arms. The body turns while the arms are turning, and braces against them. If the arms go back at the right moment, they take the energy up again.",
+        "platform": "On the spinning platform, too, the muscles pay for the faster turn when one pulls in:",
+        "divers": "Measured against real dives the model is rough. Two published values for the same arm movement are 5° and 10.8°; the model's 7.5° lies between them. Many twists begin partly at the take-off already. This page does not show that.",
+        "cat": "With no spin from a take-off at all, this one turns over:"
+      },
+      "computed": {
+        "source": "The page computes with the model \"The diver with a rotor\" by Bharadwaj, Duignan, Dullin, Leung and Tong from 2015. The moments of inertia 20, 1 and 2 kg·m² are ballpark figures, as they say themselves.",
+        "motion": "How fast somersault, tilt and twist change while the arms turn. When the arms are still, ϱ is zero: the tilt stays, somersault and twist run evenly.",
+        "steps": "Each arm movement has an even speed and is computed in 100 steps after Runge and Kutta. In between no steps are needed. The flight lasts 1.5 s, and the arms begin 0.1 s after the take-off.",
+        "back": "The movement back begins as far before the chosen number of twists as the first ran past zero. For a whole number it is then the first one played backwards. That is why exactly no tilt is left.",
+        "left_out": "Left out is that the position of the arms changes the moments of inertia. With the arms spread a real body turns more slowly about its long axis than computed here. Also missing are hips and legs, tuck and pike, the starting and stopping of the arms, and the air."
+      },
+      "symbols": {
+        "theta": "tilt of the body to the side",
+        "IA": "moment of inertia of both arms, 2",
+        "I1": "moment of inertia of the body for the somersault, 20",
+        "I3": "moment of inertia about the long axis, 1",
+        "alpha": "angle the arms turn by",
+        "n": "twists per somersault",
+        "E": "energy of the turning",
+        "L": "angular momentum from the take-off",
+        "phi": "angle of the somersault; the dot above means: change per second",
+        "psi": "angle of the twist",
+        "Omega": "rate of the somersault at take-off",
+        "rho": "angular momentum of the arms, divided by the whole; negative in the first movement"
+      }
+    },
+    "checks": {
+      "cases": {
+        "twist": {
+          "quarter": {
+            "title": "The greatest tilt: 6.86°",
+            "setting": "1 somersault a second, arms 90° in 0.1834 s, back after 2 twists.",
+            "reads": "The source's formula for the tilt when the arms turn exactly until the quarter twist.",
+            "why": "Checks the arm movement. In 0.1834 s it ends at the quarter twist, where it tilts the body furthest."
+          },
+          "turns": {
+            "title": "2.27 twists per somersault",
+            "setting": "As above: arms 90° in 0.1834 s.",
+            "reads": "19 times the sine of the tilt from the source's formula.",
+            "why": "Checks the speed of the twist between the two arm movements."
+          },
+          "work": {
+            "title": "The arms do 106.9 J of work",
+            "setting": "As above: arms 90° in 0.1834 s.",
+            "reads": "The arms' share of the angular momentum, times L²/I₁, times the cosine of the tilt.",
+            "why": "Checks the energy in a second way. The page works it out from the tilt.",
+            "step": "While the arms turn evenly, by the source ½·(1 + 19·sin²θ) − |ϱ|·cos θ·sin ψ stays the same. Here ϱ is negative, |ϱ| is its size. At the start θ and ψ are zero, at the quarter twist sin ψ = 1. So ½·19·sin²θ grows by |ϱ|·cos θ. In joules this is multiplied by L²/I₁."
+          },
+          "cost": {
+            "title": "The twist costs 0.023 somersaults",
+            "setting": "As above, over the whole flight of 1.5 s.",
+            "reads": "1.5 somersaults without a twist, less 0.1907 times the sine of the tilt.",
+            "why": "Checks the whole dive with both arm movements. The source's formula is an approximation for small tilts."
+          },
+          "double": {
+            "title": "Half a twist off: 18°",
+            "setting": "Arms 90° in 0.05 s, back after 1.5 twists.",
+            "reads": "Twice 9° in the same direction.",
+            "why": "Checks turning back at the wrong moment. The page finds 17.0°, because even 0.05 s is not infinitely fast.",
+            "step": "In a very fast movement the body turns back by 2/20 of the arms' angle, that is by 9°. Half a twist later its front is at the back. The reversed arm movement then acts in space in the same direction as the first, and the tilts add up."
+          },
+          "divers": {
+            "title": "Compared with divers: 5° to 10.8°",
+            "setting": "The page's dive: 1 somersault a second, arms 90° in 0.15 s.",
+            "reads": "The middle of the two published values, plus or minus 2.9°.",
+            "why": "Compares the model with two figures for real bodies. It finds 7.5°. The test is not a sharp one, as the two values lie far apart."
+          }
+        }
+      },
+      "symbols": {
+        "twist_theta": "tilt of the body",
+        "twist_beta": "the arms' share of the angular momentum, divided by 19",
+        "twist_rho": "the arms' share of the angular momentum, its size: 0.1363",
+        "twist_n": "twists per somersault",
+        "twist_W": "work done by the arms",
+        "twist_L": "angular momentum, 125.7",
+        "twist_I1": "moment of inertia for the somersault, 20",
+        "twist_IA": "moment of inertia of both arms, 2",
+        "twist_alpha": "angle the arms turn by",
+        "twist_m": "somersaults by the water"
+      }
+    }
+  }
+}

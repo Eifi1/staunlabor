@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "lung": {
+      "at": {
+        "tube": "A légcső két ágra oszlik, minden ág újra kettőre, átlagosan 23-szor. A végén a levegő több százmillió léghólyagban áll, és ezek fala mögött vér folyik. Ewald Weibel ezt a falat 130 m²-re tette: fél teniszpálya, a páros pályát számítva.",
+        "play": "Itt Ön osztja ketté a csövet. Mellette egy teniszpálya van, és rajta színesen kiterítve az a fal, amelyhez a levegő a végeken ér. Hány elágazás kell, míg sok látszik belőle? És miért nem lesz mégsem szűk a hely a mellkasban?"
+      },
+      "view_scene": "Újra és újra kettéágazó cső, és egy teniszpálya, amelyre a végeinek fala van kiterítve",
+      "view_chart": "Milyen gyors a levegő az egyes elágazásoknál, a modellben és Weibel táblázatában",
+      "view_trick": "Az összes cső fala és tartalma minden elágazás után, a légcsőhöz viszonyítva",
+      "scene": {
+        "measured": "mért",
+        "divisions": "Elágazások: {{depth}}",
+        "drawn": "megrajzolt elágazások: {{drawn}} / {{depth}}"
+      },
+      "chart": {
+        "axis_speed": "A levegő sebessége (mm/s)",
+        "axis_z": "Elágazás (0: légcső)",
+        "caption": "Milyen gyors a levegő az egyes elágazásoknál. Vonal: az Ön fája; pontok: Weibel táblázata; színezve: ahol az Ön fájában az oxigén magától gyorsabban halad, mint a levegővel."
+      },
+      "trick": {
+        "axis": "a légcső hányszorosa",
+        "caption": "Az összes cső fala (folytonos) és tartalma (szaggatott) együtt, a légcsőhöz viszonyítva, az Ön szélességarányával. 0,794-nél minden elágazás ugyanannyi tartalmat ad hozzá, de egyre több falat; 0,85-nél a tartalom is egyre gyorsabban nő."
+      },
+      "play": {
+        "title": "Osztani és osztani",
+        "hint": "Ossza ketté a csövet lépésenként, vagy rögtön 23-szor. Azután vágja a végeket léghólyagokra, és állítsa be, milyen gyorsan szűkülnek a csövek.",
+        "divide": "Egy elágazás",
+        "all": "23-ig",
+        "ends": "Végek",
+        "ends_smooth": "egy gömb",
+        "ends_alveoli": "57 léghólyag",
+        "shrink": "Szélesség az előző csőhöz képest",
+        "shrink_hint": "Milyen széles egy cső ahhoz képest, amelyből ered. A jelölések: 0,794, a legolcsóbb arány, és 0,85, amelyet Weibel adatainak egy későbbi kiértékelése adott.",
+        "flow": "Levegő a légcsőben",
+        "flow_hint": "A jelölés: 250 mL/s, fél liter két másodperc alatt, egy nyugodt lélegzet.",
+        "caption": "Balra a cső, a kilencedik elágazásig megrajzolva, a légcső megrövidítve; a végein gömbökként a léghólyagok két liter levegője, amelyek maguk túl kicsik a rajzhoz. Jobbra egy teniszpálya, rajta színesen az összes vég fala. A mért felület a hálóig ér.",
+        "surface": "Fal a végeken",
+        "piece": "Egy gömb szélessége",
+        "last": "Az utolsó cső szélessége",
+        "tubes": "Levegő az összes csőben",
+        "walls": "Az összes cső fala",
+        "cost": "Többletköltség elágazásonként",
+        "cost_note": "a legolcsóbb arányhoz képest",
+        "speed": "Levegő az utolsó csőben",
+        "speed_note": "Weibel táblázatában {{table}} mm/s",
+        "peclet": "Péclet-szám ott",
+        "peclet_note": "1 alatt az oxigén magától gyorsabb",
+        "status": {
+          "smooth": "Elágazások: {{depth}}, végek: {{ends}}. A levegő ott {{area}} m² falhoz ér, ez egy teniszpálya {{share}} %-a.",
+          "alveoli": "Elágazások: {{depth}}, végek: {{ends}}, mindegyiken {{each}} léghólyag. A bennük lévő levegő {{area}} m² falhoz ér, ez egy teniszpálya {{share}} %-a.",
+          "too_wide": "Az ilyen széles csövek egymagukban {{tubes}} L-t fogadnak be. A léghólyagok {{sacs}} L-ével együtt ez több, mint egy 60 %-ig telt tüdő {{lung}} L-e.",
+          "spreads": "Ebben a modellben az oxigén magától gyorsabban halad, mint a levegővel, ettől az elágazástól kezdve: {{turn}}.",
+          "carried": "Az oxigén egészen az utolsó csövekig gyorsabban halad a levegővel, mint magától."
+        }
+      },
+      "model": {
+        "intro": "Az oxigén ott jut a vérbe, ahol a levegő olyan falhoz ér, amely mögött vér folyik. A felület számít tehát, és felületet az nyer, aki ugyanazt a teret kisebb darabokra vágja. A modell minden darabot gömbnek vesz.",
+        "balls": "N egyforma gömb fala, amelyek együtt V térfogatot fognak be. Azonos térfogatnál a számuk köbgyökével nő: nyolcszor annyi gömb, kétszer annyi fal.",
+        "balls_numbers": "Ochs és társai 2004-ben hat tüdőben átlagosan 480 millió léghólyagot számoltak (274 és 790 millió között), egyenként átlagosan 4,2 millió köbmikrométereset: együtt 2,0 L. Egyetlen gömbben ennek a levegőnek 0,077 m² fala volna. 8,4 millió gömbben, minden végen eggyel, 15,7 m²; 480 millióban, minden végen 57-tel, 60,4 m². Egy-egy gömb ekkor 0,2 mm széles.",
+        "measured": "Weibel 130 ± 12 m²-t ad meg, több mint a kétszeresét; a Wikipédia 70–80-at. A modell ezek alatt marad. Sima, zárt gömbökkel számol; a valódi léghólyagok öblök, a járat felé nyitottak. Hogy honnan ered a különbség, azt a modell nem mondja meg.",
+        "tubes_intro": "A végekhez a fa vezet. A légcső 1,8 cm széles és 12 cm hosszú. A modell minden további csövet háromszor olyan hosszúnak vesz, mint amilyen széles, ahogy ez a középső hörgőkre nagyjából igaz.",
+        "tubes": "A csövek száma, szélessége és hossza z elágazás után; mindegyik h-szor olyan széles, mint az előző. Ugyanilyen szabályos Weibel 1963-as modellje is. A valódi tüdő egyenlőtlenül ágazik, egy szélesebb és egy szűkebb ágra.",
+        "cost_intro": "Milyen gyorsan szűküljenek a csövek? A szűk cső erőt kíván a légzésnél. A széles helyet kíván, és a benne lévő levegő nem jut el a vérig. Hess és Murray 1914-ben és 1926-ban az erekre keresték azt a szélességet, amelynél a kettő együtt a legkevesebbe kerül.",
+        "cost": "Amibe egy méter cső kerül: balra a levegő áthajtása (Hagen–Poiseuille-törvény), jobbra ennyi hely fenntartása. Akkor a legkevesebb, ha a Q áramlás a sugár köbével nő.",
+        "half": "Ha egy ilyen cső két egyformára ágazik, mindegyik az áramlás felét viszi. A két új sugár köbe együtt a régiét adja.",
+        "cost_numbers": "Weibel és Gomez 1962-ben a hörgők öntvényén átlagosan éppen ezt az arányt találta, 0,79-et. Ugyanezen adatok későbbi kiértékelése körülbelül 0,85-öt adott: a finomabb csövek kissé szélesebbek a legolcsóbbaknál. Ez a modellben elágazásonként csak 1,8 %-kal kerül többe. Weibel megemlít egy magyarázatot: biztonsági ráhagyás arra az esetre, ha a finom csövek beszűkülnek. Egymás után 23-szor viszont a modellben nem jön ki: 0,85-tel a fa 8,3 L-t fogad be, többet, mint egy teljesen telt tüdő.",
+        "speed_intro": "És hogyan jut oda az oxigén? Egy elágazás összes csövén együtt ugyanannyi levegő folyik át. Ahol a keresztmetszeteik összege nagyobb, ott a levegő lassul. Emellett az oxigén a levegőben magától is terjed, diffúzióval.",
+        "speed": "A levegő sebessége a z-edik elágazásnál és a Péclet-szám: az az idő, amely alatt az oxigén magától átjut egy csövön, osztva azzal, amely alatt a levegő átfolyik rajta. 1 alatt magától gyorsabb.",
+        "speed_numbers": "Nyugalomban mintegy 250 mL/s áramlik be, fél liter két másodperc alatt. A légcsőben ez 98 cm/s, a legolcsóbb fa végén 4,8 mm/s. Weibel táblázata szerint ott csak 0,2 mm/s: a valódi csövek a 16. elágazástól alig szűkülnek már, 0,6, végül 0,4 mm-esek, és keresztmetszeteik a végén együtt 1,2 m²-t adnak, a légcsőé 2,5 cm². Az oxigén mindkettőben a 17. elágazástól gyorsabb magától. Hogy két ennyire különböző fa ugyanazt a számot adja, az véletlen: 0,85-tel a 15. elágazás volna."
+      },
+      "computed": {
+        "system": "Itt nem fut differenciálegyenlet. A modell 24 szintet számlál végig, a légcsövet és 23 elágazást, és összeadja falukat és tartalmukat. Az első elágazástól ehhez két arány elég:",
+        "ratio": "Egyik elágazástól a másikig az összes cső fala 2h²-szeresére, tartalma 2h³-szorosára nő. Ha h az ½ köbgyöke, a második pontosan 1: minden elágazás ugyanannyi levegőt fog be, 13,7 mL-t, de 1,26-szor annyi fala van, mint az előzőnek.",
+        "table": "A sebesség képén a pontok Weibel 1963-as táblázata, ugyanazzal az áramlással számolva. Benne 298 millió léghólyag ül az utolsó hét elágazáson; Weibel akkor körülbelül 300 milliót kapott, a későbbi számlálások többet.",
+        "sources": "Weibel 1963-as könyvét, valamint Murray és Hess munkáit ehhez az oldalhoz nem olvastuk: a táblázat két újabb munkából való, amelyek közlik, a törvény Weibel 2009-es visszatekintéséből és a Wikipédiából.",
+        "left_out": "Kimaradt: hogy a valódi ágak egyenlőtlenül oszlanak; hogy a léghólyagok nem szőlőként lógnak az utolsó végen, hanem az utolsó nyolc-kilenc elágazás falát bélelik; hogy az első ágak rövidebbek, mint itt, így a légcső és az első 14 elágazás a modellben 223 mL-t fog be, Weibel táblázatában 121-et; a be- és kilégzés; a léghólyagokat nyitva tartó hártya; a vér. Az oldal nem orvosi tanács."
+      },
+      "sweet": {
+        "trick": "Aki ugyanazt a teret finomabban osztja fel, falat nyer anélkül, hogy több helyre volna szüksége. Három-három elágazás után nyolcszor annyi a vég és kétszer annyi a fal, a bennük lévő levegő pedig még mindig ugyanaz. Az odavezető fa is kicsi marad, ha minden cső valamivel kevesebb mint 0,8-szer olyan széles, mint az előző: akkor minden elágazás csak annyi levegőt fog be, mint az utolsó, de több a fala.",
+        "numbers": "23 elágazás után a legolcsóbb fa összes csöve együtt 0,35 L-t fog be, 11-szer annyit, mint a légcső egymaga. Faluk 442-szer akkora, 3,0 m². A legtöbbet a léghólyagok adják: 2,0 L levegő 480 millió gömbben 60,4 m² falhoz ér, 783-szor annyihoz, mint egyetlen gömbben. A 783 a 480 millió köbgyöke."
+      },
+      "symbols": {
+        "S": "az összes gömb fala együtt",
+        "N": "a gömbök száma",
+        "d": "egy gömb átmérője",
+        "V": "levegő az összes gömbben együtt",
+        "z": "hányszor ágazott el a cső",
+        "nz": "a csövek száma z elágazás után",
+        "dz": "egy cső szélessége; d₀ a légcsőé, 1,8 cm",
+        "h": "egy cső szélessége az előzőhöz képest",
+        "lz": "egy cső hossza",
+        "P": "amibe egy méter cső kerül, teljesítményként",
+        "Q": "másodpercenként átfolyó levegő",
+        "r": "a cső sugara",
+        "a": "a levegő viszkozitása, szorozva 8/π-vel",
+        "b": "a hely költsége, szorozva π-vel",
+        "uz": "a levegő sebessége",
+        "Pe": "Péclet-szám",
+        "D": "az oxigén diffúziós együtthatója levegőben, 0,21",
+        "Sz": "a z-edik elágazás összes csövének fala",
+        "Vz": "a z-edik elágazás összes csövének tartalma"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lung": {
+          "cheapest": {
+            "title": "A legolcsóbb a 0,794",
+            "setting": "A 0,794-es arányú fa, 23 elágazás, minden végen egy gömb.",
+            "reads": "Weibel, 2009: a csövek elágazásról elágazásra nagyjából állandó arányban szűkültek, átlagosan az ½ köbgyökével, 0,79-cel. Wikipédia, Murray törvénye: akkor kell a legkevesebb energia, ha az áramlás a sugár köbével nő.",
+            "why": "Azt ellenőrzi, hol tűnik el a többletköltség. Kézzel: az ½ köbgyöke 0,7937. Az oldal próbálgatva keresi a minimumot, és ugyanazt találja; állítson az arányon, és a 0 % megnő."
+          },
+          "ends": {
+            "title": "Nyolcmillió vég",
+            "setting": "23 elágazás, minden végen egy gömb.",
+            "reads": "Weibel, 2009: az emberi fának átlagosan 23 elágazása van, mindig két ágra. Táblázata az utolsónál 8 388 608 csövet ad meg.",
+            "why": "A számlálást ellenőrzi: 23-szor megkétszerezve 2 a 23-adikon = 8 388 608. Pontos."
+          },
+          "speed": {
+            "title": "A levegő lelassul: 8 mm/s",
+            "setting": "17 elágazás, 250 mL/s a légcsőben; az érték a „Levegő az utolsó csőben” alatt áll, Weibel táblázatánál.",
+            "reads": "Schmidt és társai, 2022: Weibel táblázatában a 17. elágazásnál 131 072 cső van, 0,0543 cm szélesek; 250 mL/s mellett a légcsőben ott a levegő 0,80 cm/s-mal halad.",
+            "why": "Az összes cső együttes keresztmetszetét és az oldal táblázatát ellenőrzi, amely 8,24 mm/s-ot ad, 3,0 %-kal többet. A forrás oszlopa egy jegyre van kerekítve, ezért annak fél egysége megengedett."
+          },
+          "balls": {
+            "title": "480 millió gömb: 60 m²",
+            "setting": "23 elágazás, minden végen 57 léghólyag.",
+            "reads": "Ochs és társai, 2004: átlagosan 480 millió léghólyag, egyenként átlagosan 4,2 millió µm³. Weibel, 2009: a felület 130 ± 12 m².",
+            "why": "Az oldal felületét veti össze a kézzel számolttal: egy 4,2 millió µm³-es gömb 200 µm széles, és 480 millió ilyennek 60,4 m² a fala. A mért érték több mint kétszerese. Kerekítési hibáig pontos.",
+            "step": "Egyik forrás sem számol gömbökkel. A v térfogatból d = (6v/π)^(1/3) az átmérő, egy gömb fala π·d². A valódi léghólyagok nyitottak; rájuk nézve az összeg se nem alsó, se nem felső határ."
+          },
+          "wide": {
+            "title": "0,85-tel a fa nem fér el",
+            "setting": "Szélességarány 0,85, 23 elágazás, minden végen egy gömb.",
+            "reads": "Sapoval és Filoche, 2013: egy fa térfogata az összeg az összes elágazásra, 2^p szorozva a tényezők köbeivel; a középső hörgők körülbelül háromszor olyan hosszúak, mint szélesek. Florens és társai, 2011: a légcső 1,8 cm széles és 12 cm hosszú. Weibel, 2009: a tüdő a méréskor 4,34 L-t fogott be, a legnagyobb tartalma 60 %-át.",
+            "why": "Az összes csőre vett összeget ellenőrzi: 8,32 L, majdnem kétszer annyi, mint a tüdő a méréskor. Kerekítési hibáig pontos.",
+            "step": "A forrás minden csövet egyforma alakúnak vesz. Itt a légcső hosszabb a szélessége háromszorosánál; ezért egymagában áll az összeg előtt, és W egy 1,8 cm széles, 5,4 cm hosszú cső térfogata."
+          },
+          "spreading": {
+            "title": "Innen az oxigén a gyorsabb",
+            "setting": "A 0,794-es fa 17 elágazás után, 250 mL/s a légcsőben.",
+            "reads": "Haut és társai, 2023: Pe = l·u/D az áramlást a diffúzióval veti össze; egyik elágazástól a másikig 2h-val osztódik. Wikipédia: az oxigén diffúziós együtthatója 25 °C-os levegőben 0,21 cm²/s.",
+            "why": "A sebességet, a hosszt és az átmenetet együtt ellenőrzi: az első két ágból számolva a Pe 17 elágazás után 0,98, éppen 1 alatt. Kerekítési hibáig pontos."
+          }
+        }
+      },
+      "symbols": {
+        "lung_h": "egy cső szélessége az előzőhöz képest",
+        "lung_n": "a csövek száma",
+        "lung_u": "a levegő sebessége",
+        "lung_Q": "levegő az összes csövön együtt",
+        "lung_d": "egy cső szélessége",
+        "lung_S": "az összes léghólyag fala, gömbnek véve",
+        "lung_N": "a léghólyagok száma",
+        "lung_v": "egy léghólyag mérete",
+        "lung_V": "az összes cső tartalma",
+        "lung_V0": "a légcső tartalma",
+        "lung_W": "egy 1,8 cm széles, 5,4 cm hosszú cső tartalma",
+        "lung_z": "elágazás",
+        "lung_Pe": "Péclet-szám ennyi elágazás után",
+        "lung_l": "az első két ág egyikének hossza",
+        "lung_D": "az oxigén diffúziós együtthatója levegőben"
+      }
+    }
+  }
+}

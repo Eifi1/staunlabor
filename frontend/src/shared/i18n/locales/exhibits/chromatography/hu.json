@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "chromatography": {
+      "at": {
+        "stroke": "Egy papírcsíkon fekete filctollal húzott vonal látható. A csík alja vízben áll, a vonal épp fölötte van. A víz felkúszik a papírban, eléri a vonalat, és magával viszi a színét. Útközben a feketéből kék, piros és sárga lesz.",
+        "pens": "Négy filctoll közül választhat, kettő fekete. A papíron egyformának látszanak, de más a keverékük. A víz megmutatja, melyik volt az. A keverékek kitaláltak; a valódi filctollaké más. Ez csak vízben oldódó tintával működik: a vízálló filc vonala a helyén marad.",
+        "tsvet": "1900 körül Mihail Cvet botanikus így választotta szét a levelek színezékeit, papír helyett kalcium-karbonátban. 1906-ban nyomtatásban kromatográfiának, színírásnak nevezte az eljárást. A laboratóriumokban a papír helyét ma többnyire más változatok vették át, például a lemezre felvitt vékony rétegek."
+      },
+      "view_strip": "Papírcsík egy pohár vízben, rajta a filctoll színezékei; mellette azonos magasságban az egyes színezékek molekulái a haranggörbéjük alatt",
+      "view_trick": "Diagram a víz útja szerint: két folt távolsága egyenes, a szélességük egyre laposabb görbe",
+      "dyes": {
+        "blue": "Kék",
+        "red": "Piros",
+        "yellow": "Sárga",
+        "turquoise": "Türkiz",
+        "violet": "Lila",
+        "orange": "Narancs"
+      },
+      "scene": {
+        "water": "víz",
+        "rf": "Rf {{rf}}",
+        "scale": "mm"
+      },
+      "chart": {
+        "gap": "távolság",
+        "width": "szélesség",
+        "apart": "szétváltak",
+        "way": "a víz útja a vonalon túl, mm",
+        "caption": "A fekete filctoll kékje és pirosa: a két folt távolsága és átlagos szélessége. A szürke területen a távolság legalább másfélszerese a szélességnek."
+      },
+      "play": {
+        "title": "Egy vonal a felkúszó vízben",
+        "hint": "Hagyja felkúszni a vizet. Minden másodpercben két perc telik el. Aztán hasonlítsa össze a két fekete filctollat.",
+        "draw": "Új sorsolás",
+        "to_apart": "Amíg szét nem válnak",
+        "pen": "Filctoll",
+        "pens": {
+          "black": "fekete",
+          "other": "fekete, másik",
+          "green": "zöld",
+          "red": "piros"
+        },
+        "time": "Idő a vízben",
+        "time_hint": "A víz egyre lassabb: kétszeres magassághoz négyszer annyi idő kell neki.",
+        "hold": "Tapadás a papírhoz",
+        "hold_hint": "Más papír vagy más folyadék. 2-nél minden színezék kétszer annyi ideig tapad, mint itt szokásos, 0,5-nél feleannyi ideig.",
+        "stroke": "A vonal szélessége",
+        "stroke_hint": "Minden folt már az elején olyan széles, mint a vonal.",
+        "step": "Út sorsolásonként",
+        "step_hint": "Minden ekkora útdarab után a véletlen újra eldönti, hogy egy molekula halad-e a vízzel. A fél milliméter feltevés. Minél rövidebb a darab, annál keskenyebbek a foltok.",
+        "caption": "Balra a csík a pohárban. Jobbra, azonos magasságban, a színezékek egyenként: a pontok kisorsolt molekulák, a görbe a számítás. A skála a vonaltól számol. Az Rf a víz útjának az a része, amelyet egy színezék megtesz.",
+        "way_tile": "Víz a vonalon túl",
+        "dye_tile": "{{dye}}, út",
+        "rf_note": "Rf {{rf}}",
+        "gap_tile": "A két legközelebbi távolsága",
+        "width_tile": "Átlagos szélességük",
+        "resolution_tile": "Felbontás, Rs",
+        "apart_tile": "Mind szétvált ennyi idő után",
+        "status": {
+          "start": "A vonal még száraz. Hagyja felkúszni a vizet.",
+          "below": "A víz {{front}} mm magasan áll, és még nem érte el a vonalat.",
+          "single": "A víz {{way}} mm-rel jutott túl a vonalon. Ebben a filctollban csak egy színezék van: a foltja {{width}} mm széles, és egy folt marad.",
+          "together": "A víz {{way}} mm-rel jutott túl a vonalon. A két legközelebbi színezék még összefolyik: {{gap}} mm a távolság, {{width}} mm a szélesség, mindkettőből {{percent}} % van a rossz oldalon.",
+          "apart": "A víz {{way}} mm-rel jutott túl a vonalon, és minden színezék szétvált. A két legközelebbi távolsága {{gap}} mm, szélessége {{width}} mm.",
+          "never": "Ezekkel a beállításokkal a csík 40 perce alatt nem válnak szét."
+        }
+      },
+      "model": {
+        "intro": "A papír rostokból áll, köztük finom résekkel, és ezekben kúszik fel a víz. Egy színezékmolekula felváltva van a vízben és a papíron. A vízben halad vele, a papíron egy helyben marad. Hogy meddig tapad, az minden színezéknél más.",
+        "front": "A víz az idő négyzetgyökével arányosan emelkedik (Lucas és Washburn törvénye). Kétszeres magassághoz négyszer annyi idő kell neki.",
+        "front_numbers": "Egy szokásos kromatográfiás papírra 30 perc alatt 130 mm-t adnak meg. Ebből az első 65 mm-t a víz már 7,5 perc alatt megteszi. A vonal 15 mm-rel van a víz fölött, a víz 24 másodperc után éri el.",
+        "rf": "A k a papíron töltött időt hasonlítja a vízben töltött időhöz. Ebből adódik az Rf, a vízben töltött idő hányada. Egy folt közepe a víz útjának Rf-szeresét teszi meg.",
+        "rf_numbers": "Ennek az oldalnak a kékje 0,70-es, a pirosa 0,50-es, a sárgája 0,30-as Rf-ű. Ha a víz 100 mm-rel jutott túl a vonalon, a színek tehát 70, 50 és 30 mm-nél járnak. Ezek az értékek kitaláltak: valódi filctollszínezékekre, vízzel, papíron nem találtunk táblázatot. A valódi értékek a papírtól, a folyadéktól és a hőmérséklettől is függnek.",
+        "walk": "Egy színezék molekulái nem mind jutnak egyforma messzire. Az oldal fél milliméteres darabokra osztja az utat. Minden darabnál minden molekuláról a véletlen dönt: Rf valószínűséggel halad a vízzel, különben egy helyben marad. Martin és Synge is darabokra osztotta elméletében az utat, amelyekben az anyag megoszlik a két oldal között. A fél milliméter itt feltevés, és ettől függ, milyen szélesek lesznek a foltok.",
+        "width": "Egy folt szélessége, négy szórásnyinak számolva: a molekulák 95 %-a ezen belül van. A gyök alatt a vonal szélessége és a véletlen hozzájárulása áll.",
+        "width_numbers": "Ha a víz 100 mm-rel jutott túl a vonalon, az 200 sorsolás. A kék ekkor 13,1 mm, a piros 14,3 mm széles. Ennek az útnak a negyedénél 6,8 és 7,3 mm volt, már valamivel több, mint a fele.",
+        "resolution": "Az Rs felbontás két folt távolságát az átlagos szélességükhöz hasonlítja. 1,5-től ez az oldal szétváltnak nevezi őket: ekkor mindkét színezék 0,13 %-a van még a másik oldalán.",
+        "resolution_numbers": "Ezekkel a feltevésekkel a fekete filctoll 26 perc után vált szét, amikor a víz 105 mm-rel jutott túl a vonalon. A zöldnél ez 3 perc, mert a két színezéke nagyon különböző erősen tapad."
+      },
+      "computed": {
+        "system": "A foltok közvetlenül a képletekből adódnak, apró időlépések nélkül. A mellettük lévő pontokat kisorsoljuk, színezékenként 150 molekulát. Mindegyiknek minden útdarabhoz saját sorsolása van. Ki kell tölteniük a képlet görbéjét.",
+        "lot": "Egy molekula helye: a vonalban elfoglalt helye, és hozzá mindazok a darabok, amelyeknél a véletlen haladni engedte.",
+        "tail": "A haranggörbének az a része, amely a határon túl van. A határ ott van, ahonnan mindkét folt ugyanannyi szórásnyira esik, mégpedig 2 Rs-re.",
+        "cling": "Hogy egy színezék a vízben miért tapad egyáltalán a papírhoz, arra ez az oldal nem felel. A Chemguide webhely azt írja, hogy vízre nem talált egyszerű magyarázatot. Itt csak az szerepel, milyen erősen tapad.",
+        "left_out": "A modellben minden útdarab egyformán számít. A valóságban a víz emelkedés közben lassul, és a darabok nem mind egyformák. Kimaradt a nehézségi erő, a párolgás, az oldalra szétfutó szín és az a csóva is, amelyet a valódi foltok gyakran húznak maguk után."
+      },
+      "sweet": {
+        "trick": "Miért választja szét a víz a színeket, ahelyett hogy csak elkenné őket? Két folt távolsága az úttal nő, a szélességük csak az út négyzetgyökével. Hogy a kék gyakrabban halad, mint a piros, az minden darabnál számít. Egy molekula szerencséje és balszerencséje sok sorsolás alatt részben kiegyenlítődik.",
+        "numbers": "25 mm vízút után a kék és a piros 5 mm-re van egymástól, és 7,1 mm széles: összefolynak. 100 mm után a távolság 20 mm, a szélesség 13,7 mm. A hosszabb út tehát jobban szétválaszt, bár a foltok szélesednek.",
+        "hold": "A túl erős itt ugyanolyan rossz, mint a túl gyenge. Ha minden négyszer annyi ideig tapad, vagy csak negyedannyi ideig, a fekete filctoll három színezéke a modellben 40 perc után sem vált szét.",
+        "black": "És miből áll a fekete tinta? Lehet színes színezékek keveréke. Mindegyik elnyeli a fény egy részét, és ahol mind egymáson van, alig marad belőle. Hogy melyek ezek, az filctollanként más."
+      },
+      "symbols": {
+        "h": "a víz magassága a papírban",
+        "t": "idő a vízben",
+        "Rf": "az idő hányada, amelyet egy színezék a vízben tölt",
+        "k": "a papíron és a vízben töltött idő hányadosa",
+        "x": "egy folt közepének útja",
+        "l": "a víz útja a vonalon túl",
+        "w": "egy folt szélessége",
+        "s": "a vonal szélessége, 2",
+        "delta": "út sorsolásonként, 0,5",
+        "Rs": "két folt felbontása",
+        "xs": "a két folt útja",
+        "ws": "a két folt szélessége",
+        "y": "egy molekula helye a vonal közepe fölött",
+        "y0": "a kezdeti helye a vonalban",
+        "n": "a sorsolások száma eddig",
+        "z": "1, ha az i-edik sorsolásnál halad, különben 0",
+        "q": "az egyes színezékek hányada a rossz oldalon",
+        "u": "távolság a középtől szórásban mérve"
+      }
+    },
+    "checks": {
+      "cases": {
+        "chromatography": {
+          "water": {
+            "title": "7,5 perc után: 65 mm",
+            "setting": "Fekete filctoll, 7,5 perc.",
+            "reads": "Espinosa és társai: a papírban a víz 30 perc alatt 130 mm-t emelkedik. Kalish és társai: a víz útja az idő négyzetgyökével arányos.",
+            "why": "Azt ellenőrzi, hogyan emelkedik a víz: negyedannyi idő, fele magasság. Kerekítésig pontos."
+          },
+          "held": {
+            "title": "Háromszor annyi ideig a papíron: 25 mm",
+            "setting": "Piros filctoll, tapadás a papírhoz 3, a víz 100 mm-rel a vonalon túl.",
+            "reads": "Wikipedia: a k-ból, a papíron és a vízben töltött idő arányából R = 1/(1 + k) adódik. Az Rf az anyag útja osztva a víz útjával.",
+            "why": "Azt ellenőrzi, meddig jut egy folt. k = 3 mellett a színezék az idő negyedében van a vízben. Kerekítésig pontos."
+          },
+          "tosses": {
+            "title": "Száz pénzfeldobás: 10 mm széles",
+            "setting": "Piros filctoll, szélesség nélküli vonal, 0,5 mm sorsolásonként, a víz 50 mm-rel a vonalon túl.",
+            "reads": "LibreTexts: a részecskék állnak vagy haladnak, és a sávból haranggörbe lesz; a szélessége négy szórás. Wikipedia: n darab p esélyű sorsolás szórásnégyzete n p (1 − p).",
+            "why": "A kisorsolt molekulákat veti össze a képlettel, 20 húzás, egyenként 150 molekula. A szélességük mintegy 1,3 %-kal ingadozik; 4 % megengedett.",
+            "step": "50 mm 100 sorsolás. A piros ½ eséllyel halad, mint a pénzfeldobásnál. A szórás √(100 · ½ · ½) = 5 darab, azaz 2,5 mm, és ennek a négyszerese a szélesség."
+          },
+          "neighbours": {
+            "title": "A kék a piros mellett: 1,48-as felbontás",
+            "setting": "Fekete filctoll, szélesség nélküli vonal, 0,5 mm sorsolásonként, a víz 100 mm-rel a vonalon túl.",
+            "reads": "LibreTexts: a felbontás a távolság kétszerese osztva a két szélesség összegével.",
+            "why": "Azt ellenőrzi, mennyire vált szét két folt: 20 mm távolság 12,96 és 14,14 mm szélesség mellett. Kerekítésig pontos."
+          },
+          "four_times": {
+            "title": "Négyszer olyan messze: kétszer olyan jól szétválnak",
+            "setting": "Zöld filctoll, szélesség nélküli vonal, 0,5 mm sorsolásonként, a víz 120 mm-rel a vonalon túl.",
+            "reads": "LibreTexts: a felbontás a tányérok számának négyzetgyökével nő, a tányérok száma pedig a hosszal.",
+            "why": "Az oldal trükkjét ellenőrzi: 30 mm-nél a felbontás kézzel számolva 1,69, 120 mm-nél a kétszerese. Kerekítésig pontos."
+          },
+          "overlap": {
+            "title": "1,5-es felbontás: 0,13 % a rossz oldalon",
+            "setting": "Zöld filctoll, 0,8 mm széles vonal, 0,5 mm sorsolásonként, a víz 24 mm-rel a vonalon túl.",
+            "reads": "LibreTexts: két egyforma foltnál 1,50-es felbontás mellett csak 0,13 % az átfedés.",
+            "why": "Azt ellenőrzi, mikortól nevezi az oldal szétváltnak a színezékeket. A forrás két számjegyet ad, a számítás 0,135 %-ot; 5 % megengedett."
+          }
+        }
+      },
+      "symbols": {
+        "chromatography_h": "a víz magassága",
+        "chromatography_x": "a folt közepének útja",
+        "chromatography_l": "a víz útja a vonalon túl",
+        "chromatography_k": "a papíron és a vízben töltött idő hányadosa, 3",
+        "chromatography_w": "a folt szélessége",
+        "chromatography_delta": "út sorsolásonként, 0,5",
+        "chromatography_n": "a sorsolások száma, 100",
+        "chromatography_R": "a haladás esélye, ½",
+        "chromatography_Rs": "két folt felbontása",
+        "chromatography_xs": "a két folt útja",
+        "chromatography_ws": "a két folt szélessége",
+        "chromatography_q": "az egyes színezékek hányada a rossz oldalon"
+      }
+    }
+  }
+}

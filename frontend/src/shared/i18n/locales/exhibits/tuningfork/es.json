@@ -1,0 +1,191 @@
+{
+  "experiments": {
+    "tuningfork": {
+      "at": {
+        "fork": "Un gran diapasón de acero, con púas de medio metro de largo y cuatro centímetros de grosor, se apoya en su mango. Vibra unas 130 veces por segundo.",
+        "strike": "Golpeado con una maza dura, suena metálico: con la fundamental llegan armónicos altos que no encajan con ella. Se apagan pronto y queda un tono puro.",
+        "turn": "Quien gira el diapasón que suena alrededor de su mango junto al oído lo oye fuerte en algunas direcciones y casi nada en otras."
+      },
+      "view_fork": "El diapasón de lado, con la flexión de cada modo",
+      "view_field": "El diapasón desde arriba, con su campo sonoro",
+      "view_spectrum": "Los tres tonos en el oído",
+      "view_trick": "Cómo se apagan los tres tonos tras un golpe fuerte",
+      "play": {
+        "title": "El diapasón junto al oído",
+        "hint": "Toque una púa para golpearla ahí, o elija una maza. Luego gire el diapasón frente al oído y busque las direcciones silenciosas.",
+        "mallet": "Maza",
+        "mallets": {
+          "soft": "Goma (blanda)",
+          "hard": "Metal (dura)"
+        },
+        "strike": "Golpear",
+        "quiet": "A la dirección más silenciosa",
+        "at": "Punto del golpe, fracción de la púa desde la horquilla",
+        "at_hint": "La página empieza en la punta. La marca en 78,3 % es el nodo del tono metálico: golpeado ahí, falta.",
+        "length": "Longitud de las púas",
+        "length_hint": "La página empieza con 50 cm y 4 cm de grosor: 130,0 Hz. El doble de largo suena cuatro veces más grave; 128 Hz piden 50,4 cm.",
+        "distance": "Distancia del oído",
+        "distance_hint": "Medida desde el centro entre las púas. Las marcas: 5 cm, junto al oído, y 70 cm, un brazo.",
+        "turn": "Giro del diapasón frente al oído",
+        "turn_hint": "0° significa que el oído está en la línea que pasa por ambas púas; 90°, transversal a ella. La marca en 45° está justo en medio.",
+        "fundamental": "Fundamental",
+        "clang": "Tono metálico",
+        "times": "{{ratio}} veces la fundamental",
+        "decay": "Tiempo de caída, fundamental",
+        "decay_clang": "Tiempo de caída, tono metálico",
+        "pure": "Puro tras",
+        "kr": "k·r de la fundamental",
+        "at_ear": "Fundamental en el oído",
+        "quietest": "Dirección más silenciosa",
+        "caption": "A la izquierda, el diapasón de lado, a escala: en cada púa la flexión de cada modo, tan ancha como vibra ahora, muy exagerada (la fundamental gruesa); círculos: los nodos del tono metálico y del tercer modo. A la derecha, el diapasón desde arriba, el oído a la derecha: cuán fuerte suenan la fundamental (superficie) y el tono metálico (discontinuo) en cada dirección a la distancia del oído, frente a la dirección de las púas; el punto: la fundamental en el oído.",
+        "sound_hint": "Toca los tres tonos tan fuertes como están ahora en el oído; un tono por encima de 4 kHz queda mudo.",
+        "status": {
+          "ringing": "{{t}} s tras el golpe: el tono metálico {{clang}} dB, el tercer modo {{third}} dB frente a la fundamental. Puro desde {{pure}} s.",
+          "pure": "{{t}} s tras el golpe: puro. Solo se oye la fundamental, {{hz}} Hz; los armónicos están más de 40 dB por debajo.",
+          "ear": "El oído a {{r}}, el diapasón girado {{turn}}°: la fundamental {{db}} dB frente a la dirección de las púas."
+        }
+      },
+      "spectrum": {
+        "axis_db": "dB",
+        "caption": "Cada barra tan alta como suena ahora el modo en el oído, frente a la fundamental en el golpe en la dirección de las púas; debajo, su frecuencia en Hz. Discontinua: 40 dB bajo la fundamental. Cuando ambos armónicos quedan por debajo, el tono cuenta como puro."
+      },
+      "trick": {
+        "axis_db": "dB",
+        "pure": "puro tras {{s}} s",
+        "caption": "Golpeado fuerte en la punta y oído a 5 cm en la dirección de las púas: cuán fuerte suena cada modo en los tres primeros segundos. En decibelios cada uno cae en línea recta, más empinada cuanto más alto vibra. Discontinua: desde aquí ambos armónicos están más de 40 dB bajo la fundamental."
+      },
+      "model": {
+        "intro": "El diapasón de la página es de acero (200 GPa, 7900 kg/m³), con púas de 50 cm de largo y 4 cm de grosor. Cada púa es una viga, empotrada en la horquilla y libre en la punta; en los modos que se oyen, las dos púas se mueven siempre una contra otra.",
+        "beam": "La ecuación de la viga de Euler y Bernoulli: la rigidez a flexión devuelve la púa, su masa la mantiene en movimiento. En la horquilla no tiene ni desplazamiento ni pendiente; en la punta, ni momento flector ni esfuerzo cortante.",
+        "tones": "Solo para ciertos valores β_n·L cumple una vibración las cuatro condiciones, y cada una vibra con su propia frecuencia. Para una púa rectangular de grosor b en la dirección de la vibración, I/A = b²/12.",
+        "roots": "Las primeras soluciones son β₁L = 1,8751, β₂L = 4,6941 y β₃L = 7,8548. Por eso los armónicos están a 6,267 y 17,547 veces la fundamental, no al doble y al triple como en una cuerda; la vieja regla 25/4 = 6¼ queda un 0,27 % por debajo. En el diapasón de la página son 130,0 Hz, 815,0 Hz y 2282 Hz. Púas el doble de largas suenan cuatro veces más graves; 128 Hz piden 50,4 cm.",
+        "shape": "La flexión de cada modo a lo largo de la púa, ξ desde la horquilla hasta la punta. Su cuadrado promedia 1 sobre la púa; su punta oscila ±2.",
+        "nodes": "El segundo modo, el tono metálico, tiene un nodo en 0,783 de la púa, 0,217 antes de la punta; el tercero tiene dos, en 0,504 y 0,868.",
+        "strike_intro": "Un golpe empuja la púa en un punto ξ₀. Cada modo recibe tanto como él mismo se desplaza ahí, por la fracción del impulso a su frecuencia. La fuerza de la maza sube y baja como media onda senoidal de duración T (supuesto: 0,05 ms para el metal, 2 ms para la goma).",
+        "strike": "La energía de cada modo tras el golpe. S es el módulo de la transformada de Fourier de la media onda senoidal dividido por su impulso (derivado). Un golpe corto da S casi 1 a cada modo; uno largo no alcanza a los altos.",
+        "decay_intro": "Golpeado fuerte en la punta, cada modo recibe casi la misma energía. Golpeado suave, el tono metálico queda 27,1 dB y el tercer modo 51,7 dB bajo la fundamental. Golpeado en el nodo, falta el tono metálico; golpeado en el centro de la púa, recibe 6,4 dB más que la fundamental.",
+        "decay": "Cada modo pierde en cada vaivén la misma fracción de su energía; el factor de calidad Q dice cuán poco. Los diapasones tienen un factor de calidad de unos 1000; que todos sus modos tengan el mismo es una suposición. En el tiempo τ la amplitud cae a 1/e: 2,45 s para la fundamental, 0,39 s para el tono metálico, 0,14 s para el tercer modo. Cada segundo pierden 3,5, 22,2 y 62,3 dB.",
+        "field_intro": "En su fundamental el diapasón es un cuadrupolo lineal: cada púa empuja el aire como un dipolo, y los dos dipolos vibran uno contra otro sobre la misma línea (Russell 2000).",
+        "field": "La presión sonora a la distancia r y con el ángulo θ respecto a la línea que pasa por ambas púas, en la forma de Russell. La página la divide por su valor en la dirección de las púas. Que cada armónico, cuyas púas también vibran una contra otra, radie igual con su propio k es derivado.",
+        "limits": "Cerca del diapasón (k·r pequeño) la presión va como 3cos²θ − 1: se anula a 54,7° y transversal a las púas es la mitad que en su dirección, 6,0 dB menos. Lejos (k·r grande) va como cos²θ: silencio transversal a las púas. La explicación habitual con 45° vale para un cuadrupolo lateral, no para el diapasón.",
+        "quiet": "La dirección más silenciosa, derivada: con u = 1 − 3cos²θ, el corchete de Russell por r² es u·(g + i·kr) − h; su módulo es mínimo en u*. Para todo k·r, u* está entre −2 y 1.",
+        "numbers": "El diapasón de la página, el oído a 5 cm: k·r = 0,119, silencio a 54,6°, ahí 71 dB menos que en la dirección de las púas. A 70 cm, un brazo, k·r = 1,67, la dirección más silenciosa 54,2° y 11,4 dB menos, la transversal 4,9 dB menos: para este diapasón grave un brazo sigue siendo cerca. A 2 m, k·r = 4,76, está a 73,4° y 14,2 dB más abajo; cuanto más lejos, más cerca de 90°."
+      },
+      "computed": {
+        "system": "La página no necesita un bucle temporal: la flexión de la púa es una suma de sus formas modales, cada una un oscilador amortiguado que el golpe pone en marcha.",
+        "modal": "Cada forma modal obedece su propia ecuación de oscilación de segundo orden, amortiguada por el factor de calidad Q e impulsada por la fuerza de la maza en el punto golpeado. Como el cuadrado de cada forma promedia 1 sobre la púa, a la derecha solo queda su valor en ξ₀.",
+        "solved": "Las formas son las autofunciones de la ecuación de la viga, sus autovalores las raíces β_n·L. La página las busca en pasos de 0,25 por un cambio de signo de cos x + 1/cosh x y luego divide el intervalo por la mitad hasta que ya no se puede; los nodos de las formas igual, en pasos de 0,01 de la púa. Tras el golpe cada forma vibra con su frecuencia y se apaga como e^(−t/τ), en forma cerrada.",
+        "drawing": "Todo se calcula en su navegador, con las mismas fórmulas que el motor de la página. Las flexiones en las púas están muy exageradas. El sonido toca cada modo como un seno, tan fuerte como está ahora en el oído; el volumen se ajusta igual a cualquier distancia, para que solo cuenten la dirección y la caída.",
+        "left_out": "Omitido: cuán bien cede cada modo su energía al aire y cómo la pondera el oído (la página muestra la energía y el sonido la toca tal cual); la flexibilidad de la horquilla y del mango, y la mano; los modos por encima del tercero, los transversales al plano del diapasón y aquellos en que ambas púas vibran igual; amplitudes tan grandes que las púas se vuelvan más rígidas, y la octava que da el mango sobre una mesa; el tamaño del diapasón en el campo sonoro, calculado como un punto, aunque en un diapasón grande las púas ya no están cerca entre sí para los armónicos; y el aire entre las púas, donde podría estar una cabeza."
+      },
+      "sweet": {
+        "trick": "El truco: cada modo pierde en cada vaivén la misma fracción de su energía. Un armónico que va y viene 6,27 veces más a menudo pierde por eso su energía 6,27 veces más rápido. En decibelios todos caen en línea recta, los altos con fuerte pendiente; queda la fundamental.",
+        "numbers": "Golpeados fuerte en la punta, los tres empiezan casi igual de fuertes. Tras un segundo la fundamental ha perdido 3,5 dB, el tono metálico 22,2 dB, el tercer modo 62,3 dB. Tras 2,14 s ambos armónicos están más de 40 dB bajo la fundamental: el tono es puro. Golpeado suave, ya tras 0,69 s."
+      },
+      "symbols": {
+        "E": "módulo de Young del acero",
+        "I": "momento de inercia de la sección de la púa",
+        "w": "desplazamiento de la púa",
+        "x": "posición a lo largo de la púa, desde la horquilla",
+        "mu": "masa por longitud de la púa, ρ por su sección",
+        "t": "tiempo",
+        "L": "longitud de la púa",
+        "betaL": "n-ésima solución de la condición, sin unidad",
+        "fn": "frecuencia del n-ésimo modo",
+        "b": "grosor de la púa en la dirección de la vibración",
+        "rho": "densidad del acero",
+        "phi": "forma del n-ésimo modo",
+        "xi": "posición a lo largo de la púa como fracción de su longitud",
+        "sigma": "número que deja libre la punta",
+        "En": "energía del n-ésimo modo tras el golpe",
+        "xi0": "punto del golpe como fracción de la púa desde la horquilla",
+        "S": "fracción del impulso a la frecuencia f",
+        "f": "frecuencia",
+        "T": "duración del contacto de la maza",
+        "an": "amplitud del n-ésimo modo",
+        "tau": "tiempo en que la amplitud cae a 1/e",
+        "Q": "factor de calidad",
+        "omega": "frecuencia angular del n-ésimo modo, 2π·f_n",
+        "p": "presión sonora",
+        "Aq": "intensidad de la fuente",
+        "r": "distancia desde el centro entre las púas",
+        "theta": "ángulo respecto a la línea que pasa por ambas púas",
+        "k": "número de onda",
+        "i": "unidad imaginaria",
+        "c": "velocidad del sonido, 343 m/s",
+        "thetaq": "dirección más silenciosa, entre 0° y 90°",
+        "uq": "valor de 1 − 3cos²θ donde la presión es mínima",
+        "gh": "magnitudes auxiliares a partir de k·r",
+        "q": "amplitud de la n-ésima forma en el tiempo",
+        "F": "fuerza de la maza"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tuningfork": {
+          "fundamental": {
+            "title": "La fundamental del diapasón: 130,047 Hz",
+            "setting": "El diapasón de la página: acero, púas de 50 cm de largo y 4 cm de grosor, golpeado fuerte en la punta.",
+            "reads": "Con el modelo de viga de Euler–Bernoulli, la frecuencia fundamental de un diapasón es f = α²/(2πL²)·√(EI/(ρA)), α ≈ 1,875 la menor solución positiva de cos α · cosh α = −1; I/A es b²/12 para púas de sección rectangular de ancho b en la dirección del movimiento. Las primeras raíces son β₁L = 0,596864π, β₂L = 1,49418π … El acero A36 tiene un módulo de Young de 200 GPa; la densidad del acero suele estar entre 7750 y 8050 kg/m³.",
+            "why": "Comprueba la fundamental de la página frente a la fórmula de la fuente, con la raíz tabulada y el centro del rango de densidad, 7900 kg/m³. A mano: (0,596864π)²/(2π · 0,5²) · 0,04 · √(200·10⁹/(12 · 7900)) = 130,047 Hz."
+          },
+          "clang": {
+            "title": "El tono metálico: 6,267 veces la fundamental",
+            "setting": "El diapasón de la página, golpeado fuerte en la punta: fundamental y tono metálico casi igual de fuertes.",
+            "reads": "Las raíces son β₁L = 0,596864π y β₂L = 1,49418π. Russell: el segundo modo de una barra libre-libre está a 2,78 veces la fundamental, el de una barra empotrada-libre a 6,26 veces. Rossing, Russell y Brown: los modos simétricos pueden modelarse como el movimiento de dos vigas en voladizo.",
+            "why": "Comprueba que el tono metálico no es un múltiplo entero de la fundamental: las frecuencias van como los cuadrados de las raíces. A mano: (1,49418/0,596864)² = 6,26693; Russell lo trunca a 6,26."
+          },
+          "node": {
+            "title": "El nodo del tono metálico: 0,783 de la púa",
+            "setting": "Golpeado fuerte, justo en el nodo del tono metálico: falta el tono metálico.",
+            "reads": "La forma de un modo es ŵ_n = A₁[(cosh β_n x − cos β_n x) + (cos β_n L + cosh β_n L)/(sin β_n L + sinh β_n L) · (sin β_n x − sinh β_n x)]. Russell: el segundo modo tiene un nodo aproximadamente a un cuarto de la longitud de la púa desde el extremo libre; un golpe ahí excita la fundamental pero no el segundo modo.",
+            "why": "Comprueba dónde dibuja la página el nodo del tono metálico y dónde un golpe lo omite: en 0,78344 de la púa desde la horquilla, 0,217 antes de la punta, el «aproximadamente un cuarto» de Russell.",
+            "step": "La forma de la fuente con β₂L = 1,49418π es positiva en el centro de la púa y negativa en la punta; entre ambos se anula, hallado dividiendo por la mitad 60 veces. Ninguna fuente da el punto como número; Russell lo da aproximado."
+          },
+          "decay": {
+            "title": "Qué tan rápido se apaga la fundamental: 2,448 s",
+            "setting": "El diapasón de la página, golpeado fuerte en la punta.",
+            "reads": "La envolvente de la oscilación decae como e^(−t/τ), con τ = 2Q/ω_N. Los diapasones tienen factores de calidad de unos 1000. Al golpear el diapasón, poca energía va a los armónicos; además se apagan proporcionalmente más rápido, dejando una onda senoidal pura en la fundamental.",
+            "why": "Comprueba que la página toma el tiempo de la amplitud, no el de la energía, que es la mitad. A mano: 2 · 1000/(2π · 130,047 Hz) = 2,4476 s."
+          },
+          "quiet_near": {
+            "title": "Cerca del diapasón: silencio a unos 54°",
+            "setting": "Púas de 27,63 cm, es decir 426 Hz como el diapasón de Russell, el oído a 5 cm: k·r = 0,390; el diapasón girado 54°.",
+            "reads": "La ecuación (4) de Russell para la presión de un cuadrupolo lineal, dos dipolos opuestos en una línea: p(r,θ) = (A/r)[(1 − 3cos²θ)(ik/r − 1/r² + k²/3) − k²/3]. Para r = 0,05 m de una fuente de 426 Hz, k·r = 0,39, los mínimos no están a 45°, como los daría un cuadrupolo lateral; el primero está a aproximadamente 54°.",
+            "why": "Comprueba la dirección más silenciosa de la página frente a la cifra de Russell: la página halla 53,81°, Russell da «aproximadamente 54°»; se admite medio grado."
+          },
+          "across": {
+            "title": "Transversal a las púas: unos 5 dB menos",
+            "setting": "Como arriba, el diapasón girado 90°: el oído transversal a las púas.",
+            "reads": "Russell: con k·r = 0,39 hay cuatro máximos, dos en el plano del diapasón y dos perpendiculares; los perpendiculares al plano, a 90° y 270°, son aproximadamente 5 dB más bajos que los de 0° y 180°.",
+            "why": "Comprueba cuánto más silencioso es el diapasón transversal a sus púas que en su dirección: la página halla 5,43 dB, Russell da «aproximadamente 5 dB»; se admite medio decibelio, un 10 %."
+          }
+        }
+      },
+      "symbols": {
+        "tuningfork_f1": "fundamental del diapasón",
+        "tuningfork_betaL": "solución de cosh βL · cos βL + 1 = 0",
+        "tuningfork_L": "longitud de la púa",
+        "tuningfork_E": "módulo de Young",
+        "tuningfork_I": "momento de inercia de la sección de la púa",
+        "tuningfork_rho": "densidad",
+        "tuningfork_A": "sección de la púa",
+        "tuningfork_b": "grosor de la púa en la dirección de la vibración",
+        "tuningfork_fn": "frecuencia del n-ésimo modo",
+        "tuningfork_w2": "forma del segundo modo",
+        "tuningfork_beta2": "número de onda del segundo modo, β₂L entre L",
+        "tuningfork_x": "posición a lo largo de la púa, desde la horquilla",
+        "tuningfork_tau": "tiempo en que la amplitud cae a 1/e",
+        "tuningfork_Q": "factor de calidad",
+        "tuningfork_omega": "frecuencia angular de la fundamental",
+        "tuningfork_p": "presión sonora",
+        "tuningfork_Aq": "intensidad de la fuente",
+        "tuningfork_r": "distancia desde el centro del diapasón",
+        "tuningfork_theta": "ángulo respecto a la línea que pasa por ambas púas",
+        "tuningfork_k": "número de onda",
+        "tuningfork_thetaq": "dirección más silenciosa",
+        "tuningfork_dL": "diferencia de nivel"
+      }
+    }
+  }
+}

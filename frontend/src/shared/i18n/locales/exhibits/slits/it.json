@@ -1,0 +1,137 @@
+{
+  "experiments": {
+    "slits": {
+      "at": {
+        "laser": "Un laser illumina una lastra con due fenditure strette, larghe e distanti solo frazioni di millimetro.",
+        "stripes": "Sulla parete dietro compare una fila di frange chiare e scure – non due strisce luminose.",
+        "cover": "Se si copre una fenditura, le frange spariscono: resta una larga macchia chiara, anche dove un attimo prima era buio."
+      },
+      "setup_view": "Il laser, la lastra con le due fenditure e la parete",
+      "wall_view": "La parete dietro le fenditure con la sua figura",
+      "play": {
+        "title": "Luce attraverso due fenditure",
+        "hint": "Scelga il laser o la luce bianca, cambi il colore del laser e copra una fenditura.",
+        "light": "Luce",
+        "lights": {
+          "laser": "Laser",
+          "white": "Luce bianca"
+        },
+        "wavelength": "Lunghezza d’onda del laser",
+        "wavelength_hint": "Dal viola (400 nm) al rosso (700 nm).",
+        "cover": "Coprire una fenditura",
+        "cover_hint": "Solo una fenditura lascia passare la luce.",
+        "caption": "In alto il dispositivo, sotto la parete come la vede lei: tutta la banda centrale di una fenditura e un po’ oltre. I colori sullo schermo sono solo approssimati.",
+        "plate": "Fenditure",
+        "wall": "Parete",
+        "status_both": "Due fenditure: frange distanti {{spacing}} mm.",
+        "status_one": "Una fenditura: una larga macchia chiara, senza frange – e al centro chiara solo un quarto.",
+        "near": "La parete è più vicina di quanto la formula permetta: con fenditure così larghe è esatta all'uno per cento solo da {{near}} m in su."
+      },
+      "figures": {
+        "spacing": "Distanza delle frange",
+        "first_dark": "Prima frangia scura a",
+        "stripes": "Frange chiare nella banda centrale",
+        "one_slit_there": "Una fenditura da sola sulla prima frangia scura"
+      },
+      "change": {
+        "title": "Cambiare le fenditure",
+        "hint": "Avvicini le fenditure, le allarghi o allontani la parete.",
+        "spacing": "Distanza delle fenditure",
+        "spacing_hint": "Dal centro dell’una al centro dell’altra.",
+        "width": "Larghezza di una fenditura",
+        "width_hint": "Più è stretta, più è larga la banda centrale.",
+        "distance": "Distanza dalla parete",
+        "distance_hint": "Quanto dietro le fenditure sta la parete."
+      },
+      "chart": {
+        "hint": "La luminosità sulla parete a {{nm}} nm, con due fenditure e con una; 1 è il centro con due fenditure.",
+        "both": "Due fenditure",
+        "one": "Una fenditura",
+        "light": "Luminosità",
+        "along": "Punto sulla parete"
+      },
+      "model": {
+        "intro": "La luce è un’onda. Da ogni fenditura parte un’onda verso ogni punto della parete; lì le due si sommano.",
+        "path": "La differenza di cammino delle due onde. Se è un numero intero di lunghezze d’onda, arrivano in fase: chiaro. Se è mezza lunghezza d’onda in più, si annullano: buio.",
+        "intensity": "La luminosità sulla parete (Fraunhofer): ogni fenditura da sola dà l’ampia banda centrale (sin β/β)², le due insieme le frange al suo interno (cos² α).",
+        "stripes": "La distanza delle frange sulla parete: più grande la lunghezza d’onda e più lontana la parete, più è grande; più distanti le fenditure, più è piccola."
+      },
+      "symbols": {
+        "ds": "Differenza di cammino",
+        "d": "Distanza delle fenditure",
+        "theta": "Angolo rispetto alla direzione diritta",
+        "i": "Luminosità",
+        "i0": "Luminosità al centro, con due fenditure",
+        "a": "Larghezza di una fenditura",
+        "lambda": "Lunghezza d’onda",
+        "dy": "Distanza delle frange sulla parete",
+        "l": "Distanza dalla parete"
+      },
+      "sweet": {
+        "dark": "Il trucco: sulla prima frangia scura una fenditura da sola dà il 97 % della luminosità del suo centro. Aprendo la seconda fenditura arriva più luce – e proprio lì diventa buio. Le due onde arrivano sfasate di mezza lunghezza d’onda e si annullano. Luce più luce dà buio.",
+        "colours": "Con la luce bianca ogni colore ha le sue frange, quelle rosse più distanti di quelle blu. Solo il centro è chiaro per tutti: resta bianco, accanto le frange si colorano. Dove il rosso si annulla, il blu brilla ancora.",
+        "one_label": "Una fenditura aperta",
+        "two_label": "Due fenditure aperte, disegnate con la stessa luminosità"
+      },
+      "computed": {
+        "system": "La pagina calcola la luminosità in ogni punto della parete con la formula per una parete lontana (Fraunhofer). Il laser è rosso, 650 nm; le fenditure distano 0,25 mm e sono larghe 0,05 mm ciascuna, la parete sta 2 m dietro. Allora le frange distano 5,2 mm, la prima scura è a 2,6 mm dal centro, e 9 frange chiare stanno nella banda centrale di una fenditura, che arriva a 26 mm da ciascun lato del centro.",
+        "colours": "Il colore del laser è quello della sua lunghezza d’onda, saturo quanto lo schermo può mostrarlo e chiaro quanto la luce lì. Luce bianca: per 81 lunghezze d’onda ciascuna con la propria figura, pesate con la sensibilità dell’occhio ai colori (CIE 1931) e convertite nei colori dello schermo (sRGB).",
+        "check": "I test della pagina dividono ogni fenditura in 400 strisce sottili, sommano le onde di tutte le strisce in ogni punto della parete (Huygens) e confrontano il risultato con la formula. Verificano che le frange scure siano esattamente buie dove una fenditura da sola dà luce, e che la luce bianca sia blu dove il rosso si annulla. Il calcolo avviene nel suo browser, con le stesse formule del motore di calcolo della pagina.",
+        "left_out": "Tralasciato: che la parete non è infinitamente lontana (la formula è esatta all’uno per cento appena è a più di trentacinque volte a²/λ, a la larghezza di una fenditura: qui 13 cm; più vicino, la pagina lo dice); la larghezza e l’apertura del fascio laser, che fanno sfumare le frange in alto e in basso; i bordi e lo spessore delle fenditure; la polarizzazione della luce."
+      }
+    },
+    "checks": {
+      "cases": {
+        "slits": {
+          "spacing": {
+            "title": "La distanza delle frange",
+            "setting": "L'exhibit: laser rosso, 650 nm, fenditure distanti 0,25 mm e larghe 0,05 mm, la parete 2 m dietro; dalla prima frangia scura alla seconda.",
+            "reads": "È buio dove i cammini dalle due fenditure differiscono di mezza lunghezza d'onda, una e mezza, due e mezza… Per piccoli angoli le frange distano λ·D/d.",
+            "why": "Verifica la distanza delle fenditure nella figura: 5,2 mm, misurati sulla figura che disegna la pagina. La formula assume piccoli angoli, per questo la figura è più larga di 1,1 · 10⁻⁵.",
+            "step": "La fonte dà le frange scure a d·sin θ = (m + ½)λ e, per piccoli angoli, quelle chiare a y = mλD/d. Quelle scure stanno a metà tra quelle chiare, quindi sono altrettanto distanti."
+          },
+          "one_slit_dark": {
+            "title": "Una fenditura da sola: il primo buio",
+            "setting": "Come sopra, una fenditura coperta; il primo buio accanto al centro.",
+            "reads": "Una fenditura da sola è buia dove i cammini dai suoi due bordi differiscono di una lunghezza d'onda intera: ogni striscia della fenditura ne ha allora un'altra che la annulla.",
+            "why": "Verifica la larghezza della fenditura nella figura: 26,002 mm accanto al centro, come la disegna la pagina."
+          },
+          "quarter": {
+            "title": "Una fenditura dà un quarto, non la metà",
+            "setting": "Come sopra, una fenditura coperta; la luminosità al centro.",
+            "reads": "Al centro le due onde arrivano in fase: le loro ampiezze si sommano al doppio, e la luminosità ne è il quadrato, quattro volte quella di una fenditura.",
+            "why": "Verifica che la pagina sommi le onde e solo dopo elevi al quadrato, invece di sommare le luminosità: una fenditura dà 0,25 del centro con due.",
+            "step": "La prima fonte dà che le ampiezze di onde uguali in fase si sommano, la seconda che la luminosità ne è il quadrato: E² contro (2E)²."
+          },
+          "first_bright": {
+            "title": "La prima frangia chiara è più debole",
+            "setting": "Come sopra, entrambe le fenditure aperte; la luminosità della prima frangia chiara accanto al centro.",
+            "reads": "Ogni fenditura da sola diventa più buia verso i lati. La prima frangia chiara della coppia sta a d·sin θ = λ, e lì ogni fenditura dà solo (sin β/β)² del suo centro.",
+            "why": "Verifica come la larghezza delle fenditure attenua le frange: 0,8751 del centro per fenditure distanti cinque volte la loro larghezza."
+          },
+          "missing": {
+            "title": "Manca la quinta frangia",
+            "setting": "Come sopra, entrambe le fenditure aperte; la luminosità dove starebbe la quinta frangia chiara.",
+            "reads": "Le fenditure distano cinque volte la loro larghezza. Dove le due si rinforzano per la quinta volta, ciascuna da sola è buia, e non resta nulla da rinforzare.",
+            "why": "Verifica che frange e attenuazione siano calcolate con lo stesso angolo: lì 10⁻³³, cioè buio.",
+            "step": "La prima fonte dà le frange chiare a d·sin θ = mλ, la seconda il buio di una fenditura a a·sin θ = λ. Con d = 5a la quinta frangia chiara e il primo buio coincidono; la terza lo chiama un ordine mancante."
+          }
+        }
+      },
+      "symbols": {
+        "D_wall": "distanza della parete dalle fenditure",
+        "d_slits": "distanza tra i centri delle fenditure",
+        "a_slit": "larghezza di una fenditura",
+        "theta_beam": "angolo rispetto alla direzione del fascio",
+        "m_order": "ordine: il numero della frangia",
+        "dy_stripes": "distanza delle frange sulla parete",
+        "y_wall": "posizione sulla parete, dal centro",
+        "I_one": "luminosità al centro con una fenditura",
+        "I_two": "luminosità al centro con entrambe",
+        "E_amp": "ampiezza dell'onda di una fenditura",
+        "I_rel": "luminosità, rispetto al centro",
+        "beta_slit": "metà della differenza di cammino attraverso una fenditura, come angolo"
+      }
+    }
+  }
+}

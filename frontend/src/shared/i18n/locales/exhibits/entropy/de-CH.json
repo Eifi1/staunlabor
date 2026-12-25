@@ -1,0 +1,204 @@
+{
+  "experiments": {
+    "entropy": {
+      "at": {
+        "cards": "Ein Satz liegt in Kärtchen auf dem Tisch, auf jedem ein Zeichen, gestapelt nach gleichen. Der Stapel mit den e ist hoch, für manche Buchstaben liegt nur ein einziges Kärtchen da.",
+        "mobile": "Nun bindet man die zwei leichtesten Stapel mit zwei Fäden zusammen, legt das Paar als neuen Stapel zurück und beginnt von vorn, bis alles an einem Punkt hängt wie ein Mobile. Der Weg von oben zu einem Zeichen ist sein Codewort: links 0, rechts 1. Was oft vorkommt, hängt weit oben.",
+        "history": "Claude Shannon hat 1948 berechnet, wie viele Bits eine Nachricht mindestens braucht. Den besten Code aus ganzen Wörtern fand 1951 der Student David Huffman, für eine Semesterarbeit, die ihm die Prüfung ersparte."
+      },
+      "view_tree": "Huffmans Baum: jedes Zeichen so viele Stufen tief, wie sein Codewort Bits hat",
+      "view_bits": "Der Text dreimal, jedes Zeichen so breit wie seine Bits: gleich lange Wörter, Huffman und Informationsgehalt",
+      "view_trick": "Die Länge jedes Codeworts gegen den Anteil seines Zeichens",
+      "view_context": "Shannons Zahlen für Englisch: Bits je Buchstabe gegen die Zahl der schon bekannten Buchstaben",
+      "view_blocks": "Bits je Wurf gegen die Zahl der Würfe je Codewort",
+      "view_coin": "Die Entropie eines Wurfs gegen die Chance auf Kopf",
+      "tree": {
+        "bits": "Bits",
+        "caption": "Huffmans Baum. Jeder Schritt nach unten ist ein Bit, 0 nach links, 1 nach rechts; am linken Rand die Bits bis zu dieser Stufe. Je kräftiger ein Kästchen, desto häufiger das Zeichen; «␣» ist der Leerschlag. Hervorgehoben: der Weg zum gewählten Zeichen."
+      },
+      "words": {
+        "label": "Die Zeichen und ihre Codewörter, das häufigste zuerst",
+        "picked": "«{{a}}»: Anteil {{share}} %, trägt {{ideal}} Bit, Länge des Codeworts {{bits}} Bit."
+      },
+      "bits": {
+        "even": "gleich lange Wörter: {{bits}} Bit",
+        "huffman": "Huffmans Wörter: {{bits}} Bit",
+        "least": "Entropie, die Untergrenze: {{bits}} Bit",
+        "caption": "Der Text dreimal im selben Massstab, jedes Zeichen so breit wie seine Bits: mit gleich langen Wörtern, mit Huffmans Wörtern und mit dem, was es trägt, log₂(1/p).",
+        "stream": "Der Text in Huffmans Wörtern, ohne Lücken:",
+        "back": "Von links zurückgelesen, Zeichen für Zeichen:"
+      },
+      "play": {
+        "title": "Ein Text, so kurz wie möglich",
+        "hint": "Schreiben Sie einen Text, oder wählen Sie eine Buchstabentabelle, die Münze oder den Würfel. Der Baum gibt jedem Zeichen sein Codewort. Mit Start baut er sich Paar für Paar auf, «+1» macht einen Schritt.",
+        "apart": "Zerlegen",
+        "step": "Ein Paar verbinden",
+        "source": "Was codiert wird",
+        "text": "Text",
+        "sample": "Der See lebt: Enten, Nebel, ein Segel, und jede Welle redet leise weiter.",
+        "sample_hint": "Der Beispielsatz ist für diese Seite geschrieben. Höchstens {{most}} Zeichen; was Sie schreiben, bleibt in Ihrem Browser.",
+        "text_hint": "Höchstens {{most}} Zeichen. Was Sie schreiben, bleibt in Ihrem Browser und wird weder gespeichert noch gesendet.",
+        "status": {
+          "empty": "Schreiben Sie einen Text, um ihn zu codieren.",
+          "single": "Nur «{{a}}»: Es gibt nichts zu unterscheiden, das Codewort ist leer. Zu melden bliebe einzig, wie oft das Zeichen kommt.",
+          "apart": "Noch hängt nichts zusammen, verschiedene Zeichen: {{k}}. Verbunden werden immer die zwei leichtesten.",
+          "joined": "Schritt {{i}} von {{all}}: «{{a}}» und «{{b}}» sind die leichtesten. Verbunden wiegen sie {{share}} %.",
+          "text": "Zeichen: {{n}}, verschiedene: {{k}}. In UTF-8 braucht der Text {{utf8}} Bit, mit Huffman {{huffman}}. Unter {{least}} Bit kommt kein Code, der jedem Zeichen ein eigenes Wort gibt.",
+          "table": "Verschiedene Zeichen: {{k}}. Gleich lange Wörter brauchen {{even}} Bit je Zeichen, Huffmans im Mittel {{mean}}; die Entropie, die Untergrenze, ist {{h}} Bit."
+        },
+        "entropy_tile": "Entropie je Zeichen",
+        "mean_tile": "Huffman je Zeichen",
+        "even_tile": "Gleich lange Wörter",
+        "kinds_tile": "Verschiedene Zeichen",
+        "huffman_tile": "Text mit Huffman",
+        "table_note": "dazu {{table}} Bit für den Baum",
+        "utf8_tile": "Text in UTF-8",
+        "even_note": "gleich lange Wörter: {{even}} Bit"
+      },
+      "sources": {
+        "text": "Eigener Text",
+        "german": "Deutsche Buchstaben",
+        "english": "Englische Buchstaben",
+        "shannon": "Shannons vier Buchstaben",
+        "huffman": "Huffmans dreizehn Nachrichten",
+        "coin": "Münze",
+        "die": "Würfel"
+      },
+      "credits": {
+        "german": "Die Anteile nach Beutelspacher, «Kryptologie» (2005), wie die deutsche Wikipedia sie aufführt: ä, ö, ü als ae, oe, ue gezählt, das Eszett weggelassen.",
+        "english": "Die Anteile nach MacKay, «Information Theory, Inference, and Learning Algorithms» (2003), Tabelle 2.9: 26 Buchstaben und der Leerschlag.",
+        "shannon": "Das Beispiel aus Shannons Arbeit von 1948: A in der Hälfte der Fälle, B in einem Viertel, C und D in je einem Achtel.",
+        "huffman": "Das Beispiel aus Huffmans Arbeit von 1952, Tabelle I: dreizehn Nachrichten, die häufigste mit 20 %, die seltenste mit 1 %.",
+        "coin": "Eine faire Münze: zwei Seiten, je die Hälfte der Fälle.",
+        "die": "Ein fairer Würfel: sechs Augenzahlen, jede in einem Sechstel der Fälle."
+      },
+      "coin": {
+        "title": "Unter ein Bit: Würfe in Blöcken",
+        "hint": "Eine verbogene Münze fällt meist auf Kopf, ein Wurf sagt also wenig. Doch ein Codewort hat mindestens ein Bit. Geben Sie mehreren Würfen ein gemeinsames Wort.",
+        "caption_blocks": "Punkte: die Bits je Wurf, wenn 1 bis 8 Würfe ein Wort teilen, der eingestellte Block umringt. Linie: die Entropie. Gestrichelt: die Grenze H + 1/n, unter der jeder Punkt bleibt.",
+        "caption_curve": "Was ein Wurf trägt, gegen die Chance auf Kopf: ein ganzes Bit bei der fairen Münze, nichts bei einer, die immer gleich fällt.",
+        "axis_bits": "Bits je Wurf",
+        "axis_block": "Würfe je Codewort",
+        "axis_entropy": "Entropie in Bit",
+        "axis_share": "Chance auf Kopf",
+        "share": "Chance auf Kopf",
+        "share_hint": "50 % ist eine faire Münze. MacKay rechnet mit 90 %.",
+        "block": "Würfe je Codewort",
+        "block_hint": "Acht Würfe haben 256 Ausgänge, jeder mit seinem eigenen Wort.",
+        "status_one": "Ein Wort je Wurf braucht 1 Bit, obwohl der Wurf nur {{h}} Bit trägt.",
+        "status": "Je {{n}} Würfe teilen ein Wort, Wörter im Code: {{words}}. Im Mittel sind das {{mean}} Bit je Wurf; die Entropie ist {{h}} Bit.",
+        "entropy_tile": "Entropie je Wurf",
+        "mean_tile": "Code je Wurf",
+        "shortest_tile": "Kürzestes Wort",
+        "longest_tile": "Längstes Wort"
+      },
+      "trick": {
+        "axis_bits": "Bits des Codeworts",
+        "axis_share": "Anteil des Zeichens",
+        "caption": "Jeder Punkt ist ein Zeichen des Codes oben, waagrecht sein Anteil, bei jeder Marke halbiert, senkrecht die Bits seines Worts. Die gestrichelte Linie ist log₂(1/p): ein Bit mehr bei jedem Halbieren."
+      },
+      "context": {
+        "axis_bits": "Bits je Buchstabe",
+        "axis_known": "bekannte Buchstaben davor",
+        "caption": "Englisch nach Shannon (1951). Band: zwischen seiner unteren und seiner oberen Grenze aus den Rateversuchen, ganz rechts mit 100 bekannten Buchstaben. Quadrate: aus Tabellen einzelner Buchstaben, Paare und Dreiergruppen."
+      },
+      "sweet": {
+        "trick": "Der Trick: Ein Zeichen trägt so viele Bits, wie man das Ganze halbieren muss, um bei seinem Anteil anzukommen. Kommt es in der Hälfte der Fälle, genügt ein Bit; in einem Viertel zwei, in einem Achtel drei. Wer jedem Zeichen ein Wort etwa dieser Länge gibt, spart bei den häufigen mehr, als er bei den seltenen drauflegt.",
+        "numbers": "Shannons vier Buchstaben treffen die Linie genau: A ist 0, B 10, C 110, D 111, im Mittel 1.75 statt 2 Bit. Deutsche Buchstaben liegen dazwischen: Das e mit 17.40 % trägt 2.52 Bit und bekommt 3, das q mit 0.02 % trägt 12.29 und bekommt 11. Dieses Runden auf ganze Bits kostet im Mittel nur 0.04 Bit je Buchstabe."
+      },
+      "model": {
+        "intro": "Ein Bit ist die Antwort auf eine Frage mit Ja oder Nein, wenn beides gleich wahrscheinlich ist. Wie viele solche Antworten in einem Zeichen stecken, hängt davon ab, wie überraschend es kommt. Was die Nachricht bedeutet, spielt dabei keine Rolle.",
+        "information": "Ein Zeichen, das mit der Chance p kommt, trägt so viele Bits, wie oft man 1 halbieren muss, um p zu erreichen. Seltene Zeichen tragen viel, häufige wenig.",
+        "information_numbers": "Eine Seite der fairen Münze trägt 1 Bit, eine Augenzahl des Würfels log₂ 6 = 2.58 Bit.",
+        "entropy": "Die Entropie ist der Mittelwert davon, jedes Zeichen so oft gezählt, wie es kommt. Sie ist am grössten, wenn alle Zeichen gleich häufig sind, und null, wenn nur eines vorkommt.",
+        "entropy_numbers": "Wären die 26 Buchstaben gleich häufig, trüge jeder 4.70 Bit. Mit den Anteilen des Deutschen sind es 4.06, im Englischen mit dem Leerschlag 4.11.",
+        "huffman": "Huffmans Code beginnt bei den seltensten: Die zwei leichtesten Zeichen bekommen die längsten Wörter, die sich nur im letzten Bit unterscheiden, und zählen fortan als eines. So geht es weiter, bis eines übrig ist. Kein Wort ist der Anfang eines anderen, darum braucht es keine Lücken zwischen den Wörtern.",
+        "mean": "Die mittlere Länge L zählt jedes Codewort so oft, wie sein Zeichen kommt. Kein Code aus ganzen Wörtern, je eines pro Zeichen, unterschreitet die Entropie, und Huffmans liegt immer weniger als ein Bit darüber.",
+        "mean_numbers": "Deutsch: 4.10 Bit je Buchstabe, 18 % weniger als mit Wörtern zu 5 Bit. Huffmans eigene dreizehn Nachrichten: 3.42 Bit bei einer Entropie von 3.35. Der Würfel: 2.67 Bit bei 2.58.",
+        "kraft": "Kurze Wörter sind knapp. Jedes Wort verbraucht einen Teil eines festen Vorrats, ein Wort zu einem Bit die Hälfte, eines zu zwei Bit ein Viertel; mehr als das Ganze lässt sich nicht verteilen.",
+        "kraft_numbers": "Huffmans Code schöpft den Vorrat genau aus: Für Shannons Wörter ist ½ + ¼ + ⅛ + ⅛ = 1. Wer ein Wort verkürzt, muss ein anderes verlängern.",
+        "blocks": "Teilen n Würfe ein Wort, so verteilt sich das Bit, das beim Runden höchstens verloren geht, auf alle n: Die Länge je Wurf rückt gegen die Entropie. Das ist Shannons Satz von der Quellencodierung im Kleinen.",
+        "blocks_numbers": "Bei 90 % Kopf trägt ein Wurf 0.469 Bit. Einzeln codiert braucht er 1 Bit, zu zweit 0.645, zu dritt 0.533, zu sechst 0.470. Es geht nicht bei jedem Schritt hinunter: Zu acht sind es 0.476.",
+        "context_intro": "Buchstaben einer Sprache fallen nicht wie Würfel. Nach einem q kommt fast sicher ein u. Wer die Buchstaben davor kennt, wird vom nächsten weniger überrascht:",
+        "context": "Die Entropie des nächsten Buchstabens j, wenn die N − 1 davor, b, bekannt sind: über alle Anfänge gemittelt, wie überraschend er dann noch kommt.",
+        "context_numbers": "Shannon rechnete 1951 für die 26 Buchstaben des Englischen aus Tabellen: 4.14 Bit ohne Vorwissen, 3.56 mit einem Buchstaben davor, 3.3 mit zweien. Für längere Anfänge liess er raten, nun mit dem Leerschlag: Mit 100 bekannten Buchstaben blieben zwischen 0.6 und 1.3 Bit. Geschriebenes Englisch trägt also etwa ein Bit je Buchstabe; der Rest, rund 75 %, steht durch die Sprache schon fest. Deshalb kommen Programme, die ganze Wörter und Wendungen wiedererkennen, unter die Entropie einzelner Buchstaben."
+      },
+      "computed": {
+        "system": "Hier wird nichts integriert, nur gezählt, sortiert und addiert. Die Seite zählt die Zeichen Ihres Textes und verbindet k − 1 Mal die zwei leichtesten. Wiegen zwei gleich viel, kommen Zeichen vor Knoten, die häufigeren zuerst; die mittlere Länge hängt nicht davon ab.",
+        "sum": "Die mittlere Länge ist die Summe aller Knotengewichte, geteilt durch das Gewicht des Ganzen: Jedes Verbinden legt allem, was darunter hängt, ein Bit dazu.",
+        "text": "UTF-8 schreibt die Buchstaben a bis z mit 8 Bit, ä oder é mit 16, 四 mit 24. Wer den Huffman-Text lesen soll, braucht auch den Baum: ein Bit je Knoten und je Zeichen, dazu die Zeichen in UTF-8. Bei einem kurzen Satz zehrt das einen guten Teil dessen auf, was der Code spart, manchmal alles.",
+        "left_out": "Weggelassen sind Codes, die beim Lesen mitlernen oder die Zeichen davor nutzen (Lempel-Ziv, arithmetische Codierung); sie kommen unter die Entropie einzelner Zeichen. Ebenso das Weglassen mit Absicht wie bei Bild und Ton, und die Bedeutung der Nachricht."
+      },
+      "symbols": {
+        "h": "was Zeichen i trägt (Informationsgehalt)",
+        "p": "Chance oder Anteil des Zeichens i",
+        "H": "Entropie: Bits je Zeichen im Mittel",
+        "L": "mittlere Länge der Codewörter",
+        "l": "Länge des Codeworts von Zeichen i",
+        "n": "Zahl der Würfe, die ein Wort teilen",
+        "Ln": "mittlere Länge der Wörter für n Würfe",
+        "H_toss": "Entropie eines Wurfs",
+        "FN": "Entropie des nächsten Buchstabens, wenn N − 1 bekannt sind",
+        "b": "die N − 1 Buchstaben davor",
+        "j": "der nächste Buchstabe",
+        "pbj": "Anteil der Folge b, dann j",
+        "pj": "Chance auf j nach b",
+        "wj": "Gewicht des Knotens aus Schritt j",
+        "W": "Gewicht aller Zeichen zusammen",
+        "k": "Zahl der verschiedenen Zeichen"
+      }
+    },
+    "checks": {
+      "cases": {
+        "entropy": {
+          "four_letters": {
+            "title": "Shannons vier Buchstaben: 7/4 Bit",
+            "setting": "Shannons vier Buchstaben: A ½, B ¼, C und D je ⅛.",
+            "reads": "Shannon gibt den vier Buchstaben die Wörter 0, 10, 110 und 111 und erreicht damit genau die Entropie: im Mittel 7/4 Binärziffern je Buchstabe.",
+            "why": "Prüft Huffmans Code der Seite an Shannons eigenem Beispiel. Von Hand: ½ · 1 + ¼ · 2 + ⅛ · 3 + ⅛ · 3 = 1.75."
+          },
+          "huffman_1952": {
+            "title": "Huffmans dreizehn Nachrichten: 3.42 Bit",
+            "setting": "Huffmans dreizehn Nachrichten aus Tabelle I.",
+            "reads": "Huffman verbindet in Tabelle I dreizehn Nachrichten von 20 % bis 1 % in zwölf Schritten; Tabelle II nennt die mittlere Länge 3.42.",
+            "why": "Prüft den Baum der Seite an Huffmans eigener Tabelle. Seine Wörter sind teils anders lang, weil gleiche Gewichte die Wahl lassen; das Mittel bleibt dasselbe."
+          },
+          "sentence": {
+            "title": "Wikipedias Satz: 135 Bit",
+            "setting": "Der Text «this is an example of a huffman tree».",
+            "reads": "Der Satz hat 36 Zeichen; mit seinem Huffman-Code sind es 135 Bit statt 288 mit 8 Bit je Zeichen, den Baum nicht mitgerechnet (Wikipedia).",
+            "why": "Prüft das Zählen, den Baum und die Bits an einem ganzen Text, mit Leerschlägen."
+          },
+          "german": {
+            "title": "Deutsche Buchstaben: 4.0629 Bit",
+            "setting": "Deutsche Buchstaben, 26 ohne Eszett.",
+            "reads": "Aus der Buchstabenhäufigkeit errechnet die deutsche Wikipedia eine Entropie von 4,0629 bit je Zeichen; höchstens wären es log₂ 26 = 4,7004.",
+            "why": "Prüft die Entropie der Seite an Beutelspachers Anteilen: Summe aller 26 Anteile mal log₂(1/Anteil)."
+          },
+          "english": {
+            "title": "MacKays Code für Englisch: 4.15 Bit",
+            "setting": "Englische Buchstaben mit dem Leerschlag.",
+            "reads": "MacKays Huffman-Code für die 26 Buchstaben und den Leerschlag hat die mittlere Länge 4.15 Bit; die Entropie ist 4.11 Bit.",
+            "why": "Prüft den Baum an 27 ungleichen Anteilen aus einem englischen Text. MacKay rundet auf zwei Stellen."
+          },
+          "three_tosses": {
+            "title": "Drei Würfe je Wort: 1.598 Bit",
+            "setting": "Münze mit 90 % Kopf, drei Würfe je Codewort.",
+            "reads": "MacKay codiert je drei Würfe einer Münze, die zu 90 % gleich fällt, mit Wörtern zu 1, 3, 3, 3 und viermal 5 Bit: im Mittel 1.598 Bit, bei einer Entropie von 1.4069.",
+            "why": "Prüft die Blöcke der zweiten Karte. Von Hand: 0.729 · 1 + 3 · 0.081 · 3 + 3 · 0.009 · 5 + 0.001 · 5 = 1.598 Bit für drei Würfe, 0.533 je Wurf."
+          }
+        }
+      },
+      "symbols": {
+        "entropy_L": "mittlere Länge der Codewörter",
+        "entropy_H": "Entropie",
+        "entropy_p": "Anteil des Zeichens i",
+        "entropy_l": "Länge des Codeworts von Zeichen i",
+        "entropy_n": "wie oft Zeichen i im Text steht",
+        "entropy_B": "Bits des ganzen Textes",
+        "entropy_L3": "mittlere Länge der Wörter für drei Würfe",
+        "entropy_q": "Chance auf Kopf"
+      }
+    }
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "radon": {
+      "at": {
+        "stone": "A kőzetben mindenütt van egy kevés urán. Bomlik, de nem egyszerre: tizennégy lépésben lesz belőle ólom. Van lépés, amely évezredekig tart, és van, amely percekig. Ezen az úton minden állomás a kőben marad, egyet kivéve: a radon gáz.",
+        "cellar": "A gáz a talaj repedésein át a pincébe szivárog, és ott tovább bomlik. Ön beállítja, mennyi érkezik és mennyi levegő cserélődik, kinyitja az ablakot, és hagyja telni a napokat.",
+        "official": "A svájci Szövetségi Közegészségügyi Hivatal (BAG) ezt írja, fordításban: „A radon Svájcban évente 200–300 halálesetet okoz, és a dohányzás után a tüdőrák legfontosabb oka.” Ez az oldal modellt mutat, és egyetlen házat sem mér. Radontérkép, mérőhelyek és tanácsadás:"
+      },
+      "view_scene": "Egy ház metszete: a talajban az állomások az urántól a rádiumig, a radon egy repedésen át a pincébe száll; balra, milyen gyakran bomlik egy-egy állomás a pince levegőjében",
+      "view_course": "A pince radonja az utolsó tíz napban",
+      "view_trick": "A radon végső szintje a légcsere függvényében, mindkét tengely tízszeres lépésekben",
+      "scene": {
+        "level": "radon a pincében",
+        "ground": "a kőzetben",
+        "gas": "Rn-222, gáz",
+        "bars": "Bomlások másodpercenként 1 m³ levegőben",
+        "stone": {
+          "0": "4,5 Mrd év",
+          "1": "24 nap",
+          "2": "1,2 perc",
+          "3": "246 000 év",
+          "4": "75 000 év",
+          "5": "1600 év"
+        },
+        "air": {
+          "0": "3,8 nap",
+          "1": "3,1 perc",
+          "2": "27 perc",
+          "3": "20 perc",
+          "4": "0,16 ms"
+        }
+      },
+      "chart": {
+        "axis": "nap",
+        "reference": "svájci referenciaérték, éves átlag",
+        "caption": "Az utolsó tíz nap radonja, Bq/m³-ben. Pontozva: a szint, amely felé tart."
+      },
+      "trick": {
+        "level": "végső szint, Bq/m³",
+        "axis": "légcsere óránként",
+        "even": "a szellőzés annyit visz el, mint a bomlás",
+        "sealed": "← légmentes",
+        "caption": "Hol áll meg a radon az oldal pincéjében a légcserétől függően; mindkét tengely tízszeres lépésekben. Pontozva: ha a radon nem bomlana. Vízszintes vonal: a referenciaérték, 300 Bq/m³ éves átlagban."
+      },
+      "play": {
+        "title": "Egy pince metszetben",
+        "hint": "Hagyja telni a napokat: a radon addig gyűlik, amíg annyi tűnik el, amennyi érkezik. Szellőztessen egy órát. Vagy ne cseréljen semennyi levegőt, és várjon egy hónapot.",
+        "month": "+30 nap",
+        "open": "1 h szellőzés",
+        "inflow": "Radon a talajból és a falakból",
+        "inflow_hint": "Egy becquerel (Bq) másodpercenként egy bomlás. A csúszka azt adja meg, hány Bq/m³-rel nő a szint egy óra alatt. 46 az UNSCEAR, az ENSZ sugárzási bizottsága mintaházának értéke, 87 egy finnországi falazott házé. Mindkettőben benne van a csapvízből származó kevés radon is.",
+        "air": "Légcsere",
+        "air_unit": "óránként",
+        "air_hint": "Óránként hányszor cserélődik ki a pince egész levegője külső levegőre, a réseken át is. Bal szélen egyszer sem. A kezdeti 0,1 a mi választásunk egy jól záró pincére. Szellőztetéskor az oldal 10-zel számol.",
+        "caption": "Lent az állomások az urántól a rádiumig, és hogy mennyi idő alatt bomlik el a fele. Egy pont a pincében 10 Bq/m³ radont jelent; 300 pontnál többet az oldal nem rajzol. Balra, ami a pince levegőjében bomlik.",
+        "radon_tile": "Radon most",
+        "final_tile": "Végső szint ennél a légcserénél",
+        "decays_tile": "Bomlás másodpercenként és m³-enként, mind az öt",
+        "atoms_tile": "Radonatom 1 m³-ben",
+        "million": "millió",
+        "here_tile": "A pincében bomlik el, nem távozik",
+        "half_tile": "Fél út a végső szintig",
+        "status": {
+          "rising": "{{days}} nap után: {{radon}} Bq/m³ radon. Még nő, {{final}} felé.",
+          "falling": "{{days}} nap után: {{radon}} Bq/m³ radon. Még csökken, {{final}} felé.",
+          "settled": "{{days}} nap után: {{radon}} Bq/m³ radon, és ennyi is marad. Annyi érkezik, amennyi eltűnik.",
+          "only_decay": "{{days}} nap után: {{radon}} Bq/m³ radon. Semmi sem érkezik, semmi sem távozik. Csak bomlik, 3,8 naponta a fele.",
+          "open": "Az ablak egy óráig tárva-nyitva áll: {{radon}} Bq/m³ radon."
+        }
+      },
+      "model": {
+        "intro": "A név utáni szám az atommag részecskéit számolja. Az urán-238 egy négy részecskéből álló csomagot, egy alfa-magot lök ki, és utána tórium-234. Így megy tovább; néha csak egy elektron repül el, akkor a szám nem változik. A végén az ólom-206 áll. Hogy egy adott atom mikor bomlik el, azt a modell nem jósolja meg. Hogy sok véletlenből hogyan lesz sima görbe, azt a „Bomlás dobókockákkal” mutatja meg.",
+        "activity": "Az aktivitás azt mondja meg, milyen gyakran van bomlás egy N atomból álló halmazban. Egy becquerel (Bq) másodpercenként egy bomlás. T a felezési idő: ennyi idő után még megvan a fele.",
+        "activity_numbers": "300 Bq/m³ azt jelenti: minden köbméter levegőben másodpercenként 300 radonatom bomlik el, egy literben nagyjából három másodpercenként egy. Ehhez köbméterenként 143 millió atom elég. Mindegyikre több mint 10¹⁷ levegőmolekula jut.",
+        "balance": "Régi kőzetben, amely semmit sem veszít, minden állomás egyforma gyakran bomlik: annyi atomot kap, amennyit továbbad. Ezért a hosszú életűekből sok van, a rövid életűekből kevés.",
+        "balance_numbers": "Egy radonatomra ott 427 milliárd uránatom jut. Az UNSCEAR mintaháza alatti talaj minden kilogrammjában másodpercenként 50 rádiumatom bomlik el. A radon ötöde szabadul ki a szemcsékből: másodpercenként tíz atom.",
+        "cellar": "A pince levegőjét jól elkevertnek vesszük. S a talajból és a falakból érkezik, v·C_out a külső levegővel. Kétféleképpen fogy: a levegővel (v) és bomlással (λ).",
+        "end": "Itt áll meg a radon: ami egy óra alatt érkezik, osztva azzal a hányaddal, amely egy óra alatt eltűnik.",
+        "end_numbers": "A radonra λ = 0,0076 óránként. S = 46 és v = 0,1 mellett a pince 437 Bq/m³-nél áll meg. Száz radonatomból ekkor 7 bomlik el a házban, a többi távozik. v = 0,5-nél 100 Bq/m³ marad, és százból csak 1,5 bomlik el itt.",
+        "children": "A radonból polónium-218 lesz, abból ólom-214, abból bizmut-214. Mindegyik az előzőből keletkezik, bomlik, és a levegővel távozik.",
+        "children_numbers": "A bizmut után a polónium-214 jön. 0,16 ezredmásodpercig tart, ezért ugyanolyan gyakran bomlik. Légcsere nélküli pincében mind utolérik a radont, és egy radonatom minden bomlására négy további jut. Három óra után a bizmut még csak 93 Bq/m³-nél jár, a radon 146-nál. Óránként egy légcserénél egy részük idő előtt távozik, és a bizmut csak a radon 38 %-áig jut. Ami marad, az ólom-210, egy 22 év felezési idejű por.",
+        "reference": "Svájcban 2018 óta 300 Bq/m³ a referenciaérték. Ez a radon egy évre vett átlagára vonatkozik olyan helyiségekben, ahol emberek rendszeresen, naponta több órát tartózkodnak (BAG). A modell egyetlen értéke erről semmit sem mond."
+      },
+      "computed": {
+        "system": "A modell négy elsőrendű egyenletből áll: egy a radoné, három a bomlástermékeié. Mindegyik csak az előzőtől függ.",
+        "solution": "A végső szinttől mért távolság λ + v ütemben fogy. Légcsere nélkül 3,82 naponta feleződik, v = 0,1 mellett 6,4 óránként.",
+        "chain": "Egy egész láncra Harry Bateman 1910-ben találta meg a megoldást. Minden állomás hoz egy saját, lecsengő részt, itt λ_i + v ütemben; ezek a rendszer sajátértékei. Így minden időpont közvetlenül számolható, időlépések nélkül. Ha változtat valamin, a számítás az éppen meglévő levegővel újrakezdődik.",
+        "houses": "Összehasonlításul: két finnországi háztípusra az UNSCEAR 180 és 140 Bq/m³-t ad meg. Az ő beáramlásukkal a modell 181-et és 142-t kap. Egy kazahsztáni pincében egy ventilátor mintegy tíz óra alatt körülbelül 3750-ről körülbelül 330 Bq/m³-re vitte le a radont. A modell ott 381-nél áll meg, 16 %-kal följebb.",
+        "left_out": "Kimaradt, hogy a beáramlás az időjárással és a fűtéssel ingadozik, és hogy egy ventilátor több talajlevegőt is beszívhat. A bomlástermékek megtapadnak a falakon és a bútorokon. Lakásokban ezért jellemzően az egyensúlyuk 0,4-szeresénél állnak (UNSCEAR), itt óránként egy légcserénél 0,53-nál. Kimaradt a tóriumsor radonja, a 0,03 % alatti ritka mellékutak és a radon útja a talajban is: S adott."
+      },
+      "sweet": {
+        "gas": "Ezért radioaktív a pince levegője: az urántól az ólomig vezető út egyik állomása gáz, és a fele 3,8 napnál tovább tart. Ennyi elég, hogy a talajból a házba jusson. A tóriumsor radonjának csak nagyjából egy perce van; a mélyből kevés ér föl belőle.",
+        "airing": "A pincében a radon kétféleképpen tűnik el: elbomlik, vagy a levegővel távozik. A bomlás a lassúbb. Ebben a modellben már öt és fél nap alatt egyetlen légcsere is ugyanannyit visz el. Teljesen légmentesen az oldal pincéje hetek alatt 6089 Bq/m³-re emelkedne. Ha a levegő tíz óra alatt cserélődik ki egyszer, 437-nél áll meg, ha óránként, 56-nál.",
+        "hour": "Egy óra szellőztetés, tíz légcserével számolva, 437-ről 14,6 Bq/m³-re viszi le. De a talajból tovább jön a radon: jó tíz órával később megint 300-nál jár. Hosszú távon az számít, mennyi levegő cserélődik folyamatosan."
+      },
+      "symbols": {
+        "A": "aktivitás: bomlás másodpercenként",
+        "N": "az atomok száma",
+        "lambda": "bomlási állandó: az időegység alatt elbomló hányad",
+        "T": "felezési idő",
+        "Ni": "a lánc egyes állomásainak atomjai",
+        "lambdai": "az egyes állomások bomlási állandója",
+        "C": "radon a pince levegőjében",
+        "t": "idő",
+        "S": "radon a talajból és a falakból",
+        "v": "légcsere óránként",
+        "Ca": "a külső levegő radonja, 10 Bq/m³ (UNSCEAR)",
+        "lambdah": "a radon bomlási állandója, 0,0076 óránként",
+        "Cend": "végső szint",
+        "C0": "radon a kezdetkor",
+        "Ai": "egy állomás aktivitása a pince levegőjében",
+        "Aii": "az előző állomás aktivitása; a lánc elején C",
+        "li": "az állomás bomlási állandója"
+      }
+    },
+    "checks": {
+      "cases": {
+        "radon": {
+          "house": {
+            "title": "Az UNSCEAR mintaháza",
+            "setting": "Óránként 46 Bq/m³ a talajból és a falakból, óránként egy légcsere, 30 nap után.",
+            "reads": "UNSCEAR: A külső levegővel együtt óránként 56 Bq/m³ érkezik, ebből 10 kintről. Óránként egy légcserénél 56 Bq/m³ van a levegőben.",
+            "why": "A végső szintet ellenőrzi bő légcserénél. A jelentés elhagyja a radon bomlását; ez 0,75 %."
+          },
+          "finland": {
+            "title": "Egy falazott ház Finnországban",
+            "setting": "Óránként 87 Bq/m³ a talajból és a falakból, óránként fél légcsere, 30 nap után.",
+            "reads": "UNSCEAR: Minden együtt óránként 90 Bq/m³-t hoz, ebből 3-at a külső levegő. Fél légcserénél ez 180 Bq/m³.",
+            "why": "A végső szintet ellenőrzi kisebb légcserénél. Az oldal külső levegője kicsit többet hoz, a bomlás kicsit elvesz."
+          },
+          "basement": {
+            "title": "Egy szellőztetett pince Kazahsztánban",
+            "setting": "Óránként 300 Bq/m³, óránként 0,8 légcsere, 12 óra után.",
+            "reads": "Spotar és mások egy pincehelyiségben mértek, miközben ventilátor járt. Utolsó három pontjuk, 9 és 15 óra között, 330 Bq/m³ körül van, szemmel leolvasva az ábráról.",
+            "why": "A modellt egy valódi helyiségen ellenőrzi. A 300-at a szerzők ugyanebből a mérésből becsülték. Az oldal pincéje külső levegővel indul; 12 óra után ez már nem számít."
+          },
+          "half_life": {
+            "title": "Semmi sem jön, semmi sem megy",
+            "setting": "Nincs beáramlás, nincs légcsere, 3,8232 napig. Kezdetben külső levegő, 10 Bq/m³.",
+            "reads": "LNHB: A radon-222 felezési ideje 3,8232 nap. Utána a fele van meg, 5 Bq/m³.",
+            "why": "Csak a bomlást ellenőrzi, minden más nélkül."
+          },
+          "month": {
+            "title": "Egy hónap alatt megtelik",
+            "setting": "Óránként 46 Bq/m³, nincs légcsere, 30 napig.",
+            "reads": "Wikipédia: Bateman képlete egy párra, itt a rádium-226-ra és a radon-222-re. A rádium annyi radont termel, amennyit a beáramlás hoz.",
+            "why": "A lassú emelkedést ellenőrzi: 30 nap után a végső szint 99,6 %-a megvan. Maga a rádium ezalatt alig fogy.",
+            "step": "Az S/λ aktivitású rádium óránként S új radont termel. Ehhez jön, ami a külső levegő 10 Bq/m³-éből 30 nap után megmaradt."
+          },
+          "chain": {
+            "title": "A bizmut lemarad",
+            "setting": "Óránként 46 Bq/m³, nincs légcsere, 3 óráig; a bizmut-214-et hasonlítjuk össze.",
+            "reads": "Wikipédia: Bateman képlete tetszőleges hosszú láncra, itt öt állomással: rádium-226, radon-222, polónium-218, ólom-214, bizmut-214.",
+            "why": "Az egész láncot az emelkedés közepén ellenőrzi: a radon 146 Bq/m³-nél jár, a bizmut még csak 93-nál.",
+            "step": "Kétszer ugyanaz a képlet: egyszer az érkező radonra, a rádiummal mint első állomással, egyszer a külső levegőére, a radonnal mint elsővel. A kettő együtt adja a bizmut aktivitását."
+          }
+        }
+      },
+      "symbols": {
+        "radon_C": "radon a levegőben",
+        "radon_S": "ami óránként érkezik, a külső levegővel együtt",
+        "radon_v": "légcsere óránként",
+        "radon_Cm": "mért radon, 9–15 órával a bekapcsolás után",
+        "radon_C0": "a külső levegő radonja a kezdetkor, 10 Bq/m³",
+        "radon_t": "idő",
+        "radon_T": "a radon-222 felezési ideje, 3,8232 nap",
+        "radon_Si": "beáramlás, óránként 46 Bq/m³",
+        "radon_l": "a radon-222 bomlási állandója, 0,00755 óránként",
+        "radon_lRa": "a rádium-226 bomlási állandója",
+        "radon_A5": "a bizmut-214 aktivitása",
+        "radon_li": "az öt állomás bomlási állandója, a rádiumtól a bizmutig"
+      }
+    }
+  }
+}

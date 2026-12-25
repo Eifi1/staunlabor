@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "enzyme": {
+      "at": {
+        "helper": "Las enzimas son las ayudantes de la célula viva: moléculas grandes que hacen un trabajo y quedan listas para el siguiente. Esta, la invertasa, parte el azúcar de mesa en glucosa y fructosa. Cada ayudante de la imagen es un sitio de la enzima, donde cabe exactamente una pieza de azúcar.",
+        "play": "Duplique el azúcar, una y otra vez, y fíjese en cuánto más rápido va cada vez. Añada después fructosa: cabe en las mismas manos, pero no se parte.",
+        "real": "Cuánto azúcar necesita esta enzima lo midieron Leonor Michaelis y Maud Menten en Berlín en 1913. No podían saber lo rápido que es un solo ayudante; en la imagen, una pieza tarda en promedio un segundo."
+      },
+      "view_helpers": "Los ayudantes con las manos vacías, con azúcar o con fructosa, y las piezas que flotan a su alrededor",
+      "view_rate": "Cuántas piezas parte un ayudante por segundo, según la cantidad de azúcar",
+      "view_time": "Cuánto tarda un ayudante en una pieza, cada vez con el doble de azúcar",
+      "view_jar": "Cuánto azúcar se ha partido en las cinco disoluciones de 1913, a lo largo de los minutos, calculado y medido",
+      "scene": {
+        "clock": "{{s}} s en la imagen",
+        "split": "partidas: {{n}}"
+      },
+      "chart": {
+        "axis_rate": "piezas por ayudante y segundo",
+        "axis_sugar": "azúcar (mM)",
+        "limit": "manos siempre llenas",
+        "caption": "Curva: lo que parte un ayudante. Línea inclinada a trazos: el doble de azúcar, siempre el doble de rápido. Punto lleno: su azúcar; punto vacío: el doble; cruz: lo contado en la imagen. Con fructosa, la línea fina muestra lo mismo sin ella."
+      },
+      "time": {
+        "work": "con azúcar en las manos",
+        "wait": "sin azúcar"
+      },
+      "jar": {
+        "axis_share": "partido (%)",
+        "axis_time": "minutos"
+      },
+      "play": {
+        "title": "Azúcar, ayudantes y una que estorba",
+        "hint": "Ponga a trabajar a los ayudantes y duplique el azúcar con «Azúcar ×2». Cada cambio reinicia la cuenta. El azúcar se mantiene igual: lo que se parte se repone enseguida.",
+        "halve": "Azúcar ÷2",
+        "double": "Azúcar ×2",
+        "sugar": "Azúcar S",
+        "sugar_hint": "En milimoles por litro: 1 mM de azúcar de mesa son 0,34 g por litro. La marca: 16,7 mM, donde la enzima sin fructosa trabaja a la mitad de su velocidad máxima.",
+        "fructose": "Fructosa F",
+        "fructose_hint": "Ocupa las manos, no se parte y se va al cabo de un rato. La marca: 58,8 mM, donde la misma velocidad exige el doble de azúcar.",
+        "helpers": "Ayudantes",
+        "helpers_hint": "Cuántos sitios de la enzima muestra la imagen. El doble de ellos parte el doble.",
+        "caption": "Un hexágono y un pentágono juntos son una pieza de azúcar de mesa; el pentágono solo es fructosa. Flota una pieza libre por cada 2 mM, como mínimo una. Quién agarra y cuándo lo calcula el modelo; por dónde flotan las piezas lo elige la imagen.",
+        "rate_tile": "Todos juntos, calculado",
+        "counted_tile": "Todos juntos, contado",
+        "counted_note": "{{n}} piezas en {{s}} s",
+        "doubled_tile": "Con el doble de azúcar",
+        "half_tile": "Mitad del máximo con",
+        "wait_tile": "Sin azúcar, por pieza",
+        "work_tile": "Con azúcar, por pieza",
+        "speeds": {
+          "1": "Simple",
+          "10": "Diez veces"
+        },
+        "status": {
+          "alone": "Un ayudante tiene azúcar en las manos el {{busy}} % del tiempo; el {{empty}} % las tiene vacías.",
+          "rival": "Un ayudante tiene azúcar en las manos el {{busy}} % del tiempo; el {{blocked}} % se las ocupa la fructosa y el {{empty}} % las tiene vacías.",
+          "more": "El doble de azúcar: {{gain}} veces la velocidad.",
+          "full": "Más azúcar ya apenas ayuda: con el doble, la velocidad sería solo {{gain}} veces la de ahora. El doble de ayudantes iría el doble de rápido."
+        }
+      },
+      "model": {
+        "intro": "Un sitio de la enzima está vacío o sostiene una pieza de azúcar, nunca dos. Las piezas dan por azar con los sitios vacíos, tanto más a menudo cuantas más hay. Lo que un sitio ha atrapado lo parte, o lo suelta sin partir.",
+        "scheme": "La enzima y el azúcar se encuentran. Después se separan de nuevo, o el azúcar se parte y el sitio queda libre para la siguiente pieza.",
+        "steady": "Pronto se ocupan por segundo tantos sitios como se liberan. Esta suposición la introdujeron Briggs y Haldane en 1925; Michaelis y Menten habían supuesto que atrapar y soltar se equilibran. Ambas llevan a la misma ley.",
+        "law": "Es la ley de Michaelis y Menten. Con poco azúcar, la velocidad v crece con él. Con mucho se acerca a k_cat·E₀: entonces casi todos los sitios están ocupados. En S = K_m es la mitad.",
+        "law_numbers": "Para la invertasa y el azúcar de mesa, Michaelis y Menten hallaron 16,7 mM, es decir, 5,7 g por litro. Ahí un ayudante tiene azúcar en las manos la mitad del tiempo. Para nueve décimos del tiempo hace falta nueve veces más azúcar, 150 mM.",
+        "doubling": "Cuánto más rápido va con el doble de azúcar: casi el doble si hay muy poco, un tercio más en S = K_m, apenas más si hay muchísimo.",
+        "time": "La misma ley, como el tiempo que tarda un sitio por pieza partida: primero con azúcar, después sin él. El azúcar S solo aparece en la segunda parte.",
+        "clock": "Michaelis y Menten no pudieron decir cuánto valía k_cat en su invertasa: entonces nadie podía contar la enzima. La imagen toma 1 por segundo. Las enzimas reales son muy distintas entre sí: en una tabla de seis en Wikipedia, k_cat va de 0,14 por segundo (quimotripsina) a 400 000 (anhidrasa carbónica).",
+        "rival": "La fructosa cabe en el mismo sitio. Aumenta K_m; la velocidad máxima se mantiene, porque suficiente azúcar la desplaza.",
+        "rival_numbers": "K_F vale 58,8 mM, también de 1913. Con esa fructosa, un ayudante con 16,7 mM de azúcar lo tiene en las manos un tercio del tiempo en vez de la mitad; con 512 mM, el 94 en vez del 97 %. La enzima fabrica ella misma a su rival: es una mitad de cada pieza partida. La otra mitad, la glucosa, también estorba, aunque menos (91 mM).",
+        "fails": "La ley vale mientras haya mucho más azúcar que enzima. Calculado sin la suposición, con 16,7 mM: con un sitio por cada mil piezas hay ocupados a la vez como máximo el 49,96 % de los sitios; según la ley, el 50 %. Con uno por cada diez es el 47,5 %; con tantos sitios como piezas, solo el 33 %. Con qué frecuencia se suelta una pieza sin partir es aquí un supuesto nuestro; con otro, ahí sería del 31 al 38 %."
+      },
+      "computed": {
+        "system": "Cada sitio de la imagen cambia por azar: vacío, ocupado, otra vez vacío. Se sortea cuándo llega el próximo cambio de cualquier sitio y, después, cuál es.",
+        "pause": "u es un número al azar entre 0 y 1. Cuanto más puede ocurrir, más corta es la pausa hasta el próximo suceso.",
+        "counted": "24 ayudantes, contados durante 2000 segundos, parten con 16,7 mM 0,4999 piezas por segundo cada uno; la ley dice 0,5. Quien cuenta poco rato ve el azar: con el ajuste inicial de la página, el primer minuto da 68 piezas, cuando la ley daría 77 en promedio.",
+        "jars": "En 1913 no se reponía el azúcar. Michaelis y Menten prepararon cinco disoluciones con distinta cantidad de azúcar y midieron cuánto se iba partiendo. El azúcar se agota, y sus dos mitades se acumulan y estorban. También esto se calcula sin pasos de tiempo:",
+        "integral": "t es el tiempo hasta que se ha partido la cantidad P. C/K_m reúne cuánta enzima hay y lo buena que es. Para esta constante, Michaelis y Menten hallaron más o menos el mismo valor en las cinco disoluciones, en promedio 0,0454 por minuto.",
+        "jar_caption": "Los puntos los midieron Michaelis y Menten; las líneas están calculadas, todas con la misma constante. El número junto a la línea: el azúcar al principio.",
+        "jar_numbers": "Las 29 mediciones de la imagen se apartan de las líneas 1,8 puntos porcentuales en promedio (media cuadrática). La comparación no es del todo independiente: la constante sale de las mismas mediciones. Dos tardías, tras 1052 y 1372 minutos, no se muestran.",
+        "assumed": "Dos números de la imagen son supuestos: de cada dos piezas atrapadas, una se suelta sin partir en promedio, y la fructosa se queda en promedio un segundo. No cambian la ley, pues K_m y K_F están fijados. Solo los porcentajes de más arriba, calculados sin la suposición de la ley, dependen del primero.",
+        "left_out": "Se omite: el calor y la acidez, que cambian los dos números de una enzima; el agua que se gasta al partir; la glucosa en la imagen de los ayudantes; las enzimas con varios sitios que influyen unos en otros. Además, una célula viva es más que un vaso con una enzima y un azúcar: está muy apretada y regula cuánto hacen sus enzimas."
+      },
+      "sweet": {
+        "trick": "A cada pieza partida le corresponden dos tiempos: uno sin azúcar, hasta que el ayudante atrapa otra, y uno con azúcar en las manos. Más azúcar acorta solo el primero. El doble de azúcar, las manos vacías la mitad de tiempo; el trabajo en sí dura lo mismo.",
+        "numbers": "Con 2 mM, un ayudante de la imagen espera 8,35 segundos una pieza en la que trabaja un segundo. Casi todo es espera, y por eso el doble de azúcar da 1,81 veces la velocidad. Con 256 mM espera solo 0,07 segundos, y el doble de azúcar da apenas 1,03 veces. Nunca pasa de una pieza por segundo. A partir de ahí, solo más ayudantes hacen más.",
+        "caption": "El tiempo de un ayudante por pieza partida, en promedio y sin fructosa. Cada fila tiene el doble de azúcar que la de arriba."
+      },
+      "symbols": {
+        "scheme_E": "un sitio vacío de la enzima",
+        "scheme_S": "una pieza de azúcar de mesa",
+        "scheme_X": "el sitio con la pieza de azúcar dentro",
+        "scheme_P": "las dos mitades: glucosa y fructosa",
+        "k1": "con qué facilidad se encuentran el azúcar y un sitio vacío",
+        "k1m": "cuántas veces por segundo un sitio suelta la pieza sin partir",
+        "kcat": "cuántas veces por segundo parte un sitio ocupado",
+        "E0": "todos los sitios de la enzima, vacíos y ocupados",
+        "X": "sitios ocupados por azúcar",
+        "S": "azúcar en la disolución",
+        "v": "velocidad: azúcar partido por segundo",
+        "Km": "constante de Michaelis: el azúcar con el que la velocidad es la mitad de la máxima",
+        "T": "tiempo de un sitio por pieza partida, en promedio",
+        "F": "fructosa en la disolución",
+        "KF": "la fructosa que duplica K_m",
+        "dt": "tiempo hasta el próximo cambio de cualquier sitio",
+        "u": "número al azar de 0 a 1",
+        "R": "cuántas veces por segundo ocurre algo, todos los sitios juntos",
+        "t": "tiempo desde el principio",
+        "S0": "azúcar al principio",
+        "P": "azúcar partido",
+        "C": "velocidad máxima, k_cat·E₀",
+        "Ks": "las constantes del azúcar, la fructosa y la glucosa: 16,7, 58,8 y 91 mM"
+      }
+    },
+    "checks": {
+      "cases": {
+        "enzyme": {
+          "half": {
+            "title": "La mitad de rápido con 16,7 mM",
+            "setting": "16,7 mM de azúcar, 12 ayudantes, sin fructosa.",
+            "reads": "Wikipedia: la constante de Michaelis es la concentración con la que la velocidad es la mitad de la máxima. Johnson y Goody: Michaelis y Menten hallaron 16,7 mM para el azúcar de mesa.",
+            "why": "Comprueba que ahí un ayudante de la página tiene azúcar en las manos exactamente la mitad del tiempo. Exacto salvo redondeo."
+          },
+          "rival": {
+            "title": "Con fructosa queda un tercio",
+            "setting": "16,7 mM de azúcar, 58,8 mM de fructosa, 12 ayudantes.",
+            "reads": "Johnson y Goody: v = C·S/(S + K_S(1 + F/K_F + G/K_G)), con K_S = 16,7 mM y K_F = 58,8 mM. Wikipedia: un competidor solo cambia K_m; la velocidad máxima se mantiene.",
+            "why": "Comprueba la fructosa que estorba: 16,7/(16,7 + 2·16,7) = 1/3; sin ella sería la mitad. Exacto salvo redondeo."
+          },
+          "turned": {
+            "title": "5,175 segundos por pieza",
+            "setting": "4 mM de azúcar, 12 ayudantes, sin fructosa.",
+            "reads": "Johnson y Goody: invertida, la ley es 1/v = 1/(C·Φ) + k/(C·Φ·S). Para un sitio que parte una pieza por segundo son 1 + 16,7/4 segundos.",
+            "why": "Comprueba juntos los dos tiempos de la página: un segundo con azúcar, 4,175 sin él. Exacto salvo redondeo."
+          },
+          "counted": {
+            "title": "Contado en la imagen: media pieza por segundo",
+            "setting": "16,7 mM de azúcar, 24 ayudantes, sin fructosa; contado durante 2000 segundos.",
+            "reads": "Wikipedia: v = k_cat·e₀·a/(K_m + a); k_cat es el número límite de moléculas que una molécula de enzima transforma por unidad de tiempo. Con a = K_m y k_cat = 1 por segundo, eso es ½ por segundo en cada sitio.",
+            "why": "Comprueba los ayudantes sorteados con la ley. Con unas 24 000 piezas, el número se dispersa como mucho un 0,65 %; se admite el triple, el 2 %."
+          },
+          "scarce": {
+            "title": "La ley vale si la enzima escasea",
+            "setting": "16,7 mM de azúcar, 12 ayudantes, sin fructosa; calculado con un sitio por cada mil piezas de azúcar.",
+            "reads": "Wikipedia: Briggs y Haldane supusieron que el número de sitios ocupados no cambia mientras se mide. Johnson y Goody: porque hay mucha menos enzima que azúcar, salvo en el primer instante.",
+            "why": "Comprueba la suposición: calculado sin ella, como máximo el 49,96 % de los sitios están ocupados a la vez; según la ley, el 50 %. Hasta que los sitios se llenan, el azúcar baja algo menos de dos milésimas; se admiten tres.",
+            "step": "Ninguna fuente da el número. Del esquema se siguen dS/dt = −k₁·E·S + k₋₁·X y dX/dt = k₁·E·S − (k₋₁ + k_cat)·X, con E = E₀ − X. La comprobación calcula estas dos ecuaciones a pasos pequeños (Runge-Kutta) hasta que X deja de crecer."
+          },
+          "middle": {
+            "title": "Medido en 1913: 69 % tras 125 minutos",
+            "setting": "83 mM de azúcar, 12 ayudantes, sin fructosa; comparado con la disolución de 1913 que empezó con 83 mM.",
+            "reads": "Tabla de Michaelis y Menten en Johnson y Goody: en la disolución de 83 mM se había partido el 69,0 % tras 125 minutos. Su constante es en promedio 0,0454 ± 0,0032 por minuto.",
+            "why": "Comprueba las líneas de la imagen de las cinco disoluciones en la medición central de la disolución central: calculado, son 126,0 minutos. Se admite lo que su constante varía de una medición a otra, el 7 %."
+          }
+        }
+      },
+      "symbols": {
+        "enzyme_v": "parte de la velocidad máxima",
+        "enzyme_S": "azúcar en la disolución",
+        "enzyme_Km": "constante de Michaelis, 16,7 mM",
+        "enzyme_F": "fructosa en la disolución",
+        "enzyme_KF": "constante de la fructosa, 58,8 mM",
+        "enzyme_T": "tiempo de un sitio por pieza partida",
+        "enzyme_kcat": "piezas que parte por segundo un sitio ocupado, 1 en la imagen",
+        "enzyme_n": "piezas contadas",
+        "enzyme_N": "ayudantes",
+        "enzyme_t": "tiempo",
+        "enzyme_X": "sitios ocupados por azúcar",
+        "enzyme_E0": "todos los sitios, aquí una milésima del azúcar",
+        "enzyme_S0": "azúcar al principio",
+        "enzyme_P": "azúcar partido",
+        "enzyme_KG": "constante de la glucosa, 91 mM"
+      }
+    }
+  }
+}

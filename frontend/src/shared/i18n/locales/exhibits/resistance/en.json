@@ -1,0 +1,169 @@
+{
+  "experiments": {
+    "resistance": {
+      "at": {
+        "dishes": "Bacteria grow in 87 dishes, in each of them many millions from a small number of cells. Then the same drug, which kills bacteria, goes into all of them. Almost all die. Whoever is left is resistant, and so are its offspring.",
+        "stories": "Did the drug make them resistant? Or had they been so before? Salvador Luria and Max Delbrück settled it in 1943 by counting. What they used was no medicine but a virus that attacks bacteria. Here stand the 87 cultures of their experiment number 23.",
+        "play": "Let the dishes grow and count who survives the drug. You choose which of the two stories holds, how rarely a cell turns resistant and how far the bacteria grow."
+      },
+      "view_tray": "The 87 dishes from above, the resistant bacteria in colour",
+      "view_growth": "A dish's bacteria and the resistant families over the doublings",
+      "view_count": "The dishes by their number of survivors, with the model and experiment 23",
+      "view_trick": "Two family trees with one mutation each, once early and once late",
+      "tray": {
+        "growing": "Doubling {{g}}",
+        "given": "The drug has come",
+        "with": "with resistant ones: {{n}} of {{all}}"
+      },
+      "growth": {
+        "axis_cells": "bacteria in a dish",
+        "axis_doublings": "doublings",
+        "drug": "drug"
+      },
+      "count": {
+        "axis_dishes": "dishes",
+        "axis_survivors": "survivors in the dish"
+      },
+      "trick": {
+        "early": "mutated early",
+        "late": "mutated late",
+        "eight": "8 of 16 survive",
+        "one": "1 of 16 survives",
+        "caption": "A cell divides four times, from top to bottom. In both family trees exactly one mutation happens, and all its offspring inherit it."
+      },
+      "play": {
+        "title": "Who survives the drug?",
+        "hint": "“Give the drug” jumps to the end of the growth and counts. Throw the dice again for 87 other dishes. Then change the story: which one fits the rings, the experiment of 1943?",
+        "again": "Throw again",
+        "as_1943": "As in 1943",
+        "give": "Give the drug",
+        "story": "The bacteria turn resistant",
+        "story_before": "before, by chance",
+        "story_drug": "only through the drug",
+        "rate": "Mutation rate",
+        "rate_hint": "The chance that a new cell is resistant, in thousand-millionths. With “only through the drug” each cell's chance as the drug comes. The mark: 4.58, worked out from experiment 23.",
+        "cells": "Bacteria per dish at the end",
+        "million": "million",
+        "cells_hint": "So many there are when the drug comes. Every dish begins with 135 cells. The mark: 240 million, as in experiment 23.",
+        "later": "after the drug",
+        "caption_tray": "Grey: bacteria the drug kills. Coloured dots: resistant ones, up to twelve one by one, more as a filled disc. Before the drug nobody could have seen them, the drawing gives them away.",
+        "caption_growth": "Grey: the bacteria of one dish, doubling until the drug kills them. In colour: families of resistant bacteria from all dishes, the 150 earliest at most; bold those of the dish with the most survivors. Each labelled line stands for a thousand times as many as the one below.",
+        "caption_count": "How many dishes have how many survivors. Bars: your dishes, once the drug has come. Dashes: what the model expects on average. Rings: experiment 23 of 1943, shown at 240 million bacteria per dish.",
+        "mutations_tile": "Mutations per dish, expected",
+        "mean_tile": "Survivors per dish, counted",
+        "spread_tile": "Variance over mean",
+        "found_tile": "Mutation rate, worked out from the empty dishes",
+        "found_none": "this takes empty and non-empty ones",
+        "both_tile": "Resistant to two drugs: bacteria in a million dishes",
+        "refill_tile": "From one survivor back to a full dish",
+        "status": {
+          "growing": "After {{g}} doublings {{cells}} bacteria live in every dish. Dishes with resistant ones among them already: {{with}} of {{all}}.",
+          "growing_drug": "After {{g}} doublings {{cells}} bacteria live in each of the {{all}} dishes. In this story none is resistant yet.",
+          "before": "Empty dishes: {{empty}} of {{all}}. Survivors in the fullest: {{most}}. They were resistant before the drug came.",
+          "drug": "Empty dishes: {{empty}} of {{all}}. Survivors in the fullest: {{most}}. Each one was made resistant by the drug, on its own.",
+          "nobody": "All {{all}} dishes are empty. This time there was no resistant bacterium in any of them."
+        }
+      },
+      "model": {
+        "intro": "The model is Douglas Lea's and Charles Coulson's, of 1949. A culture grows from a few cells, all dividing again and again. At every division a copying mistake in the genes, a mutation, can make a resistant cell. Its offspring are all resistant and multiply just as fast. None of them knows anything of the drug yet.",
+        "mutations": "So many mutations to resistance there are in a dish on average: the chance per new cell times the number of new cells. How many there are in one particular dish is chance.",
+        "mutations_numbers": "With 4.58 thousand-millionths and 240 million bacteria it is 1.10. So a mutation is enormously rare, and yet among so many bacteria almost ordinary.",
+        "empty": "In a part of the dishes not a single mutation falls. Those dishes are empty after the drug. The other way round, their share tells how often mutations happen: that is how Luria and Delbrück measured a mutation rate without ever seeing a mutation.",
+        "empty_numbers": "In experiment 23, 29 of 87 dishes were empty, exactly a third. From that follow 4.58 thousand-millionths per division, the value this page starts with.",
+        "family": "This is how likely it is that one mutation has exactly k survivors in the end, if the culture is large. Most divisions happen late, for that is when there are the most cells. So the family mostly stays small.",
+        "family_numbers": "Half of all mutations leave a single survivor. But one in 101 leaves more than a hundred. A slot machine is said to have given Luria the idea: mostly nothing, sometimes a little, rarely the jackpot.",
+        "spread": "The survivors' mean and their variance, the measure of their scatter, if the mutations happen before. If instead only the drug makes them resistant, every mutation has a single survivor, and variance and mean are equal, both m.",
+        "spread_numbers": "With the values at the start the model expects 15.8 survivors per dish and a variance 247,000 times as large. Both come from a few huge families: half of the dishes have one survivor at most. Among 87 dishes the very largest families are almost always missing, so you mostly count fewer.",
+        "experiment": "And in reality? In experiment 23, 29 of the 87 dishes had more than five survivors and 6 more than a hundred. If only the drug made them resistant, one would expect hardly a single one with more than five among 87 dishes, namely 0.08. The model with mutations before expects 18 and one. So it does much better, but not perfectly: a recalculation of 2017 found the experiment's large families more frequent than any of the simple models allows. In a second experiment the model fitted, but a small contribution of the virus itself could not be ruled out there.",
+        "both": "So many bacteria of a dish are on average resistant to two drugs at once, if the two mutations have nothing to do with each other and are equally rare. The bracket holds the share resistant to one. Two rare chances at once: the shares are multiplied.",
+        "both_numbers": "Against one drug, two in three dishes have at least one resistant bacterium. Against both at once there is, in the model, about one in a million dishes. That is one of the reasons why some infections, tuberculosis for example, are treated with several drugs at once.",
+        "drugs": "Luria and Delbrück tested a virus, not a medicine, and many scientists did not follow their mathematics. Esther and Joshua Lederberg later showed it without any sums, and for antibiotics too: they pressed velvet on a dish of colonies and stamped the same pattern onto further dishes. That way they found resistant bacteria that had never met the drug.",
+        "wild": "Outside there is more to it. Bacteria also hand genes for resistance to one another, even to other species, and can so become resistant to several drugs at a stroke. In this model the drug does not create the resistance, but it clears away all competitors. The more often it comes, the more often the resistant ones win.",
+        "official": "The World Health Organization writes that the misuse and overuse of antimicrobials are driving the development and spread of drug-resistant pathogens. Switzerland's Federal Office of Public Health sums up its strategy on antibiotics as “as much as necessary, as little as possible”."
+      },
+      "symbols": {
+        "m": "mutations per dish on average",
+        "mu": "mutation rate: chance that a new cell is resistant",
+        "N": "bacteria in the dish when the drug comes",
+        "N0": "cells at the start, 135",
+        "p0": "share of empty dishes",
+        "k": "survivors from one mutation",
+        "qk": "chance that a mutation has k survivors",
+        "r": "survivors per dish on average",
+        "sigma2": "variance of the survivors: mean squared deviation from the mean",
+        "z": "bacteria per dish resistant to both drugs, on average",
+        "beta": "growth rate",
+        "t": "time",
+        "Nt": "bacteria in the dish at time t",
+        "rt": "resistant ones among them on average",
+        "pn": "chance that a dish has n survivors"
+      },
+      "computed": {
+        "growth": "The growth as a differential equation: the more bacteria there are, the faster new ones join. The resistant ones multiply likewise, and mutation keeps adding more. From both follows the mean in the background section.",
+        "dice": "For each dish your browser first throws how many mutations fall, then for each one when it falls and how large its family becomes. If you change the story, the throws stay the same: as many mutations, but now with one survivor each.",
+        "recursion": "The dashes in the chart do without dice. From the chance of an empty dish follows that of one survivor, from this that of two, and so on up to a thousand. For very large cultures this is a well-known method; here it is allowed for that each begins with 135 cells.",
+        "source": "We could not open the paper of 1943 itself. The 87 cultures, the 29 empty ones and the 240 million bacteria are given in an article by Qi Zheng (2024); how many survivors the others had is read off a figure by Holmes and others (2017). The assumption of 135 cells at the start is theirs too.",
+        "left_out": "Left out: that a drug takes time and spares some sensitive cells; that resistant cells often grow a little more slowly; cells that die; genes for resistance that move from one bacterium to another; and mutations that help against several drugs at once. The figure in hours reckons with 20 minutes per doubling, which is reached only under the best conditions."
+      },
+      "sweet": {
+        "trick": "The resistant germ comes from the dish itself, and it was there before the drug came. What gave it away was not the number of survivors but how unevenly they are spread. If a mutation falls early, a huge family inherits it. If it falls late, there is just one.",
+        "numbers": "Had only the drug made the bacteria resistant, each would have had the same small chance for itself, and all dishes would look alike: none, one, two, three. A dish with over a hundred survivors beside 29 empty ones is then practically ruled out.",
+        "left": "A single one is enough. Doubling every 20 minutes, it fills the dish again in 9.3 hours, with 28 doublings. Only now all of them are resistant, and the same drug no longer helps."
+      }
+    },
+    "checks": {
+      "cases": {
+        "resistance": {
+          "rate": {
+            "title": "The mutation rate from the empty dishes",
+            "setting": "4.58 thousand-millionths, 240 million bacteria per dish; the drug has come.",
+            "reads": "Zheng 2024: in experiment 23, 29 of 87 cultures contained no mutants. So m = −ln(29/87) = 1.10, and with 2.4 · 10⁸ cells per culture the mutation rate is 4.58 · 10⁻⁹ per cell division.",
+            "why": "Checks how the page gets from empty dishes to the mutation rate. Worked out it is 4.578; the source rounds to three digits, allowed is half a last digit."
+          },
+          "up_to_five": {
+            "title": "Dishes with five survivors at most",
+            "setting": "4.58 thousand-millionths, 240 million bacteria per dish; the drug has come.",
+            "reads": "Zheng 1999: Lea and Coulson devised the oldest method for computing the distribution of the number of mutants. It writes every probability as e^(−m) times a sum of powers of m.",
+            "why": "Checks the distribution by another route than the page's. Both give 78.9 % of the dishes."
+          },
+          "average": {
+            "title": "Survivors on average",
+            "setting": "4.58 thousand-millionths, 240 million bacteria per dish; the drug has come.",
+            "reads": "Zheng 1999: if mutants and normal cells grow equally fast, the expected number of mutants is the mutation rate times the time times the size of the culture. Holmes and others 2017 assume 135 cells at the start.",
+            "why": "Checks the mean: 15.8 per dish."
+          },
+          "variance": {
+            "title": "How uneven the dishes are",
+            "setting": "4.58 thousand-millionths, 240 million bacteria per dish; the drug has come.",
+            "reads": "Zheng 1999 gives the variance of the number of mutants in Lea and Coulson's model. For the 135 cells at the start it is 135 times that for one.",
+            "why": "Checks the scatter that tells the two stories apart: 3.9 million if the mutations happen before, 1.1 if only the drug makes them."
+          },
+          "median": {
+            "title": "The middle dish at fifteen mutations",
+            "setting": "62.5 thousand-millionths, so 15 mutations per dish, 240 million bacteria; the drug has come.",
+            "reads": "Wikipedia: the Lea–Coulson method of the median is based on the equation r/m − ln(m) − 1.24 = 0. r is the median number of colonies on a plate.",
+            "why": "Checks the distribution further out. The rule of thumb gives 59.2 survivors, the page 60, a whole number; allowed are 2 %."
+          },
+          "above_five": {
+            "title": "29 dishes with more than five",
+            "setting": "4.58 thousand-millionths, 240 million bacteria per dish; the drug has come.",
+            "reads": "Holmes and others 2017 plot experiment 23: 5 dishes with 6 to 10 survivors, 6 with 11 to 20, 7 with 21 to 50, 5 with 51 to 100, 2 with 101 to 200 and 4 with 201 to 500. They write that these are more large families than the model would predict.",
+            "why": "Checks the model against the experiment itself, and it is only roughly right: 18.3 dishes instead of 29. Chance scatters such a number by 3.8, the gap is larger. So 40 % are allowed; the other story would come to 0.08."
+          }
+        }
+      },
+      "symbols": {
+        "resistance_mu": "mutation rate: chance that a new cell is resistant",
+        "resistance_m": "mutations per dish on average",
+        "resistance_N": "bacteria in the dish when the drug comes",
+        "resistance_N0": "cells at the start, 135",
+        "resistance_r": "survivors per dish on average",
+        "resistance_sigma2": "variance of the survivors: mean squared deviation from the mean",
+        "resistance_P5": "share of dishes with five survivors at most",
+        "resistance_C": "numbers from Lea and Coulson's method",
+        "resistance_rm": "median of the survivors: half of the dishes have so many at most",
+        "resistance_B": "dishes with more than five survivors"
+      }
+    }
+  }
+}

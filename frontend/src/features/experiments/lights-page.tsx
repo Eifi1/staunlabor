@@ -9,6 +9,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/lights";
 import { ExhibitFrame } from "./exhibit-frame";
 import { LightsComputed, LightsModel, LightsTrick } from "./lights-sections";
 import { BoardView } from "./lights-views";
@@ -137,6 +138,7 @@ export function LightsPage() {
   return (
     <ExhibitFrame
       exhibit="lights"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.lights.at.ring")}</p>

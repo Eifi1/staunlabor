@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "wander": {
+      "at": {
+        "walker": "Un paseante está ante la puerta de su casa. En cada cruce elige una dirección al azar, cada una tan probable como las demás, y anda una manzana. No recuerda dónde ha estado.",
+        "three": "Tres paseantes así: uno en una calle larga, adelante o atrás; otro en la red de calles de una ciudad, en cuatro direcciones; y un pájaro en una red en el espacio, en seis direcciones, también arriba y abajo.",
+        "home": "¿Vuelven a casa? Déjelos andar, o envíe a mil de una vez."
+      },
+      "view": {
+        "line": "El paseante en la calle: arriba la calle con la casa en el centro y él encima; debajo su camino, paso a paso hacia abajo, con un punto allí donde volvió a estar en casa",
+        "grid": "El paseante en la ciudad, visto desde arriba: las calles, la casa en el centro, su camino hasta ahora y dónde está",
+        "space": "El pájaro en el espacio: un cubo de la red en perspectiva alrededor del nido en su centro, su camino hasta ahora y dónde vuela"
+      },
+      "play": {
+        "title": "Tres paseantes",
+        "hint": "Los tres dan los mismos pasos, con los mismos números aleatorios, y cada uno los lee a su manera: como una de 2, 4 o 6 direcciones. «Nuevo camino» toma la semilla siguiente; los {{walkers}} paseantes parten de esa semilla y de las siguientes. La misma semilla da siempre el mismo camino. Esquemático.",
+        "walk": "Andar",
+        "end": "Hasta el final",
+        "new": "Nuevo camino",
+        "crowd": "{{walkers}} paseantes",
+        "steps": "Pasos",
+        "line": "En la calle",
+        "grid": "En la ciudad",
+        "space": "En el espacio",
+        "home": "A {{distance}} manzanas de casa; de nuevo en casa por primera vez tras {{first}} pasos.",
+        "out": "A {{distance}} manzanas de casa; aún no ha vuelto."
+      },
+      "figures": {
+        "title": "Tras {{steps}} pasos",
+        "step": "Paso mostrado",
+        "now_line": "En casa en el paso N, calle (%)",
+        "now_grid": "En casa en el paso N, ciudad (%)",
+        "now_space": "En casa en el paso N, espacio (%)",
+        "typical": "Distancia cuadrática media √N (manzanas)"
+      },
+      "crowd": {
+        "title": "{{walkers}} paseantes: quién ha vuelto a casa y a qué distancia acaban (raíz de la media de los cuadrados)",
+        "home_line": "De vuelta en casa, calle (%)",
+        "home_grid": "De vuelta en casa, ciudad (%)",
+        "home_space": "De vuelta en casa, espacio (%)",
+        "rms_line": "Distancia, calle (manzanas)",
+        "rms_grid": "Distancia, ciudad (manzanas)",
+        "rms_space": "Distancia, espacio (manzanas)"
+      },
+      "chance": {
+        "title": "¿Quién vuelve a casa?",
+        "hint": "La probabilidad de haber vuelto a casa al menos una vez hasta el paso N, calculada con exactitud para los tres paseantes; a trazos, la proporción de los {{walkers}} en cuanto han andado. Las líneas horizontales: adonde tienden las curvas a la larga. Vertical a trazos: los pasos elegidos.",
+        "value": "De vuelta en casa (%)",
+        "steps": "Pasos N",
+        "certain": "seguro",
+        "crowd_line": "Calle, los paseantes",
+        "crowd_grid": "Ciudad, los paseantes",
+        "crowd_space": "Espacio, los paseantes",
+        "sum": "Hasta el paso {{steps}} han vuelto a casa el {{line}} % de los paseantes de la calle, el {{grid}} % de los de la ciudad y el {{space}} % de los del espacio. A la larga vuelven todos en la calle y en la ciudad; en el espacio solo el {{limit}} %."
+      },
+      "model": {
+        "intro": "Cada paso avanza una manzana en una de 2d direcciones, cada una con la probabilidad 1/(2d): dos en la calle, cuatro en la ciudad, seis en el espacio. Para estar en casa tras n pasos, el paseante tiene que haber retrocedido a lo largo de cada eje tantas manzanas como avanzó; así que n es par.",
+        "line": "En la calle está en casa tras 2n pasos cuando n de ellos fueron hacia delante y n hacia atrás.",
+        "line_reads": "La probabilidad de estar en casa tras 2n pasos en la calle: C(2n, n) de los 4ⁿ caminos. Tras 2 pasos la mitad, tras 10 pasos 252 de 1024, el 24,6 %; para muchos pasos, cerca de 1/√(πn).",
+        "grid": "En la ciudad, vista girada 45°, cada paso lo lleva a la vez una manzana a lo largo de dos ejes oblicuos: dos caminos independientes sobre rectas, y está en casa cuando ambos lo están.",
+        "grid_reads": "El cuadrado de la probabilidad en la calle: tras 10 pasos el 6,06 %; para muchos pasos, cerca de 1/(πn).",
+        "space": "En el espacio los 2n pasos se reparten entre los tres ejes: j hacia delante y j hacia atrás a lo largo del primero, k y k a lo largo del segundo, el resto a lo largo del tercero (Durrett).",
+        "space_reads": "Los caminos de vuelta, cada uno contado una vez, entre todos los 6²ⁿ caminos: tras 10 pasos el 1,94 %.",
+        "renewal": "Quien está en casa en el paso n volvió por primera vez en algún paso k y estuvo de nuevo en casa n − k pasos después. Así la probabilidad de estar en casa se descompone según la primera vuelta (la descomposición de los lazos de Novak), y las primeras vueltas salen una tras otra.",
+        "renewal_reads": "f(k), la probabilidad de volver a casa por primera vez en el paso k; F(N), su suma, la probabilidad de haber vuelto hasta el paso N. Tras 2 pasos es la mitad en la calle, un cuarto en la ciudad y un sexto en el espacio: el paso que deshace el primero.",
+        "visits": "Cada vuelta es un nuevo comienzo: quien vuelve a casa vuelve otra vez con la misma probabilidad p. Así las visitas a casa se cuentan como lanzamientos de moneda hasta el primer fallo, y su media, la suma de todas las probabilidades de estar en casa, fija p (Durrett).",
+        "visits_reads": "U, cuántas veces está el paseante en casa por término medio, contando la salida. Si U es infinito, p = 1: vuelve con seguridad.",
+        "polya": "En la calle y en la ciudad U es infinito: el paseante vuelve con seguridad (Pólya, 1921). En el espacio U es finito, 1,516: el pájaro vuelve con la probabilidad 1 − 1/1,516 = 34,05 % y se pierde para siempre con el 65,95 %.",
+        "distance": "¿Y hasta dónde llega? Cada paso es una manzana en una dirección que no tiene nada que ver con las anteriores, así que los cuadrados de las distancias se suman: tras N pasos el cuadrado medio es N, en cualquier dimensión.",
+        "distance_reads": "La raíz de la distancia cuadrática media tras N pasos: tras 1000 pasos 31,6 manzanas, tras 4000 el doble.",
+        "history": "Pólya, según se cuenta, dio con la pregunta en un parque cerca de Zúrich, donde en sus paseos se cruzaba una y otra vez con la misma pareja joven. Kakutani convirtió la respuesta en un chiste: «Un borracho acaba encontrando el camino a casa, pero un pájaro borracho puede perderse para siempre». (Ambas cosas, del manual de Durrett.)"
+      },
+      "symbols": {
+        "n": "la mitad de los pasos: 2n pasos en total",
+        "q1": "probabilidad de estar en casa tras 2n pasos en la calle",
+        "q2": "probabilidad de estar en casa tras 2n pasos en la ciudad",
+        "q3": "probabilidad de estar en casa tras 2n pasos en el espacio",
+        "jk": "pasos hacia delante (y otros tantos hacia atrás) a lo largo del primer y del segundo eje",
+        "q": "probabilidad de estar en casa tras n pasos",
+        "f": "probabilidad de volver a casa por primera vez en el paso k",
+        "F": "probabilidad de haber vuelto a casa al menos una vez hasta el paso N",
+        "N": "pasos",
+        "U": "cuántas veces está el paseante en casa por término medio, contando la salida",
+        "p": "probabilidad de volver alguna vez a casa",
+        "X": "el lugar del paseante tras N pasos, visto desde casa",
+        "blocks": "manzanas",
+        "qd": "probabilidad de estar en casa tras 2n pasos en d dimensiones"
+      },
+      "computed": {
+        "system": "Aquí nada se mueve según una ecuación diferencial. Los paseantes salen de un generador aleatorio con semilla; las probabilidades se cuentan con exactitud.",
+        "draw_reads": "El paso i toma el i-ésimo número del generador y lo lee como una de las 2d direcciones: a lo largo del eje ⌊k/2⌋, hacia delante si k es par, hacia atrás si es impar. Los tres paseantes leen los mismos números, cada uno a su manera.",
+        "ui": "i-ésimo número del generador aleatorio, de 0 a menos de 1",
+        "d": "dimensiones: 1 en la calle, 2 en la ciudad, 3 en el espacio",
+        "k": "la dirección sorteada, de 0 a 2d − 1",
+        "exact": "Las probabilidades de estar en casa se calculan para cada paso hasta 4000 sin números grandes: en la calle cada una a partir de la anterior, multiplicada por (2n − 1)/(2n); en la ciudad como su cuadrado; en el espacio con los números a(n) de las maneras en que los pasos se reparten entre los ejes:",
+        "recursion_reads": "a(n) = Σ C(n, j)²·C(2j, j), 1, 3, 15, 93, …, con una recursión que avanza sin perder cifras; la página guarda a(n)/9ⁿ.",
+        "a": "maneras en que los 2n pasos de un camino de vuelta en el espacio se reparten entre los ejes, divididas por C(2n, n)",
+        "n": "la mitad de los pasos",
+        "first": "Las primeras vueltas salen de la descomposición paso a paso, y la probabilidad de haber vuelto hasta el paso N es su suma. Solo sumas, restas, multiplicaciones y divisiones, en su navegador en el mismo orden que en el motor de la página, de modo que ambos dan los mismos números hasta la última cifra.",
+        "tail": "La probabilidad de volver alguna vez en el espacio: U sumado con exactitud durante los primeros 100 000 pasos, el resto con su término principal, y luego 1 − 1/U. Coincide con el valor de Watson en ocho cifras.",
+        "random": "Los paseantes salen de un generador aleatorio con semilla (Mulberry32, sobre enteros de 32 bits); el paseante j del grupo, de la semilla más j, de modo que el paseante mostrado es el primero del grupo. La misma semilla da el mismo camino en su navegador, en el motor de la página y en sus pruebas.",
+        "check": "Las pruebas de la página cuentan los caminos de vuelta en números enteros, resuelven también la descomposición en enteros y comparan las probabilidades exactas con ese recuento; a los paseantes los comparan con el generador. Se calcula en su navegador, con las mismas fórmulas que en el motor de la página.",
+        "left_out": "Se deja fuera: un paseante que recuerda dónde ha estado, que prefiere una dirección o que se detiene; calles que terminan o que no son rectas; el tiempo que lleva un paso. Un camino se sigue como mucho 4000 pasos: en la ciudad, más de una cuarta parte aún no ha vuelto para entonces, aunque al final vuelven todos."
+      },
+      "sweet": {
+        "places": "El truco: tras n pasos el paseante está típicamente a √n manzanas de casa, en cualquier dimensión. En la calle eso lo deja entre unos √n lugares, en la ciudad entre unos n, en el espacio entre unos n^(3/2). Por eso la probabilidad de estar justo en casa cae como 1/√n, 1/n y 1/n^(3/2).",
+        "local_reads": "Para muchos pasos, la probabilidad de estar en casa tras 2n pasos en d dimensiones; para d = 1 y 2 es 1/√(πn) y 1/(πn). Tras 4000 pasos, las tres coinciden con ella hasta la milésima.",
+        "sum": "Si se suman estas probabilidades, se obtiene cuántas veces está en casa por término medio. En la calle la suma crece sin fin, como √N: 25 veces en 1000 pasos, 50 en 4000. En la ciudad también crece, pero solo como el logaritmo: 3,0 y 3,5 veces. En el espacio se detiene: 1,516 veces, contando la salida, por mucho que vuele el pájaro.",
+        "chart_hint": "Cuántas veces en casa por término medio, contando la salida, frente a los pasos, ambos ejes logarítmicos. A trazos: el 1,516 del pájaro.",
+        "visits": "Veces en casa",
+        "fresh": "Y cada vuelta es un nuevo comienzo. Quien por término medio está en casa infinitas veces vuelve con seguridad. El pájaro vuelve por término medio 0,516 veces, sin contar la salida; eso solo es posible si vuelve, de hecho, con una probabilidad del 34 %, porque 1/(1 − 0,3405) = 1,516. Dos pájaros de cada tres no vuelven nunca."
+      }
+    },
+    "checks": {
+      "cases": {
+        "wander": {
+          "line": {
+            "title": "En casa tras diez pasos en la calle",
+            "setting": "Diez pasos en la calle.",
+            "reads": "De los 2ⁿ caminos de n pasos, los que acaban a k manzanas de casa son tantos como maneras de elegir sus (n + k)/2 pasos hacia delante: en casa, k = 0, tras diez pasos 252 de 1024.",
+            "why": "Comprueba la probabilidad de estar en casa en la calle: 24,609375 %, a mano y en la página hasta la última cifra. Un camino que también pudiera quedarse quieto estaría en casa más a menudo.",
+            "step": "Cinco pasos adelante y cinco atrás, en cualquier orden: C(10, 5) = 252 maneras de 2¹⁰ = 1024."
+          },
+          "grid": {
+            "title": "En casa tras diez pasos en la ciudad",
+            "setting": "Diez pasos en la ciudad.",
+            "reads": "Durrett cuenta los caminos de vuelta de 2n pasos en la ciudad: m arriba y m abajo, n − m a la izquierda y n − m a la derecha, sumado sobre m; la suma es el cuadrado de la probabilidad en la calle.",
+            "why": "Comprueba la ciudad frente a la calle: 6,0562 % tras diez pasos, 63 504 de 1 048 576 caminos, lo mismo en la página hasta la última cifra. La página toma el cuadrado; la comprobación cuenta las maneras una a una.",
+            "step": "Con n = 5: la suma sobre m de 10!/(m!·m!·(5 − m)!·(5 − m)!) es 63 504; entre 4¹⁰ = 1 048 576 caminos."
+          },
+          "space": {
+            "title": "La probabilidad de volver alguna vez en el espacio",
+            "setting": "El pájaro en el espacio, volando para siempre.",
+            "reads": "La constante de Pólya para tres dimensiones: p(3) = 1 − 1/u(3) = 0,3405373295…, con u(3) = 1,5163860592… de la integral de Watson, escrita como producto de cuatro funciones gamma.",
+            "why": "Comprueba el límite de la página, a partir de la suma exacta sobre 100 000 pasos y del resto con su término principal: 0,34053733, desviado 7 milmillonésimas. Se permite 10⁻⁷, lo que puede fallar el término principal.",
+            "step": "u(3) es cuántas veces está el pájaro en casa por término medio, contando la salida (EV = 1/(1 − P(τ₁ < ∞)) de Durrett). La página suma con exactitud las probabilidades de estar en casa durante 100 000 pasos y añade el resto como 2·(3/(4π))^(3/2)·2/√(M + ½), la suma del término principal desde n = M + 1."
+          },
+          "town": {
+            "title": "De vuelta en casa hasta el paso mil en la ciudad",
+            "setting": "1000 pasos en la ciudad.",
+            "reads": "Novak divide cada camino de vuelta en su primera vuelta y un camino de vuelta posterior: ℓₙ = Σ rₖ·ℓₙ₋ₖ, dividido entre todos los (2d)ⁿ caminos. Los caminos de vuelta son los de Durrett.",
+            "why": "Comprueba las primeras vueltas y su suma: el 67,82 % de los paseantes de la ciudad ha vuelto a casa hasta el paso 1000, lo mismo a mano en enteros hasta nueve cifras. Un camino de vuelta contado dos veces la subiría mucho.",
+            "step": "La comprobación cuenta en enteros los caminos de vuelta de cada longitud par hasta 1000, resuelve también en enteros la división en primeras vueltas rₙ y solo al final divide entre 4ⁿ. La página calcula en coma flotante, paso a paso."
+          },
+          "walkers": {
+            "title": "Mil pájaros en el espacio",
+            "setting": "1000 pájaros, 1000 pasos cada uno, con las semillas 1921 a 2920.",
+            "reads": "Cada pájaro vuelve en 1000 pasos o no, con la probabilidad exacta F = 33,15 %; la proporción de W pájaros se dispersa a su alrededor con el error estándar √(F(1 − F)/W).",
+            "why": "Comprueba a la vez el generador, las seis direcciones y las primeras vueltas: vuelven 370 de los 1000 pájaros, un 11,6 % por encima del 33,15 % exacto. Se permiten tres errores estándar, un 13,5 %.",
+            "step": "La probabilidad exacta: los caminos de vuelta en el espacio contados como las mezclas de Novak de un camino de vuelta en la calle con otro en la ciudad, y las primeras vueltas separadas en enteros. Una proporción de W = 1000 tiene el error estándar √(F(1 − F)/W) = 1,5 puntos."
+          },
+          "distance": {
+            "title": "Hasta dónde tras mil pasos en la ciudad",
+            "setting": "1000 paseantes en la ciudad, 1000 pasos cada uno, con las semillas 1921 a 2920.",
+            "reads": "El cuadrado medio de la distancia crece en uno con cada paso: E(Sₙ²) = n, y la raíz del cuadrado medio es √n, aquí √1000 = 31,62 manzanas.",
+            "why": "Comprueba que los pasos son independientes y de una manzana: los 1000 paseantes acaban a una distancia cuadrática media de 31,94 manzanas, un 0,99 % por encima de √1000. Se permiten tres errores estándar, un 4,7 %.",
+            "step": "En d dimensiones la distancia al cuadrado tras N pasos se dispersa en √((2/d)·N·(N − 1)) alrededor de su media N; la media de W paseantes en eso dividido entre √W, y su raíz en la mitad de esa proporción: 1,6 % para W = 1000."
+          }
+        }
+      },
+      "symbols": {
+        "wander_S": "lugar en la calle tras n pasos, en manzanas desde casa",
+        "wander_n": "pasos",
+        "wander_k": "manzanas desde casa",
+        "wander_q1": "probabilidad de estar en casa en la calle",
+        "wander_rho": "probabilidad de estar en casa tras 2n pasos en la ciudad y en la calle",
+        "wander_m": "pasos hacia arriba, y otros tantos hacia abajo",
+        "wander_p3": "probabilidad de volver alguna vez a casa en el espacio",
+        "wander_u3": "cuántas veces en casa por término medio en el espacio, contando la salida",
+        "wander_gamma": "función gamma",
+        "wander_loops": "caminos de n pasos que acaban en casa",
+        "wander_first_loops": "caminos de k pasos que acaban en casa por primera vez",
+        "wander_F": "probabilidad de haber vuelto a casa hasta el paso N",
+        "wander_N": "pasos",
+        "wander_d": "dimensiones",
+        "wander_share": "proporción de los paseantes que han vuelto a casa hasta el paso N",
+        "wander_home": "paseantes que han vuelto a casa hasta el paso N",
+        "wander_walkers": "paseantes",
+        "wander_error": "error estándar de la proporción",
+        "wander_X": "lugar tras N pasos, visto desde casa, en manzanas",
+        "wander_scatter": "dispersión de la distancia al cuadrado tras N pasos"
+      }
+    }
+  }
+}

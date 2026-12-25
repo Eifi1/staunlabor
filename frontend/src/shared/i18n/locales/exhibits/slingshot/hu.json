@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "slingshot": {
+      "at": {
+        "probe": "Egy űrszonda kikapcsolt hajtóművel sodródik a Jupiter felé. A bolygó vonzza, a szonda felgyorsul, megkerüli és elrepül. A Voyager 2 1979-ben így tett, és utána nagyjából kétszer olyan gyorsan haladt a Nap körül, mint előtte.",
+        "puzzle": "Ez furcsa: amit a szonda zuhanás közben nyer, azt távolodás közben elveszíti, hiszen a Jupiter akkor is vonzza. A Jupiterről nézve olyan gyorsan megy el, ahogyan jött. Mégis marad valami.",
+        "you": "Itt ugyanazt a repülést kétszer látja: balra úgy, mintha a Jupiter állna, jobbra úgy, ahogyan a Napról látszik. Vezesse el a szondát a Jupiter mögött, aztán előtte."
+      },
+      "view_flight": "Ugyanaz az elrepülés kétszer: balra a Jupiter áll, jobbra jobb felé halad; alatta a szonda sebessége",
+      "view_speed": "A szonda sebessége a napok folyamán, a Jupiterről és a Napról nézve",
+      "view_trick": "Nyilak: a Jupiter sebessége, a hegyénél a szondáé előtte és utána, mindkettő ugyanahhoz a körhöz ér",
+      "scene": {
+        "planet": "A Jupiterről nézve",
+        "sun": "A Napról nézve"
+      },
+      "chart": {
+        "axis": "nap a legközelebbi pont előtt és után",
+        "caption": "A tükrös görbe a Jupiterről nézett sebesség, a másik a Napról nézett, km/s-ban. Szaggatva: a Napról nézett sebesség jóval előtte és jóval utána."
+      },
+      "play": {
+        "title": "Küldje el a szondát a Jupiter mellett",
+        "hint": "Tolja a célt a Jupiter mögé vagy elé, és hasonlítsa össze a sebességet előtte és utána.",
+        "caption": "Balra és jobbra ugyanaz a lépték; csak a Jupiter és a szonda túl nagy a rajzon. Szaggatva: az út a Jupiter vonzása nélkül. Alul a pillanatnyi sebesség.",
+        "behind": "Mögötte el",
+        "front": "Előtte el",
+        "aim": "Cél a Jupiter mellett",
+        "mkm": "millió km",
+        "aim_hint": "Ennyivel céloz a szonda a Jupiter közepe mellé. Nulla fölött: a Jupiter mögé; nulla alatt: elé. Nulla közelében eltalálja.",
+        "speed": "Érkezési sebesség",
+        "speed_hint": "Ilyen gyorsan közeledik a szonda a Jupiterhez, messze kint és a Jupiterről nézve.",
+        "angle": "Érkezési irány",
+        "angle_hint": "A Jupiter repülési iránya és a szonda iránya közti szög, a Jupiterről nézve. 90° fölött szemből jön.",
+        "before_tile": "Előtte, a Napról nézve",
+        "after_tile": "Utána, a Napról nézve",
+        "turn_tile": "Eltérült",
+        "nearest_tile": "Legközelebbi pont, a Jupiter közepétől",
+        "nearest_note": "{{radii}} Jupiter-sugár",
+        "peak_tile": "Legnagyobb sebesség, a Jupiterről nézve",
+        "planet_loses": "A Jupiter lassul",
+        "planet_gains": "A Jupiter gyorsul",
+        "planet_note": "egytonnás szondánál",
+        "status": {
+          "gained": "A legközelebbi pont a Jupiter hátsó oldalán van: a szonda {{before}} km/s-mal jön és {{after}} km/s-mal megy. Sebességet nyert.",
+          "lost": "A legközelebbi pont a Jupiter elülső oldalán van: a szonda {{before}} km/s-mal jön és {{after}} km/s-mal megy. Sebességet veszített.",
+          "same": "A legközelebbi pont a Jupiter oldalán van: a szonda {{after}} km/s-mal megy el, olyan gyorsan, ahogyan jött. Csak az iránya új.",
+          "hits": "Túl közelre célzott: a szonda a Jupiter felhőibe zuhan."
+        }
+      },
+      "trick": {
+        "planet": "Jupiter {{speed}} km/s",
+        "before": "előtte {{speed}} km/s",
+        "after": "utána {{speed}} km/s"
+      },
+      "sweet": {
+        "train": "A NASA egy labdával és egy vonattal magyarázza. Valaki 30-as sebességgel labdát dob egy 50-nel szembejövő vonatnak. A mozdonyvezető 80-nal látja jönni és 80-nal visszapattanni. A peronról nézve 80 + 50 = 130-cal repül el. A Jupiter a vonat, csak éppen vonzza a szondát, nem pedig meglöki.",
+        "arrows": "A szonda tehát a Jupitertől veszi a sebességét, mert az mozog. A Jupiterről nézve az elrepülés csak az irányt változtatja meg: a szonda nyila egy körön fordul el. A Napról nézve hozzáadódik a Jupiter saját nyila, és az összeg hosszabb vagy rövidebb lesz. Ha a szonda a Jupiter mögött repül el, az előre húzza magával; ha előtte, akkor visszahúzza.",
+        "caption": "Az oldal elején látható repülés. Vízszintesen a Jupiter sebessége, a hegyénél a szondáé a Jupiterről nézve: szaggatva előtte, folytonosan utána. A kezdőponttól a körig: a Napról nézett sebesség.",
+        "payer": "Semmi sincs ingyen. A Jupiter közben lassul, egytonnás szondánál 6·10⁻²¹ m/s-mal. Ezzel a sebességgel egymilliárd év alatt egyötöd millimétert lehetne haladni."
+      },
+      "model": {
+        "intro": "A Jupiterről nézve a szonda messziről jön, a bolygó magához vonzza, aztán ismét messzire repül. Csak a Jupiter húzza. Az útja ekkor hiperbola: nyitott görbe, két egyenes véggel.",
+        "path": "A sebesség és a cél az egész utat meghatározza: a a léptéke, e megmondja, mennyire nyitott, és ebből következik, milyen közel jut a szonda.",
+        "turn": "Ennyivel térül el a szonda: annál jobban, minél közelebbre céloz és minél lassabban jön.",
+        "path_numbers": "Az oldal elején a = 2,19 millió km és e = 1,33. A szonda 722 000 km-re közelíti meg a Jupiter közepét, ez tíz Jupiter-sugár, ott 20,2 km/s-mal halad, és 98°-kal térül el.",
+        "sun": "De maga a Jupiter is repül a Nap körül, 12,7 km/s-mal. A rövid elrepülés idejére a modell egyenesnek veszi az útját.",
+        "sum": "A Napról nézve a Jupiter és a szonda nyila összeadódik, előtte és utána. A szonda nyila ugyanolyan hosszú marad, csak máshová mutat.",
+        "gain": "Ennyi mozgási energiát nyer a szonda minden kilogrammja. Az számít, hol van a legközelebbi pont: pontosan a Jupiter mögött φ = 0, és azonos eltérülésnél itt a legnagyobb a nyereség; oldalt nulla; elöl veszteséggé válik.",
+        "gain_numbers": "Az oldal elején a legközelebbi pont csak 8°-ra van a pontosan hátulsótól. A szonda nyila 11,4 km/s-mal változik, ebből 11,3 a Jupiter irányába esik, és minden kilogramm 144 millió joule-t nyer. Ha a szonda 4,8 millió km-rel a Jupiter elé céloz, csak 5,1 km/s-mal megy el.",
+        "loss": "Amennyi lendületet a szonda a Jupiter irányában nyer, annyit veszít a Jupiter. Mivel sokkal nagyobb a tömege, ez nem látszik rajta.",
+        "loss_numbers": "A Jupiter tömege 1,9·10²⁷ kg. Egy tonna, amely 11,3 km/s-ot nyer, 6·10⁻²¹ m/s-mal lassítja.",
+        "voyager": "A minta a Voyager 2, 1979. július 9-én, kissé kerekítve. A NASA JPL pályaadatai szerint 30 nappal előtte 10,0 km/s-mal, 30 nappal utána 19,9 km/s-mal repült a Nap körül. Ugyanezeken a napokon a modell 9,6 és 20,2 km/s-ot ad; főként a Nap vonzása hiányzik belőle. Az oldal 9,7 és 19,5 km/s-os értéke a Jupitertől távol érvényes, ahol már az sem húz."
+      },
+      "computed": {
+        "system": "Másodrendű differenciálegyenlet: a gyorsulás a Jupiter felé mutat, és a távolság négyzetével csökken.",
+        "kepler": "Ennek az egyenletnek ismert a megoldása. Az idő megadja a H segédszámot, H pedig a helyet.",
+        "solved": "Az első egyenlet nem oldható meg H-ra. Az oldal minden képhez néhány Newton-lépésben találja meg H-t. Egy teszt ugyanezeket az utakat kis időlépésekben, a Runge–Kutta-módszerrel számolja újra.",
+        "left_out": "Kimaradt a Nap vonzása, a Jupiter holdjai, a lapultsága és a harmadik dimenzió: a Voyager pályája 6°-kal dőlt a Jupiter repülési irányához képest. Az oldal elején a bemutatott repülés 16 napig tart; a két végén a Jupiter még érezhetően húz, ezért ott a görbék a szaggatott vonalak mellett futnak."
+      },
+      "symbols": {
+        "a": "a hiperbola léptéke",
+        "GM": "a Jupiter vonzása: gravitációs állandó szorozva a tömeggel, 1,267·10⁸",
+        "v": "a szonda sebessége messze kint, a Jupiterről nézve",
+        "e": "excentricitás: mennyire nyitott a hiperbola, legalább 1",
+        "B": "cél: vonzás nélkül ilyen messze repülne el a szonda a Jupiter közepétől",
+        "rmin": "a legközelebbi pont távolsága a Jupiter közepétől",
+        "delta": "a szonda eltérülésének szöge",
+        "w": "a szonda sebessége a Napról nézve, előtte és utána",
+        "u": "a Jupiter sebessége a Nap körül, 12,7 km/s",
+        "vv": "a szonda sebessége a Jupiterről nézve, előtte és utána",
+        "phi": "szög a pontosan a Jupiter mögötti iránytól a legközelebbi pontig",
+        "du": "a Jupiter sebességének változása",
+        "m": "a szonda tömege",
+        "M": "a Jupiter tömege",
+        "dwx": "a sebesség, amelyet a szonda a Jupiter irányában nyer",
+        "r": "a szonda helye a Jupiter közepétől; r a távolság",
+        "t": "a legközelebbi pont óta eltelt idő",
+        "H": "segédszám, a legközelebbi pontban nulla"
+      }
+    },
+    "checks": {
+      "cases": {
+        "slingshot": {
+          "closest": {
+            "title": "Ilyen közel ment el a Voyager 2",
+            "setting": "A Voyager 2 1979. július 9-én: 7,616 km/s, cél 1,916 millió km-rel a Jupiter mögött.",
+            "reads": "2 184 219 km · 0,330267 = 721 375 km, ahogyan a JPL pályaadatai mondják.",
+            "why": "A Jupiter körüli utat ellenőrzi azzal a távolsággal, amelyet a JPL a legközelebbi pontra megad."
+          },
+          "turn": {
+            "title": "98°-kal eltérítve",
+            "setting": "Az oldal elején látható repülés.",
+            "reads": "2 · arctan(126 686 532 / (1 920 000 · 7,6²)) = 97,6°.",
+            "why": "Az eltérülést az oldalétól eltérő képlettel ellenőrzi: a célból, nem az excentricitásból."
+          },
+          "before": {
+            "title": "A Voyager 2 egy hónappal előtte",
+            "setting": "A Voyager 2 1979. július 9-én.",
+            "reads": "1979. június 10-én a pályaadatok szerint 9,96 km/s-mal repült a Nap körül; a modell 9,59-et ad.",
+            "why": "A modellt a valódi repülésen ellenőrzi. 5 % megengedett, mert a modell elhagyja a Nap vonzását."
+          },
+          "after": {
+            "title": "A Voyager 2 egy hónappal utána",
+            "setting": "A Voyager 2 1979. július 9-én.",
+            "reads": "1979. augusztus 9-én a pályaadatok szerint 19,93 km/s-mal repült a Nap körül; a modell a Jupitertől távol 19,53-at ad.",
+            "why": "A nyereséget a valódi repülésen ellenőrzi. 5 % megengedett: 30 nap után a Jupiter még húzta a szondát, és a modell elhagyja a Nap vonzását."
+          },
+          "in_front": {
+            "title": "Pontosan a Jupiter haladásával szemben",
+            "setting": "Cél 4,81 millió km-rel a Jupiter előtt, sebesség és irány, mint az oldal elején.",
+            "reads": "Az eltérülés 49°; a 131°-kal együtt 180°. Marad 12,749 − 7,6 = 5,149 km/s.",
+            "why": "Azt ellenőrzi, hogy az előtte elrepülés fékez. Levezetve: ha a két nyíl egymással szemben áll, ki kell vonni őket.",
+            "step": "A Jupiterhez képest a sebesség nagysága marad, csak az iránya fordul. Ha utána pontosan a Jupiter útjával szembe mutat, a Naphoz mért sebesség a kettő különbsége."
+          },
+          "loss": {
+            "title": "Amit a Jupiter elveszít",
+            "setting": "Az oldal elején látható repülés, egytonnás szondával.",
+            "reads": "5·10⁻²⁵ km/s minden nyert km/s után, szorozva 11,33-mal: 5,7·10⁻²¹ m/s.",
+            "why": "Azt ellenőrzi, ki fizet. 6 % megengedett, mert a forrás kerekít; az oldal 6,0·10⁻²¹ m/s-ot kap."
+          }
+        }
+      },
+      "symbols": {
+        "slingshot_dwx": "a sebesség, amelyet a szonda a Jupiter irányában nyer",
+        "slingshot_u": "a Jupiter sebessége a Nap körül, 12,7 km/s",
+        "slingshot_du": "a Jupiter sebességének változása",
+        "slingshot_B": "cél: vonzás nélkül ilyen messze repülne el a szonda a Jupiter közepétől",
+        "slingshot_e": "excentricitás: mennyire nyitott a hiperbola, legalább 1",
+        "slingshot_delta": "a szonda eltérülésének szöge",
+        "slingshot_a": "a hiperbola léptéke",
+        "slingshot_v": "a szonda sebessége messze kint, a Jupiterről nézve",
+        "slingshot_GM": "a Jupiter vonzása: gravitációs állandó szorozva a tömeggel, 1,267·10⁸",
+        "slingshot_rmin": "a legközelebbi pont távolsága a Jupiter közepétől",
+        "slingshot_alpha": "szög a Jupiter repülési iránya és az érkező szonda között",
+        "slingshot_w": "a szonda sebessége a Napról nézve, előtte",
+        "slingshot_wp": "a szonda sebessége a Napról nézve, utána",
+        "slingshot_k": "veszteség a nyereséghez képest egy tonnánál, a Wikipédia szerint kb. 5·10⁻²⁵"
+      }
+    }
+  }
+}

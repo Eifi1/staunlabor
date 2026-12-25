@@ -1,0 +1,130 @@
+{
+  "experiments": {
+    "resonance": {
+      "at": {
+        "rods": "Six tiges d'acier de longueurs différentes sont fixées dans une table qu'un moteur secoue un peu de côté.",
+        "one": "À un certain rythme, une seule tige oscille largement tandis que les autres restent presque immobiles. Un peu plus vite, et une autre prend le relais."
+      },
+      "view": "Les tiges vues de face sur leur table, chacune avec sa fréquence propre en dessous",
+      "play": {
+        "title": "Trouver le rythme",
+        "hint": "Secouez la table et déplacez lentement le rythme. « Balayer » l'augmente tout seul et enregistre l'oscillation de chaque tige pendant ce temps.",
+        "shake": "Secouer",
+        "stop": "Arrêter",
+        "sweep": "Balayer",
+        "calm": "Au repos",
+        "beat": "Rythme de la table",
+        "beat_hint": "Combien de fois par seconde la table fait l'aller-retour.",
+        "sweeping": "Le rythme monte de 0,05 Hz par seconde ; déplacez le curseur pour l'arrêter.",
+        "damping": "Amortissement",
+        "damping_hint": "La vitesse à laquelle une tige revient d'elle-même au repos : la part de l'amortissement auquel elle n'oscillerait plus du tout.",
+        "sound_hint": "Chaque tige sonne à sa fréquence propre, sept octaves plus haut, aussi fort qu'elle oscille.",
+        "widest": "Plus grande oscillation",
+        "table": "La table, aller-retour",
+        "rod": "Tige {{n}} ({{hz}} Hz)"
+      },
+      "chart": {
+        "swing": "Oscillation de la pointe",
+        "beat": "Rythme de la table",
+        "swept": "Tige {{n}}, en balayant",
+        "caption": "Jusqu'où chaque tige oscille quand la table garde assez longtemps le même rythme ; en tirets, ce qui en arrive pendant un balayage"
+      },
+      "model": {
+        "intro": "Chaque tige est fixée en bas et libre en haut. De ses façons de vibrer, seule la première compte ici : toute la tige se plie d'un côté.",
+        "frequency": "Sa fréquence propre : plus la tige est longue, plus elle est basse – presque comme le carré de la longueur. Debout, son propre poids la comprime dans sa longueur et l'abaisse encore un peu : d'un dixième pour la tige d'un mètre.",
+        "motion": "La table secoue, et son accélération pousse chaque tige, pondérée par Γ = 1,566 pour la forme du premier mode. L'amortissement lui retire de l'élan.",
+        "steady": "Secouée assez longtemps au même rythme, la pointe oscille de tant. En phase (r = 1), c'est Γ·Y/(2ζ)."
+      },
+      "symbols": {
+        "beta": "la première solution de cosh β · cos β = −1 : 1,8751",
+        "lambda": "combien le propre poids de la tige assouplit son premier mode : 1,571",
+        "g": "accélération de la pesanteur, 9,81 m/s²",
+        "l": "la longueur de la tige",
+        "e": "le module d'Young de l'acier",
+        "i": "le moment quadratique d'une tige ronde de diamètre d",
+        "rho": "la masse volumique de l'acier",
+        "a": "la section",
+        "q": "de combien la pointe s'écarte par rapport à la table",
+        "omega": "la fréquence propre, en pulsation",
+        "zeta": "l'amortissement, en part de celui auquel la tige n'oscillerait plus du tout",
+        "gamma": "la force avec laquelle la secousse pousse la forme du premier mode",
+        "yb": "où se trouve la table",
+        "r": "le rythme de la table divisé par la fréquence propre",
+        "y": "de combien la table va et vient"
+      },
+      "sweet": {
+        "step": "Une petite poussée au bon rythme fait plus qu'une grande au mauvais. La table ne va et vient que de 1 mm ; en phase avec la tige de 80 cm, à 2,09 Hz, sa pointe oscille de 78 mm, ses voisines de 4 mm au plus. À trois pour cent du rythme, il ne reste que 26 mm.",
+        "patience": "La résonance demande de la patience : à 2,09 Hz, l'oscillation n'atteint en 7,6 s qu'un peu moins des deux tiers. Qui balaie plus vite la manque : à 0,05 Hz par seconde, la même tige oscille de 38 mm au plus, moitié moins, et seulement à 2,3 Hz.",
+        "everywhere": "Ce même accord fait éclater un verre à la bonne note, balancer un pont sous des pas cadencés et permet à une corde de reprendre la note d'un instrument."
+      },
+      "computed": {
+        "system": "Chaque tige est calculée comme une seule vibration : son premier mode à sa fréquence propre, poussé par la secousse de la table, par Runge–Kutta par pas d'une milliseconde. Pendant un balayage, le rythme monte entre les pas. Le test confronte les constantes du premier mode aux valeurs de toute table (β₁² = 3,516, Γ = 1,566) et le calcul pas à pas à la formule fermée.",
+        "sound": "Le son est produit dans le navigateur et reste coupé jusqu'à ce que vous l'activiez ; rien n'en est enregistré ni envoyé.",
+        "left_out": "Laissé de côté : les modes supérieurs (le deuxième est 6,27 fois plus haut), le raidissement de la tige aux grandes oscillations, la souplesse de la table."
+      }
+    },
+    "checks": {
+      "cases": {
+        "resonance": {
+          "tone": {
+            "title": "La note de la tige la plus courte",
+            "setting": "La tige de 50 cm, acier de 2 mm ; la table exactement à son rythme.",
+            "reads": "Une tige fixée en bas oscille à ω₀ = (β₁L)²/L²·√(EI/μ), β₁L = 0,596864π. Son poids la comprime et l’assouplit : entre aucun poids et le flambage de Greenhill, ω² descend ici le long d’une droite.",
+            "why": "Vérifie la racine, la raideur et le poids dans la note que la page écrit sous chaque tige : 5,58 Hz ; le poids retire 2,5 % de ω². La page, selon Rayleigh, abaisse ω² avec une pente 0,4 % plus forte que la droite menant au flambage exact de Greenhill, d’où les 5 · 10⁻⁵.",
+            "step": "La première source donne la note sans poids, la seconde la longueur à laquelle la tige flambe sous son poids et sa note tombe à zéro. Entre les deux, ω² est pris comme une droite en fonction de la charge, une approximation ; la tolérance la couvre."
+          },
+          "buckling": {
+            "title": "Trop longue pour son poids",
+            "setting": "Une seule tige du même acier de 2 mm, de plus en plus longue, jusqu’à ce que le calcul la refuse parce qu’elle flambe sous son poids.",
+            "reads": "Une colonne libre flambe sous son propre poids dès qu’elle est plus haute que (9B²/4·EI/(ρgA))^(1/3), B étant le premier zéro de la fonction de Bessel J₋₁/₃.",
+            "why": "Vérifie ce que le poids enlève à la note, là où il l’enlève tout entière : 1,720 m d’après la source, 1,723 m d’après la page. La page calcule avec la forme de l’oscillation au lieu de celle du flambage ; cela relève la charge de flambage de 0,4 % et la longueur d’un tiers de cela."
+          },
+          "in_step": {
+            "title": "En phase : la tige oscille largement",
+            "setting": "La table exactement au rythme de la tige de 80 cm, 2,09 Hz, 1 mm de chaque côté, amortissement 0,01 ; deux minutes à partir du repos.",
+            "reads": "La table pousse l’oscillation de la tige avec Γ·Ω²·Y, Γ = ∫φ/∫φ² ; en phase, la pointe oscille de façon stationnaire avec une amplitude Γ·Y/(2ζ).",
+            "why": "Vérifie la boucle des pas de temps, la poussée et l’amortissement : 78,3 mm à partir de 1 mm de table. Γ = 1,566 est ici sommé à partir de la forme de la source, et non tiré du moteur de calcul.",
+            "step": "La première source donne l’oscillateur forcé, la deuxième la forme de l’oscillation, la troisième le facteur de participation pour une forme de masse unité ; pour une forme valant 1 à la pointe, il devient ∫φ/∫φ²."
+          },
+          "neighbour": {
+            "title": "À côté : la voisine bouge à peine",
+            "setting": "Comme ci-dessus ; relevé sur la tige de 90 cm, dont le rythme propre est de 1,61 Hz.",
+            "reads": "La même formule hors du rythme : Γ·r²·Y/√((1 − r²)² + (2ζr)²), r = Ω/ω.",
+            "why": "Vérifie que la table pousse avec son accélération, Ω²·Y, et non avec une force fixe : 3,86 mm ; avec la force ω²·Y, ce serait 2,30 mm. Après deux minutes, il reste 6 · 10⁻⁶ du démarrage.",
+            "step": "Comme ci-dessus : l’oscillateur forcé de la première source, avec la forme et le facteur de participation des deux autres."
+          },
+          "growth": {
+            "title": "À partir du repos : à quelle vitesse l’oscillation croît",
+            "setting": "La table exactement au rythme de la tige de 80 cm, à partir du repos ; compté jusqu’à ce que l’oscillation atteigne 1 − 1/e de l’oscillation stationnaire.",
+            "reads": "À partir du repos, le mouvement est l’oscillation stationnaire plus une autre qui s’éteint en e^(−ζωt) ; elle croît à peu près comme 1 − e^(−ζωt) et atteint donc 1 − 1/e après environ 1/(2πζ) = 15,9 oscillations.",
+            "why": "Vérifie comment la boucle des pas de temps relie l’amortissement et le démarrage : calculé exactement, 15,842 oscillations, 7,57 s à 2,09 Hz. La règle simple est 0,5 % au-dessus, car le démarrage lui-même a des termes de l’ordre de ζ.",
+            "step": "La source donne la solution comme l’oscillation stationnaire plus une oscillation qui s’éteint, à ω₁ = ω√(1 − ζ²) et au taux ζω ; ses deux constantes sont choisies ici pour que la position et la vitesse partent de zéro."
+          }
+        }
+      },
+      "symbols": {
+        "rod_beta": "première racine de cosh x·cos x = −1",
+        "rod_L": "longueur de la tige",
+        "rod_EI": "rigidité en flexion de la tige, E·πd⁴/64",
+        "rod_mu": "masse de la tige par mètre",
+        "rod_load": "poids rapporté à la raideur, μgL³/(EI)",
+        "rod_qc": "charge à laquelle la tige flambe, 7,837",
+        "rod_B": "premier zéro de la fonction de Bessel J₋₁/₃, 1,86635",
+        "rod_hc": "longueur à partir de laquelle la tige flambe sous son poids",
+        "rod_rho": "masse volumique de l’acier, 7850",
+        "rod_A": "section de la tige",
+        "rod_w": "amplitude de la pointe par rapport à la table",
+        "rod_Gamma": "facteur de participation de la première oscillation, 1,566",
+        "rod_Omega": "pulsation de la table",
+        "rod_Y": "course de la table de chaque côté, 1 mm",
+        "rod_omega": "pulsation de la tige",
+        "rod_zeta": "taux d’amortissement, 0,01",
+        "rod_phi": "forme de la première oscillation, 1 à la pointe",
+        "rod_xi": "position le long de la tige, x/L",
+        "rod_tip": "déviation de la pointe",
+        "rod_X": "amplitude stationnaire en phase",
+        "rod_omega1": "pulsation de l’oscillation qui s’éteint"
+      }
+    }
+  }
+}

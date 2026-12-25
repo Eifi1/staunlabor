@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "queue": {
+      "at": {
+        "shop": "Una tienda con una caja. Pagar lleva de media un minuto, y llegan de media 54 personas por hora. Las cuentas salen: a la caja le sobran seis minutos por hora. Aun así, pronto se forma una cola.",
+        "play": "Usted decide cuántas personas llegan, cuántas cajas están abiertas y si hay una sola fila para todas o una en cada caja. Y puede quitar el azar: entonces todos llegan según el reloj y cada persona tarda exactamente un minuto.",
+        "real": "La tienda es un modelo. Las personas llegan de una en una, con la misma probabilidad en cualquier minuto, y nadie se da la vuelta al ver la cola. Una tienda real tiene horas punta, y la gente busca la fila más corta."
+      },
+      "view_shop": "Las cajas de la tienda y todas las personas que esperan o son atendidas",
+      "view_day": "Cuántas personas hay en las cajas a lo largo del día",
+      "view_trick": "Personas de media en una caja según lo ocupada que está",
+      "play": {
+        "title": "Un día en la caja",
+        "hint": "La tienda abre diez horas. Quite el azar y vuelva a ponerlo.",
+        "another": "Otro día",
+        "close": "Hasta el cierre",
+        "chance": "Cuándo llega la gente y cuánto tarda",
+        "by_chance": "Al azar",
+        "by_clock": "Según el reloj",
+        "lines": "Hacer cola",
+        "one_line": "Una fila para todas",
+        "each_line": "Una en cada caja",
+        "speeds": {
+          "2": "2 min por segundo",
+          "10": "10 min por segundo"
+        },
+        "arrivals": "Personas por hora",
+        "arrivals_hint": "En todas las cajas juntas. Una caja atiende de media a 60; en la marca, cada caja está ocupada el 90 % del tiempo.",
+        "tills": "Cajas abiertas",
+        "tills_hint": "Con dos cajas o más puede elegir cómo se hace cola.",
+        "caption": "Quienes esperan están dibujados en un color, quienes pagan en el otro. Una fila larga se pliega; quienes ya no caben aparecen como un número al final.",
+        "busy_tile": "Caja ocupada",
+        "people_tile": "Personas, a la larga",
+        "wait_tile": "Espera, a la larga",
+        "must_tile": "Tienen que esperar",
+        "other_each_tile": "Personas con una fila en cada caja",
+        "other_one_tile": "Personas con una sola fila",
+        "today_tile": "Personas, hoy hasta ahora",
+        "today_wait_tile": "Espera, hoy hasta ahora",
+        "came_tile": "Han llegado hoy",
+        "endless": "crece sin fin",
+        "status": {
+          "spare": "A la larga, cada caja está {{spare}} min por hora sin nada que hacer. Aun así, {{must}} de cada 100 personas tienen que esperar.",
+          "easy": "A la larga, cada caja está {{spare}} min por hora sin nada que hacer, y casi nadie tiene que esperar.",
+          "closed": "Hora de cerrar. Hoy hubo de media {{today}} personas en las cajas; a la larga serían {{people}}. Cada día sale distinto.",
+          "clock": "Todo va según el reloj: nadie espera, aunque cada caja esté ocupada el {{busy}} % del tiempo.",
+          "full": "De media llegan tantas personas como pueden atender las cajas. Ya son demasiadas: de media, la cola se alarga cada vez más.",
+          "over": "Llegan más personas de las que pueden atender las cajas. La cola crece mientras la tienda está abierta."
+        }
+      },
+      "scene": {
+        "clock": "Abierta desde hace {{clock}} h",
+        "count": "En las cajas: {{n}}, esperan: {{waiting}}",
+        "idle": "libre"
+      },
+      "chart": {
+        "axis_hours": "horas desde la apertura",
+        "axis_people": "personas en las cajas",
+        "this_day": "este día",
+        "all_days": "media de todos los días",
+        "long_run": "a la larga",
+        "caption": "Un solo día salta mucho alrededor de la media. Por la mañana la tienda está vacía; cuanto más ocupadas están las cajas, más tarda la media de todos los días en alcanzar su valor a la larga.",
+        "caption_clock": "Según el reloj, todos los días transcurren igual. Donde el número sube y baja deprisa, la línea se convierte en una banda."
+      },
+      "trick": {
+        "axis_busy": "tiempo ocupada, en %",
+        "axis_people": "personas en la caja, de media",
+        "chance": "todo al azar",
+        "even": "todos tardan lo mismo",
+        "clock": "todo según el reloj",
+        "caption": "Una caja. La línea de puntos es lo ocupada que está la caja que ha ajustado arriba."
+      },
+      "sweet": {
+        "lost": "Un minuto libre no se puede guardar. Si en ese momento no llega nadie, se pierde. Si después llegan cinco personas a la vez, la caja tiene que atenderlas una tras otra, y el minuto libre de antes no le sirve a nadie. El azar amontona las llegadas y las compras largas; el reloj las repartiría por igual.",
+        "climb": "Cuanto menos margen tiene una caja, más tarda en deshacer uno de esos montones. Ocupada la mitad del tiempo, tiene de media una persona; al 80 % son 4, al 90 % 9 y al 95 % 19. Entre el 90 y el 95 % le sobran solo tres minutos menos por hora, y hay más del doble de personas.",
+        "help": "La cola se acorta de tres maneras. Si todos tardan lo mismo, espera la mitad de gente. Si la tienda abre una segunda caja para sus 54 personas por hora, hay de media 1,1 personas en vez de 9. Y si 108 personas por hora forman una sola fila para dos cajas, esperan 4,3 minutos en vez de 9: ninguna caja está libre mientras alguien espera."
+      },
+      "model": {
+        "intro": "El modelo se conoce como M/M/c: las llegadas y los tiempos de servicio son puro azar, y hay c cajas abiertas. Una llegada es igual de probable en todo momento, sin importar cuándo fue la última. Los tiempos de servicio siguen una distribución exponencial: muchos cortos, pocos largos.",
+        "busy": "Lo ocupada que está una caja: el trabajo que llega por minuto, dividido entre el número de cajas. Por debajo de 1, las cajas dan abasto a la larga.",
+        "balance": "Una caja. A la larga, el número de personas sube de n − 1 a n tantas veces como baja de n a n − 1. De ahí se deduce con qué frecuencia hay n personas. La tienda está vacía la fracción 1 − ϱ del tiempo.",
+        "mean": "El número medio de personas, contando la que está pagando. Cuando ϱ se acerca a 1, crece más allá de todo límite.",
+        "numbers": "Con ϱ = 0,9 son 9 personas: 0,9 pagando y 8,1 esperando. Nueve de cada diez que llegan encuentran la caja ocupada.",
+        "little": "La ley de Little: a la larga hay tantas personas como llegan en el tiempo que una se queda. Vale para cualquier tipo de azar y cualquier orden en la cola.",
+        "little_numbers": "Con 0,9 llegadas por minuto y 9 personas, cada una se queda de media 10 minutos: 9 minutos de espera por un minuto de pago.",
+        "erlang": "Varias cajas, una sola fila. C es la probabilidad de que todas las cajas estén ocupadas (fórmula C de Erlang). De ella se deduce la espera media.",
+        "together": "Dos cajas, ambas ocupadas el 90 % del tiempo: con una sola fila hay de media 9,5 personas, que esperan 4,3 minutos. Con una fila en cada caja son dos tiendas separadas, 18 personas en total, y cada una espera 9 minutos. La diferencia es tan grande porque en el modelo cada persona elige una fila a ciegas y se queda en ella. Quien mira y se cambia la reduce.",
+        "even": "Una caja, llegadas al azar, tiempos de servicio con cualquier dispersión (fórmula de Pollaczek y Jinchin). Con tiempos de distribución exponencial, la dispersión σ es igual a la media s. Si todos tardan lo mismo, σ = 0 y espera exactamente la mitad de gente.",
+        "history": "El primer trabajo sobre colas lo publicó Agner Krarup Erlang en Copenhague en 1909. Trataba del teléfono: una operadora conecta llamadas que llegan al azar y no puede recibir ayuda de sus vecinas. Para una ocupación de 0,9, su tabla da el número 0,100: solo una de cada diez llamadas se atiende al momento."
+      },
+      "computed": {
+        "system": "La página calcula dos cosas: un solo día, persona por persona, y la media de todos los días posibles.",
+        "day": "Un solo día. Un número aleatorio u se convierte en el tiempo z hasta la próxima llegada, y del mismo modo cada tiempo de servicio, con s en lugar de 1/λ. En una caja, el servicio empieza al llegar o cuando termina la persona anterior. Con una sola fila se va a la caja que antes queda libre.",
+        "course": "La media de todos los días. Para cada número n de personas, una ecuación diferencial de primer orden dice cómo cambia su probabilidad, aquí para una caja y n desde 1; para n = 0 desaparecen los términos con p₋₁ y con −p₀/s.",
+        "solved": "Estas ecuaciones se resuelven con un compás aleatorio: a cada golpe llega alguien, se va alguien o no pasa nada. El navegador calcula las probabilidades golpe a golpe y luego promedia según cuántos golpes han caído hasta un momento dado. Por la mañana la tienda está vacía. Con la caja ocupada el 90 % del tiempo, la media de todos los días es de 8,8 personas al cabo de diez horas en vez de 9; solo tras unas catorce horas falta apenas un 1 % (Abate y Whitt, 1987). Un solo día se desvía mucho más: más o menos uno de cada cinco días la media del día queda por debajo de 4,5 personas, y uno de cada cuatro por encima de 9.",
+        "left_out": "Se omiten las horas punta; los grupos; las personas que se dan la vuelta, buscan la fila más corta o se cambian; las cajas que se apresuran cuando esperan muchos. Que el servicio dure de media un minuto es una suposición, y los tiempos reales se distribuyen de otra manera."
+      },
+      "symbols": {
+        "rho": "fracción del tiempo que una caja está ocupada",
+        "lambda": "personas que llegan de media por minuto",
+        "s": "tiempo medio de servicio, aquí 1 minuto",
+        "c": "número de cajas abiertas",
+        "pn": "fracción del tiempo en que hay n personas",
+        "L": "número medio de personas en la caja",
+        "W": "tiempo medio que una persona pasa en la caja",
+        "C": "probabilidad de que todas las cajas estén ocupadas",
+        "a": "λ·s, el trabajo medido en cajas",
+        "Wq": "espera media hasta ser atendido",
+        "Lq": "número medio de personas que esperan",
+        "sigma": "dispersión (desviación típica) del tiempo de servicio",
+        "z": "tiempo hasta la próxima llegada",
+        "u": "número aleatorio de 0 a 1",
+        "ak": "llegada de la persona k",
+        "bk": "comienzo de su servicio",
+        "sk": "su tiempo de servicio",
+        "pnt": "probabilidad de que en el momento t haya n personas",
+        "t": "tiempo desde la apertura"
+      }
+    },
+    "checks": {
+      "cases": {
+        "queue": {
+          "nine": {
+            "title": "Ocupada nueve décimas partes: 9 personas",
+            "setting": "Una caja, 54 personas por hora.",
+            "reads": "Con ϱ = 0,9 hay de media 0,9 dividido entre 0,1 personas.",
+            "why": "Comprueba el número principal de la página, las personas en una caja a la larga."
+          },
+          "telephone": {
+            "title": "La tabla de Erlang de 1909",
+            "setting": "Una caja, 54 personas por hora.",
+            "reads": "Erlang tabula la probabilidad de esperar como mucho un tiempo z. Con z = 0 y una ocupación de 0,9 pone 0,100; por tanto, el 90 % espera.",
+            "why": "Comprueba cuántos tienen que esperar. Para Erlang todas las llamadas duraban lo mismo; eso no cambia este número."
+          },
+          "together": {
+            "title": "Dos cajas, una fila",
+            "setting": "Dos cajas, 108 personas por hora, una sola fila.",
+            "reads": "Para dos cajas y ϱ = 0,9, Adan y Resing dan una espera de 4,26, en tiempos medios de servicio.",
+            "why": "Comprueba la fórmula C de Erlang y la espera que resulta de ella."
+          },
+          "spare": {
+            "title": "Dos cajas con el mismo margen",
+            "setting": "Dos cajas, 114 personas por hora, una sola fila.",
+            "reads": "A dos cajas al 95 % les sobra juntas lo mismo que a una al 90 %: una décima de caja. Adan y Resing dan 9,26 minutos.",
+            "why": "Comprueba la fórmula más cerca del límite, donde los errores pequeños se hacen grandes."
+          },
+          "even": {
+            "title": "Todos tardan lo mismo",
+            "setting": "Una caja, 40 personas por hora; el número pertenece a la curva de en medio del truco.",
+            "reads": "Con ϱ = 2/3 y servicios igual de largos esperan de media 0,6667 personas.",
+            "why": "Comprueba la curva para servicios igual de largos; al azar serían el doble."
+          },
+          "morning": {
+            "title": "Al cabo de 3 horas y 20 minutos",
+            "setting": "Una caja, 54 personas por hora, la tienda abre vacía.",
+            "reads": "Tras 200 tiempos de servicio, según la tabla de Abate y Whitt, aún falta el 15,0 % para las 9 personas.",
+            "why": "Comprueba la media de todos los días en el gráfico mientras todavía sube."
+          }
+        }
+      },
+      "symbols": {
+        "queue_L": "número medio de personas en la caja",
+        "queue_rho": "fracción del tiempo que una caja está ocupada",
+        "queue_P": "probabilidad de tener que esperar",
+        "queue_f": "probabilidad de no esperar, según Erlang",
+        "queue_Wq": "espera media",
+        "queue_C": "probabilidad de que todas las cajas estén ocupadas",
+        "queue_c": "número de cajas",
+        "queue_s": "tiempo medio de servicio",
+        "queue_Lq": "número medio de personas que esperan",
+        "queue_Lt": "número medio de personas en el momento t tras la apertura"
+      }
+    }
+  }
+}

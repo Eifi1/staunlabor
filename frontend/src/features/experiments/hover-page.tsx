@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/hover";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import { HoverComputed, HoverModel, HoverTrick } from "./hover-sections";
@@ -107,6 +108,7 @@ export function HoverPage() {
   return (
     <ExhibitFrame
       exhibit="hover"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.hover.at.table")}</p>

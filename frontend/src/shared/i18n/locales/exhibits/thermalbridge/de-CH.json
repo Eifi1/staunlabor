@@ -1,0 +1,192 @@
+{
+  "experiments": {
+    "thermalbridge": {
+      "at": {
+        "wall": "Eine Hauswand, aufgeschnitten: innen Betonsteine, aussen Backsteine, dazwischen Glaswolle. Drinnen ist es 20 °C, draussen −5 °C.",
+        "gap": "Ein Streifen geht quer durch die Wand: die Decke aus Beton, 20 cm dick. Dort fehlt die Wolle. So eine Stelle heisst Wärmebrücke. Machen Sie die Wolle dicker, oder schliessen Sie die Lücke. Wo bleibt mehr Wärme im Haus?",
+        "computed": "Die Wand ist gerechnet, ein Stockwerk hoch mit einem Streifen. Fenster, Ecken und Luft, die durch Ritzen zieht, gehören nicht dazu."
+      },
+      "view_wall": "Schnitt durch die Wand mit den Temperaturen als Farben: links das Zimmer, rechts die Luft draussen, in der Mitte der Streifen",
+      "view_help": "Drei Balken: der Wärmeverlust der Wand, wie sie ist, mit 10 cm mehr Wolle und mit geschlossener Lücke",
+      "view_face": "Die Temperatur der Wand innen, über der Höhe, mit zwei Grenzen für die Feuchte",
+      "view_loss": "Der Wärmeverlust über der Dicke der Wolle, mit und ohne Betondecke",
+      "scene": {
+        "room": "Zimmer",
+        "outside": "Draussen",
+        "strip": {
+          "wood": "Holz",
+          "concrete": "Beton",
+          "steel": "Stahl"
+        }
+      },
+      "help": {
+        "now": "Die Wand, wie sie ist",
+        "thicker": "Mit 10 cm mehr Wolle",
+        "closed": "Lücke geschlossen",
+        "caption": "Wärme, die ein Meter Wand über ein Stockwerk verliert, in Watt."
+      },
+      "face": {
+        "mould": "80 % Feuchte:",
+        "dew": "Wasser schlägt sich nieder:",
+        "axis": "Höhe über der Mitte des Streifens, m",
+        "caption": "Wie warm die Wand innen ist. Unter der oberen gestrichelten Linie hat die Zimmerluft an der Wand mehr als 80 % Feuchte, unter der unteren schlägt sich Wasser nieder. Grau: der Streifen."
+      },
+      "loss": {
+        "gap": "mit Betondecke",
+        "closed": "ohne Lücke",
+        "watts": "Watt",
+        "axis": "Dicke der Wolle, cm",
+        "caption": "Verlust eines Meters Wand bei −5 °C draussen. Die beiden Punkte liegen gleich hoch: 40 cm Wolle mit der Betondecke, 10 cm ohne Lücke."
+      },
+      "play": {
+        "title": "Wolle oder Lücke?",
+        "hint": "Legen Sie Wolle dazu oder schliessen Sie die Lücke. Beobachten Sie die drei Balken und die kalte Stelle innen.",
+        "bridge": "Was geht durch die Wolle?",
+        "bridges": {
+          "none": "Nichts",
+          "wood": "Holz",
+          "concrete": "Beton",
+          "steel": "Stahl"
+        },
+        "more": "+{{cm}} cm Wolle",
+        "close": "Lücke schliessen",
+        "caption": "Rot ist warm, blau ist kalt; zwischen zwei weissen Linien liegen 5 °C. Links steht die kälteste Temperatur an der Wand. Ein oranger Balken an der Wand heisst: über 80 % Feuchte, ein blauer: Wasser schlägt sich nieder.",
+        "wool": "Dicke der Wolle",
+        "width": "Dicke des Streifens",
+        "width_hint": "Eine Betondecke hat etwa 20 cm, eine Stahlplatte 1 cm, ein Holzpfosten 6 cm.",
+        "outside": "Luft draussen",
+        "inside": "Luft im Zimmer",
+        "humidity": "Feuchte im Zimmer",
+        "humidity_hint": "Relative Luftfeuchte in der Mitte des Zimmers.",
+        "heat_tile": "Verlust je Meter Wand",
+        "strips_tile": "Einfach gerechnet",
+        "face_share_tile": "Fläche des Streifens",
+        "heat_share_tile": "Mehrverlust durch ihn",
+        "u_tile": "U-Wert der ganzen Wand",
+        "psi_tile": "Zuschlag ψ",
+        "plain_face_tile": "Wand fern der Lücke",
+        "damp_tile": "Feuchte an der kältesten Stelle",
+        "status": {
+          "none": "Die Wolle hat keine Lücke. 10 cm mehr davon sparen {{wool}} W.",
+          "better": "Hier hält der Streifen die Wärme besser zurück als die Wand daneben: Ohne ihn gingen {{more}} W mehr verloren. 10 cm mehr Wolle sparen {{wool}} W.",
+          "closing": "Die Lücke zu schliessen spart {{closing}} W, 10 cm mehr Wolle sparen {{wool}} W.",
+          "wool": "10 cm mehr Wolle sparen {{wool}} W, die Lücke zu schliessen spart {{closing}} W.",
+          "wet": "Die kälteste Stelle innen hat {{t}} °C: Dort schlägt sich Wasser aus der Zimmerluft nieder.",
+          "damp": "Die kälteste Stelle innen hat {{t}} °C: Dort hat die Zimmerluft 80 % Feuchte oder mehr.",
+          "dry": "Die kälteste Stelle innen hat {{t}} °C: Dort hat die Zimmerluft weniger als 80 % Feuchte."
+        }
+      },
+      "model": {
+        "layers": "Jede Schicht hält Wärme zurück, umso mehr, je dicker sie ist und je schlechter sie leitet. Das nennt man ihren Wärmewiderstand. Liegen Schichten hintereinander, zählt man die Widerstände zusammen. Auch die Luft an den beiden Oberflächen hat einen.",
+        "sum": "Der Verlust P einer Wand ohne Lücke. U ist der U-Wert, der Kehrwert aller Widerstände zusammen.",
+        "first": "Mit 10 cm Wolle ist der ganze Widerstand 2.89 m²·K/W, davon 2.5 in der Wolle. Ein Meter dieser Wand verliert über ein Stockwerk von 2.5 m 21.6 W. Ohne Wolle wären es 160.9 W. Die ersten 10 cm sparen also 139 W, die nächsten 10.0 W, die übernächsten 3.7 W.",
+        "gap": "Geht die Betondecke durch die Wolle, steigt der Verlust von 21.6 auf 44.9 W. Der Streifen nimmt 8 % der Fläche ein, und 52 % des Verlusts gehen auf ihn zurück. Die Lücke zu schliessen spart gut 23 W, 10 cm mehr Wolle sparen knapp 13 W. Das gilt nicht für jede Wand: Hat sie erst 5 cm Wolle oder weniger, helfen 10 cm mehr Wolle mehr als die geschlossene Lücke.",
+        "psi": "Fachleute geben die Lücke als Zuschlag an: ψ (Psi) ist der zusätzliche Verlust je Meter Länge der Lücke und je Grad Unterschied. Die Betondecke hier hat ein ψ von 0.93 W/(m·K).",
+        "sideways": "Rechnet man Streifen und Wand einzeln und zählt zusammen, kommt man auf 37.1 W, also zu wenig. Denn die Wärme fliesst auch seitwärts: innen aus der Wand in den Streifen hinein, aussen aus ihm wieder in die Wand hinaus. Man sieht es an den Linien im Bild, die sich um ihn biegen.",
+        "steel": "Bei Stahl zeigt sich das am stärksten. Eine Platte von 1 cm nimmt 0.4 % der Fläche ein. Einfach gerechnet kostet sie 1.3 W, im Modell 16.0 W: 43 % des ganzen Verlusts. Innen sammelt sie die Wärme aus den Betonsteinen über und unter sich, aussen gibt sie sie an die Backsteine ab. Ein Holzpfosten von 6 cm kostet dagegen nur 0.5 W.",
+        "cold": "Wo viel Wärme abfliesst, wird die Wand innen kalt: 11.4 °C vor der Betondecke, 18.9 °C weit davon entfernt. Kalte Luft fasst weniger Wasserdampf. An der kalten Stelle hat dieselbe Zimmerluft darum eine höhere relative Feuchte.",
+        "damp": "Die Feuchte an der Wand. Der Dampf in der Luft bleibt gleich, nur die Menge, die sie höchstens fasst, hängt von der Temperatur ab.",
+        "mould": "Zimmerluft mit 20 °C und 50 % Feuchte erreicht 80 % an einer Fläche mit 12.6 °C; bei 9.3 °C schlägt sich Wasser nieder. Der Schimmelleitfaden des österreichischen Ministeriums sagt: Für Schimmel genügen 70 bis 80 % an der Oberfläche, wenn das längere Zeit anhält; bei 80 % sind die Bedingungen für viele Arten erreicht. Die Linie hier steht bei 80 %. Ob an einer wirklichen Wand Schimmel wächst, sagt diese Seite nicht.",
+        "thermal": "Wärmebilder zeigen solche Stellen von aussen und innen. Was eine Wärmebildkamera sieht und was nicht:",
+        "thermos": "Wie man die drei Wege der Wärme an einer Flasche schliesst:",
+        "igloo": "Wie sogar Schnee dämmt:"
+      },
+      "computed": {
+        "grid": "Die Wand ist in kleine Rechtecke geteilt, feine am Streifen und an den Grenzen der Schichten. Gesucht ist in jedem die Temperatur, die sich einstellt, wenn es lange gleich kalt bleibt.",
+        "balance": "Dann fliesst in jedes Rechteck gleich viel Wärme hinein wie hinaus. Die Summe geht über die vier Nachbarn n. An den beiden Oberflächen tritt die Luft an die Stelle des Nachbarn.",
+        "solved": "Das sind mehrere hundert Gleichungen, für jedes Rechteck eine. Der Rechner löst sie in einem Durchgang durch Einsetzen, nicht durch Annähern. Weil die Wand über und unter dem Streifen gleich ist, genügt die halbe.",
+        "held": "Derselbe Rechenweg ist am zweiten Prüffall der Norm ISO 10211 geprüft, einem kleinen Aluminiumprofil in einer Dämmung: Er trifft alle neun Temperaturen auf 0.1 °C genau und den Wärmestrom von 9.5 W je Meter auf 0.1 W genau.",
+        "left_out": "Angenommen sind ein Streifen in jedem Stockwerk von 2.5 m und Beton mit 2.5 W/(m·K). Der Streifen endet hier an den Oberflächen der Wand. In Wirklichkeit geht eine Decke innen weiter und aussen oft als Balkon. Weggelassen sind auch Ecken, Fenster, Zugluft, Sonne und Wasser in der Wand. Wer eine Decke wirklich trennt, muss sie noch tragen; ein Rest der Lücke bleibt."
+      },
+      "sweet": {
+        "trick": "Bei der Wand vom Anfang spart die geschlossene Lücke mehr, 23 gegen 13 W, denn Wolle hilft nur dort, wo sie ist. Mehr davon verkleinert den Verlust durch die Wolle. Dieser ist aber schon klein, und die Lücke bleibt.",
+        "slab": "Zwar wird auch die Betondecke länger, wenn die Wand dicker wird. Aber 10 cm Beton halten die Wärme nur so gut zurück wie 1.6 mm Glaswolle.",
+        "same": "Darum verliert diese Wand mit der Betondecke und 40 cm Wolle 21.6 W, gleich viel wie mit 10 cm Wolle ohne Lücke.",
+        "thin": "Umgekehrt gilt: Wo noch kaum Wolle ist, hilft zuerst die Wolle. Und je besser ein Haus gedämmt ist, desto grösser wird der Anteil seiner Lücken."
+      },
+      "symbols": {
+        "P": "Wärmeverlust der Wand",
+        "U": "U-Wert der Wand ohne Lücke",
+        "A": "Fläche der Wand, 2.5 m² für einen Meter Länge",
+        "Ti": "Temperatur im Zimmer",
+        "Te": "Temperatur draussen",
+        "R": "Widerstand der Luft an der Wand innen (0.13) und aussen (0.04)",
+        "d": "Dicke der Schicht k",
+        "psi": "Zuschlag der Lücke",
+        "Pgap": "Verlust der Wand mit der Lücke, für einen Meter Länge",
+        "phis": "relative Feuchte an der Wand",
+        "phi": "relative Feuchte im Zimmer",
+        "es": "Dampfdruck, bei dem die Luft gesättigt ist",
+        "Ts": "Temperatur der Wand innen",
+        "Tn": "Temperatur des Rechtecks und seines Nachbarn n",
+        "G": "wie gut die Wärme zum Nachbarn n gelangt, je Meter Tiefe",
+        "b": "Breite der gemeinsamen Seite",
+        "h": "Grösse des Rechtecks und des Nachbarn, von einem zum anderen gemessen",
+        "lambdan": "Wärmeleitfähigkeit im Rechteck und im Nachbarn",
+        "lambda": "Wärmeleitfähigkeit der Schicht k: Betonstein 1.13, Glaswolle 0.04, Backstein 0.77"
+      }
+    },
+    "checks": {
+      "cases": {
+        "thermalbridge": {
+          "cavity": {
+            "title": "Der U-Wert einer Wand mit 5 cm Wolle",
+            "setting": "5 cm Glaswolle, keine Lücke.",
+            "reads": "Wikipedia, «Thermal transmittance»: Backsteine, 5 cm Glaswolle und Betonsteine haben zusammen 1.64 m²·K/W, also 0.61 W/(m²·K).",
+            "why": "Prüft die Schichten und die beiden Oberflächen. Diese Wand ist die Wand der Seite."
+          },
+          "mould": {
+            "title": "Wo die Luft 80 % Feuchte erreicht",
+            "setting": "Zimmer mit 22 °C und 50 % Feuchte.",
+            "reads": "Schimmelleitfaden des österreichischen Ministeriums: An einer Fläche mit 14.5 °C hat diese Luft 80 %.",
+            "why": "Prüft die Formel für die Feuchte an der Wand. Es ist die obere gestrichelte Linie im Bild der Temperaturen."
+          },
+          "dew": {
+            "title": "Wo sich Wasser niederschlägt",
+            "setting": "Zimmer mit 22 °C und 50 % Feuchte.",
+            "reads": "Derselbe Leitfaden: Der Taupunkt liegt bei etwa 11 °C.",
+            "why": "Prüft dieselbe Formel bei 100 %. Es ist die untere gestrichelte Linie."
+          },
+          "face": {
+            "title": "Wie warm die Wand innen ist",
+            "setting": "5 cm Glaswolle, keine Lücke, 20 °C und −5 °C.",
+            "reads": "Leitfaden: Θsi = Θi − U·Rsi·(Θi − Θe). Wikipedia: 1.64 m²·K/W, davon 0.13 an der Oberfläche innen.",
+            "why": "Prüft die Temperatur, die das Gitter an der Oberfläche findet.",
+            "step": "Von den 25 Grad fallen 0.13 von 1.64 Teilen an der Oberfläche ab, das sind 1.98 Grad. 20 − 1.98 ergibt 18.0 °C."
+          },
+          "plain": {
+            "title": "Das Gitter ohne Lücke",
+            "setting": "10 cm Glaswolle, keine Lücke, 20 °C und −5 °C.",
+            "reads": "Wikipedia: Φ = A·U·(T₁ − T₂), dazu die Widerstände der Schichten.",
+            "why": "Ohne Lücke muss das Gitter dasselbe ergeben wie die einfache Summe.",
+            "step": "Die Widerstände ergeben zusammen 2.89 m²·K/W. 2.5 m² mal 25 Grad, geteilt durch 2.89, sind 21.6 W."
+          },
+          "strips": {
+            "title": "Eine Stahlplatte, einfach gerechnet",
+            "setting": "10 cm Glaswolle, Stahlplatte von 1 cm, 20 °C und −5 °C.",
+            "reads": "Wikipedia, «R-value»: zuerst den U-Wert jedes Teils, dann das Mittel nach der Fläche.",
+            "why": "Prüft die einfache Rechnung, mit der die Seite ihr Gitter vergleicht. Der wirkliche Verlust im Modell liegt höher, bei 37.7 W.",
+            "step": "Durch den Stahl: 0.13 + 0.006 + 0.04 = 0.176 m²·K/W; 0.01 m² geteilt durch 0.176, mal 25 Grad, sind 1.42 W. Durch den Rest: 2.49 m² geteilt durch 2.89, mal 25 Grad, sind 21.55 W. Zusammen 23.0 W."
+          }
+        }
+      },
+      "symbols": {
+        "thermalbridge_Ti": "Temperatur im Zimmer",
+        "thermalbridge_Te": "Temperatur draussen",
+        "thermalbridge_Ri": "Widerstand der Luft an der Wand innen, 0.13",
+        "thermalbridge_Re": "Widerstand der Luft an der Wand aussen, 0.04",
+        "thermalbridge_RW": "Widerstand der drei Schichten",
+        "thermalbridge_phi": "relative Feuchte im Zimmer",
+        "thermalbridge_es": "Dampfdruck, bei dem die Luft gesättigt ist",
+        "thermalbridge_U": "U-Wert der Wand",
+        "thermalbridge_T80": "Temperatur, bei der die Luft 80 % Feuchte hat",
+        "thermalbridge_Td": "Taupunkt",
+        "thermalbridge_Ts": "Temperatur der Wand innen",
+        "thermalbridge_P": "Wärmeverlust eines Meters Wand",
+        "thermalbridge_A": "Fläche der Wand, 2.5",
+        "thermalbridge_UA1": "U-Wert und Fläche des Streifens",
+        "thermalbridge_UA2": "U-Wert und Fläche der übrigen Wand"
+      }
+    }
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "retrograde": {
+      "at": {
+        "wander": "Night after night Mars wanders a little to the east, past the stars. About every two years it slows down, stops, goes back for some ten weeks and then wanders on. On 10 January 2027, for example, it turns back in the constellation Leo.",
+        "line": "At the top you see two orbits round the sun, seen from the north, and the line of sight: from the earth through the planet to the stars. Below, the planet stands in the sky where that line points.",
+        "try": "Let the planets run and watch the line. Move the days by hand, go on to the next loop, or take Jupiter or Venus."
+      },
+      "view_orbits": "Two orbits round the sun, seen from the north, and the line of sight from the earth through the planet",
+      "view_sky": "The planet’s road among the stars, and under it the same road over the days",
+      "view_trick": "The same moment twice: at the left the sun rests, at the right the earth rests",
+      "planets": {
+        "venus": "Venus",
+        "mars": "Mars",
+        "jupiter": "Jupiter"
+      },
+      "scene": {
+        "sun": "Sun",
+        "earth": "Earth",
+        "to_stars": "↑ to the stars"
+      },
+      "sky": {
+        "east": "← East",
+        "west": "West →",
+        "sun_road": "the sun’s road",
+        "caption": "At the top the road among bright stars, under it the same road with the days running down. The way back is coloured, what is still to come is pale. The dates at the edge: turning back, overtaking, turning on."
+      },
+      "play": {
+        "title": "Two orbits, one line of sight",
+        "hint": "Ten days pass in a second. “Loop before” and “Loop after” lead through the years.",
+        "planet": "Planet",
+        "before": "Loop before",
+        "after": "Loop after",
+        "caption": "The orbits are to scale, the balls are not. At equal intervals a line of sight stays behind; coloured are the days on which the planet goes back.",
+        "day": "Days since the overtaking",
+        "day_hint": "Naught is the day on which earth and planet stand in one line on the same side of the sun. Days before it are negative.",
+        "speed_tile": "Motion in the sky, + to the east",
+        "distance_tile": "Distance from the earth",
+        "from_sun_tile": "Angle from the sun in the sky",
+        "lasts_tile": "Duration of the way back",
+        "arc_tile": "Length of the way back",
+        "nearest_tile": "Nearest distance",
+        "circles_tile": "Duration on circular orbits",
+        "next_tile": "To the next overtaking",
+        "status": {
+          "before": "{{planet}} wanders east, past the stars. It turns back on {{turn}}.",
+          "still": "{{planet}} stands almost still: the line of sight moves on parallel to itself.",
+          "closing_outside": "{{planet}} goes back, to the west. The earth is catching up and overtakes on {{middle}}.",
+          "passing_outside": "The earth overtakes: {{planet}} stands opposite the sun and goes back, to the west.",
+          "leaving_outside": "The earth is past, {{planet}} still goes back. It turns east on {{end}}.",
+          "closing_inside": "{{planet}} goes back, to the west, and overtakes the earth on {{middle}}.",
+          "passing_inside": "{{planet}} overtakes the earth, on the sun’s side and hardly to be seen in its glare.",
+          "leaving_inside": "{{planet}} is past the earth and still goes back. It turns east on {{end}}.",
+          "after": "{{planet}} wanders east again, until the next loop."
+        }
+      },
+      "model": {
+        "intro": "Both planets go round the sun in the same direction, and neither ever goes back. But where Mars stands in the sky depends on two places: its own and ours.",
+        "sight": "This is the direction in which the planet stands among the stars: from the earth’s place to the planet’s. As λ grows it wanders east; as λ falls it goes back.",
+        "sight_numbers": "The earth gets on by 0.99° a day on average, Mars by only 0.52°. When the earth overtakes on the inside track, Mars falls behind, just as a slower car beside you seems to drive backwards in front of the distant mountains.",
+        "synodic": "This much time passes from one overtaking to the next.",
+        "synodic_numbers": "For Mars it is 780 days on average, a good two years, for Venus 584. For Jupiter it is 399: it hardly gets on in a year.",
+        "still_intro": "When does the planet stand still? When the line of sight moves on parallel to itself, for then it goes on pointing at the same star. On circular orbits this can be worked out.",
+        "still": "At the standstill this is the angle at the sun between earth and planet, if both go round on circles as fast as Kepler’s third law demands.",
+        "lasts": "The way back lasts from θ on the one side to θ on the other. In the time S the angle at the sun grows by 360°.",
+        "circle_numbers": "For Mars θ = 16.8°. On circles it would go back for 73 days and get 15.9° far. Jupiter would go back for 121 days, Venus for 42.",
+        "ellipses": "The real orbits are ellipses, and Mars’s distance from the sun varies a good deal. That is why every loop is different: between 1900 and 2046 the way back lasts 60 to 81 days in this calculation and is 10° to 19.5° long. In 2027 Mars is far from the sun and slow: 81 days. In 2035 it is close to it and faster: 61 days.",
+        "nearest": "When the earth overtakes an outer planet, the planet stands opposite the sun: in opposition. It is then in the sky all night and near the earth. How near differs: on 20 February 2027 Mars is 0.68 au away, 101 million kilometres, in September 2035 only 0.38 au, 57 million. One astronomical unit, 1 au, is about the earth’s mean distance from the sun.",
+        "venus": "Venus runs on the inside and overtakes us. It too goes back then. But in the middle of its loop it stands close to the sun and can hardly be seen in the glare."
+      },
+      "computed": {
+        "elements": "The planets’ places come from numbers that NASA’s Jet Propulsion Laboratory publishes for the years 1800 to 2050: size, shape and position of each ellipse, where the planet stood at the beginning of the year 2000, and how fast it goes.",
+        "kepler": "Kepler’s equation: M grows by the same amount every day. From M follows the angle E, and from it the place on the ellipse, here the distance r from the sun.",
+        "solved": "The equation cannot be solved for E; the browser closes in on it in eight of Newton’s steps. It looks for the standstill by halving a span of time again and again. That way it hits the opposition of 2027 to within an hour of an almanac.",
+        "left_out": "Left out: that the light from Mars takes over five minutes to reach us even at the opposition of 2027; that the earth swings about its common centre with the moon; what else the planets pull at one another; how bright they are; and that the sky turns once every night. The stars stand where they stood in the year 2000."
+      },
+      "sweet": {
+        "trick": "The planet never turns back. Only the line of sight swings back, because we are on the move ourselves. It shows most at the overtaking: the planet is near then, and the line swings fast.",
+        "two": "The sky alone does not tell who is moving. At the left the sun rests. At the right the earth rests, as with Ptolemy: a great circle carries a small one, and on the small one runs the planet. Drawn here are the real orbits instead of the circles. The line of sight is equally long both times and points the same way, on every day.",
+        "sum": "At the left the earth’s place is taken away from the planet’s. At the right the earth’s orbit is hung onto the planet’s place, reversed. That is the same sum: the small circle is our own orbit. For Venus the two circles swap their roles.",
+        "history": "Kepler showed this at the start of his “Astronomia nova” of 1609: whether the earth rests or the sun, the planets appear in the same place. In the same book he worked out from Tycho Brahe’s observations that the orbit of Mars is an ellipse."
+      },
+      "trick": {
+        "sun_rests": "The sun rests",
+        "earth_rests": "The earth rests",
+        "caption": "Both pictures to the same scale. The thick line is the line of sight. Pale at the right: the planet’s way round the resting earth, with its loop."
+      },
+      "symbols": {
+        "lambda": "direction of the planet in the sky, counted to the east",
+        "xP": "place of the planet, from the sun",
+        "xE": "place of the earth, from the sun",
+        "S": "time from one overtaking to the next",
+        "TE": "the earth’s period, 365.26 days",
+        "TP": "the planet’s period; for Mars 687 days",
+        "theta": "angle at the sun between earth and planet at the standstill",
+        "a": "radius of the planet’s orbit, for an ellipse half its long axis; for Mars 1.524",
+        "dt": "duration of the way back",
+        "M": "mean anomaly: an angle that grows evenly",
+        "E": "eccentric anomaly: the angle seen from the ellipse’s centre",
+        "e": "eccentricity, 0 for a circle; for Mars 0.093",
+        "r": "distance of the planet from the sun",
+        "vecP": "place of the planet, from the sun",
+        "vecE": "place of the earth, from the sun"
+      },
+      "stars": {
+        "hamal": "Hamal",
+        "aldebaran": "Aldebaran",
+        "elnath": "Elnath",
+        "alhena": "Alhena",
+        "castor": "Castor",
+        "pollux": "Pollux",
+        "regulus": "Regulus",
+        "algieba": "Algieba",
+        "denebola": "Denebola",
+        "porrima": "Porrima",
+        "spica": "Spica",
+        "zubenelgenubi": "Zubenelgenubi",
+        "antares": "Antares",
+        "nunki": "Nunki",
+        "deneb_algedi": "Deneb Algedi",
+        "skat": "Skat"
+      }
+    },
+    "checks": {
+      "cases": {
+        "retrograde": {
+          "synodic": {
+            "title": "From overtaking to overtaking: 779.94 days",
+            "setting": "Earth and Mars, each with its mean period.",
+            "reads": "Mars comes closest to the earth once in a synodic period of 779.94 days.",
+            "why": "Checks how often the earth overtakes Mars on average. By hand: 1/365.256 − 1/686.98 = 1/779.9."
+          },
+          "standstill": {
+            "title": "Standstill 43.8° from the point opposite the sun",
+            "setting": "Earth and Mars on circular orbits, at the moment of the first standstill.",
+            "reads": "An outer planet on a circular orbit of radius a stands still when it is the angle ε away from the opposition point in the sky; tan ε = a/√(1 + a).",
+            "why": "Checks the angle of the standstill by a second derivation. By hand: 1.5237/√2.5237 = 0.9591, so 43.81°. The page works out the angle at the sun and from it the one at the earth."
+          },
+          "ten_weeks": {
+            "title": "Mars goes back for 72 days",
+            "setting": "Earth and Mars on circular orbits.",
+            "reads": "The table gives for Mars: synodic period 780 days, 72 of them in retrograde motion.",
+            "why": "Checks how long the way back lasts on circles. By hand: 16.79°/180° · 779.94 = 72.7 days. The table gives whole days. A real loop can differ from it by more than a week."
+          },
+          "opposition": {
+            "title": "Opposition on 19 February 2027, 15:45 Universal Time",
+            "setting": "The loop of 2027, the day of the overtaking; counted in days from the beginning of the year 2027.",
+            "reads": "Opposition is on 19 February 2027 at 15:45 Universal Time. Mars is retrograde from 10 January to 1 April 2027.",
+            "why": "Checks the ellipses and the moment of overtaking against an almanac. By hand: 31 + 18 days and 15.75 hours are 49.656 days. A thousandth is allowed, a good hour; that is how exact the orbits’ numbers are."
+          },
+          "nearest": {
+            "title": "Nearest distance in 2027: 0.6779 au",
+            "setting": "The loop of 2027.",
+            "reads": "Mars is closest to the earth on 20 February 2027, at 0.6779190 astronomical units, 101,415,244 km.",
+            "why": "Checks how far apart the two ellipses lie. The nearest distance does not fall exactly on the opposition; here it comes a good eight hours later."
+          },
+          "way_back": {
+            "title": "The way back in 2027: 19.5°",
+            "setting": "The loop of 2027, the day of the second turn.",
+            "reads": "The table gives the place 10h 51m 40s, 11° 04′ for 8 January 2027 and 9h 36m 00s, 17° 38′ for 2 April.",
+            "why": "Checks how long the loop is in the sky. From the two places follow the longitudes 160.0° and 140.5°, so 19.5° between them. Both days are at most three days away from a turn, where Mars hardly moves."
+          }
+        }
+      },
+      "symbols": {
+        "retrograde_S": "time from one overtaking to the next",
+        "retrograde_TE": "the earth’s period, 365.256 days",
+        "retrograde_TM": "Mars’s period, 686.98 days",
+        "retrograde_eps": "angle in the sky between the planet and the point opposite the sun",
+        "retrograde_a": "radius of Mars’s orbit in radii of the earth’s",
+        "retrograde_dt": "duration of the way back",
+        "retrograde_theta": "angle at the sun between earth and Mars at the standstill",
+        "retrograde_t": "moment of the opposition, from the beginning of the year 2027",
+        "retrograde_LE": "direction of the earth, from the sun",
+        "retrograde_LM": "direction of Mars, from the sun",
+        "retrograde_d": "distance between earth and Mars",
+        "retrograde_P": "place of Mars, from the sun",
+        "retrograde_E": "place of the earth, from the sun",
+        "retrograde_lambda": "longitude of Mars along the sun’s road in the sky",
+        "retrograde_alpha": "right ascension: longitude along the celestial equator",
+        "retrograde_delta": "declination: angle above the celestial equator",
+        "retrograde_tilt": "tilt of the earth’s axis, 23.44°"
+      }
+    }
+  }
+}

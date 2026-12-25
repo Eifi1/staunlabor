@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "bicycle": {
+      "view": "Una bicicleta vista desde atrás y de lado sobre un suelo cuadriculado: se inclina y gira el manillar, detrás de ella la huella de la rueda trasera.",
+      "at": {
+        "push": "En una bicicleta va sentado un ciclista rígido, con las manos fuera del manillar; se lanza y sigue rodando, y nadie la dirige. Un empujón de lado la hace inclinarse. Pero el manillar gira por sí solo hacia el lado al que cae: las ruedas vuelven a pasar bajo la bicicleta, y esta se endereza.",
+        "speed": "Esto solo funciona en una franja de velocidades. Demasiado despacio, la bicicleta serpentea cada vez más y cae. Mucho más rápido, primero se recupera, pero luego se tumba muy despacio hacia un lado.",
+        "here": "Aquí rueda la bicicleta de referencia de la literatura. Lleva la masa de un ciclista sentado rígido que no toca el manillar: tampoco aquí dirige nadie."
+      },
+      "play": {
+        "title": "La bicicleta, desde atrás y de lado",
+        "hint": "Elija la velocidad y dé un empujón a la bicicleta. Se inclina, el manillar gira con ella: ¿se recupera?",
+        "push": "Empujar",
+        "upright": "Enderezar",
+        "bike": "Bicicleta",
+        "caption": "En trazos, la vertical; en el suelo, la huella de la rueda trasera. Las bolas son los centros de masa del cuadro trasero y del manillar, de tamaño según su masa; en la bicicleta de referencia el ciclista está en la grande.",
+        "speed": "Velocidad de la bicicleta",
+        "speed_hint": "{{kmh}} km/h",
+        "ready": "Rueda erguida y en línea recta. Dele un empujón.",
+        "rolling": "Empujada: se inclina, y el manillar gira con ella.",
+        "fallen": "Caída: la inclinación ha llegado a 30° o la dirección a 45°. El cálculo para ángulos pequeños no llega tan lejos."
+      },
+      "bikes": {
+        "benchmark": "Bicicleta de referencia, ciclista rígido",
+        "skate": "Bicicleta de patines sin momento angular ni avance"
+      },
+      "verdict": {
+        "steers": "A {{speed}} m/s la bicicleta se recupera sola: toda pequeña inclinación se apaga.",
+        "falls": "A {{speed}} m/s la bicicleta cae: serpentea cada vez más o vuelca de inmediato.",
+        "topples": "A {{speed}} m/s primero se recupera, luego se tumba despacio hacia un lado."
+      },
+      "figures": {
+        "lean": "Inclinación",
+        "steer": "Ángulo de dirección",
+        "time": "Tiempo del movimiento más lento",
+        "from": "Se recupera desde",
+        "to": "Se recupera hasta"
+      },
+      "chart": {
+        "hint": "Todo pequeño movimiento de la bicicleta crece o mengua como e^(λt). Las partes reales de los cuatro λ frente a la velocidad: donde todas están bajo cero, en la franja sombreada, la bicicleta se recupera sola.",
+        "weave": "Serpenteo",
+        "capsize": "Vuelco",
+        "castering": "Recentrado de la rueda delantera",
+        "band": "se recupera sola",
+        "rate": "Parte real de λ",
+        "speed": "Velocidad",
+        "here": "aquí",
+        "caption": "Mostrado de −10 a 10 por segundo, como en la literatura; a gran velocidad el recentrado de la rueda delantera queda más abajo."
+      },
+      "model": {
+        "intro": "La bicicleta consta aquí de cuatro piezas rígidas: rueda trasera, cuadro trasero con el ciclista rígido, manillar con horquilla y rueda delantera, unidas por tres articulaciones sin rozamiento. Las ruedas ruedan sin deslizar. Rodar erguida y en línea recta a velocidad fija es uno de sus movimientos; se calculan pequeñas desviaciones de él: la inclinación φ y el ángulo de dirección δ.",
+        "motion": "Dos ecuaciones acopladas para la inclinación y la dirección. M contiene la inercia, K₀ la gravedad, K₂ la fuerza centrífuga en la curva y las fuerzas giroscópicas de las ruedas, C₁ las fuerzas que dependen de las velocidades de giro. Las cuatro matrices se obtienen de 25 masas, longitudes y momentos de inercia de la bicicleta.",
+        "eigen": "Ecuaciones así tienen soluciones que crecen o menguan como e^(λt). Al sustituirlas, queda una ecuación de cuarto grado en λ.",
+        "characteristic": "Sus cuatro raíces λ son las tasas de los cuatro movimientos de la bicicleta. Si una parte real es positiva, un movimiento crece; si todas son negativas, toda pequeña inclinación se apaga.",
+        "modes": "Los movimientos tienen nombre. El serpenteo, un ir y venir del manillar en torno a la dirección de marcha, se amortigua en la bicicleta de referencia desde 4,29 m/s (15,5 km/h). El vuelco, un lento tumbarse en una curva cada vez más cerrada, crece desde 6,02 m/s (21,7 km/h). Entre ambos, la bicicleta se recupera sola. El tercer movimiento, el recentrado de la rueda delantera detrás de su eje de dirección, es rápido y siempre amortiguado. Por debajo de 0,68 m/s ni siquiera serpentea: cae como un palo.",
+        "time": "El tiempo del movimiento más lento: en él, el movimiento se reduce a 1/e o crece en un factor e. A 5 m/s es el vuelco, amortiguado en 3,1 s; a 7 m/s crece en un factor e en 9,7 s. A 5 m/s el serpenteo va y viene en 1,41 s.",
+        "spin_intro": "Las ruedas giran y actúan como giroscopios. Entran en las ecuaciones solo a través de dos números:",
+        "spin": "El momento angular de una rueda alrededor de su eje, dividido por la velocidad. En la bicicleta de referencia, 0,4 kg·m atrás y 0,8 kg·m delante.",
+        "skate": "Durante mucho tiempo se creyó que el efecto giroscópico de las ruedas o el avance eran la razón por la que una bicicleta se recupera. Kooijman y sus colegas mostraron en 2011 que ninguno de los dos es necesario. Quite a la bicicleta de referencia solo el momento angular de las ruedas, y no se recuperará a ninguna velocidad. Pero una bicicleta construida de otro modo, sobre patines, sin momento angular y sin avance, con la masa ligera del manillar más baja que la del cuadro y por delante del eje de dirección, se recupera desde 2,84 m/s. Construyeron una bicicleta así, y tras un empujón volvió a rodar erguida.",
+        "left_out": "Fuera del modelo: neumáticos que deslizan o ceden, un cuadro que se flexiona, holgura y rozamiento en la pipa de dirección, la resistencia del aire y a la rodadura (la velocidad se mantiene fija), un ciclista que se mueve, la vibración rápida de la rueda delantera y los ángulos grandes. Una bicicleta sin ningún ciclista tiene otras masas y, por tanto, otra franja; las ecuaciones son las mismas."
+      },
+      "symbols": {
+        "phi": "inclinación del cuadro trasero, positiva hacia la derecha",
+        "delta": "ángulo de dirección, positivo hacia la derecha",
+        "v": "velocidad",
+        "g": "gravedad, 9,81 en la bicicleta de referencia",
+        "m": "matriz de masa",
+        "c1": "matriz de las fuerzas que dependen de las velocidades de giro, por v",
+        "k0": "rigidez debida a la gravedad, por g",
+        "k2": "rigidez debida a la fuerza centrífuga y a los giroscopios, por v²",
+        "q0": "inclinación y dirección de un movimiento al inicio",
+        "lambda": "tasa de un movimiento: su parte real dice crecer o menguar, su parte imaginaria la frecuencia angular",
+        "t": "tiempo",
+        "tau": "tiempo del movimiento más lento",
+        "s": "momento angular de la rueda trasera y de la delantera, dividido por la velocidad",
+        "i_axle": "momento de inercia de una rueda alrededor de su eje",
+        "r": "radio de la rueda",
+        "psi": "dirección de marcha",
+        "c": "avance",
+        "w": "batalla",
+        "lambda_s": "inclinación del eje de dirección respecto a la vertical",
+        "xy": "punto donde la rueda trasera toca el suelo",
+        "a": "coeficientes de la ecuación de cuarto grado"
+      },
+      "computed": {
+        "system": "El cálculo trabaja con la inclinación, la dirección y sus velocidades, junto con la dirección de marcha ψ y el punto donde la rueda trasera toca el suelo. Un empujón pone la velocidad de inclinación en 0,5 rad/s. El método clásico de Runge-Kutta avanza un milisegundo cada vez, en el navegador igual que en el servidor. A 30° de inclinación o 45° de dirección el cálculo se detiene: ahí la bicicleta ha caído.",
+        "track": "La dirección de marcha gira con el ángulo de dirección y su variación, y la rueda trasera rueda en esa dirección: así nace la huella en el suelo.",
+        "roots": "La página halla las cuatro raíces con el método de Durand y Kerner, que las mejora todas a la vez. Si una velocidad es autoestable lo deciden las condiciones de Routh y Hurwitz sobre los cinco coeficientes, sin calcular ninguna raíz; los bordes de la franja la página los halla partiendo cincuenta veces por la mitad un intervalo de 0,01 m/s.",
+        "routh": "Las cuatro raíces tienen parte real negativa exactamente cuando se cumplen estas desigualdades, con a₄ > 0."
+      },
+      "trick": {
+        "intro": "La bicicleta gira hacia su caída. Empujada hacia la derecha a 5 m/s, se inclina 6,0° a la derecha en 0,36 s, y el manillar gira con ella desde el principio, también a la derecha, hasta 6,6° a los 0,40 s. Las ruedas trazan una curva que las devuelve bajo el centro de masa, la fuerza centrífuga endereza la bicicleta, y la inclinación se apaga. Luego rueda erguida en una dirección nueva, 17° apartada de la anterior a los 20 s.",
+        "lean": "Inclinación",
+        "steer": "Ángulo de dirección",
+        "angle": "Ángulo",
+        "time": "Tiempo",
+        "caption": "Tras un empujón a {{speed}} m/s, positivo hacia la derecha; el cálculo se detiene cuando la bicicleta cae.",
+        "gyro": "El manillar gira con la inclinación por varias razones a la vez: el peso sobre la rueda delantera, que toca el suelo detrás del eje de dirección, la masa del manillar y de la rueda delantera por delante del eje, y el giroscopio de la rueda delantera. Cómo actúan juntas depende de la construcción. Desactive abajo el momento angular de las ruedas o mueva el avance: sin momento angular, la franja de la bicicleta de referencia desaparece por completo; sin avance queda una estrecha, de 2,93 a 3,13 m/s."
+      },
+      "change": {
+        "title": "Modificar la bicicleta",
+        "hint": "Quite a las ruedas su momento angular, o desplace el eje de dirección para que la rueda delantera toque el suelo más atrás o más adelante de él. La franja del gráfico cambia en consecuencia.",
+        "spin": "Ruedas con momento angular",
+        "spin_hint": "Desactivado, las ruedas no tienen momento angular alrededor de su eje, como si una rueda igual girara en sentido contrario junto a cada una; el resto de su inercia se mantiene.",
+        "trail": "Avance",
+        "trail_hint": "A qué distancia detrás del punto donde el eje de dirección toca el suelo se apoya la rueda delantera; negativo delante.",
+        "band": "Se recupera sola: {{band}}.",
+        "s_r": "Momento angular trasero por velocidad, S_R",
+        "s_f": "Momento angular delantero por velocidad, S_F"
+      },
+      "band": {
+        "none": "a ninguna velocidad hasta 10 m/s",
+        "from": "desde {{from}} m/s, tan rápido como llega el control",
+        "between": "de {{from}} a {{to}} m/s"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bicycle": {
+          "weave": {
+            "title": "El límite del serpenteo",
+            "setting": "La bicicleta de referencia de la literatura, con las 25 magnitudes de su tabla 1; la velocidad a 4,4 m/s, justo por encima, y un empujón.",
+            "reads": "Por debajo de esta velocidad el serpenteo crece; por encima, se apaga. La fuente da el límite con 14 cifras: 4,29238253634111 m/s.",
+            "why": "Comprueba las matrices obtenidas de las 25 magnitudes, la ecuación de cuarto grado y la búsqueda del borde de la franja: la página coincide con la fuente en 2 · 10⁻¹⁵."
+          },
+          "capsize": {
+            "title": "El límite del vuelco",
+            "setting": "La bicicleta de referencia; la velocidad a 6,5 m/s, por encima del límite, y un empujón.",
+            "reads": "Por encima de esta velocidad el vuelco crece despacio: su raíz pasa por cero a 6,02426201538837 m/s, según la tabla de la fuente.",
+            "why": "Comprueba el borde superior de la franja, donde las condiciones de Routh y Hurwitz fallan en el último coeficiente: la página coincide con la fuente en 3 · 10⁻¹⁶."
+          },
+          "slowest": {
+            "title": "El vuelco a 5 m/s",
+            "setting": "La bicicleta de referencia a 5 m/s, y un empujón.",
+            "reads": "A 5 m/s el vuelco es el movimiento más lento: su raíz vale −0,32286642900409 por segundo, según la tabla de la fuente. Una inclinación se reduce a 1/e en 3,1 s.",
+            "why": "Comprueba una sola raíz, no solo su signo: el método de Durand y Kerner la acierta en 10⁻¹⁵."
+          },
+          "matrix": {
+            "title": "Un elemento de K₂, a mano",
+            "setting": "La bicicleta de referencia a 5 m/s.",
+            "reads": "K₂φδ = ((S_T − m_T·z_T)/w)·cos λ, con S_T = 0,12/0,3 + 0,28/0,35 = 1,2 kg·m, m_T·z_T = −80,95 kg·m, w = 1,02 m y λ = π/10. Resulta 76,597345895732 kg; la fuente imprime 76,59734589573222.",
+            "why": "Comprueba las fórmulas del apéndice por las que el momento angular de las ruedas entra en las ecuaciones: la página y el cálculo a mano coinciden hasta el último bit."
+          },
+          "no_spin": {
+            "title": "Sin momento angular, no hay franja",
+            "setting": "La bicicleta de referencia, sus ruedas sin momento angular propio (I_Ryy = I_Fyy = 0), a 5 m/s, y un empujón.",
+            "reads": "Kooijman y sus colegas anulan los términos giroscópicos de la bicicleta de referencia y encuentran que no se recupera a ninguna velocidad. La página busca de 0 a 10 m/s y encuentra 0 m/s en los que se recupera.",
+            "why": "Comprueba que el momento angular de las ruedas solo entra en las ecuaciones por S_R y S_F, y que su ausencia borra ahí toda la franja de 4,29 a 6,02 m/s."
+          },
+          "skate": {
+            "title": "La bicicleta de patines sin momento angular ni avance",
+            "setting": "La bicicleta de patines del suplemento del artículo: batalla 1 m, eje de dirección inclinado 5°, sin avance; el cuadro trasero 10 kg, 1,2 m por delante del punto de contacto del patín trasero y a 40 cm de altura, el manillar 1 kg a 1,02 m y 20 cm; la gravedad de la bicicleta de referencia, 9,81 m/s², que la tabla no da. A 3,5 m/s, y un empujón.",
+            "reads": "A partir de 2,8 m/s las cuatro raíces tienen parte real negativa, y así sigue a cualquier velocidad mayor.",
+            "why": "Comprueba las mismas fórmulas en una bicicleta muy distinta, sin ruedas que giran y sin avance: la página encuentra 2,841 m/s; la fuente redondea a la décima, lo que admite un 1,8 %."
+          }
+        }
+      },
+      "symbols": {
+        "bike_matrices": "matrices de masa, amortiguamiento y rigidez de la bicicleta, a partir de sus 25 magnitudes",
+        "bike_lambda": "raíz: la tasa de un movimiento",
+        "bike_v": "velocidad",
+        "bike_g": "gravedad de la bicicleta de referencia, 9,81",
+        "bike_lw": "raíz del serpenteo",
+        "bike_vw": "velocidad desde la que el serpenteo se apaga",
+        "bike_lc": "raíz del vuelco",
+        "bike_vc": "velocidad desde la que el vuelco crece",
+        "bike_tau": "tiempo en que el vuelco se reduce a 1/e",
+        "bike_k2": "elemento de K₂: par de inclinación por ángulo de dirección, por v²",
+        "bike_st": "momento angular de ambas ruedas por velocidad",
+        "bike_mz": "masa total por la altura de su centro, positiva hacia abajo",
+        "bike_w": "batalla",
+        "bike_tilt": "inclinación del eje de dirección respecto a la vertical",
+        "bike_iyy": "momentos de inercia de las ruedas alrededor de su eje",
+        "bike_r": "radios de las ruedas",
+        "bike_m": "masas de la rueda trasera, el cuadro trasero, el manillar y la rueda delantera",
+        "bike_z": "alturas de los centros del cuadro trasero y del manillar, positivas hacia abajo",
+        "bike_s": "momento angular de la rueda trasera y de la delantera por velocidad",
+        "bike_vmin": "velocidad mínima desde la que la bicicleta se recupera"
+      }
+    }
+  }
+}

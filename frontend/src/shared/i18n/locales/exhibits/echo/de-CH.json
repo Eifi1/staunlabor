@@ -1,0 +1,200 @@
+{
+  "experiments": {
+    "echo": {
+      "at": {
+        "tube": "Ein langes Rohr liegt im Freien, an beiden Enden offen. Sie stehen an der einen Öffnung und klatschen, rufen oder pfeifen hinein.",
+        "echo": "Der Schall läuft durch das Rohr bis zum anderen Ende, wird dort zurückgeworfen und kommt nach einem Moment wieder heraus. Was zurückkommt, ist nicht ganz das, was Sie hineingegeben haben.",
+        "question": "Wie lange ist der Schall unterwegs, und was macht das Rohr mit ihm?"
+      },
+      "view_tube": "Das Rohr von der Seite, der Schall darin verlangsamt",
+      "view_trace": "Ruf und Echo über der Zeit",
+      "view_spectrum": "Spektrum des Rufs und des Echos",
+      "view_arrival": "Wann jede Frequenz zurückkommt",
+      "view": {
+        "you": "Sie",
+        "open": "offen"
+      },
+      "caption": "Links die Öffnung, an der Sie stehen, rechts das offene Ende. Der Streifen ist die ebene Welle Ihres Rufs ({{call}}), die Punkte sind Teile der Quermode, jeder mit seiner eigenen Geschwindigkeit und umso kräftiger, je lauter er zurückkommt. Die Zeit läuft {{slow}}-mal langsamer.",
+      "play": {
+        "title": "Ein Ruf ins Rohr",
+        "hint": "Klatschen, rufen oder pfeifen Sie: Der Schall läuft durch das Rohr und zurück, stark verlangsamt. Darunter das Echo über der Zeit und sein Spektrum. Ändern Sie Länge, Weite und Temperatur.",
+        "calls": {
+          "clap": "Klatschen",
+          "shout": "Rufen",
+          "whistle": "Pfeifen"
+        },
+        "place": "Wo Sie in die Öffnung rufen",
+        "places": {
+          "rim": "Am Rand",
+          "middle": "In der Mitte"
+        },
+        "length": "Länge des Rohrs",
+        "length_hint": "Die Seite beginnt bei 50 m. Doppelt so lang, doppelt so spät.",
+        "diameter": "Durchmesser",
+        "diameter_hint": "Die Seite beginnt bei 40 cm. Je weiter das Rohr, desto tiefer beginnt die Quermode, und desto mehr Höhen lässt das offene Ende hinaus.",
+        "air": "Lufttemperatur",
+        "air_hint": "Die Seite beginnt bei 20 °C. In warmer Luft läuft der Schall schneller: Bei 30 °C kommt das Echo aus 50 m nach 0.2865 s.",
+        "frequency": "Frequenz für die Zahlen",
+        "frequency_hint": "Die Zahlen unten gelten für diese Frequenz; die Seite beginnt bei 250 Hz. Die Marke zeigt, wo die Quermode beginnt.",
+        "delay": "Echo nach",
+        "cutoff": "Quermode ab",
+        "walls": "Verlust an den Wänden",
+        "end": "Verlust am offenen Ende",
+        "together": "Echo leiser um",
+        "cross": "Quermode zurück nach",
+        "status": {
+          "clap": "Nach {{delay}} s kommt ein dumpfer Schlag zurück, {{db}} dB unter dem Klatschen.",
+          "tone": "Nach {{delay}} s kommt das Echo zurück, an seiner lautesten Stelle {{db}} dB leiser.",
+          "sweep": "Über {{fc}} Hz kommt der Schall auch in der Quermode zurück, umso später, je näher an {{fc}} Hz: Das Rohr pfeift nach.",
+          "middle": "In der Mitte gerufen, regt der Ruf die Quermode nicht an: Nichts pfeift nach.",
+          "narrow": "Die Quermode beginnt erst bei {{fc}} Hz, über dem Klang der Rufe: Nichts pfeift nach."
+        }
+      },
+      "trace": {
+        "call": "Ruf",
+        "echo": "Echo",
+        "level": "Pegel",
+        "time": "Zeit nach dem Ruf",
+        "caption": "Der grösste Ausschlag in Abschnitten von 3.9 ms, in dB unter dem grössten des Rufs, unten bei −80 dB abgeschnitten. Gestrichelt der Ruf, ausgezogen das Echo."
+      },
+      "spectrum": {
+        "call": "Ruf",
+        "plane": "Echo, ebene Welle",
+        "cross": "Echo, Quermode",
+        "level": "Pegel",
+        "frequency": "Frequenz",
+        "caption": "Wie stark jede Frequenz im Ruf ist und wie stark sie zurückkommt, in dB unter der stärksten des Rufs. Ein Ton hat Linien, Grundton und Obertöne, als Punkte gezeichnet. Die Quermode erst über ihrer Grenzfrequenz."
+      },
+      "arrival": {
+        "plane": "ebene Welle",
+        "cross": "Quermode",
+        "back": "Zurück nach",
+        "frequency": "Frequenz",
+        "caption": "Das Rohr der Seite: Die ebene Welle kommt bei allen Frequenzen nach 0.291 s zurück, die Quermode erst ab 503 Hz, und umso später, je näher an 503 Hz. Oben bei 2 s abgeschnitten."
+      },
+      "model": {
+        "intro": "Die Seite nimmt ein Rohr von 50 m Länge und 40 cm Durchmesser in Luft von 20 °C; wie lang und weit ein echtes Echorohr ist, ist von Rohr zu Rohr verschieden. Der Schall läuft bis zum offenen Ende, wird dort zurückgeworfen und läuft zurück.",
+        "delay": "Schall läuft in trockener Luft mit c, je wärmer, desto schneller. Das Echo braucht für Hin- und Rückweg 2L/c: im Rohr der Seite 343.2 m/s und 0.291 s, an einem Tag mit 30 °C 349.0 m/s und 0.2865 s.",
+        "walls_intro": "An der Wand reibt die Luft in einer dünnen Schicht, und dort tauscht sie Wärme mit der Wand. Beides nimmt dem Schall Energie. Kirchhoff hat das 1868 berechnet.",
+        "walls": "Die Amplitude fällt längs des Rohrs wie e^(−αx). α wächst mit der Wurzel der Frequenz: viermal die Frequenz, doppelt die Dämpfung; ein halb so weites Rohr dämpft doppelt so stark. Um gleich viel wird die Welle auch verlangsamt. Im Rohr der Seite nehmen die Wände dem Echo bei 250 Hz 2.02 dB, bei 1 kHz 4.04 dB.",
+        "end_intro": "Am offenen Ende wird die Welle zurückgeworfen, ihr Druck umgekehrt. Tiefe Töne kommen fast ganz zurück; von hohen tritt ein Teil ins Freie hinaus.",
+        "end": "Levine und Schwinger haben 1948 die Reflexion am offenen Ende eines dünnwandigen Rohrs berechnet; Silva und Kollegen haben 2009 diese Formel an ihre Werte angepasst. Für kleine ka ist |R| ≈ 1 − (ka)²/2, und die Welle scheint 0.6133 Radien hinter dem Ende umzukehren. Die Werte reichen bis zum Einsetzen der ersten symmetrischen Quermode; darüber behält die Seite die Formel bei.",
+        "end_numbers": "Im Rohr der Seite ist bei 250 Hz ka = 0.92: Das offene Ende nimmt dem Echo 2.89 dB, die Wände 2.02 dB, zusammen 4.91 dB, und die Welle kehrt 0.53 Radien hinter dem Ende um. Bei 1 kHz nimmt das Ende 15.0 dB. Darum klingt das Echo dumpfer als der Ruf.",
+        "cross_intro": "Ein weites Rohr trägt ausser der ebenen Welle auch Quermoden: Schall, der schräg von Wand zu Wand läuft. Die erste beginnt bei einer Grenzfrequenz, und knapp darüber kommt sie längs des Rohrs nur langsam voran.",
+        "cross": "j′₁₁ = 1.84118 ist die erste Nullstelle der Ableitung von J₁. Im Rohr der Seite beginnt die Quermode bei 503 Hz, in einem 10 cm weiten Rohr bei 2011 Hz, in einem 5 cm weiten bei 4023 Hz. Längs des Rohrs läuft sie mit der Gruppengeschwindigkeit v_g, umso langsamer, je näher f an f_c liegt.",
+        "sweep": "Die Teile eines Klatschens kommen darum nacheinander zurück: 838 Hz nach 0.364 s, 675 Hz nach 0.437 s, 581 Hz nach 0.583 s, 519 Hz nach 1.165 s. Man hört einen Ton, der gegen 503 Hz fällt. Ein Pfiff von 1 kHz kommt zweimal zurück: als ebene Welle nach 0.291 s, in der Quermode 46 ms später.",
+        "choices": "Drei Dinge nimmt die Seite selbst an; keine ihrer Quellen gibt sie. Am Rand der Öffnung gerufen, bekommt die Quermode bei jeder Frequenz über f_c so viel wie die ebene Welle, in der Mitte nichts, denn auf der Achse schwingt sie nicht. Das ferne Ende wirft sie zurück wie die ebene Welle bei der Wellenzahl der Quermode längs des Rohrs: an der Grenzfrequenz ganz, wie Rienstra und Hirschberg schreiben, weit darüber wie die ebene Welle. Und die Wände nehmen ihr pro Sekunde so viel wie der ebenen Welle."
+      },
+      "computed": {
+        "system": "Die Seite braucht keine Zeitschleife. Für jede Frequenz ist der Weg durch das Rohr und zurück eine geschlossene Formel: ebene Welle und Quermode, je mit der Dämpfung durch die Wände, der Laufzeit und der Reflexion am Ende. Das Echo ist das Spektrum des Rufs mal diesem Weg.",
+        "trip": "Hin- und Rückweg für jede Frequenz: die ebene Welle und, mit dem Anteil s, die Quermode, die längs des Rohrs die Wellenzahl k_z hat und pro Meter um α/q gedämpft wird.",
+        "inverse": "Zurück in die Zeit: die positiven Frequenzen, ausser bei null verdoppelt, aufsummiert; der Realteil ist der Schall.",
+        "transform": "Die Seite rechnet das Spektrum an 8193 Frequenzen von 0 bis 4096 Hz, 0.5 Hz auseinander, und führt es mit einer schnellen Fourier-Transformation über 16384 Punkte in die Zeit zurück: 8192 Werte pro Sekunde, 2 s lang, der Ruf 0.15 s nach Beginn. Was von der Quermode später als 1.65 s nach dem Ruf ankäme, wird ab 1.35 s ausgeblendet, damit nichts um das Ende herum an den Anfang läuft. Gezeigt wird der grösste Ausschlag in jedem Abschnitt von 32 Werten, 3.9 ms.",
+        "calls": "Die Rufe sind Formen der Seite: das Klatschen ein Klick von 0.12 ms, dessen Klang bis gegen 2 kHz reicht (bei 1.88 kHz auf 1/e gefallen); das Rufen der Vokal a auf 200 Hz, seine Obertöne am stärksten bei 800 und 1600 Hz, nahe den beiden Formanten einer Männerstimme bei 850 und 1610 Hz; das Pfeifen ein Ton von 1 kHz mit einer schwachen Oktave.",
+        "causal": "Das Echo kommt nicht zu früh: Bis 5 ms vor der Laufzeit bleibt es mehr als 80 dB unter dem Schlag, denn die Formel des offenen Endes ist kausal.",
+        "left_out": "Weggelassen: die nahe Öffnung (das Echo ist die Welle, wenn sie dort wieder ankommt; weitere Echos, die sie zurückwirft, verfolgt die Seite nicht); alle Quermoden ausser der ersten, und wie eine Quermode wirklich angeregt und zurückgeworfen wird; die Dämpfung in der Luft selbst; dass die Zähigkeit der Luft mit der Temperatur wächst; ein raues oder gebogenes Rohr, Wind und das Ohr. Hören lässt die Seite das Echo nicht."
+      },
+      "sweet": {
+        "trick": "Der Trick: Für den Schall ist das Rohr Filter und Prisma zugleich. Das offene Ende lässt die Höhen hinaus, und die Wände dämpfen sie stärker als die Tiefen: Das Echo klingt dumpf. Über der Grenzfrequenz der Quermode läuft zudem jede Frequenz mit ihrer eigenen Geschwindigkeit, umso langsamer, je näher an der Grenze.",
+        "numbers": "So kommen die Teile eines Klatschens nacheinander zurück, zuerst die hohen, zuletzt die nahe 503 Hz: Aus dem Klatschen wird ein fallender Pfiff. Ein Rohr von 5 cm Durchmesser pfeift nicht nach; seine Quermode begänne erst bei 4023 Hz."
+      },
+      "symbols": {
+        "c": "Schallgeschwindigkeit",
+        "theta": "Temperatur der Luft",
+        "tE": "Laufzeit des Echos",
+        "L": "Länge des Rohrs",
+        "alpha": "Dämpfung durch die Wände, pro Meter",
+        "a": "Radius des Rohrs",
+        "f": "Frequenz",
+        "nu": "kinematische Zähigkeit der Luft, 1.5·10⁻⁵ m²/s",
+        "gamma": "Verhältnis der spezifischen Wärmen, 1.4",
+        "Pr": "Prandtl-Zahl der Luft, 0.72",
+        "R": "Reflexion am offenen Ende: zurückgeworfener Druck durch ankommenden",
+        "k": "Wellenzahl, 2πf/c",
+        "fit": "Zahlen der angepassten Formel: 1.2266 und 0.504",
+        "delta": "Endkorrektur: wie weit hinter dem Ende die Welle umzukehren scheint",
+        "fc": "Grenzfrequenz der ersten Quermode",
+        "j11": "erste Nullstelle der Ableitung von J₁",
+        "d": "Durchmesser des Rohrs",
+        "vg": "Gruppengeschwindigkeit der Quermode längs des Rohrs",
+        "H": "Hin- und Rückweg: Echo durch Ruf, bei jeder Frequenz",
+        "s": "Anteil des Rufs in der Quermode: 1 am Rand, 0 in der Mitte",
+        "q": "Gruppengeschwindigkeit der Quermode durch c",
+        "kz": "Wellenzahl der Quermode längs des Rohrs",
+        "p": "Schall des Echos",
+        "C": "Spektrum des Rufs",
+        "fn": "n-te Frequenz",
+        "df": "Abstand der Frequenzen, 0.5 Hz",
+        "wn": "Gewicht: 1 bei n = 0, sonst 2",
+        "N": "Zahl der Punkte, 16384",
+        "t": "Zeit"
+      }
+    },
+    "checks": {
+      "cases": {
+        "echo": {
+          "delay": {
+            "title": "Das Echo an einem heissen Tag: 0.2865 s",
+            "setting": "Das Rohr der Seite, 50 m lang, in Luft von 30 °C.",
+            "reads": "Für trockene Luft bei θ Grad Celsius ist c ≈ 331.32 m/s · √(1 + θ/273.15).",
+            "why": "Prüft die Schallgeschwindigkeit und die Laufzeit. Von Hand: c = 331.32 · √(1 + 30/273.15) = 349.04 m/s, 2 · 50 m/349.04 m/s = 0.2865 s. Die Seite rechnet mit 331.3 m/s bei 0 °C, 6·10⁻⁵ daneben.",
+            "step": "Die Quelle gibt die Geschwindigkeit, nicht die Laufzeit. Der Schritt: Das Echo läuft das Rohr hin und zurück, den Weg 2L mit c."
+          },
+          "wall": {
+            "title": "Die Wände bei 1 kHz: 4.6535·10⁻³ pro Meter",
+            "setting": "Das Rohr der Seite, 40 cm weit, bei 1 kHz.",
+            "reads": "In einem Rohr mit dem Querschnitt A und dem Umfang L_p fällt die Amplitude einer ebenen Welle wie e^(−αx), mit α = (L_p/(2Ac))·√(πfν)·(1 + (γ − 1)/√(ν/a)); für Luft ist γ = 1.4, ν/a = 0.72 und ν = 1.5·10⁻⁵ m²/s. Das ist Kirchhoffs Ergebnis.",
+            "why": "Prüft die Dämpfung durch die Wände. Von Hand, mit L_p/A = 2/a für ein rundes Rohr: α = (1/(0.2 · 343.2)) · √(π · 1000 · 1.5·10⁻⁵) · (1 + 0.4/√0.72) = 4.6535·10⁻³ pro Meter."
+          },
+          "reflection": {
+            "title": "Ein tiefer Ton am offenen Ende: 1 − |R| = (ka)²/2",
+            "setting": "Das engste Rohr der Seite, 5 cm weit, bei 50 Hz.",
+            "reads": "Für tiefe Frequenzen ist |R| = 1 − β(ka)² + o(ka)², mit β = 1/2 für ein Rohr ohne Flansch. Die angepasste Formel ist R(ω) = −(1 − jka/α)^−(ν+1) mit α = 1.2266 und ν = 0.504, für die Zeitabhängigkeit exp(−jωt).",
+            "why": "Prüft, wie viel das offene Ende von einem tiefen Ton hinauslässt. Von Hand: ka = 2π · 50/343.2 · 0.025 = 0.02289, (ka)²/2 = 2.619·10⁻⁴. Die Formel der Seite hat β = 0.49982, und das nächste Glied wächst mit (ka)⁴: zusammen 7.5·10⁻⁴ daneben."
+          },
+          "end": {
+            "title": "Die Endkorrektur: 0.6133 Radien",
+            "setting": "Das engste Rohr der Seite, 5 cm weit, bei 50 Hz.",
+            "reads": "Für tiefe Frequenzen ist die Längenkorrektur L/a = η = 0.6133 für ein Rohr ohne Flansch, nach Levine und Schwinger. Ein Rohr wirkt akustisch etwas länger, als es ist.",
+            "why": "Prüft, wo die Welle hinter dem Ende umzukehren scheint. Von Hand: 0.6133 · 0.025 m = 15.33 mm. Die Formel der Seite gibt bei tiefen Tönen 0.61308 Radien, 3.6·10⁻⁴ weniger."
+          },
+          "cutoff": {
+            "title": "Die Quermode beginnt bei 502.84 Hz",
+            "setting": "Das Rohr der Seite, 40 cm weit; die Zahlen bei 600 Hz, knapp über der Grenze.",
+            "reads": "Der kleinste Eigenwert nach dem der ebenen Welle ist j′₁₁ = 1.84118; eine Mode läuft, wenn die Frequenz über f_c = j′c₀/(2πa) liegt, und längs des Rohrs mit der Gruppengeschwindigkeit k/ω. Für einen runden Hohlleiter gilt dieselbe Zahl: ω_c = c · 1.8412/r.",
+            "why": "Prüft, ab welcher Frequenz die Quermode läuft. Von Hand: 1.84118 · 343.2/(2π · 0.2) = 502.84 Hz. Die Seite sucht j′₁₁ selbst, durch Halbieren."
+          },
+          "damping": {
+            "title": "Das Echo bei 250 Hz: 4.91 dB leiser",
+            "setting": "Das Rohr der Seite bei 250 Hz.",
+            "reads": "Die Wände dämpfen nach Kirchhoff mit α pro Meter; das offene Ende wirft |R| = |1 − jka/1.2266|^−1.504 zurück, die angepasste Formel.",
+            "why": "Prüft, wie viel leiser die ebene Welle zurückkommt. Von Hand: 8.686 · 2 · 50 m · α = 2.02 dB an den Wänden, −20 · log₁₀|R| = 2.89 dB am Ende, zusammen 4.91 dB.",
+            "step": "Keine Quelle zählt die beiden zusammen. Der Schritt: Auf dem Weg 2L fällt die Amplitude um den Faktor e^(−2Lα), am Ende um |R|; in Dezibel addieren sich die beiden Verluste, mit 20 · log₁₀(e) = 8.686 dB pro Neper."
+          }
+        }
+      },
+      "symbols": {
+        "echo_tE": "Laufzeit des Echos",
+        "echo_L": "Länge des Rohrs",
+        "echo_c": "Schallgeschwindigkeit",
+        "echo_theta": "Temperatur der Luft",
+        "echo_alpha": "Dämpfung durch die Wände, pro Meter",
+        "echo_Lp": "Umfang des Rohrs",
+        "echo_A": "Querschnitt des Rohrs",
+        "echo_f": "Frequenz",
+        "echo_nu": "kinematische Zähigkeit der Luft",
+        "echo_gamma": "Verhältnis der spezifischen Wärmen",
+        "echo_aT": "Temperaturleitfähigkeit der Luft",
+        "echo_a": "Radius des Rohrs",
+        "echo_R": "Reflexion am offenen Ende",
+        "echo_beta": "Faktor vor (ka)²",
+        "echo_k": "Wellenzahl",
+        "echo_delta": "Endkorrektur: wie weit hinter dem Ende die Welle umzukehren scheint",
+        "echo_eta": "Endkorrektur in Radien",
+        "echo_fc": "Grenzfrequenz der ersten Quermode",
+        "echo_j11": "erste Nullstelle der Ableitung von J₁",
+        "echo_loss": "wie viel leiser die ebene Welle zurückkommt"
+      }
+    }
+  }
+}

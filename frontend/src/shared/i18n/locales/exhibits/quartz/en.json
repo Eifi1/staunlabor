@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "quartz": {
+      "at": {
+        "watch": "Inside a quartz watch there is a tiny tuning fork made of quartz, a little over three millimetres long. Here it lies open, drawn large. It swings 32,768 times a second, too fast for the eye and too high for the ear.",
+        "push": "Quartz bends when an electric voltage is applied to it. The other way round, it gives off a voltage when it bends. So a small circuit can push the fork and listen to it at the same time.",
+        "look": "From the fork a chain of switches leads to the hand. Follow the beat from left to right, and slow time down until you can see it."
+      },
+      "view_scene": "A quartz fork, a chain of numbered switches with lamps, and a dial with two second hands",
+      "view_chart": "How many seconds the temperature costs the watch in 30 days, with the peak at 25 °C",
+      "view_trick": "Quartz and steel compared: the quartz stays almost level, the steel falls steeply",
+      "play": {
+        "title": "The watch, laid open",
+        "hint": "Slow time down and watch the chain count. Warm or cool the fork, change its size or the number of halvings. After every change both hands start again from the top.",
+        "caption": "The thick hand is the watch's, the thin one shows the true second. Lamps and tines too fast for the eye are drawn pale. The fork is enlarged, its swing greatly exaggerated.",
+        "speeds": {
+          "1": "Real time",
+          "1024": "1024× slower",
+          "32768": "32,768× slower"
+        },
+        "trim": "Tune the fork",
+        "temperature": "Temperature",
+        "temperature_hint": "The temperature of the fork. On the wrist it is close to that of your skin.",
+        "length": "Length of the tines",
+        "length_hint": "Longer tines swing more slowly. Even a thousandth of a millimetre counts.",
+        "thickness": "Thickness of the tines",
+        "thickness_hint": "Measured in the direction in which they swing. Thicker tines are stiffer and swing faster.",
+        "stages": "Halvings",
+        "stages_hint": "How many switches there are in the chain. Each one halves the beat.",
+        "status": {
+          "right": "In this model the watch keeps time: {{n}} halvings turn {{hz}} swings into one step.",
+          "fast": "The hand makes {{steps}} steps a second. The watch runs much too fast.",
+          "slow": "The hand makes only {{steps}} steps a second. The watch runs much too slowly.",
+          "gains_day": "The watch gains {{s}} s a day.",
+          "loses_day": "The watch loses {{s}} s a day.",
+          "gains_month": "The watch gains {{s}} s in 30 days.",
+          "loses_month": "The watch loses {{s}} s in 30 days."
+        },
+        "hz_tile": "The fork swings at",
+        "steps_tile": "The hand steps at",
+        "day_tile": "Gain in a day",
+        "gain_note": "Minus: the watch loses.",
+        "month_tile": "Gain in 30 days",
+        "shift_tile": "Due to the temperature",
+        "ppm_note": "ppm: millionths",
+        "trimmed_tile": "The right length would be",
+        "nm_tile": "Length for one millionth"
+      },
+      "chart": {
+        "month": "seconds in 30 days",
+        "day": "seconds a day",
+        "temperature": "temperature in °C",
+        "steel": "steel",
+        "quartz": "quartz",
+        "caption": "The effect of temperature alone, for a fork that is right at 25 °C. Warmer or colder, the watch always loses."
+      },
+      "sweet": {
+        "answer": "A chain of switches counts the seconds, and what it really counts is swings. The first switch flips at every swing, the second at every second one, the third at every fourth. After fifteen switches 32,768 swings have gone by, and the hand gets a push. That is why the fork is tuned to exactly this number: it is fifteen twos multiplied together.",
+        "top": "Counting alone is not enough; the beat must also stay the same. The trick is in the cut: the fork is cut from the crystal in such a way that it swings fastest at about 25 °C. Around a peak the ground is level, and one degree to the side changes almost nothing. A steel fork has no peak here. It slows by the same amount with every degree.",
+        "caption": "Both forks are right at 25 °C. The quartz loses too, but so little that it hardly shows here.",
+        "numbers": "One degree warmer costs the quartz fork 0.003 s a day, a typical steel fork 7.4 s. Ten degrees warmer it is 0.29 s and 74 s. For quartz, ten times as far from the peak costs a hundred times as much, and equally on both sides: in the cold the watch loses too."
+      },
+      "model": {
+        "intro": "Each tine is a bar held fast at the bottom and free at the top. Bend it and it springs back, and its own mass carries it on past the middle.",
+        "fork": "How fast such a bar swings follows from its size and its material. Thicker means faster, longer means slower. How wide it is does not matter.",
+        "fork_numbers": "With quartz 0.402 mm thick, this model needs a length of 3.284 mm for 32,768 Hz. One swing then takes 30.5 millionths of a second.",
+        "length": "Length counts double: if the tine is one millionth too long, the fork swings two millionths too slowly.",
+        "length_numbers": "A thousandth of a millimetre too much, and the watch loses 52.6 s a day. For an accuracy of one millionth the length would have to be right to 1.64 nm. Instead of cutting that precisely, makers trim real forks afterwards, for instance with a laser.",
+        "chain_intro": "Each switch in the chain has two positions. It flips when the one before it flips back, so half as often.",
+        "chain": "Each halving divides the beat by two. After n switches it has been divided by 2 to the power n.",
+        "chain_numbers": "32,768 becomes 16,384, then 8192 and so on down to 2 and 1. With one switch fewer the hand would run twice as fast, with one more half as fast.",
+        "temperature": "Away from the peak the fork gets slower, equally on both sides. The loss grows with the square of the distance.",
+        "temperature_numbers": "At 5 °C 13.6 millionths are missing, which is 35.3 s in 30 days. At 45 °C it is the same. The number β comes from a manufacturer's data sheet; it varies a little from piece to piece.",
+        "beside_fork": "A large steel fork that you can hear:",
+        "beside_clock": "A clock whose beat comes from a pendulum:"
+      },
+      "computed": {
+        "system": "The page uses closed formulas and counts whole swings. The lamps show that count, switch by switch.",
+        "count": "The hand has made as many steps as 2 to the power n fits whole into the number of swings. Whatever the beat is off one step a second adds up over the day.",
+        "real": "The length is tuned to this model, not to a real watch. Researchers measured a real fork: 3.12 mm long, 0.402 mm thick. For it the formula gives 36,293 Hz, 11% more than the 32,768 Hz it was made for. As likely reasons they name the weight of the electrodes deposited on it, the direction in the crystal and small deviations in shape.",
+        "factory": "Forks also differ from one another. One data sheet allows 20 millionths up or down at 25 °C, which would be 52 s in 30 days. Many inexpensive watches therefore let the fork swing a little too fast on purpose and skip a few swings at regular intervals.",
+        "left_out": "Left out are: the circuit that keeps the fork swinging and its effect on the beat, the electrodes, the spread between crystals, ageing, and the small motor at the hand. Without the circuit the fork would soon come to rest."
+      },
+      "symbols": {
+        "f0": "frequency of the fork at 25 °C",
+        "alpha": "first solution of cos α · cosh α = −1, for a bar held at one end",
+        "a": "thickness of the tine in the direction of swing",
+        "l": "length of the tine",
+        "E": "Young's modulus of quartz: how stiff it is",
+        "rho": "density of quartz",
+        "df": "deviation of the frequency",
+        "dl": "how much too long the tine is",
+        "fn": "steps of the hand per second",
+        "f": "frequency of the fork",
+        "n": "number of halvings",
+        "beta": "how sharply the peak is curved",
+        "T": "temperature of the fork",
+        "T0": "temperature at the peak, 25 °C",
+        "N": "steps of the hand so far",
+        "t": "time",
+        "G": "what the watch gains in a day",
+        "D": "length of the day, 86,400 s"
+      }
+    },
+    "checks": {
+      "cases": {
+        "quartz": {
+          "chain": {
+            "title": "Halved fifteen times: one step",
+            "setting": "The tuned fork at 25 °C, 15 switches.",
+            "reads": "The beat is divided by two fifteen times.",
+            "why": "Checks that the chain turns 32,768 swings into exactly one step a second."
+          },
+          "real_fork": {
+            "title": "A fork that was measured",
+            "setting": "Tines 3.12 mm long and 0.402 mm thick at 25 °C.",
+            "reads": "The frequency follows from length, thickness, stiffness and density.",
+            "why": "Checks the formula against the reckoning in a research paper: 36,293 Hz. The fork was made for 32,768 Hz; the page explains the 11% difference under “How it is computed”."
+          },
+          "example": {
+            "title": "The data sheet's example",
+            "setting": "The tuned fork at 45 °C, 20 degrees above the peak.",
+            "reads": "The loss is β times the square of the distance from the peak.",
+            "why": "Checks the temperature curve. The manufacturer works out −13.6 millionths."
+          },
+          "year": {
+            "title": "Ten degrees off for a year",
+            "setting": "The tuned fork at 35 °C.",
+            "reads": "The loss in millionths, times the seconds of a year.",
+            "why": "Checks the step from millionths to seconds. Wikipedia gives 110 s a year and takes β as −0.035; the page takes the data sheet's −0.034 and arrives at 107 s."
+          },
+          "cold_month": {
+            "title": "A cold month",
+            "setting": "The tuned fork at 5 °C for 30 days.",
+            "reads": "The loss in millionths, times the seconds of 30 days.",
+            "why": "Checks the cold side of the curve. By hand −35.25 s.",
+            "step": "The curve is in the source, the number is our own: −0.034 millionths times 20 times 20, times 30 days of 86,400 s."
+          },
+          "micron": {
+            "title": "A thousandth of a millimetre too long",
+            "setting": "Tines 0.001 mm longer than tuned, at 25 °C.",
+            "reads": "The frequency falls with the square of the length.",
+            "why": "Checks how sensitive the fork is. By hand −52.6 s a day.",
+            "step": "The formula is in the source, the number is our own. We divide the right length by the one that is too long, take the square and see what is missing from 1. Times 86,400 s, that is the loss in a day."
+          }
+        }
+      },
+      "symbols": {
+        "quartz_fn": "steps of the hand per second",
+        "quartz_f": "frequency of the fork",
+        "quartz_n": "number of halvings",
+        "quartz_a": "thickness of the tine in the direction of swing",
+        "quartz_l": "length of the tine",
+        "quartz_E": "Young's modulus of quartz",
+        "quartz_rho": "density of quartz",
+        "quartz_rel": "deviation of the frequency, as a share",
+        "quartz_beta": "how sharply the peak is curved",
+        "quartz_T": "temperature of the fork",
+        "quartz_T0": "temperature at the peak, 25 °C",
+        "quartz_G": "what the watch gains",
+        "quartz_D": "seconds in the period",
+        "quartz_l0": "tuned length"
+      }
+    }
+  }
+}

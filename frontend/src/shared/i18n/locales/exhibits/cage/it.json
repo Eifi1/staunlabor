@@ -1,0 +1,149 @@
+{
+  "experiments": {
+    "cage": {
+      "at": {
+        "cage": "Una gabbia di sbarre di metallo, abbastanza grande per una persona seduta dentro su una sedia. Accanto c’è un generatore ad alta tensione.",
+        "sparks": "Il generatore lancia lunghe scintille contro la gabbia. Colpiscono le sbarre con uno schiocco – dentro, tutto resta tranquillo.",
+        "radio": "Una radio nella gabbia ammutolisce, benché tra le sbarre si veda fuori."
+      },
+      "view": "Un taglio attraverso la gabbia: l’intensità del campo elettrico a colori, le sbarre e la sonda",
+      "probe": "Sonda",
+      "play": {
+        "title": "La gabbia nel campo",
+        "hint": "Scegliete il numero di sbarre o un involucro chiuso, regolate il campo esterno e trascinate la sonda attraverso il campo.",
+        "shell": "Involucro chiuso",
+        "shell_hint": "Invece delle sbarre, un involucro di lamiera senza buchi.",
+        "bars": "Sbarre tutt’intorno",
+        "bars_hint": "Più sbarre vogliono dire spazi più stretti. La griglia del calcolo ammette questi numeri.",
+        "bars_value": "{{count}} sbarre",
+        "field": "Campo esterno",
+        "field_hint": "Il campo del generatore attorno alla gabbia, misurato senza la gabbia.",
+        "relax": "Mostra il rilassamento",
+        "outside_arrow": "Campo esterno",
+        "key_outside": "E₀ (fuori)",
+        "key_twice": "2 E₀",
+        "caption": "Un taglio attraverso la gabbia, il campo va da sinistra a destra: scuro è nessun campo, chiaro un campo forte. I punti sono le sbarre con il loro spessore. Trascinate la sonda o toccate l’immagine.",
+        "status_shell": "Involucro chiuso: dentro non c’è campo.",
+        "status_bars": "{{count}} sbarre: al centro resta il {{share}} % del campo esterno.",
+        "probe_reads": "Alla sonda: {{field}} kV/m, il {{share}} % del campo esterno.",
+        "sweeping": "Rilassamento: passata {{done}} di {{sweeps}}"
+      },
+      "figures": {
+        "centre": "Campo al centro",
+        "surface": "All’involucro, di fronte al campo",
+        "spacing": "Distanza tra le sbarre",
+        "bar": "Spessore delle sbarre",
+        "settled": "Fermo dopo passate"
+      },
+      "line": {
+        "title": "Attraverso la gabbia",
+        "hint": "L’intensità del campo lungo una linea che passa per il centro e per uno spazio tra due sbarre, accanto a quella dell’involucro chiuso; 100 % è il campo esterno.",
+        "shell": "Involucro chiuso",
+        "field": "Intensità del campo",
+        "along": "Posizione sulla linea"
+      },
+      "model": {
+        "intro": "Il generatore crea un campo elettrico attorno alla gabbia. Nel metallo le cariche si muovono liberamente: il campo le spinge da un lato della gabbia finché tutto il metallo è a uno stesso potenziale. Le cariche spostate creano un campo proprio, che all’interno annulla il campo esterno – del tutto in un involucro chiuso, in gran parte con le sbarre.",
+        "laplace": "Tra le sbarre il potenziale non ha né colline né avvallamenti: in ogni punto è la media del suo intorno. Il campo è la sua pendenza.",
+        "shell": "Un involucro chiuso, un lungo cilindro di traverso nel campo: fuori, il campo è più forte dove incontra l’involucro, il doppio del campo esterno; dentro è nullo.",
+        "ripple": "Vicino a una fila di sbarre il potenziale sale e scende da sbarra a spazio. Questa ondulazione scende a un 535° per ogni distanza tra sbarre di cui ci si allontana da una fila diritta (e^2π, Feynman). Nella gabbia la fila è piegata ad anello, e l’ondulazione cala verso l’interno come una potenza di r/R.",
+        "cage": "Ciò che resta è un campo uniforme e debole in tutto l’interno. Chapman, Hewett e Trefethen (2015) lo danno per molte sbarre sottili: diminuisce solo all’incirca in proporzione inversa al numero di sbarre, e sbarre più sottili ne lasciano entrare di più."
+      },
+      "symbols": {
+        "phi": "potenziale elettrico",
+        "xy": "posizione nel taglio",
+        "e": "campo elettrico",
+        "e0": "campo esterno, senza la gabbia",
+        "r_cage": "raggio della gabbia",
+        "r": "distanza dal centro",
+        "theta": "angolo rispetto alla direzione del campo",
+        "ripple": "ondulazione del potenziale da sbarra a spazio",
+        "z": "distanza dalla fila di sbarre",
+        "a": "distanza tra le sbarre",
+        "e_inside": "campo all’interno",
+        "n": "numero di sbarre",
+        "r_bar": "raggio di una sbarra",
+        "phi_ij": "potenziale nel punto di griglia i, j",
+        "omega": "sovrarilassamento, qui 1,92",
+        "u": "posizione di un anello nella griglia"
+      },
+      "sweet": {
+        "holes": "Il trucco: non sono i buchi a lasciar entrare il campo. Vicino alle sbarre il campo sale e scende da sbarra a spazio, ma questa ondulazione si spegne in fretta verso l’interno. Entra solo un campo uniforme e debole – e un involucro chiuso ferma anche quello.",
+        "linear": "Con 12 sbarre al centro resta il 26 % del campo esterno, con 24 sbarre il 10,5 %, con 60 sbarre l’1,8 %. Il doppio delle sbarre lascia 0,40 del campo, non una minuscola frazione: la protezione cresce solo all’incirca quanto il numero di sbarre.",
+        "thick": "Dipende dallo spessore delle sbarre (Chapman, Hewett e Trefethen, 2015): portare carica su una sbarra sottile costa lavoro, perciò non si sposta abbastanza carica da annullare del tutto il campo. La loro formula e la griglia della pagina concordano all’1,2 % fino a 24 sbarre; con 60 sbarre, a un solo passo di griglia l’una dall’altra, la griglia dà il 18 % in più.",
+        "grid": "Griglia della pagina",
+        "formula": "Formula di Chapman, Hewett e Trefethen",
+        "middle": "Campo al centro",
+        "bars": "Sbarre tutt’intorno"
+      },
+      "computed": {
+        "grid": "La pagina calcola un taglio attraverso una lunga gabbia di 1 m di raggio: il potenziale su una griglia di anelli e raggi, 120 punti tutt’intorno, gli anelli distribuiti uniformemente nel logaritmo della distanza, da 5 cm attorno al centro fino a 54 m all’esterno. Così l’equazione sulla griglia si scrive come in x e y, e l’anello di sbarre diventa una fila diritta. Poiché il campo è simmetrico, basta un quarto del cerchio.",
+        "step": "Una passata del rilassamento: ogni punto avanza di 1,92 volte il cammino verso la media dei suoi quattro vicini. Si parte dal campo esterno ovunque, anche dentro la gabbia, e si fanno 500 passate; dopo al massimo 350 nessun punto si sposta più di 10⁻¹² di E₀·R.",
+        "bars": "Ogni sbarra è un punto della griglia tenuto al potenziale della gabbia. Un tale punto agisce sul campo come una sbarra rotonda di un quinto del passo di griglia: qui spessa 2,1 cm, a 52,4 cm l’una dall’altra con 12 sbarre. L’involucro chiuso è una sbarra in ognuno dei 120 punti. Entro 5 cm dal centro il campo è preso come uniforme. “Mostra il rilassamento” ricalcola la gabbia sotto i vostri occhi, passata dopo passata.",
+        "check": "I test della pagina verificano: nell’involucro chiuso non resta nulla del campo con cui comincia il rilassamento; fuori, il campo è quello di un cilindro conduttore, il doppio del campo esterno presso l’involucro. Nella gabbia di sbarre il campo al centro è uniforme, si indebolisce con più sbarre e concorda con la formula di Chapman, Hewett e Trefethen; l’ondulazione vicino alle sbarre cala verso l’interno come una potenza di r. Il calcolo avviene nel vostro browser, con gli stessi passi del motore del sito.",
+        "left_out": "Tralasciato: la terza dimensione – si calcola un taglio di una lunga gabbia di sbarre, con il campo di traverso, mentre una gabbia vera è una rete che la chiude da tutti i lati; lo spessore delle sbarre, che fissa la griglia; onde come quelle della radio e la luce delle scintille, perché il campo calcolato è fermo; le scintille stesse e la carica che portano sulla gabbia."
+      }
+    },
+    "checks": {
+      "cases": {
+        "cage": {
+          "shell_inside": {
+            "title": "Nell’involucro chiuso: nessun campo",
+            "setting": "L’involucro chiuso, 1 m di raggio, in un campo di 100 kV/m; il rilassamento parte da questo campo anche all’interno. Il campo più forte che resta all’interno.",
+            "reads": "All’interno di un involucro chiuso di metallo non c’è campo, per quanto forte sia fuori.",
+            "why": "Verifica che l’involucro sia stagno e che il rilassamento sia arrivato alla fine: del campo iniziale resta meno di 10⁻¹²."
+          },
+          "shell_surface": {
+            "title": "All’involucro: il doppio",
+            "setting": "L’involucro chiuso nel campo; il campo appena fuori dall’involucro, dove il campo lo incontra.",
+            "reads": "Un cilindro conduttore di traverso in un campo uniforme: dove il campo lo incontra, è più forte sulla sua superficie, il doppio del campo esterno.",
+            "why": "Verifica il motore su una soluzione nota a mano. La parete a 54 m, dove il campo è imposto, e il passo della griglia spostano il risultato di 1,2 · 10⁻⁴."
+          },
+          "cage_centre": {
+            "title": "Dodici sbarre lasciano entrare un quarto",
+            "setting": "La gabbia di 12 sbarre in un campo di 100 kV/m; il campo al centro.",
+            "reads": "Chapman, Hewett e Trefethen danno il campo al centro di un anello di n sbarre sottili di raggio r; la formula vale per molte sbarre sottili.",
+            "why": "Verifica quanto campo lascia entrare la gabbia: 25,9 % secondo la griglia, 25,8 % secondo la formula, a 0,6 % l’uno dall’altro.",
+            "step": "La fonte lavora con una carica puntiforme a distanza |zs|; in un campo esterno uniforme, 1/|zs| diventa il campo esterno. Un punto di griglia tenuto fisso agisce come una sbarra di raggio e^(−γ)/√8 passi di griglia (così cresce il potenziale attorno a un punto di griglia, secondo la seconda fonte), con 120 punti tutt’intorno 0,0104 raggi."
+          },
+          "doubling": {
+            "title": "Il doppio delle sbarre: poco più della metà del campo",
+            "setting": "La gabbia di 24 sbarre contro quella di 12: il campo al centro, l’uno diviso per l’altro.",
+            "reads": "A ogni raddoppio delle sbarre il campo nella gabbia diventa solo circa la metà – non più piccolo di un fattore che cresce esponenzialmente man mano che gli spazi si stringono.",
+            "why": "Verifica che la protezione cresca solo lentamente con il numero di sbarre: 0,405 secondo la griglia, 0,403 secondo la formula.",
+            "step": "Come sopra: la formula per 24 e per 12 sbarre con il raggio di un punto di griglia, l’una divisa per l’altra."
+          },
+          "ripple": {
+            "title": "L’ondulazione delle sbarre si spegne verso l’interno",
+            "setting": "La gabbia di 4 sbarre; la parte cos 3θ del potenziale su due anelli, 10 e 30 passi di griglia dentro le sbarre, a 0,59 e 0,21 raggi dal centro.",
+            "reads": "Davanti a una fila diritta di sbarre l’ondulazione del potenziale cala esponenzialmente con la distanza dalla fila, in potenze di e^(−2πy/a); in un anello di N sbarre, in potenze di (r/R)^N.",
+            "why": "Verifica quanto in fretta gli spazi smettono di farsi sentire verso l’interno. Sulla griglia l’ondulazione cala dello 0,7 % più lentamente che secondo la formula.",
+            "step": "Nel campo esterno le sbarre portano cariche che variano lungo l’anello come cos θ. Con le N sbarre questo dà le parti cos((N − 1)θ) e cos((N + 1)θ); la prima cala verso l’interno come r^(N−1), con 4 sbarre come r³."
+          },
+          "settled": {
+            "title": "Il rilassamento è arrivato alla meta",
+            "setting": "L’involucro chiuso in un campo di 100 kV/m; il potenziale a 1,98 m dal centro, nella direzione del campo.",
+            "reads": "Il sovrarilassamento successivo (SOR) converge per ogni ω tra 0 e 2 quando le equazioni sono simmetriche e definite positive, come quelle della griglia.",
+            "why": "Verifica che 500 passate bastino: il potenziale lì, −147,04 kV, concorda fino a 10⁻¹² con la soluzione esatta delle equazioni della griglia.",
+            "step": "Attorno all’involucro, (A·λ^k + B·λ^−k)·cos θ risolve esattamente le equazioni della griglia, con cosh(ln λ) = 2 − cos h e h il passo di griglia: ogni punto è allora la media dei suoi quattro vicini. Zero sull’involucro e il campo esterno sull’anello più esterno fissano A e B."
+          }
+        }
+      },
+      "symbols": {
+        "cage_E": "campo elettrico",
+        "cage_E0": "campo esterno",
+        "cage_R": "raggio dell’involucro",
+        "cage_share": "campo al centro, come frazione del campo esterno",
+        "cage_n": "numero di sbarre",
+        "cage_r": "raggio di una sbarra, in raggi della gabbia",
+        "cage_gamma": "costante di Eulero, 0,5772",
+        "cage_h": "passo di griglia, 2π/120",
+        "cage_c": "parte cos 3θ del potenziale",
+        "cage_r12": "distanza dei due anelli dal centro",
+        "cage_phi": "potenziale",
+        "cage_lambda": "fattore della griglia da un anello all’altro",
+        "cage_k": "anelli fuori dall’involucro"
+      }
+    }
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "towershape": {
+      "at": {
+        "tower": "The Eiffel Tower stands wide at the foot and gets ever slimmer towards the top. Its edges are not straight: they curve inwards.",
+        "wind": "In 1885 Gustave Eiffel explained the shape by the wind. The wind presses on the whole tower, and everything that pressed higher up comes together at the foot.",
+        "page": "Here you bend the legs of a tower yourself. It is 10 m wide at the top and 107 m at the foot, like the real one, but its legs are still straight. Look for the shape that leaves the diagonals between them as little as possible to carry."
+      },
+      "view_tower": "A tower in the wind, cut at one height, with the wind's force as an arrow and the legs drawn on upwards",
+      "view_profile": "Left the tower's outline and the turned curve of the bending moment, right the share of the wind the legs carry",
+      "view_trick": "Two frames in the wind: one with upright legs, one with legs that aim at the wind's arrow",
+      "scene": {
+        "wind": "Wind {{force}} MN",
+        "meeting": "Meeting point",
+        "cut": "Cut {{level}} m",
+        "caption": "The thick arrow stands for all the wind above the cut. The dashed lines are the legs drawn on. The thicker the cross at the cut, the more the diagonals carry."
+      },
+      "chart": {
+        "tower": "Tower",
+        "moment": "Bending moment",
+        "share": "The legs' share",
+        "caption": "Left, the wind's bending moment is laid on its side and drawn as wide as the tower at the foot. Right, for every height, how much of the wind the lean of the legs carries."
+      },
+      "trick": {
+        "trellis": "Diagonals {{share}} %",
+        "caption": "Left, the legs are upright and the diagonals hold all the wind. Right, the legs drawn on meet on the wind's arrow, and the diagonals have nothing to do."
+      },
+      "play": {
+        "title": "Bend the tower",
+        "hint": "Change the curve and watch how much is left to the diagonals. Then move the cut.",
+        "straight": "Straight legs",
+        "drawn": "The wind's curve",
+        "shape": "Tower",
+        "shape_own": "Your own",
+        "shape_eiffel": "Eiffel Tower",
+        "level": "Height of the cut",
+        "level_hint": "Measured from the foot of the tower. All the wind above it counts.",
+        "bow": "Curve of the legs",
+        "bow_hint": "At 0 the legs are straight, above it they curve inwards, below it outwards.",
+        "top": "Width at the top",
+        "base": "Width at the foot",
+        "tip": "Above the top",
+        "tip_off": "nothing",
+        "tip_on": "rest of the curve",
+        "wind": "Wind",
+        "wind_even": "the same everywhere",
+        "wind_growing": "stronger at the top",
+        "mean": "Diagonals, whole tower",
+        "lean": "Legs at the cut",
+        "force": "Wind above the cut",
+        "trellis": "Diagonals at the cut",
+        "centre": "Wind acts, above the cut",
+        "apex": "Legs would meet, above the cut",
+        "never": "The legs are upright here.",
+        "leg": "Upright force in each leg",
+        "status": {
+          "upright": "At {{level}} m the legs stand almost upright. There the diagonals hold the wind.",
+          "free": "At {{level}} m the lean of the legs carries all the wind. The diagonals have nothing to do there.",
+          "less": "At {{level}} m the lean of the legs carries {{share}} % of the wind. The diagonals hold the other {{rest}} %.",
+          "more": "At {{level}} m the legs lean too much: they push back with {{share}} % of the wind's force. The diagonals hold back the {{rest}} % too much."
+        }
+      },
+      "model": {
+        "intro": "In this model the wind presses on the tower as on a closed wall. Cut the tower at some height and ask what the wind above the cut does there. It pushes the upper part sideways, and it tries to tip it over. How strongly it tips is called the bending moment: force times distance.",
+        "wind": "The force F adds up the wind's pressure over the whole width above the cut. In the moment M a piece counts the more, the higher it lies above the cut. That is why M grows faster and faster on the way down.",
+        "legs": "The two legs take up the tipping: one is pressed, the other pulled. If they lean, they also push sideways, against the wind. Whatever is still missing the diagonals between the legs have to hold.",
+        "trellis": "D is what is left to the diagonals if they cross exactly at the cut. It is zero when the legs drawn on meet at the height where the wind's force acts.",
+        "straight": "Straight legs, drawn on, meet far too high up. At a height of 60 m the wind acts 77 m above the cut, but the legs would meet only after 238 m. So they carry 33 % of the wind. Over the whole tower 68 % is left to the diagonals.",
+        "curve": "Only one shape meets the rule at every height: the exponential curve. With every metre down it widens by the same share, here to double the width every 79 m. The wind's bending moment is then the same curve, only at another scale. The wind acts 114 m above every cut, and the upright part of the force in each leg is the same at every height, 38.1 MN. One meganewton (MN) equals the weight of about 100 tonnes.",
+        "tip": "This curve has no end at the top. Cut it off and the wind on the rest is missing: then on average 38 % is left to the diagonals. With “rest of the curve” that missing wind presses on the top, and the sum comes out exactly. Without it a stronger curve of 3.8 helps, but 20 % remains.",
+        "real": "The real tower follows the wind well at the bottom and not at the top. If the wind is stronger at the top, the legs carry about 80 to 115 % of it over the lowest 109 m, depending on the cut. At 200 m it is only 20 %. Up there ten panels one above the other have the same slope, so the edge is straight.",
+        "truss": "How bars and diagonals share a load among them:"
+      },
+      "computed": {
+        "sums": "The page reckons from the top down: for every piece the wind on it is added to the force, and its force times distance to the moment. Your own tower has 60 such pieces, the real one its 29 panels. The wind's pressure is the one Eiffel reckoned with: 300 kg on every square metre, or 200 kg at the foot and 400 kg at the top.",
+        "own": "The shape of your own tower between its two widths. At b = 0 it is straight. At b = 2.37 it is, for 10 and 107 m, exactly the exponential curve, and at the foot the legs lean 10.7 times as much as at the top.",
+        "table": "The real tower is a table in the paper by Weidman and Pinelis: height and slope of the 29 panels, as given by the company that runs the tower. From the lowest to the highest point it is 270 m.",
+        "left_out": "Not in the model: the tower's weight, which presses on all the legs besides, the gaps in the lattice, the platforms, the arches and the gusts. Some of the wind blows through the lattice, so the forces here are too large. Eiffel treated the upper half and the part around the first platform as closed walls, the rest with surfaces counted several times. The tower here is also flat, with two legs instead of four."
+      },
+      "sweet": {
+        "answer": "Why does the Eiffel Tower curve inwards? Eiffel explained it by the wind, which bends the tower far more at the foot than at the top. The legs can carry this load by their lean if the tower widens downwards just as the bending moment grows: slowly at the top, faster and faster towards the foot.",
+        "aim": "Eiffel's trick is a rule for drawing. From the cut, draw the legs on straight upwards. If they meet on the line of the wind's force, they need no diagonals between them against the wind. That saves iron and offers the wind less surface.",
+        "real": "Lay the real tower's bending moment on its side and it fits quite well at the bottom: at a height of 60 m the tower is 56 m wide, the turned curve 50 m. At 200 m it is 16 and 4 m. At the very top no wind has pressed yet, so the curve starts at zero. The tower, though, ends in a platform and is 10 m wide there.",
+        "history": "Eiffel presented the rule in Paris on 30 March 1885, four years before the tower was finished. The tower did not come out of a formula: the engineers worked with drawings and experience. That the rule leads to the exponential curve was shown by Patrick Weidman and Iosif Pinelis in 2004. The two read the real tower differently from this page: they put a curve of its own through the upper and the lower half. At the top, they say, it roughly fits the rule; below, the tower was built wider for safety. This page measures the whole tower against one single wind.",
+        "arch": "An arch, too, gets its shape from the load it carries:"
+      },
+      "symbols": {
+        "F": "force of the wind above the cut",
+        "M": "bending moment of the wind at the cut",
+        "p": "pressure of the wind",
+        "f": "half the tower's width",
+        "x": "depth of the cut below the top",
+        "t": "depth of a piece above the cut",
+        "D": "force left to the diagonals, across the tower",
+        "slope": "lean of the legs: metres outwards on one metre down",
+        "A": "half the width at the top",
+        "gamma": "growth of the width on one metre, as a share",
+        "f0": "half the width at the top",
+        "f1": "half the width at the foot",
+        "b": "curve of the legs",
+        "H": "height of the tower"
+      }
+    },
+    "checks": {
+      "cases": {
+        "towershape": {
+          "scale": {
+            "title": "Bending moment at the foot: 4.078 · 10⁹ N·m",
+            "setting": "10 m wide at the top, 107 m at the foot, the wind's curve with the rest above the top, cut at the foot.",
+            "reads": "The bending moment at the cut.",
+            "why": "Checks the sum from the top down against the source's closed formula. It also says that tower and moment are the same curve."
+          },
+          "meeting": {
+            "title": "The wind acts 113.8 m above the cut",
+            "setting": "The same tower, cut at a height of 100 m.",
+            "reads": "The height above the cut at which the wind's force acts.",
+            "why": "Checks Eiffel's rule: the legs drawn on have to meet at this height too."
+          },
+          "fit": {
+            "title": "0.89 % wider with every metre",
+            "setting": "Your own tower with the wind's curve.",
+            "reads": "The growth γ of the width on one metre.",
+            "why": "Checks whether this page's curve comes close to the real tower. The source fits its curve to all the corners, the page only joins the two ends. That makes 1.5 %."
+          },
+          "panels": {
+            "title": "The real tower: 106.92 m wide at the foot",
+            "setting": "Eiffel Tower, cut at the foot.",
+            "reads": "The width at the cut.",
+            "why": "Checks the copied table: the width also follows from the height and slope of the 29 panels."
+          },
+          "straight": {
+            "title": "Straight legs carry 32.8 %",
+            "setting": "Straight legs, nothing above the top, cut at the foot.",
+            "reads": "The share of the wind that the lean of the legs carries.",
+            "why": "Checks the share on a shape that can be worked out by hand.",
+            "step": "The outline is a trapezium. Its centre lies 97.6 m above the foot, and that is where the wind acts. The legs would meet 297.6 m above the foot. One divided by the other gives 0.328."
+          },
+          "growing": {
+            "title": "Growing wind on straight legs: 42.2 MN",
+            "setting": "Straight legs, nothing above the top, wind stronger at the top, cut at the foot.",
+            "reads": "The force of the wind above the cut.",
+            "why": "Checks the wind that grows with height.",
+            "step": "The pressure falls evenly from 400 kg on a square metre at the top to 200 kg at the foot. Times the width, added up piece by piece from the top down, that gives 42.2 MN."
+          }
+        }
+      },
+      "symbols": {
+        "towershape_F": "force of the wind above the cut",
+        "towershape_M": "bending moment of the wind at the cut",
+        "towershape_p": "pressure of the wind",
+        "towershape_f": "half the tower's width",
+        "towershape_x": "depth of the cut below the top",
+        "towershape_slope": "lean of the legs: metres outwards on one metre down",
+        "towershape_gamma": "growth of the width on one metre, as a share",
+        "towershape_f0": "half the width at the top",
+        "towershape_f1": "half the width at the foot",
+        "towershape_H": "height of the tower",
+        "towershape_centre": "height above the cut at which the wind acts",
+        "towershape_hi": "height of panel i",
+        "towershape_alphai": "slope of panel i against the ground",
+        "towershape_g": "acceleration of gravity, 9.81"
+      }
+    }
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "footbridge": {
+      "at": {
+        "bridge": "A footbridge from above. It can swing sideways, and whoever walks across pushes it a little to the left or the right with every step. It is modelled on the Millennium Bridge in London: when great numbers of people crossed the new bridge on 10 June 2000, it swayed so much that it was closed two days later.",
+        "page": "Let more or fewer people walk across. Up to a certain number almost nothing happens. Let a few more join, and a sway grows that nobody intends."
+      },
+      "view_bridge": "The bridge from above with its people, bent sideways, and beside it a dial with everybody’s steps",
+      "view_chart": "Course over time: the number of people above, the sway of the bridge below",
+      "view_steady": "The sway that remains against the number of people for two dampings: naught up to the critical number, then quickly more",
+      "scene": {
+        "now": "{{n}} people, sway {{mm}} mm to each side",
+        "push": "pushing that way now",
+        "along": "with the sway",
+        "against": "against it"
+      },
+      "chart": {
+        "people": "people",
+        "sway": "sway (mm)",
+        "time": "time (min)",
+        "caption": "Above, the number of people, with the model’s critical number dashed where it fits in. Below, how far the bridge swings to each side.",
+        "remains": "sway that remains (mm)",
+        "remains_caption": "How far the bridge swings in the model in the end under a large crowd: with 0.75 % damping (solid) from 149 people on, with 1 % (dashed) only from 198."
+      },
+      "play": {
+        "title": "How many people does it carry calmly?",
+        "hint": "Set the number of people. A sway takes minutes to grow large; “+1 minute” runs one of them ahead. The test starts with 100 people on the bridge at rest and lets ten more on every minute, up to 200.",
+        "caption": "The bridge’s northern span from above, much shortened; the sway is drawn ten times too big. Dashed: how far it swings at present. On the dial every dot is a person; at the top is whoever pushes exactly along with the sway. The bar shows their mean and reaches the rim if all push at once.",
+        "people": "People on the bridge",
+        "people_hint": "All on the northern span, 81 m long.",
+        "test": "Test: 10 more every minute",
+        "minute": "+1 minute",
+        "others": "Other people",
+        "damping": "Damping",
+        "damping_hint": "As a percentage of the damping at which the bridge would no longer swing to and fro at all. In 2000, 0.6 to 0.8 % was measured.",
+        "spread": "Spread of the walking rhythms",
+        "spread_hint": "How far people’s rhythms scatter round the bridge’s (standard deviation).",
+        "sway": "Sway now, to each side",
+        "shake": "Greatest acceleration, in thousandths of gravity’s",
+        "together": "In step (100 %: all at once)",
+        "carried": "People such a sway takes along",
+        "least": "Sway builds up in the model from … people",
+        "steady": "Sway that remains, large crowd",
+        "arup": "Limit by the engineers’ formula",
+        "status": {
+          "quiet": "{{n}} people. Under a large crowd the sway grows by itself in this model only from {{least}} on. Chance nudges the bridge a little; not much comes of it.",
+          "calming": "{{n}} people, fewer than the {{least}} from which the sway grows by itself in this model. Under a large crowd it now dies away.",
+          "growing": "{{n}} people: from {{least}} on the sway grows by itself in this model. Under a large crowd a small one becomes 2.7 times as big every {{min}} minutes, and {{mm}} mm to each side remain in the end."
+        }
+      },
+      "sweet": {
+        "trick": "No heavy push is to blame but a sum that tips over. The damping takes a fixed share of its energy from any sway. At the same time the sway makes people push along with it a little, the more so the stronger it is. So the gain too is a fixed share, but it grows with the number of people. As long as the loss prevails, the bridge calms down. Once the gain prevails, the smallest chance nudge becomes a large sway.",
+        "cause": "Why do people push along? For a long time the answer was that they fall into step, and that is how this page’s model reckons too. More recent work disagrees. Whoever keeps his balance on swaying ground already pushes along on average, even if everybody walks to a rhythm of his own. Walking in step would then be a consequence and not the cause. The account of loss and gain stays the same in both cases.",
+        "cure": "Nobody wanted to limit the number of people, so the damping was raised; in the model, twice the damping carries twice as many. Dampers were designed for more than 20 % of critical damping. Some twenty months after it was closed, the bridge reopened. A tower can be calmed in this way too:"
+      },
+      "model": {
+        "intro": "What is computed is the bridge’s northern span as it was in 2000, by a model that Steven Strogatz and four colleagues published in 2005. It has two parts: a bridge that can swing, and people whose steps the sway can shift. The authors themselves call the second part much more tentative than the first.",
+        "bridge": "The bridge swings as one single mass: on the left inertia, damping and the force that brings it back, on the right the sum of all sideways pushes. If people walk at random, the pushes almost cancel.",
+        "numbers": "The northern span acts like 113 tonnes that swing 1.03 times a second, with 0.75 % of critical damping. Each person pushes to the left and to the right in turn with 30 N at most, the weight of about 3 kg.",
+        "walker": "Everybody has a rhythm of their own. The sway speeds up or slows down their step so that their push moves into time with the bridge, the more strongly the further it swings. People take no notice of each other; only the bridge connects them.",
+        "fitted": "Nobody has measured the value C = 16. The authors chose it so that their model fits a test on the bridge. That the critical number lies near the one observed therefore proves nothing.",
+        "critical": "More people than this critical number, and a large crowd sets the bridge swaying. With twice the damping the number is twice as large, and likewise if people’s rhythms scatter twice as far.",
+        "critical_numbers": "For the northern span that is 148; from 149 people on the sway grows. In a test on the bridge it happened at about 165. There people kept being added faster than the sway could follow; that, the authors write, makes the critical number appear too large.",
+        "balance": "The engineers at Arup managed without steps. They determined how hard a person pushes in time with the bridge: with some 300 N for every metre a second at which it moves. That acts like a damping with its sign reversed.",
+        "arup": "This many people, spread evenly over the span, just cancel the damping.",
+        "arup_numbers": "With the northern span’s numbers it is 73, half as many as in the model of the steps. The engineers call their approach conservative: in the tests the real number was higher.",
+        "seen": "Walking in step has hardly been seen. In the model, the bridge takes along nine in ten of 200 people in the end; on another bridge, in Japan, a fifth at most was estimated from video pictures. A paper of 2021 (Belykh and others) goes through the observations on almost 30 bridges and concludes: first the bridge sways, and only then, if at all, do people walk in time.",
+        "metronomes": "Clockworks that a movable support brings into one beat are shown by"
+      },
+      "computed": {
+        "loop": "The bridge and the people are computed forwards together, in steps of at most 0.04 seconds (Runge–Kutta, fourth order). Everybody’s rhythm and first step are drawn by lot, the rhythms from a bell curve round the bridge’s own.",
+        "steady": "The sway that remains in the end under a large crowd satisfies this equation. On the right stands how well people still drive the bridge when it already swings by A, compared with a tiny sway: the less well the further. With 160 people 31 mm remain, with 200 it is 66 mm.",
+        "growth": "A small sway becomes 2.7 times as big in the time 1/λ. Just above the critical number that takes long: 4.6 minutes with 160 people, 1.1 minutes with 200.",
+        "chance": "A crowd drawn by lot does not follow this exactly. In the test, this page’s first one stays below 7 mm up to 150 people and sways by 5 cm at the end, at 200; another does not get beyond 5 mm in the same time. It depends on who joins and when.",
+        "left_out": "Left out is that people walk with a wider stance and push harder on swaying ground; that would make the sway grow faster. Also left out is that they stop when it becomes too much. With very many people the model goes too far: with 300, 119 mm remain, while on the opening day about 70 mm at most was seen, on the central span and with far more people. Also missing are the bridge’s other ways of swinging, its other spans, and where on the bridge somebody walks."
+      },
+      "symbols": {
+        "X": "the bridge’s shift to the side",
+        "M": "mass with which the bridge swings",
+        "B": "the bridge’s damping",
+        "K": "the bridge’s stiffness",
+        "G": "greatest sideways push of one person",
+        "N": "number of people",
+        "Theta": "place in the step of the i-th person",
+        "Omegai": "the i-th person’s own rhythm",
+        "C": "how strongly the sway shifts a step, 16/(m·s)",
+        "A": "sway to each side",
+        "Psi": "place in the bridge’s swing",
+        "Nc": "critical number of people",
+        "zeta": "damping as a share of critical",
+        "P0": "share of the people per width of rhythm, at the bridge’s own",
+        "sigma": "scatter of the rhythms (standard deviation)",
+        "NL": "limit for evenly spread people",
+        "f": "the bridge’s swings a second",
+        "k": "a person’s push along with the bridge per speed of the bridge, 300 N·s/m",
+        "Omega0": "the bridge’s own beat, 6.47 rad/s",
+        "Asteady": "sway that remains, to each side",
+        "theta": "place in the step, summed over",
+        "lambda": "growth of a small sway",
+        "erfc": "area under the tail of the bell curve (complementary error function)"
+      }
+    },
+    "checks": {
+      "cases": {
+        "footbridge": {
+          "beat": {
+            "setting": "100 people, 0.75 % damping, rhythms with a scatter of 0.1 Hz.",
+            "title": "The bridge’s own beat",
+            "reads": "Stiffness over mass, and the square root of it: 6.47 rad/s is 1.03 swings a second.",
+            "why": "Checks the northern span’s mass and stiffness. A thousandth is allowed because the source gives three figures."
+          },
+          "critical": {
+            "setting": "149 people, 0.75 % damping, rhythms with a scatter of 0.1 Hz.",
+            "title": "The critical number: 148",
+            "reads": "Up to this many people the bridge stays calm under a large crowd.",
+            "why": "Checks the formula for the critical number against the value the authors themselves give. Half a per cent is allowed because they round it to a whole number; here it is 148.2."
+          },
+          "onset": {
+            "setting": "164 people, 0.75 % damping, rhythms with a scatter of 0.1 Hz.",
+            "title": "Sixteen too many: 200 seconds",
+            "reads": "This is how long it takes with 164 people until a small sway is 2.7 times as big.",
+            "why": "Checks how slowly the sway grows just above the critical number. 5 % is allowed: the source’s rule holds exactly at the critical number and is rounded; the page computes 206 seconds."
+          },
+          "steady": {
+            "setting": "200 people, 0.75 % damping, rhythms with a scatter of 0.1 Hz.",
+            "title": "What remains with 200 people: 66 mm",
+            "reads": "The sway that remains to each side, computed from the same equation in another way.",
+            "why": "Checks how far the bridge swings in the model in the end. A millionth is allowed; both ways add up a finite number of terms.",
+            "step": "The bell curve is put into the source’s equation. With cos²θ = (1 + cos 2θ)/2 and sin²θ = (1 − cos 2θ)/2 the integral becomes two Bessel functions, and s follows from N_c/N = 0.741."
+          },
+          "arup": {
+            "setting": "100 people, 0.75 % damping, rhythms with a scatter of 0.1 Hz.",
+            "title": "The engineers’ limit: 73",
+            "reads": "This many evenly spread people cancel the northern span’s damping.",
+            "why": "Checks the second, independent formula, which assumes nothing about steps.",
+            "step": "The formula and k = 300 N·s/m are in Dallard and others; the northern span’s mass, beat and damping come from the figures of Strogatz and others."
+          },
+          "swing": {
+            "setting": "160 people, 0.75 % damping, rhythms with a scatter of 0.1 Hz.",
+            "title": "A sway of 20 mm: about 80 milli-g",
+            "reads": "The greatest acceleration of a bridge that swings 20 mm to each side, in thousandths of gravity’s.",
+            "why": "Checks the conversion of sway into acceleration on the test’s greatest value before it was stopped. 10 % is allowed because the source rounds to 20 mm: 80 milli-g would be 18.7 mm."
+          }
+        }
+      },
+      "symbols": {
+        "footbridge_Omega0": "the bridge’s own beat, 6.47 rad/s",
+        "footbridge_K": "the bridge’s stiffness",
+        "footbridge_M": "mass with which the bridge swings",
+        "footbridge_Nc": "critical number of people",
+        "footbridge_zeta": "damping as a share of critical",
+        "footbridge_sigma": "scatter of the rhythms (standard deviation)",
+        "footbridge_G": "greatest sideways push of one person",
+        "footbridge_C": "how strongly the sway shifts a step, 16/(m·s)",
+        "footbridge_N": "number of people",
+        "footbridge_A": "sway to each side",
+        "footbridge_NL": "limit for evenly spread people",
+        "footbridge_f": "the bridge’s swings a second",
+        "footbridge_k": "a person’s push along with the bridge per speed of the bridge, 300 N·s/m",
+        "footbridge_T": "time in which the sway becomes 2.7 times as big",
+        "footbridge_s": "measure of the sway, (C·A/2σ)²",
+        "footbridge_I": "modified Bessel functions, summed as a series",
+        "footbridge_a": "greatest acceleration of the bridge"
+      }
+    }
+  }
+}

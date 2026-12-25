@@ -1,0 +1,199 @@
+{
+  "experiments": {
+    "racket": {
+      "at": {
+        "throw": "Ein Tennisschläger, ein Handy oder ein Buch wird drehend hochgeworfen und wieder aufgefangen. Um seine Länge gedreht oder flach wie ein Teller kommt er so herunter, wie er hinaufging.",
+        "over": "Wirbelt er aber über Kopf, um die Achse quer über seine Fläche, dann liegt beim Fangen fast immer die andere Seite oben, ohne dass die Hand ihn so gedreht hätte.",
+        "space": "In der Schwerelosigkeit, wo ihn niemand fängt, überschlägt er sich wieder und wieder: 1985 sah der Kosmonaut Wladimir Dschanibekow das an einer Flügelmutter, bei der Rettung der Raumstation Saljut 7."
+      },
+      "view_body": "Der geworfene Körper, wie er sich dreht",
+      "view_chart": "Die drei Winkelgeschwindigkeiten über der Zeit",
+      "view_trick": "Die Bahnen des Drehimpulses auf seiner Kugel, vom Körper aus gesehen",
+      "drawing": {
+        "momentum": "L: Drehimpuls (gestrichelt)",
+        "omega": "ω: Winkelgeschwindigkeit"
+      },
+      "play": {
+        "title": "Werfen und zusehen",
+        "hint": "Wählen Sie den Körper und die Achse, um die er wirbelt; bei jeder Änderung wird er neu geworfen. Der Punkt sitzt an einem Ende dieser Achse: Solange der Körper ruhig dreht, bleibt er auf der Seite, auf die der Drehimpuls zeigt; springt er auf die andere Seite, hat sich der Körper überschlagen.",
+        "shape": "Körper",
+        "shapes": {
+          "racket": "Schläger",
+          "phone": "Handy",
+          "book": "Buch",
+          "box": "Schachtel"
+        },
+        "axis": "Drehachse entlang",
+        "axes": {
+          "1": "Länge",
+          "2": "Breite",
+          "3": "Dicke"
+        },
+        "spin": "Drehzahl",
+        "spin_hint": "Wie viele Umdrehungen pro Sekunde der Wurf mitgibt. Schneller gedreht läuft alles schneller ab, sonst ändert sich nichts. Die Marke: 2 U/s wie auf dieser Seite.",
+        "turns_unit": "U/s",
+        "wobble": "Wackeln beim Wurf",
+        "wobble_hint": "Wie weit die Winkelgeschwindigkeit beim Wurf neben der Achse liegt, zur Länge hin geneigt (beim Drehen um die Länge zur Breite hin). Die Marken: 3° wie auf dieser Seite und 0.001°, ein fast perfekter Wurf.",
+        "length_m": "Länge der Schachtel",
+        "length_m_hint": "Die längste Kante; die Breite bleibt mindestens 0.5 cm kürzer. Die Marke: 20 cm.",
+        "width_m": "Breite der Schachtel",
+        "width_m_hint": "Die mittlere Kante, kürzer als die Länge und länger als die Dicke. Die Marke: 10 cm.",
+        "thickness_m": "Dicke der Schachtel",
+        "thickness_m_hint": "Die kürzeste Kante. Die Marke: 4 cm.",
+        "caption": "Der Körper von schräg vorn. Gestrichelt der Drehimpuls, der im Raum fest steht, farbig die Winkelgeschwindigkeit, die im Körper herumwandert; der Punkt am Ende der Wurfachse hat die Farbe ihrer Linie im Diagramm. Vorder- und Rückseite der Fläche sind verschieden gefärbt.",
+        "status": {
+          "steady": "Stabil: Die Achse eiert um den Drehimpuls, der {{tilt}}° neben ihr liegt, aber sie kippt nie.",
+          "waiting": "Noch dreht er ruhig, doch das Wackeln wächst: Nach {{first}} s überschlägt er sich.",
+          "over": "Überschläge bisher: {{n}}, der letzte nach {{last}} s. Alle {{between}} s kommt der nächste."
+        }
+      },
+      "figures": {
+        "i1": "I₁ um die Länge",
+        "i2": "I₂ um die Breite",
+        "i3": "I₃ um die Dicke",
+        "growth": "Wackeln wächst mit",
+        "swing": "Wackeln schwingt alle",
+        "first": "Erster Überschlag nach",
+        "between": "Danach alle",
+        "turns": "Umdrehungen dazwischen",
+        "catch": "Fläche nach einer Umdrehung",
+        "ideal": "Bestenfalls nach einer Umdrehung",
+        "tilt": "Drehimpuls neben der Achse",
+        "flips": "Überschläge bisher",
+        "none": "keiner",
+        "middle_only": "nur um die Breite",
+        "drift": "Energie, Rechenfehler"
+      },
+      "chart": {
+        "hint": "Die drei Winkelgeschwindigkeiten im Körper, die letzten sechs Sekunden. Bei jedem Überschlag geht die Drehung um die Wurfachse durch null und kehrt ihr Vorzeichen um.",
+        "w1": "ω₁ um die Länge",
+        "w2": "ω₂ um die Breite",
+        "w3": "ω₃ um die Dicke",
+        "omega": "Winkelgeschwindigkeit",
+        "time": "Zeit"
+      },
+      "trick": {
+        "caption": "Die Kugel des Drehimpulses, vom Schläger aus gesehen: dünn die Bahnen um die Achsen 1 und 3, farbig die Separatrix durch die Achse 2, dick der Wurf dieser Seite mit seinem Startpunkt; vorn durchgezogen, hinten gestrichelt."
+      },
+      "model": {
+        "intro": "Ein fester Körper hat drei Hauptachsen, um die er sich drehen kann, ohne zu eiern. Um jede ist er verschieden träge: am wenigsten um seine Länge, beim Schläger um den Griff (Achse 1), am meisten um die Achse durch seine Fläche (Achse 3), und dazwischen um die Achse quer über die Fläche (Achse 2).",
+        "moments": "Ein Quader ist um eine Achse entlang einer Kante so träge, wie es die beiden anderen Kanten sagen. Das Handy ist das iPhone 8 Plus von Wheatland und Kollegen, 202 g und 158.4 × 78.1 × 7.5 mm: 1.04, 4.23 und 5.25 · 10⁻⁴ kg·m², wie in ihrer Tabelle. Das Buch, 24 × 17 × 3 cm, und die Schachtel wiegen hier 1 kg; die Masse ändert an der Bewegung nichts. Der Schläger ist der Wilson T-2000 von Van Damme und Kollegen: 0.121, 1.638 und 1.748 · 10⁻² kg·m².",
+        "euler": "Die Eulerschen Gleichungen: Um den Schwerpunkt wirkt kein Drehmoment, und doch ändern sich die Winkelgeschwindigkeiten um die drei Achsen, denn jede wird von den beiden anderen angetrieben.",
+        "kept": "Zwei Grössen bleiben dabei erhalten, die Energie der Drehung und der Betrag des Drehimpulses; der Drehimpuls selbst steht fest im Raum.",
+        "axes": "Dreht der Körper fast nur um eine Achse, so schwingt ein kleines Wackeln um die anderen hin und her, wenn es die kleinste oder die grösste Achse ist. Um die mittlere Achse aber wächst es.",
+        "linear": "Um die mittlere Achse: Beide Klammern sind positiv, also wächst das Wackeln exponentiell, wie klein es anfangs auch ist.",
+        "linear_numbers": "Der Schläger dieser Seite, mit a = 12.54 und b = 0.063 nach Van Damme und Kollegen, mit 2 Umdrehungen pro Sekunde über Kopf geworfen: λ = 11.2 pro Sekunde, das Wackeln wird alle 0.21 s zehnmal so gross.",
+        "elliptic": "Ganz gelöst sind die Winkelgeschwindigkeiten Jacobis elliptische Funktionen; sie wiederholen sich nach der Periode T. So gilt es für einen Wurf auf der Seite des Griffs, L² < 2I₂E; auf der anderen Seite tauschen I₁ und I₃ die Rollen.",
+        "elliptic_numbers": "Der Wurf dieser Seite, 3° neben der Achse: k = 0.9985 und T = 1.54 s. Er beginnt, wo ω₂ am grössten ist; nach T/4 = 0.38 s geht ω₂ durch null, der Schläger überschlägt sich, und danach alle 0.77 s wieder.",
+        "turns": "Zwischen zwei Überschlägen läuft der Griff um den Winkel Δφ um den Drehimpuls (Mardešić und Kollegen). Je kleiner das Wackeln, desto kleiner c, doch Δφ wächst dabei nur mit dem Logarithmus von 1/c.",
+        "turns_numbers": "Beim Wurf dieser Seite liegen 1.51 Umdrehungen zwischen zwei Überschlägen. Nur 0.0001° neben der Achse geworfen sind es 5.2, und jedes zehnmal kleinere Wackeln bringt 0.83 Umdrehungen dazu: Ein fast perfekter Wurf dreht lange ruhig und überschlägt sich dann plötzlich, wie Dschanibekows Flügelmutter. Das Buch, ebenso geworfen: 8.2 Umdrehungen.",
+        "ideal": "Wie weit hat sich die Fläche gedreht, wenn der Griff einmal herum ist? Auf der Separatrix, von ε₀ bis π − ε₀, um π − 2ε₀ (Van Damme und Kollegen); ε₀ folgt aus ihrer Gleichung und ist umso kleiner, je grösser a·b ist.",
+        "ideal_numbers": "Für den Schläger sind es 166.8°, fast eine halbe Drehung, für das Handy 163.8°, für das Buch 154.2°. Der Wurf dieser Seite beginnt anders: Bei ihm hat sich die Fläche nach einer Umdrehung des Griffs um 153° gedreht."
+      },
+      "computed": {
+        "system": "Das ganze Modell ist ein System von acht Gleichungen erster Ordnung: die Eulerschen Gleichungen, die Drehung des Körpers im Raum als Quaternion q und der Winkel φ, um den der Griff um den Drehimpuls gelaufen ist.",
+        "system_reads": "ω ändert sich nach Euler, q dreht sich mit ω, und φ wächst so schnell, wie die Achse 1 um den Drehimpuls läuft (beim Drehen um die Länge die Achse 2).",
+        "solved": "Gelöst wird es mit dem klassischen Runge-Kutta-Verfahren in Schritten von einer Millisekunde, im Browser wie im Rechenkern; nach jedem Schritt wird q wieder auf die Länge 1 gebracht. Energie und Drehimpuls bleiben dabei erhalten: Nach 10 s und 13 Überschlägen weicht die Energie um weniger als 10⁻¹⁰ ab. Die linearisierten Gleichungen um eine Achse sind ein Eigenwertproblem: Ihre Eigenwerte ±λ oder ±iΩ entscheiden, ob ein Wackeln wächst oder schwingt.",
+        "left_out": "Weggelassen sind die Luft (Wheatland und Kollegen massen an einem geworfenen Handy, dass Drehimpuls und Energie im Flug um etwa 3 und 7 % abnehmen, vor allem durch die Luft), die Bahn des Schwerpunkts, die an der Drehung nichts ändert, und jede Verformung: Ein nachgiebiger Körper verliert Energie, bis er um seine trägste Achse dreht, wie der Satellit Explorer 1."
+      },
+      "sweet": {
+        "trick": "Vom Körper aus gesehen behält der Drehimpuls seine Länge, und mit der Energie bleibt eine zweite Grösse fest. Seine Spitze läuft also auf einer Kugel, und zwar auf einer Bahn, auf der auch die Energie stimmt. Um die Achsen 1 und 3 sind diese Bahnen kleine Ringe: Der Körper eiert, aber er kippt nicht. Durch die Achse 2 läuft die Separatrix, und jede Bahn, die nahe bei der Achse 2 beginnt, führt um den Körper herum auf die andere Seite, wo die Achse 2 in die Gegenrichtung zeigt. Das ist der Überschlag.",
+        "numbers": "Der Wurf dieser Seite (dick) beginnt 0.22° neben der Achse 2 und läuft auf der Seite des Griffs um die Kugel; alle 0.77 s ist er bei der anderen Achse 2."
+      },
+      "symbols": {
+        "I": "Hauptträgheitsmomente um Länge, Breite und Dicke",
+        "m": "Masse",
+        "lwd": "Länge, Breite und Dicke des Quaders",
+        "omega": "Winkelgeschwindigkeiten um die drei Achsen, im Körper gemessen",
+        "omega_dot": "ihre Änderung pro Sekunde",
+        "E": "Energie der Drehung",
+        "L": "Betrag des Drehimpulses",
+        "lambda": "Wachstumsrate des Wackelns",
+        "Omega": "Drehgeschwindigkeit des Wurfs, 2π mal die Umdrehungen pro Sekunde",
+        "t": "Zeit seit dem Wurf",
+        "T": "Periode der Winkelgeschwindigkeiten",
+        "K": "vollständiges elliptisches Integral erster Art",
+        "k": "elliptischer Modul, nahe bei 1, wenn das Wackeln klein ist",
+        "a_rate": "Frequenz der elliptischen Lösung",
+        "phi": "Winkel, um den die Achse 1 um den Drehimpuls läuft",
+        "psi": "Winkel, um den die Fläche um die Achse 1 gedreht ist",
+        "ab": "Formzahlen nach Van Damme und Kollegen",
+        "c": "Abstand von der Separatrix, klein bei kleinem Wackeln",
+        "dpsi": "Drehung der Fläche, während der Griff einmal herumläuft",
+        "eps": "Abstand vom genauen halben Dreh, am Anfang und am Ende",
+        "I_matrix": "Trägheitsmatrix in den Achsen des Körpers",
+        "q": "Quaternion: die Drehung vom Körper in den Raum"
+      }
+    },
+    "checks": {
+      "cases": {
+        "racket": {
+          "moments": {
+            "title": "Handy, mittleres Trägheitsmoment: 4.23 · 10⁻⁴ kg·m²",
+            "setting": "Das Handy, ein iPhone 8 Plus: 202 g, 158.4 × 78.1 × 7.5 mm, als Quader.",
+            "reads": "Wheatland und Kollegen: Ein Handy ist ungefähr ein Quader, um die mittlere Achse Ix = m·(h² + d²)/12; ihre Tabelle gibt für das iPhone 8 Plus 4.23 · 10⁻⁴ kg·m².",
+            "why": "Prüft die Trägheitsmomente, mit denen die Seite rechnet, gegen die Tabelle der Quelle. Von Hand: 0.202 kg · (0.1584² + 0.0075²) m² / 12 = 4.233 · 10⁻⁴ kg·m²; erlaubt ist die halbe letzte Stelle der Tabelle, 0.12 %."
+          },
+          "growth": {
+            "title": "Das Wackeln wächst: 11.16 pro Sekunde",
+            "setting": "Der Schläger, mit 2 Umdrehungen pro Sekunde über Kopf geworfen, nur 0.0001° neben der Achse.",
+            "reads": "Wheatland und Kollegen: Um die mittlere Achse wachsen kleine Störungen wie e^(λt), λ² = (Iz − Ix)(Ix − Iy)/(Iy·Iz)·ω₁², x die mittlere, y die kleinste und z die grösste Achse.",
+            "why": "Prüft die Zeitschleife der Seite gegen die lineare Näherung: ihre Rate aus ω₁ nach 0.4 und nach 0.8 s, ln(ω₁(0.8 s)/ω₁(0.4 s))/0.4 s. Von Hand: 4π · √((1.748 − 1.638)(1.638 − 0.121)/(0.121 · 1.748)) = 11.16 pro Sekunde. Die Schleife wächst wie cosh λt und nicht ganz wie e^(λt); zusammen mit dem Wackeln selbst macht das 3 · 10⁻⁵ aus, erlaubt sind 10⁻⁴."
+          },
+          "swing": {
+            "title": "Flach gedreht: Das Wackeln schwingt alle 0.506 s",
+            "setting": "Das Handy, flach um die Achse durch seine Fläche gedreht, 2 Umdrehungen pro Sekunde, 0.0001° daneben.",
+            "reads": "Wikipedia (Euler-Kreisel): Dreht der Kreisel vor allem um die 3-Achse, gilt für ein kleines Wackeln ω̈₁ + k·ω₁ = 0 mit k = (Θ₁ − Θ₃)/Θ₂ · (Θ₂ − Θ₃)/Θ₁ · ω₃²; ist k positiv, ergeben sich periodische Bewegungsformen.",
+            "why": "Prüft die ganze Periode, die die Seite für das flach gedrehte Handy zeigt, gegen die Schwingung des linearisierten Wackelns, 2π/√k = 0.506 s, in einem Schritt hergeleitet. Bei so kleinem Wackeln unterscheiden sich die beiden um 2 · 10⁻¹².",
+            "step": "Die Quelle gibt nur die Gleichung ω̈₁ + k·ω₁ = 0. Ihre Lösungen sind cos(√k·t) und sin(√k·t); sie wiederholen sich, wenn √k·t um 2π weitergeht, also nach T = 2π/√k."
+          },
+          "period": {
+            "title": "Periode des Wurfs: 1.539 s",
+            "setting": "Der Wurf dieser Seite: der Schläger über Kopf, 2 Umdrehungen pro Sekunde, 3° neben der Achse.",
+            "reads": "Wikipedia (Euler-Kreisel): Mit Θ₁ > Θ₂ > Θ₃ und L² < 2Θ₂E sind die Winkelgeschwindigkeiten Jacobis elliptische Funktionen mit der Frequenz a = √((Θ₂ − Θ₃)(2Θ₁E − L²)/(Θ₁Θ₂Θ₃)) und dem Modul k; sie sind periodisch mit T = 4K/a, K das vollständige elliptische Integral erster Art.",
+            "why": "Prüft die Zeitschleife der Seite: Zwischen ihrem ersten und ihrem dritten Überschlag liegt genau eine Periode. Von Hand: a = 11.16 pro Sekunde, k = 0.9985, K = 4.295 als Summe, 4K/a = 1.539 s. Die Überschläge der Schleife, im Millisekundenschritt linear verortet, liegen 1.5 · 10⁻⁹ daneben."
+          },
+          "turns": {
+            "title": "Fast perfekt geworfen: 8.17 Umdrehungen",
+            "setting": "Das Buch, über Kopf geworfen, 2 Umdrehungen pro Sekunde, nur 0.0001° neben der Achse.",
+            "reads": "Mardešić und Kollegen: Für die Flügelmutter, die nach sehr vielen Umdrehungen plötzlich kippt, ist mit a = Iy/Iz − 1, b = 1 − Iy/Ix und c = 2Iy·H/J² − 1 der Winkel des Griffs zwischen zwei Kipps Δφ = ∫ (1 − b·cos²ψ)/√((a + b·cos²ψ)(c + b·cos²ψ)) dψ von −π/2 bis π/2.",
+            "why": "Prüft die Umdrehungen zwischen zwei Überschlägen, die die Seite zeigt, gegen das Integral der Quelle, von Hand mit der Simpsonregel gerechnet: c = 7.6 · 10⁻¹³, Δφ/2π = 8.17. Die Näherung (1/√(ab))·[ln(4b/c) + 2 ln 2] derselben Quelle gäbe 8.42, denn a·b ist beim Buch nur 0.31."
+          },
+          "ideal": {
+            "title": "Bester Überschlag des Schlägers: 166.8°",
+            "setting": "Der Schläger dieser Seite, der Wilson T-2000.",
+            "reads": "Van Damme und Kollegen: Für den Wilson T-2000, 0.121, 1.638 und 1.748 · 10⁻² kg·m², dreht sich die Fläche auf der Separatrix während einer Umdrehung des Griffs um π − 2ε₀ = π(1 − 0.0732); ε₀ folgt ohne Näherung aus ihrer Gleichung 19.",
+            "why": "Prüft die beste Drehung der Fläche, die die Seite für den Schläger zeigt, gegen die Tabelle der Quelle: 180° · (1 − 0.0732) = 166.824°, die Seite 166.828°; erlaubt ist die halbe letzte Stelle der Tabelle, 5.4 · 10⁻⁵."
+          }
+        }
+      },
+      "symbols": {
+        "racket_Ix": "Trägheitsmoment um die mittlere Achse",
+        "racket_m": "Masse des Handys",
+        "racket_hd": "Höhe und Dicke des Handys",
+        "racket_lambda": "Wachstumsrate des Wackelns",
+        "racket_Ixyz": "Trägheitsmomente: x die mittlere, y die kleinste, z die grösste Achse",
+        "racket_omega1": "Drehung um die mittlere Achse",
+        "racket_epsy": "kleines Wackeln um eine andere Achse",
+        "racket_t": "Zeit",
+        "racket_k_linear": "Quadrat der Kreisfrequenz des Wackelns",
+        "racket_theta_spun": "Trägheitsmomente, Θ₃ um die Drehachse",
+        "racket_omega3": "Drehung um die Drehachse",
+        "racket_T_swing": "Periode des Wackelns",
+        "racket_T": "Periode der Winkelgeschwindigkeiten",
+        "racket_a_rate": "Frequenz der elliptischen Lösung",
+        "racket_kK": "elliptischer Modul und vollständiges elliptisches Integral erster Art",
+        "racket_theta": "Hauptträgheitsmomente, vom grössten zum kleinsten",
+        "racket_EL": "Energie der Drehung (J) und Betrag des Drehimpulses (kg·m²/s)",
+        "racket_dphi": "Winkel des Griffs um den Drehimpuls zwischen zwei Kipps",
+        "racket_psi": "Winkel der Fläche um den Griff",
+        "racket_Izyx": "Trägheitsmomente: z um den Griff, y quer über die Fläche, x durch die Fläche",
+        "racket_HJ": "Energie der Drehung und Betrag des Drehimpulses",
+        "racket_abc": "Formzahlen a, b und der Abstand c von der Separatrix",
+        "racket_dpsi": "Drehung der Fläche während einer Umdrehung des Griffs",
+        "racket_eps0": "Abstand vom genauen halben Dreh",
+        "racket_ab": "Formzahlen: a = I₂/I₁ − 1, b = 1 − I₂/I₃"
+      }
+    }
+  }
+}

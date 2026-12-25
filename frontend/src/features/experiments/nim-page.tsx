@@ -9,6 +9,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/nim";
 import { ExhibitFrame } from "./exhibit-frame";
 import { NimComputed, NimModel, NimTrick } from "./nim-sections";
 import { HeapsView, NAMES, SafeMap } from "./nim-views";
@@ -60,6 +61,7 @@ export function NimPage() {
   return (
     <ExhibitFrame
       exhibit="nim"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.nim.at.table")}</p>

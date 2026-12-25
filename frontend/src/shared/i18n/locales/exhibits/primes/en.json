@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "primes": {
+      "at": {
+        "table": "The table holds the numbers from 1 to 100. Take the 2 and strike out its multiples: 4, 6, 8 and so on, every second number. Then the 3 and every third. The 4 is gone already, so the 5 comes next: one always takes the next number still standing.",
+        "left": "What is left are the primes: the numbers from 2 on that can be divided only by 1 and by themselves. Further along they grow rarer. On the second card you put together a list of primes yourself, and the page always finds one that is missing from it.",
+        "history": "The procedure was described by Nicomachus of Gerasa in the early 2nd century. He credited it to Eratosthenes, who also measured the earth (exhibit “How big is the earth?”). Programs still sieve this way, long rows of numbers in pieces. Huge primes like those the exhibit “A secret agreed in public” needs are found differently: one tests single numbers."
+      },
+      "view_table": "Table of numbers, the struck ones coloured, the certain primes golden",
+      "view_list": "The number made of the product plus 1 as a bar, once for each prime on the list and for each one found",
+      "view_tiles": "31 squares three times, covered with twos, threes and fives; one stays free each time",
+      "play": {
+        "title": "The sieve",
+        "hint": "Click a number and all its multiples are struck out. Or let the sieve run in order.",
+        "next": "Take the next number",
+        "caption": "Golden: certainly prime. Coloured: struck out, one colour each for 2, 3, 5 and 7 and grey for the rest; strongest what went last. A long table goes on beside itself to the right.",
+        "status": {
+          "start": "Nothing is struck out yet.",
+          "struck": "Multiples of {{k}} struck out, new among them: {{count}}.",
+          "none": "Multiples of {{k}}: all of them had been struck out already.",
+          "beyond": "Even twice {{k}} is no longer on the table.",
+          "next": "Next: {{next}}.",
+          "done": "Done. What is left are exactly the primes up to {{highest}}: {{count}}."
+        },
+        "highest": "Numbers up to",
+        "columns": "Numbers per row",
+        "columns_hint": "With 6 per row, all primes from 5 on stand in only two columns.",
+        "pick": "Choose a number",
+        "strike": "Strike out multiples",
+        "left": "Left",
+        "left_note": "from 2, not struck out",
+        "sure": "Certainly prime",
+        "sure_note": "left and below {{below}}",
+        "sure_all": "all that are left",
+        "twins": "Twins",
+        "twins_note": "pairs of certain primes 2 apart",
+        "guess": "Estimated",
+        "guess_note": "primes up to {{highest}}, without sieving"
+      },
+      "list": {
+        "title": "One is always missing",
+        "hint": "Put together a list of primes. The page multiplies them all and adds 1.",
+        "choose": "Your list",
+        "prime": "{{number}} is itself a prime and is missing from the list.",
+        "split": "{{number}} = {{factors}}. Not on the list: {{found}}.",
+        "add": "Put {{p}} on the list",
+        "full": "With {{p}} the product would grow too large for this page. Euclid’s reasoning still holds.",
+        "caption": "At the top the sum. Blue bars: divided by a prime on the list, the result leaves 1 over, the piece at the far right. Golden bars: these primes divide it exactly.",
+        "back": "First list"
+      },
+      "sweet": {
+        "list": "Take any list of primes, as long as you like. Multiply them all and add 1. Divide the result by a number on the list, and 1 is always left over.",
+        "tiles_caption": "2 · 3 · 5 + 1 = 31. Twos, threes and fives fill 30 squares exactly; the last one stays free each time.",
+        "so": "So no prime on the list divides the result. But every number from 2 on is itself a prime or can be divided by one. That one is not on the list. Hence no list is complete: the primes never end.",
+        "not_always": "The result itself need not be a prime. 2 · 3 · 5 · 7 · 11 · 13 + 1 makes 30,031, and that is 59 · 509. The new ones are then 59 and 509.",
+        "euclid": "This is how Euclid argued around 300 BC (Elements, book IX, proposition 20). He showed it with three primes, but any number is meant. The largest known prime is 2 to the power of 136,279,841, minus 1. It has 41,024,320 digits and was found in October 2024 (as of December 2026). Above it, too, there are infinitely many more."
+      },
+      "model": {
+        "intro": "A number that splits into two smaller factors is a multiple of both and is therefore struck out. A prime is no multiple of any other number from 2 on and stays. The 1 does not count as a prime.",
+        "root": "Split n into two factors, and the smaller is at most the square root of n. Whoever has sieved with all primes up to the root of N is therefore done.",
+        "root_numbers": "Up to 100, the numbers 2, 3, 5 and 7 are enough. In turn they strike 49, 16, 6 and 3 numbers, and 25 are left. The 11 finds nothing more: each of its multiples up to 100 was struck out by a smaller number before. Up to 1000 eleven primes will do, the last being 31.",
+        "six": "With six numbers per row, stripes appear. Columns 2, 4 and 6 hold multiples of 2, column 3 multiples of 3. From 5 on, only the first and the fifth column are left for primes.",
+        "twins": "Two primes 2 apart are called twins, 17 and 19 for instance. From 5 and 7 on they always stand on either side of a multiple of 6. Up to 100 there are 8 such pairs, up to 1000 there are 35. Whether the twins never end either, nobody knows (as of December 2026).",
+        "product": "This is the number from the trick, the product plus 1. Divided by any prime on the list it leaves the remainder 1.",
+        "mullin": "Start with the 2 alone and always add the smallest prime found, and the sequence 2, 3, 7, 43, 13, 53, 5, 6,221,671 comes out. It goes on for ever. Whether every prime turns up in it some time is an open question.",
+        "density": "Around x, on average about one number in ln x is a prime. Added up from 0 to x, this gives li(x). The formula x / ln x is simpler; at 100 it is even closer, from 1000 on it is less accurate.",
+        "thin": "Up to 100 every fourth number is a prime, up to a billion still about every twentieth. One digit more, and the average gap in the neighbourhood grows by about 2.3, since ln 10 ≈ 2.3. That the ratio of count and formula tends to 1 was proved in 1896 by Hadamard and de la Vallée Poussin, each on his own."
+      },
+      "table": {
+        "x": "up to",
+        "count": "primes",
+        "every": "one in",
+        "caption": "Counted and estimated. Up to a million the page counts for itself; the number for a billion is published (OEIS A006880)."
+      },
+      "computed": {
+        "system": "The table is a list from 1 to N. Take a number k, and the page goes on in steps of k and notes at every number still standing that k has struck it out. Nothing is ever divided.",
+        "multiples": "These numbers go with k, as far as they still stand. They begin at twice k; k itself stays.",
+        "sure": "A number turns golden once it is certain. If it still stands and is smaller than the square of the next number, a smaller factor would have struck it out long ago.",
+        "series": "This is how the page works out li(x). The terms soon grow tiny; it takes 199 of them.",
+        "factors": "The number made from the product is taken apart by trial: first the 2, then every odd number up to the root. That is why the list ends before the product reaches a trillion. For numbers with hundreds of digits this way would be far too long.",
+        "left_out": "Left out: sieving in pieces, the tests for single large numbers, the longest gaps between primes, and Ulam’s spiral, in which they crowd along slanting lines."
+      },
+      "symbols": {
+        "n": "a number on the table that is not a prime",
+        "ab": "its two factors, a the smaller",
+        "N": "the last number on the table",
+        "p": "a prime from 5 on",
+        "m": "number of a multiple of 6: 1, 2, 3 …",
+        "pi": "the primes on the list, i from 1 to n",
+        "q": "their product plus 1",
+        "mod": "remainder of the division",
+        "count": "number of primes up to x",
+        "ln": "natural logarithm",
+        "li": "integral of 1/ln t from 0 to x",
+        "k": "the number one takes",
+        "V": "its multiples on the table, without k itself",
+        "gamma": "Euler’s constant, 0.5772",
+        "j": "number of the term"
+      }
+    },
+    "checks": {
+      "cases": {
+        "primes": {
+          "hundred": {
+            "title": "Up to 100: 25 primes",
+            "setting": "Numbers up to 100, sieved with 2, 3, 5 and 7.",
+            "reads": "Below 100 there are 25 primes (OEIS A006880). The sieve may stop once the square of the next number exceeds 100: 11 · 11 = 121.",
+            "why": "Checks whether exactly the primes are left after four rounds."
+          },
+          "thousand": {
+            "title": "Up to 1000: 168 primes",
+            "setting": "Numbers up to 1000, sieved with the eleven primes up to 31.",
+            "reads": "Below 1000 there are 168 primes (OEIS A006880).",
+            "why": "Checks the page’s largest table, with eleven rounds instead of four."
+          },
+          "twins": {
+            "title": "Up to 1000: 35 pairs of twins",
+            "setting": "Numbers up to 1000, six per row, fully sieved.",
+            "reads": "Below 1000 there are 35 pairs of primes 2 apart (OEIS A007508).",
+            "why": "Checks whether the right numbers are left, not just the right count."
+          },
+          "integral": {
+            "title": "Estimated, not counted",
+            "setting": "Numbers up to 1000, not yet sieved.",
+            "reads": "At 1000, li(x) lies 10 above the 168 primes counted, to the nearest whole number (Wikipedia).",
+            "why": "Checks the tile “Estimated”. The table’s rounding is allowed, that is one half."
+          },
+          "euclid": {
+            "title": "59 was missing from the list",
+            "setting": "List 2, 3, 5, 7, 11, 13.",
+            "reads": "2 · 3 · 5 · 7 · 11 · 13 + 1 = 30,031 = 59 · 509 (Wikipedia). The smaller of the two is 59.",
+            "why": "Checks the case in which the result itself is not a prime."
+          },
+          "mullin": {
+            "title": "From 2 to 6,221,671",
+            "setting": "List 2, 3, 7, 43, 13, 53, 5.",
+            "reads": "Starting from 2 and always adding the smallest prime found, the eighth is 6,221,671 (OEIS A000945).",
+            "why": "Checks the whole chain: a mistake on the way leads to other numbers."
+          }
+        }
+      },
+      "symbols": {
+        "primes_count": "number of primes up to x",
+        "primes_twins": "number of pairs of primes 2 apart up to x",
+        "primes_li": "integral of 1/ln t from 0 to x",
+        "primes_q": "product of the list plus 1"
+      }
+    }
+  }
+}

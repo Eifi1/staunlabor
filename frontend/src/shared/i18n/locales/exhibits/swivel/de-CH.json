@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "swivel": {
+      "front_view": "Die Person auf dem Stuhl von vorn, das Rad an seiner Achse haltend; die Ansicht dreht sich mit dem Stuhl",
+      "top_view": "Der Stuhl von oben, mit der Person und dem Rad; die Marken am Boden stehen still",
+      "at": {
+        "sit": "Ein Stuhl dreht sich frei auf seiner Säule. Man setzt sich darauf und hält ein Velorad an zwei Griffen an den Enden seiner Achse; jemand dreht das Rad von Hand an, die Achse senkrecht.",
+        "tilt": "Kippt man die Achse zur Seite, beginnt sich der Stuhl zu drehen. Steht das Rad auf dem Kopf, dreht er sich noch schneller; bringt man das Rad zurück, bleibt der Stuhl wieder stehen – fast."
+      },
+      "play": {
+        "title": "Auf dem Drehstuhl",
+        "hint": "Fassen Sie den oberen Griff der Achse und kippen Sie ihn, oder drehen Sie das Rad mit dem Knopf um. Der Stuhl dreht sich, sobald der Drall des Rads nicht mehr nach oben zeigt.",
+        "turn_over": "Umdrehen",
+        "tilt": "Neigung der Achse",
+        "tilt_hint": "Wohin die Hände die Achse drehen, von senkrecht (0°) bis auf den Kopf (180°); höchstens eine halbe Umdrehung pro Sekunde.",
+        "reach": "Rad vor dem Körper",
+        "reach_hint": "Von der Säule bis zur Nabe: nah an der Brust oder mit gestreckten Armen. Ziehen Sie das Rad heran, während sich der Stuhl dreht, dreht er sich schneller.",
+        "spin": "Drehzahl des Rads",
+        "spin_hint": "Umdrehungen pro Sekunde, eingestellt vor dem Hinsetzen: Eine neue Drehzahl beginnt wieder in Ruhe.",
+        "caption": "Links von vorn, die Ansicht dreht sich mit dem Stuhl; rechts von oben, der Boden steht still. Der farbige Punkt ist das Ende einer Speiche.",
+        "verdict": "Umgedreht dreht sich der Stuhl mit {{flip}} Umdrehungen pro Sekunde, so wie sich das Rad am Anfang drehte – gut doppelt so schnell wie mit waagrechter Achse ({{level}})."
+      },
+      "figures": {
+        "turn": "Drehung des Stuhls",
+        "per_s": "pro s",
+        "tilt": "Neigung",
+        "torque": "Drehmoment in den Händen",
+        "push": "Drehmoment auf den Stuhl",
+        "chair_share": "Drehimpuls des Stuhls",
+        "wheel_up": "Drehimpuls des Rads nach oben",
+        "wheel_inertia": "Trägheitsmoment des Rads",
+        "wheel_momentum": "Drehimpuls des Rads",
+        "chair_inertia": "Trägheitsmoment des Stuhls",
+        "stops": "Umgedreht, steht nach"
+      },
+      "chart": {
+        "hint": "Die Drehung des Stuhls gegen die Neigung, aus der Ruhe und ohne Reibung, für den oben eingestellten Platz des Rads; die Linie zeigt die Neigung jetzt.",
+        "turn": "Drehung des Stuhls",
+        "tilt": "Neigung",
+        "now": "jetzt",
+        "time": "Zeit"
+      },
+      "change": {
+        "title": "Das Exponat verändern",
+        "hint": "Die Werte des Exponats sind nicht veröffentlicht; angenommen sind ein 28-Zoll-Rad mit beschwerter Felge und eine sitzende Person von etwa 70 kg. Jede Änderung beginnt wieder in Ruhe.",
+        "rim": "Masse der Felge",
+        "rim_hint": "Die Felge mit dem Reifen, als dünner Ring; Speichen und Nabe sind weggelassen.",
+        "seated": "Stuhl und sitzende Person",
+        "seated_hint": "Ihr Trägheitsmoment um die Säule, ohne die Arme. Angenommen: Eine Messung an einer sitzenden Person um die Senkrechte haben wir nicht gefunden.",
+        "friction": "Lagerreibung",
+        "friction_hint": "Ein gleichmässiges Moment gegen die Drehung des Stuhls, angenommen; es dreht den Stuhl nie zurück."
+      },
+      "model": {
+        "intro": "Das Lager des Stuhls hält die Säule gegen jeden Stoss fest, nur nicht gegen das Drehen. Um die Senkrechte wirkt von aussen allein seine kleine Reibung – darum bleibt der Drehimpuls um die Senkrechte, wie er war.",
+        "kept": "Der Drehimpuls um die Senkrechte hat zwei Teile: die Drehung des Stuhls mit allem, was darauf ist, und den Teil des Dralls des Rads, der nach oben zeigt. Was der eine verliert, gewinnt der andere.",
+        "wheel": "Der Drehimpuls des Rads liegt in seiner Achse: Die Felge, ein dünner Ring, hat um sie das Trägheitsmoment m·r². Ihr Lager gilt als reibungsfrei, die Drehung um die Achse bleibt also; die Hände drehen nur ihre Richtung.",
+        "chair": "Was sich mit dem Stuhl dreht: der Stuhl mit der sitzenden Person (angenommen), jeder Arm als Stab von der Schulter zur Nabe, das vorn mitgetragene Rad und die eigene Drehung des gekippten Rads um die Senkrechte, die nicht in seiner Achse liegt: die Hälfte von m·r², umso mehr, je stärker es gekippt ist.",
+        "turn": "Aus der Ruhe mit senkrechter Achse dreht sich der Stuhl allein nach der Neigung: senkrecht gar nicht, waagrecht etwas weniger als halb so schnell wie am schnellsten, und am schnellsten auf dem Kopf, wenn er den doppelten Drehimpuls des Rads hat.",
+        "hands": "Wer die Achse kippt, dreht die Richtung des Dralls, und dafür braucht es ein Drehmoment aus den Händen. Sein senkrechter Teil ist der Schub, den der Stuhl zurückbekommt: zu Beginn des Kippens keiner, bei waagrechter Achse der ganze.",
+        "left_out": "Weggelassen: Speichen und Nabe, das Lager des Rads, die Bewegung der Arme beim Kippen, der Abstand der Griffe von der Nabe, die Luft. Solange der Stuhl das gekippte Rad im Kreis trägt, spüren die Hände zusätzlich ein Drehmoment quer dazu; die Anzeige lässt es weg."
+      },
+      "symbols": {
+        "Lz": "der Drehimpuls um die Senkrechte",
+        "Ic": "das Trägheitsmoment dessen, was sich mit dem Stuhl dreht",
+        "Omega": "die Drehung des Stuhls",
+        "Iw": "das Trägheitsmoment des Rads um seine Achse",
+        "omega": "die Drehung des Rads",
+        "theta": "die Neigung der Achse gegen die Senkrechte",
+        "m": "die Masse der Felge",
+        "r": "der Radius der Felge",
+        "n": "die Umdrehungen des Rads pro Sekunde",
+        "I0": "Stuhl und sitzende Person ohne die Arme",
+        "ma": "die Masse eines Arms",
+        "s": "wie weit jede Schulter seitlich der Säule ist",
+        "d": "wie weit die Nabe vor der Säule ist",
+        "tau": "das Drehmoment, das die Achse dreht",
+        "theta_dot": "wie schnell die Achse gekippt wird",
+        "tau_z": "sein senkrechter Teil, der Schub auf den Stuhl",
+        "Omega_flip": "die Drehung des Stuhls mit umgedrehtem Rad",
+        "h": "der Anteil des Stuhls am Drehimpuls, sein Trägheitsmoment mal seine Drehung",
+        "tau_f": "das Reibmoment des Lagers",
+        "dt": "die Zeit eines Bilds"
+      },
+      "sweet": {
+        "flip": "Auf dem Kopf zeigt der Drall des Rads nach unten: Der Stuhl muss das Doppelte dessen aufbringen, was nach oben zeigte. In diesem Aufbau dreht er sich mit {{flip}} Umdrehungen pro Sekunde, waagrecht gekippt mit {{level}} – umgedreht also {{ratio}}-mal so schnell. Etwas mehr als doppelt, weil sich bei waagrechter Achse auch der eigene Durchmesser des Rads mit dem Stuhl dreht.",
+        "formula": "Aus der Ruhe umgedreht: der doppelte Drehimpuls des Rads, verteilt auf alles, was sich mit dem Stuhl dreht.",
+        "hands": "Umsonst ist die Drehung nicht. Wer das Rad in einer Sekunde umdreht, braucht {{torque}} N·m in den Händen, und der drehende Stuhl hat {{energy}} J Energie. Sie kann nur aus den Muskeln der Person kommen, denn das Rad dreht sich so schnell wie zuvor.",
+        "replay_free": "Die Grafik: nach einer Sekunde umgedreht, zehn Sekunden gehalten, zurückgedreht. Ohne Reibung im Lager behält der Stuhl seine Drehung, solange das Rad umgedreht ist, und bleibt genau dann stehen, wenn das Rad wieder senkrecht steht.",
+        "replay": "Die Grafik: nach einer Sekunde umgedreht, zehn Sekunden gehalten, zurückgedreht. Das Lager hat dem Stuhl inzwischen etwas Drehimpuls genommen, darum bleibt er beim Zurückdrehen nicht stehen: Er dreht sich mit {{back}} Umdrehungen pro Sekunde rückwärts, bis ihn die Reibung anhält. Umgedreht und gehalten stünde er nach {{stops}} s still."
+      },
+      "computed": {
+        "system": "Für die Drehung gibt es keine Differenzialgleichung zu lösen: Was erhalten bleibt, gibt die Drehung des Stuhls bei jeder Neigung direkt. Nur die Reibung des Lagers wirkt mit der Zeit, und ein gleichmässiges Moment nimmt dem Anteil des Stuhls jede Sekunde gleich viel, bis er null ist – das ist exakt. Die Seite rechnet einen Schritt pro Bild, eine Sechzigstelsekunde:",
+        "step": "Der Anteil des Stuhls am Drehimpuls, was das Lager davon lässt, der Drehimpuls nach dem Schritt und die Drehung des Stuhls.",
+        "hands": "Die Hände drehen die Achse zur gewünschten Neigung, höchstens eine halbe Umdrehung pro Sekunde: In einer Sekunde ist das Rad umgedreht, und das Drehmoment in den Händen ist das Kreiselmoment dieser Rate.",
+        "check": "Derselbe Schritt läuft in Python (im Rechenkern) und im Browser; beide müssen dieselben Zahlen liefern, und die Prüfungen unten rechnen die Schleife des Rechenkerns im Schritt der Seite."
+      }
+    },
+    "checks": {
+      "cases": {
+        "swivel": {
+          "wheel": {
+            "title": "Der Drehimpuls des Rads",
+            "setting": "Das Rad der Seite: 2 kg Felge auf 33 cm, drei Umdrehungen pro Sekunde.",
+            "reads": "Die Felge, ein dünner Ring, hat m·r² um ihre Achse; mal die Drehung ist das der Drehimpuls in der Achse.",
+            "why": "Prüft die Zahl, auf der alles andere steht: 4.11 kg·m²/s."
+          },
+          "flip": {
+            "title": "Umgedreht: das Doppelte des Rads",
+            "setting": "Aus der Ruhe, das Rad senkrecht, in einer Sekunde umgedreht; keine Reibung im Lager.",
+            "reads": "Senkrecht hält das Rad den ganzen Drehimpuls; auf dem Kopf zeigt sein eigener in die Gegenrichtung, also übernimmt der Stuhl das Doppelte des Rads.",
+            "why": "Prüft die Schleife der Seite gegen das Lehrbuchergebnis: 2.58 rad/s, 0.41 Umdrehungen pro Sekunde. Das Trägheitsmoment des Stuhls wird hier summiert, die Arme mit dem Satz von Steiner.",
+            "step": "Die erste Quelle gibt das Doppelte; die zweite, dass eine Summe erhalten bleibt, wo kein Drehmoment wirkt – hier um die Senkrechte, weil das Lager den Stuhl nicht drehen kann; die dritte den Stab um seine Mitte, an die Säule verschoben; die vierte den Ring."
+          },
+          "level": {
+            "title": "Waagrecht gekippt",
+            "setting": "Aus der Ruhe, die Achse in einer halben Sekunde waagrecht gekippt; keine Reibung.",
+            "reads": "Waagrecht zeigt nichts vom Drall nach oben: Der Stuhl hat ihn ganz. Das waagrechte Rad dreht sich mit dem Stuhl auch um seinen eigenen Durchmesser, ½·m·r².",
+            "why": "Prüft die Drehung des Stuhls bei waagrechter Achse, 1.25 rad/s: etwas weniger als die Hälfte der Drehung nach dem Umdrehen, wie die Seite sagt.",
+            "step": "Keine Quelle behandelt die halbe Neigung; der erhaltene senkrechte Teil (die ersten zwei Quellen) und der Ring um einen Durchmesser (die dritte) ergeben sie."
+          },
+          "push": {
+            "title": "Der Schub bei waagrechter Achse",
+            "setting": "In einer Sekunde umgedreht, ohne Reibung: die Achse mit einer halben Umdrehung pro Sekunde gedreht.",
+            "reads": "Die Richtung des Dralls mit θ̇ zu drehen braucht τ = θ̇·L; bei waagrechter Achse wirkt es ganz um die Senkrechte, und der Stuhl bekommt es.",
+            "why": "Prüft den Schub, den die Schleife dem Stuhl bei waagrechter Achse gibt: 12.9 N·m.",
+            "step": "Tatums τ = Ω × L gilt für einen Kreisel, der um die Senkrechte gedreht wird; hier wird die Achse quer dazu gedreht, Ω ⊥ L, also τ = θ̇·L, und bei waagrechter Achse zeigt es nach oben."
+          },
+          "bearing": {
+            "title": "Was das Lager nimmt",
+            "setting": "In einer Sekunde umgedreht und gehalten, 0.1 N·m Reibung im Lager.",
+            "reads": "Das Moment des Lagers nimmt jede Sekunde gleich viel Drehimpuls: Zehn Sekunden nach Beginn des Umdrehens hat der Stuhl den doppelten Drehimpuls des Rads, weniger zehn Sekunden Reibmoment.",
+            "why": "Prüft das langsame Nachlassen der Drehung auf der Seite: 2.27 rad/s nach zehn Sekunden, von 2.58.",
+            "step": "Die erste Quelle gibt dL/dt = Στ; die Reibung des Lagers ist das einzige Drehmoment um die Senkrechte, und sie wirkt vom ersten Schritt des Umdrehens an, wenn sich der Stuhl zu drehen beginnt."
+          }
+        }
+      },
+      "symbols": {
+        "swivel_L": "der Drehimpuls des Rads in seiner Achse",
+        "swivel_I": "das Trägheitsmoment der Felge um ihre Achse",
+        "swivel_omega": "die Drehung des Rads",
+        "swivel_m": "die Masse der Felge",
+        "swivel_r": "der Radius der Felge",
+        "swivel_n": "die Umdrehungen des Rads pro Sekunde",
+        "swivel_Omega": "die Drehung des Stuhls",
+        "swivel_Ic": "was sich mit dem Stuhl dreht, bei senkrechter Achse",
+        "swivel_I0": "Stuhl und sitzende Person ohne die Arme",
+        "swivel_ma": "die Masse eines Arms",
+        "swivel_l": "die Länge eines Arms, von der Schulter zur Nabe",
+        "swivel_s": "wie weit jede Schulter seitlich der Säule ist",
+        "swivel_d": "wie weit die Nabe vor der Säule ist",
+        "swivel_tau": "der Schub auf den Stuhl",
+        "swivel_theta_dot": "wie schnell die Achse gedreht wird",
+        "swivel_tauf": "das Reibmoment des Lagers",
+        "swivel_t": "die Zeit seit Beginn des Umdrehens"
+      }
+    }
+  }
+}

@@ -11,7 +11,7 @@ theory foretold them. Lutein's is not fitted: it follows from the straight chain
 beta-carotene's rings.
 
 There is no time loop: the page draws the browser port (``simulate/dyecolour.ts``), held to this
-engine by ``engine-cases.json``; what is measured here is the engine's :func:`figures`. The
+engine by ``simulate/cases``; what is measured here is the engine's :func:`figures`. The
 expected values are the sources' numbers and formulas worked by hand, never the engine's own.
 """
 

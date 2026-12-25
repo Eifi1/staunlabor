@@ -1,0 +1,189 @@
+{
+  "experiments": {
+    "silo": {
+      "at": {
+        "silos": "Deux silos de même taille se dressent côte à côte. L’un reçoit du blé, l’autre de l’eau, à la même hauteur. Les surfaces colorées montrent avec quelle force le contenu appuie sur la paroi et sur le fond.",
+        "play": "Remplissez les deux, élargissez le silo ou rendez la paroi plus lisse, et comparez ce qui arrive en bas."
+      },
+      "view_scene": "Un silo de blé et un silo d’eau en coupe, avec la pression sur la paroi et le fond",
+      "view_chart": "Pression sur le fond selon la hauteur de remplissage",
+      "view_layers": "Trois couches de blé et ce que la paroi en retient",
+      "view_box": "Mesures de Janssen de 1895 : charge sur le fond selon le blé versé",
+      "scene": {
+        "wheat": "Blé, {{height}} m",
+        "water": "Eau, {{height}} m",
+        "floor": "Pression au fond : {{kpa}} kPa",
+        "side": "Au pied de la paroi : {{kpa}} kPa",
+        "carry": "Fond {{floor}} t, paroi {{wall}} t"
+      },
+      "play": {
+        "title": "Du blé à côté de l’eau",
+        "hint": "Remplissez d’abord les deux silos. Changez ensuite la hauteur : au pied du blé, presque rien ne bouge.",
+        "fill": "Remplir",
+        "skip": "À la fin",
+        "smooth": "Sans frottement",
+        "cell": "La caisse de Janssen",
+        "large": "Grand silo",
+        "caption": "Surfaces colorées : force avec laquelle le contenu appuie vers l’extérieur sur la paroi et vers le bas sur le fond, à la même échelle pour les deux. La largeur des silos n’est pas à l’échelle de la hauteur.",
+        "height": "Hauteur de remplissage",
+        "height_hint": "Hauteur du blé et de l’eau. Vers 1895, les plus grandes cellules de silo atteignaient 25 m.",
+        "diameter": "Largeur du silo",
+        "diameter_hint": "Dans un silo large, il y a moins de paroi pour aider à porter, par rapport au grain.",
+        "friction": "Frottement sur la paroi",
+        "friction_hint": "0,3 : la paroi peut retenir le blé avec 30 % de la force avec laquelle il appuie sur elle. Sur une planche de bois, Janssen a mesuré de 0,302 à 0,346.",
+        "side": "Pression latérale",
+        "side_hint": "Quelle part de la pression vers le bas agit aussi sur le côté. Pour l’eau, toute, soit 1 ; pour le blé, Janssen comptait environ 0,7.",
+        "share_tile": "Blé porté par le fond",
+        "ninety_tile": "90 % de la pression maximale en bas dès",
+        "never": "la pression croît toujours",
+        "rim_tile": "Charge par mètre de pourtour de paroi",
+        "burst_tile": "Paroi d’acier contre l’éclatement",
+        "buckle_tile": "Paroi d’acier contre le flambage",
+        "water_tile": "Contre l’éclatement, rempli d’eau",
+        "status": {
+          "filling": "Le blé et l’eau se déversent.",
+          "empty": "Les deux silos sont vides.",
+          "smooth": "Sans frottement, la paroi ne retient rien. Les {{grain}} t de blé reposent toutes sur le fond.",
+          "holds": "Sur {{grain}} t de blé, le fond porte {{floor}} t, soit {{share}} %. La paroi retient le reste. À la même hauteur, l’eau appuie au pied de la paroi {{times}} fois plus fort."
+        }
+      },
+      "chart": {
+        "up": "Pression sur le fond (kPa)",
+        "along": "Hauteur de remplissage (m)",
+        "water": "Eau",
+        "wheat": "Blé",
+        "caption": "Avec l’eau, la pression croît toujours, même au-delà du bord de l’image. Avec le blé, elle s’approche de la limite en tirets. Point : votre silo."
+      },
+      "layers": {
+        "wall": "plein : retenu par la paroi",
+        "down": "vide : passe vers le bas",
+        "depth": "À {{depth}} m",
+        "caption": "Trois couches de blé de même poids dans le silo du début, large de 4 m. La barre est le poids de la couche, la partie pleine ce que retient la paroi."
+      },
+      "box": {
+        "up": "Charge sur le fond (kg)",
+        "along": "Blé versé (kg)",
+        "liquid": "comme avec un liquide",
+        "wheat": "formule de Janssen",
+        "caption": "Points : quatrième essai de Janssen dans une caisse en bois de 40 cm sur 40 cm. Il a tiré la constante de la courbe de la dernière mesure de cet essai."
+      },
+      "sweet": {
+        "trick": "Imaginez le blé en couches minces. Toutes pèsent autant. En haut, chacune repose presque entièrement sur la suivante. Plus bas, le grain est serré plus fort contre la paroi, et le frottement en retient davantage. À 5 m de profondeur, la paroi porte déjà 63 % de chaque nouvelle couche, à 25 m 99 %. Ce que la paroi porte en entier, le fond ne le sent plus. C’est pourquoi le blé pousse à peine plus vers l’extérieur au pied qu’à mi-hauteur, 26 au lieu de 24 kPa. L’eau ne s’accroche pas à la paroi : là, ce sont 245 kPa.",
+        "price": "Le poids n’a pas disparu. Sur les 251 t de blé, 202 t sont accrochées à la paroi et la compriment dans sa longueur. Une paroi mince en tôle y résiste moins bien qu’à la pression intérieure : avec un frottement de 0,3 et d’après le calcul plus bas, 0,22 mm d’acier suffisent contre l’éclatement, mais il faut 1,6 mm contre le flambage. En acier, ce silo se froisserait donc avant d’éclater.",
+        "smooth": "C’est le frottement qui fait la différence. Avec une paroi sans frottement, les 251 t reposent toutes sur le fond, et au pied le blé appuie environ cinq fois plus fort sur la paroi."
+      },
+      "model": {
+        "intro": "En 1895, l’ingénieur H. A. Janssen, de Brême, l’a mesuré avec du blé dans des caisses en bois et mis en formule. Il considère une couche mince du silo. La pression p est la charge sur chaque mètre carré : 10 kPa correspondent à environ une tonne.",
+        "layer": "À chaque mètre de profondeur x s’ajoute le poids du grain, et le frottement sur la paroi en enlève une partie. Cette partie est d’autant plus grande que le grain appuie déjà fort à cet endroit.",
+        "solved": "Voici la pression à la profondeur x. La longueur λ dit combien de mètres de grain le fond sent au plus : plus bas, la pression ne fait que s’approcher de ρgλ.",
+        "numbers": "Le silo du début est large de 4 m et rempli de blé jusqu’à 25 m. Avec un frottement de 0,3 et une pression latérale de 0,67, λ vaut environ 5 m. Le fond porte 49,7 t sur 251, soit un cinquième. Dès 11,5 m de hauteur, il règne déjà en bas 90 % de la pression maximale de 39 kPa.",
+        "wide": "C’est la largeur qui compte, pas la hauteur. Dans un silo deux fois plus large, la pression maximale est elle aussi double, et à 25 m le fond porte 37 %.",
+        "janssen": "Dans la caisse de Janssen, sur 192 kg de blé, 60 kg reposaient sur le fond. Avec le double, 384 kg, c’étaient 63 kg. Sa formule s’écarte d’au plus 4 % de chacune de ces mesures.",
+        "wall_intro": "Ce que le fond ne porte pas est accroché à la paroi. À son pied, elle doit porter tout ce qui s’accroche à elle plus haut.",
+        "hangs": "Voici la charge sur chaque mètre du pourtour de la paroi, au pied : le poids du grain sans la partie qui repose sur le fond. Pour le silo du début, ce sont 157 kN, le poids de 16 t.",
+        "steel": "En haut : épaisseur qu’il faut à une paroi d’acier pour que la pression intérieure ne l’étire pas durablement. En bas : celle qu’il faut pour que la charge ne la fasse pas flamber.",
+        "steel_numbers": "Avec de l’acier de construction, on trouve 0,22 mm contre l’éclatement et 1,6 mm contre le flambage. Avec de l’eau dans le silo, il faudrait 2,1 mm contre l’éclatement. Le calcul prend un frottement de 0,3, à peu près celui que Janssen a mesuré sur du bois. Sur l’acier il peut être autre, et avec lui les deux épaisseurs pour le blé.",
+        "real": "Cela vaut pour une paroi parfaitement ronde. Les vraies ne le sont jamais, et de petits creux les font flamber bien plus tôt. Le calcul compare seulement les deux dangers et ne convient pas pour concevoir un silo.",
+        "flowing": "Tout cela vaut pour du grain au repos. Quand le silo se vide par le bas, le grain qui coule appuie nettement plus fort sur la paroi ; des mesures anciennes l’ont déjà montré. Les silos en métal flambent souvent au moment où on les vide.",
+        "heap": "Le frottement retient aussi un tas sans paroi :",
+        "runs": "Ce qu’indique la balance pendant que le sable coule :",
+        "water": "Avec l’eau, seule compte la profondeur :"
+      },
+      "computed": {
+        "system": "Les formules ont une solution exacte. La page les recalcule à chaque réglage et à chaque instant du remplissage. Le remplissage est un film sans échelle de temps : chaque image montre un silo au repos, rempli en partie.",
+        "box": "Les caisses de Janssen étaient carrées. Pour la pression, seule compte la longueur de paroi par mètre carré de fond, et elle est la même pour un carré de côté s que pour un cercle de diamètre s. La même formule vaut donc, ici pour des masses au lieu de pressions.",
+        "left_out": "Sont laissés de côté : le frottement qui n’agit pas partout pleinement après le remplissage (Janssen soulevait ses caisses pour qu’il le fasse), le grain plus dense en bas, une sortie latérale, le cône en haut, l’entonnoir en bas, l’humidité, la chaleur, le vent et le poids de la paroi. La masse volumique est de 800 kg/m³ pour le blé, comme chez Janssen, et de 1000 kg/m³ pour l’eau."
+      },
+      "symbols": {
+        "p": "pression dans la couche, vers le bas",
+        "x": "profondeur sous la surface du grain",
+        "rho": "masse volumique du blé, 800",
+        "g": "accélération de la pesanteur, 9,80665",
+        "f": "frottement du grain sur la paroi",
+        "k": "pression latérale, divisée par la pression vers le bas",
+        "D": "largeur (diamètre) du silo",
+        "lambda": "mètres de grain que le fond sent au plus",
+        "h": "hauteur de remplissage",
+        "N": "charge sur chaque mètre du pourtour de la paroi, au pied",
+        "R": "rayon du silo, D/2",
+        "tb": "épaisseur contre l’éclatement",
+        "tk": "épaisseur contre le flambage",
+        "ps": "pression du grain sur la paroi, au pied",
+        "sigma": "contrainte à partir de laquelle l’acier reste étiré, 235 MPa",
+        "nu": "coefficient de Poisson de l’acier, 0,3 : combien il s’amincit quand on l’étire",
+        "E": "rigidité de l’acier (module de Young), 200 GPa",
+        "P": "charge sur le fond de la caisse",
+        "m": "blé versé",
+        "M": "plus grande charge que porte jamais le fond",
+        "s": "côté de la caisse carrée",
+        "K": "constante de Janssen, le produit f · k"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "silo_P": "charge sur le fond de la caisse",
+        "silo_m": "blé versé",
+        "silo_M": "plus grande charge que porte jamais le fond",
+        "silo_rho": "masse volumique du blé, 800",
+        "silo_s": "côté de la caisse carrée",
+        "silo_K": "constante de Janssen, le produit f · k",
+        "silo_x": "profondeur sous la surface du grain",
+        "silo_ps": "pression du grain sur la paroi, au pied",
+        "silo_g": "accélération de la pesanteur, 9,80665",
+        "silo_h": "hauteur de remplissage",
+        "silo_N": "charge sur chaque mètre du pourtour de la paroi, au pied",
+        "silo_E": "rigidité de l’acier (module de Young), 200 GPa",
+        "silo_nu": "coefficient de Poisson de l’acier, 0,3 : combien il s’amincit quand on l’étire",
+        "silo_R": "rayon du silo, D/2",
+        "silo_f": "frottement du grain sur la paroi",
+        "silo_k": "pression latérale, divisée par la pression vers le bas",
+        "silo_p": "pression sur le fond",
+        "silo_pg": "pression dans la couche, vers le bas",
+        "silo_pw": "pression de l’eau",
+        "silo_rhow": "masse volumique de l’eau, 1000",
+        "silo_t": "épaisseur de la paroi d’acier"
+      },
+      "cases": {
+        "silo": {
+          "midway": {
+            "title": "La caisse de 40 cm de Janssen : 47 % sur le fond",
+            "setting": "Largeur 0,4 m, 0,83 m de blé, frottement 0,302, pression latérale 0,67.",
+            "reads": "Janssen 1895, quatrième essai : sur 106,8 kg de blé, 50 kg reposent sur le fond.",
+            "why": "Vérifie la forme de la courbe au milieu de l’essai. La constante 0,203 vient de la dernière mesure du même essai."
+          },
+          "bigger": {
+            "title": "La plus grande caisse, de 60 cm : 21 % sur le fond",
+            "setting": "Largeur 0,6 m, 3,09 m de blé, frottement 0,302, pression latérale 0,67.",
+            "reads": "Janssen 1895, sixième essai : sur 890 kg de blé, 190 kg reposent sur le fond.",
+            "why": "Vérifie si la constante de la petite caisse vaut aussi pour une plus grande. Le modèle donne 10 % de trop ; les constantes de Janssen lui-même varient de 0,203 à 0,235 d’un essai à l’autre."
+          },
+          "four": {
+            "title": "Cellule de 4 m, 10 m de blé : 3,44 t par mètre carré de fond",
+            "setting": "Largeur 4 m, 10 m de blé, frottement 0,3, pression latérale 0,67.",
+            "reads": "Janssen 1895, exemple 1 (tableau 5) : pour 10 m de remplissage, p = 3,44.",
+            "why": "Vérifie la pression sur le fond d’après l’exemple de calcul de Janssen. Il l’a lu sur une courbe ; la formule donne 3,46."
+          },
+          "three": {
+            "title": "Cellule de 3 m, 12 m de blé : 2,16 t par mètre carré de paroi",
+            "setting": "Largeur 3 m, 12 m de blé, frottement 0,27, pression latérale 0,75.",
+            "reads": "Janssen 1895, exemple 2 (tableau 6) : pour 12 m de remplissage, 2,16 t/m² de pression latérale.",
+            "why": "Vérifie la pression sur la paroi, dont traite la question de la page."
+          },
+          "water": {
+            "title": "25 m d’eau : 245 kPa au pied",
+            "setting": "Le silo du début : large de 4 m, rempli jusqu’à 25 m.",
+            "reads": "Wikipédia : la pression dans un liquide de masse volumique uniforme est p = ρgh.",
+            "why": "Vérifie le second silo, auquel on compare le blé."
+          },
+          "buckles": {
+            "title": "Flambage sous la charge du blé : 1,61 mm d’acier",
+            "setting": "Le silo du début : large de 4 m, rempli jusqu’à 25 m, frottement 0,3, pression latérale 0,67.",
+            "reads": "Gutiérrez et autres 2014 : un cylindre mince parfait flambe quand la contrainte le long de sa paroi dépasse E · t/(√(3(1 − ν²)) · R).",
+            "why": "Vérifie l’épaisseur de la paroi, qui pour le silo du début, avec ce frottement, vaut sept fois celle qu’il faut contre l’éclatement.",
+            "step": "On additionne le frottement f · k · p sur 20 000 anneaux étroits de la paroi : 157 kN sur chaque mètre de pourtour. Divisé par l’épaisseur t, c’est la contrainte le long de la paroi. Égalée à la formule de la source et résolue pour t, elle donne 1,61 mm."
+          }
+        }
+      }
+    }
+  }
+}

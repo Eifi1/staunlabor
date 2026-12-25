@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "mains": {
+      "at": {
+        "wheels": "En las centrales giran generadores pesados. En una misma red giran todos al compás: la corriente va y viene 50 veces por segundo, a la vez en más de veinte países de la Europa continental.",
+        "balance": "Una red casi no almacena electricidad. Lo que se consume tiene que generarse en ese mismo instante. Si falta algo, al principio lo dan las masas giratorias, y al darlo se frenan.",
+        "you": "Aquí usted desconecta centrales y observa quién entra al relevo, uno tras otro."
+      },
+      "view_scene": "A la izquierda, una rueda con radios que representa todos los generadores, con la frecuencia y las vueltas; a la derecha, cuatro barras: quién da ahora la potencia que falta",
+      "view_frequency": "La frecuencia tras la pérdida",
+      "view_shares": "Quién da la potencia que falta a lo largo del tiempo",
+      "view_masses": "La misma pérdida con toda la masa giratoria y con la mitad: con la mitad, la frecuencia cae más deprisa y más abajo",
+      "helpers": {
+        "wheels": "Masas giratorias",
+        "loads": "Consumidores",
+        "primary": "Reserva (segundos)",
+        "secondary": "2.ª reserva (minutos)"
+      },
+      "scene": {
+        "missing": "Faltan {{n}} GW. ¿Quién los da?",
+        "nothing": "No falta nada.",
+        "turns": "{{n}} vueltas/min",
+        "after": "a los {{s}} s"
+      },
+      "chart": {
+        "axis_seconds": "Segundos tras la pérdida",
+        "axis_minutes": "Minutos tras la pérdida",
+        "cut_off": "línea gruesa: 49 Hz, desconexión",
+        "steady": "discontinua: sin 2.ª reserva",
+        "frequency_caption": "La frecuencia de la red. Línea discontinua: donde se quedaría sin la segunda reserva. Si cae a 49 Hz, se desconecta automáticamente a consumidores, por etapas.",
+        "shares_caption": "Los mismos cuatro de arriba, a lo largo del tiempo. Juntos suman siempre la potencia que falta. Por debajo de cero, las masas absorben potencia: vuelven a acelerarse.",
+        "mass": "Arranque {{s}} s",
+        "masses_caption": "La misma pérdida de 3 GW, con la masa giratoria del inicio y con la mitad (línea discontinua)."
+      },
+      "play": {
+        "title": "Falla una central",
+        "hint": "Fíjese primero en las cuatro barras: ¿quién da potencia enseguida y quién más tarde? Después desconecte más, o acorte el tiempo de arranque.",
+        "more": "1 GW menos",
+        "window": "Tiempo tras la pérdida",
+        "window_minute": "1 minuto",
+        "window_quarter": "15 minutos",
+        "second": "Segunda reserva",
+        "second_on": "Sí",
+        "second_off": "No",
+        "caption": "Todos los generadores como una sola rueda, cuatro veces más rápido que en la realidad. Una lámpara la ilumina exactamente 50 veces por segundo: a 50 Hz parece quieta; por debajo, el radio de color se va quedando atrás.",
+        "caption_quarter": "Todos los generadores como una sola rueda, sesenta veces más rápido que en la realidad. A esa velocidad ya no se ven los radios.",
+        "missing": "Potencia que falta",
+        "missing_hint": "La marca, 3 GW, es la mayor pérdida para la que está diseñada la red europea. Si en cambio 1,5 millones de personas encienden cada una un hervidor de 2 kW, falta lo mismo.",
+        "start": "Masa giratoria: tiempo de arranque",
+        "start_hint": "Es lo que tardaría la potencia de toda la red en llevar todos los generadores del reposo a su velocidad. Más masa, más tiempo. Para la red europea se contaba con 10 a 12 s.",
+        "reserve": "Reserva",
+        "reserve_hint": "Centrales que no van a plena potencia y dan más por sí solas cuando baja la frecuencia; todo, cuando faltan 0,2 Hz. En Europa hay 3 GW preparados.",
+        "ramp": "Reserva completa tras",
+        "ramp_hint": "Todo tiene que estar a los 30 s como muy tarde. Las instalaciones más rápidas, como las baterías, lo consiguen antes.",
+        "load": "Consumo de toda la red",
+        "load_hint": "Las marcas son lo que suponía el antiguo manual para Europa: unos 150 GW en horas flojas y 300 GW en horas punta.",
+        "rate": "Al principio cae",
+        "lowest": "Valor más bajo",
+        "lowest_note": "a los {{s}} s",
+        "steady": "Sin 2.ª reserva queda en",
+        "steady_none": "caería hasta 49 Hz",
+        "clock": "Reloj de red atrasado",
+        "clock_note": "a los 15 minutos",
+        "clock_shed": "hasta la desconexión",
+        "store": "Reserva en las masas",
+        "store_note": "de todo el consumo",
+        "lamp": "Una lámpara más",
+        "lamp_note": "10 W; milmillonésimas de hercio",
+        "status": {
+          "none": "La generación y el consumo son iguales: la red se queda en 50 Hz.",
+          "back": "La frecuencia cae a {{low}} Hz. La reserva y los consumidores solos la mantendrían en {{steady}} Hz; la segunda la devuelve a 50 Hz.",
+          "stays": "La frecuencia cae a {{low}} Hz. Después la reserva y los consumidores la mantienen en {{steady}} Hz; así no vuelve a 50 Hz.",
+          "loads": "Sin reserva, la frecuencia cae a {{low}} Hz y se queda en {{steady}} Hz: los motores más lentos consumen menos, y solo eso la detiene.",
+          "late": "La frecuencia cae a {{low}} Hz. Solo con la segunda reserva se recupera y vuelve a 50 Hz.",
+          "shed": "A los {{s}} s se llega a 49 Hz. Ahora se desconecta automáticamente a consumidores, por etapas, y el cálculo de esta página termina."
+        }
+      },
+      "model": {
+        "intro": "Se calcula con una sola rueda para todos los generadores. Si la red recibe menos potencia de la que entrega, toma el resto del impulso de esa rueda, y la rueda se frena. La frecuencia es su velocidad de giro.",
+        "balance": "La ecuación de oscilación de un generador, aquí para todos juntos: lo que dan las reservas y lo que los consumidores, más lentos, toman de menos, menos lo que falta, cambia la frecuencia. Cuanta más masa giratoria, más despacio.",
+        "balance_numbers": "Si faltan 3 de 300 GW y el tiempo de arranque es de 10 s, la frecuencia cae al principio 0,05 Hz por segundo. Las masas guardan la energía que toda la red consume en 5 s. No basta para una pérdida duradera, pero da tiempo.",
+        "reserve_intro": "La primera reserva solo mide la frecuencia donde está y da en proporción a la desviación: todo a 0,2 Hz. También ayudan los consumidores, pues los motores más lentos necesitan menos: se cuenta un 1 % por hercio.",
+        "stays": "La desviación con la que la reserva y los consumidores cubren justo lo que falta. Se queda ahí, pues sin desviación esta reserva no daría nada. La fórmula vale mientras la reserva no se agote.",
+        "stays_numbers": "Al inicio son 18 GW por hercio, así que quedan 0,167 Hz: la red está en 49,83 Hz. Antes cae hasta 49,61 Hz, porque la reserva tarda hasta 30 s. Solo la segunda reserva la devuelve a 50 Hz: aumenta su potencia mientras falte algo.",
+        "second": "La segunda reserva va sumando la desviación en el tiempo. Empieza a los 30 s y solo deja de cambiar cuando se vuelve a 50 Hz.",
+        "clock_intro": "Algunos relojes, por ejemplo los de hornos y radiodespertadores, cuentan las oscilaciones de la corriente. Si la red va lenta, se atrasan.",
+        "clock": "Esto se atrasa un reloj así si durante el tiempo t la frecuencia media está por debajo de 50 Hz.",
+        "clock_numbers": "A principios de 2018, en Europa se inyectó durante semanas algo menos de lo necesario. De mediados de enero al 6 de marzo la media fue de 49,996 Hz. En unos 50 días son 5,8 minutos; la asociación de operadores de red informó de casi seis. A 50,01 Hz un reloj recupera 17 s al día: para seis minutos hacen falta tres semanas.",
+        "real": "Los datos para Europa proceden del manual de los operadores de red de 2004 y 2009. Hoy rigen normas más nuevas; los 3 GW de reserva se han mantenido. Un cálculo más detallado de la asociación, de 2020, da un resultado más suave tras una pérdida de 3 GW: con consumo alto, 49,92 en vez de 49,83 Hz. Con consumo bajo, en él se desconectan a 49,82 Hz consumidores previstos para ello, por 1,5 GW.",
+        "governor": "Una desviación permanente así la tenía ya el regulador de la máquina de vapor:"
+      },
+      "computed": {
+        "steps": "Las ecuaciones se calculan hacia delante en pasos de 0,05 s, durante un cuarto de hora. Si mueve un control, empieza una nueva pérdida.",
+        "first": "La primera reserva sigue lo que pide la desviación con un segundo de retraso, pero nunca más rápido que para estar entera en el tiempo T_R, y nunca con más de R.",
+        "chosen": "Son elección nuestra ese segundo y los 100 s con los que suma la segunda reserva; lo habitual era de 50 a 200 s. Aquí la segunda reserva no tiene límite superior.",
+        "left_out": "Se omite: que en los primeros segundos la frecuencia difiere algo de un lugar a otro y regiones enteras oscilan unas contra otras; que los reguladores pueden pasar por alto desviaciones de hasta 0,01 Hz; cómo responden en detalle turbinas, calderas y tuberías; que consumidores previstos para ello pueden desconectarse ya desde 49,82 Hz; las instalaciones que se desconectan a su vez; y todo lo que hay por debajo de 49 Hz."
+      },
+      "sweet": {
+        "trick": "En el primer momento la central no tiene que saber nada. En cuanto usted enciende, la electricidad sale del impulso de todos los generadores que giran. Al darla se frenan un poco, y ese es el mensaje: cada central de la reserva mide la frecuencia y da más cuando baja.",
+        "lamp": "Su única lámpara de 10 W se pierde ahí: en este cálculo cambia la frecuencia en algo más de media milmillonésima de hercio. Hacen falta 18 millones de esas lámparas a la vez, 180 MW, para una centésima de hercio.",
+        "masses": "El tiempo que tiene la reserva depende de la masa giratoria. Con la mitad, la frecuencia cae el doble de rápido y más abajo, a 49,46 en vez de 49,61 Hz. Las plantas solares y muchos aerogeneradores inyectan a través de electrónica y de por sí no aportan esa masa; pero su electrónica se puede ajustar para que responda a la frecuencia."
+      },
+      "symbols": {
+        "x": "desviación de la frecuencia respecto de 50 Hz, negativa hacia abajo",
+        "t": "tiempo",
+        "Ta": "tiempo de arranque de las masas giratorias",
+        "P": "consumo de toda la red",
+        "f0": "frecuencia nominal, 50 Hz",
+        "dP": "potencia que falta",
+        "k": "parte en que baja el consumo por hercio, 0,01",
+        "R1": "potencia de la primera reserva",
+        "R2": "potencia de la segunda reserva",
+        "lambda": "potencia que activaría una desviación permanente de un hercio",
+        "R": "primera reserva completa",
+        "TN": "tiempo con el que suma la segunda reserva, 100 s",
+        "TR": "tiempo hasta que está toda la reserva",
+        "tau": "atraso del reloj",
+        "fbar": "frecuencia media"
+      }
+    },
+    "checks": {
+      "cases": {
+        "mains": {
+          "falls": {
+            "title": "El primer instante: 0,1 Hz por segundo",
+            "setting": "Hora floja: faltan 3 GW con 150 GW, 10 s de arranque, 3 GW de reserva en 30 s, sin segunda reserva.",
+            "reads": "La potencia que falta dividida por la de la red es el tiempo de arranque por el cambio de la frecuencia, tomado como parte de 50 Hz.",
+            "why": "Comprueba cuánto impulso hay en la rueda. A mano: 50 · 3/(10 · 150) = 0,1. Se compara la casilla «Al principio cae», sin signo y en hercios."
+          },
+          "table": {
+            "title": "La tabla del manual: 16,5 GW por hercio",
+            "setting": "Hora floja: faltan 3 GW con 150 GW, 10 s de arranque, 3 GW de reserva en 30 s, sin segunda reserva.",
+            "reads": "Para una red de 150 GW cuyo consumo baja un 1 % por hercio, el manual da 16 500 MW por hercio.",
+            "why": "Comprueba cómo responden juntos la reserva y los consumidores. A mano: 3/0,2 + 0,01 · 150 = 16,5."
+          },
+          "stays": {
+            "title": "Lo que queda: 0,18 Hz",
+            "setting": "Hora floja: faltan 3 GW con 150 GW, 10 s de arranque, 3 GW de reserva en 30 s, sin segunda reserva.",
+            "reads": "Tras la mayor pérdida prevista, la frecuencia puede desviarse como máximo 180 milésimas de hercio si los consumidores ayudan.",
+            "why": "Comprueba dónde está el cálculo en marcha tras un cuarto de hora: 0,1818 Hz por debajo de 50. El manual redondea."
+          },
+          "lowest": {
+            "title": "El punto más bajo: 0,78 Hz por debajo de 50",
+            "setting": "Hora floja: faltan 3 GW con 150 GW, 10 s de arranque, 3 GW de reserva en 30 s, sin segunda reserva.",
+            "reads": "El manual da a la reserva como máximo 30 s para estar completa. Por poco tiempo permite que falten 0,8 Hz.",
+            "why": "Comprueba el cálculo en marcha en su punto más difícil. A mano 0,778 Hz; aquí 0,780, porque la reserva va un segundo por detrás.",
+            "step": "Si la reserva crece de manera uniforme, la ecuación de la rueda se resuelve a mano. En el punto más bajo la frecuencia no cambia por un instante: allí e^(−a·t) = b/(a·c), a los 18,3 s."
+          },
+          "used_up": {
+            "title": "La reserva se agota: 0,33 Hz",
+            "setting": "Faltan 4 GW con 300 GW, 10 s de arranque, 3 GW de reserva en 30 s, sin segunda reserva.",
+            "reads": "Con una desviación de 0,2 Hz está activada toda la reserva. No tiene más.",
+            "why": "Comprueba que la reserva no da más de lo que tiene. A mano: (4 − 3)/(0,01 · 300) = 0,333.",
+            "step": "De los 4 GW, la reserva da 3. El cuarto deben ahorrarlo los consumidores, y para ello la frecuencia tiene que bajar hasta que el 1 % por hercio de 300 GW dé un gigavatio."
+          },
+          "clocks": {
+            "title": "Los relojes de 2018: casi seis minutos",
+            "setting": "Calculado con la media comunicada de 49,996 Hz y 50 días, del 15 de enero al 6 de marzo. El botón muestra además un reloj que se atrasa durante una pérdida.",
+            "reads": "El 6 de marzo de 2018 la asociación de operadores europeos comunicó la media desde mediados de enero y relojes con unos seis minutos de atraso.",
+            "why": "Comprueba cómo las oscilaciones que faltan se vuelven tiempo perdido. A mano 346 s, un 4 % menos de seis minutos. La media está redondeada a una milésima de hercio; solo eso deja un octavo de margen."
+          }
+        }
+      },
+      "symbols": {
+        "mains_t": "tiempo",
+        "mains_Ta": "tiempo de arranque de las masas giratorias",
+        "mains_P": "consumo de toda la red",
+        "mains_f0": "frecuencia nominal, 50 Hz",
+        "mains_dP": "potencia que falta",
+        "mains_k": "parte en que baja el consumo por hercio, 0,01",
+        "mains_lambda": "potencia que activaría una desviación permanente de un hercio",
+        "mains_R": "primera reserva completa",
+        "mains_TR": "tiempo hasta que está toda la reserva",
+        "mains_tau": "atraso del reloj",
+        "mains_fbar": "frecuencia media",
+        "mains_f": "frecuencia de la red",
+        "mains_df": "cuánto está la frecuencia por debajo de 50 Hz",
+        "mains_a": "con qué rapidez frenan la caída los consumidores solos",
+        "mains_b": "con qué rapidez la reserva creciente sube la frecuencia",
+        "mains_c": "valor auxiliar de pérdida y reserva"
+      }
+    }
+  }
+}

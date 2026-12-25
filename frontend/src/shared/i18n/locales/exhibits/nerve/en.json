@@ -1,0 +1,187 @@
+{
+  "experiments": {
+    "nerve": {
+      "at": {
+        "touch": "A touch on the fingertip: before you feel it, the news has to travel about a metre, up the arm and the spinal cord to the brain. It travels as an electric pulse along nerve fibres, the long extensions of single nerve cells. How fast depends on the fibre.",
+        "play": "Here lies a piece of such a fibre. Stimulate its end with a short jolt of voltage and watch the pulse run along it; an electrode records how the voltage at its place rises and falls. Choose how thick the fibre is and whether myelin wraps it, and stimulate a second time shortly after the first.",
+        "life": "The pulse is not a current flowing through the fibre as through a wire: its wall opens channels for sodium and potassium for a moment, and that renews it bit by bit. Every fibre here is computed with the squid's membrane that Hodgkin and Huxley measured in 1952; a human fibre is warmer and has other channels."
+      },
+      "view_fibre": "The fibre from the side, with the voltage along it",
+      "view_trace": "The voltage at the electrode over time",
+      "view_trick": "The speed over the diameter, with and without myelin",
+      "play": {
+        "title": "Stimulate and let it run",
+        "hint": "Let the time run, slowed a thousandfold: below the threshold the voltage sinks back, above it the same pulse always runs. At the top you choose one of three fibres.",
+        "fibre": "Fibre",
+        "fibres": {
+          "squid": "Squid",
+          "pain": "Pain fibre",
+          "touch": "Touch fibre"
+        },
+        "myelin": "Myelin",
+        "myelin_off": "without",
+        "myelin_on": "with",
+        "diameter": "Diameter",
+        "diameter_hint": "The whole fibre, with myelin its sheath included: without myelin 0.2 µm to 1 mm, with myelin 1 to 20 µm. The marks are the pain fibre and the squid, with myelin the touch fibre.",
+        "strength": "Stimulus",
+        "strength_hint": "How far the stimulated end of the fibre, its first half space unit, is lifted at once. The mark is the threshold.",
+        "second": "Second stimulus",
+        "second_off": "none",
+        "second_on": "as strong",
+        "delay": "After",
+        "delay_hint": "How long after the first the second, equally strong stimulus comes.",
+        "speeds": {
+          "slow": "4000 times slower",
+          "medium": "1000 times slower",
+          "fast": "250 times slower"
+        },
+        "caption": "The fibre from the side: above, the voltage along the fibre now; below, the fibre, coloured where it is excited; on the left the stimulated end, the dot is the electrode.",
+        "speed_tile": "Speed",
+        "path_tile": "For 1 m",
+        "threshold_tile": "Threshold",
+        "spike_tile": "Pulse at the electrode",
+        "node_tile": "Node to node",
+        "space_tile": "Space unit ℓ",
+        "length_tile": "Piece shown",
+        "status": {
+          "start": "Ready: a stimulus of {{s}} mV; the threshold is at {{thr}} mV.",
+          "below": "The stimulus of {{s}} mV stays below the threshold of {{thr}} mV: the voltage sinks back, and no pulse runs.",
+          "running": "{{t}} ms: the pulse runs towards the electrode.",
+          "arrived": "After {{t}} ms the pulse is at the electrode. It runs at {{v}} m/s; a metre, from the finger to the brain, it covers in {{path}} ms.",
+          "second": "The second stimulus after {{d}} ms sets off a second pulse.",
+          "refractory": "The second stimulus after {{d}} ms comes too early: the fibre is still recovering from the first pulse, and no second one runs."
+        }
+      },
+      "fibre": {
+        "axis_mv": "mV above rest",
+        "stimulus": "Stimulus",
+        "electrode": "Electrode",
+        "length": "{{mm}} mm of fibre"
+      },
+      "trace": {
+        "caption": "The voltage at the electrode over time; the triangles are the stimuli.",
+        "axis_ms": "ms"
+      },
+      "trick": {
+        "axis_um": "Diameter in µm",
+        "axis_speed": "m/s",
+        "c_fibres": "C fibres",
+        "bare": "without myelin",
+        "sheathed": "with myelin",
+        "squid": "Squid, measured",
+        "caption": "The speed over the diameter, both axes logarithmic: without myelin it grows with the square root, with myelin in proportion. Dashed, the 5.6 m/s per µm Boyd and Kalu measured in the cat's skin nerves; the box is the C fibres, the ring the squid's 21.2 m/s, the dot your fibre."
+      },
+      "model": {
+        "intro": "The wall of a nerve fibre is a thin skin that separates charge. In it sit channels for sodium and potassium that open and close with the voltage. Hodgkin and Huxley measured them in 1952 on the squid's giant axon and put them into four equations. Here u is how far the voltage lies above its resting value.",
+        "membrane": "The wall acts as a capacitor C_M, and three currents recharge it: through the sodium channels, through the potassium channels and a small leak. Each drives u towards its equilibrium E, the harder the more channels are open. Of the sodium channels the share m³h is open, of the potassium channels n⁴.",
+        "membrane_numbers": "Hodgkin and Huxley: C_M = 1 µF/cm², ḡ_Na = 120, ḡ_K = 36 and ḡ_l = 0.3 mS/cm², E_Na = 115, E_K = −12 and E_l = 10.613 mV above rest. At rest m = 0.053, h = 0.596 and n = 0.318, and no current flows.",
+        "gates": "Each gate m, h and n opens and closes at rates α and β that depend on u: m opens fast on excitation and lets sodium in, which lifts u further; h closes more slowly and ends that; n opens slowly, lets potassium out and brings u back. Warmth speeds up all rates, threefold for every 10 °C.",
+        "gates_numbers": "Hodgkin and Huxley's rates hold at 6.3 °C. The page computes at 18.5 °C, as they computed the running pulse themselves: φ = 3.82.",
+        "cable": "Without myelin, part of the current flowing into the pulse flows on inside the fibre and charges the wall ahead of it until that fires itself. This is Hodgkin and Huxley's cable equation: how easily the current gets ahead depends on the radius a and on the resistance R₂ of the fibre's inside.",
+        "cable_numbers": "Measured in the space unit ℓ = √(a/(2R₂C_M)·1 ms), the length makes the equation the same for every thickness: the thickness only stretches the length. For Hodgkin and Huxley's fibre, a = 238 µm and R₂ = 35.4 Ω·cm, ℓ = 5.80 mm; for a fibre of 1 µm, 0.266 mm.",
+        "speed": "So the pulse runs the same number of space units a millisecond in every fibre, and the speed grows with the square root of the thickness: four times as thick is twice as fast. The number K depends on the membrane only.",
+        "speed_numbers": "The page's chain gives K = 10.30 a millisecond and 18.61 m/s for Hodgkin and Huxley's fibre; they found 10.47 and computed 18.8 m/s, and 21.2 m/s were measured in this fibre. A fibre of 1 µm conducts at 0.853 m/s, as fast as the C fibres that report pain and warmth.",
+        "myelin": "With myelin the fibre is thickly wrapped almost everywhere, and there are channels only in the narrow gaps, the nodes of Ranvier. The page takes the sheath as a perfect insulator: the current flows inside from node to node and charges only their small wall. The nodes lie about 100 fibre diameters apart (Ford and colleagues after Rushton), the axon measures 0.6 of it after Rushton, and a node is about 1 µm wide.",
+        "myelin_numbers": "Then κ = 424 a millisecond, the same for every thickness: from node to node the pulse always takes 15.1 µs, and in a fibre twice as thick the nodes lie twice as far apart. A touch fibre of 10 µm conducts at 66.2 m/s, one of 20 µm twice as fast."
+      },
+      "computed": {
+        "system": "The fibre is a chain of 100 pieces, each a patch of membrane with u, m, h and n; the ends are sealed. Without myelin a piece is a tenth of the space unit long, with myelin it is a node. Together they are 400 first-order differential equations.",
+        "step": "A step in two parts: first the gates move as if u stood still; that is exact, a decaying exponential. Then u, by backward Euler, with the conductance of the new gates.",
+        "solved": "By backward Euler every new u depends on its neighbours: an equation with three bands, which Thomas's method solves in one sweep. It stays stable however tightly the nodes are coupled, with steps of 5 µs. A stimulus lifts the first half space unit at once: 5 pieces or 10 nodes. The browser computes the same steps.",
+        "measure": "The speed: when the pulse passes half its height, 50 mV, at the 30th and at the 70th piece, placed on a straight line between two steps.",
+        "threshold": "The threshold is the weakest stimulus after which a pulse reaches the 70th piece, halved eleven times between 0 and 40 mV: 18.0 mV without myelin, 18.4 mV with it. Above it the same pulse always comes, whether just above or 100 mV. As a test: with pieces and steps half as long the pulse runs at 18.69 m/s, closer to Hodgkin and Huxley's 18.8.",
+        "left_out": "Left out: the small charge and the leak of the sheath itself; the stretch of axon under the sheath's edges; the resistance of the fluid outside; the pumps that bring the ions back over minutes. And every fibre here has the squid's membrane at 18.5 °C.",
+        "living": "Where a living fibre is more than the model: a human is warmer, its nodes have far denser and other channels, and thin fibres with myelin are slower than the model computes: Rushton found that myelin pays only from a certain thickness on; in the model it always pays. That the touch fibre is 18 % faster than Boyd and Kalu's measurement is therefore nothing to be tuned away, but what two simplified assumptions give together."
+      },
+      "sweet": {
+        "trick": "Without myelin the pulse has to charge the whole wall ahead of it. A thicker fibre conducts the current better, but it also has more wall: the speed grows only with the square root of the diameter. With myelin the pulse charges only the nodes. The jump from one to the next takes as long in every fibre, and in a thicker one they lie further apart: the speed grows with the diameter itself.",
+        "numbers": "At 10 µm the fibre with myelin conducts at 66.2 m/s, without only 2.70 m/s, 24.5 times slower. For a metre from the finger to the brain the touch fibre takes 15.1 ms, the pain fibre of 1 µm without myelin 1.17 s. Boyd and Kalu measured 5.6 m/s per µm in the cat's skin nerves; the model lies 18 % above that."
+      },
+      "symbols": {
+        "u": "voltage above rest",
+        "C": "capacity of the wall per area",
+        "g": "conductances of the channels, all open, per area",
+        "E": "equilibria of sodium, potassium and the leak, above rest",
+        "gates": "gates, each between 0 and 1: sodium opening, sodium closing, potassium opening",
+        "t": "time",
+        "rates": "rates at which the gate opens and closes, at 6.3 °C",
+        "phi": "temperature factor",
+        "T": "temperature",
+        "a": "radius of the fibre",
+        "R2": "specific resistance of the fibre's inside",
+        "x": "place along the fibre",
+        "I": "current through the channels per area",
+        "theta": "speed of the pulse",
+        "K": "the membrane's number for the running pulse",
+        "d": "diameter of the axon",
+        "uk": "voltage at node k",
+        "kappa": "coupling of two neighbours",
+        "D": "diameter of the whole fibre, sheath included",
+        "L": "distance between two nodes",
+        "w": "width of a node",
+        "m_inf": "value the gate tends to at a fixed u",
+        "dt": "step",
+        "sk": "number of neighbours: 1 at the ends, 2 elsewhere",
+        "G": "sum of the conductances after the new gates",
+        "J": "sum of the conductances times their equilibria",
+        "u_new": "voltage after the step",
+        "dx": "length of a piece",
+        "t_marks": "times at which the pulse passes the 30th and the 70th piece"
+      }
+    },
+    "checks": {
+      "cases": {
+        "nerve": {
+          "velocity": {
+            "title": "Their fibre: 18.61 instead of 18.8 m/s",
+            "setting": "Hodgkin and Huxley's fibre: 476 µm thick, without myelin, a stimulus of 40 mV.",
+            "reads": "Hodgkin and Huxley 1952: the running pulse needs K = 10.47 a millisecond; from it θ = √(K·a/(2R₂C_M)). Their fibre had a = 238 µm and R₂ = 35.4 Ω·cm, so 18.8 m/s.",
+            "why": "Checks the speed the page shows against their calculation: (10470 · 0.0238/(2 · 35.4 · 10⁻⁶))^½ cm/s = 18.76 m/s. Pieces of a tenth of ℓ and steps of 5 µs make the pulse run a little slower: 0.8 % off. 2 % are allowed."
+          },
+          "measured": {
+            "title": "Measured: 21.2 m/s",
+            "setting": "Hodgkin and Huxley's fibre: 476 µm thick, without myelin, a stimulus of 40 mV.",
+            "reads": "Hodgkin and Huxley 1952: the speed found experimentally in this fibre was 21.2 m/s.",
+            "why": "Checks the model against the measurement: 18.61 against 21.2 m/s, 12 % too slow. Their own calculation, 18.8 m/s, lay 11 % below; 15 % are allowed."
+          },
+          "spike": {
+            "title": "A pulse of 90.3 mV",
+            "setting": "Hodgkin and Huxley's fibre: 476 µm thick, without myelin, a stimulus of 40 mV.",
+            "reads": "Hodgkin and Huxley 1952, Table 4: the calculated running pulse at 18.5 °C is 90.5 mV high.",
+            "why": "Checks the pulse's height at the electrode: 90.29 against 90.5 mV, 0.2 % off. The steps of 5 µs clip the top a little; 2 % are allowed."
+          },
+          "rise": {
+            "title": "At its steepest 421 V/s",
+            "setting": "Hodgkin and Huxley's fibre: 476 µm thick, without myelin, a stimulus of 40 mV.",
+            "reads": "Hodgkin and Huxley 1952, Table 4: the calculated running pulse rises at most at 431 V/s.",
+            "why": "Checks the steepest rise at the electrode: 420.7 against 431 V/s, 2.4 % below. Averaged over a step of 5 µs, the steepest part comes out flatter; 5 % are allowed."
+          },
+          "myelin": {
+            "title": "Touch fibre: 66 instead of 56 m/s",
+            "setting": "A touch fibre of 10 µm with myelin, a stimulus of 40 mV.",
+            "reads": "Boyd and Kalu 1979: in the cat's skin nerves the ratio of the speed in m/s to the whole diameter in µm is 5.6 for the large fibres (Aβ). Rushton 1951: with myelin the speed grows in proportion to D, the axon measures close to 0.6 D. Ford and colleagues 2015: L/D about 100. Wikipedia: a node of Ranvier is about one micrometre long.",
+            "why": "Checks the chain of nodes against the measurement: 66.2 against 5.6 · 10 = 56 m/s, 18 % too fast. The model puts the squid's membrane at 18.5 °C into a cat's nodes and takes the myelin as a perfect insulator; a quarter is allowed."
+          },
+          "pain": {
+            "title": "Pain fibre: 0.85 m/s",
+            "setting": "A pain fibre of 1 µm without myelin, a stimulus of 40 mV.",
+            "reads": "English Wikipedia: C fibres, 0.2 to 1.5 µm thick, without myelin, conduct at 0.5 to 2.0 m/s. Rushton 1951: without myelin the speed grows with √D.",
+            "why": "Checks the 1 µm fibre against the range of the C fibres: 0.853 m/s, 32 % below its middle of 1.25 m/s. The whole range is allowed, 60 % around the middle."
+          }
+        }
+      },
+      "symbols": {
+        "nerve_theta": "speed of the pulse",
+        "nerve_K": "the membrane's number for the running pulse",
+        "nerve_a": "radius of the fibre",
+        "nerve_R2": "specific resistance of the fibre's inside",
+        "nerve_C": "capacity of the wall per area",
+        "nerve_theta_m": "speed measured in the fibre",
+        "nerve_umax": "height of the pulse above rest",
+        "nerve_rise": "steepest rise of the pulse",
+        "nerve_D": "diameter of the whole fibre",
+        "nerve_theta_C": "speed of a C fibre"
+      }
+    }
+  }
+}

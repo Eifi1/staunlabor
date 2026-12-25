@@ -1,0 +1,221 @@
+{
+  "experiments": {
+    "adder": {
+      "at": {
+        "switches": "Egy táblán nyolc billenőkapcsoló ül, két sorban négy-négy. Minden sor egy szám: a jobb szélső kapcsoló 1-et ér, a következők 2-t, 4-et és 8-at. Alul öt lámpa áll, ezek mutatják az összeget.",
+        "carry": "Közöttük semmi sem tudja, mi az a szám, csak egyszerű kapuk vannak. Mindegyik két vezetéket figyel, és eldönti, folyik-e áram a kimenetén. Ahol egy helyen két egyes találkozik, ott átvitel megy a következő helyre. Itt Ön végignézheti az útját.",
+        "real": "Egy processzor is ilyen kapukkal ad össze, csak négy helyett 32 vagy 64 hellyel, elképzelhetetlenül gyorsabban, és az átvitel számára olyan rövidebb utakkal, amelyek itt hiányoznak."
+      },
+      "view_row": "Két sor, mindkettőben négy kapcsoló, alattuk négy hely, az átvitel vezetéke és öt lámpa",
+      "view_place": {
+        "five": "Egy hely belülről: öt kapu a bal oldali három vezeték és a jobb oldali két kimenet között",
+        "nand": "Egy hely belülről: kilenc NAND-kapu a bal oldali három vezeték és a jobb oldali két kimenet között"
+      },
+      "view_count": "Nulla, egy, két vagy három bekapcsolt vezeték, alatta az átvitel és a lámpa kettes számrendszerben",
+      "view_circuits": "Három áramkör, mindegyikben két kapcsoló és egy lámpa: sorosan, párhuzamosan és lépcsőházi világításként",
+      "view_runs": "Két véletlen bináris szám egymás alatt, alattuk minden átvitelhez egy sáv, és a lámpák",
+      "row": {
+        "ninth": "Kilencedik kapcsoló, eggyel több: {{state}}",
+        "switch": "{{number}} szám, kapcsoló, értéke {{value}}: {{state}}",
+        "place": "Hely megnyitása: {{value}}",
+        "not_counted": "nem számít"
+      },
+      "gate": {
+        "xor": "XOR",
+        "and": "AND",
+        "or": "OR"
+      },
+      "count": {
+        "wires": "Vezetékek",
+        "carry": "Átvitel",
+        "lamp": "Lámpa",
+        "binary": "együtt"
+      },
+      "circuits": {
+        "and": "mindkettő kell",
+        "or": "egy is elég",
+        "xor": "pontosan egy"
+      },
+      "play": {
+        "title": "Nyolc kapcsoló, öt lámpa",
+        "hint": "Billentse át a kapcsolókat, és kövesse az átvitelt jobbról balra. Egy helyre kattintva látszik, mi van benne.",
+        "again": "Még egyszer",
+        "step": "Egy lépéssel tovább",
+        "caption": "Felül az A és a B szám, alul a lámpák, közöttük a négy hely; pontjaik mutatják, hogy a három vezetékükből hány van bekapcsolva. A narancsszínűben áram folyik.",
+        "caption_signed": "Ugyanazok a kapcsolók és lámpák, másképp olvasva: a bal szélső hely −8-at ér, az ötödik lámpa pedig nem számít.",
+        "place_caption": {
+          "five": "A hely belülről, értéke {{value}}. =1: a két bemenetből pontosan egy van bekapcsolva. &: mindkettő. ≥1: legalább az egyik. c jobbról jön, c′ balra megy tovább.",
+          "nand": "A hely csupa egyforma kapuból, értéke {{value}}. Mindegyik csak akkor van kikapcsolva, ha mindkét bemenete be van kapcsolva; a kis kör jelentése „nem”."
+        },
+        "status": {
+          "running": "{{step}}. lépés: a lámpák most ezt mutatják: {{value}}.",
+          "sum": "{{sum}} = {{total}}.",
+          "over": "{{sum}} = {{total}}. Az ötödik lámpa nélkül ez állna ott: {{shown}}.",
+          "signed": "Előjellel olvasva: {{sum}} = {{total}}. A négy lámpának igaza van.",
+          "signed_over": "Előjellel olvasva: {{sum}} = {{total}}. Négy hely azonban csak −8 és 7 között elég, és a lámpák ezt mutatják: {{shown}}."
+        },
+        "longest": "1111 + 0001",
+        "negate": "B helyett −B",
+        "clear": "Minden ki",
+        "signed": "Olvasás előjellel",
+        "signed_hint": "Ugyanazok a vezetékek, a bal oldali hely −8-at ér. Így négy kapcsoló −8 és 7 között minden egész számot jelölhet.",
+        "place": "Nyitott hely",
+        "build": "Egy hely ebből áll",
+        "builds": {
+          "five": "öt kapu",
+          "nand": "kilenc NAND"
+        },
+        "steps": "Lépések",
+        "steps_note": "az utolsó átbillentés óta",
+        "carries": "Átvitelek",
+        "carries_note": "helyek, amelyek egyest adnak tovább",
+        "gates": "Kapuk",
+        "gates_note": {
+          "five": "helyenként öt",
+          "nand": "helyenként kilenc"
+        }
+      },
+      "wide": {
+        "title": "És 64 hellyel?",
+        "hint": "Szélesítse a sort, és sorsoljon új számokat. Meddig fut a leghosszabb átvitel?",
+        "again": "Új számok",
+        "rows": "A, B, az átvitelek és az összeg",
+        "caption": "A teli cella 1-est jelent. Minden sáv egy átvitel: ott keletkezik, ahol mindkét számban 1 áll, és balra fut, amíg pontosan egy 1 van. A vastag a leghosszabb.",
+        "width": "Helyek",
+        "width_hint": "Hány kapcsolója van mindkét számnak.",
+        "status": "A leghosszabb átvitel ennyi helyen fut végig: {{longest}}. A legnagyobb szám ezeken a kapcsolókon: {{largest}}.",
+        "status_none": "Ez a két szám nem okoz átvitelt. A legnagyobb szám ezeken a kapcsolókon: {{largest}}.",
+        "longest": "Leghosszabb átvitel",
+        "longest_note": "helyekben, ennél a két számnál",
+        "mean": "Átlagosan",
+        "mean_note": "az összes számpárra",
+        "gates": "Kapuk",
+        "steps": "Lépések, legfeljebb",
+        "steps_note": "egyik kapu a másik után"
+      },
+      "chart": {
+        "worst": "legrosszabb eset",
+        "mean": "átlag az összes számpárra",
+        "axis_run": "leghosszabb átvitel (helyek)",
+        "axis_places": "helyek",
+        "caption": "Meddig fut a leghosszabb átvitel: a legrosszabb esetben minden helyen át, átlagosan csak néhányon. A függőleges vonal a választott szélesség."
+      },
+      "model": {
+        "intro": "Egy kapcsoló csak a be- és a kikapcsolt állást ismeri, vagyis az 1-et és a 0-t. Hogy ebből számok legyenek, minden kapcsoló kétszer annyit ér, mint a jobb oldali szomszédja:",
+        "value": "A szám értéke azoknak a helyeknek az összege, amelyeknek a kapcsolója be van kapcsolva. 0110 értéke 4 + 2 = 6.",
+        "half_intro": "Két számjegy együtt 0, 1 vagy 2. Két kapu ezt kettes számrendszerben írja fel; a nevük fél-összeadó:",
+        "half": "A lámpa akkor ég, ha a két számjegyből pontosan egy 1. Ha mindkettő az, sötét marad, és a 2 átvitelként a következő helyre megy.",
+        "full": "Jobbról még egy átvitel érkezik. Egy második fél-összeadó veszi fel, és egy OR adja tovább, amit bármelyikük átvisz.",
+        "full_numbers": "A két fél-összeadó sosem ad átvitelt egyszerre: ha g = 1, akkor x = 0. Így s és c′ mindig az egyesek számát tartalmazza, 0 és 3 között, kettes számrendszerben.",
+        "nand": "Egyetlen kapufajta is elég. Egy NAND csak akkor van kikapcsolva, ha mindkét bemenete be van kapcsolva, és négy ilyenből XOR lesz.",
+        "nand_numbers": "Két XOR, egyenként négy NAND, és egy kilencedik az átvitelhez: ez az egész hely; négy helyhez így 20 helyett 36 kapu kell.",
+        "row": "A sorban minden hely átvitele a következő hely harmadik vezetéke. Az utolsó, az ötödik lámpa 16-ot ér.",
+        "row_numbers": "5 + 11 = 16: itt minden helyen van átvitel. Az ötödik lámpa nélkül a másik négy 0-t mutat: úgy számolnak, mint egy kilométeróra, 15 után megint 0 jön.",
+        "delay": "Minden kapuhoz egy lépés kell. Ha minden hely öt kapuból áll, a leghosszabb út az első helyen három kapun, minden továbbin kettőn vezet át.",
+        "delay_numbers": "Ez négy helynél 9, 32 helynél 65 lépés; helyenként kilenc NAND kapuval négy helynél 12. Az 1111 + 0001 összeghez helyenként öt kapuval 8 kell, és útközben a lámpák 14-et, 12-t, 8-at és 0-t mutatnak, mielőtt megjelenik a 16. Aki leolvassa az eredményt, annak tehát a legrosszabb esetet kell kivárnia. A processzorok ezért további kapukkal előre meghatározzák az átviteleket (Weinberger és Smith, 1958).",
+        "signed": "A negatív számokhoz nem kell új áramkör. Csak a legmagasabb helyet kell negatívnak venni, és −B úgy keletkezik, hogy B minden kapcsolóját átbillentjük, és hozzáadunk 1-et.",
+        "signed_numbers": "Így 1111 értéke −1, mert 1111 + 0001 eredménye 0000. A 7 − 3 helyett a sor 0111 + 1100 + 1-et számol, és 4-et mutat. 7 + 1 esetén −8-at mutat: a 8 négy helyen már nem fér el.",
+        "mean": "Átvitel ott keletkezik, ahol mindkét számjegy 1, és ott fut tovább, ahol pontosan az egyik az. Ezért egy v helyből álló lánc esélye minden további hellyel feleződik.",
+        "mean_numbers": "Az összes számpár átlagában a leghosszabb átvitel 4 helynél 1,2, 40 helynél 4,62, 64 helynél 5,3 helyen fut át. Kétszer annyi hely átlagosan körülbelül eggyel több. Így számolta ki Burks, Goldstine és Neumann 1946-ban a tervezett, 40 helyes gépükhöz.",
+        "history": "Leibniz 1703-ban tette közzé a 0-val és 1-gyel való számolást. Ez az oldal az ő első példájával kezdődik: 110 + 111 = 1101. Claude Shannon 1937-ben a MIT-n írt diplomamunkájában megmutatta, hogy a kapcsolóáramkörök a logika szabályait követik, és ezekkel relés elektromos összeadót tervezett. Nagyjából ugyanekkor George Stibitz a konyhaasztalán épített egyet, egyetlen helyre, kiselejtezett relékből."
+      },
+      "computed": {
+        "system": "Itt semmit sem integrálunk. Az állapot nullák és egyesek listája, minden kapuhoz egy. Minden lépésben az összes kapu egyszerre nézi, milyenek voltak a bemenetei az előző pillanatban:",
+        "step": "Ha már semmi sem változik, a sor nyugalomban van. Mivel egyetlen vezeték sem vezet vissza, mindig eljut oda, akkor is, ha Ön útközben még átbillent egy kapcsolót.",
+        "wide": "A szélesebb számok egy egyszerű véletlenszám-generátorból jönnek, minden számjegy egyforma eséllyel 0 vagy 1. Az átlagot nem sorsoljuk, hanem a p képletével számoljuk ki az összes számpárra.",
+        "left_out": "Kimaradt: a feszültségek, és hogy a különféle kapuk különböző ideig dolgoznak; az átvitel rövidebb útjai; az órajel, amely kivárja, míg a lámpák helyesek; a szorzás. Egy lépés itt 0,6 másodpercig tart, hogy látni lehessen."
+      },
+      "sweet": {
+        "count": "Egy hely nem tudja, mit számol. Csak azt számlálja, hogy a három vezetékéből hány van bekapcsolva, és ezt a számot kettes számrendszerben írja ki: jobbra a lámpa, balra az átvitel. Egy vagy három vezetéknél ég a lámpa; kettőtől felfelé az átvitel továbbmegy. Minden mást a sor végez el.",
+        "count_caption": "Keretben az áll, amit a nyitott hely ({{value}}) számlál, ha a sor nyugalomban van.",
+        "wiring": "És maguk a kapuk is kapcsolók. Kettő egymás után csak akkor enged át áramot, ha mindkettő zárva van. Kettő egymás mellett akkor, ha az egyik zárva van. A harmadikat a lépcsőházból ismeri: egy kapcsoló lent, egy fent, és mindkettő megváltoztatja a fényt.",
+        "wiring_caption": "a és b úgy áll, mint a nyitott helyen. A lépcsőházban akkor ég a lámpa, ha a két kapcsoló különbözőképpen áll.",
+        "relay": "Már csak az hiányzik, hogy az egyik áramkör átbillentse a következő kapcsolóját. Erre képes a relé, egy elektromágneses kapcsoló, ma pedig a tranzisztor. Egyébként a „Minden lámpa égjen” játékhoz sem kell több, mint tudni, hogy páros vagy páratlan, és erről ismeri fel a hibát „A hiba, amely elárulja magát” is."
+      },
+      "symbols": {
+        "A": "az A szám értéke",
+        "aj": "a j-edik hely számjegye, 0 vagy 1; j = 0 a jobb szélső",
+        "n": "a helyek száma",
+        "ab": "a hely két számjegye, 0 vagy 1",
+        "x": "1, ha a kettőből pontosan egy 1",
+        "g": "1, ha mindkettő 1",
+        "xor": "XOR, a kizáró vagy: 1, ha a kettő különbözik",
+        "c": "a jobbról érkező átvitel",
+        "s": "a hely lámpája",
+        "c1": "átvitel a következő helyre",
+        "or": "OR: 1, ha a kettőből legalább egy 1",
+        "nand": "NAND: csak akkor 0, ha mindkettő 1, különben 1",
+        "h": "a négy NAND közül az első kimenete",
+        "AB": "a két szám a kapcsolókon",
+        "c0": "kilencedik kapcsoló: eggyel több vagy sem",
+        "cn": "az utolsó átvitel, az ötödik lámpa",
+        "S": "a helyek alatti lámpák száma",
+        "T": "legfeljebb szükséges lépések helyenként öt kapuval, egy kapu egy lépés",
+        "Apm": "ugyanazon számjegyek értéke, előjellel olvasva",
+        "Bbar": "B minden kapcsolója átbillentve",
+        "mod": "egyenlő, 2 n-edik hatványának többszöröseitől eltekintve, amelyeket az utolsó átvitel visz",
+        "an": "a leghosszabb átvitel helyekben, az összes n helyes számpár átlagában",
+        "pn": "annak esélye, hogy egy átvitel v vagy több helyen fut át; 0, ha v nagyobb, mint n",
+        "v": "egy átvitel hossza helyekben",
+        "y": "az i-edik kapu kimenete, 0 vagy 1",
+        "uw": "a két bemenete: kapcsolók vagy más kapuk kimenetei",
+        "f": "a szabálya: AND, OR, XOR vagy NAND",
+        "k": "lépés"
+      }
+    },
+    "checks": {
+      "cases": {
+        "adder": {
+          "leibniz": {
+            "title": "Leibniz, 1703: 101 + 1011",
+            "setting": "A = 5, B = 11.",
+            "reads": "Leibniz nullákkal és egyesekkel egymás alá írja az 5 + 11-et, és 10000-t kap, vagyis 16-ot.",
+            "why": "Az egész sort ellenőrzi egy nyomtatott példán, amelyben minden helyen van átvitel. Leibniz mindegyik alá pontot tett."
+          },
+          "shannon": {
+            "title": "Shannon szabálya egy helyre",
+            "setting": "A három vezeték mind a nyolc állapota; az utolsó van beállítva, mindhárom bekapcsolva.",
+            "reads": "Shannon szerint az összeg számjegye 1, ha pontosan egy vagy mindhárom számjegy 1, az átvitel pedig 1, ha kettő vagy három az. Ez mind a nyolc esetben teljesül.",
+            "why": "Egyetlen helyet ellenőriz teljesen; ennél a nyolcnál több állapot nincs."
+          },
+          "nine_nand": {
+            "title": "Egy hely kilenc NAND-ból",
+            "setting": "Egy hely ebből áll: kilenc NAND.",
+            "reads": "Négy NAND minden XOR-hoz és egy az átvitelhez, összesen kilenc (Wikipédia).",
+            "why": "A második felépítést ellenőrzi: a kapuit csak akkor számoljuk, ha mind a nyolc állapotban jól számlál, és valóban csak NAND van benne."
+          },
+          "sixty_five": {
+            "title": "32 hely: 65 lépés",
+            "setting": "32 hely.",
+            "reads": "Három kapu az első helyen és kettő a másik 31 mindegyikén: ez 65 (Wikipédia).",
+            "why": "Az átvitel útját ellenőrzi: az oldal a legkedvezőtlenebb kapcsolót billenti át, és a nyugalomig számolja a lépéseket, a képlet nélkül."
+          },
+          "minus_one": {
+            "title": "−1 + 3 = 2",
+            "setting": "A = 1111, B = 0011, előjellel olvasva.",
+            "reads": "1111 + 0011 eredménye 10010. Az ötödik hely nélkül 0010 marad, vagyis 2 (Wikipédia).",
+            "why": "Az előjeles olvasást ellenőrzi: előjel nélkül 15 + 3 = 18 állna ott."
+          },
+          "average": {
+            "title": "40 hely: átlagosan 4,62",
+            "setting": "40 hely.",
+            "reads": "Burks, Goldstine és Neumann a leghosszabb átvitel átlagát 40 helynél 4,62-nek adja meg.",
+            "why": "A második kártya görbéjét ellenőrzi az 1946-os jelentés számával. Az oldal 4,619-et számol; a jelentés két tizedesjegyet ad."
+          }
+        }
+      },
+      "symbols": {
+        "adder_two": "kettes számrendszerben olvasva",
+        "adder_abc": "a hely két számjegye és a jobbról jövő átvitel",
+        "adder_s": "a hely lámpája",
+        "adder_c1": "átvitel a következő helyre",
+        "adder_wires": "egy kapu két bemenete, 0 vagy 1",
+        "adder_nand": "NAND: nem mindkettő",
+        "adder_T": "legfeljebb szükséges lépések",
+        "adder_n": "a helyek száma",
+        "adder_an": "a leghosszabb átvitel helyekben, az összes számpár átlagában",
+        "adder_pn": "annak esélye, hogy egy átvitel v vagy több helyen fut át"
+      }
+    }
+  }
+}

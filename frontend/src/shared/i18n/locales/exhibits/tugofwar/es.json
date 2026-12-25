@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "tugofwar": {
+      "at": {
+        "ice": "Dos personas están frente a frente en el hielo y sujetan una cuerda. Una la recoge mano sobre mano, la otra solo se agarra a ella. ¿Quién resbala?",
+        "page": "Aquí la persona de la izquierda pesa 40 kg, la de la derecha 80 kg, y entre ellas hay 9 m de cuerda. Usted decide quién tira y con qué fuerza, cuánto pesan las dos y sobre qué están: hielo sin ningún rozamiento, patines, zapatos sobre hielo o sobre madera."
+      },
+      "view_ice": "Dos personas con una cuerda entre ellas, bajo el suelo la fuerza igual en ambos extremos, su centro de masas común y lo que ha resbalado cada una",
+      "view_way": "La posición de las dos a lo largo del tiempo hasta que se encuentran; a trazos, su centro de masas común",
+      "view_spot": "El punto de encuentro según la fuerza: sin rozamiento siempre a 6 m, con rozamiento más lejos de la persona ligera",
+      "scene": {
+        "center": "centro de masas común",
+        "way": "resbalado: {{way}}"
+      },
+      "floors": {
+        "smooth": "hielo sin rozamiento",
+        "skates": "patines sobre hielo",
+        "shoes_ice": "zapatos sobre hielo",
+        "wood": "zapatos sobre madera"
+      },
+      "chart": {
+        "axis_place": "posición, m desde la izquierda",
+        "axis_time": "tiempo hasta {{s}} s",
+        "caption": "Dónde están las dos hasta que se encuentran; a trazos, su centro de masas común. Si nadie resbala, las líneas quedan horizontales."
+      },
+      "spot": {
+        "axis_place": "encuentro, m desde la ligera",
+        "axis_pull": "fuerza hasta {{n}} N",
+        "caption": "Dónde se encuentran 40 kg y 80 kg con 9 m de cuerda. Sin rozamiento, siempre a 6 m. Con rozamiento, el punto queda más lejos de la persona ligera y se acerca a 6 m si se tira fuerte; si se tira flojo, solo resbala la ligera, los 9 m enteros."
+      },
+      "play": {
+        "title": "Acerque a las dos personas",
+        "hint": "La izquierda tira, la derecha solo se agarra. Adivine dónde se encontrarán y ponga en marcha. Luego haga tirar a la derecha. Y por último ponga a las dos sobre madera.",
+        "hauler": "¿Quién recoge la cuerda?",
+        "haulers": {
+          "left": "Izquierda",
+          "both": "Las dos",
+          "right": "Derecha"
+        },
+        "pull": "Fuerza en la cuerda",
+        "pull_hint": "Actúa igual en ambos extremos. También quien solo se agarra tiene que sujetar con esa fuerza.",
+        "slip": "Tirar hasta que alguien resbale",
+        "left_kg": "Masa a la izquierda",
+        "right_kg": "Masa a la derecha",
+        "floor_left": "Bajo los pies, izquierda",
+        "floor_right": "Bajo los pies, derecha",
+        "gap": "Cuerda entre las dos",
+        "caption": "Las flechas bajo el suelo son la fuerza sobre cada persona: siempre igual de largas. Quien recoge cuerda la tiene enrollada detrás.",
+        "status": {
+          "ready_left": "La izquierda tira con {{pull}} N, la derecha solo se agarra. ¿Dónde se encontrarán?",
+          "ready_both": "Las dos recogen cuerda, la fuerza en la cuerda es de {{pull}} N. ¿Dónde se encontrarán?",
+          "ready_right": "La derecha tira con {{pull}} N, la izquierda solo se agarra. ¿Dónde se encontrarán?",
+          "slide_both": "Las dos resbalan una hacia la otra.",
+          "slide_left": "Solo resbala la izquierda; a la derecha aguantan los pies.",
+          "slide_right": "Solo resbala la derecha; a la izquierda aguantan los pies.",
+          "met_smooth": "La izquierda ha resbalado {{left}} m, la derecha {{right}} m. Se encuentran en su centro de masas común, que no se ha movido.",
+          "met_ground": "La izquierda ha resbalado {{left}} m, la derecha {{right}} m. Al empezar, su centro de masas común estaba a {{center}} m del sitio de la izquierda.",
+          "met_left": "La izquierda ha resbalado los {{gap}} m enteros; a la derecha han aguantado los pies.",
+          "met_right": "La derecha ha resbalado los {{gap}} m enteros; a la izquierda han aguantado los pies.",
+          "stuck": "Con {{pull}} N no resbala nadie: a la izquierda los pies aguantan hasta {{hold_left}} N, a la derecha hasta {{hold_right}} N."
+        },
+        "tiles": {
+          "time": "Tiempo hasta el encuentro",
+          "center": "Centro de masas al empezar, desde la izquierda",
+          "speed_left": "Velocidad izquierda al encontrarse",
+          "speed_right": "Velocidad derecha al encontrarse",
+          "energy_left": "Energía cinética izquierda",
+          "energy_right": "Energía cinética derecha",
+          "work_left": "Trabajo de las manos, izquierda",
+          "work_right": "Trabajo de las manos, derecha",
+          "heat": "Calor por rozamiento",
+          "hold_left": "Pies izquierda aguantan hasta",
+          "hold_right": "Pies derecha aguantan hasta"
+        }
+      },
+      "model": {
+        "intro": "Una cuerda ligera tira igual en ambos extremos, la recoja quien la recoja. Quien solo se agarra tiene que sujetarla con la misma fuerza con que tira la otra persona.",
+        "force": "Sobre las dos actúa la misma fuerza. Quien pesa la mitad gana velocidad el doble de rápido.",
+        "meet": "Los caminos recorridos son inversamente proporcionales a las masas. El punto de encuentro es el centro de masas común; la fuerza no aparece en la fórmula.",
+        "meet_numbers": "Con 40 kg y 80 kg y 9 m de cuerda son 6 m para la persona ligera y 3 m para la pesada. Con 40 N tarda 3,5 s, y al final van a 3,46 y 1,73 m/s. Tirar cuatro veces más fuerte reduce el tiempo a la mitad, 1,7 s; el sitio no cambia.",
+        "rocket_link": "Las fuerzas entre las partes no desplazan el centro de masas común. Cómo avanzar a pesar de ello, lanzando algo hacia atrás, lo muestra",
+        "energy": "La fuerza por la cuerda recogida es el trabajo de las manos. En hielo sin rozamiento todo se convierte en movimiento, y la persona ligera recibe la parte mayor.",
+        "energy_numbers": "40 N por 9 m son 360 J: 240 J para los 40 kg, 120 J para los 80 kg. Aquí sí cuenta quién tira: si solo una persona recoge la cuerda, sus manos hacen los 360 J, también para el movimiento de la otra.",
+        "cannon_link": "También en un choque lo ligero puede llevarse mucha energía, como se ve en",
+        "hold": "La fuerza puede ser como máximo así para que los pies aguanten. Cuanto más pesa alguien y mejor agarra el suelo, más resisten.",
+        "hold_numbers": "Sobre madera, los pies de 40 kg aguantan hasta 353 N, los de 80 kg hasta 706 N. Hasta 353 N no pasa nada. Con un poco más de fuerza resbala la persona ligera, y la pesada se queda en su sitio.",
+        "slide": "A quien ya resbala, el suelo todavía lo frena, aunque menos.",
+        "slide_numbers": "Con patines y 40 N, las dos se encuentran a 6,5 en vez de a 6 m, porque el suelo frena más a la persona pesada. Con 400 N son solo 6,04 m. Entre 16 y 31 N resbala solo la ligera; por debajo, nadie.",
+        "table": "Los coeficientes de rozamiento son valores aproximados de la tabla de un libro de texto (OpenStax), primero estático, luego dinámico: acero sobre hielo 0,04 y 0,02, zapatos sobre hielo 0,1 y 0,05, zapatos sobre madera 0,9 y 0,7. El hielo sin ningún rozamiento solo existe en el modelo."
+      },
+      "symbols": {
+        "m": "masas de las dos",
+        "m1": "masa de una persona",
+        "a": "con qué rapidez ganan velocidad",
+        "a1": "con qué rapidez gana velocidad la persona",
+        "F": "fuerza en la cuerda",
+        "s1": "camino de la primera persona hasta el encuentro",
+        "D": "cuerda entre las dos al empezar",
+        "E": "energías cinéticas al encontrarse",
+        "mus": "coeficiente de rozamiento estático: cuánto agarra el suelo",
+        "muk": "coeficiente de rozamiento dinámico: cuánto frena el suelo al resbalar",
+        "g": "aceleración de la gravedad",
+        "T": "tiempo hasta el encuentro"
+      },
+      "computed": {
+        "closed": "La fuerza no cambia de principio a fin, así que las dos ganan velocidad de manera uniforme. No hacen falta pasos de tiempo: posición y velocidad salen directamente de las fórmulas en cada instante. La imagen va tan rápido como en la realidad.",
+        "time": "Entre las dos tienen que recorrer toda la cuerda; de ahí sale el tiempo, y de él el camino de cada una.",
+        "left_out": "Se dejan fuera el peso de la cuerda y su estiramiento, el aire, los tirones y las fuerzas inclinadas, y que uno puede caerse. Cada persona es un punto allí donde sus manos sujetan la cuerda.",
+        "real": "El juego real es más que esto: los equipos se apoyan inclinados en el suelo, y quien gana camina hacia atrás. En un experimento de aula de 2020, la fuerza en la cuerda solía bajar en cuanto un lado se imponía. Quien hace perder el equilibrio a los otros les quita la fuerza."
+      },
+      "sweet": {
+        "trick": "Se arrastra a las dos. La cuerda tira igual a izquierda y a derecha, y en hielo liso nada retiene a nadie. Quien tira de la otra persona tira siempre también de sí misma.",
+        "spot": "Por eso el punto de encuentro también es siempre el mismo: el centro de masas común, donde un balancín con las dos estaría en equilibrio. Solo una fuerza de fuera podría desplazarlo. Tirar más fuerte las junta antes, pero no en otro sitio.",
+        "ground": "En el suelo firme existe esa fuerza de fuera: sujeta los pies. Por eso, en este modelo no decide quién tira más de la cuerda, sino a quién le aguantan mejor los pies. Así, 40 kg sobre madera atraen a 80 kg con zapatos sobre hielo, con 100 N en 4,9 s."
+      }
+    },
+    "checks": {
+      "cases": {
+        "tugofwar": {
+          "meet": {
+            "title": "Encuentro de 58 kg y 78 kg: 4,6 m",
+            "setting": "58 kg y 78 kg, 8 m de cuerda, hielo sin rozamiento.",
+            "reads": "El camino de la persona de la izquierda hasta el encuentro.",
+            "why": "Comprueba el punto de encuentro con un ejercicio de clase de física. Está redondeado a una décima de metro, y esa es la tolerancia."
+          },
+          "waist": {
+            "title": "Solo tira una: aun así, en el medio",
+            "setting": "Dos veces 60 kg, 6 m de cuerda, solo tira la izquierda.",
+            "reads": "El camino de la persona de la izquierda hasta el encuentro.",
+            "why": "Comprueba que quién tira no influye en el punto de encuentro. El ejercicio pregunta justo eso.",
+            "step": "Si tiran las dos, según el ejercicio cada una resbala 3 m. Si tira solo una, por la tercera ley de Newton la cuerda actúa igual de fuerte sobre la otra. Las fuerzas no cambian, y los caminos tampoco: 6 m / 2 = 3 m."
+          },
+          "speeds": {
+            "title": "90 kg van a dos tercios de la velocidad de 60 kg",
+            "setting": "60 kg y 90 kg, 20 m de cuerda, hielo sin rozamiento.",
+            "reads": "La velocidad de la derecha dividida por la de la izquierda al encontrarse.",
+            "why": "Comprueba que las velocidades son inversamente proporcionales a las masas.",
+            "step": "Las dos parten del reposo, y masa por velocidad crece igual en ambas: 60 kg · v₁ = 90 kg · v₂. De ahí v₂/v₁ = 60/90 = 0,667."
+          },
+          "energies": {
+            "title": "Doble masa, mitad de energía",
+            "setting": "40 kg y 80 kg, hielo sin rozamiento.",
+            "reads": "La energía cinética de la derecha dividida por la de la izquierda.",
+            "why": "Comprueba el reparto de la energía con lo que vale para el retroceso de un arma. También allí las dos partes reciben el mismo impulso."
+          },
+          "grip": {
+            "title": "Los zapatos sobre madera aguantan 80 kg hasta 706 N",
+            "setting": "40 kg y 80 kg con zapatos sobre madera, fuerza 600 N.",
+            "reads": "La mayor fuerza que aguantan los pies de la derecha.",
+            "why": "Comprueba cuánto aguanta el suelo, con el coeficiente de rozamiento estático de un libro de texto.",
+            "step": "Coeficiente de rozamiento estático por el peso: 0,9 · 80 kg · 9,80665 m/s² = 706 N."
+          },
+          "shoes": {
+            "title": "40 kg sobre madera atraen a 80 kg sobre hielo: 4,9 s",
+            "setting": "A la izquierda 40 kg sobre madera, a la derecha 80 kg con zapatos sobre hielo, 9 m de cuerda, fuerza 100 N.",
+            "reads": "El tiempo hasta que la persona de la derecha llega a la de la izquierda.",
+            "why": "Comprueba que decide el suelo: la persona ligera se queda en su sitio, la pesada resbala.",
+            "step": "A la izquierda el suelo aguanta hasta 353 N, a la derecha solo hasta 78 N. De los 100 N, al resbalar el rozamiento se lleva 0,05 · 80 kg · 9,80665 m/s² = 39,2 N. El resto acelera 80 kg a 0,76 m/s², y 9 m tardan √(2 · 9 m / 0,76 m/s²) = 4,87 s."
+          }
+        }
+      },
+      "symbols": {
+        "tugofwar_s1": "camino de la primera persona hasta el encuentro",
+        "tugofwar_D": "cuerda entre las dos al empezar",
+        "tugofwar_m": "masas de las dos",
+        "tugofwar_F": "fuerza en la cuerda",
+        "tugofwar_g": "aceleración de la gravedad",
+        "tugofwar_T": "tiempo hasta el encuentro",
+        "tugofwar_mus": "coeficiente de rozamiento estático: cuánto agarra el suelo",
+        "tugofwar_muk": "coeficiente de rozamiento dinámico: cuánto frena el suelo al resbalar",
+        "tugofwar_v": "velocidades de las dos al encontrarse",
+        "tugofwar_E": "energías cinéticas al encontrarse",
+        "tugofwar_Fmax": "mayor fuerza que aguantan los pies",
+        "tugofwar_a2": "con qué rapidez gana velocidad la persona de la derecha"
+      }
+    }
+  }
+}

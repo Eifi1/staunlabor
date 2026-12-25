@@ -1,0 +1,143 @@
+{
+  "experiments": {
+    "galton": {
+      "at": {
+        "funnel": "En haut un entonnoir plein de billes, en dessous douze rangées de clous, en bas treize cases. Les billes partent une à une et rebondissent à gauche ou à droite sur chaque clou.",
+        "heap": "Personne ne peut prédire le chemin d’une bille. Et pourtant, en bas, le même tas se forme chaque fois : haut au milieu, plat vers les bords, une cloche.",
+        "tilt": "Si la planche est inclinée, la cloche glisse sur le côté. Mais elle reste une cloche."
+      },
+      "view": "La planche de Galton : l’entonnoir en haut, les clous en dessous, en bas les cases avec les billes tombées",
+      "play": {
+        "title": "Lâcher les billes",
+        "hint": "Lâchez les billes : elles traversent les clous l’une après l’autre, chacune allant à gauche ou à droite sur chaque clou. « Nouvelles billes » lance une nouvelle série avec d’autres nombres aléatoires ; la même série tombe chaque fois de la même façon.",
+        "drop": "Lâcher",
+        "all": "Toutes d’un coup",
+        "new": "Nouvelles billes",
+        "again": "Retour dans l’entonnoir",
+        "caption": "{{rows}} rangées, {{bins}} cases, série {{run}} de {{balls}} billes, schématique. Les barres sont les billes dans chaque case.",
+        "waiting": "Les billes attendent dans l’entonnoir.",
+        "falling": "Les billes tombent.",
+        "done": "Les {{balls}} billes sont toutes tombées. Le milieu du tas est à la case {{mean}}.",
+        "expected": "En tirets : le tas que les chemins laissent attendre."
+      },
+      "figures": {
+        "landed": "Tombées",
+        "mean": "Milieu de la série (case)",
+        "spread": "Dispersion de la série (cases)",
+        "expected_mean": "Milieu attendu n·p",
+        "expected_spread": "Dispersion attendue σ"
+      },
+      "change": {
+        "title": "Modifier la planche",
+        "hint": "Plus ou moins de rangées, une planche inclinée, plus de billes. Chaque changement remet les billes dans l’entonnoir.",
+        "rows": "Rangées",
+        "rows_hint": "Combien de rangées de clous a la planche ; elle a une case de plus que de rangées.",
+        "p": "Part vers la droite",
+        "p_hint": "À quelle fréquence une bille va à droite sur un clou : 0,5 sur une planche horizontale, plus sur une planche penchée vers la droite.",
+        "balls": "Billes",
+        "balls_hint": "Combien de billes compte une série.",
+        "status": "{{rows}} rangées, {{bins}} cases, {{paths}} chemins à travers la planche."
+      },
+      "model": {
+        "intro": "Une bille qui va k fois à droite sur n rangées tombe dans la case k, quel que soit l’ordre. Les cases sont comptées depuis la gauche, de 0 à n.",
+        "paths": "Autant de chemins mènent à la case k : avec douze rangées, un vers chaque bord et 924 des 4096 vers le milieu.",
+        "binomial": "Chaque chemin avec k pas vers la droite a la même probabilité, pᵏ·(1 − p)ⁿ⁻ᵏ. Multipliée par le nombre de chemins, c’est la part de la case : la loi binomiale.",
+        "moments": "Le milieu du tas et sa largeur, en cases : avec douze rangées sur une planche horizontale, la case 6 et 1,73 case.",
+        "normal": "Avec beaucoup de rangées, la loi binomiale s’approche autant qu’on veut de la courbe normale de même milieu et de même largeur (de Moivre et Laplace) : la cloche."
+      },
+      "symbols": {
+        "paths": "nombre de chemins vers la case k",
+        "n": "nombre de rangées",
+        "k": "case, comptée depuis la gauche à partir de 0 ; le nombre de fois où la bille est allée à droite",
+        "share": "part des billes dans la case k",
+        "p": "part vers la droite sur chaque clou",
+        "mu": "milieu du tas",
+        "sigma": "dispersion du tas",
+        "e": "nombre d’Euler, 2,718…"
+      },
+      "computed": {
+        "system": "Rien ici ne bouge selon une équation différentielle : le hasard décide, et la page calcule ce qu’il fait en moyenne. Elle calcule les parts rangée par rangée, comme tombent les billes.",
+        "rows": "Ce qui arrive sur un clou repart pour la part p à droite et 1 − p à gauche : chaque case de la rangée suivante reçoit p de la case en haut à gauche et 1 − p de la case au-dessus. C’est la règle du triangle de Pascal avec des poids ; avec les deux poids égaux à un, elle compte les chemins.",
+        "pj": "part des billes qui arrive à la place k après j rangées",
+        "j": "rangées déjà traversées par les billes",
+        "random": "Les billes elles-mêmes sont tirées par un générateur aléatoire avec une graine (Mulberry32, à partir d’entiers de 32 bits) : la bille i prend les nombres i·n à i·n + n − 1, un par rangée, et va à droite là où son nombre est inférieur à p. La même graine donne les mêmes billes dans votre navigateur, dans le moteur de calcul de la page et dans ses tests ; « Nouvelles billes » prend la suivante. Le vol des billes n’est que dessiné.",
+        "check": "Les tests de la page recalculent les parts de chaque planche jusqu’à 24 rangées en fractions exactes et vérifient le milieu et la dispersion. Dans une série de 5000 billes, chaque case reste à moins de quatre écarts types de son nombre attendu. Tout est calculé dans votre navigateur, avec les mêmes formules que dans le moteur de calcul de la page.",
+        "left_out": "Laissé de côté : comment l’inclinaison ou la forme des clous fixe p, car la page prend p comme donné, le même sur chaque clou ; les billes qui sautent par-dessus deux clous ou se heurtent, ce qui élargit le tas sur une vraie planche ; les cases qui se remplissent."
+      },
+      "sweet": {
+        "paths": "L’astuce : chaque bille seule est pur hasard, mais le tas ne l’est pas. C’est le nombre de chemins qui le décide. Douze rangées offrent 4096 chemins, tous également probables : un seul vers chaque case du bord, 924 vers celle du milieu. C’est pourquoi près d’un quart des billes tombe au milieu, 22,6 %, et seulement une sur 4096 dans une case du bord.",
+        "middle": "Les trois cases du milieu reçoivent 61 % des billes, les trois cases de chaque bord ensemble seulement 3,9 %. Le milieu est à la case 6, la dispersion vaut 1,73 case.",
+        "all": "Chemins à travers {{rows}} rangées",
+        "peak": "Chemins vers la case {{bin}}",
+        "edge": "Chemins vers le bord",
+        "normal": "Avec plus de rangées, la cloche s’élargit, mais moins vite que la planche : la dispersion croît comme la racine du nombre de rangées, avec deux fois plus seulement 1,41 fois plus large, de 1,73 à 2,45 cases. Et elle s’approche toujours plus de la courbe normale ; avec 24 rangées, la case du milieu n’est plus que 1,0 % en dessous."
+      },
+      "chart": {
+        "hint": "La part de chaque case sur la planche que vous avez construite, et la courbe normale de même milieu et de même dispersion.",
+        "binomial": "part de la case",
+        "normal": "courbe normale",
+        "share": "Part",
+        "bin": "Case"
+      }
+    },
+    "checks": {
+      "cases": {
+        "galton": {
+          "eight_rows": {
+            "title": "Huit rangées, la case du milieu",
+            "setting": "Huit rangées, planche horizontale (p = 0,5).",
+            "reads": "C(8, 4) = 70 des 2⁸ = 256 chemins mènent à la case du milieu de huit rangées, chacun avec la probabilité 1/256.",
+            "why": "Vérifie les parts que la page calcule rangée par rangée contre la formule fermée : 70/256 = 0,2734375, exactement."
+          },
+          "paths": {
+            "title": "Les chemins vers le milieu",
+            "setting": "Douze rangées, comme la planche de l’exposition.",
+            "reads": "Le nombre de chemins vers la case k est le coefficient binomial n!/(k!·(n − k)!).",
+            "why": "Vérifie le nombre que cite l’astuce : 924 chemins vers la case du milieu, calculés ici avec des factorielles, sur la page par des additions dans le triangle de Pascal."
+          },
+          "tilted_mean": {
+            "title": "Une planche inclinée : le milieu",
+            "setting": "Douze rangées, sept rebonds sur dix vers la droite (p = 0,7).",
+            "reads": "Le milieu de la loi binomiale est n·p = 12 · 0,7 = 8,4.",
+            "why": "Vérifie que les parts de la page ont le bon milieu sur une planche inclinée aussi : Σ k·P(k) = 8,4 cases."
+          },
+          "tilted_spread": {
+            "title": "Une planche inclinée : la dispersion",
+            "setting": "Douze rangées, p = 0,7.",
+            "reads": "La variance est n·p·(1 − p) = 12 · 0,7 · 0,3 = 2,52 ; la dispersion en est la racine, 1,59 case.",
+            "why": "Vérifie la largeur du tas : Σ (k − μ)²·P(k) = 2,52, à 10⁻¹² près."
+          },
+          "seeded_run": {
+            "title": "La série de l’exposition",
+            "setting": "Douze rangées, planche horizontale, 500 billes, graine 1874.",
+            "reads": "Le milieu attendu est n·p = 6. Le milieu de N billes se disperse autour avec l’erreur type σ/√N, ici √3/√500 = 0,077 case.",
+            "why": "Vérifie les billes que lâche la page : leur milieu, 5,876, est à 1,6 erreur type de 6. Trois sont permises, 3,87 % de 6. Un générateur aléatoire qui favoriserait un côté échouerait ici.",
+            "step": "Les sources donnent le milieu n·p et la dispersion σ = √(n·p·(1 − p)) d’une bille, et l’erreur type σ/√N du milieu de N billes. Le milieu d’une série ne s’écarte de plus de trois erreurs types que dans environ trois séries sur mille ; c’est l’écart permis, 3·√3/(√500·6) = 3,87 %."
+          },
+          "de_moivre": {
+            "title": "24 rangées et la courbe normale",
+            "setting": "24 rangées, planche horizontale, la case du milieu.",
+            "reads": "La courbe normale de milieu n·p = 12 et de variance n·p·q = 6 a au milieu la hauteur 1/√(2π·6) = 0,16287.",
+            "why": "Vérifie à quel point la cloche de la page s’approche de la courbe normale : la case du milieu a 0,16118, 1,036 % de moins.",
+            "step": "De Moivre et Laplace disent seulement que le rapport tend vers 1. À quelle vitesse, la série du coefficient binomial central le dit : avec n = 2m rangées, la case du milieu vaut C(2m, m)/4ᵐ = (1 − 1/(8m) + 1/(128m²) + …)/√(πm), et 1/√(πm) est exactement la hauteur de la courbe normale. Elle est donc 1/(8m) − 1/(128m²) − … en dessous ; le premier terme est permis, 1/(8m) = 1,042 % pour m = 12."
+          }
+        }
+      },
+      "symbols": {
+        "galton_share": "part des billes dans la case k",
+        "galton_rows": "nombre de rangées",
+        "galton_bin": "case, comptée depuis la gauche à partir de 0",
+        "galton_p": "part vers la droite sur chaque clou",
+        "galton_mean": "milieu de la loi",
+        "galton_paths": "nombre de chemins vers la case k",
+        "galton_variance": "variance de la loi, en cases au carré",
+        "galton_run_mean": "milieu d’une série",
+        "galton_balls": "nombre de billes d’une série",
+        "galton_ball_bin": "case de la bille i",
+        "galton_standard_error": "erreur type du milieu d’une série",
+        "galton_q": "part vers la gauche, 1 − p",
+        "galton_half": "moitié du nombre de rangées, n/2"
+      }
+    }
+  }
+}

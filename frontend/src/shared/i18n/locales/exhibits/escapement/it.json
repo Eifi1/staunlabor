@@ -1,0 +1,203 @@
+{
+  "experiments": {
+    "escapement": {
+      "at": {
+        "movement": "Il movimento di un orologio a colonna, aperto davanti: il pendolo che batte il secondo, lungo poco meno di un metro; sopra, l’ancora con le sue due palette sulla ruota di scappamento a 30 denti, il cui asse porta la lancetta dei secondi. Accanto pende dalla sua corda un peso di 12 libbre.",
+        "push": "Avviato a mano, il pendolo oscilla. A ogni oscillazione l’ancora lascia avanzare la ruota di mezzo dente, e il dente dà al pendolo una piccola spinta. Senza il peso l’oscillazione si spegne; con il peso l’orologio va per otto giorni.",
+        "question": "La spinta viene dal peso, eppure non deve alterare il ritmo. In che punto dell’oscillazione deve arrivare?"
+      },
+      "view_scene": "Il movimento visto davanti: pendolo, ancora, ruota di scappamento con la lancetta dei secondi e il peso",
+      "view_chart": "L’ampiezza del pendolo nel tempo",
+      "view_phase": "L’oscillazione come punto su un cerchio, e tre spinte",
+      "view_places": "Che cosa cambia lo scappamento nell’andamento, secondo dove arriva la spinta",
+      "scene": {
+        "unhooked": "sganciato",
+        "beats": "battiti: {{n}}"
+      },
+      "chart": {
+        "axis_h": "ore",
+        "axis_min": "minuti",
+        "axis_swing": "ampiezza (°)"
+      },
+      "trick": {
+        "before": "prima: in anticipo",
+        "middle": "centro: solo più ampia",
+        "after": "dopo: in ritardo",
+        "round": "gira in senso orario",
+        "anchor": "ancora",
+        "axis_place": "dove arriva la spinta (°, − prima del centro)",
+        "axis_rate": "s al giorno",
+        "caption": "A sinistra l’oscillazione come un punto che percorre un cerchio: in orizzontale l’angolo, in verticale la velocità. Una spinta alza solo la velocità. Al centro punta dritta verso l’esterno: il cerchio cresce e il punto resta dov’era. Prima del centro atterra più avanti, dopo più indietro. A destra, che cosa fa lo scappamento in un giorno secondo dove arriva la spinta, per il peso e la Q sopra: i punti calcolati passo per passo, tratteggiata la media di Hoyng, punteggiata l’ancora."
+      },
+      "play": {
+        "title": "Avviare e lasciar andare",
+        "hint": "Il pendolo parte a mano da 5°. «Graham» lo spinge una volta per battito nel punto scelto, l’«ancora» lo spinge per tutta l’oscillazione. Sganciate il peso e guardate morire l’oscillazione. Con il tempo scorrono uno o dieci minuti in un secondo.",
+        "caption": "A sinistra il movimento: il pendolo pende dietro la ruota, dal perno dell’ancora, disegnato al suo angolo vero, tratteggiata l’ultima ampiezza; la ruota avanza di mezzo dente per battito, e la lancetta sul suo asse è quella dei secondi. A destra l’ampiezza nel tempo, tratteggiata la media di Hoyng dall’ultima modifica, in orizzontale l’ampiezza a regime.",
+        "kind": "Scappamento",
+        "kind_deadbeat": "Graham",
+        "kind_anchor": "Ancora",
+        "hook": "Peso",
+        "hooked": "agganciato",
+        "unhooked": "sganciato",
+        "speeds": {
+          "1": "Tempo reale",
+          "60": "1 min al secondo",
+          "600": "10 min al secondo"
+        },
+        "weight": "Peso alla corda",
+        "weight_hint": "Scende di 1,52 m in otto giorni. Un quarto del suo lavoro arriva al pendolo; il resto si perde nelle ruote e nello scappamento. Il segno: 12 libbre, 5,44 kg.",
+        "place": "Dove arriva la spinta",
+        "place_hint": "Dove lo scappamento di Graham spinge il pendolo, misurato nel suo senso di marcia: negativo prima del centro, positivo dopo. L’ancora spinge per tutta l’oscillazione; per lei il cursore non vale.",
+        "q": "Q del pendolo",
+        "q_hint": "Quanto poco il pendolo perde nell’aria e nella sospensione: Q/π oscillazioni finché l’ampiezza scende a 1/e. Un buon orologio di casa ha circa 10 000. I segni: l’esempio di Hoyng, 2000, e l’orologio Shortt nel suo vuoto, 110 000.",
+        "status": {
+          "free": "Senza il peso: l’oscillazione muore, a 1/e in {{h}} h.",
+          "stops": "Troppo debole: la spinta terrebbe solo {{deg}}° e non raggiunge più il punto della spinta. L’orologio si ferma.",
+          "stops_anchor": "Troppo debole: l’ancora terrebbe solo {{deg}}°, sotto gli 1,72° in cui cambiano le sue palette. L’orologio si ferma.",
+          "settling": "Si assesta: ora {{now}}°, a regime {{steady}}°.",
+          "steady_gains": "A regime a {{deg}}°: l’orologio anticipa di {{s}} s al giorno.",
+          "steady_loses": "A regime a {{deg}}°: l’orologio ritarda di {{s}} s al giorno."
+        },
+        "amplitude_tile": "Ampiezza a regime",
+        "gain_tile": "Andamento al giorno",
+        "gain_note": "rispetto a un piccolo pendolo libero; + anticipa, − ritarda",
+        "circular_tile": "di cui errore circolare",
+        "escapement_tile": "di cui scappamento",
+        "escapement_note": "Media di Hoyng: {{s}} s",
+        "heavier_tile": "10 % di peso in più",
+        "power_tile": "Potenza del peso",
+        "beat_tile": "Spinta per battito",
+        "decay_tile": "Senza peso, a 1/e",
+        "decay_note": "{{n}} oscillazioni",
+        "settle_tile": "A regime dopo"
+      },
+      "model": {
+        "intro": "Il pendolo di questa pagina batte il secondo: una piccola oscillazione dura 2 s andata e ritorno, ogni battito un secondo. La lente è un punto di 15 libbre in fondo a un’asta senza massa. Il calcolo segue l’equazione del moto da cui parte Hoyng (2014) nel suo studio dei pendoli da orologio.",
+        "motion": "L’accelerazione angolare: la gravità verso il centro, l’attrito contro il moto e la coppia τ dello scappamento.",
+        "motion_numbers": "Per 2 s, L = 0,994 m. La lente pesa 6,80 kg; il suo momento d’inerzia è I = M·L² = 6,72 kg·m².",
+        "q_intro": "L’attrito si riassume in un numero, il fattore di qualità Q. Secondo Wikipedia è 2π volte l’energia immagazzinata divisa per la perdita in un’oscillazione, e lo si misura contando le oscillazioni finché l’ampiezza scende a 1/e e moltiplicando per π.",
+        "q": "Il fattore di qualità: 2π volte l’energia divisa per la perdita per oscillazione, o π volte le oscillazioni fino a 1/e.",
+        "q_numbers": "Un buon orologio di casa ha una Q di circa 10 000: senza il peso la sua ampiezza scende a 1/e in 3183 oscillazioni, 1 h 46 min. Con Q = 1000 il calcolo di questa pagina conta le oscillazioni e trova π · 318,2 = 999,6.",
+        "power_intro": "Il lavoro viene dal peso. Un orologio a colonna a otto giorni, secondo l’Antiquarian Horological Society, va tipicamente con 12 libbre che scendono di circa 5 piedi in otto giorni: circa 1/8500 W.",
+        "power": "La potenza del peso che scende, e il lavoro che arriva al pendolo a ogni battito: la quota η di ciò che il peso scende in uno degli N_b battiti.",
+        "power_numbers": "Sono 117,7 µW. Le ruote lasciano scendere il peso di tanto a ogni battito, 2,2 µm, e il peso cede 118 µJ. Un quarto arriva al pendolo, 29,4 µJ; il resto va nell’attrito delle ruote e nelle cadute dello scappamento (ipotesi; secondo Headrick gli scappamenti comuni da soli trasmettono meno della metà). I 3° di Wikipedia a Q 10 000 con una lente di 15 libbre richiederebbero il 24 %.",
+        "balance_intro": "L’orologio tiene il ritmo se ogni battito restituisce quanto il pendolo vi perde. Per una piccola ampiezza è l’ampiezza a regime di Hoyng, λ = (e/2πε)^½, qui nelle grandezze della pagina.",
+        "balance": "Due spinte per oscillazione sostituiscono la perdita 2πE/Q; con l’energia di una piccola oscillazione ne segue l’ampiezza a regime.",
+        "balance_numbers": "Con 12 libbre e Q = 10 000 sono 3,05°, e il pendolo porta 93,6 mJ: ogni spinta ne sostituisce 3,1 decimillesimi. Avviato a mano a 5°, dopo 3,9 h è a regime a meno di un centesimo. Più peso dà più ampiezza, con la radice: due volte più pesante, 1,41 volte più ampia.",
+        "circular_intro": "Il ritmo però non è del tutto uguale: un’ampiezza maggiore dura un po’ di più, l’errore circolare. Wikipedia ne dà la serie.",
+        "circular": "Il periodo con un’ampiezza λ, come multiplo del periodo T₀ di una piccola oscillazione.",
+        "circular_numbers": "Con i 3° di un orologio a colonna secondo Wikipedia perde così 14,80 s al giorno, «circa 15». Il pendolo di questa pagina perde 15,26 s a 3,05°, e un 10 % di peso in più costa altri 1,53 s. Per questo gli orologi a pendolo oscillano poco: a 0,4 rad, 23°, sarebbe un intero per cento, 14 minuti al giorno.",
+        "airy_intro": "Che cosa la spinta stessa cambia nel ritmo lo ha mostrato Airy nel 1826: una spinta nel punto più basso lascia il periodo intatto; prima lo accorcia, dopo lo allunga. Hoyng lo scrive per una spinta nel punto a.",
+        "airy": "Di quanto le spinte allungano l’oscillazione: metà dell’attrito, ε, per la tangente della fase ψ₁ in cui arriva la spinta.",
+        "airy_numbers": "Al centro ψ₁ = 0, e la spinta non cambia nulla: l’orologio perde esattamente il suo errore circolare, e il calcolo passo per passo trova per lo scappamento meno di un millesimo di secondo al giorno. Un grado prima del centro anticipa di 1,50 s al giorno, ogni battito arriva 17 µs prima; un grado dopo ritarda di 1,50 s. Con Q = 2000 l’attrito è cinque volte maggiore e l’ampiezza solo 1,36°: lì un grado prima del centro dà 23,4 s al giorno.",
+        "anchor_intro": "L’ancora spinge il pendolo per tutta l’oscillazione. Hoyng la tratta come una coppia di grandezza fissa che si inverte dove il pendolo passa ϕ₀ = 0,03 rad allontanandosi: dopo, il pendolo spinge indietro la ruota finché torna, poi il dente lo spinge attraverso il centro. Secondo Airy la prima parte non mantiene nulla e accorcia soltanto l’oscillazione.",
+        "anchor": "Di tanto l’ancora accorcia l’oscillazione: metà dell’attrito per una radice che cresce con l’ampiezza. La sua coppia dà per battito lo stesso lavoro della spinta di Graham.",
+        "anchor_numbers": "Con il peso e la Q di questa pagina l’ancora fa anticipare di 6,32 s al giorno, e l’orologio ritarda in tutto di 8,94 s. Con 2 kg oscilla di 1,85°, e un 10 % di peso in più cambia l’andamento dell’ancora di soli 0,01 s al giorno, quello di Graham di 0,56 s: l’ancora compensa quasi l’errore circolare, come scrive Wikipedia seguendo Rawlings. Con Q = 2000 non raggiunge più i suoi 1,72° e si ferma."
+      },
+      "computed": {
+        "system": "L’intero modello è un sistema del primo ordine: l’angolo e la velocità angolare. In mezzo interviene lo scappamento: la spinta di Graham fa saltare la velocità, la coppia dell’ancora si inverte.",
+        "equations": "L’equazione del moto come due equazioni del primo ordine; dove il pendolo passa il punto della spinta, la velocità angolare salta in modo che l’energia cresca di E_b.",
+        "events": "Risolto con il metodo classico di Runge-Kutta ogni 5 ms, 400 passi per oscillazione. Dove il pendolo passa in un passo il punto della spinta o dell’inversione, il calcolo trova l’istante dimezzando il passo 40 volte e agisce esattamente lì; allo stesso modo trova i punti d’inversione. Un battito porta così dalla velocità dopo una spinta a quella dopo la successiva: B(ω).",
+        "secant": "L’orologio è a regime quando un battito restituisce la velocità con cui è cominciato. Il metodo delle secanti cerca questo punto fisso, partendo dall’ampiezza mediata di Hoyng.",
+        "solved": "La durata del battito dà l’andamento, 86 400·(T₀/T − 1) s al giorno; l’errore circolare dal periodo esatto a quell’ampiezza (tramite la media aritmetico-geometrica), lo scappamento come resto. La curva dell’assestamento è quella mediata di Hoyng: λ² si avvicina al valore a regime con e^(−ω₀t/Q). Il browser calcola le stesse righe del server.",
+        "left_out": "Tralasciati: la grandezza della lente e la massa dell’asta; una resistenza dell’aria che cresce con il quadrato della velocità, e la molla di sospensione; la forma reale delle palette (una vera ancora, con le sue facce curve, tiene l’ampiezza quasi fissa quando cambia il peso; qui cresce con la radice del peso); l’attrito delle facce di riposo e la caduta dei denti; l’inerzia della ruota; temperatura e pressione dell’aria."
+      },
+      "sweet": {
+        "trick": "Una spinta cambia solo la velocità del pendolo, non la sua posizione. Nel punto più basso la velocità è già la massima: lì la spinta rende soltanto l’oscillazione più ampia, e il pendolo percorre l’arco più ampio più in fretta, nello stesso tempo. Prima del centro lo porta lì prima; dopo, il pendolo torna più tardi. Per questo lo scappamento di Graham spinge al centro: quanto tira il peso cambia allora solo l’ampiezza. E il pendolo oscilla poco, perché un’altra ampiezza cambi appena il ritmo.",
+        "numbers": "Con il peso e la Q di questa pagina: al centro nulla, un grado prima 1,50 s al giorno di anticipo, un grado dopo 1,50 s di ritardo, l’ancora 6,32 s di anticipo. Resta l’errore circolare: un 10 % di peso in più allarga l’oscillazione e costa 1,53 s al giorno."
+      },
+      "symbols": {
+        "theta": "angolo del pendolo",
+        "omega0": "pulsazione delle piccole oscillazioni",
+        "Q": "fattore di qualità del pendolo",
+        "tau": "coppia dello scappamento",
+        "I": "momento d’inerzia, M·L²",
+        "g": "accelerazione di gravità",
+        "L": "lunghezza del pendolo",
+        "E": "energia del pendolo",
+        "dE": "perdita in un’oscillazione",
+        "N": "oscillazioni finché l’ampiezza scende a 1/e",
+        "P": "potenza del peso",
+        "m": "massa del peso",
+        "h": "discesa in otto giorni",
+        "t": "durata di marcia, otto giorni",
+        "Eb": "lavoro per battito al pendolo",
+        "eta": "quota che arriva al pendolo",
+        "Nb": "battiti in otto giorni",
+        "lambda": "ampiezza",
+        "M": "massa della lente",
+        "T": "periodo",
+        "T0": "periodo di una piccola oscillazione",
+        "dT": "variazione del periodo dovuta allo scappamento",
+        "eps": "metà dell’attrito, 1/(2Q)",
+        "psi1": "fase in cui arriva la spinta",
+        "a": "dove arriva la spinta, nel senso di marcia",
+        "phi0": "angolo in cui si inverte la coppia dell’ancora",
+        "omega": "velocità angolare",
+        "omegak": "velocità dopo la spinta, k-esima stima",
+        "B": "un battito: dalla velocità dopo una spinta a quella dopo la successiva",
+        "F": "ciò che un battito cambia nella velocità"
+      }
+    },
+    "checks": {
+      "cases": {
+        "escapement": {
+          "power": {
+            "title": "Potenza del peso: 117,7 µW",
+            "setting": "L’orologio della pagina: 12 libbre che scendono di 5 piedi in otto giorni.",
+            "reads": "Antiquarian Horological Society: un orologio a colonna a otto giorni del XVII secolo va tipicamente con un peso di 12 libbre (5,44 kg) che scende di circa 5 piedi in otto giorni; un orologio così usa circa 1/8500 di watt.",
+            "why": "Verifica la potenza che la pagina attribuisce al peso con la cifra della fonte: 5,443 kg · 9,807 m/s² · 1,524 m / 691 200 s = 117,7 µW, contro 1/8500 W = 117,6 µW. La fonte dice «circa»."
+          },
+          "decay": {
+            "title": "Senza peso, Q = 1000: π · 318,2 oscillazioni = 999,6",
+            "setting": "Un pendolo con Q = 1000, il peso sganciato, avviato a mano a 5°.",
+            "reads": "Wikipedia: la Q di un pendolo si misura contando le oscillazioni finché l’ampiezza scende a 1/e = 36,8 % e moltiplicando per π. Hoyng: ϕ̈ + 2εϕ̇ + sin ϕ = m(ϕ), con il tempo scalato in modo che una piccola oscillazione duri 2π.",
+            "why": "Verifica l’attrito della pagina: conta i punti d’inversione del pendolo calcolato passo per passo finché l’ampiezza scende sotto 5°/e, 318,2 oscillazioni, per π 999,6. Un’ampiezza di 5° non è del tutto piccola, da cui 4·10⁻⁴."
+          },
+          "circular": {
+            "title": "Errore circolare a 3°: −14,80 s al giorno",
+            "setting": "Un orologio il cui pendolo, a regime, oscilla di 3°: 5,28 kg, Q = 10 000.",
+            "reads": "Wikipedia: T = 2π√(L/g)·(1 + θ₀²/16 + 11θ₀⁴/3072 + …). In un tipico orologio a colonna con un’oscillazione di 6°, un’ampiezza di 3°, la differenza dal periodo delle piccole oscillazioni è di circa 15 secondi al giorno.",
+            "why": "Verifica l’errore circolare della pagina, ricavato dal periodo esatto, con la serie della fonte: 3° = 0,05236 rad, T/T₀ = 1 + 1,7135·10⁻⁴ + …; l’orologio perde 86 400·(1 − T₀/T) = 14,80 s al giorno."
+          },
+          "airy": {
+            "title": "Spinta al centro: solo l’errore circolare, −15,26 s al giorno",
+            "setting": "L’orologio della pagina: 12 libbre, Graham, la spinta al centro, Q = 10 000.",
+            "reads": "Airy: se l’impulso è dato quando il pendolo è nel punto più basso, c è 0 e il tempo di vibrazione non cambia; una forza prima del punto più basso accorcia il tempo, dopo lo allunga. Wikipedia: un impulso simmetrico attorno al punto più basso rende il periodo indipendente dalla forza motrice. Hoyng: a regime, λ = (e/2πε)^½.",
+            "why": "Verifica che lo scappamento non aggiunga nulla al centro: l’andamento che la pagina calcola passo per passo contro l’errore circolare da solo all’ampiezza di Hoyng di 3,045°, secondo la serie di Wikipedia 15,26 s al giorno. L’ampiezza mediata è più piccola di 7·10⁻⁵ di quella calcolata passo per passo, da cui 1,6·10⁻⁴."
+          },
+          "before": {
+            "title": "Un grado prima del centro, Q = 2000: +20,3 s al giorno",
+            "setting": "12 libbre, Graham, la spinta 1° prima del centro, Q = 2000.",
+            "reads": "Hoyng, appendice C: uno scappamento che dà un solo impulso per periodo a un angolo fisso ϕ₁; a regime λ = (e/2πε)^½ e l’andamento ψ̇ − 1 = −e/(32πε) − ε·tan ψ₁. L’ultimo termine è l’errore di scappamento: accelera l’orologio per un impulso prima dello zero e lo rallenta per uno dopo. Airy e Wikipedia: una spinta prima del punto più basso accorcia il periodo.",
+            "why": "Verifica l’andamento che la pagina calcola passo per passo con la media di Hoyng: λ = 1,362°, sin ψ₁ = −1°/1,362°, ε = 1/4000; −3,05 s + 23,4 s = +20,3 s al giorno. La media su un’oscillazione tralascia termini dell’ordine di ε², qui 1,3·10⁻⁴."
+          },
+          "anchor": {
+            "title": "L’ancora nel punto di lavoro di Hoyng: +9,79 s al giorno",
+            "setting": "L’ancora con 14,72 kg e Q = 2000, così che ε = 2,5·10⁻⁴ e μ = 2·10⁻⁵ come in Hoyng.",
+            "reads": "Hoyng: una coppia costante μ che passa a −μ dopo mezzo periodo, a un angolo fisso ϕ₀; a regime λ = ϕ₀·(2μ/(πεϕ₀))^½ e ψ̇ − 1 = −μϕ₀/(8πε) + ε·(2μ/(πεϕ₀) − 1)^½, per questo scappamento modello e altri simili come quello a rinculo. Con ε = 2,5·10⁻⁴, ϕ₀ = 0,03 e μ = 2·10⁻⁵ il pendolo anticipa di circa 1,1·10⁻⁴, circa 10 s al giorno. Airy: nello scappamento a rinculo la parte della forza che frena la salita e accelera la discesa diminuisce sempre il tempo.",
+            "why": "Verifica l’ancora della pagina con la formula di Hoyng sul suo stesso esempio: −8,25 s + 18,04 s = +9,79 s al giorno, 1,13·10⁻⁴. Il peso è scelto in modo che la coppia dell’ancora sia il μ = 2·10⁻⁵ di M·g·L di Hoyng."
+          }
+        }
+      },
+      "symbols": {
+        "escapement_P": "potenza del peso",
+        "escapement_m": "massa del peso",
+        "escapement_h": "discesa nella durata di marcia",
+        "escapement_t": "durata di marcia, otto giorni",
+        "escapement_Q": "fattore di qualità del pendolo",
+        "escapement_N": "oscillazioni finché l’ampiezza scende a 1/e",
+        "escapement_D": "andamento dell’orologio al giorno (+ anticipa, − ritarda)",
+        "escapement_T": "periodo, T₀ per una piccola ampiezza",
+        "escapement_lambda": "ampiezza",
+        "escapement_e": "lavoro delle spinte per periodo, in unità di M·g·L",
+        "escapement_eps": "coefficiente d’attrito, 1/(2Q)",
+        "escapement_rate": "andamento del pendolo, 1 per una piccola oscillazione libera",
+        "escapement_psi1": "fase della spinta",
+        "escapement_phi1": "angolo della spinta",
+        "escapement_mu": "coppia dell’ancora, in unità di M·g·L",
+        "escapement_phi0": "angolo in cui la coppia si inverte"
+      }
+    }
+  }
+}

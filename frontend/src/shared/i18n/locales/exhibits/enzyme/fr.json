@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "enzyme": {
+      "at": {
+        "helper": "Les enzymes sont les aides de la cellule vivante : de grandes molécules qui font un travail, puis sont prêtes pour le suivant. Celle-ci, l’invertase, coupe le sucre de table en glucose et en fructose. Chaque aide de l’image est un site de l’enzyme, où tient exactement un morceau de sucre.",
+        "play": "Doublez le sucre, encore et encore, et observez de combien cela accélère à chaque fois. Ajoutez ensuite du fructose : il tient dans les mêmes mains, mais n’est pas coupé.",
+        "real": "La quantité de sucre qu’il faut à cette enzyme, Leonor Michaelis et Maud Menten l’ont mesurée à Berlin en 1913. Ils ne pouvaient pas savoir à quelle vitesse travaille une seule aide ; dans l’image, un morceau prend en moyenne une seconde."
+      },
+      "view_helpers": "Les aides, les mains vides, avec du sucre ou avec du fructose, et les morceaux qui flottent autour d’elles",
+      "view_rate": "Combien de morceaux une aide coupe par seconde, selon la quantité de sucre",
+      "view_time": "Combien de temps une aide met pour un morceau, avec chaque fois deux fois plus de sucre",
+      "view_jar": "La part de sucre coupée dans les cinq solutions de 1913, au fil des minutes, calculée et mesurée",
+      "scene": {
+        "clock": "{{s}} s dans l’image",
+        "split": "coupés : {{n}}"
+      },
+      "chart": {
+        "axis_rate": "morceaux par aide et par seconde",
+        "axis_sugar": "sucre (mM)",
+        "limit": "mains toujours pleines",
+        "caption": "Courbe : ce que coupe une aide. Tirets obliques : deux fois plus de sucre, toujours deux fois plus vite. Point plein : votre sucre ; point vide : le double ; croix : compté dans l’image. Avec du fructose, la ligne fine montre la même chose sans lui."
+      },
+      "time": {
+        "work": "avec du sucre en main",
+        "wait": "sans sucre"
+      },
+      "jar": {
+        "axis_share": "coupé (%)",
+        "axis_time": "minutes"
+      },
+      "play": {
+        "title": "Du sucre, des aides et un gêneur",
+        "hint": "Mettez les aides au travail, puis doublez le sucre avec « Sucre ×2 ». Chaque changement relance le comptage. Le sucre reste le même : ce qui est coupé est aussitôt remplacé.",
+        "halve": "Sucre ÷2",
+        "double": "Sucre ×2",
+        "sugar": "Sucre S",
+        "sugar_hint": "En millimoles par litre : 1 mM de sucre de table, c’est 0,34 g par litre. Le repère : 16,7 mM, où l’enzyme sans fructose travaille à la moitié de sa vitesse maximale.",
+        "fructose": "Fructose F",
+        "fructose_hint": "Il occupe les mains, n’est pas coupé et repart au bout d’un moment. Le repère : 58,8 mM, où la même vitesse demande deux fois plus de sucre.",
+        "helpers": "Aides",
+        "helpers_hint": "Le nombre de sites de l’enzyme que montre l’image. Deux fois plus de sites coupent deux fois plus.",
+        "caption": "Un hexagone et un pentagone ensemble forment un morceau de sucre de table ; le pentagone seul est du fructose. Un morceau libre flotte pour chaque 2 mM, au moins un. Qui saisit et quand, le modèle le calcule ; où flottent les morceaux, l’image le choisit.",
+        "rate_tile": "Toutes ensemble, calculé",
+        "counted_tile": "Toutes ensemble, compté",
+        "counted_note": "{{n}} morceaux en {{s}} s",
+        "doubled_tile": "Avec deux fois plus de sucre",
+        "half_tile": "Moitié du maximum à",
+        "wait_tile": "Sans sucre, par morceau",
+        "work_tile": "Avec sucre, par morceau",
+        "speeds": {
+          "1": "Simple",
+          "10": "Dix fois"
+        },
+        "status": {
+          "alone": "Une aide a du sucre en main {{busy}} % du temps ; {{empty}} % du temps, ses mains sont vides.",
+          "rival": "Une aide a du sucre en main {{busy}} % du temps ; {{blocked}} % du temps, le fructose les occupe, et {{empty}} % du temps, elles sont vides.",
+          "more": "Deux fois plus de sucre : {{gain}} fois la vitesse.",
+          "full": "Plus de sucre n’aide plus guère : le double ne donnerait que {{gain}} fois la vitesse. Deux fois plus d’aides iraient deux fois plus vite."
+        }
+      },
+      "model": {
+        "intro": "Un site de l’enzyme est vide ou tient un morceau de sucre, jamais deux. Les morceaux rencontrent les sites vides par hasard, d’autant plus souvent qu’ils sont nombreux. Ce qu’un site a saisi, il le coupe, ou il le relâche sans l’avoir coupé.",
+        "scheme": "L’enzyme et le sucre se rencontrent. Puis ils se séparent de nouveau, ou bien le sucre est coupé, et le site est libre pour le morceau suivant.",
+        "steady": "Bientôt, il s’occupe chaque seconde autant de sites qu’il s’en libère. Briggs et Haldane ont introduit cette hypothèse en 1925 ; Michaelis et Menten avaient supposé que saisir et relâcher s’équilibrent. Les deux mènent à la même loi.",
+        "law": "C’est la loi de Michaelis et Menten. Avec peu de sucre, la vitesse v croît avec lui. Avec beaucoup, elle s’approche de k_cat·E₀ : presque chaque site est alors occupé. À S = K_m, elle en vaut la moitié.",
+        "law_numbers": "Pour l’invertase et le sucre de table, Michaelis et Menten ont trouvé 16,7 mM, soit 5,7 g par litre. Une aide y a du sucre en main la moitié du temps. Pour neuf dixièmes du temps, il faut neuf fois plus de sucre, 150 mM.",
+        "doubling": "Voici de combien cela accélère avec deux fois plus de sucre : presque du double s’il y en a très peu, d’un tiers à S = K_m, à peine s’il y en a énormément.",
+        "time": "La même loi, comme le temps que prend un site par morceau coupé : d’abord avec du sucre, puis sans. Le sucre S ne figure que dans la seconde partie.",
+        "clock": "Michaelis et Menten ne pouvaient pas dire combien valait k_cat pour leur invertase : personne ne savait alors compter l’enzyme. L’image prend 1 par seconde. Les vraies enzymes diffèrent beaucoup : dans un tableau de six sur Wikipédia, k_cat va de 0,14 par seconde (chymotrypsine) à 400 000 (anhydrase carbonique).",
+        "rival": "Le fructose tient dans le même site. Il augmente K_m ; la vitesse maximale reste, car assez de sucre le chasse.",
+        "rival_numbers": "K_F vaut 58,8 mM, aussi de 1913. Avec autant de fructose, une aide a, à 16,7 mM de sucre, du sucre en main un tiers du temps au lieu de la moitié ; à 512 mM, 94 au lieu de 97 %. L’enzyme fabrique elle-même son rival : c’est une moitié de chaque morceau coupé. L’autre moitié, le glucose, gêne aussi, mais moins (91 mM).",
+        "fails": "La loi vaut tant qu’il y a bien plus de sucre que d’enzyme. Calculé sans l’hypothèse, à 16,7 mM : avec un site pour mille morceaux, au plus 49,96 % des sites sont occupés à la fois, 50 % selon la loi. Avec un pour dix, c’est 47,5 % ; avec autant de sites que de morceaux, seulement 33 %. La fréquence à laquelle un morceau est relâché sans être coupé est ici notre hypothèse ; avec une autre, ce serait là de 31 à 38 %."
+      },
+      "computed": {
+        "system": "Chaque site de l’image change au hasard : vide, occupé, vide de nouveau. On tire au sort quand vient le prochain changement d’un site quelconque, puis lequel c’est.",
+        "pause": "u est un nombre au hasard entre 0 et 1. Plus il peut se passer de choses, plus la pause jusqu’au prochain événement est courte.",
+        "counted": "24 aides, comptées pendant 2000 secondes, coupent à 16,7 mM chacune 0,4999 morceau par seconde ; la loi dit 0,5. Qui compte peu de temps voit le hasard : avec le réglage de départ de la page, la première minute donne 68 morceaux, alors que la loi en donne 77 en moyenne.",
+        "jars": "En 1913, on n’ajoutait pas de sucre. Michaelis et Menten ont préparé cinq solutions plus ou moins sucrées et mesuré la part coupée au fil du temps. Le sucre s’épuise, et ses deux moitiés s’accumulent et gênent. Cela aussi se calcule sans pas de temps :",
+        "integral": "t est le temps qu’il faut pour que la quantité P soit coupée. C/K_m réunit la quantité d’enzyme et sa qualité. Pour cette constante, Michaelis et Menten ont trouvé à peu près la même valeur dans les cinq solutions, en moyenne 0,0454 par minute.",
+        "jar_caption": "Les points ont été mesurés par Michaelis et Menten, les lignes sont calculées, toutes avec la même constante. Le nombre près d’une ligne : le sucre au départ.",
+        "jar_numbers": "Les 29 mesures de l’image s’écartent des lignes de 1,8 point de pourcentage en moyenne (moyenne quadratique). La comparaison n’est pas tout à fait indépendante : la constante vient des mêmes mesures. Deux mesures tardives, après 1052 et 1372 minutes, ne sont pas montrées.",
+        "assumed": "Deux nombres de l’image sont supposés : sur deux morceaux saisis, un est relâché sans être coupé en moyenne, et le fructose reste en moyenne une seconde. Ils ne changent pas la loi, car K_m et K_F sont fixés. Seuls les pourcentages donnés plus haut, calculés sans l’hypothèse de la loi, dépendent du premier.",
+        "left_out": "Laissés de côté : la chaleur et l’acidité, qui changent les deux nombres d’une enzyme ; l’eau consommée par la coupure ; le glucose dans l’image des aides ; les enzymes à plusieurs sites qui s’influencent. Et une cellule vivante est plus qu’un verre avec une enzyme et un sucre : elle est très encombrée et règle ce que font ses enzymes."
+      },
+      "sweet": {
+        "trick": "À chaque morceau coupé appartiennent deux temps : l’un sans sucre, jusqu’à ce que l’aide en saisisse un autre, l’autre avec du sucre en main. Plus de sucre ne raccourcit que le premier. Deux fois plus de sucre, les mains vides deux fois moins longtemps ; le travail lui-même dure autant.",
+        "numbers": "À 2 mM, une aide de l’image attend 8,35 secondes un morceau sur lequel elle travaille une seconde. Presque tout est attente, donc deux fois plus de sucre donne 1,81 fois la vitesse. À 256 mM, elle n’attend plus que 0,07 seconde, et le double de sucre ne donne que 1,03 fois la vitesse. Elle ne dépasse jamais un morceau par seconde. Dès lors, seules plus d’aides en font plus.",
+        "caption": "Le temps d’une aide par morceau coupé, en moyenne et sans fructose. Chaque ligne a deux fois plus de sucre que celle du dessus."
+      },
+      "symbols": {
+        "scheme_E": "un site vide de l’enzyme",
+        "scheme_S": "un morceau de sucre de table",
+        "scheme_X": "le site avec le morceau de sucre dedans",
+        "scheme_P": "les deux moitiés : glucose et fructose",
+        "k1": "la facilité avec laquelle le sucre et un site vide se rencontrent",
+        "k1m": "combien de fois par seconde un site relâche le morceau sans le couper",
+        "kcat": "combien de fois par seconde un site occupé coupe",
+        "E0": "tous les sites de l’enzyme, vides et occupés",
+        "X": "sites occupés par du sucre",
+        "S": "sucre dans la solution",
+        "v": "vitesse : sucre coupé par seconde",
+        "Km": "constante de Michaelis : le sucre pour lequel la vitesse est la moitié du maximum",
+        "T": "temps d’un site par morceau coupé, en moyenne",
+        "F": "fructose dans la solution",
+        "KF": "le fructose qui double K_m",
+        "dt": "temps jusqu’au prochain changement d’un site quelconque",
+        "u": "nombre au hasard de 0 à 1",
+        "R": "combien de fois par seconde il se passe quelque chose, tous sites réunis",
+        "t": "temps depuis le début",
+        "S0": "sucre au départ",
+        "P": "sucre coupé",
+        "C": "vitesse maximale, k_cat·E₀",
+        "Ks": "les constantes du sucre, du fructose et du glucose : 16,7, 58,8 et 91 mM"
+      }
+    },
+    "checks": {
+      "cases": {
+        "enzyme": {
+          "half": {
+            "title": "Moitié moins vite à 16,7 mM",
+            "setting": "16,7 mM de sucre, 12 aides, pas de fructose.",
+            "reads": "Wikipédia : la constante de Michaelis est la concentration pour laquelle la vitesse est la moitié du maximum. Johnson et Goody : Michaelis et Menten ont trouvé 16,7 mM pour le sucre de table.",
+            "why": "Vérifie qu’une aide de la page y a du sucre en main exactement la moitié du temps. Exact aux arrondis près."
+          },
+          "rival": {
+            "title": "Avec du fructose, il reste un tiers",
+            "setting": "16,7 mM de sucre, 58,8 mM de fructose, 12 aides.",
+            "reads": "Johnson et Goody : v = C·S/(S + K_S(1 + F/K_F + G/K_G)), avec K_S = 16,7 mM et K_F = 58,8 mM. Wikipédia : un concurrent ne change que K_m, la vitesse maximale reste.",
+            "why": "Vérifie le fructose qui gêne : 16,7/(16,7 + 2·16,7) = 1/3 ; sans lui, ce serait la moitié. Exact aux arrondis près."
+          },
+          "turned": {
+            "title": "5,175 secondes par morceau",
+            "setting": "4 mM de sucre, 12 aides, pas de fructose.",
+            "reads": "Johnson et Goody : retournée, la loi s’écrit 1/v = 1/(C·Φ) + k/(C·Φ·S). Pour un site qui coupe un morceau par seconde, cela fait 1 + 16,7/4 secondes.",
+            "why": "Vérifie ensemble les deux temps de la page : une seconde avec du sucre, 4,175 sans. Exact aux arrondis près."
+          },
+          "counted": {
+            "title": "Compté dans l’image : un demi-morceau par seconde",
+            "setting": "16,7 mM de sucre, 24 aides, pas de fructose ; compté pendant 2000 secondes.",
+            "reads": "Wikipédia : v = k_cat·e₀·a/(K_m + a) ; k_cat est le nombre limite de molécules qu’une molécule d’enzyme transforme par unité de temps. À a = K_m et k_cat = 1 par seconde, cela fait ½ par seconde pour chaque site.",
+            "why": "Vérifie les aides tirées au sort contre la loi. Avec quelque 24 000 morceaux, le nombre se disperse de 0,65 % au plus ; on admet le triple, 2 %."
+          },
+          "scarce": {
+            "title": "La loi vaut quand l’enzyme est rare",
+            "setting": "16,7 mM de sucre, 12 aides, pas de fructose ; calculé avec un site pour mille morceaux de sucre.",
+            "reads": "Wikipédia : Briggs et Haldane ont supposé que le nombre de sites occupés ne change pas pendant qu’on mesure. Johnson et Goody : parce qu’il y a bien moins d’enzyme que de sucre, sauf au premier instant.",
+            "why": "Vérifie l’hypothèse : calculé sans elle, au plus 49,96 % des sites sont occupés à la fois, 50 % selon la loi. Le temps que les sites se remplissent, le sucre baisse d’un peu moins de deux millièmes ; on en admet trois.",
+            "step": "Aucune source ne donne ce nombre. Du schéma suivent dS/dt = −k₁·E·S + k₋₁·X et dX/dt = k₁·E·S − (k₋₁ + k_cat)·X avec E = E₀ − X. La vérification calcule ces deux équations à petits pas (Runge-Kutta) jusqu’à ce que X ne croisse plus."
+          },
+          "middle": {
+            "title": "Mesuré en 1913 : 69 % après 125 minutes",
+            "setting": "83 mM de sucre, 12 aides, pas de fructose ; comparé à la solution de 1913 qui a commencé à 83 mM.",
+            "reads": "Tableau de Michaelis et Menten chez Johnson et Goody : dans la solution à 83 mM, 69,0 % étaient coupés après 125 minutes. Leur constante vaut en moyenne 0,0454 ± 0,0032 par minute.",
+            "why": "Vérifie les lignes de l’image des cinq solutions à la mesure du milieu de la solution du milieu : le calcul donne 126,0 minutes. On admet ce dont leur constante varie d’une mesure à l’autre, 7 %."
+          }
+        }
+      },
+      "symbols": {
+        "enzyme_v": "part de la vitesse maximale",
+        "enzyme_S": "sucre dans la solution",
+        "enzyme_Km": "constante de Michaelis, 16,7 mM",
+        "enzyme_F": "fructose dans la solution",
+        "enzyme_KF": "constante du fructose, 58,8 mM",
+        "enzyme_T": "temps d’un site par morceau coupé",
+        "enzyme_kcat": "morceaux qu’un site occupé coupe par seconde, 1 dans l’image",
+        "enzyme_n": "morceaux comptés",
+        "enzyme_N": "aides",
+        "enzyme_t": "temps",
+        "enzyme_X": "sites occupés par du sucre",
+        "enzyme_E0": "tous les sites, ici un millième du sucre",
+        "enzyme_S0": "sucre au départ",
+        "enzyme_P": "sucre coupé",
+        "enzyme_KG": "constante du glucose, 91 mM"
+      }
+    }
+  }
+}

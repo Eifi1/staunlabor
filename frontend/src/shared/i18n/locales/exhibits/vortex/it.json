@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "vortex": {
+      "at": {
+        "tank": "In una vasca piatta scorre acqua, e un’asta rotonda la attraversa. Sottili striature nell’acqua mostrano come scorre attorno all’asta e dietro di essa.",
+        "rod": "Lentamente, l’acqua si richiude dietro l’asta. Un po’ più veloce, lì restano fermi due vortici che girano in versi opposti. Più veloce ancora, si staccano a turno a sinistra e a destra e si allontanano in due file sfalsate: una scia di vortici.",
+        "why": "Quanto spesso si stacca un vortice dipende quasi solo dalla velocità e dallo spessore dell’asta. Gli stessi vortici fanno cantare i fili nel vento e si disegnano nelle nuvole dietro le isole."
+      },
+      "view": {
+        "speed": "U = {{u}} cm/s",
+        "rod": "D = {{d}} cm",
+        "label_attached": "La vasca vista dall’alto con Re = {{re}}: l’acqua si richiude dietro l’asta.",
+        "label_eddies": "La vasca vista dall’alto con Re = {{re}}: dietro l’asta stanno due vortici fermi lunghi {{length}} cm.",
+        "label_stable": "La vasca vista dall’alto con Re = {{re}}: i vortici si staccano a turno e si allontanano in due file.",
+        "label_transition": "La vasca vista dall’alto con Re = {{re}}: i vortici si staccano a turno e si allontanano in due file.",
+        "label_irregular": "La vasca vista dall’alto con Re = {{re}}: i vortici si staccano a turno e si allontanano in due file."
+      },
+      "play": {
+        "title": "L’asta nella corrente",
+        "hint": "Regolate la corrente e lo spessore dell’asta, oppure prendete olio invece di acqua. Contate i vortici che si allontanano da un lato e leggete il tempo accanto; «Conta di nuovo» ricomincia. «Alla soglia» porta la corrente esattamente dove si staccano i primi vortici.",
+        "to_onset": "Alla soglia",
+        "count_again": "Conta di nuovo",
+        "liquid": "Liquido",
+        "liquids": {
+          "water": "Acqua",
+          "oil": "Olio di girasole"
+        },
+        "liquid_in": {
+          "water": "in acqua",
+          "oil": "nell’olio di girasole"
+        },
+        "speed": "Corrente",
+        "speed_hint": "Il segno mostra da quale velocità quest’asta stacca vortici in questo liquido: con Re = 47.",
+        "diameter": "Spessore dell’asta",
+        "diameter_hint": "La pagina comincia con 2 cm (il segno).",
+        "caption": "La vasca vista dall’alto, l’acqua arriva da sinistra. Dietro l’asta i vortici fermi o la scia di vortici, i vortici dei due lati in due colori, ogni spirale nel verso di rotazione del suo vortice. Disegnato in spessori d’asta: un’asta sottile appare grande quanto una spessa.",
+        "status": {
+          "attached": "Re = {{re}}: l’acqua si richiude dietro l’asta; i vortici fermi si formano solo da Re = {{separation}}.",
+          "eddies": "Re = {{re}}: dietro l’asta stanno due vortici fermi che girano in versi opposti, lunghi {{length}} spessori d’asta. Si staccherebbero {{liquid}} da {{onset}} cm/s.",
+          "stable": "Re = {{re}}: i vortici si staccano a turno dai due lati e si allontanano in due file, lisci e regolari (il campo stabile di Roshko).",
+          "transition": "Re = {{re}}: i vortici si staccano a turno; tra Re = 150 e 300 la scia diventa irrequieta (la transizione di Roshko).",
+          "irregular": "Re = {{re}}: i vortici si staccano a turno, già turbolenti al loro interno; la scia resta (il campo irregolare di Roshko)."
+        }
+      },
+      "figures": {
+        "re": "Numero di Reynolds Re",
+        "above": "Vortici sopra",
+        "below": "Vortici sotto",
+        "since": "Contati da",
+        "eddies": "Lunghezza dei vortici",
+        "street": "La scia avanza a",
+        "f": "Frequenza di distacco f",
+        "period": "Periodo",
+        "st": "Numero di Strouhal St",
+        "lambda": "Distanza in una fila λ",
+        "h": "Distanza tra le file h",
+        "gamma": "Circolazione Γ"
+      },
+      "answer": {
+        "sheds": "Ogni lato stacca un vortice {{f}} volte al secondo, ogni {{period}} s; contando i due lati, uno ogni {{half}} s. Il numero di Strouhal è {{st}}: f = St·U/D.",
+        "none": "Qui non si stacca nulla: la corrente dovrebbe passare quest’asta {{liquid}} ad almeno {{onset}} cm/s."
+      },
+      "chart": {
+        "roshko": "Roshko (la pagina)",
+        "quoted": "formula più citata",
+        "strouhal": "Numero di Strouhal St",
+        "reynolds": "Numero di Reynolds Re",
+        "here": "la vostra asta",
+        "caption": "Il numero di Strouhal rispetto al numero di Reynolds: le rette di Roshko, unite in linea retta tra 150 e 300, e tratteggiata la formula citata più spesso. Sotto Re = 47 non si stacca nulla."
+      },
+      "model": {
+        "intro": "Quel che accade dietro l’asta dipende da un solo numero, il numero di Reynolds: velocità per spessore diviso la viscosità del liquido. L’acqua a 20 °C ha 1,00 mm²/s, l’olio di girasole non raffinato a 25 °C 53,5 mm²/s, 53 volte tanto: la stessa asta nella stessa corrente ha nell’olio un numero di Reynolds 53 volte più piccolo.",
+        "reynolds": "Il numero di Reynolds è la velocità della corrente per il diametro dell’asta, diviso la viscosità cinematica, che è la viscosità dinamica divisa per la densità.",
+        "eddies_intro": "Sotto Re = 6,29 la corrente si richiude dietro l’asta (Sen, Mittal e Biswas 2009). Sopra si stacca dall’asta, e dietro di essa restano fermi due vortici che girano uno contro l’altro. La loro lunghezza cresce come Re; la pagina la pone sulla retta che da lì passa per 2,28 spessori d’asta a Re = 40, il calcolo di Linnick e Fasel.",
+        "eddies": "La lunghezza dei vortici fermi, misurata dal retro dell’asta, cresce in modo uniforme con il numero di Reynolds finché si staccano a Re_c = 47: 0,93 spessori d’asta a Re = 20, come la misurarono Coutanceau e Bouard, 2,75 appena prima della soglia.",
+        "street_intro": "Da Re ≈ 47 i vortici non restano più fermi (Jackson 1987; Provansal, Mathis e Boyer 1987): si staccano a turno, prima da un lato, poi dall’altro, e si allontanano. Quanto spesso lo dice il numero di Strouhal.",
+        "strouhal": "Ogni lato stacca f vortici al secondo: il numero di Strouhal per la velocità divisa per lo spessore. Se St fosse fisso, una corrente due volte più veloce ne staccherebbe il doppio, un’asta due volte più spessa la metà.",
+        "roshko": "Le rette di Roshko (NACA Report 1191, 1954), da misure dietro fili in galleria del vento: nel campo stabile fino a Re = 150 St sale in fretta, in quello irregolare da 300 appena. In mezzo Roshko chiama «instabile» il numero di Strouhal; la pagina vi unisce le sue due rette in linea retta. Ciò dà 0,116 alla soglia, 0,182 a 150, 0,203 a 300 e 0,212 a 10 000, dove finiscono le sue misure e anche la pagina.",
+        "karman_intro": "I vortici dei due lati girano in versi opposti. Von Kármán mostrò nel 1911 che due file di tali vortici puntiformi restano stabili solo se sono sfalsate di mezza distanza e le loro distanze stanno in un rapporto preciso. Una scia così arretra rispetto all’acqua.",
+        "karman": "Le file stanno a h l’una dall’altra, i vortici di una fila a λ; la scia è stabile solo con h/λ = 0,281 (Lamb, §156). Arretra allora rispetto all’acqua con V = Γ/(2√2·λ), Γ la circolazione di un vortice.",
+        "page_street": "Kim e Wu misurarono dietro aste rotonde che la scia passa l’asta a 0,81 volte la corrente, quasi uguale a ogni numero di Reynolds. I vortici di una fila stanno allora a λ = u_s/f, e la scia di Kármán ha bisogno della circolazione Γ = 2√2·λ·(U − u_s) per arretrare di tanto (derivato).",
+        "numbers": "All’inizio, un’asta spessa 2 cm in acqua a 5 cm/s: Re = 997, St = 0,209, f = 0,523 Hz. Ogni lato stacca un vortice ogni 1,91 s; contando i due lati, uno ogni 0,96 s. La scia si allontana a 4,05 cm/s, i vortici di una fila a 7,74 cm (3,87 spessori d’asta), le file a 2,17 cm; ogni vortice gira con 20,8 cm²/s. La stessa asta stacca vortici in acqua da 2,36 mm/s, nell’olio solo da 12,57 cm/s; nell’olio a 5 cm/s (Re = 18,7) dietro di essa stanno due vortici lunghi 0,84 spessori d’asta, e a 20 cm/s (Re = 74,8) ne stacca 1,52 al secondo."
+      },
+      "computed": {
+        "system": "Tutto è in forma chiusa, senza passi di tempo: il numero di Reynolds, il campo, la lunghezza dei vortici fermi, il numero di Strouhal di Roshko e le misure della scia. Si muove soltanto la fase del distacco. Conta i periodi dall’inizio e cresce a ogni immagine di f volte il tempo trascorso, così che a una nuova velocità la scia prosegue da dove si trova.",
+        "phase": "Il vortice k si stacca alla fase k/2, un k pari dal lato di sopra, uno dispari sotto, a x₀ = 1,5 spessori d’asta dietro il centro dell’asta, e avanza di λ a periodo; le file stanno a h.",
+        "count": "Il conteggio prende i vortici che hanno lasciato il punto di distacco da «Conta di nuovo»: sopra a ogni periodo intero, sotto mezzo periodo dopo. Dopo cinque vortici sopra la pagina mostra da sé la frequenza.",
+        "left_out": "Tralasciato, e detto: come si formano i vortici, la zona subito dietro l’asta e la sua lunghezza (gli 1,5 spessori del disegno sono una sua scelta); che le file si allargano a valle e i vortici si disfano (Roshko: il rapporto di Kármán vale solo vicino all’asta); la turbolenza nei vortici sopra Re ≈ 300; il distacco obliquo e tridimensionale tra circa 180 e 260; le pareti e il fondo della vasca; il crollo della resistenza ben sopra 10 000."
+      },
+      "sweet": {
+        "trick": "Il numero di Strouhal cambia appena: da Re = 300 a 10 000 resta tra 0,203 e 0,212. Perciò l’asta stacca una coppia di vortici ogni volta che l’acqua l’ha oltrepassata di poco meno di cinque spessori d’asta (4,78 a Re = 1000), qualunque siano la velocità e lo spessore. Una corrente due volte più veloce ne stacca poco più del doppio.",
+        "numbers": "Solo vicino alla soglia dipende di più dalla viscosità: 0,116 a Re = 47, 0,182 a 150. Poiché la frequenza segue la velocità così fedelmente, serve a misurare una corrente, come fece Roshko stesso e come fanno oggi i misuratori di portata a vortici.",
+        "quoted": "La formula citata più spesso, St = 0,198·(1 − 19,7/Re), dà 0,194 all’inizio; la retta di Roshko, con cui calcola la pagina, sta il 7,8 % più in alto. Tanto distano le fonti: per corpi cilindrici la Wikipedia tedesca dà da 0,18 a 0,22."
+      },
+      "symbols": {
+        "Re": "numero di Reynolds",
+        "U": "velocità della corrente",
+        "D": "diametro dell’asta",
+        "nu": "viscosità cinematica",
+        "mu": "viscosità dinamica",
+        "rho": "densità del liquido",
+        "L": "lunghezza dei vortici fermi",
+        "Res": "numero di Reynolds da cui la corrente si stacca dall’asta",
+        "Rec": "numero di Reynolds da cui i vortici si staccano",
+        "f": "vortici al secondo da un lato",
+        "St": "numero di Strouhal",
+        "h": "distanza tra le due file",
+        "lambda": "distanza dei vortici in una fila",
+        "V": "velocità con cui la scia arretra rispetto all’acqua",
+        "Gamma": "circolazione di un vortice",
+        "us": "velocità con cui la scia passa l’asta",
+        "c": "frazione della corrente con cui avanza la scia",
+        "phi": "fase: periodi di distacco dall’inizio",
+        "k": "numero di un vortice",
+        "xy": "posizione del vortice k, dal centro dell’asta",
+        "x0": "punto dove si stacca un vortice"
+      }
+    },
+    "checks": {
+      "cases": {
+        "vortex": {
+          "onset": {
+            "title": "Da Re = 47: nell’olio da 12,568 cm/s",
+            "setting": "Olio di girasole, l’asta spessa 2 cm, la corrente esattamente alla soglia.",
+            "reads": "Il numero di Reynolds è Re = U·L/ν con ν = μ/ρ. Per la scia di un cilindro circolare, con lunghezza di riferimento il suo diametro d, il limite inferiore da cui si staccano vortici è Re ≈ 47. Olio di girasole non raffinato a 25 °C: densità 918,8 kg/m³, viscosità 0,04914 kg/(m·s).",
+            "why": "Verifica dove la pagina fa cominciare i vortici. A mano: ν = 0,04914/918,8 = 5,3483·10⁻⁵ m²/s, U = 47 · ν/0,02 m = 0,12568 m/s."
+          },
+          "eddies": {
+            "title": "I vortici fermi a Re = 20: 0,93 spessori d’asta",
+            "setting": "Olio di girasole, l’asta spessa 2 cm, la corrente veloce quanto basta per Re = 20.",
+            "reads": "Sen, Mittal e Biswas trovano il distacco da Re_s = 6,29; la lunghezza della bolla cresce come Re. La tabella di Feldman e Gulberg: a Re = 20, l/d = 0,93 misurato (Coutanceau e Bouard) e da 0,93 a 0,95 calcolato; a Re = 40, da 2,13 a 2,35, Linnick e Fasel 2,28.",
+            "why": "Verifica la retta della pagina in un punto per cui non è stata tracciata. Va da Re_s = 6,29 per 2,28 a Re = 40 e dà a Re = 20 2,28 · 13,71/33,71 = 0,927, lo 0,3 % sotto la misura. È permesso il 3 %: tanto distano i cinque valori della tabella a Re = 20, più l’ultima cifra della misura."
+          },
+          "stable": {
+            "title": "Il campo stabile di Roshko: 1,52 Hz nell’olio",
+            "setting": "Olio di girasole, l’asta spessa 2 cm, la corrente a 20 cm/s: Re = 74,8.",
+            "reads": "Roshko scrive la frequenza di distacco n₁ (da un lato del cilindro) come numero di Strouhal S = n₁d/U₀ o come F = n₁d²/ν. Nel campo stabile, 50 < R < 150, si adatta la retta F = 0,212·R − 4,5, che corrisponde a S = 0,212·(1 − 21,2/R).",
+            "why": "Verifica il numero di Strouhal della pagina nell’altra forma di Roshko. A mano: R = 0,2 · 0,02/5,3483·10⁻⁵ = 74,79, F = 0,212 · 74,79 − 4,5 = 11,356, f = 11,356 · ν/d² = 1,5183 Hz; la pagina calcola 1,5191 Hz. È permesso 10⁻³: Roshko ha arrotondato, 0,212 · 21,2 = 4,494 e non 4,5."
+          },
+          "question": {
+            "title": "La domanda della pagina: 0,523 Hz",
+            "setting": "Acqua, l’asta spessa 2 cm, la corrente a 5 cm/s, come comincia la pagina.",
+            "reads": "Il campo irregolare di Roshko, 300 < R < 2000: F = 0,212·R − 2,7, che corrisponde a S = 0,212·(1 − 12,7/R); prolungata fino a R = 10 000, al massimo il 4 % fuori dalla sua retta migliore. Acqua a 20 °C: 1,0016 mPa·s e 0,9982071 g/cm³.",
+            "why": "Verifica la risposta alla domanda della pagina. A mano: ν = 1,0016·10⁻³/998,2071 = 1,0034·10⁻⁶ m²/s, R = 996,6, F = 0,212 · 996,6 − 2,7 = 208,58, f = 208,58 · ν/d² = 0,5232 Hz: un vortice da ogni lato ogni 1,91 s. È permesso 10⁻³ come sopra (0,212 · 12,7 = 2,692 e non 2,7)."
+          },
+          "spread": {
+            "title": "La formula più citata: 0,194, la pagina 0,209",
+            "setting": "Come comincia la pagina: acqua, l’asta spessa 2 cm, 5 cm/s, Re = 997.",
+            "reads": "Questa formula vale in generale per 250 < Re_d < 200 000: St = 0,198·(1 − 19,7/Re_d) con St = f·d/U. La Wikipedia tedesca: per corpi cilindrici, Sr = 0,18–0,22 in un ampio campo di numeri di Reynolds.",
+            "why": "Mostra quanto distano le fonti. A mano: 0,198 · (1 − 19,7/996,6) = 0,1941; la retta di Roshko, con cui calcola la pagina, dà 0,2093, il 7,8 % in più. È permesso il 10 %, la dispersione delle fonti stesse: da 0,18 a 0,22, un decimo da ogni parte di 0,2."
+          },
+          "circulation": {
+            "title": "La circolazione di un vortice: 20,8 cm²/s",
+            "setting": "Come comincia la pagina: acqua, l’asta spessa 2 cm, 5 cm/s.",
+            "reads": "Kim e Wu: la scia di vortici avanza a v_st = c·U, c ≈ 0,81 per aste rotonde, e la sua frequenza è f = v_st/λ. Il modello a vortici puntiformi di Kármán dice v_st/U = 1 − (κ/2Uλ)·tanh(πh/λ). Lamb: la doppia fila sfalsata è stabile solo con b/a = 0,281.",
+            "why": "Verifica l’intensità dei vortici che dà la pagina. A mano con f = 0,52323 Hz: λ = 0,81 · 5/0,52323 = 7,740 cm, κ = 2 · 5 · 7,740 · 0,19/tanh(0,281π) = 20,78 cm²/s; la pagina calcola 20,80 cm²/s. È permesso 2·10⁻³: lo 0,281 di Lamb è arrotondato a tre cifre, tanh(0,281π) = 0,70781 invece di 1/√2 = 0,70711.",
+            "step": "Le fonti danno la velocità della scia di Kármán; la pagina la risolve per la circolazione. Alla distanza stabile tanh(πh/λ) = 1/√2, quindi κ = 2√2·λ·(U − v_st)."
+          }
+        }
+      },
+      "symbols": {
+        "vortex_Uc": "corrente più lenta in cui l’asta stacca vortici",
+        "vortex_Rec": "numero di Reynolds alla soglia",
+        "vortex_nu": "viscosità cinematica",
+        "vortex_D": "diametro dell’asta",
+        "vortex_mu": "viscosità dinamica",
+        "vortex_rho": "densità",
+        "vortex_L": "lunghezza dei vortici fermi",
+        "vortex_Re": "numero di Reynolds",
+        "vortex_Res": "numero di Reynolds da cui la corrente si stacca",
+        "vortex_f": "frequenza di distacco di un lato",
+        "vortex_F": "frequenza adimensionale di Roshko",
+        "vortex_R": "numero di Reynolds (la lettera di Roshko)",
+        "vortex_U": "velocità della corrente",
+        "vortex_d": "diametro dell’asta",
+        "vortex_St": "numero di Strouhal",
+        "vortex_vst": "velocità con cui la scia di vortici passa l’asta",
+        "vortex_kappa": "circolazione di un vortice",
+        "vortex_lambda": "distanza dei vortici in una fila",
+        "vortex_h": "distanza tra le file",
+        "vortex_c": "frazione della corrente con cui avanza la scia"
+      }
+    }
+  }
+}

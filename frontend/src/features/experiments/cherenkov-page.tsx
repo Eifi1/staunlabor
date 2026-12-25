@@ -10,6 +10,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
 import { CherenkovComputed, CherenkovModel, CherenkovTrick } from "./cherenkov-sections";
 import { ConeView } from "./cherenkov-views";
+import { CHECKS } from "./checks/cherenkov";
 import { ExhibitFrame } from "./exhibit-frame";
 import { startsRunning, useRunning } from "./play";
 import { RestartButton, RunPauseButton } from "./play-controls";
@@ -39,6 +40,7 @@ export function CherenkovPage() {
   return (
     <ExhibitFrame
       exhibit="cherenkov"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.cherenkov.at.pool")}</p>

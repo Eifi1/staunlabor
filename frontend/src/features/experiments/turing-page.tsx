@@ -6,6 +6,7 @@ import type { TuringRequest } from "@/shared/types/experiments";
 import { WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/turing";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { IconAction, RestartButton, RunPauseButton } from "./play-controls";
@@ -69,6 +70,7 @@ export function TuringPage() {
   return (
     <ExhibitFrame
       exhibit="turing"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.turing.at.tape")}</p>

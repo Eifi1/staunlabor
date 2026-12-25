@@ -1,0 +1,190 @@
+{
+  "experiments": {
+    "birthday": {
+      "at": {
+        "room": "A room with a large calendar on the wall, a square for every day of the year. Whoever comes in sticks a pin into the square of their birthday.",
+        "match": "When a second pin goes into the same square, it lights up red: two with the same birthday. You can also wait for three on one day, or for someone with your own birthday.",
+        "guess": "Guess before you start: from how many people on is a shared birthday more likely than none? The year has 365 days."
+      },
+      "view_calendar": "The calendar on the wall, a square for every day",
+      "play": {
+        "title": "The room with the calendar",
+        "hint": "Let people come in, one after another. Each brings a random birthday; beside it stands the exact chance that the room already has a match.",
+        "variant": "A match is",
+        "variants": {
+          "pair": "Two on one day",
+          "triple": "Three on one day",
+          "you": "Someone with yours"
+        },
+        "births": "Birthdays",
+        "births_of": {
+          "even": "Every day alike",
+          "real": "As in the US"
+        },
+        "people": "People in the room",
+        "others": "Others in the room",
+        "people_hint": "The page starts with an empty room. Drag, or type a number: the same people come back in the same order.",
+        "one_more": "One more person",
+        "ten_more": "Ten more people",
+        "to_match": "To the match",
+        "even": "Even odds",
+        "new": "New room",
+        "comparisons": {
+          "pair": "Pairs",
+          "triple": "Groups of three",
+          "you": "Comparisons with you"
+        },
+        "chance": "Chance of a match",
+        "first": "First match with person",
+        "caption_pair": "A dot for every person on their birthday; red the days with two or more, the number says how many. Framed, the day of the person who came in last. The 29th of February counts only with “As in the US”.",
+        "caption_triple": "A dot for every person on their birthday; lighter the days with two, red those with three or more. Framed, the day of the person who came in last. The 29th of February counts only with “As in the US”.",
+        "caption_you": "Your birthday is ringed in colour, a dot for every other person; red once someone has your day. Framed, the day of the person who came in last. The 29th of February counts only with “As in the US”.",
+        "status": {
+          "empty": "The room is empty. Let the first person come in.",
+          "empty_you": "Your birthday is {{date}}. Nobody else in the room yet.",
+          "none_pair": "People in the room: {{people}} – no two with the same birthday yet.",
+          "none_triple": "People in the room: {{people}} – no three with the same birthday yet.",
+          "none_you": "Others in the room: {{people}} – nobody with your birthday, {{date}}, yet.",
+          "lonely": "Others in the room: {{people}} – and still nobody with your birthday, {{date}}. The room holds no more.",
+          "match_pair": "Person {{who}} has their birthday on {{date}}, like person {{earlier}}: the first shared birthday in the room.",
+          "match_triple": "Person {{who}} has their birthday on {{date}}, like persons {{first}} and {{second}}: the first three on one day.",
+          "match_you": "Person {{who}} has their birthday on {{date}}, like you: the first with your birthday."
+        }
+      },
+      "rooms": {
+        "title": "Many rooms",
+        "hint": "One room is chance. A thousand rooms, from this room's seed on, show how often the first match comes by how many people – beside the exact chance.",
+        "run": "+1000 rooms",
+        "empty": "No rooms filled yet. Press “+1000 rooms”.",
+        "series_rooms": "Rooms with a match",
+        "series_exact": "exact chance",
+        "axis_share": "Matched by here (%)",
+        "axis_people": "People in the room",
+        "axis_others": "Others in the room",
+        "even": "even odds",
+        "count": "Rooms",
+        "mean": "First match, mean of the rooms",
+        "exact": "First match, exact mean",
+        "share": "Rooms with a match by {{n}}",
+        "none": "Rooms without a match"
+      },
+      "trick": {
+        "pair": "Two on one day",
+        "triple": "Three on one day",
+        "you": "Someone with your birthday",
+        "axis_chance": "Chance of a match (%)",
+        "axis_people": "People (logarithmic)",
+        "even": "even odds",
+        "caption": "The exact chance of a match against the number of people, every day alike: two on one day become more likely than not from 23 on, three from 88, someone with your birthday only from 253 others."
+      },
+      "model": {
+        "intro": "Each of the 365 days is equally likely, and no birthday depends on another; the sources leave out the 29th of February (Wikipedia, “Birthday problem”; Diaconis and Mosteller 1989).",
+        "product": "Person 2 must not be born on person 1's birthday, person 3 on neither of the first two, and so on. The chances of that multiply; a match is the rest.",
+        "numbers": "With 22 people there is a match with 47.57 %, with 23 people with 50.73 %: 23 is the smallest number with better than even odds. With 50 people it is 97.04 %, with 57 people 99.01 %.",
+        "pairs": "As long as k is small against 365, 1 − k/365 is nearly e^(−k/365), and the exponents add up to the number of pairs. 23 people make 253 pairs, and 1 − e^(−253/365) gives 50.00 %. Diaconis and Mosteller turn this into the rule of thumb N ≈ 1.2·√365 = 22.9.",
+        "yours": "Someone having your birthday takes a comparison with you; each of the n others misses your day with 364/365. Among 23 others someone has your birthday with only 6.1 %; even odds come only from 253 on (252: 49.91 %, 253: 50.05 %).",
+        "three": "For three on one day the page counts the ways the birthdays can fall without any day getting three (under “How it is computed”). Even odds come from 88 people on, 51.11 %; with 87 it is 49.95 % (McKinney 1966, after Diaconis and Mosteller).",
+        "uneven": "If the days are unequally common, p_d the share of day d in the births, the same holds for every choice of n different days, in every order. Uneven days only make two or three on one day likelier (Wikipedia, after Bloom 1973).",
+        "real": "The births in the US from 2000 to 2014: on 12 September 12 % more than on an average day, on 25 December 43 % fewer, on the 29th of February a quarter of it. With them, 23 people have a match with 50.79 % instead of 50.73 %, even odds still from 23 on, three on one day already from 87 (50.15 %). For your birthday it stays at 253 – and from 420 others on the chance is smaller than with even days: whoever was born on a rare day, the 29th of February for one, waits long.",
+        "mean": "How many are in the room on average when the first match comes: the sum of the chances that n people have none yet. For two on one day it is 24.62 people (Wikipedia: 1 + Q(365) ≈ 24.61659), for your birthday 365 others."
+      },
+      "computed": {
+        "system": "The page needs no time loop: it computes the chances exactly, in your browser with the same formulas as the site's engine, and draws the birthdays with a random generator that gives the same numbers in both.",
+        "days": "Day by day: with day d come the cases in which j of the k people have their birthday on that day, at most m – one for two on one day, two for three. Every term is positive, nothing cancels; for even days and m = 1 it is the product above.",
+        "draw": "A room: person i gets the random number u_i of the generator Mulberry32, the same as the Galton board's; their birthday is the first day on which the running sum of the weights exceeds ⌊u_i·W⌋. The page's first room has the seed 1939, the year Richard von Mises first published the problem; every new room takes the next. With “Someone with yours” the first number is your own birthday.",
+        "data": "The births: the Social Security Administration's count for every day from 2000 to 2014, 62 187 024 births, published by FiveThirtyEight (CC BY 4.0). No count by day for Switzerland was found.",
+        "left_out": "Left out: twins and anything else that ties two birthdays together; other years and other countries. With even days nobody has their birthday on the 29th of February, as in the sources."
+      },
+      "sweet": {
+        "trick": "The trick: what counts is not the people but the pairs. 23 people make 23·22/2 = 253 pairs, and each pair shares a birthday with a chance of 1 in 365. For your own birthday only the pairs with you count: that takes 253 others.",
+        "numbers": "The number of pairs grows with the square of the people; that is why 23 people, about 1.2 times the square root of 365, give even odds. Three on one day take 88 people, someone with your birthday 253 others."
+      },
+      "symbols": {
+        "Pbar": "chance that n people all have different birthdays",
+        "P": "chance that two of the n people share a birthday",
+        "n": "people in the room",
+        "k": "people already in the room",
+        "pairs": "number of pairs among n people",
+        "e": "Euler's number, 2.71828",
+        "q": "chance that one of the n others has your birthday",
+        "others": "other people in the room, besides you",
+        "pd": "share of day d in the births",
+        "en": "sum of the products over every choice of n different days",
+        "days": "the n birthdays, all different",
+        "mean": "people in the room at the first match, on average",
+        "Q": "Ramanujan's function: the chances that 1 to M people all have different birthdays, added up",
+        "M": "days in the year, 365",
+        "Qk": "chance that k people put more than m on none of the days up to d",
+        "m": "how many on one day are no match yet: 1 for two, 2 for three",
+        "j": "people with their birthday on day d",
+        "di": "birthday of person i",
+        "u": "random number of person i, between 0 and 1",
+        "Wd": "weights of the days up to d, added up",
+        "w": "weight of a day: 1, or the births counted on it",
+        "W": "all weights together"
+      }
+    },
+    "checks": {
+      "cases": {
+        "birthday": {
+          "even_odds": {
+            "title": "23 people: 50.7297 %",
+            "setting": "Two on one day, every day alike, 23 people in the page's first room.",
+            "reads": "Wikipedia works it out for 23 people: the number of ways with all birthdays different, 365!/(365 − 23)!, divided by all 365^23, gives P(A) ≈ 0.492703, so P(B) = 1 − P(A) ≈ 0.507297 (50.7297 %). Diaconis and Mosteller write the chance that none of c categories gets two as the product ∏(1 − i/c).",
+            "why": "Checks the page's chance, built day by day, against the source's product, worked exactly in fractions: 1 − 365·364···343/365²³ = 0.507297."
+          },
+          "mean_first": {
+            "title": "The first match on average: 24.61659 people",
+            "setting": "Two on one day, every day alike.",
+            "reads": "Wikipedia: sampling uniformly with replacement from M, the first repeat comes on average at draw 1 + Q(M), Q(M) = Σ M!/((M − k)!·M^k). With M = 365 days that is 1 + Q(M) ≈ 24.61659 people, somewhat more than the 23 for even odds.",
+            "why": "Checks the sum of the chances of no match, which the page takes as the mean, against Ramanujan's Q, term by term in fractions."
+          },
+          "yours": {
+            "title": "Your birthday: 253 others",
+            "setting": "Someone with your birthday, every day alike, 253 others in the room.",
+            "reads": "Wikipedia: the chance that among n others someone has the same birthday as a particular person, for example you, is q(n) = 1 − (364/365)^n. For it to be above 50 % takes at least 253.",
+            "why": "Checks from how many others on the page finds even odds: (364/365)^252 = 0.5009 is above one half, (364/365)^253 = 0.4995 below."
+          },
+          "three": {
+            "title": "Three on one day: 88 people",
+            "setting": "Three on one day, every day alike, 88 people in the room.",
+            "reads": "Diaconis and Mosteller: what is the least number of people for the chance to exceed 1/2 that three or more of them share a birthday? McKinney (1966) found 88, for four 187; Bruce Levin's table gives 23, 88, 187, 313 … Wikipedia names the same 88 and 187.",
+            "why": "Checks the page's count for three: day by day, with at most two people on each, it comes to the same least number."
+          },
+          "real_births": {
+            "title": "Real births: still 23",
+            "setting": "Two on one day, births as in the US from 2000 to 2014, 23 people in the room.",
+            "reads": "Wikipedia: equally common days make a shared birthday least likely, and any unevenness makes it likelier. But real birthdays are not uneven enough to change much: with them too, 23 people are needed for a chance above 50 %. The data: each day's births from 2000 to 2014 in the US, as counted by the Social Security Administration.",
+            "why": "Checks the page's chance with uneven days: with the US births it rises to 50.79 % for 23 people, and stays below one half for 22.",
+            "step": "Wikipedia does not work the statement out with these data and gives no formula for uneven days. The step: n people all have different birthdays with the chance n!·e_n(p₁, …, p₃₆₆), the sum over every choice of n different days, each in every order; p_d is day d's share of the births counted."
+          },
+          "rooms": {
+            "title": "A thousand rooms: 25.02 people on average",
+            "setting": "Two on one day, every day alike: 1000 rooms from the page's first seed, 1939.",
+            "reads": "Wikipedia: the first repeat comes on average with 1 + Q(365) ≈ 24.61659 people.",
+            "why": "Checks the random generator and the search for the first match against the source's mean. The first match spreads with a standard deviation of 12.19 people, so the mean of a thousand rooms with 0.39: three of those are 4.7 % of 24.62, and 5 % is allowed."
+          }
+        }
+      },
+      "symbols": {
+        "birthday_P": "chance that two of the n people share a birthday",
+        "birthday_i": "people already in the room",
+        "birthday_mean": "people at the first match, on average",
+        "birthday_Q": "Ramanujan's function",
+        "birthday_M": "days in the year",
+        "birthday_k": "number of the term",
+        "birthday_q": "chance that one of the n others has your birthday",
+        "birthday_others": "other people in the room",
+        "birthday_Nk": "least number of people at which k on one day are more likely than not",
+        "birthday_Pk": "chance that k or more of N people share a birthday",
+        "birthday_kshare": "how many share the birthday",
+        "birthday_en": "sum of the products over every choice of n different days",
+        "birthday_pd": "share of day d in the births",
+        "birthday_wd": "births on day d, US 2000 to 2014",
+        "birthday_mean_rooms": "people at the first match, mean of the rooms",
+        "birthday_nr": "people at the first match in room r",
+        "birthday_R": "number of rooms"
+      }
+    }
+  }
+}

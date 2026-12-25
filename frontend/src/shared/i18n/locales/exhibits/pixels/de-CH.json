@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "pixels": {
+      "at": {
+        "file": "Ein Foto besteht aus Bildpunkten, und zu jedem gehört seine Helligkeit als Zahl. Ein JPEG schreibt diese Zahlen aber nicht auf. Es zerlegt das Bild in kleine Quadrate, schreibt jedes als Summe von Wellen und lässt weg, was kaum auffällt.",
+        "page": "Hier sehen Sie links vom Strich das Bild, wie es war, und rechts, was davon zurückkommt. Stellen Sie die Qualität ein, oder setzen Sie das Bild Welle um Welle zusammen. Die Bilder hat diese Seite selbst gezeichnet, in Graustufen. Nach Ihren eigenen fragt sie nicht.",
+        "history": "Die Zerlegung in solche Wellen beschrieben Nasir Ahmed, T. Raj Natarajan und K. R. Rao im Januar 1974. Seit 1992 ist sie der Kern des Standards JPEG, des verbreitetsten Formats für Fotos im Netz."
+      },
+      "view_picture": "Das Bild, links vom Strich vorher, rechts nachher",
+      "view_waves": "Ein Block vorher, seine 64 Wellen und der Block nachher",
+      "view_edge": "Harte Kante und Rampe: wie stark ihre sieben Wellen im Vergleich zu jener mit einer halben Schwingung sind",
+      "curtain": "Strich zwischen vorher und nachher",
+      "block": "Block in Spalte {{column}}, Zeile {{row}}; die Pfeiltasten wählen den nächsten",
+      "before": "vorher",
+      "after": "nachher",
+      "waves_axis": "Welle, nach der Zahl ihrer halben Schwingungen",
+      "play": {
+        "title": "Weniger Wellen, weniger Zahlen",
+        "hint": "Ziehen Sie den Strich hin und her, und tippen Sie auf eine Stelle im Bild: Darunter steht ihr Block mit seinen Wellen.",
+        "run": "Welle um Welle",
+        "picture": "Bild",
+        "pictures": {
+          "lake": "Bergsee",
+          "face": "Gesicht",
+          "letters": "Buchstaben",
+          "one": "Ein Block"
+        },
+        "which": "Block",
+        "blocks": {
+          "wikipedia": "Wikipedia",
+          "wallace": "Wallace",
+          "edge": "Harte Kante",
+          "ramp": "Rampe"
+        },
+        "caption": "{{width}} Punkte breit. Links vom Strich vorher, rechts nachher. Umrandet ist der Block, der unten steht.",
+        "caption_block": "Ein einziger Block von 8 mal 8 Punkten. Links vom Strich vorher, rechts nachher.",
+        "caption_waves": "Die 64 Wellen dieses Blocks, die langsamsten oben links. Davon übrig: {{left}}. Die blassen fehlen.",
+        "way": "So wird gespart",
+        "ways": {
+          "quality": "Runden",
+          "waves": "Schnelle weglassen"
+        },
+        "quality": "Qualität",
+        "quality_hint": "Bei 50 gelten die Schritte aus der Beispieltabelle des Standards. Kleinere Werte runden gröber, grössere feiner.",
+        "waves": "Wellen je Block",
+        "waves_hint": "In der Reihenfolge, in der eine Datei sie schreibt: im Zickzack von den langsamen zu den schnellen.",
+        "share": "Zahlen übrig",
+        "share_note": "von 64 je Block",
+        "size": "Platz",
+        "size_note": "gegenüber 8 Bit je Punkt",
+        "size_none": "nur für gerundete Zahlen gezählt",
+        "bits": "Bits",
+        "bits_note": "ohne den Kopf der Datei",
+        "error": "Fehler im Mittel",
+        "error_note": "Graustufen je Punkt, von 255",
+        "status": {
+          "rounded": "Nach dem Runden sind noch {{share}} % der Zahlen nicht null. Das Bild braucht {{size}} % seines Platzes.",
+          "waves": "Von jedem Block sind die ersten {{waves}} der 64 Wellen da, die langsamsten zuerst. Das sind {{share}} % der Zahlen.",
+          "mean": "Von jedem Block ist nur sein Mittelwert da: die Welle 0, die gar nicht schwingt.",
+          "all": "Alle 64 Wellen sind da, und jeder Punkt hat wieder genau seine Graustufe. Das Zerlegen allein verliert nichts."
+        }
+      },
+      "sweet": {
+        "slow": "Zwei Bildpunkte nebeneinander sind in einem Foto meist fast gleich hell. Darum steckt das meiste in den langsamen Wellen, und die schnellen sind fast null. Eine harte Kante dagegen braucht auch die schnellen.",
+        "caption": "Links acht Punkte nebeneinander. Rechts die Stärke ihrer Wellen, in Prozent jener mit einer halben Schwingung: Bei der Kante bleibt auch die mit sieben stark, bei der Rampe verschwindet sie fast.",
+        "eye": "Dazu kommt das Auge: Feine, schwache Muster sieht es schlecht. Eine Datei darf sie deshalb gröber runden. Die Beispieltabelle des Standards beruht auf Versuchen mit dem Auge; ihre Schritte gehen von 10 bis 121. Was kleiner ist als ein halber Schritt, wird null.",
+        "noughts": "Und Nullen kosten fast nichts. Sind alle übrigen Zahlen eines Blocks null, sagt das ein einziges Codewort von vier Bit.",
+        "numbers": "So passt unser Bergsee bei Qualität 50 in 10.6 % seines Platzes: Je Block bleiben im Mittel 10 von 64 Zahlen. Das Gesicht braucht 6.9 %. Die Buchstaben brauchen 21.0 %, also doppelt so viel wie der See, und trotzdem liegt um sie ein Schleier aus falschem Grau. Für Schrift und Strichzeichnungen nimmt man deshalb besser ein Format, das nichts wegrundet, etwa PNG."
+      },
+      "model": {
+        "intro": "Das Bild besteht aus Graustufen von 0 für Schwarz bis 255 für Weiss, eine je Punkt; das sind 8 Bit. Es wird in Blöcke von 8 mal 8 Punkten zerlegt, und jeder Block wird für sich gerechnet.",
+        "forward": "Jeder Block wird zu 64 Stärken, einer für jede Welle. Eine Welle hat quer u und nach unten v halbe Schwingungen. Ihre Stärke sagt, wie gut der Block zu ihr passt.",
+        "round": "Jede Stärke wird durch ihren Schritt geteilt und auf eine ganze Zahl gerundet. Nur hier geht etwas verloren. Aufgeschrieben wird n; beim Lesen wird wieder mit q malgenommen.",
+        "inverse": "Zusammengezählt geben die 64 Wellen den Block zurück. Ohne Runden ist er genau der alte, mit Runden nur ungefähr.",
+        "squares": "Die Summe der Quadrate bleibt beim Zerlegen gleich. Darum ist ein Fehler in den Wellen, im Quadrat gerechnet, im Bild genau so gross wie auf dem Papier. Eine schwache Welle wegzulassen, schadet also wenig.",
+        "edge": "In einer Zeile von acht Punkten ist bei einer harten Kante die Welle mit sieben halben Schwingungen noch 20 % so stark wie die mit einer. Bei einer Rampe zwischen denselben zwei Graustufen sind es 0.8 %.",
+        "bits": "Die ganzen Zahlen eines Blocks werden im Zickzack gelesen, von den langsamen Wellen zu den schnellen. So stehen die Nullen am Ende beisammen. Häufige Zahlen bekommen kurze Codewörter, seltene lange; warum das spart, zeigt «Wie viel steckt in einer Nachricht?»."
+      },
+      "computed": {
+        "pictures": "Die Bilder sind gerechnet, nicht fotografiert: Berge, Wolken und Wellen aus Zufallszahlen, die immer gleich ausfallen, dazu ein feines Korn wie bei einer Kamera. Jedes hat 192 mal 144 Punkte, also 432 Blöcke. Ein echtes Foto kann mehr oder weniger Platz brauchen.",
+        "steps": "Die Qualität streckt oder staucht die Beispieltabelle des Standards; so macht es das Programm der Independent JPEG Group. Bei 75 sind die Schritte halb so gross. Der Standard sagt dazu, das Bild sei dann meist kaum vom Original zu unterscheiden. Unser Bergsee braucht dafür 16.5 % seines Platzes.",
+        "error": "Der Fehler im Mittel zählt, um wie viele Graustufen ein Punkt danebenliegt. Er sagt nicht, wie sehr das stört: In einem glatten Himmel sieht man denselben Fehler eher als im Gewirr der Tannen.",
+        "colour": "Für Farbfotos gab Gregory Wallace, der das Verfahren 1991 vorstellte, eine Faustregel: Mit 1.5 bis 2 Bit je Punkt sei das Bild meist nicht vom Original zu unterscheiden. Unverdichtet sind es 24 Bit, also das Zwölf- bis Sechzehnfache.",
+        "left_out": "Weggelassen ist die Farbe: Eine Datei schreibt sie als zwei weitere Bilder auf, meist gröber. Weggelassen sind auch der Kopf der Datei mit ihren Tabellen und die anderen Spielarten des Standards. Gezählt sind die Bits so, wie sie in einer einfachen JPEG-Datei stehen."
+      },
+      "symbols": {
+        "S": "Stärke einer Welle",
+        "s": "Graustufe eines Punktes, 0 bis 255",
+        "s2": "Graustufe, die zurückkommt",
+        "uv": "halbe Schwingungen der Welle quer und nach unten, 0 bis 7",
+        "xy": "Spalte und Zeile des Punktes im Block, 0 bis 7",
+        "C": "1/√2 für die Welle 0, sonst 1",
+        "n": "ganze Zahl, die in der Datei steht",
+        "q": "Schritt dieser Welle",
+        "R": "gerundete Stärke",
+        "S17": "Stärke der Wellen mit einer und mit sieben halben Schwingungen",
+        "one": "harte Kante",
+        "two": "gleichmässige Rampe",
+        "Q": "Schritt in der Beispieltabelle",
+        "G": "Qualität, 1 bis 100",
+        "p": "Streckung der Tabelle in Prozent",
+        "e": "Fehler im Mittel, in Graustufen",
+        "N": "Zahl der Punkte"
+      }
+    },
+    "checks": {
+      "cases": {
+        "pixels": {
+          "mean": {
+            "title": "Die erste Zahl ist der Mittelwert",
+            "setting": "Der Block aus Wikipedia, nur sein Mittelwert.",
+            "reads": "Die 64 Graustufen geben zusammen 4869. Geteilt durch 8 und um 8 · 128 vermindert, sind das −415.375; Wikipedia druckt −415.38.",
+            "why": "Prüft das Zerlegen an einem veröffentlichten Beispiel. Die übrigen 63 Zahlen vergleicht ein Test."
+          },
+          "error": {
+            "title": "Vier Graustufen und sieben Achtel",
+            "setting": "Der Block aus Wikipedia, Qualität 50.",
+            "reads": "Die 64 Punkte liegen zusammen um 312 Graustufen daneben, im Mittel um 4.875.",
+            "why": "Prüft Runden und Zusammensetzen in einem: Schon ein einziger falscher Punkt gäbe eine andere Zahl."
+          },
+          "bits": {
+            "title": "Aus 512 Bit werden 34",
+            "setting": "Der Block von Gregory Wallace, Qualität 50.",
+            "reads": "Codewort und Zahl: 3 + 2 für die erste, 5 + 2 für die −2, dreimal 2 + 1, dann 5 + 1, noch einmal 2 + 1 und 4 für das Ende.",
+            "why": "Prüft das Zählen der Bits. Wallace kommt auf 31, weil er eine Zahl als 0 druckt: −7.1 durch 14 ist −0.51, und das rundet auf −1.",
+            "step": "Die Codewörter stehen in den Quellen. Die eine Zahl mehr und ihre 3 Bit haben wir ergänzt."
+          },
+          "squares": {
+            "title": "Beim Zerlegen geht nichts verloren",
+            "setting": "Der Block aus Wikipedia mit allen 64 Wellen.",
+            "reads": "Die Quadrate der 64 Graustufen, jede um 128 vermindert, geben 200 537. Die Quadrate der 64 Stärken geben dasselbe.",
+            "why": "Prüft, ob die Wellen richtig bemessen sind: Eine falsch gestreckte Welle würde die Summe ändern.",
+            "step": "Die Quelle sagt, dass die Wellen senkrecht aufeinander stehen. Hat jede dazu die Länge eins, bleibt die Summe der Quadrate gleich, wie beim Satz des Pythagoras."
+          },
+          "step": {
+            "title": "Qualität 75 halbiert die Schritte",
+            "setting": "Der Bergsee, Qualität 75.",
+            "reads": "Bei 75 ist die Tabelle auf 200 − 2 · 75 = 50 % gestaucht. Aus dem Schritt 16 für den Mittelwert wird 8.",
+            "why": "Prüft, was der Regler bedeutet. Von halbierten Schritten sagt der Standard, das Bild sei dann meist kaum vom Original zu unterscheiden."
+          },
+          "edge": {
+            "title": "Eine Kante braucht auch die schnellste Welle",
+            "setting": "Der Block mit der harten Kante, alle 64 Wellen.",
+            "reads": "Die Welle mit sieben halben Schwingungen ist noch 19.9 % so stark wie die mit einer. Das ist der Tangens von π/16.",
+            "why": "Prüft die schnellen Wellen, die in glatten Bildern fast null sind, und erklärt, warum Buchstaben mehr Platz brauchen.",
+            "step": "Für vier dunkle und vier helle Punkte in einer Zeile fallen die Stärken der ungeraden Wellen wie 1/sin(uπ/16). Und sin(7π/16) ist cos(π/16)."
+          }
+        }
+      },
+      "symbols": {
+        "pixels_S00": "Stärke der Welle 0, des Mittelwerts",
+        "pixels_e": "Fehler im Mittel, in Graustufen",
+        "pixels_B": "Bits des Blocks",
+        "pixels_s": "Graustufe eines Punktes",
+        "pixels_S": "Stärke einer Welle",
+        "pixels_q": "Schritt der Welle 0 bei Qualität 75",
+        "pixels_S17": "Stärke der Wellen mit einer und mit sieben halben Schwingungen",
+        "pixels_s2": "Graustufe, die zurückkommt"
+      }
+    }
+  }
+}

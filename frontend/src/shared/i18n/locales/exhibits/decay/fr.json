@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "decay": {
+      "at": {
+        "box": "Cent dés dans une boîte. Lancez-les tous, retirez chaque dé qui montre un six et relancez le reste. Et encore.",
+        "fall": "Personne ne sait quel dé partira ensuite. Et pourtant la boîte se vide chaque fois de la même façon : après un peu moins de quatre lancers, environ la moitié est partie, après un peu moins de huit, les trois quarts.",
+        "atoms": "C’est ainsi que se désintègre un échantillon radioactif. Chaque atome part pour lui-même, au hasard, et pourtant l’échantillon diminue de moitié toujours dans le même temps : sa demi-vie."
+      },
+      "view": "La boîte vue d’en haut : les dés encore dedans, avec la face de leur dernier lancer ; en couleur, ceux que ce lancer retire",
+      "play": {
+        "title": "Lancer les dés",
+        "hint": "Lancez une fois ou jusqu’à ce que la boîte soit vide. En couleur, les dés que le dernier lancer retire ; au lancer suivant, ils ont disparu. « Nouveaux dés » lance une nouvelle série avec d’autres nombres aléatoires ; la même série tombe chaque fois de la même façon.",
+        "once": "Lancer",
+        "until": "Lancer jusqu’au bout",
+        "all": "Jusqu’à la fin",
+        "again": "Tous dans la boîte",
+        "new": "Nouveaux dés",
+        "caption": "{{dice}} dés ({{die}}), série {{run}}, schématique.",
+        "waiting": "{{dice}} dés attendent dans la boîte.",
+        "status": "Lancer {{throw}} : {{out}} retirés, {{left}} encore dans la boîte.",
+        "done_one": "La boîte est vide après {{throws}} lancer. Un dé est resté {{stay}} lancers en moyenne.",
+        "done_other": "La boîte est vide après {{throws}} lancers. Un dé est resté {{stay}} lancers en moyenne.",
+        "expected": "En trait plein : le nombre attendu, la loi de décroissance ; en tirets : un écart-type au-dessus et au-dessous."
+      },
+      "figures": {
+        "throws": "Lancers",
+        "left": "Dans la boîte",
+        "out": "Retirés au dernier lancer",
+        "stay": "Lancers par dé en moyenne",
+        "expected_left": "Attendus dans la boîte",
+        "expected_spread": "Écart-type attendu σₖ",
+        "half_life": "Demi-vie (lancers)"
+      },
+      "chart": {
+        "hint": "Les dés dans la boîte après chaque lancer. Dès que la réponse est dévoilée, le nombre attendu et sa bande s’y ajoutent.",
+        "count": "Dés dans la boîte",
+        "expected": "Attendu",
+        "upper": "Attendu + σₖ",
+        "lower": "Attendu − σₖ",
+        "half": "Moitié",
+        "dice": "Dés",
+        "throws": "Lancers",
+        "trick_hint": "La part encore dans la boîte, pour le dé que vous avez choisi : les dés, un point après chaque lancer, et la courbe que donnerait p pris comme taux.",
+        "law": "Dés, (1 − p)ᵏ",
+        "continuous": "Taux p, e^(−p·t)",
+        "share": "Part dans la boîte (%)"
+      },
+      "change": {
+        "title": "Remplir la boîte",
+        "hint": "Plus ou moins de dés, un autre dé, plus de faces qui retirent un dé. Chaque changement remet tous les dés dans la boîte.",
+        "die": "Dé",
+        "die_option": "d{{sides}}",
+        "dice": "Dés dans la boîte",
+        "dice_hint": "Combien de dés sont dans la boîte au départ.",
+        "marked": "Faces qui retirent le dé",
+        "marked_hint": "Combien de faces d’un dé le retirent : les plus hautes ; sur un d6 avec une face, le six.",
+        "status": "Un dé est retiré quand il montre {{faces}} : p = {{p}} par lancer.",
+        "faces_one": "{{face}}",
+        "faces_two": "{{a}} ou {{b}}",
+        "faces_range": "de {{from}} à {{to}}"
+      },
+      "model": {
+        "intro": "Un dé n’a pas de mémoire : le nombre de fois qu’il a déjà été lancé ne change rien à son prochain lancer. Chaque lancer le traite donc de la même façon, et tout le reste découle d’un seul nombre, la probabilité qu’il soit retiré.",
+        "chance": "Un dé à s faces est retiré quand il montre l’une de m d’entre elles : sur le dé de l’exposition, une sur six, p = 1/6 = 0,167.",
+        "law": "Chaque lancer laisse en moyenne cinq sixièmes des dés dans la boîte, k lancers donc (5/6)ᵏ. C’est la loi de la décroissance radioactive, exacte à chaque lancer entier, avec la constante de désintégration λ = ln(6/5) = 0,182 par lancer.",
+        "half_life": "Après tant de lancers, la moitié des dés est partie en moyenne : 3,80 pour les six, qu’il y ait cent dés dans la boîte ou dix. Après deux fois plus, il en reste un quart.",
+        "spread": "Un lancer de cent dés en retire 16,7 en moyenne, avec un écart-type de 3,7 : la loi binomiale. Les dés encore dans la boîte se dispersent de même : après quatre lancers, 48,2, à 5,0 près.",
+        "limit": "Lancez de plus en plus souvent, chaque fois avec une probabilité plus petite, et les pas deviennent cette équation différentielle, la loi d’un échantillon radioactif dont les atomes peuvent se désintégrer à tout instant. Sa solution est la courbe qui passe par les points des dés."
+      },
+      "symbols": {
+        "p": "probabilité qu’un dé soit retiré à un lancer",
+        "m": "faces qui le retirent",
+        "s": "faces du dé",
+        "mean": "dés dans la boîte après k lancers, en moyenne",
+        "n0": "dés au départ",
+        "k": "lancers",
+        "lambda": "constante de désintégration",
+        "per_throw": "par lancer",
+        "throws": "lancers",
+        "e": "nombre d’Euler, 2,718…",
+        "half": "demi-vie",
+        "sigma": "écart-type des dés qu’un lancer retire",
+        "n": "dés lancés",
+        "sigma_k": "écart-type des dés dans la boîte après k lancers",
+        "rate": "vitesse à laquelle le nombre de dés diminue",
+        "t": "temps, compté en lancers"
+      },
+      "computed": {
+        "system": "Ici, rien ne bouge selon une équation différentielle : le hasard décide de chaque dé, et la page calcule ce qu’il fait en moyenne, lancer après lancer.",
+        "steps": "Chaque lancer retire à la moyenne la part p. La variance reçoit la dispersion du nouveau lancer, p·(1 − p) fois les dés lancés, en plus de l’ancienne, qui diminue de (1 − p)² (la loi de la variance totale).",
+        "variance": "variance des dés dans la boîte après k lancers",
+        "random": "Les lancers eux-mêmes viennent d’un générateur aléatoire à graine (Mulberry32, sur des entiers de 32 bits). Lancer après lancer, les dés encore dans la boîte prennent chacun, dans l’ordre, le nombre suivant. La même graine donne les mêmes lancers dans votre navigateur, dans le moteur de la page et dans ses tests ; « Nouveaux dés » prend la suivante.",
+        "face": "Le nombre u devient la face a. Un dé est retiré quand a est l’une des m plus hautes ; sur un d6 avec une face, le six.",
+        "a": "face que montre le dé",
+        "u": "nombre du générateur aléatoire, de 0 à moins de 1",
+        "check": "Les tests de la page recalculent le nombre attendu en fractions exactes et l’écart-type par la loi binomiale des dés encore dedans. Sur des séries de mille dés, ils vérifient que les dés suivent la courbe à quatre écarts-types près. Le calcul se fait dans votre navigateur, avec les mêmes formules que dans le moteur de la page.",
+        "left_out": "Laissé de côté : les dés qui ne tombent pas équitablement ou restent sur une arête ; une main qui compte mal. Et le temps entre les lancers : un dé ne peut être retiré qu’à un lancer, un atome à tout instant. Les dés sont un modèle de la désintégration, pas un échantillon."
+      },
+      "sweet": {
+        "memory": "L’astuce : un dé ne sait pas depuis combien de temps il est dans la boîte. Chaque lancer retire donc en moyenne la même part de ce qui reste, et une part fixe par pas donne une exponentielle : après 3,80 lancers la moitié est partie, après 3,80 de plus la moitié du reste, quel que soit le nombre de dés encore dans la boîte. Un dé reste six lancers en moyenne, le dernier compris.",
+        "rate": "Une énigme : prenez 1/6 comme taux, dN/dt = −N/6, et la demi-vie vaut 6·ln 2 = 4,16 lancers. Les dés disent 3,80. Ils ne partent qu’au lancer, tous à la fois, pas petit à petit entre deux : cinq sixièmes par lancer correspondent à un taux de ln(6/5) = 0,182, un peu plus que 1/6 = 0,167. Plus la probabilité par lancer est petite, plus les deux se rapprochent : pour un d20 avec une face, 13,51 contre 13,86 lancers.",
+        "half": "Demi-vie des dés (lancers)",
+        "continuous": "Avec p comme taux (lancers)",
+        "life": "Lancers par dé en moyenne",
+        "empty": "Jusqu’au départ de {{dice}} dés (lancers)",
+        "band": "Et le hasard ? Le nombre de dés croît comme N₀, leur écart-type seulement comme √N₀. Après une demi-vie, la bande mesure ±√N₀/2 : 5 dés pour 100, 15,8 pour 1000. C’est pourquoi une boîte de mille dés suit la courbe, et une boîte de dix saute autour. Un échantillon radioactif a un nombre inimaginable d’atomes ; sa courbe est lisse.",
+        "empty_text": "Vider complètement la boîte prend bien plus d’une demi-vie, et cela dépend à peine du nombre de dés : cent sont tous partis après 29 lancers en moyenne, mille seulement 12,6 lancers plus tard."
+      }
+    },
+    "checks": {
+      "cases": {
+        "decay": {
+          "half_life": {
+            "title": "La demi-vie des dés",
+            "setting": "Cent dés, les six retirés.",
+            "reads": "Après t lancers, il reste (5/6)ᵗ·N₀ dés ; il en reste la moitié à τ = ln(2)/ln(6/5) ≈ 3,80 lancers.",
+            "why": "Vérifie la demi-vie que donne la page : 3,8018 lancers, calculée là-bas avec le logarithme de 1 − 1/6, ici avec celui de 6/5. La source place la mauvaise réponse à côté : avec 1/6 comme taux, 6·ln 2 = 4,16."
+          },
+          "four_throws": {
+            "title": "Après quatre lancers",
+            "setting": "Cent dés, les six retirés, quatre lancers.",
+            "reads": "Après t lancers, il reste en moyenne (5/6)ᵗ·N₀ dés : après quatre, 100·625/1296 = 48,23.",
+            "why": "Vérifie le nombre attendu, que la page calcule lancer après lancer avec le facteur 5/6, contre la fraction exacte."
+          },
+          "three_half_lives": {
+            "title": "Trois demi-vies",
+            "setting": "Cent dés, les six retirés ; la courbe après trois demi-vies, 11,4 lancers.",
+            "reads": "Après trois demi-vies, il reste 1/2³ = 1/8 : 12,5 dés sur 100.",
+            "why": "Vérifie que la courbe que la page trace entre les lancers, N₀·e^(−λt), s’accorde avec sa demi-vie : à 3 · 3,80 lancers, elle montre 12,5 dés."
+          },
+          "spread": {
+            "title": "La bande après quatre lancers",
+            "setting": "Cent dés, les six retirés, quatre lancers.",
+            "reads": "Chaque dé est encore dans la boîte après quatre lancers avec la probabilité q⁴ = (5/6)⁴, quoi que fassent les autres. Le nombre restant suit donc une loi binomiale, d’écart-type √(N₀·q⁴·(1 − q⁴)) = 5,00 dés.",
+            "why": "Vérifie la bande, que la page calcule autrement : lancer après lancer, chacun avec son propre écart-type √(N·p·(1 − p)). Les deux chemins doivent donner la même largeur, 4,997 dés.",
+            "step": "Les sources donnent la variance n·p·(1 − p) de la loi binomiale et la loi de la variance totale. Un dé reste quatre lancers dans la boîte avec q⁴, donc les dés restants suivent une loi binomiale de paramètres n = N₀ et q⁴ : variance N₀·q⁴·(1 − q⁴). La page calcule plutôt lancer après lancer : sur N dés, le lancer suivant en retire un nombre binomial, de variance N·p·q, et q·N restent en moyenne. La variance totale après le lancer est donc p·q·⟨N⟩ + q²·Var(N)."
+          },
+          "stay": {
+            "title": "Combien de temps un dé reste",
+            "setting": "Mille dés, les six retirés, graine 1907.",
+            "reads": "Un dé met en moyenne 1/p = 6 lancers pour sortir son premier six. La moyenne de N dés se disperse autour de 6 avec l’erreur type (√(1 − p)/p)/√N, pour mille dés 0,173 lancer.",
+            "why": "Vérifie les dés que la page lance : les mille restent en moyenne 6,017 lancers, 0,1 erreur type au-dessus de 6. Trois sont permises, 8,66 % de 6. Un générateur aléatoire qui favoriserait ou éviterait le six échouerait ici.",
+            "step": "Les sources donnent la moyenne 1/p et la variance (1 − p)/p² de la loi géométrique, celle des lancers jusqu’au premier six, et l’erreur type σ/√N de la moyenne de N dés. La moyenne ne s’écarte de plus de trois erreurs types que dans environ trois séries sur mille ; c’est l’écart permis, 3·√30/√1000/6 = 8,66 %."
+          },
+          "six_or_one": {
+            "title": "Le six ou le un",
+            "setting": "Cent dés, deux des six faces retirent le dé.",
+            "reads": "Si les dés sont retirés sur un six ou un un, p = 2/6 = 1/3, et après τ lancers il reste (2/3)^τ : la moitié à τ = ln 2/ln(3/2) = 1,71 lancer.",
+            "why": "Vérifie la demi-vie pour un autre dé, comme le propose la source. La page retire les faces les plus hautes, ici le cinq et le six ; pour la demi-vie, seul leur nombre compte.",
+            "step": "La source demande cette demi-vie sans la donner. Le pas est le même que pour les six : un lancer laisse 1 − 1/3 = 2/3 des dés dans la boîte, donc (2/3)^τ = 1/2 à τ = ln 2/ln(3/2). C’est ln 2/λ avec λ = ln(3/2), comme l’écrit la loi de décroissance."
+          }
+        }
+      },
+      "symbols": {
+        "decay_tau": "demi-vie, en lancers",
+        "decay_n0": "dés au départ",
+        "decay_left": "dés après t lancers",
+        "decay_throws": "lancers",
+        "decay_curve": "dés sur la courbe de décroissance à l’instant t",
+        "decay_half": "demi-vie",
+        "decay_spread": "écart-type des dés dans la boîte après k lancers",
+        "decay_k": "lancers",
+        "decay_p": "probabilité qu’un dé soit retiré à un lancer",
+        "decay_q": "probabilité qu’il reste dans la boîte",
+        "decay_life": "lancers d’un dé jusqu’à celui qui le retire",
+        "decay_stay": "leur moyenne sur N dés",
+        "decay_dice": "nombre de dés",
+        "decay_standard_error": "erreur type de cette moyenne"
+      }
+    }
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "experiments": {
+    "sampling": {
+      "at": {
+        "numbers": "A tone is a vibration of the air. A computer can only keep it as numbers: at even intervals it measures how far the vibration has swung, and writes each value down. That is called sampling. Later it makes a tone out of the numbers again.",
+        "page": "Here you choose the tone, how often it is measured and how finely. At the start a whistle of 7000 hertz, that is, 7000 cycles a second, is measured 8000 times a second. What comes back is quite another tone."
+      },
+      "view_scene": "Above, the tone played with the moments at which it is measured; between, the numbers; below, the tone made from them",
+      "view_chart": "Which tone comes back for every tone played",
+      "view_trick": "Three different tones that pass through the same nine dots",
+      "play": {
+        "title": "Put a tone into numbers",
+        "hint": "Let the tone climb with ▶ and watch what comes back. With the sound on you hear both.",
+        "hear_tone": "Original",
+        "hear_back": "From numbers",
+        "sound_hint": "“Original” plays the tone chosen, “From numbers” the one that came back, with its rounding error. While the tone climbs you hear the one coming back, without the rounding error. Nothing is recorded.",
+        "tone": "Tone",
+        "tone_hint": "Cycles a second. Marked is half the sampling rate, where it lies on the scale.",
+        "rate": "Sampling rate",
+        "rate_hint": "How many times a second the tone is measured. Marked are 8000, as in the digital telephone, and 44,100, as on a CD.",
+        "bits": "Precision",
+        "bits_hint": "Each value is written with this many noughts and ones. One bit more doubles the number of steps. Marked are 8 bits.",
+        "filter": "Filter before measuring",
+        "filter_hint": "Takes away whatever lies at half the sampling rate or above. Here it is ideal.",
+        "caption": "Two thousandths of a second. Above, the tone played; the dots are the measurements. Under it the first numbers, and below, the tone made from all the numbers. With 4 bits or fewer the steps are drawn as lines.",
+        "back": "Comes back",
+        "limit": "Half the sampling rate",
+        "per_cycle": "Measurements a cycle",
+        "levels": "Steps",
+        "error": "Rounding error lower by",
+        "bits_s": "Bits a second",
+        "status": {
+          "same": "{{tone}} Hz come back as {{back}} Hz: there are more than two measurements in each cycle.",
+          "edge": "Exactly two measurements a cycle: this is the limit. Here they meet crest and trough, and {{tone}} Hz come back. Measured a quarter of a cycle later, every value would be nought.",
+          "alias": "{{tone}} Hz turn into {{back}} Hz: there are fewer than two measurements a cycle, and the lower tone fits the same numbers.",
+          "still": "Every measurement meets the same place of the vibration. The same number comes out each time, and nothing can be heard.",
+          "removed": "The filter takes {{tone}} Hz away before measuring. Nothing can be heard, but no wrong tone either.",
+          "rounding": "The rounding error lies {{db}} dB lower.",
+          "quarter": "Here the measurements meet crest and trough. Measured a quarter of a cycle later, every value would be nought."
+        }
+      },
+      "scene": {
+        "played": "Played: {{hz}} Hz",
+        "filtered": "Taken away by the filter: {{hz}} Hz",
+        "numbers": "Numbers: {{list}}",
+        "back": "Comes back: {{hz}} Hz",
+        "silent": "Comes back: nothing audible",
+        "time": "{{ms}} thousandths of a second"
+      },
+      "chart": {
+        "back": "tone that comes back, kHz",
+        "played": "tone played, kHz",
+        "limit": "limit: {{khz}} kHz",
+        "caption": "Dashed: how it would be if every tone came back right. The thick line shows what comes out. At half the sampling rate it bends down, at nought up again, like a folded strip of paper."
+      },
+      "sweet": {
+        "trick": "The numbers only say where the vibration was at the moments of measuring, and nothing about the time between. Many tones pass through the same dots, and when they are turned back into sound the lowest of them wins. Measured 8000 times a second, 1000, 7000 and 9000 Hz give exactly the same numbers.",
+        "answer": "So how often? More than twice in each cycle of the highest tone one wants to keep. Then the right tone is also the lowest that fits, and it comes back unchanged except for the rounding."
+      },
+      "trick": {
+        "caption": "One thousandth of a second, measured 8000 times a second. All three tones pass through the same dots. The topmost is the one that comes back."
+      },
+      "model": {
+        "intro": "The measurements are evenly spaced. Of a pure tone, each one keeps a single value of the curve.",
+        "same": "Take whole multiples of the sampling rate off the frequency, and not one measured value changes: between two measurements there are then only whole cycles more or fewer.",
+        "fold": "What comes back is the lowest of all the tones with these values: the distance from the frequency to the nearest multiple of the sampling rate. If the subtraction gives a negative number, only its size counts, for a cosine has the same values forwards and backwards. With 8000 measurements, 7000 Hz turn into 1000 Hz, almost three octaves lower.",
+        "limit": "A tone stays unchanged if it lies below half the sampling rate. This is Nyquist and Shannon's sampling theorem for one pure tone.",
+        "music": "Music is many pure tones at once. If all lie below the limit, all come back right. A tone above it turns up as a wrong one, and the numbers no longer show that it is wrong. That is why the filter comes before the measuring, not after.",
+        "disc": "People hear from about 20 to 20,000 Hz. That takes more than 40,000 measurements a second. A CD uses 44,100, so its limit is 22,050 Hz. The filter needs the 2050 Hz in between, for no real filter shuts off at a stroke. The digital telephone of the G.711 standard measures 8000 times and carries 300 to 3400 Hz.",
+        "bits": "Each value is rounded to one of 2 to the power Q steps. One bit more halves the step and puts the rounding error about 6 dB lower. The rule holds for a tone that uses the whole scale and whose errors are spread evenly over the step.",
+        "rounding": "A tone of 997 Hz, measured 44,100 times a second, stands 50 dB above its rounding error with 8 bits, and 98 dB with the CD's 16 bits. When the tone fits the sampling rate exactly, as 1000 Hz fits 8000, a few numbers repeat, and the error departs from the rule.",
+        "links": "Related exhibits:"
+      },
+      "computed": {
+        "intro": "No motion is solved here. The measured values are points of a cosine curve, and the first measurement meets a crest. That matters only if the tone lies exactly at half the sampling rate or at a multiple of it.",
+        "sinc": "Each measurement is replaced by a wave that is as high there as the measured value and nought at every other measurement. Added up, they make a smooth curve through all the dots.",
+        "solved": "For a pure tone this sum is the lowest tone with these values. The page draws it directly. Only what the rounding adds is summed, over the 16 nearest measurements on each side, softly faded out. For the distance in decibels it adds up the errors of all measurements until the numbers repeat.",
+        "left_out": "Left out is everything that is not one steady pure tone, and the faint noise that sound engineers add before rounding so that the error is not heard as distortion. The filter here is ideal. And the telephone's steps are finer for quiet sounds than for loud ones; here all steps are equal."
+      },
+      "symbols": {
+        "f": "frequency of the tone played",
+        "fs": "sampling rate: measurements a second",
+        "n": "number of the measurement: 0, 1, 2 …",
+        "N": "a whole number",
+        "fr": "frequency of the tone that comes back",
+        "step": "height of a step, the vibration reaching from −1 to 1",
+        "Q": "bits per value",
+        "L": "how far the rounding error lies below the tone",
+        "x": "the tone made from the numbers",
+        "t": "time since the first measurement",
+        "xn": "the nth measured value"
+      }
+    },
+    "checks": {
+      "cases": {
+        "sampling": {
+          "fold": {
+            "title": "Six tenths turn into four",
+            "setting": "6000 Hz, 10,000 measurements a second.",
+            "reads": "A tone at 0.6 of the sampling rate has the same values as one at 0.4: 4000 Hz.",
+            "why": "Checks the fold at half the sampling rate. A slip in its direction would give 6000 Hz."
+          },
+          "whistle": {
+            "title": "The whistle at the start",
+            "setting": "7000 Hz, 8000 measurements a second.",
+            "reads": "All tones |f + N · fₛ| have the same values, and the smallest comes back: |7000 − 8000| = 1000 Hz.",
+            "why": "Checks the setting the page begins with."
+          },
+          "disc": {
+            "title": "The limit of a CD",
+            "setting": "44,100 measurements a second.",
+            "reads": "A CD can hold tones up to 22,050 Hz, half its sampling rate.",
+            "why": "Checks the limit below which a tone comes back right."
+          },
+          "sixteen": {
+            "title": "16 bits: 98 decibels",
+            "setting": "997 Hz, 44,100 measurements a second, 16 bits.",
+            "reads": "By the rule, the rounding error of a full tone lies 98.09 dB lower.",
+            "why": "Checks the rounding on real numbers: the page adds up 44,100 errors and arrives at 98.15 dB. At 997 Hz no measurement within a second meets the same place of the vibration as another."
+          },
+          "phone": {
+            "title": "The telephone in bits",
+            "setting": "3400 Hz, 8000 measurements a second, 8 bits.",
+            "reads": "8000 measurements of 8 bits are 64,000 bits a second.",
+            "why": "Checks how many bits the tone takes. The telephone spaces the steps of its 8 bits differently from this page; the amount is the same."
+          },
+          "one_bit": {
+            "title": "A single bit",
+            "setting": "997 Hz, 44,100 measurements a second, 1 bit.",
+            "reads": "With few steps the error is no longer spread evenly, and the rule no longer holds: it would give 7.78 dB, and really it is 6.44 dB.",
+            "why": "Checks the rounding where the rule of thumb fails.",
+            "step": "Every value turns into +½ or −½. The error squared is ½ − 2/π + ¼ = 0.1134 on average, the tone squared ½. The ratio of 4.41 is 6.44 dB."
+          }
+        }
+      },
+      "symbols": {
+        "sampling_fr": "tone that comes back",
+        "sampling_f": "tone played",
+        "sampling_fs": "sampling rate",
+        "sampling_N": "a whole number",
+        "sampling_fg": "half the sampling rate",
+        "sampling_L": "how far the rounding error lies below the tone",
+        "sampling_Q": "bits per value",
+        "sampling_R": "bits a second"
+      }
+    }
+  }
+}

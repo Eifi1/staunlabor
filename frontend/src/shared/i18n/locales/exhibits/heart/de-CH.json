@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "heart": {
+      "at": {
+        "beat": "Das Herz pumpt nicht gleichmässig, sondern in Stössen: Bei jedem Schlag wirft es in einer knappen Drittelsekunde rund 70 ml Blut in die Aorta, dann schliesst sich die Klappe, und bis zum nächsten Schlag kommt nichts nach. Trotzdem fällt der Blutdruck dazwischen nicht auf null; er schwankt nur zwischen etwa 120 und 80 mmHg.",
+        "here": "Hier schlägt ein Herz in seine Aorta, hinter der die feinen Gefässe des Körpers liegen. Die Aorta dehnt sich bei jedem Schlag, und das Blut fliesst auch zwischen den Schlägen weiter. Stellen Sie ein, wie schnell das Herz schlägt, wie viel es auswirft, wie dehnbar die Aorta und wie eng die Gefässe sind.",
+        "try": "Lassen Sie einen Schlag aus, machen Sie die Arterien steif wie im Alter, oder leeren Sie die Aorta und sehen Sie zu, wie sie sich Schlag für Schlag wieder füllt. Die Seite zeigt ein Modell; über einen gemessenen Blutdruck sagt sie nichts."
+      },
+      "view_heart": "Das Herz, die Aorta, die sich mit dem Druck dehnt, und die feinen Gefässe, durch die das Blut weiterfliesst",
+      "view_pressure": "Der Druck in der Aorta über die letzten vier Sekunden",
+      "view_trick": "Über einen Schlag: was das Herz in die Aorta pumpt und was in den Körper weiterfliesst",
+      "scene": {
+        "pressure": "{{p}} mmHg",
+        "open": "Klappe offen",
+        "shut": "Klappe zu",
+        "heart": "Herz",
+        "aorta": "Aorta",
+        "vessels": "{{q}} ml/s fliessen weiter"
+      },
+      "chart": {
+        "axis_s": "Sekunden, jetzt = 0",
+        "axis_mmhg": "mmHg",
+        "systolic": "systolisch {{p}}",
+        "diastolic": "diastolisch {{p}}",
+        "mean": "Mittel {{p}}",
+        "caption": "Der Druck in der Aorta über die letzten vier Sekunden, jetzt rechts. Gestrichelt der höchste und der tiefste Druck des eingeschwungenen Schlags, gepunktet sein Mittel."
+      },
+      "trick": {
+        "caption": "Über einen eingeschwungenen Schlag: rot, was das Herz in die Aorta pumpt, blau, was in die feinen Gefässe weiterfliesst. Die rote Fläche nimmt die Aorta auf, solange die Klappe offen ist; die blaue gibt sie zurück, wenn sie zu ist: gleich viel.",
+        "axis_s": "Sekunden",
+        "axis_flow": "ml/s",
+        "in": "vom Herzen",
+        "up": "nimmt {{ml}} ml auf",
+        "shut": "Klappe zu",
+        "on": "in den Körper",
+        "back": "gibt {{ml}} ml zurück"
+      },
+      "play": {
+        "title": "Herz und Aorta",
+        "hint": "Das Herz schlägt von selbst. «Aorta leeren» lässt es in eine leere Aorta schlagen, «Schlag auslassen» den nächsten Schlag ausfallen. Stellen Sie Puls, Schlagvolumen, Dehnbarkeit und Widerstand ein, oder wählen Sie junge oder steife Arterien.",
+        "empty": "Aorta leeren",
+        "skip": "Schlag auslassen",
+        "model": "Modell",
+        "two": "Zwei Elemente (Frank)",
+        "three": "Drei Elemente",
+        "young": "Junge Arterien",
+        "stiff": "Steife Arterien",
+        "rate": "Puls",
+        "rate_unit": "/min",
+        "rate_hint": "So oft schlägt das Herz in der Minute. Der Auswurf dauert immer 0.3 s; schlägt es schneller, bleibt weniger Zeit bis zum nächsten Schlag. Die Marke: 75 pro Minute.",
+        "stroke": "Schlagvolumen",
+        "stroke_hint": "So viel wirft das Herz bei jedem Schlag aus. Die Marke: 70 ml, in Ruhe.",
+        "compliance": "Dehnbarkeit C",
+        "compliance_hint": "So viele Milliliter nehmen die grossen Arterien auf, wenn der Druck um 1 mmHg steigt. Die Marken: 1.1 ml/mmHg für junge Arterien, die Hälfte für steife.",
+        "resistance": "Widerstand R",
+        "resistance_hint": "So viele mmHg braucht es, damit 1 ml pro Sekunde durch die feinen Gefässe fliesst. Die Marken: 1.08 für junge Arterien, 15 % mehr für steife.",
+        "caption": "Das Herz wirft in die Aorta aus; ihre Wand ist so dick gezeichnet, wie der Druck in ihr hoch ist. Die Punkte in den feinen Gefässen laufen so schnell, wie das Blut abfliesst, auch wenn die Klappe zu ist.",
+        "systolic_tile": "Systolisch",
+        "diastolic_tile": "Diastolisch",
+        "mean_tile": "Mitteldruck",
+        "tau_tile": "Zeitkonstante τ",
+        "stored_tile": "Fliesst nach dem Schliessen",
+        "output_tile": "Herzzeitvolumen",
+        "rigid_tile": "Starres Rohr: Spitze",
+        "status": {
+          "skipped": "Ein Schlag fällt aus: Die Klappe bleibt zu, die Aorta gibt weiter ab, und der Druck sinkt bis zum nächsten Schlag auf {{low}} mmHg, nicht auf null.",
+          "settling": "Noch nicht eingeschwungen: Dieser Schlag beginnt bei {{p}} mmHg, eingeschwungen wären es {{target}}. Mit jedem Schlag kommt der Druck näher.",
+          "steady": "Eingeschwungen: Bei jedem Schlag steigt der Druck auf {{sys}} mmHg und fällt bis zum nächsten nur auf {{dia}}, nie auf null."
+        }
+      },
+      "model": {
+        "intro": "Die Aorta und die grossen Arterien sind ein elastischer Speicher, die feinen Gefässe dahinter ein Widerstand. Otto Frank schrieb dafür 1899 die Gleichung des Windkessels, benannt nach der Luftkammer alter Feuerspritzen, die aus Stössen einen gleichmässigen Strahl machte; Stephen Hales hatte die Arterien 1733 mit ihr verglichen. Was das Herz als Lebewesen tut, steckt im Modell nur in drei Zahlen: wie oft es schlägt, wie viel es auswirft und wie lange.",
+        "windkessel": "Was das Herz hineinpumpt, fliesst entweder durch die feinen Gefässe weiter, P/R, oder dehnt die Arterien: Damit der Druck um dP steigt, brauchen sie C·dP mehr Blut. Die Venen gelten als drucklos.",
+        "windkessel_numbers": "Auf der Seite ist R = 1.08 mmHg·s/ml, die 18 Wood-Einheiten aus dem Rechenbeispiel der englischen Wikipedia, und C = 1.1 ml/mmHg, so gewählt, dass der Pulsdruck bei den rund 40 mmHg liegt, die die Wikipedia gesund nennt. Shi und Kollegen nennen nach Liu und Kollegen 0.47 bis 1.86 ml/mmHg, die Asklepios-Studie im Mittel 1.4 (Bikia und Kollegen).",
+        "inflow": "Das Herz wie im Beispiel der englischen Wikipedia: eine halbe Sinuswelle der Dauer T_s, dann nichts bis zum nächsten Schlag. Die Fläche unter ihr ist das Schlagvolumen.",
+        "inflow_numbers": "Bei 75 Schlägen pro Minute dauert ein Schlag 0.8 s: 0.3 s wirft das Herz aus, 0.5 s ist die Klappe zu (englische Wikipedia). Für 70 ml strömen in der Mitte des Auswurfs 366.5 ml/s; zusammen sind es 5.25 l/min.",
+        "decay": "Ist die Klappe zu, fliesst nichts mehr hinein, und der Druck fällt exponentiell, mit der Zeitkonstante τ = RC, der «charakteristischen Abklingzeit» bei Westerhof und Kollegen.",
+        "decay_numbers": "Hier ist τ = 1.19 s: In 0.82 s halbiert sich der Druck, länger als die 0.5 s bis zum nächsten Schlag. Darum fällt er nur von 116 auf 75 mmHg.",
+        "mean": "Im Mittel fliesst durch die feinen Gefässe, was das Herz pumpt: Der mittlere Druck ist das Herzzeitvolumen mal den Widerstand (Klabunde). Die Dehnbarkeit ändert ihn nicht, nur wie weit der Druck um ihn schwankt.",
+        "mean_numbers": "87.5 ml/s mal 1.08 mmHg·s/ml sind 94.5 mmHg. Sie liegen bei 48 % des Wegs vom tiefsten zum höchsten Druck. Bei einem echten Puls ist es etwa ein Drittel, 93 mmHg bei 120/80 (Klabunde): Der Puls des Modells ist runder.",
+        "stored": "Was die Arterien beim Schliessen der Klappe mehr enthalten als am Anfang des Schlags, fliesst erst danach weiter.",
+        "stored_numbers": "Von den 70 ml eines Schlags fliessen 26.7 ml weiter, solange die Klappe offen ist, und 43.3 ml, 62 %, erst danach. Noch kurz vor dem nächsten Schlag fliessen 69.7 ml/s, 80 % des Mittels. Ein starres Rohr müsste alles sofort weiterschieben: Sein Druck stiege bei jedem Schlag auf 396 mmHg und fiele dazwischen auf null.",
+        "three": "Westerhof und Kollegen: Das Modell mit zwei Elementen erklärt, wie der Druck bei geschlossener Klappe fällt, nicht aber den Auswurf. Ein drittes Element, der Wellenwiderstand Z_c am Eingang der Aorta, bei allen Säugetieren etwa 5 bis 7 % des Widerstands der feinen Gefässe, lässt den Druck sofort steigen, wenn das Blut zu strömen beginnt.",
+        "three_numbers": "Mit 6 % und demselben Widerstand im Ganzen ist Z_c = 0.061 mmHg·s/ml. Der Druck schwankt dann zwischen 123 und 70 mmHg, der Pulsdruck ist 53.3 statt 41.3 mmHg, und das Mittel bleibt 94.5 mmHg.",
+        "age": "Im Alter, schreiben Westerhof und Kollegen, kann der Widerstand um 10 bis 20 % steigen und die Dehnbarkeit auf die Hälfte bis ein Viertel sinken. «Steife Arterien» nimmt 15 % mehr Widerstand und die halbe Dehnbarkeit: Der Druck schwankt zwischen 152 und 71 mmHg, mit drei Elementen zwischen 159 und 66. Das Mittel steigt nur um 15 %, der Pulsdruck verdoppelt sich fast, auf 81.5 mmHg. Die Arterien nehmen fast gleich viel auf, 42.5 ml, doch der Druck muss dafür doppelt so weit steigen."
+      },
+      "computed": {
+        "system": "Das ganze Modell ist eine einzige lineare Differentialgleichung erster Ordnung für den Druck in den Arterien, angetrieben vom Herzen. Mit der halben Sinuswelle hat sie eine Lösung in geschlossener Form, Schlag für Schlag; die Seite rechnet diese aus, statt in kleinen Schritten zu rechnen.",
+        "closed": "Während des Auswurfs: der abklingende Anfangsdruck und die Antwort auf die Sinuswelle. Danach fällt der Druck vom Wert beim Schliessen der Klappe exponentiell.",
+        "map": "Jeder Schlag bildet den Druck an seinem Anfang linear auf den Druck am Anfang des nächsten ab. Der eingeschwungene Schlag ist der Fixpunkt dieser Abbildung.",
+        "map_numbers": "Aus der leeren Aorta steht der Druck nach dem ersten Schlag bei 36.9 mmHg, und jeder weitere lässt a = e^(−T/τ) = 0.51 dessen übrig, was noch fehlt: Nach 7 Schlägen fehlt weniger als 1 %. Fällt ein Schlag aus, sinkt der Druck bis zum nächsten auf 38.4 mmHg.",
+        "solved": "Den höchsten und den tiefsten Druck findet die Seite, wo dP/dt das Vorzeichen wechselt: auf 600 Schritten über den Auswurf gesucht und 60-mal halbiert. Das Mittel summiert sie mit der Simpsonregel über 2000 Stücke, nicht aus Herzzeitvolumen mal Widerstand; so prüft es Klabundes Formel. Zur Probe trifft das klassische Runge-Kutta-Verfahren mit Schritten von 0.1 ms den Druck am Ende eines Schlags auf neun Stellen. Dieselben Formeln rechnet der Browser.",
+        "left_out": "Weggelassen: der Puls als Welle, die durch die Arterien läuft und an ihren Verzweigungen zurückgeworfen wird; die Trägheit des Bluts (das Modell mit vier Elementen); eine Dehnbarkeit, die bei hohem Druck kleiner wird; die wenigen mmHg in den Venen; ein Auswurf, der früh seinen grössten Fluss hat und bei schnellem Puls kürzer wird.",
+        "living": "Wo der Körper mehr ist als das Modell: Die Welle und ihre Reflexionen formen den echten Puls, etwa seine Kerbe nach dem Schliessen der Klappe; die englische Wikipedia nennt den Windkessel darum von Wellenmodellen weitgehend abgelöst. Und Herz und Gefässe regeln Puls, Schlagvolumen und Widerstand laufend nach, was hier die Schieberegler tun. Die Seite zeigt ein Modell; über einen gemessenen Blutdruck sagt sie nichts."
+      },
+      "sweet": {
+        "trick": "Die Aorta ist ein Windkessel, ein elastischer Speicher. Solange die Klappe offen ist, pumpt das Herz viel mehr hinein, als durch die feinen Gefässe abfliessen kann; die Aorta dehnt sich und nimmt den Rest auf. Ist die Klappe zu, drückt ihre gespannte Wand das Blut weiter: Der Abfluss hört nie auf, und mit ihm bleibt der Druck.",
+        "numbers": "Von jedem Schlag fliessen 43.3 der 70 ml erst, wenn die Klappe schon zu ist. Die Zeitkonstante τ = 1.19 s ist mehr als doppelt so lang wie die 0.5 s bis zum nächsten Schlag. In einem starren Rohr stiege der Druck bei jedem Schlag auf 396 mmHg und fiele dazwischen auf null."
+      },
+      "symbols": {
+        "Q": "Blutstrom vom Herzen in die Aorta",
+        "P": "Druck in der Aorta",
+        "R": "Widerstand der feinen Gefässe",
+        "C": "Dehnbarkeit der grossen Arterien",
+        "t": "Zeit",
+        "Q0": "grösster Strom, in der Mitte des Auswurfs",
+        "Ts": "Auswurfzeit, 0.3 s",
+        "Vs": "Schlagvolumen",
+        "td": "Zeitpunkt, an dem sich die Klappe schliesst",
+        "tau": "Zeitkonstante, RC",
+        "Pmean": "mittlerer Druck",
+        "CO": "Herzzeitvolumen",
+        "f": "Herzschläge pro Sekunde",
+        "dV": "Blut, das erst nach dem Schliessen der Klappe weiterfliesst",
+        "Pc": "Druck im Windkessel hinter dem Eingang der Aorta",
+        "Zc": "Wellenwiderstand am Eingang der Aorta",
+        "Rp": "Widerstand der feinen Gefässe",
+        "P0": "Druck im Windkessel am Anfang des Schlags",
+        "omega": "π/T_s",
+        "Pn": "Druck am Anfang des n-ten Schlags",
+        "T": "Dauer eines Schlags, 60 s geteilt durch den Puls",
+        "ab": "was vom Anfangsdruck übrig bleibt, und was der Schlag dazugibt",
+        "Pstar": "Druck am Anfang des eingeschwungenen Schlags"
+      }
+    },
+    "checks": {
+      "cases": {
+        "heart": {
+          "mean": {
+            "title": "Mitteldruck 94.5 mmHg = Herzzeitvolumen × Widerstand",
+            "setting": "Das Herz der Seite: 75 Schläge pro Minute, 70 ml, R = 1.08 mmHg·s/ml, C = 1.1 ml/mmHg, zwei Elemente.",
+            "reads": "Klabunde: Der mittlere arterielle Druck ist Herzzeitvolumen mal systemischen Gefässwiderstand plus zentralen Venendruck; weil dieser meist nahe null ist, gilt MAP ≈ CO × SVR. Bei gegebenem Schlagvolumen bestimmt die Dehnbarkeit den Pulsdruck, nicht den Mitteldruck. Englische Wikipedia: 120/80 mmHg und 5 l/min ergeben 18 Wood-Einheiten.",
+            "why": "Prüft den Mitteldruck, den die Seite mit der Simpsonregel über den Schlag summiert, gegen die Formel: 75/60 · 70 ml = 87.5 ml/s, mal 1.08 sind 94.5 mmHg. Erlaubt sind 10⁻⁹."
+          },
+          "decay": {
+            "title": "Ein Schlag fällt aus: ein Drittel des Drucks bleibt",
+            "setting": "Das Herz der Seite; nach einem eingeschwungenen Schlag fällt der nächste aus.",
+            "reads": "Englische Wikipedia: Ist die Aortenklappe zu, fliesst nichts hinein, und P(t) = P(t_d)·e^(−(t − t_d)/(RC)). Westerhof und Kollegen: Der Druck fällt exponentiell mit der charakteristischen Abklingzeit RC.",
+            "why": "Prüft, wie viel vom Druck beim Schliessen der Klappe übrig ist, wenn nach dem ausgefallenen Schlag der nächste beginnt: 0.5 s und ein ganzer Schlag von 0.8 s, zusammen 1.3 s, e^(−1.3/1.188) = 0.3348. Erlaubt sind 10⁻¹⁰."
+          },
+          "tau": {
+            "title": "Die Zeitkonstante aus dem Puls: 1.17 statt 1.19 s",
+            "setting": "Das Herz der Seite: 75 Schläge pro Minute, 70 ml, R = 1.08 mmHg·s/ml, C = 1.1 ml/mmHg, zwei Elemente.",
+            "reads": "Bikia und Kollegen: Die Zeitkonstante des diastolischen Druckabfalls ist im Modell mit zwei Elementen R mal C; aus Messungen schätzen sie sie als τ = k′·T·MBP/cPP. An 2263 Menschen der Asklepios-Studie passt k′ = 0.64 und liegt im Mittel 5.5 % daneben.",
+            "why": "Prüft die Zeitkonstante der Seite, 1.08 · 1.1 = 1.188 s, gegen die Schätzung aus ihrem Mittel- und Pulsdruck: 0.64 · 0.8 s · 94.5/41.31 = 1.171 s, 1.4 % daneben. Erlaubt sind die 5.5 % der Studie."
+          },
+          "stored": {
+            "title": "43.3 ml statt etwa 35 ml gespeichert",
+            "setting": "Das Herz der Seite: 75 Schläge pro Minute, 70 ml, R = 1.08 mmHg·s/ml, C = 1.1 ml/mmHg, zwei Elemente.",
+            "reads": "Deutsche Wikipedia: Bei einem jungen Erwachsenen werden etwa 35 ml, rund die Hälfte des normalen Schlagvolumens, zwischengespeichert.",
+            "why": "Prüft, wie viel Blut die Seite erst nach dem Schliessen der Klappe weiterfliessen lässt: 43.3 der 70 ml, 24 % mehr als 35 ml. «Etwa» und «rund» sind keine genauen Zahlen, und der Auswurf des Modells ist die gleichmässige halbe Sinuswelle; erlaubt sind 30 %."
+          },
+          "sv_pp": {
+            "title": "Schlagvolumen durch Pulsdruck: 54 % zu viel",
+            "setting": "Das Herz der Seite: 75 Schläge pro Minute, 70 ml, R = 1.08 mmHg·s/ml, C = 1.1 ml/mmHg, zwei Elemente.",
+            "reads": "Westerhof und Kollegen: Ein Teil des Schlagvolumens verlässt die Arterien schon durch die feinen Gefässe; darum überschätzt Schlagvolumen durch Pulsdruck die Dehnbarkeit, um bis zu 60 %.",
+            "why": "Prüft Schlagvolumen durch Pulsdruck auf der Seite, 70/41.31 = 1.694 ml/mmHg, gegen die Dehnbarkeit 1.1: das 1.54-Fache, 3.7 % unter dem 1.6-Fachen, dem Höchsten der Quelle. Erlaubt sind 10 %."
+          }
+        }
+      },
+      "symbols": {
+        "heart_Pmean": "mittlerer Druck",
+        "heart_CO": "Herzzeitvolumen",
+        "heart_R": "Widerstand der feinen Gefässe",
+        "heart_f": "Herzschläge pro Sekunde, 75/60",
+        "heart_Vs": "Schlagvolumen, 70 ml",
+        "heart_Ptd": "Druck beim Schliessen der Klappe",
+        "heart_since": "Zeit seit dem Schliessen der Klappe",
+        "heart_C": "Dehnbarkeit der grossen Arterien",
+        "heart_T": "Dauer eines Schlags, 0.8 s",
+        "heart_Ts": "Auswurfzeit, 0.3 s",
+        "heart_tau": "Zeitkonstante",
+        "heart_k": "angepasster Faktor der Asklepios-Studie",
+        "heart_PP": "Pulsdruck: höchster weniger tiefster Druck",
+        "heart_dV": "Blut, das erst nach dem Schliessen der Klappe weiterfliesst",
+        "heart_Pends": "Druck beim Schliessen der Klappe und am Anfang des Schlags"
+      }
+    }
+  }
+}

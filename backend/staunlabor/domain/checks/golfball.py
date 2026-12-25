@@ -12,7 +12,7 @@ only because the smooth ball gets no lift, which is Davies's finding below 5000
 turns a minute; with the dimpled ball's lift it would fly two thirds as far.
 
 There is no time loop on a server: the page draws the browser port
-(``simulate/golfball.ts``), held to this engine by ``engine-cases.json``.
+(``simulate/golfball.ts``), held to this engine by ``simulate/cases``.
 """
 
 from __future__ import annotations

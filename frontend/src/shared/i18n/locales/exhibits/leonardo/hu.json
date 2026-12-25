@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "leonardo": {
+      "side_view": "A híd oldalról: mindkét parton egy fekvő pálca, a hosszú pálcák két színben, a keresztpálcák körökként, minden érintkezésnél egy pont az erőnek, és a személy, akit át lehet húzni a hídon",
+      "top_view": "A híd felülről: a keresztpálcák keresztben, a hosszú pálcák párosával kívül és belül, felváltva a keresztpálcák fölött és alatt",
+      "at": {
+        "bridge": "Csupa egyforma fapálcából álló ív ível át egy árkot. Semmi sincs leszögezve, összekötve vagy ragasztva: minden hosszú pálcapár a végeivel két keresztpálcán fekszik, a közepén pedig egy harmadikat tart.",
+        "build": "Darabról darabra építik az egyik partról: egy pár hosszú pálca, egy keresztpálca a közepükre, egy a végeik alá, alá a következő pár. Minden párral tovább emelkedik az ív. Ha kész, át lehet rajta menni.",
+        "drawn": "Leonardo da Vinci egy ilyen hidat rajzolt a Codex Atlanticusba, a vázlatai gyűjteményébe, amelyet ma Milánóban őriznek."
+      },
+      "play": {
+        "title": "A híd",
+        "hint": "Húzza át a személyt a hídon, tegyen hozzá vagy vegyen el pálcákat, tegye őket hosszabbá vagy vastagabbá. A pontok megmutatják, milyen erősen nyomják egymást a pálcák, és elég-e a súrlódás.",
+        "caption": "Oldalról, a személy nem méretarányos. Minden pont egy érintkezés: minél nagyobb, annál erősebben nyomják ott egymást a pálcák; a zöld sima száraz fán is tart, a sárga csak érdes száraz fán, a piros megcsúszik. A partoknál a nyilak mutatják, milyen erősen nyom ott lefelé a híd.",
+        "top_caption": "Felülről, keresztben nem méretarányosan: minden keresztpálca egy pár közepén fekszik, és a két szomszédos pár végei alatt.",
+        "sticks": "Pálcák száma",
+        "sticks_hint": "Hármasával: egy pár hosszú pálca és egy keresztpálca. Az oldal nem enged többet, mint ameddig a félkör tart.",
+        "length": "Egy pálca hossza",
+        "length_hint": "Minden pálca egyforma hosszú; a keresztpálcák olyan hosszúak, amilyen széles a híd.",
+        "thickness": "Egy pálca vastagsága",
+        "thickness_hint": "Minél vastagabbak a pálcák a hosszukhoz képest, annál élesebben törik meg a híd minden keresztpálcánál.",
+        "walker": "A személy tömege",
+        "walker_hint": "A keresztpálcákon áll; a súlya megoszlik azon a kettőn, amelyek között áll.",
+        "walker_place": "Hol áll a személy",
+        "walker_value": "a közepétől {{m}} m távolságra",
+        "weight": "A pálcák",
+        "weights": {
+          "with": "a súlyukkal",
+          "without": "súlytalanul"
+        },
+        "smooth": "A híd tart, még sima száraz fán is: egyik érintkezés sem kíván nagyobb súrlódási együtthatót, mint {{grip}}.",
+        "rough": "A híd érdes száraz fán tart: egy érintkezés {{grip}} súrlódási együtthatót kíván, többet a sima fa {{low}} értékénél.",
+        "slips": "A híd megcsúszik: a piros pontoknál {{grip}} súrlódási együttható kellene, a száraz fa legfeljebb {{high}}.",
+        "apart": "A híd szétesik: egy érintkezésnél az egyik pálcának húznia kellene a másikat.",
+        "limit": "Ezekkel a pálcákkal a híd érdes száraz fán legfeljebb {{sticks}} pálcáig tart, a személlyel középen: {{span}} m fesztávval. A félkörig {{most}} pálca és {{widest}} m férne, de ahhoz nem elég a fa súrlódása.",
+        "limit_all": "Ezekkel a pálcákkal a híd egészen a félkörig tart: {{sticks}} pálca, {{span}} m fesztáv. Több pálca nem hosszabbítaná meg, hanem a saját lába alá hajlítaná.",
+        "limit_none": "Ezekkel a pálcákkal már a legkisebb, hat pálcából álló híd is megcsúszik: a száraz fa súrlódási együtthatója legfeljebb {{high}}."
+      },
+      "figures": {
+        "span": "Fesztáv",
+        "height": "Magasság",
+        "kink": "Törés keresztpálcánként",
+        "wood": "Fa összesen",
+        "grip": "Szükséges súrlódás",
+        "grip_note": "több, mint amennyit a száraz fa ad",
+        "push": "Nyomás egy partra",
+        "strongest": "Legerősebb érintkezés"
+      },
+      "chart": {
+        "hint": "A fesztáv és a szükséges súrlódás a pálcák számának függvényében, ezekkel a pálcákkal és a személlyel középen; a vízszintes vonalak azt mutatják, mennyit ad legfeljebb a száraz és a nedves fa, a pont a mostani híd.",
+        "span": "Fesztáv",
+        "grip": "Szükséges súrlódás",
+        "sticks": "Pálcák száma",
+        "dry": "száraz fa",
+        "wet": "nedves fa",
+        "now": "most"
+      },
+      "model": {
+        "intro": "Oldalról nézve minden keresztpálca egy kör, minden hosszú pálcapár egy sáv, mind egyforma vastag. Egy pár a saját keresztpálcája alatt fekszik, és a végeinél lévő kettőn: így a végei két vastagsággal magasabban vannak, mint a közepe. Ezért törik meg a párok sora minden keresztpálcánál ugyanakkora szögben, és ezért fekszenek a keresztpálcák egy körön.",
+        "shape": "A törés minden keresztpálcánál: annál nagyobb, minél vastagabbak a pálcák ahhoz a távolsághoz képest, amely egy pár két alátámasztása között van. Minden pálca egy vastagsággal túlnyúlik azon a keresztpálcán, amelyen fekszik. Vastagság nélkül a híd laposan feküdne.",
+        "circle": "A kör, amelyen a keresztpálcák fekszenek, és a fesztáv a két part pálcái között: n keresztpálca és a két parti az (n + 1)·θ szöget fogja át.",
+        "numbers": "{{length}} m hosszú és {{thickness}} cm vastag pálcákkal egy pár két ponton fekszik fel, ezek távolsága {{reach}} m, és a törés minden keresztpálcánál {{kink}}°. {{sticks}} pálca fesztávja {{span}} m, egy {{radius}} m sugarú körön.",
+        "lever": "Egy pár három érintkezésen nyugvó gerenda: a közepén lévő keresztpálca lenyomja, a végei alatti kettő megtartja. Amíg a híd lapos, mindkét vég a felét viseli.",
+        "chain": "Így minden pár továbbadja a terhet a szomszédainak, és az erők a közép felé nőnek. Ha az F teher a középső keresztpálcán áll, az C-vel nyom minden alatta lévő pálcát; páros számnál F megoszlik a két középső között, és mindkettő B-vel nyom. Aummonier és szerzőtársai 2025-ben vezették le ezt a lapos hídra.",
+        "friction": "Ahol az ív megdől, a pálcák már nem merőlegesen nyomják egymást, és a maradékot a súrlódásnak kell viselnie. Egy pálca nem csúszik meg, amíg a mentén ható erő legfeljebb μ-szöröse a rá ható nyomásnak: száraz fán fára {{low}}–{{high}}, nedvesen {{wet}}.",
+        "left_out": "Kimarad: a híd szélessége (oldalról számoljuk, minden párt egy pálcaként), oldalirányú billenése és csavarodása, a pálcák hajlása és a fa benyomódása, a parti pálcák engedése, és hogy mi történik, ha egy pálca megcsúszik: az oldal csak azt mondja meg, hol nem elég a súrlódás. A keresztpálcák nem gördülnek; egy kerek gördülhetne, a megépített hidakban laposak vagy bevágottak."
+      },
+      "symbols": {
+        "theta": "a törés minden keresztpálcánál",
+        "d": "egy pálca vastagsága",
+        "ell": "egy pár két alátámasztása közti távolság",
+        "L": "egy pálca hossza",
+        "R": "a keresztpálcák körének sugara",
+        "S": "a fesztáv a parti pálcák között",
+        "n": "a keresztpálcák száma",
+        "N_end": "a nyomás egy pár egyik végén",
+        "N_middle": "a keresztpálca nyomása a pár közepére",
+        "C": "a középső keresztpálca (C) vagy a két középső egyikének (B) nyomása egy alatta lévő pálcára",
+        "F": "a hídra ható teher",
+        "Ft": "a pálca mentén ható erő, amelyet a súrlódás visel",
+        "N": "a pálcára merőleges nyomás",
+        "mu": "a tapadási súrlódási együttható",
+        "x": "a keresett mennyiségek: nyomás és súrlódás minden érintkezésnél, és hogy hol hat a nyomás minden keresztpálca alatt",
+        "A": "az egyensúly feltételei: hosszában, keresztben és forgásban, minden párra és minden keresztpálcára",
+        "b": "a pálcák és a személy súlya",
+        "W": "kiválasztja x-ből a súrlódási erőket",
+        "lambda": "a Lagrange-szorzók, egyenletenként egy"
+      },
+      "sweet": {
+        "thick": "Hogy a hídból ív lesz, az csak a pálcák vastagságán múlik: itt a törés minden keresztpálcánál {{kink}}°, feleakkora vastagságú pálcákkal csak {{half}}°.",
+        "more": "Minden újabb pár egy kicsit tovább töri a hidat. Hosszabb lesz, de minden párral kevesebbel, és egy félkörön túl a saját lába alá hajolna. Már előtte túl meredek lesz: a parti pálcák annyira megdőlnek, hogy a fa súrlódása már nem tartja meg őket.",
+        "banks": "Hogy a partok lefelé mennyit viselnek, azt a statika egymagában rögzíti, akárhogy oszlik is meg a súrlódás: itt bal oldalt {{left}} N, jobb oldalt {{right}} N, együtt a pálcák és a személy súlya. Hogy a híd oldalirányban mennyire nyomja a partokat, azt nem: ez attól függ, hogyan oszlik meg a súrlódás az érintkezések között, és ezzel az is, befelé vagy kifelé. Ezért az oldal csak a lefelé ható nyomást mutatja."
+      },
+      "computed": {
+        "system": "Minden pálca merev. Minden érintkezésnél két ismeretlen erő van, a hosszú pálcára merőleges nyomás és a mentén ható súrlódás, és minden keresztpálca alatt, amely laposan fekszik a párján, az a pont, ahol a nyomása hat: n keresztpálcánál 7n ismeretlen. Minden párnak és minden keresztpálcának egyensúlyban kell lennie, hosszában, keresztben és forgásban: 6n egyenlet. Több az ismeretlen, mint az egyenlet; a statika egymagában nem rögzíti az erőket.",
+        "solve": "Az összes megoldás közül az oldal azt veszi, amelyik a legkevesebb súrlódást igényli: a súrlódási erők négyzetösszegének minimumát. Ez egyetlen lineáris egyenletrendszer, Gauss-eliminációval megoldva.",
+        "choice": "Ez választás, a kézenfekvő: így állnak be az erők, ha az érintkezések keresztben merevek, a pálcák mentén pedig kissé engednek (Menabrea legkisebb munka elve). Egy lapos hídnak így egyáltalán nem kell súrlódás, és pontosan Aummonier és szerzőtársai emelőláncát adja.",
+        "check": "Ugyanaz a számítás Pythonban (a számítómagban) és a böngészőben is meg van írva; mindkettőnek ugyanazokat a számokat kell adnia."
+      }
+    },
+    "checks": {
+      "cases": {
+        "leonardo": {
+          "odd": {
+            "title": "A teher a középső keresztpálcán",
+            "setting": "Egy majdnem lapos híd három keresztpálcával, 4 m hosszú és 5 mm vastag, súlytalan pálcákból; 100 kg a középső keresztpálcán.",
+            "reads": "A páratlan N számú keresztpálcás lapos hídon a középső keresztpálca C_N = F·(N + 1)/4 erővel nyomja az alatta lévő pár minden pálcáját: három keresztpálcánál a teljes teherrel.",
+            "why": "Az emelőláncot ellenőrzi az egész hídon át: a középső keresztpálca alatti erő akkora, mint a teher, 981 N. Ez a híd keresztpálcánként 0,57°-ot törik, ez kevesebb mint egy tízezreddel változtat az erőn."
+          },
+          "even": {
+            "title": "Két középső keresztpálca",
+            "setting": "Ugyanez a híd négy keresztpálcával; a teher a két középső között áll.",
+            "reads": "Páros számnál az F teher megoszlik a két középső keresztpálca között, és mindkettő B_N = F·N/4 erővel nyomja az alatta lévő párt: négy keresztpálcánál a teljes teherrel.",
+            "why": "Páros számra is ellenőrzi a láncot: ismét 981 N, egy tízezredre pontosan."
+          },
+          "lever": {
+            "title": "Amit a távoli part visel",
+            "setting": "Az oldal hídja, súlytalanul; a személy, 70 kg, félúton a közép és a jobb part között.",
+            "reads": "Az egész híd emelő a bal oldali alátámasztás körül: a jobb part a személy súlyának a/b részét viseli, a személy távolságát a bal alátámasztástól osztva a két alátámasztás távolságával.",
+            "why": "Azt ellenőrzi, hogy az összes érintkezés erői együtt egyensúlyban tartják az egész hidat: 513 N a jobb parton."
+          },
+          "kit_span": {
+            "title": "Egy építőkészlet fesztávja",
+            "setting": "Egy iskolai építőkészlet: tíz 24 cm-es hosszú léc, öt keresztléc; a hosszú lécek 10 mm, a keresztlécek 5 mm vastagok. 7,5 mm-es kerek pálcákkal számolva, amelyek közepei érintkezéskor ugyanilyen közel kerülnek.",
+            "reads": "Öt keresztpálca és a két parti hat θ törést fog át az R sugarú körön.",
+            "why": "A formát egy megépített hídon ellenőrzi: az útmutató kb. 60 cm-t mond, a modell 61 cm-t.",
+            "step": "Az útmutató a léceket és a fesztávot adja meg, a formát nem. Az egyetlen lépés: lapos lécek kerek pálcaként, azonos középtávolsággal, a keresztléc egy vastagsággal a vég előtt. Ezért az 5 % mozgástér, az útmutató „kb.”-ja mellett."
+          },
+          "kit_height": {
+            "title": "Az építőkészlet magassága",
+            "setting": "Ugyanez a készlet, ugyanúgy számolva.",
+            "reads": "A híd olyan magas, mint a keresztpálcák íve a partok fölött, plusz nagyjából két vastagság a középső keresztpálcán fekvő pálcáknak.",
+            "why": "A magasságot ugyanezen a hídon ellenőrzi: az útmutató kb. 15 cm-t mond, a modell 14,5 cm-t.",
+            "step": "Mint a fesztávnál: lapos lécek kerek pálcaként, azonos középtávolsággal. Ezért az 5 % mozgástér, az útmutató „kb.”-ja mellett."
+          }
+        }
+      },
+      "symbols": {
+        "leonardo_C": "a középső keresztpálca nyomása az alatta lévő pár egyik pálcájára",
+        "leonardo_B": "a két középső keresztpálca egyikének nyomása az alatta lévő pár egyik pálcájára",
+        "leonardo_F": "a hídra ható teher",
+        "leonardo_N": "a keresztpálcák száma",
+        "leonardo_FB": "amennyit a jobb part a személy súlyából visel",
+        "leonardo_FA": "a személy súlya",
+        "leonardo_a": "a személy távolsága a bal alátámasztástól",
+        "leonardo_b": "a két alátámasztás távolsága",
+        "leonardo_S": "a fesztáv a parti pálcák között",
+        "leonardo_R": "a keresztpálcák körének sugara",
+        "leonardo_theta": "a törés minden keresztpálcánál",
+        "leonardo_ell": "egy pár két alátámasztása közti távolság",
+        "leonardo_d": "egy pálca vastagsága",
+        "leonardo_h": "a híd magassága a partok fölött"
+      }
+    }
+  }
+}

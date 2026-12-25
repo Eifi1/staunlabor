@@ -1,0 +1,192 @@
+{
+  "experiments": {
+    "secretary": {
+      "at": {
+        "queue": "Cent candidatures arrivent l’une après l’autre, dans un ordre aléatoire. Après chacune, vous devez décider aussitôt : la retenir ou la refuser. Ce qui est refusé l’est pour de bon, et la candidature retenue met fin à la manche. Vous voyez uniquement comment la candidature se situe parmi celles vues jusqu’ici.",
+        "rule": "Vous ne gagnez qu’avec la meilleure de toutes. Qui en retient une trop tôt manque la meilleure, encore à venir ; qui attend trop longtemps l’a déjà refusée. Si aucune meilleure n’arrive jusqu’à la dernière, vous devez retenir la dernière.",
+        "guess": "Estimez avant de commencer : combien des cent faut-il seulement regarder avant d’en retenir une, et à quelle fréquence obtenez-vous alors la meilleure ?"
+      },
+      "view_queue": "Les candidatures dans l’ordre de leur arrivée, et en dessous celles vues jusqu’ici, selon leur rang",
+      "view_chart": "La probabilité de réussite de la règle en fonction du nombre de candidatures seulement regardées",
+      "view_places": "Combien de fois la règle a retenu chaque rang, sur de nombreuses manches",
+      "view_trick": "La probabilité d’avoir la meilleure en fonction de la part des candidatures seulement regardées, avec la diagonale",
+      "view": {
+        "looked": "Seulement regardées : {{n}}",
+        "better": "meilleure",
+        "worse": "moins bonne"
+      },
+      "play": {
+        "title": "L’une après l’autre",
+        "hint": "Chaque candidature montre uniquement comment elle se situe parmi celles vues jusqu’ici. Retenez-la, refusez-la, ou laissez jouer la règle : seulement regarder les premières, puis retenir la première qui est meilleure que toutes les précédentes.",
+        "goal": "Gagné avec",
+        "goals": {
+          "best": "la meilleure",
+          "two": "l’une des deux meilleures"
+        },
+        "best_rule": "Meilleure règle",
+        "applicants": "Candidatures",
+        "applicants_hint": "Combien en arrivent, de 2 à 1000 ; les seuils gardent leur part. Un autre nombre donne un nouvel ordre.",
+        "look": "Seulement regarder : les premières",
+        "look_hint": "La règle regarde seulement ce nombre de candidatures ; ensuite, elle retient la première qui est meilleure que toutes les précédentes.",
+        "look_two": "Seulement la meilleure jusqu’à",
+        "look_two_hint": "Jusqu’à cette candidature incluse, la règle ne retient qu’une meilleure jusqu’ici ; au-delà, aussi une deuxième meilleure.",
+        "again": "Rejouer",
+        "new": "Nouvelle manche",
+        "take": "Retenir",
+        "pass": "Refuser",
+        "looked": "Seulement regardées",
+        "chance_best": "Probabilité d’avoir la meilleure",
+        "chance_two": "Probabilité d’avoir l’une des deux meilleures",
+        "best_look": "Meilleure règle : seulement regarder",
+        "best_look_two": "à partir de la candidature {{s}}, aussi la deuxième meilleure",
+        "best_chance_best": "Meilleure règle : probabilité d’avoir la meilleure",
+        "best_chance_two": "Meilleure règle : probabilité d’avoir l’une des deux meilleures",
+        "limit": "Pour un très grand nombre de candidatures",
+        "reach_last": "Attendu jusqu’à la dernière",
+        "caption_best": "Chaque candidature est un cercle, dans l’ordre de leur arrivée ; sur fond gris, celles seulement regardées. En couleur, une candidature qui était la meilleure jusqu’ici à son arrivée ; entourée, la candidature actuelle, entourée de couleur, celle retenue, une étoile à la fin, la meilleure. En dessous, celles vues jusqu’ici, de la meilleure à la pire, la candidature actuelle marquée.",
+        "caption_two": "Chaque candidature est un cercle, dans l’ordre de leur arrivée ; sur fond gris, celles seulement regardées, en tirets le seuil à partir duquel la règle retient aussi une deuxième meilleure. En couleur, une meilleure jusqu’ici, plus pâle, une deuxième meilleure ; entourée de couleur, celle retenue, une étoile à la fin, la meilleure. En dessous, celles vues jusqu’ici, selon leur rang.",
+        "status": {
+          "best_so_far": "Candidature {{k}} sur {{n}} : la meilleure jusqu’ici.",
+          "place": "Candidature {{k}} sur {{n}} : rang {{x}} parmi les {{k}} vues jusqu’ici.",
+          "last": "La dernière : vous devez la retenir.",
+          "rule_takes": "La règle la retiendrait.",
+          "rule_passes": "La règle la refuserait.",
+          "taken_you": "Vous avez retenu la candidature {{k}} : rang {{place}} sur {{n}}.",
+          "taken_rule": "La règle a retenu la candidature {{k}} : rang {{place}} sur {{n}}.",
+          "won_best": "La meilleure de toutes – gagné !",
+          "won_second": "La deuxième meilleure : gagné avec l’une des deux meilleures.",
+          "lost": "La meilleure était la candidature {{best}}."
+        }
+      },
+      "chart": {
+        "limit": "pour un très grand nombre",
+        "best": "meilleure règle :",
+        "axis_look": "seulement regardées, jusqu’à",
+        "axis_best": "probabilité d’avoir la meilleure (%)",
+        "axis_two": "probabilité d’avoir l’une des deux meilleures (%)",
+        "caption_best": "La probabilité d’avoir la meilleure en fonction du nombre de candidatures seulement regardées : le point, la règle actuelle ; en tirets verticaux, la meilleure règle ; en tirets horizontaux, la limite pour un très grand nombre, 1/e.",
+        "caption_two": "La probabilité d’avoir l’une des deux meilleures en fonction du nombre de candidatures seulement regardées, le deuxième seuil tel que réglé : le point, la règle actuelle ; en tirets verticaux, la meilleure règle ; en tirets horizontaux, la limite pour un très grand nombre."
+      },
+      "rounds": {
+        "title": "Beaucoup de manches",
+        "hint": "Une manche, c’est le hasard. Mille manches, jouées à partir de celle-ci avec la règle ci-dessus, montrent combien de fois elle obtient chaque rang – à côté des probabilités exactes.",
+        "run": "+1000 manches",
+        "empty": "Aucune manche jouée pour l’instant. Appuyez sur « +1000 manches ».",
+        "caption": "Combien de fois la règle a retenu chaque rang, en pourcentage des manches ; en tirets au-dessus des deux premières barres, les probabilités exactes d’avoir la meilleure et la deuxième meilleure.",
+        "count": "Manches",
+        "best": "Avec la meilleure",
+        "two": "Avec l’une des deux meilleures",
+        "last": "Jusqu’à la dernière",
+        "exact": "exactement {{p}} %",
+        "rest": "11+",
+        "axis_place": "rang de la candidature retenue",
+        "axis_share": "manches (%)"
+      },
+      "trick": {
+        "diagonal": "Probabilité = part",
+        "axis_share": "seulement regardées, part jusqu’à",
+        "axis_chance": "probabilité d’avoir la meilleure",
+        "caption": "La probabilité d’avoir la meilleure en fonction de la part des candidatures seulement regardées : des points pour 10 candidatures, la ligne fine pour 100, la ligne épaisse pour un très grand nombre (−x·ln x). En tirets, la diagonale, où probabilité et part sont égales : la courbe épaisse la touche en son point le plus haut, en 1/e."
+      },
+      "sweet": {
+        "trick": "La meilleure arrive à un moment ou à un autre, à chaque position avec la même probabilité. Si elle arrive en k-ième position, la règle la retient exactement lorsque la meilleure des k − 1 précédentes faisait partie de celles seulement regardées. Qui en regarde trop peu place la barre trop bas et en retient une trop tôt ; qui en regarde trop a trop souvent déjà refusé la meilleure.",
+        "numbers": "Pour un très grand nombre de candidatures, la probabilité vaut −x·ln x, x étant la part des candidatures seulement regardées. Son sommet se trouve là où la dérivée −ln x − 1 s’annule, en ln x = −1, et là, la probabilité vaut −x·(−1) = x. D’où deux fois le même nombre : regarder 37 %, la meilleure dans 37 % des cas."
+      },
+      "model": {
+        "intro": "Le problème tel que Ferguson le formule : n candidatures, n connu ; elles peuvent être classées de la meilleure à la pire sans ex æquo ; elles arrivent dans un ordre aléatoire, chacun des n! ordres étant également probable ; chacune est retenue ou refusée pour toujours, et la décision ne peut dépendre que de la façon dont elle se situe parmi celles vues jusqu’ici. Le but est la meilleure de toutes. Si aucune n’est retenue jusqu’à la dernière, la dernière est retenue, comme dans le jeu des billets de Gardner ; cela ne change rien à la probabilité d’avoir la meilleure.",
+        "chance": "La règle regarde seulement les r − 1 premières, puis retient la première qui est meilleure que toutes les précédentes. La meilleure arrive en k-ième position avec la probabilité 1/n, et la règle la retient si la meilleure des k − 1 précédentes faisait partie des r − 1 premières (Ferguson, équation 3).",
+        "numbers": "Sur 100 candidatures, 10 seulement regardées : 23,5 %. 37 regardées : 37,1 %, impossible de faire mieux. Le sommet est plat : tout nombre de 25 à 49 reste au-dessus de 35 %.",
+        "threshold": "Regarder une candidature de plus vaut la peine tant que la somme à partir de r + 1 est supérieure à 1 ; la meilleure règle retient à partir de la première position où ce n’est plus le cas (équation 4 de Ferguson).",
+        "table": "Trois candidatures : en regarder une, puis retenir, 1/2. Huit : en regarder 3, 41,0 %. Onze, autant de candidates que Johannes Kepler en a examiné lorsqu’il cherchait une seconde épouse : retenir à partir de la cinquième, et Kepler a retenu la cinquième (Ferguson 1989). Vingt : en regarder 7, 38,4 %. Mille : 368, 36,82 %.",
+        "limit": "Pour un très grand nombre de candidatures, la somme devient une intégrale, x étant la part des candidatures seulement regardées (Ferguson 1989). Au sommet, x = 1/e, et la probabilité vaut elle aussi 1/e.",
+        "limit_numbers": "1/e = 36,79 %. Avec un nombre fini de candidatures, la meilleure probabilité se situe au-dessus : 37,1 % pour 100, 36,82 % pour 1000. Sur 100, avec d’un quart à la moitié de candidatures seulement regardées, elle reste au-dessus de ln 2/2 = 34,7 % (la Wikipédia allemande).",
+        "two_intro": "Si l’on gagne aussi avec la deuxième meilleure, il vaut la peine, plus tard, de retenir également une deuxième meilleure jusqu’ici. Ce que vaut le fait de retenir ne dépend que du rang parmi celles vues jusqu’ici (Ferguson, §2.2 et exercice 3).",
+        "worth": "Ce que vaut le fait de retenir la k-ième si elle est la meilleure ou la deuxième meilleure jusqu’ici : la probabilité qu’elle soit l’une des deux meilleures de toutes. Pour la meilleure seule, w_k(1) = k/n et w_k(2) = 0.",
+        "two_numbers": "Sur 100 candidatures, en regarder 34, puis retenir une meilleure jusqu’ici, et à partir de la 67e aussi une deuxième meilleure : 57,96 %. Pour un très grand nombre, 57,36 %, avec le y = 2/3 de Ferguson et x = 0,3470 tiré de son équation (il imprime ,3475 ; la probabilité, ,574, est juste). La règle simple avec 37 obtient l’une des deux meilleures dans 51,0 % des cas, la deuxième meilleure seule, pour un très grand nombre, dans 1/e² = 13,5 % des cas (la Wikipédia allemande)."
+      },
+      "computed": {
+        "system": "Les rangs parmi celles vues jusqu’ici ne dépendent pas les uns des autres : la k-ième est la meilleure des k premières avec la probabilité 1/k, la deuxième meilleure avec 1/k, et ainsi de suite (Ferguson). Une règle retient, à la position k, les rangs 1 à a_k : aucun tant qu’elle regarde seulement, puis 1, plus tard 2, à la dernière tous.",
+        "product": "La règle atteint la k-ième avec le produit des probabilités de ne pas avoir retenu avant, puis la retient avec 1/k pour chaque rang permis, chacun avec sa valeur.",
+        "backward": "La meilleure règle, à rebours : continuer après la k-ième vaut C_k, la moyenne, sur les rangs de la suivante, de la plus grande des valeurs de retenir et de continuer. Une candidature est retenue là où retenir vaut au moins autant que continuer.",
+        "solved": "Les deux sont des sommes sur les n positions, sans pas de temps ; la page et le serveur calculent les mêmes sommes. Pour la meilleure seule, le calcul à rebours donne exactement l’équation 4 de Ferguson, et les deux objectifs sont vérifiés sur tous les ordres de six candidatures au plus.",
+        "rounds": "Une manche mélange les rangs 1 à n selon Fisher et Yates, avec les nombres aléatoires de Mulberry32 et une graine, dans le navigateur bit pour bit comme sur le serveur. La première manche de la page a la graine 1960, l’année de la chronique de Gardner ; mille manches sont celles des graines à partir de la manche actuelle.",
+        "left_out": "Laissé de côté : des candidatures qui se retirent ou que l’on peut rappeler (Kepler est revenu vers la quatrième, et elle a décliné) ; un nombre que l’on ne connaît pas à l’avance ; la valeur des candidatures elles-mêmes, quand on en connaît la distribution (on peut alors faire mieux, d’après Gilbert et Mosteller) ; un coût pour regarder."
+      },
+      "symbols": {
+        "P": "probabilité d’obtenir la meilleure",
+        "n": "nombre de candidatures",
+        "r": "première candidature qui peut être retenue",
+        "k": "position de la candidature dans l’ordre",
+        "r1": "seuil de la meilleure règle",
+        "x": "part des candidatures seulement regardées",
+        "t": "part des candidatures jusqu’à la position",
+        "e": "nombre d’Euler, 2,71828",
+        "w": "valeur du fait de retenir la k-ième au rang x parmi celles vues jusqu’ici",
+        "place": "rang parmi celles vues jusqu’ici",
+        "Prule": "probabilité que la règle atteigne le but",
+        "a": "rangs que la règle retient à la position k",
+        "j": "position avant k",
+        "C": "valeur du fait de continuer après la k-ième"
+      }
+    },
+    "checks": {
+      "cases": {
+        "secretary": {
+          "three": {
+            "title": "Trois candidatures : 1/2",
+            "setting": "Trois candidatures, la première seulement regardée, gagné avec la meilleure.",
+            "reads": "La Wikipédia allemande passe en revue les six ordres des qualités 1, 2, 3 : la première est refusée, la deuxième retenue si elle est meilleure que la première, sinon la troisième. La meilleure est obtenue avec (1,3,2), (2,3,1) et (2,1,3), dans 3 cas sur 6 : 1/2. Tableau de Ferguson : n = 3 ; r₁ = 2 ; ,500.",
+            "why": "Vérifie la probabilité de la page, sommée position par position, par rapport au décompte à la main des six ordres."
+          },
+          "kepler": {
+            "title": "Les onze de Kepler : à partir de la cinquième",
+            "setting": "Onze candidatures, la meilleure règle : quatre seulement regardées.",
+            "reads": "Ferguson 1989 : des onze candidates que Johannes Kepler a examinées, il a finalement choisi la cinquième, et pour n = 11, la probabilité atteint son maximum en r = 5. Équation 4 de Ferguson : r₁ est le plus petit r pour lequel la somme des 1/(k − 1) de k = r + 1 à n vaut au plus 1.",
+            "why": "Vérifie le calcul à rebours de la page par rapport à l’équation 4 en fractions : à partir de k = 6, la somme vaut 0,8456 ; à partir de k = 5, 1,0956 ; donc r₁ = 5."
+          },
+          "hundred": {
+            "title": "Cent candidatures : 37,1043 %",
+            "setting": "Cent candidatures, 37 seulement regardées, gagné avec la meilleure.",
+            "reads": "Ferguson 1989, équation 2.1 : la probabilité d’avoir la meilleure est φ_n(r) = ((r − 1)/n)·Σ 1/(j − 1), j de r à n ; pour n grand, le mieux est d’attendre qu’environ 37 % aient été examinées, et l’on gagne également dans environ 37 % des cas. Wikipédia appelle la solution la règle des 37 %.",
+            "why": "Vérifie la probabilité de la page, calculée position par position comme un produit, par rapport à la somme de Ferguson en fractions ; sa plus grande valeur parmi les cent r se trouve en r = 38 : 0,371043."
+          },
+          "limit": {
+            "title": "Mille candidatures : près de 1/e",
+            "setting": "Mille candidatures, la meilleure règle : 368 seulement regardées.",
+            "reads": "Ferguson 1989, équations 2.2 et 2.3 : pour n tendant vers l’infini, la somme devient l’intégrale x·∫ dt/t de x à 1 = −x·log x, avec le meilleur x = 1/e = ,367879 et la meilleure probabilité 1/e. Son livre : on laisse passer e⁻¹ = 36,8 % et l’on gagne avec environ e⁻¹.",
+            "why": "Vérifie la meilleure probabilité de la page pour 1000 candidatures, 0,368196, par rapport à la limite : 0,086 % au-dessus ; un millième est admis, le pas 1/n avec lequel la somme s’approche de l’intégrale."
+          },
+          "two_best": {
+            "title": "L’une des deux meilleures : 57,9561 %",
+            "setting": "Cent candidatures, gagné avec l’une des deux meilleures : 34 seulement regardées, à partir de la 67e aussi une deuxième meilleure.",
+            "reads": "Exercice 3 de Ferguson (d’après Gilbert et Mosteller) : la meilleure règle regarde seulement jusqu’à r − 1, retient de r à s − 1 une meilleure jusqu’ici, à partir de s une meilleure ou une deuxième meilleure. La probabilité d’avoir la meilleure est ((r − 1)/n)·[Σ 1/(k − 1) de r à s − 1 + (s − 2)·Σ 1/((k − 1)(k − 2)) de s à n], celle d’avoir la deuxième meilleure ((r − 1)/n)·[(1/(n − 1))·Σ (n − k)/(k − 1) + (s − 2)·Σ 1/((k − 1)(k − 2))]. Pour un très grand nombre : y = 2/3, la probabilité ,574.",
+            "why": "Vérifie le calcul à rebours de la page par rapport aux deux sommes de Ferguson, calculées en fractions pour chaque paire r ≤ s : la meilleure paire est r = 35, s = 67, avec 0,579561."
+          },
+          "rounds": {
+            "title": "Mille manches : 372 fois la meilleure",
+            "setting": "Cent candidatures, 37 seulement regardées : 1000 manches à partir de la première graine de la page, 1960.",
+            "reads": "Règle N_r de Ferguson : refuser les r − 1 premières, puis retenir la suivante qui est la meilleure jusqu’ici. Sa probabilité est ((r − 1)/n)·Σ 1/(k − 1), pour r = 38 sur 100 : 0,371043.",
+            "why": "Vérifie les manches jouées sur la page par rapport à la probabilité exacte : 372 sur 1000 sont 0,26 % au-dessus ; trois erreurs types sont admises, chacune de √(0,371·0,629/1000) = 0,0153, soit 12,4 % de la probabilité."
+          }
+        }
+      },
+      "symbols": {
+        "secretary_P": "probabilité d’obtenir la meilleure avec la règle",
+        "secretary_n": "nombre de candidatures",
+        "secretary_r": "première candidature qui peut être retenue",
+        "secretary_k": "position de la candidature",
+        "secretary_r1": "seuil de la meilleure règle",
+        "secretary_phi": "probabilité d’avoir la meilleure selon Ferguson",
+        "secretary_j": "position de la candidature",
+        "secretary_x": "part des candidatures seulement regardées, limite de r/n",
+        "secretary_t": "part jusqu’à la position j, limite de j/n",
+        "secretary_s": "première candidature à partir de laquelle une deuxième meilleure est aussi retenue",
+        "secretary_P2": "probabilité d’avoir l’une des deux meilleures",
+        "secretary_hat": "part des manches avec la meilleure",
+        "secretary_W": "manches avec la meilleure",
+        "secretary_R": "nombre de manches",
+        "secretary_sigma": "erreur type de la part"
+      }
+    }
+  }
+}

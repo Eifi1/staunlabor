@@ -16,7 +16,7 @@ and Fenn's paper (1970) were not read; Devlin's column of 2007, which tells
 Gardner's argument, was read from the Internet Archive.
 
 There is no time loop: the page draws the browser port
-(``simulate/table.ts``), held to this engine by ``engine-cases.json``; what is
+(``simulate/table.ts``), held to this engine by ``simulate/cases``; what is
 measured here is the engine's :func:`hover`, :func:`stance` and
 :func:`next_standing_deg`, the numbers the page shows. The expected values are
 the sources' statements worked by hand, never the engine's construction.

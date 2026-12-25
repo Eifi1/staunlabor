@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "sundial": {
+      "at": {
+        "dial": "Au sol, des marques horaires sur une ellipse et, en son milieu, une échelle de dates. Vous vous placez sur la date du jour et levez un bras.",
+        "read": "Là où l’ombre croise l’ellipse, vous lisez l’heure : le temps solaire vrai, l’heure du Soleil. Votre montre en indique une autre.",
+        "here": "Cette page calcule un tel cadran à Winterthour : 4 m de large, la main levée à 2,1 m du sol."
+      },
+      "view": "Le cadran vu d’en haut, nord en haut : les marques horaires sur l’ellipse, l’échelle des dates, la personne et son ombre",
+      "compass": {
+        "n": "N",
+        "e": "E",
+        "s": "S",
+        "w": "O"
+      },
+      "zone": {
+        "winter": "HNEC",
+        "summer": "HAEC"
+      },
+      "play": {
+        "title": "Le cadran",
+        "hint": "Choisissez une date et une heure. La personne se tient sur la date, son ombre indique le temps solaire vrai. « Midi vrai » règle l’horloge sur l’instant où le Soleil est plein sud.",
+        "caption": "À l’échelle : l’ellipse de {{width}} m de large et {{depth}} m de profondeur, la main à {{hand}} m",
+        "now": "Maintenant",
+        "noon": "Midi vrai",
+        "date": "Date",
+        "clock": "Heure à Winterthour",
+        "clock_hint": "Heure d’Europe centrale ; du dernier dimanche de mars au dernier dimanche d’octobre, heure d’été, une heure de plus."
+      },
+      "status": {
+        "ahead": "L’ombre indique {{read}}, temps solaire vrai. L’horloge indique {{clock}} {{zone}} : elle a {{lead}} d’avance sur le Soleil.",
+        "behind": "L’ombre indique {{read}}, temps solaire vrai. L’horloge indique {{clock}} {{zone}} : elle a {{lead}} de retard sur le Soleil.",
+        "down": "Le Soleil est sous l’horizon : pas d’ombre. Temps solaire vrai : {{true}}."
+      },
+      "figures": {
+        "true": "Temps solaire vrai",
+        "clock": "Heure de l’horloge",
+        "lead": "Avance de l’horloge",
+        "eot": "Équation du temps",
+        "declination": "Déclinaison du Soleil",
+        "altitude": "Hauteur du Soleil",
+        "azimuth": "Azimut du Soleil",
+        "shadow": "Ombre de la main",
+        "foot": "Place au nord du centre"
+      },
+      "chart": {
+        "eot": "Équation du temps",
+        "eot_hint": "L’équation du temps sur l’année, chaque jour à midi vrai : de combien de minutes le Soleil est en avance sur le temps moyen (positif) ou en retard. La ligne verticale est la date choisie.",
+        "date": "Date",
+        "noon": "Midi vrai",
+        "mean": "sans l’équation du temps",
+        "clock": "Heure à Winterthour"
+      },
+      "model": {
+        "intro": "Un cadran horizontal à style vertical : le style est une personne, et elle se tient chaque jour à un autre endroit.",
+        "ellipse": "Les marques horaires sont sur une ellipse, M vers l’est et l’ouest, M·sin φ vers le nord et le sud : la marque de midi au nord, 6 h et 18 h à l’ouest et à l’est. L’angle horaire H croît de 15° par heure de temps solaire vrai. À Winterthour (47,50° nord), l’ellipse mesure 4 m de large et 2,95 m de profondeur.",
+        "date": "La personne se tient sur la ligne nord–sud, d’autant plus au nord que le Soleil est haut à midi : le jour le plus long à 59 cm au nord du centre, le plus court à 59 cm au sud, aux équinoxes au centre. La ligne de son ombre passe alors à chaque heure par la marque du temps solaire vrai.",
+        "sun": "La position du Soleil, la page la calcule avec les formules approchées de l’U.S. Naval Observatory, précises à environ une minute d’arc : à partir des jours D depuis le 1er janvier 2000, 12 h temps universel.",
+        "orbit": "L’anomalie moyenne g et la longitude moyenne q du Soleil croissent régulièrement ; la longitude écliptique L ajoute l’ellipse de l’orbite terrestre ; ε est l’inclinaison de l’axe terrestre.",
+        "equator": "On en tire la déclinaison δ, la hauteur du Soleil au-dessus de l’équateur céleste, et l’ascension droite α, dans le même quadrant que L.",
+        "times": "L’équation du temps E est le temps solaire vrai moins le temps moyen, quatre minutes par degré. Le temps solaire vrai T est l’heure de l’horloge t moins le fuseau Z (une heure, deux en heure d’été), plus la longitude λ à quatre minutes par degré, plus E.",
+        "numbers": "Winterthour est à 6,27° à l’ouest du 15e méridien, dont l’horloge indique le temps moyen : elle a 25 min 5 s d’avance sur le Soleil moyen de Winterthour, 1 h 25 min 5 s en heure d’été. S’y ajoute l’équation du temps : le 3 novembre 2026, le Soleil a 16 min 27 s d’avance, le 11 février 14 min 12 s de retard ; elle s’annule vers le 15 avril, le 13 juin, le 1er septembre et le 25 décembre.",
+        "sky": "De l’angle horaire et de la déclinaison découlent la hauteur a du Soleil au-dessus de l’horizon et son azimut A, compté du nord par l’est.",
+        "shadow": "L’ombre de la main à la hauteur h mesure h/tan a et pointe à l’opposé du Soleil.",
+        "hand": "À midi vrai du jour le plus long, elle mesure 0,94 m, du plus court 6,08 m. Pour qu’elle atteigne l’ellipse même le jour le plus long, la main doit être à au moins 1,99 m : voilà pourquoi vous levez le bras."
+      },
+      "symbols": {
+        "xy": "place de la marque horaire, à l’est et au nord du centre",
+        "M": "demi-largeur de l’ellipse",
+        "phi": "latitude",
+        "H": "angle horaire du Soleil, depuis midi",
+        "T": "temps solaire vrai",
+        "Y": "place de la personne, au nord du centre",
+        "delta": "déclinaison du Soleil",
+        "D": "jours depuis le 1er janvier 2000, 12 h temps universel",
+        "g": "anomalie moyenne du Soleil",
+        "q": "longitude moyenne du Soleil",
+        "L": "longitude écliptique du Soleil",
+        "eps": "inclinaison de l’axe terrestre",
+        "alpha": "ascension droite du Soleil",
+        "E": "équation du temps",
+        "t": "heure de l’horloge",
+        "Z": "avance du fuseau sur le temps universel",
+        "lambda": "longitude, vers l’est",
+        "a": "hauteur du Soleil au-dessus de l’horizon",
+        "A": "azimut du Soleil, du nord par l’est",
+        "s": "longueur de l’ombre",
+        "h": "hauteur de la main levée",
+        "r": "chemin depuis la personne le long de la ligne de l’ombre",
+        "u": "direction de l’ombre, vers l’est et vers le nord"
+      },
+      "sweet": {
+        "circle": "L’ellipse est un cercle vu en biais d’en haut : en un jour, le Soleil décrit un cercle autour de l’axe céleste. Vu d’en haut, le cercle des heures devient une ellipse dont la profondeur est à la largeur comme sin φ à 1. Quand le Soleil est plus haut ou plus bas, l’image de ce cercle se déplace vers le nord ou le sud, et la personne la suit : de M·tan δ·cos φ.",
+        "clock": "L’horloge ne suit pas le Soleil. Elle indique le temps moyen du 15e méridien, et au fil de l’année le Soleil est tantôt en avance, tantôt en retard. Quand le Soleil est plein sud à Winterthour, l’horloge n’indique donc jamais 12 h : en 2026 au plus tôt 12:09 (le 3 novembre) et au plus tard 12:39 (le 11 février), en heure d’été entre 13:09 et 13:32 (le 26 juillet).",
+        "chart_hint": "L’heure de l’horloge au midi vrai à Winterthour sur l’année ; le saut est l’heure d’été. En tirets, le midi du Soleil moyen, sans l’équation du temps. La ligne verticale est la date choisie."
+      },
+      "computed": {
+        "system": "Des formules fermées, rien n’est calculé pas à pas : de la date et de l’heure, les jours D ; d’eux, le Soleil, le temps solaire vrai, la hauteur et la direction du Soleil et l’ombre. La page calcule les années 1996 à 2100.",
+        "crossing": "Là où la ligne de l’ombre croise l’ellipse se trouve la racine positive de cette équation du second degré : la page ne suppose pas que l’ombre touche la marque horaire, elle le calcule. Chaque jour et à chaque heure, elle y lit le temps solaire vrai.",
+        "noon": "Pour « Midi vrai », la page cherche l’heure de l’horloge à laquelle le temps solaire vrai est 12 h. L’équation du temps change elle-même un peu entre-temps ; reprise quatre fois, le temps solaire vrai est juste à 10⁻¹² heure près.",
+        "left_out": "Non calculés : la réfraction de la lumière dans l’air, qui relève un peu le Soleil bas ; la largeur du disque solaire, qui estompe le bord de l’ombre ; un sol qui n’est pas plan ; et le fait qu’une personne n’est pas un trait fin."
+      }
+    },
+    "checks": {
+      "cases": {
+        "sundial": {
+          "hour": {
+            "title": "L’heure sur l’ellipse",
+            "setting": "1er mai 2026, 15 h temps solaire vrai (16:22 HAEC) ; le Soleil à 15,20° au-dessus de l’équateur.",
+            "reads": "L’angle de la ligne horaire avec la ligne de midi : tan θ = tan(15° · t)/sin φ, t les heures après midi.",
+            "why": "Vérifie l’ombre que dessine la page : sa ligne croise l’ellipse à 53,60° à l’est de la ligne de midi, exactement sur la marque de 15 h, bien que la personne se tienne 37 cm au nord du centre."
+          },
+          "solstice": {
+            "title": "Le jour le plus long : 59 cm au nord",
+            "setting": "21 juin 2026, 08:24 temps universel (10:24 HAEC), l’instant du solstice.",
+            "reads": "La personne se tient à Y = W · cos φ · tan δ au nord du centre, W la demi-largeur de l’ellipse ; au solstice, δ est l’inclinaison de l’axe terrestre, 23,44°.",
+            "why": "Vérifie ensemble l’échelle des dates et la déclinaison de la page : 58,58 cm à la main, 58,57 cm sur la page, 2,1 · 10⁻⁴ d’écart. La page prend l’inclinaison de cette année, 23,4355° ; la source l’arrondit à 23,44°."
+          },
+          "equinox": {
+            "title": "Équinoxe : sur l’équateur",
+            "setting": "20 mars 2026, 14:46 temps universel (15:46 HNEC), l’instant de l’équinoxe.",
+            "reads": "À l’instant de l’équinoxe, le centre du Soleil traverse l’équateur céleste : δ = 0°.",
+            "why": "Vérifie le Soleil de la page à un instant que l’U.S. Naval Observatory donne à la minute : il se trouve à 0,0016° au-dessus de l’équateur, moins d’une minute d’arc (0,0167°), la précision que l’observatoire donne à ses formules."
+          },
+          "fast": {
+            "title": "Début novembre : 16 minutes d’avance",
+            "setting": "3 novembre 2026, 12:00 HNEC.",
+            "reads": "L’équation du temps au second ordre de l’excentricité e et de y = tan²(ε/2), avec les valeurs lentement variables de e, ε et de la longitude du périhélie λ_p.",
+            "why": "Vérifie l’équation du temps de la page par un autre calcul : 16 min 29 s à la main, 16 min 27 s sur la page, 0,26 % d’écart. Sont admises 4 s (0,40 %) : une minute d’arc, la précision des formules de l’observatoire."
+          },
+          "slow": {
+            "title": "Mi-février : 14 minutes de retard",
+            "setting": "11 février 2026, 12:00 HNEC.",
+            "reads": "L’équation du temps au second ordre de l’excentricité e et de y = tan²(ε/2), avec les valeurs lentement variables de e, ε et de la longitude du périhélie λ_p.",
+            "why": "Comme en novembre, avec l’autre signe : −14 min 13 s à la main, −14 min 12 s sur la page, 0,18 % d’écart ; sont admises 4 s (0,47 %)."
+          },
+          "zone": {
+            "title": "L’horloge de Winterthour : 25 minutes d’avance",
+            "setting": "1er décembre 2026, heure d’hiver : l’instant où le Soleil est plein sud, cherché sur la page.",
+            "reads": "Quatre minutes par degré à l’ouest du méridien du fuseau, 15° est : (15° − λ) · 4 min/°.",
+            "why": "Vérifie la correction de longitude et son signe : la page trouve le Soleil plein sud à 12:14 HNEC ; en y ajoutant l’équation du temps de cet instant, il reste 25,0856 min après midi, les 6,27° à l’ouest de 15°.",
+            "step": "La première source donne quatre minutes par degré à l’ouest du méridien du fuseau, la deuxième le méridien de l’heure d’Europe centrale, 15° est, la troisième la longitude de Winterthour, 8°43′43″ est : (15° − 8,7286°) · 4 min/° = 25,0856 min."
+          }
+        }
+      },
+      "symbols": {
+        "sundial_theta": "angle de la ligne horaire avec la ligne de midi",
+        "sundial_t": "heures après midi, temps solaire vrai",
+        "sundial_phi": "latitude",
+        "sundial_Y": "place de la personne, au nord du centre",
+        "sundial_W": "demi-largeur de l’ellipse",
+        "sundial_delta": "déclinaison du Soleil",
+        "sundial_dt": "équation du temps, temps solaire vrai moins moyen",
+        "sundial_e": "excentricité de l’orbite terrestre",
+        "sundial_y": "y = tan²(ε/2), de l’inclinaison de l’axe terrestre",
+        "sundial_eps": "inclinaison de l’axe terrestre",
+        "sundial_lp": "longitude écliptique du périhélie",
+        "sundial_M": "anomalie moyenne",
+        "sundial_D": "jours depuis le 1er janvier 2000, 12 h temps universel",
+        "sundial_lead": "avance de l’horloge sur le Soleil moyen",
+        "sundial_lambda": "longitude, vers l’est"
+      }
+    }
+  }
+}

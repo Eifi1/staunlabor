@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "heatpack": {
+      "at": {
+        "pad": "Una bolsa de plástico llena de un líquido transparente, tan fresca como la habitación. Dentro flota un pequeño disco de metal abombado.",
+        "click": "Doble el disco hasta que haga clic: desde él, la bolsa se vuelve en segundos blanca como la leche, rígida y caliente. Durante mucho tiempo se mantiene igual de caliente y luego se enfría despacio.",
+        "recharge": "Puesta en agua hirviendo, vuelve a ser toda líquida. Al sacarla se enfría, por debajo de 58 °C y hasta la temperatura de la habitación, y aun así sigue líquida hasta el siguiente clic."
+      },
+      "view_scene": "La bolsa vista desde arriba y, a su lado, su temperatura a lo largo del tiempo",
+      "view_trick": "El calor de un kilogramo de sal según su temperatura",
+      "scene": {
+        "solid": "{{n}} % sólido",
+        "disc": "disco"
+      },
+      "chart": {
+        "axis_t": "Tiempo ({{unit}})",
+        "axis_temp": "°C"
+      },
+      "trick": {
+        "caption": "El calor de un kilogramo de sal según su temperatura, contado desde la sal sólida a 58 °C: abajo los cristales, arriba el líquido, a trazos donde está sobreenfriado. Entre ellos, a 58 °C, se alza el escalón del calor latente. El clic conserva el calor: desde 20 °C lleva en horizontal hasta el escalón y llega donde el 40 % es sólido.",
+        "axis_t": "Temperatura (°C)",
+        "axis_h": "kJ/kg",
+        "solid": "sólido",
+        "supercooled": "líquido, sobreenfriado bajo 58 °C",
+        "landed": "{{n}} % sólido"
+      },
+      "play": {
+        "title": "Hacer clic y esperar",
+        "hint": "«Clic» dobla el disco: la bolsa cristaliza y el tiempo corre acelerado. «Recargar» la pone en agua hirviendo; después haga clic cuando quiera. Ajuste el relleno, el aire y la funda de lana.",
+        "click": "Clic",
+        "recharge": "Recargar",
+        "mass": "Relleno",
+        "mass_hint": "Cuánta sal hay en la bolsa; su tamaño sigue siendo de 10 × 15 cm. El doble se mantiene caliente el doble de tiempo. La marca: 150 g, como en esta página.",
+        "air": "Aire alrededor de la bolsa",
+        "air_hint": "Lo caliente que está el aire, y la bolsa cuando ha estado en él el tiempo suficiente. Cuanto más frío, más se solidifica de golpe con el clic. Las marcas: 0 °C y 20 °C, como en esta página.",
+        "wrap": "Fieltro de lana alrededor",
+        "wrap_hint": "Una funda de fieltro de lana retiene el calor: 5 mm bajan la pérdida de calor de 0,30 a 0,166 W/K. La marca: 5 mm.",
+        "caption": "A la izquierda, la bolsa vista desde arriba con su disco: cuanto más caliente, más naranja, los cristales en blanco. A la derecha, la temperatura a lo largo del tiempo: el líquido recién sacado del agua hirviendo, la bolsa tras el clic (a trazos mientras no se ha hecho clic) y su parte sólida en la escala de la derecha; a trazos 58 °C y 40 °C.",
+        "share_tile": "Sólido con el clic",
+        "plateau_tile": "A 58 °C",
+        "warm_tile": "Por encima de 40 °C",
+        "loss_tile": "Pérdida de calor UA",
+        "click_tile": "Liberado con el clic",
+        "out_tile": "Cedido",
+        "recharge_tile": "Para recargar",
+        "speeds": {
+          "60": "1 min por segundo",
+          "300": "5 min por segundo",
+          "900": "15 min por segundo"
+        },
+        "status": {
+          "dud": "El disco hace clic, pero no pasa nada: a {{t}} °C, por encima del punto de fusión, los gérmenes de cristal se funden enseguida.",
+          "hot": "Líquida y a {{t}} °C, recién sacada del agua hirviendo. Por encima de 58 °C nada puede cristalizar.",
+          "supercooled": "Líquida a {{t}} °C, {{under}} K por debajo del punto de fusión: sobreenfriada. Un clic ahora solidifica de golpe el {{share}} %.",
+          "plateau": "Con el clic se solidificó el {{share}} %, y su calor elevó la bolsa a 58 °C. Ahí se queda mientras quede líquido: {{plateau}} min, mientras cede calor al aire.",
+          "cooling": "Toda sólida. Ahora se enfría como cualquier cuerpo caliente: {{t}} °C.",
+          "settled": "Sólida y de nuevo tan caliente como el aire. Para recargarla, al agua hirviendo."
+        }
+      },
+      "model": {
+        "intro": "La bolsa contiene acetato de sodio trihidratado, una sal con agua de cristalización. A 58 °C se funde en su propia agua, y al enfriarse el fundido sigue líquido: sin un germen, las partículas no encuentran el camino al cristal. El disco tiene grietas finas en las que diminutos cristales sobreviven a la recarga; al doblarlo quedan libres (Rogerson y Cardoso, 2003), y a partir de ellos la bolsa cristaliza casi al instante.",
+        "salt": "Los valores de la sal son los de Kong y colegas (2016): el calor latente de 264 kJ/kg a 58 °C, la capacidad calorífica del líquido de 2,8 kJ/(kg·K) y la de los cristales de 1,9 kJ/(kg·K); el líquido sobreenfriado cuenta como el líquido. Wikipedia da para el calor latente de 264 a 289 kJ/kg.",
+        "share": "El calor liberado con el clic se queda en la bolsa y la calienta, cristales y líquido juntos. A 58 °C se acaba: más calientes, los cristales volverían a fundirse. Por eso se solidifica justo lo necesario para llevar toda la bolsa de T₀ al punto de fusión.",
+        "share_numbers": "Desde 20 °C se solidifica de golpe el 40 %; sus 16,0 kJ calientan los 150 g de esta página hasta 58 °C. Desde −15 °C sería el 77 %, nunca todo. Por eso la bolsa nunca pasa de 58 °C.",
+        "plateau": "A partir de ahora la bolsa pierde calor hacia el aire, tanto más cuanto más caliente está que él (Kong y colegas, ecuación 1). Cada julio perdido lo reponen nuevos cristales mientras quede líquido: la temperatura se queda en el punto de fusión y la parte sólida s crece de manera uniforme.",
+        "plateau_numbers": "La bolsa de esta página pierde 11,4 W a 58 °C y mantiene la temperatura 34,6 min, hasta que también el 60 % restante es sólido. El doble de relleno se mantiene caliente el doble de tiempo.",
+        "newton": "Después, la bolsa sólida se enfría como una taza de café: su exceso sobre la temperatura del aire disminuye en la misma proporción en tiempos iguales (ley de enfriamiento de Newton). La constante de tiempo τ crece con la masa y la capacidad calorífica y disminuye con la pérdida de calor.",
+        "newton_numbers": "Aquí τ = 15,8 min: la bolsa se mantiene por encima de 40 °C durante 44,7 min tras el clic, y al cabo de hora y media vuelve a estar tan caliente como el aire.",
+        "loss": "Cuánto calor pierde la bolsa por kelvin por encima del aire: sus dos caras de 10 × 15 cm en aire en calma con h = 10 W/(m²·K) para convección y radiación juntas, supuesto en el extremo bajo de lo que Wikipedia da para el aire; una funda de fieltro de lana de espesor d se añade delante como una pared.",
+        "loss_numbers": "Sin funda, UA = 0,30 W/K. 5 mm de fieltro de lana, 0,0623 W/(m·K), lo dejan en 0,166 W/K: entonces la bolsa se mantiene 62,3 min a 58 °C y 80,6 min por encima de 40 °C.",
+        "content": "Lo que la bolsa cede desde el clic hasta volver a la temperatura del aire, por kilogramo (Kong y colegas, ecuación 7), es menos que el calor latente: el líquido perdió al enfriarse más calor del que habrían perdido los cristales con el mismo enfriamiento, y esa diferencia falta.",
+        "content_numbers": "A 20 °C son 230 kJ/kg, 34,5 kJ para la bolsa de esta página. Quien hace clic tras la recarga ya a 40 °C obtiene 42,9 kJ: entonces se solidifica de golpe el 19 % y se mantiene 46,8 min a 58 °C.",
+        "recharge": "En agua hirviendo, la bolsa sólida vuelve a ser líquida. Para ello necesita el calor que lleva los cristales a 58 °C, el calor latente y el calor que lleva el líquido a la temperatura del agua.",
+        "recharge_numbers": "Para los 150 g de esta página, de 20 °C a 100 °C, son 68,1 kJ. Al sacarla, el líquido se enfría con τ = 23,3 min, queda por debajo de 58 °C tras 17,4 min y aun así sigue líquido. Lo que el agua mete, la bolsa lo devuelve: al enfriarse como líquido y tras el clic."
+      },
+      "computed": {
+        "system": "Todo el modelo es una ecuación diferencial de primer orden para el calor H de un kilogramo, contado desde la sal sólida a 58 °C. Cambia según el calor perdido hacia el aire. La temperatura se deduce de H: mientras quede líquido (H > 0), es el punto de fusión; después baja con H.",
+        "enthalpy": "Con el clic salta la temperatura, no el calor: H es al principio el calor del líquido sobreenfriado. Mientras H > 0, el lado derecho no cambia y H baja en línea recta; después la ecuación es lineal y H decae exponencialmente.",
+        "solved": "Los dos tramos se resuelven exactamente: una recta hasta el final del escalón y luego la exponencial con τ = m·c_s/UA. La página no calcula pasos de tiempo, sino que introduce el tiempo en estas soluciones; el navegador calcula las mismas fórmulas.",
+        "left_out": "Se deja fuera: que la bolsa está más caliente por dentro que en la superficie (una cámara térmica midió como mucho 56,2 °C en una bolsa de acetato de sodio); los segundos en que los cristales crecen a través de la bolsa; el agua de más en la sal, que reparte el calor en temperaturas por debajo de 58 °C (Dannemand y Furbo, 2014); el asentamiento de la sal tras muchos ciclos; la funda de plástico y la mano; y que la pérdida de calor crece más que en proporción a la temperatura. Por debajo de −17 °C el disco dispara la bolsa por sí solo (Rogerson y Cardoso); los controles solo bajan a −15 °C."
+      },
+      "sweet": {
+        "trick": "El clic no produce calor, lo deja salir: el líquido sobreenfriado lleva todavía casi todo su calor latente. De golpe una parte se solidifica, y su calor se queda en la bolsa. No puede calentarla por encima del punto de fusión, porque más calientes los cristales se fundirían. Por eso la bolsa se queda a 58 °C hasta que su calor ha pasado poco a poco al aire.",
+        "numbers": "En la imagen, el líquido a 20 °C está sobre la línea a trazos. El clic lleva en horizontal, con el mismo calor, hasta el escalón a 58 °C y lo alcanza donde el 40 % es sólido. Más allá del escalón no se puede: sería más caliente que 58 °C."
+      },
+      "symbols": {
+        "f": "parte que se solidifica de golpe con el clic",
+        "L": "calor latente",
+        "cl": "capacidad calorífica del líquido, también del sobreenfriado",
+        "Tm": "punto de fusión, 58 °C",
+        "T0": "temperatura del líquido en el clic",
+        "m": "masa del relleno",
+        "s": "parte sólida",
+        "t": "tiempo desde el clic",
+        "UA": "pérdida de calor por kelvin por encima del aire",
+        "Ta": "temperatura del aire",
+        "tp": "duración del escalón a 58 °C",
+        "T": "temperatura de la bolsa",
+        "cs": "capacidad calorífica de los cristales",
+        "tau": "constante de tiempo del enfriamiento",
+        "A": "área de las dos caras",
+        "h": "coeficiente de transferencia de calor en aire en calma",
+        "d": "espesor de la funda de fieltro de lana",
+        "k": "conductividad térmica del fieltro de lana",
+        "E": "calor cedido por kilogramo",
+        "Q": "calor para recargar",
+        "Tb": "temperatura del agua hirviendo, 100 °C",
+        "H": "calor de un kilogramo, contado desde la sal sólida a 58 °C",
+        "TH": "temperatura que corresponde al calor H"
+      }
+    },
+    "checks": {
+      "cases": {
+        "heatpack": {
+          "melting": {
+            "title": "Nunca más de 58 °C",
+            "setting": "La bolsa de la página: 150 g, líquida a 20 °C, sin funda al aire, con clic.",
+            "reads": "Wikipedia (alemán): el acetato de sodio trihidratado se vuelve líquido a 58 °C. Con el clic, la bolsa se calienta como mucho hasta la temperatura de fusión; si entonces queda líquido, solo puede seguir cristalizando cuando se le quita calor. Wikipedia (inglés): los cristales se funden a entre 58 y 58,4 °C.",
+            "why": "Comprueba la temperatura más alta que muestra la página tras el clic, cada segundo hasta volver a la temperatura del aire: exactamente 58 °C, nunca más."
+          },
+          "share": {
+            "title": "Sólido con el clic: 40,3 %",
+            "setting": "La bolsa de la página, con clic a 20 °C.",
+            "reads": "Wikipedia (alemán): una parte del calor de cristalización calienta el líquido todavía sobreenfriado. Kong y colegas: el líquido sobreenfriado tiene la misma capacidad calorífica que el líquido, 2,8 kJ/(kg·K); el calor latente es de 264 kJ/kg a 58 °C.",
+            "why": "Comprueba la parte sólida que muestra la página en el instante del clic: 2800 J/(kg·K) · 38 K / 264 000 J/kg = 0,4030.",
+            "step": "Ninguna fuente da esta parte. El calor de los cristales, f·L, se queda en la bolsa y la lleva entera de T₀ a T_m, lo que requiere c_l·(T_m − T₀); igualar ambos da f."
+          },
+          "plateau": {
+            "title": "34,6 min a 58 °C",
+            "setting": "La bolsa de la página, 150 g, sin funda, con clic a 20 °C: UA = 0,3 W/K.",
+            "reads": "Kong y colegas: la pérdida de calor sigue m·c·dT/dt = −UA·(T − T_a); el calor latente es de 264 kJ/kg a 58 °C.",
+            "why": "Comprueba cuándo deja la página que la bolsa abandone el punto de fusión: 0,597 · 0,15 kg · 264 000 J/kg / (0,3 W/K · 38 K) = 2073,7 s, 34,6 min.",
+            "step": "Ninguna fuente da la duración del escalón. Mientras quede líquido, T = T_m, y nuevos cristales cubren la pérdida UA·(T_m − T_a): m·L·ds/dt = UA·(T_m − T_a). Para el (1 − f) restante eso lleva el tiempo t_p."
+          },
+          "newton": {
+            "title": "En lana, 20 min después: 38,86 °C",
+            "setting": "La bolsa de la página en 5 mm de fieltro de lana, UA = 0,166 W/K; 20 min después del final del escalón.",
+            "reads": "Kong y colegas, ecuación 1: m·c·dT/dt = −UA·(T − T_a). Wikipedia: para capas una tras otra, 1/U = 1/h₁ + d/k + 1/h₂. El fieltro de lana conduce 0,0623 W/(m·K) a 313,2 K.",
+            "why": "Comprueba la temperatura que muestra la página con la ecuación 1 de la fuente, resuelta a mano con el método de Runge-Kutta en pasos de 1 s: 38,86 °C. Tolerancia: 10⁻⁹."
+          },
+          "content": {
+            "title": "Calor cedido: 229,8 kJ/kg",
+            "setting": "La bolsa de la página a 20 °C, con clic, hasta que vuelve a estar tan caliente como el aire.",
+            "reads": "Kong y colegas: el calor cedido es E = ∫UA·(T_s − T_a)·dt/m, ecuación 3; para sal sobreenfriada disparada a la temperatura final, E = L − (T_m − T_end)·(c_l − c_s), ecuación 7, 230 kJ/kg a 20 °C.",
+            "why": "Comprueba todo el recorrido de la página: su pérdida de calor, sumada con la regla de Simpson sobre el escalón y cuarenta constantes de tiempo después, contra la ecuación 7: 264 − 38 · (2,8 − 1,9) = 229,8 kJ/kg."
+          },
+          "surface": {
+            "title": "Medido en la superficie: 56,2 °C",
+            "setting": "La bolsa de la página, con clic.",
+            "reads": "Mydske y colegas (2025) midieron la superficie de bolsas de calor cada 30 s con una cámara térmica; la bolsa de acetato de sodio alcanzó como mucho 50,4 °C de media y 56,2 °C en su punto más caliente.",
+            "why": "Contrasta los 58 °C de la página con el punto más caliente medido: un 3,2 % por encima, se admite un 5 %. La página trata la bolsa con una sola temperatura, el punto de fusión; la superficie está más fría que el interior, y el agua de más en la sal reparte el calor en temperaturas por debajo de 58 °C (Dannemand y Furbo, 2014)."
+          }
+        }
+      },
+      "symbols": {
+        "heatpack_Tmax": "temperatura más alta de la bolsa",
+        "heatpack_Tm": "punto de fusión",
+        "heatpack_f": "parte que se solidifica con el clic",
+        "heatpack_L": "calor latente",
+        "heatpack_cl": "capacidad calorífica del líquido",
+        "heatpack_T0": "temperatura en el clic",
+        "heatpack_tp": "duración del escalón",
+        "heatpack_s": "parte sólida",
+        "heatpack_m": "masa del relleno",
+        "heatpack_UA": "pérdida de calor por kelvin",
+        "heatpack_Tma": "punto de fusión y temperatura del aire",
+        "heatpack_cs": "capacidad calorífica de los cristales",
+        "heatpack_Tta": "temperatura de la bolsa y del aire",
+        "heatpack_t": "tiempo",
+        "heatpack_U": "coeficiente global de transmisión de calor",
+        "heatpack_A": "área",
+        "heatpack_h": "coeficiente de transferencia de calor en el aire",
+        "heatpack_d": "espesor de la funda de fieltro de lana",
+        "heatpack_k": "conductividad térmica del fieltro de lana",
+        "heatpack_E": "calor cedido por kilogramo",
+        "heatpack_Ts": "temperatura de la sal",
+        "heatpack_Tend": "temperatura del aire, también temperatura final",
+        "heatpack_cls": "capacidad calorífica del líquido y de los cristales",
+        "heatpack_Tsurf": "temperatura de superficie más alta medida"
+      }
+    }
+  }
+}

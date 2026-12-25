@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "cueball": {
+      "at": {
+        "table": "Two balls of the same weight lie on a billiard table. The cue sends the white one straight at the other, but strikes it below its middle. It runs forwards, hits the other, all but stands still for a moment – and comes back. Players call it a draw shot.",
+        "page": "Here you decide how low and how fast the stroke is and how far away the other ball lies. It is always hit squarely; “Coriolis at the billiard table” shows what happens when it is not."
+      },
+      "view_scene": "Above, the white ball magnified, its speed and its spin as arrows; below, the table from the side with both balls",
+      "view_chart": "Speed and spin of the white ball over time",
+      "view_trick": "Three moments: the ball arrives with backspin, hands over its speed at the hit, and the cloth drives it back",
+      "play": {
+        "title": "Take the shot",
+        "hint": "Choose where the cue strikes, and shoot. Then try the same low stroke more slowly, or from farther away.",
+        "shoot": "Shoot",
+        "caption": "Speed and spin are drawn alike: where both arrows point the same way and equally far, the ball rolls. While it slides, time runs five times slower. At a cushion the computation of a ball ends; the other ball vanishes there.",
+        "stroke": "Where the cue strikes",
+        "low": "Low",
+        "middle": "Middle",
+        "high": "High",
+        "height": "Height above the middle",
+        "height_hint": "In radii R of the ball; minus means below. Farther out than 0.5 R the tip easily slips off.",
+        "speed": "Speed after the stroke",
+        "speed_hint": "How fast the white ball leaves the cue.",
+        "way": "Way to the other ball",
+        "way_hint": "How far the white ball runs until it touches the other.",
+        "friction": "Sliding friction on the cloth, μ",
+        "friction_hint": "Between ball and cloth, 0.15 to 0.4, typically 0.2.",
+        "restitution": "Restitution of the balls, e",
+        "restitution_hint": "How fast the balls part, against the speed at which they met. For billiard balls 0.92 to 0.98; 1 would be perfectly elastic.",
+        "status": {
+          "ready": "Ready: {{cm}} cm to the other ball.",
+          "coming": "The white ball is on its way.",
+          "after": "Hit: the other ball runs off.",
+          "back": "It has come back: it lies {{cm}} cm behind the place of the hit.",
+          "back_cushion": "It has come back, {{cm}} cm to the cushion.",
+          "ahead": "It has not come back: it lies {{cm}} cm beyond the place of the hit.",
+          "ahead_cushion": "It has not come back but run on {{cm}} cm to the cushion.",
+          "stop": "It lies almost exactly where it hit.",
+          "short": "Struck too softly: it stops {{cm}} cm short of the other ball."
+        },
+        "spin_tile": "Spin after the stroke, at the rim",
+        "hit_speed": "Speed at the hit",
+        "hit_spin": "Spin at the hit, at the rim",
+        "after_speed": "Speed right after",
+        "target_speed": "Speed of the other ball",
+        "roll_speed": "Then rolls at",
+        "rest": "Comes to rest at",
+        "at_cushion": "at the cushion",
+        "not_yet": "after the shot",
+        "turn": "Turns back up to a way of",
+        "never": "at no way",
+        "roll_from": "Without a hit, rolls from",
+        "still": "at rest",
+        "slides": "slides · 5× slower",
+        "rolls": "rolls · real time",
+        "magnified": "the white ball, magnified",
+        "speed_now": "Speed",
+        "spin_now": "Spin, at the rim",
+        "meet": "Hit"
+      },
+      "chart": {
+        "speed": "Speed of the ball",
+        "spin": "Spin, at the rim",
+        "caption": "Below naught means backwards. At the hit (dashed) the speed falls almost to naught, the spin stays. Where both lines run together, the ball rolls."
+      },
+      "trick": {
+        "arrives": "arrives",
+        "hit": "hits",
+        "back": "runs back",
+        "caption": "Straight arrow above: the speed. Arrow in the ball: its spin. Arrow below the cloth: the push the cloth gives the ball."
+      },
+      "sweet": {
+        "trick": "The hit takes the ball’s speed but not its spin. Two smooth balls of the same weight only press straight on each other: the one at rest takes over nearly all the speed, and that push can turn neither of them. So the white ball all but stands still for a moment and goes on turning backwards like a wheel that spins on the spot. Its rim slips over the cloth, and friction pushes it back.",
+        "numbers": "But the spin must still be there. On its way the ball slides, and the same friction eats the spin: with this page’s shot, 3 m/s from 60 cm, 35 % of the spin has gone by the hit, but only 14 % of the speed. With the rolling resistance of 0.01 assumed here, the rest is enough in this model for 139 cm back, farther than where the ball started. With 0.015, the upper end of the usual range, it would be 95 cm.",
+        "square": "At half the speed, struck as low and from as far, the ball has long been rolling when it arrives and, with the same rolling resistance, runs on 19 cm forwards. At 3 m/s it can turn back after a way of 143 cm at most, at 1.5 m/s after 36 cm: half the speed, a quarter of the way. So a draw shot from afar must be struck not only low but fast."
+      },
+      "model": {
+        "intro": "The page works the shot out in three pieces: the way to the other ball, the hit and the way after it. Two quantities are enough, the ball’s speed v and the speed w at which its spin moves the rim. When the two are equal it rolls; as long as they are not, it slips on the cloth.",
+        "cue_intro": "The cue gives the ball both with one blow. The farther from the middle it strikes, the more spin: below the middle backwards, above it forwards.",
+        "cue": "The rim’s speed is five halves times the height above the middle, in radii, times the ball’s speed. At b = 2/5 the two are equal: struck two fifths of the radius above the middle, seven fifths above the cloth, the ball rolls from the start.",
+        "cloth_intro": "As long as the point of contact slips, friction acts against the slip. After a low stroke it slows the ball and at the same time turns it forwards, so the backspin wears off.",
+        "cloth": "The speed falls steadily, the rim’s speed rises two and a half times as fast. Where the rim turns forwards faster than the ball runs, it is the other way round: friction drives the ball on.",
+        "rolls": "It ends when the two are equal: then the ball rolls, with five sevenths of its speed and two sevenths of its rim’s. How smooth the cloth is does not matter for that.",
+        "hit_intro": "The hit is so short that the cloth does nothing during it. As in “Newton's cradle”, the speed passes almost wholly to the other ball.",
+        "hit": "Of its speed the white ball keeps only the small rest by which the hit falls short of perfectly elastic. Its spin it keeps whole, for smooth balls cannot turn each other.",
+        "numbers": "With this page’s shot the white ball arrives at 2.58 m/s, its rim turning backwards at 1.95 m/s. After the hit it has 0.06 m/s left, the other ball 2.51 m/s. On the cloth the spin becomes a roll of 0.51 m/s backwards.",
+        "out": "A rolling ball is slowed only by the small rolling resistance. This is how far it rolls until it stops."
+      },
+      "computed": {
+        "solved": "Every slowing is steady, so each piece has a ready formula; nothing is computed in small steps. Even the farthest way after which the ball still turns back can be written down: there the spin at the hit is just enough to outweigh what is left of the speed.",
+        "farthest": "The farthest way grows with the square of the speed and gets shorter on a rougher cloth. This formula is in none of the sources read; it is derived from the formulas above. For e = 1 it is Alciatore’s distance to a ball without spin. It holds for strokes below the middle with |b| > k.",
+        "values": "Ball: 57 mm across. Sliding friction 0.2, which David Alciatore gives as typical. Assumed are a rolling resistance of 0.01 and a restitution of 0.95, each from the middle of the range he names. The table measures 2.54 m between the cushions; where on it the other ball lies is this page’s choice.",
+        "left_out": "Left out: friction between the two balls, which costs some spin at the hit, by Alciatore’s formula some 8 % here, so the ball would come back less far; that a ball struck low leaves the same cue more slowly (what is set is the ball’s speed); a cue held at a slant and the hop it gives; side spin, and the rebound from the cushions."
+      },
+      "symbols": {
+        "w0": "speed of the rim from the spin, right after the stroke; forwards positive",
+        "R": "radius of the ball",
+        "omega0": "rotation of the ball right after the stroke",
+        "b": "height of the cue above the middle, in radii; negative below it",
+        "v0": "speed of the ball right after the stroke",
+        "v": "speed of the ball while it slides",
+        "w": "speed of its rim from the spin",
+        "mu": "sliding friction between ball and cloth",
+        "g": "gravitational acceleration",
+        "t": "time since the stroke",
+        "vr": "speed once the ball rolls",
+        "vw": "speed of the ball and of its rim as the slide begins",
+        "vw_hit": "speed of the white ball and of its rim at the hit",
+        "vw_after": "the same right after the hit",
+        "e": "restitution: the speed at which the balls part over that at which they meet",
+        "s": "distance until the rolling ball stops",
+        "mur": "rolling resistance on the cloth",
+        "dmax": "farthest way to the hit after which the ball still turns back",
+        "tau": "share of its speed the ball has lost by then",
+        "k": "share of its speed the white ball keeps at the hit"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cueball": {
+          "top": {
+            "title": "Struck high: rim 2.000 m/s",
+            "setting": "Struck 0.4 radii above the middle, 2 m/s.",
+            "reads": "The spin after the stroke is ω = (5/2)·v·b/R²; ω < 0 implies backspin, ω > 0 topspin.",
+            "why": "Checks what the cue gives the ball. By hand: R·ω = 2.5 · 2 m/s · 0.4 = 2 m/s, as fast as the ball itself: it rolls at once."
+          },
+          "arrives": {
+            "title": "Spin after 60 cm: −1.945 m/s",
+            "setting": "The shot the page starts with: 0.4 radii below the middle, 3 m/s, 60 cm.",
+            "reads": "Over the distance x to the other ball the speed falls to √(v² − 2·μ·g·x), and the spin changes by 5/(2R) times the speed lost.",
+            "why": "Checks how much spin arrives. By hand: √(9 − 2 · 0.2 · 9.80665 · 0.6) = 2.578 m/s; −3 + 2.5 · (3 − 2.578) = −1.945 m/s."
+          },
+          "keeps": {
+            "title": "What the hit leaves: 0.103 m/s",
+            "setting": "The same shot with a restitution of 0.92, the lower end of the range for billiard balls.",
+            "reads": "Because the balls are not perfectly elastic, the white one keeps v″ = (1 − e)/2 · v′ after the hit.",
+            "why": "Checks the hit itself. By hand: (1 − 0.92)/2 = 0.04; 0.04 · 2.578 m/s = 0.103 m/s, forwards."
+          },
+          "skid": {
+            "title": "Until it rolls: 1.873 m",
+            "setting": "The shot the page starts with, as if no other ball were in the way.",
+            "reads": "The total distance for sliding to stop and rolling to begin is d = 2/(49·μ·g) · (6v² − 5v·Rω − (Rω)²), where the rim does not turn forwards faster than the ball runs.",
+            "why": "Checks how long friction acts. By hand, with Rω = −3 m/s: 2 · (54 + 45 − 9)/(49 · 0.2 · 9.80665) = 180/96.105 = 1.873 m."
+          },
+          "stun": {
+            "title": "Way until the spin is gone: 1.468 m",
+            "setting": "The same shot with perfectly elastic balls, e = 1.",
+            "reads": "A ball with backspin has no spin left after the distance d = 2R·(−ω)/(5·μ·g) · (v − (−ω)·R/5).",
+            "why": "Checks the farthest way after which the ball still turns back: with e = 1 it keeps no speed at the hit, and the smallest rest of spin is enough. By hand: 6/(5 · 0.2 · 9.80665) · (3 − 0.6) = 1.468 m."
+          },
+          "draw": {
+            "title": "Back with perfectly elastic balls: 1.654 m",
+            "setting": "The shot the page starts with, with e = 1; a minus means behind the place of the hit.",
+            "reads": "The draw distance is the piece the ball skids after the hit plus the piece it then rolls, v²/(2·μᵣ·g), with v = 2/7 · Rω′.",
+            "why": "Checks the whole shot at once. By hand, with Rω′ = −1.945 m/s: 2 · 1.945²/96.105 = 0.079 m sliding and 0.5558²/0.19613 = 1.575 m rolling, 1.654 m together."
+          }
+        }
+      },
+      "symbols": {
+        "cueball_rim": "speed of the rim from the spin, after the stroke",
+        "cueball_v": "speed of the ball after the stroke",
+        "cueball_mus": "sliding friction between ball and cloth",
+        "cueball_g": "gravitational acceleration",
+        "cueball_omega": "spin after the stroke",
+        "cueball_b": "height of the cue above the middle",
+        "cueball_R": "radius of the ball",
+        "cueball_rimdrag": "speed of the rim at the hit",
+        "cueball_x": "way to the other ball",
+        "cueball_v2": "speed of the white ball after the hit",
+        "cueball_v1": "speed of the white ball at the hit",
+        "cueball_eb": "restitution of the two balls",
+        "cueball_d": "distance until the ball rolls",
+        "cueball_ds": "distance until the ball has no spin left",
+        "cueball_ddraw": "draw distance, here without its sign",
+        "cueball_rimhit": "speed of the rim at the hit",
+        "cueball_mur": "rolling resistance on the cloth"
+      }
+    }
+  }
+}

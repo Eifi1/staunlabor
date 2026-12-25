@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "editdistance": {
+      "at": {
+        "words": "Geben Sie zwei Wörter ein. Gesucht ist, wie viele Buchstaben man mindestens ersetzen, weglassen oder hinzufügen muss, um vom einen zum anderen zu kommen.",
+        "table": "Eine Tabelle rechnet es aus, Kästchen für Kästchen. In der zweiten Karte machen Sie einen Tippfehler, und dieselbe Rechnung sucht das nächste Wort.",
+        "private": "Ihre Wörter bleiben auf dieser Seite: Nichts wird gespeichert, nichts gesendet."
+      },
+      "view_table": "Tabelle der beiden Wörter, darunter die Wörter Buchstabe unter Buchstabe",
+      "view_guess": "Abstand jedes Wortes der Liste vom getippten Wort",
+      "view_ways": "Kästchen und Wege, je nach Länge der Wörter",
+      "chart": {
+        "ways": "mögliche Wege",
+        "boxes": "Kästchen der Tabelle",
+        "letters": "Buchstaben in jedem der beiden Wörter"
+      },
+      "play": {
+        "title": "Von Wort zu Wort",
+        "hint": "Lassen Sie die Tabelle füllen oder tippen Sie ein Kästchen an: Sie sehen, aus welchen drei Nachbarn seine Zahl entsteht. Das letzte Kästchen unten rechts ist der Abstand.",
+        "pair_a": "HAUS",
+        "pair_b": "MAUS",
+        "example": "Beispiel",
+        "own": "Eigene Wörter",
+        "from": "Von",
+        "to": "Zu",
+        "words_hint": "Es zählen die ersten {{most}} Buchstaben. Gross oder klein ist gleich. É und E sind zwei verschiedene Buchstaben.",
+        "keys": "Ersetzen kostet (für beide Karten)",
+        "alike": "immer 1",
+        "empty_again": "Leeren",
+        "step": "Ein Kästchen füllen",
+        "built": "Gefüllte Kästchen",
+        "caption": "Gefärbt ist am Schluss der Weg zurück durch die Tabelle. Unten stehen die Wörter untereinander: | gleich, × ersetzt, − weggelassen, + hinzugefügt.",
+        "status": {
+          "empty": "Geben Sie zwei Wörter ein.",
+          "same": "Zweimal dasselbe Wort: Es ist nichts zu ändern.",
+          "start": "Nur der Rand ist da: So viel kostet es, alle Buchstaben bis hierher wegzulassen oder hinzuzufügen.",
+          "box": "Kästchen {{n}} von {{all}}: schräg {{slant}} + {{cost}}, von oben {{up}} + 1, von links {{left}} + 1. Das Kleinste ist {{least}}.",
+          "whole": "Abstand {{d}}. Ersetzt: {{change}}, weggelassen: {{drop}}, hinzugefügt: {{add}}."
+        },
+        "distance_tile": "Abstand",
+        "place_tile": "Stelle für Stelle verglichen",
+        "place_note": "verschiedene Buchstaben, ohne Verschieben",
+        "boxes_tile": "Kästchen zu füllen",
+        "ways_tile": "Mögliche Wege",
+        "ways_note": "davon am kürzesten: {{n}}"
+      },
+      "guess": {
+        "title": "Welches Wort war gemeint?",
+        "hint": "Vertippen Sie sich bei einem der zwölf Wörter. Wählen Sie danach Ihre Tastatur: GOTEL liegt zuerst gleich nah bei zwei Wörtern, dann nicht mehr.",
+        "typed": "Getippt",
+        "caption": "Je kürzer der Balken, desto näher das Wort. Farbig: das nächste. Verglichen wird nur mit diesen zwölf Wörtern.",
+        "half": "Mit einer Tastatur kostet das Ersetzen durch eine berührende Nachbartaste nur die Hälfte. Diese Hälfte haben wir gewählt, gemessen ist sie nicht.",
+        "status": {
+          "empty": "Tippen Sie ein Wort.",
+          "known": "{{words}} steht so in der Liste.",
+          "one": "Am nächsten liegt {{words}}, Abstand {{d}}.",
+          "several": "Gleich nah liegen {{words}}, Abstand {{d}}. Der Abstand allein entscheidet hier nicht."
+        }
+      },
+      "model": {
+        "intro": "Jedes Kästchen beantwortet eine kleine Frage: Wie weit ist es vom Anfang des einen Wortes bis hierher zum Anfang des anderen? Im letzten Kästchen sind beide Wörter ganz.",
+        "least": "Die letzten beiden Buchstaben werden behalten oder ersetzt (schräg), oder einer wird weggelassen (von oben) oder hinzugefügt (von links). Das Billigste gilt.",
+        "least_numbers": "Ein Beispiel von KITTEN nach SITTING, das Kästchen für KITT und SIT: Schräg davor steht 2, und T bleibt T, also 2. Von oben sind es 1 + 1, von links 3 + 1. Das Kleinste ist 2.",
+        "cost": "So viel kostet es, einen Buchstaben durch einen anderen zu ersetzen: nichts, wenn es derselbe ist, die Hälfte, wenn eine Tastatur gewählt ist und sich die Tasten darauf berühren, sonst 1.",
+        "half": "Wer sich vertippt, trifft oft die Taste daneben. Darum darf ein solcher Fehler weniger kosten. Dass es gerade die Hälfte ist, haben wir so festgelegt.",
+        "nearest": "Das nächste Wort ist nicht immer das gemeinte. ADRES liegt näher bei «acres» als bei «address». Peter Norvigs einfaches Programm nimmt unter den nächsten englischen Wörtern das häufigste. Von 400 Schreibfehlern verbesserte es 68 % richtig.",
+        "swapped": "TEH statt THE kostet hier 2. Frederick Damerau zählte vertauschte Nachbarn 1964 als einen einzigen Fehler. In den Schreibfehlern, die er untersuchte, steckte in über 80 % der Fälle nur einer: ein falscher, fehlender oder zusätzlicher Buchstabe oder ein vertauschtes Paar.",
+        "genes": "Dieselbe Tabelle legt Stücke des Erbguts untereinander. Im Beispiel mit A, C, G und T fehlen drei Buchstaben, wie bei der häufigsten Veränderung im Gen CFTR, die zur Mukoviszidose führt. Stelle für Stelle verglichen sind sieben verschieden, untereinandergelegt sind es drei. Sechs Wege sind dabei gleich kurz: Welche drei es genau waren, sagt die Tabelle nicht.",
+        "codon_link": "Was eine fehlende Stelle im Erbgut anrichtet:",
+        "hamming_link": "Zählt man nur ersetzte Zeichen, heisst der Abstand nach Hamming. Mehr dazu:"
+      },
+      "computed": {
+        "edge": "Zuerst kommt der Rand: Vom leeren Wort aus muss man jeden Buchstaben hinzufügen, zum leeren Wort hin jeden weglassen. Dann füllt sich die Tabelle Zeile um Zeile, denn jedes Kästchen braucht nur drei, die schon da sind.",
+        "edge_reads": "Erste Spalte und erste Zeile: so viele Schritte wie Buchstaben.",
+        "back": "Welche Änderungen es waren, zeigt der Weg zurück: vom letzten Kästchen immer zu einem Nachbarn, aus dem die Zahl entstanden ist. Sind es mehrere, nimmt die Seite zuerst den schrägen und dann den oberen.",
+        "keys": "Welche Tasten sich berühren, folgt aus der Lage der Reihen auf einer Computertastatur: Die zweite ist um eine Vierteltaste nach rechts versetzt, die dritte um drei Viertel. Buchstaben, die dort keine eigene Taste haben, kosten immer 1.",
+        "left_out": "Ein Handy weiss mehr als diese Seite: wie häufig ein Wort ist und welche Wörter davorstehen. Und beim Erbgut rechnet man meist feiner: Eine lange Lücke ist dort wahrscheinlicher als mehrere kurze."
+      },
+      "sweet": {
+        "small": "Der Trick ist, die grosse Frage in kleine zu zerlegen und jede Antwort aufzuschreiben. Wer den kürzesten Weg zu den drei Nachbarn kennt, kennt ihn auch zum nächsten Kästchen und muss nichts zweimal ausrechnen.",
+        "table": "Von KITTEN nach SITTING führen 19 825 Wege, die Tabelle braucht 42 Kästchen. Bei zwei Wörtern mit je 15 Buchstaben sind es rund 45 Milliarden Wege und 225 Kästchen.",
+        "caption": "Zwei Wörter gleicher Länge. Jede Linie nach oben steht für das Tausendfache.",
+        "ways": "Auch die Wege selbst lassen sich so zählen: Zum letzten Kästchen kommt man über drei Nachbarn, und ihre Wege zählen zusammen.",
+        "phone": "So rät auch ein Rechtschreibprogramm: Es sucht Wörter, die nur wenige Änderungen vom getippten entfernt sind. Liegen mehrere gleich nah, helfen die Tasten daneben und die Frage, welches Wort häufiger ist."
+      },
+      "symbols": {
+        "Dij": "Abstand der ersten i Buchstaben des einen von den ersten j des anderen Wortes",
+        "i": "Zahl der Buchstaben des ersten Wortes bis hierher",
+        "j": "Zahl der Buchstaben des zweiten Wortes bis hierher",
+        "w": "Kosten, den letzten Buchstaben zu ersetzen; 0, wenn er gleich ist",
+        "xy": "die beiden Buchstaben",
+        "touch": "ihre Tasten berühren sich auf der gewählten Tastatur",
+        "Di0": "Abstand der ersten i Buchstaben vom leeren Wort",
+        "D0j": "Abstand des leeren Wortes von den ersten j Buchstaben",
+        "W": "Zahl der möglichen Wege für Wörter dieser Längen",
+        "mn": "Zahl der Buchstaben der beiden Wörter"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "editdistance_D": "Abstand der beiden Wörter",
+        "editdistance_nc": "ersetzte Buchstaben",
+        "editdistance_nd": "weggelassene Buchstaben",
+        "editdistance_na": "hinzugefügte Buchstaben",
+        "editdistance_W": "Zahl der möglichen Wege für Wörter dieser Längen",
+        "editdistance_w": "Kosten, den ersten Buchstaben durch den zweiten zu ersetzen"
+      },
+      "cases": {
+        "editdistance": {
+          "kitten": {
+            "title": "Von KITTEN nach SITTING: 3",
+            "setting": "KITTEN und SITTING, jedes Ersetzen kostet 1.",
+            "reads": "K wird S, E wird I, und am Schluss kommt G dazu.",
+            "why": "Prüft den Abstand am bekanntesten Beispiel. Von Hand: 2 ersetzt und 1 hinzugefügt sind 3."
+          },
+          "flaw": {
+            "title": "Von FLAW nach LAWN: 2",
+            "setting": "FLAW und LAWN, jedes Ersetzen kostet 1.",
+            "reads": "Vorne fällt F weg, hinten kommt N dazu. Stelle für Stelle verglichen wären alle vier Buchstaben verschieden.",
+            "why": "Prüft, dass Weglassen und Hinzufügen zusammen billiger sein können als Ersetzen. Von Hand: 1 + 1 = 2."
+          },
+          "execution": {
+            "title": "Von INTENTION nach EXECUTION: 5",
+            "setting": "INTENTION und EXECUTION, jedes Ersetzen kostet 1.",
+            "reads": "Das Lehrbuch lässt ein I weg, ersetzt drei Buchstaben und fügt einen hinzu. Es gibt noch andere Wege mit fünf Schritten.",
+            "why": "Prüft den Abstand an einem längeren Paar, bei dem alle drei Arten vorkommen. Von Hand: 3 + 1 + 1 = 5."
+          },
+          "gene": {
+            "title": "Drei Buchstaben fehlen im Gen: 3",
+            "setting": "Fünfzehn Buchstaben aus dem Gen CFTR und dieselbe Stelle ohne CTT.",
+            "reads": "Untereinandergelegt fehlen drei Buchstaben, alle anderen passen. Die Buchstabenfolge stammt aus der Referenz des NCBI.",
+            "why": "Prüft, dass die Tabelle eine Lücke findet. Von Hand: 15 − 12 = 3 Buchstaben weniger, und keiner ist ersetzt."
+          },
+          "ways": {
+            "title": "Wege von 6 zu 7 Buchstaben: 19 825",
+            "setting": "KITTEN hat sechs, SITTING sieben Buchstaben.",
+            "reads": "Auf so viele Arten lassen sich die beiden Wörter mit Lücken untereinanderschreiben.",
+            "why": "Prüft die Zahl der Wege an der Tabelle der Delannoy-Zahlen. Von Hand: 3653 + 7183 + 8989 = 19 825."
+          },
+          "neighbour": {
+            "title": "Die Taste daneben: 0.5",
+            "setting": "GOTEL und HOTEL, Tastatur QWERTY.",
+            "reads": "G und H liegen nebeneinander, also kostet dieses Ersetzen nur die Hälfte.",
+            "why": "Prüft die Kosten für Nachbartasten. Von Hand: ein Ersetzen zur Hälfte, alles andere passt.",
+            "step": "Die Quellen sagen, dass Nachbartasten öfter verwechselt werden und jede Änderung ihren eigenen Preis haben darf. Die Zahl ½ steht dort nicht, sie ist unsere Wahl."
+          }
+        }
+      }
+    }
+  }
+}

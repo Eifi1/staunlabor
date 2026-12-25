@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "leidenfrost": {
+      "at": {
+        "plate": "Eine Metallplatte wird auf eine Temperatur geheizt, die Sie einstellen, und eine Pipette darüber lässt Wasser Tropfen für Tropfen darauf fallen. Wenig über 100 °C breitet sich ein Tropfen auf dem Metall aus, kocht und ist zischend in ein, zwei Sekunden weg.",
+        "drop": "Drehen Sie die Platte über etwa 200 °C, verhalten sich die Tropfen ganz anders: Sie ziehen sich zu Kugeln zusammen, flitzen über die Platte, als wäre sie geölt, und halten sich eine Minute und länger. Noch heisser verschwinden sie wieder etwas früher – aber nie so schnell wie auf der kühleren Platte."
+      },
+      "view_hanging": "Der Tropfen hängt an der Pipette über der Platte bei {{plate}} °C",
+      "view_floating": "Der Tropfen schwebt über der Platte bei {{plate}} °C auf {{film}} µm Dampf",
+      "view_touching": "Der Tropfen liegt ausgebreitet auf der Platte bei {{plate}} °C und kocht",
+      "view_gone": "Der Tropfen ist weg; die Platte bei {{plate}} °C",
+      "play": {
+        "title": "Die heisse Platte",
+        "hint": "Stellen Sie die Temperatur der Platte ein und lassen Sie einen Tropfen fallen. Sie dürfen die Platte auch hoch- oder herunterdrehen, während der Tropfen lebt.",
+        "plate": "Temperatur der Platte",
+        "plate_hint": "Über {{point}} °C, dem Leidenfrost-Punkt der Platte, schwebt der Tropfen.",
+        "drop": "Tropfen fallen lassen",
+        "caption": "Ein Tropfen von {{radius}} mm Radius. Die Dampfschicht unter einem schwebenden Tropfen ist zehnmal so dick gezeichnet, wie sie ist.",
+        "ready": "Der Tropfen hängt an der Pipette. Stellen Sie die Platte ein und lassen Sie ihn fallen.",
+        "floating": "Der Tropfen schwebt auf {{film}} µm Dampf. Auf dieser Platte lebt er {{life}} s.",
+        "touching": "Der Tropfen berührt das Metall und verkocht zischend: in {{life}} s.",
+        "gone": "Nach {{time}} s war der Tropfen weg."
+      },
+      "figures": {
+        "time": "Seit der Tropfen fiel",
+        "radius": "Radius des Tropfens",
+        "film": "Dampfschicht unter ihm",
+        "life": "Lebensdauer auf dieser Platte"
+      },
+      "chart": {
+        "lifetime": "Lebensdauer",
+        "plate": "Temperatur der Platte",
+        "point": "Leidenfrost-Punkt",
+        "here": "Sie sind hier",
+        "flux": "Wärmestrom in die Unterseite",
+        "lifetime_hint": "Wie lange ein frischer Tropfen auf der Platte lebt, über der Temperatur der Platte, logarithmisch: Jede Dekade ist zehnmal so viel wie die darunter."
+      },
+      "change": {
+        "title": "Platte und Tropfen ändern",
+        "hint": "Eine raue, verkalkte oder angelaufene Platte hebt den Leidenfrost-Punkt; ein grösserer Tropfen lebt länger.",
+        "radius": "Radius des Tropfens",
+        "radius_hint": "Über der Kapillarlänge, 2.5 mm, wird ein echter Tropfen zur flachen Pfütze; die Rechnung lässt ihn rund.",
+        "point": "Leidenfrost-Punkt der Platte",
+        "point_hint": "Für Wasser auf glattem Metall etwa 193 °C.",
+        "at_point": "Am Leidenfrost-Punkt, {{point}} °C",
+        "peak": "Lebensdauer am Punkt, die längste",
+        "touching": "Knapp darunter, berührend",
+        "film": "Dampfschicht am Punkt",
+        "ratio": "Über den Punkt hinweg wird das Leben des Tropfens {{times}}-mal so lang."
+      },
+      "model": {
+        "intro": "Wo die Unterseite des Tropfens die heisse Platte berührt, kocht sie sofort. Über dem Leidenfrost-Punkt hebt der Dampf, der dabei entsteht, den Rest des Tropfens vom Metall ab, bevor er es wieder berühren kann. Von da an muss alle Wärme durch eine dünne Schicht Dampf, und Dampf leitet Wärme schlecht: Der Tropfen lebt von seiner eigenen Isolation.",
+        "flux": "Die Wärme, die durch die Schicht geleitet wird, k·ΔT/e je Quadratmeter, verdampft Wasser an der Unterseite des Tropfens: J Kilogramm je Quadratmeter und Sekunde. Je dünner die Schicht, desto schneller.",
+        "film": "Wie dick die Schicht ist, entscheidet ihr eigener Druck: Der Dampf muss seitlich durch den engen Spalt entweichen, das braucht Druck, und dieser Druck trägt das Gewicht des Tropfens. Mehr Wärme macht mehr Dampf und eine dickere Schicht. Unter einem Tropfen von 2 mm auf der Platte bei 250 °C sind es 62 µm.",
+        "shrink": "Das Wasser, das der Tropfen verliert, ergibt eine Gleichung erster Ordnung für seinen Radius r: Wärme durch die Schicht über die ganze Breite des Tropfens, πr², und aus dem heissen Dampf um ihn herum, wie um eine Kugel, 4πk·r·ΔT. Bei 250 °C kommen 89 % durch die Schicht. Ein Tropfen von 2 mm lebt dort 148 s; am Punkt, bei 193 °C, 225 s, am längsten.",
+        "touch": "Unter dem Punkt berührt der Tropfen das Metall. Das ist grob gerechnet: Der Tropfen breitet sich zu einer Pfütze von s = 3-mal seinem Radius aus und nimmt durch sie Wärme mit festem h = 40 000 W/(m²·K) auf, so fällt sein Radius gleichmässig. Bei 120 °C ist er in 2.4 s weg, bei 150 °C in 0.96 s; knapp unter dem Punkt in 0.52 s, 436-mal so schnell wie knapp darüber."
+      },
+      "symbols": {
+        "J": "an der Unterseite verdampftes Wasser je Quadratmeter und Sekunde",
+        "q": "Wärmestrom durch die Dampfschicht",
+        "k": "Wärmeleitfähigkeit des Dampfs",
+        "dT": "Temperatur der Platte über den 100 °C des Tropfens",
+        "L": "Verdampfungswärme von Wasser, 2256 kJ/kg",
+        "e": "Dicke der Dampfschicht",
+        "mu": "Viskosität des Dampfs",
+        "r": "Radius des Tropfens",
+        "rho_v": "Dichte des Dampfs",
+        "rho_w": "Dichte von Wasser bei 100 °C, 958 kg/m³",
+        "g": "Erdbeschleunigung",
+        "t": "Zeit",
+        "s": "Radius der Pfütze im Verhältnis zu dem des Tropfens, 3",
+        "h": "Wärmeübergangskoeffizient der berührenden Pfütze, 40 000 W/(m²·K)",
+        "tau": "Lebensdauer des Tropfens",
+        "r0": "Radius des Tropfens, wenn er fällt",
+        "E": "Verdampfungszahl",
+        "gamma": "Oberflächenspannung von Wasser bei 100 °C",
+        "lc": "Kapillarlänge, 2.5 mm"
+      },
+      "computed": {
+        "system": "Der Radius wird mit dem klassischen Runge-Kutta-Verfahren alle 10 ms gerechnet, und zwar in r², dessen Änderungsrate endlich bleibt, wenn der Tropfen verschwindet – denn die Platte darf jederzeit gedreht werden, und der Tropfen muss sofort antworten. Berührt er das Metall, fällt der Radius gleichmässig, exakt. Für die Kurve, die die Lebensdauer bei dreihundert Temperaturen braucht, wird dieselbe Gleichung durch Quadratur summiert, mit der Simpson-Regel in r^(1/4); beide stimmen auf Bruchteile einer Millisekunde überein.",
+        "lifetime": "Die Lebensdauer ist die Zeit, in der der Radius von r₀ auf null fällt: Jedes Stück dr des Radius braucht dr geteilt durch die Geschwindigkeit, mit der er fällt.",
+        "number": "Die Schicht, geschrieben mit der Verdampfungszahl E von Sobac und Kollegen: Wärmeleitfähigkeit und Viskosität des Dampfs mal die Übertemperatur der Platte, gegen Oberflächenspannung und Verdampfungswärme des Wassers. Die Schicht wächst mit der vierten Wurzel aus E – der Exponent, den Biance, Clanet und Quéré unter einer Pfütze fanden; unter einem kleinen Tropfen fanden sie die dritte Wurzel.",
+        "data": "Dichte, Verdampfungswärme und Oberflächenspannung des Wassers bei 100 °C sowie Dichte, Viskosität und Wärmeleitfähigkeit des Dampfs bei 1 atm stammen vom NIST; die des Dampfs gelten bei der mittleren Temperatur der Schicht, halbwegs zwischen Platte und Tropfen, wie Sobac und Kollegen sie nehmen (175 °C über der Platte bei 250 °C).",
+        "check": "Die Tests der Seite halten die Schritte an die Quadratur und an ein eigenes Runge-Kutta-Verfahren im Radius selbst; sie schreiben den Druck der Schicht als Summe von Kräften aus und finden das Gewicht des Tropfens. Bei 370 °C ist E hier 1.214·10⁻⁶, 0.37 % über den 1.21·10⁻⁶ von Sobac und Kollegen. Gerechnet wird in Ihrem Browser, mit denselben Formeln wie im Rechenkern der Seite.",
+        "compare": "Sobac und Kollegen rechnen die wirkliche Form der Schicht, einen dünnen Ring um eine dickere Tasche, und den Dampf rings um den Tropfen; sie geben einem Tropfen von 0.1 ml bei 300 °C 230 s. Diese Seite gibt ihm 189 s, 18 % weniger.",
+        "left_out": "Weggelassen: die wirkliche Form der Schicht (unter einem Tropfen ist sie ein dünner Ring, der Hals, um eine dickere Tasche, und am Hals verdampft das meiste Wasser; hier ist die Schicht flach und so breit wie der Tropfen); dass ein Tropfen über der Kapillarlänge, 2.5 mm, zur Pfütze wird; dass die Schicht unter einem kleinen Tropfen mit der dritten Wurzel aus E wächst statt mit der vierten; Luft im Dampf um den Tropfen und die Strömung, die seine Oberseite wärmt; dass die Platte unter dem Tropfen abkühlt; Strahlung; den Übergang unter dem Punkt, wo ein echter Tropfen ab und zu berührt und seine Lebensdauer über die letzten Dutzend Grad zum Gipfel hin ansteigt – hier springt sie; und dass der Punkt selbst von der Platte abhängt."
+      },
+      "sweet": {
+        "jump": "Der Trick: Mehr Hitze bringt weniger. Knapp unter dem Punkt giesst das Metall 3.7 MW je Quadratmeter in den Tropfen; knapp darüber lässt der Dampf 51 kW durch, 73-mal weniger. Die Lebensdauer des Tropfens spiegelt das: von einer halben Sekunde auf fast vier Minuten.",
+        "flux": "Über dem Punkt macht eine heissere Platte eine dickere Schicht, die die Wärme etwas schlechter durchlässt; darum verschwindet der Tropfen früher, aber nur langsam: Bei 400 °C lebt ein Tropfen von 2 mm noch 77 s, auf 85 µm Dampf. Am Punkt ist die Verdampfungszahl {{number}}.",
+        "chart_hint": "Der Wärmestrom in die Unterseite des Tropfens über der Temperatur der Platte, logarithmisch: unter dem Punkt durch das Metall, darüber durch den Dampf. Sein Absturz am Punkt ist das Minimum der Siedekurve."
+      }
+    },
+    "checks": {
+      "cases": {
+        "leidenfrost": {
+          "point": {
+            "title": "Das längste Leben am Leidenfrost-Punkt",
+            "setting": "Der Tropfen der Seite, 2 mm; ihre Kurve alle halben Grad von 105 bis 400 °C abgesucht.",
+            "reads": "Der Leidenfrost-Punkt von Wasser liegt bei etwa 193 °C; man kann ihn auch als die Temperatur nehmen, bei der sich der schwebende Tropfen am längsten hält.",
+            "why": "Prüft, dass die Lebensdauer der Seite dort ihren Gipfel hat, wo der Tropfen zu schweben beginnt: bei 193.0 °C, 225 s, gegen eine halbe Sekunde knapp darunter. Eine Schicht, die mit heisserer Platte dünner würde, oder ein berührender Tropfen, der sich hielte, verschöbe den Gipfel."
+          },
+          "number": {
+            "title": "Die Verdampfungszahl von Sobac und Kollegen",
+            "setting": "Die Platte bei 370 °C; der Dampf bei der mittleren Temperatur der Schicht, 235 °C.",
+            "reads": "E = λ_v·μ_v·ΔT/(γ·ρ_v·ℓ_c·L), die Stoffwerte des Dampfs bei der mittleren Temperatur der Schicht, die der Flüssigkeit beim Siedepunkt; für Wasser bei 1 atm und 370 °C ist E = 1.21·10⁻⁶.",
+            "why": "Prüft die Stoffwerte von Wasser und Dampf, aus denen die Schicht gebaut ist: Die Zeilen des NIST ergeben 1.214·10⁻⁶, 0.37 % über den drei Stellen der Quelle. Dampf bei der Temperatur der Platte statt bei der der Schicht gäbe ein anderes E."
+          },
+          "film": {
+            "title": "Die Dampfschicht unter dem Tropfen",
+            "setting": "Ein Tropfen von 2 mm auf der Platte bei 250 °C; der Dampf bei 175 °C.",
+            "reads": "Der Dampf strömt als Stokes-Strömung aus der Schicht, q = −(e³/12μ_v)·∇P; er entsteht aus der Wärme, die durch die Schicht geleitet wird, J = λ_v·(T_w − T_sat)/(L·e). Biance und Kollegen massen die Schicht als Erste: 30 bis 100 µm.",
+            "why": "Prüft die Schicht, die die Seite zeichnet und auf der jede Lebensdauer steht: 62.49 µm, im gemessenen Bereich. Mit 1/6 statt 1/12 oder ohne das Gewicht des Tropfens wäre sie eine andere.",
+            "step": "Der Dampf, der über die Breite πr² des Tropfens entsteht, entweicht seitlich: Mit w = J/ρ_v ist der Druck darunter p = 3μ_v·w·(r² − x²)/e³ (x der Abstand von der Mitte), seine Kraft πr²·3μ_v·w·r²/(2e³). Diese Kraft ist das Gewicht, (4/3)πr³·ρ_w·g: e⁴ = 9μ_v·λ_v·ΔT·r/(8ρ_v·L·ρ_w·g)."
+          },
+          "scaling": {
+            "title": "Die vierte Wurzel von Biance und Kollegen",
+            "setting": "Ein Tropfen von 2 mm auf der Platte bei 250 °C und bei 400 °C.",
+            "reads": "Die Dicke der Schicht wächst mit einer Potenz von E: unter einer Pfütze mit E^(1/4), fanden Biance und Kollegen, unter einem kleinen Tropfen mit E^(1/3); Sobac und Kollegen finden E^(1/3) an der dünnsten Stelle, dem Hals, für jede Grösse.",
+            "why": "Prüft, wie die Schicht mit der Hitze der Platte wächst: von 250 auf 400 °C 1.365-mal so dick. Die Schicht der Seite behält die vierte Wurzel der Pfütze für jeden Tropfen, eine flache Schicht so breit wie der Tropfen, die sein Gewicht trägt; die dritte Wurzel unter kleinen Tropfen gehört zu dem, was sie weglässt.",
+            "step": "Bei einem Radius ist die Schicht e ∝ E^(1/4) und E ∝ λ_v·μ_v·ΔT/ρ_v (γ, ℓ_c und L des Wassers sind an beiden Platten dieselben), mit dem Dampf des NIST bei 175 und 250 °C."
+          },
+          "lifetime": {
+            "title": "Ein Tropfen von 2 mm bei 250 °C",
+            "setting": "Ein Tropfen von 2 mm, auf die Platte bei 250 °C fallen gelassen, Schritt für Schritt gerechnet, bis er weg ist.",
+            "reads": "Durch die Schicht geht die Wärme durch Leitung, J = λ_v·ΔT/(L·e); um einen einzelnen Tropfen hat der Dampf die Temperatur T(r) = T₁ + (T₀ − T₁)·R/r, mit T₁ weit weg, hier die der Platte; die Lebensdauer ist τ = ρ_w∫dV/(−Ṁ). Das vollständigere Modell von Sobac und Kollegen gibt 0.1 ml bei 300 °C 230 s.",
+            "why": "Prüft die Uhr der Seite gegen dasselbe Gesetz, von Hand summiert: 148.41 s, auf weniger als ein Millionstel. Schritte, die das Ende des Tropfens innerhalb eines Schritts verlören, oder eine Rate in r², für eine in r gehalten, lägen um einen Schritt oder einen Faktor daneben.",
+            "step": "Das verlorene Wasser, ρ_w·4πr²·dr/dt, ist die Wärme durch die Schicht, πr²·λ_v·ΔT/e, und aus dem Dampf um den Tropfen, 4π·λ_v·r·ΔT, geteilt durch L: dr/dt = −(λ_v·ΔT/(ρ_w·L))·(1/(4e) + 1/r). Dann ist τ = ∫₀^r₀ dr/|dr/dt|, mit der Mittelpunktsregel in 20 000 Stücken summiert."
+          }
+        }
+      },
+      "symbols": {
+        "leidenfrost_TL": "Leidenfrost-Punkt",
+        "leidenfrost_tau": "Lebensdauer des Tropfens",
+        "leidenfrost_Tw": "Temperatur der Platte",
+        "leidenfrost_T12": "Temperaturen der beiden Platten",
+        "leidenfrost_E": "Verdampfungszahl",
+        "leidenfrost_k": "Wärmeleitfähigkeit des Dampfs",
+        "leidenfrost_mu": "Viskosität des Dampfs",
+        "leidenfrost_dT": "Temperatur der Platte über dem Siedepunkt, T_w − T_sat",
+        "leidenfrost_gamma": "Oberflächenspannung von Wasser",
+        "leidenfrost_rho_v": "Dichte des Dampfs",
+        "leidenfrost_lc": "Kapillarlänge",
+        "leidenfrost_L": "Verdampfungswärme",
+        "leidenfrost_e": "Dicke der Dampfschicht",
+        "leidenfrost_r": "Radius des Tropfens",
+        "leidenfrost_r0": "Radius des Tropfens, wenn er fällt",
+        "leidenfrost_rho_w": "Dichte von Wasser",
+        "leidenfrost_g": "Erdbeschleunigung",
+        "leidenfrost_q": "Volumenstrom des Dampfs durch die Schicht",
+        "leidenfrost_P": "Druck in der Schicht",
+        "leidenfrost_J": "verdampftes Wasser je Quadratmeter und Sekunde"
+      }
+    }
+  }
+}

@@ -10,7 +10,7 @@ chloride at the page's 220 hPa and thin the ammonia, an assumption; the place ha
 weakly, through the inverse of ``erfc``.
 
 There is no route: the page asks the port (``simulate/whitering.ts``), held to this engine by
-``engine-cases.json``. The expected values are the sources' numbers and formulas worked by hand.
+``simulate/cases``. The expected values are the sources' numbers and formulas worked by hand.
 """
 
 from __future__ import annotations

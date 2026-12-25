@@ -1,0 +1,149 @@
+{
+  "experiments": {
+    "cage": {
+      "at": {
+        "cage": "Una jaula de barras de metal, lo bastante grande para una persona sentada dentro en una silla. Al lado hay un generador de alta tensión.",
+        "sparks": "El generador lanza largas chispas contra la jaula. Golpean las barras con un chasquido – dentro, todo sigue tranquilo.",
+        "radio": "Una radio dentro de la jaula enmudece, aunque se ve hacia fuera entre las barras."
+      },
+      "view": "Un corte a través de la jaula: la intensidad del campo eléctrico en color, las barras y la sonda",
+      "probe": "Sonda",
+      "play": {
+        "title": "La jaula en el campo",
+        "hint": "Elija el número de barras o una envoltura cerrada, ajuste el campo exterior y arrastre la sonda por el campo.",
+        "shell": "Envoltura cerrada",
+        "shell_hint": "En lugar de barras, una envoltura de chapa sin huecos.",
+        "bars": "Barras alrededor",
+        "bars_hint": "Más barras significan huecos más estrechos. La malla del cálculo admite estos números.",
+        "bars_value": "{{count}} barras",
+        "field": "Campo exterior",
+        "field_hint": "El campo del generador alrededor de la jaula, medido sin la jaula.",
+        "relax": "Mostrar la relajación",
+        "outside_arrow": "Campo exterior",
+        "key_outside": "E₀ (fuera)",
+        "key_twice": "2 E₀",
+        "caption": "Un corte a través de la jaula, el campo va de izquierda a derecha: oscuro es sin campo, claro un campo fuerte. Los puntos son las barras con su grosor. Arrastre la sonda o toque la imagen.",
+        "status_shell": "Envoltura cerrada: dentro no hay campo.",
+        "status_bars": "{{count}} barras: en el centro queda el {{share}} % del campo exterior.",
+        "probe_reads": "En la sonda: {{field}} kV/m, el {{share}} % del campo exterior.",
+        "sweeping": "Relajación: pasada {{done}} de {{sweeps}}"
+      },
+      "figures": {
+        "centre": "Campo en el centro",
+        "surface": "En la envoltura, de cara al campo",
+        "spacing": "Separación de las barras",
+        "bar": "Grosor de las barras",
+        "settled": "En reposo tras pasadas"
+      },
+      "line": {
+        "title": "A través de la jaula",
+        "hint": "La intensidad del campo a lo largo de una línea por el centro y por un hueco entre dos barras, junto a la de la envoltura cerrada; 100 % es el campo exterior.",
+        "shell": "Envoltura cerrada",
+        "field": "Intensidad del campo",
+        "along": "Posición en la línea"
+      },
+      "model": {
+        "intro": "El generador crea un campo eléctrico alrededor de la jaula. En el metal las cargas se mueven libremente: el campo las empuja hacia un lado de la jaula hasta que todo el metal está a un mismo potencial. Las cargas desplazadas crean su propio campo, que dentro anula el campo exterior – del todo en una envoltura cerrada, en su mayor parte con barras.",
+        "laplace": "Entre las barras el potencial no tiene ni colinas ni hondonadas: en cada punto es la media de su entorno. El campo es su pendiente.",
+        "shell": "Una envoltura cerrada, un cilindro largo atravesado en el campo: fuera, el campo es más fuerte donde da contra la envoltura, el doble que el exterior; dentro es nulo.",
+        "ripple": "Cerca de una fila de barras el potencial sube y baja de barra a hueco. Esta ondulación cae a una 535ª parte por cada separación de barras que uno se aleja de una fila recta (e^2π, Feynman). En la jaula la fila está curvada en un anillo, y la ondulación cae hacia dentro como una potencia de r/R.",
+        "cage": "Lo que queda es un campo uniforme y débil en todo el interior. Chapman, Hewett y Trefethen (2015) lo dan para muchas barras delgadas: disminuye solo aproximadamente en proporción inversa al número de barras, y las barras más delgadas dejan entrar más."
+      },
+      "symbols": {
+        "phi": "potencial eléctrico",
+        "xy": "posición en el corte",
+        "e": "campo eléctrico",
+        "e0": "campo exterior, sin la jaula",
+        "r_cage": "radio de la jaula",
+        "r": "distancia al centro",
+        "theta": "ángulo respecto a la dirección del campo",
+        "ripple": "ondulación del potencial de barra a hueco",
+        "z": "distancia a la fila de barras",
+        "a": "separación de las barras",
+        "e_inside": "campo en el interior",
+        "n": "número de barras",
+        "r_bar": "radio de una barra",
+        "phi_ij": "potencial en el punto de malla i, j",
+        "omega": "sobrerrelajación, aquí 1,92",
+        "u": "posición de un anillo en la malla"
+      },
+      "sweet": {
+        "holes": "El truco: no son los huecos los que dejan entrar el campo. Cerca de las barras el campo sube y baja de barra a hueco, pero esta ondulación se apaga rápido hacia dentro. Lo único que entra es un campo uniforme y débil – y una envoltura cerrada detiene incluso eso.",
+        "linear": "Con 12 barras queda en el centro el 26 % del campo exterior, con 24 barras el 10,5 %, con 60 barras el 1,8 %. El doble de barras deja 0,40 del campo, no una pizca diminuta: la protección crece solo más o menos tan rápido como el número de barras.",
+        "thick": "Se debe al grosor de las barras (Chapman, Hewett y Trefethen, 2015): llevar carga a una barra delgada cuesta trabajo, así que no se desplaza carga suficiente para anular el campo del todo. Su fórmula y la malla de la página coinciden al 1,2 % hasta 24 barras; con 60 barras, a solo un paso de malla entre sí, la malla da un 18 % más.",
+        "grid": "Malla de la página",
+        "formula": "Fórmula de Chapman, Hewett y Trefethen",
+        "middle": "Campo en el centro",
+        "bars": "Barras alrededor"
+      },
+      "computed": {
+        "grid": "La página calcula un corte a través de una jaula larga de 1 m de radio: el potencial sobre una malla de anillos y radios, 120 puntos alrededor, los anillos repartidos de forma uniforme en el logaritmo de la distancia, desde 5 cm alrededor del centro hasta 54 m hacia fuera. Así la ecuación en la malla se escribe como en x e y, y el anillo de barras se convierte en una fila recta. Como el campo es simétrico, basta con un cuarto del círculo.",
+        "step": "Una pasada de la relajación: cada punto avanza 1,92 veces el camino hacia la media de sus cuatro vecinos. Empieza con el campo exterior en todas partes, también dentro de la jaula, y hace 500 pasadas; tras 350 como mucho, ningún punto se mueve más de 10⁻¹² de E₀·R.",
+        "bars": "Cada barra es un punto de la malla fijado al potencial de la jaula. Un punto así actúa sobre el campo como una barra redonda de una quinta parte del paso de malla: aquí de 2,1 cm de grosor, a 52,4 cm unas de otras con 12 barras. La envoltura cerrada es una barra en cada uno de los 120 puntos. A menos de 5 cm del centro, el campo se toma como uniforme. «Mostrar la relajación» vuelve a calcular la jaula ante sus ojos, pasada a pasada.",
+        "check": "Las pruebas de la página comprueban: dentro de la envoltura cerrada no queda nada del campo con el que empieza la relajación; fuera, el campo es el de un cilindro conductor, el doble del exterior junto a la envoltura. En la jaula de barras el campo en el centro es uniforme, se debilita con más barras y coincide con la fórmula de Chapman, Hewett y Trefethen; la ondulación cerca de las barras cae hacia dentro como una potencia de r. Se calcula en su navegador, con los mismos pasos que en el motor de la página.",
+        "left_out": "Se omite: la tercera dimensión – se calcula un corte de una jaula larga de barras, con el campo de través, mientras que una jaula real es una malla que la cierra por todos los lados; el grosor de las barras, que fija la malla; ondas como las de la radio y la luz de las chispas, pues se calcula un campo en reposo; las chispas mismas y la carga que llevan a la jaula."
+      }
+    },
+    "checks": {
+      "cases": {
+        "cage": {
+          "shell_inside": {
+            "title": "Dentro de la envoltura cerrada: ningún campo",
+            "setting": "La envoltura cerrada, de 1 m de radio, en un campo de 100 kV/m; la relajación empieza con ese campo también dentro. El campo más fuerte que queda dentro.",
+            "reads": "Dentro de una envoltura cerrada de metal no hay campo, por fuerte que sea fuera.",
+            "why": "Comprueba que la envoltura es estanca y que la relajación ha llegado al final: del campo con el que empieza queda menos de 10⁻¹²."
+          },
+          "shell_surface": {
+            "title": "En la envoltura: el doble",
+            "setting": "La envoltura cerrada en el campo; el campo justo fuera de la envoltura, donde el campo da contra ella.",
+            "reads": "Un cilindro conductor atravesado en un campo uniforme: donde el campo da contra él, es más fuerte en su superficie, el doble del campo exterior.",
+            "why": "Comprueba el motor con una solución conocida a mano. La pared a 54 m, donde se fija el campo, y el paso de la malla mueven el resultado en 1,2 · 10⁻⁴."
+          },
+          "cage_centre": {
+            "title": "Doce barras dejan entrar un cuarto",
+            "setting": "La jaula de 12 barras en un campo de 100 kV/m; el campo en el centro.",
+            "reads": "Chapman, Hewett y Trefethen dan el campo en el centro de un anillo de n barras delgadas de radio r; la fórmula vale para muchas barras delgadas.",
+            "why": "Comprueba cuánto campo deja entrar la jaula: 25,9 % según la malla, 25,8 % según la fórmula, a un 0,6 % entre sí.",
+            "step": "La fuente trabaja con una carga puntual a una distancia |zs|; en un campo exterior uniforme, 1/|zs| pasa a ser el campo exterior. Un punto de malla fijado actúa como una barra de radio e^(−γ)/√8 pasos de malla (así crece el potencial alrededor de un punto de malla, según la segunda fuente), con 120 puntos alrededor 0,0104 radios."
+          },
+          "doubling": {
+            "title": "El doble de barras: poco más de la mitad del campo",
+            "setting": "La jaula de 24 barras frente a la de 12: el campo en el centro, uno dividido por el otro.",
+            "reads": "Con cada duplicación de las barras, el campo en la jaula se hace solo aproximadamente la mitad de fuerte – no menor en un factor que crece exponencialmente al estrecharse los huecos.",
+            "why": "Comprueba que la protección crece solo despacio con el número de barras: 0,405 según la malla, 0,403 según la fórmula.",
+            "step": "Como arriba: la fórmula para 24 y para 12 barras con el radio de un punto de malla, una dividida por la otra."
+          },
+          "ripple": {
+            "title": "La ondulación de las barras se apaga hacia dentro",
+            "setting": "La jaula de 4 barras; la parte cos 3θ del potencial en dos anillos, a 10 y 30 pasos de malla dentro de las barras, a 0,59 y 0,21 radios del centro.",
+            "reads": "Delante de una fila recta de barras, la ondulación del potencial cae exponencialmente con la distancia a la fila, en potencias de e^(−2πy/a); en un anillo de N barras, en potencias de (r/R)^N.",
+            "why": "Comprueba lo rápido que los huecos dejan de notarse hacia dentro. En la malla la ondulación cae un 0,7 % más despacio que según la fórmula.",
+            "step": "En el campo exterior las barras llevan cargas que cambian alrededor del anillo como cos θ. Con las N barras eso da las partes cos((N − 1)θ) y cos((N + 1)θ); la primera cae hacia dentro como r^(N−1), con 4 barras como r³."
+          },
+          "settled": {
+            "title": "La relajación ha llegado a su meta",
+            "setting": "La envoltura cerrada en un campo de 100 kV/m; el potencial a 1,98 m del centro, en la dirección del campo.",
+            "reads": "La sobrerrelajación sucesiva (SOR) converge para todo ω entre 0 y 2 cuando las ecuaciones son simétricas y definidas positivas, como las de la malla.",
+            "why": "Comprueba que 500 pasadas bastan: el potencial allí, −147,04 kV, coincide hasta 10⁻¹² con la solución exacta de las ecuaciones de la malla.",
+            "step": "Alrededor de la envoltura, (A·λ^k + B·λ^−k)·cos θ resuelve exactamente las ecuaciones de la malla, con cosh(ln λ) = 2 − cos h y h el paso de malla: cada punto es entonces la media de sus cuatro vecinos. Cero en la envoltura y el campo exterior en el anillo más externo fijan A y B."
+          }
+        }
+      },
+      "symbols": {
+        "cage_E": "campo eléctrico",
+        "cage_E0": "campo exterior",
+        "cage_R": "radio de la envoltura",
+        "cage_share": "campo en el centro, como fracción del campo exterior",
+        "cage_n": "número de barras",
+        "cage_r": "radio de una barra, en radios de la jaula",
+        "cage_gamma": "constante de Euler, 0,5772",
+        "cage_h": "paso de malla, 2π/120",
+        "cage_c": "parte cos 3θ del potencial",
+        "cage_r12": "distancia de los dos anillos al centro",
+        "cage_phi": "potencial",
+        "cage_lambda": "factor de la malla de anillo a anillo",
+        "cage_k": "anillos fuera de la envoltura"
+      }
+    }
+  }
+}

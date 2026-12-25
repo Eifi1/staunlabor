@@ -1,0 +1,197 @@
+{
+  "experiments": {
+    "loudspeaker": {
+      "at": {
+        "coil": "Un haut-parleur, coupé en deux. À l'arrière se trouve un aimant avec une fente en anneau, et dans la fente une bobine de fil. Quand un courant traverse la bobine, elle est poussée hors de la fente ou tirée dedans, selon le sens. Elle porte la membrane, un entonnoir de papier qui pousse l'air devant elle.",
+        "box": "Si le courant arrive au rythme d'un son, la membrane oscille au même rythme : c'est ce qu'on entend. Derrière elle se trouve un caisson. Il retient le son de l'arrière, qui sinon effacerait en grande partie les graves à l'avant. Et l'air enfermé fait ressort. Ici, vous choisissez le son, le caisson et l'aimant."
+      },
+      "view_scene": "Le haut-parleur en coupe : aimant, bobine et membrane, derrière le caisson, à droite le son",
+      "view_chart": "Avec quelle force chaque son sort à tension égale",
+      "view_trick": "Quatre sons à une octave d'écart : la course de la membrane rétrécit, à partir de 100 Hz le niveau reste presque le même",
+      "scene": {
+        "box": "caisson",
+        "wall": "mur, une pièce derrière",
+        "coil": "bobine",
+        "magnet": "aimant",
+        "cone": "membrane",
+        "at": "à 1 m"
+      },
+      "chart": {
+        "axis_db": "Niveau à 1 m, dB",
+        "axis_hz": "Son, Hz",
+        "own": "dans le caisson, {{litres}} L",
+        "wall": "dans le mur",
+        "wall_dashed": "dans le mur (tirets)",
+        "caption": "Avec quelle force chaque son sort à la tension choisie. Le point est votre son, la ligne verticale la résonance."
+      },
+      "trick": {
+        "travel": "Course de la membrane",
+        "level": "Niveau à 1 m",
+        "caption": "Le haut-parleur tel que la page commence. Chaque son est une octave au-dessus du précédent ; 50 Hz est encore sous la résonance et plus faible."
+      },
+      "play": {
+        "title": "Faites chanter la bobine",
+        "hint": "Faites descendre le son : quand devient-il faible ? Puis réduisez le caisson. Que fait un aimant plus fort aux graves ?",
+        "caption": "Le mouvement est très agrandi et ralenti, les ondes sont dessinées bien trop courtes. La flèche montre où le courant pousse la bobine.",
+        "mount": "Monté",
+        "mounts": {
+          "box": "dans un caisson",
+          "wall": "dans un mur"
+        },
+        "to_resonance": "À la résonance",
+        "to_flat": "Sans bosse",
+        "tone": "Son",
+        "tone_hint": "Oscillations par seconde. Les repères sont à une octave l'un de l'autre.",
+        "volume": "Caisson",
+        "volume_hint": "La quantité d'air enfermée derrière la membrane. Moins il y en a, plus ce ressort est dur.",
+        "magnet": "Aimant",
+        "magnet_hint": "Le champ magnétique dans la fente, par rapport au vrai haut-parleur. Un champ plus fort pousse plus fort et freine aussi plus fort.",
+        "volts": "Tension",
+        "volts_hint": "Ce que fournit l'amplificateur, en valeur efficace. 2,83 V font 1 W sous 8 Ω. À 50 Hz dans le caisson de 20 L, la bobine buterait dans ce modèle à partir de 15 V environ.",
+        "sound_hint": "Votre son, aussi fort que ce haut-parleur le rend par rapport à ses sons moyens. Téléphones et ordinateurs portables rendent à peine les plus graves.",
+        "loud": "Volume",
+        "level": "Niveau à 1 m",
+        "travel": "Course de la membrane, de chaque côté",
+        "resonance": "Résonance",
+        "quality": "Facteur de qualité",
+        "hump": "bosse de {{db}} dB",
+        "no_hump": "pas de bosse",
+        "corner": "3 dB plus faible à",
+        "flat_box": "Caisson sans bosse",
+        "no_box": "aucun : l'aimant freine trop peu",
+        "current": "Courant",
+        "force": "Force maximale",
+        "back": "Contre-tension",
+        "ohms": "Résistance",
+        "power": "Puissance",
+        "share": "Part qui devient du son",
+        "status": {
+          "strikes": "La membrane devrait aller à {{mm}} mm de chaque côté. Le fabricant autorise {{limit}} mm : ici s'arrête le modèle, la bobine buterait.",
+          "meets": "{{hz}} Hz tombe sur la résonance : la bobine produit {{back}} V contre les {{volts}} V de l'amplificateur, et le haut-parleur ne prend que {{amps}} A. À 1 m, cela fait {{db}} dB.",
+          "below": "{{hz}} Hz est sous la résonance de {{resonance}} Hz : ici, le ressort retient la membrane. À 1 m, cela fait {{db}} dB, pour les sons moyens {{middle}} dB.",
+          "above": "{{hz}} Hz est au-dessus de la résonance de {{resonance}} Hz : ici, c'est surtout la masse qui compte. À 1 m, cela fait {{db}} dB, pour les sons moyens {{middle}} dB.",
+          "hump": "{{hz}} Hz est dans la bosse, sous la résonance de {{resonance}} Hz : ici, l'oscillation de la membrane s'amplifie et le son devient plus fort que les sons moyens. À 1 m, cela fait {{db}} dB, pour les sons moyens {{middle}} dB."
+        }
+      },
+      "sweet": {
+        "octave": "La membrane ne fait pas de son par sa course, mais par la force de son accélération. Au-dessus de la résonance, le courant pousse toujours la même masse : l'accélération reste donc la même. Pour un son deux fois plus aigu, elle n'a que la moitié du temps et va environ quatre fois moins loin : 0,75 mm à 100 Hz, 0,18 mm à 200 Hz, 0,04 mm à 400 Hz. Le son reste pourtant aussi fort, environ 88 dB.",
+        "box": "Sous la résonance, le ressort retient la membrane et les graves faiblissent. Un petit caisson durcit le ressort et fait monter la résonance. Avec 5 L au lieu de 20 L, 30 Hz ne sortent plus dans ce modèle qu'à 66,2 dB au lieu de 75,6, tandis que 100 Hz résonnent à 90,6 au lieu de 88,1. À 44 L, la bosse disparaît, et le son plus faible de 3 dB est au plus bas : à 49 Hz.",
+        "magnet": "Plus d'aimant ne veut pas dire plus de graves. La bobine en mouvement est aussi un générateur : elle produit une tension qui s'oppose à l'amplificateur et freine la membrane, surtout près de la résonance. Un champ double rend 400 Hz plus fort de 5 dB, mais 50 Hz plus faible de 4 dB.",
+        "least": "C'est pourquoi le haut-parleur prend le moins de courant à sa résonance, 0,10 A contre 0,47 A à 400 Hz : là, la bobine annule elle-même 2,2 V des 2,83 V de l'amplificateur.",
+        "microphone": "Cela marche aussi à l'envers. Quand un son pousse la membrane, la bobine bouge et fournit du courant : le haut-parleur est un microphone. À un millimètre par seconde, cette bobine donne 5 mV. Les microphones dynamiques fonctionnent exactement ainsi."
+      },
+      "model": {
+        "intro": "Dans le modèle, bobine et membrane sont un seul corps au bout d'un ressort. Le courant le pousse, la suspension et la bobine elle-même le freinent.",
+        "both_ways": "Le même nombre Bl vaut dans les deux sens. Un courant dans le champ magnétique donne une force, un mouvement dans ce champ donne une tension.",
+        "current": "Seul ce qui reste de la tension de l'amplificateur, une fois la contre-tension déduite, fait passer du courant dans le fil. C'est pourquoi l'aimant agit aussi comme un frein.",
+        "motion": "La masse fois l'accélération, le frottement et le ressort équilibrent la force du courant. C'est l'équation de toute oscillation entretenue.",
+        "box": "L'air enfermé est un second ressort à côté de la suspension. Plus le caisson est petit, plus ce ressort est dur et plus la résonance est haute.",
+        "box_numbers": "À 20 L, l'air est 1,9 fois aussi raide que la suspension. La résonance passe ainsi de 36 Hz à 61 Hz.",
+        "sound": "La pression acoustique devant une petite membrane dans un grand mur. Elle suit l'accélération, pas la course.",
+        "share": "Seul 0,26 % de la puissance électrique devient du son pour les sons moyens dans ce modèle. Le reste chauffe la bobine et la suspension.",
+        "to_resonance": "Combien il faut peu pour faire osciller largement une chose au bon rythme, on le voit avec :",
+        "to_bottles": "L'air enfermé comme ressort, cette fois sans haut-parleur :",
+        "to_coil": "Ce qu'un aimant et une bobine font encore ensemble :"
+      },
+      "computed": {
+        "steady": "La page calcule le son régulier, une fois que tout s'est stabilisé. Il existe pour cela une formule, rien n'est simulé pas à pas.",
+        "response": "La pression acoustique par rapport à celle des sons moyens. Loin sous la résonance, elle tombe au quart à chaque octave ; loin au-dessus, elle ne change plus. Si le facteur de qualité dépasse 0,71, une bosse apparaît entre les deux.",
+        "driver": "Le haut-parleur est un vrai haut-parleur de graves, le W 170 S de Visaton, 8 Ω. Le fabricant indique : résonance 36 Hz, facteurs de qualité 2,43 (mécanique) et 0,66 (électrique), 38 L d'air aussi souples que la suspension, 5,9 Ω de fil, 129 cm² de membrane. La masse, le ressort et Bl en découlent.",
+        "disagree": "Ces données ne s'accordent pas tout à fait : il en découle 12,1 g et 4,95 T·m, alors que la fiche technique indique 13 g et 5,4 T·m. La page utilise les données mesurées de l'oscillation, car elles décident du comportement dans le caisson.",
+        "left_out": "L'inductance de la bobine est laissée de côté ; avec elle, les sons les plus aigus de la page sortiraient un peu plus faibles. Manquent aussi une membrane qui se déforme, les bords et le garnissage du caisson, l'ouverture bass-reflex, la pièce, et tout ce qui ne croît plus en proportion de la tension quand la course est grande."
+      },
+      "symbols": {
+        "F": "force sur la bobine",
+        "B": "champ magnétique dans la fente",
+        "l": "longueur du fil dans le champ",
+        "i": "courant",
+        "u": "contre-tension de la bobine en mouvement",
+        "v": "vitesse de la membrane",
+        "U": "tension de l'amplificateur",
+        "Re": "résistance du fil",
+        "x": "déplacement de la membrane",
+        "M": "masse de la bobine et de la membrane",
+        "R": "frottement de la suspension",
+        "k": "raideur de tous les ressorts",
+        "ks": "raideur de la suspension",
+        "rho": "masse volumique de l'air",
+        "c": "vitesse du son",
+        "S": "surface de la membrane",
+        "V": "volume du caisson",
+        "fc": "résonance dans le caisson",
+        "p": "pression acoustique",
+        "a": "accélération de la membrane",
+        "r": "distance, ici 1 m",
+        "p_inf": "pression acoustique des sons moyens",
+        "n": "son rapporté à la résonance",
+        "f": "fréquence du son",
+        "Q": "facteur de qualité : grand veut dire peu freiné"
+      }
+    },
+    "checks": {
+      "cases": {
+        "loudspeaker": {
+          "box_tone": {
+            "title": "20 L portent la résonance à 61 Hz",
+            "setting": "Caisson de 20 L, 50 Hz, 2,83 V.",
+            "reads": "La résonance dans le caisson clos selon le tableau du fabricant.",
+            "why": "Vérifie comment le ressort de l'air s'ajoute à la suspension. La page trouve 61,3 Hz. Dans le texte courant, le fabricant dit 57 Hz, sans préciser ce qui y diffère."
+          },
+          "box_quality": {
+            "title": "Le facteur de qualité dans le caisson : 0,88",
+            "setting": "Caisson de 20 L, 50 Hz, 2,83 V.",
+            "reads": "Le facteur de qualité dans le même tableau du fabricant.",
+            "why": "Vérifie le frein et le ressort ensemble. La page trouve 0,884."
+          },
+          "loudness": {
+            "title": "Aussi fort que la fiche technique",
+            "setting": "Caisson de 20 L, 500 Hz, 2,83 V.",
+            "reads": "Le niveau moyen à 1 m pour 1 W, 86 dB selon le fabricant.",
+            "why": "Vérifie le chemin de la tension au son. La page obtient 87,6 dB, soit 1,6 dB de plus : le fabricant fait la moyenne de sons mesurés, et la page omet l'inductance."
+          },
+          "peak": {
+            "title": "27,6 Ω à la résonance",
+            "setting": "Dans le mur, 36 Hz, 2,83 V.",
+            "reads": "La plus grande résistance, d'après le fil et les deux facteurs de qualité.",
+            "why": "Vérifie la contre-tension : 5,9 Ω de fil deviennent 27,6 Ω à la résonance."
+          },
+          "share": {
+            "title": "0,26 % devient du son",
+            "setting": "Dans le mur, 500 Hz, 2,83 V.",
+            "reads": "Le rendement loin au-dessus de la résonance, d'après la résonance, le volume d'air et le facteur de qualité.",
+            "why": "Vérifie le son par un tout autre chemin que le mouvement de la membrane."
+          },
+          "flat_box": {
+            "title": "44 L sans bosse",
+            "setting": "Caisson de 44,4 L, 50 Hz, 2,83 V.",
+            "reads": "Le caisson dans lequel le facteur de qualité vaut 1/√2.",
+            "why": "Vérifie où la page fait disparaître la bosse.",
+            "step": "Sans caisson, 2,43 et 0,66 donnent un facteur de qualité de 0,519. Il croît comme la racine de la raideur. Jusqu'à 1/√2, le ressort peut donc devenir 1,856 fois plus dur, dont 0,856 par l'air : 38 L / 0,856 = 44,4 L."
+          }
+        }
+      },
+      "symbols": {
+        "loudspeaker_fc": "résonance dans le caisson",
+        "loudspeaker_fs": "résonance sans caisson",
+        "loudspeaker_Vas": "volume d'air aussi souple que la suspension",
+        "loudspeaker_V": "volume du caisson",
+        "loudspeaker_Qtc": "facteur de qualité dans le caisson",
+        "loudspeaker_Qts": "facteur de qualité sans caisson",
+        "loudspeaker_L": "niveau à 1 m",
+        "loudspeaker_p": "pression acoustique",
+        "loudspeaker_rho": "masse volumique de l'air",
+        "loudspeaker_S": "surface de la membrane",
+        "loudspeaker_Bl": "champ magnétique fois longueur du fil",
+        "loudspeaker_U": "tension de l'amplificateur",
+        "loudspeaker_r": "distance, 1 m",
+        "loudspeaker_Re": "résistance du fil",
+        "loudspeaker_M": "masse de la bobine et de la membrane",
+        "loudspeaker_Z": "plus grande résistance",
+        "loudspeaker_Qms": "facteur de qualité mécanique",
+        "loudspeaker_Qes": "facteur de qualité électrique",
+        "loudspeaker_eta": "part qui devient du son",
+        "loudspeaker_c": "vitesse du son"
+      }
+    }
+  }
+}

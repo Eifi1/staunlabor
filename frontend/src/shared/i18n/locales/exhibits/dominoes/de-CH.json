@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "dominoes": {
+      "at": {
+        "row": "Dreizehn Dominosteine stehen hintereinander. Der erste ist so klein wie ein Fingernagel, jeder weitere in alle Richtungen 1.5-mal so gross. Der letzte ist 1.04 m hoch und wiegt, aus Holz gerechnet, 49 kg.",
+        "you": "Stupsen Sie den kleinsten an. Dann suchen Sie die Grenze: Wie viel grösser darf der nächste Stein sein, bis einer stehen bleibt?",
+        "history": "Lorne Whitehead beschrieb 1983 eine solche Reihe. Ihr erster Stein war keine 10 mm hoch, und er stiess ihn mit etwas Watte an. Der dreizehnte war 64-mal so hoch. Aus 0.024 Millionstel Joule wurden 51 Joule. Die Universität Toronto führt in ihren Vorlesungen eine Reihe wie die auf dieser Seite vor, von 8 mm bis 1.07 m."
+      },
+      "view_row": "Die Reihe der Steine von der Seite, darüber eine Lupe auf den vordersten fallenden Stein",
+      "view_energy": "Für jeden Stein die Energie, die er zum Kippen braucht, und die, die er beim Fallen hergibt",
+      "view_limit": "Der grösste Faktor von Stein zu Stein, mit dem eine lange Reihe weiterfällt, je nach Abstand",
+      "scene": {
+        "time": "Zeit: {{t}} s von {{total}} s",
+        "front": "Vorn: Stein {{n}}, {{height}} hoch",
+        "lens": "Lupe: {{times}}-fach vergrössert",
+        "last": "Letzter Stein: {{height}}, {{mass}}"
+      },
+      "play": {
+        "title": "Den kleinsten anstupsen",
+        "hint": "Starten Sie die Reihe. Ein Fall unter 3 s läuft hier langsamer ab als im Modell, einer über 8 s schneller. Wer etwas verstellt, stellt die Steine wieder auf.",
+        "step": "Die Reihe der Seite mit Faktor {{times}}",
+        "caption": "Alle Steine im gleichen Massstab. Die Lupe folgt dem Stein, der gerade vorn fällt, und zeigt ihn immer gleich gross.",
+        "factor": "Faktor von Stein zu Stein",
+        "factor_hint": "So viel höher, breiter und dicker ist jeder Stein als der letzte. Bei 1 sind alle gleich.",
+        "gap": "Abstand",
+        "gap_hint": "Der freie Raum zwischen zwei Steinen, in Prozent der Höhe des grösseren.",
+        "thickness": "Dicke",
+        "thickness_hint": "In Prozent der Höhe. Je dünner ein Stein, desto leichter kippt er.",
+        "first": "Höhe des ersten Steins",
+        "first_hint": "Sie ändert die Dauer und die Energien, aber nicht, ob die Reihe durchläuft.",
+        "stones": "Anzahl Steine",
+        "stones_hint": "Beim Faktor 1.5 und 8 mm am Anfang ist der 25. Stein 135 m hoch.",
+        "knock": "Stärke des Stupses",
+        "knock_hint": "Als Vielfaches der Energie, die der erste Stein zum Kippen braucht. Unter 1 fällt er zurück, wenn er den zweiten nicht erreicht.",
+        "last_tile": "Höhe des letzten Steins",
+        "mass_tile": "Seine Masse, aus Holz",
+        "knock_tile": "Energie des Stupses",
+        "energy_tile": "Energie des letzten Steins",
+        "pays_tile": "Fallen gibt, Kippen kostet 1",
+        "limit_tile": "Grösster Faktor",
+        "limit_note": "lange Reihe, dieser Abstand, diese Dicke",
+        "kept_tile": "Bewegungsenergie nach dem letzten Aufprall",
+        "no_hit": "kein Aufprall",
+        "speed_tile": "Tempo beim letzten Stein",
+        "no_speed": "nicht alle fallen",
+        "status": {
+          "stands": "{{n}} Steine stehen.",
+          "falls": "Die Reihe fällt.",
+          "all": "Alle {{n}} Steine liegen. Der letzte war {{height}} hoch und gab {{times}}-mal so viel Energie her, wie im Stups steckte.",
+          "short": "Der erste Stein fällt um, ohne den zweiten zu berühren: Der Abstand ist grösser, als er hoch ist.",
+          "weak": "Der Stups war zu schwach: Der erste Stein kippt nicht über seine Kante und fällt zurück.",
+          "stops": "Stein {{n}} kippt nicht über seine Kante und fällt zurück. Hier endet die Reihe. Bei diesem Abstand und dieser Dicke trägt eine lange Reihe höchstens den Faktor {{limit}}.",
+          "feeble": "Stein {{n}} kippt nicht über seine Kante und fällt zurück: Dieser Stups bringt die Reihe nicht in Gang. Eine lange Reihe, die einmal läuft, trägt hier den Faktor {{limit}}."
+        }
+      },
+      "chart": {
+        "caption": "Die Skala geht in Zehnerpotenzen. In der Reihe der Seite gibt jeder Stein beim Fallen weit mehr her, als der nächste zum Kippen braucht.",
+        "gives": "gibt der Stein beim Fallen her",
+        "needs": "braucht er zum Kippen",
+        "knock": "der Stups",
+        "axis_stone": "Stein",
+        "axis_energy": "Energie in J"
+      },
+      "limit": {
+        "goes_on": "die Reihe fällt",
+        "stops": "ein Stein bleibt stehen",
+        "axis_factor": "Faktor von Stein zu Stein",
+        "axis_gap": "Abstand in % der Höhe des grösseren Steins"
+      },
+      "sweet": {
+        "trick": "Der Stups wirft den Turm nicht um. Das tut die Energie, die jeder Stein bekam, als ihn jemand aufstellte. Man muss ihn nur über seine Kante bringen, hier 7 Grad weit; dann fällt er von allein und gibt 112-mal so viel Energie her, wie das Kippen kostet. Der nächste Stein braucht zum Kippen 5.06-mal so viel wie er. Das Angebot ist also 22-mal so gross wie der Bedarf, und das von Stein zu Stein.",
+        "hit": "Das meiste davon geht verloren. Der Aufprall lässt in der Reihe der Seite nur 12 % der Bewegungsenergie übrig, weniger als die Hälfte von dem, was der getroffene Stein allein zum Kippen brauchte. Er kippt trotzdem, weil die gefallenen Steine an ihm lehnen und weiter schieben. Für die ganze Reihe ist die Hürde nur 3 % so hoch wie für ihn allein.",
+        "caption": "Unter der Kurve fällt im Modell eine lange Reihe, die einmal in Gang ist, immer weiter; ein schwacher Stups bringt sie vielleicht nicht in Gang. Darüber bleibt ein Stein stehen. Rechts fällt die Kurve, weil die Steine den nächsten kaum noch erreichen. Der Ring ist Ihre Reihe.",
+        "limit": "Darum gibt es einen grössten Faktor. Beim Abstand der Seite ist er 1.67. Am besten stehen ihre Steine gut eine halbe Höhe auseinander, dann sind es 1.89. Dünnere Steine schaffen mehr: 2.4, wenn sie ein Zwanzigstel so dick wie hoch sind, aber nur 1.5 bei einem Viertel. So weit das Modell, in dem die Steine ohne Reibung aneinander gleiten; echte verlieren auch dabei Energie.",
+        "tower": "Und der Turm? Mit dem Faktor 1.5 ist der 25. Stein 135 m hoch, höher als der Domturm in Utrecht mit 112 m. Nach ihm fragte 2012 ein niederländisches Wissenschaftsquiz. Im Modell genügt auch dafür derselbe Stups auf 8 mm. Ob ein solcher Stein stehen bliebe, ohne zu brechen, rechnet es nicht."
+      },
+      "model": {
+        "intro": "Das Modell stammt vom Physiker J. M. J. van Leeuwen. Ein Stein kann nur um seine untere Kante kippen, nicht rutschen. Trifft er den nächsten, prallt er nicht ab, sondern lehnt von da an an ihm und gleitet ohne Reibung an ihm hinab.",
+        "energy": "Zum Kippen muss die Mitte des Steins über die Kante hinauf; das kostet E_tip. Fällt er danach flach hin, gibt er E_fall her.",
+        "energy_numbers": "Ihr Verhältnis hängt nur von der Dicke ab. Ist der Stein ein Achtel so dick wie hoch, gibt er 112-mal so viel her, wie er braucht; bei einem Viertel nur noch 24-mal so viel.",
+        "growth": "Ist jeder Stein r-mal so gross wie der letzte, wächst seine Masse mit der dritten Potenz und seine Energie mit der vierten, denn er ist auch noch höher.",
+        "growth_numbers": "Beim Faktor 1.5 ist das das 5.06-Fache von Stein zu Stein. Nach zwölf Schritten ist der letzte 130-mal so hoch wie der erste. Der Stups der Seite ist 1.5-mal so stark wie nötig und hat 0.01 Mikrojoule, der letzte Stein gibt 218 J her: rund 21 Milliarden Mal so viel.",
+        "lean_intro": "Weil jeder Stein am nächsten lehnt, bewegt sich die ganze Reihe gemeinsam. Kennt man die Neigung des vordersten, kennt man alle.",
+        "lean": "Die Neigung eines Steins folgt aus der des Steins vor ihm: Seine obere Kante liegt auf dessen Rücken.",
+        "reach": "Beim Aufprall ist der vorderste Stein um θ_c geneigt, in der Reihe der Seite um 32 Grad. Wäre r·s grösser als 1, wäre er zu kurz und fiele ins Leere.",
+        "hit_intro": "Der Aufprall ist ganz unelastisch: Danach bewegen sich beide Steine zusammen, und der Stoss läuft durch alle zurück, die noch lehnen.",
+        "hit": "Von der Bewegungsenergie K der Reihe bleibt der Anteil (J − 1)/J. J ist die Trägheit der ganzen Reihe, gemessen an der des getroffenen Steins. Je grösser dieser im Vergleich, desto weniger bleibt.",
+        "hit_numbers": "In der Reihe der Seite bleiben 12 %. Das sind 45 % der Energie, die der getroffene Stein allein zum Kippen brauchte. Weil die Steine hinter ihm beim Weiterfallen Energie nachliefern, liegt die Hürde der ganzen Reihe aber nur bei 3 % davon. Ist der Faktor zu gross, hilft auch ein starker Stups wenig: Mit 1.8 bleibt der zweite Stein selbst dann stehen, wenn der erste zwanzigmal so stark angestossen wird wie nötig.",
+        "speed": "Bei gleich grossen Steinen läuft die Welle bald gleichmässig. Ron Larham hat sie an 5 cm hohen Dominosteinen gemessen: 1.37-mal √(g·h) bei einem Abstand von 62 % der Höhe. Das Modell kommt auf 1.63, ein Fünftel mehr. Ihm fehlt die Reibung."
+      },
+      "computed": {
+        "system": "Die Reihe hat nur eine Unbekannte, die Neigung θ des vordersten Steins. Zwischen zwei Aufprallen bleibt die Energie erhalten, daraus folgt seine Drehgeschwindigkeit.",
+        "energy": "H ist die Höhe aller Steinmitten, J ihre Trägheit, beide gemessen am vordersten Stein. Was an Höhe verloren geht, wird Bewegung. Die Zeit τ sagt, wie gemächlich ein Stein seiner Grösse fällt: viermal so hoch heisst doppelt so lang.",
+        "solved": "Die Zeit bis zum nächsten Aufprall ist die Summe von dθ/ω über 200 kleine Schritte. Danach kommt der Verlust, der nächste Stein ist der vorderste, und es geht von vorn los. Kommt die Reihe nicht über ihren höchsten Punkt, fällt sie zurück, und die Rechnung ist zu Ende.",
+        "limit": "In einer langen Reihe gleicht jeder Schritt dem letzten, nur grösser. Sie fällt weiter, wenn die Bewegung nach dem Aufprall über den höchsten Punkt von H trägt. Der grösste Faktor r, bei dem das noch gilt, wird durch Halbieren gesucht.",
+        "fuel": "An einer Stelle weicht die Seite von van Leeuwen ab. Er setzt als Antrieb eines Schritts den ganzen Fall eines Steins ein. Das stimmt für gleich grosse Steine. Wachsen sie, geben die hinteren weniger her; die Seite zählt sie einzeln. So kommt sie für seine Steine auf höchstens 1.81, aus seiner Zeichnung liest man 1.85 ab.",
+        "left_out": "Weggelassen: die Reibung zwischen den Steinen, das Rutschen auf dem Boden, vor allem wenn ein Stein tief unten getroffen wird, das Abprallen, die Luft und das Brechen grosser Steine. Die Dichte von 700 kg/m³ und die Breite von einer halben Höhe sind angenommen; am Fallen ändern sie nichts."
+      },
+      "symbols": {
+        "Etip": "Energie, um einen Stein über seine Kante zu kippen",
+        "Efall": "Energie, die er vom Stehen bis zum Liegen hergibt",
+        "m": "Masse des Steins",
+        "g": "Fallbeschleunigung",
+        "h": "Höhe des Steins",
+        "d": "Dicke eines Steins, geteilt durch seine Höhe",
+        "hn": "Höhe des Steins n",
+        "mn": "Masse des Steins n",
+        "En": "jede der beiden Energien des Steins n",
+        "r": "Faktor von Stein zu Stein",
+        "n": "Nummer des Steins, der erste ist 1",
+        "thetai": "Neigung des i-ten Steins hinter dem vordersten",
+        "i": "Zählt vom vordersten Stein (0) nach hinten",
+        "s": "Abstand, geteilt durch die Höhe des grösseren Steins",
+        "thetac": "Neigung beim Aufprall",
+        "K": "Bewegungsenergie der Reihe vor dem Aufprall",
+        "Kp": "Bewegungsenergie danach",
+        "J": "Trägheit der Reihe, geteilt durch die des vordersten Steins",
+        "w": "wie schnell sich Stein i dreht, verglichen mit dem vordersten",
+        "theta0": "Neigung des vordersten fallenden Steins",
+        "omega": "seine Drehgeschwindigkeit",
+        "H": "Lageenergie der Reihe, geteilt durch m·g·h/2 des vordersten Steins",
+        "tau": "Eigenzeit des vordersten Steins",
+        "omega0": "Drehgeschwindigkeit gleich nach dem Aufprall"
+      }
+    },
+    "checks": {
+      "cases": {
+        "dominoes": {
+          "equal": {
+            "title": "Gleich grosse Steine: 1.679-mal √(g·h)",
+            "setting": "25 gleiche Steine, 17.9 % so dick wie hoch, eine halbe Höhe auseinander.",
+            "reads": "Van Leeuwens Tabelle für Steine, die ohne Reibung aneinander gleiten: Beim Abstand 0.5 läuft die Welle mit dem 1.67865-Fachen von √(g·h).",
+            "why": "Prüft die ganze Rechnung, Aufprall und Fall, an der Tabelle dessen, von dem das Modell stammt. Dort ist die Reihe endlos, hier hat sie 25 Steine."
+          },
+          "measured": {
+            "title": "Gemessen: 1.37-mal √(g·h)",
+            "setting": "Steine wie Larhams, 7.9 mm dick und 51.6 mm hoch, 62 % der Höhe auseinander.",
+            "reads": "Mehrmals gemessen, ergab der Abstand 0.62 im Mittel das 1.37-Fache von √(g·h), mit einer Streuung von rund 0.07.",
+            "why": "Prüft das Modell an echten Dominosteinen. Es kommt auf 1.63 und ist ein Fünftel zu schnell, weil ihm die Reibung fehlt."
+          },
+          "whitehead": {
+            "title": "Whitehead: aus einem Stups zwei Milliarden",
+            "setting": "Dreizehn Steine, der letzte 64-mal so hoch wie der erste, also Faktor 1.41, und ein Stups, der gerade reicht.",
+            "reads": "Der erste Stein war keine 10 mm hoch, der dreizehnte 64-mal so hoch. Aus 0.024 Mikrojoule wurden 51 Joule, rund zwei Milliarden Mal so viel.",
+            "why": "Prüft die Vervielfachung der Energie. Von Hand: 51 J / 0.024 µJ = 2.1 Milliarden; die Seite kommt auf 1.9. Die Dicke von Whiteheads Steinen nennt der Bericht nicht, angenommen ist ein Achtel der Höhe."
+          },
+          "toronto": {
+            "title": "Toronto: von 0.32 auf 42 Zoll",
+            "setting": "Dreizehn Steine mit dem Faktor 1.5, der erste 8.1 mm hoch.",
+            "reads": "Jeder Stein ist 1.5-mal so breit, hoch und dick wie der letzte. Der grösste ist 42 Zoll hoch, der kleinste 0.32 Zoll.",
+            "why": "Prüft das Wachstum der Reihe. Von Hand: 0.32 Zoll · 1.5¹² = 1.055 m gegen 42 Zoll = 1.067 m. Die Angaben der Quelle sind gerundet."
+          },
+          "reach": {
+            "title": "Zu weit weg: höchstens 1/s",
+            "setting": "Ein Abstand von 70 % der Höhe des grösseren Steins.",
+            "reads": "Bei grossen Abständen fällt die Kurve wie r = 1/s: Der vorderste Stein muss vom vorigen getroffen werden, um zu kippen.",
+            "why": "Prüft die rechte Flanke der Kurve. Von Hand: 1/0.7 = 1.429."
+          },
+          "best": {
+            "title": "Der beste Abstand: Faktor 1.85",
+            "setting": "Steine wie bei van Leeuwen, 14.6 % so dick wie hoch, 53.5 % der Höhe auseinander.",
+            "reads": "Das Ergebnis der Rechnung ist eine Zeichnung: der grösste Faktor je nach Abstand, für massive und für hohle Steine.",
+            "why": "Prüft den höchsten Punkt der Kurve. Die 1.85 sind aus der Zeichnung für massive Steine abgelesen. Die Seite kommt auf 1.81, weil sie den Antrieb der hinteren Steine einzeln zählt."
+          }
+        }
+      },
+      "symbols": {
+        "dominoes_v": "Tempo der Welle",
+        "dominoes_g": "Fallbeschleunigung",
+        "dominoes_h": "Höhe eines Steins",
+        "dominoes_d": "Dicke eines Steins, geteilt durch seine Höhe",
+        "dominoes_s": "Abstand, geteilt durch die Höhe des grösseren Steins",
+        "dominoes_E13": "Energie, die der dreizehnte Stein hergibt",
+        "dominoes_E0": "Energie des Stupses",
+        "dominoes_h1": "Höhe des ersten Steins",
+        "dominoes_h13": "Höhe des dreizehnten Steins",
+        "dominoes_r": "Faktor von Stein zu Stein",
+        "dominoes_rmax": "grösster Faktor, mit dem die Reihe weiterfällt"
+      }
+    }
+  }
+}

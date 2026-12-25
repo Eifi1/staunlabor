@@ -11,6 +11,7 @@ import { settingNumber, useCheckSetting } from "./check-setting";
 import { formatCopies } from "./copies-format";
 import { CopiesComputed, CopiesModel, CopiesTrick } from "./copies-sections";
 import { CurveView, TubeView } from "./copies-views";
+import { CHECKS } from "./checks/copies";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
@@ -55,6 +56,7 @@ export function CopiesPage() {
   return (
     <ExhibitFrame
       exhibit="copies"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.copies.at.tube")}</p>

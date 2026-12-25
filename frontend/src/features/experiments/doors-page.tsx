@@ -13,6 +13,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
 import { DoorsComputed, DoorsModel, DoorsTrick, openedOf, type Setting } from "./doors-sections";
 import { DoorsView, STAY_HUE, SWITCH_HUE } from "./doors-views";
+import { CHECKS } from "./checks/doors";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import { useRunning } from "./play";
@@ -95,6 +96,7 @@ export function DoorsPage() {
   return (
     <ExhibitFrame
       exhibit="doors"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.doors.at.doors")}</p>

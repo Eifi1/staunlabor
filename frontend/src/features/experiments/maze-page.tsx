@@ -8,6 +8,7 @@ import type { MazeRequest } from "@/shared/types/experiments";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/maze";
 import { ExhibitFrame } from "./exhibit-frame";
 import { ShareChart } from "./maze-charts";
 import { CompareTable, MazeControls, MazeFigures, signed } from "./maze-column";
@@ -65,6 +66,7 @@ export function MazePage() {
   return (
     <ExhibitFrame
       exhibit="maze"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.maze.at.maze")}</p>

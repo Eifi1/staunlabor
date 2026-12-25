@@ -1,0 +1,138 @@
+{
+  "experiments": {
+    "vessel": {
+      "at": {
+        "build": "Egy hosszú medence fölött, egy állványon átlátszó cső áll: egy méter magas, 8 cm széles, 90 cm-ig vízzel töltve. Az oldalán három lyuk van egymás fölött, 5, 35 és 65 cm-en, mindegyik dugóval lezárva.",
+        "drain": "Ha kihúzzák az alsó dugót, egy sugár messzire lövell a medencébe. Aztán egyre közelebb ér le a csőhöz, és a vízszint egyre lassabban süllyed; az utolsó néhány centiméter tart a legtovább. Ha mindhárom lyuk nyitva van, a középső sugár ér a legmesszebbre, a felső és az alsó pedig ugyanott ér le.",
+        "origin": "A fizikaóra klasszikus kísérlete, itt olyan magasra építve, hogy látni lehessen, ahogy a sugár rövidül."
+      },
+      "view": "A cső az állványán a medence fölött, felvágva rajzolva: a víz, a dugók és a sugarak, a medence alján egy mérőléccel",
+      "play": {
+        "title": "Dugók kihúzása",
+        "hint": "Kattintson egy dugóra a képen vagy az egyik gombra, hogy kinyisson egy lyukat, vagy újra lezárja. Az idő az első nyitott lyuktól fut.",
+        "refill": "Újratöltés",
+        "caption": "Egy {{diameter}} cm széles cső {{hole}} mm-es lyukakkal; a szaggatott jel mutatja, meddig volt töltve. Minden ugyanabban a léptékben.",
+        "plugs": "Lyukak, fentről lefelé",
+        "hole": "Lyuk {{height}} cm-en",
+        "full": "A cső {{fill}} cm-ig meg van töltve, minden lyuk le van dugaszolva.",
+        "time": "Idő",
+        "level": "Vízszint",
+        "flow": "Kifolyás",
+        "jet": "Legmesszebbre érő sugár",
+        "halved": "Félmagasságban ({{height}} cm) ennyi idő után"
+      },
+      "change": {
+        "title": "A cső átépítése",
+        "hint": "Változtassa meg a csövet, a lyukakat, a töltést és az állványt. Utána a cső újra tele van, és minden dugó a helyén; a lyukak 5, 35 és 65 cm-en maradnak. A számok csak az alsó lyukra érvényesek.",
+        "diameter": "A cső szélessége",
+        "diameter_hint": "Belső átmérő. Kétszer olyan széles cső négyszer annyi víz: négyszer olyan sokáig tart. A kiállítási tárgyé: 8 cm.",
+        "hole": "A lyukak szélessége",
+        "hole_hint": "Legfeljebb a cső szélességének negyede. Kétszer olyan széles lyuk, negyedannyi idő alatt üres. A kiállítási tárgyé: 8 mm.",
+        "fill": "Töltési magasság",
+        "fill_hint": "Milyen magasan áll a víz kezdetben a cső alja fölött. A kiállítási tárgyé: 90 cm.",
+        "discharge": "Kifolyási tényező μ",
+        "discharge_hint": "Mennyire szűkül össze a sugár közvetlenül a lyuk után: éles peremű lyuknál körülbelül 0,61, 0,9 fölött, ha a víz egy rövid csövecskén át folyik ki. A kiállítási tárgyé: 0,61.",
+        "stand": "Az állvány magassága",
+        "stand_hint": "Milyen magasan áll a cső alja a medence alja fölött. Minél magasabb, annál tovább esnek a sugarak, és annál messzebbre érnek. A kiállítási tárgyé: 20 cm.",
+        "dry": "A vízszint fölötti lyukak szárazak maradnak."
+      },
+      "figures": {
+        "drain": "Üres az alsó lyukig",
+        "half": "Félmagasság ennyi után",
+        "speed": "Az első sugár sebessége",
+        "flow": "Első kifolyás",
+        "volume": "Víz az alsó lyuk fölött",
+        "farthest": "Legnagyobb lehetséges hajítási távolság"
+      },
+      "chart": {
+        "range": "Hajítási távolság",
+        "hole": "A lyuk magassága a cső alja fölött",
+        "range_hint": "Milyen messzire ér egy sugár a teli csőből attól függően, milyen magasan van a lyuka: a legmesszebbre a vízfelszín és a medence alja közötti félúton levőből.",
+        "depth": "Víz a lyuk fölött",
+        "time": "Idő a nyitás után",
+        "time_hint": "Csak az alsó lyuk, a fent beállított összeállításra: a vízszint egyre lassabban süllyed, a hajítási távolság egyenletesen csökken, egy egyenes mentén."
+      },
+      "model": {
+        "intro": "A víz annál erősebben nyomja a lyukat, minél mélyebben van a lyuk a felszín alatt. Olyan gyorsan lövell ki, ahogy egy kő esne a felszíntől a lyukig. Közvetlenül a lyuk után a sugár összeszűkül: éles peremű lyukon csak valamivel több mint hat tizede folyik ki annak, amit a lyuk területe alapján várnánk.",
+        "torricelli": "Torricelli törvénye: a sugár sebessége a lyuknak a felszín alatti mélységéből.",
+        "flow": "Ami másodpercenként kifolyik: a lyuk területe az összeszűkült sugáréra csökkentve, szorozva a sebességével.",
+        "balance": "Ami kifolyik, az hiányzik a csőből: a felszín olyan gyorsan süllyed, amennyi vizet az alatta lévő nyitott lyukak együtt kiengednek. Elsőrendű differenciálegyenlet a vízszintre.",
+        "range": "A sugár vízszintesen hagyja el a falat, és úgy esik, mint egy vízszintesen eldobott kő: ilyen messze a csőtől ér a medence aljára."
+      },
+      "symbols": {
+        "v": "a sugár sebessége",
+        "g": "a nehézségi gyorsulás",
+        "h": "a vízszint a cső alja fölött",
+        "y": "a lyuk magassága a cső alja fölött",
+        "q": "a kifolyás",
+        "mu": "a kifolyási tényező, a sugár összeszűkülése",
+        "a": "egy lyuk területe",
+        "area": "a cső keresztmetszete",
+        "t": "az idő",
+        "yk": "a k-adik nyitott lyuk magassága; az összegzés a felszín alatti nyitott lyukakra vonatkozik",
+        "x": "milyen messze a faltól ér a sugár a medence aljára",
+        "s": "az állvány magassága",
+        "half": "az idő, amíg a lyuk fölötti mélység a felére csökken"
+      },
+      "computed": {
+        "system": "A lyukak akkor nyílnak és zárulnak, amikor Ön akarja, ezért az oldal lépésről lépésre számolja a vízszintet: 5 ms-onként a fenti egyenlet egy Runge–Kutta-lépése, az Ön böngészőjében, ugyanazokkal a képletekkel, mint az oldal számítómotorja. Ha csak egy lyuk van nyitva, pontos megoldás is van.",
+        "exact": "A lyuk fölötti vízmélység négyzetgyöke egyenletesen csökken, amíg a víz el nem éri a lyukat, a T idő után.",
+        "h0": "a vízszint a nyitáskor",
+        "T": "az idő, amíg a lyuk fölötti víz kifolyik",
+        "check": "Az oldal tesztjei ehhez a megoldáshoz mérik a lépéseket: a vége előtti utolsó másodpercig a vízszint kevesebb mint a mélység egymilliárdod részével tér el, és a cső egy lépés pontossággal ürül ki.",
+        "left_out": "Kimaradt: az a sebesség, amellyel a víz magában a csőben süllyed (itt a számítás kevesebb mint tízezred része); a sugár fékeződése a viszkozitás és a levegő miatt (éles peremű lyukakból jövő gyors sugaraknál ezreléknél kisebbnek mérték); a vízoszlop tehetetlensége, amikor egy lyuk kinyílik vagy bezárul; a felületi feszültség, amely a végén cseppekre tépi a vékony sugarat; a dugók szélessége."
+      },
+      "sweet": {
+        "root": "A trükk a négyzetgyök. A víz annál gyorsabban folyik ki, minél magasabban áll – de csak a magasság négyzetgyökével. Ahogy a felszín süllyed, a sugár lassul, és a felszín még lassabban süllyed. Ezért a víz első fele sokkal hamarabb kint van, mint a második.",
+        "numbers": "A kiállítási tárgynál, csak az alsó lyukkal: 20 s után a víz már csak félmagasan áll a lyuk fölött, üres viszont csak 68 s után. A víz felének nem az idő fele kell, hanem annak 29 %-a; az utolsó tizednek 32 %. Mindhárom lyuk nyitva a cső 57 s alatt ürül le – alig gyorsabban, mert a felső lyukak hamar szárazra kerülnek.",
+        "jet": "A sugár viszont egyenletesen rövidül: a hajítási távolsága a mélység négyzetgyökével nő, és éppen ez a gyök csökken egyenletesen. Kezdetben 4,1 m/s-mal lövell ki, percenként 7,5 litert, és 0,92 m-re ér le a csőtől; az idő felénél, 34 s után, 0,46 m-nél ér le.",
+        "half": "A lyuk fölötti mélység a hátralévő idő négyzetével csökken: a fele (1 − 1/√2) T után, az idő 29 %-a után van kint, akármilyen széles is a cső és a lyuk."
+      }
+    },
+    "checks": {
+      "cases": {
+        "vessel": {
+          "flow": {
+            "title": "Az első sugár",
+            "setting": "Az oldal csöve: 8 cm széles, 90 cm-ig töltve; az alsó, 5 cm-es lyuk nyitva, 8 mm széles, μ = 0,61.",
+            "reads": "Torricelli: a víz v = √(2gH) sebességgel hagyja el a lyukat. A lyukon μ·A_A·v folyik át, a μ összeszűküléssel, éles peremű lyuknál körülbelül 0,611.",
+            "why": "Az oldal kifolyását ellenőrzi az első pillanatban: percenként 7,512 liter a lyuk fölötti 85 cm vízből. Egy elfelejtett 2-es szorzó a gyök alatt vagy összeszűkülés nélküli lyukterület azonnal kiderülne."
+          },
+          "drain_time": {
+            "title": "Amíg a cső kiürül",
+            "setting": "Mint fent; lépésről lépésre számolva, amíg a víz az alsó lyukig ér.",
+            "reads": "Egy aljában lyukas, henger alakú edény T = (A/A_A)·√(2H/g) idő után üres.",
+            "why": "Az oldal lépéseit ellenőrzi az egész percen át: 68,25 s. 5 ms-os lépésekben számolva, ezért tízezred pontossággal.",
+            "step": "Az első forrás a lyuk teljes A_A területével számol, a második ezt az összeszűkült sugáréval, μ·A_A-val helyettesíti. H a lyuk fölötti vízmélység; a lyuk itt 5 cm-rel a cső alja fölött van."
+          },
+          "half": {
+            "title": "A félmagasság",
+            "setting": "Mint fent; amíg a lyuk fölötti mélység a felére, 42,5 cm-re csökken.",
+            "reads": "A vízszint h(t) = H·(1 − t/T)² szerint süllyed.",
+            "why": "Az oldal lényegét ellenőrzi: a félmagasságot 19,99 s után éri el, a 68,25 s (1 − 1/√2) = 29 %-a után. A lépésen belül mérve, amelyben megtörténik, egymilliárdod pontossággal.",
+            "step": "A h(t) = H·(1 − t/T)² = H/2 egyenletből 1 − t/T = 1/√2 következik. T a második forrás ideje, a harmadik összeszűkülésével."
+          },
+          "farthest": {
+            "title": "A legmesszebbre érő sugár",
+            "setting": "Az oldal csöve mindhárom dugó kihúzva. A medence aljától mérve a felszín 110 cm-en áll, a lyukak 25, 55 és 85 cm-en vannak.",
+            "reads": "Egy h magasságú lyuk egy H magasságú felszín alatt D = 2√(h(H − h)) messzire veti a sugarát; a legmesszebbre, H-ig, h = H/2-ből.",
+            "why": "Az oldal sugarait ellenőrzi, minden lyukmagasságon a legnagyobb hajítási távolságot keresve: 1,1 m a medence alja fölötti 55 cm-ről, éppen a középső lyuknál. A felső és az alsó ugyanannyival van fölötte és alatta, és mindkettő 0,92 m-re ér."
+          }
+        }
+      },
+      "symbols": {
+        "vessel_flow": "kifolyás",
+        "vessel_mu": "kifolyási tényező, A_C/A_A",
+        "vessel_hole": "a lyuk területe",
+        "vessel_speed": "a sugár sebessége a lyuknál",
+        "vessel_head": "vízmélység a lyuk fölött kezdetben",
+        "vessel_area": "a cső keresztmetszete",
+        "vessel_T": "az idő, amíg a lyuk fölötti víz kifolyik",
+        "vessel_depth": "vízmélység a lyuk fölött",
+        "vessel_D": "a sugár hajítási távolsága a medence alján",
+        "vessel_orifice": "a lyuk magassága a medence alja fölött",
+        "vessel_surface": "a felszín magassága a medence alja fölött"
+      }
+    }
+  }
+}

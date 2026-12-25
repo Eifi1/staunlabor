@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/moon";
 import { ExhibitFrame } from "./exhibit-frame";
 import { GRAVITY, MoonBuild, MoonComputed, MoonModel, MoonTrick, clamp } from "./moon-sections";
 import { CHOICES, type Choice, type Motion, WalkerView } from "./moon-views";
@@ -78,6 +79,7 @@ export function MoonPage() {
   return (
     <ExhibitFrame
       exhibit="moon"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.moon.at.harness")}</p>

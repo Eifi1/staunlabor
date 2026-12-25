@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "bungee": {
+      "at": {
+        "bridge": "Un pont au-dessus d’une rivière. Un câble de brins de caoutchouc est attaché au garde-corps et aux pieds d’un sauteur ; jusqu’à ce qu’il soit tombé de sa longueur, il pend en boucle à côté de lui.",
+        "jump": "Il se laisse tomber. D’abord en chute libre, puis le câble se tend, s’allonge, le freine et le relance vers le haut, chaque fois moins, jusqu’à ce qu’il pende immobile.",
+        "question": "Choisissez le sauteur, la longueur du câble, ses brins et la hauteur du pont, et faites-le sauter : jusqu’où descend-il, le pont suffit-il, avec quelle force le câble tire-t-il ? Et au début, tombe-t-il vraiment aussi vite qu’une pierre, pas plus ?"
+      },
+      "view_scene": "Le pont de profil avec le câble et le sauteur, à côté la vitesse et la traction du câble au fil du temps",
+      "view_fall": "L’accélération du sauteur tant que le câble est mou, selon la profondeur",
+      "view_trick": "La traction au point le plus bas selon la longueur à laquelle le câble est étiré",
+      "scene": {
+        "rope": "longueur du câble",
+        "lowest": "point le plus bas",
+        "stone": "pierre",
+        "depth": "profondeur sous le pont (m)"
+      },
+      "chart": {
+        "axis_t": "temps (s)",
+        "speed": "vitesse (m/s), vers le bas",
+        "pull": "traction (poids)"
+      },
+      "fall": {
+        "axis_y": "profondeur, part de la longueur du câble",
+        "axis_a": "accélération (g)",
+        "end": "{{g}} g au bout du câble",
+        "heavy": "câble aussi lourd que le sauteur",
+        "caption": "L’accélération du sauteur en g tant que le câble est mou, selon sa profondeur jusqu’à la longueur du câble (Heck et ses collègues, équations 7 et 10) : en trait plein ce saut, en tirets les mêmes brins coupés si longs que le câble pèse autant que le sauteur. Sans la masse du câble, ce serait partout 1 g, la chute libre d’une pierre."
+      },
+      "trick": {
+        "axis_s": "câble au point le plus bas, part de sa longueur",
+        "axis_n": "traction en poids du corps",
+        "mit": "MIT, 200 lb : {{n}}",
+        "riffi": "câble record : {{n}}",
+        "now": "ce saut : {{n}}",
+        "caption": "La traction du câble au point le plus bas, en poids du corps, selon la longueur à laquelle il est étiré : 2·(L + x)/x pour un câble sans masse propre. Avec la masse de son câble, ce saut se place un peu au-dessus. Avec eux l’exemple du MIT, 200 lb sur quatre brins, et le câble record de Wikipédia, 249,9 m étirés à 610 m."
+      },
+      "play": {
+        "title": "Sauter",
+        "hint": "Lancez le saut, au ralenti si vous voulez. Chaque modification remet le sauteur sur le pont.",
+        "jumper": "Sauteur",
+        "jumper_hint": "Sa masse. Un sauteur plus lourd descend plus bas, mais moins qu’en proportion, et sent un choc plus doux : 100 kg arrivent à 43,2 m et sentent 3,79 fois leur poids. Le repère : 75 kg.",
+        "rope": "Longueur du câble",
+        "rope_hint": "Au repos. Les mêmes brins, coupés plus longs, descendent plus bas mais tirent presque aussi fort : 10 m avec 4,15 fois le poids, 40 m avec 4,27. Le repère : 20 m.",
+        "cords": "Brins de caoutchouc",
+        "cords_hint": "Des brins selon la norme militaire américaine, chacun 800 N fois sa longueur et 0,208 kg par mètre : plus de brins, plus raide et plus lourd. Un seul brin retient 75 kg avec 2,79 fois le poids, mais seulement à 71,3 m. Le repère : 4.",
+        "height": "Hauteur du pont",
+        "height_hint": "Au-dessus de l’eau ; le câble doit être nettement plus court. Le repère : 50 m, comme dans l’exemple du MIT.",
+        "mass": "Masse du câble",
+        "mass_on": "comptée",
+        "mass_off": "négligée",
+        "caption": "À gauche le pont de profil avec la profondeur en mètres, l’eau en dessous, le câble en boucle tant qu’il est mou et droit dès qu’il tire, en tirets sa longueur et le point le plus bas ; tant que le câble est mou, une pierre tombe à côté. À droite la vitesse (positive vers le bas) et la traction du câble en poids du corps pendant les 30 premières secondes.",
+        "lowest_tile": "Point le plus bas",
+        "clear_tile": "Reste jusqu’à l’eau",
+        "pull_tile": "Plus forte traction",
+        "weights_tile": "En poids du corps",
+        "end_tile": "Au bout du câble",
+        "earlier_tile": "Plus tôt qu’une pierre",
+        "mass_tile": "Masse du câble",
+        "rebound_tile": "Premier rebond jusqu’à",
+        "hang_tile": "Pend enfin à",
+        "status": {
+          "water": "Trop long : le sauteur descendrait jusqu’à {{lowest}} m et plongerait de {{depth}} m dans l’eau. Raccourcissez le câble ou prenez plus de brins.",
+          "ready": "Prêt : {{kg}} kg sur {{cords}} brins de {{rope}} m ({{mass}} kg de câble), à {{height}} m au-dessus de l’eau.",
+          "falling": "Le câble pend encore mou, et le sauteur tombe à {{g}} g : plus vite qu’une pierre, car le câble qui tombe l’entraîne.",
+          "free": "Le câble pend encore mou. Sans sa masse, le sauteur tombe librement comme une pierre, à 1 g.",
+          "stretching": "Le câble est tendu et s’allonge : il tire avec {{n}} fois le poids.",
+          "bouncing": "Il le relance vers le haut. Le point le plus bas était à {{lowest}} m, la traction y valait {{pull}} fois le poids ; chaque rebond est plus bas.",
+          "hanging": "Il pend immobile à {{hang}} m."
+        }
+      },
+      "model": {
+        "intro": "Le modèle suit le sauteur en trois temps : il tombe tant que le câble est mou ; le câble tendu s’allonge comme un ressort qui ne fait que tirer ; et il le relance, le caoutchouc perdant chaque fois un peu d’énergie.",
+        "cords": "Le câble est tressé de n brins de sandow militaire américain (MIL-C-5651D). La constante de raideur d’un brin fois sa longueur, kL, vaut 800 à 1500 N (l’exemple du MIT prend 800 N), et il pèse 14 lb pour 100 ft. Le câble tire donc comme un ressort k et pèse m : un câble plus long des mêmes brins est plus souple et plus lourd.",
+        "cords_numbers": "Quatre brins de 20 m : k = 160 N/m, 3,2 kN étirent le câble au double de sa longueur, et il pèse 16,7 kg, μ = 0,222 pour un sauteur de 75 kg.",
+        "fall": "Tant que le câble est mou, il pend en boucle : un côté pend immobile du pont jusqu’au coude, l’autre tombe avec le sauteur, et ses maillons s’arrêtent dans le coude, qui descend à mi-vitesse. Heck, Uylings et Kędzierska (2010) calculent ainsi : le sauteur accélère plus fort que g, d’autant plus que le câble est lourd et qu’il est déjà tombé bas.",
+        "speed": "Résolu, cela donne sa vitesse à chaque profondeur. Au bout du câble, il a aussi l’énergie que le câble a perdue en tombant, m·g·L/4, et tombe avec a(L).",
+        "speed_numbers": "Pour le saut de cette page, 1,117 g au bout du câble : il y arrive après 2,002 s, 17,5 ms avant une pierre, à 20,3 m/s au lieu de 19,8. Avec un câble aussi lourd que le sauteur, c’est 1,625 g ; le bloc de bois des élèves, sur une chaîne 5,44 fois plus lourde, tombait à la fin à 7,42 g.",
+        "energy": "Une fois tendu, le câble s’allonge de x jusqu’à ce que le sauteur s’arrête. Sans air et sans pertes à la descente, toute la hauteur de chute est alors dans l’allongement du câble : celle du sauteur, L + x, et celle du câble lui-même.",
+        "energy_numbers": "Pour le saut de cette page, x = 19,3 m : le point le plus bas est à 39,3 m sous le pont, le câble étiré à 196 % de sa longueur, et il reste 10,7 m jusqu’à l’eau. Sans la masse du câble, ce serait 38,9 m. Un sauteur de 100 kg arrive à 43,2 m : un tiers plus lourd, mais seulement 1,21 fois l’allongement.",
+        "pull": "Là, le câble tire avec k·x. Divisé par M·g, il ne reste que son allongement : la dureté du choc, l’allongement seul la montre.",
+        "pull_numbers": "Ici 3,08 kN, 4,19 fois le poids du sauteur. On a mesuré moins : à la hanche de dix sauteurs, 2,7 g en moyenne, 3,0 g au plus (Fehren, Stallkamp et Nicol, 1998), sur des câbles inconnus ; le modèle ne perd rien à la descente.",
+        "hang": "À la fin, le sauteur pend là où le câble porte son poids, et les petites oscillations y durent T_p.",
+        "hang_numbers": "Ici 24,6 m sous le pont, une petite oscillation 4,30 s. Le premier rebond le relance jusqu’à 7,4 m sous le pont, bien au-dessus du bout du câble."
+      },
+      "symbols": {
+        "k": "constante de raideur du câble",
+        "n": "nombre de brins",
+        "kL": "constante de raideur d’un brin fois sa longueur",
+        "L": "longueur du câble au repos",
+        "m": "masse du câble",
+        "lambda": "masse d’un brin par mètre",
+        "a": "accélération du sauteur, vers le bas",
+        "g": "accélération de la pesanteur",
+        "mu": "masse du câble sur celle du sauteur",
+        "v": "vitesse du sauteur, vers le bas",
+        "y": "profondeur sous le pont",
+        "M": "masse du sauteur",
+        "aL": "accélération au bout du câble",
+        "x": "allongement du câble au point le plus bas",
+        "T": "traction du câble",
+        "xh": "allongement quand le sauteur pend immobile",
+        "Tp": "période d’une petite oscillation",
+        "ydot": "vitesse et accélération, vers le bas",
+        "tL": "instant où le câble est tendu pour la première fois",
+        "c": "amortissement du câble quand il se raccourcit",
+        "zeta": "taux d’amortissement, supposé 0,1"
+      },
+      "computed": {
+        "system": "Tout le modèle est une équation du second ordre pour la profondeur y : jusqu’à ce que le câble soit tendu pour la première fois, l’équation de Heck et de ses collègues ; ensuite le câble tire tant qu’il est plus long que L, et sinon le sauteur tombe librement.",
+        "equation": "Le caoutchouc rend moins qu’il n’a reçu : en se raccourcissant, le câble tire de c·|v| moins fort, avec ζ = 0,1 (supposé), et pleinement en s’allongeant. Ainsi la première chute ne perd rien, et chaque rebond est plus bas.",
+        "solved": "Elle est résolue par la méthode de Runge-Kutta par pas de 1 ms. L’instant où le câble se tend pour la première fois et chaque point de rebroussement sont trouvés dans leur pas en le coupant en deux ; là, l’accélération saute. Le navigateur calcule les mêmes pas.",
+        "left_out": "Négligés : la résistance de l’air, qui freine déjà sensiblement à 20 m/s ; la masse du câble une fois droit, et sa boucle après la première chute ; la vraie courbe du caoutchouc, qui n’est pas droite et dépend de la vitesse et de la température ; l’élan du saut, la taille du sauteur, son balancement et le harnais."
+      },
+      "sweet": {
+        "trick": "Avec quelle force le câble tire en bas, son allongement seul le dit. La hauteur de chute, L + x, est dans l’allongement, ½·k·x², et la traction en découle : k·x = 2·M·g·(L + x)/x. Étiré au double de sa longueur, un câble tire avec 4 fois le poids ; au triple, avec 3 fois. Les mêmes brins, coupés plus longs, s’allongent dans la même proportion : ils descendent plus bas mais ne donnent pas un choc plus dur. Seuls plus de brins ou un sauteur plus léger le durcissent.",
+        "numbers": "L’exemple du MIT, 200 lb sur quatre brins de 20 m : 41,48 m de profondeur, 207 % de la longueur, 3436 N, 3,86 fois le poids. Le câble record de Wikipédia, 249,9 m étirés à 610 m, à 244 % : 3,39 fois, si l’on néglige sa masse."
+      }
+    },
+    "checks": {
+      "cases": {
+        "bungee": {
+          "mit": {
+            "title": "200 lb sur quatre brins : 41,48 m",
+            "setting": "Un sauteur de 200 lb (90,7 kg) sur quatre brins de 20 m, kL ensemble 3200 N, la masse du câble négligée ; le pont à 50 m.",
+            "reads": "L’exemple du MIT : les sandows selon la norme militaire américaine ont un kL d’environ 800 à 1500 N, les sauteurs en tressent trois à cinq ensemble, et il faut s’attendre à ce que le câble s’étire à environ 210 % de sa longueur ; sans résistance de l’air, sans pertes ni masse du câble. TU Delft : tendu, ½·k·(r − l)² s’ajoute à l’énergie potentielle ; mou, le câble ne porte rien.",
+            "why": "Vérifie le point le plus bas que trouve la simulation de la page, Runge-Kutta par pas de 1 ms, contre l’énergie à la main : x = 21,48 m, 41,48 m sous le pont, 207 % de la longueur, 8,5 m au-dessus de l’eau."
+          },
+          "same": {
+            "title": "150 lb sur trois brins : aussi bas",
+            "setting": "Un sauteur de 150 lb (68,0 kg) sur trois brins de 20 m, sinon comme dans l’exemple du MIT.",
+            "reads": "L’exemple du MIT demande si la forme de la solution montre que 150 lb sur trois brins et 250 lb sur cinq descendent aussi bas que 200 lb sur quatre.",
+            "why": "Vérifie la simulation de la page pour 150 lb sur trois brins contre le point le plus bas de 200 lb sur quatre, à la main : chaque brin porte 50 lb, kL/(m·g) est le même, donc aussi l’allongement, 41,48 m."
+          },
+          "pull": {
+            "title": "La plus forte traction : 3436 N",
+            "setting": "Comme dans l’exemple du MIT : 200 lb sur quatre brins de 20 m, la masse du câble négligée.",
+            "reads": "L’exemple du MIT, partie B : quelle est la force maximale sur la personne de 200 lb attachée à quatre brins ? TU Delft : le câble est un ressort de constante k qui ne travaille qu’en traction. Mesuré sur dix sauteurs : 2,7 g en moyenne, 3,0 g au plus (Fehren et ses collègues).",
+            "why": "Vérifie la traction du câble que trouve la simulation de la page au point le plus bas contre (kL/L)·x à la main : 160 N/m · 21,48 m = 3436 N, 3,86 fois le poids. La force nette que sent la personne est plus petite de son poids ; les mesures sont en dessous, car le modèle ne perd rien à la descente."
+          },
+          "heavy": {
+            "title": "Un câble aussi lourd que le sauteur : 1,625 g",
+            "setting": "Un sauteur de 50 kg sur quatre brins de 60 m qui pèsent ensemble 50,0 kg, masse comptée ; le pont à 220 m.",
+            "reads": "Heck et ses collègues : l’accélération à l’instant où le bloc est tombé de la longueur de l’élastique vaut a = g·(1 + μ·(4 + μ)/8), μ le rapport des masses de l’élastique et du bloc. Un sandow militaire pèse 14 lb pour 100 ft.",
+            "why": "Vérifie l’accélération que trouve la simulation de la page à l’instant où le câble se tend contre l’équation 1 à la main : μ = 1,00005, 1 + 5/8 = 1,625 g."
+          },
+          "earlier": {
+            "title": "Au bout du câble après 2,0021 s, 17,5 ms avant une pierre",
+            "setting": "Le saut de la page : 75 kg sur quatre brins de 20 m, 16,7 kg de câble.",
+            "reads": "Heck et ses collègues : l’équation 10 donne v² selon la profondeur y. Pour la durée de la chute, ils ne donnent que ses limites : √(2L/g) sans la masse du câble, 0,847·√(2L/g) pour la chaîne seule.",
+            "why": "Vérifie le temps après lequel la simulation de la page trouve le câble tendu contre l’équation 10 intégrée à la main (méthode du point milieu, 20 000 pas) : 2,0021 s, 17,5 ms avant les 2,0196 s d’une pierre.",
+            "step": "Aucune source ne donne ce temps lui-même. Avec v tiré de l’équation 10, dt = dy/v ; après y = L·u², dy = 2L·u·du, l’intégrande est lisse."
+          }
+        }
+      },
+      "symbols": {
+        "bungee_x": "allongement au point le plus bas",
+        "bungee_kL": "constante de raideur fois longueur au repos",
+        "bungee_L": "longueur du câble au repos",
+        "bungee_m": "masse du sauteur",
+        "bungee_T": "traction du câble",
+        "bungee_aL": "accélération au bout du câble",
+        "bungee_mu": "masse du câble sur celle du sauteur",
+        "bungee_n": "nombre de brins",
+        "bungee_lambda": "masse d’un brin par mètre",
+        "bungee_M": "masse du sauteur",
+        "bungee_tL": "temps jusqu’au bout du câble",
+        "bungee_y": "profondeur sous le pont",
+        "bungee_v": "vitesse du sauteur"
+      }
+    }
+  }
+}

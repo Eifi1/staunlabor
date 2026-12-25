@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "forceplate": {
+      "at": {
+        "scale": "Súbase a una báscula de aguja y flexione rápido las rodillas. Primero la aguja baja, aunque usted no pesa menos. Solo al frenar abajo salta muy por encima de su peso.",
+        "you": "Aquí una figura salta sobre una báscula que sigue cada instante. Usted decide cuánto flexiona las rodillas, con qué fuerza empuja y con qué suavidad aterriza."
+      },
+      "view_scene": "Una figura salta sobre una báscula; al lado, la esfera con la aguja y el peso como marca",
+      "view_chart": "La lectura de la báscula a lo largo del tiempo, desde estar de pie, por el salto, hasta estar de nuevo de pie",
+      "view_trick": "Tres barras: el despegue da impulso, el vuelo quita el doble, el aterrizaje lo compensa",
+      "scene": {
+        "standing": "de pie",
+        "weight": "peso {{kg}} kg"
+      },
+      "chart": {
+        "reading": "lectura, en múltiplos del peso",
+        "weight": "peso",
+        "time": "tiempo en s",
+        "caption": "1 dejarse caer, 2 contener la caída (solo se frena por encima de la línea del peso), 3 empujar, 4 volar, 5 aterrizar, 6 levantarse. Las áreas por debajo y por encima de la línea del peso son en total iguales. Si un tramo es demasiado corto, falta su número."
+      },
+      "bars": {
+        "push": "despegue",
+        "flight": "vuelo",
+        "landing": "aterrizaje"
+      },
+      "play": {
+        "title": "Salte",
+        "hint": "Haga saltar a la figura y observe la aguja justo antes del despegue. Con el control «Instante» puede detener cualquier momento.",
+        "caption": "Las alturas, los tiempos y la lectura están calculados, las alturas a escala. El punto es el centro de masas. La flexión de los miembros solo está dibujada.",
+        "moment": "Instante",
+        "moment_hint": "Segundos desde que la figura empieza a dejarse caer.",
+        "depth": "Profundidad de la flexión",
+        "depth_hint": "Cuánto baja el centro de masas antes del despegue.",
+        "most": "Lectura máxima al empujar",
+        "most_hint": "En múltiplos del peso. El modelo no comprueba si las piernas pueden con ello.",
+        "least": "Lectura mínima antes",
+        "least_hint": "En múltiplos del peso. Cuanto menor, más rápido se deja caer la figura.",
+        "give": "Profundidad del aterrizaje",
+        "give_hint": "Cuánto baja el centro de masas al aterrizar por debajo de su altura de pie.",
+        "lower": "Más bajo al tocar el suelo",
+        "lower_hint": "Cuánto más bajo que al despegar está el centro de masas cuando los pies vuelven a tocar la báscula.",
+        "mass": "Masa",
+        "mass_hint": "Cambia los kilogramos de la báscula, no la altura del salto.",
+        "height": "Altura del salto",
+        "height_note": "desde el despegue",
+        "clock": "Altura según el tiempo de vuelo",
+        "clock_note": "como calcula un cronómetro",
+        "flight": "Tiempo de vuelo",
+        "takeoff": "Velocidad al despegar",
+        "contact": "De estar de pie al despegue",
+        "peak": "Lectura máxima al aterrizar",
+        "mean": "Lectura media",
+        "mean_note": "de estar de pie a estar de pie",
+        "status": {
+          "before": "La figura está quieta y la báscula marca su peso: {{kg}} kg. Inicie el salto.",
+          "sinking": "Menos que el peso, hasta {{least}} kg: la figura se deja caer y baja cada vez más rápido.",
+          "braking": "Más que el peso: las piernas frenan la bajada.",
+          "pushing": "Más que el peso, al principio {{most}} kg: las piernas impulsan la figura hacia arriba.",
+          "last": "Justo antes de despegar, otra vez menos que el peso: la figura aún sube, pero ya pierde velocidad.",
+          "flight": "En el aire la báscula no marca nada. El vuelo dura {{flight}} s y sube {{height}} cm.",
+          "landing": "El aterrizaje: hasta {{landing}} kg mientras las piernas amortiguan la caída.",
+          "rise": "La figura se levanta: la báscula marca primero algo más y luego algo menos que el peso.",
+          "after": "De nuevo {{kg}} kg. De media en todo el salto, la báscula marcó también {{mean}} kg."
+        }
+      },
+      "sweet": {
+        "answer": "¿Qué marca entonces la báscula? Al tomar impulso, menos que el peso: quien se deja caer aprieta menos el suelo. En la figura del principio son por un momento solo 18 en vez de 70 kg. Luego frena y empuja, y la báscula marca hasta 196 kg. En el aire no marca nada; al aterrizar, hasta 213 kg en este modelo.",
+        "trick": "El truco: lo que la báscula marca de menos en un momento, lo marca de más en otro. Antes y después del salto la figura está quieta, así que ambas cosas deben anularse. Solo en el vuelo faltan 378,8 N·s, fuerza por tiempo. El despegue y el aterrizaje aportan 189,4 N·s cada uno.",
+        "caption": "El impulso de la figura del principio, paso a paso: lo que dan el despegue y el aterrizaje lo quita el vuelo.",
+        "mean": "Por eso la lectura media de todo el salto es exactamente el peso. No depende del modelo: vale para todo salto que empieza y termina de pie y en reposo, si la báscula es lo bastante rápida.",
+        "dip": "¿Por qué bajar tanto? Porque cuenta el recorrido en el que empujan las piernas. Si la figura baja solo la mitad, 13 en vez de 26 cm, en este modelo sube con la misma fuerza 23 en vez de 37 cm. ¿Y por qué tomar impulso en vez de partir quieto, en cuclillas? Quien frena la bajada ya empuja con fuerza en el punto más bajo; en cuclillas, la fuerza tiene que crecer primero. Según Linthorne, esa es una ventaja; la causa exacta se discute."
+      },
+      "model": {
+        "intro": "El modelo sigue la curva que el científico del deporte Nicholas Linthorne registró con una plataforma de fuerza. Es una báscula en el suelo, que aquí medía mil veces por segundo. Todo ocurre en vertical, y cada altura es la del centro de masas.",
+        "reading": "Una báscula no mide el peso, sino con qué fuerza se la aprieta. Si el cuerpo se acelera hacia abajo, a es negativa y la lectura M es menor que la masa. Si se acelera hacia arriba, es mayor. En el aire a = −g, y no marca nada.",
+        "area": "Fuerza por tiempo es impulso. El área que la curva ha reunido por encima del peso hasta un instante, menos el área por debajo, es la masa por la velocidad del cuerpo en ese instante.",
+        "area_numbers": "En la figura del principio quedan 189 N·s al despegar, es decir, 2,71 m/s con 70 kg. En los últimos 0,02 s antes, la báscula ya marca otra vez menos que el peso. Por eso la figura es más rápida justo antes de despegar, no en el momento de despegar.",
+        "push": "Desde el punto más bajo las piernas empujan primero con p veces el peso; luego la fuerza cae hasta cero al despegar. El recorrido está fijado: la profundidad de la flexión y otros 9 cm hasta ponerse de puntillas. Del recorrido y la fuerza salen la duración y la velocidad. La quinta potencia es elección nuestra, para que la fuerza caiga tan tarde y tan bruscamente como en Linthorne.",
+        "push_numbers": "Así que se sube más con más fuerza o más recorrido. Con un máximo de 2,2 en vez de 2,8 veces el peso son 22 en vez de 37 cm. Lo rápido que la figura se deja caer antes solo cambia la duración en este modelo, porque la fuerza la fija usted. Al saltador de Linthorne una flexión rápida le ayudaba: abajo las piernas empujaban con más fuerza.",
+        "flight": "De la velocidad al despegar sale la altura. También se puede medir solo el tiempo en el aire, como hacen las alfombras con interruptor de contacto. Es exacto si el cuerpo aterriza tan estirado como despegó.",
+        "measured": "Casi siempre las rodillas ya están algo flexionadas al aterrizar. Si el centro de masas está entonces 4 cm más bajo, el reloj da 39,3 en vez de 37,3 cm. Linthorne indica de 0,5 a 2 cm como error habitual. Su saltador subió 37,5 cm tomando impulso, y 3,8 cm menos desde cuclillas sin tomarlo.",
+        "to_weightless": "Una báscula que no marca nada, sin que nadie salte:",
+        "to_moon": "Hasta dónde llega un salto en la Luna:",
+        "to_muscle": "Por qué un músculo no tira a la vez rápido y con fuerza:"
+      },
+      "computed": {
+        "closed": "La curva consta de seis tramos, cuya velocidad y altura se expresan con fórmulas cerradas. Usted elige la lectura mínima, la máxima y la profundidad; los tiempos resultan de que la figura está quieta en el punto más bajo. Una prueba integra la lectura dos veces en pasos pequeños, como hizo Linthorne con sus medidas, y llega al mismo movimiento.",
+        "dip": "Al dejarse caer, la lectura baja en media onda de coseno desde el peso hasta el valor mínimo; después sube en otra hasta el máximo. El frenado empieza cuando supera el peso.",
+        "landing": "El aterrizaje es una suposición nuestra: un arco cuya altura y duración hacen que la figura quede quieta a la profundidad fijada. Después se levanta en un segundo.",
+        "left_out": "No están en el modelo: el golpe seco del primer instante de un aterrizaje real, el balanceo de los brazos, el movimiento lateral, el aire, la lentitud de una báscula de baño ni si las piernas pueden empujar tan fuerte desde esa profundidad. Las curvas reales son menos lisas y cambian de una persona a otra."
+      },
+      "symbols": {
+        "F": "fuerza entre los pies y la báscula",
+        "m": "masa de la figura",
+        "g": "aceleración de la gravedad",
+        "a": "aceleración del centro de masas, positiva hacia arriba",
+        "M": "lectura de la báscula",
+        "t": "tiempo; en la fórmula del empuje, desde el punto más bajo",
+        "v": "velocidad del centro de masas; en la fórmula de la altura, la del despegue",
+        "p": "lectura máxima dividida por el peso",
+        "T": "duración del empuje",
+        "D": "profundidad de la flexión",
+        "H": "altura sobre la posición de pie al despegar, 0,09 m",
+        "h": "altura del salto desde el despegue",
+        "hU": "altura que da un reloj",
+        "tF": "tiempo de vuelo",
+        "l": "lectura mínima dividida por el peso",
+        "s": "tiempo dentro del tramo dividido por su duración, de 0 a 1",
+        "q": "altura del arco del aterrizaje",
+        "Tg": "duración de todo el salto, de estar de pie a estar de pie"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "forceplate_J": "impulso al despegar",
+        "forceplate_m": "masa de la figura",
+        "forceplate_v": "velocidad al despegar",
+        "forceplate_vt": "velocidad del centro de masas al empujar",
+        "forceplate_g": "aceleración de la gravedad",
+        "forceplate_t": "tiempo de vuelo",
+        "forceplate_down": "tiempo hasta el punto más bajo",
+        "forceplate_T1": "duración de la caída",
+        "forceplate_T2": "duración de la contención, hasta el punto más bajo",
+        "forceplate_T3": "duración del empuje",
+        "forceplate_dh": "error del reloj",
+        "forceplate_h": "altura del salto",
+        "forceplate_F": "fuerza entre los pies y la báscula",
+        "forceplate_mean": "lectura media",
+        "forceplate_whole": "duración de todo el salto"
+      },
+      "cases": {
+        "forceplate": {
+          "impulse": {
+            "setting": "La figura del principio: 70 kg, 26 cm de profundidad, como máximo 2,8 veces el peso.",
+            "title": "El despegue da 188 N·s",
+            "reads": "El impulso al despegar.",
+            "why": "Compara con el salto que midió Linthorne. La profundidad, la fuerza y la forma de la curva se eligieron según su figura; se comprueba que de ellas sale también su impulso."
+          },
+          "airborne": {
+            "setting": "La figura del principio: 70 kg, 26 cm de profundidad, como máximo 2,8 veces el peso.",
+            "title": "0,553 s en el aire",
+            "reads": "El tiempo desde el despegue hasta tocar la báscula.",
+            "why": "Compara con el tiempo de vuelo medido en el mismo salto."
+          },
+          "down": {
+            "setting": "La figura del principio: 70 kg, 26 cm de profundidad, como máximo 2,8 veces el peso.",
+            "title": "0,45 s hasta el punto más bajo",
+            "reads": "El tiempo desde que la figura cede hasta que queda quieta abajo.",
+            "why": "Comprueba los tiempos que el modelo halla por sí mismo. El valor de comparación está leído en una curva impresa, con unos 0,01 s de precisión."
+          },
+          "mean": {
+            "setting": "La figura del principio: 70 kg, 26 cm de profundidad, como máximo 2,8 veces el peso.",
+            "title": "De media, el peso: 70 kg",
+            "reads": "La lectura media desde estar de pie hasta estar de nuevo de pie.",
+            "why": "Comprueba la respuesta de la página: las áreas bajo los seis tramos de la curva deben sumar el peso por la duración.",
+            "step": "Antes y después la figura está quieta y su impulso es cero en ambos casos. Por tanto, la integral de la fuerza menos el peso es cero."
+          },
+          "clock": {
+            "title": "Aterrizar 4 cm más bajo: 2 cm de más",
+            "setting": "Al tocar la báscula, el centro de masas está 4 cm más bajo que al despegar.",
+            "reads": "La altura según el tiempo de vuelo menos la altura del salto.",
+            "why": "Comprueba el error que la fuente da para 1 a 4 cm: de 0,5 a 2 cm."
+          },
+          "work": {
+            "title": "La altura a partir del trabajo: 24,6 cm",
+            "setting": "20 cm de profundidad, como máximo 2,5 veces el peso.",
+            "reads": "La altura del salto.",
+            "why": "Comprueba la altura por otro camino: con fuerza por distancia en vez de fuerza por tiempo.",
+            "step": "La fuerza menos el peso, por la velocidad, se suma numéricamente a lo largo del empuje de 29 cm. Ese trabajo dividido por el peso es la altura."
+          }
+        }
+      }
+    }
+  }
+}

@@ -10,6 +10,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/regression";
 import { ExhibitFrame } from "./exhibit-frame";
 import { startsRunning, useRunning } from "./play";
 import { IconAction, RestartButton } from "./play-controls";
@@ -71,6 +72,7 @@ export function RegressionPage() {
   return (
     <ExhibitFrame
       exhibit="regression"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.regression.at.test")}</p>

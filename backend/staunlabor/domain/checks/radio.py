@@ -7,7 +7,7 @@ swings under the neighbour 9 kHz on, and how much of a station's 4.5 kHz a sharp
 circuit leaves.
 
 There is no time loop: the page draws the browser port (``simulate/radio.ts``),
-held to this engine by ``engine-cases.json``; what is measured here is the
+held to this engine by ``simulate/cases``; what is measured here is the
 engine's :func:`figures`, the numbers the page shows. The expected values are
 the sources' formulas worked by hand, the derived ones with the circuit's
 admittance and not the engine's closed form.

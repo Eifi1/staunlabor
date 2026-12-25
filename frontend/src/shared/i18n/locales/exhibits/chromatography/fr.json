@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "chromatography": {
+      "at": {
+        "stroke": "Sur une bande de papier se trouve un trait de feutre noir. La bande a le pied dans l’eau, le trait est juste au-dessus. L’eau monte dans le papier, atteint le trait et emporte sa couleur. En route, le noir devient bleu, rouge et jaune.",
+        "pens": "Vous avez le choix entre quatre feutres, dont deux noirs. Sur le papier, ils se ressemblent, mais leur mélange diffère. L’eau montre duquel il s’agissait. Les mélanges sont inventés ; les vrais feutres en ont d’autres. Cela ne marche qu’avec une encre soluble dans l’eau : le trait d’un feutre indélébile reste où il est.",
+        "tsvet": "Vers 1900, le botaniste Mikhaïl Tswett sépara ainsi les colorants des feuilles, dans du carbonate de calcium et non sur du papier. En 1906, il nomma par écrit cette méthode chromatographie, écriture des couleurs. Au laboratoire, d’autres formes ont aujourd’hui presque partout remplacé le papier, comme les couches minces sur plaque."
+      },
+      "view_strip": "Une bande de papier dans un verre d’eau avec les colorants du feutre ; à côté, à la même hauteur, les molécules de chaque colorant sous leur courbe en cloche",
+      "view_trick": "Graphique selon le trajet de l’eau : la distance de deux taches est une droite, leur largeur une courbe de plus en plus plate",
+      "dyes": {
+        "blue": "Bleu",
+        "red": "Rouge",
+        "yellow": "Jaune",
+        "turquoise": "Turquoise",
+        "violet": "Violet",
+        "orange": "Orange"
+      },
+      "scene": {
+        "water": "eau",
+        "rf": "Rf {{rf}}",
+        "scale": "mm"
+      },
+      "chart": {
+        "gap": "distance",
+        "width": "largeur",
+        "apart": "séparés",
+        "way": "trajet de l’eau au-delà du trait, mm",
+        "caption": "Le bleu et le rouge du feutre noir : la distance des deux taches et leur largeur moyenne. Sur la zone grise, la distance vaut au moins une fois et demie la largeur."
+      },
+      "play": {
+        "title": "Un trait dans l’eau qui monte",
+        "hint": "Laissez monter l’eau. Deux minutes passent à chaque seconde. Comparez ensuite les deux feutres noirs.",
+        "draw": "Nouveau tirage",
+        "to_apart": "Jusqu’à séparation",
+        "pen": "Feutre",
+        "pens": {
+          "black": "noir",
+          "other": "noir, un autre",
+          "green": "vert",
+          "red": "rouge"
+        },
+        "time": "Temps dans l’eau",
+        "time_hint": "L’eau ralentit sans cesse : pour une hauteur double, il lui faut quatre fois plus de temps.",
+        "hold": "Accroche au papier",
+        "hold_hint": "Un autre papier ou un autre liquide. À 2, chaque colorant adhère deux fois plus longtemps qu’à l’ordinaire ici, à 0,5 deux fois moins.",
+        "stroke": "Largeur du trait",
+        "stroke_hint": "Dès le départ, chaque tache est aussi large que le trait.",
+        "step": "Trajet par tirage",
+        "step_hint": "Après chaque morceau de trajet de cette longueur, le hasard décide à nouveau si une molécule avance avec l’eau. Le demi-millimètre est supposé. Plus le morceau est court, plus les taches sont étroites.",
+        "caption": "À gauche, la bande dans son verre. À droite, à la même hauteur, les colorants un par un : les points sont des molécules tirées au sort, la courbe est le calcul. L’échelle part du trait. Rf est la part du trajet de l’eau qu’un colorant parcourt.",
+        "way_tile": "Eau au-delà du trait",
+        "dye_tile": "{{dye}}, trajet",
+        "rf_note": "Rf {{rf}}",
+        "gap_tile": "Distance des deux plus proches",
+        "width_tile": "Leur largeur moyenne",
+        "resolution_tile": "Résolution Rs",
+        "apart_tile": "Tous séparés après",
+        "status": {
+          "start": "Le trait est encore sec. Laissez monter l’eau.",
+          "below": "L’eau est à {{front}} mm de haut et n’a pas encore atteint le trait.",
+          "single": "L’eau a dépassé le trait de {{way}} mm. Ce feutre ne contient qu’un colorant : sa tache a {{width}} mm de large et reste une seule tache.",
+          "together": "L’eau a dépassé le trait de {{way}} mm. Les deux colorants les plus proches se mêlent encore : {{gap}} mm de distance, {{width}} mm de largeur, {{percent}} % de chacun du mauvais côté.",
+          "apart": "L’eau a dépassé le trait de {{way}} mm et tous les colorants sont séparés. Les deux plus proches sont à {{gap}} mm l’un de l’autre, pour {{width}} mm de largeur.",
+          "never": "Avec ces réglages, ils ne se séparent pas pendant les 40 minutes de cette bande."
+        }
+      },
+      "model": {
+        "intro": "Le papier est fait de fibres séparées par de fins interstices, et c’est là que l’eau monte. Une molécule de colorant est tour à tour dans l’eau et sur le papier. Dans l’eau, elle avance avec elle, sur le papier, elle reste sur place. Le temps pendant lequel elle adhère diffère d’un colorant à l’autre.",
+        "front": "L’eau monte comme la racine carrée du temps (loi de Lucas et Washburn). Pour une hauteur double, il lui faut quatre fois plus de temps.",
+        "front_numbers": "Pour un papier de chromatographie courant, on indique 130 mm en 30 minutes. L’eau en parcourt les 65 premiers en 7,5 minutes déjà. Le trait est à 15 mm au-dessus de l’eau, qui l’atteint après 24 secondes.",
+        "rf": "k compare le temps passé sur le papier au temps passé dans l’eau. On en tire Rf, la part du temps passée dans l’eau. Le milieu d’une tache va Rf fois aussi loin que l’eau.",
+        "rf_numbers": "Le bleu de cette page a un Rf de 0,70, le rouge de 0,50 et le jaune de 0,30. Quand l’eau a dépassé le trait de 100 mm, les couleurs sont donc à 70, 50 et 30 mm. Ces valeurs sont inventées : nous n’avons pas trouvé de tableau pour de vrais colorants de feutre sur papier dans l’eau. Les vraies valeurs dépendent aussi du papier, du liquide et de la température.",
+        "walk": "Toutes les molécules d’un colorant ne vont pas aussi loin. La page découpe le trajet en morceaux d’un demi-millimètre. À chaque morceau, le hasard décide pour chaque molécule : avec la probabilité Rf elle avance avec l’eau, sinon elle reste sur place. Martin et Synge, eux aussi, découpaient pour leur théorie le trajet en morceaux, dans lesquels la substance se partage entre les deux côtés. Le demi-millimètre est supposé ici, et la largeur des taches en dépend.",
+        "width": "La largeur d’une tache, comptée comme quatre écarts types : 95 % des molécules s’y trouvent. Sous la racine figurent la largeur du trait et ce que le hasard y ajoute.",
+        "width_numbers": "Quand l’eau a dépassé le trait de 100 mm, cela fait 200 tirages. Le bleu a alors 13,1 mm de large et le rouge 14,3 mm. Après un quart de ce trajet, c’étaient 6,8 et 7,3 mm, déjà un peu plus de la moitié.",
+        "resolution": "La résolution Rs compare la distance de deux taches à leur largeur moyenne. À partir de 1,5, cette page les dit séparées : 0,13 % de chaque colorant se trouve alors encore du côté de l’autre.",
+        "resolution_numbers": "Avec ces hypothèses, le feutre noir est séparé après 26 minutes, quand l’eau a dépassé le trait de 105 mm. Le feutre vert met 3 minutes, car ses deux colorants adhèrent très différemment."
+      },
+      "computed": {
+        "system": "Les taches découlent directement des formules, sans petits pas de temps. Les points à côté sont tirés au sort, 150 molécules par colorant. Chacune a son propre tirage pour chaque morceau de trajet. Elles devraient remplir la courbe de la formule.",
+        "lot": "La position d’une molécule : sa place dans le trait, plus tous les morceaux où le hasard l’a laissée avancer.",
+        "tail": "La part d’une courbe en cloche située au-delà de la limite. La limite est là où les deux taches sont à un même nombre d’écarts types, à savoir 2 Rs.",
+        "cling": "Pourquoi un colorant dans l’eau adhère-t-il au papier ? Cette page n’y répond pas. Le site Chemguide écrit n’avoir trouvé aucune explication simple pour l’eau. Ici, on dit seulement avec quelle force il adhère.",
+        "left_out": "Dans le modèle, chaque morceau de trajet compte autant. En réalité, l’eau ralentit en montant et les morceaux ne sont pas tous pareils. Sont aussi laissés de côté la pesanteur, l’évaporation, la couleur qui s’étale sur les côtés et les traînées que les vraies taches laissent souvent derrière elles."
+      },
+      "sweet": {
+        "trick": "Pourquoi l’eau sépare-t-elle les couleurs au lieu de seulement les étaler ? La distance de deux taches croît comme le trajet, leur largeur seulement comme sa racine carrée. Que le bleu avance plus souvent que le rouge compte à chaque morceau. La chance et la malchance d’une molécule se compensent en partie sur beaucoup de tirages.",
+        "numbers": "Après 25 mm de trajet de l’eau, le bleu et le rouge sont à 5 mm l’un de l’autre et larges de 7,1 mm : ils se mêlent. Après 100 mm, ils sont à 20 mm pour 13,7 mm de largeur. Un trajet plus long sépare donc mieux, bien que les taches s’élargissent.",
+        "hold": "Trop fort est ici aussi mauvais que trop faible. Si tout adhère quatre fois plus longtemps, ou quatre fois moins, les trois colorants du feutre noir ne sont toujours pas séparés après 40 minutes dans le modèle.",
+        "black": "Et de quoi est faite l’encre noire ? Elle peut être un mélange de colorants de couleur. Chacun absorbe une partie de la lumière, et là où tous se superposent, il n’en reste presque rien. Lesquels, cela change d’un feutre à l’autre."
+      },
+      "symbols": {
+        "h": "hauteur de l’eau dans le papier",
+        "t": "temps dans l’eau",
+        "Rf": "part du temps qu’un colorant passe dans l’eau",
+        "k": "temps sur le papier divisé par le temps dans l’eau",
+        "x": "trajet du milieu d’une tache",
+        "l": "trajet de l’eau au-delà du trait",
+        "w": "largeur d’une tache",
+        "s": "largeur du trait, 2",
+        "delta": "trajet par tirage, 0,5",
+        "Rs": "résolution de deux taches",
+        "xs": "trajets des deux taches",
+        "ws": "largeurs des deux taches",
+        "y": "position d’une molécule au-dessus du milieu du trait",
+        "y0": "sa place dans le trait au départ",
+        "n": "nombre de tirages jusqu’ici",
+        "z": "1 si elle avance au tirage i, sinon 0",
+        "q": "part de chaque colorant du mauvais côté",
+        "u": "distance au milieu en écarts types"
+      }
+    },
+    "checks": {
+      "cases": {
+        "chromatography": {
+          "water": {
+            "title": "Après 7,5 minutes : 65 mm",
+            "setting": "Feutre noir, 7,5 minutes.",
+            "reads": "Espinosa et al. : dans le papier, l’eau monte de 130 mm en 30 minutes. Kalish et al. : le trajet de l’eau est proportionnel à la racine carrée du temps.",
+            "why": "Vérifie la montée de l’eau : un quart du temps, la moitié de la hauteur. Exact aux arrondis près."
+          },
+          "held": {
+            "title": "Trois fois plus longtemps sur le papier : 25 mm",
+            "setting": "Feutre rouge, accroche au papier 3, l’eau 100 mm au-delà du trait.",
+            "reads": "Wikipedia : de k, le temps sur le papier rapporté au temps dans l’eau, on tire R = 1/(1 + k). Rf est le trajet de la substance divisé par celui de l’eau.",
+            "why": "Vérifie jusqu’où va une tache. Avec k = 3, le colorant est dans l’eau un quart du temps. Exact aux arrondis près."
+          },
+          "tosses": {
+            "title": "Cent lancers de pièce : 10 mm de large",
+            "setting": "Feutre rouge, trait sans largeur, 0,5 mm par tirage, l’eau 50 mm au-delà du trait.",
+            "reads": "LibreTexts : les particules restent ou avancent, et la bande devient une courbe en cloche ; sa largeur vaut quatre écarts types. Wikipedia : la variance de n tirages de probabilité p est n p (1 − p).",
+            "why": "Vérifie les molécules tirées au sort par la formule, 20 séries de 150. Leur largeur fluctue d’environ 1,3 % ; 4 % sont admis.",
+            "step": "50 mm font 100 tirages. Le rouge avance avec la probabilité ½, comme à pile ou face. L’écart type est √(100 · ½ · ½) = 5 morceaux, soit 2,5 mm, et la largeur vaut quatre fois plus."
+          },
+          "neighbours": {
+            "title": "Le bleu à côté du rouge : résolution 1,48",
+            "setting": "Feutre noir, trait sans largeur, 0,5 mm par tirage, l’eau 100 mm au-delà du trait.",
+            "reads": "LibreTexts : la résolution est le double de la distance divisé par la somme des deux largeurs.",
+            "why": "Vérifie à quel point deux taches sont séparées : 20 mm de distance pour des largeurs de 12,96 et 14,14 mm. Exact aux arrondis près."
+          },
+          "four_times": {
+            "title": "Quatre fois plus loin : deux fois mieux séparés",
+            "setting": "Feutre vert, trait sans largeur, 0,5 mm par tirage, l’eau 120 mm au-delà du trait.",
+            "reads": "LibreTexts : la résolution croît comme la racine carrée du nombre de plateaux, et le nombre de plateaux comme la longueur.",
+            "why": "Vérifie l’astuce de la page : à 30 mm, la résolution vaut 1,69 à la main, à 120 mm le double. Exact aux arrondis près."
+          },
+          "overlap": {
+            "title": "Résolution 1,5 : 0,13 % du mauvais côté",
+            "setting": "Feutre vert, trait large de 0,8 mm, 0,5 mm par tirage, l’eau 24 mm au-delà du trait.",
+            "reads": "LibreTexts : pour deux taches égales et une résolution de 1,50, seuls 0,13 % se recouvrent.",
+            "why": "Vérifie à partir de quand les colorants sont dits séparés ici. La source donne deux chiffres, le calcul 0,135 % ; 5 % sont admis."
+          }
+        }
+      },
+      "symbols": {
+        "chromatography_h": "hauteur de l’eau",
+        "chromatography_x": "trajet du milieu de la tache",
+        "chromatography_l": "trajet de l’eau au-delà du trait",
+        "chromatography_k": "temps sur le papier divisé par le temps dans l’eau, 3",
+        "chromatography_w": "largeur de la tache",
+        "chromatography_delta": "trajet par tirage, 0,5",
+        "chromatography_n": "nombre de tirages, 100",
+        "chromatography_R": "probabilité d’avancer, ½",
+        "chromatography_Rs": "résolution de deux taches",
+        "chromatography_xs": "trajets des deux taches",
+        "chromatography_ws": "largeurs des deux taches",
+        "chromatography_q": "part de chaque colorant du mauvais côté"
+      }
+    }
+  }
+}

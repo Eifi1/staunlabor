@@ -9,6 +9,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/mask";
 import { ExhibitFrame } from "./exhibit-frame";
 import { DISTANCE_M, MaskBuild, MaskComputed, MaskModel, MaskTrick, clamp } from "./mask-sections";
 import { BELIEVED_HUE, FaceView, PlanView, VISITOR_HUE, clampView } from "./mask-views";
@@ -41,6 +42,7 @@ export function MaskPage() {
   return (
     <ExhibitFrame
       exhibit="mask"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.mask.at.mask")}</p>

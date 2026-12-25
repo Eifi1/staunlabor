@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "nim": {
+      "at": {
+        "table": "Auf dem Tisch liegen drei Haufen mit Hölzchen. Zwei spielen, einer nach dem anderen. Wer dran ist, nimmt aus einem einzigen Haufen so viele Hölzchen, wie er will, aber mindestens eines. Wer das letzte nimmt, gewinnt.",
+        "play": "Hier spielen Sie gegen die Seite. Sie macht keinen Fehler. Zu schlagen ist sie trotzdem: Bei 3, 4 und 5 Hölzchen kann gewinnen, wer anfängt, wenn er jedes Mal richtig nimmt. Zeigen Sie die Gruppen, und Sie sehen, wie es geht."
+      },
+      "view_heaps": "Die Haufen als Reihen von Hölzchen",
+      "view_map": "Alle Grössen der Haufen A und B: gefüllt, wo die vier Haufen zusammen sicher sind, dazu ein Ring beim jetzigen Stand",
+      "scene": {
+        "heap": "Haufen {{heap}}, Hölzchen: {{n}}",
+        "marked": "Zum Nehmen markiert: {{n}}",
+        "heap_axis": "Hölzchen in Haufen {{heap}}"
+      },
+      "map": {
+        "caption": "Welche Haufen A und B sicher sind, wenn in C {{c}} und in D {{d}} liegen. Zu jedem A passt genau ein B. Ring: Ihr Spiel."
+      },
+      "trick": {
+        "before": "Vor dem Zug: 3, 4 und 5. Die Vierer und die Einer haben Partner, der Zweier steht allein.",
+        "after": "Nach dem Zug: 1, 4 und 5. Jede Gruppe hat einen Partner.",
+        "view_before": "Haufen mit 3, 4 und 5 Hölzchen in Gruppen, zwei Hölzchen des ersten Haufens markiert",
+        "view_after": "Haufen mit 1, 4 und 5 Hölzchen in Gruppen"
+      },
+      "play": {
+        "title": "Spielen Sie gegen die Seite",
+        "hint": "Tippen Sie auf ein Hölzchen: Markiert wird es mit allen rechts davon. Dann nehmen. Mit der Tastatur: Pfeiltasten und Eingabetaste.",
+        "take": "Nehmen",
+        "hint_button": "Guter Zug",
+        "groups": "Gruppen zeigen",
+        "groups_hint": "Legt jeden Haufen in Achter, Vierer, Zweier und Einer.",
+        "caption": "Rechts angefangen: Ein Tipp markiert ein Hölzchen und alle rechts davon.",
+        "caption_groups": "Unten steht, in wie vielen Haufen die Gruppe vorkommt. Farbig hinterlegt: eine ungerade Zahl, also eine Gruppe ohne Partner.",
+        "sum": "Nim-Summe",
+        "sum_note": "die Gruppen ohne Partner, zusammengezählt",
+        "good": "Gute Züge",
+        "this_start": "Dieser Anfang",
+        "guess": "Wer anfängt und nur rät, gewinnt eines von so vielen Spielen",
+        "guess_note": "im Mittel, gegen diese Seite; jeder erlaubte Zug gleich wahrscheinlich",
+        "guess_never": "nie: Von hier aus gewinnt die Seite immer",
+        "guess_rare": "weniger als eines von {{n}}",
+        "last": "Das letzte Hölzchen",
+        "lasts": {
+          "wins": "gewinnt",
+          "loses": "verliert"
+        },
+        "first": "Es beginnt",
+        "firsts": {
+          "you": "Ich",
+          "page": "Die Seite"
+        },
+        "size": "Haufen {{heap}}",
+        "fourth_hint": "Bei 0 wird mit drei Haufen gespielt.",
+        "status": {
+          "your_turn": "Sie sind dran.",
+          "page_takes": "Die Seite nimmt {{n}} aus Haufen {{heap}}.",
+          "page_took": "Die Seite nahm {{n}} aus Haufen {{heap}}. Sie sind dran.",
+          "good": "Ein guter Zug: {{n}} aus Haufen {{heap}}.",
+          "none": "Hier gibt es keinen guten Zug. Jetzt hülfe nur ein Fehler der Gegenseite, und die Seite macht keinen.",
+          "end": {
+            "wins_you": "Sie haben das letzte Hölzchen genommen und gewonnen.",
+            "wins_page": "Die Seite hat das letzte Hölzchen genommen und gewonnen.",
+            "loses_you": "Sie mussten das letzte Hölzchen nehmen und haben verloren.",
+            "loses_page": "Die Seite musste das letzte Hölzchen nehmen. Sie haben gewonnen."
+          }
+        }
+      },
+      "model": {
+        "intro": "Bei zwei Haufen sieht man den Trick sofort: Sind sie gleich gross, macht man dem anderen jeden Zug im anderen Haufen nach. So nimmt man auch das letzte Hölzchen. Bei mehr Haufen geht es genauso, nur stehen nicht ganze Haufen einander gegenüber, sondern Gruppen.",
+        "groups": "Jeder Haufen bis 15 lässt sich auf genau eine Art in höchstens einen Achter, einen Vierer, einen Zweier und einen Einer teilen. Das ist seine Zahl im Zweiersystem.",
+        "sum": "Zwei gleiche Gruppen heben sich auf. Übrig bleiben die Gruppen, die in einer ungeraden Zahl von Haufen vorkommen. Zusammengezählt geben sie die Nim-Summe. Für 3, 4 und 5 ist sie 2.",
+        "leaving": "Ist die Nim-Summe 0, heisst der Stand sicher, und zwar für den, der ihn hinterlässt. Der andere muss nun einen einzigen Haufen ändern. Dabei verschwindet oder entsteht mindestens eine Gruppe in nur diesem einen Haufen, und ihr fehlt der Partner. Von einem sicheren Stand führt also kein Zug zu einem sicheren.",
+        "move": "Umgekehrt gibt es bei jedem anderen Stand einen guten Zug. Man sucht die grösste Gruppe ohne Partner und nimmt einen Haufen, in dem sie vorkommt. Dort fällt sie weg, und die kleineren Gruppen richtet man so ein, dass alles aufgeht. Der Haufen wird dabei sicher kleiner, denn die kleineren Gruppen zusammen sind immer weniger als die grosse.",
+        "so": "So bleibt es bis zum Schluss: Der eine hinterlässt immer einen sicheren Stand, der andere nie. Der leere Tisch ist auch ein sicherer Stand, und er kommt sicher, weil jeder Zug Hölzchen wegnimmt. Bei drei Haufen gibt es entweder keinen, einen oder drei gute Züge.",
+        "misere": "Oft spielt man es umgekehrt: Wer das letzte Hölzchen nimmt, verliert. Dann gilt fast dieselbe Regel. Nur wenn nach dem guten Zug bloss noch Haufen mit einem Hölzchen dalägen, muss man eine ungerade Zahl davon übrig lassen statt einer geraden.",
+        "history": "Den Namen Nim und den Beweis veröffentlichte Charles Bouton von der Harvard-Universität 1901. Woher das Spiel kommt, ist unsicher. 1940 stand in New York an der Weltausstellung eine Maschine, die es spielte, das Nimatron. Wer sie schlug, bekam eine Münze mit der Aufschrift «Nim Champ».",
+        "beyond": "Nim ist mehr als ein einzelnes Spiel. Roland Sprague und Patrick Grundy fanden 1936 und 1939 unabhängig voneinander: Jedes Spiel zu zweit, in dem beide dieselben Züge haben, nichts verborgen ist, es immer ein Ende gibt und verliert, wer nicht mehr ziehen kann, verhält sich wie ein einziger Nim-Haufen.",
+        "others": "Verwandt, denn auch dort entscheidet gerade oder ungerade, oder eine einfache Regel:"
+      },
+      "computed": {
+        "system": "Hier läuft keine Differentialgleichung. Die Seite zerlegt die Haufen in Gruppen, probiert jeden erlaubten Zug und behält die, nach denen der Stand sicher ist.",
+        "count": "So viele sichere Anfänge gibt es mit drei Haufen, wenn in jedem mindestens ein Hölzchen und weniger als 2ⁿ liegen und die Reihenfolge nicht zählt. Für Haufen bis 15 sind es 35 von 680.",
+        "share": "Das ist der Anteil der sicheren Anfänge: bis 15 Hölzchen 5.1 %. Wer die Regel kennt und anfängt, kann also in 645 von 680 Fällen den Sieg erzwingen, bei drei Haufen, die das Los füllt und in denen jeder dieser Anfänge gleich wahrscheinlich ist.",
+        "guess": "Wer nur rät, nimmt jeden erlaubten Zug gleich oft. Seine Aussicht ist der Mittelwert der Aussichten nach jedem Zug und der Antwort der Seite. Bei 3, 4 und 5 gewinnt er im Mittel eines von 11 340 Spielen.",
+        "reply": "Gibt es mehrere gute Züge, nimmt die Seite den mit den wenigsten Hölzchen. Gibt es keinen, nimmt sie ein Hölzchen aus dem grössten Haufen, damit das Spiel lange dauert und Sie sich noch irren können.",
+        "left_out": "Weggelassen: mehr und grössere Haufen, für die dieselbe Regel gilt, Spiele mit einer Höchstzahl pro Zug, und wie Menschen wirklich raten. Niemand lost seine Züge aus. Die Regel und ihr Beweis wurden in Boutons Arbeit nachgelesen, die Geschichte bei Wikipedia."
+      },
+      "symbols": {
+        "h": "Hölzchen in einem Haufen",
+        "digits": "1, wenn der Haufen einen Achter, Vierer, Zweier oder Einer enthält, sonst 0",
+        "X": "Nim-Summe",
+        "heaps": "Hölzchen in den vier Haufen",
+        "xor": "Zusammenzählen ohne Übertrag: Gleiche Gruppen heben sich auf",
+        "after": "Hölzchen im selben Haufen nach dem guten Zug",
+        "S": "Zahl der sicheren Anfänge",
+        "n": "Zahl der Gruppen: In jedem Haufen liegen weniger als 2ⁿ Hölzchen",
+        "p": "Anteil der sicheren Anfänge",
+        "W": "Aussicht zu gewinnen, wenn man nur rät",
+        "Z": "Zahl der erlaubten Züge, gleich der Zahl der Hölzchen",
+        "Wi": "Aussicht nach dem Zug i und der Antwort der Seite"
+      },
+      "sweet": {
+        "trick": "Schauen Sie nicht auf die Haufen, sondern auf die Paare. Legen Sie jeden Haufen in Achter, Vierer, Zweier und Einer. Hat jede Gruppe in einem anderen Haufen ihren Partner, so stört jeder Zug ein Paar. Und wer danach kommt, kann die Paare wieder schliessen.",
+        "answer": "Kann man also immer gewinnen? Nicht von jedem Anfang aus. Aber es steht vor dem ersten Zug fest, wer gewinnen kann: Fehlt einer Gruppe der Partner, ist es der, der anfängt, sonst der andere. Macht er dann keinen Fehler, kann ihn kein Zug des anderen mehr aufhalten."
+      }
+    },
+    "checks": {
+      "cases": {
+        "nim": {
+          "sum": {
+            "title": "3, 4 und 5 geben 2",
+            "setting": "Haufen 3, 4 und 5; die Zahl steht bei «Nim-Summe».",
+            "reads": "Wikipedia, Nim: Die Nim-Summe der Haufen 3, 4 und 5 ist 2.",
+            "why": "Prüft das Zusammenzählen ohne Übertrag. Vierer und Einer kommen zweimal vor und heben sich auf, der Zweier bleibt. Genau gleich."
+          },
+          "move": {
+            "title": "Boutons Beispiel: zehn nehmen",
+            "setting": "Haufen 7, 5 und 12; drücken Sie «Guter Zug».",
+            "reads": "Bouton, 1901: Im Haufen mit zwölf muss man zwei lassen, also zehn nehmen.",
+            "why": "Prüft den guten Zug an dem Beispiel, mit dem Bouton seine Regel erklärte. Genau gleich."
+          },
+          "count": {
+            "title": "35 verlorene Anfänge",
+            "setting": "Haufen 5, 9 und 12, einer der 35.",
+            "reads": "Bouton, 1901: Bei drei Haufen unter 16 gibt es (2³ − 1)(2⁴ − 1)/3 sichere Stände. Er zählt alle 35 auf.",
+            "why": "Prüft die Regel an allen 680 Anfängen mit drei Haufen bis 15 gegen Boutons Formel. Genau gleich."
+          },
+          "trying": {
+            "title": "Ohne Regel ausprobiert: 64 Stände",
+            "setting": "Haufen 2, 5 und 7, einer der 64.",
+            "reads": "Wikipedia, Nim: Wer anfängt, kann genau dann gewinnen, wenn die Nim-Summe nicht 0 ist.",
+            "why": "Prüft die Regel, ohne sie zu benutzen: Für alle 512 Stände mit drei Haufen von 0 bis 7 wird jedes Spiel bis zum Ende durchprobiert. In 64 verliert, wer dran ist, und die Regel nennt gleich viele."
+          },
+          "misere": {
+            "title": "Wenn das letzte verliert: vier statt fünf",
+            "setting": "Haufen 1, 1 und 5, das letzte Hölzchen verliert; drücken Sie «Guter Zug».",
+            "reads": "Bouton, 1901: Bei 1, 1 und n lässt man in diesem Spiel 1, 1 und 1 übrig.",
+            "why": "Prüft die einzige Stelle, an der sich die Regel ändert. Sonst nähme man alle fünf. Genau gleich."
+          },
+          "guess": {
+            "title": "Raten hilft in einem von vier Spielen",
+            "setting": "Haufen 1, 1 und 2; die Zahl steht bei «Dieser Anfang».",
+            "reads": "Wikipedia, Nim: Bei einer Nim-Summe über 0 kann gewinnen, wer dran ist, sonst der andere.",
+            "why": "Prüft die Summe über alle Spiele an einem Anfang, bei dem man sie aufschreiben kann. Genau gleich.",
+            "step": "Es gibt vier Züge. Nur wer beide aus dem dritten Haufen nimmt, lässt 1 und 1 übrig und gewinnt, nach jedem anderen gewinnt die Seite."
+          }
+        }
+      },
+      "symbols": {
+        "nim_X": "Nim-Summe",
+        "nim_xor": "Zusammenzählen ohne Übertrag",
+        "nim_z": "Hölzchen, die man nimmt",
+        "nim_S": "Zahl der sicheren Anfänge",
+        "nim_n": "Zahl der Gruppen, hier 4",
+        "nim_V": "Zahl der Stände, in denen verliert, wer dran ist",
+        "nim_abc": "Hölzchen in den drei Haufen, je 0 bis 7",
+        "nim_m": "Hölzchen im grossen Haufen",
+        "nim_W": "Aussicht zu gewinnen, wenn man nur rät",
+        "nim_Z": "Zahl der erlaubten Züge",
+        "nim_G": "Züge, nach denen man gewinnt"
+      }
+    }
+  }
+}

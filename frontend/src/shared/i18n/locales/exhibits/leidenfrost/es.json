@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "leidenfrost": {
+      "at": {
+        "plate": "Una placa de metal se calienta a la temperatura que usted ajusta, y una pipeta encima deja caer agua sobre ella gota a gota. Un poco por encima de 100 °C, una gota se extiende sobre el metal, hierve y desaparece silbando en uno o dos segundos.",
+        "drop": "Suba la placa por encima de unos 200 °C y las gotas se comportan de otra manera: se recogen en bolitas, corretean por la placa como si estuviera engrasada y duran un minuto o más. Más caliente aún, se van algo antes otra vez, pero nunca tan pronto como en la placa más fría."
+      },
+      "view_hanging": "La gota cuelga de la pipeta sobre la placa a {{plate}} °C",
+      "view_floating": "La gota flota sobre la placa a {{plate}} °C, sobre {{film}} µm de vapor",
+      "view_touching": "La gota está extendida sobre la placa a {{plate}} °C y hierve",
+      "view_gone": "La gota se ha ido; la placa a {{plate}} °C",
+      "play": {
+        "title": "La placa caliente",
+        "hint": "Ajuste la temperatura de la placa y deje caer una gota. Puede subir o bajar la placa mientras la gota vive.",
+        "plate": "Temperatura de la placa",
+        "plate_hint": "Por encima de {{point}} °C, el punto de Leidenfrost de la placa, la gota flota.",
+        "drop": "Dejar caer una gota",
+        "caption": "Una gota de {{radius}} mm de radio. La capa de vapor bajo una gota que flota está dibujada diez veces más gruesa de lo que es.",
+        "ready": "La gota cuelga de la pipeta. Ajuste la placa y déjela caer.",
+        "floating": "La gota flota sobre {{film}} µm de vapor. En esta placa vive {{life}} s.",
+        "touching": "La gota toca el metal y se evapora silbando: en {{life}} s.",
+        "gone": "La gota desapareció al cabo de {{time}} s."
+      },
+      "figures": {
+        "time": "Desde que cayó la gota",
+        "radius": "Radio de la gota",
+        "film": "Capa de vapor bajo ella",
+        "life": "Vida en esta placa"
+      },
+      "chart": {
+        "lifetime": "Vida",
+        "plate": "Temperatura de la placa",
+        "point": "Punto de Leidenfrost",
+        "here": "usted está aquí",
+        "flux": "Flujo de calor hacia la cara inferior",
+        "lifetime_hint": "Cuánto vive una gota nueva sobre la placa, frente a la temperatura de la placa, en escala logarítmica: cada década es diez veces la de abajo."
+      },
+      "change": {
+        "title": "Cambiar la placa y la gota",
+        "hint": "Una placa rugosa, con cal u oxidada eleva el punto de Leidenfrost; una gota más grande vive más.",
+        "radius": "Radio de la gota",
+        "radius_hint": "Por encima de la longitud capilar, 2,5 mm, una gota real se aplana en un charco; el cálculo la mantiene redonda.",
+        "point": "Punto de Leidenfrost de la placa",
+        "point_hint": "Unos 193 °C para el agua sobre metal liso.",
+        "at_point": "En el punto de Leidenfrost, {{point}} °C",
+        "peak": "Vida en el punto, la más larga",
+        "touching": "Justo por debajo, en contacto",
+        "film": "Capa de vapor en el punto",
+        "ratio": "Al cruzar el punto, la vida de la gota se multiplica por {{times}}."
+      },
+      "model": {
+        "intro": "Donde la cara inferior de la gota toca la placa caliente, hierve al instante. Por encima del punto de Leidenfrost, el vapor que se forma levanta el resto de la gota del metal antes de que pueda volver a tocarlo. A partir de ahí todo el calor tiene que atravesar una fina capa de vapor, y el vapor conduce mal el calor: la gota vive de su propio aislamiento.",
+        "flux": "El calor conducido a través de la capa, k·ΔT/e por metro cuadrado, evapora agua de la cara inferior de la gota: J kilogramos por metro cuadrado y segundo. Cuanto más fina la capa, más rápido.",
+        "film": "Cuán gruesa es la capa lo decide su propia presión: el vapor tiene que escapar de lado por la estrecha rendija, lo que exige una presión, y esa presión sostiene el peso de la gota. Más calor hace más vapor y una capa más gruesa. Bajo una gota de 2 mm sobre la placa a 250 °C son 62 µm.",
+        "shrink": "El agua que pierde la gota da una ecuación de primer orden para su radio r: calor a través de la capa sobre todo el ancho de la gota, πr², y desde el vapor caliente que la rodea, como alrededor de una bola, 4πk·r·ΔT. A 250 °C, el 89 % llega a través de la capa. Una gota de 2 mm vive allí 148 s; en el punto, a 193 °C, 225 s, lo más largo.",
+        "touch": "Por debajo del punto la gota toca el metal. Eso se calcula de forma aproximada: la gota se extiende en un charco de s = 3 veces su radio y recibe calor a través de él con un h = 40 000 W/(m²·K) fijo, así que su radio disminuye a velocidad constante. A 120 °C desaparece en 2,4 s, a 150 °C en 0,96 s; justo bajo el punto en 0,52 s, 436 veces antes que justo encima."
+      },
+      "symbols": {
+        "J": "agua evaporada de la cara inferior, por metro cuadrado y segundo",
+        "q": "flujo de calor a través de la capa",
+        "k": "conductividad térmica del vapor",
+        "dT": "temperatura de la placa por encima de los 100 °C de la gota",
+        "L": "calor de vaporización del agua, 2256 kJ/kg",
+        "e": "espesor de la capa de vapor",
+        "mu": "viscosidad del vapor",
+        "r": "radio de la gota",
+        "rho_v": "densidad del vapor",
+        "rho_w": "densidad del agua a 100 °C, 958 kg/m³",
+        "g": "aceleración de la gravedad",
+        "t": "tiempo",
+        "s": "radio del charco respecto al de la gota, 3",
+        "h": "coeficiente de transferencia de calor del charco en contacto, 40 000 W/(m²·K)",
+        "tau": "vida de la gota",
+        "r0": "radio de la gota al caer",
+        "E": "número de evaporación",
+        "gamma": "tensión superficial del agua a 100 °C",
+        "lc": "longitud capilar, 2,5 mm"
+      },
+      "computed": {
+        "system": "El radio se calcula con el método de Runge-Kutta clásico cada 10 ms, en r², cuya tasa sigue siendo finita cuando la gota desaparece, porque la placa puede girarse en cualquier momento y la gota debe responder al instante; en contacto, el radio disminuye a su velocidad constante, exactamente. Para la gráfica, que pide la vida a trescientas temperaturas, la misma ecuación se suma por cuadratura, con la regla de Simpson en r^(1/4); ambas coinciden en una fracción de milisegundo.",
+        "lifetime": "La vida es el tiempo que tarda el radio en pasar de r₀ a cero: cada trocito dr del radio tarda dr dividido por la velocidad a la que disminuye.",
+        "number": "La capa escrita con el número de evaporación E de Sobac y sus colegas: la conductividad y la viscosidad del vapor por el exceso de temperatura de la placa, frente a la tensión superficial y el calor de vaporización del agua. La capa crece como la raíz cuarta de E, el exponente que Biance, Clanet y Quéré encontraron bajo un charco; bajo una gota pequeña encontraron la raíz cúbica.",
+        "data": "La densidad, el calor de vaporización y la tensión superficial del agua a 100 °C, y la densidad, la viscosidad y la conductividad del vapor a 1 atm son del NIST; las del vapor se toman a la temperatura media de la capa, a medio camino entre la placa y la gota, como las toman Sobac y sus colegas (175 °C sobre la placa a 250 °C).",
+        "check": "Las pruebas de la página comparan los pasos con la cuadratura y con un Runge-Kutta propio en el radio mismo; escriben la presión de la capa como suma de fuerzas y encuentran el peso de la gota. A 370 °C, el E de la página es 1,214·10⁻⁶, un 0,37 % por encima del 1,21·10⁻⁶ de Sobac y sus colegas. Se calcula en su navegador, con las mismas fórmulas que el motor del sitio.",
+        "compare": "Sobac y sus colegas calculan la forma real de la capa, un anillo fino alrededor de una bolsa más gruesa, y el vapor alrededor de toda la gota; dan a una gota de 0,1 ml a 300 °C 230 s. Esta página le da 189 s, un 18 % menos.",
+        "left_out": "Se deja fuera: la forma real de la capa (bajo una gota es un anillo fino, el cuello, alrededor de una bolsa más gruesa, y la mayor parte del agua se evapora en el cuello; aquí la capa es plana y tan ancha como la gota); que una gota por encima de la longitud capilar, 2,5 mm, se aplana en un charco; que bajo una gota pequeña la capa crece con la raíz cúbica de E y no con la cuarta; el aire en el vapor que rodea la gota y la convección que calienta su parte superior; que la placa se enfría bajo la gota; la radiación; la transición bajo el punto, donde una gota real toca de vez en cuando y su vida sube en las últimas decenas de grados hacia el máximo – aquí salta; y que el propio punto depende de la placa."
+      },
+      "sweet": {
+        "jump": "El truco: más calor trae menos. Justo bajo el punto, el metal vierte 3,7 MW por metro cuadrado en la gota; justo encima, el vapor deja pasar 51 kW, 73 veces menos. La vida de la gota lo refleja: de medio segundo a casi cuatro minutos.",
+        "flux": "Por encima del punto, una placa más caliente forma una capa más gruesa, que deja pasar el calor algo peor; por eso la gota se va antes, pero solo despacio: a 400 °C una gota de 2 mm aún vive 77 s, sobre 85 µm de vapor. En el punto, el número de evaporación es {{number}}.",
+        "chart_hint": "El flujo de calor hacia la cara inferior de la gota frente a la temperatura de la placa, en escala logarítmica: a través del metal bajo el punto, a través del vapor por encima. Su caída en el punto es el mínimo de la curva de ebullición."
+      }
+    },
+    "checks": {
+      "cases": {
+        "leidenfrost": {
+          "point": {
+            "title": "La vida más larga en el punto de Leidenfrost",
+            "setting": "La gota de 2 mm de la página; su gráfica recorrida cada medio grado de 105 a 400 °C.",
+            "reads": "El punto de Leidenfrost del agua está en torno a 193 °C; también puede tomarse como la temperatura a la que la gota suspendida dura más.",
+            "why": "Comprueba que la vida de la página culmina donde la gota empieza a flotar: a 193,0 °C, 225 s, frente a medio segundo justo debajo. Una capa que adelgazara al calentarse la placa, o una gota en contacto que aguantara, movería el máximo."
+          },
+          "number": {
+            "title": "El número de evaporación de Sobac y sus colegas",
+            "setting": "La placa a 370 °C; el vapor a la temperatura media de la capa, 235 °C.",
+            "reads": "E = λ_v·μ_v·ΔT/(γ·ρ_v·ℓ_c·L), las propiedades del vapor a la temperatura media de la capa, las del líquido en la ebullición; para el agua a 1 atm y 370 °C, E = 1,21·10⁻⁶.",
+            "why": "Comprueba los datos del agua y del vapor con los que se construye la capa: las filas del NIST dan 1,214·10⁻⁶, un 0,37 % por encima de las tres cifras de la fuente. El vapor tomado a la temperatura de la placa en vez de a la de la capa daría otro E."
+          },
+          "film": {
+            "title": "La capa de vapor bajo la gota",
+            "setting": "Una gota de 2 mm sobre la placa a 250 °C; el vapor a 175 °C.",
+            "reads": "El vapor sale de la capa como un flujo de Stokes, q = −(e³/12μ_v)·∇P; nace del calor conducido a través de la capa, J = λ_v·(T_w − T_sat)/(L·e). Biance y sus colegas midieron la capa por primera vez: de 30 a 100 µm.",
+            "why": "Comprueba la capa que dibuja la página y sobre la que se apoya cada vida: 62,49 µm, dentro del rango medido. Con 1/6 en lugar de 1/12, o sin el peso de la gota, sería otra.",
+            "step": "El vapor producido sobre el ancho πr² de la gota escapa de lado: con w = J/ρ_v, la presión debajo es p = 3μ_v·w·(r² − x²)/e³ (x la distancia al centro), su fuerza πr²·3μ_v·w·r²/(2e³). Esa fuerza es el peso, (4/3)πr³·ρ_w·g: e⁴ = 9μ_v·λ_v·ΔT·r/(8ρ_v·L·ρ_w·g)."
+          },
+          "scaling": {
+            "title": "La raíz cuarta de Biance y sus colegas",
+            "setting": "Una gota de 2 mm sobre la placa a 250 °C y a 400 °C.",
+            "reads": "El espesor de la capa crece como una potencia de E: como E^(1/4) bajo un charco, encontraron Biance y sus colegas, como E^(1/3) bajo una gota pequeña; Sobac y sus colegas encuentran E^(1/3) en el punto más fino, el cuello, para cualquier tamaño.",
+            "why": "Comprueba cómo crece la capa con el calor de la placa: de 250 a 400 °C, 1,365 veces más gruesa. La capa de la página mantiene la raíz cuarta del charco para toda gota, una capa plana tan ancha como la gota que sostiene su peso; la raíz cúbica bajo las gotas pequeñas es una de las cosas que deja fuera.",
+            "step": "Para un radio dado, la capa va como e ∝ E^(1/4), y E ∝ λ_v·μ_v·ΔT/ρ_v (γ, ℓ_c y L del agua son los mismos en ambas placas), con el vapor del NIST a 175 y 250 °C."
+          },
+          "lifetime": {
+            "title": "Una gota de 2 mm a 250 °C",
+            "setting": "Una gota de 2 mm dejada caer sobre la placa mantenida a 250 °C, calculada paso a paso hasta que desaparece.",
+            "reads": "A través de la capa, el calor pasa por conducción, J = λ_v·ΔT/(L·e); alrededor de una gota aislada, el vapor tiene la temperatura T(r) = T₁ + (T₀ − T₁)·R/r, T₁ lejos, aquí la de la placa; la vida es τ = ρ_w∫dV/(−Ṁ). El modelo más completo de Sobac y sus colegas da a 0,1 ml a 300 °C 230 s.",
+            "why": "Comprueba el reloj de la página frente a la misma ley sumada a mano: 148,41 s, con menos de una millonésima. Unos pasos que perdieran el final de la gota dentro de un paso, o una tasa en r² tomada por una en r, fallarían por un paso o por un factor.",
+            "step": "El agua perdida, ρ_w·4πr²·dr/dt, es el calor a través de la capa, πr²·λ_v·ΔT/e, y desde el vapor alrededor de la gota, 4π·λ_v·r·ΔT, dividido por L: dr/dt = −(λ_v·ΔT/(ρ_w·L))·(1/(4e) + 1/r). Luego τ = ∫₀^r₀ dr/|dr/dt|, sumada con la regla del punto medio en 20 000 trozos."
+          }
+        }
+      },
+      "symbols": {
+        "leidenfrost_TL": "punto de Leidenfrost",
+        "leidenfrost_tau": "vida de la gota",
+        "leidenfrost_Tw": "temperatura de la placa",
+        "leidenfrost_T12": "temperaturas de las dos placas",
+        "leidenfrost_E": "número de evaporación",
+        "leidenfrost_k": "conductividad térmica del vapor",
+        "leidenfrost_mu": "viscosidad del vapor",
+        "leidenfrost_dT": "temperatura de la placa por encima de la ebullición, T_w − T_sat",
+        "leidenfrost_gamma": "tensión superficial del agua",
+        "leidenfrost_rho_v": "densidad del vapor",
+        "leidenfrost_lc": "longitud capilar",
+        "leidenfrost_L": "calor de vaporización",
+        "leidenfrost_e": "espesor de la capa de vapor",
+        "leidenfrost_r": "radio de la gota",
+        "leidenfrost_r0": "radio de la gota al caer",
+        "leidenfrost_rho_w": "densidad del agua",
+        "leidenfrost_g": "aceleración de la gravedad",
+        "leidenfrost_q": "caudal de vapor a través de la capa",
+        "leidenfrost_P": "presión en la capa",
+        "leidenfrost_J": "agua evaporada por metro cuadrado y segundo"
+      }
+    }
+  }
+}

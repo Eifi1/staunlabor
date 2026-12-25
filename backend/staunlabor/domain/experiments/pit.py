@@ -32,7 +32,7 @@ differs between them), and the port follows it bit for bit.
 **How it is used.** The page runs it, ported line for line
 (``features/experiments/simulate/pit.ts``), once per build, since it is a time
 loop and the API's budget is not; the engine is its reference — the browser is
-held to it through ``engine-cases.json`` — and its tests: energy only ever
+held to it through ``simulate/cases`` — and its tests: energy only ever
 leaves, nothing sinks through the lining or into another ball, and all of them
 come to rest in the bowl.
 

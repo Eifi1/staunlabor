@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "raindrop": {
+      "at": {
+        "drops": "Quatre gouttes d’eau se mettent à tomber en même temps : la vôtre, une grosse de 5 mm, une goutte de bruine de 0,5 mm et une goutte pareille à la vôtre, mais qui tombe sans air.",
+        "try": "Vous choisissez la taille de votre goutte et la hauteur d’où elle vient, puis vous la lâchez. À côté, vous la voyez agrandie, avec les deux forces qui la tirent : son poids et la résistance de l’air.",
+        "shape": "Grosses et petites arrivent à des vitesses différentes. Mais qu’une goutte tombe d’un toit ou d’un nuage ne change presque rien."
+      },
+      "view_scene": "Quatre gouttes qui tombent côte à côte et la vôtre agrandie, avec son poids et la résistance de l’air",
+      "view_chart": "La vitesse des gouttes selon la distance qu’elles ont parcourue",
+      "view_trick": "La vitesse finale selon la taille de la goutte, avec les mesures de 1949",
+      "play": {
+        "title": "Laisser tomber des gouttes",
+        "hint": "Choisissez une taille et une hauteur, puis lâchez les gouttes. Comparez le toit et le nuage.",
+        "eaves": "Du toit, 10 m",
+        "cloud": "Du nuage, 2 km",
+        "size": "Diamètre",
+        "size_hint": "Celui d’une boule contenant autant d’eau. Tout à gauche, une gouttelette de nuage de 0,02 mm ; les repères sont la bruine, une goutte de pluie ordinaire et une grosse. La page s’arrête à 6 mm : les plus grosses se déchirent facilement.",
+        "height": "Hauteur de chute",
+        "height_hint": "Les repères sont le bord d’un toit, 10 m, et un nuage, 2000 m.",
+        "caption": "À gauche, les gouttes en chemin, dessinées plus grosses qu’elles ne sont. À droite, votre goutte agrandie : les flèches sont son poids et la résistance de l’air ; plus elle tombe vite, plus l’air l’aplatit.",
+        "ground_tile": "Au sol",
+        "bare_tile": "Au sol sans air",
+        "end_tile": "Vitesse finale",
+        "nearly_tile": "Chute jusqu’à 95 %",
+        "time_tile": "Durée de la chute",
+        "shape_tile": "Hauteur sur largeur",
+        "droplets_tile": "Gouttelettes de nuage dedans",
+        "mass_tile": "Masse",
+        "status": {
+          "ready": "Une goutte de {{d}} mm, à {{h}} m du sol. Lâchez-la.",
+          "gaining": "{{v}} km/h, et elle accélère encore : son poids dépasse la résistance de l’air.",
+          "carried": "{{v}} km/h : la résistance de l’air équilibre presque son poids. Elle n’ira guère plus vite.",
+          "landed": "Au sol après {{t}}, à {{v}} km/h. Sans air, ce serait {{bare}} km/h, après {{bare_t}}.",
+          "landed_short": "Au sol après {{t}}, à {{v}} km/h. Le chemin était trop court pour sa vitesse finale de {{end}} km/h. Sans air, ce serait {{bare}} km/h, après {{bare_t}}."
+        }
+      },
+      "scene": {
+        "bare": "sans air",
+        "drag": "Résistance de l’air",
+        "share": "{{share}} % du poids",
+        "weight": "Poids"
+      },
+      "film": {
+        "faster": "Accéléré : {{k}} fois plus vite",
+        "slower": "Ralenti : {{k}} fois plus lent",
+        "real": "en temps réel"
+      },
+      "chart": {
+        "axis_depth": "chute, en m",
+        "axis_speed": "vitesse en m/s",
+        "caption": "À quelle vitesse va une goutte après quelle distance ; d’un nombre au suivant, dix fois plus loin. Sans air (tirets), elle va de plus en plus vite ; avec l’air, elle n’accélère presque plus après quelques mètres. Le point est votre goutte maintenant, la ligne pointillée sa hauteur de chute."
+      },
+      "trick": {
+        "axis_size": "diamètre en mm",
+        "axis_speed": "vitesse finale en m/s",
+        "measured": "mesuré en 1949",
+        "caption": "La vitesse finale selon le modèle (ligne) et telle que Gunn et Kinzer l’ont mesurée en 1949 (points). En tirets : le modèle sans son second facteur ; de grosses billes tomberaient en réalité moins vite. L’anneau est votre goutte.",
+        "one_factor": "sans le second facteur"
+      },
+      "model": {
+        "intro": "Deux forces tirent la goutte : son poids vers le bas, la résistance de l’air vers le haut. Le poids ne change pas, la résistance croît avec la vitesse. Quand elles sont égales, la goutte n’accélère plus. La page utilise le modèle de John van Boxel (1997).",
+        "forces": "Le poids de l’eau et la résistance de l’air. La résistance part de la loi de Stokes, 3π·d·μ·V, qui suffit pour des gouttes minuscules ; deux facteurs la renforcent pour les plus grosses.",
+        "stirring": "Derrière une goutte plus grosse ou plus rapide, l’air ne se referme plus sans heurt, il tourbillonne. À quel point, c’est le nombre de Reynolds qui le dit.",
+        "flattening": "La pression de l’air qui arrive aplatit la goutte, la tension superficielle la garde ronde. Leur rapport est le nombre de Weber. Van Boxel a choisi les trois nombres a, b et c pour que les vitesses s’accordent aux mesures : ici, le modèle est ajusté, il ne prédit pas.",
+        "numbers": "Pour la goutte de 2 mm, le nombre de Reynolds vaut 895 à la fin : la résistance est 15,9 fois celle de Stokes, et le second facteur la multiplie encore par 1,14, à 5 mm par 2,37. Il contient plus que l’aplatissement : pour de grosses gouttes, le premier facteur est trop petit même pour une sphère, et le second, ajusté, le compense.",
+        "small_intro": "Pour le brouillard et les nuages, il ne reste que la loi de Stokes, et la vitesse s’écrit directement :",
+        "stokes": "La vitesse finale d’une gouttelette minuscule : deux fois plus grosse, quatre fois plus rapide.",
+        "small_numbers": "Une gouttelette de nuage de 0,02 mm descend ainsi à 1,2 cm/s ; dans un air calme, il lui faudrait 46 heures pour 2 km. Un faible courant ascendant la maintient en l’air. Il faut un million de ces gouttelettes pour une seule goutte de pluie de 2 mm.",
+        "bare": "Sans air, la goutte accélérerait sur tout le chemin : de 2000 m, elle atteindrait 198 m/s, 713 km/h, quelle que soit sa taille.",
+        "shape_intro": "Une goutte de pluie n’a jamais la forme d’une larme. Les petites sont des boules, les grosses sont plates en dessous, comme un petit pain. La page les dessine comme une boule aplatie, pareille en haut et en bas :",
+        "shape": "À quel point une goutte est plate à sa vitesse finale : sa tension superficielle équilibre la pression de l’air et celle de l’eau (d’après Green, 1975). Cette forme n’est que dessinée ; dans la résistance, l’aplatissement est déjà compris dans le second facteur.",
+        "shape_numbers": "Une goutte de 2 mm est haute de 92 % de sa largeur, une de 5 mm de 71 %. Les gouttes de plus de 6 mm environ sont rares ; l’air les gonfle facilement comme un sac et les déchire."
+      },
+      "computed": {
+        "system": "Le modèle est une équation différentielle du premier ordre pour la vitesse ; la distance parcourue en est la somme au fil du temps.",
+        "motion": "La goutte accélère avec la pesanteur, moins la résistance de l’air pour chaque kilogramme d’eau. Elle part du repos.",
+        "solved": "Le navigateur calcule le début par la méthode de Runge et Kutta, mille pas, vingt fois la durée d’une chute libre jusqu’à la vitesse finale ; ensuite, la goutte continue à vitesse constante. La vitesse finale, il la trouve par dichotomie : il cherche où la résistance égale le poids. Plus la goutte est petite, plus les pas sont courts.",
+        "left_out": "Laissés de côté : le vent et les courants ascendants ; l’air plus léger en altitude, car l’air est partout aussi dense qu’au sol ; les gouttes qui s’évaporent, se heurtent et se déchirent en route ; le tremblement des grosses gouttes ; la poussée de l’air. Dans une vraie averse, des gouttes de toutes tailles tombent ensemble."
+      },
+      "sweet": {
+        "trick": "La résistance de l’air croît avec la vitesse, le poids non. Après quelques mètres, les deux sont égaux, et la goutte continue à vitesse constante. Voilà pourquoi la hauteur du nuage ne compte presque pas.",
+        "numbers": "Une goutte de 2 mm a déjà 95 % de sa vitesse finale après 5,6 m. Du toit, à 10 m, elle arrive à 23,9 km/h, de 2 km à 24,1 km/h. Sans air, ce serait 713 km/h, et elle frapperait avec 876 fois plus d’énergie. Dans ce modèle, aucune goutte jusqu’à 6 mm n’a besoin de plus de 7,4 m pour atteindre les 95 %.",
+        "size": "La taille, elle, compte : la bruine de 0,5 mm arrive à 7,4 km/h, une goutte de 5 mm à 33 km/h. Mais là aussi il y a une limite : l’air aplatit les grosses gouttes, elles lui barrent plus largement le passage, et presque aucune ne tombe plus vite que 9 m/s environ. Une bille rigide de 5 mm et de même poids atteindrait un peu plus de 40 km/h, selon la formule de Faith Morrison pour les sphères (2013)."
+      },
+      "symbols": {
+        "Fg": "poids de la goutte",
+        "Fd": "résistance de l’air",
+        "d": "diamètre d’une boule contenant autant d’eau",
+        "V": "vitesse de chute",
+        "rhow": "masse volumique de l’eau, 1000 kg/m³",
+        "mu": "viscosité de l’air, 18·10⁻⁶ Pa·s",
+        "g": "accélération de la pesanteur, 9,81 m/s²",
+        "Ct": "facteur de l’air tourbillonnant",
+        "Cd": "facteur de la goutte aplatie",
+        "Re": "nombre de Reynolds : inertie de l’air contre viscosité",
+        "rhoa": "masse volumique de l’air, 1,2041 kg/m³ à 20 °C",
+        "We": "nombre de Weber : pression de l’air contre tension superficielle",
+        "sigma": "tension superficielle de l’eau, 0,073 N/m",
+        "abc": "nombres ajustés : 0,013, 2,28 et 2,12",
+        "Vend": "vitesse finale",
+        "v": "vitesse au sol sans air",
+        "h": "hauteur de chute",
+        "q": "hauteur de la goutte divisée par sa largeur",
+        "rhos": "masse volumique de l’eau et de l’air",
+        "z": "distance parcourue",
+        "t": "temps",
+        "factors": "facteurs de l’air tourbillonnant et de la goutte aplatie"
+      }
+    },
+    "checks": {
+      "cases": {
+        "raindrop": {
+          "droplet": {
+            "title": "Une gouttelette de nuage : 1,21 cm/s",
+            "setting": "Une gouttelette de 0,02 mm, sa vitesse finale.",
+            "reads": "Les gouttelettes de moins de 0,05 mm sont rondes et l’air s’écoule sans heurt autour d’elles. En égalant le poids g·ρw·π·d³/6 au frottement 3π·d·μ·V, on obtient la loi de Stokes, Vt = ρw·g·d²/(18·μ), avec μ = 18·10⁻⁶ Pa·s à 20 °C.",
+            "why": "Vérifie les plus petites gouttes par la loi de Stokes. À la main : 1000 · 9,81 · (20·10⁻⁶)²/(18 · 18·10⁻⁶) = 0,0121 m/s. La page est 1 % en dessous, car sa résistance compte déjà ici un peu de tourbillon."
+          },
+          "drizzle": {
+            "title": "Bruine de 0,5 mm : 2,06 m/s",
+            "setting": "Une goutte de 0,5 mm, sa vitesse finale.",
+            "reads": "Gunn et Kinzer ont mesuré en 1949 206 cm/s pour 0,5 mm. Leurs mesures passent pour les plus complètes et les météorologues s’en servent presque partout. Au-dessous de 1 mm, le modèle s’y accorde très bien.",
+            "why": "Vérifie le modèle par une mesure sur une goutte encore ronde : son aplatissement ne compte ici que pour 0,2 %."
+          },
+          "two_mm": {
+            "title": "Une goutte de pluie de 2 mm : 6,49 m/s",
+            "setting": "La goutte de la page, sa vitesse finale.",
+            "reads": "Gunn et Kinzer ont mesuré 649 cm/s pour 2,0 mm. C’est vers 2 mm que le modèle et la mesure s’écartent le plus ; le modèle y est trop rapide d’environ 4 %.",
+            "why": "Vérifie l’endroit où le modèle s’accorde le moins bien. La page est trop rapide de 3,1 %, moins que les 4 % que donne son auteur."
+          },
+          "largest": {
+            "title": "La plus grosse goutte mesurée, 5,8 mm : 9,17 m/s",
+            "setting": "Une goutte de 5,8 mm, sa vitesse finale.",
+            "reads": "Gunn et Kinzer ont mesuré 917 cm/s pour 5,8 mm, la dernière valeur de leur série. Les nombres de l’aplatissement a = 0,013, b = 2,28 et c = 2,12 sont ajustés à leurs mesures.",
+            "why": "Vérifie l’extrémité supérieure : de 5,0 à 5,8 mm, les gouttes mesurées n’ont gagné que 0,08 m/s. Comme le modèle est ajusté à ces mesures, la comparaison montre la qualité de l’ajustement."
+          },
+          "run_up": {
+            "title": "Jusqu’à 95 % de la vitesse finale : 5,6 m",
+            "setting": "Une goutte de 2 mm, lâchée de 10 m.",
+            "reads": "Une goutte de 1,0 mm a besoin d’environ 2,2 m pour atteindre 95 % de sa vitesse finale, une de 2,0 mm d’environ 5,6 m.",
+            "why": "Vérifie le chemin de la page, calculé pas à pas, par le calcul de van Boxel lui-même avec le même modèle. Elle retrouve aussi ses 2,2 m pour 1 mm."
+          },
+          "no_air": {
+            "title": "De 2 km sans air : 198 m/s",
+            "setting": "La goutte de la page depuis 2000 m, sans air.",
+            "reads": "Si un corps tombe à partir du repos et qu’on néglige la résistance de l’air, sa vitesse après la distance d est v = √(2·g·d).",
+            "why": "Vérifie le nombre dont parle la question. À la main : √(2 · 9,81 · 2000) = 198,1 m/s, 713 km/h."
+          }
+        }
+      },
+      "symbols": {
+        "raindrop_V": "vitesse finale de la goutte",
+        "raindrop_d": "diamètre d’une boule contenant autant d’eau",
+        "raindrop_mu": "viscosité de l’air",
+        "raindrop_rhow": "masse volumique de l’eau",
+        "raindrop_Ct": "facteur de l’air tourbillonnant, 1 + 0,16·Re^(2/3)",
+        "raindrop_Cd": "facteur de la goutte aplatie",
+        "raindrop_zstar": "distance jusqu’à 95 % de la vitesse finale",
+        "raindrop_z": "distance parcourue",
+        "raindrop_Vend": "vitesse finale",
+        "raindrop_v": "vitesse au sol sans air",
+        "raindrop_h": "hauteur de chute"
+      }
+    }
+  }
+}

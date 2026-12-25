@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "changeblind": {
+      "at": {
+        "street": "Two pictures of a row of houses take turns. They are the same but for one window: it is missing from the second picture. Between the pictures the screen is empty for a moment, as if you had blinked.",
+        "do": "Look for the window that comes and goes, and tap it. Then take the blink away and search again. You can also let the model search: it shows which windows it is comparing.",
+        "private": "The pictures take turns only once you start, and stop whenever you like. Your times stay on this page: nothing is stored, nothing is sent. A run is an experiment, not a test of you."
+      },
+      "view_street": "Three houses with many windows; one of them comes and goes",
+      "view_chance": "How likely the model has found the window after so many alternations, with a memory and without",
+      "view_measured": "Measured search times as bars: 0.9 seconds without an empty picture, 4.7 and 10.9 seconds with one",
+      "chart": {
+        "remembers": "remembers where it has looked",
+        "forgets": "forgets, and takes any windows every time",
+        "axis": "alternations from picture to picture"
+      },
+      "trick": {
+        "no_blink": "No empty picture in between",
+        "central": "With an empty picture: something most people mention",
+        "marginal": "With an empty picture: something nobody mentions",
+        "caption": "Rensink, O’Regan and Clark 1997: how long it took on average until someone named the change in a photograph."
+      },
+      "run": {
+        "title": "Which window is missing?",
+        "hint": "Start, and tap the window that comes and goes. By keyboard: arrow keys and Enter. Beside the start you can let the model search.",
+        "start": "Start",
+        "stop": "Stop",
+        "show": "Show it",
+        "model": "Let the model search",
+        "between": "Between the pictures",
+        "blink": "a blink",
+        "no_blink": "nothing",
+        "caption": "The two pictures in turn. At the end the thick frame shows the window. When the model searches, the windows it compares have thin frames and those it has done with a dot.",
+        "with_tile": "With the blink",
+        "without_tile": "Without the blink",
+        "finds": "middle time, finds: {{n}}",
+        "status": {
+          "idle": "Ready. Every start brings a new row of houses.",
+          "running": "The pictures take turns. One window comes and goes.",
+          "missed": "This place stays the same. Keep looking.",
+          "model_on": "The model is searching. It compares only the framed windows.",
+          "model_flash": "The model waits for the flash.",
+          "found": "Found after {{seconds}} s, that is {{alternations}} alternations. The model takes {{mean}} here on average. Look again: now you can’t miss it.",
+          "flashed": "Found after {{seconds}} s. Without the blink only one place flashes, and it calls the eye.",
+          "model_found": "The model found it after {{seconds}} s, having compared {{looked}} windows.",
+          "model_flashed": "The model has it at the first alternation, after {{seconds}} s: it is built that way, since only one place flashes.",
+          "late": "A minute is over. The framed window comes and goes.",
+          "shown": "The framed window comes and goes. Once you know it, it is hard to miss."
+        }
+      },
+      "play": {
+        "title": "A few at a time",
+        "hint": "A model of the search: at every blink it compares some windows, then goes on to the next. A new setting ends a search running above.",
+        "caption": "Stairs: how likely the window has been found. Strokes under the axis: your own finds with the blink.",
+        "status": "The model finds the window after {{mean}} alternations or {{seconds}} s on average, after {{latest}} alternations at the latest.",
+        "things": "Windows in the row of houses",
+        "things_hint": "More windows, a longer search.",
+        "held": "Windows held in mind at once",
+        "held_hint": "About 5 were measured, with plain rectangles.",
+        "shown": "A picture stands for",
+        "shown_hint": "The blink adds 80 ms.",
+        "mean_tile": "Search on average",
+        "forgetful_tile": "Without a memory",
+        "per_tile": "Time per window",
+        "blinks_tile": "Blinks"
+      },
+      "model": {
+        "intro": "When something vanishes before our eyes, it flashes there, and the flash calls the eye. If the screen is empty in between, everything flashes at once, and no place calls any more. All that is left is to compare the picture piece by piece. Across the empty picture one holds on to only a few things. Our model works out how long such a search takes.",
+        "pace": "An alternation lasts as long as a picture stands, plus the blink. If h windows are compared in it, each costs one h-th of that time.",
+        "chance": "No window is compared twice, and the missing one is as likely to be the first as the last. So the chance grows by the same step at every alternation until it reaches 1.",
+        "numbers": "With 48 windows and 5 at a time the model finds the window after 5.3 alternations or 3.4 s on average, after 10 alternations or 6.4 s at the latest. Each window costs 128 ms. With 24 windows it is 1.9 s on average.",
+        "forgets": "For comparison, a model that forgets where it has looked and takes any h windows every time. It may catch the same ones again and again and is never sure to be done.",
+        "memory": "With 48 windows the forgetful model takes 9.6 alternations or 6.1 s on average. Rensink’s experiments with rectangles suggest that we do remember the places we have searched. That does not mean that we still know what was there.",
+        "scene": "Nobody knows how many things the photographs of the 1997 experiment hold. Worked backwards with our model and 5 things at a time, the 17.1 alternations measured stand for a picture with 166 things. That is a figure of the model, not a count.",
+        "assumed": "The 5 comes from experiments with plain rectangles; for drawn windows it is assumed. Nor do people search in turn: what matters to them they check first."
+      },
+      "symbols": {
+        "T": "time from one picture to the next",
+        "ts": "how long a picture stands",
+        "tb": "how long the screen is empty",
+        "tau": "time per window",
+        "h": "windows held at once",
+        "N": "windows in the row of houses",
+        "k": "number of alternations",
+        "P": "chance that the window has been found after k alternations",
+        "Pz": "the same chance for the forgetful model",
+        "kbar": "alternations to the find, on average",
+        "kz": "the same for the forgetful model",
+        "r": "at which place in the order the missing window comes up"
+      },
+      "computed": {
+        "mean": "The missing window can come up at any place in the order. At place r it falls into alternation r over h, rounded up. The mean over all places is the average search.",
+        "drawn": "The row of houses is drawn by lot: which of the 60 places have a window, how it looks and which one is missing. So is the order in which the model searches. That is why there are empty places everywhere; a gap alone does not give the window away.",
+        "clock": "At the start a picture stands for 560 ms and the empty screen for 80 ms, as in the second experiment of 1997. That makes 1.6 blinks a second. The guidelines for accessible web pages allow at most three flashes in a second.",
+        "left_out": "Not in the model: that some things interest us more than others, where the eyes are pointing, that neighbouring windows can be seen as a group, and mistakes and tiredness. Your time also includes the finger’s way to the window."
+      },
+      "sweet": {
+        "trick": "That one misses the window is not because it is small or faint. It is because the blink hides its flash. Otherwise any sudden change calls the eye to itself. Without that call one sees a change only where one’s attention happens to be, and that is enough for a few things only.",
+        "numbers": "Ronald Rensink, Kevin O’Regan and James Clark measured this in 1997 with 48 colour photographs. Without an empty picture the change was named after 0.9 s on average. With 80 ms of empty picture it took 4.7 s for things most people mention when describing the photograph, and 10.9 s for things nobody mentions. If a word beforehand said what it was about, it went much faster: so the change was visible all along.",
+        "phi": "There too, the pause between two pictures decides what one sees:",
+        "stroop": "There too attention steers, and there too you measure yourself:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "changeblind": {
+          "marginal": {
+            "title": "What nobody mentions: 10.9 s",
+            "setting": "The page’s starting values: 640 ms from picture to picture.",
+            "reads": "17.1 alternations of 640 ms each.",
+            "why": "Checks that an alternation on the page lasts as long as in the experiment of 1997. The source rounds both figures, hence the small deviation."
+          },
+          "central": {
+            "title": "What most people mention: 4.7 s",
+            "setting": "The page’s starting values.",
+            "reads": "7.3 alternations of 640 ms each.",
+            "why": "Checks the same conversion on the source’s second figure."
+          },
+          "rate": {
+            "title": "128 ms a window",
+            "setting": "The page’s starting values: 5 windows at a time.",
+            "reads": "The time of an alternation, divided by the number of things held.",
+            "why": "Checks Rensink’s rule, by which he worked out the number of things held from the search time."
+          },
+          "mean": {
+            "title": "24 windows: 2.92 alternations",
+            "setting": "24 windows, 5 at a time.",
+            "reads": "The mean over all 24 places at which the missing window can come up.",
+            "why": "Checks the average search against a list one can write by hand.",
+            "step": "The source has a search that ends with the find and remembers the places. So 5 windows each come up in the 1st, 2nd, 3rd and 4th alternation, the last 4 in the 5th. Together that is 70, divided by 24."
+          },
+          "forgets": {
+            "title": "Without a memory: 12 alternations",
+            "setting": "48 windows, 4 at a time.",
+            "reads": "Every alternation hits with the same chance, 4 in 48.",
+            "why": "Checks the forgetful model against the sum over every length the search can have.",
+            "step": "The first hit in the k-th alternation has the chance p·(1 − p) to the power k − 1. Multiplied by k and summed over all k, that gives 1/p, here 48/4."
+          },
+          "blinks": {
+            "title": "Fewer than three flashes a second",
+            "setting": "The page’s starting values.",
+            "reads": "One blink in 0.64 s.",
+            "why": "Checks that the page stays under the limit of three flashes a second.",
+            "step": "One empty screen per alternation: the number per second is 1 divided by the length of an alternation, 1.5625. If the pictures stand longer, it is less."
+          }
+        }
+      },
+      "symbols": {
+        "changeblind_t": "time to the find",
+        "changeblind_k": "alternations to the find, measured",
+        "changeblind_T": "time from one picture to the next",
+        "changeblind_tau": "time per window",
+        "changeblind_h": "windows held at once",
+        "changeblind_kbar": "alternations to the find, on average",
+        "changeblind_kz": "the same for the forgetful model",
+        "changeblind_p": "chance of a hit in one alternation",
+        "changeblind_i": "number of the alternation",
+        "changeblind_f": "blinks a second"
+      }
+    }
+  }
+}

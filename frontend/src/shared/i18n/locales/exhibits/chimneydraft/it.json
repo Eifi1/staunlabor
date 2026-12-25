@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "chimneydraft": {
+      "at": {
+        "scene": "In casa arde un fuoco, sopra c’è un camino di otto metri. Nessuno pompa, nulla gira, eppure in basso entra di continuo aria fresca nel fuoco e in alto esce il fumo.",
+        "page": "Qui si mettono una accanto all’altra due colonne d’aria della stessa altezza: a sinistra l’aria esterna, a destra quella del camino. La più leggera sale. Lei sceglie altezza, larghezza e temperature e vede quanto tira e quanta aria passa."
+      },
+      "view_scene": "A sinistra, tratteggiata, una colonna dell’aria esterna; a destra un camino alto uguale con aria calda; in mezzo una freccia nel verso in cui l’aria spinge",
+      "view_chart": "Tiraggio e quantità d’aria secondo l’altezza del camino: il tiraggio sale in linea retta, l’aria sempre più piano",
+      "view_heat": "Tiraggio e quantità d’aria secondo la temperatura nel camino: il tiraggio continua a salire, la quantità d’aria ha un massimo",
+      "play": {
+        "title": "Faccia tirare il camino",
+        "hint": "«Inverno» è il camino di una casa con il fuoco, «Estate» lo stesso senza fuoco in un giorno caldo. «Torre» ha le misure della torre solare di Manzanares, in Spagna.",
+        "winter": "Inverno",
+        "summer": "Estate",
+        "tower": "Torre",
+        "wall": "Parete del camino",
+        "soot": "Fuligginosa",
+        "sheet": "Lamiera liscia",
+        "caption": "Più punti significano aria più densa. Altezza e larghezza non sono nella stessa scala, e l’aria veloce scorre qui più piano che in realtà. La colonna a sinistra serve solo al confronto.",
+        "height": "Altezza",
+        "height_hint": "Dal fuoco alla bocca. I segni: camino di casa, 8 m; torre solare, 194,6 m.",
+        "width": "Larghezza",
+        "width_hint": "Misurata all’interno, tonda. I segni: 20 cm e 10,16 m.",
+        "inside": "Temperatura dentro",
+        "inside_hint": "La media su tutta l’altezza. I segni: 20 °C senza fuoco, 150 °C con il fuoco.",
+        "outside": "Temperatura fuori",
+        "outside_hint": "I segni: 5 °C e 30 °C.",
+        "losses": "Resistenza lungo la via",
+        "losses_hint": "Tutto tranne la parete. 1 vuol dire via libera: si perde solo lo slancio dell’aria che esce. 13 vale con un fuoco di carbone sulla griglia.",
+        "status": {
+          "still": "Dentro e fuori la stessa temperatura: le due colonne pesano uguale e nulla tira.",
+          "up": "Tira: in basso l’aria esterna spinge con {{pa}} Pa in più. L’aria sale a {{v}} m/s, {{kg}} kg al minuto.",
+          "down": "Tira al contrario: dentro è più freddo e la colonna nel camino pesa di più. L’aria scende a {{v}} m/s, {{kg}} kg al minuto.",
+          "best": "Il massimo passerebbe a {{best}} °C; ora è il {{share}} % di quello."
+        },
+        "pull": "Tiraggio",
+        "speed": "Velocità dell’aria",
+        "flow": "Aria nel camino",
+        "best": "Temperatura migliore dentro",
+        "limit": "Al massimo, a ogni altezza",
+        "wall_share": "Resistenza della parete",
+        "weight": "{{kg}} kg al m²",
+        "outside_label": "Fuori {{c}} °C",
+        "inside_label": "Dentro {{c}} °C"
+      },
+      "chart": {
+        "pull": "Tiraggio",
+        "flow": "Aria nel camino",
+        "axis_share": "% del valore più alto",
+        "axis_height": "Altezza del camino, m",
+        "caption": "Il Suo camino a ogni altezza, 100 % a 200 m; i punti sono la Sua altezza. Alto il doppio tira il doppio, ma lascia passare meno del doppio dell’aria."
+      },
+      "heat": {
+        "pull": "Tiraggio",
+        "flow": "Aria nel camino",
+        "axis_share": "% del valore più alto",
+        "axis_heat": "Temperatura dentro, °C",
+        "caption": "Per il camino che ha impostato sopra. La linea punteggiata è la temperatura migliore: oltre, tira di più, ma passa meno aria. Dove le curve stanno sotto lo 0 %, dentro fa più freddo che fuori e l’aria scende."
+      },
+      "sweet": {
+        "trick": "Il trucco: in alto nulla aspira. L’aria fredda fuori spinge dentro dal basso, perché la sua colonna pesa di più. Otto metri d’aria a 5 °C pesano 10,2 kg su ogni metro quadrato, otto metri a 150 °C solo 6,7 kg.",
+        "numbers": "Sull’apertura di questo camino fanno 109 grammi di differenza. Bastano a spingere ogni minuto 3,7 kg d’aria attraverso il fuoco. Ogni metro di altezza aggiunge altrettanto: per questo un camino alto tira di più.",
+        "heat": "Più caldo però non è sempre meglio. L’aria calda sale più in fretta, ma è anche meno densa. Con 5 °C fuori passa più aria quando nel camino ci sono 283 °C. A 800 °C è solo l’88 % di quella."
+      },
+      "model": {
+        "intro": "Due colonne d’aria della stessa altezza poggiano sullo stesso suolo, una fuori, una nel camino. L’aria calda è meno densa, quindi la sua colonna pesa meno. In basso, dove si incontrano, la più pesante spinge di più.",
+        "pull": "Il tiraggio è la differenza dei due pesi su un metro quadrato. Cresce di pari passo con l’altezza.",
+        "pull_numbers": "Nel camino di casa sono 34 Pa, il peso di 3,5 kg su un metro quadrato. Con 16 m di altezza sarebbero 68 Pa.",
+        "way_intro": "Perché l’aria scorra, il tiraggio deve vincere ciò che ostacola: il fuoco, la parete del camino e l’inerzia dell’aria stessa.",
+        "way": "Andare il doppio più veloce richiede quattro volte il tiraggio. ζ riunisce ciò che si perde al fuoco e in uscita. La seconda parte è l’attrito alla parete: cresce con l’altezza ed è piccola nei camini larghi.",
+        "way_numbers": "Nel camino di casa la parete fa il 13 % della resistenza. Largo il doppio, 40 cm, lascia passare quattro volte più aria: 15,2 kg al minuto.",
+        "speed": "Le due equazioni insieme danno la velocità. In un camino altissimo frena solo la parete, che è lunga quanto il camino è alto. Così l’altezza si semplifica e resta una velocità massima.",
+        "speed_numbers": "Il camino di casa arriva a 2,3 m/s. Con 16 m tirerebbe il doppio, ma passerebbe solo un terzo d’aria in più. Alto otto volte tanto, con 64 m, sarebbe poco più del doppio. In questo modello non supererebbe mai 6,5 m/s.",
+        "best_intro": "Per il fuoco non conta la velocità, ma quanti chilogrammi d’aria arrivano.",
+        "best": "La massa è densità per velocità per area. È massima quando l’aria dentro è densa la metà di quella fuori. Per l’aria pura: il doppio più calda, contando in kelvin.",
+        "best_numbers": "Con 5 °C fuori sono 283 °C. Il massimo è piatto: già a 150 °C passa il 95 %, scaldare di più sarebbe uno spreco. Nell’Ottocento l’ingegnere William Rankine calcolò con fumi un po’ più pesanti dell’aria e trovò 318 °C con 10 °C fuori. La sua regola: caldo quasi da fondere il piombo.",
+        "summer": "Se fuori è più caldo che nel camino, tutto si inverte. In un giorno d’estate a 30 °C, l’aria nel camino, fresca a 20 °C, è la più pesante. Tira verso il basso con 3,1 Pa e l’aria scende a 0,59 m/s.",
+        "tower": "A chi costruisce abbastanza alto basta poco calore. A Manzanares, in Spagna, il sole scaldava l’aria sotto un grande tetto fino a 17 °C in più. Una torre di 194,6 m la tirava verso l’alto, fino a 12 o fino a 15 m/s secondo il passo della fonte. Il modello dà 12,7 m/s se null’altro ostacola.",
+        "to_balloon": "La stessa aria leggera regge anche una cesta con persone:",
+        "to_rijke": "E qui il proprio tiraggio fa suonare un tubo:"
+      },
+      "computed": {
+        "order": "La pagina calcola in ordine: dalle temperature le densità, da queste il tiraggio, poi la velocità e la quantità d’aria. Sono tutte formule chiuse, nulla è calcolato passo per passo.",
+        "density": "La densità dell’aria secca al livello del mare, dentro come fuori. Il doppio della temperatura in kelvin dà metà densità.",
+        "assumed": "I numeri della resistenza vengono da Péclet, come li riporta Rankine: 12 per la griglia, misurato su fuochi di carbone, più 1 per l’uscita; λ = 0,048 per pareti fuligginose è una sua stima. Per la lamiera liscia λ = 0,019. Un fuoco di legna o una stufa con serranda ha altri valori, da qui il cursore. Altezza, larghezza e 150 °C del camino di casa sono supposti.",
+        "left_out": "Fuori dal modello: il fumo si raffredda salendo, perciò un camino altissimo su un piccolo fuoco tira peggio che qui. Mancano anche il vento sulla bocca, il combustibile bruciato nel fumo e una casa così ermetica che quasi non entra aria."
+      },
+      "symbols": {
+        "dp": "Tiraggio: la differenza delle due pressioni in basso",
+        "g": "Accelerazione di gravità, 9,81 m/s²",
+        "H": "Altezza del camino",
+        "rhoo": "Densità dell’aria fuori",
+        "rhoi": "Densità dell’aria dentro",
+        "v": "Velocità dell’aria nel camino",
+        "zeta": "Resistenza del fuoco e dell’uscita",
+        "lambda": "Attrito della parete: fuligginosa 0,048, lamiera liscia 0,019",
+        "D": "Larghezza interna del camino",
+        "Ti": "Temperatura dentro, contata dallo zero assoluto",
+        "To": "Temperatura fuori, contata dallo zero assoluto",
+        "p": "Pressione dell’aria al livello del mare, 101 325 Pa",
+        "vmax": "Velocità che nessuna altezza supera",
+        "m": "Massa d’aria al secondo",
+        "A": "Area dell’apertura",
+        "rho": "Densità dell’aria",
+        "M": "Massa di una mole d’aria, 0,02896 kg/mol",
+        "R": "Costante dei gas, 8,314 J/(mol·K)",
+        "T": "Temperatura, contata dallo zero assoluto"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "chimneydraft_dp": "Tiraggio: la differenza delle due pressioni in basso",
+        "chimneydraft_g": "Accelerazione di gravità, 9,81 m/s²",
+        "chimneydraft_H": "Altezza del camino",
+        "chimneydraft_rhoo": "Densità dell’aria fuori",
+        "chimneydraft_rhoi": "Densità dell’aria dentro",
+        "chimneydraft_v": "Velocità dell’aria nel camino",
+        "chimneydraft_zeta": "Resistenza del fuoco e dell’uscita",
+        "chimneydraft_lambda": "Attrito della parete: fuligginosa 0,048, lamiera liscia 0,019",
+        "chimneydraft_D": "Larghezza interna del camino",
+        "chimneydraft_Ti": "Temperatura dentro, contata dallo zero assoluto",
+        "chimneydraft_To": "Temperatura fuori, contata dallo zero assoluto",
+        "chimneydraft_p": "Pressione dell’aria al livello del mare, 101 325 Pa",
+        "chimneydraft_C": "Gravità per massa molare dell’aria diviso la costante dei gas, 0,0342 K/m"
+      },
+      "cases": {
+        "chimneydraft": {
+          "inches": {
+            "title": "Una ciminiera di 100 piedi: 0,67 pollici d’acqua",
+            "setting": "Alta 30,48 m, 260 °C dentro, 15,6 °C fuori. La larghezza di 1,5 m non conta per il tiraggio.",
+            "reads": "Il tiraggio.",
+            "why": "Verifica il tiraggio con l’esempio nel manuale di un costruttore di caldaie. Il suo risultato equivale a 166,9 Pa, arrotondato a due cifre; la pagina dà 167,6 Pa."
+          },
+          "peclet": {
+            "title": "Camino di casa secondo Péclet: 2,34 m/s",
+            "setting": "Alto 8 m, largo 20 cm, fuligginoso, 150 °C dentro, 5 °C fuori, fuoco di carbone sulla griglia.",
+            "reads": "La velocità dell’aria.",
+            "why": "Verifica la velocità con la formula di Péclet e i suoi numeri, come la stampa Rankine. Lì sono piedi e un quarto della larghezza, qui metri e la larghezza intera."
+          },
+          "tower": {
+            "title": "Torre solare di Manzanares: da 12 a 15 m/s",
+            "setting": "Alta 194,6 m, larga 10,16 m, lamiera liscia, 17 °C più caldo dentro che fuori, null’altro in mezzo.",
+            "reads": "La velocità dell’aria.",
+            "why": "Verifica la velocità con quanto è riportato dell’impianto reale. La fonte dà «fino a» 12 m/s in un punto e al massimo 15 m/s in un altro, e «fino a» 17 °C, non per forza insieme. Il confronto è con il valore di mezzo, 13,5 m/s; la tolleranza arriva a entrambi. La pagina dà 12,7 m/s. Non conosce il tetto e la turbina, che frenano anch’essi; che stia nel mezzo è in parte fortuna."
+          },
+          "summer": {
+            "title": "Estate senza fuoco: 3,1 Pa verso il basso",
+            "setting": "Il camino di casa, 20 °C dentro, 30 °C fuori.",
+            "reads": "Il tiraggio, con il suo segno.",
+            "why": "Verifica che il tiraggio si inverta. La fonte arrotonda la costante a 0,0342 K/m, da qui la piccola differenza."
+          },
+          "best": {
+            "title": "Temperatura migliore con 10 °C fuori: 293 °C",
+            "setting": "Il camino di casa con 10 °C fuori, l’interno già impostato a 293 °C.",
+            "reads": "La temperatura migliore dentro.",
+            "why": "Verifica dove passa più aria. Rankine dà 318 °C per i fumi, perché li prende quattro centesimi più pesanti dell’aria.",
+            "step": "In Rankine il gas è allora denso la metà dell’aria esterna. L’aria dimezza la densità quando la sua temperatura in kelvin raddoppia: 2 · 283,15 K = 566,3 K, cioè 293 °C."
+          },
+          "duct": {
+            "title": "Condotto di ventilazione d’inverno: 3,19 m/s",
+            "setting": "Alto 8 m, largo 20 cm, lamiera liscia, 20 °C dentro, −10 °C fuori, null’altro in mezzo.",
+            "reads": "La velocità dell’aria.",
+            "why": "Verifica la velocità senza fuoco, con il solo calore della stanza. La fonte calcola un condotto di soli 3,5 m nella stessa casa e ottiene 3,7 m/s.",
+            "step": "La formula della fonte, con il condotto lungo quanto è alta la colonna: √(2 · 9,81 · 0,114 · 8 / (0,019 · 8 / 0,2 + 1)) = 3,19 m/s."
+          }
+        }
+      }
+    }
+  }
+}

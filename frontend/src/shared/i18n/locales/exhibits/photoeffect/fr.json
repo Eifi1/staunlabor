@@ -1,0 +1,192 @@
+{
+  "experiments": {
+    "photoeffect": {
+      "at": {
+        "tube": "Dans un tube vidé de son air se trouve une plaque de métal, avec un collecteur en face. La lumière tombe sur la plaque. Si elle en arrache des électrons, ils volent de l’autre côté et l’appareil indique un courant.",
+        "play": "Commencez par la vive lampe rouge : rien. Prenez ensuite l’ultraviolette, cent mille fois plus faible. Cherchez alors la couleur à laquelle tout commence, puis freinez les électrons jusqu’à ce qu’aucun n’arrive plus.",
+        "real": "Wilhelm Hallwachs l’a observé au XIXᵉ siècle sur une plaque de zinc : fraîchement nettoyée et chargée négativement, elle perdait sa charge sous la lumière ultraviolette."
+      },
+      "scene": {
+        "current": "Courant : {{i}}",
+        "brake": "Frein : {{u}} V",
+        "light": "{{nm}} nm",
+        "unseen": "{{nm}} nm, invisible",
+        "plate": "Plaque",
+        "collector": "Collecteur"
+      },
+      "energy": {
+        "axis": "Énergie en eV",
+        "inside": "dans la plaque",
+        "between": "entre plaque et collecteur",
+        "caption": "La flèche est l’énergie d’un quantum de lumière, la marche ce que coûte la sortie de la plaque. La tension de freinage y ajoute une rampe. Si la flèche dépasse la marche, l’électron le plus rapide poursuit à cette hauteur, jusqu’au collecteur ou jusqu’à la rampe."
+      },
+      "chart": {
+        "axis_current": "Courant au collecteur",
+        "axis_brake": "Tension de freinage U en V",
+        "nothing": "Cette lumière ne libère rien de la plaque.",
+        "caption": "En épais la lumière réglée, en fin la même lumière à demi-puissance : moitié moins de courant, mais les deux finissent à la même tension U₀. La fin découle de l’équation d’Einstein, la forme de la courbe est notre hypothèse."
+      },
+      "line": {
+        "axis_volts": "Tension U₀ qui arrête tous les électrons, en V",
+        "axis_frequency": "Fréquence de la lumière en THz",
+        "sodium": "Sodium, mesuré en 1916",
+        "zinc": "Zinc, calculé"
+      },
+      "play": {
+        "title": "Une plaque, une lumière et un frein",
+        "hint": "Choisissez un métal et l’une des deux lampes, ou réglez vous-même la couleur et la puissance de la lumière. La tension de freinage repousse les électrons vers la plaque.",
+        "red": "Rouge vif",
+        "uv": "UV faible",
+        "metal": "Métal de la plaque",
+        "metals": {
+          "caesium": "Césium",
+          "sodium": "Sodium",
+          "zinc": "Zinc",
+          "copper": "Cuivre"
+        },
+        "colour": "Longueur d’onde λ",
+        "colour_hint": "La couleur de la lumière : 700 nm est un rouge profond, 400 nm un violet, et en dessous se trouve l’ultraviolet invisible. Le repère est la limite de ce métal : seules des ondes plus courtes libèrent des électrons.",
+        "power": "Puissance P",
+        "power_hint": "Autant de lumière tombe sur un centimètre carré de la plaque. Dix fois plus de puissance, ce sont dix fois plus de quanta, chacun aussi grand qu’avant.",
+        "brake": "Tension de freinage U",
+        "brake_hint": "Le collecteur est d’autant de volts plus négatif que la plaque. Un électron n’arrive que si son énergie y suffit.",
+        "work": "Travail de sortie W",
+        "work_hint": "Ce qu’il en coûte à un électron de quitter la plaque, en électronvolts (eV). Un électron gagne un eV en traversant un volt.",
+        "caption": "Au ralenti, pas à l’échelle : une petite onde représente un quantum de lumière, un point un électron. Dans le modèle, au plus un quantum sur cinquante libère un électron ; dans le dessin, bien davantage, pour qu’on voie quelque chose.",
+        "quantum_tile": "Un quantum de lumière",
+        "quanta_tile": "Quanta sur la plaque",
+        "current_tile": "Courant au collecteur",
+        "stop_tile": "Les arrête tous : U₀",
+        "speed_note": "les plus rapides : {{v}} km/s",
+        "edge_tile": "Limite du métal",
+        "wait_tile": "Le temps qu’il faudrait à une onde",
+        "status": {
+          "none": "Un quantum de lumière apporte {{quantum}} eV, un électron a besoin de {{work}} eV. Il n’en sort aucun, et davantage de lumière de cette couleur n’y change rien.",
+          "enough": "Un quantum de lumière apporte {{quantum}} eV, soit {{over}} eV de plus qu’il n’en faut à un électron pour quitter la plaque.",
+          "arrive": "Des électrons atteignent le collecteur.",
+          "turned": "Des électrons sortent, mais la tension de freinage les ramène tous.",
+          "edge": "C’est la limite : un quantum de lumière apporte juste ce qu’il faut à un électron, {{work}} eV."
+        }
+      },
+      "model": {
+        "intro": "On mesure trois choses. Chaque métal a une limite : une lumière d’ondes plus longues ne libère pas d’électrons. Davantage de lumière de la même couleur libère plus d’électrons, mais pas de plus rapides. Et ils sortent presque aussitôt, en moins d’un milliardième de seconde. Einstein l’a expliqué ainsi en 1905 : la lumière cède son énergie par portions, les quanta.",
+        "quantum": "L’énergie d’un quantum ne dépend que de la couleur. La lumière violette a une fréquence plus élevée que la rouge, ses quanta sont donc plus grands.",
+        "ev": "Pour des énergies aussi petites, on emploie l’électronvolt (eV) : ce qu’un électron gagne en traversant un volt. Un quantum de lumière rouge de 650 nm a 1,91 eV, un quantum d’ultraviolet de 253,7 nm 4,89 eV.",
+        "einstein": "Un quantum cède son énergie à un électron. Quitter le métal coûte W, et K reste aux plus rapides. Si h·f est plus petit que W, aucun ne sort.",
+        "edge": "Voilà la limite. Pour le zinc, avec 4,3 eV, elle est à 288 nm, dans l’ultraviolet, pour le sodium, avec 2,28 eV, à 544 nm, dans le vert, pour le césium, avec 2,1 eV, à 590 nm, dans le jaune.",
+        "stopping": "Une tension de freinage prend de l’énergie à chaque électron. À U₀, même les plus rapides n’arrivent plus. Tracée selon la fréquence, U₀ donne une droite, et sa pente h/e est la même pour tous les métaux.",
+        "count": "Autant de quanta frappent la plaque par seconde. Deux fois plus de lumière de la même couleur, ce sont deux fois plus de quanta, chacun aussi grand.",
+        "lamps": "La lampe rouge envoie sur le zinc 3,3·10¹⁷ quanta par seconde, chacun avec 1,91 eV au lieu des 4,3 nécessaires : rien ne sort. L’ultraviolette en envoie 1,3·10¹², environ 260 000 fois moins, chacun avec 4,89 eV. Si, comme nous le supposons, environ un sur 2900 libère un électron, cela fait 440 millions d’électrons par seconde, un courant de 70,5 billionièmes d’ampère (pA).",
+        "standing": "Est-ce la preuve que la lumière est faite de particules ? En toute rigueur, non : de telles expériences pourraient en principe s’expliquer aussi par une théorie de la matière assez complète, sans portions dans la lumière elle-même. Seules des mesures de la façon dont les photons arrivent ensemble ont démontré, dans les années 1970 et 1980, des effets quantiques de la lumière.",
+        "daily": "Dans les cellules solaires et les appareils photo, la lumière met aussi des électrons en mouvement, mais ils y restent dans le semi-conducteur. Là aussi, un quantum doit apporter assez, au moins ce qu’on appelle la bande interdite."
+      },
+      "computed": {
+        "system": "Le quantum, la limite, U₀ et la vitesse découlent de l’équation d’Einstein et des valeurs fixées de h, c et e. Combien d’électrons sortent et comment la tension de freinage les trie est une estimation.",
+        "current": "Le courant au collecteur : les quanta par seconde, fois la part qui libère un électron, fois sa charge. Près de la limite, cette part croît avec le carré de l’énergie restante. La parenthèse compte en électronvolts ; nous traitons la tension de freinage comme si la marche était plus haute de e·U.",
+        "yield": "Le facteur y est une hypothèse : un millième par électronvolt au carré. Il dépend beaucoup de la surface. Un manuel sur les sources d’électrons donne, à 266 nm et dans un champ électrique intense, 0,014 % des quanta pour le cuivre et 0,62 % pour le magnésium. Les courants de cette page sont donc des exemples, pas des prédictions.",
+        "wait": "Si l’énergie de la lumière arrivait uniformément répartie, un électron devrait attendre qu’il en soit tombé assez sur la surface de son atome. Estimé avec un atome large de 0,1 nm, ce serait pour le zinc 1,9 heure sous la faible lampe ultraviolette et 0,07 seconde sous la rouge, et le rouge devrait suffire lui aussi. On mesure moins d’un milliardième de seconde.",
+        "flight": "C’est ainsi que les électrons du dessin traversent le champ de freinage uniforme, comme une pierre lancée en l’air : de l’autre côté, ou en arrière.",
+        "surface": "Le travail de sortie tient à la surface, pas seulement au métal. Pour le sodium, il vaut ici 2,28 eV, dans une autre table 2,75, et le sodium fraîchement coupé de Millikan avait 1,82.",
+        "left_out": "Ne sont pas calculés la tension de contact entre deux métaux différents, la chaleur des électrons, qui estompe un peu la limite, la lumière que la plaque renvoie, et deux quanta sur un même électron, ce qui arrive avec des lasers très puissants."
+      },
+      "sweet": {
+        "trick": "C’est chaque portion qui compte, pas la somme. Une vive lumière rouge apporte énormément de quanta, mais chacun est trop petit, et un électron ne les met pas de côté. De l’ultraviolet il en vient peu, mais chacun suffit à lui seul.",
+        "numbers": "Le zinc demande 4,3 eV. Un quantum rouge de 650 nm apporte 1,91, un quantum ultraviolet de 253,7 nm 4,89.",
+        "caption": "Points : le sodium de Millikan de 1916, lu sur ses courbes, plus la tension de contact de 2,51 V qu’il a mesurée. Droites : pente h/e, pour le sodium à partir de la limite qu’il a trouvée, pour le zinc à partir de 288 nm.",
+        "millikan": "En 1916, Robert Millikan a trouvé pour le sodium 4,124·10⁻¹⁵ volt par hertz, avec une incertitude indiquée d’un demi pour cent ; h/e vaut 4,136·10⁻¹⁵. L’équation d’Einstein, écrivait-il, semblait dans chaque cas prédire exactement ce qu’on observe. Et pourtant, dans le même article, la théorie qui la fonde, la lumière par portions, lui paraissait « tout à fait intenable ». Einstein a reçu le prix Nobel de physique 1921 spécialement pour cette loi."
+      },
+      "symbols": {
+        "E": "énergie d’un quantum de lumière",
+        "h": "constante de Planck, 6,626·10⁻³⁴ J·s",
+        "f": "fréquence de la lumière",
+        "c": "vitesse de la lumière, 299 792 458 m/s",
+        "lambda": "longueur d’onde de la lumière",
+        "K": "énergie des électrons les plus rapides hors de la plaque",
+        "hf": "énergie d’un quantum de lumière",
+        "W": "travail de sortie : ce que coûte la sortie du métal",
+        "lambda0": "plus grande longueur d’onde qui libère encore des électrons",
+        "U0": "tension de freinage qui arrête tous les électrons",
+        "e": "charge d’un électron, sans son signe, 1,602·10⁻¹⁹ C",
+        "f0": "fréquence à la limite, W/h",
+        "n": "quanta par seconde",
+        "P": "puissance de la lumière sur la plaque",
+        "I": "courant au collecteur",
+        "y": "rendement, supposé 0,001",
+        "U": "tension de freinage réglée",
+        "t": "attente, si la lumière était uniformément répartie",
+        "S": "puissance de la lumière par surface",
+        "a": "largeur d’un atome, 0,1 nm",
+        "s": "position entre la plaque (0) et le collecteur (1)",
+        "K_one": "énergie de cet électron à la plaque",
+        "tau": "temps, compté en vols d’un électron de 1 eV non freiné"
+      },
+      "view_scene": "Le tube : les quanta de lumière volent de la lampe à la plaque de métal, les électrons libérés de la plaque au collecteur",
+      "view_energy": "L’énergie d’un quantum de lumière à côté de la marche qu’un électron doit franchir pour quitter la plaque",
+      "view_current": "Le courant au collecteur selon la tension de freinage, pour la lumière réglée et pour moitié moins",
+      "view_millikan": "La tension qui arrête tous les électrons selon la fréquence de la lumière, avec les relevés de Millikan de 1916"
+    },
+    "checks": {
+      "cases": {
+        "photoeffect": {
+          "zinc_edge": {
+            "title": "Le zinc à partir de 288,3 nm",
+            "setting": "Zinc (4,3 eV), lumière de 288 nm, 100 mW, sans tension de freinage.",
+            "reads": "Wikipédia : K = hν − W, et W = hν₀. HyperPhysics : zinc 4,3 eV. NIST : h = 4,135 667 696·10⁻¹⁵ eV/Hz. Donc λ₀ = hc/W = 288,34 nm.",
+            "why": "Vérifie la limite à laquelle les électrons commencent à sortir. Exact aux chiffres coupés de h près."
+          },
+          "green": {
+            "title": "Un quantum de lumière verte : 3,58·10⁻¹⁹ J",
+            "setting": "Lumière de 555 nm, 100 mW, sur du zinc.",
+            "reads": "Wikipédia : dans une lumière verte de 555 nm, chaque photon a une énergie E = hf = 3,58·10⁻¹⁹ J.",
+            "why": "Vérifie l’énergie d’un quantum, dont découle tout le reste. La source donne trois chiffres."
+          },
+          "slope": {
+            "title": "La pente de Millikan : 4,124·10⁻¹⁵ V/Hz",
+            "setting": "Sodium (2,28 eV), lumière de 433,9 et de 253,5 nm, 0,001 mW.",
+            "reads": "Millikan 1916 : la pente de la droite du sodium est 4,124·10⁻¹⁵, son incertitude d’au plus environ 1 sur 200, soit 0,5 %.",
+            "why": "Vérifie sur une mesure à quel point U₀ croît avec la fréquence : deux tensions de la page, divisées par l’écart des fréquences. On admet les 0,5 % de Millikan lui-même."
+          },
+          "line_2535": {
+            "title": "L’onde la plus courte de Millikan : 3,03 V",
+            "setting": "Le sodium frais de Millikan (1,8156 eV), lumière de 253,5 nm, 0,001 mW.",
+            "reads": "Millikan 1916 : avec la raie 2535 Å, le courant finissait à 0,52 V, à quoi s’ajoute la tension de contact mesurée de 2,51 V. Sa limite était à 43,9·10¹³ Hz.",
+            "why": "Vérifie sur une mesure U₀ elle-même, pas seulement la pente. On admet 2 % : la tension et la limite sont lues sur ses courbes."
+          },
+          "current": {
+            "title": "70,5 billionièmes d’ampère",
+            "setting": "Zinc (4,3 eV), lumière de 253,7 nm, 0,001 mW, sans tension de freinage.",
+            "reads": "Wikipédia : le rendement quantique est (courant/charge d’un électron)/(puissance de la lumière/énergie d’un photon). Rao et Dowell : près de la limite, il est proportionnel à (hν − W)².",
+            "why": "Vérifie comment la page compte quanta et électrons. Exact aux chiffres coupés de h près.",
+            "step": "Les deux règles ensemble, avec notre hypothèse d’un millième par eV² : 10⁻⁶ W divisés par 4,887 eV font 1,277·10¹² quanta par seconde, dont 0,587² millièmes, fois la charge d’un électron : 7,05·10⁻¹¹ A."
+          },
+          "wave_wait": {
+            "title": "Une onde mettrait 6889 secondes",
+            "setting": "Zinc (4,3 eV), lumière de 253,7 nm, 0,001 mW.",
+            "reads": "Cours NPTEL, exemple 8 : sur un atome de 10⁻⁸ cm de diamètre tombent 10⁻¹⁶ cm² du faisceau ; l’énergie nécessaire, divisée par cette puissance, est l’attente selon la théorie ondulatoire.",
+            "why": "Vérifie l’estimation sur laquelle échoue l’image de l’onde : on mesure moins d’un milliardième de seconde. Exact aux arrondis près.",
+            "step": "L’exemple prend 1 mW sur 0,1 cm² et 10 eV. Ici, ce sont 0,001 mW sur 1 cm², soit 0,01 W/m², et 4,3 eV pour le zinc : 6,89·10⁻¹⁹ J divisés par 10⁻²² W."
+          }
+        }
+      },
+      "symbols": {
+        "photoeffect_lambda0": "plus grande longueur d’onde qui libère encore des électrons",
+        "photoeffect_h": "constante de Planck",
+        "photoeffect_c": "vitesse de la lumière",
+        "photoeffect_W": "travail de sortie du métal",
+        "photoeffect_E": "énergie d’un quantum de lumière",
+        "photoeffect_f": "fréquence de la lumière",
+        "photoeffect_lambda": "longueur d’onde de la lumière",
+        "photoeffect_U0": "tension de freinage qui arrête tous les électrons",
+        "photoeffect_e": "charge élémentaire",
+        "photoeffect_V0": "tension lue, à laquelle le courant finit",
+        "photoeffect_UK": "tension de contact entre les deux métaux",
+        "photoeffect_I": "courant au collecteur",
+        "photoeffect_P": "puissance de la lumière",
+        "photoeffect_y": "rendement, supposé 0,001",
+        "photoeffect_t": "attente",
+        "photoeffect_S": "puissance de la lumière par surface, 0,01 W/m²",
+        "photoeffect_a": "largeur d’un atome, 0,1 nm"
+      }
+    }
+  }
+}

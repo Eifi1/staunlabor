@@ -13,7 +13,7 @@ neither and says it is doubtful. The oil's 0.45 % is the middle of the source's
 span, this site's choice.
 
 There is no time loop: the page draws the browser port (``simulate/press.ts``),
-held to this engine by ``engine-cases.json``; what is measured here is the
+held to this engine by ``simulate/cases``; what is measured here is the
 engine's :func:`figures`.
 """
 

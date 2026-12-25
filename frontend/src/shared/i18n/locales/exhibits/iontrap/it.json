@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "iontrap": {
+      "at": {
+        "trap": "Fra quattro aste di metallo è sospeso un singolo atomo carico, uno ione, nel vuoto. Niente lo tocca. Un laser lo fa brillare, e una fotocamera sensibile lo mostra come un punto di luce.",
+        "field": "A tenerlo è un campo elettrico. Un campo fermo non ci riesce: se in una direzione spinge lo ione verso il centro, nell’altra lo tira fuori. Perciò si inverte il campo, molti milioni di volte al secondo.",
+        "you": "Qui Lei ferma il campo o lo lascia alternare, e sceglie lo ione, la tensione e la frequenza. Con i valori iniziali tutto va 23,5 milioni di volte più lento che nella realtà."
+      },
+      "view_scene": "Uno ione come pallina su una sella che si ribalta in su e in giù, e sotto il suo percorso fra quattro aste",
+      "view_chart": "Il percorso dello ione nel tempo nelle due direzioni, fra le aste",
+      "view_edge": "Il numero q dei tre ioni a questa tensione e frequenza, e il limite fino al quale il campo tiene",
+      "view_trick": "Due cicli del campo: sopra il tremolio dello ione, sotto la spinta verso l’interno e verso l’esterno",
+      "scene": {
+        "energy": "Energia dello ione nel campo",
+        "rods": "La trappola, vista lungo le aste"
+      },
+      "chart": {
+        "rod": "asta",
+        "a": "direzione A",
+        "b": "direzione B",
+        "flips": "{{n}} cicli",
+        "caption": "Il percorso dello ione dopo il rilascio, verso le aste A e verso le aste B. Le aste stanno in alto e in basso; una croce segna dove lo ione urta."
+      },
+      "lanes": {
+        "caption": "Decide un solo numero, q. Colorato: fin dove tiene il campo alternato. A pari tensione gli ioni leggeri hanno un q più grande di quelli pesanti; una freccia vuol dire: ancora più a destra."
+      },
+      "trick": {
+        "farther": "più in fuori",
+        "nearer": "più in dentro",
+        "inwards": "spinta verso l’interno: {{times}} volte",
+        "outwards": "verso l’esterno: {{times}} volte",
+        "caption": "Due cicli del campo con i valori iniziali, in prima approssimazione. Sopra: dov’è lo ione. Sotto: quanto spinge lì il campo, rispetto a uno ione che non trema."
+      },
+      "play": {
+        "title": "Lasciare andare uno ione",
+        "hint": "Fermi il campo: lo ione scappa. Lo lasci alternare di nuovo e poi alzi la tensione finché lo ione si perde lo stesso.",
+        "let_go": "Rilasciare",
+        "caption": "Sopra, l’energia dello ione come una sella: viene tirato in discesa. L’altezza non è un’altezza nello spazio. Lo ione parte a circa 0,2 mm dal centro perché si veda il percorso; uno ione raffreddato con luce laser si muove molto meno.",
+        "field": "Il campo",
+        "fields": {
+          "still": "fermo",
+          "flip": "alterna"
+        },
+        "ion": "Lo ione",
+        "ions": {
+          "magnesium": "Magnesio",
+          "calcium": "Calcio",
+          "barium": "Bario"
+        },
+        "volts": "Tensione",
+        "volts_hint": "Il valore massimo della tensione alternata fra le due coppie di aste. Il segno, 1600 V, è la nostra scelta per la trappola di Innsbruck.",
+        "mhz": "Frequenza",
+        "mhz_hint": "Quanti milioni di volte al secondo il campo va e torna. Il segno, 23,5 MHz, è la frequenza della trappola di Innsbruck.",
+        "q": "Numero q (tiene sotto 0,908)",
+        "edge": "Tiene sotto",
+        "swing": "Oscillazione lenta",
+        "swing_note": "formula semplice: {{simple}} MHz",
+        "depth": "Tenuta fino all’asta, circa",
+        "pair": "Due ioni vicini",
+        "pair_note": "tenuti a {{mhz}} MHz lungo le aste",
+        "nothing": "niente tiene",
+        "status": {
+          "still": "Il campo è fermo: lo ione rotola giù dalla sella e urta un’asta dopo {{time}} ns.",
+          "held": "Lo ione resta in trappola: oscilla lentamente attorno al centro, {{swing}} milioni di volte al secondo, e in più trema al ritmo del campo.",
+          "wide": "Vicino al centro lo ione resterebbe in trappola. Rilasciato così in fuori, oscilla più largo della trappola e urta un’asta dopo {{time}} ns.",
+          "lost": "Perso: con q = {{q}} il campo alternato non tiene questo ione. Urta un’asta dopo {{time}} ns."
+        }
+      },
+      "model": {
+        "intro": "Lo ione qui è un atomo a cui manca un elettrone: porta una carica elementare positiva. Il modello lo segue di traverso alle aste, in due direzioni; lungo le aste, in una vera trappola, lo tengono due punte a tensione costante.",
+        "saddle": "L’energia elettrica dello ione fra le aste: una sella, in salita verso una coppia di aste, in discesa verso l’altra. Il coseno la ribalta al ritmo della tensione.",
+        "still": "Perché senza alternanza non funziona mai: nello spazio vuoto le curvature dell’energia elettrica nelle tre direzioni si annullano sempre. Se in una direzione si sale, in un’altra si scende; una conca non c’è (teorema di Earnshaw). A 1600 V lo ione di calcio di questa pagina urta un’asta dopo 36 ns.",
+        "motion": "Massa per accelerazione uguale forza, per ogni direzione da sola. Le due equazioni differiscono solo nel segno: ciò che in x spinge verso il centro, in y tira fuori, e mezza oscillazione dopo il contrario.",
+        "q": "Se si conta il tempo in cicli del campo, resta un solo numero. Sotto 0,908 uno ione vicino al centro resta in trappola, sopra si perde, comunque lo si rilasci; solo molto oltre i valori di questa pagina ci sarebbero di nuovo fasce strette che tengono.",
+        "q_numbers": "Le misure della trappola seguono quelle di una di Innsbruck: circa 0,8 mm dal centro alle aste, 23,5 MHz, calcio-40. Con 1600 V q = 0,554, e lo ione si perde da 2624 V in su. La fonte dice solo alcuni kilovolt da picco a picco. Abbiamo scelto i 1600 V in modo che lo ione oscilli vicino ai 5,0 MHz osservati là: nel modello a 4,94. Questo quindi non conferma il modello.",
+        "mass": "Più lo ione è leggero, più grande è q. A 23,5 MHz il magnesio si perde già da 1575 V, il bario solo da 9055 V. Così si separano gli atomi secondo la massa; un parente di questa trappola è uno spettrometro di massa molto diffuso. E funziona anche in grande: nel 1959 granelli di alluminio carichi stettero sospesi in una trappola così, a circa 50 Hz.",
+        "bowl": "Finché q è piccolo, il campo alternato agisce in media come una scodella rotonda. Lo ione vi oscilla con la pulsazione ω; D è l’altezza a cui arriva la scodella alle aste. Quest’altezza è ricavata qui.",
+        "bowl_numbers": "Con i valori iniziali la formula semplice dà 4,60 MHz invece di 4,94: q è già un po’ grande per lei. La scodella è profonda circa 111 eV (una carica elementare guadagna 1 eV attraversando 1 V). Un atomo a temperatura ambiente porta in media solo 0,04 eV di energia cinetica.",
+        "pair": "Due ioni nella stessa trappola si respingono e si fermano dove la trappola li stringe altrettanto forte.",
+        "pair_numbers": "Con 1,2 MHz lungo le aste, per il calcio sono 5,0 µm. A Innsbruck gli ioni stavano così distanti, abbastanza perché un raggio laser ne colpisse uno alla volta.",
+        "disc": "Nella sua conferenza Nobel del 1989 Wolfgang Paul mostrò l’idea con una sfera d’acciaio su un disco a forma di sella che girava. È simile, ma non è lo stesso: nella trappola la sella non gira, si ribalta, e vale un’altra equazione.",
+        "uses": "Per la trappola ionica Hans Dehmelt e Wolfgang Paul ricevettero nel 1989 una metà del premio Nobel per la fisica, Norman Ramsey l’altra. Oggi gli ioni intrappolati servono da orologi molto precisi e da elementi di computer quantistici."
+      },
+      "computed": {
+        "system": "Ognuna delle due direzioni è un’equazione differenziale del secondo ordine, cioè due numeri: posizione e velocità. Il suo coefficiente varia al ritmo del campo; è l’equazione di Mathieu.",
+        "matrix": "Poiché l’equazione è lineare, ogni ciclo del campo fa la stessa cosa a posizione e velocità: le moltiplica per una matrice M. Se la somma della sua diagonale è minore di 2 in valore assoluto, i suoi autovalori stanno sul cerchio unitario e niente cresce.",
+        "solved": "La pagina calcola il percorso con il metodo classico di Runge-Kutta, 100 passi per ciclo, per 24 cicli o fino all’asta. Per M calcola un ciclo in 400 passi dalle partenze (1, 0) e (0, 1). Il limite q = 0,908 è stato trovato per bisezione; da M segue anche l’oscillazione lenta.",
+        "left_out": "Tralasciati: le punte alla fine delle aste, il cui campo spinge un po’ in fuori lo ione; la vera forma delle aste; i campi parassiti che spostano lo ione dal centro; il laser che lo raffredda e lo fa brillare; e la meccanica quantistica, a cui obbedisce uno ione raffreddato quasi fino alla quiete."
+      },
+      "sweet": {
+        "trick": "Il campo spinge lo ione verso l’interno tanto a lungo quanto verso l’esterno, e si direbbe che si annulli. Ma più in fuori il campo è più forte, e lo ione trema al suo ritmo. Quando il campo spinge verso l’interno, lo ione è proprio più in fuori; quando spinge verso l’esterno, è più in dentro. Perciò ogni volta vince la spinta verso l’interno.",
+        "numbers": "Con i valori iniziali la spinta verso l’interno è, nel momento più forte, 1,28 volte quella su uno ione che non trema, quella verso l’esterno solo 0,72 volte: in prima approssimazione, valida per q piccolo.",
+        "limit": "Troppo fa male: con più tensione lo ione trema di più, e da q = 0,908 le sue oscillazioni crescono invece di restare piccole. Allora aiuta meno tensione o un’alternanza più rapida.",
+        "kapitza": "Un parente stretto di questo trucco tiene dritta un’asta nell’exhibit «Il pendolo che sta a testa in giù»."
+      },
+      "symbols": {
+        "W": "energia elettrica dello ione",
+        "e": "carica elementare, la carica dello ione",
+        "V0": "valore massimo della tensione fra le coppie di aste",
+        "r0": "distanza dal centro alle aste",
+        "Omega": "pulsazione del campo, 2π per la sua frequenza",
+        "t": "tempo",
+        "xy": "posizione dello ione dal centro, verso le due coppie di aste",
+        "m": "massa dello ione",
+        "acc": "accelerazione nelle due direzioni",
+        "q": "il numero che decide",
+        "omega": "pulsazione dell’oscillazione lenta",
+        "D": "altezza della scodella alle aste, come tensione",
+        "d": "distanza fra due ioni in quiete",
+        "eps0": "costante elettrica",
+        "omegaz": "pulsazione dell’oscillazione lungo le aste",
+        "M": "matrice di un ciclo",
+        "state": "posizione e velocità, prima e dopo un ciclo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "iontrap": {
+          "edge": {
+            "title": "Il calcio si perde da 2624 V",
+            "setting": "Calcio-40 a 23,5 MHz, 0,8 mm dal centro alle aste, la tensione appena sotto il limite.",
+            "reads": "Senza tensione continua, la zona in cui l’equazione di Mathieu resta limitata finisce dove b₁(q) si annulla. La fonte dà b₁ come serie fino a q⁸.",
+            "why": "Verifica il limite oltre il quale lo ione si perde. A mano: b₁(q) = 0 per q = 0,90805, che per il calcio a 23,5 MHz sono 2623,9 V.",
+            "step": "Per a = 0 la zona stabile comincia a q = 0 e finisce alla curva a = b₁(q). Il suo zero, messo in q = 2eV₀/(m·r₀²·Ω²) e risolto per V₀, dà la tensione."
+          },
+          "swing": {
+            "title": "L’oscillazione lenta: 4,94 MHz",
+            "setting": "I valori iniziali: calcio-40, 1600 V, 23,5 MHz.",
+            "reads": "La frazione continua della fonte lega a e q all’esponente ν dell’equazione di Mathieu. Con a = 0 e q = 0,5537, ν = 0,42013; lo ione oscilla ν/2 volte per ciclo del campo.",
+            "why": "Verifica il ciclo calcolato passo per passo con la frazione continua. A mano: 0,42013 · 23,5 MHz/2 = 4,9366 MHz. Nella trappola di Innsbruck si osservarono 5,0 MHz, a una tensione che la fonte non dà esattamente. I nostri 1600 V sono scelti perché l’oscillazione si avvicini a quel valore; questo quindi non conferma il modello."
+          },
+          "simple": {
+            "title": "Bario: 1,33 MHz con la formula semplice",
+            "setting": "Bario-138 a 1600 V e 23,5 MHz, q = 0,16.",
+            "reads": "Se si trascura il tremolio, lo ione si muove come se stesse in una scodella, con la pulsazione eV₀/(√2·Ω·m·r₀²).",
+            "why": "Verifica che con q piccolo il campo alternato agisca come una scodella. A mano 1,3331 MHz; la pagina calcola esattamente e ha 1,3399, mezzo per cento in più: è il termine successivo, 3q²/16."
+          },
+          "depth": {
+            "title": "La scodella è profonda 111 eV",
+            "setting": "I valori iniziali: calcio-40, 1600 V, 23,5 MHz.",
+            "reads": "La scodella ha l’energia ½·m·ω²·(x² + y²) con ω = eV₀/(√2·Ω·m·r₀²). Per la sua trappola rotonda Paul dà la profondità (q/8)·V.",
+            "why": "Verifica quanto saldamente è tenuto lo ione. A mano: ½·m·ω²·r₀² = 110,74 eV, lo stesso di q·V₀/8.",
+            "step": "All’asta x = r₀ e y = 0. Con l’ω della fonte ½·m·ω²·r₀² diventa e²V₀²/(4·m·Ω²·r₀²), e questo è e·q·V₀/8."
+          },
+          "pair": {
+            "title": "Due ioni, a 5 µm l’uno dall’altro",
+            "setting": "Due ioni di calcio vicini, tenuti a 1,2 MHz lungo le aste.",
+            "reads": "Nella catena di Innsbruck gli ioni stavano a circa 5 µm, con 1,2 MHz lungo le aste. Per due ioni la distanza è (2·e²/(4πε₀·m·ω²))^(1/3).",
+            "why": "Verifica la distanza con il valore di un laboratorio. A mano la formula dà 4,96 µm; la fonte ha una sola cifra."
+          },
+          "still": {
+            "title": "In un campo fermo: all’asta dopo 36 ns",
+            "setting": "Calcio-40, 1600 V, il campo è fermo.",
+            "reads": "A tensione costante la forza verso una coppia di aste punta sempre in fuori e cresce con la distanza dal centro.",
+            "why": "Verifica il percorso calcolato a passi dove c’è una soluzione chiusa. A mano: arcosh(1/0,12)/√(eV₀/(m·r₀²)) = 36,17 ns.",
+            "step": "Da m·ÿ = (eV₀/r₀²)·y segue ÿ = κ²·y e, rilasciato da fermo, y = y₀·cosh(κt). Con y₀ = 0,12·r₀, y = r₀ quando cosh(κt) = 1/0,12."
+          }
+        }
+      },
+      "symbols": {
+        "iontrap_q": "il numero che decide",
+        "iontrap_V0": "valore massimo della tensione",
+        "iontrap_m": "massa dello ione",
+        "iontrap_r0": "distanza dal centro alle aste",
+        "iontrap_Omega": "pulsazione del campo",
+        "iontrap_e": "carica elementare",
+        "iontrap_nu": "esponente dell’equazione di Mathieu",
+        "iontrap_f": "frequenza del campo",
+        "iontrap_fs": "frequenza dell’oscillazione lenta",
+        "iontrap_D": "profondità della scodella",
+        "iontrap_d": "distanza fra i due ioni",
+        "iontrap_eps0": "costante elettrica",
+        "iontrap_omegaz": "pulsazione dell’oscillazione lungo le aste",
+        "iontrap_t": "tempo fino all’asta"
+      }
+    }
+  }
+}

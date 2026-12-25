@@ -1,0 +1,152 @@
+{
+  "experiments": {
+    "powerline": {
+      "at": {
+        "line": "Links ein Kraftwerk, rechts eine kleine Stadt, dazwischen drei blanke Drähte. Die Stadt braucht 10 Megawatt, die Leitung ist 50 km lang. Sie wählen, mit welcher Spannung der Strom auf die Reise geht. Das Leuchten der Drähte zeigt die Wärme, die sie abgeben; an einer echten Leitung sieht man es nicht.",
+        "levels": "Das Schweizer Netz hat vier Spannungsebenen: 380 und 220 kV für weite Wege, darunter 36 bis 150 kV, dann 1 bis 36 kV, und unter 1 kV für die Häuser. Zwischen den Ebenen stehen Transformatoren. 400 V zwischen zwei Drähten sind 230 V an der Steckdose.",
+        "history": "1891 floss Drehstrom zum ersten Mal über eine lange Strecke: 175 km von Lauffen am Neckar nach Frankfurt, mit rund 16 000 V. Dort brannten 1060 Glühlampen. Mit den 54 V der Maschine in Lauffen wären in diesem Modell durch die gleichen Drähte keine 10 W gekommen, weniger als für eine einzige dieser Lampen."
+      },
+      "view_scene": "Ein Kraftwerk, eine Leitung über drei Masten und eine kleine Stadt, darunter ein Band mit dem Anteil, der ankommt",
+      "view_chart": "Der verlorene Anteil über der Spannung",
+      "view_trick": "Querschnitte der Drähte bei vier Spannungen, neben einem Menschen",
+      "play": {
+        "title": "Den Strom auf die Reise schicken",
+        "hint": "Wählen Sie eine Spannung und schauen Sie, was ankommt. Die Regler ändern auch die Stadt und die Leitung.",
+        "caption": "Das Leuchten um die Drähte zeigt die Wärme je Meter, am stärksten ab 49 W. Das Band teilt auf, was das Kraftwerk liefert. Die Masten wachsen mit der Spannung, aber nicht im richtigen Massstab.",
+        "station": "Kraftwerk",
+        "town": "Stadt",
+        "dark": "dunkel",
+        "band_arrives": "kommt an: {{share}} %",
+        "band_heat": "heizt die Luft: {{share}} %",
+        "band_dead": "So viel Leistung kommt nicht durch",
+        "voltage": "Spannung am Kraftwerk",
+        "voltage_hint": "Zwischen zwei der drei Drähte. 0.4 kV sind es im Haus; 16, 110 und 380 kV liegen in den drei Ebenen darüber.",
+        "power": "Leistung für die Stadt",
+        "power_hint": "Zum Vergleich: Die ganze Schweiz brauchte 2025 im Mittel 6600 MW.",
+        "length": "Länge der Leitung",
+        "length_hint": "Doppelt so lang heisst doppelter Widerstand.",
+        "wire": "Aluminium je Draht",
+        "wire_hint": "Der Draht der Seite hat 243 mm² Aluminium um einen Kern aus Stahl. Doppelt so viel Aluminium heisst halber Widerstand.",
+        "lost": "Unterwegs verloren",
+        "current": "Strom je Draht",
+        "arriving": "Spannung bei der Stadt",
+        "heat": "Wärme je Meter Draht",
+        "limit": "Höchstens kommen an",
+        "ohms": "Widerstand je Draht",
+        "bird": "Zwischen den Füssen des Vogels",
+        "never": "Kommt nicht an",
+        "status": {
+          "arrives": "Die Stadt bekommt ihre {{power}}. Unterwegs gehen {{lost}} als Wärme verloren, {{share}} % von dem, was das Kraftwerk liefert.",
+          "hot": "Die Stadt bekommt ihre {{power}}, und {{share}} % gehen unterwegs verloren. Jeder Meter Draht gibt aber {{heat}} W Wärme ab. Das Datenblatt mutet dem Draht der Seite höchstens {{most}} W zu.",
+          "dead": "Mit {{volts}} kommen höchstens {{limit}} durch die Leitung, egal wie viel das Kraftwerk leistet. Die Stadt braucht {{power}} und bleibt dunkel."
+        }
+      },
+      "chart": {
+        "caption": "Welchen Anteil der Kraftwerksleistung die Leitung nimmt, wenn sich nur die Spannung ändert. Im grauen Bereich kommt die verlangte Leistung nicht an; an seinem Rand geht die Hälfte verloren. Die Spannung ist so aufgetragen, dass jede Verzehnfachung gleich breit ist.",
+        "axis_lost": "verloren in %",
+        "axis_volts": "Spannung in kV",
+        "dead": "kommt nicht an"
+      },
+      "sweet": {
+        "trick": "Bei zehnfacher Spannung genügt für die gleiche Leistung ein Zehntel des Stroms. Die Wärme im Draht wächst mit dem Quadrat des Stroms, also bleibt davon ein Hundertstel. Wer die Spannung nicht erhöhen will, muss die Drähte dicker machen: Damit nur 5 % verloren gehen, bräuchte die Leitung dieser Seite bei 400 V drei Stangen aus Aluminium, jede 1.56 m dick.",
+        "caption": "So dick müsste jeder der drei Drähte sein, damit auf 50 km bei 10 MW 5 % verloren gehen. Der Mensch ist 1.70 m gross, im gleichen Massstab. Die beiden Punkte rechts sind zu gross gezeichnet, sonst sähe man sie nicht.",
+        "instead": "Mit 16 kV genügen 39 mm, mit 110 kV 5.7 mm, mit 380 kV 1.6 mm: Zehnmal mehr Spannung, zehnmal dünnerer Draht. Echte 380-kV-Leitungen nutzen das, um mehr zu tragen. 300 MW über 100 km verlieren in diesem Modell durch den Draht der Seite 2.5 %; mit 110 kV kämen höchstens 255 MW an.",
+        "down": "Möglich machen es Transformatoren: Sie heben die Spannung am Kraftwerk und senken sie vor den Häusern in mehreren Stufen wieder. Ganz ohne Verlust geht es nicht. In der Schweiz blieben 2025 laut Bundesamt für Energie 4.3 von 62.3 Milliarden Kilowattstunden beim Übertragen und Verteilen auf der Strecke, rund 7 %."
+      },
+      "model": {
+        "intro": "Leistung ist Spannung mal Strom. Für die Wärme im Draht zählt aber nur der Strom. Drehstrom fliesst durch drei Drähte; U ist die Spannung zwischen zweien von ihnen, daher die Wurzel aus 3.",
+        "heat": "In jedem der drei Drähte entsteht die Wärme I²R. Zusammen ist das der Widerstand mal das Quadrat von Leistung durch Spannung. Die Formel nimmt an, dass fast die ganze Spannung ankommt.",
+        "heat_numbers": "50 km des Drahts der Seite haben 5.94 Ω. Für 10 MW mit 110 kV fliessen 53 A, und 50 kW werden zu Wärme, 0.49 %. Mit 380 kV sind es 4.1 kW, 0.041 %.",
+        "limit_intro": "Bei tiefer Spannung stimmt die Annahme nicht mehr. Der Draht braucht selbst Spannung, also kommt weniger an, die Stadt zieht für ihre Leistung mehr Strom, und der braucht noch mehr Spannung. Das geht nur bis zu einer Grenze.",
+        "limit": "Mehr Leistung kommt nicht an, egal was das Kraftwerk leistet. An der Grenze geht die Hälfte verloren. Das ist der Satz von der Leistungsanpassung, mit der Leitung als Innenwiderstand.",
+        "limit_numbers": "Mit 400 V sind es auf dieser Leitung 6.7 kW, mit 16 kV 10.8 MW. Darum reicht es der Stadt mit 16 kV gerade noch, und 37 % gehen verloren. Unter 15.4 kV bleibt sie dunkel.",
+        "bird_intro": "Und der Vogel auf dem Draht? Seine Füsse stehen auf fast der gleichen Spannung. Zwischen ihnen liegt nur, was der Strom auf dem kurzen Stück Draht braucht.",
+        "bird": "Die Spannung zwischen den Füssen ist der Strom mal der Widerstand des Drahts zwischen ihnen.",
+        "bird_numbers": "Stehen die Füsse 5 cm auseinander, sind es mit 110 kV auf der Leitung 0.31 Millivolt. Selbst mit 645 A, dem Höchsten aus dem Datenblatt, sind es 3.8 Millivolt. Tödlich kann es für einen Vogel werden, wenn er zwei Drähte mit verschiedener Spannung zugleich berührt.",
+        "higher": "Warum nicht noch höher? Blanke Drähte isoliert nur die Luft, und mehr Spannung braucht mehr Abstand, also höhere Masten. Ausserdem beginnt die Luft am Draht zu leiten, es knistert und kostet Leistung: die Koronaentladung. Der Netzbetreiber American Electric Power gab für eine Leitung mit 765 kV und 1000 MW auf 100 Meilen 4.4 MW Wärme im Draht an und im Jahresmittel 6.4 MW Korona. Mehrere Drähte nebeneinander statt eines einzelnen verringern sie."
+      },
+      "computed": {
+        "system": "Nichts wird Schritt für Schritt simuliert. Das Kraftwerk hält seine Spannung, die Stadt nimmt ihre Leistung, und jeder Draht dazwischen ist ein Widerstand. Daraus folgt eine quadratische Gleichung für die Spannung, die ankommt.",
+        "arriving": "Von den zwei Lösungen gilt die mit der höheren Spannung; die andere brächte die gleiche Leistung mit mehr Strom und mehr Verlust. Steht unter der Wurzel eine negative Zahl, kommt die Leistung nicht an. Verloren geht der Anteil 1 − Uᵣ/U der Kraftwerksleistung.",
+        "needed_intro": "Für das Bild beim Trick wird die Rechnung umgedreht: Welcher Querschnitt hält den Verlust auf einem festen Anteil?",
+        "needed": "Der Querschnitt wächst mit Länge und Leistung und fällt mit dem Quadrat der Spannung. Der spezifische Widerstand folgt aus dem Datenblatt: 0.1188 Ω/km mal 243.05 mm² sind 28.9 Ω·mm²/km.",
+        "left_out": "Weggelassen: dass eine Leitung für Wechselstrom auch Spule und Kondensator ist, was lange Leitungen oft früher begrenzt als ihr Widerstand; die Korona; die Verluste der Transformatoren; dass ein warmer Draht schlechter leitet und dass Wechselstrom in dicken Drähten an den Rand drängt; dass echte 380-kV-Leitungen meist mehrere Drähte je Strang haben. 10 MW, 50 km, die 5 % und die 5 cm zwischen den Füssen hat diese Seite gewählt."
+      },
+      "symbols": {
+        "I": "Strom in einem Draht",
+        "P": "Leistung, die die Stadt braucht",
+        "U": "Spannung zwischen zwei Drähten am Kraftwerk",
+        "Ph": "Wärme aller drei Drähte",
+        "R": "Widerstand eines Drahts",
+        "Pmax": "grösste Leistung, die ankommen kann",
+        "dU": "Spannung zwischen den Füssen",
+        "r": "Widerstand eines Meters Draht",
+        "a": "Abstand der Füsse",
+        "Ur": "Spannung zwischen zwei Drähten bei der Stadt",
+        "A": "Querschnitt des Aluminiums in einem Draht",
+        "rho": "spezifischer Widerstand des Aluminiums",
+        "L": "Länge der Leitung",
+        "v": "verlorener Anteil der Kraftwerksleistung, hier 0.05"
+      }
+    },
+    "checks": {
+      "cases": {
+        "powerline": {
+          "rail": {
+            "title": "Eine echte 765-kV-Leitung: 4.4 MW",
+            "setting": "1000 MW über 100 Meilen (161 km) mit 765 kV, je Strang vier Drähte der Sorte Rail.",
+            "reads": "American Electric Power gibt für diese Leitung bei 1000 MW 4.4 MW Wärmeverlust auf 100 Meilen an, dazu 6.4 MW Korona. Ein Hersteller nennt für den Draht 0.05988 Ω/km bei 20 °C.",
+            "why": "Prüft die Wärme im Draht an der Angabe eines Netzbetreibers. Von Hand: 2.41 Ω · (1000 MW / 765 kV)² = 4.1 MW. Die Seite liegt 6 % tiefer, denn sie rechnet mit einem Draht von 20 °C und Gleichstrom; ein echter Draht ist wärmer und verliert mehr."
+          },
+          "square": {
+            "title": "Doppelte Spannung, ein Viertel der Wärme",
+            "setting": "Die Leitung der Seite mit 220 kV, verglichen mit 110 kV.",
+            "reads": "Die Verluste sind proportional zum Quadrat des Stroms. Halbiert man den Strom, sinkt die im Leiter verlorene Energie auf ein Viertel.",
+            "why": "Prüft das Quadrat. Die Seite kommt auf 4.03, weil bei 110 kV etwas weniger Spannung ankommt und der Strom darum etwas mehr als doppelt so gross ist."
+          },
+          "half": {
+            "title": "An der Grenze geht die Hälfte verloren",
+            "setting": "Die Leitung der Seite mit 15.4 kV, der tiefsten Spannung, bei der 10 MW noch ankommen.",
+            "reads": "Um einer Quelle mit Innenwiderstand die grösste Leistung zu entnehmen, muss der Widerstand der Last gleich dem der Quelle sein.",
+            "why": "Prüft den verlorenen Anteil an der Grenze. Sind Leitung und Stadt gleich grosse Widerstände, bekommt jede die Hälfte: 50 %."
+          },
+          "socket": {
+            "title": "Mit 400 V: höchstens 6.73 kW",
+            "setting": "Die Leitung der Seite mit 400 V, wie im Haus.",
+            "reads": "Der Hersteller nennt für den Draht 240/40 0.1188 Ω/km bei 20 °C. Die grösste Leistung erhält eine Last, deren Widerstand gleich dem der Quelle ist.",
+            "why": "Prüft die Grenze bei der Spannung im Haus. Von Hand: (400 V / 2)² / 5.94 Ω = 6.73 kW.",
+            "step": "Der Satz sagt nur, wann die Leistung am grössten ist. Dann liegt an der Stadt die halbe Spannung, 200 V, und ihr Widerstand ist 5.94 Ω. Für Drehstrom gilt mit der Spannung zwischen zwei Drähten die gleiche Formel."
+          },
+          "lauffen": {
+            "title": "Lauffen–Frankfurt 1891: 3.45 kW in den Drähten",
+            "setting": "58 kW über 175 km mit 16 kV durch 4 mm dicke Kupferdrähte, die so gut leiten wie 21.6 mm² Aluminium.",
+            "reads": "Nach Emil Huber betrug die Spannung im Mittel 16 000 V. In Lauffen ergaben Volt mal Ampere 80 500 W, in Frankfurt brannten 1060 Glühlampen mit 58 000 W: ein Wirkungsgrad von 72 %. Strom und Spannung waren aber gegeneinander verschoben, es ging also weniger hinein; Huber schätzte den Wirkungsgrad um etwa 5 % höher. Der Kupferdraht war 4 mm dick.",
+            "why": "Prüft die quadratische Gleichung auf einem anderen Weg: Man rechnet Strom und Spannungsabfall so lange nacheinander aus, bis sie sich nicht mehr ändern.",
+            "step": "Die Drähte haben je 234 Ω; angenommen ist, dass die 16 000 V zwischen zwei Drähten lagen. In den Drähten bleiben nur 3.45 kW. Zwischen Lauffen und Frankfurt fehlten höchstens 22.5 kW; der Rest ging also anderswo verloren, und das rechnet diese Seite nicht."
+          },
+          "bird": {
+            "title": "Der Vogel auf der 110-kV-Leitung: 0.31 mV",
+            "setting": "Die Leitung der Seite mit 110 kV, ein Vogel mit 5 cm zwischen den Füssen.",
+            "reads": "Nicht der Vogel hat einen vernachlässigbaren Widerstand, sondern der Draht. Der Strom fliesst weiter durch den Draht, fast nichts nimmt den Umweg durch den Vogel.",
+            "why": "Prüft die Spannung zwischen den Füssen. Von Hand: 52.5 A · 0.1188 Ω/km · 5 cm = 0.312 mV. Auf der Seite fliesst 0.5 % mehr Strom, weil nicht die vollen 110 kV ankommen.",
+            "step": "Die Quelle nennt keine Formel. Es ist das ohmsche Gesetz für das Stück Draht zwischen den Füssen; die 5 cm hat diese Seite gewählt."
+          }
+        }
+      },
+      "symbols": {
+        "powerline_I": "Strom in einem Draht",
+        "powerline_P": "Leistung, die die Stadt braucht",
+        "powerline_U": "Spannung zwischen zwei Drähten am Kraftwerk",
+        "powerline_Ph": "Wärme aller drei Drähte",
+        "powerline_R": "Widerstand eines Drahts",
+        "powerline_Pmax": "grösste Leistung, die ankommen kann",
+        "powerline_dU": "Spannung zwischen den Füssen",
+        "powerline_r": "Widerstand eines Meters Draht",
+        "powerline_a": "Abstand der Füsse",
+        "powerline_v": "verlorener Anteil der Kraftwerksleistung",
+        "powerline_U1": "die tiefere Spannung, 110 kV",
+        "powerline_U2": "die höhere Spannung, 220 kV"
+      }
+    }
+  }
+}

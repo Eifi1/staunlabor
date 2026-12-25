@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "soundlift": {
+      "at": {
+        "drop": "Dos pequeños altavoces están uno encima del otro y emiten el mismo tono de 40 kHz, demasiado agudo para oírlo. Entre ellos una gota de agua cuelga en el aire.",
+        "flat": "Quien mira de cerca lo nota: la gota no es redonda, sino que está como un cojín aplastado. Si se sube el tono, se aplana cada vez más.",
+        "limits": "Si se baja, la gota cae. Si se sube demasiado, de pronto se ensancha y se deshace en gotitas."
+      },
+      "view_scene": "Dos altavoces con la gota entre ellos y, al lado, la gota ampliada con el aire que va y viene a su alrededor",
+      "view_window": "El nivel más bajo y el más alto con que flota una gota, según su tamaño",
+      "view_trick": "Lo aplastada que está la gota a cada nivel, hasta que se rompe",
+      "play": {
+        "title": "Entre caer y romperse",
+        "hint": "Ajuste el nivel, el tamaño y el líquido. Dos botones ponen el nivel más bajo que sostiene la gota y el más alto que aguanta en el modelo.",
+        "softest": "Mínimo",
+        "loudest": "Máximo",
+        "liquid": "Líquido",
+        "liquids": {
+          "water": "Agua",
+          "ethanol": "Etanol (alcohol)",
+          "mercury": "Mercurio"
+        },
+        "level": "Nivel",
+        "level_hint": "Lo fuerte que es el sonido en los lugares sonoros de la onda estacionaria. 20 dB más son diez veces la presión.",
+        "diameter": "Diámetro (redonda)",
+        "diameter_hint": "Así de ancha sería la gota sin el tono. El modelo vale para gotas pequeñas, hasta unos 1,7 mm; las mayores solo las trata de forma aproximada.",
+        "caption": "A la izquierda, a escala: los altavoces, a 40 mm uno de otro; en trazos, los nodos de presión de la onda estacionaria. A la derecha, la gota ampliada: cuelga en un nodo, donde el aire va y viene con más fuerza (líneas esquemáticas, muy ralentizadas). Las flechas muestran la succión; el círculo de trazos, la gota redonda.",
+        "node": "nodo",
+        "aspect": "Anchura entre altura",
+        "width": "Anchura",
+        "height": "Altura",
+        "bond": "Succión entre cohesión (Ba)",
+        "bond_note": "en el modelo se rompe por encima de {{most}}",
+        "least": "Sostiene desde",
+        "most": "Se rompe por encima de",
+        "measured_note": "crítico en un experimento de {{low}} a {{high}} dB",
+        "wind": "Aire en el nodo",
+        "pressure": "Presión en los lugares sonoros",
+        "carry": "Fuerza portante entre peso",
+        "sag": "Bajo el nodo",
+        "falls_note": "cae",
+        "bursts_note": "rota",
+        "status": {
+          "falls": "Demasiado suave: el tono sostiene como mucho el {{share}} % del peso y la gota cae. Flota a partir de {{least}} dB.",
+          "floats": "La gota flota, {{aspect}} veces más ancha que alta: {{width}} mm por {{height}} mm. Por debajo de {{least}} dB cae; por encima de {{most}} dB se rompe en el modelo.",
+          "bursts": "Demasiado fuerte: por encima de {{most}} dB, una gota de este tamaño no encuentra en el modelo ninguna forma en que su superficie resista la succión. Se rompe.",
+          "rough": "Su radio es mayor que un décimo de la longitud de onda: aquí el modelo es solo aproximado."
+        }
+      },
+      "chart": {
+        "bursts": "se rompe",
+        "floats": "flota",
+        "falls": "cae",
+        "level": "Nivel (dB)",
+        "size": "Diámetro de la gota redonda (mm)",
+        "caption": "El límite inferior es casi igual para todos los tamaños; el superior baja con el tamaño: las gotas pequeñas aguantan más sonido. La banda muestra, para el agua, dónde se volvieron críticas las gotas en un experimento de 1993. El punto es su gota."
+      },
+      "trick": {
+        "limit": "ya sin forma",
+        "aspect": "Anchura entre altura",
+        "level": "Nivel (dB)",
+        "caption": "La gota de agua de 1,5 mm en el modelo: durante mucho tiempo sigue casi redonda; luego se aplana cada vez más deprisa, hasta que la curva queda vertical. Con más sonido ya no hay forma en reposo."
+      },
+      "model": {
+        "intro": "Dos tonos iguales que van uno hacia el otro forman una onda estacionaria. En sus nodos de presión la presión no oscila, pero allí el aire va y viene con más fuerza. Justo por debajo de un nodo así el sonido retiene cosas pequeñas. Cómo lo hace con bolitas tiene su propia página; aquí se trata de lo que el mismo sonido le hace a una gota, que cede.",
+        "wind": "En el nodo el aire va y viene con la velocidad v₀ y tiene que rodear la gota. En la cintura es más rápido, y donde el aire va más rápido su presión es menor (Bernoulli): succiona la cintura hacia fuera. La fórmula da la succión media en una gota aún redonda, respecto a la presión en sus polos.",
+        "wind_numbers": "A 165 dB el aire va y viene a hasta 12,2 m/s, es decir, 44 km/h. En la cintura de una gota redonda succiona con 100 Pa de media. La superficie de una gota de agua de 1,5 mm mantiene unido su interior con 194 Pa: la succión ya basta para deformarla claramente.",
+        "bond": "Un solo número decide la forma: la succión del aire frente a la sujeción de la tensión superficial, el número de Bond acústico. Crece con el cuadrado de la presión y con el tamaño de la gota.",
+        "shape": "El modelo solo admite esferas aplastadas del mismo volumen. Aplanarse cuesta superficie (s) y aporta energía, porque un cuerpo plano mueve más aire consigo (κ). La gota reposa en la forma en que ambas cosas juntas son mínimas; eso da para cada forma el número de Bond que le corresponde.",
+        "shape_numbers": "A 165 dB el número de Bond de la gota de 1,5 mm es 1,84, y es 1,41 veces más ancha que alta. A 167 dB ya es 2,1 veces más ancha que alta. Hasta 3,72, a cada forma más plana le corresponde un número de Bond mayor; después, otra vez uno menor. Por encima de 3,27 no hay ninguno: con más sonido no aguanta ninguna de estas formas.",
+        "burst": "De ahí sale la mayor presión que la gota aguanta en el modelo. Sube con la tensión superficial y baja con la raíz del tamaño: una gota la mitad de ancha aguanta 3 dB más.",
+        "burst_numbers": "En el modelo, una gota de agua de 1,5 mm aguanta hasta 167,5 dB; una de 0,4 mm, hasta 173,2 dB; una de 3 mm, solo hasta 164,5 dB. El etanol tiene menos tensión superficial y con 1,5 mm se rompe ya por encima de 162,4 dB; el mercurio, solo por encima de 175,8 dB.",
+        "measured": "El experimento: en 1993 Anilkumar, Lee y Wang hallaron, sobre todo con gotas de agua, un número de Bond crítico de unos 2,6 para gotas mayores y 3,6 para pequeñas; sus gotas eran entonces de 1,5 a 1,4 veces más anchas que redondas, en el modelo 1,55 veces. En otros casos ocurrió antes: en 2023 Saroj y Thaokar vieron romperse sus gotas a 1,36, que aquí serían 163,7 dB, y en 2019, con Andrade y Marzo, empezó en una gota de 2 mm de diámetro cuando era 2,1 veces más ancha que alta. Allí la propia gota aplanada reforzaba la onda del aparato.",
+        "least": "El límite inferior: la menor presión con la que el empuje más fuerte del sonido sostiene justo el peso. Empuje y peso crecen ambos con el volumen; por eso el tamaño solo entra a través del aplanamiento (κ): una gota plana se sostiene algo mejor que una redonda, para la que Φ = 5/6.",
+        "least_numbers": "Una gota de agua necesita 155,8 dB, mida 0,4 o 1,5 mm; el etanol, 154,7 dB; el mercurio, 167,0 dB. Al nivel más bajo la gota de agua es aún casi redonda, 1,03 veces más ancha que alta.",
+        "rain": "También a una gran gota de lluvia la aplasta el aire por el que cae:"
+      },
+      "computed": {
+        "system": "Sin pasos de tiempo: la página busca la forma en que la tensión superficial y la succión se equilibran, y compara el empuje del sonido con el peso.",
+        "spheroid": "La esfera aplastada: primero su superficie respecto a la redonda; debajo, el aire arrastrado respecto a su propio volumen. Para la esfera, s = 1 y κ = ½.",
+        "solved": "A cada nivel le corresponde un número de Bond; la página halla el aplanamiento por bisección repetida entre la esfera y la forma más plana en reposo. Del mismo modo halla el nivel más bajo que sostiene la gota.",
+        "left_out": "Se omite: que al nivel más bajo la gota cuelga más abajo, donde el aire se mueve menos, y por eso es aún más redonda; que la gota altera la onda que la sostiene; que las gotas mayores ya no son pequeñas frente a la longitud de onda; otras formas que la esfera aplastada, como el disco que Anilkumar, Lee y Wang vieron en gotas muy planas; que oscila, gira y se evapora; y cómo se deshace exactamente una gota."
+      },
+      "sweet": {
+        "trick": "El tono que sostiene la gota es también el que la rompe. Para que flote, el aire debe ir y venir deprisa a su alrededor; ese mismo aire la ensancha al succionarla. Y una gota ancha estorba más al aire: este debe rodearla aún más rápido y succiona aún más. Durante un tiempo la tensión superficial resiste; luego, de pronto, ya no.",
+        "numbers": "En el modelo, una gota de agua de 1,5 mm flota entre 155,8 y 167,5 dB: de un extremo al otro, algo menos del cuádruple de presión. ¿Qué intensidad puede tener entonces el tono? Algo menos de 12 dB más de lo necesario; más para gotas pequeñas, menos para grandes."
+      },
+      "symbols": {
+        "v0": "velocidad del aire en el nodo, amplitud",
+        "p0": "amplitud de la presión en los lugares sonoros",
+        "rho0": "densidad del aire",
+        "c": "velocidad del sonido en el aire",
+        "dp": "presión media sobre la gota redonda, respecto a los polos",
+        "theta": "ángulo desde el polo superior, 90° en la cintura",
+        "Ba": "número de Bond acústico",
+        "a": "radio de la gota redonda",
+        "sigma": "tensión superficial",
+        "E": "energía de la gota en el sonido, sin su peso",
+        "chi": "anchura entre altura de la gota",
+        "s": "superficie de la gota entre la de la redonda",
+        "kappa": "aire arrastrado, como parte de su propio volumen",
+        "pmax": "mayor presión que la gota aguanta en el modelo",
+        "pmin": "menor presión que sostiene la gota",
+        "rhol": "densidad del líquido",
+        "g": "aceleración de la gravedad",
+        "Phi": "factor de contraste",
+        "k": "número de onda, 2π entre la longitud de onda",
+        "e": "excentricidad de la esfera aplastada",
+        "alpha": "coeficiente del flujo alrededor de la esfera aplastada"
+      }
+    },
+    "checks": {
+      "cases": {
+        "soundlift": {
+          "burst": {
+            "title": "El tono más fuerte que aguanta la gota: número de Bond 3,1",
+            "setting": "Una gota de agua de 1,5 mm a 167,505 dB, el nivel más alto que aguanta en el modelo.",
+            "reads": "El número de Bond acústico con que una gota se volvía crítica en el experimento: 2,6 para gotas mayores, 3,6 para pequeñas.",
+            "why": "Comprueba el límite superior, la pregunta de la página. A mano: el punto medio entre 2,6 y 3,6 es 3,1. El modelo no conoce el tamaño respecto a la longitud de onda y da 3,27 para todas; se admite la mitad del intervalo medido."
+          },
+          "wide": {
+            "title": "Justo antes de romperse: 1,45 veces más ancha que redonda",
+            "setting": "La misma gota de agua de 1,5 mm a 167,505 dB.",
+            "reads": "La anchura de la gota respecto a la redonda con que se volvía crítica en el experimento: de 1,4 a 1,5.",
+            "why": "Comprueba la forma más plana del modelo. A mano: el punto medio entre 1,4 y 1,5 es 1,45. Con 1,55 el modelo va algo más lejos que cualquier gota medida, probablemente porque solo conoce esferas aplastadas."
+          },
+          "wind": {
+            "title": "2400 Pa de sonido: aire a 5,78 m/s",
+            "setting": "Una gota de agua de 1,5 mm; el nivel, 158,6 dB, es decir, 2400 Pa en los lugares sonoros.",
+            "reads": "La velocidad del aire en el nodo a partir de la presión; la fuente da el valor eficaz U; la página, la amplitud, √2 veces mayor.",
+            "why": "Comprueba el viento que aplana la gota. A mano: √2 · 4,09 m/s = 5,78 m/s. Saroj y Thaokar toman 1,22 kg/m³ y 340 m/s; la página, aire a 20 °C; eso supone un 0,4 %."
+          },
+          "least": {
+            "title": "El tono más suave que sostiene agua: 155,80 dB",
+            "setting": "Una gota de agua de 0,4 mm a 160 dB y 40 kHz, el aire a 20 °C.",
+            "reads": "La menor presión con que el sonido sostiene una esfera pequeña y redonda, y su nivel; el radio se cancela.",
+            "why": "Comprueba el límite inferior. A mano: la fórmula del artículo de revisión para agua a 40 kHz da 155,80 dB. La gota de la página ya está un poquito aplanada y por eso se sostiene un poquito mejor; necesita 0,01 dB menos."
+          },
+          "twice": {
+            "title": "El doble de ancha que de alta: a 166,8 dB",
+            "setting": "Una gota de agua de 1,5 mm a 166,8 dB, es decir, con el número de Bond 2,80.",
+            "reads": "En la forma en reposo, un poco más o menos de aplanamiento no cambia la energía.",
+            "why": "Comprueba la forma de la gota entre redonda y rota. A mano: la energía de la esfera aplastada se deriva numéricamente en 2 a 1; su pendiente es nula con el número de Bond 2,80, y de ahí sale el nivel.",
+            "step": "Ninguna fuente leída da esta fórmula. La superficie de la esfera aplastada es la de Wikipedia; la ganancia en el viento es ½ρ₀⟨v²⟩V(1 + κ), que para la esfera, con κ = ½, es la parte conocida del flujo en la fuerza del sonido. Dividido por 4πa²σ queda s − (Ba/12)(1 + κ)."
+          },
+          "half": {
+            "title": "La mitad de ancha: 3,01 dB más",
+            "setting": "Una gota de agua de 0,75 mm a 170 dB; se compara su nivel más alto con el de la gota de 1,5 mm.",
+            "reads": "La presión con que se alcanza el número de Bond crítico va como uno entre la raíz del radio.",
+            "why": "Comprueba que las gotas pequeñas aguantan más. A mano: 10 · log₁₀ 2 = 3,01 dB.",
+            "step": "Del número de Bond de la fuente, Ba = A²R_s/(σρc²), se sigue con Ba fijo que A² es inversamente proporcional a R_s. La mitad de tamaño significa el doble de A², que son 10 · log₁₀ 2 decibelios. En el experimento el propio número crítico dependía además del tamaño."
+          }
+        }
+      },
+      "symbols": {
+        "soundlift_Bacr": "número de Bond acústico crítico",
+        "soundlift_A": "amplitud de la presión",
+        "soundlift_Rs": "radio de la gota redonda",
+        "soundlift_sigma": "tensión superficial",
+        "soundlift_rho": "densidad del aire",
+        "soundlift_c": "velocidad del sonido en el aire",
+        "soundlift_Rstar": "anchura crítica entre la de la gota redonda",
+        "soundlift_R": "radio en la cintura de la gota",
+        "soundlift_U": "velocidad eficaz del aire",
+        "soundlift_Uhat": "amplitud de la velocidad del aire",
+        "soundlift_pmin": "menor amplitud de presión que sostiene la esfera",
+        "soundlift_rhop": "densidad de la esfera, aquí de agua",
+        "soundlift_g": "aceleración de la gravedad",
+        "soundlift_k": "número de onda",
+        "soundlift_L": "nivel",
+        "soundlift_chi": "anchura entre altura de la gota",
+        "soundlift_s": "superficie entre la de la gota redonda",
+        "soundlift_Ba": "número de Bond acústico",
+        "soundlift_kappa": "aire arrastrado, como parte del volumen de la gota",
+        "soundlift_Acr": "amplitud de presión crítica",
+        "soundlift_dL": "diferencia de los niveles más altos"
+      }
+    }
+  }
+}

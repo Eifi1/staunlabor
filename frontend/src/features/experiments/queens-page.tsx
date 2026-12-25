@@ -5,6 +5,7 @@ import type { QueensRequest } from "@/shared/types/experiments";
 import { WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/queens";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton } from "./play-controls";
@@ -47,6 +48,7 @@ export function QueensPage() {
   return (
     <ExhibitFrame
       exhibit="queens"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.queens.at.board")}</p>

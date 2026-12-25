@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "rubens": {
+      "at": {
+        "pipe": "Un long tuyau, fermé aux deux bouts, avec une rangée de petits trous sur le dessus. Il est rempli de gaz, et le gaz qui s’échappe des trous brûle : une rangée de petites flammes, toutes de la même hauteur.",
+        "tone": "À un bout, un haut-parleur joue un son. Tournez lentement la hauteur du son : à certains sons, les flammes forment soudain des vagues, hautes et basses, toujours à la même distance. Entre ces sons, elles sont de nouveau presque égales."
+      },
+      "view": "Le tuyau de côté : à gauche le haut-parleur, à droite le bouchon, en haut les flammes, et dans le tuyau l’ampleur avec laquelle le son fait osciller la pression",
+      "play": {
+        "title": "Chercher le son",
+        "hint": "Tournez la hauteur du son jusqu’à ce que les flammes forment des vagues. Puis montez le haut-parleur et regardez ce que font les flammes.",
+        "tone": "Hauteur du son",
+        "tone_hint": "Combien de fois par seconde la membrane du haut-parleur oscille. Les traits sous la piste sont les sons du tuyau, n·c/(2L).",
+        "drive": "Haut-parleur",
+        "drive_hint": "Avec quelle force pousse le haut-parleur : l’oscillation de pression de l’onde qu’il envoie dans le tuyau.",
+        "gas": "Gaz dans le tuyau",
+        "gases": {
+          "propane": "Propane",
+          "methane": "Méthane (gaz naturel)",
+          "air": "Air"
+        },
+        "caption": "En haut les flammes, chacune aussi haute que le débit de gaz qui la nourrit. Dans le tuyau la bande : l’ampleur avec laquelle le son y fait osciller la pression, dessinée pour remplir le tuyau à l’un de ses sons ; la ligne à l’intérieur montre la pression comme la montre un stroboscope légèrement décalé du son : au ralenti. En tirets, la pression du gaz : là où la bande la dépasse, à chaque oscillation aucun gaz ne sort pendant un moment.",
+        "no_flames": "L’air ne brûle pas : pas de flammes, seulement le son dans le tuyau.",
+        "sound_hint": "Joue le son du haut-parleur comme une sinusoïde pure.",
+        "volume": "Volume",
+        "nearest": "Son du tuyau le plus proche, n = {{n}}",
+        "half_wave": "Demi-longueur d’onde",
+        "cap": "Oscillation de pression au bouchon",
+        "level": "Niveau sonore au bouchon",
+        "speed": "Vitesse du son dans le gaz",
+        "verdict": {
+          "nodes": "Les flammes les plus hautes sont là où la pression reste calme : aux nœuds. Là où elle oscille le plus, les flammes sont les plus basses.",
+          "antinodes": "Aussi fort, l’image bascule : les flammes les plus hautes sont maintenant là où la pression oscille le plus."
+        },
+        "tallest": "Flamme la plus haute, rapportée à une flamme sans son",
+        "shortest": "Flamme la plus basse, rapportée à une flamme sans son",
+        "tall": "Flammes plus hautes que leurs voisines"
+      },
+      "chart": {
+        "cap": "Oscillation de pression au bouchon",
+        "tone": "Hauteur du son",
+        "caption": "L’oscillation de pression au bouchon selon la hauteur du son : des pics aux sons du tuyau, entre eux à peine plus que l’onde du haut-parleur elle-même. La ligne est à votre son."
+      },
+      "change": {
+        "title": "Changer le tuyau",
+        "hint": "Un autre tuyau, d’autres pertes, une autre pression du gaz.",
+        "length": "Longueur",
+        "length_hint": "Du haut-parleur au bouchon. Un tuyau plus long a des sons plus graves.",
+        "damping": "Pertes",
+        "damping_hint": "Parois, trous et haut-parleur ensemble, comme un seul taux : plus il est grand, plus les pics sont bas et larges.",
+        "gas_pa": "Pression du gaz",
+        "gas_pa_hint": "De combien la pression dans le tuyau dépasse celle de la salle. Plus elle est faible, plus tôt les flammes basculent.",
+        "f1": "Son le plus grave",
+        "in_tune": "Oscillation au bouchon sur un son, environ",
+        "turn": "Oscillation à partir de laquelle les flammes basculent"
+      },
+      "model": {
+        "intro": "Une onde sonore stationnaire se tient dans le tuyau : le haut-parleur l’envoie, le bouchon la renvoie, le haut-parleur à nouveau, d’avant en arrière. Ce n’est qu’à certains sons que les ondes renvoyées arrivent en cadence avec les nouvelles, et le son devient fort.",
+        "tones": "Les sons d’un tuyau fermé aux deux bouts : un nombre entier de demi-ondes y tient. Aux deux bouts, la pression oscille le plus ; entre eux se trouvent les nœuds, où elle reste calme, à une demi-onde l’un de l’autre.",
+        "speeds": "La hauteur des sons dépend du gaz : dans le propane, le son va à 246,59 m/s, dans l’air à 343 m/s, dans le méthane à 445,01 m/s (à 20 °C). Dans le tuyau de la page, long de 1,5 m, le son le plus grave est donc de 82,2 Hz dans le propane, 114,3 Hz dans l’air et 148,3 Hz dans le méthane ; le sixième dans le propane est à 493,2 Hz, où une demi-onde mesure 25 cm.",
+        "sound": "Le son stationnaire au point x. Quand un nombre entier de demi-ondes tient dans le tuyau, le dénominateur est presque nul : la pression au bouchon oscille alors d’environ 2cP₀/(γL), dans le tuyau de la page de 205 Pa, plus de huit fois l’onde du haut-parleur. Entre deux sons, c’est à peine 25 Pa.",
+        "flames_intro": "Et les flammes ? Le gaz passe par un trou d’autant plus vite que la différence de pression est grande, mais seulement selon sa racine carrée (Bernoulli) ; une flamme est aussi haute que le gaz qui la nourrit. Sans son, le gaz est à 150 Pa au-dessus de la pression de la salle, et toutes les flammes sont égales.",
+        "flames": "La hauteur d’une flamme est le débit de gaz moyenné sur une oscillation du son. Tant que la pression dans le tuyau est inférieure à celle de la salle, aucun gaz ne sort."
+      },
+      "symbols": {
+        "fn": "n-ième son du tuyau",
+        "n": "Numéro du son : demi-ondes dans le tuyau",
+        "c": "Vitesse du son dans le gaz",
+        "l": "Longueur du haut-parleur au bouchon",
+        "lambda": "Longueur d’onde du n-ième son",
+        "p_hat": "Oscillation stationnaire de la pression au point x, complexe",
+        "x": "Position le long du tuyau, depuis le haut-parleur",
+        "p0": "L’onde que le haut-parleur envoie dans le tuyau",
+        "k": "Nombre d’onde complexe",
+        "omega": "Pulsation du haut-parleur",
+        "gamma": "Pertes, comme un seul taux",
+        "h": "Hauteur d’une flamme, avec et sans son",
+        "q": "Débit de gaz par le trou, en moyenne et sans son",
+        "r": "Oscillation de pression au trou, divisée par la pression du gaz",
+        "theta": "Phase de l’oscillation",
+        "pg": "Pression du gaz au-dessus de celle de la salle",
+        "p": "Pression du son",
+        "t": "Temps",
+        "ke": "Intégrales elliptiques complètes de première et de deuxième espèce",
+        "m": "Leurs paramètres"
+      },
+      "sweet": {
+        "trick": "L’astuce : la racine carrée est courbée. Quand la pression monte d’un pas, le débit de gaz augmente moins qu’il ne diminue quand la pression baisse du même pas. Là où le son fait osciller la pression, il sort donc en moyenne moins de gaz, et les flammes y sont plus basses. Elles sont hautes aux nœuds, où la pression reste calme.",
+        "numbers": "Une flamme est la plus basse là où le son fait osciller la pression de 1,53 fois la pression du gaz : 0,844 de sa hauteur sans son. Au sixième son du tuyau, les flammes aux ventres sont 15 % plus basses que les plus hautes.",
+        "turn": "Plus fort encore, à chaque oscillation la pression descend un moment sous celle de la salle, et aucun gaz ne sort ; le reste de l’oscillation, elle pousse d’autant plus. À partir de 4,33 fois la pression du gaz – avec les 150 Pa de la page, un son de 147 dB – les flammes là où la pression oscille sont plus hautes que sans son : l’image bascule.",
+        "sources": "Ficken et Stephenson (1979) ont trouvé les flammes hautes aux nœuds et vu l’image basculer avec peu de pression de gaz ou un son fort ; aux ventres, ils ont vu le tuyau aspirer du gaz, peut-être aussi de l’air. Pourquoi l’image bascule n’est pas entièrement expliqué, écrivent Gardner, Gee et Dix (2009). La bascule du modèle est celle de la racine ; la page n’en dit pas plus."
+      },
+      "trick": {
+        "flame": "Flamme, rapportée à une flamme sans son",
+        "ratio": "Oscillation de pression au trou / pression du gaz",
+        "caption": "La hauteur d’une flamme selon l’oscillation de pression à son trou divisée par la pression du gaz. En tirets : où elle est la plus basse, et où l’image bascule."
+      },
+      "computed": {
+        "system": "La page n’a pas besoin de boucle temporelle : le son dans le tuyau est une formule fermée, la solution stationnaire de l’équation d’onde amortie entre les deux bouts, et les flammes en sont la moyenne. Le calcul se fait dans votre navigateur, avec les mêmes formules que dans le moteur de calcul du site.",
+        "wave": "L’équation d’onde amortie pour la pression. Au bouchon, le gaz ne peut pas s’écarter ; au haut-parleur entre l’onde P₀. Ses modes propres sont cos(nπx/L), avec les valeurs propres (nπc/L)² : les sons du tuyau.",
+        "average": "La moyenne de la racine est une formule fermée en intégrales elliptiques complètes K et E, que la page calcule par la moyenne arithmético-géométrique.",
+        "drawing": "Un son qui oscille des centaines de fois par seconde ne peut pas être montré image par image. Le dessin montre donc la bande entre les pressions extrêmes et, à l’intérieur, la pression telle que la montre un stroboscope légèrement décalé du son.",
+        "left_out": "Laissé de côté : la hauteur d’une vraie flamme pour son débit et la façon dont elle vacille dans le son – le modèle prend la hauteur au pas du débit ; les trous eux-mêmes, qui poussent vers le haut les sons graves d’un vrai tuyau (Gardner, Gee et Dix 2009), si bien que les flammes hautes y sont à plus d’une demi-onde l’une de l’autre ; la mécanique du haut-parleur ; des pertes qui croissent avec la hauteur du son (ici un seul taux) ; la chaleur des flammes, qui réchauffe le gaz et change sa vitesse du son."
+      }
+    },
+    "checks": {
+      "cases": {
+        "rubens": {
+          "fundamental": {
+            "title": "Le son le plus grave dans le propane",
+            "setting": "Le tuyau de la page, 1,5 m, rempli de propane ; le son où la pression au bouchon oscille le plus.",
+            "reads": "Un tuyau fermé aux deux bouts a des ventres de pression aux deux bouts ; son n-ième son a n demi-ondes : f = nv/(2L). La table donne v = 246,59 m/s pour le propane à 20 °C.",
+            "why": "Vérifie les sons du tuyau et la vitesse du son du gaz : le pic est à 82,13 Hz, la formule dit 82,20 Hz. Les pertes déplacent le pic de 0,08 % vers le bas."
+          },
+          "air": {
+            "title": "Le même son dans l’air",
+            "setting": "Le même tuyau rempli d’air ; le son où la pression au bouchon oscille le plus.",
+            "reads": "La même formule avec la vitesse du son dans l’air, 343 m/s à 20 °C.",
+            "why": "Vérifie que le gaz compte : dans l’air, le son le plus grave est à 114,29 Hz au lieu de 82,13 Hz, comme le dit la formule avec 343 m/s (114,33 Hz)."
+          },
+          "spacing": {
+            "title": "La distance entre les flammes hautes",
+            "setting": "Le tuyau de la page avec du propane, à son sixième son, 493,18 Hz.",
+            "reads": "Les flammes hautes sont aux nœuds de pression, deux nœuds sont à une demi-onde l’un de l’autre, et c = λf.",
+            "why": "Vérifie ce qu’on mesure à l’exposition avec une règle : les deux flammes hautes les plus proches du bouchon sont à 24,998 cm l’une de l’autre ; la formule dit 25 cm.",
+            "step": "La première source donne c = λf et la distance entre deux pics de flamme, une demi-longueur d’onde ; la deuxième la distance entre deux nœuds, λ/2. Donc d = λ/2 = c/(2f)."
+          },
+          "tall": {
+            "title": "Trois flammes hautes",
+            "setting": "Le tuyau de la page avec du propane, à son troisième son, 246,59 Hz.",
+            "reads": "À son troisième son, le tuyau a trois nœuds de pression et quatre ventres de pression, bouts compris ; les flammes sont les plus hautes aux nœuds.",
+            "why": "Vérifie l’image elle-même : la page compte les flammes plus hautes que leurs voisines et en trouve trois.",
+            "step": "La première source montre le son à quatre ventres de pression et trois nœuds, la deuxième les flammes hautes aux nœuds, la troisième n demi-ondes au n-ième son d’un tuyau fermé aux deux bouts. Donc au troisième son, trois flammes hautes."
+          },
+          "speed": {
+            "title": "La vitesse du son dans le méthane",
+            "setting": "Le tuyau rempli de méthane, la majeure partie du gaz naturel ; le haut-parleur à 12 Pa, le sixième son, 890,02 Hz.",
+            "reads": "La table donne 445,01 m/s pour le méthane à 20 °C. Par les flammes : c = λf = 2df.",
+            "why": "Vérifie que les flammes trahissent la vitesse du son du gaz : leur distance donne 445,00 m/s. Le haut-parleur est baissé de 25 Pa, car dans le méthane le tuyau sonne plus fort, et à 25 Pa les flammes hautes ne seraient plus aux nœuds.",
+            "step": "La première source donne la vitesse du son, la deuxième c = λf et la distance entre deux pics de flamme, une demi-longueur d’onde. Donc c = 2·d·f."
+          },
+          "flow": {
+            "title": "La flamme au bouchon",
+            "setting": "Le tuyau de la page avec du propane à son sixième son ; le haut-parleur si fort (36,59 Pa) que la pression au bouchon oscille deux fois plus que la pression du gaz.",
+            "reads": "Une flamme est aussi haute que le débit de gaz, et le gaz s’écoule selon la racine carrée de la différence de pression ; moyenné sur une oscillation, tant que la pression intérieure dépasse celle de la salle.",
+            "why": "Vérifie la formule fermée de la page contre une somme à la main sur 100 000 points d’une oscillation : 0,8555 de la hauteur sans son, les deux égales à sept décimales. La flamme est plus basse bien que le gaz pousse en moyenne aussi fort.",
+            "step": "La source donne hauteur de flamme ∝ débit de gaz et débit de gaz ∝ √Δp. Avec Δp = p_g + |p̂|·sin θ, moyenné sur une oscillation, et nul là où Δp passe sous zéro : h/h₀ = ⟨√max(0, 1 + r·sin θ)⟩ avec r = |p̂|/p_g."
+          }
+        }
+      },
+      "symbols": {
+        "rubens_lambda": "Longueur d’onde",
+        "rubens_L": "Longueur du tuyau",
+        "rubens_n": "Numéro du son : demi-ondes dans le tuyau",
+        "rubens_f": "Son du tuyau",
+        "rubens_v": "Vitesse du son dans le gaz",
+        "rubens_v_air": "Vitesse du son, dans l’air",
+        "rubens_c": "Vitesse du son dans le gaz",
+        "rubens_tone": "Son du haut-parleur",
+        "rubens_d": "Distance entre deux flammes hautes",
+        "rubens_nodes": "Nombre de nœuds de pression",
+        "rubens_antinodes": "Nombre de ventres de pression, bouts compris",
+        "rubens_h": "Hauteur de la flamme, avec et sans son",
+        "rubens_q": "Débit de gaz par le trou, en moyenne et sans son",
+        "rubens_r": "Oscillation de pression divisée par la pression du gaz",
+        "rubens_theta": "Phase de l’oscillation",
+        "rubens_p": "Oscillation de pression au trou",
+        "rubens_pg": "Pression du gaz au-dessus de celle de la salle"
+      }
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "limescale": {
+      "at": {
+        "rain": "Regen bringt keinen Stein mit. Im Boden atmen Wurzeln und Kleinlebewesen Kohlendioxid aus (CO₂). Der Regen nimmt davon auf und wird ein wenig sauer. So löst er im Kalkstein darunter Stein, und man sieht dem klaren Wasser nichts an.",
+        "fork": "Dann trennen sich die Wege. Ein Tropfen kommt in eine Höhle, ein anderer in den Wasserkocher. An beiden Orten verliert das Wasser CO₂ und kann nicht mehr so viel Stein halten. In der Höhle wächst ein Zapfen, im Kessel eine Kruste.",
+        "try": "Lassen Sie einen Tropfen los. Stellen Sie ein, wie viel CO₂ im Boden und in der Höhle ist, oder nehmen Sie den Boden ganz weg. Das Modell gibt dem Wasser überall genug Zeit; in Wirklichkeit fällt meistens weniger aus."
+      },
+      "view_scene": "Ein aufgeschnittener Berg: Boden, Kalkstein, links eine Höhle mit Tropfsteinen, rechts ein Hahn über einem Kessel mit Kruste; oben rechts der gelöste Stein in einem Liter",
+      "view_trick": "Der gelöste Stein über dem CO₂ der Luft, eine Kurve für den Boden und eine für den Kessel, mit den drei Orten des Tropfens",
+      "scene": {
+        "soil": "Boden: {{n}} % CO₂",
+        "bare": "kein Boden",
+        "rock": "Kalkstein, {{t}} °C",
+        "cave": "{{n}} % CO₂",
+        "leaves": "Hier bleiben",
+        "in_rock": "im Fels gelöst",
+        "in_cave": "hält in der Höhle",
+        "in_kettle": "hält im Kessel"
+      },
+      "trick": {
+        "stone": "mg Stein im Liter",
+        "axis": "% CO₂ in der Luft (jede Zehnerpotenz gleich breit)",
+        "ground": "bei {{t}} °C",
+        "kettle_curve": "bei {{t}} °C",
+        "at_soil": "Boden {{n}}",
+        "at_cave": "Höhle {{n}}",
+        "at_kettle": "Kessel {{n}}",
+        "caption": "Wie viel Stein ein Liter hält, bei 10 °C im Berg und bei 90 °C im Kessel. Im Boden sind 2 % CO₂, in der Höhle 0.1 %, über dem Kessel 0.042 % wie draussen. In die Höhle geht es der Kurve entlang, in den Kessel der gestrichelten Linie nach."
+      },
+      "play": {
+        "title": "Der Weg eines Tropfens",
+        "hint": "Lassen Sie den Tropfen fallen und sehen Sie oben rechts, wie viel Stein ein Liter trägt.",
+        "no_soil": "Ohne Boden",
+        "with_soil": "Mit Boden",
+        "soil": "CO₂ in der Luft im Boden",
+        "soil_hint": "Ganz links ist es so viel wie in der Luft draussen: nackter Fels.",
+        "ground": "Temperatur im Berg",
+        "ground_hint": "Fels und Höhle. Kaltes Wasser löst mehr Kalk als warmes.",
+        "cave": "CO₂ in der Höhle",
+        "cave_hint": "Je besser eine Höhle gelüftet ist, desto weniger CO₂ ist in ihr.",
+        "kettle": "Temperatur im Kessel",
+        "kettle_hint": "Bis 90 °C: So weit reichen die Messungen hinter dem Modell.",
+        "caption": "Links die Höhle, rechts der Kessel; die Zahl sagt, wie viel Stein ein Liter dort höchstens lässt. Die Balken zeigen, was in einem Liter gelöst ist. Zapfen und Kruste sind nicht massstäblich.",
+        "rock_tile": "Stein im Wasser",
+        "hard_tile": "Härte durch Kalk",
+        "ph_tile": "pH im Fels",
+        "tip_tile": "Zapfen am Boden, in 100 Jahren",
+        "litre_tile": "Kruste aus einem Liter",
+        "year_tile": "Kruste im Jahr, 1 L am Tag",
+        "classes": {
+          "0": "sehr weich",
+          "1": "weich",
+          "2": "mittelhart",
+          "3": "ziemlich hart",
+          "4": "hart",
+          "5": "sehr hart"
+        },
+        "status": {
+          "both": "Ein Liter trägt {{rock}} mg Stein aus dem Berg, das sind {{fh}} °fH: {{kind}}. In der Höhle lässt er davon höchstens {{cave}} mg, im Kessel höchstens {{kettle}} mg.",
+          "no_cave": "Ein Liter trägt {{rock}} mg Stein, {{fh}} °fH: {{kind}}. In der Höhle ist kaum weniger CO₂ als im Boden oder sogar mehr: Dort wächst kein Zapfen. Im Kessel bleiben höchstens {{kettle}} mg.",
+          "bare": "Ohne Boden trägt ein Liter nur {{rock}} mg Stein, {{fh}} °fH: {{kind}}. In der Höhle fällt nichts davon aus, dort wächst kein Zapfen. Im Kessel bleiben höchstens {{kettle}} mg."
+        }
+      },
+      "model": {
+        "intro": "Kalkstein besteht vor allem aus Calciumcarbonat, CaCO₃. Wasser ohne CO₂ löst kaum etwas davon. Mit CO₂ zerfällt der Stein in geladene Teilchen, Ionen, die sich im Wasser verteilen.",
+        "dissolve": "Nach rechts gelesen löst sich Stein: im Boden und im Fels. Nach links gelesen entsteht er wieder, und CO₂ entweicht: in der Höhle und im Kessel.",
+        "air": "In der Luft draussen sind 0.042 % CO₂. Im Fels über der Höhle von Milandre im Schweizer Jura hat man 0.3 bis 3.7 % gemessen, in der Höhle selbst je nach Jahreszeit so wenig wie draussen oder bis zu 3 %.",
+        "constants": "Vier Schritte, vier Gleichgewichte: CO₂ geht ins Wasser, gibt ein H⁺ ab, dann ein zweites, und Calcium und Carbonat bilden den Stein. Die vier Zahlen hängen von der Temperatur ab.",
+        "cube": "Fast alles Carbonat ist zu HCO₃⁻ geworden, zwei auf jedes Calcium. Setzt man die vier Schritte ineinander ein, bleibt eine dritte Wurzel. Das ist eine Näherung; die Seite rechnet genauer.",
+        "cube_numbers": "Achtmal so viel CO₂ trägt darum etwa doppelt so viel Stein: Bei 10 °C sind es 129 mg im Liter bei 0.25 % und 273 mg bei 2 %.",
+        "hardness": "Die Schweiz misst die Härte des Wassers in französischen Graden (°fH). 10 mg Kalk im Liter sind 1 °fH. 273 mg ergeben 27 °fH, in den Schweizer Härtestufen «ziemlich hart». In echtem Leitungswasser zählt auch Magnesium mit.",
+        "kettle": "Im Kessel wirkt zweierlei: Das Wasser gibt sein CO₂ an die Luft ab, und heisses Wasser hält weniger Kalk als kaltes. In diesem Modell liesse jedes für sich von den 273 mg noch rund 70 übrig, beides zusammen 22. Aus einem Liter am Tag wird so im Jahr eine Kruste von höchstens 92 g. Essig löst sie wieder: Seine Säure macht aus dem Carbonat CO₂, das entweicht.",
+        "growth": "So schnell wächst die Spitze eines Tropfsteins am Höhlenboden, nach Dreybrodt und Romanov. Massgebend ist, wie viel mehr Calcium das Wasser mitbringt, als es in der Höhlenluft halten kann. t ist die Temperatur in °C.",
+        "growth_numbers": "Bei 10 °C und 180 mg zu viel im Liter sind es 0.28 mm im Jahr, ein Meter in rund 3600 Jahren, wenn alles so bliebe. Dreybrodt nennt für ähnliches Wasser 0.2 bis 2 mm im Jahr; solche Werte wurden in Höhlen auch beobachtet."
+      },
+      "computed": {
+        "system": "Hier wird nicht in kleinen Schritten gerechnet. Gesucht ist eine einzige Zahl, die Säure des Wassers. Aus ihr und dem CO₂ folgen alle Ionen.",
+        "balance": "Wasser ist als Ganzes nicht geladen: Links stehen die positiven Ladungen, rechts die negativen. Ein kleiner Teil des Calciums hängt an einem HCO₃⁻ oder an einem Carbonat.",
+        "activity": "Ionen halten einander fest, darum zählt jedes etwas weniger als eines. Ohne diese Korrektur nach Debye und Hückel käme zu wenig gelöster Stein heraus.",
+        "solved": "Der Rechner halbiert den Bereich zwischen pH 3 und pH 12 fünfzigmal, bis die Ladungen aufgehen. Dann rechnet er die Korrektur neu und beginnt von vorn, 14-mal.",
+        "checked": "Die Konstanten stammen von Plummer und Busenberg, die 1982 rund 350 neue Messungen zwischen 0 und 90 °C ausgewertet haben. Das Programm PHREEQC des Geologischen Dienstes der USA gibt mit denselben Konstanten bis 50 °C auf 0.1 % und bis 90 °C auf 0.7 % dasselbe.",
+        "left_out": "Weggelassen ist vor allem die Zeit: Ein Kessel kocht nur Minuten, und ein Teil des Kalks bleibt im Tee. Wasser im Fels ist oft von der Luft des Bodens abgeschnitten und löst dann weniger. Weggelassen sind auch Magnesium, Gips und alles andere im Wasser und dass in einer Küche mehr CO₂ in der Luft ist als draussen."
+      },
+      "sweet": {
+        "trick": "Wasser hält so viel Stein, wie sein CO₂ erlaubt. Der Boden gibt ihm viel davon, und im Fels löst es, was es halten kann. Wo das CO₂ in die Luft entweicht, fällt der Stein wieder aus. Zapfen und Kruste sind darum derselbe Stoff aus demselben Berg: Calciumcarbonat.",
+        "numbers": "Unter der Luft draussen hält ein Liter bei 10 °C 69 mg. Der Boden mit 2 % CO₂ macht daraus 273 mg. In der Höhle mit 0.1 % kann er noch 94 mg halten, im Kessel bei 90 °C nur 22 mg. Was dazwischen liegt, wird Stein."
+      },
+      "symbols": {
+        "CaCO3": "Calciumcarbonat, der Kalk",
+        "CO2": "Kohlendioxid, im Wasser gelöst",
+        "Ca": "Calcium-Ion",
+        "HCO3": "Hydrogencarbonat-Ion",
+        "CO3": "Carbonat-Ion",
+        "H": "Wasserstoff-Ion, das Saure",
+        "OH": "Hydroxid-Ion",
+        "CaHCO3": "Calcium mit einem HCO₃⁻ verbunden",
+        "brackets": "Menge des Stoffs in einem Liter",
+        "P": "Druck des CO₂ in der Luft; 1 % sind 0.01 atm",
+        "KH": "wie viel CO₂ das Wasser aufnimmt",
+        "K12": "wie leicht das erste und das zweite H⁺ abgegeben wird",
+        "KC": "Löslichkeitsprodukt von Kalk",
+        "c": "gelöstes Calcium, gleich viel wie gelöster Kalk",
+        "W": "Wachstum der Spitze",
+        "alpha": "wie schnell der Stein aus dem Wasserfilm fällt",
+        "cc": "Calcium im Tropfwasser und was es in der Höhlenluft halten kann",
+        "gamma": "wie viel von einem Ion zählt",
+        "z": "Ladung des Ions, 1 oder 2",
+        "size": "Grösse des Ions im Wasser",
+        "I": "Ionenstärke: alle Ionen, jedes mal Ladung im Quadrat, geteilt durch 2",
+        "A": "Zahl des Wassers, bei 25 °C 0.51",
+        "B": "Zahl des Wassers, bei 25 °C 0.33",
+        "b": "kleine Zusatzzahl, nur bei Calcium nicht null"
+      }
+    },
+    "checks": {
+      "cases": {
+        "limescale": {
+          "manual": {
+            "title": "Ein Liter bei 25 °C: 166 mg",
+            "setting": "1 % CO₂ im Boden, 25 °C im Berg.",
+            "reads": "Handbuch von PHREEQC, Beispiel 3: Reines Wasser mit Calcit und CO₂ von 0.01 atm löst 1.657 mmol Calcit in einem Kilogramm. Ein mmol wiegt 100.087 mg.",
+            "why": "Prüft den gelösten Stein gegen ein Programm, das andere geschrieben haben. Dessen Konstanten sind ein wenig andere; das macht 0.6 % aus."
+          },
+          "acidity": {
+            "title": "Dasselbe Wasser: pH 7.29",
+            "setting": "1 % CO₂ im Boden, 25 °C im Berg.",
+            "reads": "Handbuch von PHREEQC, Beispiel 3, Tabelle 16: pH 7.292.",
+            "why": "Prüft die Säure, aus der alle Ionen folgen. Erlaubt sind 0.015, die Abweichung ist 0.005."
+          },
+          "cube": {
+            "title": "Mit der dritten Wurzel: 268 mg",
+            "setting": "2 % CO₂ im Boden, 10 °C im Berg.",
+            "reads": "Dreybrodt: Die Menge Kalk wächst mit der dritten Wurzel des CO₂. Die Zahlen für K_H, K_1, K_2 und K_C sind die von Plummer und Busenberg, γ kommt aus der Gleichung von Davies.",
+            "why": "Prüft den Stein im Wasser ohne die Ladungsbilanz der Seite. Von Hand fehlen das Carbonat und die Paare; das macht 1.9 % aus.",
+            "step": "Es ist [Ca²⁺]·[CO₃²⁻] = K_C, und [CO₃²⁻] folgt aus K_H, K_1, K_2 und P. Auf jedes Calcium kommen zwei HCO₃⁻. Damit wird 4c³·γ₁²·γ₂ = K_H·K_1·K_C·P/K_2."
+          },
+          "growth": {
+            "title": "Der Zapfen: 0.27 mm im Jahr",
+            "setting": "2 % CO₂ im Boden, 0.1 % in der Höhle, 10 °C.",
+            "reads": "Dreybrodt und Romanov, Gleichungen 3 und 5: Bei 10 °C ist α = 1.32·10⁻⁵ cm/s; 1.168·10⁹ rechnet in Zentimeter im Jahr um.",
+            "why": "Prüft das Wachstum in der Höhle. Die Abweichung von 2 % kommt aus den beiden Mengen, die hier von Hand gerechnet sind.",
+            "step": "Die dritte Wurzel gibt 2.68 mmol im Liter für den Boden und 0.92 für die Höhle. Der Unterschied sind 1.76·10⁻⁶ mol/cm³. Das ergibt 0.0271 cm im Jahr."
+          },
+          "year": {
+            "title": "Ein Jahr Tee: 91 g Kruste",
+            "setting": "2 % CO₂ im Boden, 10 °C im Berg, 90 °C im Kessel; ein Liter am Tag.",
+            "reads": "Wikipedia: Heisses Wasser löst weniger Kalk, und beim Erhitzen entweicht CO₂; beides lässt Kalk ausfallen.",
+            "why": "Prüft den Kessel. Es ist das Höchste, was ausfallen kann, wenn das Wasser genug Zeit hat.",
+            "step": "Die dritte Wurzel gibt 268 mg für den Boden und 18 mg für 90 °C und 0.042 % CO₂. Der Unterschied mal 365 Liter sind 91 g."
+          }
+        }
+      },
+      "symbols": {
+        "limescale_m": "gelöster Kalk",
+        "limescale_pH": "wie sauer das Wasser ist",
+        "limescale_c": "gelöstes Calcium",
+        "limescale_KH": "CO₂ im Wasser für jede Atmosphäre",
+        "limescale_K12": "Konstanten der beiden Schritte der Kohlensäure",
+        "limescale_KC": "Löslichkeitsprodukt von Calcit",
+        "limescale_P": "Druck des CO₂, 0.02",
+        "limescale_gamma": "wie viel von einem einfach und einem zweifach geladenen Ion zählt",
+        "limescale_W": "Wachstum der Spitze",
+        "limescale_alpha": "Geschwindigkeit der Abscheidung bei 10 °C",
+        "limescale_cc": "Calcium im Tropfwasser und in der Höhle im Gleichgewicht",
+        "limescale_M": "Kruste in einem Jahr"
+      }
+    }
+  }
+}

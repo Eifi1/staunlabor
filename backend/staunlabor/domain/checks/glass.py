@@ -9,7 +9,7 @@ quoted as Terwagne and Bush give them, citing it, and the plan's "α of order
 1/5" corrected to their ``α/5`` with ``α ≈ 1.25``.
 
 The page draws the browser port (``simulate/glass.ts``), held to this engine
-by ``engine-cases.json``. What is measured here is the engine the port copies:
+by ``simulate/cases``. What is measured here is the engine the port copies:
 the tones the page names and plays, :func:`tone_hz`, and the rim's swing it
 draws, :func:`swing`.
 """

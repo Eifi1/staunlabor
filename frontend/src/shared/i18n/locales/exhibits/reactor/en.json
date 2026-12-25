@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "reactor": {
+      "at": {
+        "core": "When a neutron hits a nucleus of uranium-235, the nucleus may split. That sets free heat and two or three new neutrons. If on average exactly one of them splits the next nucleus, the chain keeps itself going and the lamp burns steadily.",
+        "play": "The control rods swallow neutrons. Pull them out a little, so that 1001 neutrons follow on 1000, and watch the lamp. Then do it again without the latecomers. That is our name for the few neutrons that come late, 13 seconds after the split on average.",
+        "oklo": "Nature was there first: in Oklo in Gabon, chain reactions ran in the uranium ore some 1.7 billion years ago. They needed groundwater, which slows the neutrons down. When it boiled away, the reaction stopped: half an hour on, two and a half hours off, over and over."
+      },
+      "scene": {
+        "power": "power",
+        "free": "free neutrons",
+        "waiting": "waiting nuclei"
+      },
+      "chart": {
+        "axis_power": "Power, in multiples of the start",
+        "ago": "{{s}} s ago",
+        "now": "now",
+        "caption": "The last two minutes on the model’s clock, upwards in steps of ten. Solid: the power. Dashed: the nuclei that will still give off a latecomer."
+      },
+      "times": {
+        "axis_time": "Seconds until the power has doubled",
+        "axis_next": "Neutrons that follow on 1000",
+        "late": "with latecomers: {{s}} s",
+        "bare": "without: {{s}} s",
+        "snap": "from {{next}}"
+      },
+      "play": {
+        "title": "Rods, neutrons, power",
+        "hint": "The slider moves the rods and says how many neutrons follow on 1000. Compare the same setting with and without the latecomers.",
+        "rods_in": "All the way in",
+        "rods_out": "A little out",
+        "mode": "The chain runs",
+        "modes": {
+          "late": "With latecomers",
+          "none": "Without latecomers",
+          "warm": "With them, and warmth brakes"
+        },
+        "rods": "On 1000 neutrons follow",
+        "rods_hint": "The further out the rods, the more. Marks: 1000, the balance, and a little over 1006.5. From there on the neutrons that come at once are enough by themselves.",
+        "caption": "The reactor core cut open: fuel rods in water, and between them the control rods, hanging in from above. One dot stands for a great many neutrons or nuclei. Rods and paths are only a picture, not to scale.",
+        "power_tile": "Power, times the start",
+        "waiting_tile": "Waiting nuclei, times the start",
+        "no_waiting": "none",
+        "now_tile": "Follow on 1000 at once",
+        "late_tile": "Follow on 1000 late",
+        "doubles_late": "With latecomers, doubles every",
+        "doubles_none": "Without them, doubles every",
+        "halves_late": "With latecomers, halves every",
+        "halves_none": "Without them, halves every",
+        "never": "never",
+        "status": {
+          "late_even": "On 1000 neutrons follow 1000: the chain keeps itself going, and in the long run the power stays the same.",
+          "late_up": "On 1000 neutrons follow {{next}}, but only {{now}} at once. The chain has to wait for the latecomers: in the long run the power doubles every {{t}} s.",
+          "snapped": "On 1000 neutrons follow {{next}}, and {{now}} of them at once. The chain no longer waits: the power doubles every {{t}} s.",
+          "late_down": "On 1000 neutrons follow only {{next}}. The power answers every move of the rods with a quick step, then the waiting nuclei set the pace: in the long run it halves every {{t}} s.",
+          "none_even": "On 1000 neutrons follow 1000, all at once. The power stays where it is as long as nobody touches the rods.",
+          "none_up": "On 1000 neutrons follow {{next}}, all at once. The power doubles every {{t}} s.",
+          "none_down": "On 1000 neutrons follow only {{next}}, all at once. The power halves every {{t}} s.",
+          "warm": "Warmth brakes as well: the power heads for {{power}} times the start and stays there.",
+          "cold": "This far in the rods swallow too much: even a cooler chain cannot keep itself going, and it goes out.",
+          "away": "Run away: {{t}} s after the last change, a thousand times the start. Here the model stops.",
+          "out": "Out: {{t}} s after the last change, less than a thousandth of the start. Here the model stops."
+        }
+      },
+      "model": {
+        "intro": "Let us count in generations: neutrons split nuclei, and the neutrons that come out are the next generation. With uranium-235 a split sets 2.43 free on average. Most are lost: they escape, or something swallows them, the rods for instance. How many follow on one, on average, is called the multiplication factor k.",
+        "chain": "After g generations the number of neutrons has been multiplied by k g times. In a reactor that first slows its neutrons down, a generation takes about a ten-thousandth of a second. If all came at once, at k = 1.001 there would be 148 times as many after only half a second.",
+        "late": "Not all come at once. 0.65 % stem from fragments of the split that first have to decay themselves. The technical term is delayed neutrons; here we call them latecomers. On average they are 13 seconds late.",
+        "split": "This is the leash: the neutrons that come at once, on the left, should by themselves be fewer than one for each one. Then the chain dies out without the latecomers and has to wait for them. From a little over k = 1.0065 on it no longer waits. In normal operation a reactor is never allowed near this limit, says the handbook of the US Department of Energy.",
+        "kinetics": "Above, the power: it lives on the neutrons that come at once and on what the waiting nuclei supply. Below, the waiting nuclei in six groups, the fastest with a half-life of 0.23 seconds, the slowest with almost 56. Everything is counted in multiples of the start.",
+        "waiting": "In balance, some 850 such nuclei wait for each free neutron, if a generation takes a ten-thousandth of a second. That is why, with the rods all the way in, the power first drops almost at once to a little under a quarter and after that only slowly.",
+        "brake": "The second leash, in the setting “warmth brakes”: if a reactor is built so that fewer neutrons follow when it is warmer, it slows itself down. The power comes to rest where the warmth takes back what the rods have given. With our assumed values a = 0.005 and τ = 5 s, at k = 1.001 that is at 1.2 times the start.",
+        "real": "Not every reactor slows itself like this. If it has more water or graphite than it needs to slow its neutrons down, warmth can also drive it on."
+      },
+      "computed": {
+        "system": "Eight quantities hang together: power, warmth and six groups of waiting nuclei. Your browser works them out in steps of two thousandths of a second, by the method of Runge and Kutta. The whole core is a single point in this.",
+        "inhour": "In the long run the power grows or falls as e to the power s·t. For each position of the rods this equation has seven solutions, and the largest wins; the computer finds it by halving. It never gets below −0.0124 per second: with latecomers, in the long run the power halves no faster than every 56 seconds.",
+        "jump": "Before that the power makes a jump, because the neutrons that come at once respond within hundredths of a second and the waiting nuclei not yet. At k = 1.001 it jumps to 1.18 times.",
+        "ends": "At a thousand times the start the model stops, because a real core would have changed long before. At a thousandth it stops too: far down, neutron sources count that it does not know.",
+        "left_out": "Not worked out: where in the core something happens; chance, which rules while there are few neutrons; plutonium, which has fewer latecomers; and xenon, which swallows neutrons.",
+        "afterheat": "The decay heat is missing too. When the chain is out, the fragments go on decaying: right after switching off, says the same handbook, that still gives about 5 to 6 % of the power, and about 1 % an hour later. That is why a reactor has to be cooled even then."
+      },
+      "sweet": {
+        "trick": "The rods are set so that the neutrons that come at once are not enough by themselves. If 1001 follow on 1000, only 994.5 of them come at once. The chain would die out if the 6.5 latecomers did not join in. It has to wait for them every time.",
+        "leash": "So in the long run the power doubles every 38 seconds instead of every 0.07. That is slow enough to adjust the rods. At 1005, though, only 0.9 seconds are left, and a little over 1006.5 the leash snaps altogether: from there on the ones that come at once are enough.",
+        "caption": "Both lines by the model, upwards in steps of ten. The dots are for 1001. Dashed: from here on the chain no longer needs the latecomers, and the lines draw closer."
+      },
+      "symbols": {
+        "Ng": "neutrons after g generations",
+        "N0": "neutrons at the start",
+        "k": "neutrons that follow on one, on average",
+        "g": "number of generations",
+        "beta": "the latecomers’ share of all neutrons, 0.0065",
+        "betai": "the share of group i",
+        "lambdai": "decay constant of group i",
+        "n": "power, in multiples of the start",
+        "ci": "waiting nuclei of group i, in multiples of the start",
+        "t": "time",
+        "rho": "reactivity: how far the chain is from balance",
+        "Lambda": "length of a generation, 0.0001 s",
+        "rho0": "the reactivity the rods set",
+        "w": "warmth of the core, in multiples of the start",
+        "a": "how much reactivity the warmth of the start costs, 0.005",
+        "tau": "how long the core takes to warm, 5 s",
+        "s": "how fast the power grows in the long run",
+        "T2": "time to double or to halve",
+        "nplus": "power after the jump",
+        "nbefore": "power before it"
+      },
+      "view_scene": "The reactor core cut open: fuel rods, control rods, free neutrons and waiting nuclei, and beside it a lamp that brightens with the power",
+      "view_chart": "Power and waiting nuclei over the last two minutes",
+      "view_times": "The time in which the power doubles, with and without latecomers, against the neutrons that follow on 1000"
+    },
+    "checks": {
+      "cases": {
+        "reactor": {
+          "generations": {
+            "title": "5000 generations: 148 times as many",
+            "setting": "Without latecomers, 1001 on 1000, after half a second.",
+            "reads": "Handbook of the US Department of Energy: the number of neutrons after n generations is N₀·kⁿ. Wikipedia: in a thermal reactor a prompt neutron lives for some 10⁻⁴ s.",
+            "why": "Checks the run without latecomers. Half a per cent is allowed: by hand it goes generation by generation, the page reckons without steps.",
+            "step": "5000 generations of 0.0001 s fit into 0.5 s, so 1.001⁵⁰⁰⁰."
+          },
+          "period": {
+            "title": "14 seconds instead of 0.45",
+            "setting": "Not at the exhibit: a reactivity of 0.0022, a generation of 0.001 s.",
+            "reads": "Wikipedia, after Glasstone and Sesonske: without delayed neutrons the period would be 0.45 s, with them it is 14 s.",
+            "why": "Checks how fast the power grows with latecomers in the long run. 10 % is allowed: the source does not say which groups it took."
+          },
+          "jump": {
+            "title": "The jump to 1.44 times",
+            "setting": "With latecomers, 1002.004 on 1000, which is a reactivity of 0.002.",
+            "reads": "Wikipedia: the power jumps from P₀ to P₀·β/(β − ρ); at 200 pcm to about 1.44 times.",
+            "why": "Checks the first moment, before the waiting nuclei respond. A thousandth is allowed: the page adds β up from six groups.",
+            "step": "A pcm is a hundred-thousandth, so 200 pcm are 0.002. By hand with β = 0.0065."
+          },
+          "delay": {
+            "title": "13 seconds late on average",
+            "setting": "No setting: the six groups of uranium-235.",
+            "reads": "Handbook of the US Department of Energy: half-lives and shares of the six groups, a second table beside the one the page reckons with.",
+            "why": "Checks how late the latecomers are against another source. 1 % is allowed, since the tables are rounded differently.",
+            "step": "Each group is late by its half-life divided by ln 2 on average, weighed by its share."
+          },
+          "shutdown": {
+            "title": "No faster than 80 seconds",
+            "setting": "With latecomers, rods all the way in: 980 on 1000.",
+            "reads": "Wikipedia: far below balance the slowest group sets the pace; the period tends to −1/λ₁, about −80 s for uranium-235. In reactors with graphite or water this is also observed.",
+            "why": "Checks how slowly the chain goes out: the time in which the power falls to 1/e in the long run. 3 % is allowed, since the model’s rods do not reach endlessly deep."
+          },
+          "brake": {
+            "title": "Warmth holds the power at 1.2 times",
+            "setting": "With latecomers, warmth brakes, 1001 on 1000, after 40 s.",
+            "reads": "Handbook of the US Department of Energy: more power heats the core, which lowers the reactivity and slows the rise or turns it round. The formula is derived from that.",
+            "why": "Checks where the braked chain comes to rest. 2 % is allowed: after 40 s the slow groups are still on their way.",
+            "step": "At rest the warmth equals the power and the reactivity is naught: 0.000999 = 0.005·(P/P₀ − 1)."
+          }
+        }
+      },
+      "symbols": {
+        "reactor_N": "neutrons after g generations",
+        "reactor_N0": "neutrons at the start",
+        "reactor_k": "neutrons that follow on one",
+        "reactor_g": "number of generations",
+        "reactor_rho": "reactivity",
+        "reactor_l": "lifetime of a neutron",
+        "reactor_T": "period: the time in which the power grows e-fold",
+        "reactor_betai": "group i’s share of all neutrons",
+        "reactor_lambdai": "decay constant of group i",
+        "reactor_P": "power afterwards",
+        "reactor_P0": "power at the start",
+        "reactor_beta": "the latecomers’ share",
+        "reactor_delay": "mean delay",
+        "reactor_half": "half-life of group i",
+        "reactor_lambda1": "decay constant of the slowest group",
+        "reactor_Tdown": "time in which the power falls to 1/e",
+        "reactor_a": "what the warmth of the start costs in reactivity"
+      }
+    }
+  }
+}

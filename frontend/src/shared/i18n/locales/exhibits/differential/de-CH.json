@@ -1,0 +1,190 @@
+{
+  "experiments": {
+    "differential": {
+      "at": {
+        "bend": "Ein Auto fährt eine Rechtskurve. Das linke Hinterrad rollt auf dem grösseren Kreis und muss weiter als das rechte. Sässen beide fest auf einer Achse, müsste mindestens eines rutschen. Karts und manche Trams fahren so.",
+        "gears": "Daneben liegt das Getriebe der Hinterachse offen. Der Motor dreht einen Zahnkranz mit einem Käfig. Im Käfig sitzen zwei kleine Kegelräder lose auf einem Stift, und sie greifen links und rechts in je ein grösseres, das mit seinem Rad verbunden ist. Steuern Sie, und stellen Sie danach ein Rad auf Eis."
+      },
+      "view_scene": "Das Auto von oben und daneben die Kegelräder seiner Hinterachse",
+      "view_trick": "Das kleine Kegelrad zwischen den zwei grossen: geradeaus, in der Kurve, ein Rad gehalten",
+      "view_chart": "Die steilste Steigung über der Haftung des einen Rads, offen und gesperrt",
+      "play": {
+        "title": "Steuern, und ein Rad auf Eis",
+        "hint": "Steuern Sie nach links und rechts und achten Sie auf die kleinen Kegelräder. Danach: «Auf Eis».",
+        "scene": "Fahrt",
+        "scene_bend": "Kurve",
+        "scene_ice": "Auf Eis",
+        "axle": "Differential",
+        "axle_open": "offen",
+        "axle_locked": "gesperrt",
+        "ice": "Eis unter",
+        "ice_none": "keinem",
+        "ice_left": "links",
+        "ice_right": "rechts",
+        "ice_both": "beiden",
+        "ice_short": "Eis",
+        "steer": "Einschlag",
+        "steer_hint": "Der mittlere Winkel der Vorderräder, nach rechts positiv. Am Anschlag, bei 32°, braucht das Auto dieser Seite einen Kreis von 11.7 m.",
+        "track": "Spurweite",
+        "track_hint": "Der Abstand der beiden Hinterräder, Mitte zu Mitte. Nur er bestimmt, wie viel weiter das äussere Rad muss.",
+        "slope": "Steigung",
+        "slope_hint": "Was das Auto hinauf soll. Die Marken: die steilste Steigung mit einem Rad auf Eis (Haftung 0.1), offen 5 % und gesperrt 25 %, und mit beiden auf Asphalt 45 %.",
+        "grip": "Haftung auf dem Eis",
+        "grip_hint": "Welchen Teil der Last ein Rad höchstens als Schub auf die Strasse bringt. Für Eis gilt 0.10 als üblicher Wert, gemessen schwankt er stark. Trockener Asphalt: 0.9.",
+        "caption_bend": "Links das Auto von oben: Die Hinterräder rollen auf zwei Kreisen um einen Punkt, bei jeder Vierteldrehung hinterlässt der Reifen einen Farbtupfer. Rechts die Hinterachse von hinten, je Teil ein Zahn oder eine Speiche dunkel gemalt.",
+        "caption_ice": "Links das Auto von oben auf seiner Steigung, die Pfeile zeigen, womit jedes Hinterrad schiebt. Kommt es nicht hinauf, halten es die Bremsen der Vorderräder. Rechts die Hinterachse von hinten.",
+        "above": "von oben",
+        "behind": "von hinten",
+        "per_ten": "auf 10 m des Autos",
+        "asks": "{{slope}} % brauchen {{need}} N",
+        "per_turn": "Drehungen je Umlauf des Käfigs",
+        "tile_left": "Links gerollt",
+        "tile_right": "Rechts gerollt",
+        "tile_quarter": "Aussen mehr je Viertelkurve",
+        "quarter_note": "bei jedem Radius gleich",
+        "tile_circle": "Kreis des äussersten Rads",
+        "no_circle": "geradeaus, kein Kreis",
+        "tile_front_left": "Einschlag vorn links",
+        "tile_front_right": "Einschlag vorn rechts",
+        "tile_need": "Nötiger Schub",
+        "tile_most": "Möglicher Schub",
+        "tile_left_nm": "Drehmoment links",
+        "tile_right_nm": "Drehmoment rechts",
+        "tile_open": "Steilstes, offen",
+        "tile_locked": "Steilstes, gesperrt",
+        "status": {
+          "straight": "Geradeaus: Beide Räder rollen gleich weit, und die kleinen Kegelräder drehen sich nicht auf ihrem Stift.",
+          "way_right": "Rechtskurve, Radius {{radius}} m: Auf 10 m des Autos hat das linke Rad {{outer}} m Weg, das rechte {{inner}} m.",
+          "way_left": "Linkskurve, Radius {{radius}} m: Auf 10 m des Autos hat das rechte Rad {{outer}} m Weg, das linke {{inner}} m.",
+          "evens": "Die kleinen Kegelräder drehen sich auf ihrem Stift und gleichen das aus.",
+          "scrubs": "Gesperrt drehen beide gleich schnell: Jeder Reifen rutscht {{scrub}} % des Wegs.",
+          "level": "In der Ebene braucht das Auto in diesem Modell keinen Schub, um in Fahrt zu bleiben: Es rollt mit jeder Haftung.",
+          "climbs": "Das Auto fährt hinauf: Es braucht {{need}} N, die Hinterräder könnten zusammen mit {{most}} N schieben.",
+          "left_spins": "Das linke Rad dreht durch, doppelt so schnell wie der Käfig, und das rechte steht still. Beide schieben gleich wenig, zusammen {{most}} N; nötig wären {{need}} N.",
+          "right_spins": "Das rechte Rad dreht durch, doppelt so schnell wie der Käfig, und das linke steht still. Beide schieben gleich wenig, zusammen {{most}} N; nötig wären {{need}} N.",
+          "both_spin": "Beide Hinterräder drehen durch: Sie schieben zusammen mit {{most}} N, nötig wären {{need}} N."
+        }
+      },
+      "model": {
+        "bend_intro": "In der Kurve rollen alle vier Räder auf Kreisen um denselben Punkt. Er liegt auf der verlängerten Hinterachse. Die beiden Hinterräder stehen um die Spurweite auseinander, und so ist der eine Kreis grösser als der andere.",
+        "ways": "Der Weg ist Winkel mal Radius. Zieht man die beiden Wege voneinander ab, fällt der Radius heraus: Es bleibt der Winkel, um den das Auto dreht, mal die Spurweite.",
+        "bend_numbers": "Bei 1.5 m Spurweite sind das 2.36 m in einer Viertelkurve und 9.42 m in einem ganzen Kreis, auf dem Parkplatz so viel wie auf der weiten Landstrasse. Beim Einschlag von 20° fährt die Mitte der Hinterachse auf einem Radius von 7.4 m: Auf 10 m muss das äussere Rad 11.0 m weit, das innere 9.0 m.",
+        "ackermann": "Damit auch vorn kein Reifen seitlich rutscht, muss jedes Vorderrad quer zu seinem Radius stehen. Das innere schlägt darum stärker ein: bei 20° in der Mitte 22° gegen 18° (Ackermann-Lenkung).",
+        "gears_intro": "Der Motor dreht den Käfig, nicht die Räder. Der Käfig nimmt die kleinen Kegelräder auf ihrem Stift mit im Kreis, und diese schieben links und rechts an je einem grossen.",
+        "average": "Festgelegt ist nur die Summe: Der Käfig dreht sich mit dem Mittel der beiden Räder. Was das eine schneller läuft, läuft das andere langsamer. Wie die Summe sich aufteilt, bestimmt die Strasse.",
+        "small": "So schnell drehen sich die kleinen Kegelräder auf ihrem Stift. Geradeaus stehen sie auf ihm still und nehmen beide Seiten wie ein Keil mit. Diese Seite rechnet mit 16 und 10 Zähnen.",
+        "torque": "Ein kleines Kegelrad ist eine Waage mit gleich langen Armen: Drückte es links stärker als rechts, würde es sich einfach wegdrehen. Darum bekommen beide Räder immer gleich viel Drehmoment, wie schnell sie auch sind. Reibung im Getriebe ist dabei weggelassen.",
+        "ice_intro": "Steht ein Rad auf Eis, wird die Gerechtigkeit zum Nachteil: Mehr, als dieses Rad auf die Strasse bringt, bekommt auch das andere nicht. Gesperrt sind beide Räder verbunden, und jedes schiebt, so stark sein Untergrund es zulässt.",
+        "push": "Offen zählt zweimal die schwächere Haftung, gesperrt die Summe beider. Last mal Haftung ist der grösste Schub eines Rads.",
+        "ice_numbers": "Die Zahlen dieser Seite: Haftung 0.9 auf trockenem Asphalt, 0.1 auf Eis, 1400 kg, die Hälfte davon auf der Hinterachse (angenommen). Auf 10 % Steigung braucht das Auto 1366 N. Offen bringt jedes Rad 342 N auf die Strasse, zusammen 683 N, und das Auto steht. Gesperrt schiebt das Rad auf Asphalt mit 1025 N, und es fährt.",
+        "remedies": "Geländewagen, Lastwagen und Traktoren haben darum oft eine Sperre. Andere Autos bremsen das durchdrehende Rad ab: Dann nimmt es mehr Drehmoment auf, und gleich viel geht an das andere."
+      },
+      "computed": {
+        "system": "Hier muss nichts Schritt für Schritt simuliert werden: Aus Einschlag, Spurweite und Radstand folgen die Wege, daraus die Drehzahlen. Am Hang genügt ein Gleichgewicht: Der Schub der Hinterräder muss tragen, was die Steigung vom Gewicht hangabwärts zieht.",
+        "slope": "Schub gegen Hangabtrieb: Masse und Schwerkraft kürzen sich heraus. Mit einem Rad auf Eis sind es offen höchstens 5 %, gesperrt 25 %, mit beiden auf trockenem Asphalt 45 %, solange der Motor stark genug ist.",
+        "solved": "Angenommen sind ein kleines Auto mit 2.7 m Radstand, 1.5 m Spurweite und Reifen von 0.3 m Rollradius und 0.2 m Breite, dazu Schritttempo, 1 m/s. Am Anschlag braucht es einen Kreis von 11.7 m.",
+        "left_out": "Weggelassen: der Schlupf der Reifen unter Last und bei schneller Fahrt, wo Ackermanns Winkel nicht mehr stimmen; der Rollwiderstand; dass sich die Last am Hang nach hinten verlagert; dass ein durchdrehendes Rad schlechter haftet als eines kurz davor; die Reibung im Getriebe; die Übersetzung vom Motor zum Käfig. Wie eine gesperrte Achse den Schub teilt, solange beide Räder genug haften, ist als gleichmässig angenommen."
+      },
+      "sweet": {
+        "trick": "Das kleine Kegelrad sitzt lose auf seinem Stift. Schiebt man den Stift, nimmt es beide Seiten mit. Bleibt die eine Seite zurück, rollt es an ihr ab, und die andere kommt um genau so viel weiter. So dreht eine Welle zwei Räder verschieden schnell: Sie gibt nur das Mittel vor.",
+        "price": "Der Preis dafür: Es drückt auch auf beide Seiten gleich stark. Steht ein Rad auf Eis, bestimmt es allein, wie viel Schub beide geben. In diesem Modell kommt das Auto mit einem Rad auf Eis offen 5 % Steigung hinauf, gesperrt 25 %."
+      },
+      "trick": {
+        "caption": "Das kleine Kegelrad von vorn, links und rechts die Ränder der beiden grossen. Die Pfeile zeigen, wie weit jeder Rand und der Stift dazwischen kommen: Der Stift liegt immer in der Mitte.",
+        "straight": "geradeaus",
+        "bend": "in der Kurve",
+        "held": "rechts steht"
+      },
+      "chart": {
+        "caption": "Ein Rad auf dem Untergrund der waagrechten Achse, das andere auf trockenem Asphalt: wie steil es höchstens geht. Die Punkte zeigen die eingestellte Haftung auf dem Eis.",
+        "slope": "Steilste Steigung in %",
+        "grip": "Haftung des einen Rads"
+      },
+      "symbols": {
+        "s": "Weg des äusseren und des inneren Hinterrads",
+        "phi": "Winkel, um den das Auto in der Kurve dreht",
+        "R": "Radius der Kurve, an der Mitte der Hinterachse",
+        "w": "Spurweite: Abstand der Hinterräder",
+        "delta": "mittlerer Einschlag der Vorderräder",
+        "delta_io": "Einschlag des inneren und des äusseren Vorderrads",
+        "L": "Radstand: Abstand der Achsen",
+        "omega_lr": "Drehgeschwindigkeit des linken und des rechten Rads",
+        "omega_k": "Drehgeschwindigkeit des Käfigs",
+        "omega_z": "Drehgeschwindigkeit der kleinen Kegelräder auf ihrem Stift",
+        "Z": "Zähne eines grossen Kegelrads, hier 16",
+        "z": "Zähne eines kleinen Kegelrads, hier 10",
+        "M_lr": "Drehmoment am linken und am rechten Rad",
+        "M_k": "Drehmoment am Käfig",
+        "F": "grösster Schub der Hinterachse, offen und gesperrt",
+        "F_any": "grösster Schub der Hinterachse: obere Zeile offen, untere gesperrt",
+        "mu": "Haftung unter dem linken und dem rechten Rad",
+        "N": "Last auf einem Hinterrad",
+        "m": "Masse des Autos",
+        "g": "Fallbeschleunigung",
+        "theta": "Winkel der Steigung; ihr Tangens mal 100 ist die Steigung in Prozent"
+      }
+    },
+    "checks": {
+      "cases": {
+        "differential": {
+          "twice": {
+            "title": "Ein Rad steht: das andere doppelt so schnell",
+            "setting": "Das linke Rad auf Eis, 10 % Steigung, Differential offen: Das rechte steht.",
+            "reads": "Die Drehzahl der einen Welle ist das Mittel der beiden anderen. Im Extremfall bleibt ein Rad stehen, während das andere doppelt so schnell dreht.",
+            "why": "Prüft das Mittel dort, wo es am stärksten auffällt. Von Hand: Der Käfig dreht mit 1 m/s ÷ 0.3 m = 3.33 rad/s; ist das eine Rad bei null, bleiben dem anderen 6.67 rad/s."
+          },
+          "inner": {
+            "title": "Das innere Vorderrad auf 5 m Radius: 32.4°",
+            "setting": "Ein mittlerer Einschlag von 28.4° nach rechts, der die Hinterachse auf 5 m Radius bringt.",
+            "reads": "Die Ackermann-Gleichungen folgen aus drei rechtwinkligen Dreiecken mit dem Radstand l und den Abständen r, r − w/2 und r + w/2 vom Drehpunkt: tan φ = l/r, tan φᵢ = l/(r − w/2), tan φₒ = l/(r + w/2).",
+            "why": "Prüft, dass das innere Rad stärker einschlägt und um wie viel. Von Hand: arctan(2.7 m ÷ (5 m − 0.75 m)) = 32.4°."
+          },
+          "circle": {
+            "title": "Am Anschlag: ein Kreis von 11.7 m",
+            "setting": "Der grösste Einschlag dieser Seite, 32° in der Mitte.",
+            "reads": "Der Wenderadius von Bordstein zu Bordstein lässt sich vereinfacht angeben als Radstand geteilt durch den Sinus des Einschlags plus die halbe Reifenbreite. Der Einschlag ist hier der des äusseren Vorderrads.",
+            "why": "Prüft den Kreis des äussersten Rads. Von Hand: Hinterachse auf 4.32 m, aussen 28.0° Einschlag, 2 · (2.7 m ÷ sin 28.0° + 0.1 m) = 11.7 m."
+          },
+          "extra": {
+            "title": "Ein ganzer Kreis: aussen 9.42 m mehr",
+            "setting": "Die Kurve der Seite, 20° Einschlag, 1.5 m Spurweite, einmal ganz herum.",
+            "reads": "In der Kurve müssen die äusseren Räder weiter als die inneren, weil sie auf einem grösseren Radius laufen.",
+            "why": "Prüft die Wege beider Räder über einen ganzen Kreis. Von Hand: 2π · 8.17 m − 2π · 6.67 m = 9.42 m.",
+            "step": "Die Quelle sagt, dass das äussere Rad weiter muss, nicht wie viel. Der Umfang eines Kreises ist 2π mal sein Radius; die Radien unterscheiden sich um die Spurweite w, also die Umfänge um 2π·w."
+          },
+          "seventy": {
+            "title": "Das Rad auf Eis dreht bei 70 N·m durch: das andere bekommt auch nur 70",
+            "setting": "Das linke Rad auf so glattem Eis, dass es bei 70 N·m durchdreht (Haftung 0.068), 10 % Steigung.",
+            "reads": "Das eine Rad dreht vielleicht schon bei 70 N·m durch, weil es auf Eis steht. Da an beiden Rädern immer gleich viel Drehmoment wirkt, bekommt auch das Rad mit Haftung nicht mehr als 70 N·m, viel weniger, als es zum Anfahren braucht.",
+            "why": "Prüft die gleichen Drehmomente am Beispiel der Quelle. Von Hand: links 70 N·m, also rechts 70 N·m, obwohl das rechte Rad auf Asphalt steht."
+          },
+          "locked": {
+            "title": "Gesperrt mit einem Rad auf Eis: 25 %",
+            "setting": "Das linke Rad auf Eis (0.1), das rechte auf trockenem Asphalt (0.9), das Differential gesperrt, 25 % Steigung.",
+            "reads": "Gesperrt drehen beide Räder gleich schnell, und jedes kann so viel Kraft aufbringen, wie der Untergrund unter ihm zulässt. Haftungen: 0.1 auf nassem Eis und 0.9 auf trockenem Asphalt; für Eis gilt 0.10 als üblicher Wert, gemessen schwankt er stark.",
+            "why": "Prüft die steilste Steigung mit Sperre. Von Hand: (0.1 + 0.9) ÷ 4 = 0.25, fünfmal so viel wie die 5 % ohne Sperre.",
+            "step": "Die Quelle nennt keine Steigung. Jedes Hinterrad trägt ein Viertel des Gewichts (angenommen), N = m·g·cos θ/4; der Schub (0.1 + 0.9)·N muss m·g·sin θ tragen, also ist tan θ = (0.1 + 0.9)/4."
+          }
+        }
+      },
+      "symbols": {
+        "differential_omega_lr": "Drehgeschwindigkeit des linken und des rechten Rads",
+        "differential_omega_K": "Drehgeschwindigkeit des Käfigs",
+        "differential_w": "Spurweite: Abstand der Hinterräder",
+        "differential_l": "Radstand: Abstand der Achsen",
+        "differential_r": "Radius der Kurve, an der Mitte der Hinterachse",
+        "differential_M": "Drehmoment am linken und am rechten Rad",
+        "differential_mu": "Haftung unter dem linken und dem rechten Rad",
+        "differential_N": "Last auf einem Hinterrad",
+        "differential_m": "Masse des Autos",
+        "differential_g": "Fallbeschleunigung",
+        "differential_theta": "Winkel der Steigung; ihr Tangens mal 100 ist die Steigung in Prozent",
+        "differential_phi_i": "Einschlag des inneren Vorderrads",
+        "differential_phi_o": "Einschlag des äusseren Vorderrads",
+        "differential_D": "Durchmesser des Kreises, den das äusserste Rad braucht",
+        "differential_b": "Breite des Reifens",
+        "differential_ds": "Mehrweg des äusseren Hinterrads in einem ganzen Kreis"
+      }
+    }
+  }
+}

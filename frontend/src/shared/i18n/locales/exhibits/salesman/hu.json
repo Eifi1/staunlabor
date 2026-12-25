@@ -1,0 +1,224 @@
+{
+  "experiments": {
+    "salesman": {
+      "at": {
+        "board": "Egy táblán tíz gombostű áll, mindegyik egy város Svájcban. Egy zsinórnak minden városhoz pontosan egyszer kell elérnie, a végén pedig vissza az elsőhöz. Azt a körutat keressük, amelyhez a legkevesebb zsinór kell.",
+        "play": "Vezesse a zsinórt kézzel, tűről tűre, és hasonlítsa össze: a «mindig a legközelebbi városhoz» szabállyal, a legrövidebb körúttal és egy számítógéppel, amely mind a 181 440 körutat sorra kipróbálja."
+      },
+      "view_board": "A tábla a gombostűkkel és a zsinórral",
+      "view_lengths": "A körutak hossza oszlopokkal",
+      "view_tried": "Hány kipróbált körút milyen hosszú",
+      "view_crossing": "Négy tű: balra a zsinór keresztezi magát, jobbra nem",
+      "view_growth": "A körutak és a számítási lépések száma a városok száma szerint",
+      "pin": "{{name}}",
+      "pin_stop": "{{name}}, {{k}}. megálló",
+      "towns": {
+        "zurich": "Zürich",
+        "geneva": "Genf",
+        "basel": "Bázel",
+        "bern": "Bern",
+        "lausanne": "Lausanne",
+        "lucerne": "Luzern",
+        "st_gallen": "St. Gallen",
+        "chur": "Chur",
+        "lugano": "Lugano",
+        "sion": "Sion",
+        "neuchatel": "Neuchâtel",
+        "schaffhausen": "Schaffhausen"
+      },
+      "play": {
+        "title": "A zsinór vezetése",
+        "hint": "Nyomja meg a tűket egymás után. Ha olyan tűt nyom meg, amelyen a zsinór már rajta van, minden leoldódik, ami utána jött. A «Mind kipróbálása» végigmegy az összes körúton, és megtartja a legjobbat.",
+        "try_all": "Mind kipróbálása",
+        "clear": "Újrakezdés",
+        "untangle": "Kibogozás",
+        "again": "Új tűk",
+        "board": "Tábla",
+        "boards": {
+          "swiss": "Svájc",
+          "random": "Véletlen",
+          "ring": "Kör",
+          "burma": "Burma",
+          "hundred": "100 tű"
+        },
+        "speed": "Körút másodpercenként",
+        "speeds": {
+          "4": "4",
+          "1000": "1000",
+          "1000000": "1 millió"
+        },
+        "pins": "Tűk",
+        "nearest": "Mindig a legközelebbihez",
+        "shortest": "Legrövidebb körút",
+        "caption_boards": {
+          "swiss": "Légvonalak svájci városok között, a határ csak nagyjából megrajzolva. A gyűrű az első várost jelöli; ahol a zsinór keresztezi magát, ott kis kör áll.",
+          "random": "Véletlenül szúrt tűk egy 200 km oldalú négyzetben. A gyűrű az elsőt jelöli; ahol a zsinór keresztezi magát, ott kis kör áll.",
+          "ring": "Tűk egy 100 km sugarú körön. Itt a legrövidebb körút azonnal látszik.",
+          "burma": "Tizennégy burmai város a TSPLIB-ből, egy próbafeladatokat gyűjtő tárból. Bizonyított: 3323 km-nél rövidebb nincs.",
+          "hundred": "Száz tű egy 200 km oldalú négyzetben. Itt ez az oldal nem találja meg a legrövidebb körutat, csak egy hosszt, amely alá egyik sem megy."
+        },
+        "caption_lengths": "A szabály és a kibogozás az Ön első tűjénél kezdődik, különben a tábla 1. tűjénél. Szaggatva: egyetlen körút sem rövidebb.",
+        "caption_tried": "Minden kipróbált körút a hosszának megfelelő oszlopban számít.",
+        "status": {
+          "empty": "Nyomjon meg egy tűt: ott kezdődik a zsinór.",
+          "laying": "Tűk: {{k}} / {{n}}. Tovább a következőhöz, amely még szabad.",
+          "trying": "Kipróbálva: {{tried}} / {{all}} körút. Színesen az eddigi legjobb.",
+          "all": "Mind kipróbálva, összesen {{all}}. A legrövidebb {{km}} km.",
+          "shortest": "{{km}} km: ez a legrövidebb körút.",
+          "crossed": "{{km}} km, és a zsinór keresztezi magát ({{x}}×). A kibogozás rövidít rajta.",
+          "longer": "{{km}} km, {{over}} %-kal hosszabb a szükségesnél. A kibogozás még segít.",
+          "stuck": "{{km}} km, {{over}} %-kal hosszabb a szükségesnél. Itt a kibogozás már nem segít.",
+          "bound": "{{km}} km, legfeljebb {{over}} %-kal hosszabb a szükségesnél."
+        },
+        "count": "{{n}} tűn át {{all}} körút vezet. Másodpercenként egymillióval a végigpróbálás ideje: {{time}}.",
+        "times": {
+          "none": "egy tizedmásodperc sem",
+          "seconds": "{{n}} s",
+          "minutes": "{{n}} perc",
+          "hours": "{{n}} óra",
+          "days": "{{n}} nap",
+          "years": "{{n}} év"
+        }
+      },
+      "figures": {
+        "string": "Zsinór",
+        "over": "Hosszabb a szükségesnél",
+        "over_bound": "Hosszabb a szükségesnél, legfeljebb",
+        "crossings": "Kereszteződések",
+        "tried": "Kipróbálva",
+        "best": "Közülük a legjobb",
+        "steps": "Lépések a bizonyításig",
+        "steps_none": "túl sok ennek az oldalnak"
+      },
+      "lengths": {
+        "yours": "Az Ön zsinórja",
+        "nearest": "Mindig a legközelebbi városhoz",
+        "untangled": "Utána kibogozva",
+        "tried": "A kipróbáltak legjobbja",
+        "shortest": "Legrövidebb körút",
+        "bound": "Egyetlen körút sem rövidebb"
+      },
+      "tried": {
+        "least": "legrövidebb: {{km}} km",
+        "mean": "az összes átlaga: {{km}} km",
+        "axis": "hossz"
+      },
+      "crossing": {
+        "before": "keresztezve: hosszabb",
+        "after": "kibogozva: rövidebb"
+      },
+      "growth": {
+        "second": "1 másodperc",
+        "day": "1 nap",
+        "year": "1 év",
+        "universe": "a világegyetem kora",
+        "axis": "városok",
+        "tours": "az összes körút",
+        "steps": "Held és Karp számítása"
+      },
+      "sweet": {
+        "growth": "Minden további város megsokszorozza a munkát: a tizenegyedik tízszer annyi körutat hoz, mint amennyi tíz városé, a tizenkettedik megint tizenegyszer annyit. Másodpercenként egymillióval tíz város 0,2 másodperc, tizenkettő 20 másodperc, tizennégy 52 perc. Húsz városnál 1900 év, huszonötnél csaknem tízmilliárd.",
+        "caption_growth": "Felfelé minden 10¹⁰-es lépcső tízmilliárdszor annyit jelent. Szaggatva: amennyit egy számítógép másodpercenként egymillióval ennyi idő alatt elvégez. A függőleges vonal az Ön táblája.",
+        "faster": "Egy gyorsabb számítógép csak eltolja a határt. Egy milliárdszor gyorsabbnak harminc városhoz még mindig 140 millió év kellene.",
+        "cross": "Jó körutat mégis gyorsan lehet találni. Ha a zsinór keresztezi magát, biztosan túl hosszú: vegyük ki a két keresztező szakaszt, kössük össze a négy várost a másik módon, és rövidebb lesz. Ezt teszi a «Kibogozás», ott is, ahol két szakasz nem keresztezi egymást, de a csere megéri.",
+        "caption_cross": "Az A és B, valamint a C és D közötti út együtt rövidebb, mint a két keresztező. Szaggatva a körút többi része, amely nem változik.",
+        "clever": "És aki be akarja bizonyítani, hogy rövidebb nincs, annak sem kell mindent végigpróbálnia. A körutak puszta száma még nem teszi nehézzé a feladatot: a körön ugyanannyi van, és a megoldás azonnal látszik. Az a nehéz, hogy senki sem ismer olyan rövidítést, amely minden térképen segít."
+      },
+      "model": {
+        "intro": "A modell csak tűket és a köztük lévő hosszakat ismeri. A svájci városok között a légvonal számít; hegyek, utak és menetrendek nincsenek benne. Egy igazi vonatos körutazás ezért másképp fest.",
+        "length": "Egy körút hossza a szakaszai összege; az utolsó az első városhoz vezet vissza. A tíz városon át a legrövidebb Zürich, Luzern, Bázel, Bern, Lausanne, Genf, Sion, Lugano, Chur és St. Gallen útján halad, és 768 km.",
+        "count": "Az első várost szabadon választjuk, mert egy körútnak nincs kezdete. Utána tíz városnál kilenc marad választásra, aztán nyolc, és így tovább. Kettővel osztunk, mert minden körút mindkét irányban ugyanolyan hosszú.",
+        "mean": "Ilyen hosszú egy körút az összes átlagában, a tíz városnál 1388 km. Minden szakasz ugyanannyi körútban fordul elő. A jók ritkák: a 181 440 közül csak 13 legfeljebb 10 %-kal hosszabb a legrövidebbnél.",
+        "nearest": "Aki mindig a legközelebbi, még hiányzó városhoz megy, gyorsan kész, de a végén megfizet azokért, amelyeket otthagyott. Zürichből indulva a körút 945 km, 23 %-kal túl hosszú, és kétszer keresztezi magát. Száz véletlen pontnál átlagosan körülbelül 25 %-kal van egy olyan korlát fölött, amely alá egyetlen körút sem megy (Johnson és McGeoch, 1997).",
+        "cross": "A keresztező AC és BD szakasz egy pontban metszi egymást. AB-vel és CD-vel két háromszöget alkotnak, és mindegyikben egy oldal rövidebb, mint a másik kettő együtt. A legrövidebb körút ezért sosem keresztezi magát.",
+        "two": "Két szakaszt kioldani és másképp összekötni, amíg rövidebb lesz: az eljárás neve 2-opt, és 1958-ból való. Zürichből indulva három lépés után megtalálja a legrövidebb körutat. El is akadhat: tizenkét várossal és elsőként Lausanne-nal 9 %-kal túl hosszúan ér véget, és már semelyik két szakasz nem segít. Száz pontnál átlagosan körülbelül 5 % marad ugyanazon korlát fölött.",
+        "hard": "Senki sem ismer olyan eljárást, amely minden térképen biztosan megtalálja a legrövidebb körutat, és amelynek ideje csak a városok számának egy rögzített hatványa szerint nő. Azt sem bizonyította be senki, hogy ilyen nincs. Ha valaki találna egyet, P egyenlő lenne NP-vel, és az informatika egyik nagy nyitott kérdése eldőlne; a legtöbben az ellenkezőjét várják.",
+        "records": "A nehéz nem azt jelenti, hogy megoldhatatlan. 1954-ben Dantzig, Fulkerson és Johnson bebizonyította a legrövidebb körutat az USA 49 városán át, 2006-ban ez egy mikrochip 85 900 pontjára is sikerült. Nem próbálgatással, hanem kizárással: kiszámítanak egy hosszt, amely alá egyetlen körút sem mehet, és addig emelik, amíg el nem éri a legjobb megtaláltat.",
+        "history": "Karl Menger bécsi matematikus 1930 körül «hírvivőproblémaként» írta le a feladatot, mert minden postásnak meg kell oldania. Az utazó ügynök problémájaként ismert. Ott van a nyomtatott áramkörök fúrásában is, meg abban a sorrendben, ahogyan egy távcső a célpontjaira fordul.",
+        "ants": "Jó, bár nem biztosan legrövidebb körutakat a hangyáktól ellesett eljárás is talál: sok járókelő a rövid utakat erősebben jelöli meg. Hogy két útnál ez hogyan működik, «A hangyák megtalálják a rövidebb utat» oldal mutatja."
+      },
+      "symbols": {
+        "L": "a körút hossza, km",
+        "d": "szakasz az első várostól a másodikig, km; a többi ugyanígy",
+        "n": "a városok száma",
+        "Z": "a körutak száma; 9! azt jelenti: 9 · 8 · 7 egészen 1-ig",
+        "mean": "az összes körút átlaga, km",
+        "dij": "szakasz az i és a j város között, minden pár egyszer, km",
+        "ABCD": "négy város, a két keresztező szakasz végei",
+        "AB": "szakasz A-tól B-ig, km; a többi ugyanígy",
+        "W": "a legrövidebb út az első várostól az M halmaz minden városán át, amely k-ban végződik, km",
+        "M": "városok egy válogatása; M k nélkül ugyanez a k város nélkül",
+        "jk": "a válogatás városai; j az utolsó előtti, k az utolsó",
+        "S": "az összeadások száma"
+      },
+      "computed": {
+        "search": "Itt nem telik az idő, és semmi sem rezeg: számolunk és összehasonlítunk. A «Mind kipróbálása» az első várost rögzíti, a többi sorrendjén pedig úgy megy végig, mint a szótár szavain, minden körútnak csak az egyik irányát véve.",
+        "table": "A legrövidebb körút egy táblázatból jön (Bellman, illetve Held és Karp, 1962). A városok minden válogatásához és minden utolsó városhoz csak a legrövidebb odavezető utat jegyzi meg. Aki ugyanazokon a városokon át ugyanabba a városba ér, előtt ugyanaz a folytatás áll; a hosszabb utakat el lehet felejteni.",
+        "steps": "Ennyi összeadás kell a táblázathoz: tíz városnál 9216 a 181 440 körút helyett, tizenkettőnél 56 320 a 20 millió helyett. Ez is gyorsan nő, városonként valamivel több mint a kétszeresére. Húsz város 45 millió összeadás volna: másodpercenként egymillióval 1900 év helyett 45 másodperc.",
+        "bound": "Száz tűnél a táblázat is túl nagy. Ott az oldal egy hosszt számít ki, amely alá egyetlen körút sem megy (Held és Karp, 1970): a legrövidebb hálót, amely minden tűt összeköt, felárral azokon a tűkön, amelyeken túl sok szál lóg. Nagyon sok véletlen pontnál ez csak 0,6 %-kal van a legrövidebb körút alatt.",
+        "boards": "A tizenkét város helye a Wikipédia-cikkükből származik, a svájci országos hálózatra átszámítva és 0,1 km-re kerekítve. A burmai városok és távolságaik a TSPLIB előírását követik, amely minden szakaszt egész kilométerre kerekít fel. A véletlen tűk egy rögzített véletlengenerátorból jönnek, ezért minden készüléken ugyanazok.",
+        "left_out": "Kimaradtak: utak, vasutak, egyirányú utcák, menetidők és pihenők. Azt sem mutatja az oldal, hogyan oldják meg valójában a nagy feladatokat; ahhoz sokkal több matematika és sok számítógép kell."
+      }
+    },
+    "checks": {
+      "cases": {
+        "salesman": {
+          "burma": {
+            "title": "Tizennégy burmai város: 3323 km",
+            "setting": "Burma tábla, a legrövidebb körút.",
+            "reads": "A TSPLIB bizonyított megoldású próbafeladatokat gyűjt. A burma14 feladatnál 3323-at ad meg, és előírja, hogyan kell a földgömbön mért távolságokat kiszámítani és kerekíteni.",
+            "why": "Egy idegen térképen, idegen megoldással ellenőrzi a legrövidebb körutat. Egész kilométereket adunk össze, tehát pontosan egyeznie kell."
+          },
+          "tours": {
+            "title": "Tíz város: 181 440 körút",
+            "setting": "Svájc, 10 tű, mind kipróbálva.",
+            "reads": "n városon át (n − 1)!/2 körút vezet; a kezdet és az irány nem számít.",
+            "why": "A «Mind kipróbálása» gombot ellenőrzi: azt számolja, ami valóban sorra került, amíg semmi sem maradt."
+          },
+          "nearest": {
+            "title": "Mindig a legközelebbihez: körülbelül 25 %-kal a korlát fölött",
+            "setting": "200 tábla, mindegyiken 100 véletlen tű; az elsőt állítja be.",
+            "reads": "Johnson és McGeoch 100 véletlen pontnál 25,6 %-ot mért Held és Karp korlátja fölött, amelynek átlagát képlettel adják meg.",
+            "why": "A szabályt és a véletlen tűket ellenőrzi. A 200 tábla átlaga mintegy 0,6 százalékponttal ingadozik; az érték 8 %-a megengedett, mert az övék is mérés."
+          },
+          "steps": {
+            "title": "Tizenkét város: 56 320 összeadás",
+            "setting": "Svájc, 12 tű, a legrövidebb körút.",
+            "reads": "Held és Karp eljárásához (n − 1)(n − 2) · 2ⁿ⁻³ összeadás kell.",
+            "why": "Azt ellenőrzi, hogy a táblázat egyetlen válogatást sem hagy ki, és egyet sem számol kétszer: a számláló az eljárásban fut."
+          },
+          "mean": {
+            "title": "Az összes körút átlaga nyolc városon át: 1077 km",
+            "setting": "Svájc, 8 tű, mind a 2520 körút kipróbálva.",
+            "reads": "(n − 1)!/2 körút van; minden szakasz ezek 2/(n − 1) részében fordul elő.",
+            "why": "Az összes kipróbált hosszt együtt ellenőrzi: a 2520 közül egyetlen hibás is elmozdítaná az átlagot.",
+            "step": "Minden körútnak n szakasza van, és n(n − 1)/2 lehetséges. Egyik sincs előnyben, tehát mindegyik n osztva n(n − 1)/2, azaz 2/(n − 1) részben fordul elő."
+          },
+          "ring": {
+            "title": "Tizenkét tű a körön: 621 km",
+            "setting": "Kör, 12 tű, a legrövidebb körút.",
+            "reads": "A legrövidebb körút sosem keresztezi magát. Egy körön így csak a szomszédtól szomszédig vezető út marad.",
+            "why": "Ott ellenőrzi az eljárást, ahol a választ előre tudjuk.",
+            "step": "Ha a körút kihagy egy tűt a körön, később kell érte mennie, és közben kereszteznie az átugró szakaszt. n egyenlő húr marad, mindegyik 2r · sin(π/n) hosszú."
+          }
+        }
+      },
+      "symbols": {
+        "salesman_L": "a körút hossza",
+        "salesman_dk": "a k-adik szakasz hossza, egész kilométerben",
+        "salesman_R": "a TSPLIB földsugara, 6378,388 km",
+        "salesman_alpha": "a két város közötti szög a Föld középpontjából nézve",
+        "salesman_Z": "a körutak száma",
+        "salesman_n": "a tűk száma",
+        "salesman_q": "átlagosan mennyivel túl hosszú a szabály szerinti körút",
+        "salesman_Lbar": "a szabály szerinti körutak átlaga",
+        "salesman_LHK": "hossz, amely alá egyetlen körút sem megy, az ilyen táblák átlagában",
+        "salesman_A": "a négyzet területe, 200 km × 200 km",
+        "salesman_S": "az összeadások száma",
+        "salesman_mean": "az összes körút átlaga",
+        "salesman_dij": "szakasz az i és a j tű között",
+        "salesman_r": "a kör sugara, 100 km"
+      }
+    }
+  }
+}

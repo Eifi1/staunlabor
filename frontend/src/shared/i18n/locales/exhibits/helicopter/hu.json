@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "helicopter": {
+      "at": {
+        "hover": "Egy kis helikopter áll a levegőben, felülről látja. A motorja balra forgatja a nagy rotort. Egy hosszú farktartó végén egy második, kicsi rotor ül, és oldalra tolja a farkat.",
+        "play": "Állítsa le a kis rotort, és nézze, mit tesz a kabin. Indítsa újra, rakodjon be többet, és keresse meg azt a tolóerőt, amelynél az orr egy helyben marad. Mi történik, ha leáll a motor?"
+      },
+      "view_scene": "Helikopter felülről: a nagy rotor, a kabin és a kis rotor a farktartó végén",
+      "view_balance": "Két sáv: a kabinra ható forgatónyomatékok és a két rotor teljesítménye",
+      "view_chart": "A faroknál szükséges tolóerő a helikopter tömege szerint, négy méréssel",
+      "view_ways": "Három helikopter felülről: farokrotorral, két rotorral egy tengelyen, két rotorral egymás mögött",
+      "scene": {
+        "engine": "A motor hajt",
+        "no_engine": "A motor áll",
+        "still": "A kabin áll",
+        "right": "jobbra: {{rate}} °/s",
+        "left": "balra: {{rate}} °/s",
+        "push": "Tolóerő hátul: {{push}} N",
+        "turns": "{{turns}} fordulat"
+      },
+      "balance": {
+        "torque": "Forgatónyomaték a kabinra",
+        "power": "A motor teljesítménye",
+        "back": "farok, balra: {{nm}} N·m",
+        "turns": "rotor, jobbra: {{nm}} N·m",
+        "lift": "felső rotor: {{kw}} kW",
+        "tail": "farokrotor: {{kw}} kW",
+        "caption": "Ha a felső sávok egyforma hosszúak, a kabin egy helyben marad. Ha a farokrotor motor nélkül forog, a nagy rotor lendületéből veszi a teljesítményt."
+      },
+      "chart": {
+        "up": "Tolóerő a faroknál, N",
+        "along": "Tömeg, kg",
+        "read": "lebegés közben mérve",
+        "caption": "Az a tolóerő, amely megtartja a kabint. A vonal számított; a köröket a gyártó olvasta le az igazi helikopteren, 2 m-rel a talaj felett (megjelent 1973-ban)."
+      },
+      "ways": {
+        "tail": "farokrotor",
+        "mast": "kettő egy tengelyen",
+        "tandem": "kettő egymás mögött",
+        "caption": "Három mód, hogy megszabaduljunk a forgatónyomatéktól: hátul ellene tolni, vagy két rotort egymással szemben forgatni."
+      },
+      "play": {
+        "title": "A kabin megtartása",
+        "hint": "Állítsa le a farokrotort: a kabin a rotorral szemben fordul. Indítsa újra, és tartsa meg az orrot a tolóerővel, ahogy a pilóta teszi a pedálokkal.",
+        "caption": "A külső nyíl mutatja, hogyan fordul a kabin, valós időben. A nagy rotor valójában másodpercenként nyolcat fordul; itt 16-szor lassabb.",
+        "hold": "Ellentartás",
+        "layout": "Mi tartja meg a kabint?",
+        "layouts": {
+          "tail": "a farokrotor forog",
+          "stopped": "a farokrotor áll",
+          "pair": "két rotor fent"
+        },
+        "engine": "A motor hajtja a rotort",
+        "engine_hint": "Ha leáll a motor, a helikopter süllyed, és az alulról jövő levegő tartja forgásban a rotort. A süllyedés itt nem látszik.",
+        "push": "Tolóerő a faroknál",
+        "push_hint": "Ekkora erővel tolja oldalra a kis rotor a farkat. A pilóta a pedálokkal állítja be.",
+        "mass": "A helikopter tömege",
+        "mass_hint": "Nagyobb terhelés több teljesítményt kíván fent, ezért hátul nagyobb tolóerőt. A jel: 1089 kg.",
+        "arm": "Erőkar",
+        "arm_hint": "Ilyen messze ül a kis rotor a tengely mögött. A jel: 4,62 m, ahogy megépítették.",
+        "torque_tile": "A rotor forgatónyomatéka",
+        "hold_tile": "Szükséges tolóerő a faroknál",
+        "rate_tile": "Fordulás jobbra",
+        "main_tile": "Felső rotor",
+        "tail_tile": "Farokrotor",
+        "share_tile": "A farokrotor része",
+        "status": {
+          "held": "A hátsó tolóerő kioltja a forgatónyomatékot: a kabin egy helyben marad.",
+          "braking": "A tolóerő most jó. A kabin még fordul, a forgó farokrotor fékezi.",
+          "right": "Hátul kevés a tolóerő: az orr jobbra fordul, végül {{rate}} °/s-mal. {{hold}} N kellene.",
+          "left": "Hátul túl nagy a tolóerő: az orr balra fordul, végül {{rate}} °/s-mal. {{hold}} N elég volna.",
+          "stopped": "A farokrotor áll, a kabint semmi sem tartja. Nyugalomból {{first}} s alatt fordul körbe egyszer, és egyre gyorsabb.",
+          "pair": "Két rotor forog egymással szemben, forgatónyomatékuk kioltja egymást: a kabin farokrotor nélkül is egy helyben marad.",
+          "off": "Motor nélkül nincs forgatónyomaték: a levegő hajtja a rotort, és a kabin a farok tolóereje nélkül is egy helyben marad.",
+          "off_push": "Motor nélkül nincs forgatónyomaték: a farok tolóereje most fölösleges, és balra fordítja az orrot. Vegye le.",
+          "off_turning": "Motor nélkül már semmilyen forgatónyomaték nem hajtja a kabint. Csak a lendülete viszi tovább.",
+          "over": "Három fordulat után a kép megáll."
+        }
+      },
+      "model": {
+        "intro": "Aki megforgat valamit, azt magát is elforgatja valami az ellenkező irányba. A motor a kabinban ül, és balra forgatja a rotort; a rotor ugyanolyan erősen jobbra forgatja a kabint. A földön a csúszótalpak megtartják, a levegőben semmi.",
+        "torque": "Hogy a rotor milyen erősen forgatja a kabint, a teljesítményéből és a fordulatszámából következik. 142 kW és percenként 483 fordulat mellett ez kb. 2810 N·m.",
+        "power": "Ennek a teljesítménynek két része van. Az első fenn tartja a helikoptert: a rotor levegőt dob lefelé. A második a lapátokat húzza át a levegőn.",
+        "numbers": "1089 kg-nál egy tökéletes rotornak 99 kW kellene; ennek a modellben 142 kW kell. A tényezők egy 1979-es NASA-jelentésből valók, amely egy másik, nagyobb helikopterről szól; semmit sem igazítottunk hozzá.",
+        "hold": "A kis rotor hosszú erőkaron tol ellene. A tengely mögött 4,62 m-rel 608 N elég, annyi, mint 62 kg súlya. Ehhez 14 kW kell, a két rotor teljesítményének 9%-a.",
+        "arm": "A hosszabb farktartó teljesítményt takarít meg: 7 m-nél elég 401 N és a teljesítmény 5,7%-a, 4 m-nél 702 N és 10,6% kellene. Azt, hogy a hosszú tartó nehezebb, és nehezebben fordul, az oldal nem számolja.",
+        "no_engine": "Ha leáll a motor, a levegő hajtja a rotort, miközben a helikopter süllyed. Ekkor a kabinban már semmi sem forgatja a rotort, és a forgatónyomaték eltűnik. Az amerikai légügyi hatóság, az FAA kézikönyve szerint ilyenkor gyakorlatilag nem keletkezik.",
+        "blade": "Minden rotorlapát egy szárny, amely körben repül. Mi tartja fenn a szárnyat:"
+      },
+      "computed": {
+        "turn": "Ami a rotor forgatónyomatékából az ellentartás után megmarad, az gyorsítja a kabint. A forgó farokrotor ezenkívül minden fordulást fékez: ha a farok elmozdul, másképp éri a levegő. Ha áll, az utolsó tag elmarad.",
+        "step": "Az oldal minden képhez az előző fordulásból számítja a következőt. Amíg semmi sem változik, a lépés pontos, bármilyen hosszú. Ha a tolóerő tizede hiányzik, a fordulás 19 °/s-nál áll be.",
+        "sources": "A számítás a Hughes OH-6A-ra, az amerikai hadsereg egyik könnyű helikopterére vonatkozik, mert az adatai nyilvánosak. A tehetetlenségi nyomaték és a fékezés egy 1979-es NASA-jelentésben áll; a fékezést a gyártó becsülte, és kis fordulásokra érvényes. A modell a mért tolóerőt 6%-on, a motor teljesítményét 7%-on belül adja vissza. A farokrotor teljesítménye 8–13%-kal kisebbre adódik.",
+        "left_out": "Kimarad a nagy rotor szele a kabinon és a farkon, a talaj, a hajtómű veszteségei és a forduló kabin légellenállása. Az igazi helikopter ezért nem gyorsulna a végtelenségig."
+      },
+      "sweet": {
+        "trick": "A levegőben nincs talaj, amelyen megtámaszkodhatnánk. A helikopternek ezért valami más kell, ami visszafordítja a kabint: a kis rotor a levegőn támaszkodik meg, hosszú erőkaron. Nélküle a kabin a modellben 2,1 s alatt egyszer körbefordulna.",
+        "pair": "Nélküle is megy: két egymással szemben forgó rotor kioltja egymás forgatónyomatékát, és minden teljesítmény az emelésre jut. A modellben ugyanaz a motor 88 kg-mal többet emelne. Azt, hogy az egymás feletti rotorok zavarják egymást, nem számoljuk, és a szerkezet bonyolultabb lesz.",
+        "chair": "Rokon kísérlet végezhető forgószéken: aki ott fejjel lefelé fordít egy pörgő kereket, maga is elfordul:"
+      },
+      "symbols": {
+        "Q": "a rotor forgatónyomatéka a kabinra",
+        "P": "a rotor teljesítménye",
+        "Omega": "a rotor szögsebessége, 50,6 rad/s",
+        "T": "az erő, amellyel a rotor emel vagy tol",
+        "rho": "a levegő sűrűsége, 1,225 kg/m³",
+        "A": "a rotor által súrolt terület",
+        "kappa": "hányszor több kell egy valódi rotornak: fent 1,15, hátul 1,4",
+        "sigma": "a terület lapátokkal fedett része: fent 0,054, hátul 0,118",
+        "c": "a lapátok ellenállás-tényezője: fent 0,008, hátul 0,0107",
+        "u": "a lapátvégek sebessége, fent 203 m/s, hátul 211 m/s",
+        "F": "a farokrotor tolóereje",
+        "l": "erőkar, a tengelytől a farokrotorig",
+        "omega": "a kabin fordulása, jobbra pozitív",
+        "I": "a kabin tehetetlenségi nyomatéka, 960 kg·m²",
+        "b": "a forgó farokrotor fékezése, másodpercenként 0,8645",
+        "omega_end": "a beálló fordulás",
+        "dt": "idő a következő képig"
+      }
+    },
+    "checks": {
+      "cases": {
+        "helicopter": {
+          "hold": {
+            "title": "A tolóerő lebegés közben: 130 font",
+            "setting": "1089 kg, 4,62 m-es erőkar, a tolóerő éppen tart.",
+            "reads": "Hughes Helicopters a NASA számára (1973): szabadon lebegve, 2400 font (1089 kg) mellett az OH-6A farokrotora 130 fonttal, azaz 578 N-nal tolt.",
+            "why": "A forgatónyomatékot és az erőkart a valósággal veti össze: 608 N. A modell nem ismeri a 2 m-rel lejjebb lévő talajt, amely segített emelni. 6% megengedett."
+          },
+          "light": {
+            "title": "Kisebb terheléssel: 93 font",
+            "setting": "771 kg, 4,62 m-es erőkar, a tolóerő éppen tart.",
+            "reads": "Ugyanaz a táblázat: 1700 fontnál (771 kg) 93 font volt, 414 N.",
+            "why": "Azt ellenőrzi, hogyan nő a tolóerő a terheléssel: 411 N."
+          },
+          "share": {
+            "title": "Majdnem egy tized a kis rotornak",
+            "setting": "1089 kg, 4,62 m-es erőkar, a tolóerő éppen tart.",
+            "reads": "Ugyanaz a táblázat: a motor 215 lóerejéből a farokrotor 20,9-et vett el, azaz 0,097-et.",
+            "why": "A farokrotor részét ellenőrzi: 0,090. A tényezője egy másik helikopter átlagértéke, ezért 10% megengedett."
+          },
+          "momentum": {
+            "title": "Amennyi egy tökéletes rotornak kell: 99,1 kW",
+            "setting": "1089 kg; a nagy rotor sugara 4,013 m.",
+            "reads": "Wikipédia, „Momentum theory”: a T tolóerő tartásához egy lebegő rotornak legalább T³/(2ρA) négyzetgyöke kell.",
+            "why": "A teljesítmény legnagyobb részét ellenőrzi: mindkét úton 99,1 kW."
+          },
+          "first_turn": {
+            "title": "Egyszer körbe 2,12 s alatt",
+            "setting": "1089 kg, a farokrotor áll, a kabin nyugalomból indul.",
+            "reads": "A források megadják a mért tolóerőt, az erőkart és a tehetetlenségi nyomatékot két terhelésnél.",
+            "why": "Azt ellenőrzi, milyen gyorsan indul el a kabin farokrotor nélkül: 2,07 s. Kézzel a mért tolóerőből adódó forgatónyomatékkal, az oldalon a számítottal, amely 5%-kal nagyobb. 3% megengedett.",
+            "step": "130 font 578 N; szorozva 4,62 m-rel 2673 N·m. A tehetetlenségi nyomaték 1089 kg-nál 934 és 979 között van: 960 kg·m². A kabin tehát másodpercenként 2,79 rad/s-ot gyorsul. Egy fordulat, 2π, ennek a fele szorozva az idő négyzetével."
+          },
+          "settled": {
+            "title": "Egy tizeddel kisebb tolóerő: 19,4 °/s",
+            "setting": "1089 kg, 608 N helyett 547 N a faroknál.",
+            "reads": "NASA CR-3144 (1979): lebegés közben az OH-6A másodpercenként 0,8645-tel fékezi a függőleges tengely körüli fordulást; továbbá tömeg, lapátok és tehetetlenségi nyomaték.",
+            "why": "Az oldal futását egy perc után a kézi számítással veti össze: mindkét úton 19,4 °/s.",
+            "step": "A 2810 N·m tizede marad meg, 281 N·m. A fordulás addig nő, amíg a fékezés ugyanolyan erős lesz: 281 osztva 960-nal és 0,8645-tel 0,339 rad/s."
+          }
+        }
+      },
+      "symbols": {
+        "helicopter_Q": "a rotor forgatónyomatéka a kabinra",
+        "helicopter_P": "a rotor teljesítménye",
+        "helicopter_F": "a farokrotor tolóereje",
+        "helicopter_I": "a kabin tehetetlenségi nyomatéka, 960 kg·m²",
+        "helicopter_arm": "erőkar, a tengelytől a farokrotorig",
+        "helicopter_Omega": "a rotor szögsebessége, 50,6 rad/s",
+        "helicopter_b": "a forgó farokrotor fékezése, másodpercenként 0,8645",
+        "helicopter_omega_end": "a beálló fordulás",
+        "helicopter_rho": "a levegő sűrűsége, 1,225 kg/m³",
+        "helicopter_A": "a rotor által súrolt terület",
+        "helicopter_T": "az erő, amellyel a rotor emel",
+        "helicopter_Pt": "a farokrotor teljesítménye",
+        "helicopter_eta": "a farokrotor része",
+        "helicopter_time": "az első fordulat ideje",
+        "helicopter_Fh": "a kabint megtartó tolóerő"
+      }
+    }
+  }
+}

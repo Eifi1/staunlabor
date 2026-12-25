@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "epidemic": {
+      "at": {
+        "school": "A boarding school in England, January 1978: 763 boys, and one of them brings the flu. After five days 225 are in bed, on the sixth 298, then fewer, and after two weeks it is over. 512 were ill.",
+        "board": "Here the school stands as a board of 763 dots, one for each boy. Start the days: whoever is ill turns red, whoever has had it grey. Set how contagious the flu is, how long an ill boy passes it on and how many are vaccinated.",
+        "end": "At the end, count the blue dots: some never caught it, though the flu went through the whole school."
+      },
+      "view_school": "The school as 763 dots, coloured by the flu",
+      "view_course": "The susceptible, the ill and the immune over the days, with the boys in bed of 1978",
+      "view_trick": "The share ever ill over R₀, beside the herd immunity threshold",
+      "school": {
+        "day": "Day {{day}}"
+      },
+      "course": {
+        "axis_days": "days",
+        "axis_boys": "boys",
+        "turn": "N/R₀ = {{n}}",
+        "caption": "Over the days: blue who can still catch it, red the ill, grey the immune. The dots are the boys in bed from 22 January to 4 February 1978. Below the dashed line N/R₀ the ill become fewer."
+      },
+      "trick": {
+        "caption": "Red, how many have been ill in the end, over R₀; dashed, the herd immunity threshold 1 − 1/R₀, where the wave turns. The wave shoots past the threshold, but never to 100 %. The dots: your R₀.",
+        "axis_r0": "R₀",
+        "caught": "ever ill",
+        "herd": "herd immunity 1 − 1/R₀",
+        "marked": "{{n}} %"
+      },
+      "play": {
+        "title": "Catch it and get well",
+        "hint": "“Start” runs the days. “As in 1978” sets the flu as it went through the school; “To the end” jumps to the end of the wave. Set how contagious it is, how long an ill boy passes it on and how many are vaccinated.",
+        "school": "As in 1978",
+        "to_end": "To the end",
+        "r0": "Contagion R₀",
+        "r0_hint": "How many an ill boy infects on average while everyone can catch it. For flu mostly 2 to 3. The marks: 1, below which there is no wave, and 3.77 as in the school.",
+        "days": "Infectious",
+        "days_unit": "days",
+        "days_hint": "How many days an ill boy passes it on, on average. This changes how fast the wave runs, not how many it reaches. The mark: 2.26 days as in the school.",
+        "vaccinated": "Vaccinated",
+        "vaccinated_hint": "This share of the other 762 boys is immune from the start; the vaccine is taken as fully effective. At R₀ = 3.77 there is no wave from 73.4 % on. The mark: half.",
+        "caption": "The school, a dot for each boy: blue who can catch it, red who is ill, grey who has had it, ringed green who is vaccinated. How many there are the model computes; who they are the picture picks at random.",
+        "peak_tile": "Most ill at once",
+        "peak_day_tile": "On day",
+        "caught_tile": "Ever ill",
+        "never_tile": "Never ill",
+        "counted_tile": "Counted ill in 1978",
+        "herd_tile": "Herd immunity from",
+        "beds_tile": "Off the beds",
+        "speeds": {
+          "1": "1 day a second",
+          "3": "3 days a second",
+          "10": "10 days a second"
+        },
+        "status": {
+          "none": "The first ill boy infects only {{r}} on average: there is no wave; a few catch it, then it is over. At this R₀, {{herd}} % vaccinated are enough.",
+          "year": "Not over after a year: {{i}} ill, and the wave is still growing.",
+          "over": "Over after {{over}} days: {{caught}} were ill, {{never}} never, though the flu went through the whole school.",
+          "start": "One boy is ill, {{s}} can catch it. He infects {{r}} on average: a wave is coming.",
+          "growing": "Day {{day}}: {{i}} ill, {{s}} still susceptible. Each ill boy infects {{r}} on average: the wave grows.",
+          "falling": "Day {{day}}: {{i}} ill, only {{s}} still susceptible, fewer than N/R₀ = {{rho}}. Each ill boy now infects only {{r}} on average: the wave ebbs."
+        }
+      },
+      "model": {
+        "intro": "The model splits the school into three groups: S, who can catch it; I, who is ill and passes it on; R, who is immune, recovered or vaccinated. Everyone meets everyone equally often, and every meeting of an ill boy with a susceptible one passes it on with the same chance. It goes back to Kermack and McKendrick (1927). How a living body catches an illness and gets well is in it only as two numbers: how contagious, and for how long.",
+        "sir": "Each day β·S·I/N catch it: an ill boy meets β people, and the share S/N of them can catch it. Each day the share γ of the ill get well. The three together stay N.",
+        "sir_numbers": "For the school N = 763; at the start one is ill and 762 can catch it. With R₀ = 3.77 and D = 2.26 days, β = 1.668 and γ = 0.442 a day.",
+        "r0": "The basic reproduction number R₀ says how many an ill person infects while everyone can catch it: β a day, for D days.",
+        "r0_numbers": "For flu the German Wikipedia gives mostly 2 to 3. The school fits 3.77 best: in a boarding school the boys meet more often than people in a town (Avilov and colleagues).",
+        "grow": "The ill become more as long as R₀·S/N is above 1: then each infects more than one before he is well. At the start nearly all can catch it, and their number grows exponentially; it doubles every t_d.",
+        "grow_numbers": "In the school the first ill boy infects 3.77 on average, and after 0.567 days, some 14 hours, there are two.",
+        "herd": "The wave turns when only ρ = N/R₀ can still catch it. Then the share p_c is immune: the herd immunity threshold. Vaccinating that many beforehand prevents the wave altogether.",
+        "herd_numbers": "At R₀ = 3.77 the wave turns when 202 boys are still susceptible and 73.5 % are immune. At R₀ = 2 half is enough, at R₀ = 10 it takes 90 %. Of the 762 healthy boys, 73.4 % would have to be vaccinated: with 74 % the first ill boy infects fewer than one, and there is no wave.",
+        "peak": "Divide the equation for I by the one for S and it can be integrated (German Wikipedia): I + S − ρ·ln S stays the same all through the wave. At the top S = ρ, and from that follows how many are ill at once at most.",
+        "peak_numbers": "In the school that is 292, on day 6.35. On day 6, 27 January, the model has 287 ill; 298 were counted in bed that day, the most of the two weeks.",
+        "final": "In the end nobody is ill any more. The share s∞ that never caught it follows from the share s₀ that could catch it at the start and the share r₀ already immune (English Wikipedia). It is never naught: the wave stops before everyone has been ill.",
+        "final_numbers": "In the school 744 catch it, 97.5 %, and 19 never. With half of the other 762 vaccinated, only 292 fall ill, and 90 unvaccinated stay well.",
+        "school": "The dots in the picture are the boys in bed, day by day from 22 January to 4 February 1978. The note “Influenza in a boarding school” in the British Medical Journal of 4 March 1978 shows them as a figure; the numbers here are those read off it in the R package “outbreaks”."
+      },
+      "computed": {
+        "system": "The whole model is two first-order differential equations, for S and I; R is the rest of N. They are tied together by the product S·I and have no closed-form solution, so the page computes in small steps.",
+        "step": "The classical Runge–Kutta method: four slopes within a step h give the next state.",
+        "solved": "Steps of a hundredth of a day, from the one ill boy until fewer than a millionth of a boy is ill, at least two weeks and at most a year. A parabola through the three steps around the top places it. As a test: with steps ten times smaller nothing changes in ten days before the eighth digit, and I + S − ρ·ln S stays the same to nine digits. The browser computes the same steps.",
+        "fit": "Fitted to the school: R₀ and D chosen so that the squares of the gaps between I and the boys counted in bed are smallest together.",
+        "fit_numbers": "With one ill boy on 21 January, as Grinsztajn and colleagues reckon, and R₀ and D to hundredths, that gives R₀ = 3.77 and D = 2.26 days; on average the model is 17.2 boys off the beds. Their own fit with another error model found R₀ = 3.23, between 2.75 and 3.84; with their means the model is 31.8 off.",
+        "left_out": "Left out: who meets whom (in the model everyone meets everyone equally often, while the school was divided into houses); the days before an infected boy is infectious himself; that the ill in bed were kept out of school life; boys who were immune already or fell ill without having to go to bed; and chance: the first ill boy may get well before he infects anyone.",
+        "living": "Where the school is more than the model: fitted to the beds, it has 744 of the 763 fall ill; the school counted 512, two thirds. No model that matches the beds matched this number too, M. Y. Li wrote in 2023, an “epidemic enigma”. Avilov and colleagues (2024) match both with six stages instead of three and many boys out of it from the start: immune already, or shielded in their house."
+      },
+      "sweet": {
+        "trick": "An epidemic does not stop because nobody is left, but because the ill find too few they can still infect. Once fewer than N/R₀ can catch it, each ill person infects fewer than one on average: the ill become fewer, and they are well before they have found the last. The German Wikipedia: “It turns out that at the end of an epidemic it is the infected rather than the susceptible that run short.”",
+        "numbers": "The wave shoots past the herd immunity threshold, because many are still ill when it turns. At R₀ = 3.77 it turns at 73.5 % immune, and in the end 97.5 % have been ill. At R₀ = 2 it is 50 % and 80 %: a fifth never catch it."
+      },
+      "symbols": {
+        "S": "susceptible: who can still catch it",
+        "I": "ill and infectious",
+        "R": "immune: recovered or vaccinated",
+        "N": "all the school's boys, 763",
+        "beta": "infections an ill person would pass on a day if everyone could catch it",
+        "gamma": "share of the ill who get well a day, 1/D",
+        "t": "time",
+        "R0": "basic reproduction number",
+        "D": "days an ill person is infectious, on average",
+        "S0": "susceptible at the start",
+        "td": "doubling time at the start",
+        "rho": "susceptible at which the wave turns",
+        "pc": "immune share for herd immunity",
+        "Imax": "the most ill at once",
+        "I0": "ill at the start: one",
+        "sr_inf": "shares at the end: never infected, immune",
+        "sr_0": "shares at the start: susceptible, immune (vaccinated)",
+        "y": "the state after n steps: S and I",
+        "k": "the four slopes of a step",
+        "h": "step",
+        "B": "boys in bed on day k",
+        "day": "days after 21 January 1978"
+      }
+    },
+    "checks": {
+      "cases": {
+        "epidemic": {
+          "peak": {
+            "title": "292 ill at once",
+            "setting": "The school's flu: R₀ = 3.77, infectious for 2.26 days, nobody vaccinated.",
+            "reads": "German Wikipedia: I + S − ρ·ln S stays the same; the most are ill at S = ρ, and with R(0) = 0, I_max = N − ρ + ρ·ln(ρ/S₀). English Wikipedia: the system of equations and R₀ = β/γ.",
+            "why": "Checks the top of the wave the page shows against the source's formula: ρ = 763/3.77 = 202.39, I_max = 292.3. Allowed: 10⁻⁷."
+          },
+          "threshold": {
+            "title": "The wave turns at 73.5 % immune",
+            "setting": "The school's flu: R₀ = 3.77, infectious for 2.26 days, nobody vaccinated.",
+            "reads": "German Wikipedia: the ill become fewer once S falls below ρ = N/R₀. English Wikipedia: herd immunity needs the share p_c = 1 − 1/R₀ immune.",
+            "why": "Checks how many are immune on the page when the wave is highest: 1 − 1/3.77 = 0.7347. The top lies between steps of a hundredth of a day; allowed: 10⁻⁵."
+          },
+          "final": {
+            "title": "Half vaccinated: 11.8 % never ill",
+            "setting": "The school's flu, half of the other 762 boys vaccinated.",
+            "reads": "English Wikipedia: s∞ = s₀·e^(−R₀·(r∞ − r₀)), solved with the Lambert W function. An epidemic does not typically end because nobody is left to catch it.",
+            "why": "Checks how many the page shows as never ill in the end against the W function by hand: 11.8 % of the school, 90 boys. Allowed: 10⁻⁶."
+          },
+          "doubling": {
+            "title": "Two ill after 0.567 days",
+            "setting": "The school's flu: R₀ = 3.77, infectious for 2.26 days, nobody vaccinated.",
+            "reads": "German Wikipedia: at the start the ill grow exponentially at the rate A = α·γ, and A = ln 2/t_d with the doubling time t_d; with nobody ill at the start, α = S₀/ρ − 1.",
+            "why": "Checks when the page shows two ill: ln 2/((762/202.39 − 1)/2.26) = 0.567 days. The first boy infects others while they become two, and the susceptible become a little fewer meanwhile; so the page is 0.1 % off. Allowed: 1 %."
+          },
+          "school": {
+            "title": "27 January: 287 instead of 298 in bed",
+            "setting": "The school's flu, on day 6, 27 January 1978.",
+            "reads": "Grinsztajn and colleagues: 763 pupils, 512 fell ill, from 22 January to 4 February; one infected boy started the epidemic. On 27 January 298 were in bed. They reckon with one ill boy from the day before.",
+            "why": "Checks the ill the page shows on 27 January against those counted: 286.9 against 298, 3.7 % off. Allowed: 6 %, as far as the fit is off the 14 days on average, 17.2 of 298."
+          },
+          "textbook": {
+            "title": "744 ill, as in the textbooks",
+            "setting": "The school's flu: R₀ = 3.77, infectious for 2.26 days, nobody vaccinated.",
+            "reads": "M. Y. Li: the textbooks' fitted models predict close to 730 ill, 96 %; the BMJ gives 512, 67 %. Avilov and colleagues: SIR models with nobody immune at the start come to nearly 100 %.",
+            "why": "Checks how many the page shows as ever ill in the end: 744, 1.9 % over “close to 730”. Allowed: 3 %; “close to” is no figure, and the textbooks fit other copies of the counts. The school's 512 the model does not match."
+          }
+        }
+      },
+      "symbols": {
+        "epidemic_Imax": "the most ill at once",
+        "epidemic_N": "all the school's boys, 763",
+        "epidemic_rho": "susceptible at which the wave turns",
+        "epidemic_S0": "susceptible at the start, 762",
+        "epidemic_R0": "basic reproduction number",
+        "epidemic_Stop": "susceptible when the most are ill",
+        "epidemic_pc": "immune share for herd immunity",
+        "epidemic_sinf": "shares at the end: never infected, immune",
+        "epidemic_s0r0": "shares at the start: susceptible, immune (vaccinated)",
+        "epidemic_W": "Lambert's W function, its principal branch",
+        "epidemic_td": "doubling time at the start",
+        "epidemic_A": "growth rate at the start",
+        "epidemic_alpha": "S₀/ρ − 1",
+        "epidemic_gamma": "recovery rate, 1/D",
+        "epidemic_D": "days an ill person is infectious, on average",
+        "epidemic_I6": "ill in the model on day 6, 27 January",
+        "epidemic_B6": "boys in bed on 27 January 1978",
+        "epidemic_Sinf": "never infected at the end"
+      }
+    }
+  }
+}

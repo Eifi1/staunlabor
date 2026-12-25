@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "meander": {
+      "at": {
+        "river": "Visto dall’alto, un fiume di pianura disegna un’ansa dopo l’altra. Accanto ci sono spesso laghi curvi: meandri morti che ha tagliato lui stesso.",
+        "page": "Qui date a un fiume quasi dritto una piccola curva e lasciate passare fino a 300 anni in un modello di calcolo."
+      },
+      "view_river": "Il fiume dall’alto, più pallide le anse tagliate",
+      "view_chart": "Quanto il fiume diventa più lungo della valle con gli anni",
+      "view_growth": "Con quale rapidità le curve lievi crescono o svaniscono secondo la loro lunghezza",
+      "scene": {
+        "year": "Anno {{year}}",
+        "downstream": "verso valle"
+      },
+      "play": {
+        "title": "Lasciate vagare il fiume",
+        "hint": "Lasciate scorrere gli anni o saltate avanti di 50; dopo {{most}} anni finisce. Ogni nuova impostazione ricomincia dall’anno 0.",
+        "leap": "+{{years}} anni",
+        "start": "Così comincia il fiume",
+        "start_one": "una curva",
+        "start_crooked": "un po’ storto",
+        "start_even": "curve uguali",
+        "size": "Altezza delle prime curve",
+        "size_hint": "Di quanto il fiume si scosta all’inizio dalla retta; con «un po’ storto» solo all’incirca. Le curve piccole impiegano di più, ma nel fiume della pagina bastano anche 5 m.",
+        "bends": "Curve nella valle",
+        "bends_hint": "Su 12 km di valle, una curva a sinistra e una a destra contate insieme come una. Con 5 crescono quasi al massimo nel fiume della pagina; con 100 m di altezza, da 10 in su all’inizio si appiattiscono.",
+        "width": "Larghezza del fiume",
+        "width_hint": "In questo modello un fiume largo si sposta più in fretta e taglia prima le sue anse. La larghezza da sola non cambia la lunghezza delle curve che crescono più in fretta.",
+        "depth": "Profondità del fiume",
+        "depth_hint": "In acqua più profonda il fondo frena meno: una curva si fa sentire più lontano verso valle e nel modello le curve si allungano.",
+        "caption": "Un secondo sono {{years}} anni. Il fiume è disegnato largo quanto è in scala; più pallide le anse che ha tagliato. Il tratto di valle calcolato, 12 km, si ripete a sinistra e a destra.",
+        "status": {
+          "straight": "Anno {{years}}: il fiume sembra quasi dritto.",
+          "curved": "Anno {{years}}: il fiume ondeggia ed è lungo {{times}} volte la valle.",
+          "meandering": "Anno {{years}}: il fiume forma meandri ed è lungo {{times}} volte la valle.",
+          "cut_one": "Ha già tagliato un’ansa.",
+          "cut_many": "Ha già tagliato {{count}} anse.",
+          "even_grow": "Qui le curve di {{length}} m crescono del {{percent}} % all’anno finché sono lievi.",
+          "even_fade": "Qui le curve di {{length}} m si appiattiscono del {{percent}} % all’anno finché sono lievi."
+        },
+        "sinuosity": "Lunghezza fiume / valle",
+        "length": "Lunghezza del fiume",
+        "belt": "Larghezza della fascia dei meandri",
+        "cut_offs": "Anse tagliate",
+        "fastest": "Lunghezza delle curve più rapide",
+        "widths": "In larghezze del fiume",
+        "growth": "La loro crescita finché sono lievi",
+        "percent": "% all’anno",
+        "drift": "Il loro cammino verso valle",
+        "per_year": "m/anno",
+        "shortest": "Le curve più corte svaniscono",
+        "memory": "Fin dove si sente una curva"
+      },
+      "chart": {
+        "caption": "Quante volte il fiume è lungo quanto la valle. La linea sale con le anse e scende a ogni ansa tagliata. Tratteggiato: da 1,5 in su un fiume si dice meandriforme.",
+        "axis_times": "Lunghezza del fiume / della valle",
+        "axis_years": "anni"
+      },
+      "trick": {
+        "caption": "Il fiume della pagina: quanto in fretta crescono le curve lievi secondo la lunghezza di una curva a sinistra e una a destra insieme. Tratteggiata, la lunghezza che vince.",
+        "axis_growth": "Crescita, % all’anno",
+        "axis_length": "Lunghezza delle curve, km",
+        "fastest": "Più rapide",
+        "grow": "sopra la linea: crescono",
+        "fade": "sotto: svaniscono"
+      },
+      "model": {
+        "water": "In una curva l’acqua scorre più veloce all’esterno e lì consuma la riva. Intanto lungo il fondo va verso l’interno, dove restano sabbia e ghiaia. Così tutto il fiume si sposta verso l’esterno e la sua larghezza resta all’incirca uguale.",
+        "rate": "La velocità con cui il fiume si sposta di lato. Più la curva è stretta, maggiore è la sua curvatura. Nel modello la curva sul posto conta meno uno e la media delle curve a monte 2,5, le vicine più delle lontane. In una curva lunga e regolare resta 1,5 e il fiume va verso l’esterno.",
+        "memory": "Fin qui una curva si fa sentire a valle, ridotta a poco più di un terzo. Solo su questa distanza il fondo frena la corrente squilibrata. Nel fiume della pagina, profondo 6 m, sono 273 m.",
+        "growth": "Per curve lievi e uguali la regola si può risolvere: ogni anno crescono della stessa quota. Se σ è negativo, svaniscono.",
+        "fastest": "La lunghezza delle curve che crescono più in fretta e il limite sotto il quale tutte svaniscono. Nel fiume della pagina sono 2248 m e 1399 m. Nel modello entrambe dipendono solo da fin dove si sente una curva, cioè da profondità e attrito.",
+        "widths": "2248 m sono 11,2 larghezze di questo fiume. Su fiumi reali Leopold e Langbein trovarono da 10 a 14 larghezze, in media 11. Nei fiumi reali la lunghezza cresce con la larghezza; nel modello dipende solo da profondità e attrito. Il buon accordo si deve quindi al fiume scelto: con la stessa larghezza e 10 m di profondità il modello darebbe 18,7.",
+        "sinuosity": "Quanto un fiume serpeggia: la sua lunghezza divisa per quella della valle. Uno dritto ha 1; da 1,5 in su si dice meandriforme.",
+        "oxbow": "Quando il collo di un’ansa diventa troppo stretto, il fiume lo sfonda, spesso durante una piena, e prende la via più breve. Le estremità della vecchia ansa si interrano e resta un lago curvo, un meandro morto.",
+        "to_teacup": "La corrente sul fondo verso l’interno, in piccolo:",
+        "to_washboard": "Anche qui una piccola irregolarità cresce da sola fino a diventare un disegno:"
+      },
+      "computed": {
+        "points": "Il fiume è una catena di punti, uno ogni 50 m circa, a metà tra le rive. In ogni punto il cerchio che passa per esso e i due vicini dà la curvatura.",
+        "chain": "La media delle curve a monte non richiede una somma su tutto il fiume: ogni punto la prende dal precedente, un po’ indebolita, e aggiunge la propria curvatura.",
+        "step": "Poi ogni punto si sposta di traverso, 25 volte per un anno. Più il fiume è lungo, più dolce è la pendenza e più lento è tutto; così calcola anche il programma che la pagina segue.",
+        "neck": "Quando due punti del fiume si avvicinano a meno di due larghezze, da centro a centro, l’ansa tra loro viene tagliata.",
+        "chosen": "Il modello è di Alan Howard e Thomas Knutson (1984); è calcolato come nel programma aperto meanderpy di Zoltan Sylvester, con il suo fiume d’esempio: largo 200 m, profondo 6 m, coefficiente d’attrito 0,011, k = 60 m all’anno. Gli anni della pagina dipendono da questo k; dove le rive sono più salde, tutto dura di più.",
+        "left_out": "Tralasciati: l’acqua stessa, al posto della quale sta la regola; le piene e le scorciatoie che scavano attraverso le anse larghe; rive salde e molli; il bordo della valle; l’interramento dei meandri morti. Con le impostazioni iniziali, nel modello le anse si allargano in 300 anni a 31 larghezze del fiume; le fasce dei meandri reali ne hanno di solito da 15 a 18. Howard e Knutson facevano rallentare di nuovo le curve molto strette; misure più recenti nel bacino amazzonico non l’hanno trovato, e la pagina le segue. Ciò che esce a destra rientra a sinistra."
+      },
+      "sweet": {
+        "push": "Un fiume dritto è come una matita sulla punta: possibile, ma non a lungo. La più piccola curva dirige l’acqua veloce contro la riva esterna. Lì la terra viene consumata, la curva cresce e devia l’acqua ancora di più. In questo modello una sola curva di 100 m, metà della larghezza del fiume, dopo 76 anni è diventata meandri, e dopo poco più di 100 anni la prima ansa è tagliata.",
+        "memory": "Perché le anse vengono tutte più o meno della stessa grandezza? Nel modello, perché l’acqua non dimentica subito una curva. Se sinistra e destra si susseguono troppo da vicino, l’effetto che resta si annulla e le curve piccole svaniscono. Quelle molto lunghe sono così dolci che non fanno quasi nulla. In mezzo c’è una lunghezza che cresce più in fretta. Senza questo effetto che perdura crescerebbero più in fretta le pieghe più piccole.",
+        "never": "Provate 12 curve uguali alte 100 m: svaniscono, e dopo 50 anni il fiume sembra dritto. Eppure dopo 300 anni serpeggia lo stesso, perché bastano minuscole imprecisioni del calcolo. In natura basta un ostacolo qualsiasi che il caso mette sulla strada del fiume."
+      },
+      "symbols": {
+        "v": "velocità con cui il fiume si sposta di lato, positiva verso destra",
+        "k": "quanto facilmente cede la riva",
+        "W": "larghezza del fiume",
+        "C": "curvatura, uno diviso il raggio della curva; positiva nelle curve a sinistra, negativa a destra",
+        "Cbar": "curvatura mediata verso monte",
+        "s": "posizione lungo il fiume, verso valle",
+        "xi": "distanza verso monte",
+        "ell": "distanza in cui si sente una curva",
+        "D": "profondità del fiume",
+        "Cf": "coefficiente d’attrito del fondo",
+        "sigma": "crescita delle curve lievi",
+        "q": "numero d’onda delle curve",
+        "lambda": "lunghezza di una curva a sinistra e una a destra insieme",
+        "lmax": "lunghezza delle curve che crescono più in fretta",
+        "l0": "lunghezza sotto la quale le curve svaniscono",
+        "S": "sinuosità",
+        "L": "lunghezza del fiume",
+        "Lv": "lunghezza della valle",
+        "Cbari": "curvatura mediata nel punto i",
+        "Ci": "curvatura nel punto i, positiva nelle curve a sinistra, negativa a destra",
+        "di": "distanza dal punto precedente",
+        "xi_point": "posizione del punto i sulla mappa",
+        "ni": "direzione trasversale al fiume, verso destra guardando a valle",
+        "vi": "velocità nel punto i",
+        "dt": "passo di tempo, 1/25 di anno"
+      }
+    },
+    "checks": {
+      "cases": {
+        "meander": {
+          "memory": {
+            "title": "Fin dove si sente una curva: 273 m",
+            "setting": "Una curva di 100 m, fiume largo 200 m e profondo 6 m, anno 0.",
+            "reads": "La profondità divisa per il doppio del coefficiente d’attrito.",
+            "why": "Verifica la lunghezza da cui dipendono tutte le altre del modello. 6 m diviso 0,022 fa 273 m."
+          },
+          "widths": {
+            "title": "Curve di circa undici larghezze",
+            "setting": "Una curva di 100 m, fiume largo 200 m e profondo 6 m, anno 0.",
+            "reads": "La lunghezza delle curve che crescono più in fretta divisa per la larghezza del fiume.",
+            "why": "Confronta il modello con fiumi reali: da 10 a 14 larghezze, in media 11. Dà 11,2, ma solo a questa profondità e con questo attrito; non è una prova del modello."
+          },
+          "sine": {
+            "title": "Una sinusoide: lunga 1,216 volte",
+            "setting": "5 curve uguali alte 382 m, fiume largo 200 m e profondo 6 m, anno 0.",
+            "reads": "La lunghezza della curva sen x divisa per la distanza dritta.",
+            "why": "Verifica come la pagina misura la lunghezza del fiume. I suoi punti distano 50 m, perciò risulta più corta dello 0,02 %."
+          },
+          "grows": {
+            "title": "Le curve di 2400 m crescono: 10 m diventano 29 m",
+            "setting": "5 curve uguali alte 5 m, fiume largo 200 m e profondo 6 m, dopo 20 anni.",
+            "reads": "Dal punto più a sinistra al più a destra, cresciuto del 5,5 % all’anno dall’inizio.",
+            "why": "Confronta il calcolo passo per passo con la regola risolta. È ammesso l’1 %, perché i punti distano 50 m.",
+            "step": "Nessuna fonte letta dà questa formula. Segue dalla regola del programma per una lieve sinusoide: la curvatura è q² per l’altezza, e la media verso monte ne lascia la quota 1/(1 + q²ℓ²) in fase con la curva."
+          },
+          "fades": {
+            "title": "Le curve di 1000 m svaniscono: 40 m diventano 7 m",
+            "setting": "12 curve uguali alte 20 m, fiume largo 200 m e profondo 6 m, dopo 10 anni.",
+            "reads": "Dal punto più a sinistra al più a destra, ridotto del 15,9 % all’anno dall’inizio.",
+            "why": "Verifica che le curve troppo corte spariscano. Ci sono solo 20 punti per una curva a sinistra e una a destra, perciò è ammesso il 3 %.",
+            "step": "Nessuna fonte letta dà questa formula. Segue dalla regola del programma per una lieve sinusoide: la curvatura è q² per l’altezza, e la media verso monte ne lascia la quota 1/(1 + q²ℓ²) in fase con la curva."
+          },
+          "drift": {
+            "title": "Le curve camminano: 40 m all’anno",
+            "setting": "Una curva di 100 m, fiume largo 200 m e profondo 6 m, anno 0.",
+            "reads": "La velocità verso valle delle curve lievi che crescono più in fretta.",
+            "why": "Verifica l’altra conseguenza dell’effetto che perdura: spinge di più solo oltre il vertice, e così la curva scivola verso valle.",
+            "step": "Nessuna fonte letta dà questa formula. Segue dalla stessa regola: la parte della media in ritardo di un quarto d’onda sulla curva la sposta invece di ingrandirla. Per controllo, la media è calcolata qui come integrale, non con la formula."
+          }
+        }
+      },
+      "symbols": {
+        "meander_k": "quanto facilmente cede la riva",
+        "meander_W": "larghezza del fiume",
+        "meander_ell": "distanza in cui si sente una curva",
+        "meander_D": "profondità del fiume",
+        "meander_Cf": "coefficiente d’attrito del fondo",
+        "meander_sigma": "crescita delle curve lievi",
+        "meander_q": "numero d’onda delle curve",
+        "meander_lmax": "lunghezza delle curve che crescono più in fretta",
+        "meander_S": "sinuosità",
+        "meander_x": "angolo nella sinusoide",
+        "meander_B": "larghezza della fascia dei meandri",
+        "meander_a": "altezza delle curve all’inizio",
+        "meander_t": "tempo",
+        "meander_c": "velocità delle curve verso valle"
+      }
+    }
+  }
+}

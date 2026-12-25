@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "laser": {
+      "at": {
+        "box": "Atoms sit between two mirrors. The left mirror throws all light back, the right one lets part of it out. A pump feeds the atoms energy: it excites them. An excited atom gives the energy back as a flash of light, one photon.",
+        "play": "Begin with weak pumping: a glimmer to all sides. Then pump hard and wait a few seconds. At the end replace the right mirror with plain glass.",
+        "real": "Theodore Maiman fired the first laser on 16 May 1960, with a ruby. Laser pointers whose radiation exceeds a certain strength can cause severe eye damage, writes Switzerland's Federal Office of Public Health. Only those of class 1 are allowed there, and only indoors."
+      },
+      "scene": {
+        "full": "100%",
+        "part": "{{r}}%",
+        "pump": "Pump",
+        "beam": "Beam"
+      },
+      "chart": {
+        "axis_pump": "Pumping p, per lifetime",
+        "beam": "photons in the beam, per lifetime",
+        "excited": "excited atoms",
+        "threshold": "threshold",
+        "none": "no threshold: too few atoms",
+        "caption": "Both lines by the rate equations, for the mirror you set. Full dot: your setting. Open dot: counted in the box over the last five lifetimes. Dashed: the excited atoms the mirror asks for."
+      },
+      "modes": {
+        "axis_photons": "photons n in the beam between the mirrors",
+        "axis_times": "pumping, in multiples of the threshold",
+        "usual": "ordinary laser",
+        "box": "our box",
+        "lamp": "light bulb, 2800 K",
+        "half": "n = 1: half of them called"
+      },
+      "play": {
+        "title": "Atoms between two mirrors",
+        "hint": "Set how hard the atoms are pumped and how much light the right mirror throws back. The box rolls dice for every atom and every photon.",
+        "weak": "Pump weakly",
+        "strong": "Pump hard",
+        "mirror_pick": "Right mirror",
+        "mirrors": {
+          "glass": "Plain glass, 4%",
+          "half": "50%",
+          "good": "80%"
+        },
+        "pump": "Pumping p",
+        "pump_hint": "How often the pump excites a resting atom, on average, in the time an excited one would stay so without other light (its lifetime, three seconds in the picture). The mark is the threshold.",
+        "mirror": "The right mirror throws back",
+        "mirror_hint": "The rest goes out: it is the beam. Even plain glass throws back 4%.",
+        "caption": "Full dots are excited atoms, empty ones are at rest. A red dash is a photon: level in the beam, slanting where one escapes sideways. Called ones fly beside the one that called them, hence the bundles. Slow motion, not to scale.",
+        "excited_tile": "Excited atoms, now",
+        "excited_note": "it would take {{need}}",
+        "inside_tile": "Photons in the beam between the mirrors, now",
+        "called_tile": "Of these called, on average",
+        "beam_tile": "Out per lifetime, calculated",
+        "counted_tile": "Out per lifetime, counted",
+        "threshold_tile": "Threshold: pumping p*",
+        "status": {
+          "off": "The pump is off: no more energy comes in. What still glows dies away.",
+          "never": "This mirror lets too much out: it asks for {{need}} excited atoms, and the box has {{all}}. However hard you pump, it will not be a laser.",
+          "below": "Below the threshold: more light is lost at the mirror than called photons add. Of the light in the beam {{share}}% is called, on average.",
+          "above": "Above the threshold: of the light in the beam {{share}}% is called, on average. Most of what you pump beyond this goes into the beam."
+        }
+      },
+      "model": {
+        "intro": "An excited atom has two ways out. It flashes by itself, at some moment and in some direction. Or a photon passing by calls it: then the atom gives off a second photon with the same colour, in the same direction and in step with the first. Physicists call this stimulated emission; Einstein predicted it in 1916.",
+        "called": "The more photons of one kind are there already, the sooner the next one joins. A single one calls as many, on average, as come by themselves: half are called. With a hundred it is 99 of 100.",
+        "axis": "The mirrors choose. Only light that runs exactly to and fro passes the same atoms again. Slanting light is gone after one pass. That is why there is a beam and not a glow to all sides.",
+        "rates": "The accounts of the box, per lifetime. Above, the atoms: the pump excites resting ones, excited ones flash by themselves or are called. Below, the light in the beam: called photons, a trickle that came by itself, and what the mirror lets out.",
+        "mirror": "The threshold: on the way there and back as much light must join as the mirror lets out. If it throws back half, our box needs 34.7 excited atoms, at 80% only 11.2. Plain glass asks for 161, and there are only 120.",
+        "pump": "This is how hard the pump must run to keep so many atoms excited although they flash by themselves. With the half mirror p* = 0.41.",
+        "clamped": "Above the threshold the number of excited atoms almost stands still. If it rose further, the light would grow faster and faster, and that calls the atoms down again at once. From p = 0.5 to 1.5, with the half mirror, it grows only from 31 to 34, but the beam from 16 to 97 photons per lifetime.",
+        "picture": "The flying dashes are a picture. What the theory gives is how often things happen: how often an atom flashes, how many photons arrive at a detector. Where a single photon is on its way, it does not say."
+      },
+      "computed": {
+        "system": "The box has 24 columns of 5 atoms. In every step each photon moves on by a column, and each atom rolls its dice. The lines in the chart come from the two rate equations, the box from the dice alone.",
+        "steady": "When nothing changes any more, both sides of the accounts are naught. A quadratic equation for the number of photons follows; this is its positive solution.",
+        "dice": "Far above the threshold dice and equation agree: at p = 1 with the half mirror the equation gives 55 photons per lifetime, the box gave 53 in our test run. Near the threshold it is further off, because its photons come in bursts: at p = 0.6 it gave a fifth less in one test run.",
+        "lamp": "This many photons of one kind are in the light of a glowing body. For a filament at 2800 K and red light of 632.8 nm it is 0.0003: only about one photon in 3400 was called.",
+        "tube": "This many are in a real laser. A helium-neon laser of 1 mW with 30 cm between its mirrors, one of which lets 1% out, holds a good 600 million, shared among a few kinds.",
+        "assumed": "The box's numbers are assumed: a photon calls one in a hundred of the excited atoms it passes, a lifetime is three round trips of the light, 6 of 100 flashes go into the beam by themselves. In ordinary lasers it is far fewer, from about one in a hundred thousand to one in a hundred million.",
+        "left_out": "Not reckoned are losses inside the box, light swallowed by resting atoms, several kinds of light at once, the wave itself and how the beam widens. Nor that many solid-state lasers flicker at first when switched on. And Maiman's ruby works differently from our box: its atoms fall back to the ground state and can swallow the light again there."
+      },
+      "sweet": {
+        "trick": "In a lamp every atom flashes for itself, whenever and wherever it likes. In a laser almost every photon was called by one that was there already: the same colour, the same direction, the same beat. That is the difference.",
+        "jump": "For this to happen, each photon must have at least one successor on average before it is lost through the mirror. Below that there is only a glimmer; above it the light grows until the pump can no longer keep up.",
+        "caption": "Both axes in steps of ten, worked out for lasers that never run out of atoms. Ordinary laser: one flash in ten million goes into the beam by itself. Between half and twice the threshold n leaps there from 1 to 10 million. Our small box has only a soft bend."
+      },
+      "symbols": {
+        "s": "share of the light in the beam that was called",
+        "n": "photons in the beam between the mirrors",
+        "N": "excited atoms",
+        "M": "all atoms in the box, 120",
+        "p": "how often a resting atom is excited per lifetime",
+        "b": "share of the flashes that go into the beam by themselves, 0.06",
+        "k": "how much of the light the mirror lets out per lifetime",
+        "t": "time, counted in lifetimes of an excited atom",
+        "R": "share the right mirror throws back",
+        "q": "chance that a passing photon calls an excited atom, 0.01",
+        "Nth": "excited atoms at the threshold",
+        "pth": "pumping at the threshold",
+        "A": "short for half of k·(p + 1) − b·p·M",
+        "h": "Planck constant, 6.626·10⁻³⁴ J·s",
+        "c": "speed of light",
+        "lambda": "wavelength of the light",
+        "kB": "Boltzmann constant, 1.381·10⁻²³ J/K",
+        "T": "temperature of the filament",
+        "P": "power of the beam",
+        "L": "distance between the mirrors",
+        "n_mode": "photons of one kind, that is of the same colour and direction"
+      },
+      "view_scene": "The box: atoms between two mirrors, photons running to and fro, the beam leaving on the right",
+      "view_chart": "Photons in the beam and excited atoms, against how hard the box is pumped",
+      "view_modes": "Photons in the beam against the pumping, for an ordinary laser and our box, with a light bulb beside them"
+    },
+    "checks": {
+      "cases": {
+        "laser": {
+          "mirror": {
+            "title": "Half a mirror: 34.7 excited atoms",
+            "setting": "Right mirror 50%, pumping 0.4, just below the threshold.",
+            "reads": "Wikipedia: at the threshold the gain of a round trip balances all losses, R₁·R₂·exp(2gl)·exp(−2αl) = 1.",
+            "why": "Checks what the mirror asks of the atoms. Exact but for rounding.",
+            "step": "In the box R₁ = 1 and α = 0. The gain of one way, g·l, is the number of excited atoms times a hundredth. From 0.5·exp(0.02·N) = 1 follows N = ln 2/0.02."
+          },
+          "balance": {
+            "title": "26.5 photons keep the balance",
+            "setting": "Right mirror 50%, pumping 1.",
+            "reads": "Saldutti, Yu and Mørk: the rate equations for excited emitters and photons. Wikipedia: in a four-level laser the lower level is practically empty.",
+            "why": "Checks the number of photons once nothing changes any more. Exact but for rounding.",
+            "step": "The lower level is empty, so nothing is swallowed. Both equations set to naught and solved for N: on the left what the light asks for, on the right what the pump leaves. Found by halving where the two are equal."
+          },
+          "clamped": {
+            "title": "More pumping, hardly more excited atoms",
+            "setting": "Right mirror 80%, pumping 1.5, about fifteen times the threshold.",
+            "reads": "Saldutti, Yu and Mørk: once the laser runs, the number of excited emitters is clamped at its threshold value. Here that is ln(1/0.8)/0.02 = 11.16.",
+            "why": "Checks that the atoms do not grow more above the threshold. Allowed is 1%: the rule is exact only for very many photons."
+          },
+          "dice": {
+            "title": "The box of dice against the equation",
+            "setting": "Right mirror 50%, pumping 1; 30 lifetimes counted, after 8 to settle.",
+            "reads": "The same rate equations: what the mirror lets out per lifetime is k·n.",
+            "why": "Checks the dice you see in the picture against the reckoning by hand. Allowed are 10%, since rolled numbers scatter.",
+            "step": "The share R stays per round trip, and a lifetime is three of them: k = 3·ln 2 = 2.08. Times 26.5 photons this is 55.2 per lifetime."
+          },
+          "lamp": {
+            "title": "A light bulb: 0.0003 photons",
+            "setting": "Not at the box: a filament at 2800 K, red light of 632.8 nm.",
+            "reads": "Wikipedia, Planck's law: the average energy of one mode of light is, without its zero-point energy, ε/(exp(ε/kT) − 1), with ε for one photon.",
+            "why": "Checks the number by which the page compares lamp and laser. Exact but for rounding."
+          },
+          "tube": {
+            "title": "A real laser: 634 million photons",
+            "setting": "Not at the box: helium-neon laser, 1 mW, 632.8 nm, 30 cm between the mirrors, one of which lets 1% out.",
+            "reads": "Wikipedia: commercial helium-neon lasers are usually 15 to 50 cm long and give 0.5 to 50 mW; the output coupler lets about 1% through.",
+            "why": "Checks the order of magnitude in a real laser. Allowed is 1%: by hand 1% is lost at once per round trip, the page reckons it evenly.",
+            "step": "A photon stays 100 round trips of 0.6 m on average, 0.2 microseconds. In that time the laser gives off 2·10⁻¹⁰ J, divided by 3.14·10⁻¹⁹ J per photon."
+          }
+        }
+      },
+      "symbols": {
+        "laser_Nth": "excited atoms at the threshold",
+        "laser_N": "excited atoms",
+        "laser_R": "share the right mirror throws back",
+        "laser_q": "chance that a passing photon calls an excited atom, 0.01",
+        "laser_n": "photons in the beam between the mirrors",
+        "laser_k": "how much of the light the mirror lets out per lifetime",
+        "laser_b": "share of the flashes that go into the beam by themselves, 0.06",
+        "laser_p": "how often a resting atom is excited per lifetime",
+        "laser_M": "all atoms in the box, 120",
+        "laser_B": "photons in the beam per lifetime",
+        "laser_h": "Planck constant",
+        "laser_c": "speed of light",
+        "laser_lambda": "wavelength of the light",
+        "laser_kB": "Boltzmann constant",
+        "laser_T": "temperature of the filament",
+        "laser_P": "power of the beam",
+        "laser_L": "distance between the mirrors",
+        "laser_n_mode": "photons of one kind, that is of the same colour and direction"
+      }
+    }
+  }
+}

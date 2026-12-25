@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "editdistance": {
+      "at": {
+        "words": "Saisissez deux mots. On cherche combien de lettres il faut au moins remplacer, enlever ou ajouter pour passer de l’un à l’autre.",
+        "table": "Un tableau le calcule, case par case. Dans la deuxième carte, vous faites une faute de frappe, et le même calcul cherche le mot le plus proche.",
+        "private": "Vos mots restent sur cette page : rien n’est enregistré, rien n’est envoyé."
+      },
+      "view_table": "Tableau des deux mots et, dessous, les mots lettre sous lettre",
+      "view_guess": "Distance de chaque mot de la liste au mot saisi",
+      "view_ways": "Cases et chemins selon la longueur des mots",
+      "chart": {
+        "ways": "chemins possibles",
+        "boxes": "cases du tableau",
+        "letters": "lettres dans chacun des deux mots"
+      },
+      "play": {
+        "title": "D’un mot à l’autre",
+        "hint": "Laissez le tableau se remplir ou touchez une case : vous voyez de quelles trois voisines vient son nombre. La dernière, en bas à droite, est la distance.",
+        "pair_a": "MAISON",
+        "pair_b": "RAISON",
+        "example": "Exemple",
+        "own": "Vos propres mots",
+        "from": "De",
+        "to": "À",
+        "words_hint": "Les {{most}} premières lettres comptent. Majuscule ou minuscule, c’est égal. É et E sont deux lettres différentes.",
+        "keys": "Remplacer coûte (pour les deux cartes)",
+        "alike": "toujours 1",
+        "empty_again": "Vider",
+        "step": "Remplir une case",
+        "built": "Cases remplies",
+        "caption": "À la fin, le chemin du retour à travers le tableau est coloré. En bas, les mots l’un sous l’autre : | pareil, × remplacé, − enlevé, + ajouté.",
+        "status": {
+          "empty": "Saisissez deux mots.",
+          "same": "Deux fois le même mot : il n’y a rien à changer.",
+          "start": "Seul le bord est là : ce qu’il en coûte d’enlever ou d’ajouter toutes les lettres jusque-là.",
+          "box": "Case {{n}} sur {{all}} : en diagonale {{slant}} + {{cost}}, d’en haut {{up}} + 1, de gauche {{left}} + 1. Le plus petit est {{least}}.",
+          "whole": "Distance {{d}}. Remplacées : {{change}}, enlevées : {{drop}}, ajoutées : {{add}}."
+        },
+        "distance_tile": "Distance",
+        "place_tile": "Comparés place par place",
+        "place_note": "lettres différentes, sans rien décaler",
+        "boxes_tile": "Cases à remplir",
+        "ways_tile": "Chemins possibles",
+        "ways_note": "dont les plus courts : {{n}}"
+      },
+      "guess": {
+        "title": "Quel mot voulait-on écrire ?",
+        "hint": "Faites une faute dans l’un des douze mots. Choisissez ensuite votre clavier : GOTEL est d’abord aussi près de deux mots, puis ne l’est plus.",
+        "typed": "Saisi",
+        "caption": "Plus la barre est courte, plus le mot est proche. En couleur : le plus proche. On ne compare qu’à ces douze mots.",
+        "half": "Avec un clavier, remplacer par une touche voisine qui touche ne coûte que la moitié. Cette moitié est notre choix, elle n’est pas mesurée.",
+        "status": {
+          "empty": "Saisissez un mot.",
+          "known": "{{words}} est tel quel dans la liste.",
+          "one": "Le plus proche est {{words}}, à une distance de {{d}}.",
+          "several": "Tout aussi proches : {{words}}, à une distance de {{d}}. Ici, la distance seule ne tranche pas."
+        }
+      },
+      "model": {
+        "intro": "Chaque case répond à une petite question : quelle distance y a-t-il du début d’un mot, jusqu’ici, au début de l’autre ? Dans la dernière case, les deux mots sont entiers.",
+        "least": "Les deux dernières lettres sont gardées ou remplacées (en diagonale), ou bien l’une est enlevée (d’en haut) ou ajoutée (de gauche). Le moins cher l’emporte.",
+        "least_numbers": "Un exemple de KITTEN à SITTING, la case de KITT et SIT : en diagonale il y a 2, et T reste T, donc 2. D’en haut, c’est 1 + 1, de gauche 3 + 1. Le plus petit est 2.",
+        "cost": "Ce qu’il en coûte de remplacer une lettre par une autre : rien si c’est la même, la moitié si un clavier est choisi et que les touches s’y touchent, sinon 1.",
+        "half": "Qui fait une faute de frappe touche souvent la touche d’à côté. Une telle erreur peut donc coûter moins. Que ce soit juste la moitié, c’est nous qui l’avons fixé.",
+        "nearest": "Le mot le plus proche n’est pas toujours le bon. ADRES est plus près de « acres » que de « address ». Le programme simple de Peter Norvig prend, parmi les mots anglais les plus proches, le plus fréquent. Sur 400 fautes, il en a bien corrigé 68 %.",
+        "swapped": "TEH pour THE coûte 2 ici. Frederick Damerau comptait en 1964 deux voisines interverties comme une seule erreur. Parmi les fautes qu’il a étudiées, plus de 80 % n’en avaient qu’une : une lettre fausse, manquante ou en trop, ou une paire intervertie.",
+        "genes": "Le même tableau aligne des morceaux de gènes. Dans l’exemple avec A, C, G et T, il manque trois lettres, comme dans la modification la plus fréquente du gène CFTR qui mène à la mucoviscidose. Place par place, sept diffèrent ; alignées, il y en a trois. Six chemins sont aussi courts : lesquelles c’étaient exactement, le tableau ne le dit pas.",
+        "codon_link": "Ce que fait une lettre manquante dans un gène :",
+        "hamming_link": "Si l’on ne compte que les signes remplacés, la distance porte le nom de Hamming. Pour en savoir plus :"
+      },
+      "computed": {
+        "edge": "D’abord vient le bord : depuis le mot vide il faut ajouter chaque lettre, vers le mot vide les enlever toutes. Puis le tableau se remplit ligne par ligne, car chaque case n’a besoin que de trois cases déjà là.",
+        "edge_reads": "Première colonne et première ligne : autant d’étapes que de lettres.",
+        "back": "Le chemin du retour montre quels changements c’étaient : de la dernière case, toujours vers une voisine d’où vient le nombre. S’il y en a plusieurs, la page prend d’abord la diagonale, puis celle d’en haut.",
+        "keys": "Quelles touches se touchent, cela découle de la position des rangées sur un clavier d’ordinateur : la deuxième est décalée d’un quart de touche vers la droite, la troisième de trois quarts. Les lettres sans touche dans nos rangées coûtent toujours 1.",
+        "left_out": "Un téléphone tient compte de plus de choses que cette page : la fréquence d’un mot et les mots qui le précèdent. Et pour les gènes, on calcule en général plus finement : une longue lacune y est plus probable que plusieurs courtes."
+      },
+      "sweet": {
+        "small": "L’astuce est de découper la grande question en petites et de noter chaque réponse. Qui connaît le chemin le plus court vers les trois voisines le connaît aussi vers la case suivante, et n’a rien à calculer deux fois.",
+        "table": "De KITTEN à SITTING, il y a 19 825 chemins ; le tableau a besoin de 42 cases. Pour deux mots de 15 lettres chacun, ce sont environ 45 milliards de chemins et 225 cases.",
+        "caption": "Deux mots de même longueur. Chaque ligne vers le haut signifie mille fois plus.",
+        "ways": "On peut compter ainsi les chemins eux-mêmes : on arrive à la dernière case par trois voisines, et leurs chemins s’additionnent.",
+        "phone": "C’est ainsi que devine aussi un correcteur d’orthographe : il cherche des mots à quelques changements seulement du mot saisi. Si plusieurs sont aussi proches, les touches voisines aident, et la question de savoir lequel est le plus fréquent."
+      },
+      "symbols": {
+        "Dij": "distance des i premières lettres d’un mot aux j premières de l’autre",
+        "i": "lettres du premier mot jusqu’ici",
+        "j": "lettres du deuxième mot jusqu’ici",
+        "w": "coût pour remplacer la dernière lettre ; 0 si c’est la même",
+        "xy": "les deux lettres",
+        "touch": "leurs touches se touchent sur le clavier choisi",
+        "Di0": "distance des i premières lettres au mot vide",
+        "D0j": "distance du mot vide aux j premières lettres",
+        "W": "nombre de chemins possibles pour des mots de ces longueurs",
+        "mn": "nombre de lettres des deux mots"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "editdistance_D": "distance des deux mots",
+        "editdistance_nc": "lettres remplacées",
+        "editdistance_nd": "lettres enlevées",
+        "editdistance_na": "lettres ajoutées",
+        "editdistance_W": "nombre de chemins possibles pour des mots de ces longueurs",
+        "editdistance_w": "coût pour remplacer la première lettre par la seconde"
+      },
+      "cases": {
+        "editdistance": {
+          "kitten": {
+            "title": "De KITTEN à SITTING : 3",
+            "setting": "KITTEN et SITTING, chaque remplacement coûte 1.",
+            "reads": "K devient S, E devient I, et G s’ajoute à la fin.",
+            "why": "Vérifie la distance sur l’exemple le plus connu. À la main : 2 remplacées et 1 ajoutée font 3."
+          },
+          "flaw": {
+            "title": "De FLAW à LAWN : 2",
+            "setting": "FLAW et LAWN, chaque remplacement coûte 1.",
+            "reads": "F disparaît devant, N s’ajoute derrière. Place par place, les quatre lettres seraient différentes.",
+            "why": "Vérifie qu’enlever et ajouter ensemble peuvent coûter moins que remplacer. À la main : 1 + 1 = 2."
+          },
+          "execution": {
+            "title": "De INTENTION à EXECUTION : 5",
+            "setting": "INTENTION et EXECUTION, chaque remplacement coûte 1.",
+            "reads": "Le manuel enlève un I, remplace trois lettres et en ajoute une. Il y a aussi d’autres chemins de cinq étapes.",
+            "why": "Vérifie la distance sur une paire plus longue où les trois sortes apparaissent. À la main : 3 + 1 + 1 = 5."
+          },
+          "gene": {
+            "title": "Trois lettres manquent dans le gène : 3",
+            "setting": "Quinze lettres du gène CFTR et le même endroit sans CTT.",
+            "reads": "Alignées, il manque trois lettres et toutes les autres concordent. La séquence est la référence du NCBI.",
+            "why": "Vérifie que le tableau trouve une lacune. À la main : 15 − 12 = 3 lettres de moins, et aucune n’est remplacée."
+          },
+          "ways": {
+            "title": "Chemins de 6 à 7 lettres : 19 825",
+            "setting": "KITTEN a six lettres, SITTING sept.",
+            "reads": "Il y a autant de façons d’écrire les deux mots l’un sous l’autre avec des lacunes.",
+            "why": "Vérifie le nombre de chemins avec le tableau des nombres de Delannoy. À la main : 3653 + 7183 + 8989 = 19 825."
+          },
+          "neighbour": {
+            "title": "La touche d’à côté : 0,5",
+            "setting": "GOTEL et HOTEL, clavier QWERTY.",
+            "reads": "G et H sont côte à côte, donc ce remplacement ne coûte que la moitié.",
+            "why": "Vérifie le coût pour des touches voisines. À la main : un remplacement à moitié prix, tout le reste concorde.",
+            "step": "Les sources disent que les touches voisines sont plus souvent confondues et que chaque changement peut avoir son propre prix. Le nombre ½ n’y figure pas, c’est notre choix."
+          }
+        }
+      }
+    }
+  }
+}

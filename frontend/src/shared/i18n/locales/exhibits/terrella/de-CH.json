@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "terrella": {
+      "at": {
+        "globe": "Eine kleine Metallkugel mit einem Magneten im Innern steht in einer grossen Glaskugel voll dünnem Gas.",
+        "stream": "Auf Knopfdruck schickt eine Spannung Elektronen auf die Kugel zu, einen künstlichen Sonnenwind. Wo sie nahe der Kugel auf das Gas treffen, leuchtet es: rund um die Pole, ein Polarlicht im Kleinen.",
+        "magnet": "Ändert man das Magnetfeld am Nordpol, wandert das Leuchten mit."
+      },
+      "play": {
+        "title": "Elektronen auf der Terrella",
+        "hint": "Die Elektronen kommen von links. Machen Sie den Magneten stärker oder schwächer, die Elektronen schneller oder langsamer, und kippen Sie den Magneten: Wo treffen sie jetzt?",
+        "side_view": "Die Kugel von der Seite mit den Feldlinien des Magneten, Störmers verbotenem Ring und den heranfliegenden Elektronen; {{struck}} Einschläge",
+        "pole_view": "Die Einschläge von über dem Nordpol und von unter dem Südpol gesehen",
+        "caption": "Links von der Seite: die Elektronen von links, die Feldlinien farbig, Störmers verbotener Ring gestrichelt. Rechts die Einschläge, von über dem Nordpol und von unter dem Südpol gesehen, mit den Kreisen bei 30° und 60° Breite und Störmers Breite gestrichelt. Die Elektronen fliegen viel langsamer als in Wirklichkeit.",
+        "north": "Nordpol",
+        "south": "Südpol",
+        "restart": "Neu anfangen",
+        "field": "Magnetfeld am Äquator der Kugel",
+        "field_hint": "Die Seite beginnt bei 34 mT. Ein stärkerer Magnet drängt die Einschläge zu den Polen.",
+        "energy": "Energie der Elektronen",
+        "energy_hint": "Die Seite beginnt bei 1 keV, rund 19 000 km pro Sekunde. Langsamere Elektronen werden stärker abgelenkt.",
+        "tilt": "Neigung des Magneten",
+        "tilt_hint": "Positiv neigt sich der Nordpol den Elektronen zu, negativ von ihnen weg.",
+        "status": {
+          "flying": "{{sent}} Elektronen unterwegs, noch kein Einschlag.",
+          "struck": "{{struck}} von {{sent}} Elektronen haben die Kugel getroffen, keines näher am Äquator als {{lowest}}° Breite. Störmers Grenze liegt bei {{limit}}°.",
+          "open": "{{struck}} von {{sent}} Elektronen haben die Kugel getroffen, das tiefste bei {{lowest}}° Breite. Der Magnet ist so schwach, dass Störmer keine Breite sperrt."
+        },
+        "gyro": "Gyroradius am Äquator",
+        "stormer": "Störmer-Länge",
+        "limit": "Störmers Grenze",
+        "lowest": "Tiefster Einschlag",
+        "sent": "Elektronen",
+        "struck": "Einschläge"
+      },
+      "chart": {
+        "label": "Die {{count}} Einschläge nach ihrer magnetischen Breite",
+        "axis": "Magnetische Breite: Süden links, Norden rechts",
+        "caption": "Wie viele Elektronen bei welcher magnetischen Breite einschlagen, in Streifen von 3°; gestrichelt Störmers Grenze im Norden und im Süden."
+      },
+      "model": {
+        "intro": "Ein Magnetfeld drückt ein Elektron seitlich, nie nach vorn oder nach hinten: Es ändert seine Richtung, nicht sein Tempo. Die Seite verfolgt jedes Elektron auf seiner Bahn.",
+        "path": "Die Flugrichtung dreht sich entlang des Weges umso stärker, je stärker das Feld quer zur Bahn ist und je kleiner der Impuls. Bei 1 keV ist γ = 1.002: fast noch wie ohne Relativität.",
+        "dipole_intro": "Der Magnet in der Kugel wirkt nach aussen wie ein Dipol in ihrer Mitte.",
+        "dipole": "Das Feld eines Dipols. Am Äquator der Kugel hat es die Stärke B₀, an ihren Polen das Doppelte. Die Seite gibt den Magneten durch B₀ an: 34 mT sind ein Moment von 42.5 A·m².",
+        "gyro_intro": "In einem gleichmässigen Feld liefe ein Elektron auf einem Kreis.",
+        "gyro": "Der Gyroradius, der Radius dieses Kreises. Bei 1 keV und 34 mT sind es 3.1 mm am Äquator der Kugel und halb so viel an ihren Polen.",
+        "stormer_intro": "Carl Størmer rechnete aus, wohin geladene Teilchen aus grosser Ferne im Feld eines Dipols gelangen. Die Länge, auf die es ankommt, trägt heute seinen Namen.",
+        "stormer": "Die Störmer-Länge, und Störmers Grenze: Ein Elektron aus grosser Ferne kommt bei der magnetischen Breite λ nie näher an die Mitte als r. Der verbotene Bereich ist ein Ring um den Äquator. Auf der Seite ist C_st = 20 cm, viermal der Kugelradius; der Ring reicht am Äquator 8.3 cm weit und trifft die Kugel bei 42.3° Breite.",
+        "rings": "Darum treffen die Elektronen die Kugel nur nördlich und südlich von Störmers Breite. Von den ersten 3000 Elektronen der Seite treffen 40, 19 im Norden und 21 im Süden, alle zwischen 43.6° und 64.5° Breite; die übrigen fliegen weiter. Weil alle von derselben Seite kommen, landen sie in Flecken innerhalb dieser Bänder.",
+        "tilt": "Neigt man den Magneten um 30° den Elektronen zu, treffen von 3000 noch 7, alle im Norden zwischen 68° und 71°; neigt man ihn weg, treffen 9, alle im Süden. Ein schwacher Magnet mit schnellen Elektronen (5 mT, 5 keV) sperrt nichts: Dann treffen 402 von 3000, bis hinab zum Äquator."
+      },
+      "computed": {
+        "system": "Gerechnet wird in Kugelradien und mit dem Feld in Einheiten von B₀. Dann hängt eine Bahn nur noch von einer Zahl ab, κ = a/r_g0, dem Kugelradius in Gyroradien am Äquator (bei 1 keV und 34 mT 15.9), und von der Neigung des Magneten.",
+        "boris": "Ein Schritt nach Boris, wie in den Teilchen-Programmen der Plasmaphysik: Die Richtung wird gedreht, dann rückt das Elektron um h weiter. Ohne elektrisches Feld ist der Schritt eine reine Drehung; das Tempo bleibt bis auf die letzten Stellen gleich.",
+        "step": "Die Schrittlänge h ist die kürzere von zweien: Die Richtung dreht sich pro Schritt höchstens um 0.1 rad, und h ist höchstens 2 % des Abstands von der Mitte. Gedreht wird mit dem Mittel h̄ aus dem vorigen und diesem Schritt. Mit diesem Schritt allein wanderte Störmers Erhaltungsgrösse davon, bis Elektronen dort einschlugen, wo Störmer es verbietet.",
+        "integral": "Störmers Erhaltungsgrösse: der Drehimpuls um die Achse des Magneten samt dem Anteil des Feldes. Die Schritte halten sie bei jedem Einschlag auf ein halbes Prozent.",
+        "stream": "Die Elektronen starten 16 Kugelradien links der Mitte, alle mit derselben Energie, die Richtung höchstens 5.7° neben der des Stroms, aus einem Fenster quer zum Strom, das mit der Störmer-Länge wächst. Elektronen von weiter aussen erreichen die Kugel nicht; die Seite schickt sie gar nicht erst los. Jedes Elektron zieht seine Zufallszahlen aus einem eigenen Startwert, so fliegt das n-te Elektron immer gleich.",
+        "left_out": "Weggelassen: das Gas, sein Leuchten und die Entladung, die den Elektronen ihre Energie gibt (hier bekommen sie sie einfach, statt von einem Feld beschleunigt zu werden); das elektrische Feld und die Raumladung der Elektronen und Ionen; Stösse, die sie in der echten Glaskugel ablenken; dass der Magnet in einer echten Kugel kein Punkt ist. Angenommen, weil der Aufbau nicht veröffentlicht ist: eine Kugel von 10 cm Durchmesser, 34 mT an ihrem Äquator, Elektronen von 1 keV."
+      },
+      "sweet": {
+        "trick": "Der Trick: Das Feld umgibt die Kugel am Äquator mit einem Ring, in den kein Elektron von aussen gelangt. Nur nahe den Polen, wo die Feldlinien in die Kugel laufen, kommen sie durch.",
+        "numbers": "Je stärker der Magnet und je langsamer die Elektronen, desto grösser die Störmer-Länge und desto näher an den Polen liegt die Grenze: bei 60 mT 50.8°, mit Elektronen von 0.25 keV 58.3°; bei 17 mT und 1 keV nur 24.9°.",
+        "energy": "{{kev}} keV",
+        "latitude": "Störmers Grenze",
+        "field": "Magnetfeld am Äquator",
+        "yours": "Ihr Magnet",
+        "caption": "Störmers Grenze über der Stärke des Magneten, für Elektronen von 0.25, 1 und 5 keV; senkrecht Ihre Einstellung."
+      },
+      "symbols": {
+        "v_hat": "Flugrichtung des Elektrons, ein Einheitsvektor",
+        "s": "Weg entlang der Bahn",
+        "q": "Ladung des Elektrons, −e",
+        "p": "Impuls des Elektrons",
+        "B": "Magnetfeld",
+        "gamma": "Lorentz-Faktor",
+        "m": "Masse des Elektrons",
+        "v": "Geschwindigkeit",
+        "c": "Lichtgeschwindigkeit",
+        "EK": "Bewegungsenergie",
+        "mu0": "magnetische Feldkonstante",
+        "r": "Ort, von der Mitte der Kugel aus",
+        "M": "magnetisches Moment des Magneten",
+        "B0": "Feld am Äquator der Kugel",
+        "a": "Radius der Kugel",
+        "rg": "Gyroradius",
+        "B_abs": "Stärke des Feldes quer zur Bahn",
+        "Cst": "Störmer-Länge",
+        "rg0": "Gyroradius im Feld B₀",
+        "r_abs": "Abstand von der Mitte",
+        "lambda": "magnetische Breite",
+        "u": "Flugrichtung vor und nach dem Drehen",
+        "x": "Ort, in Kugelradien",
+        "b": "Feld am Ort x, in Einheiten von B₀",
+        "kappa": "Kugelradius in Gyroradien am Äquator, a/r_g0",
+        "h": "Schrittlänge",
+        "h_bar": "Mittel aus dem vorigen und diesem Schritt",
+        "p_phi": "Drehimpuls um die Achse des Magneten samt dem Anteil des Feldes",
+        "rho": "Abstand von der Achse des Magneten",
+        "v_phi": "Anteil der Flugrichtung rund um die Achse"
+      }
+    },
+    "checks": {
+      "cases": {
+        "terrella": {
+          "gyroradius": {
+            "title": "Der Gyroradius am Äquator: 3.138 mm",
+            "setting": "Die Seite wie zu Beginn: 34 mT am Äquator der Kugel, Elektronen von 1 keV.",
+            "reads": "Für schnelle Teilchen gilt r_c = p⊥/(|q|·B) = γ·m·v⊥/(|q|·B), γ der Lorentz-Faktor; das gilt auch langsam. Die Bewegungsenergie ist die Gesamtenergie γ·m·c² weniger die Ruheenergie m·c². Die Masse des Elektrons: 9.1093837139 · 10⁻³¹ kg.",
+            "why": "Prüft den Gyroradius, den die Seite zeigt und aus dem sie κ macht. Von Hand: γ = 1 + 1 keV/(m·c²) = 1.00196, v = c·√(1 − 1/γ²) = 18.728 Mm/s, r = γ·m·v/(e·B) = 3.138 mm."
+          },
+          "dipole": {
+            "title": "Das Feld auf der Kugel bei 50° Breite: 56.49 mT",
+            "setting": "Der Magnet um 30° den Elektronen zugeneigt; das Feld auf der Kugel bei 50° magnetischer Breite.",
+            "reads": "Das Feld eines Dipols ist B = μ₀/(4π)·[3r(m·r)/r⁵ − m/r³]; liegt das Moment auf der z-Achse, einfacher H = |m|/(4π·r³)·(2·cos θ·r̂ + sin θ·θ̂).",
+            "why": "Prüft das Feld, mit dem jeder Schritt jeder Bahn rechnet, an einem Ort neben allen Achsen. Von Hand: Am Äquator ist B₀ = μ₀M/(4πa³) = 34 mT, bei θ = 40° vom Pol B = B₀·√(4·cos²40° + sin²40°) = 34 mT · 1.6614 = 56.49 mT."
+          },
+          "stormer": {
+            "title": "Die Störmer-Länge: 19.96 cm",
+            "setting": "Die Seite wie zu Beginn.",
+            "reads": "Der Faktor C_st = √(M·q·μ₀/(4π·γ·m·v)) hat die Dimension einer Länge und heisst Störmer-Länge; er bestimmt, wie weit der verbotene Bereich reicht.",
+            "why": "Prüft die Störmer-Länge der Seite. Von Hand: M = 4π·a³·B₀/μ₀ = 42.5 A·m², γ·m·v = 1.7093 · 10⁻²³ kg·m/s, C_st = √(42.5 · 1.602 · 10⁻¹⁹ · 10⁻⁷/(1.7093 · 10⁻²³)) m = 19.96 cm, viermal der Kugelradius."
+          },
+          "ring": {
+            "title": "Der tiefste Einschlag: 43.59° gegen Störmers 42.28°",
+            "setting": "Die Seite wie zu Beginn; die ersten 3000 Elektronen.",
+            "reads": "Ein Teilchen aus grosser Entfernung gelangt nie in einen inneren verbotenen Bereich, dessen Rand r = C_st·cos²λ/(1 + √(1 + cos³λ)) ist, λ die magnetische Breite und r der Abstand von der Mitte des Dipols.",
+            "why": "Prüft die Bahnen gegen Störmers Theorie: Kein Einschlag liegt näher am Äquator als Störmers Breite, und der tiefste der 40 Einschläge der ersten 3000 Elektronen liegt 1.3° darüber (3.1 %). Erlaubt sind 5 %, nur nach oben.",
+            "step": "Der Rand trifft die Kugel, wo r = a ist: C_st·cos²λ/(1 + √(1 + cos³λ)) = a, mit C_st = 19.96 cm und a = 5 cm durch Halbieren gelöst, λ = 42.28°. Dass der tiefste Einschlag von oben an diese Breite herankommt, schreibt die Quelle nicht; sie gibt den Rand."
+          },
+          "speed": {
+            "title": "Das Tempo am Ende des längsten Flugs: 18.728 Mm/s",
+            "setting": "Die Seite wie zu Beginn; der längste Flug der ersten 3000 Elektronen, 3161 Schritte.",
+            "reads": "In einem ruhenden Magnetfeld ohne elektrisches Feld steht die Lorentzkraft immer senkrecht zur Bahn, darum bleibt das Tempo des Teilchens gleich. Der Boris-Schritt: u′ = u + (u + u × h) × s, h = q′·B, s = 2h/(1 + h²), q′ = Δt·q/(2m).",
+            "why": "Prüft, dass die Schritte der Seite das Tempo nicht ändern: Nach 3161 Schritten weicht es um 4 · 10⁻¹⁴ ab, die Rundung der letzten Stellen. Von Hand: v = c·√(1 − 1/γ²) = 18.728 Mm/s.",
+            "step": "Ohne elektrisches Feld rechnet der Schritt (v_{k+1/2} − v_{k−1/2})/Δt = q/m·(v_{k+1/2} + v_{k−1/2})/2 × B: Die Änderung steht senkrecht auf der Summe der beiden Geschwindigkeiten, also ist |v_{k+1/2}|² − |v_{k−1/2}|² = (v_{k+1/2} − v_{k−1/2})·(v_{k+1/2} + v_{k−1/2}) = 0. Die Quelle schreibt das nicht hin; sie gibt den Schritt."
+          }
+        }
+      },
+      "symbols": {
+        "terrella_rc": "Gyroradius",
+        "terrella_gamma": "Lorentz-Faktor",
+        "terrella_m": "Masse des Elektrons",
+        "terrella_v": "Geschwindigkeit des Elektrons",
+        "terrella_q": "Ladung des Elektrons",
+        "terrella_B": "Magnetfeld",
+        "terrella_EK": "Bewegungsenergie",
+        "terrella_c": "Lichtgeschwindigkeit",
+        "terrella_mu0": "magnetische Feldkonstante",
+        "terrella_M": "magnetisches Moment des Magneten",
+        "terrella_a": "Radius der Kugel",
+        "terrella_theta": "Winkel vom Pol des Magneten",
+        "terrella_B0": "Feld am Äquator der Kugel",
+        "terrella_Cst": "Störmer-Länge",
+        "terrella_lambda": "magnetische Breite",
+        "terrella_vk": "Geschwindigkeit vor und nach einem Schritt",
+        "terrella_dt": "Zeitschritt"
+      }
+    }
+  }
+}

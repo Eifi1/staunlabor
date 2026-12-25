@@ -1,4 +1,4 @@
-"""``checks.json``, which the pages read their cases from, is what the engine
+"""``checks/<exhibit>.json``, which the pages read their cases from, are what the engine
 and the cases answer now: an engine change that moves a check fails here
 until the file is written again (``scripts/write-checks.py``)."""
 
@@ -25,8 +25,9 @@ def test_the_pages_checks_are_what_the_engine_and_the_cases_answer(
 ) -> None:
     # The worker's results, computed once beside test_checks.py's, not a second time.
     monkeypatch.setattr(writer.checks, "results", check_results)
-    stored = json.loads(writer.TARGET.read_text(encoding="utf-8"))
-    fresh = json.loads(writer.serialised())
+    stored = writer.stored()
+    # Through JSON, as the files went.
+    fresh = json.loads(json.dumps(writer.everything()))
     # The margin is a peak search's, not the last bit's: a golden-section
     # search finds a maximum only to some √ε ≈ 1.5e-8 of its place, the curve
     # being flat there, and CI's libm moved the string's searched pull by
@@ -45,13 +46,13 @@ def test_the_pages_checks_are_what_the_engine_and_the_cases_answer(
     # The file keeps twelve significant digits (write-checks.py's _number).
     found += differences(stored, fresh, rel_tol=margin, abs_tol=1e-14)
     assert not found, (
-        "checks.json is not what the cases answer; run `cd backend && uv run python ../scripts/write-checks.py`:\n"
+        "checks/*.json are not what the cases answer; run `cd backend && uv run python ../scripts/write-checks.py`:\n"
         + "\n".join(found[:20])
     )
 
 
 def test_every_case_in_the_file_is_within_its_tolerance(writer: Any) -> None:
-    stored = json.loads(writer.TARGET.read_text(encoding="utf-8"))
+    stored = writer.stored()
     for exhibit, cases in stored.items():
         for case in cases:
             assert case["deviation"] <= case["tolerance"], f"{exhibit}.{case['key']}"

@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "standup": {
+      "at": {
+        "chair": "Asseyez-vous sur une chaise ordinaire, le dos droit contre le dossier, les pieds à plat au sol, à peu près sous les genoux. Levez-vous maintenant lentement, sans vous pencher et sans vous aider des bras. C’est impossible.",
+        "you": "Ici, vous penchez un personnage, vous ramenez ses pieds ou vous lui donnez de l’élan. Puis vous le faites se lever."
+      },
+      "view_scene": "Une personne sur une chaise, vue de côté ; un fil à plomb du centre de masse au sol montre s’il est au-dessus des pieds",
+      "view_chart": "À quelle distance des talons se trouve le centre de masse selon l’inclinaison du dos, avec ces pieds et avec les jambes verticales",
+      "view_trick": "Les moments au genou et à la hanche selon l’inclinaison du dos : l’un baisse, l’autre monte, la somme ne change pas",
+      "scene": {
+        "centre": "centre de masse",
+        "swing": "l’élan le porte jusqu’ici",
+        "feet": "pieds",
+        "lean": "dos incliné de {{deg}}°",
+        "shins": "jambes inclinées de {{deg}}°"
+      },
+      "chart": {
+        "this": "avec ces pieds",
+        "upright": "avec les jambes verticales",
+        "feet": "au-dessus des pieds",
+        "lean": "inclinaison du dos",
+        "caption": "Centimètres devant (+) ou derrière (−) les talons. Le personnage ne peut se lever lentement que là où la ligne passe dans la bande au-dessus des pieds.",
+        "moment": "moment par jambe en N·m",
+        "knee": "genou",
+        "hip": "hanche",
+        "sum": "ensemble, toujours autant"
+      },
+      "play": {
+        "title": "Levez-vous",
+        "hint": "Faites d’abord se lever le personnage le dos droit. Penchez-le ensuite jusqu’à ce que le fil à plomb tombe sur les pieds.",
+        "caption": "Les longueurs et le centre de masse sont à l’échelle. Le calcul porte sur l’instant où le corps quitte le siège. La montée et la bascule en avant sont seulement dessinées.",
+        "try": "Se lever",
+        "sit": "S’asseoir",
+        "straight": "Dos droit",
+        "enough": "Juste assez penché",
+        "swing": "Avec de l’élan",
+        "square": "Jambes verticales",
+        "lean": "Inclinaison du dos",
+        "lean_hint": "0° : dos droit. Dans le modèle, le tronc, la tête et les bras s’inclinent d’un seul bloc.",
+        "shins": "Inclinaison des jambes",
+        "shins_hint": "Du genou à la cheville. Plus on ramène les pieds, plus elles s’inclinent. À 0°, les pieds sont sous les genoux.",
+        "speed": "Élan vers l’avant",
+        "speed_hint": "La vitesse du centre de masse vers l’avant quand le corps quitte le siège. Dans la vie courante, cet élan vient du fait de se pencher.",
+        "seat": "Hauteur du siège",
+        "seat_hint": "Dans le modèle, l’articulation de la hanche est à 11 cm au-dessus du siège.",
+        "load": "Charge",
+        "load_hint": "Elle compte dans le centre de masse. Sa place est supposée : 20 cm derrière le tronc ou 60 cm devant les épaules.",
+        "load_at": "Où est la charge ?",
+        "on_back": "Sur le dos",
+        "in_hands": "Dans les mains",
+        "ahead": "Centre devant les talons",
+        "ahead_note": "négatif veut dire derrière",
+        "needed": "Inclinaison nécessaire",
+        "needed_note": "sans élan",
+        "needed_none": "même 60° ne suffisent pas",
+        "needed_speed": "Élan qui suffit ici",
+        "knee": "Genou",
+        "hip": "Hanche",
+        "joint_note": "par jambe, lentement",
+        "sum": "Genou et hanche",
+        "sum_note": "ne change pas avec l’inclinaison",
+        "status": {
+          "back": "Il reste assis : le centre de masse est à {{away}} cm derrière les talons. Sans élan, il faut environ {{lean}}° d’inclinaison.",
+          "back_feet": "Il reste assis : le centre de masse est à {{away}} cm derrière les talons. Ainsi, sans élan, même 60° ne suffisent pas.",
+          "back_swing": "Trop peu d’élan : le centre de masse est à {{away}} cm derrière les talons. Il faudrait {{needed}} m/s, il en a {{speed}}.",
+          "edge": "Juste assez : le centre de masse est au-dessus des talons. Il se lève même lentement.",
+          "up": "Il se lève même lentement : le centre de masse est à {{away}} cm devant les talons, au-dessus des pieds.",
+          "swing": "Il se lève avec de l’élan : le centre de masse est encore à {{away}} cm derrière les talons, mais {{speed}} m/s le portent au-dessus des pieds.",
+          "forward": "C’est trop : le centre de masse dépasse les orteils. Il lui faudrait faire un pas en avant."
+        }
+      },
+      "sweet": {
+        "trick": "Se pencher ne fait pas que porter le centre de masse au-dessus des pieds : cela répartit aussi autrement l’effort. Le dos droit, le genou devrait tenir seul en quittant le siège : 110 N·m par jambe. À 46°, il lui reste 61 N·m, et la hanche en prend 49. Dans ce modèle, la somme reste exactement la même, si loin qu’on se penche.",
+        "caption": "Genou et hanche l’un sur l’autre, pour le personnage du début. À gauche de la ligne en tirets, il ne se lève pas sans élan.",
+        "load": "La raison : ce qui sépare la hanche du genou, c’est la cuisse. Sa longueur horizontale fixe la somme, avec le poids qu’elle porte. Une charge de 10 kg porte donc la somme à 131 N·m, sur le dos comme dans les mains. L’inclinaison nécessaire, elle, dépend beaucoup de la place : 55° avec la charge sur le dos, 19° avec la charge dans les mains.",
+        "answer": "Pourquoi donc se penche-t-on ? Parce que le haut du corps, avec la tête et les bras, a bien plus de la moitié de la masse et se trouve, assis, derrière les pieds. Sans élan, il doit d’abord venir en avant. Trois choses aident dans ce modèle : ramener les pieds, s’asseoir plus haut ou aller plus vite."
+      },
+      "model": {
+        "intro": "Le modèle est une personne de 66 kg et 1,76 m faite de quatre pièces rigides : les pieds, les jambes, les cuisses et le haut du corps avec la tête et les bras. Les longueurs, les masses et les centres de masse viennent d’un modèle publié du lever. Toutes les distances se comptent vers l’avant depuis les talons.",
+        "centre": "Le centre de masse est la moyenne de tous les lieux, pondérée par la masse. Qui se lève lentement ne tient debout que s’il est au-dessus des pieds, entre talons et orteils.",
+        "numbers": "Avec le dos droit, les jambes à 20° et un siège de 40 cm, il est à 15 cm derrière les talons.",
+        "lean": "Quand le dos s’incline, le centre de masse avance comme le sinus de l’inclinaison. La plus petite inclinaison qui suffit est ici de 45,8°.",
+        "feet": "Les pieds ramenés jusqu’à ce que les jambes s’inclinent de 30°, 24° suffisent. Avec les jambes verticales, le centre de masse est à 29 cm derrière les talons, et même à 60° il manque encore 11 cm. Sur un siège de 60 cm, 28° suffisent.",
+        "swing": "Avec de l’élan, le centre de masse peut être encore derrière les talons : il continue d’avancer. Jusqu’où, c’est la règle de Hof et de ses collègues pour une tige posée au sol. Le dos droit, il faudrait 0,57 m/s ; à 30° d’inclinaison, 0,18 m/s.",
+        "measured": "Beaucoup de gens se lèvent ainsi. Une mesure faite à Heidelberg compte avec la surface sur laquelle portent des pieds à plat ; elle est un peu plus petite que la semelle. En quittant le siège, presque tous les jeunes adultes avaient encore le centre de masse derrière elle, typiquement de 4,0 cm, à environ 40 cm/s. Si l’on place les talons du modèle à son bord arrière, l’élan le porte 6,3 cm à l’intérieur. Les chercheurs ont trouvé 5,7 cm avec leur propre méthode.",
+        "hip": "Le corps au repos, la hanche doit tenir le haut du corps qui la dépasse. Plus il se penche, plus il faut tenir. C’est par jambe et sans charge.",
+        "sum": "Le genou tient le reste. Si l’on additionne les deux, l’inclinaison disparaît : restent les cuisses et le poids qu’elles portent. Une charge s’ajoute à la masse du haut du corps.",
+        "searched": "Une étude a calculé plus de cinq millions de façons de se lever et a trouvé que les plus favorables demandaient toujours environ 1,53 N·m par kilogramme et par jambe au total. Ce modèle donne 1,66, soit 8 % de plus.",
+        "to_forearm": "Avec quelle force un muscle doit tirer pour produire un tel moment :",
+        "to_crane": "Autre chose dont le centre de masse doit rester au-dessus du pied :"
+      },
+      "computed": {
+        "closed": "Tout ici découle de formules closes. C’est seulement pour l’image que la page calcule chaque posture de la montée : le dos s’incline de sorte que le centre de masse avance régulièrement.",
+        "stick": "La règle de l’élan vient du pendule inversé : plus le centre de masse est loin derrière les talons, plus il est tiré en arrière. À cette vitesse exacte, il s’arrête au-dessus des talons.",
+        "shares": "Les sources ne s’accordent pas sur le poids de chaque partie du corps. La page prend les parts de Dempster, où le haut du corps a 68 % de la masse. Avec celles de de Leva, ce serait 49° au lieu de 46°.",
+        "left_out": "Hors du modèle : un dos arrondi, des genoux qui avancent quand on se penche, des bras qui se balancent ou poussent, le poids des bras tendus, la force des muscles et l’origine de l’élan. Les moments valent pour un lever lent. Les corps diffèrent ; la page explique un équilibre et n’est pas un conseil de santé."
+      },
+      "symbols": {
+        "x": "place du centre de masse, vers l’avant depuis les talons",
+        "masses": "masses des parties du corps et de la charge",
+        "places": "places de leurs centres de masse",
+        "foot": "longueur des pieds, 0,27 m",
+        "x0": "place du centre de masse, le dos droit",
+        "b": "avancée maximale que le dos peut lui donner",
+        "theta": "inclinaison du dos",
+        "v": "vitesse du centre de masse vers l’avant",
+        "l": "hauteur du centre de masse en quittant le siège",
+        "g": "accélération de la pesanteur",
+        "hip": "moment à la hanche, par jambe",
+        "trunk": "masse du haut du corps",
+        "h": "distance de la hanche au centre de masse du haut du corps",
+        "knee": "moment au genou, par jambe",
+        "thighs": "masse des deux cuisses",
+        "k": "distance du genou au centre de masse des cuisses",
+        "thigh": "longueur de la cuisse",
+        "tau": "angle des cuisses avec l’horizontale",
+        "acceleration": "accélération du centre de masse",
+        "vmin": "vitesse qui suffit tout juste"
+      }
+    },
+    "checks": {
+      "cases": {
+        "standup": {
+          "joints": {
+            "title": "Genou et hanche ensemble : 1,53 N·m/kg",
+            "setting": "Dos droit, jambes à 29°, siège de 40 cm.",
+            "reads": "La somme des moments par jambe, divisée par la masse du corps.",
+            "why": "Compare avec une étude qui a calculé des millions de façons de se lever. Elle a pris un autre corps et cherché les mouvements les plus favorables ; il reste donc 8 % d’écart."
+          },
+          "young": {
+            "title": "Jeunes adultes : 5,7 cm dans la surface d’appui",
+            "setting": "Le centre de masse est à 4,0 cm derrière les talons et avance à 39,9 cm/s.",
+            "reads": "Jusqu’où l’élan le porte devant les talons.",
+            "why": "Vérifie la règle de l’élan sur des personnes mesurées. L’étude mesure depuis le bord arrière de la surface sur laquelle portent des pieds à plat, un peu devant le talon ; la page place les talons à ce bord. L’étude calcule en outre par une autre méthode, et ses personnes varient de 1,4 cm."
+          },
+          "standing": {
+            "title": "Debout : 10 cm au-dessus de la hanche",
+            "setting": "Le personnage est debout, droit.",
+            "reads": "La hauteur du centre de masse au-dessus de l’articulation de la hanche.",
+            "why": "Vérifie si masses et longueurs donnent un corps crédible. La source mesure depuis le trochanter, un point de l’os proche de l’articulation."
+          },
+          "enough": {
+            "title": "Juste assez : 45,8°",
+            "setting": "Jambes à 20°, siège de 40 cm, sans élan.",
+            "reads": "La plus petite inclinaison qui amène le centre de masse au-dessus des talons.",
+            "why": "Vérifie à la main la réponse de la page.",
+            "step": "Le dos droit, le centre de masse est à 0,150 m derrière les talons. Le haut du corps, 44,75 kg sur 66, l’avance de 0,2095 m au plus."
+          },
+          "swing": {
+            "title": "À 30°, 0,18 m/s suffisent",
+            "setting": "Dos à 30°, jambes à 20°, siège de 40 cm.",
+            "reads": "La vitesse minimale qu’il faut au centre de masse.",
+            "why": "Vérifie la règle de l’élan dans l’autre sens.",
+            "step": "Le centre de masse est à 4,5 cm derrière les talons et à 0,655 m de haut. Le chemin divisé par √(l/g) donne la vitesse."
+          },
+          "anywhere": {
+            "title": "10 kg, n’importe où : 131 N·m",
+            "setting": "Dos à 20°, 10 kg dans les mains.",
+            "reads": "Genou et hanche ensemble, par jambe.",
+            "why": "Vérifie que ni l’inclinaison ni la place de la charge n’entrent dans la somme.",
+            "step": "La moitié du poids des cuisses fois 0,246 m plus la moitié du poids du haut du corps et de la charge fois 0,431 m, le tout fois le cosinus de la pente."
+          }
+        }
+      },
+      "symbols": {
+        "standup_hip": "moment à la hanche, par jambe",
+        "standup_knee": "moment au genou, par jambe",
+        "standup_mass": "masse du corps",
+        "standup_x": "place du centre de masse, vers l’avant depuis les talons",
+        "standup_reach": "jusqu’où l’élan le porte",
+        "standup_speed": "vitesse du centre de masse",
+        "standup_height": "hauteur du centre de masse",
+        "standup_g": "accélération de la pesanteur",
+        "standup_hip_height": "hauteur de l’articulation de la hanche",
+        "standup_lean": "inclinaison du dos",
+        "standup_upright": "place du centre de masse, le dos droit",
+        "standup_turn": "plus grande avancée en se penchant",
+        "standup_tau": "angle des cuisses avec l’horizontale",
+        "standup_thighs": "masse des deux cuisses",
+        "standup_thigh_centre": "distance du genou à leur centre de masse",
+        "standup_trunk": "masse du haut du corps",
+        "standup_load": "masse de la charge",
+        "standup_thigh": "longueur de la cuisse"
+      }
+    }
+  }
+}

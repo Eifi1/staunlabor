@@ -10,6 +10,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
 import { DamComputed, DamModel, DamTrick } from "./dam-sections";
 import { DamView, NeedChart, tonnes } from "./dam-views";
+import { CHECKS } from "./checks/dam";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { PreviewPending, type PreviewProps } from "./preview-mode";
@@ -98,6 +99,7 @@ export function DamPage() {
   return (
     <ExhibitFrame
       exhibit="dam"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.dam.at.wall")}</p>

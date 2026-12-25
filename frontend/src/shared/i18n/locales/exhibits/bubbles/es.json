@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "bubbles": {
+      "at": {
+        "column": "Una alta columna de vidrio está llena de aceite de silicona transparente y muy espeso. Abajo, en el fondo, una boquilla deja subir burbujas de aire por el aceite.",
+        "slow": "Las burbujas suben tan despacio que se las puede seguir con la vista, y se mantienen casi redondas.",
+        "second": "Envíe una segunda burbuja detrás de la primera. Si la segunda es mayor, alcanza a la primera y las dos se convierten en una sola burbuja. ¿Por qué la mayor es más rápida?"
+      },
+      "view_scene": "La columna de aceite con las dos burbujas y, al lado, su altura en el tiempo",
+      "view_trick": "A qué velocidad sube una burbuja, según su diámetro",
+      "play": {
+        "title": "Hacer subir dos burbujas",
+        "hint": "Ajuste el aceite y las dos burbujas; las burbujas suben solas. «Del mismo tamaño» hace la segunda burbuja tan grande como la primera, «Segunda el doble» el doble de grande. El ritmo hace correr el tiempo más deprisa.",
+        "equal": "Del mismo tamaño",
+        "double": "Segunda el doble",
+        "surface": "Superficie de las burbujas",
+        "surface_clean": "Limpia",
+        "surface_rigid": "Rígida",
+        "viscosity": "Espesor del aceite",
+        "viscosity_hint": "La viscosidad cinemática del aceite de silicona; 1 mm²/s es 1 cSt, la unidad de la etiqueta. Un aceite diez veces más espeso, burbujas diez veces más lentas. Las marcas: 1000 mm²/s como en esta página y 10 000 mm²/s.",
+        "first": "Primera burbuja, diámetro",
+        "first_hint": "El tamaño de la burbuja que sube primero. La marca: 4 mm como en esta página.",
+        "second": "Segunda burbuja, diámetro",
+        "second_hint": "El tamaño de la burbuja que sube detrás. Las marcas: 4 mm, tan grande como la primera, y 6 mm como en esta página.",
+        "delay": "Segunda burbuja tras",
+        "delay_hint": "Cuántos segundos después de la primera sale la segunda burbuja de la boquilla. La marca: 10 s como en esta página.",
+        "caption": "A la izquierda la columna, 1 m de la boquilla a la superficie, con las alturas en cm; las burbujas están dibujadas {{times}} veces más grandes. La segunda espera en la boquilla, a trazos, hasta que sale. A la derecha la altura de cada burbuja en el tiempo; desde el punto, las dos siguen subiendo como una sola burbuja.",
+        "first_tile": "Primera burbuja",
+        "second_tile": "Segunda burbuja",
+        "ratio": "Segunda más rápida",
+        "catch_tile": "Alcanzada tras",
+        "height_tile": "Alcanzada a",
+        "never": "no en la columna",
+        "re": "Número de Reynolds de la mayor",
+        "flat": "Más ancha que alta",
+        "slower": "Más lenta con inercia",
+        "clean_only": "solo para burbujas limpias",
+        "tau": "Tiempo de arranque τ",
+        "status": {
+          "caught": "La segunda burbuja sube {{ratio}} veces más rápido y alcanza a la primera tras {{t}} s, {{h}} cm por encima de la boquilla. Juntas siguen subiendo como una burbuja de {{d}} mm a {{v}} mm/s.",
+          "at_once": "La segunda burbuja toca a la primera ya en la boquilla: las dos se convierten enseguida en una burbuja de {{d}} mm, que sube a {{v}} mm/s.",
+          "too_late": "La segunda burbuja sube {{ratio}} veces más rápido, pero la primera llega a la superficie antes de ser alcanzada: entonces aún están a {{gap}} cm.",
+          "equal": "Las burbujas del mismo tamaño suben igual de rápido, ambas a {{v}} mm/s: la distancia entre ellas sigue siendo {{gap}} cm hasta que la primera llega arriba.",
+          "behind": "La segunda burbuja es menor y sube solo {{ratio}} veces más rápido: se queda atrás, y cuando la primera llega arriba están a {{gap}} cm."
+        }
+      },
+      "chart": {
+        "axis_t": "tiempo ({{unit}})",
+        "axis_h": "altura (cm)",
+        "caught": "alcanzada"
+      },
+      "trick": {
+        "caption": "A qué velocidad sube una burbuja en el aceite de esta página, según su diámetro: limpia (continua) y con superficie rígida (a trazos). Las dos son parábolas: el doble de diámetro, cuatro veces la velocidad. Los puntos son las dos burbujas.",
+        "axis_d": "diámetro (mm)",
+        "axis_v": "mm/s",
+        "rigid": "rígida",
+        "clean": "limpia",
+        "dot": "{{n}}: {{v}} mm/s"
+      },
+      "model": {
+        "intro": "Una burbuja sube porque el aceite que desplaza pesa más que el aire que contiene. El aceite la frena tanto más cuanto más rápido sube. Al cabo de un instante, empuje y rozamiento se equilibran y la burbuja sube de forma uniforme.",
+        "balance": "Empuje igual a rozamiento: el empuje crece con el volumen de la burbuja, con R³; el rozamiento en el aceite espeso solo con su radio R y su velocidad u. Para una esfera de superficie rígida k = 6 (Stokes), para una burbuja limpia k = 4.",
+        "hadamard": "Hadamard y Rybczynski (1911): así de rápido sube una esfera de gas o de líquido dentro de otro líquido. Como la viscosidad del aire es más de cincuenta mil veces menor que la del aceite, queda prácticamente g·R²/(3ν): la velocidad crece con el cuadrado del tamaño.",
+        "hadamard_numbers": "En el aceite de esta página, 1000 mm²/s y 970 kg/m³, una burbuja de 4 mm sube a 13,1 mm/s y una de 6 mm a 29,4 mm/s: 1,5 veces más grande, 2,25 veces más rápida. El aire de la burbuja, 1,18 kg/m³, solo resta un 0,12 % al empuje.",
+        "surface": "¿Qué superficie? Por la piel de una burbuja limpia el aceite se desliza, el aire de dentro circula con él y el rozamiento es menor. En el agua, simples restos de jabón o de suciedad se acumulan en las burbujas pequeñas y vuelven rígida su piel; entonces suben como esferas sólidas. El aceite de silicona es apolar: Takemura, Magnaudet y Dimitrakopoulos (2009) no hallaron rastro de contaminación en sus ensayos con aceite de silicona, y el rozamiento correspondía a burbujas limpias. Por eso las burbujas de esta página son limpias.",
+        "stokes": "Stokes (1851): una esfera de superficie rígida sube solo a dos tercios de esta velocidad.",
+        "stokes_numbers": "Con superficie rígida, la burbuja de 4 mm subiría a 8,7 mm/s en lugar de 13,1 mm/s.",
+        "catch_intro": "Las dos burbujas salen de la misma boquilla, la segunda Δt más tarde, y cada una sube a su propia velocidad. La segunda toca a la primera cuando la distancia entre sus centros se ha reducido a la suma de los radios; entonces se convierten en una burbuja con el volumen de ambas.",
+        "catch": "Las alturas son rectas en el tiempo; donde la segunda se acerca a la primera hasta los radios, la ha alcanzado. La nueva burbuja tiene el volumen de ambas, de ahí d³ = d₁³ + d₂³.",
+        "catch_numbers": "En esta página la primera burbuja está a 130,6 mm de altura cuando sale la segunda; entre sus superficies hay 125,6 mm. La segunda gana 16,3 mm/s y toca a la primera 7,7 s después, 17,7 s tras la salida de la primera, a 22,7 cm por encima de la boquilla. La nueva burbuja de 6,5 mm sigue subiendo a 34,9 mm/s y llega arriba a los 39,8 s; la primera sola habría tardado 76,6 s.",
+        "equal": "Las burbujas del mismo tamaño son igual de rápidas y nunca se alcanzan. En flujo reptante esto vale incluso teniendo en cuenta que cada burbuja arrastra aceite que se lleva a la otra: dos esferas iguales mantienen su distancia (Stimson y Jeffery, 1926). Es, pues, el tamaño lo que hace que la segunda burbuja alcance a la primera. Con algo de inercia ya no es del todo así: Steinberger, Pruppacher y Neiburger (1968) dejaron caer dos esferas iguales una detrás de otra, con números de Reynolds de 0,06 a 0,22, y la de atrás caía más rápido. La burbuja de 6 mm de esta página, con 0,18, está en ese intervalo: así, incluso burbujas iguales pueden juntarse lentamente en la columna. Esta página lo deja fuera.",
+        "inertia_intro": "Sin inercia alguna, una burbuja que sube sigue siendo una esfera, sea cual sea su tamaño (Taylor y Acrivos, 1964). Con algo de inercia, con un número de Reynolds y un número de Weber por debajo de 1, se aplana un poco y se vuelve algo más lenta.",
+        "inertia": "El número de Reynolds compara la inercia con el rozamiento, el número de Weber la inercia con la tensión superficial. Según Taylor y Acrivos, la burbuja es χ veces más ancha que alta, y su coeficiente de arrastre C_D crece en Re/8 + We/12.",
+        "inertia_numbers": "Para la burbuja de 6 mm de esta página, Re = 0,18 y, con la tensión superficial del aceite de 21 mN/m, We = 0,24: es un 3,7 % más ancha que alta y sube un 3,8 % más despacio, a 28,3 mm/s en lugar de 29,4 mm/s. Con los controles de esta página, Re queda por debajo de 0,2; hasta Re = 1, Stokes acierta con un 10 %. La página hace subir las burbujas a la velocidad sin inercia; estas cifras muestran lo bien que encaja."
+      },
+      "computed": {
+        "system": "Cada burbuja sigue una ecuación diferencial de primer orden: su velocidad u se acerca a la velocidad final u∞ tanto más deprisa cuanto más lejos está todavía de ella. Lo que se acelera es sobre todo el aceite que rodea la burbuja, tanto aceite como cabe en la mitad del volumen de la burbuja (la masa añadida, Legendre y Zenit).",
+        "relax": "La ecuación es lineal y su solución una exponencial: tras el tiempo τ la burbuja tiene el 63 % de su velocidad final, tras 3τ el 95 %. Para una burbuja limpia τ = d²/(24ν), si se deja fuera la masa del aire.",
+        "relax_numbers": "Para la burbuja de 4 mm en el aceite de esta página τ = 0,67 ms, para la de 6 mm 1,5 ms: a los 2,0 ms la menor tiene el 95 % de su velocidad. Por eso la página hace salir cada burbuja enseguida a su velocidad final.",
+        "solved": "Así, la altura de cada burbuja es una recta, z = u·(t − t₀), y el instante en que la segunda toca a la primera es la solución de una ecuación lineal: fórmulas cerradas, sin pasos de tiempo. El navegador calcula las mismas líneas que el servidor.",
+        "left_out": "Se deja fuera: el tirón que cada burbuja ejerce sobre la otra a través del aceite que arrastra (en flujo reptante solo decae con la distancia y no cambia nada para burbujas del mismo tamaño); el empuje en la estela con algo de inercia (Steinberger y colegas); la película de aceite entre dos burbujas que se tocan, que tarda un rato en escurrirse antes de que se fundan; la pared de la columna, que frena una burbuja cercana; que las burbujas crecen un poco al subir, con menos aceite encima; la temperatura del aceite (las viscosidades del fabricante valen a 25 °C); el arranque y la fuerza de historia."
+      },
+      "sweet": {
+        "trick": "El empuje de una burbuja crece con su volumen, es decir, con el cubo de su diámetro. El rozamiento en el aceite espeso crece solo con el propio diámetro. Por eso una burbuja mayor sube más rápido, con el cuadrado de su diámetro: el doble de grande, cuatro veces más rápida. Si la columna es lo bastante alta, la mayor siempre alcanza a la menor.",
+        "numbers": "En esta página la segunda burbuja es 1,5 veces más grande que la primera, 6 mm en lugar de 4, y sube 2,25 veces más rápido. Las burbujas del mismo tamaño son igual de rápidas y mantienen su distancia. En un aceite diez veces más espeso todo sube diez veces más despacio y la proporción se mantiene; una burbuja de 1 mm tarda 34 horas en recorrer el metro en un aceite de 100 000 mm²/s."
+      },
+      "symbols": {
+        "rho": "densidad del aceite",
+        "rhob": "densidad del aire de la burbuja",
+        "g": "aceleración de la gravedad",
+        "R": "radio de la burbuja",
+        "k": "factor de rozamiento: 4 para una burbuja limpia, 6 para una esfera rígida",
+        "mu": "viscosidad del aceite",
+        "u": "velocidad de la burbuja",
+        "mub": "viscosidad del aire",
+        "nu": "viscosidad cinemática del aceite",
+        "us": "velocidad de una esfera de superficie rígida",
+        "z": "altura de los centros sobre la boquilla",
+        "u12": "velocidades de las dos burbujas",
+        "t": "tiempo desde la salida de la primera burbuja",
+        "dt": "cuánto más tarde sale la segunda burbuja",
+        "d12": "diámetros de las dos burbujas",
+        "tc": "instante en que la segunda toca a la primera",
+        "d": "diámetro de la burbuja unida",
+        "Re": "número de Reynolds",
+        "We": "número de Weber",
+        "sigma": "tensión superficial del aceite",
+        "chi": "anchura entre altura de la burbuja",
+        "CD": "coeficiente de arrastre",
+        "uinf": "velocidad final",
+        "tau": "tiempo de arranque",
+        "V": "volumen de la burbuja",
+        "trel": "tiempo desde que se soltó la burbuja"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bubbles": {
+          "hadamard": {
+            "title": "Hadamard–Rybczynski, 4 mm: 13,06 mm/s",
+            "setting": "La primera burbuja de la página, 4 mm, limpia, en el aceite de silicona KF-96-1,000cs: 1000 mm²/s y 970 kg/m³ a 25 °C.",
+            "reads": "Wikipedia: la ecuación de Hadamard-Rybczynski da la velocidad terminal de una burbuja esférica que se mueve despacio por un fluido, W_b = (2/3)·R²g(ρ_b − ρ₀)/μ₀·(μ₀ + μ_b)/(2μ₀ + 3μ_b); se desprecian la tensión superficial y la inercia. Takemura y colegas no hallaron contaminación en el aceite de silicona KF-96; el rozamiento correspondía a burbujas limpias. El aire: ρ = pM/(RT) y μ = 2,791·10⁻⁷·T^0,7355.",
+            "why": "Comprueba la velocidad a la que la página hace subir la primera burbuja con la ecuación de la fuente, con las cifras del fabricante y el aire a 25 °C. A mano: (2/3) · (2 mm)² · 9,80665 m/s² · (970 − 1,18) kg/m³ / 0,97 Pa·s · (0,97 + 1,84·10⁻⁵)/(1,94 + 5,5·10⁻⁵) = 13,06 mm/s."
+          },
+          "stokes": {
+            "title": "Superficie rígida, 4 mm: 8,71 mm/s",
+            "setting": "La misma burbuja con superficie rígida, como una burbuja contaminada.",
+            "reads": "Wikipedia: una partícula en un fluido viscoso sobre la que solo actúan su peso, el empuje y el rozamiento alcanza la velocidad terminal v = (2/9)·(ρ_p − ρ_f)/μ·g·R²; si ρ_p < ρ_f, hacia arriba. Legendre y Zenit: para burbujas contaminadas vale la curva de la esfera sólida.",
+            "why": "Comprueba la superficie rígida con la ley de Stokes: (2/9) · (970 − 1,18) kg/m³ / 0,97 Pa·s · 9,80665 m/s² · (2 mm)² = 8,71 mm/s, dos tercios de la burbuja limpia."
+          },
+          "relaxation": {
+            "title": "Tiempo de arranque, 4 mm: 0,667 ms",
+            "setting": "La primera burbuja de la página, 4 mm, limpia, soltada desde el reposo.",
+            "reads": "Legendre y Zenit: con la masa añadida C_M = 1/2 la burbuja sigue du/dt + u/τ = −2g con τ = d²/(24νK(Re)), K = 1 con números de Reynolds pequeños; u = u∞(1 − exp(−t/τ)), el 95 % tras unos 3τ. Se desprecia la masa propia de la burbuja.",
+            "why": "Comprueba el tiempo de arranque de la página con la fórmula de la fuente: (4 mm)² / (24 · 1000 mm²/s) = 0,667 ms. La página suma la masa del aire a la masa añadida del aceite; eso da un 0,24 % más, se permite un 0,5 %."
+          },
+          "acrivos": {
+            "title": "Con inercia, 6 mm: 28,26 mm/s",
+            "setting": "La segunda burbuja de la página, 6 mm, limpia, en el aceite de la página.",
+            "reads": "Legendre y Zenit: para Re ≪ 1, Taylor y Acrivos (1964) dan χ = 1 + (5/32)·We y C_D = (16/Re)·[1 + Re/8 + We/12], con Re = ρdu/μ y We = du²ρ/σ; sin inercia C_D = 16/Re, el rozamiento 4πμRu. La tensión superficial del KF-96 está entre 20 y 21 mN/m.",
+            "why": "Comprueba la velocidad con inercia que muestra la página con el arrastre de Taylor y Acrivos, resuelto a mano por bisección: 28,26 mm/s en lugar de 29,38 mm/s sin inercia, con Re = 0,17 y We = 0,22. La página incluye la viscosidad del aire; eso supone 1·10⁻⁵, se permite 10⁻⁴."
+          },
+          "catch": {
+            "title": "Alcanzada tras 17,69 s",
+            "setting": "Las dos burbujas de la página: 4 mm y luego 6 mm, 10 s después.",
+            "reads": "Wikipedia: la fuerza neta crece como R³ y el arrastre de Stokes como R, así que la velocidad terminal crece como R² y varía mucho con el tamaño. La velocidad de cada burbuja según Hadamard y Rybczynski.",
+            "why": "Comprueba el instante en que la página une las burbujas: la primera está a 130,6 mm de altura cuando sale la segunda, con 125,6 mm entre sus superficies; la segunda gana 16,32 mm/s, tarda 7,69 s y toca a la primera 17,69 s después de su salida.",
+            "step": "Ninguna fuente da el alcance. Cada burbuja sube a su velocidad desde la boquilla, la segunda Δt más tarde: z₁ = u₁t, z₂ = u₂(t − Δt). Se tocan cuando z₁ − z₂ es la suma de los radios, (d₁ + d₂)/2."
+          },
+          "equal": {
+            "title": "Burbujas del mismo tamaño: a 126,6 mm",
+            "setting": "Dos burbujas de 4 mm, con 10 s de diferencia.",
+            "reads": "Datt y Elfring sobre Stimson y Jeffery (1926): dos esferas del mismo tamaño que sedimentan una detrás de otra en un fluido newtoniano van a la misma velocidad y mantienen su distancia inicial. Steinberger, Pruppacher y Neiburger (1968): con números de Reynolds de 0,060 a 0,216, la superior de dos esferas iguales caía más rápido que la inferior, al contrario que en la teoría de Stimson y Jeffery.",
+            "why": "Comprueba que la página no junta burbujas del mismo tamaño: 130,6 mm entre sus centros y 126,6 mm entre sus superficies cuando sale la segunda, y lo mismo cuando la primera llega arriba. La página deja fuera el tirón entre las burbujas; según la fuente, en flujo reptante no cambia nada la distancia."
+          }
+        }
+      },
+      "symbols": {
+        "bubbles_W": "velocidad terminal de la burbuja",
+        "bubbles_R": "radio de la burbuja",
+        "bubbles_rho": "densidad del aceite y del aire",
+        "bubbles_mu": "viscosidad del aceite y del aire",
+        "bubbles_muo": "viscosidad del aceite",
+        "bubbles_air": "presión del aire, masa molar del aire, constante de los gases, temperatura",
+        "bubbles_v": "velocidad terminal, hacia arriba",
+        "bubbles_rhopf": "densidad de la partícula (el aire) y del fluido (el aceite)",
+        "bubbles_tau": "tiempo de arranque",
+        "bubbles_d": "diámetro de la burbuja",
+        "bubbles_nu": "viscosidad cinemática del aceite",
+        "bubbles_ub": "velocidad de la burbuja y su velocidad final",
+        "bubbles_u": "velocidad de la burbuja",
+        "bubbles_t": "tiempo desde que se soltó",
+        "bubbles_CD": "coeficiente de arrastre",
+        "bubbles_Re": "número de Reynolds",
+        "bubbles_We": "número de Weber",
+        "bubbles_Rd": "radio y diámetro de la burbuja",
+        "bubbles_sigma": "tensión superficial del aceite",
+        "bubbles_tc": "instante del contacto, desde la salida de la primera burbuja",
+        "bubbles_u12": "velocidades de las dos burbujas",
+        "bubbles_dt": "cuánto más tarde sale la segunda burbuja",
+        "bubbles_d12": "diámetros de las dos burbujas",
+        "bubbles_z": "altura de los centros sobre la boquilla"
+      }
+    }
+  }
+}

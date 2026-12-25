@@ -1,0 +1,190 @@
+{
+  "experiments": {
+    "spindryer": {
+      "at": {
+        "machine": "A washing machine is spinning. Nearly all the wash lies evenly round the wall of the drum. Only one wet towel sticks to one side, with nothing opposite to balance it. In every turn it pulls the drum in every direction.",
+        "play": "Set how heavy the towel is, how fast the drum turns, and whether it is bolted to the cabinet or hangs on springs. When does the machine stay put, and when does it set off?"
+      },
+      "view_scene": "The washing machine from the front on its floor: the drum with the wet towel, dashed where it stood at first",
+      "view_chart": "The force on the cabinet over the spin speed, bolted and on springs, with the limit the feet hold",
+      "view_trick": "Three drums, slow, in their own rhythm and fast: where the drum is and where the common centre of mass",
+      "scene": {
+        "rpm": "{{rpm}} rpm",
+        "place": "in its place",
+        "left": "{{cm}} cm to the left",
+        "right": "{{cm}} cm to the right"
+      },
+      "chart": {
+        "up": "force on the cabinet in N",
+        "along": "turns a minute",
+        "bolted": "bolted",
+        "springs": "on springs",
+        "hold": "the feet hold {{n}} N",
+        "caption": "What reaches the cabinet while the drum turns evenly. Above the dashed line the feet slip. The dot is the machine now."
+      },
+      "trick": {
+        "rpm": "{{rpm}} rpm",
+        "centre": "centre: {{mm}} mm",
+        "caption": "The towel is always on the right, the drum turns anticlockwise. Cross: the axis at rest. Coloured dot: the common centre of mass; below, the radius of its circle. The distances are greatly enlarged."
+      },
+      "play": {
+        "title": "Spin",
+        "hint": "Let the drum run up to speed, once on springs and once bolted. In slow motion you can see the towel pulling the drum about.",
+        "caption": "Dashed: where it stood at first. The drum’s swing is drawn four times as large as it is, at most to the edge. When it turns fast, the towel blurs into a ring.",
+        "mount": "How is the drum mounted?",
+        "mounts": {
+          "springs": "on springs",
+          "bolted": "bolted"
+        },
+        "rpm": "Spin speed",
+        "rpm_unit": "rpm",
+        "rpm_hint": "How fast the drum turns once the motor has run it up, 100 rpm more each second. The mark: the drum’s own rhythm on its springs.",
+        "lump": "Towel on one side",
+        "lump_hint": "The wet wash with nothing opposite to balance it. The mark: 0.5 kg, as in a study of washing machines.",
+        "friction": "Grip of the feet",
+        "friction_hint": "How much of the weight the feet can hold sideways: at 0.3, three tenths. The mark is assumed.",
+        "damping": "Damping",
+        "damping_hint": "How strongly the dampers brake the drum. At 1 it no longer swings to and fro after a knock. Compare the marks 0.1 and 0.7.",
+        "stiffness": "Stiffness of the springs",
+        "stiffness_hint": "All the springs together: the force it takes to shift the drum. Softer springs make its own rhythm slower.",
+        "figures": "At an even {{rpm}} rpm",
+        "pull_tile": "Pull of the towel",
+        "kg_tile": "As much as the weight of",
+        "force_tile": "Force on the cabinet",
+        "hold_tile": "The feet hold",
+        "slips_tile": "First slips at",
+        "never": "never slips up to 1600 rpm",
+        "swing_tile": "Swing of the drum",
+        "own_tile": "The drum’s own rhythm",
+        "no_springs": "none without springs",
+        "dry_tile": "Push on the water, times its weight",
+        "moisture_tile": "Water left in the wash",
+        "not_listed": "The source lists 1000 to 1600 rpm",
+        "status": {
+          "still": "The machine is at rest. Start it.",
+          "even": "Nothing lies to one side: the drum runs smoothly.",
+          "faster": "The drum is speeding up. The machine stands.",
+          "slower": "The drum is slowing down. The machine stands.",
+          "own": "The drum turns close to its own rhythm and swings wider than at a fast spin. The machine stands.",
+          "walks": "The feet slip: at times the towel pushes harder than they hold.",
+          "jumps": "The towel pulls harder than the machine weighs. A real one would jump now; in the model it only slides.",
+          "stands": "The machine stands: {{force}} N reach the cabinet, the feet hold {{hold}} N.",
+          "wall": "The machine has walked {{wall}} cm and stands at the wall."
+        }
+      },
+      "model": {
+        "intro": "In the model the machine has two parts: the cabinet, 26.8 kg, and the drum with its tub, wash and weights, 40 kg together. A towel of 0.5 kg sticks to the wall 25 cm from the axis; the rest of the wash lies evenly.",
+        "pull": "To keep the towel on its circle, the drum must pull it inwards all the time. The towel pulls the drum outwards just as hard. Twice as fast means four times as strong.",
+        "pull_numbers": "At 1400 rpm this is 2687 N, as much as the weight of 274 kg. The whole machine weighs 66.8 kg.",
+        "slip": "The force on the cabinet turns round too. It pushes the machine sideways, and when it points up it also lifts it, so the feet grip less. At the worst moment of a turn the feet just hold as long as this inequality is true.",
+        "slip_numbers": "With a friction of 0.3 the feet hold 188 N. If the drum is bolted, the limit is passed from 371 rpm on. Early machines had no suspension. According to Wikipedia they spun at 300 rpm and still often shook. Our towel pulls with 123 N at 300 rpm.",
+        "way": "Which way the machine goes depends on which way the drum turns. With the drum bolted, in the model it goes where a wheel turning that way would roll, 2.8 cm a second at 600 rpm. On springs it can be the reverse: with 2 kg on one side it goes the wheel’s way at 140 rpm and the other way at 160.",
+        "springs": "Today the drum hangs on springs, and dampers brake its motion. So it may give way, and moves on a small circle itself. Only what springs and dampers hand on reaches the cabinet.",
+        "swing": "This is how far the drum swings. What counts is how close the spin speed is to the drum’s own rhythm. When both agree, r is 1 and the swing is large. When it turns much faster, only the first fraction is left, and that no longer depends on the speed.",
+        "swing_numbers": "Springs of 10 kN/m and 40 kg give a rhythm of 151 swings a minute. At an even 151 rpm the drum swings 15.6 mm, at 1400 rpm only 3.2 mm. So the machine passes this spot quickly; in the model it then swings 13 mm at most. Such critical speeds are also found here:",
+        "share": "This much of the towel’s pull reaches the cabinet. When the drum turns much faster than its own rhythm, it is only a small part.",
+        "share_numbers": "The dampers help and harm at once. With a damping of 0.1, 159 N arrive at 151 rpm and 67 N at 1400 rpm. With 0.7 it is only 38 N at 151 rpm, but 407 N at 1400 rpm, and the machine slips from 641 rpm on. A weight that swings along calms things in another way:",
+        "centre": "Drum and towel have a common centre of mass. Only the force of the springs and dampers leads it round its circle. So if little force reaches the cabinet, its circle is small too.",
+        "concrete": "According to Wikipedia many front loaders carry a concrete block of 25 kg. It makes the drum harder to move. Without it there would be 15 kg here instead of 40, and at 1400 rpm the drum would swing 8.6 mm instead of 3.2 mm.",
+        "dry": "This is why one spins at all: the water pushes outwards, out through the holes in the drum, this many times harder than with its own weight.",
+        "dry_numbers": "At 1400 rpm it is 548 times. According to Wikipedia 60 % water is left in the wash at 1000 rpm, about 50 % at 1400 and 45 % at 1600, reckoned on the weight of the dry wash. In between this page draws straight lines.",
+        "sorting": "The machine also helps itself. From 60 rpm on the wash stays on the wall all the way round. According to Wikipedia some machines turn first at 100 and then at 75 rpm before spinning, and read from the motor how unevenly the wash lies. Then they loosen it and try again. If the unbalance is too large, they spin more slowly or give up."
+      },
+      "computed": {
+        "system": "The machine is computed step by step, 2000 steps for each second. x and y say where the drum is in the cabinet, V how fast the cabinet slides.",
+        "equations": "The first two lines: the towel drives the drum, the springs pull it back, the dampers brake it. The third: the same springs and dampers push the cabinet, and the feet hold against them. The fourth: the feet cannot give more friction than this. While the speed rises, a small term is added to the first two lines.",
+        "solved": "The drum’s swing is computed by the Runge-Kutta method. Friction is taken off in every step; it can stop the cabinet but not push it the other way. The motor adds 100 rpm each second. The curves and the figures beside the picture hold for an even speed and a machine that stands; they come straight from the formulas.",
+        "left_out": "The damping of 0.1, the friction of 0.3 and the pace of the motor are assumed. Here the cabinet can only slide sideways. A real machine also turns on its feet, and a lower speed is enough for that; so it can set off earlier. Where the towel pulls harder than the machine weighs, a real machine would jump, here with a bolted drum from 692 rpm on. The model keeps it on the floor. The drum never strikes the cabinet, the towel keeps its weight, and real dampers mostly rub."
+      },
+      "sweet": {
+        "trick": "Drum and towel together do not have their centre of mass on the axis but a little beside it, on the towel’s side. If the axis is fixed, the cabinet must keep dragging this centre round in a circle. If the drum hangs softly, the axis may give way. When it turns fast, the centre of mass almost stands still, and the drum circles round it.",
+        "numbers": "At 1400 rpm the centre of mass runs on a circle of 3.1 mm radius with a bolted drum, and of only 0.08 mm on springs. Instead of 2687 N, 67 N reach the cabinet, and the feet hold 188 N. But on the way there is one spot where the springs do harm: at 151 rpm it is 159 N instead of 31 N. With more wash on one side that is not enough: with 2 kg the machine in the model slips on springs too as it speeds up, and ends a good 4 cm from its place.",
+        "resonance": "What happens when the rhythm fits exactly is also shown by:"
+      },
+      "symbols": {
+        "F": "pull of the towel on the drum",
+        "mu": "mass of the towel",
+        "R": "radius of the drum",
+        "omega": "rate of turning: 1400 rpm are 147 rad/s",
+        "FT": "force that reaches the cabinet",
+        "friction": "friction of the feet on the floor",
+        "W": "weight of the whole machine",
+        "M": "mass of the cabinet",
+        "m": "mass of the drum with its tub, wash and weights",
+        "g": "acceleration of free fall",
+        "X": "swing of the drum",
+        "r": "spin speed divided by the own rhythm",
+        "omega_n": "the drum’s own rhythm on its springs",
+        "k": "stiffness of all the springs together",
+        "zeta": "damping; from 1 on the drum no longer swings to and fro",
+        "s": "radius of the circle the common centre of mass runs on",
+        "z": "push on the water, in multiples of its weight",
+        "xy": "place of the drum in the cabinet, to the right and up",
+        "V": "speed of the cabinet on the floor",
+        "theta": "angle at which the towel is just now",
+        "c": "strength of the dampers",
+        "Rf": "friction with which the feet hold against it"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spindryer": {
+          "pull": {
+            "title": "The towel’s pull at 1400 rpm",
+            "setting": "0.5 kg of towel, drum bolted, friction 0.3, 1400 rpm.",
+            "reads": "Wikipedia: force is the unbalance times the square of the rate of turning, the unbalance is mass times distance from the axis.",
+            "why": "Checks the force it is all about: 2687 N. With the drum bolted all of it reaches the cabinet."
+          },
+          "dry": {
+            "title": "715 times as heavy",
+            "setting": "0.5 kg of towel, on springs of 10 kN/m, damping 0.1, friction 0.3, 1600 rpm.",
+            "reads": "Wikipedia (de): in a drum of 50 cm the water is pressed out of the wash at 1600 rpm with 715 times its weight.",
+            "why": "Checks the push on the water: 715.7. The source rounds to 715; 0.2 % is allowed."
+          },
+          "own": {
+            "title": "Its own rhythm: 151 a minute",
+            "setting": "0.5 kg of towel, on springs of 10 kN/m, damping 0.1, friction 0.3, 151 rpm.",
+            "reads": "Nguyen, Nguyen and Choi (2014) reckon with 10 kN/m and 40 kg. They write that washing machines meet their first resonance at around 100 to 200 rpm.",
+            "why": "Checks where the drum’s swing builds up: at 151 rpm, in the middle of the range named."
+          },
+          "swing": {
+            "title": "How far the drum swings at 300 rpm",
+            "setting": "0.5 kg of towel, on springs of 10 kN/m, damping 0.1, friction 0.3, 300 rpm.",
+            "reads": "The same paper, equation 13: the swing from mass, distance, own rhythm and damping.",
+            "why": "Checks the run computed step by step: after 20 seconds at an even 300 rpm the drum swings 4.15 mm, as the formula says."
+          },
+          "share": {
+            "title": "Strong dampers hand on much force",
+            "setting": "0.5 kg of towel, on springs of 10 kN/m, damping 0.7, 1000 rpm. Friction 0.8, so the machine stands.",
+            "reads": "The same paper, equation 10: the share of the force that reaches the cabinet; with it the towel’s pull after Wikipedia.",
+            "why": "Checks the other side of damping at a fast spin: 291 N arrive."
+          },
+          "slip": {
+            "title": "From 371 rpm on it slips",
+            "setting": "0.5 kg of towel, drum bolted, friction 0.3, 400 rpm.",
+            "reads": "COMSOL: a washing machine starts to walk when the most friction the floor can give is just used up.",
+            "why": "Checks the run computed step by step: halving finds the lowest speed at which the cabinet stirs, 370.6. The run meets the worst angle only to within one step; 0.1 % is allowed.",
+            "step": "The force F points at the angle θ above the horizontal. The feet hold as long as F cos θ ≤ μ(W + F sin θ), so F(cos θ − μ sin θ) ≤ μW. The bracket is √(1 + μ²) at most. This gives F = μW/√(1 + μ²) = 188 N, and F = m_u R ω² gives the speed."
+          }
+        }
+      },
+      "symbols": {
+        "spindryer_F": "pull of the towel on the drum",
+        "spindryer_mu": "mass of the towel",
+        "spindryer_R": "radius of the drum",
+        "spindryer_omega": "rate of turning: 1400 rpm are 147 rad/s",
+        "spindryer_FT": "force that reaches the cabinet",
+        "spindryer_friction": "friction of the feet on the floor",
+        "spindryer_W": "weight of the whole machine",
+        "spindryer_m": "mass of the drum with its tub, wash and weights",
+        "spindryer_g": "acceleration of free fall",
+        "spindryer_X": "swing of the drum",
+        "spindryer_r": "spin speed divided by the own rhythm",
+        "spindryer_k": "stiffness of all the springs together",
+        "spindryer_zeta": "damping; from 1 on the drum no longer swings to and fro",
+        "spindryer_z": "push on the water, in multiples of its weight",
+        "spindryer_n": "speed of the drum"
+      }
+    }
+  }
+}

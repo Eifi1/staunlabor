@@ -9,6 +9,7 @@ import { OrganView, ToneChart } from "./bottles-views";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
 import { HIGHEST_PLAYED_HZ, useGlidingTones } from "./doppler-sound";
+import { CHECKS } from "./checks/bottles";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton } from "./play-controls";
@@ -104,6 +105,7 @@ export function BottlesPage() {
   return (
     <ExhibitFrame
       exhibit="bottles"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.bottles.at.row")}</p>

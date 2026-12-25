@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "moon": {
+      "at": {
+        "harness": "Vous enfilez un harnais suspendu à une corde. Il porte cinq sixièmes de votre poids : vos jambes ne portent plus que ce qu’elles porteraient sur la Lune.",
+        "walk": "Essayez de marcher comme chez vous : cela ne réussit pas vraiment. Chaque pas vous soulève du sol, et bientôt vous sautillez. Prenez votre élan pour un saut : vous montez bien plus haut que chez vous et redescendez lentement.",
+        "here": "Cette page calcule sans harnais : un marcheur sur la Terre, sur Mars ou sur la Lune, ou sous une pesanteur de votre choix."
+      },
+      "view": "Le marcheur de profil, derrière lui le chemin de sa hanche",
+      "view_world": "{{world}} : g = {{g}} m/s²",
+      "view_jump": "{{height}} cm plus haut",
+      "worlds": {
+        "earth": "Terre",
+        "moon": "Lune",
+        "mars": "Mars",
+        "own": "La vôtre"
+      },
+      "play": {
+        "title": "Le marcheur",
+        "hint": "Choisissez un monde et une vitesse. Sous le changement, le marcheur marche en basculant sur sa jambe tendue ; au-delà, il court, et sur la Lune ses vols deviennent des bonds. La ligne colorée est le chemin de sa hanche.",
+        "caption": "À l’échelle, une jambe de {{leg}} m",
+        "world": "Monde",
+        "gravity": "Pesanteur g",
+        "gravity_hint": "Terre 9,81, Mars 3,73, Lune 1,62 m/s² (NASA). Déplacée, elle fait de ce monde le vôtre.",
+        "speed": "Vitesse",
+        "speed_hint": "La vitesse de la hanche au sommet de l’arc. Allure de marche habituelle sur Terre : 1,1 à 1,65 m/s.",
+        "jump": "Sauter"
+      },
+      "status": {
+        "walk": "Il marche : Fr = {{fr}} est sous {{change}}, où l’on passe à la course sur ce monde.",
+        "run": "Ici, une personne courrait : Fr = {{fr}} dépasse {{change}}. Marcher resterait possible jusqu’à Fr = 1.",
+        "beyond": "Marcher est impossible : Fr = {{fr}} dépasse 1. La pesanteur ne peut pas tenir la hanche sur son arc ; le marcheur court, ou sautille."
+      },
+      "figures": {
+        "froude": "Nombre de Froude Fr",
+        "change_froude": "Changement à Fr*",
+        "change": "Passage à la course à",
+        "limit": "La marche s’arrête à",
+        "jump_height": "Hauteur du saut",
+        "jump_time": "Temps en l’air",
+        "step_length": "Longueur du pas",
+        "step_time": "Durée d’un pas",
+        "mean_speed": "Allure moyenne en marchant",
+        "swap": "Énergie échangée par pas"
+      },
+      "change": {
+        "title": "Modifiez le marcheur",
+        "hint": "Une jambe plus longue marche plus vite avant de devoir courir ; une impulsion plus forte saute plus haut.",
+        "leg": "Jambe, de la hanche au sol",
+        "leg_hint": "Chez un adulte environ 0,9 m, chez un petit enfant environ la moitié.",
+        "jump": "Impulsion du saut",
+        "jump_hint": "La vitesse vers le haut avec laquelle les pieds quittent le sol.",
+        "energy_hint": "Un pas à cette vitesse, par kilogramme de corps : l’énergie cinétique baisse pendant que la hanche monte au sommet, et l’énergie potentielle monte d’autant ; leur somme reste.",
+        "beyond_note": "À cette vitesse, la hanche ne peut pas rester sur son arc : il n’y a pas de pas à montrer."
+      },
+      "chart": {
+        "kinetic": "Cinétique",
+        "potential": "Potentielle",
+        "total": "Somme",
+        "energy": "Énergie par kilogramme",
+        "angle": "Jambe depuis la verticale",
+        "change_hint": "La vitesse à laquelle on passe à la course, et celle où la marche s’arrête, en fonction de la pesanteur, pour cette jambe. Les points marquent la Terre, Mars et la Lune ; la ligne pointillée est la vitesse du marcheur.",
+        "change": "Passage à la course",
+        "limit": "Fin de la marche",
+        "gravity": "Pesanteur g",
+        "speed": "Vitesse",
+        "you": "le marcheur"
+      },
+      "model": {
+        "intro": "Marcher, c’est basculer : le corps passe par-dessus la jambe tendue posée au sol, et la hanche décrit un arc au-dessus du pied, comme un pendule à l’envers. Sur cet arc, il faut la tirer vers le pied. Une jambe peut pousser, pas tirer : seule la pesanteur tire.",
+        "froude": "Le nombre de Froude compare la traction dont l’arc a besoin à son sommet avec celle que donne la pesanteur.",
+        "limit": "La pesanteur donne au plus g. La marche s’arrête donc là où l’arc en demande plus : à Fr = 1.",
+        "change": "On passe à la course bien avant : sur Terre vers 2 m/s. Dans un harnais qui portait une partie de leur poids, des personnes changeaient d’autant plus lentement que la pesanteur était faible, mais à un nombre de Froude plus élevé, jusqu’à 1,1 au dixième de la pesanteur terrestre ; la Lune elle-même n’a pas été essayée. Un ajustement de ces mesures donne Fr* ; la page ne le laisse jamais dépasser 1.",
+        "numbers": "Pour une jambe de 0,9 m : sur Terre, on passe à la course à 1,93 m/s (Fr* = 0,42), et la marche s’arrêterait à 2,97 m/s. Sur Mars, le changement vient à 1,45 m/s (0,63) et la marche s’arrête à 1,83 m/s. Sur la Lune, le changement vient à 1,14 m/s (0,89) et la marche s’arrête à 1,21 m/s : plus lentement qu’une promenade habituelle sur Terre à 1,4 m/s.",
+        "energy": "Sur l’arc, l’énergie se conserve et ses deux formes s’échangent comme dans un pendule : la hanche est la plus lente au sommet, là où elle est la plus haute.",
+        "energy_numbers": "Dans un pas de 0,62 m, la jambe à 20° de part et d’autre de la verticale, la hanche monte et descend de 5,4 cm. Sur Terre, 0,53 J par kilogramme s’échangent à chaque pas, sur la Lune seulement 0,088.",
+        "jump": "Un saut vers le haut est un lancer : on monte jusqu’à ce que l’élan soit épuisé, puis on redescend aussi longtemps.",
+        "jump_numbers": "La même impulsion de 1,5 m/s vous élève de 11 cm sur Terre, 30 cm sur Mars et 69 cm sur la Lune, 6,05 fois plus haut que sur Terre ; vous restez 0,31, 0,80 et 1,85 s en l’air.",
+        "suit": "Les astronautes d’Apollo se déplaçaient souvent par bonds sur la Lune. Dans leurs scaphandres pressurisés, qui portaient leur propre poids, ils passaient à la course dès Fr ≈ 0,36, pour cette jambe à 0,72 m/s. La page calcule sans scaphandre."
+      },
+      "symbols": {
+        "Fr": "nombre de Froude",
+        "v": "vitesse de la hanche au sommet de l’arc",
+        "g": "pesanteur, l’accélération de la chute",
+        "L": "jambe, de la hanche au sol",
+        "vmax": "la marche la plus rapide",
+        "Frstar": "nombre de Froude auquel on passe à la course",
+        "C": "facteur de l’ajustement, 0,42",
+        "k": "exposant de l’ajustement, −0,42",
+        "g0": "pesanteur normale de la Terre, 9,81 m/s²",
+        "vstar": "vitesse à laquelle on passe à la course",
+        "theta": "angle de la jambe depuis la verticale",
+        "vtheta": "vitesse de la hanche à cet endroit",
+        "h": "de combien un saut élève le corps",
+        "t": "temps en l’air",
+        "w": "impulsion : la vitesse vers le haut au décollage",
+        "T": "durée d’un pas",
+        "s": "longueur du pas",
+        "theta0": "débattement de la jambe de chaque côté, 20°"
+      },
+      "sweet": {
+        "pull": "L’astuce est une traction que personne ne sent : au sommet de chaque pas, la pesanteur tire la hanche le long de son arc. Plus elle tire faiblement, plus il faut aller lentement pour rester sur l’arc.",
+        "root": "La limite croît comme la racine carrée de g : sur la Lune, la pesanteur est 6,05 fois plus faible, et la marche s’arrête à une vitesse 2,46 fois plus basse.",
+        "moon": "Sur la Lune, la marche s’arrête à 1,21 m/s, plus lentement qu’une promenade habituelle sur Terre : à 1,4 m/s, le nombre de Froude y vaut 1,34. Qui y marche comme chez soi doit courir, ou sautiller.",
+        "jump": "Et chaque impulsion vous porte 6,05 fois plus haut et plus longtemps : le vol à la fin de chaque foulée dure 0,74 s sur la Lune au lieu de 0,12 s.",
+        "harness": "Dans le harnais, seul le corps s’allège ; les jambes se balancent toujours avec leur poids terrestre. Sur la Lune, elles seraient légères aussi. C’est une des raisons pour lesquelles les mesures en harnais ne sont pas tout à fait la Lune."
+      },
+      "computed": {
+        "system": "Aucune équation du mouvement n’est résolue pas à pas : les nombres de la page sont des formules fermées de la vitesse, de la jambe et de la pesanteur. Seule la durée d’un pas est une somme.",
+        "step": "À chaque pas, la jambe balaie 20° de part et d’autre de la verticale, et la hanche parcourt l’arc à sa propre vitesse : lente au sommet, plus rapide en descendant. La page somme la durée du pas par la règle de Simpson sur 512 tranches.",
+        "drawing": "Le dessin mène la hanche sur cet arc ; son allure moyenne est donc un peu supérieure à v : sur Terre, à 1,4 m/s, 1,48 m/s. Au-delà du changement, le marcheur court : chaque foulée, un bref contact et un vol après une légère impulsion de 0,6 m/s, la même sur tous les mondes. Le contact en course est dessiné, pas calculé ; le vol est calculé.",
+        "left_out": "Omis : le poids et le balancement des jambes elles-mêmes, genou, cheville et le déroulé du pied, et le moment où les deux pieds sont au sol. Avec eux, on continue de marcher là où une jambe raide en fin de pas devrait déjà tirer. Omis aussi : l’air et le scaphandre. Que l’on change aussi à Fr* sur la Lune est une estimation de l’ajustement : personne n’y a été mesuré sans scaphandre."
+      }
+    },
+    "checks": {
+      "cases": {
+        "moon": {
+          "earth": {
+            "title": "Terre : le changement vers 2 m/s",
+            "setting": "Terre, une jambe de 0,9 m, le marcheur à 1,9 m/s, juste sous le changement.",
+            "reads": "On passe de la marche à la course vers 2,0 m/s ; la façon de mesurer le change un peu.",
+            "why": "Vérifie l’ajustement que la page prend pour le changement sur la Terre, où l’on marche chaque jour : un ajustement qui manquerait déjà la Terre ne serait pas crédible au sixième de sa pesanteur.",
+            "step": "L’ajustement à la pesanteur terrestre, g/g₀ = 1 : Fr* = 0,42. Pour une jambe de 0,9 m, v* = √(0,42 · 9,81 m/s² · 0,9 m) = 1,93 m/s. La source ne donne pas de jambe : 5 % admis pour son « vers » et pour la jambe."
+          },
+          "moon": {
+            "title": "Un sixième de la pesanteur terrestre : Fr* = 0,9",
+            "setting": "Pesanteur au sixième de la terrestre, 1,63 m/s² ; une jambe de 0,9 m.",
+            "reads": "Sans scaphandre, le nombre de Froude auquel on change reste vers 0,5 quand la pesanteur baisse, mais sous environ 0,4 g il monte fortement, jusqu’à 0,9 au sixième de la pesanteur terrestre.",
+            "why": "Vérifie que la page mène l’ajustement jusqu’à la Lune comme sa source : si elle avait gardé le 0,5 de la Terre, son marcheur courrait sur la Lune bien avant les gens."
+          },
+          "mars": {
+            "title": "Mars : le changement à 1,45 m/s",
+            "setting": "Mars, 3,73 m/s² ; une jambe de 0,9 m, le marcheur à 1,4 m/s.",
+            "reads": "La pesanteur moyenne à la surface de Mars est de 3,73 m/s². Le changement découle de l’ajustement des mesures et du nombre de Froude v²/(g·L).",
+            "why": "Vérifie le monde que la page propose entre la Lune et la Terre, calculé à la main avec la pesanteur de la NASA et l’ajustement : une pesanteur fausse ou une erreur dans l’ajustement se verrait ici."
+          },
+          "limit": {
+            "title": "Lune : la marche s’arrête à 1,21 m/s",
+            "setting": "Lune, 1,62 m/s² ; une jambe de 0,9 m, le marcheur à 1,2 m/s, juste sous la limite.",
+            "reads": "Vu comme une masse sur un arc au-dessus du pied, un marcheur atteint au plus Fr = 1, où la traction dont l’arc a besoin égale la pesanteur ; au-delà, le pied quitterait le sol.",
+            "why": "Vérifie la limite elle-même, à la main : la traction v²/L au sommet égalée à la pesanteur de la Lune. Au-delà, le marcheur de la page ne doit pas marcher."
+          },
+          "jump_height": {
+            "title": "Un saut sur la Lune : 69 cm de haut",
+            "setting": "Lune, 1,62 m/s² ; une impulsion de 1,5 m/s vers le haut.",
+            "reads": "Lancé verticalement vers le haut à v₀, un corps monte de v₀²/(2g).",
+            "why": "Vérifie le saut que dessine la page avec un lancer vertical sans air ; sur la Lune il n’y en a pas."
+          },
+          "jump_time": {
+            "title": "… et 1,85 s en l’air",
+            "setting": "Lune, 1,62 m/s² ; une impulsion de 1,5 m/s vers le haut.",
+            "reads": "Lancé vers le haut à v₀ depuis le sol, un corps retombe après 2v₀/g ; sans résistance de l’air.",
+            "why": "Vérifie le temps que le marcheur flotte, l’autre moitié de ce que l’on ressent dans le harnais : 6,05 fois plus longtemps que sur Terre."
+          }
+        }
+      },
+      "symbols": {
+        "moon_vstar": "vitesse à laquelle on passe à la course",
+        "moon_frstar": "nombre de Froude au changement",
+        "moon_g": "pesanteur",
+        "moon_L": "jambe, de la hanche au sol, 0,9 m",
+        "moon_C": "facteur de l’ajustement, 0,42",
+        "moon_G": "pesanteur en pesanteurs terrestres, g/g₀",
+        "moon_k": "exposant de l’ajustement, −0,42",
+        "moon_vmax": "la marche la plus rapide",
+        "moon_v": "vitesse de la hanche au sommet",
+        "moon_h": "de combien le corps monte",
+        "moon_w": "impulsion vers le haut, 1,5 m/s",
+        "moon_t": "temps en l’air"
+      }
+    }
+  }
+}

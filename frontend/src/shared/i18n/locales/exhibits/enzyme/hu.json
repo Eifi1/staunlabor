@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "enzyme": {
+      "at": {
+        "helper": "Az enzimek az élő sejt segítői: nagy molekulák, amelyek elvégeznek egy munkát, aztán készen állnak a következőre. Ez itt, az invertáz, a háztartási cukrot szőlőcukorra és gyümölcscukorra hasítja. A képen minden segítő az enzim egy helye, ahová pontosan egy darab cukor fér.",
+        "play": "Duplázza meg a cukrot, újra meg újra, és figyelje, mennyivel lesz gyorsabb minden alkalommal. Azután adjon hozzá gyümölcscukrot: ugyanazokba a kezekbe illik, de nem hasad szét.",
+        "real": "Hogy mennyi cukor kell ennek az enzimnek, azt Leonor Michaelis és Maud Menten mérte meg Berlinben, 1913-ban. Hogy egyetlen segítő milyen gyors, azt nem tudhatták; a képen egy darab átlagosan egy másodpercig tart."
+      },
+      "view_helpers": "A segítők üres kézzel, cukorral vagy gyümölcscukorral, és a körülöttük úszó darabok",
+      "view_rate": "Hány darabot hasít egy segítő másodpercenként, a cukor mennyisége szerint",
+      "view_time": "Mennyi ideig tart egy segítőnek egy darab, mindig kétszer annyi cukorral",
+      "view_jar": "Mennyi cukor hasadt szét az 1913-as öt oldatban a percek során, számítva és mérve",
+      "scene": {
+        "clock": "{{s}} s a képen",
+        "split": "hasítva: {{n}}"
+      },
+      "chart": {
+        "axis_rate": "darab segítőnként és másodpercenként",
+        "axis_sugar": "cukor (mM)",
+        "limit": "mindig tele kéz",
+        "caption": "Görbe: amennyit egy segítő hasít. Ferde szaggatott vonal: kétszer annyi cukor, mindig kétszer olyan gyorsan. Teli pont: az Ön cukra; üres pont: kétszer annyi; kereszt: a képen megszámolva. Gyümölcscukorral a vékony vonal ugyanezt mutatja nélküle."
+      },
+      "time": {
+        "work": "cukorral a kézben",
+        "wait": "cukor nélkül"
+      },
+      "jar": {
+        "axis_share": "hasítva (%)",
+        "axis_time": "perc"
+      },
+      "play": {
+        "title": "Cukor, segítők és valaki, aki útban van",
+        "hint": "Állítsa munkába a segítőket, és a „Cukor ×2” gombbal duplázza meg a cukrot. Minden változtatás újrakezdi a számolást. A cukor mennyisége állandó: ami széthasadt, azonnal pótlódik.",
+        "halve": "Cukor ÷2",
+        "double": "Cukor ×2",
+        "sugar": "Cukor S",
+        "sugar_hint": "Millimol literenként: 1 mM háztartási cukor 0,34 g egy literben. A jel: 16,7 mM, ott az enzim gyümölcscukor nélkül fele olyan gyorsan dolgozik, mint amennyire képes.",
+        "fructose": "Gyümölcscukor F",
+        "fructose_hint": "Elfoglalja a kezeket, nem hasad szét, és egy idő után elmegy. A jel: 58,8 mM, ott ugyanahhoz a tempóhoz kétszer annyi cukor kell.",
+        "helpers": "Segítők",
+        "helpers_hint": "Az enzim ennyi helyét mutatja a kép. Kétszer annyi hely kétszer annyit hasít.",
+        "caption": "Egy hatszög és egy ötszög együtt egy darab háztartási cukor, az ötszög magában gyümölcscukor. Minden 2 mM-ra egy szabad darab úszik, de legalább egy. Hogy ki mikor nyúl oda, a modell számítja; hogy hol úsznak a darabok, a kép választja.",
+        "rate_tile": "Mind együtt, számítva",
+        "counted_tile": "Mind együtt, számolva",
+        "counted_note": "{{n}} darab {{s}} s alatt",
+        "doubled_tile": "Kétszer annyi cukorral",
+        "half_tile": "A legnagyobb tempó fele",
+        "wait_tile": "Cukor nélkül, darabonként",
+        "work_tile": "Cukorral, darabonként",
+        "speeds": {
+          "1": "Egyszeres",
+          "10": "Tízszeres"
+        },
+        "status": {
+          "alone": "Egy segítő kezében az idő {{busy}} %-ában van cukor, {{empty}} %-ában üres.",
+          "rival": "Egy segítő kezében az idő {{busy}} %-ában van cukor, {{blocked}} %-ában gyümölcscukor foglalja el, {{empty}} %-ában üres.",
+          "more": "Kétszer annyi cukor: {{gain}}-szoros tempó.",
+          "full": "Több cukor már alig segít: kétszer annyival is csak {{gain}}-szoros lenne a tempó. Kétszer annyi segítő kétszer olyan gyors lenne."
+        }
+      },
+      "model": {
+        "intro": "Az enzim egy helye üres, vagy egy darab cukrot tart, sosem kettőt. A darabok véletlenül találnak rá az üres helyekre, annál gyakrabban, minél többen vannak. Amit egy hely megfogott, azt széthasítja, vagy épségben elengedi.",
+        "scheme": "Az enzim és a cukor egymásra talál. Azután vagy újra elválnak, vagy a cukor széthasad, és a hely szabad a következő darab számára.",
+        "steady": "Hamarosan másodpercenként annyi hely telik meg, amennyi felszabadul. Ezt a feltevést Briggs és Haldane vezette be 1925-ben; Michaelis és Menten azt tette fel, hogy a megfogás és az elengedés egyensúlyban van. Mindkettő ugyanahhoz a törvényhez vezet.",
+        "law": "Ez Michaelis és Menten törvénye. Kevés cukornál a v tempó vele együtt nő. Sok cukornál k_cat·E₀-hoz közelít: akkor szinte minden hely foglalt. S = K_m-nél ennek a fele.",
+        "law_numbers": "Az invertázra és a háztartási cukorra Michaelis és Menten 16,7 mM-t kapott, ez literenként 5,7 g. Ott egy segítő kezében az idő felében van cukor. Az idő kilenc tizedéhez kilencszer annyi cukor kell, 150 mM.",
+        "doubling": "Ennyivel gyorsabb kétszer annyi cukorral: nagyon kevésnél majdnem kétszeres, S = K_m-nél harmadával több, nagyon soknál alig több.",
+        "time": "Ugyanaz a törvény, mint idő, amelyre egy helynek egy széthasított darabhoz szüksége van: előbb cukorral, aztán nélküle. Az S cukor csak a második részben szerepel.",
+        "clock": "Hogy az ő invertázuknál mekkora volt k_cat, Michaelis és Menten nem tudta megmondani: akkoriban senki sem tudta megszámolni az enzimet. A kép 1-et vesz másodpercenként. A valódi enzimek nagyon különbözőek: a Wikipédia hat enzimet felsoroló táblázatában k_cat 0,14-től (kimotripszin) 400 000-ig (szénsavanhidráz) terjed másodpercenként.",
+        "rival": "A gyümölcscukor ugyanarra a helyre illik. K_m-et növeli; a legnagyobb tempó marad, mert elég cukor kiszorítja.",
+        "rival_numbers": "K_F 58,8 mM, ez is 1913-ból való. Ennyi gyümölcscukorral egy segítő kezében 16,7 mM cukornál az idő fele helyett csak harmadában van cukor, 512 mM-nál 97 helyett 94 %-ában. A vetélytársat maga az enzim állítja elő: minden széthasított darab egyik fele az. A másik fél, a szőlőcukor is útban van, de kevésbé (91 mM).",
+        "fails": "A törvény addig érvényes, amíg sokkal több a cukor, mint az enzim. A feltevés nélkül számolva, 16,7 mM-nál: ha ezer darabra jut egy hely, egyszerre a helyek legfeljebb 49,96 %-a foglalt, a törvény szerint 50 %. Ha tízre jut egy, akkor 47,5 %, ha ugyanannyi hely van, mint darab, csak 33 %. Hogy milyen gyakran engednek el egy darabot épségben, az itt a mi feltevésünk; egy másikkal ott 31–38 % lenne."
+      },
+      "computed": {
+        "system": "A képen minden hely véletlenszerűen változik: üres, foglalt, megint üres. A sorsolás azt adja meg, mikor jön bármelyik hely következő változása, azután azt, hogy melyiké.",
+        "pause": "u véletlen szám 0 és 1 között. Minél több minden történhet, annál rövidebb a szünet a következő eseményig.",
+        "counted": "24 segítő 2000 másodpercig számolva 16,7 mM-nál egyenként 0,4999 darabot hasít másodpercenként; a törvény 0,5-et mond. Aki rövid ideig számol, a véletlent látja: az oldal kezdő beállításával az első percben 68 darab jön ki, a törvény szerint átlagosan 77 lenne.",
+        "jars": "1913-ban a cukor nem pótlódott. Michaelis és Menten öt oldatot készített különböző mennyiségű cukorral, és mérte, mennyi hasadt szét belőle idővel. A cukor elfogy, két fele pedig felgyűlik és útban van. Ez is kiszámítható időlépések nélkül:",
+        "integral": "t az az idő, amíg P mennyiség széthasad. C/K_m együtt fejezi ki, mennyi enzim van, és milyen jó. Erre az állandóra Michaelis és Menten mind az öt oldatban nagyjából ugyanazt az értéket kapta, átlagosan percenként 0,0454-et.",
+        "jar_caption": "A pontokat Michaelis és Menten mérte, a vonalak számítottak, mind ugyanazzal az állandóval. A vonal melletti szám: a cukor az elején.",
+        "jar_numbers": "A képen látható 29 mérés átlagosan 1,8 százalékponttal tér el a vonalaktól (négyzetes közép). Az összevetés nem teljesen független: az állandó ugyanezekből a mérésekből származik. Két késői mérést, 1052 és 1372 perc után, a kép nem mutat.",
+        "assumed": "A kép két száma feltevés: két megfogott darabból átlagosan egyet épségben enged el a hely, és a gyümölcscukor átlagosan egy másodpercig marad. A törvényt nem változtatják meg, mert K_m és K_F rögzített. Csak a fentebbi százalékok, amelyek a törvény feltevése nélkül számolódtak, függnek az elsőtől.",
+        "left_out": "Kimaradt: a hő és a savasság, amelyek az enzim mindkét számát megváltoztatják; a hasításkor elhasznált víz; a szőlőcukor a segítők képéből; a több, egymásra ható helyű enzimek. Egy élő sejt több is, mint egy pohár egyetlen enzimmel és egyetlen cukorral: zsúfolt, és szabályozza, mennyit tegyenek az enzimei."
+      },
+      "sweet": {
+        "trick": "Minden széthasított darabhoz két idő tartozik: egy cukor nélkül, amíg a segítő újabbat fog, és egy cukorral a kézben. Több cukor csak az elsőt rövidíti. Kétszer annyi cukor, fele annyi ideig üres kéz; maga a munka ugyanannyi ideig tart.",
+        "numbers": "2 mM-nál a kép egy segítője 8,35 másodpercet vár egy darabra, amelyen egy másodpercig dolgozik. Szinte minden várakozás, ezért kétszer annyi cukorral 1,81-szoros a tempó. 256 mM-nál már csak 0,07 másodpercet vár, és kétszer annyi cukorral csak 1,03-szoros. Másodpercenként egy darabnál sosem gyorsabb. Onnantól csak több segítő végez többet.",
+        "caption": "Egy segítő ideje széthasított darabonként, átlagosan és gyümölcscukor nélkül. Minden sorban kétszer annyi a cukor, mint a felette lévőben."
+      },
+      "symbols": {
+        "scheme_E": "az enzim egy üres helye",
+        "scheme_S": "egy darab háztartási cukor",
+        "scheme_X": "a hely, benne a darab cukorral",
+        "scheme_P": "a két fél: szőlőcukor és gyümölcscukor",
+        "k1": "milyen könnyen talál egymásra a cukor és egy üres hely",
+        "k1m": "másodpercenként hányszor engedi el a hely épségben a darabot",
+        "kcat": "másodpercenként hányszor hasít egy foglalt hely",
+        "E0": "az enzim összes helye, üres és foglalt",
+        "X": "cukorral foglalt helyek",
+        "S": "cukor az oldatban",
+        "v": "tempó: másodpercenként széthasított cukor",
+        "Km": "Michaelis-állandó: az a cukor, amelynél a tempó a legnagyobb fele",
+        "T": "egy hely ideje széthasított darabonként, átlagosan",
+        "F": "gyümölcscukor az oldatban",
+        "KF": "az a gyümölcscukor, amely megduplázza K_m-et",
+        "dt": "idő bármelyik hely következő változásáig",
+        "u": "véletlen szám 0 és 1 között",
+        "R": "másodpercenként hányszor történik bármi, az összes helyen együtt",
+        "t": "idő a kezdettől",
+        "S0": "cukor az elején",
+        "P": "széthasított cukor",
+        "C": "legnagyobb tempó, k_cat·E₀",
+        "Ks": "a cukor, a gyümölcscukor és a szőlőcukor állandója: 16,7, 58,8 és 91 mM"
+      }
+    },
+    "checks": {
+      "cases": {
+        "enzyme": {
+          "half": {
+            "title": "Fele olyan gyors 16,7 mM-nál",
+            "setting": "16,7 mM cukor, 12 segítő, gyümölcscukor nélkül.",
+            "reads": "Wikipédia: a Michaelis-állandó az a koncentráció, amelynél a tempó a legnagyobb fele. Johnson és Goody: Michaelis és Menten a háztartási cukorra 16,7 mM-t kapott.",
+            "why": "Azt ellenőrzi, hogy ott az oldal egy segítőjének kezében pontosan az idő felében van-e cukor. A kerekítésig pontos."
+          },
+          "rival": {
+            "title": "Gyümölcscukorral egyharmad marad",
+            "setting": "16,7 mM cukor, 58,8 mM gyümölcscukor, 12 segítő.",
+            "reads": "Johnson és Goody: v = C·S/(S + K_S(1 + F/K_F + G/K_G)), ahol K_S = 16,7 mM és K_F = 58,8 mM. Wikipédia: a versenytárs csak K_m-et változtatja, a legnagyobb tempó marad.",
+            "why": "Az útban lévő gyümölcscukrot ellenőrzi: 16,7/(16,7 + 2·16,7) = 1/3, nélküle a fele lenne. A kerekítésig pontos."
+          },
+          "turned": {
+            "title": "5,175 másodperc egy darabra",
+            "setting": "4 mM cukor, 12 segítő, gyümölcscukor nélkül.",
+            "reads": "Johnson és Goody: megfordítva a törvény 1/v = 1/(C·Φ) + k/(C·Φ·S). Egy olyan helynél, amely másodpercenként egy darabot hasít, ez 1 + 16,7/4 másodperc.",
+            "why": "Az oldal két idejét együtt ellenőrzi: egy másodperc cukorral, 4,175 nélküle. A kerekítésig pontos."
+          },
+          "counted": {
+            "title": "A képen számolva: fél darab másodpercenként",
+            "setting": "16,7 mM cukor, 24 segítő, gyümölcscukor nélkül; 2000 másodpercig számolva.",
+            "reads": "Wikipédia: v = k_cat·e₀·a/(K_m + a); k_cat azoknak a molekuláknak a határszáma, amelyeket egy enzimmolekula időegység alatt átalakít. a = K_m-nél és másodpercenként k_cat = 1-nél ez helyenként ½ másodpercenként.",
+            "why": "A sorsolt segítőket veti össze a törvénnyel. Mintegy 24 000 darabnál a szám legfeljebb 0,65 %-kal szóródik; ennek háromszorosa megengedett, 2 %."
+          },
+          "scarce": {
+            "title": "A törvény akkor igaz, ha kevés az enzim",
+            "setting": "16,7 mM cukor, 12 segítő, gyümölcscukor nélkül; ezer darab cukorra egy hellyel számolva.",
+            "reads": "Wikipédia: Briggs és Haldane feltette, hogy a foglalt helyek száma nem változik, amíg mérünk. Johnson és Goody: mert sokkal kevesebb az enzim, mint a cukor, az első pillanatot kivéve.",
+            "why": "A feltevést ellenőrzi: nélküle számolva egyszerre a helyek legfeljebb 49,96 %-a foglalt, a törvény szerint 50 %. Amíg a helyek megtelnek, a cukor valamivel kevesebb mint két ezreddel csökken; három megengedett.",
+            "step": "A számot egyik forrás sem adja meg. A sémából következik dS/dt = −k₁·E·S + k₋₁·X és dX/dt = k₁·E·S − (k₋₁ + k_cat)·X, ahol E = E₀ − X. Az ellenőrzés ezt a két egyenletet kis lépésekben (Runge–Kutta) számolja, amíg X már nem nő."
+          },
+          "middle": {
+            "title": "1913-ban mérve: 69 % 125 perc után",
+            "setting": "83 mM cukor, 12 segítő, gyümölcscukor nélkül; az 1913-as, 83 mM-ral induló oldattal összevetve.",
+            "reads": "Michaelis és Menten táblázata Johnsonnál és Goodynál: a 83 mM-os oldatban 125 perc után 69,0 % hasadt szét. Állandójuk átlagosan 0,0454 ± 0,0032 percenként.",
+            "why": "Az öt oldat képén a vonalakat a középső oldat középső mérésénél ellenőrzi: számítva 126,0 perc. Annyi az eltérés megengedett, amennyit az állandójuk mérésről mérésre szóródik, 7 %."
+          }
+        }
+      },
+      "symbols": {
+        "enzyme_v": "a legnagyobb tempó hányada",
+        "enzyme_S": "cukor az oldatban",
+        "enzyme_Km": "Michaelis-állandó, 16,7 mM",
+        "enzyme_F": "gyümölcscukor az oldatban",
+        "enzyme_KF": "a gyümölcscukor állandója, 58,8 mM",
+        "enzyme_T": "egy hely ideje széthasított darabonként",
+        "enzyme_kcat": "egy foglalt hely másodpercenként ennyi darabot hasít, a képen 1",
+        "enzyme_n": "megszámolt darabok",
+        "enzyme_N": "segítők",
+        "enzyme_t": "idő",
+        "enzyme_X": "cukorral foglalt helyek",
+        "enzyme_E0": "az összes hely, itt a cukor ezredrésze",
+        "enzyme_S0": "cukor az elején",
+        "enzyme_P": "széthasított cukor",
+        "enzyme_KG": "a szőlőcukor állandója, 91 mM"
+      }
+    }
+  }
+}

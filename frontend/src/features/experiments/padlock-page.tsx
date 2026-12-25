@@ -7,6 +7,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/padlock";
 import { ExhibitFrame } from "./exhibit-frame";
 import { LongCard, RaceCard } from "./padlock-break";
 import { PadlockComputed, PadlockModel, PadlockTrick } from "./padlock-sections";
@@ -63,6 +64,7 @@ export function PadlockPage() {
   return (
     <ExhibitFrame
       exhibit="padlock"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.padlock.at.lock")}</p>

@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/hanoi";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HanoiComputed, HanoiModel, HanoiTrick } from "./hanoi-sections";
 import { CounterView, PEG_NAMES, SceneView, TimeChart } from "./hanoi-views";
@@ -90,6 +91,7 @@ export function HanoiPage() {
   return (
     <ExhibitFrame
       exhibit="hanoi"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.hanoi.at.tower")}</p>

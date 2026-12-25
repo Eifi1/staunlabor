@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "ultrasound": {
+      "at": {
+        "click": "Eine Sonde liegt auf einem Block und schickt einen sehr kurzen, sehr hohen Ton hinein. Der Ton ist so hoch, dass ihn kein Mensch hört: Ultraschall. Überall, wo der Stoff wechselt, kommt ein Teil davon als Echo zurück. Ein spätes Echo kommt aus der Tiefe, ein starkes wird hell gezeichnet: So wird aus jedem Klick eine Linie des Bildes.",
+        "page": "Schieben Sie die Sonde über den Block, und das Bild wächst. Was darin steckt, ist erfunden: Fett, Gewebe, ein Schlauch voll Blut, ein Stück Knochen und dünne Drähte. Es geht um das Prinzip, nicht um eine Untersuchung."
+      },
+      "view_scan": "Oben die Sonde auf dem Block, darunter das graue Bild, soweit es schon abgetastet ist, mit der Tiefe in Millimetern; daneben die Echos der jetzigen Linie; rechts zwei Lupen auf vier Drahtpaare nahe der Oberfläche und tief unten",
+      "view_trade": "Vier Balken hängen verschieden tief: 2.5 MHz reichen 240 mm tief und zeigen 0.62 mm, 5 MHz 120 mm und 0.31 mm, 10 MHz 60 mm und 0.15 mm, 15 MHz 40 mm und 0.10 mm",
+      "scene": {
+        "fat": "Fett",
+        "tissue": "Gewebe",
+        "blood": "Blut",
+        "bone": "Knochen",
+        "trace": "Echos",
+        "upper": "Lupe: Drähte oben",
+        "lower": "Lupe: Drähte tief",
+        "gaps": "Abstand im Paar, mm"
+      },
+      "chart": {
+        "deep": "{{n}} mm tief",
+        "fine": "{{n}} mm fein",
+        "caption": "So tief reicht der Klick in durchschnittlichem Weichgewebe, wenn hin und zurück 60 dB verloren gehen dürfen. Darunter der kleinste Abstand in der Tiefe, den er noch trennt."
+      },
+      "play": {
+        "title": "Bauen Sie das Bild auf",
+        "hint": "Die Sonde wandert von selbst über den Block, zwölf Linien in der Sekunde. Mit dem Regler schieben Sie sie von Hand. «Ein Klick» zeigt einen einzigen Klick, rund 40 000-mal verlangsamt.",
+        "caption": "Der Block ist erfunden, 60 mm breit und 75 mm tief. Die Rahmen im Bild zeigen, wohin die Lupen blicken; sie dehnen die Tiefe stärker als die Breite.",
+        "click": "Ein Klick",
+        "mhz": "Tonhöhe des Klicks",
+        "mhz_hint": "Die Frequenz in Millionen Schwingungen je Sekunde. Höher: feiner, aber weniger tief.",
+        "line": "Ort der Sonde",
+        "line_hint": "Jede Linie, über die Sie die Sonde schieben, kommt ins Bild.",
+        "contact": "Zwischen Sonde und Haut",
+        "contacts": {
+          "gel": "Gel",
+          "air": "Luft"
+        },
+        "open": "Block aufschneiden",
+        "open_note": "Zeichnet ein, was wirklich im Block steckt.",
+        "detail_tile": "Kleinster getrennter Abstand",
+        "reach_tile": "So tief reicht der Klick",
+        "reach_note": "bei 60 dB Verlust, Faustregel",
+        "pulse_tile": "Länge des Klicks",
+        "echo_tile": "Echo vom Boden nach",
+        "pictures_tile": "Bilder in der Sekunde",
+        "pictures_note": "höchstens, bei 120 Linien",
+        "status": {
+          "growing": "Klick für Klick kommt eine Linie dazu.",
+          "none": "In der oberen Lupe ist bei keinem Paar der obere vom unteren Draht getrennt: Der Klick ist zu lang.",
+          "apart": "In der oberen Lupe sind die beiden Drähte ab {{gap}} mm Abstand getrennt.",
+          "deep": "Auch von den Drähten tief unten empfängt die Sonde noch Echos.",
+          "lost": "Von den Drähten tief unten empfängt die Sonde nichts mehr.",
+          "air": "Zwischen Sonde und Haut ist Luft: Der Weg hinein und wieder heraus kostet {{db}} dB, und aus dem Block empfängt die Sonde nichts mehr."
+        }
+      },
+      "sweet": {
+        "two": "Aus jedem Echo liest das Gerät zwei Dinge ab: wann es kommt und wie stark es ist. Die Zeit gibt die Tiefe, die Stärke gibt die Helligkeit. Linie neben Linie wird daraus ein Bild. Mehr steckt im Prinzip nicht dahinter.",
+        "trade": "Warum nimmt man nicht einfach den höchsten Ton? Ein hoher Ton hat kurze Wellen, der Klick wird kürzer und trennt feinere Dinge. Aber das Gewebe schluckt hohe Töne stärker. In diesem Modell bleibt das Verhältnis gleich: Die Reichweite ist immer etwa 390-mal der kleinste getrennte Abstand. Fein oder tief, beides zugleich geht nicht.",
+        "shadow": "Das Bild zeigt auch, was der Schall unterwegs erlebt hat. Der Knochen wirft 41 % zurück und verschluckt fast den ganzen Rest: Hinter ihm ist es schwarz. Blut schluckt wenig: Dahinter ist das Gewebe heller, obwohl es dort nicht anders ist.",
+        "mri": "Ganz ohne Schall, aber auch mit einem Echo, sieht ein anderes Gerät in den Körper:"
+      },
+      "model": {
+        "depth": "Der Schall läuft hin und zurück, also gehört zur Laufzeit t die halbe Strecke. Das Gerät rechnet überall mit derselben Schallgeschwindigkeit.",
+        "depth_numbers": "Mit 1540 m/s, dem üblichen Wert für Weichgewebe, kommt ein Echo aus 10 cm Tiefe nach 130 Mikrosekunden zurück. In unserem Block dauert es vom Boden 97 Mikrosekunden. Erst dann folgt der nächste Klick. Bei 120 Linien sind so höchstens 86 Bilder in der Sekunde möglich.",
+        "step": "Ein Echo entsteht, wo sich die Impedanz ändert: Dichte mal Schallgeschwindigkeit. R ist der Anteil der Schallenergie, der zurückkommt, wenn der Schall gerade auf die Grenze trifft.",
+        "step_numbers": "Von Fett zu Gewebe sind es 1.4 %, von Gewebe zu Blut 0.014 %, von Gewebe zu Knochen 41 %. Der Rest läuft weiter und kann noch tiefere Echos geben. Für «Gewebe» steht hier die Impedanz von Muskel.",
+        "gel": "Von Luft zu Fett kommen 99.9 % zurück. Schon ein Luftspalt zwischen Sonde und Haut, breiter als eine Welle, sperrt den Schall darum aus: Hinein und wieder heraus gehen 117 dB verloren. Das Gel füllt den Spalt; es leitet den Schall ähnlich wie Wasser.",
+        "loss": "Unterwegs verliert der Schall mit jedem Zentimeter gleich viele Dezibel, und umso mehr, je höher der Ton ist. Der Faktor 2 steht für hin und zurück.",
+        "loss_numbers": "10 dB bedeuten ein Zehntel der Energie, 20 dB ein Hundertstel. Aus 5 cm Tiefe fehlen bei 5 MHz 25 dB, bei 10 MHz 50 dB: Es bleibt ein Hunderttausendstel. Das Gerät verstärkt späte Echos entsprechend, damit gleiches Gewebe überall gleich hell ist.",
+        "detail": "Zwei Dinge hintereinander geben zwei getrennte Echos, wenn sie mindestens eine halbe Klicklänge auseinanderliegen. Hier hat der Klick zwei Wellen; bei 5 MHz trennt er 0.31 mm.",
+        "steer": "Eine echte Sonde hat viele kleine Schallquellen nebeneinander. Klickt jede ein wenig später als ihre Nachbarin, läuft der Schall schräg weg: Der Strahl schwenkt, ohne dass sich etwas bewegt.",
+        "steer_numbers": "Bei 0.15 mm Abstand und 30° sind es 0.05 Mikrosekunden von Quelle zu Quelle. Unsere Sonde schwenkt nicht, sie wird geschoben.",
+        "bat": "Mit Echos sucht auch ein Tier seinen Weg, nur in der Luft und mit viel tieferen Tönen:"
+      },
+      "computed": {
+        "line": "Für jede der 120 Linien steht fest, welche Stoffe in welcher Tiefe kommen. An jeder Grenze gibt die Formel das Echo, dazwischen wird der Verlust aufaddiert. Daraus folgt das Grau an jeder Stelle direkt, ohne Zeitschritte. Im Bild ist jedes Echo so lang wie der kleinste getrennte Abstand.",
+        "own": "Von uns gewählt sind der Block, die Stärke der Drähte, das schwächste Echo, das die Sonde noch empfängt, und das Korn im Gewebe. In echten Bildern entsteht das Korn, weil sich unzählige winzige Echos überlagern; hier ist es ausgelost. Zur Seite wird das Bild mit der Tiefe unschärfer, weil der Strahl dort breiter ist.",
+        "left_out": "Weggelassen ist, dass der Schall in Fett etwas langsamer läuft und in Knochen viel schneller. Bei 1450 m/s erschienen die 12 mm Fett auf einem echten Gerät als 12.7 mm. Ebenso fehlen schräg weggeworfene Echos, Echos, die mehrmals hin und her laufen, und das Rauschen."
+      },
+      "symbols": {
+        "z": "Tiefe",
+        "c": "Schallgeschwindigkeit",
+        "t": "Zeit vom Klick bis zum Echo",
+        "R": "Anteil der Energie, der zurückkommt",
+        "Z1": "Impedanz vor der Grenze",
+        "Z2": "Impedanz hinter der Grenze",
+        "L": "Verlust hin und zurück",
+        "alpha": "Verlust je Zentimeter und Megahertz",
+        "f": "Frequenz des Klicks",
+        "Delta": "kleinster Abstand in der Tiefe, der getrennt wird",
+        "N": "Zahl der Wellen in einem Klick",
+        "lambda": "Wellenlänge",
+        "tau": "Verspätung von einer Quelle zur nächsten",
+        "d": "Abstand der Quellen",
+        "theta": "Winkel, um den der Strahl schwenkt"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ultrasound": {
+          "step": {
+            "title": "Von Fett zu Muskel: 1.4 %",
+            "setting": "5 MHz, Gel, die Sonde über den Drähten.",
+            "reads": "Der Anteil, den die Grenze zwischen Fett und Gewebe zurückwirft.",
+            "why": "Prüft die Formel für das Echo an einer Grenze. Die Quelle rundet auf zwei Stellen; daher die Toleranz."
+          },
+          "air": {
+            "title": "Luft sperrt aus: 99.9 % kommen zurück",
+            "setting": "5 MHz, Luft statt Gel.",
+            "reads": "Der Anteil, den die Grenze zwischen Luft und Fett zurückwirft.",
+            "why": "Prüft, warum es Gel braucht. Die Quelle rechnet mit durchschnittlichem Weichgewebe, wir mit Fett."
+          },
+          "clock": {
+            "title": "Ein Echo aus 7.5 cm: 97.5 Mikrosekunden",
+            "setting": "5 MHz, Gel.",
+            "reads": "Die Zeit, bis das Echo vom Boden des Blocks zurück ist.",
+            "why": "Prüft den Hin- und Rückweg. Die Quelle nennt 130 Mikrosekunden für 10 cm, gerundet; davon drei Viertel."
+          },
+          "detail": {
+            "title": "Bei 5 MHz: 0.31 mm getrennt",
+            "setting": "5 MHz, Gel, zwei Wellen je Klick.",
+            "reads": "Den kleinsten Abstand in der Tiefe, der getrennt wird.",
+            "why": "Prüft die halbe Klicklänge. Die Quelle rundet auf zwei Stellen; daher die Toleranz."
+          },
+          "reach": {
+            "title": "Bei 5 MHz: 12 cm tief",
+            "setting": "5 MHz, Gel.",
+            "reads": "Die Tiefe, aus der ein Echo hin und zurück 60 dB verliert.",
+            "why": "Prüft den Verlust je Zentimeter und Megahertz und dass der Weg doppelt zählt."
+          },
+          "gap": {
+            "title": "Durch den Luftspalt und zurück: 117 dB",
+            "setting": "5 MHz, Luft statt Gel.",
+            "reads": "Den Verlust an der Haut, hin und zurück.",
+            "why": "Prüft, dass beide Grenzen des Spalts und beide Richtungen gezählt sind.",
+            "step": "Aus der Impedanztabelle folgt für jede der beiden Grenzen der Anteil 1 − R, der durchgeht. Beide Anteile werden miteinander malgenommen, wegen des Rückwegs quadriert und in Dezibel umgerechnet."
+          }
+        }
+      },
+      "symbols": {
+        "ultrasound_R": "Anteil der Energie, der zurückkommt",
+        "ultrasound_Z1": "Impedanz vor der Grenze",
+        "ultrasound_Z2": "Impedanz hinter der Grenze",
+        "ultrasound_t": "Zeit vom Klick bis zum Echo",
+        "ultrasound_z": "Tiefe",
+        "ultrasound_c": "Schallgeschwindigkeit",
+        "ultrasound_Delta": "kleinster Abstand in der Tiefe, der getrennt wird",
+        "ultrasound_N": "Zahl der Wellen in einem Klick",
+        "ultrasound_lambda": "Wellenlänge",
+        "ultrasound_L": "Verlust hin und zurück",
+        "ultrasound_alpha": "Verlust je Zentimeter und Megahertz",
+        "ultrasound_f": "Frequenz des Klicks",
+        "ultrasound_R1": "Anteil, der an der ersten Grenze zurückkommt",
+        "ultrasound_R2": "Anteil, der an der zweiten Grenze zurückkommt"
+      }
+    }
+  }
+}

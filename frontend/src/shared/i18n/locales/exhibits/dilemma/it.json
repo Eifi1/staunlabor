@@ -1,0 +1,207 @@
+{
+  "experiments": {
+    "dilemma": {
+      "at": {
+        "game": "Due giocatori decidono nello stesso momento, senza parlarsi: cooperare o tradire. Se entrambi cooperano, ciascuno riceve 3 punti; se entrambi tradiscono, 1 a testa. Chi tradisce mentre l’altro coopera riceve 5 punti, l’altro nessuno.",
+        "dilemma": "Qualunque cosa faccia l’altro, tradire rende di più in questo round. Ma se entrambi tradiscono, stanno entrambi peggio che se avessero cooperato. Questo è il dilemma.",
+        "repeated": "Qui non si gioca una volta sola, ma round dopo round, e ciascuno vede che cosa l’altro ha fatto l’ultima volta. Giocate voi stessi contro una strategia, poi fate sfidare sette strategie, come nei tornei al computer di Robert Axelrod intorno al 1980."
+      },
+      "view_game": "I round della partita: in alto le vostre mosse, in basso quelle dell’avversario",
+      "view_table": "Il torneo: i punti per round di ogni strategia contro ciascuna",
+      "view_wins": "Partite vinte e punti per round di ogni strategia",
+      "view_duel": "Due «{{name}}» dopo un solo errore",
+      "strategy": {
+        "allc": "Coopera sempre",
+        "alld": "Tradisce sempre",
+        "tft": "Pan per focaccia",
+        "gtft": "Pan per focaccia generoso",
+        "wsls": "Pavlov",
+        "grim": "Rancoroso",
+        "random": "Caso"
+      },
+      "code": {
+        "allc": "ALLC",
+        "alld": "ALLD",
+        "tft": "TFT",
+        "gtft": "GTFT",
+        "wsls": "WSLS",
+        "grim": "GRIM",
+        "random": "RAND"
+      },
+      "about": {
+        "allc": "Coopera sempre, qualunque cosa succeda.",
+        "alld": "Tradisce sempre, qualunque cosa succeda.",
+        "tft": "Coopera per prima, poi fa ciò che l’altro ha fatto nel round precedente.",
+        "gtft": "Come «Pan per focaccia», ma dopo un tradimento coopera comunque nel {{g}} % dei casi.",
+        "wsls": "Vinci e resta, perdi e cambia: dopo un buon round (tentazione o ricompensa) ripete la sua mossa, dopo uno cattivo (punizione o paga del sempliciotto) cambia.",
+        "grim": "Coopera solo dopo un round in cui entrambi hanno cooperato: appena qualcuno ha tradito, tradisce da allora in poi, senza errori per sempre.",
+        "random": "Lancia una moneta a ogni round."
+      },
+      "short": {
+        "C": "C",
+        "D": "T"
+      },
+      "play": {
+        "title": "Giocate contro una strategia",
+        "hint": "Scegliete l’avversario, poi round dopo round «Cooperare» o «Tradire». Dopo ogni round la partita continua con la probabilità impostata; quando finisce, non lo sapete.",
+        "cooperate": "Cooperare",
+        "defect": "Tradire",
+        "new": "Nuova partita",
+        "opponent": "Avversario",
+        "you": "Voi",
+        "empty": "Nessun round giocato",
+        "caption": "Gli ultimi round: in alto le vostre mosse, in basso quelle dell’avversario, verde C per cooperare, rosso T per tradire; un anello segna una mossa sbagliata. Sotto ogni mossa i suoi punti.",
+        "mistake": "Errori per mossa",
+        "mistake_hint": "Quanto spesso una mossa va storta: si voleva cooperare e si tradisce, o viceversa, da voi come dall’avversario. I segni: 1 e 5 %, gli errori degli esempi.",
+        "rounds": "Round in media",
+        "rounds_hint": "Dopo ogni round la partita continua con la probabilità w, quindi dura in media 1/(1 − w) round. I segni: 3 round, da cui «Pan per focaccia» resiste a ogni intruso, e il secondo torneo di Axelrod, w = 0,99654, in media 289 round.",
+        "mine_tile": "I vostri punti",
+        "theirs_tile": "Punti dell’avversario",
+        "rounds_tile": "Round",
+        "my_mean": "I vostri punti per round",
+        "their_mean": "Avversario per round",
+        "status": {
+          "start": "Giocate la prima mossa.",
+          "played": "Round {{n}}, punteggio: voi {{you}}, l’avversario {{them}}.",
+          "over": "La partita è finita con il round {{n}}. Punteggio: voi {{you}}, l’avversario {{them}}.",
+          "slip_mine": "La vostra ultima mossa è andata storta.",
+          "slip_theirs": "L’ultima mossa dell’avversario è andata storta."
+        }
+      },
+      "tour": {
+        "title": "Torneo e popolazione",
+        "hint": "Ogni strategia gioca contro ciascuna, anche contro sé stessa, con gli errori e la durata impostati sopra, e riceve in media tanti punti per round. Poi ciascuna cresce in una popolazione in proporzione ai suoi punti, generazione dopo generazione.",
+        "taking_part": "Partecipano",
+        "temptation": "Tentazione T",
+        "temptation_hint": "Ciò che frutta tradire chi coopera; ricompensa 3, punizione 1 e paga del sempliciotto 0 restano. I segni: il 5 di Axelrod, e 4,5, con cui «Pavlov» resiste anche con errori.",
+        "generations": "Generazioni",
+        "mean": "Media",
+        "place": "Posto",
+        "rank": "{{rank}}º",
+        "table_caption": "Ciò che la strategia della riga riceve per round contro quella della colonna, più scuro quanto più; un triangolo dove ha ricevuto più del suo avversario, cioè ha vinto la partita. A destra la sua media su tutte e il suo posto nel torneo. ALLC coopera sempre, ALLD tradisce sempre, TFT pan per focaccia, GTFT pan per focaccia generoso, WSLS Pavlov, GRIM rancoroso, RAND caso.",
+        "status_first": "Primo posto: «{{name}}» con {{score}} punti per round.",
+        "status_alld": "«Tradisce sempre» non perde nessuna partita e si piazza {{place}} su {{of}}.",
+        "share_axis": "Quota in %",
+        "generation_axis": "Generazione",
+        "chart_caption": "Le quote delle strategie nella popolazione, da quote uguali, generazione dopo generazione.",
+        "status_leader": "Generazione {{g}}: è in testa «{{name}}» con il {{share}} %.",
+        "status_gone": "«Tradisce sempre» è estinta dalla generazione {{g}} (sotto un millesimo).",
+        "status_kept": "«Tradisce sempre» mantiene il {{share}} %."
+      },
+      "trick": {
+        "never_behind": "Chi tradisce sempre riceve in ogni singola partita almeno tanti punti quanto il suo avversario: mai la paga del sempliciotto, e l’avversario mai la tentazione. «Pan per focaccia», invece, non riceve mai più del suo avversario. Eppure nel torneo della pagina arriva secondo, e «Tradisce sempre» sesto su 7.",
+        "why": "I punti non premiano le vittorie. Chi restituisce il colpo lascia al traditore, dopo il primo round, solo la punizione, 1 punto per round; tra loro i gentili ricevono 3, round dopo round. Contro «Pan per focaccia» il traditore riceve 1,01 punti per round, «Pan per focaccia» contro sé stesso 3,00.",
+        "wins_caption": "Ogni strategia nel torneo della pagina, senza errori e di 289 round in media: verso destra le partite vinte (più punti dell’avversario), verso l’alto i suoi punti per round.",
+        "wins_axis": "partite vinte",
+        "score_axis": "punti per round",
+        "mistakes": "Con gli errori il quadro cambia. Un solo errore fa sì che due «Pan per focaccia» si restituiscano il colpo a turno fino all’errore successivo; due «Pavlov» tradiscono entrambi per un round e poi cooperano di nuovo. Con un errore ogni cento mosse «Tradisce sempre» vince perfino il torneo, con 2,35 punti per round, ma si estingue nella popolazione dalla generazione 56; dopo 200 generazioni «Pavlov» ha il 99,7 %.",
+        "duels_caption": "Due strategie uguali, 16 round senza caso; al quarto round una mossa va storta (anello)."
+      },
+      "model": {
+        "intro": "Ogni round è la stessa piccola tabella: la ricompensa R se entrambi cooperano, la punizione P se entrambi tradiscono; chi tradisce da solo riceve la tentazione T, l’altro la paga del sempliciotto S. Axelrod e Hamilton diedero nel 1981 le condizioni e i numeri con cui si giocavano i loro tornei.",
+        "rules": "Tradire conviene in ogni singolo round (T > R e P > S), il tradimento reciproco è peggio della cooperazione reciproca (R > P), e sfruttarsi a turno rende meno che cooperare (2R > T + S).",
+        "strategies": "Ognuna delle sette strategie è una prima mossa e quattro probabilità di cooperare: dopo ciascuno dei quattro ultimi round possibili, prima la propria mossa. «Pan per focaccia» è (1, 0, 1, 0), «Pavlov» (1, 0, 0, 1), «Rancoroso» (1, 0, 0, 0), «Caso» ½ ovunque.",
+        "generous": "Quanto spesso «Pan per focaccia generoso» coopera ancora dopo un tradimento: il più spesso possibile senza che un traditore riceva contro di lei più che contro «Pan per focaccia» (Molander 1985, Nowak e Sigmund). Con i numeri di Axelrod, un terzo.",
+        "trembling": "Un errore rovescia una mossa con probabilità ε: la probabilità x di cooperare diventa x′.",
+        "long_intro": "Dopo ogni round la partita continua con probabilità w; l’n-esimo round avviene quindi con probabilità wⁿ⁻¹. Sommando si ottiene:",
+        "long": "A sinistra «Pan per focaccia» contro sé stesso riceve R a ogni round; a destra il traditore contro «Pan per focaccia» riceve T una volta e poi sempre P.",
+        "stable": "«Pan per focaccia» resiste a ogni intruso se né il traditore né l’alternanza di tradimento e cooperazione ricevono contro di esso più di quanto esso riceva contro sé stesso (Axelrod e Hamilton 1981, la loro equazione 1).",
+        "stable_numbers": "Con i numeri di Axelrod ciò significa w ≥ 2/3: la partita deve durare in media almeno 3 round. Con w = ½ il traditore riceve contro «Pan per focaccia» esattamente 3 punti per round, quanto «Pan per focaccia» contro sé stesso. Contro «Pavlov» riceve (T + P)/2 = 3 per round, esattamente la ricompensa che «Pavlov» riceve contro sé stesso.",
+        "ecology_intro": "La popolazione: ogni strategia cresce in proporzione ai suoi punti contro tutta la popolazione. Sopra la media aumenta, sotto diminuisce.",
+        "ecology": "La nuova quota di una strategia: la vecchia per i suoi punti contro la popolazione, divisa per la media di tutte (l’analisi ecologica di Axelrod, la dinamica del replicatore).",
+        "mistakes_numbers": "Senza errori «Tradisce sempre» si estingue dalla generazione 20, «Caso» dalla 18; le cinque gentili si spartiscono il resto. Con un errore ogni cento mosse, restituire il colpo costa caro a «Pan per focaccia»: «Pavlov» lo scalza e dopo 200 generazioni ha il 99,7 %. Ma poiché il traditore riceve contro «Pavlov» esattamente R, con gli errori perfino di più, si impone poi «Rancoroso», che dopo un errore diventa traditore: dopo 1000 generazioni il 99,99 %. Con una tentazione di 4,5 «Pavlov» resta."
+      },
+      "symbols": {
+        "T": "tentazione: tradire da solo",
+        "R": "ricompensa: entrambi cooperano",
+        "P": "punizione: entrambi tradiscono",
+        "S": "paga del sempliciotto: cooperare da solo",
+        "g": "probabilità di cooperare dopo un tradimento",
+        "x": "probabilità di cooperare, come voluta",
+        "xp": "la stessa, come giocata",
+        "eps": "probabilità che una mossa vada storta",
+        "w": "probabilità di un altro round",
+        "p": "quota della strategia i",
+        "pstar": "la sua quota nella generazione successiva",
+        "V": "i suoi punti per round contro la popolazione",
+        "Vbar": "media di tutti i punti nella popolazione",
+        "a": "punti per round della strategia i contro j",
+        "ubar": "punti per round, in media sulla partita",
+        "pi0": "probabilità dei quattro stati al primo round",
+        "M": "matrice di transizione da un round al successivo",
+        "I": "matrice identità",
+        "u": "punti nei quattro stati",
+        "xi": "quota della strategia i",
+        "fi": "i suoi punti contro la popolazione",
+        "phi": "media di tutti i punti"
+      },
+      "computed": {
+        "system": "Una partita tra due strategie è una catena di Markov su quattro stati, le mosse dell’ultimo round: entrambi cooperano, solo io, solo l’altro, entrambi tradiscono. Dall’inizio e dalla matrice di transizione seguono esattamente i punti attesi dell’intera partita:",
+        "chain": "La somma su tutti i round, pesata con w elevato al round, è una serie geometrica di matrici; il suo valore è un’inversa, cioè quattro equazioni lineari.",
+        "solved": "La pagina le risolve con l’eliminazione di Gauss senza scambiare righe (la matrice è a diagonale dominante): 28 coppie per l’intero torneo. Ogni generazione è poi un passo della regola sopra, e questo è un passo di Euler dell’equazione del replicatore:",
+        "euler": "Un passo di Euler di lunghezza 1/φ dell’equazione del replicatore è esattamente la regola delle generazioni.",
+        "seeded": "La vostra partita e i duelli traggono i loro numeri casuali da un generatore con seme (Mulberry32), come le tre porte e i dadi: il round i prende i quattro numeri da 4i in poi, la scelta dell’avversario, il suo errore, il vostro errore e se la partita continua. Così la stessa partita dà lo stesso caso nel browser e sul server. Nulla di ciò viene salvato.",
+        "left_out": "Tralasciati: strategie con memoria più lunga, che imparano o contano i round (con un ultimo round noto è stabile solo «Tradisce sempre»); errori nel vedere anziché nel fare; mutazioni che riportano una strategia estinta; una popolazione finita con il suo caso."
+      }
+    },
+    "checks": {
+      "cases": {
+        "dilemma": {
+          "invade": {
+            "title": "Il traditore contro «Pan per focaccia», w = ½: 3 punti per round",
+            "setting": "Senza errori, un altro round con ½ dopo ciascuno, 2 round in media; numeri di Axelrod.",
+            "reads": "Quando «Pan per focaccia» gioca contro un altro «Pan per focaccia», riceve R a ogni mossa, in totale R/(1 − w). Tradire sempre contro «Pan per focaccia» riceve T alla prima mossa e poi P, quindi non può invadere se R/(1 − w) ≥ T + wP/(1 − w). Nessuna strategia può invadere «Pan per focaccia» se e solo se w ≥ (T − R)/(T − P) e w ≥ (T − R)/(R − S).",
+            "why": "Verifica la partita intera della pagina al limite della prima condizione, w = (5 − 3)/(5 − 1) = ½. A mano: (1 − ½)·(5 + ½·1/(1 − ½)) = 2,5 + 0,5 = 3 punti per round, esattamente R, quanto «Pan per focaccia» contro sé stesso."
+          },
+          "echo": {
+            "title": "Due «Pan per focaccia» con errori: 2,25 punti per round",
+            "setting": "Un errore ogni 20 mosse, 10 000 round in media.",
+            "reads": "Se giocano due «Pan per focaccia» e uno tradisce per errore, l’altro reagisce, e segue un’alternanza di cooperazione e tradimento. Con il rumore, in un gioco ripetuto all’infinito, «Pan per focaccia» contro sé stesso riceve solo (R + S + T + P)/4 per round.",
+            "why": "Verifica la soluzione esatta della pagina con errori contro la media dei quattro stati: (3 + 0 + 5 + 1)/4 = 2,25. La fonte intende un gioco infinito; con 10 000 round in media l’inizio si sente ancora, 0,035 % sopra."
+          },
+          "repair": {
+            "title": "Due «Pavlov» con un errore ogni cento: 2,95",
+            "setting": "Un errore ogni 100 mosse, 10 000 round in media.",
+            "reads": "Un errore di uno di due «Pavlov» provoca un solo round di punizione, poi entrambi tornano a cooperare. Con errori di probabilità ε, «Pavlov» contro sé stesso riceve R + ε(T + 2P + S − 4R) per round, trascurati i termini di ordine ε².",
+            "why": "Verifica la soluzione esatta contro il primo ordine della fonte: 3 + 0,01·(5 + 2 + 0 − 12) = 2,95. Il secondo ordine vale qui lo 0,04 %."
+          },
+          "exploited": {
+            "title": "Il traditore contro «Pavlov»: 3 punti per round",
+            "setting": "Senza errori, 10 000 round in media.",
+            "reads": "Tradire sempre sfrutta «Pavlov» un round su due, «Pan per focaccia» no. Tradire sempre riceve contro di esso (P + T)/2 per round; se (P + T)/2 supera R, scalza «Pavlov».",
+            "why": "Verifica la pagina contro la formula della fonte: (1 + 5)/2 = 3, esattamente R. Con i numeri di Axelrod il traditore contro «Pavlov» sta quindi proprio sul limite. La partita comincia con T; con 10 000 round in media è 3,3·10⁻⁵ sopra."
+          },
+          "generous": {
+            "title": "«Pan per focaccia generoso» perdona un terzo",
+            "setting": "I numeri di Axelrod 5, 3, 1, 0.",
+            "reads": "Molander calcolò che se, dopo un tradimento, si coopera con probabilità g(R, P, T, S) = min{1 − (T − R)/(R − S), (R − P)/(T − P)}, le strategie generose ottengono tra loro il punteggio più alto possibile senza che quelle avare facciano contro di esse meglio di «Pan per focaccia». Secondo Nowak e Sigmund si chiama GTFT.",
+            "why": "Verifica la strategia della pagina contro la formula: min{1 − 2/3, 2/4} = 1/3. Per 5, 3, 1, 0 la fonte dice «25 %»; dalla sua stessa formula segue un terzo."
+          },
+          "one_shot": {
+            "title": "Un solo round: «Tradisce sempre» sale al 21,6 %",
+            "setting": "Senza errori, un solo round (w = 0), tutte e sette in parti uguali, una generazione.",
+            "reads": "La quota p* di ogni strategia nella popolazione successiva è p·V/V̄, con V il suo punteggio e V̄ la media di tutti; chi sta sopra la media aumenta. Nel dilemma del prigioniero giocato una sola volta, tradire sempre è evolutivamente stabile.",
+            "why": "Verifica a mano le generazioni della pagina: cinque delle sette iniziano cooperando. Il traditore riceve (5·5 + 1 + 3)/7 = 29/7, le cinque (5·3 + 0 + 1,5)/7 = 16,5/7 ciascuna, «Caso» 22,75/7; la media è 134,25/49. Un settimo diventa 29/134,25 = 21,6 %."
+          }
+        }
+      },
+      "symbols": {
+        "dilemma_u": "punti per round del traditore contro «Pan per focaccia»",
+        "dilemma_u_tft": "punti per round di «Pan per focaccia» contro sé stesso",
+        "dilemma_u_wsls": "punti per round di «Pavlov» contro sé stesso",
+        "dilemma_u_alld": "punti per round del traditore contro «Pavlov»",
+        "dilemma_w": "probabilità di un altro round",
+        "dilemma_T": "tentazione",
+        "dilemma_R": "ricompensa",
+        "dilemma_P": "punizione",
+        "dilemma_S": "paga del sempliciotto",
+        "dilemma_eps": "probabilità che una mossa vada storta",
+        "dilemma_g": "probabilità di cooperare dopo un tradimento",
+        "dilemma_pstar": "quota del traditore dopo una generazione",
+        "dilemma_p": "la sua quota prima",
+        "dilemma_V": "i suoi punti contro la popolazione",
+        "dilemma_Vbar": "media di tutti i punti"
+      }
+    }
+  }
+}

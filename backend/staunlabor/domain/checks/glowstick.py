@@ -9,7 +9,7 @@ Bindel's and Roser and McCluskey's (1996, 1999) are behind a paywall and were no
 their values stand as Smith and Kraft report them.
 
 The page draws the browser port (``simulate/glowstick.ts``), held to this engine by
-``engine-cases.json``. The expected values are the sources' numbers, never the engine's.
+``simulate/cases``. The expected values are the sources' numbers, never the engine's.
 """
 
 from __future__ import annotations

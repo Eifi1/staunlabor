@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "polymer": {
+      "at": {
+        "hands": "En un vaso nadan 1200 moléculas, rojas y azules. Cada una tiene una mano en cada extremo, y una mano roja solo toma una azul. Así es en el nailon 6,6: unas llevan dos grupos ácidos, las otras dos grupos amino.",
+        "rod": "Encima cuelga una varilla de vidrio. Wallace Carothers describe el gesto en su patente del nailon: se toca la masa fundida con una varilla y se retira. Si la sigue un hilo, las cadenas son bastante largas.",
+        "play": "Elija cuántas manos están ocupadas, si faltan rojas y si algunas moléculas tienen tres manos. El vaso está calculado: en uno real hay una cantidad inimaginable de moléculas."
+      },
+      "view_scene": "Un vaso lleno de moléculas rojas y azules que se encadenan, con una varilla de vidrio encima",
+      "view_lengths": "Qué parte de las moléculas pequeñas está en cadenas de qué longitud",
+      "view_trick": "La longitud media de las cadenas según la parte de manos rojas ocupadas, del 90 al 100 %",
+      "scene": {
+        "short": "sin hilo",
+        "thread": "un hilo",
+        "net": "una red",
+        "longest": "mayor: {{n}}"
+      },
+      "chart": {
+        "axis": "eslabones en la molécula",
+        "counted": "contado",
+        "flory": "según Flory",
+        "caption": "En moléculas de qué longitud están las pequeñas. Barras: contadas en el vaso. Puntos: el cálculo de Flory, solo para moléculas con dos manos."
+      },
+      "trick": {
+        "axis": "manos rojas ocupadas",
+        "length": "eslabones de media",
+        "even": "tantas de cada una",
+        "one": "falta 1 de 100",
+        "five": "faltan 5 de 100",
+        "mark": "marca para un hilo: 88",
+        "caption": "La longitud media en el último diez por ciento. A su izquierda todo queda por debajo de diez eslabones."
+      },
+      "play": {
+        "title": "De la mano",
+        "hint": "Deje correr la película o mueva el primer control. Fíjese en los últimos puntos porcentuales.",
+        "again": "Mezclar de nuevo",
+        "even": "Justo las mismas",
+        "few": "Falta una de 100",
+        "three": "Con tres manos",
+        "mix": "Mezcla",
+        "progress": "Manos rojas ocupadas",
+        "progress_hint": "Hasta el 90 % pasa poco. La marca para un hilo está en el 98,9 % si la mezcla es justa.",
+        "balance": "Manos rojas por 100 azules",
+        "balance_hint": "Si faltan rojas, al final quedan libres manos azules y las cadenas dejan de crecer.",
+        "branched": "Manos rojas en moléculas de tres manos",
+        "branched_hint": "Una molécula con tres manos ramifica la cadena.",
+        "caption": "Cada trazo es una molécula; las de tres manos son estrellas de tres trazos. La estructura mayor está dibujada con fuerza, los puntos son manos libres. Lo que cuelga de la varilla se deduce de la longitud media calculada.",
+        "left_tile": "Moléculas que quedan",
+        "left_note": "de {{start}}",
+        "mean_tile": "Eslabones de media",
+        "largest_tile": "Eslabones en la mayor",
+        "mass_tile": "Masa molecular, si fuera nailon 6,6",
+        "mass_note": "marca: 10 000",
+        "most_tile": "Como máximo de media",
+        "most_note": "sin límite",
+        "net_tile": "Red desde",
+        "net_note": "nunca",
+        "alone_tile": "Todavía solas",
+        "status": {
+          "none": "Ninguna molécula sujeta aún a otra.",
+          "short": "De {{start}} moléculas quedan {{left}}, de {{mean}} eslabones de media: demasiado cortas para un hilo según la marca de Carothers.",
+          "stuck": "Faltan manos rojas: aunque todas estén ocupadas, las estructuras tendrán de media {{most}} eslabones como máximo, demasiado cortas para un hilo según la marca de Carothers. Ahora son {{mean}}.",
+          "thread": "De {{start}} moléculas quedan {{left}}, de {{mean}} eslabones de media: bastante largas para un hilo según la marca de Carothers.",
+          "net": "Desde el {{gel}} % crece una red, y la masa ya no fluye. La estructura mayor sujeta el {{share}} % de las moléculas pequeñas.",
+          "one": "Las {{start}} moléculas cuelgan de una sola cadena: bastante larga para un hilo según la marca de Carothers."
+        }
+      },
+      "model": {
+        "intro": "Una molécula larga hecha de muchas pequeñas se llama polímero. En el nailon crece eslabón a eslabón: un grupo ácido y un grupo amino se unen y se libera una molécula de agua. La nueva molécula vuelve a tener dos extremos libres, y cada trozo puede unirse a cualquier otro, también los largos con los largos.",
+        "count": "Cada unión hace de dos moléculas una. No hace falta más para la longitud media. Es la ecuación de Wallace Carothers, para tantas manos rojas como azules.",
+        "count_numbers": "Al 50 % son 2 eslabones, al 90 % 10, al 99 % 100 y al 99,5 % 200.",
+        "spread": "No todas las cadenas son igual de largas. Paul Flory supuso que cada mano está ocupada con la misma probabilidad, sin importar lo larga que ya sea su cadena. Una cadena tiene entonces n eslabones si n − 1 manos seguidas están ocupadas y la siguiente está libre.",
+        "spread_numbers": "Por eso las moléculas sueltas son siempre las más frecuentes. Al 90 %, una de cada diez moléculas del vaso sigue sola. Pero en ellas está solo una centésima parte de las moléculas pequeñas.",
+        "excess": "Si faltan manos rojas, las cadenas acaban con manos azules en los dos extremos. Entonces no se avanza más.",
+        "excess_numbers": "Si falta una de 100, son de media 199 eslabones como máximo; si faltan cinco, 39. En la práctica ayuda calentar: en dos ejemplos Carothers añadió un 5 % de más de una clase y aun así obtuvo un polímero que se podía hilar. Parte del exceso puede evaporarse hasta que al final la mezcla es casi exacta.",
+        "net_intro": "Una molécula con tres manos ramifica la cadena. De cada ramificación salen dos caminos nuevos. Si de media más de uno lleva a otra ramificación, la molécula ya no termina.",
+        "net": "A partir de esta parte hay en el modelo una red sin fin. Al principio es diminuta y crece deprisa. Lo calcularon Paul Flory y Walter Stockmayer.",
+        "net_numbers": "Si todas las moléculas rojas tienen tres manos, el punto está en el 70,7 %. Allí la longitud media es solo de 6,6, porque quedan muchas moléculas pequeñas. Al 80 % la red ya sujeta el 81 % del vaso. Si solo una de cada diez manos rojas está en una molécula de tres manos, empieza en el 95,3 %. La baquelita es una red así.",
+        "net_measured": "Un informe para la NASA de 1971 lo comprobó en el laboratorio. Donde empieza la red, la masa se vuelve tan viscosa que ya no fluye; así se la reconoce. En las mezclas sencillas con exceso de la clase de dos manos, la red apareció donde dice la ecuación de Flory. Con otra molécula de tres manos llegó más tarde. Los autores suponen que allí las partes se estorbaban."
+      },
+      "computed": {
+        "draw": "El vaso se cuenta. Todas las manos rojas se ponen en un orden al azar y todas las azules en otro; luego la primera roja toma la primera azul, y así sucesivamente. «Mezclar de nuevo» sortea otro orden. Aquí las cadenas de dos manos no se cierran en anillos, como supuso Flory: una mano roja que lo haría toma la siguiente azul.",
+        "share": "Cuánto sujeta la red se deduce de una pregunta a cada mano roja: ¿el camino que pasa por ella termina en algún sitio? La respuesta está a los dos lados de una ecuación, y de ella se despeja.",
+        "share_numbers": "Una molécula pequeña no pertenece a la red si todos los caminos que salen de ella terminan.",
+        "mark": "La marca para un hilo es un número de una patente, no un límite medido. En realidad la masa se vuelve poco a poco más tenaz y más fácil de hilar.",
+        "film": "La película no es un reloj. En ella las manos rojas libres se reducen a la décima parte cada cuatro segundos. Con un catalizador, la longitud media crece por igual con el tiempo: pasar de 10 a 100 eslabones tarda entonces diez veces más que pasar de 1 a 10.",
+        "left_out": "Se han dejado fuera los anillos, que las cadenas reales también forman, y el agua, que deshace uniones si no se retira. También cómo se enredan las cadenas; eso es lo que mantiene unido un hilo real."
+      },
+      "sweet": {
+        "count": "Cada apretón de manos hace de dos moléculas una. Con 90 de 100 manos rojas ocupadas, de diez moléculas queda una: las cadenas tienen de media diez eslabones. Con 99 de 100 tienen cien, con 99,5 doscientos. Casi toda la longitud aparece al final.",
+        "thread": "¿Desde cuándo es eso un hilo? En una patente de 1937 Carothers reivindicó sustancias con una masa molecular de 10 000 o más. Pasado al nailon 6,6 son 88 eslabones, y el 98,9 % de las manos tiene que estar ocupado. No es un límite nítido.",
+        "wax": "Lo cerca que están la cera y el hilo lo muestra un éster de la misma patente. Con una masa molecular de unos 3000 era una cera quebradiza, según la ecuación de Carothers ya terminada al 97,6 %. Siete días de calor y alto vacío sacaron lo que aún era volátil, como el agua. Después se podía estirar en fibras fuertes.",
+        "factory": "El nailon 6,6 comercial tenía en 1966 una masa molecular de 15 000 a 18 000. Son de media de 133 a 159 eslabones, es decir, del 99,2 al 99,4 % de las manos ocupadas."
+      },
+      "symbols": {
+        "X": "longitud media de las cadenas, en eslabones",
+        "p": "parte de manos rojas ocupadas",
+        "N0": "moléculas al principio",
+        "N": "moléculas ahora",
+        "n": "longitud de una cadena, en eslabones",
+        "Pn": "parte de cadenas con n eslabones entre todas las cadenas",
+        "r": "manos rojas por cada azul, como máximo 1",
+        "rho": "parte de las manos rojas que está en moléculas de tres manos",
+        "pc": "parte de manos rojas ocupadas en la que empieza la red",
+        "a": "probabilidad de que el camino por una mano roja termine en algún sitio",
+        "q": "probabilidad de que el camino por una mano roja llegue a la siguiente molécula roja"
+      }
+    },
+    "checks": {
+      "cases": {
+        "polymer": {
+          "hundred": {
+            "title": "99 % ocupadas: 100 eslabones",
+            "setting": "Tantas manos rojas como azules, 99 % ocupadas.",
+            "reads": "Wikipedia: una longitud media de 100 exige p = 99 %.",
+            "why": "Comprueba que el vaso contado sigue la ecuación de Carothers: de 1200 moléculas, 1188 uniones dejan 12."
+          },
+          "excess": {
+            "title": "Falta una de 100: 199 como máximo",
+            "setting": "99 manos rojas por 100 azules, 99,9 % ocupadas.",
+            "reads": "Wikipedia: con un exceso del 1 %, r = 0,99, la longitud media es 199 como máximo.",
+            "why": "Comprueba el límite que pone una mezcla inexacta. Se compara la casilla «Como máximo de media»."
+          },
+          "alone": {
+            "title": "Al 90 % una de cada diez sigue sola",
+            "setting": "Tantas manos rojas como azules, 90 % ocupadas.",
+            "reads": "Wikipedia: la parte de cadenas con x eslabones es (1 − p)·p^(x−1). Para x = 1 y p = 0,9 es 0,1.",
+            "why": "Comprueba el principio de la distribución de Flory. Se compara el cálculo de la página; en este sorteo están solas 10 de 120."
+          },
+          "ten_thousand": {
+            "title": "Masa molecular 10 000: 98,9 % ocupadas",
+            "setting": "Tantas manos rojas como azules, 98,9 % ocupadas.",
+            "reads": "Un par en el nailon 6,6, C₁₂H₂₂N₂O₂, pesa 226,32 g/mol, y un eslabón 113,16. La marca de Carothers de 10 000 son 88,4 eslabones.",
+            "why": "Comprueba dónde empieza el hilo en la página. La marca viene de la patente de Carothers; pasarla al nailon 6,6 es cosa nuestra.",
+            "step": "De X = 1/(1 − p) sale p = 1 − 1/X, con X = 10 000/113,16."
+          },
+          "net": {
+            "title": "Todas las rojas con tres manos: red desde el 70,7 %",
+            "setting": "Tantas manos de cada clase, todas las moléculas rojas con tres manos, 70 % ocupadas: justo antes.",
+            "reads": "Wikipedia: el punto está en 1/√(r·(1 + ρ·(f − 2))). Con r = 1, ρ = 1 y f = 3 manos es 1/√2.",
+            "why": "Comprueba dónde empieza la red."
+          },
+          "edge": {
+            "title": "Medido: dónde no llega la red",
+            "setting": "La mitad de las manos rojas en moléculas de tres manos, dos rojas por tres azules, 99,9 % ocupadas.",
+            "reads": "Informe para la NASA, 1971: la red empezó donde hay 1 + P manos sobrantes por cada una de las otras. P es la parte en moléculas de tres manos. Con P = 0,5 son tres azules por dos rojas, y solo la última mano roja trae la red.",
+            "why": "Comprueba el comienzo de la red con mediciones en vez de con la fórmula. En una de las clases estudiadas, la ramificación medida quedó hasta un 0,6 % fuera de la teoría. La página calcula solo hasta el 99,9 %; por eso el vaso está justo antes."
+          }
+        }
+      },
+      "symbols": {
+        "polymer_X": "longitud media de las cadenas, en eslabones",
+        "polymer_p": "parte de manos rojas ocupadas",
+        "polymer_r": "manos rojas por cada azul",
+        "polymer_P1": "parte de moléculas sueltas",
+        "polymer_M": "masa molecular, marca para un hilo",
+        "polymer_m": "masa de un eslabón",
+        "polymer_pc": "parte de manos rojas ocupadas en la que empieza la red",
+        "polymer_rho": "parte de las manos rojas en moléculas de tres manos"
+      }
+    }
+  }
+}

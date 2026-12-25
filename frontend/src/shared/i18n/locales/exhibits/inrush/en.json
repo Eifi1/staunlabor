@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "inrush": {
+      "at": {
+        "bulb": "A light bulb whose tungsten wire has grown thinner at one place. In the model that place would still bear steady light. Press “Switch on” and watch it through the lens.",
+        "play": "Set how much of the diameter is missing there, and try to light the same lamp unharmed: with a voltage that rises slowly, or with a wire that is warm already."
+      },
+      "view_scene": "A light bulb and beside it, under a lens, the thin place of its wire, both in the colour of their heat",
+      "view_chart": "Above, the current; below, the temperature of the wire and its thin place, from switching on",
+      "view_limit": "How hot a place becomes that has lost ever more of its diameter: at switching on and in steady light",
+      "scene": {
+        "current": "Current",
+        "wire": "Wire",
+        "spot": "thin place",
+        "parted": "burnt through"
+      },
+      "chart": {
+        "current": "Current",
+        "heat": "Temperature",
+        "melts": "Tungsten melts:",
+        "spot": "thin place",
+        "wire": "rest of the wire",
+        "dashed": "dashed: in steady light",
+        "time": "time up to",
+        "caption": "The current is largest in the first instant and falls as the wire grows hot. The thin place runs ahead of the rest of the wire."
+      },
+      "limit": {
+        "start": "at switching on",
+        "steady": "in steady light",
+        "heat": "Hottest temperature",
+        "melts": "tungsten melts",
+        "thinner": "share of the diameter missing",
+        "caption": "The 100-watt lamp in the model, switched on cold. Where a line reaches the melting point, the lamp burns out."
+      },
+      "play": {
+        "title": "Switching on",
+        "hint": "A lamp for 120 V. Time runs much slowed down; the time slider stops at any moment.",
+        "caption": "On the left the lamp, on the right its thin place, enlarged. Time passes {{times}} times more slowly here.",
+        "switch_on": "Switch on",
+        "lamp": "Lamp",
+        "thinner": "Thin place: missing",
+        "thinner_hint": "The share of the diameter that is missing at this place. The mark shows from where on it melts at this start.",
+        "ramp": "Voltage rises within",
+        "ramp_hint": "0 means the full voltage at once, as with an ordinary switch.",
+        "start": "Wire before switching on",
+        "start_hint": "293 K is 20 °C. At about 800 K a wire begins to glow.",
+        "time": "Time since switching on",
+        "time_hint": "Shows every moment by itself.",
+        "current_tile": "Largest current",
+        "current_note": "{{times}} times the current in steady light, {{a}} A",
+        "resistance_tile": "Resistance at 20 °C",
+        "resistance_note": "in steady light {{ohm}} Ω",
+        "peak_tile": "Thin place at most",
+        "steady_tile": "Thin place in steady light",
+        "limit_tile": "This much may be missing at this start",
+        "limit_note": "in steady light {{share}}",
+        "lit_tile": "90 % of the light after",
+        "never_lit": "burnt out before",
+        "wear_tile": "Thin place evaporates faster",
+        "wear_note": "at its hottest {{times}} times as fast as the wire in steady light",
+        "life_tile": "Life in steady light",
+        "status": {
+          "off": "The current is off, the wire is at {{k}} K.",
+          "running": "The current is on.",
+          "rising": "After {{ms}} ms the current is {{a}} A. The wire is at {{wire}} K, the thin place at {{spot}} K.",
+          "melted": "Burnt out after {{ms}} ms: the thin place melts while the rest of the wire is only at {{wire}} K.",
+          "would_hold": "In steady light it would be at {{spot}} K and hold.",
+          "never_holds": "It would melt in steady light too.",
+          "even": "The wire is equally thick everywhere and holds. In steady light it is at {{wire}} K.",
+          "held": "The lamp holds: the thin place reaches {{peak}} K at most, and {{spot}} K in steady light."
+        }
+      },
+      "model": {
+        "intro": "A cold metal conducts better than a hot one. In tungsten, the metal of the filament, the difference is very large.",
+        "resistance": "The resistance grows a little faster than the temperature, counted from absolute zero. The exponent is fitted to measurements.",
+        "wire": "The current heats the wire, its glow cools it. What is left over makes it hotter, until the two are equal.",
+        "numbers": "The model's 100-watt lamp has 9.2 Ω cold and 144 Ω hot. So in the first instant 13.0 A flow instead of 0.83 A, 15.6 times as much, and heat with 1558 W. After 10 ms it is still 2.4 times as much. In steady light the wire is at 2814 K.",
+        "spot_intro": "The same current flows through the thin place as through the whole wire. There it has less room: it heats more strongly, and there is less metal to warm.",
+        "spot": "If the share d of the diameter is left, the heating is 1/d² times as strong, the metal d² times as much and the glowing surface d times as large. With d = 0.9 the place warms 1.5 times as fast at first.",
+        "steady": "In steady light the thin place is only a little hotter than the rest of the wire: with d = 0.9 it is 3054 K instead of 2814 K.",
+        "wear": "Hot tungsten evaporates. Only a little more heat makes it much faster, and the thin place grows thinner still.",
+        "wear_numbers": "With 5 % missing, a place is at 2929 K in steady light and evaporates 3.6 times as fast as the rest of the wire. If it stayed that hot, it would last 0.95/3.6 in the model, or 26 % of that wire's life; in fact it grows hotter the thinner it gets. At a cold start it briefly reaches 3151 K and at that moment evaporates 34 times as fast as the rest of the wire does in steady light. That is soon over: in the model one start wears it only as much more as just under half a second of burning. So it grows thinner mainly in steady light. Once it is thin enough, it melts the next time the lamp is switched on.",
+        "real": "The model takes a thin place some millimetres long. In 21 ms heat creeps about one millimetre along tungsten; a shorter place is cooled by its neighbours and bears more. That thin places burn through at switching on is described by the German Wikipedia too; the numbers here are the model's, not measured.",
+        "glow": "Why the wire first glows red and then white is shown by another exhibit:"
+      },
+      "computed": {
+        "system": "Two equations run together: the wire's temperature sets the current, and the current heats the thin place. When that melts, the circuit is open and the wire cools.",
+        "step": "The time step is short while something warms fast: wire and thin place grow at most some 8 K hotter in one step.",
+        "solved": "The classical Runge–Kutta method does the reckoning. How thin the place may be at most is found by halving sixteen times. The four lamps' wire length, thickness and temperature come from a paper by D. C. Agrawal (2017), after data from General Electric.",
+        "left_out": "Left out are the heat that creeps along the wire, the gas in the bulb, the leads and the arc that may follow once the wire has parted. The voltage here is steady. On the mains it swings; switched on at its crest, the first instant's current is √2 times larger still."
+      },
+      "sweet": {
+        "trick": "In steady light the hot wire limits the current, for the whole lamp and for the thin place too. At switching on, the rest of the wire is still cold and lets a large current through. The thin place is hot already and still gets the current of a cold lamp.",
+        "numbers": "So it shoots past its later temperature. With 10 % of the diameter missing, it melts in the model after 21 ms at 3695 K, while the rest of the wire is only at 1849 K. At a cold start at most 9.6 % may be missing, in steady light 30 %. So a lamp can shine with a thin place and not survive the next switching on.",
+        "gentle": "It helps to avoid the large current. If the voltage rises over half a second, the same place reaches only 3061 K; if the wire is at 800 K beforehand, 3291 K. It bears both."
+      },
+      "symbols": {
+        "R": "resistance of the wire",
+        "R0": "resistance at 20 °C",
+        "T": "temperature of the wire",
+        "T0": "room temperature, 293 K",
+        "m": "mass of the wire",
+        "c": "specific heat of tungsten, growing with the temperature",
+        "V": "voltage, 120 V",
+        "sigma": "Stefan–Boltzmann constant",
+        "epsilon": "emissivity: how much tungsten glows compared with a black body",
+        "delta": "share of the surface that shines outwards; the rest of the coil shines on itself",
+        "A": "surface of the wire",
+        "t": "time",
+        "d": "diameter of the thin place over the wire's",
+        "Ts": "temperature of the thin place",
+        "I": "current, the same all along the wire",
+        "Rs": "resistance the whole wire would have at the thin place's temperature",
+        "w": "how many times faster the thin place evaporates",
+        "H": "heat of vaporization of tungsten, 774 kJ/mol",
+        "Rgas": "gas constant",
+        "h": "time step",
+        "te": "time shown",
+        "rate": "fastest warming at that moment"
+      }
+    },
+    "checks": {
+      "cases": {
+        "inrush": {
+          "cold": {
+            "title": "Cold, a fifteenth of the resistance",
+            "setting": "100 W, an even wire, cold, full voltage.",
+            "reads": "Wikipedia: a 100-watt, 120-volt lamp has 144 Ω when lit and about 9.5 Ω cold.",
+            "why": "Checks the leap of the current: 15.6 times against 15.2 times. 5 % are allowed, since the source rounds."
+          },
+          "burns": {
+            "title": "The wire is at 2814 K",
+            "setting": "100 W, an even wire, cold, full voltage.",
+            "reads": "D. C. Agrawal (2017), Table IIb: 2814 K in steady light, 88 % of the surface shine outwards.",
+            "why": "Checks that heating and glow are equal at the source's temperature: 2814 K on both sides."
+          },
+          "lit": {
+            "title": "Bright after 0.13 s",
+            "setting": "100 W, an even wire, cold, full voltage.",
+            "reads": "General Electric, quoted by Agrawal: 90 % of the light is there after 0.13 s on average.",
+            "why": "Checks the warming against a measurement: 0.11 s in the model. 20 % are allowed; the model lacks gas and leads."
+          },
+          "lit_large": {
+            "title": "The big lamp takes 0.67 s",
+            "setting": "1000 W, an even wire, cold, full voltage.",
+            "reads": "The same table: 0.67 s for the 1000-watt lamp.",
+            "why": "Checks the model where it does worst: 0.54 s. 25 % are allowed."
+          },
+          "service": {
+            "title": "1 % thinner costs a quarter of the life",
+            "setting": "100 W, 1 % of the diameter missing, cold, full voltage.",
+            "reads": "Wikipedia: a variation of the diameter of only 1 % reduces the service life by 25 %.",
+            "why": "Checks how fast the thin place evaporates: 23 % in the model. 10 % deviation from the rule of thumb are allowed."
+          },
+          "spot": {
+            "title": "10 % thinner: 8.5 % hotter in steady light",
+            "setting": "100 W, 10 % of the diameter missing, cold, full voltage.",
+            "reads": "Agrawal: the resistance grows as T to the power 1.214, the glow as T to the power 4 and the emissivity as T to the power 1.0748.",
+            "why": "Checks the thin place's temperature in steady light: 1.085 times the wire's by both ways.",
+            "step": "The source does not speak of thin places. If the place is r times as hot, the current heats it r^1.214/d² times as strongly and it glows d·r^5.0748 times as much. Found by halving until the two are equal."
+          }
+        }
+      },
+      "symbols": {
+        "inrush_R": "resistance of the hot wire",
+        "inrush_R0": "resistance at 20 °C",
+        "inrush_T": "temperature of the wire",
+        "inrush_T0": "room temperature, 293 K",
+        "inrush_V": "voltage, 120 V",
+        "inrush_sigma": "Stefan–Boltzmann constant",
+        "inrush_epsilon": "emissivity of tungsten",
+        "inrush_delta": "share of the surface that shines outwards",
+        "inrush_A": "surface of the wire",
+        "inrush_t90": "time to 90 % of the light",
+        "inrush_d": "diameter of the thin place over the wire's",
+        "inrush_w": "how many times faster the thin place evaporates",
+        "inrush_r": "temperature of the thin place over the wire's"
+      }
+    }
+  }
+}

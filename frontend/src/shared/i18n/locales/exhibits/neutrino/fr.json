@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "neutrino": {
+      "at": {
+        "crowd": "Dans le Soleil, l’hydrogène devient de l’hélium. Il en naît des neutrinos : des particules presque sans masse et sans charge. Chaque seconde, 65 milliards arrivent sur chaque centimètre carré, à peu près l’ongle d’un pouce. Presque tous passent au travers : du pouce, de la Terre, de tout.",
+        "tank": "Au fond d’une montagne du Japon se trouve Super-Kamiokande, une cuve de 50 000 tonnes d’eau. Très rarement, un neutrino y heurte un électron. L’électron luit un instant en bleu, et des capteurs de lumière tout autour voient l’anneau de lumière sur la paroi.",
+        "page": "Ici tourne une telle cuve, une heure à chaque seconde. Vous choisissez combien d’eau elle contient et quelle force le choc doit avoir pour compter."
+      },
+      "view_scene": "Une cuve d’eau que des neutrinos traversent tout droit en traits, tous venus de la direction du Soleil ; de temps en temps, un électron heurté s’illumine avec un cône et un anneau de lumière",
+      "view_hours": "Combien de coups a comptés chacune des 48 dernières heures, en colonnes, et combien on en attend en moyenne",
+      "view_lead": "Combien de neutrinos traversent un mur de plomb selon son épaisseur, de 100 kilomètres à 10 000 années-lumière, pour les neutrinos rapides et les courants",
+      "scene": {
+        "hour": "Heure {{hour}}",
+        "hits": "Coups : {{hits}}",
+        "day": "Jour : d’en haut",
+        "night": "Nuit : à travers la Terre"
+      },
+      "hours": {
+        "axis": "Coups à chaque heure",
+        "due": "attendus en moyenne : {{due}}",
+        "hour": "heure",
+        "caption": "Les 48 dernières heures. Chaque coup vient tout seul, sans égard aux autres : c’est pourquoi ils se bousculent dans une heure et manquent dans la suivante."
+      },
+      "lead": {
+        "axis": "Combien passent, en %",
+        "earth": "Terre",
+        "sun": "jusqu’au Soleil",
+        "year": "1 année-lum.",
+        "fast": "rapides",
+        "common": "courants",
+        "thick": "épaisseur du plomb",
+        "caption": "Un mur de plomb, calculé dans ce modèle. L’échelle va de la Terre à l’année-lumière, car chaque pas de même longueur signifie tant de fois plus. Les points sont là où la moitié a heurté quelque chose."
+      },
+      "play": {
+        "title": "Laissez compter la cuve",
+        "hint": "Regardez d’abord combien il se passe peu de choses. Prenez ensuite un vingtième de l’eau, ou laissez les neutrinos tels qu’ils sont nés dans le Soleil.",
+        "caption": "Les traits sont des neutrinos, très ralentis et incomparablement moins nombreux qu’en réalité. Le trajet du Soleil est simplifié : à midi juste au-dessus de la cuve, à minuit au-dessous. Les neutrinos viennent alors à travers la Terre, et il y en a tout autant.",
+        "change": "En sortant du Soleil",
+        "changes": {
+          "measured": "la plupart changent de sorte",
+          "none": "aucun ne change"
+        },
+        "water": "Eau qui compte",
+        "water_hint": "Le repère : les 22 500 tonnes les plus au centre de Super-Kamiokande, le maximum qui y compte. Ce qui s’allume plus au bord est écarté, car la paroi et la roche rayonnent elles-mêmes.",
+        "least": "Plus petit choc qui compte",
+        "least_hint": "Énergie de mouvement de l’électron heurté. Le repère : 3,5 MeV à Super-Kamiokande. En dessous, les coups se perdent dans la radioactivité naturelle. À 0, chaque coup compte, même sans lumière.",
+        "day": "Un jour de plus",
+        "tiles": {
+          "per_day": "Coups par jour",
+          "unchanged": "si aucun ne change",
+          "kept": "En reste après le changement",
+          "wait": "En moyenne un coup toutes les",
+          "widest": "Plus grand écart avec la direction du Soleil"
+        },
+        "per_hit": "Pour chaque coup, {{count}} neutrinos traversent l’eau comme s’il n’y avait rien.",
+        "status": {
+          "none": "On attend en moyenne {{day}} coups par jour. Laissez filer les heures.",
+          "going": "Heure {{hour}}. Coups jusqu’ici : {{hits}} ; attendus en moyenne : {{due}}. Passés à travers l’eau : {{through}} neutrinos.",
+          "done": "30 jours ont passé. Coups : {{hits}} ; attendus en moyenne : {{due}}. Passés à travers l’eau : {{through}} neutrinos."
+        }
+      },
+      "model": {
+        "intro": "Trois nombres décident : combien de neutrinos arrivent, quelle chance l’un d’eux a de heurter un électron, et combien d’électrons attendent dans la cuve. Le premier est immense, le deuxième infime, le troisième de nouveau immense.",
+        "flux": "La lumière du Soleil révèle combien de neutrinos arrivent. Pour chaque noyau d’hélium né dans le Soleil, il y a 26,73 MeV d’énergie et deux neutrinos, qui dans le cas le plus courant en emportent ensemble 0,59 MeV. (Un mégaélectronvolt, MeV, est une très petite quantité d’énergie.) De 1361 watts par mètre carré découlent 65 milliards de neutrinos par centimètre carré et par seconde.",
+        "strike": "Quelle est la taille de la cible qu’offre un électron à un neutrino, répartie selon l’énergie T que reçoit l’électron. Multipliée par (ħc)², c’est une surface en cm². Les couplages disent avec quelle force les sortes agissent sur les électrons.",
+        "strike_numbers": "Neuf neutrinos du Soleil sur dix portent au plus 0,42 MeV. Ils ne donnent pas plus de 0,26 MeV à un électron : avec cela, il ne luit pratiquement pas dans l’eau. La cuve ne voit que de rares neutrinos rapides, issus de la désintégration du bore 8, 5,25 millions par cm² et par seconde, un sur 12 000. Pour eux, la cible d’un électron mesure en moyenne 6·10⁻⁴⁴ cm².",
+        "day": "Coups pendant le temps t : neutrinos par centimètre carré, fois électrons, fois cible. Deux fois plus d’eau donne deux fois plus de coups, attendre deux fois plus longtemps aussi.",
+        "day_numbers": "Dans 22 500 tonnes d’eau, il y a 7,5·10³³ électrons. Si l’on ne compte que les chocs à partir de 3,5 MeV et si chaque neutrino restait tel qu’il est né, cela ferait 98 coups par jour.",
+        "change": "Il y a trois sortes : neutrinos électroniques, muoniques et tauiques. Le Soleil ne fait que la première. En sortant, la plupart des rapides deviennent des deux autres sortes, qui heurtent bien plus rarement les électrons. Voici ce qui reste des coups.",
+        "change_numbers": "L’observatoire SNO, au Canada, a mesuré que 34 % des rapides sont encore des neutrinos électroniques. Comme les autres heurtent aussi de temps en temps, il reste 45 % des coups : 44 par jour. Des mesures plus anciennes n’avaient trouvé qu’un tiers à la moitié des neutrinos attendus, et longtemps personne ne sut pourquoi. La preuve que les neutrinos changent de sorte a valu le prix Nobel 2015 à Takaaki Kajita et Arthur McDonald.",
+        "wall": "Combien traversent un mur d’épaisseur x sans rien heurter. Dans le plomb, les neutrinos heurtent surtout des noyaux atomiques entiers. Le noyau ne tressaille qu’à peine, et dans la cuve cela ne donne pas de lumière.",
+        "wall_numbers": "Les manuels parlent volontiers d’une année-lumière de plomb. Pour les neutrinos les plus courants du Soleil, le modèle donne 4,7 années-lumière avant que la moitié ait heurté quelque chose. Pour les rapides, 450 fois la distance au Soleil suffit.",
+        "real": "Et en réalité ? De 2008 à 2018, Super-Kamiokande a trouvé environ 65 400 coups en 2970 jours de mesure, 22 par jour. Pour les séparer d’autres éclairs, l’analyse en rejette aussi beaucoup de vrais. Si on les rajoute, on arrive à 43 par jour. Le modèle donne 44. S’il est si proche, c’est avec un peu de chance, car ses données ne sont exactes qu’à un dixième près environ."
+      },
+      "computed": {
+        "mean": "Les neutrinos rapides ont toutes les énergies jusqu’à 16 MeV. La page fait la moyenne de la cible sur leur distribution (d’après Bahcall et d’autres), en 160 pas. Sur l’énergie de l’électron, la formule ci-dessus se somme exactement.",
+        "hours": "Personne ne sait quand viendra un coup ; seulement combien en moyenne. Pour chaque heure, la page tire au sort combien il y en aura.",
+        "poisson": "La probabilité d’avoir exactement k coups en une heure si l’on en attend λ en moyenne (loi de Poisson). Avec 1,8 par heure, une heure sur six reste vide. Dans le premier passage de cette page, le plus calme des 30 jours a 32 coups, le plus animé 58.",
+        "left_out": "Laissé de côté : que la cuve ne mesure l’énergie et la direction qu’à peu près et ne reconnaît pas chaque éclair ; tous les autres éclairs dans l’eau ; que la chance de changer de sorte dépend un peu de l’énergie, du jour et de la nuit ; que la Terre est plus proche du Soleil en janvier ; de petites corrections de la cible, d’environ 2 %. Pour la Terre, la page prend une boule partout de même densité."
+      },
+      "sweet": {
+        "trick": "L’astuce : on n’attrape pas un neutrino précis, on dispose énormément de cibles et on attend. Qu’un neutrino passe devant 10³³ électrons ou 10³³ neutrinos devant un électron, la chance d’un coup est la même. Avec 7,5·10³³ électrons dans la cuve et un flot qui ne tarit jamais, presque jamais devient 44 fois par jour.",
+        "wall": "Ne peut-on pas les arrêter ? Des plus courants, la moitié traverserait encore un mur de plomb de {{lead}} années-lumière. La Terre n’est rien à côté : sur {{flux}} neutrinos qui chaque seconde passent par un centimètre carré et par son centre, {{strikes}} en moyenne heurtent quelque chose dans ce modèle.",
+        "sun": "Comment sait-on que les coups viennent du Soleil ? L’électron repart presque dans la direction du choc : à partir de 3,5 MeV, à 25° près au plus. Les anneaux de lumière pointent donc à l’opposé du Soleil, vers le bas le jour, vers le haut la nuit.",
+        "cherenkov": "Pourquoi l’électron luit dans l’eau :",
+        "fusion": "D’où viennent les neutrinos :",
+        "shielding": "Un rayonnement que l’on peut arrêter :"
+      },
+      "symbols": {
+        "flux": "tous les neutrinos du Soleil, par surface et par temps",
+        "sunlight": "lumière du Soleil au-dessus de l’air",
+        "helium": "énergie par noyau d’hélium formé",
+        "own": "dont emportée par les neutrinos",
+        "sigma": "cible (section efficace)",
+        "recoil": "énergie que reçoit l’électron",
+        "energy": "énergie du neutrino",
+        "mass": "énergie au repos de l’électron, 0,511 MeV",
+        "fermi": "constante de Fermi, intensité de la force faible",
+        "couplings": "couplages : 0,960 et 0,494 pour les neutrinos électroniques, −0,040 et −0,506 pour les autres",
+        "hits": "nombre de coups",
+        "fast_flux": "neutrinos rapides (bore 8), toutes sortes",
+        "electrons": "nombre d’électrons dans l’eau",
+        "mean_sigma": "cible pour les neutrinos électroniques, moyenne sur leurs énergies",
+        "mean_other": "la même pour les muoniques et tauiques",
+        "time": "temps",
+        "kept": "part des coups qui reste",
+        "survive": "part qui reste neutrino électronique, 0,34",
+        "through": "neutrinos derrière et devant le mur",
+        "atoms": "atomes par volume",
+        "thickness": "épaisseur du mur",
+        "charge": "charge faible du noyau, presque son nombre de neutrons",
+        "protons": "nombre d’électrons de l’atome",
+        "sigma_e": "cible d’un électron",
+        "chance": "probabilité de k coups",
+        "count": "coups dans l’heure",
+        "due": "coups attendus en moyenne"
+      }
+    },
+    "checks": {
+      "cases": {
+        "neutrino": {
+          "crowd": {
+            "title": "65 milliards par centimètre carré",
+            "setting": "La cuve de la page telle qu’au début. Les curseurs n’importent pas ici.",
+            "reads": "Chaque seconde, quelque 65 milliards de neutrinos solaires traversent chaque centimètre carré de la Terre tourné vers le Soleil.",
+            "why": "Vérifie que la page trouve le bon nombre à partir de la seule lumière du Soleil. On admet ce que laissent ouvert les deux chiffres de la source."
+          },
+          "target": {
+            "title": "La cible d’un électron",
+            "setting": "Plus petit choc 0 MeV : chaque coup compte.",
+            "reads": "La cible pour les neutrinos rapides du Soleil, moyennée sur leurs énergies, d’après une table de Bahcall et d’autres.",
+            "why": "Vérifie à la fois la formule du choc et la moyenne. La page est 2 % plus haut : c’est ce que valent les corrections fines qu’elle néglige."
+          },
+          "tank": {
+            "title": "Toute la cuve intérieure",
+            "setting": "32 500 tonnes, plus petit choc 0 MeV, aucun ne change.",
+            "reads": "Combien de coups par jour attend la simulation de Super-Kamiokande elle-même si aucun neutrino ne change de sorte.",
+            "why": "Vérifie le flux, l’eau et la cible en un seul nombre."
+          },
+          "seen": {
+            "title": "Ce que Super-Kamiokande a vraiment mesuré",
+            "setting": "22 500 tonnes, plus petit choc 3,49 MeV, la plupart changent de sorte.",
+            "reads": "Les coups mesurés de 3,49 à 19,49 MeV, en rajoutant les vrais qui avaient été écartés.",
+            "why": "Vérifie toute la chaîne face à la nature. On admet un dixième, car le flux et le changement de sorte ne sont pas mieux connus.",
+            "step": "La table donne 23 tranches d’énergie, en coups par 1000 tonnes et par an. Ensemble, 691,7. Fois 22,5 et divisé par 365,25 jours, cela fait 42,6 par jour."
+          },
+          "alike": {
+            "title": "Comme si tous étaient des neutrinos électroniques",
+            "setting": "22 500 tonnes, plus petit choc 3,49 MeV, la plupart changent de sorte.",
+            "reads": "Super-Kamiokande dit quel flux de purs neutrinos électroniques donnerait ses coups : 2,34 millions par cm² et par seconde, alors qu’il en arrive 5,25 millions.",
+            "why": "Vérifie le changement de sorte. La part de 0,340 vient d’une autre expérience, SNO, et n’est connue qu’à un dixième près. Que les deux s’accordent ici presque exactement est aussi de la chance."
+          },
+          "lead": {
+            "title": "Du plomb pour la moitié",
+            "setting": "La cuve de la page telle qu’au début. Les curseurs n’importent pas ici.",
+            "reads": "Les manuels disent volontiers qu’un neutrino parcourt en moyenne une année-lumière de plomb. Ici, on le calcule pour les neutrinos les plus courants du Soleil.",
+            "why": "Vérifie la formule du noyau par un second calcul indépendant. La règle des manuels ne vaut qu’en gros, car tout dépend beaucoup de l’énergie.",
+            "step": "La formule de la source, sommée sur tous les chocs du noyau, donne G²Q²E²/4π. Moyennée sur les énergies des neutrinos les plus courants, plus 11,6·10⁻⁴⁶ cm² pour chacun des 82 électrons, fois 3,3·10²² atomes par cm³ : la moitié va jusqu’à ln 2 divisé par ce nombre."
+          }
+        }
+      },
+      "symbols": {
+        "neutrino_Phi": "tous les neutrinos du Soleil, par surface et par temps",
+        "neutrino_S": "lumière du Soleil au-dessus de l’air",
+        "neutrino_Q": "énergie par noyau d’hélium formé",
+        "neutrino_Qnu": "dont emportée par les neutrinos",
+        "neutrino_sig": "cible pour les neutrinos électroniques, moyenne sur leurs énergies",
+        "neutrino_sigE": "cible d’un électron",
+        "neutrino_E": "énergie du neutrino",
+        "neutrino_R": "nombre de coups",
+        "neutrino_PhiB": "neutrinos rapides (bore 8), toutes sortes",
+        "neutrino_Ne": "nombre d’électrons dans l’eau",
+        "neutrino_t": "temps",
+        "neutrino_a": "part des coups qui reste",
+        "neutrino_n": "atomes par volume",
+        "neutrino_lam": "distribution des neutrinos selon leur énergie",
+        "neutrino_r": "coups mesurés par 1000 tonnes et par an, dans chacune des 23 tranches d’énergie",
+        "neutrino_PhiA": "flux qui donnerait autant de coups avec les seuls neutrinos électroniques",
+        "neutrino_x": "épaisseur de plomb qui laisse passer la moitié",
+        "neutrino_sigA": "cible d’un atome de plomb : noyau et électrons"
+      }
+    }
+  }
+}

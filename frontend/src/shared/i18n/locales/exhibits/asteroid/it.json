@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "asteroid": {
+      "at": {
+        "rock": "Un asteroide inventato vola dritto verso la Terra. Anni prima una sonda lo colpisce e gli dà una spintarella. Basta?",
+        "play": "Lei sceglie quanti anni prima colpisce la sonda, quanto pesa e quanto è grande l’asteroide. Poi lo lasci arrivare alla Terra.",
+        "real": "Lo si è provato una volta: il 26 settembre 2022 la sonda DART della NASA ha colpito apposta Dimorphos. È largo circa 150 m e gira attorno a un asteroide più grande, Didymos. Secondo la NASA i due non erano un pericolo per la Terra né prima né dopo. La pagina comincia con la massa e la velocità di DART."
+      },
+      "late": {
+        "s": "{{n}} s",
+        "min": "{{n}} min",
+        "h": "{{n}} h",
+        "d": "{{n}} giorni"
+      },
+      "view": {
+        "late": "{{late}} di ritardo",
+        "before": "senza spinta",
+        "earth": "Terra",
+        "radius": "1 raggio terrestre",
+        "radii": "{{n}} raggi terrestri"
+      },
+      "view_scene": "Il cammino dell’asteroide, visto dalla Terra",
+      "view_chart": "Ritardo dell’asteroide secondo gli anni di anticipo",
+      "view_lead": "Vantaggio dopo una spinta in avanti, secondo i giorni",
+      "chart": {
+        "up": "Ritardo in raggi terrestri",
+        "along": "Anni prima",
+        "caption": "Ritardo all’incontro, a seconda di quanti anni prima colpisce la sonda. Tratteggio: quanto ne serve. Punto: la sua scelta."
+      },
+      "lead": {
+        "up": "Vantaggio in km",
+        "along": "Giorni dopo la spinta",
+        "ahead": "in vantaggio",
+        "behind": "in ritardo",
+        "caption": "I primi 120 giorni dopo una spinta in avanti di 2,7 mm/s. Tratteggio: dove sarebbe l’asteroide senza spinta."
+      },
+      "play": {
+        "title": "Spingere l’asteroide",
+        "hint": "Imposti quanto tempo prima colpisce la sonda e quanto pesa.",
+        "arrive": "Lasciarlo arrivare",
+        "skip": "Alla fine",
+        "like": "Cominciare con",
+        "likes": {
+          "late": "DART, 10 anni prima",
+          "early": "DART, 32 anni prima",
+          "heavy": "1900 kg, 10 anni prima"
+        },
+        "years": "Anni prima",
+        "years_unit": "anni",
+        "years_hint": "Quanto tempo prima dell’incontro con la Terra colpisce la sonda. La pagina conta anni interi.",
+        "probe": "Massa della sonda",
+        "probe_hint": "Il segno è DART con 579 kg. La velocità è sempre quella di DART, 6,1 km/s.",
+        "size": "Grandezza dell’asteroide",
+        "size_hint": "Il diametro. Grande il doppio vuol dire pesante otto volte tanto. Il segno è un masso come Dimorphos.",
+        "beta": "Rinforzo β",
+        "beta_hint": "Quante volte più forte della sola sonda spinge l’urto, perché schizza via roccia. Con 1 non schizza niente. Il segno è il valore misurato per DART.",
+        "caption": "Visto dalla Terra. Tratteggio: il cammino senza spinta. Puntini: quanto di lato deve mirare l’asteroide, perché la Terra lo attira. La Terra e le distanze sono in scala, l’asteroide è disegnato troppo grande. Il film non va al ritmo reale.",
+        "push": "Spinta",
+        "yearly": "Ritardo all’anno",
+        "behind": "Ritardo all’incontro",
+        "enough_years": "Abbastanza presto da",
+        "enough_kg": "Abbastanza pesante da",
+        "enough_kg_note": "con gli stessi anni",
+        "energy": "Energia per chilogrammo",
+        "status": {
+          "hits": "Colpita: l’asteroide ha solo {{late}} di ritardo, ne servirebbero {{enough}}. Questa spinta dovrebbe arrivare almeno {{years}} anni prima.",
+          "misses": "Mancata: l’asteroide ha {{late}} di ritardo e passa a {{above}} km dal suolo.",
+          "shatters": "Ma un urto così forte ({{energy}} J/kg) probabilmente lo spezzerebbe, e allora il calcolo non vale."
+        }
+      },
+      "sweet": {
+        "trick": "La spinta è minuscola: a 2,7 mm/s si fanno 10 m in un’ora. Ma continua ad agire per anni. E l’asteroide non deve allontanarsi molto dalla sua orbita. Basta che arrivi qualche minuto tardi nel punto in cui colpirebbe la Terra: lei impiega solo circa 7 minuti a percorrere la propria larghezza.",
+        "odd": "Il fatto strano: spinto in avanti, arriva tardi. All’inizio va davvero in vantaggio, al massimo di 6,6 km dopo 42 giorni. Ma la spinta lo porta su un’orbita più larga, dove un giro dura di più. Dopo 74 giorni il vantaggio è sparito, e il ritardo cresce di anno in anno.",
+        "lead": "Il vantaggio su un’orbita circolare. La parte con il seno oscilla soltanto. La parte −3t cresce sempre e crea il ritardo.",
+        "dimorphos": "DART ha mostrato la stessa cosa al contrario: la sonda ha frenato Dimorphos, che girava attorno a Didymos a 18 cm/s. Per questo ora fa il giro prima, in 11 h 22 min invece di 11 h 55 min. Si sono misurati 33 ± 1 minuti in meno; dalla spinta misurata, la regola del 3 dà {{minutes}} minuti.",
+        "orbit": "Perché su un’orbita più larga si resta in alto:"
+      },
+      "model": {
+        "intro": "Il calcolo ha tre passi: la spinta, gli anni seguenti e l’incontro con la Terra.",
+        "push": "La spinta: la sonda cede la sua quantità di moto, cioè massa per velocità. L’urto scaglia anche roccia all’indietro, e questo spinge l’asteroide ancora di più. β dice quante volte la spinta intera supera la quantità di moto della sola sonda.",
+        "beta": "Per DART si diede prima β = 3,6, ma con una densità supposta di 2400 kg/m³. Una misura del 2026 dà per Dimorphos 1540 ± 220 kg/m³ e β = 2,1 ± 0,3. La spinta stessa è nota in modo più diretto: 2,70 ± 0,10 mm/s. La pagina prende i valori nuovi e trova anch’essa 2,7 mm/s. Per un altro asteroide β può essere diverso; ci si aspetta circa da 1 a 6.",
+        "years": "Gli anni: su un’orbita circolare una spinta in avanti allunga un po’ ogni giro. Dopo il tempo t l’asteroide è in ritardo di tre volte la spinta per il tempo. Il doppio dell’anticipo dà il doppio.",
+        "years_numbers": "Così 2,7 mm/s diventano 260 km in un anno e 2600 km in dieci. È esatto dopo giri interi; perciò la pagina conta anni interi.",
+        "oblong": "Gli asteroidi veri seguono orbite allungate. Su una come quella di Didymos, con l’incontro nel punto più vicino al Sole, il 3 diventa 6,7 se anche la sonda colpisce lì. Se colpisce nel punto più lontano dal Sole, resta 3.",
+        "meet": "L’incontro: mentre l’asteroide ritarda, la Terra prosegue. Visto da lei, l’asteroide mira perciò di lato. Che i cammini si incrocino a 30° e che entrambi vadano alla stessa velocità è una nostra scelta. L’asteroide si avvicina allora alla Terra a 15,4 km/s.",
+        "needed": "A questa distanza dal centro della Terra deve mirare. Un raggio terrestre non basta, perché la Terra lo attira e piega il suo cammino.",
+        "needed_numbers": "Nel modello sono 7900 km, il 24 % in più del raggio terrestre. Per questo deve avere 274 s di ritardo, cioè 4,6 minuti.",
+        "shatter": "L’urto non deve essere troppo forte. Con circa 100 J per ogni chilogrammo dell’asteroide, questo probabilmente si spezzerebbe; è solo un ordine di grandezza. Per DART la pagina dà 4 J/kg.",
+        "sun": "DART ha cambiato anche l’orbita della coppia attorno al Sole: la velocità di 11,7 ± 1,3 µm/s, il giro di 2,1 anni di 0,15 s. Secondo gli autori della misura è la prima volta che l’uomo cambia in modo misurabile l’orbita di un corpo celeste attorno al Sole.",
+        "crater": "Che cosa fa un masso che colpisce davvero:"
+      },
+      "computed": {
+        "closed": "La pagina usa formule pronte, senza passi di tempo. Il film mostra solo il cammino.",
+        "nearest": "Il cammino piegato è un’iperbole. La formula dà quanto l’asteroide si avvicina al centro della Terra. Se è meno del raggio terrestre, colpisce.",
+        "others": "Altri calcoli danno numeri simili. Secondo una regola approssimativa, 1 cm/s dieci anni prima sposta un asteroide di circa un raggio terrestre; qui è uno e mezzo. In uno studio che sceglie la spinta migliore possibile bastano 3,5 mm/s dieci anni prima; qui ne servono 8,6.",
+        "left_out": "Sono tralasciati le orbite allungate, l’attrazione degli altri pianeti, la grandezza dell’asteroide al passaggio, l’atmosfera e gli urti decentrati. In realtà β dipende dalla roccia, dalla velocità e dalla grandezza. E non conta che un’orbita, anni prima, si conosce solo all’incirca."
+      },
+      "symbols": {
+        "M": "massa dell’asteroide",
+        "dv": "spinta: cambio di velocità",
+        "beta": "rinforzo dovuto alla roccia scagliata via",
+        "m": "massa della sonda",
+        "U": "velocità della sonda rispetto all’asteroide",
+        "ds": "ritardo lungo l’orbita",
+        "t": "tempo dalla spinta",
+        "b": "distanza dal centro della Terra a cui mira l’asteroide",
+        "phi": "angolo tra i due cammini, 30°",
+        "vinf": "velocità rispetto alla Terra prima che lo attiri",
+        "v": "velocità della Terra e dell’asteroide attorno al Sole",
+        "bmin": "distanza a cui deve mirare",
+        "R": "raggio della Terra, 6371 km",
+        "ve": "velocità di fuga della Terra, 11,186 km/s",
+        "q": "energia per ogni chilogrammo dell’asteroide",
+        "r": "distanza minima dal centro della Terra",
+        "k": "lunghezza che dice quanto la Terra piega il cammino",
+        "x": "vantaggio; negativo vuol dire ritardo",
+        "n": "velocità angolare, 2π in un anno"
+      }
+    },
+    "checks": {
+      "cases": {
+        "asteroid": {
+          "push": {
+            "title": "La spinta di DART: 2,70 mm/s",
+            "setting": "DART con 579,4 kg e 6,14 km/s, Dimorphos come una palla di 150 m con 1540 kg/m³, β = 2,1.",
+            "reads": "Cheng e altri 2023: Dimorphos è diventato più lento di 2,70 ± 0,10 mm/s.",
+            "why": "Verifica il bilancio della quantità di moto. È ammesso l’errore della misura, 3,7 %. Densità e β vengono a loro volta dall’urto di DART, ma dall’orbita attorno al Sole."
+          },
+          "lap": {
+            "title": "Dimorphos fa il giro 33 minuti prima",
+            "setting": "Una spinta di 2,70 mm/s contro il moto, a 1,206 km di distanza e con un giro di 11,92 h.",
+            "reads": "Thomas e altri 2023: il giro si è accorciato di 33,0 ± 1,0 minuti.",
+            "why": "Verifica la regola del 3 su un’orbita vera. È ammesso l’errore della misura, 3 %. La spinta è stata ricavata da questo giro, con un modello più fine di questo."
+          },
+          "aim": {
+            "title": "Quanto di lato bisogna mirare",
+            "setting": "Un corpo si avvicina alla Terra a 12,5 km/s.",
+            "reads": "Wikipedia: deve mirare ad almeno 8600 km di lato, il 34 % in più del raggio terrestre.",
+            "why": "Verifica come la Terra piega il cammino. È ammesso l’1 %, perché la fonte prende 6400 km per la Terra e arrotonda."
+          },
+          "minutes": {
+            "title": "Sette minuti per la larghezza della Terra",
+            "setting": "Raggio della Terra 6371 km, velocità attorno al Sole 29,78 km/s.",
+            "reads": "Wikipedia: la Terra percorre il proprio diametro in circa 425 s.",
+            "why": "Verifica come i chilometri diventano minuti. È ammesso l’1 %, perché la fonte arrotonda."
+          },
+          "kepler": {
+            "title": "Dieci anni secondo le leggi di Keplero",
+            "setting": "La spinta di DART su 150 m, dieci anni prima.",
+            "reads": "Rathke e Izzo 2006: solo la parte che cresce nel tempo cambia l’orbita in modo duraturo.",
+            "why": "Verifica la regola 3·Δv·t con un calcolo che non la usa. È ammesso un milionesimo.",
+            "step": "Dalla nuova velocità segue, con l’energia, la nuova larghezza dell’orbita w; dalla terza legge di Keplero il nuovo giro, w^(3/2) volte il vecchio. La differenza in dieci giri, per la velocità, è il ritardo."
+          },
+          "enough": {
+            "title": "La spinta che basta in dieci anni",
+            "setting": "Dieci anni prima, cammini incrociati a 30°.",
+            "reads": "Park e Mazanek: la distanza necessaria, R·√(1 + v_e²/v_∞²). Rathke e Izzo: il ritardo che cresce nel tempo.",
+            "why": "Verifica la risposta della pagina, la spinta necessaria. È ammesso un milionesimo.",
+            "step": "v_∞ = 2 · 29,78 · sin 15° = 15,4 km/s dà 7871 km. Diviso per cos 15° e per tre volte dieci anni fa 8,6 mm/s."
+          }
+        }
+      },
+      "symbols": {
+        "asteroid_dv": "spinta: cambio di velocità",
+        "asteroid_beta": "rinforzo dovuto alla roccia scagliata via",
+        "asteroid_m": "massa della sonda",
+        "asteroid_U": "velocità della sonda rispetto all’asteroide",
+        "asteroid_M": "massa dell’asteroide",
+        "asteroid_bmin": "distanza a cui deve mirare",
+        "asteroid_R": "raggio della Terra, 6371 km",
+        "asteroid_ve": "velocità di fuga della Terra, 11,186 km/s",
+        "asteroid_vinf": "velocità rispetto alla Terra prima che lo attiri",
+        "asteroid_v": "velocità della Terra e dell’asteroide attorno al Sole",
+        "asteroid_ds": "ritardo lungo l’orbita",
+        "asteroid_t": "tempo dalla spinta",
+        "asteroid_phi": "angolo tra i due cammini, 30°",
+        "asteroid_dP": "accorciamento del giro",
+        "asteroid_vpair": "velocità di Dimorphos attorno a Didymos, 177 mm/s",
+        "asteroid_P": "durata del giro prima, 715 min",
+        "asteroid_T": "tempo per la propria larghezza",
+        "asteroid_w": "larghezza della nuova orbita divisa per la vecchia"
+      }
+    }
+  }
+}

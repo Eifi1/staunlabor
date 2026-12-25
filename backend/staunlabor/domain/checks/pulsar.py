@@ -13,7 +13,7 @@ Helfand (2002), from whom the 19 ms are, was not read; Ott et al. quote it. Lyne
 et al. themselves arrive at 17 ms, by a series they want approached with caution.
 
 There is no time loop: the page draws the browser port (``simulate/pulsar.ts``),
-held to this engine by ``engine-cases.json``. The expected values are the
+held to this engine by ``simulate/cases``. The expected values are the
 sources' numbers worked by hand, never the engine's functions.
 """
 

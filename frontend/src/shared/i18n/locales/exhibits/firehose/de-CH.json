@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "firehose": {
+      "at": {
+        "scene": "Ein dicker Feuerwehrschlauch liegt im Bogen am Boden, vorn sitzt das Strahlrohr. Solange es zu ist, lässt es sich ruhig halten. Geht es auf, schiesst Wasser nach vorn, und das Rohr drückt nach hinten. Eine deutsche Vorschrift verlangt für ein so grosses Rohr mindestens drei Leute, wenn keine Stütze eingebaut ist.",
+        "page": "Hier stellen Sie Druck, Öffnung und Schlauch ein, öffnen und schliessen das Rohr und schicken bis zu drei Leute hin. Je stärker der Rückstoss, desto weiter müssen sie sich nach vorn lehnen."
+      },
+      "view_scene": "Ein Schlauch im Bogen am Boden, vorn das Strahlrohr mit dem Wasserstrahl; die Leute daran lehnen sich gegen den Rückstoss",
+      "view_chart": "Rückstoss über der Weite der Öffnung: bei gleichem Druck steigt er, bei gleich viel Wasser fällt er",
+      "view_trick": "Drei Balken: der Rückstoss derselben Wassermenge durch Öffnungen von 16, 22 und 30 mm",
+      "play": {
+        "title": "Halten Sie das Rohr",
+        "hint": "«C-Rohr» und «B-Rohr» stellen zwei deutsche Strahlrohre ohne Mundstück ein, 12 mm am 52er- und 22 mm am 75er-Schlauch.",
+        "nozzle_c": "C-Rohr",
+        "nozzle_b": "B-Rohr",
+        "valve": "Strahlrohr",
+        "open": "Offen",
+        "shut": "Zu",
+        "people": "Leute am Rohr",
+        "caption": "Die Leute wiegen je 80 kg und halten das Rohr 1 m über dem Boden; beides ist angenommen. Ihre Neigung ist bis 60 cm gezeichnet. Das Wasser fliesst vierzigmal langsamer als wirklich, der Strahl ist zu dick gezeichnet. Der Rückstoss ist ohne Reibung des Schlauchs am Boden gerechnet; gemessen wurde weniger.",
+        "pressure": "Druck am Strahlrohr",
+        "pressure_hint": "Überdruck dort, wo der Schlauch ins Rohr übergeht. Die Marke: 5 bar.",
+        "jet": "Weite der Öffnung",
+        "jet_hint": "Die Marken: deutsche Strahlrohre C mit 9 und 12 mm, B mit 16 und 22 mm, je mit und ohne Mundstück.",
+        "hose": "Weite des Schlauchs",
+        "hose_hint": "Innen gemessen. Die Marken: C-Schläuche mit 42 und 52 mm, B-Schlauch mit 75 mm.",
+        "status": {
+          "shut": "Zu: Es fliesst kein Wasser, und nichts drückt gegen die Hände. Nur die Schlauchwand zieht, mit {{t}} N.",
+          "push": "{{water}} kg Wasser pro Sekunde drücken das Rohr mit {{n}} N zurück, dem Gewicht von {{kg}} kg.",
+          "within": "Das macht {{each}} N pro Person, nicht mehr als der Faustwert von 334 N.",
+          "over": "Das macht {{each}} N pro Person, mehr als der Faustwert von 334 N."
+        },
+        "push": "Rückstoss",
+        "each": "Pro Person",
+        "lean": "Gewicht vor dem hinteren Fuss",
+        "lean_far": "mehr als gezeichnet",
+        "needed": "Leute nach Faustwert",
+        "flow": "Wassermenge",
+        "speed": "Tempo des Strahls",
+        "plug": "Druck mal Öffnung",
+        "tension": "Zug in der Schlauchwand",
+        "on_nozzle": "Aufs Rohr: {{n}} N",
+        "on_water": "Aufs Wasser: {{n}} N",
+        "no_push": "Zu: kein Rückstoss",
+        "per_second": "{{kg}} kg pro Sekunde",
+        "at_speed": "mit {{v}} m/s",
+        "pressure_label": "{{bar}} bar am Strahlrohr",
+        "each_label": "Pro Person {{n}} N"
+      },
+      "chart": {
+        "pressure": "Gleicher Druck: {{bar}} bar",
+        "water": "Gleich viel Wasser: {{q}} L/min",
+        "limit": "Faustwert: {{n}} × 334 N",
+        "axis_push": "Rückstoss, N",
+        "axis_jet": "Weite der Öffnung, mm",
+        "caption": "Für das offene Rohr. Der Punkt ist Ihre Öffnung. Bei gleichem Druck drückt eine weitere Öffnung stärker, bei gleich viel Wasser schwächer. Wo eine Kurve oben hinausginge, fehlt sie."
+      },
+      "trick": {
+        "row": "{{mm}} mm: {{v}} m/s, braucht {{bar}} bar",
+        "caption": "Dreimal dieselben 724 L/min am 75er-Schlauch, durch drei verschieden weite Öffnungen."
+      },
+      "sweet": {
+        "trick": "Der Trick: Der Schlauch stösst sich nicht an der Luft ab und nicht an der Wand, die der Strahl trifft. Er stösst sich am eigenen Wasser ab. Was zählt, sind die Kilogramm pro Sekunde mal ihr Tempo: 12.1 kg/s mal 31.7 m/s geben 383 N.",
+        "numbers": "Darum kommt es auf die Öffnung an. Durch 16 mm muss dasselbe Wasser mit 60 m/s hinaus und stösst mit 724 N zurück. Durch 30 mm reichen 17 m/s, und es sind noch 206 N.",
+        "three": "Und warum drei Leute? Nach dem Faustwert von 334 N pro Person würden bei 383 N zwei genügen. Die deutsche Feuerwehr-Dienstvorschrift 1 verlangt für B-Strahlrohre trotzdem mindestens drei, oder zwei mit einem Stützkrümmer. Dieses gebogene Zwischenstück leitet die Kraft über den Schlauch in den Boden."
+      },
+      "model": {
+        "intro": "Im Schlauch bewegt sich das Wasser langsam, im Strahl schnell. Um es schneller zu machen, muss das Rohr es nach vorn drücken. Genauso stark drückt das Wasser das Rohr nach hinten.",
+        "push": "Der Rückstoss ist der Impuls, den der Strahl jede Sekunde mitnimmt. Impuls ist Masse mal Tempo. So gilt es für einen Schlauch, der im Bogen liegt und ohne Reibung über den Boden gleiten kann.",
+        "push_numbers": "Beim B-Rohr mit 5 bar sind es 724 Liter pro Minute, also 12.1 kg pro Sekunde, mit 31.7 m/s oder 114 km/h. Das ergibt 383 N.",
+        "speed_intro": "Das Tempo kommt vom Druck.",
+        "speed": "Was das Wasser vom Schlauch zum Strahl an Druck verliert, gewinnt es an Bewegungsenergie (Bernoulli). Die zweite Gleichung sagt: Im weiten Schlauch fliesst dasselbe Wasser langsamer.",
+        "twice": "Beides zusammen gibt den Rückstoss aus dem Druck. Ist der Schlauch viel weiter als die Öffnung, ist der Nenner fast 1: Der Rückstoss ist dann doppelt so gross wie Druck mal Öffnung.",
+        "twice_numbers": "Druck mal Öffnung sind hier 190 N, der Rückstoss 383 N. Die eine Hälfte entsteht, weil an der Öffnung die Wand fehlt, gegen die das Wasser drücken könnte. Die andere, weil das Wasser vor der Öffnung schon schneller wird und dort schwächer auf die Wand drückt. Doppelter Druck gibt doppelten Rückstoss.",
+        "hose_intro": "Auch der Schlauch selbst muss etwas aushalten: Das Wasser will ihn gerade ziehen.",
+        "tension": "So stark zieht es in der Wand des Schlauchs, gleich wie stark er gebogen ist.",
+        "shut": "Ist das Rohr zu, bleibt in der Wand der Zug von 2209 N. Er hält genau dem Wasserdruck das Gleichgewicht, und die Hände spüren nichts davon. Offen sind es 2242 N, und erst jetzt kommt der Rückstoss dazu.",
+        "real": "In Wirklichkeit spüren die Hände oft weniger: Ein praller Schlauch ist steif und reibt am Boden, und so trägt der Boden einen Teil mit. Bei sechs gemessenen Rohren ergaben die Formeln deutlich mehr als die Messung. Wirklich gute Messungen gibt es laut der Studie, aus der die Formeln stammen, noch nicht.",
+        "to_rocket": "Derselbe Rückstoss hebt eine Flasche in die Luft:",
+        "to_hose": "Und das macht ein Schlauch, den niemand hält:"
+      },
+      "computed": {
+        "order": "Die Seite rechnet der Reihe nach: aus Druck und Weiten das Tempo des Strahls, daraus die Wassermenge und den Rückstoss. Alles sind geschlossene Formeln, nichts wird schrittweise gerechnet. Der Rückstoss verteilt sich gleichmässig auf die Leute, und jeder lehnt sich so weit vor, dass sein Gewicht ihm standhält.",
+        "lean": "Um den hinteren Fuss gerechnet: Der Rückstoss will die Person nach hinten kippen, ihr Gewicht nach vorn. Bei x halten sich beide die Waage.",
+        "assumed": "Angenommen sind 80 kg pro Person und 1 m Höhe. Allein muss man sein Gewicht am B-Rohr damit 49 cm vor den hinteren Fuss bringen, zu zweit 24 cm, zu dritt 16 cm. Die 334 N, die eine Person allein halten kann, zitiert die Studie aus einem Handbuch und merkt an, dass niemand weiss, woher die Zahl stammt.",
+        "left_out": "Nicht im Modell: die Steifheit des Schlauchs und seine Reibung am Boden, Verluste in Rohr und Schlauch, der Ruck beim Öffnen und ein Rohr, das nach oben oder unten zeigt. Wie weit der Strahl fliegt, rechnet die Seite nicht aus."
+      },
+      "symbols": {
+        "R": "Rückstoss",
+        "rho": "Dichte des Wassers, 1000 kg/m³",
+        "Q": "Wassermenge pro Sekunde",
+        "A2": "Fläche der Öffnung",
+        "A1": "Fläche des Schlauchs innen",
+        "p": "Überdruck, wo der Schlauch ins Rohr übergeht",
+        "T": "Zug in der Schlauchwand",
+        "x": "Gewicht der Person vor dem hinteren Fuss",
+        "n": "Zahl der Leute",
+        "h": "Höhe des Rohrs über dem Boden, 1 m",
+        "m": "Masse einer Person, 80 kg",
+        "g": "Fallbeschleunigung, 9.81 m/s²",
+        "v": "Tempo des Strahls",
+        "v1": "Tempo des Wassers im Schlauch"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "firehose_R": "Rückstoss",
+        "firehose_rho": "Dichte des Wassers, 1000 kg/m³",
+        "firehose_Q": "Wassermenge pro Sekunde",
+        "firehose_A2": "Fläche der Öffnung",
+        "firehose_A1": "Fläche des Schlauchs innen",
+        "firehose_p": "Überdruck, wo der Schlauch ins Rohr übergeht",
+        "firehose_T": "Zug in der Schlauchwand",
+        "firehose_x": "Gewicht der Person vor dem hinteren Fuss",
+        "firehose_n": "Zahl der Leute",
+        "firehose_h": "Höhe des Rohrs über dem Boden, 1 m",
+        "firehose_m": "Masse einer Person, 80 kg",
+        "firehose_g": "Fallbeschleunigung, 9.81 m/s²",
+        "firehose_Rwide": "Rückstoss durch die weitere Öffnung",
+        "firehose_d": "Weite der Öffnung, 22 mm",
+        "firehose_dwide": "Weite der weiteren Öffnung, 30 mm"
+      },
+      "cases": {
+        "firehose": {
+          "push": {
+            "title": "Rückstoss bei 3.45 bar: 285 N",
+            "setting": "Eine Öffnung von 22 mm an einem Schlauch von 44 mm, 3.45 bar.",
+            "reads": "Der Rückstoss.",
+            "why": "Prüft den Rückstoss gegen die Tabelle der Studie. Von Hand 280 N: Die Studie nennt die Weiten auf ganze Millimeter gerundet, daher der Unterschied. Auch die 285 N sind gerechnet, nicht gemessen."
+          },
+          "tension": {
+            "title": "Zug im Schlauch: 618 N",
+            "setting": "Eine Öffnung von 24 mm an einem Schlauch von 44 mm, 3.45 bar.",
+            "reads": "Der Zug in der Schlauchwand vor dem Rohr.",
+            "why": "Prüft den Zug gegen die Tabelle der Studie. Sie nimmt die gemessenen 681 L/min; das Rohr der Seite hat keine Verluste und lässt 747 L/min durch. Darum sind es hier 626 N."
+          },
+          "alone": {
+            "title": "Was eine Person halten kann: 334 N",
+            "setting": "750 L/min durch eine Öffnung von 24.4 mm. Dafür braucht es am 75er-Schlauch 3.53 bar.",
+            "reads": "Der Rückstoss.",
+            "why": "Prüft den Rückstoss aus der Wassermenge. Die Studie sagt: Eine Person allein schafft 750 L/min erst, wenn die Öffnung weiter ist als 24.4 mm."
+          },
+          "flow": {
+            "title": "B-Rohr mit Mundstück: 400 L/min",
+            "setting": "Eine Öffnung von 16 mm am 75er-Schlauch, 5 bar.",
+            "reads": "Die Wassermenge.",
+            "why": "Prüft das Tempo des Strahls über die Wassermenge. Von Hand 382 L/min; 400 ist ein gerundeter Faustwert, die Norm nennt 335 bis 395."
+          },
+          "wider": {
+            "title": "Dasselbe Wasser durch 30 mm: 206 N",
+            "setting": "Das B-Rohr mit 22 mm am 75er-Schlauch, 5 bar.",
+            "reads": "Den Balken für 30 mm im Bild beim Trick.",
+            "why": "Prüft den Trick: gleich viel Wasser, weitere Öffnung, weniger Rückstoss.",
+            "step": "Bei gleich viel Wasser teilt man nur durch eine andere Fläche, und die wächst mit dem Quadrat der Weite: 383 · (22/30)² = 206 N."
+          },
+          "lean": {
+            "title": "Zu dritt: 16 cm vorlehnen",
+            "setting": "Das B-Rohr mit 5 bar, drei Leute halten es.",
+            "reads": "Wie weit das Gewicht vor den hinteren Fuss muss.",
+            "why": "Prüft das Gleichgewicht einer Person am Rohr. Die 80 kg und der 1 m darin sind angenommen.",
+            "step": "Ein Drittel von 383 N sind 128 N, 1 m über dem Boden. Das Gewicht von 80 kg, 785 N, hält dagegen: 128 · 1/785 = 0.16 m."
+          }
+        }
+      }
+    }
+  }
+}

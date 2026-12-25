@@ -1,0 +1,195 @@
+{
+  "experiments": {
+    "tippe": {
+      "at": {
+        "top": "Egy kis pörgettyű: levágott gömb, a lapos oldalán rövid szárral. A tömegközéppontja a gömb közepe alatt van, a gömbölyű oldal felé.",
+        "climb": "Pörgesse meg erősen a száránál fogva, a gömbölyű oldalával lefelé. Néhány másodperc alatt egyre jobban megdől, az oldalára fekszik, majd felemelkedik a szárára. A tömegközéppontja most magasabban van, mint előtte.",
+        "spin": "Honnan veszi ehhez az energiát, és fejre állva az ellenkező irányba forog? Az oldal eltolt tömegközéppontú gömbként számolja, szár nélkül: amíg a szár nem éri el az asztalt, ez ugyanaz."
+      },
+      "view_scene": "A pörgettyű oldalról: a nehéz fele árnyékolva, a szár helye színes, a tömegközéppont az asztal fölötti magasságával.",
+      "view_chart": "A pörgettyű dőlése és tömegközéppontjának magassága az idő függvényében.",
+      "view_trick": "A pörgettyű forgása a saját tengelye körül és felülről nézve, az idő függvényében.",
+      "view": {
+        "tilt": "Dőlés",
+        "vertical": "felülről",
+        "own": "a tengely körül"
+      },
+      "play": {
+        "title": "Megpörgetni és nézni",
+        "hint": "A pörgettyű a beállított forgással indul; minden változtatás újra megpörgeti. Lassítva látszik, ahogy a közepe körüli pontok vele forognak; a fenti nyilak a forgás irányát mutatják.",
+        "caption": "A számolt test egy gömb, amelynek tömegközéppontja (pont) a közepe alatt van, szár nélkül; színes a szár helye. Árnyékolva a nehéz fele. ↺ és ↻: a forgás iránya felülről és a tengely körül, a szár felől nézve, ford./s-ban.",
+        "spin": "Pörgetés",
+        "turns_unit": "ford./s",
+        "spin_hint": "A jelek: az elsőtől a pörgettyű kibillen a függőleges helyzetből, a másodiktól az energiája elég az egész útra, a harmadiktól fejre állva marad. A csúszka 25 ford./s-nál ér véget: 27 ford./s-mal az oldal pörgettyűje felemelkedne az asztalról.",
+        "offset": "Tömegközéppont a közép alatt (α)",
+        "offset_hint": "A sugár hányadaként. Megfordulva a tömegközéppont majdnem 2α·R-rel emelkedik; az oldal pörgettyűjénél 20,0-ról 30,0 mm-re.",
+        "ratio": "Alak (A/C)",
+        "ratio_hint": "A tengelyre merőleges tehetetlenségi nyomaték (A) osztva a tengely körülivel (C). Az 1 − α és 1 + α jel között a pörgettyű teljesen megfordul; alatta soha, fölötte csak egy szögig.",
+        "friction": "Súrlódás (μ)",
+        "friction_hint": "Csúszósúrlódás a gömb és az asztal között. A több csak egy pontig segít: az oldal pörgettyűje μ = 0,05-tel 3,97 s után fekszik vízszintesen, 0,3-mal 1,14 s után, 0,6-tal csak 1,68 s után.",
+        "tilt": "Dőlés pörgetéskor",
+        "tilt_hint": "Egyetlen pörgettyűt sem pörgetnek meg pontosan függőlegesen. A jel: 0,1 rad, 5,7°, mint Cohennél.",
+        "own_tile": "A saját tengelye körül",
+        "vertical_tile": "Felülről nézve",
+        "lost_tile": "Energia a súrlódásnak",
+        "level_tile": "Vízszintes ennyi után",
+        "upright_tile": "Kibillen ettől",
+        "energy_tile": "Az energia elég ettől",
+        "inverted_tile": "Fejen marad ettől",
+        "end_tile": "Fejen (Jellett)",
+        "never": "soha",
+        "status": {
+          "now": "{{t}} s után: {{tilt}}°-ra megdőlve, a tömegközéppont {{h}} mm-rel az asztal fölött.",
+          "over": "Fejre állt: {{half}} s után vízszintes, {{t}} s után {{tilt}}°-ra megdőlve, a tömegközéppont {{rise}} mm-rel magasabban. Felülről nézve ugyanabba az irányba forog tovább, a saját tengelye körül viszont visszafelé: {{own}} ford./s.",
+          "part": "Csak az út egy részét teszi meg: {{t}} s után {{tilt}}°-ra megdőlve, a tömegközéppont {{h}} mm-rel az asztal fölött.",
+          "up": "Függőleges marad: {{t}} s után {{tilt}}°-ra megdőlve.",
+          "lifted": "{{t}} s után felemelkedne az asztalról: az asztal már nem nyomja, itt ér véget a modell."
+        },
+        "kind": {
+          "stays": "A/C ≤ 1 − α esetén ez a pörgettyű soha nem fordul meg, akármilyen gyorsan pörgetik.",
+          "turns": "1 − α < A/C < 1 + α esetén ez fejre álló pörgettyű: elég gyorsan megpörgetve teljesen fejre áll.",
+          "part": "A/C ≥ 1 + α esetén ez a pörgettyű csak egy szögig billen, soha nem áll teljesen fejre."
+        }
+      },
+      "chart": {
+        "caption": "A dőlés az idő függvényében, bal oldalt fokban, jobb oldalt a tömegközéppont magasságaként mm-ben, R − a·cos θ. Szaggatva: a pillanat, amikor a tengely vízszintes.",
+        "axis_t": "idő s-ban",
+        "axis_tilt": "Dőlés",
+        "axis_height": "tömegközéppont mm-ben"
+      },
+      "trick": {
+        "caption": "Az oldal pörgettyűje tizenkét másodpercen át: a saját tengelye körül előbb előre, aztán visszafelé forog; felülről nézve mindig ugyanabba az irányba. Szaggatva az értékek, amelyeket Jellett integrálja a megfordult pörgettyűre ad.",
+        "axis_t": "idő s-ban",
+        "axis_spin": "forgás ford./s-ban",
+        "vertical": "felülről",
+        "own": "a tengely körül"
+      },
+      "model": {
+        "intro": "Az oldal úgy számolja a pörgettyűt, mint Ueda, Sasaki és Watanabe (2005) és Bou-Rabee, Marsden és Romero (2004): R sugarú gömbként, amelynek G tömegközéppontja a = α·R-rel a közepe alatt van, a szárral ellentétes oldalon. A szárat elhagyják: amíg az nem éri el az asztalt, semmin sem változtat.",
+        "newton": "Newton és Euler: a pörgettyűre a nehézségi erő, az asztal N nyomóereje és a P érintkezési pontban ható F súrlódás hat. Mindkettő G-től r távolságban hat, és megváltoztatja az L perdületet.",
+        "friction": "A súrlódás Coulomb-féle csúszósúrlódás, μ·N, az érintkezési pont csúszásával szemben, nagyon lassú csúszásnál lágyítva, ahogy Ueda és munkatársai teszik.",
+        "contact": "A gömb az asztalon marad: a közepe R magasan marad fölötte, a tömegközéppont pedig a tengely θ dőlésével emelkedik és süllyed. Ez minden pillanatban meghatározza az asztal N nyomóerejét.",
+        "jellett_intro": "Bárhogyan hat is a súrlódás, az érintkezési pontban hat, és a nyomatéka merőleges r-re. Ezért egy mennyiség megmarad: Jellett integrálja.",
+        "jellett": "Jellett integrálja változatlan marad. Amikor a pörgettyű teljesen fejre állt, ez meghatározza a forgását: felülről nézve ugyanabba az irányba, mint az elején, csak lassabban, és mivel a tengely most lefelé mutat, a saját tengelye körül visszafelé.",
+        "energy": "A súrlódás csak energiát von el. A tömegközéppont tehát csak akkor emelkedhet, ha a forgás elég energiát ad le: a megfordult pörgettyű lassabban forog, és a különbségnek kell fedeznie az emelést. Ebből adódik a legkisebb elegendő forgás (levezetett).",
+        "kinds_intro": "Hogy megfordul-e, az alakján múlik: A-n, a tengelyre merőleges, G-n átmenő tehetetlenségi nyomatékon, és C-n, a tengely körülin.",
+        "kinds": "Ebenfeld és Scheck (1995), valamint Ueda és munkatársai három fajtát találnak: e határok között a pörgettyű teljesen megfordul, alattuk soha, fölöttük csak egy szögig. n₁-nél gyorsabban pörgetve kibillen a függőleges helyzetből; n₄-nél gyorsabban fejen marad.",
+        "numbers": "Az oldal pörgettyűjére, Cohenére (15 g, 2,5 cm, α = 0,2, A = C, μ = 0,3): n₁ = 25,1 rad/s (4,0 ford./s), az energiája 37,3 rad/s-tól elég (5,9 ford./s), n₄ = 56,4 rad/s (9,0 ford./s). 100 rad/s-mal (15,9 ford./s) megpörgetve 1,14 s után vízszintes, 2,18 s után túl van 150°-on, 12 s után 175°-nál tart, közben 20 cm-ig vándorol. A tömegközéppontja 20,0-ról 30,0 mm-re emelkedik; 21,7 mJ-ból 12,6 mJ marad, a súrlódás 42 %-ot visz el. A saját tengelye körül végül −66,27 rad/s-mal forog; Jellett integrálja −66,25 rad/s-ot ad."
+      },
+      "computed": {
+        "system": "A pörgettyű állapota 13 szám: a tengelye iránya, a szögsebessége, a tömegközéppontja sebessége és helye az asztalon, és egy tengelyre merőleges jel, amely csak a rajz kedvéért forog vele. Minden pillanatban ezekből adódik az asztal nyomóereje és a gyorsulások.",
+        "step": "A klasszikus Runge–Kutta-módszer egy lépése. A súrlódás egy kis csúszást nagyon gyorsan, κ ütemmel fékez le; a h lépés olyan rövid marad, hogy h·κ legfeljebb 2.",
+        "solved": "A lépés 0,5 ms, ahol a súrlódás merevebb, ott ennek egész része: 24 000 lépés az oldal pörgettyűjének tizenkét másodpercére. A böngésző ugyanazokat a sorokat számolja, mint a szerver. Ha az asztal nyomóereje nullára esik, a futás véget ér: ott a pörgettyű ugrana.",
+        "left_out": "Kimaradt: a szár és a levágott gömb lapos oldala, vagyis a szárra támaszkodás; a gördülési és a fúró súrlódás, ezért a megfordult pörgettyű itt örökké forog, ahol egy valódi lelassul és eldől; a levegő; egy ugrás, ahol az asztal már nem nyom."
+      },
+      "sweet": {
+        "trick": "A trükk: az érintkezési pontban ható súrlódás nemcsak fékez, hanem billenti is a tengelyt. Mivel a tömegközéppont a közép alatt van, az érintkezési pont oldalra csúszik, és az ottani súrlódás egyre jobban megdönti a pörgettyűt. Jellett integrálja közben rögzíti, hogyan forog majd a végén: felülről nézve ugyanabba az irányba. A tengelye viszont most lefelé mutat, így a szár felől nézve visszafelé forog.",
+        "numbers": "Az oldal pörgettyűje a tengelye körül előbb 15,9 ford./s-mal, a végén −10,5 ford./s-mal forog; felülről nézve végig ugyanabba az irányba forog, a végén 10,5 ford./s-mal."
+      },
+      "symbols": {
+        "M": "a pörgettyű tömege",
+        "rG": "a G tömegközéppont helye",
+        "N": "az asztal nyomóereje, függőlegesen felfelé",
+        "F": "a súrlódási erő az érintkezési pontban, vízszintes",
+        "L": "a perdület a tömegközéppontra",
+        "omega": "a szögsebesség",
+        "AC": "a tengelyre merőleges és a tengely körüli tehetetlenségi nyomaték, G-n át",
+        "k": "a tengely iránya, a szár felé",
+        "r": "az út a tömegközépponttól az érintkezési pontig",
+        "aR": "a tömegközéppont távolsága a középtől, a gömb sugara",
+        "g": "a nehézségi gyorsulás",
+        "mu": "a csúszósúrlódási együttható",
+        "vP": "az érintkezési pont csúszási sebessége",
+        "vG": "a tömegközéppont sebessége",
+        "Lambda": "a csúszási sebesség, amely alatt a súrlódás lágyul",
+        "zG": "a tömegközéppont magassága az asztal fölött",
+        "theta": "a tengely dőlése a függőlegeshez képest",
+        "lambda": "Jellett integrálja",
+        "Omega": "a függőleges körüli forgás fejen állva",
+        "n0": "a tengely körüli forgás pörgetéskor",
+        "theta0": "a dőlés pörgetéskor",
+        "alpha": "a tömegközéppont távolsága a középtől, sugárban mérve",
+        "E": "a pörgettyű energiája",
+        "q": "a fejen és az elején mért forgások aránya",
+        "n1": "a forgás, amelytől a függőleges pörgettyű kibillen",
+        "n4": "a pörgetéskori forgás, amelytől fejen marad",
+        "y": "a pörgettyű állapota",
+        "e": "a tengelyre merőleges jel",
+        "xG": "a tömegközéppont helye az asztalon",
+        "h": "az időlépés",
+        "stages": "egy Runge–Kutta-lépés négy meredeksége",
+        "kappa": "az ütem, amellyel a súrlódás egy kis csúszást lefékez"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tippe": {
+          "upright": {
+            "title": "Függőleges 36,39 rad/s-ig",
+            "setting": "Ueda és munkatársai pörgettyűje: 1,5 cm sugár, 15 g, a = 0,15 cm, A = C = (2/5)·M·R², μ = 0,1.",
+            "reads": "Ueda, Sasaki és Watanabe: a II. és III. csoport pörgettyűi függőleges helyzetben instabillá válnak, ha n > n₁ = √(M·g·a/(C·(A/C − (1 − a/R))))·(1 − a/R); erre a pörgettyűre n₁ = 36 rad/s-ot adnak.",
+            "why": "Ellenőrzi a forgást, amelytől a függőleges pörgettyű kibillen: 36,39 rad/s g = 9,80665 m/s²-tel (a forrás 980 cm/s²-tel számol). Lassabban pörgetve állva marad: 30 rad/s-mal Ueda és munkatársainál, akárcsak az oldalon, függőleges marad."
+          },
+          "part_way": {
+            "title": "Csak 2,214 rad-ig",
+            "setting": "Ueda és munkatársai III. csoportbeli pörgettyűje: a/R = 0,15, A/C = 1,25, C = 0,8·(2/5)·M·R².",
+            "reads": "Ueda és munkatársai: az A/C > 1 + a/R pörgettyűk csak a θ_f = arccos(a/(R·(1 − A/C))) szögig billennek; erre a pörgettyűre 2,21 rad, és a szimulációjuk ez alatt marad.",
+            "why": "Ellenőrzi a szöget, amelyen túl az oldal nem engedi billenni az ilyen pörgettyűt: arccos(−0,6) = 2,214 rad, 126,9°. Az oldal futásában 12 s után 107°-nál áll, ez alatt, ahogy Ueda és munkatársainál."
+          },
+          "inverted": {
+            "title": "Fejen 56,37 rad/s-tól",
+            "setting": "Az oldal pörgettyűje, Cohené.",
+            "reads": "Bou-Rabee, Marsden és Romero (4.1. tétel): a megfordult állapot stabil, ha −εμ(1 + ε)⁴ + Fr²(1 − ε)²(σ(1 + ε) − 1) > 0, ahol σ = C/A, μ = M·R²/A, ε pedig a tömegközéppont távolsága a középtől sugárban mérve.",
+            "why": "Ellenőrzi a forgást, amelytől a pörgettyű fejen marad, ugyanannak a feltételnek egy másik felírásával: Fr² = 8,1, a forgás √(8,1·g/R) = 56,37 rad/s. Fr itt a forgás √(g/R) egységben, ahogy a tételben szereplő négyzet megkívánja."
+          },
+          "jellett": {
+            "title": "Visszafelé 66,25 rad/s-mal",
+            "setting": "Az oldal pörgettyűje, tizenkét másodpercig.",
+            "reads": "Bou-Rabee és munkatársai: Jellett J = −π·q integrálja megmarad; a megfordult állapot σFr·(1 − ε)/(1 + ε) forgással forog a függőleges körül. Wikipedia: a szárán a pörgettyű felülről nézve ugyanabba az irányba forog, mint megpörgetéskor.",
+            "why": "Ellenőrzi a saját tengely körüli forgást a futás végén: Jellett integrálja induláskor, C·n₀·(R·cos θ₀ − a), osztva C·(R + a)-val, 66,25 rad/s-ot ad, a most lefelé mutató tengely körül tehát −66,25 rad/s-ot. 12 s után a tengely még alig 5°-kal bólogat a függőleges mellett; az oldal −66,27 rad/s-nál áll, 3·10⁻⁴ eltérés, 10⁻³ megengedett."
+          },
+          "energy": {
+            "title": "Az energia 37,35 rad/s-tól elég",
+            "setting": "Az oldal pörgettyűje, Cohené.",
+            "reads": "Bou-Rabee és munkatársai: rögzített J mellett a megfordult pörgettyű lassabban forog, mint a függőleges; ha a kezdeti forgás elég gyors, a forgási energia csökkenése felülmúlja a helyzeti energia növekedését. Wikipedia: a súrlódás forgási energiát is elvon; a teljes energia nem nő.",
+            "why": "Ellenőrzi a forgást, amelytől az energia az egész útra elég: kézzel, felezéssel 37,35 rad/s, ahogy az oldalon.",
+            "step": "Egyetlen forrás sem adja meg a képletet. Az induló energiának, ½·C·n₀² + M·g·(R − a·cos θ₀), legalább akkorának kell lennie, mint a megfordult pörgettyűé, ½·C·Ω² + M·g·(R + a), ahol Ω Jellett integráljából adódik: n₀·(R·cos θ₀ − a)/(R + a)."
+          },
+          "level": {
+            "title": "Vízszintes 2,33 s után",
+            "setting": "Ueda és munkatársai pörgettyűje, 100 rad/s-mal és 0,1 rad dőléssel megpörgetve.",
+            "reads": "Ueda és munkatársai, 3. ábra: ennek a pörgettyűnek a θ dőlése az idő függvényében, Coulomb-súrlódással, lassú csúszásnál Λ = 1 cm/s-mal lágyítva.",
+            "why": "Magát a futást ellenőrzi: az ábrán a θ görbe 2,33 s-nál metszi a π/2 magasságot (leolvasva); az oldalon a pörgettyű 2,329 s után vízszintes. ±0,02 s pontossággal leolvasva, és a görbe ugyanennyit bólogat: 2 % megengedett."
+          }
+        }
+      },
+      "symbols": {
+        "tippe_n1": "a forgás, amelytől a függőleges pörgettyű kibillen",
+        "tippe_M": "a pörgettyű tömege",
+        "tippe_a": "a tömegközéppont távolsága a középtől",
+        "tippe_R": "a gömb sugara",
+        "tippe_AC": "a tengelyre merőleges és a tengely körüli tehetetlenségi nyomaték, a tömegközépponton át",
+        "tippe_thetaf": "a szög, ameddig a pörgettyű billen",
+        "tippe_eps": "a tömegközéppont távolsága a középtől, sugárban mérve",
+        "tippe_mass": "a tömeg A/R² egységben",
+        "tippe_sigma": "a tehetetlenségi nyomatékok aránya",
+        "tippe_Fr": "a forgás √(g/R) egységben",
+        "tippe_Omega0": "a pörgetéskori forgás, amelytől fejen marad",
+        "tippe_lambda": "Jellett integrálja",
+        "tippe_n0": "a forgás pörgetéskor",
+        "tippe_theta0": "a dőlés pörgetéskor",
+        "tippe_Omega": "a függőleges körüli forgás fejen állva",
+        "tippe_omega3": "a saját tengely körüli forgás fejen állva",
+        "tippe_C": "a tengely körüli tehetetlenségi nyomaték",
+        "tippe_aR": "a tömegközéppont távolsága a középtől, a sugár",
+        "tippe_thalf": "a pillanat, amikor a tengely vízszintes",
+        "tippe_theta": "a tengely dőlése",
+        "tippe_F": "a súrlódási erő",
+        "tippe_mu": "a csúszósúrlódási együttható",
+        "tippe_N": "az asztal nyomóereje",
+        "tippe_vP": "az érintkezési pont csúszási sebessége",
+        "tippe_Lambda": "a csúszási sebesség, amely alatt a súrlódás lágyul"
+      }
+    }
+  }
+}

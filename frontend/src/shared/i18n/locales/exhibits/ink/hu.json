@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "ink": {
+      "view": "A tintahalmaz felülről: minden részecske egy rácsnégyzet, a legújabb tized színes; amíg nő, szaggatottan a gyűrű, ahonnan a vándorok indulnak.",
+      "at": {
+        "plates": "Két akryllap között vékonyra préselt tinta van. Ha a lapokat széthúzzák, a tinta befelé húzódik, és a szélről levegő nyomul utána.",
+        "fingers": "A levegő és a tinta határa nem marad sima. Levegőujjak nőnek a tintába, a csúcsuk kettéválik, és a felek újra kettéválnak.",
+        "fractal": "Végül a tinta olyan, mint egy elágazó fa, amelyben minden kis rész hasonlít arra a nagyobbra, amelyhez tartozik: egy fraktál. Mennyi tintát tartalmaz egy kétszer olyan széles minta?"
+      },
+      "play": {
+        "title": "Hagyja nőni a tintát",
+        "hint": "Egy részecske messziről véletlenszerűen bolyong, amíg meg nem érinti a halmazt, és ott megtapad; aztán a következő. A halmaz úgy ágazik el, mint a tinta a lapok között. Válassza meg, hány részecske legyen, és milyen könnyen tapadjanak; az „Új kezdőérték” egy másik halmazt növeszt, ugyanaz a kezdőérték mindig ugyanazt.",
+        "grow": "Növesztés",
+        "again": "Újra növesztés",
+        "finish": "Befejezés",
+        "new": "Új kezdőérték",
+        "particles": "Részecskék",
+        "sticking": "Tapadási valószínűség",
+        "caption": "A halmaz négyzetrácson, felülről nézve; részecskéinek legújabb tizede színes. Vázlatos.",
+        "waiting": "Csak a csíra van ott. A „Növesztés” elküldi a vándorokat.",
+        "growing": "{{count}} részecske tapadt meg.",
+        "grown": "Megnőtt: {{count}} részecske. {{walkers}} vándor indult el; közülük {{killed}} túl messzire került, és pótolták.",
+        "expected": "Egy egyenes logaritmikus tengelyeken N ∝ R^D-t jelent, és a meredeksége a D dimenzió: körülbelül 1,71. Kétszer olyan szélesen a halmaz 2^1,71 ≈ 3,3-szer annyi részecskét tartalmaz, nem 4-szer annyit, mint egy kitöltött korong."
+      },
+      "figures": {
+        "particles": "Részecskék",
+        "reach": "Kiterjedés (rácslépés)",
+        "gyration": "Girációs sugár (rácslépés)",
+        "dimension": "Mért dimenzió"
+      },
+      "chart": {
+        "title": "Tömeg a sugár függvényében",
+        "hint": "Az N részecskeszám a halmaz R_g girációs sugarának függvényében, növekedés közben, mindkét tengely logaritmikus. Egy N ∝ R^D hatványtörvény D meredekségű egyenes.",
+        "empty": "Az illesztéshez legalább 71 részecske kell.",
+        "measured": "A halmaz növekedés közben",
+        "dla": "1,71 meredekség (DLA)",
+        "disc": "2 meredekség (kitöltött korong)",
+        "count_axis": "Részecskék N",
+        "radius_axis": "Girációs sugár R_g (rácslépés)",
+        "fit": "Az 50, 59, 71 és 84 részecskénél és ezek kétszereseinél lévő pontokon átmenő egyenes meredeksége {{dimension}}."
+      },
+      "model": {
+        "intro": "Két közeli lap között, b réssel, a folyadék úgy áramlik, mint a víz a porózus kőzeten át: átlagos sebessége a nyomás lejtését követi, Darcy törvénye szerint b²/12 áteresztőképességgel; és mivel semmi sem vész el belőle, a nyomás a Laplace-egyenletnek engedelmeskedik.",
+        "darcy": "Minél szűkebb a rés és sűrűbb a folyadék, annál lassabban folyik le a nyomás lejtőjén; és a nyomás olyan sima, amennyire csak lehet, minden helyen a környezete átlaga.",
+        "unstable": "Ahol a levegő visszaszorítja a tintát, a határ egy előresiető dudora meredekebb nyomásesésbe ütközik, és még gyorsabban siet előre: a sík határ instabil (Saffman és Taylor, 1958). A felületi feszültség kisimítja a rövid dudorokat. Egy k hullámszámú hullám ezzel az ütemmel nő:",
+        "rate": "A hosszú hullámok a határ sebességével arányosan nőnek; a rövideket a felületi feszültség simítja el, annál erősebben, minél rövidebbek. Közöttük egy hullámhossz nő a leggyorsabban: a trükk λc-je.",
+        "channel": "Egy hosszú, keskeny csatornában egy ujj győz, és elsiet a többi elől. Saffman és Taylor megtalálta az alakját; kísérleteik szerint nagy sebességnél a csatorna felét tölti ki.",
+        "finger_caption": "Saffman és Taylor levegőujja egy csatorna színes tintájában; a csúcs mögött messze a szélesség felét tölti ki. Vázlatos.",
+        "finger_view": "Levegőujj egy tintával teli csatornában, a csúcsa jobbra, mögötte messze fele olyan széles, mint a csatorna.",
+        "finger": "Az ujj széle, csúcsa x = 0-nál; mögötte messze, ahol a koszinusz nullára esik, az ujj a félszélesség λ-szorosa, itt a fele.",
+        "walkers": "A diffúzióvezérelt aggregáció (Witten és Sander, 1981) ugyanazokat az elágazásokat növeszti a véletlenből: egy részecske véletlenszerűen bolyong, amíg meg nem érinti a halmazt, és megtapad. Annak valószínűsége, hogy egy helyet érint elsőként, a Laplace-egyenletnek engedelmeskedik, mint a tinta nyomása, és a halmaz ott nő a leggyorsabban, ahol ez a valószínűség a legmeredekebben esik, mint a határ a lapok között. A DLA ez az áramlás, véletlennel benne (Paterson, 1984).",
+        "mass": "Kétszer olyan szélesen a halmaz 2^D ≈ 3,3-szer annyi részecskét tartalmaz, nem 4-szer annyit, mint egy kitöltött korong: D dimenziós fraktál, egy vonal 1-e és egy felület 2-je között.",
+        "lattice": "Négyzetrácson a nagyon nagy halmazok a rács tengelyei mentén nyúlnak ki, és dimenziójuk 3/2 felé vándorol (Halsey, 2000); 64 darab 2000 részecskés halmaz, ahogy az oldal növeszti őket, átlagosan 1,707-et mér."
+      },
+      "symbols": {
+        "b": "rés a lapok között",
+        "mu": "a folyadék viszkozitása",
+        "u": "a folyadék átlagos sebessége",
+        "p": "nyomás",
+        "s": "a hullám növekedési üteme",
+        "k": "a hullám hullámszáma: 2π osztva a hullámhosszával",
+        "V": "a határ sebessége",
+        "sigma": "felületi feszültség",
+        "x": "hely a csatorna mentén, félszélességekben, az ujj csúcsától",
+        "y": "hely a csatornán keresztben, félszélességekben",
+        "lambda": "a csatornának az ujj által kitöltött része",
+        "N": "a halmaz részecskéi",
+        "Rg": "girációs sugár: a részecskék középpontjuktól mért négyzetes átlagos távolsága",
+        "D": "fraktáldimenzió",
+        "lattice": "rácslépés",
+        "lambda_c": "a leggyorsabban növő hullámhossz"
+      },
+      "computed": {
+        "system": "Itt semmi sem mozog differenciálegyenlet szerint. A halmaz négyzetrácson nő egy középen lévő csírából, részecskéről részecskére, mindegyik egy véletlenszerűen lépő vándor. Minden vándor egy gyűrűről indul, öt rácslépéssel a legtávolabbi részecskén túl, a gyűrű pontjai közül egyenlő eséllyel húzott rácsponton.",
+        "ring": "Az indulógyűrű: azok a rácspontok, amelyeknek a csírától mért távolsága R_l és R_l + 1 közé esik.",
+        "xy": "rácshely",
+        "Rl": "indulási sugár",
+        "rmax": "a legtávolabbi részecske távolsága a csírától",
+        "walk": "A vándor négy szomszédja közül az egyikre lép, mindegyikre 1/4 valószínűséggel; a halmazra vezető lépés elmarad. A halmaz mellett s tapadási valószínűséggel tapad meg, s = 1 esetén az első érintéskor. Az a vándor, amely R_l háromszorosára távolodik a csírától, kikerül, és egy új indul.",
+        "far": "Ahol k lépés nem viheti részecske mellé (a legtávolabbi részecske köréből számolva, vagy egy térképből, amely minden hely távolságát mutatja a halmaztól), a vándor egyszerre teszi meg a k lépést: 45°-kal elforgatva minden lépés x + y-t és x − y-t egymástól függetlenül ±1-gyel mozdítja el.",
+        "jump": "k lépés után mindkét átló a k véletlen bit közötti egyesek számának kétszeresével, mínusz k-val mozdult el: ugyanaz a bolyongás, mint lépésről lépésre, csak gyorsabban.",
+        "k": "egyszerre megtett lépések",
+        "steps": "lépés",
+        "B": "egyesek k véletlen bit között, mindegyik 0 vagy 1, 1/2 valószínűséggel",
+        "fit": "A dimenziót a halmaz növekedése közben illesztjük: ln N-t ln R_g függvényében N = 50, 59, 71 és 84 részecskénél és ezek kétszereseinél, egy egyenest a legkisebb négyzetek módszerével.",
+        "least": "A (ξ_j, η_j) pontokon átmenő legkisebb négyzetes egyenes meredeksége.",
+        "Nj": "részecskék a j-edik pontban: 50, 59, 71, 84, aztán mindegyik kétszerese",
+        "RgN": "az első N_j részecske girációs sugara",
+        "random": "Minden húzás egy kezdőértékes véletlengenerátorból jön (Mulberry32, 32 bites egészeken): az irányok két bitenként, tizenhat egy húzásból. Ugyanaz a kezdőérték ugyanazt a halmazt növeszti az Ön böngészőjében, az oldal motorjában és a tesztjeiben, helyről helyre.",
+        "check": "Az oldal tesztjei minden húzáspárra megszámolják, hová érkezik egy legfeljebb nyolclépéses ugrás, és pontosan azt kapják, ahová az egyes lépések vezetnek; a távolságtérképet minden hely minden részecskétől mért távolságához, az indulást a gyűrűje minden pontjához mérik. Egy vonal 1-et mér, egy kitöltött korong 2-t. A számítás az Ön böngészőjében fut, ugyanazokkal a képletekkel, mint az oldal motorjában.",
+        "left_out": "Kimarad: maga a tinta, a viszkozitása és felületi feszültsége, a hártya, amelyet a lapokon hagy, és hogy milyen gyorsan válnak szét a lapok; a vándorok ebből semmit sem tudnak. A rácslépésük helyettesíti azt a szélességet, amely alatt a felületi feszültség minden dudort kisimít. Kimarad továbbá a négyzetrács, amelyet a DLA megérez, és a messze eltávolított vándorok, amelyek a síkban előbb-utóbb visszatérnének."
+      },
+      "sweet": {
+        "tips": "A csúcsok elfogják a vándorokat. A kívülről érkező vándor jóval előbb ütközik egy ág csúcsába, mint hogy utat találna egy két ág közötti fjordba: így a csúcsok nőnek, a fjordok üresek maradnak, minden léptékben. Ezért ágazik el a halmaz, és sosem telik meg.",
+        "newest_title": "Hová tapadt a legújabb tized, a kiállítás {{particles}} részecskés halmazában",
+        "all_inside": "Az összes részecske a kiterjedés felén belül",
+        "inside": "A legújabb tized az érkezéskori kiterjedés felén belül",
+        "outside": "A legújabb tized a külső ötödben",
+        "ink": "A lapok között a felületi feszültség legkisebb szélességet szab: a λc hullámhosszú hullám nő a leggyorsabban. Egy ennél jóval szélesebb ujj a csúcsán instabillá válik és kettéválik; a felek nőnek és újra kettéválnak. Bischofberger és munkatársai λc-t úgy mérik, mint egy ujj szélességének felét közvetlenül a kettéválás előtt.",
+        "fastest_reads": "Szűkebb rés vagy gyorsabb határ finomabb ujjakat ad; erősebb felületi feszültség durvábbakat.",
+        "oil": "Ristroph és munkatársai cellájának szilikonolajára számolva, {{viscosity}} mPa·s és {{tension}} mN/m; a kiállítás tintáját nem ismerjük. Ők az ujjak közötti fjordokat fele olyan szélesnek mérték, mint λc.",
+        "gap": "Rés a lapok között",
+        "speed": "A határ sebessége",
+        "fastest": "A leggyorsabban növő hullámhossz λc",
+        "split": "A legszélesebb ujj kettéválás előtt, 2λc",
+        "walkers": "A vándoroknak nincs felületi feszültségük: legkisebb szélességük egy rácslépés, így ágaik minden léptékben kettéválnak egészen addig."
+      }
+    },
+    "checks": {
+      "cases": {
+        "ink": {
+          "dimension": {
+            "title": "A kiállítás halmazának a DLA dimenziója van",
+            "setting": "A kiállítás halmaza: 2000 részecske, első érintésre tapadva, az 1981-es kezdőértékből.",
+            "reads": "A síkban a DLA-halmazok fraktáldimenziója D ≈ 1,71: a részecskék száma a halmaz méretével N ∝ R^D szerint nő. Witten és Sander a girációs sugarat vették méretnek.",
+            "why": "Egyszerre ellenőrzi a bolyongást, az indulást, a tapadást és az illesztést: a kiállítás halmaza 1,729-et mér, 1,1 %-kal 1,71 fölött. Megengedett: egy halmaz szórásának háromszorosa, 14 %. Egy irányt kedvelő bolyongás vagy a fjordokba becsúszó vándorok messzire tolnák el.",
+            "step": "A források a D-t rács nélküli nagy halmazokra adják; egyetlen 2000-es halmaz körülötte szór. A 0–63 kezdőértékekből növesztett 64 darab 2000-es halmaz átlagosan 1,707-et mér, szórásuk σ_D = 0,081; ennek háromszorosa 1,71-gyel osztva a megengedett 14 %. Négyzetrácson a nagyon nagy halmazok 3/2 felé vándorolnak; 2000 részecskénél az átlag ezt nem mutatja."
+          },
+          "sticking": {
+            "title": "Felénél a próbálkozások fele tapad",
+            "setting": "1000 részecske 1/2 tapadási valószínűséggel, az 1981-es kezdőértékből.",
+            "reads": "Valahányszor egy vándor a halmaz mellett áll, s valószínűséggel tapad meg: Bernoulli-kísérlet. T próbálkozásból átlagosan s·T tapad, és a tapadó hányad standard hibája √(s(1 − s)/T).",
+            "why": "Ellenőrzi a tapadási próbálkozást: 2027 próbálkozásból 999 tapadt, 49,28 %, 1,4 %-kal a fél alatt. Megengedett: a hányad három standard hibája, 6,7 %.",
+            "step": "A csírán kívül minden részecske pontosan egy próbálkozásra tapadt, így a hányad (N − 1)/T. Mintegy 2000 próbálkozásnál egy félhez közeli hányad standard hibája √(1/(4·2000)) = 1,1 százalékpont; ennek háromszorosa a féllel osztva 6,7 %."
+          },
+          "fastest": {
+            "title": "A leggyorsabb hullám, a növekedési ütem végigkeresésével",
+            "setting": "0,508 mm-es rés, a határ 2,5 mm/s-mal, 50,6 mPa·s-os és 20,5 mN/m-es szilikonolaj.",
+            "reads": "Saffman és Taylor leginstabilabb hullámhossza egy b résű Hele-Shaw-cellában, ahogy Bischofberger, Ramachandran és Nagel, valamint Ristroph és munkatársai írják: λc = π·b·√(σ/(µV)).",
+            "why": "Ellenőrzi az oldal által felírt növekedési ütemet: aranymetszéssel keresett maximuma 20,32 mm-nél van, ahová a képlet teszi, egymilliomodnyi pontossággal.",
+            "step": "A Wikipédia levezetése megadja egy k hullámszámú hullám növekedési ütemét sík határon, benne a felületi feszültség σk² nyomásugrásával; a cella b²/12 áteresztőképességével (Hele-Shaw-áramlás) és a levegő viszkozitása nélkül s(k) = kV − (σb²/(12µ))k³. Ott a legnagyobb, ahol V = (σb²/(4µ))k², λ = 2π/k = π·b·√(σ/(µV))-nél."
+          },
+          "fjord": {
+            "title": "A leggyorsabb hullámhossz fele: a fjordok szélessége",
+            "setting": "0,508 mm-es rés, a határ 2,5 mm/s-mal, 50,6 mPa·s-os és 20,5 mN/m-es szilikonolaj.",
+            "reads": "Ristroph és munkatársai levegőt nyomtak szilikonolajba egy 0,0508 cm-es résű csatornában, és megmérték az ujjak között maradó olajfjordokat: ahol egy született, a határ V0 = 0,25 cm/s-mal mozgott, és a talpa W0 = 1,08 cm széles volt. A fjordokat fele olyan szélesnek találták, mint λc.",
+            "why": "λc-t egy méréshez méri: fele 10,16 mm, 5,9 %-kal a mért 10,8 mm alatt. Megengedett: a cikk λc-re és W0-ra adott bizonytalansága, 9 % és 6 %, együtt 10,8 %.",
+            "step": "Az oldal λc-je a cikk résével, sebességével, viszkozitásával és felületi feszültségével, megfelezve. A két bizonytalanság független, így √(0,09² + 0,06²) = 0,108-ként adódik össze."
+          },
+          "finger": {
+            "title": "Saffman és Taylor ujja a csatorna felét tölti ki",
+            "setting": "A „Matematikai háttér” alatt rajzolt ujj, λ = 1/2, a csúcsa mögött három fél csatornaszélességnyire.",
+            "reads": "Egy hosszú csatornában egy ujj győz, és nagy sebességnél fele olyan széles, mint a csatorna. Saffman és Taylor alakja a λ hányadot kitöltő ujjra x = (2(1 − λ)/π)·ln cos(πy/(2λ)), a falak y = ±1-nél.",
+            "why": "Ellenőrzi a rajzolt ujj képletét: a csúcsa mögött három félszélességnyire a csatorna 49,997 %-át tölti ki. Megengedett: 0,01 %. Azt, ami a felet kiválasztja, a felületi feszültséget, az oldal nem számolja.",
+            "step": "y-ra megoldva: y = (2λ/π)·arccos(e^(πx/(2(1 − λ)))). Csökkenő x-nél az arkuszkoszinusz π/2-höz, y pedig λ-hoz közelít; x = −3-nál (2λ/π)·e^(−3π) = 2,6·10⁻⁵ hiányzik belőle."
+          }
+        }
+      },
+      "symbols": {
+        "ink_N": "részecskék",
+        "ink_Rg": "a halmaz girációs sugara",
+        "ink_D": "fraktáldimenzió",
+        "ink_sigma_D": "egy halmaz dimenziójának szórása",
+        "ink_tries": "tapadási próbálkozások: ahányszor egy vándor a halmaz mellett állt",
+        "ink_s": "tapadási valószínűség",
+        "ink_error": "a tapadó hányad standard hibája",
+        "ink_k": "egy határon futó hullám hullámszáma",
+        "ink_V": "a határ sebessége",
+        "ink_sigma": "felületi feszültség",
+        "ink_b": "rés a lapok között",
+        "ink_mu": "az olaj viszkozitása",
+        "ink_lambda_c": "a leggyorsabban növő hullámhossz",
+        "ink_W0": "egy fjord szélessége a talpánál",
+        "ink_x": "hely a csatorna mentén, félszélességekben, az ujj csúcsától",
+        "ink_y": "hely a csatornán keresztben, félszélességekben",
+        "ink_lambda": "a csatornának az ujj által kitöltött része"
+      }
+    }
+  }
+}

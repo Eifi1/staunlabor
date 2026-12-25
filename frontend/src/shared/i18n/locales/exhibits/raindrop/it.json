@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "raindrop": {
+      "at": {
+        "drops": "Quattro gocce d’acqua cominciano a cadere nello stesso istante: la Sua, una grande di 5 mm, una di pioviggine di 0,5 mm e una uguale alla Sua, che però cade senza aria.",
+        "try": "Lei sceglie quanto è grande la Sua goccia e da che altezza viene, poi la lascia andare. Accanto la vede ingrandita, con le due forze che la tirano: il suo peso e la resistenza dell’aria.",
+        "shape": "Grandi e piccole arrivano a velocità diverse. Ma che una goccia cada da un tetto o da una nuvola non fa quasi differenza."
+      },
+      "view_scene": "Quattro gocce che cadono l’una accanto all’altra e la propria ingrandita, con il peso e la resistenza dell’aria",
+      "view_chart": "La velocità delle gocce secondo la distanza percorsa cadendo",
+      "view_trick": "La velocità finale secondo la grandezza della goccia, con le misure del 1949",
+      "play": {
+        "title": "Far cadere le gocce",
+        "hint": "Scelga una grandezza e un’altezza e lasci andare le gocce. Confronti il tetto con la nuvola.",
+        "eaves": "Dal tetto, 10 m",
+        "cloud": "Dalla nuvola, 2 km",
+        "size": "Diametro",
+        "size_hint": "Quello di una palla con altrettanta acqua. Tutto a sinistra una gocciolina di nuvola di 0,02 mm; i segni sono la pioviggine, una goccia di pioggia comune e una grande. La pagina si ferma a 6 mm: quelle più grandi si rompono facilmente.",
+        "height": "Altezza di caduta",
+        "height_hint": "I segni sono il bordo di un tetto, 10 m, e una nuvola, 2000 m.",
+        "caption": "A sinistra le gocce in viaggio, disegnate più grandi di quanto siano. A destra la Sua goccia ingrandita: le frecce sono il suo peso e la resistenza dell’aria; più cade veloce, più l’aria la schiaccia.",
+        "ground_tile": "Al suolo",
+        "bare_tile": "Al suolo senza aria",
+        "end_tile": "Velocità finale",
+        "nearly_tile": "Caduta fino al 95 %",
+        "time_tile": "Tempo di caduta",
+        "shape_tile": "Altezza su larghezza",
+        "droplets_tile": "Goccioline di nuvola contenute",
+        "mass_tile": "Massa",
+        "status": {
+          "ready": "Una goccia di {{d}} mm, a {{h}} m dal suolo. La lasci andare.",
+          "gaining": "{{v}} km/h, e accelera ancora: il suo peso è maggiore della resistenza dell’aria.",
+          "carried": "{{v}} km/h: la resistenza dell’aria equilibra quasi il suo peso. Più veloce di così quasi non diventa.",
+          "landed": "Al suolo dopo {{t}}, a {{v}} km/h. Senza aria sarebbero {{bare}} km/h, dopo {{bare_t}}.",
+          "landed_short": "Al suolo dopo {{t}}, a {{v}} km/h. Il percorso era troppo corto per la sua velocità finale di {{end}} km/h. Senza aria sarebbero {{bare}} km/h, dopo {{bare_t}}."
+        }
+      },
+      "scene": {
+        "bare": "senza aria",
+        "drag": "Resistenza dell’aria",
+        "share": "{{share}} % del peso",
+        "weight": "Peso"
+      },
+      "film": {
+        "faster": "Accelerato: {{k}} volte più veloce",
+        "slower": "Rallentatore: {{k}} volte più lento",
+        "real": "in tempo reale"
+      },
+      "chart": {
+        "axis_depth": "caduta, in m",
+        "axis_speed": "velocità in m/s",
+        "caption": "Quanto è veloce una goccia dopo quale distanza; da un numero all’altro è dieci volte più lontano. Senza aria (tratteggiata) accelera sempre, con l’aria dopo pochi metri quasi non più. Il punto è la Sua goccia adesso, la linea punteggiata la sua altezza di caduta."
+      },
+      "trick": {
+        "axis_size": "diametro in mm",
+        "axis_speed": "velocità finale in m/s",
+        "measured": "misurato nel 1949",
+        "caption": "La velocità finale secondo il modello (linea) e come la misurarono Gunn e Kinzer nel 1949 (punti). Tratteggiata: il modello senza il suo secondo fattore; sfere grandi cadrebbero in realtà più lentamente. L’anello è la Sua goccia.",
+        "one_factor": "senza il secondo fattore"
+      },
+      "model": {
+        "intro": "Due forze tirano la goccia: il suo peso verso il basso, la resistenza dell’aria verso l’alto. Il peso resta uguale, la resistenza cresce con la velocità. Quando sono uguali, la goccia non accelera più. La pagina usa il modello di John van Boxel (1997).",
+        "forces": "Il peso dell’acqua e la resistenza dell’aria. La resistenza parte dalla legge di Stokes, 3π·d·μ·V, che basta per gocce minuscole; due fattori la rafforzano per quelle più grandi.",
+        "stirring": "Dietro una goccia più grande o più veloce l’aria non si richiude più liscia, ma forma vortici. Quanto, lo dice il numero di Reynolds.",
+        "flattening": "La pressione dell’aria che arriva schiaccia la goccia, la tensione superficiale la tiene rotonda. Il loro rapporto è il numero di Weber. Van Boxel ha scelto i tre numeri a, b e c in modo che le velocità si accordino con le misure: qui il modello è adattato, non prevede.",
+        "numbers": "Per la goccia di 2 mm il numero di Reynolds alla fine è 895: la resistenza è 15,9 volte quella di Stokes, e il secondo fattore la moltiplica ancora per 1,14, a 5 mm per 2,37. Contiene più dello schiacciamento: per gocce grandi il primo fattore è troppo piccolo anche per una sfera, e il secondo, adattato, lo compensa.",
+        "small_intro": "Per la nebbia e le nuvole resta solo la legge di Stokes, e la velocità si può scrivere subito:",
+        "stokes": "La velocità finale di una gocciolina minuscola: grande il doppio, veloce quattro volte tanto.",
+        "small_numbers": "Una gocciolina di nuvola di 0,02 mm scende così a 1,2 cm/s; nell’aria ferma le servirebbero 46 ore per 2 km. Una debole corrente ascendente la tiene in alto. Ci vuole un milione di queste goccioline per una sola goccia di pioggia di 2 mm.",
+        "bare": "Senza aria la goccia accelererebbe per tutto il percorso: da 2000 m arriverebbe a 198 m/s, 713 km/h, qualunque sia la sua grandezza.",
+        "shape_intro": "Una goccia di pioggia non ha mai la forma di una lacrima. Le piccole sono palline, le grandi sono piatte sotto, come un panino. La pagina le disegna come una palla schiacciata, uguale sopra e sotto:",
+        "shape": "Quanto è piatta una goccia alla sua velocità finale: la tensione superficiale equilibra la pressione dell’aria e quella dell’acqua (secondo Green, 1975). Questa forma viene solo disegnata; nella resistenza lo schiacciamento è già compreso nel secondo fattore.",
+        "shape_numbers": "Una goccia di 2 mm è alta il 92 % della sua larghezza, una di 5 mm il 71 %. Le gocce oltre i 6 mm circa sono rare; l’aria le gonfia facilmente come un sacchetto e le lacera."
+      },
+      "computed": {
+        "system": "Il modello è un’equazione differenziale del primo ordine per la velocità; la distanza percorsa è la sua somma nel tempo.",
+        "motion": "La goccia accelera con l’accelerazione di gravità, meno la resistenza dell’aria per ogni chilogrammo d’acqua. Parte da ferma.",
+        "solved": "Il browser calcola l’inizio con il metodo di Runge e Kutta, mille passi, venti volte la durata di una caduta libera fino alla velocità finale; poi la goccia continua a velocità costante. La velocità finale la trova dimezzando: cerca dove la resistenza è uguale al peso. Più piccola è la goccia, più brevi sono i passi.",
+        "left_out": "Tralasciati: il vento e le correnti ascendenti; l’aria più leggera in alto, perché l’aria è ovunque densa come al suolo; le gocce che evaporano, si scontrano e si rompono in viaggio; il tremolio delle gocce grandi; la spinta dell’aria. In un vero acquazzone cadono insieme gocce di molte grandezze."
+      },
+      "sweet": {
+        "trick": "La resistenza dell’aria cresce con la velocità, il peso no. Dopo pochi metri sono uguali, e la goccia continua a cadere a velocità costante. Per questo l’altezza della nuvola non conta quasi nulla.",
+        "numbers": "Una goccia di 2 mm ha già il 95 % della sua velocità finale dopo 5,6 m. Dal tetto, da 10 m, arriva a 23,9 km/h, da 2 km a 24,1 km/h. Senza aria sarebbero 713 km/h, e colpirebbe con 876 volte tanta energia. In questo modello nessuna goccia fino a 6 mm ha bisogno di più di 7,4 m per arrivare al 95 %.",
+        "size": "La grandezza invece conta: la pioviggine di 0,5 mm arriva a 7,4 km/h, una goccia di 5 mm a 33 km/h. Ma anche questo ha un limite: l’aria schiaccia le gocce grandi, che le offrono più superficie, e quasi nessuna cade più veloce di circa 9 m/s. Una sfera rigida di 5 mm e dello stesso peso arriverebbe a poco più di 40 km/h, secondo la formula di Faith Morrison per le sfere (2013)."
+      },
+      "symbols": {
+        "Fg": "peso della goccia",
+        "Fd": "resistenza dell’aria",
+        "d": "diametro di una palla con altrettanta acqua",
+        "V": "velocità di caduta",
+        "rhow": "densità dell’acqua, 1000 kg/m³",
+        "mu": "viscosità dell’aria, 18·10⁻⁶ Pa·s",
+        "g": "accelerazione di gravità, 9,81 m/s²",
+        "Ct": "fattore dell’aria vorticosa",
+        "Cd": "fattore della goccia schiacciata",
+        "Re": "numero di Reynolds: inerzia dell’aria contro viscosità",
+        "rhoa": "densità dell’aria, 1,2041 kg/m³ a 20 °C",
+        "We": "numero di Weber: pressione dell’aria contro tensione superficiale",
+        "sigma": "tensione superficiale dell’acqua, 0,073 N/m",
+        "abc": "numeri adattati: 0,013, 2,28 e 2,12",
+        "Vend": "velocità finale",
+        "v": "velocità al suolo senza aria",
+        "h": "altezza di caduta",
+        "q": "altezza della goccia divisa per la larghezza",
+        "rhos": "densità dell’acqua e dell’aria",
+        "z": "distanza percorsa",
+        "t": "tempo",
+        "factors": "fattori dell’aria vorticosa e della goccia schiacciata"
+      }
+    },
+    "checks": {
+      "cases": {
+        "raindrop": {
+          "droplet": {
+            "title": "Una gocciolina di nuvola: 1,21 cm/s",
+            "setting": "Una gocciolina di 0,02 mm, la sua velocità finale.",
+            "reads": "Le goccioline sotto 0,05 mm sono rotonde e l’aria scorre liscia intorno a loro. Uguagliando il peso g·ρw·π·d³/6 all’attrito 3π·d·μ·V si ottiene la legge di Stokes, Vt = ρw·g·d²/(18·μ), con μ = 18·10⁻⁶ Pa·s a 20 °C.",
+            "why": "Verifica le gocce più piccole con la legge di Stokes. A mano: 1000 · 9,81 · (20·10⁻⁶)²/(18 · 18·10⁻⁶) = 0,0121 m/s. La pagina è sotto dell’1 %, perché la sua resistenza conta già qui un po’ di vortici."
+          },
+          "drizzle": {
+            "title": "Pioviggine di 0,5 mm: 2,06 m/s",
+            "setting": "Una goccia di 0,5 mm, la sua velocità finale.",
+            "reads": "Gunn e Kinzer misurarono nel 1949 206 cm/s per 0,5 mm. Le loro misure sono considerate le più complete e i meteorologi le usano quasi ovunque. Sotto 1 mm il modello vi si accorda molto bene.",
+            "why": "Verifica il modello con una misura su una goccia ancora rotonda: lo schiacciamento conta qui solo per lo 0,2 %."
+          },
+          "two_mm": {
+            "title": "Una goccia di pioggia di 2 mm: 6,49 m/s",
+            "setting": "La goccia della pagina, la sua velocità finale.",
+            "reads": "Gunn e Kinzer misurarono 649 cm/s per 2,0 mm. Modello e misura si allontanano di più vicino ai 2 mm; lì il modello è troppo veloce di circa il 4 %.",
+            "why": "Verifica il punto in cui il modello si accorda peggio. La pagina è troppo veloce del 3,1 %, meno del 4 % indicato dal suo autore."
+          },
+          "largest": {
+            "title": "La goccia più grande misurata, 5,8 mm: 9,17 m/s",
+            "setting": "Una goccia di 5,8 mm, la sua velocità finale.",
+            "reads": "Gunn e Kinzer misurarono 917 cm/s per 5,8 mm, l’ultimo valore della loro serie. I numeri dello schiacciamento a = 0,013, b = 2,28 e c = 2,12 sono adattati alle loro misure.",
+            "why": "Verifica l’estremo superiore: da 5,0 a 5,8 mm le gocce misurate guadagnarono solo 0,08 m/s. Poiché il modello è adattato a queste misure, il confronto mostra quanto bene riesce l’adattamento."
+          },
+          "run_up": {
+            "title": "Fino al 95 % della velocità finale: 5,6 m",
+            "setting": "Una goccia di 2 mm, lasciata cadere da 10 m.",
+            "reads": "Una goccia di 1,0 mm ha bisogno di circa 2,2 m per arrivare al 95 % della sua velocità finale, una di 2,0 mm di circa 5,6 m.",
+            "why": "Verifica il percorso della pagina, calcolato passo per passo, con il calcolo dello stesso van Boxel sul medesimo modello. Ritrova anche i suoi 2,2 m per 1 mm."
+          },
+          "no_air": {
+            "title": "Da 2 km senza aria: 198 m/s",
+            "setting": "La goccia della pagina da 2000 m, senza aria.",
+            "reads": "Se un corpo cade da fermo e si trascura la resistenza dell’aria, la sua velocità dopo la distanza d è v = √(2·g·d).",
+            "why": "Verifica il numero di cui parla la domanda. A mano: √(2 · 9,81 · 2000) = 198,1 m/s, 713 km/h."
+          }
+        }
+      },
+      "symbols": {
+        "raindrop_V": "velocità finale della goccia",
+        "raindrop_d": "diametro di una palla con altrettanta acqua",
+        "raindrop_mu": "viscosità dell’aria",
+        "raindrop_rhow": "densità dell’acqua",
+        "raindrop_Ct": "fattore dell’aria vorticosa, 1 + 0,16·Re^(2/3)",
+        "raindrop_Cd": "fattore della goccia schiacciata",
+        "raindrop_zstar": "distanza fino al 95 % della velocità finale",
+        "raindrop_z": "distanza percorsa",
+        "raindrop_Vend": "velocità finale",
+        "raindrop_v": "velocità al suolo senza aria",
+        "raindrop_h": "altezza di caduta"
+      }
+    }
+  }
+}

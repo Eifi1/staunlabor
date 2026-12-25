@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "silence": {
+      "at": {
+        "phones": "Aussen am Kopfhörer sitzt ein Mikrofon. Es hört den Lärm, zum Beispiel das Brummen eines Flugzeugs. Der Lautsprecher in der Muschel spielt denselben Lärm noch einmal, aber umgedreht: Wo der Lärm die Luft zusammendrückt, zieht der Lautsprecher sie auseinander.",
+        "answer": "Schalten Sie den Gegenschall aus, dann «wie er ist» ein, dann «umgedreht». Einmal wird es lauter, einmal still.",
+        "late": "Der Gegenschall kommt immer ein wenig zu spät. Wählen Sie erst 100 Hz und dann 3000 Hz, und lassen Sie die Verspätung gleich: Das tiefe Brummen verschwindet, das helle Pfeifen nicht ganz. Kopfhörer und Ohr sind hier gerechnet, nicht gemessen."
+      },
+      "view_scene": "Links die Kopfhörermuschel mit Mikrofon, Lautsprecher und Ohr; rechts drei Wellen: der Lärm, der Gegenschall und was beide zusammen am Ohr ergeben",
+      "view_chart": "Wie viel leiser oder lauter es am Ohr wird, für jede Tonhöhe von 50 bis 20 000 Hz",
+      "view_trick": "Ein Kopf von oben, am rechten Ohr drei stille Flecken: gross bei 300 Hz, klein bei 1000 Hz, winzig bei 3000 Hz",
+      "scene": {
+        "noise": "der Lärm",
+        "counter": "der Gegenschall",
+        "ear": "zusammen am Ohr",
+        "silent": "Stille",
+        "even": "gleich laut",
+        "quieter": "{{db}} dB leiser",
+        "louder": "{{db}} dB lauter",
+        "swing": "eine Schwingung: {{ms}} ms"
+      },
+      "chart": {
+        "axis": "Tonhöhe in Hz",
+        "alone": "so laut wie der Lärm allein",
+        "caption": "Wie laut es am Ohr ist, in Dezibel gegen den Lärm allein, bei der eingestellten Verspätung und Stärke. Der Punkt ist Ihre Tonhöhe. Unter −40 dB ist die Kurve abgeschnitten."
+      },
+      "trick": {
+        "patch": "{{hz}} Hz: {{cm}} cm breit",
+        "speaker": "Lautsprecher",
+        "caption": "Von oben, alles im selben Massstab: ein Kopf, 21.5 cm von Ohr zu Ohr, und wo es im Raum mindestens 10 dB leiser ist. Die Breite gilt in Richtung des Lautsprechers. Dass der Kopf selbst den Schall stört, ist weggelassen."
+      },
+      "play": {
+        "title": "Lärm und Gegenschall",
+        "hint": "Stellen Sie ein, was der Lautsprecher spielt, dann die Tonhöhe und wie spät er kommt. Die gestrichelte Linie führt vom Berg des Lärms zu dem, was der Lautsprecher daraus macht: je schräger, desto später.",
+        "counter": "Der Lautsprecher spielt",
+        "counters": {
+          "off": "nichts",
+          "same": "den Lärm, wie er ist",
+          "inverted": "den Lärm umgedreht"
+        },
+        "kind": "Lärm",
+        "kinds": {
+          "tone": "Dauerton",
+          "knock": "ein Knall"
+        },
+        "whole": "Eine Schwingung zu spät",
+        "pitch": "Tonhöhe",
+        "pitch_hint": "Schwingungen in der Sekunde. 100 Hz ist ein tiefes Brummen, 3000 Hz ein helles Pfeifen. Beim Knall: wie schnell sein Druck schwankt.",
+        "delay": "Verspätung des Gegenschalls",
+        "delay_hint": "In Millionstelsekunden. Die 20 µs am Anfang sind angenommen; so lange braucht Schall für 7 mm.",
+        "strength": "Stärke des Gegenschalls",
+        "strength_hint": "100 % ist genau so stark wie der Lärm. Zu schwach und zu stark schaden gleich viel, wenn nichts zu spät kommt.",
+        "caption": "Oben, was das Mikrofon hört, in der Mitte, was der Lautsprecher spielt, unten beides zusammen. In der Muschel steht, womit der Lärm malgenommen wird. Das Bild zeigt immer vier Schwingungen, stark verlangsamt.",
+        "level_tile": "Am Ohr, gegen den Lärm allein",
+        "silent_note": "nichts übrig",
+        "left_tile": "Vom Druck übrig",
+        "energy_note": "beim Knall die Wurzel aus der Energie",
+        "way_tile": "So weit läuft Schall in dieser Zeit",
+        "quiet_tile": "10 dB leiser bis zur Tonhöhe",
+        "gain_tile": "Überhaupt leiser bis zur Tonhöhe",
+        "steady_note": "nur für den Dauerton, umgedreht",
+        "every_note": "bei jeder Tonhöhe",
+        "never_note": "bei keiner: Die Stärke stimmt nicht",
+        "patch_tile": "Stiller Fleck im Raum, 10 dB leiser",
+        "sound_hint": "Nur der Dauerton, so stark, wie er am Ohr übrig ist. Kleine Lautsprecher geben 100 Hz kaum wieder; mit 440 Hz hören Sie den Unterschied besser.",
+        "status": {
+          "off": "Nur der Lärm ist zu hören. Schalten Sie den Gegenschall dazu.",
+          "silent": "Am Ohr bleibt nichts übrig.",
+          "even": "Am Ohr ist es gleich laut wie ohne Gegenschall.",
+          "quieter": "Am Ohr ist es {{db}} dB leiser als ohne Gegenschall.",
+          "louder": "Am Ohr ist es {{db}} dB lauter als ohne Gegenschall.",
+          "late": "Die Verspätung macht {{late}} % einer Schwingung aus."
+        }
+      },
+      "model": {
+        "intro": "Schall ist ein kleines Auf und Ab des Luftdrucks. Treffen zwei Schallwellen am selben Ort ein, zählen sich ihre Drücke zusammen, mit Vorzeichen. Ein Überdruck und ein gleich grosser Unterdruck ergeben den normalen Luftdruck, und den hört man nicht.",
+        "sum": "Am Ohr kommt der Lärm an und dazu sein umgedrehtes Abbild, g-mal so stark und um τ zu spät. Das Minuszeichen ist das Umdrehen. Ohne Verspätung und mit g = 1 bleibt nichts.",
+        "left": "So viel bleibt von einem Dauerton übrig, der allein die Stärke 1 hätte. Es zählt nur das Produkt fτ: der wievielte Teil einer Schwingung die Verspätung ist.",
+        "level": "Dasselbe in Dezibel. 20 dB weniger heisst ein Zehntel des Drucks, 10 dB weniger ein Zehntel der Energie; das Doppelte des Drucks sind 6 dB mehr.",
+        "numbers": "Mit 20 Millionstelsekunden Verspätung, wie hier angenommen: Bei 100 Hz ist das ein Fünfhundertstel einer Schwingung, und übrig bleiben 1.3 % des Drucks, 38 dB weniger. Bei 3000 Hz ist es rund ein Siebzehntel, und übrig bleiben 37 %, nur 8.5 dB weniger. Auch die Stärke muss stimmen: Liegt sie um ein Zehntel daneben, sind höchstens 20 dB zu holen.",
+        "limits": "Zehn Dezibel leiser wird es, solange die Verspätung unter einem Zwanzigstel der Schwingung liegt. Ab einem Sechstel ist nichts mehr gewonnen, und darüber wird es lauter. Beides gilt für g = 1 und für Verspätungen unter einer halben Schwingung.",
+        "limits_numbers": "Bei 20 µs liegen die Grenzen bei rund 2500 und 8300 Hz. Halb so spät, und beide liegen doppelt so hoch.",
+        "knock_intro": "Ein Dauerton hat eine Besonderheit: Er wiederholt sich. Kommt der Gegenschall eine ganze Schwingung zu spät, trifft er auf die nächste, und die sieht gleich aus. Ein Knall wiederholt sich nicht.",
+        "knock": "Der Knall dieser Seite: eine Schwingung, die nach beiden Seiten rasch ausklingt und nach etwa drei Schwingungen vorbei ist.",
+        "knock_numbers": "Eine ganze Schwingung zu spät ist der Dauerton wieder still, der Knall aber 1 dB lauter als ohne Gegenschall. Darum ist gleichmässiger Lärm von Motoren und Propellern leichter zu löschen: Was gleich kommt, war eben schon da.",
+        "room_intro": "Im Raum statt im Kopfhörer: Der Lärm kommt aus allen Richtungen, der Gegenschall aus einem Lautsprecher. An einem Punkt passen beide genau. Daneben hat jeder Schall einen anderen Weg, und wieder kommt etwas zu früh oder zu spät.",
+        "room": "So viel der Energie bleibt im Abstand Δ vom stillen Punkt. Auf der Linie zum Lautsprecher ist der Fleck, in dem es mindestens 10 dB leiser ist, 0.088 Wellenlängen breit, quer dazu etwa doppelt so viel.",
+        "room_numbers": "Bei 100 Hz sind das 30 cm, bei 1000 Hz 3 cm, bei 3000 Hz noch 1 cm. In Büchern steht als Faustregel ein Zehntel der Wellenlänge.",
+        "real": "Die 38 dB gehören zu diesem Modell, nicht zu einem echten Kopfhörer: Mikrofon, Lautsprecher und Gehörgang verändern den Schall, jede Tonhöhe etwas anders. Ein Ohrenschützer von 1957 schaffte höchstens rund 20 dB, etwa von 50 bis 500 Hz. Die hohen Töne dämpft das Polster. Paul Lueg hatte das Verfahren 1933 in Deutschland zum Patent angemeldet; das amerikanische Patent bekam er 1936."
+      },
+      "computed": {
+        "system": "Nichts wird hier in kleinen Schritten gerechnet. Für den Dauerton gilt die Formel von oben, für den Knall dieselbe mit einem anderen Mass dafür, wie ähnlich der Lärm sich selbst ist, wenn er verschoben wird.",
+        "energy": "Beim Knall ist r² der Anteil der Energie, der übrig bleibt. ρ ist 1 ohne Verspätung und geht gegen null, wenn Knall und Gegenknall einander nicht mehr treffen: Dann hört man beide, 3 dB lauter.",
+        "solved": "Die Breite des stillen Flecks findet der Rechner durch Halbieren: Er nimmt einen Abstand, sieht nach, ob dort mehr als ein Zehntel der Energie übrig ist, und halbiert den Bereich, 52-mal. Was unter einem Millionstel des Drucks liegt, gilt als Stille.",
+        "left_out": "Weggelassen sind das Polster der Muschel, die Eigenheiten von Mikrofon, Lautsprecher und Gehörgang und das Rauschen der Elektronik. Viele Kopfhörer haben ein zweites Mikrofon innen am Ohr und regeln laufend nach; auch das fehlt hier. Im Raum ist weggelassen, dass der Lautsprecher in der Nähe lauter ist."
+      },
+      "sweet": {
+        "trick": "Schall ist nicht nur mehr oder weniger, er hat ein Vorzeichen: Er drückt oder er zieht. Darum kann mehr Schall leiser sein, wenn der zweite genau dann zieht, wenn der erste drückt. «Genau dann» misst sich aber an der Schwingung. 20 Millionstelsekunden, die hier angenommene Verspätung, sind für ein tiefes Brummen so gut wie nichts und für ein helles Pfeifen ein spürbares Stück.",
+        "space": "Dasselbe gilt für den Ort. Ein paar Zentimeter neben dem Ohr kommt der Gegenschall früher oder später an als der Lärm. Für tiefe Töne ist der stille Fleck so gross wie ein Kopf, für hohe so klein wie ein Fingernagel, und weiter weg ist es an manchen Stellen lauter als zuvor. Darum gelingt die Stille im Kopfhörer viel leichter als im Zimmer: Unter der Muschel sitzt das Ohr immer am selben Ort."
+      },
+      "symbols": {
+        "pear": "Druck am Ohr, gegen den normalen Luftdruck; der Berg des Lärms ist 1",
+        "p": "Druck des Lärms allein, sein Berg ist 1",
+        "t": "Zeit",
+        "g": "Stärke des Gegenschalls; 1 ist gleich stark wie der Lärm",
+        "tau": "Verspätung des Gegenschalls",
+        "r": "was am Ohr übrig bleibt, der Lärm allein ist 1",
+        "f": "Tonhöhe: Schwingungen in der Sekunde",
+        "L": "wie viel lauter es ist als der Lärm allein; unter null leiser",
+        "f10": "bis hierher 10 dB leiser",
+        "f0": "bis hierher überhaupt leiser",
+        "eps": "Anteil der Energie, der übrig bleibt",
+        "k": "2π geteilt durch die Wellenlänge",
+        "Delta": "Abstand vom stillen Punkt",
+        "phi": "Winkel zur Linie zum Lautsprecher",
+        "lambda": "Wellenlänge: so weit läuft Schall in einer Schwingung",
+        "rho": "wie ähnlich der Knall sich selbst ist, um τ verschoben; 1 ist gleich",
+        "q": "eine Zahl von rund 0.00005"
+      }
+    },
+    "checks": {
+      "cases": {
+        "silence": {
+          "late": {
+            "title": "Zu spät bei 3000 Hz: ein gutes Drittel bleibt",
+            "setting": "Dauerton von 3000 Hz, umgedreht, 20 µs zu spät, gleich stark.",
+            "reads": "Eine Arbeit von 2023 über Taktfehler: Das Quadrat des Fehlers ist 2·[1 − cos(ωΔt)], wenn der Lärm die Stärke 1 hat; ω ist 2π mal die Tonhöhe.",
+            "why": "Prüft, was eine kleine Verspätung von einem hohen Ton übrig lässt: 0.375, also 8.5 dB leiser. Bis auf Rundungsfehler exakt."
+          },
+          "doubled": {
+            "title": "Wie er ist: 6 dB lauter",
+            "setting": "Dauerton von 100 Hz, nicht umgedreht, nicht zu spät, gleich stark.",
+            "reads": "Wikipedia: Zwei gleiche Wellen im Takt ergeben eine mit doppelter Höhe. Dezibel sind 20-mal der Zehnerlogarithmus des Verhältnisses.",
+            "why": "Prüft das Gegenstück zur Stille: Derselbe Lautsprecher, ohne Umdrehen, macht es lauter."
+          },
+          "weak": {
+            "title": "Ein Zehntel zu schwach: 20 dB",
+            "setting": "Dauerton von 100 Hz, umgedreht, nicht zu spät, 90 % der Stärke.",
+            "reads": "Wikipedia: Der Gegenschall braucht dieselbe Höhe wie der Lärm. Fehlt ein Zehntel, bleibt ein Zehntel übrig.",
+            "why": "Prüft, was eine falsche Stärke allein ausmacht. Mehr als 20 dB sind so bei keiner Tonhöhe zu holen.",
+            "step": "Am Ohr bleiben 1 − 0.9 = 0.1 des Drucks. 20-mal der Zehnerlogarithmus von 0.1 sind −20 dB."
+          },
+          "ears": {
+            "title": "Stille am einen Ohr, doppelt am anderen",
+            "setting": "Dauerton von 800 Hz, umgedreht, 627 µs zu spät: So lange braucht der Schall über die 21.5 cm von Ohr zu Ohr.",
+            "reads": "Wikipedia: Ein Ton von 800 Hz, der von der Seite kommt, ist an den beiden Ohren gerade umgekehrt. Was ihn am einen Ohr löscht, verstärkt ihn am anderen.",
+            "why": "Prüft, was eine halbe Schwingung Verspätung anrichtet: Der Druck verdoppelt sich, 6 dB lauter.",
+            "step": "Der Weg von 0.215 m braucht bei 343 m/s die Zeit d/c. Von zwei gleich starken Wellen bleibt 2·|sin(πf·d/c)|."
+          },
+          "knock": {
+            "title": "Ein Knall, eine Schwingung zu spät",
+            "setting": "Ein Knall mit 2000 Hz, umgedreht, 500 µs zu spät, gleich stark.",
+            "reads": "Wikipedia: Lärm, der sich wiederholt, ist leichter zu löschen. Wie der Knall aussieht, legt diese Seite fest.",
+            "why": "Prüft, dass einem Knall das Warten auf die nächste Schwingung nicht hilft: Er wird 1 dB lauter, der Dauerton wäre still.",
+            "step": "Der Druck des Knalls und seines späten Gegenstücks wird in Schritten von einem Tausendstel einer Schwingung zusammengezählt, quadriert und durch die Energie des Knalls allein geteilt; r ist die Wurzel."
+          },
+          "patch": {
+            "title": "Der stille Fleck bei 300 Hz: 10 cm",
+            "setting": "Dauerton von 300 Hz, im Raum, Lärm aus allen Richtungen.",
+            "reads": "Rafaely (2001): Der Fleck, in dem es 10 dB leiser ist, ist bei 300 Hz rund 0.088 Wellenlängen breit, etwas weniger als die Faustregel von einem Zehntel.",
+            "why": "Prüft die Grösse des stillen Flecks. Erlaubt ist, was die letzte Ziffer der 0.088 offen lässt."
+          }
+        }
+      },
+      "symbols": {
+        "silence_r": "was am Ohr übrig bleibt, der Lärm allein ist 1",
+        "silence_f": "Tonhöhe",
+        "silence_tau": "Verspätung des Gegenschalls",
+        "silence_L": "Pegel gegen den Lärm allein",
+        "silence_g": "Stärke des Gegenschalls, 0.9",
+        "silence_d": "von Ohr zu Ohr, 0.215 m",
+        "silence_c": "Schallgeschwindigkeit, 343 m/s",
+        "silence_p": "Druck des Knalls",
+        "silence_t": "Zeit",
+        "silence_b": "Breite des stillen Flecks",
+        "silence_lambda": "Wellenlänge"
+      }
+    }
+  }
+}

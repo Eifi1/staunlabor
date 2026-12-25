@@ -10,6 +10,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/mozart";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import { MozartComputed, MozartModel, MozartTrick } from "./mozart-sections";
@@ -86,6 +87,7 @@ export function MozartPage() {
   return (
     <ExhibitFrame
       exhibit="mozart"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.mozart.at.game")}</p>

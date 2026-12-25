@@ -1,0 +1,149 @@
+{
+  "experiments": {
+    "machbands": {
+      "at": {
+        "picture": "À gauche un gris foncé uni, à droite un gris clair uni, entre les deux une transition. Là où elle commence, on voit le plus souvent une ligne sombre ; là où elle finit, une ligne claire. Aucune des deux n’est dessinée.",
+        "try": "Passez le point de mesure dessus : à gauche et à droite de la transition, la lumière est partout la même. Couvrez la transition, ou rétrécissez-la jusqu’à ce qu’il ne reste qu’un bord net. Ce sont vos yeux qui mesurent ; la page n’enregistre et n’envoie rien.",
+        "history": "Le physicien Ernst Mach décrivit ces bandes en 1865. Il supposait que les cellules voisines de la rétine s’inhibent les unes les autres. En 1956, Hartline, Wagner et Ratliff mesurèrent une telle inhibition dans l’œil de la limule : la lumière sur un voisin affaiblit la réponse d’une facette de l’œil, d’autant plus que ce voisin est proche."
+      },
+      "view": "Gris foncé à gauche, gris clair à droite, entre les deux une transition ; dessous, la courbe de la lumière avec le point de mesure",
+      "view_covered": "Une feuille grise couvre la transition, il reste deux surfaces unies ; dessous, la courbe de la lumière",
+      "chart": {
+        "subtraction": "une soustraction",
+        "evened": "neuf filtres",
+        "band": "hauteur de la ligne claire, % de la différence",
+        "ramp": "largeur de la transition, % de l’image",
+        "caption": "À quelle hauteur les deux calculs dessinent la ligne claire, avec les valeurs de départ. Tout à gauche se trouve le bord net."
+      },
+      "play": {
+        "title": "L’œil contre l’appareil",
+        "hint": "Regardez d’abord, sans rien faire. Puis couvrez la transition, faites-en un bord net et ajoutez les calculs.",
+        "cover": "Couvrir",
+        "uncover": "Découvrir",
+        "harden": "Bord net",
+        "soften": "Transition",
+        "curve": "Courbe sous l’image",
+        "curve_light": "lumière seule",
+        "curve_subtraction": "une soustraction",
+        "curve_evened": "neuf filtres",
+        "caption_light": "En haut l’image, dessous la lumière le long de l’image, en pour cent du blanc. La courbe n’a aucune pointe : à gauche et à droite, elle est plate.",
+        "caption_subtraction": "En couleur, ce qui reste d’un endroit quand on retranche une partie de la lumière alentour. Aux bouts de la transition, la courbe dépasse, tant qu’on retranche quelque chose.",
+        "caption_evened": "En couleur, la réponse de neuf filtres de largeurs différentes, égalisés entre eux. Des pointes se dressent aux bouts d’une transition, presque aucune au bord net.",
+        "ramp": "Largeur de la transition",
+        "ramp_hint": "En pour cent de la largeur de l’image. 0 est un bord net.",
+        "meter": "Place du point de mesure",
+        "meter_hint": "De gauche à droite, en pour cent de la largeur de l’image. Il mesure la lumière de l’image, même sous la feuille.",
+        "share": "Part retranchée",
+        "share_hint": "Quelle part de la lumière moyenne alentour est retranchée. La valeur de départ de 30 % est supposée, non mesurée.",
+        "reach": "Portée de la soustraction",
+        "reach_hint": "Jusqu’où s’étend la moyenne : l’écart type d’une courbe en cloche, en pour cent de la largeur de l’image. La valeur de départ de 3 % est supposée elle aussi.",
+        "light_tile": "Lumière au point de mesure",
+        "level": "valeur de gris {{n}} sur 255",
+        "subtraction_tile": "Ligne claire, une soustraction",
+        "evened_tile": "Ligne claire, neuf filtres",
+        "reads": "en % de la différence entre clair et foncé ; au point de mesure, le calcul donne {{v}} %",
+        "status": {
+          "covered": "La transition est couverte. Il reste deux surfaces unies : à gauche 10 % de la lumière du blanc, à droite 70 %.",
+          "edge": "Un bord net : dans les expériences, on n’a pas vu ici de telles lignes.",
+          "edge_subtraction": "C’est justement ici que la soustraction simple attend les plus fortes, les neuf filtres presque aucune.",
+          "edge_nothing": "Rien n’est retranché : la soustraction n’attend de lignes nulle part, les neuf filtres presque aucune ici.",
+          "narrow": "Une transition étroite : les lignes deviennent étroites aussi. Au bord net, selon les expériences, elles ont disparu.",
+          "ramp": "Voyez-vous une ligne sombre au bout inférieur de la transition et une claire au bout supérieur ? Aucune des deux n’est dans l’image."
+        }
+      },
+      "model": {
+        "intro": "L’œil n’est pas un posemètre. Dans la rétine déjà, des cellules répondent à des différences : la lumière à leur place les excite, la lumière à côté les inhibe. La page le calcule de deux façons, le long d’une seule ligne de l’image.",
+        "reading": "La soustraction simple : la lumière à l’endroit, moins une part de la lumière moyenne alentour. Le dénominateur fait qu’une surface unie donne sa propre lumière. Près du bout supérieur de la transition, un côté est encore plus sombre ; on retranche donc moins, et l’endroit paraît plus clair. Au bout inférieur, c’est l’inverse.",
+        "overshoot": "Voici de combien la courbe dépasse, en part de la différence entre clair et foncé : I au bord net, II au bout d’une transition au moins trois fois plus large que la portée. Avec les valeurs de départ, ce sont 21,4 % et 2,6 %.",
+        "fails": "Des lignes apparaissent ainsi au bon endroit. Mais au bord net elles devraient être les plus fortes, et c’est justement là qu’on n’en a vu aucune dans les expériences. La soustraction simple ne suffit donc pas. En 2014, Frederick Kingdom a proposé un calcul qui rend compte des deux.",
+        "filter": "Il prend neuf filtres, chacun deux fois plus large que le précédent. Chacun répond surtout là où la lumière change de pente : clair au bout supérieur, sombre au bout inférieur. Voici la réponse d’un filtre à une image qui monte de 1. À un bord net, les neuf répondent aussi fort ; à une transition, les étroits moins que les larges.",
+        "evening": "Puis il égalise les filtres : plus l’un répond fort, plus il est affaibli. À une transition, les filtres étroits s’en tirent mieux et les bouts ressortent. À un bord net, tous sont aussi forts, donc rien ne se déplace.",
+        "result": "Dans ce modèle, une ligne de 5,9 % se dresse à la transition des valeurs de départ, et il reste 1,3 % au bord net. Ce reste est un affaissement large et doux, pas une ligne. Selon Kingdom, on voit bien à un bord net un éclaircissement et un assombrissement faibles et larges, qui ne comptent pas parmi les lignes de Mach. Dans le modèle, ils viennent de ce qu’il manque des filtres encore plus larges.",
+        "others": "La question n’est pas tranchée pour autant. D’autres modèles laissent le cerveau décomposer l’image en bords et en traits, d’autres encore expliquent les lignes par l’habitude, parce que les surfaces courbes portent souvent de vrais reflets de ce genre. Kingdom écrit lui-même que son calcul doit encore être éprouvé par de nouvelles mesures. Et un escalier de gris unis, souvent confondu avec les bandes de Mach, est une autre illusion : 14 personnes sur 23 en voyaient les marches inégales, et devant un dégradé de sens contraire plus personne, alors que l’escalier était le même.",
+        "hermann_link": "Là aussi, la soustraction n’aide qu’à moitié :",
+        "samegrey_link": "La même comparaison avec l’entourage, pour des surfaces entières :"
+      },
+      "symbols": {
+        "R": "ce que la cellule signale, en lumière",
+        "L": "lumière à l’endroit, part du blanc",
+        "w": "part retranchée, de 0 à 0,5",
+        "M": "lumière moyenne alentour, pondérée par une courbe en cloche",
+        "B": "hauteur de la ligne claire, part de la différence entre clair et foncé",
+        "s": "portée de la soustraction, écart type",
+        "widths": "largeurs d’image",
+        "W": "largeur de la transition",
+        "A": "réponse du filtre",
+        "sigma": "largeur du filtre, de 0,007 à 1,79",
+        "uv": "distance au bout supérieur et au bout inférieur de la transition",
+        "g": "gain du filtre",
+        "a": "sa réponse la plus forte à cette image",
+        "mean": "moyenne des neuf réponses les plus fortes",
+        "k": "force de l’égalisation, 0,5",
+        "L0": "lumière de la surface foncée et différence avec la claire",
+        "x": "endroit, à partir du milieu de la transition",
+        "J": "moyenne d’une pente qui commence à zéro",
+        "phi": "courbe en cloche et l’aire à sa gauche"
+      },
+      "computed": {
+        "system": "Rien ne bouge ici, il n’y a donc pas d’équation dans le temps. Dans la transition, la lumière monte en ligne droite ; l’écran reçoit pour cela des valeurs de gris selon la courbe sRGB, 89 à gauche et 218 à droite.",
+        "mean": "À une transition droite, la moyenne alentour a une formule exacte, établie ici. Au bord net, il en reste l’aire sous la courbe en cloche.",
+        "nine": "Les neuf filtres se passent eux aussi d’une somme sur l’image. Seule leur réponse la plus forte est cherchée par divisions répétées en deux. Les indications de Kingdom ne s’accordent pas tout à fait : neuf filtres de 0,007 à 0,43 largeur d’image ne peuvent pas doubler à chaque fois. La page garde le nombre et le doublement, le plus large mesure alors 1,79. Comme réponse la plus forte, elle prend la valeur maximale. La hauteur d’une ligne est ici la plus haute valeur à partir du bout de la transition, moins la valeur un dixième d’image plus loin.",
+        "left_out": "Laissés de côté : le flou de l’œil, la distance à l’écran, la seconde direction de l’image, et le fait que la réponse de l’œil ne croît pas en proportion de la lumière. L’écran dessine la transition en 129 paliers au plus ; si elle est large, de fins paliers peuvent se voir. Des nombres égaux ne sont une lumière égale que sur un écran partout aussi lumineux."
+      },
+      "sweet": {
+        "trick": "L’astuce : l’œil signale surtout où quelque chose change. Dans une surface unie, un endroit est comme son voisin ; au bout de la transition, plus maintenant. Là, la courbe de la lumière se plie, et l’œil fait de ce pli une ligne. Les contours ressortent ainsi, même quand la différence est faible.",
+        "edge": "Un pli suffit, un saut non : au bord net, les lignes disparaissent. C’est là que les deux calculs se séparent. Avec la soustraction simple, la ligne grandit toujours à mesure que la transition rétrécit. Avec les neuf filtres, elle est la plus haute à 14 % de la largeur de l’image, puis elle baisse."
+      }
+    },
+    "checks": {
+      "cases": {
+        "machbands": {
+          "grey": {
+            "title": "70 % de lumière : valeur de gris 218",
+            "setting": "Valeurs de départ.",
+            "reads": "Pour 70 % de la lumière du blanc, la courbe sRGB donne 217,8.",
+            "why": "Vérifie que la surface claire a bien à l’écran la lumière que montre la courbe. Les valeurs de gris sont des nombres entiers."
+          },
+          "two_spreads": {
+            "title": "Transition de deux portées : 8,4 %",
+            "setting": "Transition 5 %, portée 2,5 %, 30 % retranchés.",
+            "reads": "À moins de deux écarts types se trouvent 95,45 % d’une courbe en cloche ; sa hauteur est connue.",
+            "why": "Vérifie la soustraction simple au bout supérieur d’une transition avec des valeurs connues de la courbe en cloche.",
+            "step": "Au-delà de deux écarts types se trouve toute la surface foncée, (1 − 0,9545)/2. La pente elle-même ajoute (φ(0) − φ(2))/2. En tout, il manque à l’entourage 19,5 % de la différence ; multiplié par 0,3/0,7, cela fait 8,4 %."
+          },
+          "hard": {
+            "title": "Bord net, moitié retranchée : 50 %",
+            "setting": "Bord net, 50 % retranchés, portée 2 %.",
+            "reads": "Selon Kingdom, un filtre unique prédit les bandes les plus fortes aux bords nets, là où il n’y en a aucune.",
+            "why": "Vérifie la prédiction sur laquelle échoue la soustraction simple.",
+            "step": "Tout contre le bord, la moitié de l’entourage est sombre. Il manque donc la moitié de la différence ; multiplié par w/(1 − w) = 1, cela fait 50 %."
+          },
+          "filter": {
+            "title": "Un filtre à la transition : 0,28",
+            "setting": "Valeurs de départ ; le quatrième filtre, 5,6 % de la largeur de l’image, au bout supérieur de la transition.",
+            "reads": "L’équation 1 de Kingdom donne la forme du filtre.",
+            "why": "Vérifie la formule exacte de la page avec la somme sur l’image.",
+            "step": "Le filtre de l’équation 1 est posé sur la transition en 40 000 bandes et multiplié par la lumière qui s’y trouve ; la somme est la réponse."
+          },
+          "alike": {
+            "title": "Bord net : égaliser ne change rien",
+            "setting": "Bord net, sinon valeurs de départ.",
+            "reads": "Tous les filtres répondent aussi fort à un bord net, l’égalisation ne déplace donc rien entre eux.",
+            "why": "Vérifie pourquoi les neuf filtres ne dessinent pas de lignes au bord net : le plus étroit et le plus large reçoivent le même gain."
+          }
+        }
+      },
+      "symbols": {
+        "machbands_n": "valeur de gris, de 0 à 255",
+        "machbands_B": "hauteur de la ligne claire, part de la différence",
+        "machbands_w": "part retranchée",
+        "machbands_phi": "hauteur de la courbe en cloche",
+        "machbands_A": "réponse du filtre",
+        "machbands_F": "filtre selon l’équation 1 de Kingdom",
+        "machbands_S": "image qui monte de 0 à 1",
+        "machbands_y": "endroit dans le filtre",
+        "machbands_g": "gain du filtre le plus étroit et du plus large"
+      }
+    }
+  }
+}

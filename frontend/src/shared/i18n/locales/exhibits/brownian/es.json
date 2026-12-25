@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "brownian": {
+      "at": {
+        "microscope": "Un microscopio sobre una gota de leche diluida. En la imagen flotan diminutas gotitas de grasa. No se están quietas: tiemblan en su sitio y se alejan despacio, cada una en su propia dirección.",
+        "nothing": "Nada que se pueda ver las empuja. Ninguna gotita sigue a otra, y ninguna llega nunca a ninguna parte.",
+        "warm": "En leche caliente las gotitas tiemblan con más fuerza, y las pequeñas más que las grandes."
+      },
+      "view": "El campo del microscopio: gotitas de grasa en agua, una con su rastro, debajo una escala",
+      "play": {
+        "title": "A través del microscopio",
+        "hint": "Las gotitas tiemblan en tiempo real durante 20 segundos; una dibuja su rastro. «Gotitas nuevas» toma una nueva tanda con otros números aleatorios; la misma tanda tiembla siempre igual.",
+        "end": "Hasta el final",
+        "new": "Gotitas nuevas",
+        "scale": "{{length}} µm",
+        "caption": "Campo de {{field}} µm de ancho, {{drawn}} gotitas de {{radius}} µm de radio en agua a {{celsius}} °C, tanda {{run}}, a escala. Una gotita que sale de la imagen vuelve a entrar por el otro lado.",
+        "waiting": "Las gotitas esperan. Inicie la tanda.",
+        "moving": "Las gotitas tiemblan.",
+        "done": "Han pasado los {{seconds}} segundos: una gotita se ha desplazado típicamente {{spread}} µm, medido en cada dirección.",
+        "expected": "A trazos: la recta 2·D·t. El cuadrado medio crece de forma regular, la distancia solo con la raíz del tiempo: cuatro veces más tiempo es el doble de lejos."
+      },
+      "figures": {
+        "time": "Tiempo",
+        "measured": "Medido ⟨x²⟩",
+        "spread": "Distancia típica √⟨x²⟩",
+        "diffusion": "Coeficiente de difusión D",
+        "viscosity": "Viscosidad η del agua",
+        "expected": "Esperado 2·D·t"
+      },
+      "chart": {
+        "hint": "⟨x²⟩ a lo largo del tiempo, promediado sobre las {{droplets}} gotitas de la tanda y ambas direcciones, no solo sobre las de la imagen.",
+        "measured": "Medido",
+        "line": "2·D·t",
+        "squares": "Cuadrado medio de la distancia ⟨x²⟩",
+        "time": "Tiempo",
+        "heat_hint": "D para la gotita que usted ha ajustado, según la temperatura: como es, y como sería si solo creciera k_B·T y el agua siguiera tan viscosa como a 20 °C.",
+        "full": "D, el agua se vuelve más fluida",
+        "heat": "Solo k_B·T",
+        "diffusion": "Coeficiente de difusión D",
+        "celsius": "Temperatura"
+      },
+      "change": {
+        "title": "Gotita y agua",
+        "hint": "Otra gotita o agua más caliente. La tanda empieza de nuevo con los mismos números aleatorios: así ve solo lo que cambia su cambio.",
+        "radius": "Radio de la gotita",
+        "radius_hint": "De 0,2 a 2 µm. Un micrómetro es una milésima de milímetro.",
+        "celsius": "Temperatura del agua",
+        "celsius_hint": "De 10 a 90 °C: hasta ahí llega la tabla de viscosidades medidas con la que se comprueba la fórmula.",
+        "status": "D = {{diffusion}} µm²/s: tras un segundo una gotita se ha desplazado típicamente {{second}} µm, medido en cada dirección."
+      },
+      "model": {
+        "intro": "El agua está hecha de moléculas que nunca están quietas. Golpean la gotita por todos lados, y nunca con la misma fuerza por todos lados a la vez. Lo que queda es un empujón en una dirección al azar, una y otra vez: un camino aleatorio. En 1905 Einstein calculó adónde lleva en promedio.",
+        "squares": "En cada dirección, el cuadrado medio de la distancia al punto de partida crece de forma regular con el tiempo. Por eso la distancia misma crece solo con la raíz del tiempo: cuatro veces más tiempo, el doble de lejos.",
+        "diffusion": "El coeficiente de difusión: el empuje del calor, k_B·T, dividido por el freno que el agua opone a una esfera, 6π·η·r (Stokes). La gotita de la exposición, de 0,5 µm de radio, tiene D = 0,43 µm²/s en agua a 20 °C. Se desplaza típicamente 0,93 µm en un segundo y 4,1 µm en 20 segundos.",
+        "viscosity": "La viscosidad del agua depende mucho de su temperatura: 1,31 mPa·s a 10 °C, 0,32 mPa·s a 90 °C. La fórmula de Vogel, Fulcher y Tammann coincide con los valores medidos entre ambas con un 0,6 % de precisión.",
+        "history": "Robert Brown describió el temblor en 1827, mirando al microscopio polen en agua. Jean Perrin confirmó la explicación de Einstein con experimentos en 1908; en 1926 recibió el Premio Nobel de Física por su trabajo sobre la estructura discontinua de la materia."
+      },
+      "symbols": {
+        "squares": "cuadrado medio de la distancia al punto de partida, promediado sobre muchas gotitas",
+        "x": "distancia al punto de partida en una dirección",
+        "D": "coeficiente de difusión",
+        "t": "tiempo desde el inicio",
+        "kB": "constante de Boltzmann, 1,380649·10⁻²³ J/K",
+        "T": "temperatura absoluta del agua",
+        "eta": "viscosidad del agua",
+        "r": "radio de la gotita",
+        "A": "constante de la fórmula para el agua, 0,02939 mPa·s",
+        "B": "constante de la fórmula para el agua, 507,88 K",
+        "C": "constante de la fórmula para el agua, 149,3 K"
+      },
+      "computed": {
+        "system": "Aquí no se resuelve ninguna ecuación diferencial paso a paso: la página sortea ella misma el camino aleatorio. Cada gotita da un paso cada 0,05 s, en x y en y una distancia aleatoria de distribución normal.",
+        "step": "Un paso: la posición hasta aquí más un número aleatorio ξ por la amplitud de un paso, √(2·D·Δt), 0,21 µm para la gotita de la exposición. Así el cuadrado medio crece 2·D·Δt en cada paso, exactamente en promedio.",
+        "xj": "posición tras j pasos, en una dirección",
+        "dt": "tiempo entre dos imágenes, 0,05 s",
+        "xi": "número aleatorio de la distribución normal estándar: media 0, varianza 1",
+        "random": "Los números aleatorios salen por pares del método polar de Marsaglia: un punto sorteado en el cuadrado de −1 a 1 hasta que cae dentro del círculo de radio 1, y luego estirado. Los puntos los sortea un generador aleatorio con semilla (Mulberry32, a partir de enteros de 32 bits). La misma semilla da las mismas gotitas en su navegador, en el núcleo de cálculo de la página y en sus pruebas; «Gotitas nuevas» toma la siguiente. El radio y la temperatura solo estiran los pasos: los caminos conservan su forma.",
+        "measured": "La medida promedia sobre las N = 500 gotitas de la tanda, en x y en y, no solo sobre las 40 de la imagen. El promedio fluctúa alrededor de la recta 2·D·t, típicamente en 1/√N de su valor, aquí un 4,5 %.",
+        "mean": "cuadrado medio medido de la distancia",
+        "n": "número de gotitas de la tanda",
+        "xy": "distancia de la gotita i a su punto de partida, en x y en y",
+        "error": "error típico de la media medida",
+        "check": "Las pruebas de la página recalculan D con la constante de Boltzmann, comparan la fórmula de la viscosidad con las seis filas de la tabla, comprueban que los números aleatorios tienen media 0 y varianza 1, y comparan la tanda con la recta. Se calcula en su navegador, con las mismas fórmulas que en el núcleo de cálculo de la página.",
+        "left_out": "Se deja fuera: el impulso de la gotita, porque olvida un empujón en menos de un microsegundo, incluso la mayor en el agua más fría; su lento ascenso, que va a través de la imagen hacia el cubreobjetos; las gotitas que se tocan entre sí o tocan el vidrio; que la leche es más viscosa que el agua pura; la profundidad de campo, por la que las gotitas reales salen de la imagen. En la imagen, una gotita que sale vuelve a entrar por el otro lado; la medida cuenta todo su camino."
+      },
+      "sweet": {
+        "root": "El truco: los empujones se anulan en gran parte. Lo que lleva una gotita hacia la derecha la devuelve más tarde igual de al azar. Solo los cuadrados de los pasos se suman con seguridad, y por eso la distancia crece con la raíz del tiempo. Para llegar el doble de lejos, una gotita necesita cuatro veces más tiempo.",
+        "after": "Tras {{seconds}} s",
+        "warm": "Más caliente significa sobre todo más fluida. De 10 a 90 °C, k_B·T crece solo un 28 %, pero la viscosidad del agua se hace 4,1 veces menor: D se hace 5,3 veces mayor. Y la gotita más pequeña, de 0,2 µm, tiene diez veces el D de la mayor, de 2 µm; llega √10 = 3,2 veces más lejos."
+      }
+    },
+    "checks": {
+      "cases": {
+        "brownian": {
+          "viscosity": {
+            "title": "Agua a 20 °C",
+            "setting": "Una gotita de 0,5 µm en agua a 20 °C.",
+            "reads": "La fórmula de Vogel, Fulcher y Tammann, η = A·e^(B/(T − C)), debe coincidir con lo medido: 1,0016 mPa·s a 20 °C.",
+            "why": "Comprueba la viscosidad con la que calcula la página: la fórmula da 1,0035 mPa·s, un 0,19 % más. Se admite un 0,6 %, lo máximo que la fórmula se aparta de la tabla entre 10 y 90 °C (0,57 % a 90 °C)."
+          },
+          "stokes_einstein": {
+            "title": "La gotita de la exposición",
+            "setting": "Radio 0,5 µm, agua a 20 °C.",
+            "reads": "D = k_B·T/(6π·η·r) con la viscosidad medida 1,0016 mPa·s: 0,4288 µm²/s.",
+            "why": "Comprueba el coeficiente de difusión, que fija todo lo que muestra la imagen: la página calcula 0,4279 µm²/s, un 0,19 % menos, tanto como su viscosidad es demasiado alta."
+          },
+          "warm": {
+            "title": "Agua caliente",
+            "setting": "Radio 0,5 µm, agua a 70 °C frente a 20 °C.",
+            "reads": "Con las viscosidades medidas, 0,40355 y 1,0016 mPa·s, D a 70 °C es (343,15/293,15)·(1,0016/0,40355) = 2,905 veces su valor a 20 °C.",
+            "why": "Comprueba que el calor actúa sobre todo a través de la viscosidad: la temperatura sola daría solo 1,17 veces. La página calcula 2,910; se admite un 1,2 %, el 0,6 % de dos viscosidades."
+          },
+          "small": {
+            "title": "Pequeña frente a grande",
+            "setting": "Radio 0,2 µm frente a 2 µm, agua a 20 °C.",
+            "reads": "D es inversamente proporcional al radio: la gotita más pequeña tiene diez veces el de la mayor.",
+            "why": "Comprueba el radio en la fórmula: un error que tomara r² o √r daría 100 o 3,16 en vez de 10."
+          },
+          "run": {
+            "title": "La tanda de la exposición",
+            "setting": "Radio 0,5 µm, 20 °C, 500 gotitas, 20 s, semilla 1905.",
+            "reads": "Se espera ⟨x²⟩ = 2·D·t = 2 · 0,4288 µm²/s · 20 s = 17,15 µm², con el D de la viscosidad medida.",
+            "why": "Comprueba las gotitas que la página hace temblar: su ⟨x²⟩ tras 20 s es 17,27 µm², un 0,7 % sobre la recta. Se admiten tres errores típicos, un 13,4 %. Un generador aleatorio con la varianza equivocada o un paso con el factor equivocado fallaría aquí.",
+            "step": "La fuente da ⟨x²⟩ = 2·D·t. Cada uno de los 2N cuadrados x² e y² de N gotitas es 2·D·t por una variable ji cuadrado de un grado de libertad, de media 1 y varianza 2. Su promedio tiene por tanto la varianza 2/(2N) y el error típico 1/√N de la recta, un 4,47 % con 500 gotitas. Una tanda se aparta más de tres errores típicos solo unas tres veces de cada mil: se admite 3/√500 = 13,4 %."
+          }
+        }
+      },
+      "symbols": {
+        "brownian_eta": "viscosidad del agua",
+        "brownian_a": "constante de la fórmula para el agua, 0,02939 mPa·s",
+        "brownian_b": "constante de la fórmula para el agua, 507,88 K",
+        "brownian_c": "constante de la fórmula para el agua, 149,3 K",
+        "brownian_temperature": "temperatura absoluta del agua",
+        "brownian_diffusion": "coeficiente de difusión",
+        "brownian_boltzmann": "constante de Boltzmann",
+        "brownian_radius": "radio de la gotita",
+        "brownian_small": "radio de la gotita más pequeña, 0,2 µm",
+        "brownian_large": "radio de la gotita más grande, 2 µm",
+        "brownian_diffusion_at": "coeficiente de difusión a 70 °C y a 20 °C",
+        "brownian_temperature_at": "temperatura absoluta, 343,15 K y 293,15 K",
+        "brownian_eta_at": "viscosidad medida a 20 °C y a 70 °C",
+        "brownian_measured": "cuadrado medio medido de la distancia tras el tiempo t",
+        "brownian_droplets": "número de gotitas de la tanda",
+        "brownian_xy": "distancia de la gotita i a su punto de partida, en x y en y",
+        "brownian_time": "tiempo desde el inicio",
+        "brownian_error": "error típico de la media medida"
+      }
+    }
+  }
+}

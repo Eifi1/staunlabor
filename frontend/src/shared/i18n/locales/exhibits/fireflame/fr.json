@@ -1,0 +1,133 @@
+{
+  "experiments": {
+    "fireflame": {
+      "at": {
+        "mine": "Dans les mines de charbon, du grisou s’échappe de la roche, surtout du méthane. Mélangé à l’air, il peut exploser. Dès 1816, les mineurs portaient donc une lampe dont la flamme brûle dans une fine toile métallique : l’air et le gaz entrent, la flamme ne sort pas.",
+        "page": "Ici, une flamme avance au ralenti dans un mélange de méthane et d’air vers une toile. À gauche, l’intérieur de la lampe, à droite la mine. Vous décidez de la part de méthane dans l’air et de la largeur des trous."
+      },
+      "view_scene": "Coupe de la lampe et de la mine : à gauche, une flamme avance dans le gaz vers une toile métallique, derrière elle le gaz est brûlé ; si la toile est fine, la flamme s’arrête là, si elle est large, elle continue vers la droite",
+      "view_chart": "Trou le plus large qui arrête la flamme selon la part de méthane : le minimum, un peu plus de 3 mm, à un peu moins de 10 %, avec une forte montée des deux côtés ; dedans, les valeurs mesurées et, bien plus bas, la toile de Davy",
+      "scene": {
+        "lamp": "dans la lampe",
+        "mine": "dans la mine",
+        "net": "toile",
+        "holds": "La toile arrête la flamme",
+        "passes": "La flamme traverse la toile",
+        "none": "Ce mélange ne brûle pas"
+      },
+      "chart": {
+        "through": "la flamme passe",
+        "held": "la toile l’arrête",
+        "hole": "Largeur du trou, mm",
+        "methane": "Méthane dans l’air, %",
+        "davy": "toile de Davy",
+        "caption": "La courbe est le modèle : en dessous, le trou arrête la flamme. Les anneaux sont des mesures de T. Hayashi (1983) sur des trous dans du laiton. Les lignes pointillées sont les limites entre lesquelles le mélange brûle."
+      },
+      "play": {
+        "title": "Arrêtez la flamme avec une toile",
+        "hint": "Élargissez les trous jusqu’à ce que la flamme passe. Changez ensuite la part de méthane et recommencez.",
+        "caption": "Vingt fois plus lent que dans la réalité. Bleu : la flamme. Orange : le gaz brûlé. Les points sont les fils, vus en coupe ; trous et distances sont à la même échelle.",
+        "methane": "Méthane dans l’air",
+        "methane_hint": "Part en volume. Les repères à 5 et 15 % sont les limites entre lesquelles le mélange brûle.",
+        "hole": "Largeur des trous",
+        "hole_hint": "Largeur libre entre les fils. Le repère est le trou le plus large qui arrête encore cette flamme dans le modèle. La toile sûre la plus grossière de Davy avait 0,65 mm.",
+        "speed": "Vitesse de la flamme dans le gaz au repos",
+        "quench": "Trou le plus large qui l’arrête",
+        "times": "Ce trou, rapport au vôtre",
+        "ratio": "Méthane par rapport à ce que l’air peut brûler",
+        "assumed": "supposée, non mesurée ici",
+        "none": "ne brûle pas",
+        "status": {
+          "holds": "La toile tient. Dans ce modèle, la flamme ne passerait que par des trous de plus de {{quench}} mm ; ceux-ci font {{hole}} mm.",
+          "passes": "La flamme passe. Les trous font {{hole}} mm ; dans ce modèle, ils n’arrêtent la flamme que jusqu’à {{quench}} mm.",
+          "lean": "Trop peu de méthane : en dessous de 5 %, aucune flamme ne parcourt le mélange.",
+          "rich": "Trop de méthane, trop peu d’air : au-dessus de 15 %, aucune flamme ne parcourt le mélange."
+        }
+      },
+      "sweet": {
+        "answer": "Une flamme vit de sa propre chaleur : elle doit chauffer le gaz froid devant elle pour qu’il brûle. Dans un trou étroit, le fil lui prend cette chaleur, et elle s’éteint. Le gaz au-delà reste froid et intact. C’est pourquoi la lampe n’enflamme pas la mine, tant que la toile est entière et l’air calme.",
+        "mixture": "La largeur qu’il faut dépend du mélange. Plus la flamme est rapide, plus elle est mince et plus les trous qu’elle franchit sont étroits. Elle est la plus rapide à un peu moins de 10 % de méthane. Même alors, un peu plus de 3 mm suffisent dans le modèle ; on a mesuré 3,6 mm. La toile de Davy avait 0,65 mm, environ cinq fois moins que ce que demande le modèle.",
+        "draught": "Il faut cette marge, car il y a du courant d’air dans une mine. Davy le savait lui-même : vers 2 m/s, l’air presse la flamme contre la toile et la chauffe, et alors le gaz au-dehors peut tout de même s’enflammer.",
+        "candle": "Ce qu’une flamme fait de son combustible, la bougie le montre :"
+      },
+      "model": {
+        "intro": "Dans un gaz au repos, une flamme avance à une vitesse fixe qui ne dépend que du mélange. Dans le méthane et l’air, on a mesuré 12 à 37 cm par seconde, 1,3 km/h au plus : moins vite qu’une promenade. Une flamme rapide est mince, une flamme lente est épaisse. Et une flamme épaisse, dans un trou étroit, touche partout une paroi froide.",
+        "rule": "Le trou le plus large d qui arrête encore la flamme. Si le gaz transmet bien la chaleur (grand α), le trou peut être plus large ; si la flamme brûle vite (grand S), il doit être plus étroit.",
+        "rule_numbers": "Le nombre Pe a été mesuré par A. Gutkowski et T. Parra-Santos pour le propane dans des tubes ronds : des mélanges pauvres aux mélanges légèrement riches, il reste presque le même, entre 51 et 54 ; dans les plus riches, il descend à 33 puis remonte jusqu’à 60. La page prend partout 52,5, aussi pour le méthane. À 9,5 % de méthane, cela donne 3,2 mm. Les mesures sur le méthane s’en écartent : pour la flamme la plus rapide, le modèle est 12 % trop strict, et à 7,2 % de méthane il admet des trous 24 % trop larges.",
+        "ratio": "La quantité de méthane dans le mélange, comparée à ce que son air peut brûler. Chaque molécule de méthane demande deux molécules d’oxygène, et l’air sec en contient 20,95 %.",
+        "ratio_numbers": "À φ = 1, le compte est juste : c’est 9,5 % de méthane. En dessous de 5 %, la flamme ne devient pas assez chaude, au-dessus de 15 %, l’air lui manque ; aucune flamme n’y avance.",
+        "found": "En 1815, Humphry Davy découvrit qu’une explosion ne traverse pas des fentes de métal plus étroites qu’un septième de pouce, 3,6 mm, si elles sont assez longues. Elle ne traversait pas non plus une fine toile métallique. En janvier 1816, il présenta la lampe à toile. Peu avant lui, George Stephenson avait montré une lampe où l’air entre par des trous étroits.",
+        "accidents": "Les mines n’en devinrent pas plus sûres : en 1835, une commission du Parlement britannique rapporta qu’il y avait eu plus d’accidents depuis l’arrivée de la lampe. On exploitait désormais le charbon là où c’était trop dangereux auparavant, et un seul fil rompu rendait la lampe dangereuse."
+      },
+      "computed": {
+        "speeds": "La vitesse de la flamme vient de la thèse de R. Hermanns (Eindhoven 2007), mesurée à 25 °C entre 6,4 et 13,6 % de méthane ; des droites relient les points mesurés. De là jusqu’aux limites, c’est une hypothèse : 5 cm/s à 5 et à 15 %. La source dit seulement « quelques centimètres par seconde ».",
+        "gauze": "La largeur libre w des trous d’une toile. La toile sûre la plus grossière de Davy avait 625 trous au pouce carré, donc 25 au pouce de 25,4 mm, et un fil de 1/70 de pouce : cela donne 0,65 mm.",
+        "left_out": "Laissé de côté : dans un espace fermé, le gaz brûlé et chaud pousse la flamme bien plus vite, et une flamme poussée franchit des trous plus étroits. La toile reste froide ici. Ses trous sont carrés et courts, alors que le nombre Pe vaut pour de longs tubes ronds. On suppose que le gaz transmet la chaleur comme l’air."
+      },
+      "symbols": {
+        "d": "trou le plus large qui arrête la flamme",
+        "Pe": "nombre de Péclet auquel la flamme s’éteint, ici 52,5",
+        "alpha": "diffusivité thermique : à quelle vitesse la chaleur se répand dans le gaz froid, 22,4 mm²/s",
+        "S": "vitesse de la flamme dans le gaz au repos",
+        "phi": "méthane par rapport à ce que l’air peut brûler",
+        "x": "part de méthane dans le mélange, en volume",
+        "w": "largeur libre d’un trou",
+        "l": "un pouce, 25,4 mm",
+        "N": "nombre de trous au pouce",
+        "b": "épaisseur du fil"
+      }
+    },
+    "checks": {
+      "cases": {
+        "fireflame": {
+          "exact": {
+            "title": "Méthane et air au plus juste : 9,48 %",
+            "setting": "9,48 % de méthane, trous de 0,65 mm.",
+            "reads": "Méthane par rapport à ce que l’air peut brûler : exactement 1.",
+            "why": "Vérifie le calcul de l’oxygène avec la table du Bureau of Mines des États-Unis. Elle donne trois chiffres ; d’où la tolérance."
+          },
+          "fastest": {
+            "title": "La flamme la plus rapide : 33,8 cm/s",
+            "setting": "9,9 % de méthane, trous de 0,65 mm.",
+            "reads": "La plus grande vitesse d’une flamme dans le méthane et l’air, d’après un rapport de la NACA.",
+            "why": "Vérifie les valeurs utilisées avec une seconde mesure, plus vieille d’un demi-siècle. Elles diffèrent de 10 % ; d’où la tolérance."
+          },
+          "narrowest": {
+            "title": "Le trou le plus étroit nécessaire : 3,6 mm",
+            "setting": "9,9 % de méthane, trous de 3,6 mm.",
+            "reads": "Le trou le plus large dans une plaque de laiton qui arrête tout mélange de méthane et d’air, mesuré par T. Hayashi.",
+            "why": "Vérifie la règle avec le nombre pris au propane. Le modèle est 12 % trop strict : sur la page, la flamme passe encore à 3,6 mm."
+          },
+          "lean": {
+            "title": "Peu de méthane : 4,6 mm",
+            "setting": "7,2 % de méthane, trous de 4,6 mm.",
+            "reads": "Le trou le plus large qui arrête une flamme pauvre, lu sur la figure 3 de Hayashi.",
+            "why": "Vérifie comment le trou grandit pour une flamme plus lente. C’est ici que le modèle s’écarte le plus : 5,7 mm, 24 % de trop."
+          },
+          "davy": {
+            "title": "Le septième de pouce de Davy : 3,63 mm",
+            "setting": "9,9 % de méthane, trous de 3,6 mm.",
+            "reads": "La largeur en dessous de laquelle une explosion ne traversait pas des fentes de métal.",
+            "why": "Vérifie la règle avec la découverte de 1815. Davy donne une fraction ronde, et des fentes au lieu de trous ; le modèle est 13 % en dessous."
+          },
+          "gauze": {
+            "title": "La toile sûre la plus grossière de Davy : 0,653 mm",
+            "setting": "9,5 % de méthane, trous de 0,65 mm.",
+            "reads": "La largeur libre entre les fils.",
+            "why": "Vérifie la largeur de trou avec laquelle la page commence.",
+            "step": "La source donne 625 trous au pouce carré, donc √625 = 25 au pouce, et un fil de 1/70 de pouce : 25,4 mm/25 − 25,4 mm/70 = 1,016 mm − 0,363 mm."
+          }
+        }
+      },
+      "symbols": {
+        "fireflame_d": "trou le plus large qui arrête la flamme",
+        "fireflame_Pe": "nombre de Péclet auquel la flamme s’éteint, ici 52,5",
+        "fireflame_alpha": "diffusivité thermique : à quelle vitesse la chaleur se répand dans le gaz froid, 22,4 mm²/s",
+        "fireflame_S": "vitesse de la flamme dans le gaz au repos",
+        "fireflame_phi": "méthane par rapport à ce que l’air peut brûler",
+        "fireflame_x": "part de méthane dans le mélange, en volume",
+        "fireflame_w": "largeur libre d’un trou"
+      }
+    }
+  }
+}

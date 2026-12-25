@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "inrush": {
+      "at": {
+        "bulb": "Egy izzólámpa, amelynek volfrámszála egy helyen elvékonyodott. A modellben ez a hely a folyamatos fényt még kibírná. Nyomja meg a „Bekapcsolás” gombot, és figyelje a nagyítón át.",
+        "play": "Állítsa be, mennyi hiányzik ott az átmérőből, és próbálja épségben felkapcsolni ugyanazt a lámpát: lassan emelkedő feszültséggel vagy már meleg szállal."
+      },
+      "view_scene": "Egy izzólámpa, mellette nagyító alatt a szál vékony helye, mindkettő a hőségének színében",
+      "view_chart": "Fent az áram, lent a szál és a vékony hely hőmérséklete a bekapcsolástól kezdve",
+      "view_limit": "Milyen forró lesz egy hely, amelynek átmérőjéből egyre több hiányzik: bekapcsoláskor és folyamatos fényben",
+      "scene": {
+        "current": "Áram",
+        "wire": "Szál",
+        "spot": "vékony hely",
+        "parted": "kiégett"
+      },
+      "chart": {
+        "current": "Áram",
+        "heat": "Hőmérséklet",
+        "melts": "A volfrám olvad:",
+        "spot": "vékony hely",
+        "wire": "a szál többi része",
+        "dashed": "szaggatott: folyamatos fényben",
+        "time": "idő eddig:",
+        "caption": "Az áram az első pillanatban a legnagyobb, és csökken, ahogy a szál felforrósodik. A vékony hely a szál többi része előtt jár."
+      },
+      "limit": {
+        "start": "bekapcsoláskor",
+        "steady": "folyamatos fényben",
+        "heat": "Legmagasabb hőmérséklet",
+        "melts": "a volfrám olvad",
+        "thinner": "ennyi hiányzik az átmérőből",
+        "caption": "A modell 100 wattos lámpája, hidegen bekapcsolva. Ahol egy vonal eléri az olvadáspontot, a lámpa kiég."
+      },
+      "play": {
+        "title": "Bekapcsolás",
+        "hint": "Egy 120 V-os lámpa. Az idő erősen lassítva telik; az időcsúszka bármely pillanatnál megáll.",
+        "caption": "Balra a lámpa, jobbra a vékony hely, nagyítva. Itt az idő {{times}}-szer lassabban telik.",
+        "switch_on": "Bekapcsolás",
+        "lamp": "Lámpa",
+        "thinner": "Vékony hely: hiányzik",
+        "thinner_hint": "Az átmérőnek az a része, amely ezen a helyen hiányzik. A jel mutatja, honnan kezdve olvad el ennél az indításnál.",
+        "ramp": "A feszültség felfut",
+        "ramp_hint": "A 0 azonnali teljes feszültséget jelent, mint egy közönséges kapcsolónál.",
+        "start": "A szál bekapcsolás előtt",
+        "start_hint": "293 K az 20 °C. Körülbelül 800 K-nél kezd izzani egy szál.",
+        "time": "A bekapcsolás óta eltelt idő",
+        "time_hint": "Minden pillanatot külön megmutat.",
+        "current_tile": "Legnagyobb áram",
+        "current_note": "{{times}}-szor a folyamatos fény árama, {{a}} A",
+        "resistance_tile": "Ellenállás 20 °C-on",
+        "resistance_note": "folyamatos fényben {{ohm}} Ω",
+        "peak_tile": "A vékony hely legfeljebb",
+        "steady_tile": "A vékony hely folyamatos fényben",
+        "limit_tile": "Ennyi hiányozhat ennél az indításnál",
+        "limit_note": "folyamatos fényben {{share}}",
+        "lit_tile": "A fény 90 %-a ennyi idő után",
+        "never_lit": "előbb kiégett",
+        "wear_tile": "A vékony hely gyorsabban párolog",
+        "wear_note": "a legforróbb pillanatban {{times}}-szer olyan gyorsan, mint a szál folyamatos fényben",
+        "life_tile": "Élettartam folyamatos fényben",
+        "status": {
+          "off": "Az áram ki van kapcsolva, a szál {{k}} K hőmérsékletű.",
+          "running": "Az áram be van kapcsolva.",
+          "rising": "{{ms}} ms után {{a}} A folyik. A szál {{wire}} K, a vékony hely {{spot}} K.",
+          "melted": "Kiégett {{ms}} ms után: a vékony hely elolvad, miközben a szál többi része még csak {{wire}} K.",
+          "would_hold": "Folyamatos fényben {{spot}} K lenne, és kibírná.",
+          "never_holds": "Folyamatos fényben is elolvadna.",
+          "even": "A szál mindenütt egyforma vastag, és kibírja. Folyamatos fényben {{wire}} K.",
+          "held": "A lámpa kibírja: a vékony hely legfeljebb {{peak}} K, folyamatos fényben {{spot}} K."
+        }
+      },
+      "model": {
+        "intro": "A hideg fém jobban vezeti az áramot, mint a forró. A volfrámnál, az izzószál féménél, nagyon nagy a különbség.",
+        "resistance": "Az ellenállás kissé gyorsabban nő, mint az abszolút nullától számított hőmérséklet. A kitevőt mérésekhez illesztették.",
+        "wire": "Az áram fűti a szálat, a sugárzása hűti. Ami marad, forróbbá teszi, amíg a kettő egyenlő nem lesz.",
+        "numbers": "A modell 100 wattos lámpájának ellenállása hidegen 9,2 Ω, forrón 144 Ω. Az első pillanatban ezért 0,83 A helyett 13,0 A folyik, 15,6-szor annyi, és 1558 W-tal fűt. 10 ms után még mindig 2,4-szer annyi. Folyamatos fényben a szál 2814 K.",
+        "spot_intro": "A vékony helyen ugyanaz az áram folyik át, mint az egész szálon. Ott kevesebb a hely: jobban fűt, és kevesebb a felmelegítendő fém.",
+        "spot": "Ha az átmérőből d rész marad, a fűtés 1/d²-szer olyan erős, a fém d²-szer annyi, a sugárzó felület d-szer akkora. Ha d = 0,9, a hely kezdetben 1,5-szer olyan gyorsan melegszik.",
+        "steady": "Folyamatos fényben a vékony hely csak kevéssel forróbb a szál többi részénél: ha d = 0,9, akkor 2814 K helyett 3054 K.",
+        "wear": "A forró volfrám párolog. Kevéssel nagyobb hőség is sokkal gyorsabbá teszi, és a vékony hely még vékonyabb lesz.",
+        "wear_numbers": "Ha egy helyen 5 % hiányzik, az folyamatos fényben 2929 K, és 3,6-szer olyan gyorsan párolog, mint a szál többi része. Ha ilyen forró maradna, a modellben 0,95/3,6-ig, vagyis a szál élettartamának 26 %-áig tartana ki; valójában annál forróbb lesz, minél jobban elvékonyodik. Hideg bekapcsoláskor rövid időre eléri a 3151 K-t, és abban a pillanatban 34-szer olyan gyorsan párolog, mint a szál többi része folyamatos fényben. Ez hamar elmúlik: a modellben egy bekapcsolás csak annyival koptatja jobban, mint valamivel kevesebb mint fél másodperc égés. Vékonyodni tehát főleg folyamatos fényben vékonyodik. Ha már elég vékony, a következő bekapcsoláskor elolvad.",
+        "real": "A modell néhány milliméter hosszú vékony hellyel számol. 21 ms alatt a hő körülbelül egy millimétert halad a volfrámban; egy rövidebb helyet a szomszédai hűtenek, és többet bír ki. Hogy a vékony helyek bekapcsoláskor égnek át, a német Wikipédia is leírja; az itteni számok a modelléi, nem mérések.",
+        "glow": "Hogy a szál miért izzik előbb vörösen, aztán fehéren, azt egy másik kiállítási tárgy mutatja meg:"
+      },
+      "computed": {
+        "system": "Két egyenlet halad együtt: a szál hőmérséklete szabja meg az áramot, az áram pedig fűti a vékony helyet. Ha az elolvad, az áramkör megszakad, és a szál lehűl.",
+        "step": "Az időlépés rövid, amíg valami gyorsan melegszik: a szál és a vékony hely egy lépésben legfeljebb körülbelül 8 K-nel lesz forróbb.",
+        "solved": "A számítás a klasszikus Runge–Kutta-módszerrel készül. Hogy a hely legfeljebb mennyire lehet vékony, azt tizenhatszori felezés adja meg. A négy lámpa szálának hossza, vastagsága és hőmérséklete D. C. Agrawal cikkéből (2017) való, a General Electric adatai alapján.",
+        "left_out": "Kimarad a szálban továbbhaladó hő, a bura gáza, a hozzávezetések és az ív, amely a szál elszakadása után keletkezhet. Itt a feszültség állandó. A hálózaton ingadozik; ha valaki a csúcsánál kapcsol be, az első pillanat árama még √2-ször nagyobb."
+      },
+      "sweet": {
+        "trick": "Folyamatos fényben a forró szál korlátozza az áramot, az egész lámpának és a vékony helynek is. Bekapcsoláskor a szál többi része még hideg, és sok áramot enged át. A vékony hely már forró, mégis egy hideg lámpa áramát kapja.",
+        "numbers": "Ezért túllövi a későbbi hőmérsékletét. Ha az átmérő 10 %-a hiányzik, a modellben 21 ms után elolvad 3695 K-en, miközben a szál többi része még csak 1849 K. Hideg bekapcsoláskor legfeljebb 9,6 % hiányozhat, folyamatos fényben 30 %. Egy lámpa tehát világíthat egy vékony hellyel, és nem éli túl a következő bekapcsolást.",
+        "gentle": "Segít, ha elkerüljük a nagy áramot. Ha a feszültség fél másodperc alatt fut fel, ugyanaz a hely csak 3061 K lesz; ha a szál előtte 800 K, akkor 3291 K. Mindkettőt kibírja."
+      },
+      "symbols": {
+        "R": "a szál ellenállása",
+        "R0": "ellenállás 20 °C-on",
+        "T": "a szál hőmérséklete",
+        "T0": "szobahőmérséklet, 293 K",
+        "m": "a szál tömege",
+        "c": "a volfrám fajhője, a hőmérséklettel nő",
+        "V": "feszültség, 120 V",
+        "sigma": "Stefan–Boltzmann-állandó",
+        "epsilon": "emissziós tényező: mennyire sugároz a volfrám a fekete testhez képest",
+        "delta": "a felület kifelé sugárzó része; a spirál többi része önmagát világítja meg",
+        "A": "a szál felülete",
+        "t": "idő",
+        "d": "a vékony hely átmérője osztva a száléval",
+        "Ts": "a vékony hely hőmérséklete",
+        "I": "áram, a szálban mindenütt ugyanakkora",
+        "Rs": "az az ellenállás, amely az egész szálé lenne a vékony hely hőmérsékletén",
+        "w": "hányszor gyorsabban párolog a vékony hely",
+        "H": "a volfrám párolgáshője, 774 kJ/mol",
+        "Rgas": "gázállandó",
+        "h": "időlépés",
+        "te": "a mutatott idő",
+        "rate": "a leggyorsabb melegedés abban a pillanatban"
+      }
+    },
+    "checks": {
+      "cases": {
+        "inrush": {
+          "cold": {
+            "title": "Hidegen az ellenállás tizenötöde",
+            "setting": "100 W, egyenletes szál, hideg, teljes feszültség.",
+            "reads": "Wikipédia (en): egy 100 wattos, 120 V-os lámpa ellenállása égve 144 Ω, hidegen körülbelül 9,5 Ω.",
+            "why": "Az áram ugrását ellenőrzi: 15,6-szoros a 15,2-szeressel szemben. 5 % megengedett, mert a forrás kerekít."
+          },
+          "burns": {
+            "title": "A szál 2814 K",
+            "setting": "100 W, egyenletes szál, hideg, teljes feszültség.",
+            "reads": "D. C. Agrawal (2017), IIb táblázat: folyamatos fényben 2814 K, a felület 88 %-a sugároz kifelé.",
+            "why": "Azt ellenőrzi, hogy a fűtés és a sugárzás a forrás hőmérsékletén egyenlő-e: 2814 K mindkét oldalon."
+          },
+          "lit": {
+            "title": "Fényes 0,13 s után",
+            "setting": "100 W, egyenletes szál, hideg, teljes feszültség.",
+            "reads": "General Electric, Agrawal idézetében: a fény 90 %-a átlagosan 0,13 s után van meg.",
+            "why": "A felmelegedést méréssel ellenőrzi: a modellben 0,11 s. 20 % megengedett; a modellből hiányzik a gáz és a hozzávezetés."
+          },
+          "lit_large": {
+            "title": "A nagy lámpának 0,67 s kell",
+            "setting": "1000 W, egyenletes szál, hideg, teljes feszültség.",
+            "reads": "Ugyanaz a táblázat: 0,67 s az 1000 wattos lámpánál.",
+            "why": "Ott ellenőrzi a modellt, ahol a legrosszabbul talál: 0,54 s. 25 % megengedett."
+          },
+          "service": {
+            "title": "1 %-kal vékonyabb: negyednyi élet vész el",
+            "setting": "100 W, az átmérő 1 %-a hiányzik, hideg, teljes feszültség.",
+            "reads": "Wikipédia (en): az átmérő mindössze 1 %-os eltérése 25 %-kal csökkenti az élettartamot.",
+            "why": "Azt ellenőrzi, milyen gyorsan párolog a vékony hely: a modellben 23 %. A szabálytól 10 % eltérés megengedett."
+          },
+          "spot": {
+            "title": "10 %-kal vékonyabb: 8,5 %-kal forróbb",
+            "setting": "100 W, az átmérő 10 %-a hiányzik, hideg, teljes feszültség.",
+            "reads": "Agrawal: az ellenállás T 1,214. hatványával nő, a sugárzás T 4. hatványával, az emissziós tényező T 1,0748. hatványával.",
+            "why": "A vékony hely hőmérsékletét ellenőrzi folyamatos fényben: mindkét úton a szálénak 1,085-szöröse.",
+            "step": "A forrás nem beszél vékony helyekről. Ha a hely r-szer olyan forró, az áram r^1,214/d²-szer olyan erősen fűti, és d·r^5,0748-szor annyit sugároz. Felezéssel keresve, amíg a kettő egyenlő."
+          }
+        }
+      },
+      "symbols": {
+        "inrush_R": "a forró szál ellenállása",
+        "inrush_R0": "ellenállás 20 °C-on",
+        "inrush_T": "a szál hőmérséklete",
+        "inrush_T0": "szobahőmérséklet, 293 K",
+        "inrush_V": "feszültség, 120 V",
+        "inrush_sigma": "Stefan–Boltzmann-állandó",
+        "inrush_epsilon": "a volfrám emissziós tényezője",
+        "inrush_delta": "a felület kifelé sugárzó része",
+        "inrush_A": "a szál felülete",
+        "inrush_t90": "idő a fény 90 %-áig",
+        "inrush_d": "a vékony hely átmérője osztva a száléval",
+        "inrush_w": "hányszor gyorsabban párolog a vékony hely",
+        "inrush_r": "a vékony hely hőmérséklete osztva a száléval"
+      }
+    }
+  }
+}

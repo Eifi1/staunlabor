@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "smokealarm": {
+      "at": {
+        "two": "Al soffitto è appeso un rivelatore di fumo. Dentro c’è una di due idee. Nel rivelatore ionico una debole sorgente radioattiva, per lo più americio-241, rende conduttrice l’aria, e tra due piastre scorre una corrente appena misurabile. Nel rivelatore ottico un fascio di luce passa accanto a un occhio che non lo vede.",
+        "you": "Qui stanno tutti e due nello stesso fumo. Lei decide quanto sono grandi le sue goccioline e lo lascia infittire. Quale scatta per primo?"
+      },
+      "view_scene": "A sinistra la camera del rivelatore ionico con gli ioni in movimento, a destra quella del rivelatore ottico con il fascio e l’occhio, entrambe nello stesso fumo",
+      "view_chart": "Quanto fumo serve a ciascun rivelatore secondo la grandezza delle goccioline",
+      "names": {
+        "ion": "Rivelatore ionico",
+        "light": "Rivelatore ottico"
+      },
+      "scene": {
+        "alarm": "Allarme",
+        "current": "Corrente: {{share}} %",
+        "light": "Luce: {{share}} %"
+      },
+      "chart": {
+        "up": "mg di fumo per m³",
+        "along": "grandezza delle goccioline in µm",
+        "flames": "Fiamme",
+        "embers": "Braci",
+        "caption": "Entrambi gli assi vanno per potenze di dieci. Il punto è il Suo fumo: se sta sopra una linea, quel rivelatore scatta. In grigio: dove si trovava la massa del fumo in prove con fiamme e con fuochi covanti."
+      },
+      "share": {
+        "view": "Una gocciolina di 1 µm e accanto la stessa massa in 125 goccioline di 0,2 µm",
+        "coarse": "Una gocciolina di 1 µm",
+        "fine": "125 di 0,2 µm",
+        "ions": "Ioni catturati: ×{{times}}",
+        "light": "Luce nell’occhio: ×{{times}}",
+        "caption": "A sinistra e a destra c’è lo stesso fumo, calcolato per un fumo rado. Il valore minore è ogni volta 1."
+      },
+      "play": {
+        "title": "Far entrare il fumo",
+        "hint": "Scelga fiamme o braci e lasci scorrere il tempo: ogni 3 secondi il fumo diventa dieci volte più denso. Osservi quale rivelatore scatta per primo e poi prenda l’altro fumo.",
+        "caption": "Sotto ogni camera c’è ciò che il rivelatore misura; la tacca indica dove scatta. La barra della corrente deve scendere sotto la tacca, quella della luce superarla; quest’ultima finisce al doppio. Goccioline e ioni sono molto ingranditi, il loro numero è solo indicativo. Il fascio in realtà è infrarosso, quindi invisibile.",
+        "size": "Grandezza delle goccioline",
+        "size_hint": "Il loro diametro. 1 µm è un millesimo di millimetro. Le fiamme danno piuttosto fumo fine, le braci fumo grosso.",
+        "mass": "Fumo nell’aria",
+        "mass_hint": "Massa di tutte le goccioline in un metro cubo d’aria.",
+        "drop": "Ionico: allarme a un calo del",
+        "drop_hint": "Di quanto deve calare la corrente perché questo rivelatore scatti. Più piccolo è il valore, più è sensibile.",
+        "ion_alarm": "Allo ionico servono",
+        "light_alarm": "All’ottico servono",
+        "even": "Alla pari a",
+        "number": "Goccioline per cm³",
+        "millions": "milioni",
+        "lost": "Luce persa in 1 m",
+        "preset": {
+          "flames": "Fiamme",
+          "embers": "Braci"
+        },
+        "status": {
+          "none": "Tutto tace ancora: resta il {{left}} % della corrente, e all’occhio arriva il {{share}} % della luce che serve per l’allarme.",
+          "ion_only": "Scatta il rivelatore ionico: resta il {{left}} % della corrente. L’ottico tace fino a {{light}} mg/m³.",
+          "light_only": "Scatta il rivelatore ottico. Lo ionico tace fino a {{ion}} mg/m³: resta il {{left}} % della corrente.",
+          "both_ion": "Scattano entrambi. Allo ionico sono bastati {{ion}} mg/m³, all’ottico ne sono serviti {{light}}.",
+          "both_light": "Scattano entrambi. All’ottico sono bastati {{light}} mg/m³, allo ionico ne sono serviti {{ion}}.",
+          "both_even": "Scattano entrambi, e quasi con lo stesso fumo: lo ionico da {{ion}} mg/m³, l’ottico da {{light}}."
+        }
+      },
+      "model": {
+        "intro": "Il fumo è fatto di minuscole goccioline e di particelle di fuliggine. Il modello prende goccioline tutte uguali di un liquido oleoso con cui questi rivelatori furono misurati nel 1980. Altrettanto fumo significa qui: altrettanti milligrammi in un metro cubo d’aria.",
+        "number": "Tante goccioline stanno in un centimetro cubo. Una gocciolina grande la metà pesa un ottavo; a parità di massa ce ne sono otto volte tante.",
+        "balance": "Nel rivelatore ionico le particelle alfa strappano elettroni alle molecole dell’aria. Così si formano di continuo coppie di ioni positivi e negativi. Spariscono in due modi: due si incontrano e si annullano, oppure uno resta attaccato a una gocciolina. In equilibrio ne spariscono quanti se ne formano. η riassume la camera in un numero.",
+        "current": "Se si ricava il numero di ioni e si prende la corrente proporzionale a esso, si ottiene la formula di Hosemann. La fonte stampa solo questa formula ed η; il bilancio l’abbiamo scritto noi in modo che risultino entrambe, da qui il terzo accanto a C. Conta il numero di goccioline per il loro diametro. Una gocciolina che ha catturato uno ione aiuta poco la corrente: per il debole campo elettrico è troppo pigra.",
+        "current_numbers": "La corrente è dell’ordine dei picoampere. Un picoampere corrisponde a circa 6 milioni di cariche elementari al secondo. Per η la fonte non dà alcun valore; questa pagina sceglie 50 per cm². Allora 2,5 milioni di goccioline di 0,2 µm in ogni cm³ tolgono alla corrente il 38 %.",
+        "to_geiger": "Che la radiazione renda conduttore un gas serve anche al contatore Geiger:",
+        "light": "Nel rivelatore ottico, con aria pulita, l’occhio resta al buio. Le goccioline deviano la luce, in parte verso l’occhio. Se sono molto più piccole della lunghezza d’onda, ciò va con la sesta potenza del loro diametro: grandi la metà, 64 volte meno luce da ciascuna.",
+        "light_numbers": "A parità di massa sono sì otto volte tante, ma resta solo un ottavo della luce. Qui il fascio ha una lunghezza d’onda di 0,94 µm, e la regola vale fino a circa 0,1 µm. Per goccioline più grandi la pagina calcola con più esattezza, vedi sotto.",
+        "to_sky": "La stessa diffusione da parte di particelle molto piccole colora il cielo:",
+        "measured": "Nel 1980 Mulholland e Liu misurarono tre rivelatori di ogni tipo in una nebbia simile. Nei due ionici che poterono valutare, il segnale cresceva con la potenza 1,1 e 0,81 del diametro; il modello dice 1. Gli ottici non si accorgevano di goccioline fino a 0,1 µm. Oltre, il loro segnale saliva fino a 0,5 µm con la quarta o quinta potenza, nel modello con poco più della sesta. Qui dunque la differenza è maggiore di quella misurata: a 0,58 µm a un rivelatore ionico servivano quattro volte le goccioline di uno ottico, nel modello 31 volte.",
+        "fires": "Lo stesso lavoro cita prove con abete di Douglas, PVC e schiuma rigida: bruciando con fiamme, la massa del fumo stava soprattutto in particelle da 0,1 a 0,3 µm; covando, da 0,5 a 1,5 µm. In prove d’incendio dell’istituto statunitense NIST in abitazioni, i rivelatori ottici reagirono ai fuochi covanti in media 30 minuti prima degli ionici; con le fiamme gli ionici furono un po’ più rapidi."
+      },
+      "computed": {
+        "closed": "Non si calcola alcun movimento: per ogni densità del fumo la pagina ricalcola corrente e luce. Quanto in fretta il fumo si infittisce è una nostra scelta.",
+        "mie": "Se una gocciolina è grande all’incirca come la lunghezza d’onda, si sovrappongono onde da tutte le sue parti. Gustav Mie lo scrisse come somma per una sfera; la pagina somma termini finché gli altri non contano più. Le goccioline grandi diffondono soprattutto in avanti. Perciò l’occhio guarda di sbieco verso il fascio, a 21° dalla sua direzione, come in uno dei rivelatori del 1980.",
+        "chosen": "Tre cose sono scelte. Primo, η. Secondo, il fumo a cui scatta il rivelatore ottico: goccioline di 0,3 µm che indeboliscono un fascio di luce del 6,5 % in un metro. L’indebolimento è il metro della fonte, 2 % per piede; la grandezza è nostra. Terzo, la corrente cala del 23 % fino all’allarme; questo può cambiarlo Lei. Così sono alla pari a 0,30 µm, all’incirca dove anche la fonte trovò i due tipi ugualmente forti. Con il 5 % sarebbe a 0,41 µm, con il 50 % a 0,25 µm.",
+        "left_out": "Sono tralasciati: il fumo di particelle di grandezza diversa; i fiocchi di fuliggine, che inghiottono la luce invece di diffonderla; le particelle che si scontrano e crescono; la via del fumo fin dentro l’involucro; e la seconda camera, senza fumo, con cui alcuni rivelatori ionici compensano il tempo atmosferico."
+      },
+      "sweet": {
+        "trick": "Entrambi i rivelatori aspettano particelle, non calore. In uno manca a un tratto corrente, perché gli ioni restano attaccati alle goccioline. Nell’altro c’è a un tratto luce dove non dovrebbe essercene. Ma non vedono altrettanto bene lo stesso fumo: se si divide una gocciolina di 1 µm in 125 piccole, nel modello queste insieme catturano 25 volte più ioni e mandano nell’occhio 79 volte meno luce.",
+        "which": "Perciò nel modello, con fumo fine come quello delle fiamme, scatta per primo il rivelatore ionico: a 0,2 µm gli bastano 5,5 mg/m³, all’ottico ne servono 47. Con il fumo grosso delle braci è il contrario: a 1 µm all’ottico bastano 0,6 mg/m³, allo ionico ne servono 137.",
+        "swiss": "In Svizzera, secondo l’Ufficio federale della sanità pubblica, i rivelatori ionici furono montati in impianti antincendio fino all’inizio del 2000. Quelli dismessi sono considerati rifiuti radioattivi. Possono smontarli e smaltirli solo specialisti della ditta che ha installato l’impianto o ditte da essa incaricate.",
+        "to_shielding": "Perché le particelle alfa restano nel rivelatore:"
+      },
+      "symbols": {
+        "N": "goccioline per centimetro cubo",
+        "m": "massa del fumo nell’aria",
+        "rho": "densità delle goccioline, 0,99 g/cm³",
+        "D": "diametro delle goccioline",
+        "q": "coppie di ioni formate per centimetro cubo e secondo",
+        "alpha": "con quanta facilità due ioni si annullano",
+        "n": "ioni di un tipo per centimetro cubo",
+        "C": "con quanta facilità uno ione si attacca a una gocciolina, 0,3 cm²/s",
+        "eta": "costante della camera, qui 50 per cm²",
+        "I": "corrente nel fumo",
+        "I0": "corrente nell’aria pulita",
+        "S": "luce che arriva all’occhio",
+        "lambda": "lunghezza d’onda del fascio, 0,94 µm",
+        "S12": "ampiezze di diffusione per le due direzioni di vibrazione della luce",
+        "ab": "parti delle singole onde sferiche, da grandezza e indice di rifrazione",
+        "pitau": "come ogni onda sferica dipende dall’angolo",
+        "order": "numero dell’onda sferica, 1, 2, 3 …"
+      }
+    },
+    "checks": {
+      "cases": {
+        "smokealarm": {
+          "current": {
+            "title": "La corrente secondo Hosemann: 38,2 % in meno",
+            "setting": "0,2 µm, 10,37 mg/m³: numero per diametro è grande quanto la costante η della camera.",
+            "reads": "Mulholland e Liu riportano la formula di Hosemann per la perdita di corrente, con N·D e η.",
+            "why": "Verifica la corrente della pagina. A mano: ½ + 1 − √(¼ + 1) = 0,382."
+          },
+          "size": {
+            "title": "La corrente e la grandezza: quasi proporzionali",
+            "setting": "1,3 µm, 11,4 mg/m³, cioè 10 000 goccioline per cm³. A confronto altrettante di 0,05 µm.",
+            "reads": "Misurato su due rivelatori ionici: il segnale cresce con la potenza 1,1 e 0,81 del diametro, entro ±20 % dall’1 di Hosemann.",
+            "why": "Verifica il modello con una misura. La media dei due è 0,955, la pagina dà 0,998; è ammesso il 20 % della fonte."
+          },
+          "sample": {
+            "title": "Luce diffusa da una sfera: l’esempio di Bohren e Huffman",
+            "setting": "Una sfera con indice di rifrazione 1,55 la cui circonferenza misura 5,213 lunghezze d’onda, a 18°. Si imposta una gocciolina di grandezza simile, 1,3 µm.",
+            "reads": "Il manuale del programma miepython riporta l’esempio del libro di Bohren e Huffman: 0,35688492 della luce in avanti.",
+            "why": "Verifica la somma di Mie fino a sette cifre con un programma altrui."
+          },
+          "blind": {
+            "title": "Goccioline che il rivelatore ottico non vede",
+            "setting": "0,1 µm, 1,56 mg/m³, cioè 3 milioni di goccioline per cm³.",
+            "reads": "I rivelatori ottici della prova non reagivano a goccioline di 0,1 µm o meno fino a 3 milioni per cm³.",
+            "why": "Verifica che qui il rivelatore ottico è quasi cieco: riceve lo 0,4 % della luce che gli serve per l’allarme; fino all’1 % conta come nulla."
+          },
+          "sixth": {
+            "title": "Grandi la metà, otto volte tanto fumo",
+            "setting": "0,1 µm, 433 mg/m³: qui il rivelatore ottico scatta appena. A confronto 0,05 µm.",
+            "reads": "La formula di Rayleigh: la luce diffusa cresce con la sesta potenza del diametro finché questo sta sotto un decimo della lunghezza d’onda.",
+            "why": "Verifica il rivelatore ottico nel fumo fine: 8,33 contro 8. A 0,1 µm la regola non vale più del tutto; è ammesso il 5 %.",
+            "step": "Goccioline grandi la metà diffondono ciascuna 2⁶ = 64 volte meno e, a parità di massa, sono 2³ = 8 volte tante. Per la stessa luce serve 64/8 = 8 volte la massa."
+          },
+          "foot": {
+            "title": "Il metro dell’allarme: 2 % per piede",
+            "setting": "0,3 µm, 12,3 mg/m³: il fumo a cui scatta il rivelatore ottico.",
+            "reads": "Mulholland e Liu: l’allarme corrisponde a un fumo con densità ottica di 0,029 al metro, cioè un indebolimento del 2 % per piede.",
+            "why": "Verifica il numero di goccioline e la loro ombra. Il calcolo esatto dà 2,01 %; la fonte arrotonda."
+          }
+        }
+      },
+      "symbols": {
+        "smokealarm_N": "goccioline per centimetro cubo",
+        "smokealarm_D": "diametro delle goccioline",
+        "smokealarm_I": "corrente nel fumo",
+        "smokealarm_I0": "corrente nell’aria pulita",
+        "smokealarm_eta": "costante della camera",
+        "smokealarm_R": "segnale del rivelatore diviso per il numero di goccioline",
+        "smokealarm_k": "potenze misurate dei due rivelatori ionici",
+        "smokealarm_S11": "luce diffusa sotto un angolo",
+        "smokealarm_n": "indice di rifrazione della sfera",
+        "smokealarm_lambda": "lunghezza d’onda della luce",
+        "smokealarm_S": "luce che arriva all’occhio",
+        "smokealarm_SA": "luce a cui scatta il rivelatore",
+        "smokealarm_m": "massa del fumo nell’aria",
+        "smokealarm_L": "un piede"
+      }
+    }
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "boatwalk": {
+      "at": {
+        "jetty": "Egy kis csónak orra közvetlenül a stég előtt van, a csónak nincs kikötve. Ön hátul áll, és előremegy, hogy kiszálljon. Mire előreér, a stég messzebb van a csónaktól, mint előtte.",
+        "page": "Itt oldalról látja a csónakot. Ön dönti el, milyen nehéz az ember és a csónak, milyen messzire és milyen gyorsan megy, és hogyan fékez a víz. Azt is látja, mit tesz a csónak az utolsó lépés után."
+      },
+      "view_scene": "Csónak oldalról, benne egy ember megy a stég felé; szaggatottan, hol volt a csónak az elején; a víz alatt a közös tömegközéppont",
+      "view_place": "A csónak orrának helye az időben: fent a stég, szaggatottan a kiindulás, egy pont a mutatott pillanat",
+      "view_trick": "A csónak orrának helye 70 s alatt, ha a víz háromféleképpen fékez: egyszer a csónak távol marad, egyszer közeledik a kiinduláshoz, egyszer túlmegy rajta a stégig",
+      "scene": {
+        "jetty": "stég",
+        "centre": "közös tömegközéppont",
+        "behind": "Csónak: {{cm}} cm-rel messzebb",
+        "ahead": "Csónak: {{cm}} cm-rel közelebb a stéghez",
+        "start": "Csónak: a kiindulásnál"
+      },
+      "chart": {
+        "axis": "Az orr helye m-ben, 0 = kiindulás",
+        "none": "fékezés nélkül",
+        "linear": "a sebességgel arányos",
+        "towed": "mint egy vontatott hajótest",
+        "caption_place": "A csónak orra az időben, a séta után {{minutes}} percig, vagy amíg a stéghez nem ér. Szaggatottan: a kiindulás.",
+        "caption_trick": "Ugyanaz a három lépés, 70 kg egy 80 kg-os csónakban, háromszor kiszámolva. A fékezőerő mindkét fékezett esetben 2 N 0,5 m/s-nál."
+      },
+      "play": {
+        "title": "Menjen előre",
+        "hint": "Először olyan vízben menjen az ember, amely nem fékez. Aztán kapcsolja be a fékezést, és várjon az utolsó lépés után: mit tesz a csónak?",
+        "walker": "Az ember tömege",
+        "boat": "A csónak tömege",
+        "way": "Út a csónakban",
+        "way_hint": "2,1 m három 70 cm-es lépés.",
+        "pace": "Átlagsebesség a csónakban",
+        "drag": "Fékezőerő 0,5 m/s-nál",
+        "drag_hint": "Ennyire fékez a víz, amikor a csónak fél métert tesz meg másodpercenként. Egy vontatott, 4,5 m hosszú hajómodellnél ez körülbelül 2 N volt.",
+        "water": "A víz fékez",
+        "slip": "A csónak elcsúszása a séta után",
+        "ground": "Az ember útja a parthoz képest",
+        "gap": "Az orrtól a stégig a séta után",
+        "centre": "A tömegközéppont eltolódása a séta után",
+        "push": "Lendület a stég felé a séta után",
+        "last": "A csónak {{s}} s-mal a séta után",
+        "farther": "messzebb, mint a kiinduláskor",
+        "nearer": "közelebb a stéghez, mint a kiinduláskor",
+        "caption": "Oldalnézet, méretarányosan. Szaggatottan: a csónak a kiinduláskor. A víz alatti háromszög az ember és a csónak közös tömegközéppontját mutatja.",
+        "waters": {
+          "none": "egyáltalán nem",
+          "linear": "a sebességgel arányosan",
+          "towed": "mint egy vontatott hajótestet"
+        },
+        "status": {
+          "slid": "A csónakban megtett {{way}} m után a csónak {{cm}} cm-rel messzebb van a stégtől.",
+          "none": "Ott is marad, mert semmi sem tolja vissza.",
+          "linear": "Aztán a víz lassan visszatolja. Két perccel később még {{rest}} cm hiányzik, és ebben a modellben tetszőlegesen megközelíti a kiindulást, de sosem megy túl rajta.",
+          "linear_there": "Aztán a víz visszatolja. Két perccel később centiméterre pontosan ismét a kiindulásnál van.",
+          "coming": "Aztán a víz lassan visszatolja. Két perccel később még {{rest}} cm hiányzik a kiindulásig.",
+          "touched": "Aztán visszajön: {{back}} s-mal a séta után ismét a kiindulásnál van, {{seconds}} s után a stéghez ér.",
+          "past": "Aztán visszajön: {{back}} s-mal a séta után ismét a kiindulásnál van, két perc után pedig {{rest}} cm-rel közelebb van a stéghez, mint előtte."
+        }
+      },
+      "sweet": {
+        "answer": "Miért csúszik el a csónak? Aki előremegy, a lábával hátrafelé tol. A parton a Földet toljuk, amely túl nehéz ahhoz, hogy ebből bármit észrevegyünk. A csónakban a csónakot toljuk. Itt alig nehezebb az embernél, ezért az út csaknem fele rá jut: három lépésből, összesen 2,1 m-ből, 98 cm-t csúszik hátra, és az ember csak 1,12 m-rel kerül közelebb a stéghez. Fékezés nélkül mindegy, hogy lassan vagy sietve megy.",
+        "water": "Ha a víz fékez, furcsa dolog történik. Amíg a csónak távolodik, a víz ellene tart, és így mindkettőjüket kissé a stég felé tolja. Az utolsó lépésnél ezért a csónak nem áll, hanem visszafelé siklik. Ha a fékezőerő a sebességgel arányosan nő, akkor ebben a modellben pontosan a kiindulásig kúszik vissza. Ha a víz erősebben fékez, a csónak kevésbé távolodik el, és hamarabb visszaér. Mindenképpen a kiindulásnál áll meg.",
+        "past": "Az igazi hajótestet másképp fékezi a víz: kétszeres sebességhez csaknem négyszeres fékezőerő tartozik. Amíg a csónak gyorsan távolodik, a víz jókorát lök rajta; amíg lassan visszasiklik, alig fékezi. Ezért ebben a modellben a csónak túlmegy a kiinduláson: 40 s-mal az utolsó lépés után ismét ott van, 63 s után a stégnél.",
+        "open": "Erre azért ne számítson. A fékezőerőt csak egy hajómodellen mérték, és csak 0,56 m/s-tól fölfelé; itt a csónak legfeljebb 2,4 cm/s-mal jön vissza. Egy tavon pedig a szél és a hullámok is tolják."
+      },
+      "model": {
+        "intro": "Az ember és a csónak először áll. Amíg kívülről semmi sem tolja őket, közös tömegközéppontjuk a helyén marad. Ha tehát az ember előremegy, a csónaknak hátra kell mennie.",
+        "shift": "A csónak helye a séta után, ha a víz nem fékez. A tört az ember része a teljes tömegből. Egy 500 kg-os csónaknál 98 helyett csak 26 cm lenne.",
+        "rope_link": "Hogy a kettejük közötti erők nem mozdítják el a közös tömegközéppontot, azt ez is megmutatja:",
+        "push": "A csónak és az ember együttes lendülete. Csak a víz fékezőereje változtatja meg, mert csak az hat kívülről. Amíg a csónak távolodik a stégtől, V negatív, és a víz a stég felé tol. Három lépés után így 3,6–3,8 kg m/s gyűlik össze, a fékezés törvényétől függően.",
+        "linear": "Ha a víz a sebességgel arányosan fékez, az út minden méteréhez ugyanannyi lendület tartozik. A lendület és a b-szer hely összege nulla marad. Ha a végén minden áll, a lendület nulla, tehát a hely is: a csónak visszatért a kiinduláshoz.",
+        "stool": "Chang és Jeon ezt csillapítás okozta önhelyreállásnak nevezi, és 2013-ban gépek egész osztályára bebizonyítja. A jelenség egy forgószékről ismert, amelynek a csapágya fékez; tudomásuk szerint Andy Ruina mutatta be először. Aki rajta ülve megpörget egy kereket, majd megállítja, utána ugyanannyi fordulatot fordul visszafelé. Kísérletekben a szék még túl is lendült a kiinduláson."
+      },
+      "computed": {
+        "steps": "A csónak lendületét és helyét a Runge–Kutta-módszer számítja ki lépésről lépésre, a séta után két percig, vagy amíg az orr a stéghez nem ér.",
+        "law": "A víz fékezőereje, mindig a csónak mozgása ellen. n = 1 esetén a sebességgel arányosan nő, n = 1,9 esetén úgy, mint egy vontatott hajótestnél.",
+        "tank": "Az 1,9 egy vontatómedencében végzett méréssorozatból származik: egy 4,46 m hosszú hajómodellhez 0,555 m/s-nál 2,5 N, 1,277 m/s-nál 12,3 N kellett. 0,5 m/s-ra átszámítva ez a kiindulás 2 N-ja. Ez alatt a modell egyszerűen folytatja ugyanazt a törvényt.",
+        "assumed": "Feltevés a csónak 4 m-es hossza, a stégig hátralévő fél méter és a 70 cm-es lépés. Az ember lágyan indul és lágyan áll meg; a sebesség átlagérték.",
+        "left_out": "Kimaradt a víz, amelyet a csónak induláskor magával visz, a hullámok, a szél, az áramlás és a kötelek, a billegés, az egyes lépések rántása és maga a kiszállás."
+      },
+      "symbols": {
+        "X": "a csónak helye, a stég felé pozitív, a kiindulásnál nulla",
+        "m": "az ember tömege",
+        "M": "a csónak tömege",
+        "L": "az ember útja a csónakban",
+        "P": "a csónak és az ember lendülete",
+        "V": "a csónak sebessége a parthoz képest",
+        "u": "az ember sebessége a csónakban",
+        "F": "a víz fékezőereje",
+        "t": "idő",
+        "b": "fékezőerő sebességenként",
+        "F0": "fékezőerő 0,5 m/s-nál",
+        "n": "kitevő: 1 vagy 1,9"
+      }
+    },
+    "checks": {
+      "cases": {
+        "boatwalk": {
+          "canoe": {
+            "title": "Kenu, 55 kg és 65 kg: 1,15 m",
+            "setting": "Ember 55 kg, csónak 65 kg, 2,5 m út, a víz nem fékez.",
+            "reads": "Mennyit csúszik el a kenu a benne járó alatt.",
+            "why": "Kidolgozott feladat: ha az oldal eltalálja, jó az ember része."
+          },
+          "twice": {
+            "title": "Kétszer olyan nehéz csónak: feleakkora út",
+            "setting": "Ember 70 kg, csónak 140 kg, a víz nem fékez.",
+            "reads": "Hányszor messzebbre jut az ember a parthoz képest, mint a csónak.",
+            "why": "Külső erő nélkül a kettő tömegük fordított arányában osztozik az úton."
+          },
+          "centre": {
+            "title": "A közös tömegközéppont a helyén marad",
+            "setting": "A kiindulás: a víz nem fékez.",
+            "reads": "Mennyit mozdul el séta közben a közös tömegközéppont.",
+            "why": "Ez az a törvény, amelyből minden más következik. A számítás nem ismeri, csak erőket ad össze."
+          },
+          "closed": {
+            "title": "Fékezéssel: 94,2 cm a séta végén",
+            "setting": "A kiindulás, a víz a sebességgel arányosan fékez.",
+            "reads": "Mennyit csúszott el a csónak az utolsó lépésig.",
+            "why": "A kis lépésekben végzett számítást egy képlettel veti össze.",
+            "step": "A dP/dt = −b V egyenletből (m + M) dX/dt + b X = −m u következik. Ha u = ū (1 − cos ωt), ez kézzel is megoldható. τ = 150 kg / (4 kg/s) = 37,5 s és T = 3 s mellett 0,942 m adódik."
+          },
+          "back": {
+            "title": "Pontosan vissza a kiinduláshoz",
+            "setting": "20 N fékezőerő 0,5 m/s-nál, a sebességgel arányosan.",
+            "reads": "Hol van a csónak két perccel a séta után.",
+            "why": "Chang és Jeon bebizonyítja, hogy mindig visszatér oda, ahonnan indult. Ekkora fékezőerőnél két perc elég."
+          },
+          "towed": {
+            "title": "2,3-szer gyorsabban, 4,9-szer akkora fékezőerő",
+            "setting": "A kiindulás, a víz úgy fékez, mint egy vontatott hajótestet.",
+            "reads": "A fékezőerők aránya 1,277 és 0,555 m/s-nál.",
+            "why": "Egy vontatómedence táblázatának két sora. Az oldal törvénye körülbelül 1% pontossággal eltalálja az arányt."
+          }
+        }
+      },
+      "symbols": {
+        "boatwalk_X": "a csónak helye, a stég felé pozitív, a kiindulásnál nulla",
+        "boatwalk_L": "az ember útja a csónakban",
+        "boatwalk_m": "az ember tömege",
+        "boatwalk_M": "a csónak tömege",
+        "boatwalk_u": "az ember átlagsebessége a csónakban",
+        "boatwalk_tau": "ennyi idő alatt lassul a csónak körülbelül a harmadára, ha senki sem jár benne",
+        "boatwalk_T": "a séta időtartama",
+        "boatwalk_omega": "a lágy indulás és megállás körfrekvenciája",
+        "boatwalk_b": "fékezőerő sebességenként",
+        "boatwalk_F": "a víz fékezőereje",
+        "boatwalk_V": "a csónak két sebessége"
+      }
+    }
+  }
+}

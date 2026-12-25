@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "wing": {
+      "at": {
+        "dust": "Une aile est placée dans le vent, vue de côté. Devant elle, on lâche de la poussière, toujours une rangée entière à la fois. À l’aile, chaque rangée se déchire en deux : une partie passe dessus, l’autre dessous.",
+        "story": "On entend souvent cette explication : dessus, le chemin est plus long, les deux parties doivent arriver ensemble derrière, donc l’air du dessus va plus vite. Plus vite, il va vraiment. Mais observez les rangées derrière l’aile : les deux parties n’arrivent pas ensemble.",
+        "try": "Inclinez l’aile, cambrez-la, faites-en une planche plate. Trouvez une position où elle ne porte rien, et regardez-y de nouveau les rangées. Elles n’arrivent tout à fait ensemble qu’avec l’aile non cambrée ; avec une aile cambrée il reste un écart, un peu plus de 1 cm pour celle du début."
+      },
+      "view_scene": "Une aile dans le vent vue de côté, avec des rangées de poussière qui s’y séparent",
+      "view_chart": "Le coefficient de portance selon l’angle : dans le modèle, en soufflerie et selon l’histoire",
+      "view_trick": "Trois ailes et ce que chacune porte, dans le modèle et selon l’histoire",
+      "play": {
+        "title": "Placer l’aile dans le vent",
+        "hint": "Réglez l’angle, la cambrure, l’épaisseur et le vent. La flèche montre ce que porte l’aile ; derrière elle, un trait relie les deux grains passés au plus près.",
+        "bent": "Cambrée",
+        "plate": "Planche",
+        "turned": "Inversée",
+        "caption": "L’air vient de gauche, montré {{slower}} fois plus lentement. Chaque rangée de poussière part en ligne droite. Le trait derrière l’aile : voilà de combien les deux grains les plus proches se sont écartés.",
+        "angle": "Angle d’attaque",
+        "angle_hint": "Entre le vent et la ligne du nez au bord arrière. Positif : nez vers le haut.",
+        "bend": "Cambrure",
+        "bend_hint": "De combien la ligne médiane s’élève au-dessus de la droite, en pour cent de la corde de l’aile. Négatif : cambrée vers le bas.",
+        "thickness": "Épaisseur",
+        "thickness_hint": "En pour cent de la corde de l’aile. À 0, c’est une tôle mince.",
+        "speed": "Vent",
+        "speed_hint": "La vitesse de l’avion dans l’air. 30 m/s font 108 km/h.",
+        "carries_tile": "L’aile porte",
+        "story_tile": "Selon l’histoire, elle porterait",
+        "lead_tile": "L’air du dessus en avance de",
+        "way_tile": "Chemin du dessus plus long de",
+        "cl_tile": "Coefficient de portance",
+        "down_tile": "Derrière, l’air descend de",
+        "status": {
+          "nothing": "Ainsi, l’aile ne porte rien.",
+          "carries": "Chaque mètre carré d’aile porte {{kg}} kg.",
+          "presses": "L’aile pousse vers le bas, de {{kg}} kg par mètre carré.",
+          "together": "L’air du dessus et celui du dessous arrivent derrière presque ensemble.",
+          "above": "L’air du dessus arrive derrière {{ms}} ms plus tôt ; en ce temps, le vent avance de {{cm}} cm.",
+          "below": "Ici, l’air du dessous arrive derrière {{ms}} ms plus tôt ; en ce temps, le vent avance de {{cm}} cm.",
+          "strained": "Une vraie aile pourrait déjà avoir décroché ici : l’air s’en détache et elle porte moins."
+        }
+      },
+      "scene": {
+        "above": "Air qui passe dessus",
+        "below": "Air qui passe dessous",
+        "wind": "Vent {{speed}} m/s →"
+      },
+      "chart": {
+        "model": "Cette aile dans le modèle",
+        "tunnel": "Aile non cambrée, 12 % d’épaisseur, soufflerie",
+        "story": "Selon l’histoire",
+        "axis": "Coefficient de portance selon l’angle d’attaque",
+        "caption": "Le gros point est votre aile. Le modèle monte toujours ; l’aile en soufflerie (NACA 0012, toujours la même) perd d’un coup une bonne part de sa portance au-delà de 17°."
+      },
+      "trick": {
+        "caption": "Par 30 m/s de vent, pour chaque mètre carré d’aile : l’histoire du chemin plus long fait porter bien trop peu à chacune des trois.",
+        "bent": "Cambrée, 6° : dessus {{more}} % plus long",
+        "plate": "Planche plate, 5° : dessus {{more}} % plus long",
+        "turned": "À l’envers, 8° : dessus {{more}} % plus long",
+        "story": "selon l’histoire",
+        "wing": "dans le courant"
+      },
+      "model": {
+        "intro": "Un avion tient en l’air parce que son aile dévie l’air vers le bas et que l’air, en retour, la pousse vers le haut. La façon dont l’air la contourne se calcule par une astuce. Autour d’un cercle, l’écoulement est connu depuis longtemps. Une transformation qui porte le nom de Nikolaï Joukovski fait du cercle une aile au bord arrière tranchant, et d’un écoulement l’autre.",
+        "map": "À chaque point hors du cercle correspond un point hors de l’aile. Si l’on déplace le cercle, l’aile devient plus épaisse ou plus cambrée.",
+        "edge": "L’air peut aussi tourbillonner autour du cercle, et le calcul seul ne dit pas avec quelle force. C’est le bord arrière qui en décide. L’air réel est un peu visqueux et ne passe pas autour du bord tranchant ; il y quitte l’aile en douceur. Cette règle s’appelle la condition de Kutta. Elle n’admet qu’une seule intensité du tourbillon, la circulation.",
+        "kutta": "La circulation croît avec le vent, avec la taille de l’aile et avec l’angle. Une aile cambrée en a déjà à l’horizontale ; d’où le β de la formule.",
+        "lift": "De la circulation découle la portance : densité de l’air fois vent fois circulation, pour chaque mètre d’envergure (théorème de Kutta et Joukovski). Le coefficient de portance dit la même chose sans unité, pour comparer des ailes.",
+        "numbers": "L’aile du début est à 6° dans un vent de 30 m/s ; elle a un mètre de corde, 4 % de cambrure et 12 % d’épaisseur. Dans le modèle, chaque mètre carré porte 68 kg. L’air du dessus atteint le bord arrière 14,6 ms avant celui du dessous ; en ce temps, le vent avance de 44 cm. Plus loin derrière, celui du dessous ne le rattrape pas non plus.",
+        "down": "Que la pression soit plus faible dessus que dessous et que l’air soit dévié vers le bas sont deux faces d’une même chose. Additionnez, sur de hautes parois imaginaires devant et derrière l’aile, l’élan vers le haut ou vers le bas que l’air apporte et emporte : vous obtenez la portance. Devant l’aile il monte un peu, derrière il descend. À une corde derrière le bord, il descend ici encore de 3,4°.",
+        "story": "Et l’histoire du chemin plus long ? Si les deux parties devaient arriver ensemble, l’air du dessus irait plus vite exactement dans le rapport des chemins. Si l’on suppose en plus que, sur le chemin le plus court, l’air va aussi vite que le vent, la pression de Bernoulli donne un coefficient de portance. Pour l’aile de la page, le chemin du dessus est plus long de 6 % ; cela ne porterait que 7 kg par mètre carré, un dixième.",
+        "lead": "L’avance de l’air du dessus dépend de la portance elle-même. Pour une aile mince à petit angle, cette avance, mesurée en chemin du vent, vaut une demi-corde fois le coefficient de portance. Une telle aile, si elle porte, ne peut donc pas laisser les deux parties arriver ensemble. Une aile très cambrée, près de la position sans portance, n’obéit pas à cette règle : cambrée de 8 % vers le bas, elle porte encore 5 kg par mètre carré à 9°, et l’air du dessous a 2,7 cm d’avance. La formule est déduite ; pour l’aile de la page, plus épaisse, elle donnerait 61 cm au lieu de 44.",
+        "planes": "Est-ce assez pour un avion ? À pleine charge, un petit appareil comme le Piper Warrior met 70 kg sur chaque mètre carré d’aile, un Boeing 737-400 690 kg, un Airbus A321XLR 825 kg. La portance croît avec le carré du vent : à 100 m/s, soit 360 km/h, la même aile porte 758 kg dans le modèle.",
+        "real": "Une vraie aile porte moins que ce modèle. En soufflerie, une aile non cambrée, épaisse de 12 %, avait à 10° un coefficient de portance de 1,07 ; le modèle donne 13 % de plus. Surtout, le modèle ignore le décrochage : l’aile en soufflerie portait le plus à un peu plus de 17°, et à 18° elle en avait perdu 38 %. Pour d’autres ailes, cela arrive souvent dès 10° à 15°."
+      },
+      "computed": {
+        "system": "La poussière est emportée dans le plan du cercle, où l’écoulement a une formule simple, et n’est reportée sur l’aile que pour le dessin.",
+        "dust": "La vitesse d’un grain de poussière. Elle réunit le vent, le tourbillon autour du cercle et ce que le cercle écarte. La barre sur W renverse la direction par rapport à l’axe horizontal ; le dénominateur convertit du plan du cercle à celui de l’aile.",
+        "solved": "La résolution suit la méthode de Runge-Kutta d’ordre quatre, à pas plus courts près du nez et du bord arrière. Pour l’avance, deux grains partent ensemble côte à côte, un millième de corde au-dessus et au-dessous de la ligne où l’air se sépare. Tout contre l’aile, un grain s’arrêterait au nez.",
+        "left_out": "Sont laissés de côté le frottement, et avec lui la traînée et le décrochage, les bouts de l’aile (elle est infiniment longue sur les côtés) et la compression de l’air. L’air pèse 1,225 kg par mètre cube, comme au sol à 15 °C ; en altitude, il est plus léger."
+      },
+      "sweet": {
+        "trick": "Une planche plate règle son compte à l’histoire. Dessus et dessous, elle a pratiquement la même longueur, et pourtant, à 5° dans 30 m/s de vent, elle porte 31 kg par mètre carré dans le modèle ; l’histoire lui en laisse 2. Même une aile cambrée tenue à l’envers porte encore si on l’incline assez : à 8°, 26 kg.",
+        "cause": "La fin de l’histoire est juste : là où l’air va plus vite, la pression est plus faible. C’est aussi ainsi que l’éléphant de Bernoulli, sur ce site, garde sa balle dans le jet. Ce qui est faux, c’est la raison. Rien n’oblige deux grains séparés à se retrouver derrière. L’air du dessus va plus vite que l’histoire ne le demande, et arrive donc le premier."
+      },
+      "symbols": {
+        "z": "point près de l’aile, en nombre complexe (deux coordonnées en une ; dans une longueur telle que le cercle passe par 1)",
+        "zeta": "le point correspondant près du cercle",
+        "Gamma": "circulation : la force du tourbillon autour de l’aile",
+        "V": "vitesse du vent",
+        "R": "rayon du cercle",
+        "alpha": "angle d’attaque",
+        "beta": "angle qu’ajoute la cambrure : de combien baisser le nez pour que l’aile ne porte rien",
+        "L": "portance par mètre d’envergure",
+        "rho": "densité de l’air",
+        "cl": "coefficient de portance",
+        "c": "corde de l’aile, du nez au bord arrière",
+        "cs": "coefficient de portance selon l’histoire, si le chemin du dessus est le plus long",
+        "so": "chemin de l’air dessus, de l’endroit où il se sépare au bord arrière",
+        "su": "chemin de l’air dessous, de même",
+        "dt": "avance de l’air du dessus au bord arrière",
+        "t": "temps",
+        "W": "vitesse de l’air dans le plan du cercle, en nombre complexe",
+        "mu": "centre du cercle"
+      }
+    },
+    "checks": {
+      "cases": {
+        "wing": {
+          "plate": {
+            "title": "Planche plate à 5° : coefficient 0,548",
+            "setting": "Épaisseur et cambrure 0, angle 5°, vent 30 m/s.",
+            "reads": "La théorie de l’aile mince : sans cambrure et d’envergure infinie, le coefficient de portance vaut 2π fois l’angle en radians.",
+            "why": "Vérifie la portance de l’aile la plus simple. À la main : 2π · 0,0873 = 0,5483. La page prend le sinus et trouve 0,13 % de moins."
+          },
+          "circulation": {
+            "title": "Circulation de l’aile cambrée : 18,2 m²/s",
+            "setting": "L’aile du début : 6°, 4 % de cambrure, 12 % d’épaisseur, 30 m/s.",
+            "reads": "Pour le profil de Joukovski, la condition de Kutta n’admet que cette circulation ; elle dépend du rayon du cercle et de la hauteur de son centre.",
+            "why": "Vérifie ensemble l’épaisseur, la cambrure et la condition de Kutta, avec un cercle construit à la main et ramené à une corde d’un mètre."
+          },
+          "pressure": {
+            "title": "La pression tout autour soulève autant : 1,213",
+            "setting": "L’aile du début.",
+            "reads": "La NASA écrit : si l’on connaît la vitesse, on obtient la pression et on en tire la force.",
+            "why": "Vérifie la portance par une seconde voie, sans prendre la circulation comme formule de la force. Les deux s’accordent sur huit chiffres.",
+            "step": "Bernoulli : la pression, divisée par ½ρV², dépasse celle du vent de 1 − (v/V)². Sur 20 000 petits morceaux du contour, on la multiplie par leur longueur dans le sens du vent et on additionne."
+          },
+          "lead": {
+            "title": "À 2°, l’air du dessus arrive 11 cm plus tôt",
+            "setting": "Planche plate d’un mètre de corde, angle 2°, vent 30 m/s.",
+            "reads": "La NASA écrit : l’air du dessus va bien plus vite que ne le prédit la théorie du chemin plus long, et ses particules arrivent au bord arrière avant celles du dessous.",
+            "why": "Vérifie par une formule l’avance que la page mesure avec deux grains de poussière. Ensemble voudrait dire 0 cm. À la main : 100 cm · π · sin 2° = 10,96 cm ; la page mesure 10,93.",
+            "step": "Dessus, l’air dépasse le vent d’autant qu’il est plus lent dessous. La différence, additionnée le long de la planche, est la circulation Γ. À petit angle, l’écart de temps vaut donc Γ/V², et fois V, Γ/V."
+          },
+          "warrior": {
+            "title": "Un Piper Warrior : 69,7 kg par mètre carré",
+            "setting": "Planche plate à 5° dans un vent de 45,1 m/s.",
+            "reads": "Wikipédia : un Piper Warrior pèse 1055 kg à pleine charge et a 15,14 m² d’ailes. En vol stabilisé, portance et poids sont égaux ; la vitesse nécessaire en découle.",
+            "why": "Vérifie la conversion du coefficient de portance en kilogrammes sur un avion réel. Que son aile soit une planche plate n’est supposé que pour le calcul."
+          },
+          "tunnel": {
+            "title": "En soufflerie à 10,12° : 1,07 au lieu de 1,21",
+            "setting": "Sans cambrure, 12 % d’épaisseur, angle 10,12°, vent 30 m/s.",
+            "reads": "Mesure de la NASA sur un NACA 0012, une aile non cambrée épaisse de 12 %. Wikipédia : les calculs sans frottement peuvent manquer la portance, avant le décrochage, de 10 à 20 %.",
+            "why": "Vérifie l’écart du modèle à la réalité : 13 % de trop, sans frottement et avec une forme un peu différente de même épaisseur. On admet 20 %."
+          }
+        }
+      },
+      "symbols": {
+        "wing_mu": "hauteur du centre du cercle au-dessus de l’axe",
+        "wing_v": "vitesse de l’air au contour de l’aile",
+        "wing_x": "position sur le contour, mesurée dans le sens du vent",
+        "wing_m": "masse de l’avion",
+        "wing_A": "surface des ailes",
+        "wing_g": "accélération de la pesanteur",
+        "wing_cl": "coefficient de portance",
+        "wing_alpha": "angle d’attaque",
+        "wing_gamma": "circulation : la force du tourbillon autour de l’aile",
+        "wing_V": "vitesse du vent",
+        "wing_R": "rayon du cercle",
+        "wing_c": "corde de l’aile, du nez au bord arrière",
+        "wing_dt": "avance de l’air du dessus au bord arrière",
+        "wing_rho": "densité de l’air"
+      }
+    }
+  }
+}

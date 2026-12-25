@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "domains": {
+      "at": {
+        "nail": "Un clou en fer se trouve dans une bobine, dessiné coupé dans sa longueur. Chaque petit carré est un domaine où tous les aimants atomiques pointent dans la même direction. La couleur dit laquelle.",
+        "play": "Allumez puis éteignez le champ de la bobine, frappez le clou au marteau, chauffez-le au rouge. On voit ici un modèle de 1728 domaines ; dans le vrai fer, ils sont le plus souvent microscopiques et bien plus nombreux."
+      },
+      "view_nail": "Le clou coupé dans la bobine, chaque domaine dans la couleur de sa direction",
+      "view_loop": "L’aimantation du clou selon le champ de la bobine",
+      "view_jumps": "Les sauts du dernier trajet : combien de domaines ont basculé d’un coup, et à quel champ",
+      "view_trick": "Huit domaines, d’abord les uns contre les autres, puis tous dans la même direction",
+      "view": {
+        "field": "Champ : {{field}}",
+        "left": "magnétique vers la gauche",
+        "right": "magnétique vers la droite"
+      },
+      "chart": {
+        "field": "Champ de la bobine",
+        "magnetisation": "Aimantation",
+        "size": "Domaines d’un coup",
+        "none": "encore aucun saut",
+        "loop_caption": "L’aller et le retour sont deux chemins : la boucle pâle va de plein à plein et revient, la ligne colorée est le chemin de votre clou.",
+        "jumps_caption": "Chaque trait est un saut du dernier trajet dans une direction. Avec du vrai fer, une bobine reliée à un amplificateur et à un haut-parleur rend ces sauts audibles : un crépitement, le bruit de Barkhausen."
+      },
+      "play": {
+        "title": "Un clou dans la bobine",
+        "hint": "Allumez le champ, puis éteignez-le. Que reste-t-il ?",
+        "material": "Matériau",
+        "soft": "Fer doux",
+        "steel": "Acier",
+        "on": "Champ",
+        "off": "Sans champ",
+        "blow": "Coup",
+        "heat": "Chauffer",
+        "field": "Champ de la bobine",
+        "field_hint": "Dans l’unité du modèle : 1 est la poussée de chaque domaine voisin au départ. Au-dessus de zéro, le champ pointe à droite, au-dessous à gauche.",
+        "spread": "Défauts dans le fer",
+        "spread_hint": "À quel point l’entourage des domaines varie, à cause des saletés et des défauts du cristal. Avec peu de défauts, presque tout bascule d’un coup ; avec beaucoup, par petits sauts.",
+        "coupling": "Poussée des voisins",
+        "coupling_hint": "Avec quelle force un domaine pousse ses voisins dans sa propre direction. À zéro, chacun tourne pour soi.",
+        "each_tile": "dans chaque domaine",
+        "mean_tile": "dans tout le clou, en moyenne",
+        "stays_tile": "reste après un champ plein",
+        "against_tile": "champ contraire qui en retourne la moitié",
+        "jumps_tile": "sauts de plein à plein",
+        "largest_tile": "plus grand saut, en domaines",
+        "status": {
+          "new": "Un clou neuf : {{right}} domaines sur {{all}} pointent à droite, les autres à gauche. En tout, {{m}} % d’aimantation.",
+          "moving": "Le champ change lentement. Un domaine qui bascule peut entraîner ses voisins.",
+          "field": "{{m}} % d’aimantation dans le champ. Sauts du dernier trajet : {{jumps}}. Domaines basculés d’un coup dans le plus grand : {{largest}}.",
+          "quiet": "{{m}} % d’aimantation dans le champ. Aucun domaine n’a basculé au dernier trajet.",
+          "off": "Le champ est éteint. Le clou a {{m}} % d’aimantation.",
+          "blow": "Après le coup, le clou a {{m}} % d’aimantation.",
+          "heat": "Chauffé puis refroidi, chaque domaine tiré au sort à nouveau : {{m}} % d’aimantation."
+        },
+        "caption": "Le clou coupé dans sa longueur, en haut et en bas les spires de la bobine. Le modèle ne connaît que deux directions ; le vrai fer en a davantage."
+      },
+      "trick": {
+        "before": "avant",
+        "after": "après",
+        "mean": "en moyenne",
+        "caption": "Les mêmes huit domaines, chacun aussi fort avant qu’après l’aimantation. Seules les directions changent."
+      },
+      "sweet": {
+        "trick": "Le champ ne rend pas le fer magnétique, il l’est déjà : chaque domaine a ses 2,15 teslas entiers, que le clou attire quelque chose ou non. Tant que les domaines pointent les uns contre les autres, ils s’annulent. Aimanter, c’est les retourner jusqu’à ce qu’ils pointent dans la même direction.",
+        "numbers": "Dans le modèle, le clou neuf en fer doux a −4 % d’aimantation, 100 % dans le champ fort, 91 % une fois le champ éteint et de nouveau 0 % après quatre coups. L’acier tient mieux ses domaines : il en reste 99 %, et encore 75 % après quatre coups. La secousse d’un coup et la fermeté de l’acier sont supposées.",
+        "hammer": "Un coup peut aussi faire le contraire. Un champ faible de 0,3 amène à lui seul le clou doux neuf à 5 % dans le modèle. Après six coups dans le même champ, c’est 43 % : chaque coup libère les domaines, et le champ oriente leur chute."
+      },
+      "model": {
+        "intro": "Pierre-Ernest Weiss a proposé en 1906 que le fer se compose de tels domaines. Le modèle présenté est celui de Sethna, Dahmen et Myers : une grille de domaines, chacun avec son pôle nord à droite (+1) ou à gauche (−1). Trois choses poussent sur lui.",
+        "push": "La poussée sur un domaine : le champ de la bobine, chacun des quatre voisins avec J dans sa direction (moins au bord) et un champ propre qui représente les saletés et les défauts du lieu.",
+        "turn": "Un domaine ne bascule que lorsque la poussée contre lui atteint la retenue K, vers la droite ou vers la gauche. Entre les deux, il reste comme il est. Dans le fer doux, K est nul et seuls les voisins le maintiennent dans la direction commune : il reste 91 % quand le champ fort a disparu. Dans l’acier s’y ajoute la retenue.",
+        "avalanche": "Un domaine qui bascule pousse désormais ses voisins dans la nouvelle direction. Certains basculent aussi et en entraînent d’autres : une avalanche. De plein gauche à plein droite, le clou doux du départ a besoin de 313 sauts de ce genre ; au plus grand, 94 domaines basculent.",
+        "dirt": "Ce sont les défauts qui décident de la taille des sauts. Avec un fer presque propre (0,3), les 1728 domaines basculent en un seul saut dans le modèle. Avec énormément de défauts (4), il y a 827 sauts, et aucun n’entraîne plus de 19 domaines.",
+        "grip": "La retenue K est notre ajout et représente l’acier dur, qui tient ferme ses domaines. Elle décale chaque saut d’exactement K et n’en change aucun : avec K = 1,5, il faut un champ contraire de 2,53 au lieu de 1,03 pour en retourner la moitié.",
+        "mean": "L’aimantation de tout le clou est la moyenne sur ses domaines. Chacun d’eux a toujours la pleine.",
+        "real": "Le vrai fer est plus que ce modèle. Là, les parois entre les domaines se déplacent, s’accrochent aux défauts et s’en arrachent. Et le champ propre du clou pousse en sens contraire. C’est pour cela qu’il y a des domaines, et qu’un clou court en fer doux garde en réalité moins qu’ici.",
+        "to_curie": "Au-dessus de la température de Curie, les domaines disparaissent ; ils se reforment quand le fer refroidit. Ce que la chaleur fait au magnétisme, on le voit ici :",
+        "to_compass": "Des aimants qui s’orientent les uns les autres et que l’on voit un par un :",
+        "to_transformer": "Du fer dont un courant alternatif retourne sans cesse les domaines :"
+      },
+      "computed": {
+        "system": "Le champ n’avance pas par pas fixes, mais va droit à la valeur où le prochain domaine cède.",
+        "next": "Le champ du prochain saut en allant vers la droite : le plus petit auquel bascule l’un des domaines qui pointent à gauche. On essaie ensuite ses voisins, puis les leurs, jusqu’au calme.",
+        "order": "L’ordre dans lequel on traite une avalanche est sans importance. Et quand le champ revient d’un détour à sa plus haute valeur jusque-là, chaque domaine pointe exactement comme avant, à condition que le détour ne soit pas descendu sous la valeur où le trajet a commencé.",
+        "shake": "Un coup donne un instant à chaque domaine un champ au hasard, d’une dispersion de 2 ; puis le clou se calme sans ce champ. Au chauffage, chaque direction est tirée au sort, puis le clou se calme dans le champ de la bobine. Les deux sont supposés.",
+        "full": "La pleine aimantation du fer à température ambiante : la mesure de Crangle et Goodman (1971) multipliée par la masse volumique.",
+        "left_out": "Sont laissés de côté le champ propre du clou, plus de deux directions, les parois mobiles, l’agitation de la chaleur et les courants de Foucault. Les champs sont des nombres du modèle, pas des mesures."
+      },
+      "symbols": {
+        "F": "poussée sur le domaine i",
+        "H": "champ de la bobine",
+        "J": "poussée d’un voisin",
+        "Sj": "direction du voisin j, +1 ou −1",
+        "h": "champ propre du domaine i, au hasard",
+        "Si": "direction du domaine i, +1 ou −1",
+        "K": "retenue d’un domaine",
+        "Bmean": "aimantation du clou, en moyenne",
+        "Bs": "pleine aimantation d’un domaine, 2,15",
+        "N": "nombre de domaines, 1728",
+        "Hnext": "champ auquel bascule le prochain domaine",
+        "mu0": "constante magnétique",
+        "sigma": "moment magnétique par kilogramme, 217,6",
+        "rho": "masse volumique du fer, 7874"
+      }
+    },
+    "checks": {
+      "cases": {
+        "domains": {
+          "chain": {
+            "title": "Une chaîne de domaines : 71 % retournés",
+            "setting": "Une chaîne large d’un domaine ; défauts 1, voisins 1, champ 1.",
+            "reads": "Dhar, Shukla et Sethna 1997 : la solution exacte pour des domaines à z voisins, ici z = 2, quand le champ vient de très bas.",
+            "why": "Vérifie la règle et les avalanches sur une solution exacte. On compte le milieu de 400 chaînes au hasard ; le bouton de réglage montre la première, qui à elle seule s’écarte davantage. La moyenne est juste à 1 %."
+          },
+          "again": {
+            "title": "De retour au même champ : 100 % des domaines comme avant",
+            "setting": "Le clou doux, champ 1.",
+            "reads": "Sethna et d’autres 1993 : si le champ recule puis revient, le clou retrouve exactement l’état dans lequel il a quitté le chemin.",
+            "why": "Vérifie la mémoire du modèle : le champ va de 1 à −0,5 puis de nouveau à 1. Des domaines basculent en route, et à la fin chacun pointe comme avant."
+          },
+          "corner": {
+            "title": "Fer sans défaut : un seul saut à 3,5",
+            "setting": "Acier, aucun défaut, voisins 1, champ 3,5.",
+            "reads": "Sethna, Dahmen et Myers 2001 : un domaine bascule dès que la poussée du champ, des voisins et du champ propre change de direction.",
+            "why": "Vérifie où commence une avalanche et qu’elle traverse tout le clou.",
+            "step": "Sans défaut, le champ propre est nul. Un coin bascule le plus facilement, il n’a que deux voisins contre lui : H = 2 · 1 + 1,5 = 3,5. À côté d’un domaine basculé, il y en a ensuite toujours un autre qui n’en a pas davantage contre lui."
+          },
+          "grip": {
+            "title": "Acier contre fer doux : 1,5 de champ contraire en plus",
+            "setting": "Le clou en acier, sans champ.",
+            "reads": "Wikipédia, « Magnetic domain » : les parois des domaines s’accrochent aux défauts du cristal, si bien que les états aimantés peuvent être très stables.",
+            "why": "Vérifie que la retenue ne fait qu’élargir la boucle et laisse les sauts.",
+            "step": "De plein à plein, chaque domaine bascule dès que la poussée atteint K au lieu de zéro. Chaque saut vient donc K plus tard, et la demi-largeur de la boucle augmente de K = 1,5."
+          },
+          "full": {
+            "title": "Fer plein : 2,15 T",
+            "setting": "Le clou doux dans le champ le plus fort.",
+            "reads": "Crangle et Goodman 1971 : 217,6 J/(T·kg) à température ambiante. Masse volumique d’après Wikipédia : 7,874 g/cm³.",
+            "why": "Vérifie ce qu’il y a dans chaque domaine, et que le clou l’atteint quand tous pointent pareil."
+          }
+        }
+      },
+      "symbols": {
+        "domains_H": "champ de la bobine",
+        "domains_J": "poussée d’un voisin",
+        "domains_K": "retenue d’un domaine",
+        "domains_Hc": "champ qui retourne la moitié des domaines",
+        "domains_q": "part des domaines retournés",
+        "domains_P": "probabilité qu’un voisin bascule avant le domaine lui-même",
+        "domains_ps": "probabilité de basculer avec s voisins retournés",
+        "domains_s": "nombre de voisins retournés, 0 à 2",
+        "domains_R": "dispersion des champs propres",
+        "domains_Nsame": "domaines qui pointent de nouveau comme avant",
+        "domains_N": "nombre de domaines",
+        "domains_Bs": "pleine aimantation d’un domaine",
+        "domains_mu0": "constante magnétique",
+        "domains_sigma": "moment magnétique par kilogramme",
+        "domains_rho": "masse volumique du fer"
+      }
+    }
+  }
+}

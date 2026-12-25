@@ -12,7 +12,7 @@ check; the model is taken from Dhar's lectures of 1999. Of Hornbaker et al. (199
 Frette et al. (1996) the abstracts were read.
 
 There is no time loop: the page draws the browser port (``simulate/sandpile.ts``), held
-to this engine by ``engine-cases.json``. The expected values are worked by hand here,
+to this engine by ``simulate/cases``. The expected values are worked by hand here,
 never by the engine's closed forms.
 """
 

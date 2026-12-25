@@ -10,6 +10,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
 import { CylinderComputed, CylinderModel, CylinderTrick } from "./cylinder-sections";
 import { PlanView, SeenView, seenHalf } from "./cylinder-views";
+import { CHECKS } from "./checks/cylinder";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton } from "./play-controls";
@@ -94,6 +95,7 @@ export function CylinderPage() {
   return (
     <ExhibitFrame
       exhibit="cylinder"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.cylinder.at.wire")}</p>

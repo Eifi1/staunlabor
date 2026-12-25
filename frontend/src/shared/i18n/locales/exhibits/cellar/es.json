@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "cellar": {
+      "at": {
+        "ground": "Un jardín cortado hasta 15 m de profundidad y un año que pasa en 18 segundos. Arriba llega el verano y vuelve el invierno. En el suelo, capas cálidas y frías bajan despacio y se van desvaneciendo.",
+        "try": "Baje el termómetro. A 2,5 m, más o menos al nivel del suelo de una bodega, la temperatura en la roca oscila todavía un 41 % de lo que oscila fuera. A 8,8 m hace más calor cuando fuera es el día más frío.",
+        "real": "Una bodega de verdad tiene además una puerta, aire y a menudo una casa con calefacción encima. El modelo solo conoce el suelo intacto."
+      },
+      "view_ground": "El suelo en corte con un termómetro dentro y, al lado, la temperatura a cada profundidad",
+      "view_year": "La temperatura fuera y en el termómetro a lo largo de un año",
+      "view_trick": "Cuánto queda del cambio de las estaciones según los días de retraso con que llega, con mediciones de Edimburgo y de Japón",
+      "play": {
+        "title": "Bajar el termómetro",
+        "hint": "Tire de la bola del termómetro. Pare el año en enero o en julio y compare arriba y abajo.",
+        "january": "Enero",
+        "july": "Julio",
+        "cellar": "Como una bodega",
+        "half_year": "Medio año tarde",
+        "depth": "Profundidad del termómetro",
+        "depth_hint": "Hasta 15 m. «Como una bodega» lo cuelga a 2,5 m.",
+        "ground": "Suelo",
+        "grounds": {
+          "dry_sand": "arena seca",
+          "japan": "tierra (Japón)",
+          "edinburgh": "roca (Edimburgo)",
+          "wet_sand": "arena mojada",
+          "rock": "roca buena conductora"
+        },
+        "place": "Aire como en",
+        "places": {
+          "bern": "Berna",
+          "davos": "Davos"
+        },
+        "mean": "Media anual del aire",
+        "mean_hint": "El año oscila en torno a esta temperatura. En lo hondo del suelo solo queda ella. Berna: 9,5 °C, Davos: 4 °C.",
+        "swing": "Oscilación anual",
+        "swing_hint": "El verano está tanto por encima de la media y el invierno tanto por debajo. Berna: 9,4 K, Davos: 9 K.",
+        "caption": "A la izquierda, el suelo: rojo donde hace más calor que la media anual, azul donde hace más frío. El color exagera las diferencias pequeñas. A la derecha, a la misma altura, la temperatura (línea) y los límites entre los que se queda todo el año (a trazos).",
+        "warmest_tile": "Allí, como máximo",
+        "coldest_tile": "Allí, como mínimo",
+        "left_tile": "Queda de la oscilación",
+        "half_depth_tile": "Medio año tarde a",
+        "hundredth_tile": "Solo queda el 1 % a",
+        "frost_tile": "Se hiela como mucho hasta",
+        "status": {
+          "surface": "En la superficie, en este modelo, hace la misma temperatura que en el aire.",
+          "still": "A {{depth}} m ya no se nota nada del año: el termómetro se queda casi exactamente en {{mean}} °C.",
+          "half": "El mundo al revés a {{depth}} m: hace más calor hacia el {{warm}}, más o menos cuando fuera hace más frío. Pero el año supone allí solo ±{{swing}} K.",
+          "late": "A {{depth}} m hace más calor hacia el {{warm}}, {{late}} más tarde que fuera. El año supone allí todavía ±{{swing}} K."
+        }
+      },
+      "scene": {
+        "air": "Aire: {{t}}",
+        "depth_temp": "Temperatura a cada profundidad, °C"
+      },
+      "year": {
+        "air": "Fuera",
+        "here": "A {{depth}} m de profundidad",
+        "caption": "Un año fuera y en el termómetro; a trazos, el día más cálido. A la derecha, hasta dónde sube y baja la temperatura. La curva de abajo tiene su propia escala; si no, en lo hondo parecería una línea recta."
+      },
+      "trick": {
+        "axis_left": "Queda de la oscilación",
+        "axis_late": "Días más tarde que arriba",
+        "half": "tras medio año: {{left}} %",
+        "edinburgh": "Edimburgo, 1837–1854",
+        "japan": "Japón, hasta 7 m",
+        "yours": "Su termómetro",
+        "caption": "Línea: lo que queda de la oscilación cuando llega con tantos días de retraso, en cualquier suelo. Puntos: medido con cuatro termómetros en Edimburgo, comparados con el más alto, a poco menos de 1 m. Cuadrados: medido en Japón, comparado con la superficie. Cerca de la superficie quedaba allí menos de lo que dice la línea."
+      },
+      "model": {
+        "intro": "El modelo solo conoce un camino para el calor en el suelo: de capa en capa, de lo caliente a lo frío. Arriba marca el compás un año liso, con el día más cálido el 18 de julio; la superficie está a la temperatura del aire. Entonces la temperatura oscila a cada profundidad con el mismo compás.",
+        "wave": "La temperatura a la profundidad z en el momento t. Con cada metro, la oscilación se debilita en la misma proporción y llega los mismos días más tarde.",
+        "cellar": "En Berna el aire estuvo de 1991 a 2020 a 9,5 °C de media, y el año alisado se apartaba de ella 9,4 K hacia arriba y hacia abajo. A 2,5 m, en la roca de Edimburgo, quedan 3,9 K: allí la temperatura está todo el año entre 5,6 y 13,4 °C, y hace más calor hacia el 7 de septiembre.",
+        "skin": "Tras la profundidad d queda un 37 % de la oscilación, y llega 58 días más tarde. Cuanto más deprisa se extiende el calor por el suelo, mayor es d.",
+        "grounds": "En arena seca d es de 1,0 m, en la tierra de Japón de 1,6 m, en la roca de Edimburgo de 2,8 m y en roca buena conductora de 4,5 m. La oscilación llega medio año tarde a la profundidad π·d, es decir, entre 3 y 14 m según el suelo. Para el cambio de día y noche d es 19 veces menor, 15 cm en la roca de Edimburgo: a un metro prácticamente ya no se nota.",
+        "frost": "Hasta aquí se hiela el suelo, como mucho, en este modelo. Solo se hiela si la oscilación A es mayor que la media anual en °C.",
+        "davos": "Con el aire de Davos, 4,0 °C de media y 9,0 K de oscilación, serían 2,3 m en la roca de Edimburgo. Lo medido es otra cosa: en Davos el suelo a 20 cm está de media a 0,7 °C incluso en el mes más frío, mientras el aire está a −4,6 °C. Sobre todo la nieve lo mantiene caliente. En Berna, en cambio, el suelo no se hiela nunca en este modelo, porque no conoce semanas frías. Quien construye en Europa central cuenta con 60 a 120 cm de helada y pone las tuberías de agua por debajo."
+      },
+      "computed": {
+        "system": "Detrás de la onda hay una sola ecuación, la ecuación del calor en una dirección: hacia abajo.",
+        "balance": "Un punto del suelo se calienta si del lado más caliente entra más calor del que sale hacia el más frío. κ dice lo deprisa que eso se iguala.",
+        "solved": "Aquí no hay nada que calcular a pequeños pasos: si la superficie ha oscilado siempre en años lisos, la onda es la solución exacta. El navegador solo pone la profundidad y el día.",
+        "measured": "κ procede de mediciones: para la roca de Edimburgo, de la tabla de Kelvin; para Japón, de un manual de 1913; para la arena y la roca buena conductora, de una hoja técnica canadiense de 1976, que llama aproximados a sus valores.",
+        "left_out": "Quedan fuera la bodega misma, la nieve, el sol y la sombra y las semanas frías, y también la congelación: el agua del suelo cede calor al helarse y frena la helada. Falta asimismo el calor del interior de la Tierra, de 25 a 30 °C por kilómetro, es decir, menos de medio grado en los 15 m de aquí.",
+        "water": "Ningún suelo real es tan uniforme. En la meseta de Saclay, cerca de París, se midió una d de 2,52 m para el año y de 0,17 m para el día, 15 veces más; aquí serían 19 veces. Allí además se filtra la lluvia y arrastra calor, cosa que la página omite."
+      },
+      "sweet": {
+        "trick": "En una bodega no se esconde ningún frío. El suelo solo es lento: cada capa tiene que calentarse ella misma antes de pasar calor a la siguiente. Así el verano llega abajo tarde y debilitado, y el invierno también. A 2,5 m hay a mediados de julio solo 11,9 °C, con 18,9 °C fuera, y a mediados de enero todavía 7,1 °C, con 0,1 °C fuera.",
+        "half": "Más tarde y más débil van siempre juntos. Si el verano llega con 58 días de retraso, queda un 37 % de él; tras medio año, un 4 %. Por eso a 8,8 m hace más calor en enero, sí, pero solo 0,4 K más que la media anual. Mucho más abajo el termómetro no se mueve.",
+        "one": "Lo que queda de la oscilación depende solo de lo tarde que llega. El suelo decide únicamente lo hondo que hay que cavar para ello.",
+        "edinburgh": "James Forbes metió cuatro termómetros en la roca de Calton Hill, en Edimburgo, el más hondo a 7,8 m. William Thomson, el futuro lord Kelvin, analizó los años de 1837 a 1854: abajo del todo hacía más calor hacia el 3 de enero, 141 días después que en el termómetro más alto, a poco menos de 1 m. Si la roca se determina solo por cuánto se debilitó la oscilación, la fórmula predice también 141 días."
+      },
+      "symbols": {
+        "T": "temperatura a la profundidad z",
+        "z": "profundidad bajo la superficie",
+        "t": "tiempo",
+        "Tm": "media anual de la temperatura",
+        "A": "oscilación en la superficie, de la media al día más cálido",
+        "d": "profundidad tras la que queda un 37 % de la oscilación",
+        "omega": "compás del año, 2π por año",
+        "t0": "momento en que la superficie está más caliente",
+        "kappa": "difusividad térmica: lo deprisa que se extiende el calor por el suelo",
+        "P": "duración de una oscilación, aquí un año",
+        "z0": "mayor profundidad que llega a 0 °C",
+        "Az": "oscilación a la profundidad z",
+        "dt": "retraso respecto a la superficie"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cellar": {
+          "late": {
+            "title": "Del termómetro más alto al más hondo: 140,9 días",
+            "setting": "La roca de Edimburgo, el termómetro a 7,8 m (24 pies franceses).",
+            "reads": "La tabla de Kelvin da el momento más cálido como ángulo del año: 223°54′ a 3 pies franceses y 362°47′ a 24. Entre ambos hay 138°53′, que son 140,9 días.",
+            "why": "Comprueba si el retraso y el debilitamiento van juntos. La roca está determinada solo por el debilitamiento; el retraso de 141,4 días se sigue de él."
+          },
+          "middle": {
+            "title": "El termómetro de en medio: ±1,34 K",
+            "setting": "La roca de Edimburgo, el termómetro a 3,9 m (12 pies franceses).",
+            "reads": "A 3 pies franceses la temperatura oscilaba 7,1949 °F en torno a su media; a 12 pies, 2,4094 °F, es decir, 1,34 K.",
+            "why": "Comprueba si la oscilación disminuye con cada metro en la misma proporción. La página obtiene 1,41 K, algo más de un 5 % más. Kelvin notó esas desviaciones y las tuvo por mayores que los errores de observación."
+          },
+          "japan": {
+            "title": "Japón, a 5 m: 177,5 días más tarde",
+            "setting": "Tierra de Japón, el termómetro a 5 m.",
+            "reads": "En Japón, a 5 m, hacía más calor 177,5 días más tarde que en la superficie. Ingersoll y Zobel calcularon en 1913 con κ = 2,7·10⁻⁷ m²/s y obtuvieron 176,5 días.",
+            "why": "Comprueba el retraso en un segundo suelo, casi medio año. Cerca de la superficie concuerda peor: a 30 cm fueron 2,5 días, y el cálculo da 10,6."
+          },
+          "year_reach": {
+            "title": "Hasta dónde llega el año: 14,5 m",
+            "setting": "Arena mojada, el termómetro a 14,5 m.",
+            "reads": "La hoja canadiense da la profundidad a la que queda una centésima de la oscilación: 14,5 m en arena mojada.",
+            "why": "Comprueba la profundidad d para el año. A mano: 3,17 m · ln 100 = 14,6 m; la hoja redondea a medios metros."
+          },
+          "day_reach": {
+            "title": "Hasta dónde llega el día: 0,8 m",
+            "setting": "Arena mojada, el termómetro a 0,8 m. La página muestra el año; el día solo se calcula.",
+            "reads": "La misma hoja da 0,80 m para el cambio de día y noche.",
+            "why": "Comprueba cómo depende la profundidad de la duración de la oscilación. Un año dura 365,25 veces lo que un día y llega √365,25 = 19,1 veces más hondo. La página obtiene 0,76 m, la hoja redondea."
+          },
+          "frost": {
+            "title": "Helada con el aire de Davos: 2,27 m",
+            "setting": "La roca de Edimburgo bajo el aire de Davos, sin nieve.",
+            "reads": "La fórmula de la onda y el aire de Davos: 4,0 °C de media de 1991 a 2020 y una oscilación de 9,0 K.",
+            "why": "Comprueba la profundidad de la helada. En el propio Davos hay nieve, y allí no se hiela tan hondo.",
+            "step": "Ninguna fuente la da así, pero el paso es pequeño: el día más frío T_m − A·e^(−z/d) = 0, luego z = d·ln(A/T_m), a mano 2,80 m · ln(9/4) = 2,27 m."
+          }
+        }
+      },
+      "symbols": {
+        "cellar_d": "profundidad tras la que queda un 37 % de la oscilación",
+        "cellar_kappa": "difusividad térmica del suelo",
+        "cellar_P": "duración de una oscilación",
+        "cellar_dt": "retraso del día más cálido",
+        "cellar_z12": "profundidad del termómetro de arriba y del de abajo",
+        "cellar_A12": "oscilación en el termómetro de arriba y en el de abajo",
+        "cellar_z": "profundidad del termómetro",
+        "cellar_z1": "profundidad a la que queda un 1 % de la oscilación",
+        "cellar_z0": "mayor profundidad que llega a 0 °C",
+        "cellar_Tm": "media anual del aire",
+        "cellar_A": "oscilación anual del aire"
+      }
+    }
+  }
+}

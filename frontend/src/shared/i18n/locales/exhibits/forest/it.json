@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "forest": {
+      "at": {
+        "forest": "Un bosco visto dall’alto: su ogni casella di una griglia c’è un albero oppure no, a caso. La densità dice quale quota delle caselle porta un albero.",
+        "fire": "Accenda il bosco lungo il suo bordo sinistro. Il fuoco passa da albero ad albero, sempre ai vicini, e lascia dietro di sé cenere. In un bosco rado si ferma presto.",
+        "crossing": "Pianti un po’ più fitto e il fuoco all’improvviso corre fino all’altro bordo. Dove cambia il bosco?"
+      },
+      "view": "Il bosco visto dall’alto, acceso lungo il bordo sinistro: in verde gli alberi, in rosso quelli che bruciano, in grigio la cenere; le caselle vuote restano bianche",
+      "density": "Densità",
+      "density_axis": "Densità (%)",
+      "play": {
+        "title": "Accendere il bosco",
+        "hint": "Pianti il bosco con la densità e il lato che sceglie, su un reticolo a quattro o sei vicini, e ne accenda il bordo sinistro. Un bosco più fitto dallo stesso seme tiene ogni albero e ne guadagna altri; «Nuovo bosco» ne pianta un altro. Lo stesso bosco cresce ogni volta allo stesso modo.",
+        "light": "Accendere il bordo",
+        "again": "Riaccendere",
+        "out": "Bruciare fino in fondo",
+        "new": "Nuovo bosco",
+        "lattice": "Vicini",
+        "square": "Quattro (quadrato)",
+        "triangular": "Sei (triangolare)",
+        "size": "Caselle per lato",
+        "caption": "Un bosco di {{size}} × {{size}} caselle con {{count}} alberi, acceso lungo il bordo sinistro. Schematico.",
+        "waiting": "Il bosco è in piedi. Ne accenda il bordo sinistro.",
+        "burning": "Passo {{step}}: {{burnt}} alberi su {{count}} bruciati o in fiamme.",
+        "crossed": "Il fuoco ha attraversato il bosco: ha bruciato per {{steps}} passi e preso il {{share}} % degli alberi.",
+        "died": "Il fuoco si è spento dopo {{steps}} passi, con il {{share}} % degli alberi bruciato; non ha raggiunto il bordo destro.",
+        "expected": "Calcolato per questo bosco: la densità da cui in poi viene attraversato. Sotto, il fuoco si spegne; appena sopra, lo attraversa."
+      },
+      "figures": {
+        "trees": "Alberi",
+        "burnt": "Bruciati (% degli alberi)",
+        "steps": "Passi",
+        "own": "Attraversato da (%)"
+      },
+      "chance": {
+        "title": "La probabilità di attraversare",
+        "hint": "La quota di {{forests}} boschi di ogni dimensione che il fuoco attraversa, in funzione della densità: più grande il bosco, più ripido il gradino attorno alla soglia p_c. Tratteggiata: la densità impostata.",
+        "size": "{{size}} × {{size}}",
+        "value": "Boschi attraversati (%)",
+        "now": "questo bosco",
+        "half": "Metà dei boschi di {{size}} × {{size}} viene attraversata dal {{half}} % in poi; la soglia del reticolo infinito è al {{pc}} %."
+      },
+      "model": {
+        "intro": "Ogni casella porta un albero con la probabilità p, qualunque cosa portino le vicine. Il fuoco passa quando una catena di alberi vicini unisce il bordo sinistro a quello destro: se il bosco brucia tutto è una questione di geometria, di come gli alberi si tengono insieme.",
+        "planted": "Ogni casella viene piantata con la probabilità p, quindi un bosco di L × L caselle porta in media p·L² alberi.",
+        "by_hand": "Un bosco di 2 × 2 caselle si conta a mano: con quattro vicini il fuoco passa esattamente quando la riga in alto o quella in basso è piena.",
+        "two": "Uno meno la probabilità che nessuna riga sia piena: alla soglia 57,9 %, a metà 7/16. Con sei vicini aiuta la diagonale: 3p² − 2p³.",
+        "threshold": "In un bosco infinito c’è una densità netta: sotto, ogni gruppo di alberi è finito e il fuoco si spegne sempre; sopra, una catena di alberi arriva all’infinito. È la soglia di percolazione p_c.",
+        "pc": "Con quattro vicini (il reticolo quadrato) sta a 0,592746, misurata con molte cifre ma senza forma chiusa nota; con sei (il reticolo triangolare) esattamente a metà.",
+        "finite": "Un bosco finito non ha una densità netta: la probabilità che venga attraversato sale lungo una curva a S attorno a p_c. Più grande il bosco, più ripida la S.",
+        "width": "La larghezza della curva a S si riduce come una potenza del lato, con l’esponente ν = 4/3: ogni volta che il lato raddoppia, a circa 0,6. Lo mostrano i boschi di 8 e di 32 caselle per lato.",
+        "cardy": "E proprio alla soglia? Lì un bosco quadrato viene attraversato con una probabilità che tende a un mezzo man mano che cresce: la formula di Cardy, che Langlands, Pouliot e Saint-Aubin hanno confermato su un quadrato di un milione di caselle di questo stesso reticolo."
+      },
+      "symbols": {
+        "p": "densità: la probabilità che una casella porti un albero",
+        "N": "alberi del bosco, in media",
+        "L": "caselle lungo un lato",
+        "P2": "probabilità che un bosco di 2 × 2 caselle venga attraversato",
+        "pc_square": "soglia di percolazione con quattro vicini (reticolo quadrato)",
+        "pc_triangle": "soglia di percolazione con sei vicini (reticolo triangolare)",
+        "w": "larghezza della curva a S: la dispersione delle densità alle quali i boschi di lato L vengono attraversati per la prima volta",
+        "nu": "esponente critico della lunghezza di correlazione, 4/3 nel piano",
+        "PL": "probabilità che un bosco di L × L caselle con sei vicini venga attraversato"
+      },
+      "computed": {
+        "system": "Qui nulla si muove secondo un’equazione differenziale. Il bosco è piantato da un generatore casuale con seme, e il fuoco è contato passo per passo.",
+        "tree": "Sulla casella i c’è un albero quando il suo numero casuale è sotto la densità. Così un bosco più fitto dallo stesso seme tiene ogni albero e ne guadagna altri.",
+        "ui": "i-esimo numero del generatore casuale, da 0 a meno di 1",
+        "p": "densità",
+        "i": "la casella, contata riga per riga dall’angolo in alto a sinistra",
+        "fire": "Il fuoco è una ricerca in ampiezza: gli alberi del bordo sinistro bruciano al passo 0, e ogni albero prende fuoco al passo dopo quello del suo primo vicino. Un albero brucia un passo; poi è cenere.",
+        "step": "Il passo di un albero è uno in più del passo minimo tra i suoi vicini: la lunghezza della sua catena di alberi più corta dal bordo sinistro.",
+        "ti": "passo in cui l’albero i prende fuoco",
+        "steps": "passi",
+        "E": "gli alberi del bordo sinistro",
+        "Ni": "i vicini della casella i: quattro o sei",
+        "own": "Il grafico richiede molti boschi a ogni densità. Ogni bosco ha una sua densità di attraversamento: la densità minima alla quale una catena dei suoi alberi unisce i bordi. La pagina la trova per invasione: dal bordo sinistro, sempre verso la casella vicina con il numero casuale più basso, fino a raggiungere il bordo destro; il numero più alto preso è lei.",
+        "share": "Un bosco viene attraversato alla densità p quando la sua densità di attraversamento è sotto p. Così la quota di N boschi attraversati è nota per ogni densità in una volta.",
+        "pstar": "densità di attraversamento del bosco k",
+        "C": "una catena di caselle vicine dal bordo sinistro a quello destro",
+        "R": "quota dei boschi di lato L attraversati alla densità p",
+        "N": "boschi",
+        "random": "I boschi vengono da un generatore casuale con seme (Mulberry32, su interi a 32 bit); il bosco k di una serie dal seme più k. Lo stesso seme dà lo stesso bosco nel Suo browser, nel motore della pagina e nei suoi test.",
+        "check": "I test della pagina provano tutte le piantagioni di boschi fino a 4 × 4 caselle, 65 536 in tutto, e contano quante vengono attraversate; confrontano il fuoco con un secondo calcolo e le densità di attraversamento con un secondo metodo. Il calcolo avviene nel Suo browser, con le stesse formule del motore della pagina.",
+        "left_out": "Tralasciato: il vento e i pendii, che spingono un fuoco in una direzione; alberi che bruciano più di un passo o prendono fuoco da più lontano di un vicino; un fuoco che si spegne in un albero senza bruciarlo; e alberi che ricrescono, come in altri modelli di incendio boschivo. Il tempo del fuoco si conta in passi, non in minuti."
+      },
+      "sweet": {
+        "own": "Il trucco: ogni bosco ha una densità tutta sua alla quale cambia. Alzi lentamente il cursore: il bosco tiene i suoi alberi e ne guadagna altri, e a una certa densità si chiude la prima catena da bordo a bordo. Il fuoco che un attimo prima si spegneva ora lo attraversa tutto. Un solo albero può fare la differenza.",
+        "hex": "Sul reticolo a sei vicini il bosco è la scacchiera del gioco Hex, un rombo: o gli alberi uniscono sinistra e destra, o le caselle vuote uniscono alto e basso, mai entrambi e mai nessuno. Alla densità di un mezzo alberi e vuoti si equivalgono, quindi ogni scacchiera così viene attraversata con esattamente una probabilità su due, per quanto piccola sia.",
+        "hex_reads": "Gli alberi alla densità p sono vuoti alla densità 1 − p, e la scacchiera girata sulla diagonale lunga scambia le due coppie di bordi. Per p = 1/2 i due lati sono uguali: un mezzo, contato esattamente per scacchiere fino a 4 × 4.",
+        "small": "Il reticolo quadrato non ha questo specchio. Alla soglia i suoi boschi piccoli vengono attraversati più della metà delle volte: 2 × 2 con il 57,9 %, 3 × 3 con il 56,7 %, 4 × 4 con il 55,6 %, avvicinandosi alla metà man mano che crescono.",
+        "small_title": "Contato esattamente al {{density}} %",
+        "exact": "{{size}} × {{size}} attraversato (%)",
+        "longest": "E il fuoco brucia più a lungo vicino alla soglia, poco sopra: lì le prime catene che attraversano sono lunghe e tortuose. In boschi di 32 × 32 i fuochi più lunghi bruciano a una densità del 64 % con quattro vicini e del 54 % con sei; molto sopra, il fuoco attraversa dritto.",
+        "chart_hint": "{{forests}} boschi di {{size}} × {{size}} a ogni densità: i passi per cui brucia il fuoco e la quota di alberi che prende, in funzione della densità.",
+        "steps": "Passi per cui brucia il fuoco",
+        "burnt": "Alberi bruciati (%)"
+      }
+    },
+    "checks": {
+      "cases": {
+        "forest": {
+          "square": {
+            "title": "Dove metà dei boschi viene attraversata, quattro vicini",
+            "setting": "1000 boschi di 32 × 32 caselle sul reticolo quadrato, dal seme 1957.",
+            "reads": "Newman e Ziff pongono la soglia del reticolo quadrato infinito a p_c = 0,59274621. Metà dei boschi della pagina dovrebbe essere attraversata vicino a essa; la loro mediana si disperde secondo l’errore standard √(π/2)·σ/√N.",
+            "why": "Verifica insieme la piantagione, i vicini del fuoco e le densità di attraversamento: la mediana dei 1000 boschi è a 0,5905, lo 0,38 % sotto p_c. Ammessi tre errori standard, lo 0,80 %. Un vicino in più o in meno la sposterebbe di molto.",
+            "step": "Le fonti danno p_c per il reticolo infinito. Ogni bosco di 32 × 32 viene attraversato a una densità propria, dispersa di σ ≈ 0,04 attorno alla mediana (0,0386 misurato); la mediana di N = 1000 ha l’errore standard √(π/2)·σ/√N = 0,0016, come la mediana di campioni normali. Un bosco finito sposta un poco la mediana; tre errori standard lasciano spazio a questo."
+          },
+          "cardy": {
+            "title": "Alla soglia, un bosco quadrato viene attraversato con una probabilità di un mezzo",
+            "setting": "1000 boschi di 32 × 32 caselle sul reticolo quadrato alla densità p_c = 0,59274621, dal seme 1957.",
+            "reads": "La formula di Cardy dà la probabilità che un ammasso alla soglia attraversi un rettangolo; per un quadrato vale 1/2. Langlands, Pouliot e Saint-Aubin hanno misurato 0,5001 su un quadrato di 1000 × 1000 caselle.",
+            "why": "Verifica la quota attraversata proprio alla soglia: il 52,1 % dei 1000 boschi, il 4,2 % sopra la metà. Ammessi tre errori standard di una quota, il 9,5 %.",
+            "step": "Il rapporto dei lati di Cardy r = K(1 − k²)/2K(k²) vale 1 per k = 3 − 2√2 (trovato qui per bisezione), quindi η = ((1 − k)/(1 + k))² = 1/2 e la (8) dà 1/2. Un bosco conta 1 se viene attraversato, altrimenti 0: la quota su N ha l’errore standard √(1/(4N)) = 1,6 punti. La formula vale per quadrati grandi; a 32 × 32 la quota sta un po’ sopra."
+          },
+          "triangular": {
+            "title": "Dove metà dei boschi viene attraversata, sei vicini",
+            "setting": "1000 boschi di 32 × 32 caselle sul reticolo triangolare, dal seme 1957.",
+            "reads": "Ogni reticolo completamente triangolato, tra cui quello triangolare, ha la soglia di sito 1/2. Metà dei boschi della pagina dovrebbe essere attraversata vicino a essa.",
+            "why": "Verifica il reticolo a sei vicini: la mediana dei 1000 boschi è a 0,4995, lo 0,11 % sotto la metà. Ammessi tre errori standard, lo 0,95 %.",
+            "step": "Come con quattro vicini: la mediana di N = 1000 boschi, ciascuno disperso di σ ≈ 0,04 (0,0389 misurato), ha l’errore standard √(π/2)·σ/√N = 0,0016."
+          },
+          "hex": {
+            "title": "La scacchiera di Hex a metà",
+            "setting": "Un bosco di 4 × 4 caselle sul reticolo triangolare, una scacchiera di Hex, alla densità 1/2: contate tutte le 65 536 piantagioni.",
+            "reads": "Su una scacchiera di Hex, comunque sia riempita, esattamente un giocatore ha unito i suoi due bordi: gli alberi da sinistra a destra oppure i vuoti dall’alto in basso, mai entrambi e mai nessuno.",
+            "why": "Verifica esattamente i sei vicini: 32 768 delle 65 536 piantagioni vengono attraversate, la metà fino all’ultima cifra. Senza i suoi due vicini diagonali, la stessa scacchiera verrebbe attraversata solo nel 33,9 % delle piantagioni.",
+            "step": "Alla densità 1/2 un albero è probabile quanto un vuoto, e la scacchiera girata sulla sua diagonale lunga scambia sinistra e destra con alto e basso; perciò gli alberi attraversano tanto spesso quanto i vuoti uniscono alto e basso, e per il teorema di Hex le due cose fanno uno."
+          },
+          "two_by_two": {
+            "title": "Un bosco di 2 × 2, contato a mano",
+            "setting": "Un bosco di 2 × 2 caselle sul reticolo quadrato alla densità p_c = 0,59274621.",
+            "reads": "La probabilità di un attraversamento da sinistra a destra è la somma su tutte le piantagioni attraversate, ognuna pesata con p^k·(1 − p)^(n² − k) per i suoi k alberi.",
+            "why": "Verifica il conteggio esatto contro la mano: 57,93 % in entrambi i modi. Un conteggio che lasciasse saltare il fuoco attraverso un angolo darebbe 3p² − 2p³ = 63,8 %.",
+            "step": "Con quattro vicini un bosco di 2 × 2 viene attraversato quando la sua riga in alto o quella in basso è piena, ciascuna con la probabilità p²: uno meno la probabilità che nessuna lo sia, 1 − (1 − p²)² = 2p² − p⁴."
+          }
+        }
+      },
+      "symbols": {
+        "forest_pc": "soglia di percolazione del reticolo infinito",
+        "forest_middle": "densità alla quale metà degli N boschi viene attraversata: la mediana delle loro densità di attraversamento",
+        "forest_sigma": "dispersione delle densità di attraversamento dei boschi",
+        "forest_N": "boschi",
+        "forest_error": "errore standard della mediana",
+        "forest_pi": "probabilità che un ammasso alla soglia attraversi il rettangolo da un lato all’altro",
+        "forest_eta": "birapporto dei quattro vertici del rettangolo",
+        "forest_r": "rapporto dei lati del rettangolo, 1 per un quadrato",
+        "forest_k": "modulo degli integrali ellittici",
+        "forest_K": "integrale ellittico completo di prima specie",
+        "forest_P": "probabilità che il fuoco attraversi il bosco",
+        "forest_p": "densità: la probabilità che una casella porti un albero",
+        "forest_A": "le piantagioni in cui una catena di alberi unisce sinistra e destra",
+        "forest_trees": "alberi di una piantagione",
+        "forest_PL": "probabilità che gli alberi uniscano sinistra e destra su una scacchiera di Hex di lato L"
+      }
+    }
+  }
+}

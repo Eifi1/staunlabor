@@ -5,7 +5,7 @@
  * the contacts' bookkeeping, the forces over the impact, and the top ball's
  * launch.
  *
- * Line for line, as the other ports are: `engine-cases.json` holds the
+ * Line for line, as the other ports are: `simulate/cases` holds the
  * engine's answers and `simulate.test.ts` holds this file to them. The page
  * runs `Launching` and `Dropping` — the engine's `launch` and `drop` a slice
  * at a time — when the reader lets the stack go, and draws what they answer:

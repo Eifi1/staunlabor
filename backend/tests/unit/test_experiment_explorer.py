@@ -9,18 +9,17 @@ the sources measured, as constants.
 
 from __future__ import annotations
 
-import json
 import math
 from dataclasses import replace
 from datetime import date
 from itertools import pairwise
-from pathlib import Path
 from typing import Any
 
 import pytest
 
 from staunlabor.domain.checks import results
 from staunlabor.domain.experiments import explorer_figures, major_axis
+from tests.unit.written_files import words_of
 
 pytestmark = pytest.mark.unit
 
@@ -37,7 +36,6 @@ FIRST_UP, THIRD_UP = date(1958, 1, 31), date(1958, 3, 26)
 #: Syncom's damper, "a … straight tube, filled 30% with mercury" (the same, §II.C); the later Explorers' angular momentum
 #: "changed orientation as much as 10 deg per day" (appendix A).
 SYNCOM_FULL_PERCENT, TURNED_DEG_A_DAY = 30, 10
-_LOCALES = Path(__file__).parents[3] / "frontend/src/shared/i18n/locales"
 THIRD = e.Setup(tilt_deg=10.0, doubles_min=1440.0)
 CAN = e.Setup(slender=0.5, tilt_deg=40.0)
 
@@ -45,7 +43,7 @@ Vector = tuple[float, float, float]
 
 
 def _words(language: str) -> dict[str, Any]:
-    return json.loads((_LOCALES / f"{language}.json").read_text(encoding="utf-8"))["experiments"]["explorer"]
+    return words_of(language)["experiments"]["explorer"]
 
 
 def at(minutes: float, s: e.Setup = PAGE) -> e.ExplorerFigures:

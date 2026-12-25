@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "stone": {
+      "at": {
+        "column": "Una colonna rotonda di granito, pesante otto tonnellate e alta quasi quattro metri, sta su uno zoccolo. Sotto di essa una pompa spinge acqua in una conca poco profonda, e tutt’intorno l’acqua sgorga da sotto la pietra.",
+        "push": "Appoggiate la mano sul bordo e spingete: la colonna comincia a girare, appena all’inizio, poi chiaramente. Lasciatela, e continua a girare per minuti.",
+        "dry": "Se la pompa si ferma, la pietra poggia sulla pietra. Allora nemmeno molte mani muovono la colonna."
+      },
+      "view_scene": "La colonna vista dall’alto e in sezione sul suo zoccolo, con il velo d’acqua e la pressione sotto",
+      "view_chart": "Quanto velocemente gira la colonna nel tempo",
+      "view_trick": "La forza sul bordo che frena la colonna, secondo la velocità del bordo",
+      "scene": {
+        "above": "dall’alto",
+        "rpm": "{{n}} giri/min",
+        "film": "velo {{mm}} mm, ingrandito",
+        "dry": "pietra su pietra"
+      },
+      "chart": {
+        "axis_t": "minuti dall’ultima spinta",
+        "axis_rpm": "giri/min"
+      },
+      "trick": {
+        "caption": "La forza sul bordo che frena la colonna, secondo la velocità del suo bordo, in potenze di dieci: in alto pietra su pietra, uguale a ogni velocità; tratteggiata, la vostra mano; in basso sull’acqua, crescente da zero con la velocità. Il punto: la colonna dopo la spinta.",
+        "axis_v": "velocità sul bordo (m/s)",
+        "axis_f": "forza sul bordo (N)",
+        "dry": "pietra su pietra: {{kn}} kN",
+        "hand": "la vostra mano: {{n}} N",
+        "water": "sull’acqua: {{n}} N"
+      },
+      "play": {
+        "title": "Spingere e guardare",
+        "hint": "«Spingere» spinge lungo il bordo con la vostra forza per cinque secondi, e il tempo scorre veloce quanto scegliete. «Spegni la pompa» posa la colonna sullo zoccolo. Regolate la colonna, la conca, la pompa e la vostra forza.",
+        "push": "Spingere",
+        "pump_off": "Spegni la pompa",
+        "pump_on": "Accendi la pompa",
+        "mass": "Massa della colonna",
+        "mass_hint": "Quanto pesa la colonna di granito; la sua altezza segue dalla massa e dal piede. Il segno: 8 t, come in questa pagina.",
+        "radius": "Raggio del piede",
+        "radius_hint": "Quanto larga poggia la colonna sullo zoccolo. Il segno: 0,5 m, un metro di diametro.",
+        "pocket": "Conca",
+        "pocket_hint": "Fin dove arriva la conca nello zoccolo, in percentuale del raggio. Al 53 % la pompa richiede la minima potenza per un velo di spessore dato (Hamrock).",
+        "flow": "Pompa",
+        "flow_hint": "Quanta acqua la pompa spinge sotto la colonna. Più acqua ispessisce il velo, ma solo con la radice cubica: otto volte tanto per il doppio. Il segno: 20 L/min, come in questa pagina.",
+        "force": "La vostra forza sul bordo",
+        "force_hint": "Con quanta forza la vostra mano spinge lungo il bordo, per cinque secondi. Il segno: 100 N, circa il peso di 10 kg.",
+        "caption": "A sinistra la colonna vista dall’alto, tratteggiata la conca sotto, con un segno che gira con essa e la freccia della vostra mano mentre spinge. A destra la colonna sullo zoccolo in sezione: in blu il velo d’acqua, disegnato molto più spesso di quanto sia, e sotto la pressione sul piede, piatta sopra la conca e calante verso il bordo.",
+        "chart_caption": "Quanto velocemente gira la colonna, nei minuti dall’ultima spinta: spinta, poi lasciata e sempre più lenta. Tratteggiato finché non avete spinto: che cosa farebbe una spinta adesso.",
+        "film_tile": "Velo d’acqua",
+        "carry_tile": "Pressione nella conca",
+        "lift_tile": "Pressione per sollevarla",
+        "pump_tile": "Potenza della pompa",
+        "pushed_tile": "Dopo la spinta",
+        "rpm_unit": "giri/min",
+        "tau_tile": "Costante di tempo",
+        "turns_tile": "Giri dopo",
+        "dry_tile": "Senz’acqua servirebbero",
+        "speeds": {
+          "1": "Tempo reale",
+          "10": "Dieci volte",
+          "60": "1 min al secondo"
+        },
+        "status": {
+          "dry": "Senz’acqua la pietra poggia sulla pietra. I vostri {{force}} N sul bordo contro {{dry}} kN di attrito: la colonna non si muove.",
+          "braking": "La pompa si è fermata e la pietra striscia sulla pietra: la colonna si ferma subito.",
+          "floating": "La colonna galleggia su {{film}} mm d’acqua; {{bar}} bar nella conca la reggono. Datele una spinta.",
+          "pushing": "La vostra mano spinge con {{force}} N: {{rpm}} giri/min, e aumentano.",
+          "running": "Continua a girare: {{rpm}} giri/min. Le servono {{tenth}} min per scendere a un decimo."
+        }
+      },
+      "model": {
+        "intro": "La colonna poggia su un cuscinetto idrostatico: una pompa spinge acqua nella conca dello zoccolo, e l’acqua defluisce verso l’esterno tra il piede piatto della colonna e il bordo dello zoccolo. Le formule sono quelle di un cuscinetto del genere con conca circolare, come Hamrock (NASA, 1991) le ricava dall’equazione di Reynolds per i veli sottili. Le fontane in cui una sfera di granito gira sull’acqua si basano sullo stesso cuscinetto (Snoeijer e van der Weele, 2014).",
+        "profile": "Nella conca, profonda rispetto al velo, la pressione è ovunque la stessa. Sopra il bordo cala verso l’esterno, in modo logaritmico, finché sul margine è uguale a quella dell’aria.",
+        "load": "Sommata su tutto il piede, questa pressione regge il peso. Ne segue la pressione nella conca, indipendentemente da quanta acqua scorre e da quanto è viscosa.",
+        "load_numbers": "La colonna di questa pagina pesa 8 t, 78,5 kN, su un piede di 0,5 m di raggio; di granito (2750 kg/m³) è alta 3,70 m. La conca richiede 1,76 bar sopra l’aria, in media 1,0 bar sul piede.",
+        "lift": "Prima che l’acqua scorra, il piede poggia sul bordo dello zoccolo e spinge solo la conca: per sollevare la colonna, la sua pressione da sola deve reggere il peso.",
+        "lift_numbers": "Qui sono 3,56 bar, un buon doppio di quanto la regge dopo.",
+        "film": "Lo spessore del velo lo decide la pompa: attraverso una fessura sottile l’acqua scorre con il cubo del suo spessore. Il velo si assesta dove esce proprio l’acqua pompata mantenendo la pressione che regge la colonna.",
+        "film_numbers": "20 L/min mantengono un velo di 0,132 mm. Una colonna pesante il doppio con la stessa pompa scende, a 0,105 mm, e richiede 3,53 bar: il cuscinetto si regola da sé. Il triplo dell’acqua porta il velo solo a 0,190 mm.",
+        "pump": "La potenza della pompa è la pressione nella conca per la portata. Per un velo di spessore dato è minima quando la conca occupa il 53 % del raggio (Hamrock); così è qui.",
+        "pump_numbers": "Per la colonna di questa pagina sono 58,8 W; con il triplo dell’acqua 176 W.",
+        "drag": "Quando la colonna gira, il suo piede trascina l’acqua: nel velo la velocità dell’acqua cresce uniformemente da zero sullo zoccolo fino a ω·r al piede. La sua viscosità frena con una coppia che cresce con la rotazione ed è nulla a riposo (Hamrock; la conca profonda non aggiunge quasi nulla).",
+        "drag_numbers": "Qui c = 0,686 N·m per rad/s. Dopo la spinta la colonna gira a 0,250 rad/s, il suo bordo si muove a 12,5 cm/s, e l’acqua la trattiene sul bordo con 0,34 N.",
+        "dry": "Senz’acqua il piede poggia sul bordo dello zoccolo, premuto uniformemente, e la pietra striscia sulla pietra. L’attrito la trattiene come un cuscinetto a collare (Mechanics Map), con f ≈ 0,6 per granito su granito (Snoeijer e van der Weele), che giri o no.",
+        "dry_numbers": "Sono 18,6 kN·m: sul bordo bisognerebbe spingere con 37,1 kN, più di centomila volte più forte che contro l’acqua. Se la colonna gira quando la pompa si ferma, si arresta in meno di un cinquantesimo di secondo."
+      },
+      "computed": {
+        "system": "La rotazione è un’equazione differenziale del primo ordine: il momento d’inerzia della colonna, quello di un cilindro pieno, per la sua accelerazione angolare è la coppia della vostra mano meno quella del velo. Snoeijer e van der Weele scrivono la stessa equazione per una ruota di granito su un velo d’acqua, senza la mano.",
+        "motion": "Finché la mano spinge, la rotazione tende a ω∞; poi a zero. Entrambe in modo esponenziale, con la stessa costante di tempo τ, il momento d’inerzia diviso per c.",
+        "numbers": "Qui I = 1000 kg·m² e τ = 24,3 min. 100 N per 5 s portano la colonna a 0,250 rad/s, 2,38 giri al minuto, un giro in 25,2 s. Dieci minuti dopo averla lasciata gira ancora a 0,165 rad/s, dopo 56 min a un decimo, e in tutto fa ancora 57,9 giri.",
+        "solved": "L’equazione si risolve esattamente: la pagina non fa passi di tempo, ma mette il tempo nella soluzione, e il browser calcola le stesse formule. Senz’acqua l’attrito frena con una coppia fissa, e la rotazione cala uniformemente fino a zero.",
+        "left_out": "Tralasciato: l’inerzia dell’acqua, che rallenta nel velo e così risucchia un poco la colonna (con la correzione di Armengol e colleghi riportata da Snoeijer e van der Weele, prenderebbe qui lo 0,64 % del peso, con il triplo dell’acqua il 2,7 %); l’acqua che esce dal bordo portando via parte della rotazione; l’aria, un piede non del tutto piano, un perno al centro e lo svuotamento del velo quando la pompa si ferma. Su una sfera di granito di un metro su 0,3 mm d’acqua, Snoeijer e van der Weele hanno stimato la costante di tempo in circa 400 s e misurato 220 s: la frenata reale è più forte di quella del solo velo, circa il doppio."
+      },
+      "sweet": {
+        "trick": "L’acqua regge la colonna con la pressione, non con il contatto. Ciò che ancora frena è solo l’acqua del velo che viene tranciata, e frena tanto più quanto più veloce gira la colonna; a riposo non frena affatto. Per questo qualunque forza, per piccola che sia, la mette in moto, e per questo gira così a lungo. Pietra su pietra, invece, l’attrito la trattiene con tutta la sua forza prima che qualcosa si muova.",
+        "numbers": "Nell’immagine, pietra su pietra servirebbero 37,1 kN sul bordo, uguali a ogni velocità. La vostra mano spinge con 100 N. Sull’acqua il velo trattiene la colonna, ai 12,5 cm/s dopo la spinta, con 0,34 N: più di centomila volte meno."
+      },
+      "symbols": {
+        "p": "pressione dell’acqua sotto il piede, sopra quella dell’aria",
+        "pr": "pressione nella conca, sopra quella dell’aria",
+        "r": "distanza dal centro",
+        "ri": "raggio della conca",
+        "R": "raggio del piede",
+        "W": "peso della colonna",
+        "M": "massa della colonna",
+        "g": "accelerazione di gravità",
+        "plift": "pressione che solleva la colonna all’inizio",
+        "Q": "portata della pompa",
+        "h": "spessore del velo d’acqua",
+        "eta": "viscosità dell’acqua, 1,00 mPa·s",
+        "P": "potenza della pompa",
+        "T": "coppia frenante del velo",
+        "omega": "velocità angolare della colonna",
+        "c": "coppia del velo per unità di velocità angolare",
+        "Mf": "coppia d’attrito, pietra su pietra",
+        "f": "coefficiente d’attrito del granito sul granito, 0,6",
+        "I": "momento d’inerzia della colonna",
+        "F": "forza della vostra mano sul bordo",
+        "t": "tempo",
+        "omegas": "velocità angolare all’inizio e quella verso cui tende",
+        "tau": "costante di tempo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "stone": {
+          "weight": {
+            "title": "La pressione regge 78 453 N",
+            "setting": "La colonna della pagina: 8 t su un piede di 0,5 m di raggio, la conca al 53 % di esso, 20 L/min.",
+            "reads": "Hamrock: nella conca la pressione è ovunque p_r se è più di dieci volte più profonda del velo; sopra il bordo p = p_r·ln(r/r_o)/ln(r_i/r_o). Tutta la pressione regge il carico: w_z = π·r_i²·p_r + ∫p·2πr·dr = π·p_r·(r_o² − r_i²)/(2·ln(r_o/r_i)).",
+            "why": "Verifica la pressione che la pagina disegna sotto il piede: sommata anello per anello con la regola di Simpson, dà 8000 kg · 9,80665 m/s² = 78 453 N. Tolleranza: 10⁻⁹."
+          },
+          "lift": {
+            "title": "Per sollevarla: 3,56 bar",
+            "setting": "La colonna della pagina, la pompa appena avviata.",
+            "reads": "Hamrock: la pressione nella conca sale finché, sull’area della conca, solleva appena il carico, la pressione di sollevamento; il distacco avviene quando (pressione di sollevamento)·π·r_i² = w_z.",
+            "why": "Verifica la pressione di sollevamento che mostra la pagina: 78 453 N sui 0,2206 m² della conca, 355 606 Pa, un buon doppio dei 1,76 bar che reggono poi la colonna."
+          },
+          "film": {
+            "title": "Il velo: 0,1318 mm",
+            "setting": "La colonna della pagina con la pompa a 20 L/min.",
+            "reads": "Hamrock: la portata è q = π·h_o³·p_r/(6·η₀·ln(r_o/r_i)); a portata costante il cuscinetto regge di più quanto più il velo si assottiglia: si autoregola. Snoeijer e van der Weele: la viscosità dell’acqua è 1,00 · 10⁻³ Pa·s.",
+            "why": "Verifica lo spessore del velo che mostra la pagina contro l’equazione risolta per h, con la pressione data dal carico: (6 · 0,001 · 0,000333 · 0,6349 / (π · 176 381))^(1/3) = 0,1318 mm."
+          },
+          "pocket": {
+            "title": "La conca: il 53 % del raggio",
+            "setting": "La colonna della pagina, la conca al 53 % del raggio.",
+            "reads": "Hamrock: derivando la potenza di pompaggio rispetto al raggio della conca e ponendola a zero si ottiene ln(r_o/r_i) = ¼·(r_o²/r_i² − 1), quindi r_i/r_o = 0,53: la minima potenza di pompaggio.",
+            "why": "Verifica la conca che il motore di calcolo trova per la minima potenza a velo dato, dimezzando fino all’ultima cifra: 0,5335. Hamrock dà due cifre, 0,53; è ammesso l’1 %, lo scarto è dello 0,7 %."
+          },
+          "spin_down": {
+            "title": "Dieci minuti dopo la spinta: 0,1654 rad/s",
+            "setting": "La colonna della pagina, spinta sul bordo con 100 N per 5 s, poi lasciata.",
+            "reads": "Hamrock: se la velocità dell’acqua cresce uniformemente attraverso il velo e la conca non conta, il velo frena con t_q = π·η₀·ω·(r_o⁴ − r_i⁴)/(2·h_o). Snoeijer e van der Weele: questa coppia frena la rotazione secondo T = I·dω/dt con I = ½·M·R², e la rotazione cala esponenzialmente.",
+            "why": "Verifica la rotazione che mostra la pagina dieci minuti dopo averla lasciata contro l’equazione risolta a mano con il metodo di Runge-Kutta, a passi di 0,01 s durante la spinta e di 1 s dopo: 0,1654 rad/s. Tolleranza: 10⁻⁹.",
+            "step": "Nessuna fonte considera la mano che spinge. La sua coppia F·R si aggiunge a quella del velo, I·dω/dt = F·R − c·ω, finché spinge; dopo vale l’equazione delle fonti."
+          },
+          "dry": {
+            "title": "Senz’acqua: 37 143 N sul bordo",
+            "setting": "La colonna della pagina, la pompa spenta: pietra su pietra.",
+            "reads": "Mechanics Map: con pressione uniforme e coefficiente d’attrito uniforme, un cuscinetto a collare anulare trattiene con M = (2/3)·μ_k·F·(R_o³ − R_i³)/(R_o² − R_i²). Snoeijer e van der Weele: senza lubrificante il rapporto sarebbe f ≈ 0,6 per granito su granito.",
+            "why": "Verifica la forza sul bordo che la pagina indica senz’acqua: (2/3) · 0,6 · 78 453 N · 0,5918 m / 0,5 m = 37 143 N, più di centomila volte gli 0,34 N con cui frena l’acqua."
+          }
+        }
+      },
+      "symbols": {
+        "stone_M": "massa della colonna",
+        "stone_pr": "pressione nella conca",
+        "stone_r": "distanza dal centro",
+        "stone_ri": "raggio della conca",
+        "stone_R": "raggio del piede",
+        "stone_plift": "pressione di sollevamento",
+        "stone_h": "spessore del velo",
+        "stone_Q": "portata della pompa",
+        "stone_eta": "viscosità dell’acqua",
+        "stone_riR": "raggi della conca e del piede",
+        "stone_I": "momento d’inerzia della colonna",
+        "stone_omega": "velocità angolare",
+        "stone_t": "tempo",
+        "stone_F": "forza della mano sul bordo",
+        "stone_Ff": "forza sul bordo contro l’attrito",
+        "stone_Mf": "coppia d’attrito",
+        "stone_f": "coefficiente d’attrito del granito sul granito"
+      }
+    }
+  }
+}

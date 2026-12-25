@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "rollers": {
+      "at": {
+        "board": "Egy deszka két görgőn fekszik, amelyek nem kerekek: keresztmetszetük domború oldalú háromszög. Ön tolja a deszkát, a görgők forognak alatta – és a deszka laposan, nyugodtan siklik, mintha kerek görgők lennének alatta.",
+        "axle": "Tengelyre szerelt keréknek viszont ugyanez a forma nem jó. Figyelje egy görgő közepét: gördülés közben fel-le mozog."
+      },
+      "view": "A deszka két görgőn, oldalról",
+      "play": {
+        "title": "A deszka a görgőkön",
+        "hint": "Tolja a deszkát egérrel vagy ujjal, vagy hagyja siklani. Válassza ki a görgők alakját, és kapcsolja be a nyomvonalakat.",
+        "roller": "Görgők",
+        "shapes": {
+          "circle": "Kör",
+          "triangle": "Reuleaux-háromszög",
+          "pentagon": "Reuleaux-ötszög",
+          "oval": "Ovális"
+        },
+        "trace": "Nyomvonalak",
+        "trace_hint": "Megrajzolja az első görgő középpontjának útját és a deszka magasságát az elülső végén; szaggatottan a görgők szélességét.",
+        "caption": "Mindkét görgő csúszás nélkül gördül, a padlón és a deszka alatt. A szaggatott vonal azt a két pontot köti össze, ahol egy görgő a padlót és a deszkát érinti.",
+        "turned": "A hátsó görgő másképp van elfordítva, mint az első – a deszkának ez nem számít.",
+        "in_step": "A két ovális egyformán van elfordítva: egymáshoz képest elfordítva megbillentenék a deszkát, a modell pedig nem ismeri a billenést.",
+        "level": "A deszka {{board}} cm-en marad, pontosan a görgők szélességén – és mégis minden görgő közepe {{bob}} cm-t mozog fel-le.",
+        "round": "A deszka {{board}} cm-en marad, a görgő közepe {{centre}} cm-en: a körnél mindkettő nyugton marad.",
+        "heaves": "A deszka {{bob}} cm-t mozog fel-le: az ovális nem minden irányban egyformán széles.",
+        "push": "Eltolt deszka",
+        "board": "A deszka magassága",
+        "centre": "Az első görgő közepének magassága",
+        "turn": "Az első görgő elfordulása",
+        "bob": "A görgők közepének fel-le mozgása",
+        "heave": "A rajtuk fekvő deszka fel-le mozgása"
+      },
+      "change": {
+        "title": "A görgők módosítása",
+        "hint": "Tegye vastagabbá vagy vékonyabbá a görgőket. Állandó szélességű görgőkön a deszka mindig olyan magasan fekszik, amilyen szélesek.",
+        "width": "A görgők szélessége",
+        "width_hint": "Két párhuzamos egyenes távolsága, amelyek a görgőt két oldalról érintik, w; az oválisnál az átlagos szélessége."
+      },
+      "figures": {
+        "perimeter": "Kerület",
+        "area": "Keresztmetszet területe",
+        "corner": "Középpont–csúcs",
+        "centre_bob": "A középpont fel-le mozgása",
+        "board_bob": "A deszka fel-le mozgása",
+        "per_turn": "A deszka útja fordulatonként"
+      },
+      "model": {
+        "intro": "A deszka alatt minden görgő két párhuzamos egyenest tart távol egymástól: lent a padlót, fent a deszkát. Mindkettő érinti a görgőt, anélkül hogy belevágna. Távolságuk a görgő szélessége abban az irányban – és a deszkának csak ez számít.",
+        "width": "A szélesség egy irányban két távolság összege: a középponttól az egyik oldalon érintő egyenesig és a másik oldalon érintőig. Állandó szélesség azt jelenti, hogy ez az összeg minden irányban ugyanaz, w. Ekkor a deszka mindig w magasan van a padló fölött, akárhogy is fordul a görgő.",
+        "reuleaux": "Egy Reuleaux-sokszög egy páratlan n csúcsú szabályos sokszögből készül: két szomszédos csúcsot egy w sugarú ív köt össze, amelynek középpontja a szemközti csúcs. Csúcsai R távolságra vannak a középponttól, a háromszögnél w/√3-ra.",
+        "centre": "A középpont olyan magasan áll a padló fölött, amilyen mélyre a görgő közvetlenül alatta lenyúlik. Ha egy csúcs mutat egyenesen lefelé, ez R; ha egy ív közepe fekszik a padlón, csak w − R, mert az ív középpontja a szemközti csúcsban van, w magasan a padló fölött és R-rel a görgő középpontja fölött. A középpont tehát 2R − w-t mozog fel-le: a háromszögnél a szélesség 15,5%-át, az ötszögnél 5,1%-át.",
+        "barbier": "Barbier tétele: minden w szélességű görbe π·w hosszú, akármilyen alakú. A Reuleaux-háromszög három w sugarú, egyenként 60°-os ív, együtt egy w sugarú fél kör.",
+        "area": "A terület viszont nem ugyanaz: a Reuleaux-háromszögé a legkisebb, ami egy w szélességű alaknak lehet (Blaschke–Lebesgue-tétel), a köré, πw²/4, a legnagyobb.",
+        "roll": "Csúszás nélkül a görgő minden pillanatban azon pont körül fordul, ahol a padlót érinti. Állandó szélességnél az a pont, ahol a deszkát érinti, pontosan fölötte van, w-vel magasabban; w-szer olyan gyorsan mozog, mint ahogy a görgő forog, és vele a deszka. Ha a görgő ψ-vel fordul el, a deszka w·ψ-vel halad előre: egy fordulat után 2π·w-vel, kétszer olyan messzire, mint a görgő, amely közben a π·w kerületét a padlóra gördíti.",
+        "oval": "Összehasonlításul egy ovális, amely nem állandó szélességű: a középpontjától az érintő egyenesig mért távolsága cos 2θ szerint változik, így a szemközti oldalak nem egyenlítik ki egymást. d = 0,075·w esetén fekve 0,85·w, állva 1,15·w széles, és a rajta fekvő deszka 4d-t emelkedik és süllyed."
+      },
+      "symbols": {
+        "b": "a görgő szélessége θ irányban: a két érintő párhuzamos egyenes távolsága",
+        "h": "a görgő középpontjának távolsága a θ irányban érintő egyenestől",
+        "theta": "az irány, amerre az érintő egyenes a középpontból nézve fekszik",
+        "w": "a görgő szélessége (az oválisnál: átlagos szélessége)",
+        "R": "a középpont távolsága egy csúcstól",
+        "n": "a csúcsok száma, páratlan: háromszögnél 3, ötszögnél 5",
+        "yM": "a görgő középpontjának magassága a padló fölött",
+        "dyM": "mennyit mozog fel-le a középpont gördülés közben",
+        "U": "a görgő kerülete",
+        "A3": "a Reuleaux-háromszög keresztmetszetének területe",
+        "X": "mennyire tolták el a deszkát",
+        "psi": "mennyit fordult el a görgő",
+        "d": "mennyit változik az oválisnál a középpont és az érintő egyenes távolsága"
+      },
+      "sweet": {
+        "width": "A deszka a görgők tetején fekszik, a padló alul tartja őket: két párhuzamos egyenes, amely minden görgőt érint. Távolságuk a görgő szélessége abban az irányban – és az Ön görgőjénél ez minden irányban ugyanaz, {{width}} cm. Akárhogy fordul a görgő, a deszka ezen a magasságon marad.",
+        "width_oval": "A deszka a görgők tetején fekszik, a padló alul tartja őket: két párhuzamos egyenes, amely minden görgőt érint. Távolságuk a görgő szélessége abban az irányban – és az oválisnál ez változik, fekve {{low}} cm és állva {{high}} cm között. Így a deszka gördülés közben emelkedik és süllyed.",
+        "centre": "A görgő középpontja viszont nem a padló és a deszka között félúton van. Ha egy csúcs mutat lefelé, {{high}} cm magasan áll; ha egy ív fekszik a padlón, csak {{low}} cm-en. {{bob}} cm-t mozog fel-le, a szélesség {{share}}%-át. Egy ezen a középponton átmenő tengely ugyanígy ugrálna: keréknek az alak nem jó.",
+        "centre_circle": "Csak a körnél marad nyugton a középpont is, {{centre}} cm-rel a padló fölött, pontosan félúton a padló és a deszka között: ezért jó keréknek egy tengelyen.",
+        "centre_oval": "Középpontja mindig félúton marad a padló és a deszka között, és a deszkával együtt mozog fel-le, {{low}} és {{high}} cm között.",
+        "barbier": "Az állandó szélesség körben azonos hosszt is jelent: minden {{width}} cm széles görbe ennek π-szerese, {{perimeter}} cm (Barbier tétele), legyen kör, Reuleaux-háromszög vagy Reuleaux-ötszög. Ennyit gördít le egy görgő a padlóra egy fordulat alatt, és ugyanennyit a deszka alatt: a deszka {{board}} cm-t halad előre, kétszer annyit, mint a görgő.",
+        "area": "A területek viszont különböznek: a Reuleaux-háromszögé {{triangle}} cm², a legkevesebb, ami egy állandó szélességű alaknak lehet; a Reuleaux-ötszögé {{pentagon}} cm²; a köré {{circle}} cm², a legtöbb, ami lehet.",
+        "oval": "Az ovális kerülete is {{perimeter}} cm, átlagos szélességének π-szerese – és mégsem állandó szélességű. Barbier tétele nem fordítható meg: a kerület egymagában egyetlen deszkát sem tart vízszintesen."
+      },
+      "chart": {
+        "hint": "Az Ön görgője egy teljes fordulaton át: a deszka magassága és a görgő középpontjának magassága a deszka útjának függvényében. Szaggatottan: egy ugyanolyan széles kerek görgő középpontja.",
+        "board": "Deszka",
+        "centre": "A görgő középpontja",
+        "round": "Kerek görgő középpontja",
+        "height": "Magasság a padló fölött",
+        "push": "A deszka útja"
+      },
+      "computed": {
+        "system": "Itt nincs megoldandó differenciálegyenlet: minden geometria, zárt képletekben. Minden helyre, ahová Ön a deszkát tolja, a weboldal kiszámítja, mennyit fordult el minden görgő (állandó szélességnél a deszka útja osztva w-vel, az oválisnál Newton-módszerrel), körvonalának melyik pontja van alul, a körvonalból mennyi gördült már le a padlóra, és ebből hol áll a középpontja. Hogy a deszka ugyanazon a magasságon marad, az eredmény, nem feltevés: a magasság a két érintő egyenesből adódik, és csak állandó szélességnél egyezik a távolságuk mindenhol.",
+        "drawing": "A rajz minden görgőt külön helyez a deszka alá, mindegyiket a saját helyére, és ráfekteti a deszkát. Ha a deszka siklik, egyenletesen halad, mintha egy kéz egyenletesen tolná, és a végén elölről kezdi.",
+        "check": "A weboldal tesztjei a körre, a Reuleaux-háromszögre és a Reuleaux-ötszögre, három méretben és öt kiinduló helyzetben ellenőrzik, hogy a deszka 10⁻¹⁴ pontossággal a szélességen marad; hogy a görgő csúszás nélkül gördül, a padlón és a deszka alatt is; hogy egy fordulat π·w-t gördít a padlóra; és hogy a megrajzolt körvonal π·w hosszú, és akkora a területe, amekkorát a képlet ad. A számítás az Ön böngészőjében történik, ugyanazokkal a képletekkel, mint a weboldal számítómagjában.",
+        "left_out": "Kimaradt: minden a geometrián kívül. A görgők sosem csúsznak meg, a görgők, a deszka és a padló nem enged, és a tempó egyenletes tolás, nem erőkkel való számítás. A görgők párhuzamosak; az állandó szélességűek akárhogy elfordítva fekhetnek, a két oválist a weboldal egyformán fekteti, mert egy elfordított megbillentené a deszkát, a modell pedig nem ismeri a billenést."
+      }
+    },
+    "checks": {
+      "cases": {
+        "rollers": {
+          "perimeter": {
+            "title": "A kerület: π-szer a szélesség",
+            "setting": "A weboldal Reuleaux-háromszöge, 20 cm széles.",
+            "reads": "Barbier tétele: minden állandó szélességű görbe kerülete π-szerese a szélességének, pontos alakjától függetlenül. Egy w szélességű Reuleaux-háromszög három w sugarú körívből áll, mindegyik középponti szöge π/3; kerülete tehát egy w sugarú kör kerületének fele, πw. Más Reuleaux-sokszögek hasonló vizsgálata ugyanezt a választ adja.",
+            "why": "A weboldal által rajzolt körvonalat ellenőrzi: hosszát 30 000 rövid húr összegeként méri, az ívekre vonatkozó képlet nélkül, csak a pontokból. π · 20 cm = 62,83 cm, 10⁻⁹ pontossággal; minden húr kicsit rövidebb az ívénél."
+          },
+          "area": {
+            "title": "A legkisebb terület",
+            "setting": "A weboldal Reuleaux-háromszöge, 20 cm széles.",
+            "reads": "A Blaschke–Lebesgue-tétel szerint az adott állandó szélességű görbék közül a Reuleaux-háromszögnek a legkisebb a területe; ez ½(π − √3)s² ≈ 0,705s², s a szélesség. Összetevői a középső egyenlő oldalú háromszög és három π/3 nyílásszögű körszelet: A = 3A_s + A_t = ½(π − √3)r², r az ívek sugara.",
+            "why": "A megrajzolt körvonal területét ellenőrzi, a Gauss-féle területképlettel 30 000 pontból számolva: (π − √3)/2 · (20 cm)² = 281,91 cm², 10⁻⁸ pontossággal; minden húr és íve között egy keskeny sáv hiányzik."
+          },
+          "level": {
+            "title": "A deszka a szélességen marad",
+            "setting": "A weboldal Reuleaux-háromszöge, 20 cm széles, a deszka alatt.",
+            "reads": "A Reuleaux-háromszög állandó szélességű: bármely két párhuzamos támaszegyenes, amely érinti, de nem metszi, ugyanolyan távol van egymástól, akárhogy is áll. Bármely henger, amelynek keresztmetszete ilyen görbe, görgőként szolgálhat, amely vízszintes síkot tart és gördülés közben vízszintesen tartja; a görgő középpontja viszont fel-le mozog, így az alak keréknek egy rögzített tengelyen nem volna jó.",
+            "why": "A deszka magasságát ellenőrzi a görgő egy teljes fordulatán át, 6001 helyen, úgy, ahogy a weboldal a görgőt a deszka alá teszi: a leginkább eltérő hely is 20 cm-en van, 10⁻¹² pontossággal. A padló és a deszka a két párhuzamos támaszegyenes."
+          },
+          "turn": {
+            "title": "Egy fordulat π·w-t gördít a padlóra",
+            "setting": "A Reuleaux-ötszög, 20 cm széles, a deszka alatt.",
+            "reads": "Minden állandó szélességű görbe kerülete π-szerese a szélességének; a Reuleaux-sokszögek vizsgálata ugyanezt adja. Ha egy kerék csúszás nélkül gördül, a kerék és az út ívhossza az egymásnak megfelelő érintési pontok között egyenlő.",
+            "why": "Azt ellenőrzi, hogyan gördíti a weboldal az ötszöget: a deszkát 2π · 20 cm-rel tolja el, a görgő egyszer fordul körbe, középpontja π · 20 cm = 62,83 cm-t halad előre, 10⁻¹² pontossággal. Ehhez a gördülésnek mind az öt csúcson és mind az öt íven stimmelnie kell.",
+            "step": "Csúszás nélkül a görgő egy fordulat alatt egész kerületét a padlóra fekteti, minden ívet a hosszával, a csúcsokat semmivel. Utána ugyanúgy áll, mint az elején, és középpontja annyit haladt, mint az érintési pont: a kerületnyit, π·w-t."
+          },
+          "centre": {
+            "title": "A középpont fel-le mozog",
+            "setting": "A weboldal Reuleaux-háromszöge, 20 cm széles, a deszka alatt.",
+            "reads": "Egy páratlan n csúcsú Reuleaux-sokszögnél, amelynek csúcsai az egységkörön vannak, az ívek sugara w = 2cos(π/(2n)), a csúcsok közötti leghosszabb húr. Polárkoordinátákban a pereme r(θ) = √(w² − sin²δ) − cos δ távolságra van, δ a legközelebbi szemközti csúcs irányától mért szög. Egy állandó szélességű görgő középpontja gördülés közben fel-le mozog.",
+            "why": "Azt ellenőrzi, mennyit mozog fel-le a háromszög középpontja, egy teljes fordulaton át 6001 helyen mérve: 3,09 cm, (2/√3 − 1) · 20 cm, 10⁻¹² pontossággal. Kézzel semmit sem gördítünk; csak a peremet tapogatjuk le, 60 000 irányban.",
+            "step": "Gördülés közben a középpont olyan magasan áll, amilyen mélyre a perem közvetlenül alatta lenyúlik, és egy fordulat alatt minden irány egyszer lefelé mutat. A középpont tehát a perem legnagyobb r távolsága mínusz a legkisebb értékkel mozog fel-le: a háromszögnél, w = √3, egy csúcsnál 1-től egy ív közepénél √3 − 1-ig, azaz 2 − √3-mal. A 20 cm-es szélességre átszámítva: 20 cm · (2 − √3)/√3 = 3,09 cm."
+          },
+          "pentagon": {
+            "title": "Az ötszögnél kevesebb",
+            "setting": "A Reuleaux-ötszög, 20 cm széles, a deszka alatt.",
+            "reads": "Egy páratlan n csúcsú Reuleaux-sokszögnél, amelynek csúcsai az egységkörön vannak, az ívek sugara w = 2cos(π/(2n)), a csúcsok közötti leghosszabb húr. Polárkoordinátákban a pereme r(θ) = √(w² − sin²δ) − cos δ távolságra van, δ a legközelebbi szemközti csúcs irányától mért szög. Egy állandó szélességű görgő középpontja gördülés közben fel-le mozog.",
+            "why": "Ugyanezt ellenőrzi az ötszögre: középpontja csak 1,03 cm-t mozog fel-le, (1/cos 18° − 1) · 20 cm, 10⁻¹² pontossággal.",
+            "step": "w = 2cos 18° esetén a perem egy csúcsnál 1 és egy ív közepénél w − 1 között van; a középpont 2 − w-vel mozog fel-le. A 20 cm-es szélességre átszámítva: 20 cm · (2 − w)/w = 20 cm · (1/cos 18° − 1) = 1,03 cm."
+          }
+        }
+      },
+      "symbols": {
+        "rollers_U": "a görgő kerülete",
+        "rollers_w": "a görgő szélessége",
+        "rollers_A": "a Reuleaux-háromszög keresztmetszetének területe",
+        "rollers_b": "a padló és a deszka távolsága, a görgőt érintő két párhuzamos egyenesé",
+        "rollers_h": "a középpont távolsága a görgőt θ irányban érintő egyenestől",
+        "rollers_theta": "az irány, amerre az érintő egyenes fekszik",
+        "rollers_xM": "a görgő középpontjának helye a padló mentén",
+        "rollers_X": "mennyire tolták el a deszkát",
+        "rollers_bob": "mennyit mozog fel-le a középpont gördülés közben",
+        "rollers_r": "a perem távolsága a középponttól, a körülírt kör sugarának egységében",
+        "rollers_delta": "a legközelebbi szemközti csúcs irányától mért szög",
+        "rollers_w1": "az ívek sugara, ha a csúcsok az egységkörön vannak",
+        "rollers_n": "a csúcsok száma"
+      }
+    }
+  }
+}

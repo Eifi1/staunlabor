@@ -17,6 +17,7 @@ import {
   type Sample,
 } from "./compass-sections";
 import { DiscView } from "./compass-views";
+import { CHECKS } from "./checks/compass";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useHeld, type Held } from "./held";
 import { useRunning } from "./play";
@@ -166,6 +167,7 @@ export function CompassPage() {
   return (
     <ExhibitFrame
       exhibit="compass"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.compass.at.disc")}</p>

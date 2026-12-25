@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "front": {
+      "at": {
+        "tank": "Egy hosszú, levegővel teli medence: az egyik oldalon hideg, a másikon meleg levegő, köddel láthatóvá téve, köztük egy tolózár. Ha felhúzzák, a hideg levegő a fenéken bekúszik a meleg alá, a meleg köd pedig a hideg levegő fölé emelkedik, és a mennyezet mentén az ellenkező irányba áramlik.",
+        "weather": "Az időjárásban is így kezdődik, csak kilométeres magasságban. A hideg levegő megemeli a meleget; a meleg levegő emelkedés közben lehűl, és ha elég nedves, vízgőzéből felhő lesz."
+      },
+      "play": {
+        "title": "A medence",
+        "hint": "Válassza a medencét vagy az időjárást, a hőmérséklet-különbséget és a meleg levegő harmatpontját. Aztán húzza fel a tolózárat.",
+        "scale": "Lépték",
+        "scales": {
+          "tank": "Medence (50 cm magas)",
+          "weather": "Időjárás (2 km magas)"
+        },
+        "contrast": "A hideg levegő ennyivel hidegebb",
+        "contrast_hint": "A két légtömeg hőmérséklet-különbsége; a meleg levegő megtartja a hőmérsékletét.",
+        "dew": "A meleg levegő harmatpontja",
+        "dew_hint": "Minél közelebb van a harmatpont a levegő hőmérsékletéhez, annál nedvesebb a levegő. A harmatpontjáig lehűlve telített.",
+        "ready": "A tolózár elválasztja a hideg levegőt a melegtől. Indítsa el, és felemelkedik.",
+        "running": "{{time}} óta úton: mindkét front {{distance}} távolságra van a tolózártól.",
+        "done": "{{time}} után mindkét front eléri a falakat, {{speed}} km/h sebességgel. Itt ér véget a modell.",
+        "cloud_yes": "A talaj menti levegő {{lift}} magasra emelkedik, a {{base}} magasan lévő felhőalapja fölé: felhő képződik.",
+        "cloud_no": "A talaj menti levegő csak {{lift}} magasra emelkedik; felhőalapja {{base}} magasan van: nincs felhő.",
+        "restart": "Tolózár vissza",
+        "view": "A medence oldalról, {{time}} a tolózár felhúzása után: lent {{cold}} °C-os hideg, fent {{warm}} °C-os meleg levegő, mindkét front {{distance}} távolságra a tolózártól",
+        "caption": "Egy {{depth}} magas és négyszer olyan hosszú medence, {{cold}} °C-os hideg levegő a {{warm}} °C-os meleg mellett. Pontozva a levegő, amely a hideg front előtt a talajon volt; szaggatottan a felhőalapja, ha a medencébe esik. A frontfejek alakja rajzolt, nem számított; az óra gyorsítva jár.",
+        "gate": "tolózár",
+        "cold": "hideg, {{cold}} °C",
+        "warm": "meleg, {{warm}} °C",
+        "length": "{{length}} hosszú",
+        "base_label": "felhőalap"
+      },
+      "figures": {
+        "time": "Idő a tolózár felhúzása óta",
+        "distance": "Mindkét front útja",
+        "base": "Felhőalap",
+        "lift": "A hideg levegő felső széle",
+        "speed": "A frontok sebessége"
+      },
+      "chart": {
+        "way": "A front útja",
+        "time": "Idő",
+        "wall": "Fal",
+        "temperature": "A megemelt levegő hőmérséklete",
+        "dew": "harmatpontja",
+        "degrees": "Hőmérséklet",
+        "height": "Magasság",
+        "base": "Felhőalap",
+        "lift": "A hideg levegő felső széle"
+      },
+      "change": {
+        "title": "A medence és a levegő pontos beállítása",
+        "hint": "A medence mélysége és a meleg levegő hőmérséklete szabadon választható.",
+        "depth": "A medence mélysége",
+        "depth_hint": "10 cm-től 5 km-ig; a medence négyszer olyan hosszú, mint amilyen mély.",
+        "warm": "A meleg levegő hőmérséklete",
+        "warm_hint": "A harmatpont megtartja a távolságát a levegő hőmérsékletétől.",
+        "gprime": "Redukált nehézségi gyorsulás, g′",
+        "kmh": "Sebesség km/h-ban",
+        "length": "A medence hossza",
+        "wall": "Idő a falakig"
+      },
+      "model": {
+        "intro": "A számítás két légtömeg cseréje egy csatornában: egy H mély és négyszer olyan hosszú medence, középen a tolózár, mindkét oldalon nyugvó levegő.",
+        "buoyancy": "Azonos nyomáson a levegő sűrűsége fordítottan arányos az abszolút hőmérsékletével. A két sűrűség különbsége osztva az átlagukkal ezért pontosan a hőmérséklet-különbség osztva az átlagos abszolút hőmérséklettel: 8 K a 289,15 K-hez g′ = 0,271 m/s²-et ad.",
+        "speed": "Veszteségek nélkül csak egyféle áramlás lehetséges: a hideg levegő kitölti a mélység felét, és U = ½·√(g′H) sebességgel fut a fenéken a meleg alá (Benjamin, 1968). A meleg levegő ugyanilyen gyorsan áramlik az ellenkező irányba a mennyezet mentén.",
+        "place": "Mindkét front állandó sebességgel halad, amíg 2H/U után el nem éri a falakat; ott ér véget a modell. 2 km mélységnél és 8 K-nél ez 11,65 m/s, azaz 41,9 km/h, és 343 s, 5,7 perc a tolózártól 4 km-re lévő falakig; az 50 cm-es medencében 18 cm/s és 5,4 s.",
+        "lift": "A levegő, amely a hideg front előtt a talajon volt, a front feje fölött a hideg levegő felső széléig emelkedik, a mélység feléig: 2 km mélységnél 1000 m-re.",
+        "dry": "Emelkedés közben a levegő kitágul és lehűl, hőleadás nélkül, amíg nem telített: kilométerenként g/c_p = 9,77 K-nel, száraz levegőre c_p = 1003,5 J/(kg·K).",
+        "dew": "Harmatpontja emelkedés közben szintén csökken, mert csökken a nyomás, de kilométerenként csak mintegy 1,8 K-nel.",
+        "base": "Ahol a hőmérséklet és a harmatpont találkozik, ott a levegő telített, és vízgőze kicsapódik: ez a felhőalap, a talajon mért hőmérséklet és harmatpont közötti minden fokra 125,4 m. Ha a hideg levegő felső széle alatt van, felhő képződik."
+      },
+      "symbols": {
+        "gprime": "redukált nehézségi gyorsulás: milyen erősen nyomul lefelé a hideg levegő",
+        "g": "nehézségi gyorsulás, 9,80665 m/s²",
+        "rho": "a hideg és a meleg levegő sűrűsége",
+        "rho_mean": "a két sűrűség átlaga",
+        "dT": "a két légtömeg hőmérséklet-különbsége",
+        "T_mean": "a kettő átlagos abszolút hőmérséklete",
+        "U": "a frontok sebessége",
+        "H": "a medence mélysége",
+        "x": "mindkét front útja a tolózártól",
+        "t": "idő a tolózár felhúzása óta",
+        "T_z": "a megemelt levegő hőmérséklete z magasságban",
+        "T": "hőmérséklete a talajon",
+        "z": "magasság a talaj fölött",
+        "Gamma_d": "száraz adiabatikus hőmérsékleti gradiens",
+        "c_p": "a száraz levegő fajhője állandó nyomáson",
+        "Td_z": "a megemelt levegő harmatpontja z magasságban",
+        "T_d": "harmatpontja a talajon",
+        "Gamma_tau": "milyen gyorsan csökken a harmatpont, ahogy a levegő emelkedik, mintegy 1,8 K/km",
+        "z_B": "felhőalap: az a magasság, ahol a megemelt levegő telített"
+      },
+      "sweet": {
+        "speed": "A sebesség trükkje: a hőmérséklet-különbség és a mélység négyzetgyökével nő. Négyszer olyan mély, kétszer olyan gyors. Az 50 cm-es medencében ezért a front 18 cm/s-mal kúszik, míg 2 km magas levegőben ugyanez a front 41,9 km/h-val halad.",
+        "cloud": "A felhő trükkje: a hideg levegőnek csak a felhőalapig kell megemelnie a meleget. 20 °C-nál és 15 °C-os harmatpontnál ez 627 m-en van, a hideg levegő 1000 m-es felső széle alatt: felhő. 12 °C-os harmatpontnál 1003 m-en lenne, éppen fölötte: nincs felhő. Itt addig képződik felhő, amíg a harmatpont kevesebb mint 7,97 K-nel van a levegő hőmérséklete alatt.",
+        "tank": "A medencében az emelés sosem elég: a hideg levegő 25 cm-rel emeli meg a meleget, ami 0,0024 K-nel hűti le. Ezért a medencében a meleg levegőt köddel teszik láthatóvá; a felhőhöz az időjárás magassága kell.",
+        "chart_hint": "A talaj menti, megemelt levegő hőmérséklete és harmatpontja a magasság függvényében, az Ön beállítására. Ahol a vonalak keresztezik egymást, ott van a felhőalap; fölötte a levegő túltelített lenne és kicsapódik, és a modell nem követi tovább."
+      },
+      "computed": {
+        "system": "Itt semmit sem számolunk lépésről lépésre az időben. Mindkét front útja x = U·t a falakig, a felhőalap egy képlet; az oldal órája gyorsítva jár, így a frontok néhány másodperc alatt elérik a falakat, a kijelzett idő pedig a valódi.",
+        "data": "A nehézségi gyorsulás a normál érték, 9,80665 m/s²; a száraz levegő fajhője, 1003,5 J/(kg·K), és a harmatpont csökkenése, mintegy 1,8 K/km, a Wikipédiából származik. A sűrűségek a gáztörvényből következnek: azonos nyomáson a sűrűség 1/T szerint változik.",
+        "check": "Az oldal tesztjei a redukált nehézségi gyorsulást másodszor is kiszámítják a két légtömeg sűrűségéből, és ellenőrzik, hogy a megemelt levegő hőmérséklete és harmatpontja pontosan a felhőalapnál találkozik. A számítás az Ön böngészőjében fut, ugyanazokkal a képletekkel, mint az oldal számítómagja.",
+        "left_out": "Kimaradt: a valódi frontok enyhe lejtése – egy melegfront nagyjából 1 a 200-hoz emelkedik, a modell frontja meredek; a Föld forgása, amely a valódi frontokat tereli; a keveredés a határfelületen, amely a kísérletekben néhány százalékkal lassítja az áramlást; a fedél – a valódi levegőnek nincs ilyen a front fölött; a frontfejek alakja, amelyet a rajz csak jelez; hogy mennyire nedves a meleg levegő a talaj fölött – csak a talaj menti levegőt követjük; a kicsapódáskor felszabaduló hő, amely miatt a felhőben lévő levegő lassabban hűl; hogy milyen vastag lesz a felhő; és hogy mi történik, amikor a frontok elérik a falakat."
+      }
+    },
+    "checks": {
+      "cases": {
+        "front": {
+          "froude": {
+            "title": "Benjamin frontja: feleolyan gyors, mint a hullám",
+            "setting": "Az oldal időjárása: egy 2 km mély csatorna, 20 °C-os meleg levegő a 12 °C-os hideg mellett.",
+            "reads": "Politis és Priede: a teljes mélységű cserénél a frontok 1/2-es Froude-számmal haladnak, C = √(2Hg·(ρ_k − ρ_w)/(ρ_k + ρ_w)) egységben mérve; a megoldás megőrzi a tömeget, az impulzust és az energiát. Benjamin: disszipáció nélkül a határfelület félmagasságban van. A sűrűségek a gáztörvényből, ρ = p/(R·T).",
+            "why": "Ellenőrzi az ½-es tényezőt és a redukált nehézségi gyorsulást: azonos nyomáson a sűrűségek különbsége az átlagukhoz képest pontosan ΔT/T̄, így az oldal pontosan 0,5-öt ad. Shin, Dalziel és Linden a valódi áramlásokat a keveredés miatt néhány százalékkal lassabbnak találja."
+          },
+          "minute": {
+            "title": "A front egy perc múlva",
+            "setting": "Az oldal időjárása, az óra egy perccel a tolózár felhúzása után.",
+            "reads": "Politis és Priede: a front ½·C sebességgel halad, C = √(2Hg·(ρ_k − ρ_w)/(ρ_k + ρ_w)); a sűrűségek a gáztörvényből.",
+            "why": "Ellenőrzi az oldal által mutatott utat: 698,8 m 60 s után.",
+            "step": "Egy lépés a forrásoktól: a front állandó sebességgel halad, így t idő után megtett útja ½·C·t."
+          },
+          "lapse": {
+            "title": "A száraz adiabatikus hőmérsékleti gradiens",
+            "setting": "Levegő, amely telítetlenül emelkedik.",
+            "reads": "Wikipédia: Γ_d = −dT/dz = g/c_p = 9,8 °C/km, száraz levegőre c_p = 1003,5 J/(kg·K).",
+            "why": "Ellenőrzi, milyen gyorsan hűl a megemelt levegő az oldalon: 9,772 K/km, 0,28 %-kal a kerekített 9,8 alatt."
+          },
+          "espy": {
+            "title": "Fokonként 125 m",
+            "setting": "20 °C-os meleg levegő 16 °C-os harmatponttal, 4 K-nel alatta.",
+            "reads": "Espy (a Wikipédia szerint): h_LCL = (T − T_d)/(Γ_d − Γ_dew) = 125·(T − T_d), ahol Γ_d mintegy 9,8 K/km és Γ_dew mintegy 1,8 K/km; nagyjából 1 %-ra pontos.",
+            "why": "Ellenőrzi az oldal felhőalapját: 4 K-re 501,7 m, fokonként 125,43 m, 0,35 %-kal Espy 125-e fölött."
+          },
+          "lawrence": {
+            "title": "Lawrence megemelt légrésze",
+            "setting": "15 °C-os levegő 80 % relatív páratartalommal, harmatpontja a Magnus-képlet szerint 11,58 °C.",
+            "reads": "Lawrence (2005), 3. táblázat: egy 15 °C-os és 80 %-os légrész 1013 hPa-on, lépésről lépésre megemelve, 429,3 m-en telített. A harmatpontot a Magnus-képlet adja b = 17,625 és c = 243,04 °C értékkel.",
+            "why": "Ellenőrzi a felhőalapot egy, a hüvelykujjszabálynál pontosabb számítással: az oldal 429,30 m-t ad, Espy fokonkénti 125 m-e 427,8 m-t adna."
+          }
+        }
+      },
+      "symbols": {
+        "front_U": "a frontok sebessége",
+        "front_C": "Politis és Priede sebességmértéke",
+        "front_H": "a csatorna mélysége",
+        "front_rho": "a hideg (k) és a meleg (w) levegő sűrűsége",
+        "front_p": "légnyomás, mindkettőre azonos",
+        "front_R": "a száraz levegő fajlagos gázállandója",
+        "front_T": "a levegő abszolút hőmérséklete",
+        "front_x": "a front útja a tolózártól",
+        "front_t": "idő a tolózár felhúzása óta",
+        "front_Gamma_d": "száraz adiabatikus hőmérsékleti gradiens",
+        "front_cp": "a száraz levegő fajhője állandó nyomáson",
+        "front_h": "felhőalap, a kényszerkondenzációs szint",
+        "front_Tair": "léghőmérséklet a talajon",
+        "front_Td": "harmatpont a talajon",
+        "front_Gamma_dew": "milyen gyorsan csökken a harmatpont, ahogy a levegő emelkedik",
+        "front_RH": "relatív páratartalom",
+        "front_gamma": "a Magnus-képlet segédmennyisége",
+        "front_bc": "a Magnus-állandók, 17,625 és 243,04 °C"
+      }
+    }
+  }
+}

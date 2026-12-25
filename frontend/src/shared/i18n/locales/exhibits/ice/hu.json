@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "ice": {
+      "at": {
+        "lake": "Téli klasszikus: néhány hideg éjszaka után befagy egy tó. Milyen vastag a jég egy hét −10 °C után – és kettő után?",
+        "question": "A jég alulról nő. Alatta a víz 0 °C-on marad, és a hőnek, amelyet fagyáskor lead, a jégen át kell feljutnia a hideg levegőig. Minél vastagabb a jég, annál hosszabb ez az út – ezért kétszer annyi idő nem ad kétszer annyi jeget."
+      },
+      "play": {
+        "title": "A tó metszetben",
+        "hint": "Állítsa be a fagyot, és hagyja peregni a napokat. A jég az alján nő. Ez nem biztonsági útmutató: csak olyan jégre lépjen, amelyet a hatóságok megnyitottak.",
+        "air": "Léghőmérséklet",
+        "air_hint": "A nap átlaga, az egész fagy alatt ugyanaz.",
+        "days": "Fagyos napok",
+        "days_hint": "Az első vékony jégréteg óta: 1–60 nap.",
+        "snow": "Hó a jégen",
+        "snows": {
+          "none": "nincs",
+          "some": "5 cm"
+        },
+        "wind": "Szél, W/(m²·K)",
+        "wind_hint": "Mennyi hőt von el a levegő a jégtől fokonként: a szakirodalomban 10 és 25 W/(m²·K) között, a széltől függően.",
+        "speeds": {
+          "12": "½ nap másodpercenként",
+          "24": "1 nap másodpercenként",
+          "48": "2 nap másodpercenként"
+        },
+        "ready": "A tó épp befagyott. Indítsa el a fagyot.",
+        "running": "{{day}} nap után a jég {{thickness}} cm vastag.",
+        "restart": "Új fagy",
+        "air_at": "Levegő {{air}} °C",
+        "day_at": "{{day}} nap",
+        "top_at": "A jég teteje {{top}} °C",
+        "top_snow_at": "Jég a hó alatt {{top}} °C",
+        "water_at": "Víz 0 °C",
+        "view": "A tó metszetben {{day}} nap után: {{thickness}} cm vastag jég, teteje {{top}} °C, a levegő {{air}} °C",
+        "caption": "A jég méretarányosan a mérce mellett, cm-ben a tetejétől. Alul 0 °C-os, ott fagy rá a víz; felül hidegebb, de melegebb a levegőnél."
+      },
+      "figures": {
+        "day": "Nap",
+        "thickness": "Jég",
+        "top": "A jég teteje"
+      },
+      "chart": {
+        "thickness": "Jég",
+        "days": "Fagyos napok",
+        "lake": "Ez a tó",
+        "stefan": "Stefan, √t",
+        "rule": "Hüvelykujjszabály",
+        "slrg": "SLRG: 10–12 cm",
+        "air": "{{air}} °C"
+      },
+      "numbers": {
+        "title": "A fagy számokban",
+        "hint": "A fagy utolsó napján, az oldal minden törvénye szerint.",
+        "ice": "A jég",
+        "degree_days": "Fagynapfok",
+        "lake": "Ez a tó",
+        "stefan": "Stefan √t-je",
+        "neumann": "Neumann, pontos",
+        "rule": "Hüvelykujjszabály",
+        "why": "Miért kevesebb, mint Stefannál",
+        "top": "A jég teteje",
+        "cover": "Levegő és hó, jégben kifejezve",
+        "stefan_cm_day": "Stefan együtthatója",
+        "rule_cm_day": "A szabály együtthatója",
+        "stefan_number": "Stefan-szám St"
+      },
+      "model": {
+        "intro": "A jég alatt a víz 0 °C-os, ez a fagyáspontja. Ahhoz, hogy a jég egy centimétert nőjön, a megfagyó víz hőt ad le, és ennek a hőnek át kell jutnia a jégen a levegőig. A h vastag jégen csak olyan gyorsan áramlik át, amennyire a két oldala közti különbség engedi: a vastag jég kevesebbet enged át, ezért lassabban nő.",
+        "balance": "A hő, amelyet a megfagyó víz másodpercenként lead, balra, ugyanaz, mint a jégen át felfelé áramló hő, jobbra – ha a jég teteje a levegő hőmérsékletén van, és a hőmérséklete alulról felfelé egyenletesen csökken (Stefan képe).",
+        "stefan": "h = 0-tól ebből Stefan törvénye adódik: a jég az idő – pontosabban a θ fagynapfokok – négyzetgyökével nő. A jég értékeivel (2,22 W/(m·K), 916,2 kg/m³, 333,55 kJ/kg) ez 3,54 cm minden √(°C·nap)-ra: egy hét −10 °C-on, 70 fagynapfok, 29,6 cm-t ad.",
+        "neumann": "Stefan képe kihagyja, hogy magának a jégnek is 0 °C alá kell hűlnie. A pontos megoldás, Franz Neumanné, ezt is számba veszi: a határ 2λ√(α_i t)-nél van. −10 °C-on St = 0,061, és a jég a hét után 29,3 cm vastag, csak 1,0 %-kal kevesebb. A jég saját hője alig számít.",
+        "air": "Egy igazi tavat a levegő fékez: csak h_ia-nyi hőt von el a jégtől fokonként, a szakirodalomban 10 és 25 W/(m²·K) között, a széltől függően. A jég tetején a levegő annyit ér, mint 22,2 cm jég 10 W/(m²·K)-nél, 12,7 cm az oldal 17,5-énél és 8,9 cm 25-nél. A hó sokkal jobban szigetel: 5 cm leülepedett hó, 0,23 W/(m·K), 48 cm jéggel ér fel. Mindkettő hozzáadódik a jéghez: a hét után 19,6 cm az oldal 17,5-énél, 14,8 cm 10-nél, 22,1 cm 25-nél – és 6,8 cm a hó alatt.",
+        "rule": "A mérnökök a tavi jeget pusztán a fagynapfokokból becsülik. Az amerikai hadsereg mérnökkara C = 0,8 hüvelyket vesz √(°F·nap)-onként egy szeles, hó nélküli tóra, ez 2,73 cm √(°C·nap)-onként, és 0,5–0,7-et egy átlagos, havas tóra; az oldal 0,6-ot vesz, 2,04 cm-t. A hét után ez 22,8 cm és 17,1 cm.",
+        "guide": "Ez az oldal nem útmutató a jégre lépéshez, és semmit sem mond arról, mit tart meg a jég. A Svájci Életmentő Társaság (SLRG) azt ajánlja, hogy egy vizet csak 10–12 cm vastag jég után nyissanak meg a lakosság előtt – a grafikon két vízszintes vonala –, és csak olyan jégre lépjünk, amelyet a hatóságok megnyitottak. Az igazi jég nem egyenletes: repedések, légbuborékok és fehér jég vannak benne, vékonyabb ott, ahol patakok ömlenek be, és a part közelében, a hó pedig mindezt eltakarja."
+      },
+      "symbols": {
+        "h": "a jég vastagsága",
+        "rho": "a jég sűrűsége, 916,2 kg/m³",
+        "L": "a víz olvadáshője, 333,55 kJ/kg",
+        "k": "a jég hővezető képessége, 2,22 W/(m·K)",
+        "t": "idő a tó befagyása óta",
+        "TF": "a víz fagyáspontja, 0 °C",
+        "TA": "a levegő hőmérséklete",
+        "theta": "a fagy napfokai, kelvinszekundumban",
+        "lambda": "Neumann száma, a mellette álló egyenletből",
+        "alpha": "a jég hődiffúziós tényezője, k_i/(ρ_i·c_i)",
+        "St": "Stefan-szám",
+        "c": "a jég fajhője, 2,05 kJ/(kg·K)",
+        "R": "ami a jégen van: a levegő és a hó ellenállása",
+        "hia": "hőátadás a jégről a levegőnek, 10–25 W/(m²·K)",
+        "ds": "a hó vastagsága a jégen",
+        "ks": "a hó hővezető képessége, 0,23 W/(m·K)",
+        "C": "a szabály együtthatója: 2,73 egy szeles, hó nélküli tóra, 2,04 egy havas tóra",
+        "theta_d": "fagynapfokok"
+      },
+      "sweet": {
+        "degree_days": "A trükk: csak a fagynapfokok számítanak, a fagy fokai szorozva a napjaival. 70 fagynapfok 19,6 cm jeget ad az oldal taván, akár egy hét −10 °C-ként jön, akár 3,5 nap −20 °C-ként, akár két hét −5 °C-ként.",
+        "root": "És kétszer annyi fagynapfok nem ad kétszer annyi jeget: minden új centiméternek a fölötte lévő egész jégen át kell leadnia a hőjét. Két hét −10 °C után a jég 31,1 cm vastag, nem 39. Stefan jege, amelynek teteje a levegő hőmérsékletén van, pontosan a négyzetgyökkel nő: √2-szer olyan vastag, 41,9 cm 29,6 helyett. Egy igazi tavon a levegő ezen felül is visszafogja a jeget, annál jobban, minél vékonyabb.",
+        "snow": "Ezért számít annyit a hó: 5 cm belőle a jégen 48 cm jéggel ér fel. Alatta a hét csak 6,8 cm-t ad, nagyjából harmadát a csupasz tóénak.",
+        "chart_hint": "A jég a napok függvényében −5, −10 és −20 °C-on, az Ön szelével és havával. A vízszintes vonalak: a 10–12 cm, amelyet az SLRG kivárni ajánl, mielőtt egy tavat megnyitnak a lakosság előtt."
+      },
+      "computed": {
+        "system": "Az egész modell egyetlen elsőrendű differenciálegyenlet a vastagságra: a megfagyó víz által leadott hő átmegy a jégen és azon, ami rajta van, egyik ellenállás a másik után. Szétválasztható és pontosan megoldható; semmit sem számolunk lépésről lépésre az időben.",
+        "solved": "Szétválasztva és h = 0-tól integrálva: egy h-ban másodfokú egyenlet, amelynek pozitív gyöke a vastagság a fagy minden pillanatában. Fordítva olvasva ugyanez a sor megmondja, mikor elég vastag a jég egy teherhez.",
+        "neumann": "Neumann λ-ját az oldal egy intervallum 64-szeri felezésével találja meg; λ·e^(λ²)·erf λ hatványsorként van összegezve, amelynek minden tagja pozitív.",
+        "data": "A jég sűrűsége, hővezető képessége és fajhője 0 °C-on az Engineering ToolBox táblázatából való, az olvadáshő a Wikipédiából. A levegő hőátadása, 10–25 W/(m²·K), és a hó hővezetése Zhaka, Bridges, Riska és Cwirzen összefoglaló cikkéből (2022), a hüvelykujjszabály az amerikai hadsereg mérnökkarától (2004), az SLRG ajánlása az SRF 2026. január 7-i beszámolójából.",
+        "check": "Az oldal tesztjei a differenciálegyenletet még egyszer kiszámolják lépésről lépésre Runge–Kuttával, és összevetik a megoldással, Neumann λ-ját pedig a hibafüggvénnyel ellenőrzik. A számolás az Ön böngészőjében történik, ugyanazokkal a képletekkel, mint az oldal számítómagjában.",
+        "left_out": "Kimaradt: az idő, amíg a tó befagy – az óra az első vékony jégréteggel indul; a hő, amelyet a víz alulról hoz, és az áramlások; a nappali napsütés és az éjszakai derült ég, amelyet a léghőmérséklet nem fog meg; hogy a hidegebb jég kicsit jobban vezet; a tél során hulló hó ahelyett, hogy kezdettől ott feküdne, a súlya, amely a jeget a víz alá nyomja, és a kása, amely felül fehér jéggé fagy; a nem egyenletes jég. A hó tetejére ugyanazt a hőátadást vesszük, mint a jég fölötti levegőre."
+      }
+    },
+    "checks": {
+      "cases": {
+        "ice": {
+          "stefan": {
+            "title": "Stefan együtthatója",
+            "setting": "Az összefoglaló cikk tiszta jege: k = 2,07 W/(m·K) Yen képlete szerint 0 °C-on, 917 kg/m³, 3,88 W·nap/kg. Az oldal √(2k/(ρL)) értékét mérjük, mm-ben √(°C·nap)-onként.",
+            "reads": "Zhaka és mtsai: H_I = √(2k_i·θ/(ρ_i·L_i)), θ az összegzett fagynapfokok, és Stefan állandója a = √(2k_i/(ρ_i·L_i)); tiszta jégre 34,12 mm °C^(−0,5) d^(−0,5).",
+            "why": "A gyöktörvényt és mértékegységeit ellenőrzi: a fagynapfokok kelvin szorozva nappal, a fagyáskor felszabaduló hő wattnap per kilogrammban (a cikk W d⁻¹ kg⁻¹-et nyomtat). Az oldal saját jege, 2,22 W/(m·K), 35,43 mm-t ad."
+          },
+          "neumann": {
+            "title": "Neumann pontos megoldása",
+            "setting": "Egy hét −10 °C-on, a jég teteje a levegő hőmérsékletén tartva.",
+            "reads": "Wikipédia: s(t) = 2λ√(αt), βλ = e^(−λ²)/(√π·erf λ), β a látens hő osztva a fajlagos érzékelhető hővel; jég 916,2 kg/m³, 2,22 W/(m·K), 2,050 kJ/(kg·K) (Engineering ToolBox), L = 333,55 kJ/kg (Wikipédia).",
+            "why": "A pontos vastagságot ellenőrzi, amelyet az oldal Stefané mellett mutat: 29,35 cm, 1,0 %-kal kevesebb 29,64 cm-nél. A számítómag sorként összegzi az erf-et; a kézi számolás a könyvtár erf-jét veszi.",
+            "step": "Egy lépés a forrástól: a Wikipédia 0 °C-os jeget olvaszt egy meleg fal felől; itt 0 °C-os víz fagy meg egy hideg felől. Ugyanaz a feladat felcserélt fázisokkal: a jég vezet, a teteje a levegő hőmérsékletén van, és β = L/(c·(0 °C − T_A))."
+          },
+          "windy": {
+            "title": "A hüvelykujjszabály, szeles tó",
+            "setting": "Egy hét −10 °C-on egy hó nélküli tavon.",
+            "reads": "ERDC/CRREL TN 04-3: t_i = C·(AFDD)^0,5, a jég hüvelykben, AFDD a napokra összegzett 32 °F mínusz a nap átlaga °F-ben; C = 0,8 egy szeles, hó nélküli tóra.",
+            "why": "Az oldal mértékegységeire való átszámítást ellenőrzi: −10 °C 14 °F, naponta 18 °F·nap, a héten 126; 0,8·√126 = 8,98 hüvelyk, 22,81 cm."
+          },
+          "air": {
+            "title": "Jég csak a levegő alatt",
+            "setting": "Egy hét −10 °C-on hó nélkül, a levegő hőátadásának alsó határán: h_ia = 10 W/(m²·K).",
+            "reads": "Zhaka és mtsai: H_I = √((k_i/h_ia)² + 2k_i·θ/(ρ_i·L_i)) − k_i/h_ia, ahol h_ia 10 és 25 W m⁻² °C⁻¹ között van, a széltől függően (Ashton nyomán).",
+            "why": "A vastagságot ellenőrzi, amelyet az oldal a levegő legkisebb hőátadásánál mutat: 14,83 cm, Stefan 29,64 cm-ének a fele. A számítómag úgy írja a gyököt, hogy a vékony jég ne veszítsen jegyeket."
+          },
+          "snow": {
+            "title": "Jég hó alatt",
+            "setting": "Ugyanaz a hét 5 cm leülepedett hóval a jégen és az oldal szelével, 17,5 W/(m²·K).",
+            "reads": "Zhaka és mtsai: H_I = √(k_i²·h_e² + 2k_i·θ/(ρ_i·L_i)) − k_i·h_e, h_e = H_S/k_s + 1/h_sa; k_s = 2,22362·ρ_s^1,885 (Yen), 0,23 W m⁻¹ °C⁻¹ 300 kg m⁻³-nél.",
+            "why": "A hó szigetelését ellenőrzi: a hét után 6,82 cm 19,56 cm helyett. A cikk nyitva hagyja a h_sa-t a hó felszínén; az oldal a levegő h_ia-ját veszi hozzá."
+          }
+        }
+      },
+      "symbols": {
+        "ice_H": "a jég vastagsága",
+        "ice_k": "a jég hővezető képessége",
+        "ice_theta_d": "összegzett fagynapfokok",
+        "ice_theta_s": "a fagy fokai szorozva az idejével",
+        "ice_rho": "a jég sűrűsége",
+        "ice_L_wd": "a fagyáskor felszabaduló hő, wattnap per kilogrammban",
+        "ice_L": "a fagyáskor felszabaduló hő",
+        "ice_a": "Stefan együtthatója",
+        "ice_s": "a jég és a víz határának helye",
+        "ice_lambda": "Neumann száma",
+        "ice_alpha": "a jég hődiffúziós tényezője",
+        "ice_t": "idő",
+        "ice_beta": "Stefan-szám, ahogy a Wikipédia írja: látens hő per érzékelhető hő",
+        "ice_c": "a jég fajhője",
+        "ice_TA": "a levegő hőmérséklete",
+        "ice_ti": "a jég vastagsága hüvelykben",
+        "ice_C": "a szabály együtthatója",
+        "ice_afdd": "összegzett fagynapfokok",
+        "ice_Ta": "a nap átlagos léghőmérséklete",
+        "ice_hia": "hőátadás a jégről a levegőnek",
+        "ice_he": "a hó és a fölötte lévő levegő ellenállása",
+        "ice_HS": "a hó vastagsága",
+        "ice_ks": "a hó hővezető képessége",
+        "ice_hsa": "hőátadás a hóról a levegőnek",
+        "ice_rhos": "a hó sűrűsége"
+      }
+    }
+  }
+}

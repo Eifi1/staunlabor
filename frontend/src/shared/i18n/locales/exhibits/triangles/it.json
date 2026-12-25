@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "triangles": {
+      "at": {
+        "lamp": "Una lampada con una piccola lampadina sta davanti a una parete, qui a 2 m. Sulla parete è dipinto un motivo di triangoli equilateri, qui ciascuno di 40 cm di lato.",
+        "hold": "Tenete un triangolo di cartone nella luce: equilatero, rettangolo, lungo e stretto oppure ottuso. La sua ombra cade sulla parete, quasi sempre storta e deformata.",
+        "any": "Inclinatelo, ruotatelo e spostatelo finché la sua ombra copre esattamente uno dei triangoli della parete. Riesce con ciascuno dei quattro, anche con quello lungo e stretto."
+      },
+      "view_scene": "La lampada, il triangolo e la parete di lato e dall’alto",
+      "view_wall": "La parete di fronte, con l’ombra",
+      "view_map": "Quali forme di triangolo la luce di questa lampada può proiettare come equilateri",
+      "scene": {
+        "lamp": "Lampada",
+        "wall": "Parete"
+      },
+      "map": {
+        "corner": "{{corner}} 180°"
+      },
+      "play": {
+        "title": "Tenere il triangolo nella luce",
+        "hint": "Inclinate e ruotate il piano in cui tenete il triangolo, e spostatelo verso la lampada o verso la parete. La pagina mette il triangolo in quel piano dove copre meglio il taglio del piano nella luce.",
+        "find": "Trovare la posizione",
+        "flat": "Tenere piatto",
+        "triangle": "Triangolo",
+        "triangles": {
+          "equilateral": "Equilatero",
+          "right": "Rettangolo",
+          "thin": "Stretto",
+          "obtuse": "Ottuso"
+        },
+        "tilt": "Inclinare",
+        "tilt_hint": "Positivo inclina il bordo superiore verso la parete. A 0° il piano è parallelo alla parete.",
+        "turn": "Ruotare",
+        "turn_hint": "Positivo ruota il bordo destro verso la lampada.",
+        "distance": "Distanza del piano dalla lampada",
+        "distance_hint": "Dove il piano incrocia la perpendicolare dalla lampada alla parete.",
+        "lamp": "Distanza della lampada dalla parete",
+        "lamp_hint": "Più la lampada è vicina alla parete, più la sua luce si apre a ventaglio.",
+        "miss": "Scarto massimo",
+        "spread": "Ventaglio θ della luce",
+        "mid": "Punto medio di AB nell’ombra",
+        "cross": "Birapporto nell’ombra",
+        "caption": "A sinistra la lampada, la sua luce verso i vertici del triangolo della parete (linee), dove il piano taglia quella luce (tratteggiato), il vostro triangolo e la sua ombra. A destra la parete di fronte: il triangolo davanti alla lampada contornato, l’ombra con i suoi vertici A, B, C e il percorso (tratteggiato) fino ai vertici che devono coprire.",
+        "cut": {
+          "sides": "Il piano ritaglia dalla luce un triangolo di {{cut}} cm; il vostro misura {{held}} cm.",
+          "none": "Il piano non raggiunge la luce verso il vertice {{corner}} del triangolo della parete."
+        },
+        "poses": {
+          "none": "Da questa lampada non c’è alcuna posizione in cui l’ombra di questo triangolo copra.",
+          "one": "Da questa lampada c’è una posizione in cui la sua ombra copre.",
+          "some": "Da questa lampada ci sono {{n}} posizioni in cui la sua ombra copre.",
+          "at": "Posizione {{k}} di {{n}}."
+        },
+        "status": {
+          "covers": "L’ombra copre il triangolo della parete: nessun vertice è fuori di 5 mm.",
+          "misses": "L’ombra manca il triangolo della parete fino a {{miss}} cm.",
+          "behind": "Il triangolo arriva dietro la lampada e non proietta un’ombra intera.",
+          "wall": "Il triangolo attraversa la parete."
+        }
+      },
+      "trick": {
+        "caption": "Ogni punto è una forma di triangolo con angoli multipli interi di 5°: in alto è grande l’angolo in A, a sinistra quello in B, a destra quello in C, al centro il triangolo equilatero. Pieno dove la luce della lampada a {{lamp}} m dalla parete può tagliarla: {{possible}} su {{all}}. Tratteggiato, un angolo uguale al ventaglio θ = {{theta}}°; punteggiato, un angolo retto. Gli anelli sono i quattro triangoli di cartone, pieno quello che si tiene."
+      },
+      "sweet": {
+        "trick": "La luce conserva solo le rette. Ogni vertice del vostro triangolo proietta la sua ombra dove il suo raggio colpisce la parete; quando i tre vertici stanno sui tre raggi verso i vertici di uno dei triangoli della parete, l’ombra copre quel triangolo. Ciò che è vicino alla lampada diventa grande, ciò che è vicino alla parete quasi per niente: tenuto di sbieco, un triangolo viene allungato in una direzione e appena nell’altra.",
+        "numbers": "Il triangolo lungo e stretto, largo 15 cm e lungo 60 cm, copre quando sta quasi lungo la luce: inclinato di 70,9°, con la punta a 1,32 m e il lato corto a 0,755 m dalla lampada, oppure inclinato di 84,1° dall’altra parte, con la punta a soli 15,9 cm dalla lampada. Non ogni forma riesce: da 2 m la luce verso due vertici si apre di θ = 11,4°, e un vertice tenuto contro la lampada ha proprio quell’angolo. La mappa trova ogni forma con al più un angolo sotto θ, 583 su 595, e nessuna con due. Il triangolo ottuso con 120° e due angoli di 30° riesce solo se la lampada sta ad almeno 0,74 m dalla parete; da 0,5 m solo quello equilatero trova una posizione."
+      },
+      "model": {
+        "intro": "La lampada è un punto, a H dalla parete. Un punto del vostro triangolo, a z davanti alla lampada (lungo la perpendicolare alla parete) e a (x, y) di lato, proietta la sua ombra dove la retta dalla lampada attraverso di esso colpisce la parete. Per il teorema di Talete:",
+        "shadow": "Ciò che è più vicino alla lampada cresce, del fattore H/z. Tenuta a metà strada dalla parete, l’ombra è grande il doppio: all’inizio della pagina è larga 30 cm e manca il triangolo della parete fino a 56,3 cm.",
+        "lines": "Le rette restano rette, e un triangolo torna a essere un triangolo. Le lunghezze, gli angoli e perfino i rapporti tra lunghezze cambiano appena il triangolo sta di sbieco. Si conserva solo il birapporto di quattro punti di una retta, sul lato AB per esempio quello di A, B, del suo punto medio M e del punto a un quarto Q:",
+        "cross": "Il birapporto: 3 sul cartone e di nuovo 3 nell’ombra, comunque stia il triangolo. I segmenti contano con il loro segno, positivi in un verso della retta.",
+        "midpoint": "Il punto medio, invece, non resta il punto medio. La sua ombra divide l’ombra del lato nel rapporto delle profondità z dei suoi estremi, un passo dalla formula dell’ombra. Con la punta del triangolo stretto a 15,9 cm dalla lampada, l’ombra del punto medio di AB sta all’82,6 % del percorso da A; nell’altra posizione al 36,4 %.",
+        "pose_intro": "Quando copre l’ombra? Esattamente quando ogni vertice sta sul raggio verso il vertice corrispondente della parete, a s₁, s₂ e s₃ dalla lampada. I lati del triangolo uniscono questi punti, e il teorema del coseno dà tre equazioni per le tre distanze:",
+        "pose": "Il problema dei tre punti in prospettiva (P3P): dati i lati a, b, c e gli angoli α, β, γ tra i raggi alla lampada, si cercano le distanze. Grunert lo ricondusse nel 1841 a un’equazione di quarto grado; ha al più quattro soluzioni reali, per lo più due.",
+        "grunert": "Per questo le posizioni sono per lo più due: il triangolo stretto, quello rettangolo e quello ottuso ne hanno due ciascuno da 2 m. Quello equilatero ne ha quattro: piatto sulla parete, dove è la sua stessa ombra, e tre inclinati di 13,2°, in cui due vertici restano sulla parete e il terzo sta a 1,934 m dalla lampada. Con la lampada davanti al centro del triangolo, i tre raggi sono ugualmente distanti, dell’angolo θ:",
+        "spread": "Il ventaglio della luce, l’angolo tra i raggi verso due vertici, dal teorema del coseno nel triangolo lampada–vertice–vertice. Più la lampada è vicina alla parete, più la luce si apre.",
+        "numbers": "Da 2 m θ = 11,4°, da 1 m 22,5°, da 0,5 m 42,6° e da 4 m 5,7°."
+      },
+      "computed": {
+        "system": "La pagina non ha bisogno di un ciclo nel tempo: calcola tutto nel vostro browser, con gli stessi passi del motore di calcolo della pagina. Per le posizioni percorre la terza equazione. Con i vertici 1 e 2 sui loro raggi, a distanza c, un angolo φ descrive ogni possibilità; la seconda equazione dà per esso due distanze del vertice 3, e della prima resta un resto r(φ):",
+        "walk": "La pagina percorre φ in 2000 passi, per entrambi i segni, e dimezza ogni intervallo in cui il resto cambia segno finché non si può più dimezzare. Due soluzioni più vicine di un passo le sfuggono; ciò accade solo al bordo del possibile, dove due posizioni si fondono.",
+        "fit_intro": "Perché dobbiate tenere solo il piano, la pagina vi mette da sé il triangolo: dove copre meglio il taglio del piano nella luce, qualsiasi vertice su qualsiasi, con il fronte o il retro verso la luce.",
+        "fit": "La rotazione ϑ che rende minima la somma dei quadrati delle distanze tra i vertici, e questa somma E: il problema di Procuste nel piano, risolto in forma chiusa. Delle sei corrispondenze dei vertici e delle due facce, la pagina prende quella con la E minore.",
+        "left_out": "Tralasciati: la grandezza della lampada (un punto, quindi ombre nette); lo spessore del cartone; la mano nella luce; le misure dei triangoli del museo, che la sua descrizione non dà (la pagina prende 40 cm per quelli della parete). Una posizione conta solo se ogni vertice sta tra la lampada e la parete e il piano è inclinato o ruotato al più di 89°."
+      },
+      "symbols": {
+        "xy_wall": "l’ombra del punto sulla parete, dal centro del triangolo lì",
+        "xy": "il punto, di lato rispetto alla perpendicolare dalla lampada alla parete",
+        "z": "il punto davanti alla lampada, lungo la perpendicolare",
+        "H": "dalla lampada alla parete",
+        "AB": "due vertici del vostro triangolo",
+        "MQ": "il punto medio di AB e il punto a un quarto da A",
+        "signed": "segmenti sulla retta, con il loro segno",
+        "t": "dove sta l’ombra del punto medio sull’ombra di AB, come frazione da A",
+        "zAB": "le profondità di A e B davanti alla lampada",
+        "s": "le distanze dei vertici dalla lampada, lungo i loro raggi",
+        "abc": "i lati del triangolo, a = |BC|, b = |CA|, c = |AB|",
+        "angles": "gli angoli alla lampada tra i raggi verso i vertici 2 e 3, 1 e 3, 1 e 2",
+        "theta": "il ventaglio, l’angolo tra i raggi verso due vertici",
+        "R": "dal centro del triangolo della parete a un vertice",
+        "side": "il lato dei triangoli della parete, 40 cm",
+        "phi": "l’angolo al vertice 1 nel triangolo lampada–vertice 1–vertice 2",
+        "r": "il resto della prima equazione",
+        "x_held": "i vertici del vostro triangolo, dal loro baricentro",
+        "y_cut": "i vertici del taglio, dal loro baricentro",
+        "vartheta": "la rotazione del vostro triangolo nel piano",
+        "E": "la somma dei quadrati delle distanze tra i vertici"
+      }
+    },
+    "checks": {
+      "cases": {
+        "triangles": {
+          "parallel": {
+            "title": "Parallelo alla parete: un taglio di 0,20 m",
+            "setting": "L’inizio della pagina: il triangolo stretto piatto, il piano a 1 m dalla lampada, la lampada a 2 m dalla parete.",
+            "reads": "Due raggi da un punto S, tagliati da due parallele: i segmenti sulle parallele stanno nel rapporto delle distanze da S, |AC|/|BD| = |SA|/|SB|; con più raggi vale per ogni segmento sulle parallele. Il piano dell’immagine sta a una distanza f davanti al centro di prospettiva.",
+            "why": "Verifica dove il piano taglia la luce. A mano: 0,40 m · 1 m/2 m = 0,20 m. Un taglio alla distanza sbagliata o della grandezza sbagliata si vedrebbe qui."
+          },
+          "grunert": {
+            "title": "La punta a 0,15894 m dalla lampada, dall’equazione di Grunert",
+            "setting": "Il triangolo stretto, 15, 60 e 60 cm, nella sua seconda posizione, la punta verso la lampada; la lampada a 2 m dalla parete.",
+            "reads": "Grunert (1841) pone s₂ = u·s₁ e s₃ = v·s₁ nei tre teoremi del coseno e ottiene un’equazione di quarto grado in v con i coefficienti da A₄ ad A₀; per ogni soluzione v, la (8) dà u e la (5) dà s₁. Haralick e i coautori scrivono per esteso i coefficienti.",
+            "why": "Verifica le posizioni della pagina con un’equazione diversa da quella che essa percorre. A mano: cos α = cos β = cos γ = 0,98026; l’equazione ha la soluzione v = 4,75, poi u = 4,75 e s₁ = 0,15894 m."
+          },
+          "two_poses": {
+            "title": "Il triangolo rettangolo: due posizioni",
+            "setting": "Il triangolo rettangolo, 30, 40 e 50 cm, nella sua prima posizione; la lampada a 2 m dalla parete.",
+            "reads": "L’equazione di quarto grado può avere fino a quattro soluzioni reali; per lo più ne dà due.",
+            "why": "Verifica che la pagina non perda alcuna posizione e non ne inventi. A mano: contate le soluzioni v > 0 dell’equazione le cui tre distanze sono positive e finiscono prima della parete: due."
+          },
+          "four_poses": {
+            "title": "Il triangolo equilatero inclinato: un vertice a 1,93382 m dalla lampada",
+            "setting": "Il triangolo equilatero, 40 cm, nella sua terza posizione, inclinato di 13,2°; la lampada a 2 m dalla parete.",
+            "reads": "I tre teoremi del coseno del problema P3P, Y² + Z² − YZp = b′² e così via, con p = 2 cos α. Fino a quattro soluzioni reali.",
+            "why": "Verifica che la pagina trovi tutte e quattro le posizioni, non solo quella piatta sulla parete. A mano: ℓ = 2,01329 m, cos θ = 0,98026, s₁ = 0,96053 · 2,01329 m = 1,93382 m.",
+            "step": "Con due vertici sulla parete, s₂ = s₃ = ℓ, il lato tra loro al quadrato vale 2ℓ²(1 − cos θ), e il teorema del coseno per s₁ diventa s₁² − 2ℓ·cos θ·s₁ − ℓ²(1 − 2cos θ) = 0: s₁ = ℓ (piatto sulla parete) oppure s₁ = (2cos θ − 1)·ℓ."
+          },
+          "cross_ratio": {
+            "title": "Il birapporto si conserva: 3",
+            "setting": "Il triangolo stretto nella sua seconda posizione, come nel secondo caso.",
+            "reads": "Il birapporto (A, B; C, D) = (AC·BD)/(BC·AD) di quattro punti di una retta, con segmenti con segno, si conserva in una proiezione centrale; le lunghezze e i loro rapporti no.",
+            "why": "Verifica l’ombra del lato AB con il suo punto medio M e il suo punto a un quarto Q. A mano: (½ · (−¾))/((−½) · ¼) = 3, sul cartone come sulla parete."
+          },
+          "midpoint": {
+            "title": "Il punto medio non resta il medio: a 0,82609 del percorso",
+            "setting": "Il triangolo stretto nella sua seconda posizione, come nel secondo caso.",
+            "reads": "Una proiezione centrale non conserva i rapporti; si conserva solo il birapporto. Un punto (x̄, ȳ, z̄) cade sul quadro in (x̄/(1 − z̄/d), ȳ/(1 − z̄/d)).",
+            "why": "Verifica l’ombra del punto medio di AB. A mano, con le distanze di Grunert del secondo caso: 0,75498/(0,15894 + 0,75498) = 0,82609.",
+            "step": "Dalla formula della proiezione: il punto A + t·(B − A) proietta la sua ombra a t·z_B/((1 − t)·z_A + t·z_B) del percorso da A′ a B′, il punto medio quindi a z_B/(z_A + z_B). Le profondità sono z = s·H/ℓ, con lo stesso fattore per tutti e tre i raggi."
+          }
+        }
+      },
+      "symbols": {
+        "tri_cut": "il lato del taglio del piano nella luce",
+        "tri_side": "il lato dei triangoli della parete",
+        "tri_d": "dalla lampada al piano",
+        "tri_H": "dalla lampada alla parete",
+        "tri_uv": "le distanze dei vertici 2 e 3 divise per quella del vertice 1",
+        "tri_A": "i coefficienti di Grunert, dai lati e dagli angoli",
+        "tri_K": "(a² − c²)/b²",
+        "tri_s1": "la distanza del vertice 1 dalla lampada",
+        "tri_abc": "i lati del triangolo, a = |BC|, b = |CA|, c = |AB|",
+        "tri_angles": "gli angoli alla lampada tra i raggi",
+        "tri_N": "il numero di posizioni",
+        "tri_s": "le distanze dei vertici dalla lampada",
+        "tri_ell": "dalla lampada a un vertice del triangolo della parete",
+        "tri_theta": "l’angolo tra i raggi verso due vertici",
+        "tri_AB": "due vertici del triangolo",
+        "tri_MQ": "il punto medio di AB e il suo punto a un quarto da A",
+        "tri_primes": "le loro ombre",
+        "tri_signed": "segmenti sulla retta, con il loro segno",
+        "tri_t": "l’ombra del punto medio, come frazione del percorso da A′ a B′",
+        "tri_z": "le profondità di A e B davanti alla lampada",
+        "tri_sAB": "le distanze di A e B dalla lampada"
+      }
+    }
+  }
+}

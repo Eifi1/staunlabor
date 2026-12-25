@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "vote": {
+      "names": {
+        "mountain": "Mountain",
+        "lake": "Lake",
+        "town": "Town"
+      },
+      "at": {
+        "ballots": "A class with 21 votes decides where its trip goes: up the mountain, to the lake or into town. Everybody puts the three destinations in order on a ballot. The class and its ballots are invented.",
+        "do": "Three common rules count the same ballots: the most first places, a run-off, and points for every place. Beside them each destination meets each other one. Move the votes: when do the rules agree, and when does no destination win against both others?"
+      },
+      "view": {
+        "ballots": "Six ballots with the six possible orders of the three destinations, each with its number beside it",
+        "counts": "Four panels: the count by most votes, with a run-off and by points, and the three duels"
+      },
+      "panel": {
+        "most": "Most votes",
+        "runoff": "Run-off",
+        "points": "Points",
+        "duels": "Duels",
+        "tied": "Level: no winner",
+        "most_note": "Counted: first places",
+        "points_note": "1st place 2 points, 2nd place 1",
+        "final": "Second round without: {{name}}",
+        "final_tied": "Second round: level",
+        "who_meets": "Level: who goes through?",
+        "at_once": "Over half at once",
+        "champion": "Wins both: {{name}}",
+        "nobody": "No destination wins both",
+        "circle": "In a circle: none wins both"
+      },
+      "play": {
+        "title": "Count the votes",
+        "hint": "Each slider sets how many ballots have this order.",
+        "circle": "In a circle",
+        "year": "Condorcet 1785",
+        "counts_caption": "The same ballots, counted three times (✓ at the winner), and each destination against each other one (winner in bold).",
+        "ballots_caption": "The six possible ballots and how many there are of each.",
+        "ballots_tile": "Ballots",
+        "turns_tile": "Turns at worth",
+        "turns_note": "of a 1st place: if a 2nd place counts this much, the destination with the most votes no longer leads alone.",
+        "turns_never": "No turn between 0 and 1, or none leads alone.",
+        "status": {
+          "three": "The same ballots, three counts, three winners.",
+          "two": "The three counts find two different winners.",
+          "one": "All three counts have the same winner: {{name}}.",
+          "tied": "Not every count finds a winner: some stand level.",
+          "champion": "Winner of both its duels: {{name}}.",
+          "nobody": "No destination wins both its duels.",
+          "circle": "The duels go round in a circle: {{a}} before {{b}}, {{b}} before {{c}}, {{c}} before {{a}}."
+        }
+      },
+      "lots": {
+        "title": "When everybody draws lots",
+        "hint": "Here every voter draws one of the six orders by lot. How often do the duels go round in a circle?",
+        "more": "1000 more elections",
+        "caption": "The share of circles among the elections drawn so far. The level line is the calculated share.",
+        "voters": "Voters in each election",
+        "voters_hint": "An odd number, so that no duel ends level.",
+        "drawn_tile": "Drawn",
+        "expected_tile": "Calculated",
+        "limit_tile": "With ever more voters",
+        "status": "{{circles}} of {{elections}} elections go round in a circle: {{share}} %. Calculated: {{expected}} %."
+      },
+      "chart": {
+        "score": "Points",
+        "worth": "Worth of a 2nd place (1st place = 1)",
+        "points": "half as much",
+        "share": "Circles, %",
+        "elections": "Elections drawn",
+        "expected": "calculated",
+        "caption": "The example from the start. On the far left only first places count, in the middle a second place counts half as much."
+      },
+      "sweet": {
+        "worth": "What is a second place worth? No ballot says so. By most votes it counts nothing, by points half as much as a first. In the example from the start the mountain is ahead only while a second place counts less than a seventh of a first. Above that the town leads. The lake never leads, and wins the run-off all the same.",
+        "withdraw": "Strike the lake from every ballot in your mind. Nobody changes their view of mountain and town. Yet by most votes the winner is now no longer the mountain but the town, by 13 to 8. Whether a destination takes part that does not win itself decides between the other two.",
+        "fair": "So can votes be counted fairly? With two options, whoever has more than half decides. From three on, every rule that counts only orders breaks, with some ballots, a demand one would take for granted. Which one to give up mathematics does not say. People have to agree on that, best before the vote.",
+        "seats": "Once votes are counted, seats often have to be shared out, and that does not come out even either:",
+        "dice": "Dice can beat each other in a circle too:"
+      },
+      "model": {
+        "intro": "Three destinations can be put in order in six ways, so there are six different ballots. In the formulas the destinations are called A, B and C; on the page they are mountain, lake and town. Where two stand level at a place that decides, the page names no winner. A real vote needs a further rule for that, drawing lots for example.",
+        "score": "Every first place gives one point, every second g points, the last none. With g = 0 this is the count by most votes, with g = 1/2 the count by points.",
+        "points": "The usual way is two points for a first place and one for a second. The same comes out if a destination gets one point on every ballot for each other one below it: its points are its votes from both duels together. Jean-Charles de Borda described this count in a paper of 1784.",
+        "circle": "If all three hold at once, A beats B, B beats C and C beats A. Whichever destination one picks, more than half would rather have one particular other. Yet nobody is confused, every single order is clear. The Marquis de Condorcet wrote about this in 1785.",
+        "arrow": "In 1951 the economist Kenneth Arrow proved that this is not down to a single rule. He asked for this: a rule makes one common order out of any ballots there may be. If everybody prefers X to Y, so does the result. Whether X or Y stands higher depends only on how people order these two. And nobody decides alone. From three options on, no rule does all of it.",
+        "arrow_limits": "The theorem does not say that every vote goes wrong. It says that for every such rule there are ballots with which a demand is broken, not how often that happens. And it holds for rules that know only orders. If people give marks instead, it does not apply; other questions come up then.",
+        "limit": "If every voter draws one of the six orders by lot, the share of circles comes closer and closer to 8.77 % as the voters grow in number. With three voters it is 5.6 %, with 101 it is 8.69 %.",
+        "real": "Real voters do not draw lots; the assumption is unfavourable on purpose. In a study of 883 elections among three candidates, formed from real ballots, 0.7 % went round in a circle."
+      },
+      "symbols": {
+        "S": "score of destination X",
+        "e": "number of first places of X",
+        "z": "number of second places of X",
+        "g": "worth of a second place, 0 to 1",
+        "P": "points of X by the rule 2–1–0",
+        "nXY": "ballots on which X stands above Y",
+        "nXZ": "ballots on which X stands above Z, the third destination",
+        "nAB": "ballots on which A stands above B",
+        "nBC": "ballots on which B stands above C",
+        "nCA": "ballots on which C stands above A",
+        "N": "number of all ballots",
+        "pinf": "share of circles approached with ever more voters",
+        "pn": "share of elections that go round in a circle",
+        "qn": "chance that A beats B and B beats C",
+        "n": "number of voters",
+        "w": "chance that of n voters i put A above B and j put B above C",
+        "ij": "these two numbers, each from 0 to n"
+      },
+      "computed": {
+        "counts": "The counts only add whole numbers. Whoever has more than half of the first places wins without a run-off. Otherwise the destination with the fewest first places drops out, and every ballot counts for whichever of the other two stands higher on it.",
+        "step": "The share of circles builds up voter by voter. What is followed is how many put A above B and how many B above C. Of the six orders one raises neither number, two only the first, two only the second and one both.",
+        "share": "From the chance that A beats B and at the same time B beats C follows the share of circles. This holds for an odd number of voters.",
+        "drawn": "The elections by lot come from a random generator with a fixed start; everybody sees the same ones. With 101 voters the drawn share lies in 95 % of cases at most this far from the calculated one: 1.7 percentage points after 1000 elections, 0.6 after 10,000.",
+        "left_out": "Not in the model: ballots that leave out a destination or put two level, more than three options, and people who write down another order than their own because they know the rule. There is no differential equation."
+      }
+    },
+    "checks": {
+      "cases": {
+        "vote": {
+          "duel": {
+            "title": "Town against mountain: 13 to 8",
+            "setting": "The ballots from the start: 1, 7, 0, 7, 0 and 6.",
+            "reads": "The ballots on which C, the town, stands above A, the mountain.",
+            "why": "Checks the duel that the winner by most votes loses. The example stands like this in the source."
+          },
+          "points": {
+            "title": "Condorcet’s example: 109 points",
+            "setting": "81 ballots: 30, 1, 29, 10, 10 and 1.",
+            "reads": "Two points for every first place and one for every second of B, the lake.",
+            "why": "Checks the points on an example from 1785. The lake wins by points but loses its duel with the mountain."
+          },
+          "three": {
+            "title": "Three voters by lot: 5.556 % circles",
+            "setting": "3 voters in each election.",
+            "reads": "The calculated share; the source has it in its table.",
+            "why": "Checks the build-up voter by voter on the smallest case. One can count it by hand: 12 of 216 possibilities."
+          },
+          "hundred": {
+            "title": "101 voters by lot: 8.690 % circles",
+            "setting": "101 voters in each election.",
+            "reads": "The calculated share; the source has it in its table.",
+            "why": "Checks a hundred steps in a row: a slip would add up here."
+          },
+          "worth": {
+            "title": "From a seventh on the mountain no longer leads",
+            "setting": "The ballots from the start: 1, 7, 0, 7, 0 and 6.",
+            "reads": "The worth g of a second place at which mountain and town have the same score.",
+            "why": "Checks where the rule changes the winner.",
+            "step": "The mountain has 8 first and no second places, the town 6 first and 14 second. From 8 = 6 + 14·g follows g = 1/7. The lake has 7 + 7/7 = 8 then too."
+          },
+          "drawn": {
+            "title": "10,000 elections by lot: 5.75 % circles",
+            "setting": "3 voters in each election, 10,000 elections drawn.",
+            "reads": "The calculated share of 5.556 % is in the source’s table. The page draws 575 circles.",
+            "why": "Checks the page’s drawing of lots against the calculation. With so many elections the drawn share lies at most 0.45 percentage points off in 95 % of cases."
+          }
+        }
+      },
+      "symbols": {
+        "vote_nCA": "ballots on which C stands above A",
+        "vote_PB": "points of B by the rule 2–1–0",
+        "vote_eB": "number of first places of B",
+        "vote_zB": "number of second places of B",
+        "vote_p": "share of elections that go round in a circle",
+        "vote_q": "chance that A beats B and B beats C",
+        "vote_g": "worth of a second place, 0 to 1",
+        "vote_K": "elections by lot that go round in a circle"
+      }
+    }
+  }
+}

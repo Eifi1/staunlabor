@@ -1,0 +1,202 @@
+{
+  "experiments": {
+    "mountain": {
+      "at": {
+        "board": "Auf einem Bildschirm steht ein Berg im Schnitt, links und rechts ein Tal. Wind treibt ein Paket Luft aus dem Tal den Hang hinauf, über den Gipfel und auf der anderen Seite wieder hinunter; ein Thermometer reist mit.",
+        "climb": "Steigt die Luft, kühlt sie ab: Aus Zürich mit seinen 9.8 °C im Jahresmittel kommt sie mit −3.8 °C auf dem Säntis an. Ab 1058 m ist sie gesättigt, eine Wolke bildet sich, es regnet, und sie kühlt langsamer ab.",
+        "foehn": "Auf der anderen Seite sinkt sie trocken hinunter und wird schneller warm, als sie abgekühlt ist: Im Tal ist sie mit 15.3 °C 5.5 K wärmer als zuvor und trockener. Das ist der Föhn."
+      },
+      "view_scene": "Ein Berg im Schnitt: das Luftpaket auf seinem Weg über den Gipfel, die Wolke und der Regen auf der Seite des Winds; daneben seine Temperatur über der Höhe.",
+      "view_trick": "Wie schnell gesättigte Luft beim Aufsteigen abkühlt, über ihrer Temperatur.",
+      "scene": {
+        "wind": "Wind →",
+        "lee": "Lee",
+        "base": "Wolkenuntergrenze {{z}} m"
+      },
+      "chart": {
+        "axis_temp": "Temperatur (°C)",
+        "axis_height": "Höhe"
+      },
+      "trick": {
+        "caption": "Wie schnell gesättigte Luft beim Aufsteigen abkühlt, über ihrer Temperatur: beim Luftdruck im Tal (erste Farbe) und am Gipfel (zweite); gestrichelt trockene Luft, gepunktet die Standardatmosphäre; der Ring an der Wolkenuntergrenze dieser Seite.",
+        "axis_temp": "Temperatur (°C)",
+        "axis_rate": "Abkühlung (K/km)",
+        "dry": "trocken {{rate}}",
+        "standard": "Standardatmosphäre {{rate}}"
+      },
+      "play": {
+        "title": "Luft über den Berg",
+        "hint": "Zu Beginn steht das Luftpaket im Tal. «Starten» schickt es den Hang hinauf, über den Gipfel und auf der anderen Seite hinunter. Stellen Sie die Luft im Tal und den Berg ein: Das Paket rechnet seinen Weg neu.",
+        "temp": "Temperatur im Tal",
+        "temp_hint": "Die Marke: 9.8 °C, das Jahresmittel in Zürich-Fluntern 1991–2020.",
+        "humidity": "Luftfeuchte im Tal",
+        "humidity_hint": "Wie viel Wasserdampf die Luft trägt, gemessen an dem, was sie bei ihrer Temperatur höchstens tragen kann. Die Marke: 76 %, Zürichs Jahresmittel. Bei 100 % beginnt die Wolke schon im Tal.",
+        "crest": "Gipfel",
+        "crest_hint": "Die Marke: der Säntis, 2502 m.",
+        "valley": "Tal",
+        "valley_hint": "Das Tal auf beiden Seiten des Bergs. Die Marke: Zürich-Fluntern, 556 m.",
+        "caption": "Links das Luftpaket auf seinem Weg, sein Thermometer darüber; grau die Wolke, blau der Regen, gestrichelt die Wolkenuntergrenze. Rechts auf gleicher Höhe seine Temperatur: hinauf in der ersten Farbe, hinunter in der zweiten, gepunktet der Taupunkt bis zur Wolke, gestrichelt die Standardatmosphäre mit 6.5 °C pro Kilometer.",
+        "clear": "Gesättigt wäre die Luft erst auf {{z}} m, über dem Gipfel: Es bildet sich keine Wolke, und sie kommt so warm zurück, wie sie aufgestiegen ist.",
+        "base_tile": "Wolkenuntergrenze",
+        "crest_tile": "Am Gipfel",
+        "standard_tile": "Standardatmosphäre am Gipfel",
+        "climb_tile": "Abkühlung bergauf",
+        "lee_tile": "Zurück im Tal",
+        "foehn_tile": "Wärmer als zuvor",
+        "rain_tile": "Ausgeregnet",
+        "lee_rh_tile": "Luftfeuchte danach",
+        "pressure_tile": "Luftdruck am Gipfel",
+        "status": {
+          "ready": "Das Luftpaket steht im Tal: {{t}} °C, {{rh}} % Luftfeuchte. Starten Sie es über den Berg.",
+          "rising": "Auf {{z}} m: {{t}} °C. Die Luft steigt, dehnt sich aus und kühlt um {{rate}} K pro Kilometer ab.",
+          "cloud": "Auf {{z}} m: {{t}} °C, in der Wolke. Wasser regnet aus, und die Luft kühlt nur noch um {{rate}} K pro Kilometer ab.",
+          "sinking": "Auf {{z}} m: {{t}} °C, {{rh}} % Luftfeuchte. Die Luft sinkt, wird zusammengedrückt und wärmt sich um {{rate}} K pro Kilometer.",
+          "foehn": "Zurück im Tal: {{t}} °C, {{warmer}} K wärmer als zuvor und nur noch {{rh}} % Luftfeuchte. Das ist der Föhn.",
+          "same": "Zurück im Tal: {{t}} °C, so warm wie zuvor, {{rh}} % Luftfeuchte. Ohne Wolke hat die Luft keine Wärme gewonnen."
+        }
+      },
+      "model": {
+        "intro": "Das Modell folgt einem Paket Luft, wie es die Meteorologie tut: Es tauscht keine Wärme mit der Luft um es herum aus, denn Luft leitet Wärme schlecht, und das Paket ist gross. Es hat immer den Druck der Luft auf seiner Höhe.",
+        "dry": "Steigt das Paket, kommt es in dünnere Luft, dehnt sich aus und leistet dabei Arbeit an der Luft um es herum. Die Energie dafür nimmt es aus seiner eigenen Wärme: Es kühlt ab, gleichmässig mit der Höhe. Sinkt es, wird es zusammengedrückt und wärmt sich ebenso schnell auf.",
+        "dry_numbers": "Mit der Normfallbeschleunigung und 1003.5 J/(kg·K) für trockene Luft sind das 9.77 K pro Kilometer; Wikipedia nennt 9.8 °C pro Kilometer, die deutsche Wikipedia 1.0 °C pro 100 m.",
+        "pressure": "Der Druck ist der der Standardatmosphäre: Ihre Temperatur fällt um 6.5 K pro Kilometer, und mit der Höhe nimmt das Gewicht der Luft darüber immer langsamer ab.",
+        "pressure_numbers": "Auf Meereshöhe 1013.25 hPa, einen Kilometer höher 11.3 % weniger, auf den 2501 m der Wetterstation Säntis 746.7 hPa.",
+        "cloud": "Luft trägt Wasserdampf, aber nur so viel, wie ihre Temperatur erlaubt; kalte Luft weniger als warme. Steigt das Paket, behält es seinen Dampf, und seine Temperatur fällt, bis es gesättigt ist: Dort beginnt die Wolke.",
+        "vapour": "Der Sättigungsdampfdruck wächst fast exponentiell mit der Temperatur (die Formel von August, Roche und Magnus, wie Alduchov und Eskridge sie anpassten); die relative Luftfeuchte sagt, welcher Teil davon in der Luft ist, und das Mischungsverhältnis, wie viel Kilogramm Dampf auf ein Kilogramm trockene Luft kommen.",
+        "base": "Die Wolkenuntergrenze liegt, wo der Dampf, den das Paket aus dem Tal mitbringt, alles ist, was es halten kann. Espys Faustregel: 125 m für jedes Kelvin zwischen Temperatur und Taupunkt im Tal.",
+        "base_numbers": "In Zürichs Jahresmittel, 9.8 °C und 76 %, liegt der Taupunkt bei 5.8 °C, 4.0 K tiefer. Die Seite findet die Wolkenuntergrenze 502 m über dem Tal, auf 1058 m; Espys Regel gibt 504 m.",
+        "moist": "In der Wolke kondensiert der Dampf, den die kältere Luft nicht mehr halten kann, und gibt seine Verdampfungswärme an die Luft ab. Darum kühlt gesättigte Luft langsamer ab, umso langsamer, je wärmer sie ist, denn warme Luft verliert mit jedem Grad mehr Wasser.",
+        "moist_numbers": "Gesättigte Luft von 20 °C auf Meereshöhe kühlt um 4.2 K pro Kilometer ab, bei 0 °C und 1000 hPa um 6.5 K, bei −40 °C und 500 hPa um 9.3 K, fast so schnell wie trockene. Wikipedia nennt als typischen Wert etwa 5 °C pro Kilometer, die deutsche Wikipedia etwa 0.6 °C pro 100 m.",
+        "foehn": "Alles Wasser, das kondensiert, regnet gleich aus. Auf der anderen Seite sinkt die Luft trocken und wärmt sich bis ins Tal um 9.8 K pro Kilometer. Sie ist dann um die Wärme des ausgeregneten Wassers wärmer als zuvor: Das ist der Föhn.",
+        "foehn_numbers": "Über dem Säntis regnen 2.21 g Wasser je Kilogramm Luft aus. Unten ist die Luft 15.3 °C warm, 5.5 K wärmer als in Zürich, mit 34 % Luftfeuchte; MeteoSchweiz nennt für den klassischen Föhn meist 30 bis 40 %.",
+        "earth": "Wo die Erde mehr ist als das Modell: Die Luft um den Berg ist nicht die Standardatmosphäre. Zwischen Zürich-Fluntern (9.8 °C) und dem Säntis (−0.7 °C) sind es im Jahresmittel 5.4 K pro Kilometer, in den Alpen allgemein 5.4 bis 5.8 K (Rolland). Das gehobene Paket ist auf dem Säntis kälter als die Luft dort: Die Atmosphäre ist stabil, und gehobene Luft sinkt zurück, wenn kein Wind sie über den Berg treibt. Den meisten Föhn in den Alpen gibt es auch ohne Regen: Luft aus der Höhe wird ins Tal gezogen und dabei zusammengedrückt (Steinacker). Die Seite zeigt nur den Anteil des Regens."
+      },
+      "computed": {
+        "system": "Die Temperatur des Pakets über der Höhe ist eine Gleichung erster Ordnung. Unter der Wolkenuntergrenze ist die Rate fest und die Lösung eine Gerade; in der Wolke hängt die Rate von der Temperatur und vom Druck ab.",
+        "equations": "Auf dem Weg hinauf (↑, Luv) kühlt das Paket bis zur Wolkenuntergrenze trocken ab, darüber gesättigt bis zum Gipfel; auf dem Weg hinunter (↓, Lee) wärmt es sich trocken.",
+        "solved": "Die Wolkenuntergrenze findet die Seite durch 60 Halbierungen zwischen dem Tal und 11 km Höhe. Darüber rechnet sie mit dem klassischen Runge-Kutta-Verfahren in gleichen Schritten von höchstens 10 m bis zum Gipfel; zehnmal feinere Schritte ändern die Temperatur am Gipfel um weniger als ein Milliardstel Kelvin. Dieselben Schritte rechnet der Browser.",
+        "left_out": "Weggelassen: dass der Druck von der Temperatur der Luft abhängt (die Seite nimmt immer den der Standardatmosphäre, während die Raten ein Paket so warm wie die Luft um es herum annehmen; bei der Luft dieser Seite bleibt seine Energie dadurch auf 1 % erhalten); dass sich das Paket mit der Luft um es herum mischt; Eis, das beim Gefrieren noch einmal Wärme abgibt; Wasser, das als Wolke in der Luft bleibt, statt auszuregnen; Täler verschiedener Höhe; Wind, Sonne, Tag und Nacht."
+      },
+      "sweet": {
+        "trick": "Ein Paket Luft, das aufsteigt, muss sich ausdehnen und bezahlt die Arbeit mit seiner Wärme. Kühlt es dabei unter seinen Taupunkt, gibt das kondensierende Wasser Wärme zurück, und es kühlt langsamer ab. Sinkt es wieder, wird es auf dem ganzen Weg gleich schnell warm, und der Unterschied bleibt: so viel Wärme, wie das Wasser mitgebracht und als Regen zurückgelassen hat.",
+        "numbers": "Auf dem Weg von Zürich auf den Säntis kühlt das Paket bis zur Wolke um 9.8 K pro Kilometer ab, an der Wolkenuntergrenze nur noch um 5.6 K und am Gipfel um 6.4 K: im Mittel 7.0 K pro Kilometer, −3.8 °C am Gipfel. Hinunter wärmt es sich auf dem ganzen Weg um 9.8 K pro Kilometer und kommt mit 15.3 °C an."
+      },
+      "symbols": {
+        "Gd": "trockenadiabatischer Temperaturgradient: so schnell kühlt klare Luft beim Aufsteigen ab",
+        "T": "Temperatur des Luftpakets",
+        "z": "Höhe über Meer",
+        "g": "Fallbeschleunigung",
+        "cpd": "Wärmekapazität trockener Luft bei konstantem Druck",
+        "p": "Luftdruck",
+        "p0": "Luftdruck auf Meereshöhe, 101 325 Pa",
+        "L": "Temperaturgradient der Standardatmosphäre, 0.0065 K/m",
+        "T0": "Temperatur auf Meereshöhe, 288.15 K",
+        "M": "molare Masse der Luft",
+        "Rstar": "allgemeine Gaskonstante",
+        "es": "Sättigungsdampfdruck: so viel Dampfdruck hält die Luft höchstens",
+        "theta": "Temperatur in Grad Celsius",
+        "abc": "die Konstanten der Formel: 610.94 Pa, 17.625 und 243.04 °C",
+        "e": "Dampfdruck in der Luft",
+        "phi": "relative Luftfeuchte",
+        "r": "Mischungsverhältnis: Kilogramm Wasserdampf je Kilogramm trockene Luft",
+        "eps": "Verhältnis der Gaskonstanten trockener Luft und des Wasserdampfs, 0.622",
+        "zB": "Wolkenuntergrenze",
+        "z0": "Höhe des Tals",
+        "rs": "Mischungsverhältnis gesättigter Luft",
+        "Td": "Taupunkt im Tal",
+        "Gw": "feuchtadiabatischer Temperaturgradient: so schnell kühlt gesättigte Luft beim Aufsteigen ab",
+        "Lv": "Verdampfungswärme des Wassers, 2501 kJ/kg",
+        "Rsd": "Gaskonstante trockener Luft, 287 J/(kg·K)",
+        "Rsw": "Gaskonstante des Wasserdampfs, 461.5 J/(kg·K)",
+        "dT": "um so viel wärmer kommt die Luft im Tal an",
+        "dr": "ausgeregnetes Wasser je Kilogramm trockene Luft",
+        "zK": "Höhe des Gipfels"
+      }
+    },
+    "checks": {
+      "cases": {
+        "mountain": {
+          "dry": {
+            "title": "Klare Luft: 9.77 K pro Kilometer",
+            "setting": "20 °C und 30 % auf Meereshöhe, ein Berg von 1000 m: Gesättigt wäre die Luft erst auf 2237 m.",
+            "reads": "Wikipedia: Aus der Adiabate und dem hydrostatischen Gleichgewicht folgt der trockenadiabatische Temperaturgradient Γd = g/cp = 9.8 °C/km, für Luft unter 100 % Feuchte; g = 9.8067 m/s², cpd = 1003.5 J/(kg·K). Deutsche Wikipedia: trockenadiabatisch 1.0 °C pro 100 m, feuchtadiabatisch etwa 0.6 °C/100 m.",
+            "why": "Prüft den trockenen Weg: Von Hand gibt g/cpd 9.7725 K/km, die Seite 9.7724 K/km; der Unterschied ist nur Wikipedias auf fünf Stellen gerundetes g."
+          },
+          "moist": {
+            "title": "Gesättigt bei 20 °C: 4.25 K pro Kilometer",
+            "setting": "20 °C und 100 % auf Meereshöhe: Die Wolke beginnt am Boden.",
+            "reads": "Wikipedia: Die feuchtadiabatische Rate hängt stark von der Temperatur ab, typisch sind etwa 5 °C/km; ihre Formel ist Γw = g(1 + Hv r/(Rsd T))/(cpd + Hv² r/(Rsw T²)) mit r = εe/(p − e). Der Sättigungsdampfdruck nach August, Roche und Magnus: es = 6.1094 exp(17.625 T/(T + 243.04)) hPa, T in °C.",
+            "why": "Prüft die Rate in der Wolke: Von Hand gibt die Formel bei 20 °C und 1013.25 hPa mit r = 14.66 g/kg 4.2465 K/km, die Seite 4.2464 K/km; wieder unterscheidet nur das gerundete g."
+          },
+          "cloud_base": {
+            "title": "Wolkenuntergrenze 502 m über Zürich",
+            "setting": "Zürichs Jahresmittel, 9.8 °C und 76 %, auf 556 m, und der Säntis.",
+            "reads": "Wikipedia: Trockene Luft kühlt um etwa 9.8 K/km ab, ihr Taupunkt fällt um etwa 1.8 K/km; nach Espy liegt die Wolkenuntergrenze bei hLCL = 125 (T − Td) m, auf etwa 1 % genau. Der Taupunkt nach Magnus: γ = ln(RH/100) + bT/(c + T), Td = cγ/(b − γ), b = 17.625, c = 243.04 °C.",
+            "why": "Prüft die Wolkenuntergrenze: Der Taupunkt ist 5.770 °C, 4.030 K unter der Temperatur, nach Espy 503.8 m darüber; die Seite findet 501.7 m, 0.4 % tiefer. Erlaubt ist das eine Prozent der Quelle."
+          },
+          "foehn": {
+            "title": "Föhn: 5.455 K wärmer, die Wärme des Regens",
+            "setting": "Zürichs Jahresmittel über den Säntis: der Weg dieser Seite.",
+            "reads": "Deutsche Wikipedia: Die absinkende Luft erwärmt sich trockenadiabatisch mit 1 °C/100 m, schneller, als sie in der feuchtadiabatischen Phase abkühlte; es fehlt ihr das abgeregnete Wasser, die Kondensationsenthalpie aber behält sie. Wikipedia: Darum ist der Föhn in einer Höhe wärmer als dieselbe Höhe auf der Seite des Winds.",
+            "why": "Prüft den ganzen Weg an der Energie: Bleibt c_pd·T + g·z + L·r gleich, kommt die Luft 5.483 K wärmer ins Tal, die Wärme von 2.20 g Regen je Kilogramm; die Seite rechnet 5.455 K, 0.5 % weniger. Erlaubt sind 2 %: Die Formel der Rate nimmt die Steigung von Clausius und Clapeyron statt jener von Magnus und ein Paket so warm wie die Luft um es herum.",
+            "step": "Keine Quelle schreibt die Rechnung so. Trocken bleibt c_pd·T + g·z gleich, denn Γd = g/c_pd; in der Wolke gibt jedes Kilogramm Dampf, das kondensiert, L an die Luft ab. Also ist c_pd·T + g·z + L·r im Tal und am Gipfel gleich; am Gipfel ist die Luft gesättigt, r = r_s(T, p), was durch Halbieren ihre Temperatur gibt. Hinunter trocken: ΔT = L·Δr/c_pd."
+          },
+          "pressure": {
+            "title": "Säntis: 746.7 statt 750.9 hPa",
+            "setting": "Von Zürich-Fluntern (556 m) auf die Wetterstation Säntis, 2501 m.",
+            "reads": "Klimanormwerte der WMO 1991–2020: Säntis, 2501 m, mittlerer Luftdruck auf Stationshöhe 750.9 hPa; Zürich/Fluntern, mittlerer Luftdruck auf Meereshöhe 1017.7 hPa. Wikipedia: die barometrische Höhenformel der Standardatmosphäre, 101 325 Pa und 288.15 K auf Meereshöhe, −6.5 K/km.",
+            "why": "Prüft den Druck der Seite an einer Messung: Die Standardatmosphäre gibt auf 2501 m 746.7 hPa, 0.56 % weniger als gemessen. Erlaubt ist ein Hundertstel: Schon auf Meereshöhe ist die Luft bei Zürich im Mittel 0.44 % schwerer als die Norm."
+          },
+          "alps": {
+            "title": "Zürich–Säntis: 5.4 statt 6.5 K pro Kilometer",
+            "setting": "Von Zürich-Fluntern (556 m) auf die Wetterstation Säntis (2501 m), mit Zürichs Jahresmittel.",
+            "reads": "Klimanormwerte der WMO 1991–2020, Tagesmittel der Temperatur über das Jahr: Zürich/Fluntern 9.8 °C, Säntis −0.7 °C. Wikipedia: Die Standardatmosphäre der ICAO nimmt 6.50 °C/km bis 11 km. Rolland: In den Alpen über mindestens 30 Jahre 0.54 bis 0.58 °C pro 100 m.",
+            "why": "Prüft die Luft um den Berg an der wirklichen: Gemessen sind es 10.5 K auf 1945 m, 5.40 K pro Kilometer; die Standardatmosphäre gibt 12.64 K, 20 % mehr. Erlaubt ist ein Viertel: Die Norm liegt 12 bis 20 % über Rollands Alpen, Zürich–Säntis an ihrem unteren Ende."
+          }
+        }
+      },
+      "symbols": {
+        "mountain_Gd": "trockenadiabatischer Temperaturgradient",
+        "mountain_T": "Temperatur der Luft",
+        "mountain_z": "Höhe",
+        "mountain_cpd": "Wärmekapazität trockener Luft bei konstantem Druck",
+        "mountain_Gw": "feuchtadiabatischer Temperaturgradient",
+        "mountain_Hv": "Verdampfungswärme des Wassers",
+        "mountain_r": "Mischungsverhältnis gesättigter Luft",
+        "mountain_Rsd": "Gaskonstante trockener Luft",
+        "mountain_Rsw": "Gaskonstante des Wasserdampfs",
+        "mountain_eps": "Verhältnis der beiden Gaskonstanten, 0.622",
+        "mountain_es": "Sättigungsdampfdruck",
+        "mountain_p": "Luftdruck",
+        "mountain_theta": "Temperatur in Grad Celsius",
+        "mountain_h": "Höhe der Wolkenuntergrenze über dem Boden",
+        "mountain_Tg": "Temperatur am Boden",
+        "mountain_Td": "Taupunkt am Boden",
+        "mountain_RH": "relative Luftfeuchte",
+        "mountain_gamma": "Hilfsgrösse der Magnus-Formel",
+        "mountain_bc": "Konstanten der Magnus-Formel, 17.625 und 243.04 °C",
+        "mountain_T0": "Temperatur im Tal",
+        "mountain_z0": "Höhe des Tals",
+        "mountain_r0": "Mischungsverhältnis im Tal",
+        "mountain_TK": "Temperatur am Gipfel",
+        "mountain_zK": "Höhe des Gipfels",
+        "mountain_pK": "Luftdruck am Gipfel",
+        "mountain_rs": "Mischungsverhältnis gesättigter Luft am Gipfel",
+        "mountain_dT": "um so viel wärmer kommt die Luft im Tal an",
+        "mountain_P": "Luftdruck in der Höhe H",
+        "mountain_Pb": "Luftdruck auf Meereshöhe, 101 325 Pa",
+        "mountain_Tb": "Temperatur auf Meereshöhe, 288.15 K",
+        "mountain_Lb": "Temperaturgradient, −0.0065 K/m",
+        "mountain_H": "Höhe über Meer",
+        "mountain_g0": "Fallbeschleunigung, 9.80665 m/s²",
+        "mountain_M0": "molare Masse der Luft, 28.9644 kg/kmol",
+        "mountain_Rstar": "allgemeine Gaskonstante, 8314.32 J/(kmol·K)",
+        "mountain_dTm": "gemessener Temperaturunterschied zwischen Zürich und dem Säntis",
+        "mountain_Tz": "Jahresmittel in Zürich-Fluntern",
+        "mountain_Ts": "Jahresmittel auf dem Säntis",
+        "mountain_dTisa": "Temperaturunterschied der Standardatmosphäre",
+        "mountain_dh": "Höhenunterschied der Stationen, 1.945 km"
+      }
+    }
+  }
+}

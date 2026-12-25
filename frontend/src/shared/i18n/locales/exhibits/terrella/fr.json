@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "terrella": {
+      "at": {
+        "globe": "Une petite sphère de métal contenant un aimant se trouve dans une grande sphère de verre remplie de gaz raréfié.",
+        "stream": "Sur pression d'un bouton, une tension envoie des électrons vers la sphère, un vent solaire artificiel. Là où ils rencontrent le gaz près de la sphère, il s'illumine : autour des pôles, une aurore polaire en miniature.",
+        "magnet": "Si l'on change le champ magnétique au pôle nord, la lueur se déplace avec lui."
+      },
+      "play": {
+        "title": "Des électrons sur la terrella",
+        "hint": "Les électrons arrivent par la gauche. Rendez l'aimant plus fort ou plus faible, les électrons plus rapides ou plus lents, et inclinez l'aimant : où frappent-ils maintenant ?",
+        "side_view": "La sphère de côté avec les lignes de champ de l'aimant, l'anneau interdit de Störmer et les électrons qui arrivent ; {{struck}} impacts",
+        "pole_view": "Les impacts vus d'au-dessus du pôle nord et d'en dessous du pôle sud",
+        "caption": "À gauche, de côté : les électrons venant de la gauche, les lignes de champ en couleur, l'anneau interdit de Störmer en tirets. À droite, les impacts vus d'au-dessus du pôle nord et d'en dessous du pôle sud, avec les cercles de 30° et 60° de latitude et la latitude de Störmer en tirets. Les électrons volent bien plus lentement qu'en réalité.",
+        "north": "Pôle nord",
+        "south": "Pôle sud",
+        "restart": "Recommencer",
+        "field": "Champ magnétique à l'équateur de la sphère",
+        "field_hint": "La page commence à 34 mT. Un aimant plus fort repousse les impacts vers les pôles.",
+        "energy": "Énergie des électrons",
+        "energy_hint": "La page commence à 1 keV, environ 19 000 km par seconde. Les électrons plus lents sont davantage déviés.",
+        "tilt": "Inclinaison de l'aimant",
+        "tilt_hint": "Positive, le pôle nord penche vers les électrons ; négative, il s'en écarte.",
+        "status": {
+          "flying": "{{sent}} électrons en route, encore aucun impact.",
+          "struck": "{{struck}} électrons sur {{sent}} ont touché la sphère, aucun plus près de l'équateur que {{lowest}}° de latitude. La limite de Störmer est à {{limit}}°.",
+          "open": "{{struck}} électrons sur {{sent}} ont touché la sphère, le plus bas à {{lowest}}° de latitude. L'aimant est si faible que Störmer ne ferme aucune latitude."
+        },
+        "gyro": "Rayon de giration à l'équateur",
+        "stormer": "Longueur de Störmer",
+        "limit": "Limite de Störmer",
+        "lowest": "Impact le plus bas",
+        "sent": "Électrons",
+        "struck": "Impacts"
+      },
+      "chart": {
+        "label": "Les {{count}} impacts selon leur latitude magnétique",
+        "axis": "Latitude magnétique : le sud à gauche, le nord à droite",
+        "caption": "Combien d'électrons frappent à quelle latitude magnétique, par bandes de 3° ; en tirets, la limite de Störmer au nord et au sud."
+      },
+      "model": {
+        "intro": "Un champ magnétique pousse un électron de côté, jamais vers l'avant ni vers l'arrière : il change sa direction, pas sa vitesse. La page suit chaque électron le long de sa trajectoire.",
+        "path": "La direction de vol tourne le long du chemin d'autant plus que le champ en travers de la trajectoire est fort et la quantité de mouvement petite. À 1 keV, γ = 1,002 : presque sans relativité encore.",
+        "dipole_intro": "Hors de la sphère, l'aimant à l'intérieur agit comme un dipôle en son centre.",
+        "dipole": "Le champ d'un dipôle. À l'équateur de la sphère son intensité est B₀, à ses pôles le double. La page donne l'aimant par B₀ : 34 mT font un moment de 42,5 A·m².",
+        "gyro_intro": "Dans un champ uniforme, un électron parcourrait un cercle.",
+        "gyro": "Le rayon de giration, le rayon de ce cercle. À 1 keV et 34 mT, il vaut 3,1 mm à l'équateur de la sphère et la moitié à ses pôles.",
+        "stormer_intro": "Carl Størmer a calculé où peuvent arriver, dans le champ d'un dipôle, des particules chargées venues de très loin. La longueur qui en décide porte aujourd'hui son nom.",
+        "stormer": "La longueur de Störmer, et la limite de Störmer : un électron venu de très loin ne s'approche jamais du centre à moins de r à la latitude magnétique λ. La région interdite est un anneau autour de l'équateur. Sur la page, C_st = 20 cm, quatre fois le rayon de la sphère ; l'anneau s'étend à 8,3 cm à l'équateur et touche la sphère à 42,3° de latitude.",
+        "rings": "C'est pourquoi les électrons ne touchent la sphère qu'au nord et au sud de la latitude de Störmer. Des 3000 premiers électrons de la page, 40 la touchent, 19 au nord et 21 au sud, tous entre 43,6° et 64,5° de latitude ; les autres poursuivent leur vol. Comme ils viennent tous du même côté, ils tombent par taches dans ces bandes.",
+        "tilt": "Inclinez l'aimant de 30° vers les électrons, et 7 sur 3000 frappent, tous au nord entre 68° et 71° ; inclinez-le dans l'autre sens, et 9 frappent, tous au sud. Un aimant faible avec des électrons rapides (5 mT, 5 keV) ne ferme rien : alors 402 sur 3000 frappent, jusqu'à l'équateur."
+      },
+      "computed": {
+        "system": "La page calcule en rayons de la sphère et le champ en unités de B₀. Une trajectoire ne dépend alors que d'un nombre, κ = a/r_g0, le rayon de la sphère en rayons de giration à l'équateur (15,9 à 1 keV et 34 mT), et de l'inclinaison de l'aimant.",
+        "boris": "Un pas selon Boris, comme dans les codes particulaires de la physique des plasmas : la direction est tournée, puis l'électron avance de h. Sans champ électrique, le pas est une pure rotation ; la vitesse reste la même jusqu'aux derniers chiffres.",
+        "step": "Le pas h est le plus court de deux : la direction tourne d'au plus 0,1 rad par pas, et h vaut au plus 2 % de la distance au centre. La rotation utilise la moyenne h̄ du pas précédent et de celui-ci. Avec la longueur de ce pas seule, la grandeur conservée de Störmer dérivait jusqu'à ce que des électrons frappent là où Störmer l'interdit.",
+        "integral": "La grandeur conservée de Störmer : le moment cinétique autour de l'axe de l'aimant, part du champ comprise. Les pas la tiennent à un demi pour cent à chaque impact.",
+        "stream": "Les électrons partent à 16 rayons de la sphère à gauche du centre, tous avec la même énergie, leur direction à 5,7° au plus de celle du flux, depuis une fenêtre en travers du flux qui grandit avec la longueur de Störmer. Les électrons venus de plus loin n'atteignent pas la sphère ; la page ne les envoie pas. Chaque électron tire ses nombres aléatoires d'une graine qui lui est propre, ainsi le n-ième électron vole toujours de la même façon.",
+        "left_out": "Laissé de côté : le gaz, sa lueur et la décharge qui donne aux électrons leur énergie (ici ils la reçoivent simplement, au lieu d'être accélérés par un champ) ; le champ électrique et la charge d'espace des électrons et des ions ; les collisions, qui les dévient dans la vraie sphère de verre ; que l'aimant d'une vraie sphère n'est pas un point. Supposé, faute de construction publiée : une sphère de 10 cm de diamètre, 34 mT à son équateur, des électrons de 1 keV."
+      },
+      "sweet": {
+        "trick": "L'astuce : le champ entoure l'équateur de la sphère d'un anneau où aucun électron venu de l'extérieur ne peut entrer. Ce n'est que près des pôles, où les lignes de champ plongent dans la sphère, qu'ils passent.",
+        "numbers": "Plus l'aimant est fort et les électrons lents, plus la longueur de Störmer est grande et plus la limite est proche des pôles : 50,8° à 60 mT, 58,3° avec des électrons de 0,25 keV ; à 17 mT et 1 keV seulement 24,9°.",
+        "energy": "{{kev}} keV",
+        "latitude": "Limite de Störmer",
+        "field": "Champ magnétique à l'équateur",
+        "yours": "Votre aimant",
+        "caption": "La limite de Störmer selon la force de l'aimant, pour des électrons de 0,25, 1 et 5 keV ; à la verticale, votre réglage."
+      },
+      "symbols": {
+        "v_hat": "direction de vol de l'électron, un vecteur unitaire",
+        "s": "chemin le long de la trajectoire",
+        "q": "charge de l'électron, −e",
+        "p": "quantité de mouvement de l'électron",
+        "B": "champ magnétique",
+        "gamma": "facteur de Lorentz",
+        "m": "masse de l'électron",
+        "v": "vitesse",
+        "c": "vitesse de la lumière",
+        "EK": "énergie cinétique",
+        "mu0": "constante magnétique",
+        "r": "position, depuis le centre de la sphère",
+        "M": "moment magnétique de l'aimant",
+        "B0": "champ à l'équateur de la sphère",
+        "a": "rayon de la sphère",
+        "rg": "rayon de giration",
+        "B_abs": "intensité du champ en travers de la trajectoire",
+        "Cst": "longueur de Störmer",
+        "rg0": "rayon de giration dans le champ B₀",
+        "r_abs": "distance au centre",
+        "lambda": "latitude magnétique",
+        "u": "direction de vol avant et après la rotation",
+        "x": "position, en rayons de la sphère",
+        "b": "champ en x, en unités de B₀",
+        "kappa": "rayon de la sphère en rayons de giration à l'équateur, a/r_g0",
+        "h": "longueur du pas",
+        "h_bar": "moyenne du pas précédent et de celui-ci",
+        "p_phi": "moment cinétique autour de l'axe de l'aimant, part du champ comprise",
+        "rho": "distance à l'axe de l'aimant",
+        "v_phi": "part de la direction de vol autour de l'axe"
+      }
+    },
+    "checks": {
+      "cases": {
+        "terrella": {
+          "gyroradius": {
+            "title": "Le rayon de giration à l'équateur : 3,138 mm",
+            "setting": "La page au départ : 34 mT à l'équateur de la sphère, des électrons de 1 keV.",
+            "reads": "Pour des particules relativistes, r_c = p⊥/(|q|·B) = γ·m·v⊥/(|q|·B), γ le facteur de Lorentz ; cela vaut aussi pour les lentes. L'énergie cinétique est l'énergie totale γ·m·c² moins l'énergie au repos m·c². La masse de l'électron : 9,1093837139 · 10⁻³¹ kg.",
+            "why": "Vérifie le rayon de giration que montre la page et dont elle tire κ. À la main : γ = 1 + 1 keV/(m·c²) = 1,00196, v = c·√(1 − 1/γ²) = 18,728 Mm/s, r = γ·m·v/(e·B) = 3,138 mm."
+          },
+          "dipole": {
+            "title": "Le champ sur la sphère à 50° de latitude : 56,49 mT",
+            "setting": "L'aimant incliné de 30° vers les électrons ; le champ sur la sphère à 50° de latitude magnétique.",
+            "reads": "Le champ d'un dipôle est B = μ₀/(4π)·[3r(m·r)/r⁵ − m/r³] ; avec le moment le long de l'axe z, plus simplement H = |m|/(4π·r³)·(2·cos θ·r̂ + sin θ·θ̂).",
+            "why": "Vérifie le champ qu'utilise chaque pas de chaque trajectoire, en un lieu hors de tous les axes. À la main : à l'équateur B₀ = μ₀M/(4πa³) = 34 mT, à θ = 40° du pôle B = B₀·√(4·cos²40° + sin²40°) = 34 mT · 1,6614 = 56,49 mT."
+          },
+          "stormer": {
+            "title": "La longueur de Störmer : 19,96 cm",
+            "setting": "La page au départ.",
+            "reads": "Le facteur C_st = √(M·q·μ₀/(4π·γ·m·v)) a la dimension d'une longueur et s'appelle la longueur de Störmer ; il fixe jusqu'où s'étend la région interdite.",
+            "why": "Vérifie la longueur de Störmer de la page. À la main : M = 4π·a³·B₀/μ₀ = 42,5 A·m², γ·m·v = 1,7093 · 10⁻²³ kg·m/s, C_st = √(42,5 · 1,602 · 10⁻¹⁹ · 10⁻⁷/(1,7093 · 10⁻²³)) m = 19,96 cm, quatre fois le rayon de la sphère."
+          },
+          "ring": {
+            "title": "L'impact le plus bas : 43,59° contre 42,28° chez Störmer",
+            "setting": "La page au départ ; ses 3000 premiers électrons.",
+            "reads": "Une particule venant de très loin ne peut jamais entrer dans une région interdite intérieure dont le bord est r = C_st·cos²λ/(1 + √(1 + cos³λ)), λ la latitude magnétique et r la distance au centre du dipôle.",
+            "why": "Vérifie les trajectoires avec la théorie de Störmer : aucun impact n'est plus près de l'équateur que la latitude de Störmer, et le plus bas des 40 impacts des 3000 premiers électrons est 1,3° au-dessus (3,1 %). 5 % sont permis, vers le haut seulement.",
+            "step": "Le bord touche la sphère là où r = a : C_st·cos²λ/(1 + √(1 + cos³λ)) = a, avec C_st = 19,96 cm et a = 5 cm résolu par dichotomie, λ = 42,28°. Que l'impact le plus bas approche cette latitude par le haut, la source ne l'écrit pas ; elle donne le bord."
+          },
+          "speed": {
+            "title": "La vitesse à la fin du plus long vol : 18,728 Mm/s",
+            "setting": "La page au départ ; le plus long vol de ses 3000 premiers électrons, 3161 pas.",
+            "reads": "Dans un champ magnétique statique sans champ électrique, la force de Lorentz est toujours perpendiculaire à la trajectoire, donc la vitesse de la particule est constante. Le pas de Boris : u′ = u + (u + u × h) × s, h = q′·B, s = 2h/(1 + h²), q′ = Δt·q/(2m).",
+            "why": "Vérifie que les pas de la page ne changent pas la vitesse : après 3161 pas, elle diffère de 4 · 10⁻¹⁴, l'arrondi des derniers chiffres. À la main : v = c·√(1 − 1/γ²) = 18,728 Mm/s.",
+            "step": "Sans champ électrique, le pas calcule (v_{k+1/2} − v_{k−1/2})/Δt = q/m·(v_{k+1/2} + v_{k−1/2})/2 × B : le changement est perpendiculaire à la somme des deux vitesses, donc |v_{k+1/2}|² − |v_{k−1/2}|² = (v_{k+1/2} − v_{k−1/2})·(v_{k+1/2} + v_{k−1/2}) = 0. La source ne l'écrit pas ; elle donne le pas."
+          }
+        }
+      },
+      "symbols": {
+        "terrella_rc": "rayon de giration",
+        "terrella_gamma": "facteur de Lorentz",
+        "terrella_m": "masse de l'électron",
+        "terrella_v": "vitesse de l'électron",
+        "terrella_q": "charge de l'électron",
+        "terrella_B": "champ magnétique",
+        "terrella_EK": "énergie cinétique",
+        "terrella_c": "vitesse de la lumière",
+        "terrella_mu0": "constante magnétique",
+        "terrella_M": "moment magnétique de l'aimant",
+        "terrella_a": "rayon de la sphère",
+        "terrella_theta": "angle depuis le pôle de l'aimant",
+        "terrella_B0": "champ à l'équateur de la sphère",
+        "terrella_Cst": "longueur de Störmer",
+        "terrella_lambda": "latitude magnétique",
+        "terrella_vk": "vitesse avant et après un pas",
+        "terrella_dt": "pas de temps"
+      }
+    }
+  }
+}

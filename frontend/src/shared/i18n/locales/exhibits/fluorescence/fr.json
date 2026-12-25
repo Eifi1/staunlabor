@@ -1,0 +1,199 @@
+{
+  "experiments": {
+    "fluorescence": {
+      "at": {
+        "room": "Dans une pièce sombre pend une chemise blanche ; à côté se trouvent un verre de tonic et un billet imprimé. Au-dessus est accrochée une lampe à lumière noire : sa lumière est ultraviolette et aucun œil ne la voit. Pourtant la chemise, la boisson et l’impression luisent.",
+        "play": "Changez la couleur de la lampe et observez ce qui s’allume et ce qui reste sombre. Chaque chose a sa propre couleur, quelle que soit la lampe qui la fait luire.",
+        "dyes": "La chemise contient un azurant optique, le tonic de la quinine. Le billet est inventé ; il est imprimé avec deux colorants que l’on peut trouver dans des surligneurs jaunes et roses."
+      },
+      "view_scene": "Une pièce sombre avec une lampe et, dessous, une chemise, un verre de tonic et un billet à l’impression jaune et rose",
+      "view_spectrum": "Deux courbes selon la longueur d’onde : la lumière que le colorant absorbe et celle qu’il émet, avec la lampe",
+      "view_levels": "L’énergie d’un quantum de la lampe en flèche vers le haut, les marches de la chaleur et la lumière émise en flèche vers le bas",
+      "view_shirt": "Combien de lumière la chemise renvoie de jour selon la longueur d’onde, sans azurant, avec un peu et avec davantage",
+      "scene": {
+        "lamp": "Lampe : {{nm}} nm",
+        "unseen": "ultraviolet, invisible",
+        "shirt": "Chemise",
+        "tonic": "Tonic",
+        "yellow": "Jaune",
+        "pink": "Rose"
+      },
+      "chart": {
+        "lamp": "Lampe",
+        "axis": "Longueur d’onde en nm",
+        "takes": "absorbe cette lumière",
+        "sends": "émet cette lumière",
+        "caption": "Deux mesures du même colorant, chacune ramenée à la même hauteur. Si la lampe tombe dans la surface grise, il luit. Sa propre couleur se trouve à droite, plus vers le rouge. Le gris de la bande du bas est l’ultraviolet."
+      },
+      "levels": {
+        "axis": "Énergie en eV",
+        "lamp": "lampe",
+        "own": "lumière propre",
+        "warmth": "chaleur {{ev}}",
+        "passes": "à peine absorbé",
+        "caption": "Le chemin d’un quantum : il monte avec l’énergie de la lampe, redescend un peu par petites marches, qui deviennent de la chaleur, et ressort en lumière avec le reste. Les marches ne sont qu’esquissées ; une partie d’entre elles se trouve en réalité tout en bas."
+      },
+      "play": {
+        "title": "Une lampe, quatre colorants",
+        "hint": "Choisissez une chose et une lampe, déplacez le curseur ou laissez la lampe parcourir toutes les couleurs. La lumière verte peut-elle faire luire la chemise ?",
+        "thing": "On observe",
+        "things": {
+          "shirt": "Chemise",
+          "tonic": "Tonic",
+          "yellow": "Jaune du billet",
+          "pink": "Rose du billet"
+        },
+        "lamp": "Lampe",
+        "lamps": {
+          "nm365": "Lumière noire",
+          "nm450": "Bleue",
+          "nm532": "Verte",
+          "nm630": "Rouge"
+        },
+        "wavelength": "Longueur d’onde de la lampe",
+        "wavelength_hint": "Au-dessous de 380 nm environ, l’œil ne voit presque plus rien. Les repères sont les quatre lampes ci-dessus.",
+        "caption": "Dessiné comme à travers un filtre qui retient la lumière de la lampe : seul ce qui luit de soi-même est clair. L’éclat suit le calcul ; à l’écran, les couleurs ne sont qu’approchées. Ce que vous avez choisi est souligné.",
+        "taken": "Absorbé de la lumière de la lampe",
+        "back": "Sur 100 quanta, il en revient",
+        "lamp_quantum": "Un quantum de la lampe",
+        "own_quantum": "Un quantum de la lumière propre, en moyenne",
+        "peak": "Sa lueur est la plus forte à",
+        "heat": "De l’énergie absorbée devient chaleur",
+        "dark_note": "ne luit pas ici",
+        "colours": {
+          "shirt": "bleue",
+          "tonic": "bleue",
+          "yellow": "jaune-vert",
+          "pink": "jaune"
+        },
+        "status": {
+          "dark": "{{name}} : la lumière de {{nm}} nm est à peine absorbée, à {{taken}} % seulement. Rien ne luit.",
+          "glows": "{{name}} : sur 100 quanta de la lampe, {{back}} reviennent en lumière {{colour}}.",
+          "poorer": "Chacun a en moyenne {{loss}} eV d’énergie de moins qu’un quantum de la lampe ; le reste réchauffe le colorant.",
+          "even": "Ils ont en moyenne presque autant d’énergie que ceux de la lampe.",
+          "bluer": "Sur 100 quanta émis, {{share}} sont plus bleus que la lampe : la chaleur du colorant a fourni ce qui leur manquait."
+        }
+      },
+      "model": {
+        "intro": "La lumière arrive par portions séparées, les quanta. L’énergie d’une portion ne dépend que de la couleur. On compte de si petites énergies en électronvolts (eV) : ce que gagne un électron en traversant un volt.",
+        "quantum": "Plus la longueur d’onde est courte, plus un quantum a d’énergie. Un quantum bleu en a plus qu’un rouge, un ultraviolet encore plus.",
+        "way": "Quand une molécule du colorant absorbe un quantum, son énergie élève un électron. La molécule se met à trembler et cède aussitôt ce tremblement à son entourage sous forme de chaleur. Alors seulement l’électron retombe, et ce qui reste sort comme un nouveau quantum de lumière. C’est la fluorescence, et l’écart entre les deux couleurs s’appelle le déplacement de Stokes.",
+        "loss": "À gauche, ce qu’un quantum perd en moyenne. À droite, la part de l’énergie absorbée qui reste en chaleur : on y compte aussi les quanta absorbés pour lesquels aucun ne revient.",
+        "numbers": "Le tonic sous la lumière noire de 365 nm : un quantum de la lampe a 3,40 eV, un quantum de la lueur bleue 2,66 eV en moyenne. L’écart est de 0,73 eV. Comme en outre 55 quanta absorbés sur 100 seulement reviennent, 57 % de l’énergie devient de la chaleur.",
+        "taken": "La part de lumière absorbée suit la loi de Beer et Lambert. Pour chaque quantum absorbé, il en revient un au plus : 0,546 pour le tonic, 0,97 pour le jaune.",
+        "same": "Le plus souvent, la lumière ne part que lorsque la molécule est arrivée sur la marche excitée la plus basse. Peu importe alors comment elle y est arrivée : la lampe décide si une chose luit et avec quelle force, mais pas de quelle couleur. C’est la règle de Michael Kasha, de 1950. Elle a des exceptions, l’azulène par exemple.",
+        "bluer": "La lumière n’est plus rouge qu’en moyenne. Une molécule qui tremblait déjà peut ajouter cette chaleur. On le remarque quand la lampe touche le bord de ce qu’un colorant absorbe : sous 575 nm, le rose du billet émet dans ce modèle 53 quanta sur 100 plus bleus que la lampe, et en moyenne les deux sont presque égaux. Des pigments particuliers transforment même l’infrarouge invisible en lumière visible ; ils ne sont pas calculés ici.",
+        "lasts": "Quand la lampe s’éteint, la lueur cesse aussitôt. Les colorants usuels mettent de 0,5 à 20 milliardièmes de seconde ; pendant ce temps, la lumière parcourt de 15 cm à 6 m. Les étoiles lumineuses au plafond d’une chambre, elles, luisent encore des minutes ou des heures : l’énergie y reste piégée dans les défauts d’un cristal. Cela s’appelle la phosphorescence.",
+        "banknote": "Les vrais billets de banque utilisent à la fois ce qui brille et ce qui reste sombre. Leur papier ne contient pas d’azurant et reste sombre sous la lumière noire, tandis que le papier ordinaire s’allume souvent en bleu. Dans beaucoup de pays, ils portent des signes imprimés qui n’apparaissent que sous la lumière noire.",
+        "history": "En 1852, George Gabriel Stokes a décrit comment le spath fluor et beaucoup d’autres substances changent la lumière invisible en lumière visible. D’après le spath fluor, fluor-spar en anglais, il a nommé cela fluorescence.",
+        "photoeffect": "Que la couleur compte, et non l’intensité de la lumière, cette page le montre aussi :",
+        "quantumdot": "Ici, ce n’est pas la substance qui décide de la couleur de la lueur, mais la taille de ses grains :",
+        "glowstick": "Et ici, l’énergie ne vient pas d’une lampe, mais de la chimie :"
+      },
+      "computed": {
+        "spectra": "Ce que chaque colorant absorbe et émet est mesuré, non calculé : les spectres viennent de la collection PhotochemCAD, ont été relevés en 1995 et sont ici moyennés sur 5 nm. La chemise représente la coumarine 1, employée comme azurant pour les textiles et les lessives, le tonic le sulfate de quinine dans de l’acide sulfurique dilué, le jaune la fluorescéine et le rose la rhodamine B, toutes deux dans l’alcool.",
+        "mean": "L’énergie moyenne d’un quantum émis : la moyenne sur toutes les couleurs de la lueur, chacune comptée aussi souvent qu’elle apparaît.",
+        "day": "Pour la chemise de jour, la page prend la lumière normalisée D65 de la Commission internationale de l’éclairage (CIE), de 300 à 700 nm.",
+        "shirt": "À gauche, la lumière que le tissu renvoie, pour autant que l’azurant ne l’absorbe pas. À droite, sa propre lueur : tous les quanta absorbés ensemble, répartis selon les couleurs de la lueur et comparés à la lumière du jour qui arrive là.",
+        "assumed": "Deux valeurs sont choisies. Dans la pièce sombre, chaque chose contient tant de colorant qu’à sa meilleure couleur seul un millième de la lumière passe. Et « luit » veut dire qu’au moins 5 % de la lumière de la lampe est absorbée.",
+        "left_out": "On ne calcule pas qu’un colorant réabsorbe une part de sa propre lumière et luit ainsi encore un peu plus rouge, qu’il luit un peu autrement dans le tissu, dans l’encre ou dans la boisson que dans ces solutions, ni qu’il pâlit avec le temps. Dans la chemise, en outre, aucune lueur ne se perd dans le tissu : la valeur est plutôt trop haute."
+      },
+      "sweet": {
+        "trick": "Certaines choses luisent sous la lumière noire parce qu’un colorant qu’elles contiennent absorbe la lumière invisible et rend une partie de l’énergie en lumière visible. Une autre partie reste en chaleur, et la nouvelle lumière est donc en moyenne plus rouge : l’ultraviolet devient bleu, le bleu devient vert, le vert devient jaune. Avec ces colorants, l’inverse ne marche pas : la lumière verte ne fait luire ni la chemise ni le tonic.",
+        "shirt": "Il y a aussi de l’ultraviolet dans la lumière du jour. Dans le modèle, une chemise blanche sans azurant renvoie 89 % de la lumière, à chaque couleur. Si l’azurant absorbe la moitié de la lumière à sa meilleure couleur, il revient déjà 101 % dans le bleu à 435 nm, et avec neuf dixièmes 115 % : plus de bleu qu’il n’en tombe là sur la chemise.",
+        "caption": "Combien de quanta quittent la chemise, rapportés à ceux qui tombent sur elle à la même longueur d’onde, dans ce modèle. « Un peu » absorbe à la meilleure couleur la moitié de la lumière, « plus » neuf dixièmes. À gauche manque le violet que l’azurant absorbe.",
+        "real": "Une étude de 2026 a mesuré elle aussi plus de 100 % entre 400 et 450 nm environ, sur du coton blanchi avec deux autres azurants. Le bleu ajouté compense la teinte jaunâtre qu’a sinon le tissu lavé.",
+        "limits": "Ce n’est pas de la lumière née de rien. Si l’on compte l’ultraviolet, il quitte la chemise moins de quanta qu’il n’en tombe sur elle. Et elle ne dépasse le blanc que dans le bleu : la clarté que l’œil perçoit sur toutes les couleurs ne passe dans le modèle que de 89 à 91 %."
+      },
+      "symbols": {
+        "E": "énergie d’un quantum de lumière",
+        "h": "constante de Planck, 6,626·10⁻³⁴ J·s",
+        "c": "vitesse de la lumière, 299 792 458 m/s",
+        "lambda": "longueur d’onde de la lumière",
+        "dE": "énergie qu’un quantum perd en moyenne",
+        "EL": "énergie d’un quantum de la lampe",
+        "Ebar": "énergie moyenne d’un quantum émis",
+        "W": "part de l’énergie absorbée qui devient chaleur",
+        "Phi": "rendement quantique : quanta émis par quantum absorbé",
+        "S": "part de la lumière qui est absorbée",
+        "A": "absorbance : force avec laquelle le colorant absorbe cette couleur",
+        "n": "quanta émis par quantum de la lampe",
+        "ek": "fréquence de la couleur numéro k dans la lumière propre",
+        "lambdak": "longueur d’onde de la couleur numéro k",
+        "Fk": "lumière de couleur k quittant la chemise, rapportée à celle qui tombe",
+        "R": "part que renvoie le tissu blanc, 0,888",
+        "Sk": "part que l’azurant absorbe à la couleur k",
+        "Nk": "quanta de la lumière du jour à la couleur k"
+      },
+      "shirt": {
+        "up": "Lumière qui revient en %",
+        "along": "Longueur d’onde en nm",
+        "falls": "autant qu’il en tombe",
+        "none": "sans : {{peak}} %",
+        "some": "un peu : {{peak}} %",
+        "more": "plus : {{peak}} %"
+      }
+    },
+    "checks": {
+      "cases": {
+        "fluorescence": {
+          "black_light": {
+            "title": "Un quantum de lumière noire : 3,397 eV",
+            "setting": "Le tonic sous 365 nm.",
+            "reads": "Wikipédia : le maximum couramment cité pour les lampes à lumière noire est 365 nm.",
+            "why": "Vérifie l’énergie dont part la page. Exact aux arrondis près.",
+            "step": "6,62607·10⁻³⁴ J·s · 299 792 458 m/s / 365·10⁻⁹ m = 5,442·10⁻¹⁹ J, divisé par 1,602177·10⁻¹⁹ J par eV."
+          },
+          "tonic_blue": {
+            "title": "Le tonic luit en bleu, vers 460 nm",
+            "setting": "Le tonic sous 350 nm.",
+            "reads": "Wikipédia : la quinine absorbe le plus vers 350 nm et luit le plus vers 460 nm.",
+            "why": "Vérifie la couleur avec une autre source que le spectre de la page. Celui-ci culmine à 450 nm, 2 % plus bas ; 3 % sont admis, car « vers 460 » est arrondi."
+          },
+          "shirt_blue": {
+            "title": "Les azurants luisent entre 420 et 470 nm",
+            "setting": "La chemise sous 355 nm.",
+            "reads": "Wikipédia : les azurants optiques absorbent d’ordinaire la lumière de 340 à 370 nm et émettent typiquement celle de 420 à 470 nm.",
+            "why": "Vérifie si le colorant de la chemise est un azurant typique. On compare avec le milieu de l’intervalle, 445 nm ; la moitié de sa largeur est admise."
+          },
+          "pink_quantum": {
+            "title": "Le quantum moyen du rose : 2,136 eV",
+            "setting": "Le rose du billet sous 532 nm.",
+            "reads": "PhotochemCAD : la lueur de la rhodamine B dans l’alcool, 561 relevés de 520 à 800 nm.",
+            "why": "Vérifie si la moyenne sur 5 nm fausse quelque chose. La page obtient 2,139 eV ; 0,5 % est admis, car elle laisse de côté le rouge extrême.",
+            "step": "Chacun des 561 relevés fois h·c/λ à sa longueur d’onde, le tout additionné et divisé par la somme des relevés : 2,1357 eV."
+          },
+          "yellow_best": {
+            "title": "Le jaune à sa meilleure couleur : 97 sur 100",
+            "setting": "Le jaune du billet sous 500 nm.",
+            "reads": "PhotochemCAD : la fluorescéine absorbe le plus à 500 nm, et il revient 0,97 quantum par quantum absorbé. Wikipédia : l’absorbance est le logarithme négatif de la part qui n’est pas absorbée.",
+            "why": "Vérifie comment la page relie absorption et lueur. Exact aux arrondis près.",
+            "step": "À la meilleure couleur, la page prend une absorbance de 3 : 1 − 10⁻³ = 0,999, fois 0,97 donne 0,969."
+          },
+          "cotton": {
+            "title": "Plus de bleu qu’il n’en tombe : 400 à 450 nm",
+            "setting": "La chemise ; on vérifie la courbe avec plus d’azurant de la partie « Le tour ».",
+            "reads": "Une étude parue en 2026 dans Scientific Reports : du coton avec deux azurants a renvoyé plus de 100 % entre 400 et 450 nm environ.",
+            "why": "Vérifie où la chemise renvoie le plus : à 435 nm sur la page. On compare avec le milieu de l’intervalle mesuré, 425 nm ; la moitié de sa largeur est admise."
+          }
+        }
+      },
+      "symbols": {
+        "fluorescence_E": "énergie d’un quantum de lumière",
+        "fluorescence_h": "constante de Planck, 6,626·10⁻³⁴ J·s",
+        "fluorescence_c": "vitesse de la lumière, 299 792 458 m/s",
+        "fluorescence_lambda": "longueur d’onde de la lumière",
+        "fluorescence_top": "longueur d’onde où la lueur est la plus forte",
+        "fluorescence_e": "nombre de quanta émis à la longueur d’onde λ",
+        "fluorescence_Ebar": "énergie moyenne d’un quantum émis",
+        "fluorescence_Nk": "relevé numéro k : quanta comptés",
+        "fluorescence_lambdak": "longueur d’onde du relevé numéro k",
+        "fluorescence_n": "quanta émis par quantum de la lampe",
+        "fluorescence_Phi": "rendement quantique : quanta émis par quantum absorbé",
+        "fluorescence_A": "absorbance : force avec laquelle le colorant absorbe cette couleur",
+        "fluorescence_topF": "longueur d’onde où la chemise renvoie le plus",
+        "fluorescence_F": "lumière quittant la chemise, rapportée à celle qui tombe"
+      }
+    }
+  }
+}

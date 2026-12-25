@@ -10,6 +10,7 @@ import { BuildPending } from "./build-pending";
 import { CepheidComputed, CepheidModel, CepheidTrick } from "./cepheid-sections";
 import { LawChart, ROUNDS, SceneView, wayText, WayScale } from "./cepheid-views";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/cepheid";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RunPauseButton } from "./play-controls";
@@ -91,6 +92,7 @@ export function CepheidPage() {
   return (
     <ExhibitFrame
       exhibit="cepheid"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.cepheid.at.star")}</p>

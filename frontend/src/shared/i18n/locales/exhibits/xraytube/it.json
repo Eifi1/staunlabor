@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "xraytube": {
+      "at": {
+        "tube": "Un tubo senza aria. A sinistra un filo incandescente libera elettroni. Una tensione di molte migliaia di volt li attira verso destra, finché urtano un pezzo di metallo, l’anodo.",
+        "picture": "Dove arrivano, il metallo si scalda. Una piccola parte dell’energia se ne va come raggi X. Verso il basso incontrano una lastra di alluminio, poi una parte del corpo con un osso e infine una pellicola.",
+        "you": "Lei regola la tensione e sceglie il metallo. Guardi quali raggi nascono e come l’osso si distingue dalla carne."
+      },
+      "view_scene": "Un tubo a raggi X di lato: gli elettroni volano dal filo incandescente all’anodo inclinato, i raggi attraversano il filtro e il corpo fino alla pellicola. Accanto, l’immagine vista dall’alto",
+      "view_chart": "Spettro: energia dei raggi secondo l’energia del singolo raggio, come nascono nel metallo e dietro il filtro",
+      "view_trick": "Spettri del tungsteno a 60, 100 e 140 kV. La fine si sposta con la tensione, le righe restano al loro posto e mancano a 60 kV",
+      "view": {
+        "wire": "Filo incandescente",
+        "anode": "Anodo: {{metal}}",
+        "heat": "Calore: {{heat}} J su 1000 J",
+        "rays": "Raggi: {{rays}} J",
+        "filter": "{{mm}} mm di alluminio",
+        "limb": "Corpo: {{cm}} cm",
+        "film": "Pellicola",
+        "picture": "L’immagine",
+        "contrast": "Osso: {{share}} % in meno"
+      },
+      "chart": {
+        "caption": "Contorno: ciò che nasce nel metallo. Pieno: ciò che il filtro lascia passare. Ogni gradino è largo 1 keV, la sua altezza è l’energia che contiene. I picchi che toccano il bordo in alto sono tagliati.",
+        "end": "Fine a {{kev}} keV",
+        "line": "Riga {{kev}} keV",
+        "axis": "Energia di un raggio, keV"
+      },
+      "play": {
+        "title": "Produca raggi X",
+        "hint": "Porti la tensione da 60 a 100 kV. Che cosa si sposta nello spettro, e che cosa compare di nuovo?",
+        "caption": "Non in scala, e con molti più raggi per elettrone che nella realtà. Quanti finiscono nel filtro, nel corpo o sulla pellicola risulta dal calcolo. L’immagine è sempre esposta in modo che la carne sia ugualmente scura.",
+        "metal": "Metallo dell’anodo",
+        "voltage": "Tensione",
+        "voltage_hint": "Ogni elettrone ha questi chiloelettronvolt (keV) quando urta. Per le immagini mediche si usano circa 20 a 150 kV.",
+        "filter": "Alluminio nel fascio",
+        "filter_hint": "La lastra trattiene soprattutto i raggi molli, quelli con poca energia.",
+        "limb": "Spessore della parte del corpo",
+        "limb_hint": "1 cm è osso. Sono segnati 5 e 20 cm.",
+        "of_1000": "su 1000 J",
+        "metals": {
+          "tungsten": "Tungsteno",
+          "molybdenum": "Molibdeno",
+          "copper": "Rame"
+        },
+        "status": {
+          "none": "{{metal}}: nessun raggio oltre {{end}} keV, e nessuna riga del guscio più interno. Per averle, gli elettroni dovrebbero portare più di {{edge}} keV.",
+          "barely": "{{metal}}: nessun raggio oltre {{end}} keV, e quasi nessuna riga. Gli elettroni portano solo poco più dei {{edge}} keV necessari.",
+          "lines": "{{metal}}: nessun raggio oltre {{end}} keV. In più ci sono righe, la più forte a {{line}} keV, perché gli elettroni portano più di {{edge}} keV.",
+          "rough": "{{metal}}: nessun raggio oltre {{end}} keV. In più ci sono righe, la più forte a {{line}} keV. Così lontano dalla soglia di {{edge}} keV la loro intensità è solo una stima."
+        },
+        "tiles": {
+          "heat": "Calore",
+          "brake": "Raggi di frenamento",
+          "line": "Raggi delle righe",
+          "line_rays": "Raggi delle righe per milione di elettroni",
+          "shortest": "Onda più corta",
+          "mean": "Energia media di un raggio dietro il filtro",
+          "filter": "Arriva al corpo",
+          "flesh": "Di questi, attraverso la carne",
+          "contrast": "In meno dietro l’osso"
+        }
+      },
+      "model": {
+        "intro": "Nel metallo gli elettroni vengono deviati e frenati, soprattutto vicino ai nuclei degli atomi. Ciò che un elettrone perde può andarsene come raggio: radiazione di frenamento.",
+        "end": "Un elettrone non può cedere più energia di quanta ne porta. Perciò la tensione fissa una fine netta. Più energia ha un raggio, più corta è la sua onda.",
+        "end_numbers": "A 100 kV ogni elettrone ha 100 keV, e nessuna onda è più corta di 12,4 picometri. Un picometro è un millesimo di miliardesimo di metro.",
+        "kramers": "Legge di Kramers: l’energia dei raggi di frenamento scende in linea retta fino alla fine. Sommata, è una parte che cresce con la tensione e con il numero di protoni del nucleo.",
+        "kramers_numbers": "Con il tungsteno a 100 kV, di 1000 J in questo modello 7,4 J diventano raggi di frenamento e 0,16 J righe. Poco più di 992 J sono calore. Il k della regola, un milionesimo per chilovolt, è noto solo approssimativamente: una serie di misure a Los Alamos ha trovato da 0,22 a 0,74 milionesimi per il tungsteno.",
+        "knock": "Un elettrone veloce può anche cacciarne un altro dal guscio più interno di un atomo. Quando uno più esterno ne prende il posto, la differenza se ne va come raggio. È diversa da metallo a metallo e sempre uguale per lo stesso: una riga.",
+        "moseley": "Legge di Moseley per la riga più forte, chiamata Kα: la sua energia cresce con il quadrato del numero atomico meno uno.",
+        "moseley_numbers": "Per il rame dà 8,00 keV, e se ne misurano 8,05. Per il molibdeno sono 17,15 invece di 17,48 keV, per il tungsteno 54,4 invece di 59,3. Per gli atomi pesanti la formula è troppo semplice, perciò la pagina disegna con i valori misurati.",
+        "lines": "Tanti raggi dà in media un elettrone per le righe. Sotto la soglia U_K non ce ne sono.",
+        "lines_numbers": "Per il tungsteno la soglia è a 69,5 kV. A 100 kV un milione di elettroni dà 259 di questi raggi. Per il tungsteno la formula concorda con il calcolo di Storm del 1972 fino al triplo della soglia. Che N₀ = 0,00103 valga anche per gli altri due metalli è un’ipotesi.",
+        "through": "Ogni centimetro toglie la stessa parte ai raggi di una data energia. I raggi molli perdono molto più di quelli duri.",
+        "filter_numbers": "A 100 kV, con 2,5 mm di alluminio, arriva al corpo ancora il 42 % dell’energia dei raggi. La parte dell’energia portata dai raggi sotto 30 keV scende dal 45 all’11 %. Quasi tutti questi raggi molli resterebbero altrimenti nel corpo e non aggiungerebbero quasi nulla all’immagine.",
+        "contrast_numbers": "L’osso contiene molto calcio e assorbe più della carne, soprattutto con i raggi molli. Con 5 cm e 50 kV dietro l’osso arriva il 72 % in meno, a 100 kV ancora il 40 %. In cambio ne passa di più: con 20 cm e 100 kV oltre sei volte quanto passa del fascio a 50 kV. Chi fa un’immagine valuta entrambe le cose.",
+        "real": "Nella realtà l’immagine è meno contrastata che qui. Una parte dei raggi viene solo deviata nel corpo e raggiunge lo stesso la pellicola, nel punto sbagliato. La pagina non ne tiene conto, e non calcola nemmeno una dose.",
+        "photoeffect": "Succede anche il contrario: una particella di luce cede la sua energia a un elettrone.",
+        "bragg": "La riga del rame rende leggibili i cristalli.",
+        "shielding": "Che cosa ferma le radiazioni lo mostra un’altra pagina."
+      },
+      "computed": {
+        "system": "Basta un’equazione differenziale: su ogni pezzo di strada scompare la stessa parte. Per ogni energia la sua soluzione è una funzione esponenziale.",
+        "sum": "I raggi vengono divisi secondo l’energia in caselle da 1 keV. Ogni casella attraversa per conto suo alluminio, carne e osso, poi si somma tutto.",
+        "table": "Quanto indeboliscono i materiali si trova nelle tabelle dell’istituto americano NIST. Tra due energie la pagina legge su scale logaritmiche. Si conta da 5 keV in su. I raggi più molli si considerano rimasti nel tubo.",
+        "left_out": "Sono tralasciati i raggi che il metallo stesso riassorbe, le righe più molli del secondo guscio, l’ondulazione della tensione e la direzione dei raggi. La pellicola qui conta semplicemente l’energia."
+      },
+      "sweet": {
+        "trick": "Nascono due cose insieme. La tensione decide dove finisce lo spettro. Il metallo decide dove stanno le righe.",
+        "sixty": "A 60 kV i raggi di frenamento del tungsteno arrivano fino a 60 keV, oltre la riga a 59,3 keV. Eppure la riga manca. Prima un elettrone deve uscire del tutto dal guscio più interno, e questo costa 69,5 keV."
+      },
+      "trick": {
+        "caption": "Tungsteno senza filtro a tre tensioni, tutte nella stessa scala, per lo stesso numero di elettroni. Tratteggiata: la fine."
+      },
+      "symbols": {
+        "E": "energia di un raggio",
+        "e": "carica di un elettrone",
+        "U": "tensione del tubo",
+        "lambda": "onda più corta",
+        "h": "costante di Planck",
+        "c": "velocità della luce",
+        "w": "energia dei raggi di frenamento per elettrone, in ogni keV dello spettro",
+        "k": "valore empirico, 0,000001 per chilovolt",
+        "Z": "numero di protoni nel nucleo del metallo",
+        "eta": "parte dell’energia degli elettroni che diventa raggi di frenamento",
+        "EK": "energia della riga più forte",
+        "ER": "energia che lega l’elettrone nell’idrogeno, 0,0136 keV",
+        "N": "raggi delle righe per elettrone",
+        "N0": "raggi per elettrone al doppio della soglia",
+        "UK": "soglia: tensione da cui un elettrone lascia il guscio più interno",
+        "I": "ciò che resta dei raggi",
+        "I0": "ciò che c’è all’inizio",
+        "mu": "indebolimento per centimetro, secondo materiale ed energia",
+        "x": "strada nel materiale",
+        "W": "energia che arriva dietro la carne e dietro l’osso",
+        "Wi": "energia nella casella i, come nasce nel metallo",
+        "mus": "indebolimento in alluminio, carne e osso",
+        "a": "spessore dell’alluminio",
+        "d": "spessore della parte del corpo",
+        "b": "spessore dell’osso, 1 cm",
+        "C": "quanto meno arriva dietro l’osso"
+      }
+    },
+    "checks": {
+      "cases": {
+        "xraytube": {
+          "end": {
+            "title": "A 60 kV: nessuna onda sotto 21 pm",
+            "setting": "Tungsteno a 60 kV.",
+            "reads": "La legge di Duane e Hunt: l’onda più corta dipende solo dalla tensione.",
+            "why": "Verifica la fine netta dello spettro. La fonte arrotonda a 21 pm, la sua formula dà 20,66."
+          },
+          "share": {
+            "title": "Di 1000 J, 7,4 J diventano raggi di frenamento",
+            "setting": "Tungsteno a 100 kV.",
+            "reads": "Tensione per numero di protoni per un milionesimo.",
+            "why": "Verifica quanto poco diventa raggi. La fonte stessa chiama approssimata la regola."
+          },
+          "nicholas": {
+            "title": "Misurato a 40 kV: 3,9 J su 1000 J",
+            "setting": "Tungsteno a 40 kV.",
+            "reads": "La parte che Nicholas ricavò nel 1930 da misure di Rump.",
+            "why": "Verifica la regola pratica con una misura. Dà 2,96 J, circa un quarto in meno. I numeri delle fonti per il suo fattore sono molto diversi tra loro."
+          },
+          "moseley": {
+            "title": "La riga del rame secondo Moseley: 8,00 keV",
+            "setting": "Rame a 40 kV, senza filtro.",
+            "reads": "Legge di Moseley con Z = 29 e l’energia di legame dell’idrogeno.",
+            "why": "Verifica la formula con cui si poterono ordinare gli elementi dalle loro righe. Si misurano 8,05 keV."
+          },
+          "lines": {
+            "title": "259 raggi delle righe per milione di elettroni",
+            "setting": "Tungsteno a 100 kV.",
+            "reads": "La formula di Storm, sommata in tutte le direzioni e divisa per il numero di elettroni.",
+            "why": "Verifica l’intensità delle righe sopra la soglia.",
+            "step": "La fonte conta i raggi per secondo, milliampere e angolo solido. La sfera ha 4π, e un milliampere sono 6,2415 · 10¹⁵ elettroni al secondo. Quindi 5,1 · 10¹¹ · 4π · (100/69,525 − 1)^1,67 / 6,2415 · 10¹⁵ = 0,000259 per elettrone."
+          },
+          "shadow": {
+            "title": "L’osso nell’immagine: 62,5 % in meno",
+            "setting": "Tungsteno a 60 kV, 2,5 mm di alluminio, 5 cm di corpo.",
+            "reads": "La retta di Kramers, indebolita in alluminio, carne e osso, sommata su tutte le energie.",
+            "why": "Verifica l’immagine sulla pellicola. A mano i passi sono cento volte più fini che nella pagina.",
+            "step": "Nessuna fonte dà questo valore. Risulta dalla retta di Kramers e dalle tabelle del NIST: dietro l’alluminio ogni energia attraversa una volta 5 cm di carne, una volta 4 cm di carne e 1 cm di osso. La somma a passi di 0,01 keV dà il 62,48 % in meno."
+          }
+        }
+      },
+      "symbols": {
+        "xraytube_U": "tensione del tubo",
+        "xraytube_Z": "numero di protoni nel nucleo del metallo",
+        "xraytube_W": "energia dei raggi di frenamento",
+        "xraytube_eta": "parte dell’energia degli elettroni che diventa raggi di frenamento",
+        "xraytube_lambda": "onda più corta",
+        "xraytube_E": "energia della riga più forte",
+        "xraytube_N": "raggi delle righe per milione di elettroni",
+        "xraytube_C": "costante di Storm, 5,1 · 10¹¹ raggi per secondo, milliampere e angolo solido",
+        "xraytube_n": "elettroni che un milliampere porta al secondo",
+        "xraytube_UK": "soglia: tensione da cui un elettrone lascia il guscio più interno",
+        "xraytube_contrast": "quanto meno arriva dietro l’osso",
+        "xraytube_s": "spettro dietro l’alluminio",
+        "xraytube_ray": "energia di un raggio",
+        "xraytube_mu": "indebolimento per centimetro in alluminio, carne e osso"
+      }
+    }
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "blocks": {
+      "at": {
+        "blocks": "Two blocks on a smooth track in front of a wall: the light one lies still, the heavy one slides towards it. It hits it, the light one bounces off the wall, comes back and hits it again, faster and faster, until the heavy one turns round and leaves and the light one can no longer catch it. Every hit is counted, between the blocks and at the wall.",
+        "try": "With both equally heavy there are 3 hits. Make the heavy one 100 times as heavy, then 10,000 times, then a million times, and count along. A thought experiment by Gregory Galperin (2003): built, it would fail on friction and on the time each hit takes."
+      },
+      "view_scene": "The wall, the light and the heavy block from the side, with the counter of hits",
+      "view_circle": "The two speeds as a point on the energy's circle, each hit a step",
+      "view_trick": "The number of hits over the mass ratio",
+      "play": {
+        "title": "Push the blocks",
+        "hint": "Set how much heavier the big block is; every change pushes it afresh. The counter counts every hit, between the blocks and at the wall. The speed only changes how fast it all goes. With e below 1 each hit gives back only that share of the speed.",
+        "ratio": "Mass ratio M/m",
+        "ratio_hint": "How many times heavier the big block is than the small one. The marks: 1, 100, 10,000 and so on, the powers of 100.",
+        "speed": "Speed of the heavy block",
+        "speed_hint": "How fast the heavy block comes at the light one. It does not change the number of hits, only when they come.",
+        "restitution": "Restitution e",
+        "restitution_hint": "The share of the speed at which two bodies approach that a hit gives back as the speed at which they part, between the blocks and at the wall. 1 is a hit without loss.",
+        "caption": "The wall on the left, the light block m and the heavy one M on the floor; the counter at the top right. The blocks' sizes only roughly show how heavy they are.",
+        "circle_caption": "The speeds after each hit as a point (√M·V, √m·u), scaled so the start lies at (−1, 0). Without loss it stays on the dashed circle: the wall reflects it in the horizontal axis, a hit between the blocks moves it along a line of equal momentum. In the shaded wedge, θ wide, no hit follows.",
+        "hits_tile": "Hits",
+        "formula_tile": "⌈π/θ⌉ − 1",
+        "estimate_tile": "π·√(M/m)",
+        "angle_tile": "Angle θ",
+        "nearest_tile": "Heavy block nearest the wall",
+        "fastest_tile": "Light block at its fastest",
+        "shortest_tile": "Shortest pause",
+        "collapse_tile": "Endless at e ≤",
+        "kept_tile": "Energy left",
+        "endless": "endless",
+        "too_many": "over 400,000",
+        "status": {
+          "coming": "The heavy block comes at {{v}} m/s.",
+          "hits": "{{n}} hits so far.",
+          "apart": "{{n}} hits. The heavy block leaves at {{v}} m/s, the light one follows at {{u}} m/s and never catches it again.",
+          "apart_rest": "{{n}} hits. The heavy block leaves at {{v}} m/s, the light one stays where it is.",
+          "pinched": "The light block is trapped: the hits come ever faster and never stop. After {{t}} s both stand at the wall; {{n}} were counted, and there would be infinitely many.",
+          "beyond": "More than {{n}} hits: the page does not count that far."
+        }
+      },
+      "scene": {
+        "heavy": "M = {{ratio}} m",
+        "counter": "hits"
+      },
+      "trick": {
+        "caption": "The number of hits over the mass ratio, both in powers of ten: solid ⌈π/θ⌉ − 1, dashed π·√(M/m). At every power of 100 the number of hits is written: the digits of π. The dot is the setting above.",
+        "axis_ratio": "mass ratio M/m",
+        "axis_hits": "hits",
+        "dot": "{{hits}} hits"
+      },
+      "model": {
+        "intro": "Between two hits the blocks glide at a steady speed. In every hit between them the momentum is kept; at the wall the light one only turns round. Without loss the energy is kept too, and that is enough to count the hits.",
+        "hit": "A hit between the blocks: the momentum stays, and the speed at which they approach comes back, times e, as the speed at which they part. At the wall the light block turns round at e times its speed. Without loss e = 1.",
+        "hit_numbers": "With the heavy block 100 times as heavy and coming at 0.5 m/s, the light one leaves the first hit for the wall at 0.990 m/s, almost twice as fast; the heavy one hardly slows.",
+        "circle": "Without loss the energy stays the same. Scaled by √M and √m, the two speeds therefore always lie on a circle (Galperin).",
+        "count": "A hit between the blocks holds the momentum and reflects the point in a line through the centre; the wall reflects it in the horizontal axis; two reflections turn it by 2θ. No hit follows once it is almost half way round and the light block moves away from the wall slower than the heavy one: the number of hits is the largest whole number N with N·θ < π.",
+        "count_numbers": "At 100 times the mass θ = 5.71° and π/θ = 31.52: 31 hits, and two reflections turn by 11.42°. At 10,000 times there are 314, at a million 3141, at 10¹⁰ 314,159. Equal blocks give exactly π/θ = 4 and 3 hits, three times the mass exactly π/θ = 6 and 5: there the turning ends exactly on the boundary.",
+        "digits": "For M/m = 100ⁿ, θ = arctan 10⁻ⁿ, almost exactly 10⁻ⁿ, and the number of hits is π·10ⁿ without its decimals: the first n + 1 digits of π. Galperin shows that it could be one more only if n − 1 nines followed the first n digits.",
+        "times": "The moment of the k-th hit, derived from Galperin's picture: scaled by √m and √M and unfolded, the two places run along one straight line, and each hit lies where it crosses the ray at the angle kθ. a is the light block's distance from the wall at the start, b the heavy one's from the light one.",
+        "times_numbers": "The hits crowd in the middle: at 100 times the mass the shortest pause, 9.98 ms, comes as the heavy block turns after 1.99 s, just before it alone would have reached the wall (after 2 s). It comes within 4.99 cm of it, the light one reaches 5.00 m/s, and the last hit comes after 3.93 s. At 10¹⁰ the heavy block comes within 5.0 µm, the light one reaches 50 km/s, and the shortest pause lasts 0.10 ns.",
+        "loss": "With a loss the circle shrinks at every hit, and a lap, wall and block, turns the point by only ψ, less than 2θ (derived: a lap's matrix has the eigenvalues e·e^(±iψ)). From ρ(1 − e)² ≥ 4e on, ρ = M/m, it no longer turns it at all: the light block is trapped between the wall and the heavy one, and the hits never stop.",
+        "loss_numbers": "A little loss brings more hits, not fewer: at 100 times the mass there are still 31 with e = 0.99, already 32 with 0.95, 37 with 0.9, and only 2.0 % of the energy is left; a lap turns by 9.70° instead of 11.42°. At e = 0.819 and below the hits never end; at 10,000 times from 0.980, at a million from 0.998, at 10¹⁰ from 0.99998."
+      },
+      "computed": {
+        "system": "There is no differential equation to solve here: between two hits the blocks glide at a steady speed. The page goes from hit to hit, working out from the gap and the speed at which it closes when the next comes: the light block at the wall while it moves towards it, else the two blocks while the light one is the faster.",
+        "step": "The time to the next hit: at the wall from the light block's distance x, between the blocks from their gap y − x.",
+        "solved": "The page goes on so for up to 400,000 hits. A last hit that would come less than a billionth of a radian before the half turn does not count: so the formula and the steps both land exactly on the boundary with equal blocks and with three times the mass, and on the same number everywhere. Where the hits never end, it goes on until the heavy block stands a nanometre from the wall. Whether a lap turns the point or not is decided by the eigenvalues of its matrix: a topic of the basics.",
+        "machin": "π by Machin, and the arctangent as a series: both worked in whole numbers, each term rounded down.",
+        "exact_text": "The page works out the number of hits for 100ⁿ in whole numbers: π and arctan 10⁻ⁿ to 2n + 20 digits, with a bound on the error from rounding down, and with twice the digits until both ends of the bound give the same whole number. Up to n = 50 this agrees with the 51 digits Galperin prints, at 10²⁰ with Brown's 31415926535. In floating point (doubles, nearly 16 digits) ⌈π/θ⌉ − 1 is right up to n = 14; at n = 15 the quotient rounds to a whole number and the count comes out one short, at 16 as well; from 17 on the last digits are noise.",
+        "exact": "exact",
+        "doubles": "in doubles",
+        "table_caption": "The number of hits for M/m = 100ⁿ, exactly in whole numbers and as ⌈π/θ⌉ − 1 in floating point; ✗ marks where it differs.",
+        "left_out": "Left out: friction on the floor; blocks that tip or turn; the time a hit takes, and a hit where three bodies touch at once (where the hits never end, the calculation stops there); relativity, though the light block reaches 50 km/s at 10¹⁰ and Galperin asks for ever heavier blocks for more digits."
+      },
+      "sweet": {
+        "trick": "The blocks compute with a circle. Scaled by √m and √M, their two speeds lie on a circle as long as no energy is lost. Each hit reflects the point, every two turn it by the angle 2θ, tan θ = √(m/M). Once it is almost half way round, the light block no longer catches the heavy one: the number of hits is how often θ fits into π. And since θ is almost exactly √(m/M) for a heavy block, that is almost exactly π·√(M/m) hits.",
+        "numbers": "At 100 times the mass θ = 5.71° fits 31.52 times into 180°: 31 hits, and π·√100 = 31.42. At 100ⁿ, √(M/m) = 10ⁿ, and the hits write π·10ⁿ without its decimal point: 3, 31, 314, 3141, 31,415, 314,159."
+      },
+      "symbols": {
+        "masses": "mass of the light and of the heavy block",
+        "speeds": "speed of the light and of the heavy block, counted away from the wall",
+        "after": "the speeds after the hit",
+        "e": "restitution: the share of the speed of approach that comes back as the speed of parting",
+        "v0": "speed of the heavy block at the start",
+        "theta": "angle of the wedge, half a lap's turn",
+        "N": "number of hits",
+        "n": "number of digits after the 3",
+        "tk": "moment of the k-th hit after the push",
+        "a": "distance of the light block from the wall at the start",
+        "b": "distance of the heavy block from the light one at the start",
+        "k": "number of the hit",
+        "psi": "turn of the point in a lap with a loss",
+        "rho": "mass ratio M/m",
+        "x": "distance of the light block from the wall",
+        "y": "distance of the heavy block from the wall, less the light one's width",
+        "dt": "time to the next hit",
+        "xm": "whole number in the denominator: 5, 239 or 10ⁿ",
+        "j": "number of the series' term"
+      }
+    },
+    "checks": {
+      "cases": {
+        "blocks": {
+          "equal": {
+            "title": "Equal blocks: 3 hits",
+            "setting": "Two equally heavy blocks, one coming at 0.5 m/s onto the one at rest, without loss.",
+            "reads": "Galperin (2003): equal balls exchange their speeds in a hit; the moving one bounces off the wall and hands its speed back, two collisions and one reflection, Π(0) = 3. His Lemma 2: where π/α is whole, there are π/α − 1.",
+            "why": "Checks the case where π/θ is whole: θ = π/4, π/θ = 4, and the last hit does not come: 3 hits, not 4."
+          },
+          "hundred": {
+            "title": "100 times the mass: 31 hits",
+            "setting": "The heavy block 100 times as heavy as the light one, at 0.5 m/s, without loss.",
+            "reads": "Galperin (2003): Π(1) = 31 for M = 100m. MathWorld: there are N = ⌈π/θ⌉ − 1 hits, θ = tan⁻¹√(m/M).",
+            "why": "Checks the hits the page counts step by step against the formula: θ = arctan(1/10), π/θ = 31.52, so 31."
+          },
+          "million": {
+            "title": "A million times the mass: 3141",
+            "setting": "The heavy block a million times as heavy as the light one, at 0.5 m/s, without loss.",
+            "reads": "MathWorld: for M/m = 10⁶ there are exactly 3141. Brown (2020): M = 10⁶ → 3141 collisions.",
+            "why": "Checks that 3141 steps in a row do not stray: π/θ = 3141.59, and the page counts exactly 3141."
+          },
+          "first_push": {
+            "title": "First hit: 0.990 m/s",
+            "setting": "The page's heavy block, 100 times as heavy, at 0.5 m/s onto the light one at rest.",
+            "reads": "Wikipedia, one-dimensional elastic collision: v_B2 = 2m_A/(m_A + m_B)·v_A1 + (m_B − m_A)/(m_A + m_B)·v_B1.",
+            "why": "Checks a single hit: with v_B1 = 0 the light block leaves for the wall at 2·100/101·0.5 m/s = 0.990 m/s."
+          },
+          "last_hit": {
+            "title": "Last hit after 3.926 s",
+            "setting": "The page's heavy block, 100 times as heavy, at 0.5 m/s; the light one 0.5 m from the wall, the heavy one 0.5 m behind it.",
+            "reads": "Galperin (2003): since the small ball is at rest at the start, the first segment of the path is parallel to the Y axis, and the unfolded path is one line parallel to the Y axis. The wedge has tan α = √(m/M).",
+            "why": "Checks the times the page adds up hit by hit against a single fraction: the 31st hit lies on the ray at 31θ = 177.0°, after 3.926 s. Derived: Galperin gives the line, not the times.",
+            "step": "With X = √m·x and Y = √M·y the unfolded point runs down the line X = √m·a at the speed √M·V₀. It crosses the ray at the angle kθ to the Y axis at Y = √m·a·cot(kθ); from the start at Y = √M·(a + b) that takes (√M·(a + b) − √m·a·cot(kθ))/(√M·V₀)."
+          },
+          "lossy": {
+            "title": "e = 0.9: 37 hits",
+            "setting": "The page's heavy block, 100 times as heavy, at 0.5 m/s; each hit gives back 0.9 of the speed.",
+            "reads": "Wikipedia, inelastic collision: in the centre of momentum frame v_a = −C_R·u_a and v_b = −C_R·u_b. Coefficient of restitution: for an object bouncing off a stationary target, e is the ratio of its speed after the impact to that before.",
+            "why": "Checks the hits with a loss, worked by hand hit by hit in the centre of momentum frame: 37, six more than without loss. Derived: no source counts the hits with a loss.",
+            "step": "Between the blocks: the centre of momentum's speed v* = (m·u + M·V)/(m + M), each speed relative to it turned round and taken times e. At the wall: u′ = −e·u. Repeated until the light block no longer reaches the wall or no longer catches the heavy one."
+          }
+        }
+      },
+      "symbols": {
+        "blocks_masses": "mass of the light and of the heavy block",
+        "blocks_theta": "angle of the wedge",
+        "blocks_N": "number of hits",
+        "blocks_mA": "mass of the body that hits, the heavy block",
+        "blocks_mB": "mass of the body hit, the light block",
+        "blocks_vA1": "speed of the body that hits, before",
+        "blocks_vB": "speed of the body hit, before and after",
+        "blocks_XY": "the places, scaled by √m and √M",
+        "blocks_a": "distance of the light block from the wall at the start",
+        "blocks_b": "distance of the heavy block from the light one at the start",
+        "blocks_k": "number of the hit",
+        "blocks_V0": "speed of the heavy block at the start",
+        "blocks_tk": "moment of the k-th hit",
+        "blocks_vstar": "speed of the centre of momentum",
+        "blocks_speeds": "speed of the light and of the heavy block",
+        "blocks_CR": "coefficient of restitution"
+      }
+    }
+  }
+}

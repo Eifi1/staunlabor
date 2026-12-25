@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "rubens": {
+      "at": {
+        "pipe": "Egy hosszú cső, mindkét végén lezárva, a tetején kis lyukak sorával. Gázzal van tele, és a lyukakból kiáramló gáz ég: kis lángok sora, mind egyforma magas.",
+        "tone": "Az egyik végén hangszóró szól. Forgassa lassan a hangmagasságot: bizonyos hangoknál a lángok hirtelen hullámokba rendeződnek, magasak és alacsonyak, mindig egyforma távolságra. A hangok között újra majdnem egyformák."
+      },
+      "view": "A cső oldalról: balra a hangszóró, jobbra a zárókupak, felül a lángok, a csőben pedig az, hogy a hang mennyire ingatja meg a nyomást",
+      "play": {
+        "title": "A hang keresése",
+        "hint": "Forgassa a hangmagasságot, amíg a lángok hullámokba rendeződnek. Aztán hangosítsa fel a hangszórót, és figyelje, mit tesznek a lángok.",
+        "tone": "Hangmagasság",
+        "tone_hint": "Hányszor rezeg másodpercenként a hangszóró membránja. A sáv alatti jelek a cső hangjai, n·c/(2L).",
+        "drive": "Hangszóró",
+        "drive_hint": "Milyen erősen nyom a hangszóró: a csőbe küldött hullám nyomásingadozása.",
+        "gas": "Gáz a csőben",
+        "gases": {
+          "propane": "Propán",
+          "methane": "Metán (földgáz)",
+          "air": "Levegő"
+        },
+        "caption": "Felül a lángok, mindegyik olyan magas, amennyi gáz táplálja. A csőben a sáv: mennyire ingatja ott a hang a nyomást, úgy rajzolva, hogy a cső egyik hangjánál kitöltse a csövet; a benne lévő vonal úgy mutatja a nyomást, ahogy egy, a hangtól kissé eltérő stroboszkóp: lelassítva. Szaggatottan a gáznyomás: ahol a sáv túlnyúlik rajta, minden lengésben egy ideig nem jön ki gáz.",
+        "no_flames": "A levegő nem ég: nincsenek lángok, csak a hang a csőben.",
+        "sound_hint": "A hangszóró hangját tiszta szinuszhangként játssza le.",
+        "volume": "Hangerő",
+        "nearest": "A cső legközelebbi hangja, n = {{n}}",
+        "half_wave": "Fél hullámhossz",
+        "cap": "Nyomásingadozás a zárókupaknál",
+        "level": "Hangnyomásszint a zárókupaknál",
+        "speed": "Hangsebesség a gázban",
+        "verdict": {
+          "nodes": "A legmagasabb lángok ott állnak, ahol a nyomás nyugton marad: a csomópontokban. Ahol a legjobban ingadozik, ott a legalacsonyabbak a lángok.",
+          "antinodes": "Ilyen hangosan a kép átfordul: a legmagasabb lángok most ott állnak, ahol a nyomás a legjobban ingadozik."
+        },
+        "tallest": "Legmagasabb láng, egy hang nélküli lánghoz mérve",
+        "shortest": "Legalacsonyabb láng, egy hang nélküli lánghoz mérve",
+        "tall": "A szomszédaiknál magasabb lángok"
+      },
+      "chart": {
+        "cap": "Nyomásingadozás a zárókupaknál",
+        "tone": "Hangmagasság",
+        "caption": "A nyomásingadozás a zárókupaknál a hangmagasság függvényében: csúcsok a cső hangjainál, köztük alig több, mint maga a hangszóró hulláma. A vonal az Ön hangjánál áll."
+      },
+      "change": {
+        "title": "A cső módosítása",
+        "hint": "Másik cső, más veszteségek, más gáznyomás.",
+        "length": "Hossz",
+        "length_hint": "A hangszórótól a zárókupakig. A hosszabb csőnek mélyebbek a hangjai.",
+        "damping": "Veszteségek",
+        "damping_hint": "A falak, a lyukak és a hangszóró együtt, egyetlen rátaként: minél nagyobb, annál alacsonyabbak és szélesebbek a csúcsok.",
+        "gas_pa": "Gáznyomás",
+        "gas_pa_hint": "Mennyivel nagyobb a nyomás a csőben, mint a teremben. Minél kisebb, annál hamarabb fordulnak át a lángok.",
+        "f1": "Legmélyebb hang",
+        "in_tune": "Ingadozás a zárókupaknál egy hangon, kb.",
+        "turn": "Ingadozás, amelytől a lángok átfordulnak"
+      },
+      "model": {
+        "intro": "A csőben állóhullám van: a hangszóró elindítja, a zárókupak visszaveri, majd megint a hangszóró, oda-vissza. Csak bizonyos hangoknál érkeznek a visszavert hullámok ütemben az újakkal, és a hang felerősödik.",
+        "tones": "A mindkét végén zárt cső hangjai: egész számú félhullám fér bele. A két végén ingadozik a nyomás a legjobban; köztük vannak a csomópontok, ahol nyugton marad, egymástól fél hullámnyira.",
+        "speeds": "Hogy milyen magasak a hangok, az a gáztól függ: propánban a hang 246,59 m/s-mal terjed, levegőben 343 m/s-mal, metánban 445,01 m/s-mal (20 °C-on). Az oldal 1,5 m hosszú csövében ezért a legmélyebb hang propánban 82,2 Hz, levegőben 114,3 Hz, metánban 148,3 Hz; a hatodik propánban 493,2 Hz, ahol egy fél hullám 25 cm hosszú.",
+        "sound": "Az állandósult hang az x helyen. Ha egész számú félhullám fér a csőbe, a nevező majdnem nulla: a nyomás a zárókupaknál ekkor körülbelül 2cP₀/(γL)-lel ingadozik, az oldal csövében 205 Pa-lal, több mint nyolcszor annyival, mint a hangszóró hulláma. Két hang között alig 25 Pa.",
+        "flames_intro": "És a lángok? A gáz annál gyorsabban áramlik ki egy lyukon, minél nagyobb a nyomáskülönbség, de csak annak négyzetgyökével (Bernoulli); egy láng olyan magas, amennyi gáz táplálja. Hang nélkül a gáz 150 Pa-lal áll a terem nyomása fölött, és minden láng egyforma.",
+        "flames": "Egy láng magassága a gázáram, a hang egy lengésére átlagolva. Amíg a nyomás a csőben a teremé alatt van, nem jön ki gáz."
+      },
+      "symbols": {
+        "fn": "A cső n-edik hangja",
+        "n": "A hang sorszáma: félhullámok a csőben",
+        "c": "Hangsebesség a gázban",
+        "l": "Hossz a hangszórótól a zárókupakig",
+        "lambda": "Az n-edik hang hullámhossza",
+        "p_hat": "Állandósult nyomásingadozás az x helyen, komplex",
+        "x": "Hely a cső mentén, a hangszórótól",
+        "p0": "A hullám, amelyet a hangszóró a csőbe küld",
+        "k": "Komplex hullámszám",
+        "omega": "A hangszóró körfrekvenciája",
+        "gamma": "Veszteségek, egyetlen rátaként",
+        "h": "Egy láng magassága, hanggal és hang nélkül",
+        "q": "Gázáram a lyukon át, átlagosan és hang nélkül",
+        "r": "Nyomásingadozás a lyuknál, osztva a gáznyomással",
+        "theta": "A lengés fázisa",
+        "pg": "Gáznyomás a terem nyomása fölött",
+        "p": "A hang nyomása",
+        "t": "Idő",
+        "ke": "Első- és másodfajú teljes elliptikus integrálok",
+        "m": "Paramétereik"
+      },
+      "sweet": {
+        "trick": "A trükk: a négyzetgyök görbe. Ha a nyomás egy lépéssel nő, a gázáram kevésbé nő, mint amennyivel csökken, ha a nyomás ugyanannyival esik. Ahol a hang ingatja a nyomást, ott átlagosan kevesebb gáz áramlik ki, és ott alacsonyabbak a lángok. Magasak a csomópontokban, ahol a nyomás nyugton marad.",
+        "numbers": "Egy láng ott a legalacsonyabb, ahol a hang a gáznyomás 1,53-szorosával ingatja a nyomást: hang nélküli magasságának 0,844-e. A cső hatodik hangjánál a duzzadóhelyeken a lángok 15 %-kal alacsonyabbak a legmagasabbaknál.",
+        "turn": "Még hangosabban a nyomás minden lengésben egy ideig a teremé alá esik, és nem jön ki gáz; a lengés többi részében annál erősebben nyom. A gáznyomás 4,33-szorosától – az oldal 150 Pa-jával ez 147 dB-es hang – a lángok ott, ahol a nyomás ingadozik, magasabbak, mint hang nélkül: a kép átfordul.",
+        "sources": "Ficken és Stephenson (1979) a magas lángokat a csomópontokban találták, és látták a képet átfordulni kis gáznyomásnál vagy hangos hangnál; a duzzadóhelyeken látták, ahogy a cső gázt, talán levegőt is visszaszív. Hogy miért fordul át a kép, az nincs teljesen tisztázva, írják Gardner, Gee és Dix (2009). A modellben az átfordulás a négyzetgyöké; az oldal ennél többet nem mond róla."
+      },
+      "trick": {
+        "flame": "Láng, egy hang nélküli lánghoz mérve",
+        "ratio": "Nyomásingadozás a lyuknál / gáznyomás",
+        "caption": "Milyen magas egy láng, a lyukánál mért nyomásingadozás és a gáznyomás hányadosának függvényében. Szaggatottan: ahol a legalacsonyabb, és ahol a kép átfordul."
+      },
+      "computed": {
+        "system": "Az oldalnak nincs szüksége időbeli ciklusra: a hang a csőben zárt képlet, a csillapított hullámegyenlet állandósult megoldása a két vég között, a lángok pedig ennek átlaga. A számítás az Ön böngészőjében fut, ugyanazokkal a képletekkel, mint az oldal számítómagjában.",
+        "wave": "A csillapított hullámegyenlet a nyomásra. A zárókupaknál a gáz nem tud kitérni; a hangszórónál belép a P₀ hullám. Sajátrezgései cos(nπx/L), a sajátértékek (nπc/L)²: a cső hangjai.",
+        "average": "A négyzetgyök átlaga zárt képlet a K és E teljes elliptikus integrálokban, amelyeket az oldal a számtani-mértani közép segítségével számol.",
+        "drawing": "Egy másodpercenként több százszor rezgő hang nem mutatható meg képkockáról képkockára. A rajz ezért a szélső nyomások közötti sávot mutatja, benne pedig a nyomást úgy, ahogy egy, a hangtól kissé eltérő stroboszkóp mutatja.",
+        "left_out": "Kimaradt: milyen magas egy valódi láng a gázáramához képest, és hogyan lobog a hangban – a modell a magasságot a gázárammal együtt veszi; maguk a lyukak, amelyek egy valódi cső mély hangjait felfelé tolják (Gardner, Gee és Dix 2009), így ott a magas lángok több mint fél hullámnyira állnak egymástól; a hangszóró mechanikája; a hangmagassággal növekvő veszteségek (itt egyetlen ráta); a lángok hője, amely felmelegíti a gázt és megváltoztatja a hangsebességét."
+      }
+    },
+    "checks": {
+      "cases": {
+        "rubens": {
+          "fundamental": {
+            "title": "A legmélyebb hang propánban",
+            "setting": "Az oldal csöve, 1,5 m, propánnal töltve; az a hang, ahol a nyomás a zárókupaknál a legjobban ingadozik.",
+            "reads": "A mindkét végén zárt cső két végén nyomásduzzadóhely van; n-edik hangjában n félhullám van: f = nv/(2L). A táblázat szerint propánban 20 °C-on v = 246,59 m/s.",
+            "why": "A cső hangjait és a gáz hangsebességét ellenőrzi: a csúcs 82,13 Hz-nél van, a képlet 82,20 Hz-et ad. A veszteségek 0,08 %-kal lejjebb tolják a csúcsot."
+          },
+          "air": {
+            "title": "Ugyanez a hang levegőben",
+            "setting": "Ugyanaz a cső levegővel töltve; az a hang, ahol a nyomás a zárókupaknál a legjobban ingadozik.",
+            "reads": "Ugyanaz a képlet a levegő hangsebességével, 343 m/s 20 °C-on.",
+            "why": "Azt ellenőrzi, hogy a gáz számít: levegőben a legmélyebb hang 114,29 Hz-nél van 82,13 Hz helyett, ahogy a képlet 343 m/s-mal mondja (114,33 Hz)."
+          },
+          "spacing": {
+            "title": "A magas lángok távolsága",
+            "setting": "Az oldal csöve propánnal, a hatodik hangján, 493,18 Hz.",
+            "reads": "A magas lángok a nyomás csomópontjaiban állnak, két csomópont fél hullámnyira van egymástól, és c = λf.",
+            "why": "Azt ellenőrzi, amit a kiállításon vonalzóval mérnek: a zárókupakhoz legközelebbi két magas láng 24,998 cm-re áll egymástól; a képlet 25 cm-t ad.",
+            "step": "Az első forrás megadja, hogy c = λf, és hogy két lángcsúcs távolsága fél hullámhossz; a második két csomópont távolságát, λ/2. Tehát d = λ/2 = c/(2f)."
+          },
+          "tall": {
+            "title": "Három magas láng",
+            "setting": "Az oldal csöve propánnal, a harmadik hangján, 246,59 Hz.",
+            "reads": "A harmadik hangnál a csőben három nyomáscsomó és négy nyomásduzzadóhely van, a végeket is beleszámítva; a lángok a csomópontokban a legmagasabbak.",
+            "why": "Magát a képet ellenőrzi: az oldal megszámolja a szomszédaiknál magasabb lángokat, és hármat talál.",
+            "step": "Az első forrás a négy nyomásduzzadóhelyes, három csomópontú hangot mutatja, a második a magas lángokat a csomópontokban, a harmadik n félhullámot egy mindkét végén zárt cső n-edik hangjánál. Tehát a harmadik hangnál három magas láng."
+          },
+          "speed": {
+            "title": "A hangsebesség metánban",
+            "setting": "A cső metánnal, a földgáz fő összetevőjével töltve; a hangszóró 12 Pa-on, a hatodik hang, 890,02 Hz.",
+            "reads": "A táblázat szerint metánban 20 °C-on 445,01 m/s. A lángokból: c = λf = 2df.",
+            "why": "Azt ellenőrzi, hogy a lángok elárulják-e a gáz hangsebességét: távolságukból 445,00 m/s adódik. A hangszóró 25 Pa-ról le van véve, mert metánban a cső hangosabban szól, és 25 Pa-nál a magas lángok már nem a csomópontokban állnának.",
+            "step": "Az első forrás megadja a hangsebességet, a második, hogy c = λf, és hogy két lángcsúcs távolsága fél hullámhossz. Tehát c = 2·d·f."
+          },
+          "flow": {
+            "title": "A láng a zárókupaknál",
+            "setting": "Az oldal csöve propánnal a hatodik hangján; a hangszóró olyan hangos (36,59 Pa), hogy a nyomás a zárókupaknál a gáznyomás kétszeresével ingadozik.",
+            "reads": "Egy láng olyan magas, amennyi gáz áramlik, és a gáz a nyomáskülönbség négyzetgyökével áramlik; egy lengésre átlagolva, amíg a belső nyomás a teremé fölött van.",
+            "why": "Az oldal zárt képletét veti össze egy kézi összeggel egy lengés 100 000 pontján: a hang nélküli magasság 0,8555-e, a kettő hét tizedesjegyig egyezik. A láng alacsonyabb, pedig a gáz átlagosan ugyanolyan erősen nyom.",
+            "step": "A forrás szerint lángmagasság ∝ gázáram és gázáram ∝ √Δp. Δp = p_g + |p̂|·sin θ-val, egy lengésre átlagolva, és nullával ott, ahol Δp nulla alá esik: h/h₀ = ⟨√max(0, 1 + r·sin θ)⟩, ahol r = |p̂|/p_g."
+          }
+        }
+      },
+      "symbols": {
+        "rubens_lambda": "Hullámhossz",
+        "rubens_L": "A cső hossza",
+        "rubens_n": "A hang sorszáma: félhullámok a csőben",
+        "rubens_f": "A cső hangja",
+        "rubens_v": "Hangsebesség a gázban",
+        "rubens_v_air": "Hangsebesség, levegőben",
+        "rubens_c": "Hangsebesség a gázban",
+        "rubens_tone": "A hangszóró hangja",
+        "rubens_d": "Két magas láng távolsága",
+        "rubens_nodes": "Nyomáscsomók száma",
+        "rubens_antinodes": "Nyomásduzzadóhelyek száma, a végekkel együtt",
+        "rubens_h": "A láng magassága, hanggal és hang nélkül",
+        "rubens_q": "Gázáram a lyukon át, átlagosan és hang nélkül",
+        "rubens_r": "Nyomásingadozás osztva a gáznyomással",
+        "rubens_theta": "A lengés fázisa",
+        "rubens_p": "Nyomásingadozás a lyuknál",
+        "rubens_pg": "Gáznyomás a terem nyomása fölött"
+      }
+    }
+  }
+}

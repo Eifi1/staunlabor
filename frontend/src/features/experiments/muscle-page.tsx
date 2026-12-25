@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/muscle";
 import { ExhibitFrame } from "./exhibit-frame";
 import { MuscleComputed, MuscleModel, MuscleTrick } from "./muscle-sections";
 import { CurvesChart, SceneView } from "./muscle-views";
@@ -47,6 +48,7 @@ export function MusclePage() {
   return (
     <ExhibitFrame
       exhibit="muscle"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.muscle.at.muscle")}</p>

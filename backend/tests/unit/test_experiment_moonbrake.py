@@ -10,16 +10,15 @@ and the checks' words. The sources' own figures stand beside them.
 
 from __future__ import annotations
 
-import json
 import math
 from itertools import pairwise
-from pathlib import Path
 
 import pytest
 
 from staunlabor.domain.checks import moonbrake, results
 from staunlabor.domain.experiments import lunar_recession as e
 from staunlabor.domain.experiments import moonbrake_figures as figures
+from tests.unit.written_files import words_of
 
 pytestmark = pytest.mark.unit
 
@@ -37,8 +36,7 @@ ECLIPSES = (-719, 2015)
 
 
 def _words() -> dict:
-    path = Path(__file__).parents[3] / "frontend/src/shared/i18n/locales/en.json"
-    return json.loads(path.read_text(encoding="utf-8"))["experiments"]["moonbrake"]["model"]
+    return words_of("en")["experiments"]["moonbrake"]["model"]
 
 
 def test_today():

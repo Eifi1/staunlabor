@@ -1,0 +1,187 @@
+{
+  "experiments": {
+    "solder": {
+      "at": {
+        "crucible": "Im Tiegel sind 100 Gramm einer Schmelze aus Blei und Zinn, 350 °C heiss. Sie kühlt ab. Bei reinem Blei beginnt das Erstarren bei 327 °C, bei reinem Zinn bei 232 °C.",
+        "halt": "Im richtigen Verhältnis gemischt, geschieht das später: Mit 62 % Zinn bleibt in diesem Modell alles flüssig bis 182 °C. In Tabellen steht meist 183 °C. Dort steht das Thermometer still, bis der letzte Rest fest ist.",
+        "computed": "Der Tiegel ist gerechnet. Die Temperaturen folgen aus den Energien der beiden Metalle. Wie rasch er abkühlt, ist angenommen."
+      },
+      "view_scene": "Ein Tiegel mit hundert Gramm Schmelze und Kristallen, daneben das Schmelzdiagramm von Blei und Zinn",
+      "view_curve": "Die Temperatur im Tiegel über der Zeit",
+      "view_ideal": "Wo das Erstarren beginnt, über dem Anteil Zinn: berechnet und nach der einfachsten Schätzung",
+      "view_melting": "Vier Schmelzpunkte im Vergleich",
+      "scene": {
+        "melt": "Schmelze",
+        "lead": "Bleikristalle",
+        "tin": "Zinnkristalle",
+        "fine": "Feines Gemisch"
+      },
+      "chart": {
+        "melt": "flüssig",
+        "paste": "Brei",
+        "solid": "fest",
+        "lead": "nur Blei",
+        "tin": "nur Zinn"
+      },
+      "curve": {
+        "axis": "Minuten nach dem Giessen",
+        "halt": "Halt: {{n}} min",
+        "caption": "Die Abkühlung von 350 auf 100 °C. Dick gezeichnet: der Halt, während dessen der Rest erstarrt. Der Punkt ist der Augenblick im Tiegel."
+      },
+      "ideal_view": {
+        "axis": "Zinn, % des Gewichts",
+        "computed": "wie die Seite rechnet",
+        "estimate": "einfachste Schätzung",
+        "caption": "Wo die Schmelze zu erstarren beginnt. Gestrichelt: die Schätzung, die von den Metallen nur Schmelzpunkt und Schmelzwärme kennt."
+      },
+      "melting_view": {
+        "lead": "Blei",
+        "tin": "Zinn",
+        "lead_free": "Zinn mit wenig Silber und Kupfer",
+        "both": "Zinn und Blei, 62 % Zinn",
+        "caption": "Wo die Schmelze ganz erstarrt. Blei, Zinn und beide zusammen aus dem Modell; das bleifreie Lot nach einer Messung des US-Normeninstituts NIST."
+      },
+      "play": {
+        "title": "Der Tiegel kühlt ab",
+        "hint": "Wählen Sie den Anteil Zinn und starten Sie die Abkühlung. Wann kommen Kristalle, und wo steht das Thermometer still?",
+        "tin": "Zinn in der Legierung",
+        "tin_hint": "Anteil am Gewicht; der Rest ist Blei.",
+        "minutes": "Zeit seit dem Giessen",
+        "minutes_hint": "Der Lauf zeigt sie 30-mal so schnell.",
+        "caption": "Links der Tiegel, ein Kästchen für jedes Gramm; Kristalle setzen sich in Wahrheit nicht so ab. Rechts das Schmelzdiagramm: gestrichelt der Anteil Zinn, der grosse Punkt die Temperatur. Im Brei reicht der dicke Balken von der Mischung der Kristalle zu jener der Schmelze.",
+        "begins_tile": "Erstarren beginnt",
+        "ends_tile": "Alles fest ab",
+        "melt_tile": "Noch flüssig",
+        "halt_tile": "Halt dauert",
+        "melt_tin_tile": "Zinn in der Schmelze",
+        "crystal_tin_tile": "Zinn in den Kristallen",
+        "preset": {
+          "lead": "Blei",
+          "forty": "40 % Zinn",
+          "lowest": "62.1 % Zinn",
+          "tin": "Zinn"
+        },
+        "status": {
+          "melt": "{{t}} °C: Alles ist flüssig. Das Erstarren beginnt bei {{begins}} °C.",
+          "paste_lead": "{{t}} °C: ein Brei aus {{crystals}} g bleireichen Kristallen und {{melt}} g Schmelze.",
+          "paste_tin": "{{t}} °C: ein Brei aus {{crystals}} g zinnreichen Kristallen und {{melt}} g Schmelze.",
+          "halt": "{{t}} °C, und das Thermometer steht still, bis alles fest ist. Noch {{melt}} g sind flüssig.",
+          "solid": "{{t}} °C: Alles ist fest. Der letzte Rest erstarrte bei {{ends}} °C."
+        }
+      },
+      "model": {
+        "intro": "Kühlt die Schmelze ab, erstarrt zuerst nur ein Teil. Ist viel Blei darin, bilden sich Kristalle, die vor allem aus Blei bestehen. Die Schmelze behält das Zinn und wird immer zinnreicher; darum muss es immer kälter werden, damit weitere Kristalle kommen. Ist viel Zinn darin, geschieht dasselbe mit vertauschten Rollen. So entsteht ein Brei. Am Ende hat jeder Rest dieselbe Mischung mit 62 % Zinn: das Eutektikum. Er erstarrt bei 182 °C auf einmal. Das gilt hier von 19 bis 96.5 % Zinn; näher bei den reinen Metallen ist schon vorher alles fest.",
+        "lever": "Die Hebelregel: Alles Zinn steckt entweder in der Schmelze oder in den Kristallen. Daraus folgt, wie viel vom Gewicht noch flüssig ist. Je näher die Legierung an der Mischung der Schmelze liegt, desto mehr.",
+        "lever_numbers": "Mit 40 % Zinn beginnt das Erstarren bei 235 °C. Kommt der Brei bei 182 °C an, hat die Schmelze 62.1 % Zinn, die Kristalle haben 18.9 %. Von 100 g sind dann noch 48.8 g flüssig.",
+        "halt": "So lange dauert der Halt: Beim Erstarren gibt der Rest Wärme ab, genau so viel, wie der Tiegel an den Raum verliert. Darum bleibt die Temperatur stehen.",
+        "halt_numbers": "Der eutektische Rest gibt im Modell 44.2 J je Gramm ab. Wir nehmen an, dass der Tiegel 0.1 W für jedes Grad verliert, um das er wärmer ist als der Raum. Dann steht das Thermometer mit 62.1 % Zinn 4.7 Minuten still, mit 40 % nur 2.3. Umgekehrt verrät die Länge des Halts, wie viel Schmelze noch da war; so werden gemessene Abkühlkurven auch gelesen.",
+        "ideal": "Warum ein Zusatz den Schmelzpunkt senkt, zeigt die einfachste Schätzung. x ist der Anteil der Atome, die in der Schmelze zum erstarrenden Metall gehören. Ist er kleiner als 1, wird T kleiner als der Schmelzpunkt.",
+        "ideal_numbers": "Für Blei und für Zinn gerechnet, kreuzen sich die beiden Linien bei 35 % Zinn und 80 °C. So tief kommt die Legierung nicht. Die Schätzung lässt beide Metalle rein erstarren und sich in der Schmelze ohne Vorliebe mischen. Nach den Daten, mit denen diese Seite rechnet, nehmen Bleikristalle aber bis zu 19 % Zinn auf, und in der Schmelze mischen sich die beiden ungern. Die Schätzung zeigt also, warum der Schmelzpunkt sinkt, nicht, wie weit."
+      },
+      "computed": {
+        "system": "Das Diagramm ist nicht abgezeichnet, sondern gerechnet. Die Schmelze, die bleireichen und die zinnreichen Kristalle haben je eine Energie, die von Temperatur und Mischung abhängt. Die Zahlen dafür stehen in der Datenbank für Lote des US-Normeninstituts NIST.",
+        "balance": "Schmelze und Kristalle bestehen nebeneinander, wenn kein Atom etwas gewinnt, indem es die Seite wechselt. Das muss für Blei und für Zinn gelten.",
+        "gibbs": "Die Energie einer Mischung: die der beiden Metalle, der Gewinn durch die Unordnung und was die beiden einander kosten.",
+        "solved": "Für jede Temperatur findet das Newton-Verfahren die beiden Mischungen, die nebeneinander bestehen. Wo sich die Linien von beiden Seiten treffen, sucht der Rechner durch Halbieren. Er findet 182.2 °C mit 62.13 % Zinn in der Schmelze, 18.91 % und 96.59 % in den Kristallen, dieselben vier Zahlen wie das NIST.",
+        "cooling": "Die Abkühlung: Der Tiegel verliert umso rascher Wärme, je wärmer er ist als der Raum.",
+        "steps": "Die Wärme H von Schmelze und Kristallen folgt aus denselben Energien. Der Rechner geht Grad um Grad abwärts und fragt, wie lange der Tiegel braucht, um den Unterschied zu verlieren. K = 0.1 W/K und ein Raum von 25 °C sind angenommen: Alle Minuten auf dieser Seite hängen daran, die Temperaturen und die Gramm am Halt nicht.",
+        "left_out": "Weggelassen: Eine wirkliche Schmelze kühlt oft erst etwas unter ihren Erstarrungspunkt ab, bevor Kristalle kommen. Hier halten die Kristalle ihre Mischung immer im Gleichgewicht mit der Schmelze; dafür müssten Atome im Festen wandern, und dazu reicht beim Giessen die Zeit nicht. Am Ende bleibt darum in Wirklichkeit eher mehr eutektischer Rest. Auch was sich im festen Metall noch ändert, fehlt."
+      },
+      "sweet": {
+        "trick": "Weil jedes der beiden Metalle das andere verdünnt. In reinem Zinn verlassen bei 232 °C gleich viele Atome die Kristalle, wie sich wieder anlagern. Ist Blei in der Schmelze, treffen weniger Zinnatome auf die Zinnkristalle, aber es gehen noch gleich viele weg: Die Kristalle schmelzen. Erst wenn es kälter ist, halten sie sich wieder. Für Bleikristalle ist es umgekehrt das Zinn, das stört.",
+        "both": "Mehr Blei senkt also den Punkt, an dem Zinnkristalle kommen, und mehr Zinn den der Bleikristalle. Bei 62 % Zinn treffen sich die beiden Linien, im Modell bei 182 °C. Tiefer geht es mit diesen beiden Metallen nicht. Und nur hier wird das Lot bei einer einzigen Temperatur fest, wie ein reines Metall.",
+        "paste": "Jede andere Mischung wird dazwischen zu Brei: mit 60 % Zinn nur zwischen 188 und 182 °C, mit 40 % zwischen 235 und 182 °C. In der Elektronik stört das: Bewegt sich die Lötstelle im Brei, leitet sie danach vielleicht schlecht. Beim Löten von Rohren war es erwünscht: Den Brei konnte man um die Verbindung herum formen.",
+        "lead_free": "In der EU ist Blei in den meisten neuen Elektronikgeräten für den Alltag seit Juli 2006 eingeschränkt. An seine Stelle trat oft Zinn mit wenig Silber und Kupfer. Auch dort senkt der Zusatz den Schmelzpunkt, aber nur auf 217 °C: 15 Grad unter reinem Zinn, 35 Grad über dem Lot mit Blei.",
+        "salt": "Dasselbe tut Salz mit Eis:"
+      },
+      "symbols": {
+        "s": "Anteil der Schmelze am Gewicht",
+        "c": "Zinn in der Legierung",
+        "cS": "Zinn in der Schmelze",
+        "cK": "Zinn in den Kristallen",
+        "x": "Anteil eines Metalls an den Atomen; in der Energie G jener des Zinns",
+        "dH": "Schmelzwärme des reinen Metalls: Blei 4774, Zinn 7029",
+        "R": "Gaskonstante, 8.314",
+        "T": "Temperatur",
+        "Tm": "Schmelzpunkt des reinen Metalls: Blei 600.6, Zinn 505.1",
+        "dt": "Dauer des Halts",
+        "m": "Gewicht der Legierung, 100 g",
+        "h": "Wärme, die ein Gramm des Rests beim Erstarren abgibt",
+        "K": "Wärmeverlust je Grad über der Raumtemperatur, angenommen 0.1",
+        "TE": "Temperatur des Halts, 182.2",
+        "TR": "Temperatur des Raums, 25",
+        "mu": "chemisches Potenzial: Energie je Mol von i in Schmelze (S) und Kristallen (K)",
+        "i": "das Metall: Blei (Pb) oder Zinn (Sn)",
+        "G": "Gibbs-Energie je Mol der Mischung",
+        "Gi": "dieselbe für die reinen Metalle in der gleichen Form",
+        "L": "was die Mischung kostet, je nach Temperatur",
+        "H": "Wärme im Tiegel",
+        "t": "Zeit seit dem Giessen"
+      }
+    },
+    "checks": {
+      "cases": {
+        "solder": {
+          "lowest": {
+            "title": "Der tiefste Schmelzpunkt",
+            "setting": "62.1 % Zinn, der Augenblick, in dem das Thermometer stehen bleibt.",
+            "reads": "Wikipedia: 63/37, das eutektische Lot, hat mit 183 °C den tiefsten Schmelzpunkt aller Zinn-Blei-Legierungen.",
+            "why": "Prüft die gerechnete Temperatur an der üblichen. Die Seite findet 182.2 °C, wie die Rechnung des NIST; das sind 0.8 Grad weniger."
+          },
+          "crystals": {
+            "title": "Zinn in den Bleikristallen",
+            "setting": "40 % Zinn, der Augenblick, in dem der Halt beginnt.",
+            "reads": "NIST, System Pb-Sn: Bei 182.2 °C enthalten die bleireichen Kristalle 18.91 % Zinn.",
+            "why": "Prüft, ob die Seite die Gleichgewichte richtig löst. Beide rechnen mit derselben Beschreibung der Metalle."
+          },
+          "sixty": {
+            "title": "Lötzinn mit 60 % Zinn",
+            "setting": "60 % Zinn, gleich nach dem Giessen.",
+            "reads": "Wikipedia: Das Lot 60/40 schmilzt bei 188 °C.",
+            "why": "Prüft die Linie, an der das Erstarren beginnt, neben dem tiefsten Punkt. Unterhalb davon ist das Lot noch ein Brei, bis 182 °C."
+          },
+          "lever": {
+            "title": "Wie viel am Halt noch flüssig ist",
+            "setting": "40 % Zinn, der Augenblick, in dem der Halt beginnt.",
+            "reads": "Wikipedia: die Hebelregel. NIST: 62.13 % Zinn in der Schmelze, 18.91 % in den Kristallen.",
+            "why": "Prüft die Gramm im Tiegel von Hand.",
+            "step": "Von den Kristallen zur Legierung sind es 40 − 18.91 = 21.09 Prozentpunkte, von den Kristallen zur Schmelze 62.13 − 18.91 = 43.22. Der Anteil der Schmelze ist 21.09/43.22; von 100 g sind das 48.8 g."
+          },
+          "halt": {
+            "title": "Der Halt von reinem Zinn",
+            "setting": "Reines Zinn, der Augenblick, in dem der Halt beginnt.",
+            "reads": "Wikipedia: Zinn schmilzt bei 231.93 °C und braucht dafür 7.03 kJ/mol; ein Körper verliert Wärme im Verhältnis zum Temperaturunterschied; beim Phasenübergang bleibt die Temperatur stehen.",
+            "why": "Prüft die Zeit am Thermometer, für die angenommenen 0.1 W je Grad.",
+            "step": "7030 J/mol durch 118.71 g/mol sind 59.2 J/g, für 100 g also 5922 J. Der Tiegel ist 206.93 Grad wärmer als der Raum und verliert 20.7 W. 5922 J durch 20.7 W geben 286 s."
+          },
+          "ideal": {
+            "title": "Wo sich die Schätzungen kreuzen",
+            "setting": "35.3 % Zinn, gleich nach dem Giessen. Die Schätzung steht im Bild unter dem Versuch, nicht im Tiegel.",
+            "reads": "Wikipedia: die Formel für die ideale Lösung; Zinn 505.08 K und 7.03 kJ/mol, Blei 600.61 K und 4.77 kJ/mol.",
+            "why": "Prüft die einfachste Schätzung mit den Schmelzwärmen einer anderen Quelle. Die Legierung selbst bleibt nur bis 182 °C flüssig, nicht bis 80.",
+            "step": "Am Kreuzungspunkt erstarren beide Metalle aus derselben Schmelze. Dann müssen ihre Anteile an den Atomen zusammen 1 ergeben. Bei 353.4 K sind es für Zinn 0.487 und für Blei 0.513; das sind 80 °C."
+          }
+        }
+      },
+      "symbols": {
+        "solder_TE": "tiefster Schmelzpunkt",
+        "solder_cK": "Zinn in den Kristallen",
+        "solder_cS": "Zinn in der Schmelze",
+        "solder_c": "Zinn in der Legierung",
+        "solder_dt": "Dauer des Halts",
+        "solder_m": "Gewicht der Legierung, 100 g",
+        "solder_h": "Wärme, die ein Gramm des Rests beim Erstarren abgibt",
+        "solder_K": "Wärmeverlust je Grad über der Raumtemperatur, angenommen 0.1",
+        "solder_TR": "Temperatur des Raums, 25",
+        "solder_T": "Temperatur",
+        "solder_R": "Gaskonstante, 8.314",
+        "solder_TS": "wo das Erstarren beginnt",
+        "solder_mS": "Schmelze im Tiegel",
+        "solder_Tm": "Schmelzpunkt von Zinn",
+        "solder_xi": "Anteil des Metalls i an den Atomen der Schmelze",
+        "solder_dHi": "Schmelzwärme des Metalls i",
+        "solder_Ti": "Schmelzpunkt des Metalls i"
+      }
+    }
+  }
+}

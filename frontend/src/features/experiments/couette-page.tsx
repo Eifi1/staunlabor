@@ -9,6 +9,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
 import { CouetteComputed, CouetteModel, CouetteTrick } from "./couette-sections";
 import { FrontView, GapView, PlaneView } from "./couette-views";
+import { CHECKS } from "./checks/couette";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
@@ -97,6 +98,7 @@ export function CouettePage() {
   return (
     <ExhibitFrame
       exhibit="couette"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.couette.at.cylinders")}</p>

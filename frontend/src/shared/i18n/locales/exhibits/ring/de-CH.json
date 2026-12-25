@@ -1,0 +1,203 @@
+{
+  "experiments": {
+    "ring": {
+      "at": {
+        "build": "Eine Spule, aus der ein langer Eisenkern senkrecht nach oben ragt. Auf den Kern lassen sich Ringe stecken: aus Aluminium, aus Kupfer, einer mit einem Schlitz, und einer kommt eben aus flüssigem Stickstoff.",
+        "press": "Ein Druck auf den Knopf, und der Aluminiumring schiesst über einen Meter hoch, der gekühlte noch höher. Der geschlitzte rührt sich nicht.",
+        "float": "Wird der Strom langsam hochgedreht und bleibt er an, schwebt ein Ring einige Zentimeter über der Spule."
+      },
+      "view": "Die Spule mit dem Eisenkern und der Ring, bis drei Meter über der Spule",
+      "closeup": "Die Spule und der Ring aus der Nähe, mit der Schwebehöhe des Rings",
+      "kinds": {
+        "aluminium": "Aluminium",
+        "copper": "Kupfer",
+        "slit": "Geschlitzt",
+        "cold": "Gekühlt"
+      },
+      "play": {
+        "title": "Den Knopf drücken",
+        "hint": "Wählen Sie einen Ring und drücken Sie den Knopf: Der Strom fliesst eine Fünftelsekunde lang. Oder lassen Sie den Strom an: Er wird in zwei Sekunden hochgedreht, und der Ring schwebt. In Zeitlupe zeigt die Nahaufnahme, wie die Ströme in Spule und Ring wechseln: • aus dem Bild heraus, × hinein.",
+        "ring": "Ring",
+        "press": "Drücken",
+        "reset": "Ring zurücklegen",
+        "hold": "Strom anlassen",
+        "hold_hint": "Der Strom wird in zwei Sekunden hochgedreht und bleibt an, bis Sie ihn ausschalten.",
+        "waiting": "Der Ring liegt auf der Spule.",
+        "flew": "Höchster Punkt: {{m}} m über der Spule.",
+        "ramping": "Der Strom wird hochgedreht …",
+        "floating": "Der Ring schwebt; im Mittel trägt der Schub sein Gewicht {{cm}} cm über der Spule.",
+        "too_heavy": "Der Schub reicht nicht: Der Ring bleibt auf der Spule liegen.",
+        "released": "Strom aus: Der Ring fällt auf die Spule zurück.",
+        "still": "Der geschlitzte Ring bleibt liegen: Um ihn herum kann kein Strom fliessen.",
+        "flight_caption": "Bis drei Meter hoch; gestrichelt der höchste Punkt seit dem letzten Druck.",
+        "close_caption": "Gestrichelt die Schwebehöhe dieses Rings: {{cm}} cm.",
+        "close_none": "Dieser Ring schwebt nicht: Der Schub trägt ihn nirgends.",
+        "best": "Ihre Sprünge, je Ring"
+      },
+      "scope": {
+        "coil": "Spule",
+        "ring": "Ring",
+        "coil_axis": "Strom in der Spule",
+        "ring_axis": "Strom im Ring",
+        "time": "Zeit",
+        "caption": "Zwei Perioden, ab dem Nulldurchgang des Spulenstroms. Der Strom im Ring läuft dem in der Spule um {{lag}}° hinterher, mehr als eine Viertelperiode.",
+        "none": "Im geschlitzten Ring fliesst kein Strom; nur die Spule zeigt einen."
+      },
+      "figures": {
+        "z": "Höhe jetzt",
+        "peak": "Höchster Punkt",
+        "coil": "Spulenstrom (eff.)",
+        "ring": "Ringstrom (eff.)",
+        "mass": "Masse",
+        "resistance": "Widerstand",
+        "inductance": "Induktivität",
+        "lag": "Nachlauf φ",
+        "push": "Schub auf der Spule, in Gewichten",
+        "float": "Schwebehöhe",
+        "launch": "Sprunghöhe",
+        "tau": "Zeitkonstante L₂/R"
+      },
+      "change": {
+        "title": "Die Spannung ändern",
+        "hint": "Mit weniger Spannung fliesst weniger Strom, und der Schub fällt mit dem Quadrat. Die Zahlen gelten für den Ring, den Sie oben gewählt haben.",
+        "voltage": "Spannung",
+        "voltage_hint": "Der Effektivwert der Netzspannung an der Spule, 50 Hz. Angenommen sind 230 V.",
+        "status": "{{ring}}: springt {{m}} m hoch und schwebt bei {{cm}} cm.",
+        "heavy": "{{ring}}: Der Schub trägt den Ring nicht, er bleibt auf der Spule.",
+        "slit": "{{ring}}: kein Strom um den Ring, kein Schub."
+      },
+      "model": {
+        "intro": "Spule und Ring sind zwei Stromkreise, gekoppelt über den Eisenkern. Der Wechselstrom der Spule schickt einen Fluss durch den Kern und damit durch den Ring, fünfzigmal in der Sekunde hin und her. Das treibt einen Strom um den Ring, im Aluminiumring 4.4 kA.",
+        "ring": "Die Spannung im Ring kommt vom wechselnden Fluss der Spule, M·I₁. Gegen sie stehen der Widerstand des Rings und seine eigene Induktivität: Sein Strom will sich nicht schnell ändern.",
+        "lag": "Darum hinkt der Ringstrom seiner Spannung um φ hinterher: im Aluminiumring um 58.9°, im Kupferring um 69.1°, im gekühlten um 86.8°. Die Spannung selbst hinkt dem Spulenstrom schon um eine Viertelperiode hinterher, 90°.",
+        "force": "Die Kraft zwischen zwei Stromkreisen. Laufen ihre Ströme gleich, zeigt sie dorthin, wo die Kopplung M wächst; laufen sie gegeneinander, weg davon. Nach oben nimmt M ab: Gegenläufige Ströme stossen den Ring hoch.",
+        "mean": "Über eine Periode gemittelt. Ohne die Induktivität des Rings, L₂ = 0, wäre der Schub null: Der Ring würde eine Viertelperiode lang gestossen und die nächste gezogen. Sitzt der Aluminiumring auf der Spule, schiebt sie ihn mit 57 N, dem 98-fachen seines Gewichts; ihr Strom ist dabei 14.4 A.",
+        "float": "Der Fluss im Kern nimmt nach oben ab, hier angenommen exponentiell: alle 4 cm um den Faktor e. Der Schub fällt mehr als doppelt so schnell, denn M steckt zweimal darin, und mit dem Ring weiter weg zieht die Spule auch weniger Strom. Wo er gerade das Gewicht trägt, schwebt der Ring: der aus Aluminium 8.5 cm über der Spule.",
+        "cold": "Kühlen senkt den Widerstand: Aluminium leitet bei 80 K, −193 °C, 10.8-mal besser als bei 20 °C. Der Strom hinkt dann fast eine Viertelperiode hinterher, und der Schub wächst auf das 164-fache des Gewichts. Ein Schlitz dagegen macht R unendlich: kein Strom, kein Schub."
+      },
+      "symbols": {
+        "i1": "der Strom in der Spule",
+        "i2": "der Strom im Ring",
+        "l2": "die Induktivität des Rings auf dem Kern",
+        "r": "der Widerstand des Rings",
+        "m_mutual": "die Gegeninduktivität von Spule und Ring",
+        "t": "die Zeit",
+        "phi": "der Nachlauf des Ringstroms hinter seiner Spannung",
+        "omega": "die Kreisfrequenz des Netzes, 2π · 50 Hz",
+        "f": "die Kraft auf den Ring, nach oben",
+        "z": "die Höhe des Rings über der Spule",
+        "mean": "die Kraft, über eine Periode gemittelt",
+        "i1_rms": "der Effektivwert des Spulenstroms",
+        "k": "die Kopplung oben auf der Spule",
+        "l1": "die Induktivität der Spule",
+        "ell": "wie weit der Fluss den Kern hinaufreicht",
+        "zs": "die Schwebehöhe",
+        "m": "die Masse des Rings",
+        "g": "die Fallbeschleunigung",
+        "rho": "der spezifische Widerstand des Metalls",
+        "a": "der mittlere Radius des Rings",
+        "w": "die Wandstärke des Rings",
+        "h": "die Höhe des Rings",
+        "u": "die Netzspannung an der Spule",
+        "r1": "der Widerstand der Spule",
+        "m_prime": "wie schnell M mit der Höhe abnimmt, dM/dz",
+        "v": "das Tempo des Rings",
+        "mu": "die Reibung am Kern, als Anteil des Gewichts (angenommen 2 %)"
+      },
+      "computed": {
+        "intro": "Spule, Ring und Flug als ein System: zwei Gleichungen für die Ströme, zwei für den Ring. Das Runge-Kutta-Verfahren löst sie in Schritten von 0.1 ms, 200 je Periode des Netzes, im Browser mit denselben Schritten.",
+        "circuits": "Die Spannung jedes Kreises ist die Änderung seines Flusses; M ändert sich auch, weil der Ring fliegt.",
+        "motion": "Der Ring steigt, solange die Kraft sein Gewicht und seine Reibung am Kern übertrifft; auf der Spule bleibt er liegen, bis sie es tut.",
+        "switch": "Ein Druck schliesst den Schalter im Scheitel der Netzspannung, wo der Spulenstrom ohne Stoss einsetzt, und öffnet ihn nach 0.2 s beim nächsten Nulldurchgang des Spulenstroms. Nach 30 ms ist der Aluminiumring schon 12 cm hoch und 5.0 m/s schnell. Schlösse der Schalter im Nulldurchgang der Spannung, käme ein Stoss Gleichstrom dazu, der mit L₁/R₁ = 30 ms abklingt: Der Aluminiumring flöge 2.20 m hoch, der gekühlte 7.48 m. Die Energiebilanz – Netz gegen Wärme in Spule und Ring, Feld, Flug, Landungen und Schalter – schliesst auf weniger als 10⁻⁷.",
+        "build": "Die Abmessungen der Ausstellung sind nicht veröffentlicht und hier angenommen: 230 V und 50 Hz über eine Spule von 60 mH und 2 Ω, die Kopplung oben auf der Spule 0.5, Ringe 52 mm aussen, 36 mm innen und 20 mm hoch, aus den reinen Metallen. Die Induktivität des Rings, 0.121 µH, ist dreimal die eines solchen Rings in Luft, wie Ladera und Donoso sie auf ihrem Kern oben auf der Spule gemessen haben. Der Ring reibt am Kern mit 2 % seines Gewichts, auch das angenommen.",
+        "left_out": "Weggelassen: Das Eisen ist linear, ohne Sättigung und ohne Verluste – gerade einen Stoss beim Einschalten würde ein echter Kern dämpfen. Die Induktivität des Rings bleibt in jeder Höhe gleich, und der Kern hat kein oberes Ende: Der Ring fliegt im Modell beliebig hoch am Kern entlang. Dazu die Stromverdrängung im kalten Ring, seine Erwärmung, die beim Schweben R steigen lässt, und die Luft. Ohne die Reibung am Kern käme der schwebende Ring nie zur Ruhe: Sein Wippen wüchse langsam, weil die Ströme seiner Höhe einen Moment hinterherlaufen. Mit ihr steht er still, sobald der Strom oben ist; einen Sprung kostet sie 2 % der Höhe."
+      },
+      "sweet": {
+        "lag": "Der Trick ist die Verspätung. Die Spannung im Ring folgt dem Wechsel des Spulenstroms, eine Viertelperiode hinter ihm. Hätte der Ring nur Widerstand, flösse sein Strom genau so: Er würde eine Viertelperiode lang abgestossen und die nächste angezogen, im Mittel nichts. Seine Induktivität hält den Strom weiter zurück, im Aluminiumring um 58.9°: Nun laufen die beiden Ströme die meiste Zeit gegeneinander, und das Abstossen überwiegt.",
+        "copper": "Kupfer leitet 1.6-mal besser als Aluminium. Sein Strom hinkt mehr nach, 69.1°, und die Spule schiebt den Kupferring mit 75 N statt 57 N. Doch Kupfer ist 3.3-mal so schwer, der Ring wiegt 198 g statt 60 g. Das ist nur das 39-fache seines Gewichts statt das 98-fache: Der Kupferring springt 0.61 m hoch, der aus Aluminium 1.38 m.",
+        "cold": "Gekühlt hinkt der Strom im Aluminiumring um 86.8° nach, fast eine Viertelperiode: Der Schub ist das 164-fache seines Gewichts, und der Ring springt 2.53 m hoch. Schweben tut er nur wenig höher, bei 9.1 cm statt 8.5 cm: Der Schub fällt nach oben so steil, dass mehr davon den Ring kaum höher trägt."
+      },
+      "chart": {
+        "push": "Mittlerer Schub, in Gewichten",
+        "height": "Höhe über der Spule",
+        "weight": "Gewicht",
+        "caption": "Der Ring in jeder Höhe festgehalten, {{v}} V. Wo eine Linie die 1 kreuzt, trägt der Schub das Gewicht: Dort schwebt der Ring. Der geschlitzte spürt keinen Schub."
+      }
+    },
+    "checks": {
+      "cases": {
+        "ring": {
+          "lag": {
+            "title": "Der Ringstrom hinkt nach",
+            "setting": "Der Aluminiumring, auf der Spule festgehalten, 230 V; die Ströme über zehn Perioden ab 0.4 s.",
+            "reads": "Die Spannung im Ring hinkt dem Spulenstrom eine Viertelperiode nach; im Ring mit Widerstand R und Induktivität L₂ hinkt der Strom seiner Spannung um tan⁻¹(ωL₂/R) nach.",
+            "why": "Prüft die beiden Stromkreise im Schritt der Seite: Von Hand sind es 148.877°, aus den gerechneten Strömen dasselbe auf 10⁻⁹. Ohne die Induktivität des Rings wären es 90°, und der Ring bliebe liegen.",
+            "step": "Nach der ersten Quelle eilt an einer Spule die Spannung dem Strom eine Viertelperiode voraus, auch die Spannung M·dI₁/dt, die die Spule im Ring erzeugt; mit dem Minus des Induktionsgesetzes hinkt die treibende Spannung −M·dI₁/dt eine Viertelperiode nach. Die zweite gibt ohne Kondensator, mit X_L = ωL₂, den Nachlauf des Stroms dahinter: tan⁻¹(ωL₂/R). L₂ nach der dritten: der Ring als runder Draht seines Querschnitts, Y = 1, auf dem Kern dreimal."
+          },
+          "push": {
+            "title": "Der mittlere Schub",
+            "setting": "Der Aluminiumring, auf der Spule festgehalten, 230 V; die Kraft gemittelt über zehn Perioden ab 0.4 s.",
+            "reads": "Über eine Periode gemittelt schiebt die Spule den Ring mit ⟨F⟩ = I₁²·ω²L₂·M·(−M′)/(R² + ω²L₂²); den Spulenstrom I₁ geben die Gleichungen der beiden Kreise.",
+            "why": "Prüft die Kraft und die Kopplung im Schritt der Seite: von Hand 57.296 N, gerechnet dasselbe auf 10⁻⁷. Der Spulenstrom ist dabei 14.44 A statt 12.13 A ohne Ring: Der Ring lässt mehr Strom durch die Spule.",
+            "step": "Die erste Quelle gibt die Kraft zwischen zwei Kreisen, F = I_p·I_s·∂M/∂g. Die zweite die Spannung jedes Kreises als Änderung seines Flusses, λ = Σ L·i, und M = k·√(L₁L₂). Für Wechselstrom heisst das U = Z₁·I₁ + jωM·I₂ und 0 = jωM·I₁ + Z₂·I₂, mit Z = R + jωL wie in der dritten. Das Mittel von i₁·i₂ ist der Realteil von I₁·I₂*, und daraus folgt die Formel."
+          },
+          "float": {
+            "title": "Wo der Ring schwebt",
+            "setting": "Der Aluminiumring, Strom angelassen und in 2 s auf 230 V hochgedreht; seine mittlere Höhe von 3 s bis 4 s.",
+            "reads": "Der Ring schwebt, wo der mittlere Schub sein Gewicht trägt: ⟨F⟩(z) = m·g, mit M(z) = k·√(L₁L₂)·e^(−z/ℓ).",
+            "why": "Prüft den Flug gegen die Formel: Von Hand schwebt der Ring bei 8.481 cm, auf der Seite im Mittel bei 8.482 cm, um 10⁻⁴ höher. Er zittert mit 100 Hz um Hundertstelmillimeter, und unter der Schwebehöhe wächst der Schub schneller, als er darüber fällt.",
+            "step": "Mit dem mittleren Schub des vorigen Falls, in jeder Höhe mit dem Spulenstrom aus den beiden Kreisen, wird das Intervall von 0 bis 40 cm halbiert, bis ⟨F⟩ = m·g."
+          },
+          "cold": {
+            "title": "Kaltes Aluminium",
+            "setting": "Der gekühlte Ring: Aluminium bei 80 K statt 20 °C.",
+            "reads": "Der spezifische Widerstand eines reinen Metalls fällt beim Kühlen stark: Die Tabelle gibt für Aluminium 26.50 nΩ·m bei 293 K und 2.45 nΩ·m bei 80 K. Der Widerstand des Rings fällt im selben Verhältnis.",
+            "why": "Prüft die Werte, mit denen die Seite rechnet: Der gekühlte Ring hat 10.82-mal weniger Widerstand. Die Vorführung bestätigt die Folge: Der gekühlte Ring springt höher."
+          },
+          "slit": {
+            "title": "Der geschlitzte Ring",
+            "setting": "Der geschlitzte Aluminiumring, ein Druck auf den Knopf, 230 V.",
+            "reads": "Um einen geschlitzten Ring kann kein Strom fliessen: I₂ = 0, also auch keine Kraft.",
+            "why": "Prüft, dass ohne Ringstrom nichts schiebt: Der Ring bleibt bei 0 m liegen, wie der geschlitzte Ring der Vorführung. Nur die Spule zieht Strom, 12.13 A."
+          },
+          "energy": {
+            "title": "Die Energiebilanz",
+            "setting": "Der Aluminiumring, ein Druck auf den Knopf, eine Sekunde gerechnet.",
+            "reads": "Was das Netz liefert, wird Wärme in Spule und Ring, Feld der beiden Kreise, Höhe und Tempo des Rings, Reibung am Kern und ein kleiner Rest im Schalter.",
+            "why": "Prüft den Schritt der Seite: Das Netz liefert 65.50 J; 62.27 J heizen die Spule, 2.41 J den Ring, 0.79 J tragen den Ring 1.38 m hoch, 28 mJ gehen an die Reibung, 1.2 mJ bleiben im Schalter. Die Bilanz schliesst auf 2 · 10⁻⁸.",
+            "step": "Die erste Quelle gibt die Feldenergie gekoppelter Kreise, W = ½ Σ iₘ·Lₘₙ·iₙ, für zwei Kreise ½L₁I₁² + M·I₁I₂ + ½L₂I₂². Mit der Kraft der zweiten ist die Arbeit am Ring F·v = I₁I₂·M′·v, genau der Teil, um den sich das Feld anders ändert, wenn der Ring fliegt."
+          }
+        }
+      },
+      "symbols": {
+        "ring_lag": "der Nachlauf des Ringstroms hinter dem Spulenstrom",
+        "ring_omega": "die Kreisfrequenz, 2π · 50 Hz",
+        "ring_L2": "die Induktivität des Rings",
+        "ring_R": "der Widerstand des Rings",
+        "ring_F": "der mittlere Schub auf den Ring",
+        "ring_I1": "der Effektivwert des Spulenstroms",
+        "ring_M": "die Gegeninduktivität von Spule und Ring",
+        "ring_Mp": "die Änderung von M mit der Höhe, dM/dz",
+        "ring_U": "der Effektivwert der Netzspannung",
+        "ring_Z1": "die Impedanz der Spule, R₁ + jωL₁",
+        "ring_Z2": "die Impedanz des Rings, R + jωL₂",
+        "ring_zs": "die Schwebehöhe",
+        "ring_m": "die Masse des Rings",
+        "ring_k": "die Kopplung oben auf der Spule",
+        "ring_L1": "die Induktivität der Spule",
+        "ring_ell": "wie weit der Fluss den Kern hinaufreicht",
+        "ring_rho": "der spezifische Widerstand",
+        "ring_I2": "der Strom im Ring",
+        "ring_Fi": "die Kraft auf den Ring",
+        "ring_mains": "die Spannung des Netzes an der Spule",
+        "ring_I12": "die Ströme in Spule und Ring",
+        "ring_t": "die Zeit",
+        "ring_R1": "der Widerstand der Spule",
+        "ring_L12": "die Induktivitäten von Spule und Ring",
+        "ring_v": "das Tempo des Rings",
+        "ring_z": "die Höhe des Rings über der Spule",
+        "ring_W": "was an die Reibung, bei Landungen und im Schalter verloren geht"
+      }
+    }
+  }
+}

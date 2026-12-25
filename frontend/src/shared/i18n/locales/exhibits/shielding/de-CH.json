@@ -1,0 +1,169 @@
+{
+  "experiments": {
+    "shielding": {
+      "at": {
+        "sources": "Eine radioaktive Quelle sendet Strahlung aus, ein Zähler knackt bei jedem Treffer. Dazwischen stellt man Platten. Drei Arten gibt es zu prüfen: Alphateilchen (Heliumkerne), Betateilchen (schnelle Elektronen) und Gammastrahlung (Licht von sehr hoher Energie).",
+        "plates": "Bei der ersten Art verstummt der Zähler hinter einem einzigen Blatt Papier. Die zweite braucht einige Millimeter Aluminium. Bei der dritten knackt es auch hinter einer Bleiplatte weiter, nur seltener.",
+        "you": "Hier fliegen alle drei nebeneinander auf dieselbe Platte: Alpha aus Americium-241, Beta aus Yttrium-90, Gamma aus Cäsium-137. Sie bestimmen, woraus die Platte ist und wie dick."
+      },
+      "view_scene": "Alpha-, Beta- und Gammastrahlen fliegen von links auf dieselbe Platte, rechts zählt je ein Zähler, was durchkommt",
+      "view_share": "Wie viel von Alpha, Beta und Gamma durchkommt, je nach Dicke der Platte",
+      "view_reach": "Die Dicke, nach der Alpha und Beta enden, und die Dicke, die Gamma halbiert, in sechs Materialien",
+      "rays": {
+        "alpha": "Alpha",
+        "beta": "Beta",
+        "gamma": "Gamma"
+      },
+      "materials": {
+        "air": "Luft",
+        "paper": "Papier",
+        "water": "Wasser",
+        "aluminium": "Aluminium",
+        "concrete": "Beton",
+        "lead": "Blei"
+      },
+      "scene": {
+        "sent": "je Art gesendet:",
+        "through": "durchgekommen"
+      },
+      "chart": {
+        "axis": "Dicke in mm",
+        "caption": "Wie viel im Modell durch eine Platte aus dem gewählten Material kommt, je nach ihrer Dicke. Jede Zahl der Skala ist zehnmal so dick wie die vorige. Gestrichelt: Ihre Platte, die Punkte darauf sind die bisher gezählten Anteile."
+      },
+      "reach": {
+        "alpha": "α endet",
+        "beta": "β endet",
+        "gamma": "γ halbiert sich",
+        "caption": "Nach welcher Dicke Alpha und Beta im Modell enden (volle Punkte) und welche Dicke Gamma halbiert (Ringe). Von Strich zu Strich ist es hundertmal so dick."
+      },
+      "play": {
+        "title": "Eine Platte in den Weg stellen",
+        "hint": "Beginnen Sie mit dem Blatt Papier. Machen Sie die Platte dann dicker, oder nehmen Sie ein anderes Material: Bekommen Sie alle drei auf null?",
+        "burst": "{{count}} dazu",
+        "clear": "Zählung löschen",
+        "caption": "Die Platte ist immer gleich breit gezeichnet; wie dick sie ist, steht darunter. Ein Punkt bleibt stehen, wo ein Strahl endet, im Massstab der Platte. Alle fliegen hier gleich schnell.",
+        "material": "Die Platte ist aus",
+        "thickness": "Dicke der Platte",
+        "thickness_hint": "Von einem Hundertstel Millimeter bis zu einem Meter. Ein Blatt Büropapier ist rund 0.1 mm dick.",
+        "sound_hint": "Ein Knacken, wenn etwas durchkommt; mehrere zugleich geben ein einziges.",
+        "alpha_end": "Alpha endet nach",
+        "beta_end": "Beta endet nach",
+        "gamma_half": "Gamma halbiert sich alle",
+        "halvings": "Halbierungen in dieser Platte",
+        "one_in": "Von Gamma kommt durch: eines von",
+        "rare": "weniger als eines von einer Million",
+        "mass": "Masse der Platte",
+        "status": {
+          "plate": "{{material}}, {{thickness}}",
+          "percent": "{{value}} %",
+          "over": "mehr als {{value}} %",
+          "under": "weniger als {{value}} %",
+          "all": "{{plate}}: Alle drei kommen durch, Alpha ganz, Beta im Mittel zu {{beta}}, Gamma zu {{gamma}}.",
+          "alpha": "{{plate}}: Alpha bleibt stecken. Beta kommt im Mittel zu {{beta}} durch, Gamma zu {{gamma}}.",
+          "both": "{{plate}}: Alpha und Beta bleiben stecken. Gamma kommt im Mittel zu {{gamma}} durch."
+        }
+      },
+      "model": {
+        "intro": "Alle drei bringen viel Energie mit: Alpha hier 5.49 MeV, Beta bis zu 2.28 MeV, Gamma 0.66 MeV. Ein MeV, ein Megaelektronvolt, gewinnt eine Elementarladung, wenn sie eine Million Volt durchläuft. Aufgehalten werden sie von den Atomen in ihrem Weg. Darum zählt weniger die Dicke einer Platte als ihre Masse.",
+        "mass": "Die Masse, die auf jedem Quadratzentimeter im Weg steht: Dichte mal Dicke. Bei einem Blatt Büropapier sind es 0.008 g/cm², bei 5 mm Blei 5.7 g/cm².",
+        "alpha": "Ein Alphateilchen ist geladen und schwer. Es stösst ein Elektron nach dem anderen an, verliert jedes Mal ein wenig Energie und fliegt fast geradeaus weiter, bis sie aufgebraucht ist. Darum enden alle nach fast derselben Strecke. Aus Tabellen des US-Normeninstituts NIST folgen 41 mm Luft, 0.043 mm Wasser oder 0.024 mm Aluminium. Für Papier rechnet das Modell 0.055 mm: gut ein halbes Blatt.",
+        "beta": "Auch Betateilchen sind geladen, aber über siebentausendmal leichter als Alphateilchen. Sie werden hin und her geworfen und starten mit ganz verschiedener Energie. So werden sie von Anfang an weniger, ungefähr exponentiell. Nach der Reichweite R der schnellsten lässt das Modell die letzten enden.",
+        "beta_numbers": "In Aluminium bleibt im Modell nach je 0.51 mm die Hälfte übrig, und nach 4.1 mm ist Schluss; bis dorthin kommen vier von tausend. Wie viele es wirklich sind, hängt auch davon ab, wie Quelle, Platte und Zähler stehen: Vier Messwerte für Aluminium weichen bis zu 28 % von ihrem Mittel ab. Werden Betateilchen gebremst, entsteht zudem Röntgenstrahlung, in Blei nach einer Faustformel rund sechsmal so viel wie in Aluminium. Das Modell lässt sie weg.",
+        "gamma": "Ein Gammaquant, ein einzelnes Lichtteilchen, ist nicht geladen. Es fliegt ungestört, bis ein einziger Treffer es verschluckt oder aus der Bahn wirft. Die Chance dafür ist auf jedem Zentimeter gleich gross. So bleibt nach jeder Halbwertsdicke im Mittel die Hälfte übrig, und die Kurve erreicht nie null.",
+        "gamma_numbers": "Für die Gammastrahlung von Cäsium-137 sind das 5.5 mm Blei, 3.8 cm Beton oder 8.1 cm Wasser. Eine Messung von 2016 fand 5.6 mm Blei und 3.8 cm Beton. Zehn solche Schichten lassen eines von 1024 durch, zwanzig eines von rund einer Million.",
+        "weight": "Als Masse gerechnet liegen die Materialien nahe beisammen: Für eine Halbierung braucht es 6.2 g Blei auf jeden Quadratzentimeter, bei den anderen fünf 8.1 bis 9.3 g. Bei dieser Energie schirmt Blei vor allem ab, weil es so dicht ist.",
+        "distance": "Abstand hilft auch ohne Platte. Eine kleine Quelle verteilt ihre Strahlung auf eine immer grössere Kugel: doppelter Abstand, ein Viertel davon auf derselben Fläche.",
+        "distance_numbers": "Von 10 cm auf 1 m bleibt ein Hundertstel. Mit Blei bräuchte es dafür bei Cäsium-137 im Modell 3.7 cm. Die US-Umweltbehörde EPA nennt drei Grundsätze des Strahlenschutzes: Zeit, Abstand und Abschirmung."
+      },
+      "computed": {
+        "tables": "Alpha und Gamma liest die Seite aus Tabellen des NIST ab. Papier setzt sie aus Wasserstoff, Kohlenstoff und Sauerstoff zusammen; Beton nimmt sie für Alpha als Quarz. Die Reichweite der Betateilchen ist die Formel von Katz und Penfold (1952) für Aluminium. Das Modell nimmt sie als Masse für alle sechs Materialien; in Blei dürfte sie kürzer sein, eine Formel der NASA gibt dort 0.64 statt 1.10 g/cm². Wie schnell Betateilchen weniger werden, sagt eine Faustformel nach Thümmel.",
+        "random": "Für jedes Gammaquant zieht die Seite aus einer Zufallszahl u, wie tief es kommt. Für Betateilchen steht k mal Dichte anstelle von μ, und tiefer als R kommt keines.",
+        "scatter": "Darum schwankt die Zählung um die Kurve, wie bei einem echten Zähler. Hinter 5 mm Blei erwartet das Modell von 1000 Gammaquanten 532, und in rund zwei von drei Fällen liegt die Zahl zwischen 517 und 548. Die ersten tausend dieser Seite ergeben 554.",
+        "left_out": "Weggelassen sind: die Luft zwischen Quelle, Platte und Zähler, die Alphateilchen nach 4 cm schon allein aufhält; dass Alphateilchen gleicher Energie nicht alle genau gleich weit kommen; Gammaquanten, die nur aus der Bahn geworfen werden und trotzdem in den Zähler geraten, sodass hinter dicken Platten mehr ankommt als hier; die übrige Strahlung der drei Stoffe; und die natürliche Strahlung, bei der ein Zähler auch ohne Quelle knackt."
+      },
+      "sweet": {
+        "trick": "Alpha- und Betateilchen sind geladen. Sie geben ihre Energie in vielen kleinen Stössen an die Atome in ihrem Weg ab. Ist sie aufgebraucht, ist Schluss: Es gibt eine Dicke, die genügt. Für Alpha ist es weniger als ein Blatt Papier, für diese Betateilchen sind es rund vier Millimeter Aluminium.",
+        "gamma": "Gammastrahlung ist Licht. Ein Quant verliert unterwegs nichts, bis ein einziger Treffer es aus dem Strahl nimmt, und wo der kommt, entscheidet der Zufall. Darum gibt es keine Dicke, die genügt, nur eine, die halbiert: bei Cäsium-137 rund 5.5 mm Blei. Noch einmal so viel, und es bleibt ein Viertel. Zeigt der Zähler hinter einer dicken Platte null, heisst das nur: Von so wenigen Strahlen kam keiner durch.",
+        "detector": "In manchen Rauchmeldern steckt etwas Americium-241. Seine Alphateilchen machen die Luft in einer Kammer leitend, und Rauch stört den Strom und löst so den Alarm aus. Nach aussen kommen sie nicht: Dafür genügt laut EPA die Hülle aus Folie und Keramik."
+      },
+      "symbols": {
+        "sigma": "Masse der Platte je Fläche",
+        "rho": "Dichte des Materials",
+        "x": "Dicke der Platte",
+        "N": "Betateilchen, die durchkommen",
+        "N0": "Strahlen, die auf die Platte treffen",
+        "k": "wie schnell die Betateilchen weniger werden, in Aluminium 5.06 cm²/g",
+        "R": "Reichweite der schnellsten Betateilchen, 1.10 g/cm²",
+        "E": "grösste Energie der Betateilchen, als Zahl in MeV",
+        "Nx": "Gammaquanten, die durchkommen",
+        "mu": "Schwächungskoeffizient: Treffer je Zentimeter im Mittel",
+        "half": "Halbwertsdicke",
+        "Nr": "Strahlung auf einer Fläche im Abstand r",
+        "r0": "Abstand vorher",
+        "r": "Abstand nachher",
+        "depth": "Tiefe, in der das Quant getroffen wird",
+        "u": "Zufallszahl zwischen 0 und 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "shielding": {
+          "lead": {
+            "title": "Blei halbiert: 5.58 mm, gemessen",
+            "setting": "Blei, 5.58 mm dick: Von Gamma kommt gut die Hälfte nicht durch.",
+            "reads": "Mit einem Zähler für die Gammastrahlung von Cäsium-137 (662 keV) gemessen, halbiert Blei nach 0.5581 cm, Beton nach 3.8043 cm.",
+            "why": "Prüft die Halbwertsdicke gegen eine Messung. Die Seite rechnet aus der Tabelle des NIST 5.50 mm, 1.5 % weniger; erlaubt sind 3 %."
+          },
+          "air": {
+            "title": "Alpha in Luft: 41.2 mm",
+            "setting": "Luft, 41 mm dick: Hier enden die Alphateilchen gerade noch nicht.",
+            "reads": "Ein Alphateilchen von 5486 keV kommt in trockener Luft bei 15 °C und normalem Druck 4.051 cm weit.",
+            "why": "Prüft die Reichweite in Luft gegen die Angabe eines Hochschulpraktikums. Die Luft der Seite ist 20 °C warm und dünner: 40.51 mm · 1.2250/1.205 = 41.18 mm. Die Seite rechnet 41.42 mm."
+          },
+          "foil": {
+            "title": "Alpha in Aluminium: 25 Tausendstel Millimeter",
+            "setting": "Aluminium, 0.025 mm dick: eine dünne Folie, in der die Alphateilchen gerade enden.",
+            "reads": "Die Regel von Bragg und Kleeman: Die Reichweiten in zwei Stoffen verhalten sich umgekehrt wie ihre Dichten und wie die Wurzeln aus ihren Atommassen.",
+            "why": "Prüft die Reichweite in einem Metall mit einer Faustregel, ohne die Tabelle der Seite. Von Hand 24.8 µm, die Seite rechnet 24.4 µm.",
+            "step": "Die Regel kennt nur eine Atommasse je Stoff. Für Luft steht hier das Mittel nach Masse: 75.5 % Stickstoff, 23.2 % Sauerstoff und 1.3 % Argon geben 14.8. Dann ist 40 510 µm · 0.001225/2.699 · √(26.98/14.8) = 24.8 µm."
+          },
+          "metal": {
+            "title": "Beta in Aluminium: Schluss nach 4.1 mm",
+            "setting": "Aluminium, 4.1 mm dick: Die letzten Betateilchen enden.",
+            "reads": "Die NASA fasste 1972 Messungen an Elektronen von 1 bis 3 MeV in eine Formel für die Reichweite in g/cm², mit der Ladungszahl Z und der Atommasse A des Metalls; im Mittel weicht sie um 4.4 % ab.",
+            "why": "Prüft die Reichweite der schnellsten Betateilchen mit einer zweiten Formel. Von Hand: 2.28 · (2.096 · 0.48181 − 0.471) + 0.7 · 0.48181 − 0.453 = 1.113 g/cm², geteilt durch 2.699 g/cm³ sind das 4.12 mm; die Seite rechnet 4.06 mm."
+          },
+          "thin": {
+            "title": "Die Hälfte der Betateilchen: nach 0.53 mm",
+            "setting": "Aluminium, 0.53 mm dick: Knapp die Hälfte der Betateilchen kommt durch.",
+            "reads": "Vier gemessene Schwächungskoeffizienten von Aluminium für Betateilchen bis 2.28 MeV: 5.4062, 5.0000, 5.5700 und 3.5000 cm²/g.",
+            "why": "Prüft, wie schnell Betateilchen weniger werden. Das Mittel der vier ist 4.87 cm²/g, also 0.53 mm; die Seite rechnet 0.51 mm. Die vier weichen selbst bis zu 28 % vom Mittel ab, so viel ist auch erlaubt."
+          },
+          "ten": {
+            "title": "Zehn Halbwertsdicken: eines von 1024",
+            "setting": "Blei, zehnmal 5.5 mm, zusammen 55 mm.",
+            "reads": "Zehn Schichten, jede so dick wie eine Halbwertsdicke, lassen 2⁻¹⁰, also ein 1024stel der Strahlung durch.",
+            "why": "Prüft, dass jede Schicht wieder halbiert. Von Hand: ½ zehnmal mit sich malgenommen ist 1/1024 = 0.000977."
+          }
+        }
+      },
+      "symbols": {
+        "shielding_half": "Halbwertsdicke",
+        "shielding_mu": "Schwächungskoeffizient des Materials",
+        "shielding_R20": "Reichweite in Luft von 20 °C",
+        "shielding_R15": "Reichweite in Luft von 15 °C, 40.51 mm",
+        "shielding_rho15": "Dichte der Luft bei 15 °C, 0.001225 g/cm³",
+        "shielding_rho20": "Dichte der Luft bei 20 °C, 0.001205 g/cm³",
+        "shielding_RAl": "Reichweite in Aluminium",
+        "shielding_rhoAl": "Dichte von Aluminium, 2.699 g/cm³",
+        "shielding_AAl": "Atommasse von Aluminium, 26.98",
+        "shielding_Aair": "mittlere Atommasse der Luft, 14.8",
+        "shielding_E": "grösste Energie der Betateilchen, 2.28, als Zahl in MeV",
+        "shielding_ZA": "Ladungszahl durch Atommasse, bei Aluminium 0.48181",
+        "shielding_k": "Schwächungskoeffizient, Mittel der vier Messungen: 4.87 cm²/g",
+        "shielding_N": "Quanten, die durchkommen",
+        "shielding_N0": "Quanten, die auf die Platte treffen"
+      }
+    }
+  }
+}

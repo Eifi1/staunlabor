@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "seismometer": {
+      "at": {
+        "instrument": "A weight hangs in a frame on a soft spring. On the weight there is a pen, on the frame a sheet of paper. When the floor shakes, the frame shakes with it, and the pen draws a line on the paper. Seismographs work on this principle to this day, though mostly without paper.",
+        "page": "Here the floor first swings up and down twice a second. Watch the weight and the dashed line. Then make the floor slower, or move it yourself."
+      },
+      "view_scene": "A frame on a swinging floor, in it a weight on a spring with a pen, and a sheet with its line",
+      "view_strip": "The floor’s way and the pen’s line over the last 12 seconds",
+      "view_chart": "How much of the floor’s way is on the paper and how much the mass goes along, by the floor’s beat",
+      "view_trick": "Over a fast floor the paper is true to the way, over a slow one to the acceleration",
+      "scene": {
+        "mass": "Mass: {{mm}} mm",
+        "floor": "Floor: {{mm}} mm",
+        "caption": "The dashed line does not move, it marks the height of the mass at rest. When the floor rises, the paper rises with it and the pen draws downwards. It gets no further than 18 mm, where the paper ends."
+      },
+      "strip": {
+        "floor": "Floor’s way",
+        "written": "Pen’s line, turned over",
+        "ago": "{{s}} s ago",
+        "now": "now",
+        "caption": "The thick stroke is the floor, the thin one the line from the paper, top and bottom swapped. Where the two lie on each other, the instrument has measured correctly."
+      },
+      "chart": {
+        "title": "Share of the floor’s way, once settled",
+        "paper": "on the paper",
+        "mass": "the mass’s movement",
+        "push": "read as acceleration",
+        "own": "own beat",
+        "foot": "Floor’s beat, in seconds",
+        "foot_trick": "Floor’s beat over the mass’s own beat",
+        "caption": "On the left the floor swings fast, on the right slowly. At 1 the swing on the paper is as large as the floor’s; whether the two also swing at the same time is seen on the strip above. To the right of the mass’s own beat there is less and less on it, for the mass goes along."
+      },
+      "play": {
+        "title": "Shake the floor",
+        "hint": "Set the floor’s beat to 10 s and watch what the mass does. Or drag the floor in the drawing up and down yourself. “Jerk” lifts it all of a sudden.",
+        "jerk": "Jerk",
+        "shake": "Who moves the floor?",
+        "wave": "it swings",
+        "hand": "your hand",
+        "ground": "Floor’s beat",
+        "ground_hint": "How long the floor takes to go up and down once.",
+        "amplitude": "Floor’s way",
+        "amplitude_hint": "How far the floor goes up and down from its middle.",
+        "height": "Floor’s height",
+        "height_hint": "Where your hand puts the floor. It follows at 100 mm a second at most.",
+        "own": "Mass’s own beat",
+        "own_hint": "How long the mass takes for one swing on its spring once it is pushed. Longer means a softer spring or more mass.",
+        "damping": "Damping",
+        "damping_hint": "How strongly the damper under the mass brakes. From 100 % on it no longer swings to and fro after a push.",
+        "written": "Paper, once settled",
+        "mass": "Mass, once settled",
+        "accel": "Floor’s greatest acceleration",
+        "next": "After a push: next swing",
+        "string": "String pendulum of the same beat",
+        "status": {
+          "true": "Once settled, the pen’s swing is as large as the floor’s, to within 5 %: ±{{written}} mm for ±{{floor}} mm. The mass itself moves by ±{{mass}} mm.",
+          "more": "The pen writes too much: once settled ±{{written}} mm for ±{{floor}} mm. With so little damping this beat sets the mass swinging, it moves by ±{{mass}} mm.",
+          "less": "The pen writes too little: once settled ±{{written}} mm for ±{{floor}} mm. The mass goes along with the floor, by ±{{mass}} mm.",
+          "off": "The pen hits the edge of the paper. Once settled it would have to write ±{{written}} mm for ±{{floor}} mm of the floor: the mass is set swinging, by ±{{mass}} mm.",
+          "hand": "Now your hand moves the floor. The pen writes down quick movements. Hold the floor still at a new height, and in time it goes back to its zero line as if nothing had happened.",
+          "late": "Once settled the pen swings about as far as the floor, ±{{written}} mm for ±{{floor}} mm, but shifted in time: the two lines do not lie on each other. The mass moves by ±{{mass}} mm."
+        }
+      },
+      "model": {
+        "intro": "The frame stands on the floor, so it moves with it. The mass hangs on a spring and, being inert, tends to stay where it is. All the pen can write is how far the two are apart. The figures here are for the instrument of the start, with 5 s and 70 % damping.",
+        "motion": "z says how far the floor stands above the mass, measured from rest. That is the line on the paper. The floor’s acceleration drives it, spring and damper bring it back.",
+        "settled": "This is how large the line gets when the floor swings steadily. Twice a second is ten times as fast as the mass by itself: then 5 mm are 5.0 mm on the paper. At 10 s only 1.2 mm are left.",
+        "mass": "The mass does not stand quite still either. At two swings a second it still moves by 0.7 mm, 14 % of the floor’s way. That is mostly the damper, which drags it along. At 10 s it is 5.9 mm, more than the floor itself.",
+        "slow": "When the floor swings much more slowly than the mass, the equation gets simpler. Then the paper no longer shows the floor’s way but its acceleration. The stiffer the spring, the smaller the line.",
+        "damping": "Why brake the mass at all? With only 5 % damping it would stand stiller over a fast floor, moving by 0.07 mm. But at its own beat it would swing ten times as far as the floor, and after every push it would swing on for long.",
+        "swings": "This is how large each swing after a push is compared with the one before it on the other side. At 70 % damping 4.6 % are left, at 5 % still 85 %. From 100 % on the mass no longer swings to and fro.",
+        "real": "Modern seismometers have neither paper nor pen. Many hold the mass almost motionless in its case with an electric force and measure how much force that takes. Usually there are three together: for up and down, north–south and east–west."
+      },
+      "computed": {
+        "lines": "The floor’s way is taken every 0.002 s and runs in a straight line in between. On a straight line the floor does not accelerate, so the mass swings freely against the frame. For that there is an exact solution.",
+        "step": "One step: distance and speed at its start become those at its end. Above 100 % damping, cosh and sinh take the place of cos and sin.",
+        "exact": "At each corner of the lines only the floor’s speed jumps, never the mass’s. So any movement can be computed, your hand’s too. After a jerk of 5 mm the pen of the starting instrument draws 4.8 mm, swings 1.05 mm to the other side and is back to within 0.05 mm after 4.2 s.",
+        "left_out": "Not in the model: the pen’s friction, the spring’s weight and a floor that tilts. A horizontal seismograph can hardly tell a tilt from an acceleration. At the paper’s edge the pen stops in the drawing, while the computation runs on."
+      },
+      "sweet": {
+        "answer": "How does one measure a shaking floor when everything shakes with it? One hangs something up so loosely that it hardly comes along. Against that mass one then sees how the floor moves.",
+        "limit": "But the mass is loose enough only for movements faster than its own beat. It follows a slow floor, and little is left on the paper. A floor that rises and stays up is forgotten by the pen altogether.",
+        "two": "In return the same instrument can do two things, here with 70 % damping. If the floor is five times faster than the mass, the paper is true to the way. If it is five times slower, only 4 % of the way are left, but the line now shows the acceleration, and shows it correctly.",
+        "gate": "If slow earthquake waves are to get onto the paper too, the mass must be slower still. A pendulum on a string would be 6.2 m long for 5 s and some 100 m for 20 s. Many seismographs therefore hang the mass like a garden gate on an almost vertical axis. 30 cm long and tilted by 0.2 degrees, it swings as slowly as the pendulum of 100 m.",
+        "quake": "What can be read from the lines of several seismographs:",
+        "house": "A whole house that stands as loosely as this mass:"
+      },
+      "trick": {
+        "caption": "With 70 % damping. On the left the floor is faster than the mass, there the way is true. On the right it is slower, there the acceleration is. The two curves are mirror images."
+      },
+      "symbols": {
+        "z": "the line on the paper: floor minus mass",
+        "xdd": "the floor’s acceleration",
+        "omega0": "angular frequency of the mass on its spring",
+        "T0": "the mass’s own beat",
+        "T": "the floor’s beat",
+        "h": "damping, 1 means 100 %",
+        "Z": "greatest swing on the paper",
+        "X": "the floor’s greatest way",
+        "Y": "the mass’s greatest way",
+        "r": "how many times faster the floor swings than the mass by itself",
+        "q": "one swing over the one before it on the other side",
+        "z01": "the line on the paper at the step’s start and end",
+        "w01": "the floor’s speed against the mass at the start and end",
+        "tau": "length of a step, 0.002 s",
+        "E": "what one step’s damping leaves",
+        "C": "short for the cosine",
+        "S": "short for the sine over the angular frequency",
+        "omegad": "angular frequency of the damped mass"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "seismometer_xdd": "the floor’s acceleration",
+        "seismometer_omega0": "angular frequency of the mass on its spring",
+        "seismometer_T0": "the mass’s own beat",
+        "seismometer_T": "the floor’s beat",
+        "seismometer_h": "damping, 1 means 100 %",
+        "seismometer_Z": "greatest swing on the paper",
+        "seismometer_X": "the floor’s greatest way",
+        "seismometer_Y": "the mass’s greatest way",
+        "seismometer_q": "one swing over the one before it on the other side",
+        "seismometer_omega": "the floor’s angular frequency",
+        "seismometer_j": "the imaginary unit, j² = −1",
+        "seismometer_M": "the mass that carries the pen",
+        "seismometer_D": "the damper’s force per speed",
+        "seismometer_dz": "swing on the paper",
+        "seismometer_l": "length of the pendulum’s string",
+        "seismometer_g": "acceleration of free fall"
+      },
+      "cases": {
+        "seismometer": {
+          "fast": {
+            "title": "Fast floor: 5.0 mm for 5 mm",
+            "setting": "The floor swings by 5 mm twice a second, the mass by itself in 5 s, with 70 % damping.",
+            "reads": "The greatest swing on the paper.",
+            "why": "Checks against the manual’s formula that the paper shows a fast floor correctly. The source works with complex numbers, the page without."
+          },
+          "mass": {
+            "title": "The mass moves by 0.70 mm",
+            "setting": "The floor swings by 5 mm twice a second, the mass by itself in 5 s, with 70 % damping.",
+            "reads": "The mass’s greatest way, seen from the room.",
+            "why": "Checks how still the mass really stands. It is 14 % of the floor’s way.",
+            "step": "The manual gives the mass’s movement relative to the ground. Adding the floor’s own way gives the mass’s way in the room: Y = X + Z, added as complex numbers."
+          },
+          "corner": {
+            "title": "At its own beat: ten times too much",
+            "setting": "Floor and mass both have a beat of 5 s, the floor goes by 1 mm, the damping is 5 %.",
+            "reads": "The swing on the paper over the floor’s way.",
+            "why": "Checks what happens without strong damping. At its own beat only the damper counts."
+          },
+          "slow": {
+            "title": "Slow floor: the paper shows the acceleration",
+            "setting": "The floor goes up and down by 10 mm once in 10 s, the mass swings by itself in 0.5 s, with 70 % damping.",
+            "reads": "The swing on the paper, turned into the floor’s acceleration by the formula.",
+            "why": "Checks the paper’s second reading. The formula holds for slow movements only, so one part in ten thousand is allowed."
+          },
+          "halfwave": {
+            "title": "After a jerk: each swing 4.3 % of the one before",
+            "setting": "The floor rises by 5 mm with a jerk and stays up. The damping is 71 %, exactly 1 over the root of 2.",
+            "reads": "The pen’s third turning point over the second.",
+            "why": "Checks the stepwise computation with which the page also follows your hand. It is read every 0.002 s, hence the small deviation."
+          },
+          "string": {
+            "title": "2 s take 1 m of string",
+            "setting": "The mass’s own beat is 2 s.",
+            "reads": "The length of the string pendulum with the same beat.",
+            "why": "Checks why slow seismographs are not simple pendulums. The source says “nearly 2 seconds” for 1 m, so 1 % is allowed."
+          }
+        }
+      }
+    }
+  }
+}

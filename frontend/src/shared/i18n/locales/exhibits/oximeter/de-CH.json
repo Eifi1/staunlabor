@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "oximeter": {
+      "at": {
+        "clip": "Ein Clip klemmt an der Fingerspitze. Oben leuchten zwei Lämpchen, eines rot, eines infrarot, das Auge sieht nur das rote. Unten misst ein Lichtfühler, was durch den Finger kommt, und kurz darauf steht da: 98 %. So viel vom roten Blutfarbstoff trägt gerade Sauerstoff.",
+        "problem": "Dabei bleibt fast alles Licht im Finger stecken: in Haut, Knochen, Muskeln und in den Venen. Jeder Finger ist anders dick und anders gefärbt, und niemand hat ihn vorher ausgemessen. Woher weiss der Clip, was davon das Blut in den Arterien war?",
+        "you": "Hier sehen Sie in einen gerechneten Finger hinein. Stellen Sie ein, wie viel Sauerstoff sein Blut trägt, und versuchen Sie dann, den Clip zu täuschen. An Ihnen selbst wird nichts gemessen."
+      },
+      "view_clip": "Der Clip am Finger von der Seite: zwei Lampen oben, der Lichtfühler unten, daneben die Anzeige",
+      "view_trace": "Wie hell das rote und das infrarote Licht über drei Herzschläge ankommt",
+      "view_reading": "Die Anzeige über dem Verhältnis R, mit Eichung und nach dem blossen Gesetz",
+      "view_spectrum": "Wie stark der Blutfarbstoff mit und ohne Sauerstoff das Licht schluckt, über der Wellenlänge",
+      "scene": {
+        "red": "Rot 660 nm",
+        "infrared": "Infrarot 940 nm",
+        "artery": "Arterie",
+        "vein": "Vene",
+        "shows": "Der Clip zeigt",
+        "arteries": "in den Arterien",
+        "beating": "das Blut, das pulst"
+      },
+      "trace": {
+        "axis": "Herzschläge",
+        "caption": "Das Licht, das unten ankommt, jede Farbe gemessen an ihrem hellsten Moment. Bei jedem Schlag schwellen die Arterien an und es wird etwas dunkler. Achten Sie auf den Massstab links: Er passt sich an."
+      },
+      "reading": {
+        "axis": "Verhältnis R: rote Delle durch infrarote Delle",
+        "arteries": "Arterien",
+        "calibration": "mit Eichung",
+        "law": "blosses Gesetz",
+        "caption": "So wird aus dem Verhältnis eine Zahl. Der Punkt ist Ihr Finger auf der gewählten Linie, gepunktet das Blut in den Arterien. Liegt der Punkt auf der gepunkteten Linie, stimmt die Anzeige."
+      },
+      "spectrum": {
+        "axis": "Wellenlänge (nm)",
+        "empty": "ohne Sauerstoff",
+        "loaded": "mit Sauerstoff"
+      },
+      "play": {
+        "title": "Täuschen Sie den Clip",
+        "hint": "Lassen Sie erst fast kein rotes Licht mehr durch und machen Sie dann den Puls schwach. Bleibt die Anzeige stehen? Versuchen Sie es danach mit einer bewegten Hand.",
+        "caption": "Die Zahlen unter dem Clip sagen, wie viel Licht zwischen zwei Schlägen durchkommt; Haut und Knochen im Modell sind angenommen. Arterie und Vene sind viel zu dick gezeichnet. Was in den Arterien ist, weiss nur diese Seite, nicht der Clip.",
+        "reads": "Der Clip rechnet",
+        "reads_calibration": "mit Eichung",
+        "reads_law": "mit blossem Gesetz",
+        "dim": "Kaum Rot",
+        "weak": "Schwacher Puls",
+        "moved": "Hand bewegt",
+        "back": "Ausgangslage",
+        "saturation": "Sauerstoff in den Arterien",
+        "saturation_hint": "So viel vom Blutfarbstoff in den Arterien trägt Sauerstoff. Je weniger, desto dunkler rot ist das Blut. Die Marken: 98, die Ausgangslage, und 85.5, wo beide Farben gleich tief einbrechen.",
+        "red_through": "Rot, das durchkommt",
+        "red_through_hint": "So viel vom roten Licht kommt zwischen zwei Schlägen unten an. Dicker Finger, dunkler Filter: Im Modell schwächt beides nur das Licht.",
+        "layer": "Stärke des Pulses",
+        "layer_hint": "Um so viel mehr Blut muss das rote Licht auf der Höhe des Schlags durchqueren als zwischen zwei Schlägen.",
+        "veins": "Anteil der Venen am Puls",
+        "veins_hint": "In einer bewegten Hand schwappt auch Blut in den Venen. Es hat schon Sauerstoff abgegeben, hier angenommen 25 Prozentpunkte.",
+        "red_tile": "Delle im Rot",
+        "infrared_tile": "Delle im Infrarot",
+        "ratio_tile": "Verhältnis R",
+        "calibrated_tile": "Anzeige mit Eichung",
+        "law_tile": "nach blossem Gesetz",
+        "status": {
+          "fits": "Der Clip zeigt {{read}} %, in den Arterien sind es {{arteries}} %.",
+          "dim": "Fast kein Rot kommt mehr durch, doch die Anzeige bleibt davon unberührt: {{read}} % bei {{arteries}} % in den Arterien.",
+          "veins": "Die Venen pulsieren mit, und der Clip hält alles, was pulst, für Arterienblut: Er zeigt {{read}} %, in den Arterien sind es {{arteries}} %.",
+          "law": "Ohne Eichung rechnet der Clip, als ginge das Licht geradeaus: Er zeigt {{read}} %, in den Arterien sind es {{arteries}} %.",
+          "low": "So tief unten passt die gerade Linie der Eichung im Modell nicht mehr so gut: {{read}} % statt {{arteries}} %."
+        }
+      },
+      "model": {
+        "intro": "Der Blutfarbstoff heisst Hämoglobin. Mit Sauerstoff ist er hellrot, ohne dunkelrot: Ohne Sauerstoff schluckt er vom roten Licht zehnmal so viel. Beim infraroten ist es umgekehrt, da schluckt er ohne Sauerstoff nur gut halb so viel wie mit.",
+        "beer": "Jede weitere Schicht Blut lässt denselben Anteil des Lichts durch. Das ist das Gesetz von Beer und Lambert: Was durchkommt, nimmt mit der Dicke der Schicht nach Zehnerpotenzen ab.",
+        "colour": "Wie stark das Blut schluckt, hängt davon ab, wie viel seines Farbstoffs Sauerstoff trägt. Es liegt zwischen dem vollen und dem leeren Farbstoff, im selben Verhältnis gemischt.",
+        "ratio": "Der Clip vergleicht für jede Farbe das hellste Licht mit dem dunkelsten desselben Schlags. Haut und Knochen fallen heraus, weil sie sich nicht ändern. Rot durch Infrarot geteilt, fällt auch die Dicke der Blutschicht weg.",
+        "ratio_numbers": "In der Ausgangslage ist die rote Delle 2.0 % tief und die infrarote 4.2 %, gemessen als ln(I₀/I). Das ergibt R = 0.48. Im Modell sind bei 85.5 % Sauerstoff beide Dellen gleich tief, und bei 70 % ist R = 1.73. Blaney, Sassaroli und Fantini nennen dort rund 1.4: So tief unten ist das Modell ungenau.",
+        "calibration": "Von R zur Anzeige führt eine Gerade. Diese hier steht in einer Bauvorlage von Texas Instruments und ist in der Fachliteratur verbreitet. Sie stammt nicht aus dem Gesetz, sondern aus Messungen an Menschen.",
+        "volunteers": "Warum eichen? Licht geht nicht gerade durch den Finger, es wird im Gewebe hin und her gestreut, und rotes legt dabei im pulsierenden Blut einen längeren Weg zurück als infrarotes. Das blosse Gesetz mit gleich langen Wegen zeigt im Modell 91.6 statt 98 %. Darum misst man an gesunden Freiwilligen R und zugleich den Sauerstoff in Blutproben und legt eine Linie hindurch, für jede Art von Sensor neu.",
+        "skin": "Im Modell ist es gleichgültig, wie viel Licht die Haut schluckt. In Wirklichkeit nicht ganz: Die US-Behörde FDA zählt auf, was die Genauigkeit beeinflussen kann, etwa schlechte Durchblutung, Hautpigment, dicke oder kalte Haut, Rauchen und Nagellack. Zwischen heller und dunkler Haut gebe es nach heutigem Wissen Unterschiede in der Genauigkeit.",
+        "monoxide": "Mit zwei Farben lassen sich nur zwei Arten Blutfarbstoff trennen, mit und ohne Sauerstoff. Trägt er stattdessen Kohlenmonoxid, geht die Rechnung nicht auf. Die US-Gesundheitsbehörde CDC schreibt, das übliche Pulsoximeter mit zwei Wellenlängen sei dann nicht genau."
+      },
+      "computed": {
+        "law": "Das Gesetz lässt sich nach dem Sauerstoffanteil S auflösen. Mit ℓ = 0.65 gibt es im Modell genau das Blut zurück, das pulst; mit ℓ = 1 ist es das blosse Gesetz.",
+        "solved": "Gerechnet wird direkt, ohne Schritte in der Zeit: aus der Schicht Blut das Licht im hellsten und im dunkelsten Moment, daraus die beiden Dellen, das Verhältnis und die Anzeige. Die Zahlen für den Blutfarbstoff sind Scott Prahls Tabelle, 150 Gramm davon im Liter Blut. Dass infrarotes Licht im pulsierenden Blut nur 0.65-mal so weit läuft wie rotes, ist der Wert von Blaney, Sassaroli und Fantini (2024), mit dem Gesetz und Eichgerade zwischen 90 und 100 % zusammenpassen.",
+        "left_out": "Nicht im Modell: Dieser Umweg ändert sich mit dem Blut und von Finger zu Finger; hier bleibt er fest. Auch Rauschen und Streulicht fehlen, die ein schwaches Signal unzuverlässig machen, ebenso, dass die Lämpchen nicht nur eine einzige Farbe aussenden. Die Form des Pulses ist angenommen."
+      },
+      "sweet": {
+        "beat": "Der Trick: Der Clip schaut nur auf das, was sich im Takt des Herzens ändert. Haut, Knochen und ruhiges Venenblut sind bei jedem Schlag gleich, das Blut in den Arterien aber wird bei jedem Schlag mehr. Darum darf fast alles Licht verloren gehen: Mit 200-mal weniger Rot bleibt die Anzeige im Modell genau gleich.",
+        "colours": "Dazu braucht es zwei Farben. Eine allein sähe nur, dass mehr Blut kam, nicht welches. Sauerstoffarmes Blut verdunkelt vor allem das Rot, sauerstoffreiches vor allem das Infrarot.",
+        "caption": "So stark schluckt der Blutfarbstoff das Licht, in l/(mol·cm), jeder Schritt nach oben ein Vielfaches. Farbig hinterlegt die zwei Lampen: Bei 660 nm liegen die Linien weit auseinander, bei 940 nm umgekehrt übereinander. Kurz vor 800 nm kreuzen sie sich.",
+        "aoyagi": "Gefunden hat das der Ingenieur Takuo Aoyagi 1972 in Japan. Er wollte mit Licht durch das Ohr einen Farbstoff im Blut verfolgen, und der Puls störte seine Kurve. Aus der Störung machte er das Messgerät."
+      },
+      "symbols": {
+        "I": "Licht, das unten ankommt, auf der Höhe des Schlags",
+        "I0": "dasselbe Licht zwischen zwei Schlägen",
+        "eps": "wie stark der Blutfarbstoff das Licht schluckt",
+        "c": "Blutfarbstoff im Blut, 150 g/l oder 0.0023 mol/l",
+        "d": "Dicke der zusätzlichen Schicht Blut",
+        "S": "Anteil des Blutfarbstoffs, der Sauerstoff trägt",
+        "epsO2": "Absorption des Blutfarbstoffs mit Sauerstoff",
+        "eps0": "Absorption des Blutfarbstoffs ohne Sauerstoff",
+        "eps2": "Absorption des Blutes bei 660 und bei 940 nm",
+        "R": "rote Delle durch infrarote Delle",
+        "l": "Weg des infraroten Lichts durch den des roten, 0.65",
+        "Sp": "Sauerstoffanteil, den der Clip zeigt"
+      }
+    },
+    "checks": {
+      "cases": {
+        "oximeter": {
+          "swing": {
+            "title": "Eine Schicht Blut im roten Licht",
+            "setting": "Blut mit 100 % Sauerstoff, Stärke des Pulses 0.10 mm.",
+            "reads": "2.303 · 319.6 · 150 / 64500 · 0.01 cm = 1.71 %.",
+            "why": "Prüft, wie viel rotes Licht das Blut schluckt, mit Prahls eigener Rechenvorschrift und seiner Tabelle."
+          },
+          "full": {
+            "title": "Volles Blut: kleines Verhältnis",
+            "setting": "Blut mit 100 % Sauerstoff.",
+            "reads": "Die Arbeit nennt etwa 0.4; das Modell sagt 0.405.",
+            "why": "Prüft das Verhältnis der beiden Dellen an der oberen Grenze. Erlaubt sind 2 %, weil die Quelle nur eine Stelle nennt."
+          },
+          "even": {
+            "title": "Beide Dellen gleich tief",
+            "setting": "85.5 % Sauerstoff; gerechnet wird, welches Blut zu R = 1 gehört.",
+            "reads": "1.08 − 0.23 · 1 = 85 %; das Modell sagt 85.5.",
+            "why": "Prüft das Gesetz mit dem Umweg des Lichts gegen die Näherung von Blaney, Sassaroli und Fantini. Erlaubt ist 1 %, weil deren Zahlen gerundet sind."
+          },
+          "dark": {
+            "title": "Kaum Rot, dieselbe Anzeige",
+            "setting": "98 % Sauerstoff, nur 0.01 % des roten Lichts kommt durch.",
+            "reads": "R = 377.7 / (0.65 · 1203.6) = 0.4828; 110 − 25 · 0.4828 = 97.93 %.",
+            "why": "Prüft, dass das fehlende Rot aus der Rechnung fällt: R von Hand kennt es gar nicht."
+          },
+          "law": {
+            "title": "Das blosse Gesetz",
+            "setting": "98 % Sauerstoff, der Clip rechnet ohne Eichung.",
+            "reads": "R = 0.4828; (3226.6 − 0.4828 · 693.4) / (2907.0 + 0.4828 · 520.6) = 91.6 %.",
+            "why": "Prüft, wie weit die Anzeige ohne Eichung danebenliegt. Hergeleitet: Das R mit dem Umweg wird in die Formel ohne Umweg eingesetzt.",
+            "step": "Zuerst entsteht R mit dem längeren Weg des roten Lichts, dann wird dieses R in die Formel der Quelle eingesetzt, die beide Wege für gleich lang nimmt. Was herauskommt, zeigt der Clip ohne Eichung."
+          },
+          "veins": {
+            "title": "Die Venen pulsieren mit",
+            "setting": "98 % in den Arterien, 73 % in den Venen, Anteil der Venen 40 %.",
+            "reads": "0.98 − 0.25 · 0.4 = 0.88; R = 0.893; 110 − 25 · 0.893 = 87.7 %.",
+            "why": "Prüft, was der Clip zeigt, wenn nicht nur die Arterien pulsieren. Hergeleitet: Pulsieren zwei Sorten Blut, mischen sich ihre Anteile.",
+            "step": "Schlagen zwei Sorten Blut mit, zählt für das Licht ihre Mischung: 0.6 · 98 % + 0.4 · 73 % = 88 %. Daraus folgt R und mit der Eichgeraden der Quelle die Anzeige."
+          }
+        }
+      },
+      "symbols": {
+        "oximeter_eps": "wie stark der Blutfarbstoff das Licht schluckt",
+        "oximeter_c": "Blutfarbstoff im Blut, 150 g/l oder 0.0023 mol/l",
+        "oximeter_d": "Dicke der zusätzlichen Schicht Blut",
+        "oximeter_S": "Anteil des Blutfarbstoffs, der Sauerstoff trägt",
+        "oximeter_epsO2": "Absorption des Blutfarbstoffs mit Sauerstoff",
+        "oximeter_eps0": "Absorption des Blutfarbstoffs ohne Sauerstoff",
+        "oximeter_R": "rote Delle durch infrarote Delle",
+        "oximeter_Sp": "Sauerstoffanteil, den der Clip zeigt",
+        "oximeter_Sb": "Sauerstoffanteil des Blutes, das pulst",
+        "oximeter_v": "Anteil der Venen am Puls",
+        "oximeter_dip": "Delle im roten Licht"
+      }
+    }
+  }
+}

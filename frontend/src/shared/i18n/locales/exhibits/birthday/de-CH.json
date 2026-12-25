@@ -1,0 +1,190 @@
+{
+  "experiments": {
+    "birthday": {
+      "at": {
+        "room": "Ein Raum mit einem grossen Kalender an der Wand, ein Feld für jeden Tag des Jahres. Wer eintritt, steckt eine Nadel in das Feld seines Geburtstags.",
+        "match": "Steckt eine zweite Nadel im selben Feld, leuchtet es rot: zwei mit demselben Geburtstag. Man kann auch auf drei am selben Tag warten, oder darauf, dass jemand Ihren eigenen Geburtstag hat.",
+        "guess": "Schätzen Sie, bevor Sie anfangen: Ab wie vielen Personen gibt es öfter einen gemeinsamen Geburtstag als keinen? Das Jahr hat 365 Tage."
+      },
+      "view_calendar": "Der Kalender an der Wand, ein Feld für jeden Tag",
+      "play": {
+        "title": "Der Raum mit dem Kalender",
+        "hint": "Lassen Sie Personen eintreten, eine nach der anderen. Jede bringt einen zufälligen Geburtstag mit; daneben steht die exakte Chance, dass es im Raum schon einen Treffer gibt.",
+        "variant": "Ein Treffer ist",
+        "variants": {
+          "pair": "Zwei am selben Tag",
+          "triple": "Drei am selben Tag",
+          "you": "Jemand mit Ihrem"
+        },
+        "births": "Geburtstage",
+        "births_of": {
+          "even": "Jeder Tag gleich",
+          "real": "Wie in den USA"
+        },
+        "people": "Personen im Raum",
+        "others": "Andere im Raum",
+        "people_hint": "Die Seite beginnt mit einem leeren Raum. Ziehen Sie, oder tippen Sie eine Zahl ein: Dieselben Personen kommen in derselben Reihenfolge wieder.",
+        "one_more": "Eine Person mehr",
+        "ten_more": "Zehn Personen mehr",
+        "to_match": "Bis zum Treffer",
+        "even": "Gleiche Chancen",
+        "new": "Neuer Raum",
+        "comparisons": {
+          "pair": "Paare",
+          "triple": "Dreiergruppen",
+          "you": "Vergleiche mit Ihnen"
+        },
+        "chance": "Chance auf einen Treffer",
+        "first": "Erster Treffer mit Person",
+        "caption_pair": "Ein Punkt für jede Person an ihrem Geburtstag; rot die Tage mit zwei oder mehr, die Zahl sagt, wie viele. Umrahmt der Tag der zuletzt eingetretenen Person. Der 29. Februar zählt nur bei «Wie in den USA».",
+        "caption_triple": "Ein Punkt für jede Person an ihrem Geburtstag; heller die Tage mit zwei, rot die mit drei oder mehr. Umrahmt der Tag der zuletzt eingetretenen Person. Der 29. Februar zählt nur bei «Wie in den USA».",
+        "caption_you": "Ihr Geburtstag ist farbig umrandet, ein Punkt für jede andere Person; rot, sobald jemand Ihren Tag hat. Umrahmt der Tag der zuletzt eingetretenen Person. Der 29. Februar zählt nur bei «Wie in den USA».",
+        "status": {
+          "empty": "Der Raum ist leer. Lassen Sie die erste Person eintreten.",
+          "empty_you": "Ihr Geburtstag ist der {{date}}. Noch niemand sonst im Raum.",
+          "none_pair": "Personen im Raum: {{people}} – noch keine zwei mit demselben Geburtstag.",
+          "none_triple": "Personen im Raum: {{people}} – noch keine drei mit demselben Geburtstag.",
+          "none_you": "Andere im Raum: {{people}} – noch niemand mit Ihrem Geburtstag, dem {{date}}.",
+          "lonely": "Andere im Raum: {{people}} – und noch immer niemand mit Ihrem Geburtstag, dem {{date}}. Mehr fasst der Raum nicht.",
+          "match_pair": "Person {{who}} hat am {{date}} Geburtstag, wie Person {{earlier}}: der erste gemeinsame Geburtstag im Raum.",
+          "match_triple": "Person {{who}} hat am {{date}} Geburtstag, wie die Personen {{first}} und {{second}}: die ersten drei an einem Tag.",
+          "match_you": "Person {{who}} hat wie Sie am {{date}} Geburtstag: die erste mit Ihrem Geburtstag."
+        }
+      },
+      "rooms": {
+        "title": "Viele Räume",
+        "hint": "Ein Raum ist Zufall. Tausend Räume, vom Startwert dieses Raums an, zeigen, wie oft der erste Treffer bis zu wie vielen Personen kommt – neben der exakten Chance.",
+        "run": "+1000 Räume",
+        "empty": "Noch keine Räume gefüllt. Drücken Sie «+1000 Räume».",
+        "series_rooms": "Räume mit Treffer",
+        "series_exact": "exakte Chance",
+        "axis_share": "Treffer bis hier (%)",
+        "axis_people": "Personen im Raum",
+        "axis_others": "Andere im Raum",
+        "even": "gleiche Chancen",
+        "count": "Räume",
+        "mean": "Erster Treffer, Mittel der Räume",
+        "exact": "Erster Treffer, exaktes Mittel",
+        "share": "Räume mit Treffer bis {{n}}",
+        "none": "Räume ohne Treffer"
+      },
+      "trick": {
+        "pair": "Zwei am selben Tag",
+        "triple": "Drei am selben Tag",
+        "you": "Jemand mit Ihrem Geburtstag",
+        "axis_chance": "Chance auf einen Treffer (%)",
+        "axis_people": "Personen (logarithmisch)",
+        "even": "gleiche Chancen",
+        "caption": "Die exakte Chance auf einen Treffer gegen die Zahl der Personen, jeder Tag gleich: Zwei am selben Tag werden ab 23 wahrscheinlicher als nicht, drei ab 88, jemand mit Ihrem Geburtstag erst ab 253 anderen."
+      },
+      "model": {
+        "intro": "Jeder der 365 Tage ist gleich wahrscheinlich, und kein Geburtstag hängt von einem anderen ab; den 29. Februar lassen die Quellen weg (Wikipedia, «Birthday problem»; Diaconis und Mosteller 1989).",
+        "product": "Person 2 darf nicht am Geburtstag von Person 1 geboren sein, Person 3 an keinem der beiden ersten, und so weiter. Die Chancen dafür multiplizieren sich; ein Treffer ist der Rest.",
+        "numbers": "Mit 22 Personen gibt es zu 47.57 % einen Treffer, mit 23 Personen zu 50.73 %: 23 ist die kleinste Zahl mit mehr als gleichen Chancen. Mit 50 Personen sind es 97.04 %, mit 57 Personen 99.01 %.",
+        "pairs": "Solange k klein ist gegen 365, ist 1 − k/365 fast e^(−k/365), und die Exponenten addieren sich zur Zahl der Paare. 23 Personen bilden 253 Paare, und 1 − e^(−253/365) ergibt 50.00 %. Diaconis und Mosteller machen daraus die Faustregel N ≈ 1.2·√365 = 22.9.",
+        "yours": "Dass jemand Ihren Geburtstag hat, verlangt einen Vergleich mit Ihnen; jeder der n anderen verfehlt Ihren Tag mit 364/365. Unter 23 anderen hat jemand Ihren Geburtstag nur zu 6.1 %; gleiche Chancen gibt es erst ab 253 (252: 49.91 %, 253: 50.05 %).",
+        "three": "Für drei am selben Tag zählt die Seite, auf wie viele Arten die Geburtstage fallen können, ohne dass ein Tag drei hat (unter «Wie es gerechnet wird»). Gleiche Chancen gibt es ab 88 Personen, 51.11 %; mit 87 sind es 49.95 % (McKinney 1966, nach Diaconis und Mosteller).",
+        "uneven": "Sind die Tage ungleich häufig, p_d der Anteil des Tages d an den Geburten, so gilt dasselbe für jede Auswahl von n verschiedenen Tagen, in jeder Reihenfolge. Ungleiche Tage machen zwei oder drei am selben Tag nur wahrscheinlicher (Wikipedia, nach Bloom 1973).",
+        "real": "Die Geburten in den USA von 2000 bis 2014: am 12. September 12 % mehr als an einem mittleren Tag, am 25. Dezember 43 % weniger, am 29. Februar ein Viertel davon. Mit ihnen gibt es bei 23 Personen zu 50.79 % statt 50.73 % einen Treffer, gleiche Chancen weiterhin ab 23, drei am selben Tag schon ab 87 (50.15 %). Für Ihren Geburtstag bleibt es bei 253 – und ab 420 anderen ist die Chance kleiner als bei gleichen Tagen: Wer an einem seltenen Tag geboren ist, etwa am 29. Februar, wartet lange.",
+        "mean": "Wie viele im Mittel im Raum sind, wenn der erste Treffer kommt: die Summe der Chancen, dass es mit n Personen noch keinen gibt. Für zwei am selben Tag sind es 24.62 Personen (Wikipedia: 1 + Q(365) ≈ 24.61659), für Ihren Geburtstag 365 andere."
+      },
+      "computed": {
+        "system": "Die Seite braucht keine Zeitschleife: Sie rechnet die Chancen exakt, in Ihrem Browser mit denselben Formeln wie im Rechenkern der Seite, und zieht die Geburtstage mit einem Zufallsgenerator, der in beiden dieselben Zahlen liefert.",
+        "days": "Tag für Tag: Mit dem Tag d kommen die Fälle dazu, in denen j der k Personen an diesem Tag Geburtstag haben, höchstens m – eins für zwei am selben Tag, zwei für drei. Alle Glieder sind positiv, nichts hebt sich auf; für gleiche Tage und m = 1 ist es das Produkt oben.",
+        "draw": "Ein Raum: Person i bekommt die Zufallszahl u_i des Generators Mulberry32, desselben wie beim Galton-Brett; ihr Geburtstag ist der erste Tag, an dem die laufende Summe der Gewichte ⌊u_i·W⌋ übersteigt. Der erste Raum der Seite hat den Startwert 1939, das Jahr, in dem Richard von Mises das Problem als Erster veröffentlichte; jeder neue Raum nimmt den nächsten. Bei «Jemand mit Ihrem» ist die erste Zahl Ihr eigener Geburtstag.",
+        "data": "Die Geburten: die Zählung der Social Security Administration für jeden Tag von 2000 bis 2014, 62 187 024 Geburten, veröffentlicht von FiveThirtyEight (CC BY 4.0). Eine Zählung nach Tagen für die Schweiz fand sich nicht.",
+        "left_out": "Weggelassen: Zwillinge und alles andere, was zwei Geburtstage aneinander bindet; andere Jahre und andere Länder. Bei gleichen Tagen hat am 29. Februar niemand Geburtstag, wie in den Quellen."
+      },
+      "sweet": {
+        "trick": "Der Trick: Es kommt nicht auf die Personen an, sondern auf die Paare. 23 Personen bilden 23·22/2 = 253 Paare, und jedes Paar hat mit 1 zu 365 denselben Geburtstag. Für Ihren eigenen Geburtstag zählen nur die Paare mit Ihnen: Dafür braucht es 253 andere.",
+        "numbers": "Die Zahl der Paare wächst mit dem Quadrat der Personen; darum genügen für gleiche Chancen 23 Personen, rund 1.2-mal die Wurzel aus 365. Drei am selben Tag brauchen 88 Personen, jemand mit Ihrem Geburtstag 253 andere."
+      },
+      "symbols": {
+        "Pbar": "Chance, dass n Personen lauter verschiedene Geburtstage haben",
+        "P": "Chance, dass zwei der n Personen am selben Tag Geburtstag haben",
+        "n": "Personen im Raum",
+        "k": "Personen, die schon im Raum sind",
+        "pairs": "Zahl der Paare unter n Personen",
+        "e": "Eulersche Zahl, 2.71828",
+        "q": "Chance, dass einer der n anderen Ihren Geburtstag hat",
+        "others": "andere Personen im Raum, ausser Ihnen",
+        "pd": "Anteil des Tages d an den Geburten",
+        "en": "Summe der Produkte über alle Auswahlen von n verschiedenen Tagen",
+        "days": "die n Geburtstage, alle verschieden",
+        "mean": "Personen im Raum beim ersten Treffer, im Mittel",
+        "Q": "Ramanujans Funktion: die Chancen, dass 1 bis M Personen lauter verschiedene Geburtstage haben, zusammengezählt",
+        "M": "Tage im Jahr, 365",
+        "Qk": "Chance, dass k Personen auf keinen der Tage bis d mehr als m legen",
+        "m": "wie viele an einem Tag noch kein Treffer sind: 1 für zwei, 2 für drei",
+        "j": "Personen, die am Tag d Geburtstag haben",
+        "di": "Geburtstag der Person i",
+        "u": "Zufallszahl der Person i, zwischen 0 und 1",
+        "Wd": "Gewichte der Tage bis d, zusammengezählt",
+        "w": "Gewicht eines Tages: 1, oder die an ihm gezählten Geburten",
+        "W": "alle Gewichte zusammen"
+      }
+    },
+    "checks": {
+      "cases": {
+        "birthday": {
+          "even_odds": {
+            "title": "23 Personen: 50.7297 %",
+            "setting": "Zwei am selben Tag, jeder Tag gleich, 23 Personen im ersten Raum der Seite.",
+            "reads": "Wikipedia rechnet für 23 Personen: Die Zahl der Arten mit lauter verschiedenen Geburtstagen, 365!/(365 − 23)!, geteilt durch alle 365^23, ergibt P(A) ≈ 0.492703, also P(B) = 1 − P(A) ≈ 0.507297 (50.7297 %). Diaconis und Mosteller schreiben die Chance, dass keine von c Kategorien zwei bekommt, als Produkt ∏(1 − i/c).",
+            "why": "Prüft die Chance der Seite, Tag für Tag aufgebaut, gegen das Produkt der Quelle, in Brüchen exakt gerechnet: 1 − 365·364···343/365²³ = 0.507297."
+          },
+          "mean_first": {
+            "title": "Der erste Treffer im Mittel: 24.61659 Personen",
+            "setting": "Zwei am selben Tag, jeder Tag gleich.",
+            "reads": "Wikipedia: Zieht man gleichmässig mit Zurücklegen aus M, so kommt die erste Wiederholung im Mittel beim Zug 1 + Q(M), Q(M) = Σ M!/((M − k)!·M^k). Mit M = 365 Tagen sind es 1 + Q(M) ≈ 24.61659 Personen, etwas mehr als die 23 für gleiche Chancen.",
+            "why": "Prüft die Summe der Chancen ohne Treffer, die die Seite als Mittel nimmt, gegen Ramanujans Q, Glied für Glied in Brüchen."
+          },
+          "yours": {
+            "title": "Ihr Geburtstag: 253 andere",
+            "setting": "Jemand mit Ihrem Geburtstag, jeder Tag gleich, 253 andere im Raum.",
+            "reads": "Wikipedia: Die Chance, dass unter n anderen jemand denselben Geburtstag hat wie eine bestimmte Person, etwa Sie, ist q(n) = 1 − (364/365)^n. Damit sie über 50 % liegt, braucht es mindestens 253.",
+            "why": "Prüft, ab wie vielen anderen die Seite gleiche Chancen findet: (364/365)^252 = 0.5009 liegt über der Hälfte, (364/365)^253 = 0.4995 darunter."
+          },
+          "three": {
+            "title": "Drei am selben Tag: 88 Personen",
+            "setting": "Drei am selben Tag, jeder Tag gleich, 88 Personen im Raum.",
+            "reads": "Diaconis und Mosteller: Wie viele Personen braucht es mindestens, damit mit über 1/2 drei oder mehr am selben Tag Geburtstag haben? McKinney (1966) fand 88, für vier 187; Bruce Levins Tabelle gibt 23, 88, 187, 313 … Wikipedia nennt dieselben 88 und 187.",
+            "why": "Prüft die Zählung der Seite für drei: Tag für Tag, mit höchstens zwei Personen auf jedem, kommt sie auf dieselbe kleinste Zahl."
+          },
+          "real_births": {
+            "title": "Echte Geburten: weiterhin 23",
+            "setting": "Zwei am selben Tag, Geburten wie in den USA von 2000 bis 2014, 23 Personen im Raum.",
+            "reads": "Wikipedia: Gleich häufige Tage machen einen gemeinsamen Geburtstag am unwahrscheinlichsten, jede Ungleichheit macht ihn wahrscheinlicher. Doch echte Geburtstage sind nicht ungleich genug, um viel zu ändern: Auch mit ihnen braucht es 23 Personen für eine Chance über 50 %. Die Daten: die Geburten jedes Tages von 2000 bis 2014 in den USA, gezählt von der Social Security Administration.",
+            "why": "Prüft die Chance der Seite mit ungleichen Tagen: Mit den Geburten der USA steigt sie bei 23 Personen auf 50.79 %, bei 22 bleibt sie unter der Hälfte.",
+            "step": "Wikipedia rechnet die Aussage nicht mit diesen Daten vor und gibt keine Formel für ungleiche Tage. Der Schritt: n Personen haben lauter verschiedene Geburtstage mit der Chance n!·e_n(p₁, …, p₃₆₆), der Summe über alle Auswahlen von n verschiedenen Tagen, jede in jeder Reihenfolge; p_d ist der Anteil des Tages d an den gezählten Geburten."
+          },
+          "rooms": {
+            "title": "Tausend Räume: im Mittel 25.02 Personen",
+            "setting": "Zwei am selben Tag, jeder Tag gleich: 1000 Räume ab dem ersten Startwert der Seite, 1939.",
+            "reads": "Wikipedia: Bis zur ersten Wiederholung braucht es im Mittel 1 + Q(365) ≈ 24.61659 Personen.",
+            "why": "Prüft den Zufallsgenerator und die Suche nach dem ersten Treffer gegen das Mittel der Quelle. Der erste Treffer streut mit einer Standardabweichung von 12.19 Personen, das Mittel von tausend Räumen also mit 0.39: Drei davon sind 4.7 % von 24.62, erlaubt sind 5 %."
+          }
+        }
+      },
+      "symbols": {
+        "birthday_P": "Chance, dass zwei der n Personen am selben Tag Geburtstag haben",
+        "birthday_i": "Personen, die schon im Raum sind",
+        "birthday_mean": "Personen beim ersten Treffer, im Mittel",
+        "birthday_Q": "Ramanujans Funktion",
+        "birthday_M": "Tage im Jahr",
+        "birthday_k": "Nummer des Glieds",
+        "birthday_q": "Chance, dass einer der n anderen Ihren Geburtstag hat",
+        "birthday_others": "andere Personen im Raum",
+        "birthday_Nk": "kleinste Zahl von Personen, bei der k am selben Tag wahrscheinlicher sind als nicht",
+        "birthday_Pk": "Chance, dass k oder mehr von N Personen am selben Tag Geburtstag haben",
+        "birthday_kshare": "wie viele denselben Geburtstag haben",
+        "birthday_en": "Summe der Produkte über alle Auswahlen von n verschiedenen Tagen",
+        "birthday_pd": "Anteil des Tages d an den Geburten",
+        "birthday_wd": "Geburten am Tag d, USA 2000 bis 2014",
+        "birthday_mean_rooms": "Personen beim ersten Treffer, im Mittel der Räume",
+        "birthday_nr": "Personen beim ersten Treffer im Raum r",
+        "birthday_R": "Zahl der Räume"
+      }
+    }
+  }
+}

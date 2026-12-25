@@ -7,7 +7,7 @@ crystal, derived.
 The two lines are plain least-squares ones here, while the geologists weigh each point by its error (Patterson
 does not say how he drew his): the ages agree within the errors the sources give, which are the
 tolerances. There is no time loop: the page draws the browser port (``simulate/zircon.ts``), held to this
-engine by ``engine-cases.json``.
+engine by ``simulate/cases``.
 """
 
 from __future__ import annotations

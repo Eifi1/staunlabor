@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/meander";
 import { ExhibitFrame } from "./exhibit-frame";
 import { MeanderComputed, MeanderModel, MeanderTrick } from "./meander-sections";
 import { RiverView, SinuosityChart } from "./meander-views";
@@ -90,6 +91,7 @@ export function MeanderPage() {
   return (
     <ExhibitFrame
       exhibit="meander"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.meander.at.river")}</p>

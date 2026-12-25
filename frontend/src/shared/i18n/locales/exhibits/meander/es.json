@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "meander": {
+      "at": {
+        "river": "Visto desde arriba, un río de llanura traza meandro tras meandro. A su lado hay a menudo lagos curvos: brazos muertos que él mismo ha cortado.",
+        "page": "Aquí le da a un río casi recto una pequeña curva y deja pasar hasta 300 años en un modelo de cálculo."
+      },
+      "view_river": "El río desde arriba; más pálidos, los meandros cortados",
+      "view_chart": "Cuánto más largo que el valle se hace el río con los años",
+      "view_growth": "Con qué rapidez crecen o se borran las curvas suaves según su longitud",
+      "scene": {
+        "year": "Año {{year}}",
+        "downstream": "río abajo"
+      },
+      "play": {
+        "title": "Deje vagar al río",
+        "hint": "Deje correr los años o salte 50 años adelante; a los {{most}} años termina. Cada ajuste nuevo vuelve a empezar en el año 0.",
+        "leap": "+{{years}} años",
+        "start": "Así empieza el río",
+        "start_one": "una curva",
+        "start_crooked": "algo torcido",
+        "start_even": "curvas iguales",
+        "size": "Altura de las primeras curvas",
+        "size_hint": "Lo que el río se aparta al principio de la recta; con «algo torcido», solo aproximadamente. Las curvas pequeñas tardan más, pero en el río de la página incluso 5 m bastan.",
+        "bends": "Curvas en el valle",
+        "bends_hint": "En 12 km de valle; una curva a la izquierda y otra a la derecha cuentan juntas como una. Con 5 crecen casi lo más rápido en el río de la página; con 100 m de altura, a partir de 10 primero se aplanan.",
+        "width": "Anchura del río",
+        "width_hint": "En este modelo un río ancho se desplaza más deprisa y corta antes sus meandros. La anchura por sí sola no cambia la longitud de las curvas que crecen más rápido.",
+        "depth": "Profundidad del río",
+        "depth_hint": "En agua más profunda el fondo frena menos: una curva se nota más lejos río abajo, y en el modelo las curvas salen más largas.",
+        "caption": "Un segundo son {{years}} años. El río está dibujado con su anchura a escala; más pálidos, los meandros que ha cortado. El tramo de valle calculado, 12 km, se repite a izquierda y derecha.",
+        "status": {
+          "straight": "Año {{years}}: el río parece casi recto.",
+          "curved": "Año {{years}}: el río ondula y es {{times}} veces tan largo como el valle.",
+          "meandering": "Año {{years}}: el río forma meandros y es {{times}} veces tan largo como el valle.",
+          "cut_one": "Ya ha cortado un meandro.",
+          "cut_many": "Ya ha cortado {{count}} meandros.",
+          "even_grow": "Aquí las curvas de {{length}} m crecen un {{percent}} % al año mientras son suaves.",
+          "even_fade": "Aquí las curvas de {{length}} m se aplanan un {{percent}} % al año mientras son suaves."
+        },
+        "sinuosity": "Longitud del río entre la del valle",
+        "length": "Longitud del río",
+        "belt": "Anchura de la faja de meandros",
+        "cut_offs": "Meandros cortados",
+        "fastest": "Las curvas así de largas crecen más rápido",
+        "widths": "En anchuras del río",
+        "growth": "Su crecimiento mientras son suaves",
+        "percent": "% al año",
+        "drift": "Su avance río abajo",
+        "per_year": "m/año",
+        "shortest": "Las curvas más cortas se borran",
+        "memory": "Hasta dónde se nota una curva"
+      },
+      "chart": {
+        "caption": "Cuántas veces es más largo el río que el valle. La curva sube con los meandros y baja con cada uno que se corta. A trazos: a partir de 1,5 se habla de un río meandriforme.",
+        "axis_times": "Longitud del río entre la del valle",
+        "axis_years": "años"
+      },
+      "trick": {
+        "caption": "El río de la página: con qué rapidez crecen las curvas suaves según lo que miden juntas una curva a la izquierda y otra a la derecha. A trazos, la longitud que gana.",
+        "axis_growth": "Crecimiento, % al año",
+        "axis_length": "Longitud de las curvas, km",
+        "fastest": "Lo más rápido",
+        "grow": "sobre la línea: crecen",
+        "fade": "debajo: se borran"
+      },
+      "model": {
+        "water": "En una curva el agua corre más deprisa por fuera y allí desgasta la orilla. Al mismo tiempo fluye por el fondo hacia el interior, donde quedan arena y grava. Así todo el río se desplaza hacia fuera y su anchura se mantiene más o menos igual.",
+        "rate": "La rapidez con que el río se desplaza de lado. Cuanto más cerrada la curva, mayor su curvatura. En el modelo, la curva del propio lugar cuenta menos uno y la media de las curvas río arriba 2,5, las cercanas más que las lejanas. En una curva larga y uniforme queda 1,5, y el río se mueve hacia fuera.",
+        "memory": "Hasta aquí se nota una curva río abajo, hasta quedar en algo más de un tercio. Solo en esa distancia frena el fondo la corriente desigual. En el río de la página, de 6 m de profundidad, son 273 m.",
+        "growth": "Para curvas suaves e iguales la regla se puede resolver: crecen cada año en la misma proporción. Si σ es negativa, se borran.",
+        "fastest": "La longitud de las curvas que crecen más rápido y el límite por debajo del cual todas se borran. En el río de la página son 2248 m y 1399 m. En el modelo ambas dependen solo de hasta dónde se nota una curva, es decir, de la profundidad y la fricción.",
+        "widths": "2248 m son 11,2 anchuras de este río. En ríos reales Leopold y Langbein hallaron de 10 a 14 anchuras, 11 de media. En los ríos reales la longitud crece con la anchura; en el modelo solo depende de la profundidad y la fricción. Por eso la buena coincidencia se debe al río elegido: con la misma anchura y 10 m de profundidad el modelo daría 18,7.",
+        "sinuosity": "Cuánto serpentea un río: su longitud entre la del valle. Uno recto tiene 1; a partir de 1,5 se llama meandriforme.",
+        "oxbow": "Cuando el cuello de un meandro se estrecha demasiado, el río lo rompe, a menudo en una crecida, y toma el camino más corto. Los extremos del viejo meandro se colmatan y queda un lago curvo, un brazo muerto.",
+        "to_teacup": "La corriente del fondo hacia el interior, en pequeño:",
+        "to_washboard": "También aquí una pequeña irregularidad crece sola hasta formar un patrón:"
+      },
+      "computed": {
+        "points": "El río es una cadena de puntos, uno cada 50 m más o menos, en medio de las orillas. En cada punto, el círculo que pasa por él y sus dos vecinos da la curvatura.",
+        "chain": "La media de las curvas río arriba no necesita sumar todo el río: cada punto la toma del anterior, algo debilitada, y añade su propia curvatura.",
+        "step": "Luego cada punto se mueve de través, 25 veces por año. Cuanto más largo el río, menor su pendiente y más lento todo; así lo calcula también el programa que sigue la página.",
+        "neck": "Cuando dos puntos del río se acercan a menos de dos anchuras, de centro a centro, se corta el meandro que hay entre ellos.",
+        "chosen": "El modelo es de Alan Howard y Thomas Knutson (1984); se calcula como en el programa abierto meanderpy de Zoltan Sylvester, con su río de ejemplo: 200 m de ancho, 6 m de profundidad, coeficiente de fricción 0,011, k = 60 m al año. Los años de la página dependen de ese k; donde las orillas son más firmes, todo tarda más.",
+        "left_out": "Se omite: el agua misma, a la que sustituye la regla; las crecidas y los atajos que excavan a través de los meandros amplios; las orillas firmes y blandas; el borde del valle; la colmatación de los brazos muertos. Con los ajustes iniciales, en el modelo los meandros se extienden en 300 años a 31 anchuras del río; las fajas de meandros reales suelen tener de 15 a 18. Howard y Knutson hacían que las curvas muy cerradas volvieran a moverse más despacio; mediciones más recientes en la cuenca del Amazonas no lo hallaron, y la página las sigue. Lo que sale por la derecha vuelve a entrar por la izquierda."
+      },
+      "sweet": {
+        "push": "Un río recto es como un lápiz sobre su punta: posible, pero no por mucho tiempo. La más pequeña curva dirige el agua rápida contra su orilla exterior. Allí se desgasta la tierra, la curva crece y desvía el agua aún más. En este modelo, una sola curva de 100 m, media anchura del río, se ha convertido en meandros a los 76 años, y a los algo más de 100 años queda cortado el primero.",
+        "memory": "¿Por qué salen todos los meandros más o menos del mismo tamaño? En el modelo, porque el agua no olvida enseguida una curva. Si izquierda y derecha se siguen demasiado cerca, su efecto se anula y las curvas pequeñas se borran. Las muy largas son tan suaves que apenas hacen nada. Entre ambas hay una longitud que crece más rápido. Sin ese efecto que perdura crecerían más rápido los quiebros más pequeños.",
+        "never": "Pruebe con 12 curvas iguales de 100 m de altura: se borran, y a los 50 años el río parece recto. Sin embargo, a los 300 años serpentea igualmente, porque bastan minúsculas imprecisiones del cálculo. En la naturaleza basta cualquier obstáculo que el azar ponga en el camino del río."
+      },
+      "symbols": {
+        "v": "velocidad con que el río se desplaza de lado, positiva hacia la derecha",
+        "k": "facilidad con que cede la orilla",
+        "W": "anchura del río",
+        "C": "curvatura, uno entre el radio de la curva; positiva en curvas a la izquierda, negativa a la derecha",
+        "Cbar": "curvatura promediada río arriba",
+        "s": "lugar a lo largo del río, corriente abajo",
+        "xi": "distancia río arriba",
+        "ell": "distancia en que se nota una curva",
+        "D": "profundidad del río",
+        "Cf": "coeficiente de fricción del fondo",
+        "sigma": "crecimiento de las curvas suaves",
+        "q": "número de onda de las curvas",
+        "lambda": "longitud de una curva a la izquierda y otra a la derecha juntas",
+        "lmax": "longitud de las curvas que crecen más rápido",
+        "l0": "longitud por debajo de la cual las curvas se borran",
+        "S": "sinuosidad",
+        "L": "longitud del río",
+        "Lv": "longitud del valle",
+        "Cbari": "curvatura promediada en el punto i",
+        "Ci": "curvatura en el punto i, positiva en curvas a la izquierda, negativa a la derecha",
+        "di": "distancia al punto anterior",
+        "xi_point": "lugar del punto i en el mapa",
+        "ni": "dirección transversal al río, hacia la derecha mirando río abajo",
+        "vi": "velocidad en el punto i",
+        "dt": "paso de tiempo, 1/25 de año"
+      }
+    },
+    "checks": {
+      "cases": {
+        "meander": {
+          "memory": {
+            "title": "Hasta dónde se nota una curva: 273 m",
+            "setting": "Una curva de 100 m, río de 200 m de ancho y 6 m de profundidad, año 0.",
+            "reads": "La profundidad entre el doble del coeficiente de fricción.",
+            "why": "Comprueba la longitud de la que dependen todas las demás del modelo. 6 m entre 0,022 son 273 m."
+          },
+          "widths": {
+            "title": "Curvas de unas once anchuras del río",
+            "setting": "Una curva de 100 m, río de 200 m de ancho y 6 m de profundidad, año 0.",
+            "reads": "La longitud de las curvas que crecen más rápido entre la anchura del río.",
+            "why": "Compara el modelo con ríos reales: de 10 a 14 anchuras, 11 de media. Da 11,2, pero solo con esta profundidad y fricción; no demuestra el modelo."
+          },
+          "sine": {
+            "title": "Una curva seno: 1,216 veces más larga",
+            "setting": "5 curvas iguales de 382 m de altura, río de 200 m de ancho y 6 m de profundidad, año 0.",
+            "reads": "La longitud de la curva sen x entre la distancia recta.",
+            "why": "Comprueba cómo mide la página la longitud del río. Sus puntos distan 50 m, por eso sale un 0,02 % corta."
+          },
+          "grows": {
+            "title": "Las curvas de 2400 m crecen: 10 m pasan a 29 m",
+            "setting": "5 curvas iguales de 5 m de altura, río de 200 m de ancho y 6 m de profundidad, tras 20 años.",
+            "reads": "Del punto más a la izquierda al más a la derecha, con un crecimiento del 5,5 % al año desde el principio.",
+            "why": "Compara el cálculo paso a paso con la regla resuelta. Se admite un 1 %, pues los puntos distan 50 m.",
+            "step": "Ninguna fuente leída da esta fórmula. Se deduce de la regla del programa para una onda seno suave: la curvatura es q² por la altura, y la media río arriba deja de ella la parte 1/(1 + q²ℓ²) en fase con la curva."
+          },
+          "fades": {
+            "title": "Las curvas de 1000 m se borran: 40 m pasan a 7 m",
+            "setting": "12 curvas iguales de 20 m de altura, río de 200 m de ancho y 6 m de profundidad, tras 10 años.",
+            "reads": "Del punto más a la izquierda al más a la derecha, con una reducción del 15,9 % al año desde el principio.",
+            "why": "Comprueba que las curvas demasiado cortas desaparecen. Solo hay 20 puntos por cada curva a izquierda y derecha, por eso se admite un 3 %.",
+            "step": "Ninguna fuente leída da esta fórmula. Se deduce de la regla del programa para una onda seno suave: la curvatura es q² por la altura, y la media río arriba deja de ella la parte 1/(1 + q²ℓ²) en fase con la curva."
+          },
+          "drift": {
+            "title": "Las curvas avanzan: 40 m al año",
+            "setting": "Una curva de 100 m, río de 200 m de ancho y 6 m de profundidad, año 0.",
+            "reads": "La velocidad río abajo de las curvas suaves que crecen más rápido.",
+            "why": "Comprueba el otro efecto de lo que perdura: aprieta más solo pasado el vértice, y así la curva se desplaza río abajo.",
+            "step": "Ninguna fuente leída da esta fórmula. Se deduce de la misma regla: la parte de la media que va un cuarto de onda por detrás de la curva la desplaza en vez de agrandarla. Como control, la media se calcula aquí como integral, no con la fórmula."
+          }
+        }
+      },
+      "symbols": {
+        "meander_k": "facilidad con que cede la orilla",
+        "meander_W": "anchura del río",
+        "meander_ell": "distancia en que se nota una curva",
+        "meander_D": "profundidad del río",
+        "meander_Cf": "coeficiente de fricción del fondo",
+        "meander_sigma": "crecimiento de las curvas suaves",
+        "meander_q": "número de onda de las curvas",
+        "meander_lmax": "longitud de las curvas que crecen más rápido",
+        "meander_S": "sinuosidad",
+        "meander_x": "ángulo en la curva seno",
+        "meander_B": "anchura de la faja de meandros",
+        "meander_a": "altura de las curvas al principio",
+        "meander_t": "tiempo",
+        "meander_c": "velocidad de las curvas río abajo"
+      }
+    }
+  }
+}

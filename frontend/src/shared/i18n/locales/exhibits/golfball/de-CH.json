@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "golfball": {
+      "at": {
+        "ball": "Ein Golfball hat 300 bis 500 Dellen, jede etwa 0.25 mm tief. Es sieht aus, als müsste ihn das bremsen. Das Gegenteil ist der Fall.",
+        "origin": "Entdeckt wurde es beim Spielen: In der Frühzeit des Golfs in Schottland fiel auf, dass alte, verbeulte Bälle weiter flogen als neue, glatte. Bald schlug man Kerben in neue Bälle. Um 1905 kamen sie schon mit Dellen aus der Fabrik.",
+        "you": "Hier fliegen zwei Bälle nach demselben Schlag los, einer glatt, einer mit Dellen. Sie wählen Tempo, Drall und Winkel. Gerechnet wird ohne Wind und bis zum ersten Aufprall."
+      },
+      "view_flight": "Die Luft um den glatten Ball und um den mit Dellen, darunter beide Flugbahnen",
+      "view_drag": "Der Luftwiderstandsbeiwert beider Bälle über dem Tempo",
+      "play": {
+        "title": "Schlagen Sie ab",
+        "hint": "Jeder Regler startet den Schlag neu. Nehmen Sie den Drall weg: Was bleibt dann vom Vorsprung der Dellen?",
+        "men": "Tour der Männer",
+        "women": "Tour der Frauen",
+        "no_spin": "Ohne Drall",
+        "smooth_lift": "Auftrieb des glatten Balls",
+        "lift_none": "Keiner",
+        "lift_same": "Wie mit Dellen",
+        "speed": "Tempo nach dem Schlag",
+        "speed_hint": "269 km/h ist der Mittelwert der Abschläge auf der US-Tour der Männer, 225 km/h der auf der Tour der Frauen.",
+        "spin": "Drall",
+        "spin_hint": "Rückwärtsdrall in Umdrehungen pro Minute: Oben dreht der Ball nach hinten.",
+        "launch": "Abflugwinkel",
+        "launch_hint": "Wie steil der Ball startet, von der Waagrechten aus.",
+        "dimpled_tile": "Flugweite mit Dellen",
+        "smooth_tile": "Flugweite glatt",
+        "share_tile": "Glatt im Vergleich",
+        "share_note": "der Weite mit Dellen",
+        "drag_tile": "Widerstandsbeiwert mit Dellen",
+        "smooth_drag_tile": "Widerstandsbeiwert glatt",
+        "drag_note": "beim Abflug",
+        "top_tile": "Höchster Punkt mit Dellen",
+        "caption": "Unten die Flugbahnen im richtigen Verhältnis und in echter Zeit. Oben die Luft als Skizze: Wo sie sich vom Ball löst, stammt aus einer Simulation, der Rest ist frei gezeichnet. Die Zahlen gelten für den Moment; nach der Landung bleiben sie stehen.",
+        "status": {
+          "none": "Mit Dellen fliegt der Ball {{dimpled}} m weit, glatt nur {{smooth}} m. Das sind {{share}} %.",
+          "same": "Bekäme der glatte Ball gleich gut Auftrieb, flöge er {{smooth}} m weit, {{share}} % der {{dimpled}} m mit Dellen. Was dann noch fehlt, kostet der grössere Luftwiderstand.",
+          "still": "Ohne Drall trägt die Luft keinen der beiden. Mit Dellen sind es {{dimpled}} m, glatt {{smooth}} m, also {{share}} %."
+        }
+      },
+      "scene": {
+        "smooth": "Glatt",
+        "dimpled": "Mit Dellen",
+        "drag": "Widerstand: {{n}} × Gewicht",
+        "lift": "Auftrieb: {{n}} × Gewicht",
+        "no_lift": "Kein Auftrieb",
+        "time": "{{t}} s"
+      },
+      "chart": {
+        "caption": "Je tiefer die Linie, desto weniger bremst die Luft bei gleichem Tempo. Bei beiden Bällen fällt sie irgendwann ab, aber bei sehr verschiedenem Tempo. Grau: das Tempo des Balls mit Dellen auf diesem Flug. Der Abfall ist als Stufe gezeichnet; in Wirklichkeit zieht er sich hin.",
+        "axis": "Tempo eines Golfballs in km/h",
+        "smooth": "glatt",
+        "dimpled": "mit Dellen",
+        "falls": "ab {{v}} km/h"
+      },
+      "sweet": {
+        "answer": "Weil die Dellen die Luft länger am Ball halten. Gebremst wird ein Ball vor allem vom Wirbelgebiet hinter ihm. An einer glatten Haut strömt die Luft ruhig und löst sich schon an der dicksten Stelle ab: Das Wirbelgebiet ist so breit wie der Ball. Die Dellen verwirbeln die dünne Schicht an der Haut. Solche Luft folgt der Rundung weiter nach hinten, und das Wirbelgebiet wird schmaler.",
+        "between": "Auch an einem glatten Ball wird diese Schicht wirbelig, aber erst, wenn er schnell genug ist: Ein Golfball müsste dafür rund 456 km/h fliegen. Mit Dellen genügen rund 62 km/h. Der Abschlag dieser Seite beginnt mit 269 km/h und wird nie langsamer als 88 km/h. Er liegt also ganz in dem Bereich, in dem nur die Dellen helfen.",
+        "lift": "Überraschend ist, dass der kleinere Widerstand nicht einmal die Hauptsache ist. Ohne Drall fliegt der Ball mit Dellen in diesem Modell 124 m weit, der glatte 100 m. Erst mit Drall werden aus den 124 m 227 m. Der drehende Ball lenkt die Luft nach unten und wird dafür angehoben, am Anfang mit dem Doppelten seines Gewichts. Dem glatten Ball fehlt diese Hilfe: In einem Windkanal wurde er 1949 bei weniger als 5000 Umdrehungen pro Minute sogar nach unten gedrückt."
+      },
+      "model": {
+        "intro": "Auf den fliegenden Ball wirken sein Gewicht und die Luft. Die Luft bremst ihn, und wenn er sich dreht, hebt sie ihn auch.",
+        "forces": "Widerstand und Auftrieb wachsen beide mit dem Quadrat des Tempos. Alles, was die Haut des Balls ausmacht, steckt in den zwei Beiwerten.",
+        "reynolds": "Ob die Schicht an der Haut ruhig bleibt oder verwirbelt, entscheidet die Reynolds-Zahl: Tempo mal Durchmesser, geteilt durch die Zähigkeit der Luft. Über einer kritischen Zahl fällt der Widerstand. Daraus folgt für jeden Ball ein kritisches Tempo.",
+        "crisis_numbers": "Für glatte Kugeln liegt die kritische Zahl bei rund 370 000, für Golfbälle mit Dellen bei rund 50 000; ein anderes Dellenmuster ergab rund 80 000. Beim Abflug hat der Ball dieser Seite 218 000. In einer Simulation ohne Drall und bei ähnlichen Reynolds-Zahlen löst sich die Luft vom glatten Ball schon 87° hinter seinem vordersten Punkt, vom Ball mit Dellen erst bei 105 bis 110°.",
+        "fit_intro": "Die Beiwerte des Balls mit Dellen haben A. J. Smits und D. R. Smith 1994 aus Messungen im Windkanal bestimmt. Die Seite übernimmt ihre Formeln aus einer Patentschrift, die sie wiedergibt.",
+        "drag_fit": "Der Widerstandsbeiwert bleibt über den ganzen Flug nahe bei 0.3. Er steigt leicht mit dem Drall: S sagt, wie schnell sich die Haut im Vergleich zum Flug bewegt.",
+        "lift_fit": "Der Auftriebsbeiwert wächst mit dem Drall, aber nicht im gleichen Mass: Doppelter Drall gibt nur rund ein Drittel mehr.",
+        "start_numbers": "Beim Abflug des Männer-Abschlags ist der Beiwert mit Dellen 0.31, glatt 0.50. Die Luft bremst den einen mit dem 3.4-Fachen seines Gewichts, den anderen mit dem 5.4-Fachen. Der Auftrieb des Balls mit Dellen beträgt das 2.1-Fache seines Gewichts. Er steigt darum zuerst noch steiler.",
+        "smooth": "Beim glatten Ball ist der Auftrieb eine Annahme. J. M. Davies mass 1949 unter 5000 Umdrehungen pro Minute einen nach unten gerichteten. Die Seite rechnet mit gar keinem und ist damit eher grosszügig. Mit dem Schalter bekommt er den Auftriebsbeiwert des anderen: Dann fliegt er 155 m weit, 68 % statt 44 %.",
+        "measured": "Wie gut trifft das zu? Gemessen fliegen die Abschläge der US-Tour der Männer im Mittel 251 m weit, das Modell kommt auf 227 m. Bei den Frauen sind es 199 m, im Modell 193 m. Dass ein glatter Ball nur etwa halb so weit käme, schrieben 2005 auch zwei Fachleute eines Ballherstellers."
+      },
+      "computed": {
+        "motion": "Drei Pfeile zusammen beschleunigen den Ball: das Gewicht nach unten, der Widerstand gegen die Flugrichtung, der Auftrieb quer dazu nach oben.",
+        "spin": "Die Luft bremst auch den Drall, umso stärker, je schneller der Ball fliegt. Im Flug dieser Seite sinkt er von 2686 auf 2145 Umdrehungen pro Minute.",
+        "solved": "Gerechnet wird mit dem Runge-Kutta-Verfahren in Schritten von 10 ms, bis der Ball am Boden ist. Der Ball wiegt 45.93 g und misst 42.67 mm, die Grenzwerte der Golfregeln. Die Luft ist die auf Meereshöhe bei 15 °C.",
+        "range": "Die Formeln sind für Reynolds-Zahlen von 70 000 bis 210 000 und für S von 0.08 bis 0.2 vorgeschlagen. Ausserhalb hält die Seite den Sinus auf dem Wert am Rand fest, und S läuft weiter. Der Flug beim Start der Seite liegt fast ganz darin: Die Reynolds-Zahl beginnt mit 218 000, und S steigt bis 0.21.",
+        "left_out": "Weggelassen: Wind, seitlicher Drall und das Ausrollen. Unsicher ist auch der Widerstand des glatten Balls: Die Seite nimmt den Beiwert 0.5 einer Kugel. Davies mass im Windkanal 0.36 N, wo das 0.45 N ergibt. Mit seinem Wert käme der glatte Ball 111 m weit, 49 %. Wie Drall eine Bahn zur Seite biegt, zeigt"
+      },
+      "symbols": {
+        "D": "Luftwiderstand, gegen die Flugrichtung",
+        "L": "Auftrieb, quer zur Flugrichtung",
+        "rho": "Dichte der Luft, 1.225",
+        "CD": "Widerstandsbeiwert",
+        "CL": "Auftriebsbeiwert",
+        "A": "Querschnitt des Balls",
+        "v": "Tempo des Balls",
+        "d": "Durchmesser des Balls, 0.04267",
+        "Re": "Reynolds-Zahl",
+        "nu": "Zähigkeit der Luft, auf ihre Dichte bezogen, 1.46·10⁻⁵",
+        "Rek": "kritische Reynolds-Zahl: 370 000 glatt, 50 000 mit Dellen",
+        "vk": "kritisches Tempo",
+        "S": "Drallzahl: Tempo der Haut durch Tempo des Balls",
+        "r": "Radius des Balls",
+        "omega": "Drehgeschwindigkeit, der Drall; mit Punkt ihre Änderung",
+        "m": "Masse des Balls, 0.04593",
+        "vec_v": "Geschwindigkeit als Pfeil; mit Punkt ihre Änderung",
+        "g": "Fallbeschleunigung, nach unten",
+        "vhat": "Flugrichtung, ein Pfeil der Länge 1",
+        "nhat": "quer zur Flugrichtung, nach oben, ein Pfeil der Länge 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "golfball": {
+          "men": {
+            "title": "Der Abschlag der Männer: 251 m",
+            "setting": "167 mph (269 km/h), 10.9°, 2686 Umdrehungen pro Minute, mit Dellen.",
+            "reads": "TrackMan misst Bälle mit Radar und gibt für die US-Tour der Männer im Mittel 251 m Flugweite an.",
+            "why": "Prüft das ganze Modell an Messungen. Es bleibt 9 % darunter: Die Formeln sind von 1994, die Bälle von heute, und beides sind Mittelwerte."
+          },
+          "women": {
+            "title": "Der Abschlag der Frauen: 199 m",
+            "setting": "140 mph (225 km/h), 13.2°, 2611 Umdrehungen pro Minute, mit Dellen.",
+            "reads": "TrackMan gibt für die US-Tour der Frauen im Mittel 199 m Flugweite an.",
+            "why": "Ein langsamerer, steilerer Schlag: Prüft, ob das Modell auch dort stimmt. Es kommt auf 193 m, 3 % weniger."
+          },
+          "half": {
+            "title": "Glatt etwa halb so weit",
+            "setting": "Der Abschlag der Männer, der glatte Ball ohne Auftrieb.",
+            "reads": "Zwei Fachleute eines Ballherstellers in «Scientific American»: Ein glatter Ball flöge nur etwa halb so weit.",
+            "why": "Prüft die Antwort der Seite. Das Modell gibt 0.44; «etwa» lässt Raum, und der Auftrieb des glatten Balls ist eine Annahme."
+          },
+          "tunnel": {
+            "title": "Der glatte Ball im Windkanal: 0.36 N",
+            "setting": "Ein glatter Ball in Wind von 105 Fuss pro Sekunde (115 km/h). Die Regler zeigen den Abschlag der Männer, denn so langsam startet hier keiner.",
+            "reads": "Davies mass 1949 rund 0.08 Pfund, umgerechnet 0.36 N.",
+            "why": "Hier liegt die Seite sichtbar daneben: Mit dem Beiwert 0.5 einer glatten Kugel sind es 0.45 N, ein Viertel mehr. Mit Davies’ Wert käme der glatte Ball 49 % so weit statt 44 %."
+          },
+          "decay": {
+            "title": "Wie lange der Drall hält: 23.8 s",
+            "setting": "Ein Ball mit gleichbleibend 100 mph (161 km/h). Die Regler zeigen den Abschlag der Männer.",
+            "reads": "Die Patentschrift rechnet aus den Messungen von Smits und Smith eine Zeitkonstante von 23.8 s aus.",
+            "why": "Prüft die Bremsung des Dralls. Ein Flug dauert nur 7 s, darum behält der Ball den grössten Teil seines Dralls."
+          },
+          "steps": {
+            "title": "Beide Flüge, noch einmal gerechnet",
+            "setting": "Der Abschlag der Männer. Verglichen wird die Summe beider Flugweiten.",
+            "reads": "Derselbe Flug mit Tempo und Steigung statt mit zwei Geschwindigkeiten, zusammen 327.1 m.",
+            "why": "Prüft die Rechnung, nicht die Natur: Ein Fehler in den Kräften oder im Zeitschritt fiele hier auf.",
+            "step": "Die Kräfte längs und quer zur Bahn zerlegt, mit der Mittelpunktsregel in Schritten von 1 ms."
+          }
+        }
+      },
+      "symbols": {
+        "golfball_D": "Luftwiderstand, gegen die Flugrichtung",
+        "golfball_L": "Auftrieb, quer zur Flugrichtung",
+        "golfball_rho": "Dichte der Luft, 1.225",
+        "golfball_CD": "Widerstandsbeiwert",
+        "golfball_CL": "Auftriebsbeiwert",
+        "golfball_A": "Querschnitt des Balls",
+        "golfball_Re": "Reynolds-Zahl",
+        "golfball_S": "Drallzahl: Tempo der Haut durch Tempo des Balls",
+        "golfball_v": "Tempo des Balls",
+        "golfball_r": "Radius des Balls, 0.021335",
+        "golfball_m": "Masse des Balls, 0.04593",
+        "golfball_g": "Fallbeschleunigung, 9.80665",
+        "golfball_xs": "Flugweite des glatten Balls",
+        "golfball_xd": "Flugweite des Balls mit Dellen",
+        "golfball_tau": "Zeit, in der der Drall auf gut ein Drittel sinkt",
+        "golfball_gamma": "Steigung der Bahn"
+      }
+    }
+  }
+}

@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/precession";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton } from "./play-controls";
@@ -55,6 +56,7 @@ export function PrecessionPage() {
   return (
     <ExhibitFrame
       exhibit="precession"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.precession.at.sky")}</p>

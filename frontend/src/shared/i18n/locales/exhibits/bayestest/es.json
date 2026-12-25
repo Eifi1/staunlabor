@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "bayestest": {
+      "at": {
+        "thousand": "Mil personas se hacen una prueba de una enfermedad. Tres de ellas la tienen. La prueba es buena: encuentra a 99 de cada 100 enfermos y deja pasar a 99 de cada 100 sanos. «Sano» significa aquí: sin esta enfermedad.",
+        "rings": "Haga la prueba a todos. Cada punto es una persona, cada anillo un resultado positivo. Mire después cuántos anillos rodean a un enfermo.",
+        "no_advice": "Es un ejemplo de cálculo, no una enfermedad ni una prueba concretas. La página no da consejos: lo que un resultado significa para una persona depende de lo que se sepa además de ella."
+      },
+      "view_crowd": "Mil puntos, un anillo alrededor de cada alarma y, debajo, las alarmas repartidas en acertadas y falsas",
+      "view_curve": "Proporción de alarmas acertadas según la frecuencia",
+      "view_arrows": "Una alarma como flecha de la misma longitud desde tres comienzos distintos",
+      "crowd_caption": "Valores medios, redondeados a personas o mensajes enteros. La barra reparte todas las alarmas: a la izquierda las acertadas, a la derecha las falsas.",
+      "curve_caption_1": "La misma prueba, otra frecuencia: esta parte de las alarmas acierta. El punto es su ajuste. Hacia la derecha, cada paso multiplica la frecuencia por lo mismo.",
+      "curve_caption_2": "Esta parte de los dos veces positivos está enferma. En punteado fino: tras una sola prueba. El punto es su ajuste. Hacia la derecha, cada paso multiplica la frecuencia por lo mismo.",
+      "arrows": {
+        "row": "{{n}} de 1000 → {{p}} %"
+      },
+      "status": {
+        "running": "Comprobados: {{n}} de 1000. Alarmas hasta ahora: {{alarms}}; con razón: {{right}}.",
+        "few": "De media, menos de una persona de cada 1000 da positivo dos veces.",
+        "always": "Una alarma así acierta aquí siempre.",
+        "half": "Una alarma así acierta en el {{p}} % de los casos, o sea, la mitad de las veces.",
+        "wrong": "Una alarma así acierta en el {{p}} % de los casos; la mayoría son falsas.",
+        "right": "Una alarma así acierta en el {{p}} % de los casos, o sea, la mayoría de las veces."
+      },
+      "play": {
+        "title": "Mil personas se hacen la prueba",
+        "hint": "Mire dónde aparecen anillos. Cambie después lo frecuente que es la enfermedad y deje la prueba como está.",
+        "kind": "Qué se comprueba",
+        "kinds": {
+          "illness": "Personas",
+          "mail": "Correos"
+        },
+        "tests": "Alarma tras",
+        "tests_1": "una prueba",
+        "tests_2": "dos pruebas"
+      },
+      "figures": {
+        "all_right": "Resultados que aciertan",
+        "false_alarms": "Falsas alarmas en 1000",
+        "factor": "Factor de una alarma",
+        "no_factor": "aquí no hay falsas alarmas"
+      },
+      "words": {
+        "illness": {
+          "sick": "Enfermos entre 1000 personas",
+          "sensitivity": "Enfermos encontrados",
+          "sensitivity_hint": "De todos los enfermos, una prueba declara positivo a este porcentaje. El término técnico es sensibilidad.",
+          "specificity": "Sanos sin alarma",
+          "specificity_hint": "De todos los sanos, una prueba declara negativo a este porcentaje. El término técnico es especificidad.",
+          "alarm_right": "Positivos que están enfermos",
+          "quiet_right": "Los demás que están sanos",
+          "missed": "Enfermos no detectados en 1000",
+          "alarms_1": "Positivos: {{n}}",
+          "alarms_2": "Dos veces positivos: {{n}}",
+          "right": "enfermos: {{n}}",
+          "wrong": "sanos: {{n}}",
+          "count_1": "De 1000 personas, unas {{alarms}} dan positivo; enfermas están unas {{right}}.",
+          "count_2": "De 1000 personas, unas {{alarms}} dan positivo dos veces; enfermas están unas {{right}}.",
+          "key": {
+            "sick": "enfermo",
+            "healthy": "sano",
+            "alarm": "positivo",
+            "once": "positivo solo una vez",
+            "twice": "positivo dos veces"
+          }
+        },
+        "mail": {
+          "sick": "Spam entre 1000 correos",
+          "sensitivity": "Spam atrapado",
+          "sensitivity_hint": "De todo el spam, el filtro aparta este porcentaje.",
+          "specificity": "Correo bueno que llega",
+          "specificity_hint": "De todo el correo bueno, el filtro deja pasar este porcentaje.",
+          "alarm_right": "Apartados que son spam",
+          "quiet_right": "Llegados que son buenos",
+          "missed": "Spam que pasa en 1000",
+          "alarms_1": "Apartados: {{n}}",
+          "right": "spam: {{n}}",
+          "wrong": "correo bueno: {{n}}",
+          "count_1": "De 1000 correos, el filtro aparta unos {{alarms}}; spam son unos {{right}}.",
+          "key": {
+            "sick": "spam",
+            "healthy": "correo bueno",
+            "alarm": "apartado"
+          }
+        }
+      },
+      "model": {
+        "answer": "¿Qué dice de verdad una prueba positiva? Dice que uno está entre los positivos. Cuántos de ellos están enfermos depende también de lo frecuente que es la enfermedad. Con tres enfermos entre mil dan positivo, de media, 2,97 enfermos y 9,97 sanos. Está enfermo, pues, el 23,0 % de los positivos, algo menos de una cuarta parte, aunque el 99 % de todos los resultados acierta. Hay tantos sanos que el raro error alcanza a más de ellos que enfermos hay en total.",
+        "alarm": "La proporción de enfermos entre los positivos. Arriba están los enfermos con resultado positivo; abajo, todos los que tienen resultado positivo. La frecuencia h forma parte de ella: con 500 enfermos entre mil, la misma prueba da un 99,0 %.",
+        "quiet": "¿Y un resultado negativo? Aquí acierta en el 99,997 % de los casos. Asombra menos de lo que parece: ya antes de la prueba, el 99,7 % está sano.",
+        "silence": "La proporción de sanos entre los negativos, con el mismo razonamiento.",
+        "again": "Si se hace una segunda prueba a los positivos y vuelven a dar positivo, el 96,7 % de ellos está enfermo. Eso solo vale si los errores de las dos pruebas no tienen nada que ver entre sí. La misma prueba, simplemente repetida, puede equivocarse otra vez por el mismo motivo.",
+        "twice": "La proporción de enfermos entre los dos veces positivos. Las dos partes, la encontrada y la errónea, están ahora al cuadrado; la errónea se hace así mucho más pequeña.",
+        "mail": "El mismo cálculo clasifica el correo. En 2003 Paul Graham habló de un filtro que atrapaba el 92 % del spam y retenía a cambio el 1,16 % del correo bueno. Si la mitad del correo es spam, y eso lo suponemos nosotros, el 98,8 % de lo apartado es de verdad spam. Si solo lo fuera uno de cada cien mensajes, sería el 44,5 %.",
+        "epidemic": "Lo frecuente que es una enfermedad no se mantiene igual. Mientras circula una gripe, cambia de un día a otro:"
+      },
+      "computed": {
+        "means": "La página calcula valores medios para mil comprobados. El dibujo los redondea a enteros: 2,97 pasa a ser 3. Un grupo real de mil se aparta de ellos, unas veces hacia arriba y otras hacia abajo. El lugar de los enfermos en el dibujo se sorteó una vez y así se queda.",
+        "left_out": "Fuera del modelo: las enfermedades que tienen grados y las pruebas que se equivocan más con unas personas que con otras. Además, rara vez alguien se hace una prueba por puro azar. Y los filtros de spam siguen aprendiendo, igual que quienes lo envían."
+      },
+      "sweet": {
+        "trick": "Una alarma no dice dónde está uno, sino cuánto avanza. Escriba cuántos enfermos hay por cuántos sanos: 3 a 997. Un resultado positivo de esta prueba hace esa razón 99 veces mayor, desde cualquier comienzo. 3 a 997 pasa a ser 297 a 997, es decir, un 23,0 %.",
+        "odds": "A la izquierda, la razón de enfermos a sanos después de la alarma; a la derecha, la de antes por el factor de la prueba: aquí 0,99 dividido entre 0,01, es decir, 99.",
+        "caption": "Enfermos a sanos; cada marca, diez veces más. Las flechas miden lo mismo; solo su comienzo decide si pasan de la mitad, en 1:1.",
+        "group": "Por eso importa a quién se hace la prueba. En un grupo en el que la enfermedad es más frecuente, la flecha empieza más a la derecha y el mismo resultado dice más.",
+        "survey": "Esto engaña también a los profesionales. En 2013 unos investigadores plantearon esta pregunta a 61 médicos y estudiantes de un hospital de la zona de Boston: uno de cada 1000 está enfermo y la prueba señala por error al 5 % de los sanos; ¿qué probabilidad tiene de estar enfermo alguien con resultado positivo? Lo correcto es cerca del 2 %, y 14 acertaron. La respuesta más frecuente fue el 95 %, 27 veces. El grupo era pequeño y no se sorteó.",
+        "doors": "También ante tres puertas la intuición falla a menudo, y contar ayuda:"
+      },
+      "symbols": {
+        "P": "proporción de alarmas que aciertan",
+        "Q": "proporción de resultados sin alarma que aciertan",
+        "P2": "proporción de alarmas dobles que aciertan",
+        "h": "frecuencia: proporción de enfermos entre todos",
+        "e": "proporción de enfermos que la prueba encuentra (sensibilidad)",
+        "z": "proporción de sanos que la prueba deja pasar (especificidad)"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bayestest": {
+          "asked": {
+            "title": "La pregunta a 61 médicos y estudiantes",
+            "setting": "Uno de cada 1000 está enfermo; la prueba encuentra a todos los enfermos y señala al 5 % de los sanos.",
+            "reads": "El estudio calcula un 1,96 %.",
+            "why": "Comprueba la proporción de enfermos entre los positivos con la pregunta de Boston."
+          },
+          "rare": {
+            "title": "Tres entre mil",
+            "setting": "El 0,3 % está afectado; la prueba acierta en el 99 % con unos y otros.",
+            "reads": "Wikipedia calcula cerca del 23 %.",
+            "why": "Comprueba el comienzo de la página."
+          },
+          "even": {
+            "title": "Justo mitad y mitad",
+            "setting": "El 1 % está enfermo; la prueba acierta en el 99 %.",
+            "reads": "Wikipedia: la razón es uno a uno, es decir, el 50 %.",
+            "why": "Comprueba el caso en que la rareza y la calidad de la prueba se compensan."
+          },
+          "quiet": {
+            "title": "Lo que vale un resultado negativo",
+            "setting": "2030 personas, 30 de ellas enfermas; se encuentra a 20 y se señala por error a 180 sanas.",
+            "reads": "Wikipedia: 1820 de 1830 negativos están sanos, el 99,45 %.",
+            "why": "Comprueba la proporción de sanos entre los negativos."
+          },
+          "twice": {
+            "title": "Dos veces positivo",
+            "setting": "Tres enfermos entre 1000, dos pruebas independientes del 99 % cada una.",
+            "reads": "La fórmula da un 96,72 %.",
+            "why": "Comprueba la segunda prueba.",
+            "step": "Con un enfermo saltan las dos pruebas con 0,99²; con un sano, con 0,01². Multiplicado por 0,003 y 0,997, y puesto en proporción: 0,0029403 dividido entre 0,0029403 + 0,0000997."
+          },
+          "spam": {
+            "title": "El filtro de spam",
+            "setting": "El filtro atrapa el 92 % del spam y el 1,16 % del correo bueno; la mitad es spam (supuesto).",
+            "reads": "El cálculo da un 98,75 %.",
+            "why": "Comprueba la misma fórmula con el correo.",
+            "step": "Con tanto spam como correo bueno, la mitad se simplifica: 0,92 dividido entre 0,92 + 0,0116."
+          }
+        }
+      },
+      "symbols": {
+        "bayestest_P": "proporción de alarmas que aciertan",
+        "bayestest_Q": "proporción de resultados sin alarma que aciertan",
+        "bayestest_P2": "proporción de alarmas dobles que aciertan",
+        "bayestest_h": "frecuencia: proporción de enfermos entre todos",
+        "bayestest_e": "proporción de enfermos que la prueba encuentra (sensibilidad)",
+        "bayestest_z": "proporción de sanos que la prueba deja pasar (especificidad)"
+      }
+    }
+  }
+}

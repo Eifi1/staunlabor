@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "dose": {
+      "at": {
+        "stand": "A day runs here: a cup of filter coffee with 90 mg of caffeine at 07:00, 13:00 and 19:00, bed at 23:00. Two bars show what still waits in the stomach and what is in the body.",
+        "play": "Set how many cups you drink, how strong they are, when the first one comes and how far the cups are apart; then your mass, your half-life and your bedtime.",
+        "end": "Every number is an average for healthy adults and varies widely. The page computes the amount only, not the effect, and gives no advice — on coffee, on sleep or on medicines."
+      },
+      "view_body": "The cup, the stomach and the body at the hour now",
+      "view_course": "The caffeine in the blood over the day, with the cups and bedtime",
+      "view_trick": "What is left of one cup, hour by hour after it is drunk",
+      "body": {
+        "clock": "{{clock}}",
+        "cups": "{{drunk}} of {{cups}} cups",
+        "cup": "Cup: {{mg}} mg arrive",
+        "stomach": "In the stomach: {{mg}} mg",
+        "body": "In the body: {{mg}} mg",
+        "level": "{{level}} mg a litre of blood",
+        "over": "over 100 mg",
+        "under": "under 100 mg"
+      },
+      "course": {
+        "bed": "bed",
+        "quiet": "under 100 mg from {{clock}}",
+        "axis_clock": "Clock",
+        "axis_level": "Caffeine in the blood (mg/L)",
+        "now": "{{clock}}: {{level}} mg/L",
+        "caption": "The line is the model, the dot the hour now; each cup stands at the foot. Dashed upright: bedtime. The dashed curve: the same day, drunk again every day."
+      },
+      "trick": {
+        "axis_after": "Hours after the cup",
+        "axis_share": "Share of the cup",
+        "yours": "Your half-life {{half}} h, breaking down {{rate}} an hour",
+        "caption": "The solid line is your half-life, the dots mark a half, a quarter, an eighth of the cup. Dashed: 3.5 hours as in smokers and 11.5 hours as at the end of a pregnancy."
+      },
+      "play": {
+        "title": "Drink and break down",
+        "hint": "“Run” starts the clock, “To bedtime” jumps to bed, “The usual day” sets the three cups back. Look for the last cup that leaves less than 100 mg at 23:00.",
+        "to_bed": "To bedtime",
+        "as_usual": "The usual day",
+        "caption": "The cup, the stomach and the body: the bars are shares of the day's largest value, so they can be compared.",
+        "cups": "Cups",
+        "cups_hint": "This many cups you drink that day, from the first one on always the same distance apart. Naught cups is a setting too.",
+        "mg": "Caffeine a cup",
+        "mg_hint": "This much caffeine is in one cup. The mark: 90 mg, a cup of filter coffee. By the contents in EFSA's table an espresso of 30 ml holds some 40 mg, a cup of black tea of 200 ml some 44 mg.",
+        "first": "First cup at",
+        "first_hint": "At this hour you drink the first cup.",
+        "every": "Cups apart",
+        "every_hint": "This many hours lie between two cups. The closer they are, the more runs together.",
+        "mass": "Body mass",
+        "mass_hint": "The caffeine spreads in the body's water, 0.671 litres a kilogram. The mark: 70 kg. The same cup reaches a higher level in a lighter body.",
+        "half": "Half-life",
+        "half_hint": "In this time half of it is broken down. The marks: 4 hours on average, 3.5 in smokers, 6 in the non-smokers of the same study, 11.5 at the end of a pregnancy.",
+        "bed": "Bed at",
+        "bed_hint": "At this hour you lie down. The mark: 23:00.",
+        "peak_tile": "Peak after",
+        "high_tile": "Highest level",
+        "bed_level_tile": "Level at bedtime",
+        "bed_tile": "In the body at bedtime",
+        "share_tile": "Of the last cup",
+        "awake_tile": "Over 100 mg for",
+        "piles_tile": "More day by day",
+        "water_tile": "Body water",
+        "speeds": {
+          "1": "1 s = 1 h",
+          "3": "1 s = 3 h",
+          "10": "1 s = 10 h"
+        },
+        "status": {
+          "dry": "{{clock}}: no coffee that day, no caffeine in the body.",
+          "before": "{{clock}}: nothing drunk yet. The first cup comes at {{first}}.",
+          "over": "{{clock}}: {{mg}} mg in the body, more than a cup of {{wakeful}} mg brings. Bed is at {{bed}}.",
+          "under": "{{clock}}: {{mg}} mg in the body, less than a cup of {{wakeful}} mg brings. Bed is at {{bed}}.",
+          "bed": "{{bed}}, time for bed: {{mg}} mg in the body, {{level}} mg a litre of blood, {{share}} % of the last cup."
+        }
+      },
+      "model": {
+        "intro": "The model counts milligrams, nothing else. The body is one single pot of water in it, with the stomach in front: what was in the cup waits there first and then goes over into the blood. How awake somebody is stands in none of these equations.",
+        "system": "From the stomach the caffeine goes over into the blood, from the body it is broken down — both in proportion to what is there just then. Two first-order equations, one behind the other.",
+        "rates": "The half-life of healthy adults is about 4 hours, in a range of 2 to 8; the caffeine spreads in 0.671 litres of body water a kilogram, and 99 % of a cup reaches the blood. The rate of uptake is not measured here but chosen so that the peak falls after 45 minutes — the middle of the reported 30 to 120. With the rate of 0.33 a minute, also reported, it would come after 14 minutes.",
+        "numbers": "The rate of breaking down follows from the half-life, the body's water from the mass.",
+        "numbers_said": "For 70 kilograms that is 46.97 litres of water, and with 4 hours 0.173 of what is there goes an hour.",
+        "curve": "Both equations together give two exponential curves, one taken from the other: the fast one fills, the slow one empties. The middle link of a decay chain has the same form.",
+        "curve_numbers": "Of a cup with 90 mg, 89 mg arrive. The level climbs for 45 minutes to 1.67 mg a litre; 81 of the 89 mg are in the body then, the rest is already broken down.",
+        "peak": "The peak lies where just as much comes in as is broken down. The level is then the whole cup in the body's water, less what has gone by that time.",
+        "peak_numbers": "With 0.173 and 4.52 an hour that is 0.75 hours, so 45 minutes, and 1.67 mg a litre. Somebody of 50 kilograms reaches 2.33 mg a litre with the same cup: less water, more of it in each litre.",
+        "sum": "Because both equations are linear, every cup counts on its own: the level is the sum over the cups, each from its own hour on. Where the same day is drunk every day, the leftovers of all the days before are added to each cup, a geometric series.",
+        "sum_numbers": "The day's three cups give the highest level at 19:45 with 2.49 mg a litre. Drunk that way every day, the level at 23:00 is only 1.6 % higher than on the first day — but 31 % with a half-life of 11.5 hours.",
+        "sleep": "How much is too much for sleep? EFSA reports that single doses of about 100 mg close to bedtime may lengthen the way into sleep and shorten it in some adults, smaller ones apparently not. So the page marks the hour until which as much as a 100 mg cup is still in the body: on this day that is until 20:49, and at 23:00 there are 68 mg left, half of the cup of 19:00. What that means for one person none of these numbers says."
+      },
+      "computed": {
+        "system": "The whole model is two first-order differential equations, one behind the other. Because the rates are fixed, they are solved in closed form, without time steps; each cup is computed on its own and added. That is allowed while the kinetics are linear — reported up to 10 mg a kilogram, some 700 mg for an adult.",
+        "body": "The same two exponential curves also give what is in the body altogether: the stomach and the blood together. For the day that repeats every day, each curve is summed over all the days before; that is a geometric series and has a closed sum.",
+        "solved": "Only two hours are searched for rather than computed: the day's peak, which lies at one of the cups, and the hour the body falls under 100 mg. Between two cups the amount only falls, so the last such stretch is halved fifty times. As a check both equations were computed in small steps (Runge–Kutta): the values agree with the formulas to nine digits. The browser computes the same formulas.",
+        "sources": "Read were EFSA's opinion on caffeine in the version of the public consultation of January 2015 and an open-access review of 2026. The final version at the publisher answers automated readers with 403, and the Institute of Medicine's chapter of 2001 stands behind a bot challenge; neither was worked round, and neither was read.",
+        "left_out": "Left out: the metabolites, which work themselves; the liver, the brain and the gut as rooms of their own; the time the caffeine takes to spread; a full stomach, which slows the uptake; children, newborns with half-lives up to 100 hours, and the ill. And above all the effect: habit, sleep pressure and the inner clock stand in no equation of this page."
+      },
+      "sweet": {
+        "trick": "Breaking down does not take the same milligrams away each hour but always the same share. So after four hours half of it is gone, after eight a quarter is left, after twelve an eighth: the curve falls ever more slowly and never quite reaches naught. A cup, on the other hand, is taken up in a good hour — drinking is quick, getting rid of it is slow.",
+        "numbers": "Of the cup of 19:00, 50 % is still there at 23:00, 25 % at 03:00, 12.5 % at 07:00 and 6.2 % at 11:00. With a half-life of 3.5 hours as in smokers it is only a quarter at 23:00; with 11.5 hours as at the end of a pregnancy, 79 %."
+      },
+      "symbols": {
+        "A": "caffeine still waiting in the stomach",
+        "c": "caffeine a litre of blood",
+        "ka": "rate of uptake: the share of the stomach that goes over an hour",
+        "ke": "rate of breaking down: the share of the body that goes an hour",
+        "V": "the body's water, in which the caffeine spreads",
+        "t": "time since the cup",
+        "thalf": "half-life: in this time half of it is gone",
+        "m": "body mass",
+        "F": "the share of the cup that reaches the blood",
+        "D": "caffeine in one cup",
+        "tmax": "time from the cup to the peak",
+        "cmax": "the highest level after one cup",
+        "c1": "the level after a single cup",
+        "ti": "the hour the cup is drunk",
+        "cinf": "the level where the same day is drunk every day",
+        "mt": "caffeine in the whole body, the stomach and the blood together",
+        "q": "the share of a cup still there after 24 hours"
+      }
+    },
+    "checks": {
+      "cases": {
+        "dose": {
+          "plasma": {
+            "setting": "Three cups of 90 mg at 07:00, 13:00 and 19:00, 70 kg, half-life 4 hours; shown at 19:45, at the highest level.",
+            "title": "Measured: 2 to 10 mg a litre",
+            "reads": "Wikipedia: plasma caffeine levels are usually in the range of 2–10 mg/L in coffee drinkers. EFSA: caffeine is completely absorbed, and the volume of distribution is 0.671 L/kg of body mass.",
+            "why": "Checks the whole chain — the cup, the body's water, the uptake, the breaking down — against measured blood levels. The page reaches 2.49 mg a litre, 58 % under the middle of 6 but inside the reported range; allowed is half its width, 67 %. A mistake in the volume or the dose would show at once."
+          },
+          "peak": {
+            "setting": "One cup of 90 mg at 07:00, 70 kg, half-life 4 hours; shown at 07:45.",
+            "title": "The peak after 30 to 120 minutes",
+            "reads": "EFSA: caffeine is rapidly (tmax 30-120 min) and completely absorbed. Liu and Xu's table gives 30 to 60 minutes to the peak, a half-life of about 4 hours and an absorption rate of about 0.33 a minute, with which 99 % arrive within about 45 minutes.",
+            "why": "Checks the time from the cup to the peak. The page shows 45 minutes, 40 % under the window's middle of 75; allowed is half its width, 60 %. The page's rate of uptake is chosen so that this comes out: what is checked is that it lies in the reported window, not where it comes from."
+          },
+          "cmax": {
+            "setting": "One cup of 90 mg at 07:00, 70 kg, half-life 4 hours; shown at 07:45, at the peak.",
+            "title": "The peak: 1.67 mg a litre",
+            "reads": "Wikipedia on the one-compartment model: first-order elimination is dC/dt = −k·C, solved by C = C₀·e^(−k·t). Wikipedia on the Bateman equation: for a chain A → B → C, N_B = λ_A/(λ_B − λ_A)·N_A0·(e^(−λ_A t) − e^(−λ_B t)).",
+            "why": "Derived in one step: at the peak the derivative is naught, so just as much comes in as is broken down; the level is then the whole cup in the body's water times e^(−k_e·t_max). By hand that is 1.67 mg a litre, and the page meets it to twelve digits. A sign or a factor gone wrong in the two exponentials would show here.",
+            "step": "The derivative set to naught: at the peak k_a·A = k_e·V·c, so A(t_max) = (k_e/k_a)·V·c(t_max). Put A = F·D·e^(−k_a·t) into it and the two exponentials cancel, leaving c_max = F·D/V · e^(−k_e·t_max) — the whole cup in the body's water, less what has been broken down in that time. The peak itself sits at t_max = ln(k_a/k_e)/(k_a − k_e)."
+          },
+          "bedtime": {
+            "setting": "One cup of 90 mg at 16:00, 70 kg, half-life 4 hours; shown at 23:00.",
+            "title": "26.5 mg left after seven hours",
+            "reads": "EFSA: caffeine has a plasma half-life of about 4 hours with a range of about 2 to 8 hours; the kinetics are linear up to 10 mg/kg. And: single doses of about 100 mg close to bedtime increase sleep latency and reduce sleep duration, doses under 100 mg apparently not.",
+            "why": "Checks what is left in the body at 23:00 of a cup of 16:00 against the half-life alone: 89 mg times 2^(−7/4) = 26.5 mg. The page shows 27.5 mg, 4.0 % more, because the cup is counted from the hour it is drunk but only goes over in the hour after; the curve reckoned back meets k_a/(k_a − k_e) = 1.040 of the dose. Allowed is 4.5 %, and 100 mg is long since passed here."
+          },
+          "smoker": {
+            "setting": "One cup of 90 mg at 16:00, 70 kg, half-life 3.5 hours as in smokers; shown at 23:00.",
+            "title": "Smokers: 0.56 of the non-smokers",
+            "reads": "Liu and Xu: the mean body clearance was 2.0 ± 0.8 in smokers against 1.5 ± 0.7 mL·kg⁻¹·min⁻¹ in non-smokers, and the elimination half-life decreased from 6.0 h to 3.5 h. EFSA gives a mean of about 4 hours, range 2 to 8.",
+            "why": "Checks the difference between the two reported half-lives on the same cup: 2^(−7/3.5) against 2^(−7/6), so 0.561. The page reaches 0.572, 1.9 % more — the same shift as above, which is larger for the shorter half-life (1.046 against 1.026). Allowed is 2.2 %. A half-life swapped over would show here at once."
+          },
+          "repeats": {
+            "setting": "Three cups of 90 mg at 07:00, 13:00 and 19:00, 70 kg, half-life 11.5 hours as at the end of a pregnancy; shown at 23:00.",
+            "title": "Every day again: 1.308 times as much",
+            "reads": "EFSA: a half-life of about 4 hours, range 2 to 8, and kinetics linear up to 10 mg/kg. Wikipedia: first-order elimination is dC/dt = −k·C, solved by C = C₀·e^(−k·t).",
+            "why": "Derived: after 24 hours q = 2^(−24/11.5) = 0.236 of a cup is still there; all the days before together give 1 + q + q² + … = 1/(1 − q) = 1.308. The page meets it to 2·10⁻⁹, the rest in the stomach; allowed is 10⁻⁷. Were a day missing from the series, another number would stand here.",
+            "step": "Of a cup, q = e^(−k_e·24) = 2^(−24/t½) is still there after 24 hours. Where the same day is drunk every day, the leftovers of all the days before are added to each cup: 1 + q + q² + …, and for q < 1 that sum is 1/(1 − q). With 11.5 hours q = 0.2355 and the sum 1.30783."
+          }
+        }
+      },
+      "symbols": {
+        "dose_c": "caffeine a litre of blood",
+        "dose_F": "the share of the cup that reaches the blood",
+        "dose_D": "caffeine in one cup",
+        "dose_V": "the body's water, 0.671 L a kilogram",
+        "dose_ka": "the rate of uptake from the stomach",
+        "dose_ke": "the rate of breaking down in the body",
+        "dose_ti": "the hour the cup is drunk",
+        "dose_tmax": "time from the cup to the peak",
+        "dose_cmax": "the highest level after one cup",
+        "dose_m": "caffeine in the body",
+        "dose_dt": "time since the cup",
+        "dose_thalf": "half-life",
+        "dose_mrn": "caffeine in the body in smokers and in non-smokers",
+        "dose_trn": "their two half-lives, 3.5 and 6 hours",
+        "dose_q": "the share of a cup still there after 24 hours",
+        "dose_k": "the number of days before, 0, 1, 2, …"
+      }
+    }
+  }
+}

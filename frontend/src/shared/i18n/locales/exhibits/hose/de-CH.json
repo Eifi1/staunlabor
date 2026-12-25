@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "hose": {
+      "view": "Ein Schlauch hängt von einem Arm über einem Teich; er biegt sich zur Seite, und aus seinem Ende spritzt ein Wasserstrahl in den Teich.",
+      "at": {
+        "hangs": "Über einem Teich hängt ein Schlauch von einem Arm herab, unten spritzt das Wasser heraus. Mit wenig Wasser schwingt sein Ende langsam hin und her, fast wie ein Pendel.",
+        "flow": "Dreht man das Wasser ganz auf, wird er nicht ruhiger: Der Schlauch beginnt sich zu schlängeln und peitscht schliesslich wild umher, der Strahl spritzt in alle Richtungen.",
+        "here": "Hier hängt ein Gartenschlauch von 16 mm Innendurchmesser 1 m tief. Der Schieber gibt die Wassermenge in Litern pro Minute."
+      },
+      "play": {
+        "title": "Der Schlauch über dem Teich",
+        "hint": "Wählen Sie die Wassermenge und stossen Sie den Schlauch an. Beruhigt er sich – oder beginnt er zu peitschen?",
+        "nudge": "Anstossen",
+        "still": "Stillhalten",
+        "caption": "Gestrichelt die Senkrechte unter der Klemme. Der Strahl verlässt das Ende in dessen Richtung und fällt in den Teich.",
+        "caption_flat": "Ohne Schwerkraft schwingt der Schlauch wie auf einer glatten, waagrechten Fläche, hier von oben gesehen; der Strahl geht geradeaus.",
+        "flow": "Wassermenge",
+        "flow_hint": "Das Wasser fliesst mit {{speed}} m/s durch den Schlauch.",
+        "hangs": "Der Schlauch hängt still. Stossen Sie ihn an.",
+        "sways": "Ohne Wasser schwingt er weiter: Im Modell bremst ihn nichts.",
+        "settles": "Das Wasser beruhigt ihn: Jeder Schwung klingt ab.",
+        "whips": "Er peitscht: Ein Schwung wächst von selbst, bis die Zeichnung ihn begrenzt."
+      },
+      "verdict": {
+        "sways": "Ohne Wasser pendelt der Schlauch ungedämpft: Im Modell bremst ihn nichts.",
+        "settles": "Bei {{flow}} L/min klingt jeder Schwung ab: Das Wasser beruhigt den Schlauch.",
+        "whips": "Bei {{flow}} L/min wächst ein Schwung von selbst: Der Schlauch peitscht."
+      },
+      "figures": {
+        "speed": "Geschwindigkeit des Wassers",
+        "push": "Schub am Ende",
+        "critical": "Peitscht ab",
+        "hz": "Schwingt dann mit"
+      },
+      "argand": {
+        "label": "Die Frequenzen des Schlauchs in der komplexen Ebene, während die Wassermenge steigt: jede Schwingungsform ein Pfad, die gewählte Menge als Punkt.",
+        "hint": "Jede Schwingungsform des Schlauchs schwingt wie e^(iωτ): Re ω ist ihre Frequenz, Im ω ihre Dämpfung. Mit mehr Wasser wandern die ω; sinkt Im ω einer Form unter null, wächst sie.",
+        "re": "Re ω (Frequenz)",
+        "im": "Im ω (Dämpfung)",
+        "grows": "wächst",
+        "crossing": "u_cr",
+        "mode": "Form {{n}}",
+        "caption": "Vom Schlauch ohne Wasser bis ein Drittel über die Grenze hinaus, blass; kräftig bis zur gewählten Menge. In den dimensionslosen Einheiten von Païdoussis. Unter der Achse wächst eine Form; der Ring zeigt, wo die erste die Achse kreuzt."
+      },
+      "model": {
+        "intro": "Gerechnet wird der Schlauch als elastischer Balken, oben eingespannt und unten frei, durch den Wasser fliesst (Gregory und Païdoussis, 1966). Er schwingt in einer Ebene und biegt sich nur wenig. Seine seitliche Auslenkung, durch die Länge geteilt, gehorcht dieser Gleichung:",
+        "motion": "Der erste Term ist die Biegesteifigkeit. u²η″ ist das Wasser, das mit dem Schlauch umgelenkt wird; am freien Ende drückt es in die Richtung des Schlauchs selbst, eine mitgehende Kraft. 2√β·u·η̇′ ist die Corioliskraft des Wassers in einem Schlauch, der sich dreht. Die Glieder mit γ sind das Gewicht unter jeder Stelle, das den hängenden Schlauch gerade zieht.",
+        "numbers_intro": "Drei Zahlen bestimmen alles: wie schnell das Wasser fliesst, wie schwer es im Vergleich zum Schlauch ist und wie stark sein Gewicht gegen die Steifigkeit zieht.",
+        "numbers": "u ist die Geschwindigkeit des Wassers in Einheiten des Schlauchs, β der Anteil des Wassers an der Masse, γ das Gewicht gegen die Biegesteifigkeit, τ die Zeit in Einheiten des Schlauchs.",
+        "hose": "Der Schlauch hier ist ein gemessener Gartenschlauch: 16 mm innen, 20 mm aussen, seine Biegesteifigkeit EI = 0.0634 N·m² (Guo und Kollegen, 2021). Seine eigene Masse, 0.147 kg/m, folgt aus der Wand mit angenommenen 1300 kg/m³ für weiches PVC; das Wasser darin wiegt 0.201 kg/m. Damit ist β = 0.58, bei 1 m Länge γ = 53.8, und u ist das 1.78-Fache der Geschwindigkeit in m/s.",
+        "push_intro": "Das Wasser verlässt das Ende mit seinem Impuls und stösst den Schlauch zurück, wie eine Rakete ihr Abgas:",
+        "push": "Der Schub am Ende zeigt immer entlang des Schlauchs. Bei 95 L/min sind es 12.5 N, so viel wie das Gewicht von 1.27 kg.",
+        "omega_intro": "Jede kleine Bewegung des Schlauchs ist eine Summe von Schwingungsformen, jede mit einer komplexen Frequenz ω:",
+        "omega": "Re ω ist die Frequenz einer Form, Im ω ihre Dämpfung. Ist Im ω positiv, klingt die Form ab. Wird es bei der Geschwindigkeit u_cr für eine Form negativ, wächst sie von selbst: Der Schlauch flattert.",
+        "found": "Ohne Wasser schwingt der hängende Schlauch langsam wie ein Pendel, 0.66 Mal pro Sekunde (alle 1.51 s; ein Pendel von 1 m braucht 2.01 s). Wenig Wasser dämpft ihn: Bei 40 L/min klingt ein Schwung in 0.30 s auf 1/e ab, am schnellsten bei 74 L/min. Knapp über 95 L/min, wenn das Wasser mit 7.89 m/s fliesst (u_cr = 14.04), wächst die dritte Schwingungsform, 3.66 Mal pro Sekunde. Ohne Schwerkraft peitschte der Schlauch schon ab 67 L/min. Ein kürzerer braucht mehr Wasser, 139 L/min bei 50 cm, ein längerer weniger, 87 L/min bei 1.20 m.",
+        "left_out": "Nicht im Modell: Wind, der den Schlauch anstösst, die Dämpfung in der Wand und durch die Luft (ohne Wasser schwingt der Schlauch darum ewig), grosse Biegungen (die Rechnung gilt für kleine Neigungen; peitscht der Schlauch, hält die Zeichnung den Ausschlag fest, statt ihn ohne Ende wachsen zu lassen), Schwingungen in alle Richtungen statt in einer Ebene, eine Düse, Wirbel im Wasser und der Druck, der einen echten Schlauch dehnt. Gerechnet wird mit acht Schwingungsformen; zwölf setzen u_cr um 0.14 % tiefer."
+      },
+      "computed": {
+        "galerkin_intro": "Die Bewegung wird aus den Schwingungsformen eines eingespannten Balkens ohne Wasser zusammengesetzt:",
+        "modes": "Die Formen des Balkens: λ₁ = 1.8751, λ₂ = 4.6941 … sind die Wurzeln der Frequenzgleichung, gesucht durch Halbieren; σⱼ folgt aus λⱼ.",
+        "galerkin": "Acht solche Formen, eingesetzt und auf jede projiziert, geben acht gekoppelte Gleichungen. B, C und D sind Integrale der Formen und ihrer Ableitungen, gerechnet mit der Gauss-Legendre-Regel.",
+        "roots_intro": "Lösungen wie e^(sτ) eingesetzt, bleibt eine Gleichung 16. Grades für s:",
+        "roots": "Ihre 16 Wurzeln sucht das Verfahren von Durand und Kerner, die Determinante an jeder Schätzung ausgewertet. Vom Schlauch ohne Wasser aus folgt jede Wurzel ihrer Form in Schritten von höchstens 0.25 in u; wo eine Wurzel die Achse kreuzt, wird der Schritt 41 Mal halbiert: u_cr.",
+        "loop": "Die Bewegung im Bild: die 16 Gleichungen erster Ordnung, schrittweise mit Runge-Kutta, je 0.002 in τ. Über u_cr wüchsen die linearen Gleichungen ohne Ende; darum hält die Zeichnung die mittlere Neigung des Schlauchs bei 0.5 rad fest, indem sie den ganzen Zustand verkleinert: Form und Rhythmus bleiben. Ein Stoss gibt dem Ende 0.5 m/s zur Seite."
+      },
+      "symbols": {
+        "eta": "seitliche Auslenkung, durch die Länge",
+        "xi": "Ort längs des Schlauchs ab der Klemme, durch die Länge",
+        "primes": "Ableitungen nach ξ und nach τ",
+        "u": "Geschwindigkeit des Wassers in Einheiten des Schlauchs",
+        "beta": "Anteil des Wassers an der Masse",
+        "gamma": "Gewicht gegen Biegesteifigkeit",
+        "U": "Geschwindigkeit des Wassers im Schlauch",
+        "L": "Länge des Schlauchs unter der Klemme",
+        "M": "Masse des Wassers pro Meter",
+        "m": "Masse des leeren Schlauchs pro Meter",
+        "EI": "Biegesteifigkeit des Schlauchs",
+        "g": "Erdbeschleunigung",
+        "t": "Zeit",
+        "tau": "Zeit in Einheiten des Schlauchs",
+        "F": "Schub am Ende",
+        "rho": "Dichte des Wassers, 1000",
+        "A": "Querschnitt innen",
+        "Q": "Wassermenge pro Zeit",
+        "eta_hat": "Gestalt einer Schwingungsform",
+        "omega": "komplexe Frequenz in Einheiten des Schlauchs",
+        "u_cr": "u, ab dem eine Form wächst",
+        "phi": "j-te Schwingungsform des eingespannten Balkens",
+        "lambda": "Wurzel der Frequenzgleichung",
+        "sigma": "Mass der Form, aus λⱼ",
+        "q": "Anteil der j-ten Form an der Bewegung",
+        "bcd": "Integrale der Formen mit ihren Ableitungen",
+        "Lambda": "Diagonale der λⱼ⁴, die Steifigkeit der Formen",
+        "s": "Rate einer Lösung wie e^(sτ)",
+        "K": "die Matrix vor q",
+        "I": "Einheitsmatrix"
+      },
+      "trick": {
+        "intro": "Wie schnell ein Schwung abklingt (unter null) oder wächst (über null), gegen die Wassermenge: Erst beruhigt mehr Wasser den Schlauch, dann kippt es.",
+        "rate": "Rate",
+        "flow": "Wassermenge",
+        "here": "hier",
+        "crossing": "peitscht ab",
+        "caption": "Die langsamste abklingende oder die schnellste wachsende Bewegung des Schlauchs der Seite, pro Sekunde.",
+        "coriolis": "Warum erst ruhiger? Fliesst Wasser durch einen Schlauch, der sich dreht, drückt die Corioliskraft gegen die Drehung, und am Ende trägt das Wasser Schwung hinaus. Das bremst jede Bewegung, umso mehr, je schneller das Wasser fliesst.",
+        "follower": "Warum dann wild? Der Schub am Ende zeigt immer entlang des Schlauchs, auch wenn das Ende schief steht: eine mitgehende Kraft wie bei Becks Stab. Sie steckt Arbeit in den Schlauch, und ab u_cr gewinnt sie gegen die Dämpfung. Die Fachliteratur nennt das die Gartenschlauch-Instabilität."
+      },
+      "change": {
+        "title": "Den Schlauch ändern",
+        "hint": "Länger hängt mehr Gewicht unter jeder Stelle; ohne Schwerkraft schwingt er wie auf einer glatten, waagrechten Fläche.",
+        "length": "Länge unter der Klemme",
+        "length_hint": "Doppelt so lang, achtmal so viel γ.",
+        "gravity": "Schwerkraft",
+        "gravity_hint": "Aus: Der Schlauch schwingt in einer waagrechten Ebene, wie bei Gregory und Païdoussis.",
+        "never": "Dieser Schlauch peitscht bei keiner Wassermenge, die die Rechnung absucht.",
+        "whips_from": "Dieser Schlauch peitscht ab {{flow}} L/min.",
+        "u_per": "u pro m/s",
+        "water": "Wasser pro Meter",
+        "wall": "Schlauch pro Meter"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hose": {
+          "root": {
+            "title": "Die erste Wurzel des Balkens: 1.8751",
+            "setting": "Der Schlauch der Seite, ohne Wasser.",
+            "reads": "Ein eingespannter Balken schwingt nur, wo cosh(βL) · cos(βL) + 1 = 0 ist. Die erste Wurzel liegt bei β₁L = 0.596864π.",
+            "why": "Prüft die Wurzel, mit der die erste Schwingungsform beginnt: Die Seite trifft die Quelle auf 3 · 10⁻⁷."
+          },
+          "second": {
+            "title": "Die zweite Wurzel: 4.6941",
+            "setting": "Der Schlauch der Seite, ohne Wasser.",
+            "reads": "Die zweite Wurzel derselben Gleichung liegt bei β₂L = 1.49418π.",
+            "why": "Prüft die zweite Form, die beim Flattern mitschwingt: auf 3 · 10⁻⁶, innerhalb der sechs Stellen der Quelle."
+          },
+          "frequency": {
+            "title": "Ohne Wasser und Schwerkraft: 3.5160",
+            "setting": "Der Schlauch ohne Wasser, die Schwerkraft aus.",
+            "reads": "Die tiefste Eigenfrequenz eines eingespannten Balkens ist ω₁ = 3.5160/L² · √(EI/μ); in den Einheiten des Schlauchs also 3.5160.",
+            "why": "Prüft die acht Formen, ihre Integrale und die Suche der Wurzeln zusammen: Ohne Wasser und Schwerkraft muss die langsamste Wurzel λ₁² sein. Die Seite trifft die Quelle auf 4 · 10⁻⁶."
+          },
+          "beck": {
+            "title": "Wasser ohne Masse: Becks Stab, 20.05",
+            "setting": "Die Schwerkraft aus, 70 L/min, knapp über der Grenze dieses Schlauchs. Der Fall selbst rechnet mit Wasser ohne Masse, β = 0.",
+            "reads": "Mit β = 0 ist der Schlauch ein eingespannter Stab mit einer mitgehenden Kraft am Ende, Becks Stab. Er bleibt stabil, solange p = PL²/EI unter etwa 20.05 liegt.",
+            "why": "Prüft die mitgehende Kraft allein, ohne die dämpfende Corioliskraft: u_cr² trifft 20.05 auf 1 · 10⁻⁵ (u_cr = 4.478)."
+          },
+          "hanging": {
+            "title": "Das hängende Rohr der Literatur: u_cr = 6.109",
+            "setting": "Der Schlauch 71 cm lang: So hat er beinahe das γ = 18.9 der Quelle (19.3; sein β ist 0.58, nicht 0.142); 110 L/min, knapp über seiner Grenze.",
+            "reads": "Für ein hängendes Rohr mit β = 0.142 und γ = 18.9 gibt eine Rechnung mit drei, vier und fünf Funktionen u_cr = 6.175, 6.1425 und 6.1225.",
+            "why": "Prüft Schwerkraft, Corioliskraft und mitgehende Kraft zusammen: Die Seite findet 6.109, 0.22 % unter dem Wert mit fünf Funktionen, weniger als dessen eigener letzter Schritt von 0.33 %."
+          },
+          "thrust": {
+            "title": "Der Schub am Ende: 12.5 N",
+            "setting": "95 L/min durch den Schlauch von 16 mm.",
+            "reads": "Eine Rakete treibt der Impuls ihres Abgases: Schub = Geschwindigkeit des Abgases mal ausgestossene Masse pro Zeit.",
+            "why": "Prüft die Einheiten zwischen Litern pro Minute, Querschnitt und Geschwindigkeit.",
+            "step": "Q = 95 L/min = 1.583 · 10⁻³ m³/s und A = π · (8 mm)² = 2.011 · 10⁻⁴ m², also U = Q/A = 7.875 m/s. Ausgestossen werden ρQ = 1.583 kg/s, und F = U · ρQ = ρAU² = 12.47 N."
+          }
+        }
+      },
+      "symbols": {
+        "hose_lambda": "Wurzel der Frequenzgleichung des eingespannten Balkens, mal die Länge",
+        "hose_omega1": "tiefste Eigenfrequenz des Balkens",
+        "hose_L": "Länge des Schlauchs",
+        "hose_EI": "Biegesteifigkeit",
+        "hose_mu": "Masse pro Meter",
+        "hose_beta": "Anteil des Wassers an der Masse pro Meter",
+        "hose_gamma": "Gewicht gegen Biegesteifigkeit",
+        "hose_eta": "seitliche Auslenkung durch die Länge",
+        "hose_xi": "Ort längs des Schlauchs ab der Klemme, durch die Länge",
+        "hose_u": "Geschwindigkeit des Wassers in Einheiten des Schlauchs",
+        "hose_ucr": "u, ab dem eine Form wächst",
+        "hose_p": "mitgehende Kraft in Einheiten des Stabs",
+        "hose_P": "mitgehende Kraft am Ende",
+        "hose_T": "Schub",
+        "hose_v": "Geschwindigkeit des austretenden Wassers",
+        "hose_dmdt": "ausgestossene Masse pro Zeit",
+        "hose_U": "Geschwindigkeit des Wassers im Schlauch",
+        "hose_Q": "Wassermenge pro Zeit",
+        "hose_A": "Querschnitt innen",
+        "hose_rho": "Dichte des Wassers"
+      }
+    }
+  }
+}

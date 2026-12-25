@@ -24,7 +24,7 @@ Winn et al. (1994) and Loewenfeld & Lowenstein were not read: the paper's
 equation 10, its Table 1 and its sentence on the two pupils stand for them.
 
 There is no time loop: the page draws the browser port (``simulate/pupil.ts``),
-held to this engine by ``engine-cases.json``; what is measured here is the
+held to this engine by ``simulate/cases``; what is measured here is the
 engine the port copies. The expected values are worked here from the sources'
 formulas and constants, written out again, never the engine's functions.
 """

@@ -1,0 +1,149 @@
+{
+  "experiments": {
+    "machbands": {
+      "at": {
+        "picture": "A sinistra un grigio scuro uniforme, a destra uno chiaro uniforme, in mezzo un passaggio. Dove comincia si vede di solito una linea scura, dove finisce una chiara. Nessuna delle due è disegnata.",
+        "try": "Passi sopra con il punto di misura: a sinistra e a destra del passaggio la luce è ovunque la stessa. Copra il passaggio, oppure lo restringa finché resta solo un bordo netto. A misurare sono i suoi occhi; la pagina non salva e non invia nulla.",
+        "history": "Il fisico Ernst Mach descrisse le strisce nel 1865. Supponeva che le cellule vicine della retina si inibissero a vicenda. Nel 1956 Hartline, Wagner e Ratliff misurarono un’inibizione simile nell’occhio del limulo: la luce su un vicino attenua la risposta di una faccetta dell’occhio, tanto più quanto più il vicino è prossimo."
+      },
+      "view": "Grigio scuro a sinistra, grigio chiaro a destra, in mezzo un passaggio; sotto, la curva della luce con il punto di misura",
+      "view_covered": "Un foglio grigio copre il passaggio, restano due superfici uniformi; sotto, la curva della luce",
+      "chart": {
+        "subtraction": "una sottrazione",
+        "evened": "nove filtri",
+        "band": "altezza della linea chiara, % della differenza",
+        "ramp": "larghezza del passaggio, % dell’immagine",
+        "caption": "A che altezza i due calcoli disegnano la linea chiara, con i valori iniziali. All’estrema sinistra c’è il bordo netto."
+      },
+      "play": {
+        "title": "L’occhio contro lo strumento",
+        "hint": "Prima guardi soltanto. Poi copra il passaggio, ne faccia un bordo netto e aggiunga i calcoli.",
+        "cover": "Copri",
+        "uncover": "Scopri",
+        "harden": "Bordo netto",
+        "soften": "Passaggio",
+        "curve": "Curva sotto l’immagine",
+        "curve_light": "solo la luce",
+        "curve_subtraction": "una sottrazione",
+        "curve_evened": "nove filtri",
+        "caption_light": "In alto l’immagine, sotto la luce lungo l’immagine, in per cento del bianco. La curva non ha punte: a sinistra e a destra è piatta.",
+        "caption_subtraction": "A colori, ciò che resta di un punto quando si toglie una parte della luce intorno. Ai capi del passaggio la curva va oltre, finché si toglie qualcosa.",
+        "caption_evened": "A colori, la risposta di nove filtri di larghezza diversa, pareggiati tra loro. Ai capi di un passaggio ci sono punte, al bordo netto quasi nessuna.",
+        "ramp": "Larghezza del passaggio",
+        "ramp_hint": "In per cento della larghezza dell’immagine. 0 è un bordo netto.",
+        "meter": "Posto del punto di misura",
+        "meter_hint": "Da sinistra a destra, in per cento della larghezza dell’immagine. Misura la luce dell’immagine, anche sotto il foglio.",
+        "share": "Parte tolta",
+        "share_hint": "Quale parte della luce media intorno viene tolta. Il valore iniziale del 30 % è supposto, non misurato.",
+        "reach": "Portata della sottrazione",
+        "reach_hint": "Fin dove si fa la media intorno: la deviazione standard di una curva a campana, in per cento della larghezza dell’immagine. Anche il valore iniziale del 3 % è supposto.",
+        "light_tile": "Luce al punto di misura",
+        "level": "valore di grigio {{n}} su 255",
+        "subtraction_tile": "Linea chiara, una sottrazione",
+        "evened_tile": "Linea chiara, nove filtri",
+        "reads": "in % della differenza tra chiaro e scuro; al punto di misura il calcolo dà {{v}} %",
+        "status": {
+          "covered": "Il passaggio è coperto. Restano due superfici uniformi: a sinistra il 10 % della luce del bianco, a destra il 70 %.",
+          "edge": "Un bordo netto: negli esperimenti qui non si sono viste linee simili.",
+          "edge_subtraction": "Proprio qui la sottrazione semplice si aspetta le più forti, i nove filtri quasi nessuna.",
+          "edge_nothing": "Non si toglie nulla: la sottrazione non si aspetta linee da nessuna parte, i nove filtri qui quasi nessuna.",
+          "narrow": "Un passaggio stretto: anche le linee diventano strette. Al bordo netto, secondo gli esperimenti, sono sparite.",
+          "ramp": "Vede una linea scura al capo inferiore del passaggio e una chiara a quello superiore? Nessuna delle due è nell’immagine."
+        }
+      },
+      "model": {
+        "intro": "L’occhio non è un esposimetro. Già nella retina ci sono cellule che rispondono a differenze: la luce al loro posto le eccita, la luce accanto le inibisce. La pagina lo calcola in due modi, lungo una sola linea dell’immagine.",
+        "reading": "La sottrazione semplice: la luce nel punto, meno una parte della luce media intorno. Il denominatore fa sì che una superficie uniforme dia la propria luce. Vicino al capo superiore del passaggio un lato è ancora più scuro; si toglie quindi meno e il punto sembra più chiaro. Al capo inferiore avviene il contrario.",
+        "overshoot": "Di tanto la curva va oltre, come parte della differenza tra chiaro e scuro: I al bordo netto, II al capo di un passaggio largo almeno tre volte la portata. Con i valori iniziali sono il 21,4 % e il 2,6 %.",
+        "fails": "Così nascono linee al posto giusto. Ma al bordo netto dovrebbero essere le più forti, e proprio lì negli esperimenti non se n’è vista nessuna. La sottrazione semplice da sola quindi non basta. Nel 2014 Frederick Kingdom ha proposto un calcolo che coglie entrambi i casi.",
+        "filter": "Prende nove filtri, ciascuno largo il doppio del precedente. Ciascuno risponde soprattutto dove la luce cambia pendenza: chiaro al capo superiore, scuro a quello inferiore. Questa è la risposta di un filtro a un’immagine che sale di 1. A un bordo netto tutti e nove rispondono con la stessa forza, a un passaggio gli stretti meno dei larghi.",
+        "evening": "Poi pareggia i filtri tra loro: chi risponde forte viene attenuato di più. A un passaggio i filtri stretti se la cavano così meglio e i capi risaltano. A un bordo netto sono tutti ugualmente forti, quindi nulla si sposta.",
+        "result": "In questo modello al passaggio dei valori iniziali c’è una linea del 5,9 %, al bordo netto resta l’1,3 %. Quel resto è un calo largo e dolce, non una linea. Secondo Kingdom a un bordo netto si vedono davvero uno schiarimento e uno scurimento deboli e larghi, che non contano fra le linee di Mach. Nel modello nascono perché mancano filtri ancora più larghi.",
+        "others": "La questione non è con ciò decisa. Altri modelli lasciano che il cervello scomponga l’immagine in bordi e tratti, altri ancora spiegano le linee con l’abitudine, perché le superfici curve portano spesso davvero riflessi di questo tipo. Kingdom stesso scrive che il suo calcolo va ancora messo alla prova con nuove misure. E una scala di grigi uniformi, spesso confusa con le strisce di Mach, è un’altra illusione: 14 persone su 23 ne vedevano i gradini disuguali, e davanti a una sfumatura in senso contrario più nessuna, benché la scala fosse la stessa.",
+        "hermann_link": "Anche lì la sottrazione aiuta solo a metà:",
+        "samegrey_link": "Lo stesso confronto con ciò che sta intorno, per superfici intere:"
+      },
+      "symbols": {
+        "R": "ciò che la cellula segnala, come luce",
+        "L": "luce nel punto, parte del bianco",
+        "w": "parte tolta, da 0 a 0,5",
+        "M": "luce media intorno, pesata con una curva a campana",
+        "B": "altezza della linea chiara, parte della differenza tra chiaro e scuro",
+        "s": "portata della sottrazione, deviazione standard",
+        "widths": "larghezze d’immagine",
+        "W": "larghezza del passaggio",
+        "A": "risposta del filtro",
+        "sigma": "larghezza del filtro, da 0,007 a 1,79",
+        "uv": "distanza dal capo superiore e da quello inferiore del passaggio",
+        "g": "guadagno del filtro",
+        "a": "la sua risposta più forte a questa immagine",
+        "mean": "media delle nove risposte più forti",
+        "k": "forza del pareggio, 0,5",
+        "L0": "luce della superficie scura e differenza dalla chiara",
+        "x": "punto, dal centro del passaggio",
+        "J": "media di una pendenza che comincia da zero",
+        "phi": "curva a campana e l’area alla sua sinistra"
+      },
+      "computed": {
+        "system": "Qui nulla si muove, quindi non c’è un’equazione nel tempo. Nel passaggio la luce sale in linea retta; lo schermo riceve per questo valori di grigio secondo la curva sRGB, 89 a sinistra e 218 a destra.",
+        "mean": "A un passaggio rettilineo la media intorno ha una formula chiusa, ricavata qui. Al bordo netto ne resta l’area sotto la curva a campana.",
+        "nine": "Anche i nove filtri fanno a meno di una somma sull’immagine. Solo la loro risposta più forte viene cercata dimezzando più volte. I dati di Kingdom non combaciano del tutto: nove filtri da 0,007 a 0,43 larghezze d’immagine non possono raddoppiare ogni volta. La pagina tiene il numero e il raddoppio, e il più largo misura allora 1,79. Come risposta più forte prende il valore massimo. L’altezza di una linea è qui il valore più alto dal capo del passaggio in poi, meno il valore un decimo d’immagine più in là.",
+        "left_out": "Tralasciati: la sfocatura dell’occhio, la distanza dallo schermo, la seconda direzione dell’immagine, e che la risposta dell’occhio non cresce in proporzione alla luce. Lo schermo disegna il passaggio in 129 gradini al massimo; se è largo, si possono vedere gradini sottili. Numeri uguali sono luce uguale solo su uno schermo ugualmente luminoso ovunque."
+      },
+      "sweet": {
+        "trick": "Il trucco: l’occhio segnala soprattutto dove qualcosa cambia. In una superficie uniforme un punto è come il suo vicino, al capo del passaggio non più. Lì la curva della luce si piega, e l’occhio fa della piega una linea. Così risaltano i contorni, anche quando la differenza è debole.",
+        "edge": "Una piega basta, un salto no: al bordo netto le linee spariscono. Lì i due calcoli si separano. Con la sottrazione semplice la linea cresce sempre, più il passaggio si restringe. Con i nove filtri è più alta al 14 % della larghezza dell’immagine e poi cala."
+      }
+    },
+    "checks": {
+      "cases": {
+        "machbands": {
+          "grey": {
+            "title": "70 % di luce: valore di grigio 218",
+            "setting": "Valori iniziali.",
+            "reads": "Per il 70 % della luce del bianco la curva sRGB dà 217,8.",
+            "why": "Verifica che la superficie chiara abbia davvero sullo schermo la luce mostrata dalla curva. I valori di grigio sono numeri interi."
+          },
+          "two_spreads": {
+            "title": "Passaggio di due portate: 8,4 %",
+            "setting": "Passaggio 5 %, portata 2,5 %, 30 % tolto.",
+            "reads": "Entro due deviazioni standard sta il 95,45 % di una curva a campana; la sua altezza è nota.",
+            "why": "Verifica la sottrazione semplice al capo superiore di un passaggio con valori noti della curva a campana.",
+            "step": "Oltre due deviazioni standard sta tutta la superficie scura, (1 − 0,9545)/2. La pendenza stessa aggiunge (φ(0) − φ(2))/2. In tutto al contorno manca il 19,5 % della differenza; per 0,3/0,7 fa l’8,4 %."
+          },
+          "hard": {
+            "title": "Bordo netto, metà tolta: 50 %",
+            "setting": "Bordo netto, 50 % tolto, portata 2 %.",
+            "reads": "Secondo Kingdom un filtro solo predice le strisce più forti ai bordi netti, dove non ne compare nessuna.",
+            "why": "Verifica la previsione su cui fallisce la sottrazione semplice.",
+            "step": "Subito accanto al bordo metà del contorno è scura. Manca quindi metà della differenza; per w/(1 − w) = 1 fa il 50 %."
+          },
+          "filter": {
+            "title": "Un filtro al passaggio: 0,28",
+            "setting": "Valori iniziali; il quarto filtro, il 5,6 % della larghezza dell’immagine, al capo superiore del passaggio.",
+            "reads": "L’equazione 1 di Kingdom dà la forma del filtro.",
+            "why": "Verifica la formula chiusa della pagina con la somma sull’immagine.",
+            "step": "Il filtro dell’equazione 1 viene posato sul passaggio in 40 000 strisce e moltiplicato per la luce che vi si trova; la somma è la risposta."
+          },
+          "alike": {
+            "title": "Bordo netto: pareggiare non cambia nulla",
+            "setting": "Bordo netto, per il resto valori iniziali.",
+            "reads": "Tutti i filtri rispondono a un bordo netto con la stessa forza, perciò il pareggio non sposta nulla tra loro.",
+            "why": "Verifica perché i nove filtri non disegnano linee al bordo netto: il più stretto e il più largo ricevono lo stesso guadagno."
+          }
+        }
+      },
+      "symbols": {
+        "machbands_n": "valore di grigio, da 0 a 255",
+        "machbands_B": "altezza della linea chiara, parte della differenza",
+        "machbands_w": "parte tolta",
+        "machbands_phi": "altezza della curva a campana",
+        "machbands_A": "risposta del filtro",
+        "machbands_F": "filtro secondo l’equazione 1 di Kingdom",
+        "machbands_S": "immagine che sale da 0 a 1",
+        "machbands_y": "punto nel filtro",
+        "machbands_g": "guadagno del filtro più stretto e del più largo"
+      }
+    }
+  }
+}

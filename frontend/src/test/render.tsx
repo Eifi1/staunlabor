@@ -4,9 +4,9 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { I18nextProvider, initReactI18next } from "react-i18next";
 import { createInstance } from "i18next";
 import { MemoryRouter } from "react-router";
-import en from "@/shared/i18n/locales/en.json";
 import { KitProviders } from "@/app/kit-providers";
 import { QUERY_DEFAULTS } from "@/shared/state/query-client";
+import { ENGLISH } from "./catalogue";
 
 /** A test i18n instance carrying the REAL English bundle.
  *
@@ -18,7 +18,7 @@ function testI18n() {
   void instance.use(initReactI18next).init({
     lng: "en",
     fallbackLng: "en",
-    resources: { en: { translation: en } },
+    resources: { en: { translation: ENGLISH } },
     interpolation: { escapeValue: false },
   });
   return instance;

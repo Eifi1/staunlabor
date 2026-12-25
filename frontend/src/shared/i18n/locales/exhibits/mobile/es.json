@@ -1,0 +1,145 @@
+{
+  "experiments": {
+    "mobile": {
+      "at": {
+        "rods": "De un hilo cuelga una varilla, de sus extremos cuelgan otras dos, y de estas, hojas u otra varilla más. Cada varilla es una pequeña balanza, y el conjunto es un móvil.",
+        "you": "Usted hace las hojas más pesadas o más ligeras y desplaza los hilos hasta que las cuatro varillas quedan horizontales. En los acertijos es al revés: los hilos están fijos y usted busca los pesos."
+      },
+      "view_scene": "El móvil visto de lado: cuatro varillas, cinco hojas y la inclinación de cada varilla",
+      "view_answers": "Qué varillas se inclinan cuando una hoja pesa 1 g más",
+      "drawing": {
+        "rod": "Varilla {{n}}",
+        "more": "{{leaf}} +1 g"
+      },
+      "play": {
+        "title": "El móvil",
+        "hint": "Haga más pesada una hoja y vuelva a equilibrar las varillas, mejor de abajo arriba.",
+        "caption": "El punto es el centro de masas de las cargas de los extremos, junto con la propia varilla. Cuando todo está en reposo, cuelga en vertical bajo el hilo. La línea discontinua marca la horizontal.",
+        "which_leaf": "Hoja",
+        "leaf": "Peso de la hoja {{leaf}}",
+        "which_rod": "Varilla, contando desde arriba",
+        "thread": "Hilo de la varilla {{rod}}, desde el extremo izquierdo",
+        "thread_hint": "Aquí está el hilo que sostiene esta varilla. Se puede mover hasta 1 cm de los extremos.",
+        "bail": "Altura de los estribos",
+        "bail_hint": "Cada varilla cuelga de un estribo rígido. El hilo está atado a esta altura sobre la varilla.",
+        "own": "Peso de las varillas",
+        "own_hint": "Con 0 las varillas no pesan nada. Si no, cada varilla cuenta en su punto medio.",
+        "balance": "Equilibrar",
+        "more": "Hoja {{leaf}}: +1 g",
+        "puzzle": "Acertijo",
+        "left": "Izquierda, varilla {{rod}}",
+        "right": "Derecha, varilla {{rod}}",
+        "tilt": "Inclinación, varilla {{rod}}",
+        "down_left": "más baja a la izquierda",
+        "down_right": "más baja a la derecha",
+        "level_at": "Horizontal en",
+        "level_note": "desde el extremo izquierdo",
+        "total": "Carga del hilo superior",
+        "status": {
+          "level": "Las cuatro varillas están horizontales. El hilo superior sostiene {{total}} g.",
+          "tilted": "Varillas horizontales: {{done}} de 4. La más inclinada es la varilla {{rod}}: {{tilt}}°.",
+          "puzzle": "Acertijo {{n}} de {{of}}: los hilos no se mueven, busque las cinco hojas en gramos enteros. Varillas horizontales: {{done}} de 4.",
+          "solved": "Acertijo {{n}} de {{of}} resuelto: las cuatro varillas están horizontales."
+        }
+      },
+      "sweet": {
+        "answer": "Se empieza por abajo. Una varilla queda horizontal cuando el peso por la distancia al hilo es igual a ambos lados. Para eso solo hay que saber qué cuelga de sus extremos. Una vez listas las varillas de abajo, cuentan para la siguiente como un único peso. Alexander Calder, que construía así sus móviles, lo dijo él mismo: empezaba por lo más pequeño e iba subiendo.",
+        "weight": "Un hilo solo transmite peso. Si la varilla de abajo cuelga torcida, o cómo se reparte en ella la carga, la de arriba no lo nota. Por eso, un gramo que pasa de la hoja D a la hoja E solo inclina la varilla 4. En cambio, un gramo más en la hoja E inclina todas las varillas que tiene encima: la varilla 4, 16,7°; la varilla 3, 10,8°, y la varilla 1, 14,4°. La varilla 2, en la otra rama, no se mueve.",
+        "caption": "El móvil de esta página, horizontal, y luego una hoja 1 g más pesada: esto se inclina cada varilla. Solo responden las varillas que están encima de la hoja."
+      },
+      "model": {
+        "intro": "Primero, una sola varilla que no pesa nada. En sus extremos tiran hacia abajo dos cargas, y entre ellas la sostiene el hilo. Es una palanca.",
+        "lever": "La varilla queda horizontal cuando la carga izquierda por su distancia al hilo es igual a la carga derecha por la suya. Con 2 g a la izquierda, 4 g a la derecha y 18 cm de longitud, el hilo está a 12 cm del extremo izquierdo: más cerca de la carga mayor.",
+        "sums": "Las cargas se suman desde las hojas hasta el techo. A la derecha de la varilla superior cuelga todo lo que sostiene la varilla 3, sin importar cómo esté repartido.",
+        "tilt_intro": "Si el hilo no está en su sitio, la varilla se inclina. Gira hasta que el centro de masas de sus cargas queda en vertical bajo el hilo.",
+        "tilt": "Cuanto más lejos del hilo está el centro de masas, más se inclina la varilla. Cuanto más alto sobre la varilla está atado el hilo, menos se inclina.",
+        "bail": "El estribo hace el móvil más tolerante. Con un gramo más en la hoja E, la varilla superior se inclina 37,6° con estribos de 2 cm, 14,4° con 6 cm y solo 7,3° con 12 cm. Una balanza fina necesita lo contrario: su centro de masas está muy poco por debajo del eje de giro. Si estuviera por encima, la varilla volcaría. Quien curva las varillas hacia abajo consigue lo mismo sin estribo.",
+        "forks": "Por la misma razón tampoco se caen del vaso estos tenedores:"
+      },
+      "computed": {
+        "order": "La página calcula primero la varilla 4, luego la 3, la 2 y por último la 1. Cada varilla solo necesita la carga de las que tiene debajo, así que basta una pasada, sin tanteos.",
+        "own": "Este es el sitio del hilo cuando la varilla también pesa. Su peso actúa en el punto medio y atrae el hilo hacia allí. Con 0,1 g por centímetro, la varilla 2 queda horizontal con el hilo a 11,3 cm en vez de 12 cm.",
+        "energy": "Es la energía potencial de todo el móvil, salvo una cantidad fija. En cada término aparece la inclinación de una sola varilla. Por eso cada varilla encuentra por sí misma su posición más baja, y solo hay una.",
+        "level": "Aquí una varilla cuenta como horizontal hasta una inclinación de 0,5°. Ese límite es una elección. Cada acertijo tiene exactamente una solución en gramos enteros de 1 a 9.",
+        "left_out": "No se tienen en cuenta el balanceo hasta el reposo, el giro de las varillas alrededor de sus hilos, las corrientes de aire, el rozamiento en los nudos, el peso de hilos y estribos ni la flexión de las varillas. En el dibujo las piezas pueden solaparse. En un móvil real no deben tocarse."
+      },
+      "symbols": {
+        "l": "carga del extremo izquierdo",
+        "r": "carga del extremo derecho",
+        "L": "longitud de la varilla",
+        "p": "lugar del hilo, desde el extremo izquierdo",
+        "l1": "carga a la izquierda de la varilla superior",
+        "r1": "carga a la derecha de la varilla superior",
+        "m": "pesos de las hojas A a E",
+        "theta": "inclinación de la varilla, positiva con el extremo derecho abajo",
+        "x": "distancia del centro de masas al hilo, a lo largo de la varilla hacia la derecha",
+        "h": "altura del estribo",
+        "own": "peso de la propia varilla",
+        "E": "energía potencial",
+        "g": "aceleración de la gravedad",
+        "M": "carga del hilo de la varilla i, con la varilla",
+        "xi": "distancia del centro de masas al hilo en la varilla i",
+        "thetai": "inclinación de la varilla i"
+      }
+    },
+    "checks": {
+      "cases": {
+        "mobile": {
+          "lever": {
+            "title": "El hilo de la varilla 2: 12 cm",
+            "setting": "El móvil de la página, varilla 2 con 2 g a la izquierda y 4 g a la derecha.",
+            "reads": "Carga por distancia es igual a ambos lados, y las dos distancias suman 18 cm.",
+            "why": "Comprueba la ley de la palanca en una sola varilla."
+          },
+          "bottom_up": {
+            "title": "Construido desde abajo: 32 cm",
+            "setting": "Las hojas A a E pesan 1, 2, 3, 4 y 5 g.",
+            "reads": "Las cargas de las varillas inferiores sumadas, y luego la ley de la palanca en la varilla superior.",
+            "why": "Comprueba que cada varilla cuenta todo lo que cuelga debajo de ella.",
+            "step": "La varilla 2 sostiene 1 + 2 = 3 g. La varilla 4 sostiene 4 + 5 = 9 g, y la varilla 3, por tanto, 3 + 9 = 12 g. De la varilla superior, de 40 cm, cuelgan 3 g a la izquierda y 12 g a la derecha. Según la ley de la palanca, 3·p = 12·(40 − p)."
+          },
+          "gram": {
+            "title": "Un gramo más en la hoja E: 16,7°",
+            "setting": "El móvil de la página, hoja E con 2 g en vez de 1 g.",
+            "reads": "Medido en la varilla horizontal, el centro de masas está 1,8 cm al lado del hilo y 6 cm por debajo de la punta del estribo.",
+            "why": "Comprueba la inclinación de una varilla desequilibrada.",
+            "step": "El hilo está a 3 cm del extremo izquierdo de la varilla de 12 cm. A la izquierda cuelgan 3 g; a la derecha, 2 g a una distancia de 9 cm. El centro de masas está (2·9 − 3·3)/5 = 1,8 cm a la derecha del hilo. Cuelga en vertical bajo el hilo, así que tan θ = 1,8/6."
+          },
+          "bail": {
+            "title": "Estribos más altos: 7,3°",
+            "setting": "Hoja E con 2 g, todos los estribos de 12 cm.",
+            "reads": "Un gramo a 20 cm de distancia, dividido por la carga de 13 g y la altura de 12 cm.",
+            "why": "Comprueba que un estribo alto hace el móvil menos sensible.",
+            "step": "Sin el gramo de más, la varilla superior está en equilibrio. El gramo actúa 20 cm a la derecha del hilo y desplaza el centro de masas 1·20/13 = 1,54 cm. Entonces tan θ = 1,54/12."
+          },
+          "heavy_rod": {
+            "title": "Una varilla con peso: 11,3 cm",
+            "setting": "El móvil de la página, con varillas de 0,1 g por centímetro.",
+            "reads": "El centro de masas de 2 g en el extremo izquierdo, 4 g en el derecho y 1,8 g en el medio.",
+            "why": "Comprueba que también se cuenta la propia varilla.",
+            "step": "La varilla 2 mide 18 cm y pesa 1,8 g, contados en su punto medio, a 9 cm. Queda horizontal cuando el hilo está sobre el centro de masas: (4·18 + 1,8·9)/(2 + 4 + 1,8)."
+          },
+          "lowest": {
+            "title": "La posición más baja: 41,6°, izquierda abajo",
+            "setting": "El móvil de la página, hoja C con 5 g en vez de 2 g.",
+            "reads": "La inclinación con la que las cargas de la varilla 3 cuelgan juntas más abajo, hallada por búsqueda.",
+            "why": "Comprueba la inclinación por otro camino, sin la fórmula del ángulo.",
+            "step": "A la izquierda cuelgan 5 g, a 16 cm del hilo; a la derecha 4 g, a 8 cm, ambos 6 cm por debajo de la punta del estribo. Para cada ángulo se suma peso por altura. El valor más pequeño está en −41,6°."
+          }
+        }
+      },
+      "symbols": {
+        "mobile_p": "lugar del hilo, desde el extremo izquierdo",
+        "mobile_l": "carga del extremo izquierdo",
+        "mobile_r": "carga del extremo derecho",
+        "mobile_L": "longitud de la varilla",
+        "mobile_theta": "inclinación de la varilla",
+        "mobile_x": "distancia del centro de masas al hilo",
+        "mobile_h": "altura del estribo",
+        "mobile_m": "peso de la varilla",
+        "mobile_E": "energía potencial de las cargas de la varilla 3",
+        "mobile_g": "aceleración de la gravedad"
+      }
+    }
+  }
+}

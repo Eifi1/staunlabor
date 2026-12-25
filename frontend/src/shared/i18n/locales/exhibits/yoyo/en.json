@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "yoyo": {
+      "at": {
+        "reel": "A reel stands on the floor. Its thread comes out from under the hub, and you hold the end.",
+        "guess": "Pull it gently. Does the reel roll to you or away from you? Guess first. Then change the angle of the thread."
+      },
+      "view": {
+        "angle": "Angle",
+        "away": "away from you",
+        "toward": "to you"
+      },
+      "view_reel": "A reel on the floor, a hand pulling its thread",
+      "view_chart": "Acceleration of the reel over the angle of the thread",
+      "view_line": "Three reels with the line of the thread drawn on: it meets the floor behind, under and in front of the reel",
+      "chart": {
+        "up": "Acceleration in m/s²",
+        "along": "Angle of the thread over the floor",
+        "toward": "comes to you",
+        "away": "goes away",
+        "caption": "Line: how strongly the reel sets off at every angle, with your hub, pull and floor. Dashed: the limit angle. Dot: your angle, once you pull."
+      },
+      "line": {
+        "toward": "comes",
+        "still": "stays",
+        "away": "goes",
+        "caption": "The same hub, pulled gently three times. Dashed: the line of the thread down to the floor. Triangle: here the reel touches the floor."
+      },
+      "play": {
+        "title": "Pull the thread",
+        "hint": "Guess which way the reel rolls, then let the hand pull. The reel’s rims are 10 cm in radius and it weighs 1 kg.",
+        "pulls": {
+          "flat": "Flat, 20°",
+          "turning": "Limit angle",
+          "steep": "Steep, 80°"
+        },
+        "angle": "Angle of the thread",
+        "angle_hint": "0° is flat along the floor, 90° straight up.",
+        "hub": "Radius of the hub",
+        "hub_hint": "The thread is wound round the hub. The rims stay at 10 cm.",
+        "pull": "Pull on the thread",
+        "pull_hint": "1 N is about the weight of a 100 g bar of chocolate. The reel weighs 9.8 N.",
+        "grip": "Grip on the floor",
+        "grip_hint": "The friction coefficient: small on a slick floor, large on a rough one.",
+        "caption": "The arrow on the thread is the pull, the dots run with the thread. Dashed: the line of the thread; the ring shows where it meets the floor. Triangle: here the reel touches the floor. The hand goes along and keeps the angle. After 40 cm or 8 s the picture stops.",
+        "turning_tile": "Limit angle",
+        "accel_tile": "Acceleration",
+        "way_toward": "to you",
+        "way_away": "away from you",
+        "end_tile": "Speed after 40 cm",
+        "per_pull_tile": "Way of the reel per 10 cm the hand pulls",
+        "slip_tile": "The rims slip from",
+        "none_still": "It stays",
+        "none_slips": "Only without slipping",
+        "status": {
+          "guess": "The thread is taut. What do you think: will it come or go?",
+          "toward": "At {{angle}}° the reel comes to you. It takes {{s}} s for 40 cm.",
+          "away": "At {{angle}}° the reel goes away from you. It takes {{s}} s for 40 cm.",
+          "still": "At {{angle}}° the reel stays where it is.",
+          "slips": "Its rims slip as it does: the pull is more than {{pull}} N."
+        }
+      },
+      "sweet": {
+        "foot": "Do not look at the axle but at the foot: the place where the reel touches the floor. In rolling, that place stands still for an instant, and the whole reel tips over around it.",
+        "line": "Draw the thread on in your mind down to the floor. As long as the rims do not slip, this holds: if it meets the floor behind the foot, the pull tips the reel towards you. If it meets it in front of the foot, it tips the reel away. If the line goes right through the foot, the pull has no lever and the reel does not roll.",
+        "faster": "Pulled flat, the reel even outruns your hand. If the hub is half as big as the rim, it rolls 20 cm while the hand moves only 10 cm. The other 10 cm of thread it winds up."
+      },
+      "model": {
+        "intro": "Four forces act on the reel: its weight, the floor from below, the friction at the floor and the thread. The first three act at the foot or point through it. Only the thread can turn the reel about its foot.",
+        "lever": "The lever of the thread about the foot is R cos α − r. As long as nothing slips, the reel rolls to the hand if it is positive and away if it is negative. Its inertia only sets how fast. For the reel here, a solid disc, c = ½.",
+        "turning": "At the limit angle the lever is nought. It depends only on how big the hub is compared with the rim. Mass, pull and floor play no part in it as long as the reel rolls and does not slip.",
+        "numbers": "With a hub of 5 cm and rims of 10 cm it is 60°. A thin hub of 2 cm raises it to 78.5°, a thick one of 9 cm lowers it to 25.8°.",
+        "friction": "Rolling works only while the floor holds the rims. The stronger the pull, the more friction it takes. At the same time a slanted pull lifts the reel a little, and the floor can hold less.",
+        "slip": "Once the rims slip, travel and spin go separate ways. The model uses the same friction coefficient for slipping as for holding. Real floors mostly hold a little less once things slip.",
+        "slip_numbers": "So in this model a reel comes even with a steep thread if you pull hard enough. At 70° and a grip of 0.4 it slips from 4.8 N. With 4 N it rolls away; with 6 N it skids to you, its rims spinning backwards.",
+        "real": "In 2010 the physicist Rhett Allain filmed a yo-yo on two surfaces, one much slicker than the other. Both times it slid without rolling at about 53°. On the slick one he only had to pull less hard.",
+        "maxwell": "The same shape, but hanging in the air on its strings:",
+        "cone": "Another thing that rolls otherwise than one thinks:"
+      },
+      "computed": {
+        "closed": "Pull and angle stay the same, and so does the acceleration. So ready formulas are enough, with no time steps.",
+        "path": "Way and turn grow with the square of the time. In rolling the two are tied together, in slipping they are not.",
+        "hand": "This is how far the hand draws the thread in rolling while the reel covers the way x. It is always less than the reel’s own way, because the reel winds part of the thread up or lets it off. When it rolls away, x and the bracket are both negative.",
+        "left_out": "Left out are: the rolling resistance, which holds a real reel still near the limit angle, the weight and thickness of the thread, a jerk of the hand, and veering off to the side. The reel’s rim, mass and shape are assumed."
+      },
+      "symbols": {
+        "a": "acceleration of the reel, positive towards the hand",
+        "T": "pull on the thread",
+        "alpha": "angle of the thread over the floor",
+        "alpha0": "limit angle",
+        "r": "radius of the hub",
+        "R": "radius of the rims",
+        "m": "mass of the reel",
+        "c": "share of the inertia: c · m · R² is the moment of inertia, c = ½ for a solid disc",
+        "mu": "grip on the floor (friction coefficient)",
+        "g": "gravity, 9.81",
+        "F": "friction at the floor, directed away from the hand",
+        "omega": "angular acceleration, positive when the thread unwinds",
+        "x": "way of the reel, positive towards the hand",
+        "phi": "angle the reel has turned",
+        "t": "time since the pull began",
+        "l": "way of the hand along the thread"
+      }
+    },
+    "checks": {
+      "cases": {
+        "yoyo": {
+          "flat": {
+            "title": "Pulled flat: it comes",
+            "setting": "20°, hub 5 cm, pull 2 N, grip 0.4.",
+            "reads": "The solution in MIT’s study guide for a yo-yo of two discs, here of half a kilogram each: 0.586 m/s² towards the hand.",
+            "why": "Checks the acceleration in rolling."
+          },
+          "steep": {
+            "title": "Pulled steeply: it goes",
+            "setting": "80°, hub 5 cm, pull 2 N, grip 0.4.",
+            "reads": "The solution by N. Alberding, Simon Fraser University: −0.435 m/s², so away from the hand.",
+            "why": "Checks the sign beyond the limit angle, with a second source."
+          },
+          "turning": {
+            "title": "A yo-yo with a thin hub: 78.5°",
+            "setting": "Hub 2 cm with a rim of 10 cm: the shape of the source’s yo-yo with its 0.5 cm spindle and 2.5 cm rim. The thread is at the limit angle.",
+            "reads": "The same study guide: if cos α = r/R, the yo-yo does not roll at all. That gives 78.46°.",
+            "why": "Checks the limit angle."
+          },
+          "slip": {
+            "title": "The pull from which it slips",
+            "setting": "20°, hub 5 cm, grip 0.4.",
+            "reads": "The study guide says how: put the acceleration in and set the friction needed equal to the most there is. That gives 5.01 N.",
+            "why": "Checks the border between rolling and slipping.",
+            "step": "By hand, the pull is narrowed down by halving until the friction needed, T cos α − 2M a, equals μ (2M g − T sin α). The page has a ready formula for it."
+          },
+          "slick": {
+            "title": "53° on a slick floor",
+            "setting": "53°, the hub to match 6.02 cm, grip 0.2 (assumed).",
+            "reads": "Rhett Allain: his yo-yo slid at about 53°, on a rough and on a slick surface. By his three equations a pull of 2.58 N keeps the reel here slipping without rolling.",
+            "why": "Checks the pull at which the rims slip at the limit angle.",
+            "step": "Without acceleration, T cos α = F, N + T sin α = m g and T r = F R. With F = μ N, solving for T leaves the formula above."
+          },
+          "work": {
+            "title": "The speed from the hand’s work",
+            "setting": "0°, hub 5 cm, pull 1 N, grip 0.4, after 40 cm.",
+            "reads": "The same study guide gives the moment of inertia of two discs. With the conservation of energy it gives 0.516 m/s.",
+            "why": "Checks the speed without forces, through energy alone, and with it how far the hand draws.",
+            "step": "The hand draws only 20 cm, because the reel winds up 20 cm. 1 N over 20 cm is 0.2 J. That much is then in travel and spin, the spin being v/R."
+          }
+        }
+      },
+      "symbols": {
+        "yoyo_a": "acceleration of the reel, positive towards the hand",
+        "yoyo_T": "pull on the thread",
+        "yoyo_alpha": "angle of the thread over the floor",
+        "yoyo_alpha0": "limit angle",
+        "yoyo_r": "radius of the hub",
+        "yoyo_R": "radius of the rims",
+        "yoyo_m": "mass of the reel",
+        "yoyo_c": "share of the inertia: c · m · R² is the moment of inertia, c = ½ for a solid disc",
+        "yoyo_mu": "grip on the floor (friction coefficient)",
+        "yoyo_g": "gravity, 9.81",
+        "yoyo_M": "mass of one of the two discs the reel is made of",
+        "yoyo_x": "way of the reel",
+        "yoyo_v": "speed of the reel after the way x"
+      }
+    }
+  }
+}

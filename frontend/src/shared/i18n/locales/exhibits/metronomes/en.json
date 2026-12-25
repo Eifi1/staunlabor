@@ -1,0 +1,133 @@
+{
+  "experiments": {
+    "metronomes": {
+      "at": {
+        "board": "Five metronomes stand on a light board, all set to the same tempo. The board rests on two empty drinks cans and can roll sideways. The metronomes are started one after another, at any moment.",
+        "agree": "At first they tick out of step. In less than a minute all of them swing together, and the board rocks along. With the board on the table, they never come together."
+      },
+      "view": "The board on two cans from the front, the metronomes on it",
+      "play": {
+        "title": "Start the metronomes",
+        "hint": "Tap a metronome to start or stop it. The board's motion is drawn {{times}} times larger. The circle shows where each metronome is in its swing; the arrow is their mean.",
+        "random": "Start all at random",
+        "stop_all": "Stop all",
+        "each": "The metronomes one by one",
+        "start_one": "Start metronome {{n}}",
+        "stop_one": "Stop metronome {{n}}",
+        "board": "The board",
+        "free": "On the cans",
+        "held": "On the table",
+        "dial": "Where each metronome is in its swing, and their mean as an arrow",
+        "trace": "How much they agreed over the last minute",
+        "answer": "Now they agree: R is above 0.99. On the table they never come together by themselves."
+      },
+      "figures": {
+        "order": "Agreement R",
+        "time": "Time",
+        "coupling": "Coupling β"
+      },
+      "change": {
+        "title": "Change the exhibit",
+        "hint": "A lighter board couples more strongly. If the tempi lie too far apart, the metronomes no longer come together.",
+        "count": "Number of metronomes",
+        "board": "Mass of the board",
+        "board_hint": "Without the metronomes. A heavier board moves less, and the coupling weakens.",
+        "spread": "Difference in tempo",
+        "spread_hint": "How much faster the fastest metronome goes than the slowest; the others lie between."
+      },
+      "model": {
+        "intro": "James Pantaleone did this experiment in 2002 with two and with seven metronomes and set up a simple model for it. Each metronome is a pendulum; the escapement that drives it is a term that feeds small swings and brakes large ones.",
+        "equation": "The equation of metronome i, time counted in swings: the weight, the drive that holds the swing at about 45° (θ₀ = 0.39 rad, μ = 0.010), and the inertial force of the board moving under the metronome.",
+        "board": "Nothing pushes from outside: the centre of mass of board and metronomes stays where it is. When the pendulums swing to the right, the board rolls to the left. β says how strongly each metronome feels it; for Pantaleone's two on his board, x₀ = 0.088 cm and β = 0.011.",
+        "order": "How much they agree is measured by the mean of their pointers: R = 1 when all swing in step, near 0 when they are scattered.",
+        "lock": "For two metronomes Pantaleone derives from this a single equation for their phase difference ψ. It comes to rest if Δ is small enough: then the faster one leads by ψ* = arcsin(μΔ/(β(3γ + β))). For his two, half a per cent apart, that is 3.1°; the engine finds 3.3°."
+      },
+      "symbols": {
+        "theta": "the swing of pendulum i",
+        "tau": "time, counted in radians of the swing",
+        "omega": "the metronomes' angular frequency, 10.9 1/s (208 ticks a minute)",
+        "delta": "how much faster or slower metronome i is set",
+        "mu": "the strength of the drive",
+        "theta0": "the angle at which the drive turns to braking: half the swing",
+        "beta": "the coupling through the board",
+        "x": "where the board is",
+        "mr": "a pendulum's mass times the distance of its centre of mass from the axis",
+        "M": "everything that rolls on the cans: board and metronomes",
+        "g": "gravitational acceleration, 9.81 m/s²",
+        "R": "how much they agree, from 0 to 1",
+        "phi": "where metronome j is in its swing",
+        "N": "the number of running metronomes",
+        "psi": "the phase difference of the two",
+        "gamma": "how much the wide swing slows the pendulum",
+        "F": "what weight and drive alone accelerate",
+        "S": "the second derivative of Σ sin θⱼ: what moves the board"
+      },
+      "sweet": {
+        "push": "Each tick pushes the board a little – in step, about 1.4 mm to and fro – and the board's motion pushes every metronome toward the same phase.",
+        "in_step": "From the exhibit's starting position they are in step on the cans after {{seconds}} s (R above 0.99). On the table R reaches at most {{most}} in the same two minutes.",
+        "never": "On the cans they do not come together within two minutes: their tempi lie too far apart for this coupling. On the table R reaches at most {{most}}.",
+        "why": "On the table exactly this is missing: the board stands still, none feels the others, and each keeps its own tempo. Their distances wander slowly, as their tempi differ."
+      },
+      "chart": {
+        "order": "Agreement R",
+        "time": "Time"
+      },
+      "computed": {
+        "solve": "The board depends on the accelerations of all the pendulums, and each pendulum on the board's. Because all share one board, this can be solved in one go: first S from one sum, then each acceleration.",
+        "system": "So the 2N first-order equations, swings and their speeds, become explicit. The engine solves them with the Runge–Kutta method in steps of 4 ms, 144 a swing; the page does so with the same steps, a few a frame."
+      }
+    },
+    "checks": {
+      "cases": {
+        "metronomes": {
+          "lone": {
+            "title": "A lone metronome swings at 2θ₀",
+            "setting": "One metronome, the board on the table, let go from 10°; after two minutes, the widest swing of the last five seconds.",
+            "reads": "The drive feeds small swings and brakes large ones. A lone metronome settles at a swing of about 2θ₀, with Pantaleone's θ₀ = 0.39 rad at 44.69°.",
+            "why": "Checks the drive, the sign of its term and its angle θ₀: the engine swings at 44.84°. The 2θ₀ hold at the first order in μ; the pendulum's full sine makes the swing 0.3 % wider."
+          },
+          "drift": {
+            "title": "On the table two drift apart",
+            "setting": "Two metronomes half a per cent apart (Δ = 0.005), the board on the table, let go together; their periods over 200 s.",
+            "reads": "Without coupling the phase difference grows evenly, at the difference of the frequencies Δ: the faster gains a whole swing in 2π/(ωΔ(1 − 3γ/2)).",
+            "why": "Checks that the board on the table couples nothing and that Δ stands where Pantaleone has it: 119.95 s by hand, 119.96 s in the engine.",
+            "step": "The first source gives the drift at Δ, the second that a swing of 2θ₀ slows each angular frequency by the factor 1 − 3γ/2, and so their difference too; the third θ₀. The faster gains a whole swing in 2π over the difference of the angular frequencies."
+          },
+          "lag": {
+            "title": "On the cans the faster one leads",
+            "setting": "Two metronomes on Pantaleone's board (58 g), half a per cent apart, on the cans, let go together; after 200 s.",
+            "reads": "The two lock, the faster ahead by ψ* = arcsin(μΔ/(β(3γ + β))), with β = x₀ω²/g from Pantaleone's x₀ = 0.088 cm.",
+            "why": "Checks the coupling through the board, its strength and its sign: 3.11° by the formula, 3.27° in the engine. The formula is first order and takes, in the board's push, the sine and cosine of the 45° swing as for a small one; that makes the 5.4 %."
+          },
+          "inphase": {
+            "title": "Started nearly opposite, two soon swing alike",
+            "setting": "Two identical metronomes on the cans, let go 170° apart; their phase difference after 200 s.",
+            "reads": "Swinging opposite is unstable on the free board: the two move to swinging in step, half a swing away, as Pantaleone's Fig. 2 shows.",
+            "why": "Checks that the free board makes swinging in step stable, not swinging opposite: after 200 s the two are 0.0006° apart."
+          },
+          "five": {
+            "title": "Five identical ones become one",
+            "setting": "Five identical metronomes on Pantaleone's board, on the cans, at the exhibit's scattered start (R = 0.015); R after two minutes.",
+            "reads": "The order parameter R is the mean of the pointers of all the phases: 1 when all swing in step. Pantaleone saw seven metronomes lock in step every time.",
+            "why": "Checks the board with more than two metronomes and the page's order parameter: after two minutes R still lacks 5 · 10⁻⁶ of 1."
+          }
+        }
+      },
+      "symbols": {
+        "metronomes_amplitude": "the swing at which a lone metronome settles",
+        "metronomes_theta0": "the angle at which the drive turns to braking",
+        "metronomes_T_drift": "the time in which the faster gains a swing",
+        "metronomes_omega": "the metronomes' angular frequency",
+        "metronomes_delta": "the difference of the two angular frequencies, in units of ω",
+        "metronomes_gamma": "how much the wide swing slows the pendulum",
+        "metronomes_psi": "how far the faster one leads",
+        "metronomes_mu": "the strength of the drive",
+        "metronomes_beta": "the coupling through the board",
+        "metronomes_x0": "how far the board moves per unit of Σ sin θⱼ",
+        "metronomes_R": "the order parameter: how much they agree",
+        "metronomes_phi": "the phase of metronome j",
+        "metronomes_N": "the number of metronomes"
+      }
+    }
+  }
+}

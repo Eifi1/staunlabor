@@ -1,0 +1,204 @@
+{
+  "experiments": {
+    "turing": {
+      "at": {
+        "tape": "Ein Papierband läuft durch eine kleine Maschine. Es ist in Felder geteilt, und in jedem steht 0 oder 1. Die Maschine sieht immer nur ein einziges Feld. Sie kann es überschreiben und dann um ein Feld nach links oder rechts rücken.",
+        "cards": "Was sie tut, steht auf Karten. Eine Karte hat zwei Zeilen, eine für die 0 und eine für die 1. Jede Zeile sagt dreierlei: was zu schreiben ist, wohin es geht und welche Karte als nächste gilt. Zwei Karten, also vier Regeln, ergeben schon eine Maschine.",
+        "real": "Alan Turing dachte sie sich 1936 aus, um zu klären, was Rechnen überhaupt heisst. Nach allem, was man weiss, kann eine solche Maschine mit genug Karten, Band und Zeit alles berechnen, was ein Computer berechnen kann. Ein echter Computer ist nur viel schneller und handlicher, und sein Speicher ist endlich."
+      },
+      "view_tape": "Ein Band aus Feldern mit 0 und 1, der Kopf über einem Feld, darunter die Karte in der Maschine",
+      "view_way": "Das Band Schritt für Schritt untereinander, die Einsen kräftig, der Kopf in anderer Farbe",
+      "view_map": "Übersicht aller 20 736 Maschinen mit zwei Karten, gefärbt nach der Zahl ihrer Schritte",
+      "view_laps": "Fünfzehn Säulen, immer höher: die Einsen zu Beginn jeder Runde, darunter der Rest nach dem Teilen durch 3",
+      "tape": {
+        "halt": "Halt",
+        "square": "Feld {{at}}: {{symbol}}"
+      },
+      "play": {
+        "title": "Karten, Band und Kopf",
+        "hint": "Lassen Sie die Maschine laufen, oder gehen Sie Schritt für Schritt. Vor dem Start macht ein Klick auf ein Feld aus 0 eine 1 und umgekehrt.",
+        "step": "Einen Schritt weiter",
+        "caption": "Der Kopf liest das umrahmte Feld. Die Karte darunter sagt, was er schreibt, wohin er rückt und welche Karte folgt; die geltende Zeile ist hell.",
+        "way_caption": "Der ganze Weg bis jetzt: Zeile um Zeile das Band, die Zeit läuft nach unten. Kräftig sind die Einsen, in anderer Farbe ist der Kopf.",
+        "status": {
+          "start": "Bereit: Karte A liest {{symbol}}.",
+          "running": "Schritt {{step}}: Karte {{card}} liest {{symbol}}.",
+          "stopped": "Angehalten. Schritte: {{step}}, Einsen auf dem Band: {{ones}}.",
+          "off": "Schritt {{step}}: Hier ist das Band dieser Seite zu Ende. Ob die Maschine je anhielte, ist damit nicht gesagt."
+        },
+        "machine": "Maschine",
+        "machines": {
+          "two": "Rekord mit 2 Karten",
+          "three": "Rekord mit 3 Karten",
+          "four": "Rekord mit 4 Karten",
+          "five": "Rekord mit 5 Karten",
+          "next": "Eins weiterzählen",
+          "sum": "Zusammenzählen",
+          "copy": "Abschreiben",
+          "trail": "Endlose Spur",
+          "antihydra": "Antihydra",
+          "own": "Eigene Maschine"
+        },
+        "about": {
+          "two": "Vier Regeln und ein leeres Band. Länger läuft keine Maschine mit zwei Karten, ausser sie hält nie an.",
+          "three": "21 Schritte sind mit drei Karten das Höchste. Fünf Einsen bleiben stehen; andere bringen es auf sechs, sind aber früher fertig.",
+          "four": "107 Schritte und 13 Einsen: Mehr schafft mit vier Karten keine Maschine, die anhält.",
+          "five": "Zehn Regeln. Für diese Maschine brauchen Sie den schnellsten Gang.",
+          "next": "Eine einzige Karte. Auf dem Band steht 1011, im Zweiersystem 11. Am Ende steht da 1100, also 12.",
+          "sum": "Zwei Striche, eine Lücke, drei Striche. Am Ende stehen fünf nebeneinander.",
+          "copy": "Drei Striche. Die Maschine schreibt sie rechts daneben noch einmal hin, mit einer Lücke dazwischen.",
+          "trail": "Nur eine Karte, und auf leerem Band kommt nie ihre zweite Zeile an die Reihe.",
+          "antihydra": "Sechs Karten. Ob diese Maschine je anhält, weiss niemand.",
+          "own": "Ihre eigene Maschine. Ob sie je anhält?"
+        },
+        "rate": "Schritte pro Sekunde",
+        "rate_most": "10 Mio.",
+        "ask": "Hält sie je an?",
+        "steps": "Schritte",
+        "ones": "Einsen",
+        "squares": "Felder",
+        "squares_note": "die der Kopf gelesen hat"
+      },
+      "verdict": {
+        "stops": "Ja. Schritte bis zum Halt: {{steps}}.",
+        "no_stop": "Nein, nie. Auf keiner Karte, zu der sie kommen kann, steht H.",
+        "round": "Nein, nie. Nach Schritt {{from}} kehrt alles genau so wieder, alle {{period}} Schritte.",
+        "right": "Nein, nie. Nach Schritt {{from}} wiederholt sich ihr Weg, jedes Mal weiter rechts. Schritte: {{period}}, Felder: {{shift}}.",
+        "left": "Nein, nie. Nach Schritt {{from}} wiederholt sich ihr Weg, jedes Mal weiter links. Schritte: {{period}}, Felder: {{shift}}.",
+        "unknown": "Das kann die Seite nicht sagen. In {{look}} Schritten hielt die Maschine nicht an, und ihr Weg wiederholte sich nicht."
+      },
+      "cards": {
+        "title": "Die Karten",
+        "how": "Vor dem Doppelpunkt, was der Kopf liest; danach, was er schreibt, wohin er rückt und welche Karte folgt. H heisst Halt.",
+        "rule": "Karte {{card}}, liest {{symbol}}: {{rule}}",
+        "change": "Regel ändern: Karte {{card}}, liest {{symbol}}",
+        "write": "Schreibt",
+        "move": "Rückt",
+        "left": "← links",
+        "right": "rechts →",
+        "next": "Nächste Karte",
+        "count": "Anzahl Karten"
+      },
+      "map": {
+        "title": "Alle Maschinen mit zwei Karten",
+        "hint": "Jeder Punkt ist eine von 20 736 Maschinen, auf leerem Band gestartet. Klicken Sie auf einen, oder wählen Sie nach Schritten.",
+        "caption": "Quer die 144 Möglichkeiten für Karte A, nach unten die für Karte B. Je kräftiger die Farbe, desto länger läuft die Maschine. Leer heisst, dass sie nie anhält.",
+        "kinds": "Schritte bis zum Halt: Zahl der Maschinen",
+        "never": "nie",
+        "stops": "Diese hält an. Schritte: {{steps}}.",
+        "runs_on": "Diese hält nie an.",
+        "take": "Oben einsetzen"
+      },
+      "records": {
+        "cards": "Karten",
+        "machines": "Maschinen",
+        "steps": "Schritte",
+        "ones": "Einsen",
+        "caption": "Die bewiesenen Rekorde auf leerem Band. Die meisten Schritte und die meisten Einsen schafft nicht immer dieselbe Maschine."
+      },
+      "model": {
+        "intro": "Jede Zeile einer Karte legt dreierlei fest: 0 oder 1, links oder rechts, und eine der n Karten oder H für Halt. Daraus folgt, wie viele Maschinen es gibt:",
+        "count": "Jede der 2n Regeln hat 2 · 2 · (n + 1) Möglichkeiten, und alle Regeln sind frei kombinierbar.",
+        "count_numbers": "Das sind 64 Maschinen mit einer Karte, 20 736 mit zweien und über 63 Billionen mit fünf. Zählt man die Regeln, die zum Halt führen, nur einmal, weil es dann auf den Rest nicht mehr ankommt, sind es mit fünf Karten noch 16 679 880 978 201.",
+        "longest": "Unter allen Maschinen mit n Karten, die auf leerem Band je anhalten, läuft eine am längsten. S(n) ist die Zahl ihrer Schritte. Läuft eine Maschine länger, hält sie nie an.",
+        "records": "Für zwei Karten rechnet diese Seite es selbst nach: 9784 Maschinen halten an, keine nach mehr als sechs Schritten, und für die übrigen 10 952 ist bewiesen, dass sie es nie tun. Für vier Karten gelang der Beweis 1983, für fünf erst 2024. Eine offene Gruppe im Internet, bbchallenge, ging dafür 181 385 789 Maschinen durch und liess ihren Beweis von einem Programm prüfen. S(6) kennt niemand. Ein Turm aus 65 536 Zweien, jede die Hochzahl der vorigen, ist dagegen noch klein.",
+        "repeats": "Sicher nie hält eine Maschine an, deren Weg wiederkehrt: dieselbe Karte und dieselben Zeichen auf allen Feldern, die der Kopf dazwischen gesehen hat, vielleicht um d Felder verschoben. Ist das Band dahinter beide Male leer, geschieht dasselbe immer wieder.",
+        "repeats_numbers": "Die «endlose Spur» wiederholt sich schon nach einem Schritt, ein Feld weiter rechts. Andere Maschinen halten nie an und wiederholen sich doch nie genau. Für sie braucht es andere Beweise.",
+        "laps_intro": "Wie halten zehn Regeln 47 Millionen Schritte durch? Der Kopf pendelt über einen Block, der dabei wächst. Kommt Karte A auf dem leeren Feld links davon an, beginnt eine neue Runde:",
+        "laps": "Man teilt die Zahl der Einsen durch 3. Bleibt 0 oder 1 übrig, wird der Block um rund zwei Drittel länger. Bleibt 2 übrig, hält die Maschine an.",
+        "laps_caption": "Die Runden der Rekordmaschine mit fünf Karten. Über den Säulen steht die Zahl der Einsen (logarithmische Skala), darunter der Rest nach dem Teilen durch 3.",
+        "laps_numbers": "Vierzehnmal geht es weiter, dann sind es 12 284 Einsen, und es bleibt 2 übrig. Allein die Runde davor braucht 30 196 527 Schritte. Zusammen sind es 47 176 870, und auf dem Band bleiben 4098 Einsen. Heiner Marxen und Jürgen Buntrock fanden diese Maschine 1989.",
+        "hydra": "Ähnlich läuft «Antihydra» mit sechs Karten. Hier wird eine Zahl immer wieder mit 3/2 malgenommen und abgerundet, angefangen bei 8. Die Maschine hält genau dann an, wenn darunter einmal mehr als doppelt so viele ungerade wie gerade Zahlen waren.",
+        "hydra_numbers": "Von den ersten 1000 dieser Zahlen sind 501 ungerade und 499 gerade. Vermutlich bleibt es ungefähr so, und die Maschine hält nie an. Beweisen konnte das noch niemand (Stand März 2026).",
+        "history": "Turing bewies 1936, dass keine Maschine von jeder anderen sagen kann, ob sie endlos Ziffern liefert. Vom Anhalten schrieb er nicht; als «Halteproblem» stellte die Frage erst Martin Davis in den 1950er-Jahren. Tibor Radó machte 1962 ein Spiel daraus, den «fleissigen Biber»: Wer bringt mit n Karten die meisten Einsen aufs Band, bevor die Maschine anhält? Von ihm haben wir auch das Wort Karte. Sonst spricht man von Zuständen."
+      },
+      "computed": {
+        "system": "Alles, was sich ändert, sind drei Dinge: die Karte in der Maschine, der Ort des Kopfs und die Schrift auf dem Band. Ein Schritt schlägt auf der Karte nach und ändert alle drei:",
+        "step": "δ steht für die Karten: Zu jeder Karte und jedem gelesenen Zeichen gehört, was geschrieben wird, wohin es geht und welche Karte folgt. Das sind lauter ganze Zahlen, gerundet wird nichts.",
+        "fast": "Im schnellsten Gang macht die Seite bis zu zehn Millionen Schritte pro Sekunde, wirklich einen nach dem anderen. Die Rekordmaschine mit fünf Karten ist so auf einem schnellen Gerät nach rund fünf Sekunden am Ziel. Das Bild behält höchstens 200 Zeilen und lässt jede zweite weg, wenn es mehr werden. Das Band reicht nach beiden Seiten 16 384 Felder weit. Für «Hält sie je an?» sieht sich die Seite 2000 Schritte an.",
+        "left_out": "Weggelassen: Turings eigene Maschinen mit mehr Zeichen; seine universelle Maschine, die jede andere nachahmt, wenn deren Karten auf ihrem Band stehen; die Beweise für die schwierigen Maschinen mit fünf Karten; und alles, was ein echter Rechner sonst noch braucht."
+      },
+      "sweet": {
+        "suppose": "Angenommen, es gäbe eine Prüfmaschine, die von jeder Maschine richtig sagt, ob sie anhält. Man schreibt ihr die Karten der anderen auf das Band, und nach endlicher Zeit antwortet sie.",
+        "contrary": "Dann lässt sich daraus eine Trotzmaschine bauen. Auch sie bekommt Karten aufs Band. Sie fragt die Prüfmaschine, ob die Maschine mit diesen Karten anhält, wenn sie ihre eigenen Karten liest, und tut dann das Gegenteil. Was geschieht, wenn man der Trotzmaschine ihre eigenen Karten gibt?",
+        "stops": {
+          "says": "Die Prüfmaschine sagt: «Sie hält an.»",
+          "does": "Die Trotzmaschine läuft endlos weiter."
+        },
+        "runs": {
+          "says": "Die Prüfmaschine sagt: «Sie hält nie an.»",
+          "does": "Die Trotzmaschine hält an."
+        },
+        "wrong": "Falsche Antwort",
+        "caption": "Die Trotzmaschine liest ihre eigenen Karten. Was die Prüfmaschine auch sagt, es stimmt nicht.",
+        "so": "Beide Antworten sind falsch, also kann es die Prüfmaschine nicht geben. An langsamen Computern liegt das nicht: Kein Programm kann von jedem Programm sagen, ob es je anhält.",
+        "still": "Für einzelne Maschinen geht es trotzdem. Beginnt das Band leer, weiss es diese Seite von allen mit zwei Karten, und von allen mit fünf weiss man es seit 2024. Es gibt nur kein Verfahren, das immer hilft, und schon bei sechs Karten ist die Antwort für manche offen."
+      },
+      "symbols": {
+        "N": "Zahl der Maschinen mit n Karten",
+        "n": "Zahl der Karten",
+        "S": "Schritte der Maschine, die am längsten läuft und doch anhält",
+        "sM": "Schritte der Maschine M bis zum Halt",
+        "E": "alle Maschinen mit n Karten, die auf leerem Band anhalten",
+        "q": "Karte in der Maschine nach t Schritten",
+        "x": "Feld, auf dem der Kopf nach t Schritten steht",
+        "b": "Zeichen auf Feld x nach t Schritten, 0 oder 1",
+        "pd": "nach so vielen Schritten kehrt alles wieder, um so viele Felder verschoben (auch 0)",
+        "C": "Karte A liest das leere Feld links von einem Block aus m Einsen, sonst ist das Band leer",
+        "k": "ganze Zahl, 0, 1, 2 …",
+        "H": "Halt",
+        "m": "die Zahl vor dem Rechenschritt; m₀ ist die erste",
+        "floor": "auf eine ganze Zahl abgerundet",
+        "delta": "die Karten als Tabelle",
+        "wd": "geschriebenes Zeichen, und Richtung: −1 links, 1 rechts"
+      }
+    },
+    "checks": {
+      "cases": {
+        "turing": {
+          "two": {
+            "title": "Zwei Karten: höchstens 6 Schritte",
+            "setting": "Rekord mit 2 Karten.",
+            "reads": "Unter den Maschinen mit zwei Karten, die auf leerem Band anhalten, läuft keine länger als 6 Schritte (bbchallenge, nach Radó 1962).",
+            "why": "Prüft die Übersicht aller Maschinen: Die Seite lässt alle 20 736 laufen und nimmt die längste, die anhält."
+          },
+          "three": {
+            "title": "Drei Karten: 21 Schritte",
+            "setting": "Rekord mit 3 Karten.",
+            "reads": "Lin und Radó bewiesen 1965, dass 21 Schritte mit drei Karten das Höchste sind.",
+            "why": "Prüft einen kurzen Lauf Schritt für Schritt, bis zum Halt."
+          },
+          "four": {
+            "title": "Vier Karten: 107 Schritte",
+            "setting": "Rekord mit 4 Karten.",
+            "reads": "Allen Brady bewies 1983, dass es mit vier Karten höchstens 107 Schritte sind.",
+            "why": "Prüft einen längeren Lauf, in dem der Kopf oft umkehrt."
+          },
+          "five": {
+            "title": "Fünf Karten: 47 176 870 Schritte",
+            "setting": "Rekord mit 5 Karten.",
+            "reads": "Die Gruppe bbchallenge bewies 2024, dass keine Maschine mit fünf Karten, die anhält, mehr als 47 176 870 Schritte macht.",
+            "why": "Prüft die Runden aus dem Hintergrund: Zusammengezählt müssen sie den Rekord ergeben. Auf der Seite läuft die Maschine wirklich, Schritt für Schritt."
+          },
+          "copy": {
+            "title": "Zwei Striche abschreiben",
+            "setting": "Abschreiben, mit zwei Strichen auf dem Band.",
+            "reads": "Wikipedia listet den Lauf auf: 16 Zeilen vom Start bis zum Halt. Dazwischen liegen 15 Schritte.",
+            "why": "Prüft eine Maschine, die etwas Nützliches tut, von einem Band mit Einsen aus."
+          },
+          "count": {
+            "title": "16.7 Billionen Maschinen",
+            "setting": "Fünf Karten.",
+            "reads": "Zählt man jede Regel, die zum Halt führt, nur einmal, gibt es mit fünf Karten 16 679 880 978 201 Maschinen (bbchallenge).",
+            "why": "Prüft die Formel für die Zahl der Maschinen in der zweiten Zählweise."
+          }
+        }
+      },
+      "symbols": {
+        "turing_S": "Schritte der ausdauerndsten Maschine mit n Karten, die anhält",
+        "turing_sM": "Schritte der Maschine M bis zum Halt",
+        "turing_n": "Zahl der Karten"
+      }
+    }
+  }
+}

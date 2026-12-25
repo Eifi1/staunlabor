@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "stm": {
+      "at": {
+        "needle": "Une fine pointe parcourt ligne par ligne une surface de cuivre. Elle ne touche pas le cuivre, et pourtant un courant minuscule passe : les électrons franchissent l’intervalle par effet tunnel. Là où se trouve un atome, l’intervalle est un peu plus étroit et il en passe davantage.",
+        "page": "Ici, vous promenez la pointe au-dessus d’un morceau de cuivre de 3,2 sur 2,4 nm. À gauche, une couche d’atomes où il en manque un ; à droite, une couche de plus. Le cuivre et la pointe sont calculés, non mesurés."
+      },
+      "scene": {
+        "contact": "Contact",
+        "current": "Courant : {{value}}",
+        "gap": "Distance : {{value}}",
+        "set": "consigne"
+      },
+      "control": {
+        "axis": "différence de hauteur restante, %",
+        "steps": "corrections",
+        "caption": "Une différence de hauteur de 100 % et ce qu’il en reste après chaque correction. Sous zéro, la pointe a été corrigée au-delà du but ; ce qui sort de l’image est placé à son bord."
+      },
+      "fall": {
+        "axis": "courant, %",
+        "gap": "distance ajoutée, nm",
+        "caption": "Pour un mur de 5 eV. Le premier point est la hauteur dont un atome dépasse : elle réduit le courant de moitié."
+      },
+      "sweet": {
+        "trick": "Par le courant. Il chute si vite avec la distance qu’un dixième de nanomètre de plus n’en laisse qu’un dixième environ. Même un picomètre, un millième de nanomètre, le change de 2,3 %.",
+        "atom": "Pour la pointe, un atome de cuivre ne dépasse de son entourage que de 0,03 nm. À la même hauteur, il passe pourtant deux fois plus de courant au-dessus de lui qu’au-dessus du creux voisin. Une régulation qui maintient le courant constant doit donc soulever la pointe au-dessus de chaque atome, et ce chemin est l’image.",
+        "tip": "C’est aussi pourquoi la pointe n’a pas besoin d’être parfaite : presque tout le courant passe par l’atome qui dépasse le plus.",
+        "tunnel": "Comment un électron traverse un mur, c’est ce que montre",
+        "governor": "Une régulation faite de boules et de vapeur, c’est ce que montre"
+      },
+      "model": {
+        "intro": "Trois éléments : le courant à travers l’intervalle, la surface de cuivre telle que la pointe la ressent et la régulation qui la suit.",
+        "kappa": "Dans l’intervalle, il manque aux électrons l’énergie φ. Leur onde s’y éteint, d’autant plus vite que ce mur est haut.",
+        "current": "Le courant chute exponentiellement avec la distance. Le facteur placé devant est une estimation de cette page : un seul chemin pour les électrons, qui laisse tout passer à distance nulle.",
+        "current_numbers": "Avec 0,5 V et un mur de 5 eV, il passe 1 nA à 0,46 nm de distance, moins de deux écarts entre atomes. À chaque dixième de nanomètre, le courant est divisé par 9,9. La manière dont il change ne dépend pas de l’estimation ; la distance elle-même, si.",
+        "copper": "Sur leur face la plus dense, les atomes de cuivre sont à 0,256 nm les uns des autres, les couches à 0,209 nm. Les deux découlent de l’arête a du cube du cristal.",
+        "swell": "La pointe ne ressent pas des boules, mais des ondulations douces. Leur hauteur, 0,03 nm, est la moyenne d’une mesure sur le cuivre, l’argent et l’or dans l’air. La théorie la plus simple donnait moins d’un picomètre, bien moins que la mesure. En réalité, la hauteur dépend aussi de la distance et de la pointe ; ici, elle est partout la même. La profondeur de l’atome manquant et l’arrondi de la marche sont supposés.",
+        "control": "La régulation prend le logarithme du courant, car il change régulièrement avec la distance. À chaque point de l’image, elle lève ou abaisse la pointe de la part g de l’erreur.",
+        "real": "Une image réelle montre où des électrons sont disponibles, et ce n’est pas toujours là où se trouve un atome. Le mur non plus n’est pas exactement celui du métal : au-dessus du cuivre, un tel microscope a mesuré 4,4 eV."
+      },
+      "computed": {
+        "points": "L’image compte 96 sur 72 points. En chacun, la page calcule le courant à partir de la distance, puis la hauteur suivante de la pointe. Chaque ligne commence avec la pointe 0,1 nm trop haut, pour qu’on la voie se calmer.",
+        "left": "Déduit : après chaque correction, il reste la part 1 − g de la différence de hauteur. Si g dépasse 1, elle change de signe ; si g dépasse 2, elle grandit.",
+        "limit": "Avec g = 0,5, il faut quatre corrections jusqu’à un dixième, avec 0,05 quarante-cinq. La limite de 2 est la même que dans la méthode d’Euler avec des pas trop grands. Dans un appareil réel, elle est ailleurs, car la mécanique vibre aussi et la régulation prend du temps. Là aussi, une régulation trop forte peut enfoncer la pointe dans le matériau.",
+        "left_out": "Laissés de côté : la forme de la pointe, la chaleur, les secousses et le bruit. Au contact, la formule du courant ne vaut plus. Sans bruit, la pointe suit encore bien ici avec des parts supérieures à 1."
+      },
+      "view_scene": "En haut, une pointe au-dessus du cuivre, vue de côté, et le chemin de son extrémité ; en bas à gauche, l’image qui se forme ligne par ligne, à côté une échelle pour le courant",
+      "view_control": "Ce qui reste d’une différence de hauteur après chaque correction, pour douze corrections",
+      "view_fall": "Le courant selon la distance ajoutée : il chute vite, après 0,1 nm il en reste un dixième",
+      "play": {
+        "title": "Passez au-dessus des atomes",
+        "hint": "Laissez l’image se former, puis déplacez vous-même la pointe au-dessus d’un atome, du trou et de la marche. Ensuite, corrigez une fois beaucoup trop peu et une fois plus du double.",
+        "caption": "En haut, la ligne où se trouve la pointe, hauteur et largeur à la même échelle ; la forme de la pointe n’est qu’esquissée. L’image est ombrée comme si la lumière venait de la gauche.",
+        "mode": "Ce qui reste constant",
+        "finish": "Image entière",
+        "column": "Place dans la ligne",
+        "column_hint": "Déplacez la pointe à la main. Un atome suit l’autre tous les 0,256 nm si la ligne longe exactement une rangée d’atomes.",
+        "line": "Ligne",
+        "gain": "Part corrigée",
+        "gain_hint": "La part de l’erreur mesurée que la régulation compense à chaque point de l’image. 1 est l’erreur entière, 2 le double.",
+        "set": "Courant de consigne",
+        "set_hint": "Plus le courant est faible, plus la pointe passe loin. À hauteur constante, c’est le courant au-dessus d’un atome de la couche inférieure.",
+        "wall": "Hauteur du mur",
+        "wall_hint": "L’énergie qui manque aux électrons pour franchir l’intervalle. La plupart des métaux se situent entre 4 et 6 eV, le cuivre entre 4,5 et 5,1.",
+        "modes": {
+          "current": "Le courant",
+          "height": "La hauteur"
+        },
+        "tiles": {
+          "set_gap": "Distance au courant de consigne",
+          "tenfold": "Tous les 0,1 nm, courant divisé par",
+          "atom": "Courant sur atome divisé par courant sur creux, même hauteur",
+          "layer": "Courant une couche plus haut, fois",
+          "settle": "Corrections jusqu’à un dixième",
+          "off": "Écart moyen de la distance",
+          "never": "ne se calme jamais"
+        },
+        "status": {
+          "height": "La pointe reste à sa hauteur. Au-dessus d’un atome, il passe {{atom}} fois le courant d’un creux ; au-dessus de la couche supérieure, {{times}} fois celui de la couche inférieure.",
+          "hits": "Chaque correction dépasse le but plus que la précédente, jusqu’à ce que la pointe heurte le cuivre. Points de contact sur cette ligne : {{touches}}.",
+          "grows": "Chaque correction dépasse le but un peu plus que la précédente : l’oscillation grandit.",
+          "endless": "Chaque correction dépasse le but d’autant que la pointe en était écartée : elle oscille et ne se calme pas.",
+          "overshoots": "La régulation corrige trop ; la pointe dépasse le but, puis se calme. Corrections jusqu’à ce qu’il reste au plus un dixième : {{n}}.",
+          "at_once": "La régulation compense toute l’erreur d’un coup. La pointe suit le cuivre à environ {{gap}} nm, avec un seul point de retard.",
+          "follows": "La pointe suit le cuivre à environ {{gap}} nm. Corrections jusqu’à ce qu’il reste au plus un dixième d’une différence de hauteur : {{n}}.",
+          "lags": "La régulation corrige trop timidement : la pointe est en retard et l’image devient floue. Corrections jusqu’à ce qu’il reste au plus un dixième : {{n}}."
+        }
+      },
+      "symbols": {
+        "kappa": "vitesse à laquelle l’onde s’éteint dans l’intervalle",
+        "current": "courant à travers l’intervalle",
+        "gap": "distance entre la pointe et le cuivre",
+        "mass": "masse de l’électron",
+        "wall": "hauteur du mur : énergie qui manque aux électrons",
+        "hbar": "constante de Planck divisée par 2π",
+        "charge": "charge de l’électron",
+        "planck": "constante de Planck",
+        "voltage": "tension entre la pointe et le cuivre, 0,5 V",
+        "spacing": "distance entre atomes voisins",
+        "layer": "hauteur d’une couche",
+        "cell": "arête du cube du cristal de cuivre, 0,3615 nm",
+        "height": "hauteur de la pointe au n-ième point",
+        "gain": "part de l’erreur corrigée",
+        "current_n": "courant au n-ième point",
+        "set": "courant de consigne",
+        "off_n": "différence de hauteur après n corrections",
+        "off_0": "différence de hauteur au départ",
+        "steps": "nombre de corrections"
+      }
+    },
+    "checks": {
+      "cases": {
+        "stm": {
+          "tenfold": {
+            "title": "Un dixième de nanomètre : environ dix fois moins",
+            "setting": "Mur 5 eV, consigne 1 nA.",
+            "reads": "Wikipédia : le courant baisse typiquement d’un ordre de grandeur quand la distance augmente de 0,1 nm.",
+            "why": "Vérifie la rapidité de la chute du courant. La page trouve 9,9 ; « un ordre de grandeur » est une expression arrondie."
+          },
+          "wall": {
+            "title": "Un mur plus bas : seulement 7,8 fois moins",
+            "setting": "Mur 4 eV.",
+            "reads": "Un article sur la régulation de ces microscopes écrit l’exposant comme 1,025 fois la distance en ångströms fois la racine du mur en eV.",
+            "why": "Vérifie l’influence du mur par la formule de la source. L’écart vient de son nombre arrondi, 1,025."
+          },
+          "gap": {
+            "title": "1 nA passe à 0,46 nm",
+            "setting": "Mur 5 eV, consigne 1 nA.",
+            "reads": "Les sources donnent la formule de Landauer pour la conductance et l’extinction de l’onde dans l’intervalle.",
+            "why": "Vérifie la distance avec les nombres donnés, calculée à la main. Exact à l’arrondi près.",
+            "step": "Sans intervalle, il passerait 77,5 µS fois 0,5 V, soit 38 700 nA. Jusqu’à 1 nA, le courant doit chuter du logarithme de ce nombre, 10,56. Divisé par 22,9 par nanomètre, cela donne 0,461 nm."
+          },
+          "atom": {
+            "title": "Au-dessus d’un atome, il en passe deux fois plus",
+            "setting": "Hauteur constante, mur 5 eV, pointe au-dessus d’un atome.",
+            "reads": "On a mesuré en moyenne 0,3 Å entre atome et creux, sur le cuivre, l’argent et l’or dans l’air.",
+            "why": "Vérifie ce que la différence de hauteur mesurée fait au courant. Exact à l’arrondi près.",
+            "step": "0,03 nm fois 22,9 par nanomètre font 0,687. e puissance 0,687 vaut 1,99."
+          },
+          "layer": {
+            "title": "Une couche plus haut : 119 fois le courant",
+            "setting": "Hauteur constante, mur 5 eV, pointe au-dessus de la couche supérieure.",
+            "reads": "Les sources donnent l’arête du cube du cuivre et l’écart des couches de sphères en empilement compact.",
+            "why": "Vérifie la marche par une seconde voie, avec des sphères en empilement compact. Exact à l’arrondi près.",
+            "step": "Les atomes sont à 0,3615 / √2 = 0,2556 nm, les couches à 0,8165 fois cette distance, 0,2087 nm. Fois 22,9 par nanomètre, cela fait 4,78, et e puissance 4,78 vaut 119."
+          },
+          "settle": {
+            "title": "Avec une part de 0,3, il faut sept corrections",
+            "setting": "Courant constant, part corrigée 0,3.",
+            "reads": "La source décrit la régulation : l’erreur est la différence des logarithmes, la correction la rend plus petite.",
+            "why": "Vérifie la régulation, soustraite correction par correction. Exact.",
+            "step": "De 1 il reste 0,7; 0,49; 0,343; 0,240; 0,168; 0,118 et 0,082. La septième valeur est la première sous un dixième."
+          }
+        }
+      },
+      "symbols": {
+        "stm_kappa": "vitesse à laquelle l’onde s’éteint dans l’intervalle",
+        "stm_current": "courant à travers l’intervalle",
+        "stm_gap": "distance entre la pointe et le cuivre",
+        "stm_wall": "hauteur du mur : énergie qui manque aux électrons",
+        "stm_voltage": "tension entre la pointe et le cuivre, 0,5 V",
+        "stm_spacing": "distance entre atomes voisins",
+        "stm_layer": "hauteur d’une couche",
+        "stm_cell": "arête du cube du cristal de cuivre, 0,3615 nm",
+        "stm_steps": "nombre de corrections",
+        "stm_quantum": "conductance d’un chemin qui laisse tout passer, 2e²/h",
+        "stm_over_atom": "courant au-dessus d’un atome",
+        "stm_over_hollow": "courant au-dessus d’un creux",
+        "stm_swell": "hauteur dont un atome dépasse",
+        "stm_lower": "courant au-dessus de la couche inférieure",
+        "stm_upper": "courant au-dessus de la couche supérieure, même hauteur",
+        "stm_off": "différence de hauteur après n corrections"
+      }
+    }
+  }
+}

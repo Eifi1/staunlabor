@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "titration": {
+      "at": {
+        "glass": "Le verre contient 25 millilitres d’acide avec un peu de phénolphtaléine dissoute, un colorant incolore dans l’acide. Au-dessus pend un tube de soude, une base. La base est le contraire de l’acide : quand ils se rencontrent, ils s’annulent.",
+        "drip": "Ouvrez le robinet. Pendant cinq cents gouttes, on ne voit rien. Puis il en tombe encore une, et tout le verre est rose.",
+        "why": "Qui compte les gouttes sait ensuite combien d’acide il y avait dans le verre. Tous les colorants ne s’y prêtent pas : essayez l’acide acétique, celui du vinaigre, avec le méthylorange. Le verre est ici calculé ; chaque goutte s’y répartit aussitôt."
+      },
+      "view_scene": "Un verre sous un tube à robinet, le liquide dans la couleur du colorant ; à côté, le pH en fonction des gouttes de base",
+      "view_trick": "Les gouttes avant et après le saut, une à une : en haut, l’acide qui reste, en bas, le pH",
+      "scene": {
+        "drops": "Gouttes : {{n}}"
+      },
+      "chart": {
+        "equal": "autant",
+        "axis": "gouttes de base"
+      },
+      "trick": {
+        "acid": "acide restant",
+        "lye": "base en trop",
+        "ph": "pH",
+        "axis": "gouttes de base",
+        "caption": "Les dix dernières gouttes avant la 500e et les dix premières après, dans l’acide chlorhydrique avec de la phénolphtaléine. En haut, ce qui reste, compté en gouttes ; en bas, le pH, chaque point dans la couleur du verre."
+      },
+      "play": {
+        "title": "Goutte à goutte",
+        "hint": "Laissez goutter la base. Le robinet coule d’abord vite, à la fin goutte à goutte, et se ferme dès que la moitié du colorant a viré. Ouvert une seconde fois, il continue.",
+        "before": "Juste avant",
+        "one": "+1 goutte",
+        "acid": "Acide",
+        "acids": {
+          "hydrochloric": "Acide chlorhydrique (fort)",
+          "acetic": "Acide acétique (faible)"
+        },
+        "indicator": "Colorant",
+        "indicators": {
+          "phenolphthalein": "Phénolphtaléine",
+          "bromothymol": "Bleu de bromothymol",
+          "methyl_orange": "Méthylorange"
+        },
+        "drops": "Gouttes de base",
+        "drops_hint": "Une goutte fait 0,05 mL. La base est toujours aussi concentrée que l’acide.",
+        "volume": "Acide dans le verre",
+        "volume_hint": "Deux fois plus d’acide demande deux fois plus de gouttes. Chaque changement commence avec un nouveau verre.",
+        "strength": "Concentration de l’acide et de la base",
+        "strengths": {
+          "0": "0,1 mol/L",
+          "1": "10 fois moins",
+          "2": "100 fois moins"
+        },
+        "caption": "À gauche, le verre, dans la couleur que prend le colorant à ce pH. À droite, le pH en fonction des gouttes ; la bande le long de l’axe montre la couleur à chaque pH. Tirets verticaux : autant de base que d’acide.",
+        "ph_tile": "pH",
+        "share_tile": "Colorant viré",
+        "step_tile": "Hausse du pH à la prochaine goutte",
+        "lye_tile": "Base dans le verre",
+        "acid_tile": "Acide versé",
+        "counted_tile": "Acide lu sur la couleur",
+        "counted_note": "dès que le colorant vire",
+        "status": {
+          "start": "Pas encore de goutte de base : pH {{ph}}. La première l’augmentera de {{step}}.",
+          "waiting": "Après la goutte {{n}} : pH {{ph}}. La prochaine l’augmentera de {{step}}.",
+          "turning": "Après la goutte {{n}} : pH {{ph}}, et {{share}} % du colorant a viré. La prochaine goutte augmentera le pH de {{step}}.",
+          "sharp": "C’était la goutte {{n}} : elle a fait passer le pH de {{from}} à {{to}}. Avant elle, {{before}} % du colorant avait viré ; maintenant, {{after}} %.",
+          "gradual": "Avec la goutte {{n}}, la moitié du colorant a viré. Un dixième avait déjà viré à la goutte {{begun}} : ici, ce n’était pas une seule goutte.",
+          "gradual_start": "Avec la goutte {{n}}, la moitié du colorant a viré. Un dixième ou plus avait déjà viré avant la première : ici, ce n’était pas une seule goutte.",
+          "after": "Après la goutte {{n}} : pH {{ph}}. Le colorant a viré à la goutte {{turned}} ; l’acide du verre suffisait pour {{equal}}.",
+          "at_once": "Sans aucune base, {{share}} % du colorant a déjà viré : pour cet acide, il ne convient pas.",
+          "after_at_once": "Après la goutte {{n}} : pH {{ph}}. Le colorant avait viré sans base ; l’acide du verre suffisait pour {{equal}} gouttes."
+        }
+      },
+      "model": {
+        "intro": "Dans l’eau, un acide libère des ions hydrogène : des atomes d’hydrogène privés de leur électron, notés H⁺. Plus il y en a dans un litre, plus il est acide. La soude apporte des ions sodium (Na⁺) et des ions hydroxyde (OH⁻). H⁺ et OH⁻ réunis deviennent de l’eau. Chaque goutte de base enlève donc à l’acide la même quantité.",
+        "ph": "Le pH ne donne pas la quantité d’ions, mais leur puissance de dix. Un de plus signifie dix fois moins de H⁺.",
+        "ph_numbers": "L’acide chlorhydrique part de pH 1,00. Après la goutte 499, il en reste encore un cinq-centième, dans presque deux fois plus d’eau, et le pH n’est que de 4,00.",
+        "balance": "Une solution dans son ensemble ne porte pas de charge : les ions positifs et négatifs se compensent. A⁻ est ce qui reste de l’acide sans son H⁺, du chlorure pour l’acide chlorhydrique, de l’acétate pour l’acide acétique.",
+        "parts": "Le sodium ne vient que de la base. Dans l’eau, le produit de OH⁻ et de H⁺ vaut toujours K_w. L’acide chlorhydrique cède tout son H⁺, la dernière fraction vaut alors 1 ; l’acide acétique n’en cède qu’une partie.",
+        "jump": "Avec la goutte 500, il y a autant de base que d’acide dans le verre : pH 7,00. La goutte 501 ne trouve plus d’acide pour l’annuler. Elle est diluée environ mille fois dans 50 mL d’eau, et même cela donne pH 10,00. De la goutte 499 à la goutte 501, [H⁺] tombe à un millionième.",
+        "half": "C’est l’équation de Henderson et Hasselbalch, K_a écrite autrement. HA est l’acide qui a encore son H⁺. S’il y en a autant avec que sans, le pH est égal au pK_a.",
+        "half_numbers": "L’acide acétique a un pK_a de 4,756. Au départ, son pH est de 2,88, et non de 1,00 : 1,3 % seulement a cédé son H⁺. À mi-chemin, après la goutte 250, le pH est de 4,76, et c’est là qu’une goutte l’augmente le moins, de 0,0035. Un tel mélange s’appelle un tampon. Avec la goutte 500, le pH est de 8,73, et non de 7 : il reste de l’acétate, qui reprend un peu de H⁺ à l’eau.",
+        "dye": "Le colorant est lui-même un acide faible. Avec H⁺, il a une couleur, sans H⁺, une autre ; f est la part sans. La phénolphtaléine peut céder deux H⁺ et n’est rose que sans les deux. Pour le bleu de bromothymol et le méthylorange, une seule étape compte, et la parenthèse disparaît.",
+        "dye_numbers": "À pH 8,3, où les tables font commencer le virage de la phénolphtaléine, 1 % est rose dans ce modèle ; à pH 10, 74 %. C’est pourquoi, à 0,1 mol/L, elle colore les deux acides en une seule goutte. Le méthylorange a déjà viré à moitié à pH 3,47. Dans l’acide chlorhydrique, c’est à la goutte 497, juste avant le saut ; dans l’acide acétique, dès la goutte 23.",
+        "count": "Voilà à quoi sert un titrage : le nombre de gouttes jusqu’au virage dit à quel point l’acide était concentré.",
+        "count_numbers": "501 gouttes de 0,05 mL donnent ici 2,505 mmol d’acide ; on en avait versé 2,500. La goutte de trop représente 0,2 %. À titre de comparaison : le vinaigre du commerce contient le plus souvent 5 à 6 g d’acide acétique pour 100 mL, huit à dix fois plus que la solution d’ici."
+      },
+      "computed": {
+        "system": "Rien n’est calculé ici par petits pas. À chaque nombre de gouttes correspond une équation à une inconnue, h = [H⁺], et c’est la même avant le saut, pendant et après.",
+        "root": "Toutes les charges ensemble donnent zéro. F croît avec h, il y a donc exactement une solution. Pour l’acide chlorhydrique, la dernière fraction vaut 1.",
+        "solved": "On la trouve par dichotomie : entre pH −1 et pH 15, l’ordinateur prend le milieu, voit au signe de F de quel côté est la solution, et coupe encore en deux, 56 fois.",
+        "table": "Le manuel « Chemistry 2e » d’OpenStax calcule les deux mêmes verres avec une approximation propre à chaque partie. Ses 38 valeurs et celles de la page diffèrent de 0,02 au plus ; pour l’acide acétique, il prend un pK_a de 4,74.",
+        "left_out": "Le mélange est laissé de côté : dans un vrai verre, un éclair rose paraît là où la goutte tombe, jusqu’à ce qu’on ait remué. Sont aussi laissés de côté le dioxyde de carbone de l’air, qui rend l’eau un peu acide, les températures autres que 25 °C, la base que prend le colorant lui-même, et le fait que les ions se gênent ; un appareil indique donc des valeurs un peu différentes. Que le colorant compte comme viré à moitié est le choix de la page : un premier rose peut se voir plus tôt."
+      },
+      "sweet": {
+        "trick": "Chaque goutte enlève la même quantité d’acide, la première comme la dernière. Mais le pH et le colorant ne suivent pas ce qui manque ; ils suivent la fraction à laquelle tombe H⁺. Au début, une goutte est un cinq-centième de l’acide. À la fin, elle est tout ce qui reste.",
+        "numbers": "La première goutte augmente le pH de l’acide chlorhydrique de 0,0017. La goutte 499 réduit de moitié ce qui reste et l’augmente de 0,30. La goutte 500 prend le reste : 3,00 d’un coup. La goutte 501 ne rencontre plus d’acide, et sa base augmente le pH encore de 3,00. Ensuite, le calme revient. Dans des solutions cent fois plus diluées, le saut est plus petit : la goutte 501 n’y fait passer le pH que de 7,00 à 8,00, et la phénolphtaléine rosit peu à peu."
+      },
+      "symbols": {
+        "pH": "l’acidité : acide sous 7, basique au-dessus (à 25 °C)",
+        "H": "ions hydrogène dans un litre, en moles (1 mol = 6,02·10²³ particules)",
+        "Na": "ions sodium de la base",
+        "OH": "ions hydroxyde",
+        "A": "acide qui a cédé son H⁺",
+        "c": "concentration de la base et de l’acide versé",
+        "n": "gouttes de base",
+        "v": "une goutte, 0,05 mL",
+        "V": "acide versé",
+        "Kw": "produit ionique de l’eau, 10⁻¹⁴ à 25 °C",
+        "Ka": "la facilité avec laquelle l’acide cède son H⁺",
+        "pKa": "K_a écrite comme le pH : −log₁₀ K_a",
+        "HA": "acide qui a encore son H⁺",
+        "f": "part du colorant qui a viré",
+        "K12": "comme K_a, pour le premier et le second H⁺ du colorant ; pour la phénolphtaléine, pK 9,05 et 9,50",
+        "ca": "concentration de l’acide, celle qu’on cherche",
+        "nf": "gouttes jusqu’au virage du colorant",
+        "F": "charge qui resterait"
+      }
+    },
+    "checks": {
+      "cases": {
+        "titration": {
+          "before": {
+            "title": "Deux gouttes de moins : pH 3,70",
+            "setting": "25 mL d’acide chlorhydrique, 0,1 mol/L ; 498 gouttes de base, 24,9 mL.",
+            "reads": "OpenStax : la base consomme autant d’acide ; ce qui reste est divisé par tout le volume. Cela fait 0,01 mmol dans 49,9 mL. Le tableau du livre donne 3,70.",
+            "why": "Vérifie le pH juste avant le saut. Le livre néglige les ions de l’eau ; l’écart est ici inférieur à un millionième."
+          },
+          "after": {
+            "title": "Deux gouttes de trop : pH 10,30",
+            "setting": "25 mL d’acide chlorhydrique, 0,1 mol/L ; 502 gouttes de base, 25,1 mL.",
+            "reads": "OpenStax : après le saut, c’est la base en trop qui compte : pH = 14 + log [OH⁻]. Cela fait 0,01 mmol dans 50,1 mL. Le tableau du livre donne 10,30.",
+            "why": "Vérifie le pH juste après le saut. Quatre gouttes après le premier exemple, il est plus élevé de 6,6."
+          },
+          "vinegar": {
+            "title": "L’acide acétique ne finit pas à 7",
+            "setting": "25 mL d’acide acétique, 0,1 mol/L ; 500 gouttes de base, 25 mL.",
+            "reads": "OpenStax : avec autant de base que d’acide, il ne reste que de l’acétate, 0,05 mol/L. Il prend du H⁺ à l’eau : [OH⁻]² = (K_w/K_a)·0,05. Le livre calcule avec un pK_a de 4,74 et trouve 8,72.",
+            "why": "Vérifie que le saut de l’acide faible est plus haut. La page prend un pK_a de 4,756, ce qui donne 8,73. L’écart permis est environ le triple de ce que pèse l’approximation du livre."
+          },
+          "half": {
+            "title": "À mi-chemin : pH 4,76",
+            "setting": "25 mL d’acide acétique, 0,1 mol/L ; 250 gouttes de base, 12,5 mL.",
+            "reads": "OpenStax : la moitié de l’acide acétique est devenue de l’acétate, il y a autant de l’un que de l’autre et le logarithme est nul. Wikipédia : pK_a = 4,756.",
+            "why": "Vérifie la partie plate de la courbe. L’acide cède de lui-même encore un peu de H⁺, ce qui déplace le pH de 0,0005."
+          },
+          "thin": {
+            "title": "Cent fois plus dilué : seulement pH 8,00",
+            "setting": "25 mL d’acide chlorhydrique, 0,001 mol/L ; 501 gouttes de base aussi diluée.",
+            "reads": "Wikipédia : avec très peu d’acide ou de base, les ions de l’eau comptent aussi. OpenStax : à 25 °C, K_w = 10⁻¹⁴.",
+            "why": "Vérifie combien le saut devient petit dans des solutions diluées : la même goutte porte plus haut le pH à 10,00. Exact aux arrondis près.",
+            "step": "Il reste une goutte de base, d = 0,001·0,05/50,05 mol/L. L’eau ajoute autant de H⁺ que de OH⁻. Si x est tout le OH⁻, alors [H⁺] = x − d, et x·(x − d) = K_w. C’est une équation du second degré."
+          },
+          "pink": {
+            "title": "Trois quarts de rose en une goutte",
+            "setting": "25 mL d’acide chlorhydrique, 0,1 mol/L, phénolphtaléine ; 501 gouttes de base.",
+            "reads": "Wikipédia : la phénolphtaléine est incolore tant qu’elle a un H⁺, et rose sans les deux ; ses pK_a sont 9,05 et 9,50. Le rapport des formes suit le pH.",
+            "why": "Vérifie la couleur du verre à la goutte 501 : 74 % du colorant est rose, une goutte plus tôt ce n’était presque rien.",
+            "step": "L’équation d’une étape, deux fois de suite : avec un H⁺, il y a K₁/h fois autant de colorant qu’avec deux, et sans H⁺, à nouveau K₂/h fois autant. La part sans H⁺ est alors K₁K₂/(h² + K₁h + K₁K₂)."
+          }
+        }
+      },
+      "symbols": {
+        "titration_pH": "l’acidité de la solution",
+        "titration_OH": "ions hydroxyde",
+        "titration_Kw": "produit ionique de l’eau, 10⁻¹⁴",
+        "titration_Ka": "constante d’acidité de l’acide acétique, 10⁻⁴·⁷⁵⁶",
+        "titration_c": "concentration de l’acide et de la base au départ",
+        "titration_pKa": "−log₁₀ K_a de l’acide acétique, 4,756",
+        "titration_A": "acétate",
+        "titration_HA": "acide acétique qui a encore son H⁺",
+        "titration_x": "ions hydroxyde dans le verre",
+        "titration_d": "base en trop",
+        "titration_f": "part du colorant qui est rose",
+        "titration_h": "ions hydrogène après la goutte 501, 1,001·10⁻¹⁰",
+        "titration_K12": "les deux constantes d’acidité de la phénolphtaléine, 10⁻⁹·⁰⁵ et 10⁻⁹·⁵⁰"
+      }
+    }
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "ramp": {
+      "at": {
+        "track": "Un carril de madera, suavemente inclinado, y encima pequeñas campanas que se pueden desplazar a lo largo de él. Suelte una bola arriba: rueda hacia abajo y golpea cada campana por la que pasa. Si las campanas están a la misma distancia, suenan cada vez más rápido.",
+        "question": "Desplace las campanas hasta que suenen a un compás regular. Luego empuje la bola desde abajo hacia arriba: ¿qué compás oye?"
+      },
+      "view_track": "El carril visto de lado con {{count}} campanas y la bola",
+      "view_odd": "La velocidad frente al tiempo en compases iguales; debajo, el camino de cada compás en triángulos iguales: 1, 3, 5, 7 …",
+      "play": {
+        "title": "Dejar rodar la bola",
+        "hint": "Suelte la bola arriba o empújela desde abajo. Tome una campana y desplácela a lo largo del carril. ¿Cómo deben crecer las distancias para que las campanas suenen a un compás regular?",
+        "caption": "El carril de lado y a escala, tan inclinado como es; la bola y las campanas dibujadas más grandes. Una campana se ilumina cuando la bola la golpea.",
+        "release": "Soltar",
+        "push": "Empujar arriba",
+        "count": "Campanas",
+        "equal": "Repartir a igual distancia",
+        "even": "Repartir para un compás regular",
+        "angle": "Inclinación del carril",
+        "angle_hint": "La página empieza con 2°. Más inclinado, la bola rueda más rápido, pero los lugares para un compás regular siguen siendo los mismos.",
+        "sound_hint": "Cada campana, un tono puro, de C6 a D7 (pentatónica), que se apaga en 0,3 s (supuesto). Deje rodar la bola para oírlo.",
+        "volume": "Volumen",
+        "run": "Recorrido hasta el pie",
+        "uneven": "Desviación del compás regular",
+        "momentum": "Cantidad de movimiento de la bola",
+        "status": {
+          "even": "Compás regular: una campana cada {{beat}} s.",
+          "uneven": "Compás irregular: entre dos golpes, de {{shortest}} s a {{longest}} s."
+        },
+        "verdict": "Como los números impares: 1 : 3 : 5 : 7 … La bola gana la misma velocidad en cada compás; por eso en cada compás recorre un mismo trozo más que en el anterior. Empujada hacia arriba, pierde la misma velocidad en cada compás y toca el mismo compás al revés.",
+        "beat": "El compás, repartidas para un compás regular",
+        "last_gap": "Última distancia, veces la primera"
+      },
+      "chart": {
+        "place": "Camino desde la salida",
+        "time": "Tiempo",
+        "caption": "El camino de la bola frente al tiempo, desde que se suelta o se empuja: una parábola. Cada punto es un golpe de campana, del color de su campana."
+      },
+      "table": {
+        "bell": "Campana",
+        "place": "Lugar (cm)",
+        "gap": "Distancia (cm)",
+        "ratio": "÷ primera",
+        "interval": "Intervalo (s)"
+      },
+      "change": {
+        "title": "Cambiar el carril",
+        "hint": "La longitud del carril, una ranura en lugar de un carril plano, una bola más pesada.",
+        "length": "Longitud del carril",
+        "length_hint": "La página empieza con 2 m. Las campanas conservan su fracción de la longitud.",
+        "groove": "Anchura de la ranura",
+        "groove_hint": "0 es un carril plano. En una ranura la bola rueda sobre sus dos bordes, con un radio menor: gira más rápido y acelera menos. La bola mide 40 mm; marcada, la mitad, 20 mm.",
+        "mass": "Masa de la bola",
+        "mass_hint": "La página empieza con 260 g. Una bola más pesada rueda exactamente igual; solo crece su cantidad de movimiento.",
+        "share": "Fracción de g·sin α",
+        "acceleration": "Aceleración",
+        "run": "Recorrido hasta el pie",
+        "foot": "Velocidad al pie",
+        "force": "Fuerza a lo largo del carril",
+        "momentum": "Cantidad de movimiento al pie"
+      },
+      "model": {
+        "intro": "El carril de la página mide 2 m y está inclinado 2°; la bola mide 4 cm y pesa 260 g. Soltada arriba, gana la misma velocidad cada segundo: acelera uniformemente, a 0,2445 m/s², y llega al pie al cabo de 4,05 s.",
+        "motion": "Desde el reposo, con una aceleración fija a: la velocidad crece con el tiempo, el camino con su cuadrado.",
+        "odd": "Por eso, en tiempos iguales la bola recorre caminos que están como los números impares, 1 : 3 : 5 : 7. Tras un compás ha avanzado un trozo, tras dos cuatro, tras tres nueve: los cuadrados crecen en los números impares. Galileo lo escribió en 1638, en sus «Discorsi».",
+        "odd_reads": "El camino en el k-ésimo de varios intervalos de tiempo iguales es 2k − 1 veces el camino en el primero.",
+        "bells": "La bola golpea una campana situada s_k por debajo de la salida en el instante t_k. Seis campanas a la misma distancia, cada 33,3 cm, suenan a los 1,65, 2,34, 2,86, 3,30, 3,69 y 4,05 s: los intervalos se encogen de 1,65 s a 0,35 s. Para un compás regular deben estar a 5,6, 22,2, 50, 88,9, 138,9 y 200 cm: entonces suenan cada 0,674 s, y sus distancias crecen como 1 : 3 : 5 : 7 : 9 : 11.",
+        "beat": "Cuándo golpea la bola la campana situada en s_k. N campanas en L·(k/N)² suenan a un compás regular, T/N; T es el recorrido completo.",
+        "rolling": "Una bola que rueda también tiene que girar. Parte del tirón de la pendiente se va en su giro, y acelera menos que un bloque que se desliza sin rozamiento. Una bola maciza sobre un carril plano acelera con cinco séptimos de g·sin α.",
+        "rolling_reads": "La aceleración de la bola que rueda: el tirón de la pendiente, repartido entre la masa de la bola y su giro. r_c es el radio sobre el que rueda, de su eje al carril; en un carril plano, su radio r.",
+        "groove": "En una ranura más estrecha que la bola, esta rueda sobre los dos bordes de la ranura. La tocan w/2 a cada lado de su centro, más cerca de su eje que un carril plano: r_c es menor que r, la bola gira más rápido y acelera menos. En una ranura de 20 mm, la mitad del ancho de la bola, son 15/23 = 0,652 de g·sin α en lugar de 5/7, y el recorrido dura 4,23 s; en la ranura más ancha de la página, 36 mm, solo 0,32. Las fuentes no dan este paso; aquí se deduce.",
+        "groove_reads": "El radio sobre el que rueda la bola en la ranura: de su eje a los dos bordes de la ranura.",
+        "push": "Empujada desde el pie con la fuerza justa para quedar en reposo en la salida, a 0,99 m/s, frena con la misma a. Recorre la misma parábola al revés: a los 4,05 s está arriba, a los 8,09 s vuelve a estar abajo. Al subir toca el compás al revés, al bajar de nuevo hacia delante.",
+        "push_reads": "El empujón que lleva la bola justo hasta la salida es la velocidad que tendría al pie si se soltara arriba. El camino desde la salida es la misma parábola, desplazada en T.",
+        "momentum": "Dicho con la cantidad de movimiento: la fuerza a lo largo del carril que queda después del giro, F = m·a, es la misma en todas partes, 0,064 N. Da a la bola la misma cantidad de movimiento en cada compás, en el compás regular de 0,674 s 0,043 kg·m/s cada vez; al pie tiene 0,26 kg·m/s. Una bola más pesada gana más cantidad de movimiento, pero rueda exactamente igual.",
+        "momentum_reads": "La cantidad de movimiento que la fuerza F añade en el tiempo Δt. Si F no cambia, crece lo mismo en tiempos iguales."
+      },
+      "symbols": {
+        "s": "camino desde la salida, carril abajo",
+        "a": "aceleración de la bola a lo largo del carril",
+        "t": "tiempo desde que se suelta",
+        "v": "velocidad de la bola",
+        "dt": "duración de un compás",
+        "k": "número del compás o de la campana",
+        "tk": "instante en que la bola golpea la k-ésima campana",
+        "sk": "lugar de la k-ésima campana desde la salida",
+        "L": "longitud del carril",
+        "N": "número de campanas",
+        "T": "recorrido de la salida al pie",
+        "g": "aceleración de la gravedad, 9,80665",
+        "alpha": "inclinación del carril",
+        "I": "momento de inercia de la bola respecto a su centro",
+        "m": "masa de la bola",
+        "r": "radio de la bola",
+        "rc": "radio sobre el que rueda la bola",
+        "w": "distancia entre los dos bordes de la ranura",
+        "v0": "velocidad del empujón al pie",
+        "dp": "cantidad de movimiento añadida en Δt",
+        "F": "fuerza a lo largo del carril que acelera la bola",
+        "Ak": "intensidad del tono de la k-ésima campana",
+        "tau": "lo rápido que se apaga el tono de una campana, supuesto",
+        "fk": "tono de la k-ésima campana",
+        "nk": "número de la nota, contado desde C0 (A4 = 69)"
+      },
+      "computed": {
+        "system": "La página no necesita ningún bucle de tiempo: el lugar y la velocidad de la bola son fórmulas cerradas, calculadas en su navegador con las mismas fórmulas que en el motor de la página. En cada imagen la página pregunta dónde está la bola; cuándo golpea cada campana está calculado de antemano, t_k = √(2s_k/a), y empujada hacia arriba T − t_k y T + t_k.",
+        "sound": "Lo que toca el altavoz: cada campana como un tono puro, una escala pentatónica de C6 (1046,5 Hz) a D7 (2349,3 Hz), golpeada cuando el centro de la bola pasa rodando y apagándose con τ = {{tau}} s. Ambas cosas son supuestas, no calculadas a partir de las campanas.",
+        "left_out": "Se omite: la resistencia a la rodadura y el aire, que frenarían la bola un poco más en cada metro; la velocidad que cada campana toma al ser golpeada; el deslizamiento: la página supone que la bola rueda sin deslizar; el tamaño de la bola junto a las campanas (una campana suena cuando pasa el centro de la bola); el tope al pie, donde la bola simplemente se detiene; un empujón más fuerte o más débil que el que llega justo a la salida."
+      },
+      "sweet": {
+        "trick": "El truco: en cada compás de igual duración, la bola gana la misma velocidad. El camino de un compás es el área bajo la velocidad: en el primero un triángulo, en el segundo tres del mismo tamaño, en el tercero cinco. Cada compás tiene dos triángulos más que el anterior.",
+        "momentum": "Dicho con la cantidad de movimiento: la pendiente añade la misma cantidad de movimiento en cada compás, de ahí los escalones iguales de velocidad. Hacia arriba quita la misma en cada compás: los mismos escalones, al revés.",
+        "galileo": "En sus «Discorsi» de 1638, Galileo hizo rodar una bola de bronce por una ranura de una viga de madera y midió el tiempo con el agua que salía de un recipiente: un cuarto del canal tardó exactamente la mitad del tiempo. En la página, con seis campanas repartidas para un compás regular, la tercera cuelga a 50 cm, un cuarto del carril, y suena a los 2,02 s, la mitad de 4,05 s. Thomas Settle repitió el experimento en 1961 con los medios de Galileo, con resultados tan precisos como los que Galileo había descrito."
+      },
+      "odd": {
+        "time": "tiempo",
+        "speed": "velocidad",
+        "caption": "La velocidad frente al tiempo, una recta; el área bajo ella es el camino. En cada compás, dos triángulos iguales más: 1, 3, 5, 7 …"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ramp": {
+          "quarter": {
+            "title": "Un cuarto del carril en la mitad del tiempo",
+            "setting": "El carril de la página, 2 m a 2°, seis campanas repartidas para un compás regular; la bola soltada arriba.",
+            "reads": "Galileo hizo rodar la bola solo un cuarto del canal y halló el tiempo exactamente a la mitad; en cien ensayos los caminos estaban como los cuadrados de los tiempos, con cualquier inclinación. Su experimento se repitió con sus medios, y la precisión coincidió con su relato.",
+            "why": "Comprueba cuándo golpea la bola una campana: la tercera de seis está a 50 cm, un cuarto del carril, y suena a la mitad del recorrido completo, 2,02 s de 4,05 s."
+          },
+          "odd": {
+            "title": "Los números impares: siete veces más lejos en el cuarto compás",
+            "setting": "El carril de la página, la bola soltada arriba; el recorrido dividido en seis compases iguales.",
+            "reads": "En intervalos de tiempo iguales contados desde el inicio, un cuerpo uniformemente acelerado recorre caminos que están como los números impares 1, 3, 5, 7: cayendo desde el reposo, en cada intervalo siguiente de igual duración 3, 5, 7 veces lo que en el primero.",
+            "why": "Comprueba el lugar de la bola, que la página dibuja en cada imagen: el camino en el cuarto compás, s(4Δt) − s(3Δt), es 7 veces el del primero."
+          },
+          "rolling": {
+            "title": "La bola maciza que rueda: cinco séptimos",
+            "setting": "El carril de la página sin ranura: 2°, una bola maciza de 4 cm.",
+            "reads": "Un cuerpo que rueda por un plano inclinado, movido solo por el rozamiento estático, la fuerza normal y su peso, acelera con g·sin θ/(1 + (r_g/r)²); r_g = √(I/m) es su radio de giro. La bola maciza tiene I = 2/5·m·r².",
+            "why": "Comprueba la aceleración de la que la página lo calcula todo: 5/7 · 9,80665 m/s² · sin 2° = 0,24446 m/s²."
+          },
+          "groove": {
+            "title": "En la ranura: un radio menor",
+            "setting": "El carril de la página con una ranura de 20 mm, la mitad del ancho de la bola.",
+            "reads": "r_g/r depende de la forma y del reparto de la masa, no del tamaño ni de la densidad. Pero cambia cuando el cuerpo rueda sobre otro radio, como un eje montado sobre sus ruedas o sobre su eje.",
+            "why": "Comprueba la ranura: la bola rueda sobre r_c = √3/2·r y acelera con 15/23 de g·sin α, 0,22320 m/s² en lugar de 0,24446.",
+            "step": "Los bordes de la ranura tocan la bola w/2 a cada lado de su centro, en el plano transversal al carril; allí están √(r² − (w/2)²) por debajo de su eje. Si rueda sin deslizar, esos puntos están quietos: v = ω·r_c. El radio sobre el que rueda es, pues, r_c, y en la fórmula de la primera fuente entra (r_g/r_c)² = 2/5·r²/r_c²; con w = r, r_c² = 3/4·r², y el denominador pasa a ser 1 + 8/15 = 23/15."
+          },
+          "beat": {
+            "title": "El compás regular: cada 0,6742 s",
+            "setting": "El carril de la página, seis campanas repartidas para un compás regular; la bola soltada arriba.",
+            "reads": "Con una aceleración fija a desde el reposo (velocidad inicial u = 0), el camino es s = ut + ½·a·t². Hasta el pie, s = L, la bola necesita T = √(2L/a).",
+            "why": "Comprueba el intervalo entre la tercera y la cuarta campana: T/6 = 0,6742 s, como todos los demás."
+          },
+          "push": {
+            "title": "Empujada hacia arriba: la campana más alta a los cinco sextos",
+            "setting": "El carril de la página, seis campanas repartidas para un compás regular; la bola empujada desde el pie, justo hasta la salida.",
+            "reads": "En un plano inclinado hacia abajo un cuerpo acelera; en uno inclinado hacia arriba, frena. Con aceleración fija valen v = u + at, s = ut + ½at² y v² = u² + 2as, aquí la aceleración contra el movimiento.",
+            "why": "Comprueba la bola en su subida: el empujón u = √(2aL) no deja nada arriba, y la bola golpea la campana más alta, L/36 por debajo de la salida, a los 3,3709 s, cinco sextos del recorrido, un compás antes de detenerse."
+          }
+        }
+      },
+      "symbols": {
+        "ramp_s": "camino desde la salida",
+        "ramp_a": "aceleración de la bola",
+        "ramp_t": "tiempo desde que se suelta o se empuja",
+        "ramp_L": "longitud del carril",
+        "ramp_dt": "duración de un compás",
+        "ramp_theta": "inclinación del carril",
+        "ramp_rg": "radio de giro de la bola",
+        "ramp_r": "radio de la bola",
+        "ramp_I": "momento de inercia de la bola",
+        "ramp_m": "masa de la bola",
+        "ramp_rc": "radio sobre el que rueda la bola",
+        "ramp_w": "anchura de la ranura",
+        "ramp_u": "velocidad inicial",
+        "ramp_T": "recorrido de la salida al pie"
+      }
+    }
+  }
+}

@@ -14,7 +14,7 @@ here report them; Aaronson and Hartmann's paper on Woodworth's formula stood
 behind a browser check and was not read.
 
 There is no time loop: the page draws the browser port (``simulate/locate.ts``),
-held to this engine by ``engine-cases.json``. The expected values are the
+held to this engine by ``simulate/cases``. The expected values are the
 sources' formulas and numbers worked by hand, never the engine's closed forms.
 """
 

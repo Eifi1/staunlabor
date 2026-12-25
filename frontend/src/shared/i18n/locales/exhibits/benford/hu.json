@@ -1,0 +1,202 @@
+{
+  "experiments": {
+    "benford": {
+      "view_digits": "A lista számai pontként egy 1-től 10-ig tartó logaritmikus vonalzón, alatta minden számjegy aránya oszlopként a törvény mellett",
+      "at": {
+        "table": "Egy képernyőn hosszú listák állnak: a világ 237 országának népessége, a fizika 355 állandója, a kettőhatványok, egy utca házszámai.",
+        "count": "Számolja meg, melyik számjeggyel kezdődnek a számok. Azt várnánk, hogy a kilenc számjegy mindegyike egyformán gyakran áll elöl. Mégis majdnem minden harmadik szám 1-gyel kezdődik, és alig minden huszadik 9-cel.",
+        "history": "Simon Newcomb csillagász 1881-ben vette észre logaritmustáblái elhasznált első oldalain. 1938-ban Frank Benford fizikus húsz forrásból 20 229 számot számolt meg."
+      },
+      "play": {
+        "title": "Első számjegyek számolása",
+        "hint": "Válasszon egy listát. Fent minden szám egy pont egy 1-től 10-ig tartó vonalzón, lent minden számjegy aránya a törvény mellett. Váltsa át a számokat más mértékegységbe, vagy számolja a második számjegyet.",
+        "list": "Lista",
+        "lists": {
+          "countries": "237 ország népessége (ENSZ, 2023)",
+          "constants": "355 természeti állandó (CODATA 2022)",
+          "benford": "Benford 20 táblázata (1938)",
+          "powers": "Kettőhatványok 1, 2, 4, 8 …",
+          "houses": "Egy utca házszámai",
+          "stick": "Egy pálca, újra és újra eltörve"
+        },
+        "group": "Benford táblázata",
+        "place": "Számolt számjegy",
+        "first": "Első",
+        "second": "Második",
+        "powers": "Kettőhatványok",
+        "powers_hint": "2⁰-tól 2ⁿ⁻¹-ig számolunk. Az első 96 közül 29 kezdődik 1-gyel.",
+        "houses": "Házak az utcában",
+        "houses_hint": "A házszámok 1-től N-ig. 999 háznál minden kilencedik kezdődik 1-gyel, 1999-nél több mint minden második.",
+        "breaks": "Törések pálcánként",
+        "breaks_hint": "Ezer egyméteres pálca, mindegyik ennyiszer eltörve egy véletlen helyen; minden alkalommal egy darabot megtartunk.",
+        "factor": "Minden szám szorozva",
+        "factor_hint": "Mintha más mértékegységben: méterből lábba szorozva 3,28084-gyel. 10-es szorzó után a számjegyek ismétlődnek.",
+        "new_sticks": "Új pálcák törése",
+        "caption": "Fent minden szám pontként egy 1-től 10-ig tartó logaritmikus vonalzón: egy számjegy sávja olyan széles, amekkora az aránya a törvény szerint. Lent minden első számjegy aránya (oszlopok) és a törvény (vonalak).",
+        "caption_second": "Fent minden szám pontként a logaritmikus vonalzón, minden első számjegy tizedei osztásként. Lent minden második számjegy aránya (oszlopok) és a törvény (vonalak).",
+        "caption_exact": "Szaggatottan az ennyiszer eltört pálca pontos arányai.",
+        "shares_only": "Benford csak arányokat adott meg, magukat a számokat nem.",
+        "verdict": {
+          "mean": "Benford 20 táblázatának átlaga: arányok átlaga, próba nem lehetséges.",
+          "fits": "Összefér a törvénnyel: {{numbers}} szám, χ² = {{chi2}} a {{limit}} határ alatt marad. A törvényt követő számok az esetek {{chance}} %-ában térnek el ennyire.",
+          "strays": "Nem fér össze: {{numbers}} szám, χ² = {{chi2}} a {{limit}} határ fölött van. A törvényt követő számok csak az esetek {{chance}} %-ában térnek el ennyire.",
+          "far": "Messze a törvénytől: {{numbers}} szám, χ² = {{chi2}} jóval a {{limit}} határ fölött van. A törvényt követő számok ezer esetből kevesebb mint egyszer térnek el ennyire."
+        },
+        "figures": {
+          "numbers": "Megszámolt számok",
+          "share": "A(z) {{digit}} aránya (törvény {{law}} %)",
+          "exact": "Pontosan, {{breaks}}× eltörve: a(z) {{digit}} aránya",
+          "chi2": "χ²",
+          "limit": "Határ 5 %-nál",
+          "p": "Esély ekkora eltérésre"
+        }
+      },
+      "groups": {
+        "A": "A · Folyók területe (335)",
+        "B": "B · Népességek, USA (3259)",
+        "C": "C · Fizikai állandók (104)",
+        "D": "D · Újsághírek (100)",
+        "E": "E · Fajhők (1389)",
+        "F": "F · Nyomásveszteség légáramban (703)",
+        "G": "G · Teljesítményveszteség légáramban (690)",
+        "H": "H · Molekulatömegek (1800)",
+        "I": "I · Folyók vízhozama (159)",
+        "J": "J · Atomtömegek (91)",
+        "K": "K · n⁻¹, √n … (5000)",
+        "L": "L · Generátorok tervezési adatai (560)",
+        "M": "M · Reader’s Digest (308)",
+        "N": "N · Költségadatok, beton (741)",
+        "O": "O · Röntgenfeszültségek (707)",
+        "P": "P · American League 1936 (1458)",
+        "Q": "Q · Feketetest-sugárzás (1165)",
+        "R": "R · Utcai címek (342)",
+        "S": "S · n¹, n² … n! (900)",
+        "T": "T · Halálozási arányok (418)",
+        "mean": "A 20 táblázat átlaga"
+      },
+      "model": {
+        "intro": "Minden szám felírható s · 10ⁿ alakban, ahol s 1 és 10 közé esik: a számjegyei s-ben vannak, a tízhatvány csak azt mondja meg, hová kerül a tizedesvessző. Egy logaritmikus vonalzón az 1-től 2-ig tartó szakasz már az évtized 30,1 %-át foglalja el, a 9-től 10-ig tartó csak 4,6 %-ot. Newcomb 1881-ben azt írta: a logaritmusok minden mantisszája egyformán valószínű.",
+        "first": "A d első számjegy aránya a sávjának szélessége a logaritmikus vonalzón: 30,1 % egyes, 17,6 % kettes, egészen 4,6 % kilencesig, 6,6-szor kevesebb, mint egyes. Newcomb 1881-ben pontosan ezt a táblázatot adta meg négy tizedesjegyre, Benford 1938-ban ugyanezt a képletet.",
+        "ruler": "Egy szám d-vel kezdődik, ha a logaritmusa egészrész nélkül log₁₀ d és log₁₀(d + 1) közé esik. Az oldal azonban úgy olvassa a számjegyeket, mint egy ember, a leírt számból, 15 jegyre: 9,999999999999998 ott 10,0000000000000 alakban áll, és 1-gyel kezdődik, bár a logaritmusa 1 alatt van.",
+        "second_intro": "A második számjegy is a vonalzót követi: minden első számjegy sávja tíz darabra oszlik, amelyek jobbra keskenyednek.",
+        "second": "A b második számjegy aránya a darabjainak összege mind a kilenc első számjegy alatt: 12,0 % nulla, 8,5 % kilences. Sokkal egyenletesebben oszlik el, mint az első; Newcomb ezt is megadta.",
+        "unit_intro": "Miért éppen ez a vonalzó? Egy hossz méterben vagy lábban, egy ár frankban vagy euróban: az első számjegyek olyan törvénye, amely minden mértékegységben érvényes, nem változhat meg, ha minden számot ugyanazzal a c tényezővel szorzunk.",
+        "unit": "A c-vel való szorzás minden logaritmust log₁₀ c-vel tol el. Csak az az eloszlás marad minden eltolásnál ugyanaz, amely a vonalzó mentén mindenhol egyformán sűrű. Hill (1995) tételként mondja ki: a számjegyek egy törvénye pontosan akkor nem függ a mértékegységtől, ha a logaritmikus.",
+        "houses": "A házszámoknak viszont nincs mértékegységük, és az egyesek aránya az utca hosszával ingadozik: 999 háznál minden kilencedik szám kezdődik 1-gyel, 1999-nél 1111, 55,6 %, majdnem 5/9. Hill éppen ezt az 1/9 és 5/9 közötti ingadozást említi.",
+        "stick_intro": "Honnan jönnek a sok tízhatványon egyenletesen szóródó listák? Szorzatokból: egy egyméteres pálcát egy véletlen helyen eltörünk, egy darabját megtartjuk, azt újra eltörjük, és így tovább. A hossza a megtartott arányok szorzata, a logaritmusa egy összeg, amely minden töréssel szélesebben szóródik.",
+        "stick": "Egyszer eltörve a hossz egyenletes eloszlású, és minden számjegy az esetek 1/9-ében áll elöl. k arány logaritmusa gamma-eloszlású: kétszer eltörve a pálcák 24,1 %-a kezdődik 1-gyel, háromszor 30,07 %-a, tízszer 30,10 %-a, ahogy a törvény mondja.",
+        "test_intro": "Hogy egy lista követi-e a törvényt, azt egy próba dönti el, mert még a pontosan követő számok is véletlenül eltérnek tőle egy véges listában.",
+        "test": "Pearson χ²-e összeadja az arányok eltéréseit, a számok N darabszámával súlyozva. Az első számjegyre nyolc szabadsági fokkal a határ 15,51: efölé csak az esetek 5 %-ában jut a véletlen. A 237 ország 10,33-mal alatta marad, Benford 3259 népességszáma 118,6-tal messze fölötte van, bár 33,9 % egyes közelinek tűnik a törvényhez: minél több a szám, annál finomabb a próba.",
+        "fraud": "Aki könyvelést vagy választási eredményeket ellenőriz, így keres feltűnő listákat. Egy eltérés azonban nem bizonyíték: egy becsületes lista is az esetek 5 %-ában elbukik, mint az országok második számjegyei 18,05-tel 16,92 fölött. És sok lista eleve nem követi a törvényt, például a házszámok vagy az emberek által megszabott árak."
+      },
+      "computed": {
+        "system": "Az oldal minden listát újraszámol, amint Ön valamit megváltoztat: minden számot megszoroz a tényezővel, 15 jegyre leírja, és megszámolja az első vagy a második számjegyét. A pálcához mellette a pontos arányokat is kiszámolja, a próbához a χ² esélyét.",
+        "exact": "Az eltört pálca pontos arányai (levezetett): −ln L gamma-eloszlású, és egy számjegy sávjai minden évtizedben ismétlődnek. Az oldal a G esélyeket összegzi az évtizedeken, amíg 10⁻¹⁸-nál kevesebb marad.",
+        "chance": "A χ² esélye a regularizált felső nemteljes gammafüggvény: h + 1 alatt sorként, fölötte lánctörtként, pontos Γ-val, mivel h egész vagy fél. Az 5 %-os határt az oldal felezéssel keresi: 15,51 az első számjegyre, 16,92 a másodikra.",
+        "draw": "A pálcákat a Mulberry32 töri el, egy 32 bites egész számokon dolgozó véletlenszám-generátor, amely a böngészőben ugyanazokat a biteket adja, mint a Pythonban. Minden pálcának 50 saját véletlen száma van: egy törés tehát minden pálcát csak tovább rövidít.",
+        "left_out": "Nincs számolva: az alsó vagy felső korlátos listák, amelyek megtörik a törvényt; a kerekítések; a kis listákra szánt próbák, mint Kolmogorov és Szmirnov próbája. Benford táblázata úgy áll, ahogy kinyomtatta: a sorai átlaga 12,3 % hármast és 4,8 % kilencest ad, ahol ő 12,4-et és 4,7-et nyomtatott."
+      },
+      "sweet": {
+        "trick": "A törvény nem a számokat méri, hanem a logaritmusukat. Ahol a számok sok tízhatványon át egyenletesen szóródnak, 30,1 %-uk az egyes széles sávjába esik. És csak ez az eloszlás éli túl a mértékegység cseréjét: az mindent eltol a vonalzó mentén, és az egyenletes szóródás egyenletes marad.",
+        "numbers": "Váltsa át a listát más mértékegységbe: a népességek bármely tényezőnél 22,8 és 37,1 % egyes között maradnak, ennyire szóródik 237 szám a véletlen miatt. Az egyszer eltört pálca méterben mért 11,1 %-ról fél méterben 55,6 %-ra ugrik; minél többször törik, annál nyugodtabb a görbe."
+      },
+      "trick": {
+        "law": "Törvény",
+        "countries": "Országok",
+        "stick": "Pálca, {{breaks}}× eltörve",
+        "axis_ones": "Egyesek aránya (%)",
+        "axis_factor": "Tényező (minden szám szorozva)",
+        "caption": "Az egyesek aránya, ha minden számot 1 és 10 közötti tényezővel szorzunk: csak a törvénynél lapos."
+      },
+      "symbols": {
+        "P": "a d első számjegyű számok aránya",
+        "d": "első számjegy, 1-től 9-ig",
+        "x": "a lista egy száma",
+        "s": "a szignifikánsa: a számjegyek, a vessző az első után",
+        "n": "egész szám, a tízhatvány",
+        "D1": "x első számjegye",
+        "P2": "a b második számjegyű számok aránya",
+        "a": "első számjegy, 1-től 9-ig",
+        "b": "második számjegy, 0-tól 9-ig",
+        "c": "tényező, amellyel minden számot szorzunk: más mértékegység",
+        "t": "hely a vonalzón, 1-től 10-ig",
+        "fN": "az 1-től N-ig terjedő számok közül az 1-gyel kezdődők aránya",
+        "N": "házak az utcában",
+        "k_houses": "egész szám",
+        "L": "a pálca hossza k törés után",
+        "U": "a j-edik törésnél megtartott arány, egyenletes 0 és 1 között",
+        "k": "a törések száma",
+        "y": "küszöb −ln L_k-hoz",
+        "chi2": "Pearson próbastatisztikája",
+        "N_numbers": "a megszámolt számok száma",
+        "phat": "a d számjegy megszámolt aránya",
+        "p": "esély, hogy a törvényt követő számok legalább ennyire eltérnek",
+        "f": "szabadsági fokok: a számjegyek száma mínusz egy",
+        "G": "esély, hogy −ln L nagyobb y-nál",
+        "gamma": "a tényező okozta eltolás: log₁₀ c egészrész nélkül",
+        "j": "az évtized sorszáma",
+        "Q": "regularizált felső nemteljes gammafüggvény",
+        "h": "a szabadsági fokok fele",
+        "z": "a χ² fele",
+        "Gamma": "gammafüggvény",
+        "Lr": "az r-edik pálca hossza",
+        "u": "a Mulberry32 i-edik véletlen száma",
+        "r": "a pálca sorszáma, 0-tól 999-ig"
+      }
+    },
+    "checks": {
+      "cases": {
+        "benford": {
+          "nine": {
+            "title": "Kilences elöl: 4,58 %",
+            "setting": "Az országok listája, első számjegy.",
+            "reads": "Newcomb: a logaritmusok minden mantisszája egyformán valószínű; táblázata egy kezdő 9-re 0,0458-at ad. Benford: 0,047 megfigyelve, összevetve log 10/9 = 0,046-tal; F_a = log((a + 1)/a).",
+            "why": "Az oldal törvényét a vonalzó legkeskenyebb helyén ellenőrzi: a 9-től 10-ig tartó sáv, természetes logaritmusokkal számolva, 0,045757."
+          },
+          "second": {
+            "title": "A nulla mint második számjegy: 11,97 %",
+            "setting": "Az országok listája, második számjegy.",
+            "reads": "Newcomb egy második helyen álló 0-ra 0,1197-et ad. Hill, (2) egyenlet: Prob(második értékes jegy = d) = Σ_{k=1}^{9} log₁₀(1 + (10k + d)⁻¹).",
+            "why": "A második számjegy törvényét ellenőrzi: a vonalzó kilenc darabja a,0-tól a,1-ig, egyenként számolva és összeadva, 0,119679."
+          },
+          "powers": {
+            "title": "96 kettőhatvány: 29 kezdődik 1-gyel",
+            "setting": "A kettőhatványok 2⁰-tól 2⁹⁵-ig.",
+            "reads": "Wikipédia: 2ⁿ első 96 vezető számjegye (1, 2, 4, 8, 1, 3, 6, 1, …) szorosabban követi a törvényt, mint a véletlen sorozatok; közülük 29 egyes, 30,2 %.",
+            "why": "Azt ellenőrzi, hogyan olvassa az oldal a számjegyeket: kézzel, egész számokban számolva 29; egy rosszul olvasott hatványból 28 vagy 30 lenne."
+          },
+          "houses": {
+            "title": "Házszámok 1-től 1999-ig: majdnem 5/9",
+            "setting": "Egy 1999 házas utca.",
+            "reads": "Hill: az 1 első számjegyű egészek arányának nincs határértéke; újra és újra 1/9 és 5/9 között ingadozik.",
+            "why": "Az oldal számolását az ingadozás egyik végén ellenőrzi: 1 + 10 + 100 + 1000 = 1111 szám kezdődik 1-gyel 1999-ből, 0,04 %-kal 5/9 fölött; egy ezred megengedett."
+          },
+          "two_breaks": {
+            "title": "Kétszer eltörve: 24,13 % egyes",
+            "setting": "Ezer pálca, mindegyik kétszer eltörve.",
+            "reads": "Wikipédia: két, [0, 1]-en egyenletes szám szorzatának eloszlásfüggvénye F(z) = z − z log z; n ilyen szorzata −log z-ben gamma-eloszlású.",
+            "why": "A pálca pontos arányait, amelyeket az oldal a gamma-eloszlásból számol, a szorzat eloszlásfüggvényével veti össze: 0,241348.",
+            "step": "Egyetlen forrás sem számolja meg a szorzat első számjegyeit. A lépés: a hossz 1-gyel kezdődik, ha 10⁻ⁿ és 2 · 10⁻ⁿ méter közé esik, vagyis F(2 · 10⁻ⁿ) − F(10⁻ⁿ), minden n-re összegezve."
+          },
+          "limit": {
+            "title": "A próba határa: 15,51",
+            "setting": "Az országok listája, első számjegy: nyolc szabadsági fok.",
+            "reads": "Wikipédia, a χ²-értékek táblázata Fisher és Yates nyomán: 8 szabadsági foknál 15,51 p = 0,05-re.",
+            "why": "Azt a határt ellenőrzi, amellyel az oldal ítél: a χ² esélyén végzett felezés 15,5073-at ad; a táblázat két tizedesjegyű, fél század megengedett."
+          }
+        }
+      },
+      "symbols": {
+        "benford_P": "a d első számjegyű számok aránya",
+        "benford_P2": "a b második számjegyű számok aránya",
+        "benford_a": "első számjegy, 1-től 9-ig",
+        "benford_D1": "az x szám első számjegye",
+        "benford_n": "a kettőhatvány kitevője",
+        "benford_fN": "az 1-től N-ig terjedő házszámok közül az 1-gyel kezdődők aránya",
+        "benford_F": "esély, hogy a kétszer eltört pálca legfeljebb z hosszú",
+        "benford_z": "a pálca hossza",
+        "benford_chi8": "χ² nyolc szabadsági fokkal"
+      }
+    }
+  }
+}

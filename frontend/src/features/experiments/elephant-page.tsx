@@ -9,6 +9,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { ElephantBuild, ElephantComputed, ElephantModel, ElephantTrick } from "./elephant-sections";
 import { ElephantView, JET_DRAWN_M, type Streak } from "./elephant-view";
+import { CHECKS } from "./checks/elephant";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -86,6 +87,7 @@ export function ElephantPage() {
   return (
     <ExhibitFrame
       exhibit="elephant"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.elephant.at.blow")}</p>

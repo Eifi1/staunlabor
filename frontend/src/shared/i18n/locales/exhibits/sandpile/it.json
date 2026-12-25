@@ -1,0 +1,205 @@
+{
+  "experiments": {
+    "sandpile": {
+      "at": {
+        "heap": "La sabbia scende su un mucchio. Il mucchio diventa più alto e più largo, ma non più ripido: dove il fianco è troppo ripido qualcosa scivola, a volte poco, a volte molto.",
+        "play": "Qui siete voi a versare. Fate il mucchio piccolo e grande, asciutto e bagnato, e confrontate la sua pendenza. La seconda immagine è un modello semplice fatto di celle. Lì cade un granello dopo l’altro, e ognuno provoca una frana o nessuna."
+      },
+      "view_heap": "Un mucchio di sabbia in sezione, con l’angolo al suo piede",
+      "view_slope": "La pendenza massima del mucchio secondo la sua altezza, asciutto e come regolato",
+      "view_trick": "Un blocco piccolo e uno grande sullo stesso fianco, ognuno con la trazione verso valle e l’attrito",
+      "view_grid": "Una griglia di celle vista dall’alto, ognuna con zero fino a tre granelli",
+      "view_level": "Quanti granelli ci sono in media in una cella mentre cadono",
+      "view_sizes": "Quanto spesso capitano le frane di ogni grandezza, su assi logaritmici",
+      "scene": {
+        "high": "Altezza {{height}}",
+        "in_cell": "granelli nella cella",
+        "last_slide": "ultima frana"
+      },
+      "chart": {
+        "axis_slope": "pendenza",
+        "axis_height": "altezza del mucchio",
+        "dry": "asciutta",
+        "caption_slope": "La pendenza massima a cui il mucchio regge, secondo la sua altezza. Linea continua: la vostra sabbia; tratteggiata: la stessa sabbia asciutta. 90° vuol dire che sta in piedi come un muro.",
+        "axis_level": "granelli per cella",
+        "axis_grains": "granelli caduti",
+        "endless": "griglia senza fine",
+        "caption_level": "Quanto è piena la griglia, granello dopo granello. Ombreggiato: da qui in poi si contano le frane.",
+        "axis_share": "quota delle frane",
+        "axis_size": "grandezza: quante volte una cella si ribalta",
+        "not_yet": "Ancora nessuna frana contata.",
+        "caption_sizes": "Quanto spesso capitano le frane di ogni grandezza, con entrambi gli assi logaritmici. Si conta da quando la griglia è piena. La retta compare dopo 1000 frane; segue i punti fino a un quarto delle celle."
+      },
+      "trick": {
+        "pull": "trazione verso valle",
+        "grip": "attrito massimo",
+        "caption": "Due blocchi di sabbia su un fianco di 34°, il grande quattro volte più pesante. Su ognuno la trazione e l’attrito massimo sono lunghi uguali: entrambi reggono appena."
+      },
+      "play": {
+        "title": "Versare finché scivola",
+        "hint_heap": "Lasciate scendere la sabbia, o regolate voi l’altezza. Poi bagnatela.",
+        "hint_grid": "Riempite la griglia e aggiungete poi singoli granelli.",
+        "view": "Che cosa vedete",
+        "view_heap": "Mucchio",
+        "view_grid": "Griglia",
+        "wet_it": "Bagnare",
+        "dry_it": "Asciugare",
+        "one": "+1 granello",
+        "thousand": "+1000 granelli",
+        "fill": "Riempire",
+        "height": "Altezza del mucchio",
+        "grip": "Presa dell’acqua",
+        "grip_hint": "Con quanta forza l’acqua tiene insieme i granelli, non importa quanto prema la sabbia sopra. 0 è asciutto; il segno: 600 Pa, misurati in una sabbia bagnata.",
+        "repose": "Angolo di riposo, asciutto",
+        "repose_hint": "Quanto sta ripido il materiale asciutto. Il segno: 34°, sabbia asciutta. Il grano sta a 27°, la pietra frantumata a 45°.",
+        "caption_heap": "Il mucchio in sezione. Tratteggiata: la stessa sabbia a metà e a un quarto dell’altezza, da 2 cm in su. La scala cambia con l’altezza; la barra in basso a destra dice come. Si versa sempre più in fretta.",
+        "caption_grid": "La griglia dall’alto: più il colore è intenso, più granelli ci sono. In un altro colore, le celle che si sono ribaltate con l’ultimo granello.",
+        "slope": "Pendenza",
+        "friction": "Coefficiente d’attrito µ",
+        "width": "Larghezza al piede",
+        "width_note": "per un muro, a piacere",
+        "sand": "Quantità di sabbia",
+        "upright": "Sta come un muro fino a",
+        "side": "Celle",
+        "since_full": "Contato da quando la griglia è piena",
+        "level": "Granelli per cella",
+        "level_note": "griglia senza fine: {{endless}}",
+        "mean": "Ribaltamenti per granello",
+        "mean_note": "calcolato: {{mean}}",
+        "largest": "Frana più grande",
+        "none": "Granelli senza frana",
+        "tau": "Discesa della retta τ",
+        "tau_note": "griglia senza fine: {{endless}}",
+        "status": {
+          "growing_dry": "Il mucchio cresce. Il suo fianco resta a {{slope}}°.",
+          "growing_wet": "Il mucchio cresce, e intanto il suo fianco si appiattisce.",
+          "growing_wall": "L’acqua tiene ancora la sabbia come un muro.",
+          "dry": "Asciutto: alto {{height}}, largo {{width}}, ripido {{slope}}°. Anche alto il doppio non sarebbe più ripido.",
+          "wet": "Bagnato: alto {{height}} e ripido {{slope}}°; asciutto sarebbero {{dry}}°. Più è alto, più è piatto.",
+          "hardly": "Bagnato, ma a {{height}} di altezza ormai serve a poco: {{slope}}°, come da asciutto.",
+          "wall": "Bagnata: fino a {{upright}} di altezza questa sabbia nel modello sta in piedi come un muro. La vostra è alta {{height}}.",
+          "raining": "I granelli cadono, ognuno su una cella a caso.",
+          "empty": "La griglia è vuota. Lasciate cadere dei granelli.",
+          "still": "L’ultimo granello non ha provocato nulla.",
+          "slide": "L’ultima frana: ribaltamenti {{size}}, celle coinvolte {{cells}}, giri {{sweeps}}, oltre il bordo {{lost}}.",
+          "example": "L’esempio di Dhar: 4 per 4 celle, un granello nella seconda riga, terza colonna.",
+          "fallen": "Granelli caduti: {{grains}}, in media {{level}} per cella.",
+          "full": "Piena: in media cade oltre il bordo tanto quanto si aggiunge."
+        }
+      },
+      "model": {
+        "intro": "Su un fianco il peso della sabbia fa due cose: la tira in giù e la preme contro ciò che sta sotto. Solo perché è premuta l’attrito la trattiene. Entrambe crescono allo stesso modo con il peso. Perciò non conta quanta sabbia c’è, ma solo quanto è ripida.",
+        "friction": "A sinistra la trazione verso valle, a destra l’attrito massimo. La massa m sta da entrambe le parti e si elide. Lo strato regge fino all’angolo φ, l’angolo di riposo; la sua tangente è il coefficiente d’attrito µ.",
+        "friction_numbers": "Una tabella dà 34° per la sabbia asciutta, cioè µ = 0,67. Il grano sta più piatto, a 27°, la pietra frantumata più ripida, a 45°. Dipende dai granelli, non da quanti sono.",
+        "cone": "La larghezza e la sabbia di un mucchio che tutt’intorno è ripido quanto può esserlo nel modello: un cono.",
+        "cone_numbers": "Mezzo metro di sabbia asciutta è largo al piede 1,48 m, un metro 2,97 m. La pendenza è la stessa, ma ci vuole otto volte più sabbia.",
+        "wet_intro": "Un po’ d’acqua tra i granelli li tiene insieme come con piccoli ponti. Questa presa non cresce con il peso. In un mucchio piccolo conta molto, in uno grande poco.",
+        "wet": "La pendenza massima della sabbia bagnata secondo Halsey e Levine (1998). All’attrito si aggiunge κ, la presa dell’acqua c rispetto alla pressione del mucchio. La profondità a cui la sabbia cede l’ha scelta questa pagina: h·cos θ, dal centro del piede perpendicolarmente al fianco.",
+        "wall": "Sotto questa altezza l’equazione non ha soluzione, e nel modello la sabbia sta in piedi come un muro. La stessa altezza segue dalla pressione al piede di una colonna libera.",
+        "wet_numbers": "In un esperimento la presa nella sabbia bagnata arrivò a circa 600 Pa. Con questo valore e 34° la sabbia qui sta come un muro fino a 14 cm. A 20 cm di altezza sono ancora 48°, a mezzo metro 39°, a un metro 36°, a dieci metri 34,2°, quasi come da asciutta. Per i castelli di sabbia si pressa la sabbia; questo modello non lo calcola.",
+        "grid_intro": "E perché a volte scivola poco e a volte molto? Nel 1987 Per Bak, Chao Tang e Kurt Wiesenfeld ne proposero un modello che si limita a contare. I granelli cadono uno alla volta su celle a caso di una griglia.",
+        "rule": "L’unica regola: se una cella i ha quattro granelli, si ribalta e ne dà uno a ciascuna delle sue quattro vicine j. Ciò può far ribaltare anche queste, e così via finché tutto è fermo. Al bordo i granelli cadono fuori. L’ordine non conta: alla fine tutto è disposto allo stesso modo.",
+        "grid_numbers": "Una griglia di 30 per 30 celle si riempie finché in una cella ci sono in media 2,08 granelli. Alla lunga non si riempie di più, come il mucchio non diventa più ripido. Da allora più della metà dei granelli non provoca nulla, ma in media ci sono 35,9 ribaltamenti per granello, e qualche frana supera i 1800. Non c’è una grandezza tipica: le frane da 1, da 2 a 3, da 4 a 7 e così via fino a 127 ribaltamenti sono all’incirca ugualmente frequenti.",
+        "real": "La sabbia vera non si attiene a questo. Deepak Dhar riferisce di esperimenti accurati in cui questa distribuzione non è comparsa. Lì un mucchio comincia a scivolare solo quando è un paio di gradi più ripido di come poi si ferma; allora parte una grande frana, e quasi a intervalli regolari. Nei mucchi di riso a chicco lungo, invece, ci furono frane di ogni grandezza, senza una tipica. E le celle non sono le altezze di un mucchio vero.",
+        "others": "Nella neve si aggiunge uno strato debole, che si rompe:"
+      },
+      "computed": {
+        "system": "Qui non gira nessuna equazione differenziale. La pendenza del mucchio bagnato è la soluzione minore di un’equazione di secondo grado per tan θ. La griglia la calcola il vostro browser in numeri interi. Le celle le estrae un generatore casuale con un seme fisso, perciò dopo ogni ripartenza cade la stessa sequenza.",
+        "mean": "Quanti ribaltamenti ci sono in media per granello si sa senza provare (Dhar): nella griglia piena ogni cella dà in media tanti granelli quanti ne riceve. Da questo sistema di equazioni seguono 5,0, 35,9 e 135 per lati di 10, 30 e 60 celle.",
+        "fit": "La retta nell’immagine delle frane. Su assi logaritmici una legge di potenza è una retta, e τ dice quanto in fretta scende.",
+        "fit_numbers": "Su 30 per 30 celle risulta circa 1 dopo 20 000 granelli contati. Nel 1997 Lübeck e Usadel estrapolarono da griglie più grandi a una senza fine e ottennero 1,293. Una griglia piccola come questa dà solo un numero approssimativo.",
+        "sources": "Il lavoro di Bak, Tang e Wiesenfeld e gli esperimenti con sabbia e riso non sono stati letti qui per intero: il modello e il resoconto degli esperimenti vengono dalle lezioni di Dhar del 1999. La presa dell’acqua la misurarono Richefeu, El Youssoufi e Radjaï (2006).",
+        "left_out": "Tralasciati: la forma e la grandezza dei granelli; la differenza tra l’angolo a cui un mucchio comincia a scivolare e quello a cui si ferma; la pressatura; l’acqua che scola o evapora, e l’acqua in eccesso. La densità, 1600 kg/m³, è un’ipotesi tonda di questa pagina."
+      },
+      "sweet": {
+        "trick": "Trazione e attrito crescono entrambi con il peso. Una sabbia quattro volte più pesante è tirata in giù con forza quadrupla e trattenuta con forza quadrupla. Se scivola lo decide solo l’angolo, e il più grande che ancora regge è lo stesso per qualsiasi quantità della stessa sabbia asciutta. Ciò che lo supera scivola: il mucchio si allarga invece di farsi più ripido.",
+        "grid": "La griglia fa qualcosa di simile. Nessuno regola quanto è piena; ciò che è di troppo trova, cella dopo cella, la via oltre il bordo. Così resta sempre al limite, e un solo granello può non muovere nulla oppure moltissimo."
+      },
+      "symbols": {
+        "m": "massa dello strato",
+        "g": "accelerazione di gravità",
+        "theta": "pendenza del fianco",
+        "mu": "coefficiente d’attrito",
+        "phi": "angolo di riposo della sabbia asciutta",
+        "w": "larghezza al piede",
+        "h": "altezza del mucchio",
+        "V": "quantità di sabbia",
+        "kappa": "presa dell’acqua rispetto alla pressione del mucchio",
+        "c": "presa dell’acqua (coesione)",
+        "rho": "densità della sabbia, 1600",
+        "hw": "altezza fino a cui sta come un muro",
+        "zi": "granelli nella cella che si ribalta",
+        "zj": "granelli in ciascuna delle sue quattro vicine",
+        "smean": "ribaltamenti per granello, in media",
+        "N": "celle su un lato",
+        "Delta": "matrice della regola: 4 per la cella stessa, −1 per ogni vicina",
+        "ij": "due celle: dove cade il granello, quale si ribalta",
+        "s": "grandezza di una frana: quante volte si ribaltano celle",
+        "p": "quota delle frane che hanno la grandezza s",
+        "a": "quota alla grandezza 1",
+        "tau": "quanto in fretta scende la retta"
+      }
+    },
+    "checks": {
+      "cases": {
+        "sandpile": {
+          "funnel": {
+            "title": "Un metro di sabbia è largo 2,97 m",
+            "setting": "Sabbia asciutta, 34°, alta 1 m.",
+            "reads": "Wikipedia, angolo di riposo: se si divide l’altezza del cono per metà della larghezza della base, l’arcotangente del risultato è l’angolo. Per la sabbia asciutta la tabella dà lì 34°.",
+            "why": "Verifica la larghezza del cono. A mano: 2 m diviso tan 34°, cioè 2 diviso 0,6745, fa 2,965 m. Esatto a meno degli arrotondamenti."
+          },
+          "wet": {
+            "title": "Bagnato, mezzo metro: 37,6°",
+            "setting": "Sabbia bagnata, 33° e 600 Pa, alta 0,5 m.",
+            "reads": "Halsey e Levine, 1998: in un mucchio di profondità D la sabbia umida cede al più tardi a quella profondità; l’angolo critico diminuisce con D. Richefeu e altri, 2006: nella loro sabbia bagnata erano 33° e al massimo circa 600 Pa.",
+            "why": "Verifica la soluzione dell’equazione di secondo grado: qui l’equazione della fonte è risolta dimezzando più e più volte. Uguale a meno degli arrotondamenti.",
+            "step": "La fonte lascia aperta la profondità D. Questa pagina prende h·cos θ, la via dal centro del piede perpendicolarmente al fianco."
+          },
+          "upright": {
+            "title": "Fino a 14,1 cm sta come un muro",
+            "setting": "Sabbia bagnata, 33° e 600 Pa, alta 0,14 m.",
+            "reads": "Wikipedia, criterio di Mohr e Coulomb: la sabbia cede quando metà della differenza delle tensioni principali è uguale a metà della loro somma per sen φ più c·cos φ. Richefeu e altri, 2006: 33° e al massimo circa 600 Pa.",
+            "why": "Verifica l’altezza sotto cui l’equazione della pagina non ha soluzione con la pressione al piede di una colonna libera: entrambe 14,1 cm. Esatto a meno degli arrotondamenti.",
+            "step": "Su una colonna libera nulla preme di lato, perciò la tensione principale minore è zero; la maggiore è, al piede, il peso soprastante, ρ·g·h."
+          },
+          "example": {
+            "title": "Un granello, quattro ribaltamenti",
+            "setting": "La griglia di Dhar di 4 per 4 celle e il suo granello nella seconda riga, terza colonna.",
+            "reads": "Dhar, 1999: il granello rende instabile la cella, questa si ribalta, e così via finché tutte le celle sono stabili. Sono quattro ribaltamenti.",
+            "why": "Verifica la regola della griglia mossa per mossa. Dhar conta i granelli in una cella da 1 a 4, la pagina da 0 a 3. Esatto."
+          },
+          "level": {
+            "title": "Piena vuol dire 2,08 granelli per cella",
+            "setting": "30 per 30 celle, 12 700 granelli.",
+            "reads": "Levine e Peres, 2011: su una griglia quadrata senza fine ci sono in media 17/8 granelli in una cella.",
+            "why": "Verifica quanto resta piena la griglia. 17/8 sono 2,125; la pagina conta 2,08, il 2 % in meno, perché al bordo si perdono granelli. È ammesso il 3 %."
+          },
+          "mean": {
+            "title": "35,9 ribaltamenti per granello",
+            "setting": "30 per 30 celle; il valore sta come «calcolato» sotto «Ribaltamenti per granello».",
+            "reads": "Dhar, 1999: poiché il numero medio di granelli in ogni cella resta uguale, ciò che arriva dalle vicine e ciò che la cella dà devono bilanciarsi.",
+            "why": "Verifica la somma della pagina con questo equilibrio, risolto per tutte le 900 celle: 35,94. Esatto a meno degli arrotondamenti."
+          }
+        }
+      },
+      "symbols": {
+        "sandpile_w": "larghezza al piede",
+        "sandpile_h": "altezza del mucchio",
+        "sandpile_phi": "angolo di riposo della sabbia asciutta",
+        "sandpile_theta": "pendenza massima del mucchio bagnato",
+        "sandpile_mu": "coefficiente d’attrito, tan φ",
+        "sandpile_c": "presa dell’acqua (coesione)",
+        "sandpile_rho": "densità della sabbia",
+        "sandpile_g": "accelerazione di gravità",
+        "sandpile_sigma": "pressione al piede della colonna",
+        "sandpile_hw": "altezza del muro",
+        "sandpile_s": "ribaltamenti",
+        "sandpile_level": "granelli per cella, in media",
+        "sandpile_gi": "numero medio di ribaltamenti nella cella i per granello",
+        "sandpile_smean": "ribaltamenti per granello, in media",
+        "sandpile_N": "celle su un lato"
+      }
+    }
+  }
+}

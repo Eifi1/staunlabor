@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "sorting": {
+      "at": {
+        "deck": "Veinte cartas numeradas del 1 al 20 están barajadas en fila. Cuatro métodos ordenan la misma baraja uno al lado del otro, y cada uno solo puede hacer una cosa: comparar dos cartas y saber cuál es mayor. Se cuentan esas comparaciones.",
+        "methods": "La burbuja compara siempre dos vecinas y las intercambia si están al revés. La inserción mueve cada carta a la izquierda hasta que encaja, como las cartas en la mano. La mezcla parte la baraja en dos, ordena ambas mitades y las une. Quicksort toma la última carta como pivote y pone delante las menores.",
+        "guess": "Adivine antes de empezar: ¿qué método termina primero y cuántas comparaciones necesita el más lento?"
+      },
+      "view_race": "Cuatro paneles con las mismas cartas como barras, uno por método",
+      "view_trick": "Cuánto revela de media una comparación, frente al número de cartas",
+      "methods": {
+        "bubble": "Burbuja",
+        "insertion": "Inserción",
+        "merge": "Mezcla",
+        "quick": "Quicksort"
+      },
+      "play": {
+        "title": "Cuatro métodos, una baraja",
+        "hint": "Cada paso es una comparación, en los cuatro paneles a la vez; en color las dos cartas recién comparadas. «+1» da un solo paso.",
+        "caption": "Cada carta, una barra tan alta como su número: arriba burbuja e inserción, abajo mezcla y quicksort. El número de la derecha cuenta las comparaciones, ✓ significa terminado; en color las dos cartas comparadas al final, todo en color un panel ordenado.",
+        "order": "Baraja",
+        "orders": {
+          "shuffled": "barajada",
+          "sorted": "ordenada",
+          "reversed": "al revés"
+        },
+        "pace": "Ritmo",
+        "paces": {
+          "40": "Lento",
+          "15": "Medio",
+          "5": "Rápido"
+        },
+        "cards": "Cartas en la baraja",
+        "cards_hint": "De 2 a 100. Otro número da una baraja nueva del mismo tipo.",
+        "again": "Otra vez",
+        "new": "Barajar",
+        "step": "+1",
+        "bits": "Bits en el orden",
+        "orders_note": "{{orders}} órdenes posibles",
+        "bound": "Mínimo necesario para la peor baraja",
+        "wrong": "Pares en orden equivocado",
+        "mean": "{{method}} de media",
+        "worst": "como mucho {{most}}",
+        "status": {
+          "ready": "{{n}} cartas, {{wrong}} pares en orden equivocado. Listo.",
+          "none": "Tras {{k}} comparaciones aún no ha terminado ningún método.",
+          "some": "Terminados tras {{k}} comparaciones: {{done}}.",
+          "over": "Todos terminados. El más rápido, {{first}} con {{fewest}} comparaciones; el más lento, {{last}} con {{most}}."
+        }
+      },
+      "many": {
+        "title": "Muchas cartas",
+        "hint": "Las medias sobre todos los órdenes, para hasta mil millones de cartas, y cuánto tardan a una velocidad dada.",
+        "cards": "Cartas",
+        "cards_hint": "De 2 a mil millones; marcas en 20 y en un millón.",
+        "speed": "Comparaciones",
+        "per_second": "por s",
+        "speed_hint": "A mano, una por segundo más o menos; un ordenador, unos cien millones (ambos supuestos).",
+        "status": "{{n}} cartas a {{v}} comparaciones por segundo: la burbuja tarda {{slow}}, la mezcla {{fast}}.",
+        "note": "{{q}} comparaciones, {{b}} bit cada una",
+        "bound": "Cota inferior media",
+        "bound_note": "log₂ n! = {{q}} comparaciones"
+      },
+      "units": {
+        "us": "µs",
+        "ms": "ms",
+        "s": "s",
+        "min": "min",
+        "h": "h",
+        "d": "días",
+        "y": "años"
+      },
+      "trick": {
+        "axis_cards": "cartas",
+        "axis_bits": "bit por comparación",
+        "caption": "Cuánto revela de media una comparación, log₂ n! dividido entre el número medio de comparaciones, de 2 cartas a mil millones; a trazos, un bit entero."
+      },
+      "sweet": {
+        "trick": "Cada comparación es una pregunta de sí o no y revela como mucho un bit. Veinte cartas pueden estar en 20! = 2,43·10¹⁸ órdenes; distinguirlos exige log₂ 20! = 61,1 bits, así que de media al menos 61,1 comparaciones y 62 para la peor baraja. Es rápido quien hace preguntas de respuesta abierta.",
+        "numbers": "La mezcla compara las primeras cartas de dos mitades ordenadas, y la respuesta casi siempre está abierta: 0,96 bit por comparación con 20 cartas, 0,99 con un millón. La burbuja compara una y otra vez vecinas que ya están en orden, y cada intercambio arregla solo uno de los 95 pares equivocados que hay de media: 0,34 bit con 20 cartas, 0,000037 con un millón. La inserción revela 0,55 y también cae hacia cero; quicksort cae hacia 1/(2 ln 2) = 0,72 para muchísimas cartas."
+      },
+      "model": {
+        "intro": "Solo se cuentan las comparaciones de dos cartas; intercambiar y mover no cuesta nada aquí. Cada método está escrito como lo da en pseudocódigo la Wikipedia en inglés.",
+        "bound": "Una baraja de n cartas distintas puede estar en n! órdenes, y cada comparación tiene solo dos respuestas: tras C comparaciones se distinguen como mucho 2^C casos. Así, la peor baraja necesita al menos ⌈log₂ n!⌉ comparaciones, y las barajas de media al menos log₂ n! (Wikipedia en inglés, «Comparison sort»).",
+        "bound_numbers": "Veinte cartas: 20! = 2,43·10¹⁸ órdenes, 61,1 bits, así que 62 comparaciones para la peor baraja. Una baraja concreta puede tener suerte: la mezcla ordena la primera baraja de la página con 61.",
+        "stirling": "Para muchas cartas, la fórmula de Stirling cuenta los bits: unos n·log₂ n, menos n·log₂ e.",
+        "stirling_numbers": "Para un millón de cartas, al menos 18 488 885 comparaciones, como en la tabla de la Wikipedia en inglés. Hasta 1000 cartas la página suma los logaritmos; por encima toma la serie de Stirling.",
+        "bubble": "Burbuja: sobre una baraja al revés compara e intercambia cada par, n(n − 1)/2 veces, y ninguna instrucción se ejecuta más (Wikipedia en alemán, «Bubblesort»). Cada intercambio arregla exactamente un par al revés; de media hay n(n − 1)/4.",
+        "bubble_mean": "Cada pasada quita a cada carta una mayor de su izquierda. Así hacen falta tantas pasadas como el máximo de cartas mayores que alguna tiene a su izquierda, y una sin intercambio; frente a n(n − 1)/2, la burbuja solo se ahorra las últimas D(D − 1)/2 comparaciones. Los recuentos a la izquierda de las cartas son independientes y uniformes, y de ellos sale D (derivado).",
+        "bubble_numbers": "Veinte cartas: como mucho 190, de media 181,0 comparaciones y 95 intercambios. La primera baraja de la página necesita las 190: el 2 está al final, con 18 cartas mayores a su izquierda, y avanza solo un puesto por pasada.",
+        "insertion": "Inserción: cada par al revés cuesta un intercambio, I en total, y cada carta pregunta una vez más, salvo que llegue hasta el principio por ser la menor hasta entonces (L cartas). De media n(n − 1)/4 + n − H_n comparaciones (derivado; los intercambios medios, de la Wikipedia en alemán).",
+        "insertion_numbers": "Veinte cartas: de media 111,4 comparaciones, como mucho 190. La primera baraja: 88 pares al revés, 19 cartas que insertar, solo el 1 llega al principio, así que 88 + 19 − 1 = 106.",
+        "merge": "Mezcla: dos mitades ordenadas se unen comparando sus primeras cartas y tomando la menor; cuando una mitad se agota, el resto sigue sin pregunta. Como mucho n·l − 2^l + 1 comparaciones (Wikipedia en alemán, «Mergesort»); de media, unir a y b cartas cuesta a + b menos las cartas que sobran al final (derivado).",
+        "merge_numbers": "Veinte cartas: como mucho 69, de media 63,5. Dieciséis: de media 45,689, como en la tabla de la Wikipedia en alemán.",
+        "quick": "Quicksort: cada partición compara todas las cartas de un tramo con la última, n − 1 comparaciones, y el pivote cae en un lugar al azar. Eso da la recurrencia de la Wikipedia en inglés; resuelta, 2(n + 1)·H_n − 4n, para muchísimas cartas unos 2n·ln n = 1,39·n·log₂ n.",
+        "quick_numbers": "Veinte cartas: de media 71,1. Sobre una baraja ya ordenada, el pivote es cada vez el mayor: 19 + 18 + … + 1 = 190 comparaciones. Ordenada, la burbuja y la inserción necesitan 19 cada una, la mezcla 40."
+      },
+      "computed": {
+        "system": "Los cuatro métodos avanzan paso a paso sobre la baraja de la página: cada comparación, cada intercambio y cada carta movida. La carrera los muestra al mismo paso, una comparación por panel y paso; las medias sobre todos los órdenes son fórmulas y sumas.",
+        "time": "Cuánto tarda: el número medio de comparaciones dividido entre las comparaciones por segundo.",
+        "bits": "Cuánto revela de media una comparación: los bits del orden divididos entre el número medio de comparaciones.",
+        "solved": "Sin pasos de tiempo ni ecuación diferencial, solo pasos y sumas. Un millón de cartas a cien millones de comparaciones por segundo: burbuja 83,3 minutos, inserción 41,7, mezcla 0,187 segundos, quicksort 0,248. A mano, una comparación por segundo: veinte cartas tardan 3,0 minutos con la burbuja y 64 segundos con la mezcla; un millón, 15 844 años con la burbuja y 216 días con la mezcla.",
+        "deck": "La baraja se mezcla según Fisher y Yates, con números aleatorios de Mulberry32 y una semilla. La primera baraja de la página sale de 1945, el año en que John von Neumann inventó la ordenación por mezcla (Wikipedia en inglés, «Merge sort»); «Barajar» toma la semilla siguiente.",
+        "left_out": "Se deja fuera: ordenar sin comparar, por ejemplo poniendo las cartas en casillas según su número, que la cota no ata; lo que cuestan intercambiar, la memoria y las cachés de un ordenador; cartas iguales; otros pivotes y la partición de Hoare; los métodos mixtos que se usan hoy (Timsort, introsort)."
+      },
+      "symbols": {
+        "n": "número de cartas",
+        "C": "número de comparaciones",
+        "Cbar": "número medio de comparaciones sobre todos los órdenes",
+        "Cmax": "comparaciones para la peor baraja",
+        "e": "número de Euler",
+        "S": "número medio de intercambios",
+        "D": "pasadas que se ahorra la burbuja",
+        "d": "índice de las pasadas ahorradas",
+        "P": "probabilidad sobre todos los órdenes",
+        "I": "pares al revés",
+        "L": "cartas que llegan hasta el principio",
+        "H": "número armónico, 1 + 1/2 + … + 1/n",
+        "l": "niveles de partición, ⌈log₂ n⌉",
+        "M": "comparaciones medias de una unión",
+        "ab": "cartas de las dos mitades",
+        "i": "cartas a la izquierda del pivote",
+        "t": "duración",
+        "v": "comparaciones por segundo",
+        "b": "bit por comparación"
+      }
+    },
+    "checks": {
+      "cases": {
+        "sorting": {
+          "reversed": {
+            "title": "Veinte al revés: burbuja 190",
+            "setting": "Veinte cartas puestas al revés, con la burbuja.",
+            "reads": "Wikipedia en alemán: sobre la lista ordenada al revés, la burbuja hace n·(n − 1)/2 intercambios, y como solo intercambia pares que antes ha comparado, al menos otras tantas comparaciones; ninguna instrucción puede ejecutarse más de ½(n² − n) veces.",
+            "why": "Comprueba las comparaciones contadas por la página frente a la fórmula: 20·19/2 = 190; cada pasada intercambia todo lo que compara."
+          },
+          "sorted": {
+            "title": "Veinte ordenadas: quicksort 190",
+            "setting": "Veinte cartas ya ordenadas, con quicksort.",
+            "reads": "Wikipedia en inglés: la partición de Lomuto toma como pivote el último elemento, y sobre una lista ya en orden la partición resulta la peor posible, O(n²). Una partición de n elementos hace n − 1 comparaciones; en el caso más desequilibrado deja partes de 0 y n − 1 elementos.",
+            "why": "Comprueba el quicksort de la página sobre su peor baraja: 19 + 18 + … + 1 = 190, tantas como la burbuja sobre la baraja al revés.",
+            "step": "Ninguna fuente da el número. Sobre una baraja ordenada, la última carta de cada tramo es la mayor: la partición compara todas las demás con ella, n − 1 comparaciones, y deja un tramo de n − 1 cartas. En total (n − 1) + (n − 2) + … + 1 = n(n − 1)/2."
+          },
+          "merge_mean": {
+            "title": "Dieciséis cartas: mezcla 45,689 de media",
+            "setting": "Dieciséis cartas, la mezcla de media sobre todos los órdenes.",
+            "reads": "Wikipedia en alemán: unir dos secuencias ordenadas de igual longitud l₀ exige de media 2·l₀²/(l₀ + 1) comparaciones; su tabla da para una ordenación por mezcla completa de 16 elementos 45,689 de media y 49 como mucho.",
+            "why": "Comprueba la media de la página, sumada nivel por nivel sobre todas las uniones, frente a la fórmula de la fuente en fracciones: 2·(2·(2·1 + 8/3) + 32/5) + 128/9 = 45,68889, el 45,689 de la tabla."
+          },
+          "quick_mean": {
+            "title": "Veinte cartas: quicksort 71,105066 de media",
+            "setting": "Veinte cartas, quicksort de media sobre todos los órdenes.",
+            "reads": "Wikipedia en inglés: la partición hace n − 1 comparaciones y el pivote cae en un lugar al azar, así que C(n) = n − 1 + (2/n)·Σ C(i), i de 0 a n − 1; resuelta, C(n) ≈ 2n ln n ≈ 1,39·n·log₂ n.",
+            "why": "Comprueba la fórmula cerrada de la página, 2(n + 1)·H_n − 4n, frente a la recurrencia de la fuente, veinte pasos en fracciones: 71,105066."
+          },
+          "twenty": {
+            "title": "Veinte cartas: al menos 62",
+            "setting": "Las veinte cartas de la página.",
+            "reads": "Wikipedia en inglés: un método que siempre termina tras como mucho f(n) pasos no puede distinguir más de 2^f(n) casos, así que 2^f(n) ≥ n!, o sea f(n) ≥ log₂(n!); su tabla da ⌈log₂(n!)⌉ = 62 para 20 elementos.",
+            "why": "Comprueba la cota inferior de la página en números enteros: 20! = 2 432 902 008 176 640 000 está entre 2⁶¹ y 2⁶², así que 62."
+          },
+          "million": {
+            "title": "Un millón de cartas: al menos 18 488 885",
+            "setting": "Muchas cartas: un millón.",
+            "reads": "Wikipedia en inglés, la misma tabla: para n = 1 000 000, ⌈log₂(n!)⌉ = 18 488 885, bien aproximado por n·log₂ n − n/ln 2.",
+            "why": "Comprueba la serie de Stirling, que la página usa a partir de 1001 cartas, frente a la tabla: el mismo número entero."
+          }
+        }
+      },
+      "symbols": {
+        "sorting_n": "número de cartas",
+        "sorting_Cmax": "comparaciones para la peor baraja",
+        "sorting_C": "número de comparaciones",
+        "sorting_V": "comparaciones medias al unir dos secuencias",
+        "sorting_l0": "longitud de cada una de las dos secuencias",
+        "sorting_S": "comparaciones medias de una ordenación por mezcla completa",
+        "sorting_Cn": "comparaciones medias de quicksort para n cartas",
+        "sorting_i": "cartas a la izquierda del pivote",
+        "sorting_f": "comparaciones tras las que un método termina con seguridad"
+      }
+    }
+  }
+}

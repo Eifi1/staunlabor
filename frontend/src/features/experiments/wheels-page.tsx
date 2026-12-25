@@ -6,6 +6,7 @@ import { formatNumber } from "@/shared/lib/format";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { sameBuild, settingNumber, useCheckSetting, useTakeCheckRequest, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/wheels";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import { useRunning } from "./play";
@@ -67,6 +68,7 @@ export function WheelsPage() {
   return (
     <ExhibitFrame
       exhibit="wheels"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.wheels.at.ride")}</p>

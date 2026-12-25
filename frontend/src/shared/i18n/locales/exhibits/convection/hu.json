@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "convection": {
+      "at": {
+        "dish": "Egy lapos üvegtálban öt milliméter szilikonolaj áll egy főzőlapon, felette üvegfedő. Csillogó pikkelyek mutatják az olajban, hogyan mozog. Lassan tekerje fel a fűtést.",
+        "cells": "Sokáig semmi sem történik: a hő csendben kúszik felfelé az olajon át. Aztán a pikkelyek csíkokat rajzolnak: az olaj hengerekben forog, az egyik vonal mentén felszáll, a következő mentén lesüllyed. Fokozatosan jön ez, vagy egyszerre?"
+      },
+      "view_side": "Az olajréteg oldalról, két hengerpár szélességben, az olaj pályáival",
+      "view_top": "A tál felülről, a hengerek csíkjaival",
+      "play": {
+        "title": "A réteg fűtése",
+        "hint": "Tekerje fel a fűtést, és figyeljen. Mikor kezd forogni az olaj, és milyen gyorsan?",
+        "heating": "Fűtés",
+        "heating_hint": "Mennyivel melegebb az alja a tetejénél, logaritmikus skálán. A jel a küszöb, amelynél a réteg átbillen.",
+        "threshold": "Küszöb",
+        "meter": "Rayleigh-szám a küszöbhöz képest",
+        "meter_value": "Ra = {{ra}}, küszöb {{critical}}",
+        "out_of_reach": "Ennél az olajnál ebben a mélységben a küszöb {{onset}} K, több a lap {{most}} K-jénél: a réteg nyugton marad.",
+        "far": "A küszöb {{times}}-szorosa. A modell a hengerek törvénye a küszöb közelében; ennyivel felette a valódi hengerek imbolyognak, szétesnek és turbulensek lesznek. Ezt az oldal nem számolja.",
+        "minute": "Egy perc másodpercenként",
+        "still": "Újra nyugodt",
+        "rayleigh": "Rayleigh-szám",
+        "onset": "Küszöb",
+        "amplitude": "A amplitúdó",
+        "time": "Idő az olajban",
+        "caption": "Balra a réteg egy metszete oldalról, méretarányosan: alul a főzőlap, felül a fedő, az olaj alul meleg, felül hűvös. Amint a hengerek forognak, szaggatott vonalak mutatják az olaj pályáit, színek pedig a felszálló meleg és a lesüllyedő hűvös csóvákat, annál élesebben, minél erősebbek a hengerek. Jobbra az egész tál felülről, a hengerek csíkjaival.",
+        "verdict": "Nem fokozatosan: a küszöbig, Ra = {{critical}}, itt {{onset}} K, az olaj nyugton marad, és minden zavar elhal. Csak felette forognak hengerek, és addig nőnek, amíg √ε-nál be nem állnak."
+      },
+      "chart": {
+        "final": "Amplitúdó, beállt",
+        "ra": "Rayleigh-szám",
+        "here": "Most",
+        "caption": "Hol állnak be a hengerek a Rayleigh-szám függvényében: a küszöbig semmi, felette √ε. A pont a réteg most; amíg a hengerek nőnek, lemarad a görbe mögött."
+      },
+      "change": {
+        "title": "A tál módosítása",
+        "hint": "Más mélység, más olaj, fedővel vagy anélkül. A módosított tál nyugodtan indul.",
+        "depth": "Az olaj mélysége",
+        "depth_hint": "A Rayleigh-szám a mélység köbével nő: kétszer olyan mélyen nyolcszor annyi.",
+        "oil": "Olaj",
+        "oils": {
+          "thin": "Híg, 10 mm²/s",
+          "medium": "Közepes, 100 mm²/s",
+          "thick": "Sűrű, 1000 mm²/s"
+        },
+        "lid": "Fedő",
+        "lid_hint": "Fedő nélkül az olaj felül szabad és csúszik: már Ra = 1100,65-nél billen át 1707,76 helyett, szélesebb hengerekkel.",
+        "open": "Nyitva a felszín is húz: a melegebb olaj felületi feszültsége kisebb, és a körülötte lévő hűvösebb felszín elhúzza (Bénard–Marangoni-konvekció). Vékony nyitott rétegben ez lehet az erősebb hajtóerő; Bénard saját cellái 1900-ban ilyenek voltak. A modell ezt kihagyja.",
+        "onset": "Küszöb",
+        "pair": "Hengerpár",
+        "settle": "τ₀ időskála",
+        "prandtl": "Prandtl-szám"
+      },
+      "model": {
+        "intro": "Alul az olaj melegebb, ezért könnyebb, mint fent: fel akarna szállni. A viszkozitása visszatartja, és egy felszálló meleg folt átadja a hőjét a szomszédainak. A Rayleigh-szám a felhajtóerőt méri össze mindkettővel.",
+        "rayleigh": "A Rayleigh-szám: felhajtóerő a viszkozitás és a hővezetés ellen. Az oldal 5 mm közepes olajára fűtési kelvinenként 107,1, 10 K-nél tehát 1071.",
+        "threshold": "A nyugodt réteg kis zavara, adott szélességű hengerek, nő vagy elhal. A kettő határán éppen áll, és W(z) emelkedési sebessége egy sajátérték-feladatot old meg.",
+        "neutral": "Minden a hullámszámhoz pontosan egy Rayleigh-szám tartozik, amelynél az ilyen széles hengerek se nem nőnek, se nem halnak el: a semleges görbe. Az alj és egy fedő között legmélyebb pontja Ra_c = 1707,76-nál és a_c = 3,116-nál van; egy hengerpár 2π/a_c = 2,016 rétegvastagság széles, az oldal olajában 10,08 mm. Fedő nélkül a felszín szabad: 1100,65 a_c = 2,682-nél, egy pár 2,342 vastagság széles.",
+        "growth": "A küszöb felett a zavar nő, de nem vég nélkül: a hengerek hőt visznek felfelé, ez gyengíti a hajtóerejüket, és beállnak.",
+        "amplitude": "Az amplitúdóegyenlet, a térbeli része nélkül: a küszöb alatt, ε < 0, A elhal; felette nő és √ε-nál beáll. A a hengerek erejében számolva, a küszöb kétszeresénél, ε = 1.",
+        "time": "A τ₀ időskála a rétegen át való hővezetésből jön, d²/κ: az oldal rétegében 11,96 s, kétszer olyan mélyen négyszer olyan hosszú. A küszöbbel nő a szükséges fűtés: fedő alatt 15,94 K, nyitva 10,27 K.",
+        "left_out": "Kimarad: hol fekszenek a hengerek és hogyan hajlanak; a modell hengerei egyenesek és végtelenek, kerek tálban viszont a fal felé hajlanak. Az amplitúdóegyenlet térbeli része, ezért a hengerek mindenhol egyszerre jelennek meg. Ami jóval a küszöb felett történik, ahol a hengerek imbolyognak, szétesnek és turbulensek lesznek. Nyitott tálnál a felszín húzása (Marangoni) és a hő, amelyet a levegőnek ad le. Hogy az olaj melegedve hígabb lesz: a modell egyetlen hőmérsékleten veszi az értékeit, és a sűrűséget csak a felhajtóerőben számolja (Boussinesq). Hogy milyen gyorsan melegszik a lap."
+      },
+      "symbols": {
+        "ra": "Rayleigh-szám",
+        "g": "nehézségi gyorsulás",
+        "alpha": "az olaj hőtágulása, térfogatra",
+        "dt": "mennyivel melegebb az alja a tetejénél",
+        "d": "az olaj mélysége",
+        "nu": "kinematikai viszkozitás",
+        "kappa": "hőmérséklet-vezetési tényező, k/(ρ·c_p)",
+        "w": "a hengerek emelkedési sebessége a magasság mentén, az alakjuk",
+        "dz": "derivált a magasság szerint",
+        "z": "magasság a rétegben, rétegvastagságban",
+        "a": "a hengerek hullámszáma, 1/d-ben",
+        "k": "2π osztva egy hengerpár szélességével",
+        "amp": "a hengerek amplitúdója, ε = 1-nél mért erejükben számolva",
+        "t": "idő",
+        "tau": "az amplitúdóegyenlet időskálája",
+        "eps": "mennyivel a küszöb felett (alatta negatív)",
+        "ra_c": "Rayleigh-szám a küszöbnél",
+        "q": "(q² − a²)³ = −a²·Ra gyökei",
+        "b": "komplex szám, amellyel W a falnál nulla, és nem emelkedik",
+        "lambda": "segédmennyiség: Ra = λ³a⁴",
+        "theta": "a hengerek melege a magasság mentén, az alakjuk",
+        "mean": "átlag a réteg magasságára",
+        "pr": "Prandtl-szám: viszkozitás a hőmérséklet-vezetés ellen",
+        "frame": "idő az olajban képkockánként"
+      },
+      "computed": {
+        "system": "Az oldal az Ön böngészőjében számol, ugyanazokkal a képletekkel, mint az oldal számítómagja. Először a küszöb: a sajátérték-feladat megoldása egy koszinusz és hiperbolikus koszinuszok összege, nyitva egy szinuszé és hiperbolikus szinuszoké.",
+        "modes": "A falak W = W′ = 0-t kívánnak, és hogy a meleg ne zavarodjon. Marad egy egyenlet λ-ra, amelyet az oldal minden hullámszámra felezéssel old meg; a görbe legmélyebb pontját aranymetszéssel és két parabolával keresi. Nyitva egy kétszer olyan mély, két sor hengeres réteg felső felét veszi, ahogy Ghorai előadásjegyzetében.",
+        "time": "A hengerek küszöbbeli alakjából következik az időskálájuk. Az alj és egy fedő között ez 1/19,649 és 0,5116: azok a számok, amelyeket Cross 1980-ban talált, 19,65 és 0,5117.",
+        "step": "Az amplitúdóegyenlet, a Stuart–Landau-egyenlet általános megoldása. Az oldal képkockáról képkockára pontosan alkalmazza, akármilyen hosszú a képkocka: egyik lépés sem hibázik. Kis zavar mindig van: A sosem esik egy ezred alá, és ebből nőnek a hengerek.",
+        "drawing": "A hengerek a küszöbbeli alakjukból vannak rajzolva, annál élesebben, minél nagyobb A. Hogy milyen gyorsan futnak a vonalkák a pályák mentén, az rajzolt, nem számolt."
+      },
+      "sweet": {
+        "trick": "A trükk: a nyugodt réteg átbillen. Minden hengerszélességnek megvan a maga küszöbe, a semleges görbe; a keskeny hengerek túl sokat súrlódnak, a szélesek túl messzire viszik oldalra a hőjüket. A legmélyebb pont dönt: alatta minden zavar elhal, felette először a legmélyebb ponthoz tartozó szélesség nő, egy valamivel több mint két rétegvastagság széles hengerpár.",
+        "numbers": "Felette a mozgás nem fokozatosan jön, hanem √ε szerint: 10 %-kal a küszöb felett a hengerek már a küszöb kétszeresénél mért erejük 0,32-ével forognak, 1 %-kal felette 0,1-ével. Csak ott lassan jönnek: az oldal rétegében 10 %-kal a küszöb felett 12,9 percig tart, 1 %-kal felette 106 percig. A zavar ε/τ₀ ütemben nő, ez a sajátérték, és a küszöbnél nullához tart.",
+        "sources": "A küszöbök Chandrasekhar (1961), valamint Reid és Harris értékei, az időskála és a görbe görbülete M. C. Crossé (1980). Henri Bénard 1900-ban látott ilyen cellákat; Lord Rayleigh 1916-ban számolta ki, mikor billen át egy fűtött réteg. Az olajok szilikonolajok a Gelest táblázata szerint."
+      },
+      "trick": {
+        "lid": "Fedővel",
+        "open": "Nyitva",
+        "ra": "Rayleigh-szám",
+        "width": "Egy hengerpár szélessége, rétegvastagságban",
+        "caption": "A semleges görbe: a Rayleigh-szám, amelynél egy adott szélességű hengerek se nem nőnek, se nem halnak el, fedővel és nyitva. A pontok a legmélyebb pontjaik, a küszöbök."
+      }
+    },
+    "checks": {
+      "cases": {
+        "convection": {
+          "onset": {
+            "title": "A küszöb a fedő alatt",
+            "setting": "Az oldal rétege fedővel, a küszöbig fűtve: 15,94 K.",
+            "reads": "Reid és Harris két merev fal közötti rétegre oldotta meg a sajátérték-feladatot: a_c = 3,117 és R_c = 1707,762. A Wikipédia 1708-ra kerekít.",
+            "why": "A sajátérték-feladat megoldóját ellenőrzi, amellyel az oldal a küszöböt megtalálja: 1707,7618, 1,3·10⁻⁷-re a forrás értékétől."
+          },
+          "width": {
+            "title": "Egy hengerpár, két rétegvastagság",
+            "setting": "Az oldal rétege, 5 mm, fedővel, 20 %-kal a küszöb fölé fűtve.",
+            "reads": "A hengerek a q_c = 3,117 kritikus hullámszámmal és λ_c = 2π/q_c = 2,016 hullámhosszal jönnek létre, mindkettő a d rétegvastagságban mérve (Chandrasekhar 1961).",
+            "why": "Az oldal által rajzolt hengerek szélességét ellenőrzi: 10,081 mm egy párra 5 mm olajban, szemben a 2,016 × 5 mm = 10,08 mm-rel."
+          },
+          "open": {
+            "title": "Nyitva: alacsonyabb küszöb",
+            "setting": "Az oldal rétege fedő nélkül, a küszöbéig fűtve: 10,27 K.",
+            "reads": "Merev alj és szabad felszín, mint egy fedő nélküli fazék: Ra = 1100,65. Ez egy kétszer olyan mély, két fal közötti réteg páratlan megoldása: 17610,39/2⁴ a_c = 5,365/2 ≈ 2,682-nél.",
+            "why": "A nyitott tálat ellenőrzi: 1100,6496, ugyanazzal a számítással, mint a fedő alatt, a réteg mint felső fél."
+          },
+          "settle": {
+            "title": "A hengerek időskálája",
+            "setting": "Az oldal rétege: 5 mm 100 mm²/s-os szilikonolaj a fedő alatt.",
+            "reads": "Cross merev falakra vezette le az amplitúdóegyenletet: τ₀⁻¹ = 19,65·Pr/(Pr + 0,5117), κ/d²-ben. A Gelest táblázata szerint, 0,966 g/cm³, 3,7·10⁻⁴ cal/(cm·s·°C) és 0,36 cal/(g·°C), κ = k/(ρ·c_p) = 1,064·10⁻⁷ m²/s és Pr = 940.",
+            "why": "Azt ellenőrzi, milyen gyorsan nőnek a hengerek az oldalon: τ₀ = 11,965 s a hengerek alakjából, szemben Cross szerinti 11,964 s-mal. A hengerek alakjának vagy a τ₀-t adó feltételnek a hibája itt látszana."
+          },
+          "curve": {
+            "title": "A görbe görbülete",
+            "setting": "Az oldal rétege fedővel, 5 %-kal a küszöb felett.",
+            "reads": "Az amplitúdóegyenlet τ₀ ∂A/∂t = εA + ξ₀² ∂²A/∂x² − g|A|²A; merev falakra ξ₀² = 0,148 (Cross 1980).",
+            "why": "A semleges görbét ellenőrzi a legmélyebb pontja körül, amelyet az oldal a trükkben rajzol: 0,1480 a második deriváltjából.",
+            "step": "A k − k_c-vel szélesebb vagy keskenyebb hengerek az egyenletben A ∝ e^{i(k − k_c)x} alakban állnak: (ε − ξ₀²(k − k_c)²)/τ₀ ütemben nőnek, és ott állnak, ahol ε = ξ₀²(k − k_c)². A semleges görbe tehát Ra(k)/Ra_c − 1 = ξ₀²(k − k_c)², k 1/d-ben, és ξ₀² a második deriváltjának fele osztva Ra_c-vel."
+          },
+          "root": {
+            "title": "A hengerek √ε szerint nőnek",
+            "setting": "Az oldal rétege fedővel, 40 %-kal a küszöb felett: 22,31 K.",
+            "reads": "A d|A|/dt = σ|A| − (l/2)|A|³ Landau-egyenlet |A| = (2σ/l)^½-nél áll be; ha σ arányos a küszöbtől mért távolsággal, az amplitúdó annak gyökével nő.",
+            "why": "Az oldal lépését ellenőrzi, képkockáról képkockára egy másodperc olajidővel, 6000 s-on át, egyszer 10 %-kal, egyszer 40 %-kal a küszöb felett: a hengerek √0,4/√0,1 = 2 arányban állnak be, 10⁻¹⁴ pontossággal."
+          }
+        }
+      },
+      "symbols": {
+        "convection_W": "a hengerek emelkedési sebessége a magasság mentén, az alakjuk",
+        "convection_D": "derivált a z magasság szerint",
+        "convection_a": "a hengerek hullámszáma, 1/d-ben",
+        "convection_Ra": "Rayleigh-szám",
+        "convection_z": "magasság, rétegvastagságban, a közép 0-nál",
+        "convection_Rc": "Rayleigh-szám a küszöbnél",
+        "convection_lambda": "egy hengerpár szélessége, rétegvastagságban",
+        "convection_qc": "kritikus hullámszám, 1/d-ben",
+        "convection_d": "az olaj mélysége",
+        "convection_pair": "egy hengerpár szélessége",
+        "convection_tau0": "az amplitúdóegyenlet időskálája",
+        "convection_Pr": "Prandtl-szám",
+        "convection_kappa": "hőmérséklet-vezetési tényező",
+        "convection_k": "hővezetési tényező",
+        "convection_rho": "sűrűség",
+        "convection_cp": "fajlagos hőkapacitás",
+        "convection_nu": "kinematikai viszkozitás",
+        "convection_A": "a hengerek amplitúdója",
+        "convection_eps": "mennyivel a küszöb felett, Ra/Ra_c − 1",
+        "convection_xi": "az amplitúdóegyenlet koherenciahossza, négyzetesen, d²-ben",
+        "convection_g": "Landau-együttható",
+        "convection_kk": "a hengerek hullámszáma, 1/d-ben, a küszöbnél k_c",
+        "convection_x": "hely a hengerekre merőlegesen, d-ben",
+        "convection_sigma": "egy kis zavar növekedési üteme",
+        "convection_l": "Landau-állandó"
+      }
+    }
+  }
+}

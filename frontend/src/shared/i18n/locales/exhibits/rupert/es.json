@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "rupert": {
+      "at": {
+        "cubes": "Dos cubos del mismo tamaño. Un túnel cuadrado atraviesa uno de ellos en diagonal, y el otro se desliza por él sin que el cubo perforado se rompa en pedazos.",
+        "wager": "Se dice que el príncipe Ruperto del Rin apostó por ello; John Wallis contó la historia en 1693 y mostró que es posible. Unos cien años después, Pieter Nieuwland encontró el mayor cubo que pasa a través de un cubo: un 6 % mayor que este.",
+        "here": "Aquí usted gira el cubo, mira a lo largo del túnel y ve si la sombra de la copia cabe con margen en su sombra. Lo mismo funciona con los cinco sólidos regulares."
+      },
+      "view_passage": "El sólido de lado, con las aristas de su túnel y la copia que pasa deslizándose",
+      "view_shadow": "Las sombras del sólido y de la copia, vistas a lo largo del túnel",
+      "view_map": "La mayor copia que pasa a través de un cubo, para cada dirección del túnel",
+      "scene": {
+        "through": "pasa",
+        "blocked": "no cabe"
+      },
+      "play": {
+        "title": "Girar, mirar a través, empujar",
+        "hint": "Incline el túnel y gire la copia hasta que su sombra quepa con margen en la del sólido; luego déjela pasar deslizándose. «Mejor giro» gira la copia de modo que pase la mayor; los botones de al lado ponen los caminos famosos.",
+        "caption": "A la izquierda, el sólido de lado con las aristas de su túnel (a trazos) y la copia que pasa; a la derecha, ambas sombras a lo largo del túnel: la del sólido en gris, la de la copia en verde donde pasa y en rojo donde no, a trazos la mayor copia con este giro.",
+        "wallis": "Wallis",
+        "nieuwland": "Nieuwland",
+        "known": "Camino conocido",
+        "best_turn": "Mejor giro",
+        "solid": "Sólido",
+        "solids": {
+          "cube": "Cubo",
+          "tetrahedron": "Tetraedro",
+          "octahedron": "Octaedro",
+          "dodecahedron": "Dodecaedro",
+          "icosahedron": "Icosaedro"
+        },
+        "theta_deg": "Túnel: dirección",
+        "theta_deg_hint": "Hacia dónde apunta el túnel, alrededor del eje vertical del sólido. La marca: 45°, el plano que contiene dos diagonales espaciales del cubo.",
+        "phi_deg": "Túnel: inclinación",
+        "phi_deg_hint": "Cuánto se inclina el túnel respecto al eje vertical; a 0° mira de frente a una cara. Las marcas: la diagonal espacial de Wallis, 54,7°, y la dirección de Nieuwland, 70,5°.",
+        "copy_theta_deg": "Copia: dirección",
+        "copy_theta_deg_hint": "Desde dónde se empuja la copia por el túnel, alrededor de su eje vertical.",
+        "copy_phi_deg": "Copia: inclinación",
+        "copy_phi_deg_hint": "Cuán inclinada atraviesa la copia el túnel. El cubo entra con una cara por delante a 0°.",
+        "turn_deg": "Copia: giro",
+        "turn_deg_hint": "La copia girada alrededor del túnel. La marca es el mejor giro para estas dos direcciones.",
+        "scale": "Mayor copia, así girada",
+        "best": "Mayor copia, mejor giro",
+        "best_note": "a {{turn}}°",
+        "rim": "Margen más estrecho",
+        "omega": "Copia girada en el espacio",
+        "status": {
+          "through": "La copia pasa: alrededor queda como margen al menos un {{rim}} % de la arista. Así girada, pasaría incluso una copia {{scale}} veces mayor.",
+          "exact": "La copia cabe exactamente, pero no queda margen: el sólido se rompería en pedazos.",
+          "blocked": "La copia sobresale de la sombra hasta un {{rim}} % de la arista: así girada no pasa.",
+          "better": "Girada a {{turn}}°, pasaría.",
+          "shifted": "La copia está además desplazada de lado, como en el camino publicado."
+        }
+      },
+      "map": {
+        "theta": "Túnel: dirección θ",
+        "phi": "Túnel: inclinación φ",
+        "wallis": "Wallis",
+        "nieuwland": "Nieuwland"
+      },
+      "trick": {
+        "caption": "La mayor copia que pasa con una cara por delante a través de un cubo, para cada dirección del túnel en un octavo de todas las direcciones (las simetrías del cubo dan el resto), cada 3°: pálida en los bordes, donde el túnel es paralelo a una cara y solo cabe justo un cubo igual, más intensa en las tres direcciones de Nieuwland. Dentro, al menos {{least}} y como mucho {{most}}; el círculo «Wallis» es la diagonal espacial, la cruz su túnel."
+      },
+      "sweet": {
+        "trick": "Casi en cualquier dirección, un túnel a través de un cubo deja pasar un cubo del mismo tamaño. Solo si el túnel es paralelo a una cara, la sombra es un rectángulo no más ancho que el cubo y no queda margen. En cualquier otra dirección la sombra es un hexágono, y un cuadrado del tamaño de una cara cabe dentro (Bezdek, Guan, Hujter y Joós, 2021).",
+        "numbers": "El mayor espacio no está a lo largo de la diagonal espacial, donde buscó Wallis (1,0353), sino a 15,8° de ella: allí cabe el cubo de Nieuwland, 1,0607 veces mayor."
+      },
+      "model": {
+        "intro": "Un túnel recto a través de un sólido: mirando a lo largo del túnel se ve la sombra del sólido. La copia pasa si su sombra cabe entera dentro de esa, con margen alrededor. El túnel es entonces su sombra prolongada a través del sólido en esa dirección, y lo que queda del sólido sigue unido. Steininger y Yurkevich (2023) escriben la dirección de mirada con dos ángulos:",
+        "view": "La dirección X en la que se mira, y la proyección M que lleva un punto a donde se ve. Las dos filas de M y X son perpendiculares entre sí.",
+        "fit_intro": "La sombra del sólido es un polígono. Cada lado tiene una normal hacia fuera y una distancia al centro, y cada vértice de la copia, girado y desplazado, debe quedar dentro de todos los lados. Eso da la mayor copia para un giro α:",
+        "fit": "Para cada lado de la sombra, el espacio hasta él dividido por el vértice de la copia que más llega en su dirección: decide el lado más justo.",
+        "rupert": "Un sólido tiene la propiedad de Rupert si existen dos direcciones, un giro y un desplazamiento con los que una copia mayor que el propio sólido cabe entera en el interior de su sombra. El mayor μ así se llama número de Nieuwland ν.",
+        "wallis_intro": "Wallis perforó a lo largo de la diagonal espacial. Visto desde allí, el cubo es un hexágono regular, y el mayor cuadrado dentro de él es algo mayor que una cara:",
+        "wallis": "El lado del hexágono y el del mayor cuadrado dentro de él, ambos en aristas k del cubo.",
+        "nieuwland": "El cuadrado de Nieuwland: dos vértices a tres cuartos de arista de un vértice del cubo, dos opuestos en el otro lado. Por Pitágoras, su lado mide 3√2/4 de arista; el túnel es perpendicular a él, en la dirección (2, 2, 1)/3.",
+        "numbers": "Mirando de frente a una cara, la sombra del cubo es también un cuadrado: girada 45°, la copia solo cabe a 0,707, y vuelta a girar cabe justo, pero sin margen. A lo largo de la diagonal espacial, inclinada 54,7°, los lados del hexágono miden 0,816 aristas y el cuadrado de Wallis 1,0353 aristas, un 3,5 % más; un cubo del mismo tamaño conserva un margen del 2,4 % de la arista alrededor. El túnel de Nieuwland, inclinado 70,5°, deja pasar un cubo 1,0607 veces mayor, un 6 % más; uno del mismo tamaño conserva un margen del 3,8 %. La copia está girada en el espacio 45°, 69,7° y 82,1°.",
+        "solids": "Los cinco sólidos regulares tienen la propiedad (Jerrard, Wetzel y Yuan, 2017). Los caminos que publicaron Steininger y Yurkevich dejan pasar copias de 1,0145 (tetraedro), 1,0606 (octaedro), 1,0108 (dodecaedro e icosaedro) y 1,0607 (cubo); el tetraedro no tiene simetría central y su copia debe además desplazarse de lado. En 2025 ambos encontraron un sólido convexo por el que no pasa ninguna copia, el «noperthedron»."
+      },
+      "computed": {
+        "system": "Solo se mueve la copia; lo que se calcula es geometría. Se proyectan los vértices de ambos sólidos, y la sombra es su envolvente convexa (método de Andrew), con los vértices colocados en una rejilla de 2⁻⁴⁰ para que un redondeo en un seno no simule un vértice. Cada par formado por un lado de la sombra y un vértice de la copia limita su tamaño a h/(A cos α + B sin α); el mejor giro está donde se cruzan dos de estos límites:",
+        "turn": "Donde dos límites son iguales queda una ecuación P cos α + Q sin α = 0, resuelta con el arcotangente. Se prueba cada cruce, y gana la mayor copia.",
+        "cost": "Es exacto y acotado: para el cubo, 24 límites y como mucho 552 cruces; para el dodecaedro, con sombras de hasta doce vértices, como mucho 144 límites y 20 592 cruces. Los límites iguales cuentan una sola vez, y un cruce solo se comprueba donde su propio límite permite más que lo mejor hasta entonces: pocos milisegundos en el navegador.",
+        "space": "La copia es el mismo sólido girado en el espacio: G lleva el sólido a la posición de la copia. Un giro en el espacio tiene el valor propio 1, cuyo vector propio es el eje; los otros dos valores propios son e^(±iω), por eso su traza es 1 + 2 cos ω.",
+        "left_out": "Se omite: túneles que no son rectos y copias que giran por el camino; la resistencia de un bloque real (con el tamaño de Nieuwland no queda nada en los vértices, «matemáticamente posible, pero prácticamente imposible»); la búsqueda del mejor camino en todas las direcciones: la página mide los caminos publicados, no los busca."
+      },
+      "symbols": {
+        "X": "la dirección a lo largo del túnel, un vector unitario",
+        "M": "la proyección: dónde aparece un punto del sólido",
+        "angles": "dirección e inclinación del túnel",
+        "mu": "el tamaño de la copia, en tamaños del sólido",
+        "alpha": "el giro de la copia alrededor del túnel",
+        "nh": "un lado de la sombra: su normal hacia fuera y su distancia al centro",
+        "w": "los vértices de la sombra de la copia",
+        "t": "el desplazamiento de la copia transversal al túnel",
+        "nu": "el número de Nieuwland: la mayor copia que llega a pasar",
+        "P": "el sólido, el conjunto de sus vértices",
+        "copy_angles": "dirección e inclinación desde las que se ve la copia",
+        "interior": "el interior, sin el borde",
+        "a": "el lado del hexágono",
+        "sW": "el lado del cuadrado de Wallis",
+        "k": "la arista del cubo",
+        "sN": "el lado del cuadrado de Nieuwland",
+        "XN": "la dirección del túnel de Nieuwland",
+        "AB": "n·w y n_y·w_x − n_x·w_y: cómo se desplaza de lado un vértice de la copia al girar",
+        "PQ": "los coeficientes de la ecuación del cruce",
+        "hab": "las distancias de los dos lados al centro",
+        "G": "el giro en el espacio del sólido a la copia",
+        "E": "las dos filas de M y X como matriz",
+        "Rt": "el giro α alrededor del túnel, en el espacio",
+        "v": "el eje de giro",
+        "omega": "el ángulo de giro de la copia en el espacio"
+      }
+    },
+    "checks": {
+      "cases": {
+        "rupert": {
+          "hexagon": {
+            "title": "A lo largo de la diagonal: un hexágono de lado 0,81650",
+            "setting": "El cubo, mirado a lo largo de su diagonal espacial (1, 1, 1)/√3: dirección 45°, inclinación 54,7°; la copia con una cara por delante.",
+            "reads": "La proyección del cubo unidad en la dirección de una diagonal principal es un hexágono regular de lado √(2/3), y el cuadrado unidad cabe dentro.",
+            "why": "Comprueba la proyección y la envolvente de la sombra con un número que se tiene a mano. A mano: √(2/3) = 0,81650 aristas."
+          },
+          "wallis": {
+            "title": "El cuadrado de Wallis: √6 − √2 = 1,03528",
+            "setting": "Como en el primer caso; la copia con su mejor giro.",
+            "reads": "Wallis perforó paralelo a una diagonal espacial; el mejor túnel en esa dirección es el mayor cuadrado dentro del hexágono. Su lado mide como mucho √6 − √2 ≈ 1,0353.",
+            "why": "Comprueba la búsqueda del mejor giro: debe encontrar el mayor cuadrado en el hexágono. A mano: √6 − √2 = 2,44949 − 1,41421 = 1,03528."
+          },
+          "nieuwland": {
+            "title": "El cuadrado de Nieuwland: 3√2/4 = 1,06066",
+            "setting": "El cubo, el túnel en la dirección (2, 2, 1)/3: dirección 45°, inclinación 70,5°; la copia con una cara por delante, con su mejor giro.",
+            "reads": "Dos puntos en dos aristas, cada uno a 3/4 del vértice común, y otros dos simétricos en la cara opuesta forman un cuadrado de lado 3√2/4 ≈ 1,0606601; perforado en perpendicular, el túnel deja pasar un cubo de hasta esa arista.",
+            "why": "Comprueba que la página encuentra la mayor copia de Nieuwland. A mano: √((3/4)² + (3/4)²) = 1,06066; el túnel es perpendicular al cuadrado, cuyos lados dan en el producto vectorial (2, 2, −1), reflejado en el cubo (2, 2, 1)."
+          },
+          "tetrahedron": {
+            "title": "El tetraedro: 1,0144731, como en la tabla",
+            "setting": "El tetraedro en el camino publicado: ambas direcciones, el giro y el desplazamiento (0,1788244; −0,0976062) de la tabla.",
+            "reads": "El número de Nieuwland es el mayor μ con el que la proyección desplazada y girada de la copia ampliada μ veces queda dentro de la proyección del sólido. Para el tetraedro la tabla da x, y, α, θ₁, φ₁, θ₂, φ₂ y μ = 1,014473.",
+            "why": "Comprueba proyección, envolvente, giro y desplazamiento con un cálculo ajeno. A mano: los vértices proyectados según la definición, la sombra envuelta como un regalo, μ dividido a la mitad hasta que cada vértice queda justo dentro: 1,0144731; la tabla da 1,014473, truncado."
+          },
+          "octahedron": {
+            "title": "El octaedro: 1,0606409",
+            "setting": "El octaedro en el camino publicado, sin desplazamiento.",
+            "reads": "Como en el tetraedro; para el octaedro la tabla da μ = 1,060640. Jerrard, Wetzel y Yuan tenían 1,060660.",
+            "why": "Comprueba lo mismo en un sólido con simetría central. A mano: 1,0606409; la tabla da 1,060640."
+          },
+          "dodecahedron": {
+            "title": "El dodecaedro: 1,0108181",
+            "setting": "El dodecaedro en el camino publicado, sin desplazamiento.",
+            "reads": "Como en el tetraedro; para el dodecaedro la tabla da μ = 1,010818. La cota anterior de Jerrard, Wetzel y Yuan era 1,005882.",
+            "why": "Comprueba las mayores sombras de los cinco sólidos, con diez y doce vértices. A mano: 1,0108181; la tabla da 1,010818."
+          }
+        }
+      },
+      "symbols": {
+        "rup_hex_side": "el lado del hexágono",
+        "rup_edge": "la arista del cubo",
+        "rup_sW": "el lado del cuadrado de Wallis",
+        "rup_sN": "el lado del cuadrado de Nieuwland",
+        "rup_mu": "el número de Nieuwland del camino",
+        "rup_P": "el sólido, sus vértices según la tabla",
+        "rup_shift": "el desplazamiento de la copia",
+        "rup_alpha": "el giro de la copia",
+        "rup_copy": "dirección e inclinación de la copia",
+        "rup_tunnel": "dirección e inclinación del túnel",
+        "rup_interior": "el interior, sin el borde"
+      }
+    }
+  }
+}

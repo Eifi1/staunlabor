@@ -1,0 +1,199 @@
+{
+  "experiments": {
+    "mri": {
+      "at": {
+        "water": "Every hydrogen atom has a nucleus, the proton, and it is a tiny magnet. In the field of a big magnet its direction goes round like the axis of a spinning top: 63.9 million times a second at 1.5 tesla. Water is full of them, the water in the body too.",
+        "echo": "A radio pulse in the right rhythm tips them all at once. Now they send a signal themselves, but only briefly: the field is not equally strong everywhere, some turn faster than others, and soon their signals cancel. A second pulse calls them back, as an echo.",
+        "you": "Here you call the echo yourself. Below, the echo turns into one row through a head, as a magnetic resonance scanner measures it. The head is made up; the principle is what counts."
+      },
+      "view_scene": "On the left the arrows running apart and together again, on the right their common signal over time",
+      "view_picture": "The row through the head in shades of grey, below it its brightness as a curve over place and pitch",
+      "view_ahead": "Five arrows: how many turns they are ahead of the mean one, before and after the second pulse",
+      "tissues": {
+        "white": "white",
+        "grey": "grey",
+        "fluid": "fluid"
+      },
+      "scene": {
+        "arrows": "Arrows from above",
+        "signal": "Signal of all together",
+        "ms": "ms"
+      },
+      "picture": {
+        "caption": "One row through a made-up head, from ear to ear, computed from 101 readings of the echo: fluid outside, then grey and white brain matter, in the middle a chamber full of fluid. The brightest is drawn white. Under the place in mm stands by how many kilohertz the pitch there is higher or lower."
+      },
+      "ahead": {
+        "pulse": "2nd pulse",
+        "echo": "Echo",
+        "caption": "Turns ahead of the mean arrow, for five arrows at an unevenness of 1 ppm. The second pulse turns a lead into a lag; it does not change the pace."
+      },
+      "play": {
+        "title": "Call the echo",
+        "hint": "Let the arrows run apart until the signal is gone, then give the second pulse. Afterwards compare the early picture with the late one.",
+        "call": "Call the echo",
+        "tissue": "Arrows from",
+        "early": "Early picture",
+        "late": "Late picture",
+        "caption": "On the left the arrows in slow motion, seen from a place that turns along with the mean one: the faster ones in one colour, the slower ones in the other. On the right the signal they give together: 1 and 2 are the pulses, the triangle marks the moment of the echo. Dashed: the tissue leaves no more than this.",
+        "time": "Time after the first pulse",
+        "time_hint": "Push time forward and back by hand. The marks stand at the second pulse and at the echo.",
+        "tau": "Second pulse after",
+        "tau_hint": "The echo comes after twice that time. The later it comes, the more the tissue has already swallowed.",
+        "flip": "Second pulse turns by",
+        "flip_hint": "At 180° the whole fan turns over. At 90°, as with Erwin Hahn in 1950, only half comes back, at 0° nothing.",
+        "uneven": "Unevenness of the field",
+        "uneven_hint": "By how many millionths (ppm) the field at its strongest place is stronger than at its weakest. At 0 all arrows stay together.",
+        "repeat": "Repeated every",
+        "repeat_hint": "Only for the picture: for it the measurement is repeated many times. If you do not wait long, only tissue that recovers fast is rested again.",
+        "never": "In an even field never",
+        "tiles": {
+          "echo": "Echo alone",
+          "alone": "There without a second pulse",
+          "fanned": "Fanned all round after",
+          "white": "Picture: white matter",
+          "grey": "Picture: grey matter",
+          "fluid": "Picture: brain fluid"
+        },
+        "brightest": {
+          "none": "Without a second pulse no echo, and without an echo no picture here.",
+          "alike": "In the picture the two brightest tissues are almost alike: they can hardly be told apart.",
+          "white": "Brightest in the picture: the white matter.",
+          "grey": "Brightest in the picture: the grey matter.",
+          "fluid": "Brightest in the picture: the fluid."
+        },
+        "status": {
+          "start": "The first pulse has tipped all the arrows. They lie on each other: full signal.",
+          "even": "After {{ms}} ms: in a perfectly even field the arrows stay together. Signal: {{signal}}%.",
+          "fan": "After {{ms}} ms: the arrows are running apart. Signal: {{signal}}%.",
+          "none": "After {{ms}} ms: without a second pulse the arrows go on running apart, there is no echo. Signal: {{signal}}%.",
+          "gather": "After {{ms}} ms: the second pulse has turned the fan. The echo comes at {{echo_ms}} ms. Signal: {{signal}}%.",
+          "done": "Echo at {{echo_ms}} ms: {{echo}}% of the full signal. Without a second pulse it would be {{alone}}% there.",
+          "done_part": "At {{echo_ms}} ms: signal {{there}}%. Below 180° the second pulse turns the arrows over only in part; the echo alone would be {{echo}}%. Without a second pulse it would be {{alone}}% there."
+        }
+      },
+      "model": {
+        "intro": "A single nucleus is described only by quantum mechanics. For the sum of very many nuclei the picture of the spinning top is enough: each arrow here already stands for a whole group that feels the same field. What a single atom answers to the question \"up or down?\" is shown in",
+        "pitch": "This is how often a proton turns in a second: 42.58 million times per tesla. At 1.5 T that is 63.9 MHz, and only a radio pulse of just this frequency keeps the beat.",
+        "excess": "Only slightly more protons stand along the field than against it: the body's warmth jumbles them almost evenly.",
+        "excess_numbers": "At 1.5 T and 37 °C the surplus is 4.9 in a million protons, at 3 T 9.9. Only the surplus gives a signal; all the others cancel. That it is enough all the same is a matter of numbers: in a cubic millimetre of water it still comes to 330 million million.",
+        "pulse": "A weak field that turns along with the protons tips them by a quarter turn. It pushes the same way at every turn, as one pushes a swing in time.",
+        "pulse_numbers": "If the pulse lasts a millisecond, 5.9 µT are enough, some 255,000 times less than the magnet's field. In that time a proton turns some 64,000 times.",
+        "fan": "The signal after the first pulse. The fraction comes from the uneven field: the arrows fan out. The part behind it comes from the tissue itself. The field is taken so that all strengths between the smallest and the largest are equally frequent (derived).",
+        "fan_numbers": "If the field is uneven by a millionth from end to end, the fastest arrows make 64 turns a second more than the slowest. After 15.7 ms they point all round, and the signal is nil.",
+        "echo": "The echo's height at the time 2τ. At 180° all that the uneven field had spoiled is back; the tissue's own fading stays.",
+        "echo_numbers": "In grey matter an echo of 37% comes back after 100 ms, in a field uneven by a millionth. Without a second pulse it would be 2% there.",
+        "history": "Erwin Hahn described the echo in 1950. He gave two like pulses and got a signal when none was being sent. With 90° twice the echo is half as high as the full signal, and it is highest with 120° twice. In 1954 Herman Carr and Edward Purcell took one pulse of 90° and one of 180°, as here.",
+        "place": "This is how place becomes a pitch: during the echo another coil makes the field a little stronger on one side of the head than on the other. A little further over, everything turns a little faster.",
+        "place_numbers": "At 10 mT/m every millimetre lies 426 Hz higher than the one before, and the whole row of 200 mm spans 85 kHz. So the echo is a chord of all places at once. Taken apart into its pitches, it tells for each how much signal comes from there.",
+        "bright": "How bright a tissue becomes in the picture. The bracket says how far it has recovered since the last time, the part behind it how much it has lost up to the echo. The water content is taken as the same everywhere here.",
+        "bright_numbers": "Read early and repeated soon (16 ms, every 500 ms), white matter gives 40%, grey 36% and the fluid 11%. Read late and repeated late (100 ms, every 4000 ms), it is 33, 36 and 57%: light and dark have changed places. This is how the machine tells tissues apart by their water alone.",
+        "real": "A real scanner does more: it picks out a slice, measures the other directions too and struggles with noise and movement. The US institute NIBIB states that it does not emit the ionizing radiation of X-ray and CT, but that its magnet exerts very powerful forces on objects of iron and some steels."
+      },
+      "symbols": {
+        "f": "frequency at which the protons turn",
+        "gamma": "turns per second and tesla, a property of the proton",
+        "B": "the magnet's field",
+        "Nup": "protons along the field",
+        "Ndown": "protons against the field",
+        "h": "Planck constant",
+        "k": "Boltzmann constant",
+        "T": "the body's temperature",
+        "B1": "the radio pulse's field, turning along",
+        "t1": "how long the pulse lasts",
+        "S": "signal, as a share of the full signal",
+        "t": "time since the first pulse",
+        "W": "difference between the fastest and the slowest frequency",
+        "T2": "time in which a tissue's signal falls to 37% by itself",
+        "SE": "the echo's height, as a share of the full signal",
+        "theta": "angle by which the second pulse turns",
+        "tau": "time from the first to the second pulse",
+        "df": "how much higher the frequency is there than in the middle",
+        "G": "gradient: how much the field grows per metre",
+        "x": "place, from the middle",
+        "H": "a tissue's brightness, as a share of the full signal",
+        "TR": "time until the repetition",
+        "T1": "time in which a tissue recovers to 63%",
+        "TE": "time until the echo",
+        "xy": "an arrow's position across the field, seen from the mean arrow",
+        "z": "part along the field; 1 is rested",
+        "delta": "how many turns a second the arrow is faster than the mean one",
+        "Hx": "brightness at the place x",
+        "cn": "readings of the echo",
+        "n": "number of the reading, counted from the echo's highest point",
+        "L": "length of the row, 200 mm"
+      },
+      "computed": {
+        "bloch": "Felix Bloch's equations for one arrow, seen from a place that turns along with the mean one: it turns on by its lead, fades across the field and grows back along it.",
+        "solved": "Between the pulses they can be solved exactly: a turn times a decay. The pulses themselves count as instant turns. The sum of all arrows is a formula too, so the page needs no time steps. As a test the equations were integrated step by step for single arrows, with the same result.",
+        "fourier": "This is how the readings become a row again: each is the strength of a wave across the head, and all waves together make the picture. The made-up head is the same left and right, so cosine waves are enough.",
+        "fourier_numbers": "The 101 readings take 1.2 ms together: the echo's highest point and 50 each before and after it. As there are only so many, the curve swings over a little at the edges.",
+        "left_out": "Left out are: that the water moves, which weakens late echoes; pulses that take time; noise; the tissues' different water content; bone, skin and fat; the field's unevenness while the picture is read. The times T₁ and T₂ are approximate values for 1.5 T from a table in Wikipedia; for the fluid it is the middle of the range given."
+      },
+      "sweet": {
+        "trick": "Imagine a race. All start together, and soon the runners are strung out. At a signal all turn round and keep their pace. The fastest has the longest way back, and so all arrive at the starting line at the same moment. The second pulse is this signal: it turns the fan over, and who was 1.6 turns ahead is now 1.6 behind.",
+        "limits": "Only what the uneven field has spoiled comes back, for that stays the same for every arrow. What the neighbours in the tissue jumble at random cannot be undone. This loss differs from tissue to tissue. So the question is answered: the pitch tells where the water is, and the strength of the echo in which tissue."
+      }
+    },
+    "checks": {
+      "cases": {
+        "mri": {
+          "pitch": {
+            "title": "1.5 tesla: 63.87 MHz",
+            "setting": "The page's magnet, 1.5 T, the moment of the first pulse.",
+            "reads": "Wikipedia: in a field of 1 T a frequency of 42.5781 MHz is used for hydrogen. The frequency grows with the field.",
+            "why": "Checks the beat in which all arrows turn. A ten-thousandth is allowed, as the source's value differs from today's in the fifth digit."
+          },
+          "excess": {
+            "title": "Surplus: 4.94 in a million",
+            "setting": "1.5 T and 37 °C, the moment of the first pulse.",
+            "reads": "Wikipedia: the ratio of the protons against the field to those along it follows the Boltzmann distribution, r = exp(−ΔE/kT). The energy difference ΔE is h·f here.",
+            "why": "Checks how few protons contribute to the signal at all. By hand with 63.866 MHz, the page with all digits; a ten-thousandth is allowed."
+          },
+          "fan": {
+            "title": "After 10 ms still 0.409 of the signal",
+            "setting": "Grey matter, unevenness 1 ppm, 10 ms after the first pulse.",
+            "reads": "Carr and Purcell: after the first pulse the arrows begin to fan out, because the field varies over the sample. Hahn reckons with a rectangle: all frequencies between two ends are equally frequent.",
+            "why": "Checks the formula for the fan against a sum: 10,000 arrows, evenly from 32 Hz too slow to 32 Hz too fast, added up one by one.",
+            "step": "After 10 ms each arrow has turned on by its lead. Across, the parts cancel; along, the mean of the cosines is left. The tissue's fading comes on top, exp(−10/100)."
+          },
+          "echo": {
+            "title": "Echo at 100 ms: 0.368",
+            "setting": "Grey matter, second pulse of 180° after 50 ms, 100 ms after the first pulse.",
+            "reads": "Wikipedia: if the inverting pulse comes after the time τ, an echo forms at 2τ. In simple cases its height is exp(−2τ/T₂). For grey brain matter T₂ is about 100 ms at 1.5 T.",
+            "why": "Checks that the echo brings back all that the uneven field had taken: compared is the signal of all arrows, not the page's formula for the echo."
+          },
+          "half": {
+            "title": "90° twice: half the echo, 0.478",
+            "setting": "Brain fluid, second pulse of 90° after 50 ms, 100 ms after the first pulse.",
+            "reads": "Hahn 1950: if both pulses are of 90°, the echo without any fading has the height M₀/2. The fluid loses only little in 100 ms: its T₂ is 2100 to 2300 ms according to Wikipedia.",
+            "why": "Checks the echo behind a pulse that does not turn the fan fully over. The signal beside it is a little higher, as other arrows join in there; compared is only what comes back as an echo."
+          },
+          "contrast": {
+            "title": "White matter in the early picture: 0.396",
+            "setting": "Echo after 16 ms, repeated every 500 ms, 180°.",
+            "reads": "Wikipedia: after a pulse of 90° a tissue recovers as 1 − exp(−t/T₁). Times exp(−T_E/T₂) for the loss up to the echo. White brain matter has about T₁ = 780 ms and T₂ = 90 ms at 1.5 T.",
+            "why": "Checks the brightness in the picture. By hand: 0.4732 · 0.8371 = 0.3962. What is uncertain is not the sum but the table: its times are approximate."
+          }
+        }
+      },
+      "symbols": {
+        "mri_f": "frequency at which the protons turn",
+        "mri_P": "surplus along the field, per million protons",
+        "mri_r": "ratio of the protons against the field to those along it",
+        "mri_h": "Planck constant",
+        "mri_k": "Boltzmann constant",
+        "mri_T": "the body's temperature",
+        "mri_S": "signal, as a share of the full signal",
+        "mri_N": "number of arrows, 10,000",
+        "mri_d": "how much faster arrow i is than the mean one, −32 to 32 Hz",
+        "mri_t": "time after the first pulse, 10 ms",
+        "mri_T2": "time in which the tissue's signal falls to 37%",
+        "mri_tau": "time from the first to the second pulse",
+        "mri_H": "brightness in the picture, as a share of the full signal",
+        "mri_TR": "time until the repetition",
+        "mri_T1": "time in which the tissue recovers to 63%",
+        "mri_TE": "time until the echo"
+      }
+    }
+  }
+}

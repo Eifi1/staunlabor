@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "phi": {
+      "at": {
+        "look": "Ante usted todo está oscuro, salvo dos luces pequeñas. Primero destella la izquierda, luego la derecha y, tras un segundo a oscuras, al revés. Mientras tanto, mire la cruz y no una de las luces.",
+        "find": "Ajuste cuánto más tarde llega la segunda luz. Con algunos tiempos probablemente no verá dos luces, sino una que salta al otro lado. Busque dónde empieza eso y dónde termina.",
+        "own": "Entre los dos lugares nunca se enciende nada: el movimiento lo pone usted. La curva bajo la imagen es un modelo. Sus respuestas se quedan en esta página; no se guardan ni se envían."
+      },
+      "view_scene": "Un campo oscuro con dos luces pequeñas, una al lado de la otra, que destellan sucesivamente, y debajo una cruz a la que mirar",
+      "view_chart": "Con qué fuerza señala el modelo un movimiento según cuánto más tarde llega la segunda luz, con los tres tiempos de Wertheimer y sus respuestas",
+      "view_trick": "Tres retrasos uno al lado del otro: con 0 ms las dos mitades de la célula se anulan, con 80 ms predomina una, con 300 ms queda poco",
+      "chart": {
+        "model": "fuerza en el modelo",
+        "window": "movimiento en el modelo",
+        "wertheimer": "Wertheimer: 30, 56, 180 ms",
+        "own": "lo que usted vio",
+        "axis": "cuánto más tarde llega la segunda luz, en ms",
+        "caption": "Con qué fuerza responde la célula en el modelo; el 100 % es la respuesta más fuerte para destellos de esta duración. El punto es su ajuste. Sus respuestas aparecen arriba como signos."
+      },
+      "trick": {
+        "together": "a la vez",
+        "moves": "movimiento",
+        "after": "una tras otra",
+        "there": "izquierda, luego derecha",
+        "back": "derecha, luego izquierda",
+        "caption": "Arriba, los dos destellos, el izquierdo encima del derecho. Debajo, lo que señalan las dos mitades de la célula en el modelo, con destellos de 40 ms. Cuenta la diferencia de las áreas, en porcentaje de la mayor."
+      },
+      "words": {
+        "together": "Las dos a la vez",
+        "moves": "Una luz que salta",
+        "after": "Una tras otra"
+      },
+      "play": {
+        "title": "Izquierda, derecha, izquierda",
+        "hint": "Inicie, mire la cruz y elija lo que ve. Después cambie el retraso y vuelva a mirar.",
+        "start": "Encender las luces",
+        "stop": "Detener",
+        "forget": "Borrar mis respuestas",
+        "caption": "Dos luces que nunca abandonan su sitio. Los anillos las muestran solo mientras nada destella.",
+        "safety": "En ningún segundo hay más de dos destellos, y las luces son pequeñas. Puede detenerlas en cualquier momento.",
+        "you_see": "¿Qué ve usted?",
+        "delay": "La segunda luz llega más tarde",
+        "delay_hint": "Desde el comienzo del primer destello hasta el comienzo del segundo. Las marcas en 30, 80 y 180 ms invitan a comparar.",
+        "flash": "Duración de un destello",
+        "flash_hint": "El tiempo que brilla cada luz. Si es mayor que el retraso, las dos brillan juntas un rato.",
+        "apart": "Distancia entre las luces",
+        "apart_hint": "En porcentaje del ancho de la imagen. El modelo no conoce la distancia: aquí solo su ojo muestra qué cambia.",
+        "cell": "Memoria de la célula τ",
+        "cell_hint": "Con qué lentitud responde la célula en el modelo y cuánto tiempo recuerda una luz. Los 80 ms se han elegido para que los límites concuerden con los tiempos de Wertheimer.",
+        "strength_tile": "Fuerza del movimiento",
+        "pause_tile": "Pausa oscura entre ambas",
+        "from_tile": "Movimiento desde",
+        "until_tile": "Movimiento hasta",
+        "best_tile": "Más fuerte a los",
+        "rate_tile": "Tantas imágenes por segundo",
+        "status": {
+          "yours": "Usted vio: {{own}}. El modelo dice: {{model}}.",
+          "together": "En este modelo se ven las dos a la vez: {{s}} ms es demasiado poco.",
+          "moves": "En este modelo salta una sola luz cuando la segunda llega {{s}} ms más tarde.",
+          "after": "En este modelo se ven dos luces, una tras otra: después de {{s}} ms queda demasiado poco de la primera."
+        }
+      },
+      "model": {
+        "intro": "¿Cómo nota un ojo que algo se mueve? Un modelo conocido procede de Bernhard Hassenstein y Werner Reichardt. Una célula compara dos lugares vecinos: ¿qué había aquí hace un instante y qué hay allí ahora? Los lugares se llaman aquí 1 y 2.",
+        "lag": "Cada lugar responde a su luz x con cierta lentitud mediante y. Una segunda etapa, igual de lenta, conserva una copia tardía z. Que ambas sean igual de lentas es una suposición.",
+        "compare": "La célula multiplica la copia del lugar 1 por la respuesta del lugar 2 y resta lo contrario. Sumado a lo largo de una pasada, da la fuerza S. Positivo significa: primero 1, luego 2.",
+        "short": "Para destellos muy cortos queda una ley sencilla. Con s = 0 la fuerza es cero, es máxima con s = τ y después se desvanece.",
+        "numbers": "El modelo ve movimiento donde S alcanza al menos dos tercios de su valor más fuerte. τ = 80 ms y los dos tercios se han elegido, no medido. Con destellos de 40 ms, el movimiento abarca entonces de 31 a 178 ms. Para las mediciones de Max Wertheimer de 1912, el archivo de la Universidad de Wurzburgo da tres tiempos: a los 30 ms las dos luces a la vez, a unos 56 ms movimiento, a los 180 ms ya ninguno. El modelo es más fuerte solo a los 83 ms, la mitad más tarde que en Wertheimer. El archivo no dice si sus tiempos cuentan de comienzo a comienzo; aquí se leen así.",
+        "distance": "El modelo no conoce la distancia entre las luces. Adolf Korte encontró en 1915 que un camino más largo necesita más tiempo. Burt y Sperling encontraron lo contrario en 1981. Gepshtein y Kubovy vieron ambas cosas en 2007: la regla de Korte en los saltos rápidos, la otra en los lentos.",
+        "real": "Con una alternancia rápida, los observadores de Wertheimer vieron además otra cosa: movimiento sin que se moviera ningún objeto. Lo llamó phi puro. El modelo no hace esta distinción. Y en los saltos amplios probablemente intervienen etapas superiores de la visión, no una sola célula."
+      },
+      "computed": {
+        "system": "Las dos etapas lentas y la suma se pueden resolver de forma cerrada. Para destellos de duración d:",
+        "closed": "La fuerza con el retraso s, a partir de tres veces la misma función G. Si las dos luces brillan a la vez, las partes se anulan.",
+        "solved": "El mejor retraso está donde S deja de crecer; los dos límites, donde S vale dos tercios de eso. Ambos se hallan dividiendo una y otra vez por la mitad. Los destellos más largos necesitan una pausa más corta, como dice una de las reglas de Korte: con destellos de 40 ms, en el modelo es mejor una pausa de 43 ms; con 150 ms, los destellos tienen que solaparse 28 ms.",
+        "screen": "Una pantalla con 60 imágenes por segundo muestra una nueva solo cada 17 ms. Por eso las luces se encienden y se apagan hasta una imagen más tarde de lo ajustado.",
+        "left_out": "Se han omitido la distancia, el brillo, el tamaño y la forma de las luces, el phi puro y la atención."
+      },
+      "sweet": {
+        "trick": "Dos luces, una tras otra, dejan en el ojo una huella parecida a la de una que se ha desplazado: primero aquí, poco después allí. La célula del modelo comprueba justo eso. Recuerda brevemente lo que había a la izquierda y lo compara con lo que hay ahora a la derecha. Su segunda mitad hace lo contrario y se resta. Si las dos luces llegan a la vez, las mitades se anulan. Si la segunda llega demasiado tarde, la primera está casi olvidada. Entre ambos casos, la célula señala movimiento.",
+        "film": "Entonces, ¿a partir de cuándo se mueven las imágenes fijas? En este modelo, con destellos de 40 ms, cuando la siguiente llega de 31 a 178 ms después de la última, es decir, con 5,6 a 32 imágenes por segundo. Según Wikipedia, de 10 a 12 imágenes por segundo aún se perciben una a una, y más que eso, como movimiento. El modelo anuncia movimiento, pues, ya a ritmos más lentos: sus límites se eligieron según las dos luces de Wertheimer, no según el cine. Una película de cine muestra 24, una cada 42 ms. Pero sus pasos son pequeños y no los distinguimos de un movimiento real. Un salto amplio como este se procesa de otra manera.",
+        "strobe": "Lo que hacen unos destellos cortos con una rueda que gira de verdad:"
+      },
+      "symbols": {
+        "x": "luz en un lugar, 1 encendida, 0 apagada",
+        "y": "respuesta del lugar",
+        "z": "copia tardía de la respuesta",
+        "tau": "memoria de la célula",
+        "t": "tiempo",
+        "S": "fuerza del movimiento señalado",
+        "y12": "respuestas de los lugares 1 y 2",
+        "z12": "sus copias tardías",
+        "s": "retraso, de comienzo a comienzo",
+        "d": "duración de un destello",
+        "G": "función auxiliar",
+        "u": "tiempo que se introduce en G"
+      }
+    },
+    "checks": {
+      "cases": {
+        "phi": {
+          "together": {
+            "title": "Las dos a la vez: 30 ms",
+            "setting": "La segunda luz llega 30 ms después de la primera. Se comprueba la casilla «Movimiento desde».",
+            "reads": "Universidad de Wurzburgo sobre Wertheimer (1912): a los 30 ms se ven las dos a la vez.",
+            "why": "Comprueba el límite inferior. Según este y el superior se eligieron τ y los dos tercios, como números redondos; por eso se permite una desviación del 6 %."
+          },
+          "after": {
+            "title": "Ya sin movimiento: 180 ms",
+            "setting": "La segunda luz llega 180 ms después de la primera. Se comprueba la casilla «Movimiento hasta».",
+            "reads": "Universidad de Wurzburgo sobre Wertheimer (1912): a los 180 ms no se ve movimiento.",
+            "why": "Comprueba el límite superior. También sirvió para elegir los dos números."
+          },
+          "movement": {
+            "title": "El movimiento: 56 ms",
+            "setting": "La segunda luz llega 56 ms después de la primera. Se comprueba la casilla «Más fuerte a los».",
+            "reads": "Universidad de Wurzburgo sobre Wertheimer (1912): a unos 56 ms se ve movimiento.",
+            "why": "Aquí se ve lo que el modelo no sabe hacer: es más fuerte solo a los 83 ms, la mitad más tarde. Este tiempo no sirvió para elegir los números. Se permite la mitad."
+          },
+          "nothing": {
+            "title": "Dos luces a la vez: nada",
+            "setting": "Las dos luces destellan en el mismo instante.",
+            "reads": "Wikipedia: los dos productos de la célula se restan uno de otro.",
+            "why": "Comprueba que la célula necesita un orden. Un error en una de las mitades dejaría algo aquí.",
+            "step": "Los dos lugares responden igual, así que los dos productos también son iguales y su diferencia es cero."
+          },
+          "stepped": {
+            "title": "La misma célula, paso a paso",
+            "setting": "La segunda luz llega 180 ms después de la primera. Se comprueba la casilla «Fuerza del movimiento».",
+            "reads": "Wikipedia: la señal se retrasa, se multiplica por la del otro lugar y los resultados se restan.",
+            "why": "Comprueba la fórmula cerrada: el 66 % de la respuesta más fuerte, justo por debajo de los dos tercios.",
+            "step": "Se siguen las dos etapas lentas en pasos de media milésima de segundo y se suman los productos, a los 180 ms y con el mejor retraso."
+          },
+          "long_flash": {
+            "title": "Los destellos largos deben solaparse",
+            "setting": "Cada luz brilla 150 ms. Se comprueba el mejor retraso menos la duración del destello.",
+            "reads": "Wikipedia sobre las reglas de Korte: los destellos más largos requieren intervalos más cortos.",
+            "why": "Comprueba que la duración del destello entra bien: con 40 ms es mejor una pausa de 43 ms; con 150 ms, un solapamiento de 28 ms.",
+            "step": "Se calcula la célula paso a paso para cada retraso de 40 a 199 ms. La respuesta más fuerte llega a los 122 ms, 28 ms antes de que acabe el primer destello."
+          }
+        }
+      },
+      "symbols": {
+        "phi_S": "fuerza del movimiento señalado",
+        "phi_s": "retraso, de comienzo a comienzo",
+        "phi_best": "retraso con la respuesta más fuerte",
+        "phi_y": "respuestas de los lugares 1 y 2",
+        "phi_z": "sus copias tardías",
+        "phi_t": "tiempo",
+        "phi_d": "duración de un destello"
+      }
+    }
+  }
+}

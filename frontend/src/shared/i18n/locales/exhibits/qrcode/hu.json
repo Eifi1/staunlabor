@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "qrcode": {
+      "at": {
+        "code": "Ön előtt egy QR-kód fekszik, amelyre valaki kávét öntött. Az olvasó, például egy telefon, mégis elolvassa, és kiírja a teljes szöveget. Ha túl sok hiányzik, nem ír ki semmit.",
+        "play": "Húzza a foltot a kódon, és növelje meg. Írjon bele saját szöveget. Hol zavar a legkevésbé a folt, és hol elég már egy kicsi is?"
+      },
+      "view_code": "Egy QR-kód folttal, mellette a 44 bájtja, alatta az, amit az olvasó kiolvas",
+      "view_line": "Egy egyenes hat pontja, némelyik hiányzik vagy hamis, és az egyenes, amelyet az olvasó talál",
+      "view_levels": "A négy szint: a 44 bájtból hány hordozza a szöveget, és hány ellenőriz",
+      "view": {
+        "text": "{{n}} bájt szöveg",
+        "checks": "{{n}} ellenőrző bájt",
+        "reads": "Az olvasó ezt olvassa:"
+      },
+      "play": {
+        "title": "Folt a kódon",
+        "hint": "Húzza a foltot, vagy koppintson egy helyre. Az L, M, Q és H szintnek egyre több a tartaléka.",
+        "caption": "Jobbra a 44 bájt, mindegyik a kód nyolc négyzete. Kereszttel: rosszul olvasva. Barna szegéllyel: a folt érinti, de még helyes, mert ott csak sötét négyzeteket takar. A kódban piros keret jelöli a már fel nem ismerhető sarkot.",
+        "restart": "Vissza a kezdethez",
+        "level": "A hibajavítás szintje",
+        "radius": "A folt sugara",
+        "radius_hint": "A kód négyzeteiben mérve. Az egész kód 25 négyzet széles.",
+        "largest": "Itt a lehető legnagyobb",
+        "x": "Folt vízszintesen",
+        "x_hint": "Hol van a folt közepe, négyzetekben a kód bal szélétől.",
+        "y": "Folt függőlegesen",
+        "y_hint": "Hol van a folt közepe, négyzetekben a kód felső szélétől.",
+        "known": "Az olvasó tudja, hol van a folt",
+        "known_hint": "Ekkor minden érintett bájt elveszettnek számít, nem esetleg hibásnak.",
+        "text": "Szöveg a kódban",
+        "text_hint": "Legfeljebb {{most}} karakter, ékezetek nélkül. Ennyi a H szinten is elfér.",
+        "share_tile": "Letakarva",
+        "share_note": "{{n}} négyzet a {{all}}-ből",
+        "hit_tile": "Érintett bájtok",
+        "wrong_tile": "Hibás bájtok",
+        "limit_tile": "Ennyi hibásat javít",
+        "limit_known_tile": "Ennyi elveszettet pótol",
+        "status": {
+          "read": "Elolvasva. Hibás bájtok: {{n}}. Az olvasó itt legfeljebb ennyit tud kijavítani: {{limit}}.",
+          "read_known": "Elolvasva. Elveszett bájtok: {{n}}. Az olvasó itt legfeljebb ennyit tud pótolni: {{limit}}.",
+          "empty": "Elolvasva, de a kódban nincs szöveg.",
+          "refused": "Már nem olvasható. Hibás bájtok: {{n}}. Az olvasó itt legfeljebb ennyit tudna kijavítani: {{limit}}.",
+          "refused_known": "Már nem olvasható. Elveszett bájtok: {{n}}. Az olvasó itt legfeljebb ennyit tudna pótolni: {{limit}}.",
+          "corner": "Nem olvasható: már nem ismerhető fel mindhárom sarok. Nélkülük az olvasó meg sem találja a kódot.",
+          "format": "Nem olvasható: a kód kétszer adja meg a szintjét, és mindkét hely megsérült.",
+          "misread": "Félreolvasva: annyi bájt hibás, hogy az olvasó más szöveget kap."
+        }
+      },
+      "line": {
+        "title": "Ugyanez két számmal",
+        "hint": "Két szám, a és b hat pontként utazik egy egyenesen. Koppintson egy pontra: elvész, aztán hamis lesz, aztán újra helyes.",
+        "caption": "Az olvasó azt az egyenest keresi, amely a legtöbb ponton megy át. Gyűrű mutatja, hová teszi ez az egyenes az elveszett vagy hamis pontot.",
+        "restart": "Minden pont újra helyes",
+        "point": "{{x}}. pont: {{state}}",
+        "marks": {
+          "right": "helyes",
+          "gone": "elveszett",
+          "wrong": "hamis"
+        },
+        "a": "Első szám, a",
+        "a_hint": "Milyen magasan kezdődik az egyenes, egy lépéssel az első pont előtt.",
+        "b": "Második szám, b",
+        "b_hint": "Mennyit emelkedik az egyenes pontról pontra.",
+        "status": {
+          "read": "Az olvasó eredménye: a = {{a}} és b = {{b}}. Ez helyes.",
+          "refused": "Egyik egyenes sem illik elég jól. Az olvasó feladja.",
+          "misread": "Az olvasó eredménye: a = {{a}} és b = {{b}}. Ez hibás, és nem veszi észre."
+        },
+        "gone_tile": "Elveszett pontok",
+        "off_tile": "Hamis pontok",
+        "used_tile": "Felhasználva",
+        "used_note": "ennyiből: {{n}}; a hamis pont kétszer számít"
+      },
+      "levels": {
+        "row": "{{text}} + {{checks}} bájt: {{wrong}} hibásat vagy {{lost}} elveszettet javít",
+        "caption": "Egy ekkora kód négy szintje. Elöl a szöveg bájtjai, mögöttük az ellenőrző bájtok. Az elveszett azt jelenti: az olvasó tudja, melyik bájt hiányzik. A kör a fent választott szintet jelöli."
+      },
+      "sweet": {
+        "answer": "Nem elolvassuk, hanem kiszámítjuk. A H szinten a 44 bájtból csak 16 hordozza a szöveget. A többi 28-at ezekből számítják ki, mégpedig úgy, hogy bármelyik 16 bájt meghatározza az összes többit. Olyan ez, mint két pont: aki ismeri őket, ismeri az egész egyenest.",
+        "twice": "Az olvasó azonban nem tudja, hol van a folt. Csak világosat vagy sötétet lát, és a hibás bájt ugyanolyannak látszik, mint a helyes. Ezért minden hibás bájt két ellenőrző bájtba kerül: egy kell a helyéhez, egy az értékéhez. Így a H szint 44-ből 14 hibás bájtot javít ki, valamivel kevesebbet a harmadánál. Ha tudná a helyét, 25 lenne; a szabvány ekkor három ellenőrző bájtot biztonságból visszatart.",
+        "third": "A bájtok harmada nem a kép harmada. A kerek folt ebben a modellben a kiinduló helyén a kép 15%-át takarhatja, a legjobb helyen, amelyet találtunk, 26%-át. A három sarok egyikének közepén valamivel több mint 3% is elég, a szélén már 1%-nál kevesebb is, és már semmi sem megy. Ott nincs szöveg, de a sarkok nélkül az olvasó nem találja meg a kódot.",
+        "hamming": "Hogyan található meg egyetlen hibás bit hét közül, azt ez mutatja:",
+        "barcode": "A vonalkód csak azt veszi észre, hogy valami hibás, de semmit sem javít ki:"
+      },
+      "model": {
+        "intro": "Ez a QR-kód 25-ször 25 négyzetből áll. Egy részüket a három sarok, a segédvonalak és a szint megadása foglalja el. Az üzenetre {{modules}} négyzet marad, vagyis 44, egyenként nyolc négyzetes bájt. A bájt egy szám 0 és 255 között. A folt itt sötétnek számít. Egy bájt tehát akkor lesz hibás, ha a folt letakarja valamelyik világos négyzetét.",
+        "line": "Ez az ötlet két számmal. Egy egyenes lesz belőlük, és hat pontját küldjük el. Kettő elég, hogy megtaláljuk az egyenest. A másik négy a tartalék.",
+        "rule": "Ennyi hiányozhat. Egy ismert helyen elveszett bájt egy ellenőrző bájtba kerül. Egy hibás, amelyről senki sem tud, kettőbe. Az egyenesnél d = 4 és p = 0.",
+        "rule_numbers": "A H szinten d = 28 és p = 0. Ez 14 hibás bájt, a 44 bájt 31,8%-a. Az L szinten d = 10 és p = 2, tehát 4. Ha a helyek ismertek, és az ellenőrző bájtok több mint fele rájuk megy el, a szabvány p = 3-at ír elő. Ekkor a H szinten 25 bájt hiányozhat.",
+        "field": "A QR-kód bájtokkal számol, és minden eredménynek ismét bájtnak kell lennie. Ezért saját szabályai vannak. Bitenként adunk össze: két egyforma bit 0, két különböző 1. A kivonás ugyanez. Szorzáskor azt, ami nyolc biten túllóg, a második szabály hajtja vissza. Az osztás mindig maradék nélküli, csak nullával nem lehet osztani.",
+        "word": "Így jönnek létre az ellenőrző bájtok. A szöveg bájtjai egy m polinom együtthatói. Mögöttük helyet hagyunk további d bájtnak, és oda kerül a g-vel való osztás maradéka. Így a teljes c szó maradék nélkül osztható g-vel.",
+        "values": "Olvasáskor ugyanazt a d számot helyettesítjük be a beolvasott szóba. Ha minden helyes, mindig nulla jön ki. Különben az S értékek már csak a hibáktól függnek, mert a szöveg nullát ad. A d értékből megkapjuk a hibák helyét és nagyságát, hibánként két ismeretlent.",
+        "elsewhere": "Irving Reed és Gustave Solomon 1960-ban írt le ilyen kódokat. A CD-vel 1982-ben kerültek be az otthonokba. A QR-kódot a Denso Wave cég fejlesztette ki 1994-ben autóalkatrészekhez."
+      },
+      "computed": {
+        "reader": "Az oldal valódi, 2-es méretű QR-kódot ír, és a szabvány szabályai szerint olvassa: megkeresi a sarkokat, leolvassa a szintet, összegyűjti a 44 bájtot, kijavítja a hibákat, és kiadja a szöveget. A szabad ZXing olvasóprogram a kiinduló helyen majdnem ugyanekkora sugárig jutott, egy másik helyen hamarabb feladta. Próbálja ki a telefonjával is.",
+        "locator": "Ez a polinom pontosan ott nulla, ahol egy bájt hibás. Berlekamp és Massey eljárása megtalálja a legrövidebbet, amely illik az S értékekhez. Ezután Forney képlete megadja, mit kell az egyes helyeken megváltoztatni. A végén ellenőrizzük, hogy most már mindenhol nulla jön-e ki.",
+        "corners": "A sarkokra ennek az oldalnak a szabálya érvényes: egy sarok megvan, amíg 1, 1, 3, 1 és 1 négyzetből álló mintája a közepén át legalább egy sorban és egy oszlopban ép. A szabvány megnevezi a mintát, de nem mondja meg, mennyi hiányozhat belőle. A valódi olvasóprogramok másképp is dönthetnek.",
+        "left_out": "Kimaradt a kamera: a kép sík, éles és egyenletesen világos. Hogy ne legyenek nagy üres felületek, minden QR-kód egy minta szerint megfordítja négyzetei egy részét. A szabvány nyolc mintát próbál ki, és a legjobbat veszi. Itt mindig ugyanaz, és a kód így is olvasható."
+      },
+      "symbols": {
+        "ab": "a két szám, amely utazik",
+        "x": "a pont sorszáma",
+        "y": "a pont magassága, az elküldött szám",
+        "e": "elveszett bájtok, amelyek helye ismert",
+        "t": "hibás bájtok ismeretlen helyen",
+        "d": "az ellenőrző bájtok száma",
+        "p": "ellenőrző bájtok, amelyek csak a reménytelen esetet jelzik",
+        "uv": "két bájt",
+        "xor": "vagy az egyik, vagy a másik, de nem mindkettő",
+        "alpha": "a 2-es bájt; hatványai a 0 kivételével minden bájtot bejárnak",
+        "g": "a polinom, amellyel osztunk, egy szint minden kódjánál ugyanaz",
+        "c": "a teljes szó, 44 bájt",
+        "m": "a szöveg bájtjai polinomként",
+        "z": "a változó; kitevője számozza a bájtokat",
+        "mod": "az osztás maradéka",
+        "S": "a beolvasott szó értéke α i-edik hatványánál",
+        "r": "a beolvasott szó polinomként",
+        "ej": "a j-edik bájt hibája, nulla, ahol helyes",
+        "j": "egy hibás bájt sorszáma a végétől számolva",
+        "Lambda": "a hibák helyét megadó polinom"
+      }
+    },
+    "checks": {
+      "cases": {
+        "qrcode": {
+          "low": {
+            "title": "Négy hibás bájt az L szinten",
+            "setting": "L szint, 2,5 sugarú folt.",
+            "reads": "A szabvány kiszámolja ezt az esetet: 10 ellenőrző bájt, ebből 2 visszatartva, 8 marad 4 hibára.",
+            "why": "A szabályt ellenőrzi a visszatartott ellenőrző bájtokkal együtt. Nélkülük 5 lenne."
+          },
+          "quarter": {
+            "title": "Negyedrész a Q szinten",
+            "setting": "Q szint, a folt a kezdeti helyén.",
+            "reads": "Denso Wave: 200 bájtból 50 javítható ki, vagyis 25%. Ez a Q szintnek felel meg.",
+            "why": "Azt ellenőrzi, hogy az itteni 44 bájt is elviseli a negyedrésznyi hibát: 11-et."
+          },
+          "modules": {
+            "title": "Négyzetek az üzenetnek",
+            "setting": "A kód folt nélkül.",
+            "reads": "A szabvány 1. táblázata: a 25-ször 25 négyzetből 235 a rögzített mintákra, 31 a szint megadására megy el.",
+            "why": "Megszámolja a megrajzolt kódban maradó négyzeteket: 359, vagyis 44 bájt és 7 maradék négyzet."
+          },
+          "thirty": {
+            "title": "Körülbelül 30% a H szinten",
+            "setting": "H szint, 5,7 sugarú folt a kiinduló helyén.",
+            "reads": "A szabvány 8. táblázata: a H szint megközelítőleg 30%-ot javít.",
+            "why": "A folt valóban elront 14-et a 44 bájtból, és a szöveg mégis olvasható: 31,8%. A szabvány kerekít."
+          },
+          "told": {
+            "title": "Ha a hely ismert",
+            "setting": "H szint, 7,9 sugarú folt, és az olvasó tudja, hol van.",
+            "reads": "A szabvány: e + 2t ≤ d − p, ahol p = 3, mihelyt az ellenőrző bájtok több mint fele elveszett bájtokra megy el.",
+            "why": "A 44 bájtból 25 elvész, és a szöveg mégis olvasható. Ez majdnem kétszer annyi, mint a segítség nélkül.",
+            "step": "Ismeretlen hiba nélkül t = 0. Ha d = 28 és p = 3, akkor e ≤ 25; 44-gyel osztva ez 56,8%."
+          },
+          "two_points": {
+            "title": "Két pont elég",
+            "setting": "A 4 és a 4 szám, csak a 2. és az 5. pont érkezik meg.",
+            "reads": "Reed és Solomon (a Wikipédia szerint): az olvasó az n érték közül k-ból alkotja meg a polinomot. Itt k = 2.",
+            "why": "Azt ellenőrzi, hogy hat pontból kettő mindkét számot visszaadja. A b látható.",
+            "step": "A 2. pont magassága 12, az 5. ponté 24. Az egyenes három lépésen 12-t emelkedik, tehát lépésenként 4-et. Ekkor a = 12 − 2 · 4 = 4."
+          }
+        }
+      },
+      "symbols": {
+        "qrcode_t": "hibás bájtok ismeretlen helyen",
+        "qrcode_d": "az ellenőrző bájtok száma",
+        "qrcode_p": "ellenőrző bájtok, amelyek csak a reménytelen esetet jelzik",
+        "qrcode_e": "elveszett bájtok, amelyek helye ismert",
+        "qrcode_n": "a kód összes bájtja",
+        "qrcode_A": "négyzetek oldalanként",
+        "qrcode_B": "a rögzített minták négyzetei",
+        "qrcode_C": "a szint megadásának négyzetei",
+        "qrcode_D": "az üzenet négyzetei",
+        "qrcode_b": "az egyenes emelkedése pontról pontra",
+        "qrcode_yx": "az x-edik pont magassága"
+      }
+    }
+  }
+}

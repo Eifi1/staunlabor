@@ -1,0 +1,224 @@
+{
+  "experiments": {
+    "perceptron": {
+      "at": {
+        "dots": "En un campo hay veinte puntos, círculos y cuadrados. Una máquina debe decir qué es un punto y solo conoce su lugar. Divide el campo con una línea recta: a un lado dice «círculo», al otro «cuadrado».",
+        "play": "Muéstrele un punto tras otro. Si se equivoca, mueve un poco su línea; si acierta, lo deja todo como está. Tras 21 errores todos los puntos están bien. Ponga también puntos propios y busque una disposición con la que fracase."
+      },
+      "view_plane": "El campo con los puntos y la línea de la máquina",
+      "view_sum": "El cálculo detrás de la última respuesta",
+      "view_layers": "Lo que dicen dos capas de las cuatro esquinas",
+      "view_rounds": "Los errores de cada ronda",
+      "view_length": "Cuánto se alargan los pesos con cada error, entre una recta y una curva de raíz",
+      "view_curve": "La parte de respuestas correctas con puntos nuevos según el número de puntos mostrados",
+      "kinds": {
+        "circle": "Círculo",
+        "square": "Cuadrado"
+      },
+      "dot": "Punto {{k}}: {{kind}}",
+      "axes": {
+        "iris_x": "largo del sépalo, cm",
+        "iris_y": "largo del pétalo, cm",
+        "mixed_x": "ancho del sépalo, cm",
+        "mixed_y": "ancho del pétalo, cm",
+        "mistakes": "errores",
+        "round": "ronda",
+        "length": "longitud de los pesos",
+        "taught": "puntos mostrados",
+        "fresh": "puntos nuevos correctos, %"
+      },
+      "sum": {
+        "sum": "suma",
+        "says": "dice",
+        "is": "es",
+        "wrong": "mal",
+        "right": "bien"
+      },
+      "table": {
+        "corner": "esquina",
+        "first": "al menos un 1",
+        "second": "no ambos",
+        "last": "dice"
+      },
+      "play": {
+        "title": "Mostrar puntos a la máquina",
+        "hint": "«Mostrar» presenta a la máquina un punto tras otro, ronda tras ronda. «Próximo error» salta al lugar donde vuelve a equivocarse.",
+        "show": "Mostrar",
+        "forget": "Olvidarlo todo",
+        "next": "Próximo error",
+        "shuffle": "Otro orden",
+        "board": "Puntos",
+        "boards": {
+          "rule": "Regla oculta",
+          "own": "Propios",
+          "corners": "Cuatro esquinas",
+          "iris": "Flores separadas",
+          "mixed": "Flores mezcladas"
+        },
+        "speed": "Puntos por segundo",
+        "speeds": {
+          "3": "3",
+          "30": "30",
+          "1000": "1000"
+        },
+        "dots": "Puntos mostrados",
+        "gap": "Distancia a la regla",
+        "gap_hint": "Cada punto queda al menos a esta distancia de la línea oculta. Cuanto más estrecha la franja, más errores son posibles.",
+        "new_rule": "Otra regla",
+        "reveal": "Mostrar la regla",
+        "brush": "Punto nuevo",
+        "throw": "Punto al azar",
+        "wipe": "Vaciar el campo",
+        "layers": "Máquina",
+        "layer_one": "Una",
+        "layer_two": "Dos capas",
+        "step": "Tamaño del paso η",
+        "step_hint": "Hace los pesos mayores o menores, todos en la misma medida. La línea es la misma, porque la máquina empieza en cero.",
+        "captions": {
+          "rule": "Línea gruesa: aquí cambia la respuesta. A trazos: la línea antes del último error. Borde grueso: este punto todavía está mal. Anillo: el último punto mostrado.",
+          "own": "Pulse en el campo para poner un punto. Al pulsar un punto de la clase elegida, desaparece; uno de la otra cambia de clase.",
+          "corners": "Pulse una esquina para cambiar su clase. De 16 repartos solo dos no se pueden aprender; uno de ellos está puesto al principio.",
+          "iris": "Cuadrado: Iris setosa. Círculo: Iris versicolor. Cincuenta flores reales de cada una; algunas coinciden.",
+          "mixed": "Círculo: Iris versicolor. Cuadrado: Iris virginica. Cincuenta flores reales de cada una, y ninguna línea las separa del todo.",
+          "sum": "El último punto mostrado, con los pesos que valían en ese momento. Si la suma no es menor que cero, la máquina dice «círculo».",
+          "rounds": "Una ronda muestra cada punto una vez. Cuando la máquina los acierta todos seguidos, ha terminado.",
+          "layers": "1 quiere decir «sí», 0 quiere decir «no». Dos máquinas miran la esquina; la tercera solo mira a esas dos."
+        },
+        "status": {
+          "empty": "El campo está vacío. Ponga círculos y cuadrados.",
+          "start": "La máquina aún no sabe nada: todos los pesos son cero y toma cada punto por un círculo.",
+          "joined": "Un punto más. La máquina conserva lo aprendido.",
+          "right": "Bien. Aciertos seguidos: {{k}}. La línea se queda.",
+          "missed_circle": "Mal: era un círculo. La línea se mueve.",
+          "missed_square": "Mal: era un cuadrado. La línea se mueve.",
+          "running": "{{looks}} puntos mostrados, errores hasta ahora: {{m}}.",
+          "done": "Terminado: los {{n}} puntos están bien. Errores hasta aquí: {{m}}.",
+          "endless": "Errores hasta ahora: {{m}}, y no acaba nunca. Ninguna línea recta separa estos puntos.",
+          "two": "Dos líneas en vez de una: entre ellas la red dice «círculo», fuera «cuadrado». Los pesos están puestos a mano."
+        }
+      },
+      "figures": {
+        "mistakes": "Errores",
+        "limit": "Como máximo",
+        "limit_none": "ninguna línea los separa",
+        "looks": "Mostrados",
+        "wrong": "Mal ahora",
+        "of": "de {{n}} puntos",
+        "fresh": "Puntos nuevos correctos",
+        "fresh_note": "1000 nunca mostrados"
+      },
+      "length": {
+        "most": "como máximo",
+        "least": "como mínimo",
+        "real": "{{k}} errores",
+        "limit": "fin tras {{k}} como máximo"
+      },
+      "sweet": {
+        "told": "Nadie dice la regla a la máquina. Al final tiene una línea propia que vale para todos los puntos, pero no es necesariamente la oculta. Solo se entera de si un punto era un círculo o un cuadrado. Si acertó, no cambia nada. Si se equivocó, incorpora el propio punto a sus pesos, y la línea se mueve a favor de él. La regla está en los ejemplos.",
+        "end": "¿Por qué termina? Cada error empuja los pesos al menos una cantidad fija en la dirección de una línea que lo tendría todo bien. Por eso deben crecer con cada error como la recta. Pero crecen como mucho igual que la curva de raíz, porque cada corrección va en contra de lo que la máquina acaba de decir mal. Las dos cosas a la vez solo caben hasta el punto de corte: aquí serían posibles como máximo 107 errores; cometió 21.",
+        "caption_length": "La longitud de los pesos después de cada error, para los veinte puntos con los que empieza la página, con paso 1.",
+        "fresh": "Ha aprendido más que los puntos mostrados. De 1000 puntos nuevos que nunca ha visto, la máquina reconoce de media un 84 % tras 5 puntos mostrados, un 97 % tras 20 y un 99,5 % tras 100.",
+        "caption_curve": "Media de 100 reglas ocultas. Cada paso a la derecha duplica más o menos los puntos mostrados. Los mostrados los acierta todos al final; los nuevos, casi todos.",
+        "limits": "Funciona porque detrás de estos puntos hay de verdad una línea recta. Donde ninguna encaja, de nada sirve practicar: con las cuatro esquinas nunca termina de aprender."
+      },
+      "model": {
+        "intro": "La máquina es un solo cálculo. Recibe dos números, el lugar del punto, y tiene tres pesos que ella misma ajusta. Que hay una regla, no lo sabe.",
+        "sum": "Cada número se multiplica por su peso y luego se suma. Si la suma no es menor que cero, la máquina dice «círculo»; si no, «cuadrado». Donde la suma es exactamente cero pasa su línea.",
+        "rule": "Los pesos solo cambian tras un error. El punto mal reconocido se suma si era un círculo y se resta si era un cuadrado.",
+        "push": "Tanto se mueve la suma de ese mismo punto hacia su clase después de la corrección. Para el primer punto del campo, en −1,25 y 0,28, son 2,64. No está dicho que baste, y otros puntos pueden volver a quedar mal por ello.",
+        "order": "Importa en qué orden llegan los puntos: en 400 órdenes sorteados, la máquina necesitó entre 2 y 30 errores para los mismos veinte puntos. También cuenta el comienzo, y al final quedan líneas distintas, todas válidas. El tamaño del paso no cambia nada de esto mientras todo empiece en cero.",
+        "limit": "Albert Novikoff demostró en 1962: si alguna línea separa las clases, la máquina comete como máximo este número de errores, en cualquier orden. Cuanto más estrecha la franja libre, mayor el número. Para los veinte puntos son 107.",
+        "corners": "No todo se puede separar con una recta. De los 16 repartos de las cuatro esquinas, la máquina aprende 14. Los otros dos son el «o lo uno o lo otro»: un círculo si exactamente uno de los dos números es 1, o justo al revés. Ahí comete cuatro errores en cada ronda desde la tercera, y vuelven siempre los mismos cuatro juegos de pesos.",
+        "xor": "Esto exigen tres de las cuatro esquinas: la esquina 0, 0 es un cuadrado; 1, 0 y 0, 1 son círculos. Juntas obligan a que la suma de la cuarta esquina quede por encima de cero, pero allí también debería haber un cuadrado. Ningún peso puede con eso.",
+        "layers": "Una segunda capa ayuda. Una máquina avisa «al menos un 1», otra «no ambos», y una tercera exige las dos cosas. Aquí los nueve pesos están puestos a mano, porque la regla de Rosenblatt solo enseña a la última capa: nadie dice a las máquinas del medio qué deberían haber avisado.",
+        "irises": "Dos campos muestran lirios reales, publicados por Ronald Fisher en 1936. La máquina separa Iris setosa e Iris versicolor tras diez errores; en la sexta ronda todo está bien. Versicolor y virginica se solapan. Tras 25 rondas hay 47 de 100 flores mal; barajadas una vez, solo 7: donde nunca termina, cuenta sobre todo lo último que vio.",
+        "history": "Frank Rosenblatt describió el perceptrón en 1958. Su «Mark I» veía con 400 fotocélulas, y unos motores eléctricos ajustaban los pesos. El «New York Times» habló de un ordenador que un día andaría, hablaría y escribiría. En 1969 Marvin Minsky y Seymour Papert mostraron lo que una sola capa no puede hacer, y el interés decayó durante años.",
+        "today": "Un perceptrón no es una mente, sino una línea que se puede mover. Las redes de hoy unen muchísimos cálculos como este en muchas capas; AlexNet, de 2012, unos 650 000 con 60 millones de pesos. Aprenden de otra manera: cada peso se mueve un poco en la dirección en que disminuye el error de toda la red."
+      },
+      "symbols": {
+        "s": "suma; su signo es la respuesta",
+        "x": "lugar del punto, hacia la derecha y hacia arriba",
+        "w": "pesos de los dos números",
+        "b": "tercer peso, desplaza la línea",
+        "eta": "tamaño del paso",
+        "y": "clase del punto: +1 círculo, −1 cuadrado",
+        "ds": "cambio de la suma de este punto",
+        "k": "número de errores",
+        "R": "longitud del punto más largo, con un 1 como tercer número",
+        "gamma": "margen: a qué distancia de la mejor línea está, en su lado, el punto más justo, contando con un 1 como tercer número",
+        "wb": "los tres pesos",
+        "lambda": "parte del punto i en la mezcla",
+        "yi": "clase del punto i: +1 o −1",
+        "xi": "lugar del punto i"
+      },
+      "computed": {
+        "counting": "Aquí no corre el tiempo ni hay ecuación diferencial: se suma y se compara. Los puntos están en una cuadrícula fina, y la página cuenta en partes enteras de ella. Así ningún error de redondeo decide si un punto está justo en la línea.",
+        "margin": "El margen es la distancia más corta del origen a todas las mezclas de los puntos, cada uno con un 1 como tercer número y con el signo de su clase. Si el propio origen está entre las mezclas, no hay línea que los separe. Así sabe la página lo que la máquina no sabe: si terminará alguna vez.",
+        "boards": "Para la regla oculta, un generador de azar fijo traza una línea, lanza puntos al campo y descarta los que caen demasiado cerca de ella. Los 1000 puntos nuevos salen del mismo lanzamiento. Las medidas de los lirios proceden del archivo de la Universidad de California en Irvine; en una de las flores mostradas, el largo del pétalo difiere en 1 mm de la tabla de Fisher.",
+        "left_out": "Se omiten las células que Rosenblatt ponía delante, conectadas al azar, los puntos mal etiquetados y el aprendizaje de varias capas. Con una célula nerviosa el cálculo solo comparte la idea básica: las entradas se ponderan y se suman, y por encima de un umbral hay una señal."
+      }
+    },
+    "checks": {
+      "cases": {
+        "perceptron": {
+          "iris": {
+            "title": "Cien lirios: peso 1,82",
+            "setting": "Flores separadas; paso 0,2; en el orden de la tabla hasta el final.",
+            "reads": "El programa de Sebastian Raschka aprende con las mismas flores los pesos −0,4, −0,68 y 1,82 y termina tras la sexta ronda. Su paso de 0,1 cuenta doble, porque toma la diferencia entre +1 y −1.",
+            "why": "Comprueba los diez errores de una vez. Uno solo distinto por el camino daría otros pesos."
+          },
+          "corners": {
+            "title": "Cuatro esquinas: 14 de 16 repartos",
+            "setting": "Cuatro esquinas; se enseña cada uno de los 16 repartos.",
+            "reads": "De las 16 maneras de combinar dos valores de sí o no, 14 se pueden separar con una recta.",
+            "why": "Comprueba qué puede aprender la máquina. Cuenta dónde acaba con las cuatro esquinas bien."
+          },
+          "colourings": {
+            "title": "Seis puntos: 32 de 64 coloraciones",
+            "setting": "Puntos propios, los seis del principio; se enseña cada una de las 64 coloraciones.",
+            "reads": "Seis puntos, sin tres en una misma recta, se pueden separar con una línea de 32 maneras. K es 3, porque el tercer número de cada punto es un 1.",
+            "why": "Comprueba la máquina con 64 tareas, de las que justo la mitad tiene solución."
+          },
+          "pair": {
+            "title": "Dos cuadrados: dos errores, no caben más",
+            "setting": "Puntos propios: dos cuadrados, a 1 a la izquierda y a la derecha del centro.",
+            "reads": "Según Novikoff, la máquina comete como máximo (R/γ)² errores.",
+            "why": "Comprueba el límite allí donde se alcanza exactamente.",
+            "step": "Con el 1 como tercer número, cada punto mide √2. La mejor línea lo llama todo «cuadrado»; el margen es entonces 1, y (√2/1)² es 2. Desde cero la máquina empieza con «círculo»: el primer error. La corrección deja la suma del segundo punto en exactamente cero, otra vez «círculo»: el segundo."
+          },
+          "push": {
+            "title": "Un error mueve la suma 2,64",
+            "setting": "Regla oculta, el primer punto mostrado, paso 1.",
+            "reads": "Tras un error, el punto, multiplicado por su clase, se suma a los pesos.",
+            "why": "Comprueba un solo paso del aprendizaje.",
+            "step": "A cada peso se le suma y veces el número propio del punto. Al volver a calcular la suma del mismo punto, cada uno de sus números se multiplica por sí mismo: 1,25² + 0,28² + 1² = 2,64."
+          },
+          "layers": {
+            "title": "Dos capas: 4 de 4 esquinas",
+            "setting": "Cuatro esquinas, dos capas.",
+            "reads": "«O lo uno o lo otro» es lo mismo que «al menos uno y no ambos».",
+            "why": "Comprueba los nueve pesos puestos a mano en las cuatro esquinas."
+          }
+        }
+      },
+      "symbols": {
+        "perceptron_w2": "peso del largo del pétalo al final",
+        "perceptron_eta": "tamaño del paso",
+        "perceptron_yk": "clase de la flor en el k-ésimo error: +1 o −1",
+        "perceptron_x2k": "largo del pétalo de la flor en el k-ésimo error",
+        "perceptron_Z": "número de coloraciones que una línea separa",
+        "perceptron_n": "número de puntos, 6",
+        "perceptron_binom": "de tantas maneras se eligen k de n − 1 cosas",
+        "perceptron_k": "número de errores",
+        "perceptron_R": "longitud del punto más largo, con un 1 como tercer número",
+        "perceptron_gamma": "margen de la mejor línea",
+        "perceptron_y": "clase del punto: +1 círculo, −1 cuadrado",
+        "perceptron_ds": "cambio de la suma de este punto",
+        "perceptron_x": "lugar del punto",
+        "perceptron_AB": "los dos números de la esquina, 1 o 0",
+        "perceptron_xor": "o lo uno o lo otro",
+        "perceptron_gates": "al menos uno, ambos, no"
+      }
+    }
+  }
+}

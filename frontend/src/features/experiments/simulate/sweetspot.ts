@@ -1,7 +1,7 @@
 /**
  * Where the blow does not sting, in the browser: a line-for-line port of
  * `domain/experiments/percussion_centre.py`, held to it by
- * `scripts/write-experiments-cases.py` → `engine-cases.json`
+ * `scripts/write-experiments-cases.py` → `simulate/cases`
  * (`simulate.test.ts`). The page moves the blow and the weight while it draws,
  * so it asks this module and no route.
  *

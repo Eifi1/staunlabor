@@ -1,0 +1,193 @@
+{
+  "experiments": {
+    "curie": {
+      "at": {
+        "wheel": "Une roue légère à jante de nickel ou de gadolinium tourne librement sur son axe. À côté du bas de la jante se trouve un aimant ; il attire la jante, autant des deux côtés, et la roue reste immobile.",
+        "heat": "Une flamme chauffe maintenant la jante juste après l'aimant ; pour le gadolinium, de l'eau tiède suffit. Au bout d'un instant la roue se met à tourner, toute seule et toujours dans le même sens : de la jante froide arrive à l'aimant, la chaude s'en va et refroidit en faisant le tour.",
+        "metals": "Le nickel perd son magnétisme à 354 °C, le gadolinium dès 20 °C. Il faut donc une flamme à l'un et une simple casserole d'eau tiède à l'autre."
+      },
+      "view_scene": "La roue de côté avec l'aimant et la source de chaleur, à côté l'aimantation de la jante selon sa température",
+      "view_trick": "Le couple de l'aimant selon la vitesse, et la résistance du palier",
+      "scene": {
+        "magnet": "aimant",
+        "flame": "flamme",
+        "water": "eau",
+        "speed": "{{n}} tr/min"
+      },
+      "chart": {
+        "curie": "point de Curie",
+        "axis_t": "température (°C)",
+        "axis_m": "M dans le champ (kA/m)",
+        "mark_in": "● retour à l'aimant",
+        "mark_out": "● sortie de la chaleur"
+      },
+      "trick": {
+        "caption": "Le couple de l'aimant selon la vitesse, les deux échelles logarithmiques : en haut la jante de gadolinium dans l'eau à 40 °C, en dessous la jante de nickel dans une flamme de 700 °C, toutes deux à 0,22 T. En tirets, la résistance, qui croît avec la vitesse. Là où une courbe la rencontre, la roue tourne régulièrement.",
+        "axis_w": "vitesse angulaire (rad/s)",
+        "axis_tau": "couple (µN·m)",
+        "drag": "résistance b·ω",
+        "gadolinium": "gadolinium, eau 40 °C : {{n}} tr/min",
+        "nickel": "nickel, flamme 700 °C : {{n}} tr/min"
+      },
+      "play": {
+        "title": "Chauffer et laisser tourner",
+        "hint": "La roue tourne aussi vite qu'elle le fait régulièrement au bout d'un moment. Choisissez le métal et réglez la chaleur, l'aimant et la pièce.",
+        "metal": "Jante en",
+        "metal_gadolinium": "gadolinium",
+        "metal_nickel": "nickel",
+        "water": "Eau tiède",
+        "water_hint": "La température de l'eau où plonge la jante à côté de l'aimant. Le repère : 40 °C, comme chez Kishore et ses collègues.",
+        "flame": "Flamme",
+        "flame_hint": "La température qu'atteint une jante immobile dans la flamme. Sous environ 600 °C la jante de nickel ne fait que se traîner. Les repères : 600 °C et 700 °C.",
+        "field": "Aimant",
+        "field_hint": "Le champ le plus fort de l'aimant sur la jante. Le repère : 0,22 T, le maximum que Kishore et ses collègues ont trouvé sur leur anneau.",
+        "room": "Pièce",
+        "room_hint": "La température de l'air qui refroidit la jante. Le gadolinium perd son magnétisme à 20 °C : dans une pièce plus fraîche, sa jante revient à l'aimant plus aimantée. Le repère : 20 °C.",
+        "caption": "À gauche, la roue de côté, la jante bleue là où elle est la plus froide jusqu'au rouge là où elle est la plus chaude ; les couleurs restent en place pendant que la jante les traverse. Les flèches montrent la traction de l'aimant sur la jante. À droite, l'aimantation de la jante dans le plein champ de l'aimant selon sa température, en tirets le point de Curie ; en bleu la jante là où elle revient à l'aimant, en rouge là où elle sort de la chaleur.",
+        "speed_tile": "Vitesse",
+        "per_minute": "tr/min",
+        "rest_tile": "Couple à l'arrêt",
+        "in_tile": "Jante de retour à l'aimant",
+        "out_tile": "Jante en sortant de la chaleur",
+        "power_tile": "Puissance contre la résistance",
+        "heat_tile": "Chaleur dans la jante",
+        "eta_tile": "Rendement",
+        "carnot_tile": "Limite de Carnot",
+        "status": {
+          "still": "La roue reste immobile : sans différence de température, l'aimant tire la jante autant des deux côtés.",
+          "creeps": "La roue se traîne, un tour en {{min}} min : la flamme ne porte la jante à côté de l'aimant qu'à {{out}} °C, à peine assez pour que l'aimant la tire moins.",
+          "gadolinium": "La roue tourne à {{rpm}} tr/min. La jante arrive à l'aimant à {{in}} °C et sort de l'eau à {{out}} °C : cette petite différence suffit.",
+          "nickel": "La roue tourne à {{rpm}} tr/min. La jante arrive à l'aimant à {{in}} °C et sort de la flamme à {{out}} °C : cette petite différence suffit."
+        }
+      },
+      "model": {
+        "intro": "Dans le nickel et le gadolinium, les moments magnétiques des atomes s'alignent les uns les autres. La chaleur les dérange, et au point de Curie cet ordre mutuel ne tient plus : au-dessus, seul un champ extérieur aimante le métal, et faiblement. Pierre Weiss l'a décrit en 1907 par un champ moyen : chaque moment se trouve dans le champ de l'aimant et dans un champ aussi fort que l'aimantation elle-même.",
+        "mean_field": "La part m de l'aimantation complète suit de la fonction de Brillouin B_J de ce que le moment μ gagne en énergie face à la chaleur k_B·T : du champ B et du champ moyen, qui croît avec m. m figure des deux côtés ; la page la trouve par la méthode de Newton.",
+        "mean_field_numbers": "Le nickel (J = 1/2, 0,61 magnéton de Bohr par atome, 517 kA/m au complet) perd sa propre aimantation à 627 K, 354 °C ; froid, il en a 97 %. Le gadolinium (J = 7/2, 7,55 magnétons de Bohr, 2118 kA/m au complet) la perd à 293,2 K, 20 °C : à température ambiante il n'en a presque pas en propre, et seul le champ de l'aimant l'aimante.",
+        "soft": "Un métal doux dans un champ ne s'aimante pas complètement : ses domaines ne tournent que jusqu'à ce qu'il ne reste plus de champ à l'intérieur, B − μ₀·N·M = 0. Ce n'est que lorsque la chaleur fait descendre sa propre aimantation en dessous que le champ moyen fixe M. La jante compte comme un long barreau traversé par le champ, N = 1/2.",
+        "soft_numbers": "Le nickel froid prend 350 kA/m dans un champ de 0,22 T, exactement ce que le champ demande ; à 200 °C c'est encore pareil. Ce n'est que plus chaud que la chaleur fait descendre son aimantation en dessous. La jante de gadolinium a 227 kA/m à 20 °C, et dans l'eau à 40 °C encore 44 kA/m.",
+        "pull": "L'aimant attire un morceau aimanté là où son champ est plus fort, avec la force M·dB/ds par mètre cube le long de la jante (Thompson et ses collègues). Additionnée sur toute la jante, elle donne le couple. Si la jante est partout à la même température, les côtés s'annulent. Si elle est plus aimantée là où le champ monte que là où il descend, il reste un couple : l'aire de la boucle que parcourt la jante dans la figure du champ et de l'aimantation. Le champ de l'aimant est supposé ici, une courbe en cloche de σ = 5 mm.",
+        "pull_numbers": "Sur l'anneau de cette page, le mince anneau de gadolinium de Kishore et ses collègues (4,5 mm² de section, à 23,75 mm de l'axe), l'aimant tire à l'arrêt avec 2,56 mN·m : la jante froide vers le champ, tandis que la jante dans l'eau résiste à peine.",
+        "heat": "La jante est mince et à une seule température dans toute sa section. Dans la source de chaleur elle approche de sa température, dans l'air de celle de la pièce, chaque fois selon la loi de Newton. La constante de temps croît avec la chaleur que le métal stocke par mètre cube et avec son épaisseur, et diminue avec le coefficient de transfert h : 10 dans l'air, 100 dans une flamme, 500 W/(m²·K) dans l'eau, supposés.",
+        "heat_numbers": "La jante de gadolinium prend la température de l'eau avec τ_h = 1,86 s et cède sa chaleur à l'air avec τ_a = 93 s ; la jante de nickel dans la flamme avec 19,8 s et dans l'air avec 198 s.",
+        "speed": "Une résistance qui croît avec la vitesse (supposée, b = 1,5 µN·m·s, palier et air ensemble) freine la roue. Elle tourne régulièrement là où le couple de l'aimant l'égale. En moteur thermique, elle donne τ·ω à la résistance ; la source de chaleur donne à la jante ce qu'elle prend entre l'entrée et la sortie. Aucun moteur entre ces deux températures ne peut faire plus que la limite de Carnot.",
+        "speed_numbers": "La roue de cette page tourne à 29,5 tr/min, 3,09 rad/s. Sa jante arrive à l'aimant à 35,5 °C et sort de l'eau à 35,8 °C : elle est chaude de part en part et ne varie que d'un tiers de degré, et cela suffit. Elle donne à la résistance 14,3 µW des 0,196 W que l'eau lui donne : 0,0073 %, là où Carnot permet 6,4 %."
+      },
+      "computed": {
+        "system": "En tournant régulièrement, la jante a toujours la même température à chaque endroit. Comme un morceau avance de v·dt en un temps dt, la loi de Newton devient une équation différentielle du premier ordre le long de la jante : vers T_h dans la chaleur, vers T_a dans l'air.",
+        "loop": "Sur chaque tronçon la solution est une exponentielle ; e_h et e_a sont les facteurs dont se réduit l'écart à T_h au-dessus de la chaleur et à T_a dans l'air. Comme la jante doit avoir la même température après un tour, la boucle se ferme, et la température en sortant de la chaleur est T_out.",
+        "solved": "Le couple est l'intégrale de M·dB/ds sur la jante, par la règle de Simpson sur les tronçons avant la source de chaleur, au-dessus d'elle et après. La page trouve la vitesse en divisant par deux depuis le rapide jusqu'à ce que le couple dépasse la résistance, puis en divisant par deux entre les deux : ainsi se stabilise une roue lancée froide qui ralentit pendant que sa jante se réchauffe. Le navigateur calcule les mêmes formules.",
+        "left_out": "Laissés de côté : la chaleur qui circule le long de la jante, et qu'à grande vitesse seule sa surface chauffe et refroidit ; la chaleur que le champ lui-même produit dans le gadolinium ; l'hystérésis ; une perte de chaleur qui croît avec la vitesse ; la forme exacte du champ, les rayons et l'axe. La page montre la roue en marche régulière : calculée pas à pas, la jante de ce modèle garde ses taches chaudes plus d'un tour, elles reviennent à l'aimant du côté froid et tirent en sens contraire, et la roue ne se stabilise jamais. Sur une vraie jante, la conduction de la chaleur égalise cela."
+      },
+      "sweet": {
+        "trick": "L'aimant ne tire que sur du métal aimanté. La chaleur ôte son magnétisme à la jante à côté de l'aimant, la jante froide de l'autre côté le garde : elle est attirée dans le champ, la chaude ne résiste pas, et la roue tourne. Ce faisant, elle amène elle-même de la jante froide et emporte la chaude. La roue est un moteur thermique dont la jante est le fluide de travail : aimantée quand elle entre froide dans le champ, désaimantée quand elle en sort chaude.",
+        "numbers": "Plus elle tourne vite, moins chaque morceau reste dans la chaleur, plus sa différence est petite et plus la traction est faible : depuis 2,56 mN·m à l'arrêt, le couple baisse jusqu'à égaler la résistance. Ainsi la jante de gadolinium tourne à 29,5 tr/min, celle de nickel dans une flamme de 700 °C à 45,4 tr/min. À 600 °C la jante de nickel tourne à 11,4 tr/min, à 580 °C elle ne fait que se traîner : seule une flamme qui porte la jante bien au-delà de 250 °C lui ôte assez d'aimantation."
+      },
+      "symbols": {
+        "m": "part de l'aimantation complète",
+        "BJ": "fonction de Brillouin",
+        "J": "nombre quantique de moment cinétique du moment",
+        "mu": "moment magnétique complet d'un atome",
+        "B": "champ de l'aimant",
+        "kB": "constante de Boltzmann",
+        "T": "température et point de Curie",
+        "M": "aimantation de la jante",
+        "M0": "aimantation complète, tous les moments alignés",
+        "N": "facteur démagnétisant, 1/2",
+        "mu0": "constante magnétique",
+        "tau": "couple",
+        "A": "section de la jante",
+        "R": "rayon jusqu'au milieu de la jante",
+        "s": "chemin le long de la jante depuis le centre de l'aimant",
+        "V": "volume de la jante",
+        "B0": "champ le plus fort sur la jante",
+        "sigma": "largeur du champ",
+        "Tha": "température de la source de chaleur et de la pièce",
+        "tauha": "constantes de temps dans la chaleur et dans l'air",
+        "rhoc": "chaleur que le métal prend par mètre cube et kelvin",
+        "VS": "métal sous chaque mètre carré de surface",
+        "h": "coefficient de transfert thermique",
+        "t": "temps",
+        "omega": "vitesse angulaire",
+        "b": "résistance par vitesse angulaire",
+        "v": "vitesse de la jante",
+        "Tinout": "température de la jante en entrant dans la chaleur et en sortant",
+        "eta": "rendement et limite de Carnot",
+        "L": "longueur de jante dans la chaleur, 10 mm",
+        "e": "facteurs exp(−L/(v·τ_h)) et exp(−(2πR − L)/(v·τ_a))"
+      }
+    },
+    "checks": {
+      "cases": {
+        "curie": {
+          "exponent": {
+            "title": "Le nickel à son point de Curie : exposant 0,51",
+            "setting": "La jante de nickel de la page ; lu sans champ, 0,1 % et 0,01 % sous 627 K.",
+            "reads": "Wikipédia : près de la température de Curie, l'aimantation spontanée tombe comme (T_C − T)^β ; mesuré, l'exposant vaut 0,34 pour le fer et 0,51 pour le nickel. Dans le modèle du champ moyen, β = 1/2.",
+            "why": "Confronte le champ moyen de la page à la mesure sur le nickel : 0,4998 contre 0,51, 2,0 % d'écart, 5 % permis. Le champ moyen laisse de côté les fluctuations des voisins ; pour le nickel cela compte peu."
+          },
+          "paramagnet": {
+            "title": "Le gadolinium au-dessus de son point de Curie : 7,98 magnétons de Bohr",
+            "setting": "Le gadolinium de la page à 600 K dans 0,01 T, sans démagnétisation.",
+            "reads": "Nigh, Legvold et Spedding (1963) ont mesuré sur des monocristaux un moment complet de 7,55 magnétons de Bohr par atome et, dans le domaine paramagnétique, un moment effectif de 7,98. Kishore et ses collègues : J = 7/2.",
+            "why": "Teste la page là où seul le champ aimante le gadolinium : le champ moyen fait de 7,55 et J = 7/2 un moment effectif de 8,56, 7,3 % au-dessus de la mesure, 10 % permis. Sur la page, l'aimant tire donc le gadolinium chaud plutôt un peu trop fort."
+          },
+          "work": {
+            "title": "Travail par tour entre 22 et 40 °C : 3,5 J/kg",
+            "setting": "La jante de gadolinium dans l'eau à 40 °C, 0,22 T, pièce à 22 °C.",
+            "reads": "Kishore et ses collègues (2019) ont intégré des courbes mesurées du gadolinium sur le cycle entre 0 et 0,22 T et entre 22 et 40 °C : environ 3,5 J/kg. Tantillo et ses collègues : le travail est l'aire entre les deux isothermes, W = μ₀∮M dH.",
+            "why": "Confronte le métal de la page au gadolinium mesuré : 3,73 J/kg, 6,5 % de plus, 10 % permis. Juste au-dessus de 22 °C, le champ moyen rend le gadolinium un peu plus magnétique que mesuré."
+          },
+          "carnot": {
+            "title": "Carnot entre 22 et 40 °C : 5,8 %",
+            "setting": "La jante de gadolinium dans l'eau à 40 °C, 0,22 T, pièce à 22 °C.",
+            "reads": "Kishore et ses collègues : le rendement de Carnot d'un moteur thermique entre 22 °C et 40 °C est de 5,8 %. Tantillo et ses collègues : η_Carnot = 1 − T_froid/T_chaud.",
+            "why": "Vérifie que la page calcule en kelvins : 1 − 295,15/313,15 = 5,75 %, à deux chiffres 5,8 % ; 0,9 % d'écart, 1 % permis."
+          },
+          "torque": {
+            "title": "Couple à l'arrêt : 2,56 mN·m",
+            "setting": "La roue de la page, immobile : gadolinium, eau à 40 °C, 0,22 T, pièce à 20 °C.",
+            "reads": "Thompson et ses collègues : la densité de force sur un morceau aimanté est (M·∇)B, le couple son intégrale ; à l'intérieur reste le champ H − N·M. Wikipédia : en travers d'un long cylindre, N = 1/2.",
+            "why": "Confronte la somme de la page le long de la jante à une somme sur le champ : à l'arrêt, chaque tronçon de jante vaut ∫M dB, et ensemble il reste A·R·∫(M froid − M chaud) dB de B(L) à B₀.",
+            "step": "Aucune source ne calcule une telle roue. Le long de la jante l'aimantation suit le champ, et là où aucun courant ne passe, (M·∇)B le long de la jante vaut M·dB/ds ; avec le bras R et la section A, cela donne le couple."
+          },
+          "cooling": {
+            "title": "De retour à l'aimant : 35,48 °C",
+            "setting": "La roue de la page tournant régulièrement à 29,5 tr/min.",
+            "reads": "Wikipédia : selon la loi de refroidissement de Newton, la température varie selon dT/dt = −(T − T_ambiante)/τ, τ = m·c/(h·A) ; le coefficient de transfert vaut 10 à 100 dans l'air, 500 à 10 000 W/(m²·K) dans l'eau.",
+            "why": "Confronte la solution fermée de la page à des pas de Runge-Kutta, tour après tour autour de la jante, jusqu'à ce que plus rien ne change.",
+            "step": "Aucune source ne calcule la jante. Chaque morceau suit la loi de Newton, vers 40 °C dans l'eau avec τ_h, vers 20 °C dans l'air avec τ_a ; en marche régulière, il retrouve la même température après un tour."
+          }
+        }
+      },
+      "symbols": {
+        "curie_M": "aimantation",
+        "curie_T": "température et point de Curie",
+        "curie_beta": "exposant critique",
+        "curie_m": "part de l'aimantation complète en ε₁ et ε₂",
+        "curie_eps": "écart sous le point de Curie, en part",
+        "curie_chi": "susceptibilité μ₀M/B",
+        "curie_n": "atomes par mètre cube",
+        "curie_mu": "moment effectif et complet d'un atome",
+        "curie_constants": "constante magnétique, magnéton de Bohr, constante de Boltzmann",
+        "curie_J": "nombre quantique de moment cinétique, 7/2",
+        "curie_W": "travail par kilogramme et par tour",
+        "curie_B": "champ et champ le plus fort de l'aimant",
+        "curie_Tah": "température de la pièce et de la source de chaleur",
+        "curie_rho": "masse volumique",
+        "curie_etaC": "rendement de Carnot",
+        "curie_Tah_k": "pièce et source de chaleur en kelvins",
+        "curie_tau": "couple",
+        "curie_A": "section de la jante",
+        "curie_R": "rayon jusqu'au milieu de la jante",
+        "curie_s": "chemin le long de la jante",
+        "curie_L": "longueur de jante dans l'eau",
+        "curie_Trim": "température d'un morceau de jante",
+        "curie_tauh": "constantes de temps dans l'eau et dans l'air",
+        "curie_rhoc": "chaleur par mètre cube et kelvin",
+        "curie_VS": "métal sous chaque mètre carré de surface",
+        "curie_h": "coefficient de transfert thermique"
+      }
+    }
+  }
+}

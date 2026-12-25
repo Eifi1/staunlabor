@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "grover": {
+      "at": {
+        "boxes": "Molte scatole uguali, una è piena e nessun ordine rivela quale. Chi le apre una dopo l’altra ha bisogno in media di metà tentativi rispetto alle scatole. Con un milione di scatole è mezzo milione.",
+        "machine": "Un computer quantistico può chiedere di tutte le scatole insieme. Alla fine però se ne legge una sola, e all’inizio sarebbe pescata alla cieca. Nel 1996 Lov Grover trovò il modo di far risaltare prima la scatola piena: ribaltare, riflettere, ripetere.",
+        "you": "Qui percorre Lei stesso i giri, con da 4 a poco più di un milione di scatole. Quando misura? Troppo presto non va bene, troppo tardi nemmeno."
+      },
+      "view_scene": "Una barra verso l’alto o il basso per ogni scatola, la media tratteggiata, sotto le scatole",
+      "view_chart": "Probabilità di una scatola piena secondo i giri: sale, scende e risale; a mano cresce piano",
+      "view_turn": "Una freccia che ogni giro ruota dello stesso angolo: quasi dritta dopo 6 giri, quasi piatta dopo 12",
+      "scene": {
+        "mean": "media",
+        "chance": "Probabilità",
+        "opened": "Misurato:",
+        "full": "piena!",
+        "empty": "vuota",
+        "drawn": "Disegnate: {{drawn}} scatole su {{boxes}}"
+      },
+      "chart": {
+        "quantum": "con i giri di Grover",
+        "by_hand": "a mano, con altrettante domande",
+        "axis": "Giri",
+        "caption": "La probabilità che una misura dopo tanti giri colga una scatola piena. A mano significa: aprire altrettante scatole e, se erano tutte vuote, indicarne un’altra alla cieca."
+      },
+      "turn": {
+        "full": "scatola piena",
+        "empty": "tutte le vuote insieme",
+        "caption": "64 scatole, una piena. Il numero accanto a ogni freccia dice dopo quanti giri sta così."
+      },
+      "play": {
+        "title": "Cercare giro dopo giro",
+        "hint": "Ogni giro è fatto di ribaltamento e riflessione. Misuri quando vuole; poi tutto ricomincia da capo.",
+        "flip": "Ribalta",
+        "mirror": "Rifletti",
+        "measure": "Misura",
+        "to_best": "Al giro migliore",
+        "caption": "Una barra per scatola, la sua ampiezza. Il suo quadrato è la probabilità che una misura dia quella scatola. Ribaltare capovolge le barre delle scatole piene, riflettere le specchia tutte sulla linea tratteggiata. Solo Lei vede dov’è la scatola piena.",
+        "qubits": "Qubit",
+        "qubits_hint": "Ogni qubit in più raddoppia il numero di scatole. Ora: {{boxes}}.",
+        "hits": "Scatole piene",
+        "hits_hint": "Se ce n’è più d’una, il momento migliore arriva prima. Bisogna dunque sapere quante sono.",
+        "box": "La scatola piena è la numero",
+        "box_hint": "Nasconda il contenuto altrove: il metodo richiede altrettanti giri. Le altre scatole piene stanno a distanze uguali.",
+        "boxes": "Scatole",
+        "asked": "Domande finora",
+        "chance": "Probabilità se misura ora",
+        "classical": "Probabilità a mano, altrettante domande",
+        "best": "Giro migliore",
+        "best_chance": "Probabilità allora",
+        "classical_mean": "Scatole a mano, in media",
+        "status": {
+          "start": "Tutte le barre sono uguali. Misurare ora è pescare alla cieca: probabilità {{chance}}%.",
+          "flipped": "Giro {{under_way}}, ribaltato. Le probabilità non cambiano ancora: {{chance}}%. Ora si riflette.",
+          "climb": "Giri finora: {{rounds}}. Probabilità: {{chance}}%. Sale ancora.",
+          "best": "Giri finora: {{rounds}}. Probabilità: {{chance}}%. È il primo massimo: misuri ora!",
+          "past": "Giri finora: {{rounds}}. Probabilità: {{chance}}%. Al giro {{best}} era del {{top}}%, con meno domande.",
+          "spoiled": "Giri finora: {{rounds}}. Probabilità: solo {{chance}}%. Cercato troppo a lungo: al giro {{best}} era del {{top}}%.",
+          "again": "Giri finora: {{rounds}}. Probabilità: {{chance}}%. È di nuovo almeno alta quanto al giro {{best}}, ma è costata più domande.",
+          "useless": "Giri finora: {{rounds}}. Probabilità: {{chance}}%. Scatole piene: {{hits}} su {{boxes}}. Con così tante nessun giro aiuta: pescare alla cieca è imbattibile.",
+          "fast": "Giro dopo giro, fino al primo massimo ne servono {{best}} …",
+          "found": "Domande poste: {{under_way}}. La misura dà la scatola {{box}}, ed è piena! La probabilità era del {{chance}}%.",
+          "missed": "Domande poste: {{under_way}}. La misura dà la scatola {{box}}, ed è vuota. La probabilità di una piena era del {{chance}}%. Tutte le altre barre sono sparite, si ricomincia."
+        }
+      },
+      "sweet": {
+        "answer": "Un computer quantistico non è più veloce in tutto, ma in certi compiti per i quali qualcuno ha trovato un calcolo adatto. Uno di questi è cercare senza alcun ordine: il numero di scatole diventa all’incirca la sua radice. Nello scomporre grandi numeri in fattori il vantaggio sui metodi noti è ancora molto maggiore; lo mostrò Peter Shor nel 1994. E se una lista è ordinata, venti domande per un milione di nomi bastano anche a un computer comune.",
+        "trick": "A ogni scatola appartiene una barra. Il suo quadrato è la probabilità che la misura dia quella scatola. La domanda «Sei piena?» ribalta solo la barra della scatola piena. Il suo quadrato resta uguale, e una misura non si accorge di nulla. Solo la riflessione sulla media sfrutta la differenza: la barra ribaltata sta molto sotto la media e poi sporge altrettanto al di sopra.",
+        "root": "Perché la radice? A mano, con 64 scatole, ogni scatola aperta aggiunge una probabilità di 1/64. Un giro invece allunga la barra, all’inizio di quasi 2/√64 = 1/4, e solo il suo quadrato è la probabilità. Perciò bastano 6 giri per portare la barra da 1/8 a quasi 1.",
+        "turn": "Disegnato come freccia, ogni giro è una rotazione dello stesso angolo, poco più di 14° con 64 scatole. L’altezza della freccia è la barra della scatola piena. Dopo 6 giri sta quasi dritta e la probabilità è del 99,7%. Dopo 12 giri è quasi piatta, e la probabilità è scesa allo 0,01%. Chi cerca troppo a lungo perde dunque di nuovo ciò che aveva trovato.",
+        "cannot": "Provare tutto in una volta e poi leggere tutte le risposte: neppure un computer quantistico può farlo. Una misura dà una sola scatola, poi le altre barre sono sparite. Misuri subito all’inizio, ed è pescare alla cieca. È anche dimostrato che per questa ricerca non esiste metodo quantistico che arrivi con la stessa sicurezza con meno domande (Christof Zalka, 1997).",
+        "real": "Fin qui il calcolo con qubit senza difetti. Nel 2017 Caroline Figgatt e i suoi colleghi eseguirono un giro con tre qubit fatti di ioni intrappolati, cioè con otto scatole. Quella giusta uscì in media nel 39 o nel 44% dei casi, secondo come era costruita la domanda. Il calcolo dice 78%; a mano, con una domanda, è il 25%. Per grandi ricerche il vantaggio della radice è ritenuto finora troppo piccolo per compensare l’onere dei computer quantistici attuali.",
+        "more": "Exhibit affini:"
+      },
+      "model": {
+        "intro": "n qubit portano un numero per ciascuna delle 2ⁿ scatole, l’ampiezza; nel disegno è la barra. Una misura dà esattamente una scatola, ciascuna con il quadrato della sua ampiezza come probabilità.",
+        "start": "All’inizio tutte le scatole hanno la stessa ampiezza. La probabilità di una piena è la somma dei quadrati delle t scatole piene, dunque dapprima t/N.",
+        "round": "Un giro: la domanda inverte il segno delle scatole piene. Poi tutte le ampiezze si riflettono sulla media m. Ciò che stava sotto di un certo tratto sta poi sopra dello stesso tratto.",
+        "four": "Con quattro scatole si calcola a mente. Tutte le ampiezze sono ½. Ribaltata: una volta −½, tre volte ½, media ¼. Riflesse: 2 · ¼ + ½ = 1 per la piena, 2 · ¼ − ½ = 0 per le vuote. Una sola domanda, e la misura coglie di sicuro.",
+        "closed": "La probabilità dopo r giri in una riga. L’angolo cresce di 2θ a ogni giro, perciò la probabilità sale e scende come un’onda. La formula fu trovata da Michel Boyer, Gilles Brassard, Peter Høyer e Alain Tapp nel 1996.",
+        "best": "Sono all’incirca i giri fino al primo massimo se solo poche scatole sono piene. Per 2²⁰ scatole, poco più di un milione, sono 804, e poi la misura coglie quasi di sicuro. Con cento volte più scatole i giri sono solo dieci volte tanti.",
+        "unknown": "Per questo bisogna sapere quante scatole sono piene. Dopo 804 giri un’unica scatola piena sarebbe praticamente trovata. Ma se fossero quattro, la probabilità dopo gli stessi 804 giri sarebbe meno di una su un milione. Per un numero ignoto esistono metodi modificati."
+      },
+      "computed": {
+        "two": "Tutte le scatole piene hanno sempre la stessa ampiezza, e così tutte le vuote. Bastano perciò due numeri invece di 2ⁿ, e la pagina li ribalta e li riflette davvero giro dopo giro, anche con un milione di scatole. Questo non sostituisce un computer quantistico: la pagina sa fin dall’inizio quale scatola è piena.",
+        "by_hand": "A mano, per confronto. A sinistra quante scatole si aprono in media finché ce n’è una piena. A destra la probabilità con una scatola piena se se ne sono aperte q e poi se ne indica un’altra alla cieca; così conta anche il gruppo di Figgatt.",
+        "draw": "La misura è un numero casuale da un generatore con seme (Mulberry32). Secondo i quadrati delle ampiezze cade su una delle scatole.",
+        "left_out": "Qui ogni passo è senza errori. Una domanda conta come una, anche se la macchina può guardare due volte per giro: una per la risposta, una per cancellare i risultati intermedi. Contando così, con un milione di scatole sarebbero 1608 sguardi invece di 804. Quanto duri una domanda il modello non lo dice.",
+        "list": "Manca anche come le scatole entrano nella macchina. Leggere prima una lunga lista può durare molto più che cercarvi. Il metodo si presta perciò piuttosto a domande la cui risposta si può calcolare, per esempio se una soluzione soddisfa tutte le condizioni di un rompicapo."
+      },
+      "symbols": {
+        "N": "numero di scatole",
+        "n": "numero di qubit",
+        "v": "ampiezza di ogni scatola piena",
+        "l": "ampiezza di ogni scatola vuota",
+        "P": "probabilità che una misura dia una scatola piena",
+        "t": "numero di scatole piene",
+        "m": "media di tutte le ampiezze dopo il ribaltamento",
+        "Pr": "probabilità dopo r giri",
+        "r": "numero di giri",
+        "theta": "metà dell’angolo di un giro",
+        "r1": "giri fino al primo massimo",
+        "qmean": "scatole aperte in media",
+        "K": "probabilità a mano dopo q scatole aperte",
+        "q": "scatole aperte"
+      }
+    },
+    "checks": {
+      "cases": {
+        "grover": {
+          "four": {
+            "title": "Quattro scatole: certo dopo un giro",
+            "setting": "2 qubit, una scatola piena, un giro.",
+            "reads": "Se è pieno esattamente un quarto delle scatole, un solo giro ne trova di sicuro una piena.",
+            "why": "Verifica ribaltamento e riflessione su numeri da calcolo mentale. A mano: sin θ = ½, θ = 30°, e sin² 90° = 1."
+          },
+          "eight": {
+            "title": "Otto scatole: 78% dopo una domanda",
+            "setting": "3 qubit, una scatola piena, un giro.",
+            "reads": "Dopo un giro l’ampiezza della scatola piena è 5/(4√2), il suo quadrato 78,125%.",
+            "why": "Verifica un giro che non arriva del tutto alla meta. A mano: 25/32 = 0,78125. È l’esperimento svolto nel 2017 con tre qubit reali; arrivò solo al 39–44%."
+          },
+          "blind": {
+            "title": "A mano: 13 su 28",
+            "setting": "3 qubit, due scatole piene, un giro; si verifica la probabilità a mano con una domanda.",
+            "reads": "A mano si coglie in 13 casi su 28, 46,4%; con un giro del metodo è il 100%.",
+            "why": "Verifica il confronto con cui la pagina si misura. A mano: sbagliare due volte è 6/8 · 5/7 = 15/28, restano dunque 13/28."
+          },
+          "million": {
+            "title": "Un milione di scatole: 804 giri",
+            "setting": "20 qubit, una scatola piena, 804 giri.",
+            "reads": "Con 2²⁰ scatole, una delle quali piena, il successo è quasi certo dopo 804 giri.",
+            "why": "Verifica il giro migliore, il numero dietro le «circa 800 domande». A mano: π/4 · 1024 = 804,2."
+          },
+          "early": {
+            "title": "Fermarsi prima: 84% dopo 596 giri",
+            "setting": "20 qubit, una scatola piena, 596 giri.",
+            "reads": "Se ci si ferma già dopo 596 giri, la probabilità di successo è 0,8442.",
+            "why": "Verifica la salita ben prima del massimo. Chi ricomincia dopo un insuccesso ha così bisogno in media di 596/0,8442 ≈ 706 giri, ancora meno di 804."
+          },
+          "late": {
+            "title": "Cercato troppo a lungo: 9,5% dopo 1448 giri",
+            "setting": "20 qubit, una scatola piena, 1448 giri, cioè √(2N).",
+            "reads": "Dopo r giri la probabilità è sin²((r + ½) · 2θ). Dopo √(2N) giri è scesa a meno del 9,5%.",
+            "why": "Verifica che più giri tornano a nuocere e se in 1448 giri si accumulano errori di arrotondamento. A mano: 0,0945."
+          }
+        }
+      },
+      "symbols": {
+        "grover_P": "probabilità di una scatola piena dopo tanti giri",
+        "grover_theta": "metà dell’angolo di un giro",
+        "grover_K": "probabilità a mano dopo una scatola aperta",
+        "grover_r": "giri fino al primo massimo"
+      }
+    }
+  }
+}

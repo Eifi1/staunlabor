@@ -1,0 +1,191 @@
+{
+  "experiments": {
+    "tuningfork": {
+      "at": {
+        "fork": "Eine grosse Stimmgabel aus Stahl, ihre Zinken einen halben Meter lang und vier Zentimeter dick, steht auf ihrem Stiel. Sie schwingt rund 130-mal pro Sekunde.",
+        "strike": "Mit einem harten Schlägel angeschlagen, scheppert sie: Zum Grundton kommen hohe Obertöne, die nicht zu ihm passen. Sie klingen schnell ab, und ein reiner Ton bleibt.",
+        "turn": "Wer die klingende Gabel am Ohr um ihren Stiel dreht, hört sie in manchen Richtungen laut, in anderen fast gar nicht."
+      },
+      "view_fork": "Die Gabel von der Seite, mit der Biegung jeder Schwingung",
+      "view_field": "Die Gabel von oben, mit ihrem Schallfeld",
+      "view_spectrum": "Die drei Töne am Ohr",
+      "view_trick": "Wie die drei Töne nach einem harten Schlag abklingen",
+      "play": {
+        "title": "Die Stimmgabel am Ohr",
+        "hint": "Tippen Sie auf eine Zinke, um sie dort anzuschlagen, oder wählen Sie einen Schlägel. Drehen Sie dann die Gabel gegen das Ohr und suchen Sie die leisen Richtungen.",
+        "mallet": "Schlägel",
+        "mallets": {
+          "soft": "Gummi (weich)",
+          "hard": "Metall (hart)"
+        },
+        "strike": "Anschlagen",
+        "quiet": "Zur leisesten Richtung",
+        "at": "Anschlagstelle, Anteil der Zinke vom Joch",
+        "at_hint": "Die Seite beginnt an der Spitze. Die Marke bei 78.3 % ist der Knoten des Klangtons: Dort angeschlagen, fehlt er.",
+        "length": "Länge der Zinken",
+        "length_hint": "Die Seite beginnt bei 50 cm, 4 cm dick: 130.0 Hz. Doppelt so lang klingt viermal tiefer; für 128 Hz braucht es 50.4 cm.",
+        "distance": "Abstand des Ohrs",
+        "distance_hint": "Gemessen von der Mitte zwischen den Zinken. Die Marken: 5 cm, dicht am Ohr, und 70 cm, eine Armlänge.",
+        "turn": "Drehung der Gabel gegen das Ohr",
+        "turn_hint": "0° heisst: Das Ohr liegt auf der Linie durch beide Zinken; 90°: quer dazu. Die Marke bei 45° liegt genau dazwischen.",
+        "fundamental": "Grundton",
+        "clang": "Klangton",
+        "times": "{{ratio}}-mal der Grundton",
+        "decay": "Abklingzeit Grundton",
+        "decay_clang": "Abklingzeit Klangton",
+        "pure": "Rein nach",
+        "kr": "k·r des Grundtons",
+        "at_ear": "Grundton am Ohr",
+        "quietest": "Leiseste Richtung",
+        "caption": "Links die Gabel von der Seite, massstäblich: an jeder Zinke die Biegung jeder Schwingung, so weit sie gerade schwingt, stark überhöht (Grundton dick); Kreise: die Knoten des Klangtons und der dritten Schwingung. Rechts die Gabel von oben, das Ohr rechts: wie laut der Grundton (Fläche) und der Klangton (gestrichelt) in jeder Richtung im Abstand des Ohrs sind, bezogen auf die Richtung der Zinken; der Punkt: der Grundton am Ohr.",
+        "sound_hint": "Spielt die drei Töne, so laut sie gerade am Ohr sind; ein Ton über 4 kHz bleibt stumm.",
+        "status": {
+          "ringing": "{{t}} s nach dem Schlag: der Klangton {{clang}} dB, die dritte Schwingung {{third}} dB gegen den Grundton. Rein ab {{pure}} s.",
+          "pure": "{{t}} s nach dem Schlag: rein. Zu hören ist nur noch der Grundton, {{hz}} Hz; die Obertöne liegen über 40 dB darunter.",
+          "ear": "Das Ohr {{r}} entfernt, die Gabel um {{turn}}° gedreht: der Grundton {{db}} dB gegen die Richtung der Zinken."
+        }
+      },
+      "spectrum": {
+        "axis_db": "dB",
+        "caption": "Jeder Balken so hoch, wie laut die Schwingung jetzt am Ohr ist, bezogen auf den Grundton beim Schlag in Richtung der Zinken; darunter ihre Frequenz in Hz. Gestrichelt: 40 dB unter dem Grundton. Liegen beide Obertöne darunter, gilt der Ton als rein."
+      },
+      "trick": {
+        "axis_db": "dB",
+        "pure": "rein nach {{s}} s",
+        "caption": "Hart an der Spitze angeschlagen und 5 cm entfernt in Richtung der Zinken gehört: wie laut jede Schwingung in den ersten drei Sekunden ist. In Dezibel fällt jede geradlinig, umso steiler, je höher sie schwingt. Gestrichelt: Ab hier liegen beide Obertöne mehr als 40 dB unter dem Grundton."
+      },
+      "model": {
+        "intro": "Die Gabel der Seite ist aus Stahl (200 GPa, 7900 kg/m³), ihre Zinken sind 50 cm lang und 4 cm dick. Jede Zinke ist ein Balken, am Joch eingespannt und an der Spitze frei; in den Schwingungen, die man hört, bewegen sich die beiden Zinken stets gegeneinander.",
+        "beam": "Die Balkengleichung von Euler und Bernoulli: Die Biegesteifigkeit zieht die Zinke zurück, ihre Masse hält sie in Bewegung. Am Joch hat sie weder Auslenkung noch Neigung, an der Spitze weder Biegemoment noch Querkraft.",
+        "tones": "Nur für bestimmte Werte β_n·L erfüllt eine Schwingung alle vier Bedingungen, und jede schwingt mit ihrer eigenen Frequenz. Für eine rechteckige Zinke der Dicke b in Schwingrichtung ist I/A = b²/12.",
+        "roots": "Die ersten Lösungen sind β₁L = 1.8751, β₂L = 4.6941 und β₃L = 7.8548. Darum liegen die Obertöne beim 6.267- und 17.547-fachen des Grundtons, nicht beim Doppelten und Dreifachen wie bei einer Saite; die alte Faustregel 25/4 = 6¼ liegt 0.27 % darunter. Auf der Gabel der Seite sind das 130.0 Hz, 815.0 Hz und 2282 Hz. Doppelt so lange Zinken klingen viermal tiefer; für 128 Hz braucht es 50.4 cm.",
+        "shape": "Die Biegung jeder Schwingung entlang der Zinke, ξ vom Joch zur Spitze. Ihr Quadrat ergibt über die Zinke gemittelt 1, ihre Spitze schwingt ±2.",
+        "nodes": "Die zweite Schwingung, der Klangton, hat einen Knoten bei 0.783 der Zinke, 0.217 vor der Spitze; die dritte hat zwei, bei 0.504 und 0.868.",
+        "strike_intro": "Ein Schlag stösst die Zinke an einer Stelle ξ₀ an. Jede Schwingung bekommt davon so viel, wie sie dort selbst ausschlägt, mal dem Anteil des Kraftstosses bei ihrer Frequenz. Die Kraft des Schlägels steigt und fällt als halbe Sinuswelle der Dauer T (angenommen: 0.05 ms für Metall, 2 ms für Gummi).",
+        "strike": "Die Energie jeder Schwingung nach dem Schlag. S ist der Betrag der Fourier-Transformierten der halben Sinuswelle, geteilt durch ihren Kraftstoss (hergeleitet). Ist der Schlag kurz, ist S für jede Schwingung fast 1; ist er lang, verpasst er die hohen.",
+        "decay_intro": "Hart an der Spitze angeschlagen, bekommt jede Schwingung fast dieselbe Energie. Weich angeschlagen, bleibt der Klangton 27.1 dB und die dritte Schwingung 51.7 dB unter dem Grundton. Auf dem Knoten angeschlagen, fehlt der Klangton; in der Mitte der Zinke angeschlagen, bekommt er 6.4 dB mehr als der Grundton.",
+        "decay": "Jede Schwingung verliert bei jedem Hin und Her denselben Anteil ihrer Energie; die Güte Q sagt, wie wenig. Stimmgabeln haben eine Güte um 1000; dass jede ihrer Schwingungen dieselbe hat, ist angenommen. In der Zeit τ fällt der Ausschlag auf 1/e: 2.45 s beim Grundton, 0.39 s beim Klangton, 0.14 s bei der dritten Schwingung. Pro Sekunde verlieren sie 3.5, 22.2 und 62.3 dB.",
+        "field_intro": "In ihrem Grundton ist die Gabel ein linearer Quadrupol: Jede Zinke schiebt die Luft vor sich her wie ein Dipol, und die beiden Dipole schwingen gegeneinander auf derselben Linie (Russell 2000).",
+        "field": "Der Schalldruck im Abstand r und unter dem Winkel θ zur Linie durch beide Zinken, in Russells Form. Die Seite teilt ihn durch seinen Wert in Richtung der Zinken. Dass jeder Oberton, dessen Zinken ebenfalls gegeneinander schwingen, mit seinem eigenen k gleich abstrahlt, ist hergeleitet.",
+        "limits": "Nahe der Gabel (k·r klein) ist der Druck proportional zu 3cos²θ − 1: Er verschwindet bei 54.7° und ist quer zu den Zinken halb so gross wie in ihrer Richtung, 6.0 dB weniger. Weit weg (k·r gross) ist er proportional zu cos²θ: leise quer zu den Zinken. Die oft gelesene Erklärung mit 45° gilt für einen seitlichen Quadrupol, nicht für die Gabel.",
+        "quiet": "Die leiseste Richtung, hergeleitet: Mit u = 1 − 3cos²θ ist Russells Klammer, mal r², gleich u·(g + i·kr) − h; ihr Betrag ist bei u* am kleinsten. Für jedes k·r liegt u* zwischen −2 und 1.",
+        "numbers": "Die Gabel der Seite, das Ohr 5 cm entfernt: k·r = 0.119, leise bei 54.6°, dort 71 dB leiser als in Richtung der Zinken. Bei 70 cm, einer Armlänge, ist k·r = 1.67, die leiseste Richtung 54.2° und 11.4 dB leiser, quer 4.9 dB leiser: Für diese tiefe Gabel ist eine Armlänge noch nahe. Bei 2 m, k·r = 4.76, liegt sie bei 73.4° und 14.2 dB tiefer; je weiter weg, desto näher bei 90°."
+      },
+      "computed": {
+        "system": "Die Seite braucht keine Zeitschleife: Die Biegung der Zinke ist eine Summe ihrer Schwingungsformen, jede ein gedämpfter Schwinger, den der Schlag anstösst.",
+        "modal": "Jede Schwingungsform gehorcht einer eigenen Schwingungsgleichung zweiter Ordnung, gedämpft durch die Güte Q und angetrieben von der Kraft des Schlägels an der Anschlagstelle. Weil das Quadrat jeder Form über die Zinke gemittelt 1 ergibt, steht rechts nur ihr Wert bei ξ₀.",
+        "solved": "Die Formen sind die Eigenfunktionen der Balkengleichung, ihre Eigenwerte die Wurzeln β_n·L. Die Seite sucht sie in Schritten von 0.25 nach einem Vorzeichenwechsel von cos x + 1/cosh x und halbiert dann das Intervall, bis es sich nicht mehr halbieren lässt; die Knoten der Formen ebenso, in Schritten von 0.01 der Zinke. Nach dem Schlag schwingt jede Form mit ihrer Frequenz und klingt mit e^(−t/τ) ab, in geschlossener Form.",
+        "drawing": "Gerechnet wird in Ihrem Browser, mit denselben Formeln wie im Rechenkern der Seite. Die Biegungen an den Zinken sind stark überhöht. Der Ton spielt jede Schwingung als Sinus, so laut sie gerade am Ohr ist; die Lautstärke ist bei jedem Abstand gleich eingestellt, damit nur Richtung und Abklingen zählen.",
+        "left_out": "Weggelassen: wie gut jede Schwingung ihre Energie an die Luft abgibt und wie das Ohr sie gewichtet (die Seite zeigt die Energie, und der Ton spielt sie, wie sie ist); das Nachgeben von Joch und Stiel und die Hand; die Schwingungen über der dritten, die quer zur Gabel und die, in denen beide Zinken gleich schwingen; Ausschläge so gross, dass die Zinken steifer werden, und die Oktave, die der Stiel auf einem Tisch gibt; die Grösse der Gabel im Schallfeld, das als Punkt gerechnet ist, obwohl bei einer grossen Gabel die Zinken für die Obertöne nicht mehr nahe beieinander sind; und die Luft zwischen den Zinken, wo ein Kopf stecken könnte."
+      },
+      "sweet": {
+        "trick": "Der Trick: Jede Schwingung verliert bei jedem Hin und Her denselben Anteil ihrer Energie. Ein Oberton, der 6.27-mal so oft hin und her geht, verliert seine Energie darum 6.27-mal so schnell. In Dezibel fallen alle geradlinig, die hohen steil; übrig bleibt der Grundton.",
+        "numbers": "Hart an der Spitze angeschlagen, beginnen alle drei fast gleich stark. Nach einer Sekunde hat der Grundton 3.5 dB verloren, der Klangton 22.2 dB, die dritte Schwingung 62.3 dB. Nach 2.14 s liegen beide Obertöne mehr als 40 dB unter dem Grundton: Der Ton ist rein. Weich angeschlagen schon nach 0.69 s."
+      },
+      "symbols": {
+        "E": "Elastizitätsmodul des Stahls",
+        "I": "Flächenträgheitsmoment der Zinke",
+        "w": "Auslenkung der Zinke",
+        "x": "Ort entlang der Zinke, vom Joch an",
+        "mu": "Masse pro Länge der Zinke, ρ mal ihr Querschnitt",
+        "t": "Zeit",
+        "L": "Länge der Zinke",
+        "betaL": "n-te Lösung der Bedingung, ohne Einheit",
+        "fn": "Frequenz der n-ten Schwingung",
+        "b": "Dicke der Zinke in Schwingrichtung",
+        "rho": "Dichte des Stahls",
+        "phi": "Form der n-ten Schwingung",
+        "xi": "Ort entlang der Zinke als Anteil ihrer Länge",
+        "sigma": "Zahl, mit der die Spitze frei schwingt",
+        "En": "Energie der n-ten Schwingung nach dem Schlag",
+        "xi0": "Anschlagstelle als Anteil der Zinke vom Joch",
+        "S": "Anteil des Kraftstosses bei der Frequenz f",
+        "f": "Frequenz",
+        "T": "Dauer der Berührung des Schlägels",
+        "an": "Ausschlag der n-ten Schwingung",
+        "tau": "Zeit, in der der Ausschlag auf 1/e fällt",
+        "Q": "Güte",
+        "omega": "Kreisfrequenz der n-ten Schwingung, 2π·f_n",
+        "p": "Schalldruck",
+        "Aq": "Stärke der Quelle",
+        "r": "Abstand von der Mitte zwischen den Zinken",
+        "theta": "Winkel zur Linie durch beide Zinken",
+        "k": "Wellenzahl",
+        "i": "imaginäre Einheit",
+        "c": "Schallgeschwindigkeit, 343 m/s",
+        "thetaq": "leiseste Richtung, zwischen 0° und 90°",
+        "uq": "Wert von 1 − 3cos²θ, bei dem der Druck am kleinsten ist",
+        "gh": "Hilfsgrössen aus k·r",
+        "q": "Ausschlag der n-ten Form über die Zeit",
+        "F": "Kraft des Schlägels"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tuningfork": {
+          "fundamental": {
+            "title": "Der Grundton der Gabel: 130.047 Hz",
+            "setting": "Die Gabel der Seite: Stahl, Zinken 50 cm lang und 4 cm dick, hart an der Spitze angeschlagen.",
+            "reads": "Nach dem Balkenmodell von Euler und Bernoulli ist die Grundfrequenz einer Stimmgabel f = α²/(2πL²)·√(EI/(ρA)), α ≈ 1.875 die kleinste Lösung von cos α · cosh α = −1; I/A ist b²/12 für Zinken mit rechteckigem Querschnitt der Breite b in Schwingrichtung. Die Lösungen sind β₁L = 0.596864π, β₂L = 1.49418π … Stahl A36 hat einen Elastizitätsmodul von 200 GPa; die Dichte von Stahl liegt meist zwischen 7750 und 8050 kg/m³.",
+            "why": "Prüft den Grundton der Seite gegen die Formel der Quelle, mit der tabellierten Lösung und der Mitte des Dichtebereichs, 7900 kg/m³. Von Hand: (0.596864π)²/(2π · 0.5²) · 0.04 · √(200·10⁹/(12 · 7900)) = 130.047 Hz."
+          },
+          "clang": {
+            "title": "Der Klangton: 6.267-mal der Grundton",
+            "setting": "Die Gabel der Seite, hart an der Spitze angeschlagen: Grundton und Klangton fast gleich stark.",
+            "reads": "Die Lösungen sind β₁L = 0.596864π und β₂L = 1.49418π. Russell: Die zweite Schwingung eines frei-freien Stabs liegt beim 2.78-fachen des Grundtons, die eines einseitig eingespannten beim 6.26-fachen. Rossing, Russell und Brown: Die symmetrischen Schwingungen lassen sich als zwei eingespannte Balken beschreiben.",
+            "why": "Prüft, dass der Klangton kein ganzes Vielfaches des Grundtons ist: Die Frequenzen verhalten sich wie die Quadrate der Lösungen. Von Hand: (1.49418/0.596864)² = 6.26693; Russell schneidet auf 6.26 ab."
+          },
+          "node": {
+            "title": "Der Knoten des Klangtons: 0.783 der Zinke",
+            "setting": "Hart angeschlagen, genau auf dem Knoten des Klangtons: Der Klangton fehlt.",
+            "reads": "Die Form einer Schwingung ist ŵ_n = A₁[(cosh β_n x − cos β_n x) + (cos β_n L + cosh β_n L)/(sin β_n L + sinh β_n L) · (sin β_n x − sinh β_n x)]. Russell: Die zweite Schwingung hat einen Knoten ungefähr ein Viertel der Zinkenlänge vor dem freien Ende; dort angeschlagen, regt man den Grundton an, aber nicht die zweite Schwingung.",
+            "why": "Prüft, wo die Seite den Knoten des Klangtons zeichnet und wo ein Schlag ihn auslässt: bei 0.78344 der Zinke vom Joch, 0.217 vor der Spitze, Russells «ungefähr ein Viertel».",
+            "step": "Die Form der Quelle mit β₂L = 1.49418π ist in der Mitte der Zinke positiv und an der Spitze negativ; dazwischen wird sie null, gefunden durch 60-maliges Halbieren. Keine Quelle gibt den Ort als Zahl; Russell nennt ihn ungefähr."
+          },
+          "decay": {
+            "title": "Wie schnell der Grundton abklingt: 2.448 s",
+            "setting": "Die Gabel der Seite, hart an der Spitze angeschlagen.",
+            "reads": "Die Hüllkurve einer Schwingung fällt wie e^(−t/τ), mit τ = 2Q/ω_N. Stimmgabeln haben eine Güte um 1000. Wird die Stimmgabel angeschlagen, geht wenig Energie in die Obertöne, und sie klingen entsprechend schneller ab; übrig bleibt ein reiner Sinus beim Grundton.",
+            "why": "Prüft, dass die Seite die Zeit des Ausschlags nimmt, nicht die der Energie, die halb so lang ist. Von Hand: 2 · 1000/(2π · 130.047 Hz) = 2.4476 s."
+          },
+          "quiet_near": {
+            "title": "Nahe der Gabel: leise bei etwa 54°",
+            "setting": "Zinken von 27.63 cm, also 426 Hz wie Russells Gabel, das Ohr 5 cm entfernt: k·r = 0.390; die Gabel um 54° gedreht.",
+            "reads": "Russells Gleichung (4) für den Druck eines linearen Quadrupols, zweier gegenläufiger Dipole auf einer Linie: p(r,θ) = (A/r)[(1 − 3cos²θ)(ik/r − 1/r² + k²/3) − k²/3]. Für r = 0.05 m vor einer 426-Hz-Quelle, k·r = 0.39, liegen die Minima nicht bei 45°, wie ein seitlicher Quadrupol sie gäbe; das erste liegt bei etwa 54°.",
+            "why": "Prüft die leiseste Richtung der Seite gegen Russells Zahl: Die Seite findet 53.81°, Russell gibt «etwa 54°»; erlaubt ist ein halbes Grad."
+          },
+          "across": {
+            "title": "Quer zu den Zinken: etwa 5 dB leiser",
+            "setting": "Wie oben, die Gabel um 90° gedreht: das Ohr quer zu den Zinken.",
+            "reads": "Russell: Bei k·r = 0.39 gibt es vier Maxima, zwei in der Ebene der Gabel und zwei quer dazu; die quer zur Gabel, bei 90° und 270°, sind etwa 5 dB schwächer als die bei 0° und 180°.",
+            "why": "Prüft, wie viel leiser die Gabel quer zu ihren Zinken ist als in ihrer Richtung: Die Seite findet 5.43 dB, Russell gibt «etwa 5 dB»; erlaubt ist ein halbes Dezibel, 10 %."
+          }
+        }
+      },
+      "symbols": {
+        "tuningfork_f1": "Grundton der Gabel",
+        "tuningfork_betaL": "Lösung der Bedingung cosh βL · cos βL + 1 = 0",
+        "tuningfork_L": "Länge der Zinke",
+        "tuningfork_E": "Elastizitätsmodul",
+        "tuningfork_I": "Flächenträgheitsmoment der Zinke",
+        "tuningfork_rho": "Dichte",
+        "tuningfork_A": "Querschnitt der Zinke",
+        "tuningfork_b": "Dicke der Zinke in Schwingrichtung",
+        "tuningfork_fn": "Frequenz der n-ten Schwingung",
+        "tuningfork_w2": "Form der zweiten Schwingung",
+        "tuningfork_beta2": "Wellenzahl der zweiten Schwingung, β₂L durch L",
+        "tuningfork_x": "Ort entlang der Zinke, vom Joch an",
+        "tuningfork_tau": "Zeit, in der der Ausschlag auf 1/e fällt",
+        "tuningfork_Q": "Güte",
+        "tuningfork_omega": "Kreisfrequenz des Grundtons",
+        "tuningfork_p": "Schalldruck",
+        "tuningfork_Aq": "Stärke der Quelle",
+        "tuningfork_r": "Abstand von der Mitte der Gabel",
+        "tuningfork_theta": "Winkel zur Linie durch beide Zinken",
+        "tuningfork_k": "Wellenzahl",
+        "tuningfork_thetaq": "leiseste Richtung",
+        "tuningfork_dL": "Pegelunterschied"
+      }
+    }
+  }
+}

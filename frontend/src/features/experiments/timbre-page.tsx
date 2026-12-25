@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/timbre";
 import { ExhibitFrame } from "./exhibit-frame";
 import { startsRunning, useRunning } from "./play";
 import { SoundSwitch } from "./play-controls";
@@ -87,6 +88,7 @@ export function TimbrePage() {
   return (
     <ExhibitFrame
       exhibit="timbre"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.timbre.at.note")}</p>

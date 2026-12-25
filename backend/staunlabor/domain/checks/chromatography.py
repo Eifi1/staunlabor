@@ -16,7 +16,7 @@ real pen dyes' retardation factors on paper in water was not found: the page's
 pens are invented, and no case claims to check them.
 
 There is no time loop: the page draws the browser port
-(``simulate/chromatography.ts``), held to this engine by ``engine-cases.json``. The
+(``simulate/chromatography.ts``), held to this engine by ``simulate/cases``. The
 expected values are the sources' formulas worked by hand.
 """
 

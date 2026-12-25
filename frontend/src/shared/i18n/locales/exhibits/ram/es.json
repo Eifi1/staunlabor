@@ -1,0 +1,198 @@
+{
+  "experiments": {
+    "ram": {
+      "at": {
+        "pipe": "Desde un depósito, el agua baja por un largo tubo de acero y sale abajo por una válvula. Corre cada vez más rápido, hasta que arrastra la válvula: esta se cierra de golpe.",
+        "hammer": "Se oye un golpe, y el golpe empuja agua a través de una segunda válvula hacia una campana llena de aire y desde allí, por un tubo delgado, hasta un tanque más de diez veces más alto de lo que el depósito está sobre la válvula. Luego la primera válvula vuelve a caer abierta, y todo empieza de nuevo.",
+        "no_motor": "Sin motor ni electricidad: algo menos de una vez y media por segundo, el agua que cae eleva una pequeña parte de sí misma, día y noche."
+      },
+      "view_scene": "El ariete visto de lado: la fuente, el tubo de alimentación, las dos válvulas, la campana de aire, el tubo hasta el tanque y la presión en el ariete",
+      "view_chart": "La velocidad del agua en el ariete durante un golpe",
+      "view_trick": "La parte del agua que llega arriba, según la altura del tanque",
+      "scene": {
+        "source": "Fuente",
+        "tank": "Tanque",
+        "vessel": "Campana de aire",
+        "waste": "Válvula de impulso",
+        "head": "Presión {{m}} m",
+        "speed": "{{v}} m/s",
+        "lifted": "{{l}} L elevados",
+        "beats": "Golpes: {{n}}"
+      },
+      "chart": {
+        "axis_t": "Segundos desde que se abrió la válvula de impulso",
+        "axis_v": "m/s en el ariete",
+        "closing": "se cierra a {{v}} m/s"
+      },
+      "trick": {
+        "caption": "Qué parte del agua de la fuente llega arriba, según la altura del tanque, en potencias de diez: a trazos, el límite de la energía, caída entre altura de elevación; en trazo continuo, el ariete, justo debajo; la vertical a trazos, el límite del golpe, por encima del cual ya no llega nada. El punto: su tanque.",
+        "axis_h": "Altura de elevación (m)",
+        "axis_share": "Parte elevada (%)",
+        "energy": "Energía: caída/elevación",
+        "ceiling": "Límite del golpe: {{m}} m",
+        "here": "{{p}} %"
+      },
+      "play": {
+        "title": "Golpe tras golpe",
+        "hint": "Una vez en marcha, el ariete sigue golpeando solo. A cámara lenta verá cómo cada onda de presión frena el agua un escalón mientras se eleva. Ajuste la caída, la altura de elevación, el tubo de alimentación y la válvula.",
+        "supply": "Caída",
+        "supply_hint": "La altura del nivel de la fuente sobre la válvula de impulso. La marca: 3 m, como en el banco de pruebas de Delft.",
+        "delivery": "Altura de elevación",
+        "delivery_hint": "La altura del tanque sobre la válvula de impulso. Cuanto más alto, menos llega, y por encima del límite del golpe nada. La marca: 35 m.",
+        "length": "Longitud del tubo de alimentación",
+        "length_hint": "El tubo de acero que baja de la fuente al ariete. Un tubo largo arranca más despacio y roza más. La marca: 11,9 m.",
+        "diameter": "Diámetro del tubo de alimentación",
+        "diameter_hint": "Su diámetro interior; la pared tiene 3,5 mm. Un tubo más ancho eleva más y gasta más agua. La marca: 38 mm.",
+        "closing": "Válvula de impulso se cierra a",
+        "closing_hint": "La velocidad que debe alcanzar el agua para cerrar de golpe la válvula de impulso; una válvula más pesada se cierra más tarde. La marca: 1,2 m/s.",
+        "caption": "El ariete visto de lado, sin escala. El agua baja de la fuente por el tubo de alimentación, los trazos blancos avanzan con ella. Mientras la válvula de impulso está abierta, el agua sale a chorro por ella; al cerrarse de golpe, la presión abre la válvula de descarga bajo la campana de aire, y el agua sube al tanque. A la derecha, la presión en el ariete como columna de agua, la altura de elevación a trazos.",
+        "chart_caption": "Qué tan rápido corre el agua en el ariete durante un golpe: con la válvula de impulso abierta se acelera, hasta cerrarla de golpe a la velocidad a trazos. Luego cada onda de presión le quita un escalón mientras entra en la campana (sombreado), y retrocede brevemente antes de que la válvula de impulso vuelva a abrirse. El punto: ahora.",
+        "beats_tile": "Golpes",
+        "per_minute_unit": "por min",
+        "lifted_tile": "Elevado por golpe",
+        "day_tile": "Elevado por día",
+        "share_tile": "Parte elevada",
+        "efficiency_tile": "Rendimiento",
+        "hammer_tile": "Golpe de ariete",
+        "ceiling_tile": "Elevación máxima",
+        "drawn_tile": "De la fuente",
+        "status": {
+          "rest": "El agua del tubo de alimentación está quieta. Ponga en marcha el ariete.",
+          "open": "La válvula de impulso está abierta, y el agua se acelera: {{v}} m/s. A {{vc}} m/s se cierra de golpe.",
+          "lift": "¡Cerrada! El golpe empuja agua a la campana, contra {{hd}} m. En el ariete aún corre a {{v}} m/s.",
+          "shut": "Las dos válvulas están cerradas, hasta que la onda de presión ha ido a la fuente y vuelto.",
+          "weak": "El golpe sube la presión solo {{hammer}} m, demasiado poco para {{hd}} m: arriba no llega nada.",
+          "run": "El agua no pasa de {{top}} m/s, y la válvula solo se cierra a {{vc}} m/s: queda abierta, y todo se escapa por abajo."
+        }
+      },
+      "model": {
+        "intro": "El modelo es el de Verspuy y Tijsseling (Delft, 1993): el ariete son dos válvulas al pie de un tubo de alimentación elástico, que se abren y se cierran al instante. Lo compararon con las mediciones de Tacke en un banco de pruebas, cuyas medidas son las de esta página. Todas las alturas se cuentan desde la válvula de impulso.",
+        "rise": "Con la válvula de impulso abierta, la caída impulsa el agua de todo el tubo como una columna rígida; el rozamiento la frena con el cuadrado de su velocidad. Mientras el agua aún retrocede, el rozamiento la ayuda a dar la vuelta.",
+        "top": "La velocidad que alcanzaría el agua si el rozamiento consumiera toda la caída. Una válvula ajustada para cerrarse solo a esa velocidad no se cierra nunca.",
+        "rise_numbers": "El factor de fricción f = 0,04 es aquel con el que Verspuy y Tijsseling reproducen la medición; representa todas las pérdidas. Con él, el agua en el tubo de esta página no pasaría de 2,17 m/s. La válvula de impulso se cierra a 1,2 m/s, 0,62 s después de abrirse.",
+        "wave": "La velocidad con que una onda de presión recorre el agua depende de cuánto se deja comprimir el agua y dilatar el tubo.",
+        "wave_numbers": "En el tubo de acero de esta página, de 38 mm con pared de 3,5 mm, son 1352 m/s: una onda recorre los 11,9 m hasta la fuente y de vuelta en 17,6 ms.",
+        "hammer": "Cuando la válvula de impulso se cierra de golpe, el agua allí se detiene, y según Joukowsky su presión salta en la velocidad de la onda por la del agua, aquí como altura de una columna de agua. El golpe solo alcanza un tanque hasta esa altura sobre la fuente.",
+        "hammer_numbers": "A 1,2 m/s son 165 m, más de 16 bar. El tanque está solo a 35 m: la válvula de descarga se abre enseguida. Más alto que 168,5 m este ariete no llegaría nunca con esta válvula.",
+        "steps": "Mientras la válvula de descarga está abierta, en el ariete está la presión del tanque. Cada vez que una onda de presión se refleja en un extremo del tubo, le quita al agua del tubo un escalón de velocidad.",
+        "steps_numbers": "Aquí un escalón vale 0,232 m/s: en el ariete el agua entra en la campana a 0,968, 0,504 y 0,040 m/s, durante 17,6 ms cada vez. El escalón siguiente la haría retroceder: tras tres ondas, 52,8 ms, la válvula de descarga se cierra, y el agua retrocede a 0,192 m/s hasta que la válvula de impulso se abre de nuevo. Medido: tres ondas en unos 0,05 s.",
+        "lifted": "Lo que un golpe lleva a la campana es la suma de los escalones. Con muchos escalones pequeños se convierte en la regla que Montgolfier daba ya en 1803: la longitud por la velocidad, dividida por g por la altura, es el tiempo que la válvula de descarga permanece abierta.",
+        "lifted_numbers": "Un golpe eleva aquí 30,2 mL; con muchísimos escalones pequeños serían 31,0 mL. Dura 0,677 s, 88,6 golpes por minuto: 3850 L al día.",
+        "efficiency": "El agua elevada gana altura sobre la fuente, la desechada pierde su caída. El rendimiento de Rankine pone ambas en relación (de Jong). Al 100 % llegaría arriba exactamente la parte caída entre altura de elevación.",
+        "efficiency_numbers": "Aquí llega arriba el 7,25 % del agua de la fuente, pasan 36,9 L por minuto; el rendimiento es del 83 %. Los arietes reales alcanzan típicamente el 60 %, como mucho alrededor del 80 % (Wikipedia): el modelo no conoce las pérdidas de las válvulas. Hasta 100 m de elevación su rendimiento se mantiene entre el 82 y el 84 %, y solo cae cerca del límite del golpe, al 62 % a 150 m; en los arietes reales baja antes, al crecer la elevación (de Jong)."
+      },
+      "computed": {
+        "system": "Un golpe es una cadena de tres piezas. La subida con la válvula de impulso abierta es una ecuación de primer orden resuelta en forma cerrada: con la tangente mientras el agua retrocede, luego con la tangente hiperbólica. Su inversa da el tiempo hasta el cierre.",
+        "motion": "Desde el reposo la velocidad crece como la tangente hiperbólica hacia su velocidad máxima; desde el retroceso necesita el tiempo T_a para llegar a la velocidad de la válvula.",
+        "numbers": "La elevación: se cuentan los escalones mientras el agua en el ariete avanza; entonces toda la columna está a u = V_c − 2k·ΔV. Si u es positivo, las dos válvulas quedan cerradas 2L/c, y la onda que vuelve invierte la columna a −u. Así, cada golpe siguiente empieza en −|u|, aquí −0,192 m/s; solo el primero parte del reposo, y la válvula de impulso se cierra por primera vez tras 0,547 s.",
+        "solved": "Sin paso de tiempo: el navegador calcula cada instante de un golpe con estas fórmulas, y las mismas fórmulas en Python son el cálculo con el que se lo comprueba.",
+        "left_out": "Se omiten la masa, la carrera y las pérdidas de las válvulas (f las representa todas), el rozamiento mientras las ondas frenan el agua, las ondas débiles de la subida, la elasticidad de la campana de aire, el aire que aspira una válvula de aireación y el pico de presión antes de que se abra la válvula de descarga. Las válvulas reales tardan unos milisegundos en cerrarse; por eso el tubo de alimentación debe ser de 4 a 7 veces más largo que la caída (de Jong)."
+      },
+      "sweet": {
+        "trick": "El truco es el impulso de una larga columna de agua. Arranca despacio, pero solo se la detiene con una presión enorme: por un instante empuja contra una altura muy superior a la suya y, al hacerlo, empuja agua hacia arriba.",
+        "numbers": "Dos límites la acotan. La energía: lo que cae 3 m puede elevar a 35 m como mucho la parte 3/35 = 8,57 %; aquí llega el 7,25 %. El golpe: por encima de 168,5 m la válvula de descarga no se abre nunca, porque el agua a 1,2 m/s no genera tanta presión."
+      },
+      "symbols": {
+        "L": "longitud del tubo de alimentación",
+        "V": "velocidad del agua en el tubo de alimentación",
+        "t": "tiempo",
+        "g": "aceleración de la gravedad, 9,80665 m/s²",
+        "Hs": "caída: nivel de la fuente sobre la válvula de impulso",
+        "f": "factor de fricción del tubo, 0,04",
+        "D": "diámetro interior del tubo de alimentación",
+        "Vinf": "velocidad máxima con la válvula de impulso abierta",
+        "c": "velocidad de la onda de presión",
+        "rho": "densidad del agua, 1000 kg/m³",
+        "K": "módulo de compresibilidad del agua, 2,02 GPa",
+        "e": "espesor de la pared, 3,5 mm",
+        "E": "módulo de Young del acero, 210 GPa",
+        "dh": "aumento de presión como altura de columna de agua",
+        "Vc": "velocidad a la que se cierra la válvula de impulso",
+        "Hmax": "altura de elevación máxima",
+        "dV": "escalón de velocidad por onda de presión",
+        "Hd": "altura de elevación: nivel del tanque sobre la válvula de impulso",
+        "Vj": "velocidad en el ariete durante la onda j",
+        "j": "número de la onda, desde 0",
+        "q": "agua elevada por golpe",
+        "A": "sección del tubo de alimentación",
+        "k": "número de ondas que elevan",
+        "eta": "rendimiento de Rankine",
+        "Q": "agua desechada por golpe",
+        "Ta": "tiempo desde que se abre la válvula de impulso hasta que se cierra",
+        "u": "velocidad de la columna cuando se cierra la válvula de descarga"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ram": {
+          "hammer": {
+            "title": "El golpe de ariete: 165,5 m",
+            "setting": "El ariete de la página: el banco de pruebas de Tacke, el tubo de acero de 38 mm con pared de 3,5 mm, la válvula de impulso que se cierra a 1,2 m/s.",
+            "reads": "Verspuy y Tijsseling: la onda de presión corre a c = 1/√(ρ/K + Dρ/(eE)); con K = 2,02 GPa son 1352 m/s. La válvula de impulso se cierra cuando el agua alcanza V_c, y según Joukowsky la altura de presión sube (c/g)·V_c = 165 m. Wikipedia: ΔP = ρ·a₀·Δv.",
+            "why": "Comprueba el golpe de ariete que muestra la página frente a las dos fórmulas a mano con los datos de la fuente: 1352,4 m/s · 1,2 m/s / 9,80665 m/s² = 165,5 m."
+          },
+          "waves": {
+            "title": "Un golpe eleva 30,17 mL",
+            "setting": "El ariete de la página.",
+            "reads": "Verspuy y Tijsseling: cuando el ariete pasa a la posición 2, fuertes ondas de presión frenan la columna de agua, en ΔV₂ cada vez que se reflejan en un extremo del tubo; sin rozamiento, ΔV₂ = (g/c)·(H_s − H_d). Con sus ecuaciones del golpe de ariete, H = H_s en la fuente y H = H_d en el ariete.",
+            "why": "Comprueba lo que la página eleva por golpe frente al tubo dividido en 40 tramos, calculado a mano paso a paso a lo largo de las características hasta que el agua en el ariete retrocedería: 30,17 mL. Tolerancia: 10⁻⁹.",
+            "step": "Ninguna fuente cuenta así el agua elevada. Sin rozamiento, cada característica lleva su valor sin cambio; por eso la suma de los caudales que entran en la campana, paso a paso, da exactamente los escalones de la página."
+          },
+          "rise": {
+            "title": "Hasta que se cierra la válvula de impulso: 0,6243 s",
+            "setting": "El ariete de la página, en marcha regular.",
+            "reads": "Verspuy y Tijsseling: la fase de aceleración se describe bien con la teoría de la columna rígida; el factor de fricción f suele representar todos los mecanismos disipativos. Su ecuación de cantidad de movimiento ∂V/∂t + g·∂H/∂x = −(f/2D)·V|V|, con H = 0 en la válvula abierta.",
+            "why": "Comprueba el tiempo desde la apertura hasta el cierre que calcula la página frente a la ecuación, resuelta a mano por el método de Runge-Kutta: pasos de 0,1 ms desde el retroceso de 0,192 m/s dan 0,6243 s. Tolerancia: 10⁻⁹.",
+            "step": "Ninguna fuente escribe la ecuación para una sola velocidad en todo el tubo. Sumada a lo largo del tubo, con H = H_s en la fuente y H = 0 en la válvula abierta, su ecuación se convierte en L·dV/dt = g·H_s − f·L·V|V|/(2D)."
+          },
+          "period": {
+            "title": "El golpe medido por Tacke: 0,70 s",
+            "setting": "El ariete de la página: 3 m de caída, 35 m de elevación, 11,9 m de tubo.",
+            "reads": "Verspuy y Tijsseling: el ciclo dura unos 0,70 s, la aceleración unos 0,64 s, el frenado unos 0,05 s; mientras tanto, tres ondas recorren el tubo, una en 17,6 ms, es decir, a 1352 m/s.",
+            "why": "Comprueba el golpe de la página frente a la medición: 0,677 s frente a unos 0,70 s. La medición se lee de un registro, y la subida del modelo es un 2 % más corta que los 0,64 s medidos: se tolera una décima, la desviación es del 3,3 %."
+          },
+          "montgolfier": {
+            "title": "El ariete de Montgolfier: 6 líneas ¾ por golpe",
+            "setting": "El ariete de Montgolfier de 1802: 5 pies de caída, 20 pies de tubo de 4 pulgadas, 100 pies de elevación, la válvula que se cierra a 3 pies ¾ por segundo; el acero y el agua de la página.",
+            "reads": "Montgolfier: tras medio segundo el agua corre a 3 pies ¾ por segundo, y la válvula de impulso se cierra. La longitud de las columnas por la velocidad, dividida por 30 veces la altura, es el tiempo que la válvula de descarga permanece abierta: 0,025 s. A la mitad de la velocidad en promedio, entra en la campana un cilindro de agua de 6 líneas ¾ de largo. Un pie vale 4500/13 853 m, una pulgada un doceavo de pie, una línea un doceavo de pulgada.",
+            "why": "Comprueba lo que la página eleva por golpe con su ariete, como longitud de su tubo: 15,32 mm, 6,79 líneas, frente a sus 6 ¾, 15,23 mm. Él calcula con g = 30 pies/s² y hace empujar la columna contra los 100 pies enteros en lugar de los 95 sobre la fuente: se tolera un 5 %, la desviación es del 0,6 %."
+          },
+          "wikipedia": {
+            "title": "De 2 m a 10 m: el 14 % del agua",
+            "setting": "El ariete de la página, 2 m bajo la fuente, el tanque 10 m por encima de él.",
+            "reads": "Wikipedia: un rendimiento típico es del 60 %, hasta el 80 % es posible. Con la fuente 2 m sobre el ariete y el agua elevada 10 m, al 100 % solo puede llegar el 20 % del agua; al 70 % es el 70 % de eso, el 14 %.",
+            "why": "Comprueba la parte que la página hace llegar arriba: 15,7 %. El propio intervalo de Wikipedia, del 60 al 80 %, da aquí del 12 al 16 %: se tolera un séptimo, la desviación es del 12 %."
+          }
+        }
+      },
+      "symbols": {
+        "ram_c": "velocidad de la onda de presión",
+        "ram_rho": "densidad del agua",
+        "ram_K": "módulo de compresibilidad del agua",
+        "ram_D": "diámetro interior del tubo de alimentación",
+        "ram_e": "espesor de la pared",
+        "ram_E": "módulo de Young del acero",
+        "ram_dh": "aumento de presión como altura de columna de agua",
+        "ram_Vc": "velocidad a la que se cierra la válvula de impulso",
+        "ram_H": "altura de presión en un punto del tubo y en sus vecinos un paso antes",
+        "ram_V": "velocidad en un punto del tubo y en sus vecinos un paso antes",
+        "ram_Hsd": "caída y altura de elevación sobre la válvula de impulso",
+        "ram_L": "longitud del tubo de alimentación",
+        "ram_q": "agua elevada por golpe",
+        "ram_A": "sección del tubo de alimentación",
+        "ram_dt": "paso de tiempo, L/(40·c)",
+        "ram_t": "tiempo",
+        "ram_f": "factor de fricción, 0,04",
+        "ram_u": "velocidad de la columna cuando se cierra la válvula de descarga",
+        "ram_k": "número de ondas que elevan",
+        "ram_T": "duración de un golpe",
+        "ram_Tar": "duración de la aceleración y del frenado",
+        "ram_topen": "tiempo que la válvula de descarga permanece abierta",
+        "ram_h": "altura de elevación",
+        "ram_ell": "longitud del cilindro de agua que entra en la campana de aire",
+        "ram_Q": "agua desechada por golpe",
+        "ram_eta": "rendimiento"
+      }
+    }
+  }
+}

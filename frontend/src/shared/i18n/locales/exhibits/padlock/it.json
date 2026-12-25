@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "padlock": {
+      "at": {
+        "lock": "Anna distribuisce lucchetti aperti. Chi vuole mandarle qualcosa lo mette in una scatola e chiude il lucchetto di Anna. Per questo nessuno ha bisogno di una chiave, e chi lo ha chiuso non può più aprirlo. La chiave ce l’ha solo Anna.",
+        "play": "Qui il lucchetto è un calcolo e ciò che custodisce è un numero. Tutti conoscono il calcolo. Chiuda il lucchetto e poi provi con la chiave segreta e con quella pubblica. Più sotto uno scassinatore cerca di aprire il lucchetto a forza di calcoli.",
+        "small": "I lucchetti veri di questo tipo hanno numeri di centinaia di cifre e altre precauzioni. I numeri qui sono abbastanza piccoli per seguire i conti: una dimostrazione, non per segreti veri."
+      },
+      "view_lock": "Un lucchetto con dentro un numero; a sinistra ciò che vedono tutti, a destra ciò che sa solo Anna",
+      "view_burglar": "Lo scassinatore divide il numero n per un numero dopo l’altro, fino alla radice di n",
+      "view_round": "Le potenze di 2 modulo 143: un guazzabuglio che ricomincia dopo 60 passi",
+      "scene": {
+        "everyone": "lo vedono tutti",
+        "owner": "lo sa solo Anna",
+        "rest": "n ÷ {{divisor}}: resto {{rest}}",
+        "exponent": "esponente k di 2ᵏ mod 143"
+      },
+      "play": {
+        "title": "Chiudere e riaprire",
+        "hint": "Scelga un numero, chiuda il lucchetto e poi giri la chiave scelta. Con altri due numeri primi nasce un altro lucchetto.",
+        "shut": "Chiudi",
+        "turn": "Apri",
+        "key": "Chiave",
+        "keys": {
+          "secret": "segreta: d",
+          "public": "pubblica: e"
+        },
+        "caption": "Il numero nel lucchetto: prima m, una volta chiuso c. A sinistra sta ciò che tutti possono vedere, a destra ciò che sa solo Anna.",
+        "steps_shut": "Chiudere, passo per passo: elevato a {{e}}, sempre solo il resto della divisione per {{n}}",
+        "steps_open": "Aprire: elevato a {{d}}, di nuovo solo il resto della divisione per {{n}}",
+        "m": "Numero nel lucchetto, m",
+        "m_hint": "Ciò che si chiude: un numero intero minore di n. Anche un testo diventa prima numeri.",
+        "p": "Numero primo p",
+        "q": "Numero primo q",
+        "prime_hint": "Segreto. Il cursore salta da un numero primo all’altro; i due devono essere diversi.",
+        "status": {
+          "open": "Il lucchetto è aperto, con dentro {{m}}.",
+          "locked": "Chiuso: {{m}} è diventato {{c}}. Il numero {{c}} lo possono vedere tutti.",
+          "same": "Chiuso, eppure si legge di nuovo {{m}}: alcuni numeri questo lucchetto li lascia come sono.",
+          "opened": "La chiave {{d}} di Anna trasforma {{c}} di nuovo in {{result}}: il lucchetto è aperto.",
+          "wrong": "La chiave pubblica {{e}} trasforma {{c}} in {{result}}, non in {{m}}. Ciò che chiude non apre.",
+          "lucky": "Un caso: con {{m}} qui anche la chiave pubblica {{e}} riporta all’inizio. Con la maggior parte dei numeri non succede.",
+          "alike": "Numeri primi scelti male: qui la chiave segreta è {{d}}, cioè quella pubblica. Questo lucchetto lo può aprire chiunque."
+        },
+        "n_tile": "n, pubblico",
+        "c_tile": "c, il numero chiuso",
+        "period_tile": "λ, segreto",
+        "d_tile": "d, la chiave segreta"
+      },
+      "race": {
+        "title": "Lo scassinatore divide",
+        "hint": "Conosce solo n e vuole trovare p e q. Divide per 2, per 3, per 5 e così via, finché la divisione è esatta. Lo lasci lavorare e poi dia più cifre al lucchetto.",
+        "caption": "Il percorso arriva fino alla radice di n: il primo più piccolo deve arrivare prima. Qui i due sono quasi uguali, perciò arriva solo proprio alla fine.",
+        "digits": "Cifre di n",
+        "digits_hint": "Due cifre in più, e dividere dura circa dieci volte tanto.",
+        "ready": "Un lucchetto di {{digits}} cifre. Lo scassinatore non ha ancora cominciato.",
+        "busy": "{{divisions}} divisioni, e ancora nessuna è esatta.",
+        "found": "Dopo {{divisions}} divisioni, {{seconds}} s a un milione al secondo, ha {{p}} e {{q}}. Da questi ricava, come Anna, la chiave {{d}}. A lei con quella chiave bastano {{steps}} passaggi.",
+        "divisions": "Divisioni finora",
+        "steps": "Passaggi di Anna"
+      },
+      "long": {
+        "title": "E con centinaia di cifre?",
+        "hint": "Lucchetti così lunghi qui non si possono più aprire con i calcoli, solo stimare. Allunghi il numero n e confronti il lavoro di Anna con quello dello scassinatore.",
+        "caption": "Ogni tacca più in alto vale molti zeri in più. La linea di Anna resta quasi a terra; quella del dividere sale a ogni cifra.",
+        "length": "Lunghezza di n in cifre",
+        "length_hint": "Un numero di 2048 bit, una lunghezza comune, ha 617 cifre.",
+        "by_dividing": "scassinatore, dividendo",
+        "by_1978": "scassinatore, miglior metodo del 1978",
+        "by_owner": "Anna, al massimo",
+        "axis_steps": "passaggi",
+        "axis_digits": "cifre di n",
+        "status": "Con il miglior metodo noto agli inventori nel 1978 allo scassinatore servirebbero {{time}}, a un passaggio al microsecondo.",
+        "years": "{{value}} anni",
+        "days": "{{value}} giorni",
+        "hours": "{{value}} ore",
+        "broken": "È andata diversamente: un numero di {{digits}} cifre della gara pubblica è stato scomposto nel {{year}}, con metodi migliori e molti computer.",
+        "whole": "Numeri così lunghi della gara pubblica fino a dicembre 2026 non li aveva scomposti nessuno.",
+        "owner_most": "Passaggi di Anna, al massimo",
+        "paper_steps": "Passaggi, metodo del 1978",
+        "divisions": "Divisioni"
+      },
+      "model": {
+        "intro": "Questo lucchetto lo hanno presentato Ronald Rivest, Adi Shamir e Leonard Adleman nel 1977; da loro si chiama RSA. Nel servizio segreto britannico GCHQ Clifford Cocks aveva descritto qualcosa di simile nel 1973, ma lo si è saputo solo nel 1997. Si calcola con i resti: dopo ogni passaggio conta solo ciò che avanza dividendo per n.",
+        "lock": "Anna sceglie due numeri primi p e q e dice a tutti solo il loro prodotto n e il numero e, qui sempre 17. Chiudere significa: calcolare m elevato a e e prendere il resto della divisione per n. Con 61 · 53 = 3233, da 65 si ottiene così 2790.",
+        "key": "Chi conosce p e q conosce anche λ, il minimo comune multiplo di p − 1 e q − 1. Anna cerca il d per cui e · d è uno in più di un multiplo di λ. Con 61 e 53, λ = 780 e d = 413, perché 17 · 413 = 7021 = 9 · 780 + 1.",
+        "open": "Un teorema di Eulero e Fermat dice: ogni λ passi i resti delle potenze tornano gli stessi. Elevare a e e poi a d è in tutto elevare a e · d, cioè un passo oltre giri completi: ne esce m.",
+        "safe": "Tutti conoscono n, e dentro ci sono p e q. Chi scompone n ha la chiave. Che scomporre numeri grandi sia difficile non l’ha dimostrato nessuno; semplicemente non è stata pubblicata una via veloce per i computer comuni. Anche se esista una via che eviti la scomposizione è una domanda aperta.",
+        "quantum": "Un computer quantistico abbastanza grande e affidabile potrebbe scomporre n in fretta, con il metodo di Peter Shor del 1994; fino al 2026 è riuscito solo con numeri piccoli.",
+        "to_caesar": "Un lucchetto in cui la stessa chiave chiude e apre:",
+        "to_keys": "Come due persone concordano la stessa chiave mentre tutti ascoltano:",
+        "to_primes": "Da dove vengono i numeri primi:"
+      },
+      "computed": {
+        "steps": "Elevare un numero a 413 non richiede 412 moltiplicazioni. Basta elevare al quadrato più e più volte e in alcuni punti moltiplicare una volta in più: al massimo due passaggi per ogni cifra binaria dell’esponente. Con il lucchetto 3233 servono 5 passaggi per chiudere e 13 per aprire.",
+        "squares": "17 in binario è 10001: quattro volte al quadrato, poi una volta per m. Dopo ogni passaggio si divide per n e si tiene solo il resto, perciò i numeri non diventano mai lunghi. La chiave d la trova l’algoritmo di Euclide.",
+        "divide": "Tante sono le divisioni dello scassinatore di questa pagina: per 2, poi per ogni numero dispari fino a p. Se p e q sono quasi uguali, è circa la metà della radice di n. Con 12 cifre sono 499 990, con 15 cifre 15,8 milioni.",
+        "paper": "Tanti sono i passaggi che Rivest, Shamir e Adleman stimarono nel 1978 per il miglior metodo che conoscevano, quello di Richard Schroeppel. Per 100 cifre indicarono 74 anni, per 200 cifre 3,8 miliardi di anni. Nel 2005 è stato scomposto un numero di 200 cifre, nel 2026 uno di 270: sono migliorati i metodi e i computer. Perciò i lucchetti diventano sempre più lunghi.",
+        "bad": "I lucchetti piccoli hanno punti deboli. Con il lucchetto 3233, 25 dei 3233 numeri alla chiusura restano come sono, per esempio 0 e 1. E in 15 delle 210 coppie di primi di questa pagina, come 13 e 37, anche la chiave segreta è 17. Due primi quasi uguali resistono più a lungo solo alle semplici divisioni: un altro metodo antico, quello di Fermat, li trova subito. Nei lucchetti veri p e q non devono quindi essere troppo vicini.",
+        "left_out": "Non sono compresi: il riempimento del messaggio con il caso, senza il quale il calcolo nudo non è sicuro; le firme, per le quali Anna usa prima la sua chiave; come si trovano numeri primi grandi; e i metodi migliori per scomporre. Il lucchetto è un’immagine, il calcolo è l’originale."
+      },
+      "sweet": {
+        "easy": "Il trucco è un calcolo facile in un verso e difficile nell’altro. Moltiplicare due numeri primi è veloce. Ritrovare i due dal risultato richiede molto tempo, se sono grandi.",
+        "round": "Ma perché la chiave va bene? Se si moltiplica un numero più e più volte per sé stesso tenendo solo il resto, i resti sembrano saltare a caso. Eppure dopo un numero fisso di passi tutto ricomincia. Con il piccolo lucchetto 11 · 13 = 143 sono 60.",
+        "rest": "Chiudere va avanti di 17 passi e si ferma in mezzo al guazzabuglio, all’84. La chiave di Anna è 53, perché 17 · 53 = 901 = 15 · 60 + 1: quindici giri completi e un passo, e quello è il 2 dell’inizio.",
+        "secret": "Per calcolare d bisogna sapere quanto è lungo un giro. p e q lo rivelano subito, n da solo unicamente quando qualcuno lo scompone. Perciò n, e e il numero chiuso possono stare alla lavagna."
+      },
+      "trick": {
+        "caption": "Il resto di 2ᵏ diviso per 143. Cerchiato e tratteggiato: il 2 a k = 1, 61 e 121. Cerchiato a k = 17: il numero chiuso, 84."
+      },
+      "symbols": {
+        "pq": "due numeri primi diversi, segreti",
+        "n": "il loro prodotto, pubblico",
+        "m": "il numero che si chiude, minore di n",
+        "e": "l’esponente pubblico, qui 17",
+        "c": "il numero chiuso, pubblico",
+        "mod": "il resto della divisione per il numero che segue",
+        "lambda": "dopo tanti passi i resti delle potenze ricominciano, segreto",
+        "lcm": "minimo comune multiplo",
+        "d": "la chiave segreta",
+        "k": "un numero intero: i giri completi",
+        "T": "divisioni finché una è esatta",
+        "p_small": "il più piccolo dei due numeri primi",
+        "S": "passaggi di calcolo",
+        "ln": "logaritmo naturale"
+      }
+    },
+    "checks": {
+      "cases": {
+        "padlock": {
+          "locked": {
+            "title": "Da 65 a 2790",
+            "setting": "p = 61, q = 53, nel lucchetto il 65.",
+            "reads": "Il numero chiuso nell’esempio della Wikipedia inglese.",
+            "why": "Controlla la chiusura: 65 elevato a 17, il resto della divisione per 3233."
+          },
+          "secret": {
+            "title": "La chiave segreta 413",
+            "setting": "p = 61, q = 53, nel lucchetto il 65.",
+            "reads": "La chiave d dello stesso esempio.",
+            "why": "Controlla λ = 780 e l’algoritmo di Euclide. 17 · 413 diviso per 780 lascia il resto 1."
+          },
+          "greek": {
+            "title": "L’esempio del 1978: 948",
+            "setting": "p = 47, q = 59, nel lucchetto il 920.",
+            "reads": "Il primo blocco di «ITS ALL GREEK TO ME» nell’articolo di Rivest, Shamir e Adleman.",
+            "why": "Confronta il lucchetto con l’esempio dei suoi inventori. 09 sta per I, 20 per T."
+          },
+          "burglar": {
+            "title": "499 990 divisioni",
+            "setting": "Lo scassinatore davanti a un lucchetto di 12 cifre.",
+            "reads": "Quante volte divide finché la divisione è esatta.",
+            "why": "Controlla la formula della pagina facendo e contando davvero ogni divisione.",
+            "step": "n = 999 962 000 357 si divide per 2, poi per 3, 5, 7 e ogni altro numero dispari. A 999 979 la divisione è esatta. Sono 1 + (999 979 − 1)/2 = 499 990 divisioni."
+          },
+          "owner": {
+            "title": "Il lavoro di Anna: al massimo 1328 passaggi",
+            "setting": "Un lucchetto di 200 cifre.",
+            "reads": "Quanti passaggi servono al massimo ad Anna per aprire.",
+            "why": "Controlla il limite dell’articolo del 1978: due volte il logaritmo binario dell’esponente.",
+            "step": "La chiave d è minore di n, quindi minore di 10²⁰⁰. Il suo logaritmo binario è 200 · 3,3219 = 664,4, il doppio 1328,8; passaggi interi sono al massimo 1328."
+          },
+          "table": {
+            "title": "74 anni per 100 cifre",
+            "setting": "Un lucchetto di 100 cifre.",
+            "reads": "Il tempo nella tabella dell’articolo del 1978, a un passaggio al microsecondo.",
+            "why": "Controlla la formula del miglior metodo di allora. La tabella è arrotondata a due cifre; la formula dà 74,2 anni."
+          }
+        }
+      },
+      "symbols": {
+        "padlock_c": "il numero chiuso",
+        "padlock_d": "la chiave segreta",
+        "padlock_T": "divisioni finché una è esatta",
+        "padlock_p": "il più piccolo dei due numeri primi",
+        "padlock_N": "passaggi di Anna, al massimo",
+        "padlock_t": "tempo in anni",
+        "padlock_n": "il lucchetto, qui 10¹⁰⁰",
+        "padlock_a": "microsecondi in un anno: 3,156 · 10¹³"
+      }
+    }
+  }
+}

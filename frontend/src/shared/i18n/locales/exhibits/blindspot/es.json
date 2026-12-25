@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "blindspot": {
+      "at": {
+        "cross": "En una tarjeta hay una cruz y, a su lado, un punto. Cierre el ojo izquierdo y mire fijamente la cruz con el derecho.",
+        "vanish": "Acerque la tarjeta lentamente a la cara. A cierta distancia el punto desaparece de golpe; más cerca o más lejos vuelve a aparecer.",
+        "fill": "Si una línea pasa por ese lugar, no parece interrumpida: el cerebro completa el trozo que falta con lo que lo rodea. Con el otro ojo, la mancha queda del otro lado."
+      },
+      "view_top": "El ojo y la pantalla vistos desde arriba: la cruz de frente, los rayos del punto a través del ojo hasta la retina y, allí, el punto ciego, donde sale el nervio óptico",
+      "top": {
+        "screen": "pantalla",
+        "spot": "punto ciego",
+        "away": "{{distance}} cm",
+        "nerve": "nervio óptico",
+        "nose": "nariz",
+        "temple": "sien"
+      },
+      "calibrate": {
+        "title": "Primero, medir la pantalla",
+        "hint": "Sostenga una tarjeta bancaria, u otra tarjeta de ese formato, contra la pantalla y cambie el rectángulo hasta que tenga exactamente su tamaño. No haga zoom después: así la página dibuja la prueba a su tamaño real.",
+        "label": "Un rectángulo del tamaño de una tarjeta bancaria",
+        "inside": "Ponga aquí la tarjeta",
+        "size": "Longitud del rectángulo",
+        "size_hint": "El lado largo, en píxeles del navegador. Una tarjeta bancaria mide 85,60 mm de largo y 53,98 mm de alto (ISO/IEC 7810).",
+        "orientation": "Tarjeta",
+        "lying": "horizontal",
+        "upright": "vertical",
+        "guess": "Aún sin medir: la página supone que 96 píxeles son una pulgada, como fija CSS. En la mayoría de las pantallas no es así, y entonces las distancias de abajo son falsas.",
+        "measured": "Medida: la página dibuja la prueba al tamaño que fija su tarjeta.",
+        "wide": "El rectángulo es más ancho que la pantalla: ponga la tarjeta en vertical."
+      },
+      "test": {
+        "title": "La prueba",
+        "hint_right": "Cierre el ojo izquierdo y mire la cruz con el derecho, no el punto. Acérquese lentamente a la pantalla hasta que el punto desaparezca.",
+        "hint_left": "Cierre el ojo derecho y mire la cruz con el izquierdo, no el punto. Acérquese lentamente a la pantalla hasta que el punto desaparezca.",
+        "label_dot": "La tarjeta de prueba a tamaño real: una cruz y, a su lado, un punto",
+        "label_gap": "La tarjeta de prueba a tamaño real: una cruz y, a su lado, una línea con un hueco",
+        "eye": "Ojo abierto",
+        "eyes": {
+          "right": "derecho",
+          "left": "izquierdo"
+        },
+        "target": "Junto a la cruz",
+        "targets": {
+          "dot": "un punto",
+          "gap": "un hueco en una línea"
+        },
+        "separation": "Cruz–punto",
+        "separation_hint": "Medida en la pantalla, de la cruz al centro del punto. Cuanto más lejos de la cruz está el punto, más lejos desaparece.",
+        "dot": "Diámetro del punto",
+        "dot_hint": "También el ancho del hueco. Un punto demasiado grande ya no cabe entero en el punto ciego.",
+        "clamped": "Para que la tarjeta quepa en la pantalla, el punto está a {{cm}} cm de la cruz. Un teléfono en horizontal tiene más sitio.",
+        "too_wide": "Este punto es más ancho que el punto ciego: nunca desaparece entero. A esta separación desaparecen puntos de hasta {{cm}} cm de diámetro."
+      },
+      "figures": {
+        "per_mm": "Píxeles por milímetro",
+        "per_px": "Un píxel mide",
+        "vanish": "Punto en el centro de la mancha",
+        "near": "Del todo oculto desde",
+        "far": "Del todo oculto hasta",
+        "angle": "Punto visto a"
+      },
+      "eye": {
+        "title": "Dentro del ojo, desde arriba",
+        "hint": "Acerque el ojo a la pantalla. Donde los rayos del punto llegan a la retina junto al nervio óptico, el ojo no lo ve.",
+        "distance": "Distancia del ojo",
+        "distance_hint": "Del ojo a la cruz en la pantalla, con el ojo justo delante de la cruz.",
+        "caption": "Desde arriba, el ojo ampliado, los ángulos reales. Los rayos se cruzan en el centro del ojo. En color, el punto ciego: en la retina, donde sale el nervio óptico, y en el campo visual como una cuña hasta la pantalla."
+      },
+      "status": {
+        "gone": "El punto está a {{angle}}° de la cruz, del todo en el punto ciego: el ojo no lo ve.",
+        "partly": "El punto está a {{angle}}° de la cruz, en parte en el punto ciego: le falta un borde.",
+        "seen": "El punto está a {{angle}}° de la cruz, fuera del punto ciego: el ojo lo ve."
+      },
+      "model": {
+        "intro": "Donde el nervio óptico sale del ojo, en la papila, la retina no tiene receptores. Su imagen en el campo visual es el punto ciego; Edme Mariotte lo descubrió hacia 1660. La página calcula dónde está y cuándo cae el punto en él.",
+        "angle": "Un punto a s de la cruz, visto desde la distancia d, queda al ángulo θ de lado. El centro de la mancha está a θ₀ = 15,5° del punto que mira el ojo, medido en 104 ojos (Rohrschneider 2004). Allí está el punto a la distancia d₀, 3,6 veces lo que dista de la cruz.",
+        "ellipse": "La mancha mide unos 5,5° de ancho y 7,5° de alto, su centro 1,5° por debajo de la altura de la cruz. El modelo la toma como una elipse de semiejes a = 2,75° y b = 3,75°. A la altura de la cruz solo llega c = 2,52° a cada lado: allí mide 5,0° de ancho, no 5,5°.",
+        "range": "Un punto de radio r desaparece del todo mientras sus dos bordes estén en la mancha. Lo más cerca, su borde exterior está sobre el borde exterior de la mancha; lo más lejos, su borde interior sobre el interior. El punto de la página, de 6 mm y a 8 cm de la cruz, desaparece de 25,5 a 33,4 cm.",
+        "largest": "Cuanto más ancho el punto, más corto este tramo; en D_max se cierra. Un punto más ancho nunca desaparece entero: a 8 cm de la cruz, son 2,7 cm.",
+        "card": "Una página solo conoce sus tamaños en píxeles del navegador, y según CSS 96 de ellos son una pulgada en papel, no en la pantalla. De ahí el rectángulo: cuando mide w píxeles, tanto como la tarjeta con sus 85,60 mm, un píxel mide m milímetros."
+      },
+      "symbols": {
+        "theta": "ángulo al que el ojo ve el punto junto a la cruz",
+        "s": "distancia de la cruz al centro del punto en la pantalla",
+        "d": "distancia del ojo a la pantalla",
+        "d0": "distancia a la que el punto está en el centro de la mancha",
+        "theta0": "centro del punto ciego junto al punto que mira el ojo, 15,5°",
+        "c": "mitad del ancho de la mancha a la altura de la cruz",
+        "a": "mitad del ancho de la mancha, 2,75°",
+        "b": "mitad del alto de la mancha, 3,75°",
+        "phi0": "centro de la mancha por debajo de la altura de la cruz, 1,5°",
+        "near": "distancia más corta a la que desaparece el punto entero",
+        "far": "distancia más larga a la que desaparece el punto entero",
+        "r": "radio del punto",
+        "largest": "diámetro del punto más ancho que aún desaparece entero",
+        "tangents": "tangentes de los dos bordes de la mancha",
+        "m": "milímetros por píxel",
+        "w": "longitud del rectángulo en píxeles cuando mide lo que la tarjeta"
+      },
+      "sweet": {
+        "trick": "El truco: el punto ciego está a 15,5° del punto que usted mira, y tan 15,5° es 0,28. Así que el punto debe estar 3,6 veces más lejos de su ojo de lo que dista de la cruz: a 8 cm, son 28,8 cm.",
+        "range": "Allí la mancha cubre 2,7 cm de la pantalla. Un punto de 6 mm cabe de sobra y sigue oculto mientras usted se mueve de 25,5 a 33,4 cm. Un punto de más de 2,7 cm nunca cabe entero.",
+        "spread": "Los 15,5° son una media: en los 104 ojos la posición de la mancha varió 1,1° (una desviación típica), y con ella la distancia para 8 cm, entre 26,8 y 31,2 cm. Pruébelo: su mancha puede estar algo más cerca o más lejos.",
+        "chart_hint": "A qué distancia el punto está en el centro de la mancha (continua) y desde dónde hasta dónde desaparece entero (discontinuas), frente a la separación cruz–punto, para su punto. La línea vertical es su tarjeta; donde faltan las líneas discontinuas, el punto es demasiado ancho.",
+        "vanish": "centro de la mancha",
+        "near": "oculto desde",
+        "far": "oculto hasta",
+        "distance": "Distancia del ojo",
+        "separation": "Cruz–punto",
+        "now": "ahora"
+      },
+      "computed": {
+        "system": "Aquí no hay ecuación diferencial que resolver: dónde aparece el punto es un arcotangente, y dónde termina la mancha a la altura de la cruz, una cuerda de una elipse. Todo son fórmulas cerradas.",
+        "card": "Su navegador dibuja la tarjeta de prueba en píxeles, convertidos con la escala que usted fijó con la tarjeta bancaria. Esa escala se queda en la página: no se guarda ni se envía, y en su próxima visita vuelve a ser una estimación.",
+        "check": "Las pruebas comprueban que a la distancia indicada el punto está exactamente a 15,5° de la cruz, que en los extremos del intervalo toca justo el borde de la mancha y que un punto más ancho que el indicado nunca desaparece entero. Se calcula en su navegador, con las mismas fórmulas que el motor de cálculo de la página.",
+        "left_out": "Omitido: lo distintos que son los ojos – solo la posición de la mancha varía 1,1°; su forma real, que no es una elipse, y los vasos sanguíneos que salen de ella y crean pequeñas zonas ciegas propias. La altura del punto: el modelo solo pregunta si su ancho cabe en la mancha a su propia altura. Que el ojo gira y tiene tamaño propio: los ángulos se miden desde el lugar del ojo justo delante de la cruz. Y lo que hace el cerebro: rellena la mancha con lo que la rodea; la página solo calcula dónde está."
+      }
+    },
+    "checks": {
+      "cases": {
+        "blindspot": {
+          "position": {
+            "title": "A la distancia de la página: 15,5° de la cruz",
+            "setting": "La tarjeta de la página, el punto a 8 cm de la cruz, el ojo a la distancia a la que, según la página, desaparece.",
+            "reads": "La distancia entre la papila y la fóvea difería más en vertical que en horizontal: −1,5 ± 0,9° frente a 15,5 ± 1,1°.",
+            "why": "Comprueba el número en el que se apoya todo: desde la distancia que da la página, el punto está tan lejos de la cruz como el centro de la mancha de la fóvea."
+          },
+          "distance": {
+            "title": "A 8 cm de la cruz: 28,8 cm delante de la pantalla",
+            "setting": "La tarjeta de la página, el punto a 8 cm de la cruz.",
+            "reads": "La distancia entre la papila y la fóvea difería más en vertical que en horizontal: −1,5 ± 0,9° frente a 15,5 ± 1,1°.",
+            "why": "Comprueba la distancia que la página da para la desaparición, calculada a mano: 288,5 mm.",
+            "step": "Con el punto a s = 80 mm de la cruz y el ojo a d delante, el ojo lo ve con tan θ = s/d. Para θ = 15,5°, d = s · cos 15,5° / sen 15,5° = 80 mm · 3,606 = 288,5 mm."
+          },
+          "width": {
+            "title": "A la altura de la cruz: 5,0° de ancho",
+            "setting": "La tarjeta de la página, un punto de 6 mm a 8 cm de la cruz.",
+            "reads": "En los humanos, el punto ciego está a unos 12–15° hacia la sien y 1,5° por debajo de la horizontal, y mide unos 7,5° de alto y 5,5° de ancho.",
+            "why": "Comprueba el ancho que el punto de la página encuentra en la mancha: a la distancia más corta su borde exterior está sobre el borde exterior de la mancha, a la más larga su borde interior sobre el interior. Entre ambos hay 5,04°.",
+            "step": "Como elipse de 5,5° de ancho y 7,5° de alto, con el centro 1,5° por debajo de la altura de la cruz, la mancha mide a esa altura 2 · 2,75° · √(1 − (1,5/3,75)²) = 5,04°. El centro en 15,5° es de la segunda fuente; la primera da, más a grandes rasgos, 12–15°."
+          },
+          "near": {
+            "title": "Del todo oculto desde 25,5 cm",
+            "setting": "La tarjeta de la página, el ojo a 25,5 cm de la pantalla.",
+            "reads": "En los humanos, el punto ciego está a unos 12–15° hacia la sien y 1,5° por debajo de la horizontal, y mide unos 7,5° de alto y 5,5° de ancho.",
+            "why": "Comprueba la distancia más corta a la que desaparece el punto entero, hallada partiendo por la mitad el propio veredicto de la página («oculto») hasta que cambia: 255,1 mm.",
+            "step": "A la distancia más corta, el borde exterior del punto, a s + r = 83 mm de la cruz, está sobre el borde exterior de la mancha, 15,5° + 2,52° = 18,02°: d = 83 mm / tan 18,02° = 255,1 mm."
+          },
+          "far": {
+            "title": "Del todo oculto hasta 33,4 cm",
+            "setting": "La tarjeta de la página, el ojo a 33,4 cm de la pantalla.",
+            "reads": "En los humanos, el punto ciego está a unos 12–15° hacia la sien y 1,5° por debajo de la horizontal, y mide unos 7,5° de alto y 5,5° de ancho.",
+            "why": "Comprueba igual la distancia más larga, con el veredicto de la página partido por la mitad: 334,1 mm.",
+            "step": "A la distancia más larga, el borde interior del punto, a s − r = 77 mm de la cruz, está sobre el borde interior de la mancha, 15,5° − 2,52° = 12,98°: d = 77 mm / tan 12,98° = 334,1 mm."
+          },
+          "card": {
+            "title": "La tarjeta bancaria según la pulgada de CSS: 204,0 píxeles de alto",
+            "setting": "El rectángulo tan largo como CSS dibuja la tarjeta: 323,5 píxeles.",
+            "reads": "Una tarjeta de formato ID-1 mide 85,60 por 53,98 milímetros. Según CSS, 2,54 cm son 96 píxeles; si el píxel es la unidad de anclaje, las longitudes en la pantalla pueden no coincidir.",
+            "why": "Comprueba el tamaño de la tarjeta y la pulgada con la que la página estima antes de que usted mida: si uno fallara, el rectángulo no coincidiría con la tarjeta.",
+            "step": "Según CSS, una pulgada, 25,4 mm, son 96 píxeles. La tarjeta mide entonces 85,60 / 25,4 · 96 = 323,5 píxeles de largo y 53,98 / 25,4 · 96 = 204,0 píxeles de alto."
+          }
+        }
+      },
+      "symbols": {
+        "blindspot_theta": "ángulo al que el ojo ve el punto junto a la cruz",
+        "blindspot_theta0": "centro del punto ciego junto al punto que mira el ojo",
+        "blindspot_s": "distancia de la cruz al centro del punto en la pantalla",
+        "blindspot_d0": "distancia del ojo a la que el punto está en el centro de la mancha",
+        "blindspot_c": "mitad del ancho de la mancha a la altura de la cruz",
+        "blindspot_a": "mitad del ancho de la mancha",
+        "blindspot_b": "mitad del alto de la mancha",
+        "blindspot_phi0": "centro de la mancha por debajo de la altura de la cruz",
+        "blindspot_r": "radio del punto",
+        "blindspot_near": "distancia más corta del ojo a la que desaparece el punto entero",
+        "blindspot_far": "distancia más larga del ojo a la que desaparece el punto entero",
+        "blindspot_w": "lado largo de la tarjeta bancaria en píxeles, según la pulgada de CSS",
+        "blindspot_h": "lado corto de la tarjeta bancaria en píxeles, según la pulgada de CSS"
+      }
+    }
+  }
+}

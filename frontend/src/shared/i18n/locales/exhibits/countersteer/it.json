@@ -1,0 +1,190 @@
+{
+  "experiments": {
+    "countersteer": {
+      "at": {
+        "ride": "Una moto procede diritta e deve entrare in una curva a destra. Per farlo deve inclinarsi a destra; diritta, in curva si rovescerebbe verso l’esterno. Ma che cosa la inclina? La strada la tocca solo sugli pneumatici.",
+        "play": "Qui spinge Lei il manubrio, a sinistra o a destra, e guarda che cosa fanno l’inclinazione e il manubrio. Provi anche la via diretta e forzi subito il manubrio verso la curva. È un modello di calcolo, non una lezione di guida."
+      },
+      "view_scene": "La macchina vista da dietro con la sua inclinazione e, accanto, dall’alto con l’angolo del manubrio e la spinta delle mani",
+      "view_chart": "Inclinazione, angolo del manubrio e spinta delle mani negli ultimi secondi",
+      "view_aside": "Di quanto si spostano di lato le ruote e il centro di massa dopo una spinta a sinistra",
+      "scene": {
+        "lean": "Inclinazione",
+        "bars": "Manubrio",
+        "hands": "Mani",
+        "right": "a destra",
+        "left": "a sinistra",
+        "behind": "da dietro",
+        "above": "dall’alto, angolo × {{times}}"
+      },
+      "chart": {
+        "lean": "Inclinazione fino a ±{{most}}°, in alto è la destra",
+        "bars": "Manubrio fino a ±{{most}}°, mani a tratti, in alto è la destra",
+        "caption": "Otto secondi di viaggio. Dopo una spinta a sinistra il manubrio va prima a sinistra. Poi gira a destra, mentre le mani spingono ancora a sinistra."
+      },
+      "aside": {
+        "weight": "Centro di massa",
+        "wheels": "Ruote",
+        "up": "cm accanto alla vecchia linea, sopra lo zero è la destra",
+        "along": "secondi dall’inizio della spinta",
+        "caption": "Moto a 72 km/h, spinta a sinistra di 12,7 N·m. Le ruote vanno 2,3 cm a sinistra. Il centro di massa non le segue e va a destra."
+      },
+      "play": {
+        "title": "Spingere il manubrio",
+        "hint": "Spinga il manubrio a sinistra. Una spinta dura un secondo e mezzo; poi le mani smorzano soltanto. Una spinta dall’altra parte raddrizza la macchina. Se è troppo forte, la macchina si inclina dall’altra parte.",
+        "caption": "A sinistra da dietro, con l’inclinazione vera; il punto è il centro di massa comune di macchina e guidatore. A destra dall’alto: l’angolo del manubrio è ingrandito, altrimenti non si vedrebbe. Il manubrio disegnato si ferma a 65°; il numero sopra resta valido. Le frecce sono la spinta delle mani.",
+        "push_left": "A sinistra",
+        "push_right": "A destra",
+        "upright": "Raddrizzare",
+        "machine": "Macchina",
+        "machines": {
+          "motorbike": "Moto",
+          "bicycle": "Bicicletta"
+        },
+        "force": "Sterzare subito a destra",
+        "push": "Spinta sul manubrio",
+        "push_hint": "Con quanta forza le mani girano il manubrio, come coppia. Con le manopole a mezzo metro di distanza, 12,7 N·m significa 25 N su ciascuna manopola. Spingere a sinistra qui vuol dire: la manopola destra va in avanti, la sinistra all’indietro. Il segno: la spinta della fonte.",
+        "speed": "Velocità",
+        "speed_hint": "{{kmh}} km/h. Il segno: la velocità della fonte.",
+        "status": {
+          "ready": "La macchina procede in verticale o quasi. Spinga il manubrio da una parte.",
+          "pushed_left": "Le mani spingono il manubrio a sinistra.",
+          "pushed_right": "Le mani spingono il manubrio a destra.",
+          "leans_right": "La macchina si inclina a destra; il manubrio è a sinistra o quasi diritto.",
+          "leans_left": "La macchina si inclina a sinistra; il manubrio è a destra o quasi diritto.",
+          "bend_right": "Curva a destra: inclinazione e manubrio sono a destra, il raggio è di circa {{m}} m.",
+          "bend_left": "Curva a sinistra: inclinazione e manubrio sono a sinistra, il raggio è di circa {{m}} m.",
+          "falling": "Il manubrio è fermo a destra. Le ruote vanno a destra e la macchina si rovescia a sinistra.",
+          "fallen": "Dopo {{s}} s la macchina si è rovesciata di 30° a sinistra. Così non entra nella curva a destra. Qui finisce il modello.",
+          "limit": "30° di inclinazione: il modello non arriva oltre. Una nuova spinta riparte da diritta."
+        }
+      },
+      "figures": {
+        "first": "Manubrio: prima, verso la spinta",
+        "back": "Manubrio di nuovo diritto dopo",
+        "aside": "Le ruote si scostano di",
+        "most": "Massima inclinazione, lato opposto",
+        "past": "oltre 30°",
+        "bend_lean": "Inclinazione per {{m}} m di raggio",
+        "bend_bars": "Manubrio per {{m}} m di raggio",
+        "hold": "Spinta che tiene {{m}} m",
+        "fall": "Sterzato subito: 30° dopo",
+        "spin": "Forze giroscopiche, della centrifuga"
+      },
+      "model": {
+        "intro": "Chi viaggia in curva sente la forza centrifuga: tira verso l’esterno. Per non rovesciarsi, la macchina deve inclinarsi verso l’interno finché il suo peso fa da contrappeso.",
+        "bend": "La tangente dell’inclinazione è il quadrato della velocità, diviso per l’accelerazione di gravità per il raggio della curva. Massa e altezza non compaiono.",
+        "bend_numbers": "A 20 m/s, cioè 72 km/h, e con 200 m di raggio si ottengono 11,5°. Il modello di questa pagina arriva a 12,0°: conta le forze giroscopiche delle ruote e calcola con angoli piccoli. Pneumatici larghi chiedono un po’ più di inclinazione; qui mancano.",
+        "lean": "Tre cose rovesciano la macchina. Quando è inclinata, il suo peso la tira ancora più giù. Se il manubrio è a destra, le ruote le scappano da sotto verso destra e lei si rovescia a sinistra. E già la rotazione del manubrio le dà un colpo verso la parte opposta. Un punto sopra una lettera dice quanto in fretta cambia; due punti, quanto in fretta cambia questo.",
+        "lean_numbers": "Verso destra conta come positivo, verso sinistra come negativo. Finché la macchina procede diritta e il manubrio è diritto, tutte e tre le parti sono zero: da solo non comincia nulla. Qui comincia il manubrio e, per via dei segni meno, solo un manubrio a sinistra rovescia la macchina a destra.",
+        "bars_intro": "A girare il manubrio non sono solo le mani:",
+        "bars": "Le mani spingono con T. Quando la macchina si rovescia, la forza giroscopica della ruota anteriore e l’avancorsa girano il manubrio dalla stessa parte. Avancorsa vuol dire che lo pneumatico tocca la strada un po’ dietro l’asse dello sterzo. La stessa avancorsa raddrizza anche una ruota sterzata, e le braccia smorzano.",
+        "course": "Una spinta a sinistra di 12,7 N·m va così: il manubrio va solo 0,05° a sinistra. Dopo 0,5 s è di nuovo diritto, anche se le mani spingono ancora a sinistra, e gira a destra. Dopo 1,8 s l’inclinazione è massima, 11,3° a destra, e la moto prende una curva a destra.",
+        "hold": "Per restare nella curva di 200 m di raggio, nel modello le mani devono continuare a spingere piano a sinistra, con 1,0 N·m. Se le mani non spingono più e restano solo appoggiate al manubrio, smorzandolo, la moto si raddrizza lentamente: 10 s dopo l’inizio della spinta restano 5,8°.",
+        "spin": "Le ruote inclinano la moto perché sono giroscopi? H è il momento angolare di una ruota. Dividendo la forza giroscopica per quella centrifuga, la velocità si semplifica.",
+        "spin_numbers": "Per la moto è il 3 %, per la bicicletta lo 0,5 %. I giroscopi contribuiscono quindi poco all’inclinazione. Aiutano però a riportare indietro il manubrio.",
+        "selfsteer": "Anche se nessuno la guida, il manubrio di una bicicletta gira dalla parte verso cui si rovescia. Quando così si riprende:"
+      },
+      "computed": {
+        "system": "Le due equazioni procedono a passi di un millesimo di secondo, con il metodo di Runge e Kutta. La spinta delle mani sale per mezzo secondo, resta per mezzo e cala in mezzo.",
+        "path": "Il manubrio gira la direzione di marcia, e la direzione porta di lato la ruota posteriore. Ne segue dove passano le ruote sotto il centro di massa e dove sta il centro di massa stesso.",
+        "source": "Equazioni e numeri sono di J. Fajans (Università della California a Berkeley, 2000). La sua moto è una Harley-Davidson, 300 kg con il guidatore. Ne ha ricavato i valori da dati tecnici, immagini e colloqui con rivenditori. Per la curva di 200 m di raggio disegna un’inclinazione di 12°, tanto quanto qui.",
+        "left_out": "È tralasciato il colpo d’anca, che pure porta una macchina in curva. Mancano la larghezza degli pneumatici e il loro slittamento, la cedevolezza del telaio e la resistenza dell’aria. Le equazioni valgono per angoli piccoli, perciò ogni viaggio finisce a 30°. E qui nessuno guarda la strada e corregge, come una persona fa di continuo."
+      },
+      "sweet": {
+        "trick": "Perché la moto si rovesci a destra, il suo centro di massa deve trovarsi a destra delle ruote. Il centro di massa non si riesce quasi a spingere di là, le ruote sì: le si fa correre via da sotto, verso sinistra. Al resto pensa il peso. La moto si rovescia a destra, il manubrio le gira dietro, e dal rovesciarsi nasce una curva.",
+        "numbers": "Non serve molto. Con le spinte della fonte, 12,7 e 0,44 N·m, nel modello sono 2,3 cm per la moto a 20 m/s, 5,8 cm per la bicicletta a 7 m/s, che poi si inclina di 11,2°. Anche negli esempi di Fajans sono meno di 6 cm. La maggior parte dei ciclisti lo fa, scrive, senza accorgersene.",
+        "direct": "E la via diretta? Per 200 m di raggio il manubrio deve stare solo 0,44° a destra. Se lo si forza subito lì, nel modello la moto si è rovesciata di 30° a sinistra dopo 0,47 s."
+      },
+      "symbols": {
+        "phi": "inclinazione, positiva a destra",
+        "v": "velocità",
+        "g": "accelerazione di gravità",
+        "rho": "raggio della curva",
+        "I": "momento d’inerzia della macchina quando si inclina",
+        "h": "altezza del centro di massa",
+        "M": "massa con guidatore",
+        "delta": "angolo del manubrio, positivo a destra",
+        "L": "distanza fra le due ruote a terra",
+        "b": "di quanto il centro di massa sta davanti alla ruota posteriore",
+        "H": "momento angolare di una ruota",
+        "Is": "momento d’inerzia di manubrio e ruota anteriore quando si sterza",
+        "T": "coppia delle mani sul manubrio",
+        "Delta": "avancorsa",
+        "Gamma": "smorzamento delle braccia",
+        "I0": "momento d’inerzia di una ruota attorno al suo asse",
+        "r": "raggio di una ruota",
+        "psi": "direzione di marcia, girata rispetto alla vecchia",
+        "y": "ruota posteriore: distanza dalla vecchia linea",
+        "yW": "ruote sotto il centro di massa: distanza dalla vecchia linea",
+        "yS": "centro di massa: distanza dalla vecchia linea"
+      }
+    },
+    "checks": {
+      "cases": {
+        "countersteer": {
+          "spin_motorbike": {
+            "title": "Moto: i giroscopi fanno il 3 %",
+            "setting": "Moto, 20 m/s, spinta a sinistra.",
+            "reads": "Fajans, equazione 4: due volte la massa della ruota per il suo raggio, diviso per la massa totale per l’altezza del centro di massa, 0,029.",
+            "why": "Controlla la parte delle forze giroscopiche: 0,0295 contro 0,029. La fonte arrotonda la massa della ruota a 9,0 kg; dal suo momento d’inerzia risultano 9,16 kg."
+          },
+          "spin_bicycle": {
+            "title": "Bicicletta: mezzo per cento",
+            "setting": "Bicicletta, 7 m/s, spinta a sinistra.",
+            "reads": "Fajans, equazione 4, con una massa della ruota di 0,87 kg: 0,0046.",
+            "why": "Controlla la stessa parte per la bicicletta: 0,00461 contro 0,00459. Anche qui la massa della ruota è arrotondata."
+          },
+          "lean": {
+            "title": "L’inclinazione per 200 m di raggio",
+            "setting": "Moto, 20 m/s, spinta a sinistra.",
+            "reads": "Wikipedia, «Bicycle and motorcycle dynamics»: l’inclinazione è l’arcotangente di v²/(gr), qui 11,5°.",
+            "why": "Controlla l’inclinazione alla quale il modello è in equilibrio: 12,0°. È il 4,4 % in più, perché la formula tralascia le forze giroscopiche e il modello suppone angoli piccoli."
+          },
+          "bars": {
+            "title": "Un manubrio che gira appena",
+            "setting": "Moto, 20 m/s, spinta a sinistra.",
+            "reads": "Wikipedia, stesso articolo: per angoli piccoli il raggio è l’interasse diviso per l’angolo del manubrio.",
+            "why": "Controlla l’angolo del manubrio in curva: 1,54 m su 200 m sono 0,44°."
+          },
+          "forced": {
+            "title": "Subito a destra: 30° in 0,47 s",
+            "setting": "Moto, 20 m/s, manubrio subito e fermo a destra.",
+            "reads": "Fajans: chi sterza verso la curva senza prima inclinarsi viene gettato di lato dalla forza centrifuga. La sua equazione 3 nomina le parti.",
+            "why": "Controlla i passi del calcolatore su un viaggio che si può risolvere anche a mano.",
+            "step": "Con il manubrio fermo resta solo l’equazione dell’inclinazione. La sua soluzione è fatta di un coseno e di un seno iperbolici; il tempo fino a 30° si trova per bisezione."
+          },
+          "hold": {
+            "title": "La mano che spinge via dalla curva",
+            "setting": "Moto, 20 m/s, spinta a sinistra.",
+            "reads": "Fajans sul suo esempio con la bicicletta: fino alla fine della curva non si spinge mai il manubrio verso di essa. In moto, scrive, avviene in modo simile.",
+            "why": "Controlla la grandezza e il verso della spinta che tiene la curva: 1,04 N·m, a sinistra in una curva a destra.",
+            "step": "In equilibrio non cambia più nulla. Mettendo l’inclinazione dell’equazione 3 nell’equazione 1, le due parti dell’avancorsa quasi si annullano; resta quel poco che danno le forze giroscopiche."
+          }
+        }
+      },
+      "symbols": {
+        "countersteer_m": "massa di una ruota, riportata al bordo",
+        "countersteer_r": "raggio di una ruota",
+        "countersteer_M": "massa con guidatore",
+        "countersteer_h": "altezza del centro di massa",
+        "countersteer_phi": "inclinazione",
+        "countersteer_v": "velocità",
+        "countersteer_g": "accelerazione di gravità",
+        "countersteer_rho": "raggio della curva",
+        "countersteer_delta": "angolo del manubrio",
+        "countersteer_L": "distanza fra le due ruote a terra",
+        "countersteer_t": "tempo da quando si è sterzato",
+        "countersteer_A": "quanto rovescia l’angolo del manubrio, per radiante",
+        "countersteer_B": "quanto rovescia la rotazione del manubrio",
+        "countersteer_G": "quanto rovescia il peso, per radiante di inclinazione",
+        "countersteer_I": "momento d’inerzia quando si inclina",
+        "countersteer_T": "spinta delle mani",
+        "countersteer_I0": "momento d’inerzia di una ruota attorno al suo asse",
+        "countersteer_b": "di quanto il centro di massa sta davanti alla ruota posteriore",
+        "countersteer_Delta": "avancorsa",
+        "countersteer_k": "quanto in fretta cresce l’inclinazione"
+      }
+    }
+  }
+}

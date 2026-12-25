@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "bayestest": {
+      "at": {
+        "thousand": "A thousand people are tested for an illness. Three of them have it. The test is a good one: it finds 99 of 100 ill people and lets 99 of 100 healthy ones pass. “Healthy” here means: without this illness.",
+        "rings": "Have them all tested. Every dot is a person, every ring a positive result. Then look how many of the rings are round somebody ill.",
+        "no_advice": "This is a worked example, no particular illness and no particular test. The page gives no advice: what a result means for one person depends on what else is known about them."
+      },
+      "view_crowd": "A thousand dots, a ring round every alarm, and below them the alarms sorted into right and false ones",
+      "view_curve": "Share of right alarms by frequency",
+      "view_arrows": "An alarm as an arrow of the same length from three different starts",
+      "crowd_caption": "Averages, rounded to whole people or messages. The bar divides up all the alarms: the right ones on the left, the false ones on the right.",
+      "curve_caption_1": "The same test, another frequency: this many alarms are right. The dot is your setting. Each equal step to the right multiplies the frequency by the same factor.",
+      "curve_caption_2": "This many of those twice positive are ill. Finely dotted: after one test only. The dot is your setting. Each equal step to the right multiplies the frequency by the same factor.",
+      "arrows": {
+        "row": "{{n}} in 1000 → {{p}}%"
+      },
+      "status": {
+        "running": "Checked: {{n}} of 1000. Alarms so far: {{alarms}}, of them rightly: {{right}}.",
+        "few": "On average fewer than one in 1000 is positive twice.",
+        "always": "Such an alarm is always right here.",
+        "half": "Such an alarm is right {{p}}% of the time, so in half the cases.",
+        "wrong": "Such an alarm is right {{p}}% of the time, so it is mostly false.",
+        "right": "Such an alarm is right {{p}}% of the time, so mostly."
+      },
+      "play": {
+        "title": "A thousand are tested",
+        "hint": "Watch where rings appear. Then change how frequent the illness is, and leave the test as it is.",
+        "kind": "What is checked",
+        "kinds": {
+          "illness": "People",
+          "mail": "E-mails"
+        },
+        "tests": "Alarm after",
+        "tests_1": "one test",
+        "tests_2": "two tests"
+      },
+      "figures": {
+        "all_right": "Results that are right",
+        "false_alarms": "False alarms in 1000",
+        "factor": "Factor of an alarm",
+        "no_factor": "there is no false alarm here"
+      },
+      "words": {
+        "illness": {
+          "sick": "Ill among 1000 people",
+          "sensitivity": "Ill people found",
+          "sensitivity_hint": "Of all ill people a test reports this many per cent as positive. The technical word is sensitivity.",
+          "specificity": "Healthy without an alarm",
+          "specificity_hint": "Of all healthy people a test reports this many per cent as negative. The technical word is specificity.",
+          "alarm_right": "Positives who are ill",
+          "quiet_right": "The others who are healthy",
+          "missed": "Ill people missed in 1000",
+          "alarms_1": "Positive: {{n}}",
+          "alarms_2": "Positive twice: {{n}}",
+          "right": "{{n}} ill",
+          "wrong": "{{n}} healthy",
+          "count_1": "Of 1000 people about {{alarms}} are positive, about {{right}} of them ill.",
+          "count_2": "Of 1000 people about {{alarms}} are positive twice, about {{right}} of them ill.",
+          "key": {
+            "sick": "ill",
+            "healthy": "healthy",
+            "alarm": "positive",
+            "once": "positive only once",
+            "twice": "positive twice"
+          }
+        },
+        "mail": {
+          "sick": "Spam among 1000 e-mails",
+          "sensitivity": "Spam caught",
+          "sensitivity_hint": "Of all spam the filter sorts out this many per cent.",
+          "specificity": "Good mail that arrives",
+          "specificity_hint": "Of all good mail the filter lets this many per cent pass.",
+          "alarm_right": "Sorted out and really spam",
+          "quiet_right": "Arrived and really good",
+          "missed": "Spam let through in 1000",
+          "alarms_1": "Sorted out: {{n}}",
+          "right": "{{n}} spam",
+          "wrong": "{{n}} good mail",
+          "count_1": "Of 1000 e-mails the filter sorts out about {{alarms}}, about {{right}} of them spam.",
+          "key": {
+            "sick": "spam",
+            "healthy": "good mail",
+            "alarm": "sorted out"
+          }
+        }
+      },
+      "model": {
+        "answer": "What does a positive test really say? It says that one belongs to the positives. How many of them are ill also depends on how frequent the illness is. With three ill in a thousand, 2.97 ill people are positive on average, and 9.97 healthy ones. So 23.0% of the positives are ill, just under a quarter, although 99% of all results are right. There are so many healthy people that the rare mistake hits more of them than there are ill people at all.",
+        "alarm": "The share of the ill among the positives. Above the line are the ill with a positive result, below it everyone with a positive result. The frequency h is part of it: with 500 ill in a thousand the same test gives 99.0%.",
+        "quiet": "And a negative result? Here it is right 99.997% of the time. That is less astonishing than it sounds: even before the test, 99.7% are healthy.",
+        "silence": "The share of the healthy among the negatives, by the same reasoning.",
+        "again": "If the positives are tested a second time and are positive again, 96.7% of them are ill. That holds only if the mistakes of the two tests have nothing to do with each other. The same test simply repeated may be wrong again for the same reason.",
+        "twice": "The share of the ill among those positive twice. Both shares, the found and the mistaken, are now squared; the mistaken one becomes far smaller by that.",
+        "mail": "The same sum sorts mail. In 2003 Paul Graham reported on a filter that caught 92% of the spam and held up 1.16% of the good mail in doing so. If half the mail is spam, which is our assumption, 98.8% of what is sorted out really is spam. If it were only every hundredth message, it would be 44.5%.",
+        "epidemic": "How frequent an illness is does not stay the same. While a flu goes round it changes from day to day:"
+      },
+      "computed": {
+        "means": "The page works out averages for a thousand checked. The picture rounds them to whole ones: 2.97 becomes 3. A real group of a thousand departs from that, now upwards, now downwards. Where the ill stand in the picture was drawn by lot once and stays so.",
+        "left_out": "Not in the model: illnesses that come in degrees, and tests that are wrong more often with some people than with others. Also, people are seldom tested purely at random. Spam filters moreover go on learning, and so do the senders of spam."
+      },
+      "sweet": {
+        "trick": "An alarm does not say where one stands but how far one moves. Write down how many ill there are to how many healthy: 3 to 997. A positive result of this test makes the ratio 99 times as large, from any start. 3 to 997 becomes 297 to 997, which is 23.0%.",
+        "odds": "On the left the ratio of ill to healthy after the alarm, on the right the one before it, times the test’s factor: here 0.99 divided by 0.01, which is 99.",
+        "caption": "Ill to healthy, each mark ten times more. The arrows are equally long; only their start decides whether they reach past the half at 1:1.",
+        "group": "That is why it matters who is tested. In a group in which the illness is more frequent the arrow starts further to the right, and the same result says more.",
+        "survey": "This deceives professionals too. In 2013 researchers put this question to 61 doctors and students at a hospital in the Boston area: one in 1000 is ill, the test reports 5% of the healthy by mistake; how likely is somebody with a positive result to be ill? About 2% is right, and 14 had it right. The most frequent answer was 95%, given 27 times. The group was small and not drawn by lot.",
+        "doors": "In front of three doors, too, one’s feeling is often wrong, and counting helps:"
+      },
+      "symbols": {
+        "P": "share of the alarms that are right",
+        "Q": "share of the results without an alarm that are right",
+        "P2": "share of the double alarms that are right",
+        "h": "frequency: share of the ill among all",
+        "e": "share of the ill the test finds (sensitivity)",
+        "z": "share of the healthy the test lets pass (specificity)"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bayestest": {
+          "asked": {
+            "title": "The question to 61 doctors and students",
+            "setting": "One in 1000 is ill; the test finds every ill person and reports 5% of the healthy.",
+            "reads": "The study works out 1.96%.",
+            "why": "Checks the share of the ill among the positives with the question from Boston."
+          },
+          "rare": {
+            "title": "Three in a thousand",
+            "setting": "0.3% are affected; the test is right 99% of the time for both.",
+            "reads": "Wikipedia works out about 23%.",
+            "why": "Checks the page’s start."
+          },
+          "even": {
+            "title": "Exactly half and half",
+            "setting": "1% are ill; the test is right 99% of the time.",
+            "reads": "Wikipedia: the odds are one to one, so 50%.",
+            "why": "Checks the case in which rarity and the test’s quality cancel out."
+          },
+          "quiet": {
+            "title": "What a negative result is worth",
+            "setting": "2030 people, 30 of them ill; 20 are found, 180 healthy ones reported by mistake.",
+            "reads": "Wikipedia: 1820 of 1830 negatives are healthy, 99.45%.",
+            "why": "Checks the share of the healthy among the negatives."
+          },
+          "twice": {
+            "title": "Positive twice",
+            "setting": "Three ill in 1000, two independent tests of 99% each.",
+            "reads": "The formula gives 96.72%.",
+            "why": "Checks the second test.",
+            "step": "For an ill person both tests alarm with 0.99², for a healthy one with 0.01². Times 0.003 and 0.997, and one set against both: 0.0029403 divided by 0.0029403 + 0.0000997."
+          },
+          "spam": {
+            "title": "The spam filter",
+            "setting": "The filter catches 92% of the spam and 1.16% of the good mail; half is spam (assumed).",
+            "reads": "The sum gives 98.75%.",
+            "why": "Checks the same formula on mail.",
+            "step": "With as much spam as good mail the half cancels out: 0.92 divided by 0.92 + 0.0116."
+          }
+        }
+      },
+      "symbols": {
+        "bayestest_P": "share of the alarms that are right",
+        "bayestest_Q": "share of the results without an alarm that are right",
+        "bayestest_P2": "share of the double alarms that are right",
+        "bayestest_h": "frequency: share of the ill among all",
+        "bayestest_e": "share of the ill the test finds (sensitivity)",
+        "bayestest_z": "share of the healthy the test lets pass (specificity)"
+      }
+    }
+  }
+}

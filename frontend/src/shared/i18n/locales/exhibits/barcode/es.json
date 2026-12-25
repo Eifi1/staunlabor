@@ -1,0 +1,187 @@
+{
+  "experiments": {
+    "barcode": {
+      "at": {
+        "till": "Bajo el código de barras de un envase hay cifras, casi siempre trece. Si la caja no puede leer las barras, alguien teclea las cifras, y es fácil equivocarse. La caja puede notarlo sin conocer el producto.",
+        "page": "Aquí los errores los comete usted: cambie una cifra, intercambie dos vecinas o teclee el número de un envase de su cocina. Bajo las barras se ve lo que calcula la caja. Lo que teclea se queda en su navegador.",
+        "history": "El código de barras de nuestros envases procede del UPC estadounidense. El primer artículo con UPC que leyó la caja de una tienda fue un paquete de chicles, el 26 de junio de 1974 en Troy, Ohio. El UPC tiene doce cifras, y también allí vigila la última."
+      },
+      "view_bars": "Código de barras con sus trece cifras; debajo, cuántas veces cuenta cada una y la suma",
+      "view_steps": "Tabla: cuánto desplaza un error de 1 a 9 la última cifra de la suma",
+      "view_pairs": "Cuadro de todos los pares de cifras; tienen marco aquellos cuyo intercambio la regla no nota",
+      "digit": "Cifra {{place}}: {{digit}}",
+      "sum_even": "Suma {{sum}} = {{tens}} · 10",
+      "sum_over": "Suma {{sum}} = {{tens}} · 10 + {{over}}",
+      "mend_one": "Una sola de estas cifras, puesta en su lugar, haría cuadrar la suma:",
+      "mend_none": "La suma cuadra: no se ve ningún error.",
+      "play": {
+        "title": "En la caja",
+        "hint": "Toque una cifra, o deje que el azar cometa un error con «Equivocarse».",
+        "slip": "Equivocarse",
+        "restart": "Como impreso",
+        "number": "Número",
+        "numbers": {
+          "pen": "Bolígrafo",
+          "book": "Libro",
+          "ahv": "Seguro suizo",
+          "own": "El suyo"
+        },
+        "captions": {
+          "pen": "El número de un bolígrafo.",
+          "book": "El número de un libro, un ISBN.",
+          "ahv": "Un número inventado del seguro social suizo (AHV), dibujado aquí como código de barras.",
+          "own": "Su propio número."
+        },
+        "legend": "En amarillo, las barras de las últimas cifras tocadas; en rojo, las cifras que difieren del número impreso.",
+        "first": "La primera cifra no tiene barras propias. Se esconde en la elección de los patrones A y B de la mitad izquierda.",
+        "own": "Trece cifras",
+        "own_hint": "De un envase o de un libro. Si el número solo tiene doce cifras, ponga un 0 delante.",
+        "tap": "Tocar significa",
+        "taps": {
+          "one": "Cifra +1",
+          "swap": "Cambiar con la derecha"
+        },
+        "mend": "¿Dónde podría estar el error?",
+        "mend_note": "Muestra para cada lugar la cifra que haría cuadrar la suma.",
+        "sum": "Suma",
+        "over": "Sobra",
+        "over_note": "por encima del múltiplo de diez inferior",
+        "last": "Última cifra adecuada",
+        "last_note": "para las doce primeras",
+        "status": {
+          "missing": "Cifras que aún faltan: {{n}}.",
+          "twelve": "La decimotercera cifra que corresponde a estas doce es {{digit}}.",
+          "equal": "Las dos cifras son iguales. Al intercambiarlas, el número queda como estaba.",
+          "fine": "La suma es {{sum}}, un múltiplo de diez. La caja acepta el número.",
+          "wrong": "La suma es {{sum}}, que no es múltiplo de diez. Así el número no puede ser correcto.",
+          "caught": "¡Notado! La suma es {{sum}}, que no es múltiplo de diez. La caja rechaza el número.",
+          "missed": "¡No lo nota! El número está mal, pero la suma es {{sum}}, un múltiplo de diez."
+        }
+      },
+      "rules": {
+        "title": "¿Qué se cuela?",
+        "hint": "Elija una regla. Tienen marco los pares cuyo intercambio no nota.",
+        "rule": "Regla",
+        "names": {
+          "plain": "Suma simple",
+          "ean": "Código de barras",
+          "luhn": "Tarjetas",
+          "isbn": "ISBN antiguo",
+          "iban": "IBAN"
+        },
+        "left": "cifra izquierda",
+        "right": "cifra derecha",
+        "caption": "Todos los pares de vecinas. 16 significa 1 a la izquierda y 6 a la derecha; intercambiadas dan 61. Los pares de cifras iguales están pálidos.",
+        "text": {
+          "plain": "Para comparar: se suman simplemente todas las cifras, y la última completa hasta un múltiplo de diez.",
+          "ean": "Las cifras cuentan alternadamente una y tres veces. En el bolígrafo la suma es {{sum}} = {{times}} · 10.",
+          "luhn": "Una de cada dos cifras se duplica; si sale un número de dos cifras, cuentan esas cifras. Ejemplo 17893729974: suma {{sum}} = {{times}} · 10.",
+          "isbn": "Los diez lugares cuentan 10 veces, 9 veces y así hasta una; se divide entre once. Ejemplo 0-306-40615-2: suma {{sum}} = {{times}} · 11.",
+          "iban": "El número entero se divide entre 97. Ejemplo GB82 WEST 1234 5698 7654 32: el resto es {{rest}}, como debe ser. Los errores recorridos son los de las cifras de un IBAN suizo."
+        },
+        "digit_tile": "Una cifra equivocada",
+        "digit_note": "parte que se nota",
+        "swap_tile": "Vecinas intercambiadas",
+        "swap_note": "parte que se nota, sin contar las iguales",
+        "two_tile": "Dos cifras equivocadas",
+        "two_note": "parte que se nota",
+        "random_tile": "Números al azar",
+        "random_note": "parte que se cuela"
+      },
+      "steps": {
+        "error": "Error; en un intercambio, la diferencia",
+        "count1": "cuenta una vez",
+        "count3": "cuenta tres veces",
+        "count2": "intercambiadas",
+        "moved": "Cuánto se mueve la última cifra de la suma"
+      },
+      "sweet": {
+        "last": "La última cifra no dice nada del producto. Se elige para que cuadre una suma: las cifras cuentan alternadamente una y tres veces, y el resultado debe ser un múltiplo de diez. Si sale otra cosa, al menos una cifra está mal.",
+        "three": "Una cifra equivocada desplaza la suma en su error o en el triple de su error. Tres y diez no tienen ningún divisor común. Por eso tampoco el triple de un error de 1 a 9 es nunca un múltiplo de diez, y una sola cifra equivocada se nota siempre. Con el doble no funcionaría: un error de 5 pasaría inadvertido, pues 2 · 5 = 10.",
+        "caption": "Con 0 la caja no nota nada. Eso ocurre una sola vez: cuando dos vecinas intercambiadas difieren en 5.",
+        "swap": "¿Por qué no sumar simplemente todas las cifras? Porque entonces ningún intercambio se notaría: la suma sería la misma. Con una y tres veces, el intercambio la desplaza en el doble de la diferencia de las dos cifras. Así se notan 80 de 90 pares. Los otros diez difieren en 5, como 3 y 8 en el número del bolígrafo.",
+        "where": "Así la caja sabe que algo está mal, pero no dónde. En cada uno de los trece lugares hay exactamente otra cifra con la que la suma cuadraría. La página «Un error que se delata solo» muestra cómo unas cifras de control pueden delatar también el lugar."
+      },
+      "model": {
+        "intro": "Un número de artículo (EAN, hoy GTIN-13) tiene trece cifras. Doce corresponden al producto, la decimotercera es la cifra de control.",
+        "sum": "Las cifras cuentan alternadamente una y tres veces, la última una vez. Juntas deben dar un múltiplo de diez. En el bolígrafo las doce primeras dan 89, así que la última cifra es 1.",
+        "digit": "Una cifra que se desvía en d desplaza la suma en d o en 3d. Para un d de 1 a 9, hacia arriba o hacia abajo, eso nunca es un múltiplo de diez.",
+        "swap": "Si se intercambian dos vecinas a y b, una cuenta dos veces más y la otra dos veces menos. Eso da un múltiplo de diez justo cuando a y b son iguales o difieren en 5. Dos cifras con una tercera en medio cuentan las mismas veces. Si se intercambian, la regla no lo nota nunca.",
+        "two": "Si hay dos cifras cualesquiera equivocadas, los dos desplazamientos pueden anularse. Ocurre en uno de cada nueve de esos errores. De los números tecleados totalmente al azar, se cuela uno de cada diez.",
+        "often": "La regla apunta a los errores más frecuentes. Para su trabajo de 1969, Jacobus Verhoeff clasificó más de 12 000 errores en números de seis cifras. En el 79 % había una sola cifra equivocada; en el 10 %, dos vecinas intercambiadas.",
+        "bars": "El código de barras se compone de 95 franjas de igual ancho, oscuras o claras. En los extremos y en el centro hay marcas fijas. Entre ellas, a cada cifra le corresponden siete franjas: dos barras oscuras y dos huecos claros. En la mitad izquierda hay dos patrones para cada cifra, A con un número impar de franjas oscuras y B con un número par. A la derecha vale un tercero, C: el patrón A con lo claro y lo oscuro cambiados.",
+        "first": "Así, doce cifras tienen barras propias. La primera se esconde en la elección de los patrones de la izquierda: ABAABB representa el 4 del bolígrafo. Con un 0 hay solo A a la izquierda, como en el código estadounidense de doce cifras. En el extremo izquierdo hay siempre una A y en el derecho siempre una C. Así reconoce el lector si está leyendo el número al revés."
+      },
+      "computed": {
+        "all": "La página no estima las partes. Para cada regla recorre todos los errores en cada lugar: 90 maneras de sustituir una cifra por otra y 90 maneras de intercambiar dos vecinas distintas. Las demás cifras dan igual, porque solo importa cuánto se desplaza la suma.",
+        "isbn": "Los libros tenían antes números de diez lugares. Estos cuentan 10 veces, 9 veces y así sucesivamente, y la suma debe ser un múltiplo de once. Once es un número primo, y no hay dos lugares que cuenten las mismas veces. Por eso se nota toda cifra equivocada sola y todo intercambio de dos cifras. El precio: el último lugar debe valer a veces diez, y entonces lleva una X.",
+        "iban": "En un IBAN, los cuatro primeros caracteres pasan al final y las letras se convierten en números, de 10 para A a 35 para Z. El largo número Z debe dejar resto 1 al dividirlo entre 97. También 97 es un número primo. De los números al azar solo se cuela alrededor de uno de cada 97; para eso hacen falta dos cifras de control.",
+        "luhn": "Muchos números de tarjeta llevan la cifra de control de Hans Peter Luhn, investigador de IBM. Duplica una de cada dos cifras y, de 14, cuenta el 1 y el 4. Así se nota también un error de 5, y de las vecinas intercambiadas solo 09 y 90 pasan inadvertidas.",
+        "left_out": "Quedan fuera las cifras que faltan o sobran; las delata la longitud. Un lector comprueba además si las propias barras encajan en un patrón. Y una suma que cuadra solo dice que el número está bien formado: no que exista, ni que esté en el envase correcto."
+      },
+      "symbols": {
+        "S": "suma que calcula la caja",
+        "x": "las trece cifras de izquierda a derecha",
+        "k": "un número entero",
+        "dS": "cuánto desplaza el error la suma",
+        "w": "cuántas veces cuenta la cifra",
+        "d": "cuánto se desvía la cifra",
+        "ab": "las dos cifras intercambiadas",
+        "x10": "los diez lugares de izquierda a derecha; X vale 10",
+        "Z": "el número en que se convierte el IBAN reordenado"
+      }
+    },
+    "checks": {
+      "cases": {
+        "barcode": {
+          "pen": {
+            "title": "A ochenta y nueve le falta uno",
+            "setting": "El bolígrafo, como impreso.",
+            "reads": "Las doce primeras cifras 4 0 0 6 3 8 1 3 3 3 9 3, contadas alternadamente una y tres veces, dan 89. Para llegar a 90 falta 1, y esa es la última cifra.",
+            "why": "Comprueba que la página cuenta tres veces las cifras debidas. Muestra la suma con la última cifra: 90."
+          },
+          "swap": {
+            "title": "Un error que la caja no ve",
+            "setting": "El libro, con el 6 y el 1 intercambiados.",
+            "reads": "En su orden, 6 y 1 cuentan 3 · 6 + 1 = 19; intercambiados, 3 · 1 + 6 = 9. La suma baja 10, de 100 a 90, y vuelve a cuadrar.",
+            "why": "Comprueba el hueco de la regla: dos vecinas que difieren en 5."
+          },
+          "missed": {
+            "title": "Diez de noventa",
+            "setting": "La regla del código de barras.",
+            "reads": "De los 100 pares, 10 tienen cifras iguales. De los otros 90, 10 difieren en 5. Uno de cada nueve pares pasa pues inadvertido, el 11,1 %.",
+            "why": "Comprueba el recorrido de todos los pares. La página muestra la parte que se nota: 88,9 %."
+          },
+          "isbn": {
+            "title": "Doce por once",
+            "setting": "La regla del ISBN antiguo con su ejemplo 0-306-40615-2.",
+            "reads": "Las cifras 0 3 0 6 4 0 6 1 5 2 cuentan 10, 9, 8 veces y así hasta una: 0 + 27 + 0 + 42 + 24 + 0 + 24 + 3 + 10 + 2 = 132 = 12 · 11.",
+            "why": "Comprueba los pesos del número de libro de diez lugares con un ejemplo publicado."
+          },
+          "iban": {
+            "title": "Queda uno",
+            "setting": "La regla del IBAN con su ejemplo GB82 WEST 1234 5698 7654 32.",
+            "reads": "El IBAN se convierte en 3214282912345698765432161182. Dividido entre 97 por trozos deja 70, luego 29, luego 24 y al final 1.",
+            "why": "Comprueba la reordenación, los números de las letras y la división con un ejemplo publicado de una cuenta inventada."
+          },
+          "ahv": {
+            "title": "La cifra de control del seguro suizo",
+            "setting": "El número inventado: 756 y luego de 1 a 9.",
+            "reads": "7 + 15 + 6 + 3 + 2 + 9 + 4 + 15 + 6 + 21 + 8 + 27 = 123. Para llegar a 130 faltan 7, así que el número termina en 7.",
+            "why": "Comprueba que la misma regla vale también para el número del seguro social suizo.",
+            "step": "La fuente dice que ese número es un código EAN-13 válido y no calcula ningún ejemplo. Las cifras 1 a 9 se han elegido libremente, el cálculo es el del código de barras."
+          }
+        }
+      },
+      "symbols": {
+        "barcode_S12": "suma de las doce primeras cifras, contadas una y tres veces",
+        "barcode_dS": "cuánto desplaza el intercambio la suma",
+        "barcode_q": "parte de los pares intercambiados que pasan inadvertidos",
+        "barcode_S10": "suma de los diez lugares ponderados",
+        "barcode_r": "resto al dividir entre 97",
+        "barcode_Z": "el número en que se convierte el IBAN reordenado",
+        "barcode_p": "última cifra del número"
+      }
+    }
+  }
+}

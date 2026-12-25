@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "governor": {
+      "at": {
+        "engine": "Egy gőzgép hajt egy gyárat. Ha rákapcsolnak még egy szövőszéket, lelassul; ha lekapcsolnak egyet, megszalad. Valakinek állandóan a gőzcsapnál kellene állnia.",
+        "balls": "Ezt a munkát két golyó veszi át. Karokon függnek, és a géppel együtt keringenek. Minél gyorsabban jár a gép, annál jobban kilendülnek. Közben felhúznak egy hüvelyt, amely egy karon át elzárja a gőzcső csappantyúját.",
+        "you": "Itt Ön ad több vagy kevesebb terhelést a gépnek, és nézi, hogyan talál vissza az egyensúlyába. Aztán buzgóbbá teszi a szabályozót, míg végül maga válik a nyugtalanság forrásává."
+      },
+      "view_scene": "Balra a gőzcső a csappantyúval, középen a tengely a két keringő golyóval és a hüvellyel, jobbra a lendkerék",
+      "view_trace": "A fordulatszám az utolsó fél percben",
+      "view_funnel": "A fordulatszám, amelyen a gép megnyugszik: minél buzgóbb a szabályozó, annál kevésbé függ a terheléstől; árnyékolva, ahol a gép ingadozik",
+      "view_runs": "A fordulatszám két görbéje ugyanazon terhelésváltás után: az egyik megnyugszik, a másik tovább ingadozik",
+      "scene": {
+        "steam": "Gőz {{n}} %",
+        "speed": "{{n}} ford./perc",
+        "load": "Terhelés {{n}} %"
+      },
+      "chart": {
+        "target": "szaggatott: cél",
+        "ago": "{{s}} s-mal ezelőtt",
+        "now": "most",
+        "at_load": "{{n}} % terhelés",
+        "hunting": "árnyékolt: ingadozik",
+        "axis_gain": "a csappantyú cm-enként … %-ot zár",
+        "axis_time": "másodperc a terhelésváltás után",
+        "gentle": "ráérős: 3 % cm-enként",
+        "eager": "buzgó: 12 % cm-enként",
+        "trace_caption": "A fordulatszám percenként. Szaggatottan: az a fordulatszám, amelyen a gőz és a terhelés egyensúlyban volna.",
+        "funnel_caption": "Hol nyugszik meg a gép 10 %, 90 % és (színesen) az Ön által beállított terhelésnél. Jobbra pontosabb a fordulatszám, de ott van az árnyékolt sáv, ahol ennél a terhelésnél nem nyugszik meg."
+      },
+      "play": {
+        "title": "Tartani a fordulatszámot",
+        "hint": "Adjon több terhelést a gépnek, és várja meg, míg nyugodtan jár. Aztán állítsa a buzgalmat 3-ról 12 %-ra, és változtassa meg újra a terhelést.",
+        "more": "Teher +20 %",
+        "less": "Teher −20 %",
+        "governor": "Szabályozó",
+        "governor_on": "Mozgatja a csappantyút",
+        "governor_off": "Leakasztva",
+        "caption": "Ha a golyók emelkednek, a hüvely felemelkedik, és a csappantyú zár. A golyók és a lendkerék egyformán gyorsan, valós időben forognak. A kar rajza egyszerűsített.",
+        "load": "Terhelés",
+        "load_hint": "Annak százalékában, amit a gép teljesen nyitott csappantyúval bír: ennyi szövőszéket hajt.",
+        "gain": "Buzgalom: csappantyú cm-enként",
+        "gain_hint": "Ennyit zár a csappantyú, ha a hüvely 1 cm-t emelkedik. A jelölések, 3 és 12 %, a lentebbi kép ráérős és buzgó szabályozói.",
+        "brake": "Fék a karokon",
+        "brake_hint": "Súrlódás, például egy olajban járó dugattyúé. Másodpercenként 2-nél egy szabadon mozgó kar fél másodperc alatt sebességének közel kétharmadát elvesztené.",
+        "wheel": "Lendkerék: felfutási idő",
+        "wheel_hint": "Ennyi idő alatt ér a teljes gőz terhelés nélkül álló helyzetből percenként 50 fordulatra. A nehezebb kerék lassabban fut fel.",
+        "now": "Fordulatszám most",
+        "angle": "A karok szöge",
+        "light": "Cél 10 % terhelésnél",
+        "heavy": "Cél 90 % terhelésnél",
+        "edge": "Ingadozik ekkora buzgalomtól",
+        "edge_never": "itt 20 %-ig soha",
+        "edge_always": "itt már 2 %-tól",
+        "fade": "A zavar ennyi idő alatt csillapodik",
+        "fade_never": "növekszik",
+        "status": {
+          "calm": "{{load}} % terhelésnél a gép percenként {{rpm}} fordulaton nyugszik meg.",
+          "hunts": "Túl buzgó ehhez a fékhez és ehhez a lendkerékhez: {{load}} % terhelésnél a gép percenként {{rpm}} fordulat körül ingadozik.",
+          "free_even": "Szabályozó nélkül: a gőz és a terhelés éppen egyenlő, a fordulatszám marad. Változtassa meg a terhelést.",
+          "free_up": "Szabályozó nélkül: {{valve}} % gőz {{load}} % terheléshez. A gép megszalad; percenként 100 fordulatnál az oldal megfogja.",
+          "free_down": "Szabályozó nélkül: csak {{valve}} % gőz {{load}} % terheléshez. A gép addig lassul, míg meg nem áll."
+        },
+        "fade_note": "bő harmadára"
+      },
+      "model": {
+        "intro": "A számítás körbejár: a fordulatszám beállítja a golyókat, a golyók a gőzt, a gőz pedig megváltoztatja a fordulatszámot. Nálunk a karok 0,5 m hosszúak, és a tengely olyan gyorsan forog, mint a gép. Ezeket a méreteket mi választottuk.",
+        "angle": "Ha a golyók egyenletesen keringenek, minden fordulatszámhoz pontosan egy szög tartozik: a karok húzásának tartania kell a súlyt, és közben a körpályán a golyókat.",
+        "angle_numbers": "Percenként 50 fordulatnál a karok 44°-ban állnak el. Ebben nem számít, milyen nehezek a golyók. 42,3 fordulat alatt egyszerűen lelógnak.",
+        "valve": "Ha a hüvely h-val emelkedik, a csappantyú k-szor h-val zár. Percenként 50 fordulatnál félig nyitott. A teljesen nyitottnál és a teljesen zártnál tovább nem megy.",
+        "engine": "Ha több a gőz, mint a terhelés, a lendkerék gyorsul, ha kevesebb, lassul.",
+        "engine_numbers": "Szabályozó nélkül semmi sem tartja: ha a terhelés 50-ről 30 %-ra esik, és a csappantyú áll, 4 s felfutási időnél másodpercenként 2,5 fordulattal nő a percenkénti fordulatszám. 20 s múlva a gép kétszer olyan gyors. A kiinduló szabályozóval 52,5-nél nyugszik meg.",
+        "offset_intro": "A nagyobb terheléshez több gőz kell. Ehhez a csappantyúnak nyitottabban, a hüvelynek mélyebben kell maradnia, és ezt a golyók csak akkor teszik, ha lassabban keringenek. Egy kis eltérés tehát örökre megmarad.",
+        "offset": "Ennyire függ a fordulatszám a terheléstől. A buzgóbb szabályozó, vagyis a nagyobb k, csökkenti az eltérést.",
+        "offset_numbers": "Centiméterenként 3 %-nál a gép 80 % terheléssel percenként 50 helyett 46,8 fordulattal jár. 10 és 90 % terhelésnél 55,4, illetve 45,9 a fordulatszám. Centiméterenként 12 %-nál 49,1 volna, illetve 51,2 és 48,9, ha egyáltalán megnyugodna.",
+        "calm": "Egy kis zavar csak akkor csillapodik, ha a fék, a lendkerék és az eltérés szorzata nagyobb egynél. Súrlódás nélkül sosem megy, és eltérés nélkül sem. A feltétel Ivan Visnyegradszkijtól származik.",
+        "calm_numbers": "Kezdetben a szorzat 1,86. Centiméterenként 12 %-nál 0,47 volna, és a gép ingadozik. 50 % terhelésnél a határ centiméterenként 5,6 %; kétszeres fék vagy kétszeres lendkerék 11,2 %-ra tolja.",
+        "history": "Keringő súlyok már a 17. században szabályoztak szélmalmokat; James Watt 1788-tól tette őket a gőzgépre. 1868-ban becslés szerint csak Angliában 75 000 működött. Ugyanabban az évben James Clerk Maxwell leírt egy szabályozót, amelyet egyre élesebbre állítottak, míg táncolni nem kezdett. Kiszámolta, mikor történik ez, de más szerkezetekre, mint az itteni. 1876-ban Visnyegradszkij oldotta meg Watt golyóinak esetét.",
+        "today": "A mai szabályozók az eltérést időben össze is adják, és addig igazítanak, míg el nem tűnik. Az erőművekben viszont szándékosan meghagyják: így osztozik egy hálózat sok generátora a terhelésen."
+      },
+      "symbols": {
+        "phi": "a karok szöge a tengelyhez képest",
+        "g": "nehézségi gyorsulás",
+        "l": "a karok hossza",
+        "omega": "a gép szögsebessége",
+        "u": "a csappantyú nyitása, 0 és 1 között",
+        "k": "buzgalom: a csappantyú hányada méterenként",
+        "h": "a hüvely emelkedése a percenkénti 50 fordulathoz tartozó helyzet fölé",
+        "phin": "szög percenként 50 fordulatnál",
+        "omegan": "szögsebesség percenként 50 fordulatnál",
+        "S": "a lendkerék felfutási ideje",
+        "L": "terhelés a gép teljes erejének hányadában",
+        "delta": "a fordulatszám maradó eltérése, teljes terhelésre vetítve",
+        "c": "a karok súrlódása osztva a golyók tömegével",
+        "lambda": "egy kis zavar növekedése, komplex szám",
+        "p": "milyen erősen húzza vissza a karokat a helyükre",
+        "q": "milyen erősen hat vissza a gőzön és a lendkeréken át záruló kör"
+      },
+      "computed": {
+        "system": "Három mennyiség írja le a gépet: a karok szöge, ennek változási sebessége és a fordulatszám. Három elsőrendű egyenlet tartozik hozzájuk.",
+        "motion": "Balra a karok: a keringés kifelé hajtja, a súly befelé húzza, a súrlódás fékezi őket. Jobbra a lendkerék, amely a gőzt a terheléssel veti össze.",
+        "small": "Hogy a gép megnyugszik-e, a kis zavarokon múlik. Ezekre az egyenletek lineárisak lesznek, és a λ sajátértékek egy harmadfokú egyenletet oldanak meg.",
+        "cubic": "Minden zavar pontosan akkor csillapodik, ha c·p nagyobb q-nál. Egyszerűsítve a fékből, lendkerékből és eltérésből álló feltétel marad.",
+        "solved": "A járó gépet az oldal a klasszikus Runge–Kutta-módszerrel számolja, legfeljebb 0,005 s-os lépésekben. Minden változtatás egészen kicsit meglöki a karokat; különben a túl buzgó szabályozó is sokáig egyensúlyban maradna. Az állapot, a célok és a határ a képletekből jönnek.",
+        "left_out": "Kimaradtak a dugattyú egyes lökései, a csappantyú és a henger között várakozó gőz, a hüvely és a rudak súlya, valamint a csuklók tapadása. Az igazi gép ráadásul annál gyengébben húz, minél gyorsabban jár, és ez megnyugtatja. Itt ütközők tartják a karokat 10° és 75° között."
+      },
+      "sweet": {
+        "trick": "A gép méri a saját fordulatszámát, és maga zárja vagy nyitja a gőzt. Senki sem mondja meg a golyóknak, hány szövőszék jár: csak az eltérésre reagálnak. Ezért semmit sem kell előre tudniuk, és ezért marad meg mindig egy kevés belőle.",
+        "late": "Akkor miért nem tesszük őket egyszerűen buzgóbbá? Mert a golyók tehetetlenek, és későn érkeznek. Mire a fordulatszám végre jó, a csappantyú még túl nyitott. A gép túllő a célon, a golyók zárnak, megint későn. Ugyanazon ugrás után, 50-ről 80 % terhelésre, a ráérős gép percenként 46,8 fordulatnál megnyugszik. A buzgó végül 46,7 és 49,8 között ingadozik, 2,0 s-onként egyszer, és a csappantyú minden alkalommal teljesen kinyílik.",
+        "runs_caption": "Kétszer ugyanaz a gép, kétszer ugyanaz az ugrás 50-ről 80 % terhelésre, percenkénti fordulatokban. A buzgó szabályozó csak papíron tartja pontosabban a fordulatszámot.",
+        "price": "A pontosság tehát nyugalomba kerül. Aki felére akarja csökkenteni az eltérést, annak ebben a modellben kétszer annyi fék kell a karokon, vagy kétszeres felfutási idejű lendkerék. A súrlódás, máskor minden gép ellensége, ezt a gépet éppen használhatóvá teszi."
+      }
+    },
+    "checks": {
+      "cases": {
+        "governor": {
+          "angle": {
+            "title": "Percenként 50 fordulatnál: 44,3°",
+            "setting": "50 % terhelés, a kiinduló szabályozó, egy kör 1,2 s alatt.",
+            "reads": "A karon körbejáró golyó kúpinga. Egy kör idejéből adódik a szög.",
+            "why": "Azt ellenőrzi, hol keringenek a golyók. Kézzel: cos φ = 0,7154, tehát 44,32°."
+          },
+          "slower": {
+            "title": "Több teher, kisebb tempó: 46,8 az 50 helyett",
+            "setting": "80 % terhelés, a csappantyú centiméterenként 3 %-ot zár.",
+            "reads": "Egyensúlyban a gőz egyenlő a terheléssel. Ez megszabja a karok szögét, a szög pedig a fordulatszámot.",
+            "why": "A maradó eltérést ellenőrzi. Kézzel: cos φ = 0,8154, tehát percenként 46,83 fordulat.",
+            "step": "A forrásban a gőz cos φ-vel nő. Itt is, csak meredekebben: egységenként 2lk-val, 50 fordulatnál a feléről indulva. A gőz és a terhelés egyenlőségéből adódik cos φ, a g/(l·ω²) = cos φ egyenletből a fordulatszám."
+          },
+          "droop": {
+            "title": "Könnyűtől nehézig: 17,2 %-kal lassabb",
+            "setting": "90 % terhelés a 10 %-hoz képest; a csappantyú centiméterenként 3 %-ot zár.",
+            "reads": "A két fordulatszám különbsége osztva a nagyobbikkal. Az erőművekben ezt a mértéket statizmusnak hívják.",
+            "why": "A csúszkák mellett látható két célt ellenőrzi. Kézzel: (55,43 − 45,90)/55,43 = 17,2 %."
+          },
+          "edge": {
+            "title": "Ennyi fék kell: másodpercenként 1,79",
+            "setting": "50 % terhelés, centiméterenként 5 %, 4 s felfutás, a fék pontosan a határon.",
+            "reads": "A súrlódás, a tehetetlenség és az eltérés szorzatának a tömeggel osztva egynél nagyobbnak kell lennie. Az oldal gőzével ez a rövid képlet marad.",
+            "why": "Azt ellenőrzi, mikortól ingadozik a gép. Kézzel: 5 · 0,7154/2 = 1,789. Kicsit több fékkel megnyugszik, kicsit kevesebbel nem."
+          },
+          "beat": {
+            "title": "A határon: oda-vissza 1,717 s alatt",
+            "setting": "Mint előbb: centiméterenként 5 %, a fék pontosan a határon.",
+            "reads": "Pontosan a határon egy kis ingadozás se nem csillapodik, se nem nő. Ideje egy kör ideje osztva a szög szinuszával.",
+            "why": "A járó gépet ellenőrzi: egy kis lökés után tíz ingadozást mér. Kézzel: 1,2 s/sin 44,32° = 1,717 s.",
+            "step": "A forrás polinomja λ³ + cλ² + pλ + q. A határon q = c·p, és (λ + c)(λ² + p) alakra bomlik. Marad egy rezgés √p = ω·sin φ körfrekvenciával."
+          },
+          "runaway": {
+            "title": "Szabályozó nélkül: 4 s múlva már 65",
+            "setting": "Szabályozó leakasztva, csappantyú 80 %-on, terhelés 50 %.",
+            "reads": "A gőztöbblet a lendkereket minden másodpercben ugyanannyival gyorsítja.",
+            "why": "A járó gép lendkerekét ellenőrzi. Kézzel: 50 + 0,3 · 50 · 4/4 = 65 fordulat percenként 4 s múlva."
+          }
+        }
+      },
+      "symbols": {
+        "governor_phi": "a karok szöge a tengelyhez képest",
+        "governor_g": "nehézségi gyorsulás",
+        "governor_l": "a karok hossza",
+        "governor_omega": "a gép szögsebessége",
+        "governor_k": "buzgalom: a csappantyú hányada méterenként",
+        "governor_c": "a karok súrlódása osztva a golyók tömegével",
+        "governor_S": "a lendkerék felfutási ideje",
+        "governor_u": "a csappantyú nyitása, 0 és 1 között",
+        "governor_L": "terhelés a gép teljes erejének hányadában",
+        "governor_t": "egy kör ideje",
+        "governor_d": "a fordulatszám esése",
+        "governor_n": "fordulatszám 10 és 90 % terhelésnél",
+        "governor_T": "egy oda-vissza ideje",
+        "governor_n0": "fordulatszám utána és előtte",
+        "governor_time": "eltelt idő"
+      }
+    }
+  }
+}

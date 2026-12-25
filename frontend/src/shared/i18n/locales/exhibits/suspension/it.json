@@ -1,0 +1,152 @@
+{
+  "experiments": {
+    "suspension": {
+      "at": {
+        "rope": "Tra due pali di uguale altezza pende una corda. All’inizio regge solo sé stessa, come una collana tra due dita.",
+        "road": "Lei vi appende una strada piana, prima leggera, poi pesante. La corda cambia curva. Due linee tratteggiate mostrano tra quali due curve si muove."
+      },
+      "view_scene": "Una corda tra due pali con una strada appesa e, tratteggiate, la catenaria e la parabola",
+      "view_gap": "La distanza tra la corda e la parabola, molto ingrandita",
+      "view_chart": "La massima distanza tra le due curve in funzione della freccia",
+      "play": {
+        "title": "Appenda la strada",
+        "hint": "Sposti il primo cursore da 0 a 100% e osservi l’anello sulla corda. Poi tenda la corda più piatta.",
+        "chain": "Catena",
+        "gate": "Golden Gate",
+        "caption": "In scala, tranne la strada e lo spessore della corda. L’anello sta a metà strada tra il centro e il palo. Le tre curve hanno la stessa luce e la stessa freccia.",
+        "gap_caption": "Qui la parabola è raddrizzata e solo la distanza verticale da essa è ingrandita. Al centro e ai pali è zero.",
+        "road": "Quota della strada nel peso",
+        "road_hint": "Per metro, misurato al centro. 0%: la sola corda. 100%: una corda senza peso proprio. Golden Gate: 77%.",
+        "sag": "Freccia, quota della luce",
+        "sag_hint": "Di quanto il centro pende sotto la cima dei pali. Per questo la corda viene allungata o accorciata.",
+        "span": "Luce",
+        "span_hint": "La distanza tra i pali. Cambia la grandezza, non la forma.",
+        "load": "Peso per metro",
+        "load_hint": "Corda e strada insieme, al centro. 0,01 kN/m è circa un chilogrammo al metro. Cambia la trazione, non la forma.",
+        "halfway": "Altezza all’anello, quota della freccia",
+        "gap": "Massima distanza dalla parabola",
+        "middle": "Trazione al centro",
+        "tower": "Trazione al palo",
+        "weight": "Peso appeso tra i pali",
+        "times": "Trazione al palo diviso peso",
+        "length": "Lunghezza della corda",
+        "status": {
+          "tiny": "meno di 0,1 mm",
+          "chain": "La sola corda pende nella catenaria. All’anello sta al {{half}}% della freccia sopra il suo punto più basso; una parabola lì starebbe al {{quarter}}%.",
+          "parabola": "La corda non pesa nulla, pesa solo la strada: pende nella parabola, all’anello esattamente al {{half}}% della freccia. La sola corda penderebbe fino a {{chain}} più in basso.",
+          "between": "Pesano sia la corda sia la strada: la corda pende tra le due curve, all’anello al {{half}}% della freccia. La sua distanza massima dalla parabola: {{gap}}; per la sola corda: {{chain}}.",
+          "flat": "Così tesa, le due curve sono quasi uguali, con o senza strada. Distanza massima della sola corda dalla parabola: {{chain}}. In compenso la trazione è grande."
+        }
+      },
+      "scene": {
+        "sizes": "luce {{span}}, freccia {{sag}}",
+        "chain": "Catenaria",
+        "parabola": "Parabola",
+        "magnified": "Distanza dalla parabola, ingrandita {{times}} volte",
+        "under": "Sola corda: {{chain}} · questa corda: {{rope}}"
+      },
+      "chart": {
+        "gap": "distanza in % della freccia",
+        "sag": "freccia in % della luce",
+        "caption": "Di quanto al massimo la corda pende sotto la parabola: tratteggiata la sola corda, larga la corda qui sopra con la sua strada, il punto la Sua impostazione. La linea verticale segna la freccia del Golden Gate Bridge."
+      },
+      "model": {
+        "intro": "Una corda può tirare solo lungo sé stessa. Al centro tira in orizzontale, e questa trazione orizzontale H è uguale in tutta la corda. Verso l’esterno c’è sempre più peso da reggere. Perciò la corda diventa sempre più ripida.",
+        "slope": "La pendenza della corda in un punto è il peso appeso tra quel punto e il centro, diviso per la trazione orizzontale.",
+        "chain_intro": "La sola corda regge solo sé stessa. Il suo peso è distribuito uniformemente lungo la corda. Dove è ripida, un metro di larghezza contiene più corda e quindi più peso. Ne risulta la catenaria:",
+        "chain": "L’altezza sopra il punto più basso segue il coseno iperbolico. La lunghezza a dice quanto è tesa la corda: un pezzo di corda di quella lunghezza pesa quanto la trazione al centro.",
+        "road_intro": "Una strada piana pesa uguale su ogni metro di larghezza, per quanto ripida sia la corda sopra di essa. Se conta solo il suo peso, la pendenza cresce uniformemente e nasce una parabola:",
+        "parabola": "L’altezza cresce con il quadrato della distanza dal centro. A metà strada verso il palo è quindi un quarto della freccia.",
+        "history": "Galileo scrisse nel 1638 che una corda sospesa è solo approssimativamente una parabola, tanto meglio quanto più è piatta. Joachim Jungius dimostrò che non lo è; fu stampato nel 1669, dopo la sua morte. Leibniz, Huygens e Johann Bernoulli trovarono l’equazione nel 1691.",
+        "arch": "Capovolta, la catenaria mostra a un arco di pietra la forma giusta:"
+      },
+      "computed": {
+        "both": "Corda e strada insieme: su ogni metro di larghezza gravano il peso della strada e quello della corda che lì sta inclinata. La somma, divisa per la trazione orizzontale, è l’aumento della pendenza.",
+        "solved": "Questa riga è dedotta dall’equilibrio delle forze; la fonte dice solo che la curva sta tra la catenaria e la parabola. La pagina calcola larghezza, altezza e lunghezza della corda come somme dal punto più basso verso l’esterno e cerca per dimezzamenti la pendenza al palo con cui luce e freccia tornano. Non c’è passo temporale: la corda è ferma.",
+        "bridge": "I dati del Golden Gate Bridge stanno in un capitolo di manuale pubblicato dal distretto del ponte: 1280 m di luce, 144 m di freccia, 330 kN di strada al metro, divisi tra due cavi, e 48,7 kN di cavo al metro. La pagina intende l’ultimo dato come peso di uno dei due cavi; le 22 200 tonnellate che il distretto indica per entrambi con pendini e accessori danno quasi lo stesso valore.",
+        "left_out": "Sono trascurati: l’allungamento e la rigidità della corda, il peso dei pendini, la rigidità della strada, il vento e pali di altezza diversa. In questa pagina la freccia resta uguale quando si aggiunge la strada. Una catena di lunghezza fissa cederebbe: in questo modello la catena iniziale scenderebbe da 1,60 a 1,64 m se contasse solo la strada."
+      },
+      "sweet": {
+        "answer": "Dipende da dove sta il peso. Se è distribuito uniformemente lungo la corda, questa pende nella catenaria. Se è distribuito uniformemente lungo la strada, pende nella parabola. Se pesano entrambe, la curva sta in mezzo.",
+        "halfway": "Per distinguerle basta un righello. Misuri l’altezza a metà strada tra il centro e il palo: la parabola lì sta sempre esattamente a un quarto della freccia, la catena più in basso. Per la catena iniziale è il 19%. Se pende piatta, la differenza si fa piccola: se lascia il palo a 45 gradi, in questo modello si scosta dalla parabola al massimo dell’1,6% della freccia.",
+        "gate": "Al Golden Gate Bridge la strada pesa più del triplo dei cavi. In questo modello un cavo pende quindi al massimo 13 cm sotto la parabola, su 1280 m di luce; per un cavo solo sarebbero 58 cm. Il ponte vero si muove molto di più: il suo centro può scendere di 3,3 m quando è a pieno carico e caldo.",
+        "straight": "Una corda non diventa mai del tutto dritta, per quanto si tiri. Il suo peso è retto solo dall’inclinazione alle estremità; una corda dritta non ne avrebbe. Con una freccia dell’1% della luce la trazione è già 12,5 volte l’intero peso, e con metà freccia raddoppia ancora. Per la sola strada vale:",
+        "pull": "La trazione al centro cresce con il quadrato della luce e in modo inverso alla freccia. Per questo le torri di un lungo ponte sospeso sono così alte: lasciano freccia al cavo.",
+        "capstan": "Anche qui si tratta della trazione in una corda, ma con attrito:"
+      },
+      "symbols": {
+        "slope": "la pendenza della corda",
+        "hanging": "il peso appeso tra il centro e il punto x",
+        "H": "la trazione orizzontale, che è anche quella al centro",
+        "y": "l’altezza sopra il punto più basso",
+        "x": "la distanza orizzontale dal centro",
+        "cosh": "il coseno iperbolico: la media di e^u ed e^(−u)",
+        "a": "la lunghezza di corda che pesa quanto la trazione al centro",
+        "rope": "il peso della corda per metro di corda",
+        "p": "il peso della strada per metro di larghezza",
+        "f": "la freccia",
+        "L": "la luce",
+        "bend": "l’aumento della pendenza per metro di larghezza"
+      }
+    },
+    "checks": {
+      "cases": {
+        "suspension": {
+          "length": {
+            "title": "Una catena con a = 1 m: lunga 2,35 m",
+            "setting": "Pali a 2 m, freccia di 0,543 m, senza strada.",
+            "reads": "La lunghezza della catena tra i pali.",
+            "why": "Verifica la catenaria: la pagina conosce solo luce e freccia e deve trovare la stessa lunghezza della formula della fonte."
+          },
+          "hook": {
+            "title": "La trazione al gancio di una catena: 18,8 N",
+            "setting": "Pali a 2 m, freccia di 1,38 m, 10 N per metro di catena, senza strada.",
+            "reads": "La trazione della catena al palo.",
+            "why": "Verifica la trazione nel punto più ripido, dove è massima."
+          },
+          "halfway": {
+            "title": "Golden Gate, a metà strada verso la torre: un quarto",
+            "setting": "Luce di 1280 m, freccia di 143 m come nella tabella della fonte, solo il peso della strada.",
+            "reads": "L’altezza del cavo a 320 m dal centro, come quota della freccia: 35,8 su 143 m.",
+            "why": "Verifica il quarto da cui si riconosce la parabola. Le altezze della tabella sono arrotondate a 0,1 m; da qui la tolleranza."
+          },
+          "gate": {
+            "title": "Golden Gate, trazione al centro: 237 MN",
+            "setting": "Luce di 1280 m, freccia di 144 m, 165 kN di strada per metro e cavo, cavo senza peso.",
+            "reads": "La trazione orizzontale al centro di un cavo.",
+            "why": "Verifica la trazione su un ponte vero. La fonte calcola con tratti dritti di 160 m invece di un cavo liscio; perciò la pagina sta lo 0,8% sotto."
+          },
+          "heavy": {
+            "title": "Golden Gate con il peso del cavo: 305 MN",
+            "setting": "Come prima, più 48,7 kN di cavo al metro: 77% di strada, 213,7 kN al metro in tutto.",
+            "reads": "La trazione al centro di un cavo quando pesa anche il cavo.",
+            "why": "Verifica per una seconda via la curva tra catenaria e parabola, per la quale non c’è una formula semplice.",
+            "step": "La fonte dice solo che la curva sta in mezzo. Il calcolo a mano va dal centro verso l’esterno in 400 passi. A ogni passo la pendenza cresce del peso di corda e strada diviso per la trazione. La trazione viene ristretta per dimezzamenti finché il cavo, dopo 640 m, arriva esattamente 144 m più in alto."
+          },
+          "flat": {
+            "title": "Quasi dritta: 12,5 volte il peso",
+            "setting": "Pali a 2 m, freccia di 2 cm, solo il peso della strada.",
+            "reads": "La trazione al palo divisa per l’intero peso.",
+            "why": "Verifica perché una corda non diventa mai dritta: meno pende, più deve tirare.",
+            "step": "Dalla parabola della fonte segue la trazione al centro: il peso per L/(8f), qui per 2 m diviso 16 cm, cioè 12,5. Al palo si aggiunge in verticale metà del peso. Insieme, secondo Pitagora, danno 12,51."
+          }
+        }
+      },
+      "symbols": {
+        "suspension_a": "la lunghezza di corda che pesa quanto la trazione al centro",
+        "suspension_L": "la luce",
+        "suspension_f": "la freccia",
+        "suspension_H": "la trazione orizzontale, che è anche quella al centro",
+        "suspension_p": "il peso della strada per metro di larghezza",
+        "suspension_slope": "la pendenza della corda",
+        "suspension_bend": "l’aumento della pendenza per metro di larghezza",
+        "suspension_rope": "il peso della corda per metro di corda",
+        "suspension_s": "la lunghezza della corda",
+        "suspension_T": "la trazione al palo",
+        "suspension_q_rope": "il peso per metro di corda, 10 N/m",
+        "suspension_y_half": "l’altezza a metà strada verso la torre, sopra il punto più basso",
+        "suspension_W": "l’intero peso tra i pali"
+      }
+    }
+  }
+}

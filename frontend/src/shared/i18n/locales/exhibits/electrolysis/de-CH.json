@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "electrolysis": {
+      "at": {
+        "tubes": "In einem Glas mit Wasser stehen zwei Röhrchen kopfüber, beide randvoll mit Wasser. Unter jedem endet ein Draht. Im Wasser ist etwas Natriumsulfat gelöst, ein Salz, damit es den Strom gut leitet.",
+        "bubbles": "Sobald eine Batterie an den Drähten hängt, steigen an beiden Blasen auf und drücken das Wasser aus den Röhrchen. Über dem Draht am Minuspol sammelt sich Wasserstoff, über dem am Pluspol Sauerstoff.",
+        "play": "Stellen Sie den Strom ein und schauen Sie zu, wie sich die Röhrchen füllen. Ändert sich das Verhältnis der beiden Gase, wenn der Strom stärker, die Spannung höher oder das Zimmer wärmer wird?"
+      },
+      "view_scene": "Zwei Röhrchen über zwei Drähten in einem Glas mit Wasser, die Batterie dazwischen",
+      "view_energy": "Die elektrische Energie für ein Kilogramm Wasserstoff und was davon im Wasserstoff steckt",
+      "view_trick": "Vier Elektronen an jedem Draht und die Gasmoleküle, die sie ergeben",
+      "hydrogen": "Wasserstoff",
+      "oxygen": "Sauerstoff",
+      "energy": {
+        "stored": "steckt im Wasserstoff",
+        "heat": "wärmt das Wasser",
+        "drawn": "kommt als Wärme aus der Umgebung",
+        "axis": "kWh je Kilogramm Wasserstoff",
+        "caption": "Was ein Kilogramm Wasserstoff bei der eingestellten Spannung an elektrischer Energie braucht. Der senkrechte Strich: das Mindeste, 32.7 kWh. Im Wasserstoff stecken 39.4 kWh; so viel wird frei, wenn er verbrennt und das entstandene Wasser wieder flüssig wird."
+      },
+      "trick": {
+        "minus": "Draht am Minuspol",
+        "plus": "Draht am Pluspol",
+        "minus_gas": "2 Moleküle H₂",
+        "plus_gas": "1 Molekül O₂",
+        "caption": "Vier Elektronen an jedem Draht: Links ergeben sie zwei Moleküle Wasserstoff, rechts bleiben sie von einem einzigen Molekül Sauerstoff übrig. Jedes Gasmolekül beansprucht gleich viel Raum, hier ein Kästchen."
+      },
+      "play": {
+        "title": "Zwei Röhrchen füllen",
+        "hint": "Die Zeit läuft im Zeitraffer, bis 50 mL Wasserstoff beisammen sind. Ändern Sie unterwegs den Strom, die Spannung oder die Zimmertemperatur: Es geht mit dem Gas weiter, das schon da ist.",
+        "current": "Strom",
+        "current_hint": "So viel Ladung fliesst je Sekunde durch beide Drähte. Doppelter Strom, doppelt so viel Gas in derselben Zeit. Die Marke: 0.5 A.",
+        "volts": "Spannung",
+        "volts_hint": "So viel Spannung braucht die Zelle für diesen Strom. In Wirklichkeit hängt das von den Drähten, ihrem Abstand und dem Gelösten ab; hier ist es frei wählbar. Die Marken: 1.23 V, das Mindeste; 1.48 V, ab da wärmt der Strom das Wasser; 1.9 V wie in einer industriellen Zelle.",
+        "room": "Zimmertemperatur",
+        "room_hint": "Warmes Gas braucht mehr Platz: bei 40 °C 15 % mehr als bei 0 °C, Wasserstoff und Sauerstoff gleichermassen.",
+        "fill": "Bis 50 mL",
+        "caption": "Jede Blase steht für 1 mL Gas, jeder Punkt auf den Drähten für gleich viele Elektronen: Zwei Punkte gehören zu einer Blase Wasserstoff, vier zu einer Blase Sauerstoff.",
+        "clock_tile": "Zeit",
+        "charge_tile": "Ladung je Draht",
+        "electrons_tile": "Elektronen je Draht",
+        "water_tile": "Zerlegtes Wasser",
+        "work_tile": "Energie je kg Wasserstoff",
+        "stored_tile": "davon im Wasserstoff",
+        "speeds": {
+          "10": "10 s pro Sekunde",
+          "60": "1 min pro Sekunde",
+          "300": "5 min pro Sekunde"
+        },
+        "status": {
+          "idle": "Bei {{volts}} V entsteht kein Gas: Um Wasser zu zerlegen, braucht es mindestens {{least}} V.",
+          "fresh": "Beide Röhrchen sind noch voll Wasser.",
+          "first": "Die ersten Blasen steigen, links doppelt so viele wie rechts.",
+          "going": "{{hydrogen}} mL Wasserstoff, {{oxygen}} mL Sauerstoff: doppelt so viel Wasserstoff, bei derselben Ladung durch beide Drähte.",
+          "full": "Das Röhrchen des Wasserstoffs ist voll: {{hydrogen}} mL nach {{minutes}} min, daneben {{oxygen}} mL Sauerstoff, halb so viel.",
+          "cool": "Bei {{volts}} V bringt der Strom weniger Energie, als im Wasserstoff steckt; den Rest nimmt die Zelle als Wärme aus der Umgebung.",
+          "even": "Bei {{volts}} V steckt praktisch die ganze Energie des Stroms im Wasserstoff.",
+          "warm": "Bei {{volts}} V stecken {{share}} % der elektrischen Energie im Wasserstoff, der Rest wärmt das Wasser."
+        }
+      },
+      "model": {
+        "intro": "Strom zerlegt Wasser, H₂O, in seine beiden Bestandteile, Wasserstoff und Sauerstoff. Das Modell zählt nur Elektronen: So viele durch die Drähte gehen, so viel Gas entsteht, und jedes dient einem der beiden Gase.",
+        "halves": "Am Minuspol (obere Zeile) nimmt Wasser Elektronen auf und gibt Wasserstoff frei. Am Pluspol (untere Zeile) gibt Wasser Elektronen ab und setzt Sauerstoff frei. Vier Elektronen ergeben so zwei Moleküle Wasserstoff, aber nur eines Sauerstoff.",
+        "whole": "Zählt man beide Zeilen zusammen, heben sich die Elektronen weg, und H⁺ und OH⁻ werden wieder zu Wasser. Übrig bleibt: Zwei Moleküle Wasser ergeben zwei Moleküle Wasserstoff und eines Sauerstoff.",
+        "salt": "Reines Wasser leitet rund eine Million Mal schlechter als Meerwasser. Darum ist ein Salz darin: Seine Ionen, geladene Teilchen, tragen den Strom von Draht zu Draht. Natriumsulfat bleibt dabei, wie es ist. Mit Kochsalz ginge die Rechnung nicht auf, denn am Pluspol entstünde neben Sauerstoff auch giftiges Chlor.",
+        "faraday": "Das Gesetz von Faraday: Die Menge Gas wächst mit der Ladung I·t. Je mehr Elektronen ein Molekül braucht, desto weniger Moleküle ergibt dieselbe Ladung. Ein Mol Elektronen trägt 96 485 C.",
+        "volume": "Ein Mol nimmt bei jedem Gas gleich viel Raum ein, bei 20 °C und einer Atmosphäre 24.06 L. Darum stehen die Volumen im umgekehrten Verhältnis der Elektronen: vier zu zwei.",
+        "volume_numbers": "Ein halbes Ampere füllt das Röhrchen des Wasserstoffs in 13.4 min: 50 mL aus 401 C, das sind 2.5 · 10²¹ Elektronen. Daneben stehen 25 mL Sauerstoff. Zerlegt sind dafür 37 mg Wasser; als Gas brauchen sie rund 2000-mal so viel Raum.",
+        "history": "William Nicholson und Anthony Carlisle zerlegten 1800 Wasser mit einer Voltaschen Säule, der ersten Batterie, und fingen die beiden Gase getrennt auf. Nach dreizehn Stunden hatten diese 142 und 72 Grain Wasser verdrängt, ein Verhältnis von 1.97 zu 1 (Philosophical Magazine, 1800). Das sind 9.2 mL Wasserstoff. Fingen sie alles Gas auf, bei 20 °C, so floss im Mittel ein Strom von nur 1.6 mA.",
+        "least": "Ein Mol Wasser zu zerlegen kostet mindestens die Arbeit ΔG. Die zwei Mol Elektronen, die dabei fliessen, bringen die Energie 2·F·U. Unter 1.23 V reicht sie nicht.",
+        "least_real": "In Wirklichkeit braucht es mehr. Max Le Blanc fand für die meisten Säuren und Laugen rund 1.65 V. Vor allem der Sauerstoff bildet sich nur zögernd, und auch Drähte, Wasser und Blasen kosten Spannung. Wie viel Strom eine Spannung treibt, sagt dieses Modell nicht; darum stellen Sie beides ein.",
+        "work": "Die elektrische Energie für ein Kilogramm Wasserstoff wächst mit der Spannung. Im Wasserstoff steckt die Energie ΔH je Mol. Bei 1.48 V bringt der Strom genau so viel; was darüber liegt, wärmt das Wasser, und was darunter fehlt, nimmt die Zelle als Wärme auf.",
+        "work_numbers": "Ein Kilogramm Wasserstoff braucht mindestens 32.7 kWh Strom, und 39.4 kWh stecken darin. Bei 1.9 V sind es 50.5 kWh, davon 78 % im Wasserstoff. Das US-Energieministerium nennt für industrielle Zellen bei 1.9 V 51 kWh, für die ganze Anlage 55 kWh (Stand 2022). Bei 12 V, wie sie ein Schulgerät haben kann, landen nur 12 % im Wasserstoff.",
+        "safety": "Wasserstoff brennt: Laut dem US-Energieministerium entzündet er sich leichter als Benzin oder Erdgas, und das in einem weiten Bereich von Mischungen mit Luft. Diese Seite erklärt das Prinzip und ist keine Anleitung."
+      },
+      "computed": {
+        "system": "Das ganze Modell ist eine einzige Gleichung: Die Ladung wächst mit dem Strom. Aus ihr folgen beide Gase.",
+        "charge": "Q zählt die Ladung, die durch jeden der beiden Drähte geflossen ist. Ein Mol Wasserstoff braucht davon 2·F, ein Mol Sauerstoff 4·F.",
+        "solved": "Bei gleichbleibendem Strom ist die Lösung eine Gerade, Q = I·t. Die Seite rechnet sie ohne Näherung und setzt bei jeder Änderung des Stroms eine neue Gerade an, bis das Röhrchen des Wasserstoffs voll ist. Unter 1.23 V fliesst in diesem Modell kein Strom.",
+        "left_out": "Weggelassen ist: dass sich am Anfang mehr Sauerstoff als Wasserstoff im frischen Wasser löst, weshalb echte Messungen etwas über zwei zu eins beginnen können; Nebenreaktionen; der Wasserdampf in den Röhrchen, bei 20 °C rund 2 % mehr Volumen auf beiden Seiten; der Druck der Wassersäule; und dass 1.23 V und 1.48 V für 25 °C gelten. Echte Blasen sind an den beiden Drähten auch nicht gleich gross."
+      },
+      "sweet": {
+        "trick": "Durch beide Drähte fliesst derselbe Strom: Für jedes Elektron, das am Minuspol ins Wasser geht, kommt am Pluspol eines heraus. Ein Molekül Wasserstoff (H₂) braucht zwei Elektronen, ein Molekül Sauerstoff (O₂) lässt vier zurück. Auf zwei Moleküle Wasserstoff kommt also nur eines Sauerstoff.",
+        "numbers": "Gleich viele Gasmoleküle füllen bei gleichem Druck und gleicher Temperatur gleich viel Raum, ob leichter Wasserstoff oder der rund sechzehnmal so schwere Sauerstoff (Gesetz von Avogadro). Darum steht links doppelt so viel Gas wie rechts, bei jedem Strom und zu jeder Zeit. Dasselbe sagt die Formel des Wassers: In H₂O kommen zwei Atome Wasserstoff auf eines Sauerstoff, und beide Gase bestehen aus Molekülen mit zwei Atomen."
+      },
+      "symbols": {
+        "H2O": "Wasser",
+        "e": "Elektron",
+        "H2": "Wasserstoff, zwei Atome je Molekül",
+        "O2": "Sauerstoff, zwei Atome je Molekül",
+        "OH": "Hydroxid-Ion, negativ geladen",
+        "Hplus": "Wasserstoff-Ion, positiv geladen; im Wasser an ein Wassermolekül gebunden",
+        "n": "Menge des Gases",
+        "I": "Strom",
+        "t": "Zeit",
+        "z": "Elektronen je Molekül: 2 für H₂, 4 für O₂",
+        "F": "Faraday-Konstante, die Ladung von einem Mol Elektronen",
+        "V": "Volumen des Gases",
+        "R": "Gaskonstante",
+        "T": "Temperatur, vom absoluten Nullpunkt gezählt",
+        "p": "Luftdruck, eine Atmosphäre",
+        "Umin": "kleinste Spannung, die Wasser zerlegt",
+        "G": "Arbeit, die ein Mol Wasser mindestens kostet (bei 25 °C)",
+        "w": "elektrische Energie je Kilogramm Wasserstoff",
+        "U": "Spannung an der Zelle",
+        "M": "Masse von einem Mol Wasserstoff",
+        "eta": "Anteil der elektrischen Energie, der im Wasserstoff steckt",
+        "UH": "Spannung, bei der der Strom genau ΔH bringt",
+        "dH": "ganze Energie, um die ein Mol Wasser beim Zerlegen reicher wird (bei 25 °C)",
+        "Q": "Ladung, die durch jeden Draht geflossen ist"
+      }
+    },
+    "checks": {
+      "cases": {
+        "electrolysis": {
+          "faraday": {
+            "title": "Ein halbes Ampere, zehn Minuten: 38 mL",
+            "setting": "0.5 A, 1.9 V, 25 °C; 300 C sind geflossen.",
+            "reads": "Wikipedia: n = I·t/(F·v), und für ein Molekül H₂ braucht es zwei Elektronen. Ein Mol Gas nimmt bei 25 °C und einer Atmosphäre 24.465 L ein.",
+            "why": "Prüft, wie viel Wasserstoff eine Ladung ergibt: 38.03 mL. Genau bis auf die Rundung."
+          },
+          "grains": {
+            "title": "Gemessen im Jahr 1800: 142 zu 72",
+            "setting": "0.5 A, 1.9 V, 20 °C; so lange, bis 9.20 mL Wasserstoff beisammen sind.",
+            "reads": "Philosophical Magazine (1800): Die beiden Gase von Nicholson und Carlisle verdrängten 142 und 72 Grain Wasser. Wikipedia: Ohne Nebenreaktionen entsteht doppelt so viel Wasserstoff wie Sauerstoff.",
+            "why": "Prüft das Verhältnis zwei zu eins an einer Messung: 1.972. Erlaubt ist, was ein Grain mehr oder weniger an beiden Ablesungen ausmacht, 2.1 %."
+          },
+          "least": {
+            "title": "Unter 1.23 V entsteht kein Gas",
+            "setting": "0.5 A eingestellt, 1.22 V, 20 °C; nach zehn Minuten.",
+            "reads": "OpenStax: Die Zelle braucht eine Spannung von mehr als 1.229 V. Wikipedia: ΔG = 237.24 kJ je Mol Wasser, zwei Mol Elektronen fliessen dabei.",
+            "why": "Prüft die kleinste Spannung der Seite. Aus der Energie gerechnet sind es 1.2294 V; der Wert aus der Tabelle der Elektrodenpotentiale hat drei Nachkommastellen."
+          },
+          "whole": {
+            "title": "39.4 kWh stecken in einem Kilogramm",
+            "setting": "0.5 A, 1.48 V, 20 °C.",
+            "reads": "Wikipedia: Eine Zelle mit 100 % Wirkungsgrad bräuchte 39.4 kWh je Kilogramm Wasserstoff. Bei 1.48 V bringt der Strom gerade die ganze Energie, die das Zerlegen braucht.",
+            "why": "Prüft die Energie je Kilogramm: 39.35 kWh. Beide Zahlen der Quelle sind auf drei Stellen gerundet."
+          },
+          "industry": {
+            "title": "Eine industrielle Zelle: 51 kWh",
+            "setting": "0.5 A, 1.9 V, 20 °C.",
+            "reads": "US-Energieministerium, Stand 2022: Zellen der alkalischen Elektrolyse brauchen bei 1.9 V 51 kWh je Kilogramm, darin bis zu 2.5 % für Wasserstoff, der durch die Zelle verloren geht.",
+            "why": "Prüft dieselbe Rechnung an einer industriellen Zelle bei 1.9 V: 50.5 kWh. Die Seite lässt den verlorenen Wasserstoff weg, darum sind 2.5 % erlaubt."
+          },
+          "share": {
+            "title": "Bei 1.9 V landen 77.9 % im Wasserstoff",
+            "setting": "0.5 A, 1.9 V, 20 °C.",
+            "reads": "Wikipedia (deutsch): Der Spannungswirkungsgrad ist 1.48 V geteilt durch die Spannung der Zelle, bei 1.9 V 77.9 %.",
+            "why": "Prüft den Anteil, den die Seite angibt: 78.0 %. Die Quelle rundet 1.4812 V auf 1.48 V."
+          }
+        }
+      },
+      "symbols": {
+        "electrolysis_V": "Volumen des Wasserstoffs",
+        "electrolysis_Q": "Ladung, 0.5 A mal 600 s",
+        "electrolysis_F": "Faraday-Konstante",
+        "electrolysis_Vm": "Volumen von einem Mol Gas bei 25 °C",
+        "electrolysis_r": "Volumen des Wasserstoffs geteilt durch das des Sauerstoffs",
+        "electrolysis_Umin": "kleinste Spannung, die Wasser zerlegt",
+        "electrolysis_G": "Arbeit, die ein Mol Wasser mindestens kostet",
+        "electrolysis_w": "elektrische Energie je Kilogramm Wasserstoff",
+        "electrolysis_U": "Spannung an der Zelle",
+        "electrolysis_M": "Masse von einem Mol Wasserstoff",
+        "electrolysis_eta": "Anteil, der im Wasserstoff steckt",
+        "electrolysis_UH": "Spannung, bei der der Strom genau die Energie des Wasserstoffs bringt"
+      }
+    }
+  }
+}

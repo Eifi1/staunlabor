@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/tugofwar";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton } from "./play-controls";
@@ -64,6 +65,7 @@ export function TugofwarPage() {
   return (
     <ExhibitFrame
       exhibit="tugofwar"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.tugofwar.at.ice")}</p>

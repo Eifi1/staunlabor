@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "changeblind": {
+      "at": {
+        "street": "Zwei Bilder einer Häuserzeile wechseln sich ab. Sie sind gleich bis auf ein Fenster: Im zweiten Bild fehlt es. Zwischen den Bildern ist der Schirm einen Augenblick leer, als hätte man geblinzelt.",
+        "do": "Suchen Sie das Fenster, das kommt und geht, und tippen Sie darauf. Danach nehmen Sie das Blinzeln weg und suchen noch einmal. Sie können auch das Modell suchen lassen: Es zeigt, welche Fenster es gerade vergleicht.",
+        "private": "Die Bilder wechseln erst, wenn Sie starten, und halten auf Wunsch jederzeit an. Ihre Zeiten bleiben auf dieser Seite: Nichts wird gespeichert, nichts gesendet. Ein Durchgang ist ein Versuch, kein Test Ihrer Person."
+      },
+      "view_street": "Drei Häuser mit vielen Fenstern; eines davon kommt und geht",
+      "view_chance": "Wie wahrscheinlich das Modell das Fenster nach so vielen Wechseln gefunden hat, mit Gedächtnis und ohne",
+      "view_measured": "Gemessene Suchzeiten als Balken: 0.9 Sekunden ohne leeres Bild, 4.7 und 10.9 Sekunden mit",
+      "chart": {
+        "remembers": "merkt sich, wo es schon gesucht hat",
+        "forgets": "vergisst es und greift jedes Mal neu zu",
+        "axis": "Wechsel von Bild zu Bild"
+      },
+      "trick": {
+        "no_blink": "Ohne leeres Bild dazwischen",
+        "central": "Mit leerem Bild: etwas, das die meisten erwähnen",
+        "marginal": "Mit leerem Bild: etwas, das niemand erwähnt",
+        "caption": "Rensink, O’Regan und Clark 1997: wie lange es im Mittel dauerte, bis jemand die Änderung in einem Foto benannte."
+      },
+      "run": {
+        "title": "Welches Fenster fehlt?",
+        "hint": "Starten Sie und tippen Sie auf das Fenster, das kommt und geht. Mit der Tastatur: Pfeiltasten und Enter. Neben dem Start können Sie das Modell suchen lassen.",
+        "start": "Start",
+        "stop": "Stopp",
+        "show": "Auflösen",
+        "model": "Das Modell suchen lassen",
+        "between": "Zwischen den Bildern",
+        "blink": "Blinzeln",
+        "no_blink": "nichts",
+        "caption": "Beide Bilder im Wechsel. Der dicke Rahmen zeigt am Ende das gesuchte Fenster. Sucht das Modell, tragen die verglichenen Fenster dünne Rahmen und die erledigten einen Punkt.",
+        "with_tile": "Mit Blinzeln",
+        "without_tile": "Ohne Blinzeln",
+        "finds": "mittlere Zeit, Funde: {{n}}",
+        "status": {
+          "idle": "Bereit. Jeder Start bringt eine neue Häuserzeile.",
+          "running": "Die Bilder wechseln. Ein Fenster kommt und geht.",
+          "missed": "Dieser Platz bleibt gleich. Suchen Sie weiter.",
+          "model_on": "Das Modell sucht. Es vergleicht nur die umrahmten Fenster.",
+          "model_flash": "Das Modell wartet auf das Aufblitzen.",
+          "found": "Gefunden nach {{seconds}} s, das sind {{alternations}} Wechsel. Das Modell braucht hier im Mittel {{mean}}. Sehen Sie noch einmal hin: Jetzt ist es nicht mehr zu übersehen.",
+          "flashed": "Gefunden nach {{seconds}} s. Ohne Blinzeln blitzt nur eine Stelle auf, und sie ruft den Blick.",
+          "model_found": "Das Modell hat es nach {{seconds}} s gefunden, beim Vergleich von {{looked}} Fenstern.",
+          "model_flashed": "Das Modell hat es beim ersten Wechsel, nach {{seconds}} s: So ist es gebaut, denn nur eine Stelle blitzt auf.",
+          "late": "Eine Minute ist um. Das umrahmte Fenster kommt und geht.",
+          "shown": "Das umrahmte Fenster kommt und geht. Sobald man es weiss, ist es kaum zu übersehen."
+        }
+      },
+      "play": {
+        "title": "Wenige auf einmal",
+        "hint": "Ein Modell der Suche: Bei jedem Blinzeln vergleicht es einige Fenster und geht dann zu den nächsten. Eine neue Einstellung beendet die laufende Suche oben.",
+        "caption": "Treppen: Wahrscheinlichkeit, dass das Fenster gefunden ist. Striche unter der Achse: Ihre eigenen Funde mit Blinzeln.",
+        "status": "Das Modell findet das Fenster im Mittel nach {{mean}} Wechseln oder {{seconds}} s, spätestens nach {{latest}} Wechseln.",
+        "things": "Fenster in der Häuserzeile",
+        "things_hint": "Mehr Fenster, längere Suche.",
+        "held": "Fenster auf einmal im Kopf",
+        "held_hint": "Gemessen wurden etwa 5, bei einfachen Rechtecken.",
+        "shown": "Ein Bild steht",
+        "shown_hint": "Dazu kommen 80 ms Blinzeln.",
+        "mean_tile": "Suche im Mittel",
+        "forgetful_tile": "Ohne Gedächtnis",
+        "per_tile": "Zeit je Fenster",
+        "blinks_tile": "Blinzeln"
+      },
+      "model": {
+        "intro": "Verschwindet etwas vor unseren Augen, so blitzt es dort auf, und das Aufblitzen ruft den Blick. Ist der Schirm dazwischen leer, blitzt alles zugleich auf, und keine Stelle ruft mehr. Dann bleibt nur, das Bild Stück für Stück zu vergleichen. Über das leere Bild hinweg hält man dabei nur wenige Dinge fest. Unser Modell rechnet aus, wie lange eine solche Suche dauert.",
+        "pace": "Ein Wechsel dauert so lange, wie ein Bild steht, und dazu das Blinzeln. Vergleicht man dabei h Fenster, so kostet jedes den h-ten Teil dieser Zeit.",
+        "chance": "Kein Fenster wird zweimal verglichen, und das fehlende ist mit gleicher Wahrscheinlichkeit das erste wie das letzte. Also wächst die Wahrscheinlichkeit mit jedem Wechsel um denselben Schritt, bis sie 1 erreicht.",
+        "numbers": "Mit 48 Fenstern und 5 auf einmal findet das Modell das Fenster im Mittel nach 5.3 Wechseln oder 3.4 s, spätestens nach 10 Wechseln oder 6.4 s. Jedes Fenster kostet 128 ms. Bei 24 Fenstern sind es im Mittel 1.9 s.",
+        "forgets": "Zum Vergleich ein Modell, das vergisst, wo es schon gesucht hat, und jedes Mal h beliebige Fenster nimmt. Es kann dieselben mehrmals erwischen und ist nie sicher fertig.",
+        "memory": "Bei 48 Fenstern braucht das vergessliche Modell im Mittel 9.6 Wechsel oder 6.1 s. Rensinks Versuche mit Rechtecken sprechen dafür, dass wir uns die abgesuchten Orte merken. Das heisst nicht, dass wir noch wissen, was dort war.",
+        "scene": "Für die Fotos des Versuchs von 1997 kennt niemand die Zahl der Dinge. Rechnet man mit unserem Modell und 5 Dingen auf einmal zurück, so entsprechen die gemessenen 17.1 Wechsel einem Bild mit 166 Dingen. Das ist eine Zahl des Modells, nicht gezählt.",
+        "assumed": "Die 5 stammt aus Versuchen mit einfachen Rechtecken; für gezeichnete Fenster ist sie angenommen. Menschen suchen auch nicht reihum: Was sie wichtig finden, prüfen sie zuerst."
+      },
+      "symbols": {
+        "T": "Zeit von einem Bild zum nächsten",
+        "ts": "so lange steht ein Bild",
+        "tb": "so lange ist der Schirm leer",
+        "tau": "Zeit je Fenster",
+        "h": "Fenster, die man auf einmal festhält",
+        "N": "Fenster in der Häuserzeile",
+        "k": "Zahl der Wechsel",
+        "P": "Wahrscheinlichkeit, dass das Fenster nach k Wechseln gefunden ist",
+        "Pz": "dieselbe Wahrscheinlichkeit für das vergessliche Modell",
+        "kbar": "Wechsel bis zum Fund, im Mittel",
+        "kz": "dasselbe für das vergessliche Modell",
+        "r": "an wievielter Stelle das fehlende Fenster drankommt"
+      },
+      "computed": {
+        "mean": "Das fehlende Fenster kann an jeder Stelle der Reihe drankommen. An der r-ten Stelle fällt es in den Wechsel r durch h, aufgerundet. Das Mittel über alle Stellen ist die mittlere Suche.",
+        "drawn": "Die Häuserzeile wird gelost: welche der 60 Plätze ein Fenster haben, wie es aussieht und welches fehlt. Auch die Reihenfolge, in der das Modell sucht, ist gelost. Leere Plätze gibt es deshalb überall; an einer Lücke allein erkennt man das gesuchte Fenster nicht.",
+        "clock": "Ein Bild steht zu Beginn 560 ms, der leere Schirm 80 ms, wie im zweiten Versuch von 1997. Das ist 1.6-mal Blinzeln in der Sekunde. Die Richtlinien für barrierefreie Webseiten lassen höchstens drei Blitze in einer Sekunde zu.",
+        "left_out": "Nicht im Modell: dass uns manches mehr interessiert als anderes, wohin die Augen gerade blicken, dass man benachbarte Fenster als Gruppe sehen kann, und Irrtum und Müdigkeit. In Ihrer Zeit steckt auch der Weg des Fingers zum Fenster."
+      },
+      "sweet": {
+        "trick": "Dass man das Fenster übersieht, liegt nicht daran, dass es klein oder undeutlich wäre. Es liegt daran, dass das Blinzeln sein Aufblitzen versteckt. Sonst ruft jede plötzliche Änderung den Blick zu sich. Fehlt dieser Ruf, sieht man eine Änderung nur dort, wo die Aufmerksamkeit gerade ist, und die reicht für wenige Dinge.",
+        "numbers": "Ronald Rensink, Kevin O’Regan und James Clark massen das 1997 mit 48 Farbfotos. Ohne leeres Bild war die Änderung im Mittel nach 0.9 s benannt. Mit 80 ms leerem Bild dauerte es 4.7 s bei Dingen, die die meisten beim Beschreiben des Fotos erwähnen, und 10.9 s bei Dingen, die niemand erwähnt. Nannte man vorher in einem Wort, worum es geht, ging es viel rascher: Sichtbar war die Änderung also immer.",
+        "phi": "Auch dort entscheidet die Pause zwischen zwei Bildern, was man sieht:",
+        "stroop": "Auch dort lenkt die Aufmerksamkeit, und auch dort messen Sie sich selbst:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "changeblind": {
+          "marginal": {
+            "title": "Was niemand erwähnt: 10.9 s",
+            "setting": "Die Startwerte der Seite: 640 ms von Bild zu Bild.",
+            "reads": "17.1 Wechsel zu je 640 ms.",
+            "why": "Prüft, dass ein Wechsel auf der Seite so lange dauert wie im Versuch von 1997. Die Quelle rundet beide Zahlen, daher die kleine Abweichung."
+          },
+          "central": {
+            "title": "Was die meisten erwähnen: 4.7 s",
+            "setting": "Die Startwerte der Seite.",
+            "reads": "7.3 Wechsel zu je 640 ms.",
+            "why": "Prüft dieselbe Umrechnung an der zweiten Zahl der Quelle."
+          },
+          "rate": {
+            "title": "128 ms je Fenster",
+            "setting": "Die Startwerte der Seite: 5 Fenster auf einmal.",
+            "reads": "Die Zeit eines Wechsels, geteilt durch die Zahl der festgehaltenen Dinge.",
+            "why": "Prüft Rensinks Regel, nach der er aus der Suchzeit auf die Zahl der festgehaltenen Dinge schloss."
+          },
+          "mean": {
+            "title": "24 Fenster: 2.92 Wechsel",
+            "setting": "24 Fenster, 5 auf einmal.",
+            "reads": "Das Mittel über alle 24 Stellen, an denen das fehlende Fenster drankommen kann.",
+            "why": "Prüft die mittlere Suche an einer Liste, die man von Hand schreiben kann.",
+            "step": "Die Quelle nennt eine Suche, die mit dem Fund endet und sich die Orte merkt. Je 5 Fenster kommen also im 1., 2., 3. und 4. Wechsel dran, die letzten 4 im 5. Zusammen sind das 70, geteilt durch 24."
+          },
+          "forgets": {
+            "title": "Ohne Gedächtnis: 12 Wechsel",
+            "setting": "48 Fenster, 4 auf einmal.",
+            "reads": "Jeder Wechsel trifft mit derselben Wahrscheinlichkeit, 4 von 48.",
+            "why": "Prüft das vergessliche Modell an der Summe über alle möglichen Dauern der Suche.",
+            "step": "Der erste Treffer im k-ten Wechsel hat die Wahrscheinlichkeit p·(1 − p) hoch k − 1. Mit k malgenommen und über alle k zusammengezählt ergibt das 1/p, hier 48/4."
+          },
+          "blinks": {
+            "title": "Weniger als drei Blitze je Sekunde",
+            "setting": "Die Startwerte der Seite.",
+            "reads": "Ein Blinzeln in 0.64 s.",
+            "why": "Prüft, dass die Seite unter der Grenze von drei Blitzen in der Sekunde bleibt.",
+            "step": "Ein leerer Schirm je Wechsel: Die Zahl je Sekunde ist 1 geteilt durch die Dauer eines Wechsels, 1.5625. Stehen die Bilder länger, sind es weniger."
+          }
+        }
+      },
+      "symbols": {
+        "changeblind_t": "Zeit bis zum Fund",
+        "changeblind_k": "Wechsel bis zum Fund, gemessen",
+        "changeblind_T": "Zeit von einem Bild zum nächsten",
+        "changeblind_tau": "Zeit je Fenster",
+        "changeblind_h": "Fenster, die man auf einmal festhält",
+        "changeblind_kbar": "Wechsel bis zum Fund, im Mittel",
+        "changeblind_kz": "dasselbe für das vergessliche Modell",
+        "changeblind_p": "Wahrscheinlichkeit, in einem Wechsel zu treffen",
+        "changeblind_i": "Nummer des Wechsels",
+        "changeblind_f": "Blinzeln in der Sekunde"
+      }
+    }
+  }
+}

@@ -16,7 +16,7 @@ University of São Paulo's repository, TinyLev (*Rev. Sci. Instrum.* 88,
 085105, 2017, CC BY) from a copy of the publisher's PDF.
 
 There is no time loop: the page draws the browser port
-(``simulate/acoustic.ts``), held to this engine by ``engine-cases.json``; what
+(``simulate/acoustic.ts``), held to this engine by ``simulate/cases``; what
 is measured here is the engine's :func:`figures`, the numbers the page shows.
 The expected values are the sources' formulas worked by hand, never the
 engine's closed forms.

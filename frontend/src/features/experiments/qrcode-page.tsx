@@ -6,6 +6,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/qrcode";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton } from "./play-controls";
@@ -102,6 +103,7 @@ export function QrcodePage() {
   return (
     <ExhibitFrame
       exhibit="qrcode"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.qrcode.at.code")}</p>

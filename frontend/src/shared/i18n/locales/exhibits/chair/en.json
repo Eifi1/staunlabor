@@ -1,0 +1,108 @@
+{
+  "experiments": {
+    "chair": {
+      "kinds": {
+        "chair": "The chair",
+        "skewed": "The skewed chair",
+        "scattered": "The rods"
+      },
+      "at": {
+        "boxes": "One long box stands on a table, with three peepholes side by side in its front. Look through any of them and you see a chair.",
+        "round": "Then look into the box from the side: behind the first hole stands a chair; behind the second, a chair bent out of shape — legs of different lengths, a seat that is no square; behind the third, rods that hang in the air and touch nowhere."
+      },
+      "model": {
+        "directions": "An eye at a hole sees directions, not distances. Every point P can slide along its line of sight from the eye E, nearer or further, and the picture does not change:",
+        "skewed": "The skewed chair slides every point by a factor that changes smoothly across the chair. That map keeps every line through the eye, so straight rods stay straight and joints stay joined — it is a chair, only not the one you think:",
+        "scattered": "The rods each slide by a factor of their own. Each stays a rod pointing the same way, but two rods that met at a joint now meet only on the line of sight, at two different depths.",
+        "cave": "Plato told of prisoners in a cave who see only shadows on its wall and take them for the things themselves. The peephole is that wall: one picture, and endless objects that could cast it. The view round the box is the step out of the cave."
+      },
+      "sweet": {
+        "question": "How exact must the hole be? Move the eye sideways by δ, and two points that lined up at distances d₁ and d₂ come apart by about",
+        "tolerance": "For these boxes a joint of the rods opens to one minute of arc — what a sharp eye tells apart — after only {{tolerance}} mm. A second eye, {{baseline}} mm to the side, sees the gaps {{binocular}}° wide: hence one hole, and one eye.",
+        "brain": "That the rods still read as a chair through a hole wider than that is the brain's doing: the pupil blurs every point a little, and a blurred gap at the wrong depth is read as a chair, because chairs are what there are. The skewed chair never comes apart at all — moving the eye only bends its shape."
+      },
+      "figures": {
+        "tolerance": "Eye may move",
+        "binocular": "Gap, second eye",
+        "acuity": "Eye resolves",
+        "joints": "Joints"
+      },
+      "equations": {
+        "slide": "Where a point may go without the picture changing: anywhere on the line from the eye through it, nearer or further.",
+        "skew": "One rule for the whole chair: every point slides by a factor that depends on where it is, so straight rods stay straight.",
+        "gap": "How far apart two points that lined up look once the eye has moved: the more their distances differ, the faster they part."
+      },
+      "symbols": {
+        "p": "a point of the chair",
+        "p_moved": "where that point is moved to",
+        "eye": "the eye, at the hole",
+        "lambda": "how far along its line of sight: above 1 further away, below 1 nearer",
+        "w": "a fixed direction that sets how the factor changes across the chair",
+        "dot": "the dot product: how far the point lies along that direction",
+        "gap": "the angle between the two points, as the eye sees them",
+        "delta": "how far the eye has moved sideways",
+        "distances": "the two points' distances from the eye"
+      },
+      "auto": "Auto: once round",
+      "auto_hint": "The view rests at the holes for two seconds, then goes once round the chamber and back. Touch a slider to take over.",
+      "views": {
+        "title": "Inside the chamber",
+        "hint": "Turn and tilt the view: all three move together. At 0° and 0° you look from the very spot of the holes — and the three become one chair.",
+        "view": "{{name}}, seen from the turned viewpoint",
+        "align": "Look through the holes",
+        "aligned": "Through the holes: one chair, three times",
+        "apart": "From here: three different things",
+        "turn": "Turn",
+        "tilt": "Tilt",
+        "eye": "Eye moved sideways",
+        "eye_hint": "At 65 mm the other eye looks in."
+      }
+    },
+    "checks": {
+      "cases": {
+        "chair": {
+          "one_picture": {
+            "title": "Through the hole: one picture",
+            "setting": "Looking exactly through the peephole, with no turn and no tilt.",
+            "reads": "A point (X, Y, Z) lands in the picture at (f·X/Z, f·Y/Z); every point on one line of sight lands in the same place.",
+            "why": "Checks that the skewed chair and the scattered rods give the chair's picture corner for corner: the pictures lie 10⁻¹⁶ apart, which is not at all."
+          },
+          "straight_rods": {
+            "title": "Skewed, but straight",
+            "setting": "The skewed chair: a point at ¼, ½ and ¾ along every rod.",
+            "reads": "A projective map keeps straight lines: the skewed chair has straight rods that meet at the corners.",
+            "why": "Checks the page's skew: the points lie 10⁻¹⁶ m off the rod, which is on it."
+          },
+          "parallax": {
+            "title": "How far the eye may move",
+            "setting": "The scattered rods; the eye moved sideways or up until the first corner opens by a minute of arc.",
+            "reads": "Two points on one line of sight at d₁ and d₂ part by δ·sin φ·|1/d₁ − 1/d₂| when the eye moves by δ.",
+            "why": "Checks the 0.16 mm the page gives: less than the peephole. The page finds it by halving, here is the formula; the two meet to 4 · 10⁻⁵.",
+            "step": "The source gives how fast a point moves across the line of sight, V·sin φ/d. For two points the difference, for a small move δ in place of V·t."
+          },
+          "second_eye": {
+            "title": "What the second eye sees",
+            "setting": "The scattered rods, the second eye 65 mm beside the first.",
+            "reads": "For small angles the corners part by b·sin φ·|1/d₁ − 1/d₂|.",
+            "why": "Checks the page's 6.6°, the reason for the single peephole. The formula is 1.7 % high, as 65 mm is no small step for rods half a metre away; the page works the angle out exactly.",
+            "step": "The source gives the disparity for small angles; the 65 mm are an adult's eye distance from the second (around 63 mm on average)."
+          }
+        }
+      },
+      "symbols": {
+        "xy": "place in the picture",
+        "XYZ": "the point's place from the eye, Z ahead",
+        "focal": "the screen's distance from the eye",
+        "P": "a point of the chair",
+        "eye": "the eye at the peephole",
+        "w": "the skew",
+        "delta": "the eye's move",
+        "alpha": "visual acuity, a minute of arc",
+        "phi": "angle between the move and the line of sight",
+        "d12": "the two ends' distances from the eye",
+        "eta": "angle between the two ends",
+        "b": "distance between the eyes"
+      }
+    }
+  }
+}

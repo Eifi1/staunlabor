@@ -11,7 +11,7 @@ guide to the Etherwave gives the oscillators, the antenna's capacitance and the
 tone's range; Physics Today gives "a few picofarads" for the hand.
 
 There is no time loop: the page draws the browser port
-(``simulate/theremin.ts``), held to this engine by ``engine-cases.json``, and
+(``simulate/theremin.ts``), held to this engine by ``simulate/cases``, and
 what is measured here is the engine the port copies: :func:`fixed_hz`,
 :func:`tone_hz` and :func:`hand_f`.
 """

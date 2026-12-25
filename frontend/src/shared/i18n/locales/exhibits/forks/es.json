@@ -1,0 +1,145 @@
+{
+  "experiments": {
+    "forks": {
+      "at": {
+        "setup": "Dos tenedores están encajados por sus púas, y entre las púas se sujeta un palillo. Su punta se apoya en el borde de un vaso.",
+        "hangs": "Los tenedores cuelgan junto al vaso, en el aire, y ahí se quedan. Si se les da un empujoncito, se balancean y vuelven.",
+        "burn": "Incluso se puede quemar la parte del palillo que está sobre el vaso, hasta el borde: los tenedores siguen colgando."
+      },
+      "view": "El vaso de lado, el palillo sobre su borde y los dos tenedores que cuelgan de él; los círculos en la unión de los tenedores y en los extremos de los mangos se pueden arrastrar",
+      "play": {
+        "title": "Colgar los tenedores",
+        "hint": "Arrastre el círculo de los extremos de los mangos para cambiar el ángulo de los tenedores, y el de la unión para desplazarlos a lo largo del palillo, o use los controles deslizantes. Después deles un empujoncito.",
+        "angle": "Ángulo de los tenedores bajo el palillo",
+        "angle_hint": "A 0° los tenedores siguen la línea del palillo, a 90° cuelgan en ángulo recto con él, más allá apuntan lejos del vaso; por debajo de 0° los mangos apuntan hacia arriba.",
+        "crossing": "Tenedores desde el borde",
+        "crossing_hint": "A qué distancia del borde sujetan los tenedores el palillo; el resto de sus {{length}} cm queda sobre el vaso.",
+        "grip_handles": "Extremos de los mangos: las flechas cambian el ángulo de los tenedores",
+        "grip_joint": "Unión de los tenedores: las flechas la desplazan a lo largo del palillo",
+        "nudge": "Empujar",
+        "still": "Dejar en reposo",
+        "burn": "Quemar",
+        "fresh": "Palillo nuevo",
+        "caption": "De lado, con la inclinación en la que reposa. Los dos tenedores están uno detrás del otro; sus mangos pasan por ambos lados del vaso. El punto, una vez que lo haya probado, es el centro de masa común de tenedores y palillo; la línea discontinua es la vertical por el borde.",
+        "holds": "Se sostiene: los tenedores cuelgan del borde.",
+        "leans": "Solo cuelga si el borde sujeta el palillo con un coeficiente de rozamiento de al menos {{mu}}: en reposo está inclinado {{tilt}}°, y solo el rozamiento impide que resbale.",
+        "tips": "Se cae: el centro de masa está por encima del palillo. Ninguna inclinación lo lleva por debajo del borde mientras el palillo descansa en él: los tenedores dan la vuelta y caen.",
+        "where": "El centro de masa cuelga {{depth}} cm por debajo del borde, justo debajo del punto donde se apoya el palillo: en el aire, junto al vaso.",
+        "tilt": "Inclinación, extremo exterior hacia abajo",
+        "reach": "Los tenedores sobresalen del borde",
+        "back": "Los mangos llegan detrás del borde",
+        "depth": "Centro de masa bajo el borde",
+        "period": "Periodo de una oscilación pequeña",
+        "friction": "Rozamiento necesario en el borde, μ"
+      },
+      "model": {
+        "intro": "Visto de lado, tenedores y palillo forman un único cuerpo rígido que se apoya en un solo punto: donde el palillo descansa sobre el borde. Cada parte se sitúa desde ese punto, a lo largo del palillo hacia fuera (x) y en perpendicular, hacia arriba mientras está horizontal (z). Cada tenedor es una cabeza (un bloque) y un mango (una varilla) en línea; los dos están uno detrás del otro.",
+        "centre": "El centro de masa común es la media de los centros de las partes, cada uno ponderado por su masa: dos tenedores de {{fork}} g cada uno y un palillo de {{pick}} g, {{total}} g en total.",
+        "rest": "Colgado del borde, el cuerpo gira hasta que su centro de masa queda justo debajo del borde, en la plomada que pasa por él; eso fija la inclinación del palillo. Solo puede colgar mientras el centro esté por debajo del palillo (z_S < 0). Aquí está {{depth}} cm por debajo del borde, y el palillo queda casi horizontal, con su extremo exterior {{tilt}}° más alto.",
+        "inertia": "El momento de inercia respecto al borde: el propio de cada parte respecto a su centro, más su masa por el cuadrado de su distancia al borde (Steiner).",
+        "period": "Al empujarlo, oscila alrededor del borde como un péndulo físico: cuanto más bajo esté su centro de masa respecto al borde, más rígido; cuanto mayor su momento de inercia, más lento. Aquí una oscilación dura {{period}} s.",
+        "friction": "Solo el rozamiento impide que el palillo resbale a lo largo del borde, y cuanto más inclinado está, más rozamiento hace falta. Aquí basta {{mu}}, casi nada. No se encontró ningún rozamiento medido de madera sobre vidrio; por eso, a partir de {{level}}, la página no dice «Se sostiene», sino con cuánta fuerza debe sujetarlo el borde."
+      },
+      "symbols": {
+        "r_s": "dónde está el centro de masa común, desde el borde",
+        "m_i": "masa de una parte: cabeza o mango de un tenedor, el palillo",
+        "r_i": "dónde está el centro de esa parte, desde el borde",
+        "theta0": "inclinación del palillo en reposo, extremo exterior hacia abajo",
+        "xz_s": "el centro de masa a lo largo del palillo y en perpendicular",
+        "d": "distancia del centro de masa al borde",
+        "i_o": "momento de inercia respecto al borde",
+        "i_i": "momento de inercia propio de una parte respecto a su centro",
+        "dist_i": "distancia del centro de esa parte al borde",
+        "t_period": "periodo de una oscilación pequeña",
+        "m": "masa de tenedores y palillo",
+        "g": "aceleración de la gravedad",
+        "mu": "coeficiente de rozamiento estático entre palillo y borde",
+        "theta": "inclinación del palillo, extremo exterior hacia abajo",
+        "a": "cuánto lo hace oscilar el empujón a cada lado",
+        "t": "tiempo desde el empujón"
+      },
+      "computed": {
+        "system": "Aquí no se calcula nada paso a paso: la página obtiene el centro de masa, el reposo y el periodo directamente, en su navegador, con las mismas fórmulas que el motor de cálculo del sitio. Un empujón hace oscilar los tenedores {{nudge}}° a cada lado de su reposo; una oscilación tan pequeña es un coseno:",
+        "swing": "La inclinación tras un empujón: el reposo más un coseno con el periodo del péndulo físico.",
+        "check": "Las pruebas de la página contrastan el centro de masa con la media ponderada de las partes, la inclinación con la plomada por el borde, el reposo con un mínimo de la energía potencial, el periodo con la fórmula del péndulo físico y con una oscilación calculada paso a paso por Runge-Kutta, y el palillo quemado con una masa negativa.",
+        "left_out": "Se omite: el palillo resbalando sobre el borde (la página dice cuánto rozamiento hace falta para sujetarlo); la curvatura del borde; la amortiguación de la oscilación, así que aquí oscila hasta que usted lo deje en reposo; el giro alrededor de la vertical y el balanceo lateral, que una vista de lado no ve; el vaso y la mesa en el camino de los mangos. El tenedor es un tenedor de mesa ZWILLING Nova tal como lo indica su fabricante, 20,5 cm y 38 g; que su masa esté repartida por igual a lo largo y que su cabeza sea un bloque de 6 cm de largo y 1 cm de alto es una suposición, igual que el palillo: 6,5 cm y 0,13 g, de abedul, de 2 mm de grosor."
+      },
+      "sweet": {
+        "below": "El truco: los tenedores vuelven hacia el vaso y hacia abajo. Sus púas sobresalen {{reach}} cm del borde, y los extremos de los mangos llegan igual de lejos por detrás, {{drop}} cm más abajo: el centro de cada tenedor cuelga bajo el borde. Así el centro de masa común queda en el aire junto al vaso, {{depth}} cm por debajo del único punto sobre el que todo descansa, y cuelga de él como un péndulo. Se incline hacia donde se incline, el centro de masa sube, y vuelve.",
+        "burn": "Quemar el palillo hasta el borde elimina sus {{inside}} cm sobre el vaso, {{mg}} mg de {{total}} g. El centro de masa se desplaza {{shift}} µm y la inclinación {{dtilt}}°: demasiado poco para verlo.",
+        "down": "Si los tenedores cuelgan en cambio rectos hacia abajo, a 90° bajo el palillo, lo inclinan {{tilt}}°, con el extremo exterior hacia abajo; entonces el borde debe sujetarlo con un coeficiente de rozamiento de {{mu}}. Con los mangos hacia arriba, el centro de masa queda por encima del palillo y ninguna inclinación lo lleva bajo el borde: los tenedores caen."
+      },
+      "chart": {
+        "hint": "La altura del centro de masa sobre el borde frente a la inclinación del palillo, para los tenedores como los ha colocado y con los mangos {{up}}° hacia arriba. Reposa donde la curva está más baja: un valle se sostiene, una colina se cae.",
+        "as_set": "Como está colocado",
+        "up": "Mangos {{up}}° hacia arriba",
+        "tilt": "Inclinación del palillo, extremo exterior hacia abajo",
+        "height": "Centro de masa sobre el borde"
+      }
+    },
+    "checks": {
+      "cases": {
+        "forks": {
+          "centre": {
+            "title": "El centro de masa común",
+            "setting": "La configuración de la página: la unión de los tenedores a 5 cm del borde, los tenedores 60° bajo el palillo.",
+            "reads": "Cada tenedor, con su masa repartida por igual, tiene su centro en el medio, a 10,25 cm de las púas; el palillo, en su medio. El centro común es la media de los tres, cada uno ponderado por su masa: R = Σ mᵢrᵢ / Σ mᵢ.",
+            "why": "Comprueba la suma de la página sobre cabezas y mangos de los tenedores, cada uno una parte propia, frente a dos tenedores enteros y uniformes: el centro de masa está a 8,862 cm del borde."
+          },
+          "rest_tilt": {
+            "title": "La inclinación en reposo",
+            "setting": "La configuración de la página, en reposo.",
+            "reads": "Colgado del borde, el centro de masa está en la plomada que pasa por él. Girado θ, el centro queda a x·cos θ + z·sin θ del borde en horizontal; eso es cero para tan θ = x/(−z).",
+            "why": "Comprueba la inclinación con la que la página dibuja los tenedores: −0,787°, el extremo exterior un poco más alto; un signo equivocado los mostraría inclinados al revés.",
+            "step": "Las fuentes dicen que el centro de masa de un cuerpo suspendido está en la plomada que pasa por el punto de suspensión, debajo de él. El palillo gira alrededor del borde hasta que la distancia horizontal del centro al borde es cero."
+          },
+          "stable": {
+            "title": "Un valle, no una colina",
+            "setting": "Los tenedores colgando rectos hacia abajo, a 90° bajo el palillo, la unión a 5 cm.",
+            "reads": "La energía potencial es el peso por la altura del centro de masa. Girando alrededor del borde, el centro conserva su distancia d: su altura es −d·cos(θ − θ₀), mínima en el reposo, y allí V'' = m·g·d.",
+            "why": "Comprueba que el reposo de la página es un mínimo de la energía potencial, del que un empujón es devuelto: la curvatura en el reposo, como segunda diferencia de las alturas de la página, es m·g·d = 0,0850 N·m/rad. Un centro de masa por encima del borde daría el mismo número negativo.",
+            "step": "La fuente llama estable a un equilibrio donde la segunda derivada de la energía potencial es positiva. V(θ) = m·g·h(θ), y h = −d·cos(θ − θ₀) para un cuerpo que gira alrededor de un punto fijo a la distancia d de su centro de masa."
+          },
+          "period": {
+            "title": "La oscilación pequeña",
+            "setting": "La configuración de la página, empujada.",
+            "reads": "Un cuerpo rígido que oscila alrededor de un pivote es un péndulo físico: T = 2π·√(I_O/(m·g·r⊕)), con r⊕ la distancia de su centro de masa al pivote. Cada tenedor es una varilla delgada respecto a su extremo en la unión, m·ℓ²/3, trasladada al borde con el teorema de Steiner; el palillo, una varilla delgada respecto a su medio, trasladada igual.",
+            "why": "Comprueba el periodo con el que la página hace oscilar los tenedores, a partir de los momentos de inercia propios de las partes, frente a varillas enteras respecto a su extremo: 0,7186 s.",
+            "step": "Las fuentes dan el periodo, los momentos de la varilla delgada respecto a su extremo y a su centro, el de la placa respecto a su centro y el teorema de Steiner. La altura de la cabeza, que una varilla delgada no tiene, sale del (h² + w²)/12 de la placa frente al w²/12 de la varilla: m_k·h²/12 más."
+          },
+          "burnt": {
+            "title": "Quemado hasta el borde",
+            "setting": "La configuración de la página, con el palillo quemado hasta el borde.",
+            "reads": "La parte sobre el vaso, 1,5 cm de palillo, 30 mg, se resta como una masa negativa en su medio: R' = (m·R − m_in·r_in)/(m − m_in).",
+            "why": "Comprueba el palillo quemado de la página: el centro de masa se desplaza 35,0 µm, sobre todo hacia abajo, lejos del palillo cuya parte falta. Demasiado poco para cambiar nada visible.",
+            "step": "La fuente cuenta un hueco como masa negativa. Quemado, el palillo es el entero menos su parte sobre el vaso, una varilla uniforme de 1,5 cm cuyo medio queda 0,75 cm dentro del borde."
+          }
+        }
+      },
+      "symbols": {
+        "forks_R": "el centro de masa común, desde el borde",
+        "forks_mi": "masa de un tenedor o del palillo",
+        "forks_ri": "dónde está su centro, desde el borde",
+        "forks_d": "distancia del centro de masa al borde",
+        "forks_theta0": "inclinación del palillo en reposo, extremo exterior hacia abajo",
+        "forks_xz": "el centro de masa a lo largo del palillo y en perpendicular",
+        "forks_V": "energía potencial",
+        "forks_m": "masa de tenedores y palillo, 76,13 g",
+        "forks_h": "altura del centro de masa sobre el borde",
+        "forks_theta": "inclinación del palillo",
+        "forks_IO": "momento de inercia respecto al borde",
+        "forks_Icm": "momento de inercia de una parte respecto a su propio centro de masa",
+        "forks_a": "distancia entre los dos ejes",
+        "forks_Iend": "momento de inercia de un tenedor respecto a sus púas",
+        "forks_mf": "masa de un tenedor, 38 g",
+        "forks_l": "longitud de un tenedor, 20,5 cm",
+        "forks_Icenter": "momento de inercia del palillo respecto a su medio",
+        "forks_mt": "masa del palillo, 0,13 g",
+        "forks_L": "longitud del palillo, 6,5 cm",
+        "forks_Rb": "el centro de masa una vez quemado",
+        "forks_min": "masa de la parte del palillo sobre el vaso",
+        "forks_rin": "dónde está su medio, 0,75 cm dentro del borde"
+      }
+    }
+  }
+}

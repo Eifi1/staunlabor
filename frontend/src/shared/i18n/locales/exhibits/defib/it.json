@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "defib": {
+      "at": {
+        "box": "In molte stazioni e palestre è appesa una piccola cassetta con un cuore e un fulmine: un defibrillatore. Serve in un’emergenza in cui il cuore non pompa più, ma freme. Le sue fibre muscolari si contraggono allora in disordine, ognuna per conto suo.",
+        "page": "Qui vede un pezzo di tessuto dall’alto. In rosso ciò che è eccitato in questo momento, in blu ciò che si sta ancora riprendendo. All’inizio le onde si rincorrono. Dia una scossa e guardi che cosa succede dopo.",
+        "model": "Il tessuto è un modello di calcolo, non un cuore. Mostra un’idea e non dice nulla su quanta corrente serva a una persona."
+      },
+      "view_tissue": "Un pezzo di tessuto dall’alto, rosso dove è eccitato, blu dove si riprende",
+      "view_share": "La parte di cellule eccitate nelle ultime 60 unità di tempo",
+      "view_pulse": "La corrente attraverso il torace durante la scossa",
+      "view_trick": "La parte di cellule eccitate dopo una scossa del 60 e una dell’80 per cento",
+      "scene": {
+        "rest": "pronto",
+        "hot": "eccitato",
+        "tired": "si riprende",
+        "caption": "L’eccitazione salta ai vicini pronti, non a quelli blu. Il segnapassi sta sul bordo sinistro."
+      },
+      "chart": {
+        "share": "Cellule eccitate, in per cento",
+        "ago": "{{t}} unità di tempo fa",
+        "now": "adesso",
+        "share_caption": "La linea tratteggiata è la Sua scossa. Nel caos c’è sempre qualcosa di eccitato da qualche parte. A ritmo ci sono pause in cui nulla è eccitato.",
+        "current": "Corrente attraverso il torace, in ampere",
+        "ms": "millisecondi",
+        "pulse_caption": "La scossa della cassetta. Dopo 6 millisecondi l’apparecchio inverte il verso, dopo 12 stacca."
+      },
+      "play": {
+        "title": "Fermi il caos",
+        "hint": "Dia una scossa dell’80 %, poi una del 30 %. Il pulsante per ricominciare riporta il caos. Provi anche a spegnere il segnapassi. Un’unità di tempo dura qui un quinto di secondo.",
+        "strike": "Scossa",
+        "pacemaker": "Segnapassi sul bordo sinistro",
+        "pacemaker_on": "funziona",
+        "pacemaker_off": "fermo",
+        "strength": "Forza della scossa nel tessuto",
+        "strength_hint": "Di quanto la scossa solleva ogni cellula verso la piena eccitazione. I cursori sotto riguardano la cassetta: questo modello non sa quanti joule diano quale forza nel tessuto.",
+        "energy": "Energia nel condensatore",
+        "energy_hint": "Un condensatore è una riserva di carica elettrica. Gli apparecchi di oggi usano energie diverse a seconda del produttore. I 150 J qui vengono da un documento di Philips.",
+        "capacitance": "Grandezza del condensatore",
+        "capacitance_hint": "Un condensatore più piccolo ha bisogno di più tensione per la stessa energia.",
+        "resistance": "Resistenza del torace",
+        "resistance_hint": "Diversa da persona a persona: secondo Philips di solito da 25 a 180 Ω. I 1000 Ω a fine corsa sono quelli di un libro di testo.",
+        "share": "Eccitato ora",
+        "reach": "Sale ancora all’inizio con pausa fino a",
+        "rest": "Soglia di una cellula ripresa",
+        "voltage": "Tensione all’inizio",
+        "peak": "Corrente all’inizio",
+        "tau": "Tempo fino al 37 % della tensione",
+        "given": "Di cui nel torace",
+        "left_v": "Tensione allo stacco",
+        "status": {
+          "whirl": "Caos: le onde si rincorrono. Il segnapassi non riesce a imporsi.",
+          "jolt": "Scossa del {{s}} %: tutte le cellule sono state sollevate nello stesso istante. Resta un’onda da qualche parte?",
+          "left": "Dopo la scossa del {{s}} % corrono ancora onde. Da allora il tessuto non è mai stato del tutto in silenzio.",
+          "silent": "Silenzio: nessuna cellula è eccitata. La prossima onda verrà dal segnapassi.",
+          "flat": "Silenzio, e così resta: senza segnapassi non parte nessuna nuova onda. Un’altra scossa non cambia nulla.",
+          "beat": "A ritmo: dal bordo sinistro un’onda dopo l’altra attraversa il tessuto.",
+          "last": "Il segnapassi è fermo. Quest’onda finisce ancora la sua corsa.",
+          "whirl_off": "Caos: le onde si rincorrono. Il segnapassi è fermo."
+        }
+      },
+      "model": {
+        "intro": "Ogni cellula del modello conosce due numeri: quanto è eccitata e quanta pausa le resta. Non serve altro perché le onde corrano, si spezzino e si arrotolino. Il modello è di Bär ed Eiswirth (1993), fatto per mezzi eccitabili di ogni tipo. Tempo e lunghezza non sono secondi e centimetri.",
+        "voltage": "Se u supera la soglia tra parentesi, balza a 1; altrimenti ricade a 0. L’ultima parte passa l’eccitazione alle vicine.",
+        "recovery": "Chi è eccitata accumula pausa, chi riposa la smaltisce. L’accumulo comincia solo a un terzo della piena eccitazione. Per questo le onde continuano a spezzarsi.",
+        "jolt": "La scossa solleva tutte le cellule nello stesso istante. Una cellula del tutto ripresa si accende già con l’8,3 %. Con l’80 % l’eccitazione nel primo istante continua a salire anche dove resta fino al 60 % della pausa, con il 50 % solo fino al 35 %. Poi la soglia si sposta, perché la pausa continua a cambiare.",
+        "pacemaker": "Ogni 20 unità di tempo il segnapassi eccita una striscia sul bordo sinistro. Nel caos non si nota. Nel silenzio ne nasce ogni volta una sola onda. Nel cuore dà il ritmo il nodo del seno.",
+        "box": "Da dove viene la scossa? Da un condensatore che l’apparecchio carica prima. Le due piastre adesive sul petto chiudono il circuito.",
+        "charge": "150 J in 100 µF stanno a 1732 volt. Attraverso 80 Ω passano così all’inizio 21,7 ampere. Philips indica 21,0 per il suo apparecchio.",
+        "discharge": "La tensione cala mentre la corrente scorre. Dopo 12 millisecondi l’apparecchio stacca. Con 80 Ω il 95 % dell’energia è allora nel torace, 142,5 di 150 J, e restano 386 volt. Con 160 Ω sarebbe il 78 %. Gli apparecchi veri misurano la resistenza e adattano la scossa.",
+        "gap": "Tra le due parti manca un ponte. Con quanta forza una scossa di 150 J colpisca ogni singola cellula del cuore dipende dalla posizione delle piastre, dal corpo e dalla struttura del cuore. Questa pagina non lo calcola."
+      },
+      "computed": {
+        "grid": "Il tessuto ha 64 per 48 cellule, cioè 3072. A ogni passo ogni cellula legge le sue quattro vicine e fa avanzare di poco i suoi due numeri.",
+        "step": "La regola di Eulero: valore vecchio più passo di tempo per variazione. Quaranta di questi passi sono un’unità di tempo.",
+        "start": "All’inizio c’è una sola onda, tagliata a metà. Il suo capo libero si arrotola e dopo 40 unità di tempo si è spezzata in molte. Da lì parte la pagina, con il 34 % delle cellule eccitate. Su un’area così piccola il caos può tacere anche senza scossa: qui dopo 817 unità di tempo.",
+        "left_out": "Non sono nel modello: la forma del cuore, le sue fibre e cavità, il sangue. Qui la scossa colpisce ogni cellula allo stesso modo. Nel cuore è più forte vicino alle piastre, e solleva alcune cellule e ne abbassa altre. Perché a volte una scossa non basti è ancora oggetto di ricerca."
+      },
+      "sweet": {
+        "answer": "Un defibrillatore non mette in moto il cuore. Lo ferma, per un momento. Se la scossa coglie tutte le cellule insieme, nessuna onda trova più vicine pronte e il caos tace. In questo silenzio il segnapassi proprio del cuore può tornare a battere.",
+        "rest": "Conta ciò che resta. Se la scossa del 60 % colpisce il caos con cui comincia questa pagina, dopo 4 unità di tempo è ancora eccitato solo l’1,2 % delle cellule. Ma da questo resto partono nuove onde, e dopo 15 unità è di nuovo eccitato un quinto del tessuto. Con l’80 % non resta nulla. In un altro momento può bastare anche il 60 %.",
+        "flat": "Per questo la scossa aiuta solo contro il caos. Se il cuore è del tutto fermo, la linea piatta dei film, un defibrillatore non può farlo ripartire. Spenga il segnapassi e lo vedrà nel modello: la scossa eccita una volta tutte le cellule, poi torna il silenzio.",
+        "real": "In una persona è meno pulito che qui. La scossa non coglie ogni cellula allo stesso modo, il caos può tornare e la causa non è risolta.",
+        "help": "In caso di arresto cardiaco vale ciò che scrive la Fondazione Svizzera di Cardiologia: chiamare aiuto, allertare subito il 144 (all’estero il numero locale) e restare al telefono, far portare un defibrillatore, cominciare il massaggio cardiaco, accendere il defibrillatore e seguire le sue istruzioni. Le istruzioni complete:",
+        "help_link": "Comportamento in caso d’emergenza",
+        "nerve": "Come corre una singola eccitazione e perché poi fa una pausa:",
+        "heart": "Che cosa arriva nelle arterie quando il cuore torna a pompare:",
+        "zebra": "Un altro disegno fatto da cellule che conoscono solo le vicine:"
+      },
+      "trick": {
+        "jolt": "scossa: {{s}} %",
+        "left": "scossa",
+        "right": "{{t}} unità di tempo dopo",
+        "caption": "Le due scosse colpiscono lo stesso caos. All’inizio sembrano uguali, poi decide il piccolo resto."
+      },
+      "symbols": {
+        "u": "eccitazione di una cellula, 0 a riposo, 1 piena",
+        "v": "quanto resta della pausa di una cellula, 0 del tutto ripresa",
+        "t": "tempo",
+        "eps": "quanto è lenta la ripresa rispetto all’accensione, 0,08",
+        "ab": "fissano la soglia, 0,84 e 0,07",
+        "lap": "di quanto le vicine sono in media più eccitate",
+        "f": "verso dove tende la pausa, secondo l’eccitazione",
+        "s": "forza della scossa: parte del cammino verso la piena eccitazione",
+        "E": "energia nel condensatore",
+        "C": "capacità del condensatore, la sua grandezza",
+        "V0": "tensione all’inizio",
+        "I0": "corrente all’inizio",
+        "R": "resistenza del torace",
+        "V": "tensione del condensatore dopo il tempo t",
+        "E1": "energia che il torace riceve nella scossa",
+        "T": "durata della scossa, 12 millisecondi",
+        "tau": "tempo in cui la tensione scende al 37 %",
+        "uk": "eccitazione della cellula k, con l’apice un passo dopo",
+        "dt": "passo di tempo, 0,025 unità",
+        "g": "la variazione dovuta alla cellula stessa, prima parte della prima equazione",
+        "uN": "eccitazione delle quattro vicine",
+        "h": "distanza tra due cellule, mezza unità di lunghezza"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "defib_v": "quanto resta della pausa di una cellula, 0 del tutto ripresa",
+        "defib_t": "tempo",
+        "defib_eps": "quanto è lenta la ripresa rispetto all’accensione, 0,08",
+        "defib_ab": "fissano la soglia, 0,84 e 0,07",
+        "defib_s": "forza della scossa: parte del cammino verso la piena eccitazione",
+        "defib_E": "energia nel condensatore",
+        "defib_C": "capacità del condensatore, la sua grandezza",
+        "defib_V0": "tensione all’inizio",
+        "defib_I0": "corrente all’inizio",
+        "defib_R": "resistenza del torace",
+        "defib_V": "tensione del condensatore dopo il tempo t",
+        "defib_E1": "energia che il torace riceve nella scossa",
+        "defib_T": "durata della scossa, 12 millisecondi",
+        "defib_lambda": "rapidità con cui svanisce un piccolo disturbo, per unità di tempo"
+      },
+      "cases": {
+        "defib": {
+          "stored": {
+            "title": "400 J in 8 µF: 10 000 volt",
+            "setting": "La cassetta di un libro di testo: 400 J, 8 µF, 1000 Ω.",
+            "reads": "L’energia di un condensatore, risolta per la tensione.",
+            "why": "Verifica la tensione iniziale. La fonte calcola al contrario, dalla tensione alla capacità."
+          },
+          "falls": {
+            "title": "Dopo 8 ms restano 3680 volt",
+            "setting": "La stessa cassetta: 400 J, 8 µF, 1000 Ω.",
+            "reads": "Dopo il tempo resistenza per capacità, la tensione è scesa al 36,8 %.",
+            "why": "Verifica quanto in fretta cala la scossa. La pagina calcola 3679 volt, la fonte arrotonda strada facendo."
+          },
+          "current": {
+            "title": "150 J da 100 µF: 21 ampere",
+            "setting": "La cassetta dell’inizio: 150 J, 100 µF, 80 Ω.",
+            "reads": "Tensione divisa per resistenza, nel primo istante.",
+            "why": "Verifica la corrente su un apparecchio vero. La pagina arriva a 21,65 ampere, perché nell’apparecchio stesso non si perde nulla."
+          },
+          "delivered": {
+            "title": "Dopo 12 ms è ceduto il 95 % dell’energia",
+            "setting": "La cassetta dell’inizio: 150 J, 100 µF, 80 Ω.",
+            "reads": "L’energia che resta cala due volte più in fretta della tensione.",
+            "why": "Verifica che cosa resta nella cassetta allo stacco.",
+            "step": "L’energia va con il quadrato della tensione, E = ½CV². Se V cala come e^(−t/8 ms), E cala come e^(−2t/8 ms). Dopo 12 ms resta e^(−3), cioè il 5 %."
+          },
+          "rest": {
+            "title": "Il tessuto a riposo assorbe i piccoli disturbi",
+            "setting": "Il tessuto dell’inizio, calmato dalla scossa dell’80 %, senza segnapassi, 20 unità di tempo dopo.",
+            "reads": "Così in fretta ricade una piccola eccitazione se tutte le cellule sono sollevate allo stesso modo.",
+            "why": "Verifica un passo del tessuto con il calcolo di Sugimura e Kori. Senza questa calma non ci sarebbe silenzio dopo la scossa."
+          },
+          "reach": {
+            "title": "Con l’80 % sale chi ha ancora il 60 % di pausa",
+            "setting": "Una scossa dell’80 %.",
+            "reads": "La soglia di una cellula, risolta per quanta pausa può ancora restarle.",
+            "why": "Verifica in quali cellule l’eccitazione continua a salire da sola subito dopo la scossa. Nelle altre cala subito.",
+            "step": "Barkley chiama soglia (v + b)/a. La scossa solleva una cellula da u = 0 a u = s. La sua eccitazione continua a salire se s supera la soglia. Da 0,8 = (v + 0,07)/0,84 segue v = 0,602."
+          }
+        }
+      }
+    }
+  }
+}

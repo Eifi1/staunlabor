@@ -22,6 +22,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
 import { DiceComputed, DiceModel, DiceTrick } from "./dice-sections";
 import { STRIP, THEM_HUE, TableView } from "./dice-views";
+import { CHECKS } from "./checks/dice";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import { useRunning } from "./play";
@@ -110,6 +111,7 @@ export function DicePage() {
   return (
     <ExhibitFrame
       exhibit="dice"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.dice.at.dice")}</p>

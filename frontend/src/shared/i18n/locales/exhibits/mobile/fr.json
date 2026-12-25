@@ -1,0 +1,145 @@
+{
+  "experiments": {
+    "mobile": {
+      "at": {
+        "rods": "À un fil pend une tige, à ses extrémités pendent deux autres tiges, et à celles-ci des feuilles ou encore une tige. Chaque tige est une petite balance, et le tout est un mobile.",
+        "you": "Vous alourdissez ou allégez les feuilles et déplacez les fils jusqu’à ce que les quatre tiges soient horizontales. Dans les énigmes, c’est l’inverse : les fils sont fixes et vous cherchez les poids."
+      },
+      "view_scene": "Le mobile vu de côté : quatre tiges, cinq feuilles et l’inclinaison de chaque tige",
+      "view_answers": "Quelles tiges penchent quand une feuille s’alourdit de 1 g",
+      "drawing": {
+        "rod": "Tige {{n}}",
+        "more": "{{leaf}} +1 g"
+      },
+      "play": {
+        "title": "Le mobile",
+        "hint": "Alourdissez une feuille, puis remettez les tiges en équilibre, de préférence de bas en haut.",
+        "caption": "Le point est le centre de masse des charges aux extrémités, avec la tige elle-même. Une fois tout au repos, il pend à la verticale sous le fil. Le trait discontinu marque l’horizontale.",
+        "which_leaf": "Feuille",
+        "leaf": "Poids de la feuille {{leaf}}",
+        "which_rod": "Tige, comptée depuis le haut",
+        "thread": "Fil de la tige {{rod}}, depuis l’extrémité gauche",
+        "thread_hint": "C’est là que se trouve le fil qui porte cette tige. On peut le déplacer jusqu’à 1 cm des extrémités.",
+        "bail": "Hauteur des étriers",
+        "bail_hint": "Chaque tige pend à un étrier rigide. Le fil est noué à cette hauteur au-dessus de la tige.",
+        "own": "Poids des tiges",
+        "own_hint": "À 0, les tiges ne pèsent rien. Sinon, chaque tige compte en son milieu.",
+        "balance": "Équilibrer",
+        "more": "Feuille {{leaf}} : +1 g",
+        "puzzle": "Énigme",
+        "left": "À gauche, tige {{rod}}",
+        "right": "À droite, tige {{rod}}",
+        "tilt": "Inclinaison, tige {{rod}}",
+        "down_left": "plus bas à gauche",
+        "down_right": "plus bas à droite",
+        "level_at": "Horizontale à",
+        "level_note": "depuis l’extrémité gauche",
+        "total": "Charge du fil du haut",
+        "status": {
+          "level": "Les quatre tiges sont horizontales. Le fil du haut porte {{total}} g.",
+          "tilted": "Tiges horizontales : {{done}} sur 4. La plus inclinée est la tige {{rod}} : {{tilt}}°.",
+          "puzzle": "Énigme {{n}} sur {{of}} : les fils restent en place, trouvez les cinq feuilles en grammes entiers. Tiges horizontales : {{done}} sur 4.",
+          "solved": "Énigme {{n}} sur {{of}} résolue : les quatre tiges sont horizontales."
+        }
+      },
+      "sweet": {
+        "answer": "On commence par le bas. Une tige est horizontale quand le poids multiplié par la distance au fil est le même des deux côtés. Pour cela, il suffit de savoir ce qui pend à ses extrémités. Une fois les tiges du bas terminées, elles comptent pour la suivante comme un seul poids. Alexander Calder, qui construisait ainsi ses mobiles, l’a dit lui-même : il commençait par le plus petit et remontait.",
+        "weight": "Un fil ne transmet que du poids. Si la tige du dessous est de travers, ou comment la charge s’y répartit, celle du dessus n’en sait rien. Un gramme déplacé de la feuille D à la feuille E ne fait donc pencher que la tige 4. Un gramme de plus sur la feuille E, en revanche, fait pencher toutes les tiges au-dessus d’elle : la tige 4 de 16,7°, la tige 3 de 10,8° et la tige 1 de 14,4°. La tige 2, sur l’autre branche, ne bouge pas.",
+        "caption": "Le mobile de cette page, horizontal, puis une feuille alourdie de 1 g : voici de combien penche chaque tige. Seules répondent les tiges au-dessus de la feuille."
+      },
+      "model": {
+        "intro": "D’abord une seule tige, qui ne pèse rien elle-même. À ses extrémités, deux charges tirent vers le bas ; entre elles, le fil la tient. C’est un levier.",
+        "lever": "La tige est horizontale quand la charge de gauche multipliée par sa distance au fil égale la charge de droite multipliée par la sienne. Avec 2 g à gauche, 4 g à droite et 18 cm de longueur, le fil se trouve à 12 cm de l’extrémité gauche : plus près de la charge la plus lourde.",
+        "sums": "On additionne les charges des feuilles jusqu’au plafond. À droite de la tige du haut pend tout ce que porte la tige 3, peu importe comment c’est réparti.",
+        "tilt_intro": "Si le fil n’est pas au bon endroit, la tige penche. Elle tourne jusqu’à ce que le centre de masse de ses charges soit à la verticale sous le fil.",
+        "tilt": "Plus le centre de masse est loin du fil, plus la tige penche. Plus le fil est noué haut au-dessus de la tige, moins elle penche.",
+        "bail": "L’étrier rend le mobile tolérant. Avec un gramme de plus sur la feuille E, la tige du haut penche de 37,6° avec des étriers de 2 cm, de 14,4° avec 6 cm et de 7,3° seulement avec 12 cm. Une balance fine demande le contraire : son centre de masse est à peine au-dessous de l’axe de rotation. S’il était au-dessus, la tige basculerait. En courbant les tiges vers le bas, on obtient la même chose sans étrier.",
+        "forks": "C’est pour la même raison que ces fourchettes ne tombent pas du verre :"
+      },
+      "computed": {
+        "order": "La page calcule d’abord la tige 4, puis la tige 3, la tige 2 et enfin la tige 1. Chaque tige n’a besoin que de la charge des tiges au-dessous, un seul passage suffit donc, sans tâtonner.",
+        "own": "Voici la place du fil quand la tige pèse aussi quelque chose. Son poids agit en son milieu et attire le fil vers lui. Avec 0,1 g par centimètre, la tige 2 est horizontale avec le fil à 11,3 cm au lieu de 12 cm.",
+        "energy": "C’est l’énergie potentielle du mobile entier, à une quantité fixe près. Chaque terme ne contient que l’inclinaison d’une seule tige. Chaque tige trouve donc seule sa position la plus basse, et il n’y en a qu’une.",
+        "level": "Ici, une tige compte comme horizontale jusqu’à une inclinaison de 0,5°. Cette limite est un choix. Chaque énigme a exactement une solution en grammes entiers de 1 à 9.",
+        "left_out": "Sont laissés de côté : le balancement jusqu’au repos, la rotation des tiges autour de leurs fils, les courants d’air, le frottement aux nœuds, le poids des fils et des étriers et la flexion des tiges. Sur le dessin, des pièces peuvent se recouvrir. Dans un vrai mobile, elles ne doivent pas se toucher."
+      },
+      "symbols": {
+        "l": "charge à l’extrémité gauche",
+        "r": "charge à l’extrémité droite",
+        "L": "longueur de la tige",
+        "p": "place du fil, depuis l’extrémité gauche",
+        "l1": "charge à gauche de la tige du haut",
+        "r1": "charge à droite de la tige du haut",
+        "m": "poids des feuilles A à E",
+        "theta": "inclinaison de la tige, positive avec l’extrémité droite en bas",
+        "x": "distance du centre de masse au fil, le long de la tige vers la droite",
+        "h": "hauteur de l’étrier",
+        "own": "poids de la tige elle-même",
+        "E": "énergie potentielle",
+        "g": "accélération de la pesanteur",
+        "M": "charge du fil de la tige i, tige comprise",
+        "xi": "distance du centre de masse au fil pour la tige i",
+        "thetai": "inclinaison de la tige i"
+      }
+    },
+    "checks": {
+      "cases": {
+        "mobile": {
+          "lever": {
+            "title": "Le fil de la tige 2 : 12 cm",
+            "setting": "Le mobile de la page, tige 2 avec 2 g à gauche et 4 g à droite.",
+            "reads": "La charge multipliée par la distance est la même des deux côtés, et les deux distances font ensemble 18 cm.",
+            "why": "Vérifie la loi du levier sur une seule tige."
+          },
+          "bottom_up": {
+            "title": "Construit depuis le bas : 32 cm",
+            "setting": "Les feuilles A à E pèsent 1, 2, 3, 4 et 5 g.",
+            "reads": "Les charges des tiges du bas additionnées, puis la loi du levier sur la tige du haut.",
+            "why": "Vérifie que chaque tige compte tout ce qui pend au-dessous d’elle.",
+            "step": "La tige 2 porte 1 + 2 = 3 g. La tige 4 porte 4 + 5 = 9 g, la tige 3 donc 3 + 9 = 12 g. À la tige du haut, longue de 40 cm, pendent 3 g à gauche et 12 g à droite. D’après la loi du levier, 3·p = 12·(40 − p)."
+          },
+          "gram": {
+            "title": "Un gramme de plus sur la feuille E : 16,7°",
+            "setting": "Le mobile de la page, feuille E de 2 g au lieu de 1 g.",
+            "reads": "Mesuré sur la tige horizontale, le centre de masse est à 1,8 cm du fil et à 6 cm au-dessous du sommet de l’étrier.",
+            "why": "Vérifie l’inclinaison d’une tige qui n’est pas en équilibre.",
+            "step": "Le fil est à 3 cm de l’extrémité gauche de la tige de 12 cm. À gauche pendent 3 g, à droite 2 g à une distance de 9 cm. Le centre de masse est à (2·9 − 3·3)/5 = 1,8 cm à droite du fil. Il pend à la verticale sous le fil, donc tan θ = 1,8/6."
+          },
+          "bail": {
+            "title": "Des étriers plus hauts : 7,3°",
+            "setting": "Feuille E de 2 g, tous les étriers hauts de 12 cm.",
+            "reads": "Un gramme à 20 cm de distance, divisé par la charge de 13 g et la hauteur de 12 cm.",
+            "why": "Vérifie qu’un étrier haut rend le mobile moins sensible.",
+            "step": "Sans le gramme de plus, la tige du haut est en équilibre. Le gramme agit à 20 cm à droite du fil et déplace le centre de masse de 1·20/13 = 1,54 cm. Alors tan θ = 1,54/12."
+          },
+          "heavy_rod": {
+            "title": "Une tige qui pèse : 11,3 cm",
+            "setting": "Le mobile de la page, les tiges pèsent 0,1 g par centimètre.",
+            "reads": "Le centre de masse de 2 g à l’extrémité gauche, 4 g à droite et 1,8 g au milieu.",
+            "why": "Vérifie que la tige elle-même est comptée.",
+            "step": "La tige 2 mesure 18 cm et pèse 1,8 g, comptés en son milieu à 9 cm. Elle est horizontale quand le fil est au-dessus du centre de masse : (4·18 + 1,8·9)/(2 + 4 + 1,8)."
+          },
+          "lowest": {
+            "title": "La position la plus basse : 41,6°, à gauche en bas",
+            "setting": "Le mobile de la page, feuille C de 5 g au lieu de 2 g.",
+            "reads": "L’inclinaison où les charges de la tige 3 pendent ensemble le plus bas, trouvée par recherche.",
+            "why": "Vérifie l’inclinaison par un autre chemin, sans la formule de l’angle.",
+            "step": "À gauche pendent 5 g, à 16 cm du fil, à droite 4 g, à 8 cm du fil, tous deux 6 cm au-dessous du sommet de l’étrier. Pour chaque angle, on additionne le poids multiplié par la hauteur. La plus petite valeur est à −41,6°."
+          }
+        }
+      },
+      "symbols": {
+        "mobile_p": "place du fil, depuis l’extrémité gauche",
+        "mobile_l": "charge à l’extrémité gauche",
+        "mobile_r": "charge à l’extrémité droite",
+        "mobile_L": "longueur de la tige",
+        "mobile_theta": "inclinaison de la tige",
+        "mobile_x": "distance du centre de masse au fil",
+        "mobile_h": "hauteur de l’étrier",
+        "mobile_m": "poids de la tige",
+        "mobile_E": "énergie potentielle des charges de la tige 3",
+        "mobile_g": "accélération de la pesanteur"
+      }
+    }
+  }
+}

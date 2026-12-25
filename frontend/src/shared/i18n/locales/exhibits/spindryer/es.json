@@ -1,0 +1,190 @@
+{
+  "experiments": {
+    "spindryer": {
+      "at": {
+        "machine": "Una lavadora está centrifugando. Casi toda la ropa se reparte por la pared del tambor. Solo una toalla mojada se queda pegada a un lado, y enfrente no hay nada que la equilibre. En cada vuelta tira del tambor en todas las direcciones.",
+        "play": "Elija cuánto pesa la toalla, a qué velocidad gira el tambor y si está atornillado al armazón o cuelga de muelles. ¿Cuándo se queda quieta la máquina y cuándo echa a andar?"
+      },
+      "view_scene": "La lavadora de frente sobre el suelo: el tambor con la toalla mojada y, a trazos, su sitio inicial",
+      "view_chart": "La fuerza sobre el armazón según la velocidad, atornillado y con muelles, con el límite que aguantan los pies",
+      "view_trick": "Tres tambores, lento, a su propio ritmo y rápido: dónde está el tambor y dónde el centro de masas común",
+      "scene": {
+        "rpm": "{{rpm}} rpm",
+        "place": "en su sitio",
+        "left": "{{cm}} cm a la izquierda",
+        "right": "{{cm}} cm a la derecha"
+      },
+      "chart": {
+        "up": "fuerza sobre el armazón en N",
+        "along": "vueltas por minuto",
+        "bolted": "atornillado",
+        "springs": "con muelles",
+        "hold": "los pies aguantan {{n}} N",
+        "caption": "Lo que llega al armazón cuando el tambor gira de forma constante. Por encima de la línea de trazos, los pies resbalan. El punto es la máquina ahora."
+      },
+      "trick": {
+        "rpm": "{{rpm}} rpm",
+        "centre": "centro: {{mm}} mm",
+        "caption": "La toalla está siempre a la derecha y el tambor gira en sentido antihorario. Cruz: el eje en reposo. Punto de color: el centro de masas común; debajo, el radio de su círculo. Las distancias están muy ampliadas."
+      },
+      "play": {
+        "title": "Centrifugar",
+        "hint": "Deje que el tambor tome velocidad, una vez con muelles y otra atornillado. A cámara lenta se ve cómo la toalla arrastra el tambor.",
+        "caption": "A trazos: el sitio inicial. La oscilación del tambor está dibujada cuatro veces mayor, como máximo hasta el borde. Cuando gira rápido, la toalla se difumina en un anillo.",
+        "mount": "¿Cómo está sujeto el tambor?",
+        "mounts": {
+          "springs": "con muelles",
+          "bolted": "atornillado"
+        },
+        "rpm": "Velocidad de centrifugado",
+        "rpm_unit": "rpm",
+        "rpm_hint": "A qué velocidad gira el tambor cuando el motor lo ha acelerado, 100 rpm más cada segundo. La marca: el ritmo propio del tambor en sus muelles.",
+        "lump": "Toalla a un lado",
+        "lump_hint": "La ropa mojada que nada equilibra enfrente. La marca: 0,5 kg, como en un estudio sobre lavadoras.",
+        "friction": "Agarre de los pies",
+        "friction_hint": "Qué parte del peso pueden aguantar los pies de lado: con 0,3, tres décimas. La marca es un supuesto.",
+        "damping": "Amortiguación",
+        "damping_hint": "Cuánto frenan los amortiguadores el tambor. Con 1 ya no oscila tras un golpe. Compare las marcas 0,1 y 0,7.",
+        "stiffness": "Rigidez de los muelles",
+        "stiffness_hint": "Todos los muelles juntos: la fuerza necesaria para desplazar el tambor. Con muelles más blandos, su ritmo propio es más lento.",
+        "figures": "A {{rpm}} rpm constantes",
+        "pull_tile": "Tirón de la toalla",
+        "kg_tile": "Lo que pesan",
+        "force_tile": "Fuerza sobre el armazón",
+        "hold_tile": "Los pies aguantan",
+        "slips_tile": "Resbala primero a",
+        "never": "no resbala hasta 1600 rpm",
+        "swing_tile": "Oscilación del tambor",
+        "own_tile": "Ritmo propio del tambor",
+        "no_springs": "sin muelles no hay",
+        "dry_tile": "Empuje sobre el agua, veces su peso",
+        "moisture_tile": "Agua que queda en la ropa",
+        "not_listed": "La fuente da valores de 1000 a 1600 rpm",
+        "status": {
+          "still": "La máquina está parada. Póngala en marcha.",
+          "even": "Nada está a un solo lado: el tambor gira tranquilo.",
+          "faster": "El tambor acelera. La máquina no se mueve.",
+          "slower": "El tambor frena. La máquina no se mueve.",
+          "own": "El tambor gira cerca de su ritmo propio y oscila más que en un centrifugado rápido. La máquina no se mueve.",
+          "walks": "Los pies resbalan: por momentos la toalla empuja más de lo que aguantan.",
+          "jumps": "La toalla tira más de lo que pesa la máquina. Una de verdad saltaría; en el modelo solo se desliza.",
+          "stands": "La máquina no se mueve: al armazón llegan {{force}} N y los pies aguantan {{hold}} N.",
+          "wall": "La máquina ha caminado {{wall}} cm y ha llegado a la pared."
+        }
+      },
+      "model": {
+        "intro": "En el modelo, la máquina tiene dos partes: el armazón, de 26,8 kg, y el tambor con su cuba, la ropa y los contrapesos, 40 kg en total. Una toalla de 0,5 kg está pegada a la pared, a 25 cm del eje; el resto de la ropa está bien repartido.",
+        "pull": "Para que la toalla siga en su círculo, el tambor tiene que tirar de ella hacia dentro sin parar. La toalla tira del tambor hacia fuera con la misma fuerza. El doble de rápido significa cuatro veces más fuerte.",
+        "pull_numbers": "A 1400 rpm son 2687 N, tanto como el peso de 274 kg. La máquina entera pesa 66,8 kg.",
+        "slip": "La fuerza sobre el armazón también gira. Empuja la máquina de lado y, cuando apunta hacia arriba, además la levanta, de modo que los pies agarran menos. En el peor momento de una vuelta, los pies aguantan mientras se cumpla esta desigualdad.",
+        "slip_numbers": "Con un rozamiento de 0,3, los pies aguantan 188 N. Si el tambor está atornillado, el límite se supera a partir de 371 rpm. Las primeras máquinas no tenían suspensión. Según Wikipedia, centrifugaban a 300 rpm y aun así temblaban a menudo. Nuestra toalla tira con 123 N a 300 rpm.",
+        "way": "Hacia dónde va la máquina depende del sentido de giro. Con el tambor atornillado, en el modelo va hacia donde rodaría una rueda que girase así, 2,8 cm por segundo a 600 rpm. Con muelles puede ser al revés: con 2 kg a un lado, a 140 rpm va hacia donde iría la rueda y a 160 hacia el otro lado.",
+        "springs": "Hoy el tambor cuelga de muelles, y unos amortiguadores frenan su movimiento. Así puede ceder y describe él mismo un pequeño círculo. Al armazón solo llega lo que transmiten muelles y amortiguadores.",
+        "swing": "Hasta aquí oscila el tambor. Lo decisivo es lo cerca que está la velocidad del ritmo propio del tambor. Si coinciden, r vale 1 y la oscilación es grande. Si gira mucho más rápido, solo queda la primera fracción, que ya no depende de la velocidad.",
+        "swing_numbers": "Con muelles de 10 kN/m y 40 kg, el ritmo propio es de 151 oscilaciones por minuto. A 151 rpm constantes, el tambor oscila 15,6 mm; a 1400 rpm, solo 3,2 mm. Por eso la máquina pasa rápido por ese punto; en el modelo llega así a 13 mm como mucho. Velocidades críticas como esta hay también aquí:",
+        "share": "Esta parte del tirón de la toalla llega al armazón. Si el tambor gira mucho más rápido que su ritmo propio, es solo una pequeña parte.",
+        "share_numbers": "Los amortiguadores ayudan y perjudican a la vez. Con una amortiguación de 0,1 llegan 159 N a 151 rpm y 67 N a 1400 rpm. Con 0,7 son solo 38 N a 151 rpm, pero 407 N a 1400 rpm, y la máquina resbala ya desde 641 rpm. De otra manera calma un peso que oscila a la vez:",
+        "centre": "El tambor y la toalla tienen un centro de masas común. Solo la fuerza de muelles y amortiguadores lo lleva en círculo. Si llega poca fuerza al armazón, su círculo también es pequeño.",
+        "concrete": "Según Wikipedia, muchas lavadoras de carga frontal llevan un bloque de hormigón de 25 kg. Hace que el tambor sea más difícil de mover. Sin él habría aquí 15 kg en vez de 40, y a 1400 rpm el tambor oscilaría 8,6 mm en vez de 3,2 mm.",
+        "dry": "Para esto se centrifuga: el agua empuja hacia fuera, por los agujeros del tambor, tantas veces más fuerte que con su propio peso.",
+        "dry_numbers": "A 1400 rpm son 548 veces. Según Wikipedia, a 1000 rpm queda un 60 % de agua en la ropa, a 1400 cerca del 50 % y a 1600 todavía un 45 %, respecto al peso de la ropa seca. Entre esos valores, esta página traza líneas rectas.",
+        "sorting": "La máquina también se defiende sola. A partir de 60 rpm, la ropa se queda pegada a la pared durante toda la vuelta. Según Wikipedia, algunas máquinas giran antes de centrifugar primero a 100 y luego a 75 rpm, y leen en el motor lo desigual que está la ropa. Después la sueltan y lo intentan otra vez. Si el desequilibrio es demasiado grande, centrifugan más despacio o lo dejan."
+      },
+      "computed": {
+        "system": "La máquina se calcula paso a paso, 2000 pasos por cada segundo. x e y dicen dónde está el tambor dentro del armazón; V, a qué velocidad se desliza el armazón.",
+        "equations": "Las dos primeras líneas: la toalla mueve el tambor, los muelles lo devuelven y los amortiguadores lo frenan. La tercera: esos mismos muelles y amortiguadores empujan el armazón y los pies se oponen. La cuarta: los pies no dan más rozamiento que este. Mientras la velocidad sube, se añade un pequeño término a las dos primeras líneas.",
+        "solved": "La oscilación del tambor se calcula con el método de Runge-Kutta. El rozamiento se resta en cada paso; puede parar el armazón, pero no empujarlo en sentido contrario. El motor añade 100 rpm cada segundo. Las curvas y las cifras junto al dibujo valen para un giro constante y una máquina quieta; salen directamente de las fórmulas.",
+        "left_out": "La amortiguación de 0,1, el rozamiento de 0,3 y el ritmo del motor son supuestos. Aquí el armazón solo puede deslizarse de lado. Una máquina real también gira sobre sus pies, y para eso basta una velocidad menor; puede, pues, echar a andar antes. Si la toalla tira más de lo que pesa la máquina, una real saltaría, aquí con el tambor atornillado desde 692 rpm. El modelo la deja en el suelo. El tambor nunca golpea el armazón, la toalla no pierde peso y los amortiguadores reales más bien rozan."
+      },
+      "sweet": {
+        "trick": "El tambor y la toalla juntos no tienen su centro de masas en el eje, sino un poco al lado, hacia la toalla. Si el eje está fijo, el armazón tiene que arrastrar ese centro en círculo sin parar. Si el tambor cuelga con suavidad, el eje puede ceder. Cuando gira rápido, el centro de masas casi se queda quieto y el tambor da vueltas a su alrededor.",
+        "numbers": "A 1400 rpm, con el tambor atornillado, el centro de masas recorre un círculo de 3,1 mm de radio; con muelles, de solo 0,08 mm. Al armazón llegan 67 N en vez de 2687 N, y los pies aguantan 188 N. Pero en el camino hay un punto en el que los muelles perjudican: a 151 rpm son 159 N en vez de 31 N. Con más ropa a un lado no basta: con 2 kg, la máquina del modelo resbala también con muelles al acelerar y acaba a algo más de 4 cm de su sitio.",
+        "resonance": "Lo que ocurre cuando el ritmo coincide exactamente lo muestra también:"
+      },
+      "symbols": {
+        "F": "tirón de la toalla sobre el tambor",
+        "mu": "masa de la toalla",
+        "R": "radio del tambor",
+        "omega": "velocidad de giro: 1400 rpm son 147 rad/s",
+        "FT": "fuerza que llega al armazón",
+        "friction": "rozamiento de los pies con el suelo",
+        "W": "peso de la máquina entera",
+        "M": "masa del armazón",
+        "m": "masa del tambor con cuba, ropa y contrapesos",
+        "g": "aceleración de caída libre",
+        "X": "oscilación del tambor",
+        "r": "velocidad de giro dividida por el ritmo propio",
+        "omega_n": "ritmo propio del tambor en los muelles",
+        "k": "rigidez de todos los muelles juntos",
+        "zeta": "amortiguación; desde 1 el tambor ya no oscila",
+        "s": "radio del círculo que recorre el centro de masas común",
+        "z": "empuje sobre el agua, en múltiplos de su peso",
+        "xy": "posición del tambor en el armazón, hacia la derecha y hacia arriba",
+        "V": "velocidad del armazón sobre el suelo",
+        "theta": "ángulo en el que está la toalla en ese momento",
+        "c": "fuerza de los amortiguadores",
+        "Rf": "rozamiento con el que resisten los pies"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spindryer": {
+          "pull": {
+            "title": "El tirón de la toalla a 1400 rpm",
+            "setting": "0,5 kg de toalla, tambor atornillado, rozamiento 0,3, 1400 rpm.",
+            "reads": "Wikipedia: la fuerza es el desequilibrio por el cuadrado de la velocidad de giro; el desequilibrio, la masa por la distancia al eje.",
+            "why": "Comprueba la fuerza de la que se trata: 2687 N. Con el tambor atornillado llega entera al armazón."
+          },
+          "dry": {
+            "title": "715 veces más pesada",
+            "setting": "0,5 kg de toalla, con muelles de 10 kN/m, amortiguación 0,1, rozamiento 0,3, 1600 rpm.",
+            "reads": "Wikipedia (de): en un tambor de 50 cm, a 1600 rpm el agua sale de la ropa con 715 veces su peso.",
+            "why": "Comprueba el empuje sobre el agua: 715,7. La fuente redondea a 715; se admite un 0,2 %."
+          },
+          "own": {
+            "title": "El ritmo propio: 151 por minuto",
+            "setting": "0,5 kg de toalla, con muelles de 10 kN/m, amortiguación 0,1, rozamiento 0,3, 151 rpm.",
+            "reads": "Nguyen, Nguyen y Choi (2014) calculan con 10 kN/m y 40 kg. Escriben que las lavadoras tienen su primera resonancia hacia 100 a 200 rpm.",
+            "why": "Comprueba dónde crece la oscilación del tambor: a 151 rpm, en medio del intervalo citado."
+          },
+          "swing": {
+            "title": "Cuánto oscila el tambor a 300 rpm",
+            "setting": "0,5 kg de toalla, con muelles de 10 kN/m, amortiguación 0,1, rozamiento 0,3, 300 rpm.",
+            "reads": "El mismo artículo, ecuación 13: la oscilación a partir de masa, distancia, ritmo propio y amortiguación.",
+            "why": "Comprueba la marcha calculada paso a paso: tras 20 segundos a 300 rpm constantes, el tambor oscila 4,15 mm, como dice la fórmula."
+          },
+          "share": {
+            "title": "Los amortiguadores fuertes transmiten mucha fuerza",
+            "setting": "0,5 kg de toalla, con muelles de 10 kN/m, amortiguación 0,7, 1000 rpm. Rozamiento 0,8, para que la máquina no se mueva.",
+            "reads": "El mismo artículo, ecuación 10: la parte de la fuerza que llega al armazón; con ella, el tirón de la toalla según Wikipedia.",
+            "why": "Comprueba la otra cara de la amortiguación a gran velocidad: llegan 291 N."
+          },
+          "slip": {
+            "title": "Desde 371 rpm resbala",
+            "setting": "0,5 kg de toalla, tambor atornillado, rozamiento 0,3, 400 rpm.",
+            "reads": "COMSOL: una lavadora empieza a caminar cuando se agota el rozamiento máximo que da el suelo.",
+            "why": "Comprueba la marcha calculada paso a paso: dividiendo por la mitad se busca la velocidad mínima a la que se mueve el armazón, 370,6. La marcha acierta el peor ángulo solo con la precisión de un paso; se admite un 0,1 %.",
+            "step": "La fuerza F apunta con el ángulo θ sobre la horizontal. Los pies aguantan mientras F cos θ ≤ μ(W + F sin θ), es decir, F(cos θ − μ sin θ) ≤ μW. El paréntesis vale como mucho √(1 + μ²). Resulta F = μW/√(1 + μ²) = 188 N, y de F = m_u R ω² sale la velocidad."
+          }
+        }
+      },
+      "symbols": {
+        "spindryer_F": "tirón de la toalla sobre el tambor",
+        "spindryer_mu": "masa de la toalla",
+        "spindryer_R": "radio del tambor",
+        "spindryer_omega": "velocidad de giro: 1400 rpm son 147 rad/s",
+        "spindryer_FT": "fuerza que llega al armazón",
+        "spindryer_friction": "rozamiento de los pies con el suelo",
+        "spindryer_W": "peso de la máquina entera",
+        "spindryer_m": "masa del tambor con cuba, ropa y contrapesos",
+        "spindryer_g": "aceleración de caída libre",
+        "spindryer_X": "oscilación del tambor",
+        "spindryer_r": "velocidad de giro dividida por el ritmo propio",
+        "spindryer_k": "rigidez de todos los muelles juntos",
+        "spindryer_zeta": "amortiguación; desde 1 el tambor ya no oscila",
+        "spindryer_z": "empuje sobre el agua, en múltiplos de su peso",
+        "spindryer_n": "velocidad del tambor"
+      }
+    }
+  }
+}

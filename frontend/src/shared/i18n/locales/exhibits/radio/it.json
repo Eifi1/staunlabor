@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "radio": {
+      "at": {
+        "waves": "L’aria è piena di onde radio. Ogni stazione manda la sua, e tutte arrivano insieme all’antenna. Nel filo le cariche oscillano con tutte, alla rinfusa.",
+        "circuit": "La radio più semplice si chiama radio a galena. Ha una bobina, un condensatore regolato da una manopola, un diodo e un auricolare. Non le serve una pila: è l’onda stessa a portare l’energia per il suono.",
+        "page": "Qui cinque stazioni inventate arrivano con la stessa forza. Giri la manopola e ascolti quale rimane. Due sono vicinissime: riesce a separarle?"
+      },
+      "view_scene": "In alto la radio: antenna, bobina, condensatore con una piastra mobile, diodo e auricolare fra due fili. In basso la scala con cinque stazioni, una lancetta e la curva che mostra quanto oscilla il circuito.",
+      "view_near": "La scala intorno alla lancetta: la curva del circuito con la sua larghezza di banda e le stazioni vicine.",
+      "view_envelope": "L’oscillazione della stazione più forte come una fascia nel tempo. La metà superiore è scura, quella inferiore pallida, e il bordo superiore è il suono.",
+      "view_trick": "Tre curve di un circuito a 972 kHz, per i fattori di qualità 30, 100 e 300. Più alta è la qualità, più stretta è la curva. Accanto, la stazione a 981 kHz.",
+      "scene": {
+        "aerial": "Antenna",
+        "coil": "Bobina",
+        "capacitor": "Condensatore",
+        "diode": "Diodo",
+        "earphone": "Auricolare"
+      },
+      "play": {
+        "title": "Giri la manopola",
+        "hint": "Lasci girare la manopola da sola o la giri Lei. Poi aumenti la qualità e faccia attenzione agli acuti.",
+        "next": "Stazione successiva",
+        "caption": "In alto la radio, in basso la scala. Tratti pallidi: la forza con cui arrivano le stazioni. Tratti decisi: quanto il circuito oscilla con loro.",
+        "sound_hint": "Ogni stazione suona una sua nota e una più chiara tre ottave sopra. Più il circuito oscilla, più è forte.",
+        "dial": "Frequenza del circuito",
+        "dial_hint": "La manopola regola il condensatore e con esso il ritmo proprio del circuito. I segni sono le cinque stazioni.",
+        "quality": "Fattore di qualità Q",
+        "quality_hint": "Una qualità alta significa che il circuito perde poca energia e continua a oscillare a lungo. L’intervallo è ipotizzato.",
+        "first_tile": "Stazione più forte",
+        "beside_tile": "Seconda",
+        "beside_note": "della più forte",
+        "treble_tile": "Acuti a 4,5 kHz",
+        "treble_note": "della stazione più forte",
+        "width_tile": "Larghezza di banda",
+        "capacitor_tile": "Condensatore",
+        "losses_tile": "Resistenza di perdita",
+        "ring_tile": "Smorzamento",
+        "swings_tile": "Oscillazioni nel frattempo",
+        "status": {
+          "none": "A {{dial}} kHz non spicca nessuna stazione. Il circuito oscilla di più con {{first}} kHz: {{share}} % dell’ampiezza piena.",
+          "one": "Una stazione spicca: {{first}} kHz con il {{share}} % dell’ampiezza piena. La seguente, {{second}} kHz, arriva al {{other}} %.",
+          "two": "Due stazioni insieme: {{first}} kHz con il {{share}} % e {{second}} kHz con il {{other}} % dell’ampiezza piena."
+        }
+      },
+      "near": {
+        "caption": "La scala da vicino: quanto oscilla il circuito a ogni frequenza. In chiaro lo spazio che occupa il suono di una stazione. La linea tratteggiata è la larghezza di banda."
+      },
+      "envelope": {
+        "caption": "La stazione più forte al diodo, per cinque millesimi di secondo. L’oscillazione è così rapida da sembrare una superficie. Il diodo lascia passare la metà scura; il suo bordo è il suono. Tratteggiato: il bordo come lo manda la stazione."
+      },
+      "trick": {
+        "caption": "Un circuito a 972 kHz con tre fattori di qualità. In chiaro lo spazio che occupa il suono di ogni stazione: 4,5 kHz per parte."
+      },
+      "model": {
+        "intro": "Bobina e condensatore si passano una carica avanti e indietro. Le loro grandezze ne fissano la rapidità. Il circuito ha quindi un ritmo proprio, come un’altalena.",
+        "beat": "La frequenza propria del circuito. Con una capacità quadrupla è la metà più lento.",
+        "beat_numbers": "La bobina qui ha 200 µH, un valore ipotizzato. In Europa, Africa e Asia le onde medie vanno da 531 a 1602 kHz: 120 canali, a 9 kHz l’uno dall’altro. Per questo il condensatore deve andare da 449 a 49 pF.",
+        "swing": "Quanto oscilla il circuito sotto un’onda di frequenza f, rispetto a una altrettanto forte al suo ritmo proprio. Derivato da bobina, condensatore e perdite in parallelo.",
+        "swing_numbers": "A 972 kHz e con Q = 100, della stazione a 765 kHz resta il 2 %, ma della vicina a 981 kHz il 48 %.",
+        "width": "In questo intervallo il circuito oscilla almeno al 71 % dell’ampiezza piena, cioè a metà potenza. Tutto ciò che costa energia sta nella resistenza R. È in parallelo: più è grande, minori sono le perdite. A 972 kHz e con Q = 100 sono 122 kΩ e una larghezza di banda di 9,7 kHz.",
+        "sound_intro": "Il suono sta nella forza dell’onda: la stazione la rende più forte e più debole al ritmo del suono. Si chiama modulazione di ampiezza, in breve AM.",
+        "sidebands": "Svolgendo il calcolo sono tre onde: la portante sulla frequenza della stazione e un’onda laterale sopra e una sotto. Più il suono è acuto, più sono lontane.",
+        "diode": "Senza il diodo l’auricolare resterebbe muto: le due metà dell’oscillazione rapida in media si annullano. Il diodo ne lascia passare una sola. L’auricolare segue allora il suo bordo, il cosiddetto inviluppo.",
+        "kept": "Ecco quanto resta di un suono di frequenza F. Quando il circuito è sintonizzato sulla stazione, indebolisce le onde laterali più della portante. Per questo mancano per primi gli acuti. Derivato; è esatto per una modulazione debole.",
+        "history": "Presto si vide che un solo circuito non separa abbastanza le stazioni vicine. Perciò i ricercatori ne usarono due accoppiati, nel trasmettitore come nel ricevitore. Più tardi quasi tutte le radio portavano prima la stazione scelta a una frequenza fissa e solo lì la separavano bene dalle vicine.",
+        "links": "Exhibit affini:"
+      },
+      "computed": {
+        "system": "La corrente dell’antenna spinge il circuito. La tensione sul condensatore segue l’equazione di un’oscillazione smorzata e forzata.",
+        "equation": "A sinistra il circuito da solo, a destra la spinta. Senza spinta l’oscillazione scende a 1/e, cioè al 37 %, nel tempo τ.",
+        "solved": "La pagina calcola senza passi temporali. Per ogni onda prende la soluzione a regime. L’inviluppo è la somma della portante e di quattro onde laterali, due per ciascuno dei due toni di una stazione.",
+        "left_out": "Sono tralasciati l’antenna con la sua capacità, la soglia del diodo e la corrente che assorbe. In un circuito reale la qualità cambia lungo la scala. E qui ogni stazione è calcolata da sola. In un diodo reale due vicine si mescolano: si aggiunge un fischio a 9 kHz, la distanza fra le loro portanti."
+      },
+      "sweet": {
+        "step": "Una radio semplice come questa non cerca. Tutte le onde spingono il circuito insieme, come tante mani un’altalena. Solo le spinte al suo ritmo proprio arrivano ogni volta al momento giusto e si sommano. Le altre arrivano ora troppo presto, ora troppo tardi, e si annullano. La manopola regola il ritmo.",
+        "sharp": "Una qualità più alta tiene meglio lontana la vicina. A 972 kHz, della stazione a 981 kHz resta l’88 % con Q = 30, il 48 % con 100 e il 18 % con 300. Ma anche la stazione stessa perde: dei suoi suoni più acuti, a 4,5 kHz, restano il 96, il 73 e il 34 %. Suona cupa.",
+        "slow": "Le due cose hanno la stessa causa: un circuito di qualità alta continua a oscillare a lungo e quindi segue solo lentamente. Con Q = 300 scende al 37 % in 98 milionesimi di secondo. Un suono di 4,5 kHz vuole passare dal momento forte a quello debole in 111. E poiché la vicina è solo due volte più lontana degli acuti propri, in questo modello di essi non resta mai più del doppio che di lei."
+      },
+      "symbols": {
+        "f0": "frequenza propria del circuito",
+        "L": "induttanza della bobina",
+        "C": "capacità del condensatore",
+        "H": "oscillazione del circuito, rispetto a quella piena",
+        "Q": "fattore di qualità: quanto poca energia perde il circuito",
+        "f": "frequenza dell’onda",
+        "df": "larghezza di banda",
+        "R": "resistenza che rappresenta tutte le perdite",
+        "m": "profondità di modulazione",
+        "F": "frequenza del suono",
+        "t": "tempo",
+        "aF": "quanto resta di un suono, 1 significa tutto",
+        "Hf": "oscillazione sotto la portante e le onde laterali, come numero complesso",
+        "star": "complesso coniugato",
+        "u": "tensione sul condensatore",
+        "i": "corrente dall’antenna",
+        "w0": "pulsazione propria del circuito",
+        "tau": "tempo in cui l’oscillazione scende a 1/e"
+      }
+    },
+    "checks": {
+      "cases": {
+        "radio": {
+          "capacitor": {
+            "title": "Stazione più bassa: 449 pF",
+            "setting": "Il circuito a 531 kHz, qualità 100.",
+            "reads": "Per la radio a galena Wikipedia dà la frequenza da bobina e condensatore. In Europa le onde medie iniziano a 531 kHz.",
+            "why": "Verifica come la manopola regola il ritmo. La bobina ha 200 µH."
+          },
+          "bandwidth": {
+            "title": "Qualità 108: esattamente un canale",
+            "setting": "Il circuito a 972 kHz, qualità 108.",
+            "reads": "Wikipedia: la larghezza di banda è la frequenza divisa per la qualità. 972 diviso 108 fa 9 kHz.",
+            "why": "Verifica la larghezza della curva. La pagina trova i due bordi dove resta metà della potenza e ne prende la distanza."
+          },
+          "losses": {
+            "title": "Qualità 100: 122 kΩ in parallelo",
+            "setting": "Il circuito a 972 kHz, qualità 100.",
+            "reads": "Wikipedia: con le tre parti in parallelo, la qualità è la resistenza divisa per ω₀L.",
+            "why": "Verifica la resistenza che contiene tutte le perdite."
+          },
+          "dying": {
+            "title": "Smorzamento: 33 milionesimi di secondo",
+            "setting": "Il circuito a 972 kHz, qualità 100.",
+            "reads": "Wikipedia: la larghezza di banda, come pulsazione, è il doppio dello smorzamento α con cui l’oscillazione decade.",
+            "why": "Verifica che stretto e lento sono la stessa cosa: da una banda di 9,72 kHz seguono 32,7 µs."
+          },
+          "neighbour": {
+            "title": "La vicina a 9 kHz: 48 %",
+            "setting": "Il circuito a 972 kHz, qualità 100.",
+            "reads": "Wikipedia: le ammettenze di bobina, condensatore e resistenza si sommano, le prime due con segno opposto.",
+            "why": "Verifica quanto bene il circuito tiene fuori la vicina a 981 kHz.",
+            "step": "A 981 kHz la bobina ha 811,2 µS, il condensatore 826,3 µS. Restano 15,1 µS. La resistenza ha 8,19 µS. 8,19 diviso √(8,19² + 15,1²) fa il 47,7 %."
+          },
+          "treble": {
+            "title": "Circuito selettivo: 34 % degli acuti",
+            "setting": "Il circuito a 972 kHz, qualità 300.",
+            "reads": "Wikipedia: un suono sta in due onde laterali accanto alla portante. In un canale di 9 kHz c’è posto per suoni fino a 4,5 kHz.",
+            "why": "Verifica che cosa un circuito selettivo toglie alla propria stazione.",
+            "step": "Le onde laterali stanno a 967,5 e 976,5 kHz. Dalle tre ammettenze segue che con ciascuna il circuito oscilla ancora al 34 %. Una anticipa quanto l’altra ritarda, quindi del suono resta la loro media: 33,9 %."
+          }
+        }
+      },
+      "symbols": {
+        "radio_f0": "frequenza propria del circuito",
+        "radio_L": "induttanza della bobina",
+        "radio_C": "capacità del condensatore",
+        "radio_Q": "fattore di qualità del circuito",
+        "radio_df": "larghezza di banda",
+        "radio_R": "resistenza delle perdite",
+        "radio_tau": "tempo di discesa a 1/e",
+        "radio_H": "oscillazione, rispetto a quella piena",
+        "radio_w": "pulsazione dell’onda",
+        "radio_a": "quanto resta del suono",
+        "radio_Hpm": "oscillazione sotto l’onda laterale superiore e inferiore",
+        "radio_star": "complesso coniugato"
+      }
+    }
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "cannon": {
+      "view": "La pila da vicino, alla scala delle palle: il filo, il pavimento e le palle dove si trovano nella caduta, schiacciate l'una nell'altra finché si toccano",
+      "climb_view": "Tutta la risalita: ogni palla come un punto, e un segno dove la palla in cima ha invertito il moto",
+      "at": {
+        "balls": "Tre palle gommose, di circa 10, 7 e 5 cm di diametro, sono infilate su un filo d'acciaio che si alza verticale dal pavimento, la più grande in basso.",
+        "drop": "Le sollevi insieme, impilate, e le lasci andare. La palla grande colpisce il pavimento e quella piccola in cima schizza su lungo il filo, molto più in alto del punto da cui l'ha lasciata cadere."
+      },
+      "play": {
+        "title": "Al filo",
+        "hint": "Trascini la pila verso l'alto nel disegno e la lasci andare, oppure imposti l'altezza e prema “Lascia cadere”: la risalita della palla piccola è segnata a destra, e sotto compaiono le forze dell'impatto.",
+        "hint_auto": "Una palla, poi due, poi tre e così via fino all'intera pila, ogni volta dalla stessa altezza: osservi come cresce la risalita della palla in cima.",
+        "height": "Altezza della palla in basso",
+        "drop": "Lascia cadere",
+        "drag": "Oppure trascini la pila verso l'alto nel disegno e la lasci andare.",
+        "slow": "Rallentatore all'impatto",
+        "slow_hint": "Le palle si toccano per circa dieci millesimi di secondo; rallentate cento volte, si vede come si schiacciano l'una nell'altra.",
+        "auto": "Automatico: una palla, poi di più",
+        "auto_hint": "Lascia cadere la palla in basso da sola, poi le due in basso, e così via fino all'intera pila, ancora e ancora.",
+        "launch": "La palla in cima parte a",
+        "apex": "Punto più alto della palla in cima",
+        "times": "Risalita rispetto alla caduta",
+        "of_one": "Ultima caduta: una palla da {{height}} m.",
+        "of_other": "Ultima caduta: {{count}} palle da {{height}} m."
+      },
+      "forces": {
+        "title": "Le forze all'impatto",
+        "contact": "Contatto",
+        "peak": "Forza massima",
+        "squash": "Schiacciamento",
+        "duration": "Durata",
+        "impulse": "Impulso",
+        "force": "Forza",
+        "time": "Tempo dal primo contatto",
+        "floor_contact": "Pavimento – {{ball}}",
+        "ball_contact": "{{lower}} – {{upper}}"
+      },
+      "change": {
+        "title": "Modifichi la pila",
+        "hint": "Le palle dell'exhibit hanno circa 10, 7 e 5 cm di diametro e sono di un elastomero; qui se ne impilano fino a cinque, una quarta e una quinta da 3,5 e 2,5 cm all'inizio. Quanto siano elastiche e quanto rigide è una stima, e può cambiarlo Lei.",
+        "count": "Quante palle",
+        "balls_one": "{{count}} palla",
+        "balls_other": "{{count}} palle",
+        "flip": "Capovolgi la pila",
+        "ball_bottom": "Palla in basso",
+        "ball_middle": "Palla centrale",
+        "ball_top": "Palla in cima",
+        "ball_n": "Palla {{n}} dal basso",
+        "gap": "Distanza tra le palle",
+        "gap_hint": "Se le palle si toccano, i loro contatti si sovrappongono e il cannone è debole; a qualche millimetro di distanza, gli urti si susseguono uno dopo l'altro.",
+        "youngs": "Rigidezza dell'elastomero (modulo di Young)",
+        "youngs_hint": "Una stima: la gomma morbida ha da 1 a 10 MPa. Determina quanto forte e quanto brevemente premono le palle, e cambia la risalita solo di poco.",
+        "floor_e": "Rimbalzo sul pavimento",
+        "e_hint": "La quota della velocità di avvicinamento che un contatto restituisce: 1 non perde nulla, una palla di elastomero circa 0,85. La formula dello smorzamento lo rispetta al 2 % da 0,85 in su; più in basso restituisce meno: un quinto in meno a 0,3.",
+        "ball_e": "Rimbalzo tra due palle"
+      },
+      "model": {
+        "intro": "Ogni palla si muove secondo la seconda legge di Newton, tutte insieme: la gravità e l'aria la tirano, il contatto sotto la spinge verso l'alto e il contatto sopra verso il basso. Le palle si toccano solo dove si schiacciano l'una nell'altra.",
+        "motion": "Massa per accelerazione della palla i è il suo peso, la resistenza dell'aria e le due forze di contatto — un'equazione per palla, risolte insieme.",
+        "hertz": "Due palle schiacciate l'una nell'altra di una compenetrazione δ si respingono con la forza di Hertz, che cresce con δ elevato alla potenza uno e mezzo. Lo smorzamento tra parentesi sottrae energia mentre si avvicinano e si separano, così che un contatto restituisce la frazione e della sua velocità di avvicinamento.",
+        "stiffness": "La rigidezza di un contatto deriva dal modulo di Young e dal coefficiente di Poisson dell'elastomero e dai due raggi; il pavimento è considerato rigido.",
+        "textbook": "La scorciatoia dei libri di testo: ogni urto istantaneo e concluso prima del successivo, nessuna perdita, e ogni palla molto più leggera di quella sottostante. Allora ogni palla parte con questa velocità, il che dà 3v per due palle, 7v per tre e 31v per cinque — e una palla che parte a 7v sale 49 volte l'altezza da cui è caduta, una che parte a 31v 961 volte.",
+        "real": "Le palle vere restano al di sotto: le loro masse non sono molto diverse, ogni contatto perde un po' di energia, e le palle schiacciate restano a contatto per millisecondi, così le palle che si toccano premono l'una sull'altra tutte nello stesso momento anziché una dopo l'altra."
+      },
+      "computed": {
+        "system": "Le equazioni di tutte le palle come un unico sistema, l'altezza e la velocità di ogni palla, calcolate con Runge–Kutta: ogni mezzo millisecondo finché le palle volano libere, ogni 10 microsecondi finché un contatto è chiuso o sta per chiudersi."
+      },
+      "symbols": {
+        "y": "l'altezza della palla i",
+        "m": "la sua massa",
+        "g": "l'accelerazione di gravità",
+        "rho": "la densità dell'aria",
+        "cd": "il coefficiente di resistenza aerodinamica di una sfera",
+        "a": "la sua sezione trasversale",
+        "f": "la forza nel contatto sotto la palla i",
+        "delta": "quanto le due si schiacciano l'una nell'altra",
+        "ddelta": "quanto rapidamente lo fanno, ora e al primo contatto",
+        "e": "quanta parte della velocità di avvicinamento restituisce un contatto",
+        "k": "la rigidezza del contatto",
+        "young": "il modulo di Young dell'elastomero",
+        "nu": "il suo coefficiente di Poisson, 0,5 per la gomma",
+        "r": "i raggi delle due palle",
+        "v": "la velocità della pila al pavimento",
+        "uk": "la velocità di partenza della palla k",
+        "n": "il numero di palle",
+        "hh": "la risalita della palla in cima, e l'altezza da cui è caduta la pila",
+        "u": "la velocità della palla i",
+        "kdrag": "l'intensità della resistenza aerodinamica per una palla di quelle dimensioni e di quel peso",
+        "dt": "il passo"
+      },
+      "sweet": {
+        "climb_one": "Lasciata cadere da sola da {{height}} m, una palla risale {{times}} volte quell'altezza.",
+        "climb_other": "Se {{count}} palle impilate vengono lasciate cadere da {{height}} m, quella in cima sale {{times}} volte quell'altezza, fino a {{apex}} m.",
+        "level_one": "{{count}} palla",
+        "level_other": "{{count}} palle",
+        "speeds": "La pila arriva al pavimento a {{impact}} m/s e la palla in cima parte a {{launch}} m/s. Con urti istantanei uno dopo l'altro partirebbe a {{sequential}} m/s; se in più non ci fossero perdite, a {{ideal}} m/s; se ogni palla fosse molto più leggera di quella sottostante, a {{textbook}} m/s.",
+        "overlap": "La differenza tra i primi due valori è lo schiacciamento. Le palle che si toccano non si urtano una dopo l'altra: quella centrale preme già in quella in basso mentre questa si sta ancora schiacciando contro il pavimento, e quella in cima preme su entrambe. Spinta verso il basso dall'alto mentre cerca di rimbalzare, la palla in basso trasmette meno.",
+        "forces": "Il pavimento spinge indietro con fino a {{force}} kN — circa {{weight}} volte il peso della palla in basso — mentre la palla si schiaccia di {{squash}} mm, per circa {{duration}} millesimi di secondo.",
+        "gap": "Tenga le palle a qualche millimetro l'una dall'altra e i contatti si susseguono uno dopo l'altro: la risalita raggiunge quasi ciò che darebbero urti istantanei. Provi la distanza.",
+        "masses": "Il {{factor}}v dei libri di testo richiede che ogni palla sia molto più leggera di quella sottostante. Queste pesano {{masses}} g.",
+        "five": "Con cinque palle — le tre dell'exhibit e altre due da 3,5 e 2,5 cm sopra — il 31v dei libri di testo manderebbe quella in cima 961 volte più in alto di quanto è caduta la pila: da un metro, quasi un chilometro. Calcolata, sale a 9,5 m da un metro, dove tre arrivano a 4,0 m, e a 36,8 m da 3 m (tre: 13,5 m); senza perdite nei contatti (e = 1), a 19,7 m da un metro. Masse di circa un terzo di quella sottostante, contatti che si sovrappongono e perdono, e l'aria che frena la leggera palla in cima se ne prendono quasi tutto.",
+        "energy": "Eppure il {{share}} % dell'energia con cui l'intera pila ha colpito il pavimento se ne va nella palla più piccola.",
+        "flip": "Capovolga la pila e non è più un cannone: la palla grande in cima risale meno di quanto è caduta; le palle leggere sotto si limitano ad attutirla.",
+        "name": "Perché un cannone: i libri di fisica lo chiamano cannone di Galileo, perché la palla piccola viene sparata dritta verso l'alto fuori dalla pila, come dalla canna di un cannone. Nulla viene sparato di lato.",
+        "assumed": "Che cosa si assume: palle piene di 1100 kg/m³, la rigidezza dell'elastomero e quanto è elastico, contatti che seguono la legge di Hertz con uno smorzamento che restituisce una quota fissa della velocità di avvicinamento, e un pavimento rigido. La legge di Hertz vale per piccole deformazioni; la palla in basso si schiaccia di un quinto del suo raggio. L'attrito sul filo e la rotazione delle palle sono tralasciati."
+      }
+    },
+    "checks": {
+      "cases": {
+        "cannon": {
+          "impact": {
+            "title": "A che velocità la pila colpisce il pavimento",
+            "setting": "L'exhibit: tre palle di 10, 7 e 5 cm, lasciate cadere da 1 m; la velocità di quella in basso al pavimento.",
+            "reads": "L'aria frena con il quadrato della velocità. Per questo la palla in basso cade secondo le formule della caduta con resistenza dell'aria, non proprio veloce come nel vuoto.",
+            "why": "Verifica la caduta con cui tutto comincia: 4,4202 m/s. La pagina calcola la caduta passo per passo e cerca il pavimento dimezzando il passo più volte; le due coincidono a meno di 10⁻¹⁴."
+          },
+          "floor_peak": {
+            "title": "Una palla colpisce il pavimento: la forza massima",
+            "setting": "Solo la palla in basso, 10 cm, 3 MPa, da 1 m; il pavimento restituisce tutto (e = 1).",
+            "reads": "Lo schiacciamento è massimo quando l'energia di moto della palla e il lavoro del suo peso lungo il percorso di schiacciamento sono tutti immagazzinati in esso. Lì il pavimento spinge più forte: K·δ^(3/2).",
+            "why": "Verifica la rigidezza secondo Hertz per palla e pavimento: 1325 N con 10,7 mm di schiacciamento, come mostra la tabella delle forze.",
+            "step": "La prima fonte dà la forza di una sfera su un piano, con il pavimento rigido (E₂ infinito). La seconda dà l'energia nello schiacciamento, (2/5)·K·δ^(5/2), e il bilancio energetico, a cui qui si aggiunge il lavoro del peso m·g·δ."
+          },
+          "floor_time": {
+            "title": "Quanto resta la palla sul pavimento",
+            "setting": "Come sopra: solo la palla in basso, senza perdite, da 1 m.",
+            "reads": "L'urto dura finché la palla si è schiacciata e ha ripreso la sua forma. Poiché il contatto di Hertz diventa più rigido con la profondità, la durata dipende solo debolmente dalla velocità, come v^(−1/5).",
+            "why": "Verifica la durata nella tabella delle forze: 7,113 ms a mano, 7,12 ms sulla pagina, che conta a passi di 10 µs.",
+            "step": "La prima fonte dà la durata dell'urto di due sfere con la massa ridotta µ. Il pavimento è infinitamente pesante e infinitamente grande: µ = m, ed e·r^½ diventa il K della sfera sul piano, preso dalla seconda."
+          },
+          "floor_impulse": {
+            "title": "Il pavimento inverte la quantità di moto",
+            "setting": "Come sopra: solo la palla in basso, senza perdite, da 1 m.",
+            "reads": "La palla arriva con m·v e riparte con m·v. Il pavimento dà entrambe, 2·m·v, e in più ciò che il peso toglie durante l'urto: m·g·τ.",
+            "why": "Verifica come la pagina somma la forza lungo l'urto: 5,1319 N·s; il peso ne costituisce lo 0,8 %.",
+            "step": "La prima fonte stabilisce che l'impulso è la variazione della quantità di moto. Sulla palla agiscono il pavimento e il peso; senza perdite riparte veloce come è arrivata, quindi l'impulso del pavimento è 2mv più m·g per la durata presa dalla seconda."
+          },
+          "five_ideal": {
+            "title": "Cinque palle, un urto dopo l'altro, senza perdite",
+            "setting": "Cinque palle da 10, 7, 5, 3,5 e 2,5 cm lasciate cadere da 1 m; la velocità che la pagina dà per urti uno dopo l'altro senza perdite.",
+            "reads": "La palla in basso torna dal pavimento veloce come è arrivata. Ogni palla sopra incontra poi quella sottostante frontalmente, da sola ed elasticamente, e parte come dice la formula dell'urto elastico in una dimensione.",
+            "why": "Verifica il modello dei libri di testo che la pagina confronta con la partenza calcolata: 37,704 m/s, 8,5 volte la velocità al pavimento. Il fattore 31 dei libri di testo richiede ogni palla molto più leggera di quella sottostante; queste ne pesano ciascuna circa un terzo.",
+            "step": "La fonte dà le velocità dopo un urto elastico di due corpi. Il pavimento, infinitamente pesante, rimanda la palla in basso a v. Ogni palla sopra cade ancora a v quando quella sottostante, partita a u_{k−1}, la incontra; parte a u_k = (2m_{k−1}u_{k−1} + (m_{k−1} − m_k)v)/(m_{k−1} + m_k), quattro volte di seguito, dal basso in alto."
+          }
+        }
+      },
+      "symbols": {
+        "v_impact": "velocità della palla al pavimento",
+        "K_floor": "rigidezza di palla e pavimento secondo Hertz",
+        "F_floor": "forza massima del pavimento",
+        "youngs": "modulo di Young della gomma",
+        "nu_poisson": "coefficiente di Poisson, 0,5 per la gomma",
+        "J_impulse": "impulso che il pavimento trasmette",
+        "cannon_A_cross": "sezione trasversale della palla",
+        "cannon_c_drag": "coefficiente di resistenza aerodinamica di una sfera liscia, 0,47",
+        "cannon_h_drop": "altezza da cui cade la palla",
+        "cannon_rho_air": "densità dell'aria",
+        "cannon_v_inf": "velocità limite: dove l'aria frena tanto quanto il peso tira",
+        "cannon_u_k": "velocità con cui la palla k parte verso l'alto, urto dopo urto",
+        "cannon_m_k": "massa della palla k, contando dal basso"
+      }
+    }
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "oxygen": {
+      "at": {
+        "blood": "Presque tout l’oxygène voyage dans le sang sur un pigment, l’hémoglobine. Chacune de ses molécules a quatre places pour l’oxygène. Dans le poumon, elles se remplissent presque toutes ; au repos, il ne s’en vide qu’à peine une sur quatre.",
+        "play": "Ici, vingt de ces molécules circulent entre le poumon et le tissu. Réglez votre altitude, combien vous respirez et le peu d’oxygène qui reste dans le tissu. Ou changez de transporteur.",
+        "end": "Le sang ne sait pas où il se trouve. Pourquoi laisse-t-il malgré tout le plus là où il en manque le plus ?"
+      },
+      "view_blood": "Vingt molécules d’hémoglobine en route entre le poumon et le tissu",
+      "view_curve": "Combien de places sont occupées selon la pression d’oxygène",
+      "view_climb": "Pression d’oxygène dans le poumon et charge du sang selon l’altitude",
+      "view_trick": "Combien d’oxygène livre un litre selon la pression dans le tissu, pour trois transporteurs",
+      "blood": {
+        "lung": "Poumon : {{p}} mmHg",
+        "tissue": "Tissu : {{p}} mmHg",
+        "loaded": "chargé : {{share}} %",
+        "left": "reste : {{share}} %",
+        "given": "livre {{ml}} ml/l"
+      },
+      "curve": {
+        "axis_p": "pression d’oxygène (mmHg)",
+        "axis_s": "places occupées (%)",
+        "lung": "poumon",
+        "tissue": "tissu",
+        "caption": "La ligne épaisse est le transporteur choisi dans le poumon ; en tirets, le même dans un tissu acide ; la fine, un transporteur aux places indépendantes. Petits points : la courbe standard du sang humain. La bande teintée est ce qui est livré."
+      },
+      "climb": {
+        "axis_km": "altitude (km)",
+        "axis_share": "part (%)",
+        "caption": "En tirets : la pression d’oxygène dans le poumon, comparée à celle du niveau de la mer en respirant calmement. En trait plein : à quel point le sang se remplit. Les deux avec la respiration et le transporteur choisis."
+      },
+      "trick": {
+        "axis_p": "pression dans le tissu (mmHg)",
+        "axis_ml": "livré (ml par litre de sang)",
+        "blood": "le transporteur choisi",
+        "lone": "le même, places indépendantes",
+        "myoglobin": "myoglobine du muscle",
+        "caption": "Combien livre un litre de sang quand la pression dans le tissu baisse (vers la gauche). Les trois transporteurs se chargent dans le même poumon, le vôtre ; le point est votre tissu."
+      },
+      "play": {
+        "title": "Charger et livrer",
+        "hint": "« Effort » règle un muscle qui demande beaucoup d’oxygène, « Everest » le sommet avec une forte respiration, « Repos » remet tout au départ. Cherchez ensuite vous-même : où le sang livre-t-il le plus ?",
+        "at_rest": "Repos",
+        "at_work": "Effort",
+        "everest": "Everest",
+        "carrier": "Transporteur",
+        "carriers": {
+          "blood": "Sang",
+          "lone": "Places isolées",
+          "foetus": "Sang du fœtus",
+          "myoglobin": "Myoglobine"
+        },
+        "height": "Altitude",
+        "height_hint": "En haut, l’air est plus rare. Les repères : 3454 m, la gare du Jungfraujoch, et 8848 m, l’Everest.",
+        "breathing": "Respiration",
+        "breathing_hint": "Autant d’air arrive dans les alvéoles, comparé à une respiration calme. Plus d’air dilue le dioxyde de carbone et laisse plus de place à l’oxygène.",
+        "tissue": "Pression dans le tissu",
+        "tissue_hint": "La pression d’oxygène là où le sang livre. Plus le tissu consomme, plus elle est basse. Les repères : 40, la moyenne du corps au repos, et 20, un muscle en plein effort.",
+        "ph": "pH dans le tissu",
+        "ph_hint": "Un tissu qui travaille rejette du dioxyde de carbone et de l’acide, et le pH baisse. Un sang acide retient moins l’oxygène. Pour les places isolées, le modèle n’en tient pas compte.",
+        "p50": "À moitié plein à (p₅₀)",
+        "p50_hint": "À cette pression, la moitié des places est occupée. Plus elle est petite, plus le transporteur retient. Le repère : 26,6, le sang d’adultes.",
+        "hill": "Coopération (n)",
+        "hill_hint": "À quel point les places occupées aident les places vides : 1 veut dire pas du tout, 4 serait tout ou rien. Le repère : 2,7, le sang.",
+        "caption": "Vingt molécules de quatre places ; en blanc, avec oxygène. Chaque point dans le poumon et le tissu vaut 2 mmHg de pression d’oxygène. Le modèle calcule combien de places sont occupées ; le dessin choisit lesquelles se vident.",
+        "air_tile": "Pression de l’air",
+        "lung_tile": "Oxygène dans le poumon",
+        "loaded_tile": "Charge dans le poumon",
+        "left_tile": "Reste après le tissu",
+        "given_tile": "Livré par litre",
+        "lone_tile": "Pareil avec places isolées",
+        "rest_tile": "Autant qu’au repos à",
+        "status": {
+          "gives": "Dans le poumon {{lung}} mmHg : {{loaded}} % des places occupées. Dans le tissu {{tissue}} mmHg : encore {{left}} %. Chaque litre de sang livre {{ml}} ml d’oxygène, {{share}} % de sa charge.",
+          "gives_less": "Dans le poumon {{lung}} mmHg : {{loaded}} % des places occupées. Dans le tissu {{tissue}} mmHg : encore {{left}} %. Chaque litre de sang livre {{ml}} ml d’oxygène, {{share}} % de sa charge. C’est moins qu’au repos au niveau de la mer.",
+          "level": "Dans le tissu, la pression d’oxygène est aussi haute que dans le poumon, {{p}} mmHg : le sang ne livre rien. Baissez la pression dans le tissu.",
+          "breathless": "Avec cette respiration, il ne resterait pas d’oxygène dans le poumon. Si haut, respirer calmement ne suffit pas : augmentez la respiration."
+        }
+      },
+      "model": {
+        "intro": "L’oxygène va là où sa pression est plus basse : du poumon au sang, du sang au tissu. Cette pression se mesure en millimètres de mercure, mmHg ; l’air tout entier exerce 760 au niveau de la mer. Le modèle calcule seulement combien de places sont occupées à quelle pression.",
+        "hill": "L’équation de Hill de 1910. À la pression p₅₀, la moitié des places est occupée. À droite, la même chose comme rapport des places occupées aux places vides : il croît comme la puissance n de la pression. Avec n = 1, chaque place est indépendante ; dans l’hémoglobine, chaque place occupée facilite la suivante.",
+        "hill_numbers": "Pour le sang d’adultes, p₅₀ vaut environ 26,6 mmHg et n environ 2,7. Si la pression double, le rapport des places occupées aux places vides devient 6,5 fois plus grand ; avec des places isolées, 2 fois seulement. Voilà pourquoi la courbe est si raide au milieu. Dans le poumon, à 104 mmHg, 97,5 % des places sont occupées, à 40 mmHg encore 75,1 %.",
+        "acid": "Un sang acide retient moins : quand le pH baisse, p₅₀ augmente et toute la courbe glisse vers la droite. C’est l’effet Bohr, décrit par Christian Bohr en 1904. Dans le poumon, le modèle prend pH 7,4.",
+        "acid_numbers": "À pH 7,2, p₅₀ passe de 26,6 à 33,8 mmHg. À 20 mmHg dans le muscle, 19,5 % des places restent alors occupées au lieu de 31,6 %.",
+        "lung": "Combien d’oxygène il y a dans le poumon : 21 % de l’air, une fois que la vapeur d’eau a pris sa part, moins ce que le sang échange contre du dioxyde de carbone. Respirer a fois plus dilue ce dioxyde de carbone à 40/a. La pression de l’air selon l’altitude est la formule de John West pour les hautes montagnes.",
+        "lung_numbers": "Au niveau de la mer, c’est 104 mmHg. Au Jungfraujoch, à 3454 m, c’est 51 en respirant calmement, moitié moins ; le sang se charge pourtant encore à 85 %. Sur l’Everest, il ne resterait rien en respirant calmement. En respirant 5,3 fois plus, on arrive à 35 mmHg, comme on l’a mesuré au sommet en 1981, et à une charge de 67 %.",
+        "given": "Ce que livre un litre de sang : 150 g d’hémoglobine fixent 1,34 ml d’oxygène par gramme, en tout 201 ml. Il en reste dans le tissu la différence des deux charges.",
+        "given_numbers": "Au repos, cela fait 45,2 ml par litre, 23 % de la charge. Dans un muscle à 20 mmHg et pH 7,2, c’est 156,9 ml, 80 % : 3,5 fois plus avec le même sang.",
+        "best": "Quel transporteur livrerait le plus entre deux pressions ? À pH égal, celui dont le p₅₀ est à leur moyenne géométrique.",
+        "best_numbers": "Au repos, ce serait p₅₀ = 64,5 mmHg, et un litre livrerait 114,3 ml, 2,5 fois plus que notre sang. Mais sur l’Everest, avec un muscle à 20 mmHg, un tel transporteur ne se chargerait qu’à 16 % et livrerait 23 ml, notre sang 71. Là-haut, le mieux serait 26,3, presque exactement nos 26,6. Est-ce un hasard ? Le calcul ne le dit pas.",
+        "others": "Deux autres transporteurs : le sang du fœtus est déjà à moitié plein à 19 mmHg. À 30 mmHg, il est chargé à 77 %, celui de la mère à 58 %. Dans le placenta, la pression est plus basse du côté du fœtus, c’est pourquoi l’oxygène passe vers lui ; et comme son sang le retient plus fort, il se charge encore bien à si faible pression. La myoglobine des muscles n’a qu’une place et est à moitié pleine à 2,39 mmHg, mesuré chez le cheval. À 20 mmHg, elle retient encore 89 % : pas un transporteur, mais une réserve."
+      },
+      "computed": {
+        "system": "Aucune équation différentielle ici : tous les nombres découlent directement de formules, d’abord la pression de l’air, puis l’oxygène dans le poumon, puis les deux charges et leur différence. Pour comparer, une courbe que John Severinghaus a ajustée en 1979 à des mesures de sang humain :",
+        "standard": "La courbe standard. Severinghaus indique qu’elle retrouve les mesures partout à 0,55 point de pourcentage près.",
+        "standard_numbers": "La courbe de Hill, plus simple, s’en écarte d’au plus 3,1 points, à 9 mmHg ; à partir de 20 mmHg, de moins de 0,7. La page calcule pourtant avec Hill, car on peut y changer n et p₅₀.",
+        "inverse": "La même courbe à l’envers : à quelle pression la part S est-elle encore occupée ? La page trouve ainsi jusqu’où la pression dans le tissu doit baisser pour qu’un litre livre autant qu’au repos au niveau de la mer.",
+        "inverse_numbers": "Au niveau de la mer, c’est 40 mmHg, au Jungfraujoch en respirant calmement 32,4, sur l’Everest en respirant 5,3 fois plus 24,6.",
+        "source": "Les travaux de Hill de 1910 et de Severinghaus n’ont pas été lus ici en entier : du second, seulement le résumé, qui contient la formule ; du premier, seulement ce qu’en dit Wikipédia. La formule de pression de West vaut pour des montagnes plus proches de l’équateur ; pour les Alpes, elle donne environ 2 % de trop.",
+        "left_out": "Laissés de côté : le peu d’oxygène dissous librement dans le sang ; le fait que le sang n’atteint pas tout à fait la pression du poumon ; la chaleur, qui agit comme l’acide ; le débit du sang. Un corps est plus que cette courbe : il règle le souffle et le cœur, et en altitude il change aussi son sang avec le temps. La page n’est pas un avis médical, ni un conseil d’alpinisme."
+      },
+      "sweet": {
+        "trick": "Le sang n’a rien à savoir ; la pression le lui dit. En haut, la courbe est plate : qu’il y ait un peu plus ou un peu moins d’oxygène dans le poumon, le sang se remplit presque. Plus bas, elle est raide, juste là où se trouve la pression du tissu. Plus un muscle consomme, plus sa pression baisse, et plus le sang lâche.",
+        "numbers": "Si la pression dans le poumon baisse de 40 mmHg, de 104 à 64, le sang perd 6 points de pourcentage de sa charge. Si elle baisse deux fois moins dans le tissu, de 40 à 20, il livre 43 points de plus. Avec des places isolées, ce serait 17. Des places isolées de même p₅₀ livreraient au repos presque autant que le sang, 39 au lieu de 45 ml par litre, mais à 20 mmHg seulement 74 au lieu de 132."
+      },
+      "symbols": {
+        "S": "part des places occupées",
+        "p": "pression d’oxygène",
+        "p50": "pression d’oxygène où la moitié est occupée",
+        "n": "coefficient de Hill : à quel point les places s’entraident",
+        "p50s": "la même dans le tissu",
+        "pH": "acidité dans le tissu : plus il est petit, plus c’est acide",
+        "pL": "pression d’oxygène dans le poumon",
+        "p0": "pression de l’air",
+        "a": "respiration, comparée au repos",
+        "h": "altitude",
+        "dC": "oxygène que livre un litre de sang",
+        "pG": "pression d’oxygène dans le tissu",
+        "dCmax": "le plus qu’un litre pourrait livrer",
+        "S79": "part des places occupées selon Severinghaus, 1979",
+        "prest": "pression cherchée dans le tissu",
+        "Srest": "part qui peut rester occupée ensuite"
+      }
+    },
+    "checks": {
+      "cases": {
+        "oxygen": {
+          "venous": {
+            "title": "Au repos, 75 % restent occupées",
+            "setting": "Sang au niveau de la mer, respiration calme ; dans le tissu 40 mmHg et pH 7,4.",
+            "reads": "Severinghaus, 1979 : la courbe standard est S = 1/(23 400/(p³ + 150p) + 1), à 0,0055 près partout. Collins et d’autres, 2015 : dans le sang qui revient au cœur au repos, environ 75 % des places sont typiquement occupées.",
+            "why": "Vérifie ce qui reste après le tissu contre une courbe ajustée à des mesures. À la main : 70 000/93 400 = 74,95 % ; la page calcule avec Hill et trouve 75,05 %. On admet l’écart qu’indique Severinghaus lui-même."
+          },
+          "muscle": {
+            "title": "Dans un muscle qui travaille, il reste 32 %",
+            "setting": "Sang au niveau de la mer, respiration calme ; dans le tissu 20 mmHg et pH 7,4.",
+            "reads": "Severinghaus, 1979 : la courbe standard est S = 1/(23 400/(p³ + 150p) + 1), à 0,0055 près partout. Burchert et d’autres, 2025 : dans le sang des jambes de cyclistes, la pression tomba à environ 21 mmHg en plein effort.",
+            "why": "Vérifie la partie raide de la courbe, là où se trouve le muscle. À la main : 11 000/34 400 = 31,98 % ; la page trouve 31,65 %, 1,0 % de moins. On admet de nouveau ±0,0055, ici 1,7 %."
+          },
+          "given": {
+            "title": "Au repos, un litre livre environ 46 ml",
+            "setting": "Sang au niveau de la mer, respiration calme ; dans le tissu 40 mmHg et pH 7,4.",
+            "reads": "Severinghaus, 1979 : la courbe standard est S = 1/(23 400/(p³ + 150p) + 1), à 0,0055 près partout. Wikipédia : un gramme d’hémoglobine fixe 1,34 ml d’oxygène. Collins et d’autres : 15 g dans 100 ml de sang sont normaux ; tout à fait chargé, il en porte environ 20 ml.",
+            "why": "Vérifie le nombre dont parle la page : 201·(0,9799 − 0,7495) = 46,3 ml. Avec Hill, la page trouve 45,2 ml, 2,4 % de moins. On admet ±0,0055 aux deux bouts, 4,8 % ensemble.",
+            "step": "Aucune source ne donne la différence. C’est la charge d’un litre, 150 g fois 1,34 ml, fois l’écart des deux parts : dans le poumon à 104,05 mmHg, dans le tissu à 40."
+          },
+          "summit": {
+            "title": "35 mmHg dans le poumon sur l’Everest",
+            "setting": "Sang à 8848 m, 5,3 fois plus de respiration qu’au repos, si bien qu’il reste 7,5 mmHg de dioxyde de carbone ; dans le tissu 20 mmHg.",
+            "reads": "West et d’autres, 1983 : au sommet, ils mesurèrent 7,5 mmHg de dioxyde de carbone dans l’air du poumon ; avec un rapport d’échange de 0,85, cela donna 35 mmHg d’oxygène. La pression de l’air vient de la formule de West de 1996.",
+            "why": "Vérifie ensemble la pression de l’air et la respiration là où l’on peut tout juste vivre. La page trouve 34,6 mmHg, 1,0 % de moins ; 35 est imprimé, on admet donc une demi-unité du dernier chiffre."
+          },
+          "acid": {
+            "title": "Sang acide : à moitié plein seulement à 33 mmHg",
+            "setting": "Sang au niveau de la mer, respiration calme ; dans le tissu 20 mmHg et pH 7,2.",
+            "reads": "Böning et d’autres, 2023 : le logarithme décimal de la pression change de −0,48 par unité de pH. Severinghaus, 1979 : à 26,6 mmHg, le logarithme naturel change de 1 − 2,2 = −1,2.",
+            "why": "Vérifie le décalage par l’acide avec une valeur que la page n’utilise pas : 26,6·10^(0,48·0,2) = 33,2 mmHg. La page calcule avec −1,2 et trouve 33,8, 1,9 % de plus. On admet 2 %, l’écart entre les deux indications."
+          },
+          "best": {
+            "title": "Le meilleur transporteur au repos : 114 ml",
+            "setting": "Un transporteur avec n = 2,7, à moitié plein à 64,5 mmHg, au niveau de la mer, respiration calme ; dans le tissu 40 mmHg et pH 7,4.",
+            "reads": "Wikipédia : l’équation de Hill décrit combien d’oxygène l’hémoglobine fixe à quelle pression ; un gramme en fixe au plus 1,34 ml.",
+            "why": "Vérifie ce que livre la page contre le maximum calculé à la main : 201·tanh(0,675·ln(104,05/40)) = 114,3 ml. Changez un peu p₅₀, et cela diminue. Exact aux arrondis près.",
+            "step": "La source ne donne pas le maximum. S(p_L) − S(p_G) est maximal quand les deux pressions sont à égale distance de p₅₀ sur un axe logarithmique, donc à p₅₀ = √(p_L·p_G). Alors S(p_G) = 1 − S(p_L), et la différence devient tanh(n/4·ln(p_L/p_G))."
+          }
+        }
+      },
+      "symbols": {
+        "oxygen_S": "part des places occupées",
+        "oxygen_p": "pression d’oxygène",
+        "oxygen_p50": "pression d’oxygène où la moitié est occupée",
+        "oxygen_n": "coefficient de Hill : à quel point les places s’entraident",
+        "oxygen_p50s": "la même dans le tissu",
+        "oxygen_pH": "acidité dans le tissu : plus il est petit, plus c’est acide",
+        "oxygen_pL": "pression d’oxygène dans le poumon",
+        "oxygen_p0": "pression de l’air",
+        "oxygen_dC": "oxygène que livre un litre de sang",
+        "oxygen_pG": "pression d’oxygène dans le tissu",
+        "oxygen_dCmax": "le plus qu’un litre pourrait livrer",
+        "oxygen_pCO2": "pression de dioxyde de carbone dans le poumon",
+        "oxygen_R": "dioxyde de carbone expiré par oxygène absorbé, 0,85"
+      }
+    }
+  }
+}

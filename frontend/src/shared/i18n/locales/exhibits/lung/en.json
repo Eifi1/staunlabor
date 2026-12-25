@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "lung": {
+      "at": {
+        "tube": "The windpipe divides into two branches, each branch into two again, 23 times on average. In the end the air stands in hundreds of millions of tiny sacs, the alveoli, and behind their walls runs the blood. Ewald Weibel put these walls at 130 m²: half a tennis court, counting the doubles alleys.",
+        "play": "Here you divide the tube yourself. Beside it lies a tennis court, and laid out on it in colour is the wall that the air at the ends stands against. How many divisions does it take before there is much to see? And why does the chest not get crowded all the same?"
+      },
+      "view_scene": "A tube that divides again and again, and a tennis court with the wall at its ends laid out on it",
+      "view_chart": "How fast the air is in every generation, in the model and in Weibel's table",
+      "view_trick": "The walls and the contents of all tubes after every division, compared with the windpipe",
+      "scene": {
+        "measured": "measured",
+        "divisions": "Divisions: {{depth}}",
+        "drawn": "drawn: {{drawn}} of {{depth}} divisions"
+      },
+      "chart": {
+        "axis_speed": "Speed of the air (mm/s)",
+        "axis_z": "Division (0: windpipe)",
+        "caption": "How fast the air is after every division. Line: your tree; dots: Weibel's table; shaded: where oxygen in your tree gets on faster by itself than with the air."
+      },
+      "trick": {
+        "axis": "times as much as the windpipe",
+        "caption": "The walls (solid) and the contents (dashed) of all tubes together, compared with the windpipe alone, at your ratio of widths. At 0.794 every division adds the same contents but ever more wall; at 0.85 the contents grow faster and faster too."
+      },
+      "play": {
+        "title": "Divide and divide",
+        "hint": "Divide the tube step by step, or 23 times at once. Then cut the ends into alveoli, and set how quickly the tubes get narrower.",
+        "divide": "Divide once",
+        "all": "To 23",
+        "ends": "Ends",
+        "ends_smooth": "one ball",
+        "ends_alveoli": "57 alveoli",
+        "shrink": "Width against the tube before",
+        "shrink_hint": "How wide a tube is, compared with the one it comes from. The marks: 0.794, the cheapest ratio, and 0.85, which a later look at Weibel's data gave.",
+        "flow": "Air through the windpipe",
+        "flow_hint": "The mark: 250 mL/s, half a litre in two seconds, a breath at rest.",
+        "caption": "On the left the tube, drawn down to the ninth division, the windpipe shortened; at its ends, as balls, the two litres of air of the alveoli, which are too small to draw. On the right a tennis court, and in colour on it the wall at all the ends. The measured surface reaches to the net.",
+        "surface": "Wall at the ends",
+        "piece": "Width of one ball",
+        "last": "Width of the last tube",
+        "tubes": "Air in all tubes",
+        "walls": "Wall of all tubes",
+        "cost": "Extra cost per division",
+        "cost_note": "against the cheapest ratio",
+        "speed": "Air in the last tube",
+        "speed_note": "{{table}} mm/s in Weibel's table",
+        "peclet": "Péclet number there",
+        "peclet_note": "below 1, oxygen is faster by itself",
+        "status": {
+          "smooth": "Divisions: {{depth}}, ends: {{ends}}. The air there stands against {{area}} m² of wall, {{share}} % of a tennis court.",
+          "alveoli": "Divisions: {{depth}}, ends: {{ends}}, with {{each}} alveoli at each. The air in them stands against {{area}} m² of wall, {{share}} % of a tennis court.",
+          "too_wide": "Tubes this wide hold {{tubes}} L alone. With the {{sacs}} L of the alveoli that is more than the {{lung}} L of a lung filled to 60 %.",
+          "spreads": "From division {{turn}} on, oxygen in this model gets on faster by itself than with the air.",
+          "carried": "Down to the last tubes, oxygen gets on faster with the air than by itself."
+        }
+      },
+      "model": {
+        "intro": "Oxygen passes into the blood where the air stands against a wall with blood behind it. So it is the surface that counts, and one gains surface by cutting the same space into smaller pieces. The model takes every piece as a ball.",
+        "balls": "The wall of N equal balls that hold the volume V between them. At the same volume it grows as the cube root of their number: eight times as many balls, twice as much wall.",
+        "balls_numbers": "In 2004 Ochs and others counted 480 million alveoli on average in six lungs (274 to 790 million), each 4.2 million cubic micrometres in size on average: 2.0 L together. In one single ball this air would have 0.077 m² of wall. In 8.4 million balls, one at every end, it has 15.7 m²; in 480 million, 57 at every end, 60.4 m². Each is then 0.2 mm wide.",
+        "measured": "Weibel gives 130 ± 12 m², more than twice as much; Wikipedia says 70 to 80. The model lies below them. It reckons with smooth, closed balls; real alveoli are bays, open towards the duct. Where the difference comes from the model does not say.",
+        "tubes_intro": "The tree leads to the ends. The windpipe is 1.8 cm wide and 12 cm long. The model takes every later tube as three times as long as it is wide, which holds roughly for the middle bronchi.",
+        "tubes": "The number, width and length of the tubes after z divisions; each is h times as wide as the one before. Weibel's model of 1963 is just as regular. Real lungs divide unevenly, into a wider and a narrower branch.",
+        "cost_intro": "How quickly should the tubes get narrower? A narrow tube costs effort in breathing. A wide one costs space, and the air in it does not get as far as the blood. For blood vessels Hess and Murray, in 1914 and 1926, looked for the width at which the two together cost least.",
+        "cost": "What a metre of tube costs: on the left, driving the air through it (the Hagen–Poiseuille law), on the right, keeping up so much space. It is least when the flow Q grows as the cube of the radius.",
+        "half": "If such a tube divides into two equal ones, each carries half the flow. The cubes of the two new radii add up to that of the old one.",
+        "cost_numbers": "In 1962 Weibel and Gomez found just this ratio, 0.79, as the average in a cast of the bronchi. A later look at the same data gave about 0.85: the finer tubes are a little wider than the cheapest. In the model that costs only 1.8 % more per division. Weibel mentions one reading of it: a safety margin in case fine tubes narrow. But 23 times in a row it does not work out in the model: at 0.85 the tree holds 8.3 L, more than a lung filled to the brim.",
+        "speed_intro": "And how does the oxygen get there? The same amount of air flows through all the tubes of a division together. Where their cross-sections add up to more, the air gets slower. Besides, oxygen also spreads through air by itself, by diffusion.",
+        "speed": "The speed of the air after z divisions, and the Péclet number: the time oxygen takes through a tube by itself, divided by the time in which the air flows through it. Below 1 it is faster by itself.",
+        "speed_numbers": "At rest some 250 mL/s flow in, half a litre in two seconds. In the windpipe that is 98 cm/s, at the end of the cheapest tree 4.8 mm/s. By Weibel's table it is only 0.2 mm/s there: from division 16 on the real tubes hardly get narrower any more, 0.6 and in the end 0.4 mm, and their cross-sections finally add up to 1.2 m², the windpipe's being 2.5 cm². In both, oxygen is faster by itself from division 17 on. That two trees so different give the same number is chance: at 0.85 it would be division 15."
+      },
+      "computed": {
+        "system": "No differential equation runs here. The model counts through 24 stages, the windpipe and 23 divisions, and adds up their walls and their contents. From the first division on, two ratios are enough for that:",
+        "ratio": "From one division to the next the wall of all tubes grows to 2h² times, their contents to 2h³ times. If h is the cube root of ½, the second is exactly 1: every division holds the same air, 13.7 mL, but has 1.26 times as much wall as the one before.",
+        "table": "The dots in the picture of the speed are Weibel's table of 1963, worked out with the same flow. In it 298 million alveoli sit on the last seven divisions; Weibel arrived at about 300 million then, later counts at more.",
+        "sources": "Weibel's book of 1963 and the papers by Murray and Hess were not read for this page: the table comes from two newer papers that reprint it, the law from Weibel's look back in 2009 and from Wikipedia.",
+        "left_out": "Left out: that real branches divide unevenly; that the alveoli do not hang at the last end like grapes but line the walls of the last eight or nine divisions; that the first branches are shorter than here, so that the windpipe and the first 14 divisions hold 223 mL in the model and 121 in Weibel's table; breathing in and out; the film that keeps the alveoli open; the blood. The page is no medical advice."
+      },
+      "sweet": {
+        "trick": "Whoever divides the same space more finely gains wall without needing more room. After every three divisions there are eight times as many ends and twice as much wall, and the air in them is still the same. The tree before them stays small too if every tube is just under 0.8 times as wide as the one before: then every division holds only as much air as the last, but has more wall.",
+        "numbers": "After 23 divisions all the tubes of the cheapest tree hold 0.35 L together, 11 times as much as the windpipe alone. Their wall is 442 times as large, 3.0 m². Most of it comes from the alveoli: 2.0 L of air in 480 million balls stand against 60.4 m² of wall, 783 times as much as in one single ball. 783 is the cube root of 480 million."
+      },
+      "symbols": {
+        "S": "wall of all balls together",
+        "N": "number of balls",
+        "d": "diameter of a ball",
+        "V": "air in all balls together",
+        "z": "how many times the tube has divided",
+        "nz": "number of tubes after z divisions",
+        "dz": "width of a tube; d₀ is the windpipe's, 1.8 cm",
+        "h": "width of a tube against the one before",
+        "lz": "length of a tube",
+        "P": "what a metre of tube costs, as power",
+        "Q": "air flowing through every second",
+        "r": "radius of the tube",
+        "a": "viscosity of the air, times 8/π",
+        "b": "cost of the space, times π",
+        "uz": "speed of the air",
+        "Pe": "Péclet number",
+        "D": "diffusion coefficient of oxygen in air, 0.21",
+        "Sz": "wall of all tubes after z divisions",
+        "Vz": "contents of all tubes after z divisions"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lung": {
+          "cheapest": {
+            "title": "Cheapest is 0.794",
+            "setting": "The tree with the ratio 0.794, 23 divisions, one ball at every end.",
+            "reads": "Weibel, 2009: from division to division the tubes got narrower by a roughly constant factor, on average the cube root of ½, 0.79. Wikipedia, Murray's law: the least energy is needed when the flow grows as the cube of the radius.",
+            "why": "Checks where the extra cost vanishes. By hand: the cube root of ½ is 0.7937. The page looks for the minimum by trying and finds the same; move the ratio, and 0 % becomes more."
+          },
+          "ends": {
+            "title": "Eight million ends",
+            "setting": "23 divisions, one ball at every end.",
+            "reads": "Weibel, 2009: the human tree has 23 divisions into two branches on average. His table lists 8,388,608 tubes in the last one.",
+            "why": "Checks the counting: doubled 23 times, 2 to the 23rd = 8,388,608. Exact."
+          },
+          "speed": {
+            "title": "The air gets slow: 8 mm/s",
+            "setting": "17 divisions, 250 mL/s through the windpipe; the value stands under “Air in the last tube”, for Weibel's table.",
+            "reads": "Schmidt and others, 2022: in Weibel's table division 17 has 131,072 tubes 0.0543 cm wide; at 250 mL/s in the windpipe the air runs there at 0.80 cm/s.",
+            "why": "Checks the cross-section of all tubes together and the page's table, which gives 8.24 mm/s, 3.0 % more. The source's column is rounded to one digit, so half a unit of it is allowed."
+          },
+          "balls": {
+            "title": "480 million balls: 60 m²",
+            "setting": "23 divisions, 57 alveoli at every end.",
+            "reads": "Ochs and others, 2004: 480 million alveoli on average, each 4.2 million µm³ in size on average. Weibel, 2009: the surface is 130 ± 12 m².",
+            "why": "Checks the page's surface against the one by hand: a ball of 4.2 million µm³ is 200 µm wide, and 480 million of them have 60.4 m². More than twice that was measured. Exact but for rounding.",
+            "step": "No source reckons with balls. The volume v gives the diameter d = (6v/π)^(1/3), and a ball's wall is π·d². Real alveoli are open; for them the sum is neither a lower nor an upper limit."
+          },
+          "wide": {
+            "title": "At 0.85 the tree does not fit",
+            "setting": "Ratio of widths 0.85, 23 divisions, one ball at every end.",
+            "reads": "Sapoval and Filoche, 2013: the volume of a tree is the sum over all divisions, 2^p times the cubes of the factors; middle bronchi are about three times as long as wide. Florens and others, 2011: the windpipe is 1.8 cm wide and 12 cm long. Weibel, 2009: the lung held 4.34 L when measured, 60 % of the most it can.",
+            "why": "Checks the sum over all tubes: 8.32 L, almost twice as much as the lung when measured. Exact but for rounding.",
+            "step": "The source takes all tubes to be of the same shape. Here the windpipe is longer than three times its width; so it stands alone before the sum, and W is the volume of a tube 1.8 cm wide and 5.4 cm long."
+          },
+          "spreading": {
+            "title": "From here on oxygen is faster",
+            "setting": "The tree with 0.794 after 17 divisions, 250 mL/s through the windpipe.",
+            "reads": "Haut and others, 2023: Pe = l·u/D compares the flow with diffusion; from one division to the next it is divided by 2h. Wikipedia: oxygen in air at 25 °C has the diffusion coefficient 0.21 cm²/s.",
+            "why": "Checks the speed, the length and the crossing together: reckoned from the first two branches, Pe after 17 divisions is 0.98, just under 1. Exact but for rounding."
+          }
+        }
+      },
+      "symbols": {
+        "lung_h": "width of a tube against the one before",
+        "lung_n": "number of tubes",
+        "lung_u": "speed of the air",
+        "lung_Q": "air through all tubes together",
+        "lung_d": "width of a tube",
+        "lung_S": "wall of all alveoli, taken as balls",
+        "lung_N": "number of alveoli",
+        "lung_v": "size of an alveolus",
+        "lung_V": "contents of all tubes",
+        "lung_V0": "contents of the windpipe",
+        "lung_W": "contents of a tube 1.8 cm wide and 5.4 cm long",
+        "lung_z": "division",
+        "lung_Pe": "Péclet number after so many divisions",
+        "lung_l": "length of one of the first two branches",
+        "lung_D": "diffusion coefficient of oxygen in air"
+      }
+    }
+  }
+}

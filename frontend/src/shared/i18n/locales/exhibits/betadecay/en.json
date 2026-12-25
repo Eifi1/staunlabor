@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "betadecay": {
+      "at": {
+        "nucleus": "An atom's nucleus decays and flings out an electron. This is called beta decay. Nuclei of the same kind give off the same energy every time; for radium E it is 1161.5 keV. (A kiloelectronvolt, keV, is the energy an electron gains by passing through 1000 volts.)",
+        "expected": "If the electron flew off alone, it would have to have the same energy every time. Yet one brings a lot, the next a little, and none has the whole energy.",
+        "page": "Let nuclei decay here, one after the other, and look at what each electron gets and how much is missing."
+      },
+      "view_scene": "A nucleus in a ring, with electrons' tracks going out from it to different lengths, and beside it the last ten decays as bars with the electron's part and the missing part",
+      "view_chart": "How many electrons had which energy, as bars, with the expected curve, the mean and the decay's whole energy",
+      "view_end": "The last four electronvolts of the spectrum: a straight line for a neutrino without mass, a curve that ends earlier for one with mass",
+      "view_heat": "Three bars: the heat of one decay if electrons lost energy on their way, the heat measured in 1927 and this model's mean",
+      "scene": {
+        "ring": "Ring: the whole energy, {{end}} keV",
+        "last": "The last ten decays",
+        "electron": "electron",
+        "missing": "missing"
+      },
+      "chart": {
+        "mean": "mean: {{mean}} keV",
+        "alone": "all would stand here if each flew alone",
+        "axis_count": "Electrons per bar",
+        "axis_energy": "The electron's energy in keV",
+        "caption": "Counted by their energy. The curve is what Fermi's theory lets one expect if the energy is shared; the upright line is the mean so far.",
+        "caption_heat": "Shaded: the heat of one decay measured in 1927, 344 ± 40 keV."
+      },
+      "end": {
+        "axis": "Kurie plot: root of the number of electrons",
+        "with": "mass {{mass}} eV",
+        "without": "no mass",
+        "below": "The electron's energy below the whole, in eV",
+        "caption": "Only the last 4 eV of the spectrum, freed of everything but the neutrino's part. This is the theory, not a count: on this page next to no electron ever lands so far up."
+      },
+      "heat": {
+        "lost": "If the electron lost energy on its way",
+        "measured": "Measured in 1927",
+        "model": "Mean of the electrons in this model",
+        "caption": "Heat of one decay of radium E. The line shows the measurement's uncertainty."
+      },
+      "play": {
+        "title": "Let nuclei decay",
+        "hint": "First watch single decays, then take a hundred at once. After that, switch to “alone” to see what had been expected.",
+        "caption": "The longer the track, the more energy; at the ring it would be all of it. Dashed is what is missing. Nobody saw it. The directions are drawn at will.",
+        "nucleus": "Nucleus",
+        "nuclei": {
+          "tritium": "Tritium",
+          "carbon": "Carbon-14",
+          "phosphorus": "Phosphorus-32",
+          "radium": "Radium E (bismuth-210)"
+        },
+        "partner": "The electron flies",
+        "partners": {
+          "shared": "with an unseen partner",
+          "alone": "alone"
+        },
+        "one": "One decay",
+        "many": "A hundred decays",
+        "mass": "The neutrino's mass",
+        "mass_hint": "It shows only at the very end of the spectrum, in the lowest drawing. The mark: 0.45 eV, the upper limit of the KATRIN experiment of 2025, at 90 % confidence.",
+        "tiles": {
+          "end": "Energy of one decay",
+          "heat": "Mean so far",
+          "mean": "Mean by the theory",
+          "missing": "Missing of it on average"
+        },
+        "last_ev": "Share of the electrons that lack at most 1 eV of the whole energy: {{share}}.",
+        "last_ev_none": "With this mass no electron comes closer than 1 eV to the whole energy.",
+        "status": {
+          "none": "Every decay gives off {{end}} keV. Let nuclei decay.",
+          "shared": "Decays: {{count}}. The last electron got {{last}} of {{end}} keV. Missing: {{gone}} keV.",
+          "alone": "Decays: {{count}}. Alone, every electron gets the whole {{end}} keV. In nature this was not found."
+        }
+      },
+      "model": {
+        "intro": "Energy does not vanish. What the electron lacks, something else must have: a second particle that flies off at the same moment and is not seen. Today it is called the neutrino, or more exactly the antineutrino.",
+        "balance": "The balance: the electron and the neutrino share what the nucleus gives off. The nucleus itself hardly recoils; for tritium it takes at most 3.4 eV.",
+        "balance_numbers": "For radium E there are 1161.5 keV to share. In this model the electron gets 314 keV on average, and 73 % are missing.",
+        "room": "Chance decides how they are shared, but not every division is equally likely. What counts is in how many ways the two particles can fly off with their energy. If one of them gets next to nothing, only few ways are left to it.",
+        "spectrum": "How many electrons come with the energy T. p·W counts the electron's possibilities, (E₀ − T)² the neutrino's: this is why the curve runs out flat to naught at the end. C is the shape the nucleus itself adds: 1 for the three light nuclei, measured for radium E.",
+        "fermi": "The nucleus left behind has a positive charge and pulls at the electron. Slow electrons are more frequent because of it, for tritium at 10 keV by a quarter more than without a charge. Radium E leaves a nucleus with 84 charges behind, and there it acts much more strongly.",
+        "end": "At the very end the electron gets almost everything. If the neutrino itself has a mass, there is energy in it that is always missing: the spectrum stops that much earlier.",
+        "kurie": "Divide the number of electrons by everything but the neutrino's part and take the root: without a mass, a straight line comes out that points to the whole energy. A mass m bends it down just before.",
+        "katrin": "This is how the neutrino's mass is still sought today. The KATRIN experiment in Karlsruhe measures the end for tritium, 18.6 keV. By 2025 it had found no mass, and it gives 0.45 eV as the upper limit. It is hard because so few electrons land there: in this model 2.9 out of ten trillion in the last electronvolt."
+      },
+      "computed": {
+        "steps": "The spectrum is summed up in 500 steps of equal width. The mean and every single decay follow from it.",
+        "draw": "For each decay a random number u between 0 and 1 is drawn. The electron gets the energy T below which just the share u of all electrons lies.",
+        "sources": "The whole energies come from the nuclear data collection of the International Atomic Energy Agency. The shape for radium E was measured by Alekseev and others in 2020, above 120 keV; below that the page simply carries it on.",
+        "left_out": "Left out are the nucleus's recoil, its extent in detail, the atom's electrons and radiation. In a molecule of tritium part of the energy goes to its electrons: only some 57 % of the decays reach right to the end, and 2.9 out of ten trillion become about 2. The page counts the neutrino's mass at the end only; nothing of it would show in the rest of the spectrum."
+      },
+      "sweet": {
+        "trick": "It was the heat that decided. After all, every electron might have set out with the whole energy and lost some of it on its way. Then what was lost would have stayed in the apparatus as heat. In 1927 Charles Ellis and William Wooster shut radium E into a calorimeter that caught everything. They found 344 ± 40 keV a decay, as much as the electrons have on average, and not the million and more electronvolts of the fastest. So the energy was really gone.",
+        "letter": "Niels Bohr considered that energy might not be conserved in a single decay. Wolfgang Pauli proposed another way out in a letter of 4 December 1930: a light particle without charge flies out too, and no apparatus notices it. Enrico Fermi made a theory of it; its curve is the one you see above. The particle itself was only detected in 1956, by Clyde Cowan and Frederick Reines at a nuclear reactor.",
+        "neutrino": "How to catch such a particle:",
+        "decay": "Nobody knows which nucleus decays next:"
+      },
+      "symbols": {
+        "T": "the electron's kinetic energy",
+        "E0": "energy the decay gives off",
+        "Enu": "the neutrino's energy",
+        "N": "number of electrons per piece of energy, without a unit",
+        "C": "shape the nucleus adds",
+        "F": "Fermi function: what the nucleus's charge does to the electron",
+        "p": "the electron's momentum, in units of mₑc",
+        "W": "the electron's total energy, in units of mₑc²",
+        "rest": "the electron's rest energy, 511 keV",
+        "R": "the nucleus's radius, in units of ħ/(mₑc)",
+        "Z": "charge number of the nucleus left behind",
+        "alpha": "fine-structure constant, about 1/137",
+        "gamma": "auxiliary quantity from the nucleus's charge",
+        "eta": "strength of the pull, larger the slower the electron",
+        "Gamma": "gamma function, the factorial for any number",
+        "i": "imaginary unit",
+        "K": "height in the Kurie plot",
+        "eps": "what the electron lacks of the whole energy",
+        "m": "the neutrino's mass, as an energy",
+        "Tp": "energy that is summed over",
+        "u": "random number between 0 and 1"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "betadecay_T": "the electron's kinetic energy",
+        "betadecay_E0": "energy the decay gives off",
+        "betadecay_N": "number of electrons per piece of energy, without a unit",
+        "betadecay_C": "shape the nucleus adds",
+        "betadecay_F": "Fermi function: what the nucleus's charge does to the electron",
+        "betadecay_p": "the electron's momentum, in units of mₑc",
+        "betadecay_W": "the electron's total energy, in units of mₑc²",
+        "betadecay_Z": "charge number of the nucleus left behind",
+        "betadecay_alpha": "fine-structure constant, about 1/137",
+        "betadecay_eta": "strength of the pull, larger the slower the electron",
+        "betadecay_K": "height in the Kurie plot",
+        "betadecay_eps": "what the electron lacks of the whole energy",
+        "betadecay_m": "the neutrino's mass, as an energy",
+        "betadecay_mean": "mean energy of the electrons",
+        "betadecay_beta": "the electron's speed divided by that of light"
+      },
+      "cases": {
+        "betadecay": {
+          "heat": {
+            "title": "The heat of 1927",
+            "setting": "Radium E, energy shared.",
+            "reads": "The calorimeter showed 344,000 ± 40,000 eV a decay on average. This agrees with the 390,000 ± 60,000 eV from the ionisation and contradicts the million and more expected if all electrons were alike.",
+            "why": "Checks the model's mean against the measurement that proved the riddle. The page has 314 keV, within the uncertainty; the spectrum's shape comes from a measurement of 2020."
+          },
+          "tritium": {
+            "title": "Tritium: 5.68 keV on average",
+            "setting": "Tritium, energy shared.",
+            "reads": "The nuclear data collection has for tritium at most 18.587 keV and 5.6817 keV on average.",
+            "why": "Checks the spectrum where, of the four nuclei, the electrons are slowest. The page has 5.694 keV, two thousandths more. The collection's value is reckoned too."
+          },
+          "carbon": {
+            "title": "Carbon-14: 49.5 keV on average",
+            "setting": "Carbon-14, energy shared.",
+            "reads": "The nuclear data collection has for carbon-14 at most 156.469 keV and 49.47 keV on average.",
+            "why": "Checks the spectrum between slow and fast. The page has 49.39 keV, two thousandths less."
+          },
+          "phosphorus": {
+            "title": "Phosphorus-32: 695 keV on average",
+            "setting": "Phosphorus-32, energy shared.",
+            "reads": "The nuclear data collection has for phosphorus-32 at most 1710.63 keV and 694.587 keV on average.",
+            "why": "Checks the spectrum where the electrons are almost as fast as light. The page has 694.9 keV."
+          },
+          "pull": {
+            "title": "The nucleus's pull at 10 keV",
+            "setting": "Tritium; the nucleus left behind is helium-3 with two charges.",
+            "reads": "A simpler formula with a small correction gives the full Fermi function accurately enough for KATRIN.",
+            "why": "Checks the page's Fermi function against the approximation KATRIN reckons with: both give 1.256."
+          },
+          "mass": {
+            "title": "A mass of 1 eV, 2 eV before the end",
+            "setting": "Tritium, the neutrino's mass 1 eV.",
+            "reads": "The neutrino's part of the spectrum is its energy times its momentum, and this sets the shape at the end. The Kurie plot takes the root of it.",
+            "why": "Checks the curve at the end. By hand: √(2·√(4 − 1)) = 1.861 eV instead of 2 eV without a mass."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "soundbeam": {
+      "at": {
+        "row": "Otto altoparlanti stanno in fila e suonano la stessa nota. Nessuno si gira. Eppure la fila può mandare la nota dove siete seduti voi, e accanto si sente poco.",
+        "delay": "Per farlo, ognuno comincia un pochino dopo il vicino, di una frazione di millesimo di secondo. Cercate il ritardo che rende forte la nota al vostro posto."
+      },
+      "view_waves": "Dall’alto: la fila di altoparlanti, davanti le onde della loro nota e il vostro posto",
+      "view_directions": "Curva: quanto suono va in ogni direzione, da 90 gradi a sinistra a 90 gradi a destra",
+      "view_arrows": "Otto frecce messe in catena, per tre direzioni: dritte, curve, chiuse ad anello",
+      "play": {
+        "title": "Mirate al posto",
+        "hint": "Spostate il ritardo finché il fascio incontra la testa. Un tocco nell’immagine cambia il vostro posto.",
+        "take_aim": "Mirare",
+        "together": "Tutti insieme",
+        "delay": "Ritardo per altoparlante",
+        "delay_hint": "Più: ognuno comincia dopo il vicino di sinistra. Meno: prima.",
+        "seat": "Il vostro posto",
+        "seat_hint": "0° è dritto davanti alla fila, più è a destra.",
+        "tone": "Nota",
+        "tone_hint": "Un’onda è lunga {{cm}} cm.",
+        "spacing": "Distanza fra gli altoparlanti",
+        "speakers": "Numero di altoparlanti",
+        "sound_hint": "La stessa nota, forte quanto arriva al vostro posto. Dove c’è silenzio non sentite nulla.",
+        "caption": "Dall’alto, larghezza 6 m. Chiaro: creste, scuro: avvallamenti, colore uniforme: silenzio. Tratteggiato: dove tutte sono in fase. Un’oscillazione dura qui un secondo. L’immagine non mostra che il suono si indebolisce con la distanza. Le cifre valgono per lontano.",
+        "chart_caption": "Quanto arriva lontano in ogni direzione, in decibel sotto il livello pieno. Triangoli: tutte in fase. Punto: il vostro posto. Ciò che sta più di 40 dB sotto è disegnato sul bordo inferiore.",
+        "still": "silenzio",
+        "aim": "Il ritardo mira a",
+        "width": "Fascio, da silenzio a silenzio",
+        "side": "Fascio laterale più forte",
+        "gain": "Al posto, contro uno solo",
+        "phase": "Sfasamento per vicino",
+        "last": "L’ultimo comincia dopo",
+        "status": {
+          "ahead": "Dritto davanti tutte le onde arrivano in fase.",
+          "right": "A {{deg}}° a destra tutte le onde arrivano in fase.",
+          "left": "A {{deg}}° a sinistra tutte le onde arrivano in fase.",
+          "many": "In {{n}} direzioni tutte le onde arrivano in fase.",
+          "none": "In nessuna direzione tutte le onde arrivano in fase.",
+          "wide": "Davanti alla fila non c’è silenzio completo da nessuna parte.",
+          "seat_still": "Al vostro posto si annullano.",
+          "seat_full": "Al vostro posto la nota è forte quanto questa fila può farla.",
+          "seat_less": "Al vostro posto arrivano {{db}} dB in meno che se tutte fossero in fase."
+        }
+      },
+      "sweet": {
+        "answer": "Se siete seduti a destra davanti alla fila, da un altoparlante al successivo il cammino fino a voi si accorcia un po’. Se il più vicino comincia dopo, giusto del tempo che serve al suono per quel pezzetto, tutte le onde arrivano in fase. Per 30° a destra, con 17 cm fra i vicini, sono 8,5 cm e 248 milionesimi di secondo.",
+        "caption": "Ogni freccia è l’onda di un altoparlante, 1000 Hz, 17 cm fra i vicini. A sinistra la direzione accanto al fascio, a destra ciò che resta di otto. Nel fascio tutte le frecce puntano allo stesso modo. Accanto, ognuna è ruotata rispetto alla precedente: a 7,2° resta il tratto tratteggiato, 5,1. A 14,6° l’anello si chiude ed è silenzio.",
+        "pitch": "Dove punta il fascio non dipende dall’altezza della nota: il ritardo compensa un cammino. Quanto è largo, sì. Mirando dritto davanti, una nota di 1000 Hz tace a 14,6°, un’ottava più su già a 7,2°. Una nota di 200 Hz è troppo grave per questa fila: parte quasi senza concentrarsi, e a 30° di lato mancano solo 2 dB.",
+        "apart": "Le note acute, in cambio, portano un secondo fascio. Se la fila mira a 30° a destra con 2000 Hz, altrettanto va a 31° a sinistra, perché le onde combaciano anche spostate di un’oscillazione intera. Finché gli altoparlanti distano meno di mezza lunghezza d’onda, nel modello non c’è mai più di un fascio."
+      },
+      "model": {
+        "intro": "Si calcola per un posto lontano, a molte lunghezze di fila dagli altoparlanti. Là i cammini da tutti gli altoparlanti corrono uno accanto all’altro.",
+        "way": "Di tanto è più corto il cammino dal vicino di destra, se siete seduti all’angolo θ a destra della direzione dritta.",
+        "aim": "A sinistra, il cammino che il suono fa durante il ritardo. Se è lungo come il pezzo di cui il vicino è più vicino, le due onde arrivano in fase. L’altezza della nota non compare. Se è più lungo della distanza stessa, una tale direzione non c’è.",
+        "share": "q conta di quante oscillazioni ogni onda precede quella del vicino di sinistra. A è ciò che resta di N onde ugualmente forti: tutto se q è intero; nulla se N·q è intero ma q no. In mezzo stanno fasci laterali più deboli. Con otto altoparlanti il più forte ha poco meno di un quarto della pressione sonora piena.",
+        "edges": "Qui sta la prima direzione silenziosa da ogni lato del fascio. Più lunga è la fila e più corta l’onda, più stretto è il fascio. Se il seno supera 1, da quel lato non ce n’è.",
+        "second": "Anche spostate di oscillazioni intere le onde sono in fase. Ogni numero intero m che dà un seno fra −1 e 1 è un fascio altrettanto forte; m = 0 è quello mirato.",
+        "low": "Le note gravi si lasciano appena dirigere così. Delle file più corte di circa tre metri una fonte riferisce che sotto i 100 Hz cominciano a irradiare tutt’intorno. Il modello concorda: dodici altoparlanti a 25 cm l’uno dall’altro hanno una direzione silenziosa solo da 114 Hz in su.",
+        "elsewhere": "Con lo stesso calcolo i radar dirigono il loro fascio senza girare l’antenna. Al contrario, una fila di microfoni ascolta in una direzione scelta.",
+        "links": "Onde che si rafforzano o si annullano ci sono anche qui:"
+      },
+      "computed": {
+        "closed": "Qui nulla è calcolato passo per passo nel tempo: la curva valuta la formula di A in ogni direzione. La pagina cerca il fascio laterale più forte fra le prime due direzioni silenziose, accorciando più e più volte il tratto di un terzo.",
+        "level": "La parte della pressione sonora piena diventa decibel. Metà pressione sono 6 dB in meno.",
+        "picture": "Per l’immagine la pagina somma in ogni punto le onde di tutti gli altoparlanti, ognuna sul proprio cammino. La frazione r/rₙ toglie l’indebolimento con la distanza, così anche il bordo resta chiaro.",
+        "left_out": "Si tralascia che gli altoparlanti veri concentrano da soli le note acute in avanti. Qui ognuno irradia allo stesso modo da tutti i lati, anche all’indietro. Mancano anche gli echi del pavimento e delle pareti, che in una sala riempiono i punti silenziosi."
+      },
+      "symbols": {
+        "x": "pezzo di cui il vicino è più vicino",
+        "d": "distanza fra gli altoparlanti",
+        "theta": "direzione, da dritto davanti verso destra",
+        "theta0": "direzione mirata",
+        "c": "velocità del suono, 343 m/s",
+        "tau": "ritardo da vicino a vicino",
+        "q": "anticipo da vicino a vicino, in oscillazioni",
+        "f": "frequenza della nota",
+        "lambda": "lunghezza d’onda",
+        "A": "parte della pressione sonora piena",
+        "N": "numero di altoparlanti",
+        "m": "numero intero",
+        "L": "livello rispetto al fascio",
+        "p": "oscillazione in un punto, 1 = tutte in fase",
+        "n": "numero dell’altoparlante",
+        "rn": "cammino dall’altoparlante n",
+        "r": "cammino dal centro della fila",
+        "t": "tempo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "soundbeam": {
+          "radar": {
+            "title": "Un radar mira a 40°: sfasamento di 347,1°",
+            "setting": "Otto altoparlanti, distanza 15 cm, 3430 Hz, mira a 40°.",
+            "reads": "Da vicino a vicino la nota è spostata del cammino d·sen θ, in gradi di un’oscillazione.",
+            "why": "Controlla il ritardo su un esempio di radar già calcolato. Nell’aria una nota di 3430 Hz ha la stessa lunghezza d’onda, 10 cm."
+          },
+          "second": {
+            "title": "La stessa fila ha un secondo fascio: −1,4°",
+            "setting": "Come prima, il posto quasi dritto davanti.",
+            "reads": "Anche un’oscillazione intera in meno va bene, e cade quasi dritto davanti.",
+            "why": "Controlla gli altri fasci quando gli elementi distano più di mezza onda.",
+            "step": "Secondo la prima fonte le onde combaciano anche spostate di oscillazioni intere; i numeri sono nella seconda. Un’oscillazione in meno: sen θ = sen 40° − 10/15 = −0,024."
+          },
+          "direction": {
+            "title": "250 milionesimi di secondo: 30°",
+            "setting": "Distanza 17,15 cm, ritardo 250 µs.",
+            "reads": "Durante il ritardo il suono avanza di 8,575 cm, metà della distanza.",
+            "why": "Controlla la direzione data da un ritardo.",
+            "step": "La prima fonte dà il cammino più corto d·sen θ, la seconda la velocità del suono. Il cammino c·τ gli è posto uguale: sen θ = 0,08575/0,1715 = 1/2."
+          },
+          "silence": {
+            "title": "La prima direzione silenziosa: 14,5°",
+            "setting": "Tutti insieme, distanza mezza onda, 17,15 cm.",
+            "reads": "Il seno è un quarto: la lunghezza d’onda divisa per otto volte la distanza.",
+            "why": "Controlla quanto è largo il fascio.",
+            "step": "Il numeratore della formula si annulla per la prima volta quando N·ψ/2 = π. Con ψ = 2π·d·sen θ/λ segue sen θ = λ/(N·d) = 1/4."
+          },
+          "sidebeam": {
+            "title": "Il fascio laterale più forte: −13 dB",
+            "setting": "La fila com’è all’inizio.",
+            "reads": "Sta 13 dB sotto il fascio.",
+            "why": "Controlla la ricerca del fascio laterale. La fonte arrotonda; per otto altoparlanti la pagina calcola −12,8 dB."
+          },
+          "eight": {
+            "title": "Otto in fase contro uno: 18 dB",
+            "setting": "Mira al posto a 30°.",
+            "reads": "Otto volte la pressione sonora di uno solo, in decibel.",
+            "why": "Controlla il livello nel fascio.",
+            "step": "La fonte dà la misura, 20·log(p₁/p₂). Otto onde uguali in fase hanno otto volte la pressione: 20·log 8 = 18,06 dB."
+          }
+        }
+      },
+      "symbols": {
+        "soundbeam_theta": "direzione, da dritto davanti verso destra",
+        "soundbeam_theta0": "direzione mirata",
+        "soundbeam_d": "distanza fra i vicini",
+        "soundbeam_lambda": "lunghezza d’onda",
+        "soundbeam_dphi": "sfasamento da vicino a vicino",
+        "soundbeam_c": "velocità del suono, 343 m/s",
+        "soundbeam_tau": "ritardo da vicino a vicino",
+        "soundbeam_N": "numero di altoparlanti",
+        "soundbeam_L": "livello del fascio laterale rispetto al fascio",
+        "soundbeam_dL": "differenza dei livelli",
+        "soundbeam_p1": "pressione sonora di otto altoparlanti in fase",
+        "soundbeam_p2": "pressione sonora di uno solo"
+      }
+    }
+  }
+}

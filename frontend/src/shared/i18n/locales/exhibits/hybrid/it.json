@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "hybrid": {
+      "at": {
+        "picture": "Alla parete è appesa un’immagine. Da vicino è un pesce, con squame e pinne. Faccia qualche passo indietro e un gatto La guarda. Nell’immagine non è cambiato nulla.",
+        "page": "Qui ci si allontana con il cursore o con i propri piedi: resti all’inizio, con l’immagine di sinistra grande, e si allontani dallo schermo. A sinistra l’immagine è piccola come la si vede da lì. A destra c’è quello che ne arriva nell’occhio, di nuovo ingrandito."
+      },
+      "view_scene": "A sinistra l’immagine, piccola come dalla distanza scelta; a destra, ingrandito, ciò che la curva dell’occhio ne lascia; sotto, la strada che si allontana dall’immagine con il punto in cui cambia",
+      "view_eye": "Quanto bene l’occhio vede le strisce, da quelle larghe a sinistra a quelle sottili a destra, e che cosa passa delle macchie e delle linee da questa distanza",
+      "view_recipe": "Tre immagini: le macchie larghe del gatto, le linee sottili del pesce e le due insieme",
+      "scene": {
+        "small": "vista da lì",
+        "eye": "nell’occhio, di nuovo ingrandita"
+      },
+      "recipe": {
+        "far": "macchie larghe",
+        "near": "linee sottili",
+        "both": "insieme",
+        "caption": "Del gatto resta solo ciò che è largo, del pesce solo ciò che è sottile. Sommati danno l’immagine."
+      },
+      "chart": {
+        "eye": "quanto bene l’occhio vede le strisce",
+        "far": "macchie larghe",
+        "near": "linee sottili",
+        "axis": "onde per grado, le sottili a destra",
+        "caption": "Tratteggiato, ciò che c’è nell’immagine; pieno, ciò che ne riceve l’occhio. Allontanandosi, entrambi vanno a destra, verso strisce più sottili: le linee escono dalla curva, le macchie arrivano sotto la sua cima."
+      },
+      "play": {
+        "title": "Si allontani dall’immagine",
+        "hint": "Guardi prima da vicino. Poi indietreggi finché per Lei il pesce diventa un gatto e segni il punto con il pulsante. Mette solo un segno su questa pagina; nulla viene salvato o inviato.",
+        "pair": "Quale immagine",
+        "pairs": {
+          "fish_cat": "Pesce e gatto",
+          "scowl_laugh": "Due volti"
+        },
+        "show": "Quale parte",
+        "shows": {
+          "both": "Entrambe",
+          "far": "Solo macchie",
+          "near": "Solo linee"
+        },
+        "distance": "Distanza",
+        "width": "Larghezza dell’immagine",
+        "width_hint": "Per una prova Sua: a 0,5 m misuri con un righello l’immagine di sinistra sullo schermo e imposti qui la sua larghezza. Il calcolo vale allora per Lei se il Suo occhio è a mezzo metro dallo schermo.",
+        "low_cut": "Macchie fino a (onde per immagine)",
+        "low_cut_hint": "Con tante onde sulla larghezza dell’immagine resta metà dell’immagine lontana; quelle più sottili spariscono presto. Di più rende le macchie più nitide.",
+        "high_cut": "Linee da (onde per immagine)",
+        "high_cut_hint": "Con tante onde sulla larghezza dell’immagine resta metà dell’immagine vicina; quelle più larghe spariscono presto. Di più lascia solo le linee più sottili, e l’immagine cambia prima.",
+        "mine": "Cambia qui",
+        "caption": "L’anello sulla strada in basso è il Suo posto. Fino al cambio di colore vincono nel modello le linee, oltre le macchie. Un triangolo segna dove cambia per Lei. L’immagine di destra è disegnata sempre con la stessa forza, anche quando nell’occhio resta poco del suo contrasto.",
+        "status": {
+          "only_far": "Solo le macchie larghe: allontanandosi l’immagine resta a lungo quella che è.",
+          "only_near": "Solo le linee sottili: allontanandosi impallidiscono; a destra sono di nuovo rinforzate.",
+          "near_fish_cat": "Da {{distance}} m nel modello vince il pesce. A partire da {{swap}} m è il gatto.",
+          "far_fish_cat": "Da {{distance}} m nel modello vince il gatto. A meno di {{swap}} m è il pesce.",
+          "near_scowl_laugh": "Da {{distance}} m nel modello vince il volto cupo. A partire da {{swap}} m ride.",
+          "far_scowl_laugh": "Da {{distance}} m nel modello vince il volto che ride. A meno di {{swap}} m è cupo."
+        },
+        "tiles": {
+          "swap": "Nel modello cambia a",
+          "mine": "Per Lei cambia a",
+          "swap_angle": "Lì l’immagine occupa",
+          "angle": "Ora occupa",
+          "share": "Quota delle linee nel contrasto",
+          "low": "Macchie: onde per grado",
+          "high": "Linee: onde per grado"
+        }
+      },
+      "model": {
+        "intro": "Ogni immagine si può comporre di onde, di strisce larghe e sottili di chiaro e scuro. Le onde larghe danno le macchie, le sottili le linee e i bordi.",
+        "recipe": "Dell’immagine lontana una sfocatura lascia passare solo le onde larghe; di quella vicina resta ciò che un secondo filtro simile, con un limite proprio, toglierebbe: le sottili. A ciascun limite ne resta ancora la metà. Le due si sommano. Così lo descrivono Oliva, Torralba e Schyns, che nel 2006 chiamarono queste immagini «hybrid images».",
+        "pixels_link": "Come si scompone un’immagine in onde e la si ricompone lo mostra",
+        "angle": "Per l’occhio non conta quanto è grande un’immagine, ma quale angolo occupa. Allontanandosi, le stesse onde cadono su un angolo più piccolo: a ogni grado ne toccano di più, diventano più sottili.",
+        "angle_numbers": "Un’immagine di 8 cm occupa da 0,5 m un angolo di 9,1°. Ai loro limiti le macchie hanno allora 0,9 onde per grado e le linee 2,6. Da 5 m occupa solo 0,9°, e sono 8,7 e 26.",
+        "eye": "Così bene l’occhio vede le strisce, a seconda di quante ne stanno in un grado: 1 sarebbe il meglio. La formula è di Mannos e Sakrison (1974), qui secondo una tesi della TU Wien. Le strisce molto larghe l’occhio le vede male, quelle molto sottili per niente.",
+        "eye_numbers": "Quest’occhio vede meglio a poco meno di 8 onde per grado. Da 5 m le macchie sono quasi esattamente lì: al loro limite è il 98 % di 1, per le linee solo il 28 %.",
+        "other_eyes": "Occhi e misure divergono: Campbell e Robson trovarono la cima nel 1968 a circa 4 onde per grado, altri indicano da 2 a 5. Se fosse alla metà, nel modello l’immagine cambierebbe a metà distanza, a 1,1 invece di 2,1 m.",
+        "hermann_link": "Se l’occhio rende male le superfici larghe, è per via di cellule che confrontano i vicini tra loro. Di cellule così si parla anche in"
+      },
+      "symbols": {
+        "H": "l’immagine finita, onda per onda",
+        "I": "l’immagine lontana e quella vicina, onda per onda",
+        "G": "ciò che la sfocatura lascia di un’onda, da 0 a 1",
+        "k": "onde sulla larghezza dell’immagine",
+        "ki": "i limiti: lì ne resta la metà",
+        "V": "angolo che l’immagine occupa",
+        "S": "larghezza dell’immagine",
+        "D": "distanza",
+        "f": "onde per grado",
+        "A": "sensibilità dell’occhio, al massimo circa 1",
+        "C": "contrasto delle macchie e delle linee come lo riceve l’occhio",
+        "P": "quanto contrasto al quadrato ha ogni disegno con tante onde",
+        "Vs": "angolo al quale l’immagine cambia",
+        "Ds": "distanza alla quale cambia"
+      },
+      "computed": {
+        "waves": "Ogni disegno ha 256 per 256 punti. Una trasformata di Fourier lo scompone in onde, le formule qui sopra pesano ogni onda e l’inversa ricompone l’immagine. Le onde oblique contano secondo la loro lunghezza, arrotondata a numeri interi.",
+        "contrast": "Il contrasto di ciascuna metà come lo riceve l’occhio: ogni onda conta quanto il filtro e l’occhio ne lasciano.",
+        "swap": "L’immagine cambia dove le due metà hanno lo stesso contrasto. Dipende solo dall’angolo; la distanza segue dalla larghezza. La si cerca per dimezzamenti.",
+        "own": "Che vinca la metà con più contrasto è l’ipotesi di questa pagina, non una misura. Gli inventori di queste immagini scrivono che il cambio segue dalla grandezza dell’immagine e dai limiti dei filtri, e per i loro esempi parlano di «a few meters», alcuni metri.",
+        "screen": "L’immagine di sinistra viene leggermente sfocata mentre rimpicciolisce, perché i suoi punti non sfarfallino. Per questo, e perché uno schermo ha solo un certo numero di punti, per Lei può cambiare prima che nel modello. Indietreggiare davanti all’immagine grande è la prova più onesta.",
+        "left_out": "Manca ciò che il cervello fa di linee e macchie: le raggruppa in cose e prende il resto per disturbo. Mancano anche età, occhiali, luce, colore e la soglia sotto la quale non si vede più nulla."
+      },
+      "sweet": {
+        "trick": "Sono due immagini in una, e l’occhio non può vederle entrambe ugualmente bene. Da vicino risaltano le linee sottili; le macchie dietro sono troppo larghe per l’occhio e sembrano ombre.",
+        "away": "Allontanandosi tutto rimpicciolisce. Le linee diventano così sottili che l’occhio non le distingue più, e le macchie si riducono alla grandezza che vede meglio. Per questo il pesce diventa un gatto senza che nell’immagine cambi nulla.",
+        "thumb": "Nel modello il pesce cambia appena l’immagine occupa solo 2,2°, all’incirca quanto un pollice a braccio teso. Con 8 cm di larghezza è da 2,1 m, con 16 cm da 4,2 m, con un manifesto di 40 cm solo da 10,5 m. I due volti cambiano da 1,9 m con 8 cm."
+      }
+    },
+    "checks": {
+      "cases": {
+        "hybrid": {
+          "cut": {
+            "title": "Al limite resta la metà",
+            "setting": "Solo le macchie, limite a 8 onde per immagine.",
+            "reads": "Ciò che il filtro lascia di un’onda esattamente al limite: l’altezza della curva tratteggiata in quel punto.",
+            "why": "Verifica che i limiti significhino ciò che intendono gli inventori di queste immagini. Chiamano limite il punto in cui il filtro lascia passare la metà."
+          },
+          "peak": {
+            "title": "A 8 onde per grado l’occhio vede meglio: 1",
+            "setting": "Immagine di 8 cm da 4,58 m, quindi larga 1°; macchie fino a 8 onde per immagine.",
+            "reads": "La sensibilità dell’occhio al limite delle macchie.",
+            "why": "Verifica la curva dell’occhio alla sua cima. La fonte la dice circa 1; la sua stessa formula dà 0,98, da qui la tolleranza del 3 %."
+          },
+          "angle": {
+            "title": "Un centimetro da un metro: 0,57°",
+            "setting": "Immagine di 4 cm da 4 m, lo stesso rapporto.",
+            "reads": "L’angolo che l’immagine occupa.",
+            "why": "Verifica l’angolo da cui segue tutto il resto. La fonte arrotonda a due decimali, ed è la tolleranza."
+          },
+          "lines": {
+            "title": "Le linee da 2 m: 0,936 della vista migliore",
+            "setting": "Immagine di 8 cm da 2 m, linee da 24 onde per immagine.",
+            "reads": "La sensibilità dell’occhio al limite delle linee.",
+            "why": "Verifica uno dopo l’altro l’angolo, le onde per grado e la curva dell’occhio.",
+            "step": "8 cm da 2 m occupano 2 · arctan(0,04/2) = 2,29°. 24 onde su quell’angolo sono 10,5 per grado, e per questo la formula dà 2,6 · (0,0192 + 0,114 · 10,5) · e^(−(0,114 · 10,5)^1,1) = 0,936."
+          },
+          "double": {
+            "title": "Larga il doppio, cambia al doppio della distanza",
+            "setting": "Immagine di 16 cm invece di 8 cm.",
+            "reads": "La distanza alla quale cambia, divisa per quella con 8 cm.",
+            "why": "Verifica che conti solo l’angolo. Gli inventori di queste immagini scrivono che con immagini più grandi bisogna allontanarsi di più.",
+            "step": "L’immagine cambia a un angolo fisso. Questo dipende solo dalla larghezza divisa per la distanza: se la larghezza raddoppia, deve raddoppiare anche la distanza."
+          },
+          "points": {
+            "title": "Tanto contrasto punto per punto quanto onda per onda",
+            "setting": "Solo le linee, immagine di 8 cm da 2 m.",
+            "reads": "Il contrasto delle linee come lo riceve l’occhio, dalla somma sulle onde.",
+            "why": "Verifica l’una contro l’altra la scomposizione in onde e la ricomposizione.",
+            "step": "Per il teorema di Parseval la somma dei quadrati sui punti è uguale a quella sulle onde. A mano qui vuol dire: l’immagine di destra finita, i suoi 65 536 punti al quadrato, in media, radice: 0,103."
+          }
+        }
+      },
+      "symbols": {
+        "hybrid_G": "ciò che la sfocatura lascia di un’onda",
+        "hybrid_k1": "limite delle macchie, onde per immagine",
+        "hybrid_k2": "limite delle linee, onde per immagine",
+        "hybrid_A": "sensibilità dell’occhio, al massimo circa 1",
+        "hybrid_f": "onde per grado",
+        "hybrid_V": "angolo che l’immagine occupa",
+        "hybrid_S": "larghezza dell’immagine",
+        "hybrid_D": "distanza",
+        "hybrid_Ds": "distanza alla quale l’immagine cambia",
+        "hybrid_C2": "contrasto delle linee come lo riceve l’occhio",
+        "hybrid_N": "numero dei punti, 256 · 256",
+        "hybrid_h": "contrasto di un punto dell’immagine di destra"
+      }
+    }
+  }
+}

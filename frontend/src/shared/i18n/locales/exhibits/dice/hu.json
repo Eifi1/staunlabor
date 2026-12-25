@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "dice": {
+      "at": {
+        "dice": "Négy kocka furcsa számokkal: A négyszer a 4-est és kétszer a 0-t mutatja, B minden lapján a 3-ast, C kétszer a 6-ost és négyszer a 2-est, D háromszor az 5-öst és háromszor az 1-est. Mindkét játékos választ egy kockát, mindketten dobnak, a nagyobb szám nyer.",
+        "second": "Hagyja, hogy ellenfele válasszon először, aztán vegye el az Önét: háromból két játszmát megnyer, bármelyik kockát vette is ő.",
+        "circle": "Legjobb kocka nincs. A legyőzi B-t, B a C-t, C a D-t – és D az A-t."
+      },
+      "view": "A legutóbbi játszma két kockája a felül lévő számmal, alattuk hat lapjuk, és a legutóbbi játszmák pontokként",
+      "view_you": "Ön: {{die}}",
+      "view_them": "Ellenfél: {{die}}",
+      "play": {
+        "title": "Dobás",
+        "hint": "Válassza ki a kockáját; ellenfele Ön után választ. Játsszon egy, tíz vagy száz játszmát: mindketten egyszer dobnak, a nagyobb szám nyer. Az „Új játszmák” más véletlenszámokkal kezdi elölről; ugyanazok a játszmák mindig ugyanúgy alakulnak.",
+        "yours": "Az Ön kockája",
+        "theirs": "Ellenfele kockája",
+        "counter": "Ellenfele a(z) {{against}} kockát veszi, amely a(z) {{die}} kockát a leggyakrabban legyőzi.",
+        "chosen": "Ön a(z) {{against}} kockát adta ellenfelének. Maga a(z) {{best}} kockát vette volna, amely a(z) {{die}} kockát a leggyakrabban legyőzi.",
+        "roll_one": "{{batch}} játszma lejátszása",
+        "roll_other": "{{batch}} játszma lejátszása",
+        "new": "Új játszmák",
+        "caption": "{{run}}. sorozat: a legutóbbi játszma, minden kocka alatt hat lapja. A pontok: a legutóbbi {{strip}} játszma, telt ott, ahol ellenfele nyert. Vázlatosan.",
+        "waiting": "Az Ön {{die}} kockája ellenfele {{against}} kockája ellen. Dobjon.",
+        "status": "{{game}}. játszma: Ön {{mine}}, ellenfele {{theirs}}. Eddig nyert: Ön {{you}}, ellenfele {{them}}.",
+        "expected": "Szaggatottan a grafikonon: a p valószínűség, hogy ellenfele megnyer egy játszmát, és egy standard hiba fölötte és alatta."
+      },
+      "figures": {
+        "games": "Játszmák N",
+        "you": "Ön nyerte",
+        "them": "Ellenfele nyerte",
+        "share": "Ellenfél aránya (%)",
+        "expected": "Várható p (%)",
+        "error": "Standard hiba (százalékpont)"
+      },
+      "chart": {
+        "hint": "Az ellenfele által megnyert játszmák aránya minden játszma után, a játszmák számának függvényében (logaritmikus). Ha a válasz már látható: a p valószínűség szaggatottan, és két oldalán egy-egy standard hiba, amely a játszmák számának gyökével szűkül.",
+        "share": "Ellenfél aránya",
+        "chance": "p",
+        "upper": "p + σ",
+        "lower": "p − σ",
+        "games": "Játszmák N",
+        "value": "Ellenfele nyerte (%)"
+      },
+      "pairs": {
+        "title": "Minden pár",
+        "hint": "Milyen gyakran győzi le a bal oldali kocka a fent lévőt, a lapok összes párján megszámolva. Félkövéren: ahol gyakrabban nyer, mint veszít; árnyékolva: a pár, amelyet éppen játszik.",
+        "each": "Kocka játékosonként",
+        "one": "Egy",
+        "two": "Kettő, összeadva",
+        "corner": "↓ legyőzi →",
+        "table": "Annak valószínűsége, hogy a sor kockája legyőzi az oszlop kockáját",
+        "level_one": "Nincs két kocka közös számmal: egyetlen játszma sem végződik döntetlenre.",
+        "level_two": "Döntetlen, ahol a két összeg egyenlő: A és C között a párok {{ac}} részében, B és D között {{bd}} részében."
+      },
+      "model": {
+        "intro": "Egy játszma: mindketten egyszer dobnak, a nagyobb szám nyer. A kocka hat lapja egyformán gyakran kerül felülre, és a két kocka egymástól függetlenül esik. Így a lapok 6 · 6 = 36 párja mind egyformán valószínű, és annak valószínűsége, hogy egy kocka nyer, az általa megnyert párok aránya.",
+        "count": "Megszámoljuk azokat a párokat, amelyekben X többet mutat, mint Y, és elosztjuk 36-tal.",
+        "circle": "Körbe-körbe: A mindig nyer, amikor a 4-esét mutatja; B, amikor C 2-est mutat; C a 6-osával mindig, a 2-esével az 1-es ellen; D az 5-ösével mindig, az 1-esével a 0 ellen. Mindig a 36 párból 24, kétharmad.",
+        "across": "A körön át: C a 36 párból 20-ban győzi le A-t, 5/9; B és D a felét-felét nyeri.",
+        "level": "Nincs két kocka közös számmal, ezért egyetlen játszma sem végződik döntetlenre: amit az egyik nem nyer meg, azt a másik nyeri.",
+        "tally": "N játszma után az ellenfele által megnyert arány p körül szóródik, a binomiális eloszlás σ standard hibájával: 100 játszma után 4,7 százalékponttal, 1000 után 1,5-del. Egy játszma semmit sem mond; száz már sokat."
+      },
+      "symbols": {
+        "chance": "annak valószínűsége, hogy X kocka egy játszmában többet mutat, mint Y kocka",
+        "x": "X i-edik lapjának száma",
+        "y": "Y j-edik lapjának száma",
+        "bracket": "1, ahol a feltétel teljesül, egyébként 0",
+        "dice": "a négy kocka, a fenti számokkal",
+        "share": "az N játszmából ellenfele által megnyertek aránya",
+        "wins": "az ellenfele által megnyert játszmák",
+        "games": "lejátszott játszmák",
+        "p": "annak valószínűsége, hogy ellenfele megnyer egy játszmát",
+        "sigma": "ennek az aránynak a standard hibája"
+      },
+      "computed": {
+        "system": "Itt semmi sem mozog differenciálegyenlet szerint: az oldal egész számokkal megszámolja a lapok párjait; játékosonként két kockával az összegek 6⁴ = 1296 párját. Így minden valószínűség pontos tört.",
+        "random": "A játszmákat egy kezdőértékes véletlenszám-generátor adja (Mulberry32, 32 bites egész számokkal). Az i-edik játszma a 2i-edik és a 2i + 1-edik számot veszi, az elsőt az Ön kockájához, a másodikat ellenfele kockájához. Ugyanaz a kezdőérték ugyanazokat a játszmákat adja az Ön böngészőjében, az oldal számítómagjában és a tesztjeiben; az „Új játszmák” a következőt veszi.",
+        "face": "Az u számból lesz a felül lévő lap: a hat közül a ⌊6u⌋ + 1-edik helyen álló.",
+        "a": "a felül lévő szám",
+        "u": "a véletlenszám-generátor száma, 0-tól 1 alattig",
+        "x": "a kocka k-adik lapjának száma",
+        "check": "Az oldal tesztjei a lapok minden párját egyenként újra megszámolják, pontos törtekkel, játékosonként egy és két kockával. Minden kocka ezer játszmáján az őt legyőző ellen, tíz kezdőértékből, ellenőrzik, hogy az arány három standard hibán belül van kétharmadtól. A számítás az Ön böngészőjében fut, ugyanazokkal a képletekkel, mint az oldal számítómagjában.",
+        "left_out": "Kimarad: a nem egyenletesen eső kockák és az egyenetlenül dobó kéz. És az, hogy melyik kockát érdemes venni, ha mindketten egyszerre választanak, nem egymás után: az külön stratégiai játék."
+      },
+      "sweet": {
+        "circle": "A trükk: a „legyőzi” körbe jár, mint a kő-papír-ollóban. A legyőzi B-t, B a C-t, C a D-t, D az A-t, mindig háromból kétszer. Ezért nincs legjobb kocka: bármelyiket veszi ellenfele, a körben előtte álló legyőzi. Aki másodikként választ, nyer.",
+        "grid_hint": "A lapok 36 párja: fent az Ön kockája, bal oldalt ellenfeléé, minden pár egyformán valószínű. Telt: a párok, amelyeket ellenfele nyer.",
+        "grid": "{{die}} és {{against}} lapjainak 36 párja, telt ott, ahol {{against}} nyer",
+        "grid_count": "{{against}} a 36 párból {{wins}} párt nyer {{die}} ellen, {{die}} {{losses}} párt.",
+        "average": "{{die}} átlaga",
+        "averages": "Nem az átlagon múlik: A átlagosan 2,67-et mutat, a legkevesebbet, mégis háromból kétszer legyőzi B-t és annak 3-asát. C átlagosan a legtöbbet mutatja, 3,33-at, és kikap B-től. Nem az számít, mennyit mutat egy kocka, hanem hogy milyen gyakran mutat többet a másiknál.",
+        "two": "Ha mindketten két kockával dobnak és összeadják, a kör eltűnik. B és D most legyőzi A-t, 5/9-del mindkettő; C legyőzi B-t és D-t, 5/9-del mindkettőt, A-t pedig a párok 11/27 részében, szemben A 16/81-ével; a maradék 32/81 döntetlen, ahogy B és D játszmáinak fele is. Most C minden más kockát legyőz, A pedig mindegyiktől kikap. Állítsa a fenti táblázatot két kockára."
+      }
+    },
+    "checks": {
+      "cases": {
+        "dice": {
+          "a_beats_b": {
+            "title": "A B ellen",
+            "setting": "Ön B-t veszi, ellenfele A-t.",
+            "reads": "B minden lapján 3-as áll. A tehát mindig nyer, amikor a 4-esét mutatja: hat lapból négyen, P = 4/6 = 2/3.",
+            "why": "A kör legegyszerűbb nyilát ellenőrzi. Az oldal mind a 36 lappárt megszámolja, A 24-et nyer; a források 2/3-ot adnak, 2:1 esélyt."
+          },
+          "d_beats_a": {
+            "title": "D A ellen bezárja a kört",
+            "setting": "Ön A-t veszi, ellenfele D-t: azt a kockát, amellyel az oldal kezd, és azt, amelyik legyőzi.",
+            "reads": "D 5-öse A minden lapját legyőzi, 1-ese csak a 0-t: 3/6 + 3/6 · 2/6 = 2/3.",
+            "why": "A kört bezáró nyilat ellenőrzi, amely két részből áll: az 5-ös 18 párjából és az 1-es 6 párjából a 0 ellen, együtt a 36-ból 24."
+          },
+          "c_beats_a": {
+            "title": "A körön át: C A ellen",
+            "setting": "Ön A-t veszi, ellenfele C-t.",
+            "reads": "C 6-osa A minden lapját legyőzi, 2-ese csak a 0-t: 2/6 + 4/6 · 2/6 = 5/9. A tehát 4/9-et nyer.",
+            "why": "Egy nem a körben álló párt ellenőriz: C legyőzi A-t, de kevésbé, mint a körben, a 36 párból 24 helyett 20-ban."
+          },
+          "b_against_d": {
+            "title": "B és D egyformán erős",
+            "setting": "Ön D-t veszi, ellenfele B-t.",
+            "reads": "B 3-asa legyőzi D 1-esét, és kikap az 5-östől. B tehát akkor nyer, amikor D 1-est mutat: hat lapból háromnál, 1/2.",
+            "why": "A körön át álló második párt ellenőrzi: egyik sem nyer gyakrabban, mindkettő a 36 párból 18-at."
+          },
+          "two_dice": {
+            "title": "Két kocka játékosonként: B legyőzi A-t",
+            "setting": "Ön A-t veszi, ellenfele B-t; a táblázat játékosonként két kockával, összeadva.",
+            "reads": "Két B összege mindig 6. Két A összege 0, 4 vagy 8, és csak a 8 győzi le a 6-ot: amikor mindkét A 4-est mutat, 4/6 · 4/6 = 4/9. B tehát 5/9-et nyer.",
+            "why": "Azt ellenőrzi, hogyan adja össze az oldal a két kockát: játékosonként egy kockával A legyőzi B-t, kettővel B A-t; a nyíl megfordul. A forrás ugyanezen lábjegyzete szerint két A soha nem győz le két C-t; megszámolva az 1296 párból 256-ban igen, 16/81, amikor mindkét A 4-est és mindkét C 2-est mutat."
+          },
+          "seeded_run": {
+            "title": "Ezer játszma",
+            "setting": "Ön A-t veszi, ellenfele D-t, ezer játszma, 1970-es kezdőérték.",
+            "reads": "Ellenfele minden játszmát p = 2/3 valószínűséggel nyer. Ezért N játszma aránya p körül szóródik √(p·(1 − p)/N) standard hibával, ezer játszmánál 1,49 százalékponttal.",
+            "why": "Az oldal által lejátszott játszmákat ellenőrzi: ellenfele az ezerből 637-et nyer, 63,7 %-ot, 2,0 standard hibával 2/3 alatt. Három a megengedett, 2/3 6,71 %-a. Az a véletlenszám-generátor, amely a kockák valamelyik lapját előnyben részesítené, itt elbukna.",
+            "step": "A források megadják a binomiális eloszlás n·p átlagát és n·p·(1 − p) varianciáját, valamint N érték átlagának σ/√N standard hibáját. Egy játszma 1-et ér, ha ellenfele nyer, különben 0-t: átlag p, szórás σ = √(p·(1 − p)). A megnyert játszmák aránya N ilyen érték átlaga. Három standard hibánál messzebb csak nagyjából ezerből három sorozatban esik; ez a megengedett eltérés, 3·√(2/9)/√1000 osztva 2/3-dal = 6,71 %."
+          }
+        }
+      },
+      "symbols": {
+        "dice_chance": "annak valószínűsége, hogy X kocka egy játszmában többet mutat, mint Y kocka",
+        "dice_face": "X lapjai közül az x számot mutatók aránya",
+        "dice_two_b": "két B kocka számainak összege",
+        "dice_two_a": "két A kocka számainak összege",
+        "dice_share": "az N játszmából az ellenfél által megnyertek aránya",
+        "dice_wins": "az ellenfél által megnyert játszmák",
+        "dice_games": "lejátszott játszmák",
+        "dice_p": "annak valószínűsége, hogy az ellenfél megnyer egy játszmát",
+        "dice_error": "az arány standard hibája"
+      }
+    }
+  }
+}

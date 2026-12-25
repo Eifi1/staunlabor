@@ -1,0 +1,128 @@
+{
+  "experiments": {
+    "waterwheel": {
+      "at": {
+        "wheel": "Tutto intorno a una ruota pendono secchielli con un foro nel fondo. L'acqua entra in alto e gocciola in basso. Aperto il rubinetto, il secchiello in alto diventa pesante, la ruota si inclina e comincia a girare.",
+        "never": "Ora gira a lungo in un verso, rallenta, si ferma, e gira nell'altro – quando e quante volte non segue alcun ritmo. Non si ripete mai."
+      },
+      "views": {
+        "wheel": "La ruota idraulica con i suoi secchielli, in alto il rubinetto",
+        "butterfly": "Il percorso della ruota nello spazio dei suoi stati: la rotazione contro l'altezza della distribuzione dell'acqua – la farfalla di Lorenz",
+        "wheel_caption": "La ruota",
+        "butterfly_caption": "La farfalla di Lorenz",
+        "axes": "Assi",
+        "axes_low": "acqua più in basso",
+        "axes_high": "acqua più in alto",
+        "axes_ccw": "senso antiorario",
+        "axes_cw": "senso orario",
+        "axes_steady": "Qui la ruota girerebbe in modo uniforme"
+      },
+      "play": {
+        "title": "Aprire il rubinetto",
+        "hint": "Regoli il rubinetto su poca acqua, su di più e su molta, e guardi che cosa fa la ruota ogni volta.",
+        "tap": "Rubinetto",
+        "tap_hint": "ρ: quanta acqua entra, misurata rispetto alle perdite e al freno.",
+        "brake": "Freno",
+        "brake_hint": "σ: quanto frena l'asse, misurato rispetto all'inerzia della ruota e alle perdite.",
+        "turn_hint": "Oppure giri con il mouse o con il dito la leva del rubinetto e la manopola sull'asse, il freno. Quando la lascia, la ruota riparte dall'inizio.",
+        "regime_still": "Troppo poca acqua: le perdite la portano via prima che il secchiello in alto diventi abbastanza pesante. La ruota sta ferma.",
+        "regime_steady": "La ruota gira regolarmente in un verso – quale, lo decide la prima piccola spinta.",
+        "regime_chaotic": "Caos: la ruota non trova alcuna rotazione regolare. Cambia verso senza seguire uno schema.",
+        "regime_pattern": "La ruota cambia verso di continuo, ma secondo uno schema fisso che si ripete.",
+        "regime_starting": "In 200 secondi la ruota qui non trova ancora un andamento stabile.",
+        "rate": "Rotazione della ruota",
+        "rpm": "giri/min",
+        "hopf": "Instabile da un rubinetto di"
+      },
+      "model": {
+        "intro": "Ciò che conta è come l'acqua è distribuita attorno alla ruota – più precisamente, quanto il suo baricentro si trova di lato rispetto all'asse e sopra o sotto. Con questo e la rotazione della ruota si scrivono tre equazioni.",
+        "wheel": "La distribuzione dell'acqua gira con la ruota, l'acqua entra in alto e perde ovunque; la gravità fa girare la ruota quando l'acqua sta da un lato, e l'asse frena.",
+        "lorenz": "Con il tempo in unità delle perdite e scalate opportunamente, sono esattamente le equazioni di Lorenz, che egli ricavò nel 1963 da un modello del flusso dell'aria – con b = 1 invece di 8/3.",
+        "hopf": "Sopra questa portata nemmeno la rotazione regolare è più stabile: la ruota cambia verso di continuo, per lo più in modo caotico, con alcune portate secondo uno schema fisso. Anche al di sotto può restare caotica partendo da ferma, mentre la rotazione regolare reggerebbe."
+      },
+      "symbols": {
+        "ab": "come è distribuita l'acqua: di lato, e sopra contro sotto",
+        "omega": "la rotazione della ruota",
+        "k": "quanto in fretta perdono i secchielli",
+        "q": "quanta acqua entra in alto",
+        "nu": "il freno dell'asse",
+        "i": "il momento d'inerzia della ruota",
+        "r": "il raggio della ruota",
+        "x": "la rotazione in unità delle perdite",
+        "yz": "dove si trova il baricentro dell'acqua, scalato",
+        "sigma": "il freno rispetto a inerzia e perdite",
+        "rho": "la portata rispetto a freno e perdite"
+      },
+      "sweet": {
+        "lorenz": "La rotazione della ruota in 200 secondi. Nel 1963 Lorenz cercava un modello semplice del tempo atmosferico e trovò queste tre equazioni – e che differenze minime all'inizio rendono inutile la previsione dopo poco tempo. La ruota idraulica è quel modello da toccare.",
+        "chaotic": "In 200 secondi la ruota qui inverte il verso {{reversals}} volte, mai con lo stesso ritmo.",
+        "pattern": "In 200 secondi la ruota qui inverte il verso {{reversals}} volte, una volta avviata con un ritmo fisso: gli intervalli tra le inversioni si ripetono. Anche sopra la soglia del caos esistono portate così.",
+        "starting": "In 200 secondi la ruota qui non trova ancora un andamento stabile: se più tardi si calma, questo tempo non lo mostra.",
+        "steady": "Con questa portata, una volta avviata, la ruota gira regolarmente a {{rpm}} giri al minuto.",
+        "still": "Con questa portata la ruota resta ferma."
+      },
+      "chart": {
+        "time": "Tempo"
+      },
+      "computed": {
+        "system": "Tre equazioni del primo ordine, quelle di Lorenz, con il metodo di Runge-Kutta a passi di un centesimo del tempo di perdita. Riportate indietro, danno la rotazione della ruota e quanto è pieno ogni secchiello. Il test calcola le equazioni della ruota stessa in secondi e trova gli stessi numeri.",
+        "tau": "il tempo in unità delle perdite"
+      }
+    },
+    "checks": {
+      "cases": {
+        "waterwheel": {
+          "start": {
+            "title": "La prima spinta cresce",
+            "setting": "Rubinetto ρ = 28, freno σ = 10, come all'apertura della pagina: la ruota da ferma, piena in alto, spinta appena appena; misurato tra 1,5 s e 2,5 s.",
+            "reads": "Partendo da ferma, una piccola spinta cresce secondo il più grande autovalore delle equazioni con la ruota immobile, (−1 − σ + √((1 − σ)² + 4ρσ))/2 per tempo di perdita 1/K.",
+            "why": "Verifica rubinetto e freno nel ciclo dei passi temporali, finché la ruota è ancora quasi ferma: 2,37 al secondo, la spinta raddoppia ogni 0,29 s. Lo scarto di 3 · 10⁻⁵ viene per lo più dalla seconda parte, quella che si smorza, non ancora del tutto scomparsa dopo 1,5 s."
+          },
+          "steady": {
+            "title": "Poca acqua: rotazione regolare",
+            "setting": "Rubinetto ρ = 5, freno σ = 10; la ruota da ferma, letto alla fine dei 200 s che mostra la pagina.",
+            "reads": "Sopra ρ = 1 la ruota può girare regolarmente, con x = √(b(ρ − 1)) in unità delle perdite; per la ruota idraulica b = 1.",
+            "why": "Verifica i termini non lineari e la b della ruota: 3,82 giri/min. Con la b = 8/3 di Lorenz per l'aria sarebbero 6,24 giri/min.",
+            "step": "La prima fonte dà la rotazione regolare delle equazioni di Lorenz per qualsiasi b; che per la ruota idraulica b = 1 lo dice la seconda. Ritorno alla ruota: rotazione Ω = K·x, un giro vale 2π."
+          },
+          "threshold": {
+            "title": "La soglia del caos",
+            "setting": "Freno σ = 15 invece di 10; letto nel riquadro «Instabile da un rubinetto di».",
+            "reads": "Sopra ρ_H = σ(σ + b + 3)/(σ − b − 1) nemmeno la rotazione regolare è più stabile.",
+            "why": "Verifica la soglia che indica la pagina, con la b della ruota: 21,9 con σ = 15. Con la b = 8/3 di Lorenz vi si leggerebbe 27,4.",
+            "step": "Le prime due fonti danno la soglia per qualsiasi b; vi si inserisce la b = 1 della ruota idraulica, presa dalla terza."
+          },
+          "volume": {
+            "title": "Un volume di stati si restringe",
+            "setting": "Rubinetto ρ = 28, freno σ = 10: una minuscola scatola di stati, larga 2 · 10⁻⁵, attorno allo stato della ruota dopo 20 s, calcolata per altri 2,5 s come nella pagina.",
+            "reads": "Le equazioni di Lorenz contraggono ogni volume di stati con la stessa rapidità, con e^(−(σ + 1 + b)·K·t), ovunque si trovi la ruota.",
+            "why": "Verifica i tre smorzamenti in una volta, freno, perdite e la b della ruota, in pieno caos: dopo 2,5 s resta lo 0,248 % del volume. Lo scarto di 2 · 10⁻⁵ è l'errore del metodo di Runge-Kutta su questi 50 passi.",
+            "step": "Le fonti danno la contrazione per qualsiasi b, nel tempo τ di Lorenz; vi si inseriscono la b = 1 della ruota idraulica, presa dalla terza, e τ = K·t."
+          },
+          "wheel": {
+            "title": "Le equazioni della ruota stessa",
+            "setting": "Rubinetto ρ = 28, freno σ = 10, come all'apertura della pagina; letto dopo 12 s, dopo le prime due inversioni.",
+            "reads": "La distribuzione dell'acqua gira con la ruota, l'acqua entra in alto e perde ovunque; la gravità fa girare la ruota, l'asse frena. Qui calcolato in secondi, per una ruota di 0,5 m di raggio e un freno di 1 N·m·s.",
+            "why": "Verifica che le equazioni di Lorenz con b = 1 siano la ruota, conversione in giri compresa: 19,04 giri/min dopo 12 s. Qualsiasi altro raggio e qualsiasi altro freno con gli stessi σ e ρ danno lo stesso numero.",
+            "step": "La fonte scrive il freno come κ + Q_tot·R² e la gravità sulla ruota inclinata come g·sin α; qui si chiamano ν e g. Inerzia e portata seguono da σ = ν/(K·I) e ρ = π·g·r·q/(ν·K²)."
+          }
+        }
+      },
+      "symbols": {
+        "wheel_growth": "tasso di crescita della spinta",
+        "wheel_leak": "tasso di perdita dei secchielli, 0,2 al secondo",
+        "wheel_sigma": "il freno rispetto a inerzia e perdite, ν/(K·I)",
+        "wheel_rho": "il rubinetto: la portata rispetto a freno e perdite, π·g·r·q/(ν·K²)",
+        "wheel_b": "il terzo parametro di Lorenz; per la ruota idraulica 1",
+        "wheel_rpm": "il numero di giri della ruota",
+        "wheel_rhoH": "il rubinetto oltre il quale la rotazione regolare non è più stabile",
+        "wheel_volume": "volume di una piccola scatola di stati",
+        "wheel_ab": "come è distribuita l'acqua: di lato, e sopra contro sotto",
+        "wheel_rate": "la rotazione della ruota",
+        "wheel_inflow": "la portata che entra in alto",
+        "wheel_nu": "il freno dell'asse",
+        "wheel_radius": "il raggio della ruota"
+      }
+    }
+  }
+}

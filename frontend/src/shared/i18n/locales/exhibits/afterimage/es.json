@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "afterimage": {
+      "at": {
+        "stare": "Una cruz de color sobre fondo gris, con un punto en el centro. Durante veinte segundos mire solo el punto, moviendo los ojos lo menos posible.",
+        "blank": "Entonces la cruz desaparece y queda solo el gris vacío. Aun así, durante unos segundos vuelve a haber una cruz, pálida y de otro color. Nadie la ha dibujado.",
+        "wall": "También funciona con una pared clara: la cruz se mueve con la mirada y, cuanto más lejos está la pared, más parte de ella cubre. Lo que usted ve solo lo ve usted; la página no guarda ni envía nada."
+      },
+      "view_cross": "Una cruz de color sobre gris, en el centro el punto que hay que mirar",
+      "view_blank": "El campo gris vacío con el punto",
+      "view_preview": "A la izquierda la cruz verde, a la derecha la posimagen rosa sobre gris",
+      "view_guess": "La posimagen según el modelo y al lado el color opuesto",
+      "view_cones": "Lo que la cruz da a los tres tipos de conos y cómo responden luego al gris",
+      "view_hues": "Cuánto se aparta la posimagen del color opuesto, para cada tono: modelo y medición",
+      "view_time": "Cómo se forma la posimagen mientras se mira y cómo se apaga después",
+      "pair": {
+        "cross": "cruz",
+        "after": "posimagen",
+        "model": "según el modelo",
+        "opposite": "color opuesto",
+        "caption": "A la izquierda, la posimagen que el modelo espera cuando la cruz desaparece; a la derecha, para comparar, el color opuesto a la cruz, igual de pálido. ¿Cuál se parece más a la suya?"
+      },
+      "cones": {
+        "long": "L (ondas largas)",
+        "middle": "M (medias)",
+        "short": "S (ondas cortas)",
+        "given": "luz de la cruz",
+        "answer": "respuesta luego al gris",
+        "caption": "Para la cruz que ha elegido arriba. El 100 % es el gris (línea discontinua). El tipo que menos luz recibió de la cruz es el que después responde con más fuerza."
+      },
+      "hues": {
+        "axis": "Distancia de la posimagen al color opuesto",
+        "cross": "cruz",
+        "after": "posimagen",
+        "caption": "En horizontal, el tono de la cruz; debajo, como bandas de color, la cruz y la posimagen. La línea es el modelo, los puntos son medias de 50 a 52 personas (Witzel 2025) y la horizontal en 0° es el color opuesto. Discontinua: su cruz. Las bandas son más vivas que las posimágenes reales."
+      },
+      "time": {
+        "axis": "Intensidad de la posimagen",
+        "caption": "En el modelo: hasta la línea discontinua está la cruz, después el gris vacío. El punto es ahora."
+      },
+      "play": {
+        "title": "Mire hasta que desaparezca",
+        "hint": "En cuanto corra el tiempo, mire solo el punto. La cruz desaparece sola; siga entonces mirando el punto.",
+        "cross": "Color de la cruz",
+        "names": {
+          "pink": "rosa",
+          "orange": "naranja",
+          "yellow": "amarillo",
+          "green": "verde",
+          "turquoise": "turquesa",
+          "blue": "azul",
+          "violet": "violeta"
+        },
+        "hue": "Tono",
+        "hue_hint": "El ángulo en el círculo cromático (CIELUV): 0° rosa, 90° amarillo, 180° turquesa, 270° violeta. El color opuesto está 180° más allá. Todas las cruces son tan claras como el gris.",
+        "stare": "Tiempo mirando",
+        "stare_hint": "Cuánto tiempo permanece la cruz. En el modelo, más de 20 s ya casi no aportan nada.",
+        "wall": "Distancia de la pared",
+        "wall_hint": "Si después mira una pared en lugar del gris. Se supone que está a 50 cm de la pantalla.",
+        "caption": "La cruz y el campo son igual de claros. Una pantalla en modo nocturno o con filtro de color muestra otros colores.",
+        "answer": "Cruz: {{cross}}. Posimagen en el modelo: {{after}}, pálida. Los conos {{cones}} fueron los que menos luz recibieron de la cruz; ahora responden al gris un {{percent}} % más que los descansados.",
+        "after_tile": "Tono de la posimagen",
+        "off_tile": "Desvío del color opuesto",
+        "chroma_tile": "Croma de la posimagen",
+        "chroma_note": "la cruz: {{chroma}}",
+        "built_tile": "Formada, de la máxima",
+        "half_tile": "Medio apagada tras",
+        "wall_tile": "Anchura en la pared",
+        "status": {
+          "ready": "La cruz le espera. En cuanto corra el tiempo, mire solo el punto durante {{s}} s.",
+          "stare": "Mire el punto hasta que la cruz desaparezca.",
+          "blank": "La cruz ya no está, el campo es igual de gris en todas partes. Siga mirando el punto: ¿qué color ve?",
+          "done": "En el modelo la posimagen casi se ha apagado. Ahora aparece lo que esperaba el modelo: ¿ha visto el mismo color?",
+          "paused": "En pausa. Para una buena posimagen, lo mejor es empezar de nuevo."
+        }
+      },
+      "model": {
+        "intro": "El ojo tiene tres tipos de células sensibles al color, los conos: L para ondas largas, M para medias y S para cortas. Para el ojo, un color es solo cuánta luz recibe cada tipo. El modelo hace una única suposición: cada tipo se acostumbra por su cuenta a lo que recibe.",
+        "cones": "Los valores normalizados X, Y, Z de un color se convierten en cuánto excita a los tres tipos de conos (Hunt, Pointer y Estévez). La página divide cada valor por el del gris, de modo que el gris es 1 para los tres.",
+        "answer": "Así responde un tipo de cono al gris después de mirar; descansado, sería 1. El que recibió mucho responde con menos fuerza; el que recibió poco, con más: un factor por tipo, según Johannes von Kries. Las tres respuestas vuelven a dar un color, la posimagen.",
+        "green": "Con la cruz verde de la página, los conos S reciben solo el 48 % de la luz que les da el gris. Tras 20 s responden al gris con un 127 %, los L con un 104 % y los M con un 98 %: más azul, algo más de rojo, algo menos de verde; es decir, un rosa pálido.",
+        "time": "Hasta dónde ha llegado la adaptación: crece mientras se mira y luego decae con la misma constante de tiempo. No pasa de 30/71: en el experimento de Witzel los discos tenían croma 71, las posimágenes se compararon con colores de croma 30, y él supuso esa misma adaptación.",
+        "time_numbers": "En 1993 Kelly y Martinez-Uriegas midieron constantes de tiempo de 4 a 8 s; la página toma el valor medio. Así, tras 20 s se ha formado el 96 % de la posimagen más fuerte (con 4 s sería el 99 %, con 8 s el 92 %); después se pierde la mitad cada 4,2 s.",
+        "wall": "La posimagen permanece en el mismo lugar de la retina, así que conserva su ángulo. En una pared a la distancia D cubre por eso D/d veces la anchura de la cruz; con d = 50 cm y D = 2 m, cuatro veces.",
+        "wall_note": "Emil Emmert lo describió en 1881. Sin embargo, el tamaño que uno cree ver crece bastante menos de lo que dice esta geometría.",
+        "dispute": "Dónde se origina la posimagen, en el ojo o en el cerebro, se discutió mucho tiempo. En 2012 Zaidi y otros midieron en retinas de primates que también las células ganglionares, detrás de los conos, reaccionan de rebote cuando acaba el estímulo. A partir de los colores que ve la gente, Witzel concluye en 2025 que los conos fijan el tono y que las etapas posteriores transmiten la señal.",
+        "mixing": "Cómo se mezcla la luz de colores lo muestra"
+      },
+      "computed": {
+        "system": "Todo depende de una magnitud, la adaptación s. Al mirar la cruz tiende a 30/71 y en el gris vacío a 0, tanto más deprisa cuanto más lejos está de su meta: una ecuación diferencial lineal de primer orden.",
+        "rate": "La adaptación se acerca a su meta con la constante de tiempo τ. La meta es 30/71 mientras está la cruz y 0 en el gris.",
+        "solved": "No se simula nada: la solución son las dos curvas exponenciales de arriba y los colores salen de fórmulas cerradas. Todas las cruces tienen la claridad 70 de la medición y su croma 71; donde una pantalla no puede mostrarlo, como en el turquesa, la página busca por bisección el mayor posible.",
+        "left_out": "Se deja fuera: sus propios conos (se calcula con un ojo medio normalizado; quien ve los colores de otro modo ve también otras posimágenes), los pequeños movimientos del ojo, los bordes de la cruz, las partes más rápidas y más lentas de la adaptación y todo lo que la retina y el cerebro hacen después con la señal de los conos."
+      },
+      "sweet": {
+        "trick": "El color sale de sus propios ojos. El gris vacío envía la misma luz en todas partes, pero donde estaba la cruz los tres tipos de conos se han adaptado de forma desigual y responden de forma desigual. Manda el tipo que menos recibió de la cruz: es el más fresco.",
+        "opposite": "A menudo se lee que la posimagen muestra el color opuesto: del rojo sale verde, del azul amarillo. Lo medido es otra cosa. En un experimento de Witzel, la gente llamó azul a la posimagen de un rojo intenso, morada a la del amarillo, morada o rosa a la del verde y naranja o marrón a la del azul. Como predomina el tipo menos estimulado, los tonos se agrupan en tres conjuntos.",
+        "numbers": "Con el naranja, la posimagen medida está a 15° del color opuesto; en el modelo, a 12°. En los 24 tonos medidos, el modelo falla típicamente en 3,9° y el color opuesto en 6,8°. Nada se ha ajustado a los tonos; solo se ha tomado lo pálidos que eran los colores de comparación. La regla del color opuesto no es, pues, una tontería, pero no es exacta y no explica nada."
+      },
+      "symbols": {
+        "LMS": "excitación de los tres tipos de conos",
+        "XYZ": "valores normalizados del color (CIE 1931)",
+        "a": "respuesta de los conos k al gris, 1 si están descansados",
+        "i": "excitación de los conos k por la cruz, dividida por la del gris",
+        "s": "adaptación, de 0 a 30/71",
+        "t": "tiempo mirando la cruz",
+        "tp": "tiempo desde que desapareció la cruz",
+        "tau": "constante de tiempo",
+        "B": "anchura de la posimagen en la pared",
+        "b": "anchura de la cruz",
+        "D": "distancia de la pared al ojo",
+        "d": "distancia de la pantalla al ojo",
+        "sinf": "meta de la adaptación: 30/71 con la cruz, 0 en el gris"
+      }
+    },
+    "checks": {
+      "cases": {
+        "afterimage": {
+          "orange": {
+            "title": "Tras el naranja: medido 240,3°",
+            "setting": "Una cruz de tono 45°, mirada 30 s como en el experimento.",
+            "reads": "Los participantes eligieron entre nueve colores de comparación el más parecido a la posimagen; de media fue el tono 240,3°, a 15,3° del color opuesto.",
+            "why": "Comprueba el modelo con personas. La página da 237,1°, algo más de 3° de diferencia; se admite un 2 %, casi 5°. El simple color opuesto, 225°, no pasaría."
+          },
+          "blue": {
+            "title": "Tras el azul: medido 48,6°",
+            "setting": "Una cruz de tono 240°, mirada 30 s como en el experimento.",
+            "reads": "El tono medio de la posimagen fue 48,6°, a 11,4° del color opuesto, hacia el otro lado que con el naranja.",
+            "why": "Comprueba que el modelo también se desvía hacia el otro lado. La página da 47,1°; se admite un 10 %, casi 5°. El color opuesto sería 60°."
+          },
+          "all_hues": {
+            "title": "Los 24 tonos: concordancia 0,81",
+            "setting": "24 cruces alrededor del círculo cromático, cada 15°, y para cada una la desviación del color opuesto. La página muestra una de ellas.",
+            "reads": "Entre las desviaciones medidas y las de su modelo de conos, Witzel halló una correlación de 0,81, con un intervalo de confianza de 0,61 a 0,92.",
+            "why": "Comprueba el modelo de la página en todo el círculo: da 0,84. Sus curvas de conos difieren un poco de las de la fuente, de ahí que no coincida del todo; se admite hasta el extremo superior de su intervalo."
+          },
+          "blue_cones": {
+            "title": "Los conos S descansados: 1,267",
+            "setting": "La cruz verde de la página, mirada 20 s.",
+            "reads": "La fuente pone la excitación por la cruz donde suele ir la del fondo: gris entre cruz, para cada tipo de cono por separado.",
+            "why": "Comprueba la cadena del color a la respuesta. A mano: 48,3 % de la luz, 30/71 · 0,964 = 0,407 de adaptación, 1/(1 − 0,407 · 0,517) = 1,267.",
+            "step": "La fuente calcula con una adaptación completa a un color más pálido. La página recorre en cambio la fracción 30/71 · (1 − e^(−t/τ)) del camino del gris a la cruz, en línea recta en cada tipo de cono."
+          },
+          "build_up": {
+            "title": "Tras veinte segundos: 96,4 %",
+            "setting": "Una cruz mirada 20 s; cuánto de la posimagen más fuerte hay entonces.",
+            "reads": "Las posimágenes de color y las acromáticas se forman y decaen exponencialmente, con una constante de tiempo de 4 a 8 s.",
+            "why": "Comprueba la formación con el valor medio, 6 s: 1 − e^(−20/6) = 96,4 %. Con 4 s sería el 99,3 %, con 8 s el 91,8 %; por eso se admite un 5 %."
+          },
+          "wall": {
+            "title": "En la pared a dos metros: cuatro veces más ancha",
+            "setting": "La cruz mirada desde 50 cm y después una pared a 2 m.",
+            "reads": "Emmert observó que una posimagen parece mayor sobre una superficie más lejana. Pero el tamaño percibido crece mucho menos de lo que predice la geometría.",
+            "why": "Comprueba cuánta pared cubre la posimagen: 2 m / 0,5 m = 4. No comprueba lo grande que a usted le parece.",
+            "step": "La fuente no da la razón como fórmula. La posimagen está fija en la retina y conserva su ángulo; con el mismo ángulo, las anchuras crecen como las distancias, B/b = D/d."
+          }
+        }
+      },
+      "symbols": {
+        "afterimage_h": "tono de la posimagen",
+        "afterimage_a": "respuestas de los tres tipos de conos al gris",
+        "afterimage_r": "concordancia (correlación), como máximo 1",
+        "afterimage_x": "desviación medida del color opuesto para la cruz k",
+        "afterimage_y": "la misma desviación en el modelo",
+        "afterimage_i": "luz de la cruz para los conos S, dividida por la del gris",
+        "afterimage_aS": "respuesta de los conos S al gris",
+        "afterimage_t": "tiempo mirando la cruz",
+        "afterimage_tau": "constante de tiempo",
+        "afterimage_B": "anchura de la posimagen en la pared",
+        "afterimage_b": "anchura de la cruz",
+        "afterimage_D": "distancia de la pared al ojo",
+        "afterimage_d": "distancia de la pantalla al ojo"
+      }
+    }
+  }
+}

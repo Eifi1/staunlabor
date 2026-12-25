@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "chromatography": {
+      "at": {
+        "stroke": "Auf einem Papierstreifen ist ein Strich mit schwarzem Filzstift. Der Streifen steht mit dem Fuss im Wasser, der Strich ist knapp darüber. Das Wasser steigt im Papier hoch, erreicht den Strich und nimmt seine Farbe mit. Dabei wird aus Schwarz Blau, Rot und Gelb.",
+        "pens": "Vier Stifte stehen zur Wahl, zwei davon sind schwarz. Auf dem Papier sehen sie gleich aus, gemischt sind sie verschieden. Das Wasser zeigt, welcher es war. Die Mischungen sind erfunden; echte Stifte haben andere. Das geht nur mit wasserlöslicher Tinte: Der Strich eines wasserfesten Stifts bleibt im Wasser stehen.",
+        "tsvet": "Um 1900 trennte der Botaniker Michail Zwet so die Farbstoffe aus Blättern, in Kalziumkarbonat statt auf Papier. 1906 nannte er das Verfahren im Druck Chromatographie, Farbschreibung. Im Labor haben andere Formen das Papier heute meist abgelöst, etwa dünne Schichten auf Platten."
+      },
+      "view_strip": "Ein Papierstreifen in einem Glas mit Wasser, darauf die Farbstoffe des Stifts; daneben auf gleicher Höhe die Moleküle jedes Farbstoffs unter ihrer Glockenkurve",
+      "view_trick": "Diagramm über dem Weg des Wassers: Der Abstand zweier Flecken ist eine Gerade, ihre Breite eine Kurve, die immer flacher wird",
+      "dyes": {
+        "blue": "Blau",
+        "red": "Rot",
+        "yellow": "Gelb",
+        "turquoise": "Türkis",
+        "violet": "Violett",
+        "orange": "Orange"
+      },
+      "scene": {
+        "water": "Wasser",
+        "rf": "Rf {{rf}}",
+        "scale": "mm"
+      },
+      "chart": {
+        "gap": "Abstand",
+        "width": "Breite",
+        "apart": "getrennt",
+        "way": "Weg des Wassers über den Strich hinaus, mm",
+        "caption": "Blau und Rot des schwarzen Stifts: der Abstand der beiden Flecken und ihre mittlere Breite. Auf der grauen Fläche ist der Abstand mindestens anderthalbmal so gross wie die Breite."
+      },
+      "play": {
+        "title": "Ein Strich im steigenden Wasser",
+        "hint": "Lassen Sie das Wasser steigen. In jeder Sekunde vergehen zwei Minuten. Vergleichen Sie dann die beiden schwarzen Stifte.",
+        "draw": "Neu auslosen",
+        "to_apart": "Bis sie getrennt sind",
+        "pen": "Stift",
+        "pens": {
+          "black": "schwarz",
+          "other": "schwarz, anderer",
+          "green": "grün",
+          "red": "rot"
+        },
+        "time": "Zeit im Wasser",
+        "time_hint": "Das Wasser wird immer langsamer: Für die doppelte Höhe braucht es viermal so lang.",
+        "hold": "Halt am Papier",
+        "hold_hint": "Ein anderes Papier oder eine andere Flüssigkeit. Bei 2 haftet jeder Farbstoff doppelt so lange wie hier üblich, bei 0.5 halb so lange.",
+        "stroke": "Breite des Strichs",
+        "stroke_hint": "So breit wie der Strich ist jeder Fleck schon am Anfang.",
+        "step": "Weg pro Los",
+        "step_hint": "Nach jedem solchen Stück Weg entscheidet das Los neu, ob ein Molekül mitfährt. Der halbe Millimeter ist angenommen. Je kürzer das Stück, desto schmaler die Flecken.",
+        "caption": "Links der Streifen im Glas. Rechts, auf gleicher Höhe, die Farbstoffe einzeln: Punkte sind ausgeloste Moleküle, die Kurve ist die Rechnung. Die Skala zählt ab dem Strich. Rf ist der Teil des Wasserwegs, den ein Farbstoff schafft.",
+        "way_tile": "Wasser über dem Strich",
+        "dye_tile": "{{dye}}, Weg",
+        "rf_note": "Rf {{rf}}",
+        "gap_tile": "Abstand der nächsten zwei",
+        "width_tile": "Ihre mittlere Breite",
+        "resolution_tile": "Auflösung Rs",
+        "apart_tile": "Alle getrennt nach",
+        "status": {
+          "start": "Der Strich ist noch trocken. Lassen Sie das Wasser steigen.",
+          "below": "Das Wasser steht {{front}} mm hoch und hat den Strich noch nicht erreicht.",
+          "single": "Das Wasser ist {{way}} mm über den Strich hinaus. In diesem Stift ist nur ein Farbstoff: Sein Fleck ist {{width}} mm breit und bleibt einer.",
+          "together": "Das Wasser ist {{way}} mm über den Strich hinaus. Die beiden nächsten Farbstoffe laufen noch ineinander: {{gap}} mm Abstand, {{width}} mm Breite, je {{percent}} % auf der falschen Seite.",
+          "apart": "Das Wasser ist {{way}} mm über den Strich hinaus, und alle Farbstoffe sind getrennt. Die beiden nächsten haben {{gap}} mm Abstand bei {{width}} mm Breite.",
+          "never": "So werden sie in den 40 Minuten dieses Streifens nicht getrennt."
+        }
+      },
+      "model": {
+        "intro": "Papier besteht aus Fasern mit feinen Zwischenräumen, und in ihnen steigt das Wasser hoch. Ein Farbstoffmolekül ist abwechselnd im Wasser und am Papier. Im Wasser fährt es mit, am Papier bleibt es stehen. Wie lange es haftet, ist bei jedem Farbstoff anders.",
+        "front": "Das Wasser steigt mit der Wurzel der Zeit (Gesetz von Lucas und Washburn). Für die doppelte Höhe braucht es viermal so lang.",
+        "front_numbers": "Für ein übliches Papier für Chromatographie sind 130 mm in 30 Minuten angegeben. Die ersten 65 mm davon schafft das Wasser schon in 7.5 Minuten. Der Strich ist 15 mm über dem Wasser und wird nach 24 Sekunden erreicht.",
+        "rf": "k vergleicht die Zeit am Papier mit der Zeit im Wasser. Daraus folgt Rf, der Anteil der Zeit im Wasser. Die Mitte eines Flecks kommt Rf-mal so weit wie das Wasser.",
+        "rf_numbers": "Das Blau dieser Seite hat Rf 0.70, das Rot 0.50 und das Gelb 0.30. Ist das Wasser 100 mm über den Strich hinaus, sind die Farben also 70, 50 und 30 mm weit. Diese Werte sind erfunden: Eine Tabelle für echte Stiftfarben auf Papier in Wasser fand sich nicht. Echte Werte hängen auch von Papier, Flüssigkeit und Temperatur ab.",
+        "walk": "Nicht alle Moleküle eines Farbstoffs kommen gleich weit. Die Seite teilt den Weg in Stücke von einem halben Millimeter. Bei jedem Stück entscheidet für jedes Molekül das Los: Mit der Wahrscheinlichkeit Rf fährt es mit, sonst bleibt es stehen. Auch Martin und Synge zerlegten den Weg für ihre Theorie in Stücke, in denen sich der Stoff zwischen beiden Seiten verteilt. Der halbe Millimeter ist hier angenommen, und von ihm hängt ab, wie breit die Flecken werden.",
+        "width": "Die Breite eines Flecks, gezählt als vier Standardabweichungen: Darin liegen 95 % der Moleküle. Unter der Wurzel stehen die Breite des Strichs und das, was das Los dazugibt.",
+        "width_numbers": "Ist das Wasser 100 mm über den Strich hinaus, sind das 200 Lose. Das Blau ist dann 13.1 mm breit und das Rot 14.3 mm. Nach einem Viertel dieses Wegs waren es 6.8 und 7.3 mm, also schon gut halb so viel.",
+        "resolution": "Die Auflösung Rs vergleicht den Abstand zweier Flecken mit ihrer mittleren Breite. Ab 1.5 heissen sie auf dieser Seite getrennt: Dann liegen von jedem Farbstoff noch 0.13 % auf der Seite des anderen.",
+        "resolution_numbers": "Mit diesen Annahmen ist der schwarze Stift nach 26 Minuten getrennt, wenn das Wasser 105 mm über den Strich hinaus ist. Beim grünen Stift dauert es 3 Minuten, denn seine beiden Farbstoffe haften sehr verschieden stark."
+      },
+      "computed": {
+        "system": "Die Flecken folgen direkt aus den Formeln, ohne kleine Zeitschritte. Die Punkte daneben sind ausgelost, 150 Moleküle für jeden Farbstoff. Jedes hat für jedes Stück Weg ein eigenes Los. Sie sollen sich unter die Kurve der Formel legen.",
+        "lot": "Der Ort eines Moleküls: sein Platz im Strich und dazu alle Stücke, bei denen das Los es mitfahren liess.",
+        "tail": "Der Teil einer Glockenkurve, der jenseits der Grenze liegt. Die Grenze liegt dort, wo beide Flecken gleich viele Standardabweichungen entfernt sind, nämlich 2 Rs.",
+        "cling": "Warum ein Farbstoff im Wasser überhaupt am Papier haftet, beantwortet diese Seite nicht. Die Website Chemguide schreibt, sie habe für Wasser keine einfache Erklärung gefunden. Hier steht nur, wie stark er haftet.",
+        "left_out": "Im Modell zählt jedes Stück Weg gleich viel. In Wirklichkeit wird das Wasser beim Steigen langsamer, und die Stücke sind nicht alle gleich. Weggelassen sind auch die Schwerkraft, die Verdunstung, das Verlaufen der Farbe zur Seite und die Schweife, die echte Flecken oft nachziehen."
+      },
+      "sweet": {
+        "trick": "Warum trennt das Wasser die Farben, statt sie nur zu verschmieren? Der Abstand zweier Flecken wächst mit dem Weg, ihre Breite nur mit der Wurzel des Wegs. Dass das Blau öfter mitfährt als das Rot, zählt bei jedem Stück. Glück und Pech eines Moleküls gleichen sich über viele Lose zum Teil aus.",
+        "numbers": "Nach 25 mm Wasserweg stehen Blau und Rot 5 mm auseinander und sind 7.1 mm breit: Sie laufen ineinander. Nach 100 mm sind es 20 mm Abstand bei 13.7 mm Breite. Ein längerer Weg trennt also besser, obwohl die Flecken breiter werden.",
+        "hold": "Zu fest ist dabei so schlecht wie zu lose. Haftet alles viermal so lange oder nur ein Viertel so lange, sind die drei Farbstoffe des schwarzen Stifts im Modell auch nach 40 Minuten nicht getrennt.",
+        "black": "Und woraus besteht schwarze Tinte? Sie kann ein Gemisch bunter Farbstoffe sein. Jeder verschluckt einen Teil des Lichts, und liegen alle übereinander, bleibt kaum etwas übrig. Welche es sind, ist von Stift zu Stift verschieden."
+      },
+      "symbols": {
+        "h": "Höhe des Wassers im Papier",
+        "t": "Zeit im Wasser",
+        "Rf": "Anteil der Zeit, die ein Farbstoff im Wasser ist",
+        "k": "Zeit am Papier geteilt durch Zeit im Wasser",
+        "x": "Weg der Mitte eines Flecks",
+        "l": "Weg des Wassers über den Strich hinaus",
+        "w": "Breite eines Flecks",
+        "s": "Breite des Strichs, 2",
+        "delta": "Weg pro Los, 0.5",
+        "Rs": "Auflösung zweier Flecken",
+        "xs": "Wege der beiden Flecken",
+        "ws": "Breiten der beiden Flecken",
+        "y": "Ort eines Moleküls über der Mitte des Strichs",
+        "y0": "sein Platz im Strich am Anfang",
+        "n": "Zahl der Lose bis jetzt",
+        "z": "1, wenn es beim i-ten Los mitfährt, sonst 0",
+        "q": "Anteil jedes Farbstoffs auf der falschen Seite",
+        "u": "Abstand von der Mitte in Standardabweichungen"
+      }
+    },
+    "checks": {
+      "cases": {
+        "chromatography": {
+          "water": {
+            "title": "Nach 7.5 Minuten: 65 mm",
+            "setting": "Schwarzer Stift, 7.5 Minuten.",
+            "reads": "Espinosa u. a.: Im Papier steigt Wasser in 30 Minuten 130 mm. Kalish u. a.: Der Weg des Wassers ist proportional zur Wurzel der Zeit.",
+            "why": "Prüft, wie das Wasser steigt: ein Viertel der Zeit, die halbe Höhe. Bis auf Rundungsfehler exakt."
+          },
+          "held": {
+            "title": "Dreimal so lange am Papier: 25 mm",
+            "setting": "Roter Stift, Halt am Papier 3, das Wasser 100 mm über dem Strich.",
+            "reads": "Wikipedia: Aus k, der Zeit am Papier im Verhältnis zur Zeit im Wasser, folgt R = 1/(1 + k). Rf ist der Weg des Stoffs geteilt durch den Weg des Wassers.",
+            "why": "Prüft, wie weit ein Fleck kommt. Mit k = 3 ist der Farbstoff ein Viertel der Zeit im Wasser. Bis auf Rundungsfehler exakt."
+          },
+          "tosses": {
+            "title": "Hundert Münzwürfe: 10 mm breit",
+            "setting": "Roter Stift, Strich ohne Breite, 0.5 mm pro Los, das Wasser 50 mm über dem Strich.",
+            "reads": "LibreTexts: Teilchen bleiben stehen oder fahren mit, und aus dem Band wird eine Glockenkurve; ihre Breite sind vier Standardabweichungen. Wikipedia: Die Varianz von n Losen mit der Chance p ist n p (1 − p).",
+            "why": "Prüft die ausgelosten Moleküle an der Formel, 20 Ziehungen zu 150. Ihre Breite schwankt um rund 1.3 %; erlaubt sind 4 %.",
+            "step": "50 mm sind 100 Lose. Das Rot fährt mit der Chance ½ mit, wie bei einer Münze. Die Standardabweichung ist √(100 · ½ · ½) = 5 Stücke, also 2.5 mm, und viermal so viel ist die Breite."
+          },
+          "neighbours": {
+            "title": "Blau neben Rot: Auflösung 1.48",
+            "setting": "Schwarzer Stift, Strich ohne Breite, 0.5 mm pro Los, das Wasser 100 mm über dem Strich.",
+            "reads": "LibreTexts: Die Auflösung ist der doppelte Abstand geteilt durch die Summe der beiden Breiten.",
+            "why": "Prüft, wie gut zwei Flecken getrennt sind: 20 mm Abstand bei 12.96 und 14.14 mm Breite. Bis auf Rundungsfehler exakt."
+          },
+          "four_times": {
+            "title": "Viermal so weit: doppelt so gut getrennt",
+            "setting": "Grüner Stift, Strich ohne Breite, 0.5 mm pro Los, das Wasser 120 mm über dem Strich.",
+            "reads": "LibreTexts: Die Auflösung wächst mit der Wurzel der Zahl der Böden, und die Zahl der Böden mit der Länge.",
+            "why": "Prüft den Trick der Seite: Bei 30 mm ist die Auflösung von Hand 1.69, bei 120 mm das Doppelte. Bis auf Rundungsfehler exakt."
+          },
+          "overlap": {
+            "title": "Auflösung 1.5: 0.13 % auf der falschen Seite",
+            "setting": "Grüner Stift, Strich 0.8 mm breit, 0.5 mm pro Los, das Wasser 24 mm über dem Strich.",
+            "reads": "LibreTexts: Bei gleich grossen Flecken und Auflösung 1.50 überlappen nur 0.13 %.",
+            "why": "Prüft, ab wann Farbstoffe hier getrennt heissen. Die Quelle nennt zwei Ziffern, die Rechnung ergibt 0.135 %; erlaubt sind 5 %."
+          }
+        }
+      },
+      "symbols": {
+        "chromatography_h": "Höhe des Wassers",
+        "chromatography_x": "Weg der Mitte des Flecks",
+        "chromatography_l": "Weg des Wassers über den Strich hinaus",
+        "chromatography_k": "Zeit am Papier geteilt durch Zeit im Wasser, 3",
+        "chromatography_w": "Breite des Flecks",
+        "chromatography_delta": "Weg pro Los, 0.5",
+        "chromatography_n": "Zahl der Lose, 100",
+        "chromatography_R": "Chance mitzufahren, ½",
+        "chromatography_Rs": "Auflösung zweier Flecken",
+        "chromatography_xs": "Wege der beiden Flecken",
+        "chromatography_ws": "Breiten der beiden Flecken",
+        "chromatography_q": "Anteil jedes Farbstoffs auf der falschen Seite"
+      }
+    }
+  }
+}

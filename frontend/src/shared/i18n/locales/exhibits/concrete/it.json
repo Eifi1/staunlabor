@@ -1,0 +1,193 @@
+{
+  "experiments": {
+    "concrete": {
+      "at": {
+        "cube": "Cemento, acqua, sabbia e ghiaia sono appena stati mescolati. Un cubo di questo impasto sta in una vasca d’acqua. Non si scioglie. Diventa più duro giorno dopo giorno.",
+        "wall": "Accanto c’è un muro dello stesso calcestruzzo nella sua cassaforma. Nessuno lo scalda, eppure il suo centro diventa caldo.",
+        "model": "La pagina calcola con un modello di un cemento comune. Mostra il principio e non è una ricetta per costruire."
+      },
+      "view_scene": "Un muro di calcestruzzo in sezione con la sua temperatura, accanto un cubo di calcestruzzo in acqua o asciugato",
+      "view_course": "La temperatura del muro e la resistenza del cubo in 28 giorni",
+      "view_water": "Dove si trova l’acqua di un metro cubo di calcestruzzo in 28 giorni",
+      "scene": {
+        "middle": "Centro: {{t}} °C",
+        "wall": "Muro: spesso {{d}} m",
+        "air": "Aria: {{t}} °C",
+        "cube": "Cubo: {{f}} MPa",
+        "wet": "in acqua",
+        "dry": "asciugato"
+      },
+      "chart": {
+        "middle": "centro del muro",
+        "face": "superficie del muro",
+        "cube": "il suo cubo",
+        "wet": "sempre in acqua",
+        "days": "giorni dall’impasto",
+        "caption": "Sopra la temperatura del muro, al centro e in superficie. Sotto la resistenza del suo cubo; tratteggiata quella di un cubo che resta sempre in acqua. La linea verticale è il momento attuale."
+      },
+      "water": {
+        "solid": "nella pietra: {{kg}} kg",
+        "gel": "nei pori più fini: {{kg}} kg",
+        "free": "in avanzo: {{kg}} kg",
+        "caption": "L’acqua in un metro cubo di calcestruzzo con 300 kg di cemento e 150 kg d’acqua, in 28 giorni a 20 °C. Non è sparito niente. È solo altrove."
+      },
+      "play": {
+        "title": "Aspettare 28 giorni in mezzo minuto",
+        "hint": "Avvii l’orologio. Poi tolga il cubo prima dall’acqua e lo asciughi, oppure renda più spesso il muro.",
+        "to_end": "28 giorni",
+        "days": "giorni",
+        "wet": "Cubo in acqua",
+        "wet_hint": "Dopo viene tolto e asciugato. Con 28 resta in acqua fino alla fine.",
+        "water": "Acqua per chilogrammo di cemento",
+        "water_hint": "Tanta acqua entra nell’impasto. Il segno: da 0,42 in su, secondo Powers, ci sarebbe acqua per tutto il cemento.",
+        "thick": "Spessore del muro",
+        "thick_hint": "Più il muro è spesso, più lunga è la strada del calore verso l’esterno.",
+        "air": "Aria e acqua",
+        "air_hint": "A questa temperatura sono l’aria, la vasca e il calcestruzzo fresco.",
+        "caption": "A sinistra il muro in sezione: più è caldo, più è arancione. La linea spessa è la temperatura attraverso il muro, quella tratteggiata la temperatura dell’aria. A destra il cubo: più cemento ha reagito, più è scuro.",
+        "cube_title": "Il cubo",
+        "now_tile": "Resistenza ora",
+        "end_tile": "Dopo 28 giorni",
+        "reacted_tile": "Cemento che ha reagito",
+        "solid_tile": "Acqua diventata pietra",
+        "wall_title": "Il centro del muro",
+        "peak_tile": "Massima",
+        "when_tile": "Tempo dall’impasto",
+        "gap_tile": "Allora più caldo della superficie",
+        "most_tile": "Aumento senza perdite di calore",
+        "speeds": {
+          "6": "6 ore al secondo",
+          "24": "1 giorno al secondo",
+          "96": "4 giorni al secondo"
+        },
+        "status": {
+          "mixed": "Appena impastati: il cubo e il muro sono a {{t}} °C e ancora molli.",
+          "wet": "Dopo {{d}} giorni il cubo ha {{f}} MPa. È in acqua e continua a indurire.",
+          "end": "Dopo {{d}} giorni in acqua il cubo ha {{f}} MPa.",
+          "dry": "Il cubo è asciutto dal giorno {{d}} e resta a {{f}} MPa. In acqua arriverebbe a {{wet}} MPa in 28 giorni.",
+          "wall": "Il centro del muro è a {{t}} °C, {{over}} K più dell’aria."
+        }
+      },
+      "sweet": {
+        "answer": "Il calcestruzzo diventa duro perché il cemento reagisce con l’acqua. Tra i granelli cresce una sostanza nuova e solida, il gel di cemento. Per questo l’acqua non se ne va. Dei 150 kg in un metro cubo, in questo modello dopo 28 giorni 48 kg sono nella pietra stessa e 39 kg nei suoi pori più fini.",
+        "under": "Per questo il calcestruzzo indurisce anche sott’acqua. Se si asciuga troppo presto, al cemento manca l’acqua e non guadagna più resistenza. Un cubo asciutto dopo un giorno resta nel modello a 5,7 MPa invece di 24,1 MPa.",
+        "too_much": "Troppa acqua però fa male. Quella che il cemento non lega lascia pori più grossi, che indeboliscono il calcestruzzo. Con 0,4 kg d’acqua per chilogrammo di cemento il cubo del modello ha 32,0 MPa dopo 28 giorni, con 0,7 kg solo 14,8 MPa. Il calcestruzzo vero è di solito più resistente di quello del modello; qui conta il confronto.",
+        "dam": "Nelle opere spesse il calore diventa un problema, perché il calcestruzzo può fessurarsi se dentro e fuori non è ugualmente caldo. Per la diga di Hoover, negli Stati Uniti, gli ingegneri calcolarono che, gettata in un pezzo solo, avrebbe impiegato 125 anni a raffreddarsi. Perciò fu costruita a colonne separate e raffreddata con acqua nei tubi."
+      },
+      "model": {
+        "intro": "Il cemento è macinato fine. Ogni granello reagisce con l’acqua dall’esterno verso l’interno. Il modello chiede prima quale parte del cemento ha già reagito. Da lì seguono l’acqua legata, il calore e la resistenza.",
+        "degree": "La parte α che ha reagito all’inizio cresce appena, poi in fretta, poi sempre più lentamente verso un limite. Il limite dipende da quanta acqua c’è.",
+        "degree_numbers": "Con metà acqua rispetto al cemento può reagire il 74 %; dopo 28 giorni a 20 °C è il 69 %. La formula del limite è una media su molti cementi. Per il cemento di cui qui si usano gli altri valori fu misurato 0,887, più dello 0,743 della formula.",
+        "age": "Il caldo accelera la reazione. Non conta l’orologio ma l’età equivalente: un’ora alla temperatura T vale tante ore a 20 °C.",
+        "age_numbers": "A 5 °C un’ora vale solo 0,40 ore. Così 28 giorni freddi valgono 11 giorni a 20 °C. A 35 °C vale 2,3 ore.",
+        "water": "Ogni grammo di cemento che reagisce fissa 0,23 g d’acqua nella pietra e ne trattiene 0,19 g nei pori del gel. È il modello di Powers.",
+        "water_numbers": "Insieme sono 0,42 g. Con meno acqua nell’impasto non basta per tutto il cemento, se non arriva acqua da fuori. Anche con acqua a sufficienza, in questa pagina non reagisce tutto il cemento: secondo la formula del limite è al massimo il 71 % con 0,42 e l’81 % con 0,7.",
+        "strength": "La resistenza f è la pressione a cui il cubo si rompe. Dipende da quale parte dello spazio tra i granelli è riempita dal gel. I numeri sono adattati a prove su calcestruzzo tenuto in acqua di calce.",
+        "strength_numbers": "1 MPa è circa il peso di 10 kg su ogni centimetro quadrato. In quelle prove c’erano da 0,30 a 0,40 kg d’acqua per 1 kg di cemento. Per più acqua la pagina prolunga la formula. Il cubo qui è nettamente più debole del calcestruzzo vero: con 0,4 kg d’acqua arriva a 32,0 MPa dopo 28 giorni, nelle prove erano 47,3. Con 0,5 kg sono 24,1 MPa; per un calcestruzzo tipico Wikipedia indica 35. Dipende soprattutto dal limite medio: con lo 0,887 misurato invece di 0,743 sarebbero 33,2 MPa.",
+        "rise": "Se non si perdesse calore, il calcestruzzo si scalderebbe di tanto finché tutto il cemento che può reagire ha reagito.",
+        "rise_numbers": "Sarebbero 48 K. Con aria a 20 °C il centro di un muro di 20 cm arriva nel modello a 32 °C, quello di un muro di 1 m a 52 °C, quello di un muro di 2 m a 60 °C. In 28 giorni a 20 °C un metro cubo libera circa 30 kWh.",
+        "compost": "Anche qui qualcosa si scalda dall’interno, tanto più quanto è spesso:",
+        "heatpack": "Qui un liquido diventa solido e si scalda:"
+      },
+      "computed": {
+        "system": "Il cubo è ovunque alla temperatura della sua acqua. Per esso bastano le formule qui sopra, senza passi di tempo. Nel muro ogni punto ha la sua temperatura e perciò la sua età.",
+        "heat": "Il muro si scalda per la reazione e per il calore che arriva dai punti vicini. In superficie il calore passa all’aria attraverso la cassaforma.",
+        "solved": "Si calcola metà del muro in 20 strati; l’altra metà è la sua immagine speculare. Un passo di tempo dura mezz’ora. La conduzione si calcola con le temperature nuove, così anche un muro sottile resta stabile.",
+        "assumed": "Si suppongono 300 kg di cemento per metro cubo e, su entrambi i lati, una cassaforma di 18 mm di compensato che resta 28 giorni. Quando il cubo si asciuga, qui la reazione si ferma subito. Uno vero si asciuga piano, dall’esterno verso l’interno.",
+        "left_out": "Sono tralasciati: il calcestruzzo che indurisce al caldo alla fine è spesso un po’ meno resistente. La pausa delle prime ore. L’acciaio nel muro, le sue estremità e il terreno. Il sole, le fessure e il lento asciugarsi del muro."
+      },
+      "symbols": {
+        "alpha": "parte del cemento che ha reagito",
+        "alpha_u": "parte che può reagire al massimo",
+        "te": "età equivalente, riportata a 20 °C",
+        "tau": "tempo che dà il ritmo della reazione, 16,88 h",
+        "beta": "forma della curva, 0,719",
+        "w": "acqua per chilogrammo di cemento nell’impasto",
+        "t": "tempo dall’impasto",
+        "E": "energia di attivazione, 41 977 J/mol",
+        "R": "costante dei gas",
+        "T": "temperatura del calcestruzzo",
+        "Tr": "temperatura di riferimento, 293,15 K (20 °C)",
+        "W": "acqua legata",
+        "C": "cemento per metro cubo di calcestruzzo",
+        "X": "parte dello spazio riempita dal gel",
+        "f": "resistenza",
+        "dT": "aumento di temperatura",
+        "H": "calore che il cemento libera, 513 000 J/kg",
+        "rho": "densità del calcestruzzo",
+        "c": "calore specifico del calcestruzzo",
+        "x": "posizione attraverso il muro",
+        "k": "conducibilità termica del calcestruzzo, 2,0 W/(m·K)",
+        "h": "scambio di calore attraverso la cassaforma, 7 W/(m²·K)",
+        "Ta": "temperatura dell’aria"
+      }
+    },
+    "checks": {
+      "cases": {
+        "concrete": {
+          "most": {
+            "title": "Poca acqua: più di un terzo resta cemento",
+            "setting": "0,3 kg d’acqua per chilogrammo di cemento.",
+            "reads": "Miarka e i suoi coautori lo calcolano per questo rapporto: può reagire al massimo 0,6261 del cemento.",
+            "why": "Verifica il limite verso cui corre la reazione."
+          },
+          "water": {
+            "title": "48 kg d’acqua diventano pietra",
+            "setting": "0,5 kg d’acqua per chilogrammo di cemento, 20 °C, il cubo 28 giorni in acqua.",
+            "reads": "Secondo Powers ogni grammo di cemento che reagisce lega 0,23 g d’acqua. Sono 47,75 kg in un metro cubo.",
+            "why": "Verifica l’acqua legata.",
+            "step": "Dei 300 kg di cemento, dopo 672 ore ha reagito 0,7428 per e elevato a −(16,88/672)^0,719, cioè 0,6921. Per 300 kg e per 0,23 fa 47,75 kg."
+          },
+          "week": {
+            "title": "Già avanti dopo una settimana",
+            "setting": "0,5 kg d’acqua per chilogrammo di cemento, 20 °C, il cubo 28 giorni in acqua.",
+            "reads": "Per un calcestruzzo tipico Wikipedia dà 23 MPa dopo una settimana e 35 MPa dopo quattro. Il rapporto è 0,657. Qui è 0,796.",
+            "why": "Confronta il ritmo con quello di un calcestruzzo tipico. Il cemento di questa pagina è più veloce nella prima settimana, da qui la tolleranza ampia."
+          },
+          "cold": {
+            "title": "Il freddo rallenta",
+            "setting": "Aria e acqua a 5 °C.",
+            "reads": "La formula dell’età equivalente: un’ora a 5 °C vale 0,395 ore a 20 °C.",
+            "why": "Verifica come la temperatura cambia il ritmo. La fonte calcola con 273 invece di 273,15 K, il che fa lo 0,1 %."
+          },
+          "sealed": {
+            "title": "48 K se non si perde niente",
+            "setting": "0,5 kg d’acqua per chilogrammo di cemento.",
+            "reads": "Tutto il calore resta nel calcestruzzo. Si scalda di 47,95 K.",
+            "why": "Verifica il calore che sta nel cemento.",
+            "step": "La fonte pone il riscaldamento uguale al calore liberato, diviso per densità e calore specifico. Sommato su tutta la reazione: 513 kJ/kg per 300 kg/m³ per 0,7428, diviso per 2370 kg/m³ e 1,006 kJ/(kg·K)."
+          },
+          "middle": {
+            "title": "Il centro di un muro spesso",
+            "setting": "Un muro di 2 m, aria a 20 °C, 0,5 kg d’acqua per chilogrammo di cemento.",
+            "reads": "Siew, Puapansawat e Wu indicano per il centro delle strutture un aumento da 30 a 70 °C, secondo la forma e l’impasto. Il valore di mezzo è 50. Qui sono 40,3 K.",
+            "why": "Verifica tutto il calcolo del muro. La tolleranza è l’intervallo della fonte."
+          }
+        }
+      },
+      "symbols": {
+        "concrete_alpha_u": "parte del cemento che può reagire al massimo",
+        "concrete_w": "acqua per chilogrammo di cemento",
+        "concrete_Ws": "acqua fissata nella pietra, per metro cubo",
+        "concrete_C": "cemento per metro cubo di calcestruzzo",
+        "concrete_tau": "tempo che dà il ritmo della reazione",
+        "concrete_beta": "forma della curva",
+        "concrete_t": "tempo in acqua a 20 °C",
+        "concrete_v": "rapporto delle resistenze",
+        "concrete_f7": "resistenza dopo 7 giorni",
+        "concrete_f28": "resistenza dopo 28 giorni",
+        "concrete_r": "ore a 20 °C che vale un’ora",
+        "concrete_E": "energia di attivazione",
+        "concrete_R": "costante dei gas",
+        "concrete_T": "temperatura del calcestruzzo",
+        "concrete_Tr": "temperatura di riferimento, 20 °C",
+        "concrete_dT": "aumento di temperatura",
+        "concrete_H": "calore che il cemento libera",
+        "concrete_rho": "densità del calcestruzzo",
+        "concrete_c": "calore specifico del calcestruzzo",
+        "concrete_Tm": "temperatura massima al centro",
+        "concrete_Ta": "temperatura dell’aria"
+      }
+    }
+  }
+}

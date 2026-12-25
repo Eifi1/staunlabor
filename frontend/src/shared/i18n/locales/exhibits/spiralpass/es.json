@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "spiralpass": {
+      "at": {
+        "ball": "Un balón de fútbol americano es puntiagudo por los dos extremos. Al soltarlo, el lanzador lo hace girar sobre su eje largo, por lo general unas 600 veces por minuto. Entonces vuela con la punta por delante, y la punta baja con la trayectoria. Sin ese giro se pone de través y da tumbos.",
+        "you": "Aquí usted elige la velocidad, el ángulo y el giro. Junto a su balón vuela siempre el mismo lanzamiento sin giro. También puede quitar el aire y ver qué hace."
+      },
+      "view_scene": "El lanzamiento de lado: el balón y su punta en nueve lugares de la trayectoria, con la trayectoria sin giro y la trayectoria sin aire",
+      "view_nose": "Vista en la dirección del vuelo: el recorrido de la punta alrededor de la trayectoria",
+      "view_chart": "Alcance del lanzamiento según el giro, con el giro mínimo como línea discontinua",
+      "view_trick": "Cuatro posiciones de la punta alrededor de la trayectoria, cada una con una flecha hacia fuera y otra en sentido horario",
+      "scene": {
+        "yours": "con su giro: {{m}} m",
+        "yours_still": "su balón, sin giro: {{m}} m",
+        "still": "sin giro: {{m}} m",
+        "airless": "sin aire: {{m}} m",
+        "time": "{{t}} s"
+      },
+      "nose": {
+        "above": "arriba",
+        "right": "derecha",
+        "caption": "La punta como la ve el lanzador. La cruz es la trayectoria; los anillos dan el ángulo entre ambas."
+      },
+      "chart": {
+        "axis": "Alcance, m",
+        "foot": "Giro, vueltas por minuto",
+        "needed": "giro mínimo {{n}}",
+        "caption": "Alcance de su lanzamiento con cada giro; el punto es el suyo. El giro mínimo vale para la velocidad de salida."
+      },
+      "trick": {
+        "push": "El aire empuja la punta hacia fuera",
+        "turn": "Con giro, cede hacia un lado",
+        "caption": "Vista en la dirección del vuelo de un balón que gira en sentido horario. Si gira al revés, la punta también."
+      },
+      "play": {
+        "title": "Lance con giro y sin giro",
+        "hint": "Quite el giro y observe la punta. Busque después el giro mínimo con el que sigue delante. ¿Qué cambia sin aire?",
+        "caption": "Las trayectorias están a escala; los balones, dibujados más grandes. El punto marca la punta que va delante al salir.",
+        "with_spin": "Con giro",
+        "no_spin": "Sin giro",
+        "air": "Aire",
+        "with_air": "con aire",
+        "without_air": "sin aire",
+        "spin": "Giro",
+        "spin_hint": "Vueltas sobre el eje largo por minuto. Un buen pase tiene unas 600.",
+        "speed": "Velocidad de salida",
+        "speed_hint": "Cuanto más rápido el balón, más giro necesita.",
+        "launch": "Ángulo de salida",
+        "launch_hint": "Con qué inclinación sale el balón. Una trayectoria empinada se curva más.",
+        "tilt": "Punta sobre la trayectoria",
+        "tilt_hint": "Cuánto apunta de más hacia arriba la punta al salir. Un lanzamiento impreciso bambolea.",
+        "range": "Alcance",
+        "still": "Mismo lanzamiento sin giro",
+        "greatest": "Punta fuera de la trayectoria, máximo",
+        "needed": "Giro mínimo",
+        "needed_note": "a la velocidad de salida",
+        "slow": "Círculos de la punta",
+        "slow_note": "al principio, por encima del giro mínimo",
+        "lean": "Centro de los círculos, junto a la trayectoria",
+        "nose_drag": "Resistencia del aire, punta delante",
+        "side_drag": "Resistencia del aire, de través",
+        "at_start": "al salir",
+        "status": {
+          "airless": "Sin aire nada gira el balón: la punta mantiene su dirección, a {{landing}}° de la trayectoria al caer. Alcance: {{m}} m.",
+          "ahead": "La punta sigue delante, como mucho a {{deg}}° de la trayectoria. Alcance: {{m}} m.",
+          "strays": "La punta se aparta hasta {{deg}}° de la trayectoria. Alcance: {{m}} m.",
+          "tumbles": "El balón da tumbos: su punta llega a {{deg}}° de la trayectoria. Alcance: {{m}} m."
+        }
+      },
+      "sweet": {
+        "push": "Volar con la punta por delante no es estable. En cuanto la punta se aparta un poco de la trayectoria, el aire la aparta más. En el lanzamiento inicial, pero sin giro, el balón está de través a los 0,4 segundos en este modelo. De través, el aire lo frena cuatro veces más a la misma velocidad.",
+        "circle": "¿Qué hace, pues, el giro? Un balón que gira deprisa sobre su eje largo cede al empuje del aire en ángulo recto, como una peonza. Empujada hacia arriba, la punta va a la derecha; empujada a la derecha, va hacia abajo. Así da vueltas alrededor de la trayectoria en vez de volcarse, más o menos una por segundo en el lanzamiento inicial.",
+        "follow": "Mientras tanto, la trayectoria se inclina sin cesar hacia abajo. Por eso el centro de los círculos queda un poco a su derecha, 3,5° al principio. Allí el aire empuja justo de modo que la punta baja con la trayectoria. El mismo aire que vuelca el balón sin giro lo guía cuando gira. Sin aire conservaría la dirección de salida y llegaría con la punta hacia arriba.",
+        "amount": "Para que la punta dé vueltas con calma a la velocidad inicial hacen falta unas 440 por minuto en este modelo. Como el balón se frena, en este lanzamiento bastan ya unas 360 para que no se aparte más de 30° de la trayectoria. Más de 440 no da más alcance: con 450 son 50,8 m, con 1000 solo 49,4 m. Un balón que gira muy deprisa es rígido y sigue peor la trayectoria. Muy poco giro es incluso peor que ninguno: con 100 vueltas son 40,5 m, sin giro 42,8 m.",
+        "arrow": "Una flecha lo resuelve de otro modo: lleva las plumas detrás, y con ellas el aire la endereza. De dónde saca su impulso lo muestra:"
+      },
+      "model": {
+        "intro": "En el modelo actúan sobre el balón el peso, la resistencia del aire y un momento del aire que aparta la punta de la trayectoria.",
+        "torque": "El momento del aire crece con el cuadrado de la velocidad y es nulo cuando el balón vuela exactamente de punta o exactamente de través. El coeficiente 0,165 viene de un túnel de viento y se midió hasta 50°; para el balón que da tumbos, la página lo usa también más allá.",
+        "turn": "El momento cambia el momento angular, y el eje largo gira alrededor de este. Con mucho giro ambos apuntan casi en la misma dirección. La punta se mueve entonces hacia donde apunta el momento: en ángulo recto con el empuje del aire.",
+        "needed": "El balón necesita al menos este giro para que una pequeña desviación siga siendo pequeña. A 27,4 m/s son 437 vueltas por minuto, a 20 m/s 319: el giro mínimo crece como la velocidad. Como el balón se frena, en vuelo necesita menos que al salir.",
+        "lean": "Así de lejos queda el centro de los círculos de la trayectoria. Aquí el aire baja la punta justo tan deprisa como se inclina la trayectoria. Más giro agranda el ángulo; más velocidad lo reduce mucho.",
+        "drag": "El túnel de viento dio 0,19 de punta y, en promedio, 0,775 de través. El paso entre ambos lo ha elegido esta página; queda cerca de los puntos medidos a 30°, 45° y 60°.",
+        "rugby": "Para el balón de rugby valen, según Dzielski y Blackburn, las mismas ecuaciones con otros números: también una patada que lo hace girar sobre su eje largo vuela de punta.",
+        "to_gyroscope": "Cómo cede una rueda que gira en ángulo recto se ve de cerca en:",
+        "to_golfball": "Lo que hace el aire con una bola redonda lo muestra:"
+      },
+      "computed": {
+        "steps": "Todo el vuelo se calcula en pasos de dos milésimas de segundo con la regla de Runge y Kutta: lugar, velocidad, momento angular y dirección de la punta a la vez, también con ángulos grandes. Para ángulos pequeños hay una fórmula; da el giro mínimo y los círculos.",
+        "circles": "Con bastante giro la punta hace dos movimientos circulares a la vez: uno lento alrededor de la trayectoria y un temblor rápido. En el lanzamiento inicial son 0,95 y 5,1 círculos por segundo. Si la expresión bajo la raíz se vuelve negativa, la desviación crece.",
+        "numbers": "El balón pesa 410 g y tiene 17,3 cm de grosor. Sus momentos de inercia están medidos: 0,00194 kg m² sobre el eje largo y 0,00321 kg m² a través. El aire pesa 1,225 kg por metro cúbico.",
+        "disputed": "Dos trabajos discrepan sobre los círculos: Price, Moss y Gay (2020) dan 2,52 rad/s; Dzielski y Blackburn (2022), 5,96 rad/s. Esta página sigue al segundo y su coeficiente del túnel de viento; el momento del primero es solo la mitad.",
+        "left_out": "Se omiten todas las fuerzas transversales a la trayectoria: un pase real de un lanzador diestro se desvía un poco a la derecha. Faltan también el viento, la altura de la mano, el amortiguamiento y la lenta pérdida del giro. Un balón que da tumbos recibe por ello más resistencia y sustentación; su alcance es solo aproximado."
+      },
+      "symbols": {
+        "tau": "momento del aire",
+        "tau_vec": "momento del aire, como vector",
+        "rho": "densidad del aire",
+        "v": "velocidad del balón",
+        "S": "sección del balón, π d²/4",
+        "d": "grosor del balón",
+        "C": "coeficiente del momento",
+        "delta": "ángulo entre la punta y la trayectoria",
+        "L": "momento angular",
+        "axis": "dirección de la punta, longitud 1",
+        "It": "momento de inercia transversal al eje largo",
+        "Is": "momento de inercia sobre el eje largo",
+        "t": "tiempo",
+        "omega": "giro como velocidad angular",
+        "k": "momento del aire por radián de desviación",
+        "beta": "ángulo entre el centro de los círculos y la trayectoria",
+        "g": "aceleración de la gravedad, 9,81 m/s²",
+        "phi": "ángulo de la trayectoria sobre la horizontal",
+        "F": "resistencia del aire",
+        "CD": "coeficiente de resistencia",
+        "Omega": "velocidad angular de los dos movimientos circulares",
+        "h": "momento angular del giro, dividido entre el momento de inercia transversal",
+        "M": "momento por radián, dividido entre el momento de inercia transversal"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spiralpass": {
+          "airless": {
+            "title": "Sin aire: 66,4 m",
+            "setting": "27,4 m/s, 30°, 600 vueltas por minuto, sin aire.",
+            "reads": "El alcance del pase largo que dan Price, Moss y Gay sin resistencia del aire.",
+            "why": "Comprueba los pasos de tiempo con la parábola. La fuente usa un tiempo de vuelo redondeado; lo exacto son 66,3 m."
+          },
+          "slow": {
+            "title": "La punta da 0,95 vueltas por segundo",
+            "setting": "27,4 m/s, 30°, 600 vueltas por minuto, con aire.",
+            "reads": "El lento de los dos movimientos circulares, 5,958 rad/s en Dzielski y Blackburn.",
+            "why": "Comprueba a la vez el momento del aire, los momentos de inercia y la fórmula."
+          },
+          "lean": {
+            "title": "3,5° junto a la trayectoria",
+            "setting": "27,4 m/s, 30°, 600 vueltas por minuto, con aire.",
+            "reads": "El ángulo entre el centro de los círculos y la trayectoria, 0,0617 rad en Dzielski y Blackburn.",
+            "why": "Aquí el aire baja la punta tan deprisa como se inclina la trayectoria."
+          },
+          "least": {
+            "title": "Al menos 437 vueltas por minuto",
+            "setting": "27,4 m/s, 30°, 440 vueltas por minuto, con aire.",
+            "reads": "El giro mínimo con el que la punta, a la velocidad de salida, aún da vueltas en vez de volcarse.",
+            "why": "Comprueba el límite que la página traza entre dar tumbos y dar vueltas.",
+            "step": "La fuente exige h² > 4M y da M = 191. En el límite, h = 2√191 = 27,64. Por I_t/I_s = 1,6546 son 45,7 rad/s, o 437 vueltas por minuto."
+          },
+          "broadside": {
+            "title": "De través, el aire frena con 8,35 N",
+            "setting": "27,4 m/s, 30°, sin giro, con aire.",
+            "reads": "La resistencia del aire del balón de través a la velocidad de salida.",
+            "why": "El coeficiente es la media de los dos valores medidos en el túnel de viento, 0,78 y 0,77.",
+            "step": "La fuerza es el coeficiente por ½ · densidad · velocidad² · sección: 0,775 · ½ · 1,225 kg/m³ · (27,4 m/s)² · π · (0,1727 m)²/4 = 8,35 N. El coeficiente y el grosor los dan las fuentes; la densidad del aire la ha elegido esta página."
+          },
+          "kept": {
+            "title": "Sin aire: a 60° de la trayectoria",
+            "setting": "27,4 m/s, 30°, 600 vueltas por minuto, sin aire.",
+            "reads": "El ángulo entre la punta y la trayectoria al caer.",
+            "why": "Comprueba que solo el aire guía el balón.",
+            "step": "Sin aire el eje largo queda fijo, 30° hacia arriba. La parábola termina tan inclinada como empieza, 30° hacia abajo. Juntos son 60°."
+          }
+        }
+      },
+      "symbols": {
+        "spiralpass_beta": "ángulo entre el centro de los círculos y la trayectoria",
+        "spiralpass_g": "aceleración de la gravedad, 9,81 m/s²",
+        "spiralpass_phi": "ángulo de la trayectoria sobre la horizontal",
+        "spiralpass_v": "velocidad del balón",
+        "spiralpass_h": "momento angular del giro entre I_t",
+        "spiralpass_M": "momento por radián entre I_t",
+        "spiralpass_It": "momento de inercia transversal al eje largo",
+        "spiralpass_Is": "momento de inercia sobre el eje largo",
+        "spiralpass_F": "resistencia del aire",
+        "spiralpass_CD": "coeficiente de resistencia",
+        "spiralpass_rho": "densidad del aire",
+        "spiralpass_S": "sección del balón, π d²/4",
+        "spiralpass_delta": "ángulo entre la punta y la trayectoria",
+        "spiralpass_R": "alcance",
+        "spiralpass_f": "círculos lentos por segundo",
+        "spiralpass_n": "giro mínimo, vueltas por minuto"
+      }
+    }
+  }
+}

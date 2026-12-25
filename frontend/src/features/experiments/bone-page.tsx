@@ -10,6 +10,7 @@ import { BoneComputed, BoneModel, BoneTrick } from "./bone-sections";
 import { LevelChart, SceneView, atThreshold } from "./bone-views";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/bone";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
@@ -80,6 +81,7 @@ export function BonePage() {
   return (
     <ExhibitFrame
       exhibit="bone"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.bone.at.rod")}</p>

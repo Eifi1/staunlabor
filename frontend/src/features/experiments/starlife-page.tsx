@@ -7,6 +7,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/starlife";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton } from "./play-controls";
@@ -68,6 +69,7 @@ export function StarlifePage() {
   return (
     <ExhibitFrame
       exhibit="starlife"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.starlife.at.cluster")}</p>

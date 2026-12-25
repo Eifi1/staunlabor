@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "sweetspot": {
+      "at": {
+        "rod": "Davanti a Lei c’è un’asta libera, lunga 72 cm e pesante 328 g, più o meno come una racchetta da tennis. Il manico è a sinistra. Un colpo breve raggiunge l’asta dal basso.",
+        "blow": "Colpisca vicino alla punta e il manico balza verso il colpo. Colpisca al centro e tutta l’asta cede, manico compreso. Fra i due c’è un punto con cui il manico resta dov’è. L’asta però vibra ancora; smette di vibrare solo per un colpo un po’ più all’esterno, ma allora il manico balza di nuovo.",
+        "weight": "Metta un peso sull’asta e i due punti si spostano. Anche una mano è un peso così."
+      },
+      "view_scene": "L’asta libera dopo il colpo, con il punto di presa, il centro di percussione e il nodo",
+      "view_chart": "Scossone e vibrazione al punto di presa per ogni punto del colpo",
+      "view_trick": "Il colpo scomposto: l’asta viene spinta, girata e tutte e due le cose insieme",
+      "scene": {
+        "after": "{{ms}} ms dopo il colpo",
+        "blow": "colpo",
+        "hand": "mano",
+        "percussion": "centro di percussione",
+        "node": "nodo"
+      },
+      "play": {
+        "title": "Colpire e sentire",
+        "hint": "Scelga dove cade il colpo e osservi il punto sul manico.",
+        "caption": "200 volte più lento che nella realtà; la flessione è disegnata quattro volte più grande. Tratteggiato: dove stava l’asta. Il punto sul manico è dove la mano sente il colpo.",
+        "to_percussion": "Senza scossa",
+        "to_node": "Senza tremito",
+        "hit": "Punto del colpo",
+        "hit_hint": "Misurato dall’estremità del manico, come tutti i punti di questa pagina. La punta è a 72 cm.",
+        "grip": "Punto di presa",
+        "grip_hint": "Il punto in cui la mano sente il colpo. Non ha massa propria e non trattiene l’asta.",
+        "weight": "Peso sull’asta",
+        "weight_hint": "Un piccolo blocco fissato all’asta.",
+        "weight_at": "Posizione del peso",
+        "weight_at_hint": "Dall’estremità del manico.",
+        "hand_on": "Aggiungere la massa di una mano",
+        "hand_off": "Togliere il peso",
+        "status": {
+          "with": "Il manico va via con il colpo, a {{v}} m/s.",
+          "against": "Il manico balza verso il colpo, a {{v}} m/s.",
+          "still": "Nessuno scossone: all’inizio il manico resta dov’è.",
+          "buzzes": "Inoltre vibra, all’inizio fino a {{v}} m/s.",
+          "quiet": "Al manico non vibra nulla."
+        },
+        "percussion_tile": "Centro di percussione",
+        "off_rod": "non è sull’asta",
+        "node_tile": "Nodo",
+        "jolt_tile": "Scossone al manico",
+        "with_note": "con il colpo",
+        "against_note": "verso il colpo",
+        "still_note": "nessuno scossone",
+        "buzz_tile": "Vibrazione al manico",
+        "pitch_tile": "Frequenza della vibrazione",
+        "axle_tile": "Impulso su un asse fisso",
+        "swing_tile": "Come pendolo, andata e ritorno",
+        "no_swing": "il centro di massa non è oltre il punto di presa"
+      },
+      "chart": {
+        "caption": "A che velocità un colpo trascina il punto di presa e a che velocità lo fa vibrare, a seconda di dove cade. Ognuna delle due curve scende a zero in un punto suo. Verticale tratteggiata: il Suo colpo.",
+        "axis_speed": "velocità al punto di presa (m/s)",
+        "axis_hit": "punto del colpo, cm dal manico",
+        "jolt": "scossone",
+        "buzz": "vibrazione"
+      },
+      "trick": {
+        "caption": "Un colpo sul centro di percussione, scomposto in due movimenti. I numeri: la velocità al punto di presa.",
+        "push": "spingere",
+        "turn": "girare",
+        "both": "insieme"
+      },
+      "sweet": {
+        "trick": "Il colpo fa due cose insieme: spinge via tutta l’asta e, poiché cade accanto al centro di massa, la fa anche girare. Al manico le due si oppongono: la spinta lo porta con sé, la rotazione lo ributta indietro. Se il colpo cade sul centro di percussione, lì si annullano esattamente.",
+        "two": "Ma un’asta non è rigida. Si piega sotto il colpo e continua a vibrare come la barra di uno xilofono. Due punti, i nodi, non partecipano, e chi colpisce un nodo non suscita questa vibrazione. In questo modello il centro di percussione è a 48,7 cm dall’estremità del manico e il nodo esterno a 55,9 cm: uno stesso colpo non evita insieme lo scossone e la vibrazione.",
+        "real": "Dove bisogna colpire, allora? Il fisico Rod Cross ha colpito un’asta così con una palla da tennis, prima appesa libera, poi tenuta in mano. Libera, i due punti erano dove il calcolo li aspetta. In mano il centro di percussione si è fatto indistinto, e il colpo che si sentiva meglio era quello sul nodo, a poco più di un quinto della lunghezza dalla punta. In una racchetta da tennis, dice Cross, il nodo sta per lo più vicino al centro delle corde, e lì il colpo si sente meglio; nelle racchette molto rigide il punto migliore è più vicino al manico. In una mazza da baseball libera, nodo e centro di percussione distano solo circa 1 cm; in mano, anche lì il centro di percussione si sposta verso il manico.",
+        "home": "Il centro di percussione di un bastone si trova anche senza colpirlo: lo appenda al punto di presa in modo che oscilli libero e accanto appenda a un filo un piccolo oggetto pesante. Quando oscillano alla stessa velocità, il filo è lungo quanto il centro di percussione dista dal punto di presa."
+      },
+      "model": {
+        "intro": "L’asta è libera e su di essa agisce solo il colpo, così breve che nel frattempo nulla si muove. All’inizio la si considera rigida.",
+        "jolt": "A che velocità si muove il punto di presa dopo il colpo: la spinta dà il primo termine, la rotazione il secondo, che dall’altra parte del centro di massa conta come negativo.",
+        "jolt_numbers": "Con un colpo di 1 N·s al centro, il punto di presa a 2 cm dall’estremità va con esso a 3,05 m/s; con un colpo a 66 cm dall’estremità del manico balza indietro a 4,15 m/s. Il colpo di 1 N·s è ipotizzato: è la quantità di moto di una palla da tennis di 57 g a 17,5 m/s.",
+        "percussion": "La parentesi si annulla: a questa distanza oltre il centro di massa si trova il centro di percussione.",
+        "percussion_numbers": "Se si tiene un’asta omogenea proprio all’estremità, sono due terzi della lunghezza dalla presa, qui 48 cm. Per il punto di presa a 2 cm sono 48,7 cm. A ogni punto di presa ne corrisponde uno diverso.",
+        "buzz_intro": "Ora l’asta può piegarsi. Oscilla in una forma fissa, con il centro che sale quando le estremità scendono. In mezzo ci sono i due nodi, che restano fermi, sull’asta nuda al 22,4 % della lunghezza da ciascuna estremità.",
+        "buzz": "La velocità massima con cui il punto di presa vibra all’inizio. Dipende da quanto oscilla la forma nel punto del colpo e quanto nel punto di presa. Se una delle due è zero, lì non vibra nulla.",
+        "buzz_numbers": "In questo modello un colpo sul centro di percussione fa ancora vibrare il punto di presa a 3,64 m/s, e un colpo sul nodo lo ributta indietro a 1,72 m/s. Qui la vibrazione è la più forte possibile: una palla morbida resta più a lungo sull’asta e la eccita meno.",
+        "hand": "Una mano ha una massa. Se la si conta come Cross, 0,5 kg a 7 cm dall’estremità, il centro di percussione passa, per lo stesso punto di presa, da 48,7 a 41,1 cm, il nodo solo da 55,9 a 54,9 cm. I due punti distano ora 14 cm."
+      },
+      "computed": {
+        "intro": "Lo scossone e il centro di percussione sono formule chiuse. Per la vibrazione serve la forma in cui oscilla un’asta libera alle due estremità.",
+        "shape": "L’equazione della trave per la forma, con la posizione misurata in lunghezze dell’asta. Le due estremità sono libere da forza e momento; per l’asta nuda ciò è possibile solo se vale la seconda equazione. La soluzione più piccola maggiore di zero è λ = 4,730.",
+        "weight": "Al peso la derivata terza della forma fa un salto, perché ci vuole una forza per farlo oscillare insieme. La pagina porta la forma dall’estremità del manico alla punta e dimezza un intervallo di λ finché anche lì forza e momento svaniscono. Le vibrazioni superiori sono tralasciate.",
+        "pitch": "La frequenza della vibrazione. Cross ha misurato l’asta nuda, 193 Hz; con la massa della mano la pagina calcola 167 Hz. Tenuta in mano, ha misurato 171 Hz.",
+        "axle": "Se un asse fisso tiene il punto di presa, deve fornire l’impulso che lo tiene fermo. Se il colpo cade sul centro di percussione, è zero: per questo un fermaporta a due terzi della larghezza della porta è quello che scuote meno i cardini.",
+        "swing": "Appesa al punto di presa, l’asta oscilla come un pendolo a filo che arriva fino al centro di percussione. Per il punto di presa a 2 cm sono 46,7 cm e 1,37 s andata e ritorno.",
+        "sources": "L’asta, la frequenza e la massa della mano vengono da Rod Cross, «Center of percussion of hand-held implements», American Journal of Physics 72 (2004); lì ci sono anche le equazioni dell’asta rigida, quelle della trave libera su Wikipedia. Quanto forte un colpo eccita la vibrazione è ricavato qui.",
+        "left_out": "Tralasciati: quanto a lungo la palla resta sull’asta (per Cross circa 8 ms, più di un’oscillazione dell’asta); che una mano è larga e morbida, spinge e smorza; le vibrazioni superiori; le corde e la forma di una vera racchetta; e lo slancio della racchetta prima del colpo."
+      },
+      "symbols": {
+        "v": "velocità del punto di presa subito dopo il colpo, positiva nel verso del colpo",
+        "J": "impulso del colpo",
+        "M": "massa dell’asta e del peso",
+        "p": "distanza dal punto di presa al centro di massa",
+        "b": "distanza dal centro di massa al punto del colpo, dall’altra parte",
+        "I": "momento d’inerzia rispetto al centro di massa",
+        "A": "massima velocità della vibrazione al punto di presa",
+        "MS": "massa della sola asta",
+        "phi": "forma della vibrazione, 2 alle estremità dell’asta nuda",
+        "x": "punto del colpo",
+        "grip": "punto di presa",
+        "lambda": "numero proprio della forma; più è grande, più alta è la frequenza",
+        "f": "frequenza della vibrazione",
+        "f0": "frequenza dell’asta nuda, 193 Hz",
+        "lambda0": "λ dell’asta nuda, 4,730",
+        "S": "impulso dell’asse sull’asta",
+        "T": "durata di un’oscillazione, andata e ritorno",
+        "g0": "accelerazione di gravità"
+      }
+    },
+    "checks": {
+      "cases": {
+        "sweetspot": {
+          "two_thirds": {
+            "title": "Tenuta all’estremità: 48 cm",
+            "setting": "L’asta nuda di 72 cm, il punto di presa proprio all’estremità.",
+            "reads": "In un’asta omogenea il centro di percussione si trova a due terzi della lunghezza dall’estremità tenuta.",
+            "why": "Verifica la formula del centro di percussione. A mano: 2/3 · 72 cm = 48 cm."
+          },
+          "two_cm": {
+            "title": "A due centimetri dall’estremità: 48,7 cm",
+            "setting": "La stessa asta, il punto di presa a 2 cm dall’estremità, dove Cross aveva fissato un sensore.",
+            "reads": "La fonte dà 23,3 cm dall’altra estremità.",
+            "why": "Verifica che il punto di presa sia contato bene. A mano: 72 − 23,3 = 48,7 cm. Nella misura Cross trovò il punto vicino a 22 cm dall’altra estremità."
+          },
+          "thrown": {
+            "title": "Colpo sulla punta: 5,59 m/s indietro",
+            "setting": "L’asta nuda di 328 g, un colpo di 1 N·s proprio sulla punta, il punto di presa a 2 cm dall’estremità.",
+            "reads": "La velocità di un punto dall’altra parte del centro di massa, per spinta e rotazione.",
+            "why": "Verifica grandezza e verso dello scossone. A mano: I = 0,328 · 0,72²/12 = 0,01417 kg·m², quindi 1/0,328 − 0,34 · 0,36/0,01417 = −5,59 m/s."
+          },
+          "node": {
+            "title": "Il nodo misurato: 15,8 cm",
+            "setting": "L’asta nuda, colpita sul nodo esterno.",
+            "reads": "Cross ha misurato i nodi della sua asta a 15,8 cm da ciascuna estremità.",
+            "why": "Verifica la forma della vibrazione con una misura. La pagina calcola 16,1 cm, il 2,1 % in più."
+          },
+          "hand": {
+            "title": "Con la massa di una mano: 33 cm dalla punta",
+            "setting": "0,5 kg a 7 cm dall’estremità del manico, il punto di presa proprio all’estremità.",
+            "reads": "Cross calcola con una mano di 0,5 kg: il centro di percussione passa da 24 a 33 cm, contati dalla punta.",
+            "why": "Verifica il centro di massa e il momento d’inerzia con un peso. La pagina calcola 33,4 cm; la fonte arrotonda strada facendo."
+          },
+          "held_pitch": {
+            "title": "Misurato in mano: 171 Hz",
+            "setting": "0,5 kg a 7 cm dall’estremità del manico, al posto della mano.",
+            "reads": "Tenuta in mano, l’asta vibrava a 171 invece di 193 Hz.",
+            "why": "Verifica come un peso cambia la vibrazione. La pagina calcola 167 Hz, il 2,5 % in meno; una mano è larga e morbida, qui il peso è un punto."
+          }
+        }
+      },
+      "symbols": {
+        "sweetspot_ell": "posizione del centro di percussione, dall’estremità del manico",
+        "sweetspot_g": "punto di presa, dall’estremità del manico",
+        "sweetspot_p": "distanza dal punto di presa al centro di massa",
+        "sweetspot_I": "momento d’inerzia rispetto al centro di massa",
+        "sweetspot_M": "massa dell’asta e del peso",
+        "sweetspot_L": "lunghezza dell’asta",
+        "sweetspot_v": "velocità del punto di presa",
+        "sweetspot_J": "impulso del colpo",
+        "sweetspot_b": "distanza dal centro di massa al punto del colpo",
+        "sweetspot_d": "distanza del nodo dall’estremità più vicina",
+        "sweetspot_f": "frequenza della vibrazione",
+        "sweetspot_f0": "frequenza dell’asta nuda",
+        "sweetspot_lambda": "λ con il peso",
+        "sweetspot_lambda0": "λ dell’asta nuda"
+      }
+    }
+  }
+}

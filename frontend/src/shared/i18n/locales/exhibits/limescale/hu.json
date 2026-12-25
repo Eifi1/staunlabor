@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "limescale": {
+      "at": {
+        "rain": "Az eső nem hoz magával követ. A talajban a gyökerek és az apró élőlények szén-dioxidot (CO₂) lélegeznek ki. Az eső felvesz belőle, és kissé savas lesz. Így követ old ki az alatta fekvő mészkőből, és a tiszta vízen ebből semmi sem látszik.",
+        "fork": "Aztán szétválnak az utak. Az egyik csepp barlangba jut, a másik a vízforralóba. A víz mindkét helyen CO₂-t veszít, és már nem tud annyi követ megtartani. A barlangban cseppkő nő, a vízforralóban kéreg.",
+        "try": "Indítson el egy cseppet. Állítsa be, mennyi CO₂ van a talajban és a barlangban, vagy vegye el egészen a talajt. A modell mindenütt elég időt ad a víznek; a valóságban többnyire kevesebb válik ki."
+      },
+      "view_scene": "Egy felvágott hegy: talaj, mészkő, balra egy barlang cseppkövekkel, jobbra egy csap a kérges vízforraló fölött; jobbra fent az egy literben oldott kő",
+      "view_trick": "Az oldott kő a levegő CO₂-tartalma szerint, egy görbe a hegyre és egy a vízforralóra, a csepp három helyével",
+      "scene": {
+        "soil": "Talaj: {{n}} % CO₂",
+        "bare": "nincs talaj",
+        "rock": "mészkő, {{t}} °C",
+        "cave": "{{n}} % CO₂",
+        "leaves": "itt marad",
+        "in_rock": "oldva a kőben",
+        "in_cave": "barlangban tart",
+        "in_kettle": "kannában tart"
+      },
+      "trick": {
+        "stone": "mg kő egy literben",
+        "axis": "% CO₂ a levegőben (minden tízes hatvány egyforma széles)",
+        "ground": "{{t}} °C-on",
+        "kettle_curve": "{{t}} °C-on",
+        "at_soil": "talaj {{n}}",
+        "at_cave": "barlang {{n}}",
+        "at_kettle": "vízforraló {{n}}",
+        "caption": "Mennyi követ tart meg egy liter, 10 °C-on a hegyben és 90 °C-on a vízforralóban. A talajban 2 % CO₂ van, a barlangban 0,1 %, a vízforraló fölött 0,042 %, mint odakint. A barlangba a görbe mentén visz az út, a vízforralóba a szaggatott vonal mentén."
+      },
+      "play": {
+        "title": "Egy csepp útja",
+        "hint": "Ejtse le a cseppet, és nézze meg jobbra fent, mennyi követ visz egy liter.",
+        "no_soil": "Talaj nélkül",
+        "with_soil": "Talajjal",
+        "soil": "CO₂ a talaj levegőjében",
+        "soil_hint": "A bal szélen annyi, mint a kinti levegőben: csupasz szikla.",
+        "ground": "Hőmérséklet a hegyben",
+        "ground_hint": "Szikla és barlang. A hideg víz több meszet old, mint a meleg.",
+        "cave": "CO₂ a barlangban",
+        "cave_hint": "Minél jobban szellőzik egy barlang, annál kevesebb benne a CO₂.",
+        "kettle": "Hőmérséklet a vízforralóban",
+        "kettle_hint": "Legfeljebb 90 °C: eddig terjednek a modell alapjául szolgáló mérések.",
+        "caption": "Balra a barlang, jobbra a vízforraló; a szám azt mondja meg, legfeljebb mennyi követ hagy ott egy liter. A sávok azt mutatják, mennyi van oldva egy literben. A cseppkövek és a kéreg nem méretarányosak.",
+        "rock_tile": "Kő a vízben",
+        "hard_tile": "Mésztől eredő keménység",
+        "ph_tile": "pH a sziklában",
+        "tip_tile": "Állócseppkő, 100 év alatt",
+        "litre_tile": "Kéreg egy literből",
+        "year_tile": "Kéreg egy év alatt, napi 1 L",
+        "classes": {
+          "0": "nagyon lágy",
+          "1": "lágy",
+          "2": "közepesen kemény",
+          "3": "elég kemény",
+          "4": "kemény",
+          "5": "nagyon kemény"
+        },
+        "status": {
+          "both": "Egy liter {{rock}} mg követ hoz ki a hegyből, ez {{fh}} °fH: {{kind}}. Ebből legfeljebb {{cave}} mg marad a barlangban, és legfeljebb {{kettle}} mg a vízforralóban.",
+          "no_cave": "Egy liter {{rock}} mg követ visz, {{fh}} °fH: {{kind}}. A barlangban alig kevesebb a CO₂, mint a talajban, vagy akár több is: ott nem nő cseppkő. A vízforralóban legfeljebb {{kettle}} mg marad.",
+          "bare": "Talaj nélkül egy liter csak {{rock}} mg követ visz, {{fh}} °fH: {{kind}}. A barlangban semmi sem válik ki belőle, ott nem nő cseppkő. A vízforralóban legfeljebb {{kettle}} mg marad."
+        }
+      },
+      "model": {
+        "intro": "A mészkő főleg kalcium-karbonátból áll, CaCO₃. A CO₂ nélküli víz alig old belőle. CO₂-vel a kő töltött részecskékre, ionokra esik szét, amelyek eloszlanak a vízben.",
+        "dissolve": "Jobbra olvasva a kő feloldódik: a talajban és a sziklában. Balra olvasva újra kialakul, és a CO₂ távozik: a barlangban és a vízforralóban.",
+        "air": "A kinti levegőben 0,042 % CO₂ van. A svájci Jurában, a milandre-i barlang fölötti sziklában 0,3–3,7 %-ot mértek, magában a barlangban évszaktól függően olyan keveset, mint odakint, vagy akár 3 %-ot.",
+        "constants": "Négy lépés, négy egyensúly: a CO₂ a vízbe jut, lead egy H⁺-t, aztán egy másodikat, a kalcium és a karbonát pedig követ alkot. A négy szám a hőmérséklettől függ.",
+        "cube": "Szinte minden karbonátból HCO₃⁻ lett, kettő jut minden kalciumra. Ha a négy lépést egymásba helyettesítjük, egy köbgyök marad. Ez közelítés; az oldal pontosabban számol.",
+        "cube_numbers": "Nyolcszor annyi CO₂ ezért nagyjából kétszer annyi követ visz: 10 °C-on 0,25 %-nál 129 mg, 2 %-nál 273 mg jut egy literre.",
+        "hardness": "Svájcban a víz keménységét francia fokban (°fH) mérik. Literenként 10 mg mész 1 °fH. A 273 mg 27 °fH, a svájci skálán „elég kemény”. A valódi csapvízben a magnézium is számít.",
+        "kettle": "A vízforralóban két dolog hat: a víz leadja a CO₂-t a levegőnek, és a forró víz kevesebb meszet tart meg, mint a hideg. Ebben a modellben külön-külön mindkettő nagyjából 70 mg-ot hagyna meg a 273-ból, együtt 22-t. Napi egy literből így egy év alatt legfeljebb 92 g kéreg lesz. Az ecet feloldja: a sava a karbonátból CO₂-t csinál, amely elszáll.",
+        "growth": "Ilyen gyorsan nő az állócseppkő csúcsa Dreybrodt és Romanov szerint. Az számít, mennyivel több kalciumot hoz a víz annál, amennyit a barlang levegőjében meg tud tartani. t a hőmérséklet °C-ban.",
+        "growth_numbers": "10 °C-on és literenként 180 mg fölösleggel ez évi 0,28 mm, egy méter nagyjából 3600 év alatt, ha minden így maradna. Hasonló vízre Dreybrodt évi 0,2–2 mm-t ad meg; ilyen értékeket barlangokban is megfigyeltek."
+      },
+      "computed": {
+        "system": "Itt nem kis lépésekben számolunk. Egyetlen számot keresünk, a víz savasságát. Ebből és a CO₂-ből minden ion következik.",
+        "balance": "A víz egészében nem töltött: balra állnak a pozitív töltések, jobbra a negatívak. A kalcium kis része egy HCO₃⁻-hoz vagy egy karbonáthoz kötődik.",
+        "activity": "Az ionok visszatartják egymást, ezért mindegyik valamivel kevesebbet számít egynél. E Debye és Hückel szerinti javítás nélkül túl kevés oldott kő jönne ki.",
+        "solved": "A számítógép ötvenszer felezi a pH 3 és pH 12 közötti tartományt, amíg a töltések ki nem egyenlítődnek. Aztán újraszámolja a javítást, és elölről kezdi, 14-szer.",
+        "checked": "Az állandók Plummertől és Busenbergtől származnak, akik 1982-ben mintegy 350 új mérést értékeltek ki 0 és 90 °C között. Az amerikai földtani szolgálat PHREEQC programja ugyanezekkel az állandókkal 50 °C-ig 0,1 %-on, 90 °C-ig 0,7 %-on belül ugyanezt adja.",
+        "left_out": "Kimaradt mindenekelőtt az idő: a vízforraló csak percekig forr, és a mész egy része a teában marad. A sziklában a víz gyakran el van zárva a talaj levegőjétől, és akkor kevesebbet old. Kimaradt a magnézium, a gipsz és minden más a vízben, és az is, hogy a konyha levegőjében több a CO₂, mint odakint."
+      },
+      "sweet": {
+        "trick": "A víz annyi követ tart meg, amennyit a CO₂-tartalma enged. A talaj sokat ad neki, és a sziklában annyit old ki, amennyit meg tud tartani. Ahol a CO₂ a levegőbe távozik, a kő újra kiválik. A cseppkő és a kéreg ezért ugyanaz az anyag ugyanabból a hegyből: kalcium-karbonát.",
+        "numbers": "A kinti levegő alatt egy liter 10 °C-on 69 mg-ot tart meg. A 2 % CO₂-t tartalmazó talaj ebből 273 mg-ot csinál. A 0,1 %-os barlangban még 94 mg-ot tud megtartani, a 90 °C-os vízforralóban csak 22 mg-ot. Ami a kettő között van, kővé válik."
+      },
+      "symbols": {
+        "CaCO3": "kalcium-karbonát, a mész",
+        "CO2": "vízben oldott szén-dioxid",
+        "Ca": "kalciumion",
+        "HCO3": "hidrogén-karbonát-ion",
+        "CO3": "karbonátion",
+        "H": "hidrogénion, ami savas",
+        "OH": "hidroxidion",
+        "CaHCO3": "egy HCO₃⁻-hoz kötött kalcium",
+        "brackets": "az anyag mennyisége egy literben",
+        "P": "a CO₂ nyomása a levegőben; 1 % az 0,01 atm",
+        "KH": "mennyi CO₂-t vesz fel a víz",
+        "K12": "milyen könnyen válik le az első és a második H⁺",
+        "KC": "a mész oldhatósági szorzata",
+        "c": "oldott kalcium, ugyanannyi, mint az oldott mész",
+        "W": "a csúcs növekedése",
+        "alpha": "milyen gyorsan válik ki a kő a vízhártyából",
+        "cc": "kalcium a csepegő vízben, és amennyit a barlang levegőjében meg tud tartani",
+        "gamma": "mennyit számít egy ion",
+        "z": "az ion töltése, 1 vagy 2",
+        "size": "az ion mérete a vízben",
+        "I": "ionerősség: minden ion, a töltése négyzetével szorozva, osztva 2-vel",
+        "A": "a vízre jellemző szám, 25 °C-on 0,51",
+        "B": "a vízre jellemző szám, 25 °C-on 0,33",
+        "b": "kis kiegészítő szám, csak a kalciumnál nem nulla"
+      }
+    },
+    "checks": {
+      "cases": {
+        "limescale": {
+          "manual": {
+            "title": "Egy liter 25 °C-on: 166 mg",
+            "setting": "1 % CO₂ a talajban, 25 °C a hegyben.",
+            "reads": "A PHREEQC kézikönyve, 3. példa: tiszta víz kalcittal és 0,01 atm nyomású CO₂-vel egy kilogrammban 1,657 mmol kalcitot old. Egy mmol 100,087 mg.",
+            "why": "Az oldott követ egy mások által írt programmal veti össze. Annak az állandói kicsit mások; ez 0,6 %-ot tesz ki."
+          },
+          "acidity": {
+            "title": "Ugyanaz a víz: pH 7,29",
+            "setting": "1 % CO₂ a talajban, 25 °C a hegyben.",
+            "reads": "A PHREEQC kézikönyve, 3. példa, 16. táblázat: pH 7,292.",
+            "why": "A savasságot ellenőrzi, amelyből minden ion következik. A megengedett eltérés 0,015, a tényleges 0,005."
+          },
+          "cube": {
+            "title": "Köbgyökkel: 268 mg",
+            "setting": "2 % CO₂ a talajban, 10 °C a hegyben.",
+            "reads": "Dreybrodt: a mész mennyisége a CO₂ köbgyökével nő. K_H, K_1, K_2 és K_C számai Plummertől és Busenbergtől valók, γ a Davies-egyenletből jön.",
+            "why": "A vízben lévő követ az oldal töltésmérlege nélkül ellenőrzi. Kézzel számolva hiányzik a karbonát és a párok; ez 1,9 %-ot tesz ki.",
+            "step": "[Ca²⁺]·[CO₃²⁻] = K_C, és [CO₃²⁻] következik K_H-ból, K_1-ből, K_2-ből és P-ből. Minden kalciumra két HCO₃⁻ jut. Így 4c³·γ₁²·γ₂ = K_H·K_1·K_C·P/K_2."
+          },
+          "growth": {
+            "title": "A cseppkő: évi 0,27 mm",
+            "setting": "2 % CO₂ a talajban, 0,1 % a barlangban, 10 °C.",
+            "reads": "Dreybrodt és Romanov, 3. és 5. egyenlet: 10 °C-on α = 1,32·10⁻⁵ cm/s; 1,168·10⁹ számít át évi centiméterre.",
+            "why": "A barlangi növekedést ellenőrzi. A 2 %-os eltérés a két mennyiségből adódik, amelyeket itt kézzel számoltunk.",
+            "step": "A köbgyök a talajra literenként 2,68 mmol-t, a barlangra 0,92-et ad. A különbség 1,76·10⁻⁶ mol/cm³. Ez évi 0,0271 cm."
+          },
+          "year": {
+            "title": "Egy év tea: 91 g kéreg",
+            "setting": "2 % CO₂ a talajban, 10 °C a hegyben, 90 °C a vízforralóban; napi egy liter.",
+            "reads": "Wikipédia: a forró víz kevesebb meszet old, és melegítéskor távozik a CO₂; mindkettőtől mész válik ki.",
+            "why": "A vízforralót ellenőrzi. Ennyi válhat ki legfeljebb, ha a víznek elég ideje van.",
+            "step": "A köbgyök a talajra 268 mg-ot, 90 °C-ra és 0,042 % CO₂-re 18 mg-ot ad. A különbség 365 literrel szorozva 91 g."
+          }
+        }
+      },
+      "symbols": {
+        "limescale_m": "oldott mész",
+        "limescale_pH": "milyen savas a víz",
+        "limescale_c": "oldott kalcium",
+        "limescale_KH": "CO₂ a vízben atmoszféránként",
+        "limescale_K12": "a szénsav két lépésének állandói",
+        "limescale_KC": "a kalcit oldhatósági szorzata",
+        "limescale_P": "a CO₂ nyomása, 0,02",
+        "limescale_gamma": "mennyit számít egy egyszeres és egy kétszeres töltésű ion",
+        "limescale_W": "a csúcs növekedése",
+        "limescale_alpha": "a kiválás sebessége 10 °C-on",
+        "limescale_cc": "kalcium a csepegő vízben és egyensúlyban a barlangban",
+        "limescale_M": "kéreg egy év alatt"
+      }
+    }
+  }
+}

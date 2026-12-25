@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "convection": {
+      "at": {
+        "dish": "Una bandeja plana de vidrio contiene cinco milímetros de aceite de silicona sobre una placa calefactora, con una tapa de vidrio encima. Unas escamas brillantes en el aceite muestran cómo se mueve. Suba la calefacción despacio.",
+        "cells": "Durante mucho tiempo no pasa nada: el calor sube quieto a través del aceite. Luego las escamas dibujan franjas: el aceite gira en rodillos, sube a lo largo de una línea y baja a lo largo de la siguiente. ¿Llega esto poco a poco o de golpe?"
+      },
+      "view_side": "La capa de aceite de lado, dos pares de rodillos de ancho, con las trayectorias del aceite",
+      "view_top": "La bandeja desde arriba, con las franjas de los rodillos",
+      "play": {
+        "title": "Calentar la capa",
+        "hint": "Suba la calefacción y observe. ¿Cuándo empieza a girar el aceite, y con qué rapidez?",
+        "heating": "Calefacción",
+        "heating_hint": "Cuánto más caliente está el fondo que la parte de arriba, en escala logarítmica. La marca es el umbral en el que la capa se vuelca.",
+        "threshold": "Umbral",
+        "meter": "Número de Rayleigh frente al umbral",
+        "meter_value": "Ra = {{ra}}, umbral {{critical}}",
+        "out_of_reach": "Para este aceite a esta profundidad, el umbral está en {{onset}} K, más que los {{most}} K de la placa: la capa se queda quieta.",
+        "far": "{{times}} veces el umbral. El modelo es la ley de los rodillos cerca del umbral; tan por encima, los rodillos reales se tambalean, se rompen y se vuelven turbulentos. Eso la página no lo calcula.",
+        "minute": "Un minuto por segundo",
+        "still": "Quieto otra vez",
+        "rayleigh": "Número de Rayleigh",
+        "onset": "Umbral en",
+        "amplitude": "Amplitud A",
+        "time": "Tiempo en el aceite",
+        "caption": "A la izquierda, un corte de la capa visto de lado, a escala: abajo la placa calefactora, arriba la tapa, el aceite caliente abajo y fresco arriba. En cuanto giran los rodillos, unas líneas discontinuas muestran las trayectorias del aceite y los colores las plumas calientes que suben y las frías que bajan, más nítidas cuanto más fuertes son los rodillos. A la derecha, toda la bandeja desde arriba con las franjas de los rodillos.",
+        "verdict": "No poco a poco: hasta el umbral, Ra = {{critical}}, aquí {{onset}} K, el aceite se queda quieto y toda perturbación muere. Solo por encima giran los rodillos, y crecen hasta asentarse en √ε."
+      },
+      "chart": {
+        "final": "Amplitud, asentada",
+        "ra": "Número de Rayleigh",
+        "here": "Ahora",
+        "caption": "Dónde se asientan los rodillos, frente al número de Rayleigh: nada hasta el umbral, √ε por encima. El punto es la capa ahora; mientras los rodillos crecen, va por detrás de la curva."
+      },
+      "change": {
+        "title": "Cambiar la bandeja",
+        "hint": "Otra profundidad, otro aceite, con o sin tapa. Una bandeja cambiada empieza quieta.",
+        "depth": "Profundidad del aceite",
+        "depth_hint": "El número de Rayleigh crece con el cubo de la profundidad: el doble de profundo, ocho veces más.",
+        "oil": "Aceite",
+        "oils": {
+          "thin": "Fluido, 10 mm²/s",
+          "medium": "Medio, 100 mm²/s",
+          "thick": "Espeso, 1000 mm²/s"
+        },
+        "lid": "Tapa",
+        "lid_hint": "Sin tapa, el aceite está libre arriba y se desliza: se vuelca ya con Ra = 1100,65 en lugar de 1707,76, con rodillos más anchos.",
+        "open": "Abierta, también tira la superficie: el aceite más caliente tiene menos tensión superficial, y la superficie más fría de alrededor tira de él (convección de Bénard-Marangoni). En una capa fina abierta puede ser el impulso más fuerte; las propias celdas de Bénard de 1900 eran de este tipo. El modelo lo deja fuera.",
+        "onset": "Umbral en",
+        "pair": "Par de rodillos",
+        "settle": "Escala de tiempo τ₀",
+        "prandtl": "Número de Prandtl"
+      },
+      "model": {
+        "intro": "Abajo el aceite está más caliente y por eso es más ligero que arriba: querría subir. Su viscosidad lo retiene, y una mancha caliente que sube pierde su calor hacia sus vecinas. El número de Rayleigh sopesa el empuje frente a ambas cosas.",
+        "rayleigh": "El número de Rayleigh: empuje frente a viscosidad y conducción del calor. Para los 5 mm de aceite medio de la página es 107,1 por kelvin de calefacción, así que 1071 con 10 K.",
+        "threshold": "Una pequeña perturbación de la capa quieta, rodillos de un ancho determinado, crece o muere. En la frontera entre ambas se queda justo quieta, y su velocidad de ascenso W(z) resuelve un problema de valores propios.",
+        "neutral": "A cada número de onda a le corresponde exactamente un número de Rayleigh en el que rodillos de ese ancho ni crecen ni mueren: la curva neutra. Entre el fondo y una tapa, su punto más bajo está en Ra_c = 1707,76 y a_c = 3,116; un par de rodillos mide 2π/a_c = 2,016 espesores de capa, 10,08 mm en el aceite de la página. Sin tapa la superficie está libre: 1100,65 con a_c = 2,682, un par de 2,342 espesores.",
+        "growth": "Por encima del umbral la perturbación crece, pero no sin fin: los rodillos llevan calor hacia arriba, eso debilita su impulso, y se asientan.",
+        "amplitude": "La ecuación de amplitud, sin su parte espacial: bajo el umbral, ε < 0, A muere; por encima crece y se asienta en √ε. A se cuenta en la fuerza de los rodillos al doble del umbral, ε = 1.",
+        "time": "La escala de tiempo τ₀ viene de la conducción del calor a través de la capa, d²/κ: 11,96 s en la capa de la página, cuatro veces más con el doble de profundidad. Con el umbral sube la calefacción que hace falta: 15,94 K bajo la tapa, 10,27 K abierta.",
+        "left_out": "Se deja fuera: dónde están los rodillos y cómo se curvan; los rodillos del modelo son rectos e infinitos, mientras que en una bandeja redonda se curvan hacia la pared. La parte espacial de la ecuación de amplitud, por eso los rodillos llegan en todas partes a la vez. Lo que pasa muy por encima del umbral, donde los rodillos se tambalean, se rompen y se vuelven turbulentos. Con la bandeja abierta, el tirón de la superficie (Marangoni) y el calor que cede al aire. Que el aceite se vuelve más fluido al calentarse: el modelo toma sus valores a una temperatura y deja contar la densidad solo en el empuje (Boussinesq). La rapidez con que se calienta la placa."
+      },
+      "symbols": {
+        "ra": "número de Rayleigh",
+        "g": "aceleración de la gravedad",
+        "alpha": "dilatación térmica del aceite, en volumen",
+        "dt": "cuánto más caliente está el fondo que la parte de arriba",
+        "d": "profundidad del aceite",
+        "nu": "viscosidad cinemática",
+        "kappa": "difusividad térmica, k/(ρ·c_p)",
+        "w": "velocidad de ascenso de los rodillos según la altura, su forma",
+        "dz": "derivada respecto a la altura",
+        "z": "altura en la capa, en espesores",
+        "a": "número de onda de los rodillos, en 1/d",
+        "k": "2π dividido por el ancho de un par de rodillos",
+        "amp": "amplitud de los rodillos, contada en su fuerza con ε = 1",
+        "t": "tiempo",
+        "tau": "escala de tiempo de la ecuación de amplitud",
+        "eps": "cuánto por encima del umbral (negativo por debajo)",
+        "ra_c": "número de Rayleigh en el umbral",
+        "q": "raíces de (q² − a²)³ = −a²·Ra",
+        "b": "número complejo que hace W nulo en la pared, y sin pendiente",
+        "lambda": "magnitud auxiliar: Ra = λ³a⁴",
+        "theta": "calor de los rodillos según la altura, su forma",
+        "mean": "media sobre la altura de la capa",
+        "pr": "número de Prandtl: viscosidad frente a difusividad térmica",
+        "frame": "tiempo en el aceite por fotograma"
+      },
+      "computed": {
+        "system": "La página calcula en su navegador, con las mismas fórmulas que el motor de cálculo de la página. Primero el umbral: la solución del problema de valores propios es una suma de un coseno y cosenos hiperbólicos, abierta de un seno y senos hiperbólicos.",
+        "modes": "Las paredes exigen W = W′ = 0 y ninguna perturbación del calor. Eso deja una ecuación en λ, que la página resuelve por bisección para cada número de onda; el punto más bajo de la curva lo busca con la sección áurea y dos parábolas. Abierta, toma la mitad superior de una capa el doble de profunda con dos filas de rodillos, como en los apuntes de Ghorai.",
+        "time": "De la forma de los rodillos en el umbral se sigue su escala de tiempo. Entre el fondo y una tapa da 1/19,649 y 0,5116: los números que Cross encontró en 1980, 19,65 y 0,5117.",
+        "step": "La solución general de la ecuación de amplitud, la ecuación de Stuart-Landau. La página la aplica fotograma a fotograma, exacta, sea cual sea la duración del fotograma: ningún paso comete un error. Siempre hay una pequeña perturbación: A nunca baja de una milésima, y de ella crecen los rodillos.",
+        "drawing": "Los rodillos se dibujan a partir de su forma en el umbral, más nítidos cuanto mayor es A. La rapidez con que corren los trazos a lo largo de las trayectorias está dibujada, no calculada."
+      },
+      "sweet": {
+        "trick": "El truco: la capa quieta se vuelca. Cada ancho de rodillos tiene su propio umbral, la curva neutra; los rodillos estrechos rozan demasiado, los anchos llevan su calor demasiado lejos hacia el lado. Decide el punto más bajo: por debajo muere toda perturbación, por encima crece primero el ancho del punto más bajo, un par de rodillos de algo más de dos espesores.",
+        "numbers": "Por encima, el movimiento no llega gradualmente, sino como √ε: un 10 % por encima del umbral, los rodillos ya giran con 0,32 de su fuerza al doble del umbral, un 1 % por encima con 0,1. Solo que ahí llegan despacio: en la capa de la página tardan 12,9 minutos un 10 % por encima del umbral, 106 minutos un 1 % por encima. La perturbación crece con ε/τ₀, el valor propio, y este tiende a cero en el umbral.",
+        "sources": "Los umbrales son los de Chandrasekhar (1961) y de Reid y Harris; la escala de tiempo y la curvatura de la curva, los de M. C. Cross (1980). Henri Bénard vio estas celdas en 1900; Lord Rayleigh calculó en 1916 cuándo se vuelca una capa calentada. Los aceites son aceites de silicona según la tabla de Gelest."
+      },
+      "trick": {
+        "lid": "Con tapa",
+        "open": "Abierta",
+        "ra": "Número de Rayleigh",
+        "width": "Ancho de un par de rodillos, en espesores",
+        "caption": "La curva neutra: el número de Rayleigh en el que rodillos de un ancho ni crecen ni mueren, con tapa y abierta. Los puntos son sus mínimos, los umbrales."
+      }
+    },
+    "checks": {
+      "cases": {
+        "convection": {
+          "onset": {
+            "title": "El umbral bajo la tapa",
+            "setting": "La capa de la página con tapa, calentada hasta el umbral: 15,94 K.",
+            "reads": "Reid y Harris resolvieron el problema de valores propios para una capa entre dos paredes rígidas: a_c = 3,117 y R_c = 1707,762. Wikipedia lo redondea a 1708.",
+            "why": "Comprueba el resolvedor del problema de valores propios con el que la página encuentra el umbral: 1707,7618, a 1,3·10⁻⁷ del valor de la fuente."
+          },
+          "width": {
+            "title": "Un par de rodillos, dos espesores",
+            "setting": "La capa de la página, 5 mm, con tapa, calentada un 20 % por encima del umbral.",
+            "reads": "Los rodillos se forman con el número de onda crítico q_c = 3,117 y la longitud de onda λ_c = 2π/q_c = 2,016, ambos medidos en el espesor d de la capa (Chandrasekhar 1961).",
+            "why": "Comprueba el ancho de los rodillos que dibuja la página: 10,081 mm para un par en 5 mm de aceite, frente a 2,016 × 5 mm = 10,08 mm."
+          },
+          "open": {
+            "title": "Abierta: un umbral más bajo",
+            "setting": "La capa de la página sin tapa, calentada hasta su umbral: 10,27 K.",
+            "reads": "Fondo rígido y superficie libre, como una olla sin tapa: Ra = 1100,65. Es la solución impar de una capa el doble de profunda entre dos paredes: 17610,39/2⁴ con a_c = 5,365/2 ≈ 2,682.",
+            "why": "Comprueba la bandeja abierta: 1100,6496, con el mismo cálculo que bajo la tapa, la capa como mitad superior."
+          },
+          "settle": {
+            "title": "La escala de tiempo de los rodillos",
+            "setting": "La capa de la página: 5 mm de aceite de silicona de 100 mm²/s bajo la tapa.",
+            "reads": "Cross dedujo la ecuación de amplitud para paredes rígidas: τ₀⁻¹ = 19,65·Pr/(Pr + 0,5117), en κ/d². Según la tabla de Gelest, 0,966 g/cm³, 3,7·10⁻⁴ cal/(cm·s·°C) y 0,36 cal/(g·°C), κ = k/(ρ·c_p) = 1,064·10⁻⁷ m²/s y Pr = 940.",
+            "why": "Comprueba con qué rapidez crecen los rodillos en la página: τ₀ = 11,965 s a partir de la forma de los rodillos, frente a 11,964 s según Cross. Un error en la forma de los rodillos o en la condición de la que sale τ₀ se notaría aquí."
+          },
+          "curve": {
+            "title": "La curvatura de la curva",
+            "setting": "La capa de la página con tapa, un 5 % por encima del umbral.",
+            "reads": "La ecuación de amplitud τ₀ ∂A/∂t = εA + ξ₀² ∂²A/∂x² − g|A|²A; para paredes rígidas, ξ₀² = 0,148 (Cross 1980).",
+            "why": "Comprueba la curva neutra alrededor de su punto más bajo, que la página dibuja en el truco: 0,1480 a partir de su segunda derivada.",
+            "step": "Rodillos más anchos o más estrechos en k − k_c aparecen en la ecuación como A ∝ e^{i(k − k_c)x}: crecen con (ε − ξ₀²(k − k_c)²)/τ₀ y se quedan quietos donde ε = ξ₀²(k − k_c)². Así, la curva neutra es Ra(k)/Ra_c − 1 = ξ₀²(k − k_c)², k en 1/d, y ξ₀² es la mitad de su segunda derivada dividida por Ra_c."
+          },
+          "root": {
+            "title": "Los rodillos crecen como √ε",
+            "setting": "La capa de la página con tapa, un 40 % por encima del umbral: 22,31 K.",
+            "reads": "La ecuación de Landau d|A|/dt = σ|A| − (l/2)|A|³ se asienta en |A| = (2σ/l)^½; si σ es proporcional a la distancia al umbral, la amplitud crece como su raíz.",
+            "why": "Comprueba el paso de la página, fotograma a fotograma con un segundo de tiempo del aceite, durante 6000 s, una vez un 10 % y otra un 40 % por encima del umbral: los rodillos se asientan en la razón √0,4/√0,1 = 2, con precisión de 10⁻¹⁴."
+          }
+        }
+      },
+      "symbols": {
+        "convection_W": "velocidad de ascenso de los rodillos según la altura, su forma",
+        "convection_D": "derivada respecto a la altura z",
+        "convection_a": "número de onda de los rodillos, en 1/d",
+        "convection_Ra": "número de Rayleigh",
+        "convection_z": "altura, en espesores, el centro en 0",
+        "convection_Rc": "número de Rayleigh en el umbral",
+        "convection_lambda": "ancho de un par de rodillos, en espesores",
+        "convection_qc": "número de onda crítico, en 1/d",
+        "convection_d": "profundidad del aceite",
+        "convection_pair": "ancho de un par de rodillos",
+        "convection_tau0": "escala de tiempo de la ecuación de amplitud",
+        "convection_Pr": "número de Prandtl",
+        "convection_kappa": "difusividad térmica",
+        "convection_k": "conductividad térmica",
+        "convection_rho": "densidad",
+        "convection_cp": "capacidad calorífica específica",
+        "convection_nu": "viscosidad cinemática",
+        "convection_A": "amplitud de los rodillos",
+        "convection_eps": "cuánto por encima del umbral, Ra/Ra_c − 1",
+        "convection_xi": "longitud de coherencia de la ecuación de amplitud, al cuadrado, en d²",
+        "convection_g": "coeficiente de Landau",
+        "convection_kk": "número de onda de los rodillos, en 1/d, k_c en el umbral",
+        "convection_x": "posición a lo ancho de los rodillos, en d",
+        "convection_sigma": "tasa de crecimiento de una perturbación pequeña",
+        "convection_l": "constante de Landau"
+      }
+    }
+  }
+}

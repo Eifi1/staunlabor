@@ -1,0 +1,200 @@
+{
+  "experiments": {
+    "echo": {
+      "at": {
+        "tube": "Egy hosszú cső fekszik a szabadban, mindkét végén nyitva. Ön az egyik nyílásnál áll, és belé tapsol, kiált vagy fütyül.",
+        "echo": "A hang végigfut a csövön a másik végéig, ott visszaverődik, és egy pillanat múlva újra kijön. Ami visszajön, nem egészen az, amit Ön beleadott.",
+        "question": "Mennyi ideig van úton a hang, és mit tesz vele a cső?"
+      },
+      "view_tube": "A cső oldalról, benne a lelassított hang",
+      "view_trace": "A hívás és a visszhang az idő függvényében",
+      "view_spectrum": "A hívás és a visszhang spektruma",
+      "view_arrival": "Mikor tér vissza az egyes frekvencia",
+      "view": {
+        "you": "Ön",
+        "open": "nyitott"
+      },
+      "caption": "Balra a nyílás, ahol Ön áll, jobbra a nyitott vég. A sáv az Ön hívásának ({{call}}) síkhulláma; a pontok a keresztmódus részei, mindegyik a saját sebességével, és annál erősebb, minél hangosabban tér vissza. Az idő {{slow}}-szor lassabban telik.",
+      "play": {
+        "title": "Egy hívás a csőbe",
+        "hint": "Tapsoljon, kiáltson vagy fütyüljön: a hang oda-vissza végigfut a csövön, erősen lelassítva. Alatta a visszhang az időben és a spektruma. Változtassa a hosszt, a szélességet és a hőmérsékletet.",
+        "calls": {
+          "clap": "Taps",
+          "shout": "Kiáltás",
+          "whistle": "Füttyentés"
+        },
+        "place": "Hol kiált Ön a nyílásba",
+        "places": {
+          "rim": "A szélén",
+          "middle": "Középen"
+        },
+        "length": "A cső hossza",
+        "length_hint": "Az oldal 50 m-ről indul. Kétszer olyan hosszú, kétszer olyan késő.",
+        "diameter": "Átmérő",
+        "diameter_hint": "Az oldal 40 cm-ről indul. Minél szélesebb a cső, annál mélyebben kezdődik a keresztmódus, és annál több magasat enged ki a nyitott vég.",
+        "air": "A levegő hőmérséklete",
+        "air_hint": "Az oldal 20 °C-ról indul. Meleg levegőben gyorsabb a hang: 30 °C-on az 50 m-es cső visszhangja 0,2865 s múlva tér vissza.",
+        "frequency": "A számok frekvenciája",
+        "frequency_hint": "Az alábbi számok erre a frekvenciára vonatkoznak; az oldal 250 Hz-ről indul. A jel mutatja, hol kezdődik a keresztmódus.",
+        "delay": "Visszhang ennyi után",
+        "cutoff": "Keresztmódus innen",
+        "walls": "Veszteség a falakon",
+        "end": "Veszteség a nyitott végen",
+        "together": "A visszhang ennyivel halkabb",
+        "cross": "Keresztmódus vissza ennyi után",
+        "status": {
+          "clap": "{{delay}} s múlva tompa koppanás jön vissza, {{db}} dB-lel a taps alatt.",
+          "tone": "{{delay}} s múlva visszajön a visszhang, a leghangosabb pontján {{db}} dB-lel halkabban.",
+          "sweep": "{{fc}} Hz fölött a hang a keresztmódusban is visszajön, annál később, minél közelebb {{fc}} Hz-hez: a cső utána fütyül.",
+          "middle": "Középen kiáltva a hívás nem gerjeszti a keresztmódust: semmi sem fütyül utána.",
+          "narrow": "A keresztmódus csak {{fc}} Hz-en kezdődik, a hívások hangja fölött: semmi sem fütyül utána."
+        }
+      },
+      "trace": {
+        "call": "Hívás",
+        "echo": "Visszhang",
+        "level": "Szint",
+        "time": "Idő a hívás után",
+        "caption": "A legnagyobb kitérés 3,9 ms-os szakaszokban, dB-ben a hívás legnagyobbja alatt, alul −80 dB-nél levágva. Szaggatott a hívás, folytonos a visszhang."
+      },
+      "spectrum": {
+        "call": "Hívás",
+        "plane": "Visszhang, síkhullám",
+        "cross": "Visszhang, keresztmódus",
+        "level": "Szint",
+        "frequency": "Frekvencia",
+        "caption": "Milyen erős az egyes frekvencia a hívásban, és milyen erősen tér vissza, dB-ben a hívás legerősebbje alatt. Egy hangnak vonalai vannak, alaphang és felhangok, pontokként rajzolva. A keresztmódus csak a határfrekvenciája fölött."
+      },
+      "arrival": {
+        "plane": "síkhullám",
+        "cross": "keresztmódus",
+        "back": "Vissza ennyi után",
+        "frequency": "Frekvencia",
+        "caption": "Az oldal csöve: a síkhullám minden frekvencián 0,291 s múlva tér vissza, a keresztmódus csak 503 Hz-től, és annál később, minél közelebb 503 Hz-hez. Fent 2 s-nál levágva."
+      },
+      "model": {
+        "intro": "Az oldal egy 50 m hosszú, 40 cm átmérőjű csövet vesz 20 °C-os levegőben; hogy egy valódi visszhangcső milyen hosszú és széles, csőről csőre más. A hang a nyitott végig fut, ott visszaverődik, és visszafut.",
+        "delay": "A hang száraz levegőben c sebességgel terjed, annál gyorsabban, minél melegebb van. A visszhangnak oda-vissza 2L/c kell: az oldal csövében 343,2 m/s és 0,291 s, egy 30 °C-os napon 349,0 m/s és 0,2865 s.",
+        "walls_intro": "A falnál a levegő egy vékony rétegben súrlódik, és ott hőt cserél a fallal. Mindkettő energiát vesz el a hangtól. Kirchhoff 1868-ban számolta ki.",
+        "walls": "Az amplitúdó a cső mentén e^(−αx) szerint csökken. α a frekvencia négyzetgyökével nő: négyszeres frekvencia, kétszeres csillapítás; egy feleakkora szélességű cső kétszer annyira csillapít. A hullám ugyanannyival lassul is. Az oldal csövében a falak 250 Hz-en 2,02 dB-t, 1 kHz-en 4,04 dB-t vesznek el a visszhangból.",
+        "end_intro": "A nyitott végen a hullám visszaverődik, a nyomása megfordul. A mély hangok szinte egészen visszajönnek; a magasakból egy rész kilép a szabadba.",
+        "end": "Levine és Schwinger 1948-ban számolta ki a visszaverődést egy vékony falú cső nyitott végén; Silva és kollégái 2009-ben ezt a képletet illesztették az értékeikhez. Kis ka-ra |R| ≈ 1 − (ka)²/2, és a hullám látszólag 0,6133 sugárnyira a vég mögött fordul meg. Az értékek az első szimmetrikus keresztmódus megjelenéséig érnek; fölötte az oldal megtartja a képletet.",
+        "end_numbers": "Az oldal csövében 250 Hz-en ka = 0,92: a nyitott vég 2,89 dB-t vesz el a visszhangból, a falak 2,02 dB-t, együtt 4,91 dB-t, és a hullám 0,53 sugárnyira a vég mögött fordul meg. 1 kHz-en a vég 15,0 dB-t vesz el. Ezért szól a visszhang tompábban, mint a hívás.",
+        "cross_intro": "Egy széles cső a síkhullámon kívül keresztmódusokat is visz: hangot, amely ferdén fut falról falra. Az első egy határfrekvencián kezdődik, és közvetlenül fölötte csak lassan halad a cső mentén.",
+        "cross": "j′₁₁ = 1,84118 a J₁ deriváltjának első zérushelye. Az oldal csövében a keresztmódus 503 Hz-en kezdődik, egy 10 cm széles csőben 2011 Hz-en, egy 5 cm-esben 4023 Hz-en. A cső mentén a v_g csoportsebességgel halad, annál lassabban, minél közelebb van f az f_c-hez.",
+        "sweep": "Egy taps részei ezért egymás után jönnek vissza: 838 Hz 0,364 s, 675 Hz 0,437 s, 581 Hz 0,583 s, 519 Hz 1,165 s múlva. Egy 503 Hz felé ereszkedő hang hallatszik. Egy 1 kHz-es füttyentés kétszer jön vissza: síkhullámként 0,291 s múlva, a keresztmódusban 46 ms-mal később.",
+        "choices": "Három dolgot az oldal maga feltételez; egyik forrása sem adja meg őket. A nyílás szélén kiáltva a keresztmódus f_c fölött minden frekvencián annyit kap, mint a síkhullám; középen semmit, mert a tengelyen nem rezeg. A túlsó vég úgy veri vissza, mint a síkhullámot a módus cső menti hullámszámán: a határfrekvencián egészen, ahogy Rienstra és Hirschberg írja, jóval fölötte pedig mint a síkhullámot. És a falak másodpercenként annyit vesznek el belőle, mint a síkhullámból."
+      },
+      "computed": {
+        "system": "Az oldalnak nincs szüksége időbeli ciklusra. Minden frekvenciára a csövön át oda-vissza vezető út zárt képlet: síkhullám és keresztmódus, mindegyik a falak csillapításával, a késéssel és a végen történő visszaverődéssel. A visszhang a hívás spektruma szorozva ezzel az úttal.",
+        "trip": "Az oda-vissza út minden frekvenciára: a síkhullám és s részarányban a keresztmódus, amelynek a cső mentén k_z a hullámszáma, és méterenként α/q-val csillapodik.",
+        "inverse": "Vissza az időbe: a pozitív frekvenciák, a nulla kivételével megduplázva, összegezve; a valós rész a hang.",
+        "transform": "Az oldal a spektrumot 8193 frekvencián számolja 0-tól 4096 Hz-ig, 0,5 Hz-enként, és egy 16384 pontos gyors Fourier-transzformációval viszi vissza az időbe: másodpercenként 8192 érték, 2 s hosszan, a hívás 0,15 s-nál. Amit a keresztmódus a hívás után 1,65 s-nál később hozna, azt 1,35 s-tól elhalványítja, hogy semmi ne fusson át a végéről az elejére. A 32 értékes, 3,9 ms-os szakaszok legnagyobb kitérése látható.",
+        "calls": "A hívások az oldal saját formái: a taps egy 0,12 ms-os kattanás, amelynek hangja körülbelül 2 kHz-ig ér (1,88 kHz-en 1/e-re esett); a kiáltás az a magánhangzó 200 Hz-en, felhangjai 800 és 1600 Hz-en a legerősebbek, közel egy férfihang két formánsához, 850 és 1610 Hz-hez; a füttyentés egy 1 kHz-es hang gyenge oktávval.",
+        "causal": "A visszhang nem jön túl korán: a késés előtt 5 ms-ig több mint 80 dB-lel a koppanás alatt marad, mert a nyitott vég képlete kauzális.",
+        "left_out": "Kimarad: a közeli nyílás (a visszhang a hullám, amikor ismét odaér; a további visszhangokat, amelyeket visszaver, az oldal nem követi); az elsőn kívül minden keresztmódus, és hogy egy keresztmódus valójában hogyan gerjesztődik és verődik vissza; a levegő saját csillapítása; hogy a levegő viszkozitása a hőmérséklettel nő; egy érdes vagy hajlított cső, a szél és a fül. Az oldal nem szólaltatja meg a visszhangot."
+      },
+      "sweet": {
+        "trick": "A trükk: a hang számára a cső egyszerre szűrő és prizma. A nyitott vég kiengedi a magasakat, a falak pedig jobban csillapítják őket, mint a mélyeket: a visszhang tompán szól. A keresztmódus határa fölött ráadásul minden frekvencia a saját sebességével halad, annál lassabban, minél közelebb a határhoz.",
+        "numbers": "Így egy taps részei egymás után jönnek vissza, először a magasak, utoljára az 503 Hz közeliek: a tapsból ereszkedő füttyszó lesz. Egy 5 cm átmérőjű cső nem fütyül utána; a keresztmódusa csak 4023 Hz-en kezdődne."
+      },
+      "symbols": {
+        "c": "hangsebesség",
+        "theta": "a levegő hőmérséklete",
+        "tE": "a visszhang késése",
+        "L": "a cső hossza",
+        "alpha": "a falak csillapítása, méterenként",
+        "a": "a cső sugara",
+        "f": "frekvencia",
+        "nu": "a levegő kinematikai viszkozitása, 1,5·10⁻⁵ m²/s",
+        "gamma": "a fajhők aránya, 1,4",
+        "Pr": "a levegő Prandtl-száma, 0,72",
+        "R": "visszaverődés a nyitott végen: visszavert nyomás per beérkező nyomás",
+        "k": "hullámszám, 2πf/c",
+        "fit": "az illesztett képlet számai: 1,2266 és 0,504",
+        "delta": "végkorrekció: milyen messze a vég mögött látszik a hullám megfordulni",
+        "fc": "az első keresztmódus határfrekvenciája",
+        "j11": "J₁ deriváltjának első zérushelye",
+        "d": "a cső átmérője",
+        "vg": "a keresztmódus csoportsebessége a cső mentén",
+        "H": "oda-vissza út: visszhang per hívás, minden frekvencián",
+        "s": "a hívás része a keresztmódusban: 1 a szélén, 0 középen",
+        "q": "a keresztmódus csoportsebessége osztva c-vel",
+        "kz": "a keresztmódus hullámszáma a cső mentén",
+        "p": "a visszhang hangja",
+        "C": "a hívás spektruma",
+        "fn": "az n-edik frekvencia",
+        "df": "a frekvenciák távolsága, 0,5 Hz",
+        "wn": "súly: n = 0-nál 1, különben 2",
+        "N": "a pontok száma, 16384",
+        "t": "idő"
+      }
+    },
+    "checks": {
+      "cases": {
+        "echo": {
+          "delay": {
+            "title": "A visszhang egy forró napon: 0,2865 s",
+            "setting": "Az oldal csöve, 50 m hosszú, 30 °C-os levegőben.",
+            "reads": "Száraz levegőre θ Celsius-fokon c ≈ 331,32 m/s · √(1 + θ/273,15).",
+            "why": "A hangsebességet és a késést ellenőrzi. Kézzel: c = 331,32 · √(1 + 30/273,15) = 349,04 m/s, 2 · 50 m/349,04 m/s = 0,2865 s. Az oldal 0 °C-on 331,3 m/s-mal számol, 6·10⁻⁵ eltérés.",
+            "step": "A forrás a sebességet adja, nem a késést. A lépés: a visszhang oda-vissza befutja a csövet, a 2L utat c sebességgel."
+          },
+          "wall": {
+            "title": "A falak 1 kHz-en: méterenként 4,6535·10⁻³",
+            "setting": "Az oldal csöve, 40 cm széles, 1 kHz-en.",
+            "reads": "Egy A keresztmetszetű, L_p kerületű csőben a síkhullám amplitúdója e^(−αx) szerint csökken, ahol α = (L_p/(2Ac))·√(πfν)·(1 + (γ − 1)/√(ν/a)); levegőre γ = 1,4, ν/a = 0,72 és ν = 1,5·10⁻⁵ m²/s. Ez Kirchhoff eredménye.",
+            "why": "A falak okozta csillapítást ellenőrzi. Kézzel, kerek csőre L_p/A = 2/a-val: α = (1/(0,2 · 343,2)) · √(π · 1000 · 1,5·10⁻⁵) · (1 + 0,4/√0,72) = méterenként 4,6535·10⁻³."
+          },
+          "reflection": {
+            "title": "Egy mély hang a nyitott végen: 1 − |R| = (ka)²/2",
+            "setting": "Az oldal legszűkebb csöve, 5 cm széles, 50 Hz-en.",
+            "reads": "Alacsony frekvenciákon |R| = 1 − β(ka)² + o(ka)², peremlap nélküli csőre β = 1/2. Az illesztett képlet R(ω) = −(1 − jka/α)^−(ν+1), α = 1,2266 és ν = 0,504, az exp(−jωt) időfüggésre.",
+            "why": "Azt ellenőrzi, egy mély hangból mennyit enged ki a nyitott vég. Kézzel: ka = 2π · 50/343,2 · 0,025 = 0,02289, (ka)²/2 = 2,619·10⁻⁴. Az oldal képletében β = 0,49982, és a következő tag (ka)⁴ szerint nő: együtt 7,5·10⁻⁴ eltérés."
+          },
+          "end": {
+            "title": "A végkorrekció: 0,6133 sugár",
+            "setting": "Az oldal legszűkebb csöve, 5 cm széles, 50 Hz-en.",
+            "reads": "Alacsony frekvenciákon a hosszkorrekció L/a = η = 0,6133 peremlap nélküli csőre, Levine és Schwinger szerint. Egy cső akusztikailag kissé hosszabbnak hat, mint amilyen.",
+            "why": "Azt ellenőrzi, hol látszik a hullám megfordulni a vég mögött. Kézzel: 0,6133 · 0,025 m = 15,33 mm. Az oldal képlete mély hangoknál 0,61308 sugarat ad, 3,6·10⁻⁴-gyel kevesebbet."
+          },
+          "cutoff": {
+            "title": "A keresztmódus 502,84 Hz-en kezdődik",
+            "setting": "Az oldal csöve, 40 cm széles; a számok 600 Hz-en, épp a határ fölött.",
+            "reads": "A síkhullámé utáni legkisebb sajátérték j′₁₁ = 1,84118; egy módus akkor terjed, ha a frekvencia f_c = j′c₀/(2πa) fölött van, és a cső mentén a k/ω csoportsebességgel. Kerek hullámvezetőre ugyanez a szám érvényes: ω_c = c · 1,8412/r.",
+            "why": "Azt ellenőrzi, melyik frekvenciától terjed a keresztmódus. Kézzel: 1,84118 · 343,2/(2π · 0,2) = 502,84 Hz. Az oldal maga keresi meg j′₁₁-et, felezéssel."
+          },
+          "damping": {
+            "title": "A visszhang 250 Hz-en: 4,91 dB-lel halkabb",
+            "setting": "Az oldal csöve 250 Hz-en.",
+            "reads": "A falak Kirchhoff szerint méterenként α-val csillapítanak; a nyitott vég |R| = |1 − jka/1,2266|^−1,504-et ver vissza, az illesztett képlet szerint.",
+            "why": "Azt ellenőrzi, mennyivel halkabban tér vissza a síkhullám. Kézzel: 8,686 · 2 · 50 m · α = 2,02 dB a falakon, −20 · log₁₀|R| = 2,89 dB a végen, együtt 4,91 dB.",
+            "step": "Egyik forrás sem adja össze a kettőt. A lépés: a 2L úton az amplitúdó e^(−2Lα)-szorosára csökken, a végen |R|-szeresére; decibelben a két veszteség összeadódik, neperenként 20 · log₁₀(e) = 8,686 dB-lel."
+          }
+        }
+      },
+      "symbols": {
+        "echo_tE": "a visszhang késése",
+        "echo_L": "a cső hossza",
+        "echo_c": "hangsebesség",
+        "echo_theta": "a levegő hőmérséklete",
+        "echo_alpha": "a falak csillapítása, méterenként",
+        "echo_Lp": "a cső kerülete",
+        "echo_A": "a cső keresztmetszete",
+        "echo_f": "frekvencia",
+        "echo_nu": "a levegő kinematikai viszkozitása",
+        "echo_gamma": "a fajhők aránya",
+        "echo_aT": "a levegő hőmérséklet-vezetési tényezője",
+        "echo_a": "a cső sugara",
+        "echo_R": "visszaverődés a nyitott végen",
+        "echo_beta": "a (ka)² előtti tényező",
+        "echo_k": "hullámszám",
+        "echo_delta": "végkorrekció: milyen messze a vég mögött látszik a hullám megfordulni",
+        "echo_eta": "végkorrekció sugárban",
+        "echo_fc": "az első keresztmódus határfrekvenciája",
+        "echo_j11": "J₁ deriváltjának első zérushelye",
+        "echo_loss": "mennyivel halkabban tér vissza a síkhullám"
+      }
+    }
+  }
+}

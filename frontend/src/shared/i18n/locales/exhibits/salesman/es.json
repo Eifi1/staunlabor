@@ -1,0 +1,224 @@
+{
+  "experiments": {
+    "salesman": {
+      "at": {
+        "board": "En un tablero hay diez alfileres, cada uno una ciudad de Suiza. Un hilo debe pasar por cada ciudad exactamente una vez y volver al final a la primera. Se busca la ruta que gasta menos hilo.",
+        "play": "Tienda el hilo a mano, alfiler por alfiler, y compare: con la regla «siempre a la ciudad más cercana», con la ruta más corta y con un ordenador que prueba las 181 440 rutas una tras otra."
+      },
+      "view_board": "El tablero con los alfileres y el hilo",
+      "view_lengths": "Las longitudes de las rutas en barras",
+      "view_tried": "Cuántas de las rutas probadas tienen cada longitud",
+      "view_crossing": "Cuatro alfileres: a la izquierda el hilo se cruza, a la derecha no",
+      "view_growth": "El número de rutas y de pasos de cálculo según el número de ciudades",
+      "pin": "{{name}}",
+      "pin_stop": "{{name}}, parada {{k}}",
+      "towns": {
+        "zurich": "Zúrich",
+        "geneva": "Ginebra",
+        "basel": "Basilea",
+        "bern": "Berna",
+        "lausanne": "Lausana",
+        "lucerne": "Lucerna",
+        "st_gallen": "San Galo",
+        "chur": "Coira",
+        "lugano": "Lugano",
+        "sion": "Sion",
+        "neuchatel": "Neuchâtel",
+        "schaffhausen": "Schaffhausen"
+      },
+      "play": {
+        "title": "Tender el hilo",
+        "hint": "Pulse los alfileres uno tras otro. Un alfiler del que ya cuelga el hilo suelta todo lo que vino después. «Probar todas» recorre todas las rutas y se queda con la mejor.",
+        "try_all": "Probar todas",
+        "clear": "Empezar de nuevo",
+        "untangle": "Desenredar",
+        "again": "Otros alfileres",
+        "board": "Tablero",
+        "boards": {
+          "swiss": "Suiza",
+          "random": "Azar",
+          "ring": "Círculo",
+          "burma": "Birmania",
+          "hundred": "100 alfileres"
+        },
+        "speed": "Rutas por segundo",
+        "speeds": {
+          "4": "4",
+          "1000": "1000",
+          "1000000": "1 millón"
+        },
+        "pins": "Alfileres",
+        "nearest": "Siempre a la más cercana",
+        "shortest": "Ruta más corta",
+        "caption_boards": {
+          "swiss": "Líneas rectas entre ciudades suizas; la frontera solo está dibujada a grandes rasgos. El anillo marca la primera ciudad; donde el hilo se cruza hay un pequeño círculo.",
+          "random": "Alfileres clavados al azar en un cuadrado de 200 km de lado. El anillo marca el primero; donde el hilo se cruza hay un pequeño círculo.",
+          "ring": "Alfileres en un círculo de 100 km de radio. Aquí la ruta más corta se ve enseguida.",
+          "burma": "Catorce ciudades de Birmania de la TSPLIB, una colección de problemas de prueba. Está demostrado: menos de 3323 km no es posible.",
+          "hundred": "Cien alfileres en un cuadrado de 200 km de lado. Aquí esta página no encuentra la ruta más corta, solo una longitud que ninguna puede rebajar."
+        },
+        "caption_lengths": "La regla y el desenredo empiezan en su primer alfiler o, si no lo hay, en el número 1 del tablero. A trazos: ninguna ruta es más corta.",
+        "caption_tried": "Cada ruta probada cuenta en la barra de su longitud.",
+        "status": {
+          "empty": "Pulse un alfiler: ahí empieza el hilo.",
+          "laying": "{{k}} de {{n}} alfileres. Siga con el próximo que quede libre.",
+          "trying": "{{tried}} de {{all}} rutas probadas. En color, la mejor hasta ahora.",
+          "all": "Las {{all}} probadas. La más corta mide {{km}} km.",
+          "shortest": "{{km}} km: esta es la ruta más corta.",
+          "crossed": "{{km}} km, y el hilo se cruza ({{x}}×). Desenredarlo lo acorta.",
+          "longer": "{{km}} km, un {{over}} % más de lo necesario. Desenredar todavía ayuda.",
+          "stuck": "{{km}} km, un {{over}} % más de lo necesario. Desenredar ya no ayuda aquí.",
+          "bound": "{{km}} km, como mucho un {{over}} % más de lo necesario."
+        },
+        "count": "Por {{n}} alfileres pasan {{all}} rutas. A un millón por segundo, probarlas lleva {{time}}.",
+        "times": {
+          "none": "menos de una décima de segundo",
+          "seconds": "{{n}} s",
+          "minutes": "{{n}} min",
+          "hours": "{{n}} h",
+          "days": "{{n}} días",
+          "years": "{{n}} años"
+        }
+      },
+      "figures": {
+        "string": "Hilo",
+        "over": "Más de lo necesario",
+        "over_bound": "Más de lo necesario, como mucho",
+        "crossings": "Cruces",
+        "tried": "Probadas",
+        "best": "La mejor de ellas",
+        "steps": "Pasos hasta la prueba",
+        "steps_none": "demasiados para esta página"
+      },
+      "lengths": {
+        "yours": "Su hilo",
+        "nearest": "Siempre a la más cercana",
+        "untangled": "Después, desenredado",
+        "tried": "La mejor de las probadas",
+        "shortest": "Ruta más corta",
+        "bound": "Ninguna ruta es más corta"
+      },
+      "tried": {
+        "least": "la más corta: {{km}} km",
+        "mean": "promedio de todas: {{km}} km",
+        "axis": "longitud"
+      },
+      "crossing": {
+        "before": "cruzado: más largo",
+        "after": "desenredado: más corto"
+      },
+      "growth": {
+        "second": "1 segundo",
+        "day": "1 día",
+        "year": "1 año",
+        "universe": "la edad del universo",
+        "axis": "ciudades",
+        "tours": "todas las rutas",
+        "steps": "cálculo de Held y Karp"
+      },
+      "sweet": {
+        "growth": "Cada ciudad más multiplica el trabajo: la undécima trae diez veces más rutas que diez ciudades, la duodécima otra vez once veces más. A un millón por segundo, diez ciudades llevan 0,2 segundos, doce 20 segundos y catorce 52 minutos. Con veinte ciudades son 1900 años, con veinticinco casi diez mil millones.",
+        "caption_growth": "Hacia arriba, cada escalón de 10¹⁰ significa diez mil millones de veces más. A trazos: lo que un ordenador logra en ese tiempo a un millón por segundo. La línea vertical es su tablero.",
+        "faster": "Un ordenador más rápido solo desplaza el límite. Uno mil millones de veces más rápido necesitaría aún 140 millones de años para treinta ciudades.",
+        "cross": "Aun así, una buena ruta se encuentra deprisa. Si el hilo se cruza, seguro que es demasiado largo: quite los dos tramos cruzados, una las cuatro ciudades de la otra manera, y se acorta. Eso hace «Desenredar», también donde dos tramos no se cruzan pero el cambio compensa.",
+        "caption_cross": "Los caminos de A a B y de C a D son juntos más cortos que los dos cruzados. A trazos, el resto de la ruta, que no cambia.",
+        "clever": "Y para demostrar que no puede ser más corta no hace falta probarlo todo. El mero número de rutas aún no hace difícil la tarea: en el círculo hay las mismas, y la solución se ve enseguida. Lo difícil es que nadie conoce un atajo que sirva en todos los mapas."
+      },
+      "model": {
+        "intro": "El modelo solo conoce alfileres y las longitudes entre ellos. Entre las ciudades suizas vale la línea recta; no hay montañas, carreteras ni horarios. Por eso un viaje real en tren tiene otro aspecto.",
+        "length": "La longitud de una ruta es la suma de sus tramos; el último lleva de vuelta a la primera ciudad. La más corta por las diez ciudades pasa por Zúrich, Lucerna, Basilea, Berna, Lausana, Ginebra, Sion, Lugano, Coira y San Galo y mide 768 km.",
+        "count": "La primera ciudad se elige libremente, pues una ruta cerrada no tiene principio. Después, con diez ciudades, quedan nueve para elegir, luego ocho y así sucesivamente. Se divide por dos porque cada ruta mide lo mismo en ambos sentidos.",
+        "mean": "Así de larga es una ruta en el promedio de todas; con las diez ciudades, 1388 km. Cada tramo aparece en el mismo número de rutas. Las buenas son raras: solo 13 de las 181 440 superan a la más corta en un 10 % como mucho.",
+        "nearest": "Quien va siempre a la ciudad más cercana que aún falta termina deprisa, pero al final paga por las que dejó atrás. Desde Zúrich la ruta mide 945 km, un 23 % de más, y se cruza dos veces. Con cien puntos al azar queda de media alrededor de un 25 % por encima de una cota que ninguna ruta puede rebajar (Johnson y McGeoch, 1997).",
+        "cross": "Los tramos cruzados AC y BD se cortan en un punto. Con AB y CD forman dos triángulos, y en cada uno un lado es más corto que los otros dos juntos. Por eso la ruta más corta nunca se cruza.",
+        "two": "Soltar dos tramos y unirlos de la otra manera mientras se acorte: el método se llama 2-opt y es de 1958. Desde Zúrich encuentra la ruta más corta en tres pasos. También puede atascarse: con doce ciudades y Lausana como primera termina con un 9 % de más, y ya no hay dos tramos que ayuden. Con cien puntos queda de media alrededor de un 5 % por encima de la misma cota.",
+        "hard": "Nadie conoce un método que encuentre con seguridad la ruta más corta en cualquier mapa y cuyo tiempo crezca solo como una potencia fija del número de ciudades. Tampoco ha demostrado nadie que no exista. Si alguien lo encontrara, P sería igual a NP, y una de las grandes preguntas abiertas de la informática quedaría resuelta; la mayoría espera lo contrario.",
+        "records": "Difícil no significa imposible. En 1954 Dantzig, Fulkerson y Johnson demostraron la ruta más corta por 49 ciudades de Estados Unidos; en 2006 se logró para 85 900 puntos de un microchip. No se hizo probando, sino descartando: se calcula una longitud que ninguna ruta puede rebajar y se eleva hasta que alcanza la mejor encontrada.",
+        "history": "El matemático vienés Karl Menger describió la tarea hacia 1930 como el «problema del mensajero», porque todo cartero tiene que resolverla. Se la conoce como el problema del viajante. También aparece al taladrar placas de circuitos y en el orden en que un telescopio apunta a sus objetivos.",
+        "ants": "Rutas buenas, aunque no con seguridad las más cortas, las encuentra también un método aprendido de las hormigas: muchos caminantes marcan más los caminos cortos. Cómo funciona con dos caminos lo muestra la página «Las hormigas encuentran el camino más corto»."
+      },
+      "symbols": {
+        "L": "longitud de la ruta, km",
+        "d": "tramo de la primera ciudad a la segunda, km; los demás, igual",
+        "n": "número de ciudades",
+        "Z": "número de rutas; 9! significa 9 · 8 · 7 hasta 1",
+        "mean": "promedio de todas las rutas, km",
+        "dij": "tramo entre las ciudades i y j, cada par una vez, km",
+        "ABCD": "cuatro ciudades, los extremos de los dos tramos cruzados",
+        "AB": "tramo de A a B, km; los demás, igual",
+        "W": "camino más corto desde la primera ciudad por todas las del conjunto M que termina en k, km",
+        "M": "una selección de ciudades; M sin k es la misma sin la ciudad k",
+        "jk": "ciudades de la selección; j es la penúltima, k la última",
+        "S": "número de sumas"
+      },
+      "computed": {
+        "search": "Aquí no corre el tiempo ni oscila nada: se cuenta y se compara. «Probar todas» deja fija la primera ciudad y recorre los órdenes de las demás como las palabras de un diccionario, de cada ruta un solo sentido.",
+        "table": "La ruta más corta sale de una tabla (Bellman, y Held y Karp, 1962). Para cada selección de ciudades y cada última ciudad guarda solo el camino más corto hasta allí. Quien llega por las mismas ciudades a la misma ciudad tiene por delante lo mismo; los caminos más largos se pueden olvidar.",
+        "steps": "Tantas sumas necesita la tabla: con diez ciudades 9216 en lugar de 181 440 rutas, con doce 56 320 en lugar de 20 millones. También eso crece deprisa, a algo más del doble por ciudad. Veinte ciudades serían 45 millones de sumas: 45 segundos en lugar de 1900 años, a un millón por segundo.",
+        "bound": "Con cien alfileres también la tabla es demasiado grande. Allí la página calcula una longitud que ninguna ruta puede rebajar (Held y Karp, 1970): la red más corta que une todos los alfileres, con recargos en aquellos de los que cuelgan demasiados hilos. Con muchísimos puntos al azar queda solo un 0,6 % por debajo de la ruta más corta.",
+        "boards": "Las posiciones de las doce ciudades proceden de sus artículos de Wikipedia, pasadas a la cuadrícula nacional suiza y redondeadas a 0,1 km. Las ciudades de Birmania y sus distancias siguen la norma de la TSPLIB, que redondea cada tramo hacia arriba a kilómetros enteros. Los alfileres al azar salen de un generador fijo, por eso son los mismos en cualquier dispositivo.",
+        "left_out": "Se omiten carreteras, vías de tren, direcciones únicas, tiempos de viaje y pausas. Tampoco muestra la página cómo se resuelven de verdad los problemas grandes; para eso hacen falta muchas más matemáticas y muchos ordenadores."
+      }
+    },
+    "checks": {
+      "cases": {
+        "salesman": {
+          "burma": {
+            "title": "Catorce ciudades de Birmania: 3323 km",
+            "setting": "Tablero Birmania, la ruta más corta.",
+            "reads": "La TSPLIB reúne problemas de prueba con soluciones demostradas. Para burma14 da 3323 y prescribe cómo calcular y redondear las distancias sobre el globo.",
+            "why": "Comprueba la ruta más corta con un mapa ajeno y una solución ajena. Se suman kilómetros enteros, así que tiene que coincidir exactamente."
+          },
+          "tours": {
+            "title": "Diez ciudades: 181 440 rutas",
+            "setting": "Suiza, 10 alfileres, todas probadas.",
+            "reads": "Por n ciudades hay (n − 1)!/2 rutas; ni el comienzo ni el sentido cuentan.",
+            "why": "Comprueba «Probar todas»: se cuenta lo que de verdad tuvo su turno hasta que no quedó nada."
+          },
+          "nearest": {
+            "title": "Siempre a la más cercana: alrededor de un 25 % sobre la cota",
+            "setting": "200 tableros de 100 alfileres al azar cada uno; se ajusta el primero.",
+            "reads": "Johnson y McGeoch midieron, con 100 puntos al azar, un 25,6 % por encima de la cota de Held y Karp, cuyo promedio dan como fórmula.",
+            "why": "Comprueba la regla y los alfileres al azar. El promedio de 200 tableros varía unos 0,6 puntos porcentuales; se admite un 8 % del valor, pues también el de ellos es medido."
+          },
+          "steps": {
+            "title": "Doce ciudades: 56 320 sumas",
+            "setting": "Suiza, 12 alfileres, la ruta más corta.",
+            "reads": "El método de Held y Karp necesita (n − 1)(n − 2) · 2ⁿ⁻³ sumas.",
+            "why": "Comprueba que la tabla no omite ninguna selección ni calcula ninguna dos veces: el contador va dentro del método."
+          },
+          "mean": {
+            "title": "Promedio de todas las rutas por ocho ciudades: 1077 km",
+            "setting": "Suiza, 8 alfileres, las 2520 rutas probadas.",
+            "reads": "Hay (n − 1)!/2 rutas; cada tramo está en 2/(n − 1) de ellas.",
+            "why": "Comprueba todas las longitudes probadas a la vez: una equivocada entre las 2520 desplazaría el promedio.",
+            "step": "Cada ruta tiene n tramos, y son posibles n(n − 1)/2. Ninguno tiene preferencia, así que cada uno aparece en una proporción de n dividido por n(n − 1)/2, es decir, 2/(n − 1)."
+          },
+          "ring": {
+            "title": "Doce alfileres en el círculo: 621 km",
+            "setting": "Círculo, 12 alfileres, la ruta más corta.",
+            "reads": "La ruta más corta nunca se cruza. En un círculo solo queda entonces el camino de vecino a vecino.",
+            "why": "Comprueba el método donde la respuesta se conoce de antemano.",
+            "step": "Si la ruta se salta un alfiler del círculo, tiene que recogerlo más tarde y cruzar el tramo que lo saltó. Quedan n cuerdas iguales, cada una de 2r · sen(π/n)."
+          }
+        }
+      },
+      "symbols": {
+        "salesman_L": "longitud de la ruta",
+        "salesman_dk": "longitud del tramo k, en kilómetros enteros",
+        "salesman_R": "radio de la Tierra según la TSPLIB, 6378,388 km",
+        "salesman_alpha": "ángulo entre las dos ciudades, visto desde el centro de la Tierra",
+        "salesman_Z": "número de rutas",
+        "salesman_n": "número de alfileres",
+        "salesman_q": "cuánto se pasa la regla de media",
+        "salesman_Lbar": "promedio de las rutas según la regla",
+        "salesman_LHK": "longitud que ninguna ruta puede rebajar, promedio de tales tableros",
+        "salesman_A": "área del cuadrado, 200 km por 200 km",
+        "salesman_S": "número de sumas",
+        "salesman_mean": "promedio de todas las rutas",
+        "salesman_dij": "tramo entre los alfileres i y j",
+        "salesman_r": "radio del círculo, 100 km"
+      }
+    }
+  }
+}

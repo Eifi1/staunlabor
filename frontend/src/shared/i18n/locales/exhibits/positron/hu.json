@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "positron": {
+      "at": {
+        "pair": "A pozitron az elektron ellentéte: ugyanolyan nehéz, de pozitív töltésű. Ha találkoznak, mindkettő eltűnik, és két gammavillanás repül el csaknem pontosan ellentétes irányba. Az orvoslás ezt használja: egy radioaktív anyag pozitronokat bocsát ki a testben, és egy detektorokból álló gyűrű felfogja a villanásokat. Az eljárás neve pozitronemissziós tomográfia, röviden PET.",
+        "page": "Itt szemből látja a gyűrűt. Hagyja, hogy villanáspárok érkezzenek, és készítsen képet a vonalaikból. Vagy dobjon a kockával egy rejtett forrást, és találja meg."
+      },
+      "view_scene": "Balra a detektorgyűrű a villanáspárok vonalaival, jobbra a belőlük készülő kép",
+      "view_cut": "Fényesség a kép legfényesebb pontján átmenő vízszintes vonal mentén",
+      "view_trick": "Egy gyűrű 1, 4, 12 és 90 irányból: fent világos a közepe, lent sötét",
+      "play": {
+        "title": "Keresse meg a forrást",
+        "hint": "Egy pár már megvan. Hagyja jönni a többit: először egyesével, aztán egyre gyorsabban. A kocka új forrást rejt el.",
+        "dice": "Új forrás elrejtése",
+        "reveal": "Mutasd",
+        "conceal": "Elrejtés",
+        "scene": "Forrás",
+        "scenes": {
+          "spot": "Egy folt",
+          "three": "Három folt",
+          "ring": "Egy gyűrű"
+        },
+        "way": "A kép ebből",
+        "ways": {
+          "lines": "Vonalak",
+          "sharp": "Élesített vonalak",
+          "timed": "Vonaldarabok"
+        },
+        "pairs": "Villanáspárok",
+        "pairs_hint": "Egy pártól 20 000-ig. 10 pártól az oldal megkeresi a kép legfényesebb helyét.",
+        "clock": "Az óra hibája",
+        "clock_hint": "Csak a vonaldarabokból készülő képnél számít. A másodperc billiomod részében (ps). Jelölve: 179, a betegeknek készült leggyorsabb gép egy 2026-os áttekintésben, és 26, egy laboratóriumi összeállítás.",
+        "caption": "Balra a gyűrű, az első {{n}} pár berajzolva. A valóságban a villanások alig több mint egymilliárdod másodperc alatt érnek a gyűrűhöz. Jobbra nagyítva, amit a szaggatott kör határol: az összes párból készült kép, minél világosabb, annál több. Kék az, amit az élesítés nulla alá visz.",
+        "energy_tile": "Egy villanás energiája",
+        "late_tile": "Utolsó pár: érkezési különbség",
+        "off_tile": "Utolsó pár: távolság a vonal közepétől",
+        "piece_tile": "Vonaldarab, amit az óra meghagy",
+        "piece_note": "ennél a képnél nincs használva",
+        "inside_tile": "A kép fényéből a forrásba esik",
+        "hole_tile": "Az üres közép fényessége a gyűrűhöz képest",
+        "miss_tile": "A legfényesebb hely a forrás közepétől",
+        "status": {
+          "none": "Még nincs villanáspár: a kép üres.",
+          "one": "Egy pár, egy vonal: valahol rajta keletkezett. Hogy hol, azt a vonal nem mondja meg.",
+          "one_timed": "Egy pár, és az óra: valószínűleg a vonal egy körülbelül {{mm}} mm-es darabján keletkezett.",
+          "few": "{{n}} pár: ahol a fény összegyűlik, ott valószínűleg forrás van. Ez még lehet véletlen.",
+          "found": "{{n}} pár: a legfényesebb hely {{mm}} mm-re van a legközelebbi forrás közepétől.",
+          "ring": "{{n}} pár: a képen a gyűrű üres közepének fényessége a gyűrűének {{share}} %-a."
+        }
+      },
+      "scene": {
+        "ring": "Detektorgyűrű, 80 cm",
+        "picture": "Kép, párok: {{n}}"
+      },
+      "chart": {
+        "up": "Fényesség",
+        "along": "Távolság a gyűrű közepétől, mm",
+        "wait": "10 pártól",
+        "caption": "A kép vízszintes metszete a legfényesebb helyén át. Lent a piros sávok a vonalra eső források, amíg láthatók."
+      },
+      "sweet": {
+        "trick": "A trükk: egy vonal nem tudja, hol a forrás, de sok, minden irányból jövő vonal ott keresztezi egymást. A számítógép ezért minden vonalat végigken a képen, és összeadja őket. Így megvan a folt, csak széles udvara lesz. A második fogás ezt tünteti el: az elkenés előtt minden vonal mellett levonunk valamennyit. Minden oldalról együtt az udvar így kiesik.",
+        "numbers": "Számokban, az oldalon elsőként látható gyűrűre, 20 000 párral a modellben: egyszerű vonalakból az üres közép még a gyűrű fényességének 81 %-a. Élesített vonalakból 6 %, és látszik a lyuk."
+      },
+      "trick": {
+        "smeared": "Elkent vonalak",
+        "sharpened": "Előbb élesítve, aztán elkenve",
+        "caption": "Ugyanaz a gyűrű 1, 4, 12 és 90 irányból, véletlen nélkül számolva. Fent a közepe feltöltődik, lent sötét marad. Kék az, amit a vonalak mellett levontunk."
+      },
+      "model": {
+        "intro": "Az oldal egy síkban számol: egy 80 cm átmérőjű detektorgyűrű, benne egy forrás, amely véletlen irányokba küld villanáspárokat. Ha két detektor csaknem egyszerre lát egy-egy villanást, a kettő összetartozik, és a pár a köztük lévő vonalon keletkezett.",
+        "energy": "A két részecske tömegéből fény lesz. Minden villanás egy elektron nyugalmi energiáját viszi. Egyetlen villanás nem lehet, ezt a lendület tiltja: előtte csaknem nulla volt, és annak is kell maradnia. Többnyire ketten vannak, és szétrepülnek.",
+        "binding": "Ugyanez a képlet működteti a Napot:",
+        "clock": "Ha a pár nem a vonala közepén keletkezik, az egyik villanás útja rövidebb, és előbb ér oda. A különbség elárulja a helyet a vonalon, olyan pontosan, amilyen pontos az óra.",
+        "clock_numbers": "Ha a pár 100 mm-rel a közép mellett keletkezik, az egyik villanás 667 billiomod másodperccel előbb ér oda. Egy 179 billiomod hibájú óra 27 mm-es darabot hagy, ez túl hosszú az éles képhez. 26-tal 4 mm lenne, és a kép szinte számolás nélkül megszületik.",
+        "shadow": "Ilyen jó óra nélkül számlálunk: hány vonal fut egy irányban, és milyen messze megy el a gyűrű közepe mellett? Ez a forrás árnyéka abból az irányból. Itt 90 irány van.",
+        "smear": "Ha minden árnyékot a vonalai mentén visszakenünk a képre, és átlagolunk az összes irányra, egy kis forrás körül udvar marad, amely csak a távolság reciprokával gyengül. Több pártól simább lesz, nem keskenyebb.",
+        "sharpen": "Ezért előbb minden árnyékot élesítünk. A szűrő a részleteket annál jobban erősíti, minél finomabbak, pontosan annyira, amennyire az elkenés gyengíti őket. Így kijön, hány pár keletkezett minden négyzetmilliméteren.",
+        "ring_numbers": "Az oldal kezdő foltjánál az egyszerű vonalak a kép fényének 5 %-át teszik oda, ahol a forrás van, 100 pár után éppúgy, mint 20 000 után. Élesítve 20 000 pár után 51 %. A többi zaj és a kissé elmosódott perem.",
+        "real": "A valóság nehezebb. Sok villanást elnyel vagy eltérít a test, és néha két össze nem tartozó villanás kerül párba. A pozitron előbb repül egy kicsit, a fluor-18-nál átlagosan 0,7 mm-t. És mivel a pár előtte még mozog valamennyit, az irányok nem egészen ellentétesek: egy 80 cm-es gyűrűben ez körülbelül 1,7 mm-rel mossa el a helyet. Az oldal képpontjai 4 mm-esek. A mai gépek többnyire lépésről lépésre javítják a képet, nem csak szűrnek.",
+        "mri": "Egy másik út a belső képéhez:"
+      },
+      "computed": {
+        "run": "A számítógép minden párra sorsol: a forrás melyik pontján keletkezik, merre repül, és mennyit téved az óra. Ugyanaz a forrás mindig ugyanazt a sorozatot adja. Aztán 4 mm-es sávokban megszámolja a vonalakat, és minden árnyékot egy összeggel élesít:",
+        "filter": "Minden sáv megtartja az értékét, és minden páratlan távolságra lévő sávból levon valamennyit, a legközelebbiekből a legtöbbet. Utána a két szomszéd negyedével simítunk, hogy a zaj ne legyen úrrá.",
+        "picture": "Végül a 81 × 81 képpont mindegyike mind a 90 árnyékból kiveszi a rajta átmenő vonal értékét, és összead. Vonaldarabokból szűrő nélkül megy: minden pár haranggörbeként kerül a vonalára, olyan hosszan, amennyire az óra pontatlan.",
+        "bent": "Nincs a modellben: mivel a két irány nem egészen ellentétes, a detektorok közti vonal kissé elmegy a hely mellett, annál inkább, minél nagyobb a gyűrű. Vízben körülbelül 0,5 fokot mértek.",
+        "left_out": "Kimaradnak az elnyelt és eltérített villanások, a hamis párok, a detektorok mérete és a harmadik dimenzió is."
+      },
+      "symbols": {
+        "positron": "pozitron",
+        "electron": "elektron",
+        "gamma": "egy villanás: egy gammafoton",
+        "E": "egy villanás energiája",
+        "m": "egy elektron tömege",
+        "c": "fénysebesség",
+        "dt": "érkezési különbség, vagy az óra hibája benne",
+        "x": "a pár távolsága a vonala közepétől",
+        "dx": "a megmaradó vonaldarab hossza",
+        "b": "az elkent kép fényessége",
+        "place": "hely a képen",
+        "p": "árnyék a θ irányból: párok milliméterenként",
+        "s": "a vonal távolsága a gyűrű közepétől",
+        "theta": "a vonal iránya",
+        "N": "a párok száma",
+        "r": "távolság egy kis forrástól",
+        "f": "párok négyzetmilliméterenként",
+        "h": "az élesítő szűrő",
+        "star": "konvolúció: csúszó összeg a szűrő súlyaival",
+        "hhat": "egy k hullám erősítése",
+        "k": "hullámok milliméterenként, a finom részletek k-ja nagy",
+        "pj": "árnyék a j. sávban",
+        "qi": "élesített árnyék az i. sávban",
+        "hn": "az n távolságra lévő sáv súlya",
+        "n": "távolság sávokban",
+        "tau": "egy sáv szélessége, 4 mm",
+        "delta": "az elmosódás szélessége a gyűrű közepén, félmagasságban",
+        "D": "a gyűrű átmérője",
+        "alpha": "eltérés az ellentétes iránytól, 0,5 fok félmagasságban"
+      }
+    },
+    "checks": {
+      "cases": {
+        "positron": {
+          "energy": {
+            "title": "Egy villanás: 511 keV",
+            "setting": "Egy folt és egyetlen villanáspár.",
+            "reads": "Mindkét villanás egy elektron nyugalmi energiáját viszi: tömeg szorozva a fénysebesség négyzetével.",
+            "why": "A tömeget, a fénysebességet és az átváltást ellenőrzi az amerikai NIST mérésügyi intézet számán, 510,999 keV."
+          },
+          "bent": {
+            "title": "Nem egészen ellentétes: 1,7 mm",
+            "setting": "Egy folt és egyetlen villanáspár.",
+            "reads": "Egy 800 mm-es gyűrűben körülbelül 1,7 mm-rel mossa el a helyet, hogy a villanások nem pontosan ellentétesen repülnek.",
+            "why": "Azt ellenőrzi, elhagyhatja-e ezt az oldal: kisebb egy 4 mm-es képpontnál. A mért 0,5 fokos szögből 1,75 mm jön ki."
+          },
+          "direct": {
+            "title": "Egy 26 ps pontos óra: 4 mm",
+            "setting": "Egy folt, 20 000 pár, kép vonaldarabokból, az óra hibája 26 ps.",
+            "reads": "Egy laboratóriumi összeállítás 26 ps-mal 4 mm-t ért el, és már nem kellett vonalakból rekonstruálni.",
+            "why": "A c·Δt/2 képletet egy valódi gépen ellenőrzi. Az oldal 3,9 mm-t kap; a forrás kerekít."
+          },
+          "spread": {
+            "title": "179 ps: 26,8 mm-es darabok",
+            "setting": "Egy folt, 20 000 pár, kép vonaldarabokból, az óra hibája 179 ps.",
+            "reads": "Egy 179 ps-os hiba a vonalon 179 ps szorozva a fénysebességgel, osztva kettővel.",
+            "why": "A kisorsolt hibákat ellenőrzi: azt mérjük, mennyire szórják szét a 20 000 párt a vonalukon."
+          },
+          "hill": {
+            "title": "Kétszer olyan messze, fele olyan fényes",
+            "setting": "Egy folt, 20 000 pár, kép egyszerű vonalakból.",
+            "reads": "Minden vonal átmegy a forráson. Egy kétszer akkora körön körülötte fele olyan sűrűn vannak.",
+            "why": "Az elkenést ellenőrzi, véletlen nélkül számolva, 64 és 128 mm-re a forrástól. Ezt az udvart kell az élesítésnek eltüntetnie.",
+            "step": "A folton N vonal megy át. Mindegyik kétszer metszi az r sugarú kört, amelynek kerülete 2πr. Egy milliméterre tehát N/(πr) vonal jut: 64 mm-nél kétszer annyi, mint 128 mm-nél."
+          },
+          "ring": {
+            "title": "Élesítve: annyi pár, amennyi van",
+            "setting": "Egy gyűrű, 20 000 pár, kép élesített vonalakból.",
+            "reads": "Az élesített kép magát a párok sűrűségét adja: egymillió pár a gyűrű területén elosztva 103,6 négyzetmilliméterenként.",
+            "why": "A szűrőt és az elkenést együtt ellenőrzi, véletlen nélkül számolva. A lépés a hivatkozásokból: aki így szűri az árnyékokat, visszakapja a forrást, a magasságát is.",
+            "step": "A gyűrű területe 32 és 64 mm között π · (64² − 32²) = 9651 mm². Egymillió osztva 9651-gyel 103,6."
+          }
+        }
+      },
+      "symbols": {
+        "positron_E": "egy villanás energiája",
+        "positron_m": "egy elektron tömege",
+        "positron_c": "fénysebesség",
+        "positron_delta": "az elmosódás szélessége a gyűrű közepén, félmagasságban",
+        "positron_D": "a gyűrű átmérője",
+        "positron_alpha": "eltérés az ellentétes iránytól, 0,5 fok félmagasságban",
+        "positron_dx": "a megmaradó vonaldarab hossza",
+        "positron_dt": "érkezési különbség, vagy az óra hibája benne",
+        "positron_b": "az elkent kép fényessége",
+        "positron_N": "a párok száma",
+        "positron_r": "távolság egy kis forrástól",
+        "positron_f": "párok négyzetmilliméterenként",
+        "positron_r12": "a gyűrű alakú forrás belső és külső sugara"
+      }
+    }
+  }
+}

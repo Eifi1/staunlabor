@@ -1,0 +1,190 @@
+{
+  "experiments": {
+    "steel": {
+      "at": {
+        "blade": "Egyszerű szénacélból készült izzó penge, keresztben elvágva: belátunk az acélba, miközben hűl. Ha a kemencében hagyják kihűlni, puha lesz és hajlik. Vízbe mártva ugyanaz az acél elég kemény lesz egy élhez.",
+        "play": "Válassza ki, miben hűljön a penge és milyen vastag legyen, majd hagyja kihűlni. Figyelje a közepét: vastag darabnál a víz oda túl későn ér el."
+      },
+      "view_cut": "A penge metszete: szövet, hőmérséklet és keménység oldaltól oldalig",
+      "view_race": "A közép és a külső hűlése, azokkal az időkkel, amelyek alatt perlit képződik",
+      "view_thick": "A közép keménysége a penge vastagsága szerint, kemencében, levegőn, olajban és vízben",
+      "media": {
+        "furnace": "Kemence",
+        "air": "Levegő",
+        "oil": "Olaj",
+        "water": "Víz"
+      },
+      "cut": {
+        "hardness": "Keménység, HRC",
+        "austenite": "Ausztenit",
+        "pearlite": "Perlit",
+        "martensite": "Martenzit",
+        "middle": "közép {{at}} °C",
+        "face": "kívül {{at}} °C"
+      },
+      "play": {
+        "title": "A penge lehűtése",
+        "hint": "A film mindig nyolc másodperc, az órája egyre gyorsabban jár. A metszeten a színek az izzást, a minták a szövetet mutatják.",
+        "cool": "Lehűtés",
+        "skip": "A végére",
+        "thin": "Vékony penge",
+        "thick": "Vastag lemez",
+        "medium": "Hűtés ebben",
+        "thickness": "Vastagság",
+        "thickness_hint": "Oldaltól oldalig. A jelölések: egy 4 mm-es penge és egy 25 mm-es lemez.",
+        "face_tile": "Keménység kívül",
+        "middle_tile": "Keménység középen",
+        "pearlite_tile": "Perlit középen",
+        "rate_tile": "A közép hűlése 720 °C-nál",
+        "critical_tile": "Perlit nélkül ettől",
+        "half_tile": "Félig perlit ennél",
+        "caption": "A penge metszete, mindig egyforma szélesre rajzolva. Minden rétegben alulról nő a perlit, felülről a martenzit; közöttük az, ami még ausztenit. Alatta a hideg penge keménysége.",
+        "status": {
+          "cooling": "A penge hűl.",
+          "hard": "Teljes vastagságában kemény: kívül {{face}} HRC, középen {{middle}}. De így, ahogy most van, az ilyen acél rideg is.",
+          "skin": "Csak egy {{mm}} mm-es kéreg lett kemény mindkét oldalon, kívül {{face}} HRC. A középnek már késő volt: {{middle}} HRC.",
+          "soft": "Túl lassú: középen az acél {{share}} %-a perlitté alakult. A keménysége {{middle}} HRC, a teljesen edzett acélé 64.",
+          "part": "Csak részben kemény: középen az acél {{share}} %-a perlitté alakult. A keménysége kívül {{face}} HRC, középen {{middle}}, a teljesen edzett acélé 64.",
+          "deep": "Kívül kemény, {{face}} HRC: mindkét oldalon {{mm}} mm mélységig az acélnak kevesebb mint a fele perlit. Középen {{share}} %, ott a keménység {{middle}} HRC."
+        }
+      },
+      "race": {
+        "up": "Hőmérséklet, °C",
+        "along": "Idő, jelenként sokkal hosszabb",
+        "caption": "Vastag vonal: a közép; szaggatott: a külső. A szürke sávban az egy hőmérsékleten tartott acél perlitté alakul: a bal szélnél kezdődik, a jobbnál kész. A szaggatott vízszintes alatt martenzit képződik."
+      },
+      "thick": {
+        "up": "Keménység középen, HRC",
+        "along": "Vastagság, mm",
+        "caption": "Minél vastagabb a darab, annál lassabban hűl a közepe, és annál puhább marad. Olajban ez már vékonyabb pengékkel megesik, mint vízben."
+      },
+      "model": {
+        "intro": "727 °C fölött ez az acél ausztenit: a vasatomok rácsot alkotnak, amelyben a szén oldva van. Ez alatt már nincs benne hely a szénnek. Vékony vaskarbidrétegekbe gyűlik, közöttük majdnem tiszta, puha vas marad. Ezt a réteges szövetet perlitnek hívják. Ehhez azonban a szénnek vándorolnia kell, és az időbe telik.",
+        "held": "Ennyi idő kell a T hőmérsékleten tartott acélnak, amíg X része perlit lesz. Közvetlenül 727 °C alatt alig hajtja valami; jóval lejjebb a szén már alig jut előre; a kettő között a leggyorsabb.",
+        "nose": "Ebben a modellben ez 572 °C-nál van: az első százalék 0,47 s után kész, 99 % 8,7 s után. 700 °C-on az első százalékhoz 10 s kell, 300 °C-on 53 s.",
+        "sum": "A hűlő acél sehol sem áll meg. Ezért minden pillanat csak annyit számít, amennyire a maga hőmérsékletén siet a dolog, és együtt adják ki az X részt. Egy százalék alatt a modell nullával számol.",
+        "critical": "Egyenletesen hűtve az acél csak 392 K/s-tól kerüli el a perlitet; 40 K/s-nál a fele perlit lesz. Ezek a számok egy feltételezetten 0,6 % mangánt tartalmazó acélra érvényesek. 0,75 %-kal nagyjából feleakkora tempó is elég volna, 204 K/s.",
+        "snap": "Ami 199 °C-on még ausztenit, az átbillen: a rács a benne lévő szénnel együtt eltorzul, és egyetlen atomnak sem kell vándorolnia. Ez a martenzit. Hogy mennyi lesz, csak a hőmérséklettől függ, az időtől nem.",
+        "left": "20 °C-on a modellben az ausztenit 14 %-a marad meg. A Wikipedia ilyen acélra 6–10 %-ot ad meg.",
+        "mix": "A keverék keménysége részarány szerint a perlitéből és a martenzitéből. A számítás Vickersben, a kijelzés Rockwell C-ben (HRC) történik: minél kevésbé hatol be egy gyémántkúp, annál nagyobb a szám.",
+        "scale": "Az értékek az IIT Kharagpur egyik előadásából valók, ilyen acélra: kemencében 10–20 HRC, levegőn 30–35, vízben 64. Az oldal 15-tel és 32,5-del számol, és a tempó logaritmusa fölött egyenest húz közéjük: minél gyorsabban képződik a perlit, annál finomabb és keményebb, itt legfeljebb 400 HV-ig.",
+        "temper": "A frissen edzett acél a legtöbb célra túl rideg. Ezért megeresztik: még egyszer, mérsékelten felmelegítik, és a keménységéből valamennyit szívósságra cserél. A világos szalmasárgára futott acél közben körülbelül 205 °C-os volt. Ez az oldal csak az edzésig számol.",
+        "glow": "Miért izzik a penge először vörösen:",
+        "film": "Miért van eleinte gőzréteg a forró acél és a víz között:"
+      },
+      "computed": {
+        "system": "A penge olyan lemez, amely csak a két oldalán ad le hőt. Erre a hővezetés egyenletének sor alakú megoldása van: minden tag egy hullám a vastagságon át, amely magától, exponenciálisan elhal, először a rövidek.",
+        "series": "A hőmérséklet a középtől x távolságra, t idő után. A μₙ számok a felületi feltételből adódnak: ami belülről odaér, azt a víznek el kell vinnie.",
+        "numbers": "Nyugvó vízre h = 5000 W/(m²·K), az ASM Handbookból. Olajra (1100) és levegőre (70) h úgy van megválasztva, hogy a közép nagyjából olyan gyorsan hűljön, mint a rudakban, amelyeket French és Klopsch 1925-ben mért. A kemencében a hőmérséklet percenként 1 K-nel csökken, ez feltevés. Az oldal 13 réteget számol a középtől kifelé, mindegyiket 280 lépésben.",
+        "left_out": "Kimaradt: az átalakuláskor felszabaduló hő; a gőzréteg és a forrás a vízben; hogy h, k és a hőkapacitás változik a hőmérséklettel; az élek és a hegy; feszültségek, vetemedés és repedések; a bainit, amely alacsonyabb hőmérsékleten képződik, és itt perlitnek számít. A szemcsenagyság és a mangán feltételezett. Ez nem útmutató az acél edzéséhez."
+      },
+      "sweet": {
+        "trick": "A pengét azért mártják vízbe, hogy a szén ne tudjon többé elmenni. Lassan hűtve rétegekbe rendeződik, és a közöttük lévő vas puha marad. Gyorsan hűtve bennreked, feszíti a rácsot, és az acél kemény lesz. Ugyanaz az acél, csak az idő volt más.",
+        "thick": "A közép csak a körülötte lévő acélon át adhatja le a hőjét. Ebben a modellben egy 25 mm-es lemez külseje kilenc másodperc után a vízben körülbelül 325 °C-os, a közepe még körülbelül 710 °C-os. A modellben a közép vízben 16,5 mm vastagságig lesz legalább félig kemény, olajban csak 5,4 mm-ig.",
+        "price": "A 4 mm-es penge víz után 64 HRC, olaj után 59, levegőn 35, és 14 óra kemence után 15."
+      },
+      "symbols": {
+        "T": "hőmérséklet",
+        "Tb": "a fürdő hőmérséklete, 20",
+        "X": "a perlit részaránya",
+        "S": "az átalakulás előrehaladása: X-szel növekvő szám",
+        "t": "a bemártás óta eltelt idő",
+        "mu": "a sor n-edik tagjának száma",
+        "l": "a penge fél vastagsága",
+        "tau": "az X részarányig eltelő idő állandó hőmérsékleten",
+        "tau1": "az átalakulás időléptéke ezen a hőmérsékleten",
+        "F": "az összetétel hatása, 4,9 s·K³",
+        "G": "a szemcsenagyság száma (ASTM), 6",
+        "T1": "hőmérséklet, amely alatt perlit képződhet, 727",
+        "Q": "mennyire teszi mozgékonnyá a hő a szenet, 13 840",
+        "Y": "a martenzit részaránya",
+        "Ms": "hőmérséklet, amely alatt martenzit képződik",
+        "c": "szén, 0,76",
+        "m": "mangán, 0,6",
+        "H": "a keverék keménysége",
+        "HP": "a perlit keménysége",
+        "HM": "az edzett acél keménysége, 799",
+        "T0": "hőmérséklet a kezdetkor, 875",
+        "Cn": "az n-edik tag súlya",
+        "x": "távolság a középtől",
+        "a": "a forró acél hődiffúziós tényezője, 5,35 · 10⁻⁶",
+        "h": "hőátadás a felületen",
+        "k": "a forró acél hővezető képessége, 27,3"
+      }
+    },
+    "checks": {
+      "cases": {
+        "steel": {
+          "critical": {
+            "title": "Olyan gyorsan, hogy nincs perlit: 430 K/s",
+            "setting": "Víz, 2 mm vastag.",
+            "reads": "Wikipedia, „Martensite”, a Marks’ Standard Handbook nyomán: ha egy vékony, ilyen acél 0,7 s alatt hűl 750-ről 450 °C-ra, nem képződik perlit.",
+            "why": "Azt a tempót ellenőrzi, amelytől a penge elkerüli a perlitet. A forrás egy elegendő tempót ad meg; a modellben már 392 K/s is elég. A szám erősen függ a feltételezett mangántól és a szemcsenagyságtól."
+          },
+          "plate": {
+            "title": "25,4 mm-es lemez vízben: 31 K/s középen",
+            "setting": "Víz, 25,4 mm vastag.",
+            "reads": "French és Klopsch, Bureau of Standards 1925: egy 1 · 4 · 4 hüvelykes acéllemez, 875 °C-on vízbe mártva, a közepén 720 °C-nál másodpercenként 31 °C-ot hűl.",
+            "why": "A hűlést egy méréssel ellenőrzi. A modell 27,6 K/s-ot ad; a mért lemez a szélein is adott le hőt, az oldalénak nincs széle."
+          },
+          "bar": {
+            "title": "19 mm-es rúd levegőn: 2,37 K/s",
+            "setting": "Levegő, 8,4 mm vastag.",
+            "reads": "French és Klopsch 1925: egy ¾ · 3 hüvelykes kerek rúd levegőn 720 °C-nál másodpercenként 2,37 °C-ot hűl. Az egyenlő térfogatra egyenlő felületű alakok egyformán gyorsan hűlnek.",
+            "why": "A levegőn való hűlést ellenőrzi. A 8,4 mm-es lemeznek ugyanannyi felülete jut a térfogatára, mint a rúdnak. Az oldal hőátadását ezekhez a rudakhoz választottuk, egyet minden vastagsághoz."
+          },
+          "half": {
+            "title": "Félig perlit, félig martenzit: 54 HRC",
+            "setting": "Olaj, 5,4 mm vastag.",
+            "reads": "R. N. Ghosh, NPTEL, IIT Kharagpur: 54 HRC az 50 % martenzitből és 50 % perlitből álló szövet keménysége.",
+            "why": "A keverék keménységét ellenőrzi. Az oldal a két tiszta szövet keménységét részarány szerint keveri, és 55,3-at kap."
+          },
+          "left": {
+            "title": "Megmaradt ausztenit: 13,9 %",
+            "setting": "Víz, 2 mm vastag, kívül.",
+            "reads": "Andrews 1965: a martenzit 539 − 423 · C − 30,4 · Mn hőmérsékleten kezdődik. Bhadeshia: az ausztenitből e^(−0,011 · (Ms − T)) rész marad.",
+            "why": "Azt ellenőrzi, mi marad ausztenit az edzés után. A Wikipedia ilyen acélra 6–10 %-ot ad meg: a modell valamivel többet hagy meg.",
+            "step": "0,76 % szénnel és 0,6 % mangánnal Ms = 539 − 321,5 − 18,2 = 199,3 °C. 20 °C-on e^(−0,011 · 179,3) = 0,139 marad."
+          },
+          "held": {
+            "title": "550 °C-on tartva: félig perlit 4,78 s után",
+            "setting": "Olaj, 4 mm vastag; a diagram sávját ellenőrzi.",
+            "reads": "Wijnen és mások 2024, Li és mások 1998 nyomán: az X részarányig eltelő idő képlete és az S(X) integrál.",
+            "why": "A diagram szürke sávját ellenőrzi. Az integrált itt más úton számoljuk, mint az oldal, amely táblázatból olvassa ki.",
+            "step": "F = e^1,585 = 4,88. 550 °C-on 2^1,92 · 177³ · e^(−13 840/823,15) = 1,05, tehát τ₁ = 4,66 s. S(0,5) = 1,026-tal ez 4,78 s."
+          }
+        }
+      },
+      "symbols": {
+        "steel_tau": "az X részarányig eltelő idő állandó hőmérsékleten",
+        "steel_X": "a perlit részaránya",
+        "steel_T": "hőmérséklet",
+        "steel_F": "az összetétel hatása, 4,9 s·K³",
+        "steel_S": "az átalakulás előrehaladása: X-szel növekvő szám",
+        "steel_G": "a szemcsenagyság száma (ASTM), 6",
+        "steel_T1": "hőmérséklet, amely alatt perlit képződhet, 727",
+        "steel_Q": "mennyire teszi mozgékonnyá a hő a szenet, 13 840",
+        "steel_v": "a közép hűlése",
+        "steel_T0": "hőmérséklet a kezdetkor, 875",
+        "steel_Tb": "a fürdő hőmérséklete, 20",
+        "steel_Cn": "az n-edik tag súlya",
+        "steel_mu": "a sor n-edik tagjának száma",
+        "steel_a": "a forró acél hődiffúziós tényezője, 5,35 · 10⁻⁶",
+        "steel_l": "a penge fél vastagsága",
+        "steel_t": "a bemártás óta eltelt idő",
+        "steel_h": "hőátadás a felületen",
+        "steel_k": "a forró acél hővezető képessége, 27,3",
+        "steel_vc": "egyenletes hűlés, amelynél éppen 1 % perlit képződik",
+        "steel_taup": "az 1 % perlitig eltelő idő állandó hőmérsékleten",
+        "steel_H": "a keverék keménysége",
+        "steel_HP": "a perlit keménysége",
+        "steel_HM": "az edzett acél keménysége, 799",
+        "steel_A": "megmaradt ausztenit",
+        "steel_Ms": "hőmérséklet, amely alatt martenzit képződik",
+        "steel_c": "szén, 0,76",
+        "steel_m": "mangán, 0,6",
+        "steel_x": "részarány, amelyre összegzünk"
+      }
+    }
+  }
+}

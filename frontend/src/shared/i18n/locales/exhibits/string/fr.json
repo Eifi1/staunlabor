@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "string": {
+      "at": {
+        "cord": "Une fine corde élastique est fixée par un bout à un vibreur qui la secoue un peu de haut en bas cent fois par seconde. L’autre bout, vous le passez sur un goujon et le tirez vers le bas à la main.",
+        "loops": "Tenue lâche, la corde ne fait que trembler, floue. Tendez-la lentement : à certaines tractions, elle s’immobilise soudain en un, deux, trois ventres, avec des nœuds calmes entre eux. Plus vous tirez fort, moins il y a de ventres."
+      },
+      "view": "La corde du vibreur au goujon : l’ampleur de son mouvement, à l’intérieur la corde telle que la montre un stroboscope, et à droite la traction de votre main",
+      "play": {
+        "title": "Tirer sur la corde",
+        "hint": "Tirez plus ou moins fort et cherchez les tractions auxquelles la corde s’immobilise en ventres.",
+        "calm": "Calmer",
+        "caption": "La bande montre l’ampleur du mouvement de la corde ; la ligne à l’intérieur la montre comme un stroboscope légèrement décalé du ton : au ralenti. La hauteur est dessinée {{times}} fois plus grande.",
+        "pull": "Traction de votre main",
+        "pull_hint": "La force avec laquelle vous tendez la corde sur le goujon. Plus elle est tendue, plus les ondes vont vite.",
+        "tone": "Ton du vibreur",
+        "tone_hint": "Combien de fois par seconde le vibreur secoue la corde ; à l’exposition, fixé à 100.",
+        "widest": "Plus grande amplitude",
+        "stroke": "Course du vibreur",
+        "speed": "Vitesse de l’onde",
+        "half_waves": "Demi-ondes entre les bouts",
+        "three": "Traction pour trois ventres à {{hz}} Hz"
+      },
+      "chart": {
+        "swing": "Plus grande amplitude",
+        "half_waves": "Demi-ondes entre les bouts, 2Lf/v",
+        "caption": "L’amplitude stationnaire de la corde au ton du vibreur, en fonction du nombre de demi-ondes qui tiennent entre les bouts : des pics exactement aux nombres entiers. La ligne se trouve à votre traction.",
+        "tone": "Ton du vibreur",
+        "tones_hint": "L’amplitude stationnaire en fonction du ton du vibreur, pour trois tractions, chacune quatre fois la précédente : les tons auxquels la corde forme des ventres doublent."
+      },
+      "change": {
+        "title": "Changer la corde",
+        "hint": "Une autre corde ou un autre vibreur.",
+        "length": "Longueur",
+        "length_hint": "Du vibreur au goujon.",
+        "density": "Masse par mètre",
+        "density_hint": "Sur une corde plus lourde, les ondes vont moins vite.",
+        "damping": "Amortissement",
+        "damping_hint": "L’air et la corde ensemble, en un seul taux : plus il est fort, plus les pics sont bas et larges.",
+        "stroke": "Course du vibreur",
+        "stroke_hint": "De combien le vibreur déplace le bout de la corde de chaque côté.",
+        "f1": "Ton le plus grave à votre traction",
+        "one": "Traction pour un ventre à {{hz}} Hz",
+        "limit": "Amplitude d’un ventre à votre traction"
+      },
+      "model": {
+        "intro": "La corde obéit à l’équation des ondes : chaque morceau est rappelé par ses voisins, d’autant plus fort que la corde y est courbée. Le vibreur déplace un bout, le goujon tient l’autre.",
+        "wave": "Masse fois accélération, plus un peu d’amortissement, égale traction fois courbure. Au vibreur, la corde suit ; au goujon, elle est immobile.",
+        "tones": "Les tons propres : exactement n demi-ondes tiennent entre les bouts (lois de Mersenne). À ton du vibreur fixé, n ventres correspondent donc à une traction : quatre fois plus tendue donne deux fois moins de ventres.",
+        "transfer": "La fonction de transfert du vibreur au point x. En s = iΩ, son module donne l’amplitude stationnaire ; ses pôles sont les modes propres, chacun amorti de γ/2.",
+        "peak": "Juste à un ton propre, la corde oscille à peu près de cette amplitude dans chaque ventre ; entre deux, à peine plus que le vibreur lui-même."
+      },
+      "symbols": {
+        "y": "Déplacement de la corde",
+        "x": "Position le long de la corde, depuis le vibreur",
+        "t": "Temps",
+        "mu": "Masse de la corde par mètre",
+        "gamma": "Amortissement, air et corde ensemble",
+        "tension": "Traction de votre main",
+        "a": "Course du vibreur",
+        "omega": "Pulsation du vibreur",
+        "l": "Longueur du vibreur au goujon",
+        "fn": "n-ième ton propre",
+        "n": "Nombre de ventres",
+        "v": "Vitesse de l’onde",
+        "tn": "Traction pour n ventres",
+        "f": "Ton du vibreur",
+        "g": "Fonction de transfert du vibreur au point x",
+        "s": "Fréquence complexe de la transformée de Laplace",
+        "kappa": "Nombre d’onde complexe",
+        "sn": "Pôles : les modes propres amortis",
+        "omegan": "Pulsation du n-ième ton propre",
+        "peak": "Amplitude dans un ventre",
+        "theta": "Phase du vibreur",
+        "qn": "Amplitude du n-ième mode propre"
+      },
+      "sweet": {
+        "trick": "L’astuce : le vibreur envoie une onde ; elle court jusqu’au goujon, s’y réfléchit, revient et se réfléchit de nouveau au vibreur, encore et encore. Ce n’est que lorsqu’un nombre entier de demi-ondes tient entre les bouts que chaque onde réfléchie revient en phase avec les nouvelles, et toutes s’additionnent en une figure stationnaire. Sinon, elles s’annulent pour la plupart.",
+        "numbers": "À 100 Hz, la corde forme un ventre à 20 N, deux à 5 N, trois à 2,22 N. Un ventre oscille alors de 67 mm, trois ventres de 22 mm chacun, onze fois plus que le vibreur. À 3,2 N, deux demi-ondes et demie, elle n’oscille nulle part plus que le vibreur lui-même : 2 mm.",
+        "pull": "Tirer plus fort rend les ondes plus rapides et plus longues, et moins de ventres y tiennent : quatre fois plus de traction double les tons. C’est ainsi qu’on accorde une guitare."
+      },
+      "computed": {
+        "system": "La page décompose la corde en la droite que fixe le vibreur et 40 modes propres. Chacun est un oscillateur amorti que le vibreur entraîne ; la page résout chacun exactement image par image, le ton tenu fixe pendant l’image. Le calcul se fait dans votre navigateur, avec les mêmes formules que le moteur de calcul du site.",
+        "modes": "La corde comme une somme : la droite du vibreur au goujon et 40 modes propres, chacun un oscillateur amorti et entraîné.",
+        "drawing": "Une corde qui oscille cent fois par seconde ne peut pas être montrée image par image sur un écran. Le dessin montre donc ce que voit l’œil : la bande entre ses deux positions extrêmes, et à l’intérieur la corde telle que la montre un stroboscope légèrement décalé du ton.",
+        "left_out": "Laissé de côté : qu’une corde élastique s’allonge et s’amincit quand on tire ; sa raideur ; des amplitudes si grandes que la traction change le long de la corde ; la souplesse du vibreur ; les oscillations hors du plan du dessin."
+      }
+    },
+    "checks": {
+      "cases": {
+        "string": {
+          "fundamental": {
+            "title": "Le ton le plus grave",
+            "setting": "La corde de la page tendue à 3 N ; le ton du vibreur là où la corde oscille le plus.",
+            "reads": "Le ton le plus grave d’une corde a ses deux bouts pour nœuds : la longueur est une demi-onde, f = v/(2L) avec v = √(T/μ).",
+            "why": "Vérifie où la page fait osciller la corde le plus : à 38,72 Hz, là où la formule dit 38,73 Hz. L’amortissement abaisse le pic de 0,03 %."
+          },
+          "third": {
+            "title": "Le troisième ton",
+            "setting": "La même corde, la même traction ; le ton près du troisième ton propre.",
+            "reads": "Le n-ième ton a n demi-ondes entre les bouts : fₙ = n/(2L)·√(T/μ).",
+            "why": "Vérifie les tons plus aigus : le pic se trouve à 116,19 Hz, trois fois le ton le plus grave."
+          },
+          "pull": {
+            "title": "La traction pour trois ventres",
+            "setting": "Le vibreur à 100 Hz ; la traction là où la corde oscille le plus, comme vous la cherchez sur la corde.",
+            "reads": "La même formule résolue pour la traction : T = μ·(2Lf/n)².",
+            "why": "Vérifie ce qui compte à l’exposition : tirer. Le pic se trouve à 2,2228 N, la formule dit 2,2222 N. Il est un peu plus haut parce qu’avec la traction, les ondes deviennent aussi plus rapides et les ventres plus amples.",
+            "step": "La source donne fₙ = n/(2L)·√(T/μ). Au carré et résolu pour T : T = μ·(2Lfₙ/n)²."
+          },
+          "loops": {
+            "title": "Trois ventres, quatre nœuds",
+            "setting": "Le vibreur à 100 Hz, la corde tendue à la traction de la formule pour trois ventres.",
+            "reads": "Une onde stationnaire entre deux bouts fixes a n + 1 nœuds, bouts compris, et n ventres.",
+            "why": "Vérifie la figure elle-même : la page compte les ventres le long de la corde et en trouve trois."
+          },
+          "speed": {
+            "title": "La vitesse de l’onde",
+            "setting": "La corde tendue à 3 N, le vibreur à 100 Hz, entre deux tons propres.",
+            "reads": "Deux nœuds sont à une demi-onde l’un de l’autre, et une onde parcourt une longueur d’onde en une oscillation : v = λf = 2·d·f. La source dit v = √(T/μ).",
+            "why": "Vérifie la vitesse aux nœuds que trouve la page, même là où la corde ne forme aucune figure : 77,45 m/s au lieu de 77,46 m/s ; l’amortissement déplace les nœuds de 0,01 %.",
+            "step": "La première source donne v = √(T/μ), la deuxième v = λf, la troisième la distance entre deux nœuds, λ/2. Donc v = 2·d·f, d étant la distance entre les deux nœuds les plus proches du goujon."
+          },
+          "settled": {
+            "title": "Le ventre établi",
+            "setting": "Le vibreur à 100 Hz, la traction pour trois ventres ; la corde partant du repos, calculée image par image pendant cinq secondes.",
+            "reads": "L’équation des ondes de la source avec amortissement, entraînée à un bout et fixe à l’autre : Y(x) = A·sin(κ(L − x))/sin(κL) avec κ² = (Ω² − iγΩ)·μ/T.",
+            "why": "Vérifie la boucle temporelle de la page face à la solution à la main : au milieu de la corde, elle oscille de 22,215 mm après cinq secondes, à 10⁻⁷ près de la formule.",
+            "step": "La source donne l’équation des ondes μ·∂²y/∂t² = T·∂²y/∂x² ; l’amortissement ajoute μγ·∂y/∂t. Avec y = Im[Y(x)·e^(iΩt)], on obtient Y'' = −κ²·Y ; la solution qui vaut A au vibreur et zéro au goujon est celle ci-dessus."
+          }
+        }
+      },
+      "symbols": {
+        "string_f": "Ton le plus grave de la corde",
+        "string_fn": "n-ième ton de la corde",
+        "string_v": "Vitesse de l’onde",
+        "string_L": "Longueur du vibreur au goujon",
+        "string_T": "Traction sur la corde",
+        "string_mu": "Masse de la corde par mètre",
+        "string_n": "Nombre de ventres",
+        "string_drive": "Ton du vibreur",
+        "string_nodes": "Nombre de nœuds, bouts compris",
+        "string_loops": "Nombre de ventres",
+        "string_lambda": "Longueur d’onde",
+        "string_d": "Distance entre deux nœuds",
+        "string_Y": "Amplitude stationnaire au point x, complexe",
+        "string_x": "Position le long de la corde, depuis le vibreur",
+        "string_A": "Course du vibreur",
+        "string_kappa": "Nombre d’onde complexe",
+        "string_Omega": "Pulsation du vibreur",
+        "string_gamma": "Amortissement"
+      }
+    }
+  }
+}

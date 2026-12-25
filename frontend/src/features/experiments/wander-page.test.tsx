@@ -1,7 +1,7 @@
 /**
  * The random walk against a mocked engine whose answer is the real engine's
  * (`src/test/experiments.ts`): the exhibit's three walkers shown whole where the
- * engine leaves them (`engine-cases.json`), the chart of who comes home held
+ * engine leaves them (`simulate/cases`), the chart of who comes home held
  * back, every equation explained; a walk from the start and to its end; the
  * next seed's walk; a thousand walkers sent out as the engine sends them,
  * letting the chart out; the steps' slider; and a check case's "Set it up".
@@ -11,7 +11,7 @@ import { fireEvent, screen } from "@testing-library/react";
 import { E, legends, mockExperiments, setSlider } from "@/test/experiments";
 import { renderWithProviders } from "@/test/render";
 import { formatNumber } from "@/shared/lib/format";
-import cases from "./simulate/engine-cases.json";
+import cases from "./simulate/cases/wander.json";
 import { walk } from "./simulate/wander";
 import { useTried } from "./tried";
 import { WanderPage } from "./wander-page";
@@ -35,7 +35,7 @@ const status = (point: number[], first: number) => {
 
 /** The engine's walk of the exhibit in `dimension`. */
 const engineWalk = (dimension: number) => {
-  const found = cases.wander.walks.find((w) => w.dimension === dimension && w.steps === 1000 && w.seed === 1921);
+  const found = cases.walks.find((w) => w.dimension === dimension && w.steps === 1000 && w.seed === 1921);
   expect(found).toBeDefined();
   const last = found!.path.split(";").at(-1)!.split(",").map(Number);
   return { last, first: found!.walk.first_return };
@@ -43,7 +43,7 @@ const engineWalk = (dimension: number) => {
 
 /** The engine's crowd of the exhibit in `dimension`. */
 const engineCrowd = (dimension: number) => {
-  const found = cases.wander.crowds.find((k) => k.dimension === dimension && k.steps === 1000 && k.seed === 1921);
+  const found = cases.crowds.find((k) => k.dimension === dimension && k.steps === 1000 && k.seed === 1921);
   expect(found).toBeDefined();
   return found!;
 };

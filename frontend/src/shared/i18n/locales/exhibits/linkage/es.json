@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "linkage": {
+      "at": {
+        "rods": "Ante usted hay unas barras con agujeros, unidas por pernos. Dos pernos están fijos en la tabla, todos los demás se mueven. En uno de ellos hay un lápiz. Una barra sola solo puede girar alrededor de su perno, y su extremo traza un círculo.",
+        "watt": "Una regla no ayuda con esta pregunta: también su borde tuvo que hacerlo recto alguien, ¿y con qué lo comprobó? Un compás no necesita modelo. ¿Se puede entonces hacer algo recto solo con círculos?",
+        "you": "Tire del lápiz o deje andar el motor. Puede elegir entre dos mecanismos, el de James Watt y el de Charles-Nicolas Peaucellier, y alargar o acortar las barras."
+      },
+      "view_rods": "El mecanismo con todo el camino del lápiz y, al lado, el mismo camino con su desviación lateral ampliada cuarenta veces",
+      "view_trick": "Un círculo que pasa por O y la línea en que se convierte, con tres rayos desde O por C hasta P",
+      "scene": {
+        "watt": "Watt, 1784",
+        "peaucellier": "Peaucellier, 1864"
+      },
+      "play": {
+        "title": "Tirar del lápiz",
+        "hint": "A la izquierda el mecanismo, a la derecha el mismo camino del lápiz, ampliado 40 veces hacia los lados. Mientras el lápiz esté en la franja gris, se aparta como mucho 1 mm de la línea.",
+        "caption": "A la izquierda, a escala: los pernos fijos sobre soportes, el camino del lápiz como línea, los arcos de los demás pernos en puntos. A la derecha, la desviación en milímetros; un punto hueco en el borde significa: aún más lejos.",
+        "linkage": "Mecanismo",
+        "watt": "Watt (3 barras)",
+        "peaucellier": "Peaucellier (7 barras)",
+        "turn": "Motor",
+        "turn_hint": "En qué punto de su vuelta está el lápiz. A 0° el mecanismo está en su centro; tras 360° el lápiz ha hecho todo su camino.",
+        "beam_cm": "Barras largas",
+        "beam_cm_hint": "Las dos barras de los pernos fijos. Los pernos se desplazan también, de modo que en el centro las barras largas quedan horizontales y la corta vertical.",
+        "coupler_cm": "Barra corta",
+        "coupler_cm_hint": "Une los extremos de las barras largas. En su centro está el lápiz.",
+        "pin_cm": "Distancia entre los pernos fijos O y Q",
+        "pin_cm_hint": "La barra de Q a C mide {{crank}} cm. Si la distancia es exactamente la misma, C recorre un círculo que pasa por O.",
+        "long_cm": "Barras largas, a",
+        "long_cm_hint": "Las dos barras de O a las esquinas del rombo.",
+        "short_cm": "Barras cortas, b",
+        "short_cm_hint": "Los cuatro lados del rombo.",
+        "off": "Fuera de la línea",
+        "straight": "Tramo recto, con {{mm}} mm de margen",
+        "status": {
+          "least": "menos de {{mm}} mm",
+          "off": "{{mm}} mm",
+          "watt_near": "El lápiz está casi en la línea: se aparta {{off}}.",
+          "watt_far": "El lápiz se aparta {{off}} de la línea. El camino de Watt solo es casi recto en el centro; entero es un ocho inclinado.",
+          "line": "El lápiz está exactamente en la línea, y así en cualquier posición.",
+          "circle_far": "Los pernos O y Q están {{pins}} mm demasiado separados. Por eso el lápiz traza un círculo de {{radius}} m de radio. Aquí se aparta {{off}} de la línea.",
+          "circle_close": "Los pernos O y Q están {{pins}} mm demasiado juntos. Por eso el lápiz traza un círculo de {{radius}} m de radio. Aquí se aparta {{off}} de la línea."
+        }
+      },
+      "sweet": {
+        "trick": "El mecanismo de Peaucellier vuelve un círculo del revés. Cuanto más se acerca C a O, más lejos empuja el rombo a P, y de tal modo que OC por OP da siempre lo mismo. C recorre un círculo que pasa por O. Si C llegara hasta O, P tendría que estar infinitamente lejos. Pero un círculo que llega al infinito ya no es un círculo, es una recta.",
+        "caption": "Con las longitudes del comienzo de la página: en cada rayo desde O, C está en el círculo y P en la línea. Al lado, OC por OP en centímetros, siempre 525.",
+        "why": "No hay ninguna regla escondida. Las barras pueden incluso estar torcidas, porque solo cuenta la distancia entre sus agujeros. Y eso es justo lo que sabe hacer un compás: mantener una distancia."
+      },
+      "model": {
+        "intro": "La idea de Watt: los extremos de las dos barras largas recorren arcos que se curvan hacia lados opuestos. El lápiz está justo en medio, y allí las dos curvaturas casi se anulan.",
+        "fifth": "Esto es lo que el lápiz se desvía hacia un lado cerca del centro. El doble de alto significa 32 veces más desviado. Por eso no se nota nada durante un buen rato, y luego va deprisa.",
+        "fifth_numbers": "Con barras largas de 20 cm y una corta de 10 cm, el lápiz se aparta solo 0,1 mm de la línea a 5 cm del centro, 1,3 mm a 8 cm y ya 4,6 mm a 10 cm. La fórmula solo vale cerca del centro: a 8 cm da 1,0 mm. Con un milímetro de margen, el camino es recto a lo largo de 15,3 cm; con las barras más largas, de 22,6 cm.",
+        "cell": "Peaucellier usa siete barras. Dos largas van del perno fijo O a dos esquinas de un rombo de cuatro cortas. Las otras dos esquinas se llaman C y P. Como todo es simétrico, O, C y P están siempre en un mismo rayo. La séptima barra gira alrededor del perno fijo Q y lleva a C por un círculo.",
+        "product": "Dos veces Pitágoras, en el triángulo de barra larga y medio rombo y en el propio medio rombo: al restar una ecuación de la otra solo queda OC por OP. La posición no aparece.",
+        "line": "Si el círculo de C pasa por O, OC es el diámetro 2r por el coseno del ángulo. Al dividir el producto por eso, queda para P: lo lejos que está a la derecha de O no depende del ángulo. Eso es una recta vertical.",
+        "line_numbers": "Aquí a = 25 cm, b = 10 cm y r = 10 cm. El producto es 525 cm², la línea está 26,25 cm a la derecha de O y mide 46,3 cm, unas tres veces el tramo recto de Watt. En sus extremos el rombo queda plegado del todo.",
+        "circle": "Si la distancia entre los pernos no es exactamente la longitud de la séptima barra, el círculo de C no pasa por O, y P traza un círculo grande. Cuanto menor el error, mayor el círculo.",
+        "circle_numbers": "Con solo 1 mm de más, la recta se convierte en un círculo de 26 m de radio; al final de su camino el lápiz se aparta entonces algo más de 1 mm. Con 1 cm de más, el radio es de 2,5 m. Kempe propuso justo esto como compás para círculos muy grandes.",
+        "history": "Watt necesitaba su guía en 1784 para la máquina de vapor. El vapor debía no solo tirar del émbolo, sino también empujarlo, y para eso una cadena ya no servía. El vástago del émbolo tiene que ir recto, mientras el extremo del balancín va en arco. Ochenta años después, en 1864, el oficial francés Peaucellier resolvió el problema con exactitud. Apenas se notó, y el estudiante Lipkin encontró la misma solución otra vez. Con solo tres barras móviles no es posible, dice Kempe, y se puede demostrar.",
+        "sober": "Para la técnica la solución exacta llegó tarde: ya en 1877, escribió Kempe, los mecánicos sabían hacer muy buenos planos y reglas. Y la línea solo es exacta en el modelo. En la realidad los pernos tienen holgura y las longitudes nunca son del todo correctas."
+      },
+      "computed": {
+        "system": "Un solo ángulo mueve el mecanismo. En el de Watt fija la barra larga izquierda; en el de Peaucellier, la barra de Q a C. Todos los demás pernos se deducen de las longitudes, sin pasos de tiempo y sin fuerzas.",
+        "watt": "En el de Watt, el extremo derecho de la barra corta está en dos círculos a la vez: uno alrededor del extremo izquierdo y otro alrededor del perno fijo derecho. Dos círculos se cortan dos veces. En una vuelta entera les toca a los dos cortes, y así nace el ocho.",
+        "cell": "En el de Peaucellier, P está en el rayo de O por C. La flecha de O a C se estira hasta que el producto sea el correcto.",
+        "search": "La página busca el tramo recto en medios grados desde el centro, hacia arriba y hacia abajo, hasta que el lápiz se aparta más de 1 mm de la línea, y luego parte por la mitad el último paso una y otra vez. El milímetro es una elección de esta página.",
+        "left_out": "No se tienen en cuenta la holgura de los pernos, el rozamiento, el peso ni que las barras se doblan. En el dibujo las barras pasan unas por encima de otras, como si cada una estuviera en su propia capa. Las longitudes se eligieron para que todo quepa en el dibujo."
+      },
+      "symbols": {
+        "OC": "distancia de O a la esquina C del rombo",
+        "OP": "distancia de O al lápiz P",
+        "a": "longitud de las dos barras largas",
+        "b": "longitud de las cuatro barras cortas",
+        "r": "longitud de la barra de Q a C, 10 cm",
+        "theta": "ángulo entre el rayo OP y la recta por O y Q",
+        "rho": "radio del círculo que traza el lápiz",
+        "e": "distancia entre los pernos fijos O y Q",
+        "x": "desviación lateral del lápiz",
+        "y": "altura del lápiz sobre el centro",
+        "c": "longitud de la barra corta",
+        "R": "longitud de las dos barras largas de Watt",
+        "uv": "lugar del extremo derecho de la barra corta, desde el centro",
+        "xy1": "lugar del extremo izquierdo de la barra corta, desde el centro",
+        "P": "flecha de O al lápiz P",
+        "C": "flecha de O a la esquina C del rombo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "linkage": {
+          "product": {
+            "title": "OC por OP no cambia",
+            "setting": "Peaucellier con 25 y 10 cm, el motor a 50°.",
+            "reads": "25² − 10² = 525 cm², en cualquier posición.",
+            "why": "Comprueba el rombo. OC y OP se miden en los lugares dibujados y se multiplican."
+          },
+          "line": {
+            "title": "La línea está a 26,25 cm de O",
+            "setting": "Peaucellier con los pernos a 10 cm, el motor a 50°.",
+            "reads": "525 cm² entre el diámetro de 20 cm son 26,25 cm.",
+            "why": "Comprueba la demostración de Kempe: si C recorre un círculo que pasa por O, P está siempre igual de lejos a la derecha."
+          },
+          "compass": {
+            "title": "5 mm de error: un círculo de algo más de 5 m",
+            "setting": "Los pernos están a 10,5 cm en vez de 10 cm, el motor a 50°.",
+            "reads": "El círculo de C corta la recta OQ a 20,5 cm y a 0,5 cm. De ahí salen 25,61 cm y 1050 cm; la mitad de la diferencia es 512,2 cm.",
+            "why": "Comprueba el círculo grande. Se mide el radio del círculo que pasa por tres lugares del lápiz. Deducido del producto constante; que resulta un círculo está en Kempe.",
+            "step": "Según las fuentes, OC·OP es siempre 525 cm². Los dos puntos en que el círculo de C corta la línea OQ pasan a 525/20,5 y 525/0,5 cm; en el nuevo círculo están uno frente al otro."
+          },
+          "eight": {
+            "title": "La curva de Watt, medida de través",
+            "setting": "Watt con 20 y 10 cm. El lápiz está justo perpendicular a la recta que une los pernos fijos.",
+            "reads": "√(20² + 5²) = 20,616 cm; s = √(20² − 15,616²) = 12,50 cm.",
+            "why": "Comprueba el mecanismo de Watt lejos del centro con la fórmula de la curva de Watt, para un ángulo de 90°."
+          },
+          "fifth": {
+            "title": "La quinta potencia",
+            "setting": "Watt con 20 y 10 cm, el motor a 13°. El lápiz está 3,0854 cm sobre el centro.",
+            "reads": "3,0854⁵ / (4 · 10 · 20³) = 0,00087 cm, es decir, 0,0087 mm. La página tiene 0,0090 mm.",
+            "why": "Comprueba lo pequeño que es el error cerca del centro. La quinta potencia es de la fuente; el factor se deduce aquí. Se admite un 3 % porque la fórmula solo vale cerca del centro.",
+            "step": "La fuente da la quinta potencia, no el factor. Al desarrollar la posición del lápiz para alturas y pequeñas, los términos inferiores se anulan y queda y⁵/(4·k·r³), con el acoplador k y el brazo r."
+          },
+          "stroke": {
+            "title": "La línea mide 46,3 cm",
+            "setting": "Peaucellier con 25 y 10 cm, el rombo plegado del todo (90°).",
+            "reads": "OP mide entonces 25 + 10 = 35 cm; √(35² − 26,25²) = 23,15 cm hacia arriba y otro tanto hacia abajo.",
+            "why": "Comprueba dónde acaba el camino del lápiz. Deducido con Pitágoras.",
+            "step": "Con el rombo plano, OP mide lo mismo que las dos barras juntas. La línea está a 26,25 cm de O; Pitágoras da la mitad del recorrido."
+          }
+        }
+      },
+      "symbols": {
+        "linkage_OC": "distancia de O a la esquina C del rombo",
+        "linkage_OP": "distancia de O al lápiz P",
+        "linkage_a": "longitud de las dos barras largas",
+        "linkage_b": "longitud de las cuatro barras cortas",
+        "linkage_d": "distancia de la línea a O",
+        "linkage_r": "longitud de la barra de Q a C, 10 cm",
+        "linkage_rho": "radio del círculo que traza el lápiz",
+        "linkage_e": "distancia entre los pernos fijos O y Q",
+        "linkage_s": "distancia del lápiz al centro",
+        "linkage_R": "longitud de las dos barras largas de Watt",
+        "linkage_h": "media longitud de la barra corta, 5 cm",
+        "linkage_x": "desviación lateral del lápiz",
+        "linkage_y": "altura del lápiz sobre el centro",
+        "linkage_c": "longitud de la barra corta",
+        "linkage_L": "longitud de la línea"
+      }
+    }
+  }
+}

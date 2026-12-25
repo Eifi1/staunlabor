@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/pulleys";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton } from "./play-controls";
@@ -47,6 +48,7 @@ export function PulleysPage() {
   return (
     <ExhibitFrame
       exhibit="pulleys"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.pulleys.at.blocks")}</p>

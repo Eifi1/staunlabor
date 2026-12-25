@@ -11,21 +11,19 @@ figures held to their words.
 
 from __future__ import annotations
 
-import json
 import math
 import random
-from pathlib import Path
 from typing import Any
 
 import pytest
 
 from staunlabor.domain.checks import results
 from staunlabor.domain.experiments import alkane_isomers as engine
+from tests.unit.written_files import words_of
 
 pytestmark = pytest.mark.unit
 
-LOCALES = Path(__file__).parents[3] / "frontend/src/shared/i18n/locales"
-WORDS: dict[str, Any] = json.loads((LOCALES / "en.json").read_text(encoding="utf-8"))["experiments"]
+WORDS: dict[str, Any] = words_of("en")["experiments"]
 SAID = WORDS["isomers"]
 
 #: OEIS A000602, its b-file: the alkanes of 1 to 30 carbon atoms, and of 60.

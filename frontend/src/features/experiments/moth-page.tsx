@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/moth";
 import { ExhibitFrame } from "./exhibit-frame";
 import { MothComputed, MothModel, MothTrick } from "./moth-sections";
 import { BarkView, CourseView } from "./moth-views";
@@ -53,6 +54,7 @@ export function MothPage() {
   return (
     <ExhibitFrame
       exhibit="moth"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.moth.at.black")}</p>

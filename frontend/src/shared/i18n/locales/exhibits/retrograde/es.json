@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "retrograde": {
+      "at": {
+        "wander": "Noche tras noche, Marte avanza un poco hacia el este entre las estrellas. Cada dos años más o menos se frena, se detiene, retrocede unas diez semanas y luego sigue adelante. El 10 de enero de 2027, por ejemplo, da la vuelta en la constelación de Leo.",
+        "line": "Arriba ve dos órbitas alrededor del Sol, vistas desde el norte, y la línea de visión: de la Tierra, por el planeta, a las estrellas. Debajo, el planeta está en el cielo allí donde apunta la línea.",
+        "try": "Ponga los planetas en marcha y fíjese en la línea. Mueva los días a mano, pase al bucle siguiente o elija Júpiter o Venus."
+      },
+      "view_orbits": "Dos órbitas alrededor del Sol, vistas desde el norte, y la línea de visión de la Tierra por el planeta",
+      "view_sky": "El camino del planeta entre las estrellas y, debajo, el mismo camino a lo largo de los días",
+      "view_trick": "El mismo momento dos veces: a la izquierda el Sol está quieto, a la derecha lo está la Tierra",
+      "planets": {
+        "venus": "Venus",
+        "mars": "Marte",
+        "jupiter": "Júpiter"
+      },
+      "scene": {
+        "sun": "Sol",
+        "earth": "Tierra",
+        "to_stars": "↑ a las estrellas"
+      },
+      "sky": {
+        "east": "← Este",
+        "west": "Oeste →",
+        "sun_road": "camino del Sol",
+        "caption": "Arriba, el camino entre estrellas brillantes; debajo, el mismo camino con los días hacia abajo. En color, el retroceso; pálido, lo que falta por venir. Las fechas del borde: primera vuelta, adelantamiento, segunda vuelta."
+      },
+      "play": {
+        "title": "Dos órbitas, una línea de visión",
+        "hint": "En un segundo pasan diez días. «Bucle anterior» y «Bucle siguiente» llevan a través de los años.",
+        "planet": "Planeta",
+        "before": "Bucle anterior",
+        "after": "Bucle siguiente",
+        "caption": "Las órbitas están a escala, las bolas no. A intervalos iguales queda marcada una línea de visión; en color, los días en que el planeta retrocede.",
+        "day": "Días desde el adelantamiento",
+        "day_hint": "Cero es el día en que la Tierra y el planeta están en línea al mismo lado del Sol. Los días anteriores son negativos.",
+        "speed_tile": "Movimiento en el cielo, + hacia el este",
+        "distance_tile": "Distancia a la Tierra",
+        "from_sun_tile": "Ángulo con el Sol en el cielo",
+        "lasts_tile": "Duración del retroceso",
+        "arc_tile": "Longitud del retroceso",
+        "nearest_tile": "Distancia mínima",
+        "circles_tile": "Duración con órbitas circulares",
+        "next_tile": "Hasta el próximo adelantamiento",
+        "status": {
+          "before": "{{planet}} avanza hacia el este entre las estrellas. Dará la vuelta el {{turn}}.",
+          "still": "{{planet}} casi no se mueve: la línea de visión avanza paralela a sí misma.",
+          "closing_outside": "{{planet}} retrocede, hacia el oeste. La Tierra se acerca y lo adelanta el {{middle}}.",
+          "passing_outside": "La Tierra adelanta: {{planet}} está enfrente del Sol y retrocede, hacia el oeste.",
+          "leaving_outside": "La Tierra ya ha pasado, {{planet}} aún retrocede. Vuelve hacia el este el {{end}}.",
+          "closing_inside": "{{planet}} retrocede, hacia el oeste, y adelanta a la Tierra el {{middle}}.",
+          "passing_inside": "{{planet}} adelanta a la Tierra, del lado del Sol, y apenas se ve en su resplandor.",
+          "leaving_inside": "{{planet}} ya ha adelantado a la Tierra y aún retrocede. Vuelve hacia el este el {{end}}.",
+          "after": "{{planet}} avanza de nuevo hacia el este, hasta el próximo bucle."
+        }
+      },
+      "model": {
+        "intro": "Los dos planetas giran alrededor del Sol en el mismo sentido y ninguno retrocede nunca. Pero el lugar de Marte en el cielo depende de dos sitios: el suyo y el nuestro.",
+        "sight": "En esta dirección está el planeta entre las estrellas: desde el lugar de la Tierra hacia el del planeta. Si λ crece, avanza hacia el este; si disminuye, retrocede.",
+        "sight_numbers": "La Tierra avanza de media 0,99° al día; Marte, solo 0,52°. Cuando la Tierra lo adelanta por dentro, Marte se queda atrás, igual que un coche más lento a su lado parece ir marcha atrás ante las montañas lejanas.",
+        "synodic": "Este es el tiempo que pasa de un adelantamiento al siguiente.",
+        "synodic_numbers": "Para Marte son 780 días de media, algo más de dos años; para Venus, 584. Para Júpiter son 399: en un año apenas avanza.",
+        "still_intro": "¿Cuándo se detiene el planeta? Cuando la línea de visión avanza paralela a sí misma, pues entonces sigue apuntando a la misma estrella. Con órbitas circulares se puede calcular.",
+        "still": "En la parada, este es el ángulo en el Sol entre la Tierra y el planeta, si ambos giran en círculos con la rapidez que exige la tercera ley de Kepler.",
+        "lasts": "El retroceso dura desde θ a un lado hasta θ al otro. En el tiempo S, el ángulo en el Sol crece 360°.",
+        "circle_numbers": "Para Marte, θ = 16,8°. En círculos retrocedería 73 días y recorrería 15,9°. Júpiter retrocedería 121 días; Venus, 42.",
+        "ellipses": "Las órbitas reales son elipses, y la distancia de Marte al Sol varía mucho. Por eso cada bucle es distinto: entre 1900 y 2046 el retroceso dura en este cálculo de 60 a 81 días y mide de 10° a 19,5°. En 2027 Marte está lejos del Sol y va lento: 81 días. En 2035 está cerca de él y va más rápido: 61 días.",
+        "nearest": "Cuando la Tierra adelanta a un planeta exterior, este queda enfrente del Sol: en oposición. Entonces se ve toda la noche y está cerca de la Tierra. Cuán cerca, varía: el 20 de febrero de 2027 Marte está a 0,68 au, 101 millones de kilómetros; en septiembre de 2035, a solo 0,38 au, 57 millones. Una unidad astronómica, 1 au, es más o menos la distancia media de la Tierra al Sol.",
+        "venus": "Venus va por dentro y nos adelanta. También retrocede entonces. Pero en medio de su bucle está cerca del Sol y apenas se ve en su resplandor."
+      },
+      "computed": {
+        "elements": "Los lugares de los planetas salen de los números que el Jet Propulsion Laboratory de la NASA publica para los años 1800 a 2050: tamaño, forma y posición de cada elipse, dónde estaba el planeta al empezar el año 2000 y con qué rapidez va.",
+        "kepler": "La ecuación de Kepler: M crece lo mismo cada día. De M sale el ángulo E, y de él el lugar en la elipse, aquí la distancia r al Sol.",
+        "solved": "De la ecuación no se puede despejar E; el navegador se acerca en ocho pasos de Newton. Busca la parada partiendo un intervalo de tiempo por la mitad una y otra vez. Así acierta la oposición de 2027 con menos de una hora de diferencia respecto a un almanaque.",
+        "left_out": "Se deja fuera: que la luz de Marte tarda más de cinco minutos en llegar incluso en la oposición de 2027; que la Tierra oscila en torno al centro común con la Luna; lo que los planetas tiran además unos de otros; su brillo; y que el cielo gira una vez cada noche. Las estrellas están donde estaban en el año 2000."
+      },
+      "sweet": {
+        "trick": "El planeta nunca da la vuelta. Solo la línea de visión gira hacia atrás, porque nosotros mismos vamos en marcha. Donde más se nota es en el adelantamiento: el planeta está cerca y la línea gira deprisa.",
+        "two": "Mirando solo el cielo no se sabe quién se mueve. A la izquierda, el Sol está quieto. A la derecha lo está la Tierra, como en Ptolomeo: un círculo grande lleva uno pequeño, y por el pequeño corre el planeta. En vez de círculos están dibujadas las órbitas reales. La línea de visión es igual de larga las dos veces y apunta en la misma dirección, todos los días.",
+        "sum": "A la izquierda, al lugar del planeta se le resta el de la Tierra. A la derecha, al lugar del planeta se le añade la órbita de la Tierra, invertida. Es la misma suma: el círculo pequeño es nuestra propia órbita. Con Venus, los dos círculos cambian los papeles.",
+        "history": "Kepler lo mostró al principio de su «Astronomia nova», de 1609: esté quieta la Tierra o el Sol, los planetas aparecen en el mismo lugar. En el mismo libro dedujo de las observaciones de Tycho Brahe que la órbita de Marte es una elipse."
+      },
+      "trick": {
+        "sun_rests": "El Sol está quieto",
+        "earth_rests": "La Tierra está quieta",
+        "caption": "Los dos dibujos, a la misma escala. La línea gruesa es la línea de visión. Pálido, a la derecha: el camino del planeta alrededor de la Tierra quieta, con su bucle."
+      },
+      "symbols": {
+        "lambda": "dirección del planeta en el cielo, contada hacia el este",
+        "xP": "lugar del planeta, desde el Sol",
+        "xE": "lugar de la Tierra, desde el Sol",
+        "S": "tiempo de un adelantamiento al siguiente",
+        "TE": "período de la Tierra, 365,26 días",
+        "TP": "período del planeta; para Marte, 687 días",
+        "theta": "ángulo en el Sol entre la Tierra y el planeta en la parada",
+        "a": "radio de la órbita del planeta; en una elipse, el semieje mayor; para Marte, 1,524",
+        "dt": "duración del retroceso",
+        "M": "anomalía media: un ángulo que crece de modo uniforme",
+        "E": "anomalía excéntrica: el ángulo visto desde el centro de la elipse",
+        "e": "excentricidad, 0 en un círculo; para Marte, 0,093",
+        "r": "distancia del planeta al Sol",
+        "vecP": "lugar del planeta, desde el Sol",
+        "vecE": "lugar de la Tierra, desde el Sol"
+      },
+      "stars": {
+        "hamal": "Hamal",
+        "aldebaran": "Aldebarán",
+        "elnath": "Elnath",
+        "alhena": "Alhena",
+        "castor": "Cástor",
+        "pollux": "Pólux",
+        "regulus": "Régulo",
+        "algieba": "Algieba",
+        "denebola": "Denébola",
+        "porrima": "Porrima",
+        "spica": "Spica",
+        "zubenelgenubi": "Zubenelgenubi",
+        "antares": "Antares",
+        "nunki": "Nunki",
+        "deneb_algedi": "Deneb Algedi",
+        "skat": "Skat"
+      }
+    },
+    "checks": {
+      "cases": {
+        "retrograde": {
+          "synodic": {
+            "title": "De adelantamiento a adelantamiento: 779,94 días",
+            "setting": "La Tierra y Marte, cada uno con su período medio.",
+            "reads": "Marte pasa más cerca de la Tierra una vez en cada período sinódico, de 779,94 días.",
+            "why": "Comprueba cada cuánto adelanta la Tierra a Marte de media. A mano: 1/365,256 − 1/686,98 = 1/779,9."
+          },
+          "standstill": {
+            "title": "Parada a 43,8° del punto opuesto al Sol",
+            "setting": "La Tierra y Marte en órbitas circulares, en el momento de la primera parada.",
+            "reads": "Un planeta exterior en una órbita circular de radio a se detiene cuando está en el cielo a un ángulo ε del punto de oposición; tan ε = a/√(1 + a).",
+            "why": "Comprueba el ángulo de la parada con una segunda deducción. A mano: 1,5237/√2,5237 = 0,9591, o sea 43,81°. La página calcula el ángulo en el Sol y, a partir de él, el de la Tierra."
+          },
+          "ten_weeks": {
+            "title": "Marte retrocede 72 días",
+            "setting": "La Tierra y Marte en órbitas circulares.",
+            "reads": "La tabla da para Marte: período sinódico, 780 días, de ellos 72 en movimiento retrógrado.",
+            "why": "Comprueba cuánto dura el retroceso con círculos. A mano: 16,79°/180° · 779,94 = 72,7 días. La tabla da días enteros. Un bucle real puede apartarse de ello más de una semana."
+          },
+          "opposition": {
+            "title": "Oposición el 19 de febrero de 2027, 15:45 tiempo universal",
+            "setting": "El bucle de 2027, el día del adelantamiento; contado en días desde el comienzo del año 2027.",
+            "reads": "La oposición es el 19 de febrero de 2027 a las 15:45 de tiempo universal. Marte retrocede del 10 de enero al 1 de abril de 2027.",
+            "why": "Comprueba las elipses y el momento del adelantamiento con un almanaque. A mano: 31 + 18 días y 15,75 horas son 49,656 días. Se permite una milésima, algo más de una hora; así de exactos son los números de las órbitas."
+          },
+          "nearest": {
+            "title": "Distancia mínima en 2027: 0,6779 au",
+            "setting": "El bucle de 2027.",
+            "reads": "Marte está más cerca de la Tierra el 20 de febrero de 2027, a 0,6779190 unidades astronómicas, 101 415 244 km.",
+            "why": "Comprueba cuánto distan las dos elipses. La distancia mínima no cae justo en la oposición; aquí llega algo más de ocho horas después."
+          },
+          "way_back": {
+            "title": "El retroceso de 2027: 19,5°",
+            "setting": "El bucle de 2027, el día de la segunda vuelta.",
+            "reads": "La tabla da para el 8 de enero de 2027 el lugar 10h 51m 40s, 11° 04′, y para el 2 de abril, 9h 36m 00s, 17° 38′.",
+            "why": "Comprueba la longitud del bucle en el cielo. De los dos lugares salen las longitudes 160,0° y 140,5°, es decir, 19,5° entre ellas. Ambos días están como mucho a tres días de una vuelta, donde Marte apenas se mueve."
+          }
+        }
+      },
+      "symbols": {
+        "retrograde_S": "tiempo de un adelantamiento al siguiente",
+        "retrograde_TE": "período de la Tierra, 365,256 días",
+        "retrograde_TM": "período de Marte, 686,98 días",
+        "retrograde_eps": "ángulo en el cielo entre el planeta y el punto opuesto al Sol",
+        "retrograde_a": "radio de la órbita de Marte en radios de la terrestre",
+        "retrograde_dt": "duración del retroceso",
+        "retrograde_theta": "ángulo en el Sol entre la Tierra y Marte en la parada",
+        "retrograde_t": "momento de la oposición, desde el comienzo del año 2027",
+        "retrograde_LE": "dirección de la Tierra, desde el Sol",
+        "retrograde_LM": "dirección de Marte, desde el Sol",
+        "retrograde_d": "distancia entre la Tierra y Marte",
+        "retrograde_P": "lugar de Marte, desde el Sol",
+        "retrograde_E": "lugar de la Tierra, desde el Sol",
+        "retrograde_lambda": "longitud de Marte a lo largo del camino del Sol en el cielo",
+        "retrograde_alpha": "ascensión recta: longitud sobre el ecuador celeste",
+        "retrograde_delta": "declinación: ángulo sobre el ecuador celeste",
+        "retrograde_tilt": "inclinación del eje terrestre, 23,44°"
+      }
+    }
+  }
+}

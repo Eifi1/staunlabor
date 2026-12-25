@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "primes": {
+      "at": {
+        "table": "A táblán az 1-től 100-ig terjedő számok állnak. Vegye a 2-t, és húzza ki a többszöröseit: 4, 6, 8 és így tovább, vagyis minden második számot. Aztán a 3-at és minden harmadikat. A 4 már nincs meg, ezért az 5 következik: mindig a következő, még álló számot vesszük.",
+        "left": "A prímszámok maradnak: azok a számok 2-től fölfelé, amelyek csak 1-gyel és önmagukkal oszthatók. Távolabb egyre ritkábbak. A második kártyán Ön állít össze egy listát prímszámokból, és az oldal mindig talál egyet, amely hiányzik róla.",
+        "history": "Az eljárást a geraszai Nikomakhosz írta le a 2. század elején. Eratoszthenésznek tulajdonította, aki a Földet is megmérte („Mekkora a Föld?” című oldal). A programok ma is így szitálnak, a hosszú számsorokat darabonként. A hatalmas prímeket, amelyek a „Titok, amelyben mindenki füle hallatára állapodnak meg” című oldalhoz kellenek, másképp keresik: egyes számokat vizsgálnak meg."
+      },
+      "view_table": "Számtábla, a kihúzott számok színesek, a biztos prímek aranyszínűek",
+      "view_list": "A szorzat plusz 1 száma sávként, egyszer a lista minden prímjéhez és minden megtalálthoz",
+      "view_tiles": "31 mező háromszor, kettesével, hármasával és ötösével lefedve; mindig marad egy",
+      "play": {
+        "title": "A szita",
+        "hint": "Kattintson egy számra, és minden többszöröse kihúzódik. Vagy hagyja a szitát sorban haladni.",
+        "next": "A következő szám",
+        "caption": "Arany: biztosan prím. Színes: kihúzva, a 2-nek, 3-nak, 5-nek és 7-nek saját színe van, a többi szürke; erősebb az, ami utoljára esett ki. A hosszú tábla jobbra folytatódik.",
+        "status": {
+          "start": "Még semmi sincs kihúzva.",
+          "struck": "{{k}} többszörösei kihúzva, ebből új: {{count}}.",
+          "none": "{{k}} többszörösei: már mind ki volt húzva.",
+          "beyond": "{{k}} kétszerese sincs már a táblán.",
+          "next": "Következik: {{next}}.",
+          "done": "Kész. Pontosan a prímek maradtak {{highest}}-ig: {{count}}."
+        },
+        "highest": "Számok eddig",
+        "columns": "Számok soronként",
+        "columns_hint": "Soronként 6 számnál minden prím 5-től fölfelé csak két oszlopban áll.",
+        "pick": "Szám választása",
+        "strike": "Többszörösök kihúzása",
+        "left": "Maradt",
+        "left_note": "2-től, nincs kihúzva",
+        "sure": "Biztosan prím",
+        "sure_note": "maradt és kisebb, mint {{below}}",
+        "sure_all": "mind, ami maradt",
+        "twins": "Ikerprímek",
+        "twins_note": "biztos prímek párjai 2 távolságra",
+        "guess": "Becslés",
+        "guess_note": "prímek {{highest}}-ig, szitálás nélkül"
+      },
+      "list": {
+        "title": "Egy mindig hiányzik",
+        "hint": "Állítson össze egy listát prímszámokból. Az oldal összeszorozza mindet, és hozzáad 1-et.",
+        "choose": "Az Ön listája",
+        "prime": "{{number}} maga is prím, és hiányzik a listáról.",
+        "split": "{{number}} = {{factors}}. Nincs a listán: {{found}}.",
+        "add": "{{p}} felvétele a listára",
+        "full": "{{p}} hozzávételével a szorzat túl nagy lenne ennek az oldalnak. Euklidész gondolata továbbra is érvényes.",
+        "caption": "Felül a számolás. Kék sávok: a lista egy prímjével osztva az eredmény 1 maradékot ad, ez a jobb szélső darab. Arany sávok: ezek a prímek maradék nélkül osztják.",
+        "back": "Kezdő lista"
+      },
+      "sweet": {
+        "list": "Vegyen egy tetszőleges listát prímszámokból, olyan hosszút, amilyet csak akar. Szorozza össze mindet, és adjon hozzá 1-et. A lista bármelyik számával osztva mindig 1 marad.",
+        "tiles_caption": "2 · 3 · 5 + 1 = 31. Kettesével, hármasával és ötösével pontosan 30 mező telik meg; az utolsó mindig szabad marad.",
+        "so": "A lista egyetlen prímje sem osztja tehát az eredményt. Ám 2-től minden szám maga is prím, vagy osztható eggyel. Ez pedig nincs a listán. Ezért egyetlen lista sem teljes: a prímszámok sosem érnek véget.",
+        "not_always": "Magának az eredménynek nem kell prímnek lennie. 2 · 3 · 5 · 7 · 11 · 13 + 1 = 30 031, ami 59 · 509. Ekkor az 59 és az 509 az új.",
+        "euclid": "Így érvelt Euklidész i. e. 300 körül (Elemek, IX. könyv, 20. tétel). Három prímszámon mutatta be, de akármennyire érvényes. A legnagyobb ismert prím 2 a 136 279 841. hatványon, mínusz 1. 41 024 320 jegyű, és 2024 októberében találták meg (2026. decemberi állapot). E fölött is végtelen sok van még."
+      },
+      "model": {
+        "intro": "Az a szám, amely két kisebb tényezőre bontható, mindkettőnek többszöröse, ezért kihúzzuk. A prím nem többszöröse egyetlen más számnak sem 2-től fölfelé, ezért megmarad. Az 1 nem számít prímnek.",
+        "root": "Ha n-et két tényezőre bontjuk, a kisebbik legfeljebb n négyzetgyöke. Aki N gyökéig minden prímmel szitált, az ezért készen van.",
+        "root_numbers": "100-ig elég a 2, a 3, az 5 és a 7. Sorra 49, 16, 6 és 3 számot húznak ki, és 25 marad. A 11 már nem talál semmit: 100-ig minden többszörösét kihúzta egy kisebb szám. 1000-ig tizenegy prím elég, az utolsó a 31.",
+        "six": "Soronként hat számmal csíkok jelennek meg. A 2., 4. és 6. oszlopban a 2 többszörösei állnak, a 3. oszlopban a 3 többszörösei. 5-től a prímeknek csak az első és az ötödik oszlop marad.",
+        "twins": "A két egymástól 2 távolságra álló prímet ikerprímnek nevezik, ilyen a 17 és a 19. Az 5-től és a 7-től kezdve mindig a 6 egy többszörösének két oldalán állnak. 100-ig 8 ilyen pár van, 1000-ig 35. Hogy az ikerprímek is végtelenül folytatódnak-e, senki sem tudja (2026. decemberi állapot).",
+        "product": "Ez a trükkben szereplő szám, a szorzat plusz 1. A lista bármelyik prímjével osztva 1 a maradéka.",
+        "mullin": "Ha csak a 2-vel kezdjük, és mindig a legkisebb megtalált prímet vesszük hozzá, a 2, 3, 7, 43, 13, 53, 5, 6 221 671 sorozat adódik. Vég nélkül folytatódik. Hogy minden prím előfordul-e benne, nyitott kérdés.",
+        "density": "Az x környékén átlagosan nagyjából minden (ln x)-edik szám prím. Ezt 0-tól x-ig összeadva li(x) adódik. Az x / ln x képlet egyszerűbb; 100-nál még pontosabb is, 1000-től kezdve kevésbé pontos.",
+        "thin": "100-ig minden negyedik szám prím, egymilliárdig még mindig nagyjából minden huszadik. Eggyel több számjegynél a környéken az átlagos távolság mintegy 2,3-del nő, mert ln 10 ≈ 2,3. Hogy a darabszám és a képlet hányadosa 1-hez tart, azt 1896-ban Hadamard és de la Vallée Poussin egymástól függetlenül bizonyította."
+      },
+      "table": {
+        "x": "eddig",
+        "count": "prímek",
+        "every": "ennyiből egy",
+        "caption": "Megszámolva és becsülve. Egymillióig maga az oldal számol, az egymilliárdhoz tartozó szám közölt adat (OEIS A006880)."
+      },
+      "computed": {
+        "system": "A tábla egy lista 1-től N-ig. Ha egy k számot veszünk, az oldal k-s lépésekben halad, és minden még álló számnál feljegyzi, hogy k húzta ki. Osztani soha nem kell.",
+        "multiples": "Ezek a számok esnek ki k-val, ha még állnak. A kétszeresénél kezdődnek, maga k megmarad.",
+        "sure": "Egy szám akkor lesz aranyszínű, amikor már biztos. Ha még áll, és kisebb a következő szám négyzeténél, egy kisebb tényező már rég kihúzta volna.",
+        "series": "Így számolja ki az oldal li(x)-et. A tagok hamar parányivá válnak; 199-et vesz belőlük.",
+        "factors": "A szorzatból kapott számot az oldal próbálgatással bontja fel: először a 2-vel, aztán minden páratlan számmal a gyökig. Ezért ér véget a lista, mielőtt a szorzat elérné az egybilliót (10¹²). Több száz jegyű számoknál ez az út túl hosszú volna.",
+        "left_out": "Kimaradt: a darabonkénti szitálás, az egyes nagy számok prímtesztjei, a prímek közti leghosszabb hézagok és Ulam spirálja, amelyben átlók mentén sűrűsödnek."
+      },
+      "symbols": {
+        "n": "a tábla egy száma, amely nem prím",
+        "ab": "két tényezője, a a kisebbik",
+        "N": "a tábla utolsó száma",
+        "p": "egy prím 5-től fölfelé",
+        "m": "a 6 egy többszörösének sorszáma: 1, 2, 3 …",
+        "pi": "a lista prímjei, i 1-től n-ig",
+        "q": "a szorzatuk plusz 1",
+        "mod": "az osztás maradéka",
+        "count": "a prímek száma x-ig",
+        "ln": "természetes logaritmus",
+        "li": "az 1/ln t integrálja 0-tól x-ig",
+        "k": "a szám, amelyet veszünk",
+        "V": "a többszörösei a táblán, maga k nélkül",
+        "gamma": "Euler-állandó, 0,5772",
+        "j": "a tag sorszáma"
+      }
+    },
+    "checks": {
+      "cases": {
+        "primes": {
+          "hundred": {
+            "title": "100-ig: 25 prím",
+            "setting": "Számok 100-ig, a 2-vel, 3-mal, 5-tel és 7-tel szitálva.",
+            "reads": "100 alatt 25 prím van (OEIS A006880). A szita megállhat, amint a következő szám négyzete meghaladja a 100-at: 11 · 11 = 121.",
+            "why": "Azt ellenőrzi, hogy négy kör után pontosan a prímek maradnak-e."
+          },
+          "thousand": {
+            "title": "1000-ig: 168 prím",
+            "setting": "Számok 1000-ig, a tizenegy prímmel 31-ig szitálva.",
+            "reads": "1000 alatt 168 prím van (OEIS A006880).",
+            "why": "Az oldal legnagyobb tábláját ellenőrzi, négy helyett tizenegy körrel."
+          },
+          "twins": {
+            "title": "1000-ig: 35 ikerpár",
+            "setting": "Számok 1000-ig, soronként hat, készre szitálva.",
+            "reads": "1000 alatt 35 pár egymástól 2 távolságra álló prím van (OEIS A007508).",
+            "why": "Azt ellenőrzi, hogy a jó számok maradnak-e, nem csak jó darabszámban."
+          },
+          "integral": {
+            "title": "Becsülve, nem megszámolva",
+            "setting": "Számok 1000-ig, még szitálatlanul.",
+            "reads": "1000-nél li(x) 10-zel van a megszámolt 168 prím fölött, egészre kerekítve (Wikipédia).",
+            "why": "A „Becslés” mezőt ellenőrzi. A táblázat kerekítése megengedett, vagyis fél."
+          },
+          "euclid": {
+            "title": "Az 59 hiányzott a listáról",
+            "setting": "Lista: 2, 3, 5, 7, 11, 13.",
+            "reads": "2 · 3 · 5 · 7 · 11 · 13 + 1 = 30 031 = 59 · 509 (Wikipédia). A kettő közül a kisebb az 59.",
+            "why": "Azt az esetet ellenőrzi, amikor maga az eredmény nem prím."
+          },
+          "mullin": {
+            "title": "A 2-től 6 221 671-ig",
+            "setting": "Lista: 2, 3, 7, 43, 13, 53, 5.",
+            "reads": "Ha a 2-ből indulva mindig a legkisebb megtalált prímet vesszük hozzá, a nyolcadik 6 221 671 (OEIS A000945).",
+            "why": "A teljes láncot ellenőrzi: egy hiba útközben más számokhoz vezet."
+          }
+        }
+      },
+      "symbols": {
+        "primes_count": "a prímek száma x-ig",
+        "primes_twins": "a 2 távolságra álló prímpárok száma x-ig",
+        "primes_li": "az 1/ln t integrálja 0-tól x-ig",
+        "primes_q": "a lista szorzata plusz 1"
+      }
+    }
+  }
+}

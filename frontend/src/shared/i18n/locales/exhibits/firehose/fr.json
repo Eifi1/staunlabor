@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "firehose": {
+      "at": {
+        "scene": "Un gros tuyau d’incendie forme une courbe au sol, la lance à son bout. Tant qu’elle est fermée, on la tient sans peine. Quand elle s’ouvre, l’eau jaillit vers l’avant et la lance pousse vers l’arrière. Un règlement allemand exige au moins trois personnes pour une lance aussi grosse, si elle n’a pas d’appui.",
+        "page": "Ici, vous réglez la pression, l’ouverture et le tuyau, vous ouvrez et fermez la lance et vous envoyez jusqu’à trois personnes la tenir. Plus le recul est fort, plus elles doivent se pencher en avant."
+      },
+      "view_scene": "Un tuyau en courbe au sol, au bout la lance avec le jet d’eau ; les personnes qui la tiennent se penchent contre le recul",
+      "view_chart": "Recul selon la largeur de l’ouverture : à pression égale il monte, à débit égal il baisse",
+      "view_trick": "Trois barres : le recul de la même quantité d’eau par des ouvertures de 16, 22 et 30 mm",
+      "play": {
+        "title": "Tenez la lance",
+        "hint": "« Lance C » et « Lance B » règlent deux lances allemandes sans embout : 12 mm sur le tuyau de 52 et 22 mm sur celui de 75.",
+        "nozzle_c": "Lance C",
+        "nozzle_b": "Lance B",
+        "valve": "Lance",
+        "open": "Ouverte",
+        "shut": "Fermée",
+        "people": "Personnes à la lance",
+        "caption": "Chaque personne pèse 80 kg et tient la lance à 1 m du sol ; les deux valeurs sont supposées. Leur inclinaison est dessinée jusqu’à 60 cm. L’eau avance quarante fois plus lentement qu’en réalité, et le jet est dessiné trop épais. Le recul est calculé sans le frottement du tuyau au sol ; les mesures ont donné moins.",
+        "pressure": "Pression à la lance",
+        "pressure_hint": "Surpression là où le tuyau rejoint la lance. Le repère : 5 bar.",
+        "jet": "Largeur de l’ouverture",
+        "jet_hint": "Les repères : lances allemandes, C de 9 et 12 mm, B de 16 et 22 mm, avec et sans embout.",
+        "hose": "Largeur du tuyau",
+        "hose_hint": "Mesurée à l’intérieur. Les repères : tuyaux C de 42 et 52 mm, tuyau B de 75 mm.",
+        "status": {
+          "shut": "Fermée : l’eau ne coule pas et rien ne pousse contre les mains. Seule la paroi du tuyau tire, avec {{t}} N.",
+          "push": "{{water}} kg d’eau par seconde repoussent la lance avec {{n}} N, le poids de {{kg}} kg.",
+          "within": "Cela fait {{each}} N par personne, pas plus que la valeur indicative de 334 N.",
+          "over": "Cela fait {{each}} N par personne, plus que la valeur indicative de 334 N."
+        },
+        "push": "Recul",
+        "each": "Par personne",
+        "lean": "Poids en avant du pied arrière",
+        "lean_far": "plus que dessiné",
+        "needed": "Personnes selon la valeur indicative",
+        "flow": "Débit",
+        "speed": "Vitesse du jet",
+        "plug": "Pression fois ouverture",
+        "tension": "Traction dans la paroi du tuyau",
+        "on_nozzle": "Sur la lance : {{n}} N",
+        "on_water": "Sur l’eau : {{n}} N",
+        "no_push": "Fermée : pas de recul",
+        "per_second": "{{kg}} kg par seconde",
+        "at_speed": "à {{v}} m/s",
+        "pressure_label": "{{bar}} bar à la lance",
+        "each_label": "{{n}} N par personne"
+      },
+      "chart": {
+        "pressure": "Pression égale : {{bar}} bar",
+        "water": "Débit égal : {{q}} L/min",
+        "limit": "Valeur indicative : {{n}} × 334 N",
+        "axis_push": "Recul, N",
+        "axis_jet": "Largeur de l’ouverture, mm",
+        "caption": "Pour la lance ouverte. Le point est votre ouverture. À pression égale, une ouverture plus large pousse plus fort ; à débit égal, moins fort. Une courbe manque là où elle sortirait par le haut."
+      },
+      "trick": {
+        "row": "{{mm}} mm : {{v}} m/s, demande {{bar}} bar",
+        "caption": "Trois fois les mêmes 724 L/min sur le tuyau de 75 mm, par trois ouvertures de largeurs différentes."
+      },
+      "sweet": {
+        "trick": "L’astuce : le tuyau ne prend appui ni sur l’air ni sur le mur que frappe le jet. Il prend appui sur sa propre eau. Ce qui compte, ce sont les kilogrammes par seconde fois leur vitesse : 12,1 kg/s fois 31,7 m/s donnent 383 N.",
+        "numbers": "Voilà pourquoi l’ouverture compte. Par 16 mm, la même eau doit sortir à 60 m/s et repousse avec 724 N. Par 30 mm, 17 m/s suffisent et il ne reste que 206 N.",
+        "three": "Et pourquoi trois personnes ? D’après la valeur indicative de 334 N par personne, deux suffiraient pour 383 N. Le règlement allemand FwDV 1 en exige pourtant au moins trois pour une lance B, ou deux avec un coude d’appui. Cette pièce courbe entre tuyau et lance conduit la force dans le sol par le tuyau."
+      },
+      "model": {
+        "intro": "Dans le tuyau, l’eau avance lentement ; dans le jet, elle va vite. Pour l’accélérer, la lance doit la pousser vers l’avant. L’eau pousse la lance vers l’arrière tout aussi fort.",
+        "push": "Le recul est la quantité de mouvement que le jet emporte chaque seconde, c’est-à-dire masse fois vitesse. Cela vaut pour un tuyau en courbe qui glisse au sol sans frottement.",
+        "push_numbers": "Pour la lance B à 5 bar, ce sont 724 litres par minute, soit 12,1 kg par seconde, à 31,7 m/s ou 114 km/h. Cela donne 383 N.",
+        "speed_intro": "La vitesse vient de la pression.",
+        "speed": "Ce que l’eau perd en pression du tuyau au jet, elle le gagne en énergie de mouvement (Bernoulli). La seconde équation dit que, dans le large tuyau, la même eau coule plus lentement.",
+        "twice": "Les deux ensemble donnent le recul à partir de la pression. Si le tuyau est bien plus large que l’ouverture, le dénominateur vaut presque 1 : le recul est alors le double de pression fois ouverture.",
+        "twice_numbers": "Pression fois ouverture font ici 190 N, le recul 383 N. Une moitié vient de ce qu’à l’ouverture il manque la paroi sur laquelle l’eau pourrait appuyer. L’autre, de ce que l’eau accélère déjà avant l’ouverture et y appuie moins sur la paroi. Une pression double donne un recul double.",
+        "hose_intro": "Le tuyau lui-même doit aussi supporter quelque chose : l’eau cherche à le tendre.",
+        "tension": "C’est la traction dans la paroi du tuyau, quelle que soit sa courbure.",
+        "shut": "Lance fermée, il reste dans la paroi une traction de 2209 N. Elle équilibre exactement la pression de l’eau, et les mains n’en sentent rien. Ouverte, elle est de 2242 N, et c’est alors seulement que le recul apparaît.",
+        "real": "En réalité, les mains sentent souvent moins : un tuyau plein est raide et frotte au sol, si bien que le sol en porte une partie. Pour six lances mesurées, les formules donnaient nettement plus que la mesure. Selon l’étude dont viennent les formules, il n’existe pas encore de mesures vraiment bonnes.",
+        "to_rocket": "Le même recul propulse une bouteille dans les airs :",
+        "to_hose": "Et voici ce que fait un tuyau que personne ne tient :"
+      },
+      "computed": {
+        "order": "La page calcule dans l’ordre : à partir de la pression et des largeurs, la vitesse du jet, puis le débit et le recul. Ce sont toutes des formules closes, rien n’est calculé pas à pas. Le recul se partage également, et chacun se penche jusqu’à ce que son poids y résiste.",
+        "lean": "Calculé autour du pied arrière : le recul veut faire basculer la personne vers l’arrière, son poids vers l’avant. À la distance x, les deux s’équilibrent.",
+        "assumed": "On suppose 80 kg par personne et 1 m de hauteur. Seul à la lance B, il faut alors porter son poids 49 cm en avant du pied arrière, à deux 24 cm, à trois 16 cm. Les 334 N qu’une personne peut tenir seule, l’étude les cite d’un manuel et note qu’on ignore comment ce chiffre a été établi.",
+        "left_out": "Absents du modèle : la raideur du tuyau et son frottement au sol, les pertes dans la lance et le tuyau, l’à-coup à l’ouverture et une lance pointée vers le haut ou le bas. La page ne calcule pas la portée du jet."
+      },
+      "symbols": {
+        "R": "recul",
+        "rho": "masse volumique de l’eau, 1000 kg/m³",
+        "Q": "débit d’eau par seconde",
+        "A2": "aire de l’ouverture",
+        "A1": "aire intérieure du tuyau",
+        "p": "surpression là où le tuyau rejoint la lance",
+        "T": "traction dans la paroi du tuyau",
+        "x": "distance du poids de la personne en avant du pied arrière",
+        "n": "nombre de personnes",
+        "h": "hauteur de la lance au-dessus du sol, 1 m",
+        "m": "masse d’une personne, 80 kg",
+        "g": "accélération de la pesanteur, 9,81 m/s²",
+        "v": "vitesse du jet",
+        "v1": "vitesse de l’eau dans le tuyau"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "firehose_R": "recul",
+        "firehose_rho": "masse volumique de l’eau, 1000 kg/m³",
+        "firehose_Q": "débit d’eau par seconde",
+        "firehose_A2": "aire de l’ouverture",
+        "firehose_A1": "aire intérieure du tuyau",
+        "firehose_p": "surpression là où le tuyau rejoint la lance",
+        "firehose_T": "traction dans la paroi du tuyau",
+        "firehose_x": "distance du poids de la personne en avant du pied arrière",
+        "firehose_n": "nombre de personnes",
+        "firehose_h": "hauteur de la lance au-dessus du sol, 1 m",
+        "firehose_m": "masse d’une personne, 80 kg",
+        "firehose_g": "accélération de la pesanteur, 9,81 m/s²",
+        "firehose_Rwide": "recul par l’ouverture plus large",
+        "firehose_d": "largeur de l’ouverture, 22 mm",
+        "firehose_dwide": "largeur de l’ouverture plus large, 30 mm"
+      },
+      "cases": {
+        "firehose": {
+          "push": {
+            "title": "Recul à 3,45 bar : 285 N",
+            "setting": "Une ouverture de 22 mm sur un tuyau de 44 mm, 3,45 bar.",
+            "reads": "Le recul.",
+            "why": "Vérifie le recul avec le tableau de l’étude. À la main, on trouve 280 N : l’étude donne les largeurs arrondies au millimètre, d’où l’écart. Les 285 N sont eux aussi calculés, non mesurés."
+          },
+          "tension": {
+            "title": "Traction dans le tuyau : 618 N",
+            "setting": "Une ouverture de 24 mm sur un tuyau de 44 mm, 3,45 bar.",
+            "reads": "La traction dans la paroi du tuyau, juste avant la lance.",
+            "why": "Vérifie la traction avec le tableau de l’étude. Celle-ci prend les 681 L/min mesurés ; la lance de la page n’a pas de pertes et laisse passer 747 L/min. D’où 626 N ici."
+          },
+          "alone": {
+            "title": "Ce qu’une personne peut tenir : 334 N",
+            "setting": "750 L/min par une ouverture de 24,4 mm. Sur le tuyau de 75 mm, il faut 3,53 bar.",
+            "reads": "Le recul.",
+            "why": "Vérifie le recul à partir du débit. Selon l’étude, une personne seule ne tient 750 L/min que si l’ouverture dépasse 24,4 mm."
+          },
+          "flow": {
+            "title": "Lance B avec embout : 400 L/min",
+            "setting": "Une ouverture de 16 mm sur le tuyau de 75 mm, 5 bar.",
+            "reads": "Le débit.",
+            "why": "Vérifie la vitesse du jet par le débit. À la main, 382 L/min ; 400 est une valeur indicative arrondie, la norme donne 335 à 395."
+          },
+          "wider": {
+            "title": "La même eau par 30 mm : 206 N",
+            "setting": "La lance B, 22 mm sur le tuyau de 75 mm, 5 bar.",
+            "reads": "La barre de 30 mm dans le dessin de l’astuce.",
+            "why": "Vérifie l’astuce : même débit, ouverture plus large, moins de recul.",
+            "step": "À débit égal, on divise seulement par une autre aire, qui croît avec le carré de la largeur : 383 · (22/30)² = 206 N."
+          },
+          "lean": {
+            "title": "À trois : se pencher de 16 cm",
+            "setting": "La lance B à 5 bar, tenue par trois personnes.",
+            "reads": "De combien le poids doit être en avant du pied arrière.",
+            "why": "Vérifie l’équilibre d’une personne à la lance. Les 80 kg et le mètre qui y figurent sont supposés.",
+            "step": "Un tiers de 383 N fait 128 N, à 1 m du sol. Le poids de 80 kg, 785 N, s’y oppose : 128 · 1/785 = 0,16 m."
+          }
+        }
+      }
+    }
+  }
+}

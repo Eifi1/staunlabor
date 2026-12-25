@@ -1,0 +1,128 @@
+{
+  "experiments": {
+    "kaleidoscope": {
+      "at": {
+        "mirrors": "Dos espejos verticales están unidos por un borde, como las tapas de un libro, y se apoyan sobre un transportador en el suelo. Entre ellos hay un bloque de color, y usted mira desde delante.",
+        "close": "Cierre los espejos y el bloque se multiplica: cuanto más cerrados, más veces. Las imágenes están sobre un círculo alrededor de la bisagra y, con el bloque en la línea central, forman una figura regular: un cuadrado a 90°, un hexágono a 60°.",
+        "between": "Deténgase en un ángulo que no cabe un número entero de veces en el círculo, 100° por ejemplo, y basta mover el bloque para cambiar el recuento: tres imágenes cerca de un espejo, cuatro en el centro."
+      },
+      "view": "Los dos espejos desde arriba, el bloque entre ellos, sus imágenes alrededor de la bisagra y las líneas de visión del ojo hacia ellas",
+      "play": {
+        "title": "Cierre los espejos",
+        "hint": "Arrastre el extremo de un espejo para abrirlos o cerrarlos, arrastre el bloque y mueva el ojo a lo largo del frente. Cada imagen lleva el número de sus reflexiones; las líneas discontinuas son hacia donde mira el ojo.",
+        "angle": "Ángulo entre los espejos",
+        "angle_hint": "Como se lee en el transportador junto a la bisagra, en grados enteros. 180°, 120°, 90°, 72°, 60°, 45°, 40°, 36°, 30°, 24° y 20° caben un número entero de veces en el círculo.",
+        "block": "Bloque, desde el espejo izquierdo",
+        "block_hint": "El ángulo del bloque alrededor de la bisagra, contado desde el espejo izquierdo. Su distancia a la bisagra no cambia el recuento; arrástrelo en el dibujo para acercarlo o alejarlo.",
+        "eye": "Ojo, desde el espejo izquierdo",
+        "eye_hint": "Dónde está usted junto a los bordes delanteros de los espejos, como ángulo alrededor de la bisagra desde el espejo izquierdo.",
+        "paths": "Caminos de la luz",
+        "paths_hint": "Dibuja, para cada imagen que ve el ojo, el camino de la luz del bloque al ojo, reflejada de espejo en espejo.",
+        "caption": "Desde arriba: los espejos se unen en la bisagra, el bloque entre ellos, el ojo en sus bordes delanteros. Detrás de los espejos, las imágenes, cada una con el número de reflexiones de su luz; pálidas, las que el ojo no ve desde su sitio.",
+        "even_one": "{{count}} imagen: 360°/α = {{parts}} es par, así que una menos, esté donde esté el bloque.",
+        "even_other": "{{count}} imágenes: 360°/α = {{parts}} es par, así que una menos, esté donde esté el bloque.",
+        "odd": "{{images}} imágenes: 360°/α = {{parts}} es impar, así que otras tantas; con el bloque en la línea central, una menos.",
+        "odd_middle": "{{images}} imágenes: 360°/α = {{parts}} es impar, y con el bloque en la línea central una menos, porque la última copia cae sobre otra imagen.",
+        "between": "Aquí {{images}} imágenes: 360°/α = {{parts}} no es entero, y el recuento depende de dónde esté el bloque: {{fewest}} o {{most}}.",
+        "seen_all": "Desde su sitio, el ojo las ve todas.",
+        "seen_some": "Desde su sitio, el ojo ve {{seen}} de ellas; muévalo a lo largo del frente para encontrar las demás."
+      },
+      "figures": {
+        "images": "Imágenes",
+        "seen": "Vistas desde el ojo",
+        "parts": "360°/α",
+        "most": "Máximo de reflexiones"
+      },
+      "model": {
+        "intro": "Vista desde arriba, cada espejo es una recta que pasa por la bisagra. Su imagen de un punto está justo al otro lado de esa recta, tan lejos detrás de ella como el punto está delante: a la misma distancia de la bisagra, en el ángulo reflejado.",
+        "reflect": "Un espejo que pasa por la bisagra con el ángulo β lleva un punto del ángulo φ a 2β − φ, a la misma distancia r de la bisagra. El espejo izquierdo está en β = 0, el derecho en β = α.",
+        "turn": "Primero el espejo izquierdo, luego el derecho: −φ, luego 2α − (−φ). Dos reflexiones son un giro alrededor de la bisagra del doble del ángulo entre los espejos.",
+        "images": "Por eso cada imagen está sobre el círculo que pasa por el bloque, a un número entero de esos giros del propio bloque (+θ, tras un número par de reflexiones: el bloque girado) o de su primera imagen especular (−θ, tras un número impar: el bloque volteado, con la izquierda y la derecha intercambiadas).",
+        "unfold": "¿Cuáles de ellas existen? Despliegue lo que muestra cada espejo: una copia de la cuña entre los espejos, volteada, justo al lado; en esa copia la siguiente, y así alrededor de la bisagra. La copia del bloque en la k-ésima cuña detrás de un espejo es la imagen cuya luz le llega tras k reflexiones, la última en ese espejo. Existe mientras su cuña esté a menos de media vuelta detrás del espejo; más allá quedaría detrás de la propia recta del espejo, donde el espejo no la ve.",
+        "there": "Las copias que son imágenes, en el dibujo desplegado: a menos de media vuelta detrás del espejo izquierdo (por debajo de 0°) o del derecho (por encima de α).",
+        "count": "Si 360°/α es un número entero par, las copias se cierran tras una vuelta, y la última, justo detrás de la bisagra, se alcanza por ambos lados: una sola imagen, vista en los dos espejos a la vez. Por eso hay una imagen menos que partes del círculo, esté donde esté el bloque: tres a 90°, cinco a 60°, siete a 45°, once a 30°.",
+        "odd": "Si 360°/α es impar, como a 72°, un quinto del círculo, hay tantas imágenes como partes, cinco; con el bloque en la línea central una menos, cuatro, porque la última copia queda entonces justo a media vuelta, sobre otra imagen. Si 360°/α no es entero, el recuento es uno de dos vecinos: a 100°, tres con el bloque a 20° o menos de un espejo, cuatro entre ambos.",
+        "eye": "Desde su sitio quizá no las vea todas. Usted ve una imagen a lo largo de la recta hacia ella, y la luz llega por esa recta plegada entre los espejos, igual de larga, pero solo mientras la recta recorra menos de media vuelta alrededor de la bisagra. A 72°, con el bloque a 20° del espejo izquierdo, un ojo en la línea central ve cuatro de las cinco; la quinta, solo a 16° o menos del espejo izquierdo."
+      },
+      "symbols": {
+        "phi": "Ángulo de un punto alrededor de la bisagra, desde el espejo izquierdo",
+        "phi_out": "Ángulo de su imagen especular",
+        "beta": "Ángulo del espejo alrededor de la bisagra",
+        "r": "Distancia a la bisagra, del punto y de su imagen",
+        "phi_twice": "Ángulo de la imagen tras el espejo izquierdo y luego el derecho",
+        "alpha": "Ángulo entre los espejos",
+        "phi_k": "Ángulo de una imagen alrededor de la bisagra",
+        "k": "Número entero de giros de 2α",
+        "theta": "Ángulo del bloque desde el espejo izquierdo",
+        "phi_unfolded": "Ángulo de la copia del bloque en el dibujo desplegado",
+        "N": "Número de imágenes, sin contar el propio bloque"
+      },
+      "sweet": {
+        "unfold": "El truco: despliegue los espejos. Cada uno muestra una copia de la cuña entre ellos, y las copias se reparten alrededor de la bisagra como porciones de una tarta, cada una con su copia del bloque. Las imágenes son las copias a menos de media vuelta de alguno de los espejos.",
+        "closed": "Si el ángulo cabe un número par de veces en el círculo, las porciones se cierran exactamente, y la última, justo detrás de la bisagra, se alcanza por ambos lados. Es una sola imagen, vista a la vez en la junta entre los dos espejos: por eso 360°/α − 1 imágenes, no 360°/α.",
+        "between": "En los demás casos las porciones no se cierran, y el recuento es uno de dos vecinos, según dónde esté el bloque: a 100°, tres o cuatro; a 50°, siete u ocho.",
+        "chart_hint": "El mínimo y el máximo de imágenes que puede tener el bloque entre los espejos, frente al ángulo entre ellos, y 360°/α − 1, que ambos alcanzan donde 360°/α es entero y par.",
+        "chart": {
+          "most": "Máximo",
+          "fewest": "Mínimo",
+          "rule": "360°/α − 1",
+          "images": "Imágenes",
+          "angle": "Ángulo entre los espejos"
+        }
+      },
+      "computed": {
+        "system": "Sin bucle temporal: la página enumera las copias del bloque, 2kα ± θ, una tras otra detrás de cada espejo, hasta que una queda a media vuelta o más. Las copias en un mismo lugar alrededor de la bisagra son una sola imagen. El recuento, los lugares y las reflexiones son exactos, en cada ángulo y cada posición del bloque.",
+        "sight": "Para cada imagen, la recta del ojo hasta ella cruza las copias de los espejos; cada cruce es una reflexión en el espejo del que es copia. Plegada en esos puntos, la recta es el camino de la luz: los tests ajustan cada pliegue a la ley de la reflexión y la longitud del camino a la de la recta. El ojo está en los bordes delanteros de los espejos, así que cada reflexión cae sobre un espejo. El cálculo se hace en su navegador, con las mismas fórmulas que el motor del sitio.",
+        "left_out": "Omitido: la tercera dimensión; el bloque y el ojo se ven desde arriba, a una misma altura. El bloque es un punto: uno real tiene tamaño, y cerca de un espejo o detrás de la bisagra sus imágenes se tocan y se solapan. Los espejos son perfectos y delgados: no pierden luz, mientras que un espejo real absorbe algunos por ciento en cada reflexión y las imágenes más alejadas se oscurecen; y la bisagra no tiene anchura."
+      }
+    },
+    "checks": {
+      "cases": {
+        "kaleidoscope": {
+          "right": {
+            "title": "En ángulo recto: tres imágenes",
+            "setting": "Espejos a 90°, el bloque a 30° del espejo izquierdo.",
+            "reads": "Dos espejos en ángulo recto forman tres imágenes: dos de una reflexión cada una, la tercera de ambos espejos. N = 360°/90° − 1 = 3.",
+            "why": "Comprueba el primer recuento más allá del de un solo espejo, con la imagen detrás de la esquina, alcanzada a través de ambos espejos y contada una vez."
+          },
+          "sixty": {
+            "title": "A 60°: cinco imágenes",
+            "setting": "Espejos a 60°, el bloque a 20° del espejo izquierdo.",
+            "reads": "N = 360°/θ − 1, θ el ángulo entre los espejos: 360°/60° − 1 = 5.",
+            "why": "Comprueba el recuento por el que pregunta la página: seis partes del círculo, cinco imágenes, el propio bloque la sexta."
+          },
+          "eighth": {
+            "title": "A 45°: siete imágenes",
+            "setting": "Espejos a 45°, el bloque a 15° del espejo izquierdo.",
+            "reads": "Si 360°/θ es un número entero par, n = 360°/θ − 1: 360°/45° − 1 = 7.",
+            "why": "Comprueba el recuento a cuatro reflexiones de profundidad."
+          },
+          "twelfth": {
+            "title": "A 30°: once imágenes",
+            "setting": "Espejos a 30°, el bloque a 10° del espejo izquierdo.",
+            "reads": "Si 360°/θ es un número entero par, n = 360°/θ − 1: 360°/30° − 1 = 11.",
+            "why": "Comprueba el más estrecho de los cuatro ángulos, a seis reflexiones de profundidad, donde una copia de más o de menos se notaría enseguida."
+          },
+          "odd": {
+            "title": "A 72°: una parte impar del círculo",
+            "setting": "Espejos a 72°, el bloque a 24° del espejo izquierdo, fuera de la línea central.",
+            "reads": "Si 360°/θ es un número entero impar y el objeto está fuera de la bisectriz del ángulo, n = 360°/θ: 360°/72° = 5.",
+            "why": "Comprueba el caso impar de la regla: tantas imágenes como partes del círculo, no una menos, mientras el bloque está fuera de la línea central."
+          },
+          "turned": {
+            "title": "Dos reflexiones: un giro de 2α",
+            "setting": "Espejos a 60°, el bloque a 20° del espejo izquierdo; la imagen cuya luz toca primero el espejo izquierdo y luego el derecho.",
+            "reads": "Reflejar en un eje y luego en otro es una rotación del doble del ángulo entre ellos: de θ = 20° a θ + 2α = 140° alrededor de la bisagra.",
+            "why": "Comprueba dónde está una imagen, no solo cuántas hay: sobre el círculo que pasa por el bloque, girada 120° respecto a él."
+          }
+        }
+      },
+      "symbols": {
+        "kaleidoscope_N": "número de imágenes, sin contar el propio objeto",
+        "kaleidoscope_alpha": "ángulo entre los espejos",
+        "kaleidoscope_phi": "ángulo de la imagen alrededor de la bisagra, desde el espejo izquierdo",
+        "kaleidoscope_theta": "ángulo del bloque desde el espejo izquierdo"
+      }
+    }
+  }
+}

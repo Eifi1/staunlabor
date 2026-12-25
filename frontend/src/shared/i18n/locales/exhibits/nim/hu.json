@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "nim": {
+      "at": {
+        "table": "Az asztalon három kupac gyufaszál fekszik. Ketten játszanak, felváltva. Aki soron van, egyetlen kupacból annyi szálat vesz el, amennyit akar, de legalább egyet. Az nyer, aki az utolsót veszi el.",
+        "play": "Itt Ön az oldal ellen játszik, amely nem hibázik. Mégis meg lehet verni: 3, 4 és 5 szálnál nyerhet, aki kezd, ha minden alkalommal jól vesz. Mutassa meg a csoportokat, és látni fogja, hogyan megy."
+      },
+      "view_heaps": "A kupacok gyufaszálak soraiként",
+      "view_map": "Az A és a B kupac minden nagysága: kitöltve, ahol a négy kupac együtt biztos, és gyűrű ott, ahol a játék áll",
+      "scene": {
+        "heap": "{{heap}} kupac, gyufaszálak: {{n}}",
+        "marked": "Elvételre jelölve: {{n}}",
+        "heap_axis": "gyufaszálak a kupacban: {{heap}}"
+      },
+      "map": {
+        "caption": "Mely A és B kupacok biztosak, ha C-ben {{c}}, D-ben {{d}} szál van. Minden A-hoz pontosan egy B illik. Gyűrű: az Ön játéka."
+      },
+      "trick": {
+        "before": "A lépés előtt: 3, 4 és 5. A négyeseknek és az egyeseknek van párjuk, a kettes egyedül áll.",
+        "after": "A lépés után: 1, 4 és 5. Minden csoportnak van párja.",
+        "view_before": "3, 4 és 5 szálas kupacok csoportokban, az első kupac két szála megjelölve",
+        "view_after": "1, 4 és 5 szálas kupacok csoportokban"
+      },
+      "play": {
+        "title": "Játsszon az oldal ellen",
+        "hint": "Koppintson egy gyufaszálra: a tőle jobbra lévőkkel együtt lesz megjelölve. Utána vegye el őket. Billentyűzeten: nyilak és Enter.",
+        "take": "Elveszem",
+        "hint_button": "Jó lépés",
+        "groups": "Csoportok mutatása",
+        "groups_hint": "Minden kupacot nyolcasokra, négyesekre, kettesekre és egyesekre rak szét.",
+        "caption": "Jobbról veszünk: egy koppintás megjelöl egy szálat és minden tőle jobbra lévőt.",
+        "caption_groups": "Lent: hány kupacban van meg a csoport. Színes háttérrel: páratlan szám, tehát egy pár nélküli csoport.",
+        "sum": "Nim-összeg",
+        "sum_note": "a pár nélküli csoportok összeadva",
+        "good": "Jó lépések",
+        "this_start": "Ez a kezdés",
+        "guess": "Aki kezd és csak találgat, ennyi játékból nyer egyet",
+        "guess_note": "átlagosan, ez ellen az oldal ellen; minden megengedett lépés egyformán valószínű",
+        "guess_never": "soha: innen mindig az oldal nyer",
+        "guess_rare": "kevesebb mint egyet ennyiből: {{n}}",
+        "last": "Az utolsó gyufaszál",
+        "lasts": {
+          "wins": "nyer",
+          "loses": "veszít"
+        },
+        "first": "Kezd",
+        "firsts": {
+          "you": "Én",
+          "page": "Az oldal"
+        },
+        "size": "{{heap}} kupac",
+        "fourth_hint": "0 esetén három kupaccal folyik a játék.",
+        "status": {
+          "your_turn": "Ön jön.",
+          "page_takes": "Az oldal lépése: {{n}} szál, {{heap}} kupac.",
+          "page_took": "Az oldal lépése ez volt: {{n}} szál, {{heap}} kupac. Ön jön.",
+          "good": "Egy jó lépés: {{n}} szál, {{heap}} kupac.",
+          "none": "Itt nincs jó lépés. Most csak az ellenfél hibája segítene, és az oldal nem hibázik.",
+          "end": {
+            "wins_you": "Ön vette el az utolsó gyufaszálat, és nyert.",
+            "wins_page": "Az oldal vette el az utolsó gyufaszálat, és nyert.",
+            "loses_you": "Önnek kellett elvennie az utolsó gyufaszálat, és veszített.",
+            "loses_page": "Az oldalnak kellett elvennie az utolsó gyufaszálat. Ön nyert."
+          }
+        }
+      },
+      "model": {
+        "intro": "Két kupacnál azonnal látszik a fogás: ha egyformák, a másik minden lépését utánozzuk a másik kupacban. Így az utolsó gyufaszál is a miénk. Több kupacnál ugyanígy megy, csak nem egész kupacok állnak egymással szemben, hanem csoportok.",
+        "groups": "Minden legfeljebb 15 szálas kupac pontosan egyféleképpen bontható szét legfeljebb egy nyolcasra, egy négyesre, egy kettesre és egy egyesre. Ez a száma a kettes számrendszerben.",
+        "sum": "Két egyforma csoport kiejti egymást. Azok a csoportok maradnak, amelyek páratlan számú kupacban vannak meg. Összeadva ők adják a nim-összeget. 3, 4 és 5 esetén ez 2.",
+        "leaving": "Ha a nim-összeg 0, az állást biztosnak nevezzük, mégpedig annak, aki hagyja. A másiknak most egyetlen kupacot kell megváltoztatnia. Ekkor legalább egy csoport csak ebben a kupacban tűnik el vagy jelenik meg, és hiányzik a párja. Biztos állásból tehát egyetlen lépés sem vezet biztos állásba.",
+        "move": "Minden más állásból viszont van jó lépés. Megkeressük a legnagyobb pár nélküli csoportot, és választunk egy kupacot, amelyben megvan. Ott eltűnik, a kisebb csoportokat pedig úgy rendezzük, hogy minden párba álljon. A kupac biztosan kisebb lesz, mert a kisebb csoportok együtt mindig kevesebbek a nagynál.",
+        "so": "Így megy ez a végéig: az egyik mindig biztos állást hagy, a másik soha. Az üres asztal is biztos állás, és biztosan eljön, mert minden lépés szálakat vesz el. Három kupacnál vagy nincs jó lépés, vagy egy van, vagy három.",
+        "misere": "Gyakran fordítva játsszák: aki az utolsó gyufaszálat elveszi, veszít. Ekkor majdnem ugyanaz a szabály érvényes. Csak ha a jó lépés után már csupa egyszálas kupac maradna, akkor kell belőlük páros helyett páratlan számút hagyni.",
+        "history": "A Nim nevet és a bizonyítást Charles Bouton, a Harvard Egyetem munkatársa tette közzé 1901-ben. Hogy honnan ered a játék, bizonytalan. 1940-ben a New York-i világkiállításon állt egy gép, amely játszotta, a Nimatron. Aki legyőzte, érmét kapott „Nim Champ” felirattal.",
+        "beyond": "A Nim több egyetlen játéknál. Roland Sprague és Patrick Grundy 1936-ban és 1939-ben, egymástól függetlenül találta meg: minden kétszemélyes játék, amelyben mindkettőnek ugyanazok a lépései vannak, semmi sincs elrejtve, mindig van vége, és az veszít, aki már nem tud lépni, úgy viselkedik, mint egyetlen Nim-kupac.",
+        "others": "Rokonok, mert ott is a páros és a páratlan dönt, vagy egy egyszerű szabály:"
+      },
+      "computed": {
+        "system": "Itt nem fut differenciálegyenlet. Az oldal csoportokra bontja a kupacokat, kipróbál minden megengedett lépést, és megtartja azokat, amelyek biztos állást hagynak.",
+        "count": "Ennyi biztos kezdés van három kupaccal, ha mindegyikben legalább egy és kevesebb mint 2ⁿ szál van, és a sorrend nem számít. Legfeljebb 15 szálas kupacoknál 680-ból 35.",
+        "share": "Ez a biztos kezdések aránya: 15 szálig 5,1 %. Aki ismeri a szabályt és kezd, tehát 680 esetből 645-ben kikényszerítheti a győzelmet, ha a három kupacot a véletlen tölti meg, és mindegyik ilyen kezdés egyformán valószínű.",
+        "guess": "Aki csak találgat, minden megengedett lépést egyforma gyakran tesz meg. Az esélye az egyes lépések és az oldal válasza utáni esélyek átlaga. 3, 4 és 5 esetén átlagosan 11 340 játékból egyet nyer.",
+        "reply": "Ha több jó lépés van, az oldal azt választja, amelyik a legkevesebb szálat veszi el. Ha egy sincs, egy szálat vesz el a legnagyobb kupacból, hogy a játék sokáig tartson, és Ön még hibázhasson.",
+        "left_out": "Kimaradt: több és nagyobb kupac, amelyekre ugyanaz a szabály érvényes, a lépésenkénti felső határral játszott játékok, és hogy az emberek valójában hogyan találgatnak. Senki sem sorsolja a lépéseit. A szabályt és a bizonyítását Bouton munkájában olvastuk, a történetet a Wikipédián."
+      },
+      "symbols": {
+        "h": "gyufaszálak egy kupacban",
+        "digits": "1, ha a kupacban van nyolcas, négyes, kettes, illetve egyes, különben 0",
+        "X": "nim-összeg",
+        "heaps": "gyufaszálak a négy kupacban",
+        "xor": "összeadás átvitel nélkül: az egyforma csoportok kiejtik egymást",
+        "after": "gyufaszálak ugyanabban a kupacban a jó lépés után",
+        "S": "a biztos kezdések száma",
+        "n": "a csoportok száma: minden kupacban kevesebb mint 2ⁿ szál van",
+        "p": "a biztos kezdések aránya",
+        "W": "a győzelem esélye puszta találgatással",
+        "Z": "a megengedett lépések száma, egyenlő a gyufaszálak számával",
+        "Wi": "az esély az i. lépés és az oldal válasza után"
+      },
+      "sweet": {
+        "trick": "Ne a kupacokat nézze, hanem a párokat. Rakjon szét minden kupacot nyolcasokra, négyesekre, kettesekre és egyesekre. Ha minden csoportnak megvan a párja egy másik kupacban, bármely lépés felbont egy párt. Aki pedig utána jön, újra összezárhatja a párokat.",
+        "answer": "Lehet hát mindig nyerni? Nem minden kezdésből. De már az első lépés előtt eldőlt, ki nyerhet: ha egy csoportnak hiányzik a párja, az, aki kezd, különben a másik. Ha ezután nem hibázik, az ellenfél egyetlen lépése sem állíthatja meg."
+      }
+    },
+    "checks": {
+      "cases": {
+        "nim": {
+          "sum": {
+            "title": "3, 4 és 5 összege 2",
+            "setting": "3, 4 és 5 szálas kupacok; a szám a „Nim-összeg” alatt áll.",
+            "reads": "Wikipédia (angol), Nim: a 3, 4 és 5 szálas kupac nim-összege 2.",
+            "why": "Az átvitel nélküli összeadást ellenőrzi. A négyes és az egyes kétszer van meg, és kiejti egymást, a kettes marad. Pontosan ugyanannyi."
+          },
+          "move": {
+            "title": "Bouton példája: tízet venni",
+            "setting": "7, 5 és 12 szálas kupacok; nyomja meg a „Jó lépés” gombot.",
+            "reads": "Bouton, 1901: a tizenkettes kupacban kettőt kell hagyni, tehát tízet elvenni.",
+            "why": "A jó lépést azon a példán ellenőrzi, amellyel Bouton a szabályát magyarázta. Pontosan ugyanannyi."
+          },
+          "count": {
+            "title": "35 vesztett kezdés",
+            "setting": "5, 9 és 12 szálas kupacok, egy a 35 közül.",
+            "reads": "Bouton, 1901: három, 16-nál kisebb kupacnál (2³ − 1)(2⁴ − 1)/3 biztos állás van. Mind a 35-öt felsorolja.",
+            "why": "A szabályt mind a 680, legfeljebb 15 szálas háromkupacos kezdésen veti össze Bouton képletével. Pontosan ugyanannyi."
+          },
+          "trying": {
+            "title": "Szabály nélkül kipróbálva: 64 állás",
+            "setting": "2, 5 és 7 szálas kupacok, egy a 64 közül.",
+            "reads": "Wikipédia (angol), Nim: aki kezd, pontosan akkor nyerhet, ha a nim-összeg nem 0.",
+            "why": "A szabályt úgy ellenőrzi, hogy nem használja: mind az 512, három 0–7 szálas kupacból álló állásnál minden játékot végigpróbál. 64-ben veszít az, aki soron van, és a szabály is ennyit mond."
+          },
+          "misere": {
+            "title": "Ha az utolsó veszít: öt helyett négy",
+            "setting": "1, 1 és 5 szálas kupacok, az utolsó szál veszít; nyomja meg a „Jó lépés” gombot.",
+            "reads": "Bouton, 1901: 1, 1 és n esetén ebben a játékban 1, 1 és 1 marad.",
+            "why": "Az egyetlen helyet ellenőrzi, ahol a szabály megváltozik. Különben mind az ötöt elvennénk. Pontosan ugyanannyi."
+          },
+          "guess": {
+            "title": "A találgatás négy játékból egyben sikerül",
+            "setting": "1, 1 és 2 szálas kupacok; a szám az „Ez a kezdés” alatt áll.",
+            "reads": "Wikipédia (angol), Nim: 0-nál nagyobb nim-összegnél az nyerhet, aki soron van, különben a másik.",
+            "why": "Az összes játékra vett összeget egy olyan kezdésen ellenőrzi, ahol le lehet írni őket. Pontosan ugyanannyi.",
+            "step": "Négy lépés van. Csak az hagy 1-et és 1-et és nyer, aki a harmadik kupacból mindkettőt elveszi; minden más után az oldal nyer."
+          }
+        }
+      },
+      "symbols": {
+        "nim_X": "nim-összeg",
+        "nim_xor": "összeadás átvitel nélkül",
+        "nim_z": "az elvett gyufaszálak",
+        "nim_S": "a biztos kezdések száma",
+        "nim_n": "a csoportok száma, itt 4",
+        "nim_V": "azoknak az állásoknak a száma, amelyekben a soron lévő veszít",
+        "nim_abc": "gyufaszálak a három kupacban, egyenként 0–7",
+        "nim_m": "gyufaszálak a nagy kupacban",
+        "nim_W": "a győzelem esélye puszta találgatással",
+        "nim_Z": "a megengedett lépések száma",
+        "nim_G": "lépések, amelyek után nyerünk"
+      }
+    }
+  }
+}

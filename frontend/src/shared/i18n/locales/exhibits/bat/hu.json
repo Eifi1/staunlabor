@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "bat": {
+      "at": {
+        "home": "Holdtalan nyári éjszaka. Egy denevér egy éjjeli lepke felé repül, amelyet nem láthat, és röptében elkapja. Közben szüntelenül kiált, csak olyan magasan, hogy az emberek nem hallják.",
+        "code": "Minden kiáltás eljut a lepkéig, és egy kevés visszajön belőle. Minél később ér vissza a visszhang, annál messzebb van a lepke: méterenként csaknem hat ezredmásodperc. Ha nem jön vissza elég hangos visszhang, a denevér semmit sem tud róla.",
+        "play": "Itt olyan lassan repül, hogy Ön nézheti a hangot. Állítsa be, milyen magasan és milyen hangosan kiált, és mekkora a rovar. Ha hallani szeretné a kiáltásokat, kapcsolja be a hangot: ugyanannyira lassított, mint a kép."
+      },
+      "view_hunt": "Egy denevér jobbra repül egy éjjeli lepke felé. Ívek mutatják a kiáltásait, körök a visszhangokat, alattuk egy sáv az utolsó kiáltás óta eltelt időt",
+      "view_rate": "Hányszor kiált másodpercenként a denevér a rovar távolságától függően, és hányszor engedné a visszhang",
+      "view_pitch": "Milyen messziről hallható egy rovar a kiáltás magasságától függően, három méretre",
+      "scene": {
+        "since": "az utolsó kiáltás óta: {{ms}} ms",
+        "echo": "Visszhang"
+      },
+      "chart": {
+        "axis_rate": "Kiáltás másodpercenként",
+        "axis_distance": "Távolság (m)",
+        "limit": "a visszhang határa",
+        "bat": "denevér"
+      },
+      "pitch": {
+        "axis_range": "eddig hallható (m)",
+        "axis_pitch": "A kiáltás magassága (kHz)",
+        "band": "rovarvadászok"
+      },
+      "play": {
+        "title": "A vadászat lassítva",
+        "hint": "A kép alatti sáv addig nő, amíg a visszhang meg nem jön. Ekkor nagyjából olyan hosszú, mint a távolság a képen: így méri a denevér idővel az utat. Válassza az erősebb lassítást, ha látni szeretné a hangot, és a gyengébbet, ha az egész vadászatot hallani szeretné.",
+        "speed": "Lassítás",
+        "speed_of": "{{n}}-szer lassabb",
+        "sound_hint": "A kiáltások és visszhangjaik, a képpel együtt lassítva, ezért elég mélyek a mi fülünknek. A visszhangok sokkal hangosabbak, mint valójában lennének.",
+        "distance": "Távolság az elején",
+        "approach": "Közeledés",
+        "approach_hint": "Ilyen gyorsan kerül közelebb egymáshoz a kettő.",
+        "pitch": "A kiáltás magassága",
+        "pitch_hint": "Egy hullám ekkor {{wave}} mm hosszú. Az emberek körülbelül 20 kHz-ig hallanak.",
+        "prey": "A rovar mérete",
+        "prey_hint": "Itt a rovar egy ekkora átmérőjű kemény golyó.",
+        "level": "A kiáltás hangereje",
+        "level_hint": "Hangnyomásszint 10 cm-re a szájtól.",
+        "caption_hunt": "Sárga a kiáltás, kék a visszhang; szaggatott, ha túl halk. A távolságok és a hang méretarányosak, az állatok nem.",
+        "caption_rate": "Vastag: ennyiszer kiált itt a denevér. Vékony: legfeljebb ennyiszer kiálthatna, ha minden visszhangnak a következő kiáltás előtt vissza kell érnie. A pont a mostani távolság.",
+        "delay_tile": "Idő a visszhangig",
+        "echo_tile": "A visszhang szintje ({{least}} dB-től hallható)",
+        "range_tile": "A rovar eddig hallható",
+        "rate_tile": "Kiáltás másodpercenként",
+        "clear_tile": "A következő kiáltás előtt visszaér innen",
+        "shift_tile": "A visszhang ennyivel magasabb",
+        "status": {
+          "quiet": "{{distance}} m: a visszhang túl halk. A denevér csak {{range}} m-en belül hallja a rovart; addig másodpercenként tízszer kiált.",
+          "close": "{{distance}} m: a visszhang {{delay}} ms múlva ér vissza. A denevér másodpercenként ennyiszer kiált: {{rate}}.",
+          "buzz": "{{distance}} m: a denevér most olyan gyorsan kiált, ahogy csak tud; másodpercenként ennyiszer: {{rate}}.",
+          "caught": "Elkapta, {{calls}} kiáltás után, {{time}} s alatt.",
+          "missed": "Elrepült mellette: egyetlen kiáltás sem hozott elég hangos visszhangot."
+        }
+      },
+      "model": {
+        "intro": "A denevérek nem vakok. De ahol nincs fény, ott ők sem látnak semmit. Ezért sokan közülük saját jelet adnak: kiáltanak, és kiolvassák a visszhangot. Itt négy dolgot árul el: hogy van-e ott valami, milyen messze, milyen gyorsan közeledik, és hogy verdes-e a szárnyával.",
+        "delay": "Milyen messze? Az éjszakai levegőben a hang másodpercenként 340 m-t tesz meg; oda-vissza méterenként 5,9 ms kell neki. A denevér közben egy kicsit a visszhang elé repül, ezért áll v is a törtvonal alatt.",
+        "fine": "Nagyon pontosan hallja az időt. Kísérletekben a denevérek megkülönböztettek két célt, amelyek távolsága fél milliméternél kevesebbel tért el. Ez három milliomod másodperc.",
+        "level": "Van ott valami? Csak ha a visszhang elég hangos. A kiáltás szintjéből kétszer lejön, amibe az út kerül: a hang egyre nagyobb felületen oszlik el, és egy részét elnyeli a levegő.",
+        "fourth": "Egy méterről kettőre a visszhang 12 dB-t veszít, mert oda és vissza is ritkul, és további 2,8 dB-t a levegőben. Ezért a hangosabb kiáltás keveset segít: a tízszeres hangnyomású kiáltás, 120 helyett 140 dB, ebben a modellben csak kétszer olyan messze ér el, 3,1 helyett 6,0 m-re. Vadászó denevéreknél átlagosan 114–134 dB-t mértek, tíz centiméterre a szájuktól. Egy hangos rockkoncerten 115–120 dB van.",
+        "strength": "Hogy egy rovar mennyit ver vissza, a hullámhossztól függ. Itt egy kemény golyó áll a rovar helyett. Ha sokkal kisebb a hullámnál, a hang szinte zavartalanul megkerüli; kétszer olyan magas hangnál ilyenkor 12 dB-lel több jön vissza. Ha sokkal nagyobb, már csak a mérete számít. 45 kHz-en egy hullám 7,6 mm hosszú.",
+        "shift": "Milyen gyorsan? Aki egy fal felé repül, a visszhangot magasabbnak hallja, mint a kiáltását. 5 m/s-nál és 45 kHz-en ez 1,3 kHz, három százalék.",
+        "horseshoe": "A nagy patkósdenevér művészetet csinál ebből. Füle különösen finoman hallja a 83 kHz körüli hangokat, és repülés közben épp annyival mélyebben kiált, hogy a visszhangok ott érkezzenek meg; 5 m/s-nál ez 2,4 kHz. A japán rokonával végzett kísérletek 2026-ban megmutatták: a falakhoz igazodik, nem a lepkéhez. Azok visszhangjánál magasabb ekkor semmi sem jön vissza, csak ha egy lepke szárnya csap: az egy pillanatra magasabbá teszi a visszhangot. Így árulja el magát.",
+        "moth": "Sok éjjeli lepke hallja a kiáltást. Hozzájuk csak egy utat kell megtennie, a visszhangnak kettőt. Egy 54 dB-től halló füllel egy 10 mm-es lepke ezt a denevért nagyjából 16 m-ről veszi észre, az őt csak 3,1 m-ről. Ebben a modellben semmire sem megy vele: ott marad, ahol van.",
+        "real": "Az igazi vadászatok bonyolultabbak. A legtöbb rovarvadász kiáltása nem egyetlen hang, a magassága gyorsan esik. Közelről halkabban kiáltanak, és közvetlenül a saját kiáltásuk után rosszabbul hallanak. Az irányt két füllel hallják, a levelek közt mindenfelől jön visszhang, és egy verdeső szárny hol többet, hol kevesebbet ver vissza, mint egy golyó. Vadászó törpedenevéreket csak egy-két méterről láttak reagálni, tehát később, mint ahogy ez a modell hallani engedi őket."
+      },
+      "computed": {
+        "order": "Egy távolsághoz minden szám közvetlenül képletekből adódik, differenciálegyenlet nincs. A vadászat a kiáltások listája: az egyik kiáltás távolságából jön a szünet, a szünetből a következő távolsága, amíg a rovar elérhető közelségbe nem kerül, 10 cm-re a szájtól.",
+        "pause": "Amíg a denevér semmit sem hall, 100 ms-onként kiált. Utána a visszhang idejének háromszorosát várja ki, de sosem kevesebbet, mint 1/170 s.",
+        "rule": "A hármas szorzó a mi feltevésünk. Úgy választottuk, hogy a számok illjenek a mérésekhez: közeledéskor 20–80 kiáltás másodpercenként, a végén körülbelül 170. A kutatók ezt a végét „buzz”-nak, zümmögésnek hívják.",
+        "air": "Hogy mennyit nyel el a levegő, az ISO 9613-1 szabvány mondja meg, itt 15 °C-ra és 80 % páratartalomra. Egy 1 kHz-es emberi hangnál ez kevesebb mint egy század decibel méterenként, 45 kHz-en 1,4 dB, 100 kHz-en 3,3 dB. Egy visszhang 20 dB-től hallható, némi tartalékkal a saját repülés zajára.",
+        "left_out": "Kimarad az irány, a gondolkodási idő, a levelek és a talaj visszhangja, a lepke menekülése, és hogy az igazi rovarok nem golyók. A kis és a nagy golyó közötti átmenet egy sima görbe; egy igazi golyónál néhány decibelt ingadozik."
+      },
+      "sweet": {
+        "time": "A denevér trükkje: út helyett időt mér. És minél közelebb ér, annál hamarabb jön vissza a visszhang, annál gyakrabban kérdezhet tehát, épp amikor számít. Ebben a modellben minden kiáltás után a visszhang idejének háromszorosát várja ki. Körülbelül 34 cm-nél közelebb ehhez másodpercenként több mint 170-szer kellene kiáltania, a gégéje pedig nem ilyen gyors.",
+        "pitch": "Ehhez a megfelelő hang kell. A mély hangok úgy kerülik meg a szúnyogot, mintha ott sem volna. A nagyon magasak jól visszapattannak, de útközben elnyeli őket a levegő. A kettő között minden mérethez van egy legjobb hang.",
+        "caption": "Ilyen messziről hallható egy rovar 120 dB-es kiáltással, ebben a modellben. A sáv: itt kiált a legtöbb denevér, amely repülő rovarokra vadászik, 20–60 kHz.",
+        "best": "Egy 3 mm-es rovarhoz a legjobb hang 33 kHz körül van, és még akkor is csak 2,0 m-ig hallható. 4 kHz-en, még a mi fülünk tartományában, fél méter sem volna, 150 kHz-en 1,3 m.",
+        "large": "Egy 10 mm-es rovarhoz a 12–13 kHz még jobb volna; a kiáltás ekkor 4,3 m-re ér el. A legtöbben mégis magasabban kiáltanak. A modell csak a hatótávolságot számolja; a magas hangok finomabb részleteket is mutatnak, és kevésbé tűnnek fel a rovaroknak."
+      },
+      "symbols": {
+        "t": "idő a kiáltástól a visszhangig, másodpercben",
+        "d": "a rovar távolsága a kiáltáskor, méterben",
+        "c": "hangsebesség, 340 m/s 15 °C-on",
+        "v": "a közeledés sebessége, m/s-ban",
+        "L": "a visszhang szintje a denevérnél, dB-ben",
+        "L0": "a kiáltás szintje 10 cm-re a szájtól, dB-ben",
+        "S": "célerősség: ennyivel hangosabb vagy halkabb a visszhang a rovartól 10 cm-re, mint az odaérkező hang, dB-ben",
+        "d0": "viszonyítási távolság, 0,1 m",
+        "alpha": "amit a levegő méterenként elnyel, dB/m-ben",
+        "a": "a golyó sugara, méterben",
+        "x": "5/3·(2πa/λ)², kis golyóknál kicsi, nagyoknál nagy",
+        "lambda": "a kiáltás hullámhossza, méterben",
+        "fe": "a visszhang magassága, kHz-ben",
+        "f": "a kiáltás magassága, kHz-ben",
+        "T": "idő egyik kiáltástól a következőig, másodpercben"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bat": {
+          "near": {
+            "title": "85 cm, 5 ms",
+            "setting": "Rovar 0,85 m-re, közeledés 1 m/s.",
+            "reads": "Aki 5 ms-onként kiált, legfeljebb 85 cm-ről hall időben visszhangot. Megfordítva: egy visszhang 85 cm-ről 5 ms alatt ér vissza.",
+            "why": "Az oda-vissza út idejét ellenőrzi. A forrás denevére áll, a miénk 1 m/s-mal repül; ez 0,3 %."
+          },
+          "pause": {
+            "title": "A szünet keresés közben",
+            "setting": "Rovar 6 m-re, túl messze. A denevér 100 ms-onként kiált.",
+            "reads": "100 ms alatt a hang nagyjából 34 m-t tesz meg, a denevér tehát legfeljebb 17 m-ről hall visszhangot, mielőtt újra kiált.",
+            "why": "A két kiáltás közti szünetet ellenőrzi keresés közben, és hogy meddig elég. A 34 méterből fél méter eltérés megengedett."
+          },
+          "range": {
+            "title": "Kis lepke Panamában",
+            "setting": "Kiáltás 32 kHz-en és 123,4 dB-lel; 40 mm-es golyó, amely −20 dB-t ver vissza.",
+            "reads": "Surlykke és Kalko 2008-ban mért kiáltásokból kiszámolta, milyen messziről hallja kilenc faj a zsákmányt. Lasiurus ega és egy kis lepke esetén: 7 m.",
+            "why": "A hangerőt, a terjedést és a levegőt együtt ellenőrzi. Ott 28 °C volt és pára, és az a levegő ennél a hangnál egyharmaddal kevesebbet nyel el, mint az itteni; ezért itt 6,3 m. Egy méter megengedett."
+          },
+          "shift": {
+            "title": "A patkósdenevér mélyebben kiált",
+            "setting": "Kiáltás 28,5 kHz-en, közeledés 3,8 m/s.",
+            "reads": "Schoeppler és mások, 2023: hogy a visszhangok a legjobb hangjánál érkezzenek, egy 3,8 m/s-mal repülő patkósdenevér 625 Hz-cel mélyebben kiált.",
+            "why": "A Doppler-hatást ellenőrzi egy élő állaton. Itt a visszhang 644 Hz-cel magasabban jön vissza. 5 % megengedett."
+          },
+          "ball": {
+            "title": "A hullámnál sokkal nagyobb golyó",
+            "setting": "Kiáltás 100 kHz-en, a hullám 3,4 mm hosszú; 40 mm-es golyó.",
+            "reads": "Egy a sugarú, a hullámhosszhoz képest nagy golyó célerőssége egy méter távolságban 10·log₁₀(a²/4).",
+            "step": "Itt a visszhangot 1 m helyett 10 cm-re számoljuk. Ilyen közel a hangnyomás tízszer akkora, ez 20 dB-lel több: −40 + 20 = −20 dB.",
+            "why": "Azt ellenőrzi, mennyit ver vissza a rovar ott, ahol a hullám már nem számít."
+          },
+          "echo": {
+            "title": "A visszhang szintje, kézzel",
+            "setting": "Kiáltás 100 kHz-en és 130 dB-lel, 40 mm-es golyó 2,5 m-re.",
+            "reads": "Surlykke és Kalko megnevezi a szonáregyenlet tagjait, az ISO 9613-1 szabvány azt, amit a levegő elnyel.",
+            "step": "130 dB − 20 dB a golyó miatt − 2·28,0 dB, mert a hang 0,1-ről 2,5 m-re oszlik el − 2·8,0 dB 2,4 m levegőre, méterenként 3,35 dB-lel. Marad 38,0 dB.",
+            "why": "Az egész egyenletet ellenőrzi egy olyan hangnál, amelyet a levegő erősen elnyel."
+          }
+        }
+      },
+      "symbols": {
+        "bat_t": "idő a kiáltástól a visszhangig",
+        "bat_d": "a rovar távolsága",
+        "bat_c": "hangsebesség, 340 m/s",
+        "bat_dP": "távolság, ahonnan egy visszhang a következő kiáltás előtt visszaér",
+        "bat_T": "idő egyik kiáltástól a következőig",
+        "bat_L": "a visszhang szintje",
+        "bat_L0": "a kiáltás szintje, 10 cm-re a szájtól",
+        "bat_S": "célerősség, 10 cm-re a rovartól",
+        "bat_V": "veszteség egy d hosszú úton",
+        "bat_Lmin": "a leghalkabb hallható visszhang, 20 dB",
+        "bat_df": "ennyivel magasabb a visszhang a kiáltásnál",
+        "bat_a": "a golyó sugara, 0,02 m",
+        "bat_d0": "viszonyítási távolság, 0,1 m",
+        "bat_alpha": "amit a levegő méterenként elnyel"
+      }
+    }
+  }
+}

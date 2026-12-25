@@ -1,0 +1,189 @@
+{
+  "experiments": {
+    "pipes": {
+      "notes": "C,Cisz,D,Disz,E,F,Fisz,G,Gisz,A,Aisz,H",
+      "at": {
+        "pipes": "Egy fújtató öt sípba ad szelet: négy rövid ónsípba, mindegyiknek saját hangja van, és egy fasípba, amely meghosszabbítható és megrövidíthető. Minél hosszabb a fasíp, annál mélyebben szól.",
+        "blow": "Nyomja a fújtatót előbb gyengéden, aztán erősebben: a síp egyszerre sokkal magasabban szól. Az alábbi ikerben a sípot felül le is fedheti. Magasabban vagy mélyebben szól ezután?"
+      },
+      "view_pipe": "A síp oldalról, {{state}}; fölötte levegőjének állóhulláma, alatta egy vonalzó",
+      "state_open": "felül nyitva",
+      "state_stopped": "felül lefedve",
+      "view_ladder": "A síp hangja a szélnyomás függvényében, mindkét tengely logaritmikus: egy lépcső, amely több széllel felfelé ugrik",
+      "view_trick": "A zavar hullámhosszai a felvágáson a szélnyomás függvényében, az első négy rezonanciára, a negyedtől háromnegyedig tartó sávval",
+      "play": {
+        "title": "Megfújni a sípot",
+        "hint": "Válasszon sípot, hosszabbítsa meg a fasípot, fedje le, és nyomja erősebben a fújtatót. Mikor ugrik a hang?",
+        "caption": "A síp oldalról, a rajz szélességére nyújtva és vastagabbra rajzolva, mint amilyen; balra a láb, amelyen át a szél érkezik, és a szájnyílás. Fölötte az állóhullám, lelassítva, mint egy stroboszkóplámpa alatt: egy rezgés {{seconds}} másodperc alatt. Szaggatottan a végeken túli része: a végkorrekciók, M a szájnyílásnál és Δ felül.",
+        "pipe": "Síp",
+        "wood": "Fa",
+        "tin": "Ón {{note}}",
+        "length": "Hossz",
+        "length_hint": "A szájnyílástól a felső végig. A fasíp 50 cm-ről indul; a négy ónsíp 12,8–26,8 cm hosszú.",
+        "cap": "Fedél felül",
+        "cap_hint": "Lefedve a síp felül zárt: fedett síp.",
+        "pressure": "Szélnyomás",
+        "pressure_hint": "Milyen erősen nyom a fújtató a terem nyomásán felül; logaritmikus. A vonás jelzi, hol ugrik fel a síp legmélyebb hangja.",
+        "show": "A síp fölött",
+        "show_pressure": "Nyomás",
+        "show_motion": "A levegő mozgása",
+        "sound_hint": "Tiszta szinuszként játssza le a hangot, amelyen a síp éppen szól.",
+        "volume": "Hangerő",
+        "tone": "Hang",
+        "partial": "Felhang",
+        "jet": "Légszalag",
+        "water": "Szélnyomás vízoszlopban",
+        "status": {
+          "lowest": "{{hz}} Hz: {{note}}, {{cents}} cent – az alaphang",
+          "over": "{{hz}} Hz: {{note}}, {{cents}} cent – túlfújva, a {{partial}}. felhang",
+          "little": "Néma: túl kevés a szél. Az alaphang csak {{from}} Pa-nál szólal meg.",
+          "much": "Néma: túl sok a szél az első {{modes}} rezonanciához."
+        },
+        "verdict": "Mélyebben, majdnem egy oktávval. Nyitva a sípban fél hullám fér el, lefedve csak negyed: a hullám majdnem kétszer olyan hosszú, a hang majdnem fele olyan magas. Teljes oktáv nem lesz belőle, mert a fedett sípnak felül nincs végkorrekciója.",
+        "open_tone": "Alaphang, nyitva",
+        "stopped_tone": "Alaphang, lefedve",
+        "interval": "Távolság"
+      },
+      "ladder": {
+        "pressure": "Szélnyomás (Pa)",
+        "caption": "A hang a szélnyomás függvényében. Halványan a rezonanciák ablakai: az a nyomástartomány, amelyben mindegyik illik a légszalaghoz. Vastagon, amin a síp szól: a legmélyebb rezonancia, amelynek ablaka tartalmazza a nyomást. A pont az Ön fújtatója."
+      },
+      "change": {
+        "title": "A síp módosítása",
+        "hint": "Milyen bő a síp, milyen magasra van felvágva a szájnyílása, és milyen meleg a levegő.",
+        "diameter": "Átmérő",
+        "diameter_hint": "Belül mérve. A fasíp 6 cm. Egy síp itt legalább négyszer olyan hosszú, mint amilyen bő; ha rövidebb lesz, keskenyebb is lesz.",
+        "cut_up": "Felvágás, a szájnyílás szélességének hányada",
+        "cut_up_hint": "A szájnyílás magassága a magréstől a felső ajakig. Szokásos a szájnyílás szélességének negyede, a szájnyílás pedig a kerület negyede. Magasabb felvágással a sípnak több szél kell.",
+        "air": "Léghőmérséklet",
+        "air_hint": "Melegebb levegőben a hang gyorsabban terjed, és a síp magasabban szól.",
+        "mouth_end": "Végkorrekció a szájnyílásnál, M",
+        "open_end": "Végkorrekció felül, Δ",
+        "sound": "Hangsebesség",
+        "from": "Alaphang ettől",
+        "to": "Alaphang eddig"
+      },
+      "model": {
+        "intro": "A fújtató szele lapos szalagként lép ki egy keskeny résből, a magrésből, és a síp szájnyílása fölött egy éles élre, a felső ajakra fúj. A szalag ide-oda leng, hol a sípba, hol mellé. Így gerjeszti a síp levegőjét – ez azonban csak bizonyos hangokon rezeg: azokon, amelyek hulláma belefér a sípba.",
+        "open": "A nyitott síp mindkét végén nyitott; a szájnyílás is nyílás. Ott a nyomás nem rezeghet, közöttük pedig fél hullám és annak többszörösei férnek el. Az oldal 50 cm hosszú és 6 cm bő fasípja nyitva 281,3 Hz-en szól.",
+        "open_eq": "A nyitott síp rezonanciái: a legmélyebb összes egész számú többszöröse, azzal a hosszal, amelyet a hang érzékel.",
+        "stopped": "Lefedve a síp felül zárt, és ott rezeg a nyomás a legerősebben. A sípba negyed hullám és annak páratlan többszörösei férnek: csak páratlan felhangok vannak, és a legmélyebb majdnem egy oktávval lejjebb van, 145,0 Hz-en. A teljes oktávhoz 53 cent hiányzik.",
+        "stopped_eq": "A fedett síp rezonanciái: csak a legmélyebb páratlan többszörösei. Felül nincs végkorrekció.",
+        "ends": "A hullám nem pontosan a nyílásoknál ér véget, hanem kicsit kívül, mintha a síp hosszabb volna. A fasípnál ez felül 1,8 cm, a szájnyílásnál 9,2 cm, az átmérő 1,53-szorosa.",
+        "ends_eq": "A végkorrekciók: felül, a nyitott végen Levine és Schwinger szerint, a szájnyílásnál Ingerslev és Frobenius szerint, olyan szájnyílásra, amelynek felvágása szélességének mintegy negyede.",
+        "jet": "A fújtató a levegőt a résen át nyomja, és Bernoulli szerint az olyan gyors lesz, amilyet a nyomás megenged. 80 Pa-nál ez 11,5 m/s.",
+        "jet_eq": "A légszalag sebessége: a teljes túlnyomás mozgássá válik.",
+        "window": "A szalag egy kis zavara a szalag sebességének nagyjából felével halad a réstől a felső ajakig. A síp csak addig szól egy rezonancián, amíg e zavar hullámhosszának negyede–háromnegyede fér a felvágásra: ekkor a szalag ütemre éri az ajkat. 80 Pa-nál a fasíp alaphangjára ez 0,57.",
+        "window_eq": "Hány hullámhossznyi zavar fér a felvágásra: hullámhossza a sebessége, U/2, osztva a frekvenciával.",
+        "jump": "Minden rezonanciának van ilyen nyomásablaka, és ennek felső vége az alsó kilencszerese. A nyitott fasípnál az alaphang ablaka 47-től 423 Pa-ig tart. Fölötte a szalag túl gyors hozzá, és a síp egy oktávot felugrik, 562,6 Hz-re. Lefedve az ablak már 112 Pa-nál véget ér, és a hang egy duodecimát ugrik, 435,1 Hz-re.",
+        "jump_eq": "Hol kezdődik és hol végződik az n-edik rezonancia ablaka: háromnegyed és negyed hullámhossznál a felvágáson."
+      },
+      "symbols": {
+        "f_n": "az n-edik rezonancia frekvenciája",
+        "n": "a rezonancia sorszáma: 1, 2, 3 …",
+        "c": "a hang sebessége levegőben",
+        "L_prime": "a hang által érzékelt hossz",
+        "l": "a síp hossza a szájnyílástól a tetejéig",
+        "M": "végkorrekció a szájnyílásnál",
+        "Delta": "végkorrekció a felső nyitott végen",
+        "r": "a síp belső sugara",
+        "d": "a síp belső átmérője",
+        "w": "a szájnyílás szélessége",
+        "h": "felvágás: a szájnyílás magassága a réstől a felső ajakig",
+        "U": "a légszalag sebessége",
+        "p": "szélnyomás a terem nyomásán felül",
+        "rho": "a levegő sűrűsége",
+        "N": "a zavar hullámhosszai a felvágáson",
+        "p_from": "szélnyomás, amelytől az n-edik rezonancia megszólalhat",
+        "p_to": "szélnyomás, ameddig megszólalhat",
+        "theta": "léghőmérséklet",
+        "p0": "légnyomás a teremben, 101 325 Pa",
+        "R": "a száraz levegő gázállandója, 287,05 J/(kg·K)",
+        "q": "a hang sorszáma félhangokban, C0-tól számolva; az A4 a 69",
+        "f": "a hang frekvenciája",
+        "cents": "eltérés a legközelebbi hangtól"
+      },
+      "computed": {
+        "system": "Az oldalnak nincs szüksége időbeli ciklusra: a rezonanciák, az ablakok és a légszalag zárt képletek, amelyeket a böngészője ugyanazokkal a képletekkel számol, mint az oldal számítómagja.",
+        "air": "A hangsebesség és a száraz levegő sűrűsége a hőmérsékletéből következik; 20 °C-on 343,2 m/s és 1,204 kg/m³.",
+        "rule": "Melyik rezonancia szól? A szomszédos rezonanciák ablakai átfedik egymást. Az oldal a legmélyebbet szólaltatja meg, amelynek ablaka tartalmazza a nyomást: azt, amelyet egy síp elér, ha a fújtató nulláról egyre erősebben nyom. Egy valódi síp, újra gyengébben fújva, egy ideig megtartja a magasabb hangot; ezt a hiszterézist az oldal nem számolja.",
+        "note": "Egy hang neve: q a félhangokat számolja C0-tól; a 440 Hz-es A4 a 69. A legközelebbi egész adja a hangot, a maradék századokban a centet.",
+        "sound": "A hang: szinusz azon a frekvencián, amelyen a síp éppen szól. Egy valódi síp hangszínét, felhangjainak erősségét az oldal nem számolja.",
+        "drawing": "A rajz a síp hosszát a rajz szélességére nyújtja; az alatta lévő vonalzó adja a hosszt. Az állóhullám {{seconds}} másodperc alatt rezeg egyszer, és a síp levegőrészecskéi vele lengenek: ahol összetorlódnak, ott nagy a nyomás.",
+        "left_out": "Kimaradt: a hiszterézis; mit tesz a síp a legalsó ablaka alatt, és milyen hangosan szól; a gerjesztés további fázisai, amelyek eldöntik, ablakának mely részén szól a síp a legjobban; hogy a szájnyílás végkorrekciója magas hangoknál kisebb, így egy valódi síp felső rezonanciái kissé magasak; hogy maga a szél is kissé eltolja a hangot; a falak, a fülek és a szakáll a szájnyílásnál; a párás levegő. Az oldal az első {{modes}} rezonanciát követi."
+      },
+      "sweet": {
+        "trick": "A trükk: a légszalag adja az ütemet, és ütemét a szél szabja meg. Egy zavarnak idő kell, hogy átérjen a felvágáson. Ha ez a futási idő illik a síp rezgéséhez, a szalag a megfelelő pillanatban nyom levegőt a sípba. Több széllel a futási idő rövidebb lesz, és hamarosan már csak egy gyorsabb rezonanciához illik: a hang ugrik.",
+        "numbers": "Egy hullámhossz negyede–háromnegyede háromszoros a szalag sebességében, és mivel az a nyomás gyökével nő, kilencszeres a nyomásban. A nyitott fasípnál: 47-től 423 Pa-ig.",
+        "sources": "A nyitott vég végkorrekcióját Harold Levine és Julian Schwinger számolta ki 1948-ban, a szájnyílásét Ingerslev és Frobenius becsülte meg 1947-ben. Hogyan hajtja a légszalag az orgonasípot, Neville Fletcher fizikus írta le 1998-ban orgonaépítőknek."
+      },
+      "trick": {
+        "pressure": "Szélnyomás (Pa), logaritmikus",
+        "caption": "A zavar hullámhosszai a felvágáson a szélnyomás függvényében, az első négy rezonanciára, mindkét tengely logaritmikus; a számok a felhangjaikat nevezik meg. Szürkén a negyedtől háromnegyedig tartó sáv: csak ezen belül szólhat egy rezonancia. Több széllel minden vonal süllyed; vastagon, ahol egy rezonancia szól."
+      }
+    },
+    "checks": {
+      "cases": {
+        "pipes": {
+          "tone": {
+            "title": "A fasíp alaphangja: 281,3 Hz",
+            "setting": "Az oldal fasípja, 50 cm hosszú és 6 cm bő, nyitva, 20 °C-on.",
+            "reads": "A nyitott cső az f = nv/2L frekvenciákon rezonál, v ≈ 343 m/s 20 °C-on, pontosabban 343,2 m/s. Egy cső végkorrekciója 0,6133 r (Levine és Schwinger). A szájnyílásnál M = 0,6 d²/√(wh) adódik hozzá (Ingerslev és Frobenius, Fletcher szerint), és nyitott sípnál a hangzó hossz L = l + M + 0,3 d.",
+            "why": "A hang által érzékelt hosszt ellenőrzi: kézzel 281,28 Hz 343,2 m/s-mal, a számítómag 281,29 Hz a maga 343,21 m/s-ával. Végkorrekciók nélkül 343 Hz volna."
+          },
+          "stopped": {
+            "title": "Lefedve: 145,0 Hz",
+            "setting": "Ugyanaz a síp, felül lefedve.",
+            "reads": "Az egyik végén zárt cső az f = nv/4L frekvenciákon rezonál, páratlan n-nel; csak páratlan felhangjai vannak, és alaphangja egy oktávval a nyitott csőé alatt van. A fedett síp egy oktávval mélyebben szól, mint az ugyanolyan hosszú nyitott. Hangzó hossza L = l + M (Fletcher).",
+            "why": "A fedett sípot ellenőrzi: kézzel 145,01 Hz, a számítómag 145,02 Hz. Mivel felül nincs végkorrekció, 1147 centtel van a nyitott alatt, nem egy teljes, 1200 centes oktávval."
+          },
+          "twelfth": {
+            "title": "Túlfújva: egy duodecima",
+            "setting": "A fedett fasíp 200 Pa-on 80 Pa helyett.",
+            "reads": "Az orgonában az egyik végén zárt csövet fedett sípnak hívják. Túlfújva nagyjából egy duodecimával az alaphangja fölötti hangot ad, egy kvinttel az oktáv fölött. A fedett síp csak páratlan felhangokkal szól.",
+            "why": "Az ugrást ellenőrzi: 112 Pa fölött az alaphang már nem illik a légszalaghoz, és a síp a következő rezonanciájára ugrik. Mivel csak páratlanok vannak, ez a harmadik felhang, háromszor olyan magas."
+          },
+          "jet": {
+            "title": "A légszalag 10 cm vízoszlopnál: 40,4 m/s",
+            "setting": "A fújtató 10 cm vízoszlopon, 980,7 Pa, Fletcher szerint egy tipikus principálsíp szélnyomása.",
+            "reads": "Bernoulli: v²/2 + gz + p/ρ állandó egy olyan áramlás mentén, amelynek sűrűsége nem változik. A száraz levegő sűrűsége 20 °C-on és 101,325 kPa-n 1,2041 kg/m³. Fletcher a szalagban áramló levegő sebességét 13√p méter per másodpercnek adja meg, p centiméter vízoszlopban.",
+            "why": "Kézzel: √(2 · 980,665 Pa / 1,2041 kg/m³) = 40,36 m/s. Fletcher kerekített 13 · √10-e 41,1 m/s-ot ad; az ő 13-a a 12,76 kerekítve."
+          },
+          "jump": {
+            "title": "Ahol a hang ugrik: 423 Pa",
+            "setting": "A nyitott fasíp 430 Pa-on, éppen az ugrás után: az oktávon szól.",
+            "reads": "A zavarok a szalagban áramló levegő sebességének nagyjából felével haladnak; a síp akkor szól, ha hullámhosszuk negyede–háromnegyede van a rés és az ajak között. A nyitott cső túlfújva az oktávot adja.",
+            "why": "Az alaphang ablakát ellenőrzi a felső végén: a számítómag ismételt felezéssel keresi meg a nyomást, amelyen a síp az alaphangról az oktávra ugrik; kézzel egy negyed hullámhosszból következik a felvágáson. Mindkettő 423,1 Pa-t ad.",
+            "step": "Fletcher az ablakot adja meg, nem az ugrást. A lépés: az ablak felső végén a zavar negyed hullámhossza fér a h felvágásra, h = (U/2)/(4f₁); tehát U = 8hf₁ és p = ρU²/2. A felvágás a szájnyílás szélességének negyede, a szájnyílás a kerület negyede; f₁ a kézzel számolt alaphang, ρ a táblázat sűrűsége."
+          },
+          "range": {
+            "title": "Az alaphang ablaka: 9 az 1-hez",
+            "setting": "A nyitott fasíp 48 Pa-on, éppen alaphangja megszólalása után.",
+            "reads": "A helyes viszonyban a rés és az ajak között a zavar hullámhosszának nagyjából negyede–háromnegyede van. Ez majdnem 10 az 1-hez nyomástartománynak felel meg; ezen kívül a síp nem szól ebben a módusban.",
+            "why": "Azt ellenőrzi, hogyan függ az ablak a nyomástól: a számítómag ismételt felezéssel keresi meg mindkét végét, 47 és 423 Pa; arányuk 9.",
+            "step": "A negyedtől háromnegyedig háromszoros a hullámhosszban, tehát a szalag sebességében. Bernoulli szerint az a nyomás gyökével nő, így a nyomásban 3² = 9 lesz belőle: Fletcher „majdnem 10 az 1-hez”-e."
+          }
+        }
+      },
+      "symbols": {
+        "pipes_f": "az alaphang frekvenciája",
+        "pipes_v": "hangsebesség 20 °C-on",
+        "pipes_L": "a hang által érzékelt hossz",
+        "pipes_l": "a síp hossza a szájnyílástól a tetejéig",
+        "pipes_M": "végkorrekció a szájnyílásnál",
+        "pipes_r": "a síp sugara",
+        "pipes_d": "a síp átmérője",
+        "pipes_w": "a szájnyílás szélessége, a kerület negyede",
+        "pipes_h": "felvágás, a szájnyílás szélességének negyede",
+        "pipes_n": "a felhang sorszáma, páratlan",
+        "pipes_fn": "az n-edik felhang frekvenciája",
+        "pipes_U": "a légszalag sebessége",
+        "pipes_p": "szélnyomás",
+        "pipes_rho": "a száraz levegő sűrűsége 20 °C-on",
+        "pipes_pcm": "szélnyomás centiméter vízoszlopban",
+        "pipes_f1": "az alaphang frekvenciája",
+        "pipes_ratio": "az ablak felső vége osztva az alsóval"
+      }
+    }
+  }
+}

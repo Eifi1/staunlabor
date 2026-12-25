@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "leonardo": {
+      "side_view": "Die Brücke von der Seite: an jedem Ufer ein liegender Stab, die Längsstäbe in zwei Farben, die Querstäbe als Kreise, an jeder Berührung ein Punkt für die Kraft, und die Person, die man über die Brücke ziehen kann",
+      "top_view": "Die Brücke von oben: die Querstäbe quer, die Längsstäbe paarweise aussen und innen, abwechselnd über und unter den Querstäben",
+      "at": {
+        "bridge": "Ein Bogen aus lauter gleichen Holzstäben spannt sich über einen Graben. Nichts ist genagelt, gebunden oder verleimt: Jedes Paar Längsstäbe liegt mit seinen Enden auf zwei Querstäben und trägt in seiner Mitte einen dritten.",
+        "build": "Man baut ihn Stück für Stück von einem Ufer aus: ein Paar Längsstäbe, ein Querstab auf ihre Mitte, einer unter ihre Enden, darunter das nächste Paar. Mit jedem Paar steigt der Bogen weiter an. Ist er fertig, kann man darübergehen.",
+        "drawn": "Leonardo da Vinci hat eine solche Brücke im Codex Atlanticus gezeichnet, der Sammlung seiner Skizzen, die heute in Mailand liegt."
+      },
+      "play": {
+        "title": "Die Brücke",
+        "hint": "Ziehen Sie die Person über die Brücke, bauen Sie Stäbe an oder ab, machen Sie sie länger oder dicker. Die Punkte zeigen, wie fest die Stäbe aufeinander drücken und ob die Reibung reicht.",
+        "caption": "Von der Seite, die Person nicht massstäblich. Jeder Punkt ist eine Berührung: je grösser, desto fester drücken die Stäbe dort aufeinander; grün hält auch auf glattem, gelb nur auf rauem trockenem Holz, rot rutscht. Die Pfeile an den Ufern zeigen, wie fest die Brücke dort nach unten drückt.",
+        "top_caption": "Von oben, quer nicht massstäblich: Jeder Querstab liegt auf der Mitte eines Paars und unter den Enden der beiden Nachbarpaare.",
+        "sticks": "Anzahl Stäbe",
+        "sticks_hint": "Je drei: ein Paar Längsstäbe und ein Querstab. Mehr, als bis zum Halbkreis reichen, lässt die Seite nicht zu.",
+        "length": "Länge eines Stabs",
+        "length_hint": "Alle Stäbe sind gleich lang; die Querstäbe so lang, wie die Brücke breit ist.",
+        "thickness": "Dicke eines Stabs",
+        "thickness_hint": "Je dicker die Stäbe im Verhältnis zur Länge, desto stärker knickt die Brücke an jedem Querstab.",
+        "walker": "Masse der Person",
+        "walker_hint": "Sie steht auf den Querstäben; ihr Gewicht teilt sich auf die zwei, zwischen denen sie steht.",
+        "walker_place": "Wo die Person steht",
+        "walker_value": "{{m}} m von der Mitte",
+        "weight": "Die Stäbe",
+        "weights": {
+          "with": "mit ihrem Gewicht",
+          "without": "schwerelos"
+        },
+        "smooth": "Die Brücke hält, sogar auf glattem, trockenem Holz: Keine Berührung braucht mehr Reibung als die Reibungszahl {{grip}}.",
+        "rough": "Die Brücke hält auf trockenem, rauem Holz: Eine Berührung braucht die Reibungszahl {{grip}}, mehr als glattes Holz mit {{low}} bietet.",
+        "slips": "Die Brücke rutscht: An den roten Punkten bräuchte sie die Reibungszahl {{grip}}, trockenes Holz bietet höchstens {{high}}.",
+        "apart": "Die Brücke fällt auseinander: An einer Berührung müsste ein Stab am anderen ziehen.",
+        "limit": "Mit diesen Stäben hält die Brücke auf trockenem, rauem Holz bis zu {{sticks}} Stäben, mit der Person in der Mitte: {{span}} m weit. Bis zum Halbkreis gingen {{most}} Stäbe und {{widest}} m, doch dafür reicht die Reibung von Holz nicht.",
+        "limit_all": "Mit diesen Stäben hält die Brücke bis zum Halbkreis: {{sticks}} Stäbe, {{span}} m weit. Mehr Stäbe würden sie nicht länger machen, sondern unter ihre eigenen Füsse biegen.",
+        "limit_none": "Mit diesen Stäben rutscht schon die kleinste Brücke aus sechs Stäben: Trockenes Holz bietet höchstens die Reibungszahl {{high}}."
+      },
+      "figures": {
+        "span": "Spannweite",
+        "height": "Höhe",
+        "kink": "Knick je Querstab",
+        "wood": "Holz insgesamt",
+        "grip": "Nötige Reibungszahl",
+        "grip_note": "mehr als trockenes Holz bietet",
+        "push": "Druck auf ein Ufer",
+        "strongest": "Stärkste Berührung"
+      },
+      "chart": {
+        "hint": "Spannweite und nötige Reibungszahl gegen die Anzahl Stäbe, für diese Stäbe und die Person in der Mitte; die waagrechten Linien zeigen, was trockenes und nasses Holz höchstens bieten, der Punkt ist die Brücke jetzt.",
+        "span": "Spannweite",
+        "grip": "Nötige Reibungszahl",
+        "sticks": "Anzahl Stäbe",
+        "dry": "trockenes Holz",
+        "wet": "nasses Holz",
+        "now": "jetzt"
+      },
+      "model": {
+        "intro": "Von der Seite gesehen ist jeder Querstab ein Kreis und jedes Paar Längsstäbe ein Streifen, alle gleich dick. Ein Paar liegt unter seinem eigenen Querstab und auf den beiden an seinen Enden: Seine Enden liegen so zwei Dicken höher als seine Mitte. Darum knickt die Reihe der Paare an jedem Querstab um denselben Winkel, und die Querstäbe liegen auf einem Kreis.",
+        "shape": "Der Knick an jedem Querstab: je dicker die Stäbe im Verhältnis zur Strecke zwischen den beiden Stellen, an denen ein Paar aufliegt, desto stärker. Jeder Stab reicht eine Dicke über den Querstab hinaus, auf dem er liegt. Ohne Dicke läge die Brücke flach.",
+        "circle": "Der Kreis, auf dem die Querstäbe liegen, und die Spannweite zwischen den Stäben an den beiden Ufern: n Querstäbe und die zwei am Ufer überspannen den Winkel (n + 1)·θ.",
+        "numbers": "Mit {{length}} m langen und {{thickness}} cm dicken Stäben liegt ein Paar an zwei Stellen {{reach}} m auseinander auf, und die Brücke knickt an jedem Querstab um {{kink}}°. {{sticks}} Stäbe überspannen {{span}} m, auf einem Kreis von {{radius}} m Radius.",
+        "lever": "Ein Paar ist ein Balken auf drei Berührungen: Der Querstab auf seiner Mitte drückt es hinunter, die beiden unter seinen Enden stützen es. Liegt die Brücke flach, trägt jedes Ende die Hälfte.",
+        "chain": "So reicht jedes Paar die Last an seine Nachbarn weiter, und die Kräfte wachsen zur Mitte hin. Steht die Last F auf dem mittleren Querstab, drückt er mit C auf jeden Stab unter sich; bei einer geraden Anzahl teilt sich F auf die zwei mittleren, und jeder drückt mit B. Aummonier und Mitautoren haben das 2025 für die flache Brücke hergeleitet.",
+        "friction": "Wo sich der Bogen neigt, drücken die Stäbe nicht mehr senkrecht aufeinander, und den Rest muss die Reibung tragen. Ein Stab rutscht nicht, solange die Kraft längs zu ihm höchstens μ-mal so gross ist wie der Druck auf ihn: für trockenes Holz auf Holz {{low}} bis {{high}}, für nasses {{wet}}.",
+        "left_out": "Weggelassen: die Breite der Brücke – sie ist von der Seite gerechnet, jedes Paar als ein Stab –, ihr seitliches Kippen und Verdrehen, das Biegen der Stäbe und das Eindrücken des Holzes, das Nachgeben der Stäbe an den Ufern und was geschieht, wenn ein Stab rutscht: Die Seite sagt nur, wo die Reibung nicht reicht. Die Querstäbe rollen nicht; ein runder könnte rollen, gebaute Brücken haben flache oder gekerbte."
+      },
+      "symbols": {
+        "theta": "der Knick an jedem Querstab",
+        "d": "die Dicke eines Stabs",
+        "ell": "der Abstand der beiden Stellen, an denen ein Paar aufliegt",
+        "L": "die Länge eines Stabs",
+        "R": "der Radius des Kreises der Querstäbe",
+        "S": "die Spannweite zwischen den Stäben an den Ufern",
+        "n": "die Anzahl Querstäbe",
+        "N_end": "der Druck an einem Ende eines Paars",
+        "N_middle": "der Druck des Querstabs auf seine Mitte",
+        "C": "der Druck des mittleren Querstabs (C) oder eines der beiden mittleren (B) auf einen Stab darunter",
+        "F": "die Last auf der Brücke",
+        "Ft": "die Kraft längs des Stabs, die die Reibung trägt",
+        "N": "der Druck quer auf den Stab",
+        "mu": "die Haftreibungszahl",
+        "x": "die gesuchten Grössen: Druck und Reibung an jeder Berührung, und wo unter jedem Querstab sein Druck angreift",
+        "A": "die Gleichgewichtsbedingungen: längs, quer und in der Drehung, für jedes Paar und jeden Querstab",
+        "b": "die Gewichte der Stäbe und der Person",
+        "W": "wählt aus x die Reibungskräfte aus",
+        "lambda": "die Lagrange-Multiplikatoren, einer je Gleichung"
+      },
+      "sweet": {
+        "thick": "Dass die Brücke ein Bogen wird, liegt allein an der Dicke der Stäbe: Hier knickt sie an jedem Querstab um {{kink}}°, mit halb so dicken Stäben nur um {{half}}°.",
+        "more": "Jedes Paar mehr knickt die Brücke ein Stück weiter. Sie wird länger, doch mit jedem Paar um weniger, und nach einem Halbkreis würde sie sich unter ihre eigenen Füsse biegen. Schon vorher wird sie zu steil: Die Stäbe an den Ufern neigen sich so stark, dass die Reibung von Holz sie nicht mehr hält.",
+        "banks": "Was die Ufer nach unten tragen, legt die Statik allein fest, gleich wie sich die Reibung verteilt: hier links {{left}} N, rechts {{right}} N, zusammen das Gewicht der Stäbe und der Person. Wie stark die Brücke die Ufer dabei seitwärts drückt, legt sie nicht fest: Das hängt davon ab, wie sich die Reibung auf die Berührungen verteilt, und mit ihr auch, ob nach innen oder nach aussen. Darum zeigt die Seite nur den Druck nach unten."
+      },
+      "computed": {
+        "system": "Jeder Stab ist starr. An jeder Berührung gibt es zwei unbekannte Kräfte, den Druck quer zum Längsstab und die Reibung längs dazu, und unter jedem Querstab, der flach auf seinem Paar liegt, die Stelle, an der sein Druck angreift: bei n Querstäben 7n Unbekannte. Jedes Paar und jeder Querstab muss im Gleichgewicht sein, längs, quer und in der Drehung: 6n Gleichungen. Es bleiben mehr Unbekannte als Gleichungen; die Statik allein legt die Kräfte nicht fest.",
+        "solve": "Die Seite nimmt von allen Lösungen die, die am wenigsten Reibung braucht: die kleinste Summe der Quadrate der Reibungskräfte. Das ist ein einziges lineares Gleichungssystem, gelöst mit dem Gauss-Verfahren.",
+        "choice": "Das ist eine Wahl, die naheliegende: So stellen sich die Kräfte ein, wenn die Berührungen quer starr sind und längs ein wenig nachgeben (Menabreas Prinzip der kleinsten Arbeit). Für eine flache Brücke braucht sie gar keine Reibung und gibt genau die Kette der Hebel von Aummonier und Mitautoren.",
+        "check": "Dieselbe Rechnung steht in Python (im Rechenkern) und im Browser; beide müssen dieselben Zahlen liefern."
+      }
+    },
+    "checks": {
+      "cases": {
+        "leonardo": {
+          "odd": {
+            "title": "Die Last auf dem mittleren Querstab",
+            "setting": "Eine fast flache Brücke aus drei Querstäben und 4 m langen, 5 mm dünnen Stäben, schwerelos; 100 kg auf dem mittleren Querstab.",
+            "reads": "Für die flache Brücke mit einer ungeraden Anzahl N Querstäben drückt der mittlere Querstab mit C_N = F·(N + 1)/4 auf jeden Stab des Paars unter ihm: bei drei Querstäben mit der ganzen Last.",
+            "why": "Prüft die Kette der Hebel durch die ganze Brücke: Die Kraft unter dem mittleren Querstab ist so gross wie die Last, 981 N. Diese Brücke knickt um 0.57° je Querstab; das ändert die Kraft um weniger als ein Zehntausendstel."
+          },
+          "even": {
+            "title": "Zwei mittlere Querstäbe",
+            "setting": "Dieselbe Brücke mit vier Querstäben; die Last steht zwischen den beiden mittleren.",
+            "reads": "Bei einer geraden Anzahl teilt sich die Last F auf die zwei mittleren Querstäbe, und jeder drückt mit B_N = F·N/4 auf das Paar unter sich: bei vier Querstäben mit der ganzen Last.",
+            "why": "Prüft die Kette auch für eine gerade Anzahl: wieder 981 N, auf ein Zehntausendstel."
+          },
+          "lever": {
+            "title": "Was das ferne Ufer trägt",
+            "setting": "Die Brücke der Seite, schwerelos; die Person, 70 kg, halbwegs zwischen der Mitte und dem rechten Ufer.",
+            "reads": "Die ganze Brücke ist ein Hebel um die Stelle, an der sie links aufliegt: Das rechte Ufer trägt vom Gewicht der Person den Anteil a/b, ihren Abstand vom linken Auflager durch den Abstand der beiden Auflager.",
+            "why": "Prüft, dass die Kräfte an allen Berührungen zusammen die ganze Brücke im Gleichgewicht halten: 513 N am rechten Ufer."
+          },
+          "kit_span": {
+            "title": "Die Spannweite eines Bausatzes",
+            "setting": "Ein Bausatz für die Schule: zehn Längsleisten von 24 cm, fünf Querleisten; die Längsleisten 10 mm, die Querleisten 5 mm dick. Gerechnet mit runden Stäben von 7.5 mm, deren Mitten sich beim Berühren ebenso nahe kommen.",
+            "reads": "Fünf Querstäbe und die zwei an den Ufern überspannen sechs Knicke θ auf dem Kreis mit dem Radius R.",
+            "why": "Prüft die Form an einer gebauten Brücke: Die Anleitung nennt ca. 60 cm, das Modell 61 cm.",
+            "step": "Die Anleitung gibt die Leisten und die Spannweite an, nicht die Form. Der eine Schritt: flache Leisten als runde Stäbe gleichen Mittenabstands, die Querleiste unter einem Ende eine Dicke vor dessen Ende. Daher 5 % Spielraum, dazu das «ca.» der Anleitung."
+          },
+          "kit_height": {
+            "title": "Die Höhe des Bausatzes",
+            "setting": "Derselbe Bausatz, gerechnet wie dort.",
+            "reads": "Die Brücke steht so hoch wie der Bogen der Querstäbe über den Ufern, dazu etwa zwei Dicken für die Stäbe, die oben auf dem mittleren Querstab liegen.",
+            "why": "Prüft die Höhe an derselben gebauten Brücke: Die Anleitung nennt ca. 15 cm, das Modell 14.5 cm.",
+            "step": "Wie bei der Spannweite: flache Leisten als runde Stäbe gleichen Mittenabstands. Daher 5 % Spielraum, dazu das «ca.» der Anleitung."
+          }
+        }
+      },
+      "symbols": {
+        "leonardo_C": "der Druck des mittleren Querstabs auf einen Stab des Paars darunter",
+        "leonardo_B": "der Druck eines der beiden mittleren Querstäbe auf einen Stab des Paars darunter",
+        "leonardo_F": "die Last auf der Brücke",
+        "leonardo_N": "die Anzahl Querstäbe",
+        "leonardo_FB": "was das rechte Ufer vom Gewicht der Person trägt",
+        "leonardo_FA": "das Gewicht der Person",
+        "leonardo_a": "der Abstand der Person vom linken Auflager",
+        "leonardo_b": "der Abstand der beiden Auflager",
+        "leonardo_S": "die Spannweite zwischen den Stäben an den Ufern",
+        "leonardo_R": "der Radius des Kreises der Querstäbe",
+        "leonardo_theta": "der Knick an jedem Querstab",
+        "leonardo_ell": "der Abstand der beiden Stellen, an denen ein Paar aufliegt",
+        "leonardo_d": "die Dicke eines Stabs",
+        "leonardo_h": "die Höhe der Brücke über den Ufern"
+      }
+    }
+  }
+}

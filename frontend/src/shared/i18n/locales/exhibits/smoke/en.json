@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "smoke": {
+      "view": "The smoke drum in cross-section, its skin pressed at the ring round the hole, and the smoke ring flying up out of it",
+      "at": {
+        "drum": "A wide, flat drum, nearly two metres across and filled with smoke, stands at hip height. Its top is a stretched skin with a hole of 30 cm in the middle, rimmed by a ring you press down.",
+        "press": "Press the ring and a ring of smoke flies out of the hole and up across the hall. Press too hard and the smoke only swirls apart; press too gently and nothing happens at all. About half a second is best."
+      },
+      "play": {
+        "title": "At the drum",
+        "hint": "Drag the ring down and let go, quickly or slowly, or press the button: the pace decides whether a ring flies.",
+        "hint_auto": "Three presses in turn: a jab, half a second, and a slow push. Watch what each one sends out of the hole.",
+        "press": "Press",
+        "auto": "Auto: three presses",
+        "auto_hint": "A jab of {{fast}} s, a press of {{best}} s and a slow push of {{slow}} s, one after another.",
+        "duration": "How long the press takes",
+        "depth": "How far down",
+        "drag": "Or drag the ring down in the drawing and let go.",
+        "last": "Last press",
+        "jet": "Air out of the hole",
+        "reynolds": "Ring's Reynolds number",
+        "speed": "Ring's speed",
+        "force": "Force on the hand",
+        "verdict": {
+          "ring": "A ring flies",
+          "too_fast": "Too hard: the smoke swirls apart",
+          "too_slow": "Too gentle: the smoke drifts off",
+          "none": "Press the ring"
+        }
+      },
+      "change": {
+        "title": "Change the exhibit",
+        "hint": "The exhibit's real numbers are not published; these are what a visitor sees: a drum of about 1.9 m, 30 cm deep, a hole of 30 cm, pressed at most 8 cm.",
+        "diameter": "Drum's diameter",
+        "hole": "Hole",
+        "ring": "Ring round the hole",
+        "stroke": "Deepest press",
+        "tension": "Skin's tension",
+        "tension_hint": "Assumed: how hard the skin is stretched. It only changes the force on the hand, not the ring.",
+        "draught": "Room's draught (model)",
+        "draught_hint": "A ring slower than the air in the hall is carried off before it forms. Set so that a press slower than about 1.3 s makes nothing.",
+        "turbulent": "Turbulent from (model)",
+        "turbulent_hint": "Past this Reynolds number the ring is turbulent and smears its smoke. Set so that a press faster than about 0.2 s makes no visible ring."
+      },
+      "model": {
+        "intro": "The press squeezes air out of the drum; the air leaving the hole rolls up into a ring; how fast and how strong the ring is decides whether it flies.",
+        "area": "The ring pushes the skin down, and the skin between the ring and the rim takes a stretched membrane's shape. The drum loses this volume for every centimetre of press.",
+        "jet": "That volume leaves through the hole, which is eleven times smaller and goes down with the ring: the air comes out of it twelve times faster than the hand goes down.",
+        "circulation": "The air pushed out rolls up into a ring; its circulation, how strongly it swirls, is half the integral of the air speed squared, less the square of the speed at which the hole's edge goes down.",
+        "formation": "A ring takes up no more than a slug four hole diameters long; a longer one leaves a trailing jet behind. A full press here is 3.3.",
+        "speed": "A ring flies at a speed set by its circulation and its size, faster the more it swirls.",
+        "reynolds": "Its Reynolds number says how turbulent it is: past a threshold the ring sheds its smoke into its wake.",
+        "hand": "The hand feels the skin's spring and the air's back pressure, which grows with the square of the pace."
+      },
+      "symbols": {
+        "v": "the volume pressed out",
+        "x": "how far the ring is pressed",
+        "aeff": "the drum's effective area",
+        "rbig": "the drum's radius",
+        "a": "the ring's radius round the hole",
+        "rh": "the hole's radius",
+        "u": "the air's speed out of the hole",
+        "ah": "the hole's area",
+        "gamma": "the ring's circulation",
+        "t": "time",
+        "l": "the length of the slug pushed out",
+        "d": "the hole's diameter",
+        "uring": "the ring's speed",
+        "rring": "the ring's radius",
+        "core": "the ring's core radius",
+        "re": "the ring's Reynolds number",
+        "nu": "the air's kinematic viscosity",
+        "f": "the force on the hand",
+        "k": "the skin's stiffness",
+        "tension": "the skin's tension",
+        "rho": "the air's density",
+        "z": "the ring's height above the hole",
+        "alpha": "how fast a turbulent ring widens"
+      },
+      "computed": {
+        "system": "The press itself needs no time stepping: the ring's circulation is a sum over the press as sampled, your own drag included. The flight is two differential equations, height and radius, solved by fourth-order Runge–Kutta every 10 ms: a laminar ring keeps its size and slows only as viscosity thickens its core; a turbulent one widens as it flies, keeping its impulse, and slows with the cube of its size.",
+        "a0": "the core's radius when the ring is made"
+      },
+      "sweet": {
+        "window": "The pace is everything: a full press makes a ring between {{fastest}} s and {{slowest}} s, best at about {{best}} s.",
+        "fast": "Faster, the ring swirls so strongly that it turns turbulent and spreads its smoke into the air.",
+        "slow": "Slower, it moves less fast than the hall's own air, which carries the puff away before it has formed.",
+        "both": "Both grow together with the pace — the ring's strength and its speed — which is why the window has two ends.",
+        "force": "And the hand pays for a fast press: the air's back pressure grows with the square of the pace, {{fast}} N for a jab against {{slow}} N for a slow push, where only the skin pushes back.",
+        "assumed": "What is assumed: the two thresholds, set to the exhibit (a ring is best at about half a second), the ring's size and core, as measured rings have them, and the skin's tension. The skin's own swing and the suction when you let go are left out.",
+        "none": "With these settings no press makes a ring: the window has closed.",
+        "open_slow": "With so little draught a full press makes a ring at any pace slower than {{fastest}} s: none is too slow to outrun the hall's air; only a quicker jab turns turbulent.",
+        "open_fast": "With so high a threshold a full press makes a ring at any pace quicker than {{slowest}} s: no jab turns turbulent; only a slower push is carried off.",
+        "open_both": "With these settings every full press makes a ring, however fast or slow."
+      },
+      "chart": {
+        "duration": "How long the press takes",
+        "reynolds": "Reynolds number",
+        "threshold": "Turbulent from",
+        "speed": "Ring's speed",
+        "draught": "Room's draught",
+        "force": "Force on the hand"
+      },
+      "figures": {
+        "fastest": "Fastest press",
+        "slowest": "Slowest press",
+        "best": "Best press",
+        "ratio": "Air out, per hand speed",
+        "stroke": "Slug, in hole diameters"
+      }
+    },
+    "checks": {
+      "cases": {
+        "smoke": {
+          "membrane_area": {
+            "title": "How much air a press pushes out",
+            "setting": "The page's drum: 1.9 m across, a 30 cm hole in a 40 cm ring.",
+            "reads": "The ring presses the skin down with it; between the ring and the rim the stretched skin takes the shape w(r) = x·ln(R/r)/ln(R/a). Added up ring by ring, the drum loses 0.80 m² per metre of press, 11.3 times the hole's area.",
+            "why": "Checks the page's figure \"air out per hand speed\": 11.30. Here the skin is summed in 4000 rings; the page works the integral out in closed form.",
+            "step": "With the skin at rest the left side of the source's equation drops out: u″ + u′/r = 0, so (r·u′)′ = 0 and u = A + B·ln r. At the rim u = 0, at the ring as deep as the press."
+          },
+          "slug_length": {
+            "title": "The slug of air of a full press",
+            "setting": "As above; a full press of 8 cm in half a second.",
+            "reads": "What the drum loses must go through the hole: 11.3 times as fast as the hand. As the hole goes down with the hand, the air leaves it at 12.3 times the hand's speed; over the whole press the slug grows 12.3 times as long as the hand's way.",
+            "why": "Checks the page's figure \"slug in hole diameters\": 98 cm of air, 3.28 hole diameters.",
+            "step": "The first source gives continuity, A₁v₁ = A₂v₂; the second that the speed against the hole is the speed in the room plus the hole's. The area A_eff is the one from the case above, with the skin's shape from the third source."
+          },
+          "ring_speed": {
+            "title": "The ring's speed",
+            "setting": "As above; the ring from a full press of half a second.",
+            "reads": "A vortex ring with a thin core flies at U = Γ/(4πR)·(ln(8R/a) − ¼): Kelvin's formula. The page takes the ring 0.6 hole diameters wide and its core 0.35 of that.",
+            "why": "Checks the formula the page sets the flight and \"too slow\" by: 1.511 m/s from the circulation the page finds for this press. The circulation itself this case does not check."
+          }
+        }
+      },
+      "symbols": {
+        "a_eff": "the volume the drum loses per metre of press",
+        "a_hole": "the hole's area",
+        "ring_radius": "the radius of the ring that is pressed",
+        "hole_radius": "the hole's radius",
+        "drum_radius": "the drum's radius",
+        "r_skin": "distance from the drum's middle",
+        "u_skin": "how deep the skin lies there",
+        "AB_const": "two constants, set by the rim and the ring",
+        "slug": "the slug of air's length",
+        "hole_d": "the hole's diameter",
+        "press_depth": "how far the ring is pressed down",
+        "ring_u": "the smoke ring's speed",
+        "circulation": "the ring's circulation",
+        "ring_r": "the smoke ring's radius",
+        "core_a": "its core's radius"
+      }
+    }
+  }
+}

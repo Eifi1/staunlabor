@@ -1,0 +1,197 @@
+{
+  "experiments": {
+    "hanoi": {
+      "at": {
+        "tower": "Trois tiges se dressent sur une planche. Sur celle de gauche sont enfilés cinq disques percés, par taille, le plus grand en bas : une tour.",
+        "least": "Toute la tour doit passer sur une autre tige, un disque à la fois, et jamais un disque plus grand ne peut reposer sur un plus petit. C’est possible en 31 coups, pas en moins.",
+        "legend": "Édouard Lucas publia le jeu en 1883 avec huit disques et lui inventa une légende : dans un temple de Bénarès, des brahmanes déplaçaient une tour de 64 disques d’or, et quand ils auraient fini, ce serait la fin du monde."
+      },
+      "view_scene": "Les trois tiges et les disques",
+      "view_counter": "Le plus court chemin comme compteur, en binaire et en code de Gray",
+      "view_chart": "Le temps du plus court chemin selon le nombre de disques",
+      "view_trick": "Le plus court chemin en trois parties",
+      "peg": "Tige {{peg}}, {{discs}} disques",
+      "play": {
+        "title": "Déplacer la tour",
+        "hint": "Touchez une tige : son disque du dessus se soulève ; puis touchez la tige où il doit aller. Ou faites glisser le disque. La lecture montre le plus court chemin depuis la position où se trouve la tour.",
+        "step": "Un coup",
+        "caption": "La planche vue de face, les tiges A, B et C ; le plus petit disque porte le numéro 1. En haut à gauche, les coups joués et le minimum depuis le départ.",
+        "counter": "Coups {{made}} · au moins {{least}}",
+        "discs": "Disques",
+        "discs_hint": "L’objet exposé en a 5, le jeu de Lucas de 1883 en avait 8. Un nouveau nombre remet la tour sur la tige A.",
+        "tempo": "Vitesse de lecture",
+        "tempo_unit": "coups/s",
+        "tempo_hint": "Combien de coups du plus court chemin passent par seconde.",
+        "made_tile": "Coups joués",
+        "least_tile": "Minimum, depuis le départ",
+        "left_tile": "Encore au moins",
+        "left_note": "jusqu’à la tige {{peg}}",
+        "positions_tile": "Positions",
+        "status": {
+          "start": "Touchez une tige pour soulever son disque du dessus.",
+          "empty": "Il n’y a aucun disque sur la tige {{peg}}.",
+          "larger": "Le disque {{disc}} ne peut pas aller sur le disque {{under}} : jamais un plus grand sur un plus petit.",
+          "lifted": "Le disque {{disc}} est soulevé. Sur quelle tige doit-il aller ?",
+          "watching": "Le plus court chemin se déroule : encore {{left}} coups jusqu’à la tige {{peg}}.",
+          "on_way": "Sur le plus court chemin : coup {{step}} sur {{least}}, encore {{left}} jusqu’à la tige {{peg}}.",
+          "off_way": "Hors du plus court chemin : encore au moins {{left}} coups jusqu’à la tige {{peg}}.",
+          "solved_least": "Réussi en {{made}} coups : par le plus court chemin, et il n’y a que celui-là.",
+          "solved_more": "La tour est sur la tige {{peg}} après {{made}} coups ; le plus court chemin depuis le départ en demande {{least}}.",
+          "solved": "La tour est sur la tige {{peg}} après {{made}} coups."
+        }
+      },
+      "counter": {
+        "binary": "binaire",
+        "gray": "Gray",
+        "step": "Étape {{step}} sur {{least}} du plus court chemin",
+        "off": "Hors du plus court chemin : aucune étape",
+        "caption": "Le plus court chemin comme compteur : l’étape où en est la tour, en binaire et en code de Gray, une case par disque, le plus grand à gauche. Entouré, le disque que déplace le prochain coup : en binaire son 0 devient 1 et chaque 1 à sa droite devient 0 ; en code de Gray seul son bit change."
+      },
+      "count": {
+        "title": "Combien de temps pour une tour plus haute ?",
+        "hint": "Un coup par seconde, sans erreur et sans pause.",
+        "discs": "Disques",
+        "discs_hint": "5 dans l’objet exposé, 8 dans le jeu de Lucas, 64 dans la légende.",
+        "status": "Disques : {{n}}. Coups : {{moves}}. À un coup par seconde : {{time}}.",
+        "units": {
+          "seconds": "s",
+          "minutes": "min",
+          "hours": "h",
+          "days": "jours",
+          "years": "ans",
+          "billion_years": "milliards d’années"
+        },
+        "beyond": {
+          "minute": "Plus d’une minute.",
+          "hour": "Plus d’une heure.",
+          "day": "Plus d’un jour.",
+          "year": "Plus d’un an.",
+          "universe": "C’est {{times}} fois l’âge de l’univers."
+        }
+      },
+      "chart": {
+        "caption": "Le temps du plus court chemin à un coup par seconde, sur une échelle en puissances de dix : une droite, car chaque disque le double. En tirets, une minute, une heure, un jour, un an et l’âge de l’univers, chacun avec la première tour qui prend plus longtemps ; le point est la tour choisie.",
+        "minute": "1 minute : dès {{discs}} disques",
+        "hour": "1 heure : dès {{discs}}",
+        "day": "1 jour : dès {{discs}}",
+        "year": "1 an : dès {{discs}}",
+        "universe": "Âge de l’univers : dès {{discs}}",
+        "axis_discs": "Disques",
+        "axis_time": "Temps"
+      },
+      "trick": {
+        "away": "{{n}} disques vers B : {{moves}} coups",
+        "largest": "le plus grand vers C : 1 coup",
+        "back": "{{n}} disques dessus : {{moves}} coups",
+        "sum": "{{below}} + 1 + {{below}} = {{least}} coups pour {{n}} disques",
+        "caption": "Le plus court chemin en trois parties, pour la tour jouée plus haut : la tour au-dessus du plus grand disque se déplace deux fois, le plus grand une fois."
+      },
+      "sweet": {
+        "trick": "L’astuce : le plus grand disque ne peut bouger que lorsque tous les autres sont sur la troisième tige ; alors seulement il est au-dessus et sa cible est libre. La tour qui le surmonte doit donc partir entièrement, puis revenir entièrement, sur lui. Chaque disque ajouté en bas double ainsi les coups, et un de plus s’y ajoute.",
+        "numbers": "Pour cinq disques : 15 coups à l’aller, un pour le plus grand, 15 au retour, 31 en tout. Pour 64 disques, ce sont 18 446 744 073 709 551 615 coups."
+      },
+      "model": {
+        "intro": "Une position, c’est la tige sur laquelle se trouve chaque disque ; sur chaque tige, ils sont de toute façon rangés par taille. Avec n disques, il y a donc 3ⁿ positions, 243 pour cinq.",
+        "least": "Pour déplacer le plus grand disque, la tour des n − 1 plus petits doit être sur la troisième tige : elle s’en va, le plus grand bouge une fois, elle revient. On ne peut pas faire moins, et seul ce chemin-là fait si peu.",
+        "least_numbers": "Trois disques demandent ainsi 7 coups, quatre 15, cinq 31, les huit de Lucas 255, dix 1023.",
+        "disc_intro": "Quel disque bouge et quand, le numéro du coup seul le dit, écrit en binaire.",
+        "disc": "Au coup m bouge le disque dont le numéro vaut un de plus que le nombre de fois où m se divise par deux : la place du 1 le plus bas de m. Le disque k bouge 2ⁿ⁻ᵏ fois, la première au coup 2ᵏ⁻¹, puis tous les 2ᵏ coups.",
+        "pegs": "De quelle tige à laquelle, par des opérations sur les bits de m et m − 1 : ainsi pour un nombre impair de disques ; pour un nombre pair, les tiges 1 et 2 s’échangent.",
+        "position": "Où se trouve le disque k après m coups : il a bougé autant de fois, chaque fois d’une tige sur le cercle, le plus grand à rebours (de A vers C), chaque plus petit dans l’autre sens que celui du dessous.",
+        "disc_numbers": "Avec cinq disques, le plus petit bouge un coup sur deux, 16 sur 31, le plus grand une seule fois, au coup 16. Au coup 216 avec huit disques, 11011000 en binaire, le disque 4 va de C vers B.",
+        "gray": "En code de Gray, d’un nombre au suivant un seul bit change : exactement celui du disque qui bouge.",
+        "anywhere_intro": "De chaque position part exactement un plus court chemin vers une tour entière sur une tige choisie. Sa longueur se trouve du plus grand disque vers le bas :",
+        "anywhere": "Si le disque k est déjà sur sa cible z, il n’a besoin de rien. Sinon, il bouge une fois, et les plus petits vont avant sur la troisième tige et après sur lui : 2ᵏ⁻¹ coups, et la cible des plus petits est la troisième tige. La page prend la plus proche des deux cibles B et C.",
+        "anywhere_numbers": "Avec le plus petit disque sur C, le deuxième et le plus grand sur B, le troisième et le quatrième sur A, il reste 13 coups jusqu’à la tour sur B et 18 jusqu’à C.",
+        "time": "À un coup par seconde, le plus court chemin dure 2ⁿ − 1 secondes ; une année compte 365,25 jours, l’univers a 13,787 milliards d’années.",
+        "time_numbers": "Huit disques prennent 4,25 minutes, « plus de quatre », comme l’écrivait Lucas. 64 disques prennent 584,5 milliards d’années, 42,4 fois l’âge de l’univers. Avec 59 disques déjà, ce serait plus long."
+      },
+      "computed": {
+        "system": "Ici, rien n’est intégré et rien n’est tiré au sort : la page retient la tige de chaque disque et compte des coups entiers. Un coup est permis si le disque soulevé va sur une tige vide ou sur un disque plus grand.",
+        "step": "Une position est sur le plus court chemin depuis le départ quand les coups pour revenir au départ et ceux qui restent jusqu’à la cible Z font ensemble 2ⁿ − 1 ; le chemin en est alors à autant de coups qu’il y en a jusqu’au départ. Avec cinq disques, 32 des 243 positions sont sur lui.",
+        "solved": "La lecture prend à chaque temps le premier coup du plus court chemin depuis la position où se trouve la tour, même au milieu de votre propre essai. 2⁶⁴ − 1 a plus de chiffres qu’un nombre à virgule flottante n’en garde : la page compte les coups avec des entiers de longueur quelconque.",
+        "left_out": "Les mains sont laissées de côté : un coup dure ici une seconde. Les variantes à plus de tiges, ou avec des coups seulement entre tiges voisines, la page ne les calcule pas."
+      },
+      "symbols": {
+        "T": "nombre minimal de coups pour n disques",
+        "n": "nombre de disques",
+        "m": "numéro du coup sur le plus court chemin",
+        "k": "disque, 1 le plus petit",
+        "nu": "combien de fois m se divise par deux",
+        "Nk": "combien de fois le disque k bouge",
+        "x": "tige que quitte le disque : 0 = A, 1 = B, 2 = C",
+        "y": "tige où il va",
+        "bits": "et bit à bit, ou bit à bit",
+        "pk": "tige du disque k après m coups ; moins si n − k est pair",
+        "floor": "arrondi vers le bas à un entier",
+        "g": "code de Gray de m",
+        "xor": "ou exclusif bit à bit",
+        "L": "nombre minimal de coups amenant les disques 1 à k sur la tige z",
+        "pk_now": "tige où se trouve le disque k",
+        "z": "cible des disques 1 à k",
+        "tn": "temps du plus court chemin, un coup par seconde",
+        "a": "une année julienne",
+        "AU": "âge de l’univers",
+        "p": "position : la tige de chaque disque",
+        "s": "étape sur le plus court chemin",
+        "Lp": "nombre minimal de coups de p à la tour entière sur la tige X",
+        "Z": "cible : la plus proche des tiges B et C"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hanoi": {
+          "five": {
+            "title": "Cinq disques : 31 coups",
+            "setting": "La tour de la page : cinq disques sur la tige A.",
+            "reads": "À chaque disque de plus, le nombre de coups double, plus un : deux disques en demandent 3, trois 7, quatre 15, cinq 31. Pour n disques, il en faut au moins 2ⁿ − 1.",
+            "why": "Vérifie le nombre minimal de coups que donne la page. À la main, avec la règle de Lucas : 1, 2 · 1 + 1 = 3, 7, 15, 31."
+          },
+          "four_discs": {
+            "title": "Quatre disques, coup par coup : 15 sur 15",
+            "setting": "Quatre disques sur la tige A.",
+            "reads": "Quatre disques demandent 15 coups : disque 1 de A vers B, disque 2 de A vers C, disque 1 de B vers C, disque 3 de A vers B, et ainsi de suite jusqu’au disque 1 de B vers C.",
+            "why": "Vérifie le chemin que montre la lecture : chacun des 15 coups que la page joue depuis le départ est celui de la liste."
+          },
+          "move_216": {
+            "title": "Coup 216 avec huit disques : les huit à leur place",
+            "setting": "Huit disques, 216 coups du plus court chemin joués.",
+            "reads": "216 s’écrit 11011000 en binaire, et bit par bit cela dit où se trouve chaque disque : 8 et 7 sur la tige d’arrivée, 6, 3, 2 et 1 sur celle de départ, 5 et 4 sur celle du milieu.",
+            "why": "Vérifie comment la page trouve une position à partir du seul numéro du coup : les huit disques sont là où l’exemple calculé les place. Le coup 216 lui-même mène le disque 4 de la tige d’arrivée à celle du milieu."
+          },
+          "lucas_eight": {
+            "title": "Les huit disques de Lucas : plus de quatre minutes",
+            "setting": "Huit disques, un coup par seconde.",
+            "reads": "À un coup par seconde, une tour de huit disques demande plus de quatre minutes.",
+            "why": "Vérifie le temps que donne la page. À la main : 255 coups, 255 s, 4,25 minutes."
+          },
+          "brahma": {
+            "title": "64 disques : 585 milliards d’années",
+            "setting": "64 disques, un coup par seconde.",
+            "reads": "À un coup par seconde, les 64 disques demandent au moins 2⁶⁴ − 1 secondes, soit 585 milliards d’années, environ 42 fois l’âge de l’univers.",
+            "why": "Vérifie le temps de la légende. À la main : 18 446 744 073 709 551 615 s divisées par 365,25 · 86 400 s font 584,5 milliards d’années. Lucas écrivait en 1883 « plus de cinq milliards de siècles »."
+          },
+          "anywhere": {
+            "title": "Depuis une position mélangée : encore 13 coups",
+            "setting": "Disque 1 sur C, disques 2 et 5 sur B, 3 et 4 sur A.",
+            "reads": "De chaque position, il existe exactement un plus court chemin pour amener tous les disques sur l’une des trois tiges. Avant que le disque du bas d’une tour puisse bouger, tous ceux du dessus doivent être sur la cible intermédiaire.",
+            "why": "Vérifie les coups que la page appelle « encore au moins » contre une recherche qui parcourt coup par coup les 243 positions depuis celle-ci : 13 coups jusqu’à la tour sur B, 18 jusqu’à C.",
+            "step": "Aucune source ne donne ce nombre sous forme de formule. Du plus grand disque vers le bas : s’il est déjà sur la cible, il n’a besoin de rien. Sinon, il bouge une fois, et les plus petits doivent aller avant sur la troisième tige et après sur lui : 2ᵏ⁻¹ coups pour le disque k, et leur cible est alors la troisième tige."
+          }
+        }
+      },
+      "symbols": {
+        "hanoi_T": "nombre minimal de coups pour n disques",
+        "hanoi_n": "nombre de disques",
+        "hanoi_m": "numéro du coup sur le plus court chemin",
+        "hanoi_k": "disque qui bouge au coup m, 1 le plus petit",
+        "hanoi_nu": "combien de fois m se divise par deux",
+        "hanoi_t": "temps, un coup par seconde",
+        "hanoi_a": "une année julienne, 365,25 jours",
+        "hanoi_L": "nombre minimal de coups amenant les disques 1 à k sur la tige z",
+        "hanoi_pk": "tige où se trouve le disque k : 0 = A, 1 = B, 2 = C",
+        "hanoi_z": "cible des disques 1 à k"
+      }
+    }
+  }
+}

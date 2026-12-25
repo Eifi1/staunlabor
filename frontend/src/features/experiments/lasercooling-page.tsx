@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/lasercooling";
 import { ExhibitFrame } from "./exhibit-frame";
 import { LasercoolingComputed, LasercoolingModel, LasercoolingTrick } from "./lasercooling-sections";
 import { CloudView, kelvinParts, PushChart, useKelvin } from "./lasercooling-views";
@@ -61,6 +62,7 @@ export function LasercoolingPage() {
   return (
     <ExhibitFrame
       exhibit="lasercooling"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.lasercooling.at.beams")}</p>

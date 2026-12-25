@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "contact": {
+      "at": {
+        "blocks": "Auf einem Tisch liegen Blöcke aus Aluminium, Stahl, Glas, Kunststoff, Holz und Schaumstoff, alle seit Stunden im selben Raum und darum so warm wie er, 21 °C. Legen Sie die Hand darauf: Das Metall fühlt sich kalt an, der Schaumstoff fast warm.",
+        "ice": "Daneben zwei Platten, eine aus Aluminium, eine aus Kunststoff, und auf jede legen Sie einen Eiswürfel. Auf dem Aluminium schmilzt er viel schneller – obwohl sich gerade das Aluminium kälter anfühlt."
+      },
+      "blocks": {
+        "aluminium": "Aluminium",
+        "steel": "Stahl",
+        "glass": "Glas",
+        "plastic": "Kunststoff",
+        "wood": "Holz",
+        "foam": "Schaumstoff"
+      },
+      "in_text": {
+        "aluminium": "Aluminium",
+        "steel": "Stahl",
+        "glass": "Glas",
+        "plastic": "Kunststoff",
+        "wood": "Holz",
+        "foam": "Schaumstoff"
+      },
+      "touch": {
+        "title": "Die Hand auf den Blöcken",
+        "hint": "Wählen Sie einen Block – oben oder mit einem Klick in die Zeichnung – und stellen Sie ein, wie warm Ihre Hand ist.",
+        "block": "Block unter dem Finger",
+        "hand": "Temperatur Ihrer Haut",
+        "hand_hint": "Die Seite beginnt mit 33 °C; kalte Finger sind kühler.",
+        "view": "Der Finger auf dem Block aus {{block}}, das Thermometer an der Fingerkuppe zeigt {{finger}} °C",
+        "caption": "Die Blöcke von links: Aluminium, Stahl, Glas, Kunststoff, Holz, Schaumstoff, alle bei {{room}} °C. Das Thermometer misst an der Fingerkuppe; gestrichelt die Temperatur der Haut und die des Raums.",
+        "status": "Auf dem Block aus {{block}} hat Ihre Fingerkuppe {{finger}} °C: zwischen den {{hand}} °C Ihrer Haut und den {{room}} °C des Blocks.",
+        "mark_hand": "Haut",
+        "mark_room": "Raum"
+      },
+      "ice": {
+        "title": "Zwei Eiswürfel",
+        "hint": "Wählen Sie die beiden Platten und starten Sie die Uhr; mit dem Tempo geht es schneller.",
+        "left": "Linke Platte",
+        "right": "Rechte Platte",
+        "legend_left": "Links: {{block}}",
+        "legend_right": "Rechts: {{block}}",
+        "lay": "Neue Eiswürfel",
+        "view": "Ein Eiswürfel auf {{left}}, {{leftShare}} % geschmolzen; einer auf {{right}}, {{rightShare}} % geschmolzen",
+        "caption": "Würfel von {{cube}} cm Kante bei 0 °C, die Platten bei {{room}} °C. Das Eis schmilzt von unten, wo die Platte Wärme abgibt; der Würfel sinkt nach, das Wasser läuft ab.",
+        "ready": "Die Würfel liegen bereit. Starten Sie die Uhr.",
+        "running": "Seit dem Auflegen: {{time}} s.",
+        "stopped": "Nach zehn Minuten angehalten. «Neue Eiswürfel» beginnt von vorn.",
+        "ratio": "Dieselbe Schicht Eis braucht auf {{slow}} {{times}}-mal so lange wie auf {{fast}}.",
+        "same": "Beide Platten sind gleich: Das Eis schmilzt auf beiden gleich schnell."
+      },
+      "figures": {
+        "finger": "Fingerkuppe",
+        "effusivity": "Wärmeeindringzahl e des Blocks",
+        "first_second": "Wärme aus der Fingerkuppe in der ersten Sekunde",
+        "time": "Zeit",
+        "melted_left": "Geschmolzen links ({{block}})",
+        "melted_right": "Geschmolzen rechts ({{block}})",
+        "depth_left": "Wärme aus dieser Tiefe, links ({{block}})",
+        "depth_right": "Wärme aus dieser Tiefe, rechts ({{block}})"
+      },
+      "chart": {
+        "melted": "Geschmolzen",
+        "time": "Zeit",
+        "heat": "Wärme aus der Fingerkuppe"
+      },
+      "change": {
+        "title": "Raum und Eiswürfel ändern",
+        "hint": "Stellen Sie den Raum wärmer oder kälter – die Blöcke nehmen seine Temperatur an – und den Eiswürfel grösser oder kleiner.",
+        "room": "Temperatur des Raums und der Blöcke",
+        "room_hint": "Wärmer als 0 °C, sonst schmilzt nichts.",
+        "cube": "Kante des Eiswürfels",
+        "cube_hint": "Er schmilzt von unten; ein höherer braucht länger.",
+        "fingers": "Die Fingerkuppe auf jedem Block",
+        "melts": "Bis der Würfel ganz geschmolzen ist"
+      },
+      "model": {
+        "intro": "Ihre Haut misst nicht die Temperatur des Blocks, sondern ihre eigene, dort, wo sie ihn berührt. Diese stellt sich sofort ein, wenn zwei Körper sich berühren – irgendwo zwischen ihren beiden Temperaturen, und zwar näher bei dem, der Wärme leichter abgibt oder aufnimmt.",
+        "effusivity": "Wie leicht ein Stoff an seiner Oberfläche Wärme abgibt oder aufnimmt, sagt seine Wärmeeindringzahl e: die Wurzel aus Wärmeleitfähigkeit, Dichte und Wärmekapazität, miteinander multipliziert. Aluminium hat rund 24 000 W·s½/(m²·K), Haut 1000, der Kunststoff 590, Schaumstoff 38.",
+        "contact": "Zwei Körper, die sich berühren, treffen sich an der Berührungsfläche sofort bei T_c, dem Mittel ihrer Temperaturen, gewogen mit ihren Wärmeeindringzahlen – und bleiben dort, solange beide dick genug sind. Auf Aluminium, dessen e 24-mal so gross ist wie das der Haut, fällt die Fingerkuppe von 33 auf 21.5 °C; auf Schaumstoff bleibt sie bei 32.6 °C.",
+        "flux": "Hält man die Oberfläche eines Blocks auf einer festen Temperatur T₀, fliesst Wärme heraus, zuerst viel, dann immer weniger: q fällt mit 1/√t. Zusammengezählt wächst die Wärme Q mit √t – in viermal so langer Zeit doppelt so viel.",
+        "ice": "Ein Eiswürfel bei 0 °C hält die Oberfläche der Platte auf 0 °C. Alle Wärme, die durchkommt, schmilzt Eis von unten, 333.55 kJ je Kilogramm. Auf Aluminium bei 21 °C sind das nach einer Minute 14.2 mm, auf dem Kunststoff 0.36 mm.",
+        "ratio": "Dieselbe Schicht braucht auf einem Block mit kleinerem e länger, und zwar mit dem Quadrat: e ist beim Aluminium 40-mal so gross wie beim Kunststoff, also braucht der Kunststoff rund 1600-mal so lange.",
+        "depth": "Die Wärme kommt aus dem Block, aus immer grösserer Tiefe: nach einer Minute aus etwa 15 cm im Aluminium, aus 6.5 mm im Kunststoff. So dick muss ein Block sein, damit die Rechnung gilt."
+      },
+      "symbols": {
+        "e": "Wärmeeindringzahl (Effusivität)",
+        "k": "Wärmeleitfähigkeit",
+        "rho": "Dichte",
+        "c": "spezifische Wärmekapazität",
+        "tc": "Temperatur an der Berührungsfläche",
+        "th": "Temperatur der Haut",
+        "tb": "Temperatur des Blocks",
+        "eh_eb": "Wärmeeindringzahl der Haut, des Blocks",
+        "q": "Wärmestrom durch die Oberfläche",
+        "Q": "Wärme, die bis zur Zeit t durchgekommen ist",
+        "t0": "Temperatur der Oberfläche, fest gehalten",
+        "t": "Zeit seit der Berührung",
+        "s": "von unten geschmolzene Schicht Eis",
+        "rho_ice": "Dichte von Eis, 917 kg/m³",
+        "L": "Schmelzwärme von Eis, 333.55 kJ/kg",
+        "t12": "Zeit für dieselbe Schicht auf Block 1 und auf Block 2",
+        "e12": "Wärmeeindringzahl von Block 1 und von Block 2",
+        "delta": "Tiefe, aus der die Wärme kommt (Eindringtiefe)",
+        "alpha": "Temperaturleitfähigkeit"
+      },
+      "sweet": {
+        "finger": "Der Trick: Ihr Finger ist ein schlechtes Thermometer, aber ein gutes Messgerät für Wärme, die abfliesst. Auf Aluminium verliert die Fingerkuppe in der ersten Sekunde 1.3 J je Quadratzentimeter, auf Schaumstoff 0.05 J, 26-mal weniger. Das Aluminium fühlt sich kalt an, weil es Ihnen die Wärme so schnell abnimmt.",
+        "ice": "Genau das tut es auch mit dem Eis: Es gibt seine eigene Wärme ebenso schnell her. Darum ist der Würfel auf dem Aluminium nach 4.5 Minuten ganz geschmolzen, auf dem Kunststoff in derselben Zeit noch kein Millimeter. «Kalt» heisst hier nicht kälter, sondern: gibt Wärme schnell weiter.",
+        "chart_hint": "Die Wärme, die eine Fingerkuppe bei {{hand}} °C in den ersten fünf Sekunden an jeden Block verliert, in J je Quadratzentimeter. Jede Kurve wächst mit √t; wie steil, bestimmt die Wärmeeindringzahl."
+      },
+      "computed": {
+        "system": "Hier wird nichts Schritt für Schritt gerechnet: Ein Körper, der viel dicker ist als die Tiefe, aus der seine Wärme in der betrachteten Zeit kommt, hat eine geschlossene Lösung der Wärmeleitungsgleichung (mit der Fehlerfunktion). Aus ihr folgen die Berührungstemperatur, der Wärmestrom und die geschmolzene Schicht als Formeln; die Seite setzt Zeit und Stoff ein.",
+        "data": "Wärmeleitfähigkeit, Dichte und Wärmekapazität der Blöcke stammen aus einer Datenbank für Stoffwerte (Thermtest), die der Haut aus einer Tabelle von Lasance (Electronics Cooling, 2007), die damit e = 1000 W·s½/(m²·K) ergibt wie die Tabelle der Wikipedia. Der Stahl ist rostfreier Stahl 304, das Glas ein mittleres Glas, der Kunststoff hartes PVC, das Holz Kiefer quer zur Faser, der Schaumstoff expandiertes Polystyrol.",
+        "check": "Die Tests der Seite rechnen die Berührung und das Eis ein zweites Mal Schritt für Schritt mit finiten Volumen und vergleichen; sie prüfen, dass Q mit √t wächst und q seine Ableitung ist. Gerechnet wird in Ihrem Browser, mit denselben Formeln wie im Rechenkern der Seite.",
+        "left_out": "Weggelassen: die Grösse der Blöcke (ein echter Block ist ein paar Zentimeter dick; nach einer Minute kommt die Wärme des Aluminiums aus 15 cm Tiefe, unter einem kleinen Würfel auch von der Seite – die Rechnung gilt nur, solange die Eindringtiefe kleiner ist als der Block); das Blut, das die Fingerkuppe von innen wärmt; eine raue Berührung, die einen Widerstand zwischen Hand und Block legt; das Schmelzwasser zwischen Eis und Platte; die Luft, die den Würfel auch von seinen anderen fünf Seiten wärmt – ohne sie bräuchte der Würfel auf dem Kunststoff in der Rechnung fast fünf Tage; Eis aus dem Tiefkühler, das kälter ist als 0 °C."
+      }
+    },
+    "checks": {
+      "cases": {
+        "contact": {
+          "contact": {
+            "title": "Der Finger auf dem Aluminium",
+            "setting": "Haut bei 33 °C (e = 1000), Aluminium bei 21 °C (e aus k, ρ und c der Datenbank).",
+            "reads": "Zwei halbunendliche Körper, die sich berühren, treffen sich bei T = (e₁T₁ + e₂T₂)/(e₁ + e₂), mit e = √(kρc).",
+            "why": "Prüft die Berührungstemperatur, die die Seite am Thermometer zeigt: 21.49 °C. Wer die Temperaturen ungewogen mittelte, käme auf 27 °C; wer mit der Wärmeleitfähigkeit statt mit e wöge, auf 21.02 °C."
+          },
+          "aluminium": {
+            "title": "Die Wärmeeindringzahl von Aluminium",
+            "setting": "Der Block aus Aluminium.",
+            "reads": "e = √(λρc_p); für Aluminium nennt die Tabelle 23.7 kJ/(m²·K·√s).",
+            "why": "Prüft die Stoffwerte und die Wurzel: Aus 225.94 W/(m·K), 2698 kg/m³ und 921 J/(kg·K) werden 23 694, 0.02 % unter der Tabelle."
+          },
+          "plastic": {
+            "title": "Die Wärmeeindringzahl von hartem PVC",
+            "setting": "Die Platte aus Kunststoff.",
+            "reads": "e = √(λρc_p); die Datenbank nennt für hartes PVC 594, die Wikipedia für PVC 0.6 kJ/(m²·K·√s).",
+            "why": "Prüft den Kunststoff, auf dem das Eis kaum schmilzt: 593.97 aus 0.251 W/(m·K), 1400 kg/m³ und 1004 J/(kg·K). Sein e geht im Quadrat in die Zeit zum Schmelzen ein."
+          },
+          "melted": {
+            "title": "Eine Minute Eis auf Aluminium",
+            "setting": "Aluminium bei 21 °C, das Eis bei 0 °C, nach 60 s.",
+            "reads": "Ein halbunendlicher Körper, dessen Oberfläche auf T₀ gehalten wird, gibt im Mittel über die Zeit t₁ den Wärmestrom q̄ = (2/√π)·k·(T_i − T₀)/√(α·t₁) ab; 1 kg Eis schmilzt mit 333.55 kJ.",
+            "why": "Prüft das Eis der Seite: 14.22 mm nach einer Minute, fast die Hälfte des 3-cm-Würfels. Ein vergessenes 2/√π oder √(πt) statt √(t/π) gäbe einen anderen Faktor.",
+            "step": "Die Wärme bis t₁ ist der mittlere Strom mal die Zeit, Q = q̄·t₁; sie schmilzt die Schicht Q/(ρ_Eis·L), mit der Dichte von Eis (917 kg/m³) und seiner Schmelzwärme."
+          },
+          "ratio": {
+            "title": "Kunststoff gegen Aluminium",
+            "setting": "Ein Millimeter Eis, einmal auf Aluminium, einmal auf Kunststoff, beide bei 21 °C.",
+            "reads": "Der Wärmestrom durch eine Oberfläche bei fester Temperatur ist q = k·ΔT/√(π·α·t) = e·ΔT/√(π·t).",
+            "why": "Prüft das Verhältnis, das die Seite unter dem Eis nennt: 1591-mal so lange, das Quadrat von 39.9. Mit e statt e² wären es nur 40.",
+            "step": "Die Wärme bis t wächst wie e·√t (die erste und die zweite Quelle). Dieselbe Wärme braucht darum t₂/t₁ = (e₁/e₂)², mit e = √(kρc) aus den Zeilen der Datenbank."
+          },
+          "depth": {
+            "title": "Wie tief die Wärme herkommt",
+            "setting": "Aluminium, nach 60 s.",
+            "reads": "Die Eindringtiefe ist ungefähr δ ≈ 2√(a·t), mit a der Temperaturleitfähigkeit; die Datenbank nennt für Aluminium 91 mm²/s.",
+            "why": "Prüft die Tiefe, die die Seite unter dem Eis zeigt: 14.77 cm nach einer Minute. So dick müsste der Block sein, damit die Rechnung gilt – ein Hinweis, wo sie aufhört."
+          }
+        }
+      },
+      "symbols": {
+        "contact_Tm": "Temperatur an der Berührungsfläche",
+        "contact_T12": "Temperaturen der beiden Körper, bevor sie sich berühren",
+        "contact_e12": "Wärmeeindringzahlen der beiden Körper",
+        "contact_e": "Wärmeeindringzahl (Effusivität)",
+        "contact_k": "Wärmeleitfähigkeit",
+        "contact_rho": "Dichte",
+        "contact_c": "spezifische Wärmekapazität",
+        "contact_s": "geschmolzene Schicht Eis",
+        "contact_qbar": "mittlerer Wärmestrom durch die Oberfläche",
+        "contact_Ti": "Temperatur des Blocks zu Beginn",
+        "contact_T0": "Temperatur der Oberfläche, auf den 0 °C des Eises gehalten",
+        "contact_alpha": "Temperaturleitfähigkeit",
+        "contact_t": "Zeit",
+        "contact_rho_ice": "Dichte von Eis",
+        "contact_L": "Schmelzwärme von Eis",
+        "contact_t12": "Zeit für dieselbe Schicht auf Block 1 und auf Block 2",
+        "contact_delta": "Eindringtiefe"
+      }
+    }
+  }
+}

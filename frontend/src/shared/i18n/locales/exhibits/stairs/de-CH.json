@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "stairs": {
+      "at": {
+        "clap": "Zehn Meter vor dem Fuss einer langen, steilen Steintreppe klatscht man einmal in die Hände. Zurück kommt kein einfaches Echo, sondern ein kurzes Zwitschern: ein Ton, der in weniger als einer Fünftelsekunde von hoch nach tief fällt.",
+        "steps": "Jede Stufe wirft das Klatschen zurück, jede ein wenig später als die darunter. So viele Echos so dicht hintereinander hört das Ohr nicht einzeln, sondern als Ton.",
+        "pyramid": "Berühmt ist die Treppe der Pyramide von Chichén Itzá in Mexiko, 92 Stufen, jede etwa 26 cm tief und hoch: Ihr Echo erinnert an den Ruf des Quetzals. Schon 1693 hörte Christiaan Huygens an einer Treppe im Garten von Chantilly einen Ton im Rauschen eines Springbrunnens."
+      },
+      "view_scene": "Die Treppe von der Seite, wer klatscht, das Klatschen auf dem Weg und die Echos der Stufen",
+      "view_chart": "Das Echo über der Zeit: das Klatschen, die Echos der Stufen und ihr Ton",
+      "view_trick": "Der Ton zweier Stufen über dem Winkel, unter dem man sie sieht",
+      "scene": {
+        "steps": "{{steps}} Stufen, {{tread}} cm tief, {{riser}} cm hoch"
+      },
+      "chart": {
+        "caption": "Oben das Klatschen und die Echos, eines je Stufe; unten der Ton je zweier benachbarter Echos, eins durch ihren Abstand, hell darüber die doppelte Frequenz. Gestrichelt: Stufen auf Ohrhöhe und längs der Treppe gesehen.",
+        "axis_time": "Zeit nach dem Klatschen bis",
+        "axis_hz": "Ton (Hz)",
+        "clap": "Klatschen",
+        "level_line": "auf Ohrhöhe",
+        "slope_line": "längs der Treppe"
+      },
+      "trick": {
+        "caption": "Jeder Punkt ist ein Paar benachbarter Stufen der Treppe oben, die Kurve die Regel: die Stufe auf die Blicklinie gelegt. Je höher man die Stufen sieht, desto länger der Umweg und desto tiefer der Ton. In der Ecke eine Stufe gross, die Blicklinie gestrichelt, der Umweg dick.",
+        "projected": "Umweg T·cos θ + H·sin θ",
+        "level": "auf Ohrhöhe",
+        "slope": "längs der Treppe",
+        "axis_angle": "Blickwinkel über Ohrhöhe",
+        "axis_hz": "Ton (Hz)"
+      },
+      "play": {
+        "title": "Klatschen und hören",
+        "hint": "«Klatschen» schickt den Knall zur Treppe; in Zeitlupe kommen die Echos Stufe um Stufe zurück. Mit «Ton» ist es in Echtzeit zu hören.",
+        "clap": "Klatschen",
+        "caption": "Der grosse Kreis ist das Klatschen auf dem Weg, die kleinen Bögen sind die Echos der Stufen auf dem Rückweg. Farbig sind die Stufen, deren Echo schon zurück ist.",
+        "sound_hint": "Das Klatschen und seine Echos, aus den Zeiten der Seite.",
+        "steps": "Stufen",
+        "steps_hint": "Chichén Itzá: 92",
+        "tread_m": "Auftritt, Tiefe einer Stufe",
+        "tread_m_hint": "Chichén Itzá 26.2 cm, Chantilly 45.9 cm",
+        "riser_m": "Steigung, Höhe einer Stufe",
+        "riser_m_hint": "Chichén Itzá 26.4 cm",
+        "distance_m": "Abstand zum Fuss der Treppe",
+        "distance_m_hint": "Bilsen: 10 m",
+        "ear_m": "Höhe von Händen und Ohr",
+        "ear_m_hint": "Bilsen: 1.8 m",
+        "first": "Erstes Echo",
+        "span": "Das Zwitschern dauert",
+        "from": "Ton am Anfang",
+        "to": "Ton am Ende",
+        "gap": "Ein Echo im Mittel alle",
+        "level": "Stufen auf Ohrhöhe, c/2T",
+        "slope": "Längs der Treppe",
+        "status": {
+          "ready": "Ein Klatschen: Das erste Echo kommt nach {{first}} ms vom Fuss der Treppe, das letzte nach {{last}} ms von Stufe {{steps}}.",
+          "out": "Das Klatschen ist auf dem Weg zur Treppe.",
+          "foot": "Stufe 1, am Fuss der Treppe, antwortet nach {{t}} ms.",
+          "step": "Stufe {{k}} antwortet nach {{t}} ms, {{gap}} ms nach der darunter: {{hz}} Hz.",
+          "done": "Alle {{steps}} Stufen haben geantwortet: Der Ton fiel von {{from}} auf {{to}} Hz, in {{span}} ms."
+        }
+      },
+      "model": {
+        "intro": "Das Klatschen ist ein kurzer Knall. Jede Stufe wirft ihn zurück; so rechnet Bilsen (2006) die Pyramide, als eine Folge von Reflexionen, jede Stufe ein Punkt, eine Stufe weiter hinten und höher als der vorige.",
+        "path": "Der Weg vom Ohr zum Punkt der (k + 1)-ten Stufe: k Auftritte weiter hinten, k Steigungen höher, nach Pythagoras; k = 0 ist der Fuss der Treppe am Boden.",
+        "arrival": "Das Echo ist zurück, wenn der Schall den Weg hin und zurück gelaufen ist, mit 343 m/s wie bei Bilsen, Luft von 20 °C.",
+        "pitch": "Zwei Echos im Abstand τ hört das Ohr als Ton der Frequenz 1/τ, die Wiederholungstonhöhe (Bilsen 1966); die Folge trägt auch die Vielfachen m/τ.",
+        "numbers": "An der Pyramide aus 10 m, das Ohr 1.8 m hoch: Das erste Echo kommt nach 59.2 ms, das letzte nach 236.1 ms. Dazwischen fällt der Ton von 795 auf 471 Hz, in 176.8 ms, im Mittel ein Echo alle 1.94 ms. Bilsen rechnet mit Stufen von 26.3 cm von 796 auf 471 Hz in 177 ms.",
+        "far_intro": "Warum er fällt: Von weitem gesehen liegen zwei benachbarte Stufen fast in derselben Richtung. Der Weg zur oberen ist um die Stufe länger, auf die Blicklinie gelegt (hergeleitet).",
+        "far": "Sieht man die Stufen unter dem Winkel θ über der Ohrhöhe, ist der Umweg T·cos θ + H·sin θ, hin und zurück doppelt; der Ton ist die Schallgeschwindigkeit durch diesen doppelten Umweg.",
+        "limits": "Auf Ohrhöhe zählt nur der Auftritt, längs der Treppe die ganze Schräge; dazwischen fällt der Ton.",
+        "limits_numbers": "An der Pyramide geben 26.2 cm Auftritt, hin und zurück 52.4 cm, 654.6 Hz; längs der 45° steilen Treppe die Schräge von 37.2 cm 461.1 Hz. Die Stufen unter dem Ohr sieht man von oben, ihr Umweg ist kürzer als der Auftritt: Deshalb beginnt das Zwitschern mit 795 Hz über c/2T.",
+        "harmonics": "Lubman (1998) rechnete mit c/T und c/√(T² + H²), 1310 und 922 Hz: den Weg einmal, nicht hin und zurück. Das ist die doppelte Frequenz, die zweite Harmonische, die eine Folge gleicher Echos auch trägt. Bilsen fand im Sonagramm der Aufnahme die zweite bis vierte Harmonische und vom Grundton selbst nichts; hören soll man nach ihm doch den Grundton."
+      },
+      "computed": {
+        "system": "Kein Zeitschritt: Jedes Echo hat seine Zeit in geschlossener Form. Die Seite rechnet für jede Stufe den Weg und die Zeit neu, sobald ein Regler sich bewegt, und daraus die Töne.",
+        "sum": "Was am Ohr ankommt, als Summe: das Klatschen und die N Echos, jedes ein gleich starker Knall.",
+        "solved": "Mit «Ton» spielt die Seite genau diese Summe: ein kurzes Knacken aus Rauschen für das Klatschen und eine schwächere Kopie davon zu jeder Ankunftszeit, in Echtzeit. Den Ton, den man hört, macht nur der Abstand der Kopien.",
+        "left_out": "Weggelassen: wie laut jedes Echo ist, denn jede Stufe streut je nach Frequenz und Winkel anders (Declercq und Kollegen rechnen das als Beugung); der Klang des Klatschens; das Echo des Bodens vor der Treppe; Temperatur und Wind; Hände und Ohr als ein Punkt; abgetretene Stufen, ihre Breite, die Brüstungen."
+      },
+      "sweet": {
+        "trick": "Jede Stufe ist weiter weg als die darunter, aber nur um das Stück der Stufe, das in Blickrichtung liegt. Unten, auf Ohrhöhe, ist das der Auftritt; weiter oben liegt auch die Steigung in Blickrichtung, und der Umweg wächst bis zur ganzen Schräge. Mehr Umweg heisst mehr Zeit zwischen zwei Echos, also ein tieferer Ton: Das Echo fällt.",
+        "numbers": "An der Pyramide sind 26.2 cm hin und zurück 1.53 ms, also 655 Hz; die Schräge von 37.2 cm 2.17 ms, also 461 Hz. In Chantilly hörte Huygens einen gleichbleibenden Ton, nach Bilsen 370 Hz, von Stufen 17 Zoll tief."
+      },
+      "symbols": {
+        "r": "Weg vom Ohr zum Punkt der Stufe k",
+        "x": "Abstand des Ohrs vom Fuss der Treppe",
+        "y": "Höhe des Ohrs über dem Boden",
+        "T": "Auftritt, Tiefe einer Stufe",
+        "H": "Steigung, Höhe einer Stufe",
+        "k": "Nummer der Stufe, vom Fuss an ab 0 gezählt",
+        "N": "Zahl der Stufen",
+        "t": "Zeit, nach der das Echo der Stufe k zurück ist",
+        "c": "Schallgeschwindigkeit",
+        "f": "Ton zweier benachbarter Echos",
+        "m": "Nummer der Harmonischen",
+        "theta": "Winkel, unter dem man die Stufen über der Ohrhöhe sieht",
+        "f_far": "Ton zweier Stufen, von weitem gesehen",
+        "phi": "Steigungswinkel der Treppe",
+        "s": "Schalldruck am Ohr über der Zeit",
+        "delta": "ein kurzer Knall (Dirac-Stoss)",
+        "a": "Stärke eines Echos gegen das Klatschen",
+        "t_now": "Zeit nach dem Klatschen"
+      }
+    },
+    "checks": {
+      "cases": {
+        "stairs": {
+          "bilsen": {
+            "title": "Bilsens Pyramide, erster Ton: 796.38 Hz",
+            "setting": "92 Stufen, 26.3 cm tief und hoch; der Fuss 9.959 m vor dem Ohr, das Ohr 1.841 m hoch: Bilsens Stufe 0 auf Ohrhöhe, 11.8 m entfernt, ist die achte der Seite.",
+            "reads": "Bilsen: Die Stufen sind von −7 bis 84 nummeriert, 0 auf Ohrhöhe. Der Weg zur Stufe n ist S(n) = √((11.8 + n·0.263)² + (n·0.263)²); mit 343 m/s ist das Echo nach T(n) = 2·S(n)/343 zurück; zwei Echos liegen τ(n) = T(n + 1) − T(n) auseinander, der Grundton ist 1/τ(n), seine Harmonischen m/τ(n). Er fällt in 177 ms von 796 auf 471 Hz. Das Ohr steht 1.8 m hoch, 10 m vor dem Fuss. Wikipedia: Die Wiederholungstonhöhe ist der Kehrwert der Verzögerung, RP = 1/T.",
+            "why": "Prüft den Ton der ersten beiden Echos, vom Boden und der Stufe darüber, gegen Bilsens Gleichungen von Hand: 796.38 Hz, sein 796. Erlaubt: 10⁻⁹."
+          },
+          "bilsen_end": {
+            "title": "Bilsens Pyramide, letzter Ton: 471.32 Hz",
+            "setting": "Bilsens Pyramide wie oben: 92 Stufen zu 26.3 cm, das Ohr 1.841 m hoch, 9.959 m vor dem Fuss.",
+            "reads": "Bilsen: Der Weg zur Stufe n ist S(n) = √((11.8 + n·0.263)² + (n·0.263)²), n von −7 bis 84; das Echo ist nach T(n) = 2·S(n)/343 zurück, der Grundton ist 1/(T(n + 1) − T(n)). Er fällt in 177 ms von 796 auf 471 Hz.",
+            "why": "Prüft den Ton der obersten beiden Stufen, n = 83 und 84, gegen Bilsens Gleichungen von Hand: 471.32 Hz, sein 471. Erlaubt: 10⁻⁹."
+          },
+          "span": {
+            "title": "Bilsens Pyramide: 176.84 ms Zwitschern",
+            "setting": "Bilsens Pyramide wie oben: 92 Stufen zu 26.3 cm, das Ohr 1.841 m hoch, 9.959 m vor dem Fuss.",
+            "reads": "Bilsen: Das Echo der Stufe n ist nach T(n) = 2·S(n)/343 zurück. Der Grundton fällt in einer Zeitspanne von 177 ms von 796 auf 471 Hz; diese ist die Summe aller einzelnen Abstände.",
+            "why": "Prüft, wie lange das Zwitschern dauert, vom Fuss bis zur obersten Stufe: T(84) − T(−7), die Summe aller 91 Abstände, 176.84 ms, Bilsens 177 ms. Erlaubt: 10⁻⁹."
+          },
+          "lubman": {
+            "title": "Lubmans Ende: 922.19 Hz, die doppelte Frequenz",
+            "setting": "Die Treppe der Seite: Lubmans Stufen, 26.2 cm tief und 26.4 cm hoch.",
+            "reads": "Lubman: Der Abstand der Echos ist proportional zum Auftritt T, die Frequenz etwa f = c/T, c etwa 343 m/s; im Grenzfall ist er proportional zur Hypotenuse aus Auftritt und Steigung. Gemessen: Auftritt 26.2 cm, gibt etwa 1310 Hz am Anfang; Steigung 26.4 cm, eine Hypotenuse von 37.3 cm und am Ende 922 Hz. Bilsen: Das Sonagramm zeigt Energie bei der zweiten, dritten und vierten Harmonischen eines gleitenden, fehlenden Grundtons.",
+            "why": "Prüft die zweite Harmonische der Seite längs der Treppe, 2·c/(2·√(T² + H²)), gegen Lubmans c/√(T² + H²) von Hand: 922.19 Hz. Lubman zählt den Weg einmal, das Echo läuft ihn hin und zurück: Seine Frequenzen sind das Doppelte des Grundtons. Seine Hypotenuse ist 37.19 cm, nicht 37.3 cm; mit ihr ergeben sich seine 922 Hz. Erlaubt: 10⁻¹²."
+          },
+          "chantilly": {
+            "title": "Chantilly: 373.6 Hz statt gemessener 369.8 Hz",
+            "setting": "Huygens' Stufen, 17 Zoll zu 27 mm, 45.9 cm tief; zehn Stufen, sonst wie auf der Seite.",
+            "reads": "Huygens (1693): Jedes Geräusch des Brunnens kommt von jeder Stufe umso später ans Ohr, je weiter sie weg ist, um die Zeit, in der die Luft die Breite einer Stufe hin und zurück läuft; er mass sie mit 17 Zoll. Bilsen: In seiner Aufnahme von 1993 kommen die ersten 9 Stufenechos in 24.337 ms, im Mittel 2.704 ms auseinander; mit 459 mm und 340 m/s rechnet er 2.7 ms und 370 Hz. Wikipedia: Schall läuft bei 20 °C mit etwa 343 m/s.",
+            "why": "Prüft den Ton flach gesehener Stufen, c/(2T), gegen die Aufnahme: 1/2.704 ms sind 369.8 Hz, die Seite gibt 373.6 Hz, 1.0 % mehr. Erlaubt: 2 %, denn Bilsen rechnet mit 340 m/s, die Seite mit 343 m/s, 0.9 % mehr, und Huygens' Zoll mit 27 mm."
+          },
+          "far_field": {
+            "title": "Von weitem: 524.84 Hz aus der Stufe auf der Blicklinie",
+            "setting": "Die Treppe der Seite aus 50 m: die obersten beiden Stufen 77 m entfernt.",
+            "reads": "Bilsen: Der Weg zur Stufe nach Pythagoras, das Echo nach dem doppelten Weg mit 343 m/s zurück, der Ton der Kehrwert des Abstands zweier Echos. Lubman: Im Grenzfall ist der Abstand der Echos proportional zur Hypotenuse aus Auftritt und Steigung.",
+            "why": "Prüft den letzten Ton der Seite gegen die Regel des Tricks, die Stufe auf die Blicklinie zur Mitte zwischen den beiden Stufen gelegt: 524.84 Hz. Erlaubt: 3·10⁻⁵, denn die Regel lässt Glieder der Grössenordnung (L/r)² weg, hier (0.37 m/77 m)² = 2·10⁻⁵.",
+            "step": "Keine Quelle nennt die Regel so. Liegen zwei Punkte eine Stufe (T, H) auseinander, weit weg in der Richtung θ über der Ohrhöhe, ist der Weg zum oberen um die Projektion der Stufe auf diese Richtung länger: T·cos θ + H·sin θ. Hin und zurück ist das doppelt, also f = c/(2·(T·cos θ + H·sin θ)); für θ = 0 Lubmans Auftritt, längs der Treppe seine Hypotenuse."
+          }
+        }
+      },
+      "symbols": {
+        "stairs_S": "Weg vom Ohr zur Stufe n",
+        "stairs_n": "Bilsens Nummer der Stufe, 0 auf Ohrhöhe",
+        "stairs_Tn": "Zeit, nach der das Echo der Stufe n zurück ist",
+        "stairs_tau": "Abstand zweier Echos",
+        "stairs_fm": "m-te Harmonische des Tons",
+        "stairs_m": "Nummer der Harmonischen",
+        "stairs_dt": "Dauer des Zwitscherns",
+        "stairs_c": "Schallgeschwindigkeit",
+        "stairs_T": "Auftritt, Tiefe einer Stufe",
+        "stairs_H": "Steigung, Höhe einer Stufe",
+        "stairs_f": "Ton",
+        "stairs_flevel": "Ton flach gesehener Stufen",
+        "stairs_theta": "Blickwinkel über der Ohrhöhe"
+      }
+    }
+  }
+}

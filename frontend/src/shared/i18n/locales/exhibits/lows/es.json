@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "lows": {
+      "at": {
+        "chart": "Un mapa del tiempo con una borrasca en el centro. A lo largo de cada línea la presión del aire es la misma; cuanto más juntas están las líneas, con más fuerza empuja el aire hacia dentro. Alrededor hay porciones de aire, todas en reposo, una de ellas en color.",
+        "try": "Usted suelta el aire. En el ecuador va derecho al centro. En nuestra latitud se desvía y da vueltas: en sentido antihorario en el hemisferio norte, en sentido horario en el sur."
+      },
+      "view_map": "Mapa del tiempo: las líneas de igual presión en torno a una borrasca, porciones de aire en camino y la suya en color",
+      "view_forces": "Su porción de aire con el viento y las fuerzas que actúan sobre ella",
+      "view_trick": "Distancia de su porción de aire al centro durante tres días, comparada con una Tierra que no gira",
+      "scene": {
+        "low": "B",
+        "clock": "tras {{h}} h"
+      },
+      "play": {
+        "title": "Soltar el aire",
+        "hint": "Suelte el aire a 47,5° norte y después en el ecuador. Donde toque el mapa, empieza su porción de aire.",
+        "north": "{{deg}}° norte",
+        "equator": "Ecuador",
+        "south": "{{deg}}° sur",
+        "latitude": "Latitud",
+        "latitude_hint": "Negativa: al sur del ecuador. Las marcas son 47,5° norte y sur y el ecuador. Una borrasca en el ecuador es un experimento mental; en la realidad apenas se forman allí torbellinos, porque el giro de la Tierra desvía demasiado poco.",
+        "drag": "Rozamiento del suelo",
+        "drag_hint": "Cuánta de su velocidad perdería el aire en una hora si siguiera frenándose con la misma fuerza. 0: muy por encima del suelo. La marca de 22 da, a 47,5° de latitud, un ángulo de 30°, como en promedio sobre tierra.",
+        "depth": "Profundidad de la borrasca",
+        "depth_hint": "Cuánto más baja es la presión en el centro que lejos, donde es de 1015 hPa.",
+        "start": "Inicio de su porción de aire",
+        "start_hint": "Su distancia al centro. También puede tocar el mapa.",
+        "caption": "2400 por 1800 km, el norte está arriba. Las líneas de igual presión van de 2,5 en 2,5 hPa. En color: su porción de aire y su camino. Lo que alcanza el círculo discontinuo, a 50 km del centro, ha llegado.",
+        "slope_tile": "Gradiente de presión al inicio",
+        "straight_tile": "Viento con líneas rectas",
+        "round_tile": "Viento que gira allí",
+        "crossing_tile": "Ángulo con líneas rectas",
+        "fastest_tile": "Viento más rápido",
+        "nearest_tile": "Lo más cerca del centro",
+        "arrived_tile": "En el centro tras",
+        "swing_tile": "Una oscilación",
+        "status": {
+          "ready": "El aire está en reposo, su porción a {{r}} km del centro. Suéltelo.",
+          "moving": "Tras {{h}} h: {{v}} km/h, a {{r}} km del centro.",
+          "left": "Su porción de aire rodea la borrasca en sentido antihorario.",
+          "right": "Su porción de aire rodea la borrasca en sentido horario.",
+          "in": "Su porción de aire va hacia el centro.",
+          "out": "Su porción de aire vuelve a alejarse.",
+          "arrived": "Tras {{h}} h su porción de aire está en el centro, a {{v}} km/h. Desde allí solo podría seguir hacia arriba.",
+          "ended": "Han pasado tres días y su porción de aire no está en el centro: está a {{r}} km de él, y lo más cerca que estuvo fue a {{near}} km."
+        }
+      },
+      "forces": {
+        "wind": "Viento",
+        "pressure": "Presión, hacia la borrasca",
+        "coriolis": "Fuerza de Coriolis",
+        "drag": "Rozamiento",
+        "caption": "Su porción de aire, el norte está arriba. La flecha ancha es el viento, las estrechas son las fuerzas sobre un kilogramo de aire. Línea discontinua: la dirección de la línea de igual presión."
+      },
+      "trick": {
+        "axis_time": "horas",
+        "axis_distance": "km al centro",
+        "still": "en el ecuador, sin rozamiento",
+        "aloft": "en la latitud elegida, sin rozamiento",
+        "own": "como está ajustado",
+        "caption": "La distancia de su porción de aire al centro, hora tras hora. Un punto al final de una línea: ha llegado."
+      },
+      "model": {
+        "intro": "Sobre cada kilogramo de aire actúan tres fuerzas: la presión lo empuja hacia la borrasca, la fuerza de Coriolis lo desvía de través a su movimiento y, cerca del suelo, el rozamiento lo frena. La fuerza de Coriolis es ficticia: solo existe porque giramos con la Tierra.",
+        "forces": "Cuanto más juntas están las líneas de igual presión (isobaras), con más fuerza empuja la presión. La fuerza de Coriolis crece con el viento y con la latitud. En el hemisferio norte apunta a la derecha, en el sur a la izquierda, y en el ecuador es nula.",
+        "numbers": "En la borrasca de esta página la presión baja 2,3 hPa en 100 km, a 600 km del centro. Eso empuja cada kilogramo de aire con 1,9 mN, una cincomilésima parte de su peso. Es poco, pero actúa durante horas.",
+        "straight": "Si las líneas fueran rectas, la presión y la fuerza de Coriolis se equilibrarían exactamente con este viento. Se llama viento geostrófico y sopla a lo largo de las líneas. Para el gradiente anterior son 65 km/h. En los trópicos la fórmula no sirve, porque allí f es pequeña; por debajo de 10° de latitud esta página deja la casilla vacía.",
+        "round": "En torno a una borrasca vale el signo más: una parte de la presión tiene que mantener el aire en su círculo, y el viento es más lento, 53 en vez de 65 km/h. En torno a un anticiclón vale el signo menos: allí es más rápido y gira al revés.",
+        "high": "Para un anticiclón la ecuación solo tiene solución mientras la presión no baje demasiado deprisa: a 500 km del centro y 47,5° de latitud, como máximo 1,7 hPa en 100 km. Para una borrasca no existe ese límite. Por eso allí las líneas pueden apretarse, y allí hay temporal.",
+        "drag": "Junto al suelo el rozamiento frena; aquí crece en proporción al viento. El viento más lento se desvía menos y sopla en oblicuo sobre las líneas, hacia la presión baja. Con líneas rectas el ángulo es α. Sobre tierra es en promedio de unos 30°, sobre el mar casi siempre menor.",
+        "rising": "Así, junto al suelo entra aire en la borrasca desde todos lados. Tiene que subir, se enfría al hacerlo y se forman nubes y lluvia. La borrasca solo perdura si en la altura sale al menos otro tanto de aire.",
+        "turning": "Que el aire sin rozamiento nunca llegue al centro es cuestión de giro. El aire en reposo a la distancia R ya gira con la Tierra. Al acercarse al centro tiene que dar vueltas más deprisa, como una patinadora que recoge los brazos: a la distancia r, con esta velocidad.",
+        "turning_numbers": "Para pasar de 600 a 300 km necesitaría 174 km/h. Pero la borrasca de esta página solo puede darle 123 km/h en ese camino. A 388 km se acaba.",
+        "bath": "En el desagüe de una bañera el giro de la Tierra no decide nada: allí todo termina en minutos, y la fuerza de Coriolis necesita horas."
+      },
+      "computed": {
+        "system": "El modelo son cuatro ecuaciones diferenciales de primer orden para cada porción de aire, dos para el lugar y dos para la velocidad.",
+        "motion": "La porción de aire se acelera hacia la borrasca, se desvía de través a su movimiento y se frena. Parte del reposo. La forma de la borrasca es elección de esta página: plana en el centro, con la mayor pendiente a 500 km de él.",
+        "solved": "El navegador calcula tres días con el método de Runge y Kutta, en pasos de cinco minutos. Como la borrasca es redonda, basta un camino para cada distancia; las demás porciones siguen el mismo, solo que girado.",
+        "swing": "El aire que se suelta no acierta de entrada con el viento equilibrado. Oscila en torno a él, sin rozamiento para siempre. Con líneas rectas una oscilación dura 2π/f: 16,2 horas a 47,5° de latitud, 12,0 en el polo. En torno a una borrasca va más rápido. El rozamiento apaga la oscilación.",
+        "left_out": "Se omite: que el aire que entra llena la borrasca, pues aquí la presión está dada y no cambia; que el aire sube y baja; que f cambia de sur a norte a través de la borrasca; que el rozamiento real crece más deprisa que el viento y disminuye con la altura; que las borrascas se desplazan y tienen frentes. Un mapa del tiempo real no muestra borrascas redondas."
+      },
+      "sweet": {
+        "trick": "Lo que cierra el paso hacia el centro es el giro de la Tierra. Apenas la presión pone el aire en movimiento, la fuerza de Coriolis lo desvía, hacia la derecha en el hemisferio norte, y tanto más cuanto más rápido va. Pronto el viento sopla de través a la presión: la presión empuja hacia dentro, la fuerza de Coriolis se opone hacia fuera.",
+        "numbers": "En este modelo, el aire que se suelta a 600 km de una borrasca de 20 hPa está en el centro tras 6,7 horas en el ecuador, sin rozamiento. A 47,5° de latitud, sin rozamiento, nunca se acerca a menos de 388 km. Junto al suelo se frena y se desvía menos; entonces su camino va hacia dentro en espiral, con el rozamiento sobre tierra en 51 horas.",
+        "rule": "De ahí sale una regla que lleva el nombre del neerlandés Buys Ballot: en el hemisferio norte, quien tiene el viento a la espalda tiene la borrasca a la izquierda, junto al suelo algo hacia delante. En el hemisferio sur está a la derecha."
+      },
+      "symbols": {
+        "ap": "empuje de la presión sobre un kilogramo de aire",
+        "aC": "fuerza de Coriolis sobre un kilogramo de aire",
+        "rho": "densidad del aire, aquí 1,2",
+        "slope": "gradiente de presión de través a las líneas",
+        "v": "viento",
+        "f": "parámetro de Coriolis",
+        "Omega": "giro de la Tierra, 7,292·10⁻⁵",
+        "phi": "latitud",
+        "vg": "viento geostrófico, a lo largo de las líneas",
+        "r": "distancia al centro",
+        "aR": "rozamiento sobre un kilogramo de aire",
+        "K": "intensidad del rozamiento",
+        "alpha": "ángulo entre el viento y líneas rectas",
+        "vtheta": "velocidad en torno al centro",
+        "R": "distancia a la que el aire estaba en reposo",
+        "xy": "lugar de la porción de aire, hacia el este y hacia el norte",
+        "uw": "velocidad hacia el este y hacia el norte",
+        "P": "empuje de la presión por metro de distancia",
+        "dp": "profundidad de la borrasca",
+        "a": "distancia a la que la borrasca tiene la mayor pendiente, 500 km"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lows": {
+          "swing": {
+            "title": "Una oscilación, f = 10⁻⁴ 1/s: 17,45 h",
+            "setting": "43,3° de latitud, sin rozamiento.",
+            "reads": "Soltado desde el reposo, el viento nunca alcanza el equilibrio, gira en torno al viento geostrófico. Una oscilación inercial así dura 2π/f, 17,45 h en el ejemplo.",
+            "why": "Comprueba el giro de la Tierra y la latitud. A mano: 2π entre 10⁻⁴ 1/s, entre 3600."
+          },
+          "straight": {
+            "title": "2,5 hPa en 100 km: 18,9 m/s",
+            "setting": "49,0° de latitud, a 500 km de una borrasca de 20,6 hPa.",
+            "reads": "La presión baja 2 kPa en 800 km, la densidad es de 1,2 kg/m³ y f = 1,1·10⁻⁴ 1/s. El viento geostrófico es de 18,9 m/s.",
+            "why": "Comprueba el gradiente de presión de la borrasca y el viento con líneas rectas. La profundidad se elige para que el gradiente al inicio sea el del ejemplo. A mano: 0,0025 Pa/m entre 1,2 y entre 1,1·10⁻⁴."
+          },
+          "round": {
+            "title": "En torno a una borrasca: 8,54 en vez de 10 m/s",
+            "setting": "43,3° de latitud, a 500 km de una borrasca de 9,9 hPa.",
+            "reads": "Con líneas rectas serían 10 m/s, f es 10⁻⁴ 1/s, el círculo tiene un radio de 500 km: el viento en torno a la borrasca es de 8,54 m/s.",
+            "why": "Comprueba que el viento en torno a una borrasca es más lento que con líneas rectas. A mano: 25 · (√1,8 − 1)."
+          },
+          "drag": {
+            "title": "Rozamiento en un día con térmicas: 31,4°",
+            "setting": "43,3° de latitud, rozamiento 22 % por hora.",
+            "reads": "Con b_D = 1,83·10⁻³, w_B = 50 m/s, z_i = 1,5 km y f = 10⁻⁴ 1/s, el viento cruza las líneas con un ángulo de 31,4°. Sobre tierra son en promedio unos 30°.",
+            "why": "Comprueba el rozamiento frente al giro de la Tierra. A mano: K = 1,83·10⁻³ · 50/1500 = 6,1·10⁻⁵ 1/s, así que tan α = 0,61."
+          },
+          "nearest": {
+            "title": "Sin rozamiento, no más cerca de 388 km",
+            "setting": "47,5° de latitud, sin rozamiento, a 600 km de una borrasca de 20 hPa.",
+            "reads": "La fuente da las ecuaciones del movimiento hacia el centro y de través.",
+            "why": "Comprueba todo el camino, calculado paso a paso.",
+            "step": "De través la presión no empuja, así que r·v + f·r²/2 no cambia, y la velocidad en torno al centro es f·(R² − r²)/2r. Lo más cerca está donde eso es toda la velocidad que le ha dado la presión."
+          },
+          "equator": {
+            "title": "En el ecuador, hasta el centro: 41,2 m/s",
+            "setting": "En el ecuador, sin rozamiento, a 600 km de una borrasca de 20 hPa.",
+            "reads": "Sin el giro de la Tierra el aire fluiría por el camino más recto e igualaría pronto las diferencias de presión.",
+            "why": "Comprueba el camino libre hacia la borrasca.",
+            "step": "Con f = 0 la diferencia de presión recorrida se vuelve energía de movimiento, v²/2 = Δp/ρ. De 600 a 50 km son 10,2 hPa, es decir, 41,2 m/s o 148 km/h."
+          }
+        }
+      },
+      "symbols": {
+        "lows_T": "duración de una oscilación",
+        "lows_f": "parámetro de Coriolis",
+        "lows_Omega": "giro de la Tierra, 7,292·10⁻⁵",
+        "lows_phi": "latitud",
+        "lows_vg": "viento geostrófico",
+        "lows_rho": "densidad del aire, 1,2",
+        "lows_slope": "gradiente de presión",
+        "lows_v": "viento",
+        "lows_r": "distancia al centro",
+        "lows_alpha": "ángulo entre el viento y líneas rectas",
+        "lows_K": "intensidad del rozamiento",
+        "lows_bD": "coeficiente de rozamiento en un día con térmicas",
+        "lows_wB": "velocidad que da el empuje de las térmicas",
+        "lows_zi": "altura de la capa de aire junto al suelo",
+        "lows_rn": "distancia mínima al centro",
+        "lows_R": "distancia al inicio",
+        "lows_dp": "profundidad de la borrasca, 2000",
+        "lows_a": "distancia a la que la borrasca tiene la mayor pendiente, 500 km"
+      }
+    }
+  }
+}

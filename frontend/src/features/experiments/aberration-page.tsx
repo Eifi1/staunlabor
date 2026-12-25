@@ -10,6 +10,7 @@ import { AberrationComputed, AberrationModel, AberrationTrick } from "./aberrati
 import { FourStarsView, RainView, SkyView } from "./aberration-views";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/aberration";
 import { ExhibitFrame } from "./exhibit-frame";
 import { dateText } from "./parallax-views";
 import { useRunning } from "./play";
@@ -87,6 +88,7 @@ export function AberrationPage() {
   return (
     <ExhibitFrame
       exhibit="aberration"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.aberration.at.rain")}</p>

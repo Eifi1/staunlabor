@@ -1,0 +1,189 @@
+{
+  "experiments": {
+    "catalyst": {
+      "at": {
+        "honeycomb": "En el tubo de escape de un coche de gasolina hay un bloque de cerámica de un palmo escaso, con miles de canales finos. Sus paredes llevan una capa con un poco de platino, paladio y rodio. El gas pasa en una fracción de segundo, y después falta casi todo el veneno. Los metales siguen ahí.",
+        "page": "Aquí sigue usted dos venenos: el monóxido de carbono (CO), al que le falta un átomo de oxígeno, y el óxido nítrico (NO), que puede ceder uno. Usted decide lo caliente que está el panal, cuánto aire recibe el motor y si la pared está recubierta."
+      },
+      "view_scene": "Cinco canales del panal vistos de lado: por la izquierda entran monóxido de carbono y óxido nítrico, por la derecha salen dióxido de carbono y nitrógeno, tanto más cuanto más caliente está la pared recubierta",
+      "view_heat": "Monóxido de carbono convertido según la temperatura: con recubrimiento la curva sube de golpe poco por encima de 200 grados; sin él, solo muy por encima de 600 grados",
+      "view_mix": "Parte convertida de ambos gases según la relación de aire: con poco aire sobra monóxido de carbono, con demasiado sobra óxido nítrico; solo cerca de 1 desaparecen los dos",
+      "view_hill": "Dos colinas con el mismo principio y el mismo final: el camino en el gas solo es alto, el del recubrimiento es más bajo",
+      "scene": {
+        "state": "{{degrees}} °C, λ = {{air}}",
+        "out": "convertido: CO {{co}} %, NO {{no}} %",
+        "coated": "pared recubierta",
+        "bare": "cerámica desnuda",
+        "in": "del motor",
+        "leaves": "al escape"
+      },
+      "heat": {
+        "axis": "CO convertido, %",
+        "foot": "temperatura, °C",
+        "coated": "con recubrimiento",
+        "bare": "cerámica desnuda",
+        "caption": "El anillo muestra su ajuste. Ambas curvas valen para su relación de aire y su tiempo en el canal."
+      },
+      "mix": {
+        "axis": "convertido, %",
+        "foot": "relación de aire λ",
+        "co": "monóxido de carbono",
+        "no": "óxido nítrico",
+        "caption": "A la izquierda de 1 falta aire, a la derecha sobra. Los puntos muestran su ajuste."
+      },
+      "hill": {
+        "bare": "gas solo: {{height}} kJ/mol",
+        "coated": "capa: {{height}} kJ/mol",
+        "start": "CO y oxígeno",
+        "end": "dióxido de carbono",
+        "caption": "La altura de las colinas está a escala; la profundidad del valle de la derecha, no: en realidad allí se baja mucho más."
+      },
+      "play": {
+        "title": "Limpie el gas de escape",
+        "hint": "Caliente el panal hasta que desaparezcan los dos venenos. Cambie después un poco el aire y quite el recubrimiento.",
+        "caption": "Cinco de unos {{channels}} canales, muy ampliados y a cámara lenta. Dos NO dan un N₂. No se dibujan el oxígeno restante, el vapor de agua ni el nitrógeno del aire.",
+        "cold": "Frío: {{degrees}} °C",
+        "warm": "Caliente: {{degrees}} °C",
+        "wall": "Pared",
+        "coated": "recubierta",
+        "bare": "cerámica desnuda",
+        "temperature": "Temperatura",
+        "temperature_hint": "Aquí el gas y la pared se toman por igual de calientes.",
+        "air": "Relación de aire λ",
+        "air_hint": "Con 1 el motor recibe justo el aire que la gasolina necesita para arder; con 0,98 es un 2 % menos.",
+        "time": "Tiempo en el canal",
+        "time_hint": "Es lo que el gas permanece en el panal. Cuanto más rápido gira el motor, menos.",
+        "converted_co": "CO convertido",
+        "converted_no": "NO convertido",
+        "light_off": "Medio CO menos desde",
+        "barrier": "Altura de la colina",
+        "bare_half": "Medio CO menos solo por calor en",
+        "area": "Superficie de todos los canales",
+        "units": {
+          "milliseconds": "ms",
+          "seconds": "s",
+          "minutes": "min",
+          "hours": "h",
+          "days": "días",
+          "years": "años",
+          "aeons": "más de un millón de años"
+        },
+        "status": {
+          "bare": "Sin recubrimiento arde el {{co}} % del CO a {{degrees}} °C. El NO pasa sin cambiar.",
+          "cold": "A {{degrees}} °C el recubrimiento aún está demasiado frío: solo convierte el {{co}} % del CO.",
+          "lighting": "A {{degrees}} °C el catalizador empieza a actuar: están convertidos el {{co}} % del CO y el {{no}} % del NO.",
+          "rich": "Falta aire: el {{co_left}} % del CO no encuentra oxígeno. Del NO está convertido el {{no}} %.",
+          "lean": "Sobra aire: el CO toma el oxígeno del aire y queda el {{no_left}} % del NO.",
+          "right": "Bastante caliente y con la mezcla justa: están convertidos el {{co}} % del CO y el {{no}} % del NO."
+        }
+      },
+      "sweet": {
+        "hill": "El truco es un camino más bajo. El CO y el oxígeno también se convertirían solos en dióxido de carbono, pero hay una colina en medio: antes tienen que aflojarse unos enlaces. Sobre el platino eso es más fácil. En este modelo, la colina mide allí solo 107 en vez de 167 kJ/mol, y la cruzan muchas más partículas.",
+        "stays": "En este modelo, a 220 °C medio CO ha desaparecido en el recubrimiento al cabo de treinta y tres milésimas de segundo. Solo con calor, a la misma temperatura, harían falta unos once meses. Pero el catalizador no empuja: solo acelera lo que también ocurriría por sí solo, y no cambia el punto en que una reacción acabaría deteniéndose. Y no se gasta. Cada sitio del metal vuelve a quedar libre y acoge a las partículas siguientes.",
+        "pair": "En el coche hay además un segundo ardid. A un veneno le sobra un átomo de oxígeno, al otro le falta uno, y en el recubrimiento se lo pasan. Las cuentas solo salen si el motor no recibe ni demasiado aire ni demasiado poco. Por eso una sonda mide el oxígeno en el escape y la inyección se ajusta a ella."
+      },
+      "model": {
+        "intro": "En el metal las partículas se posan, aflojan sus enlaces, intercambian oxígeno y vuelven a soltarse.",
+        "reactions": "El monóxido de carbono toma el oxígeno donde lo encuentra: del oxígeno libre del gas de escape o del óxido nítrico. En ambos casos se convierte en dióxido de carbono, y del óxido nítrico queda nitrógeno como el del aire.",
+        "arrhenius": "Así de rápido trabaja la pared recubierta, según la ley de Arrhenius: cuanto más alta es la colina E, más ayuda el calor. El factor de delante se ha elegido aquí para que a 220 °C desaparezca medio CO, como indica un curso universitario para catalizadores nuevos.",
+        "conversion": "A lo largo del canal se convierte en cada instante la misma parte de lo que aún queda y encuentra pareja.",
+        "steep": "Por eso un catalizador arranca de golpe en vez de mejorar poco a poco: en el modelo está convertido el 20 % a 200 °C y el 95 % a 250 °C. La cerámica desnuda no llega a la mitad en el mismo tiempo hasta los 749 °C. Las curvas reales suben con más suavidad, porque el gas tiene que llegar primero a la pared y entrar en la capa.",
+        "window": "El aire tiene que ser el justo con un margen de medio por ciento. Solo de λ = 0,995 a 1,0035 se convierte en el modelo al menos el 80 % de ambos gases. Con un 3 % de aire de menos, el 40 % del CO aún encuentra oxígeno; con un 3 % de más, aún se convierte el 5 % del NO.",
+        "surface": "Como todo ocurre en la pared, hace falta mucha pared. Este panal tiene unos 5400 canales y 2,4 m² de pared. La capa rugosa que lleva encima aumenta la superficie varios miles de veces más. Así bastan de 0,8 a 2 g de metal precioso para un coche entero.",
+        "enzyme": "También las células vivas trabajan con catalizadores, las enzimas:",
+        "engine": "De dónde viene el gas de escape se ve en:"
+      },
+      "computed": {
+        "closed": "No hacen falta pasos de tiempo: la conversión, la temperatura y la mezcla están en fórmulas cerradas. Solo la temperatura a la que ha desaparecido medio CO se busca partiendo por la mitad.",
+        "bare": "Así de rápido arde el CO en el gas caliente y húmedo sin pared. Dryer y Glassman lo midieron en 1973 entre 757 y 957 °C. Por debajo la fórmula solo se prolonga, también para los once meses. En la pared recubierta la página suma los dos caminos.",
+        "shares": "Si falta aire, se cuenta: la gasolina, calculada como octano, necesita 25 átomos de oxígeno para 64 partículas de gas de escape, es decir, 0,39 por partícula. Si sobra aire, aquí hay una curva trazada por la figura del curso.",
+        "fitted": "Del curso se han ajustado, pues, tres números: 220 °C, r y h. Lo que se deduce de ellos está calculado. En los bordes de la ventana, por tanto, la página no coincide por mérito propio. Que el NO reaccione tan rápido como el CO es una suposición. También se ha elegido la colina del recubrimiento: sobre platino se han medido de 49 a 172 kJ/mol, según el material; los 107 corresponden a platino sobre óxido de aluminio.",
+        "left_out": "Se deja fuera el tercer veneno, la gasolina sin quemar: la mitad no desaparece hasta unos 260 a 270 °C, y también necesita oxígeno. Faltan además el óxido de cerio de la capa, que guarda oxígeno y compensa las oscilaciones breves, el CO que al principio tapona el platino frío, el calor de las reacciones, el envejecimiento y productos secundarios como el amoníaco."
+      },
+      "symbols": {
+        "CO": "monóxido de carbono",
+        "O2": "oxígeno",
+        "NO": "óxido nítrico",
+        "CO2": "dióxido de carbono",
+        "N2": "nitrógeno",
+        "k": "velocidad: la parte del CO que reacciona en un segundo",
+        "k0": "velocidad a la temperatura T₀",
+        "E": "altura de la colina en el recubrimiento, aquí 107 000 J/mol",
+        "R": "constante de los gases, 8,314 J/(mol K)",
+        "T": "temperatura",
+        "T0": "temperatura a la que desaparece medio CO, 493 K",
+        "X": "parte convertida",
+        "a": "parte que encuentra pareja",
+        "t": "tiempo en el canal",
+        "kG": "velocidad en el gas solo",
+        "EG": "altura de la colina en el gas solo, 167 360 J/mol",
+        "water": "vapor de agua por volumen",
+        "oxygen": "oxígeno libre por volumen",
+        "aCO": "parte del CO que encuentra oxígeno",
+        "aNO": "parte del NO que encuentra un CO",
+        "lambda": "relación de aire",
+        "r": "átomos de oxígeno que cambian de pareja con λ = 1 por partícula de gas de escape, 0,0078",
+        "h": "exceso de aire con el que queda medio NO, 0,007"
+      }
+    },
+    "checks": {
+      "cases": {
+        "catalyst": {
+          "reactor": {
+            "title": "Solo calor, 750 °C: 90 %",
+            "setting": "Cerámica desnuda, 750 °C, λ = 1, 250 ms.",
+            "reads": "La parte del CO que arde en ese tiempo en el gas caliente.",
+            "why": "Compara la fórmula del laboratorio con un reactor en el escape. La página tiene un 99,5 %, el curso un 90 %: el gas de la página arde aquí más del doble de rápido. El curso no da ninguna razón; de ahí la amplia tolerancia."
+          },
+          "area": {
+            "title": "La pared del panal: 2,36 m²",
+            "setting": "Recubierta, 400 °C, λ = 1, 33 ms.",
+            "reads": "Superficie por litro por volumen, ambos de la tabla del curso.",
+            "why": "Comprueba que 400 canales por pulgada cuadrada con paredes de 0,165 mm dan la superficie de la tabla."
+          },
+          "edge": {
+            "title": "En el borde pobre de la ventana: 80 %",
+            "setting": "Recubierta, 400 °C, λ = 1,003, 33 ms.",
+            "reads": "La parte convertida del NO con un 0,3 % de aire de más.",
+            "why": "Compara la curva con el borde que indica el curso. Allí es «más del 80 %», en la página el 84 %. La curva está trazada por una figura del mismo curso, así que no coincide de forma independiente."
+          },
+          "warm": {
+            "title": "30 grados más: 95 %",
+            "setting": "Recubierta, 250 °C, λ = 1, 33 ms.",
+            "reads": "La parte convertida del CO, 30 grados por encima del arranque.",
+            "why": "Comprueba lo empinada que sube la curva de la pared recubierta.",
+            "step": "A 220 °C desaparece la mitad en una trigésima de segundo. Con 107 kJ/mol, la ley de Arrhenius lo hace 4,47 veces más rápido a 250 °C; de ahí sale la parte que ha desaparecido a los 33 ms."
+          },
+          "glassman": {
+            "title": "Solo calor, 850 °C: 98 %",
+            "setting": "Cerámica desnuda, 850 °C, λ = 1, 33 ms.",
+            "reads": "La parte del CO que arde en 33 ms sin recubrimiento.",
+            "why": "Comprueba la velocidad en el gas solo con otras unidades.",
+            "step": "En la fórmula medida entran un 14 % de vapor de agua, de quemar octano, y un 0,39 % de oxígeno libre, a una atmósfera y 1123 K. De la velocidad sale la parte quemada."
+          },
+          "missing": {
+            "title": "Un 2 % de aire de menos: 50 %",
+            "setting": "Recubierta, 400 °C, λ = 0,98, 33 ms.",
+            "reads": "La parte convertida del CO cuando falta oxígeno.",
+            "why": "Comprueba el recuento de los átomos de oxígeno.",
+            "step": "El octano necesita 25 átomos de oxígeno para 64,16 partículas de gas de escape. Si falta el 2 %, son el 0,78 % de las partículas, tantos como cambian de pareja con λ = 1. Así, medio CO no encuentra oxígeno."
+          }
+        }
+      },
+      "symbols": {
+        "catalyst_X": "parte convertida",
+        "catalyst_kG": "velocidad en el gas solo",
+        "catalyst_t": "tiempo en el canal",
+        "catalyst_A": "superficie de todos los canales",
+        "catalyst_aNO": "parte del NO que encuentra un CO",
+        "catalyst_lambda": "relación de aire",
+        "catalyst_h": "exceso de aire con el que queda medio NO",
+        "catalyst_k": "velocidad en el recubrimiento a 250 °C",
+        "catalyst_k0": "velocidad en el recubrimiento a 220 °C",
+        "catalyst_water": "vapor de agua por volumen",
+        "catalyst_oxygen": "oxígeno libre por volumen",
+        "catalyst_r": "átomos de oxígeno por partícula de gas de escape que cambian de pareja con λ = 1"
+      }
+    }
+  }
+}

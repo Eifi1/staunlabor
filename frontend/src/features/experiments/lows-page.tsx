@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/lows";
 import { ExhibitFrame } from "./exhibit-frame";
 import { LowsComputed, LowsModel, LowsTrick } from "./lows-sections";
 import { ForcesView, MapView, RINGS } from "./lows-views";
@@ -61,6 +62,7 @@ export function LowsPage() {
   return (
     <ExhibitFrame
       exhibit="lows"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.lows.at.chart")}</p>

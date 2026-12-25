@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "wire": {
+      "at": {
+        "block": "Egy jégtömb fekszik két támaszon, fölötte egy dróthurok nehéz súllyal. A drót lassan belesüllyed a jégbe, átmegy az egész tömbön és alul kijön – a tömb pedig egy darabban marad.",
+        "track": "A drót alatt a jég megolvad, mert a nyomás csökkenti az olvadáspontját. A víz megkerüli a drótot, és fölötte újra megfagy; csak egy finom nyom marad.",
+        "race": "Itt két drót lóg egymás mellett ugyanabban a tömbben, ugyanolyan vastagon és ugyanúgy terhelve, de más anyagból. Melyik ér át előbb?"
+      },
+      "view_scene": "A jégtömb oldalról, két dróttal és a súlyaikkal",
+      "view_chart": "Milyen gyorsan süllyed az öt drót, összehasonlítva",
+      "view_cut": "Egy drót keresztmetszetben: alul a jég olvad, felül megfagy, a hő átáramlik rajta",
+      "play": {
+        "title": "Súlyokat felakasztani és nézni",
+        "hint": "Válassza ki a két drótot, és indítsa el: a súlyok lógnak, a drótok besüllyednek. Az óra gyorsítva jár.",
+        "left": "Bal drót",
+        "right": "Jobb drót",
+        "materials": {
+          "copper": "Réz",
+          "aluminium": "Alumínium",
+          "steel": "Acél",
+          "stainless": "Rozsdamentes acél",
+          "nylon": "Nejlon"
+        },
+        "diameter": "A drótok átmérője",
+        "diameter_hint": "A vékonyabb drót erősebben nyom, és a hőnek rövidebb az útja: fele olyan vastagon négyszer olyan gyorsan süllyed. A jelek: 0,45 mm, mint Telfordnál és Turnernél, 0,5 mm, mint ezen az oldalon.",
+        "load": "Súly minden dróton",
+        "load_hint": "Kétszer olyan nehéz súllyal a drót kétszer olyan gyorsan süllyed. Az alsó jel az ugrás 1 bar túlnyomásnál: alatta a mérésekben minden drót sokkal lassabban süllyedt a számítottnál.",
+        "width": "A tömb vastagsága",
+        "width_hint": "Ilyen hosszan fekszik minden drót a jégben; hosszabb szakaszra elosztva ugyanaz a súly kevésbé nyom. A jelek: 1 cm, mint Telfordnál és Turnernél, 10 cm, mint ezen az oldalon. A tömb 10 cm magas.",
+        "lapse": "Gyorsítás",
+        "lapse_60": "1 s = 1 perc",
+        "lapse_600": "1 s = 10 perc",
+        "lapse_3600": "1 s = 1 óra",
+        "caption": "A jégtömb oldalról, a drótok mentén nézve: minden drót egy pont, a hurka a tömb előtt és mögött lóg le a súlyig. Szaggatottan a drót fölött a nyom, amely újra megfagyott.",
+        "clock": "{{time}} után",
+        "through": "átért {{time}} után",
+        "whole": "A tömb egyben marad.",
+        "minutes": "{{n}} perc",
+        "hours": "{{n}} óra",
+        "pressure": "Nyomás a drót alatt",
+        "stress": "Túlnyomás a drót alján",
+        "drop": "Olvadáspont a drót alján",
+        "speed": "{{wire}}: sebesség",
+        "through_tile": "{{wire}}: át a tömbön",
+        "heat": "{{wire}}: hőáram",
+        "transition": "1 bar ennyi súlynál",
+        "status": {
+          "left_faster": "Bal oldalt ({{left}}) a drót {{tl}} után ért át, jobb oldalt ({{right}}) {{tr}} után: a bal drót {{ratio}}-szor olyan gyorsan süllyed.",
+          "right_faster": "Bal oldalt ({{left}}) a drót {{tl}} után ért át, jobb oldalt ({{right}}) {{tr}} után: a jobb drót {{ratio}}-szor olyan gyorsan süllyed.",
+          "same": "A két drót egyforma ({{left}}), és egyformán gyors: {{tl}} után értek át.",
+          "fast": "A drót alján a túlnyomás 1 bar fölött van. A mérésekben itt a rosszul vezető drótok nagyjából a számított sebességgel süllyedtek, a rézdrótok viszont olykor csak nyolcadannyival (Drake és Shreve, 1973).",
+          "slow": "A drót alján a túlnyomás 1 bar alatt van. A mérésekben itt minden drót sokkal lassabban süllyedt a számítottnál (Drake és Shreve, 1973)."
+        }
+      },
+      "chart": {
+        "caption": "Milyen gyorsan süllyed az öt drót mindegyike ennél az átmérőnél, ennél a súlynál és ennél a tömbnél, a számítás szerint, milliméter per percben (logaritmikusan). A két kiválasztott színes; a réznél szaggatottan, mennyivel lassabb lehet mérve: egy nyolcadig.",
+        "axis": "mm percenként"
+      },
+      "trick": {
+        "caption": "Egy drót keresztmetszetben, erősen nagyítva. Alul nyomja a jeget, amely megolvad; a víz vékony filmben megkerüli, és felül újra megfagy. A felül felszabaduló hő lefelé áramlik a dróton (vastag nyilak) és a mellette lévő jégen (vékonyak) át.",
+        "freezes": "megfagy +{{dt}} °C-on",
+        "melts": "megolvad −{{dt}} °C-on",
+        "water": "víz",
+        "heat": "hő"
+      },
+      "model": {
+        "intro": "A jég könnyebb a víznél: megfagyva a víz mintegy 9 %-kal több helyet foglal. Ezért nyomás alatt a jég már 0 °C alatt megolvad – a nyomás a sűrűbb víz felé tolja.",
+        "clapeyron": "Mennyivel csökken az olvadáspont pascalnyi nyomásonként (Clausius–Clapeyron): az olvadási hőmérséklet szorozva a víz és a jég fajlagos térfogatának különbségével, osztva az olvadáshővel.",
+        "clapeyron_numbers": "999,84 kg/m³-es vízzel, 916,7 kg/m³-es jéggel és 333,55 kJ/kg olvadáshővel ez megapascalonként 0,0743 K, baronként 0,0074 K. Az IAPWS mérésekhez illesztett olvadási görbéjének a kezdetén ugyanez a meredeksége, 0,03 %-on belül.",
+        "stress_intro": "A drót nem mindenhol nyom egyformán: az alján nyomja legerősebben a jeget, az oldalain nem jobban, mint a környezet, felül tehermentesíti. Nye szerint a nyomás a szög koszinusza szerint oszlik el.",
+        "stress": "A nyomás a drót körül, a szöget a tetejétől mérve. Csúcsa az alján a hosszegységre jutó terhelés a drót kerületének felére elosztva – Drake és Shreve hajtófeszültségnek nevezik. A súly a drót árnyékával osztva több, π/2-szer annyi.",
+        "stress_numbers": "5 kg-mal egy 0,5 mm-es dróton, 10 cm vastag tömbben ez 6,2 bar az alján; a drót árnyékával osztva 9,8 bar lenne.",
+        "drop": "Az alján ezért a jég ΔT-vel az olvadáspontja alatt olvad, felül a víz ugyanennyivel fölötte fagy meg.",
+        "drop_numbers": "6,2 barnál ez csak 0,046 K; a drót alja és teteje között 0,093 K van.",
+        "heat_intro": "A hő: ahol alul jég olvad, ott minden másodpercben egy drótnyi széles csík olvadáshője kell. Felül fagyáskor pontosan ennyi szabadul fel. Ennek le kell áramolnia a parányi hőmérséklet-különbségen át, a drótban és a mellette lévő jégben.",
+        "heat": "A hő, amelynek minden másodpercben fentről lefelé kell jutnia, és a hőmérséklet-különbség, amely ehhez kell. Vékony vízfilm esetén a hatásos hővezetési tényező a drót és a jég hővezetésének átlaga (Nye 1967, ahogy Meyer, Bellamy és Rempel 2024-ben felírja).",
+        "speed": "A kettő együtt adja Nye sebességét: nő a hővezetéssel és a súllyal, és csökken az átmérő négyzetével.",
+        "speed_numbers": "A réz, 401 W/(m·K), így percenként 14,7 mm-t süllyed, és 3,7 W áramlik fentről lefelé. Az alumínium 8,7 mm-t, az acél 2,0 mm-t, a rozsdamentes acél 0,60 mm-t, egy nejlonzsinór pedig még 0,09 mm-t tesz meg percenként – nála szinte csak a jég vezet, 2,22 W/(m·K).",
+        "measured": "Mérve bonyolultabb. Drake és Shreve 1973-ban réz-, kromel- és nejlondrótokat húzott át jégen: körülbelül 1 bar hajtófeszültségnél a sebességek ugranak, a réznél hatvanszorosra. Alatta minden drót sokkal lassabb volt a számítottnál, mert oldott anyagok gyűlnek a drót köré. Fölötte a számítás a rosszul vezető drótokra stimmelt, a réz viszont akár nyolcszor lassabb volt. Ennek az oldalnak a drótjánál az ugrás 0,80 kg-nál van.",
+        "cold": "És 0 °C alatt? Telford és Turner 1963-ban azt látta, hogy egy acéldrót az olvadáspontja alatt jóval hidegebb jégbe is besüllyed, csak sokkal lassabban: drót és jég között vízfilm marad, amely nyomás okozta olvadás nélkül is folyik. Drótjuk 0,45 mm vastag volt, 2,1 kg-mal 1 cm jégen, és körülbelül 45 atmoszférával nyomott.",
+        "skating": "Korcsolyázáskor egy él nyomása messze nem elég ehhez az olvadáshoz; hogy miért csúszik a jég, azt a regeláció nem magyarázza (angol Wikipédia, „Regelation”)."
+      },
+      "computed": {
+        "system": "A modellnek nem kellenek időlépések: amíg a súly és a jég ugyanaz marad, a drót egyenletesen süllyed. Mélysége lineárisan nő az idővel, amíg alul ki nem jön.",
+        "motion": "A drót mélysége t idő után, és az idő a H magasságú tömbön át.",
+        "solved": "Nye zárt képletét számoljuk; a böngésző ugyanazokat a sorokat számolja, mint a szerver, és minden képkockán az órából a mélységet. Az óra gyorsítva jár: egy másodperc egy percnek, tíz percnek vagy egy órának felel meg.",
+        "left_out": "Kimaradt: amit Drake és Shreve Nyén túl mért – az oldott anyagok, amelyek 1 bar alatt minden drótot fékeznek, a túlhűlés és a fagyási front instabilitása, amelyek fölötte a rezet fékezik, a buborékok a nyomában; a 0 °C alatti jég, amelyen egy drót sokkal lassabban kúszik át; a szoba hője, amely a drót mentén beáramlik; hogy a drót meghajlik-e és elbírja-e a súlyt; az idő, amíg egy langyos drót lehűl."
+      },
+      "sweet": {
+        "trick": "Az olvadáshoz hő kell, és a drót alatt nincs láng. A hő felülről jön, ahol a víz újra megfagy, és pontosan ennyi hőt ad le. Ennek keresztben át kell jutnia a drót alá, nem egészen egytized fok hőmérséklet-különbségen át – és a réz 28-szor olyan jól vezeti a hőt, mint a rozsdamentes acél.",
+        "numbers": "A mellette lévő jéggel, amely szintén vezet, ennek az oldalnak a rézdrótja 24-szer olyan gyorsan süllyed, mint a rozsdamentes acélból készült: percenként 14,7 mm 0,60 mm-rel szemben, 10 cm 6,8 perc alatt 2,8 óra helyett. Mérve a réz akár nyolcszor lassabb is lehet; még egy nyolcad is háromszor olyan gyors volna, mint a rozsdamentes acél a számítás szerint."
+      },
+      "symbols": {
+        "C": "Clapeyron-meredekség: ennyivel csökken az olvadáspont pascalonként",
+        "Tm": "a jég olvadási hőmérséklete",
+        "rho_w": "a víz sűrűsége 0 °C-on",
+        "rho_i": "a jég sűrűsége 0 °C-on",
+        "L": "olvadáshő",
+        "sigma": "a jég nyomása a drótra a θ szögnél",
+        "sigma0": "nyomás az oldalakon, a környezeté",
+        "tau": "túlnyomás az alján: a hajtófeszültség",
+        "theta": "szög, a drót tetejétől mérve",
+        "F": "súly a dróton",
+        "r": "a drót sugara",
+        "d": "a drót átmérője",
+        "ell": "a tömb vastagsága a drót mentén",
+        "p": "a súly a drót árnyékával osztva",
+        "dT": "ennyivel az olvadáspont alatt olvad a jég az alján",
+        "P": "másodpercenként fentről lefelé áramló hő",
+        "v": "a drót sebessége",
+        "k": "hatásos hővezetési tényező",
+        "kD": "a drót hővezetési tényezője",
+        "kE": "a jég hővezetési tényezője",
+        "y": "a drót mélysége a tömbben",
+        "t": "idő a súlyok felakasztása óta",
+        "H": "a tömb magassága",
+        "tH": "idő a tömbön át"
+      }
+    },
+    "checks": {
+      "cases": {
+        "wire": {
+          "iapws": {
+            "title": "A drót alatt: 0,0464 K-nel lejjebb",
+            "setting": "Ennek az oldalnak a rézdrótja, 0,5 mm, 5 kg, a 10 cm vastag tömbben: 6,243 bar túlnyomás az alján.",
+            "reads": "IAPWS: az Ih jég olvadási nyomása π = 1 + Σ aᵢ(1 − θ^bᵢ), ahol π = p/611,657 Pa és θ = T/273,16 K, 2 % pontossággal. Meyer, Bellamy és Rempel: a drót körül a feszültség f·cos θ/(πaℓ) szerint változik, és az olvadás és újrafagyás hőmérséklet-változása ΔT = C₀·f/(πaℓ). Drake és Shreve: a hajtófeszültség a hosszegységre jutó erő osztva a kerület felével.",
+            "why": "Az oldal egyenesét veti össze a mért olvadási görbével. Kézzel, az IAPWS egyenletét megfordítva: 101 325 Pa és további 6,243 bar alatt a jég 0,04644 K-nel lejjebb olvad, mint a levegő nyomása alatt; az oldal 0,04638 K-t számol, 0,15 %-kal kevesebbet."
+          },
+          "nye": {
+            "title": "Réz Nye szerint: 0,2446 mm/s",
+            "setting": "Ennek az oldalnak a rézdrótja: 0,5 mm, 5 kg, 10 cm-es tömb.",
+            "reads": "Az adatok Nye regelációs sebességével vannak skálázva, v·a/(2k·C₀) = f/(πaℓ·ρᵢ·ℒ), ahol a k hatásos hővezetés a jég és a drót hővezetésének átlaga vékony vízfilm esetén; C₀ = Tₘ(ρw − ρᵢ)/(ρᵢρw·ℒ). A réz 0 °C-on 401 W/(m·K)-t vezet, a jég 2,22-t; a jég sűrűsége 0 °C-on 0,9167 g/cm³, a vízé 0,99984 g/mL; 1 kg jég megolvasztásához 333,55 kJ kell.",
+            "why": "Az oldal sebességét veti össze Nye képletével, kézzel: 2 · 201,61 W/(m·K) · 7,428·10⁻⁸ K/Pa · 49,03 N / (π · (0,25 mm)² · 0,1 m · 916,7 kg/m³ · 333 550 J/kg) = 0,2446 mm/s, percenként 14,7 mm."
+          },
+          "copper_steel": {
+            "title": "Réz a rozsdamentes acéllal szemben: 24,26-szor",
+            "setting": "Balra réz, jobbra rozsdamentes acél, minden más ugyanaz.",
+            "reads": "A regeláció jól hővezető anyagokkal sikerül a legjobban, például rézzel, mert az olvadáshőnek fentről lefelé kell jutnia. A réz 401 W/(m·K)-t vezet, a rozsdamentes acél (304-es típus) 14,4-et, a jég 2,22-t.",
+            "why": "A két sebesség arányát ellenőrzi: (401 + 2,22)/(14,4 + 2,22) = 24,26.",
+            "step": "Egyik forrás sem adja meg az arányt. Nye képletében a két drótnál minden ugyanaz, kivéve a k = (k_drót + k_jég)/2 hatásos hővezetést; a sebességek ezért úgy aránylanak, mint k_drót + k_jég."
+          },
+          "telford": {
+            "title": "Telford és Turner: körülbelül 45 atmoszféra",
+            "setting": "Egy 0,45 mm-es acéldrót 2,1 kg-mal egy 1 cm vastag tömbben, mint Telfordnál és Turnernél.",
+            "reads": "Egy 0,045 cm átmérőjű acéldrót, 2,1 kg terhelés, átlagosan 1,0 cm vastag tömb: a nyomás a drót vetületi felülete alatt körülbelül 45 atmoszféra volt. Gilpin: a nyomás a drót keresztmetszetére, P = F/(2Rl).",
+            "why": "Az oldal nyomását veti össze a méréssel: 2,1 kg · 9,80665 m/s² / (0,045 cm · 1,0 cm) = 4,58 MPa, 45,2 atm; a forrás „körülbelül 45”-öt mond, egy atmoszféra pontossággal."
+          },
+          "transition": {
+            "title": "Az ugrás 1 barnál: 0,801 kg",
+            "setting": "Ennek az oldalnak a drótja, 0,5 mm 10 cm jégben, azzal a súllyal, amelynél a hajtófeszültség 1 bar.",
+            "reads": "Az egyszerű számítás a hajtófeszültséggel – a hosszegységre jutó erő osztva a kerület felével – egyenesen arányos sebességeket jósol. Mérve a sebességek körülbelül 1 barnál (10⁵ Pa) ugranak, a nejlonnál hatszorosra, a réznél hatvanszorosra.",
+            "why": "Azt ellenőrzi, mekkora súlytól számol az oldal az ugrás fölött: 10⁵ Pa · π · 0,25 mm · 0,1 m / 9,80665 m/s² = 0,801 kg."
+          }
+        }
+      },
+      "symbols": {
+        "wire_pmelt": "olvadási nyomás",
+        "wire_triple": "a hármaspont nyomása és hőmérséklete",
+        "wire_ab": "az IAPWS-egyenlet együtthatói",
+        "wire_T": "olvadási hőmérséklet",
+        "wire_dT": "ennyivel lejjebb olvad a jég az alján",
+        "wire_p0": "légnyomás",
+        "wire_tau": "hajtófeszültség",
+        "wire_v": "a drót sebessége",
+        "wire_k": "hatásos hővezetési tényező",
+        "wire_kci": "a drót és a jég hővezetési tényezője",
+        "wire_C0": "Clapeyron-meredekség",
+        "wire_f": "terhelés a dróton",
+        "wire_a": "a drót sugara",
+        "wire_ell": "a drót hossza a jégben",
+        "wire_rho": "a jég és a víz sűrűsége",
+        "wire_L": "olvadáshő",
+        "wire_Tm": "olvadási hőmérséklet",
+        "wire_v12": "a két drót sebessége",
+        "wire_k12": "a két drót hővezetési tényezője",
+        "wire_ki": "a jég hővezetési tényezője",
+        "wire_P": "nyomás a drót keresztmetszetére",
+        "wire_F": "terhelés a dróton",
+        "wire_R": "a drót sugara",
+        "wire_m": "tömeg, amelynél a hajtófeszültség 1 bar"
+      }
+    }
+  }
+}

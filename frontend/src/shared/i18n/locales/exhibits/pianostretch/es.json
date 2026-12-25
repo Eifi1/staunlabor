@@ -1,0 +1,145 @@
+{
+  "experiments": {
+    "pianostretch": {
+      "at": {
+        "octave": "Dos teclas con el mismo nombre, a una octava de distancia: la cuerda superior debería vibrar exactamente el doble de rápido que la inferior. Ajustada exactamente así, la octava suena inquieta en un piano. Bate, es decir, el sonido se hace alternativamente más fuerte y más débil.",
+        "tune": "Afine la cuerda superior una vez según los números y otra como de oído, y encienda el sonido. ¿Qué se calma y qué no?"
+      },
+      "view_octave": "Cinco pares de parciales de dos cuerdas: a la izquierda su distancia, a la derecha dos segundos de sus batidos",
+      "view_keyboard": "Tres curvas sobre el teclado: cuánto queda cada La (A), una vez afinado, por encima o por debajo de su lugar según los números",
+      "view_partials": "Cuánto quedan los diez primeros parciales de las cuerdas A0 y A4 por encima de los múltiplos enteros",
+      "play": {
+        "title": "Afine una octava",
+        "hint": "Elija según qué se afina, o ensanche usted la octava. Fíjese en las bandas.",
+        "tune": "Afinar",
+        "untune": "Volver a 2 : 1",
+        "strings": "Cuerdas",
+        "strings_grand": "piano de cola",
+        "strings_upright": "piano vertical",
+        "strings_ideal": "sin rigidez",
+        "rule": "Octava afinada",
+        "rule_numbers": "según los números, 2 : 1",
+        "rule_first": "par 2:1 en calma",
+        "rule_second": "par 4:2 en calma",
+        "rule_tuner": "como de oído",
+        "key": "Tecla inferior",
+        "key_hint": "Contada desde la izquierda. A4 es la tecla 49, con 440 Hz; la cuerda superior es la de la tecla doce lugares más a la derecha. Los nombres son los internacionales: A es la, B es si, C es do.",
+        "stretch": "Octava más ancha que 2 : 1 en",
+        "stretch_hint": "En cents (ct), centésimas de semitono. La cuerda inferior queda donde la ponen los números; la superior se afina más alta.",
+        "sound_hint": "Ambas cuerdas como sonido sostenido, con parciales cada vez más débiles hacia arriba: el n-ésimo, un n-ésimo de fuerte que el primero, una suposición. Atienda a cómo crece y mengua.",
+        "upper": "Fundamental de la cuerda superior",
+        "double": "El doble de la inferior",
+        "second_partial": "Segundo parcial de la inferior",
+        "tuner_width": "Más ancha, como de oído",
+        "caption": "Cada fila es un par de parciales que casi coinciden: 4:2 es el cuarto de la cuerda inferior y el segundo de la superior. A la izquierda su distancia, oscuro el de la inferior, en color el de la superior. A la derecha dos segundos: donde la banda se estrecha, el par suena débil. Banda en color: en calma, menos de un batido en 20 segundos. Barra gris: más de 20 por segundo. Fila pálida: por encima de 20 000 Hz, no se oye.",
+        "keyboard_caption": "Cuántos cents queda cada A (la) por encima o por debajo de su lugar según los números si se afina octava a octava desde A4. En gris: la octava ajustada arriba.",
+        "status": {
+          "all": "Todos los pares audibles están en calma: esta octava es del todo tranquila.",
+          "some": "En calma: {{quiet}}. El que más rápido bate es {{fast}}, {{quickly}} veces por segundo.",
+          "none": "Ningún par está en calma. El más lento es {{slow}}, con {{slowly}} batidos por segundo; el más rápido, {{fast}}, con {{quickly}}."
+        }
+      },
+      "legend": {
+        "tuner": "como de oído, en el modelo",
+        "second": "siempre el par 4:2 en calma",
+        "first": "siempre el par 2:1 en calma"
+      },
+      "sweet": {
+        "answer": "Porque las cuerdas del piano son rígidas. El alambre de acero se resiste a doblarse, y eso hace vibrar más rápido sobre todo los parciales altos. Por eso quedan algo por encima del doble, el triple, el cuádruple del fundamental. En el modelo, el segundo parcial de A4 tiene 880,9 Hz en lugar de 880. Un A5 de exactamente 880 Hz bate con él 0,9 veces por segundo. Este par solo se calma si se afina A5 más alto.",
+        "caption": "Cuántos cents quedan los diez primeros parciales de dos cuerdas del piano de cola por encima de los múltiplos enteros, en el modelo. Un semitono tiene 100 cents.",
+        "compromise": "Aun así, la octava no queda del todo tranquila. Cada par pide su propia anchura: en A4, el primero 1,8 cents, el segundo 3,6, el quinto 15. Quien afina de oído busca por eso un compromiso. En este modelo está en A4 entre los dos primeros pares, y en los graves en pares más altos.",
+        "sum": "Y las anchuras se suman, porque cada octava se afina con la anterior. En el piano de cola del modelo, el A más grave acaba 13 cents demasiado bajo y el más agudo 25 cents demasiado alto; en el vertical, 31 y 28. En instrumentos reales son típicos hasta unos 30 cents hacia ambos lados. La línea se llama curva de Railsback, por el profesor de física que la midió por primera vez en los años 1930."
+      },
+      "model": {
+        "intro": "El modelo solo conoce dos cuerdas y sus parciales. Pregunta qué parciales casi coinciden y con qué frecuencia baten entonces.",
+        "partials": "Parcial n de una cuerda rígida. Con B = 0 serían múltiplos exactos. Como n va al cuadrado, los parciales altos son los que más se apartan: el décimo de A4 queda 59 cents demasiado alto, más de medio semitono.",
+        "stiffness": "De dónde viene B: un alambre grueso, corto y poco tenso es rígido. La fórmula vale para alambre desnudo. Las cuerdas graves tienen que ser pesadas, y por eso se entorchan con cobre en vez de solo engrosar el alambre. La página no calcula con esta fórmula, sino que toma B de mediciones.",
+        "beats": "El parcial 2ρ de la cuerda inferior queda junto al parcial ρ de la superior: el segundo junto al primero, el cuarto junto al segundo. Tantos hercios como los separan, tantas veces por segundo bate el par.",
+        "width": "Tantos cents más ancha que 2 : 1 debe ser la octava para que este par esté en calma. 1200 cents son una octava. Cada par más alto pide más, así que nunca callan todos a la vez mientras las cuerdas sean rígidas.",
+        "bass": "El primer par por sí solo explica los agudos, no los graves: con él, el A más agudo del piano de cola quedaría 24 cents demasiado alto, pero el más grave solo 1,3 cents demasiado bajo. En las notas graves son fuertes muchos parciales, y al afinar cuentan también pares más altos.",
+        "ear": "También contribuye el oído. En un experimento (Jaatinen y Pätynen, 2022), profesionales afinaron sonidos de piano artificiales cuyos parciales eran múltiplos exactos. Cuando los sonidos sonaban a la vez, las octavas apenas se ensancharon. Cuando sonaban uno tras otro, salieron aun así más anchas que 2 : 1. El modelo no sabe nada de esto.",
+        "links": "Cómo nacen los batidos, y por qué tampoco son puras las quintas de un piano:"
+      },
+      "computed": {
+        "intro": "Nada transcurre aquí en el tiempo; cada número sale al instante de una fórmula. Las curvas de las cuerdas y del oído proceden de una tesis doctoral (François Rigaud, 2013), que las ajustó a grabaciones de notas sueltas de piano.",
+        "strings": "B a lo largo del teclado; m es el número de la tecla más 20, o sea 69 para A4. Una parte crece hacia los agudos, la otra hacia los graves. En el piano de cola, la parte grave tiene la pendiente −0,1239 y el inicio −6,486; en el vertical, −0,0864 y −6,336.",
+        "tuner": "A qué par se atiende al afinar: en los graves a uno alto, arriba del todo al primero; los valores intermedios son un compromiso. κ, m₀ y α son 3,470, 58,03 y 15,93 en el piano de cola, y 3,715, 56,59 y 25,15 en el vertical. Es una curva suavizada; las octavas sueltas se dispersan claramente a su alrededor.",
+        "sum": "Cuánto queda una tecla por encima de su lugar según los números: una octava más arriba, la anchura de esa octava más. Se empieza en A4 y hacia abajo se calcula igual.",
+        "pianos": "El piano de cola es uno de los tres que la tesis daba por bien afinados, con su propia curva. El vertical estaba desafinado; para él, la tesis toma la curva media de los tres pianos de cola y propone con ella una afinación. Cuerdas sin rigidez no existen; con ellas los números tendrían razón.",
+        "left_out": "Se omite que las cuerdas mueven su puente, que la mayoría de las teclas tienen varias cuerdas, lo fuerte que es cada parcial y cómo se apaga. Y al afinar se atiende también a otros intervalos además de la octava. Por eso cada afinación real es algo distinta."
+      },
+      "symbols": {
+        "fn": "frecuencia del parcial n",
+        "n": "número del parcial",
+        "F0": "fundamental de la misma cuerda sin rigidez",
+        "B": "índice de rigidez de la cuerda",
+        "E": "módulo de elasticidad del alambre",
+        "diameter": "diámetro del alambre",
+        "T": "tensión de la cuerda",
+        "L": "longitud vibrante",
+        "b": "batidos del par por segundo",
+        "f2r": "parcial 2ρ de la cuerda inferior",
+        "fr": "parcial ρ de la cuerda superior",
+        "rho": "número del par, 1 = 2:1, 2 = 4:2",
+        "s": "anchura sobre 2 : 1 que calma el par",
+        "Blow": "índice de rigidez de la cuerda inferior",
+        "Bup": "índice de rigidez de la cuerda superior",
+        "m": "número de la tecla más 20",
+        "bassline": "pendiente e inicio de la recta de los graves",
+        "trebleline": "pendiente e inicio de la recta de los agudos",
+        "kappa": "cuánto más alto es el par en los graves extremos",
+        "m0": "centro de la transición",
+        "alpha": "anchura de la transición",
+        "erf": "función error, un paso suave de −1 a 1",
+        "d": "desviación del lugar según los números",
+        "stuner": "anchura de esta octava sobre 2 : 1"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "pianostretch_B": "índice de rigidez de la cuerda inferior",
+        "pianostretch_B2": "índice de rigidez de la cuerda superior",
+        "pianostretch_s": "anchura sobre 2 : 1 que calma el par",
+        "pianostretch_b": "batidos del par por segundo",
+        "pianostretch_d": "desviación del lugar según los números",
+        "pianostretch_f1": "frecuencia de A4"
+      },
+      "cases": {
+        "pianostretch": {
+          "textbook": {
+            "title": "El ejemplo de manual: 1,3 cents",
+            "setting": "Piano de cola, tecla 45 (F4), par 2:1 en calma.",
+            "reads": "Cuánto se ensancha la octava cuando la cuerda superior coincide con el segundo parcial de la inferior.",
+            "why": "Comprueba la anchura del primer par. En el modelo la cuerda tiene B = 0,00049 en lugar de los 0,0005 redondos de la fuente, que redondea también el resultado."
+          },
+          "fork": {
+            "title": "220 y 442 Hz: dos batidos",
+            "setting": "Cuerdas sin rigidez, tecla 37 (A3), octava 7,85 cents más ancha.",
+            "reads": "El segundo parcial de la cuerda inferior tiene 440 Hz; la superior, 442.",
+            "why": "Comprueba los batidos en el caso más sencillo, sin rigidez."
+          },
+          "bass": {
+            "title": "El A más grave: unos 30 cents demasiado bajo",
+            "setting": "Piano vertical, afinado como de oído de A4 a A0.",
+            "reads": "Cuatro octavas, cada una algo ancha de más, se suman.",
+            "why": "Comprueba toda la cadena hacia abajo, el extremo izquierdo de la curva. La fuente da un valor redondo y típico; el modelo dice 30,7 cents, en el piano de cola solo 13."
+          },
+          "numbers": {
+            "title": "A4 y A5 según los números: 0,94 batidos",
+            "setting": "Piano de cola, tecla 49 (A4), según los números.",
+            "reads": "En esto supera el segundo parcial de A4 los 880 Hz, la frecuencia de A5.",
+            "why": "Comprueba que una octava exactamente doblada bate en cuerdas rígidas.",
+            "step": "La fuente da fₙ = n·F₀·√(1 + B·n²). El segundo parcial entre el primero es, pues, 2·√((1 + 4B)/(1 + B)). Con B = 0,00071 de su curva para las cuerdas agudas y 440 Hz para el primero, quedan 0,94 Hz por encima de 880."
+          },
+          "four_two": {
+            "title": "Par 4:2 en calma: 3,6 cents",
+            "setting": "Piano de cola, tecla 49 (A4), par 4:2 en calma.",
+            "reads": "Cuánto más ancha debe ser la octava para que el cuarto parcial de abajo coincida con el segundo de arriba.",
+            "why": "Comprueba que el segundo par pide cerca del doble que el primero, con sus 1,8 cents.",
+            "step": "La ecuación 4.2 de la fuente con ρ = 2 da la razón de los fundamentales sin rigidez. El primer parcial real de cada cuerda es más alto por el factor √(1 + B); así se obtiene la razón de los primeros parciales, expresada en cents."
+          }
+        }
+      }
+    }
+  }
+}

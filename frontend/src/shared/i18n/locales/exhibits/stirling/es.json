@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "stirling": {
+      "at": {
+        "engine": "Sobre una taza de agua caliente hay un motor plano: dos placas metálicas redondas, una sobre otra, aire entre ellas y encima un gran volante. Al cabo de un rato el volante empieza a girar, a veces solo tras un pequeño empujón, y sigue girando mientras el agua esté caliente.",
+        "inside": "La placa inferior toma el calor de la taza; la superior se queda tan templada como la sala. Entre ellas, un desplazador ligero de espuma mueve el aire arriba y abajo, unas veces hacia la placa caliente, otras hacia la fría. Un pequeño pistón en la tapa mueve el volante mediante una manivela.",
+        "ice": "Ponga el motor sobre hielo y también funciona, pero en el otro sentido."
+      },
+      "view": "El motor Stirling sobre una base a {{plate}} °C",
+      "play": {
+        "title": "El motor sobre la taza",
+        "hint": "Ajuste qué temperatura hay bajo el motor, del hielo al agua caliente, y dé al volante un empujón en un sentido o en el otro. «Detener» lo para; si vuelve a arrancar solo depende de dónde se quede.",
+        "push_clockwise": "Empujón en sentido horario",
+        "push_anticlockwise": "Empujón en sentido antihorario",
+        "hold": "Detener",
+        "caption": "A la izquierda, el motor de lado y su volante de frente, arriba la sala a {{room}} °C. A la derecha, la presión del aire frente a su volumen: el área del lazo es el trabajo de una vuelta; a trazos, el ciclo de Stirling ideal; punteada, la presión de la sala.",
+        "loop_view": "Presión frente a volumen; el lazo encierra {{work}} mJ por vuelta",
+        "volume": "Volumen",
+        "pressure": "Presión",
+        "clockwise": "El volante gira en sentido horario, {{rpm}} vueltas por minuto.",
+        "anticlockwise": "El volante gira en sentido antihorario, {{rpm}} vueltas por minuto.",
+        "still": "El volante está quieto.",
+        "warmer": "La base está más caliente que la sala: en sentido horario, el aire entrega trabajo.",
+        "colder": "La base está más fría que la sala: en sentido antihorario, el aire entrega trabajo.",
+        "same": "La base está tan templada como la sala: el aire no entrega trabajo.",
+        "plate": "Temperatura bajo el motor",
+        "plate_hint": "La placa inferior la toma al instante; la superior se queda a los 20 °C de la sala.",
+        "marks": {
+          "ice": "Hielo",
+          "hand": "Mano",
+          "water": "Agua caliente"
+        }
+      },
+      "figures": {
+        "speed": "Velocidad",
+        "rpm": "rpm",
+        "work": "Trabajo por vuelta",
+        "steady": "Velocidad a la larga",
+        "carnot": "Límite de Carnot",
+        "ideal": "Ciclo de Stirling ideal",
+        "power": "Potencia a la larga"
+      },
+      "change": {
+        "title": "Cambiar el motor",
+        "hint": "Cuánto se retrasa el pistón respecto al desplazador, cuánto se mueve, cuánto aire queda junto al desplazador y cuánto rozan los cojinetes y el pistón. La temperatura bajo el motor se queda como la ajustó arriba.",
+        "phase": "Pistón tras el desplazador",
+        "phase_hint": "Un cuarto de vuelta, 90°, da el mayor trabajo; 30° o 150°, la mitad; 0° y 180°, nada.",
+        "stroke": "Carrera del pistón",
+        "stroke_hint": "El doble de carrera, casi el doble de trabajo por vuelta.",
+        "clearance": "Aire encima y debajo del desplazador",
+        "clearance_hint": "Este aire solo se empuja de un lado a otro y amortigua el cambio de presión: sin él, 46,3 mJ por vuelta; con 3 mm, 26,8 mJ.",
+        "friction": "Rozamiento de cojinetes y pistón",
+        "friction_hint": "Solo cuando el trabajo de una vuelta paga este rozamiento, el motor sigue en marcha.",
+        "volumes": "El desplazador mueve {{displacer}} cm³ de aire, el pistón {{piston}} cm³; encima y debajo del desplazador quedan {{dead}} cm³ cada uno.",
+        "starts": "El motor sigue en marcha si bajo él hay menos de {{below}} °C o más de {{above}} °C.",
+        "never": "Entre −40 y 150 °C el trabajo nunca alcanza para el rozamiento: el motor se queda quieto."
+      },
+      "model": {
+        "intro": "En el motor hay una cantidad cerrada de aire, en dos espacios: bajo el desplazador, donde está tan caliente como la placa inferior, y encima de él junto con el cilindro del pistón, donde está a la temperatura de la sala. El desplazador y el pistón suben y bajan con la manivela, el pistón un cuarto de vuelta más tarde.",
+        "volumes": "Así de grandes son los dos espacios con el ángulo de manivela θ. El desplazador solo pasa aire de un espacio al otro; el volumen total lo cambia solo el pistón, un 4 %: de 78,5 a 81,8 cm³.",
+        "pressure": "La ley de los gases para ambos espacios, con la misma presión p en los dos: el aire caliente empuja más que el frío. Cuando el aire está sobre todo abajo, junto a la placa caliente, sube la presión. Así calculó Gustav Schmidt, con un aire que toma al instante la temperatura de cada espacio. Sobre agua caliente (80 °C) la presión oscila entre 939 y 1093 hPa; su media es la de la sala, 1013 hPa, porque el pistón no es del todo estanco.",
+        "work": "El trabajo de una vuelta es el área del lazo que describen juntas la presión y el volumen: al salir, el aire empuja el pistón; al volver, el pistón empuja el aire. Sobre agua caliente quedan 37,2 mJ por vuelta.",
+        "carnot": "El rendimiento es el trabajo dividido por el calor que el aire toma abajo. Ningún motor entre dos temperaturas supera el límite de Carnot: 17,0 % sobre agua a 80 °C, 6,8 % sobre hielo. El modelo lo alcanza exactamente, porque supone que el calor que el aire cede de camino a la placa fría vuelve en el camino de regreso. Un motor de mesa real alcanza solo una fracción.",
+        "ideal": "Para comparar, el ciclo de Stirling ideal entre los mismos volúmenes: todo el aire caliente mientras se expande, todo frío mientras se comprime. Daría 61,0 mJ; los movimientos suaves de la manivela consiguen el 61 % de eso.",
+        "ice": "Sobre hielo la placa inferior está más fría que la sala, y todo se invierte: el aire está frío cuando el pistón sale y caliente cuando vuelve. Una vuelta en sentido horario cuesta entonces trabajo, −14,2 mJ. En sentido antihorario es justo al revés: el motor gira hacia atrás."
+      },
+      "symbols": {
+        "vu": "volumen bajo el desplazador, a la temperatura de la placa inferior",
+        "vo": "volumen sobre el desplazador y en el cilindro, a la temperatura de la sala",
+        "vd": "aire que queda encima y debajo del desplazador",
+        "v_displacer": "volumen que mueve el desplazador",
+        "v_piston": "volumen que barre el pistón",
+        "theta": "ángulo de manivela; en 0 el desplazador está abajo",
+        "phi": "cuánto se retrasa el pistón respecto al desplazador, un cuarto de vuelta",
+        "p": "presión del aire, igual en ambos espacios",
+        "mr": "cantidad de aire en el motor por la constante de los gases",
+        "tu": "temperatura de la placa inferior, absoluta",
+        "to": "temperatura de la sala y de la placa superior, absoluta",
+        "w": "trabajo por vuelta",
+        "v": "volumen total del aire, V_u + V_o",
+        "eta": "rendimiento",
+        "qu": "calor que el aire toma abajo, por vuelta",
+        "w_ideal": "trabajo por vuelta del ciclo de Stirling ideal",
+        "v_extremes": "volumen mayor y menor del aire",
+        "omega": "velocidad angular del volante",
+        "t": "tiempo",
+        "i": "momento de inercia del volante",
+        "p0": "presión de la sala detrás del pistón",
+        "tau_r": "rozamiento seco de cojinetes y pistón",
+        "b": "freno que crece con la velocidad",
+        "omega_bar": "velocidad angular media una vez asentada la rueda"
+      },
+      "computed": {
+        "system": "El aire del modelo sigue a la manivela sin retraso: su presión solo depende del ángulo de manivela. Lo que se mueve en el tiempo es el volante. El aire empuja el pistón contra el aire de la sala que hay detrás, y el rozamiento frena.",
+        "flywheel": "El volante como ecuación: la presión del aire lo hace girar a través de la manivela, el rozamiento seco τ_R frena igual a cualquier velocidad, el freno b tanto más cuanto más rápido gira. Si está quieto, el rozamiento seco lo sujeta mientras el aire empuje menos.",
+        "steps": "La página calcula el volante en pasos de un milisegundo con el método clásico de Runge-Kutta, en su navegador, con las mismas fórmulas que el motor de cálculo de la página. El trabajo de una vuelta lo suma en 360 pasos de la manivela (regla del trapecio); para una curva suave que se repite, eso es exacto hasta las últimas cifras, igual que la fórmula cerrada de Schmidt.",
+        "steady": "Tras unos segundos la rueda se ha asentado: el trabajo de una vuelta paga entonces justo el rozamiento. Si girara del todo uniforme, esta sería su velocidad: sobre agua caliente 148 vueltas por minuto, el 90 % de ellas tras unos 6 s; sobre la mano 24; sobre hielo 48, hacia atrás. Con menos de 4,6 K de diferencia con la sala, el trabajo no alcanza para el rozamiento seco: el motor se queda quieto.",
+        "left_out": "Se deja fuera: que el aire necesita tiempo para calentarse y enfriarse; en un motor real no sigue a las vueltas rápidas, y eso limita su velocidad más que los cojinetes; aquí lo sustituye el freno b. Que el desplazador no devuelve todo el calor que el aire cede por el camino: un motor real lo pierde y alcanza solo una fracción del rendimiento de Carnot. En el modelo las placas toman al instante la temperatura de lo que hay debajo; uno real necesita un rato. Además: el aire que se escapa junto al pistón durante una vuelta; la inclinación de las bielas (los movimientos son senos puros); el bamboleo del volante."
+      },
+      "sweet": {
+        "loop": "El truco: el pistón sale mientras el aire está sobre todo abajo, junto a la placa caliente, y empuja fuerte, y vuelve mientras está sobre todo arriba, junto a la fría, y empuja poco. Al salir gana más de lo que paga al volver. Por eso va un cuarto de vuelta detrás del desplazador: el desplazador manda el aire a la placa caliente justo antes de que el pistón salga.",
+        "order": "Sobre hielo, caliente y frío se intercambian. En sentido horario la presión llega entonces a destiempo; en sentido antihorario, a tiempo: la misma manivela, solo que girada hacia atrás. Si bajo el motor hace la misma temperatura que en la sala, el pistón gana al salir justo lo que paga al volver: ningún trabajo.",
+        "chart_hint": "El trabajo de una vuelta en sentido horario y la velocidad a la larga frente a la temperatura bajo el motor, negativa en sentido antihorario; a trazos, el ciclo de Stirling ideal. Alrededor de la temperatura de la sala el trabajo no alcanza para el rozamiento y el motor se queda quieto.",
+        "small": "El lazo es estrecho: el pistón cambia el volumen solo un 4 %, la presión oscila menos de una décima parte. Los 37,2 mJ de una vuelta son poco, pero llegan 148 veces por minuto: unos 92 mW, que a la larga se van en rozamiento."
+      },
+      "chart": {
+        "work": "Trabajo por vuelta",
+        "ideal": "Ciclo de Stirling ideal",
+        "speed": "Velocidad",
+        "work_axis": "Trabajo",
+        "room": "Sala"
+      }
+    },
+    "checks": {
+      "cases": {
+        "stirling": {
+          "work": {
+            "title": "La fórmula de Schmidt para el trabajo",
+            "setting": "El motor sobre agua caliente a 80 °C, la sala a 20 °C, el pistón un cuarto de vuelta detrás del desplazador.",
+            "reads": "El análisis isotérmico de Schmidt para un motor de dos pistones (tipo alfa): W = Wc + We, con Wc = π·Vswc·p_mean·sin β·(√(1 − b²) − 1)/b y We = π·Vswe·p_mean·sin(β − α)·(√(1 − b²) − 1)/b.",
+            "why": "Comprueba el trabajo de una vuelta, el área del lazo: 37,25 mJ, sumados en la página en 360 pasos de la manivela, frente a la fórmula cerrada de Schmidt. Un signo equivocado de la fase o un volumen muerto olvidado darían otro número.",
+            "step": "Las fórmulas de Urieli valen para el motor alfa; para un motor gamma como este se toman los movimientos senoidales equivalentes. El espacio bajo el desplazador es el de expansión (Vswe = V_D, Vcle = V_d). El espacio de encima con el cilindro oscila como un solo seno, (V_D/2)·cos θ − (V_P/2)·cos(θ − φ) = A·cos(θ + δ): Vswc = 2A, y el espacio de expansión le adelanta α = π − δ."
+          },
+          "carnot": {
+            "title": "El rendimiento de Carnot",
+            "setting": "El motor sobre agua caliente a 80 °C (353,15 K), la sala a 20 °C (293,15 K).",
+            "reads": "η = W/Q_H = 1 − T_C/T_H; ningún motor entre dos temperaturas es más eficiente.",
+            "why": "Comprueba el calor que el aire toma abajo y el trabajo, ambos sumados sobre la manivela: 16,99 %. El análisis de Schmidt, en el que el calor vuelve entero en el regreso, alcanza exactamente el límite de Carnot. Poner las temperaturas en °C daría 75 %."
+          },
+          "ideal": {
+            "title": "El ciclo de Stirling ideal",
+            "setting": "El motor sobre agua caliente a 80 °C, entre su volumen menor y su volumen mayor.",
+            "reads": "W = nR·(T_H − T_C)·ln CR, con CR = V2/V1, el volumen mayor del aire dividido por el menor.",
+            "why": "Comprueba el lazo a trazos y su trabajo, 60,99 mJ: el mismo aire, expandido todo caliente y comprimido todo frío. El lazo de Schmidt encierra el 61 % de él.",
+            "step": "La cantidad de aire, nR, es la del motor: de la presión media de Urieli, p_mean = MR/(s·√(1 − b²)), con la presión de la sala como p_mean. V1 es el volumen del desplazador con ambos volúmenes muertos; V2 le suma el del pistón."
+          },
+          "speed": {
+            "title": "La velocidad a la que se asienta",
+            "setting": "El motor sobre agua caliente a 80 °C, el volante soltado desde el reposo.",
+            "reads": "Un par que actúa a lo largo de un ángulo realiza el trabajo W = ∫ τ dθ; cambia la energía de rotación ½Iω².",
+            "why": "Comprueba el volante de la página, calculado paso a paso: tras 30 s gira de media a 15,51 rad/s, 148 vueltas por minuto. Como se acelera y se frena dos veces por vuelta, frena algo más que con una marcha uniforme: 9 cienmilésimas, con una milésima permitida.",
+            "step": "En una vuelta asentada, la energía de rotación vuelve al mismo valor. Así que el trabajo del aire, la W de Schmidt, paga justo el rozamiento: con marcha uniforme W = 2π·τ_R + 2π·b·ω, luego ω = (W/2π − τ_R)/b."
+          },
+          "ice": {
+            "title": "Hacia atrás sobre hielo",
+            "setting": "El motor sobre hielo a 0 °C, el volante empujado en sentido horario.",
+            "reads": "Con hielo seco enfriando la placa superior en lugar de la inferior, la rueda gira en el otro sentido, porque caliente y frío se intercambian.",
+            "why": "Comprueba la inversión: el empujón horario se apaga, la rueda da la vuelta y tras 30 s gira de media a −5,02 rad/s, 48 vueltas por minuto en sentido antihorario. Más lenta que sobre agua caliente, oscila más; eso cuesta un 0,15 %, con un 0,3 % permitido.",
+            "step": "El trabajo de Schmidt de una vuelta horaria es negativo sobre hielo; en sentido antihorario es positivo y paga el rozamiento: ω = −(|W|/2π − τ_R)/b."
+          }
+        }
+      },
+      "symbols": {
+        "stirling_W": "trabajo por vuelta",
+        "stirling_WcWe": "trabajo del espacio de compresión y del de expansión por vuelta",
+        "stirling_Vsw": "volumen barrido del espacio de compresión y del de expansión",
+        "stirling_p_mean": "presión media, la de la sala",
+        "stirling_alpha": "adelanto del espacio de expansión sobre el de compresión",
+        "stirling_beta": "ángulo auxiliar del triángulo rectángulo de Urieli",
+        "stirling_b": "oscilación relativa del denominador de la ley de los gases, c/s",
+        "stirling_eta": "rendimiento",
+        "stirling_QH": "calor que el aire toma en la placa caliente",
+        "stirling_TH": "temperatura de la placa caliente, absoluta",
+        "stirling_TC": "temperatura de la placa fría, absoluta",
+        "stirling_nR": "cantidad de aire por la constante de los gases",
+        "stirling_V12": "volumen menor y mayor del aire",
+        "stirling_tau": "par del aire sobre la manivela",
+        "stirling_theta": "ángulo de manivela",
+        "stirling_omega": "velocidad angular del volante",
+        "stirling_tau_R": "rozamiento seco",
+        "stirling_brake": "freno que crece con la velocidad"
+      }
+    }
+  }
+}

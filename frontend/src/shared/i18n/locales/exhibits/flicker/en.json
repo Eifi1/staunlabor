@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "flicker": {
+      "at": {
+        "lamp": "An older fluorescent lamp on the mains wavers a hundred times a second, and whoever looks at it with a steady gaze mostly does not see it. A film of 24 frames a second would flicker if the projector did not show each frame twice.",
+        "you": "Here you set how fast, how bright and how strongly a lamp wavers, and see what is left of it in the eye. Nothing on this page flickers: the light is drawn as a curve."
+      },
+      "view_scene": "Above, the lamp’s light as a curve over time; below, the ripple left of it in the eye, before a grey band for all that is too weak",
+      "view_chart": "The limit from which the lamp looks steady against its brightness, with the lamp you set as a dot",
+      "view_gaze": "A small lamp in the dark: a spot while the gaze rests, a trail of single images while it jumps",
+      "view_trick": "The smallest visible swing against the number of swings a second, for three lamps of different brightness",
+      "scene": {
+        "lamp": "Light of the lamp",
+        "window": "{{ms}} ms",
+        "eye": "What is left of it in the eye",
+        "band": "too weak to be seen"
+      },
+      "chart": {
+        "rate": "swings a second (Hz)",
+        "above": "your lamp: {{n}} Hz ↑",
+        "flickers": "flickers",
+        "luminance": "brightness, cd/m²",
+        "caption": "Below the line the light flickers, above it it looks steady. The dot is your lamp. Beyond 80 Hz it stays at the upper edge."
+      },
+      "trick": {
+        "swing": "swing needed",
+        "lamps": "lamps of 2, 20 and 200 cd/m²",
+        "rate": "swings a second (Hz)",
+        "caption": "How strongly a light must swing softly to be just seen. Where a line reaches the top, even all on and all off is no longer enough."
+      },
+      "gaze": {
+        "title": "Let the gaze jump",
+        "hint": "The same lamp, small and in the dark. Set 100 Hz above: too fast to flicker. What does the jumping gaze make of it?",
+        "caption": "This is how the light falls on the retina. Whether you also see the single images depends on the lamp and on you. Where they lie very close, the trail looks unbroken in the drawing too.",
+        "rest": "gaze at rest",
+        "jumping": "gaze jumping",
+        "field": "10° of the field of view",
+        "speed": "Speed of the gaze",
+        "speed_hint": "In wide jumps of the gaze, peaks of about 450 degrees a second were measured on average.",
+        "spacing": "Two images apart by",
+        "spacing_note": "at {{rate}} Hz"
+      },
+      "play": {
+        "title": "Bring the light to rest",
+        "hint": "Turn up the number of swings until the light looks steady. Then make the lamp ten times dimmer.",
+        "caption": "In slow motion. The scale below adapts: the thinner the grey band, the more clearly the flicker is seen. The delay in the eye is not drawn.",
+        "shape": "Swing",
+        "hard": "On and off",
+        "soft": "Soft",
+        "film": "24 film frames",
+        "twice": "Each frame twice",
+        "mains": "Lamp on the mains",
+        "to_limit": "To the limit",
+        "rate": "Swings a second",
+        "rate_hint": "Once bright and once dark is one swing.",
+        "luminance": "Mean brightness",
+        "luminance_hint": "200 cd/m² is about a screen. The two film buttons set 20, since a cinema screen is much dimmer.",
+        "swing": "Strength of the swing",
+        "swing_hint": "100 % means the lamp goes out completely each time.",
+        "limit": "Steady from",
+        "limit_note": "in this model",
+        "limit_never": "does not flicker visibly at any rate",
+        "needed": "Just visible",
+        "needed_note": "soft swing at this rate",
+        "needed_over": "even a full soft swing is not enough",
+        "retina": "Light on the retina",
+        "status": {
+          "flickers": "The light flickers. At {{rate}} Hz the ripple in the eye is {{ripple}} times as strong as can just be seen. It looks steady from {{limit}} Hz on.",
+          "steady": "The light looks steady. At {{rate}} Hz the ripple in the eye is only {{ripple}} times as strong as can just be seen. The limit is at {{limit}} Hz.",
+          "edge": "Exactly at the limit: at {{rate}} Hz the ripple in the eye can just be seen.",
+          "never": "The light looks steady. This dim and with so small a swing, it is not seen to flicker at any rate."
+        }
+      },
+      "sweet": {
+        "stages": "The eye is slow. One can think of it as a chain of stages, each of which smears the light a little. Slow swings get through such a stage almost whole. At 100 Hz, in light as bright as a screen, one of the stages that adapt to the light lets only a sixth through, four in a row less than 1/1000. The lamp swings as strongly as before, but almost nothing of it arrives in the eye.",
+        "light": "Bright light makes these stages faster. That is why a bright lamp still flickers when a dim one already looks steady: at 2 cd/m² the limit in the model is 28 Hz, at 20 it is 43, and at 200 it is 59. Ten times the light brings about 15 Hz each time. After that it rises more slowly and ends at 67 Hz.",
+        "jump": "The light itself never came to rest. When the gaze jumps, each flash falls on another place of the retina. Then what otherwise falls on top of each other lies side by side. In an experiment with a tiny bright diode in the dark, 21 of 27 people still saw 1000 flashes a second this way."
+      },
+      "model": {
+        "intro": "The model comes from a paper of 2019 that sums up measurements from 65 years. It reckons with an average eye that looks straight at a small light.",
+        "stage": "What a slow stage lets through of a swing: almost all of a slow one, about 71 % at the corner frequency, less and less beyond.",
+        "corner": "The more light, the higher the corner frequency and the faster the stage. At 200 cd/m² it is 16.4 Hz; it never exceeds 18.5 Hz.",
+        "all": "All stages together: four that speed up with the light, two of fixed speed, and two that hold back slow swings. The first fraction is the gain, which falls in strong light. S is one over the smallest swing that can just be seen.",
+        "limit": "At the limit the swing can just be seen. Of a hard on and off only the fundamental counts. It is 4/π times as strong as the swing itself. Everything faster gets through more weakly still.",
+        "law": "The law of Ferry and Porter: the limit rises with the logarithm of the light. In the model this holds only roughly, and only until the light becomes very bright.",
+        "real": "People differ, and large lights or lights seen from the side flicker up to higher rates. In an experiment with ten people and a projector the flicker on an even surface vanished near 65 Hz; the model says 60 for it. With a sharp edge in the picture half of them still saw it up to about 500 Hz; the researchers suspect small eye movements as the reason. At 35° to the side of the gaze about 90 Hz was measured in very bright light, and about 100 with a larger patch.",
+        "jump": "While the gaze jumps, two flashes lie as far apart as the gaze turns between them.",
+        "to_strobe": "Flashes that bring a turning wheel to a halt:",
+        "to_phi": "Two lights that go on one after the other and become a movement:"
+      },
+      "computed": {
+        "retina": "The brightness of the lamp becomes the light on the retina. The pupil is assumed to be 3 mm wide and stays so. Its rim counts less than its middle; the square bracket does that.",
+        "solved": "No differential equation is needed, since for even swings the solution of each stage is known. The limit is searched for: first the rate the eye is most sensitive to, then the range above it is halved sixty times.",
+        "left_out": "Not in the model: the size of the lamp and its place in the field of view, the rods in dim light, a pupil that adapts to the light, differences between people, and whether the images of a jumping gaze are really seen. The jump is drawn at a constant speed."
+      },
+      "symbols": {
+        "h": "share of the swing that a stage lets through",
+        "f": "swings a second",
+        "fc": "corner frequency of the stages that speed up with the light",
+        "I": "light on the retina, in trolands",
+        "S": "sensitivity of the eye, one over the smallest visible swing",
+        "fL": "corner frequency of the two fixed stages, 30.9 Hz",
+        "fg": "limit from which the light looks steady",
+        "m": "strength of the swing as a share of the mean",
+        "m1": "strength of the fundamental",
+        "a": "limit at 1 troland, from the straight line",
+        "b": "rise of the limit for ten times the light",
+        "delta": "distance of two images in the field of view",
+        "v": "speed of the gaze",
+        "L": "mean brightness of the lamp",
+        "d": "diameter of the pupil"
+      }
+    },
+    "checks": {
+      "cases": {
+        "flicker": {
+          "slope": {
+            "title": "Ten times brighter: 15 Hz more",
+            "setting": "A softly swinging lamp that grows brighter in the model from 10 to 1000 trolands.",
+            "reads": "The rise of the straight line that fits the limits best.",
+            "why": "Checks whether the model worked out here gives the law of Ferry and Porter as the paper does. The paper rounds to whole hertz, so half a hertz is allowed."
+          },
+          "retina": {
+            "title": "Bright screen: 10 to the 4.5 trolands",
+            "setting": "A screen of 5000 cd/m² and a pupil of 3 mm.",
+            "reads": "The logarithm to base ten of the light on the retina.",
+            "why": "Checks the step from the brightness of a lamp to the light in the eye. The paper gives one decimal."
+          },
+          "projector": {
+            "title": "Ten people, one projector: 65 Hz",
+            "setting": "A projector that switches a wall between 2 and 470 cd/m², 236 on average.",
+            "reads": "The number of swings at which the people saw no flicker any more on an even surface.",
+            "why": "Compares the model with a measurement that is not part of it. With 59.6 Hz it lies 8 % lower, 12 % is allowed: the source says only “near 65 Hz”, and these were other people."
+          },
+          "hard": {
+            "title": "Hard against soft: 1.27 times",
+            "setting": "The same lamp at 30 Hz, once on and off, once soft.",
+            "reads": "The ratio of the two ripples in the eye.",
+            "why": "Checks that the fundamental is what counts of a hard on and off.",
+            "step": "The source takes the square wave apart into sine waves. The first has the strength 4/π. The sensitivity is the same for both lamps and cancels."
+          },
+          "mains": {
+            "title": "Lamp on the mains: an eighteenth",
+            "setting": "200 cd/m², 100 Hz, on and off.",
+            "reads": "The ripple in the eye divided by the one that can just be seen.",
+            "why": "Checks the whole chain on a lamp that looks steady.",
+            "step": "With L = 200 cd/m², I = 1283 Td and f_c = 16.4 Hz. Put into the paper’s equations, stage by stage, this gives 0.056."
+          },
+          "jump": {
+            "title": "A thousand flashes: 0.45° apart",
+            "setting": "A lamp at 1000 Hz, a wide jump of the gaze at 448.95 degrees a second.",
+            "reads": "The distance of two images on the retina.",
+            "why": "Checks the drawing of the jumping gaze. For comparison: with the gaze at rest the distance is zero.",
+            "step": "The speed is the measured mean of the peaks. Between two flashes a thousandth of a second passes; in that time the gaze turns by 448.95/1000 degrees."
+          }
+        }
+      },
+      "symbols": {
+        "flicker_ripple": "ripple in the eye divided by the one that can just be seen",
+        "flicker_b": "rise of the limit for ten times the light",
+        "flicker_fg": "limit from which the light looks steady",
+        "flicker_a": "limit at 1 troland, from the straight line",
+        "flicker_I": "light on the retina, in trolands",
+        "flicker_L": "mean brightness of the lamp",
+        "flicker_m1": "strength of the fundamental",
+        "flicker_m": "strength of the swing as a share of the mean",
+        "flicker_f": "swings a second",
+        "flicker_fc": "corner frequency of the stages that speed up with the light",
+        "flicker_delta": "distance of two images in the field of view",
+        "flicker_v": "speed of the gaze"
+      }
+    }
+  }
+}

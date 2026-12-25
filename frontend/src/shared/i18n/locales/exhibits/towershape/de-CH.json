@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "towershape": {
+      "at": {
+        "tower": "Der Eiffelturm steht unten breit da und wird nach oben immer schlanker. Seine Kanten sind nicht gerade, sie schwingen nach innen.",
+        "wind": "Gustave Eiffel erklärte die Form 1885 mit dem Wind. Der Wind drückt auf den ganzen Turm, und unten kommt alles zusammen, was oben gedrückt hat.",
+        "page": "Hier biegen Sie die Beine eines Turms selbst. Er ist oben 10 m und unten 107 m breit, wie der echte, hat aber noch gerade Beine. Suchen Sie die Form, bei der die Diagonalen dazwischen möglichst wenig zu tragen haben."
+      },
+      "view_tower": "Ein Turm im Wind, auf einer Höhe durchgeschnitten, mit der Windkraft als Pfeil und den verlängerten Beinen",
+      "view_profile": "Links der Umriss des Turms und die gedrehte Kurve des Biegemoments, rechts der Anteil des Winds, den die Beine tragen",
+      "view_trick": "Zwei Gestelle im Wind: eines mit senkrechten Beinen, eines mit Beinen, die auf den Windpfeil zielen",
+      "scene": {
+        "wind": "Wind {{force}} MN",
+        "meeting": "Treffpunkt",
+        "cut": "Schnitt {{level}} m",
+        "caption": "Der dicke Pfeil fasst allen Wind über dem Schnitt zusammen. Gestrichelt sind die Beine verlängert. Je dicker das Kreuz am Schnitt, desto mehr tragen die Diagonalen."
+      },
+      "chart": {
+        "tower": "Turm",
+        "moment": "Biegemoment",
+        "share": "Anteil der Beine",
+        "caption": "Links ist das Biegemoment des Winds auf die Seite gelegt und unten so breit gezeichnet wie der Turm. Rechts steht für jede Höhe, wie viel des Winds die Schräge der Beine trägt."
+      },
+      "trick": {
+        "trellis": "Diagonalen {{share}} %",
+        "caption": "Links stehen die Beine senkrecht, die Diagonalen halten den ganzen Wind. Rechts treffen sich die verlängerten Beine auf dem Windpfeil, und die Diagonalen haben nichts zu tun."
+      },
+      "play": {
+        "title": "Biegen Sie den Turm",
+        "hint": "Verändern Sie die Krümmung und beobachten Sie, wie viel den Diagonalen bleibt. Verschieben Sie dann den Schnitt.",
+        "straight": "Gerade Beine",
+        "drawn": "Kurve des Winds",
+        "shape": "Turm",
+        "shape_own": "Eigener",
+        "shape_eiffel": "Eiffelturm",
+        "level": "Höhe des Schnitts",
+        "level_hint": "Vom Fuss des Turms aus gemessen. Es zählt aller Wind darüber.",
+        "bow": "Krümmung der Beine",
+        "bow_hint": "Bei 0 sind die Beine gerade, darüber schwingen sie nach innen, darunter nach aussen.",
+        "top": "Breite oben",
+        "base": "Breite unten",
+        "tip": "Über der Spitze",
+        "tip_off": "nichts",
+        "tip_on": "Rest der Kurve",
+        "wind": "Wind",
+        "wind_even": "überall gleich",
+        "wind_growing": "oben stärker",
+        "mean": "Diagonalen, ganzer Turm",
+        "lean": "Beine am Schnitt",
+        "force": "Wind über dem Schnitt",
+        "trellis": "Diagonalen am Schnitt",
+        "centre": "Wind greift an, über dem Schnitt",
+        "apex": "Beine träfen sich, über dem Schnitt",
+        "never": "Die Beine stehen hier senkrecht.",
+        "leg": "Senkrechte Kraft in jedem Bein",
+        "status": {
+          "upright": "Auf {{level}} m stehen die Beine fast senkrecht. Den Wind halten dort die Diagonalen.",
+          "free": "Auf {{level}} m trägt die Schräge der Beine den Wind ganz. Die Diagonalen haben dort nichts zu tun.",
+          "less": "Auf {{level}} m trägt die Schräge der Beine {{share}} % des Winds. Die übrigen {{rest}} % halten die Diagonalen.",
+          "more": "Auf {{level}} m lehnen sich die Beine zu stark: Sie drücken mit {{share}} % der Windkraft dagegen. Die {{rest}} % zu viel halten die Diagonalen zurück."
+        }
+      },
+      "model": {
+        "intro": "In diesem Modell drückt der Wind auf den Turm wie auf eine geschlossene Wand. Man schneidet den Turm auf einer Höhe durch und fragt, was der Wind über dem Schnitt dort bewirkt. Er schiebt den oberen Teil zur Seite, und er will ihn kippen. Wie stark er kippt, heisst Biegemoment: Kraft mal Abstand.",
+        "wind": "Die Kraft F zählt den Winddruck auf der ganzen Breite über dem Schnitt zusammen. Beim Moment M zählt jedes Stück umso mehr, je höher es über dem Schnitt liegt. Darum wächst M nach unten immer schneller.",
+        "legs": "Das Kippen nehmen die beiden Beine auf: Eines wird gedrückt, das andere gezogen. Stehen sie schräg, drücken sie dabei auch zur Seite, gegen den Wind. Was dann noch fehlt, müssen die Diagonalen zwischen den Beinen halten.",
+        "trellis": "D ist der Rest für die Diagonalen, wenn sie sich genau am Schnitt kreuzen. Er ist null, wenn sich die verlängerten Beine auf der Höhe treffen, auf der die Windkraft angreift.",
+        "straight": "Bei geraden Beinen treffen sich die Verlängerungen viel zu weit oben. Auf 60 m Höhe greift der Wind 77 m über dem Schnitt an, die Beine träfen sich erst nach 238 m. So tragen sie 33 % des Winds. Über den ganzen Turm gerechnet bleiben den Diagonalen 68 %.",
+        "curve": "Nur eine Form erfüllt die Regel auf jeder Höhe: die Exponentialkurve. Sie wird auf jedem Meter nach unten um denselben Anteil breiter, hier auf je 79 m doppelt so breit. Das Biegemoment des Winds ist dann dieselbe Kurve, nur in einem anderen Massstab. Der Wind greift über jedem Schnitt 114 m weiter oben an, und der senkrechte Teil der Kraft in jedem Bein ist auf jeder Höhe gleich, 38.1 MN. Ein Meganewton (MN) entspricht dem Gewicht von rund 100 Tonnen.",
+        "tip": "Diese Kurve hat oben kein Ende. Wer sie abschneidet, dem fehlt der Wind auf dem Rest: Dann bleiben den Diagonalen im Mittel 38 %. Mit «Rest der Kurve» drückt dieser fehlende Wind auf die Spitze, und die Rechnung geht genau auf. Ohne ihn hilft eine stärkere Krümmung von 3.8, es bleiben aber 20 %.",
+        "real": "Der echte Turm folgt dem Wind unten gut und oben nicht. Drückt der Wind oben stärker, tragen die Beine auf den untersten 109 m je nach Schnitt rund 80 bis 115 % davon. Auf 200 m sind es noch 20 %. Dort oben haben zehn Felder übereinander dieselbe Neigung, die Kante ist also gerade.",
+        "truss": "Wie Stäbe und Diagonalen eine Last unter sich aufteilen:"
+      },
+      "computed": {
+        "sums": "Die Seite rechnet von oben nach unten: Für jedes Stück kommt der Wind darauf zur Kraft dazu und seine Kraft mal Abstand zum Moment. Der eigene Turm hat 60 solche Stücke, der echte seine 29 Felder. Der Winddruck ist der, mit dem Eiffel rechnete: 300 kg auf jeden Quadratmeter, oder 200 kg am Fuss und 400 kg an der Spitze.",
+        "own": "Die Form des eigenen Turms zwischen seinen beiden Breiten. Bei b = 0 ist sie gerade. Bei b = 2.37 ist sie für 10 und 107 m genau die Exponentialkurve, und die Beine stehen unten 10.7-mal so schräg wie oben.",
+        "table": "Der echte Turm steht als Tabelle in der Arbeit von Weidman und Pinelis: Höhe und Neigung der 29 Felder, wie sie die Betreiberin des Turms angegeben hat. Vom untersten bis zum obersten Punkt sind es 270 m.",
+        "left_out": "Nicht im Modell sind das Gewicht des Turms, das alle Beine zusätzlich drückt, die Lücken im Gitter, die Plattformen, die Bögen und die Böen. Durch das Gitter bläst der Wind zum Teil hindurch, darum sind die Kräfte hier zu gross. Eiffel rechnete die obere Hälfte und den Bereich der ersten Plattform wie geschlossene Wände, den Rest mit mehrfach gezählten Flächen. Der Turm ist hier zudem flach, mit zwei statt vier Beinen."
+      },
+      "sweet": {
+        "answer": "Warum ist der Eiffelturm nach innen geschwungen? Eiffel erklärte es mit dem Wind: Er biegt den Turm unten viel stärker als oben. Die Beine können diese Last durch ihre Schräge tragen, wenn der Turm nach unten im selben Mass breiter wird, wie das Biegemoment wächst: oben langsam, unten immer schneller.",
+        "aim": "Eiffels Kniff ist eine Regel zum Zeichnen. Man verlängert die Beine vom Schnitt aus geradeaus nach oben. Treffen sie sich auf der Linie der Windkraft, brauchen sie zwischen sich keine Diagonalen gegen den Wind. Das spart Eisen und bietet dem Wind weniger Fläche.",
+        "real": "Legt man das Biegemoment des echten Turms auf die Seite, passt es unten recht gut: Auf 60 m Höhe ist der Turm 56 m breit, die gedrehte Kurve 50 m. Auf 200 m sind es 16 und 4 m. Ganz oben hat noch kein Wind gedrückt, die Kurve beginnt bei null. Der Turm endet aber mit einer Plattform und ist dort 10 m breit.",
+        "history": "Eiffel stellte die Regel am 30. März 1885 in Paris vor, vier Jahre bevor der Turm fertig war. Aus einer Formel ist der Turm nicht entstanden: Die Ingenieure arbeiteten mit Zeichnungen und Erfahrung. Dass zur Regel die Exponentialkurve gehört, zeigten Patrick Weidman und Iosif Pinelis 2004. Den echten Turm lesen die beiden anders als diese Seite: Sie legen durch die obere und die untere Hälfte je eine eigene Kurve. Oben passe sie ungefähr zur Regel, unten sei der Turm aus Sicherheit breiter gebaut. Diese Seite misst den ganzen Turm an einem einzigen Wind.",
+        "arch": "Auch ein Bogen findet seine Form aus der Last, die er trägt:"
+      },
+      "symbols": {
+        "F": "Kraft des Winds über dem Schnitt",
+        "M": "Biegemoment des Winds am Schnitt",
+        "p": "Druck des Winds",
+        "f": "halbe Breite des Turms",
+        "x": "Tiefe des Schnitts unter der Spitze",
+        "t": "Tiefe eines Stücks über dem Schnitt",
+        "D": "Kraft, die den Diagonalen bleibt, quer zum Turm",
+        "slope": "Schräge der Beine: Meter nach aussen auf einen Meter nach unten",
+        "A": "halbe Breite an der Spitze",
+        "gamma": "Zunahme der Breite auf einem Meter, als Anteil",
+        "f0": "halbe Breite oben",
+        "f1": "halbe Breite unten",
+        "b": "Krümmung der Beine",
+        "H": "Höhe des Turms"
+      }
+    },
+    "checks": {
+      "cases": {
+        "towershape": {
+          "scale": {
+            "title": "Biegemoment am Fuss: 4.078 · 10⁹ N·m",
+            "setting": "10 m breit oben, 107 m unten, Kurve des Winds mit dem Rest über der Spitze, Schnitt am Fuss.",
+            "reads": "Das Biegemoment am Schnitt.",
+            "why": "Prüft die Summe von oben nach unten gegen die geschlossene Formel der Quelle. Sie sagt auch, dass Turm und Moment dieselbe Kurve sind."
+          },
+          "meeting": {
+            "title": "Der Wind greift 113.8 m über dem Schnitt an",
+            "setting": "Derselbe Turm, auf 100 m Höhe geschnitten.",
+            "reads": "Die Höhe über dem Schnitt, auf der die Windkraft angreift.",
+            "why": "Prüft Eiffels Regel: Auf dieser Höhe müssen sich auch die verlängerten Beine treffen."
+          },
+          "fit": {
+            "title": "0.89 % breiter auf jedem Meter",
+            "setting": "Der eigene Turm mit der Kurve des Winds.",
+            "reads": "Die Zunahme γ der Breite auf einem Meter.",
+            "why": "Prüft, ob die Kurve dieser Seite dem echten Turm nahekommt. Die Quelle legt ihre Kurve durch alle Eckpunkte, die Seite verbindet nur die beiden Enden. Das macht 1.5 % aus."
+          },
+          "panels": {
+            "title": "Der echte Turm: unten 106.92 m breit",
+            "setting": "Eiffelturm, Schnitt am Fuss.",
+            "reads": "Die Breite am Schnitt.",
+            "why": "Prüft die abgeschriebene Tabelle: Die Breite folgt auch aus Höhe und Neigung der 29 Felder."
+          },
+          "straight": {
+            "title": "Gerade Beine tragen 32.8 %",
+            "setting": "Gerade Beine, nichts über der Spitze, Schnitt am Fuss.",
+            "reads": "Der Anteil des Winds, den die Schräge der Beine trägt.",
+            "why": "Prüft den Anteil an einer Form, die man von Hand rechnen kann.",
+            "step": "Der Umriss ist ein Trapez. Sein Schwerpunkt liegt 97.6 m über dem Fuss, dort greift der Wind an. Die Beine träfen sich 297.6 m über dem Fuss. Das eine durch das andere gibt 0.328."
+          },
+          "growing": {
+            "title": "Wachsender Wind auf gerade Beine: 42.2 MN",
+            "setting": "Gerade Beine, nichts über der Spitze, Wind oben stärker, Schnitt am Fuss.",
+            "reads": "Die Kraft des Winds über dem Schnitt.",
+            "why": "Prüft den Wind, der nach oben zunimmt.",
+            "step": "Der Druck fällt gleichmässig von 400 kg auf den Quadratmeter an der Spitze auf 200 kg am Fuss. Mal Breite, Stück für Stück von oben nach unten zusammengezählt, gibt das 42.2 MN."
+          }
+        }
+      },
+      "symbols": {
+        "towershape_F": "Kraft des Winds über dem Schnitt",
+        "towershape_M": "Biegemoment des Winds am Schnitt",
+        "towershape_p": "Druck des Winds",
+        "towershape_f": "halbe Breite des Turms",
+        "towershape_x": "Tiefe des Schnitts unter der Spitze",
+        "towershape_slope": "Schräge der Beine: Meter nach aussen auf einen Meter nach unten",
+        "towershape_gamma": "Zunahme der Breite auf einem Meter, als Anteil",
+        "towershape_f0": "halbe Breite oben",
+        "towershape_f1": "halbe Breite unten",
+        "towershape_H": "Höhe des Turms",
+        "towershape_centre": "Höhe über dem Schnitt, auf der der Wind angreift",
+        "towershape_hi": "Höhe des Felds i",
+        "towershape_alphai": "Neigung des Felds i gegen den Boden",
+        "towershape_g": "Fallbeschleunigung, 9.81"
+      }
+    }
+  }
+}

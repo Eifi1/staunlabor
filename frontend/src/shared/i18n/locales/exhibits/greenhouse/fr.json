@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "greenhouse": {
+      "at": {
+        "board": "Sur un écran, un morceau de Terre en coupe : d’en haut tombe la lumière du Soleil, une partie est renvoyée, le reste chauffe le sol. Le sol rayonne la chaleur en infrarouge invisible, et un thermomètre montre sa température moyenne.",
+        "air": "Des curseurs règlent l’éclat du Soleil, la part de lumière que la Terre renvoie et la part du rayonnement thermique que l’air absorbe. S’il n’absorbe rien, le thermomètre indique −18,6 °C ; s’il absorbe 78 %, comme l’air réel dans le modèle le plus simple, 14,9 °C.",
+        "co2": "Plus de CO₂ fait absorber un peu plus à l’air, et la Terre se réchauffe, mais pas tout de suite : la mer met des années à suivre."
+      },
+      "view_scene": "Le rayonnement à travers un mètre carré de Terre et, à côté, la température du sol au fil des années",
+      "view_trick": "La température du sol à l’équilibre en fonction de la part qu’absorbe l’air",
+      "scene": {
+        "space": "Espace",
+        "air": "Couche d’air {{t}} °C",
+        "ground": "Sol et mer"
+      },
+      "chart": {
+        "axis_years": "années",
+        "axis_temp": "°C"
+      },
+      "trick": {
+        "caption": "La température du sol à l’équilibre, en fonction de la part de son rayonnement thermique qu’absorbe l’air, avec votre Soleil et votre albédo. Points à 0 (pas d’air absorbant), 0,78 (la Terre dans le modèle) et 1 (l’air absorbe tout) ; l’anneau montre votre air maintenant.",
+        "axis_share": "part absorbée par l’air (ε)",
+        "axis_temp": "°C"
+      },
+      "play": {
+        "title": "Soleil, air et mer",
+        "hint": "Au départ, le sol est aussi froid que si l’air n’absorbait rien. « Lancer » fait défiler les années, et il se réchauffe jusqu’à son équilibre. Réglez le Soleil, l’albédo, l’air et le CO₂ : le sol part alors de sa température vers le nouvel équilibre.",
+        "sun": "Soleil",
+        "sun_hint": "Le rayonnement reçu par un mètre carré tourné vers le Soleil. Les repères : 1361 W/m² aujourd’hui et 953 W/m², 70 % de cela, comme le jeune Soleil au début de l’histoire de la Terre : avec l’air d’aujourd’hui, la Terre serait alors à −9,6 °C.",
+        "albedo": "Albédo",
+        "albedo_hint": "La part de la lumière solaire que les nuages, la glace et le sol renvoient directement. Le repère : 0,30, comme la Terre. À 0, elle serait à 41,8 °C ; à 0,6, à −22,7 °C.",
+        "absorbed": "L’air absorbe (ε)",
+        "absorbed_hint": "La part du rayonnement thermique du sol qui reste dans la couche d’air, à 278 ppm de CO₂. Le repère : 0,78, la Terre dans le modèle. À 1, l’air absorbe tout, et le sol monte à 29,6 °C.",
+        "co2": "CO₂",
+        "co2_hint": "Les repères : 278 ppm comme en 1750 et le double, 556 ppm. Chaque doublement pousse autant : 3,71 W/m².",
+        "vapour": "Vapeur d’eau",
+        "vapour_off": "inchangée",
+        "vapour_on": "amplifie",
+        "caption": "À gauche, le rayonnement à travers un mètre carré, chaque flèche aussi large que ses W/m² : en jaune la lumière solaire, une partie renvoyée ; en rouge le rayonnement thermique du sol, dont une partie seulement traverse la couche d’air ; en orange le rayonnement propre de la couche, vers le haut et vers le bas. À droite, la température du sol depuis le dernier changement, son équilibre en tirets, τ en bas.",
+        "capped": "La couche d’air est en butée : elle absorbe tout ou rien, et plus ou moins de CO₂ ne change plus rien dans ce modèle. L’air réel n’a pas cette limite : avec plus de CO₂, il rayonne vers l’espace depuis plus haut, là où il fait plus froid.",
+        "years": "ans",
+        "absorbed_tile": "Soleil gardé",
+        "bare_tile": "Sans air",
+        "surface_tile": "Équilibre",
+        "greenhouse_tile": "Plus chaud grâce à l’air",
+        "share_tile": "L’air absorbe",
+        "forcing_tile": "Forçage du CO₂",
+        "warming_tile": "Plus chaud par le CO₂",
+        "tau_tile": "Constante de temps",
+        "speeds": {
+          "1": "1 an par seconde",
+          "2": "2 ans par seconde",
+          "5": "5 ans par seconde"
+        },
+        "status": {
+          "balance": "À l’équilibre : {{t}} °C. La Terre rayonne vers l’espace autant qu’elle garde de la lumière solaire.",
+          "ready": "Le sol est à {{t}} °C, son équilibre à {{target}} °C. Lancez le temps.",
+          "warming": "Année {{year}} : {{t}} °C. Le sol se réchauffe vers {{target}} °C.",
+          "cooling": "Année {{year}} : {{t}} °C. Le sol se refroidit vers {{target}} °C."
+        }
+      },
+      "model": {
+        "intro": "Le modèle est le plus simple qui montre l’effet de serre, tel que Wikipédia le décrit comme « modèle idéalisé de l’effet de serre » : une Terre d’une seule température, moyennée sur le jour et la nuit, les pôles et l’équateur, et au-dessus une couche d’air.",
+        "sun": "Le Soleil éclaire le disque de la Terre, mais sa lumière se répartit sur toute la sphère, quatre fois plus de surface. La part α, l’albédo, est renvoyée directement par les nuages, la glace et le sol ; le reste, Q, la Terre le garde.",
+        "sun_numbers": "Avec 1361 W/m², la valeur nominale de l’Union astronomique internationale, un quart, 340,25 W/m², atteint en moyenne chaque mètre carré ; avec α = 0,30, il en garde 238,2 W/m².",
+        "bare": "Sans air absorbant, le sol rayonne comme un corps noir selon Stefan et Boltzmann, σT⁴ ; à l’équilibre, autant qu’il garde.",
+        "bare_numbers": "Cela donne 254,6 K, −18,6 °C. Wikipédia indique 255 K, −18 °C, calculés avec 1366 W/m². Aussi froide serait la Terre sans effet de serre, et c’est à cette température qu’elle rayonne, vue de l’espace, même avec son air.",
+        "air": "L’air laisse passer la lumière solaire presque librement, mais absorbe une partie du rayonnement thermique : la vapeur d’eau, le CO₂ et d’autres gaz. Le modèle résume cela en une couche qui absorbe la part ε du rayonnement thermique du sol. Ce qu’elle absorbe, elle le rayonne à nouveau, selon Kirchhoff, moitié vers le haut et moitié vers le bas.",
+        "layer": "La couche d’air est à l’équilibre quand elle rayonne, vers le haut et vers le bas ensemble, autant qu’elle absorbe du sol ; elle est donc plus froide que le sol du facteur 2^(1/4), quelle que soit la part qu’elle absorbe.",
+        "ground": "Le sol reçoit la lumière solaire et le rayonnement de la couche vers le bas, et doit rayonner les deux ; il est donc plus chaud que sans air, d’autant plus que l’air absorbe davantage.",
+        "ground_numbers": "Wikipédia prend ε = 0,78 : le sol monte à 288,1 K, 14,9 °C, 33,5 K de plus que sans air ; la couche d’air est à 242,2 K, −30,9 °C. Si l’air absorbe tout, ε = 1, le sol monte à 302,7 K, 29,6 °C.",
+        "co2": "Plus de CO₂ absorbe un peu plus de rayonnement thermique : le forçage ΔF croît avec le logarithme du CO₂ (Myhre et ses collègues, 1998), et Wikipédia le traduit en une part ε plus grande, plus grande d’autant que, aux températures d’avant, ΔF de moins part vers l’espace.",
+        "co2_numbers": "Le double du CO₂ de 1750, 556 au lieu de 278 ppm, pousse avec 3,71 W/m² ; la couche absorbe 0,019 de plus, et le sol se réchauffe de 1,13 K, à 16,0 °C. Un air plus chaud contient plus de vapeur d’eau, qui absorbe elle aussi ; Wikipédia compte pour cela le pas du CO₂ une seconde fois : alors 2,29 K, 17,2 °C. La moitié du CO₂ refroidit de 1,11 K, et quatre fois plus réchauffe autant que le double avec la vapeur d’eau.",
+        "effect": "L’effet de serre en watts : le rayonnement thermique qui quitte le sol sans atteindre l’espace ; dans le modèle, sa part est la moitié de ce qu’absorbe l’air.",
+        "effect_numbers": "Le sol de cette page rayonne 390,5 W/m², et 238,2 W/m² partent vers l’espace : 152,3 W/m², une part de 0,39. Le GIEC donne, d’après des mesures, 398 et 239 W/m², soit 159 W/m² et 0,40.",
+        "earth": "Là où la Terre est plus que le modèle : l’air réel n’est pas une couche d’une seule température ; il se refroidit avec l’altitude et rayonne vers l’espace depuis une altitude qui monte avec plus de CO₂. Il n’a donc pas de limite comme la couche, qui finit par tout absorber. Les nuages renvoient la lumière et retiennent en même temps la chaleur ; la glace et la neige fondent quand il fait plus chaud, et la Terre renvoie moins de lumière ; l’eau s’évapore et emporte de la chaleur vers le haut. Le modèle laisse tout cela de côté, et la Terre réelle n’est pas partout aussi chaude."
+      },
+      "computed": {
+        "system": "La vitesse à laquelle la Terre suit son équilibre est fixée surtout par la mer. La page prend sa couche supérieure brassée, de 70 m de profondeur sur 70 % de la Terre (Kleeman) : 2,10·10⁸ J pour chaque kelvin et chaque mètre carré. L’air suit le sol aussitôt ; toute sa chaleur équivaut à celle des 2,5 m supérieurs de la mer.",
+        "equations": "Le sol se réchauffe de ce qu’il reçoit du Soleil et de l’air, moins ce qu’il rayonne ; près de son équilibre, il s’en approche avec la constante de temps τ, comme pour toute équation du premier ordre.",
+        "solved": "Comme le rayonnement croît avec la puissance quatrième de la température, l’équation n’est pas linéaire, et la page calcule par pas : avec la méthode classique de Runge-Kutta toutes les 0,05 années, un échantillon chaque dixième d’année, pendant cinq constantes de temps. Pour la Terre de cette page, τ = 2,0 ans ; après un doublement du CO₂, le sol a parcouru 63 % du chemin au bout de 2 ans. Le navigateur fait les mêmes pas.",
+        "left_out": "Laissé de côté : que l’air se refroidit avec l’altitude et, avec plus de CO₂, rayonne depuis plus haut ; les différentes longueurs d’onde du rayonnement thermique, un seul ε pour toutes ; les nuages ; la glace et la neige, dont l’albédo dépend de la température ; l’évaporation et la convection ; l’océan profond, qui met des siècles ; le jour et la nuit, les saisons et les latitudes ; d’autres gaz et les poussières. La vapeur d’eau est un substitut, pas une rétroaction sur la température."
+      },
+      "sweet": {
+        "trick": "L’air laisse passer la lumière solaire, mais arrête une partie du rayonnement thermique du sol et en renvoie la moitié vers le bas. Le sol reçoit ainsi plus que la seule lumière solaire et doit être plus chaud pour tout rayonner à nouveau. Au bout du compte, il part vers l’espace exactement autant que la Terre garde du Soleil : seulement, une partie vient de la couche d’air froide et une partie passe par la fenêtre qu’elle laisse ouverte.",
+        "numbers": "Sur la Terre de cette page, le sol reçoit 238,2 W/m² du Soleil et 152,3 W/m² de l’air, 390,5 W/m² en tout. Pour rayonner autant, il doit être à 14,9 °C au lieu de −18,6 °C. Vers l’espace partent 85,9 W/m² par la fenêtre et 152,3 W/m² depuis la couche d’air, de nouveau 238,2 W/m²."
+      },
+      "symbols": {
+        "Q": "lumière solaire qu’un mètre carré de Terre garde en moyenne",
+        "S": "rayonnement du Soleil sur un mètre carré tourné vers lui",
+        "alpha": "albédo : la part renvoyée directement",
+        "sigma": "constante de Stefan-Boltzmann",
+        "Te": "température du sol sans air absorbant",
+        "eps": "part du rayonnement thermique qu’absorbe la couche d’air",
+        "Ta": "température de la couche d’air",
+        "Ts": "température du sol",
+        "back": "rayonnement de la couche vers le bas",
+        "dF": "forçage du CO₂ : autant de moins part vers l’espace",
+        "C": "CO₂ dans l’air",
+        "C0": "CO₂ de 1750, 278 ppm",
+        "deps": "ce que la couche absorbe de plus",
+        "G": "effet de serre : rayonnement thermique qui n’atteint pas l’espace",
+        "cap": "capacité thermique d’un mètre carré de Terre",
+        "t": "temps",
+        "tau": "constante de temps",
+        "f": "part de la Terre couverte par la mer",
+        "rho": "masse volumique de l’eau de mer",
+        "c": "capacité thermique massique de l’eau",
+        "h": "profondeur de la couche brassée"
+      }
+    },
+    "checks": {
+      "cases": {
+        "greenhouse": {
+          "bare": {
+            "title": "Sans air absorbant, 254,8 K",
+            "setting": "Le Soleil de Wikipédia, 1366 W/m², l’albédo 0,30, l’air n’absorbant rien (ε = 0).",
+            "reads": "Wikipédia calcule le modèle avec S₀ = 1366 W/m² et α = 0,30 ; sans atmosphère, T_s est égal à T_e = [S₀(1 − α)/(4σ)]^(1/4), 255 K, −18 °C, dans son tableau 254,8 K. Penn State : avec A = 0,3 et S = 1370 W/m², 255 K, « Too cold! ».",
+            "why": "Vérifie la température que la page donne au sol sans air absorbant : la formule de Wikipédia à la main avec 1366 W/m² donne 254,81 K, −18,3 °C ; avec les 1361 W/m² de cette page, 254,6 K."
+          },
+          "earth": {
+            "title": "Sous la couche d’air, 288,3 K",
+            "setting": "Le Soleil de Wikipédia, 1366 W/m², l’albédo 0,30 et son air, ε = 0,78, à 278 ppm de CO₂.",
+            "reads": "Wikipédia : la couche rayonne vers le haut et vers le bas, 2εσT_a⁴ = εσT_s⁴ ; avec ε = 0,78, T_s = 288,3 K et T_a = 242,5 K, proches des 287,2 K mesurés. « Earth's energy budget » de Wikipédia : 288 K et 242 K, proches des moyennes observées. Penn State : avec ε = 0,77, 288 K, « Just right! ».",
+            "why": "Vérifie le sol sous la couche d’air : la formule de Wikipédia à la main donne 288,33 K et, pour la couche, 242,45 K, comme Wikipédia au dixième près."
+          },
+          "window": {
+            "title": "Deux fois plus de CO₂ : la couche absorbe 0,019 de plus",
+            "setting": "Le Soleil de Wikipédia, 1366 W/m², l’albédo 0,30 et son air, ε = 0,78, avec 556 ppm de CO₂, le double de 1750.",
+            "reads": "Wikipédia : le CO₂ doublé pousse avec 3,71 W/m² ; ΔF↑ = Δε(σT_a⁴ − σT_s⁴) avec les températures pour ε = 0,78 donne Δε = 0,019. « Radiative forcing » de Wikipédia, d’après Myhre et ses collègues : ΔF = 5,35 · ln(C/C₀) W/m², C₀ = 278 ppm (1750). Myhre et ses collègues : leur forçage du CO₂ est inférieur de 15 % au précédent du GIEC.",
+            "why": "Vérifie comment la page fait entrer le CO₂ dans la couche d’air : 5,35 · ln 2 = 3,71 W/m² divisé par σT_s⁴ − σT_a⁴ à 288,33 et 242,45 K donne à la main Δε = 0,01893, le 0,019 de Wikipédia."
+          },
+          "vapour": {
+            "title": "Avec la vapeur d’eau, 2,28 K de plus",
+            "setting": "Le Soleil de Wikipédia, 1366 W/m², l’albédo 0,30 et son air, ε = 0,78, avec 556 ppm de CO₂ ; la vapeur d’eau amplifie.",
+            "reads": "Wikipédia : un substitut simple de la rétroaction de la vapeur d’eau est un Δε supplémentaire de 0,02, 0,04 en tout ; le modèle prévoit alors 2,4 K pour deux fois plus de CO₂. « Climate change feedbacks » de Wikipédia : la vapeur d’eau double à peu près le réchauffement dû au seul CO₂.",
+            "why": "Vérifie la vapeur d’eau de la page : elle compte deux fois le pas du CO₂, 0,0379, et le sol se réchauffe de 2,28 K, 5,0 % de moins que les 2,4 K de Wikipédia. 6 % sont permis : Wikipédia arrondit deux fois 0,019 à 0,02, et son 0,04 dépasse de 5,7 %."
+          },
+          "effect": {
+            "title": "Effet de serre de 152,3 W/m²",
+            "setting": "La Terre de cette page : 1361 W/m², l’albédo 0,30, ε = 0,78, 278 ppm de CO₂.",
+            "reads": "Wikipédia, d’après le GIEC : la surface émet en moyenne 398 W/m² de rayonnement thermique, seuls 239 W/m² atteignent l’espace ; l’effet de serre est de 159 W/m², une part de 0,40. « Earth's energy budget » de Wikipédia : le modèle à une couche donne des températures proches des moyennes observées.",
+            "why": "Vérifie l’effet de serre de la page face à celui mesuré : σT_s⁴ − Q = 390,5 − 238,2 = 152,3 W/m², 4,2 % de moins que 159 W/m². Un vingtième est permis : la page a une seule température pour tout le sol ; le vrai est plus chaud ici, plus froid là, et rayonne donc plus qu’à sa température moyenne."
+          },
+          "course": {
+            "title": "Au bout de 2 ans, 288,77 K",
+            "setting": "La Terre de cette page avec 556 ppm de CO₂ ; le sol part de son équilibre à 278 ppm.",
+            "reads": "Kleeman : la capacité thermique d’un mètre carré de Terre à partir de 0,7 de mer, 1025 kg/m³, 4186 J/(kg·K) et 70 m de couche brassée ; δT = (P_gain − P_loss)δt/C_E ; la température peut mettre de nombreuses années à atteindre son nouvel équilibre. Wikipédia : l’équilibre de la couche. Myhre et ses collègues, via Wikipédia : 5,35 · ln(C/C₀).",
+            "why": "Vérifie les pas de temps de la page : l’équation se résout sous forme fermée ; résolue à la main pour la température, elle donne 288,77 K au bout de 2 ans, 63 % du chemin ; la page, avec Runge-Kutta toutes les 0,05 années, la même valeur à plus de dix chiffres.",
+            "step": "Aucune source n’écrit l’équation ainsi. Un mètre carré de mer de capacité thermique C reçoit Q du Soleil et εσT_a⁴ de l’air, et rayonne σT_s⁴ ; avec T_a⁴ = T_s⁴/2, il reste C·dT_s/dt = Q − (1 − ε/2)σT_s⁴. En décomposant 1/(T∞⁴ − T⁴) en deux fractions, on peut l’intégrer."
+          }
+        }
+      },
+      "symbols": {
+        "greenhouse_Te": "température du sol sans air absorbant",
+        "greenhouse_S": "rayonnement du Soleil, 1366 W/m² chez Wikipédia",
+        "greenhouse_alpha": "albédo, 0,30",
+        "greenhouse_sigma": "constante de Stefan-Boltzmann",
+        "greenhouse_Ts": "température du sol",
+        "greenhouse_Ta": "température de la couche d’air",
+        "greenhouse_eps": "part qu’absorbe la couche d’air, 0,78",
+        "greenhouse_dF": "forçage : autant de moins part vers l’espace",
+        "greenhouse_C": "CO₂, et celui de 1750, 278 ppm",
+        "greenhouse_deps": "ce que la couche absorbe de plus",
+        "greenhouse_dTs": "réchauffement du sol",
+        "greenhouse_G": "effet de serre",
+        "greenhouse_SLR": "rayonnement thermique du sol",
+        "greenhouse_OLR": "rayonnement thermique vers l’espace",
+        "greenhouse_cap": "capacité thermique d’un mètre carré de Terre",
+        "greenhouse_b": "(1 − ε/2)·σ",
+        "greenhouse_T": "température du sol à l’instant t, au départ T₀",
+        "greenhouse_Tinf": "équilibre du sol",
+        "greenhouse_t": "temps"
+      }
+    }
+  }
+}

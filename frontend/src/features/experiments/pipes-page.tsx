@@ -8,6 +8,7 @@ import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
 import { useGlidingTones } from "./doppler-sound";
+import { CHECKS } from "./checks/pipes";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld } from "./held";
 import { PipesBuild, PipesComputed, PipesModel, PipesTrick, STROBE_HZ } from "./pipes-sections";
@@ -90,6 +91,7 @@ export function PipesPage() {
   return (
     <ExhibitFrame
       exhibit="pipes"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.pipes.at.pipes")}</p>

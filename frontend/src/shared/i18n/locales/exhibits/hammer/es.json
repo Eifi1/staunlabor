@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "hammer": {
+      "at": {
+        "heads": "Dos martillos con cabezas del mismo peso golpean un yunque a la misma velocidad. Una cabeza es maciza. La otra es hueca, y en el hueco hay perdigones sueltos: bolitas de acero.",
+        "you": "Golpee y observe qué ocurre después del impacto. Luego cambie cuántos perdigones hay en la cabeza, cuánto tienen que volar y de qué es la cara que golpea."
+      },
+      "view_scene": "Dos cabezas de martillo sobre un yunque: a la izquierda una maciza, a la derecha una con perdigones sueltos",
+      "view_force": "Fuerza sobre el yunque a lo largo del tiempo, para las dos cabezas",
+      "view_share": "Velocidad del rebote según la proporción de perdigones",
+      "scene": {
+        "solid": "cabeza maciza",
+        "shot": "{{n}} % de perdigones",
+        "up": "{{n}} m/s hacia arriba",
+        "down": "{{n}} m/s hacia abajo",
+        "still": "en reposo",
+        "clock": "{{n}} ms"
+      },
+      "chart": {
+        "axis_force": "Fuerza en kN",
+        "axis_time": "Tiempo desde el contacto en ms",
+        "force_caption": "Con qué fuerza aprietan las caras el yunque. Triángulo: aquí llegan los perdigones. Línea vertical: el instante de la imagen de arriba.",
+        "solid": "cabeza maciza",
+        "shot": "cabeza con perdigones",
+        "axis_rebound": "Rebote en m/s",
+        "axis_share": "Proporción de perdigones en %",
+        "late": "Cara de acero, 10 mm de recorrido: los perdigones llegan tarde",
+        "early": "Cara de goma, 2 mm de recorrido: los perdigones llegan demasiado pronto"
+      },
+      "play": {
+        "title": "Golpear",
+        "hint": "Las dos cabezas pesan 1 kg y llegan a 5 m/s. La imagen va 250 veces más lenta que el golpe.",
+        "strike": "Golpear",
+        "face": "Cara del martillo",
+        "face_steel": "Acero",
+        "face_plastic": "Plástico",
+        "face_rubber": "Goma",
+        "caption": "A la izquierda, la cabeza maciza; a la derecha, la de los perdigones, con el hueco a la vista. La imagen termina 16 ms después del impacto.",
+        "share": "Proporción de perdigones",
+        "share_hint": "La cabeza entera pesa siempre 1 kg. Más perdigones significa una carcasa más ligera.",
+        "gap": "Recorrido libre de los perdigones",
+        "gap_hint": "Lo que vuelan los perdigones en el hueco hasta chocar delante.",
+        "back": "Elasticidad del golpe",
+        "back_hint": "La parte de la velocidad que devuelve un golpe: 100 % sería un choque perfectamente elástico.",
+        "beside": "maciza: {{value}}",
+        "rebound": "Rebote",
+        "jump": "Saltaría hasta",
+        "peak": "Fuerza máxima",
+        "push": "La cara aprieta",
+        "impulse": "Impulso",
+        "landed": "Los perdigones llegan a los",
+        "in_shot": "Perdido en los perdigones",
+        "struck": "En la cara y el yunque",
+        "quiet": "Quieta con perdigones al",
+        "quiet_note": "si llegan bastante tarde",
+        "status": {
+          "solid": "Sin perdigones, esta cabeza también rebota, a {{speed}} m/s.",
+          "early": "Los perdigones llegan cuando la cara aún aprieta. La cabeza rebota a {{speed}} m/s; la maciza, a {{solid}} m/s.",
+          "still": "La cabeza maciza rebota a {{solid}} m/s. La de los perdigones se queda casi quieta.",
+          "second": "Demasiados perdigones: a los {{ms}} ms empujan la cabeza contra el yunque por segunda vez. Después rebota a {{speed}} m/s.",
+          "kick": "Los perdigones frenan el rebote, pero no bastan del todo: {{speed}} m/s en vez de {{solid}} m/s."
+        }
+      },
+      "model": {
+        "intro": "En el impacto, la cara del martillo se comprime como un muelle duro. Empuja hasta detener la cabeza y luego la lanza de nuevo hacia arriba. Una parte de la energía se la queda.",
+        "bounce": "Por eso una cabeza maciza rebota más despacio de lo que llegó. La fracción e se llama coeficiente de restitución.",
+        "bounce_numbers": "Con los valores iniciales, la cabeza maciza llega a 5 m/s y se va a 3 m/s. Bastaría para un salto de 46 cm. Edwin Morrison y Robert Petry hicieron oscilar martillos contra una bola de acero. De media midieron un coeficiente de 0,95 para un buen martillo de mecánico y de 0,70 para uno barato de hierro fundido.",
+        "landing": "En la cabeza hueca solo rebota la carcasa. Los perdigones aún no han tocado nada y siguen hacia abajo a toda velocidad. Cuando llegan delante, se suman las dos cantidades de movimiento: la de la carcasa hacia arriba y la de los perdigones hacia abajo.",
+        "quiet": "Con esta proporción se anulan exactamente y la cabeza se queda quieta. Cuanto más elástico es el golpe, más perdigones hacen falta, pero nunca más de la mitad.",
+        "quiet_numbers": "Para e = 0,6 es el 37,5 %, para el coeficiente del martillo de mecánico el 49 % y para el del hierro fundido el 41 %. Una patente de estos martillos dice: del 25 al 70 % del peso de la cabeza, mejor del 30 al 60 %.",
+        "second": "Con aún más perdigones gana el movimiento hacia abajo y la cabeza golpea por segunda vez. Con el 70 %, en el modelo ocurre a los 2,7 ms.",
+        "impulse": "El impulso es la fuerza sumada a lo largo del tiempo. Cambia la cantidad de movimiento de la cabeza. Así, una cabeza que rebota ha empujado más que una que se queda quieta.",
+        "impulse_numbers": "En el modelo, la cabeza maciza da al yunque 8,0 N·s, y la de los perdigones 5,0 N·s. También la fuerza máxima es menor, 28 en vez de 35 kN, porque al principio solo golpea la carcasa. Las fuerzas dependen de la rigidez supuesta para la cara.",
+        "measured": "Felipe Pacheco-Vázquez y Stéphane Dorbolo dejaron caer tubitos con bolitas dentro. Para que desapareciera el primer rebote hizo falta unas 1,5 veces e por la masa del tubo vacío. Aquí basta e por la masa de la carcasa. Pero allí las bolitas chocaban a la vez que el tubo, no después.",
+        "space": "El mismo remedio sirvió en un instrumento construido para la sonda Mars Observer. Un pequeño disco rebotaba en su tope. Un hueco en su dorso, lleno al 85 % de bolas de acero de 0,76 mm, lo amortiguó.",
+        "ball": "Lo que hace el coeficiente de restitución en muchos botes:",
+        "grip": "Lo que causa un golpe en el otro extremo del mango:"
+      },
+      "computed": {
+        "face": "La cara es un muelle que devuelve menos de lo que recibe. Así calculan también los programas para materiales a granel, según Otis Walton y Robert Braun.",
+        "spring": "Al hundirse por primera vez vale (1). Al recuperarse vale (2): la fuerza cae más deprisa y queda una abolladura. Si los perdigones vuelven a hundir la cara, vale primero (2) y luego otra vez (1). Un segundo golpe empieza de cero.",
+        "stiffness": "Las rigideces son supuestas, solo cuenta su orden de magnitud: 50 000 kN/m para el acero, 2000 para el plástico y 300 para la goma. Con ellas, una cabeza maciza toca el yunque durante 0,4, 1,8 o 4,6 ms.",
+        "swing": "Mientras la cara aprieta, la carcasa sigue un trozo de una curva seno; en el aire, una recta. Ambas se pueden escribir sin pasos de tiempo. La fórmula vale para el primer hundimiento.",
+        "landing": "Los perdigones llegan cuando se han adelantado a la carcasa en su recorrido libre. El ordenador busca ese instante dividiendo por la mitad.",
+        "left_out": "No se incluyen: el peso y la mano, que influyen poco en las primeras centésimas de segundo, el mango y un yunque que cede. Los perdigones son un bloque que no rebota. En realidad las bolitas llegan una tras otra, chocando y rozando, y eso alarga el golpe. Aquí, con los valores iniciales, el bloque llega solo después del contacto, y la cara aprieta 0,28 ms en vez de los 0,36 ms de la cabeza maciza. Cada cara tiene aquí la elasticidad que usted elija."
+      },
+      "sweet": {
+        "late": "El truco es el retraso. Los perdigones están al fondo de la cabeza y al principio no notan el impacto. Solo cuando la carcasa ya va de vuelta la golpean desde dentro.",
+        "cancel": "Entonces se enfrentan dos movimientos. Una carcasa ligera que quiere subir despacio y unos pocos perdigones que quieren bajar deprisa: juntos, no queda casi nada.",
+        "caption": "Línea continua: el rebote baja a cero y después viene un segundo golpe. Discontinua: las mismas cantidades, llegadas demasiado pronto. Punto: la proporción que deja quieta la cabeza.",
+        "early": "Si los perdigones llegan demasiado pronto, la cara aún aprieta. Entonces solo la hunden más, y ella lo lanza todo junto hacia atrás. Con una cara de goma y 2 mm de recorrido, la cabeza del modelo rebota a 2,85 m/s, casi como una maciza. Con 20 mm se queda casi quieta.",
+        "price": "Esto no es gratis. De los 12,5 J del golpe, en el modelo 7,5 J se quedan en los perdigones, como rozamiento y calor. Así que este martillo no golpea más fuerte que uno macizo, sino con más suavidad, y se queda abajo."
+      },
+      "symbols": {
+        "e": "coeficiente de restitución: parte de la velocidad que devuelve un golpe",
+        "v": "velocidad en el impacto, 5 m/s",
+        "vs": "velocidad de la cabeza maciza tras el golpe, hacia arriba",
+        "r": "proporción de perdigones en la masa de la cabeza",
+        "u": "velocidad de la cabeza tras llegar los perdigones, positiva hacia arriba",
+        "r0": "proporción de perdigones con la que la cabeza se queda quieta",
+        "J": "impulso sobre el yunque",
+        "M": "masa de toda la cabeza, 1 kg",
+        "F": "fuerza de la cara",
+        "k": "rigidez de la cara",
+        "x": "cuánto está hundida la cara",
+        "xr": "abolladura que queda",
+        "omega": "frecuencia angular de la carcasa sobre la cara",
+        "t": "tiempo desde el contacto",
+        "s": "recorrido libre de los perdigones"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hammer": {
+          "claw": {
+            "title": "Un martillo de uña sobre acero",
+            "setting": "Sin perdigones, elasticidad 89,63 %, acero.",
+            "reads": "Edwin Morrison y Robert Petry midieron 0,8981 y 0,8945 para su martillo de uña. La media por 5 m/s da 4,48 m/s.",
+            "why": "Comprueba el rebote de una cabeza maciza."
+          },
+          "quiet": {
+            "title": "Cuántos perdigones hacen falta",
+            "setting": "48 % de perdigones, 10 mm de recorrido, elasticidad 94,72 %, acero.",
+            "reads": "La patente prefiere del 30 al 60 % del peso de la cabeza, es decir, 45 % en el centro. Para el coeficiente del martillo de mecánico, el modelo pide 48,6 %.",
+            "why": "Comprueba si la proporción que deja quieta la cabeza está en el margen de los martillos reales. Se admite la anchura de ese margen."
+          },
+          "late": {
+            "title": "Pocos perdigones",
+            "setting": "20 % de perdigones, 10 mm de recorrido, elasticidad 60 %, acero.",
+            "reads": "0,8 kg de carcasa suben a 3 m/s y 0,2 kg de perdigones bajan a 5 m/s. Quedan 1,4 m/s hacia arriba.",
+            "why": "Comprueba la llegada de los perdigones.",
+            "step": "La patente describe el proceso solo con palabras. La cantidad de movimiento se conserva: 0,8 · 3 − 0,2 · 5 = 1,4 kg·m/s, repartidos en 1 kg."
+          },
+          "impulse": {
+            "title": "La fuerza, sumada",
+            "setting": "20 % de perdigones, 10 mm de recorrido, elasticidad 60 %, acero.",
+            "reads": "El impulso es el cambio de la cantidad de movimiento: de 5 m/s hacia abajo a 1,4 m/s hacia arriba con 1 kg, es decir, 6,4 N·s.",
+            "why": "Comprueba la fuerza en todo el golpe. La página la suma a lo largo del tiempo."
+          },
+          "contact": {
+            "title": "Cuánto tiempo aprieta la cara",
+            "setting": "Sin perdigones, elasticidad 60 %, plástico.",
+            "reads": "Un cuarto de oscilación hacia dentro y otro más corto hacia fuera suman 1,78 ms.",
+            "why": "Comprueba el tiempo de contacto.",
+            "step": "Hacia dentro, la cabeza oscila sobre un muelle de rigidez k; hacia fuera, sobre uno de k/e². Por eso el segundo cuarto dura e veces lo que el primero."
+          },
+          "peak": {
+            "title": "Al principio solo golpea la carcasa",
+            "setting": "36 % de perdigones, 10 mm de recorrido, elasticidad 60 %, acero.",
+            "reads": "Con una carcasa de 0,64 kg, la fuerza máxima es 0,8 veces la de una cabeza maciza: 28,3 kN.",
+            "why": "Comprueba la fuerza máxima.",
+            "step": "La cara absorbe toda la energía cinética de la carcasa: ½(1 − r)M v² = ½k x². Con F = k x se obtiene la fórmula de arriba."
+          }
+        }
+      },
+      "symbols": {
+        "hammer_vs": "velocidad de la cabeza maciza tras el golpe, hacia arriba",
+        "hammer_e": "coeficiente de restitución: parte de la velocidad que devuelve un golpe",
+        "hammer_v": "velocidad en el impacto, 5 m/s",
+        "hammer_r0": "proporción de perdigones con la que la cabeza se queda quieta",
+        "hammer_u": "velocidad de la cabeza tras llegar los perdigones, positiva hacia arriba",
+        "hammer_r": "proporción de perdigones en la masa de la cabeza",
+        "hammer_J": "impulso sobre el yunque",
+        "hammer_M": "masa de toda la cabeza, 1 kg",
+        "hammer_T": "tiempo durante el que aprieta la cara",
+        "hammer_k": "rigidez de la cara",
+        "hammer_F": "fuerza máxima de la cara"
+      }
+    }
+  }
+}

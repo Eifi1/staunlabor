@@ -1,0 +1,152 @@
+{
+  "experiments": {
+    "matching": {
+      "at": {
+        "table": "Un tavolo pieno di liste di desideri. Gli apprendisti cercano un posto e ogni azienda ne ha esattamente uno. Tutti hanno ordinato l’altra parte, dal primo desiderio all’ultimo. Distribuisca i posti in modo che da nessuna parte due si preferirebbero a vicenda rispetto a ciò che hanno avuto.",
+        "page": "Qui i posti li distribuisce Lei, oppure la pagina fa chiedere. A ogni turno chi è senza posto chiede alla prossima azienda della sua lista. L’azienda tiene il nome migliore, ma dice soltanto «forse». Rifiuta tutti gli altri. Si va avanti finché nessuno riceve più un rifiuto.",
+        "history": "David Gale e Lloyd Shapley descrissero il metodo nel 1962, per posti all’università e matrimoni. Nel 1984 Alvin Roth mostrò che gli ospedali degli Stati Uniti assegnavano i posti dei nuovi medici praticamente allo stesso modo dagli anni Cinquanta. Shapley e Roth ricevettero nel 2012 il premio Nobel per l’economia."
+      },
+      "view_people": "Apprendisti in alto, aziende in basso, ciascuno con la sua lista di desideri",
+      "view_placings": "Punti per tutte le ripartizioni: come ne escono gli apprendisti e come ne escono le aziende",
+      "view_crowd": "Barre: a quale posizione della propria lista chi chiede e chi è interpellato trova il proprio partner, da cinque a cento per parte",
+      "person": {
+        "apprentices_free": "{{name}}, cerca un posto, ancora senza azienda. Desideri: {{list}}",
+        "apprentices_placed": "{{name}}, ha il posto nell’azienda {{other}}. Desideri: {{list}}",
+        "firms_free": "Azienda {{name}}, posto ancora libero. Desideri: {{list}}",
+        "firms_placed": "Azienda {{name}}, posto dato a {{other}}. Desideri: {{list}}"
+      },
+      "axis_apprentices": "Apprendisti: posizione nella lista, in media",
+      "axis_firms": "Aziende: posizione media",
+      "play": {
+        "title": "I posti",
+        "hint": "Tocchi qualcuno e poi qualcuno dell’altra parte: i due vanno insieme. «Fai chiedere» procede turno per turno.",
+        "run": "Fai chiedere",
+        "clear": "Libera tutti i posti",
+        "redraw": "Nuovi desideri",
+        "round": "Un turno",
+        "ask": "Chi chiede",
+        "sides": {
+          "apprentices": "Apprendisti",
+          "firms": "Aziende"
+        },
+        "people_caption": "Il desiderio migliore di ognuno è in cima. Linea spessa: i due vanno insieme. Tratteggiata: una domanda. Punti rossi: due che si preferirebbero a vicenda. Barrato: rifiutato.",
+        "placings_caption": "Ogni punto rappresenta una ripartizione o più d’una ugualmente buone, i punti grandi quelle stabili. Più a sinistra è meglio per gli apprendisti, più in basso è meglio per le aziende. L’anello segna la ripartizione del disegno, in rosso se due si preferirebbero a vicenda.",
+        "choose": "Vuole cambiare una lista? Tocchi la persona o l’azienda nel disegno.",
+        "chosen_apprentices": "Ha scelto {{name}}. Tocchi un’azienda nel disegno per dare il posto, oppure una qui per metterla in cima alla lista.",
+        "chosen_firms": "Ha scelto l’azienda {{name}}. Tocchi una persona nel disegno per darle il posto, oppure una qui per metterla in cima alla lista.",
+        "first_apprentices": "Metti {{name}} al primo posto",
+        "first_firms": "Metti l’azienda {{name}} al primo posto",
+        "size": "Apprendisti, e altrettante aziende",
+        "place_apprentices": "Apprendisti: posizione nella lista",
+        "place_firms": "Aziende: posizione nella lista",
+        "place_note": "media, 1 = primo desiderio",
+        "rounds": "Turni",
+        "asked": "Domande",
+        "placed": "Posti assegnati",
+        "placed_note": "su {{n}}",
+        "rather": "Si preferirebbero a vicenda",
+        "rather_note": "coppie fra chi ha un posto",
+        "count": "Con {{n}} apprendisti e {{n}} aziende ci sono {{all}} modi di sistemare tutti. Stabili fra questi: {{stable}}.",
+        "status": {
+          "start": "Nessuno ha ancora un posto.",
+          "rather": "{{apprentice}} e l’azienda {{firm}} si preferirebbero a vicenda.",
+          "rathers": "Coppie che si preferirebbero a vicenda: {{pairs}}.",
+          "going": "Finora non ci sono due che si preferirebbero a vicenda. Ancora senza posto: {{missing}}.",
+          "solved": "Fatto! Tutti hanno un posto e non ci sono due che si preferirebbero a vicenda.",
+          "asking": "Turno {{round}}. Chiedono: {{who}}.",
+          "answered": "Turno {{round}}, le risposte ci sono. Devono chiedere ancora: {{who}}.",
+          "done": "Finito. Turni: {{rounds}}, domande: {{asked}}. Non ci sono due che si preferirebbero a vicenda."
+        }
+      },
+      "crowd": {
+        "askers": "Chi chiede",
+        "asked": "Chi è interpellato",
+        "axis": "Tanti per parte"
+      },
+      "sweet": {
+        "no": "Sì, è sempre possibile, qualunque siano le liste. Supponiamo che alla fine A preferisca l’azienda 2 alla propria. Allora A ha già chiesto lì, perché si chiede dall’alto in basso. L’azienda 2 ha rifiutato A perché aveva qualcuno che le piaceva di più. Da allora può solo aver trovato di meglio. Quindi non rivuole A. Il no resta giusto perché il sì era soltanto un «forse».",
+        "asker": "Non va ugualmente bene per tutti. Chi chiede ottiene il meglio che potrebbe avere in una qualsiasi ripartizione stabile. Chi è interpellato ottiene il peggio. Con cento per parte e liste a caso, chi chiede finisce in media all’incirca con il quinto desiderio, chi è interpellato con il ventesimo.",
+        "crowd_caption": "Posizione nella propria lista, in media su sessanta estrazioni con liste a caso. Più basso è meglio.",
+        "real": "Spesso esiste una sola ripartizione stabile, e allora non importa chi chiede. Con cinque per parte e liste a caso succede all’incirca una volta su due. Negli Stati Uniti a lungo chiesero gli ospedali. Nel 1997, dopo varie critiche, il metodo fu rifatto e da allora chiede chi cerca un posto. I calcoli mostrarono che lì il margine era piccolo, anche perché ognuno fa colloqui solo in pochi ospedali."
+      },
+      "model": {
+        "intro": "Nel modello ci sono tante aziende quanti apprendisti, e ogni azienda ha un posto. Tutti ordinano l’intera altra parte, senza pari merito. Una ripartizione si dice stabile se non vi si trovano due che si preferirebbero a vicenda.",
+        "rather": "Due si preferirebbero a vicenda se valgono entrambe le cose: f sta più in alto nella lista di a dell’azienda che a ha avuto, e a sta più in alto nella lista di f della persona che f ha avuto. Un numero piccolo è una buona posizione.",
+        "all": "Tanti sono i modi di sistemare tutti: 120 con cinque per parte, 720 con sei.",
+        "ends": "Le domande finiscono di sicuro. Chi è stato interpellato una volta ha qualcuno da lì in poi. Quando tutti sono stati interpellati, tutti hanno qualcuno, ed è finita.",
+        "asks": "Almeno uno degli interpellati lo è solo nell’ultimo turno, e una volta sola. Agli altri n − 1 di quella parte ciascuno chiede al massimo una volta. Non ci sono mai più domande di così.",
+        "rounds": "Nel primo turno chiedono tutti gli n, in ogni turno successivo almeno uno. Con quattro per parte servono quindi al massimo dieci turni, con cinque al massimo 17.",
+        "limits": "Conta che le parti siano due e separate. Se quattro persone di un unico gruppo devono dividersi due camere doppie, a volte non c’è alcuna soluzione stabile. Non è più sicura nemmeno se delle coppie cercano due posti vicini fra loro."
+      },
+      "computed": {
+        "page": "La pagina esegue i turni esattamente come descritti sopra. Accanto prova tutte le ripartizioni e tiene quelle stabili. Due strade per la stessa meta: le domande finiscono sempre in una di queste.",
+        "mean": "Chi finisce con il terzo desiderio ha chiesto tre volte. La posizione media di chi chiede è quindi il numero di domande diviso per n. Con le liste dell’inizio i cinque apprendisti fanno otto domande, il che dà 1,6.",
+        "bound": "Se le liste di chi chiede sono a caso, la sua posizione, in media su tutte le liste possibili, è al massimo questa. Lo dimostrò Wilson nel 1972. Con cento per parte la formula dà 5,19; le sessanta estrazioni di questa pagina danno 4,96.",
+        "left_out": "In realtà ci sono aziende con più posti, parti di grandezza diversa e liste incomplete. Il metodo se la cava, la pagina semplicemente non lo mostra. Mancano qui anche i salari, i pari merito e le liste poco sincere."
+      },
+      "symbols": {
+        "af": "un apprendista e un’azienda che non vanno insieme",
+        "fa": "l’azienda che a ha avuto",
+        "af_has": "la persona che f ha avuto",
+        "pa": "posizione di f nella lista di a, 1 è la migliore",
+        "pf": "posizione di a nella lista di f, 1 è la migliore",
+        "Z": "numero di modi di sistemare tutti",
+        "n": "numero di apprendisti, e anche di aziende",
+        "A": "numero di domande finché tutti hanno qualcuno",
+        "R": "numero di turni",
+        "p": "posizione media della propria lista a cui chi chiede trova il proprio partner",
+        "p_many": "la stessa posizione, in media su tutte le liste possibili di chi chiede"
+      }
+    },
+    "checks": {
+      "cases": {
+        "matching": {
+          "three": {
+            "title": "Tre ripartizioni stabili su sei",
+            "setting": "Tre per parte, il primo esempio di Gale e Shapley, chiedono gli apprendisti.",
+            "reads": "Delle sei ripartizioni possibili tre sono stabili: tutti gli apprendisti con il primo desiderio, tutti con il secondo, tutti con il terzo (Gale e Shapley 1962).",
+            "why": "Verifica che la pagina, provandole tutte, trovi ogni ripartizione stabile e nessuna sbagliata."
+          },
+          "turned": {
+            "title": "Chiedono le aziende, perdono gli apprendisti",
+            "setting": "Le stesse liste, chiedono le aziende.",
+            "reads": "Se tutte le aziende ottengono il primo desiderio, a tutti gli apprendisti resta l’ultimo, il terzo (Gale e Shapley 1962).",
+            "why": "Verifica che conta chi chiede: gli interpellati ottengono il peggio fra le ripartizioni stabili."
+          },
+          "four": {
+            "title": "Nessuno ottiene il primo desiderio",
+            "setting": "Quattro per parte, il secondo esempio di Gale e Shapley, chiedono gli apprendisti.",
+            "reads": "Nell’unica ripartizione stabile i quattro apprendisti ottengono il terzo, il secondo, il secondo e il secondo desiderio. In tutto sono nove domande (Gale e Shapley 1962).",
+            "why": "Verifica liste con una sola ripartizione stabile, che chiede qualcosa a tutti.",
+            "step": "La fonte dà le posizioni. Il passo da lì: chi finisce con il terzo desiderio ha chiesto tre volte, quindi la somma delle posizioni è il numero di domande."
+          },
+          "doctors": {
+            "title": "Tre medici, due turni",
+            "setting": "Tre per parte, gli apprendisti stanno per i medici.",
+            "reads": "Prima tutti e tre chiedono allo stesso ospedale, che ne tiene uno solo. Nel secondo turno gli altri due chiedono ancora una volta ciascuno: 3 + 2 = 5 (Accademia reale svedese delle scienze 2012).",
+            "why": "Verifica un turno in cui tutti vogliono la stessa cosa."
+          },
+          "ten": {
+            "title": "Dieci turni per quattro",
+            "setting": "Quattro per parte, l’ultimo esempio di Gale e Shapley, chiedono gli apprendisti.",
+            "reads": "Non servono mai più di n² − 2n + 2 turni, quindi 10 per quattro. Per questo esempio l’articolo ne indica esattamente dieci (Gale e Shapley 1962).",
+            "why": "Verifica il conteggio dei turni in un caso che raggiunge il limite."
+          },
+          "slowest": {
+            "title": "21 domande per cinque",
+            "setting": "Cinque per parte, le liste più sfavorevoli, chiedono gli apprendisti.",
+            "reads": "Non ci sono mai più di n(n − 1) + 1 domande, quindi 21 per cinque. Queste liste le richiedono tutte (Wayne, diapositive su Kleinberg e Tardos).",
+            "why": "Verifica il conteggio delle domande nel caso peggiore."
+          }
+        }
+      },
+      "symbols": {
+        "matching_S": "numero di ripartizioni stabili",
+        "matching_p": "posizione media nelle liste degli apprendisti",
+        "matching_A": "numero di domande",
+        "matching_R": "numero di turni",
+        "matching_n": "numero di apprendisti, e anche di aziende"
+      }
+    }
+  }
+}

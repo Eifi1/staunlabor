@@ -8,7 +8,7 @@ the data sheet of the converter HX711 and that of the cell SEN-10245 besides. No
 scale: its size is the page's own, so its strain is checked by the formula and not against a measurement.
 
 There is no time loop: the page draws the browser port (``simulate/straingauge.ts``), held to this engine by
-``engine-cases.json``; what is measured here is the engine's :func:`figures`, the numbers the page shows.
+``simulate/cases``; what is measured here is the engine's :func:`figures`, the numbers the page shows.
 """
 
 from __future__ import annotations

@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "geiger": {
+      "at": {
+        "counter": "Un contador Geiger hace clic cada vez que lo alcanza una partícula que él detecta. No suena como un reloj: clic, clic, luego nada durante un buen rato, luego cuatro de golpe. Se oyen rachas y uno se pregunta qué las provoca.",
+        "page": "Aquí transcurre un minuto con partículas calculadas. Ninguna sabe de otra. Usted decide cuántas llegan de media y puede escuchar, para comparar, otros tantos clics a intervalos iguales."
+      },
+      "view_tape": "Un contador Geiger y seis líneas de diez segundos: cada clic es un trazo, los trazos forman grupos y huecos, la pausa más larga está sombreada",
+      "view_gaps": "Cuántas veces ha salido hasta ahora cada longitud de intervalo, en barras, y cuántas pide el azar, en puntos",
+      "view_trick": "El recuento de Rutherford y Geiger de 1910: intervalos con 0 a 14 partículas en barras, los más con 3 y 4, y los puntos del azar, que casi en todas partes quedan muy cerca",
+      "scene": {
+        "clicks": "clics",
+        "pause": "pausa más larga: {{seconds}} s",
+        "lost": "sin contar: {{n}}"
+      },
+      "chart": {
+        "axis": "número de intervalos",
+        "foot": "intervalo en intervalos medios de {{seconds}} s",
+        "counted": "contado",
+        "chance": "según el azar",
+        "caption": "Cuanto más corto el intervalo, más frecuente. La última barra reúne todo lo que pasa de cuatro intervalos medios. Con un tiempo muerto faltan los más cortos."
+      },
+      "play": {
+        "title": "Cuente durante un minuto",
+        "hint": "Cada trazo es un clic. Busque las rachas y las pausas, y cambie después a intervalos iguales.",
+        "caption": "Un minuto en seis líneas. Sombreada, la pausa más larga hasta ahora. Con un tiempo muerto, las partículas sin contar están bajo la línea; en gris, el tiempo en que el contador está ciego.",
+        "whole": "Minuto entero",
+        "again": "Otro minuto",
+        "order": "Los clics llegan",
+        "order_chance": "como en el contador",
+        "order_even": "regularmente",
+        "rate": "Partículas por segundo",
+        "rate_hint": "Tantas llegan de media al contador y serían detectadas. En un segundo concreto pueden ser muchas más, o ninguna.",
+        "dead": "Tiempo muerto",
+        "dead_hint": "Durante ese tiempo el contador queda ciego tras cada clic. En un tubo real son típicamente de 50 a 100 µs; aquí el tiempo está muy alargado para que se vea.",
+        "sound_hint": "Un chasquido por clic; varios en la misma imagen dan uno solo.",
+        "short": "Intervalos bajo media media",
+        "long": "Intervalos sobre el doble de la media",
+        "chance_note": "azar: {{percent}} %",
+        "longest": "Pausa más larga",
+        "shortest": "Intervalo más corto",
+        "lost": "Perdidas por el tiempo muerto, de media",
+        "percent": "Tiempo de recuento para un 1 % de dispersión",
+        "status": {
+          "wait": "{{time}} s: todavía no hay dos clics, así que tampoco un intervalo.",
+          "running": "{{time}} s, {{n}} clics. De media llega uno cada {{gap}} s; la pausa más larga duró {{longest}} s.",
+          "minute": "Ha pasado el minuto: {{n}} clics; cabía esperar {{mean}} ± {{scatter}}. De media llega uno cada {{gap}} s; la pausa más larga duró {{longest}} s.",
+          "even": "{{time}} s, {{n}} clics, uno exactamente cada {{gap}} s. De media son los mismos, pero con esa regularidad suena un reloj, no un contador Geiger.",
+          "blind": "Sin contar en el tiempo muerto: {{lost}}."
+        }
+      },
+      "model": {
+        "intro": "El modelo solo sabe una cosa: en cada breve instante la probabilidad de una partícula es la misma, pasara lo que pasara antes. Tras una pausa larga, pues, a ningún clic «le toca».",
+        "gaps": "La fracción de los intervalos más largos que t. Cae desde el principio, y ahí con más pendiente: los intervalos más cortos son los más frecuentes.",
+        "shares": "De media un intervalo dura 1/r. El 63 % de los intervalos son más cortos que esa media, el 39 % más cortos que su mitad y el 14 % más largos que su doble.",
+        "counts": "La probabilidad de n partículas en un tramo fijo de tiempo cuando llegan x de media: la distribución de Poisson. Harry Bateman la dedujo en 1910 para el recuento de Rutherford y Geiger.",
+        "scatter": "Sin tiempo muerto, el número de clics se dispersa en su raíz. 120 clics son exactos al 9 %; el 1 % pide 10 000 clics, a dos por segundo 83 minutos. Con un tiempo muerto los clics se dispersan menos, pero la r calculada a partir de un recuento largo, otra vez en 1/√N.",
+        "dead": "Tras cada clic el contador queda ciego durante el tiempo τ. Una partícula que llega entonces falta en el recuento. A partir de los clics contados se puede calcular, de media, cuántas llegaron.",
+        "tube": "Solo cuenta r·τ. Un tubo con 100 µs pierde la mitad a 10 000 partículas por segundo, igual que aquí el alargado, con 100 ms, a diez. A dos partículas por segundo pierde solo una de cada cinco mil: entonces las rachas se oyen tal como llegan.",
+        "decay": "Que los átomos se desintegren así, sin memoria, convierte el azar en un período de semidesintegración:",
+        "shielding": "Qué detiene las partículas antes de que lleguen al contador:"
+      },
+      "computed": {
+        "draw": "La espera hasta la siguiente partícula, sacada de un número aleatorio u. Cada espera se sortea de nuevo y no depende de ninguna anterior.",
+        "minute": "Así nace un minuto, partícula a partícula. Si una cae en el tiempo muerto tras un clic, no se cuenta y no lo alarga. La misma semilla da siempre el mismo minuto; «Otro minuto» toma la siguiente.",
+        "left_out": "Se dejan fuera una fuente que se debilita mientras se cuenta, los clics que el tubo produce por sí mismo y las partículas que alargan el tiempo muerto. Por eso, con radiación muy intensa, un tubo real puede indicar demasiado poco; esta página no lo muestra."
+      },
+      "sweet": {
+        "answer": "Sí, y justo por eso llegan a rachas. Cada instante tiene la misma probabilidad de un clic, sea cuando sea que sonó el último. Por eso los intervalos cortos son los más frecuentes: el 39 % son más cortos que la mitad del medio y, aun así, el 14 % son más largos que el doble. Los unos se oyen como racha, los otros como pausa. A dos clics por segundo, la pausa más larga supera los 2,5 s en más de la mitad de los minutos.",
+        "worry": "En 1910 Ernest Rutherford y Hans Geiger quisieron saberlo con certeza: ¿provoca acaso un átomo que se desintegra la desintegración de sus vecinos? Contaron 10 097 partículas alfa de polonio, no con un tubo contador, sino a ojo, como destellos en una pantalla, y dividieron el tiempo en 2608 tramos de {{seconds}} s.",
+        "verdict": "De media llegaron 3,87 partículas por tramo, pero 57 veces ninguna y una vez 14. El azar pide 54 tramos vacíos. Lo más llamativo es el ocho, 45 en vez de 68; en conjunto, el recuento no se aparta más de lo que el azar hace a menudo. Si las partículas se provocaran unas a otras, los números se dispersarían más que al azar, donde el cuadrado de la dispersión es igual a la media. Lo medido es {{ratio}} veces eso: aquí nadie agrupa.",
+        "runs": "También con monedas el azar verdadero parece más agrupado de como uno lo inventa:"
+      },
+      "trick": {
+        "axis": "número de tramos",
+        "foot": "partículas alfa en 7,5 s",
+        "counted": "contado, 1910",
+        "chance": "según el azar",
+        "caption": "Cuántos de los 2608 tramos trajeron 0, 1, 2 … partículas (Rutherford y Geiger 1910, tabla de la p. 701) y cuántos serían de media por puro azar."
+      },
+      "symbols": {
+        "S": "fracción de los intervalos más largos que t",
+        "t": "tiempo desde la última partícula",
+        "r": "partículas por segundo, de media",
+        "Pn": "probabilidad de n partículas en un tramo de tiempo",
+        "n": "número de partículas, 0, 1, 2 …",
+        "x": "número medio de partículas en un tramo",
+        "factorial": "factorial de n, 1·2·3 … n; 0! es 1",
+        "sigma": "dispersión del número de clics (desviación típica)",
+        "N": "número de clics, de media",
+        "m": "clics por segundo, de media",
+        "tau": "tiempo muerto tras un clic",
+        "wait": "espera hasta la siguiente partícula",
+        "u": "número aleatorio de 0 a menos de 1, todos igual de probables"
+      }
+    },
+    "checks": {
+      "cases": {
+        "geiger": {
+          "none": {
+            "title": "Tramos vacíos: 54 de 2608",
+            "setting": "0,52 partículas por segundo como en 1910, sin tiempo muerto.",
+            "reads": "Cuántos tramos deja vacíos el azar: el primer punto del gráfico de «El truco».",
+            "why": "Contrasta la distribución de Poisson de la página con el número que Bateman calculó en 1910 para Rutherford y Geiger. Está redondeado a tramos enteros."
+          },
+          "scatter": {
+            "title": "¿Agrupa alguien? 0,95 en vez de 1",
+            "setting": "0,52 partículas por segundo como en 1910, sin tiempo muerto.",
+            "reads": "El cuadrado de la dispersión dividido por la media, del recuento de 1910.",
+            "why": "Para el puro azar el cociente es 1; para partículas que se provocan unas a otras, mayor. Es una medición: con 2608 tramos el propio cociente oscila un 3 %; se permite el doble."
+          },
+          "short": {
+            "title": "Intervalos cortos: 39 %",
+            "setting": "Dos partículas por segundo, sin tiempo muerto.",
+            "reads": "La fracción de los intervalos de menos de 0,25 s, la mitad del medio.",
+            "why": "Son las rachas. Comprueba la distribución de los intervalos con la fórmula del manual."
+          },
+          "minute": {
+            "title": "Un minuto: 120 ± 11 clics",
+            "setting": "Dos partículas por segundo, sin tiempo muerto.",
+            "reads": "Cuánto se dispersa el número de clics de un minuto a otro.",
+            "why": "Comprueba la raíz del número, propia de todo recuento. En uno de cada tres minutos, más o menos, el número queda más lejos."
+          },
+          "dead": {
+            "title": "Con tiempo muerto: un clic cada 0,2 s",
+            "setting": "Diez partículas por segundo, 100 ms de tiempo muerto.",
+            "reads": "El intervalo medio entre dos clics.",
+            "why": "El tiempo muerto alarga el intervalo medio en sí mismo. Aquí lo duplica, y se pierde la mitad de las partículas."
+          },
+          "percent": {
+            "title": "Exacto al uno por ciento: 83 minutos",
+            "setting": "Dos partículas por segundo, sin tiempo muerto.",
+            "reads": "Cuánto hay que contar hasta que el número de clics se disperse un 1 %.",
+            "why": "Comprueba el tiempo de recuento. El doble de exacto significa contar cuatro veces más.",
+            "step": "El número N se dispersa en √N, es decir, en proporción, en 1/√N. Eso es 0,01 cuando N = 1/0,01² = 10 000. A dos clics por segundo se tarda 5000 s."
+          }
+        }
+      },
+      "symbols": {
+        "geiger_K0": "número de tramos vacíos",
+        "geiger_F": "cuadrado de la dispersión entre la media",
+        "geiger_sigma2": "cuadrado de la dispersión (varianza) de los números de partículas",
+        "geiger_x": "número medio de partículas en un tramo",
+        "geiger_A": "fracción de los intervalos bajo la mitad del medio",
+        "geiger_sigma": "dispersión del número de clics en un minuto",
+        "geiger_T": "intervalo medio entre dos clics",
+        "geiger_r": "partículas por segundo, de media",
+        "geiger_tau": "tiempo muerto tras un clic",
+        "geiger_tN": "tiempo de recuento hasta un 1 % de dispersión"
+      }
+    }
+  }
+}

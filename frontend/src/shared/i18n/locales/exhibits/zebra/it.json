@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "zebra": {
+      "at": {
+        "skin": "Un ghepardo ha macchie e anelli sulla coda, una zebra ha strisce. Nessuno le dipinge: il disegno si forma nell’embrione, dopo poche settimane, e poi cresce con l’animale.",
+        "play": "Qui la pelle è una griglia di cellule, un corpo e una coda che si assottiglia. In ogni cellula reagiscono due sostanze, ed entrambe passano alle vicine, l’inibitore più in fretta. Lasci scorrere il tempo: da un soffio di rumore crescono macchie o strisce.",
+        "life": "Alan Turing propose nel 1952 che sostanze così tracciano i disegni dei viventi. Nessuno sa se la zebra ottenga così le sue strisce; il modello mostra che è possibile."
+      },
+      "view_skin": "La pelle vista dall’alto, cellula per cellula: scura dove c’è molto attivatore",
+      "view_ring": "L’anello di cellule di Turing, ognuna con il suo attivatore",
+      "view_trick": "Quanto in fretta cresce un’onda, secondo la sua lunghezza",
+      "play": {
+        "title": "Far crescere i disegni",
+        "hint": "Lasci scorrere il tempo. In alto sceglie il manto di una zebra o di un ghepardo; i cursori cambiano la velocità con cui si diffondono le due sostanze e quanto apporto riceve l’inibitore. «Nuovo rumore» riparte da un altro caso.",
+        "coat": "Manto",
+        "coats": {
+          "zebra": "Zebra",
+          "cheetah": "Ghepardo"
+        },
+        "noise": "Nuovo rumore",
+        "speeds": {
+          "slow": "lento",
+          "medium": "medio",
+          "fast": "veloce"
+        },
+        "d_u": "Diffusione dell’attivatore, D_u",
+        "d_u_hint": "Questa parte della differenza con la cellula vicina passa per unità di tempo. Il segno è 0,25.",
+        "d_v": "Diffusione dell’inibitore, D_v",
+        "d_v_hint": "Logaritmica. Un disegno cresce solo se l’inibitore si diffonde più in fretta dell’attivatore di più della soglia. Il segno è 5, venti volte 0,25.",
+        "supply": "Apporto B",
+        "supply_hint": "Tanto inibitore arriva in ogni cellula; attivatore 0,05. I segni sono il ghepardo, 1,0, e la zebra, 1,55.",
+        "ring_cells": "Cellule nell’anello",
+        "ring_cells_hint": "Tante cellule ha l’anello di Turing; il segno sono le sue 20.",
+        "caption": "La pelle vista dall’alto, ogni cellula un pixel: a sinistra il corpo, a destra la coda, che si assottiglia a gradini fino a due cellule. Scura dove l’attivatore supera il suo valore uniforme.",
+        "time_tile": "Tempo",
+        "lambda_tile": "Distanza λ* in cellule",
+        "rate_tile": "Crescita p*",
+        "critical_tile": "Soglia D_v/D_u",
+        "rings_tile": "Anelli sulla coda",
+        "peaks_tile": "Picchi nell’anello",
+        "status": {
+          "none": "D_v/D_u = {{r}} è sotto la soglia {{c}}: ogni onda muore, e la pelle resta uniforme.",
+          "start": "Uniforme, con un soffio di rumore. D_v/D_u = {{r}} supera la soglia {{c}}: crescerà un disegno con {{l}} cellule di distanza.",
+          "growing": "{{t}} unità di tempo: il disegno cresce dal rumore.",
+          "spots": "{{t}} unità di tempo: {{n}} macchie sul corpo.",
+          "stripes": "{{t}} unità di tempo: strisce sul corpo.",
+          "mixed": "{{t}} unità di tempo: macchie e strisce mescolate.",
+          "holes": "{{t}} unità di tempo: macchie chiare su fondo scuro.",
+          "rings": "Anelli sulla punta della coda: {{n}}.",
+          "no_rings": "Ancora nessun anello sulla punta della coda."
+        }
+      },
+      "ring": {
+        "peaks": "{{n}} picchi",
+        "rule": "N/λ* = {{x}}",
+        "none": "nessun disegno",
+        "caption": "L’anello di cellule di Turing, ognuna con due vicine, con le stesse sostanze: un tratto verso l’esterno dove l’attivatore supera il suo valore uniforme. Al centro i picchi e la regola di Turing, le cellule divise per la lunghezza d’onda chimica.",
+        "even": "ancora uniforme"
+      },
+      "trick": {
+        "axis_lambda": "Lunghezza d’onda λ in cellule",
+        "axis_rate": "Crescita p per unità di tempo, scala a radice",
+        "yours": "La sua impostazione, D_v/D_u = {{r}}",
+        "even": "ugualmente veloci: ogni onda muore",
+        "caption": "Quanto in fretta cresce un’onda, secondo la sua lunghezza: con la sua impostazione (continua) e con un inibitore non più veloce dell’attivatore (tratteggiata). Dove la curva sta sopra lo zero le onde crescono (in ombra); il punto grande è la più veloce, la lunghezza d’onda chimica. I punti piccoli sono le onde che entrano esattamente nell’anello di Turing. L’asse verticale cresce con la radice di p, verso l’alto e verso il basso, perché la piccola crescita resti visibile accanto al rapido smorzamento."
+      },
+      "model": {
+        "intro": "Un disegno dal nulla richiede due cose: una sostanza che moltiplica sé stessa e un avversario che si diffonde più in fretta. Il modello è la reazione di Schnakenberg, che Maini e altri prendono come esempio dell’idea di Turing, in una pelle di cellule come Turing la immaginava.",
+        "reaction": "L’attivatore u arriva al tasso A e si decompone; due u e un v formano un terzo u. Così l’attivatore si moltiplica da sé e consuma l’inibitore v, che arriva al tasso B. Il tempo si conta nella vita dell’attivatore.",
+        "reaction_numbers": "La pagina prende A = 0,05, per la zebra B = 1,55, per il ghepardo 1,0. Uniformi restano a u* = A + B e v* = B/(A + B)², nella zebra 1,6 e 0,605. Senza diffusione è stabile: ogni piccola perturbazione si spegne.",
+        "cells": "Ogni cellula scambia entrambe le sostanze con le sue quattro vicine, per unità di tempo la parte della differenza che dicono D_u e D_v: l’anello di cellule di Turing, steso in piano. Sul bordo della pelle non si perde nulla.",
+        "cells_numbers": "La pelle ha 1610 cellule, 1404 nel corpo e 206 nella coda, che si assottiglia a gradini da 8 a 2 cellule. La pagina prende D_u = 0,25 e D_v = 5: l’inibitore si diffonde venti volte più in fretta.",
+        "wave": "Un debole disegno di onde di lunghezza λ cresce o svanisce al tasso p, la radice maggiore di questa equazione (la 6.8 di Turing). I numeri da f_u a g_v dicono come la reazione risponde a un piccolo cambiamento di u e v.",
+        "wave_numbers": "Nella zebra f_u = 0,9375, f_v = 2,56, g_u = −1,9375 e g_v = −2,56. L’onda di 4,83 cellule cresce più in fretta, con 0,073 per unità di tempo; crescono tutte quelle tra 3,57 e 6,51 cellule.",
+        "turing": "La condizione di Turing: un disegno cresce solo se l’inibitore si diffonde abbastanza più in fretta dell’attivatore. Dove l’attivatore aumenta, consuma l’inibitore; questo accorre in fretta dai dintorni e poi lì manca, così intorno non può crescere attivatore.",
+        "turing_numbers": "Nella zebra D_v deve essere più di 16,66 volte D_u, nel ghepardo 7,63 volte. A venti volte c’è un disegno fino a B = 1,71, oltre nessuno. Se entrambe si diffondono ugualmente in fretta, ogni onda muore, la più lenta con −0,81 per unità di tempo.",
+        "ring": "Su un anello le onde devono entrare intere. Turing: il numero dei picchi è all’incirca la circonferenza divisa per la lunghezza d’onda chimica λ*, e sempre uno dei due interi più vicini.",
+        "ring_numbers": "Le 20 cellule di Turing danno nella zebra 20/4,83 = 4,14, e crescono 4 picchi; 40 cellule danno 8,28 e 8 picchi.",
+        "tail": "Una striscia larga w cellule con bordi chiusi porta di traverso solo onde con q almeno 4 sin²(π/(2w)). Se questo supera il q più grande che cresce ancora, nulla può crescere di traverso, e il disegno può solo attraversare la striscia: anelli. Woolley, Baker e Maini: quando il dominio si restringe, le macchie diventano strisce; la coda del ghepardo lo mostra.",
+        "tail_numbers": "Nella zebra le onde crescono fino a q₊ = 2,38: sotto 1,79 cellule di larghezza nulla cresce di traverso, nel ghepardo sotto 1,45. Dove la coda è larga 2 cellule, l’onda di traverso ha q = 2 e cresce più lentamente della più veloce lungo la coda. Dopo 150 unità di tempo la zebra porta 6 anelli, già dove la coda è larga 4 cellule; il ghepardo, dopo 40 unità, 45 macchie e 3 anelli sulla punta larga 2 cellule."
+      },
+      "computed": {
+        "system": "La pelle è un sistema di 3220 equazioni differenziali del primo ordine, due per ognuna delle sue 1610 cellule; l’anello di Turing ne ha due per ognuna delle sue cellule. Tutto parte uniforme, ogni cellula disturbata fino a un centesimo.",
+        "step": "Un passo secondo Euler: il valore nuovo è il vecchio più Δt per la variazione. Una vicina mancante sul bordo è la cellula stessa e non aggiunge nulla. Δt è un quinto di quanto permette la diffusione, al massimo 0,05; per zebra e ghepardo 0,04.",
+        "noise": "Il rumore viene da Mulberry32, un generatore casuale in interi a 32 bit che il browser calcola esattamente allo stesso modo: lo stesso caso dà lo stesso disegno. I passi usano solo somme e prodotti, così i numeri della pagina coincidono con quelli del server fino all’ultimo bit.",
+        "pattern": "Cosa mostra la pelle: una cellula è scura dove u supera u*. Una macchia è un pezzo scuro non più grande di λ*². Se tre quarti dello scuro del corpo stanno in macchie, porta macchie; se né dello scuro né del chiaro vi sta più di un quarto, strisce. Un anello è una serie di colonne della coda scure da bordo a bordo, contate dalla punta fino alla prima colonna mista. Uniforme significa: in nessun punto più del 5 % lontano da u*.",
+        "cost": "La zebra richiede 3750 passi fino a 150 unità di tempo, il ghepardo 1000 fino a 40: la sua onda più veloce cresce quattro volte e mezzo più in fretta. Il server calcola al massimo due milioni di passi di cellula alla volta.",
+        "left_out": "Tralasciato: la crescita della pelle; che corpo e coda sono tubi, non superfici; la griglia quadrata favorisce un poco i suoi due assi.",
+        "living": "Dove un essere vivente è più del modello: per la zebra le due sostanze non si conoscono. Nel pesce zebra Nakamasu e altri hanno trovato cellule pigmentate che si scacciano da vicino e si sostengono da lontano, come richiede la condizione di Turing. Nei mammiferi il manto si forma nell’embrione e poi cresce soltanto con l’animale (Kondo e Asai). E il lemure ha il corpo di un solo colore e la coda ad anelli, il contrario di ciò che si aspetta il modello."
+      },
+      "sweet": {
+        "trick": "Il trucco è il vantaggio dell’inibitore. Dove l’attivatore cresce un poco, lì consuma inibitore; poiché questo si diffonde in fretta, accorre dai dintorni e poi lì manca. Così il picco cresce, e intorno non ne può crescere un altro. Le onde corte le liscia la diffusione, quelle lunghe sono come la pelle uniforme, che è stabile: in mezzo una lunghezza cresce più in fretta, e fissa la distanza di macchie e strisce.",
+        "numbers": "Nella zebra crescono le onde tra 3,57 e 6,51 cellule, la più veloce con 4,83 cellule. Se l’inibitore non si diffonde più in fretta dell’attivatore, tutta la curva resta sotto lo zero."
+      },
+      "symbols": {
+        "u": "attivatore, quantità in una cellula",
+        "v": "inibitore, quantità in una cellula",
+        "AB": "apporto di attivatore e inibitore",
+        "t": "tempo, nella vita dell’attivatore",
+        "uk": "attivatore e inibitore nella cellula k",
+        "j": "le quattro cellule vicine di k",
+        "D": "diffusione di attivatore e inibitore: parte della differenza per unità di tempo",
+        "p": "tasso di crescita dell’onda, per unità di tempo",
+        "q": "quanto l’onda cambia da cellula a cellula",
+        "lambda": "lunghezza dell’onda, in cellule",
+        "rates": "come la reazione di u e v risponde a piccoli cambiamenti di u e v, per unità di tempo",
+        "n": "picchi nell’anello",
+        "N": "cellule nell’anello",
+        "lambda_star": "lunghezza d’onda chimica, la più veloce, in cellule",
+        "w": "larghezza della striscia, in cellule",
+        "q_top": "il q più grande che cresce ancora",
+        "u_new": "attivatore nella cellula k dopo il passo",
+        "neighbours": "attivatore nelle quattro cellule vicine",
+        "dt": "passo, in unità di tempo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "zebra": {
+          "still": {
+            "title": "Ugualmente veloci: la pelle resta liscia",
+            "setting": "La zebra, ma l’inibitore si diffonde lento quanto l’attivatore: D_u = D_v = 0,25; l’anello di Turing di 20 cellule, 40 unità di tempo.",
+            "reads": "Khudhair, Zhang e Fukawa: lo stato uniforme è u = b = A + B; è stabile se tr J < 0 e det J > 0. Perché cresca un disegno, l’inibitore deve diffondersi più in fretta.",
+            "why": "Verifica che senza il vantaggio dell’inibitore non cresce alcun disegno. Ogni onda muore, la più lenta con −0,81 per unità di tempo; dopo 40 unità ogni cellula dell’anello è a u = 1,6, a meno di arrotondamenti."
+          },
+          "critical": {
+            "title": "La soglia della zebra: 16,665",
+            "setting": "La zebra: A = 0,05 e B = 1,55, in Khudhair e altri a = 1,5 e b = 1,6.",
+            "reads": "Khudhair, Zhang e Fukawa: un disegno cresce da a_cr = b²r(br + 2), con r = √(D_u/D_v).",
+            "why": "Verifica la soglia che mostra la pagina con la formula della fonte. b³r² + 2b²r = a dà r = 0,245 e D_v/D_u = 1/r² = 16,665, come nella pagina."
+          },
+          "fastest": {
+            "title": "La lunghezza d’onda chimica del ghepardo: 5,967 cellule",
+            "setting": "Il ghepardo: B = 1,0, D_u = 0,25, D_v = 5.",
+            "reads": "Turing: la lunghezza d’onda chimica è quella dove l’instabilità è massima, l’onda la cui radice maggiore di (6.8) è la più grande.",
+            "why": "Verifica la distanza che mostra la pagina con un calcolo proprio. L’equazione di Turing, percorsa onda per onda a un millesimo e poi a un decimilionesimo di cellula, ha la radice maggiore a 5,9671 cellule."
+          },
+          "growth": {
+            "title": "Un’onda nell’anello cresce come dice Turing",
+            "setting": "La zebra; l’anello di Turing di 20 cellule con esattamente un’onda di 4 creste, 60 unità di tempo.",
+            "reads": "Turing (6.8): l’onda s su un anello di N cellule cresce con la radice maggiore p di (p − a + 4μ sin²(πs/N))(p − d + 4ν sin²(πs/N)) = bc.",
+            "why": "Verifica i passi della pagina con la teoria. Per s = 4 e N = 20 l’equazione dà 0,07220 per unità di tempo, i passi 0,07210: Euler cresce per passo di 1 + 0,04·p invece di e^(0,04·p), lo 0,14 % più lento. È ammesso lo 0,5 %."
+          },
+          "ring": {
+            "title": "La regola di Turing: 40 cellule, 8 picchi",
+            "setting": "La zebra; l’anello di Turing di 40 cellule, 200 unità di tempo.",
+            "reads": "Turing: il numero dei picchi è all’incirca la circonferenza divisa per la lunghezza d’onda chimica, e sempre uno dei due interi più vicini.",
+            "why": "Verifica il disegno dell’anello con la regola di Turing. 40 cellule diviso 4,833 fa 8,28; l’anello della pagina ha 8 picchi, il 3,3 % in meno. È ammesso uno dei due interi più vicini: al massimo 1 su 8,28, il 12 %."
+          },
+          "tail": {
+            "title": "Quanto sottile dev’essere una coda per gli anelli: 1,785 cellule",
+            "setting": "La zebra: A = 0,05, B = 1,55, D_u = 0,25, D_v = 5.",
+            "reads": "Woolley, Baker e Maini, (16) e (20): le onde crescono tra k₋ e k₊; in un dominio di lunghezza L solo le onde m con Lk₋/π < m < Lk₊/π. Quando il dominio si restringe, le macchie diventano strisce.",
+            "why": "Derivato per cellule. Di traverso su una striscia di w cellule l’onda più lunga ha q = 4 sin²(π/(2w)), come sull’anello di Turing 4 sin²(πs/N); se supera k₊² = 2,38, nulla cresce di traverso. Ciò dà 1,785 cellule, come nella pagina.",
+            "step": "Nessuna fonte dà la formula per le cellule. Le onde di Woolley di traverso su un dominio largo w con bordi chiusi sono cos(mπx/w); su w cellule la più lunga è cos(π(j + ½)/w), e le cellule la sentono come l’anello di Turing le sue onde, con 4 sin²(π/(2w)) invece di (π/w)². Se questo supera k₊², nessuna onda cresce di traverso."
+          }
+        }
+      },
+      "symbols": {
+        "zebra_ur": "attivatore nella cellula r dell’anello",
+        "zebra_ueven": "valore uniforme dell’attivatore",
+        "zebra_AB": "apporto di attivatore e inibitore",
+        "zebra_D": "diffusione di attivatore e inibitore, per unità di tempo",
+        "zebra_ab": "a = B − A e b = B + A, come li scrivono Khudhair e altri",
+        "zebra_r": "radice di D_u/D_v",
+        "zebra_p": "tasso di crescita dell’onda, per unità di tempo",
+        "zebra_lambda": "lunghezza dell’onda in cellule; λ* la più veloce",
+        "zebra_rates": "risposta della reazione a piccoli cambiamenti, gli a, b, c e d di Turing",
+        "zebra_s": "creste dell’onda intorno all’anello",
+        "zebra_N": "cellule nell’anello",
+        "zebra_n": "picchi nell’anello",
+        "zebra_w": "larghezza della striscia, in cellule",
+        "zebra_k": "limiti delle onde che crescono; k² equivale a q"
+      }
+    }
+  }
+}

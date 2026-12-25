@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "jam": {
+      "at": {
+        "ring": "A ring road with a single lane, 900 m long, and 20 cars on it. There is no accident, no roadworks and no slip road. All set off evenly spaced at 135 km/h. Soon afterwards the first car stands still.",
+        "play": "You choose how many cars there are, how often somebody dawdles, and how fast they may go at most. Dawdling here means that for one second a car goes 27 km/h slower than it could. You can also make the outlined car stop for a second; what follows is seen best when nobody else dawdles.",
+        "real": "The cars here are a model. The experiment has been done with real ones too: in Japan 22 cars drove round a ring of 230 m, all as evenly as they could at about 30 km/h. After some time several had to stop completely. The jam was five cars long and ran backwards at about 20 km/h (Sugiyama and others, 2008)."
+      },
+      "view_ring": "The ring road from above with all its cars",
+      "view_time": "Where each car was in the last hundred seconds",
+      "view_trick": "Cars an hour, depending on how many drive on the ring",
+      "play": {
+        "title": "A ring road with nothing in the way",
+        "hint": "Let the traffic run until the first car stands still.",
+        "another": "New run",
+        "brake": "One stops",
+        "cars": "Cars on the ring",
+        "cars_hint": "Up to the mark everybody has room enough for the top speed, as long as nobody dawdles.",
+        "dawdle": "Dawdling",
+        "dawdle_hint": "How often a car goes 27 km/h slower for a second than it could.",
+        "top": "Top speed",
+        "top_hint": "Whoever drives more slowly needs less room ahead.",
+        "caption": "Cars standing still have a colour of their own. They drive clockwise. At the line at the upper left the ring is cut open for the picture below.",
+        "standing_tile": "Standing now",
+        "first_tile": "First stop after",
+        "none_yet": "none yet",
+        "long_standing_tile": "Standing, in the long run",
+        "speed_tile": "Mean speed, in the long run",
+        "calm_tile": "Mean speed without dawdling",
+        "flow_tile": "Cars past a point, in the long run",
+        "back_tile": "A jam runs backwards at",
+        "status": {
+          "calm": "Nobody dawdles, and everybody has room enough: in the long run all drive at {{speed}} km/h. If a car stops briefly, the disturbance fades.",
+          "tight": "Nobody dawdles, but it is too crowded for {{top}} km/h. In the long run the cars average {{speed}} km/h.",
+          "fluid": "In the long run hardly any car ever stands still. They average {{speed}} km/h.",
+          "jam": "In the long run {{standing}} of {{cars}} cars stand still on average, and nothing blocks the road. Without dawdling they could average {{calm}} km/h."
+        }
+      },
+      "scene": {
+        "clock": "{{clock}} min",
+        "standing": "{{n}} of {{cars}} standing",
+        "speed": "mean speed {{speed}} km/h"
+      },
+      "chart": {
+        "axis_time": "time in s",
+        "axis_place": "place on the ring, direction of travel →",
+        "stands": "stands",
+        "drives": "drives",
+        "marked": "outlined car",
+        "backwards": "how fast a jam runs back",
+        "caption": "Each row is one second, the latest at the bottom. A moving car runs down to the right, a jam down to the left: it goes against the traffic."
+      },
+      "trick": {
+        "axis_cars": "cars on the ring",
+        "axis_flow": "cars an hour past a point",
+        "calm": "nobody dawdles",
+        "dawdling": "{{dawdle}} % dawdling",
+        "caption": "The dot is your setting. Right of the peak, the more cars there are on the ring, the fewer get through."
+      },
+      "sweet": {
+        "hand_on": "The jam grows from small delays that no longer even out. When a car slows down briefly, the gap behind it shrinks. If the gap is large enough, the next driver notices nothing. If it is tight, that driver has to brake too, then the one after, and the disturbance moves back from car to car. If more dawdling is added on the way, it grows until somebody stands still.",
+        "room": "In the model one can work out how much room is enough, since here any car can stop within a second. Real ones cannot and need far more. At 135 km/h a car covers 37.5 m in a second. That much has to be free ahead of it, plus 7.5 m for the car itself, 45 m in all. So 900 m have room for 20 cars, but with nothing to spare. If nobody dawdles, they all drive at 135 km/h. If all dawdle 30 % of the time, they average only 73 km/h, and 4 of the 20 stand still.",
+        "tips": "Still more cars then do not bring more through. With 30 % dawdling, about 1400 cars an hour pass a point when 10 are on the ring, about 1600 with 20, and about 1400 again with 40. The most get through at about 15.",
+        "help": "Does a lower top speed help? Set 24 cars and go from 135 to 81 km/h. On average 2.3 cars then stand still instead of 6.6, and the mean speed only falls from 60 to 57 km/h. So in the model the traffic becomes calmer, but not faster. It becomes faster with fewer cars or with less dawdling."
+      },
+      "model": {
+        "intro": "Kai Nagel and Michael Schreckenberg published the model in 1992. The road is made of cells, and time runs in steps of one second. In every step the same rules hold for all cars at once.",
+        "rules": "First: go faster by one, but never faster than allowed and never further than up to the car ahead. Second: with probability p go slower by one, that is, dawdle. Third: drive.",
+        "scale": "A cell is 7.5 m long, the room a car takes up in a jam. One cell a second is 27 km/h, five cells are 135 km/h. The ring has 120 cells. Dawdling stands for everything that makes people drive unevenly.",
+        "edge": "Without dawdling. Each car needs its own cell and, ahead of it, as many free ones as it covers in a second. If a larger share of the cells is taken, not all can reach the top speed. At five cells a second it is a sixth, here 20 of 120 cells.",
+        "flow": "Again without dawdling: this many cars pass a point each second. On an empty road it depends on how many cars there are, on a full one on how many cells are free.",
+        "stop": "If, without dawdling, one of 20 cars stops for a second, every other car has to stop once too, one after the other from front to back. Then all drive at 135 km/h again. With 15 cars no second one has to stop. With 24 cars there is always exactly one standing from then on: the stop runs round the ring without end, backwards at 27 km/h.",
+        "back": "With dawdling. Only the first car can leave a jam. In each second it manages to with probability 1 − p. Then the next one is first, one cell further back. So the head of the jam runs backwards, whether the jam is short or long.",
+        "measured": "At p = 0.3 that is 18.9 km/h, at p = 0.5 only 13.5 km/h. On motorways about 15 km/h (according to Nagel and Schreckenberg) and about 20 km/h (according to Sugiyama and others) have been measured.",
+        "exact": "How many cars get through with dawdling is known exactly only for a top speed of one cell a second, and on a road without end. For a higher top speed the model has to be run."
+      },
+      "computed": {
+        "system": "There is no differential equation behind this. Place, time and speed are whole numbers, and the browser applies the rules to every car, second by second.",
+        "means": "The long-run values are means over all cars and 6000 seconds; the 600 seconds before do not count. For the curve in the trick it is 1500 seconds a point.",
+        "chance": "Whether a car dawdles is decided by a random number; every car gets one of its own in every second. The same seed always gives the same run, however fast you watch it. “New run” takes the next seed.",
+        "left_out": "Left out: overtaking, further lanes, slip roads, lorries, and looking further ahead than the next car. In the model any car can stop within a second; real ones cannot. The number of cars is only roughly right as well: for one motorway lane Nagel and Schreckenberg give about 2000 an hour at most, and in their model with 50 % dawdling it is about 1150 at most. And where the peak of the curve lies also depends on how long the ring is."
+      },
+      "symbols": {
+        "v": "speed of a car in cells a second",
+        "vmax": "top speed in cells a second",
+        "d": "free cells up to the car ahead",
+        "p": "probability of dawdling in a second",
+        "x": "cell the car is on",
+        "rhoc": "largest share of cells taken at which all drive at the top speed",
+        "rho": "share of the cells that are taken",
+        "J": "cars that pass a point each second",
+        "w": "speed at which a jam runs backwards",
+        "l": "length of a cell, 7.5 m",
+        "tau": "length of a step, 1 s",
+        "vbar": "mean speed in cells a step",
+        "N": "number of cars",
+        "T": "number of steps counted",
+        "vk": "speed of the k-th car in step t"
+      }
+    },
+    "checks": {
+      "cases": {
+        "jam": {
+          "edge": {
+            "title": "Room for all: a sixth",
+            "setting": "20 cars, no dawdling, 135 km/h; one stops briefly at the start.",
+            "reads": "At five cells a second a sixth of the cells may be taken.",
+            "why": "Checks up to how many cars a disturbance fades completely. It looks for the largest number at which all are back at the top speed after ten minutes."
+          },
+          "crowded": {
+            "title": "40 cars without dawdling",
+            "setting": "40 cars, no dawdling, 135 km/h.",
+            "reads": "A third of the cells is taken, two thirds are free. The smaller value counts.",
+            "why": "Checks how many cars get through on a crowded road."
+          },
+          "coasting": {
+            "title": "Almost alone on the road",
+            "setting": "5 cars, 50 % dawdling, 135 km/h.",
+            "reads": "Whoever dawdles every other second drives half a cell less than allowed on average. Nagel and Schreckenberg equate that with about 120 km/h.",
+            "why": "Checks the dawdling and the conversion from cells to metres."
+          },
+          "exact": {
+            "title": "The one exact number with dawdling",
+            "setting": "60 cars, 50 % dawdling, 27 km/h.",
+            "reads": "Half of the cells are taken, and every other time a car dawdles.",
+            "why": "Checks chance in the model. The formula is for a road without end, the run is random and the ring short; so the value may be 2 % off."
+          },
+          "stop": {
+            "title": "A stop runs backwards",
+            "setting": "24 cars, no dawdling, 135 km/h; one stops briefly at the start.",
+            "reads": "Without chance the pattern shifts back by one cell in every step.",
+            "why": "Checks how fast the stop runs round the ring, by where the standing car is after a minute."
+          },
+          "ring": {
+            "title": "The jam on the real ring",
+            "setting": "20 cars, 30 % dawdling, 135 km/h.",
+            "reads": "In seven seconds out of ten a car leaves at the front.",
+            "why": "Compares the speed of the jam with the measured one, about 20 km/h. That the cars dawdle 30 % of the time here is this page’s choice."
+          }
+        }
+      },
+      "symbols": {
+        "jam_rhoc": "largest share of cells taken at which all drive at the top speed",
+        "jam_vmax": "top speed in cells a second",
+        "jam_J": "cars that pass a point",
+        "jam_rho": "share of the cells that are taken",
+        "jam_vbar": "mean speed in cells a second",
+        "jam_p": "probability of dawdling in a second",
+        "jam_w": "speed at which a jam runs backwards",
+        "jam_l": "length of a cell",
+        "jam_tau": "length of a step"
+      }
+    }
+  }
+}

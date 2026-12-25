@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "siren": {
+      "notes": "C,Cisz,D,Disz,E,F,Fisz,G,Gisz,A,Aisz,H",
+      "at": {
+        "disc": "Ön előtt lyukgyűrűs tárcsa forog. Tartsa a fúvókát az egyik gyűrűhöz: a légsugár átfúj az elhaladó lyukakon, és a tárcsa fütyül. Ha gyorsabban forog, a hang emelkedik.",
+        "chord": "Négy gyűrűnek 24, 30, 36 és 48 lyuka van. Fújjon mind a négyre egyszerre, és dúrakkordot hall. Dúrakkord marad, ha a tárcsa kétszer olyan gyorsan forog?"
+      },
+      "view_disc": "A tárcsa elölről, lyukgyűrűivel; megfújva: {{holes}} lyuk",
+      "view_spectrum": "Fent, mennyire nyitott a fúvóka az idő függvényében; lent a hang vonalai a frekvencia mentén",
+      "view_trick": "A négy gyűrű hangja a fordulatszám függvényében, mindkét tengely logaritmikus: négy párhuzamos egyenes",
+      "play": {
+        "title": "A sziréna megfújása",
+        "hint": "Válasszon gyűrűt, vagy húzza a fúvókát gyűrűről gyűrűre, és forgassa gyorsabban vagy lassabban a tárcsát. Mi lesz az akkorddal?",
+        "caption": "A tárcsa elölről, {{slow}}-szor lassabban rajzolva, mint ahogy forog. Fent a fúvóka a gyűrűjén; annyira világít, amennyire egy lyuk megnyitja. Belül Seebeck egyenlőtlen résű gyűrűje.",
+        "blow": "Fúvóka ezen",
+        "ring": "{{holes}} lyuk",
+        "seebeck_ring": "{{holes}} (Seebeck)",
+        "chord": "Akkord: mind a négy",
+        "speed": "Fordulatszám",
+        "speed_hint": "Fordulat percenként. Seebeck tárcsái másodpercenként 6–12-t fordultak, percenként 360–720-at; az oldal 660-nál kezd.",
+        "sound_hint": "A megfújt gyűrűk vonalait tiszta szinuszhangokként játssza, mindegyiket olyan erősen, amekkora része a legerősebbnek, {{low}} és {{high}} Hz között.",
+        "volume": "Hangerő",
+        "tone": "Hang",
+        "turns": "Fordulat másodpercenként",
+        "lower": "A mélyebb hang vonala, a magasabbé arányában",
+        "status": {
+          "one": "{{hz}} Hz: {{note}}, {{cents}} cent",
+          "seebeck": "{{hz}} Hz ({{note}}), és egy oktávval lejjebb a minta ismétlődése, {{low}} Hz ({{below}})",
+          "chord": "{{notes}}: {{low}}–{{high}} Hz"
+        },
+        "verdict": "Dúrakkord minden fordulatszámon. Minden gyűrű lyukszor fordulat hangon fütyül, és a négy mindig 24 : 30 : 36 : 48, vagyis 4 : 5 : 6 : 8 arányban áll. Ha a tárcsa gyorsabban forog, mind a négy hang ugyanazzal a tényezővel emelkedik; kétszeres sebességnél mindegyik egy oktávval magasabb.",
+        "third": "Nagy terc, 30 : 24",
+        "fifth": "Kvint, 36 : 24",
+        "ratio": "Oktáv, 48 : 24"
+      },
+      "spectrum": {
+        "time": "Fent a fúvások {{ms}} ms alatt",
+        "axis": "Frekvencia (Hz)",
+        "caption": "Fent, mennyire nyitott a fúvóka, a minta két ismétlődésén át; lent a hang vonalai, mindegyik olyan magas, amekkora része a legerősebbnek, gyűrűje színében. Szaggatottan egyetlen fúvás spektruma: alatta állnak a vonalak."
+      },
+      "change": {
+        "title": "A tárcsa módosítása",
+        "hint": "Milyen széles a lyuk és a fúvóka, és mennyire egyenlőtlenek a rések Seebeck gyűrűjén.",
+        "hole": "Lyukszélesség, az osztás arányában",
+        "hole_hint": "Az oldal egyötödöt vesz, mint Seebeck körülbelül 2°-os lyukai 10°-onként. Felénél a lyuk és a köz egyforma széles.",
+        "nozzle": "Fúvókaszélesség, az osztás arányában",
+        "nozzle_hint": "Az oldalon egytized. 0-nál minden fúvás négyszög; ha a lyuk és a fúvóka is fél osztás széles, háromszög.",
+        "shift": "Seebeck gyűrűje: minden második rés rövidebb ennyivel",
+        "shift_hint": "Az osztás arányában. Seebecknél a 9½° és 10½° 5 %, a 9° és 11° 10 %, az 5° és 7° egyhatod.",
+        "open": "Fúvás, az idő arányában",
+        "lower": "Seebeck gyűrűje: a mélyebb hang vonala"
+      },
+      "model": {
+        "intro": "Minden lyuk, amely elhalad a fúvóka előtt, rövid légfúvást enged át. Egy n-szer forduló tárcsán az N lyukú gyűrű másodpercenként N · n fúvást enged át: ez a hang frekvenciája. A 24 lyukú gyűrű másodpercenként 11 fordulattal 264 fúvást ad, 264 Hz-es hangot.",
+        "tone": "A hang frekvenciája: lyukak szorozva a másodpercenkénti fordulatokkal. Az E 57 sziréna 9 nyílással percenként 2800 fordulatnál 420 Hz-en vonyít, akárcsak a 36 lyukú gyűrű 700-nál.",
+        "rings": "A gyűrűk sugarai lyukaik számának arányában állnak, így minden gyűrűn egyforma távol vannak a lyukak. Másodpercenként 11 fordulatnál a négy gyűrű 264, 330, 396 és 528 Hz-et ad.",
+        "chord": "Két gyűrű együtt lyukaik arányában szól, bármilyen fordulatszámon. A 4 : 5 : 6 tiszta hangolású dúrhármashangzat, az oktávval együtt: C, E, G és a következő C. A tiszta nagy terc, 5 : 4, 386,3 cent, a tiszta kvint, 3 : 2, 702,0 cent; zongorán 400 és 700.",
+        "puff": "Hogy milyen egy fúvás, azt a lyuk és a fúvóka dönti el. Az oldal mindkettőt egyenes szélű résnek veszi: a lyuk két lyuk távolságának a-szorosa széles, a fúvóka b-szerese. Ahogy a lyuk elcsúszik a fúvóka fölött, az egyenletesen kinyílik, nyitva marad, majd újra bezárul. Az oldal tárcsáján a lyuk az osztás ötöde, a fúvóka tizede, mint Seebecknél: lyukai körülbelül 2°-osak 10°-onként, üvegcsöve „kissé szűkebb a lyukaknál”.",
+        "lines": "A fúvások minden lyukkal ismétlődnek, ezért a hang csak f többszöröseit, a felharmonikusokat tartalmazza. Hogy a k-adik milyen erős, azt a fúvás alakja mondja meg: az oldal tárcsáján az első négyre 0,37, 0,28, 0,17 és 0,07, az ötödik pedig teljesen hiányzik, mert pontosan öt lyukszélesség fér egy osztásba. Tetszőlegesen keskeny fúvókánál minden fúvás négyszöggé válik; fél osztás széles lyuknál és fúvókánál csak páratlan felharmonikusú háromszöggé.",
+        "seebeck": "A legbelső gyűrű Seebecké: 18 lyuk, de minden második rés 10 %-kal rövidebb, a következő 10 %-kal hosszabb, mint az ő 9° és 11°-os réseket tartalmazó gyűrűjén. A minta csak két lyuk után ismétlődik: 11 fordulatnál a 198 Hz-es vonalak és többszöröseik mellett most 99 Hz-nél és páratlan többszöröseinél is állnak vonalak.",
+        "pairs": "Seebeck gyűrűjének vonalai, a fél frekvencia többszöröseinél. Az oldal lyukával és fúvókájával a 99 Hz-es vonal erőssége a 198 Hz-es vonalénak csak 17,5 %-a; 5 %-kal egyenlőtlen réseknél (Seebeck 9½° és 10½°-a) 8,5 %, egyhatodnál (5° és 7°) 31,8 %.",
+        "ear": "Mit hallott Seebeck? Az egyenlőtlen résű gyűrűkön mindkét hangot egyszerre, egy oktáv távolságban: 9½° és 10½°-nál a magasabbat erősebbnek, 9° és 11°-nál a mélyebbet valamivel erősebbnek, 5° és 7°-nál a mélyebbet sokkal erősebbnek – noha vonala jóval gyengébb a magasabbénál. Az ismétlődés a fölötte álló páratlan vonalakban is benne van: a 297 Hz-es több mint kétszer olyan erős, mint a 99 Hz-es. Ohm ezzel szemben azt tartotta, hogy hang csak ott hallható, ahol vonal áll. Hogy a fül mit kezd a vonalakkal, azt az oldal nem számolja."
+      },
+      "symbols": {
+        "f": "a hang frekvenciája, légfúvások másodpercenként",
+        "N": "a gyűrű lyukainak száma",
+        "n": "a tárcsa fordulatai másodpercenként",
+        "f_N": "az N lyukú gyűrű hangja",
+        "A_k": "a k-adik vonal erőssége, a teljesen nyitott fúvás arányában",
+        "k": "a vonal sorszáma: 1 az alaphang, 2 az első felhang …",
+        "a": "lyukszélesség, két lyuk osztásának arányában",
+        "b": "fúvókaszélesség, ugyanígy",
+        "f_k": "a k-adik vonal frekvenciája",
+        "A_m": "Seebeck gyűrűje m-edik vonalának erőssége",
+        "m": "a vonal sorszáma, a frekvencia feleiben",
+        "G": "egyetlen fúvás spektruma: max(a, b) · sinc(πνa) · sinc(πνb), ν rezgés osztásonként",
+        "eps": "minden második rés az osztás ennyi részével rövidebb, a következő hosszabb",
+        "f_m": "az m-edik vonal frekvenciája",
+        "q": "a hang sorszáma félhangokban, C0-tól számolva; az A4 a 69",
+        "c": "eltérés a legközelebbi hangtól",
+        "rpm_unit": "ford/perc"
+      },
+      "computed": {
+        "system": "Az oldalnak nincs szüksége időbeli ciklusra: a hang, a vonalak és a nevek zárt képletek, amelyeket a böngészője ugyanazokkal a képletekkel számol, mint az oldal számítómagja. A vonalak annak Fourier-sora, mennyire nyitott a fúvóka: minden lyukra egy trapéz.",
+        "note": "Egy hang neve: q a félhangokat számolja C0-tól; a 440 Hz-es A4 a 69. A legközelebbi egész adja a hangot, a maradék századokban a centet. A 264 Hz C4 és 15,6 centtel magasabb, a 330 Hz E4 és 2,0 centtel magasabb.",
+        "sound": "A hang: minden vonalra egy szinusz, olyan erősen, amekkora része a legerősebbnek; egy gyűrűnél az első nyolc vonal, Seebeck gyűrűjénél tizenhat. A hangszóró 20 és 4000 Hz között játssza őket.",
+        "drawing": "A rajz 40-szer lassabban forog, mint a tárcsa: különben minden képkockában több lyuk haladna el a fúvóka előtt, és a szem csak fátylat látna. A fúvóka annyira világít, amennyire épp nyitva van.",
+        "left_out": "Kimaradt: a lyuk és a fúvóka kerek alakja, amelyek lágyabban nyílnak és záródnak, mint az egyenes élek; hogyan lesz egy fúvásból hang a teremben, maga a terem és hogy a fül milyen hangosnak hall egy-egy vonalat; mennyi levegőt visz egy fúvás; a tárcsa felpörgése és leállása."
+      },
+      "sweet": {
+        "trick": "A trükk: itt a hang egy számlálás, fúvások másodpercenként. Ha a tárcsa gyorsabban forog, mind a négy szám ugyanazzal a tényezővel nő, arányuk pedig marad 24 : 30 : 36 : 48. A fül az arányokat hangközként hallja: az akkord dúrakkord marad, csak magasabban.",
+        "numbers": "Másodpercenként 5 fordulatnál az akkord 120, 150, 180 és 240 Hz-en szól, 22-nél 528, 660, 792 és 1056 Hz-en, egy oktávval a 11-es akkord fölött: mindig 4 : 5 : 6 : 8.",
+        "sources": "August Seebeck Drezdában 1841-ben 12–120 lyukat ütött kartontárcsákba, másodpercenként 6–12-szer forgatta őket, és üvegcsővel fújt rájuk. A sziréna nevét Charles Cagniard de la Tourtól kapta, aki 1819-ben egy továbbfejlesztett változatot épített."
+      },
+      "trick": {
+        "turns": "Fordulat másodpercenként, logaritmikus",
+        "caption": "A négy gyűrű hangja a fordulatszám függvényében, mindkét tengely logaritmikus: négy párhuzamos egyenes. Távolságuk a hangköz, minden fordulatszámon ugyanaz."
+      }
+    },
+    "checks": {
+      "cases": {
+        "siren": {
+          "ports": {
+            "title": "Az E 57: 420 Hz",
+            "setting": "A 36 lyukú gyűrű percenként 700 fordulattal: négyszer annyi lyuk, ahány nyílása az E 57-nek van, negyed akkora fordulatszámmal.",
+            "reads": "Egy sziréna hangmagassága hertzben a másodpercenkénti fordulatok száma szorozva a nyílásai számával. Az E 57 sziréna 9 nyílással percenként 2800 fordulatnál 420 Hz-en vonyít.",
+            "why": "Az alapképletet egy valódi szirénán ellenőrzi: 9 × 2800/60 = 420 Hz. Az oldal 36 lyukú gyűrűje percenként 700 fordulattal ugyanazt a hangot adja – csak a másodpercenkénti fúvások számítanak."
+          },
+          "tone": {
+            "title": "Az oldal hangja: 264 Hz",
+            "setting": "A 24 lyukú gyűrű másodpercenként 11 fordulattal, az oldal kezdete.",
+            "reads": "Egy sziréna hangmagassága a forgó tárcsa nyílásain átjutó légfúvások frekvenciája. Seebeck tárcsái rendszerint másodpercenként 6–12-t fordultak, és egy a lyukaknál kissé szűkebb üvegcsővel fújta őket.",
+            "why": "Kézzel: 24 lyuk szorozva 11 fordulattal másodpercenként 264 fúvás, 264 Hz-es hang."
+          },
+          "chord": {
+            "title": "A nagy terc: 5 : 4",
+            "setting": "Mind a négy gyűrű egyszerre, másodpercenként 22 fordulattal, kétszer olyan gyorsan, mint az elején.",
+            "reads": "Tiszta hangolásban a dúrakkord aránya 4 : 5 : 6. Egy 24, 27, 30, 32, 36, 40, 45 és 48 lyukú gyűrűkkel ellátott szirénatárcsa dúrskálát játszik: 24-gyel osztva 1, 9/8, 5/4, 4/3, 3/2, 5/3, 15/8, 2.",
+            "why": "Azt ellenőrzi, hogy a hangköz nem függ a fordulatszámtól: 22 fordulatnál is a 30 lyukú gyűrű pontosan 5/4-szer olyan magasan szól, mint a 24 lyukú, 660 Hz a 528 Hz-cel szemben."
+          },
+          "pulse": {
+            "title": "Keskeny fúvóka: négyszögletes fúvások",
+            "setting": "A 24 lyukú gyűrű, a lyukak az osztás egyötöde szélesek, a fúvóka tetszőlegesen keskeny.",
+            "reads": "A d kitöltési tényezőjű, A magasságú négyszögimpulzus-sorozat Fourier-sora A·d + (2A/π) · Σ (1/n) · sin(πnd) · cos(nωt).",
+            "why": "A vonalakat ellenőrzi: tetszőlegesen keskeny fúvókánál minden fúvás d = 0,2-es négyszög, és a harmadik vonal (2/π) · sin(0,6π)/3 = 0,2018."
+          },
+          "triangle": {
+            "title": "Fele olyan széles: háromszög alakú fúvások",
+            "setting": "A 24 lyukú gyűrű, a lyuk és a fúvóka is fél osztás széles.",
+            "reads": "A mechanikus sziréna hangja háromszögjel: a nyílások egyenletesen nyílnak és záródnak, a hangnak az alaphang páratlan többszöröseinél vannak felharmonikusai. A háromszögjelnek csak páratlan felharmonikusai vannak; amplitúdójuk sorszámuk négyzetével csökken.",
+            "why": "A fúvás alakját ellenőrzi: a fél osztás széles lyuk és fúvóka szünet nélküli háromszögekben nyitja a fúvókát. A második vonal hiányzik, a harmadik az első erősségének 1/9-e."
+          },
+          "seebeck": {
+            "title": "Seebeck gyűrűje: a mélyebb hang vonala gyenge",
+            "setting": "Seebeck 18 lyukú gyűrűje, minden második rés 10 %-kal rövidebb, a következő 10 %-kal hosszabb, mint az ő 9° és 11°-a; az oldal lyuka és fúvókája.",
+            "reads": "Seebeck négy gyűrűt tett egy tárcsára: 18 lyukat 20°-onként, 36-ot 10°-onként, 36-ot felváltva 9½° és 10½° távolságban és 36-ot felváltva 9° és 11° távolságban. Az utóbbi kettő egyszerre adta mindkét hangot, egy oktáv távolságban. A 9° és 11°-os gyűrűn a mélyebbet valamivel erősebbnek tartotta a magasabbnál; lyukai körülbelül 2°-osak voltak.",
+            "why": "Egy csak két lyuk után ismétlődő minta vonalait ellenőrzi: a mélyebb hang vonala a magasabbénak csak 17,5 %-a – Seebeck mégis valamivel erősebbnek hallotta a mélyebbet.",
+            "step": "Az oldal a vonalakat egyetlen fúvás spektrumából és a minta két lyukára vonatkozó |cos(πm(1 − ε)/2)| tényezőből számolja. Az eset egyiket sem használja: a fúvásokat trapézként a minta két osztására teszi, és Fourier-együtthatóikat 100 000 pontban összegzi. Seebeck azt adja meg, amit hallott, nem a vonalakat."
+          }
+        }
+      },
+      "symbols": {
+        "siren_f": "a hang frekvenciája, légfúvások másodpercenként",
+        "siren_N": "a gyűrű lyukainak száma; az E 57-nél a nyílásai",
+        "siren_n": "fordulat másodpercenként",
+        "siren_f30": "a 30 lyukú gyűrű hangja",
+        "siren_f24": "a 24 lyukú gyűrű hangja",
+        "siren_An": "az n-edik vonal erőssége, a teljesen nyitott fúvás arányában",
+        "siren_line": "a vonal sorszáma: 1 az alaphang, 2 az első felhang …",
+        "siren_d": "kitöltési tényező: egy fúvás része az időből, itt a lyuk szélessége",
+        "siren_Am": "Seebeck gyűrűje m-edik vonalának erőssége",
+        "siren_m": "a vonal sorszáma, a magasabb hang frekvenciájának feleiben",
+        "siren_g": "mennyire nyitott a fúvóka, x osztással a minta első lyuka után",
+        "siren_x": "a tárcsa útja a fúvóka előtt, két lyuk közti osztásokban"
+      }
+    }
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "towershape": {
+      "at": {
+        "tower": "Az Eiffel-torony lent széles, felfelé egyre karcsúbb. Az élei nem egyenesek: befelé ívelnek.",
+        "wind": "Gustave Eiffel 1885-ben a széllel magyarázta ezt a formát. A szél az egész tornyot nyomja, és lent összegyűlik mindaz, ami fentebb nyomta.",
+        "page": "Itt Ön hajlíthatja meg egy torony lábait. Fent 10 m, lent 107 m széles, mint az igazi, de a lábai még egyenesek. Keresse meg azt a formát, amelynél a lábak közötti átlóknak a lehető legkevesebbet kell tartaniuk."
+      },
+      "view_tower": "Torony a szélben, egy magasságban elvágva, a szél ereje nyílként és a meghosszabbított lábak",
+      "view_profile": "Balra a torony körvonala és a hajlítónyomaték elfektetett görbéje, jobbra a szélnek a lábak által viselt része",
+      "view_trick": "Két váz a szélben: az egyik függőleges lábakkal, a másik a szél nyilára célzó lábakkal",
+      "scene": {
+        "wind": "Szél {{force}} MN",
+        "meeting": "Találkozás",
+        "cut": "Metszet {{level}} m",
+        "caption": "A vastag nyíl a metszet fölötti összes szelet jelenti. A szaggatott vonalak a lábak meghosszabbításai. Minél vastagabb a kereszt a metszetnél, annál többet tartanak az átlók."
+      },
+      "chart": {
+        "tower": "Torony",
+        "moment": "Hajlítónyomaték",
+        "share": "A lábak része",
+        "caption": "Balra a szél hajlítónyomatéka az oldalára fektetve, lent olyan szélesre rajzolva, mint a torony. Jobbra minden magasságban az, hogy a szél mekkora részét viseli a lábak dőlése."
+      },
+      "trick": {
+        "trellis": "Átlók {{share}} %",
+        "caption": "Balra a lábak függőlegesek, és az átlók tartják az egész szelet. Jobbra a meghosszabbított lábak a szél nyilán találkoznak, és az átlóknak nincs dolguk."
+      },
+      "play": {
+        "title": "Hajlítsa meg a tornyot",
+        "hint": "Változtassa a görbületet, és figyelje, mennyi marad az átlóknak. Azután mozgassa a metszetet.",
+        "straight": "Egyenes lábak",
+        "drawn": "A szél görbéje",
+        "shape": "Torony",
+        "shape_own": "Saját",
+        "shape_eiffel": "Eiffel-torony",
+        "level": "A metszet magassága",
+        "level_hint": "A torony lábától mérve. A fölötte lévő összes szél számít.",
+        "bow": "A lábak görbülete",
+        "bow_hint": "0-nál a lábak egyenesek, fölötte befelé ívelnek, alatta kifelé.",
+        "top": "Szélesség fent",
+        "base": "Szélesség lent",
+        "tip": "A csúcs fölött",
+        "tip_off": "semmi",
+        "tip_on": "a görbe többi része",
+        "wind": "Szél",
+        "wind_even": "mindenütt egyforma",
+        "wind_growing": "fent erősebb",
+        "mean": "Átlók, egész torony",
+        "lean": "Lábak a metszetnél",
+        "force": "Szél a metszet fölött",
+        "trellis": "Átlók a metszetnél",
+        "centre": "A szél támadáspontja a metszet fölött",
+        "apex": "A lábak találkoznának a metszet fölött",
+        "never": "Itt a lábak függőlegesek.",
+        "leg": "Függőleges erő lábanként",
+        "status": {
+          "upright": "{{level}} m magasan a lábak majdnem függőlegesek. Ott az átlók tartják a szelet.",
+          "free": "{{level}} m magasan a lábak dőlése az egész szelet viseli. Az átlóknak ott nincs dolguk.",
+          "less": "{{level}} m magasan a lábak dőlése a szél {{share}} %-át viseli. A maradék {{rest}} %-ot az átlók tartják.",
+          "more": "{{level}} m magasan a lábak túlságosan dőlnek: a szélerő {{share}} %-ával nyomnak ellene. A fölös {{rest}} %-ot az átlók tartják vissza."
+        }
+      },
+      "model": {
+        "intro": "Ebben a modellben a szél úgy nyomja a tornyot, mint egy zárt falat. A tornyot egy magasságban elvágjuk, és megkérdezzük, mit tesz ott a metszet fölötti szél. Oldalra tolja a felső részt, és fel akarja dönteni. Hogy milyen erősen dönti, azt hajlítónyomatéknak nevezzük: erő szorozva távolsággal.",
+        "wind": "Az F erő összeadja a szél nyomását a metszet fölötti teljes szélességen. Az M nyomatékban egy darab annál többet számít, minél magasabban van a metszet fölött. Ezért M lefelé egyre gyorsabban nő.",
+        "legs": "A döntést a két láb veszi fel: az egyiket nyomja, a másikat húzza. Ha ferdék, közben oldalra is nyomnak, a széllel szemben. Ami még hiányzik, azt a lábak közötti átlóknak kell tartaniuk.",
+        "trellis": "D az, ami az átlóknak marad, ha éppen a metszetnél keresztezik egymást. Nulla, ha a meghosszabbított lábak abban a magasságban találkoznak, ahol a szél ereje hat.",
+        "straight": "Egyenes lábaknál a meghosszabbítások túl magasan találkoznak. 60 m magasan a szél a metszet fölött 77 m-rel hat, a lábak viszont csak 238 m után találkoznának. Így a szél 33 %-át viselik. Az egész toronyra számítva 68 % marad az átlóknak.",
+        "curve": "Csak egy forma teljesíti a szabályt minden magasságban: az exponenciális görbe. Lefelé minden méteren ugyanakkora hányaddal lesz szélesebb, itt 79 méterenként kétszer olyan széles. A szél hajlítónyomatéka ekkor ugyanaz a görbe, csak más léptékben. A szél minden metszet fölött 114 m-rel hat, és a lábakban ható erő függőleges része lábanként minden magasságban ugyanakkora, 38,1 MN. Egy meganewton (MN) nagyjából 100 tonna súlyának felel meg.",
+        "tip": "Ennek a görbének felül nincs vége. Ha levágjuk, hiányzik a szél a maradékról: ekkor átlagosan 38 % marad az átlóknak. „A görbe többi része” beállításnál ez a hiányzó szél a csúcsot nyomja, és a számítás pontosan kijön. Nélküle egy erősebb, 3,8-es görbület segít, de 20 % megmarad.",
+        "real": "Az igazi torony lent jól követi a szelet, fent nem. Ha a szél fent erősebb, a lábak a legalsó 109 m-en a metszettől függően nagyjából a 80–115 %-át viselik. 200 m magasan már csak 20 %-ot. Odafent tíz egymás fölötti mezőnek ugyanaz a dőlése, az él tehát egyenes.",
+        "truss": "Hogyan osztoznak a rudak és az átlók egy terhen:"
+      },
+      "computed": {
+        "sums": "Az oldal fentről lefelé számol: minden darabnál a rá ható szél az erőhöz adódik, az ereje szorozva a távolsággal pedig a nyomatékhoz. A saját toronynak 60 ilyen darabja van, az igazinak a 29 mezője. A szélnyomás az, amellyel Eiffel számolt: 300 kg minden négyzetméteren, vagy 200 kg a lábnál és 400 kg a csúcson.",
+        "own": "A saját torony alakja a két szélessége között. Ha b = 0, egyenes. Ha b = 2,37, akkor 10 és 107 m esetén pontosan az exponenciális görbe, és a lábak lent 10,7-szer annyira dőlnek, mint fent.",
+        "table": "Az igazi torony táblázatként szerepel Weidman és Pinelis munkájában: a 29 mező magassága és dőlése, ahogyan a tornyot üzemeltető társaság megadta. A legalsó ponttól a legfelsőig 270 m.",
+        "left_out": "Nincs a modellben a torony súlya, amely minden lábat még külön nyom, a rács hézagai, az emeletek, az ívek és a széllökések. A szél egy része átfúj a rácson, ezért itt az erők túl nagyok. Eiffel a felső felet és az első emelet környékét vette zárt falnak, a többit többszörösen számolt felülettel. A torony itt ráadásul lapos, négy helyett két lábbal."
+      },
+      "sweet": {
+        "answer": "Miért ível befelé az Eiffel-torony? Eiffel a széllel magyarázta, amely a tornyot lent sokkal jobban hajlítja, mint fent. A lábak a dőlésükkel viselhetik ezt a terhet, ha a torony lefelé úgy szélesedik, ahogyan a hajlítónyomaték nő: fent lassan, lent egyre gyorsabban.",
+        "aim": "Eiffel fogása egy rajzolási szabály. A metszettől egyenesen felfelé meghosszabbítjuk a lábakat. Ha a szélerő vonalán találkoznak, nem kell közéjük átló a szél ellen. Ez vasat takarít meg, és kisebb felületet kínál a szélnek.",
+        "real": "Ha az igazi torony hajlítónyomatékát az oldalára fektetjük, lent elég jól illik: 60 m magasan a torony 56 m széles, az elfektetett görbe 50 m. 200 m magasan 16 és 4 m. Legfelül még semmilyen szél nem nyomott, a görbe tehát nullánál kezdődik. A torony viszont egy emelettel végződik, és ott 10 m széles.",
+        "history": "Eiffel 1885. március 30-án mutatta be a szabályt Párizsban, négy évvel a torony elkészülte előtt. A torony nem képletből született: a mérnökök rajzokkal és tapasztalattal dolgoztak. Hogy a szabályhoz az exponenciális görbe tartozik, azt Patrick Weidman és Iosif Pinelis mutatta meg 2004-ben. Ők ketten másként olvassák az igazi tornyot, mint ez az oldal: a felső és az alsó felére külön-külön görbét illesztenek. Szerintük fent nagyjából követi a szabályt, lent pedig a biztonság miatt épült szélesebbre. Ez az oldal az egész tornyot egyetlen szélhez méri.",
+        "arch": "Egy boltív is a teherből kapja a formáját, amelyet visel:"
+      },
+      "symbols": {
+        "F": "a szél ereje a metszet fölött",
+        "M": "a szél hajlítónyomatéka a metszetnél",
+        "p": "a szél nyomása",
+        "f": "a torony szélességének fele",
+        "x": "a metszet mélysége a csúcs alatt",
+        "t": "egy darab mélysége a metszet fölött",
+        "D": "az átlóknak maradó erő, a toronyra keresztben",
+        "slope": "a lábak dőlése: méter kifelé egy méter lefelé",
+        "A": "a szélesség fele a csúcson",
+        "gamma": "a szélesség növekedése egy méteren, hányadként",
+        "f0": "a szélesség fele fent",
+        "f1": "a szélesség fele lent",
+        "b": "a lábak görbülete",
+        "H": "a torony magassága"
+      }
+    },
+    "checks": {
+      "cases": {
+        "towershape": {
+          "scale": {
+            "title": "Hajlítónyomaték a lábnál: 4,078 · 10⁹ N·m",
+            "setting": "Fent 10 m, lent 107 m széles, a szél görbéje a csúcs fölötti maradékkal, metszet a lábnál.",
+            "reads": "A hajlítónyomaték a metszetnél.",
+            "why": "A fentről lefelé vett összeget veti össze a forrás zárt képletével. Az azt is kimondja, hogy a torony és a nyomaték ugyanaz a görbe."
+          },
+          "meeting": {
+            "title": "A szél 113,8 m-rel a metszet fölött hat",
+            "setting": "Ugyanaz a torony, 100 m magasan elvágva.",
+            "reads": "Az a magasság a metszet fölött, ahol a szél ereje hat.",
+            "why": "Eiffel szabályát ellenőrzi: a meghosszabbított lábaknak is ebben a magasságban kell találkozniuk."
+          },
+          "fit": {
+            "title": "Méterenként 0,89 %-kal szélesebb",
+            "setting": "A saját torony a szél görbéjével.",
+            "reads": "A szélesség γ növekedése egy méteren.",
+            "why": "Azt ellenőrzi, közel áll-e az oldal görbéje az igazi toronyhoz. A forrás az összes sarokponthoz illeszti a görbéjét, az oldal csak a két végét köti össze. Ez 1,5 % eltérés."
+          },
+          "panels": {
+            "title": "Az igazi torony: lent 106,92 m széles",
+            "setting": "Eiffel-torony, metszet a lábnál.",
+            "reads": "A szélesség a metszetnél.",
+            "why": "A lemásolt táblázatot ellenőrzi: a szélesség a 29 mező magasságából és dőléséből is következik."
+          },
+          "straight": {
+            "title": "Az egyenes lábak 32,8 %-ot viselnek",
+            "setting": "Egyenes lábak, a csúcs fölött semmi, metszet a lábnál.",
+            "reads": "A szélnek az a része, amelyet a lábak dőlése visel.",
+            "why": "Ezt a részt egy kézzel is kiszámítható formán ellenőrzi.",
+            "step": "A körvonal trapéz. A súlypontja 97,6 m-rel van a láb fölött, ott hat a szél. A lábak 297,6 m-rel a láb fölött találkoznának. Az egyik osztva a másikkal 0,328."
+          },
+          "growing": {
+            "title": "Erősödő szél egyenes lábakon: 42,2 MN",
+            "setting": "Egyenes lábak, a csúcs fölött semmi, fent erősebb szél, metszet a lábnál.",
+            "reads": "A szél ereje a metszet fölött.",
+            "why": "A felfelé erősödő szelet ellenőrzi.",
+            "step": "A nyomás egyenletesen csökken a csúcson mért négyzetméterenkénti 400 kg-ról 200 kg-ra a lábnál. A szélességgel szorozva és darabonként fentről lefelé összeadva ez 42,2 MN."
+          }
+        }
+      },
+      "symbols": {
+        "towershape_F": "a szél ereje a metszet fölött",
+        "towershape_M": "a szél hajlítónyomatéka a metszetnél",
+        "towershape_p": "a szél nyomása",
+        "towershape_f": "a torony szélességének fele",
+        "towershape_x": "a metszet mélysége a csúcs alatt",
+        "towershape_slope": "a lábak dőlése: méter kifelé egy méter lefelé",
+        "towershape_gamma": "a szélesség növekedése egy méteren, hányadként",
+        "towershape_f0": "a szélesség fele fent",
+        "towershape_f1": "a szélesség fele lent",
+        "towershape_H": "a torony magassága",
+        "towershape_centre": "a szél támadáspontjának magassága a metszet fölött",
+        "towershape_hi": "az i. mező magassága",
+        "towershape_alphai": "az i. mező dőlése a talajhoz képest",
+        "towershape_g": "nehézségi gyorsulás, 9,81"
+      }
+    }
+  }
+}

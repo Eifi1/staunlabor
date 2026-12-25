@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "drift": {
+      "at": {
+        "flies": "1956 veröffentlichte Peter Buri einen Versuch mit 107 Flaschen voller Fruchtfliegen. In jeder lebten 16, acht Weibchen und acht Männchen, und jede Fliege trug zwei verschiedene Kopien eines Gens für die Augenfarbe: eine für Weiss, eine für Rot. Welche der beiden eine Fliege hat, hilft ihr nicht und schadet ihr nicht.",
+        "play": "Aus den Jungen jeder Flasche nahm er 16, wie sie gerade kamen, und aus deren Jungen wieder 16, 19 Generationen lang. Hier lassen Sie die Generationen laufen und schauen, was aus der roten Kopie wird. Sie bestimmen, wie viele Fliegen in einer Flasche leben und wie häufig die Kopie am Anfang ist.",
+        "end": "Nach 19 Generationen gab es die rote Kopie in 30 von Buris Flaschen nicht mehr, in 28 anderen gab es nur noch sie. Niemand hatte etwas ausgewählt."
+      },
+      "view_shelf": "Das Regal mit den 107 Flaschen, jede so hoch gefüllt, wie die rote Kopie häufig ist",
+      "view_flies": "Die Fliegen in Flasche 1 mit ihren Augen",
+      "view_paths": "Der Anteil der roten Kopie in jeder Flasche über die Generationen",
+      "view_both": "Die Flaschen, in denen es noch beide Kopien gibt, über die Generationen, mit Buris Zählung",
+      "view_trick": "Der mittlere Anteil und die Mischung über zwanzig Generationen",
+      "shelf": {
+        "generation": "Generation {{g}}",
+        "lost": "ohne Rot: {{n}}",
+        "both": "beide: {{n}}",
+        "taken": "nur Rot: {{n}}"
+      },
+      "flies": {
+        "copies": "Flasche 1: {{k}} von {{m}} Kopien sind rot"
+      },
+      "paths": {
+        "axis_generation": "Generation",
+        "axis_share": "rote Kopien (%)",
+        "bottles": "Flaschen"
+      },
+      "both": {
+        "axis_bottles": "Flaschen mit beiden Kopien"
+      },
+      "trick": {
+        "axis": "Prozent",
+        "mean": "mittlerer Anteil der roten Kopie",
+        "size": "Mischung, {{n}} Fliegen",
+        "caption": "Von der Hälfte aus gerechnet: Der mittlere Anteil (rot) bleibt, die Mischung (blau) fällt, je weniger Fliegen, desto schneller. Mischung heisst: Wie oft sind zwei Kopien, aus einer Flasche gezogen, verschieden? Die Punkte sind Buris 107 Flaschen mit je 16 Fliegen, rot ihr mittlerer Anteil, grau ihre Mischung.",
+        "flies": "{{n}} Fliegen"
+      },
+      "play": {
+        "title": "Generation um Generation",
+        "hint": "«Starten» lässt die Generationen laufen, «Neu würfeln» nimmt andere Würfel, «Ans Ende» geht weiter, bis jede Flasche entschieden ist. «Wie Buri» stellt 16 Fliegen und die Hälfte ein. Suchen Sie die Zahl der Fliegen, bei der die gestrichelte Linie auf Buris Punkten liegt.",
+        "again": "Neu würfeln",
+        "as_buri": "Wie Buri",
+        "to_end": "Ans Ende",
+        "speed": "Generationen pro Sekunde",
+        "animals": "Fliegen je Flasche",
+        "animals_hint": "So viele Fliegen ziehen in jeder Generation in eine Flasche. Jede trägt zwei Kopien des Gens. Die Marken: 16 wie bei Buri, und 9.",
+        "share": "Rote Kopie am Anfang",
+        "share_hint": "So gross ist ihr Anteil in jeder Flasche am Anfang, auf ganze Kopien gerundet, mindestens eine. Die Marke: die Hälfte, wie bei Buri. Versuchen Sie auch 1 %.",
+        "caption_shelf": "Die 107 Flaschen: So hoch, wie eine gefüllt ist, so gross ist darin der Anteil der roten Kopie. Leer: Sie ist verschwunden. Voll: Es gibt nur noch sie. Oben links, fett: Flasche 1.",
+        "caption_flies": "Flasche 1 von Nahem. Rote Augen: zwei rote Kopien. Hellrote: eine. Weisse: keine.",
+        "caption_paths": "Der Anteil der roten Kopie, eine Linie je Flasche, Flasche 1 fett. Blau: Sie ist verschwunden. Rot: Es gibt nur noch sie. Rechts: wie viele Flaschen jetzt auf welcher Höhe stehen.",
+        "caption_both": "Wie viele Flaschen noch beide Kopien haben. Die Linie: Ihre Flaschen. Gestrichelt: was das Modell im Mittel erwartet. Die Punkte: Buris Zählung, sichtbar, wenn die rote Kopie wie bei ihm die Hälfte ausmacht.",
+        "generations": "Gen.",
+        "takes_over_tile": "Chance, alles zu übernehmen",
+        "decided_tile": "Entschieden im Mittel nach",
+        "decided_taken_tile": "… wenn sie alles übernimmt",
+        "decided_lost_tile": "… wenn sie verschwindet",
+        "both_tile": "Erwartet: Flaschen mit beiden",
+        "mixed_tile": "Mischung jetzt",
+        "kept_tile": "Mischung, die je Generation verloren geht",
+        "status": {
+          "start": "In jeder Flasche sind {{k}} von {{m}} Kopien rot. Noch ist nichts entschieden.",
+          "running": "Generation {{g}}: In {{lost}} Flaschen ist die rote Kopie verschwunden, in {{taken}} gibt es nur noch sie, in {{both}} beide.",
+          "done": "Nach {{g}} Generationen ist jede Flasche entschieden: {{lost}} ohne die rote Kopie, {{taken}} nur noch mit ihr. Jetzt ändert der Zufall nichts mehr.",
+          "capped": "Nach {{g}} Generationen hört die Rechnung auf: {{lost}} Flaschen ohne die rote Kopie, {{taken}} nur noch mit ihr, {{both}} mit beiden."
+        }
+      },
+      "model": {
+        "intro": "Das Modell heisst nach Sewall Wright und Ronald Fisher. Eine Flasche mit N Fliegen hat 2N Kopien des Gens, denn jede Fliege trägt zwei. Jede Kopie der nächsten Generation wird aus allen Kopien der letzten gezogen, jede mit derselben Chance, und danach wieder zurückgelegt. Eine Elternkopie kann also mehrmals drankommen und eine andere gar nicht. Mehr steckt nicht darin, vor allem kein Vorteil für eine der Farben.",
+        "draw": "Sind heute k der 2N Kopien rot, so ist das die Wahrscheinlichkeit, dass es in der nächsten Generation j sind: so viele Ziehungen mit der Trefferchance x. Bei x = 0 und x = 1 gibt es nichts mehr zu ziehen.",
+        "draw_numbers": "Mit 16 Fliegen und der Hälfte am Anfang trifft nur eine von sieben Flaschen, 14 %, in der nächsten Generation wieder genau 16 von 32.",
+        "throw": "Im Mittel bleibt der Anteil, wie er ist. Eine einzelne Flasche weicht aber jedes Mal um etwa s davon ab, nach oben oder nach unten: je weniger Fliegen, desto weiter. Und sie kehrt nicht um, sondern zieht beim nächsten Mal vom neuen Anteil aus.",
+        "throw_numbers": "Von der Hälfte aus sind das mit 16 Fliegen 8.8 Prozentpunkte, mit 100 Fliegen 3.5.",
+        "hardy": "In einer riesigen Population wird s verschwindend klein. Dann bleibt x von Generation zu Generation gleich, und die Fliegen teilen sich nach der Regel von Hardy und Weinberg auf: mit zwei roten Kopien, mit einer von jeder Sorte, mit zwei weissen. Bei x = ½ sind das ein Viertel, die Hälfte und ein Viertel.",
+        "mixed": "H ist die Mischung: die Chance, dass zwei Kopien, aus einer Flasche gezogen, verschieden sind, im Mittel über alle Flaschen, H = 2x(1 − x). In jeder Generation geht davon der Teil 1/2N verloren. Das ist die Chance, dass zwei neue Kopien von derselben Elternkopie stammen.",
+        "mixed_numbers": "Mit 16 Fliegen sind das 3.1 % pro Generation, mit 9 Fliegen 5.6 %. Es klingt nach wenig, hört aber nicht auf.",
+        "takes_over": "Irgendwann stammen alle Kopien einer Flasche von einer einzigen am Anfang ab. Jede hatte dafür dieselbe Chance. Also ist die Chance, dass die rote Kopie alles übernimmt, genau ihr Anteil am Anfang.",
+        "newcomer": "Eine neue Kopie, durch eine Mutation entstanden, ist am Anfang eine einzige. Unter 16 Fliegen übernimmt sie in 3.1 % der Fälle alles und braucht dafür im Mittel 61 Generationen. In den anderen ist sie im Mittel nach 6.5 wieder weg. Auch das zeigt der Regler bei 1 %.",
+        "time": "So viele Generationen dauert es im Mittel, bis die rote Kopie alles übernommen hat, wenn sie es tut. Die Zeit wächst mit der Zahl der Fliegen. Für eine einzelne neue Kopie in einer grossen Population wird daraus 4N.",
+        "time_numbers": "Von der Hälfte aus sind es mit 16 Fliegen 44.4 Generationen, mit 100 Fliegen 277.3. Der Zufall wirkt auch in grossen Populationen, nur langsam.",
+        "effective": "Buris Flaschen waren schneller als das Modell. Mit 16 Fliegen erwartet es, dass nach 19 Generationen noch 82 der 107 Flaschen beide Kopien haben; es waren 49. Mit 9 Fliegen erwartet es 50. In einer echten Flasche haben manche Fliegen viele Junge und andere keine. Buri schätzte, dass von 32 Kopien nur 17.86 wirksam waren, 56 %. Biologen nennen das die effektive Populationsgrösse.",
+        "wild": "In der Natur kommt mehr dazu: Auslese, neue Mutationen, Einwanderer. Der Zufall zeigt sich am stärksten, wo eine Population klein war. Alle heutigen Wisente stammen von 12 Tieren ab, und sie sind einander genetisch sehr ähnlich. Eine einzige Generation von 12 Tieren kostet im Modell nur 4 % der Mischung. Bleiben es aber 50 Generationen lang 12, sind 88 % weg."
+      },
+      "computed": {
+        "dice": "Die Flaschen würfelt Ihr Browser. Für jede Kopie jeder Flasche zieht er eine Zahl zwischen 0 und 1; ist sie kleiner als x, wird die neue Kopie rot. Bei 16 Fliegen sind das bis zu 3424 Würfe pro Generation. Die Zahlen kommen aus einem Generator mit festem Anfang: «Neu starten» zeigt denselben Verlauf noch einmal, «Neu würfeln» einen anderen.",
+        "handed_on": "Die gestrichelte Linie kommt ohne Würfel aus. w ist der Teil der Flaschen, der k rote Kopien hat. Jede Generation verteilt ihn mit den Wahrscheinlichkeiten P auf alle j; was bei 0 oder 2N ankommt, bleibt dort.",
+        "times": "Die mittleren Zeiten: Eine Generation vergeht, und dann dauert es noch so lange wie von dort aus, wo man gelandet ist. Das gibt für jedes k eine Gleichung, alle zusammen gelöst durch Elimination.",
+        "times_numbers": "Die Formel im Hintergrund rechnet, als flösse die Zeit ohne Stufen. Die Ziehungen selbst sind etwas schneller: mit 16 Fliegen 42.7 statt 44.4 Generationen, mit 100 Fliegen 275.0 statt 277.3.",
+        "source": "Buris Arbeit ist hier gelesen. Die Punkte stehen in seinen Tabellen 7 und 13; die Mischung ist aus Tabelle 13 nachgerechnet. Er hatte noch eine zweite Reihe mit 105 grösseren Flaschen. Dort ging es langsamer: Nach 19 Generationen waren 43 entschieden, 13 ohne und 30 nur noch mit der roten Kopie. Das Modell erwartet mit 11 Fliegen 44.",
+        "left_out": "Weggelassen: Auslese (Buri fand keine deutliche), neue Mutationen, Fliegen von aussen, Flaschen, deren Fliegenzahl schwankt, die beiden Geschlechter, und dass die zwei Kopien einer Fliege von zwei Eltern kommen."
+      },
+      "sweet": {
+        "trick": "Der Zufall bevorzugt keine Farbe. Über alle Flaschen gemittelt, bleibt der Anteil darum, wo er war. In der einzelnen Flasche aber holt ihn nichts zurück, wenn er abgewichen ist, und an beiden Enden gibt es keinen Weg zurück: Was nicht mehr da ist, kann niemand mehr vererben. So endet jede Flasche an einem der beiden Enden, je weniger Fliegen, desto früher.",
+        "numbers": "Buris Flaschen zeigen beides. Ihr mittlerer Anteil lag in allen 19 Generationen zwischen 46.9 und 50.6 %. Die Mischung fiel dabei von 50 auf 16.2 %. Das Modell kommt mit 9 Fliegen auf 16.9 %, mit 16 auf 27.4 %, mit 100 auf 45.5 %."
+      },
+      "symbols": {
+        "N": "Fliegen in einer Flasche",
+        "k": "rote Kopien heute",
+        "j": "rote Kopien in der nächsten Generation",
+        "x": "Anteil der roten Kopien",
+        "Pkj": "Wahrscheinlichkeit, dass aus k roten Kopien j werden",
+        "xnext": "Anteil in der nächsten Generation, im Mittel",
+        "s": "so weit weicht eine Flasche meist ab (Standardabweichung)",
+        "xx": "Anteil der Fliegen mit zwei roten Kopien",
+        "xy": "mit einer von jeder Sorte",
+        "yy": "mit zwei weissen",
+        "Hg": "Mischung nach g Generationen",
+        "H0": "Mischung am Anfang",
+        "g": "Zahl der Generationen",
+        "Pall": "Chance, dass die rote Kopie alles übernimmt",
+        "x0": "Anteil der roten Kopien am Anfang",
+        "T": "mittlere Zahl der Generationen, bis sie alles übernommen hat",
+        "w": "Teil der Flaschen mit k roten Kopien in der Generation g",
+        "Tk": "mittlere Zahl der Generationen, bis die Flasche entschieden ist, von k roten Kopien aus"
+      }
+    },
+    "checks": {
+      "cases": {
+        "drift": {
+          "four": {
+            "title": "Vier Kopien, sechzehn Möglichkeiten",
+            "setting": "2 Fliegen je Flasche, die Hälfte der Kopien rot; nach 1 Generation.",
+            "reads": "Wikipedia, an vier überlebenden Bakterien aus einer grossen Kolonie: Jedes trägt die Variante mit der Chance ½, und jede der 16 möglichen Kombinationen ist gleich wahrscheinlich, 1/16.",
+            "why": "Prüft eine einzige Ziehung. Zwei der 16 Kombinationen sind einfarbig, alle vier rot oder alle vier weiss. In 14 von 16, 87.5 %, sind noch beide Kopien da."
+          },
+          "spread": {
+            "title": "Wie weit die Flaschen auseinanderlaufen",
+            "setting": "9 Fliegen je Flasche, die Hälfte der Kopien rot; nach 19 Generationen.",
+            "reads": "Buri gibt für die Varianz des Anteils unter allen Flaschen q₀(1 − q₀)[1 − (1 − 1/2Ne)ⁿ] an, nach Wright. Mit 2Ne = 18 steht in seiner Tabelle 17 für die Generation 19 der Wert 0.166; gemessen hat er 0.170.",
+            "why": "Prüft, ob die Verteilung über 19 Generationen richtig weitergegeben wird. Die Seite rechnet ohne diese Formel und kommt auf 0.1656. Aus der Mischung H folgt die Varianz als ¼ − H/2. Erlaubt ist eine halbe letzte Stelle der Tabelle."
+          },
+          "buri": {
+            "title": "49 Flaschen mit beiden Kopien",
+            "setting": "9 Fliegen je Flasche, die Hälfte der Kopien rot; nach 19 Generationen.",
+            "reads": "Buri, Tabelle 13: Nach 19 Generationen gab es in 30 seiner 107 Flaschen nur noch die weisse, in 28 nur noch die rote Kopie; jede hatte mit 16 Fliegen und der Hälfte begonnen. Von 32 Genen schätzt er 17.86 als wirksam.",
+            "why": "Prüft das Modell am Versuch selbst. Mit 9 Fliegen, also 18 Kopien, erwartet es 50.2 Flaschen mit beiden. Schon der Zufall streut eine solche Zahl um 5.2; erlaubt ist das Doppelte, 21 %. Mit 16 Fliegen wären es 82, weit daneben."
+          },
+          "fifth": {
+            "title": "Ein Fünftel gewinnt in einem Fünftel der Fälle",
+            "setting": "10 Fliegen je Flasche, 20 % der Kopien rot, 4 von 20; am Anfang.",
+            "reads": "Wikipedia: Ohne Auslese ist die Wahrscheinlichkeit, dass eine Variante am Ende alles übernimmt, einfach ihre jetzige Häufigkeit. Beispiel: Ist A zu 20 % und a zu 80 % vertreten, so setzt sich a mit 80 % durch.",
+            "why": "Prüft die Chance der Seite, die sie nicht aus dem Anteil nimmt, sondern aus den Ziehungen ausrechnet: 19 Gleichungen, eine für jede Zahl roter Kopien, die noch nicht entschieden ist."
+          },
+          "newcomer": {
+            "title": "Eine neue Kopie braucht 200 Generationen",
+            "setting": "50 Fliegen je Flasche, 1 % der Kopien rot, eine von 100; am Anfang.",
+            "reads": "Wikipedia nach Kimura und Ohta (1969): Eine neue Mutation, die sich am Ende durchsetzt, braucht dafür im Mittel 4Ne Generationen.",
+            "why": "Prüft die mittlere Zeit im seltensten Fall. 4 · 50 = 200, die Ziehungen selbst brauchen 196.7. Die Regel gilt für verschwindend seltene Kopien und eine Zeit ohne Stufen; das macht hier 1.6 % aus, erlaubt sind 2 %."
+          },
+          "half": {
+            "title": "Von der Hälfte bis alles rot",
+            "setting": "16 Fliegen je Flasche, die Hälfte der Kopien rot; am Anfang.",
+            "reads": "Wikipedia: Näherungsweise dauert es im Mittel T = −4Ne(1 − p)·ln(1 − p)/p Generationen, bis eine neutrale Variante mit dem Anteil p alles übernommen hat.",
+            "why": "Prüft die mittlere Zeit in Buris Fall. 64 · ln 2 = 44.4, die Ziehungen selbst brauchen 42.7. Die Näherung lässt die Zeit ohne Stufen fliessen, das sind knapp zwei Generationen; bei einer so kleinen Population machen sie 3.7 % aus, erlaubt sind 5 %."
+          }
+        }
+      },
+      "symbols": {
+        "drift_b1": "Anteil der Flaschen, die nach einer Generation noch beide Kopien haben",
+        "drift_sigma2": "Varianz des roten Anteils unter allen Flaschen",
+        "drift_x0": "Anteil der roten Kopien am Anfang",
+        "drift_N": "Fliegen in einer Flasche",
+        "drift_g": "Zahl der Generationen",
+        "drift_B19": "Flaschen, die nach 19 Generationen noch beide Kopien haben",
+        "drift_b19": "derselbe Anteil, wie ihn das Modell erwartet",
+        "drift_P": "Chance, dass die rote Kopie alles übernimmt",
+        "drift_T": "mittlere Zahl der Generationen, bis sie alles übernommen hat"
+      }
+    }
+  }
+}

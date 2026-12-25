@@ -9,6 +9,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/firefly";
 import { ExhibitFrame } from "./exhibit-frame";
 import { FireflyComputed, FireflyModel, FireflyTrick } from "./firefly-sections";
 import { FlashChart, MeadowView } from "./firefly-views";
@@ -58,6 +59,7 @@ export function FireflyPage() {
   return (
     <ExhibitFrame
       exhibit="firefly"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.firefly.at.trees")}</p>

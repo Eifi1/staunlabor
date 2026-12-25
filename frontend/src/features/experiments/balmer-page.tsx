@@ -10,6 +10,7 @@ import { BalmerComputed, BalmerModel, BalmerTrick } from "./balmer-sections";
 import { LadderView, SpectrumView } from "./balmer-views";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/balmer";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { PreviewPending, type PreviewProps } from "./preview-mode";
@@ -79,6 +80,7 @@ export function BalmerPage() {
   return (
     <ExhibitFrame
       exhibit="balmer"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.balmer.at.tube")}</p>

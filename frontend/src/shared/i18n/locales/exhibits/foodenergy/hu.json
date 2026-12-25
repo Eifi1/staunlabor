@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "foodenergy": {
+      "symbols": {
+        "E": "az adag energiája",
+        "mP": "a benne lévő fehérje",
+        "mF": "a benne lévő zsír",
+        "mK": "a benne lévő szénhidrát",
+        "h": "magasság",
+        "eta": "az energia emelésre jutó része",
+        "m": "az emelt tömeg",
+        "g": "nehézségi gyorsulás, 9,81",
+        "dT": "a víz felmelegedése",
+        "q": "egy gramm elégésekor felszabaduló energia",
+        "c": "egy kilogramm víz hőigénye fokonként",
+        "mW": "víz az edényben, 2 kg",
+        "PR": "a nyugvó test teljesítménye, 80 W",
+        "hR": "magasság a nyugvó testet is számítva",
+        "P": "az emelkedés teljesítménye, 75 W",
+        "h1": "az a magasság, amely annyi energiát kér, mint egy fok"
+      },
+      "model": {
+        "intro": "Az étel tüzelőanyag. A testben úgy egyesül az oxigénnel, mint a tűzben, csak lassan és láng nélkül. Ezért az energiája ugyanabban az egységben adható meg, mint a benziné.",
+        "label": "Így számolják egy adag energiáját: egy gramm fehérje 17 kJ, egy gramm zsír 37, egy gramm szénhidrát 17. A szorzók Wilbur Atwaterre mennek vissza, aki a 19. század végén égési és emésztési mérésekből kapta őket.",
+        "label_numbers": "100 g tejcsokoládéban 30 g zsír, 59 g szénhidrát és 8 g fehérje van. Ez 2238 kJ vagy 535 kcal, valamivel kevesebb mint a fele a zsírból.",
+        "height": "Az emelés ára súlyszor magasság. Ha az emelésre jutó energiát elosztjuk a súllyal, a magasság marad. A képzelt gépnél η értéke 1, az izmoknál nagyjából egynegyed.",
+        "height_numbers": "Így 100 g csokoládé 228 m-re emel egy egytonnás autót, 100 g vaj 308-ra, egy 100 g húsú banán 43-ra, 100 g uborka 8 m-re. Egy 70 kg-os ember a csokoládéval 815 m-rel jutna feljebb, ha csak az izmok fogyasztását számítjuk: 559 kJ megy a magasságba, 1678 kJ hővé válik.",
+        "muscle_link": "Az izmoknak megvannak a maguk szabályai. Hogy mekkora terhelésnél a legerősebbek, azt itt láthatja:",
+        "bomb_intro": "Az energia az étel elégetésével mérhető. A szárított minta tiszta oxigénnel egy víz alatti acéltartályban van: ez a bombakaloriméter. Elektromosan gyújtják meg, és minden hő a vízbe megy.",
+        "bomb": "Minél több energia szabadul fel, annál melegebb lesz a víz. Itt csak a víz vesz fel hőt. Egy valódi készüléknél az acél is elvesz belőle; ismert égéshőjű anyaggal kalibrálják.",
+        "bomb_numbers": "Egy gramm szárított csokoládé 23,4 kJ-t ad, és 2,8 °C-kal melegíti a két liter vizet. Szárítva a banán és az uborka egyforma, 16,9 kJ. A különbség a víz: az uborka 95 %-a víz, a banáné 75 %.",
+        "body": "A test nem hasznosít mindent, ami ég: egy részt nem emészt meg, a fehérje egy része a vizelettel távozik. 100 g csokoládé elégetve 2307 kJ-t adna; a fenti tényezők szerint 2238 kJ. Mivel ezek a tényezők átlagok, a különbség csak nagyjából mutatja, mi vész el a testnek.",
+        "shrew_link": "Egy nyugvó ember körülbelül 80 W-ot használ. A tábla 7,8 órára elég neki. Hogy a kis állatoknak a súlyukhoz képest miért kell sokkal több, azt itt láthatja:"
+      },
+      "computed": {
+        "closed": "Minden szám egy képletből következik, időben lépésenként semmit sem számolunk. Az út felfelé csak rajz, és mindig 5 másodperc.",
+        "rest": "A lépcsőn a test többi része is él tovább. Az izmok P/η teljesítményt vesznek fel; ehhez jön, ami a testnek nyugalomban kell. Csak az izmok része emel.",
+        "rest_numbers": "75 W-tal, amit egy munkás egy műszakon át bír, a 815 m 2,1 óráig tart. Ha a nyugvó test 80 W-ját is beszámítjuk, a tábla még 643 m-re elég.",
+        "table": "A szorzók átlagok. Csokoládénál és vajnál 1 %-on belül egyeznek az amerikai tápértéktáblázattal. A banánnál 13 %-kal magasabbak, 371 helyett 419 kJ, az uborkánál 18 %-kal. Az égésnél a nádcukor áll minden cukor, a keményítő a többi szénhidrát, a tehéntej minden zsír és fehérje helyett.",
+        "left_out": "Kimarad, amit egy valódi daru veszít, és amit maga nyom, hogy az emésztés órákig tart, és az út lefelé. Más csokoládéban kicsit több vagy kevesebb van. Hogy ki mit egyen, azt ez az oldal nem mondja meg."
+      },
+      "sweet": {
+        "trick": "Nem is annyira a csokoládé a meglepő, hanem az emelés: nagyon kevés energia kell hozzá. A melegítéshez sok kell. Ezt egy kilogramm víz mutatja meg.",
+        "water": "Ami egy kilogramm vizet egyetlen fokkal melegít, az ugyanezt a vizet 427 m magasra emelné.",
+        "bath": "Ezért hangzik szerényen ugyanaz az energia hőként: a tábla, amely egy egytonnás autót 228 m-re emelne, 150 liter fürdővizet 3,6 °C-kal melegít.",
+        "air": "Hogy ennyi fér egy táblába, abban a levegőnek is része van: az égéshez szükséges oxigént nem hozza magával, a benzin sem. Az akku mindent magában hord. Egy gramm csokoládéban 22,4 kJ van, egy gramm benzinben 2,1-szer ennyi, egy jó akku grammjában ennek huszonhatoda.",
+        "pedal_link": "Hogy meddig kell pedálozni, amíg egy csésze víz felforr, azt itt láthatja:"
+      },
+      "at": {
+        "bar": "Az asztalon egy tábla tejcsokoládé fekszik. A csomagoláson ott áll, mennyi energia van benne, kilojoule-ban és kilokalóriában. A szám a legtöbb embernek nem sokat mond.",
+        "page": "Itt a számból magasság lesz. Egy képzelt, veszteség nélküli gép autót emel ezzel az energiával. Vagy Ön megy fel vele a lépcsőn. Mit gondol, milyen magasra jut az autó?"
+      },
+      "view_scene": "Balra az adag 24 darabban, és hogy mivé lett az energiája; jobbra egy autó a darun vagy egy ember a lépcsőn, mellette magasságskála",
+      "view_bomb": "Egy edény víz, benne acéltartály lánggal, mellette hőmérő a felmelegedéssel",
+      "view_gram": "Oszlopok: hány kilojoule van egy gramm benzinben, vajban, tejcsokoládéban, banánban, akkumulátorban és uborkában",
+      "foods": {
+        "chocolate": "Tejcsokoládé",
+        "butter": "Vaj",
+        "banana": "Banán",
+        "cucumber": "Uborka"
+      },
+      "scene": {
+        "became": "Eddig ez lett belőle",
+        "lifted": "Emelés",
+        "heat": "Hő",
+        "house": "Ház, {{height}} m",
+        "eiffel": "Eiffel-torony, {{height}} m",
+        "lift": "Autó",
+        "climb": "Ember"
+      },
+      "bomb": {
+        "water": "2 liter víz",
+        "caption": "Így mérik: egy gramm, megszárítva, tiszta oxigénben ég el egy víz alatti acéltartályban. A kép azt mutatja, hány fokkal melegszik a víz, ha az acél semmit sem vesz el belőle."
+      },
+      "gram": {
+        "petrol": "Benzin",
+        "battery": "Jó akku",
+        "caption": "Energia grammonként. A benzinnél és az ételnél az égéshez szükséges oxigén nincs belemérve. Az akkunál egy jó érték áll: néhány akku többet, sok kevesebbet tárol."
+      },
+      "play": {
+        "title": "Emelni vagy mászni",
+        "food": "Mi",
+        "way": "Mire",
+        "ways": {
+          "lift": "Autót emelni",
+          "climb": "Lépcsőzni"
+        },
+        "grams": "Mennyiség",
+        "car_kg": "Az autó tömege",
+        "person_kg": "Az ember tömege",
+        "efficiency": "Az emelő rész",
+        "tiles": {
+          "energy": "Az adag energiája",
+          "kcal": "Kilokalóriában",
+          "table": "A tápértéktáblázat szerint",
+          "height": "Magasság",
+          "climb": "Idő 75 W-tal",
+          "with_rest": "Magasság az alapfogyasztással",
+          "rest": "Ennyi ideig elég nyugalomban",
+          "bath": "Ennyivel melegít egy kád vizet",
+          "petrol": "Ennyi benzinnel egyenlő",
+          "battery": "Ennyi jó akkuval egyenlő"
+        },
+        "hint": "Először tippeljen, aztán indítsa el. Utána hasonlítsa össze a csokoládét az uborkával és az autót a lépcsővel.",
+        "efficiency_hint": "Az izmok által felhasznált energiának 18–26 %-a lesz munka, sok percen át átlagosan 25 %. A többi hővé válik.",
+        "caption": "Minden négyzet az adag huszonnegyed része. A jobb oldali skála a magassághoz igazodik, vele a ház és az Eiffel-torony is. A daru, az autó és az ember nem méretarányos, és a valóságban nem menne ilyen gyorsan.",
+        "status": {
+          "ready_lift": "{{energy}} kJ áll készen. Milyen magasra emeli az autót?",
+          "ready_climb": "{{energy}} kJ áll készen. Milyen magasra jut vele?",
+          "going_lift": "Az autó emelkedik, darabról darabra.",
+          "going_climb": "Fel a lépcsőn, és az izmok melegszenek.",
+          "done_lift": "{{height}} m: ilyen magasra emeli az autót {{energy}} kJ, ha semmi sem vész el.",
+          "done_climb": "{{height}} m: idáig jut fel, az alapfogyasztás nélkül számolva. {{energy}} kJ-ból {{heat}} kJ hővé vált."
+        }
+      }
+    },
+    "checks": {
+      "cases": {
+        "foodenergy": {
+          "label": {
+            "title": "100 g tejcsokoládé: 2240 kJ",
+            "setting": "100 g tejcsokoládé.",
+            "reads": "Az adag energiája fehérjéből, zsírból és szénhidrátból számolva.",
+            "why": "A szorzókat az amerikai tápértéktáblázattal veti össze. Az minden élelmiszerhez külön szorzót használ és kerekít; fél százalék az engedett eltérés."
+          },
+          "car": {
+            "title": "Egy tábla, egy tonna: 228,2 m",
+            "setting": "100 g tejcsokoládé, egy 1000 kg-os autó.",
+            "reads": "Az autó magassága a végén.",
+            "why": "Azt a számot ellenőrzi, amelyre az oldal épül.",
+            "step": "17 · 7,6 + 37 · 29,7 + 17 · 59,4 = 2237,9 kJ. Elosztva a súllyal, 1000 kg · 9,81 m/s² = 9807 N, ez 228,2 m."
+          },
+          "muscle": {
+            "title": "Izmok: háromszor annyi hő, mint munka",
+            "setting": "Lépcsőzés, egynegyed emel.",
+            "reads": "A hő osztva a magasságba menő energiával.",
+            "why": "Azt ellenőrzi, hogy a maradék hőnek számít. A forrás minden watt teljesítményhez 3 watt hőt ad meg."
+          },
+          "bomb": {
+            "title": "Egy gramm a kaloriméterben: 2,80 °C",
+            "setting": "Tejcsokoládé, 1 g szárítva, 2 liter víz alatt.",
+            "reads": "Mennyivel melegszik a víz.",
+            "why": "Az égést és a szárított mintára való átszámítást ellenőrzi.",
+            "step": "100 g-ban: 23 · 7,6 + 38,5 · 29,7 + 16,53 · 51,5 + 17,36 · 7,9 = 2306,7 kJ. A víz nélkül ez 98,5 g, tehát grammonként 23,42 kJ. Elosztva 2 kg · 4,184 kJ/(kg·°C)-kal: 2,80 °C."
+          },
+          "rest": {
+            "title": "Nyugalomban a tábla 7,77 órára elég",
+            "setting": "100 g tejcsokoládé.",
+            "reads": "Meddig él belőle egy 80 W-os nyugvó test.",
+            "why": "Az energia és a teljesítmény órákra való átszámítását ellenőrzi.",
+            "step": "2 237 900 J osztva 80 W-tal 27 974 s, ez 7,77 óra."
+          },
+          "bath": {
+            "title": "Egy tábla 3,57 °C-kal melegít egy kád vizet",
+            "setting": "100 g tejcsokoládé, 150 liter fürdővíz.",
+            "reads": "Mennyivel melegszik a fürdővíz.",
+            "why": "A kilokalóriára való átszámítást ellenőrzi. Egy kilokalória egy liter vizet egy fokkal melegít.",
+            "step": "2237,9 kJ osztva 4,184-gyel 534,9 kcal. 150 literre elosztva ez 3,57 °C."
+          }
+        }
+      },
+      "symbols": {
+        "foodenergy_E": "az adag energiája",
+        "foodenergy_mP": "a benne lévő fehérje",
+        "foodenergy_mF": "a benne lévő zsír",
+        "foodenergy_mK": "a benne lévő szénhidrát",
+        "foodenergy_h": "magasság",
+        "foodenergy_eta": "az energia emelésre jutó része",
+        "foodenergy_m": "az emelt tömeg",
+        "foodenergy_g": "nehézségi gyorsulás, 9,81",
+        "foodenergy_dT": "a víz felmelegedése",
+        "foodenergy_q": "egy gramm elégésekor felszabaduló energia",
+        "foodenergy_c": "egy kilogramm víz hőigénye fokonként",
+        "foodenergy_mW": "víz az edényben, 2 kg",
+        "foodenergy_PR": "a nyugvó test teljesítménye, 80 W",
+        "foodenergy_t": "idő",
+        "foodenergy_mB": "víz a kádban, 150 kg"
+      }
+    }
+  }
+}

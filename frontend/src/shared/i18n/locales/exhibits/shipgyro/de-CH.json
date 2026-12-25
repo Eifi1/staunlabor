@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "shipgyro": {
+      "at": {
+        "yacht": "Eine Jacht liegt vor Anker. Die Wellen kommen von der Seite und sind kaum kniehoch, aber sie kommen genau in dem Takt, in dem die Jacht von selbst rollt. Also rollt sie kräftig. Unter Deck dreht sich ein schweres Stahlrad, viele Male in der Sekunde.",
+        "lock": "Zuerst hält eine Bremse den Rahmen des Rads fest. Das Rad dreht sich, und es nützt nichts. Lösen Sie die Bremse, so darf das Rad nach vorn und hinten kippen, und das Rollen wird klein.",
+        "real": "Solche Geräte gibt es für Jachten zu kaufen. Schon der Dampfer Conte di Savoia, der 1932 zum ersten Mal fuhr, hatte drei grosse Kreisel gegen das Rollen. Unsere Jacht ist ausgedacht, das Rad hat die Werte eines käuflichen Geräts."
+      },
+      "view_scene": "Links die Jacht von hinten auf den Wellen, zur Seite geneigt, daneben eine senkrechte Linie. Rechts ihr Rad von der Seite in seinem Rahmen, mit einem Anschlag auf jeder Seite",
+      "view_trace": "Zwei Kurven über die letzten 40 Sekunden: oben das Rollen der Jacht, unten das Kippen des Rads mit seinen Anschlägen",
+      "view_trick": "Zwei Räder mit einem Pfeil längs der Achse. Beim aufrechten liegt nichts vom Pfeil längs der Jacht, beim gekippten mehr als die Hälfte",
+      "scene": {
+        "behind": "die Jacht von hinten",
+        "side": "das Rad, Bug rechts",
+        "roll": "rollt: {{deg}}°",
+        "tip": "kippt: {{deg}}°",
+        "locked": "gebremst: kippt nicht",
+        "free": "darf kippen"
+      },
+      "trace": {
+        "roll": "Rollen der Jacht",
+        "tip": "Kippen des Rads, gestrichelt die Anschläge",
+        "axis_time": "Sekunden",
+        "caption": "Oben die Jacht, unten ihr Rad. Beide schwingen im Takt der Wellen."
+      },
+      "trick": {
+        "upright": "aufrecht",
+        "tipped": "um {{deg}}° gekippt",
+        "along": "längs: {{n}} kN·m·s",
+        "axis": "Rechts ist vorn. Farbig: der Anteil längs der Jacht",
+        "caption": "Der Pfeil steht für den Drehimpuls des Rads: Er liegt auf der Achse und bleibt gleich lang. Kippt das Rad, so liegt ein Teil davon längs der Jacht."
+      },
+      "play": {
+        "title": "Lassen Sie das Rad kippen",
+        "hint": "Schauen Sie zuerst, wie die Jacht mit gebremstem Rad rollt. Lassen Sie es dann kippen. Danach: Was geschieht bei höheren Wellen?",
+        "caption": "Jacht und Wellen im gleichen Massstab. Das Rad ist grösser gezeichnet und dreht sich hier viel langsamer als in Wirklichkeit, die Zeit läuft echt. Gleich nach dem Lösen schlägt es ein paar Mal an.",
+        "let_go": "Rad kippen lassen",
+        "lock": "Rad festhalten",
+        "height": "Wellenhöhe",
+        "height_hint": "Vom Wellental bis zum Wellenberg.",
+        "period": "Wellenperiode",
+        "period_hint": "Die Zeit von Wellenberg zu Wellenberg. Die Jacht selbst rollt in 3.85 s hin und her.",
+        "brake": "Bremse am Rahmen",
+        "brake_hint": "Wie stark die Bremse das Kippen bremst, solange der Rahmen frei ist. Sie bremst nicht das Drehen des Rads.",
+        "spin": "Drehzahl des Rads",
+        "spin_hint": "Das Vorbild dreht sich mit höchstens 7600 Umdrehungen pro Minute.",
+        "rpm": "U/min",
+        "locked_tile": "Rollen mit festgehaltenem Rad",
+        "free_tile": "Rollen mit freiem Rad",
+        "tip_tile": "Kippen des freien Rads",
+        "needed_tile": "Kippen, das die Jacht ganz ruhig hielte",
+        "needed_none": "kein Winkel reicht",
+        "most_tile": "Höchste Welle, die das Rad ganz halten könnte",
+        "wave_tile": "Drehmoment der Welle",
+        "rated_tile": "Drehmoment des Rads bei 150° pro Sekunde",
+        "length_tile": "Wellenlänge",
+        "status": {
+          "flat": "Ohne Wellen kommt die Jacht zur Ruhe.",
+          "still": "Das Rad steht still, und kippen nützt nichts: Das Rollen pendelt sich bei {{deg}}° nach jeder Seite ein.",
+          "locked": "Der Rahmen ist gebremst. Das Rad dreht sich, und doch pendelt sich das Rollen bei {{deg}}° nach jeder Seite ein.",
+          "helps": "Mit freiem Rad pendelt sich das Rollen bei {{deg}}° ein statt bei {{before}}°.",
+          "same": "Das freie Rad ändert hier fast nichts: Das Rollen pendelt sich bei {{deg}}° ein.",
+          "worse": "Das freie Rad macht es hier schlimmer: Das Rollen pendelt sich bei {{deg}}° ein statt bei {{before}}°.",
+          "tips": "Das Rad kippt dabei bis {{deg}}° nach vorn und hinten.",
+          "stops": "Das Rad schlägt dabei an. Solange es am Anschlag liegt, hilft es nicht."
+        }
+      },
+      "sweet": {
+        "trick": "Dass das Rad schwer ist und sich dreht, genügt noch nicht. Es hält die Jacht erst, wenn es dabei ausweichen darf. Ein drehendes Rad antwortet quer: Neigt sich die Jacht zur Seite, so kippt die Achse nach vorn oder hinten.",
+        "back": "Dieses Kippen ist wieder eine Drehung der Achse, und wieder antwortet das Rad quer dazu. Diesmal drückt es gegen das Rollen. Je schneller es kippt, desto stärker drückt es. Hält man den Rahmen fest, so fällt das weg, und die Jacht rollt wie ohne Rad.",
+        "numbers": "Mit den Werten vom Anfang rollt die Jacht mit festgehaltenem Rad 15.6° nach jeder Seite, mit freiem Rad noch 2.1°. Das Rad kippt dafür 28° nach vorn und hinten. Um die Jacht ganz ruhig zu halten, müsste es 34° kippen. Dann nähme es den Stoss jeder halben Welle, 15.7 kN·m·s, genau auf.",
+        "limit": "Weiter als 60° kann das Rad nicht kippen, dort sind Anschläge. In diesem Takt reicht das für Wellen von höchstens 31 cm. Bei 40 cm rollt die Jacht wieder stärker, 5.3°, mit festgehaltenem Rad wären es aber 31°."
+      },
+      "model": {
+        "intro": "Eine Welle von der Seite stellt das Wasser schräg, und die Jacht möchte senkrecht zum Wasser stehen. So entsteht ein Drehmoment, das im Takt der Wellen hin und her wechselt.",
+        "wave": "Das grösste Drehmoment der Welle ist das, mit dem sich die Jacht aus einer Neigung β aufrichten würde. β ist die grösste Steigung der Welle. Die Wellenlänge λ folgt im tiefen Wasser allein aus der Periode.",
+        "wave_numbers": "Wellen von 20 cm mit 3.85 s Periode sind 23 m lang und höchstens 1.6° steil. Sie drehen mit bis zu 12.8 kN·m. Weil sie den eigenen Takt der Jacht treffen, wird das Rollen zehnmal so gross wie die Steigung: 15.6°.",
+        "hold_intro": "Wie viel kann das Rad dagegensetzen? Kippt seine Achse um den Winkel α, so liegt vom Drehimpuls K der Anteil K·sin α längs der Jacht. Ändert sich dieser Anteil, so wirkt ein Drehmoment auf das Rollen.",
+        "hold": "So weit müsste das Rad kippen, damit die Jacht ganz ruhig läge: Der Anteil längs der Jacht nimmt dann alles auf, was die Welle hineindreht. Je länger die Welle in eine Richtung dreht, desto mehr ist das.",
+        "hold_numbers": "Das Rad hat bei voller Drehzahl 14 kN·m·s. Um 34° gekippt liegen davon 7.8 kN·m·s längs der Jacht. Von 34° hinten bis 34° vorn ändert sich der Anteil um 15.7 kN·m·s, so viel wie der Stoss einer halben Welle. Halb so schnell gedreht hält das Rad nur halb so hohe Wellen.",
+        "brake": "Die Bremse entscheidet, wie gut das gelingt. Locker eingestellt (100 N·m·s) lässt sie in den Wellen vom Anfang nur 0.35° Rollen übrig, das Rad kippt 33°. Fest eingestellt (5000 N·m·s) bleiben 6.7°, das Rad kippt nur 19°. Ganz fest heisst: kein Kippen, keine Hilfe.",
+        "energy": "Wohin geht das Rollen? In die Bremse. Mit den Werten vom Anfang nimmt sie 86 % der Energie auf, die die Wellen in die Jacht stecken, und wird davon warm. Den Rest nimmt das Wasser.",
+        "stops": "Zu locker ist auch nicht gut. In Wellen von 30 cm und 5 s rollt die Jacht mit festgehaltenem Rad 3.3°. Löst man das Rad mitten im Rollen und steht die Bremse auf 100 N·m·s, so schlägt es in diesem Modell immer wieder an, und das Rollen wächst auf 7.4°. Mit 1000 N·m·s bleiben 2.1°. Darum regeln echte Geräte ihre Bremse in jeder Schwingung nach.",
+        "ship": "Warum sich ein Schiff überhaupt aufrichtet, zeigt",
+        "gyroscope": "Wie ein drehendes Rad quer ausweicht, statt zu fallen, sehen Sie bei",
+        "damper": "Ein hohes Haus beruhigt man anders, mit einer schweren Kugel:"
+      },
+      "computed": {
+        "pair": "Oben das Rollen φ der Jacht: Trägheit, Dämpfung im Wasser, Aufrichten, dagegen die Welle und das Rad. Unten das Kippen α des Rads, angetrieben vom Rollen. Das Drehmoment, mit dem das Rad auf das Rollen wirkt, wächst mit dem Tempo des Kippens und wird kleiner, je weiter das Rad schon gekippt ist.",
+        "source": "Die beiden Gleichungen stehen so in einer Arbeit über Kreisel auf kleinen Schiffen (Sathit und andere, 2021). Dort hat die Welle noch zwei weitere, kleinere Anteile, und die Beiwerte ändern sich mit der Neigung. Hier sind sie fest.",
+        "locked": "Mit festgehaltenem Rad bleibt nur die erste Gleichung, und das Rollen lässt sich direkt ausrechnen. Trifft die Welle den eigenen Takt der Jacht, ist die erste Klammer null, und nur die Dämpfung begrenzt das Rollen.",
+        "steps": "Mit freiem Rad rechnet die Seite in Schritten von 5 ms mit dem Runge-Kutta-Verfahren. Die Werte «mit freiem Rad» gelten für die letzten drei Wellen von 100 s, nachdem das Rad mitten im Rollen gelöst wurde. Am Anschlag bleibt der Rahmen stehen, bis ihn das Rad wieder zurückdrückt.",
+        "assumed": "Vom Hersteller des Vorbilds (Seakeeper 14) stammen der Drehimpuls, die Drehzahl, die 797 kg des ganzen Geräts und die Anschläge bei 60°. Angenommen sind die Jacht (40 t, metazentrische Höhe 1.2 m, Trägheitsradius 2.1 m, 5 % der kritischen Dämpfung) sowie Trägheit, Rückstellung und Bremse des Rahmens. Die Zahlen auf dieser Seite gelten für dieses Modell. Wie ruhig eine echte Jacht liegt, sagen sie nicht.",
+        "left_out": "Weggelassen sind die Regelung der Bremse, Wellen verschiedener Höhe und Länge zugleich, das Drehmoment des Rads auf das Stampfen und Gieren und das schwächere Aufrichten bei grosser Neigung. Gleich nach dem Lösen kippt das Rad hier schneller, als es ein echtes Gerät zuliesse."
+      },
+      "symbols": {
+        "tau0": "grösstes Drehmoment der Welle auf die Jacht",
+        "m": "Masse der Jacht",
+        "g": "Fallbeschleunigung",
+        "GM": "metazentrische Höhe: wie kräftig sich die Jacht aufrichtet",
+        "beta": "grösste Steigung der Welle",
+        "H": "Wellenhöhe",
+        "lambda": "Wellenlänge",
+        "T": "Wellenperiode",
+        "K": "Drehimpuls des Rads",
+        "alpha0": "grösster Kippwinkel des Rads",
+        "omega": "Kreisfrequenz der Welle, 2π/T",
+        "phi": "Neigung der Jacht",
+        "alpha": "Kippwinkel des Rads",
+        "I": "Trägheitsmoment der Jacht mit mitschwingendem Wasser",
+        "B": "Dämpfung des Rollens im Wasser",
+        "C": "aufrichtendes Drehmoment je Radiant, m·g·GM",
+        "J": "Trägheitsmoment von Rad und Rahmen um die Kippachse",
+        "b": "Bremse am Rahmen",
+        "c": "Rückstellung des Rahmens durch sein Gewicht",
+        "t": "Zeit",
+        "phi0": "grösste Neigung mit festgehaltenem Rad"
+      }
+    },
+    "checks": {
+      "cases": {
+        "shipgyro": {
+          "own_roll": {
+            "title": "Die Jacht rollt in 3.85 s hin und her",
+            "setting": "Die Jacht der Seite: metazentrische Höhe 1.2 m, Trägheitsradius 2.1 m mit dem Wasser.",
+            "reads": "Die Formel für die Rollperiode eines Schiffs.",
+            "why": "Prüft den eigenen Takt der Jacht, auf den am Anfang die Wellen treffen."
+          },
+          "no_wheel": {
+            "title": "Ohne drehendes Rad: 15.57°",
+            "setting": "Wellen von 20 cm und 3.85 s, das Rad steht still.",
+            "reads": "Die Übertragungsfunktion vom Drehmoment der Welle zum Rollen, ohne Kreisel.",
+            "why": "Prüft das Rollen, das die Seite Schritt für Schritt rechnet, an der geschlossenen Formel."
+          },
+          "small_roll": {
+            "title": "Winzige Wellen: noch 0.100°",
+            "setting": "Wellen von 1 cm und 3.85 s, volle Drehzahl, Bremse 1000 N·m·s.",
+            "reads": "Die Übertragungsfunktion vom Drehmoment der Welle zum Rollen, mit Kreisel.",
+            "why": "Prüft das Zusammenspiel von Jacht und Rad. Die Formel gilt für kleine Winkel, darum die winzige Welle. Ohne Rad wären es 0.78°."
+          },
+          "small_tip": {
+            "title": "Winzige Wellen: das Rad kippt 0.942°",
+            "setting": "Wellen von 1 cm und 5 s, volle Drehzahl, Bremse 1000 N·m·s.",
+            "reads": "Die Übertragungsfunktion vom Drehmoment der Welle zum Kippen des Rads.",
+            "why": "Prüft das Kippen, und das in einem anderen Takt als dem der Jacht."
+          },
+          "torque": {
+            "title": "Rund 37 kN·m bei 150° pro Sekunde",
+            "setting": "Volle Drehzahl, das Rad steht aufrecht.",
+            "reads": "Ein kleineres Gerät desselben Herstellers hat 4500 N·m·s und ein Drehmoment von 11 780 N·m.",
+            "why": "Prüft, wie das Drehmoment aus Drehimpuls und Kipptempo folgt. Die Seite nimmt runde 150° pro Sekunde.",
+            "step": "Drehmoment durch Drehimpuls gibt das Kipptempo: 11 780/4500 = 2.618 pro Sekunde, das sind 150°. Mal 14 000 N·m·s gibt 36 649 N·m."
+          },
+          "part_speed": {
+            "title": "Drei Viertel der Drehzahl: 10 500 N·m·s",
+            "setting": "Das Rad dreht sich mit 5700 Umdrehungen pro Minute.",
+            "reads": "Der Hersteller gibt 14 000 N·m·s bei 7600 Umdrehungen an und lässt das Gerät ab 5700 arbeiten.",
+            "why": "Prüft, wie der Drehimpuls mit der Drehzahl wächst.",
+            "step": "Der Drehimpuls wächst im gleichen Verhältnis wie die Drehzahl: 14 000 · 5700/7600 = 10 500."
+          }
+        }
+      },
+      "symbols": {
+        "shipgyro_tau0": "grösstes Drehmoment der Welle",
+        "shipgyro_omega": "Kreisfrequenz der Welle",
+        "shipgyro_I": "Trägheitsmoment der Jacht mit Wasser",
+        "shipgyro_B": "Dämpfung des Rollens",
+        "shipgyro_C": "aufrichtendes Drehmoment je Radiant",
+        "shipgyro_K": "Drehimpuls des Rads",
+        "shipgyro_J": "Trägheitsmoment um die Kippachse",
+        "shipgyro_b": "Bremse am Rahmen",
+        "shipgyro_c": "Rückstellung des Rahmens",
+        "shipgyro_T": "Rollperiode der Jacht",
+        "shipgyro_k": "Trägheitsradius mit mitschwingendem Wasser",
+        "shipgyro_g": "Fallbeschleunigung",
+        "shipgyro_GM": "metazentrische Höhe",
+        "shipgyro_phi0": "grösste Neigung der Jacht",
+        "shipgyro_alpha0": "grösster Kippwinkel des Rads",
+        "shipgyro_tau": "Drehmoment des Rads",
+        "shipgyro_tau_small": "Drehmoment des kleineren Geräts",
+        "shipgyro_K_small": "Drehimpuls des kleineren Geräts",
+        "shipgyro_K1": "Drehimpuls bei voller Drehzahl",
+        "shipgyro_n": "Drehzahl",
+        "shipgyro_n1": "volle Drehzahl"
+      }
+    }
+  }
+}

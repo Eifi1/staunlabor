@@ -1,0 +1,204 @@
+{
+  "experiments": {
+    "inductor": {
+      "at": {
+        "build": "Eine grosse Spule aus vielen Windungen Draht sitzt auf einer Achse mit einer Kurbel. Zwei Drähte führen zu einem Messgerät, dessen Null in der Mitte liegt.",
+        "turn": "Drehen Sie die Kurbel, und der Zeiger schwingt hin und her, bei jeder Umdrehung einmal nach jeder Seite. Ein Magnet ist nirgends: Der einzige ist die Erde.",
+        "axle": "Die Achse lässt sich verstellen: senkrecht, waagrecht von Nord nach Süd oder von Ost nach West. Der Zeiger schlägt nicht bei jeder gleich weit aus."
+      },
+      "view": "Die Spule auf ihrer Achse über einer Windrose, mit der Kurbel, dem Pfeil des Erdfelds und seinen Teilen längs und quer zur Achse",
+      "play": {
+        "title": "Die Kurbel drehen",
+        "hint": "Fassen Sie die Kurbel und drehen Sie sie im Kreis, oder stellen Sie ein Tempo ein. Wählen Sie eine Achse und schauen Sie, wie weit der Zeiger ausschlägt.",
+        "axle": "Achse",
+        "axle_vertical": "Senkrecht",
+        "axle_north_south": "Nord–Süd",
+        "axle_east_west": "Ost–West",
+        "axle_field": "Längs des Felds",
+        "north": "N",
+        "east": "O",
+        "south": "S",
+        "west": "W",
+        "meter": "Das Messgerät, die Null in der Mitte, bis ±{{range}} mA",
+        "crank": "Kurbel",
+        "crank_at": "{{speed}} Umdrehungen pro Sekunde",
+        "scope": "Die Spannung der Spule in den letzten vier Sekunden, bis ±{{range}} mV",
+        "caption": "Oben die Spule, von Südwesten und schräg oben gesehen. B ist das Erdfeld, B⊥ sein Teil quer zur Achse – nur er geht je durch die Spule –, gestrichelt der Teil längs der Achse. Darunter das Messgerät, die Kurbel zum Drehen und die Spannung der letzten vier Sekunden, bis ±{{range}} mV.",
+        "speed": "Tempo",
+        "turns_unit": "U/s",
+        "speed_hint": "Umdrehungen pro Sekunde, gleichmässig. Lassen Sie die Kurbel los, dreht sie im Tempo weiter, in dem Sie sie zuletzt gedreht haben.",
+        "azimuth": "Richtung der Achse",
+        "azimuth_hint": "Von Norden über Osten gemessen: Bei 0° liegt die Achse Nord–Süd, bei 90° Ost–West.",
+        "dip": "Neigung der Achse",
+        "dip_hint": "Wie weit das Ende der Achse in ihrer Richtung unter die Waagrechte zeigt: Bei 0° liegt sie waagrecht, bei 90° steht sie senkrecht; negativ hebt sich das Ende.",
+        "status_vertical": "Senkrechte Achse: Die Spule schneidet den waagrechten Teil des Felds, {{b}} µT.",
+        "status_north_south": "Achse Nord–Süd: Die Spule schneidet den senkrechten Teil des Felds und den kleinen nach Osten, {{b}} µT.",
+        "status_east_west": "Achse Ost–West: Die Spule schneidet den Teil nach Norden und den senkrechten, {{b}} µT – fast das ganze Feld.",
+        "status_field": "Achse längs des Felds: Die Spule schneidet nichts davon, der Zeiger bleibt stehen.",
+        "status_own": "Quer zu dieser Achse liegen {{b}} µT des Felds von {{total}} µT.",
+        "off_scale": "Der Zeiger schlägt an: Der Strom ist grösser als der Messbereich.",
+        "voltage": "Spannung",
+        "current": "Strom",
+        "across": "Feld quer zur Achse",
+        "peak": "Höchste Spannung",
+        "swing": "Ausschlag des Zeigers",
+        "verdict": "Ost–West: Quer zu dieser Achse liegen {{eastWest}} µT, fast das ganze Feld von {{total}} µT. Nord–Süd sind es {{northSouth}} µT, senkrecht nur {{upright}} µT: In Winterthur zeigt das Erdfeld steiler nach unten als nach Norden."
+      },
+      "change": {
+        "title": "Spule und Messgerät ändern",
+        "hint": "Mehr Windungen und eine grössere Spule geben mehr Spannung. Der Zeiger hat seinen eigenen Takt.",
+        "turns": "Windungen",
+        "turns_hint": "Mehr Windungen, mehr Spannung – aber auch mehr Draht und mehr Widerstand.",
+        "diameter": "Durchmesser der Spule",
+        "diameter_hint": "Die Spannung wächst mit der Fläche, also mit dem Quadrat des Durchmessers, der Draht nur mit dem Durchmesser.",
+        "period": "Eigenperiode des Zeigers",
+        "period_hint": "So lange bräuchte der Zeiger ungedämpft für ein Hin und Her. Ein träger Zeiger folgt einer schnellen Kurbel nicht."
+      },
+      "figures": {
+        "area": "Fläche aller Windungen",
+        "resistance": "Widerstand im Kreis",
+        "best": "Bestes Tempo",
+        "best_swing": "Grösster Ausschlag",
+        "brake": "Bremse der Erde",
+        "power": "Leistung der Hand"
+      },
+      "chart": {
+        "swing": "Ausschlag des Zeigers",
+        "peak": "Höchste Spannung",
+        "speed": "Tempo",
+        "speed_caption": "Die Spannung wächst mit dem Tempo, der Ausschlag nicht: Am weitesten schlägt der Zeiger aus, wenn die Kurbel in seinem eigenen Takt dreht.",
+        "dip": "Neigung der Achse nach Norden",
+        "dip_caption": "Eine Umdrehung pro Sekunde, die Achse in der Ebene gekippt, in die der Kompass zeigt: null, wo sie längs des Felds liegt, bei 63.6°."
+      },
+      "model": {
+        "intro": "Die Windungen der Spule umfassen einen Teil des Erdfelds, seinen Fluss. Dreht sich die Spule, ändert sich der Fluss – und jede Änderung des Flusses treibt eine Spannung durch den Draht (Faraday).",
+        "flux": "Durch die Spule geht nur der Teil des Felds quer zur Achse, B⊥; der Teil längs der Achse liegt immer in ihrer Ebene. Steht die Spule quer zu B⊥, geht er ganz hindurch, eine Vierteldrehung weiter gar nicht.",
+        "faraday": "Die Spannung ist die Änderung des Flusses. Bei gleichmässigem Drehen ist sie eine Sinuskurve, am grössten, wo der Fluss am schnellsten wechselt: wenn gerade kein Feld durch die Spule geht.",
+        "field": "Das Erdfeld in Winterthur misst 48.4 µT und zeigt steil in den Boden: 63.6° unter die Waagrechte, nach Norden, 3.7° östlich der geografischen Nordrichtung (World Magnetic Model 2025, für den 3. Dezember 2026). Waagrecht sind es 21.5 µT, senkrecht 43.4 µT; nach Osten 1.4 µT.",
+        "axles": "Quer zur Achse liegt, was vom Feld bleibt, wenn man den Teil längs der Achse abzieht. Eine senkrechte Achse schneidet den waagrechten Teil, √(X² + Y²) = 21.5 µT; eine Nord-Süd-Achse den senkrechten und den nach Osten, √(Y² + Z²) = 43.4 µT; eine Ost-West-Achse den nach Norden und den senkrechten, √(X² + Z²) = 48.4 µT, 99.96 % des ganzen Felds.",
+        "build": "Die Masse der Ausstellung sind nicht veröffentlicht und hier angenommen: 300 Windungen aus 1 mm Kupferdraht auf einem Ring von 1.0 m Durchmesser, zusammen 236 m² Fläche. Der Draht hat 20.2 Ω, das Messgerät 40 Ω und einen Messbereich von ±1 mA. Bei einer Umdrehung pro Sekunde gibt die Spule senkrecht höchstens 31.8 mV, Nord–Süd 64.3 mV und Ost–West 71.7 mV; dann fliessen 1.19 mA.",
+        "current": "Der Strom ist die Spannung durch den Widerstand des ganzen Kreises: des Drahts der Spule und des Messgeräts.",
+        "needle": "Der Zeiger ist ein kleines Pendel an einer Feder, gedämpft. Angenommen: Ungedämpft schwänge er einmal pro Sekunde hin und her, und gedämpft ist er mit 0.7 der kritischen Dämpfung, wie ein Messgerät, das sich rasch und ohne Nachschwingen einstellt.",
+        "swing": "Der Strom zieht den Zeiger, die Feder holt ihn zurück, die Dämpfung bremst ihn. Bei gleichmässigem Drehen schwingt er im Takt der Kurbel, so weit, wie die zweite Formel sagt.",
+        "needle_numbers": "Ost–West bei einer Umdrehung pro Sekunde schlägt der Zeiger 85 % des Messbereichs aus, eine Viertelperiode hinter dem Strom; senkrecht 38 %, Nord–Süd 76 %.",
+        "brake": "Der Strom macht die Spule selbst zu einem Magneten, und das Erdfeld dreht an ihm – gegen die Kurbel (Lenz). So bezahlt die Hand die Wärme im Draht: Ost–West bei einer Umdrehung pro Sekunde mit höchstens 13.6 µN·m, im Mittel 43 µW. Das ist winzig."
+      },
+      "symbols": {
+        "phi": "Fluss durch alle Windungen",
+        "n": "Windungen",
+        "a": "Fläche einer Windung",
+        "b_perp": "Teil des Erdfelds quer zur Achse",
+        "theta": "Winkel der Spule, gezählt ab der Stellung quer zu B⊥",
+        "u": "Spannung der Spule",
+        "omega": "Winkelgeschwindigkeit der Kurbel",
+        "t": "Zeit",
+        "u0": "Höchste Spannung",
+        "b": "Erdfeld",
+        "u_hat": "Richtung der Achse",
+        "xyz": "Teile des Erdfelds nach Norden, nach Osten und nach unten",
+        "i": "Strom",
+        "r": "Widerstand des ganzen Kreises",
+        "rho": "Spezifischer Widerstand von Kupfer",
+        "d_coil": "Durchmesser der Spule",
+        "d_wire": "Dicke des Drahts",
+        "r_meter": "Widerstand des Messgeräts",
+        "s": "Stellung des Zeigers, als Anteil des Messbereichs",
+        "omega_n": "Eigene Kreisfrequenz des Zeigers",
+        "zeta": "Dämpfung, als Anteil der kritischen",
+        "i_fs": "Strom bis zum Ende der Skala",
+        "s_hat": "Ausschlag des Zeigers",
+        "i0": "Höchster Strom",
+        "tau": "Drehmoment des Erdfelds um die Achse",
+        "mu": "Magnetisches Moment der Spule",
+        "n_hat": "Richtung quer zur Spule",
+        "p": "Mittlere Leistung der Hand",
+        "b_ab": "Teile des Felds quer zur Achse: der waagrechte und der dazu senkrechte",
+        "theta_dot": "Wie schnell die Kurbel dreht",
+        "v": "Geschwindigkeit des Zeigers",
+        "h": "Zeitschritt",
+        "delta": "Neigung der Achse nach Norden, in der Ebene des Kompasses",
+        "incl": "Neigung des Erdfelds (Inklination)"
+      },
+      "computed": {
+        "system": "Die Spannung folgt für jeden Winkel der Kurbel unmittelbar aus dem Fluss, auch wenn Ihre Hand ungleichmässig dreht. Den Zeiger rechnet die Seite Schritt für Schritt: seine Stellung und seine Geschwindigkeit, zwei Zahlen, in Ihrem Browser nach denselben Regeln wie die Rechnung der Seite.",
+        "step": "Klassisches Runge–Kutta, jeder Schritt höchstens 1 ms. Innerhalb eines Bildes dreht die Kurbel gleichmässig vom Winkel, wo sie war, zu dem, wohin Ihre Hand sie gezogen hat.",
+        "check": "Bei gleichmässigem Drehen läuft der Zeiger nach einigen Sekunden auf den Ausschlag der Formel ein: nach 20 s auf 10⁻¹⁰ genau.",
+        "left_out": "Weggelassen: die Induktivität der Spule, 0.24 H – sie hielte den Strom bei einer Umdrehung pro Sekunde um 1.4° zurück; die Spannung, die das Messgerät selbst erzeugt, wenn sein Zeiger schwingt; die Reibung der Lager; die täglichen Schwankungen des Erdfelds und Eisen in der Nähe, das es verbiegt."
+      },
+      "sweet": {
+        "trick": "Der Trick: Eine Spule, die sich um das Feld selbst dreht, schneidet nichts davon. Kippen Sie die Achse in der Ebene, in die der Kompass zeigt, bis der Zeiger stillsteht: Dann liegt sie längs des Felds, in Winterthur 63.6° unter die Waagrechte nach Norden, 3.7° östlich von Nord. So mass man früher die Neigung des Erdfelds, mit einem Erdinduktor.",
+        "dip": "In der Ebene des Kompasses ist der Teil quer zur Achse das ganze Feld mal den Sinus des Winkels zwischen Achse und Feld.",
+        "numbers": "Waagrecht schneidet die Achse dort nur den senkrechten Teil, 43.4 µT. Mit dem nördlichen Ende um 26.4° angehoben, quer zum Feld, schneidet sie alle 48.4 µT und gibt bei einer Umdrehung pro Sekunde 71.7 mV.",
+        "speed": "Und schneller ist nicht immer besser. Die Spannung wächst mit dem Tempo, doch der Zeiger hat seinen eigenen Takt: Am weitesten schlägt er aus, wenn die Kurbel einmal pro Sekunde dreht, Ost–West 85 %. Bei einer halben und bei zwei Umdrehungen pro Sekunde schlägt er gleich weit aus, 58 %, bei vier nur noch 30 % – bei viermal der Spannung."
+      }
+    },
+    "checks": {
+      "cases": {
+        "inductor": {
+          "peak": {
+            "title": "Die Spannung an der senkrechten Achse",
+            "setting": "Die Achse senkrecht, eine Umdrehung pro Sekunde; die höchste Spannung während einer Umdrehung.",
+            "reads": "Eine Spule aus N Windungen der Fläche A, gleichmässig mit ω in einem Feld B gedreht, gibt ε = N·B·A·ω·sin ωt, höchstens ε₀ = N·A·B·ω. Um eine senkrechte Achse ist B der waagrechte Teil des Erdfelds, in Winterthur 21509 nT nach dem World Magnetic Model, das der British Geological Survey mitentwickelt hat.",
+            "why": "Prüft die Spannung der Seite gegen Faraday und das Erdfeld: von Hand 31.84 mV, auf der Seite 1.8·10⁻⁶ weniger, weil die Seite die drei Teile des Felds nimmt, die der Rechner auf ganze Nanotesla rundet."
+          },
+          "east_west": {
+            "title": "Die Ost-West-Achse",
+            "setting": "Die Achse waagrecht von Ost nach West, eine Umdrehung pro Sekunde.",
+            "reads": "Quer zu einer Ost-West-Achse liegen der Teil des Felds nach Norden, X, und der nach unten, Z: B⊥ = √(X² + Z²), die höchste Spannung N·A·B⊥·ω.",
+            "why": "Prüft, welchen Teil des Felds die Seite einer Achse zuteilt: von Hand 71.70 mV, die Seite gleich. Läge die Achse Nord–Süd, wären es 64.3 mV.",
+            "step": "Die erste Quelle gibt die Spannung für ein Feld quer zur Achse. Die zweite zerlegt das Erdfeld in X nach Norden, Y nach Osten und Z nach unten. Längs einer Ost-West-Achse liegt nur Y; quer zu ihr bleiben X und Z, rechtwinklig zueinander. Ihre Werte gibt die dritte."
+          },
+          "dip": {
+            "title": "Wo der Zeiger stillsteht",
+            "setting": "Die Achse in der Ebene, in die der Kompass zeigt, 3.7° östlich von Nord, nach Norden geneigt, bis die Spannung verschwindet.",
+            "reads": "Ein Erdinduktor misst die Neigung des Erdfelds: Seine drehbare Spule wird so gestellt, dass ihre Achse parallel zum Feld liegt, erkennbar daran, dass die Wechselspannung verschwindet. Das World Magnetic Model gibt für Winterthur 63.644°.",
+            "why": "Prüft die Richtung des Felds auf der Seite: Ihre Spannung wechselt das Vorzeichen bei 63.6434°, 10⁻⁵ neben den auf Tausendstel gerundeten 63.644°."
+          },
+          "needle": {
+            "title": "Der Ausschlag des Zeigers",
+            "setting": "Die Achse Ost–West, eine Umdrehung pro Sekunde; der Zeiger nach 20 s, wenn sein Anlauf abgeklungen ist.",
+            "reads": "Ein gedämpfter Oszillator, mit sin(ωt) angetrieben, schwingt nach dem Abklingen mit der Amplitude F₀/(m·Z_m·ω). Bei einem Messgerät ist der Ausschlag proportional zum Strom, und eine Dämpfung lässt den Zeiger sich rasch einstellen.",
+            "why": "Prüft den Zeiger im Schritt der Seite: von Hand 85.12 % des Messbereichs, der Zeiger der Seite gleich auf 2·10⁻¹¹.",
+            "step": "Für den Zeiger ist F₀/m = ω₀²·I₀/I_fs: Ein stetiger Strom I hält ihn bei I/I_fs. I₀ ist die höchste Spannung des vorigen Falls durch den Widerstand des Kreises: den Draht nach dem Kupfer der dritten Quelle, 20.16 Ω, und das Messgerät, 40 Ω."
+          },
+          "energy": {
+            "title": "Die Hand bezahlt die Wärme",
+            "setting": "Die Achse Ost–West, zwei Umdrehungen pro Sekunde, zehn Umdrehungen lang.",
+            "reads": "Der Strom macht die Spule zu einem magnetischen Dipol μ = N·I·A·n̂, und das Feld dreht an ihm mit τ = μ × B. Nach Lenz wirkt das der Drehung entgegen: Die Arbeit der Hand gegen dieses Moment ist die Wärme im Draht.",
+            "why": "Prüft das Bremsmoment der Seite gegen die Wärme: von Hand 0.854 mJ in 5 s, die Arbeit der Hand auf 10⁻¹⁵ dieselbe.",
+            "step": "Die erste Quelle gibt das Moment der Spule und das Drehmoment des Felds, die zweite sagt, dass die induzierte Spannung der Bewegung entgegenwirkt. Die Spannung U₀·sin ωt treibt den Strom U/R; sein Quadrat ist im Mittel halb so gross wie in der Spitze, die Wärme also U₀²/(2R) mal 5 s."
+          }
+        }
+      },
+      "symbols": {
+        "inductor_eps": "Spannung der Spule",
+        "inductor_eps0": "Höchste Spannung",
+        "inductor_N": "Windungen",
+        "inductor_A": "Fläche einer Windung",
+        "inductor_B": "Magnetfeld quer zur Achse",
+        "inductor_omega": "Winkelgeschwindigkeit",
+        "inductor_t": "Zeit",
+        "inductor_Bperp": "Teil des Erdfelds quer zur Achse",
+        "inductor_X": "Teil des Erdfelds nach Norden",
+        "inductor_Z": "Teil des Erdfelds nach unten",
+        "inductor_Btotal": "Erdfeld, ganz",
+        "inductor_delta": "Neigung der Achse nach Norden",
+        "inductor_incl": "Neigung des Erdfelds (Inklination)",
+        "inductor_s": "Ausschlag des Zeigers, als Anteil des Messbereichs",
+        "inductor_I0": "Höchster Strom",
+        "inductor_Ifs": "Strom bis zum Ende der Skala",
+        "inductor_omega0": "Eigene Kreisfrequenz des Zeigers",
+        "inductor_zeta": "Dämpfung, als Anteil der kritischen",
+        "inductor_Zm": "Betrag der Impedanz des Zeigers, je Masse",
+        "inductor_mu": "Magnetisches Moment der Spule",
+        "inductor_current": "Strom",
+        "inductor_n": "Richtung quer zur Spule",
+        "inductor_tau": "Drehmoment des Felds",
+        "inductor_W": "Arbeit der Hand, gleich der Wärme im Draht",
+        "inductor_theta": "Winkel der Spule",
+        "inductor_R": "Widerstand des Kreises",
+        "inductor_T": "Dauer"
+      }
+    }
+  }
+}

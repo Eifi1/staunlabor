@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "shockabsorber": {
+      "at": {
+        "car": "Un’auto passa su un dosso. Lei ne vede un quarto: una ruota, la molla che sta sopra e il pezzo di carrozzeria che questa porta. All’inizio manca l’ammortizzatore accanto alla molla.",
+        "you": "Guardi per quanto tempo la carrozzeria continua a oscillare. Poi monti un ammortizzatore: uno consumato, uno buono, uno molto duro. La barra a destra mostra con quanta forza la gomma preme sulla strada.",
+        "real": "La nostra auto è calcolata. La massa, le molle e gli ammortizzatori sono valori tipici di una grande berlina, presi dalle dispense di un corso. I numeri non dicono nulla sullo stato di un’auto vera."
+      },
+      "view_scene": "Una ruota sulla strada, sopra la molla, l’ammortizzatore e un pezzo di carrozzeria, che passa su un dosso. A destra una barra per il carico sulla gomma",
+      "view_body": "Di quanto la carrozzeria è sopra e sotto la sua quiete, per dieci secondi",
+      "view_load": "Con quanta forza la gomma preme sulla strada, nel primo secondo e mezzo",
+      "view_trick": "Due curve secondo il grado di smorzamento: gli scossoni e la variazione del carico sulla gomma, con i minimi in punti diversi",
+      "scene": {
+        "body": "carrozzeria, 300 kg",
+        "time": "tempo: {{s}} s",
+        "height": "carrozzeria: {{cm}} cm",
+        "load": "carico sulla gomma",
+        "air": "in aria",
+        "ground": "a terra"
+      },
+      "chart": {
+        "this": "questo ammortizzatore",
+        "without": "senza ammortizzatore",
+        "axis_time": "secondi dal piede del dosso",
+        "body_caption": "La carrozzeria in centimetri sopra (+) e sotto (−) la sua quiete.",
+        "load_caption": "Il carico sulla gomma; 100 % è il carico da fermo. A 0 % la ruota è in aria."
+      },
+      "trick": {
+        "shake": "scossoni, minimi a {{z}}",
+        "load": "variazione del carico, minima a {{z}}",
+        "usual": "grigio: di solito, da 0,2 a 0,4",
+        "axis": "grado di smorzamento",
+        "caption": "Strada ruvida, l’auto dell’inizio: ogni curva come multiplo del proprio minimo. Ciò che supera l’immagine è tagliato in alto."
+      },
+      "play": {
+        "title": "Passi sul dosso",
+        "hint": "Guardi prima senza ammortizzatore, poi con uno buono. Dopo: che cosa peggiora se l’ammortizzatore è molto duro?",
+        "caption": "Ruota, strada e movimenti nella stessa scala; molla e ammortizzatore sono uno schizzo. Tratteggiata la quiete della carrozzeria. La barra finisce a 400 %, il numero sotto prosegue.",
+        "damper_choice": "Ammortizzatore",
+        "dampers": {
+          "none": "nessuno",
+          "worn": "consumato",
+          "good": "buono",
+          "hard": "molto duro"
+        },
+        "damper": "Ammortizzatore",
+        "damper_hint": "Forza a un metro al secondo tra ruota e carrozzeria. Il segno, 1500, è il valore delle dispense. «Consumato» qui vuol dire un quarto di questo, una nostra ipotesi.",
+        "spring": "Molla",
+        "spring_hint": "Forza per ogni metro di schiacciamento. 20 kN/m è il valore delle dispense.",
+        "height": "Altezza del dosso",
+        "height_hint": "Il dosso è sempre lungo 1 m e arrotondato.",
+        "speed": "Velocità dell’auto",
+        "calm_tile": "Ferma dopo (sotto un decimo dell’altezza del dosso)",
+        "calm_none": "non in 9 s",
+        "push_tile": "Scossone più forte alla carrozzeria",
+        "least_tile": "Carico minimo sulla gomma",
+        "heat_tile": "Diventato calore nell’ammortizzatore",
+        "ratio_tile": "Grado di smorzamento",
+        "body_tile": "Ritmo della carrozzeria",
+        "wheel_tile": "Ritmo della ruota",
+        "shake_tile": "Strada ruvida: scossoni oltre il minimo possibile",
+        "load_tile": "Strada ruvida: variazione del carico oltre il minimo possibile",
+        "endless": "senza ammortizzatore cresce senza fine",
+        "status": {
+          "none": "Senza ammortizzatore la carrozzeria oscilla su e giù ancora dopo 10 secondi.",
+          "weak": "Con così poco smorzamento la carrozzeria impiega più di 9 secondi per calmarsi.",
+          "calm": "Dopo {{s}} s la carrozzeria è ferma.",
+          "air": "In questi 10 secondi la ruota è in aria per {{s}} s in tutto.",
+          "ground": "La ruota resta a terra."
+        }
+      },
+      "sweet": {
+        "trick": "Un ammortizzatore non smorza il colpo, ma l’oscillazione che segue. Il colpo lo assorbe la molla: cede, e la carrozzeria segue piano. Ma la molla conserva soltanto l’energia e poi la restituisce. L’ammortizzatore spinge olio attraverso aperture strette e la trasforma in calore.",
+        "jolt": "Sul dosso dell’inizio l’ammortizzatore rende perfino più duro il singolo scossone, perché lega ruota e carrozzeria: in questo modello sono 4,5 m/s² senza ammortizzatore, 9,1 con quello buono e 12,8 con quello molto duro. In cambio la carrozzeria è ferma dopo 0,7 s con quello buono, dopo 3,1 s con quello consumato e mai senza. Non è sempre così: a 10 km/h e con la molla più rigida lo scossone è più morbido con quello buono, 7,0 invece di 8,2 m/s².",
+        "compromise": "Quanto forte deve essere, allora? Su una strada ruvida le risposte sono due. Perché ci siano pochi scossoni, l’ammortizzatore deve restare debole. Perché la gomma prema in modo uniforme sulla strada e tenga bene, deve essere più forte.",
+        "numbers": "Per quest’auto gli scossoni sono minimi a un grado di smorzamento di 0,20, il carico sulla gomma è più costante a 0,42. L’ammortizzatore buono, con 0,32, sta in mezzo: 6 % di scossoni e 2 % di variazione del carico più del necessario. Con quello consumato sono 19 e 63 %, con quello molto duro 69 e 22 %.",
+        "limit": "Le dispense indicano per le auto gradi di smorzamento da 0,2 a 0,4. Che i nostri due valori cadano quasi esattamente lì dipende anche da quest’unica auto e dalla strada ipotizzata. Con una molla più morbida o più dura si spostano."
+      },
+      "model": {
+        "intro": "Due masse una sopra l’altra, con molle in mezzo: la carrozzeria poggia sulla molla della sospensione, la ruota sulla sua gomma, e anche questa è una molla, molto più rigida.",
+        "beats": "Il ritmo della carrozzeria e quello della ruota. Per la carrozzeria, molla e gomma una dopo l’altra agiscono come una sola molla un po’ più morbida. La ruota oscilla tra le due. Le formule suppongono che intanto l’altra massa non faccia nulla.",
+        "beat_numbers": "Con i valori dell’inizio la carrozzeria oscilla 1,2 volte al secondo, una volta in 0,8 s, la ruota 12,3 volte. Una molla due volte più rigida non aiuta: la carrozzeria oscilla allora 1,6 volte al secondo e dopo 10 secondi ancora di 3,3 cm, con quella più morbida di 3,0 cm.",
+        "ratio": "Il grado di smorzamento confronta l’ammortizzatore con quello con cui la carrozzeria smetterebbe appena di oscillare. Zero vuol dire nessun ammortizzatore. Uno vuol dire che appena non oscilla più.",
+        "ratio_numbers": "L’ammortizzatore buono ha 0,32, quello consumato 0,08, quello molto duro 1,08.",
+        "energy": "Dove va il movimento? Sul dosso dell’inizio, nell’ammortizzatore buono 245 J diventano calore. Senza ammortizzatore è zero: l’energia va e viene tra molle e masse. In questo modello la ruota continua allora a saltare senza fine e sta in aria 4,3 secondi su 10. Una gomma vera smorza un po’ da sé, e la sua ruota si calmerebbe prima.",
+        "rough_intro": "Una strada ruvida non è un colpo singolo, ma un tremito continuo di onde lunghe e corte. Se si suppone che la sua pendenza cambi del tutto a caso, lo scossone medio e la variazione media del carico si calcolano direttamente.",
+        "rough": "J₁ è l’accelerazione media della carrozzeria, J₂ la variazione media del carico sulla gomma. In entrambe c sta una volta sotto e una volta sopra: con troppo poco smorzamento tutto continua a oscillare, con troppo ogni irregolarità viene trasmessa. Ruvidità e velocità stanno nel fattore omesso.",
+        "best": "L’ammortizzatore con gli scossoni minimi. Cresce con la rigidezza della molla: a una molla più dura serve un ammortizzatore più forte.",
+        "best_numbers": "Per l’auto dell’inizio sono 908 N·s/m. Il carico più costante sulla gomma richiede 1924 N·s/m, poco più del doppio. Con un ammortizzatore fisso non si possono avere entrambe le cose.",
+        "damper": "Una torre intera si calma in un altro modo, con una sfera pesante:",
+        "washboard": "Perché certe strade diventano ruvide da sole lo mostra"
+      },
+      "computed": {
+        "pair": "In alto la carrozzeria, al centro la ruota, in basso la forza S di molla e ammortizzatore tra le due. Spinge una verso l’alto e l’altra, con la stessa forza, verso il basso. Sulla ruota agisce anche la gomma, che preme contro la strada. Tutte le distanze si contano dalla quiete.",
+        "air": "Si aggiunge una condizione: la gomma può premere sulla strada, ma non tirarla. Dove il suo carico diventerebbe zero, la ruota si stacca.",
+        "steps": "La pagina calcola 10 secondi a passi di 1 ms con il metodo di Runge-Kutta, di nuovo a ogni modifica. «Ferma» vuol dire che la carrozzeria resta più vicina alla sua quiete di un decimo dell’altezza del dosso.",
+        "assumed": "Dalle dispense vengono 300 kg di carrozzeria, 30 kg di ruota, 20 kN/m per la molla, 160 kN/m per la gomma e 1500 N·s/m per l’ammortizzatore. Sono ipotesi la forma del dosso e che un ammortizzatore consumato abbia ancora un quarto della forza.",
+        "left_out": "Sono tralasciati le altre tre ruote, quindi beccheggio e rollio, l’attrito, lo smorzamento nella gomma, i fine corsa della molla e il sedile. Gli ammortizzatori veri frenano di solito di più in estensione che in compressione. I valori per la strada ruvida valgono solo finché la ruota non si stacca."
+      },
+      "symbols": {
+        "fs": "ritmo della carrozzeria",
+        "fu": "ritmo della ruota",
+        "K": "molla e gomma una dopo l’altra",
+        "k": "rigidezza della molla",
+        "kt": "rigidezza della gomma",
+        "ms": "massa della carrozzeria su questa ruota",
+        "mu": "massa della ruota",
+        "zeta": "grado di smorzamento, senza unità",
+        "c": "forza dell’ammortizzatore",
+        "J1": "accelerazione media della carrozzeria",
+        "J2": "variazione media del carico sulla gomma",
+        "M": "massa di carrozzeria e ruota",
+        "A": "abbreviazione, non dipende dall’ammortizzatore",
+        "c1": "ammortizzatore con gli scossoni minimi",
+        "xs": "altezza della carrozzeria sopra la sua quiete",
+        "xu": "altezza della ruota sopra la sua quiete",
+        "y": "altezza della strada sotto la ruota",
+        "S": "forza di molla e ammortizzatore"
+      }
+    },
+    "checks": {
+      "cases": {
+        "shockabsorber": {
+          "body": {
+            "title": "La carrozzeria oscilla a 1,225 Hz",
+            "setting": "L’auto dell’inizio con l’ammortizzatore buono.",
+            "reads": "La formula delle dispense con molla e gomma in serie; lì 7,70 rad/s.",
+            "why": "Controlla il ritmo con cui la carrozzeria continua a oscillare."
+          },
+          "ratio": {
+            "title": "L’ammortizzatore buono: grado 0,325",
+            "setting": "Ammortizzatore 1500 N·s/m, molla 20 kN/m.",
+            "reads": "La formula delle dispense; lì arrotondato a 0,32.",
+            "why": "Controlla il grado di smorzamento su cui si basa il confronto."
+          },
+          "wheel": {
+            "title": "La ruota oscilla a 12,33 Hz",
+            "setting": "L’auto dell’inizio con l’ammortizzatore buono.",
+            "reads": "La formula delle dispense con molla e gomma in parallelo; si aspettano da 11 a 13 Hz.",
+            "why": "Controlla il ritmo della ruota. Le dispense scrivono 6000 rad/s come risultato; è il quadrato, la radice è 77,5."
+          },
+          "comfort": {
+            "title": "Scossoni minimi a 908 N·s/m",
+            "setting": "Molla 20 kN/m, strada ruvida; il cursore è su 900.",
+            "reads": "La formula di una tesi di master per l’ammortizzatore con l’accelerazione minima.",
+            "why": "Controlla una metà del compromesso."
+          },
+          "grip": {
+            "title": "Il carico più costante a 1924 N·s/m",
+            "setting": "Molla 20 kN/m, strada ruvida; il cursore è su 1925.",
+            "reads": "La formula della stessa tesi per la variazione del carico sulla gomma.",
+            "why": "Controlla l’altra metà del compromesso.",
+            "step": "La tesi dà J₂ per ogni ammortizzatore. J₂² ha la forma a/c + b·c, che è minima dove c² = a/b."
+          },
+          "after": {
+            "title": "Mezzo secondo dopo il piede del dosso: 9,19 mm",
+            "setting": "Ammortizzatore buono, dosso di 5 cm, 10 km/h; la carrozzeria 0,5 s dopo il piede del dosso.",
+            "reads": "La funzione di trasferimento della tesi, dalla strada alla carrozzeria.",
+            "why": "Controlla il percorso, che la pagina calcola passo per passo, con la soluzione chiusa. La ruota resta a terra.",
+            "step": "Dopo il dosso si spengono quattro parti dell’oscillazione, una per ogni zero p del denominatore. Quanto è grande ciascuna lo dice l’integrale del dosso con e^(−pt); la loro somma è l’altezza della carrozzeria."
+          }
+        }
+      },
+      "symbols": {
+        "shockabsorber_fs": "ritmo della carrozzeria",
+        "shockabsorber_K": "molla e gomma una dopo l’altra",
+        "shockabsorber_ms": "massa della carrozzeria su questa ruota",
+        "shockabsorber_k": "rigidezza della molla",
+        "shockabsorber_kt": "rigidezza della gomma",
+        "shockabsorber_zeta": "grado di smorzamento, senza unità",
+        "shockabsorber_c": "forza dell’ammortizzatore",
+        "shockabsorber_fu": "ritmo della ruota",
+        "shockabsorber_mu": "massa della ruota",
+        "shockabsorber_c1": "ammortizzatore con gli scossoni minimi",
+        "shockabsorber_c2": "ammortizzatore con il carico più costante sulla gomma",
+        "shockabsorber_M": "massa di carrozzeria e ruota",
+        "shockabsorber_A": "abbreviazione, non dipende dall’ammortizzatore",
+        "shockabsorber_xs": "altezza della carrozzeria sopra la sua quiete",
+        "shockabsorber_t": "tempo dal piede del dosso",
+        "shockabsorber_p": "soluzioni di D(p) = 0, due per la carrozzeria e due per la ruota",
+        "shockabsorber_D": "denominatore della funzione di trasferimento, D′ la sua derivata",
+        "shockabsorber_R": "parte del dosso: integrale di y·e^(−pt)"
+      }
+    }
+  }
+}

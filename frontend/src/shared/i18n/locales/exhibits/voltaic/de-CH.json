@@ -1,0 +1,192 @@
+{
+  "experiments": {
+    "voltaic": {
+      "at": {
+        "lemon": "In einer Zitrone stecken ein verzinkter Nagel und eine Kupfermünze, die sich nicht berühren. Ein Spannungsmesser dazwischen zeigt rund 0.9 V.",
+        "row": "Eine Leuchtdiode bleibt daran dunkel. Verbindet man aber mehrere Zitronen zu einer Reihe, das Kupfer der einen mit dem Zink der nächsten, leuchtet sie schwach.",
+        "volta": "Am 20. März 1800 beschrieb Alessandro Volta der Royal Society in London die erste Batterie: viele Metallpaare übereinander, dazwischen Karton oder Tuch mit Salzwasser. Er meinte, der Strom komme davon, dass sich die Metalle berühren, und hielt das Salzwasser für nebensächlich."
+      },
+      "view_scene": "Aufgeschnittene Zitronen in einer Reihe, jede mit zwei Metallplatten, und eine Lampe am Draht",
+      "view_chart": "Der Strom für eine bis zwölf Zitronen",
+      "view_trick": "Die Spannung, wenn Zinksalz oder Kupfersalz dazukommt",
+      "metals": {
+        "zinc": "Zink",
+        "iron": "Eisen",
+        "nickel": "Nickel",
+        "copper": "Kupfer"
+      },
+      "metals_the": {
+        "zinc": "das Zink",
+        "iron": "das Eisen",
+        "nickel": "das Nickel",
+        "copper": "das Kupfer"
+      },
+      "lamps": {
+        "red": "rote LED",
+        "white": "weisse LED",
+        "bulb": "Glühbirnchen",
+        "resistor": "1000 Ω"
+      },
+      "chart": {
+        "axis_current": "Strom (mA)",
+        "axis_lemons": "Zitronen in der Reihe",
+        "most": "höchstens {{most}} mA",
+        "caption": "Der Strom je nach Zahl der Zitronen. Durch eine Leuchtdiode fliesst erst etwas, wenn die Spannung der Reihe für sie reicht. Mit jeder weiteren Zitrone wächst der Strom weniger; die gestrichelte Grenze erreicht keine Reihe."
+      },
+      "trick": {
+        "zinc": "Zinksalz: die Spannung sinkt",
+        "copper": "Kupfersalz: keine Wirkung",
+        "daniell": "gestrichelt: wenn Kupfer mitmachte",
+        "axis_shift": "Änderung der Spannung (mV)",
+        "axis_salt": "gelöstes Salz, Vielfaches",
+        "caption": "Was die Spannung zwischen Zink und Kupfer in Säure tut, wenn mehr Salz gelöst ist. Fallende Linie: Zinksalz nach der Gleichung von Nernst; das Band dahinter ist die in verdünnter Salzsäure gemessene Steigung mit ihrem Fehler, als Gerade gezeichnet. Waagrecht: Kupfersalz, gemessen ohne Wirkung. Gestrichelt: was Kupfersalz täte, wenn Kupfer-Ionen die Elektronen aufnähmen."
+      },
+      "play": {
+        "title": "Zitronen zusammenschalten",
+        "hint": "Wählen Sie zwei Platten und eine Lampe und hängen Sie Zitronen in eine Reihe. «Bis sie leuchtet» nimmt so viele, wie die Leuchtdiode braucht. Die Uhr läuft, solange Strom fliesst: eine Viertelstunde pro Sekunde, höchstens einen Tag.",
+        "until": "Bis sie leuchtet",
+        "left": "Linke Platte",
+        "right": "Rechte Platte",
+        "lamp": "Am Draht hängt",
+        "lemons": "Zitronen in der Reihe",
+        "lemons_hint": "Jede weitere Zitrone bringt ihre Spannung mit und ihren Innenwiderstand.",
+        "resistance": "Innenwiderstand je Zitrone",
+        "resistance_hint": "Wie schwer es der Strom im Innern der Zitrone hat. Grössere Platten, die näher beieinander stehen, senken ihn. Die Marke: 1727 Ω, aus einer Messung an einer Zitrone.",
+        "caption": "Die Zitronen im Schnitt. Punkte auf dem Draht: Elektronen auf dem Weg von der Minusplatte zur Plusplatte. Im Saft: Ionen des Metalls, das sich auflöst, Wasserstoff-Ionen (H⁺) der Säure und an der Plusplatte Bläschen aus Wasserstoff (H₂). Tempo und Anzahl der Punkte sind gezeichnet, nicht gerechnet.",
+        "current_tile": "Strom",
+        "electrons_tile": "Elektronen pro Sekunde",
+        "trillion": "Billionen",
+        "cell_tile": "Eine Zitrone, gemessen",
+        "table_tile": "Nach der Tabelle",
+        "open_tile": "Reihe ohne Lampe",
+        "lamp_tile": "An der Lampe",
+        "dissolved_tile": "Aufgelöst je Zitrone",
+        "gas_tile": "Wasserstoff je Zitrone",
+        "status": {
+          "same": "Zwei Platten aus demselben Metall: Keine gibt ihre Elektronen leichter ab als die andere, es gibt keine Spannung.",
+          "dark": "{{open}} V sind zu wenig: Die Leuchtdiode braucht rund {{volts}} V und bleibt dunkel. In diesem Modell leuchtet sie ab {{needed}} Zitronen.",
+          "lit": "Die Leuchtdiode leuchtet: {{current}} mA fliessen durch sie und durch jede Zitrone. In jeder löst sich {{metal}} auf.",
+          "bulb": "Das Glühbirnchen bleibt dunkel: Es fliessen {{current}} mA, es braucht {{needs}} mA. Über {{most}} mA kommt keine Reihe, so lang sie auch ist. Seine Leistung brächten erst {{lemons}} solche Zitronen auf.",
+          "resistor": "Am Widerstand liegen {{across}} V, und {{current}} mA fliessen. Ohne ihn wären es {{open}} V: Der Rest geht in den Zitronen verloren."
+        }
+      },
+      "model": {
+        "intro": "An jeder Platte geschieht etwas anderes. Am Zink gehen Atome als Ionen in den Saft und lassen Elektronen im Metall zurück. Am Kupfer nehmen Wasserstoff-Ionen aus der Säure Elektronen auf und werden zu Gas. Damit beides weitergeht, müssen die Elektronen vom Zink zum Kupfer, und dafür gibt es nur den Draht.",
+        "reaction": "Ein Zinkatom gibt zwei Elektronen ab, zwei Wasserstoff-Ionen nehmen sie auf. Im Saft wandern derweil Ionen und schliessen den Kreis.",
+        "table_intro": "Welches von zwei Metallen seine Elektronen leichter hergibt, sagt die Tabelle der Standardpotentiale: jedes Metall in einer Lösung seines eigenen Salzes, verglichen mit Wasserstoff. Je tiefer der Wert, desto leichter gibt das Metall Elektronen ab. Zink steht bei −0.76 V, Kupfer bei +0.34 V.",
+        "table": "Stehen beide Metalle in ihrem eigenen Salz, ist die Spannung die Differenz der beiden Werte. Für Zink und Kupfer sind das 1.10 V, die Spannung des Daniell-Elements von 1836.",
+        "table_numbers": "In der Zitrone gilt das nicht, denn im Saft ist kaum Kupfer gelöst. Jerry Goodisman tauchte Metallpaare in vierprozentige Zitronensäure und mass für Zink und Kupfer 0.91 V. Zink und Nickel gaben sogar 0.93 V, wo die Tabelle nur 0.50 V erwarten lässt. Die Seite nimmt darum für jedes Paar seine gemessene Spannung. An die Stelle des Kupfers tritt der Wasserstoff, und dafür gilt die Gleichung von Nernst:",
+        "nernst": "Je mehr Zink schon gelöst ist, desto kleiner die Spannung; je saurer die Lösung, desto grösser. Gelöstes Kupfer kommt nicht vor.",
+        "nernst_numbers": "Zehnmal so viel gelöstes Zink kostet nach dieser Gleichung bei 21 °C 29 mV. Gemessen hat Goodisman in verdünnter Salzsäure 30 ± 2 mV. Unterhalb von etwa pH 3.8 folgte die Spannung der Säure nicht mehr nach der Gleichung. Das liegt vermutlich daran, dass sich das Zink dort merklich auch ohne Strom auflöst. Auch deshalb nimmt die Seite gemessene Werte.",
+        "current_intro": "Eine Zitrone ist eine schwache Batterie, denn ihr Inneres bremst den Strom wie ein Widerstand. In einer Reihe addieren sich die Spannungen, aber auch die Innenwiderstände.",
+        "current": "Was die Reihe mehr an Spannung hat, als die Leuchtdiode für sich braucht, treibt den Strom durch alle Widerstände im Kreis. Reicht die Spannung nicht, fliesst nichts. Eine Leuchtdiode zählt hier als feste Spannung (R = 0), Glühbirnchen und Widerstand zählen als Widerstand ohne eigene Spannung.",
+        "current_numbers": "Der Innenwiderstand kommt aus einer Messung am Inter-University Accelerator Centre in Neu-Delhi: Eine Zitrone gab ohne Last knapp 0.9 V, an 1000 Ω noch 0.33 V, also r = 1727 Ω. Mit diesem Wert treiben zwei Zitronen 0.04 mA durch die rote Leuchtdiode und drei 0.20 mA. Übliche Leuchtdioden sind für 1 mA bis über 20 mA gebaut, darum leuchtet sie nur schwach.",
+        "limit": "Jede weitere Zitrone bringt gleich viel Spannung und gleich viel Widerstand. Der Strom bleibt darum unter dem, was eine einzige Zitrone kurzgeschlossen gäbe. Und keine Zitrone gibt mehr Leistung ab als E²/(4r).",
+        "limit_numbers": "Für die Zitrone dieser Seite mit Zink und Kupfer sind das 0.53 mA und 0.12 mW. Ein Glühbirnchen für Taschenlampen (Typ PR2) braucht 500 mA und 1.19 W: mindestens 9841 solche Zitronen, und zwar in vielen Reihen nebeneinander.",
+        "faraday": "Zu jedem gelösten Zinkatom gehören zwei Elektronen. Die gelöste Masse wächst darum mit der Ladung I·t, die geflossen ist, und ist in jeder Zitrone der Reihe gleich gross (Gesetz von Faraday).",
+        "faraday_numbers": "Leuchtet die rote Leuchtdiode an drei Zitronen, löst der Strom in einer Stunde 0.25 mg Zink je Zitrone auf und an einem Tag 5.9 mg. An jedem Kupfer entstehen dabei 2.2 mL Wasserstoff."
+      },
+      "computed": {
+        "system": "Solange man nichts verstellt, bleibt der Strom in diesem Modell gleich. Mit der Zeit wachsen zwei Grössen, in jeder Zitrone gleich schnell: die aufgelöste Masse m und das Volumen V des Wasserstoffs.",
+        "rates": "Beide wachsen im Takt des Stroms: Auf zwei Elektronen kommen ein gelöstes Atom und ein Molekül Gas. Bei gleichbleibendem Strom sind das zwei Geraden.",
+        "solved": "Die Seite rechnet darum keine Zeitschritte, sondern setzt die Zeit in die Formeln ein. Das Gasvolumen gilt für 25 °C und 1013 hPa. Die Uhr hält nach 24 Stunden an.",
+        "left_out": "Eine echte Zitrone lässt mit der Zeit nach, und das ist hier weggelassen: Zink löst sich im sauren Saft auch ohne Strom auf, Wasserstoffbläschen setzen sich auf das Kupfer, und der Saft an den Platten verbraucht sich. Eine echte Leuchtdiode beginnt nicht schlagartig, sondern glimmt schon etwas unter ihrer Spannung. Die Spannungen sind in Zitronensäure gemessen, nicht in Früchten, und der Innenwiderstand einer einzigen Zitrone gilt hier für alle Metalle. Dass Eisen und Nickel wie Zink zwei Elektronen je Atom abgeben, ist angenommen."
+      },
+      "sweet": {
+        "trick": "In der Zitrone steckt gar kein Strom. Die Elektronen kommen aus dem Zink, das sich auflöst: Jedes Zinkatom, das in den Saft geht, lässt zwei davon im Nagel zurück. Sie laufen durch den Draht und die Lampe zum Kupfer, und dort nehmen Wasserstoff-Ionen aus der Säure sie auf. Bei dieser Reaktion von Zink und Säure wird die Energie frei, die in der Lampe leuchtet. Die Zitrone liefert die Säure und lässt Ionen wandern; das Kupfer reicht die Elektronen nur weiter.",
+        "proof": "Woran sieht man das? Der Chemiker Jerry Goodisman wog die Platten vor und nach dem Betrieb: Das Zink war leichter geworden, das Kupfer nicht. Und er löste Salze in verdünnter Salzsäure, in die Zink und Kupfer tauchten. Mehr gelöstes Zink senkte die Spannung, mehr gelöstes Kupfer änderte nichts daran. Nähmen Kupfer-Ionen die Elektronen auf, müsste sie steigen."
+      },
+      "symbols": {
+        "Zn": "Zinkatom im Nagel",
+        "Zn2": "Zink-Ion im Saft, dem zwei Elektronen fehlen",
+        "e": "Elektron",
+        "H": "Wasserstoff-Ion aus der Säure",
+        "H2": "Wasserstoffmolekül, Gas",
+        "Etab": "Spannung nach der Tabelle",
+        "E0": "Standardpotential des Metalls am Plus- und am Minuspol",
+        "E": "Spannung einer Zitrone ohne Last",
+        "Estd": "Spannung, wenn alles Gelöste 1 mol/L hat und das Gas 1 atm",
+        "Rg": "Gaskonstante, 8.314",
+        "T": "Temperatur",
+        "F": "Faraday-Konstante, 96 485",
+        "conc": "Konzentration der Zink- und der Wasserstoff-Ionen",
+        "pH2": "Druck des Wasserstoffs",
+        "I": "Strom",
+        "n": "Zahl der Zitronen in der Reihe",
+        "UD": "Spannung, die die Leuchtdiode braucht: 1.7 V rot, 3.4 V weiss",
+        "r": "Innenwiderstand einer Zitrone",
+        "R": "Widerstand am Draht",
+        "P1": "Leistung, die eine Zitrone abgibt",
+        "m": "aufgelöste Masse in einer Zitrone",
+        "t": "Zeit, die der Strom geflossen ist",
+        "M": "molare Masse: 65.38 für Zink",
+        "V": "Volumen des Wasserstoffs an einer Platte",
+        "Tgas": "Temperatur des Gases, 298",
+        "p": "Druck der Luft"
+      }
+    },
+    "checks": {
+      "cases": {
+        "voltaic": {
+          "daniell": {
+            "title": "Zink und Kupfer nach der Tabelle: 1.10 V",
+            "setting": "Zink links, Kupfer rechts.",
+            "reads": "Wikipedia, «Daniell cell»: Standardpotential von Zink −0.7618 V, von Kupfer +0.340 V, Spannung ohne Last 1.1018 V. Goodisman hat in seiner Tabelle 1.103 V und daneben die 0.914 V, die er in Zitronensäure mass.",
+            "why": "Prüft die Spannung nach der Tabelle, die die Seite neben die gemessene stellt."
+          },
+          "loaded": {
+            "title": "Eine Zitrone an 1000 Ω: 0.33 V",
+            "setting": "Eine Zitrone mit Zink und Kupfer, ein Widerstand von 1000 Ω.",
+            "reads": "Inter-University Accelerator Centre, Neu-Delhi: Die Spannung zwischen Kupfer und Zink ist knapp 0.9 V; mit dem Widerstand sinkt sie auf 0.33 V. Wikipedia: Der Innenwiderstand folgt aus den beiden Spannungen und dem Widerstand.",
+            "why": "Prüft, dass die Zitrone der Seite an 1000 Ω so weit einbricht wie die gemessene. Ihr Innenwiderstand ist aus dieser Messung bestimmt; die Seite hat 0.335 V, weil sie ohne Last mit 0.914 V rechnet statt mit 0.9 V. Erlaubt sind 2 %."
+          },
+          "slope": {
+            "title": "Mehr gelöstes Zink senkt die Spannung",
+            "setting": "Eine Zitrone mit Zink und Kupfer; das Diagramm beim Trick.",
+            "reads": "Goodisman: Die Gerade durch seine Messungen mit Zinksulfat in verdünnter Salzsäure, nicht in einer Zitrone, hat die Steigung −0.0130 ± 0.0008 V je Einheit von ln[Zn²⁺]; Kupfer-Ionen haben keine Wirkung.",
+            "why": "Hält die Gleichung von Nernst mit zwei Elektronen je Zinkatom, −0.0127 V bei 21 °C, gegen die Messung. Erlaubt ist ihr Fehler, 6 %."
+          },
+          "three": {
+            "title": "Drei Zitronen an der roten Leuchtdiode: 0.20 mA",
+            "setting": "Drei Zitronen mit Zink und Kupfer, je 1727 Ω, und die rote Leuchtdiode.",
+            "reads": "Wikipedia: An einer roten Leuchtdiode fallen rund 1.7 V ab; diese Spannung zieht man von der Spannung der Quelle ab und teilt den Rest nach dem Ohmschen Gesetz.",
+            "why": "Prüft den Strom, den die Seite zeigt: (3 · 0.914 V − 1.7 V)/(3 · 1727 Ω) = 0.2011 mA.",
+            "step": "Keine Quelle rechnet es für Zitronen vor. In einer Reihe addieren sich die Spannungen und die Innenwiderstände der drei Zitronen; von der Summe der Spannungen geht die der Leuchtdiode ab."
+          },
+          "zinc": {
+            "title": "An einem Tag 5.9 mg Zink",
+            "setting": "Drei Zitronen an der roten Leuchtdiode, 24 Stunden lang.",
+            "reads": "Wikipedia: Bei gleichbleibendem Strom ist die Masse m = I·t·M/(F·v), v die Wertigkeit des Ions. IUPAC: Zink hat die Atommasse 65.38.",
+            "why": "Prüft, wie viel Zink sich in jeder Zitrone auflöst: 0.2011 mA · 86 400 s · 65.38 g/mol/(2 · 96 485 C/mol) = 5.887 mg."
+          },
+          "bulb": {
+            "title": "Zitronen für ein Glühbirnchen: 9841",
+            "setting": "Zwölf Zitronen mit Zink und Kupfer und das Glühbirnchen.",
+            "reads": "Wikipedia: Eine Quelle gibt am meisten Leistung ab, wenn der Widerstand aussen so gross ist wie ihr innerer. Datenblatt des Birnchens PR2: 2.38 V, 0.50 A, 1.19 W.",
+            "why": "Prüft die Zahl, die unter den Reglern steht: 1.19 W geteilt durch 0.1209 mW, aufgerundet.",
+            "step": "Ist der Widerstand aussen gleich r, liegt an ihm die halbe Spannung, und die Leistung ist (E/2)²/r = E²/(4r). Mehr als das gibt keine Zitrone, wie man sie auch zusammenschaltet; die Leistung des Birnchens geteilt durch diesen Wert ist also die kleinste mögliche Zahl."
+          }
+        }
+      },
+      "symbols": {
+        "voltaic_Etab": "Spannung nach der Tabelle",
+        "voltaic_E0": "Standardpotentiale von Kupfer und Zink",
+        "voltaic_U": "Spannung am Widerstand",
+        "voltaic_E": "Spannung einer Zitrone ohne Last, 0.914 V",
+        "voltaic_R": "Widerstand, 1000 Ω",
+        "voltaic_r": "Innenwiderstand einer Zitrone, 1727 Ω",
+        "voltaic_Zn": "Konzentration der Zink-Ionen",
+        "voltaic_Rg": "Gaskonstante",
+        "voltaic_T": "Temperatur, 294.15 K",
+        "voltaic_F": "Faraday-Konstante",
+        "voltaic_I": "Strom",
+        "voltaic_UD": "Spannung der roten Leuchtdiode",
+        "voltaic_m": "aufgelöstes Zink je Zitrone",
+        "voltaic_t": "Zeit",
+        "voltaic_M": "molare Masse von Zink",
+        "voltaic_N": "kleinste Zahl der Zitronen",
+        "voltaic_P": "Leistung des Glühbirnchens"
+      }
+    }
+  }
+}

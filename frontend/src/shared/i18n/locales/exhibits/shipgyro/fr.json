@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "shipgyro": {
+      "at": {
+        "yacht": "Un yacht est au mouillage. Les vagues viennent de côté et arrivent à peine au genou, mais elles viennent juste au rythme auquel le yacht roule de lui-même. Il roule donc fort. Sous le pont tourne une lourde roue d’acier, de nombreuses fois par seconde.",
+        "lock": "Au début, un frein retient le cadre de la roue. La roue tourne, et cela ne sert à rien. Desserrez le frein : la roue peut basculer vers l’avant et l’arrière, et le roulis devient petit.",
+        "real": "De tels appareils se vendent pour les yachts. Le paquebot Conte di Savoia, qui navigua pour la première fois en 1932, avait déjà trois grands gyroscopes contre le roulis. Notre yacht est inventé ; la roue a les valeurs d’un appareil en vente."
+      },
+      "view_scene": "À gauche le yacht vu de l’arrière sur les vagues, incliné, à côté d’une ligne verticale. À droite sa roue vue de côté dans son cadre, avec une butée de chaque côté",
+      "view_trace": "Deux courbes sur les 40 dernières secondes : en haut le roulis du yacht, en bas le basculement de la roue avec ses butées",
+      "view_trick": "Deux roues avec une flèche le long de l’axe. Droite, rien de la flèche n’est dans l’axe du yacht ; basculée, plus de la moitié l’est",
+      "scene": {
+        "behind": "le yacht vu de l’arrière",
+        "side": "la roue, avant à droite",
+        "roll": "roulis : {{deg}}°",
+        "tip": "bascule : {{deg}}°",
+        "locked": "freinée : ne bascule pas",
+        "free": "peut basculer"
+      },
+      "trace": {
+        "roll": "roulis du yacht",
+        "tip": "basculement de la roue, butées en tirets",
+        "axis_time": "secondes",
+        "caption": "En haut le yacht, en bas sa roue. Tous deux oscillent au rythme des vagues."
+      },
+      "trick": {
+        "upright": "droite",
+        "tipped": "basculée de {{deg}}°",
+        "along": "en long : {{n}} kN·m·s",
+        "axis": "L’avant est à droite. En couleur : la part dans l’axe du yacht",
+        "caption": "La flèche représente le moment cinétique de la roue : elle est sur l’axe et garde sa longueur. Si la roue bascule, une part se trouve dans l’axe du yacht."
+      },
+      "play": {
+        "title": "Laissez la roue basculer",
+        "hint": "Regardez d’abord le yacht rouler avec la roue retenue. Laissez-la ensuite basculer. Puis : que se passe-t-il quand les vagues sont plus hautes ?",
+        "caption": "Le yacht et les vagues sont à la même échelle. La roue est dessinée plus grande et tourne ici bien plus lentement qu’en réalité ; le temps est réel. Juste après avoir été lâchée, elle heurte quelques fois ses butées.",
+        "let_go": "Laisser basculer",
+        "lock": "Retenir la roue",
+        "height": "Hauteur des vagues",
+        "height_hint": "Du creux à la crête.",
+        "period": "Période des vagues",
+        "period_hint": "Le temps d’une crête à l’autre. Le yacht lui-même fait un aller et retour en 3,85 s.",
+        "brake": "Frein du cadre",
+        "brake_hint": "La force avec laquelle le frein ralentit le basculement quand le cadre est libre. Il ne ralentit pas la rotation de la roue.",
+        "spin": "Vitesse de la roue",
+        "spin_hint": "L’appareil pris pour modèle fait au plus 7600 tours par minute.",
+        "rpm": "tr/min",
+        "locked_tile": "Roulis, roue retenue",
+        "free_tile": "Roulis, roue libre",
+        "tip_tile": "Basculement de la roue libre",
+        "needed_tile": "Basculement qui tiendrait le yacht immobile",
+        "needed_none": "aucun angle ne suffit",
+        "most_tile": "Plus haute vague que la roue pourrait compenser",
+        "wave_tile": "Couple de la vague",
+        "rated_tile": "Couple de la roue à 150° par seconde",
+        "length_tile": "Longueur d’onde",
+        "status": {
+          "flat": "Sans vagues, le yacht s’immobilise.",
+          "still": "La roue est à l’arrêt et basculer ne sert à rien : le roulis se stabilise à {{deg}}° de chaque côté.",
+          "locked": "Le cadre est freiné. La roue tourne, et pourtant le roulis se stabilise à {{deg}}° de chaque côté.",
+          "helps": "Avec la roue libre, le roulis se stabilise à {{deg}}° au lieu de {{before}}°.",
+          "same": "La roue libre ne change ici presque rien : le roulis se stabilise à {{deg}}°.",
+          "worse": "La roue libre aggrave ici les choses : le roulis se stabilise à {{deg}}° au lieu de {{before}}°.",
+          "tips": "La roue bascule jusqu’à {{deg}}° vers l’avant et l’arrière.",
+          "stops": "La roue heurte ses butées. Tant qu’elle est appuyée sur l’une d’elles, elle n’aide pas."
+        }
+      },
+      "sweet": {
+        "trick": "Que la roue soit lourde et qu’elle tourne ne suffit pas. Elle ne retient le yacht que si elle peut aussi céder. Une roue qui tourne répond à angle droit : quand le yacht s’incline sur le côté, l’axe bascule vers l’avant ou l’arrière.",
+        "back": "Ce basculement fait de nouveau tourner l’axe, et de nouveau la roue répond à angle droit. Cette fois, elle pousse contre le roulis. Plus elle bascule vite, plus elle pousse fort. Si l’on retient le cadre, tout cela disparaît et le yacht roule comme sans roue.",
+        "numbers": "Avec les valeurs du début, le yacht roule de 15,6° de chaque côté avec la roue retenue, et de 2,1° avec la roue libre. Pour cela, la roue bascule de 28° vers l’avant et l’arrière. Pour tenir le yacht tout à fait immobile, il lui faudrait basculer de 34°. Elle absorberait alors exactement la poussée de chaque demi-vague, 15,7 kN·m·s.",
+        "limit": "La roue ne peut pas basculer de plus de 60°, car il y a là des butées. À ce rythme, cela suffit pour des vagues de 31 cm au plus. À 40 cm, le yacht roule de nouveau davantage, 5,3°, mais avec la roue retenue ce serait 31°."
+      },
+      "model": {
+        "intro": "Une vague de côté incline l’eau, et le yacht tend à se placer perpendiculairement à l’eau. Il en naît un couple qui change de côté au rythme des vagues.",
+        "wave": "Le plus grand couple de la vague est celui avec lequel le yacht se redresserait d’une inclinaison β, et β est la plus forte pente de la vague. En eau profonde, la longueur d’onde λ découle de la seule période.",
+        "wave_numbers": "Des vagues de 20 cm d’une période de 3,85 s ont 23 m de long et une pente de 1,6° au plus. Leur couple atteint 12,8 kN·m. Comme elles tombent sur le rythme propre du yacht, le roulis devient dix fois plus grand que la pente : 15,6°.",
+        "hold_intro": "Combien la roue peut-elle opposer ? Si son axe bascule de l’angle α, la part K·sin α de son moment cinétique K se trouve dans l’axe du yacht. Quand cette part change, un couple agit sur le roulis.",
+        "hold": "Voilà de combien la roue devrait basculer pour que le yacht reste tout à fait immobile : la part dans l’axe du yacht absorbe alors tout ce que la vague y apporte. Plus la vague pousse longtemps dans un sens, plus c’est grand.",
+        "hold_numbers": "À pleine vitesse, la roue a 14 kN·m·s. Basculée de 34°, elle en a 7,8 kN·m·s dans l’axe du yacht. De 34° vers l’arrière à 34° vers l’avant, cette part change de 15,7 kN·m·s, autant que la poussée d’une demi-vague. À mi-vitesse, la roue ne compense que des vagues deux fois moins hautes.",
+        "brake": "Le frein décide du résultat. Peu serré (100 N·m·s), il ne laisse que 0,35° de roulis dans les vagues du début, et la roue bascule de 33°. Très serré (5000 N·m·s), il reste 6,7° et la roue ne bascule que de 19°. Tout à fait serré veut dire : pas de basculement, pas d’aide.",
+        "energy": "Où va le roulis ? Dans le frein. Avec les valeurs du début, il absorbe 86 % de l’énergie que les vagues donnent au yacht, et il s’échauffe. L’eau prend le reste.",
+        "stops": "Trop peu serré ne vaut rien non plus. Dans des vagues de 30 cm et 5 s, le yacht roule de 3,3° avec la roue retenue. Lâchée en plein roulis avec le frein à 100 N·m·s, la roue de ce modèle heurte sans cesse ses butées, et le roulis monte à 7,4°. À 1000 N·m·s, il reste 2,1°. C’est pourquoi les vrais appareils règlent leur frein à chaque oscillation.",
+        "ship": "Pourquoi un navire se redresse, c’est ce que montre",
+        "gyroscope": "Comment une roue qui tourne cède de côté au lieu de tomber se voit avec",
+        "damper": "On calme une haute tour autrement, avec une lourde boule :"
+      },
+      "computed": {
+        "pair": "En haut, le roulis φ du yacht : inertie, amortissement dans l’eau et redressement, et en face la vague et la roue. En bas, le basculement α de la roue, entraîné par le roulis. Le couple que la roue exerce sur le roulis croît avec la vitesse du basculement et diminue à mesure que la roue est déjà basculée.",
+        "source": "Les deux équations figurent ainsi dans un article sur les gyroscopes des petits navires (Sathit et autres, 2021). La vague y a deux autres parts, plus petites, et les coefficients changent avec l’inclinaison. Ici, ils sont fixes.",
+        "locked": "Avec la roue retenue, il ne reste que la première équation, et le roulis se calcule directement. Quand la vague tombe sur le rythme propre du yacht, la première parenthèse est nulle et seul l’amortissement limite le roulis.",
+        "steps": "Avec la roue libre, la page calcule par pas de 5 ms avec la méthode de Runge-Kutta. Les valeurs « roue libre » valent pour les trois dernières vagues de 100 s, après que la roue a été lâchée en plein roulis. En butée, le cadre reste immobile jusqu’à ce que la roue le repousse.",
+        "assumed": "Du fabricant de l’appareil pris pour modèle (Seakeeper 14) viennent le moment cinétique, la vitesse, les 797 kg de l’appareil entier et les butées à 60°. Sont supposés le yacht (40 t, hauteur métacentrique de 1,2 m, rayon de giration de 2,1 m, 5 % de l’amortissement critique) ainsi que l’inertie, le rappel et le frein du cadre. Les chiffres de cette page valent pour ce modèle. Ils ne disent pas à quel point un vrai yacht est tranquille.",
+        "left_out": "Sont laissés de côté le réglage du frein, les vagues de hauteurs et de longueurs diverses à la fois, le couple de la roue sur le tangage et le lacet, et le redressement plus faible aux grandes inclinaisons. Juste après avoir été lâchée, la roue bascule ici plus vite qu’un vrai appareil ne le permettrait."
+      },
+      "symbols": {
+        "tau0": "plus grand couple de la vague sur le yacht",
+        "m": "masse du yacht",
+        "g": "accélération de la pesanteur",
+        "GM": "hauteur métacentrique : la force avec laquelle le yacht se redresse",
+        "beta": "plus forte pente de la vague",
+        "H": "hauteur de la vague",
+        "lambda": "longueur d’onde",
+        "T": "période des vagues",
+        "K": "moment cinétique de la roue",
+        "alpha0": "plus grand basculement de la roue",
+        "omega": "pulsation de la vague, 2π/T",
+        "phi": "inclinaison du yacht",
+        "alpha": "basculement de la roue",
+        "I": "moment d’inertie du yacht avec l’eau entraînée",
+        "B": "amortissement du roulis dans l’eau",
+        "C": "couple de redressement par radian, m·g·GM",
+        "J": "moment d’inertie de la roue et du cadre autour de l’axe de basculement",
+        "b": "frein du cadre",
+        "c": "rappel du cadre par son poids",
+        "t": "temps",
+        "phi0": "plus grande inclinaison, roue retenue"
+      }
+    },
+    "checks": {
+      "cases": {
+        "shipgyro": {
+          "own_roll": {
+            "title": "Le yacht fait un aller et retour en 3,85 s",
+            "setting": "Le yacht de la page : hauteur métacentrique de 1,2 m, rayon de giration de 2,1 m avec l’eau.",
+            "reads": "La formule de la période de roulis d’un navire.",
+            "why": "Vérifie le rythme propre du yacht, sur lequel tombent les vagues au début."
+          },
+          "no_wheel": {
+            "title": "Sans roue qui tourne : 15,57°",
+            "setting": "Vagues de 20 cm et 3,85 s ; la roue est à l’arrêt.",
+            "reads": "La fonction de transfert du couple de la vague au roulis, sans gyroscope.",
+            "why": "Vérifie par la formule exacte le roulis que la page calcule pas à pas."
+          },
+          "small_roll": {
+            "title": "Vagues minuscules : il reste 0,100°",
+            "setting": "Vagues de 1 cm et 3,85 s, pleine vitesse, frein à 1000 N·m·s.",
+            "reads": "La fonction de transfert du couple de la vague au roulis, avec gyroscope.",
+            "why": "Vérifie le yacht et la roue ensemble. La formule vaut pour de petits angles, d’où la vague minuscule. Sans roue, ce serait 0,78°."
+          },
+          "small_tip": {
+            "title": "Vagues minuscules : la roue bascule de 0,942°",
+            "setting": "Vagues de 1 cm et 5 s, pleine vitesse, frein à 1000 N·m·s.",
+            "reads": "La fonction de transfert du couple de la vague au basculement de la roue.",
+            "why": "Vérifie le basculement, et à un autre rythme que celui du yacht."
+          },
+          "torque": {
+            "title": "Environ 37 kN·m à 150° par seconde",
+            "setting": "Pleine vitesse, la roue droite.",
+            "reads": "Un appareil plus petit du même fabricant a 4500 N·m·s et un couple de 11 780 N·m.",
+            "why": "Vérifie comment le couple découle du moment cinétique et de la vitesse de basculement. La page prend 150° par seconde tout ronds.",
+            "step": "Le couple divisé par le moment cinétique donne la vitesse de basculement : 11 780/4500 = 2,618 par seconde, soit 150°. Multiplié par 14 000 N·m·s, cela donne 36 649 N·m."
+          },
+          "part_speed": {
+            "title": "Trois quarts de la vitesse : 10 500 N·m·s",
+            "setting": "La roue fait 5700 tours par minute.",
+            "reads": "Le fabricant indique 14 000 N·m·s à 7600 tours et fait travailler l’appareil dès 5700.",
+            "why": "Vérifie comment le moment cinétique croît avec la vitesse.",
+            "step": "Le moment cinétique est proportionnel à la vitesse : 14 000 · 5700/7600 = 10 500."
+          }
+        }
+      },
+      "symbols": {
+        "shipgyro_tau0": "plus grand couple de la vague",
+        "shipgyro_omega": "pulsation de la vague",
+        "shipgyro_I": "moment d’inertie du yacht avec l’eau",
+        "shipgyro_B": "amortissement du roulis",
+        "shipgyro_C": "couple de redressement par radian",
+        "shipgyro_K": "moment cinétique de la roue",
+        "shipgyro_J": "moment d’inertie autour de l’axe de basculement",
+        "shipgyro_b": "frein du cadre",
+        "shipgyro_c": "rappel du cadre",
+        "shipgyro_T": "période de roulis du yacht",
+        "shipgyro_k": "rayon de giration avec l’eau entraînée",
+        "shipgyro_g": "accélération de la pesanteur",
+        "shipgyro_GM": "hauteur métacentrique",
+        "shipgyro_phi0": "plus grande inclinaison du yacht",
+        "shipgyro_alpha0": "plus grand basculement de la roue",
+        "shipgyro_tau": "couple de la roue",
+        "shipgyro_tau_small": "couple du petit appareil",
+        "shipgyro_K_small": "moment cinétique du petit appareil",
+        "shipgyro_K1": "moment cinétique à pleine vitesse",
+        "shipgyro_n": "vitesse de rotation",
+        "shipgyro_n1": "pleine vitesse"
+      }
+    }
+  }
+}

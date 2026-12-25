@@ -10,6 +10,7 @@ import { BallisticComputed, BallisticModel, BallisticTrick } from "./ballistic-s
 import { APPROACH_S, SceneView, SwingChart, type Face, type Kind, type Moment } from "./ballistic-views";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/ballistic";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import { useRunning } from "./play";
@@ -95,6 +96,7 @@ export function BallisticPage() {
   return (
     <ExhibitFrame
       exhibit="ballistic"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.ballistic.at.box")}</p>

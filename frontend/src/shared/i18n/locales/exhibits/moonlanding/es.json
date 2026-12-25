@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "moonlanding": {
+      "at": {
+        "moon": "Un módulo desciende hacia la Luna. Un paracaídas no sirve aquí, porque no hay aire. Solo puede frenar el motor que lleva debajo, y solo mientras quede algo en el depósito.",
+        "page": "Usted decide a qué altura se enciende el motor, o pilota usted mismo. El módulo pesa más o menos como el del Apolo 11 y empieza a 150 m de altura, bajando a 5 m/s. Los 400 kg del depósito los hemos elegido nosotros."
+      },
+      "view_scene": "El módulo sobre el suelo lunar, al lado el depósito y la velocidad",
+      "view_chart": "Gráfico: altura según la velocidad, con el límite a partir del cual frenar ya no basta",
+      "view_cost": "Gráfico: combustible quemado según la altura de encendido",
+      "scene": {
+        "lit": "Encendido a {{at}} m",
+        "tank": "Depósito",
+        "speed": "Velocidad",
+        "faster": "Cámara rápida {{rate}}×"
+      },
+      "play": {
+        "title": "Pose el módulo",
+        "hint": "¿A qué altura hay que encender el motor para quemar lo menos posible? Después, pilote a mano.",
+        "caption": "La marca de la velocidad está en 3 m/s: para tanto se construyeron las patas del módulo Apolo. Si el módulo sube, la velocidad es negativa. Si va más rápido de lo que alcanza la barra, solo lo muestra el número.",
+        "pilot": "¿Quién pilota?",
+        "plan": "Según plan",
+        "hand": "A mano",
+        "at_once": "Encender ya",
+        "last_moment": "En el último momento",
+        "second_late": "Un segundo tarde",
+        "engine_on": "Motor sí",
+        "engine_off": "Motor no",
+        "ignition": "Altura de encendido",
+        "ignition_hint": "Hasta aquí el módulo cae libremente. Luego frena a todo empuje hasta 1 m/s y sigue bajando así hasta el suelo.",
+        "height": "Altura inicial",
+        "height_hint": "Para el Apolo 11, la última fase del alunizaje empezaba a unos 150 m de altura.",
+        "start_speed": "Velocidad inicial",
+        "start_speed_hint": "En vertical hacia abajo.",
+        "thrust": "Empuje máximo",
+        "thrust_hint": "43,6 kN era lo máximo que daba el motor del Apolo en servicio. El módulo lleno de esta página pesa 12 kN en la Luna.",
+        "fuel": "Combustible en el depósito",
+        "fuel_hint": "Combustible y oxidante juntos. Con más, el módulo también pesa más.",
+        "height_tile": "Altura",
+        "speed_tile": "Velocidad de bajada",
+        "time_tile": "Tiempo de vuelo",
+        "used_tile": "Quemado",
+        "paid_tile": "Hecho por el motor",
+        "second_tile": "Un segundo flotando",
+        "least_tile": "Plan más ahorrador",
+        "status": {
+          "fall": "Caída libre. El motor se enciende a {{at}} m de altura.",
+          "never": "Caída libre. El motor sigue apagado.",
+          "off": "El motor está apagado. La Luna tira del módulo hacia abajo.",
+          "full": "A todo empuje.",
+          "hold": "El módulo baja a 1 m/s. Cada segundo cuesta unos {{kg}} kg.",
+          "dry": "El depósito está vacío, ya nada frena.",
+          "landed": "Posado a {{v}} m/s tras {{t}} s. Quemado: {{kg}} kg.",
+          "spared": "Encendido en el último momento, serían solo {{kg}} kg.",
+          "sparing": "En este modelo apenas se puede con menos.",
+          "crash_unlit": "El motor no se encendió: impacto a {{v}} m/s.",
+          "crash_dry": "El depósito se vació antes de llegar abajo: impacto a {{v}} m/s.",
+          "crash_late": "No quedaba camino suficiente para frenar: impacto a {{v}} m/s.",
+          "crash_hand": "Impacto a {{v}} m/s. Las patas están hechas para 3 m/s.",
+          "hopeless": "Desde aquí no se puede: se encienda cuando se encienda el motor, el módulo llega más rápido de lo que aguantan las patas.",
+          "try": "Fije una altura de encendido.",
+          "gentlest": "Aun así se puede: encendiéndolo a {{at}} m de altura, el módulo se posa a {{v}} m/s, y eso lo aguantan las patas."
+        }
+      },
+      "chart": {
+        "axis_height": "Altura, m",
+        "axis_speed": "Velocidad de bajada, m/s",
+        "too_late": "demasiado tarde",
+        "caption": "El vuelo empieza arriba a la izquierda. En la zona de color ni el empuje máximo basta ya para llegar a 1 m/s a tiempo, calculado con el depósito lleno."
+      },
+      "trick": {
+        "axis_fuel": "Quemado, kg",
+        "axis_height": "Altura de encendido, m",
+        "late": "tarde",
+        "lands": "posado",
+        "dry": "sin combustible",
+        "caption": "Lo que quema el módulo de esta página, con 400 kg en el depósito, según la altura a la que se enciende el motor. En las zonas de color se estrella."
+      },
+      "sweet": {
+        "time": "En la Luna el motor tiene dos tareas: quitar la velocidad con la que llega el módulo y todo lo que la Luna añade por el camino. La Luna añade 1,6 m/s cada segundo, tanto si el módulo cae como si frena o flota. Por eso, a este módulo cada segundo le cuesta unos 4 kg. Ahorrar es llegar abajo deprisa.",
+        "moment": "Por eso lo más ahorrador es caer y frenar a fondo en el último momento. Desde 150 m, el motor se enciende entonces a 43,4 m de altura y quema 62 kg. Si se enciende ya a 100 m, son 350 kg, y desde unos 112 m los 400 kg ya no alcanzan. Pero el último momento no perdona: un segundo después, el módulo se estrella a 15 m/s, es decir, a 56 km/h.",
+        "apollo": "El Apolo 11 no voló tan justo. La tripulación se tomó 148 segundos para los últimos 150 m, buscando un sitio sin cráteres ni rocas. En este modelo, solo ese tiempo cuesta unos 610 kg, unas diez veces el alunizaje más ahorrador. Según el informe de la NASA, al posarse quedaba combustible para otros 40 a 50 segundos."
+      },
+      "model": {
+        "intro": "Un motor lanza gas hacia abajo y se impulsa en él. Cuánta velocidad puede quitarle al módulo depende solo de lo rápido que sale el gas y de qué parte de la masa se quema.",
+        "rocket": "La ecuación del cohete. El gas de este motor sale a unos 2990 m/s.",
+        "law": "Lo que hace el motor debe cubrir dos cosas: la velocidad que falta al final y la que la Luna añade durante todo el vuelo. El principio y el final están dados, así que solo cuenta el tiempo. Vale para cualquier vuelo, también para el manual.",
+        "second": "Esto quema cada segundo un módulo que mantiene su velocidad. Con el depósito lleno, aquí son 4,0 kg.",
+        "meaning": "El alunizaje es más breve si el módulo primero cae libremente y luego frena a todo empuje hasta el suelo. Que así también se quema lo mínimo lo demostró J. S. Meditch en 1964 para el alunizaje.",
+        "latest": "El último momento, si se mantiene fija la masa: en el recorrido de frenado, el empuje debe absorber la energía de la altura y la del movimiento. A mano salen 43,5 m. Contando el combustible que se quema, son 43,4 m.",
+        "weak": "Un motor más débil tarda más y debe encenderse antes: con 20 kN son 95 m de altura y 82 kg.",
+        "to_staging": "Lo que exige la ecuación del cohete en el despegue lo muestra",
+        "to_parachute": "Cómo se hace donde el aire frena lo muestra"
+      },
+      "computed": {
+        "system": "Así cambian la velocidad, el camino y la masa a todo empuje. Las tres se escriben en forma cerrada; no hacen falta pequeños pasos de tiempo.",
+        "legs": "El vuelo planeado tiene como mucho cuatro tramos: caída libre, empuje máximo, bajada a 1 m/s y, si el depósito está vacío, otra vez caída libre. Dónde acaba cada uno se busca dividiendo por la mitad. A mano, la página calcula imagen a imagen con las mismas fórmulas.",
+        "chosen": "De los informes de la NASA proceden el empuje, la velocidad del gas, los 3 m/s de las patas y las 7 toneladas que pesaba el Apolo 11 al posarse sin lo que quedaba en los depósitos. La altura y la velocidad iniciales están redondeadas: el plan preveía 4,9 m/s hacia abajo a 152 m de altura.",
+        "left_out": "Se omite el movimiento lateral: a esta altura el Apolo aún avanzaba a unos 17 m/s, y por eso volaba inclinado. El motor real solo podía regularse entre el 10 y el 60 por ciento o funcionar a tope; a bajo régimen quemaba algo más. También faltan el tiempo de encendido, el polvo y la forma del suelo."
+      },
+      "symbols": {
+        "dv": "cambio de velocidad hecho por el motor",
+        "ve": "velocidad del gas, unos 2990 m/s",
+        "m0": "masa inicial",
+        "m": "masa del módulo en ese momento",
+        "v0": "velocidad de bajada inicial",
+        "v": "velocidad de bajada",
+        "g": "aceleración de la gravedad en la Luna, 1,625 m/s²",
+        "h0": "altura inicial",
+        "v1": "velocidad tras frenar, 1 m/s",
+        "F": "empuje máximo",
+        "hz": "última altura de encendido posible",
+        "t": "tiempo desde el principio",
+        "mdot": "masa quemada por segundo",
+        "va": "velocidad en el encendido",
+        "ma": "masa en el encendido",
+        "tb": "tiempo desde el encendido",
+        "s": "camino hacia abajo desde el encendido",
+        "q": "masa quemada por segundo a todo empuje"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "moonlanding_dv": "cambio de velocidad hecho por el motor",
+        "moonlanding_ve": "velocidad del gas, unos 2990 m/s",
+        "moonlanding_m0": "masa inicial",
+        "moonlanding_g": "aceleración de la gravedad en la Luna, 1,625 m/s²",
+        "moonlanding_v0": "velocidad de bajada inicial",
+        "moonlanding_h0": "altura inicial",
+        "moonlanding_v1": "velocidad tras frenar, 1 m/s",
+        "moonlanding_F": "empuje máximo",
+        "moonlanding_hz": "última altura de encendido posible",
+        "moonlanding_t": "duración",
+        "moonlanding_mb": "combustible quemado",
+        "moonlanding_m1": "masa con el depósito vacío",
+        "moonlanding_v": "velocidad en el suelo",
+        "moonlanding_hd": "altura a la que se vacía el depósito",
+        "moonlanding_ts": "tiempo a 1 m/s hasta vaciar el depósito",
+        "moonlanding_tb": "duración del frenado",
+        "moonlanding_sb": "camino durante el frenado"
+      },
+      "cases": {
+        "moonlanding": {
+          "seconds": {
+            "title": "16 segundos más: 26 m/s",
+            "setting": "El módulo baja desde 16 m a 1 m/s, es decir, durante 16 s.",
+            "reads": "Lo que hace el motor; comparado con el suplemento del plan del Apolo 11 para 120 en vez de 104 segundos.",
+            "why": "Comprueba que cada segundo de vuelo cuesta 1,6 m/s. La NASA calculaba en pies por segundo enteros, por eso se admite medio por ciento."
+          },
+          "margin": {
+            "title": "32 segundos de reserva: 137 kg",
+            "setting": "El módulo baja desde 32 m a 1 m/s, es decir, durante 32 s.",
+            "reads": "El combustible quemado; comparado con la reserva del plan del Apolo 11, 301 libras para 32 segundos.",
+            "why": "Comprueba juntas la masa y la velocidad del gas con un número de la NASA. El motor real a bajo régimen quemaba algo más que el modelo, por eso se admite un 10 %."
+          },
+          "rocket": {
+            "title": "100 segundos bajando: 392 kg",
+            "setting": "El módulo baja desde 100 m a 1 m/s hasta el suelo.",
+            "reads": "El combustible quemado según la ecuación del cohete.",
+            "why": "Comprueba que el módulo se aligera por el camino y necesita cada vez menos."
+          },
+          "fall": {
+            "title": "Sin motor: 22,6 m/s",
+            "setting": "El módulo empieza a 150 m de altura a 5 m/s. El motor sigue apagado.",
+            "reads": "La velocidad del impacto según la ley de la caída libre.",
+            "why": "Comprueba la caída libre con la gravedad de la Luna."
+          },
+          "latest": {
+            "title": "El último momento: 43,4 m",
+            "setting": "El módulo empieza a 150 m de altura a 5 m/s, el empuje es de 43,6 kN, el depósito está lleno.",
+            "reads": "La altura de encendido más baja desde la que el módulo aún llega al suelo a 1 m/s.",
+            "why": "Comprueba el frenado por la energía, sin el tiempo. A mano la masa no cambia; en realidad baja casi un 1 % al frenar; por eso se admite medio por ciento.",
+            "step": "El empuje trabaja a lo largo de la altura de encendido; la gravedad, a lo largo de toda la altura. Juntos cambian la energía cinética: F · h_z = m · g · h₀ + ½ · m · (v₀² − v₁²). Despejando h_z queda la fórmula."
+          },
+          "empty": {
+            "title": "Encendido ya: 12,6 m/s",
+            "setting": "El motor se enciende ya a 150 m de altura, en el depósito hay 400 kg.",
+            "reads": "La velocidad del impacto, después de vaciarse el depósito.",
+            "why": "Comprueba juntos el frenado, el descenso y la caída. A mano la masa no cambia durante el segundo que dura el frenado, por eso se admite una milésima.",
+            "step": "Los 400 kg dan para 165,8 m/s. De ellos, 4 m/s se van en frenar de 5 a 1 m/s; el resto aguanta la gravedad: al frenar y luego al bajar a 1 m/s. Quedan así 48,6 m, que el módulo cae libremente partiendo de 1 m/s."
+          }
+        }
+      }
+    }
+  }
+}

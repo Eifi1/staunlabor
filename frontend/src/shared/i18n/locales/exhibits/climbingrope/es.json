@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "climbingrope": {
+      "at": {
+        "weights": "Dos pesos iguales cuelgan de cuerdas del mismo tipo, cada una atada a un punto fijo. A la izquierda el peso cae poco y hay poca cuerda. A la derecha cae cuatro veces más, con cuatro veces más cuerda.",
+        "play": "Deje caer los dos y compare con cuánta fuerza tiran las cuerdas. Después dé más cuerda, o tome una que apenas se estire."
+      },
+      "view_scene": "Dos pesos en cuerdas: la caída, el estiramiento y el tirón",
+      "view_chart": "Tirón de ambas cuerdas desde que se tensan hasta el punto más bajo",
+      "view_metres": "Ambas cuerdas divididas en metros, con la parte de caída de cada uno",
+      "view_ropes": "Tirón máximo según el factor de caída, con cuerda de escalada y estática",
+      "scene": {
+        "fall": "{{fall}} m de caída",
+        "rope": "con {{rope}} m de cuerda",
+        "pull": "La cuerda tira con {{kn}} kN",
+        "stretch": "estirada {{m}} m"
+      },
+      "play": {
+        "title": "Dos caídas, una junto a otra",
+        "hint": "Primero déjelos caer. Luego elija «Más cuerda»: el peso de la derecha cae entonces tanto como el de la izquierda, pero con más cuerda.",
+        "drop": "Dejar caer",
+        "skip": "Al final",
+        "factor": "Igual por metro",
+        "more_rope": "Más cuerda",
+        "climbing": "Cuerda de escalada",
+        "static": "Cuerda estática",
+        "caption": "Izquierda y derecha están a la misma escala. Franja clara: caída libre; franja intensa: estiramiento de la cuerda. Columna: con cuánta fuerza tira la cuerda en ese momento, en kN. La película va a la mitad de la velocidad de la caída y termina en el punto más bajo. Los pesos no están a escala.",
+        "left_fall": "Caída a la izquierda",
+        "right_fall": "Caída a la derecha",
+        "fall_hint": "Lo que cae el peso hasta que la cuerda se tensa. No puede ser más del doble de la cuerda: de un largo por encima del punto fijo a un largo por debajo.",
+        "left_rope": "Cuerda a la izquierda",
+        "right_rope": "Cuerda a la derecha",
+        "rope_hint": "Cuánta cuerda hay entre el peso y el punto fijo, medida sin estirar. Si la cuerda queda corta para la caída, la página acorta también la caída.",
+        "stiffness": "Rigidez de la cuerda",
+        "stiffness_hint": "La fuerza que en el modelo estiraría la cuerda hasta el doble de su longitud. Marcas: 24 kN para una cuerda de escalada, 39,2 kN para una estática.",
+        "mass": "Masa del peso",
+        "mass_hint": "Igual en ambos lados. En el ensayo normalizado de cuerdas simples el peso tiene 80 kg.",
+        "left_pull": "Tirón máximo, izquierda",
+        "right_pull": "Tirón máximo, derecha",
+        "left_brake": "Tiempo de frenado, izquierda",
+        "right_brake": "Tiempo de frenado, derecha",
+        "left_speed": "Velocidad al tensarse, izquierda",
+        "right_speed": "Velocidad al tensarse, derecha",
+        "test_tile": "La misma cuerda en el ensayo normalizado",
+        "test_stretch": "Estiramiento en el ensayo normalizado",
+        "status": {
+          "falling": "Los dos pesos se soltaron en el mismo instante.",
+          "same": "Las dos cuerdas tiran igual, con {{kn}} kN: a izquierda y derecha tocan unos {{factor}} m de caída a cada metro de cuerda.",
+          "left": "La cuerda izquierda tira más: {{left}} kN frente a {{right}} kN. A la izquierda tocan {{left_factor}} m de caída a cada metro de cuerda; a la derecha, {{right_factor}} m.",
+          "right": "La cuerda derecha tira más: {{right}} kN frente a {{left}} kN. A la derecha tocan {{right_factor}} m de caída a cada metro de cuerda; a la izquierda, {{left_factor}} m."
+        }
+      },
+      "chart": {
+        "up": "Tirón de la cuerda (kN)",
+        "along": "Tiempo desde que la cuerda se tensa (s)",
+        "left": "izquierda",
+        "right": "derecha",
+        "caption": "El tirón de cada cuerda hasta que el peso se detiene en el punto más bajo (punto). Con más cuerda, frenar dura más."
+      },
+      "metres": {
+        "row": "{{fall}} m de caída, repartidos en {{rope}} m de cuerda",
+        "caption": "Cada casilla es un metro de cuerda. El relleno muestra cuánta caída le toca; una casilla llena sería 1 m. Aquí son 0,8 m, a la izquierda y a la derecha."
+      },
+      "ropes": {
+        "up": "Tirón máximo (kN)",
+        "along": "Factor de caída",
+        "limit": "Norma: máximo 12 kN",
+        "static": "Estática",
+        "climbing": "Cuerda de escalada",
+        "caption": "El modelo para 80 kg. Puntos: el ensayo de la norma con un factor de caída de 1,77. En él una cuerda de escalada puede tirar con 12 kN como máximo; ese límite no rige para cuerdas estáticas."
+      },
+      "sweet": {
+        "trick": "Imagine la cuerda cortada en metros. Todos tiran del mismo peso y se estiran por igual, así que se reparten la caída. A la izquierda se reparten 4 m entre 5 trozos; a la derecha, 16 m entre 20. A cada trozo le tocan 0,8 m y no nota diferencia. Por eso ambas cuerdas tiran con 6,33 kN, unas ocho veces más que con el peso en reposo.",
+        "stretch": "Para ello la cuerda tiene que estirarse: necesita recorrido para frenar el peso con suavidad. En el modelo, la cuerda larga de escalada se estira 5,3 m. Una cuerda estática cedería solo 4,0 m en la misma caída y tiraría con 7,85 kN, cerca de un cuarto más.",
+        "deep": "Solo el tirón de la cuerda es igual. La caída larga es el doble de rápida, 64 en vez de 32 km/h, y a quien choca con la roca por el camino no le ayuda ninguna cuerda."
+      },
+      "model": {
+        "intro": "El modelo toma la cuerda como un muelle. Su rigidez depende de la longitud: una cuerda el doble de larga cede el doble con el mismo tirón. La fuerza M, en cambio, solo depende del tipo de cuerda. En el modelo estiraría la cuerda hasta el doble, sea corta o larga. Un kilonewton, kN, es lo que pesan algo más de 100 kg.",
+        "energy": "En el punto más bajo el peso está quieto. A la izquierda está la energía que ha perdido en todo el recorrido, la caída h y el estiramiento x. A la derecha, la que ahora guarda la cuerda estirada.",
+        "peak": "De ahí sale el tirón máximo. De la caída y la cuerda solo queda su proporción f, el factor de caída: cuántos metros de caída tocan a cada metro de cuerda.",
+        "numbers": "Al comienzo f vale 0,8 en ambos lados, y ambas cuerdas tiran con 6,33 kN. Si también a la derecha el peso cae solo 4 m, pero con 20 m de cuerda, f baja a 0,2 y el tirón a 3,64 kN.",
+        "root": "El tirón crece más despacio que el factor. Del factor máximo, 2, a 0,5, la cuarta parte, baja de 9,50 a 5,19 kN, solo a cerca de la mitad. E incluso sin caída libre, con f = 0, la cuerda tira con el doble del peso si este se cuelga de golpe.",
+        "momentum": "A la izquierda está el ímpetu con el que el peso cae en la cuerda, masa por velocidad. La cuerda debe quitárselo todo: con el tirón Z, en lo que supera al peso, sumado durante el tiempo T.",
+        "momentum_numbers": "La caída larga trae el doble de ímpetu, 1417 en vez de 709 kg·m/s. La cuerda larga dispone del doble de tiempo, 0,44 en vez de 0,22 s. Así basta el mismo tirón.",
+        "test": "Las cuerdas de escalada se ensayan con una caída dura: 80 kg caen 4,6 m con 2,6 m de cuerda, factor 1,77 (según Wikipedia; otras fuentes dan longitudes algo distintas). La primera vez la cuerda puede tirar con 12 kN como máximo y estirarse un 40 % como máximo. En el modelo, la cuerda de escalada de la página llega a 9,0 kN y 37 %.",
+        "static": "Una cuerda estática debe estirarse poco, por ejemplo para poder subir por ella sin rebotes: un 2,5 % como máximo cuando la carga pasa de 50 a 150 kg. Para esos 100 kg más, M resulta de 39,2 kN o más. En el mismo ensayo tiraría en el modelo con 11,2 kN, y la cuerda de escalada de la página con 9,0 kN.",
+        "slow": "Ese 2,5 % se mide despacio. En una caída la cuerda es más rígida: una cuerda de escalada que se estira el 10 % permitido cuando la carga pasa de 5 a 80 kg daría, tirando despacio, solo 7,4 kN para M en vez de 24 kN. Así que en una caída la cuerda estática probablemente tire aún más de lo calculado aquí.",
+        "real": "Al escalar, las fuerzas suelen ser menores que en este ensayo: los cuerpos ceden, el arnés se deforma, la cuerda desliza por el aparato de seguro. Si desliza, cuenta también la profundidad de la caída. El rozamiento en los mosquetones actúa al revés, pues entonces solo una parte de la cuerda se estira del todo. No hemos encontrado caídas medidas con el mismo factor y distinta profundidad; que tiran igual lo dice el modelo.",
+        "bungee": "Una cuerda que se estira mucho más y rebota:",
+        "egg": "También un huevo sobrevive si tiene recorrido para frenar:"
+      },
+      "computed": {
+        "system": "El peso cae libremente hasta que la cuerda se tensa. Después oscila como en un muelle, y la página sigue esa oscilación hasta el punto más bajo. Todo se resuelve de forma cerrada y se calcula de nuevo con cada ajuste.",
+        "motion": "Esto se ha estirado la cuerda t segundos después de tensarse. La primera parte viene del peso, la segunda de la velocidad. El punto más bajo se alcanza donde x deja de crecer.",
+        "left_out": "Se omiten: lo que ceden el cuerpo, el arnés y el nudo, la cuerda que desliza, el rozamiento en los mosquetones, la masa de la cuerda y el aire. Una cuerda real no se estira exactamente en proporción al tirón, y absorbe la mayor parte del rebote. Por eso la película termina en el punto más bajo. El cálculo explica el principio y no sirve de ayuda para escalar."
+      },
+      "symbols": {
+        "F": "tirón máximo de la cuerda",
+        "m": "masa del peso",
+        "g": "aceleración de la gravedad, 9,80665",
+        "M": "rigidez del tipo de cuerda: la fuerza que la estiraría al doble de su longitud",
+        "L": "longitud de la cuerda sin estirar",
+        "h": "caída hasta que la cuerda se tensa",
+        "x": "estiramiento de la cuerda",
+        "f": "factor de caída: metros de caída por metro de cuerda",
+        "v": "velocidad cuando la cuerda se tensa",
+        "T": "tiempo desde que la cuerda se tensa hasta el punto más bajo",
+        "Z": "tirón de la cuerda en cada instante",
+        "t": "tiempo desde que la cuerda se tensó",
+        "xt": "estiramiento de la cuerda en el instante t",
+        "omega": "ritmo de la oscilación (frecuencia angular)"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "climbingrope_F": "tirón máximo de la cuerda",
+        "climbingrope_m": "masa del peso",
+        "climbingrope_g": "aceleración de la gravedad, 9,80665",
+        "climbingrope_M": "rigidez del tipo de cuerda: la fuerza que la estiraría al doble de su longitud",
+        "climbingrope_L": "longitud de la cuerda sin estirar",
+        "climbingrope_h": "caída hasta que la cuerda se tensa",
+        "climbingrope_x": "estiramiento de la cuerda"
+      },
+      "cases": {
+        "climbingrope": {
+          "generic": {
+            "title": "Una caída corriente: 3,2 m de estiramiento",
+            "setting": "80 kg caen 2 m con 30 m de cuerda, rigidez 24 kN, en ambos lados.",
+            "reads": "Diapositivas de un curso del MIT (2006), con la cuerda como simple muelle: estiramiento 3,2 m.",
+            "why": "Comprueba el estiramiento y la rigidez con un ejemplo ajeno. Allí g está redondeada a 10 m/s²; la página da 3,19 m."
+          },
+          "same": {
+            "title": "Diez veces más caída y más cuerda: el mismo tirón",
+            "setting": "Izquierda: 0,61 m de caída con 1,22 m de cuerda (2 y 4 pies); derecha: 6,1 m con 12,2 m (20 y 40 pies).",
+            "reads": "Beverly y Attaway: el tirón máximo de una cuerda de escalada depende de la proporción entre longitud de cuerda y altura de caída. 2 pies con 4 y 20 pies con 40 tienen el mismo factor.",
+            "why": "Comprueba la respuesta a la pregunta de la página: el tirón de la derecha dividido por el de la izquierda. Es una afirmación de la fuente, no una medida."
+          },
+          "zero": {
+            "title": "Sin caída, y aun así el doble del peso",
+            "setting": "Caída de 0 m en ambos lados, 5 m y 20 m de cuerda, 80 kg.",
+            "reads": "Wikipedia: incluso con h = 0 el tirón máximo es 2mg, porque el peso carga la cuerda de golpe.",
+            "why": "Comprueba el extremo inferior del control: el tirón de la izquierda dividido por el peso."
+          },
+          "quarter": {
+            "title": "Un cuarto del factor de caída: más o menos la mitad del tirón",
+            "setting": "10 m de caída en ambos lados, a la izquierda con 5 m de cuerda (factor 2), a la derecha con 20 m (factor 0,5).",
+            "reads": "Coley y Kirkpatrick: para reducir la fuerza a la mitad, el factor de caída tendría que bajar a la cuarta parte.",
+            "why": "Comprueba cómo crece el tirón con el factor. La regla práctica omite el peso, que ambas cuerdas sostienen de todos modos; por eso la página da 0,55 en vez de 0,5."
+          },
+          "static": {
+            "title": "La cuerda estática en el ensayo de las de escalada: 11,2 kN",
+            "setting": "80 kg, izquierda 4,6 m de caída con 2,6 m de cuerda, derecha 46 m con 26 m, rigidez 39,2 kN.",
+            "reads": "UIAA 110: como máximo un 2,5 % de estiramiento con 150 kg, medido desde una precarga de 50 kg. Wikipedia: la caída de ensayo y la energía en el punto más bajo.",
+            "why": "Comprueba el tirón de una cuerda que se estira poco. La cuerda de escalada de la página llega a 9,0 kN en la misma caída.",
+            "step": "De 50 a 150 kg hay 100 kg más; si estiran la cuerda un 2,5 %, M = 39,2 kN. Con ello se busca, dividiendo por la mitad sesenta veces, el punto más bajo en el que la energía perdida por el peso iguala la de la cuerda. El estiramiento allí, por M entre L, da 11,2 kN."
+          },
+          "braking": {
+            "title": "Cuatro veces más cuerda: 0,44 s para frenar",
+            "setting": "Las dos caídas del comienzo; se comprueba el tiempo de la derecha, 16 m de caída con 20 m de cuerda.",
+            "reads": "MIT: la cuerda como simple muelle de rigidez M/L. Wikipedia: el tirón es la constante del muelle por el estiramiento.",
+            "why": "Comprueba la fórmula del movimiento, que sigue también la película. A la izquierda son 0,22 s, la mitad.",
+            "step": "Fuerza igual a masa por aceleración, con el peso hacia abajo y el tirón M/L · x hacia arriba. Se calcula en pasos de una cienmilésima de segundo hasta que la velocidad es cero: a los 0,442 s."
+          }
+        }
+      }
+    }
+  }
+}

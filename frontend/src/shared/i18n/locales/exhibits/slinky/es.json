@@ -1,0 +1,130 @@
+{
+  "experiments": {
+    "slinky": {
+      "at": {
+        "hang": "Un slinky, un largo muelle helicoidal de metal, cuelga de una mano. Su propio peso lo estira hasta 1,26 m: arriba las espiras quedan muy separadas, abajo descansan unas sobre otras.",
+        "drop": "La mano suelta. El extremo superior baja disparado, las espiras se cierran una tras otra, y el extremo inferior se queda en el aire, como si nadie hubiera soltado. Solo cuando las espiras cerradas llegan abajo cae el slinky entero."
+      },
+      "view": "El slinky en la mano, visto de lado, con sus extremos superior e inferior y su centro de masas",
+      "play": {
+        "title": "Soltar el slinky",
+        "hint": "Suelte y mire a cámara lenta. Las espiras que descansan unas sobre otras van en color; la línea discontinua marca dónde colgaba el extremo inferior; el punto mayor, el centro de masas. Debajo, las alturas del extremo superior, del centro de masas y del extremo inferior, hasta donde ha llegado el tiempo.",
+        "let_go": "Soltar",
+        "hang": "Volver a colgar",
+        "clock": "t = {{t}} s",
+        "top": "Extremo superior",
+        "centre": "Centro de masas",
+        "bottom": "Extremo inferior"
+      },
+      "figures": {
+        "length": "Cuelga",
+        "closed": "Espiras cerradas abajo",
+        "waits": "El extremo inferior espera"
+      },
+      "chart": {
+        "height": "Altura respecto a la mano",
+        "time": "Tiempo desde que se suelta",
+        "collapse": "t_c",
+        "stone": "Una piedra soltada en el centro de masas"
+      },
+      "change": {
+        "title": "Modificar el aparato",
+        "hint": "Masa y constante elástica de todo el slinky. La pretensión que mantiene juntas sus espiras se queda en 0,24 N, y su longitud cerrado, en 58 mm.",
+        "mass": "Masa",
+        "stiffness": "Constante elástica"
+      },
+      "model": {
+        "intro": "Cada trozo del slinky colgado soporta el peso de todo lo que cuelga debajo. Arriba es casi todo el slinky, por eso las espiras están allí muy separadas; hacia abajo es cada vez menos. Donde baja de la pretensión, la fuerza que hace falta para separar dos espiras, se quedan unas sobre otras.",
+        "open": "Hasta esta fracción de la masa, contada desde arriba, las espiras están abiertas: allí el peso de debajo ha bajado hasta la pretensión. En el slinky de esta página es el 89 %; abajo descansan unas 10 espiras unas sobre otras.",
+        "length": "Hasta aquí debajo de la mano llega el slinky colgado: ℓ₁ cerrado, más el estiramiento de la parte abierta, mayor arriba. Cross y Wheatland lo dan como su ec. (11).",
+        "release": "Cuando la mano suelta, al principio solo cambia algo arriba. La espira superior baja de golpe y choca con la siguiente, las dos juntas con la tercera, y así sucesivamente: un frente de espiras cerradas recorre el slinky hacia abajo. Por debajo de él todo cuelga como antes, porque cada trozo sigue sostenido por el de encima exactamente como antes.",
+        "collapse": "Cuándo llega el frente abajo lo calculan Cross y Wheatland a partir del momento lineal: en cada instante las espiras cerradas tienen exactamente el momento que el peso de todo el slinky les ha dado hasta entonces. De ahí sale su ec. (18).",
+        "centre": "Entre las espiras todas las fuerzas se anulan por pares; desde fuera solo actúa el peso. Por eso el centro de masas cae como una piedra desde el primer instante, ec. (19).",
+        "left": "Lo que el modelo deja fuera: el aire; cualquier balanceo o torsión del slinky; la mano, que aquí suelta al instante y sin tirón. Un slinky real cierra sus espiras a lo largo de unas cuantas espiras detrás del frente; aquí el frente es tan nítido como cortos son los trozos del cálculo."
+      },
+      "symbols": {
+        "m": "la masa de todo el slinky",
+        "g": "la aceleración de la gravedad",
+        "xi1": "la fracción de la masa, contada desde arriba, con espiras abiertas",
+        "f1": "la pretensión: la fuerza que separa dos espiras",
+        "XB": "a qué distancia debajo de la mano cuelga el extremo inferior",
+        "l1": "la longitud del slinky cerrado",
+        "k": "la constante elástica de todo el slinky, con las espiras abiertas",
+        "tc": "el tiempo desde que se suelta hasta que el frente llega abajo",
+        "xS": "a qué distancia debajo de la mano está el centro de masas",
+        "XS": "lo mismo, colgado",
+        "t": "el tiempo desde que se suelta",
+        "xi": "a qué distancia debajo de la mano está el punto material i",
+        "mi": "su masa: un trozo, medio trozo en cada extremo",
+        "Fi": "la tracción en el trozo i, entre los puntos i − 1 e i",
+        "di": "la longitud del trozo i",
+        "n": "el número de trozos, 43",
+        "Pi": "el empuje de las espiras que descansan unas sobre otras en el trozo i",
+        "kc": "la constante elástica del contacto",
+        "cc": "la amortiguación del contacto"
+      },
+      "sweet": {
+        "stone": "El slinky en su conjunto cae como una piedra. En los 0,27 s que espera su extremo inferior, su centro de masas cae 0,36 m, exactamente lo mismo que una piedra en ese tiempo. El extremo superior cae en ese tiempo 1,20 m, hasta abajo del todo salvo el slinky cerrado; el inferior, nada.",
+        "wait": "A los {{tc}} s el frente llega al extremo inferior, según la fórmula de Cross y Wheatland; en la cadena de esta página empieza a caer a los {{chain}} s. Para entonces el centro de masas ha caído {{stone}} m.",
+        "heavier": "Más pesado o más blando, el slinky cuelga más largo y su extremo inferior espera más: t_c crece con la masa y disminuye con la constante elástica."
+      },
+      "computed": {
+        "chain": "El cálculo divide el slinky en 43 trozos de dos espiras cada uno, una cadena de 44 puntos materiales. Cada uno cae con g, tirado hacia arriba por el trozo de encima y hacia abajo por el de debajo. Un trozo tira con la pretensión f₁ y, más estirado, con n·k por metro.",
+        "contact": "Cuando dos puntos se acercan más de lo que miden las espiras cerradas, un muelle rígido con amortiguador los separa, nunca los junta. El amortiguador hace que las espiras que chocan se queden juntas, como en un slinky real. Sin él se pasarían el golpe como las bolas del péndulo de Newton, y el extremo inferior caería ya a los 0,19 s.",
+        "step": "El método de Runge-Kutta resuelve las 88 ecuaciones de primer orden: la posición y la velocidad de cada punto. El paso lo fijan los contactos rígidos, no el slinky: una quinta parte de una oscilación de dos espiras que descansan una sobre otra, 82 µs en el slinky de esta página, unos 3300 pasos hasta el choque abajo. La página calcula con los mismos pasos."
+      }
+    },
+    "checks": {
+      "cases": {
+        "slinky": {
+          "collapse": {
+            "title": "Hasta que el frente llega abajo",
+            "setting": "El slinky de la página, el slinky A de Cross y Wheatland: 215,5 g, 0,69 N/m, 58 mm cerrado, pretensión 0,24 N; soltado.",
+            "reads": "El frente de espiras cerradas alcanza el extremo inferior cerrado al cabo de t_c = √(m·ξ₁³/(3k)), ec. (18).",
+            "why": "Comprueba la cadena de la página frente a la solución cerrada: 0,26928 s según la fórmula; el extremo inferior de la cadena se ha movido un micrómetro a los 0,26958 s. El 0,11 % viene de los 43 trozos y de los contactos, que ceden un poco; se admite un 0,5 %.",
+            "step": "La primera fuente da t_c para la fracción ξ₁ con espiras abiertas. La segunda dice que las espiras solo se separan con más que la pretensión f₁ y que el slinky colgado está en reposo: cada trozo soporta el peso de debajo. Así que las espiras están cerradas donde ese peso queda por debajo de f₁: mg·(1 − ξ₁) = f₁, aquí ξ₁ = 0,8864."
+          },
+          "measured": {
+            "title": "Tanto como se midió",
+            "setting": "El mismo slinky: masa, longitud cerrado y espiras según la medida, k del ajuste de Cross y Wheatland a su caída, la pretensión elegida para que cuelgue 1,26 m, como se midió.",
+            "reads": "Cross y Wheatland dan para su slinky A un tiempo hasta el choque abajo de 0,27 s.",
+            "why": "Comprueba el modelo en un slinky real: 0,27 s calculados, un 0,16 % del valor de la tabla. La tabla da dos cifras, es decir ±0,005 s; se admite un 2 %."
+          },
+          "still": {
+            "title": "El extremo inferior espera",
+            "setting": "El mismo slinky, soltado; detenido a nueve décimas de t_c, a los 0,242 s.",
+            "reads": "El extremo inferior empieza a caer solo cuando lo alcanzan las espiras de arriba. Hasta entonces se ha movido 0 mm.",
+            "why": "Comprueba que en la cadena nada baja más deprisa que el frente: tras 2968 pasos el extremo inferior solo se ha movido por errores de redondeo, 4·10⁻¹³ mm; se admite un nanómetro.",
+            "step": "La primera fuente dice que el extremo inferior solo cae cuando lo alcanzan las espiras de arriba; la segunda, cuándo es eso: al cabo de t_c; la tercera, cómo se deduce ξ₁ de la pretensión, como en el primer caso. A 0,9·t_c el frente aún no ha llegado abajo."
+          },
+          "centre": {
+            "title": "El centro de masas cae como una piedra",
+            "setting": "El mismo slinky, soltado; detenido a los 0,2 s, antes de que caiga el extremo inferior.",
+            "reads": "El centro de masas cae con la aceleración de la gravedad desde el momento en que se suelta: x_com(t) = X_com + ½gt², ec. (19). A los 0,2 s son 196,1 mm.",
+            "why": "Comprueba que las fuerzas entre los trozos y en los contactos se anulan por pares: tras 2449 pasos el centro de masas de la cadena está exactamente ahí, con 4·10⁻¹⁵; se admite 10⁻⁹."
+          },
+          "hanging": {
+            "title": "Cuánto mide colgado",
+            "setting": "El mismo slinky, colgado, aún sin soltar.",
+            "reads": "Colgado, el slinky llega hasta X_B = ℓ₁ + mg·ξ₁²/(2k) por debajo de la mano, ec. (11): muy estirado arriba, cerrado abajo.",
+            "why": "Comprueba la cadena colgada de la que parte cada caso: 1,26133 m según la fórmula, 1,26131 m en la cadena. Los 10⁻⁵ vienen del trozo en el que las espiras empiezan a tocarse y de los contactos, que ceden un poco; se admite 10⁻⁴.",
+            "step": "Como en el primer caso: ξ₁ de mg·(1 − ξ₁) = f₁."
+          }
+        }
+      },
+      "symbols": {
+        "slinky_tc": "tiempo desde que se suelta hasta que el frente llega abajo",
+        "slinky_m": "masa del slinky",
+        "slinky_xi1": "fracción de la masa con espiras abiertas",
+        "slinky_k": "constante elástica de todo el slinky",
+        "slinky_f1": "pretensión, la fuerza que separa dos espiras",
+        "slinky_xB": "posición del extremo inferior debajo de la mano",
+        "slinky_xcom": "posición del centro de masas debajo de la mano",
+        "slinky_Xcom": "la misma, colgado",
+        "slinky_t": "tiempo desde que se suelta",
+        "slinky_XB": "longitud del slinky colgado",
+        "slinky_l1": "longitud del slinky cerrado"
+      }
+    }
+  }
+}

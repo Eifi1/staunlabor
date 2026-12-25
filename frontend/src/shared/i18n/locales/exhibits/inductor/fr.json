@@ -1,0 +1,204 @@
+{
+  "experiments": {
+    "inductor": {
+      "at": {
+        "build": "Une grande bobine de nombreuses spires de fil est montée sur un axe muni d’une manivelle. Deux fils mènent à un appareil de mesure dont le zéro est au milieu.",
+        "turn": "Tournez la manivelle, et l’aiguille oscille de part et d’autre, une fois de chaque côté à chaque tour. Il n’y a d’aimant nulle part : le seul, c’est la Terre.",
+        "axle": "L’axe se règle : vertical, horizontal du nord au sud ou de l’est à l’ouest. L’aiguille ne dévie pas aussi loin dans chaque cas."
+      },
+      "view": "La bobine sur son axe au-dessus d’une rose des vents, avec la manivelle, la flèche du champ terrestre et ses parties le long de l’axe et en travers",
+      "play": {
+        "title": "Tourner la manivelle",
+        "hint": "Saisissez la manivelle et faites-la tourner en rond, ou réglez une vitesse. Choisissez un axe et regardez jusqu’où dévie l’aiguille.",
+        "axle": "Axe",
+        "axle_vertical": "Vertical",
+        "axle_north_south": "Nord–sud",
+        "axle_east_west": "Est–ouest",
+        "axle_field": "Le long du champ",
+        "north": "N",
+        "east": "E",
+        "south": "S",
+        "west": "O",
+        "meter": "L’appareil de mesure, le zéro au milieu, jusqu’à ±{{range}} mA",
+        "crank": "Manivelle",
+        "crank_at": "{{speed}} tours par seconde",
+        "scope": "La tension de la bobine au cours des quatre dernières secondes, jusqu’à ±{{range}} mV",
+        "caption": "En haut la bobine, vue du sud-ouest et d’en haut. B est le champ terrestre, B⊥ sa partie en travers de l’axe – elle seule traverse jamais la bobine –, en tirets la partie le long de l’axe. En dessous, l’appareil de mesure, la manivelle à tourner et la tension des quatre dernières secondes, jusqu’à ±{{range}} mV.",
+        "speed": "Vitesse",
+        "turns_unit": "tr/s",
+        "speed_hint": "Tours par seconde, réguliers. Lâchez la manivelle, et elle continue à la vitesse à laquelle vous l’avez tournée en dernier.",
+        "azimuth": "Direction de l’axe",
+        "azimuth_hint": "Mesurée depuis le nord vers l’est : à 0° l’axe est nord–sud, à 90° est–ouest.",
+        "dip": "Inclinaison de l’axe",
+        "dip_hint": "De combien l’extrémité de l’axe pointe sous l’horizontale dans sa direction : à 0° il est horizontal, à 90° vertical ; en négatif, l’extrémité se relève.",
+        "status_vertical": "Axe vertical : la bobine coupe la partie horizontale du champ, {{b}} µT.",
+        "status_north_south": "Axe nord–sud : la bobine coupe la partie verticale du champ et la petite partie vers l’est, {{b}} µT.",
+        "status_east_west": "Axe est–ouest : la bobine coupe la partie vers le nord et la partie verticale, {{b}} µT – presque tout le champ.",
+        "status_field": "Axe le long du champ : la bobine n’en coupe rien, et l’aiguille reste immobile.",
+        "status_own": "En travers de cet axe se trouvent {{b}} µT des {{total}} µT du champ.",
+        "off_scale": "L’aiguille bute : le courant dépasse le calibre de l’appareil.",
+        "voltage": "Tension",
+        "current": "Courant",
+        "across": "Champ en travers de l’axe",
+        "peak": "Tension maximale",
+        "swing": "Déviation de l’aiguille",
+        "verdict": "Est–ouest : en travers de cet axe se trouvent {{eastWest}} µT, presque tout le champ de {{total}} µT. Nord–sud, c’est {{northSouth}} µT, vertical seulement {{upright}} µT : à Winterthour, le champ terrestre pointe plus vers le bas que vers le nord."
+      },
+      "change": {
+        "title": "Modifier la bobine et l’appareil",
+        "hint": "Plus de spires et une bobine plus grande donnent plus de tension. L’aiguille garde son propre rythme.",
+        "turns": "Spires",
+        "turns_hint": "Plus de spires, plus de tension – mais aussi plus de fil et plus de résistance.",
+        "diameter": "Diamètre de la bobine",
+        "diameter_hint": "La tension croît avec la surface, donc avec le carré du diamètre ; le fil seulement avec le diamètre.",
+        "period": "Période propre de l’aiguille",
+        "period_hint": "Le temps qu’il faudrait à l’aiguille, sans amortissement, pour un aller-retour. Une aiguille lente ne suit pas une manivelle rapide."
+      },
+      "figures": {
+        "area": "Surface de toutes les spires",
+        "resistance": "Résistance du circuit",
+        "best": "Meilleure vitesse",
+        "best_swing": "Plus grande déviation",
+        "brake": "Frein de la Terre",
+        "power": "Puissance de la main"
+      },
+      "chart": {
+        "swing": "Déviation de l’aiguille",
+        "peak": "Tension maximale",
+        "speed": "Vitesse",
+        "speed_caption": "La tension croît avec la vitesse, la déviation non : l’aiguille dévie le plus quand la manivelle tourne à son propre rythme.",
+        "dip": "Inclinaison de l’axe vers le nord",
+        "dip_caption": "Un tour par seconde, l’axe incliné dans le plan vers lequel pointe la boussole : zéro là où il est le long du champ, à 63,6°."
+      },
+      "model": {
+        "intro": "Les spires de la bobine embrassent une part du champ terrestre, son flux. Quand la bobine tourne, le flux change – et chaque variation du flux pousse une tension le long du fil (Faraday).",
+        "flux": "Seule la partie du champ en travers de l’axe, B⊥, traverse la bobine ; la partie le long de l’axe reste toujours dans son plan. Bobine perpendiculaire à B⊥, il la traverse entièrement ; un quart de tour plus loin, plus du tout.",
+        "faraday": "La tension est la variation du flux. À vitesse régulière, c’est une sinusoïde, maximale là où le flux varie le plus vite : quand aucun champ ne traverse la bobine.",
+        "field": "Le champ terrestre à Winterthour mesure 48,4 µT et plonge fortement vers le sol : 63,6° sous l’horizontale, vers le nord, 3,7° à l’est du nord géographique (World Magnetic Model 2025, pour le 3 décembre 2026). Sa partie horizontale vaut 21,5 µT, sa partie verticale 43,4 µT ; vers l’est 1,4 µT.",
+        "axles": "En travers de l’axe se trouve ce qui reste du champ quand on lui ôte sa partie le long de l’axe. Un axe vertical coupe la partie horizontale, √(X² + Y²) = 21,5 µT ; un axe nord–sud la partie verticale et celle vers l’est, √(Y² + Z²) = 43,4 µT ; un axe est–ouest celle vers le nord et la verticale, √(X² + Z²) = 48,4 µT, 99,96 % du champ entier.",
+        "build": "Les dimensions de l’exposition ne sont pas publiées et sont supposées ici : 300 spires de fil de cuivre de 1 mm sur un anneau de 1,0 m de diamètre, 236 m² de surface en tout. Le fil a 20,2 Ω, l’appareil 40 Ω et un calibre de ±1 mA. À un tour par seconde, la bobine donne au plus 31,8 mV en vertical, 64,3 mV nord–sud et 71,7 mV est–ouest ; il passe alors 1,19 mA.",
+        "current": "Le courant est la tension divisée par la résistance de tout le circuit : le fil de la bobine et l’appareil.",
+        "needle": "L’aiguille est un petit pendule sur un ressort, amorti. Supposé : sans amortissement, elle ferait un aller-retour par seconde, et elle est amortie à 0,7 de l’amortissement critique, comme un appareil qui se stabilise vite et sans osciller.",
+        "swing": "Le courant tire l’aiguille, le ressort la ramène, l’amortissement la freine. À vitesse régulière, elle oscille au rythme de la manivelle, aussi loin que le dit la deuxième formule.",
+        "needle_numbers": "Est–ouest à un tour par seconde, l’aiguille dévie de 85 % de son calibre, un quart de période derrière le courant ; vertical 38 %, nord–sud 76 %.",
+        "brake": "Le courant fait de la bobine elle-même un aimant, et le champ terrestre le fait tourner – contre la manivelle (Lenz). Ainsi la main paie la chaleur dans le fil : est–ouest à un tour par seconde avec au plus 13,6 µN·m, 43 µW en moyenne. C’est minuscule."
+      },
+      "symbols": {
+        "phi": "flux à travers toutes les spires",
+        "n": "spires",
+        "a": "surface d’une spire",
+        "b_perp": "partie du champ terrestre en travers de l’axe",
+        "theta": "angle de la bobine, compté depuis la position perpendiculaire à B⊥",
+        "u": "tension de la bobine",
+        "omega": "vitesse angulaire de la manivelle",
+        "t": "temps",
+        "u0": "tension maximale",
+        "b": "champ terrestre",
+        "u_hat": "direction de l’axe",
+        "xyz": "parties du champ terrestre vers le nord, vers l’est et vers le bas",
+        "i": "courant",
+        "r": "résistance de tout le circuit",
+        "rho": "résistivité du cuivre",
+        "d_coil": "diamètre de la bobine",
+        "d_wire": "épaisseur du fil",
+        "r_meter": "résistance de l’appareil",
+        "s": "position de l’aiguille, en part du calibre",
+        "omega_n": "pulsation propre de l’aiguille",
+        "zeta": "amortissement, en part du critique",
+        "i_fs": "courant jusqu’au bout de l’échelle",
+        "s_hat": "déviation de l’aiguille",
+        "i0": "courant maximal",
+        "tau": "couple du champ terrestre autour de l’axe",
+        "mu": "moment magnétique de la bobine",
+        "n_hat": "direction perpendiculaire à la bobine",
+        "p": "puissance moyenne de la main",
+        "b_ab": "parties du champ en travers de l’axe : l’horizontale et celle qui lui est perpendiculaire",
+        "theta_dot": "vitesse à laquelle tourne la manivelle",
+        "v": "vitesse de l’aiguille",
+        "h": "pas de temps",
+        "delta": "inclinaison de l’axe vers le nord, dans le plan de la boussole",
+        "incl": "inclinaison du champ terrestre"
+      },
+      "computed": {
+        "system": "La tension découle directement du flux pour chaque angle de la manivelle, même si votre main tourne irrégulièrement. L’aiguille, la page la calcule pas à pas : sa position et sa vitesse, deux nombres, dans votre navigateur selon les mêmes règles que le calcul de la page.",
+        "step": "Runge–Kutta classique, chaque pas d’au plus 1 ms. Au sein d’une image, la manivelle tourne régulièrement de l’angle où elle était à celui où votre main l’a amenée.",
+        "check": "À vitesse régulière, l’aiguille rejoint après quelques secondes la déviation de la formule : après 20 s à 10⁻¹⁰ près.",
+        "left_out": "Laissé de côté : l’inductance de la bobine, 0,24 H – à un tour par seconde, elle retarderait le courant de 1,4° ; la tension que l’appareil produit lui-même quand son aiguille oscille ; le frottement des paliers ; les variations quotidiennes du champ terrestre et le fer à proximité, qui le dévie."
+      },
+      "sweet": {
+        "trick": "L’astuce : une bobine qui tourne autour du champ lui-même n’en coupe rien. Inclinez l’axe dans le plan vers lequel pointe la boussole jusqu’à ce que l’aiguille s’immobilise : il est alors le long du champ, à Winterthour 63,6° sous l’horizontale vers le nord, 3,7° à l’est du nord. C’est ainsi qu’on mesurait autrefois l’inclinaison du champ terrestre, avec un inducteur terrestre.",
+        "dip": "Dans le plan de la boussole, la partie en travers de l’axe est le champ entier fois le sinus de l’angle entre l’axe et le champ.",
+        "numbers": "Horizontal, l’axe n’y coupe que la partie verticale, 43,4 µT. Son extrémité nord relevée de 26,4°, en travers du champ, il coupe les 48,4 µT entiers et donne 71,7 mV à un tour par seconde.",
+        "speed": "Et plus vite n’est pas toujours mieux. La tension croît avec la vitesse, mais l’aiguille garde son propre rythme : elle dévie le plus quand la manivelle fait un tour par seconde, 85 % en est–ouest. À un demi-tour et à deux tours par seconde, elle dévie autant, 58 %, à quatre seulement 30 % – avec quatre fois la tension."
+      }
+    },
+    "checks": {
+      "cases": {
+        "inductor": {
+          "peak": {
+            "title": "La tension sur l’axe vertical",
+            "setting": "L’axe vertical, un tour par seconde ; la tension maximale pendant un tour.",
+            "reads": "Une bobine de N spires de surface A, tournée régulièrement à ω dans un champ B, donne ε = N·B·A·ω·sin ωt, au plus ε₀ = N·A·B·ω. Autour d’un axe vertical, B est la partie horizontale du champ terrestre, à Winterthour 21509 nT d’après le World Magnetic Model, que le British Geological Survey a développé conjointement.",
+            "why": "Vérifie la tension de la page face à Faraday et au champ terrestre : à la main 31,84 mV, sur la page 1,8·10⁻⁶ de moins, car la page prend les trois parties du champ que le calculateur arrondit au nanotesla entier."
+          },
+          "east_west": {
+            "title": "L’axe est–ouest",
+            "setting": "L’axe horizontal d’est en ouest, un tour par seconde.",
+            "reads": "En travers d’un axe est–ouest se trouvent la partie du champ vers le nord, X, et celle vers le bas, Z : B⊥ = √(X² + Z²), la tension maximale N·A·B⊥·ω.",
+            "why": "Vérifie quelle partie du champ la page attribue à un axe : à la main 71,70 mV, la page pareil. Si l’axe était nord–sud, ce serait 64,3 mV.",
+            "step": "La première source donne la tension pour un champ en travers de l’axe. La deuxième décompose le champ terrestre en X vers le nord, Y vers l’est et Z vers le bas. Le long d’un axe est–ouest ne se trouve que Y ; en travers restent X et Z, perpendiculaires entre eux. Leurs valeurs viennent de la troisième."
+          },
+          "dip": {
+            "title": "Là où l’aiguille s’immobilise",
+            "setting": "L’axe dans le plan vers lequel pointe la boussole, 3,7° à l’est du nord, incliné vers le nord jusqu’à ce que la tension disparaisse.",
+            "reads": "Un inducteur terrestre mesure l’inclinaison du champ terrestre : sa bobine tournante est placée de sorte que son axe soit parallèle au champ, ce qu’on reconnaît à la disparition de la tension alternative. Le World Magnetic Model donne 63,644° pour Winterthour.",
+            "why": "Vérifie la direction du champ sur la page : sa tension change de signe à 63,6434°, à 10⁻⁵ des 63,644° arrondis au millième."
+          },
+          "needle": {
+            "title": "La déviation de l’aiguille",
+            "setting": "L’axe est–ouest, un tour par seconde ; l’aiguille après 20 s, une fois son démarrage éteint.",
+            "reads": "Un oscillateur amorti, entraîné par sin(ωt), oscille une fois le démarrage éteint avec l’amplitude F₀/(m·Z_m·ω). Dans un appareil de mesure, la déviation est proportionnelle au courant, et un amortissement permet à l’aiguille de se stabiliser vite.",
+            "why": "Vérifie l’aiguille au pas de la page : à la main 85,12 % du calibre, l’aiguille de la page pareil à 2·10⁻¹¹.",
+            "step": "Pour l’aiguille, F₀/m = ω₀²·I₀/I_fs : un courant constant I la maintient à I/I_fs. I₀ est la tension maximale du cas précédent divisée par la résistance du circuit : le fil, d’après le cuivre de la troisième source, 20,16 Ω, et l’appareil, 40 Ω."
+          },
+          "energy": {
+            "title": "La main paie la chaleur",
+            "setting": "L’axe est–ouest, deux tours par seconde, pendant dix tours.",
+            "reads": "Le courant fait de la bobine un dipôle magnétique μ = N·I·A·n̂, et le champ le fait tourner avec τ = μ × B. D’après Lenz, cela s’oppose à la rotation : le travail de la main contre ce couple est la chaleur dans le fil.",
+            "why": "Vérifie le couple de freinage de la page face à la chaleur : à la main 0,854 mJ en 5 s, le travail de la main le même à 10⁻¹⁵.",
+            "step": "La première source donne le moment de la bobine et le couple du champ, la deuxième dit que la tension induite s’oppose au mouvement. La tension U₀·sin ωt pousse le courant U/R ; son carré vaut en moyenne la moitié de celui de son pic, donc la chaleur est U₀²/(2R) fois 5 s."
+          }
+        }
+      },
+      "symbols": {
+        "inductor_eps": "tension de la bobine",
+        "inductor_eps0": "tension maximale",
+        "inductor_N": "spires",
+        "inductor_A": "surface d’une spire",
+        "inductor_B": "champ magnétique en travers de l’axe",
+        "inductor_omega": "vitesse angulaire",
+        "inductor_t": "temps",
+        "inductor_Bperp": "partie du champ terrestre en travers de l’axe",
+        "inductor_X": "champ terrestre vers le nord",
+        "inductor_Z": "champ terrestre vers le bas",
+        "inductor_Btotal": "champ terrestre entier",
+        "inductor_delta": "inclinaison de l’axe vers le nord",
+        "inductor_incl": "inclinaison du champ terrestre",
+        "inductor_s": "déviation de l’aiguille, en part du calibre",
+        "inductor_I0": "courant maximal",
+        "inductor_Ifs": "courant jusqu’au bout de l’échelle",
+        "inductor_omega0": "pulsation propre de l’aiguille",
+        "inductor_zeta": "amortissement, en part du critique",
+        "inductor_Zm": "module de l’impédance de l’aiguille, par masse",
+        "inductor_mu": "moment magnétique de la bobine",
+        "inductor_current": "courant",
+        "inductor_n": "direction perpendiculaire à la bobine",
+        "inductor_tau": "couple du champ",
+        "inductor_W": "travail de la main, égal à la chaleur dans le fil",
+        "inductor_theta": "angle de la bobine",
+        "inductor_R": "résistance du circuit",
+        "inductor_T": "durée"
+      }
+    }
+  }
+}

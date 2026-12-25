@@ -10,7 +10,7 @@ sciences. Eiffel's own lecture of 1885 was read only in the paper's translation.
 and "lower" do not fit the panels they stand beside; the fit to the whole tower, used here, is not touched by that.
 
 There is no time loop: the page draws the browser port (``simulate/towershape.ts``), held to this engine by
-``engine-cases.json``; what is measured here is the engine's :func:`figures`, the numbers the page shows. The expected
+``simulate/cases``; what is measured here is the engine's :func:`figures`, the numbers the page shows. The expected
 values are worked out from the sources, never by the engine's sums.
 """
 

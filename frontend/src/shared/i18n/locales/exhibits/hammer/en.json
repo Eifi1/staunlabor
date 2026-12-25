@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "hammer": {
+      "at": {
+        "heads": "Two hammers with heads of the same weight hit an anvil equally fast. One head is solid right through. The other is hollow, and in the hollow lies loose shot: small balls of steel.",
+        "you": "Strike, and watch what happens after the impact. Then change how much shot lies in the head, how far it has to fly and what the striking face is made of."
+      },
+      "view_scene": "Two hammer heads above an anvil, on the left a solid one, on the right one with loose shot",
+      "view_force": "Force on the anvil over time, for both heads",
+      "view_share": "Speed of the bounce over the share of shot",
+      "scene": {
+        "solid": "solid head",
+        "shot": "{{n}}% shot",
+        "up": "{{n}} m/s up",
+        "down": "{{n}} m/s down",
+        "still": "at rest",
+        "clock": "{{n}} ms"
+      },
+      "chart": {
+        "axis_force": "Force in kN",
+        "axis_time": "Time since the first touch in ms",
+        "force_caption": "What the faces press on the anvil with. Triangle: here the shot lands. Upright line: the moment in the picture above.",
+        "solid": "solid head",
+        "shot": "head with shot",
+        "axis_rebound": "Bounce in m/s",
+        "axis_share": "Share of shot in %",
+        "late": "Steel face, 10 mm to go: the shot lands late",
+        "early": "Rubber face, 2 mm to go: the shot lands too early"
+      },
+      "play": {
+        "title": "Strike",
+        "hint": "Both heads weigh 1 kg and arrive at 5 m/s. The picture runs 250 times slower than the blow.",
+        "strike": "Strike",
+        "face": "Striking face",
+        "face_steel": "Steel",
+        "face_plastic": "Plastic",
+        "face_rubber": "Rubber",
+        "caption": "On the left the solid head, on the right the head with shot, its hollow laid open. The picture ends 16 ms after the impact.",
+        "share": "Share of shot",
+        "share_hint": "The whole head always weighs 1 kg. More shot means a lighter shell.",
+        "gap": "Free way of the shot",
+        "gap_hint": "This is how far the shot flies in the hollow before it hits the front.",
+        "back": "Springiness of the blow",
+        "back_hint": "This much of its speed a blow gives back: 100% would be a perfectly springy impact.",
+        "beside": "solid: {{value}}",
+        "rebound": "Bounce",
+        "jump": "It would jump this high",
+        "peak": "Greatest force",
+        "push": "The face presses for",
+        "impulse": "Impulse",
+        "landed": "Shot lands after",
+        "in_shot": "Lost in the shot",
+        "struck": "In face and anvil",
+        "quiet": "Quiet with shot of",
+        "quiet_note": "if it lands late enough",
+        "status": {
+          "solid": "Without shot this head bounces back too, at {{speed}} m/s.",
+          "early": "The shot lands while the face is still pressing. The head bounces back at {{speed}} m/s, the solid one at {{solid}} m/s.",
+          "still": "The solid head bounces back at {{solid}} m/s. The one with shot almost stays put.",
+          "second": "Too much shot: after {{ms}} ms it drives the head onto the anvil a second time. Then the head bounces back at {{speed}} m/s.",
+          "kick": "The shot slows the bounce but is not quite enough: {{speed}} m/s instead of {{solid}} m/s."
+        }
+      },
+      "model": {
+        "intro": "On impact the striking face is squeezed like a stiff spring. It pushes back until the head stands still, then throws it up again. Part of the energy it keeps.",
+        "bounce": "So a solid head bounces back more slowly than it came. The share e is called the coefficient of restitution.",
+        "bounce_numbers": "With the starting values the solid head comes at 5 m/s and leaves at 3 m/s. That would do for a jump of 46 cm. Edwin Morrison and Robert Petry let hammers swing against a steel ball. On average they measured a coefficient of 0.95 for a good machinist's hammer and of 0.70 for a cheap one of cast iron.",
+        "landing": "In the hollow head only the shell bounces back. The shot has touched nothing yet and flies on downwards at full speed. When it lands at the front, the two momenta add up: the shell's upwards, the shot's downwards.",
+        "quiet": "With this share they cancel exactly, and the head stays put. The springier the blow, the more shot it takes, but never more than half.",
+        "quiet_numbers": "For e = 0.6 that is 37.5%, for the machinist's hammer's coefficient 49%, for the cast iron's 41%. A patent for such hammers says: 25 to 70% of the head's weight, preferably 30 to 60%.",
+        "second": "With still more shot the downward momentum wins, and the head strikes a second time. At 70% this happens after 2.7 ms in the model.",
+        "impulse": "The impulse is the force added up over time. It changes the head's momentum. So a head that bounces back has pushed harder than one that stays put.",
+        "impulse_numbers": "In the model the solid head gives the anvil 8.0 N·s, the one with shot 5.0 N·s. The greatest force is smaller too, 28 instead of 35 kN, because at first only the shell hits. The forces depend on the stiffness assumed for the face.",
+        "measured": "Felipe Pacheco-Vázquez and Stéphane Dorbolo dropped small tubes with beads inside. For the first bounce to vanish it took about 1.5 times e times the mass of the empty tube. Here e times the mass of the shell is enough. There, however, the beads hit together with the tube, not after it.",
+        "space": "The same remedy helped an instrument built for the Mars Observer spacecraft. A small disc in it bounced back from its stop. A pocket on its back, 85% full of steel balls 0.76 mm across, damped it.",
+        "ball": "What the coefficient of restitution makes of many bounces:",
+        "grip": "What a blow does at the other end of the handle:"
+      },
+      "computed": {
+        "face": "The face is a spring that gives back less than it gets. Programs for bulk solids calculate this way too, after Otis Walton and Robert Braun.",
+        "spring": "When first pressed in, the face follows (1). Springing back, it follows (2): the force drops faster, and a dent remains. If the shot presses the face in again, (2) holds first, then (1) again. A second blow starts afresh.",
+        "stiffness": "The stiffnesses are assumed, only their order of magnitude counts: 50,000 kN/m for steel, 2000 for plastic, 300 for rubber. With these a solid head touches the anvil for 0.4, 1.8 or 4.6 ms.",
+        "swing": "While the face presses, the shell moves along a piece of a sine curve, in the air along a straight line. Both can be written down, without time steps. The formula holds for the first pressing in.",
+        "landing": "The shot lands once it has got ahead of the shell by its free way. The computer finds this moment by halving.",
+        "left_out": "Left out are: weight and hand, which do little in the first hundredths of a second, the handle, and an anvil that gives way. The shot is one lump that does not spring. In reality the balls arrive one after another, knocking and rubbing as they do, which draws the blow out. With the starting values the lump here lands only after the contact, and the face presses for 0.28 ms, against 0.36 ms with the solid head. Every face here has the springiness you set."
+      },
+      "sweet": {
+        "late": "The trick is being late. The shot lies at the back of the head and at first notices nothing of the impact. Only when the shell is already on its way back does it hit the shell from inside.",
+        "cancel": "Then two momenta stand against each other. A light shell that wants to go up slowly, and a little shot that wants to go down fast: together almost nothing is left.",
+        "caption": "Solid line: the bounce falls to zero, after that comes a second blow. Dashed: the same amounts, landed too early. Dot: the quiet share.",
+        "early": "If the shot lands too early, the face is still pressing. Then it only pushes the face in further, and the face throws everything back together. With a rubber face and 2 mm to go, the head in the model bounces back at 2.85 m/s, almost like a solid one. With 20 mm to go it almost stays put.",
+        "price": "This is not for free. Of the blow's 12.5 J, 7.5 J stay in the shot in the model, as friction and heat. So this hammer does not strike harder than a solid one but more gently, and it stays down."
+      },
+      "symbols": {
+        "e": "coefficient of restitution: the share of its speed a blow gives back",
+        "v": "speed at impact, 5 m/s",
+        "vs": "speed of the solid head after the blow, upwards",
+        "r": "share of shot in the head's mass",
+        "u": "speed of the head once the shot has landed, positive upwards",
+        "r0": "share of shot with which the head stays put",
+        "J": "impulse on the anvil",
+        "M": "mass of the whole head, 1 kg",
+        "F": "force of the face",
+        "k": "stiffness of the face",
+        "x": "how far the face is pressed in",
+        "xr": "dent that remains",
+        "omega": "angular frequency of the shell on the face",
+        "t": "time since the first touch",
+        "s": "free way of the shot"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hammer": {
+          "claw": {
+            "title": "A claw hammer on steel",
+            "setting": "No shot, springiness 89.63%, steel.",
+            "reads": "Edwin Morrison and Robert Petry measured 0.8981 and 0.8945 for their claw hammer. The mean times 5 m/s gives 4.48 m/s.",
+            "why": "Tests the bounce of a solid head."
+          },
+          "quiet": {
+            "title": "How much shot it takes",
+            "setting": "48% shot, 10 mm to go, springiness 94.72%, steel.",
+            "reads": "The patent prefers 30 to 60% of the head's weight, in the middle 45%. For the machinist's hammer's coefficient the model asks for 48.6%.",
+            "why": "Tests whether the quiet share lies in the range of real hammers. The width of that range is allowed."
+          },
+          "late": {
+            "title": "Too little shot",
+            "setting": "20% shot, 10 mm to go, springiness 60%, steel.",
+            "reads": "0.8 kg of shell go up at 3 m/s, 0.2 kg of shot down at 5 m/s. What is left is 1.4 m/s upwards.",
+            "why": "Tests the landing of the shot.",
+            "step": "The patent describes the process in words only. Momentum is conserved in the landing: 0.8 · 3 − 0.2 · 5 = 1.4 kg·m/s, shared by 1 kg."
+          },
+          "impulse": {
+            "title": "The force, added up",
+            "setting": "20% shot, 10 mm to go, springiness 60%, steel.",
+            "reads": "The impulse is the change in momentum: from 5 m/s downwards to 1.4 m/s upwards at 1 kg, so 6.4 N·s.",
+            "why": "Tests the force over the whole blow. The page adds it up over time."
+          },
+          "contact": {
+            "title": "How long the face presses",
+            "setting": "No shot, springiness 60%, plastic.",
+            "reads": "A quarter of a swing in and a shorter one out make 1.78 ms.",
+            "why": "Tests the time of contact.",
+            "step": "Going in, the head swings on a spring of stiffness k, coming out on one of k/e². So the second quarter takes e times as long as the first."
+          },
+          "peak": {
+            "title": "At first only the shell hits",
+            "setting": "36% shot, 10 mm to go, springiness 60%, steel.",
+            "reads": "With a shell of 0.64 kg the greatest force is 0.8 times that of a solid head: 28.3 kN.",
+            "why": "Tests the greatest force.",
+            "step": "The face takes up all of the shell's kinetic energy: ½(1 − r)M v² = ½k x². With F = k x the formula above follows."
+          }
+        }
+      },
+      "symbols": {
+        "hammer_vs": "speed of the solid head after the blow, upwards",
+        "hammer_e": "coefficient of restitution: the share of its speed a blow gives back",
+        "hammer_v": "speed at impact, 5 m/s",
+        "hammer_r0": "share of shot with which the head stays put",
+        "hammer_u": "speed of the head once the shot has landed, positive upwards",
+        "hammer_r": "share of shot in the head's mass",
+        "hammer_J": "impulse on the anvil",
+        "hammer_M": "mass of the whole head, 1 kg",
+        "hammer_T": "time for which the face presses",
+        "hammer_k": "stiffness of the face",
+        "hammer_F": "greatest force of the face"
+      }
+    }
+  }
+}

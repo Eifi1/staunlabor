@@ -1,0 +1,130 @@
+{
+  "experiments": {
+    "slinky": {
+      "at": {
+        "hang": "Un slinky, un long ressort hélicoïdal en métal, pend à une main. Son propre poids l’étire jusqu’à 1,26 m : en haut, les spires sont très écartées, en bas elles reposent les unes sur les autres.",
+        "drop": "La main lâche. Le haut file vers le bas, les spires se referment l’une après l’autre – et le bas reste en l’air, comme si personne n’avait lâché. Ce n’est que lorsque les spires refermées arrivent en bas que tout le slinky tombe."
+      },
+      "view": "Le slinky à la main, vu de côté, avec ses extrémités haute et basse et son centre de masse",
+      "play": {
+        "title": "Lâcher le slinky",
+        "hint": "Lâchez et regardez au ralenti. Les spires posées les unes sur les autres sont en couleur ; la ligne pointillée montre où pendait l’extrémité basse, le plus gros point le centre de masse. En dessous, les hauteurs de l’extrémité haute, du centre de masse et de l’extrémité basse, aussi loin que le temps est arrivé.",
+        "let_go": "Lâcher",
+        "hang": "Raccrocher",
+        "clock": "t = {{t}} s",
+        "top": "Extrémité haute",
+        "centre": "Centre de masse",
+        "bottom": "Extrémité basse"
+      },
+      "figures": {
+        "length": "Pend sur",
+        "closed": "Spires fermées en bas",
+        "waits": "L’extrémité basse attend"
+      },
+      "chart": {
+        "height": "Hauteur par rapport à la main",
+        "time": "Temps depuis le lâcher",
+        "collapse": "t_c",
+        "stone": "Une pierre lâchée au centre de masse"
+      },
+      "change": {
+        "title": "Modifier l’objet",
+        "hint": "Masse et raideur de tout le slinky. La précontrainte qui tient ses spires serrées reste à 0,24 N, sa longueur fermé à 58 mm.",
+        "mass": "Masse",
+        "stiffness": "Raideur"
+      },
+      "model": {
+        "intro": "Chaque morceau du slinky suspendu porte le poids de tout ce qui pend en dessous. En haut, c’est presque tout le slinky : les spires y sont donc très écartées ; plus bas, c’est de moins en moins. Là où ce poids passe sous la précontrainte, la force qu’il faut pour séparer deux spires, elles restent posées les unes sur les autres.",
+        "open": "Jusqu’à cette part de la masse, comptée depuis le haut, les spires sont ouvertes : là, le poids en dessous est descendu jusqu’à la précontrainte. Pour le slinky de cette page, c’est 89 % ; en bas, une dizaine de spires reposent les unes sur les autres.",
+        "length": "Voilà jusqu’où le slinky suspendu descend sous la main : ℓ₁ fermé, plus l’allongement de la partie ouverte, le plus fort en haut. Cross et Wheatland le donnent comme leur éq. (11).",
+        "release": "Quand la main lâche, d’abord seul le haut change. La spire du haut descend d’un coup et frappe la suivante, les deux ensemble frappent la troisième, et ainsi de suite : un front de spires fermées descend le long du slinky. En dessous, tout pend comme avant, car chaque morceau est encore tenu par celui du dessus exactement comme avant.",
+        "collapse": "Quand le front arrive en bas, Cross et Wheatland le calculent par la quantité de mouvement : à chaque instant, les spires fermées ont exactement la quantité de mouvement que le poids de tout le slinky leur a donnée jusque-là. Cela donne leur éq. (18).",
+        "centre": "Entre les spires, toutes les forces s’annulent deux à deux ; de l’extérieur, seul le poids agit. C’est pourquoi le centre de masse tombe comme une pierre dès le premier instant, éq. (19).",
+        "left": "Ce que le modèle laisse de côté : l’air ; tout balancement ou toute torsion du slinky ; la main, qui lâche ici d’un coup et sans à-coup. Un vrai slinky ferme ses spires sur quelques spires derrière le front ; ici, le front est aussi net que les morceaux du calcul sont courts."
+      },
+      "symbols": {
+        "m": "la masse de tout le slinky",
+        "g": "l’accélération de la pesanteur",
+        "xi1": "la part de la masse, comptée depuis le haut, aux spires ouvertes",
+        "f1": "la précontrainte : la force qui sépare deux spires",
+        "XB": "à quelle distance sous la main pend l’extrémité basse",
+        "l1": "la longueur du slinky fermé",
+        "k": "la raideur de tout le slinky, spires ouvertes",
+        "tc": "le temps entre le lâcher et l’arrivée du front en bas",
+        "xS": "à quelle distance sous la main se trouve le centre de masse",
+        "XS": "la même, suspendu",
+        "t": "le temps depuis le lâcher",
+        "xi": "à quelle distance sous la main se trouve le point matériel i",
+        "mi": "sa masse : un morceau, un demi-morceau à chaque extrémité",
+        "Fi": "la traction dans le morceau i, entre les points i − 1 et i",
+        "di": "la longueur du morceau i",
+        "n": "le nombre de morceaux, 43",
+        "Pi": "la poussée des spires posées les unes sur les autres dans le morceau i",
+        "kc": "la raideur du contact",
+        "cc": "l’amortissement du contact"
+      },
+      "sweet": {
+        "stone": "Le slinky dans son ensemble tombe comme une pierre. Pendant les 0,27 s où son extrémité basse attend, son centre de masse tombe de 0,36 m, exactement comme une pierre dans le même temps. L’extrémité haute tombe pendant ce temps de 1,20 m, tout en bas à la longueur du slinky fermé près ; l’extrémité basse, pas du tout.",
+        "wait": "Au bout de {{tc}} s, le front atteint l’extrémité basse, selon la formule de Cross et Wheatland ; dans la chaîne de cette page, elle commence à tomber au bout de {{chain}} s. Le centre de masse est alors tombé de {{stone}} m.",
+        "heavier": "Plus lourd ou plus souple, le slinky pend plus long, et son extrémité basse attend plus longtemps : t_c croît avec la masse et décroît avec la raideur."
+      },
+      "computed": {
+        "chain": "Le calcul découpe le slinky en 43 morceaux de deux spires chacun, une chaîne de 44 points matériels. Chacun tombe avec g, tiré vers le haut par le morceau du dessus et vers le bas par celui du dessous. Un morceau tire avec la précontrainte f₁ et, plus étiré, avec n·k par mètre.",
+        "contact": "Quand deux points se rapprochent plus que la longueur des spires fermées, un ressort raide avec amortisseur les écarte, jamais ne les rapproche. L’amortisseur fait que les spires qui se heurtent restent l’une sur l’autre, comme sur un vrai slinky. Sans lui, elles se passeraient le choc comme les billes du pendule de Newton, et l’extrémité basse tomberait déjà au bout de 0,19 s.",
+        "step": "La méthode de Runge-Kutta résout les 88 équations du premier ordre : la position et la vitesse de chaque point. Le pas est fixé par les contacts raides, non par le slinky : un cinquième d’une oscillation de deux spires posées l’une sur l’autre, 82 µs pour le slinky de cette page, quelque 3300 pas jusqu’au choc en bas. La page calcule avec les mêmes pas."
+      }
+    },
+    "checks": {
+      "cases": {
+        "slinky": {
+          "collapse": {
+            "title": "Jusqu’à ce que le front arrive en bas",
+            "setting": "Le slinky de la page, le slinky A de Cross et Wheatland : 215,5 g, 0,69 N/m, 58 mm fermé, précontrainte 0,24 N ; lâché.",
+            "reads": "Le front de spires fermées atteint l’extrémité basse fermée au bout de t_c = √(m·ξ₁³/(3k)), éq. (18).",
+            "why": "Vérifie la chaîne de la page par rapport à la solution fermée : 0,26928 s selon la formule ; l’extrémité basse de la chaîne a bougé d’un micromètre au bout de 0,26958 s. Les 0,11 % viennent des 43 morceaux et des contacts, qui cèdent un peu ; 0,5 % sont admis.",
+            "step": "La première source donne t_c pour la part ξ₁ aux spires ouvertes. La deuxième dit que les spires ne se séparent qu’au-delà de la précontrainte f₁ et que le slinky suspendu est au repos : chaque morceau porte le poids en dessous. Les spires sont donc fermées là où ce poids est inférieur à f₁ : mg·(1 − ξ₁) = f₁, ici ξ₁ = 0,8864."
+          },
+          "measured": {
+            "title": "Aussi long que mesuré",
+            "setting": "Le même slinky : masse, longueur fermé et spires mesurées, k tiré de l’ajustement de Cross et Wheatland à sa chute, la précontrainte choisie pour qu’il pende sur 1,26 m, comme mesuré.",
+            "reads": "Cross et Wheatland donnent pour leur slinky A un temps jusqu’au choc en bas de 0,27 s.",
+            "why": "Vérifie le modèle sur un vrai slinky : 0,27 s calculées, à 0,16 % de la valeur du tableau. Le tableau donne deux chiffres, soit ±0,005 s ; 2 % sont admis."
+          },
+          "still": {
+            "title": "L’extrémité basse attend",
+            "setting": "Le même slinky, lâché ; arrêté aux neuf dixièmes de t_c, au bout de 0,242 s.",
+            "reads": "L’extrémité basse ne commence à tomber que lorsque les spires du haut l’atteignent. Jusque-là, elle a bougé de 0 mm.",
+            "why": "Vérifie que rien dans la chaîne ne descend plus vite que le front : après 2968 pas, l’extrémité basse n’a bougé que d’erreurs d’arrondi, 4·10⁻¹³ mm ; un nanomètre est admis.",
+            "step": "La première source dit que l’extrémité basse ne tombe que lorsque les spires du haut l’atteignent ; la deuxième, quand cela arrive : au bout de t_c ; la troisième, comment ξ₁ découle de la précontrainte, comme dans le premier cas. À 0,9·t_c, le front n’est donc pas encore en bas."
+          },
+          "centre": {
+            "title": "Le centre de masse tombe comme une pierre",
+            "setting": "Le même slinky, lâché ; arrêté au bout de 0,2 s, avant que l’extrémité basse ne tombe.",
+            "reads": "Le centre de masse tombe avec l’accélération de la pesanteur dès le lâcher : x_com(t) = X_com + ½gt², éq. (19). Au bout de 0,2 s, cela fait 196,1 mm.",
+            "why": "Vérifie que les forces entre les morceaux et dans les contacts s’annulent deux à deux : après 2449 pas, le centre de masse de la chaîne est exactement là, à 4·10⁻¹⁵ près ; 10⁻⁹ est admis."
+          },
+          "hanging": {
+            "title": "Sur quelle longueur il pend",
+            "setting": "Le même slinky, suspendu, pas encore lâché.",
+            "reads": "Suspendu, le slinky descend jusqu’à X_B = ℓ₁ + mg·ξ₁²/(2k) sous la main, éq. (11) : très étiré en haut, fermé en bas.",
+            "why": "Vérifie la chaîne suspendue dont part chaque cas : 1,26133 m selon la formule, 1,26131 m dans la chaîne. Les 10⁻⁵ viennent du morceau où les spires commencent à se toucher et des contacts, qui cèdent un peu ; 10⁻⁴ est admis.",
+            "step": "Comme dans le premier cas : ξ₁ à partir de mg·(1 − ξ₁) = f₁."
+          }
+        }
+      },
+      "symbols": {
+        "slinky_tc": "temps entre le lâcher et l’arrivée du front en bas",
+        "slinky_m": "masse du slinky",
+        "slinky_xi1": "part de la masse aux spires ouvertes",
+        "slinky_k": "raideur de tout le slinky",
+        "slinky_f1": "précontrainte, la force qui sépare deux spires",
+        "slinky_xB": "position de l’extrémité basse sous la main",
+        "slinky_xcom": "position du centre de masse sous la main",
+        "slinky_Xcom": "la même, suspendu",
+        "slinky_t": "temps depuis le lâcher",
+        "slinky_XB": "longueur du slinky suspendu",
+        "slinky_l1": "longueur du slinky fermé"
+      }
+    }
+  }
+}

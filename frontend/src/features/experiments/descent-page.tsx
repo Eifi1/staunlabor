@@ -10,6 +10,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
 import { DescentComputed, DescentModel, DescentTrick } from "./descent-sections";
 import { DataView, HeightChart, MapView } from "./descent-views";
+import { CHECKS } from "./checks/descent";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton } from "./play-controls";
@@ -79,6 +80,7 @@ export function DescentPage() {
   return (
     <ExhibitFrame
       exhibit="descent"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.descent.at.fog")}</p>

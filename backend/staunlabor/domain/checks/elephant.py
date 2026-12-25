@@ -4,7 +4,7 @@ and the jet's profile integrated over the ball in closed form, and where the
 page's time loop lets the ball float against its weight less its buoyancy.
 
 The page steps the browser port (``simulate/elephant.ts``: ``step`` at 2 ms),
-held to this engine by ``engine-cases.json``; its figures are the route's,
+held to this engine by ``simulate/cases``; its figures are the route's,
 :func:`figures`. What is measured here is the engine: the jet the cross-section
 sums read, :func:`figures`, and :func:`run`, the page's loop.
 """

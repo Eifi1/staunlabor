@@ -1,0 +1,130 @@
+{
+  "experiments": {
+    "resonance": {
+      "at": {
+        "rods": "Hat különböző hosszúságú acélpálca áll befogva egy asztalban, amelyet egy motor kissé ide-oda ráz.",
+        "one": "Egy bizonyos ütemnél egyetlen pálca leng ki nagyon, a többi szinte mozdulatlan. Kicsit gyorsabban, és egy másik veszi át."
+      },
+      "view": "A pálcák elölről az asztalukon, mindegyik alatt a saját frekvenciája",
+      "play": {
+        "title": "Megkeresni az ütemet",
+        "hint": "Rázza az asztalt, és lassan változtassa az ütemet. A «Végigfutás» magától emeli, és közben rögzíti, mennyire leng ki minden egyes pálca.",
+        "shake": "Rázás",
+        "stop": "Megállítás",
+        "sweep": "Végigfutás",
+        "calm": "Nyugalom",
+        "beat": "Az asztal üteme",
+        "beat_hint": "Másodpercenként hányszor megy ide-oda az asztal.",
+        "sweeping": "Az ütem másodpercenként 0,05 Hz-cel nő; a megállításhoz húzza meg a csúszkát.",
+        "damping": "Csillapítás",
+        "damping_hint": "Milyen gyorsan nyugszik meg magától egy pálca: annak a csillapításnak a hányada, amelynél már egyáltalán nem lengene.",
+        "sound_hint": "Minden pálca a saját frekvenciáján szól, hét oktávval feljebb, olyan hangosan, amennyire leng.",
+        "widest": "Legnagyobb kitérés",
+        "table": "Az asztal, ide-oda",
+        "rod": "{{n}}. pálca ({{hz}} Hz)"
+      },
+      "chart": {
+        "swing": "A csúcs kitérése",
+        "beat": "Az asztal üteme",
+        "swept": "{{n}}. pálca, végigfutáskor",
+        "caption": "Mennyire leng ki minden pálca, ha az asztal elég sokáig ugyanabban az ütemben ráz; szaggatottan, amennyi ebből végigfutáskor megvalósul"
+      },
+      "model": {
+        "intro": "Minden pálca alul be van fogva, felül szabad. Rezgési módjai közül itt csak az első számít: az egész pálca egy oldalra hajlik.",
+        "frequency": "A saját frekvenciája: minél hosszabb a pálca, annál mélyebb – csaknem a hossz négyzetével. Állva a saját súlya hosszában összenyomja, és még kissé lejjebb viszi: a méteres pálcáét egytizedével.",
+        "motion": "Az asztal ráz, és gyorsulása minden pálcát meglök, az első rezgési alakra vonatkozó Γ = 1,566 súllyal. A csillapítás lendületet vesz el tőle.",
+        "steady": "Elég sokáig ugyanabban az ütemben rázva a csúcs ennyire leng ki. Ütemre (r = 1) ez Γ·Y/(2ζ)."
+      },
+      "symbols": {
+        "beta": "a cosh β · cos β = −1 első megoldása: 1,8751",
+        "lambda": "mennyire lágyítja a pálca saját súlya az első rezgési módusát: 1,571",
+        "g": "nehézségi gyorsulás, 9,81 m/s²",
+        "l": "a pálca hossza",
+        "e": "az acél rugalmassági modulusa",
+        "i": "a d átmérőjű kör keresztmetszetű pálca másodrendű nyomatéka",
+        "rho": "az acél sűrűsége",
+        "a": "a keresztmetszet",
+        "q": "mennyire tér ki a csúcs az asztalhoz képest",
+        "omega": "a saját frekvencia körfrekvenciaként",
+        "zeta": "a csillapítás, annak a hányadaként, amelynél a pálca már egyáltalán nem lengene",
+        "gamma": "mennyire löki meg a rázás az első rezgési alakot",
+        "yb": "hol van éppen az asztal",
+        "r": "az asztal üteme osztva a saját frekvenciával",
+        "y": "mennyire megy ide-oda az asztal"
+      },
+      "sweet": {
+        "step": "Egy kis lökés a jó ütemben többet mozdít, mint egy nagy a rosszban. Az asztal csak 1 mm-t megy ide-oda; a 80 cm-es pálcával ütemben, 2,09 Hz-en, annak csúcsa 78 mm-t leng ki, a szomszédai legfeljebb 4 mm-t. Három százalékkal az ütem mellett már csak 26 mm-t.",
+        "patience": "A rezonancia türelmet kíván: 2,09 Hz-en a kitérés 7,6 s alatt is csak alig kétharmadáig nő. Aki gyorsabban fut végig, lemarad róla: másodpercenként 0,05 Hz-cel ugyanez a pálca legfeljebb 38 mm-t leng ki, feleannyit, és csak 2,3 Hz-nél.",
+        "everywhere": "Ugyanez az ütemtartás töri szét a poharat a megfelelő hangra, lengeti meg a hidat a menetelő léptek alatt, és engedi, hogy egy húr átvegye egy hangszer hangját."
+      },
+      "computed": {
+        "system": "Minden pálcát egyetlen rezgésként számolunk: első rezgési alakja a saját frekvenciáján, amelyet az asztal rázása lök meg, Runge–Kutta-módszerrel, egy ezredmásodperces lépésekben. Végigfutáskor az ütem a lépések között nő. A teszt az első rezgési alak állandóit bármely táblázat értékeihez méri (β₁² = 3,516, Γ = 1,566), a lépésenkénti számítást pedig a zárt képlethez.",
+        "sound": "A hang a böngészőben keletkezik, és ki van kapcsolva, amíg be nem kapcsolja; semmi sem kerül mentésre vagy elküldésre.",
+        "left_out": "Kimaradt: a magasabb rezgési alakok (a második 6,27-szer magasabban van), a pálca merevedése nagy kitéréseknél, az asztal engedékenysége."
+      }
+    },
+    "checks": {
+      "cases": {
+        "resonance": {
+          "tone": {
+            "title": "A legrövidebb pálca hangja",
+            "setting": "Az 50 cm-es pálca, 2 mm-es acél; az asztal pontosan az ő ütemében.",
+            "reads": "Egy alul befogott pálca ω₀ = (β₁L)²/L²·√(EI/μ) körfrekvenciával leng, β₁L = 0,596864π. A súlya összenyomja és lágyabbá teszi: a súlytalan esettől Greenhill kihajlásáig ω² itt egy egyenes mentén csökken.",
+            "why": "A gyököt, a merevséget és a súlyt ellenőrzi abban a hangban, amelyet az oldal minden pálca alá kiír: 5,58 Hz; a súly ω² 2,5 %-át veszi el. Az oldal Rayleigh szerint 0,4 %-kal meredekebben csökkenti ω²-et, mint a Greenhill pontos kihajlásához vezető egyenes, innen az 5 · 10⁻⁵.",
+            "step": "Az első forrás a súly nélküli hangot adja meg, a második azt a hosszt, amelynél a pálca a saját súlya alatt kihajlik, és a hangja nullára csökken. A kettő között ω²-et a teher függvényében egyenesnek vesszük; ez közelítés, amelyet a tűréshatár elbír."
+          },
+          "buckling": {
+            "title": "Túl hosszú a saját súlyához",
+            "setting": "Egyetlen pálca ugyanabból a 2 mm-es acélból, egyre hosszabban, amíg a számítás már nem fogadja el, mert a saját súlya alatt kihajlik.",
+            "reads": "Egy szabadon álló oszlop a saját súlya alatt kihajlik, amint magasabb, mint (9B²/4·EI/(ρgA))^(1/3), ahol B a J₋₁/₃ Bessel-függvény első zérushelye.",
+            "why": "Azt ellenőrzi, mit vesz el a súly a hangból ott, ahol az egészet elveszi: 1,720 m a forrás szerint, 1,723 m az oldal szerint. Az oldal a lengés alakjával számol a kihajlásé helyett; ez 0,4 %-kal emeli a kihajlási terhet, és ennek harmadával a hosszt."
+          },
+          "in_step": {
+            "title": "Ütemben: a pálca nagyot leng",
+            "setting": "Az asztal pontosan a 80 cm-es pálca ütemében, 2,09 Hz, oldalanként 1 mm, csillapítás 0,01; két perc nyugalomból indulva.",
+            "reads": "Az asztal Γ·Ω²·Y-nal löki a pálca lengését, Γ = ∫φ/∫φ²; ütemben a csúcs állandósult Γ·Y/(2ζ) kitéréssel leng.",
+            "why": "Az időléptető ciklust, a lökést és a csillapítást ellenőrzi: 78,3 mm 1 mm-es asztalmozgásból. Γ = 1,566 itt a forrás alakjából van összegezve, nem a számítómotorból véve.",
+            "step": "Az első forrás a gerjesztett lengőt adja meg, a második a lengés alakját, a harmadik az egységnyi tömegű alak részvételi tényezőjét; olyan alakra, amely a csúcson 1, ez ∫φ/∫φ² lesz."
+          },
+          "neighbour": {
+            "title": "Mellette: a szomszéd alig mozdul",
+            "setting": "Mint fent; a 90 cm-es pálcán leolvasva, amelynek saját üteme 1,61 Hz.",
+            "reads": "Ugyanaz a képlet az ütemen kívül: Γ·r²·Y/√((1 − r²)² + (2ζr)²), r = Ω/ω.",
+            "why": "Azt ellenőrzi, hogy az asztal a gyorsulásával, Ω²·Y-nal lök, és nem állandó erővel: 3,86 mm; ω²·Y erővel 2,30 mm lenne. Két perc után 6 · 10⁻⁶ marad a felfutásból.",
+            "step": "Mint fent: az első forrás gerjesztett lengője, a másik kettő alakjával és részvételi tényezőjével."
+          },
+          "growth": {
+            "title": "Nyugalomból: milyen gyorsan nő a lengés",
+            "setting": "Az asztal pontosan a 80 cm-es pálca ütemében, nyugalomból indulva; addig számolva, amíg a lengés eléri az állandósult lengés 1 − 1/e részét.",
+            "reads": "Nyugalomból a mozgás az állandósult lengés és egy e^(−ζωt) szerint lecsengő lengés összege; nagyjából úgy nő, mint 1 − e^(−ζωt), tehát körülbelül 1/(2πζ) = 15,9 lengés után éri el 1 − 1/e-t.",
+            "why": "Azt ellenőrzi, hogyan kapcsolja össze az időléptető ciklus a csillapítást és a felfutást: pontosan számolva 15,842 lengés, 7,57 s 2,09 Hz-nél. Az egyszerű szabály 0,5 %-kal fölötte van, mert maga a felfutás is tartalmaz ζ nagyságrendű tagokat.",
+            "step": "A forrás a megoldást az állandósult lengés és egy lecsengő lengés összegeként adja meg, ω₁ = ω√(1 − ζ²) körfrekvenciával és ζω lecsengési rátával; ennek két állandóját itt úgy választjuk, hogy a hely és a sebesség nulláról induljon."
+          }
+        }
+      },
+      "symbols": {
+        "rod_beta": "a cosh x·cos x = −1 első gyöke",
+        "rod_L": "a pálca hossza",
+        "rod_EI": "a pálca hajlítómerevsége, E·πd⁴/64",
+        "rod_mu": "a pálca méterenkénti tömege",
+        "rod_load": "súly a merevséghez képest, μgL³/(EI)",
+        "rod_qc": "a teher, amelynél a pálca kihajlik, 7,837",
+        "rod_B": "a J₋₁/₃ Bessel-függvény első zérushelye, 1,86635",
+        "rod_hc": "a hossz, amelytől a pálca a saját súlya alatt kihajlik",
+        "rod_rho": "az acél sűrűsége, 7850",
+        "rod_A": "a pálca keresztmetszete",
+        "rod_w": "a csúcs lengési amplitúdója az asztalhoz képest",
+        "rod_Gamma": "az első lengés részvételi tényezője, 1,566",
+        "rod_Omega": "az asztal körfrekvenciája",
+        "rod_Y": "az asztal útja mindkét oldalra, 1 mm",
+        "rod_omega": "a pálca körfrekvenciája",
+        "rod_zeta": "csillapítási tényező, 0,01",
+        "rod_phi": "az első lengés alakja, a csúcson 1",
+        "rod_xi": "hely a pálca mentén, x/L",
+        "rod_tip": "a csúcs kitérése",
+        "rod_X": "az állandósult kitérés ütemben",
+        "rod_omega1": "a lecsengő lengés körfrekvenciája"
+      }
+    }
+  }
+}

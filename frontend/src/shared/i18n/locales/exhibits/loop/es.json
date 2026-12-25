@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "loop": {
+      "at": {
+        "track": "Un recorrido de canicas con un rizo: la bola baja rodando por una rampa empinada, pasa por un tramo corto y llano y da una vuelta por dentro de un círculo vertical antes de salir rodando por el otro lado.",
+        "try": "Suelte la bola desde distintas alturas. Si sale demasiado baja, pierde el apoyo justo antes de lo más alto y cae atravesando el rizo. ¿Desde qué altura debe salir como mínimo? ¿Y necesita una bola que rueda más impulso que un bloque que se desliza sin rozamiento?"
+      },
+      "view_scene": "El recorrido visto de lado con la rampa, el rizo y la salida, la bola y el empuje de la pista",
+      "view_push": "El empuje de la pista a lo largo del rizo",
+      "view_trick": "La altura de salida mínima según la separación de los raíles",
+      "play": {
+        "title": "Soltar la bola",
+        "hint": "Ajuste la altura de salida, el cuerpo y la pista; cada cambio vuelve a soltar la bola. «Justo lo necesario» pone la altura mínima desde la que se queda en la pista arriba.",
+        "just_enough": "Justo lo necesario",
+        "body": "Cuerpo",
+        "solid": "Bola maciza",
+        "hollow": "Bola hueca",
+        "block": "Bloque",
+        "start": "Altura de salida",
+        "start_hint": "A qué altura sale el centro de la bola sobre su punto más bajo en el rizo.",
+        "gap": "Separación de los raíles",
+        "gap_hint": "A qué distancia tocan la bola dos raíles; 0 es una pista plana. Cuanto más hundida está la bola entre los raíles, más deprisa gira. La marca: como las paredes de un canal en ángulo recto. Un bloque se desliza por encima; para él la separación no cuenta.",
+        "ball": "Diámetro de la bola",
+        "ball_hint": "Lo grande que es la bola, en el bloque su altura. Su centro recorre un círculo menor que el rizo en su radio de rodadura. La marca: 2 cm como en esta página.",
+        "radius": "Radio del rizo",
+        "radius_hint": "El radio de la pista por la que corre la bola en el rizo. La marca: 15 cm como en esta página.",
+        "caption": "La pista de lado, a escala: a la izquierda la rampa, el rizo, a la derecha la salida. En trazos, la altura de salida mínima. La flecha de color en la bola es el empuje de la pista, la gris su peso; tras caerse, en trazos el vuelo.",
+        "push_caption": "El empuje de la pista a lo largo del rizo, en múltiplos del peso, desde el punto más bajo (0°) pasando por el más alto (180°). Continuo donde la bola está en la pista; donde la curva bajaría de cero la pista tendría que tirar, y la bola se cae.",
+        "least_tile": "Altura mínima",
+        "ratio_tile": "Mínima, en radios",
+        "path_tile": "Radio de trayectoria ρ",
+        "spin_tile": "Energía en el giro",
+        "foot_tile": "Empuje abajo",
+        "top_tile": "Empuje arriba",
+        "not_reached": "no se alcanza",
+        "speed_tile": "Velocidad abajo",
+        "leave_tile": "Se cae a",
+        "status": {
+          "through": "Lo logra: arriba aún va a {{v}} m/s, y la pista empuja allí con {{g}} veces el peso. Hacen falta al menos {{least}} cm.",
+          "falls": "Demasiado bajo: a {{phi}}°, a {{h}} cm de altura, la pista deja de empujar. Desde ahí, vuelo libre a través del rizo, choque a {{land}}°. Harían falta {{least}} cm.",
+          "back": "No pasa de la mitad: a {{phi}}° se agota la velocidad, y vuelve rodando a la salida. Harían falta {{least}} cm."
+        }
+      },
+      "scene": {
+        "least": "necesario: {{h}} cm"
+      },
+      "chart": {
+        "axis_phi": "Ángulo φ desde el punto más bajo",
+        "axis_push": "Empuje (× peso)"
+      },
+      "trick": {
+        "caption": "La altura de salida mínima en radios ρ según la separación de los raíles dividida por el diámetro: para la bola maciza, la hueca y el bloque, que no rueda. El punto es el ajuste de arriba.",
+        "axis_gap": "Separación / diámetro",
+        "axis_least": "altura mínima / ρ",
+        "dot": "{{r}} ρ"
+      },
+      "model": {
+        "intro": "En lo alto del rizo la bola está cabeza abajo. Allí la pista solo puede empujarla hacia abajo, no sujetarla: la gravedad sola debe, como mínimo, mantenerla en su círculo. Para ello la bola necesita aún suficiente velocidad arriba, y debe traerla desde la salida.",
+        "top": "Arriba la gravedad debe aportar al menos la fuerza que mantiene la bola en el círculo: v² ≥ g·ρ. ρ es el radio del círculo que recorre su centro, menor que el rizo en su radio de rodadura.",
+        "spin": "Una bola que rueda gira en torno a la línea en que se apoya, ω = v/r_c, y además de la energía de movimiento ½mv² lleva la energía de giro ½Iω². Juntas son ½(1 + κ)mv²: de la energía de la altura que pierde, la parte κ/(1 + κ) se va en girar.",
+        "spin_numbers": "En una pista plana (r_c = r) eso es 2/7, un 28,6 %, para la bola maciza, k = 2/5, y un 40 % para la hueca, k = 2/3. Un bloque que se desliza sin rozamiento no gira: κ = 0.",
+        "rails": "Sobre dos raíles que tocan la bola a una distancia w se apoya en una línea más cercana a su centro. Rueda sobre el radio más corto r_c y gira más deprisa a la misma velocidad.",
+        "rails_numbers": "Si los raíles tocan la bola de 2 cm a 14,1 mm uno de otro, como las paredes de un canal en ángulo recto, r_c = r/√2 y κ es el doble: el 44,4 % de la energía de movimiento se va en girar.",
+        "least": "Energía desde la salida hasta lo más alto, 2ρ por encima del punto más bajo, con la velocidad mínima que basta allí: como mínimo a esta altura debe salir el centro de la bola, medida desde su punto más bajo.",
+        "least_numbers": "En el rizo de esta página, de 15 cm de radio, ρ vale 14 cm para la bola de 2 cm: el bloque necesita 35,0 cm (2,5 ρ), la bola maciza 37,8 cm (2,7 ρ), la hueca 39,7 cm, la maciza en el canal en ángulo recto 41,4 cm (2,9 ρ).",
+        "push": "Con qué fuerza empuja la pista a la bola, en múltiplos de su peso, en el ángulo φ desde el punto más bajo: más fuerte abajo, más débil arriba.",
+        "push_numbers": "Desde su altura mínima, el bloque es empujado abajo con seis veces su peso, en el lateral con tres veces, arriba nada. La bola maciza va allí más despacio: abajo 4,86 veces, en el lateral 2,43 veces.",
+        "leave": "Si sale más baja, pero por encima de la mitad del rizo, el empuje llega a cero antes de lo más alto, en el ángulo φ_a. Desde ahí la bola sigue volando como una piedra lanzada, conservando su giro, y vuelve a tocar el círculo tras el tiempo τ (deducido: solo entonces el vuelo vuelve a estar a ρ del centro del círculo).",
+        "leave_numbers": "Desde 36 cm, la salida de esta página, la bola maciza pierde el apoyo a 157,6°, 26,9 cm por encima de su punto más bajo, vuela 0,18 s y vuelve a chocar con la pista a 247,3°. Por debajo de la mitad del rizo, por debajo de 14 cm, nunca pierde el apoyo: se detiene y vuelve rodando, desde 10 cm a 73,4°.",
+        "coaster_intro": "Las montañas rusas no tienen rizos circulares. Un círculo empuja a los pasajeros abajo con seis veces su peso ya desde la altura de entrada mínima, y al entrar el empuje salta de golpe de uno a seis. Por eso los rizos son estrechos arriba y anchos abajo, como una gota invertida; Werner Stengel los construyó con clotoides, cuya curvatura crece de manera uniforme a lo largo del camino.",
+        "coaster": "Pendrill (2005): si el radio de curvatura de una pista crece con la profundidad bajo la salida, la aceleración centrípeta es la misma en todas partes, y el pasajero siente como mucho esa y su peso."
+      },
+      "computed": {
+        "system": "En la pista la bola tiene una sola coordenada, el camino s de su centro a lo largo de la pista. La gravedad a lo largo de la pista la acelera, repartida con el giro: una ecuación diferencial de segundo orden. La rampa, la curva, el tramo llano, el círculo y la salida dan en cada punto la inclinación θ y la curvatura c.",
+        "motion": "El movimiento a lo largo de la pista y el empuje de la pista: donde llegaría a cero, la bola abandona la pista.",
+        "solved": "La página resuelve la ecuación con el método clásico de Runge-Kutta en pasos de un milisegundo y parte un paso donde se juntan dos piezas de la pista, para que ningún paso abarque un salto de la curvatura. La energía se conserva así hasta unas pocas milmillonésimas. Dónde se cae la bola lo toma de la fórmula de arriba; el vuelo y el choque los calcula como la parábola de una piedra lanzada.",
+        "left_out": "Se omiten: todas las pérdidas. Mamola y Dittrich tuvieron que soltar su bola desde 91 cm en lugar de los 58 cm de este cálculo; lo que más energía le costó fue la entrada en el círculo, con un tirón al saltar de golpe el empuje. Además: que una bola real resbala justo antes de caerse, porque el empuje débil ya no la sujeta; el choque tras el vuelo; el aire; que en una pista real la entrada y la salida del rizo están una al lado de la otra."
+      },
+      "sweet": {
+        "trick": "En lo alto del rizo solo cuenta la velocidad: v² ≥ g·ρ vale para el bloque igual que para la bola. Pero la bola debe traer más energía, porque además gira. Cuanto más hundida está entre dos raíles, más corto es su radio de rodadura, más deprisa gira y más alto debe salir.",
+        "numbers": "En una pista plana la bola maciza necesita 2,7 radios de trayectoria en lugar de 2,5, la hueca 2,83. Con raíles que tocan la bola a 0,8 de su anchura, la maciza necesita 3,06, la hueca 3,43."
+      },
+      "symbols": {
+        "v": "velocidad del centro",
+        "g": "aceleración de la gravedad",
+        "rho": "radio del círculo que recorre el centro",
+        "R": "radio del rizo donde se apoya la bola",
+        "rc": "radio de rodadura: distancia del centro a la línea en que se apoya la bola",
+        "m": "masa de la bola",
+        "h": "altura de salida del centro sobre su punto más bajo",
+        "I": "momento de inercia de la bola respecto a su centro",
+        "omega": "velocidad angular de la bola",
+        "k": "factor de la bola: 2/5 maciza, 2/3 hueca",
+        "r": "radio de la bola",
+        "kappa": "energía de giro entre ½mv²",
+        "w": "distancia a la que los raíles tocan la bola",
+        "hmin": "altura de salida mínima",
+        "N": "empuje de la pista sobre la bola",
+        "phi": "ángulo desde el punto más bajo del rizo",
+        "phia": "ángulo al que se cae la bola",
+        "va": "velocidad al caerse",
+        "tau": "tiempo de vuelo hasta el choque",
+        "theta": "inclinación de la pista",
+        "s": "camino del centro a lo largo de la pista",
+        "rk": "radio de curvatura de la pista",
+        "ht": "profundidad bajo la salida",
+        "top0": "radio de curvatura y profundidad en lo alto del rizo",
+        "c": "curvatura de la pista"
+      }
+    },
+    "checks": {
+      "cases": {
+        "loop": {
+          "block": {
+            "title": "Bloque: 35,0 cm, 2,5 ρ",
+            "setting": "El bloque en el rizo de esta página: 15 cm de radio, 2 cm de alto, su centro en un círculo de 14 cm; sale desde 35 cm.",
+            "reads": "UCSB, demostración 16.33: arriba v²/R debe igualar o superar g, R el radio por el que viaja la bola. Sin la rodadura debe salir al menos R/2 por encima de lo más alto, (5/2)R por encima del punto más bajo, todo medido en el centro.",
+            "why": "Comprueba la altura mínima de la página para un cuerpo que no rueda con el cálculo de la fuente: 2 · 14 cm + 14 cm / 2 = 35,0 cm."
+          },
+          "solid": {
+            "title": "Bola maciza: 37,8 cm, 2,7 ρ",
+            "setting": "La bola maciza de la página, 2 cm, en una pista plana en el mismo rizo; sale desde 37,8 cm.",
+            "reads": "UCSB 16.33: la bola también rueda, mgh = (1/2)mv² + (1/2)Iω² con I = 2mr²/5 y ω = v/r; desde el punto más bajo h = 2,5R sin y h = 2,7R con la rotación. Wikipedia: I = 2/5·m·r² para una esfera maciza.",
+            "why": "Comprueba cómo cuenta la página el giro en la energía: 2 · 14 cm + (7/10) · 14 cm = 37,8 cm."
+          },
+          "ucsb": {
+            "title": "La bola de la UCSB: 45,51 cm",
+            "setting": "La demostración de la UCSB: una bola de 2 pulgadas, r = 25 mm, que rueda en su canal con r_c = 22 mm, su centro en un círculo de 16,5 cm; sale desde la marca de la fuente, 50,5 cm.",
+            "reads": "UCSB 16.33: con el radio de rodadura más corto r_c, ω = v/r_c y h = R·[(1/2) + (1/5)(r²/r_c²)] por encima de lo más alto; desde el punto más bajo 2R + 0,76R = 2,76R, 0,455 m para R = 0,165 m.",
+            "why": "Comprueba el radio de rodadura sobre raíles: la página los separa 23,7 mm, de modo que r_c = 22 mm. A mano: 2 · 16,5 cm + 16,5 cm · (1/2 + (1/5) · 25²/22²) = 45,51 cm. La marca de la fuente está un 11 % más alta, a 50,5 cm: las pérdidas."
+          },
+          "vee": {
+            "title": "Canal en ángulo recto: 2,9 ρ",
+            "setting": "La bola maciza de la página en un canal en ángulo recto cuyas paredes la tocan a 14,1 mm una de otra, en un rizo de 20 cm; sale desde 58 cm.",
+            "reads": "Physics Today sobre Mamola y Dittrich (2021): su pista era una tira de aluminio doblada en ángulo recto, el radio de rodadura efectivo menor que el radio de la bola; sin pérdidas, la bola tendría que salir desde 2,9 veces el radio del rizo, en su pista desde 58 cm.",
+            "why": "Comprueba los raíles con una segunda fuente: en un ángulo recto las paredes tocan la bola a 45°, r_c = r/√2 y r²/r_c² = 2, luego 2 + 1/2 + 2/5 = 2,9."
+          },
+          "six_g": {
+            "title": "Bloque abajo: seis veces",
+            "setting": "El bloque de la página desde su altura mínima, 35 cm.",
+            "reads": "Pendrill (2005): si arriba el viaje es justo ingrávido, a₀ = g, la aceleración centrípeta en el lateral es a₀ + 2g = 3g y abajo a₀ + 4g = 5g; las fuerzas g son 3g y 6g.",
+            "why": "Comprueba el empuje de la pista en el punto más bajo: 5g para el círculo y 1g contra el peso, en total seis veces el peso."
+          },
+          "leaves": {
+            "title": "Bloque desde 28 cm: se cae a 131,81°",
+            "setting": "El bloque de la página, soltado desde 28 cm, el doble del radio del círculo que recorre su centro.",
+            "reads": "UCSB 16.33: arriba v²/R debe igualar o superar g. En general la pista empuja con N = m·v²/ρ + m·g·cos φ, y la energía da v² = 2g·(h − ρ(1 − cos φ)).",
+            "why": "Comprueba dónde abandona la pista el recorrido de la página, calculado paso a paso, con el lugar en que N llega a cero, buscado a mano por bisección: cos φ = −2/3, 131,81°, a 23,3 cm de altura. Deducido: las fuentes solo nombran lo más alto.",
+            "step": "Ninguna fuente da dónde se cae el bloque, solo lo más alto. Por el camino la pista empuja con N = m·v²/ρ + m·g·cos φ, y la energía da v² = 2g·(h − ρ(1 − cos φ)); N = 0 da cos φ = −2(h − ρ)/(3ρ), así que −2/3 para h = 2ρ."
+          }
+        }
+      },
+      "symbols": {
+        "loop_v": "velocidad del centro de la bola",
+        "loop_R": "radio del círculo que recorre el centro",
+        "loop_h": "altura de salida del centro sobre su punto más bajo",
+        "loop_m": "masa de la bola",
+        "loop_I": "momento de inercia de la bola",
+        "loop_omega": "velocidad angular de la bola",
+        "loop_r": "radio de la bola",
+        "loop_rc": "radio de rodadura de la bola",
+        "loop_a0": "aceleración centrípeta arriba",
+        "loop_ab": "aceleración centrípeta abajo",
+        "loop_N": "empuje de la pista",
+        "loop_phi": "ángulo desde el punto más bajo",
+        "loop_rho": "radio del círculo que recorre el centro"
+      }
+    }
+  }
+}

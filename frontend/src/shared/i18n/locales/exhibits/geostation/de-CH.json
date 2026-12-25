@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "geostation": {
+      "at": {
+        "roofs": "Auf den Dächern einer Strasse schauen die Satellitenschüsseln meist alle in dieselbe Richtung, in der Schweiz nach Süden und schräg hinauf. Sie sind festgeschraubt. Der Satellit, dem sie zuhören, fliegt aber mit 3.07 km/s um die Erde.",
+        "turn": "Auch die Erde dreht sich, und das Haus dreht sich mit. Braucht der Satellit für einen Umlauf über dem Äquator so lange wie die Erde für eine Drehung, dann steht er vom Dach aus gesehen still.",
+        "you": "Hier schicken Sie den Satelliten höher oder tiefer und kippen seine Bahn. Die Schüssel wird am Anfang auf ihn gerichtet und bleibt dann, wie sie ist. Wie lange hört sie ihn?"
+      },
+      "view_orbit": "Links die Erde von Norden gesehen, mit dem Haus, der Bahn des Satelliten und der Richtung der Schüssel. Rechts der Himmel über dem Haus als Scheibe, mit dem Satelliten und dem Ziel der Schüssel",
+      "view_chart": "Kurve der Umlaufzeit über der Höhe. Sie steigt immer und trifft die Drehung der Erde nur einmal, bei 35 786 km",
+      "view": {
+        "space": "Erde von Norden, massstäblich",
+        "sky": "Himmel über dem Haus",
+        "north": "N",
+        "south": "S",
+        "east": "O",
+        "west": "W",
+        "clock": "nach {{hours}} h",
+        "heard": "Signal: ja",
+        "unheard": "Signal: nein"
+      },
+      "chart": {
+        "turn": "eine Drehung der Erde",
+        "axis_lap": "Umlaufzeit, h",
+        "axis_height": "Höhe, km",
+        "caption": "Beide Achsen sind logarithmisch: Gleiche Schritte bedeuten gleiche Vielfache."
+      },
+      "play": {
+        "title": "Schicken Sie den Satelliten auf seine Bahn",
+        "hint": "Ziehen Sie am Regler für die Höhe und schauen Sie, wohin der Satellit wandert. Finden Sie eine zweite Höhe, in der er stillsteht?",
+        "caption": "Links dreht sich die Erde, und die Linie vom Haus zeigt, wohin die Schüssel schaut. Rechts der Himmel: in der Mitte senkrecht über dem Haus, am Rand der Horizont, die Richtungen wie auf einer Karte. Gestrichelt: der Ring aller Satelliten, die stillstehen. Der Zielkreis ist grösser gezeichnet als der Strahl der Schüssel. Tiefe Satelliten laufen in Zeitlupe.",
+        "height": "Höhe über dem Boden",
+        "height_hint": "Markiert sind 550 km, die Höhe der ersten Starlink-Satelliten, und die Höhe, in der ein Umlauf so lange dauert wie eine Drehung der Erde.",
+        "tilt": "Neigung der Bahn gegen den Äquator",
+        "tilt_hint": "Bei 0° fliegt der Satellit immer über dem Äquator, bei 90° über die Pole. Am Anfang steht er dort, wo seine Bahn der geografischen Breite des Hauses am nächsten kommt.",
+        "lat": "Geografische Breite des Hauses",
+        "lat_hint": "Nord ist positiv, Süd negativ. Markiert sind der Äquator und 47.4°, ein Haus in Zürich.",
+        "east": "Satellit östlich des Hauses",
+        "east_hint": "So viele Längengrade weiter östlich steht der Satellit am Anfang, im Westen negativ. 10.7° sind es von Zürich zum Satelliten Astra auf 19.2° Ost.",
+        "eastward": "nach Osten",
+        "westward": "nach Westen",
+        "compass": "90° ist Osten, 180° Süden",
+        "presets": {
+          "tv": "Fernsehsatellit",
+          "low": "1000 km zu tief",
+          "tilted": "Bahn um 10° gekippt",
+          "swarm": "Schwarm in 550 km"
+        },
+        "tiles": {
+          "lap": "Ein Umlauf",
+          "drift": "Verschiebung über dem Boden pro Tag, im Mittel",
+          "up": "Am Anfang über dem Horizont",
+          "round": "Kompassrichtung am Anfang",
+          "distance": "Weg vom Haus zum Satelliten",
+          "delay": "Signal hinauf und zurück",
+          "share": "Teil der Erde, der ihn sieht",
+          "edge": "Sichtbar bis so weit vom Punkt unter ihm",
+          "speed": "Tempo auf der Bahn"
+        },
+        "status": {
+          "still": "Er steht still, {{up}}° über dem Horizont in Richtung {{round}}°. Die Schüssel braucht keinen Motor.",
+          "still_overhead": "Er steht still, fast senkrecht über dem Haus. Die Schüssel braucht keinen Motor.",
+          "stays": "Nach einer Drehung der Erde ist er noch im Strahl der Schüssel. Still steht er aber nicht.",
+          "leaves": "Nach {{time}} hört ihn die Schüssel nicht mehr. Sie müsste ihm folgen.",
+          "below": "Am Anfang steht er unter dem Horizont. Die Schüssel hat kein Ziel."
+        }
+      },
+      "model": {
+        "intro": "Zwei Bewegungen laufen nebeneinander: Der Satellit kreist um die Erde, und die Erde dreht sich um sich selbst.",
+        "lap": "Keplers drittes Gesetz: Je grösser der Kreis, desto länger dauert ein Umlauf. Der Weg ist länger, und der Satellit fliegt aussen auch langsamer.",
+        "lap_numbers": "In 550 km Höhe dauert ein Umlauf 96 Minuten, in 20 200 km, wo die GPS-Satelliten fliegen, 12.0 Stunden.",
+        "height": "Aufgelöst nach der Höhe: Zu jeder Umlaufzeit gehört genau eine Höhe. Hier ist es die Zeit für eine Drehung der Erde.",
+        "height_numbers": "Das ergibt 35 786 km. Eine Drehung gegenüber den Sternen dauert 23 Stunden 56 Minuten. Bis die Sonne wieder am selben Ort steht, vergehen im Mittel vier Minuten mehr, weil die Erde in dieser Zeit auf ihrer Bahn um die Sonne weiterzieht.",
+        "drift": "Der Satellit schafft einen anderen Winkel pro Sekunde als der Boden unter ihm. Der Unterschied ist seine Wanderung: positiv nach Osten, negativ nach Westen.",
+        "drift_numbers": "100 km zu hoch, und er rutscht jeden Tag 1.3° nach Westen. 1000 km zu tief, und er läuft 13.2° nach Osten. Eine feste Schüssel in Zürich hört ihn dann in diesem Modell nur 2.4 Stunden.",
+        "tilt": "Auch die Ebene muss stimmen. Jede Kreisbahn hat den Erdmittelpunkt in ihrer Mitte, darum kann kein Satellit allein über Zürich kreisen. Ist die Bahn gegen den Äquator gekippt, pendelt er einmal pro Tag nach Norden und Süden und zeichnet über dem Boden eine schmale Acht. Bei 10° Neigung steht er in Zürich einmal 45°, einmal 24° über dem Horizont.",
+        "look": "Wohin die Schüssel schauen muss, für einen Satelliten über dem Äquator. Der Winkel γ liegt am Erdmittelpunkt zwischen Haus und Satellit. Auf der Nordhalbkugel zählt α von Süden nach Osten.",
+        "look_numbers": "In Zürich sind es 34.5° über dem Horizont und 14° östlich von Süden. Weiter im Norden steht derselbe Satellit tiefer: Bei 60° Breite sind es, wenn er genau im Süden steht, noch 21.9°. Jenseits von 81.3° Breite geht keiner dieser Satelliten auf.",
+        "delay": "Das Funksignal läuft mit Lichtgeschwindigkeit hinauf und wieder zurück.",
+        "delay_numbers": "Von Zürich hinauf und zurück nach Zürich sind es 255 Millisekunden, eine Viertelsekunde. Fragt jemand über den Satelliten und die Antwort kommt auf demselben Weg, vergeht eine halbe Sekunde. Dazu kommt, was die Technik braucht.",
+        "swarm": "In 550 km Höhe sind es für einen Satelliten nahe über dem Haus nur 4.5 Millisekunden. Dafür sieht er 4.0 % der Erde statt 42 %, und im Beispiel des Schwarms ist er nur 13 Minuten über dem Horizont. Es braucht darum viele Satelliten, und die Antenne am Boden muss ihnen folgen.",
+        "real": "Ein echter Satellit bleibt nicht von selbst stehen. Der Mond, die Sonne und die Abplattung der Erde kippen seine Bahn, nach Wikipedia am Anfang um rund 0.85° im Jahr. Kleine Triebwerke halten ihn am Platz, solange der Treibstoff reicht.",
+        "orbit": "Warum ein Satellit überhaupt nicht herunterfällt, zeigt",
+        "gps": "Was sich mit Satelliten machen lässt, die nicht stillstehen, zeigt"
+      },
+      "computed": {
+        "system": "Satellit und Erde drehen sich in diesem Modell gleichmässig. Darum lässt sich der Ort des Satelliten für jeden Zeitpunkt direkt ausrechnen, ohne Schritt für Schritt vorzugehen.",
+        "place": "Zuerst der Winkel auf der Bahn, dann die Breite und die Länge des Punkts unter dem Satelliten. Von der Länge geht ab, wie weit sich die Erde unterdessen gedreht hat.",
+        "dish": "Aus den Orten von Satellit und Haus folgt die Richtung. Die Schüssel hört den Satelliten, solange er höchstens 1.46° neben ihrem Ziel steht. Das ist der halbe Strahl einer Schüssel von 60 cm bei 12 GHz, beides angenommen. In Wirklichkeit wird der Empfang gegen den Rand allmählich schwächer.",
+        "left_out": "Weggelassen sind Mond und Sonne, die Abplattung der Erde, Bahnen, die keine Kreise sind, die Lufthülle und alles, was am Horizont im Weg steht. Die Erde ist eine Kugel. Für einen Satelliten genau im Süden macht das bei der Höhe über dem Horizont höchstens 0.033° aus."
+      },
+      "sweet": {
+        "trick": "Mit jedem Kilometer Höhe dauert der Umlauf länger. Darum trifft er die Drehung der Erde genau einmal, in 35 786 km. Tiefer überholt der Satellit die Erde, höher bleibt er hinter ihr zurück.",
+        "ring": "Und stillstehen kann er nur über dem Äquator. Alle Satelliten, die stillstehen, sitzen deshalb auf einem einzigen Ring. Von der Nordhalbkugel aus liegt er in der südlichen Hälfte des Himmels, von der Südhalbkugel aus in der nördlichen. Wer in einer Strasse denselben Satelliten hört, richtet seine Schüssel gleich aus: Er ist so weit weg, dass ein paar Häuser keinen Unterschied machen."
+      },
+      "symbols": {
+        "T": "Dauer eines Umlaufs",
+        "r": "Abstand des Satelliten vom Erdmittelpunkt",
+        "mu": "Anziehung der Erde (Gravitationskonstante mal Erdmasse), 398 600.4418 km³/s²",
+        "R": "Radius der Erde am Äquator, 6378.137 km",
+        "h": "Höhe über dem Boden",
+        "TE": "Dauer einer Drehung der Erde gegenüber den Sternen, 86 164.09 s",
+        "delta": "Wanderung über dem Boden, nach Osten positiv",
+        "phi": "geografische Breite des Hauses",
+        "dlambda": "so viele Längengrade steht der Satellit östlich des Hauses",
+        "gamma": "Winkel am Erdmittelpunkt zwischen Haus und Satellit",
+        "epsilon": "Winkel der Schüssel über dem Horizont",
+        "alpha": "Richtung der Schüssel, auf der Nordhalbkugel von Süden nach Osten gezählt",
+        "tau": "Laufzeit hinauf und zurück",
+        "d": "Weg vom Haus zum Satelliten",
+        "c": "Lichtgeschwindigkeit, 299 792.458 km/s",
+        "u": "Winkel auf der Bahn, gezählt ab dem Äquator",
+        "u0": "dieser Winkel am Anfang",
+        "t": "Zeit seit dem Anfang",
+        "i": "Neigung der Bahn gegen den Äquator",
+        "beta": "Breite des Punkts unter dem Satelliten",
+        "lambda": "Länge dieses Punkts, vom Haus aus gezählt",
+        "lambda0": "Länge, bei der die Bahn am Anfang den Äquator nach Norden kreuzt"
+      }
+    },
+    "checks": {
+      "cases": {
+        "geostation": {
+          "height": {
+            "title": "Die Höhe des Stillstands: 35 786 km",
+            "setting": "Der Satellit der Seite: ein Umlauf dauert so lange wie eine Drehung der Erde.",
+            "reads": "Keplers drittes Gesetz, nach der Höhe aufgelöst.",
+            "why": "Prüft die Zahl, um die sich die Seite dreht. Die Quelle rundet auf den Kilometer, die Seite rechnet 35 786.03 km."
+          },
+          "elevation": {
+            "title": "Haus auf 45° Nord: 38.2° über dem Horizont",
+            "setting": "Das Haus auf 45° Breite, der Satellit genau im Süden.",
+            "reads": "Der Winkel über dem Horizont aus dem Dreieck zwischen Erdmittelpunkt, Haus und Satellit.",
+            "why": "Prüft, wie steil die Schüssel stehen muss. Die Tabelle rechnet mit runderen Zahlen für Erde und Bahn (6371 und 42 200 km), das macht 0.02° aus."
+          },
+          "azimuth": {
+            "title": "Satellit 30° weiter östlich: Richtung 140.8°",
+            "setting": "Das Haus auf 45° Breite, der Satellit 30° östlich davon.",
+            "reads": "Die Kompassrichtung, in die die Schüssel schaut. Sie hängt weder von der Grösse der Erde noch von der Höhe des Satelliten ab.",
+            "why": "Prüft, ob die Seite Osten und Westen richtig hält und die Richtung auf alle vier Stellen der Tabelle trifft."
+          },
+          "delay": {
+            "title": "Hinauf und zurück: rund 240 ms",
+            "setting": "Das Haus auf dem Äquator, der Satellit senkrecht darüber.",
+            "reads": "Zweimal die Höhe, geteilt durch die Lichtgeschwindigkeit.",
+            "why": "Prüft die Laufzeit des Signals. Die Quelle nennt rund 240 ms, die Seite rechnet 238.7 ms."
+          },
+          "edge": {
+            "title": "Jenseits von 81.3° geht er nicht mehr auf",
+            "setting": "Ein Haus auf 81° Breite. Der Satellit steht knapp über dem Horizont.",
+            "reads": "Dort, wo der Blick zum Satelliten die Erdkugel gerade streift.",
+            "why": "Prüft, bis wohin man einen Satelliten sieht, der stillsteht. Wieder rechnet die Quelle mit runderen Zahlen, das macht 0.03° aus."
+          },
+          "slip": {
+            "title": "100 km zu hoch: 1.28° am Tag nach Westen",
+            "setting": "Der Satellit der Seite, aber 100 km höher.",
+            "reads": "Der Winkel, den der Satellit in 24 Stunden schafft, weniger den Winkel, den die Erde schafft.",
+            "why": "Prüft, dass wirklich nur eine Höhe passt. Schon ein kleiner Fehler lässt den Satelliten wandern.",
+            "step": "Keine der Quellen gibt diese Wanderung an. Sie folgt aus Keplers drittem Gesetz: Bei r = 42 264.17 km dauert ein Umlauf 86 470.80 s, 306.7 s länger als eine Drehung der Erde. In 24 Stunden bleibt der Satellit damit um 360° · 86 400 · (1/86 470.80 − 1/86 164.09) = −1.28° zurück."
+          }
+        }
+      },
+      "symbols": {
+        "geostation_T": "Dauer eines Umlaufs",
+        "geostation_r": "Abstand des Satelliten vom Erdmittelpunkt",
+        "geostation_mu": "Anziehung der Erde (Gravitationskonstante mal Erdmasse), 398 600.4418 km³/s²",
+        "geostation_R": "Radius der Erde am Äquator, 6378.137 km",
+        "geostation_h": "Höhe über dem Boden",
+        "geostation_TE": "Dauer einer Drehung der Erde gegenüber den Sternen, 86 164.09 s",
+        "geostation_delta": "Wanderung über dem Boden, nach Osten positiv",
+        "geostation_phi": "geografische Breite des Hauses",
+        "geostation_dlambda": "so viele Längengrade steht der Satellit östlich des Hauses",
+        "geostation_epsilon": "Winkel der Schüssel über dem Horizont",
+        "geostation_tau": "Laufzeit hinauf und zurück",
+        "geostation_c": "Lichtgeschwindigkeit, 299 792.458 km/s",
+        "geostation_A": "Kompassrichtung der Schüssel, von Norden über Osten gezählt",
+        "geostation_phimax": "höchste Breite, auf der ein Satellit im Süden noch am Horizont steht"
+      }
+    }
+  }
+}

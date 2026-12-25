@@ -10,6 +10,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
 import { CometComputed, CometModel, CometTrick } from "./comet-sections";
 import { FlightChart, TailsView } from "./comet-views";
+import { CHECKS } from "./checks/comet";
 import { ExhibitFrame } from "./exhibit-frame";
 import { startsRunning, useRunning } from "./play";
 import { RestartButton, RunPauseButton } from "./play-controls";
@@ -50,6 +51,7 @@ export function CometPage() {
   return (
     <ExhibitFrame
       exhibit="comet"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.comet.at.sky")}</p>

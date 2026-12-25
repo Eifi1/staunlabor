@@ -12,7 +12,7 @@ docs.backyardbrains.com keeps of the author's open deposit; the deposit itself
 −0.86 V where its own Table 1 needs −0.76 V: a slip, and the page takes the table.
 
 There is no time loop: the page draws the browser port (``simulate/voltaic.ts``), held to
-this engine by ``engine-cases.json``. The expected values are worked here from the
+this engine by ``simulate/cases``. The expected values are worked here from the
 sources' numbers, never by the engine's functions.
 """
 

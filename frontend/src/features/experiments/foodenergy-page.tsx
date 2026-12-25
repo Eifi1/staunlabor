@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/foodenergy";
 import { ExhibitFrame } from "./exhibit-frame";
 import { FoodenergyComputed, FoodenergyModel, FoodenergyTrick } from "./foodenergy-sections";
 import { BombView, SceneView } from "./foodenergy-views";
@@ -61,6 +62,7 @@ export function FoodenergyPage() {
   return (
     <ExhibitFrame
       exhibit="foodenergy"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.foodenergy.at.bar")}</p>

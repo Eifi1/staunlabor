@@ -1,0 +1,114 @@
+{
+  "experiments": {
+    "gyroscope": {
+      "at": {
+        "wheel": "A heavy wheel on an axle hangs on a string by one end of the axle. Let go still, it drops at once. Spinning fast, the axle stays nearly level and the wheel wanders slowly round the string.",
+        "suitcase": "Next to it stands a suitcase in which such a wheel spins. Whoever carries it and turns a corner feels it tip sideways."
+      },
+      "view": "The wheel on its string, seen from a little above, one spoke coloured",
+      "trace": "The axle's track: how far it sinks below its starting height, over the last turn round the string",
+      "trace_caption": "The axle's track over the last turn round the string: how far it sinks below its starting height",
+      "play": {
+        "title": "Spin and let go",
+        "hint": "Let the wheel go still once, then at 200 rpm. Shown four times slower, the axle can be seen nodding.",
+        "let_go": "Let go",
+        "start": "When let go",
+        "starts": {
+          "rest": "At rest",
+          "steady": "Already circling"
+        },
+        "rpm": "The wheel's spin",
+        "rpm_unit": "rpm",
+        "tilt": "The axle's tilt",
+        "tilt_hint": "From the upward vertical: 90° means level.",
+        "round": "Once round the string",
+        "nods": "Nods a second",
+        "dip": "The axle sinks by",
+        "suitcase": "Turning the suitcase",
+        "suitcase_hint": "Whoever turns the suitcase with this wheel a quarter turn a second round a corner must supply this torque across it.",
+        "dropped": "Without spin the wheel falls: after {{t}} s it hangs almost straight down.",
+        "no_steady": "This slow a wheel cannot circle steadily at this tilt: it is let go from rest."
+      },
+      "model": {
+        "intro": "A spinning wheel has angular momentum along its axle. Gravity pulls on the wheel, the string holds the axle's end: that makes a torque across the axle, level.",
+        "torque": "A torque changes the angular momentum in its own direction – and that is level, across the axle. So the axle turns sideways instead of falling.",
+        "precession": "How fast the axle wanders round the string: the faster the wheel spins, the slower.",
+        "lagrange": "What the page computes: the axle's tilt by Lagrange, for a top with one fixed point. The angular momentum about the axle and that about the string are kept meanwhile.",
+        "suitcase": "Whoever turns the axle must supply this torque across it; without it the suitcase tips."
+      },
+      "symbols": {
+        "l": "the wheel's angular momentum",
+        "m": "the torque",
+        "omega_p": "how fast the axle wanders round the string",
+        "mass": "the wheel's mass",
+        "d": "the distance from the string to the wheel's middle",
+        "i3": "the moment of inertia about the axle: a hoop of radius r",
+        "omega3": "how fast the wheel spins on its axle",
+        "theta": "the axle's tilt from the vertical",
+        "phi": "how far the axle has wandered round the string",
+        "i1": "the moment of inertia across the axle, about its end",
+        "turn": "how fast the suitcase is turned"
+      },
+      "sweet": {
+        "sideways": "The wheel does not give way in the direction it is pulled, but across it. Without spin it hangs almost straight down after 0.37 s; at 200 turns a minute the axle stays up and wanders once round the string in 8.1 s. Spun twice as fast, it wanders half as fast.",
+        "nod": "It does not quite go without falling, though: let go, the axle first sinks by 3.2°, overshoots the steady wandering and comes back – it nods, a little over four times a second, and its track draws arches with points. As deep as energy and the two kept angular momenta allow, and no deeper.",
+        "suitcase": "That is why the suitcase tips: turning it with this wheel a quarter turn a second round a corner takes 5.9 N·m across – as much as 600 g at the end of a metre rule."
+      },
+      "computed": {
+        "system": "The wheel is a symmetric top with a fixed point, the axle's end on the string; its mass sits in the hoop. By Lagrange two angular momenta are kept, about the axle and about the string; only the tilt is stepped, by Runge–Kutta in steps of a millisecond. The test checks the energy, the steady wandering, and how deep the axle sinks against the count from the kept quantities alone.",
+        "left_out": "Left out: that the string itself swings and stretches (its end is the fixed point), friction in the bearing and at the string, air. Spokes and hub count for nothing beside the hoop."
+      }
+    },
+    "checks": {
+      "cases": {
+        "gyroscope": {
+          "steady_turn": {
+            "title": "Already circling: once round the string",
+            "setting": "A hoop of 2 kg and Ø 60 cm on an axle of 15 cm; 200 turns a minute, let go level and already circling; for 8 s.",
+            "reads": "Gravity's torque turns the wheel's angular momentum instead of tipping the wheel: the axle wanders round the string at Ω = m·g·d/L₃.",
+            "why": "Checks the time loop at its simplest: the axle takes 8.05 s for a round. Level, the source's approximation is exact, as the term it leaves out goes with cos θ.",
+            "step": "The first source gives ω_P = rMg/(Iω), the second the same from τ = Ω × L; put in is the hoop's I₃ = m·r² from the third."
+          },
+          "dip": {
+            "title": "Let go at rest: how far the axle sinks",
+            "setting": "The same wheel, 200 turns a minute, let go level and at rest; for 3 s.",
+            "reads": "Let go, the axle sinks until energy and the two kept angular momenta allow no further, and nods back. At the lowest point cos α − cos β = (2mgd·I₁/L₃²)·sin²β.",
+            "why": "Checks the equation of motion, the moment of inertia across the axle included: the axle sinks by 3.19°, as the page shows.",
+            "step": "The source gives this equation for a top let go without a push. With α = 90°, cos α = 0, and what is left is a quadratic for u = cos β. I₁ is the hoop's about a diameter, ½·m·r², moved d along the axle (parallel axes): ½·m·r² + m·d²."
+          },
+          "nods": {
+            "title": "The nod",
+            "setting": "The same wheel, 600 turns a minute, let go level and at rest; the nods counted over 3 s.",
+            "reads": "For small swings the nod is an oscillation at the angular frequency L₃/I₁, so L₃/(2π·I₁) nods a second.",
+            "why": "Checks how fast the axle nods in the time loop: 13.33 times a second. The formula is for the smallest swings, hence the page's fastest spin; the time loop nods 3 · 10⁻⁵ faster, as its axle does sink a little.",
+            "step": "The source gives θ̇² for a top let go without a push. With α = 90° and x = θ − 90° small it becomes θ̇² ≈ B·x − (L₃/I₁)²·x²: a harmonic oscillation about x = B·I₁²/(2L₃²) at the angular frequency L₃/I₁."
+          },
+          "suitcase": {
+            "title": "The suitcase round the corner",
+            "setting": "The same wheel, 200 turns a minute, the axle level; the suitcase turned a quarter turn a second about the vertical.",
+            "reads": "Whoever turns the level axle at Ω about the vertical turns its angular momentum: that takes the torque τ = Ω × L, across the turn.",
+            "why": "Checks the torque the page gives, with spin and angle in their units: 5.92 N·m.",
+            "step": "The source gives τ = Ω × L, in size Ω·L·sin θ; the axle is level, sin θ = 1, and L = I₃·ω₃ with the hoop's I₃ = m·r² from the second."
+          }
+        }
+      },
+      "symbols": {
+        "round_time": "time to go once round the string",
+        "precession": "how fast the axle wanders round the string",
+        "axle_length": "distance from the string to the wheel's middle",
+        "hoop_radius": "the hoop's radius",
+        "spin_momentum": "the wheel's angular momentum about its axle",
+        "i3_hoop": "moment of inertia about the axle",
+        "spin_rate": "how fast the wheel spins on its axle",
+        "i1_pivot": "moment of inertia across the axle, about its end",
+        "tilt_start": "the axle's tilt when let go, from the upward vertical",
+        "tilt_lowest": "the axle's tilt at its lowest point",
+        "axle_tilt": "the axle's tilt from the upward vertical",
+        "top_b": "2mgd/I₁",
+        "below_level": "how far the axle is below the level",
+        "torque": "torque the hands supply",
+        "suitcase_turn": "how fast the suitcase is turned"
+      }
+    }
+  }
+}

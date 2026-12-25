@@ -8,7 +8,7 @@ which Svec prints as 3.33. That the starters end the copying is not agreed: it i
 Jansson and Hedman's finding, against older views.
 
 The page draws the browser port (``simulate/copies.ts``), held to this engine by
-``engine-cases.json``. The expected values are the sources' formulas and readings by hand.
+``simulate/cases``. The expected values are the sources' formulas and readings by hand.
 """
 
 from __future__ import annotations

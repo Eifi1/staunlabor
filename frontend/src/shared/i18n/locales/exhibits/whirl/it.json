@@ -1,0 +1,189 @@
+{
+  "experiments": {
+    "whirl": {
+      "at": {
+        "motor": "Dal soffitto pende una corda con tre palline leggere, fissata in alto a un motore. Con una leva regolate quanto veloce gira.",
+        "shapes": "Girata piano, la corda pende quasi ferma. A una certa velocità le palline volano fuori all’improvviso e girano, tutte da una parte. Più veloce ricadono – finché a una seconda velocità la corda gira in due parti, e a una terza in tre.",
+        "question": "Dove stanno queste velocità, e perché proprio lì?"
+      },
+      "view_side": "La corda con le sue palline vista di lato, mentre gira con il motore",
+      "view_chart": "Tutti i giri secondo la velocità: a che distanza gira la pallina più lontana",
+      "view_modes": "Le tre oscillazioni proprie della corda appesa",
+      "parts_1": "una parte",
+      "parts_2": "due parti",
+      "parts_3": "tre parti",
+      "play": {
+        "title": "Far girare il motore",
+        "hint": "Avviate il motore: accelera piano fino a 150 giri al minuto e poi torna giù. Oppure regolate voi la velocità.",
+        "count": "Palline sulla corda",
+        "count_1": "una",
+        "count_2": "due",
+        "count_3": "tre",
+        "rate": "Rapidità della salita",
+        "rate_2": "lenta",
+        "rate_5": "media",
+        "rate_10": "rapida",
+        "speed": "Velocità del motore",
+        "speed_hint": "I segni: le velocità critiche. Una forma tiene finché può – più a lungo salendo che scendendo.",
+        "link": "Lunghezza di ogni tratto di corda",
+        "link_hint": "Dal motore alla prima pallina e da pallina a pallina. Quattro volte più lungo, metà della velocità: le velocità critiche vanno come 1/√ℓ.",
+        "caption": "La corda di lato e un po’ dall’alto, mentre gira con il motore. Tratteggiati i cerchi delle palline; ciò che sta dietro l’asse è più pallido. La manovella in alto è disegnata più grande di quanto sia (2 cm).",
+        "rpm_unit": "giri/min",
+        "rpm_now": "{{rpm}} giri/min",
+        "critical": "Velocità critica {{k}}",
+        "chain": "Catena di uguale lunghezza",
+        "radius": "Cerchio della pallina {{k}}",
+        "tension": "Tiro sul motore",
+        "power": "Potenza ceduta all’aria",
+        "status": {
+          "still": "La corda pende quasi diritta: le palline girano al massimo a {{r}} cm.",
+          "parts_1": "La corda vola fuori come pendolo di una parte: tutte le palline da un lato, la più lontana a {{r}} cm.",
+          "parts_2": "La corda vola fuori come pendolo di due parti: attraversa l’asse una volta, la pallina più lontana gira a {{r}} cm.",
+          "parts_3": "La corda vola fuori come pendolo di tre parti: attraversa l’asse due volte, la pallina in basso si muove appena, la più lontana gira a {{r}} cm."
+        }
+      },
+      "chart": {
+        "caption": "Tutti i giri secondo la velocità: a che distanza gira la pallina più lontana, ogni giro un punto del colore dell’oscillazione propria a cui somiglia di più (come nel trucco, sotto). Tratteggiate le velocità critiche; punteggiato il limite oltre il quale la corda vola fuori (5 % della sua lunghezza); cerchiato il giro in cui si trova ora.",
+        "axis_x": "velocità (giri/min)",
+        "axis_y": "pallina più lontana (cm)"
+      },
+      "trick": {
+        "caption": "Le oscillazioni proprie della corda appesa con tre palline, come le danno i polinomi di Laguerre, e sotto ciascuna la velocità a cui la corda vola fuori in quella forma.",
+        "speed": "{{rpm}} giri/min"
+      },
+      "model": {
+        "intro": "Nel riferimento che gira con il motore, una corda che gira in modo regolare sta ferma. Ogni tratto è diritto, e il suo tiro tiene in equilibrio due cose: in verticale, il peso delle palline sotto; in orizzontale, la forza che tiene quelle palline sui loro cerchi, e la resistenza dell’aria. La posizione di una pallina nel piano si scrive come numero complesso z: la parte reale lungo la manovella, quella immaginaria di traverso.",
+        "balance": "La parte verticale del tiro nell’i-esimo tratto regge le palline sotto; la sua pendenza w, orizzontale su verticale, è la somma di quanto quelle palline vanno tirate verso l’interno, divisa per il loro peso.",
+        "drag": "L’aria frena ogni pallina di traverso al suo raggio, col quadrato della sua velocità ω·|z|: da qui la i, un quarto di giro.",
+        "drag_numbers": "Le palline di questa pagina misurano 15 cm e pesano 50 g; con aria di 1,2041 kg/m³ e c_w = 0,47, k = 0,0050 kg/m: a 1 m/s l’aria frena una pallina con 5,0 mN, un centesimo del suo peso.",
+        "pass": "Dalla pallina in basso si trova, tratto dopo tratto, la pallina successiva verso l’alto: ogni tratto inclinato quanto dice la sua pendenza, e lungo ℓ. Un giro è quello in cui si arriva in alto proprio sul cerchio della manovella.",
+        "pass_numbers": "Il motore muove l’estremo superiore su un piccolo cerchio, una manovella di 2 cm: una corda fatta solo girare su sé stessa si attorciglierebbe e basta, perché una corda non trasmette coppia. Ogni tratto è lungo 0,8 m, l’intera corda 2,4 m.",
+        "linear_intro": "I piccoli cerchi obbediscono alle equazioni lineari della catena appesa. Un cerchio non è che due oscillazioni sfasate di un quarto di periodo; per questo la corda diritta senza manovella comincia a girare proprio alle frequenze proprie della corda.",
+        "linear": "Per palline uguali su tratti uguali, le velocità critiche sono gli zeri del polinomio di Laguerre L_n (Müller 2007, dopo Braun 2003).",
+        "linear_numbers": "Per tre palline su tratti di 0,8 m: x = 0,416, 2,294 e 6,290, cioè 21,6, 50,6 e 83,9 giri al minuto. Una pallina da sola gira a 33,4; due, a 25,6 e 61,8.",
+        "modes": "La forma della k-esima oscillazione: di quanto si sposta la j-esima pallina, quella in basso posta a 1.",
+        "modes_numbers": "Nella prima forma tutte le palline stanno da un lato (0,25 : 0,58 : 1); nella seconda le due in alto da un lato e quella in basso dall’altro (−0,96 : −1,29 : 1); nella terza quella di mezzo di fronte alle altre due (8,20 : −5,29 : 1): quella in basso si muove solo un ottavo di quella in alto (0,122).",
+        "chain": "Kolodner (1955) mostrò, per una corda pesante uniforme che gira attorno alla verticale, che essa lascia la verticale dove J₀ si annulla. Con n palline, nx₁ sta sopra il limite della DLMF, che tende al valore di Kolodner al crescere di n.",
+        "chain_numbers": "Una catena uniforme di 2,4 m lascerebbe la verticale a 23,2, 53,3 e 83,5 giri al minuto. Le tre palline stanno il 7 % e il 5 % sotto e lo 0,4 % sopra; cento palline sulla stessa lunghezza, solo lo 0,25 % sotto. Senza manovella né aria, la corda a tre palline ha esattamente una forma oltre a quella diritta tra la prima e la seconda velocità critica, due tra la seconda e la terza, tre oltre, come la catena di Kolodner; ma da 131 giri al minuto, cinque.",
+        "follow": "Vicino a una velocità critica ci sono tre giri: uno grande, uno piccolo e uno in mezzo che non tiene mai. Girando piano, la corda mantiene il suo giro finché esiste, e solo allora cade sul più vicino che resta. I giri grandi vanno oltre la loro velocità critica, perché un pendolo molto aperto chiede più velocità – finché l’aria frena troppo le palline e il giro finisce.",
+        "follow_numbers": "Salendo piano, la corda di questa pagina vola fuori in una parte da 19,5 a 23,5 giri al minuto, la pallina in basso fino a 54 cm; in due parti da 50 a 56, fino a 28 cm; in tre parti da 83 a 89,5, fino a 26 cm. Scendendo, il giro in tre parti arriva solo a 87, quello in due a 53.",
+        "power": "Il tiro sul motore è il peso delle palline, lungo il tratto in alto; la potenza che il motore immette con la manovella, l’aria la riprende.",
+        "power_numbers": "A riposo la corda tira il motore con 1,47 N, il peso delle tre palline. In due parti a 56 giri al minuto sono 1,54 N, e il motore cede 53 mW all’aria; in tre parti a 89,5, 95 mW."
+      },
+      "computed": {
+        "system": "Si cercano i giri che ruotano con il motore. Invece di cercare tutte le palline insieme, si fissa il cerchio ρ di quella in basso e si calcola tratto per tratto fino al motore – il metodo di shooting. Un giro è un ρ che arriva sul cerchio della manovella.",
+        "scan": "Di quanto si manca il cerchio della manovella viene valutato su 600 celle, più fitte vicino all’asse; ogni cambio di segno viene dimezzato 52 volte. La pallina in basso non può stare più lontano di a + L.",
+        "cost": "Così una velocità costa al massimo 601 + 12 · 53 = 1237 passaggi su per la corda, di tre tratti ciascuno, anche nel caso peggiore – 52 dimezzamenti per giro e un passaggio per annotarlo: il calcolatore non cerca più di dodici giri, e ne perde due più vicini di una cella. Le velocità critiche sono gli autovalori della matrice della catena, trovati con 60 dimezzamenti sul conteggio dei segni di Sturm.",
+        "follow": "Quando la velocità cambia, il calcolatore segue il giro in cui è la corda: a passi di 0,02 rad/s verso il giro più vicino, prima tra le 20 celle attorno al precedente, e solo se lì finisce, tra tutti. Il browser calcola le stesse righe del server.",
+        "checked": "Si è anche calcolato se la corda mantiene un giro: da ogni giro che attraversano una salita e una discesa lente, il moto è stato calcolato per 20 s dopo una piccola spinta. Con una a tre palline su tratti da 0,5 a 1,2 m è rimasto ogni volta; quello di mezzo dei tre, mai. Con palline da tennis o una manovella più lunga no: giri grandi proseguono oltre il punto in cui tengono. Per questo la pagina offre solo questi.",
+        "left_out": "Omesso: il peso e la rigidità della corda; la grandezza delle palline tranne che nella resistenza dell’aria, e la loro rotazione; un coefficiente che cambi con la velocità, e l’aria trascinata dalle palline; un motore che rallenta sotto carico; le transizioni stesse, i «giri irregolari» tra due forme, e ogni moto che non giri al ritmo del motore."
+      },
+      "sweet": {
+        "trick": "Una corda appesa con palline può oscillare liberamente in tanti modi quante sono le palline, ciascuno con la sua frequenza: tutte insieme, quella in basso contro quelle in alto, quella di mezzo contro le altre due. Quando il motore gira proprio veloce quanto oscilla uno di questi modi, la piccola manovella lo amplifica, e la corda vola fuori proprio in quella forma. In mezzo, l’aria la frena di nuovo.",
+        "numbers": "Per la corda di questa pagina, le tre frequenze proprie stanno a 21,6, 50,6 e 83,9 giri al minuto – proprio dove le palline volano fuori."
+      },
+      "symbols": {
+        "V": "parte verticale del tiro nell’i-esimo tratto",
+        "g": "accelerazione di gravità",
+        "m": "massa di una pallina",
+        "w": "pendenza dell’i-esimo tratto, complessa: orizzontale su verticale",
+        "omega": "velocità angolare del motore",
+        "z": "posizione della j-esima pallina nel piano rotante, complessa",
+        "F": "resistenza dell’aria sulla j-esima pallina, complessa",
+        "k": "resistenza di una pallina divisa per il quadrato della sua velocità",
+        "rho": "densità dell’aria",
+        "cw": "coefficiente di resistenza di una pallina",
+        "d": "diametro di una pallina",
+        "h": "altezza dell’i-esimo tratto",
+        "ell": "lunghezza di un tratto di corda",
+        "z0": "estremo superiore della corda",
+        "a": "raggio della manovella",
+        "omega_k": "k-esima velocità angolare critica",
+        "x": "k-esimo zero di Lₙ",
+        "L": "polinomio di Laguerre",
+        "n": "numero di palline",
+        "q": "spostamento della j-esima pallina, quella in basso 1",
+        "Lc": "lunghezza dell’intera corda",
+        "sigma": "k-esimo zero della funzione di Bessel J₀",
+        "J0": "funzione di Bessel di ordine zero",
+        "T": "tiro sul motore",
+        "P": "potenza che il motore cede all’aria",
+        "r": "cerchio della j-esima pallina",
+        "rho_j": "j-esimo punto in cui si calcola",
+        "f": "di quanto si manca il cerchio della manovella"
+      }
+    },
+    "checks": {
+      "cases": {
+        "whirl": {
+          "laguerre": {
+            "title": "Laguerre: 2,2576 rad/s",
+            "setting": "La corda di questa pagina: tre palline su tratti di 0,8 m, a 21,6 giri/min.",
+            "reads": "Müller: N masse uguali distanziate a = L/N; le frequenze proprie, con Ω² = (a/g)ω², sono le radici di L_N (equazione 19).",
+            "why": "Verifica la prima velocità critica della pagina contro il più piccolo zero di L₃, a mano: x³ − 9x² + 18x − 6 = 0 diventa t³ − 9t − 6 = 0 con x = t + 3; per Viète x₁ = 0,415775; √(0,415775 · 9,80665/0,8) = 2,2576 rad/s, 21,56 giri/min."
+          },
+          "third_mode": {
+            "title": "La terza forma: 0,1219",
+            "setting": "La corda di questa pagina a 83,9 giri/min, la terza velocità critica.",
+            "reads": "Müller: la forma è q_j = L_{N−j}(ω²) (equazione 18). Phaeno: «Sometimes one of the balls is moving not at all.»",
+            "why": "Verifica la terza forma: L₂(6,28995) = 1 − 12,580 + 19,781 = 8,2018, quindi la pallina in basso sta a 1/8,2018 = 0,1219 della distanza di quella in alto – la pallina che si muove appena."
+          },
+          "bound": {
+            "title": "Il limite della DLMF: 0,33 % sotto",
+            "setting": "La corda di questa pagina a 21,5 giri/min, il limite.",
+            "reads": "DLMF 18.16.10: x_{n,1} > j²_{0,1}/ν con ν = 4n + 2; il rapporto dei due membri tende a 1 per n grande. MathWorld: j_{0,1} = 2,4048.",
+            "why": "Verifica la prima velocità critica contro un limite indipendente: x₁ > 2,4048²/14 = 0,41308, quindi ω₁ > 2,2502 rad/s; la pagina sta lo 0,33 % sopra, ammesso lo 0,5 %. Con molte palline diventa la catena di Kolodner."
+          },
+          "kolodner": {
+            "title": "Cento palline: la catena di Kolodner",
+            "setting": "Cento palline a 2,4 cm l’una dall’altra, 2,4 m in tutto (la pagina mostra le sue tre), a 23,2 giri/min.",
+            "reads": "Kolodner, come lo citano Amore, Boyd e Márquez: la corda uniforme lascia la verticale a ω²l/g = σₙ²/4, σₙ gli zeri di J₀; sono gli autovalori del problema linearizzato.",
+            "why": "Verifica se molte palline diventano la catena uniforme: σ₁/2 · √(g/L) = 1,2024 · √(9,80665/2,4) = 2,4305 rad/s; cento palline stanno lo 0,25 % sotto, ammesso l’1 %."
+          },
+          "conical": {
+            "title": "Una pallina: il pendolo conico, 0,7746 m",
+            "setting": "Una pallina su 0,8 m, senza manovella né aria, a 2·√(g/ℓ), 66,9 giri/min (la pagina la mostra con manovella e aria).",
+            "reads": "T sin θ = mv²/r, T cos θ = mg; il periodo t = 2π√(L cos θ/g).",
+            "why": "Verifica il calcolo dal basso verso l’alto nel caso più semplice: a ω = 2√(g/L), cos θ = 1/4, il cerchio r = 0,8 m · √(15/16) = 0,7746 m."
+          },
+          "power": {
+            "title": "Manovella e aria: 6,75 mW",
+            "setting": "La corda di questa pagina a 50,6 giri/min, la seconda velocità critica.",
+            "reads": "F = ½ρu²c_dA, per una sfera A = πr²; una sfera liscia ha c_d = 0,47 in flusso turbolento.",
+            "why": "Derivato: in un giro regolare l’aria riprende esattamente ciò che la manovella immette. Il suo estremo corre a a·ω di traverso alla manovella, e il tratto in alto lo trattiene di traverso con n·m·g·(y₀ − y₁)/h₁; le palline perdono k·ω³·r³. Entrambi danno 6,75 mW.",
+            "step": "Nessuna fonte dà questo bilancio. In un giro regolare il momento angolare attorno all’asse non cambia: la coppia con cui il tratto in alto tira la manovella, a·n·m·g·(y₀ − y₁)/h₁, annulla le coppie dell’aria sulle palline, k·ω²·r³; moltiplicate per ω, entrambe danno la potenza."
+          }
+        }
+      },
+      "symbols": {
+        "whirl_omega1": "prima velocità angolare critica",
+        "whirl_x1": "più piccolo zero di L₃",
+        "whirl_L3": "polinomio di Laguerre di terzo grado",
+        "whirl_ell": "lunghezza di un tratto di corda (la a di Müller)",
+        "whirl_q13": "spostamento della pallina in alto e di quella in basso",
+        "whirl_x3": "più grande zero di L₃",
+        "whirl_Ln": "polinomi di Laguerre",
+        "whirl_xn1": "più piccolo zero di Lₙ",
+        "whirl_j01": "primo zero di J₀",
+        "whirl_nu": "numero ausiliario della DLMF",
+        "whirl_n": "numero di palline",
+        "whirl_L": "lunghezza della catena",
+        "whirl_sigma1": "primo zero di J₀",
+        "whirl_t": "periodo di un giro",
+        "whirl_Lpend": "lunghezza del pendolo",
+        "whirl_theta": "angolo della corda con la verticale",
+        "whirl_omega": "velocità angolare",
+        "whirl_r": "cerchio della pallina",
+        "whirl_rho": "densità dell’aria",
+        "whirl_cd": "coefficiente di resistenza",
+        "whirl_A": "sezione di una pallina",
+        "whirl_d": "diametro di una pallina",
+        "whirl_rj": "cerchio della j-esima pallina",
+        "whirl_a": "raggio della manovella",
+        "whirl_nm": "numero e massa delle palline",
+        "whirl_y": "di quanto la prima pallina resta indietro rispetto alla manovella",
+        "whirl_h1": "altezza del tratto in alto"
+      }
+    }
+  }
+}

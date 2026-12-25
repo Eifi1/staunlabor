@@ -10,6 +10,7 @@ import { AcousticComputed, AcousticModel, AcousticTrick } from "./acoustic-secti
 import { SceneView } from "./acoustic-views";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/acoustic";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RunPauseButton } from "./play-controls";
@@ -63,6 +64,7 @@ export function AcousticPage() {
   return (
     <ExhibitFrame
       exhibit="acoustic"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.acoustic.at.arrays")}</p>

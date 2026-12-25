@@ -1,0 +1,194 @@
+{
+  "experiments": {
+    "rfid": {
+      "at": {
+        "card": "Bal oldalt egy olvasó áll: egy drótkarika, amelyben az áram nagyon gyorsan váltogatja az irányát. Jobbról egy kártya közeledik, benne csip és tekercs. Elem nincs benne. A csipje mégis bekapcsol, amint elég közel ér.",
+        "play": "Tolja közelebb a kártyát, és döntse meg. Vegye ki belőle a kondenzátort, vagy adjon az olvasónak több áramot. Meddig ér el akkor?"
+      },
+      "view_scene": "Az olvasó karikája, a tér a tengelyén és előtte a kártya; jobbra fent a kártya szemből",
+      "view_chart": "A tér a távolság függvényében, azzal az erősséggel, amely ennek a kártyának kell",
+      "view_answer": "A válasz négy bitje: mit kapcsol a kártya, és mit vesz észre ebből az olvasó",
+      "view_trick": "Mennyi áram szorozva menetszám kell egy méterig, ugyanazzal a karikával és a mindenkori legjobbal",
+      "scene": {
+        "reader": "olvasó",
+        "reach": "{{cm}} cm-ig működik"
+      },
+      "chart": {
+        "up": "tér, A/m",
+        "along": "távolság, cm",
+        "need": "ennek a kártyának {{field}} A/m kell",
+        "caption": "A tér a karika tengelyén. Az árnyékolt részen elég a csipnek. A pont a kártya."
+      },
+      "answer": {
+        "switch": "A kártya rákapcsol egy ellenállást, majd leveszi",
+        "voltage": "Feszültség a karikán, a változás {{n}}-szeres nagyításban",
+        "silent": "A kártya hallgat",
+        "steady": "Feszültség a karikán: mindig ugyanakkora",
+        "caption": "Négy bit, vonalakkal elválasztva. Négy impulzus a bit első vagy második felét tölti ki. A változást a magasság változása mutatja."
+      },
+      "trick": {
+        "same": "ugyanaz a karika, sugara 5 cm",
+        "best": "minden távolsághoz a legjobb karika",
+        "now": "az itteni olvasó: {{n}} A",
+        "up": "áram szorozva menetszám, A",
+        "caption": "Ennyi áram szorozva menetszám ébreszti fel a kártyát ekkora távolságban. Bal oldalt minden jelölés százszor annyit jelent."
+      },
+      "play": {
+        "title": "A kártya odatartása",
+        "hint": "A kártya az olvasóhoz csúszik, majd vissza. Ha Ön mozgatja, ott marad, ahová tette. Figyelje, mikor kapcsol be a csip.",
+        "caption": "A nyilak azt mutatják, milyen erős a tér a tengelyen; 4 A/m fölött már nem nőnek tovább. Másodpercenként 13,56 milliószor vált oda és vissza. Az árnyékolt sávban ez a kártya működik.",
+        "circuit": "A kártya",
+        "circuits": {
+          "tuned": "kondenzátorral",
+          "bare": "kondenzátor nélkül"
+        },
+        "distance": "Távolság",
+        "distance_hint": "A karika közepétől a kártya közepéig. A jelölés: eddig működik a csip.",
+        "tilt": "Döntés",
+        "tilt_hint": "0°-nál a kártya lapjával néz a karikára, 90°-nál élével áll.",
+        "amp_turns": "Áram szorozva menetszám",
+        "amp_turns_hint": "A karikában folyó áram szorozva a menetek számával. A jelölések: a kezdés és annak nyolcszorosa.",
+        "loop": "A karika sugara",
+        "loop_hint": "Az olvasóban lévő karika szélességének fele. A nagyobb a közepén gyengébb, de a tere lassabban csökken. Elég árammal messzebbre ér.",
+        "tuned": "A kártya hangolása",
+        "tuned_hint": "Ebben az ütemben leng a kártya magától. A jelölések: 13,56 MHz, az olvasó üteme, és 15 MHz, ahogy egy gyártó a kártyákhoz javasolja.",
+        "field_tile": "Tér a kártyánál",
+        "need_tile": "Ekkora tér kell neki",
+        "induced_tile": "Feszültség a tekercsben",
+        "gain_tile": "Nyereség szabályozó nélkül",
+        "chip_tile": "Feszültség a csipen",
+        "power_tile": "Teljesítmény a csipen",
+        "reach_tile": "Hatótávolság",
+        "answer_tile": "Válasz az olvasóban",
+        "over": "A szabvány legfeljebb 7,5 A/m-t enged",
+        "no_field": "élével áll",
+        "nowhere": "sehol sem működik",
+        "silent_note": "a csip ki van kapcsolva",
+        "status": {
+          "edge": "A kártya élével áll. A tér elmegy mellette, a tekercsében nem keletkezik feszültség.",
+          "never": "Túl gyenge: így tartva a csip még a karika közepén sem indul el.",
+          "awake": "A csip a tér energiájából működik, és válaszol. Így tartva ez {{reach}} cm-ig megy.",
+          "silent": "Itt a tér túl gyenge, a csip nem kapcsol be. Csak akkor indul el, ha a kártya {{reach}} cm-re megközelíti."
+        }
+      },
+      "model": {
+        "intro": "Az olvasó áramot küld egy drótkarikán át. Másodpercenként 13,56 milliószor vált oda és vissza, és vele változik a karika körüli mágneses tér. Ez a tér ad energiát a kártyának.",
+        "field": "Ilyen erős a tér a karika tengelyén. A karikához közel alig változik. Messze kint szinte csak a távolság számít: kétszer olyan messze egy nyolcada marad.",
+        "field_numbers": "Az itteni olvasó karikájának sugara 5 cm, az áram szorozva a menetszámmal 0,4 A. A közepén ez 4 A/m, 4 cm-re még 1,9, 20 cm-re már csak 0,06. Az ilyen kártyák szabványa 1,5 és 7,5 A/m közötti teret kér.",
+        "induced": "A változó tér feszültséget kelt egy tekercsben. Ez a frekvenciával, a menetek számával és a felülettel nő. Ha a kártyát megdöntjük, kevesebb tér halad át rajta. A tér itt effektív értékben szerepel; a 2 négyzetgyöke ebből a feszültség csúcsértékét adja.",
+        "induced_numbers": "A karika közepén ennek a kártyának a négy menetében csúcsértékben 8,3 V keletkezik, 15 cm-re 0,26 V. A csipnek itt 3 V kell. 60°-kal megdöntve a kártya csak 6,0 cm-ig működik. Hogyan jut át az energia drót nélkül egyik tekercsből a másikba, azt ez is mutatja:",
+        "tuned": "A tekercs feszültségének ennyiszerese jut a csipre. A tekercs és a kondenzátor szívesen leng a saját ütemében, mint egy hinta. Ha ez közel van az olvasó üteméhez, a feszültség felerősödik, és a csip többet kap, mint ami a tekercsben keletkezik.",
+        "tuned_numbers": "32 pF-dal a kártya 15 MHz-re van hangolva. A csip ekkor 2,8-szer annyit kap, és 8,5 cm-ig működik, kondenzátor nélkül csak 4,8 cm-ig. Pontosan 13,56 MHz-en 3,2-szeres volna és 9,1 cm. Így találja meg a rádió is az adóját:",
+        "answer_intro": "A kártya nem ad saját jelet. Ehelyett egy ellenállást kapcsol a csipje mellé, majd leveszi. Így hol jobban, hol kevésbé terheli a teret, és az olvasó ezt a saját karikájában megérzi.",
+        "answer": "Ennyivel, a karika feszültségének ekkora részével tolódik el ez a feszültség. M azt mondja meg, mennyire szorosan kapcsolódik össze a két tekercs. Messze M úgy csökken, mint a tér, a távolság harmadik hatványával. A válasz kétszer teszi meg az utat, ezért a hatodikkal csökken: kétszer olyan messze egy hatvannegyede marad.",
+        "answer_numbers": "4 cm-re ez 0,18 százalék, a hatótávolság szélén 0,09, nagyjából egy ezred. Az olvasó a gyors mintájáról ismeri fel: nyolc impulzus volna egy egész bit, és másodpercenként 106 000 bit érkezik. Itt is a tér kis változása árulja el, mi van előtte:",
+        "near": "Mindez a karika közelében történik. Egy ilyen frekvenciájú rádióhullám 22 m hosszú, és csak körülbelül 3,5 m-től kerül túlsúlyba az, ami hullámként elfut. A méterekről olvasható rádiós címkék magasabb frekvenciával és ilyen hullámokkal dolgoznak."
+      },
+      "computed": {
+        "system": "Az oldal a fenti képletekkel számol. Időbeli lépések nincsenek. A hatótávolság az első képletből következik, a távolságra megoldva.",
+        "regulator": "Az olvasóhoz közel a csip túl sokat kapna. Egy szabályozó ilyenkor több áramot enged át, amíg pontosan 3 V marad. Ez az egyenlet mondja meg, mekkora G vezetést állít be ehhez. A fölösleget hővé alakítja: a karika közepén 41 mW, a hatótávolság szélén 4,5 mW.",
+        "chosen": "Ehhez az oldalhoz választottuk a karikát és az áramát, a kártya tekercsét (négy menet, 76-szor 45 mm) és egy 1000 Ω-os csipet, amely 3 V-tól működik. A valódi csipek nagyon különbözők, és velük a hatótávolság is. Finkenzeller egy elterjedt olvasóhoz körülbelül 7 cm-t ad meg; a szabványt legfeljebb 10 cm-re szánták.",
+        "left_out": "A modell az egész kártyán a tengely terét veszi. Pontosan számolva az eltérés akár egynegyed, és a hatótávolság 8,5 helyett 8,1 cm volna. Az olvasó árama a modellben akkor is ugyanakkora marad, amikor a kártya energiát vesz el tőle. Hiányzik a fém, a kéz és egy második kártya. Azt, hogy a kártya és az olvasó mit mond egymásnak, és hogyan védik, az oldal nem mutatja."
+      },
+      "sweet": {
+        "trick": "Miért nem ér el az egész szobán át? Mert a több áram nagyon keveset segít. Nyolcszoros áram itt 8,5 cm-ről 19,1 cm-re viszi a kártyát, és a karika közepén 32 A/m volna, sokkal több, mint amennyit a szabvány enged.",
+        "best": "Jobban segít egy nagyobb karika. Minden távolsághoz van egy, amely a legkevesebb árammal beéri: a sugara a távolság 1,4-szerese. Ekkor a szükséges áram már csak olyan gyorsan nő, mint maga a távolság.",
+        "numbers": "10 cm-re 0,58 helyett 0,27 A szorozva menetszám kell, egy méterre 417 helyett 2,7. A kis karikával ehhez az itteni teljesítmény egymilliószorosa kellene. A nagy karika viszont 2,8 m széles volna, és benne a kártya válasza több mint 2000-szer gyengébb, mint itt a hatótávolság szélén. Finkenzeller megmérte, mennyi múlik a válaszon: egy kis elemmel, amely saját jelet enged a kártyának, ugyanaz az olvasó 7 helyett 50 cm-ről olvasta."
+      },
+      "symbols": {
+        "H": "tér a karika tengelyén, effektív érték",
+        "NI": "a karika árama szorozva a menetei számával, effektív érték",
+        "a": "a karika sugara",
+        "x": "a kártya távolsága a karika közepétől",
+        "u": "a kártya tekercsében keletkező feszültség, csúcsérték",
+        "f": "frekvencia: 13,56 MHz",
+        "N2": "a kártya meneteinek száma: 4",
+        "S": "a kártyában lévő tekercs felülete",
+        "mu0": "mágneses állandó, 4π · 10⁻⁷",
+        "alpha": "a kártya döntésének szöge",
+        "U": "feszültség a csipen, csúcsérték",
+        "R2": "a kártya tekercsének ellenállása",
+        "L2": "a kártya tekercsének induktivitása: mennyire ellenáll az áram változásának",
+        "R": "a csip ellenállása",
+        "C": "a kondenzátor kapacitása",
+        "j": "képzetes egység: figyelembe veszi, hogy az áram és a feszültség nem egyszerre a legnagyobb",
+        "f0": "az a frekvencia, amelyre a kártya hangolva van",
+        "q": "válasz: a karika feszültségének változása, ennek a feszültségnek a részeként",
+        "M": "kölcsönös induktivitás: mennyire szoros a karika és a kártya kapcsolata, egy menetre az olvasóban",
+        "L1": "az olvasó karikájának induktivitása, egy menetre",
+        "Z2": "az egész kártya ellenállása a váltakozó árammal szemben, a hozzákapcsolt ellenállás nélkül és vele",
+        "G": "a szabályozó által beállított vezetés: 1 osztva az ellenállással",
+        "omega": "az olvasó körfrekvenciája"
+      }
+    },
+    "checks": {
+      "cases": {
+        "rfid": {
+          "field": {
+            "title": "38 cm-re egy karikától",
+            "setting": "10 cm sugarú karika, 0,43 A szorozva menetszám, a kártya 38 cm-re.",
+            "reads": "Lee (Microchip, 2003) kiszámolja: 44,9 nT-hoz 38 cm-re 0,43 A szorozva menetszám kell.",
+            "why": "A tér képletét ellenőrzi: 44,5 nT. A forrás 0,43-ra kerekít; egy század eltérés megengedett."
+          },
+          "best_loop": {
+            "title": "A legjobb karika",
+            "setting": "Kártya 8 cm-re, a karika sugara 11,3 cm.",
+            "reads": "Lee (Microchip, 2003): a legjobb sugár a kívánt távolság √2-szerese.",
+            "why": "Az összes karika közül megkeresi azt, amelyiknek a legkevesebb áram kell, és 11,3 cm-t talál."
+          },
+          "induced": {
+            "title": "A feszültség a kártyában",
+            "setting": "Kártya a karika közepén, lapjával, 4 A/m.",
+            "reads": "Lee (Microchip, 2003): a feszültség 2π szorozva a frekvenciával, a menetszámmal, a felülettel és a térrel.",
+            "why": "Azt ellenőrzi, ami a tekercsben keletkezik: 8,29 V csúcsérték. A hangolás nyereségét az oldal külön számolja."
+          },
+          "capacitor": {
+            "title": "Kondenzátor 15 MHz-hez",
+            "setting": "Az oldal kártyája, 15 MHz-re hangolva.",
+            "reads": "Infineon (2026): a frekvencia az induktivitásból és a kapacitásból. Egy kártya 15 MHz körül legyen.",
+            "why": "A hangolást ellenőrzi: 3,5 µH-hez 32,2 pF tartozik."
+          },
+          "limits": {
+            "title": "A szabvány legerősebb terétől a leggyengébbig",
+            "setting": "0,75 A szorozva menetszám az 5 cm sugarú karikában, a kártya 6,94 cm-re.",
+            "reads": "Rohde & Schwarz: a tér 1,5 és 7,5 A/m között van. Ehhez jön a karika képlete Lee szerint.",
+            "why": "A karika közepén a legerősebb megengedett tér van. Az eset azt ellenőrzi, hol csökkent a leggyengébbre.",
+            "step": "A tér ott csökken az ötödére, ahol (1 + x²/a²)^(3/2) = 5. Ebből x = 1,387 · a, vagyis 5 cm sugárnál 6,94 cm."
+          },
+          "answer": {
+            "title": "A válasz 4 cm-ről",
+            "setting": "Az oldal kártyája 4 cm-re.",
+            "reads": "Atmel (2005): ha a kártya rákapcsol egy ellenállást, megváltozik az olvasó terhelése. Ehhez jönnek Lee képletei és egy karika induktivitása a Wikipédia szerint.",
+            "why": "A választ egy második úton ellenőrzi: a feszültség 1793 milliomod része.",
+            "step": "A két áramkört két egyenletként oldjuk meg, rögzített árammal az olvasóban. Felezéssel először azt a vezetést keressük meg, amelynél a csipen 3 V van. Azután hozzáadunk 400 Ω-ot, és a karika két feszültségét kivonjuk egymásból."
+          }
+        }
+      },
+      "symbols": {
+        "rfid_B": "mágneses fluxussűrűség a kártyánál",
+        "rfid_C": "a kondenzátor kapacitása",
+        "rfid_G": "a szabályozó által beállított vezetés: 1 osztva az ellenállással",
+        "rfid_H": "tér a karika tengelyén, effektív érték",
+        "rfid_I1": "áram az olvasó karikájában",
+        "rfid_L1": "az olvasó karikájának induktivitása, egy menetre",
+        "rfid_L2": "a kártya tekercsének induktivitása: mennyire ellenáll az áram változásának",
+        "rfid_M": "kölcsönös induktivitás: mennyire szoros a karika és a kártya kapcsolata, egy menetre az olvasóban",
+        "rfid_N2": "a kártya meneteinek száma: 4",
+        "rfid_NI": "a karika árama szorozva a menetei számával",
+        "rfid_R2": "a kártya tekercsének ellenállása",
+        "rfid_S": "a kártyában lévő tekercs felülete",
+        "rfid_U": "feszültség a csipen",
+        "rfid_V1": "feszültség az olvasó karikáján, a hozzákapcsolt ellenállás nélkül és vele",
+        "rfid_a": "a karika sugara",
+        "rfid_f": "frekvencia: 13,56 MHz",
+        "rfid_f0": "az a frekvencia, amelyre a kártya hangolva van",
+        "rfid_i2": "áram a kártya tekercsében",
+        "rfid_mu0": "mágneses állandó, 4π · 10⁻⁷",
+        "rfid_omega": "az olvasó körfrekvenciája",
+        "rfid_q": "válasz: a karika feszültségének változása, ennek a feszültségnek a részeként",
+        "rfid_u": "a kártya tekercsében keletkező feszültség, csúcsérték",
+        "rfid_x": "a kártya távolsága a karika közepétől"
+      }
+    }
+  }
+}

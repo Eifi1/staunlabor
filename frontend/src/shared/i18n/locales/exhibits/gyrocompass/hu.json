@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "gyrocompass": {
+      "at": {
+        "wheel": "Egy nehéz kerék percenként 20 000 fordulatot tesz meg. A tengelye vízszintesen fekszik egy gyűrűben, a gyűrű pedig szabadon elfordulhat a függőleges körül. Mágnes sehol sincs benne.",
+        "north": "Ha elengedik, a tengely lassan oldalra indul, túllendül északon, visszatér, és végül észak felé mutatva megáll.",
+        "you": "Itt Ön választja meg a helyet a Földön és a kerék fordulatszámát. Az egészet járműre is teheti: a tengely akkor már nem pontosan északra mutat."
+      },
+      "view_scene": "Balra a kerék felülről egy szélrózsán, a tengelye nyíl; jobbra a Föld oldalról, a forgásával a kerék helyén",
+      "view_chart": "Merre mutat a tengely az idő múlásával: a nyugalmi iránya körül leng, és megnyugszik",
+      "view_turns": "Három kerék ugyanazon a helyen: az egyik áll, a másik északra, a harmadik nyugatra repül; nyilak mutatják a Föld forgását, az utazásét és az összegüket",
+      "letters": {
+        "north": "É",
+        "east": "K",
+        "south": "D",
+        "west": "Ny"
+      },
+      "scene": {
+        "axle": "Tengely: {{n}}",
+        "rest": "Nyugalomban: {{n}}",
+        "real": "valós időben",
+        "fast": "10-szer gyorsabban"
+      },
+      "chart": {
+        "axis_time": "Idő, másodperc",
+        "caption": "A tengely iránya az elengedés vagy az utolsó változtatás óta. Vékonyan, ahogyan tovább fog lengeni; szaggatottan a nyugalmi irány."
+      },
+      "turns": {
+        "stands": "áll",
+        "to_north": "észak felé",
+        "to_west": "nyugat felé",
+        "off": "eltérés: {{n}}°",
+        "nothing": "nincs észak",
+        "caption": "Három kerék a 47. szélességi fokon felülről, észak fent van. Vékonyan a Föld része, mellette az utazásé; vastagon az összegük, ezt követi a tengely. Jobbra a kettő kioltja egymást."
+      },
+      "play": {
+        "title": "Kerék, hely és utazás",
+        "hint": "Nézze, ahogy a tengely megtalálja északot. Azután közelítsen a szélességgel a sarkhoz, vagy repüljön 900 km/h-val.",
+        "tempo": "Óra",
+        "tempo_real": "Valós idő",
+        "tempo_fast": "10-szer gyorsabban",
+        "caption": "Balra a kerék felülről: a nyíl a tengely, szaggatottan a nyugalmi iránya, a peremen lévő nyíl az utazás. Jobbra a Föld oldalról: vékonyan a forgása, vastagon annak a talaj mentén fekvő része.",
+        "latitude": "Földrajzi szélesség",
+        "latitude_hint": "0° az Egyenlítő, 90° egy sark, 47° Svájc. A déli féltekén minden ugyanígy van.",
+        "speed": "Az utazás sebessége",
+        "speed_hint": "A jelek: egy hajó 20 csomóval, ez 37 km/h, és egy utasszállító repülőgép 900 km/h-val.",
+        "course": "Az utazás iránya",
+        "course_hint": "0° észak, 90° kelet, 180° dél, 270° nyugat.",
+        "spin": "A kerék fordulatszáma",
+        "spin_hint": "Egy 1910-es hajóiránytű kereke percenként 20 000 fordulatot tett meg.",
+        "damping": "Csillapítás",
+        "damping_hint": "Milyen erősen fékezi egy csillapító a lengést. 0-nál sosem ér véget.",
+        "start": "Elengedés iránya",
+        "start_hint": "Merre mutat a tengely az elején: 90° kelet, −90° nyugat.",
+        "earth_part": "Forgás, északi rész",
+        "travel_part": "Forgás, nyugati rész",
+        "error": "Eltérés északtól",
+        "no_north": "a sarkon nincs észak",
+        "none": "semmi sem irányítja a kereket",
+        "period": "Egy lengés",
+        "period_note": "kicsi és csillapítatlan",
+        "settled": "Nyugodt ennyi idő után",
+        "settled_note": "1°-on belül, az elengedéstől",
+        "settled_never": "20 perc alatt sem",
+        "moment": "Legnagyobb forgatónyomaték",
+        "status": {
+          "swings": "A tengely még leng.",
+          "forever": "A tengely leng, és csillapítás nélkül sosem áll meg.",
+          "stands": "A tengely megnyugodott.",
+          "upside": "A tengely pontosan a nyugalmi irányával ellentétesen mutat. Úgy áll ott, mint egy ceruza a hegyén: a legkisebb lökés megfordítja.",
+          "north": "A nyugalmi iránya észak.",
+          "west": "A nyugalmi iránya északtól nyugatra tér el, ennyivel: {{n}}°. Az utazás az oka.",
+          "east": "A nyugalmi iránya északtól keletre tér el, ennyivel: {{n}}°. Az utazás az oka.",
+          "south": "A nyugalmi iránya dél: a jármű gyorsabban halad nyugatra, mint ahogy a talaj itt keletre fordul.",
+          "pole": "A sarkon a talaj már csak a függőleges körül forog. Ebből a vízszintes tengely semmit sem érez, és észak itt nincs.",
+          "nothing": "A tengely ott marad, ahol van, vagy céltalanul forog, amíg meg nem áll."
+        }
+      },
+      "model": {
+        "turn_intro": "A Föld egy óra alatt 15°-ot fordul, és a kerék alatt a talaj vele fordul. Ez a forgás két részre bontható. Az egyik a függőleges körül forgatja a talajt, mint egy forgótárcsa. A másik egy északra mutató vízszintes vonal körül billenti: a keleti láthatár süllyed, a nyugati emelkedik.",
+        "turn": "Az a rész, amely a talaj mentén fekszik. Az Egyenlítőn ez a Föld teljes forgása, a sarkon nulla.",
+        "turn_numbers": "A 47. szélességi fokon ez óránként 10,3° a talaj mentén és 11,0° a függőleges körül. Mivel a gyűrű szabadon elfordulhat a függőleges körül, a második rész nem hat a kerékre.",
+        "pull_intro": "Az első viszont igen: a felfüggesztés vízszintesen tartja a tengelyt, ezért a talajjal együtt billenti. Egy forgó kerék nem enged egyszerűen az ilyen kényszernek, hanem oldalra tér ki. A tengelye közben ahhoz a tengelyhez közeledik, amely körül forgatják, vagyis észak felé.",
+        "pull": "A függőleges körüli forgatónyomaték. Akkor a legnagyobb, ha a tengely keletre vagy nyugatra mutat, és nulla, ha északra. Dél felé is nulla, de ott a legkisebb eltérés is megnő.",
+        "pull_numbers": "A kerék itt 4,5 kg, az átmérője 15 cm. A 47. szélességi fokon ez legfeljebb 1,4 ezred newtonméter: annyi, mint 14 g egy 1 cm-es karon. Ezért kell a felfüggesztésnek szinte súrlódásmentesnek lennie.",
+        "gyroscope": "Hogyan tér ki oldalra egy forgó kerék ahelyett, hogy engedne, azt ez mutatja:",
+        "period_intro": "Olyan forgatónyomaték, amely a kitéréssel nő és mindig visszahúz: ezt az ingánál ismerjük. A tengely tehát észak körül ide-oda leng.",
+        "period": "Egy kis lengés ideje csillapítás nélkül. Vékony korongnál a tengelyre merőleges tehetetlenségi nyomaték fele a tengely körülinek. A kerék tömege és mérete kiesik; csak a fordulatszám és a szélesség marad.",
+        "period_numbers": "Percenként 20 000 fordulatnál egy lengés az Egyenlítőn 11,4 s, a 47. szélességi fokon 13,8 s, a 80.-on 27 s, a 89.-en 86 s. A sark felé a húzás egyre gyengébb.",
+        "travel_intro": "Aki a gömbölyű Földön utazik, az is fordul: az észak felé haladás előrebillenti a talajt, egy kelet–nyugati vonal körül. A kerék nem tudja megkülönböztetni a két forgást. Az összegüket követi.",
+        "travel": "Ennyire északtól nyugszik meg a tengely, északi haladásnál nyugat felé. A nevezőben az áll, milyen gyorsan mozog a talaj a Földdel kelet felé, és hozzá az utazás keleti része.",
+        "travel_numbers": "Egy hajó, amely 20 csomóval halad északra, az Egyenlítőn 1,3°-ot, a 47. szélességi fokon 1,9°-ot téved. Egy 900 km/h-val repülő gépnél ez ott 38° lenne. A hajókon a hibát az irányból, a sebességből és a szélességből kiszámítják és levonják.",
+        "real": "Egy igazi pörgettyűs iránytű sokkal lomhább, mint e számítás csupasz kereke. Ház, úszó és súly is tartozik hozzá: Anschütz 1910-es hajóiránytűjénél egy csillapítatlan lengés az Egyenlítőn körülbelül 61 percig tartott, 334-szer tovább, mint magánál a keréknél. Csillapítással, majdnem 45°-kal kitérítve, három óránál rövidebb idő alatt nyugodott meg.",
+        "foucault": "Ez az inga is elárulja a Föld forgását, de éppen a másik, függőleges körüli részével:"
+      },
+      "computed": {
+        "steps": "Egy forgatónyomaték, amely a nyugalmi irány felé húz, és egy fék, amely a sebességgel nő: ezekből lépésről lépésre következik a tengely mozgása, legfeljebb huszad másodperces lépésekben. A φ itt a nyugalmi iránytól számít.",
+        "motion": "Balra a tengely tehetetlensége az elfordítással szemben, jobbra a húzás és a csillapítás. Ez a csillapított inga egyenlete.",
+        "chosen": "A kerék az 1910-es Anschütz-iránytűé, 10 font súlyú és 6 hüvelyk átmérőjű, egyszerű korongként számolva. A csillapítás a mi választásunk: a csúszka c és I⊥ hányadosát adja meg. Másodpercenként 0,2-vel a tengely a kezdéstől körülbelül 45 s alatt 1°-on belül megnyugszik.",
+        "left_out": "Kihagytuk: mindazt, ami a kerékkel együtt fordul; hogy egy hajó iránytűjének tengelye keresés közben kissé megdől, mert csak egy súly tartja vízszintesen; a csapágy száraz súrlódását, amellyel a tengely valahol elakadna; a Föld lapultságát; és a hibákat, amíg egy jármű gyorsul vagy fordul."
+      },
+      "sweet": {
+        "trick": "A kerék nem északot keresi. Azt a tengelyt keresi, amely körül az alapját forgatják, és ugyanabba az irányba akar forogni. Az alap a Földdel forog, amelynek a tengelye déltől északnak tart. Mivel a keréknek vízszintesnek kell maradnia, annyira mutat e tengely felé, amennyire tud: északra.",
+        "travel": "Ezért be is csapható. Ha egy második forgás is társul hozzá, az összeget követi. Aki a 47. szélességi fokon 1141 km/h-val repül nyugatra, éppen kioltja a Föld talaj menti forgását, és a kerék már semmit sem talál.",
+        "history": "Léon Foucault már a 19. században észrevette, hogy a vízszintes tengelyű pörgettyű a délkör irányába áll be. Hermann Anschütz-Kaempfe 1904-ben jelentett be szabadalomra egy pörgettyűs iránytűt; tengeralattjáróval akart az Északi-sarkra jutni, és annak vastestében a mágneses iránytű nem használható."
+      },
+      "symbols": {
+        "Omegah": "a talaj forgása egy vízszintes vonal körül; útközben az utazásból eredő forgás is hozzátartozik",
+        "Omega": "a Föld forgása, 7,29 · 10⁻⁵",
+        "lambda": "földrajzi szélesség",
+        "M": "forgatónyomaték a függőleges körül",
+        "I": "a kerék tehetetlenségi nyomatéka a tengelye körül",
+        "omega": "a kerék szögsebessége",
+        "phi": "a tengely szöge a nyugalmi irányától",
+        "m": "a kerék tömege, 4,54",
+        "r": "a kerék sugara, 0,0762",
+        "T": "egy kis lengés ideje",
+        "Iperp": "a tengelyre merőleges tehetetlenségi nyomaték, vékony korongnál I/2",
+        "delta": "szög észak és a nyugalmi irány között, nyugat felé pozitív",
+        "v": "az utazás sebessége",
+        "C": "az utazás iránya, északtól kelet felé számítva",
+        "R": "a Föld sugara, 6,371 · 10⁶",
+        "c": "csillapítás"
+      }
+    },
+    "checks": {
+      "cases": {
+        "gyrocompass": {
+          "equator": {
+            "title": "Az Egyenlítőn: 11,4 s",
+            "setting": "Szélesség 0°, percenként 20 000 fordulat, csillapítás nélkül, 5°-kal észak mellett elengedve.",
+            "reads": "A Kaliforniai Egyetem az Egyenlítőn egy vékony korongra 11,4 s-ot számol; Chalmers 1920-ban mintegy tizenegy másodpercet írt.",
+            "why": "A lépésenkénti számítást ellenőrzi: azt méri, mennyi idő alatt ér a tengely északra, ez negyed lengés. A forrás 24 órás körbefordulással számol és kerekít; az itteni iránytű 11,37 s-ot ad."
+          },
+          "latitude": {
+            "title": "60°-on: 16,08 s",
+            "setting": "Szélesség 60°, percenként 20 000 fordulat, egyébként mint az elején.",
+            "reads": "A 60. szélességi fokon a Föld forgásának már csak a fele hat. A Wikipédia képlete szerint a lengés így √2-ször annyi ideig tart, mint az Egyenlítőn.",
+            "why": "Azt ellenőrzi, hogy a szélesség a koszinuszával számít."
+          },
+          "ship": {
+            "title": "A hajó: 2,5° hiba",
+            "setting": "Szélesség 60°, haladás északra 20 csomóval, 37,04 km/h.",
+            "reads": "Chalmers erre az útra 2,5°-ot ad meg, és ugyanez áll az Anschütz-iránytű táblázatában.",
+            "why": "Az utazásból eredő hibát ellenőrzi. Kézzel 2,54° jön ki; a forrás kerekít."
+          },
+          "fast": {
+            "title": "150 km/h-val: 5° hiba",
+            "setting": "Egyenlítő, haladás északra 150 km/h-val.",
+            "reads": "A német Wikipédia 150 km/h-ra 5° hibát ad meg.",
+            "why": "Ugyanezt a hibát ellenőrzi más sebességnél, az Egyenlítőn. Kézzel 5,12° jön ki; a forrás egész fokra kerekít."
+          },
+          "moment": {
+            "title": "A kerék húzása: 2,3 mN·m",
+            "setting": "Egyenlítő, az 1910-es kerék percenként 20 000 fordulattal, a tengely keletre mutat.",
+            "reads": "Chalmers a kora egységeiben adja meg az erőt: 145 grain egy egyhüvelykes karon. Ez 2,34 ezred newtonméter.",
+            "why": "A forgatónyomatékot ellenőrzi. Egyszerű korongként a kerék 2,01-et ad, 14 %-kal kevesebbet: az igazi kerék tömegéből valószínűleg több van a peremén."
+          },
+          "damped": {
+            "title": "Egy lengés után: 1,57°",
+            "setting": "Egyenlítő, másodpercenként 0,2 csillapítás, 5°-kal észak mellett elengedve; 11,56 s múlva számolva.",
+            "reads": "Csillapítással minden lengés ugyanakkora hányaddal lesz kisebb.",
+            "why": "A csillapítást ellenőrzi a lépésenkénti számításban: egy teljes lengés után az 5°-ból 1,57° lett.",
+            "step": "Egy csillapított tengely kis lengései koszinuszgörbét adnak, amelynek kitérése úgy csökken, mint e a mínusz fél csillapítás és az idő szorzatára emelve. A csillapítás kissé meghosszabbítja a lengést: a körfrekvencia négyzetéből a csillapítás négyzetének negyede levonódik."
+          }
+        }
+      },
+      "symbols": {
+        "gyrocompass_T": "egy kis lengés ideje",
+        "gyrocompass_omega": "a kerék szögsebessége",
+        "gyrocompass_Omega": "a Föld forgása",
+        "gyrocompass_lambda": "földrajzi szélesség",
+        "gyrocompass_delta": "szög észak és a nyugalmi irány között",
+        "gyrocompass_v": "az utazás sebessége",
+        "gyrocompass_R": "a Föld sugara",
+        "gyrocompass_M": "legnagyobb forgatónyomaték a függőleges körül",
+        "gyrocompass_m": "a kerék tömege",
+        "gyrocompass_r": "a kerék sugara",
+        "gyrocompass_phi": "kitérés egy lengés után",
+        "gyrocompass_phi0": "kitérés az elején, 5°",
+        "gyrocompass_k": "csillapítás, 0,2",
+        "gyrocompass_Td": "egy csillapított lengés ideje"
+      }
+    }
+  }
+}

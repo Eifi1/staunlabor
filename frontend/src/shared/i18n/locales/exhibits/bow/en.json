@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "bow": {
+      "at": {
+        "bow": "A bow is a spring with a string on it. You pull the string back slowly, and the bow's two limbs bend. Let go, and the string snaps forward and takes the arrow with it.",
+        "puzzle": "Suppose the arm pulls for one second. In this model the string gives everything back in 13 thousandths of a second, and an arrow of 20 g leaves at 61 m/s. The longest javelin throw in the men's World Championship final of 1999 was half as fast.",
+        "you": "Here you draw the bow, see the string in slow motion and the arrow in flight. Then compare three bows and change the arrow."
+      },
+      "view_scene": "The bow from the side: the string is drawn to the left and, let go, takes the arrow to the right",
+      "view_draw": "The force over the draw for three bows; the area under the chosen bow's curve is the energy stored",
+      "view_flight": "The arrow's path at 45 degrees down to the ground, with a flag where the javelin landed",
+      "view_mass": "The speed the bow gives a thing falls with its mass; the javelin thrown by hand lies well above the curve",
+      "scene": {
+        "bow": "Bow {{n}} J",
+        "arrow": "Arrow {{n}} J",
+        "force": "{{n}} N",
+        "speed": "{{n}} m/s",
+        "draws": "drawing: {{n}} s",
+        "pushes": "loosed: {{n}} ms",
+        "flies": "in flight: {{n}} s"
+      },
+      "chart": {
+        "axis_force": "force in N",
+        "axis_draw": "draw in cm",
+        "draw_caption": "The force as the string is drawn. The filled area is the energy in the chosen bow; the numbers are for fully drawn bows.",
+        "flag": "flag: javelin throw of 1999, 89.5 m",
+        "axis_flight": "metres",
+        "flight_caption": "The flight through air, shot at 45°, height and distance to the same scale.",
+        "axis_speed": "speed in m/s",
+        "axis_mass": "mass in g",
+        "mark_arrow": "arrow of 20 g, from the bow",
+        "mark_hand": "javelin of 800 g, thrown by hand",
+        "mark_shot": "the same javelin, from the bow (computed)"
+      },
+      "play": {
+        "title": "Shooting",
+        "hint": "Press “Shoot” and compare how long the arm pulls with how long the string pushes.",
+        "shoot": "Shoot",
+        "caption": "The arm pulls in real time. Then the clock runs fifty times slower until the arrow has left the picture; its flight is shown in the chart further down, in real time again. After every change the bow stands drawn.",
+        "kind": "Bow",
+        "kind_longbow": "Longbow",
+        "kind_recurve": "Recurve",
+        "kind_compound": "Compound",
+        "mass": "Arrow",
+        "mass_hint": "The arrow's mass. Its shape stays the same, so the air slows a heavy one less.",
+        "force": "Greatest force",
+        "force_hint": "The most the bow pulls at the hand. 170 N is about the weight of 17 kg.",
+        "draw": "Draw",
+        "draw_hint": "How far the string is pulled from its place at rest.",
+        "stored": "Energy in the bow",
+        "energy": "Energy in the arrow",
+        "share": "The arrow's share",
+        "speed": "Speed of the arrow",
+        "push": "The string pushes for",
+        "arm": "Power of the arm",
+        "arm_note": "if it pulls for 1 s",
+        "string": "Power of the string",
+        "hold": "Holding at full draw",
+        "range": "Range",
+        "range_note": "at 45°, with air",
+        "status": {
+          "far": "The string pushes for {{push}} ms. The arrow leaves at {{speed}} m/s and flies {{range}} m, further than the javelin.",
+          "short": "The string pushes for {{push}} ms. The arrow leaves at {{speed}} m/s and flies {{range}} m, less far than the javelin."
+        }
+      },
+      "model": {
+        "intro": "There are three bows to choose from, all equally strong and drawn equally far. A recurve's ends curve forwards, a compound bow has pulleys there. The curves are read off printed figures: the longbow's from a calculation by B. W. Kooi (1983), the other two from measurements.",
+        "stored": "The arm's work is the area under the force over the draw. That much energy then lies ready in the bow.",
+        "stored_numbers": "At 170 N and 48 cm it is 48 J in the recurve, 42 J in the longbow and 60 J in the compound. The compound's force climbs steeply right at the start and stays high for long. At the end the pulleys ease off, and the hand holds only 60 N.",
+        "balance": "Once let go, the string and the bow's limbs have to be set moving too. The physicist P. E. Klopsteg put that into one imagined mass K that travels along with the arrow.",
+        "balance_numbers": "For these three bows it is only 5 to 6 g. For the arrow of 20 g that gives 61 m/s from the recurve.",
+        "share": "The efficiency is the part of the energy that the arrow takes along.",
+        "share_numbers": "The arrow of 20 g gets 78%. One of 40 g gets 87% but reaches only 46 m/s. One of 10 g starts at 78 m/s and leaves 37% behind in the bow.",
+        "kinds": "The three bows are examples and do not stand for the whole of their kind. In his calculation Kooi compared straight bows with bows whose stiff ends bend forwards. With the same arrow the speed differed only little. The material mattered far more.",
+        "real": "In Kooi's finer calculation the mass travelling along is not fixed; it grows for light arrows. There this model promises too much. Friction in the limbs is missing too; it is larger in wood than in modern bows."
+      },
+      "symbols": {
+        "W": "energy in the drawn bow",
+        "F": "force at the string at the distance x from rest",
+        "x": "distance of the string from its place at rest",
+        "D": "the whole draw",
+        "m": "mass of the arrow",
+        "K": "mass of string and bow travelling along",
+        "v": "speed of the arrow as it leaves the string",
+        "eps": "efficiency: share of the energy in the arrow",
+        "dt": "time for one slice of the way back",
+        "dx": "thickness of the slice",
+        "v1": "speed at the start of the slice",
+        "v2": "speed at the end of the slice",
+        "vec": "velocity of the arrow in flight",
+        "t": "time",
+        "g": "gravitational acceleration",
+        "kappa": "braking by the air"
+      },
+      "computed": {
+        "curves": "Each force curve is a table of 21 values joined by straight lines. The area under it tells at every place what the bow has already given. The speed at that place follows from it.",
+        "slices": "The string's way back is cut into 200 slices. In each one the mean of the speeds at its two ends counts.",
+        "slices_numbers": "Together they take 13 ms. If the arm pulls for one second, its mean power is 48 W, but the string's is 3.6 kW, 76 times as much. The one second is our assumption.",
+        "flight": "In flight gravity pulls downwards, and the air brakes with the square of the speed.",
+        "flight_numbers": "H. O. Meyer measured the braking on an arrow of 20.6 g; every arrow here has its shape. At 45° the arrow of 20 g flies 231 m; without air it would be 376 m. The page uses the Runge–Kutta method in steps of 0.02 s.",
+        "left_out": "Left out are the arrow's wriggling, the bow's recoil, the wind and the heights of bow and target."
+      },
+      "sweet": {
+        "javelin": "Energy is not the reason. In the men's World Championship final in Seville in 1999 the longest throw left the hand at 29.7 m/s. With 800 g that is 353 J, more than nine times what the arrow has. The javelin came 89.52 m far.",
+        "hand": "But the javelin is forty times as heavy as the arrow, and whoever throws has to bring their own arm up to that speed as well. With a bow the arm never has to be fast. It puts its work slowly into the spring, and only the string and the light limbs snap forward with the arrow. So a little energy is enough for a lot of speed, and speed is what counts for the range.",
+        "mass_caption": "How fast the bow of 170 N and 48 cm makes a thing, depending on its mass. From mark to mark the mass grows tenfold.",
+        "light": "The test the other way round: this bow would bring the same javelin to only 11 m/s, though 99% of the energy ends up in it. So the bow is not stronger than a javelin thrower, it only suits light things better. Yet the arrow must not be too light: one of 10 g starts faster, but the air brakes it more, and it lands after 217 m."
+      }
+    },
+    "checks": {
+      "cases": {
+        "bow": {
+          "stored": {
+            "title": "A measured bow stores 33.2 J",
+            "setting": "Recurve, 130 N, draw 42.9 cm, arrow 18.1 g.",
+            "reads": "The area under the force curve, added up strip by strip.",
+            "why": "Checks the curve against the energy that Tuijn and Kooi give for the same bow. The page gets 32.5 J; its curve is read off a printed figure, hence the leeway of 3%."
+          },
+          "speed": {
+            "title": "Its arrow was timed at 52.09 m/s",
+            "setting": "The same bow, arrow 18.1 g.",
+            "reads": "The speed follows from the energy, the arrow's mass and the mass travelling along.",
+            "why": "Checks a prediction: the 5.8 g travelling along come from another bow with the same kind of string. The page gets 52.2 m/s."
+          },
+          "share": {
+            "title": "An arrow of 40 g takes 8/9 of the energy",
+            "setting": "Compound, 200 N, draw 48 cm, arrow 40 g.",
+            "reads": "The arrow's share depends only on its mass and the mass travelling along.",
+            "why": "Checks how the energy is shared out. By hand: 40/(40 + 5) = 88.9%."
+          },
+          "time": {
+            "title": "The string pushes for about 13 ms",
+            "setting": "Compound, 200 N, draw 48 cm, arrow 20.6 g.",
+            "reads": "An estimate: twice the draw divided by the speed at the end.",
+            "why": "Checks the time against the noise of the string that Meyer recorded: 12 to 14 ms. The page gets 14.4 ms. The noise is good to a millisecond only, hence the leeway of 15%."
+          },
+          "heavy": {
+            "title": "A heavy arrow from the longbow: 89.8%",
+            "setting": "Longbow, 275 N, draw 55.9 cm, arrow 40 g.",
+            "reads": "The arrow's share with a fixed mass of 6.1 g travelling along.",
+            "why": "Checks the simple model against Kooi's finer calculation. The page gets 86.8%, because in his the mass travelling along shrinks for heavy arrows; hence the leeway of 5%."
+          }
+        }
+      },
+      "symbols": {
+        "bow_W": "energy in the drawn bow",
+        "bow_F": "force at the string at the edges of a strip",
+        "bow_dx": "width of a strip",
+        "bow_v": "speed of the arrow",
+        "bow_m": "mass of the arrow",
+        "bow_K": "mass of string and bow travelling along",
+        "bow_eps": "share of the energy in the arrow",
+        "bow_t": "time for which the string pushes",
+        "bow_D": "draw"
+      }
+    }
+  }
+}

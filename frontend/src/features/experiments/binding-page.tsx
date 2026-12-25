@@ -10,6 +10,7 @@ import { BindingComputed, BindingModel, BindingTrick } from "./binding-sections"
 import { CurveChart, eventOf, SceneView } from "./binding-views";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/binding";
 import { ExhibitFrame } from "./exhibit-frame";
 import { startsRunning, useRunning } from "./play";
 import { RestartButton } from "./play-controls";
@@ -49,6 +50,7 @@ export function BindingPage() {
   return (
     <ExhibitFrame
       exhibit="binding"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.binding.at.scales")}</p>

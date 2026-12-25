@@ -1,0 +1,114 @@
+{
+  "experiments": {
+    "peg": {
+      "at": {
+        "peg": "Un pendolo oscilla davanti a una parete. Sotto il punto di sospensione c'è un piolo: ogni volta che il filo passa per la verticale, il piolo lo ferma e la sfera continua su un cerchio più piccolo attorno al piolo.",
+        "height": "Il percorso è diverso, l'altezza no: la sfera sale esattamente fino alla linea da cui è stata lasciata. Con il piolo abbastanza in basso non può più – fa il giro completo, oppure il filo si allenta."
+      },
+      "refused": "Il piolo deve stare tra la sospensione e la sfera.",
+      "view": "Il pendolo, il piolo e, tratteggiata, l'altezza da cui è stata lasciata la sfera; il piolo si sposta con il dito",
+      "play": {
+        "title": "Lasciare andare il pendolo",
+        "hint": "Trascini il piolo in su o in giù, oppure scelga qui sotto uno dei tre casi.",
+        "drag_hint": "Oppure afferri la sfera con il mouse o con il dito, la sposti di lato e la lasci andare.",
+        "let_go": "Lasciare",
+        "outcome_same_height": "Al piolo la sfera sale esattamente quanto dall'altra parte.",
+        "outcome_slack": "Troppo slancio per il cerchio piccolo, troppo poco per il giro: il filo si allenta.",
+        "outcome_over_the_top": "Slancio sufficiente: la sfera fa il giro attorno al piolo.",
+        "events": {
+          "caught": "Il piolo ferma il filo.",
+          "released": "Il filo si stacca dal piolo.",
+          "slack": "Il filo si allenta: la sfera vola libera.",
+          "taut": "Il filo si tende con uno strappo.",
+          "over_the_top": "Giro completo: il filo si avvolge attorno al piolo.",
+          "wound": "In volo il filo è passato sopra il piolo: resta avvolto attorno a esso."
+        }
+      },
+      "figures": {
+        "height": "Altezza di partenza",
+        "radius": "Cerchio piccolo",
+        "loop": "Necessaria per il giro",
+        "slack": "Si allenta all'altezza",
+        "reached": "Raggiunta al piolo, calcolata"
+      },
+      "change": {
+        "title": "Modificare l'oggetto esposto",
+        "hint": "Ogni modifica lascia andare di nuovo la sfera.",
+        "start": "Ampiezza al rilascio",
+        "peg": "Profondità del piolo",
+        "peg_hint": "A quale distanza sotto la sospensione si trova il piolo.",
+        "length": "Lunghezza del filo"
+      },
+      "model": {
+        "intro": "Il filo tira sempre di traverso al moto della sfera. La devia, ma non compie lavoro: tutto il moto della sfera viene soltanto dalla sua caduta.",
+        "energy": "Perciò la sua velocità dipende solo da quanto si trova sotto la sua altezza di partenza – su qualunque cerchio. In alto, dove si inverte, è di nuovo a quell'altezza.",
+        "pull": "Un filo può solo tirare. Sopra il piolo deve tenere la sfera sul suo cerchio, e la gravità aiuta; se lì la sfera è troppo lenta, il filo dovrebbe spingere – si allenta e la sfera vola libera finché il filo non si tende di nuovo."
+      },
+      "symbols": {
+        "v": "la velocità della sfera",
+        "z": "la sua altezza sopra il punto più basso",
+        "h": "l'altezza da cui è stata lasciata",
+        "g": "accelerazione di gravità, 9,81 m/s²",
+        "f": "la trazione del filo",
+        "r": "il raggio del cerchio piccolo: la lunghezza del filo meno la profondità del piolo",
+        "phi": "l'angolo attorno al piolo, misurato dal basso",
+        "z_slack": "l'altezza alla quale il filo si allenta"
+      },
+      "sweet": {
+        "height": "Il percorso cambia, l'altezza no: l'energia ricorda da dove è venuta la sfera. Così Galileo mostrò che una sfera che scende lungo una rampa risale alla stessa altezza su qualunque rampa opposta.",
+        "loop": "Passa sopra il piolo se è stata lasciata da almeno due raggi e mezzo del cerchio piccolo: in alto deve essere ancora abbastanza veloce perché il filo tiri.",
+        "slack": "In mezzo, il filo si allenta a questa altezza.",
+        "now": "Qui la sfera è stata lasciata {{h}} cm sopra il punto più basso; per il giro ne servirebbero {{loop}}.",
+        "cases": {
+          "same_height": "Stessa altezza",
+          "slack": "Filo allentato",
+          "over_the_top": "Giro completo"
+        }
+      },
+      "computed": {
+        "system": "Tre moti, un'equazione ciascuno: il pendolo attorno alla sospensione, quello più corto attorno al piolo e il volo libero finché il filo è allentato. Il motore avanza con il metodo di Runge-Kutta un millisecondo alla volta e trova ogni cambiamento – il piolo ferma, il filo si stacca, si allenta, si tende – all'interno del suo passo, dimezzandolo, perché avvenga esattamente dove deve.",
+        "gravity": "la gravità, che agisce da sola nel volo libero"
+      }
+    },
+    "checks": {
+      "cases": {
+        "peg": {
+          "same_height": {
+            "title": "Alla stessa altezza da entrambe le parti",
+            "setting": "Filo di 1 m, piolo 50 cm sotto la sospensione, lasciato andare a 30°; per sei secondi.",
+            "reads": "Il filo tira di traverso al moto e non compie lavoro: al piolo la sfera risale all'altezza L(1 − cos θ₀) da cui è stata lasciata.",
+            "why": "Verifica che il piolo, fermando il filo, conservi la velocità della sfera e non la sua velocità angolare: 13,3975 cm di altezza. La pagina legge la sfera ogni millisecondo, e il punto di inversione cade tra due letture: da qui lo scarto di 2 · 10⁻⁷."
+          },
+          "period": {
+            "title": "Il periodo su due cerchi",
+            "setting": "Come sopra: filo di 1 m, piolo 50 cm più in basso, lasciato andare a 30°; misurato dalla prima alla quarta volta in cui il piolo ferma il filo.",
+            "reads": "All'andata la sfera oscilla mezzo periodo sull'intero filo, al ritorno mezzo attorno al piolo, ciascuno con la propria ampiezza.",
+            "why": "Verifica le due equazioni del moto e i passaggi dall'una all'altra, che la pagina cerca all'interno del suo passo: 1,755778 s, a meno di 10⁻⁹. Qui K è sommato come integrale, non con la media aritmetico-geometrica usata dal motore di calcolo.",
+            "step": "La prima fonte dà ω = √(g/L), la seconda l'equazione del pendolo nel tempo ω·t e il suo periodo 4K, la terza K. Mezzo periodo in secondi è quindi 2√(ℓ/g)·K(sin(α/2)): una volta con ℓ = L e α = θ₀, una volta con ℓ = r e l'ampiezza φ₀ che attorno al piolo raggiunge la stessa altezza."
+          },
+          "loop": {
+            "title": "Da quale profondità la sfera fa il giro",
+            "setting": "Filo di 1 m, lasciato andare dall'orizzontale, il piolo 60 cm più in basso: al limite. Il limite è cercato per bisezione tra 55 e 65 cm.",
+            "reads": "In cima al cerchio piccolo il filo deve ancora tirare. Con la velocità data dall'altezza di partenza ciò significa h ≥ 5r/2; dall'orizzontale, h = 1 m, quindi r ≤ 40 cm, il piolo almeno 60 cm più in basso.",
+            "why": "Verifica il giro completo nel ciclo dei passi temporali stesso, non la formula della pagina: da 59,99999 cm. Con il piolo appena più in alto, il filo sarebbe allentato in cima solo per un istante, meno di un passo; la pagina non lo vede, da qui lo scarto di 2 · 10⁻⁷.",
+            "step": "La fonte dà la trazione del filo, mg(3cos θ − 2cos θ_m), per un pendolo che si inverte a θ_m. Attorno al piolo il raggio è r, e al posto di cos θ_m sta l'altezza di partenza: 1 − h/r. In cima, con cos θ = −1, la trazione è mg(2h/r − 5)."
+          },
+          "slack": {
+            "title": "Dove il filo si allenta",
+            "setting": "Filo di 1 m, piolo 55 cm più in basso, lasciato andare dall'orizzontale: il caso «Filo allentato».",
+            "reads": "Il filo si allenta dove la sua trazione si annulla: v²/r + g·cos φ = 0. Con la velocità data dall'altezza di partenza ciò avviene all'altezza (r + 2h)/3.",
+            "why": "Verifica dove la pagina fa iniziare il volo libero: 81,6667 cm sopra il punto più basso, a meno di 10⁻⁹, perché la pagina cerca il momento all'interno del suo passo.",
+            "step": "La fonte dà la trazione mg(3cos θ − 2cos θ_m) per un pendolo che si inverte a θ_m. Attorno al piolo, al posto di cos θ_m sta l'altezza di partenza: 1 − h/r. Posta uguale a zero, dà cos φ = 2(1 − h/r)/3, e l'altezza r(1 − cos φ) = (r + 2h)/3."
+          }
+        }
+      },
+      "symbols": {
+        "r_small": "raggio del cerchio piccolo: la lunghezza del filo meno la profondità del piolo",
+        "phi_peg": "angolo attorno al piolo, misurato dal basso",
+        "phi0_peg": "ampiezza attorno al piolo",
+        "pull": "trazione del filo",
+        "depth": "profondità del piolo sotto la sospensione"
+      }
+    }
+  }
+}

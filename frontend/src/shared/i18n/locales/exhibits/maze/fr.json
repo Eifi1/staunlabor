@@ -1,0 +1,208 @@
+{
+  "experiments": {
+    "maze": {
+      "at": {
+        "maze": "Vous êtes au milieu d’un labyrinthe. Vous n’avez pas le plan. Une vieille règle dit : posez une main sur le mur et ne la retirez plus.",
+        "play": "Ici, vous voyez le labyrinthe d’en haut. Marchez d’abord vous-même, puis laissez faire les règles : la main, un compteur, la craie, le hasard et l’eau. Regardez bien les murs en couleur."
+      },
+      "view_maze": "Un labyrinthe vu d’en haut avec le chemin parcouru jusqu’ici",
+      "view_share": "Dans combien de labyrinthes sur cinquante la main atteint le but, selon le nombre d’îles",
+      "view_trick": "À gauche, un tour autour d’une île ; à droite, un tour à l’intérieur du mur extérieur",
+      "scene": {
+        "you": "Vous. Marchez avec les flèches du clavier.",
+        "island": "autour d’une île",
+        "outer": "le long du mur extérieur"
+      },
+      "chart": {
+        "axis_share": "labyrinthes où la main arrive",
+        "axis_islands": "îles",
+        "caption": "Chemin : {{way}}. Pour chaque nombre d’îles, cinquante labyrinthes de votre genre ont été tirés. En vif : votre réglage."
+      },
+      "trick": {
+        "caption": "La main droite touche le mur. À gauche, l’île reste à votre droite : quatre fois à droite. À droite, le mur extérieur reste à votre droite : quatre fois à gauche."
+      },
+      "play": {
+        "title": "Trouvez la sortie",
+        "hint_self": "Faites glisser la figure, touchez une case du même couloir ou prenez les flèches du clavier.",
+        "hint": "Lancez la marche, ou tirez un nouveau labyrinthe.",
+        "new": "Nouveau labyrinthe",
+        "method": "Qui marche",
+        "methods": {
+          "self": "Vous",
+          "hand": "Main",
+          "pledge": "Compteur",
+          "marks": "Craie",
+          "drunk": "Hasard",
+          "water": "Eau"
+        },
+        "rule": {
+          "self": "Vous marchez vous-même, de l’anneau au drapeau.",
+          "hand": "La main droite reste sur le mur : à droite si possible, sinon tout droit, sinon à gauche, sinon demi-tour.",
+          "pledge": "Tout droit vers le haut jusqu’à un mur. Alors, la main sur le mur, et compter chaque virage : gauche +1, droite −1. Quand le compteur est à 0, on repart vers le haut.",
+          "marks": "Un trait de craie dans chaque couloir. D’abord un couloir sans trait. Si l’on arrive à un endroit déjà connu : demi-tour. Jamais plus de deux fois par un même couloir.",
+          "drunk": "Dans chaque case, le sort décide, même du retour en arrière.",
+          "water": "L’eau coule dans tous les couloirs à la fois, une case par pas. Là où elle arrive en premier, le chemin était le plus court."
+        },
+        "way": "Chemin",
+        "ways": {
+          "out": "Vers la sortie",
+          "in": "Vers le milieu",
+          "through": "De porte à porte"
+        },
+        "inside": "Ne voir que ce qu’on voit de l’intérieur",
+        "inside_hint": "Le plan ne montre que les couloirs où vous avez déjà regardé.",
+        "caption": "Anneau : départ. Drapeau : but. Les murs en couleur appartiennent à une île, les autres tiennent au mur extérieur. Le chemin : vif là où l’on est passé une fois, plus pâle là où l’on est passé davantage.",
+        "steps": "Pas",
+        "turns": "Compteur",
+        "turns_note": "gauche +1, droite −1",
+        "islands": "Îles",
+        "islands_hint": "Des morceaux de mur qui ne tiennent pas au mur extérieur. Pour chaque île, on retire un mur.",
+        "side": "Cases par côté",
+        "side_hint": "Le labyrinthe a ce nombre de cases en largeur et en longueur. Les petits ont moins de place pour des îles.",
+        "kind": "Genre de labyrinthe",
+        "kinds": {
+          "long": "Longs couloirs",
+          "short": "Beaucoup d’impasses",
+          "even": "Tous aussi souvent"
+        },
+        "grown": {
+          "long": "Il pousse comme un seul couloir qui avance tant qu’il peut, puis fait des branches.",
+          "short": "Les murs tombent dans un ordre tiré au sort, chacun seulement s’il sépare encore deux parties.",
+          "even": "Tiré avec des marches au hasard sans boucle : ainsi, sans île, tous les labyrinthes possibles sont également probables."
+        },
+        "this_maze": "Ce labyrinthe",
+        "shortest": "Chemin le plus court, en pas",
+        "lap": "Un tour avec la main, en pas",
+        "lap_note": "compteur ensuite : {{turns}}",
+        "dead_ends": "Impasses",
+        "dead_ends_note": "dans cinquante de ce genre, en moyenne {{share}} % des cases ; sans fin et tous aussi souvent : {{endless}} %",
+        "mean": "Le hasard en moyenne, en pas",
+        "mean_note": "aller et retour : {{back}}",
+        "mean_none": "calculé ici seulement sans île",
+        "count": "Combien de labyrinthes existent",
+        "digits": "chiffres",
+        "count_note": "de cette taille, sans île",
+        "compared": "{{count}} labyrinthes pareils",
+        "arrived": "au but",
+        "median": "pas",
+        "compared_note": "Même chemin, même genre, autant d’îles. Pas : la médiane de ceux qui sont arrivés : la moitié en a fait moins, la moitié plus.",
+        "status": {
+          "your_turn": "À vous.",
+          "on_your_way": "Pas jusqu’ici : {{steps}}.",
+          "there": "Au but. Pas : {{steps}}, par le chemin le plus court {{shortest}}.",
+          "ready": "Pas encore parti.",
+          "walking": "En chemin.",
+          "rising": "L’eau monte dans tous les couloirs.",
+          "paused": "Arrêté. Pas jusqu’ici : {{steps}}.",
+          "water": "L’eau est au but. Pas par le chemin le plus court : {{shortest}}.",
+          "round_island": "En rond. Après un tour de {{steps}} pas, retour au départ, le compteur est à {{turns}} : la main touche une île.",
+          "round_outer": "En rond. Après un tour de {{steps}} pas, retour à la porte, le compteur est à {{turns}} : la main touche le mur extérieur, et celui-ci ne passe pas devant le but.",
+          "runs_on": "Le compteur ne revient plus à 0 et se trouve maintenant à {{turns}}. Cette règle mène dehors, mais pas toujours au milieu.",
+          "lost": "Abandonné après {{steps}} pas."
+        }
+      },
+      "model": {
+        "intro": "Ce sont les murs qui décident si la main mène dehors. S’ils se tiennent tous, avec le mur extérieur aussi, la main passe dans son tour devant chaque mur, donc devant chaque porte. Si un morceau de mur est isolé, c’est une île. Qui pose la main dessus ne fait qu’en faire le tour.",
+        "islands": "On peut compter les îles sans regarder un seul mur. Sans boucle, un labyrinthe a un passage de moins que de cases. Chaque passage de plus ferme une boucle, et dans chaque boucle se trouve une île.",
+        "islands_numbers": "Le labyrinthe du début a 196 cases et 201 passages, donc 6 îles. Dans cinquante labyrinthes pareils, la main mène dehors 24 fois, avec une île 46 fois, sans île toujours. Parfois, le tour d’une île passe devant la porte ; cela compte alors comme une arrivée. De porte à porte, elle arrive toujours, même avec des îles : elle commence au mur extérieur, et les deux portes s’y trouvent.",
+        "round": "Un tour entier avec la main quand il n’y a pas d’île : elle prend chaque passage une fois à l’aller et une fois au retour. Avec 14 cases sur 14, cela fait 390 pas.",
+        "counter": "Après un tour, on regarde de nouveau dans l’ancienne direction, on a donc tourné une fois sur soi-même : vers la droite autour d’une île, vers la gauche à l’intérieur du mur extérieur. Le compteur trahit ainsi ce que touche la main.",
+        "pledge": "C’est là-dessus que repose la règle du compteur. Elle porte le nom de Jon Pledge, d’Exeter. On marche toujours dans la même direction jusqu’à un mur, et on commence à +1. Autour d’une île, le compteur baisse de 4 à chaque tour. Il passe donc par 0 ; là, on lâche le mur et on continue. Au mur extérieur, il monte de 4 à chaque tour. Vient un moment où il ne revient plus à 0, et la main y reste jusqu’à la porte.",
+        "pledge_in": "Cela mène hors de tout labyrinthe plat. Vers l’intérieur, non : dans cinquante labyrinthes à 6 îles, le compteur n’a atteint le milieu que 30 fois.",
+        "marks": "Avec la craie, cela marche toujours, vers la sortie comme vers le milieu. La règle de Trémaux a paru en 1882 dans un livre d’Édouard Lucas ; en 1895, Gaston Tarry en a démontré une plus simple : le couloir par lequel on est arrivé la première fois à un endroit ne se reprend que s’il n’en reste pas d’autre. On prend ainsi chaque couloir au plus une fois à l’aller et une fois au retour. Sans île, la craie de cette page avance pas à pas comme la main, car elle prend toujours d’abord le couloir le plus à droite.",
+        "water": "Aucune de ces règles ne connaît le chemin le plus court. Qui est dedans ne peut le savoir qu’après en avoir assez vu. L’eau le trouve parce qu’elle est partout à la fois : depuis le but, on marche à reculons, toujours vers l’endroit où elle était un pas plus tôt.",
+        "random": "Le hasard arrive aussi, mais tard. Sans île, on sait exactement combien de pas il lui faut en moyenne pour l’aller et le retour : deux fois le nombre de tous les passages, multiplié par la longueur du chemin.",
+        "random_numbers": "Dans cinquante labyrinthes comme celui du début, il lui a fallu pour sortir environ cent fois plus de pas que par le chemin le plus court : la médiane est 2190,5 au lieu de 22,5. Médiane veut dire : la moitié en a fait moins, la moitié plus.",
+        "real": "Une haie n’est pas une grille. Dans un vrai labyrinthe, il peut y avoir des ponts, des places et des trous dans la haie. Avec des ponts, la règle de la main n’est plus sûre.",
+        "others": "Dans le même esprit :"
+      },
+      "computed": {
+        "system": "Aucune équation différentielle ne tourne ici. Le labyrinthe est un réseau de cases et de passages, et chaque règle avance case par case. Le hasard part d’un nombre fixe ; chaque labyrinthe est donc le même après un redémarrage.",
+        "count": "Voilà combien de labyrinthes sans boucle tiennent dans un carré. Avec 4 cases sur 4, il y en a 100 352 ; avec 14 sur 14, c’est un nombre de 89 chiffres.",
+        "kinds": "Les trois genres diffèrent par leurs impasses. Avec 14 cases sur 14, les longs couloirs finissent dans 11 % des cases, les deux autres genres dans 30 % et 29 %.",
+        "dead_ends": "Si tous les labyrinthes sont également probables et que la grille n’a pas de bord, cette part des cases est une impasse.",
+        "islands": "Pour une île, la page retire un mur. Aucun poteau ne reste jamais tout nu, sinon la main saisirait le vide.",
+        "sources": "La règle du compteur se trouve dans « Turtle Geometry » d’Abelson et diSessa. Ce livre n’a pas été lu ici ; la règle vient de Wikipédia et de la page « Think Labyrinth » de Walter Pullen, et l’article de Tarry a été lu dans la traduction de Michael Behrend.",
+        "left_out": "Laissés de côté : les places et les murs tordus, les ponts et les tunnels, ce qu’on voit ou entend par-dessus la haie, les autres gens, et le temps de tourner et de dessiner."
+      },
+      "sweet": {
+        "trick": "Prenez une ficelle au lieu de la main. Si tous les murs se tiennent, leur bord est une seule ligne fermée, comme celui d’un gant à beaucoup de doigts. Qui la suit passe partout. Une île a son propre bord, et aucune main ne mène d’un bord à l’autre.",
+        "answer": "Y a-t-il donc un moyen sûr ? Oui, mais la main seule n’en est un que sans île. Qui veut sortir compte en plus les virages. Qui veut aller n’importe où a besoin de craie."
+      },
+      "symbols": {
+        "K": "nombre d’îles",
+        "P": "nombre de passages",
+        "C": "nombre de cases",
+        "s": "pas d’un tour entier",
+        "z": "compteur après un tour, en quarts de tour",
+        "nL": "quarts de tour à gauche",
+        "nR": "quarts de tour à droite",
+        "n12": "pas du hasard à l’aller, en moyenne",
+        "n21": "pas du hasard au retour, en moyenne",
+        "d": "pas sur l’unique chemin",
+        "N": "nombre de labyrinthes sans boucle",
+        "a": "cases par côté",
+        "ij": "vont de 0 à a − 1, pas tous deux 0",
+        "p": "part des impasses parmi les cases"
+      }
+    },
+    "checks": {
+      "cases": {
+        "maze": {
+          "count": {
+            "title": "100 352 labyrinthes avec 16 cases",
+            "setting": "4 cases sur 4, aucune île.",
+            "reads": "Théorème de Kirchhoff : le nombre de labyrinthes sans boucle est un déterminant. La liste de nombres entiers OEIS A007341 donne 100 352 pour 4 cases sur 4.",
+            "why": "Vérifie le produit de la page contre le déterminant de 15 lignes, calculé en nombres entiers. Exactement pareil."
+          },
+          "round": {
+            "title": "Un tour fait 390 pas",
+            "setting": "14 cases sur 14, aucune île, la main.",
+            "reads": "Tarry, 1895 : tout labyrinthe peut se parcourir d’un seul trait, chaque allée deux fois en sens contraires.",
+            "why": "Vérifie la règle de la main sur un tour entier : 195 passages, chacun aller et retour. Exactement pareil.",
+            "step": "Sans île, tous les couloirs bordent le même mur, la main passe donc elle aussi deux fois par chacun."
+          },
+          "turns": {
+            "title": "Autour de l’île : compteur −4",
+            "setting": "14 cases sur 14, 6 îles, la main.",
+            "reads": "Wikipédia, courbure totale : les angles extérieurs d’un polygone font ensemble 360°.",
+            "why": "Vérifie le compteur après un tour. 360° font quatre quarts de tour, et avec l’île à droite on tourne à droite. Exactement pareil.",
+            "step": "Le tour d’une île est un chemin fermé qui ne se croise pas, même s’il fait demi-tour dans des impasses."
+          },
+          "drunk": {
+            "title": "Le hasard, aller et retour : 630 pas",
+            "setting": "8 cases sur 8, aucune île, le hasard.",
+            "reads": "Sylvester, 2016 : pour l’aller et le retour, une marche au hasard demande en moyenne deux fois le nombre d’arêtes multiplié par la résistance électrique entre les deux endroits.",
+            "why": "Vérifie la moyenne que la page additionne passage par passage : 241 à l’aller, 389 au retour. À la main, 2 fois 63 fois 5. Exactement pareil.",
+            "step": "Sans boucle, la résistance vaut le nombre de passages de l’unique chemin, ici 5."
+          },
+          "dead_ends": {
+            "title": "29,1 % des cases sont des impasses",
+            "setting": "20 cases sur 20, tous les labyrinthes aussi souvent ; la moyenne figure sous « Impasses ».",
+            "reads": "Hladký, Nachmias et Tran, 2017 : sur une grande grille sans bord, c’est 8/π² fois (1 − 2/π), environ 0,294. Le tableau de Pullen donne 29 % pour ce genre.",
+            "why": "Vérifie que la page tire vraiment tous les labyrinthes aussi souvent. Cinquante labyrinthes donnent 29,1 % au lieu de 29,5 % ; un écart de 3 % est admis, car ils varient et ont un bord."
+          },
+          "filling": {
+            "title": "Combler les impasses : il reste 122 pas",
+            "setting": "14 cases sur 14, aucune île, l’eau.",
+            "reads": "Wikipédia : si l’on comble toutes les impasses d’un labyrinthe sans boucle, il ne reste que le bon chemin.",
+            "why": "Vérifie le chemin de l’eau d’une tout autre façon : combler case après case jusqu’à ce que rien n’aille plus. Exactement pareil."
+          }
+        }
+      },
+      "symbols": {
+        "maze_N": "nombre de labyrinthes sans boucle",
+        "maze_L": "matrice de la grille : les voisins sur la diagonale, −1 pour chaque paire de voisins ; sans la dernière ligne ni la dernière colonne",
+        "maze_s": "pas d’un tour entier",
+        "maze_C": "nombre de cases",
+        "maze_z": "compteur après un tour, en quarts de tour",
+        "maze_n12": "pas du hasard à l’aller, en moyenne",
+        "maze_n21": "pas du hasard au retour, en moyenne",
+        "maze_P": "nombre de passages",
+        "maze_d": "pas sur l’unique chemin",
+        "maze_p": "part des impasses parmi les cases",
+        "maze_rest": "cases qui restent après le comblement"
+      }
+    }
+  }
+}

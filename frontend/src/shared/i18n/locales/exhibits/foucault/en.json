@@ -1,0 +1,110 @@
+{
+  "experiments": {
+    "foucault": {
+      "at": {
+        "swing": "A heavy pendulum on a long cable swings calmly to and fro, for hours. Nothing pushes it sideways – and yet after an hour its plane of swing points another way.",
+        "pins": "A ring of pins stands on the floor; one after another falls as the plane sweeps past it. In Winterthur it turns by 11.1° an hour, clockwise: right round in 32.5 hours."
+      },
+      "view": "The pendulum from above: its plane of swing dashed, the bob's trail and the ring of pins",
+      "play": {
+        "title": "Let the Earth turn",
+        "hint": "In fast motion you see the plane wander and the pins fall. Choose another place and the pace changes.",
+        "places_label": "Place:",
+        "places": {
+          "winterthur": "Winterthur",
+          "pole": "North Pole",
+          "equator": "Equator",
+          "sydney": "Sydney"
+        },
+        "speed": "Fast motion",
+        "speeds": {
+          "1": "Real time",
+          "60": "1 min a second",
+          "600": "10 min a second",
+          "3600": "1 h a second"
+        },
+        "latitude": "Latitude",
+        "latitude_hint": "Positive in the north, negative in the south.",
+        "hours": "Gone by",
+        "turned": "Plane turned",
+        "rate": "An hour",
+        "never": "At the equator the plane does not turn.",
+        "full_turn": "Turning right round takes {{hours}} hours here."
+      },
+      "change": {
+        "title": "Change the exhibit",
+        "hint": "Length and swing change the swing's beat, not how fast the plane turns.",
+        "length": "Length of the pendulum",
+        "amplitude": "Swing"
+      },
+      "model": {
+        "intro": "The floor turns with the Earth. Someone standing on it therefore sees the pendulum pushed aside by a force that appears only in the turning frame: the Coriolis force.",
+        "coriolis": "The bob is pulled back to the middle and pushed across its motion by the Coriolis force – to the right in the north.",
+        "latitude": "How fast the floor turns under the pendulum depends on the latitude: at the pole with the Earth's whole turn, at the equator not at all."
+      },
+      "symbols": {
+        "xy": "where the bob is above the floor",
+        "omega0": "the swing's angular frequency",
+        "omega_z": "how fast the floor turns under the pendulum",
+        "omega": "the Earth's turn, once a sidereal day",
+        "phi": "the latitude"
+      },
+      "sweet": {
+        "floor": "The pendulum does not turn with the floor: in Winterthur the floor turns away beneath its plane at {{rate}}° an hour. So Foucault showed in Paris in 1851 that the Earth turns, without looking at the sky.",
+        "period": "One swing takes {{period}} s here; the plane turns regardless. A shorter pendulum shows the same, as long as it keeps swinging long enough."
+      },
+      "chart": {
+        "rate": "Turn an hour",
+        "latitude": "Latitude",
+        "here": "Here"
+      },
+      "computed": {
+        "system": "For small swings the equation is linear and has a closed solution: a swing whose plane turns with the floor. With it the page shows any hour at once, without stepping there; the test holds it to a stepped solution over a hundred swings.",
+        "zeta": "the bob's place as a complex number",
+        "a": "the swing when let go",
+        "omega_p": "the swing's angular frequency in the turning frame"
+      }
+    },
+    "checks": {
+      "cases": {
+        "foucault": {
+          "winterthur": {
+            "title": "In Winterthur: 11.1° an hour",
+            "setting": "Winterthur, 47.5° north; the pendulum 12 m long, let go 50 cm out. Read at the first turning point after an hour.",
+            "reads": "The plane of the swing turns against the floor at Ω·sin φ, clockwise in the north: 360° · sin φ per turn of the Earth against the stars.",
+            "why": "Checks the swing drawn, not only the figure beside it: where the bob turns back after an hour, the plane lies turned 11.09° clockwise. The 2 · 10⁻⁸ off is the eighth digit of the Earth's turn the page takes, 7.2921150 · 10⁻⁵ per second.",
+            "step": "The first source gives the rate Ω·sin λ, the second its sense: clockwise in the north. For Ω stands one turn of the Earth against the stars, 86 164.0989 s (third source)."
+          },
+          "pole": {
+            "title": "At the North Pole: once round per turn of the Earth",
+            "setting": "At the North Pole, 90° north; otherwise as in Winterthur.",
+            "reads": "At the pole the pendulum keeps its plane against the stars, and the whole Earth turns away under it: once round in one turn of the Earth against the stars.",
+            "why": "Checks the Earth's turn the page takes: once round in 23.934 h, counted against the stars and not against the Sun.",
+            "step": "At the pole the Earth turns under the pendulum at its whole Ω (first source), once round against the stars in 86 164.0989 s (second source)."
+          },
+          "south": {
+            "title": "In Sydney: the other way",
+            "setting": "Sydney, 33.9° south; otherwise as in Winterthur.",
+            "reads": "South of the equator sin φ is negative: the plane turns anticlockwise.",
+            "why": "Checks the latitude's sign in the page's figure \"Per hour\": −8.39°, that is 8.39° an hour anticlockwise.",
+            "step": "The first source counts clockwise, and southern latitudes as negative. For the day stands, as above, one turn of the Earth against the stars (second source)."
+          },
+          "period": {
+            "title": "The beat of the swing",
+            "setting": "Winterthur, the pendulum 12 m long; timed from the release to the turning point after an hour, over all the half swings between.",
+            "reads": "A pendulum swinging little swings at T = 2π√(L/g), whatever its mass and swing.",
+            "why": "Checks the length and gravity in the swing drawn: 6.9504 s. The Earth's turn changes it by only 2 · 10⁻⁹."
+          }
+        }
+      },
+      "symbols": {
+        "plane_rate": "how fast the plane of the swing turns against the floor, clockwise positive",
+        "earth_rate": "the Earth's turn against the stars",
+        "latitude": "latitude, negative in the south",
+        "stellar_day": "one turn of the Earth against the stars",
+        "full_turn": "time for the plane to turn once round",
+        "foucault_length": "the pendulum's length"
+      }
+    }
+  }
+}

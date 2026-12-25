@@ -1,0 +1,122 @@
+[
+ {
+  "key": "slow",
+  "unit": "s",
+  "expected": 2.53516592293,
+  "measured": 2.53516592293,
+  "deviation": 1.05102992865e-15,
+  "tolerance": 1e-09,
+  "derived": false,
+  "setting": {
+   "seed": 8.0,
+   "strength_g": 0.3,
+   "ground_s": 0.4,
+   "house_s": 0.5,
+   "bearing_s": 2.5,
+   "bearing_damping": 0.15
+  },
+  "sources": [
+   {
+    "cite": "J. M. Kelly, Short Course on Seismic Base Isolation, U.S. Department of Energy, August 1992, Lecture 3, “Linear Theory of Base Isolation”, equation 3.10",
+    "url": "https://www.osti.gov/servlets/purl/769476",
+    "quote": "The characteristic equation for ωn is (1 − γ)ωn⁴ − (ωs² + ωb²)ωn² + ωb²ωs² = 0. The lower of the two roots … represents the shifted isolation frequency, and the higher root … represents the structural frequency modified by the presence of the isolation system."
+   }
+  ]
+ },
+ {
+  "key": "fast",
+  "unit": "%",
+  "expected": 75.0,
+  "measured": 84.3551532109,
+  "deviation": 0.124735376146,
+  "tolerance": 0.3333333333333333,
+  "derived": false,
+  "setting": {
+   "seed": 8.0,
+   "strength_g": 0.3,
+   "ground_s": 0.4,
+   "house_s": 0.3333333333333333,
+   "bearing_s": 2.0,
+   "bearing_damping": 0.15
+  },
+  "sources": [
+   {
+    "cite": "J. M. Kelly, Short Course on Seismic Base Isolation, U.S. Department of Energy, August 1992, on rubber bearings",
+    "url": "https://www.osti.gov/servlets/purl/769476",
+    "quote": "If the fixed-base fundamental frequency of the building is much higher than that of the isolated system, say 3 Hz as compared to 0.5 Hz for the isolated case, the first mode of the isolated building is mainly a rigid body mode with all deformation occurring in the rubber. The second mode has a frequency about 50% to 100% above the first fixed-base frequency."
+   }
+  ]
+ },
+ {
+  "key": "hard",
+  "unit": "S/S₀",
+  "expected": 1.61603353641,
+  "measured": 1.61603353641,
+  "deviation": 1.37400988236e-16,
+  "tolerance": 1e-09,
+  "derived": false,
+  "setting": {
+   "seed": 8.0,
+   "strength_g": 0.3,
+   "ground_s": 0.4,
+   "house_s": 0.5,
+   "bearing_s": 2.5,
+   "bearing_damping": 0.15
+  },
+  "sources": [
+   {
+    "cite": "B. Chen, G. Sun and H. Li, “Power spectral models of stationary earthquake-induced ground motion process considering site characteristics”, Emergency Management Science and Technology 2022, 2:11, equations 1 and 4",
+    "url": "https://doi.org/10.48130/EMST-2022-0011",
+    "quote": "S_K−T(ω) = (ωg⁴ + (2 × βg × ωg × ω)²) / ((ωg² − ω²)² + (2 × βg × ωg × ω)²) × S0 … Housner & Jennings suggested ωg = 15.6 rad/s and βg = 0.64 for hard site conditions. … S_C−P(ω) = S_K−T(ω) × ω⁴ / ((ωf² − ω²)² + (2 × βf × ωf × ω)²)"
+   }
+  ]
+ },
+ {
+  "key": "lean",
+  "unit": "cm",
+  "expected": 4.39262160495,
+  "measured": 4.39259068211,
+  "deviation": 7.03972449238e-06,
+  "tolerance": 0.0001,
+  "derived": false,
+  "setting": {
+   "seed": 8.0,
+   "strength_g": 0.3,
+   "ground_s": 0.4,
+   "house_s": 0.5,
+   "bearing_s": 2.5,
+   "bearing_damping": 0.15
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Duhamel's integral”, §Conclusion",
+    "url": "https://en.wikipedia.org/wiki/Duhamel%27s_integral",
+    "quote": "x(t) = 1/(mωd) ∫₀ᵗ p(τ) e^(−ςωn(t−τ)) sin[ωd(t − τ)] dτ"
+   }
+  ]
+ },
+ {
+  "key": "price",
+  "unit": "g",
+  "expected": 0.103343343717,
+  "measured": 0.103598318799,
+  "deviation": 0.00246726177179,
+  "tolerance": 0.01,
+  "derived": true,
+  "setting": {
+   "seed": 8.0,
+   "strength_g": 0.3,
+   "ground_s": 0.4,
+   "house_s": 0.5,
+   "bearing_s": 2.5,
+   "bearing_damping": 0.15
+  },
+  "sources": [
+   {
+    "cite": "J. M. Kelly, Short Course on Seismic Base Isolation, U.S. Department of Energy, August 1992, Lecture 3",
+    "url": "https://www.osti.gov/servlets/purl/769476",
+    "quote": "if the relative motion between the structure and the base, expressed by vs, is suppressed, the second equation becomes the single-degree-of-freedom equation … where M is the total weight of the building plus that of the slab."
+   }
+  ]
+ }
+]

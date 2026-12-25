@@ -1,0 +1,197 @@
+{
+  "experiments": {
+    "hanoi": {
+      "at": {
+        "tower": "Egy deszkán három rúd áll. A bal oldalin öt átfúrt korong van, nagyság szerint, a legnagyobb alul: egy torony.",
+        "least": "Az egész tornyot át kell rakni egy másik rúdra, egyszerre csak egy korongot, és nagyobb korong sosem kerülhet kisebbre. 31 lépésben sikerül, kevesebben nem.",
+        "legend": "Édouard Lucas 1883-ban nyolc koronggal adta ki a játékot, és legendát is kitalált hozzá: egy benáreszi templomban brahminok egy 64 aranykorongból álló tornyot raknak át, és ha végeznek, eljön a világ vége."
+      },
+      "view_scene": "A három rúd a korongokkal",
+      "view_counter": "A legrövidebb út mint számláló, binárisan és Gray-kódban",
+      "view_chart": "A legrövidebb út ideje a korongok számának függvényében",
+      "view_trick": "A legrövidebb út három részben",
+      "peg": "{{peg}} rúd, korongok: {{discs}}",
+      "play": {
+        "title": "A torony átrakása",
+        "hint": "Koppintson egy rúdra, és a legfelső korongja felemelkedik; aztán koppintson arra a rúdra, ahová kerülnie kell. Vagy húzza át a korongot. A lejátszás a legrövidebb utat mutatja abból az állásból, amelyben a torony éppen áll.",
+        "step": "Egy lépés",
+        "caption": "A deszka elölről, az A, B és C rúd; a legkisebb korong az 1-es. Bal fent a megtett lépések és a startból szükséges legkevesebb.",
+        "counter": "Lépések: {{made}} · legalább {{least}}",
+        "discs": "Korongok",
+        "discs_hint": "A kiállított tárgyon 5 van, Lucas 1883-as játékában 8 volt. Új számnál a torony újra az A rúdra kerül.",
+        "tempo": "Lejátszási sebesség",
+        "tempo_unit": "lépés/s",
+        "tempo_hint": "Hány lépés fut le a legrövidebb útból másodpercenként.",
+        "made_tile": "Megtett lépések",
+        "least_tile": "Legkevesebb, a startból",
+        "left_tile": "Még legalább",
+        "left_note": "cél: {{peg}} rúd",
+        "positions_tile": "Állások",
+        "status": {
+          "start": "Koppintson egy rúdra, hogy felemelje a legfelső korongját.",
+          "empty": "Ezen a rúdon nincs korong: {{peg}}.",
+          "larger": "Nem lehet: a korong ({{disc}}) nagyobb, mint az alatta lévő ({{under}}). Nagyobb korong sosem fekhet kisebben.",
+          "lifted": "Felemelt korong: {{disc}}. Melyik rúdra kerüljön?",
+          "watching": "Fut a legrövidebb út: még {{left}} lépés a célig ({{peg}} rúd).",
+          "on_way": "A legrövidebb úton: lépés {{step}} / {{least}}, még {{left}} a célig ({{peg}} rúd).",
+          "off_way": "A legrövidebb úton kívül: még legalább {{left}} lépés a célig ({{peg}} rúd).",
+          "solved_least": "Kész, lépések: {{made}}. A legrövidebb úton, és csak ez az egy van.",
+          "solved_more": "A torony a célon áll ({{peg}} rúd), lépések: {{made}}; a startból a legrövidebb út ennyit kíván: {{least}}.",
+          "solved": "A torony a célon áll ({{peg}} rúd), lépések: {{made}}."
+        }
+      },
+      "counter": {
+        "binary": "bináris",
+        "gray": "Gray",
+        "step": "A legrövidebb út lépése: {{step}} / {{least}}",
+        "off": "A legrövidebb úton kívül: nincs lépés",
+        "caption": "A legrövidebb út mint számláló: az a lépés, ahol a torony áll, binárisan és Gray-kódban, korongonként egy mező, a legnagyobb balra. Bekarikázva az a korong, amelyet a következő lépés mozgat: binárisan a 0-ja 1-re vált, és minden tőle jobbra lévő 1-es 0-ra; Gray-kódban csak az ő bitje változik."
+      },
+      "count": {
+        "title": "Mennyi ideig tart egy magasabb torony?",
+        "hint": "Másodpercenként egy lépés, hiba és szünet nélkül.",
+        "discs": "Korongok",
+        "discs_hint": "5 a kiállított tárgyon, 8 Lucas játékában, 64 a legendában.",
+        "status": "Korongok: {{n}}. Lépések: {{moves}}. Másodpercenként egy lépéssel: {{time}}.",
+        "units": {
+          "seconds": "s",
+          "minutes": "min",
+          "hours": "h",
+          "days": "nap",
+          "years": "év",
+          "billion_years": "milliárd év"
+        },
+        "beyond": {
+          "minute": "Több mint egy perc.",
+          "hour": "Több mint egy óra.",
+          "day": "Több mint egy nap.",
+          "year": "Több mint egy év.",
+          "universe": "Ez a világegyetem korának ennyiszerese: {{times}}."
+        }
+      },
+      "chart": {
+        "caption": "A legrövidebb út ideje másodpercenként egy lépéssel, tízhatványos skálán: egyenes, mert minden korong megduplázza. Szaggatottan egy perc, egy óra, egy nap, egy év és a világegyetem kora, mindegyik azzal az első toronnyal, amely tovább tart; a pont a beállított torony.",
+        "minute": "1 perc: {{discs}} korongtól",
+        "hour": "1 óra: {{discs}} korongtól",
+        "day": "1 nap: {{discs}} korongtól",
+        "year": "1 év: {{discs}} korongtól",
+        "universe": "A világegyetem kora: {{discs}} korongtól",
+        "axis_discs": "Korongok",
+        "axis_time": "Idő"
+      },
+      "trick": {
+        "away": "{{n}} korong B-re: {{moves}} lépés",
+        "largest": "a legnagyobb C-re: 1 lépés",
+        "back": "{{n}} korong rá: {{moves}} lépés",
+        "sum": "{{below}} + 1 + {{below}} = {{least}} lépés, korongok: {{n}}",
+        "caption": "A legrövidebb út három részben, a fent játszott toronyra: a legnagyobb korong fölötti torony kétszer költözik, a legnagyobb egyszer."
+      },
+      "sweet": {
+        "trick": "A trükk: a legnagyobb korong csak akkor mozdulhat, ha az összes többi a harmadik rúdon van; csak akkor van felül, és csak akkor szabad a célja. A fölötte lévő toronynak tehát egészen el kell mennie, aztán egészen vissza kell jönnie, rá. Így minden alul hozzáadott korong megduplázza a lépéseket, és még egy hozzájön.",
+        "numbers": "Öt korongnál: 15 lépés oda, egy a legnagyobbnak, 15 vissza, összesen 31. 64 korongnál 18 446 744 073 709 551 615 lépés."
+      },
+      "model": {
+        "intro": "Egy állás azt mondja meg, melyik rúdon van az egyes korong; minden rúdon amúgy is nagyság szerint fekszenek. n koronggal így 3ⁿ állás van, ötnél 243.",
+        "least": "A legnagyobb korong mozgatásához az n − 1 kisebből álló toronynak a harmadik rúdon kell állnia: elmegy, a legnagyobb egyszer lép, visszajön. Kevesebb lépésből nem megy, és ilyen kevésből csak ez az egy út.",
+        "least_numbers": "Három korong így 7 lépést kíván, négy 15-öt, öt 31-et, Lucas nyolc korongja 255-öt, tíz 1023-at.",
+        "disc_intro": "Hogy melyik korong mikor lép, azt egyedül a lépés sorszáma mondja meg, binárisan írva.",
+        "disc": "Az m-edik lépésben az a korong lép, amelynek száma eggyel több, mint ahányszor m felezhető: m legalsó 1-esének helye. A k-adik korong 2ⁿ⁻ᵏ-szor lép, először a 2ᵏ⁻¹-edik lépésben, aztán minden 2ᵏ lépésben.",
+        "pegs": "Melyik rúdról melyikre, m és m − 1 bitműveleteivel: így páratlan számú korongnál; párosnál az 1-es és a 2-es rúd helyet cserél.",
+        "position": "Hol van a k-adik korong m lépés után: ennyiszer lépett, mindig egy rúddal tovább körben, a legnagyobb visszafelé (A-ról C-re), minden kisebb ellenkező irányba, mint az alatta lévő.",
+        "disc_numbers": "Öt korongnál a legkisebb minden második lépésben lép, 31-ből 16-szor, a legnagyobb egyetlenegyszer, a 16. lépésben. Nyolc korongnál a 216. lépésben, binárisan 11011000, a 4. korong C-ről B-re lép.",
+        "gray": "Gray-kódban egyik számról a következőre csak egy bit változik: épp annak a korongnak a bitje, amelyik lép.",
+        "anywhere_intro": "Minden állásból pontosan egy legrövidebb út vezet egy választott rúdon álló teljes toronyhoz. A hossza a legnagyobb korongtól lefelé adódik:",
+        "anywhere": "Ha a k-adik korong már a z célján van, nem kell semmi. Különben egyszer lép, a kisebbek előtte a harmadik rúdra mennek, utána rá: 2ᵏ⁻¹ lépés, és a kisebbek célja ekkor a harmadik rúd. Az oldal a két cél, B és C közül a közelebbit veszi.",
+        "anywhere_numbers": "Ha a legkisebb korong C-n, a második és a legnagyobb B-n, a harmadik és a negyedik A-n van, még 13 lépés a B-n álló toronyig és 18 a C-ig.",
+        "time": "Másodpercenként egy lépéssel a legrövidebb út 2ⁿ − 1 másodpercig tart; egy év 365,25 nap, a világegyetem 13,787 milliárd éves.",
+        "time_numbers": "Nyolc korong 4,25 percig tart, „több mint négyig”, ahogy Lucas írta. 64 korong 584,5 milliárd évig, a világegyetem korának 42,4-szereséig. Már 59 koronggal is tovább tartana."
+      },
+      "computed": {
+        "system": "Itt semmit sem integrálunk, és semmit sem sorsolunk: az oldal minden korongnál megjegyzi a rudat, és egész lépéseket számol. Egy lépés akkor szabályos, ha a felemelt korong üres rúdra vagy nagyobb korongra kerül.",
+        "step": "Egy állás akkor van a startból induló legrövidebb úton, ha a startig visszavezető és a Z célig hátralévő lépések együtt 2ⁿ − 1-et adnak; az út ekkor annyit haladt, amennyi a startig vissza van. Öt korongnál a 243 állásból 32 van rajta.",
+        "solved": "A lejátszás minden ütemben a legrövidebb út első lépését teszi meg abból az állásból, amelyben a torony éppen áll, akár egy saját próbálkozás közepén is. 2⁶⁴ − 1 több jegyből áll, mint amennyit egy lebegőpontos szám megtart: az oldal tetszőleges hosszúságú egész számokkal számolja a lépéseket.",
+        "left_out": "Kimaradnak a kezek: itt egy lépés egy másodpercig tart. Több rúddal vagy csak szomszédos rudak közötti lépésekkel játszott változatokat az oldal nem számol."
+      },
+      "symbols": {
+        "T": "a lépések legkisebb száma n korongnál",
+        "n": "a korongok száma",
+        "m": "a lépés sorszáma a legrövidebb úton",
+        "k": "korong, az 1-es a legkisebb",
+        "nu": "ahányszor m felezhető",
+        "Nk": "ahányszor a k-adik korong lép",
+        "x": "a rúd, amelyet a korong elhagy: 0 = A, 1 = B, 2 = C",
+        "y": "a rúd, amelyre kerül",
+        "bits": "bitenkénti ÉS, bitenkénti VAGY",
+        "pk": "a k-adik korong rúdja m lépés után; mínusz, ha n − k páros",
+        "floor": "lefelé kerekítve egész számra",
+        "g": "m Gray-kódja",
+        "xor": "bitenkénti kizáró VAGY",
+        "L": "a lépések legkisebb száma, amely az 1–k korongokat a z rúdra viszi",
+        "pk_now": "a rúd, amelyen a k-adik korong van",
+        "z": "az 1–k korongok célja",
+        "tn": "a legrövidebb út ideje, másodpercenként egy lépés",
+        "a": "egy Julián-év",
+        "AU": "a világegyetem kora",
+        "p": "állás: minden korong rúdja",
+        "s": "lépés a legrövidebb úton",
+        "Lp": "a lépések legkisebb száma p-ből az X rúdon álló teljes toronyig",
+        "Z": "cél: a B és C rúd közül a közelebbi"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hanoi": {
+          "five": {
+            "title": "Öt korong: 31 lépés",
+            "setting": "Az oldal tornya: öt korong az A rúdon.",
+            "reads": "Minden újabb koronggal a lépések száma megduplázódik, plusz egy: két korong 3 lépést kíván, három 7-et, négy 15-öt, öt 31-et. n korongnál legalább 2ⁿ − 1.",
+            "why": "Ellenőrzi a lépések legkisebb számát, amelyet az oldal megad. Kézzel, Lucas szabályával: 1, 2 · 1 + 1 = 3, 7, 15, 31."
+          },
+          "four_discs": {
+            "title": "Négy korong, lépésről lépésre: 15-ből 15",
+            "setting": "Négy korong az A rúdon.",
+            "reads": "Négy korong 15 lépést kíván: 1. korong A-ról B-re, 2. korong A-ról C-re, 1. korong B-ről C-re, 3. korong A-ról B-re, és így tovább az 1. korongig B-ről C-re.",
+            "why": "Ellenőrzi az utat, amelyet a lejátszás mutat: az oldal startból tett 15 lépése közül mindegyik a felsorolt."
+          },
+          "move_216": {
+            "title": "Nyolc korong 216. lépése: mind a nyolc a helyén",
+            "setting": "Nyolc korong, a legrövidebb útból 216 lépés megtéve.",
+            "reads": "216 binárisan 11011000, és ez bitről bitre megmondja, hol van az egyes korong: a 8. és a 7. a célrúdon, a 6., 3., 2. és 1. a startrúdon, az 5. és a 4. a középsőn.",
+            "why": "Ellenőrzi, hogyan találja meg az oldal az állást egyedül a lépés sorszámából: mind a nyolc korong ott van, ahová a kidolgozott példa teszi. Maga a 216. lépés a 4. korongot a célrúdról a középsőre viszi."
+          },
+          "lucas_eight": {
+            "title": "Lucas nyolc korongja: több mint négy perc",
+            "setting": "Nyolc korong, másodpercenként egy lépés.",
+            "reads": "Másodpercenként egy lépéssel egy nyolc korongból álló torony több mint négy percig tart.",
+            "why": "Ellenőrzi az időt, amelyet az oldal megad. Kézzel: 255 lépés, 255 s, 4,25 perc."
+          },
+          "brahma": {
+            "title": "64 korong: 585 milliárd év",
+            "setting": "64 korong, másodpercenként egy lépés.",
+            "reads": "Másodpercenként egy lépéssel a 64 korong legalább 2⁶⁴ − 1 másodpercig, azaz 585 milliárd évig tart, nagyjából a világegyetem korának 42-szereséig.",
+            "why": "Ellenőrzi a legenda idejét. Kézzel: 18 446 744 073 709 551 615 s osztva 365,25 · 86 400 s-mal 584,5 milliárd év. Lucas 1883-ban azt írta: „több mint ötmilliárd évszázad”."
+          },
+          "anywhere": {
+            "title": "Kevert állásból: még 13 lépés",
+            "setting": "Az 1. korong C-n, a 2. és az 5. B-n, a 3. és a 4. A-n.",
+            "reads": "Minden állásból pontosan egy legrövidebb út van, amely az összes korongot a három rúd egyikére viszi. Mielőtt egy torony legalsó korongja léphetne, az összes fölötte lévőnek a közbülső célon kell lennie.",
+            "why": "Ellenőrzi a lépéseket, amelyeket az oldal „még legalább” néven ad meg, egy olyan kereséssel szemben, amely ebből az állásból lépésről lépésre bejárja mind a 243 állást: 13 lépés a B-n álló toronyig, 18 a C-ig.",
+            "step": "Egyik forrás sem adja meg ezt a számot képletként. A legnagyobb korongtól lefelé: ha már a célon van, nem kell semmi. Különben egyszer lép, a kisebbeknek előtte a harmadik rúdra, utána rá kell kerülniük: 2ᵏ⁻¹ lépés a k-adik korongnak, és a céljuk ekkor a harmadik rúd."
+          }
+        }
+      },
+      "symbols": {
+        "hanoi_T": "a lépések legkisebb száma n korongnál",
+        "hanoi_n": "a korongok száma",
+        "hanoi_m": "a lépés sorszáma a legrövidebb úton",
+        "hanoi_k": "az m-edik lépésben lépő korong, az 1-es a legkisebb",
+        "hanoi_nu": "ahányszor m felezhető",
+        "hanoi_t": "idő, másodpercenként egy lépés",
+        "hanoi_a": "egy Julián-év, 365,25 nap",
+        "hanoi_L": "a lépések legkisebb száma, amely az 1–k korongokat a z rúdra viszi",
+        "hanoi_pk": "a rúd, amelyen a k-adik korong van: 0 = A, 1 = B, 2 = C",
+        "hanoi_z": "az 1–k korongok célja"
+      }
+    }
+  }
+}

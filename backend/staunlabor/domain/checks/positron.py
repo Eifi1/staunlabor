@@ -7,7 +7,7 @@ far out (derived); and the sharpened picture of a ring, against how thickly the
 pairs lie in it (derived from the inversion formula).
 
 There is no time loop: the page draws the browser port
-(``simulate/positron.ts``), held to this engine by ``engine-cases.json``. The
+(``simulate/positron.ts``), held to this engine by ``simulate/cases``. The
 expected values are the sources' numbers worked by hand, never the engine's
 functions.
 """

@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "drain": {
+      "at": {
+        "vessel": "Egy 30 cm széles üvegedény tele van vízzel, az aljának közepén lefolyó van. Egy szivattyú a fal mentén visszavezeti a vizet: a vízszint marad, és a víz lassan kering az edényben.",
+        "funnel": "A lefolyó fölött a felszín keskeny tölcsérré mélyül, amelyben a víz eszeveszett sebességgel kering. Oldalról olyan, mintha egy levegőből álló cső lógna a vízbe.",
+        "valve": "Egy szeleppel beállíthatja, mennyi víz folyjon ki. Mélyebb vagy sekélyebb lesz a tölcsér, ha több folyik ki?"
+      },
+      "view_scene": "Az edény oldalról, a lefolyó fölötti tölcsérrel",
+      "view_chart": "Milyen gyorsan kering a víz a tengelytől mért minden távolságban",
+      "view_trick": "A sebességek fél, azonos és kétszeres kifolyásnál",
+      "play": {
+        "title": "A lefolyó megnyitása",
+        "hint": "Állítsa be a kifolyást és a forgást. A „×2” megduplázza a kifolyást, a „÷2” megfelezi, a „Le az aljáig” úgy állítja be, hogy a tölcsér épp elérje az edény alját. A felszínen lévő pontok mutatják, milyen gyorsan kering ott a víz.",
+        "half": "Kifolyás felezése",
+        "double": "Kifolyás duplázása",
+        "to_floor": "Le az aljáig",
+        "outflow": "Kifolyás",
+        "outflow_hint": "Mennyi víz folyik át a lefolyón percenként. Több kifolyás jobban megnyújtja az örvényt. A jelek: 4 L/min, mint ezen az oldalon, és az a kifolyás, amelynél a tölcsér eléri az alját. Többet, mint amennyit a lefolyó szabadesésben átenged, nem lehet.",
+        "swirl": "Forgás a falnál",
+        "swirl_hint": "Milyen gyorsan kering a víz a falnál, a tengelytől 15 cm-re. Forgás nélkül nincs tölcsér. A jelek: 5 cm/s, mint ezen az oldalon, és 11,8 cm/s, a forgás Clemens és Duinmeijer tartályában.",
+        "drain": "A lefolyó átmérője",
+        "drain_hint": "Szűkebb lefolyón ugyanaz a víz gyorsabban folyik át, és jobban megnyújtja az örvényt. A jelek: 2 cm, mint ezen az oldalon, és 4,4 cm, mint Clemens és Duinmeijer kísérletében.",
+        "depth": "Vízmélység",
+        "depth_hint": "Milyen mély a víz a tengelytől távol. A jelek: 50 cm, mint ezen az oldalon, és 90 cm, mint Clemens és Duinmeijer tartályában.",
+        "caption": "Az edény oldalról, a tengely mentén átvágva, méretarányosan: a felszín a lefolyó fölötti tölcsérrel, szaggatottan a vízszint a tengelytől távol. A felszínen lévő pontok olyan gyorsan keringenek, mint ott a víz, ha úgy választja, lassítva. Alatta a lefolyó a kifolyással.",
+        "level": "Víz: {{cm}} cm",
+        "air": "Levegő!",
+        "funnel": "A tölcsér mélysége",
+        "core": "A mag sugara",
+        "fastest": "A leggyorsabb víz",
+        "spin": "A mag fordulatai",
+        "critical": "A tölcsér az aljánál ettől",
+        "never": "soha, forgás nélkül",
+        "pull": "Nyújtás, a",
+        "through": "A lefolyóban",
+        "bucket": "Egy tömbként forogva: a közép mélyebben",
+        "status": {
+          "funnel": "A tölcsér mélysége: {{s}} cm. A tengely közelében a víz sebessége {{v}} m/s, a mag másodpercenként {{turns}} fordulatot tesz.",
+          "reaches": "A tölcsér a lefolyóig ér: levegőt szív le. Ez ettől a kifolyástól történik: {{q}} L/min.",
+          "still": "Forgás nélkül nincs tölcsér: a víz egyenesen folyik ki, a felszín sík marad."
+        }
+      },
+      "chart": {
+        "caption": "Milyen gyorsan kering a víz a tengelytől mért minden távolságban, a távolság logaritmikus. Szaggatottan a mag nélküli vonalörvény; vékonyan a víz, ha egy tömbként forogna, mint a forgó vödörben, a falnál ugyanazzal a sebességgel. Pontozva a mag sugara, a pont a leggyorsabb víz.",
+        "axis_r": "Távolság a tengelytől",
+        "axis_v": "m/s",
+        "core": "mag",
+        "bucket": "vödör"
+      },
+      "trick": {
+        "caption": "Ugyanaz a forgás, három kifolyás: fele annyi, mint ezen az oldalon, ugyanannyi, kétszer annyi. Több kifolyás vékonyabbra nyújtja a magot, a leggyorsabb víz gyorsabb, a tölcsér mélyebb.",
+        "curve": "{{q}} L/min: {{s}} cm"
+      },
+      "model": {
+        "intro": "A modell a Burgers-örvény, a Navier–Stokes-egyenletek egy pontos megoldása, ahogy Odgaard (1986) lefolyóra alkalmazta: a forgás a faltól jön, a kifolyás vékonyra húzza a magot, a felszín pedig követi a nyomást.",
+        "swirl": "Ahogy a víz a tengely felé áramlik, megtartja perdületét: a távolság és a sebesség szorzata állandó. Feleakkora távolságban kétszer olyan gyorsan kering, mint egy vonalörvényben. A Γ cirkuláció a falnál lévő forgást foglalja össze.",
+        "swirl_numbers": "Ha a víz a falnál, a tengelytől 15 cm-re 5 cm/s sebességgel kering, Γ = 0,047 m²/s; a tengelytől 1 cm-re ez már 0,75 m/s lenne.",
+        "burgers": "A Burgers-örvény: a magban, a c sugáron belül a víz merev testként forog, kívül úgy, mint a vonalörvény. Közben −a·r sebességgel a tengely felé és 2a·z sebességgel lefelé áramlik; ez a nyújtás a súrlódással szemben keskenyen tartja a magot.",
+        "burgers_numbers": "A víz a tengelytől 1,121 magsugárnyira a leggyorsabb.",
+        "pull": "Odgaard feltevése lefolyóra: a víz lefelé egyenletesen gyorsul, a felszínen nulláról a lefolyóbeli átlagsebességig az alján. Ebből adódik az a nyújtás.",
+        "pull_numbers": "Percenként 4 liter esetén egy 2 cm-es lefolyón át, 50 cm víz alatt a víz 0,21 m/s sebességgel folyik át a lefolyón, és a értéke másodpercenként 0,21.",
+        "eddy": "A mag közelében az áramlás nyugtalanná válik, és kis örvények további súrlódást adnak. Odgaard ezt az örvényviszkozitást a cirkulációval arányosnak veszi.",
+        "eddy_numbers": "Ezen az oldalon ν_t = 3,8·10⁻⁶ m²/s, közel négyszerese a víz saját viszkozitásának. A mag sugara így 6,0 mm; a víz a tengelytől 6,7 mm-re kering a leggyorsabban, 0,80 m/s sebességgel, és a mag másodpercenként 33 fordulatot tesz.",
+        "slope": "Ahol a víz kering, a nyomás a tengely felé csökken. A felszín mindenütt ugyanazon a légnyomáson van, ezért vele együtt süllyed: meredeksége v²/(g·r).",
+        "depth": "A tengelytől messzire összegezve ez adja a tölcsér mélységét. Mivel c² úgy csökken, mint 1/Q, a mélység a Q kifolyással nő: kétszer annyi kifolyás, kétszer olyan mély tölcsér.",
+        "depth_numbers": "Ezen az oldalon ez 11,0 cm, percenként 8 literrel 22,0 cm, 2 literrel 5,5 cm. Percenként 18,2 liternél a tölcsér eléri az alját, és levegő kerül a lefolyóba; percenként 59 liternél többet a lefolyó szabadesésben sem enged át. Kétszeres forgás 2,3-szor olyan mélyre viszi a tölcsért, nem négyszer: a forgással az örvényviszkozitás is nő.",
+        "bucket": "Összehasonlításként a forgó vödör: ha a víz egy tömbként forog, a falnál ugyanazzal a sebességgel, felszíne forgási paraboloidként emelkedik a fal felé.",
+        "bucket_numbers": "A közepe csak 0,13 mm-rel van a fal alatt. A lefolyóörvény tölcsére több mint 800-szor olyan mély: csak a perdület, amelyet a víz a tengely felé visz, csinál a kevés forgásból gyors pörgést.",
+        "measured": "Mérve a tölcsérek sekélyebbek. Andersen és munkatársai (2003) azt találták, hogy a víz nagy része nem a felszínről jön le: vékony rétegben folyik az alj mentén a közép felé, és egy keskeny, lefelé zuhanó vízből álló „lefolyócső” körül emelkedik fel újra. A felszín közelében ezért az örvény kevésbé nyúlik meg, mint Odgaard feltevése mondja. Clemens és Duinmeijer (2016) azt találta, hogy a modell erősen túlbecsüli a mélységet: 90 cm mély tartályukban 2,5 m³/h mellett már 36,5 cm-t ad, 4,3 m³/h mellett pedig többet, mint a teljes vízmélység. A tölcséreik azonban valóban mélyültek a kifolyással, és sokkal világosabban, mint a forgással."
+      },
+      "computed": {
+        "system": "A felszín elsőrendű közönséges differenciálegyenletet követ, amelynek jobb oldala csak az r távolságtól függ: r-től messzire integráljuk, időlépések nélkül.",
+        "surface": "A felszín r távolságban, zárt alakban: J parciális integrálással adódik, E₁ az exponenciális integrál. A tengelyen J = 2 ln 2, messze 1/x, a vonalörvény.",
+        "solved": "Ezeket a zárt alakokat számoljuk, E₁-et 1-ig a sorával, azon túl a lánctörtjével; a böngésző ugyanazokat a sorokat számolja, mint a szerver. A felszínen lévő pontok képkockánként v(r)/r-rel fordulnak tovább, valós időben vagy lassítva.",
+        "left_out": "Kimarad: hogyan jut el a víz valójában a lefolyóhoz, az alj határrétegén át (Andersen és munkatársai); a felületi feszültség a tölcsér csúcsán és az ott leszakadó buborékok; a hullámok a tölcséren; a víz, amelyet a tölcsér kiszorít, és amely megemeli a szintet; hogy a víz nem mindenütt egyformán gyors a lefolyóban; hogyan keletkezik a forgás, és hogyan vész el a falaknál."
+      },
+      "sweet": {
+        "trick": "A víz magával viszi perdületét, ahogy a tengely felé áramlik: feleakkora távolságban kétszer olyan gyorsan kering, mint egy műkorcsolyázó, aki behúzza a karját. Egészen középen a súrlódás fékezi, ott egy mag merev testként forog. Hogy milyen vastag ez a mag, azt a kifolyás dönti el: lefelé húzza a vizet és megnyújtja az örvényt, a mag vékonyabb lesz és gyorsabban forog, a felszín pedig a sebesség négyzetével süllyed.",
+        "numbers": "Ezen az oldalon a kétszeres kifolyás, percenként 4 helyett 8 liter, √2-ször vékonyabbá teszi a magot, 6,0 helyett 4,2 mm, és √2-ször gyorsabbá a leggyorsabb vizet, 0,80 helyett 1,13 m/s: a tölcsér kétszer olyan mély lesz, 11,0 helyett 22,0 cm. Forgás nélkül a felszín sík marad, bármennyi víz folyik is ki."
+      },
+      "symbols": {
+        "v": "sebesség, amellyel a víz a tengely körül kering",
+        "r": "távolság a tengelytől",
+        "Gamma": "cirkuláció: a forgás a falnál",
+        "R": "az edény sugara",
+        "vR": "a víz sebessége a falnál",
+        "c": "a mag sugara",
+        "nut": "viszkozitás az örvényviszkozitással együtt",
+        "a": "nyújtás: mennyire gyorsul a víz lefelé",
+        "vrvz": "sebesség a tengely felé és lefelé",
+        "z": "mélység a felszín alatt",
+        "Q": "kifolyás",
+        "D": "a lefolyó átmérője",
+        "H": "vízmélység a tengelytől távol",
+        "nu": "a víz viszkozitása",
+        "k": "Odgaard tényezője",
+        "h": "a felszín magassága",
+        "g": "nehézségi gyorsulás",
+        "s": "a tölcsér mélysége",
+        "dh": "ennyivel van mélyebben a közép, mint a fal",
+        "omega": "a vödör szögsebessége",
+        "J": "a felszín alakja, mértékegység nélkül",
+        "x": "a távolság négyzete, magsugárban",
+        "E1": "exponenciális integrál",
+        "t": "integrálási változó"
+      }
+    },
+    "checks": {
+      "cases": {
+        "drain": {
+          "lautrup": {
+            "title": "Lautrup példája: 2,8 cm",
+            "setting": "Lautrup példájának örvénye: a mag sugara 1 cm, a mag szögsebessége 63 másodpercenként; ezen az oldalon 4,2 cm/s a falnál és 1,27 L/min kifolyás.",
+            "reads": "Lautrup: az interpoláló örvény felszínének meredekségét a tengelytől a végtelenig integrálva a középső mélyedés k·Ω²c²/g₀ mély, ahol k = 0,693147 numerikus integrálással. Példa: a mag sugara 1 cm, másodpercenként tíz fordulat, Ω = 63 s⁻¹: a mélyedés 2,8 cm.",
+            "why": "A tölcsér mélységét veti össze Lautrup képletével: 0,693147 · (63 s⁻¹)² · (0,01 m)² / 9,80665 m/s² = 2,805 cm; az oldal ln 2-vel számol."
+          },
+          "surface": {
+            "title": "A felszín a tengelytől 1 cm-re: 2,79 cm-rel mélyebben",
+            "setting": "Ennek az oldalnak az edénye: 4 L/min, 5 cm/s a falnál, 2 cm-es lefolyó, 50 cm víz.",
+            "reads": "Lautrup: állandó nyomással a szabad felszínen dh/dr = v²/(g₀·r). Clemens és Duinmeijer: a Burgers-sebesség a = 2Q/(πD²H) és ν_t = ν + kΓ mellett, k ≈ 6·10⁻⁵. Víz 20 °C-on: 1,0016 mPa·s és 0,9982071 g/cm³.",
+            "why": "A felszín zárt alakját, E₁-gyel, veti össze Lautrup meredekségével, kézzel összegezve 1 cm-től messzire: 2,79 cm-rel a távoli vízszint alatt."
+          },
+          "odgaard": {
+            "title": "Clemens és Duinmeijer tartálya: 36,5 cm",
+            "setting": "A tartályuk: 0,90 m víz, 0,044 m-es kifolyónyílás, 2,5 m³/h, Γ = 0,111 m²/s; ezen az oldalon 41,7 L/min és 11,8 cm/s a falnál.",
+            "reads": "Clemens és Duinmeijer: a légmag mélysége (1/g)·(Γ/2π)²·∫(1 − exp(−ar²/(2ν_t)))² r⁻³ dr. Odgaard szerint a = 2Q/(πD²H), mert Vz = 2az z = H-nál a kifolyónyílás átlagsebessége, és ν_t = ν + kΓ, k ≈ 6·10⁻⁵.",
+            "why": "Az oldal mélységét veti össze a forrás integráljával, kézzel összegezve: a = 0,2537 másodpercenként, ν_t = 7,66·10⁻⁶ m²/s, 36,52 cm. A mért légmagjuk sekélyebb volt: a modell erősen túlbecsüli a mélységet, írják."
+          },
+          "core": {
+            "title": "A leggyorsabb víz: 6,72 mm-re a tengelytől",
+            "setting": "Ennek az oldalnak az edénye.",
+            "reads": "Clemens és Duinmeijer a Burgers-sebességet így írja: Γ/(2πr)·[1 − exp(−1,25 r²/r_c²)] = Γ/(2πr)·[1 − exp(−ar²/(2ν_t))]; a víz r = r_c-nél a leggyorsabb, ahogy sok mérés mutatja.",
+            "why": "Azt ellenőrzi, hol találja az oldal a leggyorsabb vizet: √(2,5 · ν_t/a) = 6,72 mm a forrás szerint, 6,74 mm az oldalon. A forrás 1,25-je a pontos 1,2564 két tizedesre: 0,26 % a sugáron, megengedett 0,5 %."
+          },
+          "burgers": {
+            "title": "A Burgers-örvény a tengelytől 1 cm-re: 0,703 m/s",
+            "setting": "Ennek az oldalnak az edénye.",
+            "reads": "Wikipedia: a Burgers-örvényben v_r = −αr, v_z = 2αz és v_θ = Γ/(2πr)·(1 − exp(−αr²/(2ν))), α a nyújtási sebesség, Γ a cirkuláció. Clemens és Duinmeijer: α = 2Q/(πD²H), és ν helyén ν_t = ν + kΓ áll.",
+            "why": "Az oldal által rajzolt sebességet ellenőrzi: a vonalörvény 0,75 m/s-ja, amelyet a mag 0,703 m/s-ra fékez."
+          },
+          "bucket": {
+            "title": "A forgó vödör: 0,127 mm",
+            "setting": "Ennek az oldalnak az edénye, egy tömbként forogva, a falnál 5 cm/s sebességgel.",
+            "reads": "Menker és Herczyński: forgó folyadék felszíne a z(r) = αr² + d forgási paraboloid, ahol α = ω²/(2g).",
+            "why": "Az oldal összehasonlítását ellenőrzi: ω = 0,05/0,15 másodpercenként, a fal α·R² = 0,127 mm-rel van a közép fölött. A tölcsér több mint 800-szor olyan mély."
+          }
+        }
+      },
+      "symbols": {
+        "drain_depth": "a mélyedés mélysége",
+        "drain_k": "Lautrup együtthatója",
+        "drain_Omega": "a mag szögsebessége",
+        "drain_c": "a mag sugara",
+        "drain_h": "a felszín magassága",
+        "drain_L": "a vízszint a tengelytől távol",
+        "drain_v": "sebesség a tengely körül",
+        "drain_Gamma": "cirkuláció",
+        "drain_a": "nyújtás",
+        "drain_nut": "viszkozitás az örvényviszkozitással együtt",
+        "drain_r": "távolság a tengelytől",
+        "drain_HD": "a légmag mélysége",
+        "drain_Q": "kifolyás",
+        "drain_D": "a kifolyónyílás átmérője",
+        "drain_H": "vízmélység",
+        "drain_nu": "a víz viszkozitása",
+        "drain_kO": "Odgaard tényezője",
+        "drain_rc": "a leggyorsabb víz sugara",
+        "drain_alpha": "nyújtási sebesség",
+        "drain_z": "a felszín magassága",
+        "drain_alphaP": "a paraboloid meredeksége",
+        "drain_d": "a közép magassága",
+        "drain_omega": "szögsebesség",
+        "drain_R": "az edény sugara",
+        "drain_vR": "sebesség a falnál"
+      }
+    }
+  }
+}

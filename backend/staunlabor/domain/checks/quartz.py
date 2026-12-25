@@ -7,7 +7,7 @@ millimetre too long in a day.
 The expected values are the sources' formulas or figures worked by hand, never the
 engine's. There is no time loop: what is measured is the engine's :func:`figures`, the
 numbers the page shows; the page draws the port (``simulate/quartz.ts``), held to the
-engine by ``engine-cases.json``.
+engine by ``simulate/cases``.
 """
 
 from __future__ import annotations

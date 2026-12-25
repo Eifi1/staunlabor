@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "moth": {
+      "at": {
+        "black": "La polilla del abedul vuela de noche y es clara con motas negras. En 1848 se capturó en Mánchester una negra viva, una rareza. Menos de cincuenta años después se decía que allí el 98 % eran negras. Ninguna había cambiado de color: las negras tenían más descendientes.",
+        "birds": "De día se queda quieta en ramas y troncos. Sobre corteza con líquenes apenas se nota la clara; sobre corteza con hollín, la oscura, y los pájaros comen lo que ven. Cuando el aire se limpió, todo se invirtió: en Caldy Common, cerca de Liverpool, en 1959 aún eran oscuras el 93 % de las polillas capturadas; en 1998, el 12 %.",
+        "play": "Aquí hay cien polillas en un tronco, y cada año es una generación. Usted decide cuánto aporta un buen camuflaje, cuándo se limpia el aire y cuántas polillas claras llegan del campo."
+      },
+      "view_bark": "Cien polillas en un tronco, oscuras y claras, con la corteza llena de hollín o limpia",
+      "view_course": "La proporción de polillas oscuras de 1848 a 2048 con los recuentos de Caldy Common",
+      "view_race": "La proporción de polillas oscuras a lo largo de los años, una vez con la versión oscura dominante y otra con ella recesiva",
+      "scene": {
+        "sooty": "{{year}}: corteza con hollín",
+        "clean": "{{year}}: corteza limpia",
+        "dark": "oscuras: {{n}} de 100"
+      },
+      "chart": {
+        "axis_dark": "polillas oscuras (%)",
+        "axis_year": "año",
+        "sooty": "aire con hollín",
+        "clean": "aire limpio"
+      },
+      "race": {
+        "axis_years": "años",
+        "dominant": "dominante:",
+        "recessive": "recesiva:",
+        "half": "la mitad tras {{years}} años"
+      },
+      "play": {
+        "title": "Dos siglos en el tronco",
+        "hint": "Deje correr los años, seis por segundo, o salte con «+10 años». En el tronco con hollín se notan las polillas claras; desde 1974, las oscuras. Después ponga la llegada a cero y empiece de nuevo: ¿vuelven así también las claras?",
+        "one": "+1 año",
+        "ten": "+10 años",
+        "reveal": "Mostrar el gen claro oculto",
+        "reveal_hint": "Un punto amarillo en cada polilla oscura que lleva también una versión clara del gen. Los pájaros no ven nada de ello.",
+        "year": "Año",
+        "sooty": "Descendientes de las oscuras con hollín",
+        "sooty_hint": "Tantos, donde otras tantas polillas claras tienen 100. 100 significa: ninguna diferencia. La marca: 150, el valor de Haldane de 1924.",
+        "clean": "Descendientes de las oscuras con aire limpio",
+        "clean_hint": "Tantos, donde otras tantas polillas claras tienen 100. Con 85 el modelo queda cerca de los recuentos.",
+        "newcomers": "Llegada desde el campo al año",
+        "newcomers_hint": "Tantas de cada cien polillas vienen cada año de lugares que nunca tuvieron hollín. En el modelo todas son claras.",
+        "clears": "Aire limpio desde",
+        "clears_hint": "En el modelo el aire se limpia de golpe. En realidad tardó muchos años.",
+        "start": "Polillas oscuras en 1848",
+        "start_hint": "Nadie las contó entonces. La marca: 1 %, la suposición de Haldane.",
+        "caption_bark": "Cien polillas, una por cada tanto por ciento. Las bien camufladas también aquí cuestan de ver, y es a propósito. Fuera no están tan juntas.",
+        "caption_course": "La proporción de polillas oscuras, en trazo grueso hasta el año elegido. Sombreados: los años con hollín. Puntos: lo que se contó en Caldy Common, cerca de Liverpool, de 1959 a 1998.",
+        "dark_tile": "Polillas oscuras",
+        "genes_tile": "Versión clara entre todas las copias del gen",
+        "hidden_tile": "Oscuras con una versión clara oculta",
+        "peak_tile": "Mayor proporción de oscuras",
+        "half_tile": "Años desde 1848 hasta que la mitad son oscuras",
+        "back_tile": "Años de aire limpio hasta que vuelven a ser menos de la mitad",
+        "misfit_tile": "Distancia a los recuentos, puntos porcentuales",
+        "status": {
+          "rising": "{{year}}, aire con hollín: el {{dark}} % de las polillas son oscuras, y su proporción crece.",
+          "level": "{{year}}, aire con hollín: el {{dark}} % de las polillas son oscuras. De un año a otro ya casi nada cambia.",
+          "thinning": "{{year}}, aire con hollín: el {{dark}} % de las polillas son oscuras, y su proporción baja. La llegada de las claras pesa más que el camuflaje de las oscuras.",
+          "waiting": "{{year}}, aire limpio, y aun así el {{dark}} % de las polillas son oscuras. Son claras el {{genes}} % de las copias del gen, pero solo el {{pale}} % de las polillas.",
+          "falling": "{{year}}, aire limpio: el {{dark}} % de las polillas siguen siendo oscuras, y su proporción baja.",
+          "gone": "{{year}}, aire limpio: las polillas oscuras son una rareza, el {{dark}} %.",
+          "still": "{{year}}: el {{dark}} % de las polillas son oscuras. Oscuras y claras tienen los mismos descendientes, y no llega ninguna: así se queda mientras el aire no cambie."
+        }
+      },
+      "model": {
+        "intro": "En este modelo un solo gen decide el color. Cada polilla lleva dos copias, una de la madre y otra del padre, y hay dos versiones, una oscura y una clara. Una sola copia oscura vuelve oscura a toda la polilla: la versión oscura es dominante; la clara, recesiva. Cómo se transmiten las copias lo muestra la página «Los guisantes de Mendel».",
+        "seen": "Una polilla solo es clara con dos copias claras. Si las polillas se aparean sin fijarse en el color, eso ocurre con la probabilidad p por p. Todas las demás son oscuras.",
+        "step": "Así cambia la proporción de la versión oscura en un año, el tiempo de una generación. Por cada descendiente de una polilla clara hay w descendientes de una oscura. Con w = 1, q se queda como está; si w es mayor, q crece; si es menor, disminuye.",
+        "haldane": "El cálculo es de J. B. S. Haldane. En 1924 supuso que en Mánchester quizá el 1 % de las polillas eran oscuras en 1848, y el 99 % cincuenta generaciones después. Concluyó que las oscuras debieron de tener un 50 % más de descendientes. Era mucha más selección de la que hasta entonces se atribuía a la evolución. Calculado año por año basta un 43 %, y con un 50 % se tarda 45 años. Ahora bien, el 1 % y el 99 % eran estimaciones, no recuentos.",
+        "hidden": "Tantas de las polillas oscuras llevan también una copia clara. Nadie lo nota al verlas, pero la transmiten.",
+        "hidden_numbers": "Si el 9 % de las polillas son claras, lo son el 30 % de todas las copias, y el 46 % de las polillas oscuras llevan una de ellas. De cada diez copias claras, siete están en polillas oscuras sin que se vean.",
+        "floor": "Hasta este resto baja, con hollín en el aire, la proporción de polillas claras si cada año llega una parte m desde lugares limpios. La llegada repone entonces justo lo que quita la selección.",
+        "floor_numbers": "Con un 3 % de llegada y w = 1,5 es el 9 %. En Caldy Common, de 1959 a 1970 eran claras cada año del 6 al 11 % de las polillas. Sin llegada, en este modelo serían menos del 0,1 % en 1974, y en 2048, pese al aire limpio, el 99,8 % seguirían siendo oscuras.",
+        "birds": "¿Son de verdad los pájaros? Durante seis veranos, Michael Majerus soltó de noche 4864 polillas en su jardín cerca de Cambridge, donde el aire era limpio. Cuatro horas después de salir el sol faltaban el 29 % de las oscuras y el 21 % de las claras. Vio comerlas a nueve especies de aves. El análisis, publicado en 2012 tras su muerte, da a las oscuras una probabilidad un 9 % menor de sobrevivir al día, con una incertidumbre del 3 al 16 %.",
+        "dispute": "Antes había habido una disputa. En los años 1950, Bernard Kettlewell había mostrado que los pájaros cogen más a menudo las polillas que llaman la atención. A sus experimentos se les reprochó con razón que se ponían demasiadas polillas a la vez en los troncos. Que hiciera trampa, como afirmó más tarde un libro, los autores de 2012 lo consideran infundado. Majerus quiso evitar esos defectos y halló la misma diferencia. Tampoco los troncos son tan descabellados: de 135 polillas que encontró en los árboles, 48 estaban en el tronco.",
+        "real": "Fuera es más enredado que aquí. Hay formas intermedias, y el hollín no era igual de espeso en todas partes. Hasta dónde se desplazan las polillas y sus orugas solo se sabe aproximadamente, y queda abierto si a las oscuras las ayudó algo más que el camuflaje. Que los pájaros tuvieron el papel principal se considera bien probado."
+      },
+      "computed": {
+        "system": "Todo el modelo es un solo número, la proporción q de la versión oscura, y una regla que lo convierte en la del año siguiente. Su navegador la aplica 200 veces seguidas, de 1848 a 2048.",
+        "year": "Primero la selección, luego la llegada, que reduce la proporción de copias oscuras en la fracción m. Con hollín vale un valor de w; con aire limpio, el otro.",
+        "curve": "De los pasos anuales también se puede hacer una curva lisa, es decir, de la regla una ecuación diferencial, y esa se resuelve a mano. Eso funciona bien mientras las polillas oscuras y las claras tengan casi los mismos descendientes. Aquí la diferencia es grande: si el 1 % ha de ser el 99 % en cincuenta años, la curva pide un 49 % más de descendientes; los pasos anuales, solo un 43 %.",
+        "misfit": "¿Cómo de bien encaja un ajuste con los 40 recuentos de Caldy Common? A es la media cuadrática de las 40 desviaciones, en puntos porcentuales.",
+        "fit": "Con los valores del principio son 2,4 puntos porcentuales; sin llegada, 46. No es una predicción: la llegada, el año 1974 y los 85 descendientes se eligieron para que la curva quede cerca de los puntos, y otros valores encajan casi igual, por ejemplo 2,5 %, 1973 y 83. A partir de series de recuentos como esta se ha estimado la desventaja de las oscuras entre el 8 y el 35 %, según el lugar y la época; aquí es el 15 %.",
+        "left_out": "Se dejan fuera el azar, que decide cuando solo quedan unos pocos animales (lo muestra la página «El azar en la herencia»), las formas intermedias, que en los recuentos están con las claras, las diferencias entre un bosque y otro, las polillas oscuras entre las que llegan y todo lo que, aparte del color, ayude o perjudique."
+      },
+      "sweet": {
+        "eyes": "Una especie puede cambiar en unas pocas décadas si la diferencia pesa mucho y si se ve. Porque los pájaros comen polillas, no genes. Una copia oscura se nota en cada polilla que la lleva y la ayuda desde el primer día. Una copia clara junto a una oscura no la ve nadie.",
+        "race": "Cuánto importa lo muestra una comparación con hollín en el aire: una de cada mil copias es oscura, y las polillas oscuras tienen un 50 % más de descendientes. A los 16 años la mitad de las polillas son oscuras. Si la versión oscura fuera recesiva, primero tendrían que encontrarse en una polilla dos de esas copias raras. Hasta la mitad pasarían entonces 2020 años.",
+        "caption": "La proporción de polillas oscuras, calculada desde una copia oscura entre mil, sin llegada. En el eje del tiempo cada paso es diez veces más largo que el anterior.",
+        "back": "Por eso el camino de vuelta no es el de ida al revés. Con aire limpio la versión clara tiene ventaja, pero donde casi todas las polillas son oscuras está casi siempre oculta. Sin llegada, las claras volverían en este modelo solo tras más de dos siglos. La versión oscura, en cambio, no puede esconderse: cuando es rara y está en desventaja, su proporción se reduce cada año en más de una sexta parte con los valores del principio."
+      },
+      "symbols": {
+        "D": "proporción de polillas oscuras",
+        "p": "proporción de la versión clara entre todas las copias del gen, p = 1 − q",
+        "q": "proporción de la versión oscura",
+        "q1": "proporción de la versión oscura un año después",
+        "qn": "proporción de la versión oscura en el año n",
+        "w": "descendientes de una polilla oscura por cada uno de una clara",
+        "h": "proporción de las oscuras que llevan también una copia clara",
+        "pR": "proporción de polillas claras que queda",
+        "m": "proporción de polillas que llegan cada año, todas claras",
+        "A": "distancia a los recuentos",
+        "Z": "proporción contada de polillas oscuras en el mismo año"
+      }
+    },
+    "checks": {
+      "cases": {
+        "moth": {
+          "year": {
+            "title": "Un año de selección a mano",
+            "setting": "1 % de polillas oscuras en 1848, 150 descendientes por 100, sin llegada; el año 1849.",
+            "reads": "Cook y Turner 2020 escriben así la regla de Haldane: si por cada copia clara pasan 1 + s oscuras a la generación siguiente, qₙ se convierte en la proporción (1 + s)qₙ/[1 + s·qₙ(2 − qₙ)].",
+            "why": "Comprueba el paso anual en el que se apoya todo lo demás. Del 1 % de polillas oscuras se pasa al 1,49 %."
+          },
+          "fifty": {
+            "title": "Las cincuenta generaciones de Haldane",
+            "setting": "1 % de polillas oscuras en 1848, 150 descendientes por 100, sin llegada; el año 1898.",
+            "reads": "Cook y Turner 2020: Haldane supuso el 1 % en 1848 y el 99 % tras 50 generaciones, una al año. Las oscuras tendrían que haber tenido un 50 % más de descendientes que las claras.",
+            "why": "Comprueba cuántos años se tarda del 1 al 99 %. Aquí son 45, pues calculado de nuevo basta para cincuenta un 43 % más de descendientes. La meta es borrosa: el 98 % se alcanza a los 35 años. Se admite el 15 %."
+          },
+          "hidden": {
+            "title": "Cuatro de cada diez llevan las dos",
+            "setting": "Aire con hollín y tanta llegada que el 94,2 % de las polillas son oscuras; el año 1959.",
+            "reads": "Cook y Turner 2020: cuando el 94,2 % de las polillas del Wirral eran oscuras, cerca del 40 % de las oscuras llevaban también una copia clara, si la proporción de la versión clara se estima como la raíz de la proporción de polillas claras.",
+            "why": "Comprueba las copias claras ocultas. La raíz del 5,8 % es el 24,1 %, lo que da el 38,8 %. La fuente da una cifra redondeada a decenas; se admite media decena, el 12,5 %."
+          },
+          "floor": {
+            "title": "Las claras nunca desaparecen del todo",
+            "setting": "150 descendientes por 100, 3 % de llegada al año; 1973, el último año con hollín.",
+            "reads": "Cook y Turner 2020 dan la regla para un año sin llegada. Con llegada queda de las copias oscuras la parte 1 − m.",
+            "why": "Comprueba el resto de polillas claras que mantiene la llegada, tras 125 años de aire con hollín: el 9 %.",
+            "step": "La proporción de copias oscuras se mantiene cuando w + (1 − w)p² = (1 − m)w. Despejando p², eso es m·w/(w − 1)."
+          },
+          "half": {
+            "title": "1985: todavía algo más de la mitad",
+            "setting": "Los valores del principio; el año 1985.",
+            "reads": "Grant y Clarke 1999, tabla 1, Caldy Common 1985: en junio 189 polillas oscuras y 144 de las demás, en julio 271 y 256.",
+            "why": "Comprueba la mitad del descenso con el mayor recuento de los años 1980, 460 de 860. El azar dispersa una proporción así en 1,7 puntos porcentuales; se admite el doble, el 6,4 %. El modelo se ajustó a estos recuentos."
+          },
+          "quarter": {
+            "title": "1991: todavía una cuarta parte",
+            "setting": "Los valores del principio; el año 1991.",
+            "reads": "Clarke, Clarke y Grant 1993: de 933 polillas capturadas en 1991 en el Wirral, cerca de Liverpool, solo el 25,8 % seguían siendo oscuras.",
+            "why": "Comprueba el modelo seis años después. El azar dispersa una proporción así en 1,4 puntos porcentuales; se admite el doble, el 11 %. También este recuento es de aquellos a los que se ajustó el modelo."
+          }
+        }
+      },
+      "symbols": {
+        "moth_q0": "proporción de la versión oscura en 1848, 1 − √0,99",
+        "moth_q1": "proporción de la versión oscura un año después",
+        "moth_s": "ventaja de las polillas oscuras, s = w − 1 = 0,5",
+        "moth_D1": "proporción de polillas oscuras en 1849",
+        "moth_Dn": "proporción de polillas oscuras tras n años",
+        "moth_n": "años desde 1848; se busca el primero en que se cumple",
+        "moth_h": "proporción de las oscuras que llevan también una copia clara",
+        "moth_p": "proporción de la versión clara entre todas las copias",
+        "moth_pR": "proporción de polillas claras que queda",
+        "moth_m": "proporción de polillas que llegan cada año",
+        "moth_w": "descendientes de una polilla oscura por cada uno de una clara",
+        "moth_Z": "proporción contada de polillas oscuras"
+      }
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "experiments": {
+    "arch": {
+      "at": {
+        "stones": "Laza kövekből, habarcs nélkül ívet építenek. Ha az utolsó kő is a helyén van középen, az ív megtartja önmagát, és még egy terhet is.",
+        "chain": "Mellette egy lánc lóg két kampó között. Fejjel lefelé fordítva az alakja a legjobb alak egy ívhez."
+      },
+      "view": "Az ív elölről: a kövek, a nyomásvonal, a hézagok, ahol először nyílna szét, és a teher",
+      "play": {
+        "title": "Ívet építeni",
+        "hint": "Vékonyítsa a félkört, amíg el nem törik, aztán váltson láncívre. Tegyen rá terhet, és tologassa ide-oda.",
+        "shape": "Alak",
+        "shapes": {
+          "semicircle": "Félkör",
+          "pointed": "Csúcsív",
+          "catenary": "Láncív"
+        },
+        "thickness": "A kövek vastagsága",
+        "thickness_hint": "Az ív belső oldalától a külsőig; a fesztáv 2 m.",
+        "stones": "A kövek száma",
+        "load": "Teher",
+        "load_hint": "Az ív saját súlyához mérve.",
+        "at": "A teher helye",
+        "at_hint": "A közepétől: −100 % a bal lábnál, 100 % a jobbnál.",
+        "chain": "A lánc mutatása",
+        "chain_hint": "A lelógó lánc fejjel lefelé, a két lábon át, olyan magasan, mint az ív.",
+        "safety": "Biztonság",
+        "thrust": "Oldalnyomás a lábnál",
+        "weight": "Az ív súlya",
+        "stands": "Az ív áll: a nyomásvonal mindenütt a kőben marad.",
+        "falls": "Az ív eltörik: egyetlen nyomásvonal sem marad mindenütt a kőben. A piros hézagoknál nyílik szét."
+      },
+      "model": {
+        "intro": "A kő nyom, de nem húz. Ezért a laza kövekből rakott ív addig áll, amíg minden hézag össze van nyomva, és a vonal, amely mentén a nyomás fut – a nyomásvonal –, minden hézagot a kövön belül metsz.",
+        "chain": "A lelógó lánc fejjel lefelé: csak önmaga mentén húzzák. Az ilyen alakú ívet csak önmaga mentén nyomják.",
+        "joint": "Hol metszi a nyomásvonal a j-edik hézagot: a hézagtól balra ható összes erő nyomatéka a hézag közepére, osztva a hézagon átmenő erővel. Mindkettő a lábnál ható oldalnyomástól függ, amelyet az oldal úgy keres, hogy a vonal a lehető legközelebb maradjon a középhez.",
+        "stands": "Az ív áll, ha van olyan vonal, amely minden hézagot a kövön belül metsz. A legkisebb λ, amelyre ilyen vonal létezik, megmondja, milyen szorosan: 1/λ a biztonság."
+      },
+      "symbols": {
+        "x": "a középtől mért távolság",
+        "h": "az ív magassága a lábai felett",
+        "a": "a láncgörbe paramétere",
+        "e": "a hézag közepétől milyen messze metszi a nyomásvonal a hézagot",
+        "m": "a hézagtól balra ható összes erő nyomatéka a hézag közepére",
+        "n": "a hézagon átmenő erő",
+        "t": "a kövek vastagsága",
+        "lambda": "legfeljebb mennyire tér el a vonal a középtől, a fél vastagság hányadaként"
+      },
+      "sweet": {
+        "chain": "Egy ív legjobb alakja a fejjel lefelé fordított lelógó lánc – Robert Hooke 1675-ben jegyezte fel, és Antoni Gaudí lelógó láncokkal tervezett. A láncívben a nyomásvonal a saját súly alatt a kövek közepén marad: tizenhat, legalább 3 cm vastag kőnél a fél vastagság századánál kisebb eltéréssel.",
+        "semicircle": "A félkörnek nincs ilyen alakja. Csak akkor áll, ha kövei legalább a sugara 10,75 %-ának megfelelő vastagságúak – tizenhat kővel 10,7 %. Egy méterre 10 cm-rel eltörik; az ugyanakkora fesztávú és vastagságú csúcsív megáll.",
+        "load": "A teher elmozdítja a nyomásvonalat. A negyedpontra téve a 25 cm-es félkört már saját súlyának 80 %-ánál eltöri, az ugyanolyan magas láncívet csak 141 %-nál."
+      },
+      "computed": {
+        "system": "Az ívet egyenlő hosszú kövekre vágjuk, a hézagok merőlegesek a középvonalra; minden kő annyit nyom, amennyi a négyszöge, és a súlypontjában nyom. Minden hézagnál a nyomás és a nyomaték lineárisan függ az oldalnyomástól, a függőleges reakciótól és a támasz nyomatékától; az oldal az összes lehetséges értékből kivágja azokat, amelyek minden hézagot a kövön belül metszenek, és felezéssel keresi a legkisebb λ-t. A teszt a félkörre megtalálja a sugár 10,75 %-ának megfelelő legkisebb vastagságot, amelyet Milankovitch 1907-ben számolt ki.",
+        "left_out": "Kimaradt: a kövek elcsúszása (a súrlódás tart), összezúzódásuk (elég erősek), a hídfők engedése. Az oldal azt mutatja, hol nyílik szét az ív, nem azt, hogyan dől össze."
+      }
+    },
+    "checks": {
+      "cases": {
+        "arch": {
+          "milankovitch": {
+            "title": "A legvékonyabb félkör, amely még megáll",
+            "setting": "Félkör 2 m fesztávval, 40 kő, teher nélkül; a vastagságot addig csökkentve, amíg már egyetlen nyomásvonal sem fér el az összes kőben.",
+            "reads": "Egy habarcs nélkül, kövekből rakott félköríves ív csak akkor áll meg, ha vastagsága legalább a sugara 0,1075-szöröse: így számolta ki Milankovitch, és Makris és Alexakis megerősítette.",
+            "why": "Azt ellenőrzi, hogy az oldal ott is a kövekbe helyezi-e a nyomásvonalat, ahol még éppen elfér: 40 kővel az ív a sugár 0,10743-szeresétől áll meg. Ez 6 · 10⁻⁴-del kevesebb Milankovitch értékénél, amely bárhol elhelyezkedő hézagokra érvényes, és négy tizedesjegyre van kerekítve."
+          },
+          "chain_push": {
+            "title": "A megfordított lánc úgy nyom, ahogy húz",
+            "setting": "Láncív 2 m fesztávval, 1 m magas, csak 2 cm vastag, 40 kőből, teher nélkül; a lánc megjelenítve.",
+            "reads": "Megfordítva a lánc húzása az ív nyomásává válik. Vízszintesen a lánc mindenütt egyformán húz, T₀ = w·a erővel; függőlegesen mindkét láb a fél lánc súlyát tartja, ez w·a·sinh(c/a). Ezért a lábnál ható oldalnyomás a súly 1/(2·sinh(c/a)) része.",
+            "why": "Az oldal „Oldalnyomás a lábnál” értékét ellenőrzi: a súly 20,68 %-a. A 40 egyenes, 2 cm-es kő nem lánc; a vonaluk 1,3 · 10⁻⁴-nyire tér el.",
+            "step": "Az első forrás Hooke tétele: ahogy a lánc lóg, úgy áll meg az ív fejjel lefelé. A második a láncot adja meg: vízszintesen T₀ = w·a, függőlegesen w·s, ahol s = a·sinh(x/a) a csúcsig mérve. A lábnál, x = c-nél tehát w·a és w·a·sinh(c/a) adódik; a a magasságból következik: a·(cosh(c/a) − 1) = h."
+          },
+          "weight": {
+            "title": "A kövek súlya",
+            "setting": "Az oldal félköre: 2 m fesztáv, 25 cm vastag, 16 kő, 30 cm mély, 2400 kg/m³.",
+            "reads": "Minden kő két, egymással π/16 szöget bezáró sugár mentén van kivágva: a külső peremig érő háromszög mínusz a belső peremig érő háromszög, ½(R₊² − R₋²)·sin(π/16).",
+            "why": "Azokat a köveket ellenőrzi, amelyekből az oldal a súlyokat és a súlypontokat veszi: 561,86 kg, az oldal „Az ív súlya” értéke.",
+            "step": "A forrás egy háromszög területét adja meg két oldalából és a közbezárt szögből. Egy kő a középponttól a külső peremig érő háromszög, R₊ = R + t/2, mínusz a belső peremig érő, R₋ = R − t/2; ezt kell megszorozni a mélységgel és a sűrűséggel."
+          }
+        }
+      },
+      "symbols": {
+        "arch_radius": "az ív középvonalának sugara",
+        "push": "oldalnyomás a lábnál, vízszintesen",
+        "arch_weight": "az egész ív súlya",
+        "w_length": "a lánc méterenkénti súlya",
+        "a_chain": "a láncgörbe paramétere",
+        "half_span": "a fél fesztáv",
+        "rise": "az ív magassága a lábai felett",
+        "stones": "a kövek száma",
+        "R_pm": "a külső és a belső perem sugara",
+        "arch_T0": "a lánc húzása a csúcsban, vízszintesen",
+        "arch_density": "a kő sűrűsége",
+        "arch_depth": "az ív mélysége, a nézetre merőlegesen",
+        "arch_thickness": "a kövek vastagsága"
+      }
+    }
+  }
+}

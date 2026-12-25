@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "tablecloth": {
+      "at": {
+        "setup": "Sur une table mise, une assiette est posée à 40 cm du bord arrière de la nappe et à 40 cm du bord de la table, par-dessus lequel la nappe pend. Un verre d’eau ou une bouteille pleine peut prendre sa place.",
+        "pull": "Saisissez le bout qui pend et tirez d’un coup sec : la nappe file de sous l’assiette, qui bouge à peine. Tirez lentement, au contraire, et l’assiette suit la nappe, par-dessus le bord et jusqu’au sol.",
+        "classic": "Un classique des magiciens et des cours de physique. On l’explique souvent par la seule inertie ; ce qui décide, c’est le frottement entre l’assiette et la nappe."
+      },
+      "view_scene": "La table de côté : la nappe, la vaisselle, la main qui tire",
+      "view_chart": "La vitesse de la vaisselle et celle de la nappe au cours du temps",
+      "view_trick": "Combien la vaisselle glisse selon la vitesse à laquelle on tire la nappe",
+      "play": {
+        "title": "Tirer la nappe",
+        "hint": "Réglez la vitesse et appuyez sur « Tirer », ou balayez le bout de la nappe dans le dessin : la vitesse de votre geste est celle du coup. Le coup est montré au ralenti.",
+        "pull": "Tirer",
+        "just": "Juste assez vite",
+        "dish": "Vaisselle",
+        "dish_plate": "Assiette",
+        "dish_glass": "Verre d’eau",
+        "dish_bottle": "Bouteille",
+        "slow": "Ralenti",
+        "speed": "Coup",
+        "speed_hint": "La vitesse à laquelle la main retire la nappe, dès le premier instant (le coup lui-même est pris comme soudain). Le repère : juste assez vite pour moins de 2 cm.",
+        "cloth": "Frottement sur la nappe μ_D",
+        "cloth_hint": "Frottement de glissement entre la vaisselle et la nappe : 0,16 mesuré par l’UCSB pour une assiette sur une nappe, 0,2 dans le problème de l’olympiade. La soie est plus lisse, le lin et la laine plus rugueux.",
+        "table": "Frottement sur la table μ_T",
+        "table_hint": "Frottement de glissement entre la vaisselle et la table nue (supposé : 0,4, comme dans le problème de l’olympiade). Il freine la vaisselle dès que la nappe est partie.",
+        "behind": "Nappe derrière la vaisselle L",
+        "behind_hint": "Jusqu’où la nappe s’étend derrière la vaisselle : c’est la longueur de nappe qui doit glisser dessous.",
+        "edge": "Vaisselle jusqu’au bord de la table D",
+        "edge_hint": "À quelle distance la vaisselle se trouve du bord par-dessus lequel on tire la nappe ; au-delà, elle tombe.",
+        "caption": "La table de côté, la chute jusqu’au sol dessinée plus courte. En pointillé : où était la vaisselle ; le trait : 2 cm plus loin.",
+        "two_cm": "2 cm",
+        "swipe": "balayez le bout de la nappe",
+        "slip": "Sous la nappe",
+        "off": "Vitesse en quittant la nappe",
+        "impulse": "Impulsion du frottement",
+        "moved": "Glissé",
+        "rides_note": "suit la nappe",
+        "falls_note": "tombe",
+        "leave": "Quitte la nappe dès",
+        "stay": "Reste sur la table dès",
+        "target": "Moins de 2 cm dès",
+        "lift": "Le bord se soulève dès μ",
+        "status": {
+          "ready": "Table mise. La main tirera à {{v}} m/s.",
+          "pulling": "On tire la nappe …",
+          "stays": "{{dish}} : quitte la nappe après {{t}} s à {{u}} m/s et s’arrête {{moved}} cm plus loin – {{cloth}} cm sur la nappe, {{table}} cm sur la table.",
+          "under": "Moins de 2 cm : le tour est réussi.",
+          "falls": "{{dish}} : quitte la nappe après {{t}} s à {{u}} m/s, mais glisse par-dessus le bord de la table et tombe.",
+          "rides": "{{dish}} : trop lent – après {{t}} s aussi rapide que la nappe, suit la nappe et tombe de la table.",
+          "edge_on_cloth": "{{dish}} : encore sur la nappe au bord de la table – tombe.",
+          "lifts_cloth": "Sur la nappe, son bord arrière se soulève : {{mu}} · {{h}} cm, c’est plus que {{r}} cm – il commence à basculer.",
+          "lifts_table": "En freinant sur la table, son bord avant se soulève : {{mu}} · {{h}} cm, c’est plus que {{r}} cm – il commence à basculer."
+        }
+      },
+      "chart": {
+        "caption": "La vitesse de la vaisselle (l’aire en dessous est son trajet) et celle de la nappe ; le point : où elle quitte la nappe.",
+        "cloth": "Nappe",
+        "axis_time": "temps en s, jusqu’à",
+        "axis_speed": "vitesse en m/s"
+      },
+      "trick": {
+        "caption": "Combien la vaisselle glisse à chaque coup, sur des axes logarithmiques ; en pointillé : la limite du coup rapide, un quart à chaque doublement. Ombré : si lent qu’elle suit la nappe.",
+        "rides": "suit la nappe",
+        "edge": "bord de la table",
+        "two_cm": "2 cm",
+        "axis_speed": "coup en m/s",
+        "axis_slide": "glissement en cm"
+      },
+      "model": {
+        "intro": "Tant que la nappe glisse sous la vaisselle, le frottement de glissement l’entraîne ; dès que le bord arrière de la nappe est passé, la table nue la freine. Les deux forces sont les mêmes à toute vitesse (la loi du frottement de Coulomb), et le modèle prend le coup de la main comme soudain puis régulier, comme le fait le problème « Zaubertrick » de la sélection allemande pour les Olympiades internationales de physique 2024.",
+        "friction": "La nappe tire la vaisselle avec son poids fois le coefficient de frottement ; divisé par sa masse, cela donne son accélération : la même pour toute vaisselle, lourde ou légère.",
+        "leave_intro": "La nappe continue à v, la vaisselle accélère depuis le repos. Le bord arrière de la nappe, L derrière la vaisselle, est passé dessous quand la nappe a parcouru L de plus que la vaisselle.",
+        "leave": "Le temps pendant lequel la nappe glisse sous la vaisselle : la plus petite racine de l’équation du second degré. Sous la vitesse √(2μ_D·g·L), il n’y a pas de racine : la vaisselle atteint d’abord la vitesse de la nappe et la suit.",
+        "leave_numbers": "Au départ de la page, 1,5 m/s avec les 0,16 de l’UCSB et 40 cm de nappe derrière l’assiette, la nappe glisse sous elle pendant 0,32 s. Sous 1,12 m/s, l’assiette suit la nappe et tombe de la table.",
+        "impulse": "L’impulsion du frottement est sa force fois le temps pendant lequel il agit ; c’est la quantité de mouvement avec laquelle la vaisselle quitte la nappe.",
+        "impulse_numbers": "Sur l’assiette de 0,6 kg, le frottement tire avec 0,94 N pendant 0,32 s : 0,30 N·s, elle quitte donc la nappe à 0,50 m/s. Un coup plus rapide ne diminue pas la force, seulement le temps.",
+        "slide": "Jusqu’où va la vaisselle : en accélérant sur la nappe, puis en freinant sur la table, les deux avec la vitesse u à laquelle elle quitte la nappe.",
+        "slide_numbers": "L’assiette glisse de 8,1 cm sur la nappe et de 3,2 cm sur la table : 11,3 cm en tout. Le verre et la bouteille glissent tout autant – la masse se simplifie ; seule leur impulsion croît avec elle, 0,23 et 0,63 N·s.",
+        "least": "Le coup le plus lent qui laisse la vaisselle à au plus s de sa place : la formule du glissement retournée, t* étant le temps pendant lequel la nappe peut glisser dessous.",
+        "least_numbers": "Pour moins de 2 cm, il faut 3,07 m/s ; pour rester seulement sur la table, 1,14 m/s. Sur la table du problème de l’olympiade, un vase au milieu d’une table ronde de 30 cm de rayon, avec 0,2 et 0,4, c’est 1,1 m/s, et le vase s’arrête alors exactement au bord.",
+        "fast": "Tiré vite, le bord de la nappe passe en environ L/v, et le glissement diminue comme le carré de la vitesse.",
+        "fast_numbers": "Deux fois 3,07, soit 6,14 m/s, fait glisser l’assiette de 4,7 mm : environ un quart. À 10 m/s, c’est 1,8 mm.",
+        "tip_intro": "Une pièce haute peut basculer : le frottement tire sur son pied, son inertie agit en son centre de masse, h plus haut. La pression sous le pied se déplace de μ·h pour la maintenir droite, et elle ne peut pas dépasser le bord r du pied.",
+        "tip": "La pièce commence à basculer quand le coefficient de frottement fois la hauteur de son centre dépasse la demi-largeur de son pied – sur la nappe vers l’arrière, en freinant sur la table vers l’avant. Déduit (Mechanics Map, « Slipping vs. Tipping ») ; si elle se renverse ensuite, la page ne le calcule pas.",
+        "tip_numbers": "La bouteille pleine, son centre à 11 cm de haut sur un pied de 3,7 cm de rayon, soulève son bord avant en freinant sur la table : 0,4 · 11 cm = 4,4 cm. Le verre d’eau seulement à partir de 0,64, l’assiette jamais (7,5)."
+      },
+      "computed": {
+        "system": "Tout le modèle est une équation du mouvement de la vaisselle dont le second membre passe d’une constante à l’autre, entre trois : tant que la nappe glisse dessous, tant qu’elle suit la nappe, et sur la table nue ; par-dessus le bord de la table, elle tombe librement jusqu’au sol, 0,75 m plus bas.",
+        "phases": "L’accélération de la vaisselle, phase par phase : celle du frottement, μ_D·g, tant que la nappe est encore dessous et plus rapide ; aucune tant qu’elle suit à la vitesse de la nappe ; celle de la table, −μ_T·g, dès que la nappe est partie, jusqu’à l’arrêt.",
+        "solved": "Chaque phase est un mouvement à accélération constante, résolu exactement ; chaque changement – le bord de la nappe qui passe, les vitesses qui s’égalent, le bord de la table, l’arrêt, le sol – est la racine d’une équation du second degré. Pas de pas de temps : le navigateur calcule à partir de ces formes closes, image par image, où se trouve la vaisselle (vérifié contre le moteur).",
+        "left_out": "Laissé de côté : comment la main amène la nappe à sa vitesse (un vrai coup dure des millisecondes, pendant lesquelles le frottement agit plus longtemps) ; le frottement statique, que le coup soudain rompt aussitôt (l’UCSB a mesuré 0,19) ; la masse, l’étirement et les plis de la nappe – un pli pousse contre le flanc de la vaisselle ; l’angle du coup par-dessus le bord ; la vaisselle qui se renverse ; l’eau qui clapote ; le roulement, les rebonds et l’air."
+      },
+      "sweet": {
+        "trick": "Le tour ne tient pas à ce que la vaisselle soit trop lourde pour bouger : le frottement tire chaque pièce avec la même part de son poids, à toute vitesse. C’est le temps. Tirée vite, la nappe est partie avant que le frottement ait donné beaucoup de vitesse à la vaisselle – et le glissement croît comme le carré de cette vitesse.",
+        "numbers": "À 1,5 m/s, la nappe glisse sous l’assiette pendant 0,32 s, à 3,07 m/s pendant 0,135 s, à 6,14 m/s pendant 0,066 s ; l’assiette glisse de 11,3 cm, 2 cm et 4,7 mm."
+      },
+      "symbols": {
+        "F": "force du frottement sur la vaisselle",
+        "muD": "coefficient de frottement de glissement entre vaisselle et nappe",
+        "m": "masse de la vaisselle",
+        "g": "accélération de la pesanteur, 9,80665 m/s²",
+        "a": "accélération de la vaisselle sur la nappe",
+        "v": "vitesse de la nappe",
+        "t1": "temps pendant lequel la nappe glisse sous la vaisselle",
+        "L": "jusqu’où la nappe s’étend derrière la vaisselle",
+        "J": "impulsion du frottement",
+        "u": "vitesse de la vaisselle en quittant la nappe",
+        "s": "glissement total de la vaisselle",
+        "muT": "coefficient de frottement de glissement entre vaisselle et table",
+        "vs": "le coup le plus lent pour un glissement d’au plus s",
+        "tstar": "temps pendant lequel la nappe peut glisser sous la vaisselle pour cela",
+        "mu": "coefficient de frottement sous le pied de la vaisselle",
+        "h": "hauteur du centre de masse de la vaisselle",
+        "r": "du milieu du pied à son bord",
+        "x": "position de la vaisselle, depuis sa place",
+        "t": "temps depuis le début du coup",
+        "mus": "coefficients de frottement sur la nappe et sur la table"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tablecloth": {
+          "least_speed": {
+            "title": "La table du problème de l’olympiade : 1,1072 m/s",
+            "setting": "Un vase au milieu d’une table ronde de 30 cm de rayon, aussi grande que sa nappe, μ_D = 0,2, μ_T = 0,4 : le coup le plus lent avec lequel il reste sur la table.",
+            "reads": "La nappe est tirée à vitesse constante ; les forces de frottement sur la nappe et sur la table ne dépendent pas de la vitesse de glissement, F_D = μ_D·m·g et F_T = −μ_T·m·g. La vitesse minimale est v_min = (√(1 + μ_D/μ_T) + 1/√(1 + μ_D/μ_T))·√(R·μ_D·g/2) = 1,1 m/s pour R = 30 cm, μ_D = 0,2, μ_T = 0,4.",
+            "why": "Confronte le coup le plus lent qui garde la vaisselle sur la table à la forme close de la source. À la main : (√1,5 + 1/√1,5)·√(0,3 · 0,2 · 9,80665/2) = 2,04124 · 0,54240 = 1,1072 m/s ; la source, avec g = 9,81, arrondit à 1,1."
+          },
+          "at_edge": {
+            "title": "À cette vitesse, il s’arrête au bord : 30 cm",
+            "setting": "La table du problème de l’olympiade, tirée à sa vitesse minimale, 1,1072 m/s.",
+            "reads": "Le glissement total du vase est d = v²_Vase/(2g)·(1/μ_D + 1/μ_T) ; à la vitesse minimale on trouve d = R : le vase s’arrête exactement au bord de la table.",
+            "why": "Confronte le trajet de la vaisselle sur la page, phase par phase – sur la nappe, puis en freinant sur la table –, à l’affirmation de la source qu’à sa vitesse minimale le vase s’arrête au bord."
+          },
+          "off_speed": {
+            "title": "Hors de la nappe à 2 m/s : 0,3198 m/s",
+            "setting": "La table du problème de l’olympiade, la nappe tirée à 2 m/s.",
+            "reads": "La plus grande vitesse du vase est sa vitesse au moment où il glisse hors de la nappe : v_Vase = μ_D·g·t = v·(1 − √(1 − 2μ_D·g·R/v²)). La nappe a parcouru (1 + x)·R à v pendant que le vase parcourait x·R en accélérant à μ_D·g.",
+            "why": "Confronte le moment où le bord de la nappe de la page passe sous la vaisselle et la vitesse de celle-ci à cet instant. À la main : 2 · (1 − √(1 − 2 · 0,2 · 9,80665 · 0,3/4)) = 0,3198 m/s, après 0,163 s."
+          },
+          "slide": {
+            "title": "Le départ de la page : 11,27 cm",
+            "setting": "L’assiette de la page, à 40 cm du bord arrière de la nappe et du bord de la table, μ_D = 0,16 (mesuré par l’UCSB), μ_T = 0,4, tirée à 1,5 m/s.",
+            "reads": "Le glissement total est d = v²_Vase/(2g)·(1/μ_D + 1/μ_T), avec v_Vase = v·(1 − √(1 − 2μ_D·g·R/v²)). L’UCSB a mesuré une assiette sur sa nappe : μ_s = 0,19, μ_k = 0,16 (11,85 N pour la faire glisser sous 73,2 N) ; verre et couverts probablement guère différents.",
+            "why": "Confronte le départ de la page à la formule de la source, avec la nappe derrière l’assiette et la place jusqu’au bord toutes deux de 40 cm. À la main : u = 0,5026 m/s, d = 0,5026²/(2 · 9,80665) · (1/0,16 + 1/0,4) = 11,27 cm."
+          },
+          "leave_speed": {
+            "title": "Plus lent que 1,0848 m/s, il suit la nappe",
+            "setting": "La table du problème de l’olympiade tirée à 1,09 m/s, juste au-dessus : le vase quitte la nappe, mais trop vite pour s’arrêter sur la table.",
+            "reads": "κ est la vitesse de la nappe divisée par la vitesse que le vase atteindrait en accélérant à μ_D·g sur tout le rayon, √(2μ_D·g·R). Un temps réel pour quitter la nappe n’existe que si κ ≥ 1 ; en dessous, le vase atteint la vitesse de la nappe et est tiré avec elle hors de la table.",
+            "why": "Confronte le coup le plus lent avec lequel la vaisselle quitte la nappe au κ = 1 de la source. À la main : √(2 · 0,2 · 9,80665 · 0,3) = 1,0848 m/s."
+          },
+          "impulse": {
+            "title": "L’impulsion du frottement au départ : 0,3016 N·s",
+            "setting": "Le départ de la page : l’assiette de 0,6 kg, μ_D = 0,16, le bord de la nappe 40 cm derrière elle, tirée à 1,5 m/s.",
+            "reads": "La force de frottement, une fois le glissement commencé, vaut μ_k fois la force normale, et le frottement de glissement ne dépend pas de la vitesse. Une impulsion est la variation de la quantité de mouvement, J = ∫F dt = m·v₂ − m·v₁. La nappe parcourt v·t pendant que l’assiette, accélérée à μ_D·g, parcourt ½·μ_D·g·t².",
+            "why": "Confronte l’impulsion de la page et la quantité de mouvement de l’assiette. À la main : t tiré de 1,5·t − ½ · 0,16 · 9,80665 · t² = 0,4 par la formule du second degré, 0,3203 s ; J = 0,16 · 0,6 kg · 9,80665 m/s² · 0,3203 s = 0,9414 N · 0,3203 s = 0,3016 N·s.",
+            "step": "Aucune source ne donne l’impulsion du frottement de la nappe. Le frottement μ_D·m·g est constant tant que la nappe glisse, donc son impulsion ∫F dt est la force fois le temps t que met la nappe à passer, et c’est la quantité de mouvement m·u avec laquelle l’assiette quitte la nappe."
+          }
+        }
+      },
+      "symbols": {
+        "tablecloth_vmin": "le coup le plus lent avec lequel le vase reste sur la table",
+        "tablecloth_muD": "frottement de glissement entre vase et nappe",
+        "tablecloth_muT": "frottement de glissement entre vase et table",
+        "tablecloth_R": "rayon de la table : nappe derrière le vase et place jusqu’au bord",
+        "tablecloth_d": "glissement total du vase",
+        "tablecloth_vV": "vitesse du vase quand il glisse hors de la nappe",
+        "tablecloth_v": "vitesse de la nappe",
+        "tablecloth_kappa": "vitesse de la nappe divisée par celle que le vase atteindrait sur le rayon",
+        "tablecloth_v1": "le coup le plus lent avec lequel le vase quitte la nappe",
+        "tablecloth_J": "impulsion du frottement",
+        "tablecloth_m": "masse de l’assiette",
+        "tablecloth_t": "temps pendant lequel la nappe glisse sous l’assiette"
+      }
+    }
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "led": {
+      "at": {
+        "board": "Cinq diodes lumineuses (LED) sont alignées, chacune derrière une résistance, toutes sur la même alimentation. Quatre ont une couleur fixe : infrarouge, rouge, vert et bleu. Le cristal de la cinquième est le vôtre. Au-dessous, on regarde dans le cristal de la diode choisie.",
+        "play": "Montez lentement la tension. Laquelle s’allume en premier, laquelle en dernier ? Et pouvez-vous lire une constante de la nature dans quatre couleurs et quatre tensions ?"
+      },
+      "view_board": "Cinq diodes lumineuses alignées ; au-dessous, le cristal de la diode choisie, avec des électrons, des trous et la colline entre eux",
+      "view_line": "La tension à laquelle chacune des quatre diodes commence à luire, selon la fréquence de sa lumière, avec une droite par les points",
+      "view_warmth": "Une barre pour chacune des quatre diodes réelles : ce que la pile apporte à un quantum de lumière et ce qu’apporte la chaleur",
+      "names": {
+        "infrared": "Infrarouge",
+        "red": "Rouge",
+        "green": "Vert",
+        "blue": "Bleu",
+        "own": "La vôtre"
+      },
+      "scene": {
+        "gap": "Bande interdite {{ev}} eV",
+        "hill": "Colline : encore {{ev}} eV",
+        "electrons": "Électrons",
+        "holes": "Trous"
+      },
+      "chart": {
+        "up": "Tension en V à laquelle la diode commence à luire",
+        "along": "Fréquence de la lumière en THz",
+        "slope": "Pente : h = {{h}} · 10⁻³⁴ J·s",
+        "dots": "infrarouge, rouge, vert et bleu",
+        "line": "droite par les quatre points",
+        "whole": "ce que vaut en volts un quantum de lumière entier",
+        "caption": "Chaque point est sous la ligne en tirets, mais la droite monte presque aussi raide. Dans le modèle, h sort exacte parce qu’on l’y a mise ; choisissez « mesuré » pour voir des diodes réelles."
+      },
+      "warmth": {
+        "parts": "{{name}} : {{whole}} eV = {{battery}} + {{warmth}}",
+        "battery": "de la pile",
+        "warmth": "de la chaleur",
+        "caption": "Un quantum de lumière de chacune des quatre diodes mesurées, juste quand elle commence à luire."
+      },
+      "play": {
+        "title": "Monter la tension",
+        "hint": "Montez la tension et regardez la colline rapetisser dans le cristal. Choisissez d’autres diodes, ou donnez à la cinquième une bande interdite à vous. Passez ensuite la droite aux tensions mesurées.",
+        "caption": "En haut, les diodes ; un anneau en tirets marque la lumière que l’œil ne voit pas. En bas, le cristal de la diode choisie : l’électron qui passe la colline tombe dans un trou et émet de la lumière. Ni le nombre ni l’allure des électrons ne sont réels.",
+        "supply": "Tension de l’alimentation",
+        "supply_hint": "La diode et la résistance se partagent cette tension. Les repères sont là où les cinq diodes commencent à luire.",
+        "gap": "Bande interdite de votre diode",
+        "gap_hint": "L’énergie qu’un électron cède au moins en tombant dans le cristal. De 1,3 eV, infrarouge, à 3,1 eV, violet.",
+        "glow": "Compte comme allumée dès",
+        "glow_hint": "Le plus petit courant auquel vous dites que la diode luit. Dix fois moins de courant, c’est 60 mV de moins pour toutes les couleurs. Le repère : 0,01 mA, comme dans des travaux pratiques de l’université du Connecticut.",
+        "diode": "Quelle diode regarder ?",
+        "readings": "Une droite par quelles tensions ?",
+        "reading": {
+          "model": "modèle",
+          "diode": "mesuré",
+          "circuit": "mesuré, avec résistance"
+        },
+        "next": "Diode suivante",
+        "reset": "Retour au début",
+        "photon_tile": "Énergie d’un quantum de lumière",
+        "start_tile": "Luit dès, sur la diode",
+        "across_tile": "Tension sur la diode",
+        "current_tile": "Courant",
+        "width_tile": "Largeur de la couleur",
+        "alone_tile": "h par cette diode seule",
+        "mean_tile": "h, moyenne des quatre",
+        "line_tile": "h par la droite",
+        "no_reading": "Personne n’a mesuré votre diode.",
+        "status": {
+          "dark": "À {{v}} V, aucune ne luit encore. La première vient dès {{at}} V : {{next}}.",
+          "some": "À {{v}} V luisent : {{names}}. La suivante vient dès {{at}} V : {{next}}.",
+          "all": "À {{v}} V, les cinq luisent.",
+          "unseen": "L’œil ne voit pas cette lumière, certaines caméras oui."
+        }
+      },
+      "model": {
+        "intro": "Dans un tel cristal, les électrons ne peuvent avoir que certaines énergies. Il y a une bande supérieure, une bande inférieure et, entre elles, une bande interdite où aucun électron n’a sa place. Dans la bande inférieure, quelques électrons manquent ; ces places vides s’appellent des trous. Quand un électron tombe d’en haut dans un trou, il cède l’énergie sous forme d’un quantum de lumière.",
+        "colour": "L’énergie d’un quantum de lumière fixe sa couleur. Elle vaut la bande interdite, plus un peu d’agitation due à la chaleur. Une bande large donne de la lumière bleue, une étroite de la rouge ou de l’infrarouge. Pour la diode rouge d’ici, c’est 1,88 eV, pour la bleue 2,65 eV. Un électronvolt (eV) est l’énergie qu’un électron gagne sous un volt.",
+        "width": "Comme certains électrons sont plus chauds que d’autres, la couleur n’est pas tout à fait pure. À 27 °C, le modèle donne à la diode rouge une largeur de 16 nm, à la bleue 8 nm. Les diodes réelles en cristaux mixtes luisent le plus souvent plus largement.",
+        "dots": "On peut aussi changer la bande interdite sans changer de substance, par la seule taille des grains :",
+        "hill": "La diode a deux moitiés : beaucoup d’électrons à gauche, beaucoup de trous à droite. À la frontière, les électrons trouvent une colline, sans tension à peu près aussi haute que la bande interdite. La tension l’abaisse. Voilà pourquoi le bleu demande plus de volts que le rouge : sa bande interdite est plus grande, et la colline aussi.",
+        "current": "La chaleur aide à passer ce qui reste de la colline. Dans le modèle, chaque tranche de 60 mV de plus sur la diode laisse passer dix fois plus de courant. Il n’y a donc pas de début net ; ici, la diode compte comme allumée dès 0,01 mA. Plus haut, la résistance freine.",
+        "start": "C’est pourquoi chaque diode commence à luire avant que la tension ne vaille un quantum de lumière entier. Dans le modèle, il manque à toutes autant, 0,33 V : le rouge commence à 1,55 V, le vert à 1,85 V, le bleu à 2,32 V. Ces 0,33 V ne sont pas prédits : c’est la moyenne de quatre diodes mesurées.",
+        "planck": "De la couleur et de la tension, on peut lire la constante de Planck h, le nombre qui traduit la fréquence en énergie. Elle vaut 6,626 · 10⁻³⁴ J·s.",
+        "alone": "Avec une seule diode, on oublie les volts qui manquent et h sort trop petite. Une droite par plusieurs diodes ne s’en soucie pas : s’il manque autant à toutes, elle descend et reste aussi raide.",
+        "board": "À l’université de Californie à Santa Barbara, quatre diodes ont commencé à luire à 1,06, 1,50, 1,78 et 2,36 V. Une par une, elles donnent en moyenne une h trop petite de 17 % ; la droite n’est que 3 % trop bas. Cela ne tombe pas toujours aussi près : il manque aux quatre entre 0,26 et 0,40 V, donc pas autant à chacune. Si l’on mesure aussi la résistance, la droite est 12 % trop bas. La méthode est contestée : un critique objecte que la tension lue sur la courbe du courant est plus petite que la bande interdite et que la longueur d’onde du fabricant n’est pas la plus longue de la diode. Et le moment où une diode commence à luire dépend aussi de l’œil et du courant.",
+        "backwards": "Cela marche aussi à l’envers : la lumière donne son énergie à des électrons, et une tension les freine :",
+        "white": "Le blanc n’est la couleur d’aucune bande interdite. La plupart des LED blanches sont des bleues sous un luminophore jaune : une partie de la lumière bleue passe, l’autre devient jaune, et ensemble elles paraissent blanches. Pour la diode bleue brillante, Isamu Akasaki, Hiroshi Amano et Shuji Nakamura ont reçu le prix Nobel en 2014.",
+        "lumen": "Selon l’Académie royale des sciences de Suède, qui décerne le prix, la meilleure diode blanche de 2014 donnait un peu plus de {{diode}} lumens de lumière par watt, une ampoule à incandescence {{bulb}}, un tube fluorescent près de {{tube}}. C’est environ {{times}} fois l’ampoule, et c’était un record, pas une lampe ordinaire.",
+        "bulb": "L’ampoule à incandescence luit parce qu’elle est chaude, et l’essentiel de ce qu’elle émet ne se voit pas :"
+      },
+      "computed": {
+        "system": "La tension de l’alimentation se partage : la diode en prend une partie, la résistance de 100 Ω le reste. Le même courant traverse les deux, et il dépend de la tension sur la diode.",
+        "lambert": "Le courant se trouve ainsi des deux côtés de l’équation, une fois dans l’exposant. Le W de Lambert la résout en une étape : W(x) est le nombre w pour lequel w fois e puissance w égale x.",
+        "solved": "La page refait ce calcul à chaque position des curseurs, sans pas de temps. La droite est celle des moindres carrés par les quatre points. À 3,6 V, il passe 19 mA dans la diode rouge et 11 mA dans la bleue.",
+        "left_out": "Laissé de côté : combien d’électrons tombent sans donner de lumière et combien de lumière reste prise dans le cristal (la page ne dit donc pas à quel point une diode est brillante), la résistance propre des diodes et leurs différences, et le fait que la chaleur rétrécit la bande interdite."
+      },
+      "sweet": {
+        "trick": "Une LED luit avant que sa tension ne le lui permette. La pile donne à chaque électron moins d’énergie que le quantum de lumière n’en emporte ensuite. Le reste, l’électron le prend à la chaleur du cristal : seul celui qui a par hasard assez d’élan passe la colline.",
+        "numbers": "Pour la diode bleue mesurée, la pile a donné 2,36 eV et la lumière en a emporté 2,65 ; 0,29 eV venaient de la chaleur. En général, la diode n’en refroidit pas, car beaucoup d’électrons tombent sans donner de lumière et la chauffent. Mais en 2012, sur une diode chauffée et sous une tension infime, on a mesuré plus de puissance lumineuse que de puissance électrique fournie.",
+        "switch": "Le transistor aussi commute quand une tension abaisse une telle colline :"
+      },
+      "symbols": {
+        "h": "constante de Planck",
+        "f": "fréquence de la lumière",
+        "c": "vitesse de la lumière",
+        "lambda": "longueur d’onde de la lumière",
+        "Eg": "bande interdite du cristal",
+        "k": "constante de Boltzmann",
+        "T": "température du cristal, ici 300 K",
+        "dlambda": "largeur de la couleur à mi-hauteur",
+        "I": "courant dans la diode",
+        "B": "courant qui passerait sans aucune colline",
+        "e": "charge élémentaire (comme base de la puissance : le nombre 2,718)",
+        "U": "tension sur la diode",
+        "U0": "tension à laquelle elle commence à luire",
+        "Uf": "tension manquante, 0,33 V dans le modèle",
+        "h1": "h par une seule diode",
+        "UN": "tension de l’alimentation",
+        "R": "résistance devant la diode, 100 Ω",
+        "W": "fonction W de Lambert",
+        "I0": "courant dès lequel elle compte comme allumée"
+      }
+    },
+    "checks": {
+      "cases": {
+        "led": {
+          "line": {
+            "title": "La droite par quatre diodes",
+            "setting": "Tensions mesurées, sur la diode.",
+            "reads": "Université de Californie, Santa Barbara, démonstration 88.10 : 1,06, 1,50, 1,78 et 2,36 V à 940, 660, 568 et 468 nm donnent une pente de 6,410 · 10⁻³⁴ J·s.",
+            "why": "Vérifie la droite de la page : 6,42 contre 6,41. Là-bas, les énergies ont d’abord été arrondies à trois chiffres."
+          },
+          "circuit": {
+            "title": "Mesuré avec la résistance",
+            "setting": "Tensions mesurées, sur la diode et la résistance ensemble.",
+            "reads": "La même démonstration : mesurée sur tout le circuit, 1,19, 1,50, 1,80 et 2,36 V, la pente est 5,79 · 10⁻³⁴ J·s, environ 12 % trop petite.",
+            "why": "Vérifie ce que cause une résistance mesurée avec la diode : 5,81 contre 5,79, là encore à l’arrondi près."
+          },
+          "green": {
+            "title": "La diode verte seule",
+            "setting": "Vert, tensions mesurées.",
+            "reads": "La même démonstration : 568 nm et 2,85 · 10⁻¹⁹ J, soit 1,78 V, donnent 5,40 · 10⁻³⁴ J·s.",
+            "why": "Vérifie h par une seule diode : 5,40, trop petite de 18 %."
+          },
+          "mean": {
+            "title": "La moyenne des quatre",
+            "setting": "Tensions mesurées, sur la diode.",
+            "reads": "La même démonstration : la moyenne des quatre valeurs est 5,48 · 10⁻³⁴ J·s, environ 17 % trop petite.",
+            "why": "Vérifie la moyenne de la page : 5,48. Davantage de diodes n’aide pas ici s’il manque quelque chose à toutes."
+          },
+          "width": {
+            "title": "La largeur de la couleur",
+            "setting": "Votre diode avec 1,41 eV : lumière de 870 nm.",
+            "reads": "NPTEL, cours sur les diodes lumineuses : la largeur est 1,8 kT ; pour 870 nm et 300 K, cela fait 28,4 nm.",
+            "why": "Vérifie à quel point la couleur est pure dans le modèle : 28,3 nm. La page compte avec 1,795 au lieu de 1,8."
+          },
+          "red": {
+            "title": "Le rouge sous un courant ordinaire",
+            "setting": "Rouge à 3,6 V à l’alimentation : 19 mA.",
+            "reads": "Wikipédia, tableau des matériaux : sur les LED rouges, il y a entre 1,63 et 2,03 V, soit 1,83 V au milieu.",
+            "why": "Vérifie le modèle bien au-dessus de la première lueur : 1,74 V. La moitié de l’intervalle est admise, 0,20 V ou 11 %."
+          }
+        }
+      },
+      "symbols": {
+        "led_h": "constante de Planck",
+        "led_e": "charge élémentaire",
+        "led_f": "fréquence de la lumière d’une diode",
+        "led_U": "tension à laquelle elle commence à luire",
+        "led_bar": "moyenne des quatre fréquences et des quatre tensions",
+        "led_h1": "h par une seule diode",
+        "led_lambda": "longueur d’onde de la lumière",
+        "led_c": "vitesse de la lumière",
+        "led_dlambda": "largeur de la couleur à mi-hauteur",
+        "led_k": "constante de Boltzmann",
+        "led_T": "température du cristal",
+        "led_Ur": "tension sur une diode rouge"
+      }
+    }
+  }
+}

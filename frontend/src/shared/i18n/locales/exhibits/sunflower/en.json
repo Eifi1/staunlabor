@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "sunflower": {
+      "at": {
+        "head": "The head of a sunflower, seen from the front: hundreds of small florets that will one day be the seeds. The eye orders them into spirals, some winding to the left, the others to the right. Counted, they are often 34 and 55.",
+        "play": "Here the head grows by a single rule: each new floret sits turned by the same angle from the last. You set the angle, let the head grow and count at the rim.",
+        "plant": "The plant measures no angle, and it does not count. The model describes the finished pattern; how it can come about by itself is told under “The trick”. Real heads are less regular."
+      },
+      "view_head": "The head from the front: the florets as discs, the spirals at the rim as lines",
+      "view_rim": "Distance of the neighbours in each set of spirals over the number of florets",
+      "view_room": "The narrowest place of a head over the angle, from 90 to 180 degrees",
+      "view_room_close": "The narrowest place of a head over the angle, from 137 to 138 degrees",
+      "view_settle": "The angle from each element to the next, 99 steps, beginning at 180 degrees",
+      "view_counted": "Counts on real sunflowers by the kind of number, as bars",
+      "angle_label": "{{angle}}°",
+      "axes": {
+        "florets": "florets in the head",
+        "angle": "angle from floret to floret",
+        "elements": "step"
+      },
+      "counted": {
+        "fibonacci": "Fibonacci number",
+        "doubled": "twice one of them",
+        "lucas": "Lucas number",
+        "f4": "series 1, 4, 5, 9 …",
+        "less": "one less",
+        "more": "one more",
+        "other": "any other"
+      },
+      "play": {
+        "title": "A head from one angle",
+        "hint": "Turn the angle by a tenth of a degree and watch gaps open. Or start again and let the head grow.",
+        "step": "One floret more",
+        "angles": "Choose an angle",
+        "shown": "Show spirals",
+        "both": "Both",
+        "none": "None",
+        "angle": "Angle from floret to floret",
+        "angle_hint": "The golden angle is 137.508°. The arrow keys move it by a hundredth of a degree.",
+        "florets": "Florets in the head",
+        "florets_hint": "Counted from the middle outwards. The drawing follows the size of the head.",
+        "caption_head": "Lines join florets that sit close together. Choose one set alone and its spirals are numbered round the rim.",
+        "caption_rim": "How far the outermost floret sits from its neighbour in each set; 100 % is the distance in a honeycomb. The eye follows the two lowest curves. The upright line is your head.",
+        "status": {
+          "left": "to the left",
+          "right": "to the right",
+          "straight": "straight outwards",
+          "two": "At the rim: {{a}} spirals {{way_a}}, {{b}} {{way_b}}.",
+          "arms": "At the rim: only {{a}} arms, {{way}}, and gaps between them."
+        }
+      },
+      "figures": {
+        "room": "Narrowest place in the head",
+        "room_note": "florets {{a}} and {{b}}; 100 % would be a honeycomb",
+        "rim": "Nearest neighbour at the rim",
+        "rim_note": "along the {{m}} spirals",
+        "turn": "Part of a full turn",
+        "turn_note": "once round in {{n}} florets"
+      },
+      "sweet": {
+        "gaps": "At a third of a turn, 120°, a floret stands in the same direction again after three steps: three arms and nothing between them. Every simple fraction gives such arms, and every angle close to one nearly gives them. The golden angle is the one that keeps furthest from all fractions. With it, the narrowest place still has 84 % of the distance the florets would have in a honeycomb.",
+        "caption_room": "The narrowest place of a head of 500 florets for every angle. Almost everywhere florets crowd; the highest peak is the golden angle, the second belongs to the Lucas numbers. Dashed: your angle.",
+        "fine": "Tenths of a degree matter. At 137.3° the narrowest place falls to 58 % and 21 arms stand out, at 137.6° to 52 %, with 34 arms. For 55 and 89 spirals to cross at the rim of 1000 florets, the angle must lie between 137.49° and 137.52°. A plant can hardly prescribe an angle that finely.",
+        "caption_close": "The same curve, one degree wide round the golden angle.",
+        "found": "Nor does it need to. In 1992 Stéphane Douady and Yves Couder let magnetic drops fall into a dish, one after another; each gave way to the earlier ones, and all drifted outwards. Here is their computation of it: each new element settles where the earlier ones disturb it least, and the elements follow each other ever more closely. The second sits opposite the first. After a few dozen the angle sways about 137.45°, though nobody prescribes it.",
+        "caption_settle": "The angle from each element to the next. Dashed: the golden angle.",
+        "real": "Real heads do not always keep to it. In 2012 a public project in Manchester collected the spirals of 657 sunflowers. Of the 768 most reliable counts 565 were a Fibonacci number, that is 74 %, and 67 belonged to a related series. The other 136 fitted none; often they were one short of a Fibonacci number. On some heads nothing could be counted at all.",
+        "caption_counted": "768 counts after Swinton, Ochu and the Turing's Sunflowers consortium, 2016. “One less” and “one more”: beside a Fibonacci number."
+      },
+      "model": {
+        "intro": "Vogel's model of 1979 needs two things: how far out a floret sits and in which direction. Both follow from its number, counted from the middle.",
+        "place": "The distance from the middle grows with the square root of the number. So every floret gets the same area, π·c²: the circle out to floret n has the area π·c²·n. The angle grows by the same step from floret to floret.",
+        "golden": "The golden angle divides the circle in the golden ratio: the small arc is to the large one as the large one is to the whole circle.",
+        "spirals": "The model draws no spirals; the eye finds them. Counting on in steps of m florets lays the whole head on m spirals, and that works with any number m. What catches the eye are the two sets whose neighbours sit closest.",
+        "apart": "This is roughly how far it is from a floret to the m-th before it. The first part is the way outwards; it shrinks as the head grows. The second is the way sideways: after m steps a remainder δ is left over from whole turns, and at the rim it counts more and more. That is why one set takes over from another: on the golden angle one sees 21 and 34 spirals from 92 florets on, 34 and 55 from 226 to 569, then 55 and 89.",
+        "fibonacci": "Neighbours sit close only if the remainder is small, that is if m times the angle nearly makes whole turns. For the golden angle that is so for the numbers of the Fibonacci series: 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, each the sum of the two before. By Hurwitz's theorem, every angle that is no fraction of the circle has, again and again, numbers m with a remainder below 1/(√5·m). For the golden angle it is at most a hair below, for most others again and again far below.",
+        "closest": "The set of m spirals sits closest at about n* florets: 206 for 34 spirals, 538 for 55. Reckoned exactly it is 223 and 566, but the distance hardly changes there. It is then the same for every Fibonacci number, 88 % of the distance in a honeycomb. That is why the head looks equally dense at every size. Only right in the middle is it a little tighter, 84 % between florets 1 and 4.",
+        "plant": "In the plant each new bud forms where the ones already there leave the most room. Wilhelm Hofmeister supposed so in 1868. Today a plant hormone, auxin, is known to have a part in it; the process in the flower head is not fully understood.",
+        "history": "As early as 1837 the Bravais brothers linked the arrangement of leaves with the Fibonacci series. Alan Turing worked on a theory of it in his last years; the count in Manchester, in his centenary year, was named after him."
+      },
+      "symbols": {
+        "r": "distance of the n-th floret from the middle",
+        "theta": "direction of the n-th floret",
+        "n": "number of the floret, counted from the middle",
+        "c": "scale: one floret has the area π·c²",
+        "alpha": "angle from floret to floret",
+        "golden": "golden angle",
+        "phi": "golden ratio",
+        "d": "distance of floret n from the m-th before it",
+        "m": "number of spirals in the set, and the step from neighbour to neighbour",
+        "delta": "remainder after m steps, as a part of a turn",
+        "k": "the whole number nearest to the product",
+        "m_fib": "a Fibonacci number; the larger, the more exact",
+        "n_star": "number of florets at which this set sits about closest",
+        "d0": "distance in a honeycomb with the same area per floret, 1.905·c",
+        "back": "by how many numbers the second floret sits further in",
+        "E": "how much the earlier elements disturb at the place ψ",
+        "psi": "place on the circle where the new element appears",
+        "d_k": "distance of this place from element k",
+        "r_k": "distance of element k from the middle",
+        "G": "how far everything moves outwards before the next element appears"
+      },
+      "computed": {
+        "system": "No time runs for the head: each floret has its place from its number. What is computed are distances, and those are exact.",
+        "exact": "The law of cosines for two florets. For the rim, the outermost floret is compared with every other; the two nearest that do not lie on the same arm give the two numbers. If the second set is more than twice as far apart as the first, it counts as not seen. For the narrowest place one look per step m is enough, since over n the distance has exactly one minimum.",
+        "settle": "This is how the elements find their angle. At each step all earlier ones move outwards by the factor e^G, then 360 places on the circle are compared and the calmest is refined. G falls from 1 to 0.01 at the pace of six steps, as with Douady and Couder. They ended at 137.47°.",
+        "order": "If G falls too fast, another series can take over according to Douady and Couder, for example 1, 3, 4, 7, 11, 18: the Lucas numbers, with the angle 99.5°. Real sunflowers show them too, in 41 of the 768 counts.",
+        "left_out": "Left out: florets of different sizes, the bulge of the head and everything irregular. The order is reversed as well: here new florets are added at the rim, in a real head the outermost are the oldest."
+      }
+    },
+    "checks": {
+      "cases": {
+        "sunflower": {
+          "golden": {
+            "title": "The golden angle: 137.508°",
+            "setting": "Golden angle, 500 florets.",
+            "reads": "Wikipedia gives the golden angle with many digits: 137.50776405003785°",
+            "why": "Checks the angle the page begins with."
+          },
+          "rim": {
+            "title": "34 and 55 spirals at the rim",
+            "setting": "Golden angle, 500 florets.",
+            "reads": "Prusinkiewicz and Lindenmayer count 34 spirals clockwise and 55 anticlockwise on the picture of a sunflower, 89 together.",
+            "why": "Checks the rule by which the page counts spirals: the two sets with the nearest neighbours."
+          },
+          "lucas": {
+            "title": "At 99.502° one counts Lucas numbers",
+            "setting": "Angle 99.502°, 500 florets.",
+            "reads": "The Lucas series begins with 1 and 3, then each number is the sum of the two before: 1, 3, 4, 7, 11, 18, 29, 47, 76, 123. At the rim there are 47 and 76, together the next one, 123.",
+            "why": "Checks the count at another angle, the one Douady and Couder give for this series."
+          },
+          "even": {
+            "title": "Nearest neighbours: 88 % of a honeycomb",
+            "setting": "Golden angle, 1454 florets.",
+            "reads": "The distance of the nearest neighbours at the rim, where it is smallest, over the distance in a honeycomb.",
+            "why": "Checks the distance in the set of 89 spirals where it sits closest.",
+            "step": "With the remainder 1/(√5·m) of Hurwitz's theorem, d² = c²·(m²/(4n) + 4π²n/(5m²)). The sum is least when both parts are equal; then d² = c²·2π/√5. In a honeycomb each floret has the area √3/2·d₀²; set equal to π·c², this gives d₀² = c²·2π/√3. The quotient of the roots is the fourth root of 3/5."
+          },
+          "spokes": {
+            "title": "A fifth of a degree off: 58 %",
+            "setting": "Angle 137.3°, 500 florets.",
+            "reads": "The distance of florets 193 and 172 over the distance in a honeycomb.",
+            "why": "Checks the search for the narrowest place among all pairs of the head. On the golden angle it would be 84 %.",
+            "step": "By Vogel's formula the two florets sit at √193·c and √172·c and are turned by 21 · 137.3° from each other; that is eight turns and 3.3°. The law of cosines gives their distance."
+          },
+          "found": {
+            "title": "Found by itself: 137.45°",
+            "setting": "Angle 137.47°, 500 florets. What is computed is the run under “The trick”, not the head.",
+            "reads": "Each new element settles at the place with the least disturbance. Douady and Couder obtained 137.47° in this way.",
+            "why": "Checks the run of the hundred elements. Compared is the mean of the last 39 angles; they still sway by up to 0.23°, and that much is allowed."
+          }
+        }
+      },
+      "symbols": {
+        "sunflower_alpha": "golden angle",
+        "sunflower_phi": "golden ratio, 1.618",
+        "sunflower_Z": "spirals of both sets together",
+        "sunflower_Lk": "k-th number of the Lucas series",
+        "sunflower_d": "distance of the two florets",
+        "sunflower_d0": "distance in a honeycomb with the same area per floret",
+        "sunflower_E": "disturbance by all earlier elements",
+        "sunflower_psi": "place of the new element on the circle",
+        "sunflower_dk": "distance of this place from element k"
+      }
+    }
+  }
+}

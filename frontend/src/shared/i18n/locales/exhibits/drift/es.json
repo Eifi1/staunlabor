@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "drift": {
+      "at": {
+        "flies": "En 1956, Peter Buri publicó un experimento con 107 frascos de moscas de la fruta. En cada uno vivían 16, ocho hembras y ocho machos, y cada mosca llevaba dos copias distintas de un gen del color de los ojos: una para blanco y otra para rojo. Tener una u otra ni ayuda ni perjudica a la mosca.",
+        "play": "De las crías de cada frasco tomó 16, tal como venían, y de las crías de estas otras 16, durante 19 generaciones. Aquí usted hace correr las generaciones y observa qué es de la copia roja. Usted decide cuántas moscas viven en un frasco y lo frecuente que es la copia al principio.",
+        "end": "Tras 19 generaciones, la copia roja había desaparecido de 30 de los frascos de Buri, y en otros 28 solo quedaba ella. Nadie había elegido nada."
+      },
+      "view_shelf": "El estante con los 107 frascos, cada uno lleno según lo frecuente que es la copia roja",
+      "view_flies": "Las moscas del frasco 1 con sus ojos",
+      "view_paths": "La proporción de la copia roja en cada frasco a lo largo de las generaciones",
+      "view_both": "Los frascos que aún tienen ambas copias a lo largo de las generaciones, con el recuento de Buri",
+      "view_trick": "La proporción media y la mezcla a lo largo de veinte generaciones",
+      "shelf": {
+        "generation": "Generación {{g}}",
+        "lost": "sin rojo: {{n}}",
+        "both": "ambas: {{n}}",
+        "taken": "solo rojo: {{n}}"
+      },
+      "flies": {
+        "copies": "Frasco 1: {{k}} de {{m}} copias son rojas"
+      },
+      "paths": {
+        "axis_generation": "generación",
+        "axis_share": "copias rojas (%)",
+        "bottles": "frascos"
+      },
+      "both": {
+        "axis_bottles": "frascos con ambas copias"
+      },
+      "trick": {
+        "axis": "por ciento",
+        "mean": "proporción media de la copia roja",
+        "size": "mezcla, {{n}} moscas",
+        "caption": "Calculado desde la mitad: la proporción media (rojo) se mantiene, la mezcla (azul) cae, más deprisa cuantas menos moscas. Mezcla quiere decir: ¿con qué frecuencia son distintas dos copias sacadas de un frasco? Los puntos son los 107 frascos de Buri con 16 moscas, en rojo su proporción media, en gris su mezcla.",
+        "flies": "{{n}} moscas"
+      },
+      "play": {
+        "title": "Generación tras generación",
+        "hint": "«Empezar» hace correr las generaciones, «Tirar de nuevo» usa otros dados, «Al final» sigue hasta que todos los frascos están decididos. «Como Buri» pone 16 moscas y la mitad. Busque el número de moscas con el que la línea discontinua cae sobre los puntos de Buri.",
+        "again": "Tirar de nuevo",
+        "as_buri": "Como Buri",
+        "to_end": "Al final",
+        "speed": "Generaciones por segundo",
+        "animals": "Moscas por frasco",
+        "animals_hint": "Tantas moscas entran en un frasco en cada generación. Cada una lleva dos copias del gen. Las marcas: 16, como Buri, y 9.",
+        "share": "Copia roja al principio",
+        "share_hint": "Su proporción en cada frasco al principio, redondeada a copias enteras, al menos una. La marca: la mitad, como Buri. Pruebe también con el 1 %.",
+        "caption_shelf": "Los 107 frascos: cada uno está lleno según la proporción de la copia roja. Vacío: ha desaparecido. Lleno: solo queda ella. Arriba a la izquierda, en grueso: el frasco 1.",
+        "caption_flies": "El frasco 1 de cerca. Ojos rojos: dos copias rojas. Rojo claro: una. Blancos: ninguna.",
+        "caption_paths": "La proporción de la copia roja, una línea por frasco, el frasco 1 en grueso. Azul: ha desaparecido. Rojo: solo queda ella. A la derecha: cuántos frascos están ahora a cada altura.",
+        "caption_both": "Cuántos frascos tienen aún ambas copias. La línea: sus frascos. Discontinua: lo que el modelo espera en promedio. Los puntos: el recuento de Buri, visible cuando la copia roja es la mitad, como en su caso.",
+        "generations": "gen.",
+        "takes_over_tile": "Probabilidad de quedarse con todo",
+        "decided_tile": "Decidido en promedio tras",
+        "decided_taken_tile": "… si se queda con todo",
+        "decided_lost_tile": "… si desaparece",
+        "both_tile": "Previsto: frascos con ambas",
+        "mixed_tile": "Mezcla ahora",
+        "kept_tile": "Mezcla que se pierde por generación",
+        "status": {
+          "start": "En cada frasco, {{k}} de {{m}} copias son rojas. Aún no hay nada decidido.",
+          "running": "Generación {{g}}: la copia roja ha desaparecido de {{lost}} frascos, en {{taken}} solo queda ella y en {{both}} hay ambas.",
+          "done": "Tras {{g}} generaciones, todos los frascos están decididos: {{lost}} sin la copia roja, {{taken}} solo con ella. Ahora el azar ya no cambia nada.",
+          "capped": "Tras {{g}} generaciones, el cálculo se detiene: {{lost}} frascos sin la copia roja, {{taken}} solo con ella, {{both}} con ambas."
+        }
+      },
+      "model": {
+        "intro": "El modelo lleva el nombre de Sewall Wright y Ronald Fisher. Un frasco con N moscas tiene 2N copias del gen, pues cada mosca lleva dos. Cada copia de la generación siguiente se saca de entre todas las de la anterior, todas con la misma probabilidad, y luego se devuelve. Así, una copia de los padres puede salir varias veces y otra ninguna. No hay nada más, y sobre todo ninguna ventaja para uno de los colores.",
+        "draw": "Si hoy k de las 2N copias son rojas, esta es la probabilidad de que en la generación siguiente lo sean j: otras tantas extracciones con probabilidad de acierto x. Con x = 0 y x = 1 ya no queda nada que sortear.",
+        "draw_numbers": "Con 16 moscas y la mitad al principio, solo uno de cada siete frascos, el 14 %, vuelve a tener exactamente 16 de 32 en la generación siguiente.",
+        "throw": "En promedio, la proporción se queda como está. Pero un frasco suelto se desvía cada vez en torno a s, hacia arriba o hacia abajo: cuantas menos moscas, más. Y no da la vuelta, sino que la próxima vez sortea desde la nueva proporción.",
+        "throw_numbers": "Desde la mitad son 8,8 puntos porcentuales con 16 moscas y 3,5 con 100.",
+        "hardy": "En una población enorme, s se vuelve insignificante. Entonces x no cambia de una generación a otra, y las moscas se reparten según la regla de Hardy y Weinberg: con dos copias rojas, con una de cada, con dos blancas. Con x = ½ son un cuarto, la mitad y un cuarto.",
+        "mixed": "H es la mezcla: la probabilidad de que dos copias sacadas de un frasco sean distintas, promediada sobre todos los frascos, H = 2x(1 − x). En cada generación se pierde de ella la parte 1/2N. Es la probabilidad de que dos copias nuevas procedan de la misma copia de los padres.",
+        "mixed_numbers": "Con 16 moscas es el 3,1 % por generación, con 9 moscas el 5,6 %. Parece poco, pero no se detiene.",
+        "takes_over": "En algún momento, todas las copias de un frasco descienden de una sola del principio. Todas tenían la misma probabilidad de serlo. Por eso la probabilidad de que la copia roja se quede con todo es justo su proporción inicial.",
+        "newcomer": "Una copia nueva, surgida por una mutación, es al principio una sola. Entre 16 moscas se queda con todo en el 3,1 % de los casos y tarda en promedio 61 generaciones. En los demás desaparece tras 6,5 en promedio. También eso lo muestra el control en el 1 %.",
+        "time": "Tantas generaciones tarda en promedio la copia roja en quedarse con todo, cuando lo hace. El tiempo crece con el número de moscas. Para una sola copia nueva en una población grande resulta 4N.",
+        "time_numbers": "Desde la mitad son 44,4 generaciones con 16 moscas y 277,3 con 100. El azar también actúa en las poblaciones grandes, solo que despacio.",
+        "effective": "Los frascos de Buri iban más deprisa que el modelo. Con 16 moscas, este espera que tras 19 generaciones 82 de los 107 frascos tengan aún ambas copias; fueron 49. Con 9 moscas espera 50. En un frasco real, unas moscas tienen muchas crías y otras ninguna. Buri estimó que de 32 copias solo 17,86 eran efectivas, el 56 %. Los biólogos lo llaman tamaño efectivo de la población.",
+        "wild": "En la naturaleza hay más: selección, mutaciones nuevas, inmigrantes. El azar se nota más donde una población fue pequeña. Todos los bisontes europeos actuales descienden de 12 animales y son genéticamente muy parecidos. En el modelo, una sola generación de 12 animales cuesta solo el 4 % de la mezcla. Pero si siguen siendo 12 durante 50 generaciones, se pierde el 88 %."
+      },
+      "computed": {
+        "dice": "Su navegador tira los dados de los frascos. Para cada copia de cada frasco saca un número entre 0 y 1; si es menor que x, la nueva copia es roja. Con 16 moscas son hasta 3424 tiradas por generación. Los números vienen de un generador con un comienzo fijo: «Empezar de nuevo» muestra de nuevo el mismo curso, «Tirar de nuevo» otro.",
+        "handed_on": "La línea discontinua no necesita dados. w es la parte de los frascos que tiene k copias rojas. Cada generación la reparte entre todos los j con las probabilidades P; lo que llega a 0 o a 2N se queda allí.",
+        "times": "Los tiempos medios: pasa una generación y luego falta lo mismo que desde el punto adonde se ha llegado. Eso da una ecuación para cada k, resueltas todas juntas por eliminación.",
+        "times_numbers": "La fórmula del trasfondo calcula como si el tiempo fluyera sin saltos. Las extracciones mismas van algo más deprisa: 42,7 en vez de 44,4 generaciones con 16 moscas, 275,0 en vez de 277,3 con 100.",
+        "source": "El trabajo de Buri se ha leído para esta página. Los puntos están en sus tablas 7 y 13; la mezcla se ha calculado a partir de la tabla 13. Tuvo además una segunda serie con 105 frascos más grandes. Allí todo fue más despacio: tras 19 generaciones había 43 decididos, 13 sin la copia roja y 30 solo con ella. Con 11 moscas, el modelo espera 44.",
+        "left_out": "Se deja fuera: la selección (Buri no halló ninguna clara), mutaciones nuevas, moscas de fuera, frascos cuyo número de moscas varía, los dos sexos, y que las dos copias de una mosca vienen de dos padres."
+      },
+      "sweet": {
+        "trick": "El azar no favorece ningún color. Por eso, promediada sobre todos los frascos, la proporción se queda donde estaba. Pero en un frasco suelto nada la hace volver cuando se ha desviado, y en los dos extremos no hay vuelta atrás: lo que ya no está, nadie lo puede heredar. Así, cada frasco acaba en uno de los dos extremos, antes cuantas menos moscas.",
+        "numbers": "Los frascos de Buri muestran ambas cosas. Su proporción media estuvo entre el 46,9 y el 50,6 % durante las 19 generaciones. La mezcla, mientras tanto, cayó del 50 al 16,2 %. El modelo llega al 16,9 % con 9 moscas, al 27,4 % con 16 y al 45,5 % con 100."
+      },
+      "symbols": {
+        "N": "moscas en un frasco",
+        "k": "copias rojas hoy",
+        "j": "copias rojas en la generación siguiente",
+        "x": "proporción de copias rojas",
+        "Pkj": "probabilidad de que k copias rojas pasen a ser j",
+        "xnext": "proporción en la generación siguiente, en promedio",
+        "s": "lo que suele desviarse un frasco (desviación típica)",
+        "xx": "proporción de moscas con dos copias rojas",
+        "xy": "con una de cada tipo",
+        "yy": "con dos blancas",
+        "Hg": "mezcla tras g generaciones",
+        "H0": "mezcla al principio",
+        "g": "número de generaciones",
+        "Pall": "probabilidad de que la copia roja se quede con todo",
+        "x0": "proporción de copias rojas al principio",
+        "T": "número medio de generaciones hasta que se queda con todo",
+        "w": "parte de los frascos con k copias rojas en la generación g",
+        "Tk": "número medio de generaciones hasta que el frasco se decide, desde k copias rojas"
+      }
+    },
+    "checks": {
+      "cases": {
+        "drift": {
+          "four": {
+            "title": "Cuatro copias, dieciséis posibilidades",
+            "setting": "2 moscas por frasco, la mitad de las copias rojas; tras 1 generación.",
+            "reads": "Wikipedia, con cuatro bacterias que sobreviven de una gran colonia: cada una lleva la variante con probabilidad ½, y cada una de las 16 combinaciones posibles es igual de probable, 1/16.",
+            "why": "Comprueba una sola extracción. Dos de las 16 combinaciones son de un solo color, las cuatro rojas o las cuatro blancas. En 14 de 16, el 87,5 %, siguen estando ambas copias."
+          },
+          "spread": {
+            "title": "Cuánto se separan los frascos",
+            "setting": "9 moscas por frasco, la mitad de las copias rojas; tras 19 generaciones.",
+            "reads": "Para la varianza de la proporción entre todos los frascos, Buri da q₀(1 − q₀)[1 − (1 − 1/2Ne)ⁿ], según Wright. Con 2Ne = 18, su tabla 17 da 0,166 para la generación 19; él midió 0,170.",
+            "why": "Comprueba que la distribución se transmite bien durante 19 generaciones. La página calcula sin esta fórmula y llega a 0,1656. La varianza se obtiene de la mezcla H como ¼ − H/2. Se admite media unidad de la última cifra de la tabla."
+          },
+          "buri": {
+            "title": "49 frascos con ambas copias",
+            "setting": "9 moscas por frasco, la mitad de las copias rojas; tras 19 generaciones.",
+            "reads": "Buri, tabla 13: tras 19 generaciones, 30 de sus 107 frascos tenían solo la copia blanca y 28 solo la roja; todos habían empezado con 16 moscas y la mitad. De 32 genes, estima efectivos 17,86.",
+            "why": "Comprueba el modelo con el propio experimento. Con 9 moscas, es decir 18 copias, espera 50,2 frascos con ambas. Ya el azar dispersa un número así en 5,2; se admite el doble, el 21 %. Con 16 moscas serían 82, muy lejos."
+          },
+          "fifth": {
+            "title": "Un quinto gana una de cada cinco veces",
+            "setting": "10 moscas por frasco, el 20 % de las copias rojas, 4 de 20; al principio.",
+            "reads": "Wikipedia: sin selección, la probabilidad de que una variante acabe quedándose con todo es simplemente su frecuencia actual. Ejemplo: si A está al 20 % y a al 80 %, a se impone con un 80 %.",
+            "why": "Comprueba la probabilidad de la página, que no la toma de la proporción, sino que la calcula a partir de las extracciones: 19 ecuaciones, una por cada número de copias rojas aún no decidido."
+          },
+          "newcomer": {
+            "title": "Una copia nueva necesita 200 generaciones",
+            "setting": "50 moscas por frasco, el 1 % de las copias rojas, una de 100; al principio.",
+            "reads": "Wikipedia, según Kimura y Ohta (1969): una mutación nueva que acaba imponiéndose tarda en promedio 4Ne generaciones.",
+            "why": "Comprueba el tiempo medio en el caso más raro. 4 · 50 = 200; las extracciones mismas tardan 196,7. La regla vale para copias rarísimas y un tiempo sin saltos; aquí eso supone el 1,6 %, se admite el 2 %."
+          },
+          "half": {
+            "title": "De la mitad a todo rojo",
+            "setting": "16 moscas por frasco, la mitad de las copias rojas; al principio.",
+            "reads": "Wikipedia: aproximadamente, una variante neutra con proporción p tarda en promedio T = −4Ne(1 − p)·ln(1 − p)/p generaciones en quedarse con todo.",
+            "why": "Comprueba el tiempo medio en el caso de Buri. 64 · ln 2 = 44,4; las extracciones mismas tardan 42,7. La aproximación hace fluir el tiempo sin saltos, lo que supone casi dos generaciones; en una población tan pequeña es el 3,7 %, se admite el 5 %."
+          }
+        }
+      },
+      "symbols": {
+        "drift_b1": "proporción de frascos que tras una generación aún tienen ambas copias",
+        "drift_sigma2": "varianza de la proporción roja entre todos los frascos",
+        "drift_x0": "proporción de copias rojas al principio",
+        "drift_N": "moscas en un frasco",
+        "drift_g": "número de generaciones",
+        "drift_B19": "frascos que tras 19 generaciones aún tienen ambas copias",
+        "drift_b19": "la misma proporción, según espera el modelo",
+        "drift_P": "probabilidad de que la copia roja se quede con todo",
+        "drift_T": "número medio de generaciones hasta que se queda con todo"
+      }
+    }
+  }
+}

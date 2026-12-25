@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/hubble";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HubbleComputed, HubbleModel, HubbleTrick } from "./hubble-sections";
 import { LawChart, NebulaeChart, SkyView } from "./hubble-views";
@@ -72,6 +73,7 @@ export function HubblePage() {
   return (
     <ExhibitFrame
       exhibit="hubble"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.hubble.at.field")}</p>

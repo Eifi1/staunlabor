@@ -1,0 +1,192 @@
+{
+  "experiments": {
+    "secretary": {
+      "at": {
+        "queue": "Száz jelentkező érkezik egymás után, véletlen sorrendben. Mindegyik után azonnal döntenie kell: elfogadja vagy elutasítja. Az elutasítás végleges, és az elfogadással véget ér a kör. Csak azt látja, hogyan áll a jelentkező az eddigiekhez képest.",
+        "rule": "Csak az összes közül a legjobbal nyer. Aki túl korán csap le, elszalasztja a még hátralévő legjobbat; aki túl sokáig vár, már elutasította. Ha az utolsóig nem jön jobb, az utolsót kell elfogadnia.",
+        "guess": "Becsüljön, mielőtt elkezdi: a százból hányat érdemes csak megnéznie, mielőtt lecsap, és akkor milyen gyakran kapja meg a legjobbat?"
+      },
+      "view_queue": "A jelentkezők érkezésük sorrendjében, alattuk az eddigiek helyezésük szerint",
+      "view_chart": "A szabály esélye a csak megnézett jelentkezők számának függvényében",
+      "view_places": "Sok körben milyen gyakran fogadta el a szabály az egyes helyezéseket",
+      "view_trick": "Az esély a legjobbra a csak megnézettek arányának függvényében, az átlóval",
+      "view": {
+        "looked": "Csak megnézve: {{n}}",
+        "better": "jobb",
+        "worse": "rosszabb"
+      },
+      "play": {
+        "title": "Egyik a másik után",
+        "hint": "Minden jelentkezőről csak az látszik, hogyan áll az eddigiekhez képest. Fogadjon el egyet, utasítsa el, vagy hagyja játszani a szabályt: az elsőket csak megnézi, aztán elfogadja az elsőt, aki jobb minden korábbinál.",
+        "goal": "Nyerés ezzel",
+        "goals": {
+          "best": "a legjobbal",
+          "two": "a két legjobb egyikével"
+        },
+        "best_rule": "Legjobb szabály",
+        "applicants": "Jelentkezők",
+        "applicants_hint": "Hányan jönnek, 2-től 1000-ig; a küszöbök megtartják az arányukat. Más szám új sorrendet ad.",
+        "look": "Csak megnézni: az első",
+        "look_hint": "A szabály ennyit csak megnéz; utána elfogadja az első jelentkezőt, aki jobb minden korábbinál.",
+        "look_two": "Csak a legjobbat: az első",
+        "look_two_hint": "Eddig a jelentkezőig, őt is beleértve, a szabály csak eddigi legjobbat fogad el, utána eddigi második legjobbat is.",
+        "again": "Újra",
+        "new": "Új kör",
+        "take": "Elfogadás",
+        "pass": "Elutasítás",
+        "looked": "Csak megnézve",
+        "chance_best": "Esély a legjobbra",
+        "chance_two": "Esély a két legjobb egyikére",
+        "best_look": "Legjobb szabály: csak megnézni",
+        "best_look_two": "a(z) {{s}}. jelentkezőtől a második legjobbat is",
+        "best_chance_best": "Legjobb szabály: esély a legjobbra",
+        "best_chance_two": "Legjobb szabály: esély a két legjobb egyikére",
+        "limit": "Nagyon sok jelentkezőnél",
+        "reach_last": "Az utolsóig várt",
+        "caption_best": "Minden jelentkező egy karika, érkezésük sorrendjében; szürke háttéren a csak megnézettek. Színes, aki érkezésekor az eddigi legjobb volt; bekeretezve az aktuális, színes kerettel az elfogadott, a végén csillag jelöli a legjobbat. Alattuk az eddigiek a legjobbtól a legrosszabbig, az aktuális megjelölve.",
+        "caption_two": "Minden jelentkező egy karika, érkezésük sorrendjében; szürke háttéren a csak megnézettek, szaggatott vonallal a küszöb, amelytől a szabály második legjobbat is elfogad. Színes egy eddigi legjobb, halványabb egy eddigi második legjobb; színes kerettel az elfogadott, a végén csillag jelöli a legjobbat. Alattuk az eddigiek helyezésük szerint.",
+        "status": {
+          "best_so_far": "Jelentkező: {{k}}/{{n}}, az eddigi legjobb.",
+          "place": "Jelentkező: {{k}}/{{n}}, helyezése az eddigi {{k}} között: {{x}}.",
+          "last": "Az utolsó: el kell fogadnia.",
+          "rule_takes": "A szabály elfogadná.",
+          "rule_passes": "A szabály elutasítaná.",
+          "taken_you": "Ön ezt fogadta el: {{k}}. jelentkező, {{place}}. hely {{n}} közül.",
+          "taken_rule": "A szabály ezt fogadta el: {{k}}. jelentkező, {{place}}. hely {{n}} közül.",
+          "won_best": "Mind közül a legjobb – nyert!",
+          "won_second": "A második legjobb: nyert a két legjobb egyikével.",
+          "lost": "A legjobb jelentkező sorszáma: {{best}}."
+        }
+      },
+      "chart": {
+        "limit": "nagyon soknál",
+        "best": "legjobb szabály:",
+        "axis_look": "csak megnézve, legfeljebb",
+        "axis_best": "esély a legjobbra (%)",
+        "axis_two": "esély a két legjobb egyikére (%)",
+        "caption_best": "Az esély a legjobbra a csak megnézett jelentkezők számának függvényében: a pont a mostani szabály, függőleges szaggatott vonal a legjobb szabály, vízszintes szaggatott vonal a határérték nagyon sok jelentkezőnél, 1/e.",
+        "caption_two": "Az esély a két legjobb egyikére a csak megnézett jelentkezők számának függvényében, a második küszöb a beállítás szerint: a pont a mostani szabály, függőleges szaggatott vonal a legjobb szabály, vízszintes szaggatott vonal a határérték nagyon sok jelentkezőnél."
+      },
+      "rounds": {
+        "title": "Sok kör",
+        "hint": "Egy kör a véletlen műve. Ezer kör, ettől a körtől kezdve a fenti szabállyal játszva, megmutatja, milyen gyakran milyen helyezést kap – a pontos esélyek mellett.",
+        "run": "+1000 kör",
+        "empty": "Még nincs lejátszott kör. Nyomja meg a „+1000 kör” gombot.",
+        "caption": "Milyen gyakran milyen helyezést fogadott el a szabály, a körök százalékában; az első két oszlop fölött szaggatott vonallal a pontos esély a legjobbra és a második legjobbra.",
+        "count": "Körök",
+        "best": "A legjobbal",
+        "two": "A két legjobb egyikével",
+        "last": "Az utolsóig",
+        "exact": "pontosan {{p}} %",
+        "rest": "11+",
+        "axis_place": "az elfogadott helyezése",
+        "axis_share": "körök (%)"
+      },
+      "trick": {
+        "diagonal": "esély = arány",
+        "axis_share": "a csak megnézettek aránya, legfeljebb",
+        "axis_chance": "esély a legjobbra",
+        "caption": "Az esély a legjobbra a csak megnézettek arányának függvényében: pontok 10 jelentkezőre, a vékony vonal 100-ra, a vastag nagyon sokra (−x·ln x). Szaggatott vonallal az átló, ahol az esély és az arány egyenlő: a vastag görbe a legmagasabb pontján érinti, 1/e-nél."
+      },
+      "sweet": {
+        "trick": "A legjobb valamikor megérkezik, a sor bármely helyén egyforma valószínűséggel. Ha k-adikként jön, a szabály pontosan akkor fogadja el, ha az előtte érkező k − 1 közül a legjobb a csak megnézettek között volt. Aki túl keveset néz meg, túl alacsonyra teszi a lécet, és túl korán csap le; aki túl sokat néz meg, túl gyakran utasította már el a legjobbat.",
+        "numbers": "Nagyon sok jelentkezőnél az esély −x·ln x, ahol x a csak megnézettek aránya. A csúcsa ott van, ahol a −ln x − 1 derivált nulla, vagyis ahol ln x = −1, és ott az esély −x·(−1) = x. Ezért kétszer ugyanaz a szám: 37 %-ot megnézni, és az esetek 37 %-ában a legjobb."
+      },
+      "model": {
+        "intro": "A probléma, ahogy Ferguson megfogalmazza: n jelentkező, n ismert; holtverseny nélkül sorba rendezhetők a legjobbtól a legrosszabbig; véletlen sorrendben érkeznek, az n! sorrend mindegyike egyforma valószínűséggel; mindegyiket elfogadják vagy végleg elutasítják, és a döntés csak attól függhet, hogyan áll a jelentkező az eddigiek között. A cél mind közül a legjobb. Ha az utolsóig egyiket sem fogadják el, az utolsót fogadják el, mint Gardner cédulajátékában; a legjobbra vonatkozó esélyen ez nem változtat.",
+        "chance": "A szabály az első r − 1 jelentkezőt csak megnézi, aztán elfogadja az elsőt, aki jobb minden korábbinál. A legjobb 1/n valószínűséggel érkezik k-adikként, és a szabály elfogadja, ha az előtte érkező k − 1 közül a legjobb az első r − 1 között volt (Ferguson, 3. egyenlet).",
+        "numbers": "100 jelentkezőből 10 csak megnézve: 23,5 %. 37 megnézve: 37,1 %, ennél több nem érhető el. A csúcs lapos: 25-től 49-ig minden 35 % fölött marad.",
+        "threshold": "Még egy jelentkezőt megnézni addig éri meg, amíg az r + 1-től vett összeg nagyobb 1-nél; a legjobb szabály az első olyan helytől csap le, ahol már nem az (Ferguson 4. egyenlete).",
+        "table": "Három jelentkező: egyet megnézni, aztán lecsapni, 1/2. Nyolc: 3-at megnézni, 41,0 %. Tizenegy – ennyi jelöltet vett számba Johannes Kepler, amikor második feleséget keresett: az ötödiktől lecsapni, és Kepler az ötödiket választotta (Ferguson 1989). Húsz: 7-et megnézni, 38,4 %. Ezer: 368, 36,82 %.",
+        "limit": "Nagyon sok jelentkezőnél az összegből integrál lesz, x a csak megnézettek aránya (Ferguson 1989). A csúcson x = 1/e, és az esély szintén 1/e.",
+        "limit_numbers": "1/e = 36,79 %. Véges sok jelentkezőnél a legjobb esély ennél nagyobb: 100-nál 37,1 %, 1000-nél 36,82 %. Ha a 100 jelentkező negyedét–felét csak megnézi, az esély ln 2/2 = 34,7 % fölött marad (német Wikipédia).",
+        "two_intro": "Ha a második legjobb is nyer, megéri később eddigi második legjobbat is elfogadni. Hogy mennyit ér az elfogadás, az csak az eddigiek közötti helyezéstől függ (Ferguson, §2.2 és 3. feladat).",
+        "worth": "Mennyit ér a k-adikat elfogadni, ha ő az eddigi legjobb vagy második legjobb: annak esélye, hogy mind közül a két legjobb egyike. Csak a legjobbra w_k(1) = k/n és w_k(2) = 0.",
+        "two_numbers": "100 jelentkezőből 34-et megnézni, aztán eddigi legjobbat elfogadni, a 67. jelentkezőtől pedig eddigi második legjobbat is: 57,96 %. Nagyon sok jelentkezőnél 57,36 %, Ferguson y = 2/3 értékével és az egyenletéből adódó x = 0,3470 értékkel (nála nyomtatásban ,3475 áll; az esély, ,574, helyes). Az egyszerű szabály 37-tel az esetek 51,0 %-ában kapja meg a két legjobb egyikét, a második legjobbat egymagában nagyon sok jelentkezőnél 1/e² = 13,5 %-ban (német Wikipédia)."
+      },
+      "computed": {
+        "system": "Az eddigiek közötti helyezések nem függnek egymástól: a k-adik 1/k valószínűséggel az első k közül a legjobb, 1/k-val a második legjobb, és így tovább (Ferguson). Egy szabály a k-adiknál az 1–a_k helyezéseket fogadja el: amíg csak megnéz, egyiket sem, aztán az 1-et, később az 1-et és a 2-t, az utolsónál mindet.",
+        "product": "A szabály annak az esélyével jut el a k-adikig, hogy előtte egyiknél sem csapott le, ez esélyek szorzata; ezután minden megengedett helyezésnél 1/k-val fogadja el, mindegyiket a maga értékével.",
+        "backward": "A legjobb szabály visszafelé: a k-adik után folytatni annyit ér, mint C_k, a következő jelentkező helyezései fölötti átlaga annak, ami az elfogadás és a folytatás közül többet ér. Ott fogad el, ahol az elfogadás legalább annyit ér, mint a folytatás.",
+        "solved": "Mindkettő összeg a sor n helyére, időlépések nélkül; az oldal és a szerver ugyanazokat az összegeket számolja. Csak a legjobbra a visszafelé számolás pontosan Ferguson 4. egyenletét adja, és mindkét célt legfeljebb hat jelentkező minden sorrendjén ellenőriztük.",
+        "rounds": "Egy kör Fisher és Yates módszerével keveri össze az 1–n helyezéseket, a véletlenszámok a Mulberry32 generátorból és egy kezdőértékből jönnek, a böngészőben bitről bitre ugyanúgy, mint a szerveren. Az oldal első körének kezdőértéke 1960, Gardner rovatának éve; az ezer kör a mostani körtől kezdődő kezdőértékekkel fut.",
+        "left_out": "Kimaradt: jelentkezők, akik visszalépnek, vagy akiket vissza lehet hívni (Kepler újra megkérdezte a negyediket, és ő nemet mondott); egy előre nem ismert szám; maguknak a jelentkezőknek az értéke, ha az eloszlása ismert (akkor több érhető el, Gilbert és Mosteller szerint); a megnézés költsége."
+      },
+      "symbols": {
+        "P": "esély a legjobb megszerzésére",
+        "n": "a jelentkezők száma",
+        "r": "az első jelentkező, aki elfogadható",
+        "k": "a jelentkező sorszáma a sorrendben",
+        "r1": "a legjobb szabály küszöbe",
+        "x": "a csak megnézettek aránya",
+        "t": "a jelentkezők aránya az adott sorszámig",
+        "e": "Euler-féle szám, 2,71828",
+        "w": "a k-adik elfogadásának értéke, ha helyezése x az eddigiek között",
+        "place": "helyezés az eddigiek között",
+        "Prule": "a szabály esélye a cél elérésére",
+        "a": "helyezések, amelyeket a szabály a k-adiknál elfogad",
+        "j": "k előtti sorszám",
+        "C": "a folytatás értéke a k-adik után"
+      }
+    },
+    "checks": {
+      "cases": {
+        "secretary": {
+          "three": {
+            "title": "Három jelentkező: 1/2",
+            "setting": "Három jelentkező, az első csak megnézve, nyerés a legjobbal.",
+            "reads": "A német Wikipédia végigszámolja az 1, 2, 3 minőségek hat sorrendjét: az elsőt elutasítják, a másodikat elfogadják, ha jobb az elsőnél, különben a harmadikat. A legjobbat az (1,3,2), a (2,3,1) és a (2,1,3) sorrendben kapja meg, 6 esetből 3-ban: 1/2. Ferguson táblázata: n = 3, r₁ = 2, ,500.",
+            "why": "Ellenőrzi az oldal jelentkezőről jelentkezőre összegzett esélyét mind a hat sorrend kézi leszámolásával szemben."
+          },
+          "kepler": {
+            "title": "Kepler tizenegy jelöltje: az ötödiktől",
+            "setting": "Tizenegy jelentkező, a legjobb szabály: négy csak megnézve.",
+            "reads": "Ferguson 1989: a tizenegy jelölt közül, akiket Johannes Kepler számba vett, végül az ötödik mellett döntött, és n = 11-re az esély maximuma r = 5-nél van. Ferguson 4. egyenlete: r₁ a legkisebb olyan r, amelyre az 1/(k − 1) tagok összege k = r + 1-től n-ig legfeljebb 1.",
+            "why": "Ellenőrzi az oldal visszafelé számolását Ferguson negyedik egyenletével szemben, törtekben: k = 6-tól összegezve 0,8456, k = 5-től 1,0956, tehát r₁ = 5."
+          },
+          "hundred": {
+            "title": "Száz jelentkező: 37,1043 %",
+            "setting": "Száz jelentkező, 37 csak megnézve, nyerés a legjobbal.",
+            "reads": "Ferguson 1989, 2.1. egyenlet: az esély a legjobbra φ_n(r) = ((r − 1)/n)·Σ 1/(j − 1), ahol j r-től n-ig fut; nagy n-re az a legjobb, ha kivárja, amíg nagyjából 37 %-ukat meghallgatta, és így szintén nagyjából 37 %-ban nyer. A Wikipédia a megoldást 37 %-os szabálynak nevezi.",
+            "why": "Ellenőrzi az oldal jelentkezőről jelentkezőre szorzatként számolt esélyét Ferguson törtekben számolt összegével szemben; ennek legnagyobb értéke mind a száz r közül r = 38-nál van: 0,371043."
+          },
+          "limit": {
+            "title": "Ezer jelentkező: közel 1/e-hez",
+            "setting": "Ezer jelentkező, a legjobb szabály: 368 csak megnézve.",
+            "reads": "Ferguson 1989, 2.2. és 2.3. egyenlet: ha n a végtelenhez tart, az összegből az x·∫ dt/t integrál lesz x-től 1-ig = −x·log x, a legjobb x = 1/e = ,367879 értékkel és 1/e legjobb eséllyel. Könyvében: e⁻¹ = 36,8 %-ot elengedünk, és nagyjából e⁻¹ eséllyel nyerünk.",
+            "why": "Ellenőrzi az oldal legjobb esélyét 1000 jelentkezőnél (0,368196) a határértékkel szemben: 0,086 %-kal fölötte van; egy ezred megengedett, az 1/n lépés, amellyel az összeg megközelíti az integrált."
+          },
+          "two_best": {
+            "title": "A két legjobb egyike: 57,9561 %",
+            "setting": "Száz jelentkező, nyerés a két legjobb egyikével: 34 csak megnézve, a 67. jelentkezőtől második legjobb is.",
+            "reads": "Ferguson 3. feladata (Gilbert és Mosteller nyomán): a legjobb szabály r − 1-ig csak megnéz, r-től s − 1-ig eddigi legjobbat fogad el, s-től legjobbat vagy második legjobbat. Az esély a legjobbra ((r − 1)/n)·[Σ 1/(k − 1) r-től s − 1-ig + (s − 2)·Σ 1/((k − 1)(k − 2)) s-től n-ig], a második legjobbra ((r − 1)/n)·[(1/(n − 1))·Σ (n − k)/(k − 1) + (s − 2)·Σ 1/((k − 1)(k − 2))]. Nagyon sok jelentkezőnél: y = 2/3, az esély ,574.",
+            "why": "Ellenőrzi az oldal visszafelé számolását Ferguson két összegével szemben, minden r ≤ s párra törtekben számolva: a legjobb pár r = 35, s = 67, az esély 0,579561."
+          },
+          "rounds": {
+            "title": "Ezer kör: 372-szer a legjobb",
+            "setting": "Száz jelentkező, 37 csak megnézve: 1000 kör az oldal első kezdőértékétől (1960).",
+            "reads": "Ferguson N_r szabálya: az első r − 1 elutasítása, aztán a következő elfogadása, aki az eddigi legjobb. Esélye ((r − 1)/n)·Σ 1/(k − 1), 100 jelentkezőnél r = 38-ra: 0,371043.",
+            "why": "Ellenőrzi az oldal lejátszott köreit a pontos eséllyel szemben: 1000-ből 372 0,26 %-kal van fölötte; három standard hiba megengedett, egyenként √(0,371·0,629/1000) = 0,0153, ez az esély 12,4 %-a."
+          }
+        }
+      },
+      "symbols": {
+        "secretary_P": "esély a legjobb megszerzésére a szabállyal",
+        "secretary_n": "a jelentkezők száma",
+        "secretary_r": "az első jelentkező, aki elfogadható",
+        "secretary_k": "a jelentkező sorszáma",
+        "secretary_r1": "a legjobb szabály küszöbe",
+        "secretary_phi": "Ferguson esélye a legjobbra",
+        "secretary_j": "a jelentkező sorszáma",
+        "secretary_x": "a csak megnézettek aránya, r/n határértéke",
+        "secretary_t": "arány a j sorszámig, j/n határértéke",
+        "secretary_s": "az első jelentkező, akinél második legjobb is elfogadható",
+        "secretary_P2": "esély a két legjobb egyikére",
+        "secretary_hat": "a legjobbal zárult körök aránya",
+        "secretary_W": "a legjobbal zárult körök",
+        "secretary_R": "a körök száma",
+        "secretary_sigma": "az arány standard hibája"
+      }
+    }
+  }
+}

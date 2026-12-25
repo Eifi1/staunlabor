@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "teacup": {
+      "at": {
+        "cylinder": "Ein Glaszylinder voll Wasser, auf seinem Boden farbige Blättchen, etwas schwerer als Wasser. Man kann das Wasser in Drehung versetzen und den Zylinder stehen lassen, oder den Zylinder selbst drehen und wieder anhalten.",
+        "stir": "Dreht sich das Wasser über dem stehenden Boden, wie Tee nach dem Umrühren, so wandern die Blättchen in die Mitte des Bodens, nicht an den Rand, wohin das Drehen sie zu schleudern scheint. Dreht sich der Zylinder und das Wasser kommt erst nach, so wandern sie hinaus an die Wand.",
+        "einstein": "Albert Einstein erklärte mit der Teetasse 1926, warum Flüsse Mäander bilden und an der Aussenseite ihrer Biegungen das Ufer abtragen."
+      },
+      "view": {
+        "top": "Der Zylinder von oben: der Boden mit den Blättchen, Marken am Rand, die sich mit dem Zylinder drehen, Punkte auf dem Wasser, die sich mit dem Wasser drehen, und Pfeile für die Strömung am Boden",
+        "side": "Der Zylinder im Schnitt von der Seite: das Wasser, die Grenzschicht am Boden dicker gezeichnet, Pfeile für die Strömung in ihr und darüber und die Blättchen auf dem Boden"
+      },
+      "play": {
+        "title": "Umrühren und drehen",
+        "hint": "«Umrühren» setzt das Wasser in Drehung, der Zylinder steht still: wie Tee nach dem Löffel. «Zylinder drehen» dreht ihn, und das Wasser kommt erst nach; «Zylinder anhalten» hält ihn an, und das Wasser dreht sich weiter. «Neu verteilen» legt die Blättchen wieder aus. Die Blättchen sind grösser gezeichnet, als sie sind.",
+        "stir": "Umrühren",
+        "turn": "Zylinder drehen",
+        "brake": "Zylinder anhalten",
+        "scatter": "Neu verteilen",
+        "top": "Von oben. Pfeile: wohin das Wasser am Boden die Blättchen schiebt.",
+        "side": "Im Schnitt. Die Grenzschicht am Boden ist {{times}}-mal dicker gezeichnet; gestrichelt der Weg hinunter an der Wand, den das Modell nicht rechnet.",
+        "speed": "Drehzahl beim Umrühren und des Zylinders",
+        "speed_hint": "Gilt für das nächste «Umrühren»; ein drehender Zylinder dreht sich sofort so schnell.",
+        "rpm_unit": "U/min",
+        "depth": "Wassertiefe",
+        "depth_hint": "Je tiefer das Wasser, desto länger dreht es sich weiter: Die Reibung am Boden muss mehr Wasser bremsen.",
+        "status": {
+          "still": "Wasser und Zylinder stehen still. Rühren Sie um, oder drehen Sie den Zylinder.",
+          "stirred": "Das Wasser dreht sich schneller als der Boden: Am Boden strömt es nach innen, und wo es stärker zieht, als die Reibung hält, wandern die Blättchen zur Mitte.",
+          "spun": "Der Zylinder dreht sich schneller als das Wasser: Am Boden strömt es nach aussen, und wo es stärker zieht, als die Reibung hält, wandern die Blättchen an die Wand.",
+          "together": "Wasser und Zylinder drehen sich gleich schnell: Am Boden strömt nichts mehr, und die Blättchen bleiben liegen."
+        }
+      },
+      "figures": {
+        "water": "Drehzahl des Wassers",
+        "cup": "Drehzahl des Zylinders",
+        "layer": "Dicke der Grenzschicht δ",
+        "spin": "Abklingzeit τ bei der eingestellten Drehzahl",
+        "inflow": "Strömung am Boden beim Rand, nach innen",
+        "upflow": "Aufströmen aus der Grenzschicht",
+        "since": "Seit dem letzten Druck"
+      },
+      "chart": {
+        "rotation_hint": "Wie schnell sich das Wasser und der Zylinder seit dem letzten Druck drehen, aus den geschlossenen Formeln; senkrecht: jetzt und die Abklingzeit τ.",
+        "water": "Wasser",
+        "cup": "Zylinder",
+        "rate": "Drehzahl",
+        "time": "Zeit seit dem Druck",
+        "now": "jetzt",
+        "along": "mit der Drehung",
+        "inward": "nach innen",
+        "share": "Anteil an der Geschwindigkeit des Wassers über dem Boden",
+        "height": "Höhe über dem Boden, in Dicken der Grenzschicht z/δ",
+        "hint": "Die Strömung in der Grenzschicht gegenüber dem Boden, als Anteil der Geschwindigkeit des Wassers darüber: mit der Drehung (steigt vom Boden an und schiesst über 1 hinaus) und nach innen (am schnellsten bei π/4, null bei π)."
+      },
+      "model": {
+        "intro": "Wasser, das sich dreht, braucht einen Schub zur Mitte, um auf seinen Kreisen zu bleiben. Diesen Schub gibt der Druck: Er steigt nach aussen an, umso steiler, je schneller sich das Wasser dreht.",
+        "pressure": "Der Druck steigt mit dem Abstand von der Achse, gerade so steil, dass er das Wasser auf seinen Kreisen hält.",
+        "floor": "Am Boden haftet das Wasser. In einer dünnen Schicht darüber, der Grenzschicht, dreht es sich langsamer; der Druck von oben drückt aber gleich stark. So schiebt er das langsamere Wasser nach innen (Einstein 1926). Im linearen Modell (nach Ekman, wie es Greenspan und Davidson & Pothérat nehmen) hat die Schicht eine Dicke, die nur von der Zähigkeit und der Drehung abhängt:",
+        "thickness": "Die Dicke der Grenzschicht: bei 30 Umdrehungen pro Minute 0.57 mm. Ω ist die Drehung, die den Rahmen setzt: die des Zylinders, solange er sich dreht, sonst die des Wassers.",
+        "spiral": "Die Strömung in der Grenzschicht gegenüber dem Boden. Am Boden läuft sie 45° nach innen gegen die Drehung des Wassers geneigt; nach innen strömt sie am schnellsten in der Höhe π/4·δ, mit 0.32 der Geschwindigkeit des Wassers über dem Boden; in der Höhe π·δ läuft sie wieder parallel zum Wasser darüber. Dreht sich der Boden schneller als das Wasser, ist Δ negativ, und alles läuft umgekehrt: nach aussen.",
+        "upflow": "Was nach innen strömt, steigt auf: Aus der Grenzschicht strömt Wasser mit w ins Wasser darüber (bei 30 Umdrehungen pro Minute 1.78 mm/s), oben wieder nach aussen und an der Wand hinunter. Bödewadts genaue Grenzschicht schickt etwa 35 % mehr hinauf (1.349 statt 1); dieses Modell lässt das weg.",
+        "slows": "Das aufsteigende Wasser trägt Wasser von innen nach aussen; es behält seinen Drehimpuls und dreht sich dort langsamer: So bremst die Grenzschicht das ganze Wasser. Steht der Zylinder, wird die Schicht dicker, je langsamer sich das Wasser dreht, und das Bremsen lässt nach (Davidson & Pothérat):",
+        "spin_down": "Umgerührtes Wasser im stehenden Zylinder: Bei 30 Umdrehungen pro Minute und 10 cm Wasser ist τ = 56 s; nach 47 s dreht es sich halb so schnell, nach 56 s mit 4/9 (13.3 U/min), nach einer Minute mit 12.8 U/min.",
+        "spin_up": "Dreht sich der Zylinder, holt das Wasser auf, mit der Abklingzeit von Greenspan und Howard bei der Drehung des Zylinders; nach τ hat das Wasser 63 % seines Rückstands aufgeholt. Die Tiefe H tritt an die Stelle der halben Höhe ihres Behälters zwischen zwei Scheiben: Die freie Oberfläche wirkt wie eine Symmetrieebene.",
+        "flakes": "Die Blättchen liegen in der Grenzschicht am Boden (Annahme: ihre Mitte 0.1 mm über dem Boden). Ein Blättchen geht mit dem Wasser auf seiner Höhe, langsamer um das, was seine Reibung am Boden wegnimmt (Annahme: 2 mm/s); wo das Wasser dort langsamer ist, bleibt es liegen. Das ist ein vereinfachtes Modell, kein gemessenes.",
+        "flake": "Die Geschwindigkeit eines Blättchens über dem Boden: in der Richtung des Wassers auf seiner Höhe, um u_s langsamer. Umgerührt sind so alle Blättchen nach 10 s weniger als 5 mm von der Mitte entfernt; ein Blättchen 9 cm draussen ist nach 5.9 s noch 1 cm von der Mitte entfernt. Im gedrehten Zylinder liegen nach 20 s alle an der Wand.",
+        "left_out": "Was das Modell weglässt: die Grenzschicht an der Wand, in der das Wasser hinunterströmt und die in einem engen Zylinder mitbremst; die Wirbel eines echten Umrührens; die Wellen und die Mulde der Oberfläche, die es als eben nimmt; Bödewadts genaues Profil, dicker und mit stärkerem Aufströmen als das lineare; wie das Wasser eines angedrehten Zylinders wirklich nachkommt, von der Wand her nach innen (Wedemeyer 1964), wo das lineare Gesetz es überall zugleich aufholen lässt; das Gewicht der Blättchen über ihre Reibung hinaus, ihre Trägheit und wie sie in der Mitte übereinander zu liegen kommen."
+      },
+      "symbols": {
+        "p": "Druck",
+        "r": "Abstand von der Achse",
+        "rho": "Dichte des Wassers",
+        "omega": "Drehgeschwindigkeit des Wassers über der Grenzschicht",
+        "delta": "Dicke der Grenzschicht",
+        "nu": "kinematische Zähigkeit des Wassers, bei 20 °C 1.00 mm²/s",
+        "Omega": "Drehgeschwindigkeit, die den Rahmen setzt: des Zylinders, wenn er sich dreht, sonst des Wassers",
+        "ur": "Strömung in der Grenzschicht nach aussen, negativ nach innen",
+        "utheta": "Strömung in der Grenzschicht mit der Drehung, gegenüber dem Boden",
+        "Delta": "wie viel schneller sich das Wasser dreht als der Boden",
+        "z": "Höhe über dem Boden",
+        "Omegac": "Drehgeschwindigkeit des Zylinders",
+        "w": "Aufströmen aus der Grenzschicht",
+        "omega0": "Drehgeschwindigkeit des Wassers beim Druck",
+        "t": "Zeit seit dem Druck",
+        "tau": "Abklingzeit",
+        "H": "Wassertiefe",
+        "vf": "Geschwindigkeit eines Blättchens über dem Boden",
+        "uzf": "Strömung gegenüber dem Boden auf der Höhe der Mitte des Blättchens",
+        "zf": "Höhe der Mitte eines Blättchens, 0.1 mm",
+        "us": "was die Reibung von der Geschwindigkeit wegnimmt, 2 mm/s",
+        "rf": "Abstand eines Blättchens von der Achse",
+        "theta": "Winkel eines Blättchens um die Achse",
+        "vfparts": "Geschwindigkeit eines Blättchens nach aussen und mit der Drehung"
+      },
+      "computed": {
+        "system": "Das Wasser über der Grenzschicht dreht sich als Ganzes; was die Grenzschicht nach oben schickt, bremst es oder treibt es an. Eine Differentialgleichung erster Ordnung für seine Drehgeschwindigkeit:",
+        "water": "Steht der Zylinder, so ist Ω = ω, und die Gleichung lautet dω/dt = −ω·√(νω)/H; sie lässt sich trennen und gibt ω₀/(1 + t/2τ)². Dreht er sich, ist sie linear und gibt die Exponentialfunktion.",
+        "closed": "Beides wird nicht schrittweise gerechnet, sondern geschlossen: die Drehung des Wassers, die Grenzschicht und die Strömung darüber zu jedem Zeitpunkt. Schrittweise gerechnet werden nur die Blättchen:",
+        "flakes": "Jedes Blättchen bewegt sich nach aussen und um die Achse; zu seinem Gleiten über den Boden kommt die Drehung des Zylinders.",
+        "steps": "Die Seite rechnet die Blättchen mit dem klassischen Runge-Kutta-Verfahren in Schritten von höchstens 1/60 s, auch im schnellen Tempo, genau wie der Server; ein Blättchen, das die Wand erreicht, bleibt dort.",
+        "check": "Die Zahlen der Seite rechnet der Browser mit einer Übertragung des Servercodes, die die Tests Zahl für Zahl mit ihm vergleichen."
+      },
+      "sweet": {
+        "intro": "Der Trick: Das Drehen schleudert die Blätter nicht hinaus; es hält das Wasser auf Kreisen, und dafür steigt der Druck nach aussen an. Am Boden ist das Wasser langsamer und braucht weniger Schub, bekommt aber den vollen: Es wird nach innen geschoben und nimmt die Blätter mit.",
+        "now": "Bei {{rpm}} Umdrehungen pro Minute ist die Grenzschicht {{delta}} mm dick. Nach innen strömt es am schnellsten {{peak}} mm über dem Boden, am Rand anfangs mit {{inflow}} cm/s; ab {{parallel}} mm Höhe läuft das Wasser wieder parallel zum Wasser darüber.",
+        "spin": "Dreht sich der Boden schneller als das Wasser, ist es umgekehrt: Das Wasser am Boden wird mitgerissen, dreht sich schneller als das Wasser darüber und fliegt nach aussen. Deshalb wandern die Blättchen beim Andrehen des Zylinders an die Wand und beim Anhalten wieder in die Mitte.",
+        "rivers": "In einer Flussbiegung geschieht dasselbe: Am Grund strömt das Wasser zur Innenseite der Biegung, oben zur Aussenseite. Dort trägt das schnelle Wasser das Ufer ab, innen lagert sich Sand ab, und die Biegung wird immer stärker: So entstehen Mäander (Einstein 1926)."
+      }
+    },
+    "checks": {
+      "cases": {
+        "teacup": {
+          "floor": {
+            "title": "Am Boden 45° nach innen",
+            "setting": "Umgerührt mit 30 U/min, 10 cm Wasser; die Strömung eine millionstel Schichtdicke über dem Boden, auf halbem Weg zum Rand.",
+            "reads": "Die Ekman-Spirale am Boden: Dicht am Boden weicht die Strömung um 45 Grad von der Strömung darüber ab, zur Seite des tieferen Drucks (Wikipedia, «Ekman transport»; Davidson & Pothérat, Gl. 19). Einstein: Die Teeblättchen werden nach der Mitte der Tasse mitgenommen.",
+            "why": "Prüft, wohin die Strömung am Boden läuft: 45° nach innen gegen die Drehung des Wassers, auf 6·10⁻⁷ genau. Ein falsches Vorzeichen schickte die Blättchen hinaus."
+          },
+          "parallel": {
+            "title": "Wieder parallel: 1.78 mm über dem Boden",
+            "setting": "Umgerührt mit 30 U/min; auf halbem Weg zum Rand.",
+            "reads": "Bei z/d = π läuft die Strömung wieder in der Richtung der Strömung darüber (Wikipedia, «Ekman transport»), mit d = δ_Ω = (ν/Ω)^½ (Davidson & Pothérat).",
+            "why": "Prüft die Dicke der Grenzschicht über ihre Form: Die Höhe, in der die Seite keine Strömung nach innen oder aussen mehr zeigt, durch Halbieren gefunden, ist π·δ = 1.78 mm. Ein falscher Faktor √2 in δ verschöbe sie um 40 %."
+          },
+          "catch_up": {
+            "title": "Der angedrehte Zylinder: 56.32 s",
+            "setting": "Der Zylinder mit 30 U/min angedreht, das Wasser in Ruhe, 10 cm tief.",
+            "reads": "Die Aufholzeit nach Greenspan und Howard, T = (L²/νΩ)^½: die Zeit, bis das Wasser bis auf 1/e an die neue Drehung herangekommen ist; L ist die halbe Höhe ihres Behälters zwischen zwei Scheiben.",
+            "why": "Prüft, wann das Wasser der Seite noch um 1/e der Drehung des Zylinders zurückliegt: nach 56.32 s, auf 10⁻¹² gleich.",
+            "step": "Greenspan und Howard nehmen zwei Scheiben im Abstand 2L, mit einer Ekman-Schicht an jeder. Der Zylinder hat nur einen Boden; seine freie Oberfläche wirkt wie eine Symmetrieebene (so nehmen es Davidson & Pothérat). So steht die Wassertiefe H für L."
+          },
+          "spin_down": {
+            "title": "Umgerührt, eine Minute später: 12.77 U/min",
+            "setting": "Umgerührt mit 30 U/min, 10 cm Wasser, 60 s danach.",
+            "reads": "Davidson & Pothérat: Ω/Ω₀ = (1 + t/t_E)⁻², mit 1/t_E = ½·ε₀·Ω₀ und ε₀ = (ν/Ω₀W²)^½, W die Tiefe eines Beckens mit freier Oberfläche.",
+            "why": "Prüft, wie das Wasser der Seite langsamer wird: nach 60 s 12.77 statt 30 U/min, auf 10⁻¹² gleich. Ein exponentielles Abklingen gäbe 10.3 U/min."
+          },
+          "bodewadt": {
+            "title": "Das Aufströmen: 1.78 statt 2.40 mm/s",
+            "setting": "Umgerührt mit 30 U/min, im Augenblick des Umrührens.",
+            "reads": "Bödewadts genaue Grenzschicht schickt H∞ = 1.349 mal √(νΩ) nach oben; die lineare (Ekman-)Näherung unterschätzt H∞ um etwa 35 % (Davidson & Pothérat).",
+            "why": "Zeigt, wo das Modell der Seite vereinfacht: Es schickt 1.78 mm/s aus der Grenzschicht hinauf, Bödewadts Schicht 2.40 mm/s, 26 % weniger. Erlaubt sind 30 %: So weit liegt die lineare Näherung nach Davidson & Pothérat daneben."
+          },
+          "arrival": {
+            "title": "Ein Blättchen von 9 cm draussen: 5.86 s bis 1 cm",
+            "setting": "Umgerührt mit 30 U/min, 10 cm Wasser; ein Blättchen 9 cm von der Mitte.",
+            "reads": "Die Drehung des Wassers nach Davidson & Pothérat, die Strömung auf der Höhe des Blättchens nach der Ekman-Spirale, um 2 mm/s Reibung verringert: dr/dt = −e^(−ζ)·sin ζ·(ωr − u_s/m(ζ)).",
+            "why": "Prüft die Schritte der Seite: Ihr Blättchen, Bild für Bild gerechnet, erreicht 1 cm nach 5.86 s, wie die Rechnung von Hand mit sechzehnmal kleineren Schritten, auf 10⁻⁵ gleich.",
+            "step": "Keine Quelle rechnet ein Blättchen. Die Rechnung von Hand setzt die Quellen zusammen: ω(t) nach Davidson & Pothérat, ζ = z_f·√(ω/ν) mit δ = (ν/ω)^½, die Strömung nach innen e^(−ζ)·sin ζ und ihr Betrag m(ζ) = |1 − e^(−(1+i)ζ)| nach der Ekman-Spirale, und zieht die Reibung u_s vom Betrag ab. Sie rechnet dr/dt mit Runge-Kutta in Schritten von 1/960 s."
+          }
+        }
+      },
+      "symbols": {
+        "teacup_uv": "Strömung in der Grenzschicht gegenüber dem Boden, quer und längs",
+        "teacup_uvbar": "Strömung über der Grenzschicht",
+        "teacup_z": "Höhe über dem Boden",
+        "teacup_d": "Dicke der Ekman-Schicht",
+        "teacup_nuE": "Zähigkeit, hier die des Wassers",
+        "teacup_f": "Coriolis-Parameter, in einem Becken, das sich mit Ω dreht, 2Ω",
+        "teacup_nu": "kinematische Zähigkeit des Wassers",
+        "teacup_Omega": "Drehgeschwindigkeit, hier die des umgerührten Wassers",
+        "teacup_T": "Aufholzeit",
+        "teacup_L": "halbe Höhe des Behälters zwischen zwei Scheiben",
+        "teacup_H": "Wassertiefe",
+        "teacup_Omega_t": "Drehgeschwindigkeit des Wassers zur Zeit t",
+        "teacup_Omega0": "Drehgeschwindigkeit des Wassers beim Umrühren",
+        "teacup_t": "Zeit seit dem Umrühren",
+        "teacup_tE": "Reibungszeit einer linearen Ekman-Schicht",
+        "teacup_eps0": "Wurzel der Ekman-Zahl zu Beginn",
+        "teacup_W": "Tiefe des Beckens",
+        "teacup_winf": "Aufströmen aus der Grenzschicht",
+        "teacup_Hinf": "Aufströmen, geteilt durch √(νΩ)",
+        "teacup_r": "Abstand des Blättchens von der Achse",
+        "teacup_omega": "Drehgeschwindigkeit des Wassers",
+        "teacup_zeta": "Höhe der Mitte des Blättchens, geteilt durch die Schichtdicke",
+        "teacup_zf": "Höhe der Mitte des Blättchens über dem Boden, 0.1 mm",
+        "teacup_us": "was die Reibung von der Geschwindigkeit des Blättchens wegnimmt",
+        "teacup_m": "Betrag der Strömung in der Schicht, geteilt durch die Geschwindigkeit des Wassers darüber"
+      }
+    }
+  }
+}

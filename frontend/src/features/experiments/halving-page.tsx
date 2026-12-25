@@ -5,6 +5,7 @@ import type { HalvingRequest } from "@/shared/types/experiments";
 import { WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/halving";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HalvingColumn } from "./halving-column";
 import { HalvingComputed, HalvingModel, HalvingTrick } from "./halving-sections";
@@ -34,6 +35,7 @@ export function HalvingPage() {
   return (
     <ExhibitFrame
       exhibit="halving"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.halving.at.number")}</p>

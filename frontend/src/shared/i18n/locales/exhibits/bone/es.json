@@ -1,0 +1,201 @@
+{
+  "experiments": {
+    "bone": {
+      "at": {
+        "rod": "De una caja sale una varilla de metal. Un altavoz en su interior la hace temblar al ritmo de la música, pero quien está al lado casi no oye nada.",
+        "bite": "Muerda el extremo de la varilla: de repente la música suena fuerte, en medio de la cabeza. Si además se tapa los oídos, sobre todo los tonos graves suenan aún más fuertes.",
+        "why": "La varilla se mueve solo fracciones de micrómetro. Su extremo pequeño apenas empuja el aire, pero a través de los dientes sacude todo el cráneo, y el oído interno vibra con él."
+      },
+      "view_scene": "La caja con la varilla y una cabeza que escucha o muerde, con el nivel sobre el umbral de audición",
+      "view_chart": "El nivel sobre el umbral de audición en todos los tonos, por el aire, por los dientes y con los oídos tapados",
+      "view_trick": "La parte de una onda sonora que pasa de un material a otro, frente a la razón de sus impedancias",
+      "scene": {
+        "speaker": "Altavoz",
+        "above": "sobre el umbral de audición",
+        "below": "bajo el umbral de audición",
+        "at": "en el umbral de audición"
+      },
+      "chart": {
+        "caption": "Cuánto queda cada vía sobre el umbral de audición, en todos los tonos de la página, con la varilla tal como la ha ajustado. A trazos, el umbral; la línea vertical, su tono.",
+        "threshold": "Umbral",
+        "air": "Aire",
+        "teeth": "Dientes",
+        "plugged": "Oídos tapados",
+        "axis_f": "Tono (Hz)",
+        "axis_db": "dB sobre el umbral"
+      },
+      "trick": {
+        "caption": "Qué parte de una onda sonora pasa de un material a otro, en dB, frente a la razón de sus impedancias: toda si son iguales, cada vez menos cuanto más se alejan. Marcados: acero a agua, aire a agua, acero a aire.",
+        "steel_water": "Acero → agua",
+        "air_water": "Aire → agua",
+        "steel_air": "Acero → aire",
+        "axis_ratio": "Razón de las impedancias",
+        "axis_db": "transmitido (dB)"
+      },
+      "play": {
+        "title": "Escuchar y morder",
+        "hint": "Elija la vía hasta el oído: por el aire, por los dientes que muerden la varilla, o además con los oídos tapados. «Justo audible» ajusta el movimiento de la varilla para que la vía elegida quede exactamente en el umbral de audición.",
+        "just": "Justo audible",
+        "way": "Vía al oído",
+        "ways": {
+          "air": "Aire",
+          "teeth": "Dientes",
+          "plugged": "Oídos tapados"
+        },
+        "paths": {
+          "air": "Por el aire",
+          "teeth": "Por los dientes",
+          "plugged": "Por los dientes, oídos tapados"
+        },
+        "frequency": "Tono",
+        "frequency_hint": "La altura a la que vibra la varilla. Las tablas de los umbrales de audición van de 250 a 4000 Hz. Marcas: 500 Hz, como en esta página, y 1000 Hz.",
+        "amplitude": "Movimiento del extremo",
+        "amplitude_hint": "Cuánto se mueve el extremo de la varilla de un lado a otro, en nanómetros, millonésimas de milímetro. La marca: 100 nm, como en esta página.",
+        "diameter": "Grosor de la varilla",
+        "diameter_hint": "Cuanto más grueso el extremo, más aire empuja; a los dientes les da igual. La marca: 8 mm.",
+        "distance": "Distancia al oído",
+        "distance_hint": "A qué distancia está su oído del extremo de la varilla cuando escucha por el aire. La marca: 30 cm.",
+        "caption": "A la izquierda la caja con el altavoz y la varilla, a la derecha su cabeza: a distancia cuando escucha por el aire, los anillos intensos donde el sonido se oye; mordiendo, con la vía al oído interno a trazos; con un tapón cuando los oídos están tapados. Arriba a la derecha, el nivel sobre o bajo el umbral de audición.",
+        "status": {
+          "air_quiet": "A {{cm}} cm llegan {{spl}} dB, {{margin}} dB bajo el umbral de audición: no oye nada.",
+          "air_heard": "A {{cm}} cm llegan {{spl}} dB, {{margin}} dB sobre el umbral de audición: oye la varilla.",
+          "teeth_quiet": "Por los dientes la varilla empuja con {{force}} N, {{margin}} dB bajo el umbral de audición: todavía no se oye nada.",
+          "teeth_heard": "Por los dientes la varilla empuja el cráneo con {{force}} N: {{margin}} dB sobre el umbral de audición.",
+          "plugged_quiet": "Los oídos tapados añaden {{occlusion}} dB, pero queda {{margin}} dB bajo el umbral de audición.",
+          "plugged_heard": "Los oídos tapados añaden {{occlusion}} dB: {{margin}} dB sobre el umbral de audición.",
+          "just": "Justo en el umbral de audición: por esta vía la varilla se oye apenas."
+        },
+        "spl_tile": "Sonido en el oído",
+        "force_tile": "Fuerza en los dientes",
+        "air_tile": "Aire, sobre el umbral",
+        "teeth_tile": "Dientes, sobre el umbral",
+        "plugged_tile": "Oídos tapados, sobre el umbral",
+        "air_nm_tile": "Audible en el aire desde",
+        "teeth_nm_tile": "Audible por los dientes desde",
+        "power_tile": "Potencia al aire"
+      },
+      "model": {
+        "intro": "La página compara tres vías de la varilla al oído interno, cada una como nivel sobre su umbral de audición: por el aire hasta un oído a cierta distancia, por los dientes que muerden la varilla, y además con los oídos tapados. El altavoz mantiene el movimiento de la varilla, sea lo que sea que la empuje.",
+        "air_intro": "El extremo de la varilla es un pequeño disco que empuja el aire de delante hacia adelante y hacia atrás. Pequeño frente a la longitud de onda, actúa como una fuente esférica simple (Leach): la presión sonora crece con la frecuencia y con el aire que el extremo desplaza cada segundo, y disminuye con la distancia.",
+        "source": "La presión sonora a la distancia r es la frecuencia angular por la densidad del aire por el caudal desplazado, dividido por 4π·r; el caudal es el área del extremo por su velocidad, en valor eficaz.",
+        "air_level": "El nivel es veinte veces el logaritmo decimal de la presión sobre 20 µPa. Se resta el umbral de audición de la ISO 389-7 para tonos puros, oídos con ambos oídos de frente, leído entre los valores de su tabla.",
+        "air_numbers": "La varilla de esta página tiene 8 mm de grosor, su extremo se mueve 100 nm a 500 Hz. A 30 cm llegan −5,0 dB; el umbral de audición allí es de 4,4 dB: 9,4 dB por debajo, no se oye nada.",
+        "power": "La potencia que el extremo envía al aire crece con el cuadrado del número de onda y del caudal (Wikibooks, para una esfera pequeña). Aquí son 0,34 pW, billonésimas de vatio.",
+        "teeth_intro": "Si se muerde la varilla, la cabeza tiene que moverse con ella. Empuja de vuelta con su impedancia mecánica, la fuerza entre la velocidad. Para el cráneo la midieron Håkansson y colegas (2020) a través de anclajes óseos, la mediana 1931 N·s/m a 250 Hz y todavía 119 N·s/m a 4 kHz. La página toma los dientes como el propio cráneo. El umbral es la fuerza que la ISO 389-3 da para el hueso detrás de la oreja; en los dientes es más o menos igual por debajo de 1 kHz (Stenfelt y Håkansson, 1999).",
+        "teeth": "La fuerza es la impedancia del cráneo por la velocidad de la varilla. Su nivel es veinte veces el logaritmo decimal de la fuerza sobre 1 µN, y se resta la fuerza umbral de la ISO 389-3, leída entre los valores de su tabla.",
+        "teeth_numbers": "A 500 Hz el cráneo empuja de vuelta con 743 N·s/m: la varilla empuja con 0,165 N, 104,4 dB sobre 1 µN; el umbral está en 58,0 dB, 46,4 dB por debajo. Así los dientes van 55,8 dB por delante del aire: por el aire la varilla tendría que moverse 616 veces más para oírse justo.",
+        "plug_intro": "Los oídos tapados hacen más fuerte el sonido que viene del hueso, sobre todo los graves: las paredes del conducto auditivo vibran con él y envían sonido dentro, y el tapón lo retiene (Wikipedia, «Occlusion effect»). Aazh y colegas (2005) hallaron 27,1 dB más a 250 Hz y 4,7 dB a 2 kHz (según Wang, Stenfelt y colegas, 2022). La página traza una recta entre ambos en el logaritmo de la frecuencia hasta llegar a cero a 3,09 kHz; por encima, nada.",
+        "plug": "Con los oídos tapados se suma al nivel por los dientes el efecto de oclusión O(f): 27,1 dB a 250 Hz, 7,47 dB menos por octava, nunca por debajo de cero.",
+        "plug_numbers": "A 500 Hz son 19,6 dB: 66,0 dB sobre el umbral de audición.",
+        "media_intro": "Detrás está la impedancia, lo fácil que un material cede ante una onda sonora: la densidad por la velocidad del sonido. Cuando una onda llega a un material de otra impedancia, la mayor parte se refleja (Moore).",
+        "media": "La parte de la intensidad que pasa es cuatro veces el producto de ambas impedancias dividido por el cuadrado de su suma: toda si son iguales, cada vez menos cuanto más se alejan, igual en ambos sentidos.",
+        "media_numbers": "El aire a 20 °C tiene 413,3 Pa·s/m, el agua 1,48 MPa·s/m y los tejidos blandos algo parecido (Physclips): del aire al agua pasa el 0,112 %, 29,5 dB menos. El acero, 7700 kg/m³ a 6000 m/s (Wikipedia), da al aire el 0,0036 %, 44,5 dB menos, y al agua el 12 %."
+      },
+      "computed": {
+        "system": "Aquí nada cambia con el tiempo: la página calcula fórmulas cerradas, las mismas en el navegador que en el motor de cálculo. Los umbrales de audición y la impedancia salen de tablas; entre dos valores la página lee sobre una recta en el logaritmo de la frecuencia, la impedancia también en el logaritmo de su valor.",
+        "between": "Un valor y de la tabla entre los valores en f_k y f_k+1 está sobre la recta en el logaritmo de la frecuencia. Como cada nivel crece 20 dB por cada movimiento diez veces mayor, el movimiento que hace una vía justo audible es el ajustado por 10 elevado a menos una vigésima de su nivel sobre el umbral.",
+        "numbers": "A 1 kHz la varilla de esta página se oye por el aire a 30 cm desde un movimiento de 58,8 nm, por los dientes ya desde 0,088 nm, 666 veces menos. El extremo pequeño lleva mejor los agudos al aire: a 4 kHz la varilla de la página se oye también allí, 36,5 dB sobre el umbral.",
+        "left_out": "Se deja fuera: que el altavoz ceda cuando la cabeza empuja la varilla; las resonancias de la varilla y el sonido que emiten sus lados y la caja; la elasticidad de los dientes y la presión del mordisco; ecos y ruido en la sala, que tapa los sonidos débiles (un museo nunca está en silencio); que un tapón también amortigüe la vía por el aire (con tapón la página muestra solo el hueso); los pocos dB entre un oído y dos. El codo sobre la varilla con un dedo en el oído no se calcula: no se encontró fuente para ello."
+      },
+      "sweet": {
+        "trick": "El sonido pasa de un material a otro solo donde ambos ceden igual, donde sus impedancias encajan. El acero y el aire no encajan: el aire simplemente se aparta del extremo pequeño de la varilla en vez de dejarse comprimir. La cabeza no se aparta. Si muerde, la varilla sacude el cráneo, y el oído interno, que está en el cráneo, vibra con él. Al revés, el sonido del aire apenas entra en la cabeza: por eso el oído necesita el oído medio, y por eso la conducción ósea es de ordinario la vía más débil (Stenfelt y Goode, 2005).",
+        "numbers": "En la imagen: del acero de la varilla al aire pasaría el 0,0036 % de una onda, del aire al agua el 0,112 %, del acero al agua ya el 12 %."
+      },
+      "symbols": {
+        "p": "presión sonora en el oído, valor eficaz",
+        "omega": "frecuencia angular, 2π·f",
+        "rho0": "densidad del aire, 1,2041 kg/m³ a 20 °C",
+        "U": "caudal que desplaza el extremo",
+        "r": "distancia del extremo de la varilla al oído",
+        "a": "radio de la varilla",
+        "v": "velocidad del extremo, valor eficaz",
+        "d": "cuánto se mueve el extremo de un lado a otro",
+        "Lp": "nivel de presión sonora",
+        "Tf": "umbral de audición en el aire (ISO 389-7)",
+        "f": "frecuencia del tono",
+        "dL": "nivel sobre el umbral de audición",
+        "W": "potencia que va al aire",
+        "c": "velocidad del sonido en el aire, 343,21 m/s",
+        "k": "número de onda",
+        "F": "fuerza en los dientes, valor eficaz",
+        "Z": "impedancia mecánica del cráneo",
+        "LF": "nivel de fuerza",
+        "retfl": "fuerza umbral en el hueso (ISO 389-3)",
+        "O": "efecto de oclusión, lo que añaden los oídos tapados",
+        "T": "parte de la intensidad que pasa",
+        "Z12": "impedancias de los dos materiales",
+        "rho": "densidad de un material",
+        "y": "un valor de tabla: umbral de audición o fuerza umbral",
+        "fk": "frecuencias de los valores vecinos",
+        "dstar": "movimiento que hace una vía justo audible"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bone": {
+          "air_heard": {
+            "title": "Justo audible en el aire: 58,8 nm",
+            "setting": "La varilla de la página a 1 kHz, de 8 mm, el oído a 30 cm, por el aire; su movimiento ajustado para que se oiga justo.",
+            "reads": "Leach (Wikibooks): con ka menor que ½, un radiador pequeño actúa como una fuente esférica simple, p = ω·ρ₀·U₀/(4π·r). Wikipedia: el aire a 20 °C tiene una densidad de 1,2041 kg/m³. ISO 389-7: el umbral de audición para tonos puros, oídos con ambos oídos de frente, es de 2,4 dB a 1000 Hz.",
+            "why": "Comprueba el movimiento desde el que la página oye la varilla en el aire: 2,4 dB sobre 20 µPa son 26,4 µPa; a 30 cm eso requiere un caudal de 1,31·10⁻⁸ m³/s, en el extremo de 8 mm 0,261 mm/s: 58,8 nm de un lado a otro. Permitido: 10⁻⁹."
+          },
+          "teeth_heard": {
+            "title": "Justo audible por los dientes: 0,0883 nm",
+            "setting": "La varilla de la página a 1 kHz, mordida; su movimiento ajustado para que se oiga justo.",
+            "reads": "ISO 389-3: la fuerza umbral en el hueso detrás de la oreja es de 42,5 dB sobre 1 µN a 1000 Hz. Håkansson y colegas: la impedancia mecánica es la fuerza entre la velocidad; en el cráneo su mediana a 1 kHz es de 340 N·s/m. Stenfelt y Håkansson: los dientes y el hueso detrás de la oreja son más o menos igual de sensibles por debajo de 1 kHz.",
+            "why": "Comprueba el movimiento desde el que la página oye la varilla por los dientes: 42,5 dB sobre 1 µN son 133 µN; frente a 340 N·s/m son 0,392 µm/s: 0,0883 nm de un lado a otro. Permitido: 10⁻⁹."
+          },
+          "occlusion": {
+            "title": "Oídos tapados a 500 Hz: 19,63 dB más",
+            "setting": "La varilla de la página a 500 Hz, mordida, los oídos tapados.",
+            "reads": "Wang, Stenfelt y colegas según Aazh y colegas: con el conducto auditivo cerrado, el sonido del hueso sube 27,1 dB a 0,25 kHz y 4,7 dB a 2,0 kHz. ISO 389-3: por este efecto solo se pone un tapón por encima de 2000 Hz. Wikipedia: en las frecuencias bajas, con el conducto cerrado, domina el sonido que emiten sus paredes.",
+            "why": "Comprueba lo que la página suma con los oídos tapados a 500 Hz frente a la recta entre ambos puntos, a mano. Permitido: 10⁻¹².",
+            "step": "Ninguna fuente da un valor entre los dos puntos. La página traza una recta en el logaritmo de la frecuencia: 22,4 dB en tres octavas son 7,47 dB por octava, así que 27,1 − 7,47 = 19,63 dB a 500 Hz, una octava por encima de 250 Hz."
+          },
+          "power": {
+            "title": "Al aire: 0,343 pW",
+            "setting": "La varilla de la página a 500 Hz, por el aire.",
+            "reads": "Wikibooks (aeroacústica): una esfera que vibra, de radio a, con el caudal Q radia W = Q²·k²·Z₀/(4π·(1 + k²·a²)). Leach: un radiador con ka menor que ½ actúa como una esfera así.",
+            "why": "Comprueba la potencia que la página envía al aire frente a una esfera del radio de la varilla: Q = 1,12·10⁻⁸ m³/s, k·a = 0,0366, W = 3,43·10⁻¹³ W. La página omite 1 + k²·a² = 1,0013 y toma ρ₀·c = 413,26 en vez de 413,3 Pa·s/m: un 0,12 % más. Permitido: 0,5 %."
+          },
+          "air_water": {
+            "title": "Del aire al agua: 0,112 %",
+            "setting": "La varilla de la página; la parte la muestra el truco.",
+            "reads": "Moore: de un material de impedancia Z₁ a uno de Z₂ pasa la parte 4·Z₁·Z₂/(Z₁ + Z₂)² de la intensidad; del aire al agua solo unos 4/3500, casi 30 dB menos. Physclips: el agua tiene 1,48 MPa·s/m, los tejidos blandos algo parecido. Wikipedia: el aire a 20 °C tiene 413,3 Pa·s/m.",
+            "why": "Comprueba la parte que el truco muestra del aire al agua: 4 · 413,3 · 1,48·10⁶ / (1,48·10⁶ + 413,3)² = 0,001116, 29,5 dB menos. Permitido: 10⁻¹²."
+          },
+          "steel_air": {
+            "title": "Del acero al aire: 0,0036 %",
+            "setting": "La varilla de la página; la parte la muestra el truco.",
+            "reads": "Moore: la misma fórmula. Wikipedia: un acero típico de 7700 kg/m³ transmite ondas de presión a 6000 m/s; su impedancia es así de 46,2 MPa·s/m.",
+            "why": "Comprueba la parte que el truco muestra del acero de la varilla al aire: 4 · 46,2·10⁶ · 413,3 / (46,2·10⁶ + 413,3)² = 3,58·10⁻⁵, 44,5 dB menos. Permitido: 10⁻¹²."
+          }
+        }
+      },
+      "symbols": {
+        "bone_p": "presión sonora en el oído",
+        "bone_omega": "frecuencia angular",
+        "bone_rho0": "densidad del aire",
+        "bone_U": "caudal del extremo de la varilla",
+        "bone_r": "distancia al oído",
+        "bone_a": "radio de la varilla",
+        "bone_v": "velocidad del extremo de la varilla",
+        "bone_d": "movimiento del extremo de la varilla",
+        "bone_Tf": "umbral de audición en el aire (ISO 389-7)",
+        "bone_F": "fuerza en los dientes",
+        "bone_Z": "impedancia mecánica del cráneo",
+        "bone_retfl": "fuerza umbral (ISO 389-3)",
+        "bone_O": "efecto de oclusión",
+        "bone_f": "frecuencia",
+        "bone_W": "potencia al aire",
+        "bone_Q": "caudal",
+        "bone_k": "número de onda",
+        "bone_Z0": "impedancia del aire",
+        "bone_c": "velocidad del sonido",
+        "bone_T": "parte transmitida de la intensidad",
+        "bone_Z12": "impedancias de los dos materiales",
+        "bone_rho": "densidad"
+      }
+    }
+  }
+}

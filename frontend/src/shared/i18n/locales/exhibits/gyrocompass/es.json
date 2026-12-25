@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "gyrocompass": {
+      "at": {
+        "wheel": "Una rueda pesada da 20 000 vueltas por minuto. Su eje está horizontal dentro de un anillo, y ese anillo puede girar libremente alrededor de la vertical. No hay ningún imán.",
+        "north": "Al soltarlo, el eje se desvía despacio hacia un lado, pasa de largo del norte, vuelve y al final se queda apuntando al norte.",
+        "you": "Aquí elige usted el lugar de la Tierra y la velocidad de giro de la rueda. Y pone todo sobre un vehículo: entonces el eje ya no apunta exactamente al norte."
+      },
+      "view_scene": "A la izquierda, la rueda vista desde arriba sobre una rosa de los vientos, con su eje como flecha; a la derecha, la Tierra vista de lado con su giro en el lugar de la rueda",
+      "view_chart": "Hacia dónde apunta el eje con el paso del tiempo: oscila alrededor de su posición de reposo y se calma",
+      "view_turns": "Tres ruedas en el mismo lugar: una quieta, otra que vuela al norte y otra al oeste; las flechas muestran el giro debido a la Tierra, el debido al viaje y la suma",
+      "letters": {
+        "north": "N",
+        "east": "E",
+        "south": "S",
+        "west": "O"
+      },
+      "scene": {
+        "axle": "Eje: {{n}}",
+        "rest": "Reposo: {{n}}",
+        "real": "en tiempo real",
+        "fast": "10 veces más rápido"
+      },
+      "chart": {
+        "axis_time": "Tiempo, segundos",
+        "caption": "La dirección del eje desde que se soltó o desde el último cambio. Fina, cómo seguirá oscilando; a trazos, la posición de reposo."
+      },
+      "turns": {
+        "stands": "quieta",
+        "to_north": "hacia el norte",
+        "to_west": "hacia el oeste",
+        "off": "a {{n}}° del norte",
+        "nothing": "sin norte",
+        "caption": "Tres ruedas a 47° de latitud vistas desde arriba, con el norte arriba. Fina, la parte de la Tierra, junto a la del viaje; gruesa, la suma, que es la que sigue el eje. A la derecha, las dos se anulan."
+      },
+      "play": {
+        "title": "Rueda, lugar y viaje",
+        "hint": "Mire cómo el eje encuentra el norte. Después acerque la latitud al polo o vuele a 900 km/h.",
+        "tempo": "Reloj",
+        "tempo_real": "Tiempo real",
+        "tempo_fast": "10 veces más rápido",
+        "caption": "A la izquierda, la rueda desde arriba: la flecha es el eje, a trazos su posición de reposo, y la flecha del borde es el viaje. A la derecha, la Tierra de lado: fino, su giro; gruesa, la parte que va a lo largo del suelo.",
+        "latitude": "Latitud",
+        "latitude_hint": "0° es el ecuador, 90° un polo, 47° Suiza. En el hemisferio sur todo es igual.",
+        "speed": "Velocidad del viaje",
+        "speed_hint": "Las marcas: un barco a 20 nudos, es decir 37 km/h, y un avión de línea a 900 km/h.",
+        "course": "Rumbo",
+        "course_hint": "0° es el norte, 90° el este, 180° el sur, 270° el oeste.",
+        "spin": "Giro de la rueda",
+        "spin_hint": "La rueda de un compás de barco de 1910 daba 20 000 vueltas por minuto.",
+        "damping": "Amortiguación",
+        "damping_hint": "Con qué fuerza un amortiguador frena la oscilación. Con 0 no acaba nunca.",
+        "start": "Soltar a",
+        "start_hint": "Hacia dónde apunta el eje al principio: 90° es el este, −90° el oeste.",
+        "earth_part": "Giro, parte hacia el norte",
+        "travel_part": "Giro, parte hacia el oeste",
+        "error": "Desvío del norte",
+        "no_north": "en el polo no hay norte",
+        "none": "nada orienta la rueda",
+        "period": "Una oscilación",
+        "period_note": "pequeña y sin amortiguar",
+        "settled": "En calma tras",
+        "settled_note": "con 1° de margen, desde que se suelta",
+        "settled_never": "no en 20 minutos",
+        "moment": "Mayor par",
+        "status": {
+          "swings": "El eje todavía oscila.",
+          "forever": "El eje oscila, y sin amortiguación no para nunca.",
+          "stands": "El eje ha quedado en reposo.",
+          "upside": "El eje apunta justo al revés de su posición de reposo. Ahí se sostiene como un lápiz sobre la punta: el menor empujón le da la vuelta.",
+          "north": "Su posición de reposo es el norte.",
+          "west": "Su posición de reposo está {{n}}° al oeste del norte. La culpa es del viaje.",
+          "east": "Su posición de reposo está {{n}}° al este del norte. La culpa es del viaje.",
+          "south": "Su posición de reposo es el sur: el vehículo va hacia el oeste más deprisa de lo que el suelo gira aquí hacia el este.",
+          "pole": "En el polo el suelo solo gira alrededor de la vertical. El eje horizontal no nota nada de eso, y aquí no hay norte.",
+          "nothing": "El eje se queda donde está, o gira sin rumbo hasta pararse."
+        }
+      },
+      "model": {
+        "turn_intro": "La Tierra gira 15° en una hora, y el suelo bajo la rueda gira con ella. Ese giro se puede descomponer en dos partes. Una hace girar el suelo alrededor de la vertical, como un plato giratorio. La otra lo inclina alrededor de una línea horizontal que apunta al norte: el horizonte este baja y el oeste sube.",
+        "turn": "La parte que va a lo largo del suelo. En el ecuador es todo el giro de la Tierra; en el polo, cero.",
+        "turn_numbers": "A 47° de latitud son 10,3° por hora a lo largo del suelo y 11,0° alrededor de la vertical. Como el anillo puede girar libremente alrededor de la vertical, la segunda parte no afecta a la rueda.",
+        "pull_intro": "La primera sí: la suspensión mantiene el eje horizontal y por eso lo inclina junto con el suelo. Una rueda que gira no cede sin más a esa imposición, sino que se desvía de lado. Su eje se acerca al eje alrededor del cual se la hace girar, es decir, al norte.",
+        "pull": "El par alrededor de la vertical. Es máximo cuando el eje apunta al este o al oeste y cero cuando apunta al norte. Si apunta al sur también es cero, pero allí la menor desviación crece.",
+        "pull_numbers": "La rueda pesa aquí 4,5 kg y mide 15 cm. A 47° de latitud eso da como mucho 1,4 milésimas de newton metro: tanto como 14 g en una palanca de 1 cm. Por eso la suspensión debe tener muy poco rozamiento.",
+        "gyroscope": "Cómo una rueda que gira se desvía de lado en vez de ceder lo muestra",
+        "period_intro": "Un par que crece con el desvío y siempre tira hacia atrás es lo que tiene un péndulo. Por eso el eje oscila a un lado y otro del norte.",
+        "period": "Lo que dura una oscilación pequeña sin amortiguación. En un disco delgado, el momento de inercia transversal al eje es la mitad del que tiene alrededor del eje. La masa y el tamaño de la rueda se cancelan; solo quedan el giro y la latitud.",
+        "period_numbers": "A 20 000 vueltas por minuto, una oscilación dura 11,4 s en el ecuador, 13,8 s a 47° de latitud, 27 s a 80° y 86 s a 89°. Hacia el polo la atracción es cada vez más débil.",
+        "travel_intro": "Quien viaja por la Tierra redonda también gira: ir hacia el norte inclina el suelo hacia delante, alrededor de una línea de este a oeste. La rueda no puede distinguir los dos giros. Sigue la suma.",
+        "travel": "A esta distancia del norte queda en reposo el eje, hacia el oeste si se viaja al norte. En el denominador está la rapidez con que el suelo se mueve hacia el este con la Tierra, más la parte del viaje hacia el este.",
+        "travel_numbers": "Un barco que va al norte a 20 nudos comete un error de 1,3° en el ecuador y de 1,9° a 47° de latitud. Con un avión a 900 km/h serían allí 38°. En los barcos el error se calcula a partir del rumbo, la velocidad y la latitud, y se descuenta.",
+        "real": "Un girocompás de verdad es mucho más lento que la rueda desnuda de este cálculo. De ella cuelgan la caja, el flotador y un peso: en el compás de barco de Anschütz de 1910, una oscilación sin amortiguar duraba en el ecuador unos 61 minutos, 334 veces más que con la rueda sola. Con su amortiguación, y desviado casi 45°, quedaba en reposo en menos de tres horas.",
+        "foucault": "También este péndulo delata el giro de la Tierra, pero por la otra parte, la que va alrededor de la vertical:"
+      },
+      "computed": {
+        "steps": "Un par que tira hacia la posición de reposo y un freno que crece con la rapidez: de ahí sale el movimiento del eje paso a paso, en pasos de como mucho una vigésima de segundo. Aquí φ se cuenta desde la posición de reposo.",
+        "motion": "A la izquierda, la inercia del eje a dejarse girar; a la derecha, la atracción y la amortiguación. Es la ecuación de un péndulo amortiguado.",
+        "chosen": "La rueda es la del compás de Anschütz de 1910, de 10 libras de peso y 6 pulgadas de diámetro, calculada como un disco simple. La amortiguación es elección nuestra: el control da c dividido por I⊥. Con 0,2 por segundo, el eje se calma con 1° de margen unos 45 s después del inicio.",
+        "left_out": "Se deja fuera: todo lo que gira junto con la rueda; que el eje de un barco se inclina un poco mientras busca, porque solo un peso lo mantiene horizontal; el rozamiento seco del cojinete, con el que el eje se quedaría atascado en cualquier sitio; el achatamiento de la Tierra; y los errores mientras un vehículo acelera o vira."
+      },
+      "sweet": {
+        "trick": "La rueda no busca el norte. Busca el eje alrededor del cual se hace girar su base, y quiere girar en el mismo sentido que ella. La base gira con la Tierra, cuyo eje va de sur a norte. Como la rueda debe quedar horizontal, apunta hacia ese eje lo mejor que puede: hacia el norte.",
+        "travel": "Por eso también se la puede engañar. Si se añade un segundo giro, sigue la suma. Quien vuela hacia el oeste a 1141 km/h a 47° de latitud anula justo el giro de la Tierra a lo largo del suelo, y la rueda ya no encuentra nada.",
+        "history": "Ya en el siglo XIX, Léon Foucault observó que un giróscopo de eje horizontal se orienta según el meridiano. Hermann Anschütz-Kaempfe solicitó en 1904 una patente de girocompás; quería ir al polo norte en submarino, y dentro de su casco de hierro una brújula magnética no sirve."
+      },
+      "symbols": {
+        "Omegah": "giro del suelo alrededor de una línea horizontal; en marcha se le suma el giro debido al viaje",
+        "Omega": "giro de la Tierra, 7,29 · 10⁻⁵",
+        "lambda": "latitud",
+        "M": "par alrededor de la vertical",
+        "I": "momento de inercia de la rueda alrededor de su eje",
+        "omega": "velocidad angular de la rueda",
+        "phi": "ángulo del eje respecto a su posición de reposo",
+        "m": "masa de la rueda, 4,54",
+        "r": "radio de la rueda, 0,0762",
+        "T": "duración de una oscilación pequeña",
+        "Iperp": "momento de inercia transversal al eje, en un disco delgado I/2",
+        "delta": "ángulo entre el norte y la posición de reposo, positivo hacia el oeste",
+        "v": "velocidad del viaje",
+        "C": "rumbo, contado de norte a este",
+        "R": "radio de la Tierra, 6,371 · 10⁶",
+        "c": "amortiguación"
+      }
+    },
+    "checks": {
+      "cases": {
+        "gyrocompass": {
+          "equator": {
+            "title": "En el ecuador: 11,4 s",
+            "setting": "Latitud 0°, 20 000 vueltas por minuto, sin amortiguación, soltado a 5° del norte.",
+            "reads": "La Universidad de California calcula 11,4 s para un disco delgado en el ecuador; Chalmers daba en 1920 unos once segundos.",
+            "why": "Comprueba el cálculo paso a paso: cuenta cuánto tarda el eje en llegar al norte, un cuarto de oscilación. La fuente cuenta una vuelta en 24 horas y redondea; el compás de aquí da 11,37 s."
+          },
+          "latitude": {
+            "title": "A 60°: 16,08 s",
+            "setting": "Latitud 60°, 20 000 vueltas por minuto, lo demás como al inicio.",
+            "reads": "A 60° de latitud solo queda la mitad del giro de la Tierra. Según la fórmula de Wikipedia, la oscilación dura entonces √2 veces lo que en el ecuador.",
+            "why": "Comprueba que la latitud entra por su coseno."
+          },
+          "ship": {
+            "title": "El barco: 2,5° de error",
+            "setting": "Latitud 60°, rumbo norte a 20 nudos, 37,04 km/h.",
+            "reads": "Chalmers da 2,5° para este viaje, y lo mismo dice la tabla del compás de Anschütz.",
+            "why": "Comprueba el error debido al viaje. A mano son 2,54°; la fuente redondea."
+          },
+          "fast": {
+            "title": "A 150 km/h: 5° de error",
+            "setting": "Ecuador, rumbo norte a 150 km/h.",
+            "reads": "La Wikipedia alemana da un error de 5° para 150 km/h.",
+            "why": "Comprueba el mismo error a otra velocidad y en el ecuador. A mano son 5,12°; la fuente redondea a grados enteros."
+          },
+          "moment": {
+            "title": "El tirón de la rueda: 2,3 mN·m",
+            "setting": "Ecuador, la rueda de 1910 a 20 000 vueltas por minuto, el eje hacia el este.",
+            "reads": "Chalmers da la fuerza en las unidades de su época: 145 granos en una palanca de una pulgada. Son 2,34 milésimas de newton metro.",
+            "why": "Comprueba el par. Como disco simple, la rueda da 2,01, un 14 % menos: la rueda real tiene probablemente más masa cerca del borde."
+          },
+          "damped": {
+            "title": "Tras una oscilación: 1,57°",
+            "setting": "Ecuador, amortiguación de 0,2 por segundo, soltado a 5° del norte; calculado tras 11,56 s.",
+            "reads": "Con amortiguación, cada oscilación se reduce en la misma proporción.",
+            "why": "Comprueba la amortiguación en el cálculo paso a paso: tras una oscilación completa, 5° se han quedado en 1,57°.",
+            "step": "Las oscilaciones pequeñas de un eje amortiguado son un coseno cuya amplitud se reduce como e elevado a menos la mitad de la amortiguación por el tiempo. La amortiguación alarga un poco la oscilación: al cuadrado de su frecuencia angular se le resta un cuarto del cuadrado de la amortiguación."
+          }
+        }
+      },
+      "symbols": {
+        "gyrocompass_T": "duración de una oscilación pequeña",
+        "gyrocompass_omega": "velocidad angular de la rueda",
+        "gyrocompass_Omega": "giro de la Tierra",
+        "gyrocompass_lambda": "latitud",
+        "gyrocompass_delta": "ángulo entre el norte y la posición de reposo",
+        "gyrocompass_v": "velocidad del viaje",
+        "gyrocompass_R": "radio de la Tierra",
+        "gyrocompass_M": "mayor par alrededor de la vertical",
+        "gyrocompass_m": "masa de la rueda",
+        "gyrocompass_r": "radio de la rueda",
+        "gyrocompass_phi": "desvío tras una oscilación",
+        "gyrocompass_phi0": "desvío al principio, 5°",
+        "gyrocompass_k": "amortiguación, 0,2",
+        "gyrocompass_Td": "duración de una oscilación amortiguada"
+      }
+    }
+  }
+}

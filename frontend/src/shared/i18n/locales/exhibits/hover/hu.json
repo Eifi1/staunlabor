@@ -1,0 +1,209 @@
+{
+  "experiments": {
+    "hover": {
+      "at": {
+        "table": "Egy asztal, amelynek lapja tele van finom lyukakkal. Alatta egy ventilátor levegőt fúj egy dobozba, és a levegő a lyukakon át felfelé áramlik. Korongokat tesznek rá: papírból, műanyagból, fémből.",
+        "lift": "Némelyik felemelkedik, és vékony légpárnán lebeg; mások fekve maradnak. Nem a súly számít, hanem a felületegységre jutó súly.",
+        "glide": "Meglökve a lebegő korong messzire siklik, mintha nem volna súrlódás. Mellette ugyanaz a korong levegő nélküli asztalon fekszik: rövid út után megáll."
+      },
+      "view_lane": "A két pálya felülről: a korong a légasztalon és a levegő nélküli asztalon",
+      "view_side": "Metszet az asztalon és a korongon át, alatta a korong alatti nyomás",
+      "view_trick": "A korongot fékező erők a sebesség függvényében",
+      "lane": {
+        "air": "levegővel",
+        "lies": "levegővel – fekszik",
+        "bare": "levegő nélkül"
+      },
+      "side": {
+        "box": "légdoboz {{pa}} Pa",
+        "gap": "{{h}} mm magasan (túlozva)",
+        "lies": "az asztalon fekszik",
+        "chart": "nyomás a korong alatt",
+        "table": "doboz {{pa}} Pa",
+        "table_above": "doboz {{pa}} Pa ↑",
+        "need": "szükséges {{pa}} Pa"
+      },
+      "play": {
+        "title": "Korongok a légasztalon",
+        "hint": "Válasszon korongot vagy építsen sajátot, állítsa be a ventilátort, és lökje meg: fent a légpárnán siklik, lent ugyanaz a korong a levegő nélküli asztalon csúszik.",
+        "push": "Meglökés",
+        "object": "Korong",
+        "objects": {
+          "paper": "Papír",
+          "puck": "Hokikorong",
+          "coin": "Érme"
+        },
+        "caption_lane": "Felülről: fent a légasztalon, lent a levegő nélküli asztalon, mindkettő egyformán meglökve. A kép a lebegő korongot követi; a jelek fél méterenként állnak.",
+        "caption_side": "Metszetben: a levegő a dobozból a lyukakon át a korong alá áramlik, és a peremén kilép; a rés erősen túlozva látszik. Alatta a nyomás a korongon keresztben (terület), a nyomás a dobozban (szaggatott) és amennyi a korongnak átlagosan kell (pontozott).",
+        "diameter": "Átmérő",
+        "diameter_hint": "A jel a hokikorong, 6 cm.",
+        "mass": "Tömeg",
+        "mass_hint": "A jel a hokikorong, 15 g. A kerek papírlap, 28 cm, 4,9 g.",
+        "thickness": "Vastagság",
+        "thickness_hint": "Csak a perem előtti levegő érzi: minél vastagabb a korong, annál jobban fékezi ez a levegő.",
+        "supply": "Nyomás a légdobozban",
+        "supply_hint": "Ennél nagyobb nyomást az asztal semmilyen korong alatt nem tud létrehozni. A jel mutatja, mennyi kell a korongnak: a súlya osztva a felületével.",
+        "speed_push": "Lökés",
+        "push_hint": "Milyen gyorsan indul a korong. A jel 1 m/s.",
+        "status": {
+          "floats": "A korong {{gap}} mm magasan lebeg: {{need}} Pa kell neki, az asztal legfeljebb {{supply}} Pa-t ad.",
+          "lies": "Túl nehéz ehhez az asztalhoz: a korongnak {{need}} Pa kell, az asztal csak {{supply}} Pa-t ad. Fekve marad, és úgy csúszik, mint levegő nélkül."
+        }
+      },
+      "figures": {
+        "need": "Szükséges nyomás",
+        "gap": "Lebegési magasság",
+        "flow": "Levegő alatta",
+        "rim": "Levegő a peremen",
+        "x": "Út",
+        "v": "Sebesség",
+        "slide": "Levegő nélkül",
+        "glide": "Teljes siklás",
+        "tau": "Időállandó",
+        "shorter": "A levegő impulzusával legfeljebb ennyivel rövidebb"
+      },
+      "answer": {
+        "glides": "{{push}} m/s-ról indulva a korong {{glide}} m-t siklik a légpárnán, végtelen hosszú, vízszintes asztalon; levegő nélkül {{slide}} cm-t csúszik; a kettő aránya {{times}} : 1. A pontos távolság attól is függ, mennyi levegőt fúj az asztal a mozgó korong alá: ha ez elvenné tőle a Leishman becsülte teljes lendületet, az út legfeljebb {{shorter}} %-kal lenne rövidebb.",
+        "lies": "Ez a korong nem lebeg: {{need}} Pa kellene neki, több, mint amennyit az asztal ad. {{slide}} cm-t csúszik, mint a levegő nélküli asztalon."
+      },
+      "model": {
+        "intro": "Ami tartja: a korong alatti levegő a teljes felületére nyom. A korong akkor lebeg, ha ez a nyomás átlagosan elbírja a súlyát, mint egy légpárnás jármű alatt (Leishman). Alatta nem alakulhat ki nagyobb nyomás, mint amekkora az asztal légdobozában van.",
+        "lift": "A korong alatti átlagos nyomás a súlya osztva a felületével; csak akkor lebeghet, ha ez kisebb, mint a légdoboz nyomása.",
+        "lift_numbers": "Csak a felületegységre jutó súly számít: a 80 g/m²-es irodai papírnak 0,78 Pa kell, akármekkora a lap. Az oldal hokikorongjának, 6 cm és 15 g, 52,0 Pa kell, az érmének, 31 mm és 13 g, 169 Pa: 150 Pa-nál a dobozban fekve marad, 300 Pa-nál 0,10 mm magasan lebeg.",
+        "feed_intro": "Honnan jön a levegő: minden lyuk úgy enged át levegőt, mint egy mérőperem, a doboz és a korong alatti nyomás különbségétől hajtva. A lyukak 1,5 mm-esek, 25 mm-enként állnak (feltételezés): a lap 0,28 %-a lyuk. Egy éles peremű nyílás átfolyási tényezője 0,61.",
+        "feed": "Mennyi levegő áramlik a korong alá négyzetméterenként és másodpercenként: a lyukak aránya szorozva az átfolyási tényezővel és azzal a sebességgel, amelyet a nyomáskülönbség ad a levegőnek. A korong alatti nyomás itt az átlaga.",
+        "gap_intro": "Milyen magasan lebeg: minden levegőnek a perem alatt kell kijutnia, egy h magas résen át. Két egymás utáni veszteség tartja fenn a nyomást: a súrlódás a vékony rétegben és a sebesség, amellyel a levegő a peremen kilép. A rétegben a levegő kifelé áramlik, mint két lemez között (sík Poiseuille-áramlás).",
+        "profile": "Az r sugarú gyűrűn át kell jutnia minden levegőnek, amely belül érkezik; két lemez között ehhez olyan nyomásesés kell, amely a rés harmadik hatványával csökken. Így a nyomás a peremtől a közép felé parabolaként nő.",
+        "gap": "A korongra átlagolva: a peremen való kilépéshez szükséges nyomás (Bernoulli) és a réteg átlagos nyomása együtt tartja a korongot. Ez határozza meg h-t.",
+        "gap_numbers": "A 150 Pa-os asztalon a hokikorong alá 2,2 cm/s levegő áramlik, percenként 3,7 liter; 0,22 mm magasan lebeg. A réteg tartja a nyomás 97 %-át, a levegő 1,5 m/s-mal lép ki, a közép alatt 103 Pa a nyomás. A papír 3,0 mm magasan lebeg, rétege 69 %-ot tart.",
+        "glide_intro": "A siklás: a korong magával húzza a rés levegőjét, amely az asztalhoz tapad. A vékony rétegben a sebesség egyenletesen nő nulláról a korongéig (Couette-áramlás), a nyírófeszültség a levegő viszkozitása szorozva a sebességgel osztva a réssel. Pereme előtt félretolja a levegőt, mint bármely tompa test (ellenállási tényező kb. 1).",
+        "drag": "A fékezőerő: a réteg a teljes felületen, a sebességgel nő, és a perem előtti levegő, a sebesség négyzetével nő.",
+        "slide": "Levegő nélkül a korong az asztalon fekszik, és csúszó súrlódással csúszik, amely nem függ a sebességtől (súrlódási együttható 0,3, feltételezés); ekkora út után megáll.",
+        "glide_numbers": "Az 1 m/s-mal meglökött hokikorong 47,5 m-t siklik végtelen hosszú, vízszintes asztalon; 116 s után még a sebessége egytizede megvan. Levegő nélkül 17 cm után, 0,34 s alatt megáll. 1,3 m/s-nál a perem előtti levegő ugyanannyira fékezi, mint a réteg; 3 m/s-ról 99,6 m-t siklik, 2,1-szer messzebbre, mint 1 m/s-ról."
+      },
+      "computed": {
+        "system": "A modellnek két része van. A lebegési magasság egyetlen, csak h-t tartalmazó egyenletből adódik, idő nélkül: mindkét veszteség csökken, ha h nő, így pontosan egy megoldás van; az oldal felezéssel keresi meg, amíg az intervallum tovább nem felezhető. A siklás elsőrendű differenciálegyenlet a sebességre:",
+        "ode": "A tömeg szorozva a gyorsulással a fékezőerő, egyik része a sebességgel arányos (k = μA/h), másik a négyzetével (c = ρ·c_d·D·H/2). v helyett 1/v-vel az egyenlet lineáris lesz, és zárt alakban megoldható; az út a sebesség integrálja.",
+        "solved": "Semmit sem szimulálunk lépésről lépésre: minden képkocka a meglökés óta eltelt időt teszi be a zárt képletbe. A perem előtti levegő nélkül exponenciális függvény volna τ = m/k időállandóval, a hokikorongnál 64 s, az út pedig v₀·τ.",
+        "left_out": "Kimaradt: a levegőt, amelyet az asztal a mozgó korong alá fúj, fel kell gyorsítani a korong sebességére; Leishman ezt a légpárnás jármű impulzusellenállását legfeljebb ṁ·v-re becsüli. A hokikorongnál a siklás ezzel legfeljebb 20 %-kal lenne rövidebb, a könnyű, nagy papírnál, amely alá sok levegő áramlik, 84 %-kal: ott az oldal száma túl nagy. Kimaradtak a lyukak egyenként is (a levegő egyenletesen oszlik el; a kevés lyuk feletti korong egyenetlenül kap levegőt), a doboznál nagyobb nyomás a közép alatt (ahol a lyukak ekkor kevesebbet adnak), a ferde asztal (méterenként 1,6 mm lejtés ugyanannyira húzza a korongot, amennyire rétege 1 m/s-nál fékezi), a billenő vagy forgó korong, a végeken lévő palánkok és a korong felhajtóereje."
+      },
+      "sweet": {
+        "trick": "A trükk: a légpárna a súrlódást a levegő viszkozitására cseréli. A csúszó súrlódás minden sebességnél egyformán fékez; a légréteg a sebességgel arányosan fékez, és a levegő alig viszkózus. Minél lassabb a korong, annál kevésbé fékeződik: a számítás szerint sosem áll meg teljesen.",
+        "numbers": "A hokikorongnál 1 m/s-nál ez 0,41 mN a 44 mN súrlódással szemben, 106-szor kevesebb; 1 cm/s-nál több mint 18 000-szer kevesebb."
+      },
+      "trick": {
+        "caption": "A 150 Pa-os asztalon a hokikorongot fékező erők a sebesség függvényében, mindkét tengely logaritmikus: a súrlódás levegő nélkül (vízszintes), a réteg (a sebességgel), a perem előtti levegő (a sebesség négyzetével) és a kettő együtt. Szaggatva a különbség 1 m/s-nál.",
+        "friction": "súrlódás",
+        "film": "réteg",
+        "front": "levegő elöl",
+        "total": "együtt",
+        "axis_speed": "sebesség, m/s",
+        "axis_force": "erő, N"
+      },
+      "symbols": {
+        "p": "átlagos nyomás a korong alatt, a környezeté felett",
+        "m": "a korong tömege",
+        "g": "nehézségi gyorsulás",
+        "A": "a korong felülete",
+        "ps": "nyomás az asztal légdobozában",
+        "D": "a korong átmérője",
+        "q": "a korong alá négyzetméterenként és másodpercenként áramló levegő",
+        "phi": "az asztallap lyukakra eső aránya",
+        "Cd": "egy lyuk átfolyási tényezője",
+        "rho": "a levegő sűrűsége, 1,2041 kg/m³ 20 °C-on",
+        "d": "egy lyuk átmérője",
+        "s": "a lyukak távolsága",
+        "r": "távolság a korong közepétől",
+        "R": "a korong sugara",
+        "mu": "a levegő viszkozitása, 18,2 µPa·s 20 °C-on",
+        "h": "a korong alatti rés magassága",
+        "V": "a levegő sebessége a peremen való kilépéskor",
+        "Q": "a korong alatti teljes légáram",
+        "F": "fékezőerő",
+        "v": "a korong sebessége",
+        "cd": "a perem ellenállási tényezője, 1",
+        "H": "a korong vastagsága",
+        "d0": "út a megállásig levegő nélkül",
+        "v0": "sebesség a meglökéskor",
+        "muk": "csúszósúrlódási együttható, 0,3",
+        "k": "a réteg fékezőereje egységnyi sebességre, μA/h",
+        "c": "az elöl lévő levegő fékezőereje a sebesség négyzetére",
+        "x": "út a meglökés óta",
+        "t": "idő a meglökés óta",
+        "E": "a sebességnek az a része, amelyet egyedül a réteg hagyna meg"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hover": {
+          "coin": {
+            "title": "Az érme: 168,91 Pa kell",
+            "setting": "Az oldal érméje, 31 mm és 13 g, a 150 Pa-os asztalon.",
+            "reads": "A légpárnás jármű alatt a párna hatásos felületére ható nyomáskülönbség tartja a súlyát: Δp_c = W/A_c = W/(π·R_c²).",
+            "why": "Azt ellenőrzi, mekkora nyomást tulajdonít az oldal egy korongnak. Kézzel: 0,013 kg · 9,80665 m/s² / (π · (0,0155 m)²) = 168,91 Pa, több, mint a doboz 150 Pa-ja: az érme fekve marad."
+          },
+          "paper": {
+            "title": "Egy papírlap: 0,78453 Pa",
+            "setting": "Az oldal kerek irodai papírlapja, 28 cm, 80 g/m², a 150 Pa-os asztalon.",
+            "reads": "A szokásos irodai papír 80 g/m²-es, így egy A4-es lap, egy tizenhatod négyzetméter, 5 g. A légpárnás járművet tartó nyomás a súlya osztva a párna felületével.",
+            "why": "Azt ellenőrzi, hogy csak a felületegységre jutó súly számít. Kézzel: 0,080 kg/m² · 9,80665 m/s² = 0,78453 Pa, kevesebb egy pascalnál, akármekkora a lap."
+          },
+          "feed": {
+            "title": "Levegő a hokikorong alatt: 2,20 cm/s",
+            "setting": "Az oldal hokikorongja, 6 cm és 15 g, a 150 Pa-os asztalon.",
+            "reads": "Az átfolyási tényező a valódi és az ideális átfolyás aránya: C_d = ṁ/(A·√(2ρΔP)). Az éles peremű nyílások tényezője 0,6 és 0,63 körül van. 20 °C-on és 101,325 kPa-on a száraz levegő sűrűsége 1,2041 kg/m³.",
+            "why": "Azt ellenőrzi, mennyi levegőt engednek a lyukak a korong alá. Kézzel, lyukanként: 0,61 · π · (0,75 mm)² · √(2 · 97,97 Pa / 1,2041 kg/m³) lyukanként, minden (25 mm)²-re egy: 2,20 cm/s, azaz minden négyzetcentiméterre másodpercenként 2,20 cm³."
+          },
+          "film": {
+            "title": "A réteg a hokikorong alatt: 0,2202 mm",
+            "setting": "Az oldal hokikorongja a 150 Pa-os asztalon.",
+            "reads": "Két végtelen hosszú, egymástól h távolságra lévő párhuzamos lemez között az állandó G nyomásesés méterenként Q = G·h³/(12μ) áramot hajt. A légpárnás jármű szoknyájánál a levegő V_c = √(2Δp_c/ρ) sebességgel lép ki (Bernoulli). A levegő viszkozitása 2,791·10⁻⁷·T^0,7355 Pa·s, T kelvinben.",
+            "why": "Az oldal lebegési magasságát kézi számítással ellenőrzi: gyűrűről gyűrűre, 4000 gyűrűvel, a sík Poiseuille-áramlás nyomásesését a peremtől a középig összegezve és a felületre átlagolva, hozzáadva a peremen való kilépést; majd h-t felezve, amíg a nyomás elbírja a korongot: 0,2202 mm. Az összeg 10⁸-ad résszel tér el az integráltól.",
+            "step": "Egyik forrás sem számolja a korong alatti réteget. Az r sugarú gyűrűn át kell jutnia a belül érkező levegőnek, q·π·r², vagyis a kerület minden méterére q·r/2; a sík Poiseuille-áramlás ehhez a G = 12μ·(q·r/2)/h³ nyomásesést adja. A peremen a kilépéshez szükséges nyomás marad; a réteg és a kilépés két egymás utáni veszteség, összeadódnak."
+          },
+          "slide": {
+            "title": "Levegő nélkül: 0,16995 m",
+            "setting": "Az oldal hokikorongja a levegő nélküli asztalon, 1 m/s-mal meglökve.",
+            "reads": "A v kezdősebességből a fékút W = E-ből következik: d = v²/(2μg). A legtöbb száraz anyagpár súrlódási együtthatója 0,3 és 0,6 közötti.",
+            "why": "Az oldal összehasonlítását, a levegő nélküli asztalt ellenőrzi. Kézzel: (1 m/s)² / (2 · 0,3 · 9,80665 m/s²) = 0,16995 m."
+          },
+          "glide": {
+            "title": "3 m/s-ról: 99,58 m",
+            "setting": "Az oldal hokikorongja a 150 Pa-os asztalon, 3 m/s-mal meglökve.",
+            "reads": "A Couette-áramlásban a nyírófeszültség mindenütt ugyanaz: a viszkozitás szorozva U/h-val. A közegellenállás egyenlete F_d = ½·ρ·u²·c_d·A, ahol A a mozgásra merőleges vetület; egy érdes, tompa test c_d-je körülbelül 1.",
+            "why": "Az oldal siklását a mozgásegyenletével ellenőrzi, kézzel lépésről lépésre megoldva: klasszikus Runge–Kutta, időállandónként 400 lépés, 60 időállandón át, utána hozzáadva a maradékot: 99,58 m, 2,1-szer messzebb, mint 1 m/s-ról. Az oldal rétegét, 0,22 mm, átveszi.",
+            "step": "Egyik forrás sem adja meg egy sikló korong mozgását. A μ·v/h Couette-feszültség az A felületen és a perem ½·ρ·v²·c_d·D·H ellenállása az erők; Newton szerint m·dv/dt = −(μA/h)·v − ½·ρ·c_d·D·H·v², az út pedig a sebesség integrálja."
+          }
+        }
+      },
+      "symbols": {
+        "hover_p": "nyomáskülönbség a korong alatt",
+        "hover_W": "súly",
+        "hover_Ac": "a párna hatásos felülete",
+        "hover_m": "a korong tömege",
+        "hover_Rc": "a párna sugara",
+        "hover_mA": "a papír felületi tömege",
+        "hover_q": "levegő négyzetméterenként és másodpercenként a korong alatt",
+        "hover_s": "a lyukak távolsága",
+        "hover_Cd": "egy lyuk átfolyási tényezője",
+        "hover_d": "egy lyuk átmérője",
+        "hover_ps": "nyomás a légdobozban",
+        "hover_rho": "a levegő sűrűsége",
+        "hover_r": "távolság a középtől",
+        "hover_mu": "a levegő viszkozitása",
+        "hover_h": "a rés magassága",
+        "hover_R": "a korong sugara",
+        "hover_V": "a levegő sebessége a peremen",
+        "hover_d0": "út a megállásig",
+        "hover_v": "a korong sebessége",
+        "hover_muk": "csúszósúrlódási együttható",
+        "hover_t": "idő",
+        "hover_A": "a korong felülete",
+        "hover_cd": "a perem ellenállási tényezője",
+        "hover_D": "a korong átmérője",
+        "hover_H": "a korong vastagsága",
+        "hover_x": "teljes siklás"
+      }
+    }
+  }
+}

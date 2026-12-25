@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "maglev": {
+      "at": {
+        "track": "Sous un wagon se trouvent de puissants aimants. La voie est faite de bobines de fil fermées, serrées l’une contre l’autre et sans aucune alimentation. À l’arrêt, rien ne se passe, et le wagon repose sur ses roues. Quand il roule, les aimants éveillent un courant dans les bobines, et ce courant repousse les aimants.",
+        "play": "Faites démarrer le wagon ou réglez vous-même sa vitesse. À partir de quand les bobines le portent-elles ? Et que se passe-t-il s’il est plus lourd ?"
+      },
+      "view_scene": "Le plancher du wagon vu de côté : roues, aimants et, dessous, les bobines de la voie avec leur courant",
+      "view_chart": "La portance et le freinage des aimants et la résistance de l’air selon la vitesse, comparés au poids",
+      "view_trick": "Une onde des aimants à trois vitesses : où le courant est le plus fort, et comment il porte et freine",
+      "scene": {
+        "speed": "{{speed}} km/h →",
+        "gap": "des aimants aux fils : {{gap}} cm",
+        "lifts": "porte",
+        "brakes": "freine",
+        "track": "Voie : bobines sans alimentation"
+      },
+      "chart": {
+        "up": "Force, comparée au poids",
+        "along": "vitesse en km/h",
+        "lift": "aimants : portent",
+        "drag": "aimants : freinent",
+        "air": "air : freine",
+        "weight": "poids",
+        "caption": "Là où la portance atteint le poids, le wagon décolle. Ensuite, les aimants freinent de moins en moins. D’un trait au suivant, la vitesse est dix fois plus grande."
+      },
+      "trick": {
+        "speed": "{{speed}} km/h",
+        "lifts": "porte {{n}} %",
+        "brakes": "freine {{n}} %",
+        "caption": "Point : le courant vient vers vous ; croix : il s’éloigne. Plus la couleur est vive, plus il est fort. Les pourcentages se rapportent à la plus grande portance à cette hauteur."
+      },
+      "play": {
+        "title": "Décoller",
+        "hint": "Faites démarrer le wagon et observez ce qui se passe à l’allure du pas. Réglez ensuite vous-même la vitesse et alourdissez le wagon.",
+        "caption": "Un morceau du plancher du wagon, long d’un bon mètre, aux aimants plus plats qu’en réalité. Les flèches dans les aimants montrent où pointe leur pôle nord. Les lignes fines sont le champ des aimants seuls. Dès 1,8 km/h, la voie défile dans l’image plus lentement qu’en réalité.",
+        "speed": "Vitesse",
+        "speed_hint": "De l’arrêt à 500 km/h. Le repère : ici le wagon décolle.",
+        "mass": "Masse du wagon",
+        "mass_hint": "Le repère : 40 t, comme dans l’exemple de Post et Ryutov.",
+        "decay": "Le courant persiste",
+        "decay_hint": "Le temps qu’il faut au courant d’une bobine pour tomber à 37 % quand rien ne l’entretient. Un fil plus épais allonge ce temps.",
+        "wave": "Onde des aimants",
+        "wave_hint": "Le motif des aimants se répète après cette distance. Plus elle est longue, plus leur champ descend loin.",
+        "carried_tile": "Part du poids portée par les aimants",
+        "gap_tile": "Des aimants au milieu des fils",
+        "drag_tile": "Les aimants freinent de",
+        "air_tile": "L’air freine de",
+        "liftoff_tile": "Décolle à",
+        "too_heavy": "trop lourd",
+        "hump_tile": "Plus fort freinage des aimants",
+        "hump_note": "à {{speed}} km/h",
+        "power_tile": "Puissance contre ce freinage",
+        "bounce_tile": "Balancements par seconde",
+        "on_wheels": "seulement quand il flotte",
+        "status": {
+          "still": "Le wagon est à l’arrêt sur ses roues. Aucun courant ne circule dans les bobines.",
+          "rolls": "Le wagon roule. Les roues portent encore {{wheels}} % du poids. Il décolle à {{liftoff}} km/h.",
+          "never": "Ce wagon reste sur ses roues : même à grande vitesse, les aimants portent au plus {{most}} t, et il pèse {{mass}} t.",
+          "floats": "Le wagon flotte, ses aimants à {{gap}} cm au-dessus du milieu des fils. Ils le freinent avec {{drag}} kN."
+        }
+      },
+      "model": {
+        "intro": "Le modèle suit l’Inductrack, que Richard Post et Dmitri Ryutov ont décrit au Lawrence Livermore National Laboratory. Notre wagon pèse 40 t. Il porte 2 m² d’aimants, une surface que nous avons choisie. Quand il est sur ses roues, les aimants sont à 3 cm du milieu des fils.",
+        "lift": "Plus le wagon va vite, plus les bobines portent, jusqu’à une limite. À la vitesse v_t, c’est la moitié de cette limite ; au double, déjà 80 %. Si le courant persiste longtemps dans la bobine, v_t est petite.",
+        "lift_numbers": "Si le courant tombe à 37 % en 80 ms, v_t vaut 3,6 km/h, l’allure du pas. Notre wagon décolle à 3,8 km/h.",
+        "drag": "Le même courant freine aussi. Sur les roues, le freinage est le plus fort à v_t. Quand le wagon flotte, F est égale à son poids. Dès lors, le freinage diminue à mesure qu’il accélère.",
+        "drag_numbers": "À 3,6 km/h, les aimants freinent avec 374 kN, autant que pèsent 38 t. À 500 km/h, il ne reste que 2,8 kN, tandis que l’air freine avec 58 kN. Contre le freinage des aimants, le wagon qui flotte demande la même puissance à toute vitesse, 390 kW. Là où de tels courants ne font que freiner :",
+        "hump": "Ce fort freinage avant le décollage est, dans le modèle, le passage le plus difficile. On pourrait l’éviter : si les roues tenaient au départ les aimants à 10 cm des fils, ils freineraient au plus avec 64 kN. Si l’on n’abaissait le wagon qu’à 36 km/h, ce serait 39 kN, en flottant. Selon Wikipédia, ce freinage est l’une des raisons pour lesquelles le Japon a abandonné la répulsion pure.",
+        "limit": "Voici ce que porteraient les aimants à la hauteur y, à très grande vitesse. B₀ est le champ juste au-dessous d’eux. Vers le bas, il faiblit vite, d’autant plus vite que leur onde λ est courte.",
+        "limit_numbers": "Avec 1 tesla, 2 m² et 3 cm, cela fait 76 t. Si l’onde mesurait 20 cm au lieu de 50, il resterait 25 t, et le wagon ne quitterait jamais ses roues.",
+        "height": "Si les bobines portent plus que le poids, le wagon monte. Le champ près des fils faiblit alors, jusqu’à ce que les deux forces soient égales.",
+        "height_numbers": "À 10 km/h, cela fait 5,1 cm, à 500 km/h 5,6 cm. Aller plus vite ne l’élève alors presque plus.",
+        "bounce": "Si l’on pousse vers le bas le wagon qui flotte, les bobines le repoussent plus fort. Si on le soulève, elles le repoussent moins. Il revient donc de lui-même et se balance ce nombre de fois par seconde.",
+        "bounce_numbers": "Ici, ce sont 2,5 oscillations par seconde, quel que soit le poids du wagon. Ce qui les calme n’est pas dans le modèle.",
+        "pulling": "D’autres trains sont attirés au lieu d’être repoussés. Sur le Transrapid, des électroaimants placés sous un rail d’acier tirent le train vers lui. Cela marche même à l’arrêt. Mais si un aimant s’approche un peu du rail, il tire plus fort et tend à s’en approcher encore. Une régulation doit donc ajuster le courant sans cesse.",
+        "japan": "Comme notre wagon, le SCMaglev japonais flotte sur des courants qu’il éveille lui-même. Ses aimants sont supraconducteurs. Selon Wikipédia, il roule sur des roues jusqu’à ce qu’il s’élève de 10 cm à 150 km/h. Celui-ci flotte sans la moindre vitesse :",
+        "motor": "Ce qui fait avancer le train, ce sont souvent d’autres bobines dans la voie, cette fois alimentées. Leur champ magnétique court le long de la voie et entraîne les aimants du train. La même chose en rond :"
+      },
+      "computed": {
+        "system": "Tout découle du courant dans une bobine au-dessus de laquelle passent les aimants.",
+        "circuit": "À droite, ce qui pousse le courant : le champ dans la bobine change au rythme des aimants qui passent. À gauche, ce que le courant doit vaincre : la bobine s’oppose à tout changement (L), et le fil a une résistance (R). L divisé par R est le temps τ.",
+        "solution": "Voici comment le courant se répartit le long des aimants, comparé au plus fort à très grande vitesse. La partie avec le sinus porte, celle avec le cosinus freine. Moins signifie : il s’éloigne de vous.",
+        "solved": "Les forces et la hauteur en découlent directement, sans pas de temps. À chaque vitesse, la page montre ce qui s’établit en marche régulière. Au démarrage, la vitesse double toutes les 1,2 s, pour que l’allure du pas se voie bien. Aucun vrai train ne démarre ainsi.",
+        "left_out": "Le moteur est ici aussi fort qu’il le faut, et les roues roulent sans frottement. Le wagon ne se balance pas et ne dévie pas de côté. La rangée d’aimants n’a pas de bouts. Les fils sont minces, et leur résistance n’augmente pas quand le champ change vite. Pour l’air, Post et Ryutov estiment 8 MW à 500 km/h ; nous faisons croître la force avec le carré de la vitesse. Selon leur article de 2000, aucun train de ce genre n’avait été construit en grandeur réelle, seulement un petit modèle sur 20 m de voie."
+      },
+      "sweet": {
+        "late": "Le courant arrive trop tard, et c’est justement ce qui soulève le train. Quand le wagon va lentement, le courant est le plus fort sous les aimants verticaux. Là, le champ traverse le fil verticalement, et la force n’agit que le long de la voie : elle freine. Quand il va vite, les bobines, paresseuses, ne suivent plus. Le courant n’est le plus fort qu’un quart d’onde plus tard, sous les aimants horizontaux. Là, le champ court le long de la voie, et la force pointe vers le haut.",
+        "numbers": "À 3,6 km/h, les bobines atteignent la moitié de leur plus grande portance et freinent tout aussi fort, 50 % chacun. Au tiers de cette vitesse, elles portent 10 % et freinent avec 30 %. À huit fois cette vitesse, ce sont 98 % et 12 %.",
+        "halbach": "Les aimants aussi sont habilement disposés. Chacun est tourné de 90° par rapport à son voisin. Leurs champs se renforcent ainsi en bas, où se trouvent les bobines, et s’annulent presque en haut. C’est ce qu’on appelle un réseau de Halbach."
+      },
+      "symbols": {
+        "F": "portance des bobines",
+        "Finf": "limite de la portance à très grande vitesse",
+        "v": "vitesse du wagon",
+        "vt": "vitesse à laquelle la moitié de la limite est atteinte",
+        "tau": "temps en lequel un courant que rien n’entretient tombe à 37 %",
+        "lambda": "onde des aimants : distance après laquelle leur motif se répète",
+        "k": "2π divisé par l’onde",
+        "D": "freinage des aimants",
+        "A": "surface des aimants",
+        "B0": "champ juste sous les aimants",
+        "mu0": "constante magnétique",
+        "y": "distance des aimants au milieu des fils",
+        "m": "masse du wagon",
+        "g": "accélération de la chute libre",
+        "f": "oscillations par seconde",
+        "I": "courant dans la bobine",
+        "L": "inductance de la bobine : combien elle s’oppose aux changements",
+        "R": "résistance de la bobine",
+        "Phi0": "plus grand flux magnétique à travers la bobine",
+        "omega": "rythme auquel le champ change, en angle par seconde",
+        "t": "temps",
+        "x": "place le long des aimants dans le sens de la marche, 0 sous un aimant qui pointe vers le bas",
+        "Iinf": "plus fort courant à très grande vitesse"
+      }
+    },
+    "checks": {
+      "cases": {
+        "maglev": {
+          "power": {
+            "title": "Flotter à 500 km/h",
+            "setting": "40 t, onde de 50 cm, le courant décroît en 115 ms, 500 km/h.",
+            "reads": "Post et Ryutov : si la portance vaut 200 fois le freinage, un wagon de 40 000 kg demande moins de 300 kW pour flotter à 500 km/h.",
+            "why": "Vérifie le freinage en vol : le poids divisé par 200, fois la vitesse, donne 272 kW. Le temps de 115 ms est choisi pour que le rapport soit exactement 200 selon leur équation 12."
+          },
+          "walk": {
+            "title": "L’allure du pas suffit",
+            "setting": "40 t, onde de 50 cm, le courant décroît en 80 ms, 3,6 km/h.",
+            "reads": "Post et Ryutov : avec 1 newton de portance par watt, une valeur typique, la vitesse de transition est de 1 m/s ou 3,6 km/h.",
+            "why": "Vérifie la vitesse à laquelle les bobines portent la moitié de leur limite. Pour cela, le courant décroît exactement en 79,6 ms."
+          },
+          "eighty": {
+            "title": "Deux fois plus vite : 80 %",
+            "setting": "100 t, onde de 50 cm, le courant décroît en 80 ms, 7,2 km/h.",
+            "reads": "Post et Ryutov : au double seulement de la vitesse de transition, la portance atteint déjà 80 % de sa limite.",
+            "why": "Vérifie comment la portance croît avec la vitesse. À 100 t, le wagon est trop lourd à dessein, pour qu’il reste sur ses roues et que la distance ne change pas."
+          },
+          "most": {
+            "title": "Ce que portent 2 m² d’aimants",
+            "setting": "40 t, onde de 50 cm, à l’arrêt.",
+            "reads": "Post et Ryutov, équation 16 : la portance par surface d’après le champ, l’onde et la distance. À 1 tesla, B₀²/μ₀ équivaut au poids de 80 t sur chaque mètre carré.",
+            "why": "Vérifie la limite de la portance à la hauteur des roues : 76,4 t."
+          },
+          "takeoff": {
+            "title": "Décollage à 3,8 km/h",
+            "setting": "40 t, onde de 50 cm, le courant décroît en 80 ms, 3,8 km/h.",
+            "reads": "Post et Ryutov, équations 10 et 16 : la portance d’après la vitesse, le champ et la distance. Pour comparer : selon Wikipédia, le SCMaglev japonais décolle à 150 km/h.",
+            "why": "Vérifie la hauteur que montre la page : on cherche par dichotomie la plus petite vitesse à laquelle elle dépasse 3 cm, 3,756 km/h.",
+            "step": "Décoller veut dire : portance égale au poids. De F∞/(1 + (v_t/v)²) = m g suit (v_t/v)² = F∞/(m g) − 1. F∞ équivaut à 76,36 t, le wagon pèse 40 t ; cela donne 0,909. Donc v vaut 3,581 km/h divisé par √0,909."
+          },
+          "height": {
+            "title": "À quelle hauteur il flotte",
+            "setting": "40 t, onde de 50 cm, le courant décroît en 80 ms, 500 km/h.",
+            "reads": "Post et Ryutov, équation 16 : à grande vitesse, la portance par surface diminue avec la distance comme e^(−2ky).",
+            "why": "Vérifie la hauteur à pleine vitesse : 5,57 cm. La formule à la main vaut pour une vitesse infinie ; à 500 km/h, il manque encore 0,004 %. 0,01 % est admis.",
+            "step": "En flottant, la portance est égale au poids : A B₀²/μ₀ · e^(−2ky) = m g. Résolu pour y : y = ln(A B₀²/(μ₀ m g))/(2k). Dans le logarithme se trouve 162,3 t divisé par 40 t, soit 4,06, et 2k vaut 25,13 par mètre."
+          }
+        }
+      },
+      "symbols": {
+        "maglev_P": "puissance contre le freinage des aimants",
+        "maglev_m": "masse du wagon",
+        "maglev_g": "accélération de la chute libre",
+        "maglev_v": "vitesse du wagon",
+        "maglev_q": "portance divisée par freinage",
+        "maglev_vt": "vitesse à laquelle la moitié de la limite est atteinte",
+        "maglev_K": "portance par watt : 1 N/W",
+        "maglev_F": "portance des bobines",
+        "maglev_Finf": "limite de la portance à très grande vitesse",
+        "maglev_A": "surface des aimants : 2 m²",
+        "maglev_B0": "champ juste sous les aimants : 1 T",
+        "maglev_mu0": "constante magnétique",
+        "maglev_k": "2π divisé par l’onde des aimants",
+        "maglev_y": "distance des aimants au milieu des fils"
+      }
+    }
+  }
+}

@@ -9,6 +9,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/parrondo";
 import { ExhibitFrame } from "./exhibit-frame";
 import { ParrondoComputed, ParrondoModel, ParrondoTrick } from "./parrondo-sections";
 import { CrowdView, MeanChart } from "./parrondo-views";
@@ -100,6 +101,7 @@ export function ParrondoPage() {
   return (
     <ExhibitFrame
       exhibit="parrondo"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.parrondo.at.coins")}</p>

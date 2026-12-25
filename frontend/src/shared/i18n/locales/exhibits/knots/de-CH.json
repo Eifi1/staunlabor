@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "knots": {
+      "at": {
+        "ropes": "Zwei Schnüre, mit einem Kreuzknoten verbunden. An zwei Enden wird gezogen, die anderen beiden sind frei. Es gibt keinen Haken und keinen Leim, und doch kann der Knoten halten.",
+        "turn": "Binden Sie die obere Hälfte andersherum. Der Knoten sieht fast gleich aus und heisst jetzt Altweiberknoten. Welcher von beiden hält?",
+        "computed": "Die Kräfte sind gerechnet, nicht gemessen. Gezeichnet ist der Knoten locker, damit man die Kreuzungen sieht. Unten steht eine zweite Schnur, deren Enden verbunden sind."
+      },
+      "view_knot": {
+        "reef": "Ein locker gelegter Kreuzknoten aus zwei Schnüren: oben die freien Enden, unten die gezogenen",
+        "granny": "Ein locker gelegter Altweiberknoten aus zwei Schnüren: oben die freien Enden, unten die gezogenen"
+      },
+      "view_chart": "Welcher Teil des Zugs am freien Ende ankommt, über der Reibungszahl, für beide Knoten",
+      "view_twists": "Kreuzknoten und Altweiberknoten nebeneinander, an jeder Kreuzung ein Plus oder ein Minus für die Drehrichtung",
+      "view_closed": {
+        "trefoil": "Eine geschlossene Schnur mit drei Kreuzungen, der Kleeblattknoten, in drei nummerierten Stücken",
+        "ring": "Dieselbe geschlossene Schnur, eine Kreuzung umgelegt, in drei nummerierten Stücken"
+      },
+      "scene": {
+        "free": "frei"
+      },
+      "play": {
+        "title": "Hält er oder rutscht er?",
+        "hint": "Wählen Sie den Knoten und ziehen Sie. Machen Sie die Schnur dann glatter oder rauer.",
+        "knot": "Knoten",
+        "knots": {
+          "reef": "Kreuzknoten",
+          "granny": "Altweiberknoten"
+        },
+        "caption": "Unten wird gezogen, oben sind die freien Enden. Ein wirklicher Knoten liegt eng. Wie schnell er rutscht, ist nicht gerechnet.",
+        "friction": "Reibungszahl μ",
+        "friction_hint": "Schnur auf Schnur. Nylon hat etwa 0.22, sehr glattes Dyneema etwa 0.05 bis 0.08, unsicher.",
+        "tight": "Wie fest gelegt",
+        "tight_hint": "0 % ist locker gelegt, 100 % sehr fest. Je fester, desto stärker sind die Schnüre umeinandergebogen.",
+        "pull": "Zug an jeder Schnur",
+        "pull_hint": "100 N ist etwa die Kraft, mit der man 10 kg hochhält.",
+        "held": "Halt am freien Ende",
+        "held_hint": "So stark hält eine Hand jedes der beiden freien Enden.",
+        "needed": "Nötig am freien Ende",
+        "share": "Das ist vom Zug",
+        "threshold": "Hält von selbst ab μ",
+        "wrap": "Biegung der Schnur in Umdrehungen",
+        "status": {
+          "locks": "Hält: Bei μ = {{mu}} klemmt sich dieser Knoten im Modell selbst fest. Kein freies Ende muss gehalten werden.",
+          "held": "Hält nur durch die Hand: Jedes freie Ende braucht mindestens {{need}} N.",
+          "slips": "Rutscht: Um ihn zu halten, bräuchte jedes freie Ende {{need}} N. Von selbst hielte er im Modell ab μ = {{threshold}}.",
+          "undone": "Aufgegangen: Die freien Enden sind durch den Knoten gerutscht. {{need}} N an jedem hätten es verhindert."
+        }
+      },
+      "chart": {
+        "up": "Zug am freien Ende",
+        "along": "Reibungszahl μ",
+        "caption": "Der Teil des Zugs, der am freien Ende noch ankommt. Wo eine Linie die Null erreicht, hält der Knoten von selbst. Der Punkt ist Ihre Einstellung."
+      },
+      "colours": {
+        "title": "Ein Knoten ohne Reibung",
+        "hint": "Hier sind die Enden verbunden. Färben Sie die drei Stücke mit mindestens zwei Farben. An jeder Kreuzung dürfen sich nur gleiche oder lauter verschiedene Farben treffen.",
+        "rope": "Geschlossene Schnur",
+        "trefoil": "Kleeblattknoten",
+        "ring": "Eine Kreuzung umgelegt",
+        "caption": "Ein Stück reicht von einer Unterführung bis zur nächsten. Ein gestrichelter Kreis heisst: Hier ist die Regel verletzt.",
+        "piece": "{{n}}: {{colour}}",
+        "names": {
+          "blue": "blau",
+          "orange": "orange",
+          "green": "grün"
+        },
+        "status": {
+          "one": "Überall dieselbe Farbe: Die Regel stimmt, aber das geht bei jeder Schnur. Nehmen Sie eine zweite Farbe dazu.",
+          "broken": "An mindestens einer Kreuzung treffen sich genau zwei Farben. Das ist nicht erlaubt.",
+          "proven": "Geschafft: Bei einem blossen Ring gelingt das nie. Diese Schnur ist also wirklich verknotet."
+        },
+        "allowed": "Erlaubte Färbungen von 27",
+        "plain": "Davon mit einer Farbe"
+      },
+      "model": {
+        "friction": "Was hält den Knoten? Reibung, und zwar solche, die der Zug selbst erzeugt. Die Reibungszahl μ (Mü) sagt, wie viel Kraft dem Rutschen entgegensteht, gemessen an der Kraft, die beide Schnüre aneinanderpresst. Für Nylon auf Nylon mass Ben Crowell 0.22, mit einem Fehler von 0.05.",
+        "wrap": "Eine Schnur, die sich um etwas biegt, gibt unterwegs Kraft ab. Vom Zug F₀ bleibt am Ende F übrig, umso weniger, je grösser μ ist und je grösser der Winkel Φ (Phi), um den sich die Schnur insgesamt biegt.",
+        "wrap_numbers": "Im locker gelegten Kreuzknoten biegt sich jede Schnur um etwa 1.3 Umdrehungen. Bei μ = 0.22 blieben so von 100 N noch 17 N. Das ist wenig, aber nie null: Mit dem Biegen allein bräuchte jeder Knoten eine Hand am freien Ende.",
+        "to_capstan": "Dieselbe Formel an einem Pfosten:",
+        "squeeze": "Im Knoten kommt etwas dazu. Jede Schnur wird an zwei Stellen von der anderen eingeklemmt, einmal auf dem Weg hinein und einmal auf dem Weg hinaus. Die Kraft M, die dort klemmt, ist die Spannung mitten in der Schlaufe.",
+        "both_ends": "Am gezogenen Ende (F₀) kommt die Reibung der Klemmstelle zum Zug dazu, am freien Ende (F₄) geht sie ab. Sie zählt doppelt, weil die eingeklemmte Schnur auf beiden Seiten reibt.",
+        "scale": "M wächst mit dem Zug: Wer doppelt so stark zieht, klemmt doppelt so stark. Darum entscheidet im Modell nicht der Zug, ob der Knoten hält, sondern nur μ und Φ.",
+        "hold": "Ist die linke Seite mindestens 1, kommt am freien Ende keine Kraft mehr an. Der Knoten hält sich selbst.",
+        "hold_numbers": "Locker gelegt hält der Kreuzknoten im Modell ab μ = 0.21, der Altweiberknoten erst ab 0.26. Der Wert 0.22 liegt dazwischen: Bei 100 N Zug müsste man jedes freie Ende des Altweiberknotens mit 6.2 N halten. Sehr fest gelegt sinken die Schwellen auf 0.20 und 0.24.",
+        "measured": "Und in Wirklichkeit? Crowell probierte es mit vier Stoffen. Aus Viskosesatin hielt der Kreuzknoten, der Altweiberknoten nicht. Aus Nylon hielten beide, der Altweiberknoten aber nur, wenn er sorgfältig gelegt und festgezogen war. Aus den sehr glatten Stoffen Dyneema und Teflon rutschten beide.",
+        "spill": "Das Modell kennt nur das Rutschen. Ein Kreuzknoten kann auch umkippen, wenn man ein freies Ende seitwärts zieht. Wikipedia nennt ihn unsicher und nicht geeignet, ein Gewicht zu tragen. Zwei Seile verbindet man mit anderen Knoten.",
+        "closed": "In der Mathematik ist ein Knoten etwas anderes: eine geschlossene Schnur. Reibung spielt dort keine Rolle. Verknotet heisst sie, wenn man sie nie zu einem blossen Ring machen kann, ohne sie zu schneiden. Verbindet man die Enden eines halben Kreuzknotens, der in einer einzigen Schnur liegt, entsteht der Kleeblattknoten.",
+        "proof": "Der Beweis kommt mit drei Farben aus. Wie man die Schnur auch bewegt, die Zahl der erlaubten Färbungen bleibt gleich. Ein Ring hat nur die drei einfarbigen, der Kleeblattknoten hat neun. Also wird aus ihm nie ein Ring. Legt man eine Kreuzung um, bleiben nur drei: Diese Schnur lässt sich zum Ring entwirren.",
+        "to_mobius": "Wie aus einem Papierstreifen ein Kleeblattknoten wird:"
+      },
+      "computed": {
+        "halving": "Die Ungleichung lässt sich nicht einfach nach μ auflösen. Der Rechner sucht die Schwelle zwischen 0 und 0.5, indem er den Bereich, in dem sie liegt, 60-mal halbiert.",
+        "angles": "Die Formeln und die Winkel stammen aus einem Aufsatz von Ulrich Leuthäusser (2023), den er auf einer Website veröffentlicht hat. Die Winkel sind darin geschätzt: beim Kreuzknoten 1.3 bis 1.5 Umdrehungen, beim Altweiberknoten 0.8 bis 1. Dass der Regler gleichmässig vom einen zum anderen Wert läuft, ist unsere Annahme.",
+        "colours": "Der Rechner nennt die drei Farben 0, 1 und 2. Treffen sich an einer Kreuzung die Farben a, b und c, sind sie genau dann alle gleich oder alle verschieden, wenn ihre Summe durch drei teilbar ist. So prüft er alle 27 Färbungen.",
+        "left_out": "Weggelassen sind die Steifheit der Schnur, Rucke und das Umkippen des Knotens. Auch dass Reibung nicht genau im gleichen Verhältnis zur Kraft wächst, kennt das Modell nicht."
+      },
+      "sweet": {
+        "bent": "Warum macht eine andersherum gebundene Hälfte so viel aus? Nach Leuthäusser, weil sich die Schnüre dann weniger umeinanderbiegen. Im Kreuzknoten winden sich die Schlaufen durch den Raum, im Altweiberknoten liegen sie fast flach: 1.3 Umdrehungen gegen 0.8, beide locker gelegt.",
+        "twist": "Eine zweite Erklärung stammt von Vishal Patil und seinen Kollegen am MIT (2020). Wo zwei rutschende Schnüre sich kreuzen, versucht jede die andere zu rollen, in die eine Richtung (+) oder in die andere (−). Entgegengesetzte Drehungen sperren einander, gleiche lassen die Schnüre rollen.",
+        "caption": "Im Kreuzknoten stehen drei Plus gegen drei Minus, im Altweiberknoten drehen alle sechs Kreuzungen gleich.",
+        "tau": "Patils Mass dafür. Jede Kreuzung zählt +1 oder −1. Heben sie sich auf, ist τ (Tau) gleich 1 wie beim Kreuzknoten; drehen alle gleich, ist τ gleich 0 wie beim Altweiberknoten. τ vergleicht Knoten, eine Kraft ist es nicht.",
+        "measured": "Seine Versuche mit dünnen Dyneema-Fasern bestätigten die Reihenfolge: Der Kreuzknoten trug im Mittel mehr als der Altweiberknoten. Die einzelnen Messungen streuten aber stark."
+      },
+      "symbols": {
+        "mu": "Reibungszahl, Schnur auf Schnur",
+        "Phi": "Winkel, um den sich die Schnur im Knoten insgesamt biegt",
+        "F": "Kraft, die nach dem Biegen übrig bleibt",
+        "F0": "Zug am gezogenen Ende",
+        "F4": "Kraft, mit der das freie Ende gehalten werden muss",
+        "M": "Spannung mitten in der Schlaufe",
+        "tau": "Patils Mass, wie sehr sich die Drehungen aufheben, von 0 bis 1",
+        "q": "Drehrichtung an jeder Kreuzung, +1 oder −1",
+        "abc": "Farben der drei Stücke an einer Kreuzung, je 0, 1 oder 2",
+        "k": "eine ganze Zahl"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "knots_mu": "Reibungszahl, Schnur auf Schnur",
+        "knots_Phi": "Winkel, um den sich die Schnur im Knoten insgesamt biegt",
+        "knots_F0": "Zug am gezogenen Ende",
+        "knots_F4": "Kraft, mit der das freie Ende gehalten werden muss",
+        "knots_M": "Spannung mitten in der Schlaufe",
+        "knots_tau": "Patils Mass, wie sehr sich die Drehungen aufheben, von 0 bis 1",
+        "knots_x": "halber Winkel mal Reibungszahl",
+        "knots_n": "Zahl der erlaubten Färbungen"
+      },
+      "cases": {
+        "knots": {
+          "turn": {
+            "title": "Ab wann ein Knoten mit einer Umdrehung hält",
+            "setting": "Altweiberknoten, sehr fest gelegt, μ = 0.24.",
+            "reads": "Wikipedia, «Reef knot»: Ein Kreuzknoten hält, wenn 2μ·e^(μπ) mindestens 1 ist, also ab etwa 0.24. In Versuchen liege die Grenze etwas tiefer.",
+            "why": "Prüft die Schwelle. Die ältere Rechnung nimmt für den Kreuzknoten genau eine Umdrehung an. So stark ist hier der sehr fest gelegte Altweiberknoten gebogen."
+          },
+          "granny": {
+            "title": "Ab wann der Altweiberknoten hält",
+            "setting": "Altweiberknoten, locker gelegt, μ = 0.26.",
+            "reads": "Leuthäusser, Tabelle 1: Schwelle 0.24 bis 0.26 für Winkel von 2π bis 1.6π.",
+            "why": "Prüft die Schwelle bei weniger Biegung. Der genaue Wert liegt knapp über 0.26, darum rutscht der Knoten bei dieser Einstellung gerade noch."
+          },
+          "tight": {
+            "title": "Wie viel ein fester Kreuzknoten zurückhält",
+            "setting": "Kreuzknoten, sehr fest gelegt, μ = 0.08.",
+            "reads": "Leuthäusser, Tabelle 1: Der Zug ist 3.08-mal so gross wie die Kraft am freien Ende.",
+            "why": "Prüft die Kräfte eines Knotens, der rutscht. 0.08 nimmt der Aufsatz für Dyneema an."
+          },
+          "free_end": {
+            "title": "Die Kraft am freien Ende",
+            "setting": "Altweiberknoten, locker gelegt, μ = 0.22, 100 N Zug.",
+            "reads": "Leuthäusser, Abschnitt 4: Die Klemmkraft ist gleich der Spannung mitten in der Schlaufe.",
+            "why": "Geht der Schnur Stück für Stück nach, statt die fertige Formel zu nehmen.",
+            "step": "Mitten in der Schlaufe sei 1 N. Zum gezogenen Ende hin wächst die Kraft auf e^0.553 = 1.738, dazu kommt die Klemmung 0.44: 2.178 N. Zum freien Ende hin sinkt sie auf 0.575, davon geht 0.44 ab: 0.135 N. 0.135 geteilt durch 2.178, mal 100 N, sind 6.2 N."
+          },
+          "twists": {
+            "title": "Drei gegen drei im Kreuzknoten",
+            "setting": "Kreuzknoten.",
+            "reads": "Patil u. a., Science 2020, Bild 3D: Der Kreuzknoten hat sechs Kreuzungen und τ = 1.0.",
+            "why": "Prüft, ob die gezeichneten Kreuzungen richtig liegen. Die Drehrichtungen sind aus der Zeichnung gerechnet."
+          },
+          "nine": {
+            "title": "Neun Färbungen für den Kleeblattknoten",
+            "setting": "Kleeblattknoten, in der zweiten Karte.",
+            "reads": "Wikipedia, «Fox n-coloring»: Der Kleeblattknoten hat neun verschiedene Färbungen, die drei einfarbigen mitgezählt.",
+            "why": "Prüft die Regel und das Zählen. Drei einfarbige, dazu jede Reihenfolge von drei Farben: 3 · 2 · 1 = 6."
+          }
+        }
+      }
+    }
+  }
+}

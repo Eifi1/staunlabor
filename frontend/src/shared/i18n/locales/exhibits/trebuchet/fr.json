@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "trebuchet": {
+      "at": {
+        "machine": "Une poutre repose sur un axe comme une balançoire inégale. À son bout court pend une caisse pleine de pierres, d’un peu plus de cinq tonnes. À son bout long est attachée une fronde, et dans la fronde repose un boulet de 50 kg. Une telle machine s’appelle un trébuchet.",
+        "puzzle": "Quand on libère la poutre, la caisse descend d’un mètre et demi. Elle ne dépasse jamais 2,8 m/s, l’allure d’un petit footing. Le boulet, lui, part à 49 m/s, dix-sept fois plus vite.",
+        "you": "Ici, vous lancez au ralenti et vous voyez où se trouve l’énergie à chaque instant. Changez ensuite le crochet, la fronde, le boulet et la caisse."
+      },
+      "view_scene": "La machine vue de côté : la poutre sur son bâti, la caisse au bout court, la fronde avec le boulet au bout long, et le chemin que suit le boulet",
+      "view_flight": "Le vol du boulet de la machine jusqu’au sol, sans air et avec air",
+      "view_energy": "Quatre bandes dont la hauteur totale ne change jamais : l’énergie passe de la caisse à la poutre et au boulet",
+      "view_sling": "La plus grande portée pour des frondes de 3 à 6 mètres, avec un sommet à un peu moins de 5 mètres ; en dessous, en tirets, le lancer sans fronde",
+      "scene": {
+        "weight": "Caisse {{n}} t",
+        "ball": "Boulet {{n}} kg",
+        "speed": "{{n}} m/s",
+        "time": "{{n}} s"
+      },
+      "chart": {
+        "free": "sans air",
+        "air": "en tirets : avec air",
+        "axis_flight": "mètres depuis l’axe",
+        "flight_caption": "Le vol, hauteur et distance à la même échelle. Le trait vertical est la machine, haute comme son axe.",
+        "start": "départ",
+        "release": "le crochet lâche",
+        "place_ball": "dans le boulet",
+        "place_beam": "dans la poutre",
+        "place_weight": "dans le mouvement de la caisse",
+        "place_to_fall": "dans la caisse, encore à tomber",
+        "energy_caption": "Où se trouve l’énergie du départ jusqu’au lâcher, en pour cent. La somme ne change pas ; les nombres valent pour l’instant marqué par le trait.",
+        "bare": "sans fronde : 87 m",
+        "axis_range": "portée en m",
+        "axis_sling": "longueur de la fronde en m"
+      },
+      "play": {
+        "title": "Lancer",
+        "hint": "Appuyez sur « Lancer » et regardez la caisse : à quelle vitesse bouge-t-elle encore quand le boulet part ?",
+        "throw": "Lancer",
+        "best": "Meilleur crochet",
+        "caption": "Jusqu’au lâcher, le temps passe quatre fois plus lentement, puis à sa vraie vitesse. En pointillé : le chemin du boulet. Après chaque changement, on voit l’instant du lâcher.",
+        "hook": "Angle du crochet",
+        "hook_hint": "L’angle entre le crochet et la poutre. Quand la fronde est perpendiculaire au crochet, son anneau glisse et le boulet s’envole. Un petit angle lâche tôt, un grand lâche tard.",
+        "ball": "Boulet",
+        "ball_hint": "Un boulet de pierre. À 50 kg, il mesure 33 cm de diamètre.",
+        "weight": "Caisse",
+        "weight_hint": "La caisse pend à une articulation et se balance librement. La poutre reste la même, alors qu’une vraie devrait être plus épaisse pour une charge plus lourde.",
+        "sling": "Fronde",
+        "sling_hint": "La longueur du bout de la poutre jusqu’au boulet. Le bras long de la poutre mesure 4,72 m, le court 0,85 m.",
+        "range": "Portée sans air",
+        "air": "Portée avec air",
+        "speed": "Vitesse du boulet",
+        "climb": "Angle de montée",
+        "share": "Énergie dans le boulet",
+        "pull": "Plus forte traction de la fronde",
+        "pull_note": "fois le poids du boulet",
+        "top": "Caisse au plus vite",
+        "end": "Caisse au lâcher",
+        "status": {
+          "good": "La caisse descend de {{fell}} m et, sans air, le boulet vole à {{range}} m.",
+          "early": "Le crochet lâche trop tôt : le boulet monte trop raide et va à {{range}} m au lieu de {{best}} m.",
+          "late": "Le crochet lâche trop tard : le boulet part trop à plat et va à {{range}} m au lieu de {{best}} m.",
+          "back": "Le crochet lâche bien trop tôt : le boulet retombe {{range}} m derrière la machine."
+        }
+      },
+      "model": {
+        "intro": "Le calcul suit trois pendules accrochés l’un à l’autre : la poutre sur son axe, la caisse au bout court et le boulet au bout de la fronde. Seule la pesanteur les entraîne. Les dimensions viennent d’une machine que le physicien Erik Horsdal a calculée pour des pierres de 50 kg et une portée de 250 m.",
+        "invested": "C’est l’énergie que la machine peut donner au plus : ce que la caisse cède du départ à son point le plus bas, moins ce qu’il faut pour redresser la poutre.",
+        "invested_numbers": "Ici, cela fait 71,7 kilojoules. Au lâcher, 65,4 d’entre eux sont dans le boulet, soit 91 %. Il reste à la caisse 0,1 kilojoule de son mouvement.",
+        "share": "Le rendement est la part que le boulet emporte. Il donne une règle approchée pour la portée, si le boulet part à peu près à 45°.",
+        "share_numbers": "La règle donne 267 m, le calcul complet 250 m. Le m au bas de la fraction promet d’énormes portées aux boulets légers. Mais ils emportent moins d’énergie : avec le meilleur crochet, 10 kg volent à 650 m et ne reçoivent que 47 %. Pour 100 kg, ce sont 112 m et 88 %.",
+        "hook": "Le crochet lâche dès que la fronde lui est perpendiculaire. L’angle de la fronde moins celui de la poutre est alors égal à l’angle du crochet.",
+        "hook_numbers": "À 60,5°, le boulet part à 41° et va le plus loin. À 20°, il monte presque à la verticale, à 84°, et retombe à 31 m ; à 0°, il retombe même 91 m derrière la machine. À 90°, il part à plat, à 13°, et va à 147 m. Entre 50° et 90°, sa vitesse ne change guère. Là, seule compte la direction.",
+        "real": "Une vraie machine lance moins loin. À Aarhus, des physiciens ont construit un petit trébuchet avec un poids de 54 kg. D’après le calcul, il lance une pierre de 717 g à environ 40 m, air compris. Sur le terrain, une pierre de 700 g a atteint 34,4 m avec le meilleur crochet, à 1,5 m près. Environ 5 % de l’énergie s’étaient déjà perdus avant le lâcher, surtout par frottement à l’axe.",
+        "history": "Ces machines à contrepoids oscillant sont apparues vers 1200 ou plus tôt et ont été l’artillerie la plus importante pendant plus de 200 ans. Personne ne connaît leurs dimensions exactes. La machine présentée ici est, elle aussi, calculée et non exhumée."
+      },
+      "symbols": {
+        "DU": "énergie que la machine peut donner au plus",
+        "M": "masse de la caisse",
+        "m": "masse du boulet",
+        "L2": "bras court de la poutre",
+        "mb": "masse de la poutre",
+        "LCM": "distance de l’axe au centre de masse de la poutre",
+        "g": "accélération de la pesanteur",
+        "thetai": "angle de la poutre avec la verticale au départ, ici 30°",
+        "eps": "rendement : la part que le boulet emporte",
+        "v": "vitesse du boulet au lâcher",
+        "h": "hauteur du boulet au lâcher",
+        "R": "portée sans air, depuis l’axe",
+        "phi": "angle de la fronde avec l’horizontale",
+        "theta": "angle de la poutre avec la verticale",
+        "alpha": "angle du crochet avec la poutre",
+        "psi": "angle du bras de la caisse avec la verticale",
+        "L": "énergie cinétique moins énergie potentielle",
+        "T": "énergie cinétique de la caisse, de la poutre et du boulet",
+        "U": "leur énergie potentielle",
+        "q": "un des trois angles ; le point indique à quelle vitesse il change",
+        "t": "temps",
+        "A": "angle de montée au lâcher",
+        "x": "position du boulet au lâcher, depuis l’axe"
+      },
+      "computed": {
+        "system": "Trois angles décrivent toute la machine. À chacun correspond une équation du second ordre, et les trois sont liées : quand la fronde tire sur la poutre, la caisse le sent aussi.",
+        "lagrange": "La recette de Lagrange tire les trois équations de l’énergie cinétique et de l’énergie potentielle, sans qu’il faille connaître les forces dans les articulations.",
+        "trough": "Au début, le boulet glisse au sol dans une rigole. Il décolle dès que la rigole n’a plus à le soutenir, ici après 0,41 s.",
+        "range": "Après le lâcher, le boulet suit une parabole. La partie avec h sous la racine tient compte de ce qu’il part au-dessus du sol.",
+        "air": "Avec l’air, une résistance le freine, qui croît comme le carré de la vitesse ; le coefficient d’une pierre ronde est 0,5. Les 250 m deviennent ainsi 228 m. Le boulet léger de 10 kg perd davantage : de 650 m, il passe à 469 m.",
+        "solved": "La page utilise la méthode classique de Runge-Kutta par pas de 0,001 s. La somme des énergies reste la même à un millionième près. Elle retrouve les 250 m de Horsdal à moins d’un demi-mètre, et les portées de la petite machine d’Aarhus au décimètre imprimé.",
+        "left_out": "Sont laissés de côté le frottement, la flexion de la poutre, le poids des cordes et le bref instant qu’il faut à l’anneau pour glisser. Le bâti ne bouge pas. C’est pourquoi la machine continue ici de se balancer après le lancer sans se fatiguer."
+      },
+      "sweet": {
+        "slow": "La caisse est lourde : elle porte donc beaucoup d’énergie, même en descendant lentement. Après 0,72 s, la caisse, la poutre et le boulet en ont des parts semblables : 20, 13 et 15 kilojoules. C’est seulement dans les trois derniers dixièmes de seconde que presque tout passe au boulet.",
+        "trick": "C’est l’œuvre de la fronde. Elle suit la poutre, puis la dépasse vers l’extérieur, comme la mèche d’un fouet. Ce faisant, elle tire le bout de la poutre en arrière, à la fin avec 37 fois le poids du boulet, autant que 1,8 tonne. Cela freine la poutre et, avec elle, la caisse : au lâcher, celle-ci ne bouge plus qu’à 0,16 m/s. La plus grande part de l’énergie qu’elle a cédée est maintenant dans le boulet. S’il reposait sans fronde au bout de la poutre, il irait dans ce modèle à 87 m au plus.",
+        "sling_caption": "La plus grande portée selon la longueur de la fronde, le crochet réglé chaque fois au mieux. Le sommet, 260 m, se trouve vers 4,75 m, à peu près la longueur du bras long de la poutre.",
+        "light": "Le passage ne réussit que si tout s’accorde. Un boulet de 10 kg est trop léger pour freiner la caisse : elle bouge encore à 1,7 m/s au lâcher, et plus de la moitié de l’énergie reste dans la machine."
+      }
+    },
+    "checks": {
+      "cases": {
+        "trebuchet": {
+          "fall": {
+            "title": "Caisse de 3 t : 38,1 kJ au plus",
+            "setting": "Caisse 3 t, boulet 50 kg, fronde 4,19 m.",
+            "reads": "La caisse descend, la poutre se redresse. La différence est tout ce que la machine peut donner.",
+            "why": "Vérifie les hauteurs de la caisse et de la poutre au départ et au repos. À la main : (3000 · 0,85 − 242 · 1,935) · 9,80665 · 1,866 = 38 095 J."
+          },
+          "start": {
+            "title": "La caisse part en douceur : 3,34 m/s²",
+            "setting": "Caisse 10 t, boulet 100 kg, fronde 4,19 m.",
+            "reads": "En chute libre, la caisse accélérerait à 9,81 m/s². Mais elle doit entraîner la poutre et le boulet.",
+            "why": "Vérifie les équations du mouvement au premier instant, lu sur le premier millième de seconde. À la main : un bon tiers de l’accélération de la pesanteur."
+          },
+          "reach": {
+            "title": "La machine de Horsdal lance à 250 m",
+            "setting": "Caisse 5,16 t, boulet 50 kg, fronde 4,19 m, crochet 60,5°.",
+            "reads": "La portée découle de la vitesse, de l’angle de montée et de la hauteur au lâcher. La valeur attendue figure dans le tableau de Horsdal, qui l’a calculée indépendamment de cette page.",
+            "why": "Vérifie tout le lancer. Les dimensions de Horsdal sont arrondies au centimètre, et il lâche à un instant un peu différent ; d’où la marge d’un demi pour cent."
+          },
+          "share": {
+            "title": "91,4 % de l’énergie dans le boulet",
+            "setting": "La même machine.",
+            "reads": "L’énergie cinétique et potentielle du boulet au lâcher, divisée par tout ce que la machine peut donner.",
+            "why": "Vérifie le passage de l’énergie sur la même ligne du tableau, là aussi à un demi pour cent."
+          },
+          "air": {
+            "title": "Avec l’air, il reste environ 225 m",
+            "setting": "La même machine.",
+            "reads": "Une estimation pour des pierres rondes : la perte croît avec la portée et diminue avec la racine cubique de la masse.",
+            "why": "Vérifie le vol dans l’air. À la main : 250 · (1 − 0,0015 · 250/3,684) = 224,6 m. La source dit son estimation un peu sévère ; la page suit le vol pas à pas."
+          }
+        }
+      },
+      "symbols": {
+        "trebuchet_DU": "énergie que la machine peut donner au plus",
+        "trebuchet_M": "masse de la caisse",
+        "trebuchet_m": "masse du boulet",
+        "trebuchet_mb": "masse de la poutre",
+        "trebuchet_L1": "bras long de la poutre",
+        "trebuchet_L2": "bras court de la poutre",
+        "trebuchet_LCM": "distance de l’axe au centre de masse de la poutre",
+        "trebuchet_theta": "angle de la poutre avec la verticale au départ",
+        "trebuchet_g": "accélération de la pesanteur",
+        "trebuchet_a": "accélération de la caisse au premier instant",
+        "trebuchet_I": "moment d’inertie de la poutre par rapport à l’axe",
+        "trebuchet_R": "portée sans air",
+        "trebuchet_v": "vitesse du boulet au lâcher",
+        "trebuchet_A": "angle de montée au lâcher",
+        "trebuchet_h": "hauteur du boulet au lâcher",
+        "trebuchet_x": "position du boulet au lâcher, depuis l’axe",
+        "trebuchet_eps": "part de l’énergie que le boulet emporte",
+        "trebuchet_T": "énergie du boulet au lâcher",
+        "trebuchet_Rair": "portée avec air"
+      }
+    }
+  }
+}

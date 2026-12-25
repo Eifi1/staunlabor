@@ -1,0 +1,195 @@
+{
+  "experiments": {
+    "superconductor": {
+      "at": {
+        "disc": "A black disc of a ceramic, YBCO, lies on a spacer above a magnet. Liquid nitrogen cools it to 77 K, −196 °C: it becomes a superconductor.",
+        "float": "Take the spacer away and the disc stays in the air. Push it and it bobs; and one can turn the magnet over with it.",
+        "warm": "Once the nitrogen has boiled off and the disc is warmer than 93 K, it falls."
+      },
+      "play": {
+        "title": "Disc and magnet",
+        "hint": "Choose how far from the magnet the disc is cooled and how heavy it is, and turn both over. Push the disc, or warm it up.",
+        "side": "Where the disc is",
+        "sides": {
+          "above": "above the magnet",
+          "below": "below the magnet"
+        },
+        "push": "Push",
+        "cooling": "Gap while cooled",
+        "cooling_hint": "The spacer's thickness: the disc was cooled this far from the magnet. The page starts at 10 mm.",
+        "mass": "Mass of the disc",
+        "mass_hint": "The page starts at 20 g.",
+        "temperature": "Temperature of the disc",
+        "temperature_hint": "In liquid nitrogen 77 K. From 93 K on, YBCO is no superconductor.",
+        "caption": "Magnet and disc from the side, the distances to scale; dashed, the height where the disc was cooled. Faint, the two images of the magnet the model reckons with, drawn side by side: both stand on its axis. The page first runs ten times slower.",
+        "status": {
+          "floats": "The disc floats {{gap}} mm above the magnet, {{sag}} mm lower than where it was cooled.",
+          "hangs": "The disc hangs {{gap}} mm below the magnet, {{sag}} mm lower than where it was cooled.",
+          "too_heavy": "Too heavy: cooled like this, the magnet holds at most {{most}} g upside down. The disc falls off.",
+          "warm_above": "From {{tc}} K on the disc is no superconductor: it falls onto the magnet.",
+          "warm_below": "From {{tc}} K on the disc is no superconductor: it falls down."
+        }
+      },
+      "view": {
+        "magnet": "Magnet",
+        "disc": "Superconductor",
+        "cooled": "cooled at {{mm}} mm",
+        "mirror": "mirror image",
+        "frozen": "frozen image",
+        "label_above": "The disc {{gap}} mm above the magnet, cooled at {{cooled}} mm",
+        "label_below": "The disc {{gap}} mm below the magnet, cooled at {{cooled}} mm"
+      },
+      "figures": {
+        "gap": "Gap to the magnet",
+        "sag": "Lower than cooled",
+        "push": "Mirror image pushes",
+        "pull": "Frozen image pulls",
+        "net": "Together",
+        "weight": "Weight",
+        "frequency": "Bobbing",
+        "heaviest": "Holds upside down at most",
+        "margin": "Warmer until 93 K"
+      },
+      "forces": {
+        "title": "The forces against the gap",
+        "hint": "Positive, they push the disc away from the magnet; negative, they pull it towards it. Where the sum reaches the weight, the disc rests.",
+        "sum": "Sum",
+        "push": "Mirror image",
+        "pull": "Frozen image",
+        "sum_axis": "Sum",
+        "images_axis": "Images",
+        "gap": "Gap to the magnet",
+        "weight": "Weight",
+        "cooled": "cooled",
+        "balance": "At rest"
+      },
+      "model": {
+        "cold": "YBCO, a copper oxide with yttrium and barium, conducts without resistance below about 93 K. It was the first material to do so above 77 K, where liquid nitrogen boils: nitrogen cools it far enough.",
+        "pinning": "YBCO is a type-II superconductor: field lines that pass through the disc while it is cooled stay caught in it. After that the disc resists every change of the field through it.",
+        "magnet": "The magnet is a cylinder of neodymium magnet, 15 mm across and 10 mm high, assumed with a remanence of 1.3 T. From further away it acts as a dipole at its middle, a point with the magnetic moment",
+        "moment": "The magnetic moment of a cylinder magnetised along its axis: remanence times volume, over the magnetic constant.",
+        "dipoles": "Two such dipoles on one axis attract when they point the same way and repel when they face each other, both times equally strongly:",
+        "coaxial": "The force between two dipoles on one axis falls with the fourth power of their distance.",
+        "images": "Alexander Kordyuk showed in 1998: to the magnet, a disc that holds the field it was cooled in acts like two images of it behind its face. The mirror image stands as far behind the face as the magnet is in front of it, reversed, and moves along; a superconductor that expels the field entirely (the Meissner effect) would have this one alone. The frozen image stands where the mirror image stood at the cooling, the same way round as the magnet, and stays there.",
+        "kordyuk": "The mirror image, 2z from the magnet, pushes; the frozen image, z + z₀ away, pulls. Positive, the sum pushes the disc away.",
+        "spring": "At z = z₀ the two cancel. Nearer, the sum pushes; further away, it pulls back: a spring about the height where it was cooled, whether the disc floats above or hangs below.",
+        "balance": "Floating, the disc rests where the sum carries its weight; hanging, where it holds it. It pulls hardest at 1.35 times z₀; a heavier disc falls off upside down.",
+        "rests": "At 20 g, cooled 10 mm above the magnet, the disc floats 9.48 mm above it, 0.52 mm lower than cooled; upside down it hangs 10.71 mm below, 0.71 mm lower. Floating, the mirror image pushes with 2.85 N and the frozen image pulls with 2.66 N: two large forces whose difference of 0.196 N carries the disc's weight. Upside down the magnet holds 56 g at most.",
+        "bounce_intro": "Push the disc and it bobs about its rest as on a spring.",
+        "bounce": "The spring's stiffness is the force's slope, and the bobbing's frequency follows. At z = z₀ it is Kordyuk's formula for small oscillations.",
+        "frequencies": "Floating, the disc bobs 23.3 times a second; hanging, 17.1 times. Kordyuk's own magnet, 0.021 g and cooled 2.5 mm above the superconductor, bobs 36.5 times by this formula.",
+        "warm": "Above 93 K YBCO is no superconductor: the images vanish and the disc falls."
+      },
+      "computed": {
+        "system": "The page computes along the magnet's axis. It finds the rest by 64 halvings: floating between the magnet's face and z₀, hanging between z₀ and z*, where the force only falls with the distance. Where no place holds, the disc falls.",
+        "push": "Pushed, the disc bobs about its rest, a damped oscillation:",
+        "oscillator": "A damped spring's answer to a push from rest: it swings at nearly ω and dies away at ζ·ω.",
+        "drawn": "The page pushes by A = 1 mm and damps with ζ = 0.02: drawn, not computed. How much a real disc damps depends on its critical current density, which the model does not know. Above 93 K the disc falls freely:",
+        "fall": "The distance fallen freely after the time t.",
+        "slow": "In real time both would be too fast to see: the disc bobs 23 times a second, and a fall of 9.5 mm takes 44 ms. So the page first runs ten times slower.",
+        "left_out": "Left out: that the disc is not infinitely wide and the magnet no point (near the magnet a real cylinder's field differs); that the disc is held sideways too; how deep the currents reach into the disc, and the losses that damp a real bobbing; the slow giving way of a real superconductor; that the hold weakens as the disc nears 93 K (here it holds the same until 93 K); that a larger bobbing is slower. Assumed, as the build is not published: the magnet, 15 mm across, 10 mm high, 1.3 T."
+      },
+      "sweet": {
+        "trick": "The trick: the disc remembers where it was cooled. The frozen field pulls it back there, from above as from below; that is why it holds upside down too.",
+        "numbers": "How much it carries upside down depends strongly on how near the magnet it was cooled: the strongest pull falls with the fourth power of the distance from the magnet's middle. Cooled 2 mm above the magnet, it holds 1.19 kg; at 5 mm 286 g, at 10 mm 56 g, at 15 mm 18 g, and at 20 mm only 7.3 g.",
+        "chart_hint": "The heaviest disc that stays hanging upside down, against the gap while cooled; across, your disc; upright, your gap.",
+        "heaviest": "Heaviest disc that hangs",
+        "cooling": "Gap while cooled",
+        "yours": "Your disc",
+        "cooled": "Your gap"
+      },
+      "symbols": {
+        "mu": "magnetic moment of the magnet",
+        "Br": "remanence of the magnet",
+        "V": "volume of the magnet",
+        "mu0": "magnetic constant",
+        "F": "force between the dipoles",
+        "mu12": "magnetic moments of the two dipoles",
+        "d": "distance of the dipoles",
+        "Fz": "force between magnet and disc, positive apart",
+        "z": "distance from the magnet's middle to the disc's face",
+        "z0": "the same distance while cooled",
+        "m": "mass of the disc",
+        "g": "gravitational acceleration",
+        "zstar": "distance of the strongest pull",
+        "k": "stiffness",
+        "f": "frequency of the bobbing",
+        "x": "displacement towards the magnet",
+        "t": "time",
+        "c": "damping",
+        "A": "size of the push",
+        "omega": "angular frequency without damping",
+        "zeta": "damping ratio",
+        "s": "distance fallen"
+      }
+    },
+    "checks": {
+      "cases": {
+        "superconductor": {
+          "dipoles": {
+            "title": "The mirror image's push: 2.8513 N",
+            "setting": "The page as it starts: cooled 10 mm above the magnet, 20 g, floating.",
+            "reads": "If two magnets are small enough or far enough apart that their shape does not matter, they can be taken as magnetic dipoles. Two magnets, both along z, on the z axis a distance z apart: F = −3μ₀m₁m₂/(2πz⁴) along z. Kordyuk: the field normal to the face is that of the reversed image, mirrored in the face.",
+            "why": "Checks the push the page shows for the mirror image. By hand: the disc rests 14.479 mm from the magnet's middle (by halving), the mirror image stands 2z = 28.959 mm away, facing the magnet; with μ = 1.83 A·m², F = 3μ₀μ²/(2π(2z)⁴) = 2.8513 N."
+          },
+          "hold": {
+            "title": "The heaviest disc that hangs: 56.43 g",
+            "setting": "The page as it starts, upside down: cooled 10 mm below the magnet.",
+            "reads": "Kordyuk gives the force on a point dipole over an ideally hard superconductor as F_z(z₁) = 6μ²[(2z₁)⁻⁴ − (z₁ + z₀)⁻⁴], in Gaussian units, z₀ the distance while cooled. The field outside is that of two images: the frozen one and the one moving along.",
+            "why": "Checks the heaviest disc the page names upside down against Kordyuk's formula, computed in his units (μ = 1828 G·cm³, z₀ = 1.5 cm, the force in dyn) and converted to grams only at the end. Gaussian units take μ₀/4π as 10⁻⁷ exactly; CODATA 2022 puts it 1.3 · 10⁻¹⁰ lower, so 10⁻⁹ is allowed.",
+            "step": "Upside down the magnet holds the disc while its weight is less than the strongest pull, the lowest F_z for z₁ > z₀. Found by hand with the golden section between z₀ and 3z₀: 55 343 dyn at 2.024 cm, 0.5534 N, over g 56.43 g. The source does not name this pull; its figure 2 shows it as the curves' trough."
+          },
+          "frequency": {
+            "title": "Kordyuk's own magnet bobs at 36.52 Hz",
+            "setting": "Kordyuk's magnet, 0.021 g and 1.2 G·cm³, cooled 2.5 mm above the superconductor; not the page's magnet, so no setting.",
+            "reads": "Expanding the force about the place of the cooling gives the frequency of small oscillations, ω₀ = μ·√(k₀/(m·z₀⁵)), m the magnet's mass; for a moment along z oscillating along z, k₀ = 3/4. The measured frequencies (m = 0.021 g, μ = 1.2 G·cm³, z₀ = 2.5 mm) agree with the theory.",
+            "why": "Checks the page's stiffness where the source's formula holds, with the source's numbers. By hand in Gaussian units: ω₀ = 1.2 · √(0.75/(0.021 · 0.25⁵)) = 229.5 a second, f = ω₀/(2π) = 36.52 Hz. 10⁻⁹ is allowed, for μ₀ as when hanging."
+          },
+          "cold": {
+            "title": "How much warmer than the nitrogen: 16 K",
+            "setting": "The page as it starts: the disc in liquid nitrogen, 77 K.",
+            "reads": "YBCO was the first material to become superconducting above the boiling point of liquid nitrogen, 77 K, at about 93 K. Liquid nitrogen boils at about −196 °C (77 K).",
+            "why": "Checks the page's critical temperature and bath: the disc may warm by 93 K − 77 K = 16 K before it falls."
+          },
+          "floating": {
+            "title": "The height while floating: 9.479 mm",
+            "setting": "The page as it starts.",
+            "reads": "Kordyuk: F_z(z₁) = 6μ²[(2z₁)⁻⁴ − (z₁ + z₀)⁻⁴] in Gaussian units. In SI units the force between two dipoles carries the factor μ₀/(4π): F = −3μ₀m₁m₂/(2πz⁴).",
+            "why": "Checks the height at which the page lets the disc float.",
+            "step": "Floating, the disc rests where Kordyuk's force carries its weight: F_z(z) = m·g = 0.196 N, with z₀ = 15 mm and μ = 1.83 A·m². Halved 200 times by hand between the magnet's face, 5 mm from its middle, and z₀: z = 14.479 mm, so 9.479 mm above the magnet. The source gives the force, not this place."
+          },
+          "bounce": {
+            "title": "The bobbing while hanging: 17.09 Hz",
+            "setting": "The page as it starts, upside down.",
+            "reads": "Kordyuk: the force F_z(z₁) = 6μ²[(2z₁)⁻⁴ − (z₁ + z₀)⁻⁴]; small oscillations about the place of the cooling at ω₀ = μ·√(k₀/(m·z₀⁵)).",
+            "why": "Checks the frequency at which the page lets the hanging disc bob. 10⁻⁷ is allowed, the error of a difference over ±1 µm.",
+            "step": "Hanging, the disc rests not at z₀ but lower, where F_z = −m·g: halved by hand, z = 15.706 mm. There the stiffness is the force's slope, k = −dF/dz, by hand as a difference over ±1 µm: 230.66 N/m, and f = √(k/m)/(2π) = 17.09 Hz. At z₀ this would be Kordyuk's ω₀; the source reckons without the weight."
+          }
+        }
+      },
+      "symbols": {
+        "superconductor_F": "force between magnet and mirror image",
+        "superconductor_Fz": "force between magnet and superconductor, positive apart",
+        "superconductor_mu": "magnetic moment of the magnet",
+        "superconductor_z": "distance from the magnet's middle to the superconductor's face",
+        "superconductor_z0": "the same distance while cooled",
+        "superconductor_mu0": "magnetic constant",
+        "superconductor_Br": "remanence of the magnet",
+        "superconductor_V": "volume of the magnet",
+        "superconductor_mmax": "heaviest disc that hangs",
+        "superconductor_g": "gravitational acceleration",
+        "superconductor_omega0": "angular frequency of small oscillations",
+        "superconductor_k0": "Kordyuk's coefficient for oscillating along the axis",
+        "superconductor_m": "mass of the oscillating body",
+        "superconductor_f": "frequency",
+        "superconductor_dT": "warming until it falls",
+        "superconductor_Tc": "critical temperature of YBCO",
+        "superconductor_TN2": "boiling point of liquid nitrogen",
+        "superconductor_h": "gap between magnet and disc",
+        "superconductor_H": "height of the magnet",
+        "superconductor_k": "stiffness",
+        "superconductor_delta": "half-width of the difference"
+      }
+    }
+  }
+}

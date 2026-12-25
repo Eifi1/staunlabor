@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "needle": {
+      "at": {
+        "floor": "A floor ruled with parallel lines, all the same distance apart, and beside it a box of needles exactly as long as that distance. You drop a handful of needles and count how many lie across a line.",
+        "pi": "Divide twice the number of needles by the number lying across a line, and out comes about 3.14: π, the circle's number, though there is no circle anywhere. The more needles, the closer it gets – but only slowly.",
+        "buffon": "The question is Buffon's. In 1733 he asked the Paris Academy of Sciences how likely a needle dropped on a floor of boards is to land across a crack between two of them."
+      },
+      "view": "The floor from above: parallel lines and the needles dropped on it, those lying across a line in colour",
+      "play": {
+        "title": "Drop needles",
+        "hint": "Drop one needle at a time, or ten, a hundred, a thousand: each lands at random, its place and direction drawn from the throw's start value. In colour: the needles across a line. “Pick up” clears the floor for a new throw.",
+        "drop_one": "Drop one needle",
+        "drop_other": "Drop {{batch}} needles",
+        "pick_up": "Pick up",
+        "caption": "Throw {{run}}, seen from above, schematic. In colour: the needles across a line.",
+        "drawn": "The latest {{drawn}} are drawn.",
+        "waiting": "The floor is empty. Drop some needles.",
+        "none_one": "{{needles}} needle, none across a line yet.",
+        "none_other": "{{needles}} needles, none across a line yet.",
+        "status_one": "From {{needles}} needle: π ≈ {{estimate}}.",
+        "status_other": "From {{needles}} needles: π ≈ {{estimate}}.",
+        "expected": "Dashed in the chart: π, and the expected spread above and below it."
+      },
+      "figures": {
+        "needles": "Needles N",
+        "crossings": "Crossings C",
+        "share": "Across a line (%)",
+        "estimate": "Estimate of π",
+        "expected_share": "Expected across P (%)",
+        "expected_spread": "Expected spread ±σ"
+      },
+      "chart": {
+        "hint": "The estimate of π after each needle, from ten needles on, against the number of needles (logarithmic). Once the answer is out: π, dashed, and the expected spread on either side, narrowing with the square root of the needles.",
+        "estimate": "Estimate",
+        "pi": "π",
+        "upper": "π + σ",
+        "lower": "π − σ",
+        "needles": "Needles N",
+        "value": "Estimate of π",
+        "trick_hint": "Per hundred needles, against the needle's length in line spacings: the needles across at least one line, and all the crossings counted. Up to one spacing they are the same; beyond it the needles across approach a hundred, and the crossings go on growing with the length.",
+        "share": "Needles across a line",
+        "mean": "Crossings",
+        "per_needle": "Per 100 needles",
+        "ratio": "Needle length l/d"
+      },
+      "change": {
+        "title": "Change the needles",
+        "hint": "Shorter or longer needles. The needles stay where they fell and grow or shrink about their centres: the same throw, with other needles.",
+        "ratio": "Needle length l/d",
+        "ratio_hint": "The needle's length in line spacings: at 1 it is as long as the lines are apart; a longer needle can cross several lines.",
+        "short": "The needle is {{ratio}} times as long as the lines are apart: it crosses one line at most.",
+        "long": "The needle is {{ratio}} times as long as the lines are apart: it can cross up to {{most}} lines, and every crossing counts."
+      },
+      "model": {
+        "intro": "A needle lies across a line when its centre is close enough to one: closer than half its length times the sine of its angle to the lines. The centre lands anywhere between two lines and the needle points in any direction, each as likely as any other.",
+        "buffon": "Averaged over every place and every direction, this is the chance that a needle no longer than the spacing lies across a line: for a needle as long as the spacing 2/π, 63.7 %, nearly two in three.",
+        "estimate": "Turned round: N needles with C crossings give π. With needles as long as the spacing, it is twice the needles over the crossings.",
+        "long": "A needle longer than the spacing can cross several lines. Then this is the chance that it crosses at least one (Buffon's long needle): 83.7 % for a needle twice the spacing.",
+        "mean": "Counted crossing by crossing, a needle of any length crosses this many lines on average: 1.27 at twice the spacing. That is why the page counts every crossing, and why the estimate holds for long needles too (Barbier, 1860).",
+        "spread": "The crossings scatter like the throws of a coin, and so does the estimate: for needles as long as the spacing by 2.37/√N, 0.24 after a hundred needles, 0.075 after a thousand. That is the spread to first order; with few needles the estimate scatters wider, and lies above π on average."
+      },
+      "symbols": {
+        "P": "chance that a needle lies across a line",
+        "l": "length of the needle",
+        "d": "spacing of the lines",
+        "N": "number of needles dropped",
+        "C": "crossings counted: every line a needle lies across",
+        "arccos": "arc cosine: the angle whose cosine is d/l",
+        "k_mean": "crossings per needle, on average",
+        "sigma": "expected spread of the estimate after N needles, one standard deviation"
+      },
+      "computed": {
+        "system": "Nothing here moves by a differential equation: chance decides, and the page counts. Each needle gets its centre and its direction from a random number generator with a start value (Mulberry32, on whole numbers of 32 bits): the same start value gives the same needles in your browser, in the page's engine and in its tests; “Pick up” takes the next one.",
+        "direction": "The direction takes no π: the page draws a point in the square from −1 to 1 until it lies inside the circle of radius one, and the needle points where the point lies. So π comes out of the count without having been put into the throw.",
+        "ab": "a point drawn at random in the square from −1 to 1, kept once it lies inside the unit circle",
+        "theta": "the needle's angle to the lines",
+        "count": "A needle crosses as many lines as there are whole numbers between the heights of its two ends, measured in line spacings: none, one, or for a long needle several.",
+        "k": "lines the needle crosses",
+        "y": "height of the needle's centre, in line spacings",
+        "h": "half the needle's extent across the lines, in line spacings",
+        "band": "The band: one needle's crossings scatter by s; for a short needle s² = P(1 − P), for a long one the page works it out range of angles by range of angles. The estimate from N needles then scatters by this much, to first order.",
+        "s": "spread of one needle's crossings, one standard deviation",
+        "check": "The page's tests compare the long needle's s with a sum over two hundred thousand angles and with a hundred thousand needles, and the needles of a throw with the engine's, needle by needle. Computed in your browser, with the same formulas as the page's engine.",
+        "left_out": "Left out: needles that bounce, roll or land on one another; lines with a width of their own; a hand that does not throw at random. The drawing cuts the needles off at the floor's edge; the count does not."
+      },
+      "sweet": {
+        "ring": "The trick: bend a needle into a ring as wide as the lines are apart. Wherever it lands, it crosses lines exactly twice, and its length is π·d. A straight needle counts its crossings piece by piece, every piece as likely to cross as any other, so the crossings grow with the length: two for π·d, 2l/(πd) for a needle of length l. That is where the π comes from.",
+        "slow": "And why it is so slow: the crossings scatter by the square root of their number, so the spread shrinks only with the square root of the needles. Each further digit of π costs a hundred times the needles: the spread is 0.24 after a hundred needles, 0.024 after ten thousand.",
+        "lazzarini": "In 1901 Mario Lazzarini reported 3408 needles, 5/6 of the spacing long, and 1808 crossings: π ≈ 355/113 = 3.1415929, wrong only in the seventh decimal. Honest needles of that kind scatter by 0.051 at 3408; his landed 190,000 times closer. 3408 is 213 × 16, a count at which 355/113 can come out at all; most likely he stopped when it did, if he threw at all. To come that close honestly would take some 120 trillion needles.",
+        "guess": "Lazzarini's 355/113",
+        "spread": "Spread at 3408 needles ±σ",
+        "miss": "His distance from π"
+      }
+    },
+    "checks": {
+      "cases": {
+        "needle": {
+          "buffon": {
+            "title": "Needles as long as the spacing",
+            "setting": "The exhibit's needles, as long as the lines are apart: 100,000 of them, from the start value 1777.",
+            "reads": "A needle no longer than the spacing d (t in the source) lies across a line with the chance p = (2/π)·(l/d); for l = d that is 2/π = 0.63662.",
+            "why": "Checks the needles the page drops, their centres, directions and crossings all at once: 63,691 of the 100,000 lie across a line, a share of 0.63691, 0.05 % above 2/π. A generator that favoured a direction, or a miscounted crossing, would fail here.",
+            "step": "The source gives the chance p. How many of N needles lie across a line is binomially distributed with the variance N·p·(1 − p), so the share scatters by √(p(1 − p)/N) = 0.0015 around p. Three of these, 0.72 % of p, are allowed: a throw lands further off only about three times in a thousand."
+          },
+          "long": {
+            "title": "Needles twice as long",
+            "setting": "Needles twice the spacing long, the same 100,000 from the start value 1777.",
+            "reads": "A needle longer than the spacing lies across at least one line with the chance P = (2/π)·arccos(d/l) + (2/π)·(l/d)·(1 − √(1 − (d/l)²)); for l = 2d that is 2/3 + (4/π)·(1 − √3/2) = 0.83725.",
+            "why": "Checks the long needles, which can cross two lines: 83,730 of the 100,000 lie across at least one, 0.006 % off. The page's figure takes the source's first form, with the arcsine; the check works out the second, with the arccosine.",
+            "step": "As for the needles as long as the spacing: whether a needle lies across at least one line is a yes or a no with the chance P, so the share of N needles scatters by √(P(1 − P)/N). Three of these, 0.42 % of P, are allowed."
+          },
+          "noodle": {
+            "title": "Every crossing counted",
+            "setting": "Needles twice the spacing long, the same 100,000 from the start value 1777; every line a needle crosses counts.",
+            "reads": "Counted crossing by crossing, a needle of length ℓ, straight or bent (a noodle), crosses 2ℓ/(πD) lines on average, for any length; for ℓ = 2D that is 4/π = 1.27324.",
+            "why": "This is what lets the page estimate π from long needles: 127,350 crossings from 100,000 needles, 1.2735 per needle, 0.02 % off.",
+            "step": "A needle twice the spacing spans at most two spacings across the lines, so it crosses none, one or two of them (three only on a set of no size). Its count's square is then at most twice the count, and the count's variance at most 2μ − μ² = 0.925, with μ = 4/π. The mean of N needles scatters by σ/√N; three of these, 0.72 % of μ, are allowed."
+          },
+          "lazzarini": {
+            "title": "Lazzarini's 355/113",
+            "setting": "Needles 5/6 of the spacing long, 3408 of them, as Lazzarini reported in 1901.",
+            "reads": "With needles 5/6 of the spacing, n needles and x crossings give π ≈ (5/3)·n/x. To report 355/113 he needed x = 113·n/213 crossings: at n = 3408 = 213 × 16, x = 1808.",
+            "why": "Checks the page's estimate 2lN/(dC) against the source's: 2 · (5/6) · 3408/1808 = 355/113 = 3.1415929, to the last digit. “Set it up” drops 3408 needles of that length from the page's own start value; they do not land on 1808."
+          },
+          "spread": {
+            "title": "How wide Lazzarini's needles scatter",
+            "setting": "Needles 5/6 of the spacing long, 3408 of them.",
+            "reads": "The estimate of 1/π from n needles of length L < 1 on boards of width 1, N_n/(2Ln), has the mean square error (π − 2L)/(2Lnπ²); the estimate of π is its reciprocal.",
+            "why": "Checks the band the page draws: one spread either side of π, 0.0506 at Lazzarini's 3408 needles, the same by the page's variance of one needle's count as by the source, to rounding. His 355/113 lies 2.7·10⁻⁷ from π, 190,000 times closer.",
+            "step": "The reciprocal: for f = a·A^b the spread is σ_f ≈ |f·b·σ_A/A|; with b = −1, f = π and A = 1/π that is σ_f = π²·σ_A = π·√((π − 2L)/(2Ln)) = 0.0506. That is to first order: at a hundred needles the estimate scatters 3 % wider, at a thousand 0.3 %; at 3408 the band is close enough."
+          },
+          "scatter": {
+            "title": "Runs of ten needles",
+            "setting": "The exhibit's 100,000 needles from the start value 1777, cut into 10,000 runs of ten.",
+            "reads": "How many of n needles lie across a line is binomially distributed: its variance is n·p·(1 − p), for ten needles as long as the spacing 2.3134.",
+            "why": "Checks that the needles fall independently of one another, which the band stands on: needles that clumped, or took turns, would scatter differently from run to run. The runs' variance is 2.3541, 1.8 % above.",
+            "step": "A variance measured from M runs scatters itself: Var[S²] = (σ⁴/M)·(κ − 1 + 2/(M − 1)), with the binomial distribution's kurtosis κ = 3 + (1 − 6pq)/(npq) = 2.83 for ten needles. Three of its standard deviations, 4.06 % of σ², are allowed."
+          }
+        }
+      },
+      "symbols": {
+        "needle_p": "chance that a needle lies across a line",
+        "needle_l": "length of the needle",
+        "needle_d": "spacing of the lines (t in the source)",
+        "needle_N": "number of needles",
+        "needle_sigma_p": "spread of the share across a line, one standard error",
+        "needle_P": "chance that a long needle lies across at least one line",
+        "needle_mu": "crossings per needle, on average",
+        "needle_sigma_mu": "spread of the mean crossings, one standard error",
+        "needle_n": "needles dropped",
+        "needle_x": "crossings among them",
+        "needle_Nn": "crossings among n needles",
+        "needle_L": "length of the needle, in board widths",
+        "needle_sigma_pi": "spread of the estimate of π",
+        "needle_sigma_inv": "spread of the estimate of 1/π",
+        "needle_sigma2": "variance of the needles across a line, in a run",
+        "needle_run": "needles in a run",
+        "needle_q": "chance that a needle crosses no line, 1 − p",
+        "needle_S2": "variance measured from the runs",
+        "needle_M": "number of runs",
+        "needle_kappa": "kurtosis of the binomial distribution"
+      }
+    }
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "changeblind": {
+      "at": {
+        "street": "Se alternan dos imágenes de una hilera de casas. Son iguales salvo por una ventana: en la segunda falta. Entre las imágenes la pantalla queda vacía un instante, como si usted hubiera parpadeado.",
+        "do": "Busque la ventana que aparece y desaparece, y tóquela. Después quite el parpadeo y busque otra vez. También puede dejar que busque el modelo: muestra qué ventanas está comparando.",
+        "private": "Las imágenes solo se alternan cuando usted empieza, y se paran cuando quiera. Sus tiempos se quedan en esta página: no se guarda ni se envía nada. Una ronda es un experimento, no un examen de su persona."
+      },
+      "view_street": "Tres casas con muchas ventanas; una de ellas aparece y desaparece",
+      "view_chance": "Probabilidad de que el modelo haya encontrado la ventana tras cierto número de cambios, con memoria y sin ella",
+      "view_measured": "Tiempos de búsqueda medidos, en barras: 0,9 segundos sin imagen vacía, 4,7 y 10,9 segundos con ella",
+      "chart": {
+        "remembers": "recuerda dónde ha buscado ya",
+        "forgets": "lo olvida y toma cada vez ventanas al azar",
+        "axis": "cambios de una imagen a otra"
+      },
+      "trick": {
+        "no_blink": "Sin imagen vacía en medio",
+        "central": "Con imagen vacía: algo que casi todos mencionan",
+        "marginal": "Con imagen vacía: algo que nadie menciona",
+        "caption": "Rensink, O’Regan y Clark 1997: cuánto se tardó de media en nombrar el cambio en una fotografía."
+      },
+      "run": {
+        "title": "¿Qué ventana falta?",
+        "hint": "Empiece y toque la ventana que aparece y desaparece. Con el teclado: flechas y Enter. Junto al inicio puede dejar que busque el modelo.",
+        "start": "Empezar",
+        "stop": "Parar",
+        "show": "Mostrar",
+        "model": "Dejar que busque el modelo",
+        "between": "Entre las imágenes",
+        "blink": "un parpadeo",
+        "no_blink": "nada",
+        "caption": "Las dos imágenes por turno. Al final, el marco grueso señala la ventana. Cuando busca el modelo, las ventanas que compara llevan un marco fino y las ya vistas un punto.",
+        "with_tile": "Con parpadeo",
+        "without_tile": "Sin parpadeo",
+        "finds": "tiempo central, hallazgos: {{n}}",
+        "status": {
+          "idle": "Todo listo. Cada inicio trae una nueva hilera de casas.",
+          "running": "Las imágenes se alternan. Una ventana aparece y desaparece.",
+          "missed": "Este sitio no cambia. Siga buscando.",
+          "model_on": "El modelo busca. Solo compara las ventanas enmarcadas.",
+          "model_flash": "El modelo espera el destello.",
+          "found": "Encontrada en {{seconds}} s, es decir, {{alternations}} cambios. El modelo necesita aquí {{mean}} de media. Mire otra vez: ahora ya no se puede pasar por alto.",
+          "flashed": "Encontrada en {{seconds}} s. Sin parpadeo solo destella un sitio, y ese sitio llama a la vista.",
+          "model_found": "El modelo la ha encontrado en {{seconds}} s, tras comparar {{looked}} ventanas.",
+          "model_flashed": "El modelo la tiene al primer cambio, a los {{seconds}} s: está hecho así, porque solo destella un sitio.",
+          "late": "Ha pasado un minuto. La ventana enmarcada aparece y desaparece.",
+          "shown": "La ventana enmarcada aparece y desaparece. Cuando ya se sabe, es difícil no verla."
+        }
+      },
+      "play": {
+        "title": "Pocas a la vez",
+        "hint": "Un modelo de la búsqueda: en cada parpadeo compara unas cuantas ventanas y pasa a las siguientes. Un ajuste nuevo termina la búsqueda de arriba.",
+        "caption": "Escaleras: probabilidad de haber encontrado la ventana. Rayas bajo el eje: sus propios hallazgos con parpadeo.",
+        "status": "El modelo encuentra la ventana de media tras {{mean}} cambios o {{seconds}} s, y como muy tarde tras {{latest}} cambios.",
+        "things": "Ventanas en la hilera de casas",
+        "things_hint": "Más ventanas, búsqueda más larga.",
+        "held": "Ventanas en mente a la vez",
+        "held_hint": "Se midieron unas 5, con rectángulos sencillos.",
+        "shown": "Una imagen dura",
+        "shown_hint": "El parpadeo añade 80 ms.",
+        "mean_tile": "Búsqueda media",
+        "forgetful_tile": "Sin memoria",
+        "per_tile": "Tiempo por ventana",
+        "blinks_tile": "Parpadeos"
+      },
+      "model": {
+        "intro": "Cuando algo desaparece ante nuestros ojos, allí hay un destello, y el destello llama a la vista. Si la pantalla queda vacía en medio, todo destella a la vez y ningún sitio llama ya. Solo queda comparar la imagen trozo a trozo. A través de la imagen vacía se retienen solo unas pocas cosas. Nuestro modelo calcula cuánto dura una búsqueda así.",
+        "pace": "Un cambio dura lo que dura una imagen más el parpadeo. Si en él se comparan h ventanas, cada una cuesta la h-ésima parte de ese tiempo.",
+        "chance": "Ninguna ventana se compara dos veces, y la que falta puede ser con igual probabilidad la primera o la última. Por eso la probabilidad crece en cada cambio lo mismo, hasta llegar a 1.",
+        "numbers": "Con 48 ventanas y 5 a la vez, el modelo encuentra la ventana de media tras 5,3 cambios o 3,4 s, y como muy tarde tras 10 cambios o 6,4 s. Cada ventana cuesta 128 ms. Con 24 ventanas son 1,9 s de media.",
+        "forgets": "Para comparar, un modelo que olvida dónde ha buscado y toma cada vez h ventanas cualesquiera. Puede repetir las mismas y nunca es seguro que haya terminado.",
+        "memory": "Con 48 ventanas, el modelo olvidadizo necesita de media 9,6 cambios o 6,1 s. Los experimentos de Rensink con rectángulos indican que sí recordamos los lugares ya buscados. Eso no significa que sepamos aún qué había allí.",
+        "scene": "Nadie sabe cuántas cosas hay en las fotografías del experimento de 1997. Si se calcula hacia atrás con nuestro modelo y 5 cosas a la vez, los 17,1 cambios medidos corresponden a una imagen con 166 cosas. Es una cifra del modelo, no un recuento.",
+        "assumed": "El 5 procede de experimentos con rectángulos sencillos; para ventanas dibujadas es un supuesto. Además, las personas no buscan por orden: miran primero lo que les parece importante."
+      },
+      "symbols": {
+        "T": "tiempo de una imagen a la siguiente",
+        "ts": "lo que dura una imagen",
+        "tb": "lo que la pantalla está vacía",
+        "tau": "tiempo por ventana",
+        "h": "ventanas retenidas a la vez",
+        "N": "ventanas en la hilera de casas",
+        "k": "número de cambios",
+        "P": "probabilidad de haber encontrado la ventana tras k cambios",
+        "Pz": "la misma probabilidad para el modelo olvidadizo",
+        "kbar": "cambios hasta el hallazgo, de media",
+        "kz": "lo mismo para el modelo olvidadizo",
+        "r": "en qué puesto del orden le toca a la ventana que falta"
+      },
+      "computed": {
+        "mean": "A la ventana que falta le puede tocar cualquier puesto. En el puesto r cae en el cambio r entre h, redondeado hacia arriba. La media sobre todos los puestos es la búsqueda media.",
+        "drawn": "La hilera de casas se sortea: cuáles de los 60 sitios tienen ventana, qué aspecto tiene y cuál falta. También se sortea el orden en que busca el modelo. Por eso hay sitios vacíos por todas partes; un hueco por sí solo no delata la ventana.",
+        "clock": "Al principio una imagen dura 560 ms y la pantalla vacía 80 ms, como en el segundo experimento de 1997. Son 1,6 parpadeos por segundo. Las pautas de accesibilidad para páginas web admiten como mucho tres destellos en un segundo.",
+        "left_out": "No está en el modelo: que unas cosas nos interesan más que otras, adónde miran los ojos, que ventanas vecinas pueden verse como un grupo, ni los errores y el cansancio. En su tiempo está también el camino del dedo hasta la ventana."
+      },
+      "sweet": {
+        "trick": "Si la ventana se nos escapa, no es por ser pequeña o poco clara. Es porque el parpadeo oculta su destello. Normalmente, cualquier cambio repentino atrae la vista. Sin esa llamada solo se ve un cambio allí donde está la atención en ese momento, y esta alcanza para pocas cosas.",
+        "numbers": "Ronald Rensink, Kevin O’Regan y James Clark lo midieron en 1997 con 48 fotografías en color. Sin imagen vacía, el cambio se nombraba de media en 0,9 s. Con 80 ms de imagen vacía se tardaba 4,7 s en cosas que casi todos mencionan al describir la foto, y 10,9 s en cosas que nadie menciona. Si antes una palabra decía de qué se trataba, se iba mucho más rápido: el cambio, pues, siempre fue visible.",
+        "phi": "También allí la pausa entre dos imágenes decide lo que se ve:",
+        "stroop": "También allí manda la atención, y también allí se mide usted mismo:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "changeblind": {
+          "marginal": {
+            "title": "Lo que nadie menciona: 10,9 s",
+            "setting": "Los valores iniciales de la página: 640 ms de imagen a imagen.",
+            "reads": "17,1 cambios de 640 ms cada uno.",
+            "why": "Comprueba que un cambio en la página dura lo mismo que en el experimento de 1997. La fuente redondea ambas cifras, de ahí la pequeña diferencia."
+          },
+          "central": {
+            "title": "Lo que casi todos mencionan: 4,7 s",
+            "setting": "Los valores iniciales de la página.",
+            "reads": "7,3 cambios de 640 ms cada uno.",
+            "why": "Comprueba la misma conversión con la segunda cifra de la fuente."
+          },
+          "rate": {
+            "title": "128 ms por ventana",
+            "setting": "Los valores iniciales de la página: 5 ventanas a la vez.",
+            "reads": "El tiempo de un cambio, dividido por el número de cosas retenidas.",
+            "why": "Comprueba la regla de Rensink, con la que dedujo del tiempo de búsqueda cuántas cosas se retienen."
+          },
+          "mean": {
+            "title": "24 ventanas: 2,92 cambios",
+            "setting": "24 ventanas, 5 a la vez.",
+            "reads": "La media de los 24 puestos en que le puede tocar a la ventana que falta.",
+            "why": "Comprueba la búsqueda media con una lista que se puede escribir a mano.",
+            "step": "La fuente describe una búsqueda que acaba con el hallazgo y recuerda los lugares. Así, 5 ventanas tocan en cada uno de los cambios 1.º, 2.º, 3.º y 4.º, y las 4 últimas en el 5.º. En total son 70, divididos por 24."
+          },
+          "forgets": {
+            "title": "Sin memoria: 12 cambios",
+            "setting": "48 ventanas, 4 a la vez.",
+            "reads": "Cada cambio acierta con la misma probabilidad, 4 de 48.",
+            "why": "Comprueba el modelo olvidadizo con la suma de todas las duraciones posibles de la búsqueda.",
+            "step": "El primer acierto en el cambio k tiene la probabilidad p·(1 − p) elevado a k − 1. Multiplicada por k y sumada para todos los k da 1/p, aquí 48/4."
+          },
+          "blinks": {
+            "title": "Menos de tres destellos por segundo",
+            "setting": "Los valores iniciales de la página.",
+            "reads": "Un parpadeo cada 0,64 s.",
+            "why": "Comprueba que la página queda por debajo del límite de tres destellos por segundo.",
+            "step": "Una pantalla vacía por cambio: el número por segundo es 1 dividido por lo que dura un cambio, 1,5625. Si las imágenes duran más, son menos."
+          }
+        }
+      },
+      "symbols": {
+        "changeblind_t": "tiempo hasta el hallazgo",
+        "changeblind_k": "cambios hasta el hallazgo, medidos",
+        "changeblind_T": "tiempo de una imagen a la siguiente",
+        "changeblind_tau": "tiempo por ventana",
+        "changeblind_h": "ventanas retenidas a la vez",
+        "changeblind_kbar": "cambios hasta el hallazgo, de media",
+        "changeblind_kz": "lo mismo para el modelo olvidadizo",
+        "changeblind_p": "probabilidad de acertar en un cambio",
+        "changeblind_i": "número del cambio",
+        "changeblind_f": "parpadeos por segundo"
+      }
+    }
+  }
+}

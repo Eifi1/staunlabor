@@ -10,7 +10,7 @@ of 1978 stands behind a check for robots; its sums of sines were read as code (E
 ``shr_orb_mod.F90``), so the table of 1991, a later solution of his with other terms,
 checks the page's cut sums as well as its formula. The table's sun gives 1360 W/m², the
 page's 1361; the expected values are carried over by that ratio. What is measured is the
-engine's; the page draws its port, held to it by ``engine-cases.json``.
+engine's; the page draws its port, held to it by ``simulate/cases``.
 """
 
 from __future__ import annotations

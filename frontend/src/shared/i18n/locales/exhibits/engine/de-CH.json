@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "engine": {
+      "at": {
+        "cylinder": "Ein Zylinder eines Benzinmotors, aufgeschnitten: ein Kolben, zwei Ventile, eine Zündkerze. Eine Stange verbindet den Kolben mit der Kurbel, und die macht aus dem Auf und Ab eine Drehung.",
+        "strokes": "Zwei Umdrehungen, vier Takte. Der Kolben saugt Luft und Benzin an, drückt beides zusammen, der Funke zündet, das heisse Gas schiebt den Kolben hinab, und beim nächsten Hub geht es zum Auspuff hinaus.",
+        "wheel": "Geschoben wird also nur in einem Takt von vieren. Für das Zusammendrücken muss die Kurbel sogar etwas hergeben. Das holt sie aus dem Schwungrad, einer schweren Scheibe auf ihrer Achse."
+      },
+      "view_scene": "Zylinder, Kolben, Kurbel und Schwungrad, daneben der Takt und die Schleife von Druck und Volumen",
+      "view_chart": "Das Drehmoment an der Kurbel über zwei Umdrehungen",
+      "view_trick": "Wie viel der Wärme zu Arbeit wird: im Modell und in Autos auf der Strasse",
+      "play": {
+        "title": "Die Kurbel drehen",
+        "hint": "Lassen Sie den Motor laufen oder drehen Sie die Kurbel von Hand. Nehmen Sie dann das Schwungrad leichter und leichter.",
+        "cylinders": "Zylinder",
+        "caption": "Links ein Zylinder, stark verlangsamt, das Schwungrad verkleinert. Rechts der Druck über dem Volumen: Die Fläche in der Schleife ist die Arbeit einer Runde, der Kreis steht für das Gas jetzt. Zünden mehrere Zylinder, tun alle dasselbe, nur nacheinander.",
+        "crank": "Kurbel",
+        "crank_hint": "Von Hand drehen: 720° sind zwei Umdrehungen, je 180° ein Takt. Der Motor hält dafür an.",
+        "ratio": "Verdichtung",
+        "ratio_hint": "Wievielmal kleiner der Kolben den Raum macht. Personenwagen mit Benzinmotor liegen meist zwischen den Marken, bei 8 bis 12.",
+        "wheel": "Schwungrad",
+        "wheel_hint": "Seine Masse, eine Scheibe von 30 cm Durchmesser. Bei 1 kg und zehnfacher Verdichtung bleibt der Motor bis zu vier Zylindern stehen.",
+        "share_tile": "Wärme, die zu Arbeit wird",
+        "spent_tile": "Gas, wenn das Ventil öffnet",
+        "push_tile": "Der Arbeitstakt gibt",
+        "take_tile": "Das Verdichten nimmt",
+        "mean_tile": "Drehmoment im Mittel",
+        "most_tile": "Drehmoment höchstens",
+        "swing_tile": "Das Rad nimmt auf und gibt ab",
+        "stored_tile": "Im Rad bei 1000 U/min",
+        "status": {
+          "heat": "Von {{heat}} J Wärme je Zylinder und Runde werden im Modell {{work}} J Arbeit, {{lost}} J gehen mit dem Abgas hinaus.",
+          "turns": "Bei 1000 Umdrehungen in der Minute schwankt die Drehzahl zwischen {{slowest}} und {{fastest}}.",
+          "stops": "Der Motor bleibt stehen: Das Schwungrad ist zu leicht, um die Kurbel bis zum nächsten Schub zu tragen. Liefe er:"
+        }
+      },
+      "scene": {
+        "draw": "Ansaugen",
+        "squeeze": "Verdichten",
+        "push": "Arbeiten",
+        "blow": "Ausstossen",
+        "axis_pressure": "Druck in bar",
+        "axis_volume": "Volumen in L"
+      },
+      "chart": {
+        "caption": "Was alle Zylinder zusammen an der Kurbel drehen, über zwei Umdrehungen. Über der Nulllinie schieben sie, darunter bremst das Verdichten. Gestrichelt: das Mittel, das der Motor abgibt. Was darüber liegt, nimmt das Schwungrad auf, was darunter fehlt, gibt es zurück.",
+        "axis_torque": "Drehmoment in N·m",
+        "axis_angle": "Winkel der Kurbel"
+      },
+      "trick": {
+        "five": "Modell, 5-fach verdichtet: {{least}} % Arbeit",
+        "ten": "Modell, 10-fach verdichtet: {{least}} % Arbeit",
+        "burnt": "10-fach, γ = 1.3 wie heisses Abgas: {{least}} % Arbeit",
+        "road": "Die meisten Autos auf der Strasse: {{least}} bis {{most}} % Arbeit",
+        "caption": "Jeder Balken ist die ganze Wärme aus dem Benzin. Kräftig: was die Kurbel dreht. Blass: was Wärme bleibt."
+      },
+      "sweet": {
+        "trick": "Weil das Gas nicht genug Platz hat, um kalt zu werden. Es schiebt den Kolben und kühlt dabei ab, aber nur so weit, wie der Zylinder es sich ausdehnen lässt. Bei zehnfacher Verdichtung sinkt seine Temperatur im Modell von 1596 auf 471 °C. Dann ist der Kolben unten, das Ventil geht auf, und was noch heiss ist, geht hinaus: 205 von 516 J.",
+        "squeeze": "Wer stärker zusammendrückt, gibt dem Gas nachher mehr Weg zum Abkühlen: 5-fach werden 47 % der Wärme zu Arbeit, 10-fach 60 %. Wie viel Benzin brennt, ändert an diesem Anteil im Modell nichts.",
+        "real": "Ein echter Motor bleibt darunter. Heisses Abgas kühlt beim Ausdehnen weniger ab als die Luft des Modells; mit dessen Wert wären es noch 50 %. Dazu heizt es die Wände, die Verbrennung braucht Zeit, und Kolben und Lager reiben. Die meisten Autos auf der Strasse kommen auf 20 bis 40 %, der grössere Teil des Benzins heizt also Auspuff und Kühler."
+      },
+      "model": {
+        "intro": "Das Modell ist der ideale Ottoprozess: Im Zylinder ist Luft statt Benzingemisch. Beim Zusammendrücken und Ausdehnen tauscht sie keine Wärme aus, die Wärme des Benzins kommt auf einen Schlag, wenn der Kolben oben steht, und wenn er unten steht, geht das Ventil auf.",
+        "gas": "Zusammengedrückt wird die Luft warm (T₂), das Benzin heizt sie weiter (T₃), und beim Ausdehnen kühlt sie um denselben Faktor ab, um den sie sich zuvor erwärmt hat (T₄).",
+        "gas_numbers": "Mit zehnfacher Verdichtung: angesaugt mit 27 °C, verdichtet 480 °C, verbrannt 1596 °C und 62 bar, am Ende des Arbeitstakts 471 °C. In Kelvin gerechnet bleiben von der höchsten Temperatur 40 %. Ein Zylinder voll Benzingemisch würde viel heisser.",
+        "share": "Der Wirkungsgrad: was zu Arbeit wird, geteilt durch die Wärme. Verloren ist, was das Gas beim Öffnen des Ventils noch über der Luft draussen hat. Die Wärme selbst kürzt sich heraus, übrig bleibt nur die Verdichtung.",
+        "share_numbers": "Aus 516 J Wärme werden bei zehnfacher Verdichtung 311 J Arbeit, also 60 %, und 205 J gehen hinaus.",
+        "carnot": "Zwischen 1596 und 27 °C könnte eine Maschine nach Carnot höchstens 84 % erreichen. Der Ottoprozess bleibt darunter: Er nimmt die Wärme auf, während das Gas erst heiss wird, nicht alle bei 1596 °C, und gibt sie ab, während es noch heiss ist, nicht alle bei 27 °C.",
+        "crank_intro": "Vom Druck zur Drehung: Der Kolben hängt an Stange und Kurbel. Nach einer Vierteldrehung ist er schon 49.5 von 86 mm tief, mehr als die Hälfte, weil die Stange dann schräg steht.",
+        "crank": "Wie tief der Kolben unter seinem höchsten Punkt steht, wenn die Kurbel um den Winkel θ gedreht ist.",
+        "torque": "Das Drehmoment eines Zylinders: der Druck des Gases über dem der Luft unter dem Kolben, mal die Fläche des Kolbens, mal sein Weg je Winkel der Kurbel. Wird das Gas zusammengedrückt, ist der Weg negativ und das Drehmoment bremst.",
+        "torque_numbers": "Der Arbeitstakt gibt der Kurbel 470 J, das Verdichten nimmt ihr gut ein Drittel davon wieder ab, 160 J. Im Mittel bleiben 25 N·m. Dazwischen schwankt das Drehmoment eines Zylinders von 444 bis −172 N·m.",
+        "wheel_intro": "Was der Motor antreibt, nimmt im Modell immer gleich viel ab, das Mittel. Der Unterschied geht ins Schwungrad und wieder heraus: mit einem Zylinder 403 J je Runde. Sechs Zylinder zünden alle 120° statt alle 720°, dann sind es noch 175 J.",
+        "wheel": "Um wie viel die Drehzahl schwankt: die Energie, die das Schwungrad aufnimmt und abgibt, geteilt durch sein Trägheitsmoment und die mittlere Winkelgeschwindigkeit. Ein schweres Rad schwankt weniger.",
+        "wheel_numbers": "Mit einem Zylinder, einem Rad von 10 kg und 1000 Umdrehungen in der Minute schwankt die Drehzahl zwischen 837 und 1163, mit sechs Zylindern zwischen 929 und 1071. Das Rad allein trägt hier alles; Kurbel, Kolben und ein fahrendes Auto hülfen mit.",
+        "knock": "Warum dann nicht 16-fach verdichten? Das Gemisch wird beim Zusammendrücken so heiss, dass nach dem Funken sein Rest von selbst explodieren kann, bevor die Flamme ihn erreicht: Der Motor klopft, und das kann ihn beschädigen. Das Modell weiss davon nichts. Der Dieselmotor macht daraus sein Verfahren: Er verdichtet nur Luft, stärker, und spritzt den Treibstoff in die Hitze. Wie Luft allein durch Druck zündet, zeigt «Feuer aus Luft»."
+      },
+      "computed": {
+        "intro": "Druck, Temperatur und Arbeit stehen für jeden Winkel der Kurbel in geschlossenen Formeln, hier wird nichts in kleinen Zeitschritten gerechnet. Auch die Arbeit, die ein Zylinder seit Beginn der Runde abgegeben hat, folgt direkt aus Druck und Volumen.",
+        "speed": "Die Drehzahl folgt aus der Energie: Was die Zylinder mehr abgeben als das Mittel, macht das Schwungrad schneller, was fehlt, macht es langsamer.",
+        "steps": "Der Vorrat im Rad wird bei jedem Grad der Kurbel abgelesen. Das Mittel aus der schnellsten und der langsamsten Drehzahl ist immer 1000. Müsste die langsamste dafür null oder weniger sein, bleibt der Motor stehen.",
+        "assumed": "Angenommen sind die Masse: Bohrung und Hub 86 mm, also ein halber Liter je Zylinder, eine Stange von 145 mm, ein Rad von 30 cm. Luft von 1 bar und 27 °C und 800 kJ Wärme auf ein Kilogramm Luft stammen aus einer Lehrbuchaufgabe, mit der die Beispiele vergleichen. Ein ganz mit Benzingemisch gefüllter Zylinder bekäme drei- bis viermal so viel Wärme, und Druck und Drehmoment wären viel höher; am Anteil, der im Modell zu Arbeit wird, ändert das nichts.",
+        "left_out": "Weggelassen: Reibung, Wärme an die Wände, eine Flamme, die Zeit braucht, Ventile, die früher öffnen, die Drosselklappe, die Trägheit der Kolben und das Klopfen. Darum läuft der Motor des Modells sparsamer als jeder echte seiner Art."
+      },
+      "symbols": {
+        "T1": "Temperatur der angesaugten Luft",
+        "T2": "Temperatur nach dem Verdichten",
+        "T3": "Temperatur nach dem Verbrennen",
+        "T4": "Temperatur, wenn das Ventil öffnet",
+        "r": "Verdichtung: grösstes durch kleinstes Volumen",
+        "gamma": "Isentropenexponent, für Luft 1.4",
+        "q": "Wärme für ein Kilogramm Luft",
+        "cv": "Wärmekapazität der Luft bei festem Volumen",
+        "eta": "Wirkungsgrad: Anteil der Wärme, der zu Arbeit wird",
+        "Tall": "die vier Temperaturen von oben",
+        "x": "Weg des Kolbens von oben",
+        "R": "Radius der Kurbel, der halbe Hub",
+        "l": "Länge der Stange",
+        "theta": "Winkel der Kurbel, null oben",
+        "M": "Drehmoment eines Zylinders",
+        "p": "Druck des Gases",
+        "p0": "Druck der Luft unter dem Kolben, 1 bar",
+        "A": "Fläche des Kolbens",
+        "ends": "grösste und kleinste Winkelgeschwindigkeit",
+        "mean": "ihr Mittel, bei 1000 Umdrehungen in der Minute",
+        "dE": "Energie, die das Rad aufnimmt und abgibt",
+        "J": "Trägheitsmoment des Schwungrads",
+        "omega": "Winkelgeschwindigkeit der Kurbel",
+        "slowest": "kleinste Winkelgeschwindigkeit der Runde",
+        "E": "was das Rad seit Beginn der Runde gewonnen hat",
+        "Emin": "der kleinste Wert davon in der Runde",
+        "Mn": "Drehmoment aller Zylinder zusammen",
+        "Mmean": "sein Mittel über die Runde"
+      }
+    },
+    "checks": {
+      "cases": {
+        "engine": {
+          "six": {
+            "title": "Sechsfach verdichtet: 51 %",
+            "setting": "Ein Motor, der das Gas auf ein Sechstel zusammendrückt.",
+            "reads": "Zeigen Sie, dass für r = 6 und γ = 1.4, den Wert für Luft, der Wirkungsgrad 51 % ist.",
+            "why": "Prüft den Wirkungsgrad an der Aufgabe eines Lehrbuchs. Von Hand: 6 hoch −0.4 ist 0.488, bleiben 0.512."
+          },
+          "spent": {
+            "title": "Das Abgas ist noch 786 K heiss",
+            "setting": "Achtfach verdichtet, die Kurbel am Ende des Arbeitstakts.",
+            "reads": "Ein idealer Ottomotor verdichtet achtfach, saugt Luft von 300 K an und bekommt 800 kJ auf jedes Kilogramm. Wie heiss ist die Luft, wenn das Ventil öffnet?",
+            "why": "Prüft die Temperatur, die den Verlust ausmacht, an einem durchgerechneten Beispiel. Von Hand: 689 K nach dem Verdichten, 1805 K nach dem Verbrennen, geteilt durch 2.30."
+          },
+          "net": {
+            "title": "Ein Kilogramm Luft leistet 451.5 kJ",
+            "setting": "Achtfach verdichtet, 800 kJ Wärme auf ein Kilogramm Luft.",
+            "reads": "Welche Arbeit gibt der ideale Ottomotor in einer Runde für jedes Kilogramm Luft ab?",
+            "why": "Prüft die Arbeit an derselben Aufgabe. Von Hand: 56.47 % von 800 kJ sind 451.8 kJ; die Quelle rechnet mit gerundeten Temperaturen."
+          },
+          "rod": {
+            "title": "Eine Vierteldrehung: 49.52 mm",
+            "setting": "Die Kurbel 90° nach dem höchsten Punkt.",
+            "reads": "Kurbel, Stange und Zylinderachse bilden ein Dreieck. Wo steht der Kolben, wenn die Kurbel quer steht?",
+            "why": "Prüft die Bewegung des Kolbens. Von Hand nach Pythagoras: 188 mm weniger die Wurzel aus 145² − 43², also weniger 138.48 mm."
+          },
+          "torque": {
+            "title": "Vier Zylinder: 98.9 N·m im Mittel",
+            "setting": "Vier Zylinder zu einem halben Liter, zehnfach verdichtet.",
+            "reads": "Aus der Arbeit einer Runde und dem Hubraum folgt ein mittlerer Druck und aus ihm das Drehmoment. Gibt die Kurve der Seite, Grad um Grad gemittelt, dasselbe?",
+            "why": "Prüft die Kurve des Drehmoments an einer Formel, die nur Arbeit und Hubraum kennt. Von Hand: 6.22 bar auf 1.998 Liter, in jeder zweiten Umdrehung."
+          },
+          "wheel": {
+            "title": "Im Schwungrad stecken 617 J",
+            "setting": "Eine Scheibe von 10 kg und 30 cm Durchmesser bei 1000 Umdrehungen in der Minute.",
+            "reads": "Wie viel Energie steckt in einer vollen Scheibe, die sich dreht?",
+            "why": "Prüft den Vorrat im Rad. Von Hand: ein halb mal 0.1125 kg·m² mal 104.72² pro Quadratsekunde."
+          }
+        }
+      },
+      "symbols": {
+        "engine_eta": "Wirkungsgrad: Anteil der Wärme, der zu Arbeit wird",
+        "engine_r": "Verdichtung: grösstes durch kleinstes Volumen",
+        "engine_gamma": "Isentropenexponent, für Luft 1.4",
+        "engine_T1": "Temperatur der angesaugten Luft",
+        "engine_T4": "Temperatur, wenn das Ventil öffnet",
+        "engine_q": "Wärme für ein Kilogramm Luft",
+        "engine_cv": "Wärmekapazität der Luft bei festem Volumen",
+        "engine_x": "Weg des Kolbens von oben",
+        "engine_R": "Radius der Kurbel, der halbe Hub",
+        "engine_l": "Länge der Stange",
+        "engine_J": "Trägheitsmoment des Schwungrads",
+        "engine_w": "Arbeit für ein Kilogramm Luft",
+        "engine_M": "mittleres Drehmoment",
+        "engine_pm": "mittlerer Druck: Arbeit einer Runde durch den Hubraum",
+        "engine_Vd": "Hubraum aller Zylinder",
+        "engine_i": "Arbeitstakte je Umdrehung und Zylinder: ein halber",
+        "engine_E": "Energie des Schwungrads",
+        "engine_omega": "Winkelgeschwindigkeit bei 1000 Umdrehungen in der Minute",
+        "engine_m": "Masse des Schwungrads",
+        "engine_Rw": "sein Halbmesser, 0.15 m"
+      }
+    }
+  }
+}

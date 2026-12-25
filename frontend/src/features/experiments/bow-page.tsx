@@ -10,6 +10,7 @@ import { BowComputed, BowModel, BowTrick } from "./bow-sections";
 import { DrawChart, FlightChart, SceneView, SEEN_M, type Shot } from "./bow-views";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/bow";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RunPauseButton } from "./play-controls";
@@ -72,6 +73,7 @@ export function BowPage() {
   return (
     <ExhibitFrame
       exhibit="bow"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.bow.at.bow")}</p>

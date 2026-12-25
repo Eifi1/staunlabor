@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "kelvin": {
+      "at": {
+        "build": "Da un serbatoio d’acqua cadono due getti sottili uno accanto all’altro. Ognuno si rompe in gocce dentro un anello di metallo, e le gocce cadono in un barattolo di metallo su un piede isolante. I fili corrono in croce: dall’anello di sinistra al barattolo di destra, dall’anello di destra a quello di sinistra.",
+        "sparks": "Tra i barattoli due sfere di metallo stanno a pochi millimetri l’una dall’altra. Non si accende nulla e non c’è nessuna pila. Dopo qualche secondo una scintilla schiocca nel varco, poi un’altra, ogni pochi secondi, finché l’acqua scorre.",
+        "origin": "Lord Kelvin descrisse l’apparecchio nel 1867 e lo chiamò il suo «condensatore a gocce d’acqua». È noto anche come il temporale di Kelvin."
+      },
+      "view": "Due getti d’acqua gocciolano attraverso due anelli in due barattoli, i fili in croce; tra i barattoli lo spinterometro",
+      "play": {
+        "title": "Lasciar scorrere l’acqua",
+        "hint": "L’acqua scorre. Le gocce sono colorate secondo la loro carica, tanto più intense quanto più carica portano. Cambi quante gocce cadono e quanto sono distanti le sfere, anche mentre scorre.",
+        "restart": "Scaricare i barattoli",
+        "positive": "carica positiva",
+        "negative": "carica negativa",
+        "caption": "Gocce, anelli e barattoli sono colorati secondo la loro carica. Sotto, la tensione tra i barattoli negli ultimi {{seconds}} s; tratteggiata, la tensione di scarica.",
+        "trace": "La tensione tra i barattoli negli ultimi {{seconds}} s; a {{kv}} kV scocca la scintilla",
+        "waiting": "Ancora nessuna scintilla. All’inizio un barattolo ha {{start}} V in più; da lì la tensione cresce.",
+        "rate": "Gocce al secondo, per getto",
+        "rate_hint": "Nell’exhibit 50. Il doppio delle gocce porta il doppio della carica: tutto va due volte più veloce.",
+        "gap": "Distanza tra le sfere",
+        "gap_hint": "Nell’exhibit 5 mm. L’aria regge circa 3 kV per millimetro, poi la scintilla passa.",
+        "time": "Tempo",
+        "between": "Tensione tra i barattoli",
+        "sparks": "Scintille",
+        "next": "Prossima scintilla tra",
+        "charge": "Carica di una goccia"
+      },
+      "figures": {
+        "title": "Che cosa dà il montaggio",
+        "hint": "Per il numero di gocce e la distanza impostati sopra.",
+        "growth": "Tasso di crescita α",
+        "breakdown": "Tensione di scarica",
+        "first": "Prima scintilla dopo",
+        "interval": "Tempo tra due scintille",
+        "spark": "Energia di una scintilla",
+        "drop": "Carica di una goccia alla scintilla",
+        "share": "Quota dell’energia di caduta per il campo"
+      },
+      "model": {
+        "intro": "Un anello di metallo sotto tensione attira nel getto d’acqua al suo interno carica di segno opposto. Se lì si stacca una goccia, la porta con sé nel suo barattolo. Poiché ogni anello è collegato all’altro barattolo, i due barattoli si spingono a vicenda.",
+        "drop": "La carica che una goccia si porta via nell’anello: tanto più quanto più alta è la tensione dell’anello, con il segno opposto.",
+        "cans": "Ogni barattolo raccoglie la carica delle sue gocce, n al secondo; le gocce la ricevono dall’anello collegato all’altro barattolo.",
+        "grows": "La differenza tra i due barattoli, la tensione tra loro, cresce, e tanto più in fretta quanto più è già grande. La loro parte comune si spegne: alla fine i barattoli stanno alla stessa altezza, con segni opposti.",
+        "exponential": "Per questo la tensione cresce ogni secondo dello stesso fattore: in modo esponenziale, dalla piccola differenza che c’è sempre.",
+        "breakdown": "La scintilla scocca quando la tensione perfora l’aria tra le sfere: a circa 3 kV per millimetro di distanza.",
+        "interval": "Dopo una scintilla resta un piccolo residuo. Da lì la tensione risale fino alla tensione di scarica, e ci mette ogni volta lo stesso tempo.",
+        "energy": "Ciò che i barattoli guadagnano in energia lo pagano le gocce che cadono: ognuna porta la sua carica in un barattolo che la respinge."
+      },
+      "symbols": {
+        "q": "la carica che una goccia si porta via",
+        "c": "quanta carica si porta via una goccia per volt sull’anello (l’accoppiamento)",
+        "ring": "la tensione dell’anello, cioè quella dell’altro barattolo",
+        "C": "la capacità di un barattolo con il suo anello e il suo filo",
+        "v": "le tensioni del barattolo di sinistra e di quello di destra rispetto all’ambiente",
+        "n": "le gocce al secondo di ogni getto",
+        "t": "il tempo",
+        "U": "la tensione tra i barattoli",
+        "S": "la somma delle due tensioni",
+        "alpha": "il tasso di crescita",
+        "U0": "la differenza all’inizio",
+        "Vb": "la tensione di scarica",
+        "Eb": "il campo di scarica dell’aria, circa 3 MV/m",
+        "d": "la distanza tra le sfere",
+        "T": "il tempo tra due scintille",
+        "Vr": "ciò che lascia una scintilla",
+        "E": "l’energia nei due barattoli",
+        "qLR": "la carica di una goccia a sinistra e a destra",
+        "m": "la massa di una goccia",
+        "g": "l’accelerazione di gravità",
+        "h": "di quanto cade una goccia"
+      },
+      "computed": {
+        "system": "Le due equazioni si risolvono in modo esatto, somma e differenza dei barattoli separate. La pagina calcola così fotogramma per fotogramma, circa 60 volte al secondo, e mette una scintilla esattamente dove la differenza raggiunge la tensione di scarica. Se cambia il numero di gocce o la distanza, il passo successivo ne tiene già conto.",
+        "exact": "In un passo la differenza cresce di e^(αΔt), la somma cala di e^(−αΔt). Se prima la differenza raggiunge la tensione di scarica, dopo il tempo τ scocca una scintilla; lascia il residuo, e il passo prosegue da lì.",
+        "dt": "la durata di un passo, un fotogramma",
+        "tau": "il tempo fino alla scintilla",
+        "check": "I test della pagina confrontano questa soluzione con le due equazioni dei barattoli, calcolate passo per passo (Runge-Kutta), e con il bilancio dell’energia: ciò che guadagnano i barattoli è esattamente il lavoro delle gocce. Il calcolo avviene nel Suo browser, con le stesse formule del motore di calcolo del sito.",
+        "drops": "Le equazioni trattano la carica come una corrente uniforme. In realtà ogni coppia di gocce aggiunge di colpo il 2 % (c/C). Calcolata goccia per goccia, la prima scintilla scocca circa l’1 % più tardi.",
+        "left_out": "Tralasciato: che le gocce cariche si respingono tra loro, che i getti si aprono a ventaglio, che gocce vengono attirate dagli anelli o respinte dai barattoli; che la carica sfugge attraverso l’aria e i piedi; che su pochi millimetri l’aria regge un po’ più di 3 kV per millimetro, e che questo dipende dall’umidità e dalla forma delle sfere. Quanto lascia una scintilla è un’ipotesi: 100 V. Dieci volte meno allungherebbe l’attesa di ln 10/α, 2,3 s nell’exhibit. I valori sono un esempio: un accoppiamento di 0,2 pF, barattoli di 10 pF, gocce di 0,05 g che cadono di 30 cm e 1 V di differenza all’inizio."
+      },
+      "sweet": {
+        "cross": "Il trucco è l’incrocio. Un barattolo un po’ positivo carica attraverso il suo filo l’anello dall’altra parte. Quell’anello attira carica negativa nelle gocce di lì, che rendono negativo l’altro barattolo, e l’anello di questo manda carica positiva nel primo barattolo. Ogni barattolo fa dell’altro il suo contrario, e viceversa.",
+        "numbers": "Poiché ogni goccia porta tanta più carica quanto più alta è già la tensione, questa cresce ogni secondo dello stesso fattore, e ≈ 2,7 nell’exhibit. Da 1 V a 15 kV ci vogliono 9,6 s; i barattoli stanno allora a +7,5 kV e −7,5 kV. Dopo la scintilla, da 100 V, mancano 5,0 s alla successiva.",
+        "gap": "Per questo con una distanza doppia non si aspetta quasi di più: il doppio della distanza è il doppio della tensione, ma ogni raddoppio costa alla tensione solo ln 2/α = 0,69 s. In cambio la scintilla porta quattro volte l’energia. A 1 mm scocca una scintilla ogni 3,4 s a 3 kV, a 10 mm una ogni 5,7 s a 30 kV. Il doppio delle gocce dimezza ogni attesa.",
+        "energy": "L’energia viene dall’acqua che cade. Ogni goccia cade in un barattolo con la sua stessa carica; il barattolo la respinge e la frena. Ciò che le manca della sua energia di caduta sta allora nei barattoli. Alla scintilla il campo toglie a ogni goccia il 7,6 % della sua energia di caduta (0,05 g da 30 cm); una scintilla libera 0,56 mJ. Con 54 kV tra i barattoli sarebbe il 100 %: le gocce non arriverebbero più.",
+        "share": "La quota della sua energia di caduta che il campo toglie a una goccia alla scintilla: la sua carica per la tensione del suo barattolo, divisa per la sua energia di caduta."
+      },
+      "chart": {
+        "hint": "La tensione tra i barattoli dall’inizio, su scala logaritmica: ogni salita è una retta con la stessa pendenza α, ogni scintilla un salto indietro. Per il montaggio impostato sopra.",
+        "between": "Tensione tra i barattoli",
+        "axis": "Tensione (V, logaritmica)",
+        "breakdown": "Scarica",
+        "remainder": "Residuo dopo la scintilla",
+        "time": "Tempo dall’inizio"
+      }
+    },
+    "checks": {
+      "cases": {
+        "kelvin": {
+          "growth": {
+            "title": "La tensione cresce in modo esponenziale",
+            "setting": "L’exhibit: 50 gocce al secondo, 5 mm di distanza; da 1 V di differenza, per cinque secondi.",
+            "reads": "I due barattoli obbediscono a due equazioni lineari accoppiate; la loro differenza cresce con l’autovalore positivo b = n·C_ind/C_L, cioè come U₀·e^(bt).",
+            "why": "Verifica che la pagina carichi fotogramma per fotogramma esattamente così in fretta: 148,41 V dopo 5 s. Se la carica di una goccia avesse il segno sbagliato, la tensione si spegnerebbe invece di crescere.",
+            "step": "La fonte scrive le equazioni con due resistenze, R_L e R_g. Nel montaggio classico R_L = 0 e R_g è infinita: allora m = 1 e a = 0, e gli autovalori sono −b e +b."
+          },
+          "fades": {
+            "title": "La parte comune si spegne",
+            "setting": "Come sopra; dopo tre secondi, la somma dei due barattoli.",
+            "reads": "La soluzione della fonte ha due parti: la differenza cresce come e^(bt), la somma si spegne come e^(−bt). Alla fine i barattoli stanno alla stessa altezza, con segni opposti.",
+            "why": "Verifica la seconda parte, che nessuna scintilla tocca: 1 V di somma diventa 49,79 mV dopo 3 s. Se la pagina calcolasse solo con la differenza, i singoli barattoli sarebbero sbagliati.",
+            "step": "Con a = 0 come nel primo caso, c₁·e^((−a−b)t) diventa c₁·e^(−bt); all’inizio c₁ = ½·(1 V + 0 V)."
+          },
+          "breakdown": {
+            "title": "La scintilla scocca a 3 kV per millimetro",
+            "setting": "50 gocce al secondo, 8 mm di distanza; la prima scintilla.",
+            "reads": "L’aria si perfora a circa 3 MV/m, 3 kV per millimetro; allora una scintilla supera tutto il varco.",
+            "why": "Verifica la tensione a cui scocca la prima scintilla della pagina: 24 kV a 8 mm. Un errore di unità, millimetri al posto di metri, si vedrebbe qui di un fattore mille."
+          },
+          "interval": {
+            "title": "Il tempo tra due scintille",
+            "setting": "80 gocce al secondo, 2 mm di distanza; le prime quattro scintille.",
+            "reads": "Dopo una scintilla resta V_r; la tensione cresce come e^(bt) finché raggiunge V_b: T = ln(V_b/V_r)/b.",
+            "why": "Verifica il ritmo delle scintille, mediato su tre intervalli: 2,559 s con b = 1,6/s e 6 kV. Una scintilla nel punto sbagliato o un residuo con il segno sbagliato lo sposterebbe.",
+            "step": "La prima fonte dà la crescita esponenziale, la seconda la tensione di scarica. Quanto lascia una scintilla, V_r = 100 V, è un’ipotesi del modello; risolvendo per il tempo segue la formula."
+          },
+          "energy": {
+            "title": "L’energia viene dall’acqua che cade",
+            "setting": "L’exhibit, dall’inizio a 9 s, poco prima della prima scintilla.",
+            "reads": "Le gocce che cadono compiono lavoro contro il campo del barattolo in cui cadono; un condensatore immagazzina il lavoro V·dq con cui vi entra la sua carica come ½CV².",
+            "why": "Verifica il bilancio dell’energia della pagina: il lavoro delle gocce, la loro carica per la tensione del loro barattolo sommata nel tempo, è 164,1 µJ, esattamente ciò che guadagnano i barattoli. Se le gocce della pagina avessero il segno sbagliato, il lavoro sarebbe negativo.",
+            "step": "La terza fonte (2.4) dà le tensioni dei barattoli, la seconda l’energia in ciascun barattolo; la prima dice da dove viene. Ogni goccia porta la sua carica q in un barattolo alla tensione V, cioè il lavoro q·V, n gocce al secondo da ogni getto."
+          }
+        }
+      },
+      "symbols": {
+        "kelvin_between": "tensione tra i barattoli",
+        "kelvin_start": "differenza all’inizio",
+        "kelvin_b": "tasso di crescita",
+        "kelvin_n": "gocce al secondo di ogni getto",
+        "kelvin_cind": "carica per goccia e per volt sull’anello",
+        "kelvin_cl": "capacità di un barattolo",
+        "kelvin_resistors": "resistenze di un montaggio della fonte, qui nessuna",
+        "kelvin_t": "tempo dall’inizio",
+        "kelvin_cans": "tensioni dei due barattoli",
+        "kelvin_x0": "tensioni dei due barattoli all’inizio",
+        "kelvin_vb": "tensione di scarica",
+        "kelvin_eb": "campo di scarica dell’aria",
+        "kelvin_gap": "distanza tra le sfere",
+        "kelvin_interval": "tempo tra due scintille",
+        "kelvin_vr": "ciò che lascia una scintilla",
+        "kelvin_q": "carica di una goccia di ogni getto"
+      }
+    }
+  }
+}

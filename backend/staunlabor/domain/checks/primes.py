@@ -9,7 +9,7 @@ GIMPS' announcement of 21 October 2024, and Wikipedia's articles from their
 wikitext.
 
 The page runs the browser port (``simulate/primes.ts``), held to this engine by
-``engine-cases.json``.
+``simulate/cases``.
 """
 
 from __future__ import annotations

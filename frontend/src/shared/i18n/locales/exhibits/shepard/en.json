@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "shepard": {
+      "notes": "C,C♯,D,D♯,E,F,F♯,G,G♯,A,A♯,B",
+      "at": {
+        "keys": "Twelve keys lie in front of you, one octave as on a piano. Press them one after the other, from left to right: each tone sounds a semitone higher than the one before.",
+        "round": "After the last key you start again on the left – and that tone sounds higher too. Play the row through two or three times. Which key plays the highest tone?"
+      },
+      "view_keys": "The twelve keys, one octave from C to B",
+      "view_spectrum": "The tone's partials as bars over a logarithmic frequency axis, the fixed envelope dashed, a triangle at its centre",
+      "view_circle": "The twelve notes round a circle, {{note}} lit",
+      "view_pole": "Every partial over 24 steps: rising lines that appear at the bottom and vanish at the top, and the centre, which stays",
+      "play": {
+        "title": "Play the keys",
+        "hint": "Press the keys, step up or down one at a time, or let the tone glide. How often can you go higher?",
+        "key": "Key {{note}}",
+        "steps": "One semitone on",
+        "down": "Lower",
+        "up": "Higher",
+        "glide": "Glide",
+        "glide_off": "Off",
+        "glide_up": "Upwards",
+        "glide_down": "Downwards",
+        "glide_hint": "Without steps, an octave in {{seconds}} seconds, as in Risset's glissando.",
+        "sound_hint": "Plays the partials as pure sine tones, each as strong as its bar. The speaker plays them from {{low}} to {{high}} Hz.",
+        "volume": "Volume",
+        "caption": "At the top the twelve keys. Below them the tone's partials, each a bar as tall as its strength, on a frequency axis that draws every octave equally wide; dashed, the envelope, which stays put, the triangle its centre. Beside them the twelve notes round a circle, the hand at the one sounding.",
+        "status": {
+          "start": "Press a key.",
+          "up": "{{note}}, higher than the tone before: upwards is the shorter way round the circle.",
+          "down": "{{note}}, lower than the tone before: downwards is the shorter way round the circle.",
+          "either": "{{note}}, half an octave away: Shepard's listeners heard this step as often higher as lower, on average.",
+          "same": "{{note}}, the same tone as before.",
+          "gliding_up": "The tone glides upwards, without end.",
+          "gliding_down": "The tone glides downwards, without end."
+        },
+        "climbed": "Climbed, in semitones",
+        "centre": "Centre of the spectrum",
+        "loudest": "Strongest partial",
+        "verdict": "No key plays the highest tone. After twelve steps up every partial stands where the next one up stood before: the spectrum is exactly the first one again, and yet every step sounded higher. Meanwhile the spectrum's centre never strays more than {{wobble}} cents from {{peak}} Hz.",
+        "climbed_up": "You have climbed {{steps}} semitones, and the key {{note}} has the same spectrum as the first time.",
+        "climbed_down": "You have descended {{steps}} semitones, and the key {{note}} has the same spectrum as the first time.",
+        "wobble": "Widest stray of the centre",
+        "loudness": "Sum of the strengths"
+      },
+      "spectrum": {
+        "axis": "Frequency (Hz), logarithmic"
+      },
+      "change": {
+        "title": "Change the envelope",
+        "hint": "Where the envelope peaks and how wide it is.",
+        "peak": "Peak of the envelope",
+        "peak_hint": "The page takes C5 at 523 Hz. Moving the envelope changes how high the tones lie, not their note.",
+        "octaves": "Width of the envelope, in octaves",
+        "octaves_hint": "This many partials each key plays: six on this page, ten in Shepard's.",
+        "bottom": "Lower edge",
+        "top": "Upper edge",
+        "wobble": "Widest stray of the centre",
+        "loudness": "Sum of the strengths"
+      },
+      "model": {
+        "intro": "Each key plays not one sine tone but six, an octave apart: the C key six Cs from 65 Hz to 2093 Hz, the A key six As from 110 Hz to 3520 Hz. They are every octave of the same note between 65 Hz and 4186 Hz, from C2 to C8.",
+        "partials": "The partials of the key s: every octave of its note that lies between the envelope's lower and upper edges. Counted from C0 at 16.35 Hz, tuned to A4 at 440 Hz.",
+        "bell": "How strong each partial sounds is set by an envelope that never changes: strongest in the middle, at C5 with 523 Hz, weaker to either side and nothing at the edges. Shepard took a cosine; almost any smooth bell that falls below the threshold of hearing on both sides would have done as well, he wrote.",
+        "envelope": "A partial's strength as a share of the strength at the peak: a raised cosine of its distance d from the peak, in octaves. With w = 6 octaves the C key has the strengths 0, ¼, ¾, 1, ¾ and ¼.",
+        "step": "One step up moves every partial up a semitone, by the factor 1.0595, the twelfth root of 2. The envelope stays where it is: at the top the partials grow weaker, at the bottom a new one grows in. After twelve steps every partial stands exactly where the next one up stood before – the spectrum is the first one again.",
+        "sum": "The strengths of all the partials together: the same at every key and in between, half their number, 3 for six partials. No tone is stronger than another.",
+        "ear": "And the ear? Shepard had listeners compare pairs of such tones. Where the two lay close together on the circle of the twelve notes, they heard the shorter way: from C to D higher, from C to A lower. The farther apart, the less sure they were; half an octave apart they heard higher as often as lower, on average (Deutsch 2010, after Shepard 1964)."
+      },
+      "symbols": {
+        "f": "frequency of a partial",
+        "f_c0": "the note C0, 16.35 Hz",
+        "s": "step: semitones from C, 0 to 11 for the twelve keys, any number while gliding",
+        "n": "whole number: the octave",
+        "f_u": "lower edge of the envelope, w/2 octaves below its peak",
+        "f_o": "upper edge of the envelope, w/2 octaves above its peak",
+        "w_f": "strength of the partial at f, as a share of the strength at the peak",
+        "d": "distance from the peak",
+        "f_p": "peak of the envelope, C5 at 523 Hz",
+        "w": "width of the envelope",
+        "octaves_unit": "octaves",
+        "w_k": "strength of the k-th partial",
+        "f_bar": "centre of the spectrum",
+        "f_k": "frequency of the k-th partial",
+        "delta": "distance round the circle of the twelve notes, counted forwards",
+        "s12": "the steps of the first and the second tone",
+        "arrows": "heard as higher, as lower, as both equally often"
+      },
+      "computed": {
+        "system": "The page needs no time loop: every tone is a closed formula, computed in your browser with the same formulas as in the page's engine. While gliding, only the step s grows with time, an octave in 16 seconds.",
+        "centre": "The centre of the spectrum: the mean of the partials on the logarithmic axis, each counted by its strength. At six octaves it never strays more than 10.8 cents from the peak, while every partial climbs 1200 cents in a round, an octave. At the keys C and F♯ it stands exactly on the peak.",
+        "ear": "Shepard's finding as a rule, as the page shows it: one to five semitones forwards round the circle count as higher, seven to eleven as lower, six as both. How sure an ear is of it, the page does not compute.",
+        "sound": "The sound: a sine for every partial, with the amplitude √W, since the strength grows as the square of the amplitude. The speaker plays the partials from 20 to 4000 Hz; what lies above is drawn but not played.",
+        "left_out": "Left out: how loud a partial sounds to the ear – that depends on more than its strength, the ear hears low and very high tones fainter; that in the tritone paradox each person hears differently depending on the note (Deutsch 1986); the room; any instrument's timbre – the partials are pure sine tones."
+      },
+      "sweet": {
+        "trick": "The trick: pitch has two sides – the note, which runs on round the circle of the twelve notes, and the height, high or low. The ear follows every partial a semitone up and hears: higher. The height, though, lies in the envelope, and that stands still. Shepard's tones have a note but no height.",
+        "numbers": "In a round of twelve steps every partial climbs 1200 cents; the spectrum's centre moves at most 10.8 cents meanwhile and ends exactly where it began. With an envelope two octaves wide it moves up to 126 cents, with ten only 3.8 cents.",
+        "sources": "Roger Shepard built these tones by computer in 1964 at the Bell Telephone Laboratories, each of ten partials under one fixed bell. Jean-Claude Risset turned them into a glide that rises without end."
+      },
+      "pole": {
+        "steps": "Steps",
+        "caption": "Every partial over 24 steps, two rounds: it rises, grows weaker at the top and vanishes, while a new one appears at the bottom. Dashed, the spectrum's centre, which stays. Upwards the frequency, logarithmic, from 65 Hz to 4186 Hz."
+      }
+    },
+    "checks": {
+      "cases": {
+        "shepard": {
+          "octaves": {
+            "title": "Octaves apart",
+            "setting": "The A key, the page's envelope: six octaves round C5.",
+            "reads": "A Shepard tone is a superposition of sine waves an octave apart; Shepard's own had ten such partials under one fixed, bell-shaped envelope.",
+            "why": "Checks how the page builds a tone: the A key plays 110, 220, 440, 880, 1760 and 3520 Hz, each partial exactly twice the one below it."
+          },
+          "semitone": {
+            "title": "A semitone per step",
+            "setting": "From the C key to the C♯ key, the page's envelope.",
+            "reads": "The partials' frequencies are moved up in steps of a semitone, about 6 %; the envelope stays where it is.",
+            "why": "Checks the step: every partial rises by the factor 1.0595, the twelfth root of 2, none more and none less."
+          },
+          "cycle": {
+            "title": "After twelve steps the first tone again",
+            "setting": "Twelve steps above the C key, an octave higher, the page's envelope.",
+            "reads": "The thirteenth tone is the same as the first again, and the cycle can go on without end.",
+            "why": "Checks the heart of the illusion: after twelve steps the spectrum has the same partials with the same strengths as the first, without any difference at all."
+          },
+          "weights": {
+            "title": "The strength of a partial",
+            "setting": "The C key, the page's envelope: its peak at C5, 36 semitones to either side.",
+            "reads": "The strength of each partial is, for example, a raised cosine of its distance in semitones from a peak frequency. Shepard wrote that almost any smooth distribution that falls below the threshold of hearing on both sides would have done as well as his cosine.",
+            "why": "Checks the bars: C4 lies 12 semitones below the peak, a third of the half-width; its strength is ½ · (1 + cos 60°) = ¾."
+          },
+          "middle": {
+            "title": "Equally strong in the middle",
+            "setting": "The F♯ key, an envelope only two octaves wide round C5, as in the source's example.",
+            "reads": "In the source's example every tone has two partials: the first tone is an almost inaudible C4 and a loud C5, and in the middle of the octave F♯4 and F♯5 are equally loud.",
+            "why": "Checks the envelope's symmetry: F♯4 and F♯5 lie half an octave below and above the peak and both have the strength ½. The source names the peak B4; but F♯4 and F♯5 are equally loud only with a peak exactly between them, at C5."
+          },
+          "half_octave": {
+            "title": "Half an octave: neither higher nor lower",
+            "setting": "The keys C and F♯, the page's envelope.",
+            "reads": "Shepard's listeners heard close pairs in the direction of the shorter way round the circle; half an octave apart they heard them rise as often as fall, on average. Shepard saw in it a figure that flips, like the Necker cube.",
+            "why": "Checks why: at C and at F♯ the spectrum's centre lies exactly on the peak. Neither of the two tones stands higher.",
+            "step": "The envelope is symmetric about its peak. The partials of F♯ lie exactly between those of C, mirrored about C5, and for every partial there is one as strong at the same distance on the other side of the peak: the mean weighted by strength is the peak itself, at C as at F♯. The source gives the listeners' judgements, not the centres."
+          }
+        }
+      },
+      "symbols": {
+        "shepard_fk": "frequency of the k-th partial, counted from the lowest",
+        "shepard_fk1": "frequency of the next partial up",
+        "shepard_f_c": "frequency of a partial of the C key",
+        "shepard_f_cs": "frequency of the same partial one step higher, at C♯",
+        "shepard_wk": "strength of the k-th partial, as a share of the strength at the peak",
+        "shepard_s": "step, in semitones from C",
+        "shepard_W": "strength of the partial, as a share of the strength at the peak",
+        "shepard_d": "distance from the peak, in semitones",
+        "shepard_D": "half-width of the envelope, in semitones",
+        "shepard_W_fs4": "strength of F♯4",
+        "shepard_W_fs5": "strength of F♯5",
+        "shepard_fbar": "centre of the spectrum",
+        "shepard_fp": "peak of the envelope, C5"
+      }
+    }
+  }
+}

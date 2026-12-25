@@ -1,0 +1,192 @@
+{
+  "experiments": {
+    "secretary": {
+      "at": {
+        "queue": "Cento candidati arrivano uno dopo l’altro, in ordine casuale. Dopo ognuno dovete decidere subito: prendere o scartare. Scartato è scartato, e chi viene preso chiude il giro. Vedete solo come il candidato si colloca rispetto a quelli arrivati finora.",
+        "rule": "Vincete solo con il migliore di tutti. Chi prende troppo presto perde il migliore che deve ancora arrivare; chi aspetta troppo l’ha già scartato. Se fino all’ultimo non ne arriva uno migliore, dovete prendere l’ultimo.",
+        "guess": "Stimate prima di cominciare: quanti dei cento si dovrebbero solo guardare prima di prenderne uno, e quante volte si ottiene allora il migliore?"
+      },
+      "view_queue": "I candidati nell’ordine in cui arrivano, e sotto quelli arrivati finora secondo il loro posto",
+      "view_chart": "La probabilità della regola in funzione del numero di candidati solo guardati",
+      "view_places": "Quante volte la regola ha preso quale posto in molti giri",
+      "view_trick": "La probabilità del migliore in funzione della quota di quelli solo guardati, con la diagonale",
+      "view": {
+        "looked": "Solo guardati: {{n}}",
+        "better": "migliore",
+        "worse": "peggiore"
+      },
+      "play": {
+        "title": "Uno dopo l’altro",
+        "hint": "Ogni candidato mostra solo come si colloca rispetto a quelli arrivati finora. Prendetene uno, scartatelo, o lasciate giocare la regola: solo guardare i primi, poi prendere il primo che è migliore di tutti quelli prima.",
+        "goal": "Si vince con",
+        "goals": {
+          "best": "il migliore",
+          "two": "uno dei due migliori"
+        },
+        "best_rule": "Regola migliore",
+        "applicants": "Candidati",
+        "applicants_hint": "Quanti ne arrivano, da 2 a 1000; le soglie mantengono la loro quota. Un altro numero dà un nuovo ordine.",
+        "look": "Solo guardare: i primi",
+        "look_hint": "Tanti ne guarda solo la regola; poi prende il primo candidato che è migliore di tutti quelli prima.",
+        "look_two": "Solo il migliore fino a",
+        "look_two_hint": "Fino a questo candidato compreso la regola prende solo un migliore finora, dopo anche un secondo migliore.",
+        "again": "Ancora",
+        "new": "Nuovo giro",
+        "take": "Prendere",
+        "pass": "Scartare",
+        "looked": "Solo guardati",
+        "chance_best": "Probabilità del migliore",
+        "chance_two": "Probabilità di uno dei due migliori",
+        "best_look": "Regola migliore: solo guardare",
+        "best_look_two": "dal candidato {{s}} anche il secondo migliore",
+        "best_chance_best": "Regola migliore: probabilità del migliore",
+        "best_chance_two": "Regola migliore: probabilità di uno dei due migliori",
+        "limit": "Per moltissimi candidati",
+        "reach_last": "Atteso fino all’ultimo",
+        "caption_best": "Ogni candidato un cerchio, nell’ordine in cui arrivano; su fondo grigio quelli solo guardati. Colorato uno che al suo arrivo era il migliore finora; cerchiato quello attuale, cerchiato a colori quello preso, una stella alla fine il migliore. Sotto, quelli arrivati finora dal migliore al peggiore, quello attuale segnato.",
+        "caption_two": "Ogni candidato un cerchio, nell’ordine in cui arrivano; su fondo grigio quelli solo guardati, tratteggiata la soglia da cui la regola prende anche un secondo migliore. Colorato un migliore finora, più pallido un secondo migliore; cerchiato a colori quello preso, una stella alla fine il migliore. Sotto, quelli arrivati finora secondo il loro posto.",
+        "status": {
+          "best_so_far": "Candidato {{k}} di {{n}}: il migliore finora.",
+          "place": "Candidato {{k}} di {{n}}: posto {{x}} tra i {{k}} arrivati finora.",
+          "last": "L’ultimo: dovete prenderlo.",
+          "rule_takes": "La regola lo prenderebbe.",
+          "rule_passes": "La regola lo scarterebbe.",
+          "taken_you": "Avete preso il candidato {{k}}: posto {{place}} su {{n}}.",
+          "taken_rule": "La regola ha preso il candidato {{k}}: posto {{place}} su {{n}}.",
+          "won_best": "Il migliore di tutti – avete vinto!",
+          "won_second": "Il secondo migliore: vittoria con uno dei due migliori.",
+          "lost": "Il migliore era il candidato {{best}}."
+        }
+      },
+      "chart": {
+        "limit": "per moltissimi",
+        "best": "regola migliore:",
+        "axis_look": "solo guardati, fino a",
+        "axis_best": "probabilità del migliore (%)",
+        "axis_two": "probabilità di uno dei due migliori (%)",
+        "caption_best": "La probabilità del migliore in funzione del numero di candidati solo guardati: il punto è la regola attuale, tratteggiata in verticale la regola migliore, tratteggiato in orizzontale il limite per moltissimi, 1/e.",
+        "caption_two": "La probabilità di uno dei due migliori in funzione del numero di candidati solo guardati, con la seconda soglia come impostata: il punto è la regola attuale, tratteggiata in verticale la regola migliore, tratteggiato in orizzontale il limite per moltissimi."
+      },
+      "rounds": {
+        "title": "Molti giri",
+        "hint": "Un giro è caso. Mille giri, giocati da questo giro in poi con la regola sopra, mostrano quante volte ottiene quale posto – accanto alle probabilità esatte.",
+        "run": "+1000 giri",
+        "empty": "Nessun giro ancora giocato. Premete «+1000 giri».",
+        "caption": "Quante volte la regola ha preso quale posto, in percentuale dei giri; tratteggiate sopra le prime due barre le probabilità esatte del migliore e del secondo migliore.",
+        "count": "Giri",
+        "best": "Con il migliore",
+        "two": "Con uno dei due migliori",
+        "last": "Fino all’ultimo",
+        "exact": "esattamente {{p}} %",
+        "rest": "11+",
+        "axis_place": "posto di quello preso",
+        "axis_share": "giri (%)"
+      },
+      "trick": {
+        "diagonal": "probabilità = quota",
+        "axis_share": "solo guardati, quota fino a",
+        "axis_chance": "probabilità del migliore",
+        "caption": "La probabilità del migliore in funzione della quota di quelli solo guardati: punti per 10 candidati, la linea sottile per 100, quella spessa per moltissimi (−x·ln x). Tratteggiata la diagonale, su cui probabilità e quota sono uguali: la curva spessa la tocca nel suo punto più alto, a 1/e."
+      },
+      "sweet": {
+        "trick": "Il migliore arriva prima o poi, in ogni posizione con la stessa probabilità. Se arriva come k-esimo, la regola lo prende esattamente quando il migliore dei k − 1 prima di lui era tra quelli solo guardati. Chi ne guarda troppo pochi mette l’asticella troppo in basso e prende troppo presto; chi ne guarda troppi ha già scartato il migliore troppo spesso.",
+        "numbers": "Per moltissimi candidati la probabilità è −x·ln x, con x la quota di quelli solo guardati. Il suo picco sta dove la derivata −ln x − 1 è nulla, a ln x = −1, e lì la probabilità è −x·(−1) = x. Per questo due volte lo stesso numero: guardare il 37 %, il migliore nel 37 % dei casi."
+      },
+      "model": {
+        "intro": "Il problema come lo formula Ferguson: n candidati, n noto; si possono ordinare dal migliore al peggiore senza pari merito; arrivano in ordine casuale, ciascuno degli n! ordini ugualmente probabile; ognuno viene preso o scartato per sempre, e a decidere può essere solo come si colloca tra quelli arrivati finora. L’obiettivo è il migliore di tutti. Se fino all’ultimo non ne arriva nessuno, si prende l’ultimo, come nel gioco dei foglietti di Gardner; la probabilità del migliore non cambia.",
+        "chance": "La regola guarda solo i primi r − 1 e poi prende il primo che è migliore di tutti quelli prima. Il migliore arriva come k-esimo con 1/n, e la regola lo prende se il migliore dei k − 1 prima di lui era tra i primi r − 1 (Ferguson, equazione 3).",
+        "numbers": "Su 100 candidati, 10 solo guardati: 23,5 %. 37 guardati: 37,1 %, di più non si può. Il picco è piatto: tutto da 25 a 49 resta sopra il 35 %.",
+        "threshold": "Guardare un candidato in più conviene finché la somma da r + 1 è maggiore di 1; la regola migliore prende dalla prima posizione in cui non lo è più (equazione 4 di Ferguson).",
+        "table": "Tre candidati: guardarne uno, poi prendere, 1/2. Otto: guardarne 3, 41,0 %. Undici, tante quante le candidate che Giovanni Keplero esaminò quando cercava una seconda moglie: prendere dalla quinta in poi, e Keplero prese la quinta (Ferguson 1989). Venti: guardarne 7, 38,4 %. Mille: 368, 36,82 %.",
+        "limit": "Per moltissimi candidati la somma diventa un integrale, con x la quota di quelli solo guardati (Ferguson 1989). Al picco x = 1/e, e anche la probabilità è 1/e.",
+        "limit_numbers": "1/e = 36,79 %. Con un numero finito di candidati la migliore probabilità sta sopra: con 100 al 37,1 %, con 1000 al 36,82 %. Su 100, guardandone da un quarto alla metà resta sopra ln 2/2 = 34,7 % (Wikipedia tedesca).",
+        "two_intro": "Se vince anche il secondo migliore, conviene prendere più avanti anche un secondo migliore finora. Quanto vale prendere dipende solo dal posto tra quelli arrivati finora (Ferguson, §2.2 ed esercizio 3).",
+        "worth": "Quanto vale prendere il k-esimo, se è il migliore o il secondo migliore finora: la probabilità che sia uno dei due migliori di tutti. Per il migliore da solo w_k(1) = k/n e w_k(2) = 0.",
+        "two_numbers": "Su 100 candidati, guardarne 34, poi prendere un migliore finora, e dal 67° anche un secondo migliore: 57,96 %. Per moltissimi 57,36 %, con y = 2/3 di Ferguson e x = 0,3470 dalla sua equazione (lui stampa ,3475; la probabilità, ,574, è giusta). La regola semplice con 37 ottiene uno dei due migliori nel 51,0 %, il secondo migliore da solo per moltissimi in 1/e² = 13,5 % (Wikipedia tedesca)."
+      },
+      "computed": {
+        "system": "I posti tra quelli arrivati finora non dipendono l’uno dall’altro: il k-esimo è con 1/k il migliore dei primi k, con 1/k il secondo migliore e così via (Ferguson). Una regola prende nella posizione k i posti da 1 ad a_k: nessuno mentre guarda solo, poi 1, più avanti 2, all’ultimo tutti.",
+        "product": "La regola arriva al k-esimo con il prodotto delle probabilità di non aver preso prima, e poi lo prende con 1/k per ogni posto ammesso, ciascuno con il suo valore.",
+        "backward": "La regola migliore a ritroso: continuare dopo il k-esimo vale C_k, la media sui posti del successivo del maggiore tra prendere e continuare. Si prende dove prendere vale almeno quanto continuare.",
+        "solved": "Entrambe sono somme sulle n posizioni, senza passi temporali; pagina e server calcolano le stesse somme. Per il migliore da solo il calcolo a ritroso dà esattamente l’equazione 4 di Ferguson, ed entrambi gli obiettivi sono verificati su tutti gli ordini fino a sei candidati.",
+        "rounds": "Un giro mescola i posti da 1 a n secondo Fisher e Yates, con i numeri casuali di Mulberry32 e un seme, nel browser bit per bit come sul server. Il primo giro della pagina ha il seme 1960, l’anno della rubrica di Gardner; mille giri sono quelli dei semi a partire dal giro attuale.",
+        "left_out": "Tralasciati: candidati che rinunciano o che si possono richiamare (Keplero tornò a chiedere alla quarta, e lei disse di no); un numero che non si conosce prima; il valore stesso dei candidati, se se ne conosce la distribuzione (allora si può fare di più, secondo Gilbert e Mosteller); costi per guardare."
+      },
+      "symbols": {
+        "P": "probabilità di ottenere il migliore",
+        "n": "numero di candidati",
+        "r": "primo candidato che si può prendere",
+        "k": "posizione del candidato nell’ordine",
+        "r1": "soglia della regola migliore",
+        "x": "quota di quelli solo guardati",
+        "t": "quota dei candidati fino alla posizione",
+        "e": "numero di Eulero, 2,71828",
+        "w": "valore di prendere il k-esimo con posto x tra quelli arrivati finora",
+        "place": "posto tra quelli arrivati finora",
+        "Prule": "probabilità della regola di raggiungere l’obiettivo",
+        "a": "posti che la regola prende nella posizione k",
+        "j": "posizione prima di k",
+        "C": "valore di continuare dopo il k-esimo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "secretary": {
+          "three": {
+            "title": "Tre candidati: 1/2",
+            "setting": "Tre candidati, il primo solo guardato, si vince con il migliore.",
+            "reads": "La Wikipedia tedesca passa in rassegna i sei ordini delle qualità 1, 2, 3: il primo viene scartato, il secondo preso se è migliore del primo, altrimenti il terzo. Il migliore arriva in (1,3,2), (2,3,1) e (2,1,3), in 3 casi su 6: 1/2. Tabella di Ferguson: n = 3, r₁ = 2, ,500.",
+            "why": "Verifica la probabilità della pagina, sommata posizione per posizione, contro il conteggio a mano di tutti e sei gli ordini."
+          },
+          "kepler": {
+            "title": "Le undici di Keplero: dalla quinta in poi",
+            "setting": "Undici candidati, la regola migliore: quattro solo guardati.",
+            "reads": "Ferguson 1989: delle undici candidate che Giovanni Keplero esaminò, alla fine scelse la quinta, e per n = 11 la probabilità ha il suo massimo a r = 5. Equazione 4 di Ferguson: r₁ è il più piccolo r per cui la somma di 1/(k − 1) da k = r + 1 a n è al massimo 1.",
+            "why": "Verifica il calcolo a ritroso della pagina contro l’equazione 4 in frazioni: sommata da k = 6 vale 0,8456, da k = 5 1,0956, quindi r₁ = 5."
+          },
+          "hundred": {
+            "title": "Cento candidati: 37,1043 %",
+            "setting": "Cento candidati, 37 solo guardati, si vince con il migliore.",
+            "reads": "Ferguson 1989, equazione 2.1: la probabilità del migliore è φ_n(r) = ((r − 1)/n)·Σ 1/(j − 1), j da r a n; per n grande conviene aspettare finché circa il 37 % è stato sentito, e anche la probabilità di vincere è di circa il 37 %. Wikipedia chiama la soluzione la regola del 37 %.",
+            "why": "Verifica la probabilità della pagina, calcolata posizione per posizione come prodotto, contro la somma di Ferguson in frazioni; il suo valore massimo su tutti i cento r sta a r = 38: 0,371043."
+          },
+          "limit": {
+            "title": "Mille candidati: vicino a 1/e",
+            "setting": "Mille candidati, la regola migliore: 368 solo guardati.",
+            "reads": "Ferguson 1989, equazioni 2.2 e 2.3: per n che tende all’infinito la somma diventa l’integrale x·∫ dt/t da x a 1 = −x·log x, con il miglior x = 1/e = ,367879 e la migliore probabilità 1/e. Il suo libro: si lascia passare e⁻¹ = 36,8 % e si vince con circa e⁻¹.",
+            "why": "Verifica la migliore probabilità della pagina con 1000 candidati, 0,368196, contro il limite: 0,086 % sopra; è ammesso un millesimo, il passo 1/n con cui la somma si avvicina all’integrale."
+          },
+          "two_best": {
+            "title": "Uno dei due migliori: 57,9561 %",
+            "setting": "Cento candidati, si vince con uno dei due migliori: 34 solo guardati, dal 67° anche un secondo migliore.",
+            "reads": "Esercizio 3 di Ferguson (secondo Gilbert e Mosteller): la regola migliore guarda solo fino a r − 1, da r a s − 1 prende un migliore finora, da s in poi un migliore o un secondo migliore. La probabilità del migliore è ((r − 1)/n)·[Σ 1/(k − 1) da r a s − 1 + (s − 2)·Σ 1/((k − 1)(k − 2)) da s a n], quella del secondo migliore ((r − 1)/n)·[(1/(n − 1))·Σ (n − k)/(k − 1) + (s − 2)·Σ 1/((k − 1)(k − 2))]. Per moltissimi: y = 2/3, la probabilità ,574.",
+            "why": "Verifica il calcolo a ritroso della pagina contro le due somme di Ferguson, calcolate in frazioni per ogni coppia r ≤ s: la coppia migliore è r = 35, s = 67, con 0,579561."
+          },
+          "rounds": {
+            "title": "Mille giri: 372 volte il migliore",
+            "setting": "Cento candidati, 37 solo guardati: 1000 giri dal primo seme della pagina, 1960.",
+            "reads": "La regola N_r di Ferguson: scartare i primi r − 1, poi prendere il successivo che è il migliore finora. La sua probabilità è ((r − 1)/n)·Σ 1/(k − 1), per r = 38 su 100: 0,371043.",
+            "why": "Verifica i giri giocati dalla pagina contro la probabilità esatta: 372 su 1000 stanno lo 0,26 % sopra; sono ammessi tre errori standard di √(0,371·0,629/1000) = 0,0153 ciascuno, il 12,4 % della probabilità."
+          }
+        }
+      },
+      "symbols": {
+        "secretary_P": "probabilità di ottenere il migliore con la regola",
+        "secretary_n": "numero di candidati",
+        "secretary_r": "primo candidato che si può prendere",
+        "secretary_k": "posizione del candidato",
+        "secretary_r1": "soglia della regola migliore",
+        "secretary_phi": "probabilità del migliore secondo Ferguson",
+        "secretary_j": "posizione del candidato",
+        "secretary_x": "quota di quelli solo guardati, limite di r/n",
+        "secretary_t": "quota fino alla posizione j, limite di j/n",
+        "secretary_s": "primo candidato in cui si prende anche un secondo migliore",
+        "secretary_P2": "probabilità di uno dei due migliori",
+        "secretary_hat": "quota dei giri con il migliore",
+        "secretary_W": "giri con il migliore",
+        "secretary_R": "numero di giri",
+        "secretary_sigma": "errore standard della quota"
+      }
+    }
+  }
+}

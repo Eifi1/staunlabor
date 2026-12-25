@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "crane": {
+      "at": {
+        "site": "A tower crane stands on a building site: in front a jib of 50 m, behind a short one with blocks of concrete. Nothing hangs on the hook just now. Why does the crane not fall backwards? And why does it not fall forwards when a load hangs far out?",
+        "page": "Here you hang loads on it, run them out and change the counterweight. An arrow shows where the crane’s whole weight presses on its base. If it lies beside the base, the crane tips over."
+      },
+      "view_scene": "The crane from the side with counterweight, trolley and load, beside it its base enlarged with the whole weight as an arrow",
+      "view_chart": "Load over reach: what the load curve allows, the load at which nothing pulls at the tower and the load that tips the crane",
+      "view_trick": "Three bars: the moment on the tower from the empty to the full crane, without a counterweight, with one for the jib alone and with the data sheet’s",
+      "play": {
+        "title": "Load the crane",
+        "hint": "“Empty”, “Tower at zero” and “Full” hang nothing, the balancing load or the largest load allowed on the hook, for the reach that is set.",
+        "hang_none": "Empty",
+        "hang_even": "Tower at zero",
+        "hang_full": "Full",
+        "base": "Width of the base",
+        "caption": "The tower is drawn shorter than it is, so that the base can be seen. A crane that tips is drawn at the start of its fall. More than 3.4 m off the middle, the arrow stays at the edge of the picture.",
+        "load": "Load",
+        "load_hint": "What hangs on the hook. The tick shows what the load curve allows at this reach.",
+        "reach": "Reach",
+        "reach_hint": "How far the trolley with the load is from the tower.",
+        "counter": "Counterweight",
+        "counter_hint": "The blocks of concrete behind. The ticks: 7.3 t balance only the jib, 11.2 t is what the crane has in its data sheet.",
+        "ballast": "Ballast on the base",
+        "ballast_hint": "Weight at the bottom, in the middle. It does not change what pulls at the tower, but it makes tipping harder.",
+        "status": {
+          "back": "The crane is pulled backwards, with {{tm}} t·m. Its weight acts {{x}} m behind the middle: it stands.",
+          "front": "The crane is pulled forwards, with {{tm}} t·m. Its weight acts {{x}} m in front of the middle: it stands.",
+          "even": "Load and counterweight balance: nothing pulls at the tower, and the weight acts right in the middle.",
+          "falls_back": "The crane tips backwards: its weight acts {{x}} m behind the middle, beside the base.",
+          "falls_front": "The crane tips forwards: its weight acts {{x}} m in front of the middle, beside the base.",
+          "over": "The load is over the load curve: {{allowed}} t are allowed here."
+        },
+        "moment": "Moment on the tower",
+        "to_back": "backwards",
+        "to_front": "forwards",
+        "reserve": "Missing before it tips",
+        "fallen": "it tips",
+        "allowed": "Allowed at this reach",
+        "tips": "Tips forwards from",
+        "tips_bare": "tips even when empty",
+        "tips_far": "over 8 t",
+        "even": "Tower at zero with",
+        "even_none": "pulls forwards even when empty",
+        "even_far": "more than is allowed",
+        "weight": "Whole weight",
+        "least": "Counterweight at least",
+        "most": "Counterweight at most",
+        "inset": "The base, 5 times as large",
+        "rear": "back",
+        "front": "front",
+        "off_middle": "{{x}} m off the middle",
+        "counter_label": "Counterweight {{t}} t",
+        "load_label": "Load {{t}} t, {{m}} m out"
+      },
+      "chart": {
+        "tips": "The crane tips forwards",
+        "allowed": "Allowed; rings: data sheet",
+        "even": "Nothing pulls at the tower",
+        "axis_load": "Load, t",
+        "axis_reach": "Reach, m",
+        "caption": "The dot is your load. The farther out it hangs, the less it may be. A curve is missing where it would be over 8 t or below zero."
+      },
+      "trick": {
+        "none": "No counterweight",
+        "jib": "{{t}} t: balances only the jib",
+        "half": "{{t}} t: balances half the load as well",
+        "caption": "Moment on the tower in t·m, backwards to the left, forwards to the right. Each bar runs from the empty crane, its trolley at the tower, to the full one."
+      },
+      "sweet": {
+        "trick": "The trick: the counterweight is too heavy on purpose. It balances not only the jib but also half of the most that hangs on it, trolley and hook included. So the empty crane leans back, the full one forwards, and both about equally hard.",
+        "numbers": "From empty to full the moment on the tower always changes by about 84 t·m; no counterweight can alter that. It can only shift the range. With 7.3 t it runs from 1 to 85 t·m forwards, with 11.2 t from 42 backwards to 43 forwards (rounded). The hardest pull at the tower is then only half as large.",
+        "real": "That is why the crane does not fall over: empty or full, its weight acts at most a good metre off the middle, and the base reaches 1.9 m. In this model, with no wind and no ballast on the base, it would fall forwards even empty without its counterweight, and with 7.3 t on lifting the full load."
+      },
+      "model": {
+        "intro": "A weight turns things the harder, the farther out it hangs. This moment is mass times distance. Here it is given in tonne-metres: 1 t·m corresponds to 9.81 kN·m.",
+        "moment": "The jib and the load pull forwards at the tower, the counterweight pulls backwards. A minus means backwards.",
+        "numbers": "Empty, with the trolley at the tower, it is 42 t·m backwards; fully loaded, 43 t·m forwards. As the empty trolley runs out, the pull backwards gets smaller: at 30 m it is 30 t·m.",
+        "curve_intro": "A crane’s data sheet says how much it may lift at which reach: here 5 t out to 15.8 m, but only 1.3 t at 50 m.",
+        "curve": "Behind the table there is a simple rule: load, trolley and hook together may have no more than a certain moment.",
+        "curve_numbers": "With C = 85.5 t·m and 0.41 t for trolley and hook, this rule gives all 14 values of the table to within 15 kg. Both numbers are worked out from the two ends of the curve; the data sheet does not state them.",
+        "edge_intro": "Whether the crane stands is decided at the bottom. Think of its whole weight at one place: where all the moments cancel.",
+        "edge": "This place lies x off the middle. As long as it is over the base, the crane stands. When it reaches an edge, the crane begins to tip over it.",
+        "edge_numbers": "Empty it is at most 1.03 m to the back, full at most 1.02 m to the front; the edge is at 1.9 m. At a reach of 50 m the crane tips in the model from 2.07 t, and 1.30 t are allowed. It stands both empty and full with 8.3 to 15.1 t of counterweight.",
+        "out": "Not in the model: the wind, a load that swings, jerks or breaks off, ground that gives way, and a tower that bends. What is missing here before it tips therefore says nothing about how safe a real crane is."
+      },
+      "computed": {
+        "source": "Loads, reaches, counterweight and the width of the base come from the data sheet of a Liebherr crane (85 EC-B 5 FR.tronic) with a jib of 50 m. It does not say how hard the jib itself pulls forwards.",
+        "half": "The page sets this by a rule from German Wikipedia: at half load on the jib there should be no moment on the tower. That gives 80.5 t·m.",
+        "tips_intro": "For tipping, one adds up the moments about the front edge: on the left what turns forwards, on the right what holds against it.",
+        "tips": "Solved for m, it gives the load at which the crane tips. The rear edge works the same way.",
+        "assumed": "Three things are assumed: the counterweight acts 11 m behind the tower, about where the data sheet draws the blocks. Without counterweight, ballast and hook the crane weighs 29 t, roughly the sum of the packing list for a tower of 43.5 m. And the jib points straight across one side of the base, where the edge is nearest."
+      },
+      "symbols": {
+        "M": "moment on the tower, positive forwards",
+        "M0": "moment with which the crane itself pulls forwards",
+        "m": "load on the hook",
+        "mT": "trolley and hook, 0.41 t",
+        "r": "reach of the load",
+        "G": "counterweight",
+        "a": "arm of the counterweight, 11 m",
+        "C": "largest load moment allowed, 85.5 t·m",
+        "x": "distance of the whole weight from the middle, positive forwards",
+        "W": "whole weight of the crane with its load, as a mass",
+        "b": "width of the base",
+        "G0": "counterweight in the data sheet, 11.2 t",
+        "m_tips": "load at which the crane tips forwards",
+        "mK": "the crane without counterweight, ballast and hook, 29 t",
+        "B": "ballast on the base"
+      }
+    },
+    "checks": {
+      "cases": {
+        "crane": {
+          "thirty": {
+            "title": "Load allowed at 30 m: 2.43 t",
+            "setting": "The crane with 2.43 t on the hook, 30 m out.",
+            "reads": "The load allowed at a reach of 30 m.",
+            "why": "Checks the load curve against the maker’s table. By hand: 85.47/30 − 0.41 = 2.44 t, 10 kg more than in the table."
+          },
+          "twenty": {
+            "title": "Load allowed at 20 m: 3.85 t",
+            "setting": "The crane with 3.85 t on the hook, 20 m out.",
+            "reads": "The load allowed at a reach of 20 m.",
+            "why": "Checks the curve at a second place. By hand: 85.47/20 − 0.41 = 3.86 t, 14 kg more than in the table."
+          },
+          "half": {
+            "title": "Tower at zero at 50 m: 0.45 t",
+            "setting": "The crane with 0.45 t at the end of the jib.",
+            "reads": "The load at which there is no moment on the tower.",
+            "why": "Checks the half-load rule. At 50 m the jib carries at most 1.30 t, and 0.41 t of trolley and hook; half of that is 0.85 t, without trolley and hook 0.45 t."
+          },
+          "full": {
+            "title": "Fully loaded: 42.7 t·m forwards",
+            "setting": "1.30 t at the end of the jib, at 50 m.",
+            "reads": "The moment on the tower.",
+            "why": "Checks the full crane’s moment. It must be half the load moment, because the counterweight carries the other half.",
+            "step": "At half the load moment the moment on the tower is zero. From half to full the same half is added once more: 85.47/2 = 42.7 t·m."
+          },
+          "forwards": {
+            "title": "Tips forwards from 2.07 t",
+            "setting": "2.07 t at the end of the jib: the weight acts right over the front edge.",
+            "reads": "The load from which the crane tips forwards.",
+            "why": "Checks the front edge by the moments about it. The 11 m and 29 t in it are the page’s assumptions.",
+            "step": "What holds it back is 29 · 1.9 + 11.2 · 12.9 = 199.6 t·m. The jib needs 80.5 of that. The rest, divided by 48.1 m, is 2.48 t, without trolley and hook 2.07 t."
+          },
+          "backwards": {
+            "title": "Tips backwards empty from 15.1 t of counterweight",
+            "setting": "The empty crane, the trolley at the tower, 15.1 t of counterweight: the weight acts right over the rear edge.",
+            "reads": "The largest counterweight with which the empty crane stands.",
+            "why": "Checks the rear edge. Here too the 11 m and 29 t are the page’s assumptions.",
+            "step": "What holds it forwards is 29 · 1.9 + 80.5 + 0.41 · 4.3 = 137.3 t·m. The counterweight hangs 9.1 m behind the edge: 137.3/9.1 = 15.1 t."
+          }
+        }
+      },
+      "symbols": {
+        "crane_m": "load allowed",
+        "crane_mT": "trolley and hook, 0.41 t",
+        "crane_C": "largest load moment allowed, 85.5 t·m",
+        "crane_r": "reach",
+        "crane_even": "load at which nothing pulls at the tower",
+        "crane_M": "moment on the tower, positive forwards",
+        "crane_M0": "moment with which the crane itself pulls forwards, 80.5 t·m",
+        "crane_G": "counterweight, 11.2 t",
+        "crane_a": "arm of the counterweight, 11 m",
+        "crane_tips": "load at which the crane tips",
+        "crane_mK": "the crane without counterweight and hook, 29 t",
+        "crane_h": "half the width of the base, 1.9 m",
+        "crane_Gmost": "counterweight at which the empty crane tips"
+      }
+    }
+  }
+}

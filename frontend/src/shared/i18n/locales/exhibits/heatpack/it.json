@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "heatpack": {
+      "at": {
+        "pad": "Un cuscinetto di plastica pieno di un liquido trasparente, fresco come la stanza. Dentro galleggia un piccolo dischetto di metallo bombato.",
+        "click": "Piegate il dischetto finché fa clic: da lì, in pochi secondi, il cuscinetto diventa bianco latte, rigido e caldo. Per molto tempo resta caldo allo stesso modo, poi si raffredda piano.",
+        "recharge": "Messo in acqua bollente, torna tutto liquido. Tolto dall’acqua, si raffredda, sotto i 58 °C e fino alla temperatura della stanza, eppure resta liquido fino al prossimo clic."
+      },
+      "view_scene": "Il cuscinetto visto dall’alto e, accanto, la sua temperatura nel tempo",
+      "view_trick": "Il calore in un chilogrammo di sale secondo la sua temperatura",
+      "scene": {
+        "solid": "{{n}} % solido",
+        "disc": "dischetto"
+      },
+      "chart": {
+        "axis_t": "Tempo ({{unit}})",
+        "axis_temp": "°C"
+      },
+      "trick": {
+        "caption": "Il calore in un chilogrammo di sale secondo la sua temperatura, contato dal sale solido a 58 °C: in basso i cristalli, in alto il liquido, tratteggiato dove è sottoraffreddato. Fra i due, a 58 °C, c’è il gradino del calore latente. Il clic conserva il calore: da 20 °C si va in orizzontale fino al gradino e si arriva dove il 40 % è solido.",
+        "axis_t": "Temperatura (°C)",
+        "axis_h": "kJ/kg",
+        "solid": "solido",
+        "supercooled": "liquido, sottoraffreddato sotto i 58 °C",
+        "landed": "{{n}} % solido"
+      },
+      "play": {
+        "title": "Fare clic e aspettare",
+        "hint": "«Clic» piega il dischetto: il cuscinetto cristallizza e il tempo scorre accelerato. «Ricarica» lo mette in acqua bollente; poi fate clic quando volete. Regolate il riempimento, l’aria e la fodera di lana.",
+        "click": "Clic",
+        "recharge": "Ricarica",
+        "mass": "Riempimento",
+        "mass_hint": "Quanto sale c’è nel cuscinetto; la sua grandezza resta 10 × 15 cm. Il doppio resta caldo il doppio del tempo. Il segno: 150 g, come in questa pagina.",
+        "air": "Aria intorno al cuscinetto",
+        "air_hint": "Quanto è calda l’aria, e quanto lo è il cuscinetto dopo esserci rimasto abbastanza a lungo. Più fa freddo, più diventa solido di colpo al clic. I segni: 0 °C e 20 °C, come in questa pagina.",
+        "wrap": "Feltro di lana intorno",
+        "wrap_hint": "Una fodera di feltro di lana trattiene il calore: 5 mm abbassano la perdita di calore da 0,30 a 0,166 W/K. Il segno: 5 mm.",
+        "caption": "A sinistra il cuscinetto visto dall’alto con il suo dischetto: più è caldo, più è arancione, i cristalli in bianco. A destra la temperatura nel tempo: il liquido appena tolto dall’acqua bollente, il cuscinetto dopo il clic (tratteggiato finché non c’è stato il clic) e la sua parte solida sulla scala di destra; tratteggiati 58 °C e 40 °C.",
+        "share_tile": "Solido al clic",
+        "plateau_tile": "A 58 °C",
+        "warm_tile": "Sopra i 40 °C",
+        "loss_tile": "Perdita di calore UA",
+        "click_tile": "Liberato al clic",
+        "out_tile": "Ceduto",
+        "recharge_tile": "Per ricaricare",
+        "speeds": {
+          "60": "1 min al secondo",
+          "300": "5 min al secondo",
+          "900": "15 min al secondo"
+        },
+        "status": {
+          "dud": "Il dischetto fa clic, ma non succede nulla: a {{t}} °C, sopra il punto di fusione, i germi di cristallo fondono subito.",
+          "hot": "Liquido e a {{t}} °C, appena tolto dall’acqua bollente. Sopra i 58 °C non può cristallizzare nulla.",
+          "supercooled": "Liquido a {{t}} °C, {{under}} K sotto il punto di fusione: sottoraffreddato. Un clic adesso rende solido di colpo il {{share}} %.",
+          "plateau": "Al clic è diventato solido il {{share}} %, e il suo calore ha portato il cuscinetto a 58 °C. Resta lì finché c’è liquido: {{plateau}} min, mentre cede calore all’aria.",
+          "cooling": "Tutto solido. Ora si raffredda come ogni corpo caldo: {{t}} °C.",
+          "settled": "Solido e di nuovo caldo quanto l’aria. Per ricaricarlo, in acqua bollente."
+        }
+      },
+      "model": {
+        "intro": "Il cuscinetto contiene acetato di sodio triidrato, un sale con acqua di cristallizzazione. A 58 °C fonde nella propria acqua, e quando il fuso si raffredda resta liquido: senza un germe le particelle non trovano la via nel cristallo. Il dischetto ha sottili crepe in cui minuscoli cristalli sopravvivono alla ricarica; piegandolo si liberano (Rogerson e Cardoso, 2003), e da loro il cuscinetto cristallizza quasi all’istante.",
+        "salt": "I valori del sale sono quelli di Kong e colleghi (2016): il calore latente di 264 kJ/kg a 58 °C, la capacità termica del liquido di 2,8 kJ/(kg·K), quella dei cristalli di 1,9 kJ/(kg·K); il liquido sottoraffreddato vale come il liquido. Wikipedia dà per il calore latente da 264 a 289 kJ/kg.",
+        "share": "Il calore liberato al clic resta nel cuscinetto e lo scalda, cristalli e liquido insieme. A 58 °C si ferma: più caldi, i cristalli fonderebbero di nuovo. Diventa quindi solido esattamente quanto serve per portare tutto il cuscinetto da T₀ al punto di fusione.",
+        "share_numbers": "Da 20 °C diventa solido di colpo il 40 %; i suoi 16,0 kJ portano i 150 g di questa pagina a 58 °C. Da −15 °C sarebbe il 77 %, mai tutto. Per questo il cuscinetto non supera mai i 58 °C.",
+        "plateau": "Da qui in poi il cuscinetto perde calore verso l’aria, tanto più quanto più è caldo di lei (Kong e colleghi, equazione 1). Ogni joule perso è sostituito da nuovi cristalli finché c’è liquido: la temperatura resta al punto di fusione e la parte solida s cresce in modo uniforme.",
+        "plateau_numbers": "Il cuscinetto di questa pagina perde 11,4 W a 58 °C e mantiene la temperatura per 34,6 min, finché anche il restante 60 % è solido. Il doppio del riempimento resta caldo il doppio del tempo.",
+        "newton": "Poi il cuscinetto solido si raffredda come una tazza di caffè: il suo scarto dalla temperatura dell’aria si riduce della stessa parte in tempi uguali (legge di raffreddamento di Newton). La costante di tempo τ cresce con la massa e la capacità termica e cala con la perdita di calore.",
+        "newton_numbers": "Qui τ = 15,8 min: il cuscinetto resta sopra i 40 °C per 44,7 min dopo il clic, e dopo un’ora e mezza è di nuovo caldo quanto l’aria.",
+        "loss": "Quanto calore perde il cuscinetto per kelvin sopra l’aria: le sue due facce di 10 × 15 cm in aria calma con h = 10 W/(m²·K) per convezione e irraggiamento insieme, supposto all’estremo basso di quanto Wikipedia indica per l’aria; una fodera di feltro di lana di spessore d si aggiunge davanti come una parete.",
+        "loss_numbers": "Senza fodera UA = 0,30 W/K. 5 mm di feltro di lana, 0,0623 W/(m·K), lo portano a 0,166 W/K: allora il cuscinetto resta a 58 °C per 62,3 min e sopra i 40 °C per 80,6 min.",
+        "content": "Ciò che il cuscinetto cede dal clic fino al ritorno alla temperatura dell’aria, per chilogrammo (Kong e colleghi, equazione 7), è meno del calore latente: il liquido, raffreddandosi, ha perso più calore di quanto ne avrebbero perso i cristalli con lo stesso raffreddamento, e questa differenza manca.",
+        "content_numbers": "A 20 °C sono 230 kJ/kg, 34,5 kJ per il cuscinetto di questa pagina. Chi fa clic dopo la ricarica già a 40 °C ottiene 42,9 kJ: allora diventa solido di colpo il 19 %, e resta a 58 °C per 46,8 min.",
+        "recharge": "In acqua bollente il cuscinetto solido torna liquido. Per farlo serve il calore che porta i cristalli a 58 °C, il calore latente e il calore che porta il liquido alla temperatura dell’acqua.",
+        "recharge_numbers": "Per i 150 g di questa pagina, da 20 °C a 100 °C, sono 68,1 kJ. Tolto dall’acqua, il liquido si raffredda con τ = 23,3 min, scende sotto i 58 °C dopo 17,4 min eppure resta liquido. Ciò che l’acqua vi mette, il cuscinetto lo restituisce: raffreddandosi da liquido e dopo il clic."
+      },
+      "computed": {
+        "system": "Tutto il modello è un’equazione differenziale del primo ordine per il calore H in un chilogrammo, contato dal sale solido a 58 °C. Cambia del calore perso verso l’aria. La temperatura segue da H: finché c’è liquido (H > 0) è il punto di fusione; poi scende con H.",
+        "enthalpy": "Al clic salta la temperatura, non il calore: H è all’inizio il calore del liquido sottoraffreddato. Finché H > 0 il membro di destra resta uguale e H scende in linea retta; poi l’equazione è lineare e H cala in modo esponenziale.",
+        "solved": "I due tratti si risolvono esattamente: una retta fino alla fine del gradino, poi l’esponenziale con τ = m·c_s/UA. La pagina non calcola passi di tempo, ma inserisce il tempo in queste soluzioni; il browser calcola le stesse formule.",
+        "left_out": "Tralasciato: che il cuscinetto è più caldo dentro che in superficie (una termocamera ha misurato al massimo 56,2 °C su un cuscinetto ad acetato di sodio); i secondi in cui i cristalli crescono attraverso il cuscinetto; l’acqua in più nel sale, che distribuisce il calore su temperature sotto i 58 °C (Dannemand e Furbo, 2014); il deposito del sale dopo molti cicli; l’involucro di plastica e la mano; e che la perdita di calore cresce più che in proporzione alla temperatura. Sotto i −17 °C il dischetto fa scattare il cuscinetto da solo (Rogerson e Cardoso); i cursori scendono solo fino a −15 °C."
+      },
+      "sweet": {
+        "trick": "Il clic non produce calore, lo fa uscire: il liquido sottoraffreddato porta ancora in sé quasi tutto il calore latente. Di colpo una parte diventa solida, e il suo calore resta nel cuscinetto. Non può scaldarlo oltre il punto di fusione, perché più caldi i cristalli fonderebbero. Per questo il cuscinetto resta a 58 °C finché il suo calore non è passato a poco a poco all’aria.",
+        "numbers": "Nell’immagine il liquido a 20 °C sta sulla linea tratteggiata. Il clic porta in orizzontale, a calore uguale, fino al gradino a 58 °C e lo incontra dove il 40 % è solido. Oltre il gradino non si va: sarebbe più caldo di 58 °C."
+      },
+      "symbols": {
+        "f": "parte che diventa solida di colpo al clic",
+        "L": "calore latente",
+        "cl": "capacità termica del liquido, anche sottoraffreddato",
+        "Tm": "punto di fusione, 58 °C",
+        "T0": "temperatura del liquido al clic",
+        "m": "massa del riempimento",
+        "s": "parte solida",
+        "t": "tempo dal clic",
+        "UA": "perdita di calore per kelvin sopra l’aria",
+        "Ta": "temperatura dell’aria",
+        "tp": "durata del gradino a 58 °C",
+        "T": "temperatura del cuscinetto",
+        "cs": "capacità termica dei cristalli",
+        "tau": "costante di tempo del raffreddamento",
+        "A": "area delle due facce",
+        "h": "coefficiente di scambio termico in aria calma",
+        "d": "spessore della fodera di feltro di lana",
+        "k": "conducibilità termica del feltro di lana",
+        "E": "calore ceduto per chilogrammo",
+        "Q": "calore per ricaricare",
+        "Tb": "temperatura dell’acqua bollente, 100 °C",
+        "H": "calore in un chilogrammo, contato dal sale solido a 58 °C",
+        "TH": "temperatura che corrisponde al calore H"
+      }
+    },
+    "checks": {
+      "cases": {
+        "heatpack": {
+          "melting": {
+            "title": "Mai più caldo di 58 °C",
+            "setting": "Il cuscinetto della pagina: 150 g, liquido a 20 °C, senza fodera all’aria, con il clic.",
+            "reads": "Wikipedia (tedesco): l’acetato di sodio triidrato diventa liquido a 58 °C. Al clic il cuscinetto si scalda al massimo fino alla temperatura di fusione; se resta del liquido, può cristallizzare ancora solo quando si sottrae calore. Wikipedia (inglese): i cristalli fondono fra 58 e 58,4 °C.",
+            "why": "Verifica la temperatura più alta che la pagina mostra dopo il clic, ogni secondo fino al ritorno alla temperatura dell’aria: esattamente 58 °C, mai di più."
+          },
+          "share": {
+            "title": "Solido al clic: 40,3 %",
+            "setting": "Il cuscinetto della pagina, con il clic a 20 °C.",
+            "reads": "Wikipedia (tedesco): una parte del calore di cristallizzazione scalda il liquido ancora sottoraffreddato. Kong e colleghi: il liquido sottoraffreddato ha la stessa capacità termica del liquido, 2,8 kJ/(kg·K); il calore latente è di 264 kJ/kg a 58 °C.",
+            "why": "Verifica la parte solida che la pagina mostra nell’istante del clic: 2800 J/(kg·K) · 38 K / 264 000 J/kg = 0,4030.",
+            "step": "Nessuna fonte dà questa parte. Il calore dei cristalli, f·L, resta nel cuscinetto e lo porta tutto da T₀ a T_m, il che richiede c_l·(T_m − T₀); uguagliando i due si ottiene f."
+          },
+          "plateau": {
+            "title": "34,6 min a 58 °C",
+            "setting": "Il cuscinetto della pagina, 150 g, senza fodera, con il clic a 20 °C: UA = 0,3 W/K.",
+            "reads": "Kong e colleghi: la perdita di calore segue m·c·dT/dt = −UA·(T − T_a); il calore latente è di 264 kJ/kg a 58 °C.",
+            "why": "Verifica quando la pagina lascia che il cuscinetto abbandoni il punto di fusione: 0,597 · 0,15 kg · 264 000 J/kg / (0,3 W/K · 38 K) = 2073,7 s, 34,6 min.",
+            "step": "Nessuna fonte dà la durata del gradino. Finché c’è liquido, T = T_m, e nuovi cristalli coprono la perdita UA·(T_m − T_a): m·L·ds/dt = UA·(T_m − T_a). Per il restante (1 − f) ciò richiede il tempo t_p."
+          },
+          "newton": {
+            "title": "Nella lana, 20 min dopo: 38,86 °C",
+            "setting": "Il cuscinetto della pagina in 5 mm di feltro di lana, UA = 0,166 W/K; 20 min dopo la fine del gradino.",
+            "reads": "Kong e colleghi, equazione 1: m·c·dT/dt = −UA·(T − T_a). Wikipedia: per strati uno dietro l’altro, 1/U = 1/h₁ + d/k + 1/h₂. Il feltro di lana conduce 0,0623 W/(m·K) a 313,2 K.",
+            "why": "Verifica la temperatura che la pagina mostra con l’equazione 1 della fonte, risolta a mano con il metodo di Runge-Kutta a passi di 1 s: 38,86 °C. Tolleranza: 10⁻⁹."
+          },
+          "content": {
+            "title": "Calore ceduto: 229,8 kJ/kg",
+            "setting": "Il cuscinetto della pagina a 20 °C, con il clic, finché torna caldo quanto l’aria.",
+            "reads": "Kong e colleghi: il calore ceduto è E = ∫UA·(T_s − T_a)·dt/m, equazione 3; per sale sottoraffreddato fatto scattare alla temperatura finale, E = L − (T_m − T_end)·(c_l − c_s), equazione 7, 230 kJ/kg a 20 °C.",
+            "why": "Verifica tutto il decorso della pagina: la sua perdita di calore, sommata con la regola di Simpson sul gradino e su quaranta costanti di tempo dopo, contro l’equazione 7: 264 − 38 · (2,8 − 1,9) = 229,8 kJ/kg."
+          },
+          "surface": {
+            "title": "Misurato in superficie: 56,2 °C",
+            "setting": "Il cuscinetto della pagina, con il clic.",
+            "reads": "Mydske e colleghi (2025) hanno misurato la superficie di cuscinetti riscaldanti ogni 30 s con una termocamera; il cuscinetto ad acetato di sodio ha raggiunto al massimo 50,4 °C in media e 56,2 °C nel punto più caldo.",
+            "why": "Confronta i 58 °C della pagina con il punto più caldo misurato: il 3,2 % in più, ammesso il 5 %. La pagina tratta il cuscinetto con una sola temperatura, il punto di fusione; la superficie è più fredda dell’interno, e l’acqua in più nel sale distribuisce il calore su temperature sotto i 58 °C (Dannemand e Furbo, 2014)."
+          }
+        }
+      },
+      "symbols": {
+        "heatpack_Tmax": "temperatura più alta del cuscinetto",
+        "heatpack_Tm": "punto di fusione",
+        "heatpack_f": "parte che diventa solida al clic",
+        "heatpack_L": "calore latente",
+        "heatpack_cl": "capacità termica del liquido",
+        "heatpack_T0": "temperatura al clic",
+        "heatpack_tp": "durata del gradino",
+        "heatpack_s": "parte solida",
+        "heatpack_m": "massa del riempimento",
+        "heatpack_UA": "perdita di calore per kelvin",
+        "heatpack_Tma": "punto di fusione e temperatura dell’aria",
+        "heatpack_cs": "capacità termica dei cristalli",
+        "heatpack_Tta": "temperatura del cuscinetto e dell’aria",
+        "heatpack_t": "tempo",
+        "heatpack_U": "coefficiente globale di scambio termico",
+        "heatpack_A": "area",
+        "heatpack_h": "coefficiente di scambio termico nell’aria",
+        "heatpack_d": "spessore della fodera di feltro di lana",
+        "heatpack_k": "conducibilità termica del feltro di lana",
+        "heatpack_E": "calore ceduto per chilogrammo",
+        "heatpack_Ts": "temperatura del sale",
+        "heatpack_Tend": "temperatura dell’aria, anche temperatura finale",
+        "heatpack_cls": "capacità termica del liquido e dei cristalli",
+        "heatpack_Tsurf": "temperatura di superficie più alta misurata"
+      }
+    }
+  }
+}

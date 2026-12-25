@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "radio": {
+      "at": {
+        "waves": "L’air est plein d’ondes radio. Chaque station envoie la sienne, et toutes atteignent l’antenne en même temps. Dans le fil, les charges oscillent avec toutes à la fois.",
+        "circuit": "La radio la plus simple s’appelle poste à galène. Elle a une bobine, un condensateur réglé par un bouton, une diode et un écouteur. Pas besoin de pile : l’onde elle-même apporte l’énergie du son.",
+        "page": "Ici, cinq stations inventées arrivent avec la même force. Tournez le bouton et écoutez laquelle reste. Deux sont très proches : arrivez-vous à les séparer ?"
+      },
+      "view_scene": "En haut, la radio : antenne, bobine, condensateur à plaque mobile, diode et écouteur entre deux fils. En bas, le cadran avec cinq stations, une aiguille et la courbe qui montre l’ampleur de l’oscillation du circuit.",
+      "view_near": "Le cadran autour de l’aiguille : la courbe du circuit avec sa bande passante et les stations proches.",
+      "view_envelope": "L’oscillation de la station la plus forte, en bande au fil du temps. La moitié supérieure est foncée, l’autre pâle, et le bord supérieur est le son.",
+      "view_trick": "Trois courbes d’un circuit réglé sur 972 kHz, pour les facteurs de qualité 30, 100 et 300. Plus la qualité est élevée, plus la courbe est étroite. À côté, la station de 981 kHz.",
+      "scene": {
+        "aerial": "Antenne",
+        "coil": "Bobine",
+        "capacitor": "Condensateur",
+        "diode": "Diode",
+        "earphone": "Écouteur"
+      },
+      "play": {
+        "title": "Tournez le bouton",
+        "hint": "Laissez tourner le bouton ou tournez-le vous-même. Augmentez ensuite la qualité et prêtez attention aux aigus.",
+        "next": "Station suivante",
+        "caption": "En haut la radio, en bas le cadran. Traits pâles : la force avec laquelle les stations arrivent. Traits vifs : l’ampleur avec laquelle le circuit oscille avec elles.",
+        "sound_hint": "Chaque station joue une note à elle et une autre, claire, trois octaves plus haut. Plus le circuit oscille, plus c’est fort.",
+        "dial": "Fréquence du circuit",
+        "dial_hint": "Le bouton règle le condensateur et ainsi le rythme propre du circuit. Les repères sont les cinq stations.",
+        "quality": "Facteur de qualité Q",
+        "quality_hint": "Une qualité élevée signifie que le circuit perd peu d’énergie et oscille longtemps. La plage est supposée.",
+        "first_tile": "Station la plus forte",
+        "beside_tile": "Deuxième",
+        "beside_note": "de la plus forte",
+        "treble_tile": "Aigus à 4,5 kHz",
+        "treble_note": "de la station la plus forte",
+        "width_tile": "Bande passante",
+        "capacitor_tile": "Condensateur",
+        "losses_tile": "Résistance de pertes",
+        "ring_tile": "Extinction",
+        "swings_tile": "Oscillations pendant ce temps",
+        "status": {
+          "none": "Sur {{dial}} kHz, aucune station ne ressort. C’est avec {{first}} kHz que le circuit oscille le plus : {{share}} % de la pleine ampleur.",
+          "one": "Une station ressort : {{first}} kHz avec {{share}} % de la pleine ampleur. La suivante, {{second}} kHz, atteint {{other}} %.",
+          "two": "Deux stations à la fois : {{first}} kHz avec {{share}} % et {{second}} kHz avec {{other}} % de la pleine ampleur."
+        }
+      },
+      "near": {
+        "caption": "Le cadran de près : l’ampleur de l’oscillation à chaque fréquence. En teinte claire, la place que prend le son d’une station. La ligne en tirets est la bande passante."
+      },
+      "envelope": {
+        "caption": "La station la plus forte à la diode, pendant cinq millièmes de seconde. L’oscillation est si rapide qu’elle paraît pleine. La diode laisse passer la moitié foncée ; son bord est le son. En tirets : le bord tel que la station l’envoie."
+      },
+      "trick": {
+        "caption": "Un circuit réglé sur 972 kHz avec trois facteurs de qualité. En teinte claire, la place que prend le son de chaque station : 4,5 kHz de part et d’autre."
+      },
+      "model": {
+        "intro": "La bobine et le condensateur se renvoient une charge. Leurs grandeurs en fixent la vitesse. Le circuit a donc un rythme propre, comme une balançoire.",
+        "beat": "La fréquence propre du circuit. Quatre fois plus de capacité le rend deux fois plus lent.",
+        "beat_numbers": "La bobine a ici 200 µH, une valeur supposée. En Europe, en Afrique et en Asie, les ondes moyennes vont de 531 à 1602 kHz : 120 canaux, espacés de 9 kHz. Pour cela, le condensateur doit aller de 449 à 49 pF.",
+        "swing": "L’ampleur de l’oscillation sous une onde de fréquence f, comparée à une onde aussi forte à son propre rythme. Déduit de la bobine, du condensateur et des pertes, en parallèle.",
+        "swing_numbers": "Sur 972 kHz et avec Q = 100, il reste 2 % de la station de 765 kHz, mais 48 % de la voisine de 981 kHz.",
+        "width": "Dans cette plage, le circuit oscille à au moins 71 % de sa pleine ampleur, soit la moitié de la puissance. Tout ce qui coûte de l’énergie est dans la résistance R. Elle est en parallèle : plus elle est grande, plus les pertes sont faibles. Sur 972 kHz et avec Q = 100, ce sont 122 kΩ et une bande passante de 9,7 kHz.",
+        "sound_intro": "Le son est dans la force de l’onde : la station la rend plus forte et plus faible au rythme du son. C’est la modulation d’amplitude, ou AM.",
+        "sidebands": "Le calcul donne trois ondes : la porteuse sur la fréquence de la station, et une onde latérale au-dessus et une au-dessous. Plus le son est aigu, plus elles sont éloignées.",
+        "diode": "Sans la diode, l’écouteur resterait muet : les deux moitiés de l’oscillation rapide s’annulent en moyenne. La diode n’en laisse passer qu’une. L’écouteur suit alors son bord, qu’on appelle l’enveloppe.",
+        "kept": "Voilà ce qui reste d’un son de fréquence F. Quand le circuit est réglé sur la station, il affaiblit les ondes latérales plus que la porteuse. C’est pourquoi les aigus disparaissent d’abord. Formule déduite, exacte pour une faible modulation.",
+        "history": "On s’aperçut tôt qu’un seul circuit ne sépare pas assez les stations proches. Les chercheurs en prirent donc deux couplés, dans l’émetteur comme dans le récepteur. Plus tard, presque toutes les radios amenaient d’abord la station choisie à une fréquence fixe et ne la séparaient nettement de ses voisines qu’à ce moment-là.",
+        "links": "Expériences voisines :"
+      },
+      "computed": {
+        "system": "Le courant de l’antenne pousse le circuit. La tension du condensateur suit l’équation d’une oscillation amortie et entretenue de l’extérieur.",
+        "equation": "À gauche le circuit seul, à droite l’excitation. Sans elle, l’oscillation tombe à 1/e, soit 37 %, dans le temps τ.",
+        "solved": "La page calcule sans pas de temps. Pour chaque onde, elle prend la solution une fois le régime établi. L’enveloppe est la somme de la porteuse et de quatre ondes latérales, deux pour chacun des deux sons d’une station.",
+        "left_out": "Sont laissés de côté l’antenne et sa propre capacité, le seuil de la diode et le courant qu’elle prélève. Dans un vrai circuit, la qualité change le long du cadran. Et ici chaque station est calculée séparément. Dans une vraie diode, deux voisines se mélangent : il s’y ajoute un sifflement de 9 kHz, l’écart entre leurs porteuses."
+      },
+      "sweet": {
+        "step": "Une radio simple comme celle-ci ne cherche pas. Toutes les ondes poussent le circuit à la fois, comme de nombreuses mains une balançoire. Seules les poussées à son propre rythme tombent juste à chaque fois et s’additionnent. Les autres viennent tantôt trop tôt, tantôt trop tard, et s’annulent. Le bouton règle le rythme.",
+        "sharp": "Une qualité plus élevée écarte mieux la voisine. Sur 972 kHz, il reste 88 % de la station de 981 kHz avec Q = 30, 48 % avec 100 et 18 % avec 300. Mais la station elle-même y perd : de ses sons les plus aigus, à 4,5 kHz, il reste 96, 73 et 34 %. Elle sonne sourd.",
+        "slow": "Les deux ont la même cause : un circuit de qualité élevée oscille longtemps et ne suit donc que lentement. Avec Q = 300, il tombe à 37 % en 98 millionièmes de seconde. Un son de 4,5 kHz veut passer du moment fort au moment faible en 111. Et comme la voisine n’est que deux fois plus loin que les aigus de la station, il ne reste jamais, dans ce modèle, plus de deux fois autant d’aigus que de voisine."
+      },
+      "symbols": {
+        "f0": "fréquence propre du circuit",
+        "L": "inductance de la bobine",
+        "C": "capacité du condensateur",
+        "H": "oscillation du circuit, par rapport à la pleine ampleur",
+        "Q": "facteur de qualité : combien le circuit perd peu d’énergie",
+        "f": "fréquence de l’onde",
+        "df": "bande passante",
+        "R": "résistance qui représente toutes les pertes",
+        "m": "profondeur de modulation",
+        "F": "fréquence du son",
+        "t": "temps",
+        "aF": "ce qui reste d’un son, 1 signifie tout",
+        "Hf": "oscillation sous la porteuse et les ondes latérales, en nombre complexe",
+        "star": "conjugué complexe",
+        "u": "tension aux bornes du condensateur",
+        "i": "courant de l’antenne",
+        "w0": "pulsation propre du circuit",
+        "tau": "temps au bout duquel l’oscillation tombe à 1/e"
+      }
+    },
+    "checks": {
+      "cases": {
+        "radio": {
+          "capacitor": {
+            "title": "Station la plus basse : 449 pF",
+            "setting": "Le circuit sur 531 kHz, qualité 100.",
+            "reads": "Pour le poste à galène, Wikipédia donne la fréquence à partir de la bobine et du condensateur. En Europe, les ondes moyennes commencent à 531 kHz.",
+            "why": "Vérifie comment le bouton règle le rythme. La bobine a 200 µH."
+          },
+          "bandwidth": {
+            "title": "Qualité 108 : exactement un canal",
+            "setting": "Le circuit sur 972 kHz, qualité 108.",
+            "reads": "Wikipédia : la bande passante est la fréquence divisée par la qualité. 972 sur 108 font 9 kHz.",
+            "why": "Vérifie la largeur de la courbe. La page trouve les deux bords où il reste la moitié de la puissance et prend leur écart."
+          },
+          "losses": {
+            "title": "Qualité 100 : 122 kΩ en parallèle",
+            "setting": "Le circuit sur 972 kHz, qualité 100.",
+            "reads": "Wikipédia : avec les trois éléments en parallèle, la qualité est la résistance divisée par ω₀L.",
+            "why": "Vérifie la résistance qui contient toutes les pertes."
+          },
+          "dying": {
+            "title": "Extinction : 33 millionièmes de seconde",
+            "setting": "Le circuit sur 972 kHz, qualité 100.",
+            "reads": "Wikipédia : la bande passante, en pulsation, est le double de l’amortissement α avec lequel l’oscillation décroît.",
+            "why": "Vérifie qu’étroit et lent sont la même chose : d’une bande de 9,72 kHz découlent 32,7 µs."
+          },
+          "neighbour": {
+            "title": "La voisine à 9 kHz : 48 %",
+            "setting": "Le circuit sur 972 kHz, qualité 100.",
+            "reads": "Wikipédia : les admittances de la bobine, du condensateur et de la résistance s’additionnent, les deux premières de signe opposé.",
+            "why": "Vérifie à quel point le circuit écarte la voisine de 981 kHz.",
+            "step": "À 981 kHz, la bobine a 811,2 µS et le condensateur 826,3 µS. Il reste 15,1 µS. La résistance a 8,19 µS. 8,19 sur √(8,19² + 15,1²) font 47,7 %."
+          },
+          "treble": {
+            "title": "Circuit pointu : 34 % des aigus",
+            "setting": "Le circuit sur 972 kHz, qualité 300.",
+            "reads": "Wikipédia : un son se trouve dans deux ondes latérales près de la porteuse. Un canal de 9 kHz a de la place pour des sons jusqu’à 4,5 kHz.",
+            "why": "Vérifie ce qu’un circuit pointu enlève à sa propre station.",
+            "step": "Les ondes latérales sont à 967,5 et 976,5 kHz. Des trois admittances il résulte qu’avec chacune le circuit oscille encore à 34 %. L’une avance autant que l’autre retarde, il reste donc du son leur moyenne : 33,9 %."
+          }
+        }
+      },
+      "symbols": {
+        "radio_f0": "fréquence propre du circuit",
+        "radio_L": "inductance de la bobine",
+        "radio_C": "capacité du condensateur",
+        "radio_Q": "facteur de qualité du circuit",
+        "radio_df": "bande passante",
+        "radio_R": "résistance des pertes",
+        "radio_tau": "temps de chute à 1/e",
+        "radio_H": "oscillation, par rapport à la pleine ampleur",
+        "radio_w": "pulsation de l’onde",
+        "radio_a": "ce qui reste du son",
+        "radio_Hpm": "oscillation sous l’onde latérale supérieure et l’inférieure",
+        "radio_star": "conjugué complexe"
+      }
+    }
+  }
+}

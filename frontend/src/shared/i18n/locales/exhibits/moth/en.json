@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "moth": {
+      "at": {
+        "black": "The peppered moth flies at night and is pale with black specks. In 1848 a live black one was caught in Manchester, a rarity. Less than fifty years later 98% there were said to be black. No moth had changed colour: the black ones had more offspring.",
+        "birds": "By day it sits still on branches and trunks. On bark with lichens the pale moth hardly stands out, on sooty bark the dark one, and birds eat what they see. When the air grew cleaner, everything turned round: at Caldy Common near Liverpool 93% of the moths caught in 1959 were still dark, and 12% in 1998.",
+        "play": "Here a hundred moths sit on a trunk, and every year is a generation. You decide how much good camouflage brings, when the air turns clean and how many pale moths move in from the country."
+      },
+      "view_bark": "A hundred moths on a trunk, dark and pale, the bark covered in soot or clean",
+      "view_course": "The share of dark moths from 1848 to 2048 with the counts at Caldy Common",
+      "view_race": "The share of dark moths over the years, once with a dominant and once with a recessive dark version",
+      "scene": {
+        "sooty": "{{year}}: sooty bark",
+        "clean": "{{year}}: clean bark",
+        "dark": "dark: {{n}} of 100"
+      },
+      "chart": {
+        "axis_dark": "dark moths (%)",
+        "axis_year": "year",
+        "sooty": "sooty air",
+        "clean": "clean air"
+      },
+      "race": {
+        "axis_years": "years",
+        "dominant": "dominant:",
+        "recessive": "recessive:",
+        "half": "half after {{years}} years"
+      },
+      "play": {
+        "title": "Two centuries on the trunk",
+        "hint": "Let the years run, six a second, or jump with “+10 years”. On the sooty trunk the pale moths stand out, from 1974 the dark ones. Then set the newcomers to zero and begin again: do the pale moths come back that way too?",
+        "one": "+1 year",
+        "ten": "+10 years",
+        "reveal": "Show the hidden pale gene",
+        "reveal_hint": "A yellow dot on every dark moth that also carries a pale version of the gene. Birds see nothing of it.",
+        "year": "Year",
+        "sooty": "Offspring of the dark ones in sooty air",
+        "sooty_hint": "This many where as many pale moths have 100. 100 means no difference. The mark: 150, Haldane’s value of 1924.",
+        "clean": "Offspring of the dark ones in clean air",
+        "clean_hint": "This many where as many pale moths have 100. With 85 the model lies close to the counts.",
+        "newcomers": "Newcomers from the country a year",
+        "newcomers_hint": "This many of a hundred moths come each year from places that never were sooty. In the model they are all pale.",
+        "clears": "Clean air from",
+        "clears_hint": "In the model the air turns clean at one stroke. In truth it took many years.",
+        "start": "Dark moths in 1848",
+        "start_hint": "Nobody counted them then. The mark: 1%, Haldane’s assumption.",
+        "caption_bark": "A hundred moths, one for each per cent. Well camouflaged ones are hard to see here too, on purpose. Outdoors they do not sit this close together.",
+        "caption_course": "The share of dark moths, drawn bold up to the chosen year. Shaded: the sooty years. Dots: what was counted at Caldy Common near Liverpool from 1959 to 1998.",
+        "dark_tile": "Dark moths",
+        "genes_tile": "Pale version among all copies of the gene",
+        "hidden_tile": "Dark moths with a hidden pale version",
+        "peak_tile": "Highest share of dark ones",
+        "half_tile": "Years from 1848 until half are dark",
+        "back_tile": "Years of clean air until it is less than half again",
+        "misfit_tile": "Distance from the counts, percentage points",
+        "status": {
+          "rising": "{{year}}, sooty air: {{dark}}% of the moths are dark, and their share is growing.",
+          "level": "{{year}}, sooty air: {{dark}}% of the moths are dark. From year to year hardly anything changes any more.",
+          "thinning": "{{year}}, sooty air: {{dark}}% of the moths are dark, and their share is shrinking. The pale newcomers outweigh the camouflage of the dark ones.",
+          "waiting": "{{year}}, clean air, and yet {{dark}}% of the moths are dark. {{genes}}% of the gene’s copies are pale, but only {{pale}}% of the moths.",
+          "falling": "{{year}}, clean air: {{dark}}% of the moths are still dark, and their share is shrinking.",
+          "gone": "{{year}}, clean air: dark moths are a rarity, {{dark}}%.",
+          "still": "{{year}}: {{dark}}% of the moths are dark. Dark and pale ones have equally many offspring, and nobody moves in: so it stays as long as the air does."
+        }
+      },
+      "model": {
+        "intro": "In this model a single gene decides the colour. Every moth carries two copies of it, one from its mother and one from its father, and there are two versions, a dark one and a pale one. A single dark copy makes the whole moth dark: the dark version is dominant, the pale one recessive. How copies are handed on is shown by the exhibit “Mendel’s peas”.",
+        "seen": "A moth is pale only with two pale copies. If the moths mate without regard to colour, that happens with the probability p times p. All others are dark.",
+        "step": "This is how the share of the dark version changes in a year, the time of one generation. For every offspring of a pale moth there are w offspring of a dark one. At w = 1, q stays as it is; if w is larger, q grows, if w is smaller, it shrinks.",
+        "haldane": "The calculation is J. B. S. Haldane’s. In 1924 he assumed that in Manchester perhaps 1% of the moths were dark in 1848, and 99% fifty generations later. He concluded that the dark ones must have had 50% more offspring. That was far more selection than evolution had been credited with until then. Reckoned year by year, 43% is enough, and with 50% it takes 45 years. The 1% and the 99% were estimated, though, not counted.",
+        "hidden": "This many of the dark moths also carry a pale copy. Nobody can tell by looking at them, but they hand it on.",
+        "hidden_numbers": "If 9% of the moths are pale, then 30% of all copies are pale, and 46% of the dark moths carry one of them. Of ten pale copies, seven sit unseen in dark moths.",
+        "floor": "In sooty air the share of pale moths sinks to this remainder if a share m moves in each year from clean places. The newcomers then just replace what selection takes away.",
+        "floor_numbers": "With 3% newcomers and w = 1.5 it is 9%. At Caldy Common, 6 to 11% of the moths were pale each year from 1959 to 1970. Without newcomers it would be less than 0.1% in this model in 1974, and in 2048, despite the clean air, 99.8% would still be dark.",
+        "birds": "Is it really the birds? Over six summers Michael Majerus released 4864 moths by night in his garden near Cambridge, where the air was clean. Four hours after sunrise 29% of the dark ones and 21% of the pale ones were missing. He saw nine species of bird eating them. The analysis, published in 2012 after his death, gives the dark ones a 9% smaller chance of surviving the day, with an uncertainty of 3 to 16%.",
+        "dispute": "A dispute had come before. In the 1950s Bernard Kettlewell had shown that birds take the conspicuous moths more often. His experiments were rightly criticised for putting too many moths on tree trunks at once. That he had cheated, as a book later claimed, the authors of 2012 call groundless. Majerus set out to avoid these flaws and found the same difference. Nor are the trunks so far-fetched: of 135 moths he found in trees, 48 sat on the trunk.",
+        "real": "Outdoors it is more tangled than here. There are half-dark forms in between, and the soot was not equally thick everywhere. How far the moths and their caterpillars travel is known only roughly, and it is open whether anything besides camouflage helped the dark ones. That birds played the main part is regarded as well established."
+      },
+      "computed": {
+        "system": "The whole model is a single number, the share q of the dark version, and a rule that turns it into next year’s share. Your browser applies it 200 times in a row, from 1848 to 2048.",
+        "year": "First selection, then the newcomers, who make the share of dark copies smaller by the fraction m. In sooty air one value of w holds, in clean air the other.",
+        "curve": "The yearly steps can also be turned into a smooth curve, and so the rule into a differential equation, which can be solved by hand. That works well as long as dark and pale moths have almost equally many offspring. Here the difference is large: if 1% is to become 99% in fifty years, the curve asks for 49% more offspring, the yearly steps for only 43%.",
+        "misfit": "How well does a setting fit the 40 counts at Caldy Common? A is the root mean square of all 40 deviations, in percentage points.",
+        "fit": "With the values from the start it is 2.4 percentage points, without newcomers 46. That is not a forecast: the newcomers, the year 1974 and the 85 offspring are chosen so that the curve lies close to the dots, and other values fit almost as well, such as 2.5%, 1973 and 83. From series of counts like this one the disadvantage of the dark moths has been estimated at 8 to 35%, depending on place and time; here it is 15%.",
+        "left_out": "Left out are chance, which decides when there is only a handful of animals (the exhibit “Chance in heredity” shows it), the forms in between, which the counts put with the pale ones, the differences from wood to wood, dark moths among the newcomers, and anything besides the colour that helps or harms."
+      },
+      "sweet": {
+        "eyes": "A species can change within a few decades if the difference matters much and if it can be seen. For birds eat moths, not genes. A dark copy shows on every moth that carries it and helps it from the first day. A pale copy beside a dark one is seen by nobody.",
+        "race": "How much that matters is shown by a comparison in sooty air: one copy in a thousand is dark, and dark moths have 50% more offspring. After 16 years half the moths are dark. Were the dark version recessive, two of the rare copies would first have to meet in one moth. It would then take 2020 years to reach half.",
+        "caption": "The share of dark moths, reckoned from one dark copy among a thousand, without newcomers. On the time axis every step is ten times as long as the one before.",
+        "back": "That is why the way back is not the way there in reverse. In clean air the pale version has the advantage, but where almost all moths are dark it is almost always hidden. Without newcomers the pale moths in this model would come back only after more than two centuries. The dark version cannot hide: when it is rare and at a disadvantage, its share shrinks by more than a sixth every year with the values from the start."
+      },
+      "symbols": {
+        "D": "share of dark moths",
+        "p": "share of the pale version among all copies of the gene, p = 1 − q",
+        "q": "share of the dark version",
+        "q1": "share of the dark version a year later",
+        "qn": "share of the dark version in the nth year",
+        "w": "offspring of a dark moth for each one of a pale moth",
+        "h": "share of the dark moths that also carry a pale copy",
+        "pR": "share of pale moths that remains",
+        "m": "share of the moths that move in each year, all pale",
+        "A": "distance from the counts",
+        "Z": "counted share of dark moths in the same year"
+      }
+    },
+    "checks": {
+      "cases": {
+        "moth": {
+          "year": {
+            "title": "One year of selection by hand",
+            "setting": "1% dark moths in 1848, 150 offspring for 100, no newcomers; the year 1849.",
+            "reads": "Cook and Turner 2020 write Haldane’s rule like this: if 1 + s dark copies go into the next generation for every pale one, qₙ becomes the share (1 + s)qₙ/[1 + s·qₙ(2 − qₙ)].",
+            "why": "Checks the yearly step on which everything else stands. 1% of dark moths becomes 1.49%."
+          },
+          "fifty": {
+            "title": "Haldane’s fifty generations",
+            "setting": "1% dark moths in 1848, 150 offspring for 100, no newcomers; the year 1898.",
+            "reads": "Cook and Turner 2020: Haldane assumed 1% in 1848 and 99% after 50 generations, one a year. The dark ones would have to have had 50% more offspring than the pale ones.",
+            "why": "Checks how many years it takes from 1 to 99%. Here it is 45, for reckoned again, 43% more offspring is enough for fifty. The goal is blurred: 98% is reached after 35 years. 15% is allowed."
+          },
+          "hidden": {
+            "title": "Four in ten carry both",
+            "setting": "Sooty air with so many newcomers that 94.2% of the moths are dark; the year 1959.",
+            "reads": "Cook and Turner 2020: when 94.2% of the moths on the Wirral were dark, about 40% of the dark ones also carried a pale copy, if the share of the pale version is estimated as the square root of the share of pale moths.",
+            "why": "Checks the hidden pale copies. The square root of 5.8% is 24.1%, which gives 38.8%. The source gives a figure rounded to tens; half a ten is allowed, 12.5%."
+          },
+          "floor": {
+            "title": "The pale ones never quite vanish",
+            "setting": "150 offspring for 100, 3% newcomers a year; 1973, the last sooty year.",
+            "reads": "Cook and Turner 2020 give the rule for a year without newcomers. With them, the part 1 − m of the dark copies remains.",
+            "why": "Checks the remainder of pale moths that the newcomers keep up, after 125 years of sooty air: 9%.",
+            "step": "The share of dark copies stays the same when w + (1 − w)p² = (1 − m)w. Solved for p², that is m·w/(w − 1)."
+          },
+          "half": {
+            "title": "1985: still a good half",
+            "setting": "The values from the start; the year 1985.",
+            "reads": "Grant and Clarke 1999, Table 1, Caldy Common 1985: 189 dark and 144 other moths in June, 271 and 256 in July.",
+            "why": "Checks the middle of the decline against the largest count of the 1980s, 460 of 860. Chance scatters such a share by 1.7 percentage points; twice that is allowed, 6.4%. The model was fitted to these counts."
+          },
+          "quarter": {
+            "title": "1991: still a quarter",
+            "setting": "The values from the start; the year 1991.",
+            "reads": "Clarke, Clarke and Grant 1993: of 933 moths caught on the Wirral near Liverpool in 1991, only 25.8% were still dark.",
+            "why": "Checks the model six years later. Chance scatters such a share by 1.4 percentage points; twice that is allowed, 11%. This count too is among those the model was fitted to."
+          }
+        }
+      },
+      "symbols": {
+        "moth_q0": "share of the dark version in 1848, 1 − √0.99",
+        "moth_q1": "share of the dark version a year later",
+        "moth_s": "advantage of the dark moths, s = w − 1 = 0.5",
+        "moth_D1": "share of dark moths in 1849",
+        "moth_Dn": "share of dark moths after n years",
+        "moth_n": "years since 1848; the first for which it holds is sought",
+        "moth_h": "share of the dark moths that also carry a pale copy",
+        "moth_p": "share of the pale version among all copies",
+        "moth_pR": "share of pale moths that remains",
+        "moth_m": "share of the moths that move in each year",
+        "moth_w": "offspring of a dark moth for each one of a pale moth",
+        "moth_Z": "counted share of dark moths"
+      }
+    }
+  }
+}

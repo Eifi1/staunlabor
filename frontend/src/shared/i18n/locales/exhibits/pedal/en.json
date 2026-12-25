@@ -1,0 +1,224 @@
+{
+  "experiments": {
+    "pedal": {
+      "at": {
+        "bike": "A bicycle on a stand, its back wheel turning a generator. Switches connect it to an immersion heater in a cup of water, a light bulb or an LED lamp.",
+        "heavy": "With nothing switched on, the pedals spin almost freely. Switch the heater on and they turn heavy at once: only a current in the generator brakes.",
+        "question": "How long does one pedal until the water boils? And what does the same energy cost from the socket?"
+      },
+      "view_scene": "The bicycle on its stand with its rider, the generator, the cup and the lamps",
+      "view_chart": "The power at the pedals against the cadence, with the three riders' power",
+      "view_trick": "How long the cup takes to boil: three riders and a kettle",
+      "play": {
+        "title": "Pedal and boil",
+        "hint": "Choose who pedals, or set the cadence yourself, and switch the heater and the lamps on. Let the time run, sped up, and watch the water.",
+        "riders": "Pedal as hard as",
+        "riders_hint": "After Wikipedia (“Human power”): a labourer keeps 75 W up for an eight-hour shift, a fit adult 50 to 150 W for an hour, an elite cyclist 440 W for an hour.",
+        "rider": {
+          "labourer": "Labourer, 75 W",
+          "fit": "Fit adult, 100 W",
+          "cyclist": "Elite cyclist, 440 W"
+        },
+        "minute": "A minute a second",
+        "new_cup": "New cup",
+        "rated": "Lamps at 12 V",
+        "heater": "Immersion heater in the cup",
+        "heater_hint": "1.2 Ω: what it gets warms the water.",
+        "bulb": "Light bulb, 60 W at 12 V",
+        "bulb_hint": "A filament, a fixed 2.4 Ω.",
+        "led": "LED lamp, 9 W at 12 V",
+        "led_hint": "About as bright as the bulb; here a fixed 16 Ω.",
+        "cadence": "Cadence",
+        "cadence_hint": "How often the pedals turn a minute. The generator turns 30 times as fast.",
+        "rpm_unit": "rpm",
+        "water": "Water in the cup",
+        "water_hint": "From 15 °C. The mark: 2.5 dl, a cup.",
+        "caption": "The bicycle on its stand, simplified: the back wheel turns the generator (G), whose voltage stands across whatever is switched on. The arrow on the pedal is the average force.",
+        "force": "Force on a pedal",
+        "power": "Power at the pedals",
+        "volts": "Voltage",
+        "efficiency": "Of it into the loads",
+        "water_now": "Water now",
+        "clock": "Time",
+        "boil": "Boils after",
+        "boil_never": "never",
+        "socket": "The same heat from the socket",
+        "hour_kcal": "Food an hour",
+        "hour_rp": "An hour's pedalling is worth",
+        "rappen": "Rp.",
+        "status": {
+          "still": "The pedals stand still.",
+          "pace": "{{rpm}} rpm, {{force}} N on each pedal: {{power}} W.",
+          "who": {
+            "labourer": "A labourer keeps that up for a shift.",
+            "fit": "A fit adult keeps that up for an hour.",
+            "cyclist": "Only an elite cyclist keeps that up for an hour.",
+            "nobody": "Nobody keeps that up for long."
+          },
+          "capped": "The generator takes no more like this: even at {{rpm}} rpm it is only {{power}} W.",
+          "free": "Nothing is switched on: without a current only the generator's friction brakes.",
+          "boils": "The heater gets {{heat}} W: the water boils after {{time}}, and the legs burn {{kcal}} kcal for it.",
+          "never": "The heater gets {{heat}} W, too little: the water never gets past {{hottest}} °C, where it loses as much heat as it gets.",
+          "boiled": "The water boils, after {{time}}.",
+          "lamps": "The lamps get {{share}} % of their rated power."
+        },
+        "time": {
+          "s": "{{s}} s",
+          "ms": "{{min}} min {{s}} s",
+          "hm": "{{h}} h {{min}} min"
+        }
+      },
+      "chart": {
+        "caption": "The power the pedals take at each cadence: with what is switched on (curve) and with nothing (dashed). Across, the three riders; where their line crosses the curve, they pedal. The dot is the cadence now.",
+        "axis_rpm": "Cadence in rpm",
+        "axis_power": "Power in W"
+      },
+      "trick": {
+        "caption": "How long 2.5 dl of water from 15 °C take to boil: with the heater alone for the three riders, and with a 2000 W kettle from the socket. The time axis is logarithmic.",
+        "kettle": "Kettle, 2000 W"
+      },
+      "model": {
+        "intro": "From the leg to the water the power passes three stations: the pedals, the generator and the loads. What is lost on the way becomes heat in the drive, in the generator's winding and in its bearings.",
+        "rider": "The power at the pedals is their torque times their angular speed; the force on a pedal is that torque over the crank's length, averaged over a turn.",
+        "rider_numbers": "The riders after Wikipedia (“Human power”): a labourer keeps 75 W up for an eight-hour shift, a fit adult 50 to 150 W for an hour (the page takes 100 W), an elite cyclist 440 W for an hour. The muscles turn about a quarter of the food into work, the rest into heat. The crank is 170 mm long, the commonest length.",
+        "generator_intro": "The generator is a permanent-magnet DC machine. The chain and a roller turn it 30 times as fast as the pedals and pass on 95 % of the power (assumed). Turned, it makes a voltage in proportion to its speed; when a current flows, it brakes in proportion to the current. No current, no braking, only friction.",
+        "generator": "The generator's voltage, the current through its winding and the loads, the voltage at its terminals, and the torque its shaft needs. k is both volts per angular speed and newton-metres per ampere.",
+        "balance": "What reaches the shaft goes into the loads, into the winding as heat and into the bearings' friction.",
+        "loads": "The loads stand side by side at the same voltage, and each takes V²/R. A lamp made for 12 V has the resistance at which it takes its rated power at 12 V.",
+        "loads_numbers": "Assumed: k = 0.06 V·s, a 0.15 Ω winding, 0.02 N·m of friction, a 1.2 Ω heater. When a fit adult pedals 100 W, the pedals turn at 59 rpm with 95 N; the generator gives 9.9 V and 8.2 A, the heater gets 81 W, 81 % of the power. At 60 rpm the pedals need 3.7 N with nothing on, 97 N with the heater. The bulb at its 12 V takes 72 W at the pedals, as much as a labourer keeps up for a shift; the LED lamp 14 W, 4 W of it for the generator's friction alone.",
+        "cup_intro": "The cup: 2.5 dl of water from 15 °C. To reach 100 °C it takes heat in proportion to its mass and its rise in temperature. On the way it loses heat to the room, the more the warmer it is (Newton's law of cooling).",
+        "heat": "The heat the water takes to the boil when nothing is lost.",
+        "newton": "The heater's heat, less what the cup gives off to the room, warms the water. This is Newton's law of cooling with a heater: the cup tends not to the room's temperature but to T_R + P_h/hA (derived).",
+        "cup_numbers": "That is 88.9 kJ. The cup gives off 0.5 W per kelvin over the room's 20 °C (assumed); its time constant is 34.9 minutes. With 40 W or less it never boils. With the fit adult it boils after 24.7 minutes, with the labourer after 39.2, with the elite cyclist after 4.3.",
+        "money_intro": "Food and money: what the legs deliver costs four times as much food. What the same energy costs from the socket is the electricity price's to say; the page takes the Swiss Electricity Commission's median for 2027, 26.5 Rappen a kilowatt-hour for a typical household using 4500 kWh a year.",
+        "money": "The food for a power P over a time t, when the muscles turn a quarter of it into work; and what an energy W costs from the socket."
+      },
+      "computed": {
+        "system": "Nothing but the clock is simulated step by step: at every cadence the voltage, the current and the powers follow from closed forms. Choose a rider and the power is given and the cadence sought; the power at the shaft is quadratic in the speed.",
+        "cadence": "The generator's speed at which it takes the power P_s at its shaft: the positive root of the quadratic, written so that a small power loses no digits.",
+        "cup": "The cup's temperature as the solution of the first-order equation, and the time until it boils.",
+        "solved": "The clock runs sped up. Each frame goes on by the closed form from the temperature the water has just then, also when the cadence or the loads change on the way.",
+        "left_out": "Left out: the stroke's uneven push (the force is averaged); fatigue (each rider keeps their power for their hours, a minute or eight hours alike); the cold filament, whose resistance is much lower; an LED lamp's driver, which holds its power over a range of voltages; evaporation, which cools a hot cup faster; boiling itself (the water stays at 100 °C); the kettle's losses beyond the cup's; the winding's inductance, the brushes and the iron."
+      },
+      "sweet": {
+        "trick": "Power from the socket is cheap because legs are weak. A fit adult pedals 100 W for an hour, and 81 W of it arrive in the heater. For a kilowatt-hour they would pedal for 12.3 hours; from the socket it costs 26.5 Rappen. An hour's pedalling is worth 2.2 Rappen.",
+        "numbers": "A 2000 W kettle boils the cup in 45 s; that much power 25 fit adults give the heater together. A Swiss household uses 4500 kWh a year, 513 W on average, day and night: more than six fit adults would have to pedal round the clock for it. And the slower, the more heat the cup loses on the way: the labourer takes 39 minutes and 168 kcal, the elite cyclist 4.3 minutes and 108 kcal."
+      },
+      "symbols": {
+        "P": "power at the pedals",
+        "tau_c": "torque at the pedals",
+        "omega_c": "the pedals' angular speed",
+        "n": "cadence",
+        "F": "average force on a pedal",
+        "L": "crank length",
+        "E": "voltage the generator makes",
+        "k": "the generator's constant",
+        "omega": "the generator's angular speed",
+        "G": "gearing: the generator's turns per turn of the pedals",
+        "I": "current",
+        "R": "the winding's resistance",
+        "RL": "the loads' resistance together",
+        "V": "voltage at the terminals",
+        "tau": "torque at the generator's shaft",
+        "tau_f": "the generator's friction",
+        "eta_d": "the drive's efficiency, 0.95",
+        "Ri": "a load's resistance",
+        "Pi": "a load's power",
+        "PN": "a lamp's rated power at 12 V",
+        "Q": "heat to the boil",
+        "m": "mass of the water",
+        "c": "water's specific heat capacity, 4184 J/(kg·K)",
+        "Tb": "boiling point, 100 °C",
+        "T0": "the water's temperature at the start",
+        "T": "the water's temperature",
+        "t": "time",
+        "Ph": "the heater's power",
+        "hA": "the cup's heat loss per kelvin over the room",
+        "TR": "room temperature",
+        "Ef": "food",
+        "eta_m": "the muscles' efficiency, a quarter",
+        "K": "price from the socket",
+        "W": "energy",
+        "Ps": "power at the generator's shaft",
+        "a": "the quadratic term's factor",
+        "Tinf": "temperature the cup tends to",
+        "tau_b": "the cup's time constant",
+        "tb": "time to the boil"
+      }
+    },
+    "checks": {
+      "cases": {
+        "pedal": {
+          "cup_heat": {
+            "title": "The cup to the boil: 88.91 kJ",
+            "setting": "The page's cup: 2.5 dl of water from 15 °C.",
+            "reads": "Water has a very high specific heat capacity: 4184 J/(kg·K) at 20 °C. The specific heat capacity is the heat that must be added to one unit of mass to raise its temperature by one unit.",
+            "why": "Checks the heat the page reckons with. By hand: 0.25 kg · 4184 J/(kg·K) · 85 K = 88,910 J."
+          },
+          "boil_time": {
+            "title": "At 60 rpm: boils after 1409.0 s",
+            "setting": "The page's cup, the heater alone, the pedals at 60 rpm: the heater gets 84.22 W.",
+            "reads": "Newton's law of cooling for a body of one temperature: dT/dt = −(hA/C)·(T − T_env), with the time constant τ = mc/(hA). Its solution is T(t) = T_env + (T(0) − T_env)·e^(−t/τ).",
+            "why": "Checks the page's closed form against the equation itself, solved step by step by hand: classical Runge–Kutta every 50 ms, the crossing of 100 °C read off the last step along a straight line. Both give 1409.0 s, 23.5 minutes.",
+            "step": "No source reckons with a heater. It adds its power P_h: m·c·dT/dt = P_h − hA·(T − T_R). This is Newton's law with T_env = T_R + P_h/hA: the cup tends to that temperature instead of the room's."
+          },
+          "food": {
+            "title": "An hour at 100 W: 344.17 kcal",
+            "setting": "A fit adult pedals 100 W for an hour.",
+            "reads": "An adult of good fitness is more likely to average between 50 and 150 W of mechanical power for an hour. The muscles' efficiency can be as high as 56 % in the first 30 seconds, then declines to an average of 25 % over many minutes. A kilocalorie is exactly 4184 J.",
+            "why": "Checks the food the page charges to the legs. By hand: 100 W · 3600 s / 0.25 / 4184 J = 344.17 kcal."
+          },
+          "socket": {
+            "title": "The same heat from the socket: 0.6545 Rappen",
+            "setting": "The heat for the page's cup, 88,910 J, at the electricity price for 2027.",
+            "reads": "A typical household (4500 kWh a year, consumption profile H4) pays a median of 26.5 Rappen a kilowatt-hour in 2027. A kilowatt-hour is 3.6 MJ.",
+            "why": "Checks the price the page names. By hand: 88,910 J / 3,600,000 J/kWh · 26.5 Rp./kWh = 0.6545 Rappen."
+          },
+          "generator": {
+            "title": "At 60 rpm with the heater: 103.70 W",
+            "setting": "The heater alone, the pedals at 60 rpm.",
+            "reads": "A running motor generates a back-EMF proportional to its speed, K_e = V/ω. K_T is the torque produced divided by the armature current; in SI units the two have the same unit, 1 N·m/A = 1 V·s. Joule heating: P = I·V = I²·R = V²/R. Power is torque times angular velocity, P = τ·ω. Modern racing bicycles have greater than 95 % mechanical efficiency.",
+            "why": "Checks the power at the pedals, from which the page takes the force and the rider. By hand: ω = 30 · 2π/s = 188.50 rad/s, E = 11.310 V, I = 8.378 A, τ = 0.5227 N·m, 98.52 W at the shaft, over 0.95 103.70 W at the pedals.",
+            "step": "The sources give the constants and the laws one by one. Put together for a generator on a resistance: I = k·ω/(R + R_h), at the shaft τ = k·I + τ_f. The machine's values and the drive are the page's assumptions."
+          },
+          "pedal_force": {
+            "title": "100 W at 59 rpm: 95.37 N on a pedal",
+            "setting": "A fit adult pedals 100 W, the heater alone; the pedals turn at 58.898 rpm.",
+            "reads": "Power is torque times angular velocity, P = τ·ω; with the speed in revolutions per minute, multiply by 2π radians per revolution. Cranks are mostly 170 mm long.",
+            "why": "Checks the force the page shows. By hand: 100 W / (2π · 58.898/60 s) / 0.17 m = 95.37 N, averaged over a turn."
+          }
+        }
+      },
+      "symbols": {
+        "pedal_Q": "heat to the boil",
+        "pedal_m": "mass of the water",
+        "pedal_c": "water's specific heat capacity",
+        "pedal_T0": "the water's temperature at the start",
+        "pedal_Tb": "boiling point",
+        "pedal_T": "the water's temperature",
+        "pedal_t": "time",
+        "pedal_Ph": "the heater's power",
+        "pedal_hA": "the cup's heat loss per kelvin",
+        "pedal_TR": "room temperature",
+        "pedal_tb": "time to the boil",
+        "pedal_food": "food",
+        "pedal_P": "power at the pedals",
+        "pedal_eta_m": "the muscles' efficiency",
+        "pedal_K": "price from the socket",
+        "pedal_E": "the generator's voltage",
+        "pedal_k": "the generator's constant",
+        "pedal_omega": "the generator's angular speed",
+        "pedal_I": "current",
+        "pedal_R": "the winding's resistance",
+        "pedal_Rh": "the heater's resistance",
+        "pedal_torque": "torque at the shaft",
+        "pedal_tau_f": "the generator's friction",
+        "pedal_eta_d": "the drive's efficiency",
+        "pedal_F": "average force on a pedal",
+        "pedal_omega_c": "the pedals' angular speed",
+        "pedal_n": "cadence",
+        "pedal_L": "crank length"
+      }
+    }
+  }
+}

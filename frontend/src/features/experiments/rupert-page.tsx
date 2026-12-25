@@ -9,6 +9,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/rupert";
 import { ExhibitFrame } from "./exhibit-frame";
 import { startsRunning, useRunning } from "./play";
 import { IconAction, RestartButton, RunPauseButton } from "./play-controls";
@@ -87,6 +88,7 @@ export function RupertPage() {
   return (
     <ExhibitFrame
       exhibit="rupert"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.rupert.at.cubes")}</p>

@@ -1,0 +1,143 @@
+{
+  "experiments": {
+    "missingtone": {
+      "at": {
+        "note": "Eine tiefe Note ist nicht ein Ton, sondern viele zugleich: der Grundton, und darüber Teiltöne mit der doppelten, dreifachen, vierfachen Frequenz. Ein kleiner Lautsprecher, etwa in einem Telefon, bringt die untersten kaum heraus.",
+        "strike": "Streichen Sie einen Teilton nach dem anderen, von unten her, und schalten Sie den Ton ein. Der Klang wird dünner. Wird er auch höher?"
+      },
+      "view_tone": "Oben zwölf Teiltöne über ihrer Frequenz und ein Pfeil bei der Tonhöhe, unten die Welle, die sie ergeben",
+      "view_match": "Kurve: wie gut die Welle nach einer Verzögerung von 0 bis 33 Millisekunden auf sich selbst passt",
+      "view_trick": "Die Tonhöhe des Modells, wenn drei Teiltöne gemeinsam um 0 bis 200 Hertz nach oben rücken",
+      "play": {
+        "title": "Den Grundton streichen",
+        "hint": "Tippen Sie auf einen Balken, oder nehmen Sie den kleinen Lautsprecher. Achten Sie auf den Pfeil und die Länge der Wiederholung.",
+        "strike": "Tiefsten streichen",
+        "whole": "Ganze Note",
+        "speaker": "Lautsprecher",
+        "speaker_large": "gross",
+        "speaker_small": "klein, ab 300 Hz",
+        "partials": "Teiltöne, die mitspielen",
+        "partial": "Teilton {{n}}",
+        "partial_axis": "Teilton, nach seiner Frequenz",
+        "note": "Frequenz der Note",
+        "speaker_from": "Lautsprecher spielt ab",
+        "speaker_hint": "Darunter spielt er in diesem Modell gar nichts. Ein echter wird nach unten hin allmählich leiser.",
+        "shift": "Alle Teiltöne höher um",
+        "shift_hint": "In Prozent der Notenfrequenz. Der Abstand der Nachbarn bleibt gleich, aber die Teiltöne sind keine ganzen Vielfachen mehr, ausser bei 0 und 100 %.",
+        "sound_hint": "Ein Dauerton aus genau diesen Teiltönen. Ihr eigener Lautsprecher lässt vielleicht selbst die untersten weg; mit Kopfhörern hören Sie den Unterschied besser.",
+        "listen": "Anhören",
+        "listen_mix": "die Teiltöne",
+        "listen_pure": "reiner Ton beim Pfeil",
+        "caption": "Volle Balken klingen, gestrichelte nicht. Grau: was der Lautsprecher nicht spielt. Der Pfeil zeigt die Tonhöhe, die das Modell findet. Darunter die Welle, mit dem Mass ihrer besten Wiederholung.",
+        "match_caption": "Wie gut die Welle auf sich selbst passt, wenn man sie um die Zeit unten verschiebt: oben ganz, Mittellinie gar nicht. Lange Verzögerungen zählen weniger (gestrichelt), kürzere als eine Schwingung des tiefsten klingenden Teiltons nicht (grau). Der Punkt ist die Tonhöhe; ein leerer Punkt passt fast so gut.",
+        "pitch": "Tonhöhe im Modell",
+        "lowest": "Tiefster Teilton, der klingt",
+        "delay": "Beste Wiederholung nach",
+        "match": "So gut passt sie",
+        "status": {
+          "silent": "Stille: Kein Teilton klingt.",
+          "single": "Ein einziger Teilton: ein reiner Ton von {{hz}} Hz.",
+          "there": "Der tiefste Teilton, der klingt, liegt selbst bei der Tonhöhe: {{hz}} Hz.",
+          "missing": "Bei {{hz}} Hz klingt nichts, und doch wiederholt sich die Welle {{hz}}-mal in der Sekunde.",
+          "nearly": "Bei {{hz}} Hz klingt nichts. Nach {{ms}} ms passt die Welle am besten auf sich selbst, aber nicht genau.",
+          "wavers": "Zwei Tonhöhen passen fast gleich gut: {{hz}} und {{other}} Hz.",
+          "few": "Bei so wenigen Teiltönen hören manche Menschen eher die einzelnen Töne."
+        }
+      },
+      "sweet": {
+        "answer": "Der winzige Lautsprecher spielt den Bass gar nicht. Er spielt die Teiltöne darüber: von einer Note mit 100 Hz etwa 300, 400, 500 Hz. Sie alle passen genau alle zehn Millisekunden wieder zusammen, hundertmal in der Sekunde. Das Gehör hört die Note, auch wenn der Grundton fehlt; in diesem Modell verrät sie der gemeinsame Takt.",
+        "test": "Hört man vielleicht nur den Abstand der Nachbarn? Drei Teiltöne bei 800, 1000 und 1200 Hz liegen 200 Hz auseinander. Schiebt man alle um 90 Hz höher, bleibt der Abstand 200 Hz. Die Tonhöhe steigt trotzdem: nach den Berichten um etwa 20 Hz, im Modell um 18.",
+        "caption": "Drei Teiltöne, anfangs 800, 1000 und 1200 Hz. Nach rechts: um wie viel Hertz alle höher rücken. Nach oben: die Tonhöhe im Modell, in Hertz. Gestrichelt: der Abstand der Nachbarn. Kreis: der berichtete Wert.",
+        "jump": "Etwas nach der Hälfte springt die Tonhöhe des Modells nach unten, von 221 auf 185 Hz, und steigt dann wieder auf 200: Um eine ganze Note verschoben sind es wieder genaue Vielfache, nur jeder die nächste Nummer. Rund um den Sprung passen zwei Tonhöhen fast gleich gut."
+      },
+      "model": {
+        "intro": "Das Modell vergleicht die Welle mit sich selbst. Es legt sie um eine kleine Zeit verschoben über sich und schaut, wann sie wieder passt. Wie das Gehör die Tonhöhe wirklich findet, ist noch umstritten: Bei manchen Klängen versagt dieser Vergleich.",
+        "partials": "Teilton n liegt beim n-Fachen der Note. Die Verschiebung ist null, solange Sie den Regler nicht bewegen. Alle Teiltöne sind hier gleich stark.",
+        "match": "So gut passt die Welle nach der Verzögerung auf sich selbst: das Mittel der Kosinusse, 1 bei genauer Wiederholung. In der Technik heisst das Autokorrelation. Wie die Teiltöne gegeneinander verschoben beginnen, spielt keine Rolle.",
+        "exact": "Nach einer Schwingung der Note hat Teilton n genau n Schwingungen hinter sich, und jeder Kosinus ist 1. Das gilt für jede Auswahl von Teiltönen, also auch ohne den ersten.",
+        "pitch": "Die Tonhöhe des Modells gehört zur Verzögerung, die am besten passt. Lange Verzögerungen zählen weniger, ab 33 Millisekunden gar nicht mehr. Mit einer solchen Gewichtung traf ein Hörmodell die gemessene Grenze von etwa 30 Hz, unter der man Melodien nicht mehr erkennt.",
+        "shift": "Für ein paar benachbarte Teiltöne und kleine Verschiebungen: Den Ausschlag gibt der mittlere, Nummer k. Die Tonhöhe rückt nur um den k-ten Teil der Verschiebung, bei k = 5 um ein Fünftel. Genaue Messungen fanden etwas mehr als diesen Anteil.",
+        "listeners": "Nicht alle Menschen hören gleich. Bei wenigen Teiltönen hören die einen die gemeinsame Note, andere eher die einzelnen Töne. Das Modell weiss davon nichts.",
+        "distortion": "Lange glaubte man, das Ohr erzeuge den fehlenden Ton selbst, durch Verzerrung. Dann übertönte man die Stelle, an der er entstehen müsste, mit Rauschen, und die Tonhöhe blieb hörbar.",
+        "links": "Woraus ein Klang gemischt ist, und eine Glocke, deren Ton in ihr fehlt:"
+      },
+      "computed": {
+        "search": "Nichts läuft hier in der Zeit ab. Bei jeder Änderung sucht die Seite alle Gipfel der Kurve, von einer Schwingung des tiefsten klingenden Teiltons bis 33 Millisekunden, und nimmt den mit dem höchsten gewichteten Wert.",
+        "peak": "Auf einem Gipfel ist die Steigung null. Die Seite tastet die Kurve in kleinen Schritten ab, und wo die Steigung von plus zu minus wechselt, halbiert sie den Schritt fünfzigmal.",
+        "astray": "Zwei oder drei hohe Teiltöne einer tiefen Note führen das Modell in die Irre: Von 60 Hz nur 600, 660 und 720 Hz gespielt, antwortet es mit 332 Hz. Dass ein Ohr das auch tut, sagt keine der Quellen.",
+        "left_out": "Weggelassen ist das Ohr selbst: dass es tiefe Teiltöne trennt und hohe zusammenfasst, dass manche Teiltöne mehr zählen als andere, wie laut sie sind, und jedes Geräusch daneben."
+      },
+      "symbols": {
+        "fn": "Frequenz von Teilton n",
+        "n": "Nummer des Teiltons",
+        "f0": "Frequenz der Note",
+        "D": "Verschiebung aller Teiltöne",
+        "r": "wie gut die Welle auf sich selbst passt, 1 = genau",
+        "tau": "Verzögerung",
+        "N": "Anzahl der klingenden Teiltöne",
+        "P": "Tonhöhe",
+        "taustar": "Verzögerung, die am besten passt",
+        "T": "längste Verzögerung, die zählt, 0.033 s",
+        "k": "Nummer des mittleren Teiltons",
+        "fk": "Frequenz des mittleren Teiltons",
+        "slope": "Steigung der Kurve"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "missingtone_P": "Tonhöhe",
+        "missingtone_f0": "Frequenz der Note",
+        "missingtone_n": "Nummer des Teiltons",
+        "missingtone_D": "Verschiebung aller Teiltöne",
+        "missingtone_k": "Nummer des mittleren Teiltons",
+        "missingtone_tau": "Verzögerung",
+        "missingtone_T": "längste Verzögerung, die zählt",
+        "missingtone_gcd": "grösster gemeinsamer Teiler",
+        "missingtone_dP": "berichteter Anstieg der Tonhöhe",
+        "missingtone_w": "Gewicht der Wiederholung"
+      },
+      "cases": {
+        "missingtone": {
+          "telephone": {
+            "title": "Eine Männerstimme am Telefon: 150 Hz",
+            "setting": "Note 150 Hz, alle Teiltöne, Lautsprecher ab 300 Hz.",
+            "reads": "Die Tonhöhe bleibt die der Stimme, obwohl erst der zweite Teilton durchkommt.",
+            "why": "Prüft den kleinen Lautsprecher am Beispiel der Quelle."
+          },
+          "fifth": {
+            "title": "Zwei Töne, eine tiefere Note: 100 Hz",
+            "setting": "Note 100 Hz, nur die Teiltöne 2 und 3.",
+            "reads": "200 und 300 Hz passen nach zehn Millisekunden wieder zusammen.",
+            "why": "Prüft den kleinsten Fall: zwei Teiltöne ohne Grundton."
+          },
+          "evens": {
+            "title": "Nur die geraden: 200 Hz",
+            "setting": "Note 100 Hz, nur die Teiltöne 2, 4 und 6.",
+            "reads": "Der grösste gemeinsame Teiler der drei Frequenzen.",
+            "why": "Prüft, dass die Tonhöhe auch steigen kann: um eine Oktave."
+          },
+          "shifted": {
+            "title": "Um 90 Hz verschoben: rund 220 Hz",
+            "setting": "Note 200 Hz, Teiltöne 4, 5 und 6, um 45 % der Note höher: 890, 1090 und 1290 Hz.",
+            "reads": "Die 200 Hz ohne Verschiebung und der berichtete Anstieg von etwa 20 Hz.",
+            "why": "Prüft, dass nicht der Abstand der Nachbarn die Tonhöhe macht. Die Quelle rundet; das Modell sagt 217.6 Hz."
+          },
+          "slope": {
+            "title": "Ein Zehntel der Verschiebung: 204 Hz",
+            "setting": "Note 200 Hz, Teiltöne 9, 10 und 11, um 20 % der Note höher: 1840, 2040 und 2240 Hz.",
+            "reads": "Die Tonhöhe rückt um die Verschiebung geteilt durch die Nummer des mittleren Teiltons.",
+            "why": "Prüft die Regel für hohe Teiltöne. Die Nachbarn ziehen den Gipfel um 0.03 Hz zurück.",
+            "step": "Die Quelle nennt nur die Steigung, ungefähr eins durch die Nummer des mittleren Teiltons. Um 40 Hz verschoben und mit der Nummer 10 sind das 4 Hz über 200."
+          },
+          "line": {
+            "title": "Zehn Millisekunden zählen 0.697",
+            "setting": "Note 100 Hz, alle Teiltöne, Lautsprecher ab 300 Hz.",
+            "reads": "Eine genaue Wiederholung zählt so viel, wie die gerade Linie bei ihrer Verzögerung noch übrig lässt.",
+            "why": "Prüft die Gewichtung, mit der das Modell kurze Wiederholungen vorzieht.",
+            "step": "Die Quelle beschreibt die Linie in Worten: gerade, und ab etwa 33 ms zählt nichts mehr. Von 1 bei null gerechnet bleibt nach 10 ms 1 − 10/33."
+          }
+        }
+      }
+    }
+  }
+}

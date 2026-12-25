@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "ants": {
+      "at": {
+        "bridge": "Between an ant colony's nest and its food a bridge forks into two branches: one is 12.5 cm long, the other twice as long. At first the ants walk over both.",
+        "play": "Here they walk as a model, one after another. Start the minutes and watch which branch they choose. Set how long the second branch is and how many ants come a minute, or put the short branch in only after 30 minutes.",
+        "end": "No ant measures the ways. Within minutes nearly all walk over the shorter one all the same, most of the time at least."
+      },
+      "view_bridge": "The double bridge from above with the ants and their trails",
+      "view_minutes": "The short branch's share in every minute",
+      "view_runs": "A hundred runs by the short branch's share, beside Goss and colleagues' runs",
+      "view_trick": "The chance of the short branch over its share of the marks, for n = 1, 2 and 4",
+      "bridge": {
+        "clock": "{{t}} min",
+        "nest": "Nest",
+        "food": "Food",
+        "later": "from minute 30",
+        "chance_short": "short: {{p}} %",
+        "chance_left": "left: {{p}} %"
+      },
+      "minutes": {
+        "axis": "Minute"
+      },
+      "runs": {
+        "bin": "{{from}}–{{to}} %",
+        "yours": "Your run",
+        "axis": "Short branch's share, last 10 minutes",
+        "model": "Model: {{n}} runs",
+        "goss": "Outlined: Goss and colleagues, {{n}} runs"
+      },
+      "trick": {
+        "caption": "How likely the next ant takes the short branch, over its share of 200 marks behind the fork. Dashed: as likely as its share is large. With n = 1 a lead stays as it is; from n = 2 the curve lies above the line right of the middle, and a lead grows. Bold: your n.",
+        "axis_share": "Short branch's share of the marks",
+        "axis_chance": "Chance of the short branch"
+      },
+      "play": {
+        "title": "Walk and mark",
+        "hint": "“Start” lets the minutes run, “New run” the same colony once more with new chance, “To the end” jumps to the run's end. Above, choose whether the short branch is there from the start and how strongly the ants follow the trail.",
+        "again": "New run",
+        "to_end": "To the end",
+        "late": "The short branch",
+        "late_off": "from the start",
+        "late_on": "after 30 minutes",
+        "exponent": "Follow the trail",
+        "speeds": {
+          "10": "Ten times",
+          "30": "Thirty times",
+          "120": "2 min a second"
+        },
+        "long": "Long branch",
+        "long_hint": "The short branch is 12.5 cm long, as in Goss and colleagues' bridge. The marks: as long, and twice as long as theirs, 25 cm.",
+        "rate": "Ants",
+        "rate_unit": "a min",
+        "rate_hint": "This many ants leave the nest a minute. The mark: one a second, about as many as Goss and colleagues draw on the bridge.",
+        "share_tile": "Short, last 10 min",
+        "decided_tile": "Decided from",
+        "minute_unit": "min",
+        "lead_tile": "Short's lead",
+        "ratio_tile": "Length ratio r",
+        "won_tile": "Short in 100",
+        "goss_tile": "Goss: 13 of 14",
+        "caption": "Run {{n}}. Below the nest, above the food; left the short branch, right the long one. The more ants have marked a branch behind a fork, the stronger its colour there; the numbers are those marks. At the forks: how likely the next ant takes the short branch.",
+        "caption_minutes": "In every minute: what share of the ants went over the short branch, on the way out and back. Dashed: half.",
+        "caption_runs": "The same colony a hundred times, each time with new chance, sorted by the short branch's share in the last ten minutes. Outlined, where the long branch measures 25 cm as theirs did: Goss and colleagues' runs (1989) with real ants. With two branches as long, the left one counts.",
+        "status": {
+          "arm_short": "the short branch",
+          "arm_left": "the left branch",
+          "start": "The bridge is empty. The first ant takes {{arm}} with 50 %: nobody has marked yet.",
+          "waiting": "Minute {{m}}: there is only the long branch so far, and all the ants mark it. After 30 minutes the short one comes.",
+          "walking": "Minute {{m}}: {{share}} % of this minute's ants went over {{arm}}. At the nest the next takes it with {{p}} %.",
+          "won": "Decided from minute {{d}}: in the last ten minutes {{share}} % went over {{arm}}.",
+          "lost": "Chance won this time: from minute {{d}} the colony stayed on the other branch, and in the end only {{share}} % went over {{arm}}.",
+          "undecided": "After the run: {{share}} % over {{arm}} in the last ten minutes. The colony has not settled on one branch.",
+          "trapped": "After an hour: in the end only {{share}} % went over {{arm}}. The trail on the long branch holds the colony."
+        }
+      },
+      "model": {
+        "intro": "The model follows every ant on its own. It leaves the nest, chooses a branch at the fork, marks it with a scent trail, walks over at 2 cm/s, marks the fork at the food, turns, chooses again there and walks home. No ant knows the lengths; each heeds only how many before it have marked behind the fork. A real ant is more than that: it errs, turns back and searches; of all that the model keeps only the chance in its choice.",
+        "choice": "At a fork an ant takes the short branch with the chance P. A and B count the marks behind the fork on the short and the long branch; k is a threshold below which the trail counts little, and n says how strongly an ant follows the stronger trail.",
+        "choice_numbers": "For Argentine ants k = 20 and n = 2 fit the experiments (Deneubourg and colleagues, after Dorigo and colleagues). With as many marks on both, P = 50 %. After this page's first minute the short branch holds 77 marks at the nest and the long one 30: the next ant takes the short one with 79.0 %.",
+        "marks": "The marks behind fork j on the short branch: the ants that turned onto it there, and those that arrived there over it. In the model a mark never fades.",
+        "marks_numbers": "Whether a trail fades noticeably within the hour of a run is open for real ants; Dorigo and colleagues neglect it. In this page's 30 minutes ants cross the bridge 3594 times.",
+        "lead": "Who goes over the short branch reaches the food after Tₛ, over the long one only Δt later. Until then only the ants from the short branch mark its end at the food, and the first to turn find its trail there.",
+        "lead_numbers": "At 2 cm/s an ant takes 6.25 s over the short branch, 12.5 s over the long one: Δt = 6.25 s. Before the first ant from the long branch reaches the food, the short branch holds 10 marks there and the long one 2, from ants that turned onto it; the next takes the short one with 65 %, at the nest only with 57 %.",
+        "many": "With many more marks than k, only the short branch's share x counts. With n = 1, P = x: a lead stays as it is. With n = 2, P is larger than x as soon as x rises past a half: a lead grows until nearly all take one branch.",
+        "many_numbers": "At x = 0.6 with n = 2 the next ant takes the branch with 69 %. With n = 1 the colony never settles: of 100 runs with equal branches 80 end between 40 and 60 %, none with four fifths on one branch. With n = 2 each of the equal branches wins 50 times, 48 of them with four fifths or more.",
+        "late": "If the short branch comes only later, the long one already holds M marks and the short one none. The first ant to which the short branch is open takes it with P₃₀.",
+        "late_numbers": "After 30 minutes the long branch holds 3576 marks at the nest: 1800 ants have gone out, 1776 are back already. The first takes the short branch with 3.09·10⁻⁵, one in 32 300, and in all 100 runs less than a fifth go over it in the end. Goss and colleagues saw this too: in 14 of 18 runs less than 40 % went over the short branch, in none more than 80 %.",
+        "goss": "Goss and colleagues (1989) let a colony of Argentine ants cross a bridge with branches 12.5 cm and 25 cm long: in 13 of 14 runs 80 to 100 % then took the short one, in the other 60 to 80 %. At one ant a second the model manages that in 67 of 100 runs, 28 % less often; in 30 it ends on the long branch. Real ants find the short way more reliably than the trail alone explains."
+      },
+      "computed": {
+        "system": "Time runs in quarters of a second; in each quarter an ant walks half a centimetre. First all ants that reach a fork mark it; then those at the food choose in the order they came, then those leaving the nest.",
+        "ticks": "The i-th ant leaves the nest in quarter tᵢ; over a branch it takes zₐ whole quarters. All on one branch walk alike, so they arrive in the order they set off.",
+        "solved": "Chance comes from a fixed random generator (Mulberry32) started at 1989, the year of Goss and colleagues; “New run” starts at the next number. The generator works with whole 32-bit numbers and the choice only with sums, products and one quotient: so the browser gives the same ways ant by ant as the Python engine.",
+        "share": "What counts is the short branch's share S of all crossings in the last ten minutes; by it a run falls into a fifth b, as Goss and colleagues sorted their runs.",
+        "runs": "The hundred runs start at 1989, 1990 and so on; this page's run 2 ends on the long branch. With 10 ants a minute 46 of 100 end with four fifths on the short branch, with 120 it is 72, with a 37.5 cm long branch 74; with n = 4 it is 66.",
+        "left_out": "Left out: ants that err, turn back or lose the trail; a stream that begins with a few scouts and swells; the way beyond the forks and the time at the food; how the branches leave the fork; trails that fade or are laid unequally out and back; crowding on the bridge.",
+        "living": "A real colony is more than this rule: its ants err, turn back and look for new ways, and the stream begins with a few. That Goss and colleagues' ants found the short way more reliably than the model shows that the trail alone does not explain it all."
+      },
+      "sweet": {
+        "trick": "The trick is in the time, not the length: who goes over the short branch is at the food sooner and back sooner. So the short branch's end at the food is marked first, and the first ants to turn rather take it. Every mark draws the next ant a little more than it is stronger: with n = 2 a small lead grows until nearly all take one branch.",
+        "numbers": "The short branch is marked at the food 6.25 s sooner. But the chance of the first choices at the nest grows just the same: in 30 of 100 runs the long branch wins. If the short one comes only later, the long one's trail is already too strong."
+      },
+      "symbols": {
+        "P": "chance that the next ant takes the short branch",
+        "AB": "marks behind the fork on the short and the long branch",
+        "k": "threshold: k = 20 marks",
+        "n": "how strongly the ants follow the stronger trail; 2 for Argentine ants",
+        "Aj": "marks on the short branch behind fork j by time t",
+        "Nout": "ants that turned onto the short branch at fork j by t",
+        "Nin": "ants that arrived at fork j over the short branch by t",
+        "j": "the fork: at the nest or at the food",
+        "t": "time since the start",
+        "Ta": "time over branch a",
+        "a": "the branch: s the short one, ℓ the long one",
+        "L": "length of the short and the long branch",
+        "v": "an ant's pace, 2 cm/s",
+        "dt": "lead of the short branch's ants at the food",
+        "x": "the short branch's share of the marks behind the fork",
+        "P30": "chance of the short branch as it comes after 30 minutes",
+        "M": "marks on the long branch at the nest after 30 minutes",
+        "ti": "quarter second in which the i-th ant leaves the nest",
+        "i": "the ant's number, from 0",
+        "f": "ants a minute",
+        "za": "quarter seconds over branch a",
+        "La": "length of branch a",
+        "tau": "one time step",
+        "S": "the short branch's share of the crossings in the last ten minutes",
+        "KN": "crossings over the short branch and all crossings in minute m",
+        "b": "the fifth the run falls into: 0 for 0–20 % up to 4 for 80–100 %"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ants": {
+          "choice": {
+            "title": "After a minute: 79.0 % for the short branch",
+            "setting": "This page's bridge, run 1, after the first minute.",
+            "reads": "Dorigo and colleagues (1999): the (m + 1)-th ant takes the upper branch with P = (U + k)^h/((U + k)^h + (L + k)^h); with k ≈ 20 and h ≈ 2 the simulations agreed with the experiments. Perna and colleagues: the same function after Deneubourg, with an exponent of about 2.",
+            "why": "Checks the choice at the nest as the page shows it: after a minute the short branch holds 77 marks there, the long one 30, and by hand 97²/(97² + 50²) = 0.790. The same sum, so exact."
+          },
+          "equal": {
+            "title": "Equal branches: each in half the runs",
+            "setting": "Both branches 12.5 cm, otherwise as this page; the hundred runs.",
+            "reads": "Dorigo, Birattari and Stützle (2006): through random fluctuations one bridge after some time holds more pheromone and draws more ants. Deneubourg and co-workers repeated the experiment and saw each of the two bridges used in about 50 % of the cases.",
+            "why": "Checks how often in the hundred runs the left branch wins: 50 of 100. A hundred runs scatter by about 5; allowed are 20 %, twice that scatter."
+          },
+          "goss": {
+            "title": "13 of 14 for Goss, 67 of 100 in the model",
+            "setting": "This page's bridge: 12.5 and 25 cm, one ant a second; the hundred runs.",
+            "reads": "Dorigo, Bonabeau and Theraulaz (2000) after Goss and colleagues (1989): the distribution of the share of ants that chose the shorter branch over 14 runs with a branch twice as long; there are bars at 60–80 % and 80–100 %. German Wikipedia: at first the ants take both ways about equally often, but those on the shorter come back sooner.",
+            "why": "Checks how often the short branch wins with four fifths or more: in the model in 67 of 100 runs, with Goss in 13 of 14, 92.9 %; the model lies 27.8 % below. 14 runs allow a true share from 66 % at 95 % confidence, so 28.8 % are allowed. The real ants find the short way more reliably."
+          },
+          "linear": {
+            "title": "With n = 1 no colony settles",
+            "setting": "Both branches 12.5 cm, n = 1; the hundred runs.",
+            "reads": "Perna and colleagues: with a = 1 the ants react linearly, in proportion to the trail. At first the ants took both branches in similar numbers, in the end one; selecting one single branch is only possible if the choice is sigmoidal, that is with a > 1.",
+            "why": "Checks how many of the hundred runs end with four fifths or more on one branch: none; 80 end between 40 and 60 %. 5 of the 100 would be allowed."
+          },
+          "trapped": {
+            "title": "The late short branch: one ant in 32 300",
+            "setting": "This page's bridge, the short branch only after 30 minutes.",
+            "reads": "Dorigo, Bonabeau and Theraulaz (2000) after Goss and colleagues: when the short branch is put in 30 minutes after the long one it is not selected, and the colony stays trapped on the long one. Dorigo and colleagues (1999): the trail is proportional to the ants that used the branch; within the hour of an experiment it hardly evaporates.",
+            "why": "Checks the chance with which the first ant takes the new branch: by minute 30, 1800 ants have gone out and 1776 back over the long branch, M = 3576, and by hand 20²/(20² + 3596²) = 3.09·10⁻⁵. The same sum, so exact.",
+            "step": "No source works this chance out. It is the choice's formula with A = 0 for the new branch and B = M for the old; M counts every ant that has left or reached the nest's fork over the long branch."
+          }
+        }
+      },
+      "symbols": {
+        "ants_P": "chance of the short branch",
+        "ants_AB": "marks behind the fork on the short and the long branch",
+        "ants_k": "threshold, 20 marks",
+        "ants_n": "the choice's exponent, 2",
+        "ants_WA": "runs in which the left branch wins",
+        "ants_W": "runs, 100",
+        "ants_q": "share of the runs with 80–100 % on the short branch",
+        "ants_G80": "Goss's runs with 80–100 % on the short branch, 13",
+        "ants_G": "Goss's runs, 14",
+        "ants_W04": "runs that end with four fifths or more on one branch",
+        "ants_P30": "chance of the short branch as it comes after 30 minutes",
+        "ants_M": "marks on the long branch at the nest after 30 minutes"
+      }
+    }
+  }
+}

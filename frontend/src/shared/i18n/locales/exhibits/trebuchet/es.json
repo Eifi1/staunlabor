@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "trebuchet": {
+      "at": {
+        "machine": "Una viga descansa sobre un eje como un balancín desigual. Del extremo corto cuelga una caja llena de piedras, de algo más de cinco toneladas. Al extremo largo va atada una honda, y en ella hay una bola de 50 kg. Esta máquina de lanzar se llama trabuquete.",
+        "puzzle": "Al soltar la viga, la caja baja metro y medio. Nunca pasa de 2,8 m/s, el paso de quien corre sin prisa. La bola, en cambio, sale a 49 m/s, diecisiete veces más rápido.",
+        "you": "Aquí lanza usted a cámara lenta y ve dónde está la energía en cada momento. Cambie después el gancho, la honda, la bola y la caja."
+      },
+      "view_scene": "La máquina de lado: la viga sobre su soporte, la caja en el extremo corto, la honda con la bola en el extremo largo y el camino que sigue la bola",
+      "view_flight": "El vuelo de la bola desde la máquina hasta el suelo, sin aire y con aire",
+      "view_energy": "Cuatro bandas que juntas miden siempre lo mismo: la energía pasa de la caja a la viga y a la bola",
+      "view_sling": "El mayor alcance con hondas de 3 a 6 metros, con un máximo a casi 5 metros; debajo, a trazos, el lanzamiento sin honda",
+      "scene": {
+        "weight": "Caja {{n}} t",
+        "ball": "Bola {{n}} kg",
+        "speed": "{{n}} m/s",
+        "time": "{{n}} s"
+      },
+      "chart": {
+        "free": "sin aire",
+        "air": "a trazos: con aire",
+        "axis_flight": "metros desde el eje",
+        "flight_caption": "El vuelo, con altura y distancia a la misma escala. La raya vertical es la máquina, tan alta como su eje.",
+        "start": "inicio",
+        "release": "el gancho suelta",
+        "place_ball": "en la bola",
+        "place_beam": "en la viga",
+        "place_weight": "en el movimiento de la caja",
+        "place_to_fall": "en la caja, aún por caer",
+        "energy_caption": "Dónde está la energía desde el inicio hasta la suelta, en tanto por ciento. La suma no cambia; los números valen para el momento de la raya.",
+        "bare": "sin honda: 87 m",
+        "axis_range": "alcance en m",
+        "axis_sling": "longitud de la honda en m"
+      },
+      "play": {
+        "title": "Lanzar",
+        "hint": "Pulse «Lanzar» y mire la caja: ¿a qué velocidad se mueve todavía cuando sale la bola?",
+        "throw": "Lanzar",
+        "best": "Mejor gancho",
+        "caption": "Hasta que el gancho suelta, el tiempo va cuatro veces más despacio; después, a su ritmo real. En puntos, el camino de la bola. Tras cada cambio se ve el momento de la suelta.",
+        "hook": "Ángulo del gancho",
+        "hook_hint": "El ángulo entre el gancho y la viga. Cuando la honda queda perpendicular al gancho, su anilla resbala y la bola vuela. Un ángulo pequeño suelta pronto; uno grande, tarde.",
+        "ball": "Bola",
+        "ball_hint": "Una bola de piedra. Con 50 kg mide 33 cm de diámetro.",
+        "weight": "Caja",
+        "weight_hint": "La caja cuelga de una articulación y oscila libremente. La viga sigue igual, aunque una de verdad tendría que ser más gruesa para más carga.",
+        "sling": "Honda",
+        "sling_hint": "La longitud desde el extremo de la viga hasta la bola. El brazo largo de la viga mide 4,72 m; el corto, 0,85 m.",
+        "range": "Alcance sin aire",
+        "air": "Alcance con aire",
+        "speed": "Velocidad de la bola",
+        "climb": "Ángulo de subida",
+        "share": "Energía en la bola",
+        "pull": "Mayor tirón de la honda",
+        "pull_note": "veces el peso de la bola",
+        "top": "Caja, como máximo",
+        "end": "Caja al soltar",
+        "status": {
+          "good": "La caja baja {{fell}} m y la bola vuela {{range}} m sin aire.",
+          "early": "El gancho suelta demasiado pronto: la bola sube demasiado y llega a {{range}} m en vez de {{best}} m.",
+          "late": "El gancho suelta demasiado tarde: la bola sale demasiado rasa y llega a {{range}} m en vez de {{best}} m.",
+          "back": "El gancho suelta mucho antes de tiempo: la bola cae {{range}} m detrás de la máquina."
+        }
+      },
+      "model": {
+        "intro": "Se calculan tres péndulos colgados uno de otro: la viga en su eje, la caja en el extremo corto y la bola en la honda. Solo los mueve la gravedad. Las medidas son de una máquina que el físico Erik Horsdal calculó para piedras de 50 kg y un alcance de 250 m.",
+        "invested": "Esta es la máxima energía que da la máquina: lo que cede la caja desde el inicio hasta su punto más bajo, menos lo que cuesta poner la viga en pie.",
+        "invested_numbers": "Aquí son 71,7 kilojulios. Al soltar, 65,4 de ellos están en la bola, es decir, el 91 %. A la caja le quedan 0,1 kilojulios de su movimiento.",
+        "share": "El rendimiento es la parte que se lleva la bola. De él sale una regla aproximada para el alcance, si la bola sale a unos 45°.",
+        "share_numbers": "La regla da 267 m; el cálculo completo, 250 m. La m de abajo en la fracción promete alcances enormes a las bolas ligeras. Pero estas se llevan menos energía: con el mejor gancho, 10 kg vuelan 650 m y reciben solo el 47 %. Con 100 kg son 112 m y el 88 %.",
+        "hook": "El gancho suelta en cuanto la honda queda perpendicular a él. Entonces el ángulo de la honda menos el de la viga es igual al del gancho.",
+        "hook_numbers": "A 60,5° la bola sale a 41° y llega más lejos. A 20° sube casi en vertical, a 84°, y cae a 31 m; a 0° cae incluso 91 m detrás de la máquina. A 90° sale rasa, a 13°, y llega a 147 m. Entre 50° y 90° su velocidad apenas cambia. Ahí solo cuenta la dirección.",
+        "real": "Una máquina de verdad lanza menos lejos. En Aarhus, unos físicos construyeron un trabuquete pequeño con un peso de 54 kg. Según el cálculo, lanza una piedra de 717 g a unos 40 m, contando el aire. En el campo, una de 700 g llegó a 34,4 m con el mejor gancho, con un margen de 1,5 m. Alrededor del 5 % de la energía se perdió ya antes de soltar, sobre todo por el roce en el eje.",
+        "history": "Estas máquinas de contrapeso oscilante aparecieron hacia 1200 o antes y fueron la artillería más importante durante más de 200 años. Nadie conoce sus medidas exactas. También la máquina de aquí está calculada, no desenterrada."
+      },
+      "symbols": {
+        "DU": "máxima energía que da la máquina",
+        "M": "masa de la caja",
+        "m": "masa de la bola",
+        "L2": "brazo corto de la viga",
+        "mb": "masa de la viga",
+        "LCM": "distancia del eje al centro de masas de la viga",
+        "g": "aceleración de la gravedad",
+        "thetai": "ángulo de la viga con la vertical al inicio, aquí 30°",
+        "eps": "rendimiento: la parte que se lleva la bola",
+        "v": "velocidad de la bola al soltar",
+        "h": "altura de la bola al soltar",
+        "R": "alcance sin aire, desde el eje",
+        "phi": "ángulo de la honda con la horizontal",
+        "theta": "ángulo de la viga con la vertical",
+        "alpha": "ángulo del gancho con la viga",
+        "psi": "ángulo del brazo de la caja con la vertical",
+        "L": "energía cinética menos energía potencial",
+        "T": "energía cinética de la caja, la viga y la bola",
+        "U": "su energía potencial",
+        "q": "uno de los tres ángulos; el punto indica lo rápido que cambia",
+        "t": "tiempo",
+        "A": "ángulo de subida al soltar",
+        "x": "posición de la bola al soltar, desde el eje"
+      },
+      "computed": {
+        "system": "Tres ángulos describen toda la máquina. Cada uno tiene su ecuación de segundo orden, y las tres están unidas: cuando la honda tira de la viga, también lo nota la caja.",
+        "lagrange": "La receta de Lagrange convierte la energía cinética y la potencial en las tres ecuaciones, sin tener que conocer las fuerzas en las articulaciones.",
+        "trough": "Al principio la bola se desliza por el suelo en un canal. Se levanta en cuanto el canal ya no tiene que sostenerla, aquí a los 0,41 s.",
+        "range": "Después de soltarse, la bola describe una parábola. La parte con h dentro de la raíz tiene en cuenta que sale por encima del suelo.",
+        "air": "Con aire la frena una resistencia que crece con el cuadrado de la velocidad; el coeficiente de una piedra redonda es 0,5. Así, 250 m se quedan en 228 m. La bola ligera de 10 kg pierde más: de 650 m pasa a 469 m.",
+        "solved": "La página usa el método clásico de Runge-Kutta en pasos de 0,001 s. La suma de las energías se mantiene igual hasta la millonésima. Acierta los 250 m de Horsdal con menos de medio metro de diferencia, y los alcances de la máquina pequeña de Aarhus hasta el decímetro impreso.",
+        "left_out": "Se dejan fuera el roce, la flexión de la viga, el peso de las cuerdas y el breve tiempo que tarda la anilla en resbalar. El soporte no se mueve. Por eso, tras el lanzamiento, la máquina sigue oscilando aquí sin cansarse."
+      },
+      "sweet": {
+        "slow": "La caja pesa mucho, así que lleva mucha energía aunque baje despacio. A los 0,72 s, la caja, la viga y la bola llevan partes parecidas: 20, 13 y 15 kilojulios. Solo en las tres últimas décimas de segundo pasa casi todo a la bola.",
+        "trick": "Eso lo hace la honda. Va detrás de la viga y luego la adelanta hacia fuera, como la punta de un látigo. Al hacerlo tira hacia atrás del extremo de la viga, al final con 37 veces el peso de la bola, tanto como 1,8 toneladas. Eso frena la viga y, con ella, la caja: al soltar, esta se mueve a solo 0,16 m/s. La mayor parte de la energía que ha cedido está ahora en la bola. Si esta estuviera en el extremo de la viga sin honda, llegaría en este modelo como mucho a 87 m.",
+        "sling_caption": "El mayor alcance según la longitud de la honda, con el gancho siempre en su mejor ángulo. El máximo, 260 m, está hacia los 4,75 m, más o menos lo que mide el brazo largo de la viga.",
+        "light": "El traspaso solo sale bien si todo encaja. Una bola de 10 kg es demasiado ligera para frenar la caja: al soltar, esta se mueve todavía a 1,7 m/s, y más de la mitad de la energía se queda en la máquina."
+      }
+    },
+    "checks": {
+      "cases": {
+        "trebuchet": {
+          "fall": {
+            "title": "Caja de 3 t: como máximo 38,1 kJ",
+            "setting": "Caja 3 t, bola 50 kg, honda 4,19 m.",
+            "reads": "La caja baja y la viga se levanta. La diferencia es todo lo que da la máquina.",
+            "why": "Comprueba las alturas de la caja y la viga al inicio y en reposo. A mano: (3000 · 0,85 − 242 · 1,935) · 9,80665 · 1,866 = 38 095 J."
+          },
+          "start": {
+            "title": "La caja arranca con suavidad: 3,34 m/s²",
+            "setting": "Caja 10 t, bola 100 kg, honda 4,19 m.",
+            "reads": "En caída libre, la caja ganaría velocidad a 9,81 m/s². Pero tiene que arrastrar la viga y la bola.",
+            "why": "Comprueba las ecuaciones del movimiento en el primer instante, medido en la primera milésima de segundo. A mano: algo más de un tercio de la aceleración de la gravedad."
+          },
+          "reach": {
+            "title": "La máquina de Horsdal lanza a 250 m",
+            "setting": "Caja 5,16 t, bola 50 kg, honda 4,19 m, gancho 60,5°.",
+            "reads": "El alcance sale de la velocidad, el ángulo de subida y la altura al soltar. El valor esperado está en la tabla de Horsdal, que la calculó sin relación con esta página.",
+            "why": "Comprueba todo el lanzamiento. Las medidas de Horsdal están redondeadas al centímetro y él suelta en un momento algo distinto; de ahí el margen de medio por ciento."
+          },
+          "share": {
+            "title": "El 91,4 % de la energía en la bola",
+            "setting": "La misma máquina.",
+            "reads": "La energía cinética y potencial de la bola al soltar, dividida por todo lo que da la máquina.",
+            "why": "Comprueba el traspaso de energía con la misma fila de la tabla, también con medio por ciento de margen."
+          },
+          "air": {
+            "title": "Con aire quedan unos 225 m",
+            "setting": "La misma máquina.",
+            "reads": "Una estimación para piedras redondas: la pérdida crece con el alcance y baja con la raíz cúbica de la masa.",
+            "why": "Comprueba el vuelo por el aire. A mano: 250 · (1 − 0,0015 · 250/3,684) = 224,6 m. La fuente dice que su estimación es algo severa; la página sigue el vuelo paso a paso."
+          }
+        }
+      },
+      "symbols": {
+        "trebuchet_DU": "máxima energía que da la máquina",
+        "trebuchet_M": "masa de la caja",
+        "trebuchet_m": "masa de la bola",
+        "trebuchet_mb": "masa de la viga",
+        "trebuchet_L1": "brazo largo de la viga",
+        "trebuchet_L2": "brazo corto de la viga",
+        "trebuchet_LCM": "distancia del eje al centro de masas de la viga",
+        "trebuchet_theta": "ángulo de la viga con la vertical al inicio",
+        "trebuchet_g": "aceleración de la gravedad",
+        "trebuchet_a": "aceleración de la caja en el primer instante",
+        "trebuchet_I": "momento de inercia de la viga respecto al eje",
+        "trebuchet_R": "alcance sin aire",
+        "trebuchet_v": "velocidad de la bola al soltar",
+        "trebuchet_A": "ángulo de subida al soltar",
+        "trebuchet_h": "altura de la bola al soltar",
+        "trebuchet_x": "posición de la bola al soltar, desde el eje",
+        "trebuchet_eps": "parte de la energía que se lleva la bola",
+        "trebuchet_T": "energía de la bola al soltar",
+        "trebuchet_Rair": "alcance con aire"
+      }
+    }
+  }
+}

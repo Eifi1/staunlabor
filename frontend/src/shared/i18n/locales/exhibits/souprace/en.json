@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "souprace": {
+      "names": {
+        "ball": "Ball",
+        "cylinder": "Cylinder",
+        "ring": "Ring",
+        "can": "Can"
+      },
+      "view_race": "Four tracks on a ramp with a ball, a cylinder, a ring and a soup can",
+      "view_energy": "How much of the energy at the foot is in moving on, for each of the four",
+      "view_tie": "The can's time for soups of different thickness, against the ball, the cylinder and the ring",
+      "energy": {
+        "caption": "Coloured: the part of the energy that is in moving on at the foot of the ramp. The rest is in the turning. With liquid soup some of it has also become heat, and the bar alone does not tell who is down first."
+      },
+      "tie": {
+        "up": "Time to the foot of the ramp, s",
+        "along": "Thickness of the soup, mm²/s",
+        "caption": "Lower is faster. Curve: the can on 2 m of ramp at 10°, for every soup. Circles: here it arrives together with the ball or the cylinder."
+      },
+      "at": {
+        "ramp": "At the top of a ramp lie a ball, a solid cylinder, a ring and a can of soup. All four are let go at the same moment.",
+        "guess": "First guess who wins. Then pour another soup into the can and let them roll again."
+      },
+      "play": {
+        "title": "Let all four go",
+        "hint": "Guess who is down first and start the race. Then change what is in the can.",
+        "contents": "In the can",
+        "contents_liquid": "Liquid",
+        "contents_solid": "Solid",
+        "contents_free": "Never turns",
+        "viscosity": "Thickness of the soup",
+        "viscosity_hint": "Water has 1 mm²/s, olive oil about 60, honey over 1000. Clear broth is taken as water here.",
+        "steel": "Steel of the can",
+        "steel_hint": "The steel always turns along. A real can has about 50 g. The soup weighs 296 g.",
+        "angle": "Slope of the ramp",
+        "length": "Length of the ramp",
+        "size": "Radius of ball, cylinder and ring",
+        "size_hint": "Try it: the times of the three stay the same. Their weight does not matter either.",
+        "caption": "The can is seen from its end, as if its lid were glass. The dots float in the soup and show how far it turns along. Bodies and tracks are not drawn to the same scale, and the tracks are drawn flatter. The wedge below shows the true slope.",
+        "start_tile": "Can at the start: acceleration against free sliding",
+        "foot_tile": "Can at the foot of the ramp",
+        "end_tile": "Can once its contents keep up",
+        "grip_tile": "Grip the ramp needs (friction coefficient)",
+        "status": {
+          "guess": "All four are ready. What do you think: who is down first?",
+          "rolling": "They are rolling.",
+          "down": "Down, in this order: {{places}}."
+        }
+      },
+      "sweet": {
+        "energy": "The ramp gives every body the same energy per kilogram. A rolling body has to share it: part drives it on, the rest goes into the turning. Among solid bodies the fastest is the one that gives up least for turning.",
+        "shape": "In the ring everything sits at the rim, where it moves fastest. Only half the energy is left to drive it on. The cylinder keeps 67 %, the ball 71 %. For these three only the way the mass is spread counts, not how large or heavy they are.",
+        "soup": "Thin soup does what no solid body can: it simply stays behind in the turning. The can rolls round it, and almost only the steel turns. So in the model 84 % of the energy goes into moving on, and the can beats even the ball.",
+        "thick": "The thicker the soup, the sooner the wall takes it along. So the can starts quickly and loses its lead in speed only on the way: with 50 mm²/s it is down before the ball in the model, although by then it rolls a little slower. On this ramp, in the model, the can falls behind the ball from 79 mm²/s on, and behind the cylinder too from 316 mm²/s. It always beats the ring, even with its soup frozen."
+      },
+      "model": {
+        "intro": "In rolling, moving and turning belong firmly together. To go faster, a body must also turn faster. So a rolling body behaves as if it had more mass than it has.",
+        "roll": "This is how strongly a body accelerates that rolls and does not slide. β says how far out its mass sits. Mass and radius cancel.",
+        "betas": "For the solid ball β = 2/5, for the solid cylinder 1/2, for the thin ring 1. On 2 m of ramp at 10° the ball takes 1.81 s, the cylinder 1.88 s and the ring 2.17 s.",
+        "grip": "The turning comes from the friction at the ground. The friction coefficient must be at least this large, or the body slides.",
+        "slide": "With a friction coefficient of 0.5 the ring slides from 45° on, the cylinder from 56° and the ball from 60°. The ramp here ends at 30°, and the model takes it to grip well enough.",
+        "can": "The can comes from a classroom experiment: 65 mm across, a side of 38.5 g, two lids of 6.25 g each, 296 g of broth. The side turns like a ring, the lids like discs.",
+        "ends": "Above: the soup does not turn yet, and 89 % of the acceleration without any turning is left. Below: the contents keep up, and 64 % is left, as with a can of solid contents.",
+        "liquid": "In between, the wall rubs on the soup. The motion makes its way inwards layer by layer, the faster the thicker the soup. At the wall the soup moves as fast as the can.",
+        "spread": "That takes about R²/ν: with water some 18 minutes, with an oil of 100 mm²/s 11 s. With water the can's race in the model is long over, after 1.66 s.",
+        "real": "A real broth does not flow so neatly. By a calculation of Supekar and Panchagnula this flow becomes unstable, with water almost at once. Eddies then probably take the soup along sooner than in the model. In Richard Bankhead's lessons at a US college the can of chicken broth still won clearly against four other cans. No ball rolled with them there.",
+        "ramp_link": "How a rolling ball gets faster and faster can be heard here:",
+        "maxwell_link": "And here almost all the energy is in the turning:"
+      },
+      "computed": {
+        "closed": "The force stays the same, so closed formulas will do, with no time steps. For the three solid bodies the way is a·t²/2. For the can of liquid a sum is added.",
+        "sum": "The can's speed, found with the Laplace transform. Each term stands for a pattern of the flow that fades with time. The second line says which patterns there are. The page takes the first hundred.",
+        "parts": "This is how much each pattern contributes. At the start they all just cancel, since the can is at rest.",
+        "left_out": "Left out are: eddies in the soup, the soup's friction on the lids, an air bubble in the can, rolling resistance and the air. Sliding does not happen in the model."
+      },
+      "symbols": {
+        "a": "acceleration",
+        "g": "acceleration of gravity, 9.81",
+        "alpha": "slope of the ramp",
+        "I": "moment of inertia: the resistance to turning faster",
+        "m": "mass of the body",
+        "r": "radius of the body",
+        "M": "mass of the whole can",
+        "S": "inertia of the steel: the side plus half the lids",
+        "mf": "mass of the soup",
+        "t": "time",
+        "nu": "thickness of the soup (kinematic viscosity)",
+        "R": "radius of the can",
+        "beta": "how far out the mass sits",
+        "mu": "friction coefficient between body and ramp",
+        "a0": "acceleration of the can at the start",
+        "aend": "acceleration once the contents keep up",
+        "u": "speed of the soup round the can's axis",
+        "rr": "distance from the can's axis",
+        "v": "speed of the can",
+        "C": "lead in speed the can keeps in the end",
+        "Ak": "contribution of one pattern of the flow",
+        "k": "number of a pattern: the larger, the finer",
+        "kappa": "the can against the soup",
+        "J": "Bessel functions: the wave shapes in a circle"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "souprace_a": "acceleration",
+        "souprace_g": "acceleration of gravity, 9.81",
+        "souprace_alpha": "slope of the ramp",
+        "souprace_I": "moment of inertia: the resistance to turning faster",
+        "souprace_m": "mass of the body",
+        "souprace_r": "radius of the body",
+        "souprace_M": "mass of the whole can",
+        "souprace_S": "inertia of the steel: the side plus half the lids",
+        "souprace_mf": "mass of the soup",
+        "souprace_t": "time",
+        "souprace_nu": "thickness of the soup (kinematic viscosity)",
+        "souprace_R": "radius of the can",
+        "souprace_v": "speed at the foot of the ramp",
+        "souprace_L": "length of the ramp",
+        "souprace_h": "height of the ramp",
+        "souprace_me": "mass of one lid, 6.25 g",
+        "souprace_ms": "mass of the side, 38.5 g",
+        "souprace_pim": "mass of the steel over mass of the liquid",
+        "souprace_x": "way of the can, with a hat its Laplace transform",
+        "souprace_s": "variable of the Laplace transform",
+        "souprace_lambda": "zeros of the Bessel function J₁"
+      },
+      "cases": {
+        "souprace": {
+          "ball": {
+            "title": "The ball: 2.206 m/s",
+            "setting": "The page's ramp, 2 m at 10°.",
+            "reads": "If a body rolls without slipping, its acceleration is the force over m + I/r². For a solid ball I = 2/5 · m · r².",
+            "why": "Checks the ball's speed at the foot of the ramp. By hand: a = 1.216 m/s², v = √(2 · 1.216 · 2) = 2.206 m/s."
+          },
+          "ring": {
+            "title": "The ring: 1.845 m/s",
+            "setting": "The page's ramp, 2 m at 10°.",
+            "reads": "The side of a can without its ends rolls like a ring and is √(g·h) fast at the foot, whatever its mass and radius.",
+            "why": "Checks the ring's speed. The ramp is 0.347 m high, so √(9.807 · 0.347) = 1.845 m/s."
+          },
+          "broth": {
+            "title": "Broth that never turns: 1.331",
+            "setting": "The page's can, its contents never turning.",
+            "reads": "The broth's viscosity is very low, so it is assumed not to turn. The square of the speed is then 1.77 · g · h.",
+            "why": "Checks the page's can against the source it comes from. By hand: (25 + 77 + 592)/(18.75 + 77 + 296) = 1.77, its root is 1.331."
+          },
+          "tomato": {
+            "title": "Thick tomato soup: 1.134",
+            "setting": "The same can with 303 g of solid contents.",
+            "reads": "The condensed tomato soup is treated as a solid cylinder that turns with the can. The square of the speed is 1.29 · g · h.",
+            "why": "Checks the can with solid contents. By hand: (25 + 77 + 606)/(18.75 + 77 + 454.5) = 1.29, its root is 1.134."
+          },
+          "settled": {
+            "title": "Very thick contents: 63.6 % of the acceleration",
+            "setting": "A can with 51 g of steel in its side alone, 296 g of a liquid of 100,000 mm²/s.",
+            "reads": "A shell full of liquid ends at a constant acceleration. It does not depend on the viscosity, only on the ratio of the masses.",
+            "why": "Checks the can's acceleration at the foot of the ramp once the liquid keeps up. By hand: π_m = 51/296, so 2.345/3.689 = 0.636."
+          },
+          "oil": {
+            "title": "Oil in the can: 1.827 s",
+            "setting": "The page's can with a liquid of 100 mm²/s.",
+            "reads": "The Laplace transform of the turning speed, for a shell without lids full of liquid.",
+            "why": "Checks the sum the page works with against quite another way of calculating.",
+            "step": "The source gives only the transform, no time. Here the two lids are added to it, it is turned from speed into way and transformed back numerically. The time is narrowed down until the way is 2 m."
+          }
+        }
+      }
+    }
+  }
+}

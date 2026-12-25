@@ -18,6 +18,7 @@ import {
   kelvinDigits,
 } from "./convection-sections";
 import { COOL_HUE, SideView, TopView, WARM_HUE, plainness } from "./convection-views";
+import { CHECKS } from "./checks/convection";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import { useRunning } from "./play";
@@ -84,6 +85,7 @@ export function ConvectionPage() {
   return (
     <ExhibitFrame
       exhibit="convection"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.convection.at.dish")}</p>

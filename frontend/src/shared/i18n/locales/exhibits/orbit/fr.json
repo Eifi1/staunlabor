@@ -1,0 +1,136 @@
+{
+  "experiments": {
+    "orbit": {
+      "at": {
+        "mountain": "Une expérience de pensée d’Isaac Newton : sur une montagne si haute qu’elle dépasse l’air se dresse un canon. Il tire un boulet à l’horizontale, d’abord lentement, puis de plus en plus vite.",
+        "faster": "Plus le boulet va vite, plus il atterrit loin. À une certaine vitesse, il n’atterrit plus du tout : il fait le tour de la Terre et repasse au-dessus de la montagne. Plus vite encore, il s’éloigne et ne revient jamais."
+      },
+      "view": "La Terre avec la montagne, le canon et les trajectoires du boulet",
+      "play": {
+        "title": "Faire feu",
+        "hint": "Réglez la vitesse et appuyez sur « Feu ». Le temps défile en accéléré. Les trajectoires précédentes restent tracées en pâle : vous voyez comment elles grandissent avec la vitesse.",
+        "fire": "Feu",
+        "clear": "Effacer les trajectoires",
+        "speed": "Vitesse du boulet",
+        "speed_hint": "À l’horizontale à la sortie du canon, mesurée par rapport aux étoiles.",
+        "height": "Hauteur de la montagne",
+        "height_hint": "Newton plaçait le canon au-dessus de l’air ; le modèle n’a pas d’air.",
+        "circle": "Orbite circulaire",
+        "escape": "Libération",
+        "pace": "Accéléré",
+        "paces": {
+          "120": "2 min par s",
+          "600": "10 min par s",
+          "3600": "1 h par s"
+        },
+        "landed": "Atterri après {{t}} min, à {{km}} km de la montagne.",
+        "away_back": "Sorti de l’image. Le boulet revient ; un tour dure {{h}} heures.",
+        "away_gone": "Sorti de l’image – le boulet ne revient jamais.",
+        "refused": "Le modèle accepte des montagnes jusqu’à 2000 km de haut et des vitesses jusqu’à 15 km/s."
+      },
+      "figures": {
+        "speed": "Vitesse",
+        "height": "Altitude",
+        "time": "Durée du vol",
+        "ground": "Distance au sol",
+        "laps": "Tours",
+        "lap": "Dernier tour",
+        "circle": "Orbite circulaire ici",
+        "escape": "Libération ici"
+      },
+      "chart": {
+        "low": "Point le plus bas de la trajectoire",
+        "high": "Point le plus haut de la trajectoire",
+        "height": "Altitude au-dessus du sol",
+        "speed": "Vitesse au tir",
+        "ground": "Sol",
+        "circle": "Orbite circulaire",
+        "escape": "Libération",
+        "caption": "Tiré à l’horizontale depuis une montagne de {{km}} km de haut. Là où le point le plus bas est sous zéro, la trajectoire entre dans le sol : le boulet atterrit."
+      },
+      "model": {
+        "intro": "Une seule force agit sur le boulet : l’attraction de la Terre. Selon Newton, elle diminue avec le carré de la distance au centre de la Terre.",
+        "gravity": "L’accélération vers le centre de la Terre : deux fois plus loin, quatre fois plus faible. Au sol, elle vaut 9,82 m/s².",
+        "circle": "Sur un cercle, l’attraction est exactement l’accélération v²/r dont un mouvement circulaire a besoin. On en tire la vitesse de l’orbite circulaire : 7,91 km/s au sol, 7,79 km/s à 200 km d’altitude.",
+        "period": "Voici la durée d’un tour sur le cercle : 84,3 minutes au sol, 88,4 minutes à 200 km d’altitude.",
+        "energy": "Mouvement et altitude ensemble : cette énergie par kilogramme reste la même sur toute la trajectoire. Si elle est inférieure à zéro, le boulet revient.",
+        "escape": "Si elle est nulle, le boulet s’échappe tout juste : à √2 fois la vitesse de l’orbite circulaire, 11,19 km/s au sol, 11,01 km/s à 200 km d’altitude."
+      },
+      "symbols": {
+        "a": "l’accélération vers le centre de la Terre",
+        "gm": "la constante de gravitation fois la masse de la Terre",
+        "r": "la distance au centre de la Terre",
+        "vc": "la vitesse de l’orbite circulaire",
+        "t": "la durée d’un tour",
+        "eps": "l’énergie par kilogramme",
+        "v": "la vitesse du boulet",
+        "ve": "la vitesse de libération",
+        "x": "la position du boulet en travers de la direction de la montagne",
+        "y": "la position du boulet dans la direction de la montagne"
+      },
+      "sweet": {
+        "fall": "Le boulet tombe tout le temps, comme toute pierre lancée : 4,9 m pendant la première seconde. Mais la Terre est ronde. Sur 7,9 km de trajet, le sol descend de 4,9 m sous l’horizontale. Si le boulet parcourt 7,9 km par seconde, le sol se dérobe sous lui aussi vite qu’il tombe : il tombe autour de la Terre et ne s’en approche jamais.",
+        "lands": "Plus lent, il atterrit, et plus il va vite, plus c’est loin : depuis la montagne de 200 km de haut, à 6 km/s après 1936 km, à 7 km/s après 3310 km, à 7,5 km/s après 5911 km. À partir de 7,73 km/s, il n’atterrit plus, déjà en dessous des 7,79 km/s de l’orbite circulaire : il descend plus bas de l’autre côté de la Terre, mais pas jusqu’au sol.",
+        "ellipse": "Plus vite que sur l’orbite circulaire, le boulet monte plus haut de l’autre côté, sur une ellipse. À 10 km/s, il s’éloigne jusqu’à 4,8 rayons terrestres du centre de la Terre et repasse au-dessus de la montagne après 7,1 heures. À partir de 11,01 km/s, √2 fois la vitesse de l’orbite circulaire, il ne revient jamais."
+      },
+      "computed": {
+        "system": "Le boulet vole dans un plan passant par le centre de la Terre ; deux coordonnées suffisent. La méthode de Runge-Kutta résout ses deux équations du mouvement par pas d’une seconde, avec les mêmes pas dans le navigateur. Si un pas amenait le boulet sous le sol, le pas est coupé en deux, encore et encore, jusqu’à ce que l’impact soit exact. Le test vérifie l’énergie et le moment cinétique sur une ellipse entière à 10⁻⁹ près, le tour de l’orbite circulaire et les points d’atterrissage par rapport à l’équation de l’orbite.",
+        "left_out": "Laissés de côté : l’air – Newton plaçait sa montagne au-dessus –, la rotation de la Terre, car les vitesses sont mesurées par rapport aux étoiles, son aplatissement, la Lune et le Soleil."
+      }
+    },
+    "checks": {
+      "cases": {
+        "orbit": {
+          "circle": {
+            "title": "La vitesse de l’orbite circulaire",
+            "setting": "Montagne de 200 km de haut, tir au repère « Orbite circulaire », 7,788 km/s ; mesurée la vitesse après un demi-tour, à l’opposé de la montagne.",
+            "reads": "Sur le cercle, l’attraction GM/r² est exactement l’accélération v²/r qui maintient le boulet sur le cercle : v = √(GM/r). À cette vitesse, le boulet fait le tour de la Terre et revient à la montagne, comme le décrit Newton.",
+            "why": "Vérifie ensemble le repère du curseur et la boucle temporelle : si le repère était trop lent, le boulet arriverait à l’opposé de la montagne plus bas et plus vite ; trop rapide, plus haut et plus lentement. 7,788 km/s, égales à 10⁻⁹ près."
+          },
+          "low_lap": {
+            "title": "Un tour au ras du sol",
+            "setting": "Montagne de 0 km de haut, tir au repère « Orbite circulaire », 7,910 km/s ; mesuré le premier tour.",
+            "reads": "Un tour sur le cercle dure T = 2π·√(r³/GM). Au ras du sol, cela fait, selon la deuxième source, environ 84,4 minutes, autant que l’oscillation d’un pendule aussi long que le rayon de la Terre.",
+            "why": "Vérifie la boucle temporelle sur un peu plus de 5000 pas et le comptage du tour, ainsi que le sol, que le boulet frôle sans atterrir : 84,347 minutes. La deuxième source calcule avec g = 9,81 m/s² au lieu de 9,82 m/s² et arrive à 84,4."
+          },
+          "escape": {
+            "title": "La vitesse de libération",
+            "setting": "Montagne de 0 km de haut, tir au repère « Libération ».",
+            "reads": "Le boulet s’échappe dès que son énergie ½v² − GM/r n’est plus inférieure à zéro : à √2 fois la vitesse de l’orbite circulaire, v = √(2GM/r).",
+            "why": "Vérifie le repère « Libération » et les valeurs de GM et du rayon de la Terre : 11,186 km/s au sol, comme dans la source."
+          },
+          "energy": {
+            "title": "L’énergie se conserve",
+            "setting": "Montagne de 200 km de haut, tir à 10 km/s : une ellipse jusqu’à 4,8 rayons terrestres ; mesurée après le premier tour, 7,1 heures.",
+            "reads": "Sans air, le boulet ne perd rien : mouvement et altitude ensemble, ½v² − GM/r par kilogramme, restent les mêmes sur toute la trajectoire.",
+            "why": "Vérifie la boucle temporelle là où elle a le plus à faire : 25 440 pas, deux fois par le tronçon rapide près de la Terre. −10,661 MJ/kg au tir et après le tour, égales à 10⁻⁹ près."
+          },
+          "lands": {
+            "title": "Où le boulet atterrit",
+            "setting": "Montagne de 200 km de haut, tir à 7 km/s ; mesurée la distance au sol jusqu’à l’impact.",
+            "reads": "La trajectoire est un morceau de conique autour du centre de la Terre, r = p/(1 + e·cos θ). Tiré à l’horizontale et plus lentement que sur l’orbite circulaire, la montagne est son point le plus éloigné ; le boulet atterrit là où r descend jusqu’au rayon de la Terre.",
+            "why": "Vérifie la fin de la boucle temporelle, l’impact entre deux pas : 3309,53 km. Le boulet compte comme atterri un millimètre sous le sol ; sur sa descente peu inclinée, cela tombe 9 mm plus loin, 3 · 10⁻⁹.",
+            "step": "La première source donne l’équation de l’orbite avec le moment cinétique ℓ = m·r₀·v₀, donc p = (r₀v₀)²/GM, et e à partir de l’énergie. Selon la deuxième, pour un tir horizontal plus lent que l’orbite circulaire, le centre de la Terre est le foyer éloigné : la montagne est le point le plus éloigné de la trajectoire, θ = π. Un angle ψ plus loin, cos ψ = (1 − p/R)/e, et la distance au sol vaut R·ψ."
+          }
+        }
+      },
+      "symbols": {
+        "orbit_v": "la vitesse de l’orbite circulaire",
+        "orbit_gm": "la constante de gravitation fois la masse de la Terre",
+        "orbit_r": "la distance au centre de la Terre",
+        "orbit_T": "la durée d’un tour",
+        "orbit_ve": "la vitesse de libération",
+        "orbit_eps": "l’énergie par kilogramme",
+        "orbit_vball": "la vitesse du boulet",
+        "orbit_p": "le paramètre de la trajectoire, (r₀v₀)²/GM",
+        "orbit_e": "l’excentricité de la trajectoire",
+        "orbit_theta": "l’angle depuis le point de la trajectoire le plus proche du centre de la Terre",
+        "orbit_r0": "la distance de la montagne au centre de la Terre",
+        "orbit_v0": "la vitesse au tir",
+        "orbit_s": "la distance au sol jusqu’à l’impact",
+        "orbit_R": "le rayon de la Terre",
+        "orbit_psi": "l’angle de la montagne à l’impact, vu du centre de la Terre"
+      }
+    }
+  }
+}

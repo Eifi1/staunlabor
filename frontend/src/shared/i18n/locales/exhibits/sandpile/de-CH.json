@@ -1,0 +1,205 @@
+{
+  "experiments": {
+    "sandpile": {
+      "at": {
+        "heap": "Sand rieselt auf einen Haufen. Der wird höher und breiter, aber nicht steiler: Wo die Flanke zu steil ist, rutscht etwas nach, einmal wenig, einmal viel.",
+        "play": "Hier schütten Sie. Machen Sie den Haufen klein und gross, trocken und nass, und vergleichen Sie seine Steigung. Das zweite Bild ist ein einfaches Modell aus Zellen. Dort fällt ein Korn nach dem anderen, und jedes löst einen Rutsch aus oder keinen."
+      },
+      "view_heap": "Ein Sandhaufen im Schnitt mit dem Winkel an seinem Fuss",
+      "view_slope": "Die grösste Steigung des Haufens über seiner Höhe, trocken und wie eingestellt",
+      "view_trick": "Ein kleiner und ein grosser Block auf derselben Flanke, an jedem der Zug hangabwärts und die Reibung",
+      "view_grid": "Ein Gitter aus Zellen von oben, jede mit null bis drei Körnern",
+      "view_level": "Wie viele Körner im Mittel in einer Zelle liegen, während sie fallen",
+      "view_sizes": "Wie oft Rutsche jeder Grösse vorkommen, auf logarithmischen Achsen",
+      "scene": {
+        "high": "Höhe {{height}}",
+        "in_cell": "Körner in der Zelle",
+        "last_slide": "letzter Rutsch"
+      },
+      "chart": {
+        "axis_slope": "Steigung",
+        "axis_height": "Höhe des Haufens",
+        "dry": "trocken",
+        "caption_slope": "Die grösste Steigung, bei der der Haufen hält, über seiner Höhe. Ausgezogen: Ihr Sand; gestrichelt: derselbe Sand trocken. 90° heisst, er steht als Wand.",
+        "axis_level": "Körner je Zelle",
+        "axis_grains": "gefallene Körner",
+        "endless": "endloses Gitter",
+        "caption_level": "Wie voll das Gitter ist, Korn um Korn. Getönt: Von hier an werden die Rutsche gezählt.",
+        "axis_share": "Anteil der Rutsche",
+        "axis_size": "Grösse: wie oft Zellen umkippen",
+        "not_yet": "Noch kein Rutsch gezählt.",
+        "caption_sizes": "Wie oft Rutsche jeder Grösse vorkommen, beide Achsen logarithmisch. Gezählt wird, sobald das Gitter voll ist. Die Gerade erscheint nach 1000 Rutschen; sie folgt den Punkten bis zu einem Viertel der Zellen."
+      },
+      "trick": {
+        "pull": "Zug hangabwärts",
+        "grip": "grösste Reibung",
+        "caption": "Zwei Blöcke Sand auf einer Flanke von 34°, der grosse viermal so schwer. An jedem sind Zug und grösste Reibung gleich lang: Beide halten gerade noch."
+      },
+      "play": {
+        "title": "Schütten, bis es rutscht",
+        "hint_heap": "Lassen Sie den Sand rieseln, oder stellen Sie die Höhe selbst ein. Machen Sie ihn dann nass.",
+        "hint_grid": "Füllen Sie das Gitter auf, und geben Sie dann einzelne Körner dazu.",
+        "view": "Was Sie sehen",
+        "view_heap": "Haufen",
+        "view_grid": "Gitter",
+        "wet_it": "Nass machen",
+        "dry_it": "Trocknen",
+        "one": "+1 Korn",
+        "thousand": "+1000 Körner",
+        "fill": "Auffüllen",
+        "height": "Höhe des Haufens",
+        "grip": "Griff des Wassers",
+        "grip_hint": "Wie stark das Wasser die Körner zusammenhält, gleich viel, wie schwer der Sand darauf drückt. 0 ist trocken; die Marke: 600 Pa, gemessen an einem nassen Sand.",
+        "repose": "Schüttwinkel, trocken",
+        "repose_hint": "So steil liegt der Stoff trocken. Die Marke: 34°, trockener Sand. Weizen liegt bei 27°, Schotter bei 45°.",
+        "caption_heap": "Der Haufen im Schnitt. Gestrichelt: derselbe Sand, halb und ein Viertel so hoch, ab 2 cm. Der Massstab ändert sich mit der Höhe, der Balken unten rechts sagt, wie. Geschüttet wird immer schneller.",
+        "caption_grid": "Das Gitter von oben: je kräftiger die Farbe, desto mehr Körner. Anders gefärbt sind die Zellen, die beim letzten Korn umkippten.",
+        "slope": "Steigung",
+        "friction": "Reibungszahl µ",
+        "width": "Breite am Fuss",
+        "width_note": "bei einer Wand frei wählbar",
+        "sand": "Sandmenge",
+        "upright": "Steht als Wand bis",
+        "side": "Zellen",
+        "since_full": "Gezählt, seit das Gitter voll ist",
+        "level": "Körner je Zelle",
+        "level_note": "endloses Gitter: {{endless}}",
+        "mean": "Umkipper je Korn",
+        "mean_note": "berechnet: {{mean}}",
+        "largest": "Grösster Rutsch",
+        "none": "Körner ohne Rutsch",
+        "tau": "Gefälle τ",
+        "tau_note": "endloses Gitter: {{endless}}",
+        "status": {
+          "growing_dry": "Der Haufen wächst. Seine Flanke bleibt bei {{slope}}°.",
+          "growing_wet": "Der Haufen wächst, und seine Flanke wird dabei flacher.",
+          "growing_wall": "Noch hält das Wasser den Sand als Wand.",
+          "dry": "Trocken: {{height}} hoch, {{width}} breit, {{slope}}° steil. Auch doppelt so hoch wäre er nicht steiler.",
+          "wet": "Nass: {{height}} hoch und {{slope}}° steil; trocken wären es {{dry}}°. Je höher, desto flacher.",
+          "hardly": "Nass, aber bei {{height}} Höhe hilft das kaum noch: {{slope}}°, wie trocken.",
+          "wall": "Nass: Bis {{upright}} Höhe steht dieser Sand im Modell als Wand. Ihrer ist {{height}} hoch.",
+          "raining": "Die Körner fallen, jedes auf eine zufällige Zelle.",
+          "empty": "Das Gitter ist leer. Lassen Sie Körner fallen.",
+          "still": "Das letzte Korn löste nichts aus.",
+          "slide": "Der letzte Rutsch: Umkipper {{size}}, betroffene Zellen {{cells}}, Runden {{sweeps}}, über den Rand {{lost}}.",
+          "example": "Dhars Beispiel: 4 mal 4 Zellen, ein Korn in die zweite Zeile, dritte Spalte.",
+          "fallen": "Gefallene Körner: {{grains}}, im Mittel {{level}} je Zelle.",
+          "full": "Voll: Im Mittel fällt so viel über den Rand, wie dazukommt."
+        }
+      },
+      "model": {
+        "intro": "Das Gewicht des Sandes tut auf einer Flanke zweierlei: Es zieht ihn hinab, und es drückt ihn an. Nur weil er angedrückt wird, hält ihn die Reibung. Beides wächst gleich mit dem Gewicht. Darum zählt nicht, wie viel Sand da liegt, sondern nur, wie steil.",
+        "friction": "Links der Zug hangabwärts, rechts die grösste Reibung. Die Masse m steht auf beiden Seiten und fällt weg. Die Schicht hält bis zum Winkel φ, dem Schüttwinkel; sein Tangens ist die Reibungszahl µ.",
+        "friction_numbers": "Eine Tabelle nennt für trockenen Sand 34°, also µ = 0.67. Weizen liegt flacher, bei 27°, Schotter steiler, bei 45°. Es kommt auf die Körner an, nicht auf ihre Menge.",
+        "cone": "Breite und Sandmenge eines Haufens, der rundum so steil ist, wie er im Modell sein kann: ein Kegel.",
+        "cone_numbers": "Ein halber Meter trockener Sand ist am Fuss 1.48 m breit, ein Meter 2.97 m. Die Steigung ist dieselbe, aber es braucht achtmal so viel Sand.",
+        "wet_intro": "Etwas Wasser zwischen den Körnern hält sie wie mit kleinen Brücken zusammen. Dieser Griff wächst nicht mit dem Gewicht. In einem kleinen Haufen macht er viel aus, in einem grossen wenig.",
+        "wet": "Die grösste Steigung nassen Sandes nach Halsey und Levine (1998). Zur Reibung kommt κ, der Griff des Wassers c gegen den Druck des Haufens. Die Tiefe, in der der Sand nachgibt, hat diese Seite selbst gewählt: h·cos θ, von der Mitte des Fusses quer zur Flanke.",
+        "wall": "Unter dieser Höhe hat die Gleichung keine Lösung, und der Sand steht im Modell als Wand. Dieselbe Höhe folgt aus dem Druck am Fuss einer freien Säule.",
+        "wet_numbers": "In einem Versuch erreichte der Griff in nassem Sand rund 600 Pa. Mit diesem Wert und 34° steht der Sand hier bis 14 cm als Wand. Bei 20 cm Höhe sind es noch 48°, bei einem halben Meter 39°, bei einem Meter 36°, bei zehn Metern 34.2°, fast wie trocken. Für Sandburgen stampft man den Sand fest; das rechnet dieses Modell nicht.",
+        "grid_intro": "Und warum rutscht einmal wenig, einmal viel? Per Bak, Chao Tang und Kurt Wiesenfeld stellten 1987 ein Modell dafür vor, das nur zählt. Körner fallen einzeln auf zufällige Zellen eines Gitters.",
+        "rule": "Die einzige Regel: Hat eine Zelle i vier Körner, so kippt sie um und gibt jeder ihrer vier Nachbarinnen j eines. Das kann auch diese umkippen, und so fort, bis alles ruht. Am Rand fallen Körner hinaus. Die Reihenfolge ist gleichgültig: Am Ende liegt alles gleich.",
+        "grid_numbers": "Ein Gitter von 30 mal 30 Zellen füllt sich, bis im Mittel 2.08 Körner in einer Zelle liegen. Voller wird es auf Dauer nicht, wie der Haufen nicht steiler wird. Von da an löst mehr als die Hälfte der Körner nichts aus, im Mittel aber kippen je Korn 35.9-mal Zellen um, und einzelne Rutsche bringen es auf mehr als 1800. Eine typische Grösse gibt es nicht: Rutsche mit 1, mit 2 bis 3, mit 4 bis 7 und so weiter bis 127 Umkippern sind etwa gleich häufig.",
+        "real": "Echter Sand hält sich nicht daran. Deepak Dhar berichtet von sorgfältigen Versuchen, in denen diese Verteilung nicht auftrat. Dort beginnt ein Haufen erst zu rutschen, wenn er ein paar Grad steiler ist, als er danach liegen bleibt; dann geht ein grosser Rutsch ab, und das beinahe regelmässig. Bei Haufen aus langkörnigem Reis kamen dagegen Rutsche jeder Grösse vor, ohne typisches Mass. Die Zellen sind auch nicht die Höhen eines wirklichen Haufens.",
+        "others": "Bei Schnee kommt eine schwache Schicht dazu, die bricht:"
+      },
+      "computed": {
+        "system": "Hier läuft keine Differentialgleichung. Die Steigung des nassen Haufens ist die kleinere Lösung einer quadratischen Gleichung für tan θ. Das Gitter rechnet Ihr Browser in ganzen Zahlen. Die Zellen zieht ein Zufallsgenerator mit festem Startwert, also fällt nach jedem Neubeginn dieselbe Folge.",
+        "mean": "Wie oft Zellen im Mittel je Korn umkippen, weiss man ohne Versuch (Dhar): Im vollen Gitter gibt jede Zelle im Mittel so viele Körner ab, wie sie bekommt. Aus diesem Gleichungssystem folgt für 10, 30 und 60 Zellen Seitenlänge 5.0, 35.9 und 135.",
+        "fit": "Die Gerade im Bild der Rutsche. Auf logarithmischen Achsen ist ein Potenzgesetz eine Gerade, und τ ist ihr Gefälle.",
+        "fit_numbers": "Auf 30 mal 30 Zellen ergibt sich nach 20 000 gezählten Körnern etwa 1. Lübeck und Usadel rechneten 1997 von grösseren Gittern auf ein endloses hoch und erhielten 1.293. Ein so kleines Gitter wie hier gibt nur eine grobe Zahl.",
+        "sources": "Die Arbeit von Bak, Tang und Wiesenfeld und die Versuche mit Sand und Reis sind hier nicht im Ganzen gelesen: Das Modell und der Bericht über die Versuche stammen aus Dhars Vorlesungen von 1999. Den Griff des Wassers massen Richefeu, El Youssoufi und Radjaï (2006).",
+        "left_out": "Weggelassen: Form und Grösse der Körner; der Unterschied zwischen dem Winkel, bei dem ein Haufen zu rutschen beginnt, und dem, bei dem er liegen bleibt; das Feststampfen; Wasser, das abläuft oder verdunstet, und zu viel Wasser. Die Dichte, 1600 kg/m³, ist eine runde Annahme dieser Seite."
+      },
+      "sweet": {
+        "trick": "Zug und Reibung wachsen beide mit dem Gewicht. Viermal so schwerer Sand wird viermal so stark hinabgezogen und viermal so stark gehalten. Ob er rutscht, entscheidet allein der Winkel, und der grösste, der noch hält, ist für jede Menge desselben trockenen Sandes gleich. Was darüber hinaus steht, rutscht nach: Der Haufen wird breiter statt steiler.",
+        "grid": "Das Gitter macht es ähnlich. Niemand stellt ein, wie voll es ist; was zu viel ist, findet Zelle um Zelle den Weg über den Rand. So bleibt es immer an der Grenze, und ein einzelnes Korn kann nichts bewegen oder sehr viel."
+      },
+      "symbols": {
+        "m": "Masse der Schicht",
+        "g": "Fallbeschleunigung",
+        "theta": "Steigung der Flanke",
+        "mu": "Reibungszahl",
+        "phi": "Schüttwinkel des trockenen Sandes",
+        "w": "Breite am Fuss",
+        "h": "Höhe des Haufens",
+        "V": "Sandmenge",
+        "kappa": "Griff des Wassers gegen den Druck des Haufens",
+        "c": "Griff des Wassers (Kohäsion)",
+        "rho": "Dichte des Sandes, 1600",
+        "hw": "Höhe, bis zu der er als Wand steht",
+        "zi": "Körner in der Zelle, die umkippt",
+        "zj": "Körner in jeder ihrer vier Nachbarinnen",
+        "smean": "Umkipper je Korn, im Mittel",
+        "N": "Zellen auf einer Seite",
+        "Delta": "Matrix der Regel: 4 für die Zelle selbst, −1 für jede Nachbarin",
+        "ij": "zwei Zellen: wo das Korn fällt, welche umkippt",
+        "s": "Grösse eines Rutsches: wie oft Zellen umkippen",
+        "p": "Anteil der Rutsche mit der Grösse s",
+        "a": "Anteil bei der Grösse 1",
+        "tau": "Gefälle der Geraden"
+      }
+    },
+    "checks": {
+      "cases": {
+        "sandpile": {
+          "funnel": {
+            "title": "Ein Meter Sand ist 2.97 m breit",
+            "setting": "Trockener Sand, 34°, 1 m hoch.",
+            "reads": "Wikipedia, Schüttwinkel: Teilt man die Höhe des Kegels durch die halbe Breite seines Fusses, so ist der Arkustangens davon der Winkel. Für trockenen Sand nennt die Tabelle dort 34°.",
+            "why": "Prüft die Breite des Kegels. Von Hand: 2 m durch tan 34°, also 2 durch 0.6745, sind 2.965 m. Bis auf Rundungsfehler exakt."
+          },
+          "wet": {
+            "title": "Nass, ein halber Meter: 37.6°",
+            "setting": "Nasser Sand, 33° und 600 Pa, 0.5 m hoch.",
+            "reads": "Halsey und Levine, 1998: In einem Haufen der Tiefe D gibt feuchter Sand spätestens in dieser Tiefe nach; der Grenzwinkel wird mit D kleiner. Richefeu und andere, 2006: In ihrem nassen Sand waren es 33° und höchstens rund 600 Pa.",
+            "why": "Prüft die Lösung der quadratischen Gleichung: Hier wird die Gleichung der Quelle durch fortgesetztes Halbieren gelöst. Bis auf Rundungsfehler gleich.",
+            "step": "Die Quelle lässt die Tiefe D offen. Diese Seite nimmt h·cos θ, den Weg von der Mitte des Fusses quer zur Flanke."
+          },
+          "upright": {
+            "title": "Bis 14.1 cm steht er als Wand",
+            "setting": "Nasser Sand, 33° und 600 Pa, 0.14 m hoch.",
+            "reads": "Wikipedia, Bruchkriterium von Mohr und Coulomb: Der Sand gibt nach, wenn die halbe Differenz der Hauptspannungen gleich ihrer halben Summe mal sin φ plus c·cos φ ist. Richefeu und andere, 2006: 33° und höchstens rund 600 Pa.",
+            "why": "Prüft die Höhe, unter der die Gleichung der Seite keine Lösung hat, gegen den Druck am Fuss einer freien Säule: beide 14.1 cm. Bis auf Rundungsfehler exakt.",
+            "step": "An einer freien Säule drückt von der Seite nichts, also ist die kleinere Hauptspannung null; die grössere ist am Fuss das Gewicht darüber, ρ·g·h."
+          },
+          "example": {
+            "title": "Ein Korn, vier Umkipper",
+            "setting": "Dhars Gitter von 4 mal 4 Zellen und sein Korn in die zweite Zeile, dritte Spalte.",
+            "reads": "Dhar, 1999: Das Korn macht die Zelle instabil, sie kippt um, und so fort, bis alle Zellen stabil sind. Es sind vier Umkipper.",
+            "why": "Prüft die Regel des Gitters Zug um Zug. Dhar zählt die Körner in einer Zelle von 1 bis 4, die Seite von 0 bis 3. Exakt."
+          },
+          "level": {
+            "title": "Voll heisst 2.08 Körner je Zelle",
+            "setting": "30 mal 30 Zellen, 12 700 Körner.",
+            "reads": "Levine und Peres, 2011: Auf einem endlosen Quadratgitter liegen im Mittel 17/8 Körner in einer Zelle.",
+            "why": "Prüft, wie voll das Gitter bleibt. 17/8 sind 2.125; die Seite zählt 2.08, 2 % weniger, denn am Rand gehen Körner verloren. 3 % sind erlaubt."
+          },
+          "mean": {
+            "title": "35.9 Umkipper je Korn",
+            "setting": "30 mal 30 Zellen; der Wert steht als «berechnet» unter «Umkipper je Korn».",
+            "reads": "Dhar, 1999: Da die mittlere Zahl der Körner in jeder Zelle gleich bleibt, muss sich ausgleichen, was von den Nachbarinnen kommt und was die Zelle abgibt.",
+            "why": "Prüft die Summe der Seite gegen dieses Gleichgewicht, für alle 900 Zellen gelöst: 35.94. Bis auf Rundungsfehler exakt."
+          }
+        }
+      },
+      "symbols": {
+        "sandpile_w": "Breite am Fuss",
+        "sandpile_h": "Höhe des Haufens",
+        "sandpile_phi": "Schüttwinkel des trockenen Sandes",
+        "sandpile_theta": "grösste Steigung des nassen Haufens",
+        "sandpile_mu": "Reibungszahl, tan φ",
+        "sandpile_c": "Griff des Wassers (Kohäsion)",
+        "sandpile_rho": "Dichte des Sandes",
+        "sandpile_g": "Fallbeschleunigung",
+        "sandpile_sigma": "Druck am Fuss der Säule",
+        "sandpile_hw": "Höhe der Wand",
+        "sandpile_s": "Umkipper",
+        "sandpile_level": "Körner je Zelle, im Mittel",
+        "sandpile_gi": "mittlere Zahl der Umkipper in Zelle i je Korn",
+        "sandpile_smean": "Umkipper je Korn, im Mittel",
+        "sandpile_N": "Zellen auf einer Seite"
+      }
+    }
+  }
+}

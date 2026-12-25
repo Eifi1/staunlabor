@@ -1,0 +1,202 @@
+{
+  "experiments": {
+    "benford": {
+      "view_digits": "Die Zahlen der Liste als Punkte auf einem logarithmischen Lineal von 1 bis 10, darunter der Anteil jeder Ziffer als Balken neben dem Gesetz",
+      "at": {
+        "table": "Auf einem Bildschirm stehen lange Listen: die Einwohnerzahlen der 237 Länder der Welt, die 355 Naturkonstanten der Physik, die Zweierpotenzen, die Hausnummern einer Strasse.",
+        "count": "Zählen Sie, mit welcher Ziffer die Zahlen beginnen. Man würde erwarten, dass jede der neun Ziffern gleich oft vorne steht. Doch fast jede dritte Zahl beginnt mit einer 1, und kaum eine von zwanzig mit einer 9.",
+        "history": "Aufgefallen ist das 1881 dem Astronomen Simon Newcomb an den abgegriffenen ersten Seiten seiner Logarithmentafeln. 1938 zählte der Physiker Frank Benford 20 229 Zahlen aus zwanzig Quellen nach."
+      },
+      "play": {
+        "title": "Erste Ziffern zählen",
+        "hint": "Wählen Sie eine Liste. Oben steht jede Zahl als Punkt auf einem Lineal von 1 bis 10, unten der Anteil jeder Ziffer neben dem Gesetz. Rechnen Sie die Zahlen in eine andere Einheit um, oder zählen Sie die zweite Ziffer.",
+        "list": "Liste",
+        "lists": {
+          "countries": "Einwohner der 237 Länder (UNO, 2023)",
+          "constants": "355 Naturkonstanten (CODATA 2022)",
+          "benford": "Benfords 20 Tabellen (1938)",
+          "powers": "Zweierpotenzen 1, 2, 4, 8 …",
+          "houses": "Hausnummern einer Strasse",
+          "stick": "Ein Stab, mehrmals gebrochen"
+        },
+        "group": "Benfords Tabelle",
+        "place": "Gezählte Ziffer",
+        "first": "Erste",
+        "second": "Zweite",
+        "powers": "Zweierpotenzen",
+        "powers_hint": "Gezählt werden 2⁰ bis 2ⁿ⁻¹. Von den ersten 96 beginnen 29 mit einer 1.",
+        "houses": "Häuser in der Strasse",
+        "houses_hint": "Die Hausnummern 1 bis N. Bei 999 Häusern beginnt jede neunte mit einer 1, bei 1999 mehr als jede zweite.",
+        "breaks": "Brüche je Stab",
+        "breaks_hint": "Tausend Stäbe von einem Meter, jeder so oft an einer zufälligen Stelle gebrochen; ein Stück wird jeweils behalten.",
+        "factor": "Alle Zahlen mal",
+        "factor_hint": "Wie in einer anderen Einheit: Meter in Fuss ist mal 3.28084. Nach einem Faktor 10 wiederholen sich die Ziffern.",
+        "new_sticks": "Neue Stäbe brechen",
+        "caption": "Oben jede Zahl als Punkt auf einem logarithmischen Lineal von 1 bis 10: Das Band einer Ziffer ist so breit wie ihr Anteil nach dem Gesetz. Unten der Anteil jeder ersten Ziffer (Balken) und das Gesetz (Strich).",
+        "caption_second": "Oben jede Zahl als Punkt auf dem logarithmischen Lineal, die Zehntel jeder ersten Ziffer als Striche. Unten der Anteil jeder zweiten Ziffer (Balken) und das Gesetz (Strich).",
+        "caption_exact": "Gestrichelt die genauen Anteile für einen so oft gebrochenen Stab.",
+        "shares_only": "Benford gab nur Anteile an, keine einzelnen Zahlen.",
+        "verdict": {
+          "mean": "Benfords Mittel seiner 20 Tabellen: ein Mittel aus Anteilen, kein Test möglich.",
+          "fits": "Verträglich mit dem Gesetz: {{numbers}} Zahlen, χ² = {{chi2}} liegt unter der Grenze {{limit}}. So weit weichen Zahlen, die dem Gesetz folgen, in {{chance}} % der Fälle ab.",
+          "strays": "Nicht verträglich: {{numbers}} Zahlen, χ² = {{chi2}} liegt über der Grenze {{limit}}. So weit weichen Zahlen, die dem Gesetz folgen, nur in {{chance}} % der Fälle ab.",
+          "far": "Weit vom Gesetz: {{numbers}} Zahlen, χ² = {{chi2}} liegt weit über der Grenze {{limit}}. So weit weichen Zahlen, die dem Gesetz folgen, in weniger als einem von tausend Fällen ab."
+        },
+        "figures": {
+          "numbers": "Gezählte Zahlen",
+          "share": "Anteil der {{digit}} (Gesetz {{law}} %)",
+          "exact": "Genau, {{breaks}}× gebrochen: Anteil der {{digit}}",
+          "chi2": "χ²",
+          "limit": "Grenze bei 5 %",
+          "p": "Chance, so weit abzuweichen"
+        }
+      },
+      "groups": {
+        "A": "A · Flächen von Flüssen (335)",
+        "B": "B · Einwohnerzahlen, USA (3259)",
+        "C": "C · Physikalische Konstanten (104)",
+        "D": "D · Zeitungsmeldungen (100)",
+        "E": "E · Spezifische Wärmen (1389)",
+        "F": "F · Druckverlust in Luftströmung (703)",
+        "G": "G · Leistungsverlust in Luftströmung (690)",
+        "H": "H · Molekulargewichte (1800)",
+        "I": "I · Abflussmengen von Flüssen (159)",
+        "J": "J · Atomgewichte (91)",
+        "K": "K · n⁻¹, √n … (5000)",
+        "L": "L · Konstruktionsdaten von Generatoren (560)",
+        "M": "M · Reader’s Digest (308)",
+        "N": "N · Kostendaten, Beton (741)",
+        "O": "O · Röntgenspannungen (707)",
+        "P": "P · American League 1936 (1458)",
+        "Q": "Q · Schwarzkörperstrahlung (1165)",
+        "R": "R · Strassenadressen (342)",
+        "S": "S · n¹, n² … n! (900)",
+        "T": "T · Sterberaten (418)",
+        "mean": "Mittel der 20 Tabellen"
+      },
+      "model": {
+        "intro": "Jede Zahl lässt sich als s · 10ⁿ schreiben, mit s zwischen 1 und 10: Ihre Ziffern stehen in s, die Zehnerpotenz sagt nur, wo das Komma steht. Auf einem logarithmischen Lineal nimmt das Stück von 1 bis 2 schon 30.1 % der Dekade ein, das von 9 bis 10 nur 4.6 %. Newcomb schrieb 1881: Alle Mantissen der Logarithmen sind gleich wahrscheinlich.",
+        "first": "Der Anteil der ersten Ziffer d ist die Breite ihres Bandes auf dem logarithmischen Lineal: 30.1 % Einsen, 17.6 % Zweien, bis 4.6 % Neunen, 6.6-mal weniger als Einsen. Newcomb gab 1881 genau diese Tabelle auf vier Stellen an, Benford 1938 dieselbe Formel.",
+        "ruler": "Eine Zahl beginnt mit d, wenn ihr Logarithmus ohne den ganzzahligen Teil zwischen log₁₀ d und log₁₀(d + 1) liegt. Die Seite liest die Ziffern aber wie ein Mensch aus der geschriebenen Zahl, auf 15 Stellen: 9.999999999999998 steht dort als 10.0000000000000 und beginnt mit einer 1, obwohl sein Logarithmus unter 1 liegt.",
+        "second_intro": "Auch die zweite Ziffer folgt dem Lineal: Jedes Band einer ersten Ziffer zerfällt in zehn Stücke, die nach rechts schmaler werden.",
+        "second": "Der Anteil der zweiten Ziffer b ist die Summe ihrer Stücke unter allen neun ersten Ziffern: 12.0 % Nullen, 8.5 % Neunen. Sie ist viel gleichmässiger verteilt als die erste; Newcomb gab auch sie an.",
+        "unit_intro": "Warum gerade dieses Lineal? Eine Länge in Metern oder in Fuss, ein Preis in Franken oder in Euro: Ein Gesetz der ersten Ziffern, das in jeder Einheit gilt, darf sich nicht ändern, wenn man alle Zahlen mit demselben Faktor c malnimmt.",
+        "unit": "Malnehmen mit c verschiebt jeden Logarithmus um log₁₀ c. Nur eine Verteilung, die auf dem Lineal überall gleich dicht ist, bleibt bei jeder Verschiebung dieselbe. Hill (1995) fasst es als Satz: Ein Gesetz der Ziffern hängt genau dann nicht von der Einheit ab, wenn es das logarithmische ist.",
+        "houses": "Hausnummern dagegen hängen an keiner Einheit, und ihr Anteil an Einsen schwankt mit der Länge der Strasse: Bei 999 Häusern beginnt jede neunte Nummer mit einer 1, bei 1999 sind es 1111, 55.6 %, fast 5/9. Hill nennt genau diese Schwankung zwischen 1/9 und 5/9.",
+        "stick_intro": "Woher kommen Listen, die über viele Zehnerpotenzen gleichmässig streuen? Aus Produkten: Ein Stab von einem Meter wird an einer zufälligen Stelle gebrochen und ein Stück behalten, dieses wieder gebrochen und so fort. Seine Länge ist das Produkt der behaltenen Anteile, ihr Logarithmus eine Summe, die mit jedem Bruch breiter streut.",
+        "stick": "Einmal gebrochen ist die Länge gleichverteilt, und jede Ziffer steht in 1/9 der Fälle vorne. Der Logarithmus aus k Anteilen ist gammaverteilt: Zweimal gebrochen beginnen 24.1 % der Stäbe mit einer 1, dreimal 30.07 %, zehnmal 30.10 %, wie nach dem Gesetz.",
+        "test_intro": "Ob eine Liste dem Gesetz folgt, entscheidet ein Test, denn auch Zahlen, die ihm genau folgen, weichen in einer endlichen Liste zufällig davon ab.",
+        "test": "Pearsons χ² summiert die Abweichungen der Anteile, gewichtet mit der Zahl N der Zahlen. Mit acht Freiheitsgraden für die erste Ziffer liegt die Grenze bei 15.51: Darüber kommt man nur in 5 % der Fälle zufällig. Die 237 Länder liegen mit 10.33 darunter, Benfords 3259 Einwohnerzahlen mit 118.6 weit darüber, obwohl 33.9 % Einsen nahe am Gesetz aussehen: Je mehr Zahlen, desto feiner der Test.",
+        "fraud": "Wer Buchhaltungen oder Wahlresultate prüft, sucht so nach auffälligen Listen. Ein Beweis ist eine Abweichung aber nicht: Auch eine ehrliche Liste fällt in 5 % der Fälle durch, so die zweiten Ziffern der Länder mit 18.05 über 16.92. Und viele Listen folgen dem Gesetz von vornherein nicht, etwa Hausnummern oder Preise, die Menschen festlegen."
+      },
+      "computed": {
+        "system": "Die Seite zählt jede Liste neu, sobald Sie etwas ändern: Jede Zahl wird mit dem Faktor malgenommen, auf 15 Stellen geschrieben und ihre erste oder zweite Ziffer gezählt. Für den Stab rechnet sie daneben die genauen Anteile, für den Test die Chance zu χ².",
+        "exact": "Die genauen Anteile des gebrochenen Stabs (hergeleitet): −ln L ist gammaverteilt, und die Bänder einer Ziffer wiederholen sich in jeder Dekade. Die Seite summiert die Chancen G über die Dekaden, bis weniger als 10⁻¹⁸ übrig ist.",
+        "chance": "Die Chance zu χ² ist die regularisierte obere unvollständige Gammafunktion: unterhalb von h + 1 als Reihe, darüber als Kettenbruch, Γ genau, da h ganz oder halb ist. Die Grenze bei 5 % sucht die Seite durch Halbieren: 15.51 für die erste Ziffer, 16.92 für die zweite.",
+        "draw": "Die Stäbe bricht Mulberry32, ein Zufallsgenerator auf ganzen 32-Bit-Zahlen, der im Browser Bit für Bit dasselbe liefert wie in Python. Jeder Stab hat 50 Zufallszahlen für sich: Ein Bruch mehr kürzt also jeden Stab nur weiter.",
+        "left_out": "Nicht gerechnet: Listen mit einer Unter- oder Obergrenze, die das Gesetz brechen; Rundungen; Tests für kleine Listen wie der von Kolmogorow und Smirnow. Benfords Tabelle steht, wie er sie druckte: Das Mittel seiner Zeilen ergibt 12.3 % Dreien und 4.8 % Neunen, wo er 12.4 und 4.7 druckte."
+      },
+      "sweet": {
+        "trick": "Das Gesetz misst nicht die Zahlen, sondern ihre Logarithmen. Wo Zahlen über viele Zehnerpotenzen gleichmässig streuen, fallen 30.1 % ins breite Band der Eins. Und nur diese Verteilung übersteht einen Wechsel der Einheit: Er verschiebt alles auf dem Lineal, und eine gleichmässige Streuung bleibt gleichmässig.",
+        "numbers": "Rechnen Sie die Liste in eine andere Einheit um: Die Einwohnerzahlen bleiben bei jedem Faktor zwischen 22.8 und 37.1 % Einsen, so weit streuen 237 Zahlen durch Zufall. Ein einmal gebrochener Stab springt von 11.1 % in Metern auf 55.6 % in halben Metern; je öfter gebrochen, desto ruhiger die Kurve."
+      },
+      "trick": {
+        "law": "Gesetz",
+        "countries": "Länder",
+        "stick": "Stab, {{breaks}}× gebrochen",
+        "axis_ones": "Anteil der Einsen (%)",
+        "axis_factor": "Faktor (alle Zahlen mal)",
+        "caption": "Der Anteil der Einsen, wenn alle Zahlen mit einem Faktor von 1 bis 10 malgenommen werden: flach nur für das Gesetz."
+      },
+      "symbols": {
+        "P": "Anteil der Zahlen mit erster Ziffer d",
+        "d": "erste Ziffer, 1 bis 9",
+        "x": "eine Zahl der Liste",
+        "s": "ihr Signifikand: die Ziffern, das Komma nach der ersten",
+        "n": "ganze Zahl, die Zehnerpotenz",
+        "D1": "erste Ziffer von x",
+        "P2": "Anteil der Zahlen mit zweiter Ziffer b",
+        "a": "erste Ziffer, 1 bis 9",
+        "b": "zweite Ziffer, 0 bis 9",
+        "c": "Faktor, mit dem alle Zahlen malgenommen werden: eine andere Einheit",
+        "t": "Stelle auf dem Lineal, 1 bis 10",
+        "fN": "Anteil der Nummern 1 bis N, die mit einer 1 beginnen",
+        "N": "Häuser in der Strasse",
+        "k_houses": "ganze Zahl",
+        "L": "Länge des Stabs nach k Brüchen",
+        "U": "beim j-ten Bruch behaltener Anteil, gleichverteilt zwischen 0 und 1",
+        "k": "Zahl der Brüche",
+        "y": "Schwelle für −ln L_k",
+        "chi2": "Pearsons Prüfgrösse",
+        "N_numbers": "Zahl der gezählten Zahlen",
+        "phat": "gezählter Anteil der Ziffer d",
+        "p": "Chance, dass Zahlen, die dem Gesetz folgen, mindestens so weit abweichen",
+        "f": "Freiheitsgrade: Zahl der Ziffern weniger eins",
+        "G": "Chance, dass −ln L grösser als y ist",
+        "gamma": "Verschiebung durch den Faktor: log₁₀ c ohne ganzzahligen Teil",
+        "j": "Nummer der Dekade",
+        "Q": "regularisierte obere unvollständige Gammafunktion",
+        "h": "halbe Freiheitsgrade",
+        "z": "halbes χ²",
+        "Gamma": "Gammafunktion",
+        "Lr": "Länge des Stabs r",
+        "u": "Zufallszahl i von Mulberry32",
+        "r": "Nummer des Stabs, 0 bis 999"
+      }
+    },
+    "checks": {
+      "cases": {
+        "benford": {
+          "nine": {
+            "title": "Die Neun vorne: 4.58 %",
+            "setting": "Die Liste der Länder, erste Ziffer.",
+            "reads": "Newcomb: Alle Mantissen der Logarithmen sind gleich wahrscheinlich; seine Tabelle gibt für eine erste 9 den Anteil 0.0458. Benford: 0.047 beobachtet, verglichen mit log 10/9 = 0.046; F_a = log((a + 1)/a).",
+            "why": "Prüft das Gesetz der Seite an der schmalsten Stelle des Lineals: das Band von 9 bis 10, über natürliche Logarithmen gerechnet, 0.045757."
+          },
+          "second": {
+            "title": "Die Null als zweite Ziffer: 11.97 %",
+            "setting": "Die Liste der Länder, zweite Ziffer.",
+            "reads": "Newcomb gibt für eine zweite 0 den Anteil 0.1197. Hill, Gleichung (2): Prob(zweite Ziffer = d) = Σ_{k=1}^{9} log₁₀(1 + (10k + d)⁻¹).",
+            "why": "Prüft das Gesetz der zweiten Ziffer: die neun Stücke von a.0 bis a.1 auf dem Lineal, einzeln gerechnet und zusammengezählt, 0.119679."
+          },
+          "powers": {
+            "title": "96 Zweierpotenzen: 29 mit einer 1",
+            "setting": "Die Zweierpotenzen 2⁰ bis 2⁹⁵.",
+            "reads": "Wikipedia: Die ersten 96 führenden Ziffern von 2ⁿ (1, 2, 4, 8, 1, 3, 6, 1, …) folgen dem Gesetz enger als zufällige Folgen; 29 davon sind eine 1, 30.2 %.",
+            "why": "Prüft, wie die Seite Ziffern liest: in ganzen Zahlen von Hand gezählt, 29; eine falsch gelesene Potenz machte 28 oder 30 daraus."
+          },
+          "houses": {
+            "title": "Hausnummern 1 bis 1999: fast 5/9",
+            "setting": "Eine Strasse mit 1999 Häusern.",
+            "reads": "Hill: Der Anteil der ganzen Zahlen mit erster Ziffer 1 hat keinen Grenzwert; er schwankt immer wieder zwischen 1/9 und 5/9.",
+            "why": "Prüft die Zählung der Seite an einem Ende der Schwankung: 1 + 10 + 100 + 1000 = 1111 Nummern von 1999 beginnen mit einer 1, 0.04 % über 5/9; erlaubt ist ein Tausendstel."
+          },
+          "two_breaks": {
+            "title": "Zweimal gebrochen: 24.13 % Einsen",
+            "setting": "Tausend Stäbe, jeder zweimal gebrochen.",
+            "reads": "Wikipedia: Das Produkt zweier gleichverteilter Zahlen aus [0, 1] hat die Verteilungsfunktion F(z) = z − z log z; das Produkt von n solchen ist in −log z gammaverteilt.",
+            "why": "Prüft die genauen Anteile des Stabs, die die Seite über die Gammaverteilung rechnet, gegen die Verteilungsfunktion des Produkts: 0.241348.",
+            "step": "Keine Quelle zählt die ersten Ziffern des Produkts. Der Schritt: Die Länge beginnt mit einer 1, wenn sie zwischen 10⁻ⁿ und 2 · 10⁻ⁿ Meter liegt, also F(2 · 10⁻ⁿ) − F(10⁻ⁿ), über alle n summiert."
+          },
+          "limit": {
+            "title": "Die Grenze des Tests: 15.51",
+            "setting": "Die Liste der Länder, erste Ziffer: acht Freiheitsgrade.",
+            "reads": "Wikipedia, Tabelle der χ²-Werte nach Fisher und Yates: bei 8 Freiheitsgraden 15.51 für p = 0.05.",
+            "why": "Prüft die Grenze, mit der die Seite urteilt: das Halbieren auf ihrer Chance zu χ² ergibt 15.5073; die Tabelle hat zwei Stellen, erlaubt ist ein halbes Hundertstel."
+          }
+        }
+      },
+      "symbols": {
+        "benford_P": "Anteil der Zahlen mit erster Ziffer d",
+        "benford_P2": "Anteil der Zahlen mit zweiter Ziffer b",
+        "benford_a": "erste Ziffer, 1 bis 9",
+        "benford_D1": "erste Ziffer der Zahl x",
+        "benford_n": "Hochzahl der Zweierpotenz",
+        "benford_fN": "Anteil der Hausnummern 1 bis N, die mit einer 1 beginnen",
+        "benford_F": "Chance, dass der zweimal gebrochene Stab höchstens z lang ist",
+        "benford_z": "Länge des Stabs",
+        "benford_chi8": "χ² mit acht Freiheitsgraden"
+      }
+    }
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "wire": {
+      "at": {
+        "block": "Ein Eisblock liegt auf zwei Stützen, darüber eine Drahtschlinge mit einem schweren Gewicht. Der Draht sinkt langsam ins Eis ein, durch den ganzen Block und unten heraus – und der Block bleibt ein Stück.",
+        "track": "Unter dem Draht schmilzt das Eis, weil Druck seinen Schmelzpunkt senkt. Das Wasser fliesst um den Draht herum und gefriert darüber wieder; zurück bleibt nur eine feine Spur.",
+        "race": "Hier hängen zwei Drähte nebeneinander im selben Block, gleich dick und gleich schwer belastet, aber aus verschiedenem Material. Welcher ist zuerst durch?"
+      },
+      "view_scene": "Der Eisblock von der Seite, mit zwei Drähten und ihren Gewichten",
+      "view_chart": "Wie schnell die fünf Drähte sinken, im Vergleich",
+      "view_cut": "Ein Draht im Querschnitt: Unten schmilzt das Eis, oben gefriert es, die Wärme fliesst hindurch",
+      "play": {
+        "title": "Gewichte anhängen und zusehen",
+        "hint": "Wählen Sie die zwei Drähte und starten Sie: Die Gewichte hängen, die Drähte sinken ein. Die Uhr läuft im Zeitraffer.",
+        "left": "Linker Draht",
+        "right": "Rechter Draht",
+        "materials": {
+          "copper": "Kupfer",
+          "aluminium": "Aluminium",
+          "steel": "Stahl",
+          "stainless": "Edelstahl",
+          "nylon": "Nylon"
+        },
+        "diameter": "Durchmesser der Drähte",
+        "diameter_hint": "Ein dünnerer Draht drückt stärker, und die Wärme hat einen kürzeren Weg: Halb so dick sinkt er viermal so schnell. Die Marken: 0.45 mm wie bei Telford und Turner, 0.5 mm wie auf dieser Seite.",
+        "load": "Gewicht an jedem Draht",
+        "load_hint": "Doppelt so schwer sinkt der Draht doppelt so schnell. Die untere Marke ist der Sprung bei 1 bar Überdruck: Darunter sanken in Messungen alle Drähte viel langsamer als berechnet.",
+        "width": "Dicke des Blocks",
+        "width_hint": "So lang liegt jeder Draht im Eis; auf mehr Länge verteilt, drückt dasselbe Gewicht weniger. Die Marken: 1 cm wie bei Telford und Turner, 10 cm wie auf dieser Seite. Der Block ist 10 cm hoch.",
+        "lapse": "Zeitraffer",
+        "lapse_60": "1 s = 1 min",
+        "lapse_600": "1 s = 10 min",
+        "lapse_3600": "1 s = 1 h",
+        "caption": "Der Eisblock von der Seite, entlang der Drähte gesehen: Jeder Draht ist ein Punkt, seine Schlinge hängt vor und hinter dem Block zum Gewicht. Gestrichelt über dem Draht die Spur, die wieder gefroren ist.",
+        "clock": "nach {{time}}",
+        "through": "durch nach {{time}}",
+        "whole": "Der Block bleibt ganz.",
+        "minutes": "{{n}} min",
+        "hours": "{{n}} h",
+        "pressure": "Druck unter dem Draht",
+        "stress": "Überdruck am Fuss",
+        "drop": "Schmelzpunkt am Fuss",
+        "speed": "{{wire}}: Geschwindigkeit",
+        "through_tile": "{{wire}}: durch den Block",
+        "heat": "{{wire}}: Wärmestrom",
+        "transition": "Sprung bei 1 bar ab",
+        "status": {
+          "left_faster": "{{left}} links ist nach {{tl}} durch, {{right}} rechts nach {{tr}}: Der linke Draht sinkt {{ratio}}-mal so schnell.",
+          "right_faster": "{{left}} links ist nach {{tl}} durch, {{right}} rechts nach {{tr}}: Der rechte Draht sinkt {{ratio}}-mal so schnell.",
+          "same": "Beide Drähte sind aus {{left}} und gleich schnell: nach {{tl}} durch.",
+          "fast": "Am Fuss liegt der Überdruck über 1 bar. Gemessen sanken hier schlecht leitende Drähte etwa so schnell wie berechnet, Kupferdrähte aber teils nur ein Achtel so schnell (Drake und Shreve, 1973).",
+          "slow": "Am Fuss liegt der Überdruck unter 1 bar. Gemessen sanken hier alle Drähte viel langsamer als berechnet (Drake und Shreve, 1973)."
+        }
+      },
+      "chart": {
+        "caption": "Wie schnell jeder der fünf Drähte bei diesem Durchmesser, diesem Gewicht und diesem Block sinkt, nach der Rechnung, in Millimetern pro Minute (logarithmisch). Die zwei gewählten sind farbig; gestrichelt bei Kupfer, wie viel langsamer es gemessen sein kann: bis auf ein Achtel.",
+        "axis": "mm pro Minute"
+      },
+      "trick": {
+        "caption": "Ein Draht im Querschnitt, stark vergrössert. Unten drückt er aufs Eis, und es schmilzt; das Wasser fliesst in einem dünnen Film um ihn herum und gefriert oben wieder. Die Wärme, die oben frei wird, fliesst durch den Draht (dicke Pfeile) und das Eis daneben (dünne) nach unten.",
+        "freezes": "gefriert bei +{{dt}} °C",
+        "melts": "schmilzt bei −{{dt}} °C",
+        "water": "Wasser",
+        "heat": "Wärme"
+      },
+      "model": {
+        "intro": "Eis ist leichter als Wasser: Gefriert Wasser, nimmt es rund 9 % mehr Raum ein. Darum schmilzt Eis unter Druck schon unter 0 °C – der Druck schiebt es zum dichteren Wasser hin.",
+        "clapeyron": "Wie weit der Schmelzpunkt pro Pascal Druck sinkt (Clausius-Clapeyron): die Schmelztemperatur mal dem Unterschied der spezifischen Volumen von Wasser und Eis, geteilt durch die Schmelzwärme.",
+        "clapeyron_numbers": "Mit Wasser von 999.84 kg/m³, Eis von 916.7 kg/m³ und einer Schmelzwärme von 333.55 kJ/kg sind das 0.0743 K pro Megapascal, 0.0074 K pro bar. Die Schmelzkurve der IAPWS, an Messungen angepasst, hat an ihrem Anfang dieselbe Steigung bis auf 0.03 %.",
+        "stress_intro": "Der Draht drückt nicht überall gleich: Am Fuss presst er das Eis am stärksten, an den Flanken nicht mehr als die Umgebung, oben entlastet er es. Nach Nye verteilt sich der Druck wie der Kosinus des Winkels.",
+        "stress": "Der Druck rund um den Draht, vom Kopf aus gemessen. Seine Spitze am Fuss ist die Last pro Länge, verteilt auf den halben Umfang des Drahts – Drake und Shreve nennen sie die treibende Spannung. Das Gewicht durch den Schatten des Drahts geteilt ist um den Faktor π/2 mehr.",
+        "stress_numbers": "Mit 5 kg an einem Draht von 0.5 mm in einem 10 cm dicken Block sind das 6.2 bar am Fuss; durch den Schatten des Drahts geteilt wären es 9.8 bar.",
+        "drop": "Am Fuss schmilzt das Eis darum um ΔT unter seinem Schmelzpunkt, oben gefriert das Wasser um ebenso viel darüber.",
+        "drop_numbers": "Bei 6.2 bar sind das nur 0.046 K; zwischen Fuss und Kopf des Drahts liegen 0.093 K.",
+        "heat_intro": "Die Wärme: Wo unten Eis schmilzt, braucht es jede Sekunde die Schmelzwärme eines Streifens so breit wie der Draht. Oben wird beim Gefrieren genau so viel frei. Sie muss über das winzige Temperaturgefälle nach unten fliessen, durch den Draht und durch das Eis daneben.",
+        "heat": "Die Wärme, die jede Sekunde von oben nach unten muss, und das Temperaturgefälle, das sie dafür braucht. Für einen dünnen Wasserfilm ist die wirksame Wärmeleitfähigkeit der Mittelwert aus der des Drahts und der des Eises (Nye 1967, wie Meyer, Bellamy und Rempel 2024 es schreiben).",
+        "speed": "Beides zusammen gibt Nyes Geschwindigkeit: Sie wächst mit der Wärmeleitfähigkeit und mit dem Gewicht und fällt mit dem Quadrat des Durchmessers.",
+        "speed_numbers": "Kupfer, 401 W/(m·K), sinkt so 14.7 mm pro Minute, und 3.7 W fliessen von oben nach unten. Aluminium schafft 8.7 mm, Stahl 2.0 mm, Edelstahl 0.60 mm und eine Nylonschnur noch 0.09 mm pro Minute – bei ihr leitet fast nur das Eis, 2.22 W/(m·K).",
+        "measured": "Gemessen ist es verwickelter. Drake und Shreve zogen 1973 Drähte aus Kupfer, Chromel und Nylon durch Eis: Bei etwa 1 bar treibender Spannung springen die Geschwindigkeiten, bei Kupfer um das 60-Fache. Darunter waren alle Drähte viel langsamer als berechnet, weil sich gelöste Stoffe um den Draht sammeln. Darüber stimmte die Rechnung für schlecht leitende Drähte, Kupfer war bis zu achtmal langsamer. Beim Draht dieser Seite liegt der Sprung bei 0.80 kg.",
+        "cold": "Und unter 0 °C? Telford und Turner sahen 1963 einen Stahldraht auch in Eis weit unter dem Schmelzpunkt noch einsinken, nur viel langsamer: Zwischen Draht und Eis bleibt ein Wasserfilm, der auch ohne Druckschmelzen fliesst. Ihr Draht, 0.45 mm dick, mit 2.1 kg auf 1 cm Eis, drückte mit etwa 45 Atmosphären.",
+        "skating": "Beim Schlittschuhlaufen reicht der Druck einer Kufe für dieses Schmelzen bei weitem nicht; warum Eis glatt ist, erklärt die Regelation nicht (englische Wikipedia, «Regelation»)."
+      },
+      "computed": {
+        "system": "Das Modell braucht keine Zeitschritte: Solange Gewicht und Eis gleich bleiben, sinkt der Draht gleichmässig. Seine Tiefe wächst linear mit der Zeit, bis er unten heraus ist.",
+        "motion": "Die Tiefe des Drahts nach der Zeit t und die Zeit durch den Block der Höhe H.",
+        "solved": "Gerechnet wird Nyes geschlossene Formel; der Browser rechnet dieselben Zeilen wie der Server und für jedes Bild die Tiefe aus der Uhr. Die Uhr läuft im Zeitraffer: eine Sekunde für eine Minute, zehn Minuten oder eine Stunde.",
+        "left_out": "Weggelassen: was Drake und Shreve über Nye hinaus massen – gelöste Stoffe, die unter 1 bar jeden Draht bremsen, die Unterkühlung und die Instabilität der Gefrierfront, die Kupfer darüber bremsen, die Blasen in seiner Spur; Eis unter 0 °C, durch das ein Draht viel langsamer kriecht; Wärme aus dem Raum, die dem Draht entlang hereinfliesst; dass sich der Draht biegt und ob er das Gewicht hält; die Zeit, bis ein warmer Draht abgekühlt ist."
+      },
+      "sweet": {
+        "trick": "Schmelzen braucht Wärme, und unter dem Draht ist keine Flamme. Die Wärme kommt von oben, wo das Wasser wieder gefriert und genau so viel Wärme frei wird. Sie muss quer durch den Draht nach unten, über ein Temperaturgefälle von nicht einmal einem Zehntel Grad – und Kupfer leitet Wärme 28-mal so gut wie Edelstahl.",
+        "numbers": "Mit dem Eis daneben, das mitleitet, sinkt der Kupferdraht dieser Seite 24-mal so schnell wie der aus Edelstahl: 14.7 mm pro Minute gegen 0.60 mm, durch 10 cm in 6.8 Minuten statt 2.8 Stunden. Gemessen kann Kupfer bis zu achtmal langsamer sein; selbst ein Achtel wäre noch dreimal so schnell wie Edelstahl nach der Rechnung."
+      },
+      "symbols": {
+        "C": "Clapeyron-Steigung: so weit sinkt der Schmelzpunkt pro Pascal",
+        "Tm": "Schmelztemperatur des Eises",
+        "rho_w": "Dichte des Wassers bei 0 °C",
+        "rho_i": "Dichte des Eises bei 0 °C",
+        "L": "Schmelzwärme",
+        "sigma": "Druck des Eises auf den Draht beim Winkel θ",
+        "sigma0": "Druck an den Flanken, der der Umgebung",
+        "tau": "Überdruck am Fuss: die treibende Spannung",
+        "theta": "Winkel, vom Kopf des Drahts aus gemessen",
+        "F": "Gewicht am Draht",
+        "r": "Radius des Drahts",
+        "d": "Durchmesser des Drahts",
+        "ell": "Dicke des Blocks entlang des Drahts",
+        "p": "Gewicht durch den Schatten des Drahts geteilt",
+        "dT": "so weit unter dem Schmelzpunkt schmilzt das Eis am Fuss",
+        "P": "Wärme, die jede Sekunde von oben nach unten fliesst",
+        "v": "Geschwindigkeit des Drahts",
+        "k": "wirksame Wärmeleitfähigkeit",
+        "kD": "Wärmeleitfähigkeit des Drahts",
+        "kE": "Wärmeleitfähigkeit des Eises",
+        "y": "Tiefe des Drahts im Block",
+        "t": "Zeit seit dem Anhängen der Gewichte",
+        "H": "Höhe des Blocks",
+        "tH": "Zeit durch den Block"
+      }
+    },
+    "checks": {
+      "cases": {
+        "wire": {
+          "iapws": {
+            "title": "Unter dem Draht: 0.0464 K tiefer",
+            "setting": "Der Kupferdraht dieser Seite, 0.5 mm, 5 kg, im 10 cm dicken Block: 6.243 bar Überdruck am Fuss.",
+            "reads": "IAPWS: Der Schmelzdruck von Eis Ih ist π = 1 + Σ aᵢ(1 − θ^bᵢ), mit π = p/611.657 Pa und θ = T/273.16 K, auf 2 % genau. Meyer, Bellamy und Rempel: Um den Draht ändert sich der Druck wie f·cos θ/(πaℓ), und die Temperaturänderung beim Schmelzen und Gefrieren ist ΔT = C₀·f/(πaℓ). Drake und Shreve: Die treibende Spannung ist die Kraft pro Länge geteilt durch den halben Umfang.",
+            "why": "Prüft die Gerade der Seite gegen die gemessene Schmelzkurve. Von Hand, die Gleichung der IAPWS umgekehrt: Unter 101 325 Pa und 6.243 bar mehr schmilzt Eis 0.04644 K tiefer als unter der Luft allein; die Seite rechnet 0.04638 K, 0.15 % weniger."
+          },
+          "nye": {
+            "title": "Kupfer nach Nye: 0.2446 mm/s",
+            "setting": "Der Kupferdraht dieser Seite: 0.5 mm, 5 kg, Block 10 cm.",
+            "reads": "Die Daten sind nach Nyes Geschwindigkeit skaliert, v·a/(2k·C₀) = f/(πaℓ·ρᵢ·ℒ); die wirksame Wärmeleitfähigkeit k ist der Mittelwert aus Eis und Draht, für dünne Wasserfilme; C₀ = Tₘ(ρw − ρᵢ)/(ρᵢρw·ℒ). Kupfer leitet bei 0 °C 401 W/(m·K), Eis 2.22; Eis hat bei 0 °C 0.9167 g/cm³, Wasser 0.99984 g/mL; 1 kg Eis zu schmelzen braucht 333.55 kJ.",
+            "why": "Prüft die Geschwindigkeit der Seite gegen Nyes Formel, von Hand: 2 · 201.61 W/(m·K) · 7.428·10⁻⁸ K/Pa · 49.03 N / (π · (0.25 mm)² · 0.1 m · 916.7 kg/m³ · 333 550 J/kg) = 0.2446 mm/s, 14.7 mm pro Minute."
+          },
+          "copper_steel": {
+            "title": "Kupfer gegen Edelstahl: 24.26-mal",
+            "setting": "Links Kupfer, rechts Edelstahl, sonst alles gleich.",
+            "reads": "Regelation gelingt am besten mit gut wärmeleitenden Materialien wie Kupfer, weil die Schmelzwärme von oben nach unten muss. Kupfer leitet 401 W/(m·K), Edelstahl (Typ 304) 14.4, Eis 2.22.",
+            "why": "Prüft das Verhältnis der beiden Geschwindigkeiten: (401 + 2.22)/(14.4 + 2.22) = 24.26.",
+            "step": "Keine Quelle gibt das Verhältnis. In Nyes Formel ist für beide Drähte alles gleich bis auf die wirksame Wärmeleitfähigkeit k = (k_Draht + k_Eis)/2; die Geschwindigkeiten verhalten sich darum wie k_Draht + k_Eis."
+          },
+          "telford": {
+            "title": "Telford und Turner: etwa 45 Atmosphären",
+            "setting": "Ein Stahldraht von 0.45 mm mit 2.1 kg in einem 1 cm dicken Block, wie bei Telford und Turner.",
+            "reads": "Ein Stahldraht von 0.045 cm Durchmesser, eine Last von 2.1 kg, ein Block von im Mittel 1.0 cm Dicke: Der Druck unter der projizierten Fläche des Drahts war etwa 45 Atmosphären. Gilpin: der Druck auf den Querschnitt des Drahts, P = F/(2Rl).",
+            "why": "Prüft den Druck der Seite gegen die Messung: 2.1 kg · 9.80665 m/s² / (0.045 cm · 1.0 cm) = 4.58 MPa, 45.2 atm; die Quelle nennt «etwa 45», auf eine Atmosphäre genau."
+          },
+          "transition": {
+            "title": "Der Sprung bei 1 bar: 0.801 kg",
+            "setting": "Der Draht dieser Seite, 0.5 mm in 10 cm Eis, mit dem Gewicht, bei dem die treibende Spannung 1 bar ist.",
+            "reads": "Die einfache Rechnung sagt Geschwindigkeiten proportional zur treibenden Spannung voraus, der Kraft pro Länge geteilt durch den halben Umfang. Gemessen springen die Geschwindigkeiten bei etwa 1 bar (10⁵ Pa), sechsfach bei Nylon, 60-fach bei Kupfer.",
+            "why": "Prüft, ab welchem Gewicht die Seite über dem Sprung rechnet: 10⁵ Pa · π · 0.25 mm · 0.1 m / 9.80665 m/s² = 0.801 kg."
+          }
+        }
+      },
+      "symbols": {
+        "wire_pmelt": "Schmelzdruck",
+        "wire_triple": "Druck und Temperatur des Tripelpunkts",
+        "wire_ab": "Koeffizienten der IAPWS-Gleichung",
+        "wire_T": "Schmelztemperatur",
+        "wire_dT": "so viel tiefer schmilzt das Eis am Fuss",
+        "wire_p0": "Luftdruck",
+        "wire_tau": "treibende Spannung",
+        "wire_v": "Geschwindigkeit des Drahts",
+        "wire_k": "wirksame Wärmeleitfähigkeit",
+        "wire_kci": "Wärmeleitfähigkeit von Draht und Eis",
+        "wire_C0": "Clapeyron-Steigung",
+        "wire_f": "Last am Draht",
+        "wire_a": "Radius des Drahts",
+        "wire_ell": "Länge des Drahts im Eis",
+        "wire_rho": "Dichte von Eis und Wasser",
+        "wire_L": "Schmelzwärme",
+        "wire_Tm": "Schmelztemperatur",
+        "wire_v12": "Geschwindigkeiten der zwei Drähte",
+        "wire_k12": "Wärmeleitfähigkeit der zwei Drähte",
+        "wire_ki": "Wärmeleitfähigkeit des Eises",
+        "wire_P": "Druck auf den Querschnitt des Drahts",
+        "wire_F": "Last am Draht",
+        "wire_R": "Radius des Drahts",
+        "wire_m": "Masse, bei der die treibende Spannung 1 bar ist"
+      }
+    }
+  }
+}

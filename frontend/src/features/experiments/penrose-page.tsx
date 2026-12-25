@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/penrose";
 import { ExhibitFrame } from "./exhibit-frame";
 import { PenroseComputed, PenroseModel, PenroseTrick } from "./penrose-sections";
 import { PatchView, TileLegend, type Marks } from "./penrose-views";
@@ -77,6 +78,7 @@ export function PenrosePage() {
   return (
     <ExhibitFrame
       exhibit="penrose"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.penrose.at.pieces")}</p>

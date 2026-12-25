@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "gyrocompass": {
+      "at": {
+        "wheel": "A heavy wheel spins 20,000 times a minute. Its axle lies level in a ring, and that ring can turn freely about the upright. There is no magnet anywhere in it.",
+        "north": "Let go, the axle slowly wanders to one side, swings past north, comes back and finally stays there, pointing north.",
+        "you": "Here you choose the place on earth and how fast the wheel spins. And you put the whole thing on a vehicle: then the axle no longer points exactly north."
+      },
+      "view_scene": "On the left the wheel from above on a compass card, its axle an arrow; on the right the earth from the side with its turn at the wheel's place",
+      "view_chart": "Where the axle points as time goes by: it swings about its resting direction and calms down",
+      "view_turns": "Three wheels at the same place: one stands, one flies north, one west; arrows show the turn from the earth, the turn from the travel, and the sum",
+      "letters": {
+        "north": "N",
+        "east": "E",
+        "south": "S",
+        "west": "W"
+      },
+      "scene": {
+        "axle": "Axle: {{n}}",
+        "rest": "Comes to rest: {{n}}",
+        "real": "in real time",
+        "fast": "10 times faster"
+      },
+      "chart": {
+        "axis_time": "Time, seconds",
+        "caption": "The axle's direction since it was let go or since the last change. Thin, how it will swing on; dashed, where it comes to rest."
+      },
+      "turns": {
+        "stands": "standing",
+        "to_north": "northwards",
+        "to_west": "westwards",
+        "off": "{{n}}° off north",
+        "nothing": "no north",
+        "caption": "Three wheels at 47° latitude from above, north is up. Thin the earth's part, joined by the travel's part; thick their sum, which the axle follows. On the right the two cancel."
+      },
+      "play": {
+        "title": "Wheel, place and travel",
+        "hint": "Watch the axle find north. Then move the latitude towards the pole, or fly at 900 km/h.",
+        "tempo": "Clock",
+        "tempo_real": "Real time",
+        "tempo_fast": "10 times faster",
+        "caption": "Left, the wheel from above: the arrow is the axle, dashed its resting direction, the arrow at the edge the travel. Right, the earth from the side: thin its turn, thick the part of it that lies along the ground.",
+        "latitude": "Latitude",
+        "latitude_hint": "0° is the equator, 90° a pole, 47° Switzerland. In the southern hemisphere everything is the same.",
+        "speed": "Travel",
+        "speed_hint": "The marks: a ship at 20 knots, which is 37 km/h, and an airliner at 900 km/h.",
+        "course": "Direction of travel",
+        "course_hint": "0° is north, 90° east, 180° south, 270° west.",
+        "spin": "Wheel's spin",
+        "spin_hint": "The wheel of a ship's compass of 1910 made 20,000 turns a minute.",
+        "damping": "Damping",
+        "damping_hint": "How strongly a damper brakes the swinging. At 0 it never ends.",
+        "start": "Let go at",
+        "start_hint": "Where the axle points at the start: 90° is east, −90° west.",
+        "earth_part": "Turn, part to the north",
+        "travel_part": "Turn, part to the west",
+        "error": "Off north",
+        "no_north": "there is no north at the pole",
+        "none": "nothing directs the wheel",
+        "period": "One swing",
+        "period_note": "small and undamped",
+        "settled": "Calm after",
+        "settled_note": "to within 1°, from letting go",
+        "settled_never": "not within 20 minutes",
+        "moment": "Largest torque",
+        "status": {
+          "swings": "The axle is still swinging.",
+          "forever": "The axle swings, and without damping it never stops.",
+          "stands": "The axle has come to rest.",
+          "upside": "The axle points exactly away from where it would rest. It holds there like a pencil on its tip: the slightest push turns it round.",
+          "north": "Its resting direction is north.",
+          "west": "Its resting direction is {{n}}° west of north. The travel is to blame.",
+          "east": "Its resting direction is {{n}}° east of north. The travel is to blame.",
+          "south": "Its resting direction is south: the vehicle goes west faster than the ground here turns east.",
+          "pole": "At the pole the ground only turns about the upright. The level axle feels nothing of that, and there is no north here.",
+          "nothing": "The axle stays where it is, or turns until it runs down."
+        }
+      },
+      "model": {
+        "turn_intro": "The earth turns by 15° in an hour, and the ground under the wheel turns with it. That turn can be taken apart into two. One part turns the ground about the upright, like a turntable. The other tips it about a level line that points north: the eastern horizon sinks, the western one rises.",
+        "turn": "The part that lies along the ground. At the equator it is the whole of the earth's turn, at the pole naught.",
+        "turn_numbers": "At 47° latitude it is 10.3° an hour along the ground and 11.0° about the upright. As the ring can turn freely about the upright, the second part passes the wheel by.",
+        "pull_intro": "The first part does not: the hanger keeps the axle level and so tips it along with the ground. A spinning wheel does not simply yield to such a push, it swings sideways. Its axle moves towards the axis it is being turned about, and that is north.",
+        "pull": "The torque about the upright. It is largest when the axle points east or west and naught when it points north. Pointing south it is naught too, but there the slightest deviation grows.",
+        "pull_numbers": "The wheel here weighs 4.5 kg and is 15 cm across. At 47° latitude that gives at most 1.4 thousandths of a newton metre: as much as 14 g on a lever 1 cm long. That is why the hanger has to be almost free of friction.",
+        "gyroscope": "How a spinning wheel swings sideways instead of yielding is shown by",
+        "period_intro": "A torque that grows with the deflection and always pulls back is what a pendulum has. So the axle swings to and fro about north.",
+        "period": "How long a small swing takes without damping. For a thin disc the moment of inertia across the axle is half that about the axle. The wheel's mass and size cancel; only the spin and the latitude are left.",
+        "period_numbers": "At 20,000 turns a minute one swing takes 11.4 s at the equator, 13.8 s at 47° latitude, 27 s at 80° and 86 s at 89°. Towards the pole the pull grows weaker and weaker.",
+        "travel_intro": "Whoever travels on the round earth turns as well: going north tips the ground forwards, about a line from east to west. The wheel cannot tell the two turns apart. It follows their sum.",
+        "travel": "This far from north the axle comes to rest, to the west when the travel is northwards. The denominator holds how fast the ground moves east with the earth, plus the eastward part of the travel.",
+        "travel_numbers": "A ship going north at 20 knots makes an error of 1.3° at the equator and of 1.9° at 47° latitude. For an aircraft at 900 km/h it would be 38° there. On ships the error is worked out from course, speed and latitude and taken off.",
+        "real": "A real gyrocompass is much slower than the bare wheel of this calculation. Casing, float and weight hang on it: in Anschütz's ship's compass of 1910 one undamped swing at the equator took some 61 minutes, 334 times as long as for the wheel alone. With its damping, and turned aside by almost 45°, it came to rest in less than three hours.",
+        "foucault": "This pendulum gives the earth's turning away too, but by the other part, the one about the upright:"
+      },
+      "computed": {
+        "steps": "A torque that pulls towards the resting direction and a brake that grows with the speed: from these the axle's motion follows step by step, in steps of at most a twentieth of a second. Here φ is counted from the resting direction.",
+        "motion": "On the left the axle's inertia against being swung round, on the right the pull and the damping. It is the equation of a damped pendulum.",
+        "chosen": "The wheel is that of the Anschütz compass of 1910, 10 pounds in weight and 6 inches across, taken as a plain disc. The damping is our choice: the slider gives c divided by I⊥. At 0.2 a second the axle is calm to within 1° some 45 s after the start.",
+        "left_out": "Left out: everything besides the wheel that swings along; that a ship's axle tilts a little as it searches, because only a weight keeps it level; dry friction in the bearing, with which the axle would stick somewhere; the earth's flattening; and the errors while a vehicle speeds up or turns."
+      },
+      "sweet": {
+        "trick": "The wheel does not look for north. It looks for the axis about which its base is being turned, and wants to spin the same way round. The base turns with the earth, whose axis runs from south to north. As the wheel has to stay level, it points as nearly towards that axis as it can: to the north.",
+        "travel": "That is why it can be fooled. If a second turn is added, it follows the sum. Whoever flies west at 1141 km/h at 47° latitude just cancels the earth's turn along the ground, and the wheel finds nothing any more.",
+        "history": "As early as the 19th century Léon Foucault noticed that a gyroscope with a level axle lines up with the meridian. Hermann Anschütz-Kaempfe filed a patent for a gyrocompass in 1904; he wanted to go to the North Pole by submarine, and inside its iron hull a magnetic compass is no use."
+      },
+      "symbols": {
+        "Omegah": "turn of the ground about a level line; on the move the turn from the travel belongs to it",
+        "Omega": "turn of the earth, 7.29 · 10⁻⁵",
+        "lambda": "latitude",
+        "M": "torque about the upright",
+        "I": "the wheel's moment of inertia about its axle",
+        "omega": "the wheel's angular velocity",
+        "phi": "angle of the axle from its resting direction",
+        "m": "mass of the wheel, 4.54",
+        "r": "radius of the wheel, 0.0762",
+        "T": "duration of a small swing",
+        "Iperp": "moment of inertia across the axle, for a thin disc I/2",
+        "delta": "angle between north and the resting direction, positive to the west",
+        "v": "speed of travel",
+        "C": "direction of travel, counted from north towards east",
+        "R": "radius of the earth, 6.371 · 10⁶",
+        "c": "damping"
+      }
+    },
+    "checks": {
+      "cases": {
+        "gyrocompass": {
+          "equator": {
+            "title": "At the equator: 11.4 s",
+            "setting": "Latitude 0°, 20,000 turns a minute, no damping, let go 5° off north.",
+            "reads": "The University of California works out 11.4 s for a thin disc at the equator; Chalmers gave about eleven seconds in 1920.",
+            "why": "Checks the running calculation: it counts how long the axle takes to reach north, a quarter of a swing. The source reckons with one turn in 24 hours and rounds; the compass here comes to 11.37 s."
+          },
+          "latitude": {
+            "title": "At 60°: 16.08 s",
+            "setting": "Latitude 60°, 20,000 turns a minute, otherwise as at the start.",
+            "reads": "At 60° latitude only half of the earth's turn is left. By Wikipedia's formula the swing then takes √2 times as long as at the equator.",
+            "why": "Checks that the latitude enters by its cosine."
+          },
+          "ship": {
+            "title": "The ship: 2.5° off",
+            "setting": "Latitude 60°, going north at 20 knots, 37.04 km/h.",
+            "reads": "Chalmers gives 2.5° for this voyage, and so does the table issued with the Anschütz compass.",
+            "why": "Checks the error from the travel. By hand it is 2.54°; the source rounds."
+          },
+          "fast": {
+            "title": "At 150 km/h: 5° off",
+            "setting": "Equator, going north at 150 km/h.",
+            "reads": "German Wikipedia gives an error of 5° for 150 km/h.",
+            "why": "Checks the same error at another speed and at the equator. By hand it is 5.12°; the source rounds to whole degrees."
+          },
+          "moment": {
+            "title": "The pull on the wheel: 2.3 mN·m",
+            "setting": "Equator, the wheel of 1910 at 20,000 turns a minute, the axle pointing east.",
+            "reads": "Chalmers gives the force in the units of his day: 145 grains on a lever of one inch. That is 2.34 thousandths of a newton metre.",
+            "why": "Checks the torque. As a plain disc the wheel comes to 2.01, 14 % less: the real wheel presumably has more of its mass near the rim."
+          },
+          "damped": {
+            "title": "After one swing: 1.57°",
+            "setting": "Equator, damping 0.2 a second, let go 5° off north; worked out after 11.56 s.",
+            "reads": "With damping every swing shrinks by the same share.",
+            "why": "Checks the damping in the running calculation: after one whole swing 5° have become 1.57°.",
+            "step": "Small swings of a damped axle are a cosine whose size shrinks as e to the power of minus half the damping times the time. The damping makes the swing a little longer: a quarter of its square is taken off the square of the swing's rate."
+          }
+        }
+      },
+      "symbols": {
+        "gyrocompass_T": "duration of a small swing",
+        "gyrocompass_omega": "the wheel's angular velocity",
+        "gyrocompass_Omega": "turn of the earth",
+        "gyrocompass_lambda": "latitude",
+        "gyrocompass_delta": "angle between north and the resting direction",
+        "gyrocompass_v": "speed of travel",
+        "gyrocompass_R": "radius of the earth",
+        "gyrocompass_M": "largest torque about the upright",
+        "gyrocompass_m": "mass of the wheel",
+        "gyrocompass_r": "radius of the wheel",
+        "gyrocompass_phi": "deflection after one swing",
+        "gyrocompass_phi0": "deflection at the start, 5°",
+        "gyrocompass_k": "damping, 0.2",
+        "gyrocompass_Td": "duration of a damped swing"
+      }
+    }
+  }
+}

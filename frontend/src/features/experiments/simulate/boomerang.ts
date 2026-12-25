@@ -1,6 +1,6 @@
 /**
  * The boomerang that comes back, in the browser: a line-for-line port of the engine's
- * `boomerang_flight.py`, held to it by `engine-cases.json` (`simulate.test.ts`). The page asks this
+ * `boomerang_flight.py`, held to it by `simulate/cases` (`simulate.test.ts`). The page asks this
  * file, not a route: every slider step is a whole flight, stepped in a few milliseconds. What the
  * model is, where it comes from and what it leaves out stands in the engine's docstring.
  *

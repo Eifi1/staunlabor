@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "flywheel": {
+      "at": {
+        "train": "Un tren entra en la parada y frena. En unos frenos corrientes, toda su energía se convierte en calor. Medio minuto después vuelve a arrancar y necesita casi la misma energía otra vez.",
+        "wheel": "Aquí el tren frena con sus motores. Al hacerlo producen electricidad, y esta acelera un anillo junto a la vía. El anillo gira en una carcasa sin aire, para que el aire no lo frene. Cuando el tren sale, el anillo mueve un generador y alimenta los motores.",
+        "you": "Usted elige de qué es el anillo, cuánto pesa, qué tamaño tiene y qué tren llega. Encuentre una rueda que recoja toda la frenada."
+      },
+      "view_scene": "Arriba, el tren en la vía; debajo, una barra que muestra dónde está ahora su energía; a la derecha, el anillo en su carcasa",
+      "view_limit": "La energía por kilogramo de anillo según la velocidad de su borde, con el estado actual, el límite permitido y el punto en que se rompe",
+      "view_materials": "Una sola curva para cuatro materiales, con una cruz donde se rompe un anillo de cada uno: primero el acero inoxidable, al final la fibra de carbono",
+      "scene": {
+        "energy": "Energía del tren: {{n}} MJ",
+        "moving": "en la marcha: {{n}} MJ",
+        "wheel": "en la rueda: {{n}} MJ",
+        "brakes": "calor de los frenos: {{n}} MJ",
+        "lost": "perdido por el camino: {{n}} MJ",
+        "train": "{{v}} km/h, {{m}} t",
+        "turns": "{{n}} rpm"
+      },
+      "chart": {
+        "axis_rim": "Velocidad del borde en m/s",
+        "tears": "se rompe a {{v}} m/s",
+        "limit_caption": "Lo que contiene un kilogramo de anillo según la velocidad de su borde. El punto es ahora, el círculo es el límite permitido; en la cruz, el anillo se rompe."
+      },
+      "play": {
+        "title": "Recoger el tren",
+        "hint": "Deje frenar el tren y mire cuándo se llena la rueda. Cambie luego el acero inoxidable por la misma masa de fibra de carbono.",
+        "fit": "Ajustar la masa",
+        "material": "El anillo es de",
+        "materials": {
+          "steel": "Acero inoxidable",
+          "aluminium": "Aluminio",
+          "maraging": "Acero ultrarresistente",
+          "carbon": "Fibra de carbono"
+        },
+        "caption": "El tren frena, espera un poco y sale solo con lo que hay en la rueda; después llega el siguiente. En la imagen la rueda gira 200 veces más despacio de lo calculado, y la parada está acortada.",
+        "ring": "Masa del anillo",
+        "ring_hint": "Con el doble de masa cabe el doble.",
+        "radius": "Radio del anillo",
+        "radius_hint": "Con la misma masa, en un anillo mayor no cabe más. Solo gira más despacio.",
+        "tension": "Tensión permitida",
+        "tension_hint": "En tanto por ciento de la resistencia. Al 100 % el anillo se rompe; la distancia hasta ahí es la reserva hasta la rotura.",
+        "train": "Masa del tren",
+        "train_hint": "Con todos los pasajeros.",
+        "speed": "Velocidad antes de frenar",
+        "speed_hint": "Al doble de velocidad, el tren trae cuatro veces más energía.",
+        "train_energy": "Energía del tren",
+        "stored": "De ella, máximo en la rueda",
+        "rpm": "Giros entonces",
+        "burst": "El anillo se rompe a",
+        "per_kg": "Por kg hasta romperse",
+        "needed": "Necesario para toda la parada",
+        "length": "Longitud del anillo",
+        "length_note": "a lo largo del eje, pared 1/10 del radio",
+        "status": {
+          "fits": "La rueda recoge toda la frenada: gira entonces {{rpm}} veces por minuto, al {{strain}} % de su resistencia. Solo con eso, el tren vuelve a {{back}} km/h.",
+          "full": "La rueda está llena tras recoger el {{taken}} % de la frenada. Los frenos convierten el resto en calor. Solo con la rueda, el tren llega apenas a {{back}} km/h.",
+          "edge": "Sin reserva: lleno, el anillo está a punto de romperse."
+        }
+      },
+      "model": {
+        "intro": "Se calcula un anillo delgado: toda su masa está en el borde. El buje y los radios no tienen masa en este modelo.",
+        "energy": "Un anillo que gira contiene tanta energía como la misma masa volando en línea recta a la velocidad de su borde.",
+        "tension": "Cada trozo del anillo quiere seguir recto. Solo sus dos vecinos lo mantienen en el círculo, y así todo el anillo está tirante. Esta tensión crece con el cuadrado de la velocidad.",
+        "tension_numbers": "El radio no aparece en ella. Un anillo delgado de acero inoxidable se rompe cuando su borde llega a 251 m/s, sea pequeño o grande. El pequeño solo da más vueltas para ello.",
+        "per_kg": "Al juntar ambas, la velocidad desaparece. Por kilogramo, el anillo contiene la mitad de la tensión dividida por la densidad. Cuando la tensión iguala a la resistencia, está tan lleno como puede estar.",
+        "per_kg_numbers": "El acero inoxidable aguanta 505 MPa y pesa 8000 kg por metro cúbico: resultan 32 kJ por kilogramo. Un compuesto de fibra de carbono y resina aguanta 1240 MPa con 1580 kg por metro cúbico: 392 kJ. Solo es tan resistente a lo largo de las fibras; por eso se enrollan alrededor.",
+        "shape": "Para otras formas vale lo mismo, con otro número delante.",
+        "shape_numbers": "Para el anillo delgado K = 0,5; para un disco de grosor uniforme, 0,606. Un disco del mismo acero contiene, pues, un 21 % más por kilogramo. Ninguna forma supera K = 1.",
+        "standing": "También una rueda que solo espera pierde energía en sus cojinetes: en tiempos iguales, siempre la misma parte, suponemos.",
+        "standing_numbers": "Las ruedas con cojinetes mecánicos pueden perder del 20 al 50 % en dos horas. Con un 50 %, el medio minuto de una parada cuesta menos del 0,3 %, pero tras ocho horas solo queda el 6 %. Las mejores instalaciones logran un 5 % al día. Estas ruedas sirven para minutos, apenas para semanas.",
+        "bus": "En Suiza, dos autobuses con un volante a bordo circularon de 1953 a 1960 entre Yverdon y Grandson. En las paradas se volvía a acelerar con electricidad. Un disco de 1,6 m de diámetro, a 3000 vueltas por minuto, tiene un borde que va a unos 900 km/h. Un anillo delgado del acero inoxidable de esta página estaría a punto de romperse; un disco del mismo acero, solo al 41 % de su límite.",
+        "lake": "Para la electricidad de toda una ciudad se usa otra cosa:"
+      },
+      "symbols": {
+        "E": "energía en el anillo",
+        "I": "momento de inercia del anillo",
+        "omega": "velocidad angular",
+        "m": "masa del anillo",
+        "r": "radio del anillo",
+        "v": "velocidad del borde",
+        "sigma": "tensión en el anillo, como mucho su resistencia",
+        "rho": "densidad del material",
+        "K": "factor de forma: 0,5 para el anillo delgado",
+        "Et": "energía tras el tiempo t",
+        "E0": "energía al principio",
+        "q": "parte que se pierde en el tiempo T",
+        "T": "tiempo al que se refiere q",
+        "t": "tiempo de espera",
+        "ER": "energía en el anillo durante la frenada",
+        "ERfull": "energía en el anillo en la parada",
+        "eta": "parte que llega en un trayecto: 0,922",
+        "M": "masa del tren",
+        "u0": "velocidad del tren antes de frenar",
+        "u": "velocidad del tren ahora",
+        "a": "parte permitida de la resistencia",
+        "u1": "velocidad del tren cuando la rueda está vacía"
+      },
+      "computed": {
+        "system": "Aquí no hace falta ninguna ecuación diferencial: es una contabilidad de la energía. El tren frena de manera uniforme con 1 m/s² y arranca igual. En cada instante, su energía está en la marcha, en la rueda, en los frenos o se ha perdido por el camino.",
+        "in": "Al frenar, la parte η de lo que cede el tren llega al anillo, hasta alcanzar la tensión permitida.",
+        "out": "Al arrancar se pierde otra vez la misma parte. De lo que queda sale la velocidad.",
+        "numbers": "Para ida y vuelta contamos con un 85 %, el valor que da Wikipedia para ruedas con cojinetes magnéticos en alto vacío. Que ambos trayectos cuesten lo mismo es una suposición nuestra. Un tren de 200 t trae 11,1 MJ desde 38 km/h. En un anillo de 100 kg de fibra de carbono cabe toda la frenada, y la rueda devuelve el tren a 35 km/h. El mismo anillo de acero inoxidable, cargado a la mitad, se llena con el 15 %; harían falta 651 kg.",
+        "left_out": "Se han dejado fuera el buje, los radios, los cojinetes y la carcasa, el grosor de la pared del anillo, la fatiga tras muchas paradas, las fuerzas giroscópicas y la resistencia a la marcha del tren. Nuestra rueda parte del reposo y lo entrega todo. A media velocidad aún queda en ella una cuarta parte de la energía, y sacar ese resto igual de rápido exigiría un par cada vez mayor. Se calcula hasta la rotura. Pero el acero inoxidable blando ya se estira de forma permanente a partir de 207 MPa, a menos de la mitad de su resistencia; una rueda real tendría que quedarse por debajo."
+      },
+      "sweet": {
+        "answer": "En cada kilogramo cabe la mitad de la resistencia dividida por la densidad. Nada más, por grande que sea el anillo y por rápido que gire. Todos los anillos están en la misma curva: igual velocidad en el borde significa igual energía por kilogramo. El material solo decide hasta dónde se sube por ella antes de que el anillo se rompa.",
+        "caption": "Energía por kilogramo en kJ según la velocidad del borde. En la cruz se rompe un anillo delgado de ese material.",
+        "light": "Ser pesado no ayuda. Un anillo igual de grande, de un material el doble de denso, contiene a la misma velocidad el doble de energía, pero también tira de sí mismo con el doble de fuerza. El aluminio apenas es aquí más resistente que el acero inoxidable, pero pesa poco más de un tercio y contiene más del triple por kilogramo. La fibra de carbono contiene doce veces más.",
+        "real": "Las instalaciones construidas quedan muy por debajo: Wikipedia da como ejemplo 40 kJ por kilogramo, cerca de una décima parte de lo máximo que cabe en nuestro anillo de fibra de carbono. Su rueda necesita una reserva hasta la rotura, y también pesan el buje, el motor y la carcasa."
+      }
+    },
+    "checks": {
+      "cases": {
+        "flywheel": {
+          "train": {
+            "title": "Un tren de 200 t trae 11 MJ",
+            "setting": "100 kg de acero inoxidable, 200 t desde 38 km/h: como empieza la página.",
+            "reads": "La energía de movimiento del tren. La fuente la da al revés: tanto almacena una rueda junto a la vía, y basta para llevar este tren a esta velocidad.",
+            "why": "Comprueba lo que trae el tren. A mano: 11,14 MJ; la fuente redondea a 11 y escribe «approximately»."
+          },
+          "steel": {
+            "title": "El acero inoxidable se rompe a 31,6 kJ por kilogramo",
+            "setting": "100 kg de acero inoxidable, permitido hasta el 100 % de su resistencia.",
+            "reads": "Factor de forma por resistencia entre densidad: el límite de un anillo delgado.",
+            "why": "Comprueba lo máximo que cabe. A mano: 0,5 · 505/8 = 31,56 kJ/kg."
+          },
+          "carbon": {
+            "title": "La fibra de carbono no se rompe hasta 392 kJ por kilogramo",
+            "setting": "100 kg de fibra de carbono, permitido hasta el 100 % de su resistencia.",
+            "reads": "La misma fórmula con los valores del compuesto de fibra de carbono y resina.",
+            "why": "Comprueba que decide la resistencia entre la densidad. A mano: 0,5 · 1240/1,58 = 392,4 kJ/kg."
+          },
+          "bus": {
+            "title": "La rueda del autobús: 900 km/h en el borde",
+            "setting": "Radio 0,8 m, acero inoxidable hasta el 100 %: lleno, este anillo gira 2999 veces por minuto, casi igual que la rueda del autobús.",
+            "reads": "En cada vuelta, el borde recorre toda la circunferencia.",
+            "why": "Comprueba la relación entre los giros y la velocidad del borde. A mano: 251,3 m/s, o sea 905 km/h; la fuente escribe «etwa 900» (unos 900)."
+          },
+          "whole": {
+            "title": "Acero inoxidable para toda la parada: 651 kg",
+            "setting": "Un anillo de 651 kg, permitido hasta el 50 %; el tren del inicio.",
+            "reads": "Lo que llega al anillo, dividido por lo que cabe en un kilogramo a la tensión permitida.",
+            "why": "Comprueba el botón «Ajustar la masa». A mano: 10,27 MJ/15,78 kJ/kg = 651 kg.",
+            "step": "Las fuentes dan el factor de forma, la resistencia y un 85 % para ida y vuelta. Aquí cada trayecto cuesta lo mismo, así que a la ida llega √0,85. La mitad de tensión significa la mitad de energía."
+          },
+          "back": {
+            "title": "De la rueda, otra vez a 35 km/h",
+            "setting": "100 kg de fibra de carbono, lo demás como al inicio: cabe toda la frenada.",
+            "reads": "Vuelve el 85 % de la energía. La velocidad crece con la raíz cuadrada de la energía.",
+            "why": "Comprueba todo el recorrido, desde la frenada hasta seguir rodando. A mano: 38 · 0,922 = 35,03 km/h.",
+            "step": "La fuente da solo la parte de la energía. De ½·M·u₁² = 0,85 · ½·M·u₀² desaparece la masa."
+          }
+        }
+      },
+      "symbols": {
+        "flywheel_E": "energía de movimiento del tren",
+        "flywheel_Em": "energía por kilogramo de anillo",
+        "flywheel_sigma": "resistencia del material",
+        "flywheel_n": "vueltas por segundo",
+        "flywheel_M": "masa del tren",
+        "flywheel_u0": "velocidad del tren antes de frenar",
+        "flywheel_K": "factor de forma: 0,5 para el anillo delgado",
+        "flywheel_rho": "densidad del material",
+        "flywheel_v": "velocidad del borde",
+        "flywheel_r": "radio del anillo",
+        "flywheel_m": "masa del anillo",
+        "flywheel_eta": "parte que llega en un trayecto: 0,922",
+        "flywheel_a": "parte permitida de la resistencia",
+        "flywheel_u1": "velocidad del tren cuando la rueda está vacía"
+      }
+    }
+  }
+}

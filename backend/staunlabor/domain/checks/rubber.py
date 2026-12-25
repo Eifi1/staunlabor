@@ -18,7 +18,7 @@ whose crystals the model leaves out, so no case stands beyond four times the
 rest length.
 
 There is no route: the page draws the browser port (``simulate/rubber.ts``),
-held to this engine by ``engine-cases.json``; what is measured here is the
+held to this engine by ``simulate/cases``; what is measured here is the
 engine's :func:`figures` and :func:`cooled_k`, the numbers the page shows. The
 expected values are the sources' formulas worked by hand.
 """

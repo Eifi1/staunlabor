@@ -9,6 +9,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/leaf";
 import { ExhibitFrame } from "./exhibit-frame";
 import { LeafComputed, LeafModel, LeafTrick } from "./leaf-sections";
 import { CurveChart, LeafView } from "./leaf-views";
@@ -63,6 +64,7 @@ export function LeafPage() {
   return (
     <ExhibitFrame
       exhibit="leaf"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.leaf.at.leaf")}</p>

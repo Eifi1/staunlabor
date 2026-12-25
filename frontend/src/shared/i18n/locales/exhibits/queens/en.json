@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "queens": {
+      "at": {
+        "board": "A chessboard and eight queens. A queen moves along rows, columns and diagonals, as far as she likes. Put all eight down so that none stands on another’s line.",
+        "page": "Here you set the queens yourself, or the page searches. It puts one queen in each row, from the top down. When a row has no free square left, it takes the last queen back and tries the next square. A tree shows where it has been and what still lies ahead.",
+        "history": "The chess player Max Bezzel posed the puzzle in 1848. Franz Nauck gave all 92 solutions in 1850. Carl Friedrich Gauss, who often gets the credit, had found 72 by then. That there are no more than 92 was proved in 1874 by James Glaisher and by Emil Pauls."
+      },
+      "view_board": "Chessboard on which you set queens",
+      "view_tree": "Tree of all boards without a clash, one row below the other",
+      "view_ways": "Bars for four ways of searching: how many boards each has to look at",
+      "view_levels": "Two bars for each row: all boards, and those without a clash",
+      "square": {
+        "queen": "Row {{row}}, square {{column}}: queen",
+        "free": "Row {{row}}, square {{column}}: free",
+        "threatened": "Row {{row}}, square {{column}}: threatened"
+      },
+      "play": {
+        "title": "The board",
+        "hint": "Tap a square to set a queen or take her away. “Search” goes step by step, “Next solution” jumps to the next one.",
+        "search": "Search",
+        "clear": "Clear the board",
+        "next": "Next solution",
+        "pace": "Pace of the search",
+        "paces": {
+          "slow": "To watch",
+          "fast": "Fast",
+          "full": "Very fast"
+        },
+        "board_caption": "Red dots: threatened squares. Red lines: queens that threaten each other.",
+        "tree_caption": "Each line sets a queen in the next row, the dots at the foot are the solutions. Coloured: already looked at. Thick: the queens on the board, if they stand without a gap from the top and without a clash.",
+        "side": "Rows and queens",
+        "boards": "Boards looked at",
+        "boards_note": "of {{all}}, the empty one included",
+        "tests": "Squares tested",
+        "tests_note": "whether a queen there would be threatened",
+        "found": "Solutions found",
+        "found_note": "of {{all}}",
+        "free": "Free squares",
+        "free_note": "neither taken nor threatened",
+        "possible": "Possible solutions",
+        "possible_note": "with the queens as they stand",
+        "count": "{{n}} × {{n}} squares, {{n}} queens: there are {{ways}} ways to put them down. Right ones among them: {{all}}.",
+        "families": "Turned and mirrored ones counted only once: {{families}}.",
+        "status": {
+          "start": "An empty board for {{n}} queens.",
+          "clash": "Two queens threaten each other.",
+          "clashes": "Pairs of queens that threaten each other: {{pairs}}.",
+          "going": "So far no queen threatens another. Still missing: {{missing}}.",
+          "lost": "No queen threatens another yet, and there are free squares. Even so, no way leads from here to a solution.",
+          "stuck": "No square is free any more. Still missing: {{missing}}. A queen has to go.",
+          "hopeless": "This board has no solution, however you begin.",
+          "solved": "Done! The search finds this solution as no. {{i}} of {{all}}.",
+          "begin": "The search begins in row 1.",
+          "set": "Row {{row}}: queen set on the next free square.",
+          "back": "Row {{row}}: queen taken back. Everything below her has been tried.",
+          "found": "Solution no. {{i}} of {{all}}.",
+          "done": "Finished, everything tried. Solutions: {{all}}. Boards looked at: {{boards}}.",
+          "none": "Finished, everything tried: this board has no solution. Boards looked at: {{boards}}."
+        }
+      },
+      "ways": {
+        "anywhere": "Any eight squares",
+        "row": "One queen in each row",
+        "column": "One in each row and column",
+        "back": "Turning back at the first clash",
+        "time_anywhere": "140 years",
+        "time_row": "194 days",
+        "time_column": "11 hours",
+        "time_back": "34 minutes"
+      },
+      "levels_axis": "Rows with a queen",
+      "sweet": {
+        "early": "Looking at every finished board, one a second, would take 140 years. But one queen in each row is enough, since two in the same row threaten each other anyway. That leaves 194 days. The real trick is to check after every queen. If the first two already clash, nobody needs to look at the 262,144 ways of filling the other six rows.",
+        "ways_caption": "Boards to look at, and the time at one a second. Each section of a bar stands for ten times as many. For turning back, boards with fewer than eight queens count as well.",
+        "rows": "Row by row one sees what this saves. With a free choice there would be eight times as many boards with every row. Without a clash there are most with five queens, 568, and after that they grow fewer again. All in all, the empty board included, the search looks at 2057 boards, and no solution escapes it.",
+        "levels_caption": "Left, all boards with a queen in every row so far; right, with its number, those without a clash. From line to line there are a thousand times as many.",
+        "lost": "The search cannot look ahead. With the first queen in the corner and the second on the third square of the second row, neither threatens the other. Yet there is no solution left. The search only finds out once it has been through all 38 boards with these two."
+      },
+      "model": {
+        "intro": "Eight queens have eight rows, and two in the same row threaten each other. So there is exactly one in each row. A board is then nothing but a list of eight numbers: for each row the column of its queen.",
+        "rule": "The rule for two queens: not in the same column and not on the same diagonal. They are on a diagonal if they are as many columns apart as rows. Whether a third stands between them does not count here.",
+        "ways": "There are this many ways to choose eight of 64 squares. For every solution there are 48 million boards.",
+        "fewer": "With one queen in each row, 8⁸ = 16,777,216 boards are left. With only one in each column too, there are 8! = 40,320.",
+        "cut": "This many full boards drop out as soon as the first two rows alone have been checked. Of the 64 ways to set a queen in each of them, 22 are wrong, and each would go on in 8⁶ ways.",
+        "families": "Turn or mirror a solution, and it is a solution again. Eleven solutions give eight each in this way. A twelfth looks the same after half a turn and gives only four.",
+        "sizes": "Other boards behave differently. With two and with three queens it cannot be done at all, with five in ten ways, with six in only four, with ten in 724. Nobody knows an exact formula; one has to count. For 27 queens the computation ran for slightly more than a year, until 2016, on chips set up for it: 234,907,967,154,122,528 solutions. The On-Line Encyclopedia of Integer Sequences (OEIS) now lists values up to 30 queens."
+      },
+      "computed": {
+        "search": "The search goes row by row from the top down, and in each row from left to right. It sets the queen on the first square that no queen above threatens. If there is none, it takes back the queen above and goes on there from the next square. In computer science this is called backtracking. Nothing is left out this way: once it is through, it is certain that there are no more than 92 solutions.",
+        "boards": "All the boards the search looks at, sorted by the number of queens: from the empty board to the 92 solutions.",
+        "tests": "This is how often it tests whether a square is threatened: for every board that is not full yet, all eight squares of the next row. Up to the first solution it is 876 tests.",
+        "page": "If you set the queens yourself, the page searches anew after every tap, with your queens staying where they are. That is how it knows how many solutions are still possible.",
+        "left_out": "Shortcuts are left out. Using mirror images, one needs to try only half the width of the first row. To get just one solution, no search is needed, since there are building plans for every board from four rows on. One can also put all the queens down and then move a threatened one to a better square, again and again. A report of 1992 finds room for a million queens this way in less than four minutes."
+      },
+      "symbols": {
+        "c": "columns of the queens in the i-th and the j-th row",
+        "ij": "numbers of two rows, counted from the top",
+        "A": "number of ways to put eight queens on 64 squares",
+        "W": "full boards with a queen in each row that nobody needs to look at any more",
+        "all": "number of all solutions",
+        "eleven": "solutions that equal none of their own turns",
+        "alike": "this many different solutions come from turning and mirroring",
+        "B": "number of boards the search looks at",
+        "bk": "those of them with k queens",
+        "k": "number of queens on the board",
+        "T": "number of tests whether a square is threatened",
+        "b8": "full boards, that is the solutions"
+      }
+    },
+    "checks": {
+      "cases": {
+        "queens": {
+          "ways": {
+            "title": "More than four billion ways",
+            "setting": "Eight rows, empty board.",
+            "reads": "Eight of 64 squares: 64 · 63 · … · 57 divided by 8 · 7 · … · 1 gives 4,426,165,368 (Wikipedia).",
+            "why": "Checks how many ways of putting the queens down the page gives."
+          },
+          "families": {
+            "title": "Eleven times eight and once four",
+            "setting": "Eight rows, the search at its end.",
+            "reads": "Eleven basic solutions give eight solutions each by turning and mirroring, the twelfth gives four: 88 + 4 = 92 (Wikipedia).",
+            "why": "Checks the number of solutions in a second way: the twelve basic ones are turned and mirrored, and what comes out is counted."
+          },
+          "four": {
+            "title": "Four queens, all by hand",
+            "setting": "Four rows, the search at its end.",
+            "reads": "With none to four queens there are 1, 4, 6, 4 and 2 boards without a clash, 17 in all (OEIS A319283).",
+            "why": "Checks the whole search on a board that can be played through on paper."
+          },
+          "nodes": {
+            "title": "2057 boards instead of billions",
+            "setting": "Eight rows, the search at its end.",
+            "reads": "With none to eight queens there are 1, 8, 42, 140, 344, 568, 550, 312 and 92 boards without a clash (OEIS A319235), 2057 in all.",
+            "why": "Checks that the search looks at each of them exactly once."
+          },
+          "tests": {
+            "title": "15,720 squares tested",
+            "setting": "Eight rows, the search at its end.",
+            "reads": "For every board that is not full yet, the eight squares of the next row are tested: 8 · (2057 − 92) = 15,720 (Wikipedia).",
+            "why": "Checks that the search leaves no square out and tests none twice.",
+            "step": "The source gives only the result and speaks of positions checked. The sum with eight squares for every unfinished board gives exactly this number."
+          },
+          "first": {
+            "title": "The first solution after 876 tests",
+            "setting": "Eight rows, “Next solution” once.",
+            "reads": "The program in Niklaus Wirth’s textbook tests 876 squares until the first solution stands (table 3.2).",
+            "why": "Checks the order of the search as well, not only its end."
+          }
+        }
+      },
+      "symbols": {
+        "queens_A": "number of ways to put eight queens down",
+        "queens_L": "number of solutions",
+        "queens_B": "number of boards the search looks at",
+        "queens_T": "number of squares tested",
+        "queens_T1": "squares tested up to the first solution"
+      }
+    }
+  }
+}

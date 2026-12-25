@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "sail": {
+      "at": {
+        "boat": "El viento sopla desde una boya a la que usted quiere llegar. Ir recto hacia ella no funciona: la vela flamea o empuja el barco hacia atrás. Pero en diagonal al viento el barco avanza, y quien vira una y otra vez llega en zigzag.",
+        "try": "Gire el barco para acercarlo al viento o alejarlo, y deje salir más o menos la vela. ¿Qué rumbo le lleva antes a la boya? Cambie después el barco por un velero de hielo."
+      },
+      "view_scene": "A la izquierda, el lago desde arriba con dos boyas y el zigzag del barco; a la derecha, el barco en grande con el viento, el viento que siente y las fuerzas en la vela",
+      "view_chart": "La velocidad en cada rumbo con la mejor vela, contando el rumbo desde el viento",
+      "view_trick": "Dos ángulos, para el barco de quilla y el velero de hielo: el viento sentido sobre el rumbo, repartido entre la vela y el casco",
+      "play": {
+        "title": "Un barco que quiere ir contra el viento",
+        "hint": "Ajuste el rumbo y la vela y deje navegar el barco. Vira solo.",
+        "craft": "Embarcación",
+        "crafts": {
+          "keelboat": "Barco de quilla",
+          "iceboat": "Velero de hielo"
+        },
+        "course": "Rumbo respecto al viento",
+        "course_hint": "0° es justo contra el viento, 90° de través, 180° a su favor.",
+        "boom": "Vela abierta",
+        "boom_hint": "Ángulo entre la vela y el eje del barco. 0° es cazada del todo.",
+        "wind": "Viento",
+        "wind_hint": "5 m/s son 18 km/h: se mueven las hojas y las ramitas.",
+        "caption": "Izquierda: el lago, {{times}} veces más rápido que en la realidad; el barco está dibujado demasiado grande. Derecha: el mismo barco en su bordo hacia la derecha. Las flechas de fuerza muestran cómo se reparte la fuerza, no lo grande que es.",
+        "speed_tile": "Velocidad",
+        "ratio_tile": "Comparado con el viento",
+        "windward_tile": "Contra el viento",
+        "time_tile": "Tiempo hasta la boya",
+        "way_tile": "Camino hasta la boya",
+        "felt_tile": "Viento sentido, desde {{deg}}°",
+        "ahead_tile": "Fuerza hacia delante",
+        "side_tile": "Fuerza hacia el lado",
+        "best_sail": "Mejor vela",
+        "best_course": "Mejor rumbo",
+        "status": {
+          "flutters": "La vela flamea: el viento sentido pasa a lo largo de ella. Cácela más.",
+          "badly_set": "Con la vela así, el barco no arranca. Con otro ángulo lo haría.",
+          "no_way": "Demasiado cerca del viento: en este rumbo ninguna vela mueve el barco. Aléjese más del viento.",
+          "away": "En este rumbo el barco no gana nada contra el viento. Va a {{speed}} m/s, {{times}} veces el viento.",
+          "stalled": "La vela está demasiado cazada y el aire se desprende: solo {{speed}} m/s, de ellos {{gain}} m/s contra el viento.",
+          "faster": "{{times}} veces el viento: el barco va a {{speed}} m/s y llega a la boya en {{time}} s.",
+          "nearer": "El barco va a {{speed}} m/s, de ellos {{gain}} m/s contra el viento. En {{time}} s está en la boya."
+        }
+      },
+      "scene": {
+        "metres": "{{m}} m",
+        "wind": "viento sobre el lago",
+        "felt": "viento que siente el barco",
+        "force": "fuerza del viento en el barco",
+        "ahead": "de ella, hacia delante",
+        "side": "de ella, hacia el lado",
+        "keel": "la quilla la contrarresta",
+        "runners": "los patines la contrarrestan"
+      },
+      "chart": {
+        "speeds": "mejor vela en cada rumbo",
+        "wind": "tan rápido como el viento",
+        "best": "mejor rumbo: {{deg}}°",
+        "here": "su ajuste",
+        "caption": "Cuanto más lejos del centro, a la izquierda, más rápido; arriba está el rumbo contra el viento, abajo el rumbo a favor. El punto más alto de la curva es el que más gana contra el viento."
+      },
+      "trick": {
+        "sail": "vela: {{deg}}°",
+        "water": "agua: {{deg}}°",
+        "ice": "patines: menos de 1°",
+        "keelboat": "Barco de quilla: {{deg}}° en total",
+        "iceboat": "Velero de hielo: {{deg}}° en total",
+        "caption": "Los dos en su mejor rumbo contra un viento de 5 m/s. La línea de abajo es el rumbo, la flecha el viento sentido. Cuanto más plano pueda llegar, más rápido va el barco."
+      },
+      "sweet": {
+        "trick": "El viento empuja la vela sobre todo hacia el lado y solo un poco hacia delante. Hacia el lado, la quilla apenas deja ir al barco: es ancha y está atravesada en el agua. Hacia delante, el casco es esbelto. Así, del empuje queda el avance, aunque el viento venga en diagonal por delante.",
+        "zigzag": "Demasiado cerca del viento, la pequeña parte hacia delante ya no basta. De ahí el zigzag, y de ahí que haya un rumbo mejor que los demás. Con 5 m/s de viento y la mejor vela: a 30° del viento el camino hasta la boya mide 346 m y dura 169 s; a 42° son 404 m y 138 s; a 60°, ya 600 m y 176 s.",
+        "ice": "Un velero de hielo se desliza casi sin resistencia. En este modelo sus patines aguantan 1,7 kN hacia el lado y frenan con solo 12 N. Aquí no puede volcar, a diferencia de uno real. En su mejor rumbo contra el viento va 3,2 veces más rápido que el propio viento. El viento que siente llega entonces casi de frente, y la vela va muy cazada.",
+        "real": "Los veleros reales llegan, según su construcción, hasta unos 30 a 50° del viento. El modelo deja navegar al barco de quilla desde 28° con 5 m/s, porque su barco no escora y su lago no tiene olas."
+      },
+      "model": {
+        "intro": "El barco avanza a velocidad constante cuando el viento lo empuja hacia delante tanto como lo frenan el agua o el hielo, y cuando la quilla o los patines soportan toda la fuerza lateral. El rumbo se cuenta desde el viento: 0° es justo contra él, 180° a su favor.",
+        "felt": "El barco no siente el viento que hay sobre el lago, sino ese viento y el de su propia marcha juntos. Contra el viento y de través, cuanto más rápido va, más fuerte es ese viento y más de frente llega. Con el viento por detrás, primero se debilita.",
+        "parts": "La sustentación es perpendicular al viento sentido, la resistencia va con él. Compuestas a lo largo y a través del barco, dan la fuerza hacia delante y la fuerza hacia el lado.",
+        "numbers": "Al comienzo de la página, a 60° y con 5 m/s de viento, el barco siente 7,3 m/s desde 37°. Lo empujan 0,56 kN hacia delante y 1,11 kN hacia el lado, el doble. Va a 3,3 m/s, de ellos 1,7 m/s contra el viento.",
+        "windward": "Contra el viento solo cuenta la parte de la velocidad que apunta hacia el viento.",
+        "best": "Más cerca del viento esa parte es mayor, pero el barco va más despacio. Con 5 m/s de viento, el barco de quilla gana más a 42°: va a 2,9 m/s, de ellos 2,2 m/s contra el viento.",
+        "theorem": "A velocidad constante, el ángulo del que llega el viento sentido es la suma de dos ángulos: cuánta resistencia hay por sustentación, y cuánto freno por fuerza lateral. En el barco de quilla, en su mejor rumbo, son 11° y 16°; en el velero de hielo, 11° y 0,4°. Sin quilla, el agua solo frenaría recto hacia atrás, el segundo ángulo sería de 90° y ningún rumbo llevaría contra el viento.",
+        "rule": "Si ese ángulo fuera igual en todos los rumbos, la velocidad saldría solo del triángulo de vientos, y el mejor rumbo estaría a 45° más su mitad. Para el velero de hielo eso da 51°; la búsqueda de la página encuentra 52°. Para el barco de quilla la regla no vale: su ángulo crece con el rumbo, de 27° a 42° de rumbo hasta 37° al comienzo de la página.",
+        "wing": "De dónde viene la sustentación lo muestra otra página:"
+      },
+      "computed": {
+        "sail": "La sustentación y la resistencia crecen con el cuadrado del viento sentido. Los coeficientes dependen de lo inclinado que llega a la vela; el mástil, el casco y la tripulación añaden una superficie fija.",
+        "sail_numbers": "Hasta 28°, los coeficientes son los de una vela mayor en el método de cálculo del Offshore Racing Congress, con la resistencia que cuesta la propia sustentación. Allí están ordenados según el ángulo entre el viento sentido y el barco. La página supone que valen igual para el ángulo entre el viento y la vela, y en el barco de quilla también para la vela de proa. Por encima de 28°, el aire se desprende y la página sigue la fórmula de Viterna y Janetzke para alas en pérdida. Las velas miden 33 m² y 6,2 m². Se suponen un aparejo de 10 m de alto y 1,5 m² de superficie al viento en el barco de quilla.",
+        "water": "El agua frena por rozamiento, por olas y por lo que exige la quilla a cambio de la fuerza lateral. Esta última parte crece cuanto más lento va el barco: por eso no arranca demasiado cerca del viento. Las medidas son las de un J/24: 6,10 m de línea de flotación, 1,23 m de calado, 11,73 m² de superficie mojada; su velocidad de casco es de 3,1 m/s. Que las olas cuesten allí tanto como el rozamiento está redondeado de un resumen de Anderson.",
+        "ice": "Los patines frenan con una parte fija del peso, el 0,8 por ciento en buen hielo. El velero de hielo es un DN: 68 kg y una persona supuesta de 80 kg.",
+        "balance": "La página busca la mayor velocidad a la que el viento aún empuja tanto como frenan el agua o el hielo, desde arriba en cien pasos y luego partiendo por la mitad. Busca la mejor vela en grados enteros, y también el mejor rumbo.",
+        "compared": "Comparado con 10 nudos, 5,1 m/s: el Offshore Racing Congress calcula para un J/24 2,07 m/s contra el viento a 40°, la página 2,20 m/s a 42°; de través, 3,15 frente a 3,63 m/s, un 15 por ciento de más. La superficie al viento del velero de hielo, 0,6 m², se ha elegido para que contra el viento vaya unas tres veces más rápido que él, como en un registro de Dill. A favor del viento el modelo da entonces 3,8 veces; el registro mostraba 4.",
+        "left_out": "Se dejan fuera la escora, las olas, las rachas y las corrientes, la deriva lateral del barco, una segunda vela para ir a favor del viento y el tiempo que cuesta cada virada. Con viento fuerte, los veleros de hielo reales son más lentos que aquí."
+      },
+      "symbols": {
+        "WA": "viento que siente el barco",
+        "W": "viento sobre el lago",
+        "V": "velocidad del barco",
+        "gamma": "rumbo, contado desde el viento",
+        "gammaBest": "rumbo que más gana contra el viento",
+        "beta": "ángulo entre el rumbo y el viento sentido",
+        "FV": "fuerza hacia delante",
+        "FS": "fuerza hacia el lado",
+        "L": "sustentación de la vela, perpendicular al viento sentido",
+        "D": "resistencia de vela y aparejo, con el viento sentido",
+        "VW": "velocidad contra el viento",
+        "deltaS": "ángulo de la vela: resistencia entre sustentación",
+        "deltaR": "ángulo del casco: fuerza de freno entre fuerza lateral",
+        "R": "fuerza de freno del agua o del hielo",
+        "rho": "densidad del aire",
+        "S": "superficie de la vela",
+        "ST": "superficie al viento de mástil, casco y tripulación",
+        "c": "coeficientes de sustentación y resistencia",
+        "s": "ángulo de la vela con el eje del barco",
+        "q": "presión dinámica del agua",
+        "SB": "superficie mojada",
+        "cF": "coeficiente de rozamiento",
+        "VR": "velocidad de casco",
+        "T": "calado",
+        "rhoW": "densidad del agua",
+        "g": "aceleración de la gravedad",
+        "l": "longitud de la línea de flotación",
+        "mu": "rozamiento de los patines",
+        "m": "masa con una persona"
+      }
+    },
+    "checks": {
+      "cases": {
+        "sail": {
+          "fourteen": {
+            "title": "Diez y diez dan 14,14",
+            "setting": "Una embarcación va a 10 nudos de través a un viento de 10 nudos.",
+            "reads": "El viento y el de la marcha son perpendiculares; el viento sentido es la diagonal del cuadrado.",
+            "why": "Comprueba el triángulo de vientos. A mano: √(10² + 10²) = 14,14."
+          },
+          "theorem": {
+            "title": "Dos ángulos dan el tercero: 36,6°",
+            "setting": "El comienzo de la página: barco de quilla, 5 m/s, rumbo 60°, vela 25°.",
+            "reads": "El ángulo de la vela y el del casco dan juntos el ángulo del viento sentido.",
+            "why": "Con las fuerzas de la propia página: 9,95° + 26,67° = 36,6°. Comprueba que la búsqueda de la velocidad da con el equilibrio.",
+            "step": "El teorema está en la fuente, las cifras no. Los ángulos de la vela y del casco salen de las fuerzas laterales y longitudinales de la página; su suma debe ser el ángulo del viento sentido."
+          },
+          "windward": {
+            "title": "Contra el viento: 4,03 nudos",
+            "setting": "El barco de quilla con 10 nudos de viento en su mejor rumbo, 42°.",
+            "reads": "Velocidad por el coseno del rumbo, frente a la predicción del Offshore Racing Congress para un J/24.",
+            "why": "Comprueba todo el juego de fuerzas con un cálculo mucho más fino. La página calcula 4,28 nudos, un 6 % más."
+          },
+          "across": {
+            "title": "De través: 6,12 nudos",
+            "setting": "El barco de quilla con 10 nudos de viento, rumbo 90°, vela 27°.",
+            "reads": "A velocidad constante, la fuerza hacia delante es igual a la fuerza de freno del agua.",
+            "why": "Comprueba la resistencia del casco. La página calcula 7,06 nudos, un 15 % más: su barco no escora y sus olas están simplificadas."
+          },
+          "ice": {
+            "title": "A favor del viento, cuatro veces más rápido",
+            "setting": "El velero de hielo con 10 millas por hora de viento, rumbo 140°.",
+            "reads": "El registro de Dill de una regata de DN: 40 millas por hora con un viento de 10.",
+            "why": "Comprueba el velero de hielo en el rumbo para el que no se ajustó nada. La página calcula 3,78 veces."
+          },
+          "rule": {
+            "title": "45° y la mitad: 50,9°",
+            "setting": "El velero de hielo con 10 millas por hora de viento en su mejor rumbo.",
+            "reads": "Si el ángulo del viento sentido no cambia, el mejor rumbo está a 45° más su mitad.",
+            "why": "Comprueba la búsqueda del mejor rumbo. Derivado: el triángulo de vientos da cos γ · sin(γ − β), máximo a 45° + β/2. La página encuentra 52° en grados enteros.",
+            "step": "Por el triángulo del viento, la velocidad hacia barlovento es proporcional a cos γ · sin(γ − β). Eso es ½·(sin(2γ − β) − sin β), máximo en 2γ − β = 90°."
+          }
+        }
+      },
+      "symbols": {
+        "sail_WA": "viento que siente el barco",
+        "sail_W": "viento sobre el lago",
+        "sail_V": "velocidad del barco",
+        "sail_gamma": "rumbo, contado desde el viento",
+        "sail_gammaBest": "rumbo que más gana contra el viento",
+        "sail_beta": "ángulo entre el rumbo y el viento sentido",
+        "sail_FV": "fuerza hacia delante",
+        "sail_L": "sustentación de la vela, perpendicular al viento sentido",
+        "sail_D": "resistencia de vela y aparejo, con el viento sentido",
+        "sail_FS": "fuerza hacia el lado",
+        "sail_R": "fuerza de freno del agua o del hielo",
+        "sail_VW": "velocidad contra el viento"
+      }
+    }
+  }
+}

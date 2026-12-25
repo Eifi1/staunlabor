@@ -9,6 +9,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/molecules";
 import { ExhibitFrame } from "./exhibit-frame";
 import { between, closest, posed, type Frame, type Turn } from "./molecules-camera";
 import { MoleculesComputed, MoleculesModel, MoleculesTrick } from "./molecules-sections";
@@ -142,6 +143,7 @@ export function MoleculesPage() {
   return (
     <ExhibitFrame
       exhibit="molecules"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.molecules.at.pairs")}</p>

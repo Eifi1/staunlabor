@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/titration";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton } from "./play-controls";
@@ -69,6 +70,7 @@ export function TitrationPage() {
   return (
     <ExhibitFrame
       exhibit="titration"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.titration.at.glass")}</p>

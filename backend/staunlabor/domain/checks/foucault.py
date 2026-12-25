@@ -3,7 +3,7 @@ the page's figures against Foucault's sine law and the Earth's turn against the
 stars, and the swing's period against the small pendulum's.
 
 The page draws the browser port (``simulate/foucault.ts``), held to this engine
-by ``engine-cases.json``. What is measured here is the engine the port copies:
+by ``simulate/cases``. What is measured here is the engine the port copies:
 the bob's place, :func:`position`, which the page draws every frame, and the
 figures the page shows, :func:`degrees_per_hour` and :func:`full_turn_h`.
 """

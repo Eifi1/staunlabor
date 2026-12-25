@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "trebuchet": {
+      "at": {
+        "machine": "Ein Balken liegt auf einer Achse wie eine ungleiche Wippe. Am kurzen Ende hängt ein Kasten voller Steine, gut fünf Tonnen schwer. Am langen Ende ist eine Schlinge befestigt, und darin liegt eine Kugel von 50 kg. So eine Wurfmaschine heisst Blide oder Tribok.",
+        "puzzle": "Löst man den Balken, sinkt der Kasten anderthalb Meter. Schneller als 2.8 m/s wird er dabei nie, das ist ein flotter Dauerlauf. Die Kugel aber geht mit 49 m/s ab, siebzehnmal so schnell.",
+        "you": "Hier werfen Sie in Zeitlupe und sehen, wo die Energie gerade steckt. Verstellen Sie dann den Haken, die Schlinge, die Kugel und den Kasten."
+      },
+      "view_scene": "Die Wurfmaschine von der Seite: der Balken auf seinem Bock, am kurzen Ende der Kasten, am langen Ende die Schlinge mit der Kugel und der Weg, den sie nimmt",
+      "view_flight": "Die Flugbahn der Kugel von der Maschine bis zum Aufschlag, ohne Luft und mit Luft",
+      "view_energy": "Vier Bänder, die zusammen immer gleich hoch sind: Die Energie wandert vom Kasten in den Balken und in die Kugel",
+      "view_sling": "Die grösste Wurfweite für Schlingen von 3 bis 6 Metern, mit einem Gipfel bei knapp 5 Metern; darunter gestrichelt der Wurf ohne Schlinge",
+      "scene": {
+        "weight": "Kasten {{n}} t",
+        "ball": "Kugel {{n}} kg",
+        "speed": "{{n}} m/s",
+        "time": "{{n}} s"
+      },
+      "chart": {
+        "free": "ohne Luft",
+        "air": "gestrichelt: mit Luft",
+        "axis_flight": "Meter ab der Achse",
+        "flight_caption": "Der Flug, Höhe und Weite im gleichen Massstab. Der Strich links ist die Maschine, so hoch wie ihre Achse.",
+        "start": "Start",
+        "release": "Haken lässt los",
+        "place_ball": "in der Kugel",
+        "place_beam": "im Balken",
+        "place_weight": "in der Bewegung des Kastens",
+        "place_to_fall": "im Kasten, noch zu fallen",
+        "energy_caption": "Wo die Energie steckt, vom Start bis zum Loslassen, in Prozent. Die Summe bleibt gleich; die Zahlen gelten für den Augenblick am Strich.",
+        "bare": "ohne Schlinge: 87 m",
+        "axis_range": "Wurfweite in m",
+        "axis_sling": "Länge der Schlinge in m"
+      },
+      "play": {
+        "title": "Werfen",
+        "hint": "Drücken Sie auf «Werfen» und schauen Sie auf den Kasten: Wie schnell ist er noch, wenn die Kugel geht?",
+        "throw": "Werfen",
+        "best": "Bester Haken",
+        "caption": "Bis der Haken loslässt, läuft die Zeit viermal langsamer, danach in echt. Gepunktet: der Weg der Kugel. Nach jeder Änderung sehen Sie den Augenblick des Loslassens.",
+        "hook": "Winkel des Hakens",
+        "hook_hint": "Der Winkel zwischen Haken und Balken. Steht die Schlinge quer zum Haken, rutscht ihr Ring ab, und die Kugel fliegt. Ein kleiner Winkel lässt früh los, ein grosser spät.",
+        "ball": "Kugel",
+        "ball_hint": "Eine Kugel aus Stein. Bei 50 kg ist sie 33 cm dick.",
+        "weight": "Kasten",
+        "weight_hint": "Der Kasten hängt an einem Gelenk und kann frei pendeln. Der Balken bleibt gleich, auch wenn ein echter für mehr Last dicker sein müsste.",
+        "sling": "Schlinge",
+        "sling_hint": "Die Länge vom Balkenende bis zur Kugel. Der lange Arm des Balkens misst 4.72 m, der kurze 0.85 m.",
+        "range": "Wurfweite ohne Luft",
+        "air": "Wurfweite mit Luft",
+        "speed": "Tempo der Kugel",
+        "climb": "Steigwinkel",
+        "share": "Energie in der Kugel",
+        "pull": "Stärkster Zug der Schlinge",
+        "pull_note": "mal das Gewicht der Kugel",
+        "top": "Kasten höchstens",
+        "end": "Kasten beim Loslassen",
+        "status": {
+          "good": "Der Kasten sinkt {{fell}} m, und die Kugel fliegt ohne Luft {{range}} m weit.",
+          "early": "Der Haken lässt zu früh los: Die Kugel steigt zu steil und kommt {{range}} m weit statt {{best}} m.",
+          "late": "Der Haken lässt zu spät los: Die Kugel fliegt zu flach und kommt {{range}} m weit statt {{best}} m.",
+          "back": "Der Haken lässt viel zu früh los: Die Kugel landet {{range}} m hinter der Maschine."
+        }
+      },
+      "model": {
+        "intro": "Gerechnet werden drei Pendel, die aneinanderhängen: der Balken an der Achse, der Kasten am kurzen Ende und die Kugel an der Schlinge. Angetrieben werden sie nur von der Schwerkraft. Die Abmessungen stammen von einer Maschine, die der Physiker Erik Horsdal für Steine von 50 kg und 250 m Weite ausgerechnet hat.",
+        "invested": "So viel Energie gibt die Maschine höchstens her: was der Kasten vom Start bis zum tiefsten Punkt abgibt, abzüglich dessen, was es braucht, den Balken aufzurichten.",
+        "invested_numbers": "Hier sind es 71.7 Kilojoule. Beim Loslassen stecken 65.4 davon in der Kugel, also 91 %. Dem Kasten bleiben von seiner Bewegung 0.1 Kilojoule.",
+        "share": "Der Wirkungsgrad ist der Teil davon, den die Kugel mitnimmt. Aus ihm folgt eine Faustregel für die Weite, wenn die Kugel etwa unter 45° startet.",
+        "share_numbers": "Die Faustregel gibt 267 m, die genaue Rechnung 250 m. Das m unten im Bruch verspricht leichten Kugeln riesige Weiten. Sie nehmen aber weniger Energie mit: 10 kg fliegen mit dem besten Haken 650 m und bekommen nur 47 %. Bei 100 kg sind es 112 m und 88 %.",
+        "hook": "Der Haken lässt los, sobald die Schlinge quer zu ihm steht. Dann ist der Winkel der Schlinge minus der Winkel des Balkens gleich dem Winkel des Hakens.",
+        "hook_numbers": "Bei 60.5° geht die Kugel unter 41° ab und fliegt am weitesten. Bei 20° steigt sie mit 84° fast senkrecht und landet nach 31 m, bei 0° sogar 91 m hinter der Maschine. Bei 90° fliegt sie flach, mit 13°, und kommt 147 m weit. Zwischen 50° und 90° ändert sich ihr Tempo kaum. Dort zählt nur die Richtung.",
+        "real": "Eine wirkliche Maschine wirft kürzer. In Aarhus bauten Physiker eine kleine Blide mit einem Gewicht von 54 kg. Gerechnet fliegt ein Stein von 717 g damit rund 40 m weit, die Luft eingerechnet. Auf dem Feld kam einer von 700 g mit dem besten Haken auf 34.4 m, auf 1.5 m genau. Etwa 5 % der Energie gingen schon vor dem Loslassen verloren, vor allem durch Reibung an der Achse.",
+        "history": "Solche Maschinen mit schwingendem Gewicht kamen um 1200 oder früher auf und waren mehr als 200 Jahre lang die wichtigsten Geschütze. Ihre genauen Abmessungen kennt niemand. Auch die Maschine hier ist ausgerechnet, nicht ausgegraben."
+      },
+      "symbols": {
+        "DU": "Energie, die die Maschine höchstens hergibt",
+        "M": "Masse des Kastens",
+        "m": "Masse der Kugel",
+        "L2": "kurzer Arm des Balkens",
+        "mb": "Masse des Balkens",
+        "LCM": "Abstand von der Achse zum Schwerpunkt des Balkens",
+        "g": "Fallbeschleunigung",
+        "thetai": "Winkel des Balkens zur Senkrechten am Start, hier 30°",
+        "eps": "Wirkungsgrad: der Anteil, den die Kugel mitnimmt",
+        "v": "Tempo der Kugel beim Loslassen",
+        "h": "Höhe der Kugel beim Loslassen",
+        "R": "Wurfweite ohne Luft, ab der Achse",
+        "phi": "Winkel der Schlinge zur Waagrechten",
+        "theta": "Winkel des Balkens zur Senkrechten",
+        "alpha": "Winkel des Hakens zum Balken",
+        "psi": "Winkel des Kastenarms zur Senkrechten",
+        "L": "Bewegungsenergie minus Lageenergie",
+        "T": "Bewegungsenergie von Kasten, Balken und Kugel",
+        "U": "ihre Lageenergie",
+        "q": "einer der drei Winkel; der Punkt heisst: wie schnell er sich ändert",
+        "t": "Zeit",
+        "A": "Steigwinkel beim Loslassen",
+        "x": "Ort der Kugel beim Loslassen, ab der Achse"
+      },
+      "computed": {
+        "system": "Drei Winkel beschreiben die ganze Maschine. Für jeden gibt es eine Gleichung zweiter Ordnung, und alle drei hängen zusammen: Zieht die Schlinge am Balken, spürt es auch der Kasten.",
+        "lagrange": "Lagranges Rezept macht aus der Bewegungs- und der Lageenergie die drei Gleichungen, ohne dass man die Kräfte in den Gelenken kennen muss.",
+        "trough": "Zuerst gleitet die Kugel am Boden durch eine Rinne. Sie hebt ab, sobald die Rinne sie nicht mehr stützen muss, hier nach 0.41 s.",
+        "range": "Nach dem Loslassen fliegt die Kugel auf einer Wurfparabel. Der Teil unter der Wurzel mit h berücksichtigt, dass sie über dem Boden startet.",
+        "air": "Mit Luft bremst ein Widerstand, der mit dem Quadrat des Tempos wächst; der Beiwert für einen runden Stein ist 0.5. Aus 250 m werden so 228 m. Die leichte Kugel von 10 kg verliert mehr: aus 650 m werden 469 m.",
+        "solved": "Die Seite rechnet mit dem klassischen Runge-Kutta-Verfahren in Schritten von 0.001 s. Die Summe der Energien bleibt dabei bis auf ein Millionstel gleich. Horsdals 250 m trifft sie auf einen halben Meter, die Weiten der kleinen Maschine aus Aarhus auf den gedruckten Dezimeter.",
+        "left_out": "Weggelassen sind die Reibung, das Biegen des Balkens, das Gewicht der Seile und die kurze Zeit, die der Ring zum Abrutschen braucht. Der Bock steht fest. Nach dem Wurf schwingt die Maschine hier darum weiter, ohne müde zu werden."
+      },
+      "sweet": {
+        "slow": "Der Kasten ist schwer, darum steckt viel Energie in ihm, auch wenn er nur langsam sinkt. Nach 0.72 s tragen Kasten, Balken und Kugel noch etwa gleich viel davon: 20, 13 und 15 Kilojoule. Erst in den letzten drei Zehntelsekunden geht fast alles auf die Kugel über.",
+        "trick": "Das macht die Schlinge. Sie schwingt hinter dem Balken her und dann an ihm vorbei nach aussen, wie die Schnur einer Peitsche. Dabei zieht sie das Balkenende zurück, am Schluss mit dem 37-Fachen des Kugelgewichts, so viel wie 1.8 Tonnen. Das bremst den Balken und mit ihm den Kasten: Beim Loslassen bewegt sich dieser nur noch mit 0.16 m/s. Was er an Energie abgegeben hat, steckt nun zum grössten Teil in der Kugel. Läge diese ohne Schlinge am Balkenende, käme sie in diesem Modell höchstens 87 m weit.",
+        "sling_caption": "Die grösste Wurfweite je nach Länge der Schlinge, der Haken jedes Mal am besten eingestellt. Der Gipfel liegt mit 260 m bei etwa 4.75 m; so lang ist auch der lange Arm des Balkens.",
+        "light": "Die Übergabe gelingt nur, wenn alles zusammenpasst. Eine Kugel von 10 kg ist zu leicht, um den Kasten zu bremsen: Er bewegt sich beim Loslassen noch mit 1.7 m/s, und mehr als die Hälfte der Energie bleibt in der Maschine zurück."
+      }
+    },
+    "checks": {
+      "cases": {
+        "trebuchet": {
+          "fall": {
+            "title": "Kasten von 3 t: höchstens 38.1 kJ",
+            "setting": "Kasten 3 t, Kugel 50 kg, Schlinge 4.19 m.",
+            "reads": "Der Kasten sinkt, der Balken richtet sich auf. Die Differenz ist alles, was die Maschine hergibt.",
+            "why": "Prüft die Höhen von Kasten und Balken am Start und in Ruhe. Von Hand: (3000 · 0.85 − 242 · 1.935) · 9.80665 · 1.866 = 38 095 J."
+          },
+          "start": {
+            "title": "Der Kasten fällt sanft an: 3.34 m/s²",
+            "setting": "Kasten 10 t, Kugel 100 kg, Schlinge 4.19 m.",
+            "reads": "Frei fallend würde der Kasten mit 9.81 m/s² schneller. Er muss aber den Balken und die Kugel mitnehmen.",
+            "why": "Prüft die Bewegungsgleichungen im ersten Augenblick, gemessen an der ersten Tausendstelsekunde. Von Hand: gut ein Drittel der Fallbeschleunigung."
+          },
+          "reach": {
+            "title": "Horsdals Maschine wirft 250 m",
+            "setting": "Kasten 5.16 t, Kugel 50 kg, Schlinge 4.19 m, Haken 60.5°.",
+            "reads": "Aus Tempo, Steigwinkel und Höhe beim Loslassen folgt die Weite. Der Sollwert steht in Horsdals Tabelle, die er unabhängig von dieser Seite berechnet hat.",
+            "why": "Prüft den ganzen Wurf. Horsdals Längen sind auf Zentimeter gerundet, und er lässt in einem etwas anderen Augenblick los; darum ein halbes Prozent Spielraum."
+          },
+          "share": {
+            "title": "91.4 % der Energie in der Kugel",
+            "setting": "Dieselbe Maschine.",
+            "reads": "Bewegungs- und Lageenergie der Kugel beim Loslassen, geteilt durch alles, was die Maschine hergibt.",
+            "why": "Prüft die Übergabe der Energie an derselben Zeile der Tabelle, wieder auf ein halbes Prozent."
+          },
+          "air": {
+            "title": "Mit Luft bleiben rund 225 m",
+            "setting": "Dieselbe Maschine.",
+            "reads": "Eine Abschätzung für runde Steine: Der Verlust wächst mit der Weite und sinkt mit der dritten Wurzel der Masse.",
+            "why": "Prüft den Flug durch die Luft. Von Hand: 250 · (1 − 0.0015 · 250/3.684) = 224.6 m. Die Quelle nennt ihre Abschätzung etwas zu streng; die Seite rechnet den Flug Schritt für Schritt."
+          }
+        }
+      },
+      "symbols": {
+        "trebuchet_DU": "Energie, die die Maschine höchstens hergibt",
+        "trebuchet_M": "Masse des Kastens",
+        "trebuchet_m": "Masse der Kugel",
+        "trebuchet_mb": "Masse des Balkens",
+        "trebuchet_L1": "langer Arm des Balkens",
+        "trebuchet_L2": "kurzer Arm des Balkens",
+        "trebuchet_LCM": "Abstand von der Achse zum Schwerpunkt des Balkens",
+        "trebuchet_theta": "Winkel des Balkens zur Senkrechten am Start",
+        "trebuchet_g": "Fallbeschleunigung",
+        "trebuchet_a": "Beschleunigung des Kastens im ersten Augenblick",
+        "trebuchet_I": "Trägheitsmoment des Balkens um die Achse",
+        "trebuchet_R": "Wurfweite ohne Luft",
+        "trebuchet_v": "Tempo der Kugel beim Loslassen",
+        "trebuchet_A": "Steigwinkel beim Loslassen",
+        "trebuchet_h": "Höhe der Kugel beim Loslassen",
+        "trebuchet_x": "Ort der Kugel beim Loslassen, ab der Achse",
+        "trebuchet_eps": "Anteil der Energie, den die Kugel mitnimmt",
+        "trebuchet_T": "Energie der Kugel beim Loslassen",
+        "trebuchet_Rair": "Wurfweite mit Luft"
+      }
+    }
+  }
+}

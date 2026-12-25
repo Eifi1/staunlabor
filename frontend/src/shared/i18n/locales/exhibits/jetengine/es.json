@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "jetengine": {
+      "at": {
+        "engine": "Ante usted cuelga un motor cortado a lo largo. El aire entra por la izquierda y sale por la derecha. Una parte pasa por el núcleo caliente, donde arde el combustible. El gran resto lo sopla el fan, la rueda de álabes delantera, por fuera del núcleo.",
+        "play": "Quite el fan y vuelva a ponerlo, siempre con el mismo combustible. Deje el avión parado y luego hágalo volar. ¿Cuándo empuja más el motor?"
+      },
+      "view_scene": "Un motor cortado: el aire entra por la izquierda y sale más rápido por la derecha, el empuje apunta a la izquierda",
+      "view_power": "Una barra: qué parte de la potencia empuja el avión y cuál se queda en el aire",
+      "view_thrust": "El empuje según la velocidad de vuelo, para tres índices de derivación",
+      "view_fuel": "El combustible por empuje según el índice de derivación: la línea del modelo y 21 motores",
+      "scene": {
+        "in": "entra: {{speed}} m/s",
+        "out": "sale: {{speed}} m/s",
+        "push": "Empuje: {{push}} kN"
+      },
+      "power": {
+        "all": "Potencia que recibe el aire: {{mw}} MW",
+        "push": "empuja el avión: {{mw}} MW",
+        "wake": "queda atrás como viento: {{mw}} MW",
+        "caption": "Con el avión parado, el empuje aprieta pero no mueve nada: toda la potencia va al viento de detrás."
+      },
+      "thrust": {
+        "up": "Empuje en kN",
+        "along": "Velocidad de vuelo en km/h",
+        "fan": "derivación {{ratio}} : 1",
+        "bare": "sin fan",
+        "caption": "Siempre 1,04 kg de combustible por segundo. El fan ayuda más cuando el avión va lento: en el despegue."
+      },
+      "fuel": {
+        "up": "Combustible por empuje al despegar, g/(kN·s)",
+        "along": "Índice de derivación",
+        "model": "modelo",
+        "page": "motor de esta página (ajustado)",
+        "others": "otros 20 motores",
+        "caption": "La línea está ajustada a un solo motor y acierta los otros 20 con un 11 % de margen. Datos de la lista de motores del libro «Civil Jet Aircraft Design»."
+      },
+      "play": {
+        "title": "Lanzar aire hacia atrás",
+        "hint": "El combustible no cambia mientras no toque su control. Cambie el fan y compare el empuje, en tierra y en crucero.",
+        "caption": "Los puntos son aire, cien veces más lento que en realidad; cómo crece su velocidad dentro está simplificado. Visto desde el motor, entra a la velocidad de vuelo.",
+        "ground": "En tierra",
+        "cruise": "Crucero",
+        "fans": {
+          "bare": "sin fan",
+          "page": "fan, 6 : 1",
+          "wide": "fan grande, 11 : 1"
+        },
+        "bypass": "Índice de derivación",
+        "bypass_hint": "Cuántas veces más aire pasa alrededor del núcleo que por él. La marca: 6, el motor de los primeros Airbus A320.",
+        "speed": "Velocidad de vuelo",
+        "speed_hint": "A esta velocidad llega el aire al motor. La marca: 854 km/h, Mach 0,8 a 10,7 km de altura.",
+        "fuel": "Combustible",
+        "fuel_hint": "Cuánto queroseno arde en el núcleo. La marca: 1,04 kg por segundo, pleno empuje al despegar.",
+        "push_tile": "Empuje",
+        "air_tile": "Aire por el motor",
+        "gain_tile": "Sale más rápido en",
+        "share_tile": "Parte que empuja el avión",
+        "sfc_tile": "Combustible por empuje",
+        "bare_tile": "Empuje sin fan",
+        "status": {
+          "ground_fan": "Cada segundo el motor lanza hacia atrás {{air}} kg de aire, del reposo a {{out}} m/s: {{push}} kN de empuje. Sin fan, el mismo combustible daría {{bare}} kN en el modelo.",
+          "ground_bare": "Sin fan, el motor lanza hacia atrás solo {{air}} kg de aire por segundo, pero a {{out}} m/s. Eso da {{push}} kN de empuje.",
+          "flight_fan": "Cada segundo entran {{air}} kg de aire a {{in}} m/s y salen a {{out}} m/s: {{push}} kN de empuje. El {{share}} % de la potencia empuja el avión.",
+          "flight_bare": "Sin fan: {{air}} kg de aire por segundo, entra a {{in}} m/s, sale a {{out}} m/s. Eso da {{push}} kN de empuje, y solo el {{share}} % de la potencia empuja el avión."
+        }
+      },
+      "model": {
+        "intro": "Para empujarse hacia delante hay que empujar otra cosa hacia atrás. El motor usa el aire que lo atraviesa. Lo aprieta hacia atrás, y el aire aprieta igual de fuerte hacia delante, sobre los álabes y las paredes interiores. El chorro no se apoya en el aire que hay detrás del avión.",
+        "push": "El empuje es el aire que pasa cada segundo por la velocidad que gana. En tierra son 386 kg, de 0 a 288 m/s: 111 kN, como el peso de 11,3 toneladas.",
+        "power": "El aire más rápido cuesta potencia, y esta crece con el cuadrado de la velocidad. Aquí un kilogramo de queroseno da al aire 15,4 MJ de energía de movimiento, el 36 % de su calor. Con 1,04 kg por segundo son 16,0 MW.",
+        "bypass": "Por el núcleo pasan siempre 55 kg de aire por segundo. El fan sopla B veces esa cantidad por fuera; B se llama índice de derivación y aquí es 6. En el modelo todo el aire sale a la misma velocidad.",
+        "speed": "Cuanto más rápido va el avión, más rápido llega ya el aire y menos velocidad gana. De 111 kN quedan 52 kN a 854 km/h en el modelo, con el mismo combustible. Si saliera tan rápido como entra, el empuje sería cero.",
+        "rocket": "Un cohete puede volar también sin aire, porque lleva consigo todo lo que lanza hacia atrás. Aquí es agua:"
+      },
+      "computed": {
+        "out": "A la energía de movimiento del aire que llega se suma la potencia del combustible. De ahí sale la velocidad con que se va el aire, y de esta el empuje. Son fórmulas cerradas; la página las calcula de nuevo con cada cambio.",
+        "share": "Solo una parte de la potencia empuja el avión, el resto queda atrás como viento. A 854 km/h, en el modelo empuja el 78 % con el fan y el 46 % sin él. Esta parte se llama rendimiento propulsivo.",
+        "sources": "Se calcula con el CFM56-5A1 de los primeros Airbus A320. Solo hay un número ajustado, la energía de movimiento por kilogramo de combustible, a este motor parado. En el despegue, el modelo acierta el combustible de otros 20 motores con un 11 % de margen. Otros dos, el RB211-524H y el RB211-535E4, se han omitido: para el despegue la lista parece dar casi su valor de crucero, y el modelo quedaría un 33 y un 38 % por debajo. En crucero calcula un 17 % de más.",
+        "left_out": "Falta sobre todo la altura: allí el aire es más fino, pasa menos y el motor necesita menos combustible. La marcha ya comprime el aire por delante, y está frío; ambas cosas ayudan al núcleo. Faltan también las pérdidas en el fan y la masa del combustible en el chorro, como mucho el 2,2 % del aire."
+      },
+      "sweet": {
+        "trick": "Un avión a reacción empuja contra el aire que él mismo lanza hacia atrás. Para el empuje cuenta la masa por la velocidad, pero se paga la masa por la velocidad al cuadrado. Por eso es más económico acelerar un poco mucho aire que acelerar muchísimo un poco de aire.",
+        "slow": "Lo mismo en una línea: cuanto más despacio sale el aire, más empuje da la misma potencia.",
+        "numbers": "En el modelo, con el avión parado, el mismo combustible mueve con el fan siete veces más aire. Sale a 288 en vez de a 761 m/s, y el empuje es 2,6 veces mayor: 111 en vez de 42 kN. A 854 km/h sigue siendo 1,7 veces mayor.",
+        "limit": "¿Por qué no aún mayor? Con 11 : 1 en vez de 6 : 1, el empuje crece en el modelo un 31 % en tierra, pero solo un 9 % a 854 km/h. Y un fan grande pesa y frena él mismo en el aire, cosa que la página no cuenta.",
+        "rotor": "Con el helicóptero ocurre lo mismo: su gran rotor empuja mucho aire despacio hacia abajo."
+      },
+      "symbols": {
+        "T": "empuje",
+        "air": "todo el aire por el motor, cada segundo",
+        "in": "velocidad del aire que llega, igual a la de vuelo",
+        "out": "velocidad del aire tras el motor, vista desde él",
+        "P": "potencia que recibe el aire",
+        "fuel": "combustible por segundo",
+        "core": "aire por el núcleo, 55 kg/s",
+        "B": "índice de derivación: aire por fuera por cada parte por el núcleo",
+        "eta": "rendimiento propulsivo: parte de la potencia que empuja el avión",
+        "e": "energía de movimiento del aire por kilogramo de combustible, 15,4 MJ/kg"
+      }
+    },
+    "checks": {
+      "cases": {
+        "jetengine": {
+          "small_fan": {
+            "title": "Fan pequeño: 14,7 g por kN y segundo",
+            "setting": "Índice de derivación 1,77, en tierra, todo el combustible.",
+            "reads": "La lista de motores: el JT8D-219 de Pratt & Whitney necesita al despegar 0,519 libras de combustible por hora y libra de empuje, es decir, 14,70 g/(kN·s).",
+            "why": "Comprueba lo que cuesta un fan más pequeño, en un motor al que no se ha ajustado nada: 14,86. Se permite un 5 %. El modelo no se acerca tanto a todos: otros motores de la lista se desvían hasta un 11 %."
+          },
+          "middle_fan": {
+            "title": "Fan mediano: 12,7 g por kN y segundo",
+            "setting": "Índice de derivación 3,07, en tierra, todo el combustible.",
+            "reads": "La misma lista: en el Tay 651 de Rolls-Royce son 0,450 libras por hora y libra de empuje, 12,75 g/(kN·s).",
+            "why": "Comprueba un punto entre los otros dos: 12,26, un 4 % menos. Se permite un 5 %; otros motores de la lista se desvían hasta un 11 %."
+          },
+          "cruise": {
+            "title": "En crucero: 16,9 g por kN y segundo",
+            "setting": "Índice de derivación 6, 854 km/h, todo el combustible.",
+            "reads": "La misma lista, el motor de esta página: a Mach 0,80 y 35 000 pies, 0,596 libras por hora y libra de empuje, 16,88 g/(kN·s).",
+            "why": "Muestra dónde el modelo es demasiado simple: 19,82, un 17 % de más. En altura el aire está frío y ya comprimido por la marcha, y el núcleo aprovecha mejor el combustible. Se permite un 20 %."
+          },
+          "efficiency": {
+            "title": "El 78 % de la potencia empuja",
+            "setting": "Índice de derivación 6, 854 km/h, todo el combustible.",
+            "reads": "Wikipedia, «Propulsive efficiency»: en los motores que aspiran aire, el rendimiento propulsivo es 2/(1 + v₉/v₀), con la velocidad v₉ del chorro y la de vuelo v₀.",
+            "why": "Comprueba el reparto de la potencia: la página divide el empuje por la velocidad entre la potencia y obtiene el mismo 0,78."
+          },
+          "no_fan": {
+            "title": "Sin fan: 42,0 kN",
+            "setting": "Sin fan, en tierra, todo el combustible.",
+            "reads": "NASA Glenn: el empuje depende de la cantidad de aire y de la diferencia de sus velocidades. Y la lista de motores: 25 000 libras de empuje con un índice de derivación de 6.",
+            "why": "Comprueba lo que aporta el fan en parado: √7 veces el empuje con el mismo combustible.",
+            "step": "Desde el reposo, la potencia es ½·ṁ·v² y el empuje ṁ·v, así que el empuje al cuadrado es 2·P·ṁ. Con un séptimo del aire y la misma potencia, el empuje se divide por √7: 111,2 kN entre 2,646."
+          },
+          "wake": {
+            "title": "3,56 MW quedan atrás como viento",
+            "setting": "Índice de derivación 6, 854 km/h, todo el combustible.",
+            "reads": "Wikipedia, «Propulsive efficiency»: toda propulsión de este tipo deja atrás un chorro, y su energía es la potencia del motor menos la que empuja hacia delante.",
+            "why": "Comprueba que no se pierde potencia: la página calcula el viento con la velocidad del aire respecto al suelo y obtiene los mismos 3,56 MW.",
+            "step": "La potencia es 16,00 MW, como en parado. El empuje, 52,4 kN, por 237,2 m/s son 12,44 MW. El resto queda en el aire."
+          }
+        }
+      },
+      "symbols": {
+        "jetengine_T": "empuje",
+        "jetengine_air": "todo el aire por el motor, cada segundo",
+        "jetengine_in": "velocidad del aire que llega, igual a la de vuelo",
+        "jetengine_out": "velocidad del aire tras el motor, vista desde él",
+        "jetengine_P": "potencia que recibe el aire",
+        "jetengine_fuel": "combustible por segundo",
+        "jetengine_core": "aire por el núcleo, 55 kg/s",
+        "jetengine_B": "índice de derivación: aire por fuera por cada parte por el núcleo",
+        "jetengine_eta": "rendimiento propulsivo: parte de la potencia que empuja el avión",
+        "jetengine_T0": "empuje sin fan"
+      }
+    }
+  }
+}

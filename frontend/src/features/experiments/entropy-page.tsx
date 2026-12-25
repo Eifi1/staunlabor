@@ -10,6 +10,7 @@ import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setti
 import { CoinCard } from "./entropy-coin";
 import { EntropyComputed, EntropyModel, EntropyTrick } from "./entropy-sections";
 import { BitsText, BitsView, shownSymbol, TreeView, WordChips } from "./entropy-views";
+import { CHECKS } from "./checks/entropy";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton } from "./play-controls";
@@ -88,6 +89,7 @@ export function EntropyPage() {
   return (
     <ExhibitFrame
       exhibit="entropy"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.entropy.at.cards")}</p>

@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "straingauge": {
+      "at": {
+        "step": "Sok személymérleg négy kis fémrúdon áll. Aki rálép, meghajlítja őket, de olyan kevéssé, hogy nem látszik. Minden rúdra nyúlásmérő bélyegek vannak ragasztva: vékony fémcsíkok, amelyek oda-vissza futnak, mint egy hosszú huzal.",
+        "wire": "Ha a rúd meghajlik, a felső oldala megnyúlik, és vele a fémcsík is. 75 kg alatt az elektromos ellenállása ebben a modellben 350-ről 350,26 ohmra nő. Ezt a parányi különbséget méri a mérleg.",
+        "page": "Itt a négy rúd egyikét látja, és azt a négy ellenállásból álló kapcsolást, amelynek híd a neve. Még senki sem áll rajta, a mérleg mégis 25 kg-ot mutat. Állítsa nullára, aztán állítson rá valakit."
+      },
+      "view_bar": "A mérleg egyik rúdja oldalról a nyúlásmérő bélyegekkel, fölötte a kijelző",
+      "view_bridge": "A négy ellenállásból álló híd, középen a feszültségmérővel",
+      "view_trick": "A két középpont feszültsége 0-tól 5 voltig terjedő skálán, alatta a 2,5 volt körüli rész",
+      "scene": {
+        "load": "¼ × {{mass}} kg",
+        "strain": "Nyúlás {{strain}} · 10⁻⁶",
+        "stretched": "nyújtott",
+        "squeezed": "összenyomott",
+        "caption": "Egy rúd oldalról, bal végén befogva. A hajlás erősen eltúlzott. A valóságban egymás mellé ragasztott bélyegeket egymás mögé rajzoltuk."
+      },
+      "bridge": {
+        "caption": "A híd: bal és jobb oldalon két-két ellenállás ugyanazon az elemen, köztük a feszültségmérő. A bélyegek színesek, az R₂-n lévő nyíl a beállítás."
+      },
+      "play": {
+        "title": "Állítsa nullára a mérleget",
+        "hint": "Tolja a beállítást addig, amíg az üres mérleg nullát mutat, aztán terhelje meg. Melegítse fel a hidat egyszer egy bélyeggel, egyszer néggyel.",
+        "step_on": "75 kg rá",
+        "step_off": "Lelépés",
+        "zero": "Üresen nullára",
+        "gauges": "Nyúlásmérő bélyegek a hídban",
+        "mass": "Súly a mérlegen",
+        "temp": "Hőmérséklet",
+        "trim": "R₂ beállítása",
+        "trim_hint": "Ezredekkel változtatja R₂-t.",
+        "thick": "A rúd vastagsága",
+        "thick_hint": "A mérleg ismeri a rúdját, és beszámítja a vastagságát.",
+        "shown": "Kijelzés",
+        "strain": "Nyúlás",
+        "change": "R₃ változása",
+        "bridge": "A híd feszültsége",
+        "per_kg": "Feszültség kg-onként",
+        "noise": "Az átalakító zaja",
+        "status": {
+          "empty_zero": "Senki sem áll rajta, a híd kiegyenlített: a mérleg nullát mutat.",
+          "empty_off": "Senki sem áll rajta, a mérleg mégis ennyit mutat: {{shown}} kg. A híd nincs kiegyenlítve.",
+          "right": "{{mass}} kg a fémcsíkot {{strain}} milliomoddal nyújtja meg. A híd {{mv}} mV-ot ad, a kijelzés {{shown}} kg.",
+          "offset": "A mérlegen {{mass}} kg van, a kijelzés {{shown}} kg. Már üresen is ennyit mutatna: {{empty}} kg.",
+          "curve": "A mérlegen {{mass}} kg van, a kijelzés {{shown}} kg. A híd feszültsége majdnem, de nem egészen pontosan követi a terhelést.",
+          "scale": "A mérlegen {{mass}} kg van, a kijelzés {{shown}} kg. Üresen nullát mutat, de a hőmérséklet kissé megváltoztatja, mennyi feszültséget ad egy kilogramm."
+        }
+      },
+      "model": {
+        "intro": "Ebben a modellben a négy rúd mindegyike a súly negyedét viseli. Egyik vége be van fogva, a másikat nyomja a teher. Így a felső oldala megnyúlik, az alsó pedig ugyanannyira összenyomódik.",
+        "strain": "A felső oldal hossza a bélyegnél ekkora hányaddal nő. 75 kg alatt minden rudat 184 N nyom, ez 376 milliomod. Egy egyméteres huzal így 0,38 mm-rel lenne hosszabb. Egy teljes ezredhez 200 kg kell.",
+        "girder": "Hogyan hajlik meg egy egész deszka:",
+        "wire": "A megnyújtott huzal hosszabb és vékonyabb lesz, és mindkettő növeli az ellenállását. Ha a térfogata nem változna, az ellenállás kétszer annyira nőne, mint a hossza. A konstantánnál, a bélyegek szokásos ötvözeténél, összesen szintén nagyjából a kétszerese jön ki.",
+        "gauge": "Az ellenállás arányosan k-szor annyira változik, mint a hossz. 75 kg alatt ez 350 Ω-ból 0,26 Ω, vagyis 0,075 %. További 100 g még egy milliomodot ad hozzá.",
+        "between": "Ilyen finom különbségeket közvetlenül az ellenállásról leolvasni nehéz. A híd ezért csak a különbséget méri: két ellenálláspár van ugyanazon az elemen, és a középpontjaik közötti feszültséget mérjük.",
+        "bridge": "Mindkét pár felosztja az elem 5 V-ját. Ha a bal és a jobb oldali arány egyenlő, a köztük lévő feszültség nulla, akármekkorák is az ellenállások.",
+        "count": "Ez kis nyúlásokra és kiegyenlített hídra érvényes. A négy bélyeg úgy van elhelyezve, hogy kettő megnyúlik, kettő összenyomódik, és mind egy irányba hat. 75 kg alatt egy bélyeg 0,94 mV-ot ad, négy 3,76 mV-ot.",
+        "warm": "Ha 10 fokkal melegebb lesz, az ellenállás kissé megnő, és a rúd jobban tágul, mint a rajta lévő bélyeg. Egyetlen bélyeg ezt 24,6 kg-nak jelzi, pedig senki sem áll a mérlegen. Az egy párban lévő két bélyeg egyformán melegszik: az arányuk megmarad, és az üres mérleg továbbra is nullát mutat. 75 kg alatt mindössze 12 g hiányzik.",
+        "real": "A valódi bélyegeket ráadásul ahhoz a fémhez igazítják, amelyre ragasztják őket. Ez a hatás nagy részét már magában a bélyegben megszünteti; itt nem számoltunk vele."
+      },
+      "computed": {
+        "start": "Minden képletekből következik, időlépések nélkül. Először a négy ellenállás:",
+        "ohms": "A plusz a megnyújtott bélyegekre érvényes (R₁ és R₃), a mínusz az összenyomottakra (R₂ és R₄). Az első zárójelben az is benne van, mennyivel tágul jobban a rúd, mint a bélyeg, a másodikban a melegebb fém ellenállása. R₁ ezenkívül egy ezreddel túl nagy, R₂ pedig beállítható. Azok az ellenállások, amelyek nem bélyegek, nem változnak.",
+        "display": "Így csinál a kijelző súlyt a feszültségből: elosztja azzal, amennyit egy kilogramm ad. Négy bélyeggel ez a volt 50 milliomod része.",
+        "values": "Feltételezés a rúd (24 mm széles, 9 mm vastag, a teher 45 mm-re a bélyegtől) és az az ezred, amennyivel R₁ túl nagy. A rudat úgy választottuk, hogy a rá nehezedő 50 kg egy ezreddel nyújtsa meg a bélyeget. Két bélyeggel ez egyezik egy személymérlegekbe való erőmérő cella adatlapjával: az elem minden voltjára 1,0 mV.",
+        "noise": "A HX711, egy mérlegekhez készült átalakító, az adatlapja szerint a volt 50 milliárdod részével zajos. Négy bélyeggel ez 1 g-nak felel meg, eggyel 4 g-nak. Maga az erőmérő cella kevésbé állandó: az adatlapja szerint a nullpontja 10 fokonként a méréstartomány 1 %-ával vándorol.",
+        "left_out": "Nincs a modellben: hogy a rúd melegben lágyabb lesz, és hosszú terhelés alatt kissé enged, a vezetékek, a középről elcsúszott teher, és az, hogy egy valódi személymérleg hogyan kapcsolja a négy rudat egyetlen híddá."
+      },
+      "sweet": {
+        "answer": "Hogyan mér egy digitális mérleg? Azt méri, mennyire hajlik meg egy darab fém. A hajlás megnyújt egy nyúlásmérő bélyeget, és az ellenállása megváltozik, 75 kg alatt kevesebb mint egy ezreddel. Egy négy ellenállásból álló híd ebből olyan feszültséget csinál, amely üres mérlegnél nulla.",
+        "difference": "A nulla a trükk. Egyetlen középpont feszültsége 2,5000 V-ról 2,5019 V-ra nő. Aki ezt felerősíti, a 2,5 V-ot is erősíti. A két középpont különbsége nulláról indul, így a 3,76 mV erősen felnagyítható.",
+        "zero": "Négy bélyeg sohasem teljesen egyforma. Itt az egyik egy ezreddel túl nagy, és az üres mérleg máris 25 kg-ot mutat. Ellenállás állítása helyett a mérleg egyszerűen le is vonhatja azt az értéket, amelyet üresen mér.",
+        "history": "A kapcsolást Samuel Hunter Christie tette közzé 1833-ban. Charles Wheatstone tette ismertté 1843-ban, és róla nevezik Wheatstone-hídnak. A nyúlásmérő bélyeget Edward Simmons és Arthur Ruge egymástól függetlenül találta fel az 1930-as években.",
+        "scale": "Mit mutat a mérleg, amíg a teher még zuhan:"
+      },
+      "trick": {
+        "left": "bal",
+        "right": "jobb",
+        "caption": "Fent a teljes 5 V: a két középpont egybeesik. Lent ugyanaz a tartomány 500-szorosra nagyítva, 75 kg-mal a mérlegen és négy bélyeggel."
+      },
+      "symbols": {
+        "eps": "nyúlás: ekkora hányaddal lesz hosszabb a bélyeg",
+        "F": "egy rúdra ható erő",
+        "m": "súly a mérlegen (tömeg)",
+        "g": "nehézségi gyorsulás, 9,81",
+        "L": "az erő távolsága a bélyegtől",
+        "E": "a fém merevsége (Young-modulus)",
+        "b": "a rúd szélessége",
+        "h": "a rúd vastagsága",
+        "dR": "az ellenállás változása",
+        "R0": "a terheletlen bélyeg ellenállása",
+        "k": "a bélyeg k-tényezője, körülbelül 2",
+        "U": "feszültség a két középpont között",
+        "U0": "az elem feszültsége",
+        "R1": "ellenállás bal oldalon fent",
+        "R2": "ellenállás bal oldalon lent",
+        "R3": "ellenállás jobb oldalon lent",
+        "R4": "ellenállás jobb oldalon fent",
+        "n": "a bélyegek száma a hídban",
+        "Ri": "egy bélyeg ellenállása",
+        "betaA": "a rúd hőtágulása (alumínium)",
+        "betaK": "a bélyeg hőtágulása (konstantán)",
+        "alpha": "az ellenállás növekedése fokonként",
+        "dT": "melegedés 20 °C fölé",
+        "mshown": "a kijelzett súly",
+        "eps1": "nyúlás 1 kg hatására a mérlegen"
+      }
+    },
+    "checks": {
+      "cases": {
+        "straingauge": {
+          "quarter": {
+            "title": "Egy bélyeg: 1,13 mV",
+            "setting": "90,3 kg, egy bélyeg, kiegyenlítve: 452 milliomod nyúlás.",
+            "reads": "A híd feszültsége.",
+            "why": "Egy egyetemi előadás kiszámolt példáján ellenőrzi a hidat. A forrás egyenessel számol, maga a híd 0,05 %-kal kevesebbet ad."
+          },
+          "full": {
+            "title": "Négy bélyeg: 10 mV",
+            "setting": "199,7 kg, négy bélyeg, kiegyenlítve: egy ezred nyúlás.",
+            "reads": "A híd feszültsége.",
+            "why": "Azt ellenőrzi, hogy négy bélyeg négyszer annyit ad, mint egy. Ehhez az előjeleknek jónak kell lenniük."
+          },
+          "balance": {
+            "title": "Kiegyenlítés: R₂ 350,44 Ω",
+            "setting": "Senki sem áll a mérlegen, egy bélyeg, 30 °C, R₂ 1,25 ezreddel megnövelve.",
+            "reads": "Az az R₂ ellenállás, amelynél az üres híd nullát ad.",
+            "why": "A kiegyenlítés szabályát ellenőrzi. R₁ a maga 350,35 Ω-jával túl nagy, R₃-at pedig a meleg 350,09 Ω-ra vitte.",
+            "step": "10 fok a bélyeget q = 1,000246-szorosára változtatja, ezért R₃ = 350 Ω · q = 350,09 Ω. R₄ 350 Ω-os. A szabályból R₂ = 350,35 Ω · 350,09 / 350 = 350,44 Ω következik."
+          },
+          "cell": {
+            "title": "Személymérleg cellája: 1,0 mV/V",
+            "setting": "200 kg, vagyis 50 kg minden rúdon, két bélyeg.",
+            "reads": "A híd feszültsége az elem voltjaira vetítve.",
+            "why": "A feltételezett rudat egy valódi alkatrészen ellenőrzi. Az adatlap felfelé és lefelé 0,1 mV/V eltérést enged."
+          },
+          "bar": {
+            "title": "75 kg 376 milliomoddal nyújt",
+            "setting": "75 kg a mérlegen, a rúd 9 mm vastag.",
+            "reads": "A nyúlás a bélyegnél.",
+            "why": "A nyúlás képletét ellenőrzi a fémben ébredő mechanikai feszültségen át.",
+            "step": "183,9 N 45 mm távolságból 8,27 N·m nyomatékkal hajlít. A 0,324 cm³-es keresztmetszeti tényezővel osztva ez 25,5 MPa, 68 GPa-lal osztva 376 milliomod."
+          },
+          "warm": {
+            "title": "10 fokkal melegebb: 24,6 kg",
+            "setting": "Senki sem áll a mérlegen, egy bélyeg, 20 °C-on kiegyenlítve, most 30 °C.",
+            "reads": "Amit az üres mérleg mutat.",
+            "why": "Azt ellenőrzi, mit csinál a melegből egyetlen bélyeg.",
+            "step": "Fokonként az ellenállás 8 milliomoddal nő, és még kétszer annyi milliomoddal, amennyivel az alumínium jobban tágul a konstantánnál, vagyis kétszer 8,3-del. Ezzel a q tényezővel kiszámoljuk a híd feszültségét, és elosztjuk azzal, amennyit 1 kg ad."
+          }
+        }
+      },
+      "symbols": {
+        "straingauge_eps": "nyúlás: ekkora hányaddal lesz hosszabb a bélyeg",
+        "straingauge_F": "egy rúdra ható erő",
+        "straingauge_L": "az erő távolsága a bélyegtől",
+        "straingauge_E": "a fém merevsége (Young-modulus)",
+        "straingauge_b": "a rúd szélessége",
+        "straingauge_h": "a rúd vastagsága",
+        "straingauge_k": "a bélyeg k-tényezője, körülbelül 2",
+        "straingauge_U": "feszültség a két középpont között",
+        "straingauge_U0": "az elem feszültsége",
+        "straingauge_R1": "ellenállás bal oldalon fent",
+        "straingauge_R2": "ellenállás bal oldalon lent",
+        "straingauge_R3": "ellenállás jobb oldalon lent",
+        "straingauge_R4": "ellenállás jobb oldalon fent",
+        "straingauge_betaA": "a rúd hőtágulása (alumínium)",
+        "straingauge_betaK": "a bélyeg hőtágulása (konstantán)",
+        "straingauge_alpha": "az ellenállás növekedése fokonként",
+        "straingauge_dT": "melegedés 20 °C fölé",
+        "straingauge_mshown": "a kijelzett súly",
+        "straingauge_eps1": "nyúlás 1 kg hatására a mérlegen",
+        "straingauge_S": "a rúd keresztmetszeti tényezője hajlításra",
+        "straingauge_q": "ennyiszeresére nő a meleg bélyeg ellenállása"
+      }
+    }
+  }
+}

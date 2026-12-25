@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "siren": {
+      "notes": "do,do♯,ré,ré♯,mi,fa,fa♯,sol,sol♯,la,la♯,si",
+      "at": {
+        "disc": "Devant vous tourne un disque percé d’anneaux de trous. Tenez la buse contre un anneau : un jet d’air souffle à travers les trous qui passent, et le disque siffle. S’il tourne plus vite, le son monte.",
+        "chord": "Quatre anneaux ont 24, 30, 36 et 48 trous. Soufflez sur les quatre à la fois : vous entendez un accord majeur. Reste-t-il un accord majeur quand le disque tourne deux fois plus vite ?"
+      },
+      "view_disc": "Le disque vu de face avec ses anneaux de trous ; soufflé : {{holes}} trous",
+      "view_spectrum": "En haut, l’ouverture de la buse au fil du temps ; en bas, les raies du son selon la fréquence",
+      "view_trick": "Les sons des quatre anneaux selon la vitesse, les deux axes logarithmiques : quatre droites parallèles",
+      "play": {
+        "title": "Souffler sur la sirène",
+        "hint": "Choisissez un anneau ou faites glisser la buse d’anneau en anneau, et faites tourner le disque plus vite ou plus lentement. Que devient l’accord ?",
+        "caption": "Le disque vu de face, dessiné {{slow}} fois plus lentement qu’il ne tourne. En haut, la buse sur son anneau ; elle s’allume dans la mesure où un trou l’ouvre. À l’intérieur, l’anneau de Seebeck aux intervalles inégaux.",
+        "blow": "Buse sur",
+        "ring": "{{holes}} trous",
+        "seebeck_ring": "{{holes}} (Seebeck)",
+        "chord": "Accord : les quatre",
+        "speed": "Vitesse",
+        "speed_hint": "Tours par minute. Les disques de Seebeck tournaient 6 à 12 fois par seconde, 360 à 720 par minute ; la page commence à 660.",
+        "sound_hint": "Joue les raies des anneaux soufflés en sons sinusoïdaux purs, chacune aussi forte que sa part de la plus forte, de {{low}} à {{high}} Hz.",
+        "volume": "Volume",
+        "tone": "Son",
+        "turns": "Tours par seconde",
+        "lower": "Raie du son grave, part de celle de l’aigu",
+        "status": {
+          "one": "{{hz}} Hz : {{note}}, {{cents}} cents",
+          "seebeck": "{{hz}} Hz ({{note}}) et, une octave plus bas, la répétition du motif, {{low}} Hz ({{below}})",
+          "chord": "{{notes}} : de {{low}} à {{high}} Hz"
+        },
+        "verdict": "Un accord majeur à toute vitesse. Chaque anneau siffle trous fois tours, et les quatre sont toujours dans le rapport 24 : 30 : 36 : 48, soit 4 : 5 : 6 : 8. Si le disque tourne plus vite, les quatre sons montent du même facteur ; deux fois plus vite, chacun monte d’une octave.",
+        "third": "Tierce majeure, 30 : 24",
+        "fifth": "Quinte, 36 : 24",
+        "ratio": "Octave, 48 : 24"
+      },
+      "spectrum": {
+        "time": "En haut, les bouffées sur {{ms}} ms",
+        "axis": "Fréquence (Hz)",
+        "caption": "En haut, l’ouverture de la buse sur deux répétitions du motif ; en bas, les raies du son, chacune aussi haute que sa part de la plus forte, dans la couleur de son anneau. En tirets, le spectre d’une seule bouffée : les raies se tiennent dessous."
+      },
+      "change": {
+        "title": "Changer le disque",
+        "hint": "La largeur du trou et de la buse, et l’inégalité des intervalles sur l’anneau de Seebeck.",
+        "hole": "Largeur du trou, part du pas",
+        "hole_hint": "La page prend un cinquième, comme les trous de Seebeck d’environ 2° tous les 10°. À la moitié, trou et plein sont aussi larges.",
+        "nozzle": "Largeur de la buse, part du pas",
+        "nozzle_hint": "Un dixième sur la page. À 0, chaque bouffée est un rectangle ; avec trou et buse chacun d’un demi-pas, un triangle.",
+        "shift": "Anneau de Seebeck : un intervalle sur deux plus court de",
+        "shift_hint": "En part du pas. Chez Seebeck : 9½° et 10½° font 5 %, 9° et 11° font 10 %, 5° et 7° un sixième.",
+        "open": "Bouffée, part du temps",
+        "lower": "Anneau de Seebeck : raie du son grave"
+      },
+      "model": {
+        "intro": "Chaque trou qui passe devant la buse laisse passer une brève bouffée d’air. Un anneau de N trous sur un disque qui fait n tours par seconde laisse passer N · n bouffées par seconde : c’est la fréquence du son. L’anneau de 24 trous à 11 tours par seconde donne 264 bouffées, un son de 264 Hz.",
+        "tone": "La fréquence du son : trous fois tours par seconde. La sirène E 57, à 9 ouvertures, hurle à 420 Hz à 2800 tours par minute, de même que l’anneau de 36 trous à 700.",
+        "rings": "Les anneaux sont placés à des rayons dans le rapport de leurs trous : sur chaque anneau, les trous sont aussi espacés. À 11 tours par seconde, les quatre anneaux donnent 264, 330, 396 et 528 Hz.",
+        "chord": "Deux anneaux ensemble sonnent dans le rapport de leurs trous, à toute vitesse. 4 : 5 : 6 est un accord parfait majeur en intonation juste, et avec l’octave : do, mi, sol et le do suivant. La tierce majeure juste 5 : 4 mesure 386,3 cents, la quinte juste 3 : 2 702,0 cents ; au piano, 400 et 700.",
+        "puff": "La forme d’une bouffée dépend du trou et de la buse. La page prend les deux pour des fentes à bords droits : le trou large de a fois le pas entre deux trous, la buse de b. Quand le trou glisse sur la buse, elle s’ouvre régulièrement, reste ouverte et se referme. Sur le disque de la page, le trou fait un cinquième du pas et la buse un dixième, comme chez Seebeck : ses trous d’environ 2° tous les 10°, son petit tube de verre « un peu plus étroit que les trous ».",
+        "lines": "Les bouffées se répètent à chaque trou ; le son ne contient donc que des multiples de f, les harmoniques. La force du k-ième, c’est la forme de la bouffée qui la donne : sur le disque de la page 0,37, 0,28, 0,17 et 0,07 pour les quatre premiers, et le cinquième manque tout à fait, parce que cinq largeurs de trou tiennent exactement dans un pas. Avec une buse aussi étroite qu’on veut, chaque bouffée devient un rectangle ; avec trou et buse chacun d’un demi-pas, un triangle aux seuls harmoniques impairs.",
+        "seebeck": "L’anneau le plus intérieur est celui de Seebeck : 18 trous, mais un intervalle sur deux 10 % plus court et le suivant 10 % plus long, comme sur son anneau aux intervalles de 9° et 11°. Le motif ne se répète qu’après deux trous : à 11 tours, à côté des raies à 198 Hz et de leurs multiples apparaissent des raies à 99 Hz et à leurs multiples impairs.",
+        "pairs": "Les raies de l’anneau de Seebeck, aux multiples de la moitié de la fréquence. Avec le trou et la buse de la page, la raie à 99 Hz n’a que 17,5 % de l’intensité de la raie à 198 Hz ; avec des intervalles inégaux de 5 % (les 9½° et 10½° de Seebeck), 8,5 %, avec un sixième (5° et 7°), 31,8 %.",
+        "ear": "Qu’entendait Seebeck ? Sur les anneaux aux intervalles inégaux, les deux sons à la fois, à une octave : à 9½° et 10½° l’aigu plus fort, à 9° et 11° le grave un peu plus fort, à 5° et 7° le grave beaucoup plus fort – bien que sa raie soit bien plus faible que celle de l’aigu. La répétition se trouve aussi dans les raies impaires au-dessus : celle à 297 Hz est plus de deux fois plus forte que celle à 99 Hz. Ohm soutenait au contraire qu’un son ne s’entend que là où se tient une raie. Ce que l’oreille fait des raies, la page ne le calcule pas."
+      },
+      "symbols": {
+        "f": "fréquence du son, bouffées par seconde",
+        "N": "nombre de trous de l’anneau",
+        "n": "tours du disque par seconde",
+        "f_N": "son de l’anneau de N trous",
+        "A_k": "intensité de la k-ième raie, en part de la bouffée grande ouverte",
+        "k": "numéro de la raie : 1 le fondamental, 2 le premier harmonique supérieur …",
+        "a": "largeur du trou, en part du pas entre deux trous",
+        "b": "largeur de la buse, de même",
+        "f_k": "fréquence de la k-ième raie",
+        "A_m": "intensité de la m-ième raie de l’anneau de Seebeck",
+        "m": "numéro de la raie, en moitiés de la fréquence",
+        "G": "spectre d’une seule bouffée : max(a, b) · sinc(πνa) · sinc(πνb), ν en cycles par pas",
+        "eps": "un intervalle sur deux plus court de cette part du pas, le suivant plus long",
+        "f_m": "fréquence de la m-ième raie",
+        "q": "numéro du son en demi-tons, compté depuis do0 ; la4 vaut 69",
+        "c": "écart à la note la plus proche",
+        "rpm_unit": "tr/min"
+      },
+      "computed": {
+        "system": "La page n’a besoin d’aucune boucle dans le temps : son, raies et noms sont des formules fermées, calculées dans votre navigateur avec les mêmes formules que le moteur de calcul de la page. Les raies sont la série de Fourier de l’ouverture de la buse : un trapèze par trou.",
+        "note": "Le nom d’un son : q compte les demi-tons depuis do0 ; la4, à 440 Hz, vaut 69. L’entier le plus proche donne la note, le reste en centièmes les cents. 264 Hz, c’est do4 et 15,6 cents plus haut, 330 Hz mi4 et 2,0 cents plus haut.",
+        "sound": "Le son : une sinusoïde par raie, aussi forte que sa part de la plus forte ; pour un anneau, les huit premières raies, pour l’anneau de Seebeck seize. Le haut-parleur les joue de 20 à 4000 Hz.",
+        "drawing": "Le dessin tourne 40 fois plus lentement que le disque : sinon, à chaque image plusieurs trous passeraient devant la buse, et l’œil ne verrait qu’un voile. La buse s’allume dans la mesure où elle est ouverte.",
+        "left_out": "Laissé de côté : la forme ronde du trou et de la buse, qui s’ouvrent et se ferment plus doucement que des bords droits ; comment une bouffée devient un son dans la salle, la salle elle-même et la force avec laquelle l’oreille entend chaque raie ; la quantité d’air d’une bouffée ; le démarrage et l’arrêt du disque."
+      },
+      "sweet": {
+        "trick": "L’astuce : un son est ici un comptage, des bouffées par seconde. Si le disque tourne plus vite, les quatre comptages croissent du même facteur, et leurs rapports restent 24 : 30 : 36 : 48. L’oreille entend les rapports comme des intervalles : l’accord reste majeur, seulement plus aigu.",
+        "numbers": "À 5 tours par seconde, l’accord sonne à 120, 150, 180 et 240 Hz ; à 22, à 528, 660, 792 et 1056 Hz, une octave au-dessus de l’accord à 11 : chaque fois 4 : 5 : 6 : 8.",
+        "sources": "En 1841, August Seebeck, à Dresde, perça 12 à 120 trous dans des disques de carton, les fit tourner 6 à 12 fois par seconde et souffla dessus avec un petit tube de verre. La sirène tient son nom de Charles Cagniard de la Tour, qui en construisit une améliorée en 1819."
+      },
+      "trick": {
+        "turns": "Tours par seconde, logarithmique",
+        "caption": "Les sons des quatre anneaux selon la vitesse, les deux axes logarithmiques : quatre droites parallèles. Leur écart est l’intervalle, le même à toute vitesse."
+      }
+    },
+    "checks": {
+      "cases": {
+        "siren": {
+          "ports": {
+            "title": "La E 57 : 420 Hz",
+            "setting": "L’anneau de 36 trous à 700 tours par minute : quatre fois plus de trous que la E 57 n’a d’ouvertures, au quart de sa vitesse.",
+            "reads": "La hauteur d’une sirène en hertz est le nombre de tours par seconde multiplié par le nombre de ses ouvertures. La sirène E 57, à 9 ouvertures, hurle à 420 Hz à 2800 tours par minute.",
+            "why": "Vérifie la formule de base sur une vraie sirène : 9 × 2800/60 = 420 Hz. L’anneau de 36 trous de la page donne le même son à 700 tours par minute – seules comptent les bouffées par seconde."
+          },
+          "tone": {
+            "title": "Le son de la page : 264 Hz",
+            "setting": "L’anneau de 24 trous à 11 tours par seconde, le départ de la page.",
+            "reads": "La hauteur d’une sirène est la fréquence des bouffées d’air à travers les ouvertures d’un disque en rotation. Les disques de Seebeck faisaient d’ordinaire 6 à 12 tours par seconde, soufflés par un petit tube de verre un peu plus étroit que les trous.",
+            "why": "À la main : 24 trous fois 11 tours font 264 bouffées par seconde, un son de 264 Hz."
+          },
+          "chord": {
+            "title": "La tierce majeure : 5 : 4",
+            "setting": "Les quatre anneaux à la fois, à 22 tours par seconde, deux fois plus vite qu’au départ.",
+            "reads": "En intonation juste, un accord majeur est dans le rapport 4 : 5 : 6. Un disque de sirène aux anneaux de 24, 27, 30, 32, 36, 40, 45 et 48 trous joue une gamme majeure : divisés par 24, 1, 9/8, 5/4, 4/3, 3/2, 5/3, 15/8, 2.",
+            "why": "Vérifie que l’intervalle ne dépend pas de la vitesse : à 22 tours aussi, l’anneau de 30 trous sonne exactement 5/4 fois plus haut que celui de 24, 660 Hz contre 528 Hz."
+          },
+          "pulse": {
+            "title": "Une buse étroite : des bouffées rectangulaires",
+            "setting": "L’anneau de 24 trous, les trous larges d’un cinquième du pas, la buse aussi étroite qu’on veut.",
+            "reads": "Un train d’impulsions rectangulaires de rapport cyclique d et de hauteur A a la série de Fourier A·d + (2A/π) · Σ (1/n) · sin(πnd) · cos(nωt).",
+            "why": "Vérifie les raies : avec une buse aussi étroite qu’on veut, chaque bouffée est un rectangle avec d = 0,2, et la troisième raie vaut (2/π) · sin(0,6π)/3 = 0,2018."
+          },
+          "triangle": {
+            "title": "Moitié moins larges : des bouffées triangulaires",
+            "setting": "L’anneau de 24 trous, trou et buse chacun larges d’un demi-pas.",
+            "reads": "Le son d’une sirène mécanique est une onde triangulaire : les ouvertures s’ouvrent et se ferment régulièrement, et le son a des harmoniques aux multiples impairs du fondamental. Une onde triangulaire n’a que des harmoniques impairs ; leurs amplitudes décroissent comme le carré de leur numéro.",
+            "why": "Vérifie la forme de la bouffée : trou et buse larges chacun d’un demi-pas ouvrent la buse en triangles sans pause. La deuxième raie manque, la troisième a 1/9 de l’intensité de la première."
+          },
+          "seebeck": {
+            "title": "L’anneau de Seebeck : la raie du son grave est faible",
+            "setting": "L’anneau de Seebeck de 18 trous, un intervalle sur deux 10 % plus court et le suivant 10 % plus long, comme ses 9° et 11° ; trou et buse de la page.",
+            "reads": "Seebeck plaça quatre anneaux sur un disque : 18 trous tous les 20°, 36 tous les 10°, 36 espacés alternativement de 9½° et 10½° et 36 alternativement de 9° et 11°. Les deux derniers donnaient les deux sons à la fois, à une octave l’un de l’autre. Sur celui de 9° et 11°, il jugea le grave un peu plus fort que l’aigu ; ses trous mesuraient environ 2°.",
+            "why": "Vérifie les raies d’un motif qui ne se répète qu’après deux trous : la raie du son grave n’a que 17,5 % de l’intensité de celle de l’aigu – et pourtant Seebeck entendit le grave un peu plus fort.",
+            "step": "La page calcule les raies à partir du spectre d’une seule bouffée et du facteur |cos(πm(1 − ε)/2)| pour les deux trous d’un motif. Le cas les calcule sans l’un ni l’autre : il pose les bouffées en trapèzes sur les deux pas du motif et somme leurs coefficients de Fourier sur 100 000 points. Seebeck donne ce qu’il entendit, pas les raies."
+          }
+        }
+      },
+      "symbols": {
+        "siren_f": "fréquence du son, bouffées par seconde",
+        "siren_N": "nombre de trous de l’anneau ; pour la E 57, ses ouvertures",
+        "siren_n": "tours par seconde",
+        "siren_f30": "son de l’anneau de 30 trous",
+        "siren_f24": "son de l’anneau de 24 trous",
+        "siren_An": "intensité de la n-ième raie, en part de la bouffée grande ouverte",
+        "siren_line": "numéro de la raie : 1 le fondamental, 2 le premier harmonique supérieur …",
+        "siren_d": "rapport cyclique : part du temps que dure une bouffée, ici la largeur du trou",
+        "siren_Am": "intensité de la m-ième raie de l’anneau de Seebeck",
+        "siren_m": "numéro de la raie, en moitiés de la fréquence du son aigu",
+        "siren_g": "ouverture de la buse, x pas après le premier trou du motif",
+        "siren_x": "chemin du disque devant la buse, en pas entre deux trous"
+      }
+    }
+  }
+}

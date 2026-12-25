@@ -1,0 +1,169 @@
+{
+  "experiments": {
+    "whalesong": {
+      "at": {
+        "deep": "Au fond de la mer se trouve une couche où le son est le plus lent : le canal sonore profond, dit aussi canal SOFAR. Aux latitudes moyennes, il est à quelque 800 à 1000 m de profondeur.",
+        "bent": "Ce qui en part peu incliné n’en ressort plus. Si le son monte, l’eau plus chaude le recourbe ; s’il descend, la pression plus forte le recourbe. Il ne touche donc ni les vagues ni le fond.",
+        "page": "Ici, une source envoie des rayons sonores dans une mer profonde de 5000 m. Vous choisissez sa profondeur, la chaleur de l’eau en surface et le rayon que vous suivez."
+      },
+      "view_sea": "À gauche, la vitesse du son selon la profondeur, la plus faible au niveau du canal. À droite, la mer en coupe : des rayons sonores oscillent autour de cette profondeur, les plus raides finissent à la surface ou au fond.",
+      "view_spread": "Comment le son faiblit avec la distance : bien plus lentement dans le canal que pour une onde sphérique.",
+      "scene": {
+        "speed": "Vitesse du son",
+        "rays": "Rayons sonores partis de {{depth}} m",
+        "followed": "le rayon suivi",
+        "kept": "reste dans le canal",
+        "lost": "touche la surface ou le fond",
+        "axis": "son le plus lent"
+      },
+      "chart": {
+        "channel": "dans le canal",
+        "sphere": "en onde sphérique",
+        "caption": "Ce qui reste du son présent à 1 m, selon la distance, calculé pour une source à 1000 m de profondeur. Les deux axes vont par puissances de dix."
+      },
+      "play": {
+        "title": "Le son dans la mer profonde",
+        "hint": "Suivez un rayon et inclinez-le davantage jusqu’à ce qu’il quitte le canal. Placez ensuite la baleine là où elle chante vraiment.",
+        "caption": "Les points montrent où se trouve le son, dix fois plus vite qu’en réalité. La mer est dessinée bien trop haute : 150 km de large et seulement 5 km de profondeur. Un rayon qui touche la surface ou le fond s’arrête ici.",
+        "place": "Le son part",
+        "place_whale": "de la baleine, à 30 m",
+        "place_channel": "du canal, à 1000 m",
+        "place_own": "de votre profondeur",
+        "source": "Profondeur de la source",
+        "source_hint": "Les baleines bleues appellent le plus souvent à moins de 30 m de profondeur. Le repère est à 1000 m, près de la profondeur où le son est ici le plus lent.",
+        "launch": "Angle du rayon suivi",
+        "launch_hint": "Mesuré depuis l’horizontale, positif vers le bas. À 0°, le rayon part à l’horizontale.",
+        "surface": "Eau à la surface",
+        "surface_hint": "En profondeur, l’eau est ici toujours à 2 °C. Plus elle est chaude en haut, plus le canal est profond et plus les rayons qu’il retient sont raides.",
+        "range": "Distance de l’auditeur",
+        "range_hint": "De 100 à 15 000 km. Ici, la mer est la même tout au long du trajet.",
+        "axis_tile": "Son le plus lent à",
+        "slowest_tile": "Vitesse à cet endroit",
+        "limit_tile": "Rayon le plus raide qui reste",
+        "share_tile": "Part qui reste dans le canal",
+        "foot_tile": "Le canal descend jusqu’à",
+        "swing_tile": "Une montée et descente",
+        "lead_tile": "Avance du rayon suivi",
+        "full_tile": "Canal rempli dès",
+        "travel_tile": "Durée du trajet",
+        "times_tile": "Plus fort qu’une onde sphérique",
+        "status": {
+          "cold": "Dans cette mer froide, le son est le plus lent à la surface : il n’y a pas de canal profond, et tous les rayons se courbent vers le haut.",
+          "fast": "À cette profondeur, le son est aussi rapide qu’au bord du canal, ou plus : aucun rayon parti d’ici n’y reste.",
+          "graze": "Le rayon suivi frôle tout juste le bord du canal.",
+          "lost_surface": "Le rayon suivi heurte la surface après {{km}} km.",
+          "lost_bottom": "Le rayon suivi heurte le fond après {{km}} km.",
+          "straight": "Le rayon suivi va tout droit : à cette profondeur, rien ne le courbe.",
+          "kept": "Le rayon suivi oscille entre {{upper}} et {{lower}} m de profondeur, une montée et descente en {{swing}} km.",
+          "channel": "D’ici, les rayons jusqu’à {{limit}}° restent dans le canal, soit {{share}} % du son.",
+          "not_full": "À {{km}} km, il n’a pas encore rempli le canal.",
+          "heard": "À {{km}} km, il arrive au bout de {{min}} minutes, dans ce modèle {{times}} fois plus fort qu’une onde sphérique."
+        }
+      },
+      "sweet": {
+        "trick": "Le son se courbe toujours vers l’endroit où il est plus lent, comme un chariot dont une roue entre dans le sable. Dans le canal, il est plus rapide en haut comme en bas, et chaque courbe le ramène donc. Rien ne se perd aux vagues ni au fond, et le son ne s’étale plus que sur les côtés, plus vers le haut ni le bas. C’est ainsi que le son émis dans le canal porte très loin. Une baleine appelle de plus haut : depuis 30 m de profondeur, dans ce modèle, 5 % seulement du son restent entièrement dans le canal. Les modèles de propagation pour les baleines bleues au large de l’Antarctique donnent jusqu’à 1700 km.",
+        "numbers": "Une onde sphérique est quatre fois plus faible quand le trajet double, le son dans le canal rempli seulement deux fois. À 1000 km, cela fait 125 fois dans ce modèle.",
+        "order": "Et qui fait le détour arrive en premier : le rayon parti à 8° oscille loin vers le haut et le bas, dans une eau où le son est plus rapide. Après 1000 km, il a 0,42 s d’avance sur le son qui va tout droit au milieu. Une détonation lointaine arrive donc en une suite de coups qui se pressent et s’arrêtent net."
+      },
+      "model": {
+        "intro": "Le modèle : une mer à fond plat à 5000 m, aux mêmes couches partout. Le son y va comme un rayon, et celui qui touche la surface ou le fond ne compte plus.",
+        "mackenzie": "La vitesse du son dans l’eau de mer, selon la formule de Mackenzie de 1981 pour 35 pour mille de sel. Elle croît avec la chaleur, et avec la profondeur, car la pression y augmente.",
+        "warmth": "La température baisse vers le fond, jusqu’à 2 °C. Cette courbe et ses 500 m sont supposés pour cette page, choisis pour que le canal soit à peu près à la bonne profondeur.",
+        "water_numbers": "Avec 15 °C à la surface, le son y va à 1507 m/s. Plus bas, il fait plus froid et il est plus lent, jusqu’à 1482 m/s à 939 m. Ensuite l’eau est presque aussi froide partout, la pression l’emporte, et au fond il y a 1543 m/s. Sous 3,9 °C à la surface, le canal profond disparaît dans ce modèle ; dans la vraie mer aussi, il remonte vers les pôles jusqu’à la surface.",
+        "snell": "La loi de la réfraction de Snell : le long d’un rayon, ce rapport ne change pas. S’il entre dans une eau où le son est plus rapide, le cosinus doit croître, et le rayon s’aplatit jusqu’à faire demi-tour.",
+        "snell_numbers": "Le rayon parti à 8° de 1000 m de profondeur fait demi-tour à 181 m et à 2278 m. Il lui faut 49 km pour une montée et descente.",
+        "limit": "Le rayon le plus raide qui reste encore fait demi-tour juste à la surface. (Si le son est plus lent au fond qu’en haut, c’est la vitesse au fond qui compte.)",
+        "limit_numbers": "Depuis 1000 m, c’est 10,4°. Tout ce qui est moins incliné reste entre la surface et 2897 m : 18 % du son, autant que le sinus de l’angle.",
+        "spread": "Ce que le son a encore de force : (1) réparti sur une sphère, (2) réparti sur la paroi d’un cylindre aussi haut que le canal. La seconde formule est déduite et vaut en moyenne sur la hauteur du canal.",
+        "spread_numbers": "Les deux donnent la même chose à 8 km ; ensuite, le canal l’emporte.",
+        "whale": "Une baleine ne chante pas dans le canal. La plupart des appels de baleines bleues marquées venaient de moins de 30 m de profondeur. De là, seuls les rayons jusqu’à 2,9° restent ici sans rien toucher, 5 % du son. Ils plongent à travers tout le canal et remontent au bout de 52,5 km. La vraie mer a de telles zones, où l’on entend de nouveau une source lointaine, tous les 50 à 60 km.",
+        "real": "Jusqu’où l’on entend vraiment : au large de l’Antarctique, des baleines bleues qui appelaient ont été localisées jusqu’à 200 km, et les modèles de propagation donnent jusqu’à 1700 km au printemps. Les humains sont allés plus loin : en 1991, un navire près de l’île Heard, dans le sud de l’océan Indien, a émis des sons de 57 Hz ; on les a reçus aux Bermudes et près de Seattle, à quelque 18 000 km, au bout de trois heures et demie.",
+        "jet": "La lumière aussi se laisse retenir ainsi, mais à une limite nette :"
+      },
+      "computed": {
+        "system": "Chaque rayon commence avec sa profondeur et son angle. De là, la page le prolonge par pas de 100 m, avec la méthode de Runge et Kutta.",
+        "ray": "Le rayon avance dans sa direction, et la direction tourne vers l’endroit où le son est plus lent. Cela découle de la loi de Snell.",
+        "swing": "Une intégrale entre les deux profondeurs où le rayon fait demi-tour dit quelle distance il lui faut pour une montée et descente. À chaque profondeur, l’angle découle de la loi de Snell.",
+        "lead": "La page trouve ces profondeurs en coupant sans cesse en deux. La même intégrale sur le temps dit de combien un rayon devance le son du milieu.",
+        "left_out": "Laissés de côté : les rayons qui touchent la surface ou le fond sont en réalité renvoyés et perdent chaque fois un peu de son. L’eau elle-même en absorbe très peu, 5 décibels sur 18 000 km à 57 Hz dans l’Atlantique. Les mers changent en route, ont des tourbillons, des îles et leur propre bruit, qui décide si l’on entend encore la baleine. La force vaut pour tous les rayons ensemble ; pour un seul, les chercheurs de l’île Heard comptaient avec une perte de 135 décibels sur 18 000 km, seulement dix fois mieux environ qu’une onde sphérique. Et les rayons sont une image grossière : à 25 Hz, la hauteur d’une baleine bleue, une onde sonore est longue de 60 m."
+      },
+      "symbols": {
+        "c": "vitesse du son",
+        "T": "température de l’eau",
+        "z": "profondeur",
+        "T0": "température à la surface",
+        "theta": "angle du rayon avec l’horizontale",
+        "thetam": "angle le plus raide qui reste dans le canal",
+        "c0": "vitesse du son à la surface",
+        "cs": "vitesse du son à la source",
+        "I": "force du son, comparée à celle à 1 m",
+        "r": "distance à la source",
+        "D": "hauteur du canal",
+        "x": "chemin vers le large",
+        "s": "chemin le long du rayon",
+        "L": "distance d’une montée et descente",
+        "turns": "profondeurs où le rayon fait demi-tour, en haut et en bas"
+      }
+    },
+    "checks": {
+      "cases": {
+        "whalesong": {
+          "mackenzie": {
+            "title": "Le son à 25 °C et 1000 m : 1550,744 m/s",
+            "setting": "La formule seule, avec 25 °C, 35 pour mille de sel et 1000 m. Le bouton met 25 °C à la surface ; à 1000 m, la mer de la page est plus froide.",
+            "reads": "Wikipédia, d’après Mackenzie : pour 25 °C, 35 pour mille et 1000 m, la formule donne 1550,744 m/s.",
+            "why": "Vérifie tous les coefficients de la formule sur laquelle repose chaque rayon."
+          },
+          "axis": {
+            "title": "Le canal est à 800 à 1000 m",
+            "setting": "15 °C à la surface, la source à 1000 m.",
+            "reads": "Discovery of Sound in the Sea : aux latitudes moyennes, le son est le plus lent à quelque 800 à 1000 m.",
+            "why": "Vérifie si les couches supposées correspondent à une vraie mer. La page donne 939 m, comparés au milieu de l’intervalle, 900 m."
+          },
+          "zone": {
+            "title": "La baleine reparaît tous les 50 à 60 km",
+            "setting": "La baleine à 30 m, le rayon horizontal, 15 °C à la surface.",
+            "reads": "Discovery of Sound in the Sea : tous les 50 à 60 km, le son redevient plus fort à la profondeur de la source.",
+            "why": "Vérifie les courbes des rayons sur une grandeur mesurée. La page donne 52,5 km, comparés au milieu de l’intervalle, 55 km."
+          },
+          "heard": {
+            "title": "De l’île Heard à l’Atlantique Nord : 2,32 heures",
+            "setting": "12 500 km de distance, 15 °C à la surface.",
+            "reads": "Munk et d’autres : le mont sous-marin Krylov, dans l’est de l’Atlantique Nord, est à 12 500 km et 2,32 heures de son de l’île Heard.",
+            "why": "Vérifie la vitesse dans le canal sur un trajet à travers deux océans. La page suppose une mer partout pareille et donne 140,6 minutes au lieu de 139,2."
+          },
+          "limit": {
+            "title": "Le rayon le plus raide qui reste : 10,4°",
+            "setting": "La source à 1000 m, 15 °C à la surface.",
+            "reads": "Wikipédia : le canal descend jusqu’à l’endroit où le son est aussi rapide qu’au lieu le plus rapide au-dessus de son milieu. La loi de Snell dit comment l’angle d’un rayon change en route.",
+            "why": "Vérifie quels rayons sont retenus.",
+            "step": "À la surface, le rayon doit être juste horizontal, son cosinus vaut donc 1. Selon la loi de Snell, le cosinus à la source est alors le rapport des deux vitesses, 1481,9 à 1506,7."
+          },
+          "gain": {
+            "title": "À 1000 km, 125 fois plus fort",
+            "setting": "La source à 1000 m, 15 °C à la surface, 1000 km de distance.",
+            "reads": "Un cours de la Marine américaine : quand le son ne peut plus aller vers le haut ni le bas, il s’étale comme un cylindre et non comme une sphère.",
+            "why": "Vérifie ce que le canal apporte.",
+            "step": "Du son d’une sphère, la part sin θm reste dans le canal. Elle se répartit sur la paroi du cylindre 2πrD au lieu de la sphère 4πr². Le rapport est 2r · sin θm / D, avec D = 2897 m, la profondeur où le son est aussi rapide qu’à la surface."
+          }
+        }
+      },
+      "symbols": {
+        "whalesong_c": "vitesse du son",
+        "whalesong_T": "température de l’eau",
+        "whalesong_z": "profondeur",
+        "whalesong_za": "profondeur où le son est le plus lent",
+        "whalesong_L": "distance d’une montée et descente",
+        "whalesong_theta": "angle du rayon avec l’horizontale",
+        "whalesong_t": "durée du trajet du son",
+        "whalesong_r": "distance à la source",
+        "whalesong_ca": "vitesse du son au milieu du canal",
+        "whalesong_thetam": "angle le plus raide qui reste dans le canal",
+        "whalesong_cs": "vitesse du son à la source",
+        "whalesong_c0": "vitesse du son à la surface",
+        "whalesong_times": "combien de fois plus fort qu’une onde sphérique",
+        "whalesong_D": "hauteur du canal"
+      }
+    }
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "soundbeam": {
+      "at": {
+        "row": "Huit haut-parleurs sont alignés et jouent le même son. Aucun ne tourne. Pourtant, la rangée peut envoyer le son là où vous êtes assis, et à côté il devient faible.",
+        "delay": "Pour cela, chacun commence un tout petit peu après son voisin, d’une fraction de millième de seconde. Cherchez le retard qui rend le son fort à votre place."
+      },
+      "view_waves": "Vu d’en haut : la rangée de haut-parleurs, devant elle les ondes de leur son et votre place",
+      "view_directions": "Courbe : combien de son part dans chaque direction, de 90 degrés à gauche à 90 degrés à droite",
+      "view_arrows": "Huit flèches mises bout à bout, pour trois directions : droites, courbées, refermées en anneau",
+      "play": {
+        "title": "Visez la place",
+        "hint": "Déplacez le retard jusqu’à ce que le faisceau atteigne la tête. Un toucher dans l’image change votre place.",
+        "take_aim": "Viser",
+        "together": "Tous ensemble",
+        "delay": "Retard par haut-parleur",
+        "delay_hint": "Plus : chacun commence après son voisin de gauche. Moins : avant.",
+        "seat": "Votre place",
+        "seat_hint": "0° est droit devant la rangée, plus est à droite.",
+        "tone": "Son",
+        "tone_hint": "Une onde mesure {{cm}} cm.",
+        "spacing": "Écart entre haut-parleurs",
+        "speakers": "Nombre de haut-parleurs",
+        "sound_hint": "Le même son, aussi fort qu’il arrive à votre place. Là où c’est le silence, vous n’entendez rien.",
+        "caption": "Vu d’en haut, 6 m de large. Clair : crêtes, sombre : creux, couleur unie : silence. En tirets : là où toutes sont en phase. Une oscillation dure ici une seconde. L’image ne montre pas que le son faiblit avec la distance. Les chiffres valent pour loin de la rangée.",
+        "chart_caption": "Ce qui arrive au loin dans chaque direction, en décibels sous le niveau entier. Triangles : toutes en phase. Point : votre place. Ce qui est plus de 40 dB au-dessous est tracé au bord inférieur.",
+        "still": "silence",
+        "aim": "Le retard vise",
+        "width": "Faisceau, de silence à silence",
+        "side": "Faisceau latéral le plus fort",
+        "gain": "À la place, contre un seul",
+        "phase": "Décalage par voisin",
+        "last": "Le dernier commence après",
+        "status": {
+          "ahead": "Droit devant, toutes les ondes arrivent en phase.",
+          "right": "À {{deg}}° à droite, toutes les ondes arrivent en phase.",
+          "left": "À {{deg}}° à gauche, toutes les ondes arrivent en phase.",
+          "many": "Dans {{n}} directions, toutes les ondes arrivent en phase.",
+          "none": "Dans aucune direction toutes les ondes n’arrivent en phase.",
+          "wide": "Nulle part devant la rangée le silence n’est complet.",
+          "seat_still": "À votre place, elles s’annulent.",
+          "seat_full": "À votre place, le son est aussi fort que cette rangée le permet.",
+          "seat_less": "À votre place, il arrive {{db}} dB de moins que si toutes étaient en phase."
+        }
+      },
+      "sweet": {
+        "answer": "Si vous êtes assis à droite devant la rangée, le chemin jusqu’à vous raccourcit un peu d’un haut-parleur au suivant. Si le plus proche commence plus tard, juste du temps qu’il faut au son pour ce petit bout, toutes les ondes arrivent en phase. Pour 30° à droite, avec 17 cm entre voisins, cela fait 8,5 cm et 248 millionièmes de seconde.",
+        "caption": "Chaque flèche est l’onde d’un haut-parleur, 1000 Hz, 17 cm entre voisins. À gauche, la direction à côté du faisceau ; à droite, ce qui reste de huit. Dans le faisceau, toutes les flèches pointent pareil. À côté, chacune est tournée par rapport à la précédente : à 7,2°, il reste la longueur en tirets, 5,1. À 14,6°, l’anneau se referme et c’est le silence.",
+        "pitch": "La direction du faisceau ne dépend pas de la hauteur du son : le retard compense un chemin. Sa largeur, si. Visé droit devant, un son de 1000 Hz se tait à 14,6°, une octave plus haut déjà à 7,2°. Un son de 200 Hz est trop grave pour cette rangée : il part presque sans être concentré, et à 30° de côté il ne manque que 2 dB.",
+        "apart": "Les sons aigus, eux, amènent un second faisceau. Si la rangée vise 30° à droite à 2000 Hz, il en part autant à 31° à gauche, car les ondes s’accordent aussi quand elles sont décalées d’une oscillation entière. Tant que les haut-parleurs sont à moins d’une demi-longueur d’onde l’un de l’autre, le modèle n’a jamais plus d’un faisceau."
+      },
+      "model": {
+        "intro": "Le calcul vaut pour une place éloignée, à de nombreuses longueurs de rangée. Là, les chemins depuis tous les haut-parleurs courent côte à côte.",
+        "way": "Voilà de combien le chemin depuis le voisin de droite est plus court si vous êtes assis sous l’angle θ, à droite de l’axe.",
+        "aim": "À gauche, le chemin que le son parcourt pendant le retard. S’il est aussi long que le bout dont le voisin est plus proche, les deux ondes arrivent en phase. La hauteur du son n’apparaît pas. S’il est plus long que l’écart entre voisins lui-même, il n’y a pas de telle direction.",
+        "share": "q compte de combien d’oscillations chaque onde devance celle de son voisin de gauche. A est ce qui reste de N ondes de même force : tout si q est entier ; rien si N·q est entier mais pas q. Entre les deux se trouvent des faisceaux latéraux plus faibles. Avec huit haut-parleurs, le plus fort a un peu moins d’un quart de la pression acoustique entière.",
+        "edges": "C’est ici la première direction silencieuse de chaque côté du faisceau. Plus la rangée est longue et l’onde courte, plus le faisceau est étroit. Si le sinus dépasse 1, il n’y en a pas de ce côté.",
+        "second": "Décalées d’oscillations entières, les ondes sont aussi en phase. Chaque nombre entier m qui donne un sinus entre −1 et 1 est un faisceau tout aussi fort ; m = 0 est celui que l’on vise.",
+        "low": "Les sons graves ne se laissent guère diriger ainsi. Des rangées de moins de trois mètres environ, une source rapporte qu’elles commencent à rayonner tout autour au-dessous de 100 Hz. Le modèle s’accorde avec elle : douze haut-parleurs espacés de 25 cm n’ont une direction silencieuse qu’à partir de 114 Hz.",
+        "elsewhere": "Avec le même calcul, des radars dirigent leur faisceau sans tourner l’antenne. À l’inverse, une rangée de microphones écoute dans une direction choisie.",
+        "links": "Des ondes qui se renforcent ou s’annulent, il y en a aussi ici :"
+      },
+      "computed": {
+        "closed": "Rien n’est calculé pas à pas dans le temps : la courbe évalue la formule de A dans chaque direction. La page cherche le faisceau latéral le plus fort entre les deux premières directions silencieuses, en raccourcissant encore et encore l’intervalle d’un tiers.",
+        "level": "La part de la pression acoustique entière devient des décibels. La moitié de la pression, c’est 6 dB de moins.",
+        "picture": "Pour l’image, la page additionne en chaque point les ondes de tous les haut-parleurs, chacune sur son propre chemin. La fraction r/rₙ retire l’affaiblissement avec la distance, pour que le bord reste clair lui aussi.",
+        "left_out": "On a laissé de côté que de vrais haut-parleurs concentrent d’eux-mêmes les aigus vers l’avant. Ici, chacun rayonne également de tous les côtés, vers l’arrière aussi. Il manque aussi les échos du sol et des murs, qui remplissent les endroits silencieux d’une salle."
+      },
+      "symbols": {
+        "x": "bout dont le voisin est plus proche",
+        "d": "écart entre haut-parleurs",
+        "theta": "direction, à droite de l’axe",
+        "theta0": "direction visée",
+        "c": "vitesse du son, 343 m/s",
+        "tau": "retard de voisin à voisin",
+        "q": "avance de voisin à voisin, en oscillations",
+        "f": "fréquence du son",
+        "lambda": "longueur d’onde",
+        "A": "part de la pression acoustique entière",
+        "N": "nombre de haut-parleurs",
+        "m": "nombre entier",
+        "L": "niveau comparé au faisceau",
+        "p": "oscillation en un point, 1 = toutes en phase",
+        "n": "numéro du haut-parleur",
+        "rn": "chemin depuis le haut-parleur n",
+        "r": "chemin depuis le milieu de la rangée",
+        "t": "temps"
+      }
+    },
+    "checks": {
+      "cases": {
+        "soundbeam": {
+          "radar": {
+            "title": "Un radar vise 40° : décalage de 347,1°",
+            "setting": "Huit haut-parleurs, écart 15 cm, 3430 Hz, visant 40°.",
+            "reads": "De voisin à voisin, le son est décalé du chemin d·sin θ, en degrés d’une oscillation.",
+            "why": "Vérifie le retard sur un exemple de radar calculé. Dans l’air, un son de 3430 Hz a la même longueur d’onde, 10 cm."
+          },
+          "second": {
+            "title": "La même rangée a un second faisceau : −1,4°",
+            "setting": "Comme avant, la place presque droit devant.",
+            "reads": "Une oscillation entière de moins convient aussi, et cela tombe presque droit devant.",
+            "why": "Vérifie les autres faisceaux quand les éléments sont espacés de plus d’une demi-onde.",
+            "step": "Selon la première source, les ondes s’accordent aussi quand elles sont décalées d’oscillations entières ; les nombres sont dans la seconde. Une oscillation de moins : sin θ = sin 40° − 10/15 = −0,024."
+          },
+          "direction": {
+            "title": "250 millionièmes de seconde : 30°",
+            "setting": "Écart 17,15 cm, retard 250 µs.",
+            "reads": "Pendant le retard, le son avance de 8,575 cm, la moitié de l’écart.",
+            "why": "Vérifie la direction que donne un retard.",
+            "step": "La première source donne le chemin plus court d·sin θ, la seconde la vitesse du son. On lui égale le chemin c·τ : sin θ = 0,08575/0,1715 = 1/2."
+          },
+          "silence": {
+            "title": "La première direction silencieuse : 14,5°",
+            "setting": "Tous ensemble, écart d’une demi-onde, 17,15 cm.",
+            "reads": "Le sinus vaut un quart : la longueur d’onde divisée par huit fois l’écart.",
+            "why": "Vérifie la largeur du faisceau.",
+            "step": "Le numérateur de la formule s’annule pour la première fois quand N·ψ/2 = π. Avec ψ = 2π·d·sin θ/λ, il vient sin θ = λ/(N·d) = 1/4."
+          },
+          "sidebeam": {
+            "title": "Le faisceau latéral le plus fort : −13 dB",
+            "setting": "La rangée telle qu’elle est au début.",
+            "reads": "Il se trouve 13 dB sous le faisceau.",
+            "why": "Vérifie la recherche du faisceau latéral. La source arrondit ; pour huit haut-parleurs, la page calcule −12,8 dB."
+          },
+          "eight": {
+            "title": "Huit en phase contre un : 18 dB",
+            "setting": "Visant la place à 30°.",
+            "reads": "Huit fois la pression acoustique d’un seul, en décibels.",
+            "why": "Vérifie le niveau dans le faisceau.",
+            "step": "La source donne la mesure, 20·log(p₁/p₂). Huit ondes égales en phase ont huit fois la pression : 20·log 8 = 18,06 dB."
+          }
+        }
+      },
+      "symbols": {
+        "soundbeam_theta": "direction, à droite de l’axe",
+        "soundbeam_theta0": "direction visée",
+        "soundbeam_d": "écart entre voisins",
+        "soundbeam_lambda": "longueur d’onde",
+        "soundbeam_dphi": "décalage de voisin à voisin",
+        "soundbeam_c": "vitesse du son, 343 m/s",
+        "soundbeam_tau": "retard de voisin à voisin",
+        "soundbeam_N": "nombre de haut-parleurs",
+        "soundbeam_L": "niveau du faisceau latéral par rapport au faisceau",
+        "soundbeam_dL": "différence des niveaux",
+        "soundbeam_p1": "pression acoustique de huit haut-parleurs en phase",
+        "soundbeam_p2": "pression acoustique d’un seul"
+      }
+    }
+  }
+}

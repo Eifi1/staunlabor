@@ -10,6 +10,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
 import { EclipseComputed, EclipseModel, EclipseTrick } from "./eclipse-sections";
 import { GammaChart, SceneView, dateText } from "./eclipse-views";
+import { CHECKS } from "./checks/eclipse";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
@@ -75,6 +76,7 @@ export function EclipsePage() {
   return (
     <ExhibitFrame
       exhibit="eclipse"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.eclipse.at.moon")}</p>

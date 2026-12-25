@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/tensegrity";
 import { ExhibitFrame } from "./exhibit-frame";
 import { startsRunning, useRunning } from "./play";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
@@ -84,6 +85,7 @@ export function TensegrityPage() {
   return (
     <ExhibitFrame
       exhibit="tensegrity"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.tensegrity.at.prism")}</p>

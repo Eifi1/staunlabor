@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/quicksand";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton } from "./play-controls";
@@ -73,6 +74,7 @@ export function QuicksandPage() {
   return (
     <ExhibitFrame
       exhibit="quicksand"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.quicksand.at.beach")}</p>

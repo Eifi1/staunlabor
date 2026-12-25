@@ -21,11 +21,12 @@ import pytest
 from staunlabor.domain import checks
 from staunlabor.domain.experiments import spring as sp
 from tests.unit.ode import rk4
+from tests.unit.written_files import words_of
 
 pytestmark = pytest.mark.unit
 
 ROOT = Path(__file__).resolve().parents[3]
-DE = json.loads((ROOT / "frontend/src/shared/i18n/locales/de-CH.json").read_text(encoding="utf-8"))["experiments"]
+DE = words_of("de-CH")["experiments"]
 PAGE = DE["spring"]
 CASES = DE["checks"]["cases"]["spring"]
 
@@ -242,9 +243,9 @@ def test_the_slower_mode_is_pushed_up_and_the_faster_pulled_down():
 
 def test_the_browser_s_cases_cross_every_branch_the_page_can_reach():
     stored: dict[str, Any] = json.loads(
-        (ROOT / "frontend/src/features/experiments/simulate/engine-cases.json").read_text(encoding="utf-8")
+        (ROOT / "frontend/src/features/experiments/simulate/cases/spring.json").read_text(encoding="utf-8")
     )
-    cases = stored["spring"]
+    cases = stored
     assert {c["start"] for c in cases} == {"down", "twisted", "fast", "slow", None}, "every start and a hand"
     assert any(c["beat_s"] is None for c in cases), "no coupling"
     assert any(c["s"]["damping_per_s"] > 0 for c in cases), "a damped spring"

@@ -1,0 +1,202 @@
+{
+  "experiments": {
+    "mountain": {
+      "at": {
+        "board": "Egy képernyőn egy hegy látható metszetben, mindkét oldalán egy-egy völggyel. A szél egy légcsomagot hajt a völgyből fel a lejtőn, át a csúcson, majd a másik oldalon le; egy hőmérő utazik vele.",
+        "climb": "Ahogy a levegő emelkedik, lehűl: Zürichből, ahol az évi átlag 9,8 °C, −3,8 °C-kal érkezik a Säntisre. 1058 m-től telített, felhő képződik, esik az eső, és a levegő lassabban hűl.",
+        "foehn": "A másik oldalon szárazon száll le, és gyorsabban melegszik, mint ahogy lehűlt: a völgyben 15,3 °C-os, 5,5 K-nel melegebb, mint előtte, és szárazabb. Ez a főn."
+      },
+      "view_scene": "Egy hegy metszetben: a légcsomag útja a csúcson át, a felhő és az eső a szél felőli oldalon; mellette a hőmérséklete a magasság szerint.",
+      "view_trick": "Milyen gyorsan hűl a telített levegő emelkedés közben, a hőmérséklete szerint.",
+      "scene": {
+        "wind": "Szél →",
+        "lee": "Szélárnyék",
+        "base": "Felhőalap: {{z}} m"
+      },
+      "chart": {
+        "axis_temp": "Hőmérséklet (°C)",
+        "axis_height": "Magasság"
+      },
+      "trick": {
+        "caption": "Milyen gyorsan hűl a telített levegő emelkedés közben, a hőmérséklete szerint: a völgy légnyomásán (első szín) és a csúcsén (második); szaggatott vonallal a száraz levegő, pontozottal a standard légkör; a gyűrű ennek az oldalnak a felhőalapjánál.",
+        "axis_temp": "Hőmérséklet (°C)",
+        "axis_rate": "Hűlés (K/km)",
+        "dry": "száraz: {{rate}}",
+        "standard": "standard légkör: {{rate}}"
+      },
+      "play": {
+        "title": "Levegő a hegyen át",
+        "hint": "Kezdetben a légcsomag a völgyben áll. Az „Indítás” felküldi a lejtőn, át a csúcson és le a másik oldalon. Állítsa be a völgy levegőjét és a hegyet: a csomag újraszámolja az útját.",
+        "temp": "Hőmérséklet a völgyben",
+        "temp_hint": "A jelölés: 9,8 °C, az évi átlag Zürich-Flunternben, 1991–2020.",
+        "humidity": "Páratartalom a völgyben",
+        "humidity_hint": "Mennyi vízgőzt visz a levegő ahhoz képest, amennyit a hőmérsékletén legfeljebb vihet. A jelölés: 76 %, Zürich évi átlaga. 100 %-nál a felhő már a völgyben kezdődik.",
+        "crest": "Csúcs",
+        "crest_hint": "A jelölés: a Säntis, 2502 m.",
+        "valley": "Völgy",
+        "valley_hint": "A völgy a hegy mindkét oldalán. A jelölés: Zürich-Fluntern, 556 m.",
+        "caption": "Balra a légcsomag az útján, fölötte a hőmérője; szürkével a felhő, kékkel az eső, szaggatottan a felhőalap. Jobbra, ugyanabban a magasságban, a hőmérséklete: felfelé az első színnel, lefelé a másodikkal, pontozva a harmatpont a felhőig, szaggatottan a standard légkör kilométerenkénti 6,5 °C-a.",
+        "clear": "A levegő csak ennél a magasságnál lenne telített: {{z}} m, a csúcs fölött. Nem képződik felhő, és olyan melegen tér vissza, ahogy felszállt.",
+        "base_tile": "Felhőalap",
+        "crest_tile": "A csúcson",
+        "standard_tile": "Standard légkör a csúcson",
+        "climb_tile": "Hűlés felfelé",
+        "lee_tile": "Vissza a völgyben",
+        "foehn_tile": "Melegebb, mint előtte",
+        "rain_tile": "Kiesett eső",
+        "lee_rh_tile": "Páratartalom utána",
+        "pressure_tile": "Légnyomás a csúcson",
+        "status": {
+          "ready": "A légcsomag a völgyben áll: {{t}} °C, páratartalom: {{rh}} %. Indítsa el a hegyen át.",
+          "rising": "Magasság: {{z}} m, hőmérséklet: {{t}} °C. A levegő emelkedik, kitágul, és kilométerenként ennyit hűl: {{rate}} K.",
+          "cloud": "Magasság: {{z}} m, hőmérséklet: {{t}} °C, a felhőben. A víz kiesik esőként, és a levegő kilométerenként már csak ennyit hűl: {{rate}} K.",
+          "sinking": "Magasság: {{z}} m, hőmérséklet: {{t}} °C, páratartalom: {{rh}} %. A levegő leszáll, összenyomódik, és kilométerenként ennyit melegszik: {{rate}} K.",
+          "foehn": "Vissza a völgyben: {{t}} °C, ennyivel melegebb, mint előtte: {{warmer}} K, és a páratartalom már csak {{rh}} %. Ez a főn.",
+          "same": "Vissza a völgyben: {{t}} °C, ugyanolyan meleg, mint előtte, páratartalom: {{rh}} %. Felhő nélkül a levegő nem nyert hőt."
+        }
+      },
+      "model": {
+        "intro": "A modell egy légcsomagot követ, ahogy a meteorológia is: nem cserél hőt a körülötte lévő levegővel, mert a levegő rosszul vezeti a hőt, a csomag pedig nagy. Mindig a saját magasságán lévő levegő nyomása hat rá.",
+        "dry": "Emelkedés közben a csomag ritkább levegőbe kerül, kitágul, és munkát végez a körülötte lévő levegőn. Ehhez az energiát a saját hőjéből veszi: lehűl, a magassággal egyenletesen. Leszálláskor összenyomódik, és ugyanilyen gyorsan melegszik.",
+        "dry_numbers": "A normál nehézségi gyorsulással és a száraz levegő 1003,5 J/(kg·K)-ével ez kilométerenként 9,77 K; a Wikipedia kilométerenként 9,8 °C-ot ad meg, a német Wikipedia 100 m-enként 1,0 °C-ot.",
+        "pressure": "A nyomás a standard légköré: hőmérséklete kilométerenként 6,5 K-nel csökken, és a magassággal a fölötte lévő levegő súlya egyre lassabban fogy.",
+        "pressure_numbers": "A tengerszinten 1013,25 hPa, egy kilométerrel feljebb 11,3 %-kal kevesebb, a Säntis meteorológiai állomásának 2501 m-én 746,7 hPa.",
+        "cloud": "A levegő vízgőzt visz, de csak annyit, amennyit a hőmérséklete enged; a hideg levegő kevesebbet, mint a meleg. Emelkedés közben a csomag megtartja a gőzét, a hőmérséklete pedig addig csökken, amíg telítetté nem válik: ott kezdődik a felhő.",
+        "vapour": "A telítési gőznyomás szinte exponenciálisan nő a hőmérséklettel (August, Roche és Magnus képlete, ahogy Alduchov és Eskridge illesztette); a relatív páratartalom megmondja, ennek mekkora része van a levegőben, a keverési arány pedig azt, hány kilogramm gőz jut egy kilogramm száraz levegőre.",
+        "base": "A felhőalap ott van, ahol a völgyből hozott gőz éppen annyi, amennyit a csomag megtarthat. Espy ökölszabálya: 125 m a völgybeli hőmérséklet és harmatpont közötti minden kelvinért.",
+        "base_numbers": "Zürich évi átlagánál, 9,8 °C és 76 % mellett a harmatpont 5,8 °C, 4,0 K-nel alacsonyabb. Az oldal a felhőalapot 502 m-rel a völgy fölött találja meg, 1058 m-en; Espy szabálya 504 m-t ad.",
+        "moist": "A felhőben az a gőz, amelyet a hidegebb levegő már nem tud megtartani, lecsapódik, és a párolgáshőjét átadja a levegőnek. Ezért a telített levegő lassabban hűl, annál lassabban, minél melegebb, mert a meleg levegő fokonként több vizet veszít.",
+        "moist_numbers": "A 20 °C-os telített levegő a tengerszinten kilométerenként 4,2 K-nel hűl, 0 °C-on és 1000 hPa-on 6,5 K-nel, −40 °C-on és 500 hPa-on 9,3 K-nel, majdnem olyan gyorsan, mint a száraz. A Wikipedia tipikus értéknek kilométerenként körülbelül 5 °C-ot ad meg, a német Wikipedia 100 m-enként körülbelül 0,6 °C-ot.",
+        "foehn": "Minden víz, amely lecsapódik, rögtön kiesik esőként. A másik oldalon a levegő szárazon száll le, és a völgyig kilométerenként 9,8 K-nel melegszik. Ekkor a kiesett víz hőjével melegebb, mint előtte: ez a főn.",
+        "foehn_numbers": "A Säntis fölött minden kilogramm levegőből 2,21 g víz esik ki. Lent a levegő 15,3 °C-os, 5,5 K-nel melegebb, mint Zürichben, 34 % páratartalommal; a MeteoSwiss a klasszikus főnre többnyire 30–40 %-ot ad meg.",
+        "earth": "Ahol a Föld több a modellnél: a hegy körüli levegő nem a standard légkör. Zürich-Fluntern (9,8 °C) és a Säntis (−0,7 °C) között az évi átlag kilométerenként 5,4 K, az Alpokban általában 5,4–5,8 K (Rolland). A felemelt csomag a Säntison hidegebb, mint az ottani levegő: a légkör stabil, és a felemelt levegő visszasüllyed, ha a szél nem hajtja át a hegyen. Az Alpokban a főn nagy része eső nélkül is létrejön: magasabb rétegekből származó levegő húzódik le a völgybe, és útközben összenyomódik (Steinacker). Az oldal csak az eső részét mutatja."
+      },
+      "computed": {
+        "system": "A csomag hőmérséklete a magasság függvényében egy elsőrendű egyenlet. A felhőalap alatt a ráta állandó, a megoldás egyenes; a felhőben a ráta a hőmérséklettől és a nyomástól függ.",
+        "equations": "Felfelé (↑, szél felőli oldal) a csomag a felhőalapig szárazon hűl, fölötte telítetten a csúcsig; lefelé (↓, szélárnyék) szárazon melegszik.",
+        "solved": "Az oldal a felhőalapot 60 felezéssel találja meg a völgy és 11 km között. Fölötte a klasszikus Runge–Kutta-módszerrel számol, legfeljebb 10 m-es egyenlő lépésekben a csúcsig; tízszer finomabb lépések a csúcs hőmérsékletét egymilliárdod kelvinnél kevesebbel változtatják meg. Ugyanezeket a lépéseket számolja a böngésző.",
+        "left_out": "Kimaradt: hogy a nyomás a levegő hőmérsékletétől függ (az oldal mindig a standard légkörét veszi, a ráták viszont olyan csomagot feltételeznek, amely olyan meleg, mint a körülötte lévő levegő; ennek az oldalnak a levegőjénél így az energiája 1 %-on belül marad meg); hogy a csomag keveredik a körülötte lévő levegővel; a jég, amely fagyáskor még hőt ad le; a víz, amely felhőként a levegőben marad, ahelyett hogy kiesne; különböző magasságú völgyek; szél, nap, nappal és éjszaka."
+      },
+      "sweet": {
+        "trick": "A felszálló légcsomagnak ki kell tágulnia, és a munkát a hőjével fizeti meg. Ha közben a harmatpontja alá hűl, a lecsapódó víz hőt ad vissza, és lassabban hűl. Amikor újra leszáll, az egész úton ugyanolyan gyorsan melegszik, és a különbség megmarad: annyi hő, amennyit a víz hozott, és esőként hátrahagyott.",
+        "numbers": "Zürichből a Säntisre vezető úton a csomag a felhőig kilométerenként 9,8 K-nel hűl, a felhőalapnál már csak 5,6 K-nel, a csúcson 6,4 K-nel: átlagosan kilométerenként 7,0 K, a csúcson −3,8 °C. Lefelé az egész úton kilométerenként 9,8 K-nel melegszik, és 15,3 °C-kal érkezik."
+      },
+      "symbols": {
+        "Gd": "száraz adiabatikus hőmérsékleti gradiens: ilyen gyorsan hűl emelkedéskor a tiszta levegő",
+        "T": "a légcsomag hőmérséklete",
+        "z": "tengerszint feletti magasság",
+        "g": "nehézségi gyorsulás",
+        "cpd": "a száraz levegő hőkapacitása állandó nyomáson",
+        "p": "légnyomás",
+        "p0": "légnyomás a tengerszinten, 101 325 Pa",
+        "L": "a standard légkör hőmérsékleti gradiense, 0,0065 K/m",
+        "T0": "hőmérséklet a tengerszinten, 288,15 K",
+        "M": "a levegő moláris tömege",
+        "Rstar": "egyetemes gázállandó",
+        "es": "telítési gőznyomás: ennyi gőznyomást tart meg legfeljebb a levegő",
+        "theta": "hőmérséklet Celsius-fokban",
+        "abc": "a képlet állandói: 610,94 Pa, 17,625 és 243,04 °C",
+        "e": "a gőz nyomása a levegőben",
+        "phi": "relatív páratartalom",
+        "r": "keverési arány: kilogramm vízgőz kilogramm száraz levegőre",
+        "eps": "a száraz levegő és a vízgőz gázállandójának aránya, 0,622",
+        "zB": "felhőalap",
+        "z0": "a völgy magassága",
+        "rs": "a telített levegő keverési aránya",
+        "Td": "harmatpont a völgyben",
+        "Gw": "nedves adiabatikus hőmérsékleti gradiens: ilyen gyorsan hűl emelkedéskor a telített levegő",
+        "Lv": "a víz párolgáshője, 2501 kJ/kg",
+        "Rsd": "a száraz levegő gázállandója, 287 J/(kg·K)",
+        "Rsw": "a vízgőz gázállandója, 461,5 J/(kg·K)",
+        "dT": "ennyivel melegebben érkezik a levegő a völgybe",
+        "dr": "kiesett víz kilogramm száraz levegőnként",
+        "zK": "a csúcs magassága"
+      }
+    },
+    "checks": {
+      "cases": {
+        "mountain": {
+          "dry": {
+            "title": "Tiszta levegő: kilométerenként 9,77 K",
+            "setting": "20 °C és 30 % a tengerszinten, egy 1000 m-es hegy: a levegő csak 2237 m-en lenne telített.",
+            "reads": "Wikipedia: az adiabatából és a hidrosztatikai egyensúlyból következik a száraz adiabatikus gradiens, Γd = g/cp = 9,8 °C/km, 100 % alatti páratartalmú levegőre; g = 9,8067 m/s², cpd = 1003,5 J/(kg·K). Német Wikipedia: szárazadiabatikusan 100 m-enként 1,0 °C, nedvesadiabatikusan körülbelül 0,6 °C/100 m.",
+            "why": "A száraz utat ellenőrzi: kézzel g/cpd 9,7725 K/km-t ad, az oldal 9,7724 K/km-t; a különbség csak a Wikipedia öt jegyre kerekített g-je."
+          },
+          "moist": {
+            "title": "Telítve 20 °C-on: kilométerenként 4,25 K",
+            "setting": "20 °C és 100 % a tengerszinten: a felhő a talajnál kezdődik.",
+            "reads": "Wikipedia: a nedves adiabatikus ráta erősen függ a hőmérséklettől, tipikusan körülbelül 5 °C/km; képlete Γw = g(1 + Hv r/(Rsd T))/(cpd + Hv² r/(Rsw T²)), ahol r = εe/(p − e). A telítési gőznyomás August, Roche és Magnus szerint: es = 6,1094 exp(17,625 T/(T + 243,04)) hPa, T °C-ban.",
+            "why": "A felhőbeli rátát ellenőrzi: kézzel a képlet 20 °C-on és 1013,25 hPa-on, r = 14,66 g/kg mellett 4,2465 K/km-t ad, az oldal 4,2464 K/km-t; ismét csak a kerekített g különbözik."
+          },
+          "cloud_base": {
+            "title": "A felhőalap 502 m-rel Zürich fölött",
+            "setting": "Zürich évi átlaga, 9,8 °C és 76 %, 556 m-en, és a Säntis.",
+            "reads": "Wikipedia: a száraz levegő körülbelül 9,8 K/km-rel hűl, a harmatpontja körülbelül 1,8 K/km-rel csökken; Espy szerint a felhőalap hLCL = 125 (T − Td) m-en van, körülbelül 1 % pontossággal. A harmatpont Magnus szerint: γ = ln(RH/100) + bT/(c + T), Td = cγ/(b − γ), b = 17,625, c = 243,04 °C.",
+            "why": "A felhőalapot ellenőrzi: a harmatpont 5,770 °C, 4,030 K-nel a hőmérséklet alatt, Espy szerint 503,8 m-rel feljebb; az oldal 501,7 m-t talál, 0,4 %-kal lejjebb. A forrás egy százaléka megengedett."
+          },
+          "foehn": {
+            "title": "Főn: 5,455 K-nel melegebb, az eső hője",
+            "setting": "Zürich évi átlaga a Säntison át: ennek az oldalnak az útja.",
+            "reads": "Német Wikipedia: a leszálló levegő szárazadiabatikusan 1 °C/100 m-rel melegszik, gyorsabban, mint ahogy a nedvesadiabatikus szakaszban lehűlt; hiányzik belőle a kiesett víz, de megtartja a kondenzációs entalpiát. Wikipedia: ezért a főn egy adott magasságban melegebb, mint ugyanaz a magasság a szél felőli oldalon.",
+            "why": "Az egész utat az energián ellenőrzi: ha c_pd·T + g·z + L·r változatlan, a levegő 5,483 K-nel melegebben érkezik a völgybe, kilogrammonként 2,20 g eső hőjével; az oldal 5,455 K-t számol, 0,5 %-kal kevesebbet. 2 % megengedett: a ráta képlete Clausius és Clapeyron meredekségét veszi Magnusé helyett, és olyan csomagot, amely olyan meleg, mint a körülötte lévő levegő.",
+            "step": "Egyetlen forrás sem írja így a számítást. Szárazon c_pd·T + g·z változatlan, mert Γd = g/c_pd; a felhőben minden lecsapódó kilogramm gőz L-t ad át a levegőnek. Így c_pd·T + g·z + L·r a völgyben és a csúcson ugyanaz; a csúcson a levegő telített, r = r_s(T, p), amiből felezéssel adódik a hőmérséklete. Lefelé szárazon: ΔT = L·Δr/c_pd."
+          },
+          "pressure": {
+            "title": "Säntis: 746,7 hPa 750,9 hPa helyett",
+            "setting": "Zürich-Flunternből (556 m) a Säntis meteorológiai állomására, 2501 m.",
+            "reads": "A WMO 1991–2020-as éghajlati normálértékei: Säntis, 2501 m, átlagos légnyomás az állomás magasságában 750,9 hPa; Zürich/Fluntern, átlagos tengerszinti légnyomás 1017,7 hPa. Wikipedia: a standard légkör barometrikus magasságképlete, 101 325 Pa és 288,15 K a tengerszinten, −6,5 K/km.",
+            "why": "Az oldal nyomását egy mérésen ellenőrzi: a standard légkör 2501 m-en 746,7 hPa-t ad, 0,56 %-kal kevesebbet a mértnél. Egy század megengedett: már a tengerszinten is átlagosan 0,44 %-kal nehezebb a levegő Zürich környékén a normánál."
+          },
+          "alps": {
+            "title": "Zürich–Säntis: kilométerenként 5,4 K 6,5 K helyett",
+            "setting": "Zürich-Flunternből (556 m) a Säntis meteorológiai állomására (2501 m), Zürich évi átlagával.",
+            "reads": "A WMO 1991–2020-as éghajlati normálértékei, a napi középhőmérséklet évi átlaga: Zürich/Fluntern 9,8 °C, Säntis −0,7 °C. Wikipedia: az ICAO standard légköre 11 km-ig 6,50 °C/km-rel számol. Rolland: az Alpokban legalább 30 év alatt 100 m-enként 0,54–0,58 °C.",
+            "why": "A hegy körüli levegőt a valódin ellenőrzi: mérve 1945 m-en 10,5 K, kilométerenként 5,40 K; a standard légkör 12,64 K-t ad, 20 %-kal többet. Egy negyed megengedett: a norma 12–20 %-kal Rolland Alpjai fölött van, Zürich–Säntis az alsó végükön."
+          }
+        }
+      },
+      "symbols": {
+        "mountain_Gd": "száraz adiabatikus hőmérsékleti gradiens",
+        "mountain_T": "a levegő hőmérséklete",
+        "mountain_z": "magasság",
+        "mountain_cpd": "a száraz levegő hőkapacitása állandó nyomáson",
+        "mountain_Gw": "nedves adiabatikus hőmérsékleti gradiens",
+        "mountain_Hv": "a víz párolgáshője",
+        "mountain_r": "a telített levegő keverési aránya",
+        "mountain_Rsd": "a száraz levegő gázállandója",
+        "mountain_Rsw": "a vízgőz gázállandója",
+        "mountain_eps": "a két gázállandó aránya, 0,622",
+        "mountain_es": "telítési gőznyomás",
+        "mountain_p": "légnyomás",
+        "mountain_theta": "hőmérséklet Celsius-fokban",
+        "mountain_h": "a felhőalap magassága a talaj fölött",
+        "mountain_Tg": "hőmérséklet a talajnál",
+        "mountain_Td": "harmatpont a talajnál",
+        "mountain_RH": "relatív páratartalom",
+        "mountain_gamma": "a Magnus-képlet segédmennyisége",
+        "mountain_bc": "a Magnus-képlet állandói, 17,625 és 243,04 °C",
+        "mountain_T0": "hőmérséklet a völgyben",
+        "mountain_z0": "a völgy magassága",
+        "mountain_r0": "keverési arány a völgyben",
+        "mountain_TK": "hőmérséklet a csúcson",
+        "mountain_zK": "a csúcs magassága",
+        "mountain_pK": "légnyomás a csúcson",
+        "mountain_rs": "a telített levegő keverési aránya a csúcson",
+        "mountain_dT": "ennyivel melegebben érkezik a levegő a völgybe",
+        "mountain_P": "légnyomás H magasságban",
+        "mountain_Pb": "légnyomás a tengerszinten, 101 325 Pa",
+        "mountain_Tb": "hőmérséklet a tengerszinten, 288,15 K",
+        "mountain_Lb": "hőmérsékleti gradiens, −0,0065 K/m",
+        "mountain_H": "tengerszint feletti magasság",
+        "mountain_g0": "nehézségi gyorsulás, 9,80665 m/s²",
+        "mountain_M0": "a levegő moláris tömege, 28,9644 kg/kmol",
+        "mountain_Rstar": "egyetemes gázállandó, 8314,32 J/(kmol·K)",
+        "mountain_dTm": "mért hőmérséklet-különbség Zürich és a Säntis között",
+        "mountain_Tz": "évi átlag Zürich-Flunternben",
+        "mountain_Ts": "évi átlag a Säntison",
+        "mountain_dTisa": "a standard légkör hőmérséklet-különbsége",
+        "mountain_dh": "az állomások magasságkülönbsége, 1,945 km"
+      }
+    }
+  }
+}

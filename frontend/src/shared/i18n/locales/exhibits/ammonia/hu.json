@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "ammonia": {
+      "at": {
+        "air": "A levegő legnagyobb része nitrogén, és a növényeknek nitrogén kell a növekedéshez. A legtöbbjük azonban közvetlenül a levegőből nem tudja felvenni. Előbb hidrogénnel kell egyesülnie: ammóniává, a nitrogénműtrágya alapanyagává.",
+        "play": "Itt a két gáz keveréke forró vas fölött áramlik. Állítsa be a hőmérsékletet, a nyomást és az időt, és keresse meg azt a hőmérsékletet, amelynél a végén a legtöbb ammónia van.",
+        "real": "Fritz Haber 1909-ben mutatta meg, hogy ez működik. 1913-tól egy oppaui gyár Németországban nagy mennyiségben állított így elő ammóniát. Az eljárást ma is használják, nagyjából 400–500 °C-on."
+      },
+      "view_gas": "32 adag gáz a vas fölött, némelyik már ammónia; alatta, milyen gyorsan keletkezik és esik szét",
+      "view_warmth": "Az ammónia aránya a hőmérséklet szerint: a lehetséges legtöbb és a vas után",
+      "view_times": "Az ammónia aránya a hőmérséklet szerint 200 atm nyomáson, három különböző idő után",
+      "view_measured": "A lehetséges legnagyobb ammóniaarány a nyomás szerint négy hőmérsékleten, számítva és mérve",
+      "scene": {
+        "time": "{{s}} s a {{all}} s-ból a vas fölött",
+        "share": "ammónia: {{share}} %",
+        "made": "keletkezik",
+        "apart": "szétesik"
+      },
+      "chart": {
+        "axis_share": "ammónia (%)",
+        "axis_warmth": "hőmérséklet (°C)",
+        "axis_pressure": "nyomás (atm)",
+        "most": "legfeljebb ennyi",
+        "after": "{{s}} s után",
+        "hill": "{{s}} s: legjobb {{c}} °C",
+        "caption": "Az Ön nyomásán és idejével. Szaggatott: legfeljebb ennyi ammónia lehet. Színes: ennyi van a vas után. A pont az Ön hőmérséklete."
+      },
+      "play": {
+        "title": "Forrón, préselve, vas fölött",
+        "hint": "Változtassa a hőmérsékletet, és figyelje, mennyi ammónia van a végén. A képen minden áthaladás nyolc másodpercig tart, akármilyen hosszú is a valóságban.",
+        "best": "Legjobb hőfok",
+        "celsius": "Hőmérséklet T",
+        "celsius_hint": "A vasé és a gázé. A hő mindent gyorsít: a keletkezést és a szétesést is.",
+        "atm": "Nyomás P",
+        "atm_hint": "1 atm a levegő nyomása a tengerszinten. A második jel: 200 atm, Haber szerint nagyjából ezzel dolgoztak a gyárak 1920-ban.",
+        "contact": "Idő a vas fölött τ",
+        "contact_hint": "1 s esetén minden liter vasra másodpercenként egy liter gáz jut, 0 °C-on és 1 atm nyomáson mérve. Kétszer annyi vas kétszer annyi időt ad.",
+        "caption": "Minden mező a gáz 1/32 része: egy N₂ és három H₂, vagy színes alapon két NH₃. Hogy hány mező ammónia, azt a modell számítja; hogy melyek, és milyen gyakran váltanak, azt a kép választja. Sávok: ennyi esik szét, miközben a teljes hossz keletkezik.",
+        "share_tile": "Ammónia a végén",
+        "most_tile": "Legfeljebb ennyi",
+        "turned_tile": "Átalakult gáz",
+        "rounds_tile": "Körök",
+        "rounds_note": "98 % átalakulásáig",
+        "status": {
+          "cold": "Túl hideg: az idő csak {{share}} % ammóniára elég, pedig {{most}} % is lehetne. Forróbban a végén több lenne.",
+          "best": "Alig javítható: {{share}} % ammónia a legfeljebb {{most}} %-ból. Ezen a nyomáson és ennyi idővel más hőmérséklet nem ad többet, vagy csak alig.",
+          "hot": "Túl forró: itt {{most}} %-nál több ammónia nem lehet, és {{share}} % van. Hidegebben a végén több lenne."
+        }
+      },
+      "model": {
+        "intro": "A modellben egy rész nitrogén és három rész hidrogén áramlik forró vas fölött. Két dolog történik egyszerre: ammónia keletkezik, és ammónia esik szét.",
+        "scheme": "Egy nitrogénből és három hidrogénből két ammónia lesz, két ammóniából pedig újra a kezdeti négy molekula.",
+        "balance": "Egy idő után annyi esik szét, amennyi keletkezik: ez az egyensúly. Ott a három résznyomás rögzített K arányban áll. Egy a háromhoz keveréknél ebből adódik az ammónia z aránya.",
+        "pressure": "A jobb oldalon a P nyomás áll: minél nagyobb, annál több az ammónia. Mert négy molekulából kettő lesz, és kettőnek kevesebb hely kell. 450 °C-on a modellben 10 atm mellett legfeljebb 2,1 %, 100 atm mellett 16,4 %, 1000 atm mellett 69,7 % van.",
+        "heat": "Ez van ’t Hoff egyenlete. Amikor ammónia keletkezik, hő szabadul fel; ezért ΔH negatív, és K csökken, ha forróbb lesz. Ez a hő ára.",
+        "heat_numbers": "450 °C-on a modellben 52 kJ szabadul fel egy mól, azaz 17 g ammóniánként. 200 atm nyomáson 300 °C-on legfeljebb 66,7 % ammónia lehet, 500 °C-on 18,8 %, 700 °C-on 4,4 %.",
+        "rate": "Ilyen gyorsan megy, Temkin és Pizsev (1939) szerint. Az első rész a keletkezés, a második a szétesés; mindkettő nő a hővel. Minél több ammónia van már, annál lassabban megy tovább.",
+        "iron": "A vas mindkettőt gyorsítja. Azt változtatja meg, milyen hamar áll be az egyensúly, nem azt, hogy hol van.",
+        "rounds": "A még át nem alakult gáz újra a vas fölé kerül. Ha minden áthaladás az X részt alakítja át, n kör után (1 − X)ⁿ marad. Az oldal addig számol, amíg legfeljebb 2 % marad.",
+        "rounds_numbers": "493 °C, 200 atm és 0,2 s mellett egy áthaladás a gáz 29 %-át alakítja át, ez 12 kör. Valódi üzemekre Jim Clark kémiatanár körülbelül 15 %-ot ad meg áthaladásonként és 98 %-ot összesen. E képlet szerint ez 25 kör lenne."
+      },
+      "computed": {
+        "constant": "Így számítja az oldal K-t: Gillespie és Beattie (1930) egyenletével, ahogyan Månsson és Andresen közli. Az utolsó rész a nyomással nő, mert az erősen összenyomott gázok már nem ideális gázként viselkednek.",
+        "measured_caption": "Pontok: Larson és Dodge mérései, megjelentek 1923-ban és 1924-ben. Vonalak: számítva. A nyomásnál minden egyforma lépés jobbra ugyanannyiszoros növekedés.",
+        "measured": "A képen látható 20 mérés átlagosan 0,2 százalékponttal tér el a vonalaktól (négyzetes közép), legfeljebb 0,5-del. Az összevetés nem teljesen független: az egyenlet éppen ilyen mérésekről szóló munkából származik. 427 °C-on és 1 atm nyomáson 0,285 % ammóniát ad; a NIST mai táblázataiból 0,306 % következik.",
+        "haber": "Fritz Haber 1920-as Nobel-előadásában 400 °C-ra és 200 atm-ra 36,3 %-ot adott meg; az oldal 38,8 %-ot ad. Táblázatának számai minden hőmérsékleten egyetlen K-t követnek minden nyomásra, mint az ideális gázoknál.",
+        "time": "A τ idő, amíg az X rész átalakul: minden kis lépés annál tovább tart, minél lassabban megy ott. Az oldal összeadja a lépéseket, majd leolvassa, meddig jutott a gáz az Ön ideje alatt.",
+        "iron": "Leginkább a sebesség bizonytalan, mert minden vas más. Az oldal a Månsson és Andresen által közölt három állandókészlet közül az elsőt használja; a másik kettővel a legjobb hőmérséklet 200 atm és 0,2 s mellett nem 493 °C, hanem 476 vagy 459 °C lenne. Egy 1928-as könyv 475 °C-on és 300 atm nyomáson 0,36 s után mintegy 25 %, 0,036 s után 10 % ammóniát ad meg. Az oldal 26 és 13 %-ot ad. Månsson és Andresen szerint az egyenletet 100 és 1000 atm között próbálták ki; ez alatt az oldal ellenőrzés nélkül folytatja.",
+        "left_out": "Kimaradt: a felszabaduló hő (a modellben a gáz mindenütt egyformán forró); más gázok, például az argon és a metán; az ammónia, amely a körforgásban a gázban marad; és hogy a vas idővel gyengül. Vas nélkül sem számol az oldal: Jim Clark szerint akkor gyakorlatilag semmi sem történik."
+      },
+      "sweet": {
+        "trick": "A hő egyszerre segít és árt. Gyorsítja a keletkezést, de a szétesést még jobban. Ha túl hideg van, nem elég az idő. Ha túl forró, a legtöbb rögtön szétesik. A legjobb hőmérséklet a kettő között van.",
+        "numbers": "Egy példa a modellben, 200 atm és 0,2 másodperc mellett. 350 °C-on 52,5 % ammónia lenne lehetséges, de csak 6,3 % lesz. 600 °C-on megvan minden, ami lehetséges, de az csak 8,8 %. A legtöbb 493 °C-on van: 17,1 %; hogy pontosan hol van a legjobb hőmérséklet, az a vastól függ. A nagyobb nyomás viszont minden hőmérsékleten több ammóniát ad. Ezért préselik és hevítik a gázt.",
+        "caption": "Mind 200 atm nyomáson. Szaggatott: a lehetséges legtöbb. Színes: 1, 0,2 és 0,05 másodperc után a vas fölött; a pont a legjobb hőmérséklet.",
+        "iron": "A vas is segít. Ötször annyi vas ötször annyi időt ad a gáznak: ekkor 454 °C is elég, és 23,5 % lesz. Egy ötször olyan gyorsan dolgozó vas ugyanezt tenné. Ezután kiveszik az ammóniát, és a maradék gáz újra a vas fölé kerül, körről körre.",
+        "world": "Haber 1920-ban azt mondta, hogy a földműves a jó földben kövekből kenyeret csinál, és a vegyipar a segítségére siet. Ma az Our World in Data bizonytalan becslése szerint a nitrogénműtrágya az emberiség mintegy felét táplálja. Az eljárás a Wikipédia szerint a világ energiájának 1–2 %-át fogyasztja. Ugyanez a Fritz Haber az első világháborúban fegyvert csinált a klórból."
+      },
+      "symbols": {
+        "N2": "egy nitrogénmolekula",
+        "H2": "egy hidrogénmolekula",
+        "NH3": "egy ammóniamolekula",
+        "K": "egyensúlyi állandó; a hőmérséklettől függ, nagy nyomáson kissé a nyomástól is",
+        "p": "a nitrogén, a hidrogén és az ammónia résznyomása: a teljes nyomásból rájuk eső rész",
+        "z": "az ammónia aránya az összes molekula között",
+        "P": "a gáz nyomása",
+        "T": "hőmérséklet az abszolút nulla fok fölött",
+        "dH": "reakcióhő egy mól ammóniára, negatív, mert felszabadul",
+        "R": "gázállandó, 8,314",
+        "r": "a reakció sebessége: másodpercenként és köbméter vasanként átalakult nitrogén",
+        "k": "milyen könnyen keletkezik és esik szét az ammónia; mindkettő nő a hőmérséklettel",
+        "alpha": "rögzített kitevő, itt 0,75",
+        "X": "a nitrogén és a hidrogén átalakult része",
+        "n": "a körök száma",
+        "abc": "öt rögzített szám az 1930-as munkából",
+        "g": "javítás az erősen összenyomott gázokra; a hőmérséklettől és a keveréktől függ",
+        "tau": "idő a vas fölött: a vas térfogata osztva a másodpercenkénti gáztérfogattal, 0 °C-on és 1 atm nyomáson mérve",
+        "n0": "molekulák a gáz egy köbméterében 0 °C-on és 1 atm nyomáson: 44,6 mol"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ammonia": {
+          "haber": {
+            "title": "Haber 1920-as táblázata: 17,6 % 500 °C-on és 200 atm nyomáson",
+            "setting": "500 °C és 200 atm; az összevetés tárgya a lehetséges legtöbb ammónia.",
+            "reads": "Haber, Nobel-előadás, az egyensúlyok táblázata: 500 °C-on 0,129, 3,62, 10,4 és 17,6 % ammónia 1, 30, 100 és 200 atm nyomáson. 1920-ban a gyárak 200 atm körül dolgoztak.",
+            "why": "A nyomást és a hőt együtt ellenőrzi ott, ahol az első gyárak dolgoztak. Az oldal 18,8 %-ot ad, 7 %-kal többet Habernél: oszlopai minden nyomásra egyetlen K-t követnek, mint az ideális gázoknál. A megengedett eltérés 8 %."
+          },
+          "hundred": {
+            "title": "Mért érték: 16,36 % 450 °C-on és 100 atm nyomáson",
+            "setting": "450 °C és 100 atm; az összevetés tárgya a lehetséges legtöbb ammónia.",
+            "reads": "Glasstone tankönyve közli Larson és Dodge méréseit: 723 K-en és 100 atm nyomáson 16,36 % ammónia egyensúlyban.",
+            "why": "A K egyenletét egy méréssel ellenőrzi. Az oldal 16,40 %-ot ad. Az oldal képének mind a 20 mérése 2 %-on belül van, itt is ennyi a megengedett."
+          },
+          "thousand": {
+            "title": "Mért érték: 69,4 % 1000 atm nyomáson",
+            "setting": "450 °C és 1000 atm; az összevetés tárgya a lehetséges legtöbb ammónia.",
+            "reads": "Ugyanez a táblázat Glasstone-nál: 723 K-en és 1000 atm nyomáson 69,4 % ammónia egyensúlyban.",
+            "why": "Azt ellenőrzi, hogy a nyomás segít, az erősen összenyomott, már nem ideális gázoknál is. Az oldal 69,7 %-ot ad. A megengedett eltérés 2 %."
+          },
+          "tables": {
+            "title": "Légköri nyomáson szinte semmi: 0,306 %",
+            "setting": "427 °C (700 K) és 1 atm; az összevetés tárgya a lehetséges legtöbb ammónia.",
+            "reads": "NIST-JANAF, az ammónia táblázata: log K = −2,029 700 K-en, bar egységű nyomásokra. Egy a háromhoz ideális gázra ebből adódik a z arány.",
+            "why": "Az 1930-as egyenletet mai, független táblázatokkal ellenőrzi. Az oldal 0,285 %-ot ad, 7 %-kal kevesebbet. A megengedett eltérés 8 %."
+          },
+          "heat": {
+            "title": "Keletkezéskor 52,6 kJ szabadul fel",
+            "setting": "427 °C (700 K) és 1 atm; az összevetés tárgya az egy mól ammóniára jutó hő.",
+            "reads": "NIST-JANAF, az ammónia táblázata: képződéshő −52,618 kJ mólonként 700 K-en. A mínusz azt jelenti: felszabadul.",
+            "why": "Azt ellenőrzi, mennyire csökken K a hővel: ebből a meredekségből van ’t Hoff szerint adódik a reakcióhő. Az oldal 52,1 kJ-t ad. A megengedett eltérés 2 %."
+          },
+          "flow": {
+            "title": "1928-as vas: mintegy 25 % 0,36 másodperc után",
+            "setting": "475 °C, 300 atm és 0,36 másodperc a vas fölött; az összevetés tárgya a végén lévő ammónia.",
+            "reads": "Ernst, „Fixation of Atmospheric Nitrogen”: 300 atm nyomáson és literenként, óránként 10 000 liter gázzal a gáz utána mintegy 25 % ammóniát tartalmazott.",
+            "why": "A sebességet ellenőrzi. Az oldal 26,4 %-ot ad; a megengedett eltérés 10 %, mert a forrás azt írja: „mintegy”. Tízszer gyorsabb áramlásnál a forrás 10 %-ot, az oldal 13,0 %-ot ad: ott a modell 30 %-kal túl magas."
+          }
+        }
+      },
+      "symbols": {
+        "ammonia_z": "az ammónia aránya egyensúlyban",
+        "ammonia_K": "egyensúlyi állandó egy mól ammóniára",
+        "ammonia_P": "nyomás",
+        "ammonia_q": "segédmennyiség: K szorozva a nyomással, a keverék tényezőjével",
+        "ammonia_dH": "hő egy mól ammóniára",
+        "ammonia_T": "hőmérséklet, 700 K",
+        "ammonia_R": "gázállandó, 8,314",
+        "ammonia_tau": "idő a vas fölött"
+      }
+    }
+  }
+}

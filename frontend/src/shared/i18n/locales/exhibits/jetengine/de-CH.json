@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "jetengine": {
+      "at": {
+        "engine": "Vor Ihnen hängt ein Triebwerk, der Länge nach aufgeschnitten. Links strömt Luft hinein, rechts hinaus. Ein Teil läuft durch den heissen Kern, wo der Treibstoff brennt. Den grossen Rest bläst der Fan, das Schaufelrad vorn, aussen um den Kern herum.",
+        "play": "Nehmen Sie den Fan weg und geben Sie ihn wieder dazu, immer mit gleich viel Treibstoff. Lassen Sie das Flugzeug stehen, dann fliegen. Wann schiebt das Triebwerk am stärksten?"
+      },
+      "view_scene": "Ein aufgeschnittenes Triebwerk: Luft strömt links hinein und rechts schneller hinaus, der Schub zeigt nach links",
+      "view_power": "Ein Balken: welcher Teil der Leistung das Flugzeug schiebt und welcher in der Luft bleibt",
+      "view_thrust": "Der Schub über dem Flugtempo, für drei Nebenstromverhältnisse",
+      "view_fuel": "Der Treibstoff je Schub über dem Nebenstromverhältnis: die Linie des Modells und 21 Triebwerke",
+      "scene": {
+        "in": "hinein: {{speed}} m/s",
+        "out": "hinaus: {{speed}} m/s",
+        "push": "Schub: {{push}} kN"
+      },
+      "power": {
+        "all": "Leistung, die die Luft erhält: {{mw}} MW",
+        "push": "schiebt das Flugzeug: {{mw}} MW",
+        "wake": "bleibt als Wind zurück: {{mw}} MW",
+        "caption": "Steht das Flugzeug, drückt der Schub zwar, bewegt aber nichts: Alle Leistung geht in den Wind dahinter."
+      },
+      "thrust": {
+        "up": "Schub in kN",
+        "along": "Flugtempo in km/h",
+        "fan": "Nebenstrom {{ratio}} : 1",
+        "bare": "ohne Fan",
+        "caption": "Immer 1.04 kg Treibstoff in der Sekunde. Der Fan hilft am meisten, wo das Flugzeug langsam ist: beim Start."
+      },
+      "fuel": {
+        "up": "Treibstoff je Schub beim Start, g/(kN·s)",
+        "along": "Nebenstromverhältnis",
+        "model": "Modell",
+        "page": "Triebwerk dieser Seite (angepasst)",
+        "others": "20 andere Triebwerke",
+        "caption": "Die Linie ist an ein einziges Triebwerk angepasst, die 20 anderen trifft sie auf 11 % genau. Zahlen aus der Triebwerksliste zum Buch «Civil Jet Aircraft Design»."
+      },
+      "play": {
+        "title": "Luft nach hinten werfen",
+        "hint": "Der Treibstoff bleibt gleich, solange Sie seinen Regler nicht anfassen. Wechseln Sie den Fan und vergleichen Sie den Schub, am Boden und im Reiseflug.",
+        "caption": "Die Punkte sind Luft, hundertmal langsamer als in Wirklichkeit; wie ihr Tempo im Innern wächst, ist vereinfacht. Vom Triebwerk aus gesehen kommt sie mit dem Flugtempo herein.",
+        "ground": "Am Boden",
+        "cruise": "Reiseflug",
+        "fans": {
+          "bare": "ohne Fan",
+          "page": "Fan, 6 : 1",
+          "wide": "grosser Fan, 11 : 1"
+        },
+        "bypass": "Nebenstromverhältnis",
+        "bypass_hint": "So viel mal mehr Luft geht aussen um den Kern herum als durch ihn hindurch. Die Marke: 6, das Triebwerk der ersten Airbus A320.",
+        "speed": "Flugtempo",
+        "speed_hint": "So schnell kommt die Luft dem Triebwerk entgegen. Die Marke: 854 km/h, Mach 0.8 in 10.7 km Höhe.",
+        "fuel": "Treibstoff",
+        "fuel_hint": "So viel Kerosin verbrennt im Kern. Die Marke: 1.04 kg in der Sekunde, voller Schub beim Start.",
+        "push_tile": "Schub",
+        "air_tile": "Luft durch das Triebwerk",
+        "gain_tile": "Um so viel schneller hinaus",
+        "share_tile": "Anteil, der das Flugzeug schiebt",
+        "sfc_tile": "Treibstoff je Schub",
+        "bare_tile": "Schub ohne Fan",
+        "status": {
+          "ground_fan": "Jede Sekunde wirft das Triebwerk {{air}} kg Luft nach hinten, aus dem Stand auf {{out}} m/s: {{push}} kN Schub. Ohne Fan gäbe derselbe Treibstoff im Modell {{bare}} kN.",
+          "ground_bare": "Ohne Fan wirft das Triebwerk nur {{air}} kg Luft je Sekunde nach hinten, dafür mit {{out}} m/s. Das gibt {{push}} kN Schub.",
+          "flight_fan": "{{air}} kg Luft kommen je Sekunde mit {{in}} m/s herein und gehen mit {{out}} m/s hinaus: {{push}} kN Schub. {{share}} % der Leistung schieben das Flugzeug.",
+          "flight_bare": "Ohne Fan: {{air}} kg Luft je Sekunde, herein mit {{in}} m/s, hinaus mit {{out}} m/s. Das gibt {{push}} kN Schub, und nur {{share}} % der Leistung schieben das Flugzeug."
+        }
+      },
+      "model": {
+        "intro": "Wer sich vorwärts schieben will, muss etwas anderes nach hinten schieben. Das Triebwerk nimmt dafür die Luft, die durch es hindurchströmt. Es drückt sie nach hinten, und sie drückt ebenso stark nach vorn, auf Schaufeln und Wände im Innern. An der Luft hinter dem Flugzeug stösst sich der Strahl nicht ab.",
+        "push": "Der Schub ist die Luft, die je Sekunde durchströmt, mal das Tempo, das sie dabei gewinnt. Am Boden sind es 386 kg, von 0 auf 288 m/s: 111 kN, so viel wie das Gewicht von 11.3 Tonnen.",
+        "power": "Schnellere Luft kostet Leistung, und die wächst mit dem Quadrat des Tempos. Ein Kilogramm Kerosin gibt der Luft hier 15.4 MJ Bewegungsenergie, 36 % seiner Wärme. Bei 1.04 kg in der Sekunde sind das 16.0 MW.",
+        "bypass": "Durch den Kern gehen immer 55 kg Luft in der Sekunde. Der Fan bläst das B-Fache davon aussen herum; B heisst Nebenstromverhältnis und ist hier 6. Alle Luft geht im Modell gleich schnell hinaus.",
+        "speed": "Je schneller das Flugzeug, desto schneller kommt die Luft schon an, und desto weniger Tempo gewinnt sie noch. Von 111 kN bleiben bei 854 km/h im Modell 52 kN, bei gleichem Treibstoff. Ginge sie so schnell hinaus, wie sie hereinkommt, wäre der Schub null.",
+        "rocket": "Eine Rakete kann auch ohne Luft fliegen, weil sie alles mitnimmt, was sie nach hinten wirft. Hier ist es Wasser:"
+      },
+      "computed": {
+        "out": "Zur Bewegungsenergie der ankommenden Luft kommt die Leistung des Treibstoffs hinzu. Daraus folgt, wie schnell die Luft hinausgeht, und daraus der Schub. Es sind geschlossene Formeln, die Seite rechnet sie bei jeder Änderung neu.",
+        "share": "Nur ein Teil der Leistung schiebt das Flugzeug, der Rest bleibt als Wind zurück. Bei 854 km/h schieben im Modell 78 % mit dem Fan und 46 % ohne ihn. Dieser Anteil heisst Vortriebswirkungsgrad.",
+        "sources": "Gerechnet ist mit dem CFM56-5A1 der ersten Airbus A320. Angepasst ist eine einzige Zahl, die Bewegungsenergie je Kilogramm Treibstoff, an dieses Triebwerk im Stand. Beim Start trifft das Modell den Treibstoff von 20 anderen Triebwerken auf 11 % genau. Zwei weitere, das RB211-524H und das RB211-535E4, sind weggelassen: Die Liste scheint bei ihnen für den Start fast den Wert des Reiseflugs zu nennen, und das Modell läge 33 und 38 % darunter. Im Reiseflug rechnet es 17 % zu viel.",
+        "left_out": "Weggelassen ist vor allem die Höhe: Dort ist die Luft dünner, es strömt weniger hindurch, und das Triebwerk braucht weniger Treibstoff. Die Fahrt drückt die Luft schon vorne zusammen, und sie ist kalt; beides hilft dem Kern. Auch die Verluste im Fan und die Masse des Treibstoffs im Strahl fehlen, höchstens 2.2 % der Luft."
+      },
+      "sweet": {
+        "trick": "Ein Düsenflugzeug stösst sich an der Luft ab, die es selbst nach hinten wirft. Für den Schub zählt Masse mal Tempo, bezahlt wird aber Masse mal Tempo im Quadrat. Darum ist es sparsamer, viel Luft ein wenig schneller zu machen als wenig Luft sehr viel schneller.",
+        "slow": "Dasselbe in einer Zeile: Je langsamer die Luft hinausgeht, desto mehr Schub gibt dieselbe Leistung.",
+        "numbers": "Im Modell bewegt derselbe Treibstoff im Stand mit dem Fan siebenmal so viel Luft. Sie geht mit 288 statt 761 m/s hinaus, und der Schub ist 2.6-mal so gross: 111 statt 42 kN. Bei 854 km/h ist er noch 1.7-mal so gross.",
+        "limit": "Warum dann nicht noch grösser? Mit 11 : 1 statt 6 : 1 wächst der Schub im Modell am Boden um 31 %, bei 854 km/h nur um 9 %. Und ein grosser Fan ist schwer und bremst selbst in der Luft; das rechnet die Seite nicht mit.",
+        "rotor": "Beim Helikopter gilt dasselbe: Sein grosser Rotor drückt viel Luft langsam nach unten."
+      },
+      "symbols": {
+        "T": "Schub",
+        "air": "alle Luft durch das Triebwerk, je Sekunde",
+        "in": "Tempo der ankommenden Luft, gleich dem Flugtempo",
+        "out": "Tempo der Luft hinter dem Triebwerk, von ihm aus gesehen",
+        "P": "Leistung, die die Luft erhält",
+        "fuel": "Treibstoff je Sekunde",
+        "core": "Luft durch den Kern, 55 kg/s",
+        "B": "Nebenstromverhältnis: Luft aussen herum je Luft durch den Kern",
+        "eta": "Vortriebswirkungsgrad: Anteil der Leistung, der das Flugzeug schiebt",
+        "e": "Bewegungsenergie der Luft je Kilogramm Treibstoff, 15.4 MJ/kg"
+      }
+    },
+    "checks": {
+      "cases": {
+        "jetengine": {
+          "small_fan": {
+            "title": "Kleiner Fan: 14.7 g je kN und Sekunde",
+            "setting": "Nebenstromverhältnis 1.77, am Boden, voller Treibstoff.",
+            "reads": "Die Triebwerksliste: Das JT8D-219 von Pratt & Whitney braucht beim Start 0.519 Pfund Treibstoff je Stunde und Pfund Schub, das sind 14.70 g/(kN·s).",
+            "why": "Prüft, was ein kleinerer Fan kostet, an einem Triebwerk, an das nichts angepasst ist: 14.86. Erlaubt sind 5 %. So nahe kommt das Modell nicht allen: Andere Triebwerke der Liste liegen bis zu 11 % daneben."
+          },
+          "middle_fan": {
+            "title": "Mittlerer Fan: 12.7 g je kN und Sekunde",
+            "setting": "Nebenstromverhältnis 3.07, am Boden, voller Treibstoff.",
+            "reads": "Dieselbe Liste: Beim Tay 651 von Rolls-Royce sind es 0.450 Pfund je Stunde und Pfund Schub, 12.75 g/(kN·s).",
+            "why": "Prüft einen Punkt zwischen den beiden anderen: 12.26, 4 % weniger. Erlaubt sind 5 %; andere Triebwerke der Liste liegen bis zu 11 % daneben."
+          },
+          "cruise": {
+            "title": "Im Reiseflug: 16.9 g je kN und Sekunde",
+            "setting": "Nebenstromverhältnis 6, 854 km/h, voller Treibstoff.",
+            "reads": "Dieselbe Liste, das Triebwerk dieser Seite: bei Mach 0.80 in 35 000 Fuss Höhe 0.596 Pfund je Stunde und Pfund Schub, 16.88 g/(kN·s).",
+            "why": "Zeigt, wo das Modell zu einfach ist: 19.82, das sind 17 % zu viel. In der Höhe ist die Luft kalt und durch die Fahrt schon verdichtet, und der Kern macht mehr aus dem Treibstoff. Erlaubt sind 20 %."
+          },
+          "efficiency": {
+            "title": "78 % der Leistung schieben",
+            "setting": "Nebenstromverhältnis 6, 854 km/h, voller Treibstoff.",
+            "reads": "Wikipedia, «Propulsive efficiency»: Bei Triebwerken, die Luft ansaugen, ist der Vortriebswirkungsgrad 2/(1 + v₉/v₀), mit dem Tempo v₉ des Strahls und dem Flugtempo v₀.",
+            "why": "Prüft die Aufteilung der Leistung: Die Seite teilt Schub mal Tempo durch die Leistung und kommt auf dieselben 0.78."
+          },
+          "no_fan": {
+            "title": "Ohne Fan: 42.0 kN",
+            "setting": "Ohne Fan, am Boden, voller Treibstoff.",
+            "reads": "NASA Glenn: Der Schub hängt an der Menge Luft und am Unterschied ihrer Tempi. Dazu die Triebwerksliste: 25 000 Pfund Schub bei einem Nebenstromverhältnis von 6.",
+            "why": "Prüft, was der Fan im Stand bringt: das √7-Fache an Schub aus demselben Treibstoff.",
+            "step": "Aus dem Stand ist die Leistung ½·ṁ·v² und der Schub ṁ·v, also der Schub im Quadrat gleich 2·P·ṁ. Ein Siebtel der Luft bei gleicher Leistung gibt den Schub durch √7: 111.2 kN durch 2.646."
+          },
+          "wake": {
+            "title": "3.56 MW bleiben als Wind zurück",
+            "setting": "Nebenstromverhältnis 6, 854 km/h, voller Treibstoff.",
+            "reads": "Wikipedia, «Propulsive efficiency»: Jeder solche Antrieb lässt einen Strahl zurück, und dessen Energie ist die Leistung des Triebwerks weniger die Leistung, die vorwärts schiebt.",
+            "why": "Prüft, dass keine Leistung verloren geht: Die Seite rechnet den Wind aus dem Tempo der Luft über dem Boden und kommt auf dieselben 3.56 MW.",
+            "step": "Die Leistung ist 16.00 MW, wie im Stand. Der Schub, 52.4 kN, mal 237.2 m/s sind 12.44 MW. Der Rest bleibt in der Luft."
+          }
+        }
+      },
+      "symbols": {
+        "jetengine_T": "Schub",
+        "jetengine_air": "alle Luft durch das Triebwerk, je Sekunde",
+        "jetengine_in": "Tempo der ankommenden Luft, gleich dem Flugtempo",
+        "jetengine_out": "Tempo der Luft hinter dem Triebwerk, von ihm aus gesehen",
+        "jetengine_P": "Leistung, die die Luft erhält",
+        "jetengine_fuel": "Treibstoff je Sekunde",
+        "jetengine_core": "Luft durch den Kern, 55 kg/s",
+        "jetengine_B": "Nebenstromverhältnis: Luft aussen herum je Luft durch den Kern",
+        "jetengine_eta": "Vortriebswirkungsgrad: Anteil der Leistung, der das Flugzeug schiebt",
+        "jetengine_T0": "Schub ohne Fan"
+      }
+    }
+  }
+}

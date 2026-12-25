@@ -11,6 +11,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
 import { ContactBuild, ContactComputed, ContactModel, ContactTrick, cm, perCm2 } from "./contact-sections";
 import { type ContactTable, IceView, TouchView } from "./contact-views";
+import { CHECKS } from "./checks/contact";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
@@ -64,6 +65,7 @@ export function ContactPage() {
   return (
     <ExhibitFrame
       exhibit="contact"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.contact.at.blocks")}</p>

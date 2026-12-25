@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "scale": {
+      "at": {
+        "hang": "Une chaîne pend à un support au-dessus d’une balance ; son extrémité inférieure touche à peine le plateau. La balance affiche zéro, car le support porte toute la chaîne.",
+        "fall": "Le support lâche. La chaîne s’effondre sur elle-même et s’entasse sur le plateau ; l’affichage monte jusqu’à ce que le dernier maillon se pose, puis retombe d’un coup au poids de la chaîne.",
+        "question": "Lâchez la chaîne, au ralenti si vous voulez : combien affiche la balance, comparé à ce qui y repose déjà ? Et le haut tombe-t-il aussi vite que la bille lâchée avec lui ?"
+      },
+      "view_scene": "La chaîne au-dessus de la balance avec son tas, une bille et l’afficheur ; à côté, l’affichage au fil du temps",
+      "view_trick": "L’affichage partagé entre le poids du tas et le freinage des maillons qui arrivent, selon la part de la chaîne sur le plateau",
+      "scene": {
+        "ball": "Bille"
+      },
+      "chart": {
+        "axis_t": "Temps (s)",
+        "axis_w": "Poids de la chaîne",
+        "reading": "Affichage",
+        "three": "3 × tas",
+        "pile": "Tas",
+        "beyond": "jusqu’à {{n}} fois"
+      },
+      "trick": {
+        "axis_x": "Part de la chaîne sur le plateau",
+        "axis_w": "Poids de la chaîne",
+        "pile": "Poids du tas",
+        "push": "Freinage",
+        "three": "3 × tas",
+        "caption": "Ce qu’affiche la balance, en poids de toute la chaîne, selon la part de la chaîne déjà sur le plateau : en bas le poids du tas, au-dessus la poussée qui arrête les maillons qui arrivent ; en pointillé le triple du tas. Pour la chaîne idéale, la poussée vaut exactement le double du tas."
+      },
+      "play": {
+        "title": "Lâcher",
+        "hint": "Lâchez la chaîne, de préférence au ralenti. Tout changement raccroche la chaîne.",
+        "length": "Longueur de la chaîne",
+        "length_hint": "Du support au plateau. Une chaîne plus longue tombe plus longtemps, et l’affichage reste au triple de ce qui repose. Les repères : 1 m et les 1,898 m de Hamm et Géminard.",
+        "mass": "Masse de la chaîne",
+        "mass_hint": "Elle change les grammes, pas le rapport : 100 g affichent 300 g à la fin. Les repères : 100 g et les 29,6 g de Hamm et Géminard.",
+        "chain": "Chaîne",
+        "ideal": "idéale",
+        "ball": "Chaîne à billes",
+        "caption": "À gauche, la chaîne à son support au-dessus du plateau, son tas sur le plateau, une bille lâchée avec le haut de la chaîne et l’afficheur de la balance en grammes. À droite, l’affichage en poids de toute la chaîne au fil du temps, le tas en tirets, le triple du tas en pointillé.",
+        "fall_tile": "Dernier maillon après",
+        "early_tile": "Avant la bille",
+        "end_tile": "Affichage au dernier maillon",
+        "weights_tile": "En poids de la chaîne",
+        "speed_tile": "Vitesse du dernier maillon",
+        "half_tile": "À moitié posée : affichage sur tas",
+        "rest_tile": "Ensuite",
+        "status": {
+          "ready": "Prête : {{length}} m de chaîne, {{mass}} g ; son pied touche le plateau, la balance affiche 0 g.",
+          "falling": "{{pile}} g reposent sur le plateau, la balance affiche {{reading}} g : {{ratio}} fois plus.",
+          "landed": "Le dernier maillon s’est posé : la balance a affiché {{end}} g et indique maintenant {{rest}} g, le poids de la chaîne."
+        }
+      },
+      "model": {
+        "intro": "D’abord la chaîne idéale, telle que les manuels la présentent : parfaitement souple, inextensible, μ kilogrammes par mètre. Puis une chaîne réelle, telle que Hamm et Géminard (2010) l’ont mesurée.",
+        "free": "La partie suspendue tombe librement : quand son haut est tombé de x, toute la chaîne suspendue va à la vitesse v, et x de chaîne repose sur le plateau.",
+        "push": "Pendant un temps Δt, un bout μ·v·Δt arrive à la vitesse v et s’arrête. Le plateau lui retire sa quantité de mouvement μ·v·Δt·v et doit pour cela pousser avec f = μ·v², en plus du poids du tas.",
+        "three": "Au total la balance affiche W, le poids du tas et la poussée (Hamm et Géminard, équations 1 et 2). Comme v² = 2·g·x, la poussée vaut exactement le double du tas et W le triple, à chaque instant. Le dernier maillon se pose après T avec W = 3·M·g ; puis l’affichage tombe à M·g.",
+        "three_numbers": "Pour la chaîne de cette page, 1 m et 100 g : après 0,226 s, la moitié du temps de chute, 25 g reposent sur le plateau et la balance affiche 75 g. Le dernier maillon se pose après 0,452 s à 4,43 m/s ; la balance affiche 300 g, puis tombe à 100 g.",
+        "real": "Une chaîne réelle ne se plie pas aussi serré qu’on veut. Sur le plateau, elle s’enroule, et cette boucle tire sur la partie suspendue : Hamm et Géminard ont vu leur chaîne à billes tomber plus vite qu’une bille d’acier lâchée avec elle.",
+        "curl": "De la poussée μ·ẏ² qui arrête les maillons, le plateau ne fournit que la part γ ; le reste, la boucle le fournit comme une traction Γ sur la partie suspendue (équation 11), qui l’accélère au-delà de g (équation 5). y est ce qui pend encore ; γ = 1 est la chaîne idéale.",
+        "reading": "La balance affiche le poids du tas et la part γ de la poussée (équation 7).",
+        "ball_numbers": "Pour leur chaîne à billes, 1,898 m et 29,6 g avec des maillons de 4,46 mm, ils ont trouvé γ = 0,83. Elle se pose après 0,585 s, 37,1 ms avant la bille (mesuré : 38 ms) ; la bille est alors encore à 21,9 cm du plateau, 11,6 % de la chaîne (mesuré : 12 %).",
+        "ball_reading": "L’affichage commence à 2,66 fois le tas, vaut 2,90 fois à mi-chemin et dépasse le triple dès que 60,5 % reposent sur le plateau. Les 5,5 poids de chaîne que Hamm et Géminard ont mesurés au plus, le modèle les atteint 3,5 ms avant le dernier maillon, à 4,0 cm du plateau ; au dernier maillon il donne 14,8 m/s et 12,7 fois, plus fin que personne n’a mesuré.",
+        "bound": "La chaîne ne peut pas pousser, donc γ ≤ 1. Elle ne peut pas non plus gagner d’énergie en tombant : son énergie E varie de (γ − ½)·μ·ẏ³ (équation 13), donc γ ≥ ½.",
+        "bound_numbers": "Avec γ = ½, l’énergie serait conservée, et le dernier maillon se poserait dès 0,847 du temps de chute T. La page ne propose pas cette limite : toute l’énergie irait dans les derniers maillons."
+      },
+      "symbols": {
+        "v": "vitesse de la chaîne suspendue, vers le bas",
+        "g": "accélération de la pesanteur",
+        "x": "de combien le haut est tombé ; autant de chaîne repose sur le plateau",
+        "f": "poussée du plateau qui arrête les maillons qui arrivent",
+        "mu": "masse de la chaîne par mètre",
+        "dt": "un temps bref",
+        "M": "masse de la chaîne",
+        "L": "longueur de la chaîne",
+        "W": "affichage de la balance, comme force",
+        "T": "temps de chute de la chaîne idéale, celui d’une bille",
+        "Gamma": "traction de la boucle sur la partie suspendue",
+        "gamma": "part de la poussée que fournit le plateau",
+        "y": "longueur encore suspendue",
+        "ydot": "vitesse et accélération du haut, comptées vers le haut",
+        "E": "énergie de la chaîne",
+        "ell": "longueur d’un maillon, sur laquelle la traction de la boucle s’éteint à la fin",
+        "a": "exposant, 2·(1 − γ)",
+        "t": "temps depuis le lâcher jusqu’à ce qu’il ne pende plus que y"
+      },
+      "computed": {
+        "system": "Tout le modèle est une équation du second ordre pour ce qui pend encore, y. Au haut, la traction est nulle, et à la boucle elle disparaît aussi quand il ne reste guère plus d’un maillon au-dessus (Pantaleone 2019) ; la page la laisse s’éteindre sur un maillon ℓ, sous la forme que Pantaleone déduit pour une chaîne de bâtonnets (déduit).",
+        "equation": "En prenant y comme variable, l’équation est linéaire en ẏ², une équation linéaire du premier ordre, et sa solution est fermée : la chaîne de Hamm et Géminard, plus longue de ℓ, arrêtée quand son haut est à ℓ du plateau. Au dernier maillon la traction est nulle, et le plateau l’arrête seul.",
+        "time": "Le temps se déduit de la vitesse par une intégrale.",
+        "solved": "La page somme l’intégrale par la règle de Simpson sur deux morceaux de 128 bandes chacun : depuis le haut dans une variable qui lisse la racine du départ, en bas dans une autre qui lisse la pointe au plateau. La hauteur à un instant, elle la trouve par dichotomie. Pour la chaîne idéale tout est fermé, y = L − g·t²/2. Sans l’extinction, la chaîne à billes se poserait après 0,9397 du temps de chute, 37,5 ms plus tôt (la forme fermée de Pantaleone).",
+        "left_out": "Laissé de côté : les maillons un par un (le plateau sent une grêle de chocs ; Hamm et Géminard l’ont amortie avec du coton) ; la forme et la hauteur du tas ; la quantité de mouvement de la boucle elle-même ; le ressort et l’inertie de la balance, qui lissent une balance de cuisine ; l’air ; l’allongement de la chaîne avant le lâcher ; le délai avant que la boucle ne tire (Corbin et ses collègues) ; une chaîne lâchée d’une hauteur."
+      },
+      "sweet": {
+        "trick": "La balance ne fait pas que porter, elle freine. Chaque maillon arrive avec la vitesse gagnée en chute libre, v² = 2·g·x, et s’arrête sur le plateau. Chaque seconde arrivent μ·v kilogrammes, chacun à la vitesse v : c’est la poussée μ·v² = 2·μ·g·x, exactement le double du poids qui repose déjà. Tas et poussée ensemble : le triple du tas.",
+        "numbers": "La chaîne de cette page : à mi-chemin, 25 g sur le plateau et 50 g de poussée, 75 g en tout ; à la fin 100 g et 200 g, 300 g en tout. La chaîne à billes de Hamm et Géminard tombe plus vite, et vers la fin sa poussée dépasse le double."
+      }
+    },
+    "checks": {
+      "cases": {
+        "scale": {
+          "three_times": {
+            "title": "À mi-chute : le triple du tas, 0,7355 N",
+            "setting": "La chaîne idéale de cette page, 1 m et 100 g, à la moitié de son temps de chute, 0,2258 s.",
+            "reads": "Hamm et Géminard : la balance affiche le poids de la partie déposée et la poussée qui arrête les maillons qui arrivent, W = μ·g·x + μ·v² ; en chute libre x = g·t²/2 et v = g·t, donc W = 3/2·μ·g²·t² = 3·w(t), à chaque instant le triple du poids de ce qui repose déjà sur le plateau.",
+            "why": "Vérifie l’affichage de la page à cet instant contre 3/2·μ·g²·t² à la main : 0,7355 N, 75 g pour les 25 g sur le plateau."
+          },
+          "last_link": {
+            "title": "Le dernier maillon : 3·M·g, 88,8 g",
+            "setting": "La chaîne de Hamm et Géminard, 1,898 m et 29,6 g, comme chaîne idéale.",
+            "reads": "Hamm et Géminard : après T = √(2L/g), le dernier maillon touche le plateau, l’affichage atteint 3·M·g puis tombe aussitôt à M·g. Une démonstration de la Wesleyan University : quand le bout de la chaîne frappe la balance, celle-ci affiche le triple de la chaîne au repos.",
+            "why": "Vérifie l’affichage de la page au dernier maillon contre 3·M·g à la main : 0,8708 N, 88,8 g pour 29,6 g de chaîne."
+          },
+          "ball_time": {
+            "title": "Leur chaîne à billes : 0,940 du temps de chute",
+            "setting": "La chaîne à billes de Hamm et Géminard : 1,898 m, 29,6 g, maillons de 4,46 mm, γ = 0,83.",
+            "reads": "Hamm et Géminard : ÿ = −g + (γ − 1)·ẏ²/y ; avec γ = 0,83, la chute dure τ ≈ 0,94 du temps de chute libre, 36 ms de moins. Pantaleone donne ce temps sous forme fermée (son équation 9, avec α = 1 − γ) : 0,93973.",
+            "why": "Vérifie le temps de chute de la page contre la formule de Pantaleone à la main : 0,94042 contre 0,93973, 0,07 % d’écart. Un demi-pour-cent est permis, les deux chiffres de Hamm et Géminard ; la page éteint la traction sur le dernier maillon, l’équation 9 non."
+          },
+          "measured_early": {
+            "title": "Mesuré : 38 ms avant la bille",
+            "setting": "La chaîne à billes de Hamm et Géminard, comme avant.",
+            "reads": "Hamm et Géminard : quel que soit le fond, l’extrémité libre est tombée plus vite que prévu, d’environ 38 ms, 12 % de la longueur de la chaîne. Leur capteur de force résout environ 2 ms.",
+            "why": "Vérifie de combien la chaîne à billes de la page se pose avant la bille contre la mesure : 37,1 ms contre 38 ms, 2,4 % d’écart ; 5,3 % permis, les 2 ms du capteur."
+          },
+          "momentum": {
+            "title": "Newton pour toute la chaîne : 0,6160 N après 0,5 s",
+            "setting": "La chaîne à billes de Hamm et Géminard, 0,5 s après le lâcher.",
+            "reads": "Hamm et Géminard : la quantité de mouvement μ·y·ẏ de la partie qui tombe varie par son poids et la force à la boucle, d/dt(μ·y·ẏ) = −μ·y·g + f ; plateau et boucle ensemble arrêtent les maillons qui arrivent avec μ·ẏ². Pantaleone : la tension à l’extrémité libre est toujours nulle et disparaît quand il ne reste guère plus de chaîne qu’une bille au-dessus du pivot.",
+            "why": "Vérifie l’affichage de la page contre la deuxième loi de Newton pour toute la chaîne : la partie suspendue est calculée avec ÿ = −g − (1 − γ)·ẏ²/(y + ℓ) par Runge-Kutta toutes les 10 µs ; après 0,5 s, 0,601 m pend encore à 5,68 m/s, et M·g + μ·(ẏ² + y·ÿ) = 0,6160 N, 2,12 poids de chaîne. Déduit : l’extinction sur un maillon est l’hypothèse de la page.",
+            "step": "Aucune source n’éteint la traction sur le dernier maillon. Pantaleone dit qu’elle disparaît à l’extrémité libre et donne pour une chaîne de bâtonnets la forme F = α·λ·V²/(1 + γ′·m/M) avec m/M = s/z ; avec un maillon ℓ pour s, cela donne Γ = (1 − γ)·μ·ẏ²·y/(y + ℓ), et porté dans l’équation 3 de Hamm et Géminard, ÿ = −g − (1 − γ)·ẏ²/(y + ℓ)."
+          }
+        }
+      },
+      "symbols": {
+        "scale_W": "affichage de la balance, comme force",
+        "scale_mu": "masse de la chaîne par mètre",
+        "scale_x": "chaîne sur le plateau",
+        "scale_v": "vitesse de la chaîne suspendue",
+        "scale_t": "temps depuis le lâcher",
+        "scale_w": "poids de la chaîne sur le plateau",
+        "scale_T": "temps de chute libre sur la longueur de la chaîne",
+        "scale_L": "longueur de la chaîne",
+        "scale_M": "masse de la chaîne",
+        "scale_tf": "temps jusqu’à ce que le dernier maillon se pose",
+        "scale_alpha": "part de la poussée que la boucle fournit en traction",
+        "scale_gamma": "part de la poussée que fournit le plateau",
+        "scale_gammafn": "fonction gamma",
+        "scale_dt": "de combien le dernier maillon se pose avant une bille",
+        "scale_y": "longueur encore suspendue",
+        "scale_ydot": "vitesse et accélération du haut, comptées vers le haut",
+        "scale_ell": "longueur d’un maillon, 4,46 mm"
+      }
+    }
+  }
+}

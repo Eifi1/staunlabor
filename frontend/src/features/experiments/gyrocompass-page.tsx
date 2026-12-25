@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/gyrocompass";
 import { ExhibitFrame } from "./exhibit-frame";
 import { GyrocompassComputed, GyrocompassModel, GyrocompassTrick } from "./gyrocompass-sections";
 import { HeadingChart, motionKey, SceneView } from "./gyrocompass-views";
@@ -90,6 +91,7 @@ export function GyrocompassPage() {
   return (
     <ExhibitFrame
       exhibit="gyrocompass"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.gyrocompass.at.wheel")}</p>

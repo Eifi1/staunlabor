@@ -1,0 +1,199 @@
+{
+  "experiments": {
+    "solar": {
+      "at": {
+        "row": "Un élément d’un mobile porte quatre cellules solaires côte à côte et un petit moteur électrique qui le fait tourner. Les cellules sont montées en série : leurs tensions s’additionnent, et le même courant les traverse toutes.",
+        "shade": "Dirigez une lampe sur les cellules, et l’élément tourne. Tenez une carte au-dessus d’une seule cellule, et il ralentit puis s’arrête, bien que trois cellules soient encore en pleine lumière.",
+        "question": "Pourquoi une seule cellule à l’ombre paralyse-t-elle toute la rangée ? Et qu’est-ce qui y remédie ?"
+      },
+      "view_scene": "La lampe au-dessus de la rangée de quatre cellules solaires, les cartes sur les cellules, leurs tensions et le moteur avec le bras du mobile",
+      "view_curve": "La courbe courant-tension de la rangée, la caractéristique du moteur et leur intersection",
+      "view_trick": "La vitesse du moteur en fonction de la part couverte d’une cellule, sans et avec diodes de dérivation",
+      "play": {
+        "title": "Lampe, cellules et moteur",
+        "hint": "Rapprochez ou éloignez la lampe, couvrez des cellules, branchez les diodes de dérivation : le moteur tourne là où la courbe de la rangée et sa caractéristique se croisent.",
+        "caption": "La rangée avec la lumière au-dessus : sous chaque cellule, sa tension, en rouge quand elle fonctionne en sens inverse. Un toucher pose une carte sur une cellule ou la retire. Le bras tourne vingt fois plus lentement que le moteur.",
+        "light": "Lumière",
+        "lamp": "Lampe",
+        "sun": "Soleil",
+        "distance": "Distance de la lampe",
+        "distance_hint": "De 25 cm à 1 m. L’éclairement énergétique diminue avec le carré de la distance ; la marque montre jusqu’où le moteur démarre encore.",
+        "cells": "Couvrir",
+        "cell": "Cellule {{n}}",
+        "cells_hint": "Poser une carte sur la cellule ou la retirer ; ce qu’elle couvre se règle avec le curseur en dessous.",
+        "cover": "Part couverte",
+        "cover_hint": "La part de sa cellule que couvre chaque carte. Sous la carte, la cellule ne produit pas de courant.",
+        "bypass": "Diodes de dérivation",
+        "bypass_hint": "Une diode Schottky sur chaque cellule, montée en sens inverse : elle conduit dès que la cellule recevrait plus de 0,4 V en sens inverse.",
+        "uncover": "Tout découvrir",
+        "motor_rpm": "{{rpm}} tr/min",
+        "rpm_unit": "tr/min",
+        "irradiance": "Éclairement",
+        "current": "Courant",
+        "volts": "Tension",
+        "speed": "Vitesse",
+        "power": "Puissance vers le moteur",
+        "best": "Meilleure puissance de la rangée",
+        "efficiency": "Rendement d’une cellule",
+        "fill": "Facteur de forme",
+        "heat": "Chaleur dans une cellule",
+        "start": "Le moteur démarre jusqu’à",
+        "status": {
+          "turns": "Le moteur tourne à {{rpm}} tr/min : la rangée lui donne {{ma}} mA sous {{volts}} V.",
+          "stands": "Le moteur est à l’arrêt : la rangée ne donne que {{ma}} mA, et il lui faut {{need}} mA pour démarrer.",
+          "reverse": "La cellule {{n}} ne produit que {{light}} mA avec sa lumière ; les autres poussent le courant de la rangée à travers elle en sens inverse, sous {{volts}} V, et elle chauffe avec {{mw}} mW.",
+          "diode": "La cellule {{n}} ne produit que {{light}} mA avec sa lumière ; sa diode de dérivation fait passer {{ma}} mA à côté d’elle.",
+          "enough": "La cellule {{n}} produit {{light}} mA avec sa lumière, encore assez pour le courant du moteur."
+        }
+      },
+      "curve": {
+        "caption": "La courbe de la rangée, en tirets la même rangée sans cartes, et la caractéristique du moteur : là où elles se croisent, il tourne (le point). L’anneau est la meilleure puissance que la rangée pourrait donner.",
+        "axis_v": "Tension (V)",
+        "axis_i": "Courant (mA)",
+        "motor": "Moteur"
+      },
+      "trick": {
+        "caption": "La vitesse du moteur quand une cellule est couverte de 0 à 100 %, la lampe à 30 cm : sans diodes de dérivation et avec.",
+        "axis_cover": "couvert (%)",
+        "axis_rpm": "tr/min",
+        "without": "sans diodes",
+        "with": "avec diodes"
+      },
+      "sweet": {
+        "trick": "En série, le même courant traverse chaque cellule. Mais une cellule ne produit qu’autant de courant que sa lumière lui en donne. Si la rangée en demande davantage, la cellule à l’ombre fonctionne en sens inverse : les autres poussent le courant à travers sa résistance parallèle, et ce qu’elles y dépensent devient de la chaleur dans la cellule au lieu de travail dans le moteur. La cellule la plus faible fixe le courant de toute la rangée.",
+        "numbers": "Avec la lampe à 30 cm, le moteur tourne à 1301 tr/min. Avec un quart d’une cellule couvert, il en reste 942, avec la moitié 530, avec neuf dixièmes il s’arrête. Une diode de dérivation fait passer le courant à côté de la cellule à l’ombre : il ne manque alors que la tension de celle-ci, et le moteur ne tourne jamais plus lentement que 1152 tr/min."
+      },
+      "model": {
+        "intro": "Chaque cellule est une source de courant dont le courant croît avec la lumière, en parallèle avec une diode, avec une résistance en série et une autre en parallèle. Quatre cellules de ce genre en série entraînent un moteur à courant continu.",
+        "cell": "La cellule fournit le courant que produit la lumière, moins ce qui repart par sa diode et par sa résistance parallèle ; la diode voit la tension de la cellule plus la chute dans la résistance série.",
+        "cell_numbers": "Une cellule au silicium du commerce (PVEducation) : 35 mA/cm² de courant de court-circuit au soleil, I₀ = 10⁻¹² A/cm², 1,3 Ω·cm² en série et 1000 Ω·cm² en parallèle, n = 1, kT/q = 25,85 mV à 300 K. Chaque cellule mesure 10 cm² (supposé) : 350 mA de photocourant au soleil, R_s = 0,13 Ω, R_sh = 100 Ω.",
+        "light": "Le photocourant croît en proportion de l’éclairement et diminue avec la part couverte ; la tension en circuit ouvert ne croît qu’avec son logarithme.",
+        "quality": "Le facteur de forme dit quelle part du produit de la tension en circuit ouvert et du courant de court-circuit la cellule fournit vraiment à son meilleur point ; le rendement, quelle part de la lumière sur sa surface.",
+        "quality_numbers": "Au soleil, une cellule donne 0,627 V en circuit ouvert et 350 mA en court-circuit, avec un facteur de forme de 0,757 : 16,6 % de rendement. Selon Shockley et Queisser, le silicium atteint au plus environ 32 % ; une cellule du commerce en obtient un peu plus de la moitié.",
+        "row": "En série, le même courant traverse toutes les cellules, et leurs tensions s’additionnent. Une diode de dérivation ne laisse pas la tension de sa cellule descendre sous −0,4 V : à partir de là, la diode fait passer le reste du courant à côté de la cellule.",
+        "row_numbers": "Une cellule couverte ne peut pas produire le courant de la rangée : elle fonctionne en sens inverse et absorbe de la puissance au lieu d’en fournir, le point chaud. Entièrement couverte, la lampe à 30 cm, les trois autres ne poussent plus que 17,5 mA à travers elle, sous −1,75 V. À moitié couverte, elle chauffe avec 114 mW.",
+        "lamp": "La lampe, un projecteur halogène de 50 W, envoie sa lumière dans un cône de 36° ; 30 % de sa puissance arrivent sous forme de lumière que les cellules utilisent comme la lumière du soleil (les deux supposés). L’éclairement diminue avec le carré de la distance.",
+        "motor": "Le moteur a besoin de sa force contre-électromotrice k·ω et de la chute dans son bobinage. Il tourne régulièrement là où son couple k·I porte juste le frottement et la résistance de la charge b·ω.",
+        "motor_numbers": "Supposé : k = 4 mV·s, R = 4 Ω, τ_f = 0,2 mN·m, b = 4 µN·m·s. À l’arrêt, le moteur est une résistance de 4 Ω ; il démarre dès que le courant dépasse 50 mA, et en tournant sa caractéristique monte avec R + k²/b = 8 Ω. La rangée donne 50 mA à partir de 144 W/m², la lampe peut donc être jusqu’à 58,1 cm ; à 22,1 cm elle donne autant de lumière que le soleil."
+      },
+      "computed": {
+        "system": "Le modèle est une seule équation pour le courant I : les tensions des quatre cellules à ce courant s’additionnent pour donner la tension dont le moteur a besoin à ce courant.",
+        "equation": "À gauche, la somme diminue avec le courant, à droite, la caractéristique du moteur monte : il y a exactement une intersection.",
+        "lambert": "La tension d’une cellule à un courant donné sous forme fermée, avec la fonction W de Lambert (Wikipédia, « Theory of solar cells »). Son argument est ici bien trop grand pour un nombre à virgule flottante ; W se cherche donc à partir de son logarithme L, par la méthode de Newton.",
+        "solved": "La dichotomie trouve l’intersection : l’intervalle pour I est coupé en deux jusqu’à ce qu’il ne rétrécisse plus. De même le courant de court-circuit de la rangée ; le meilleur point se cherche avec 200 points d’échantillonnage puis le zéro de la dérivée de la puissance. Les bases sont dans la leçon d’analyse numérique.",
+        "left_out": "Laissé de côté : la température des cellules (la tension en circuit ouvert baisse quand elles chauffent), le spectre de la lampe au-delà de la part supposée, une lumière inégale sur une cellule, le claquage d’une cellule en inverse (bien au-delà des quelques volts de cette rangée), le coude d’une diode réelle, l’inductance et l’inertie du moteur (on dessine sa vitesse régulière) et un frottement au démarrage plus grand qu’en marche."
+      },
+      "symbols": {
+        "I": "courant à travers la cellule (et la rangée)",
+        "IL": "photocourant : le courant que la lumière produit dans la cellule",
+        "I0": "courant de saturation de la diode dans l’obscurité",
+        "V": "tension aux bornes de la cellule",
+        "Rs": "résistance série de la cellule",
+        "Rsh": "résistance parallèle (shunt) de la cellule",
+        "n": "facteur d’idéalité de la diode",
+        "VT": "tension thermique kT/q, 25,85 mV à 300 K",
+        "Jsc": "densité de courant de court-circuit au soleil",
+        "A": "surface d’une cellule",
+        "E": "éclairement sur les cellules",
+        "c": "part couverte de la cellule",
+        "Voc": "tension en circuit ouvert d’une cellule",
+        "FF": "facteur de forme",
+        "Pmax": "puissance maximale de la cellule, à son meilleur point",
+        "Isc": "courant de court-circuit d’une cellule",
+        "eta": "rendement",
+        "Vi": "tension de la i-ième cellule avec sa diode",
+        "VF": "tension directe de la diode de dérivation, 0,4 V",
+        "etaL": "part utilisable de la puissance de la lampe, 0,3",
+        "PL": "puissance électrique de la lampe, 50 W",
+        "Omega": "angle solide du cône de lumière",
+        "d": "distance de la lampe aux cellules",
+        "theta": "demi-angle d’ouverture du cône, 18°",
+        "k": "constante du moteur : force contre-électromotrice par vitesse angulaire, couple par ampère",
+        "omega": "vitesse angulaire du moteur",
+        "R": "résistance du bobinage du moteur",
+        "tau_f": "couple de frottement du moteur",
+        "b": "coefficient de charge : couple de la charge par vitesse angulaire",
+        "ViI": "tension de la i-ième cellule au courant I",
+        "W": "fonction W de Lambert : la solution w de w·e^w = x",
+        "w": "la valeur de W",
+        "L": "logarithme de l’argument de W"
+      }
+    },
+    "checks": {
+      "cases": {
+        "solar": {
+          "open_circuit": {
+            "title": "Tension en circuit ouvert au soleil : 0,62760 V",
+            "setting": "Le soleil, aucune cellule couverte : une cellule produit 350 mA de photocourant.",
+            "reads": "La tension en circuit ouvert s’obtient en annulant le courant dans l’équation de la cellule solaire : V_OC = (nkT/q)·ln(I_L/I_0 + 1). À 300 K, kT/q = 25,85 mV. Les cellules du commerce ont des courants de court-circuit d’environ 28 à 35 mA/cm² ; le courant de saturation de 10⁻¹² A/cm² est l’exemple de la source, 1000 Ω·cm² sa résistance parallèle pour les cellules du commerce.",
+            "why": "Vérifie la diode de la cellule. À la main : 25,85 mV · ln(0,35 A / 10⁻¹¹ A + 1) = 0,62760 V. La page donne 0,62713 V : la résistance parallèle prend 6,3 mA des 350 mA, 0,47 mV de moins ; 0,1 % est admis."
+          },
+          "doubling": {
+            "title": "Deux fois plus de lumière : 17,92 mV de plus",
+            "setting": "La lampe à 25 cm au lieu de 35,36 cm, aucune cellule couverte : deux fois plus de lumière.",
+            "reads": "La tension en circuit ouvert croît avec le logarithme de l’intensité lumineuse : V'_OC = V_OC + (nkT/q)·ln X ; un doublement (X = 2) l’élève de 18 mV. Aux faibles éclairements, l’effet de la résistance parallèle devient de plus en plus important. Le courant de court-circuit dépend linéairement de l’intensité lumineuse. Pour doubler l’éclairage, on ramène la distance à 0,7 (√½). Un cône d’angle au sommet 2θ sous-tend l’angle solide Ω = 2π(1 − cos θ).",
+            "why": "Vérifie comment la cellule répond à la lumière. À la main : 25,85 mV · ln 2 = 17,92 mV. La page donne 18,49 mV, 3,2 % de plus : avec moins de lumière, la résistance parallèle prend une plus grande part du courant ; 5 % sont admis."
+          },
+          "fill_factor": {
+            "title": "Facteur de forme au soleil : 0,7568",
+            "setting": "Le soleil, aucune cellule couverte.",
+            "reads": "Les expressions empiriques de Green : FF_0 = (v_oc − ln(v_oc + 0,72))/(v_oc + 1), avec la tension en circuit ouvert normalisée v_oc = V_OC/(nkT/q) ; avec la résistance série FF_s = FF_0·(1 − 1,1·r_s) + r_s²/5,4, valable pour r_s < 0,4 et v_oc > 10 ; avec les deux résistances FF = FF_s·(1 − (v_oc + 0,7)/v_oc · FF_s/r_sh), les résistances rapportées à R_CH = V_OC/I_SC.",
+            "why": "Vérifie la puissance au meilleur point. À la main : v_oc = 24,279, FF_0 = 0,8331, r_s = 0,0725, FF_s = 0,7676, r_sh = 55,77, FF = 0,7568. La page cherche le meilleur point sur sa courbe et trouve 0,7573 ; les expressions de Green sont des approximations, 1 % est admis."
+          },
+          "weakest": {
+            "title": "Une cellule à moitié couverte : 111,86 mA en court-circuit",
+            "setting": "La lampe à 30 cm, la cellule 4 couverte à moitié : trois cellules avec 189,7 mA de photocourant, une avec 94,8 mA.",
+            "reads": "En série, le courant est le même dans les cellules et la tension totale est la somme des tensions de chacune ; le courant de l’ensemble est le plus faible. Le point d’intersection où les tensions s’additionnent à zéro (V1 + V2 = 0) est le courant de court-circuit de la combinaison en série. Chaque cellule suit I = I_L − I_0·(e^((V + I·R_s)/(nkT/q)) − 1) − (V + I·R_s)/R_sh.",
+            "why": "Vérifie comment la page additionne les tensions de la rangée. À la main : la tension de chaque cellule par dichotomie à partir de son équation, puis le courant auquel 3·V_éclairée + V_demi = 0, de nouveau par dichotomie : 111,86 mA. La page calcule avec la fonction W de Lambert et trouve la même valeur. C’est 17,0 mA de plus que les 94,8 mA de la cellule à moitié couverte : c’est ce que les autres poussent à travers sa résistance parallèle."
+          },
+          "motor_point": {
+            "title": "Au soleil : 2334,4 tr/min",
+            "setting": "Le soleil, aucune cellule couverte.",
+            "reads": "Le courant à travers un moteur est I = (V_appliquée − V_fcém)/R_induit. Un moteur en marche produit une force contre-électromotrice proportionnelle à sa vitesse, K_e = V/ω ; K_T est le couple divisé par le courant d’induit, les deux en V·s. En série, le même courant traverse les cellules, et leurs tensions s’additionnent.",
+            "why": "Vérifie le point de fonctionnement que montre la page. À la main par l’autre bout : la tension V par dichotomie jusqu’à ce que le courant que donne une cellule sous V/4 soit égal à celui que tire le moteur sous V : 2,156 V, 294,5 mA, 2334,4 tr/min. La page fait la dichotomie sur le courant et trouve la même chose.",
+            "step": "Aucune source ne relie les cellules au moteur. En tournant régulièrement, le couple du moteur k·I porte le frottement et la charge, k·I − τ_f = b·ω ; avec I = (V − k·ω)/R, il vient I = (V + k·τ_f/b)/(R + k²/b). Là où ce courant est égal à celui de la rangée, le moteur tourne."
+          },
+          "start": {
+            "title": "Le moteur démarre jusqu’à 58,11 cm",
+            "setting": "La lampe à 58 cm, aucune cellule couverte : le moteur tourne tout juste.",
+            "reads": "Le courant à travers un moteur est I = (V_appliquée − V_fcém)/R_induit ; K_T est le couple divisé par le courant d’induit. Chaque cellule suit son équation, et son photocourant dépend linéairement de l’intensité lumineuse. L’éclairage diminue avec le carré de la distance, et un cône d’angle au sommet 2θ sous-tend l’angle solide Ω = 2π(1 − cos θ).",
+            "why": "Vérifie jusqu’où le moteur démarre. À la main : 50 mA à travers le moteur à l’arrêt de 4 Ω donnent 0,2 V, 0,05 V sur chaque cellule ; il faut pour cela 50,6 mA de photocourant par cellule, donc 144,5 W/m², et la lampe se trouve à 58,11 cm.",
+            "step": "Aucune source ne dit quand démarre un moteur branché sur des cellules solaires. À l’arrêt, il n’a pas de force contre-électromotrice et est une résistance R ; il démarre dès que son couple k·I dépasse le frottement τ_f, donc à partir de I = τ_f/k. La rangée doit fournir ce courant sous V = I·R."
+          }
+        }
+      },
+      "symbols": {
+        "solar_Voc": "tension en circuit ouvert d’une cellule",
+        "solar_kTq": "tension thermique à 300 K",
+        "solar_n": "facteur d’idéalité",
+        "solar_IL": "photocourant d’une cellule",
+        "solar_I0": "courant de saturation d’une cellule",
+        "solar_Voc2": "tension en circuit ouvert avec X fois la lumière",
+        "solar_nkTq": "facteur d’idéalité fois tension thermique",
+        "solar_X": "facteur de l’intensité lumineuse",
+        "solar_E": "éclairement sur les cellules",
+        "solar_d": "distance de la lampe",
+        "solar_FF": "facteur de forme : avec les deux résistances, sans elles, avec la résistance série",
+        "solar_voc_norm": "tension en circuit ouvert normalisée",
+        "solar_r": "résistances série et parallèle rapportées à V_OC/I_SC",
+        "solar_R_cell": "la résistance série ou parallèle de la cellule",
+        "solar_Isc": "courant de court-circuit d’une cellule",
+        "solar_Vcells": "tension d’une cellule éclairée et de celle à moitié couverte",
+        "solar_V": "tension aux bornes d’une cellule",
+        "solar_I": "courant à travers la rangée",
+        "solar_R": "résistances série et parallèle d’une cellule",
+        "solar_Irow": "courant que donne une cellule sous un quart de la tension",
+        "solar_Vmotor": "tension au moteur",
+        "solar_k": "constante du moteur",
+        "solar_omega": "vitesse angulaire du moteur",
+        "solar_Rm": "résistance du bobinage du moteur",
+        "solar_tau_f": "couple de frottement du moteur",
+        "solar_b": "coefficient de charge",
+        "solar_U": "tension aux bornes de la diode d’une cellule",
+        "solar_IL_sun": "photocourant d’une cellule au soleil, 350 mA",
+        "solar_lamp": "puissance utilisable de la lampe, 15 W",
+        "solar_Omega": "angle solide du cône de lumière"
+      }
+    }
+  }
+}

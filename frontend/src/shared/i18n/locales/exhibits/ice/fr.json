@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "ice": {
+      "at": {
+        "lake": "Un classique de l’hiver : après quelques nuits froides, un lac gèle. Quelle épaisseur a la glace après une semaine à −10 °C – et après deux ?",
+        "question": "La glace croît par le dessous. L’eau en dessous reste à 0 °C, et la chaleur qu’elle libère en gelant doit monter à travers la glace jusqu’à l’air froid. Plus la glace est épaisse, plus le chemin est long – c’est pourquoi deux fois plus de temps ne donne pas deux fois plus de glace."
+      },
+      "play": {
+        "title": "Le lac en coupe",
+        "hint": "Réglez le gel et laissez passer les jours. La glace croît par le dessous. Ceci n’est pas un guide de sécurité : n’allez que sur une glace que les autorités ont ouverte.",
+        "air": "Température de l’air",
+        "air_hint": "La moyenne du jour, la même pendant tout le gel.",
+        "days": "Jours de gel",
+        "days_hint": "À partir de la première fine couche de glace : de 1 à 60 jours.",
+        "snow": "Neige sur la glace",
+        "snows": {
+          "none": "aucune",
+          "some": "5 cm"
+        },
+        "wind": "Vent, W/(m²·K)",
+        "wind_hint": "Combien de chaleur l’air prend à la glace par degré d’écart : entre 10 et 25 W/(m²·K) dans la littérature, selon le vent.",
+        "speeds": {
+          "12": "½ jour par seconde",
+          "24": "1 jour par seconde",
+          "48": "2 jours par seconde"
+        },
+        "ready": "Le lac vient de geler. Lancez le gel.",
+        "running": "Jour {{day}} : la glace fait {{thickness}} cm d’épaisseur.",
+        "restart": "Nouveau gel",
+        "air_at": "Air {{air}} °C",
+        "day_at": "Jour {{day}}",
+        "top_at": "Dessus de la glace {{top}} °C",
+        "top_snow_at": "Glace sous la neige {{top}} °C",
+        "water_at": "Eau 0 °C",
+        "view": "Le lac en coupe au jour {{day}} : glace de {{thickness}} cm, son dessus à {{top}} °C, dans un air à {{air}} °C",
+        "caption": "La glace dessinée à l’échelle contre la règle, en cm depuis son dessus. En bas, elle est à 0 °C, là où l’eau gèle ; en haut, elle est plus froide, mais plus chaude que l’air."
+      },
+      "figures": {
+        "day": "Jour",
+        "thickness": "Glace",
+        "top": "Dessus de la glace"
+      },
+      "chart": {
+        "thickness": "Glace",
+        "days": "Jours de gel",
+        "lake": "Ce lac",
+        "stefan": "Stefan, √t",
+        "rule": "Règle empirique",
+        "slrg": "SSS : 10–12 cm",
+        "air": "{{air}} °C"
+      },
+      "numbers": {
+        "title": "Le gel en chiffres",
+        "hint": "Au dernier jour du gel, selon chacune des lois de la page.",
+        "ice": "La glace",
+        "degree_days": "Degrés-jours",
+        "lake": "Ce lac",
+        "stefan": "√t de Stefan",
+        "neumann": "Neumann, exact",
+        "rule": "Règle empirique",
+        "why": "Pourquoi moins que Stefan",
+        "top": "Dessus de la glace",
+        "cover": "Air et neige, en glace",
+        "stefan_cm_day": "Coefficient de Stefan",
+        "rule_cm_day": "Coefficient de la règle",
+        "stefan_number": "Nombre de Stefan St"
+      },
+      "model": {
+        "intro": "Sous la glace, l’eau est à 0 °C, son point de congélation. Pour que la glace croisse d’un centimètre, l’eau qui gèle libère de la chaleur, et cette chaleur doit traverser la glace jusqu’à l’air. À travers une glace d’épaisseur h, elle ne passe qu’aussi vite que l’écart entre ses faces le permet : une glace épaisse en laisse passer moins, elle croît donc plus lentement.",
+        "balance": "La chaleur que l’eau libère chaque seconde en gelant, à gauche, est la chaleur qui monte à travers la glace, à droite – si le dessus de la glace est à la température de l’air et que sa température baisse régulièrement du bas vers le haut (l’image de Stefan).",
+        "stefan": "Depuis h = 0, cela donne la loi de Stefan : la glace croît comme la racine carrée du temps – plus exactement, des degrés-jours de gel θ. Avec les valeurs de la glace (2,22 W/(m·K), 916,2 kg/m³, 333,55 kJ/kg), cela fait 3,54 cm par √(°C·jour) : une semaine à −10 °C, 70 degrés-jours, donne 29,6 cm.",
+        "neumann": "L’image de Stefan oublie que la glace elle-même doit se refroidir sous 0 °C. La solution exacte, celle de Franz Neumann, en tient compte : la limite est à 2λ√(α_i t). À −10 °C, St = 0,061 et la glace fait 29,3 cm après la semaine, seulement 1,0 % de moins. La chaleur propre de la glace ne compte guère.",
+        "air": "Ce qui freine un vrai lac, c’est l’air : il ne prend de la chaleur à la glace qu’à raison de h_ia par degré d’écart, entre 10 et 25 W/(m²·K) dans la littérature, selon le vent. Sur la glace, l’air vaut autant que 22,2 cm de glace à 10 W/(m²·K), 12,7 cm avec les 17,5 de la page et 8,9 cm à 25. La neige isole bien plus : 5 cm de neige tassée, 0,23 W/(m·K), valent 48 cm de glace. Les deux s’ajoutent à la glace : après la semaine, 19,6 cm avec les 17,5 de la page, 14,8 cm à 10, 22,1 cm à 25 – et 6,8 cm sous la neige.",
+        "rule": "Les ingénieurs estiment la glace d’un lac à partir des seuls degrés-jours. Le Corps des ingénieurs de l’armée américaine prend C = 0,8 pouce par √(°F·jour) pour un lac venteux sans neige, soit 2,73 cm par √(°C·jour), et 0,5 à 0,7 pour un lac ordinaire avec neige ; la page prend 0,6, soit 2,04 cm. Après la semaine, cela donne 22,8 cm et 17,1 cm.",
+        "guide": "Cette page n’est pas un guide pour aller sur la glace, et elle ne dit rien de ce que la glace porte. La Société Suisse de Sauvetage SSS recommande d’attendre une épaisseur de glace de 10 à 12 cm avant d’ouvrir une étendue d’eau au public – les deux lignes horizontales du graphique – et de n’aller que sur une glace que les autorités ont ouverte. La vraie glace n’est pas régulière : elle a des fissures, des bulles d’air et de la glace blanche, elle est plus mince là où des ruisseaux arrivent et près de la rive, et la neige cache tout cela."
+      },
+      "symbols": {
+        "h": "épaisseur de la glace",
+        "rho": "masse volumique de la glace, 916,2 kg/m³",
+        "L": "chaleur de fusion de l’eau, 333,55 kJ/kg",
+        "k": "conductivité thermique de la glace, 2,22 W/(m·K)",
+        "t": "temps depuis que le lac a gelé",
+        "TF": "point de congélation de l’eau, 0 °C",
+        "TA": "température de l’air",
+        "theta": "les degrés-jours de gel, en kelvins-secondes",
+        "lambda": "nombre de Neumann, tiré de l’équation voisine",
+        "alpha": "diffusivité thermique de la glace, k_i/(ρ_i·c_i)",
+        "St": "nombre de Stefan",
+        "c": "capacité thermique massique de la glace, 2,05 kJ/(kg·K)",
+        "R": "ce qui est posé sur la glace : la résistance de l’air et de la neige",
+        "hia": "transfert de chaleur de la glace à l’air, de 10 à 25 W/(m²·K)",
+        "ds": "épaisseur de la neige sur la glace",
+        "ks": "conductivité thermique de la neige, 0,23 W/(m·K)",
+        "C": "coefficient de la règle : 2,73 pour un lac venteux sans neige, 2,04 pour un lac avec neige",
+        "theta_d": "degrés-jours de gel"
+      },
+      "sweet": {
+        "degree_days": "L’astuce : seuls comptent les degrés-jours, les degrés de gel fois ses jours. 70 degrés-jours donnent 19,6 cm de glace sur le lac de la page, qu’ils viennent d’une semaine à −10 °C, de 3,5 jours à −20 °C ou de deux semaines à −5 °C.",
+        "root": "Et deux fois plus de degrés-jours ne donnent pas deux fois plus de glace : chaque nouveau centimètre doit céder sa chaleur à travers toute la glace au-dessus de lui. Après deux semaines à −10 °C, la glace fait 31,1 cm, pas 39. La glace de Stefan, son dessus à la température de l’air, suit exactement la racine : √2 fois plus épaisse, 41,9 cm au lieu de 29,6. Sur un vrai lac, l’air freine en plus la glace, d’autant plus qu’elle est mince.",
+        "snow": "Voilà pourquoi la neige compte tant : 5 cm sur la glace valent 48 cm de glace. Dessous, la semaine ne donne que 6,8 cm, environ un tiers du lac nu.",
+        "chart_hint": "La glace en fonction des jours à −5, −10 et −20 °C, avec votre vent et votre neige. Les lignes horizontales : les 10 à 12 cm que la SSS recommande d’attendre avant d’ouvrir un lac au public."
+      },
+      "computed": {
+        "system": "Tout le modèle est une équation différentielle du premier ordre pour l’épaisseur : la chaleur que libère l’eau en gelant traverse la glace et ce qui est posé dessus, une résistance après l’autre. Elle se sépare et se résout exactement ; rien n’est calculé pas à pas dans le temps.",
+        "solved": "Séparée et intégrée depuis h = 0 : une équation du second degré en h dont la racine positive est l’épaisseur à chaque instant du gel. Lue à l’envers, la même ligne dit quand la glace est assez épaisse pour une charge.",
+        "neumann": "La page trouve le λ de Neumann en coupant un intervalle en deux 64 fois ; λ·e^(λ²)·erf λ est sommé comme sa série entière, dont tous les termes sont positifs.",
+        "data": "La masse volumique, la conductivité thermique et la capacité thermique de la glace à 0 °C viennent de la table d’Engineering ToolBox, la chaleur de fusion de Wikipédia. Le transfert de chaleur vers l’air, de 10 à 25 W/(m²·K), et la conductivité de la neige viennent de la revue de Zhaka, Bridges, Riska et Cwirzen (2022), la règle empirique du Corps des ingénieurs de l’armée américaine (2004), la recommandation de la SSS telle que la SRF l’a rapportée le 7 janvier 2026.",
+        "check": "Les tests de la page calculent l’équation différentielle une seconde fois, pas à pas par Runge-Kutta, et la comparent à la solution, et ils vérifient le λ de Neumann avec la fonction d’erreur. Le calcul se fait dans votre navigateur, avec les mêmes formules que le moteur du site.",
+        "left_out": "Laissé de côté : le temps qu’il faut au lac pour geler – l’horloge part de la première fine couche de glace ; la chaleur que l’eau apporte d’en dessous, et les courants ; le soleil le jour et le ciel clair la nuit, que la température de l’air ne saisit pas ; que la glace plus froide conduit un peu mieux ; la neige qui tombe au fil de l’hiver au lieu d’être là dès le début, son poids qui enfonce la glace sous l’eau, et la neige mouillée qui gèle dessus en glace blanche ; une glace qui n’est pas régulière. Pour le dessus de la neige, on prend le même transfert de chaleur que pour l’air sur la glace."
+      }
+    },
+    "checks": {
+      "cases": {
+        "ice": {
+          "stefan": {
+            "title": "Le coefficient de Stefan",
+            "setting": "La glace pure de la revue : k = 2,07 W/(m·K) selon la formule de Yen à 0 °C, 917 kg/m³, 3,88 W·j/kg. On mesure le √(2k/(ρL)) de la page, en mm par √(°C·jour).",
+            "reads": "Zhaka et al. : H_I = √(2k_i·θ/(ρ_i·L_i)), θ les degrés-jours de gel cumulés, et la constante de Stefan a = √(2k_i/(ρ_i·L_i)) ; pour la glace pure 34,12 mm °C^(−0,5) j^(−0,5).",
+            "why": "Vérifie la loi en racine et ses unités : les degrés-jours en kelvins fois jours, la chaleur libérée par le gel en watts-jours par kilogramme (la revue imprime W d⁻¹ kg⁻¹). La glace de la page, 2,22 W/(m·K), donne 35,43 mm."
+          },
+          "neumann": {
+            "title": "La solution exacte de Neumann",
+            "setting": "Une semaine à −10 °C, le dessus de la glace tenu à la température de l’air.",
+            "reads": "Wikipédia : s(t) = 2λ√(αt), βλ = e^(−λ²)/(√π·erf λ), β la chaleur latente divisée par la chaleur sensible massique ; glace 916,2 kg/m³, 2,22 W/(m·K), 2,050 kJ/(kg·K) (Engineering ToolBox), L = 333,55 kJ/kg (Wikipédia).",
+            "why": "Vérifie l’épaisseur exacte que la page montre à côté de celle de Stefan : 29,35 cm, 1,0 % de moins que 29,64 cm. Le moteur somme erf en série ; le calcul à la main prend l’erf de la bibliothèque.",
+            "step": "Un pas depuis la source : Wikipédia fait fondre de la glace à 0 °C depuis une paroi chaude ; ici, de l’eau à 0 °C gèle depuis une paroi froide. C’est le même problème, phases échangées : la glace conduit, son dessus est à la température de l’air, et β = L/(c·(0 °C − T_A))."
+          },
+          "windy": {
+            "title": "La règle empirique, lac venteux",
+            "setting": "Une semaine à −10 °C sur un lac sans neige.",
+            "reads": "ERDC/CRREL TN 04-3 : t_i = C·(AFDD)^0,5, la glace en pouces, AFDD la somme sur les jours de 32 °F moins la moyenne du jour en °F ; C = 0,8 pour un lac venteux sans neige.",
+            "why": "Vérifie la conversion dans les unités de la page : −10 °C font 14 °F, 18 °F·jours par jour, 126 sur la semaine ; 0,8·√126 = 8,98 pouces, 22,81 cm."
+          },
+          "air": {
+            "title": "La glace sous l’air seul",
+            "setting": "Une semaine à −10 °C sans neige, au bas de la plage du transfert de chaleur vers l’air : h_ia = 10 W/(m²·K).",
+            "reads": "Zhaka et al. : H_I = √((k_i/h_ia)² + 2k_i·θ/(ρ_i·L_i)) − k_i/h_ia, avec h_ia entre 10 et 25 W m⁻² °C⁻¹ selon le vent (d’après Ashton).",
+            "why": "Vérifie l’épaisseur que la page montre au plus petit transfert de chaleur vers l’air : 14,83 cm, la moitié des 29,64 cm de Stefan. Le moteur écrit la racine de sorte que la glace mince ne perde pas de chiffres."
+          },
+          "snow": {
+            "title": "La glace sous la neige",
+            "setting": "La même semaine avec 5 cm de neige tassée sur la glace et le vent de la page, 17,5 W/(m²·K).",
+            "reads": "Zhaka et al. : H_I = √(k_i²·h_e² + 2k_i·θ/(ρ_i·L_i)) − k_i·h_e, h_e = H_S/k_s + 1/h_sa ; k_s = 2,22362·ρ_s^1,885 (Yen), 0,23 W m⁻¹ °C⁻¹ à 300 kg m⁻³.",
+            "why": "Vérifie l’isolation par la neige : 6,82 cm après la semaine au lieu de 19,56 cm. La revue laisse ouvert h_sa à la surface de la neige ; la page y prend le h_ia de l’air."
+          }
+        }
+      },
+      "symbols": {
+        "ice_H": "épaisseur de la glace",
+        "ice_k": "conductivité thermique de la glace",
+        "ice_theta_d": "degrés-jours de gel cumulés",
+        "ice_theta_s": "les degrés de gel fois leur durée",
+        "ice_rho": "masse volumique de la glace",
+        "ice_L_wd": "chaleur libérée par le gel, en watts-jours par kilogramme",
+        "ice_L": "chaleur libérée par le gel",
+        "ice_a": "coefficient de Stefan",
+        "ice_s": "position de la limite entre glace et eau",
+        "ice_lambda": "nombre de Neumann",
+        "ice_alpha": "diffusivité thermique de la glace",
+        "ice_t": "temps",
+        "ice_beta": "nombre de Stefan comme l’écrit Wikipédia : chaleur latente sur chaleur sensible",
+        "ice_c": "capacité thermique massique de la glace",
+        "ice_TA": "température de l’air",
+        "ice_ti": "épaisseur de la glace en pouces",
+        "ice_C": "coefficient de la règle",
+        "ice_afdd": "degrés-jours de gel cumulés",
+        "ice_Ta": "température moyenne de l’air du jour",
+        "ice_hia": "transfert de chaleur de la glace à l’air",
+        "ice_he": "résistance de la neige et de l’air au-dessus",
+        "ice_HS": "épaisseur de la neige",
+        "ice_ks": "conductivité thermique de la neige",
+        "ice_hsa": "transfert de chaleur de la neige à l’air",
+        "ice_rhos": "masse volumique de la neige"
+      }
+    }
+  }
+}

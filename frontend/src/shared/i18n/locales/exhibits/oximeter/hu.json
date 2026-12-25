@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "oximeter": {
+      "at": {
+        "clip": "Egy csipesz ül az ujjbegyen. Felül két kis lámpa világít, egy vörös és egy infravörös; a szem csak a vöröset látja. Alul egy fényérzékelő méri, mi jut át az ujjon, és hamarosan ez áll ott: 98 %. A vér vörös festékének ekkora része visz éppen oxigént.",
+        "problem": "Pedig szinte az összes fény az ujjban marad: a bőrben, a csontban, az izmokban és a vénákban. Minden ujj más vastag és más színű, és senki sem mérte ki előtte. Honnan tudja a csipesz, hogy ebből mennyi volt az artériák vére?",
+        "you": "Itt egy kiszámolt ujjba néz bele. Állítsa be, mennyi oxigént visz a vére, aztán próbálja meg becsapni a csipeszt. Önön semmit sem mérünk."
+      },
+      "view_clip": "A csipesz az ujjon oldalról: felül két lámpa, alul a fényérzékelő, mellette a kijelző",
+      "view_trace": "Milyen fényesen érkezik a vörös és az infravörös fény három szívverés alatt",
+      "view_reading": "A kijelzett érték az R arány szerint, kalibrációval és a puszta törvénnyel",
+      "view_spectrum": "Milyen erősen nyeli el a fényt a vér festéke oxigénnel és nélküle, a hullámhossz szerint",
+      "scene": {
+        "red": "Vörös 660 nm",
+        "infrared": "Infravörös 940 nm",
+        "artery": "Artéria",
+        "vein": "Véna",
+        "shows": "A csipesz ezt mutatja",
+        "arteries": "az artériákban",
+        "beating": "a lüktető vér"
+      },
+      "trace": {
+        "axis": "szívverések",
+        "caption": "Az alul érkező fény, mindkét szín a saját legfényesebb pillanatához mérve. Minden ütésnél megduzzadnak az artériák, és kicsit sötétebb lesz. Figyeljen a bal oldali skálára: alkalmazkodik."
+      },
+      "reading": {
+        "axis": "R arány: vörös mélyedés / infravörös mélyedés",
+        "arteries": "artériák",
+        "calibration": "kalibrációval",
+        "law": "puszta törvény",
+        "caption": "Így lesz az arányból szám. A pont az Ön ujja a választott vonalon; pontozva az artériák vére. Ha a pont a pontozott vonalon van, a kijelző helyes."
+      },
+      "spectrum": {
+        "axis": "hullámhossz (nm)",
+        "empty": "oxigén nélkül",
+        "loaded": "oxigénnel"
+      },
+      "play": {
+        "title": "Csapja be a csipeszt",
+        "hint": "Először alig engedjen át vörös fényt, aztán gyengítse a pulzust. Marad a kijelzett érték? Utána próbálja mozgó kézzel.",
+        "caption": "A csipesz alatti számok azt mondják, mennyi fény jut át két ütés között; a modell bőre és csontja feltételezett. Az artéria és a véna túl vastagra van rajzolva. Hogy mi van az artériákban, azt csak ez az oldal tudja, a csipesz nem.",
+        "reads": "A csipesz így számol",
+        "reads_calibration": "kalibrációval",
+        "reads_law": "puszta törvénnyel",
+        "dim": "Alig vörös",
+        "weak": "Gyenge pulzus",
+        "moved": "Mozgó kéz",
+        "back": "Kiinduló állapot",
+        "saturation": "Oxigén az artériákban",
+        "saturation_hint": "Az artériák vérében a festék ekkora része visz oxigént. Minél kevesebb, annál sötétebb vörös a vér. A jelek: 98, a kiindulás, és 85,5, ahol mindkét szín egyformán esik.",
+        "red_through": "Átjutó vörös",
+        "red_through_hint": "A vörös fény ekkora része érkezik le két ütés között. Vastag ujj, sötét szűrő: a modellben mindkettő csak gyengíti a fényt.",
+        "layer": "A pulzus ereje",
+        "layer_hint": "Az ütés csúcsán a vörös fénynek ennyivel több véren kell áthaladnia, mint két ütés között.",
+        "veins": "A vénák része a lüktetésben",
+        "veins_hint": "Mozgó kézben a vénák vére is lötyög. Ez már leadott oxigént, itt feltételezve 25 százalékpontot.",
+        "red_tile": "Mélyedés a vörösben",
+        "infrared_tile": "Mélyedés az infravörösben",
+        "ratio_tile": "R arány",
+        "calibrated_tile": "Kalibrált érték",
+        "law_tile": "Puszta törvénnyel",
+        "status": {
+          "fits": "A csipesz {{read}} %-ot mutat; az artériákban {{arteries}} % van.",
+          "dim": "Alig jut át vörös, a kijelzett értéket ez mégsem érinti: {{read}} %, az artériákban {{arteries}} %.",
+          "veins": "A vénák is lüktetnek, és a csipesz mindent artériás vérnek vesz, ami lüktet: {{read}} %-ot mutat; az artériákban {{arteries}} % van.",
+          "law": "Kalibráció nélkül a csipesz úgy számol, mintha a fény egyenesen haladna: {{read}} %-ot mutat; az artériákban {{arteries}} % van.",
+          "low": "Ilyen alacsonyan a kalibráció egyenese a modellben már nem illik olyan jól: {{read}} % a valódi {{arteries}} % helyett."
+        }
+      },
+      "model": {
+        "intro": "A vér festékét hemoglobinnak hívják. Oxigénnel élénkvörös, nélküle sötétvörös: oxigén nélkül tízszer annyi vörös fényt nyel el. Az infravörösnél fordítva van: oxigén nélkül csak valamivel több mint feleannyit nyel el, mint oxigénnel.",
+        "beer": "Minden további vérréteg a fény ugyanakkora részét engedi át. Ez Beer és Lambert törvénye: az átjutó fény a réteg vastagságával tízhatványok szerint csökken.",
+        "colour": "Hogy a vér milyen erősen nyel el, attól függ, festékének mekkora része visz oxigént. A teli és az üres festék között van, ugyanabban az arányban keverve.",
+        "ratio": "A csipesz minden színnél ugyanazon ütés legvilágosabb és legsötétebb fényét hasonlítja össze. A bőr és a csont kiesik, mert nem változik. A vöröset az infravörössel elosztva a vérréteg vastagsága is eltűnik.",
+        "ratio_numbers": "Kiinduláskor a vörös mélyedés 2,0 %, az infravörös 4,2 %, ln(I₀/I) szerint mérve. Ebből R = 0,48. A modellben 85,5 % oxigénnél a két mélyedés egyforma, 70 %-nál pedig R = 1,73. Blaney, Sassaroli és Fantini ott nagyjából 1,4-et ad meg: ilyen mélyen a modell pontatlan.",
+        "calibration": "R-től egy egyenes vezet a kijelzett értékig. Ez itt a Texas Instruments egyik mintatervében szerepel, és a szakirodalomban elterjedt. Nem a törvényből ered, hanem embereken végzett mérésekből.",
+        "volunteers": "Miért kell kalibrálni? A fény nem egyenesen megy át az ujjon, hanem ide-oda szóródik a szövetben, és a vörös a lüktető vérben hosszabb utat tesz meg, mint az infravörös. A puszta törvény egyforma utakkal a modellben 91,6 %-ot mutat 98 helyett. Ezért egészséges önkénteseken mérik R-t és egyúttal vérmintáik oxigénjét, és vonalat fektetnek rá, minden érzékelőfajtához újat.",
+        "skin": "A modellben mindegy, mennyi fényt nyel el a bőr. A valóságban nem egészen: az amerikai FDA felsorolja, mi befolyásolhatja a pontosságot, például rossz keringés, a bőr pigmentje, vastagsága és hőmérséklete, dohányzás és körömlakk. A mai ismeretek szerint, írja, van némi eltérés a pontosságban a világosabb és a sötétebb bőr között.",
+        "monoxide": "Két színnel csak kétféle festék különböztethető meg, oxigénnel és nélküle. Ha helyette szén-monoxidot visz, a számítás nem jön ki. Az amerikai egészségügyi hatóság, a CDC azt írja, hogy a szokásos kéthullámhosszú pulzoximéter ilyenkor nem pontos."
+      },
+      "computed": {
+        "law": "A törvény megoldható az S oxigénrészre. ℓ = 0,65 mellett pontosan a modellben lüktető vért adja vissza; ℓ = 1 mellett ez a puszta törvény.",
+        "solved": "A számítás közvetlen, időlépések nélkül: a vérrétegből a legvilágosabb és a legsötétebb pillanat fénye, ezekből a két mélyedés, az arány és a kijelzett érték. A festék adatai Scott Prahl táblázatából valók, literenként 150 gramm. Hogy az infravörös fény a lüktető vérben csak 0,65-ször akkora utat tesz meg, mint a vörös, Blaney, Sassaroli és Fantini értéke (2024); ezzel a törvény és az egyenes 90 és 100 % között egyezik.",
+        "left_out": "Nincs a modellben: ez a kerülő a vérrel és ujjról ujjra változik; itt állandó. Hiányzik a zaj és a szórt fény is, amely a gyenge jelet megbízhatatlanná teszi, és az is, hogy a lámpák nem egyetlen színt bocsátanak ki. A pulzus alakja feltételezett."
+      },
+      "sweet": {
+        "beat": "A trükk: a csipesz csak azt nézi, ami a szív ütemére változik. A bőr, a csont és a vénák nyugodt vére minden ütésnél ugyanaz, az artériák vére viszont minden ütésnél több lesz. Ezért szinte az összes fény elveszhet: 200-szor kevesebb vörössel a modellben pontosan ugyanaz marad a kijelzett érték.",
+        "colours": "Ehhez két szín kell. Egy önmagában csak azt látná, hogy több vér jött, azt nem, hogy milyen. Az oxigénben szegény vér főleg a vöröset, az oxigéndús főleg az infravöröset sötétíti.",
+        "caption": "Milyen erősen nyeli el a festék a fényt, l/(mol·cm)-ben; felfelé minden lépés többszörözés. Árnyékolva a két lámpa: 660 nm-nél a vonalak messze vannak egymástól, 940 nm-nél fordított sorrendben. Kevéssel 800 nm előtt keresztezik egymást.",
+        "aoyagi": "Ezt Takuo Aoyagi mérnök találta meg Japánban 1972-ben. Egy festéket akart követni a vérben a fülön átvezetett fénnyel, és a pulzus zavarta a görbéjét. A zavarból készítette a műszert."
+      },
+      "symbols": {
+        "I": "az alul érkező fény az ütés csúcsán",
+        "I0": "ugyanaz a fény két ütés között",
+        "eps": "milyen erősen nyeli el a festék a fényt",
+        "c": "festék a vérben, 150 g/l vagy 0,0023 mol/l",
+        "d": "a többlet vérréteg vastagsága",
+        "S": "a festék oxigént vivő része",
+        "epsO2": "a festék elnyelése oxigénnel",
+        "eps0": "a festék elnyelése oxigén nélkül",
+        "eps2": "a vér elnyelése 660 és 940 nm-nél",
+        "R": "vörös mélyedés osztva az infravörössel",
+        "l": "az infravörös fény útja osztva a vörösével, 0,65",
+        "Sp": "a csipesz által mutatott oxigénrész"
+      }
+    },
+    "checks": {
+      "cases": {
+        "oximeter": {
+          "swing": {
+            "title": "Egy vérréteg vörös fényben",
+            "setting": "Vér 100 % oxigénnel, a pulzus ereje 0,10 mm.",
+            "reads": "2,303 · 319,6 · 150 / 64500 · 0,01 cm = 1,71 %.",
+            "why": "Azt ellenőrzi, mennyi vörös fényt nyel el a vér, Prahl saját szabályával és táblázatával."
+          },
+          "full": {
+            "title": "Teli vér: kis arány",
+            "setting": "Vér 100 % oxigénnel.",
+            "reads": "A cikk körülbelül 0,4-et ad; a modell 0,405-öt mond.",
+            "why": "A két mélyedés arányát ellenőrzi a felső határon. 2 % megengedett, mert a forrás csak egy jegyet ad."
+          },
+          "even": {
+            "title": "A két mélyedés egyforma",
+            "setting": "85,5 % oxigén; azt számoljuk ki, melyik vér tartozik R = 1-hez.",
+            "reads": "1,08 − 0,23 · 1 = 85 %; a modell 85,5-öt mond.",
+            "why": "A törvényt a fény kerülőjével Blaney, Sassaroli és Fantini közelítésével veti össze. 1 % megengedett, mert számaik kerekítettek."
+          },
+          "dark": {
+            "title": "Alig vörös, ugyanaz az érték",
+            "setting": "98 % oxigén, a vörös fénynek csak 0,01 %-a jut át.",
+            "reads": "R = 377,7 / (0,65 · 1203,6) = 0,4828; 110 − 25 · 0,4828 = 97,93 %.",
+            "why": "Azt ellenőrzi, hogy a hiányzó vörös kiesik: a kézzel számolt R nem is tud róla."
+          },
+          "law": {
+            "title": "A puszta törvény",
+            "setting": "98 % oxigén, a csipesz kalibráció nélkül számol.",
+            "reads": "R = 0,4828; (3226,6 − 0,4828 · 693,4) / (2907,0 + 0,4828 · 520,6) = 91,6 %.",
+            "why": "Azt ellenőrzi, mennyire téved a kijelző kalibráció nélkül. Levezetve: a kerülővel számolt R-t a kerülő nélküli képletbe tesszük.",
+            "step": "Először R a vörös fény hosszabb útjával áll elő; aztán ezt az R-t írjuk a forrás képletébe, amely a két utat egyenlőnek veszi. Az eredményt mutatja a csipesz kalibrálás nélkül."
+          },
+          "veins": {
+            "title": "A vénák is lüktetnek",
+            "setting": "98 % az artériákban, 73 % a vénákban, a vénák része 40 %.",
+            "reads": "0,98 − 0,25 · 0,4 = 0,88; R = 0,893; 110 − 25 · 0,893 = 87,7 %.",
+            "why": "Azt ellenőrzi, mit mutat a csipesz, ha nem csak az artériák lüktetnek. Levezetve: ha kétféle vér lüktet, a részeik keverednek.",
+            "step": "Ha kétféle vér lüktet, a fény számára a keverékük számít: 0,6 · 98 % + 0,4 · 73 % = 88 %. Ebből adódik R, a forrás kalibrációs egyenesével pedig a kijelzett érték."
+          }
+        }
+      },
+      "symbols": {
+        "oximeter_eps": "milyen erősen nyeli el a festék a fényt",
+        "oximeter_c": "festék a vérben, 150 g/l vagy 0,0023 mol/l",
+        "oximeter_d": "a többlet vérréteg vastagsága",
+        "oximeter_S": "a festék oxigént vivő része",
+        "oximeter_epsO2": "a festék elnyelése oxigénnel",
+        "oximeter_eps0": "a festék elnyelése oxigén nélkül",
+        "oximeter_R": "vörös mélyedés osztva az infravörössel",
+        "oximeter_Sp": "a csipesz által mutatott oxigénrész",
+        "oximeter_Sb": "a lüktető vér oxigénrésze",
+        "oximeter_v": "a vénák része a lüktetésben",
+        "oximeter_dip": "mélyedés a vörös fényben"
+      }
+    }
+  }
+}

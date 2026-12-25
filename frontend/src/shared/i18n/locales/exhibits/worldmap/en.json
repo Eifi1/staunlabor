@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "worldmap": {
+      "at": {
+        "wall": "In front of you hangs a map of the world. At the top left lies Greenland, and it looks as big as Africa. Both are drawn correctly, the coasts are right. Still, something is off: in truth Africa is 14 times as big.",
+        "you": "Take hold of Greenland and push it across the map. It is always the same piece of land; only the map makes something else of it. Then change the map. You have three to choose from, and each makes a different mistake."
+      },
+      "view_map": "A map of the world with the Earth’s coasts, on it a coloured piece of land that can be moved, and dashed its true place",
+      "view_trick": "On the left a ball with a triangle that has three right angles, on the right a flat triangle with sides as long and three times 60 degrees",
+      "scene": {
+        "zurich": "Zurich",
+        "los_angeles": "Los Angeles",
+        "ball": "On the ball: {{sum}}",
+        "flat": "Flat: {{sum}}"
+      },
+      "play": {
+        "title": "Move a piece of land",
+        "hint": "The coloured piece can be dragged. On the globe it stays exactly the same; only its picture on the map changes. All three maps belong to a globe of the same size.",
+        "map": "Map",
+        "maps": {
+          "mercator": "Mercator",
+          "equal_earth": "Equal Earth",
+          "winkel": "Winkel"
+        },
+        "piece": "Piece of land",
+        "pieces": {
+          "greenland": "Greenland",
+          "africa": "Africa",
+          "south_america": "South America",
+          "australia": "Australia"
+        },
+        "show": "Also show",
+        "shows": {
+          "none": "Nothing",
+          "circles": "Circles",
+          "flight": "Flight"
+        },
+        "equator": "To the equator",
+        "home": "Back home",
+        "captions": {
+          "none": "Dashed: where the piece really lies. Mercator’s map is cut off at 84° north and 60° south.",
+          "circles": "On the ball all these spots are circles of the same size, 500 km in radius. The map turns them into circles of different sizes or into ellipses.",
+          "flight": "In colour the shortest way from Zurich to Los Angeles, dashed the way that keeps one compass course."
+        },
+        "lat": "Latitude of its centre",
+        "lat_hint": "How far north (plus) or south (minus) of the equator the centre of the piece lies. It goes as far as the whole piece still fits on Mercator’s map.",
+        "lon": "Longitude of its centre",
+        "lon_hint": "How far east (plus) or west (minus) of Greenwich the centre lies. On Mercator’s map this changes neither size nor shape.",
+        "million_km2": "million km²",
+        "true_area": "True area",
+        "drawn_area": "Drawn area",
+        "growth": "Drawn over true",
+        "stretch": "Distortion at the centre",
+        "africa_drawn": "Times into Africa, on this map",
+        "africa_true": "Times into Africa, in truth",
+        "status": {
+          "size": "{{piece}}: drawn here {{times}} times its true size.",
+          "size_true": "{{piece}}: drawn here at its true size.",
+          "shape_true": "At its centre the shape is right.",
+          "shape": "At its centre the map stretches {{times}} times as much one way as across.",
+          "fits": "It fits into the Africa of this map {{here}} times, in truth {{real}} times.",
+          "flight": "The shortest flight is {{great}} km long, the one on a fixed compass course {{rhumb}} km."
+        }
+      },
+      "sweet": {
+        "trick": "Walk in your mind from the North Pole straight to the equator. Turn off there at a right angle, walk a quarter of the way round the Earth, and turn at a right angle again, back to the pole. All three stretches are equally long, about 10 000 km, and all three corners are right angles. Together that makes 270°. On a sheet of paper, though, three equal stretches always give three times 60°. So a map on which every length is right would have to show 60° and 90° at once. It cannot.",
+        "caption": "Left, the triangle on the ball with three right angles; right, the only flat triangle with three equal sides of that length.",
+        "why": "The draughtsmen are not to blame. Carl Friedrich Gauss proved that a curved surface like the ball cannot be made flat without stretching it somewhere. So every map has to choose. Mercator’s map keeps the angles right and blows up the areas for it. The Equal Earth map keeps the areas right and pulls the shapes about. Winkel’s map gets a little of both wrong and nothing very badly. Only on a globe is everything right at once."
+      },
+      "model": {
+        "intro": "A map of the world is a rule: it gives every place of the ball a place on the sheet. Mercator’s rule stands all meridians upright and equally far apart. On the ball, however, they run together at the pole. In the north this pulls the lands sideways. So that the shapes are right all the same, Mercator pulls them upwards just as much.",
+        "mercator": "This is how to read Mercator’s map: to the right it counts the longitude, upwards a height that grows faster and faster towards the pole. At the pole itself it becomes infinite, which is why every such map is cut off somewhere.",
+        "scale": "This is how much Mercator’s map enlarges at one place: lengths by k, the same in every direction, and areas therefore by k times k. Only the latitude counts.",
+        "scale_numbers": "At 60° north the lengths are doubled and the areas fourfold. Greenland lies further up still and comes out 16.6 times its true area. Africa lies on the equator and comes out only 1.1 times. So 14 to 1 becomes almost a draw; on the map Greenland is even a little larger. Pushed to the equator, it is only 1 % too large.",
+        "equal": "This condition keeps every area right when the parallels lie level on the map: what the map stretches one way it must squeeze the other. Mercator’s map breaks it, the Equal Earth map meets it everywhere.",
+        "equal_numbers": "It pays for this with the shape. At the equator it pulls everything 1.35 times as much upwards as sideways, and in the middle of Greenland it stretches 3.8 times as much one way as across. Only on the central meridian, at 40.4°, are both right.",
+        "winkel": "Oswald Winkel looked for a middle way and took the mean of two other maps. He wanted to keep the errors in area, direction and distance small. On his map Greenland is 1.9 times its true area, Africa only 0.85 times. So it fits in 6.3 times there.",
+        "flight": "The map bends ways, too. Whoever flies from Zurich to Los Angeles sees a great bow to the north on the screen. On the ball this very bow is the shortest way.",
+        "great": "This is the length of the shortest way between two places on the ball. It lies on the circle round the Earth’s centre that goes through both.",
+        "rhumb": "This is the length of the way on which the compass always reads the same. On Mercator’s map it is a straight line, and its direction gives the course.",
+        "flight_numbers": "The shortest way is 9534 km long and leads up to 63° north, across the south of Greenland. The straight line on Mercator’s map is 10 746 km long, 1212 km more.",
+        "which": "So which map is the best? That depends on the question. Mercator’s map was made for steering by the compass; for comparing areas it is no good. For small regions the error is tiny: the Swiss national map, too, keeps its angles like Mercator’s, but its cylinder lies aslant and starts from Bern instead of the equator."
+      },
+      "computed": {
+        "land": "The coasts come from the public-domain data of Natural Earth, much thinned. Every piece remembers its coast as seen from its centre: how far away each point is and in which direction from north.",
+        "moved": "With the centre at a new place, every point is set down again just as far away and in the same direction from there. This is its new latitude; the longitude follows in the same way. On the ball the piece thus stays rigid.",
+        "ellipse": "What the map does to a small circle is in its four slopes. The circle becomes an ellipse whose half-axes are the largest and the smallest stretch. Their product tells how many times larger the area gets. The ellipse is named after Nicolas Auguste Tissot.",
+        "area": "The page measures the drawn area from the drawn points, at the scale of the globe the map belongs to. The true area it adds up on the ball, from triangles between the centre and the coast.",
+        "left_out": "The Earth is a ball of 6371 km radius here; its flattening is left out. The coasts are coarse and many small islands are missing. That is why Greenland fits into Africa 13.9 times here; by the usual figures for the areas it is 14.0. The flight knows nothing of wind and airways."
+      },
+      "symbols": {
+        "xy": "place on the sheet, to the right and upwards, in radii of the globe the map belongs to",
+        "lam": "longitude",
+        "phi": "latitude",
+        "k": "enlargement of lengths",
+        "s": "enlargement of areas",
+        "d": "length of the shortest way",
+        "c": "angle between the two places, seen from the Earth’s centre",
+        "phi12": "latitudes of Zurich and Los Angeles",
+        "lam12": "longitudes of Zurich and Los Angeles",
+        "R": "radius of the Earth, 6371 km",
+        "l": "length of the way on a fixed course",
+        "beta": "course, the angle from north",
+        "y12": "heights of the two places on Mercator’s map",
+        "phi_new": "new latitude of a point of the coast",
+        "phi0": "latitude of the piece’s centre",
+        "delta": "distance of the point from the centre, as an angle seen from the Earth’s centre",
+        "alpha": "direction of the point from the centre, measured from north",
+        "M": "stretch of the map at this place, eastwards and northwards",
+        "ab": "largest and smallest stretch, the ellipse’s half-axes"
+      }
+    },
+    "checks": {
+      "cases": {
+        "worldmap": {
+          "scale": {
+            "title": "The scale at 35°",
+            "setting": "Mercator’s map, Greenland’s centre at 35° north.",
+            "reads": "1 / cos 35° = 1 / 0.8191520 = 1.2207746.",
+            "why": "Checks how much Mercator’s map enlarges lengths, against the worked example in Snyder’s manual."
+          },
+          "area": {
+            "title": "Greenland’s centre, 11.7 times its area",
+            "setting": "Mercator’s map, Greenland in its place, its centre at 73° north.",
+            "reads": "1 / cos² 73° = 1 / 0.2924² = 11.70.",
+            "why": "Checks the enlargement of the area at one place. All of Greenland comes to 16.6, as the island’s north grows far more than its centre."
+          },
+          "africa": {
+            "title": "Greenland fourteen times",
+            "setting": "The Equal Earth map, Greenland in its place.",
+            "reads": "30,370,000 km² / 2,166,086 km² = 14.02. The page has 13.9.",
+            "why": "Checks the coasts and the area on the ball against the usual figures for the areas. 2 % are allowed, as the coasts are coarse and small islands are missing."
+          },
+          "stretch": {
+            "title": "The price of the right area",
+            "setting": "The Equal Earth map, Greenland’s centre on the equator at 0° longitude.",
+            "reads": "a / b = 1.161 / 0.862 = 1.347, rounded 1.35.",
+            "why": "Checks the distortion of the equal-area map at the place for which the source gives it."
+          },
+          "great": {
+            "title": "The shortest way to Los Angeles",
+            "setting": "Winkel’s map with the flight.",
+            "reads": "cos c = 0.0742, c = 85.74°; 6371 km · 85.74° · π / 180° = 9534 km.",
+            "why": "Checks the shortest way with a second formula, the law of cosines on the ball."
+          },
+          "rhumb": {
+            "title": "Always the same course",
+            "setting": "Mercator’s map with the flight.",
+            "reads": "13.52° to the south, the course 81.96° off south: 6371 km · 13.52° · π / 180° / cos 81.96° = 10,746 km.",
+            "why": "Checks the way that is straight on Mercator’s map. It is worked out with unrounded angles."
+          }
+        }
+      },
+      "symbols": {
+        "worldmap_k": "enlargement of lengths",
+        "worldmap_phi": "latitude",
+        "worldmap_s": "enlargement of areas",
+        "worldmap_d": "length of the shortest way",
+        "worldmap_c": "angle between the two places, seen from the Earth’s centre",
+        "worldmap_phi12": "latitudes of Zurich and Los Angeles",
+        "worldmap_R": "radius of the Earth, 6371 km",
+        "worldmap_l": "length of the way on a fixed course",
+        "worldmap_a": "largest stretch",
+        "worldmap_b": "smallest stretch",
+        "worldmap_v": "distortion, the largest stretch over the smallest",
+        "worldmap_n": "how many times Greenland fits into Africa",
+        "worldmap_AA": "area of Africa",
+        "worldmap_AG": "area of Greenland",
+        "worldmap_dlam": "difference of the two longitudes",
+        "worldmap_dphi": "difference of the two latitudes",
+        "worldmap_beta": "angle of the course from north or south"
+      }
+    }
+  }
+}

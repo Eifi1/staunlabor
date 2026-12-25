@@ -1,0 +1,187 @@
+{
+  "experiments": {
+    "homopolar": {
+      "at": {
+        "setup": "A battery stands on a neodymium disc magnet. A bare copper wire, bent into a frame, rests on its positive terminal; its two legs reach down and touch the magnet's side.",
+        "spin": "As soon as the wire joins the two poles, a few amperes flow and the frame starts to turn round the battery, faster and faster, until all one sees is a blur.",
+        "faraday": "This is how Michael Faraday showed the first electric motor in 1821: a wire going round a magnet. Battery and wire get warm as it runs."
+      },
+      "view_scene": "The battery on the magnet from the side with the turning wire frame, beside it the speed over time",
+      "view_trick": "The push at rest and the friction over the wall of a copper ring round the magnet",
+      "scene": {
+        "cell": "1.5 V",
+        "speed": "{{n}} rpm"
+      },
+      "chart": {
+        "axis_t": "Time since closing (s)",
+        "axis_n": "Speed (rpm)",
+        "steady": "steady {{n}} rpm",
+        "stands": "stands"
+      },
+      "trick": {
+        "caption": "The magnet's push on the wire at rest (solid) and the friction it has to beat (dashed), over the wall of a copper ring round the magnet whose outside the legs rub on; the dot is your setting. Where the push falls below the friction, the wire no longer starts.",
+        "axis_ring": "Ring's wall (mm)",
+        "axis_tau": "Torque (µN·m)",
+        "friction": "Friction",
+        "push": "Push at rest"
+      },
+      "play": {
+        "title": "Close the circuit and let it spin",
+        "hint": "The wire starts from rest as soon as the circuit is closed. Set the magnet, a ring round it, the legs' press and the battery; every change starts the wire again.",
+        "diameter": "Magnet: diameter",
+        "diameter_hint": "The mark: 15 mm, a little wider than the battery.",
+        "thickness": "Magnet: thickness",
+        "thickness_hint": "A thicker magnet, or several stacked, has a stronger field inside. The mark: 6 mm.",
+        "ring": "Copper ring round the magnet",
+        "ring_hint": "The legs rub on its outside, further from the axis. The marks: 1 mm and 5 mm as in Härtel's experiment.",
+        "press": "Press of each leg",
+        "press_hint": "How hard each leg presses on the magnet's side; the friction comes from it. The mark: 5 mN, a light touch (assumed).",
+        "cell": "Battery's internal resistance",
+        "cell_hint": "A fresh alkaline AA cell has about 0.15 Ω (the mark); a flat one has more.",
+        "caption": "Left, the battery on the magnet from the side, the wire turning round it; dashed, the circle its legs run on. Right, the speed since the circuit closed, dashed the steady one.",
+        "current_tile": "Current at the start",
+        "push_tile": "Push at rest",
+        "friction_tile": "Friction",
+        "steady_tile": "Steady speed",
+        "per_minute": "rpm",
+        "rise_tile": "90 % reached after",
+        "emf_tile": "Back-voltage",
+        "cell_tile": "Battery's power",
+        "work_tile": "Power of the push",
+        "status": {
+          "spins": "The wire turns at {{rpm}} rpm. It runs steadily at {{steady}} rpm and reaches 90 % of that after {{rise}} s.",
+          "stands": "The wire stands: the push of {{push}} µN·m does not beat the friction of {{friction}} µN·m."
+        }
+      },
+      "model": {
+        "intro": "The current runs from the battery's positive terminal down the wire, into the magnet at its side and through it to the negative terminal. Where it crosses the magnet's field, the Lorentz force pushes the wire sideways, round the axis, the same in every position: that is why this motor needs no commutator.",
+        "push": "On every bit of wire acts the force I·dl × B. Summed along the whole wire, its torque about the axis is the current times the magnetic flux through the circle on which the wire touches the magnet, over 2π (derived: the wire sweeps a surface whose rim is that circle, and no flux is lost in between). The wire's shape does not matter, only where it touches. For a field B even across a disc of radius r it is Stewart's T = iBr²/2.",
+        "push_numbers": "With this page's battery 3.33 A flow at the start; the push is then 62.8 µN·m.",
+        "flux": "The magnet is magnetised evenly along its axis, with neodymium's remanence B_r = 1.3 T. Its field is that of a sheet of current round its side, a short solenoid; Wikipedia gives its vector potential A_φ in closed form with complete elliptic integrals, and the flux through a circle about the axis is 2πρ·A_φ. In the middle, on the axis, this gives Do and Nguyen's field B₀.",
+        "flux_numbers": "This page's magnet, 15 mm across and 6 mm thick, has 0.483 T in its middle. Through its rim pass 118.5 µWb, 39 % more than an even B₀ would give: towards the side the field inside grows. Touching the magnet at its top edge the wire gets 69 % of that, twice as far out only 42 %: there the magnet's field is already turning back.",
+        "circuit": "The battery is a voltage V behind its internal resistance. Turning, the wire sweeps the flux Φ once a turn and makes a back-voltage ε = Φω/2π (Stewart's ½Br²ω). The current is what is left over the whole resistance: the battery, the path through the magnet with its contacts, and the wire's two arms side by side.",
+        "circuit_numbers": "A fresh AA cell has 1.5 V and 0.15 Ω; the magnet with its contacts 0.3 Ω, as Stewart measured it; the wire 0.7 mΩ. It is almost a short circuit: at the start the battery's terminals drop to 1.00 V.",
+        "drag": "Two things hold the wire back. Friction, where the legs rub on the magnet and where the frame rests on the positive terminal, with μ = 0.36 (copper on steel). And the air: each bit of wire moving broadside at ωr meets ½ρ_L(ωr)²C_d·d per metre, C_d = 1.2 for wires; summed over the frame it grows with the square of the speed.",
+        "drag_numbers": "This page's frame of 1 mm copper weighs 0.94 g; its legs stand 10.5 mm from the axis and each presses with 5 mN (assumed): 28.7 µN·m of friction. It turns steadily at 5620 rpm, the air then taking 33.6 µN·m. The back-voltage is only 11.1 mV by then, 0.74 % of the battery, and the current falls only to 3.30 A; only at about 760 000 rpm would it stop the current altogether."
+      },
+      "computed": {
+        "system": "The whole model is one first-order equation for the angular speed ω: the push, a little smaller with the back-voltage, against the friction and the air, over the frame's moment of inertia J.",
+        "equation": "The right-hand side is quadratic in ω with constant coefficients, a Riccati equation. Solved from rest, ω rises to the steady speed ω∞, the right-hand side's positive root; λ and q follow from the coefficients.",
+        "solved": "The solution is in closed form, and so is the angle, its integral: the page computes both for every frame, without steps. Without the air it would be Stewart's exponential. Where the push at rest is no more than the friction, the wire stands. The flux comes from Bulirsch's algorithm for the elliptic integrals, iterated to the last digit. For this page's motor: 90 % of the 5620 rpm after 2.34 s; one second after closing, 3138 rpm and already 27.8 turns.",
+        "left_out": "Left out: the contacts' resistance changing with the press, and sparks; the battery warming and running down; how exactly the current runs through the magnet (only where it enters and leaves counts); the wire's wobble and its legs bending outward as it turns; a starting friction above the sliding one; a C_d changing with the speed; Härtel's dispute over where the reaction acts."
+      },
+      "sweet": {
+        "trick": "Only where the wire touches the magnet matters: the push is the current times the flux through the circle the legs run on. At the magnet's rim that circle takes in the magnet's whole field inside. Further out the field comes back and takes some of the push away again. Faraday already saw his wire go round more slowly the further he moved it from the magnet.",
+        "numbers": "On this page's motor the magnet pushes with 62.8 µN·m without a ring. With a ring of 1 mm the wire still runs at 3870 rpm; from 3.1 mm on it no longer starts. With Härtel's 5 mm, 32.6 µN·m are left against 46.8 µN·m of friction: the wire stands, as Härtel's magnet did with its ring."
+      },
+      "symbols": {
+        "F": "force on a bit of wire",
+        "I": "current",
+        "dl": "bit of wire in the current's direction",
+        "B": "the magnet's field",
+        "tau": "torque about the axis",
+        "Phi": "flux through the circle on which the wire touches",
+        "rho_z": "distance from the axis and height above the magnet's middle",
+        "A": "the current sheet's vector potential",
+        "Br": "the magnet's remanence, 1.3 T",
+        "B0": "field in the magnet's middle",
+        "l_r": "the magnet's thickness and radius",
+        "V": "the battery's voltage, 1.5 V",
+        "emf": "back-voltage",
+        "omega": "angular speed",
+        "R": "whole resistance",
+        "Rparts": "battery, path through the magnet, wire",
+        "taufl": "friction and air drag as torques",
+        "mu": "coefficient of friction, 0.36",
+        "N": "press of one leg",
+        "rc_rp": "radius of the contact and of the pivot on top",
+        "mg": "the frame's weight",
+        "rhoL": "density of air",
+        "Cd": "drag coefficient of a wire, 1.2",
+        "d": "the wire's thickness",
+        "r_s": "a bit of wire's distance from the axis, length along the wire",
+        "c": "air drag per square of the angular speed",
+        "J": "the frame's moment of inertia",
+        "t": "time since closing",
+        "omega_inf": "steady angular speed",
+        "lambda": "rate of the rise",
+        "q": "shape of the rise, from push, back-voltage and air"
+      }
+    },
+    "checks": {
+      "cases": {
+        "homopolar": {
+          "axis": {
+            "title": "Field in the magnet's middle: 0.4828 T",
+            "setting": "The page's magnet, 15 mm across and 6 mm thick; a circle a thousandth of its radius about the axis, in its middle.",
+            "reads": "Do and Nguyen: a cylindrical magnet of radius r and length l, evenly magnetised, has inside the field B₀ = μ₀M·l/(2√((l/2)² + r²)). Wikipedia: neodymium magnets typically have a remanence of 1.3 T.",
+            "why": "Checks the page's flux near the axis: through a small circle, over its area, it gives the field there, 0.4828 T, 3·10⁻⁷ off, 10⁻⁵ allowed; across the small circle the field changes by about that much."
+          },
+          "current": {
+            "title": "Current at the start: 3.328 A",
+            "setting": "The page's motor, standing still.",
+            "reads": "Wikipedia: a battery may be modelled as a voltage source in series with a resistance; a fresh Energizer E91 cell has about 0.15 Ω at room temperature. Stewart: the current is the voltage over the whole resistance; between the middle and the rim of his magnet he measured about 0.3 Ω, V = 1.5 V. Copper has 1.68·10⁻⁸ Ω·m, an AA cell is 50.5 mm long.",
+            "why": "Checks the page's circuit by hand: 1.5 V over 0.15 Ω, 0.3 Ω and the wire's two arms of 67 mm each side by side, 0.7 mΩ: 3.328 A."
+          },
+          "long_magnet": {
+            "title": "A long, thin magnet: T = iBr²/2",
+            "setting": "A magnet 5 mm across and 40 mm long under the battery, otherwise as on the page.",
+            "reads": "Stewart: if the field across the magnet's disc is even, the torque is T = iBr²/2. Wikipedia: in a solenoid, far from its ends, the field becomes even, B = μ₀NI/l; for the magnet that is its remanence of 1.3 T.",
+            "why": "Checks the page's push where Stewart's formula holds: 3.326 A · 1.3 T · (2.5 mm)²/2 = 13.51 µN·m; the page gives 13.41 µN·m, 0.76 % less, 1 % allowed. Eight radii long, the field in the middle is not quite the even one yet."
+          },
+          "flux": {
+            "title": "Flux through the rim: 1.1849·10⁻⁴ Wb",
+            "setting": "The page's magnet; the circle the legs run on, at its rim, in its middle.",
+            "reads": "Derby and Olbert give the field B_z of a cylindrical current sheet with a single generalised complete elliptic integral C (eq. 4), and the flux through a circle as B_z integrated over its area (eq. 19).",
+            "why": "Checks the page's vector potential against the field summed over the disc, by the midpoint rule over 2000 radii and Derby and Olbert's algorithm for C: 1.1849·10⁻⁴ Wb, 1.1·10⁻⁷ off, 10⁻⁶ allowed."
+          },
+          "air": {
+            "title": "Air drag at 5000 rpm: 26.6 µN·m",
+            "setting": "The page's frame, turning at 5000 rpm.",
+            "reads": "Wikipedia: the drag force is F = ½ρu²c_dA; for wires and cables c_d is 1.0 to 1.3; dry air at 20 °C has 1.2041 kg/m³.",
+            "why": "Checks the page's air drag: the legs 10.5 mm from the axis move at 5.50 m/s; summed bit by bit along the arms with Simpson's rule it comes to 26.6 µN·m.",
+            "step": "No source works out a turning wire frame. On each bit of wire at distance r the drag force acts with u = ωr and the area d per metre, with the lever r: the top arm from the axis out, the leg all at distance a, the foot from the magnet out."
+          },
+          "spin_up": {
+            "title": "One second after closing: 328.6 rad/s",
+            "setting": "The page's motor, one second after the circuit is closed.",
+            "reads": "Stewart: the back-emf of a turning disc is |ε| = ½Br²ω, and his roller picks up speed from rest as v(t) = v_t(1 − e^{−t/τ}). Wikipedia: the classical Runge–Kutta method.",
+            "why": "Checks the page's closed-form solution against 20 000 steps of Runge–Kutta: 328.6 rad/s, 3138 rpm; the two agree to 10⁻¹³.",
+            "step": "Stewart's equation has no air; with it the right-hand side is quadratic in ω. The steps solve the same equation with the page's numbers for J, Φ/2π, R, the friction and c, without knowing the closed form."
+          }
+        }
+      },
+      "symbols": {
+        "homopolar_B0": "field in the magnet's middle",
+        "homopolar_Br": "magnetisation as remanence, 1.3 T",
+        "homopolar_lr": "the magnet's length and radius",
+        "homopolar_I": "current",
+        "homopolar_V": "the battery's voltage, 1.5 V",
+        "homopolar_R": "internal resistance, path through the magnet, wire",
+        "homopolar_rhoe": "copper's resistivity",
+        "homopolar_ell": "length of one arm of wire",
+        "homopolar_A": "the wire's cross-section",
+        "homopolar_T": "torque",
+        "homopolar_B": "field in the magnet, its remanence",
+        "homopolar_r": "the magnet's radius",
+        "homopolar_Phi": "flux through the circle",
+        "homopolar_Bz": "field along the axis",
+        "homopolar_rho": "distance from the axis",
+        "homopolar_tau": "the air's torque",
+        "homopolar_f": "drag force per metre of wire",
+        "homopolar_radii": "distance from the axis, of the leg and of the contact",
+        "homopolar_h": "length of a leg",
+        "homopolar_rhoL": "density of air",
+        "homopolar_omega": "angular speed",
+        "homopolar_Cd": "drag coefficient, 1.2",
+        "homopolar_d": "the wire's thickness",
+        "homopolar_J": "the frame's moment of inertia",
+        "homopolar_t": "time",
+        "homopolar_k": "push per ampere, Φ/2π",
+        "homopolar_Rsum": "whole resistance",
+        "homopolar_tauf": "friction",
+        "homopolar_c": "air drag per square of the angular speed"
+      }
+    }
+  }
+}

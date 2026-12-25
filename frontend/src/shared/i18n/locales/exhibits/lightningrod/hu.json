@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "lightningrod": {
+      "at": {
+        "storm": "Sok tetőn fémrudak állnak, amelyek a földdel vannak összekötve. Nem tartják távol a villámot. Felfogják, és áramát a ház mellett a talajba vezetik. De meddig ér a védelmük?",
+        "page": "Itt egy gömböt gördít végig egy házon. A közepe a villám csúcsa, közvetlenül a becsapás előtt. Állítson fel rudakat, és nézze meg, hol éri még mindig a gömb a tetőt."
+      },
+      "view_scene": "Lapos tetejű ház oldalról, rajta rudak; a villám lefelé jön, csúcsa körül egy gömb, amely hozzáér valamihez",
+      "view_chart": "A villámok mekkora része csap a tetőbe, az ugrástávolság szerint",
+      "play": {
+        "title": "A gömb végiggördül a házon",
+        "hint": "Gördítse a gömböt, és figyelje a pirosat: ott csap a villám a tetőbe. Próbálja aztán két rúddal, utána pedig gyenge villámmal.",
+        "pair": "Két rúd a széleken",
+        "weak": "Gyenge villám",
+        "radius": "A villám ugrástávolsága",
+        "radius_hint": "Eddig ér az utolsó ugrás, és ekkora a gömb sugara. Minél erősebb a villám, annál messzebb. Jelölve a szabvány négy fokozata: 20, 30, 45 és 60 m.",
+        "rods": "Rudak a tetőn",
+        "rods_hint": "Egy rúd középen áll. Kettő vagy több egyenletesen oszlik el az egyik széltől a másikig.",
+        "rod": "A rudak magassága",
+        "house": "A ház magassága",
+        "leader": "Hol jön le a villám",
+        "leader_hint": "A ház közepétől mérve. A tető −15 és 15 m között van.",
+        "caption": "Egy 30 m széles, lapos tetejű ház metszete. Szaggatottan a gömb a villám csúcsa körül, vastagon az utolsó ugrása. Kék, amit a gömb soha nem ér el, piros a tető, amelyet megérint. A fenti cikcakk csak kitalált.",
+        "current_tile": "A villám árama",
+        "needed_tile": "Szükséges rúdmagasság",
+        "needed_note": "hogy a gömb ne érjen a tetőhöz",
+        "needed_none": "nincs rúd felállítva",
+        "needed_never": "Semmilyen magasság nem elég: a közép túl messze van a széltől",
+        "share_tile": "A tetőbe csap",
+        "catch_tile": "Befogási szélesség",
+        "catch_note": "ebből a sávból jutnak villámok a házhoz vagy a rudakhoz",
+        "status": {
+          "rod": "Ez a villám egy rúdba csap.",
+          "edge": "Ez a villám a tető szélébe csap.",
+          "roof": "Ez a villám a lapos tetőbe csap.",
+          "ground": "Ez a villám a ház mellett a talajba csap.",
+          "safe": "Ebben a modellben egyetlen ilyen erős vagy erősebb villám sem jut el magához a tetőhöz.",
+          "open": "Az ilyen erős, a házhoz vagy a rudakhoz tartó villámok közül ebben a modellben nagyjából {{share}} % magába a tetőbe csap.",
+          "few": "Az ilyen erős, a házhoz vagy a rudakhoz tartó villámok közül ebben a modellben kevesebb mint 1 % csap magába a tetőbe.",
+          "bare": "Rúd nélkül minden villám, amely a házhoz jut, a tetőbe csap."
+        }
+      },
+      "scene": {
+        "radius": "Ugrástávolság: {{r}} m"
+      },
+      "chart": {
+        "axis": "A házhoz és rudakhoz jutó villámok hány %-a csap a tetőbe",
+        "across": "ugrástávolság, m",
+        "caption": "Ennyi csap a tetőbe, ha mindenütt ugyanannyi, egyforma erős villám jön le, az Ön által választott rudakkal. Balra a gyenge villámok, jobbra az erősek. I–IV a szabvány fokozatai."
+      },
+      "sweet": {
+        "trick": "A fogás: az erős villámot könnyebb elfogni, mint a gyengét. Az erős messzire ugrik, a gömbje nagy, és fennmarad a rudakon. A gyengének közelebb kell jönnie. A gömbje kicsi, és besüllyed a rudak közé.",
+        "numbers": "Számokban: két 3 m-es rúd a tető szélein 30 m-re áll egymástól. Egy 45 m-es gömb 2,6 m-t süllyed közéjük, és nem ér a tetőhöz. Egy 20 m-es 6,8 m-t süllyedne. Ráfekszik a tetőre, és a modellben ezeknek a gyenge villámoknak nagyjából 13 %-a a tetőbe csap. Egy harmadik, középső rúddal már csak 1,5 m, és a tető szabad.",
+        "study": "Részletesebb számítások is ezt mondják: a szél számít. Egy 40 m × 40 m-es, 10 m magas épületre a TU Ilmenau egyik tanulmánya 2022-ben 61 % felfogott villámot kapott egyetlen középső rúddal, és több mint 99 %-ot a tető széle mentén körbefutó huzalokkal."
+      },
+      "model": {
+        "leader": "A villám többnyire halványan fénylő elővillámként jön le a felhőből, nagyjából 50 m-es lépésekben. Csak a legvégén dől el, mibe csap: ha a csúcsa elég közel ér egy tárgyhoz, a maradékot egyszerre ugorja át. Azt, hogy meddig ér ez az utolsó ugrás, ugrástávolságnak nevezzük.",
+        "ball": "Minden, amit a villám most elérhet, egy gömbben van a csúcsa körül. A modell felteszi, hogy függőlegesen jön le, és abba csap, amit ez a gömb elsőként megérint. A szakemberek ezért gondolatban végiggördítik egy épületen, és ezt gördülőgömbös módszernek hívják. Ahová a gömb nem fér be, az a védett tér.",
+        "current": "Minél erősebb a villám árama, annál messzebb ugrik. A képlet megfigyelésekből származó közelítés. Eszerint 20 m-hez 2,9 kA áram tartozik. Egy átlagos, 30 kA-es negatív villám 91 m-t érne el, többet, mint amennyit itt a csúszka enged.",
+        "sag": "Két rúd között a gömb besüllyed. Ha a rudak magasabbak ennél a mélységnél, nem ér hozzá a köztük lévő tetőhöz.",
+        "sag_numbers": "Ezért egy további rúd gyakran többet segít, mint egy magasabb: feleakkora távolság csak nagyjából negyedakkora mélységet jelent.",
+        "reach": "Ilyen messze egy csúcs talpától ér a gömb ismét ahhoz a felülethez, amelyen az áll. Eddig tart az árnyéka. A képlet addig érvényes, amíg a csúcs alacsonyabb a gömb sugaránál.",
+        "attract": "Vonzza a rúd a villámot? Ebben a modellben csak azért, mert magasabbá teszi a házat: két 3 m-es rúd a széleken 87-ről 93 m-re, 8 %-kal szélesíti azt a sávot, ahonnan a III. fokozat villámai jönnek.",
+        "after": "A felfogás csak a kezdet. Az áramnak vezetékeken a földbe kell jutnia, és ott szétterjed. Az USA meteorológiai szolgálata szerint ez a talajban folyó áram okozza a legtöbb villám miatti halált és sérülést; annál veszélyesebb, minél távolabb vannak egymástól azok a pontok, ahol egy test a talajt éri. A MeteoSwiss ezért azt ajánlja, hogy nyílt terepen villámláskor guggoljunk le, zárt lábbal, a talajjal a lehető legkisebb érintkezéssel, és ne feküdjünk le.",
+        "car": "A svájci hatóságok azt tanácsolják, hogy zivatarban épületben vagy autóban keressünk menedéket. Hogy egy fémburok miért tartja kint a villámot, azt a kalitka mutatja meg:",
+        "thunder": "És hogy a villámnak miért van azonnal vége, a dörgésnek viszont nem:"
+      },
+      "levels": {
+        "caption": "Az IEC 62305-1 szabvány négy fokozata. Az I. a legszigorúbb: az ő gömbje a legkisebb.",
+        "level": "Fokozat",
+        "radius": "A gömb sugara",
+        "current": "Legkisebb áram",
+        "share": "Ennél erősebb villámok"
+      },
+      "computed": {
+        "section": "A számítás a rudakon átmenő egyetlen metszetben történik. A lapos tető 30 m széles. Semmit sem szimulálunk lépésről lépésre, minden körökből és háromszögekből adódik.",
+        "rest": "Itt áll meg a csúcs, ha az x helyen jön le. A rudak, a tető és a talaj minden r-nél közelebbi pontjára kiszámítjuk, milyen magasan érinti meg a gömb. A legnagyobb érték nyer: oda csap be.",
+        "share": "A tető része: az a szélesség, ahonnan a villámok magához a tetőhöz jutnak, osztva azzal, ahonnan a házhoz vagy a rudakhoz jutnak. Feltesszük, hogy mindenütt ugyanannyi jön le, mind egyforma erős.",
+        "left_out": "Sok minden kimarad: a harmadik dimenzió, mert egy rúdsor mellett a gömb mélyebbre süllyed; az elágazó vagy oldalról jövő villámok, amelyek a falakat is érik; és minden, ami a becsapás után jön, tehát a vezetékek, a földelés és a házon belüli szikrák.",
+        "real": "Maga a gömb is csak modell. A szakemberek nagyjából egy méterrel az érintett helyek mellett is találtak becsapásnyomokat. És azt mondja meg, hová csaphat a villám, nem azt, hogy milyen valószínűséggel. Ez az oldal ezért nem terv egy házhoz."
+      },
+      "symbols": {
+        "r": "ugrástávolság, a gömb sugara",
+        "I": "a villám legnagyobb árama, ezer amperben",
+        "p": "milyen mélyre süllyed a gömb a rudak közé",
+        "d": "a két rúd távolsága",
+        "a": "az árnyék hossza",
+        "t": "a csúcs magassága a felület fölött",
+        "y": "a villám csúcsának magassága a talaj fölött, amikor a gömb hozzáér valamihez",
+        "x": "az a hely, ahol a villám lejön",
+        "ti": "a rúd, a tető vagy a talaj egy pontjának helye és magassága",
+        "s": "a magába a tetőbe csapó villámok aránya",
+        "broof": "az a szélesség, ahonnan a villámok magához a tetőhöz jutnak",
+        "b": "befogási szélesség: ahonnan a villámok a házhoz vagy a rudakhoz jutnak"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lightningrod": {
+          "sag": {
+            "title": "Két rúd között: 2,57 m mély",
+            "setting": "45 m-es gömb, két 3 m-es rúd, 30 m-re egymástól.",
+            "reads": "Egy villámvédelmi gyártó táblázata 30 m távolságra és 45 m sugárra 2,57 m besüllyedést ad meg.",
+            "why": "Azt ellenőrzi, milyen mélyre lóg a gömb két rúd közé, és így azt, elég-e a 3 m-es rúd."
+          },
+          "dense": {
+            "title": "Három rúd a gyenge villámok ellen: 1,46 m",
+            "setting": "20 m-es gömb, három 3 m-es rúd, egymástól 15 m-re.",
+            "reads": "Ugyanez a táblázat 15 m távolságra és 20 m sugárra 1,46 m besüllyedést ad meg.",
+            "why": "Egyszerre ellenőrzi a rudak elosztását és a legkisebb gömböt: a harmadik rúd az I. fokozat villámait is távol tartja a tetőtől."
+          },
+          "single": {
+            "title": "Egyetlen rúd: a csúcs 16,3 m-en",
+            "setting": "60 m-es gömb, 6 m-es ház, középen egy 10,4 m-es rúd.",
+            "reads": "A német elektrotechnikai szövetség (VDE) táblázata egy 6 m magas tárgyra, amelynek széle 15 m-re van a rúdtól, a IV. fokozatban a talaj fölött 16,3 m-en lévő csúcsot ad meg.",
+            "why": "A tető szélének védelmét ellenőrzi: a gömb a ház mellett a talajon fekszik, és egyszerre támaszkodik a szélnek és a rúdnak."
+          },
+          "current": {
+            "title": "60 m ugrástávolság: 16 kA",
+            "setting": "60 m-es gömb, két 3 m-es rúd.",
+            "reads": "A szabvány a IV. fokozathoz 60 m sugarat és 16 kA legkisebb áramot rendel.",
+            "why": "Az áram és az ugrástávolság közötti képletet ellenőrzi. Ez 15,7 kA-t ad; a szabvány egész számokra kerekít."
+          },
+          "catch": {
+            "title": "Ház rúd nélkül: 86,6 m befogási szélesség",
+            "setting": "45 m-es gömb, 10 m-es ház, rúd nélkül.",
+            "reads": "A VDE képlete megmondja, milyen messze egy magas tárgytól ér a gömb a talajhoz.",
+            "why": "Azt ellenőrzi, mennyi talajt árnyékol a ház maga mellett. Minden százalék ezen az értéken alapul.",
+            "step": "10 m magassággal és 45 m sugárral a képlet 28,3 m-t ad. A 30 m széles tető két oldalán ez 86,6 m."
+          },
+          "slip": {
+            "title": "A rudak között átjutva: 4,8 %",
+            "setting": "30 m-es gömb, két 3 m-es rúd egy 10 m-es házon.",
+            "reads": "Ugyanez a képlet megmondja, meddig ér egy rúd árnyéka a tetőn, és meddig a házé és a rúdé együtt a talajon.",
+            "why": "A magába a tetőbe csapó villámok arányát ellenőrzi: a II. fokozatban ez még egy keskeny sáv középen.",
+            "step": "Minden rúd 13,08 m tetőt árnyékol. A 30 m-ből 3,85 m marad nyitva. A ház és a rúd együtt 13 m magas, és 24,72 m-ig árnyékolja a talajt; a tetővel a befogási szélesség 79,44 m. 3,85 osztva 79,44-gyel 4,8 %."
+          }
+        }
+      },
+      "symbols": {
+        "lightningrod_p": "a gömb besüllyedése",
+        "lightningrod_r": "a gömb sugara",
+        "lightningrod_d": "a rudak távolsága",
+        "lightningrod_H": "a csúcs szükséges magassága a talaj fölött",
+        "lightningrod_A": "a tetőszél távolsága a rúdtól",
+        "lightningrod_h": "a ház magassága",
+        "lightningrod_I": "a villám legnagyobb árama",
+        "lightningrod_b": "befogási szélesség",
+        "lightningrod_B": "a tető szélessége",
+        "lightningrod_a": "egy ilyen magas csúcs árnyéka",
+        "lightningrod_t": "egy rúd magassága a tető fölött",
+        "lightningrod_T": "a ház és a rúd együttes magassága",
+        "lightningrod_s": "a tetőbe csapó villámok aránya"
+      }
+    }
+  }
+}

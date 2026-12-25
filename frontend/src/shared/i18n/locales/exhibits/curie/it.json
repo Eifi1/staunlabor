@@ -1,0 +1,193 @@
+{
+  "experiments": {
+    "curie": {
+      "at": {
+        "wheel": "Una ruota leggera con un cerchio di nichel o di gadolinio gira libera sul suo asse. Accanto al pezzo più basso del cerchio c'è un magnete; tira il cerchio allo stesso modo da entrambi i lati, e la ruota sta ferma.",
+        "heat": "Ora una fiamma scalda il cerchio subito dopo il magnete; per il gadolinio basta acqua tiepida. Dopo un attimo la ruota comincia a girare, da sola e sempre nello stesso verso: al magnete arriva cerchio freddo, quello caldo prosegue e si raffredda nel suo giro.",
+        "metals": "Il nichel perde il suo magnetismo a 354 °C, il gadolinio già a 20 °C. Per questo l'uno ha bisogno di una fiamma e l'altro solo di una pentola d'acqua tiepida."
+      },
+      "view_scene": "La ruota di lato con il magnete e la fonte di calore, accanto la magnetizzazione del cerchio secondo la sua temperatura",
+      "view_trick": "La coppia del magnete secondo la velocità, e la resistenza del cuscinetto",
+      "scene": {
+        "magnet": "magnete",
+        "flame": "fiamma",
+        "water": "acqua",
+        "speed": "{{n}} giri/min"
+      },
+      "chart": {
+        "curie": "punto di Curie",
+        "axis_t": "temperatura (°C)",
+        "axis_m": "M nel campo (kA/m)",
+        "mark_in": "● ritorno al magnete",
+        "mark_out": "● uscita dal calore"
+      },
+      "trick": {
+        "caption": "La coppia del magnete secondo la velocità, entrambe le scale logaritmiche: sopra il cerchio di gadolinio in acqua a 40 °C, sotto il cerchio di nichel in una fiamma di 700 °C, entrambi a 0,22 T. Tratteggiata, la resistenza, che cresce con la velocità. Dove una curva la incontra, la ruota gira regolare.",
+        "axis_w": "velocità angolare (rad/s)",
+        "axis_tau": "coppia (µN·m)",
+        "drag": "resistenza b·ω",
+        "gadolinium": "gadolinio, acqua 40 °C: {{n}} giri/min",
+        "nickel": "nichel, fiamma 700 °C: {{n}} giri/min"
+      },
+      "play": {
+        "title": "Scaldare e lasciar girare",
+        "hint": "La ruota gira veloce come fa, regolare, dopo un po'. Scegliete il metallo e regolate il calore, il magnete e la stanza.",
+        "metal": "Cerchio di",
+        "metal_gadolinium": "gadolinio",
+        "metal_nickel": "nichel",
+        "water": "Acqua tiepida",
+        "water_hint": "Quanto è calda l'acqua in cui il cerchio si immerge accanto al magnete. Il segno: 40 °C, come Kishore e colleghi.",
+        "flame": "Fiamma",
+        "flame_hint": "Quanto si scalda un cerchio fermo nella fiamma. Sotto circa 600 °C il cerchio di nichel si trascina appena. I segni: 600 °C e 700 °C.",
+        "field": "Magnete",
+        "field_hint": "Il campo più forte del magnete sul cerchio. Il segno: 0,22 T, il massimo che Kishore e colleghi trovarono sul loro anello.",
+        "room": "Stanza",
+        "room_hint": "Quanto è calda l'aria che raffredda il cerchio. Il gadolinio perde il magnetismo a 20 °C: in una stanza più fresca il suo cerchio torna al magnete più magnetizzato. Il segno: 20 °C.",
+        "caption": "A sinistra la ruota di lato, il cerchio blu dove è più freddo fino al rosso dove è più caldo; i colori restano fermi mentre il cerchio li attraversa. Le frecce mostrano la trazione del magnete sul cerchio. A destra la magnetizzazione del cerchio nel pieno campo del magnete secondo la sua temperatura, tratteggiato il punto di Curie; in blu il cerchio dove torna al magnete, in rosso dove lascia il calore.",
+        "speed_tile": "Velocità",
+        "per_minute": "giri/min",
+        "rest_tile": "Coppia da fermo",
+        "in_tile": "Cerchio di nuovo al magnete",
+        "out_tile": "Cerchio all'uscita dal calore",
+        "power_tile": "Potenza contro la resistenza",
+        "heat_tile": "Calore nel cerchio",
+        "eta_tile": "Rendimento",
+        "carnot_tile": "Limite di Carnot",
+        "status": {
+          "still": "La ruota sta ferma: senza differenza di temperatura il magnete tira il cerchio allo stesso modo da entrambi i lati.",
+          "creeps": "La ruota si trascina, un giro in {{min}} min: la fiamma porta il cerchio accanto al magnete solo a {{out}} °C, appena abbastanza perché il magnete lo tiri meno.",
+          "gadolinium": "La ruota gira a {{rpm}} giri/min. Il cerchio arriva al magnete a {{in}} °C e lascia l'acqua a {{out}} °C: quella piccola differenza basta.",
+          "nickel": "La ruota gira a {{rpm}} giri/min. Il cerchio arriva al magnete a {{in}} °C e lascia la fiamma a {{out}} °C: quella piccola differenza basta."
+        }
+      },
+      "model": {
+        "intro": "Nel nichel e nel gadolinio i momenti magnetici degli atomi si allineano a vicenda. Il calore li disturba, e al punto di Curie quell'ordine reciproco non regge più: sopra, solo un campo esterno magnetizza il metallo, e debolmente. Pierre Weiss lo descrisse nel 1907 con un campo medio: ogni momento sta nel campo del magnete e in un campo forte quanto la magnetizzazione stessa.",
+        "mean_field": "La frazione m della magnetizzazione piena segue dalla funzione di Brillouin B_J di ciò che il momento μ guadagna in energia contro il calore k_B·T: dal campo B e dal campo medio, che cresce con m. m sta da entrambe le parti; la pagina la trova con il metodo di Newton.",
+        "mean_field_numbers": "Il nichel (J = 1/2, 0,61 magnetoni di Bohr per atomo, 517 kA/m in pieno) perde la propria magnetizzazione a 627 K, 354 °C; freddo ne ha il 97 %. Il gadolinio (J = 7/2, 7,55 magnetoni di Bohr, 2118 kA/m in pieno) la perde a 293,2 K, 20 °C: a temperatura ambiente ne ha appena di propria, e solo il campo del magnete lo magnetizza.",
+        "soft": "Un metallo dolce in un campo non si magnetizza del tutto: i suoi domini ruotano solo finché dentro non resta campo, B − μ₀·N·M = 0. Solo quando il calore spinge la sua magnetizzazione propria sotto quel valore è il campo medio a fissare M. Il cerchio conta come una lunga barra attraversata dal campo, N = 1/2.",
+        "soft_numbers": "Il nichel freddo prende 350 kA/m in un campo di 0,22 T, proprio quanto il campo chiede; a 200 °C è ancora lo stesso. Solo più caldo il calore spinge la sua magnetizzazione al di sotto. Il cerchio di gadolinio ha 227 kA/m a 20 °C, nell'acqua a 40 °C ancora 44 kA/m.",
+        "pull": "Il magnete attira un pezzo magnetizzato dove il suo campo è più forte, con la forza M·dB/ds per metro cubo lungo il cerchio (Thompson e colleghi). Sommata su tutto il cerchio dà la coppia. Se il cerchio ha ovunque la stessa temperatura, i lati si annullano. Se è più magnetizzato dove il campo sale che dove scende, resta una coppia: l'area del cappio che il cerchio percorre nella figura di campo e magnetizzazione. Il campo del magnete qui è supposto, una campana di σ = 5 mm.",
+        "pull_numbers": "Sull'anello di questa pagina, il sottile anello di gadolinio di Kishore e colleghi (4,5 mm² di sezione, a 23,75 mm dall'asse), il magnete tira da fermo con 2,56 mN·m: il cerchio freddo nel campo, mentre il cerchio nell'acqua resiste appena.",
+        "heat": "Il cerchio è sottile e ha una sola temperatura in tutta la sezione. Nella fonte di calore si avvicina alla sua temperatura, nell'aria a quella della stanza, entrambe le volte secondo la legge di Newton. La costante di tempo cresce con il calore che il metallo accumula per metro cubo e con il suo spessore, e cala con il coefficiente di scambio h: 10 nell'aria, 100 in una fiamma, 500 W/(m²·K) nell'acqua, supposti.",
+        "heat_numbers": "Il cerchio di gadolinio prende la temperatura dell'acqua con τ_h = 1,86 s e cede il suo calore all'aria con τ_a = 93 s; il cerchio di nichel nella fiamma con 19,8 s e nell'aria con 198 s.",
+        "speed": "Una resistenza che cresce con la velocità (supposta, b = 1,5 µN·m·s, cuscinetto e aria insieme) frena la ruota. Gira regolare dove la coppia del magnete la eguaglia. Come macchina termica dà alla resistenza τ·ω; la fonte di calore dà al cerchio quanto esso assorbe tra l'entrata e l'uscita. Nessuna macchina tra queste due temperature può più del limite di Carnot.",
+        "speed_numbers": "La ruota di questa pagina gira a 29,5 giri/min, 3,09 rad/s. Il suo cerchio arriva al magnete a 35,5 °C e lascia l'acqua a 35,8 °C: è caldo da parte a parte e oscilla solo di un terzo di grado, e basta. Dà alla resistenza 14,3 µW dei 0,196 W che gli dà l'acqua: 0,0073 %, dove Carnot permette 6,4 %."
+      },
+      "computed": {
+        "system": "Girando regolare, il cerchio ha in ogni punto sempre la stessa temperatura. Poiché un pezzo avanza di v·dt nel tempo dt, la legge di Newton diventa un'equazione differenziale del primo ordine lungo il cerchio: verso T_h nel calore, verso T_a nell'aria.",
+        "loop": "Su ogni tratto la soluzione è un'esponenziale; e_h ed e_a sono i fattori di cui si riduce la distanza da T_h sopra il calore e da T_a nell'aria. Poiché il cerchio deve avere dopo un giro la stessa temperatura, il cappio si chiude, e la temperatura all'uscita dal calore è T_out.",
+        "solved": "La coppia è l'integrale di M·dB/ds sul cerchio, con la regola di Simpson sui tratti prima della fonte di calore, sopra di essa e dopo. La pagina trova la velocità dimezzando dal veloce finché la coppia supera la resistenza, poi dimezzando nel mezzo: così si assesta una ruota avviata fredda che rallenta mentre il suo cerchio si scalda. Il browser calcola le stesse formule.",
+        "left_out": "Omesso: il calore che scorre lungo il cerchio, e che ad alta velocità solo la sua superficie si scalda e si raffredda; il calore che il campo stesso produce nel gadolinio; l'isteresi; una perdita di calore che cresce con la velocità; la forma esatta del campo, i raggi e l'asse. La pagina mostra la ruota in moto regolare: calcolato passo per passo, il cerchio di questo modello conserva le sue chiazze calde più di un giro, esse tornano al magnete dal lato freddo e tirano contro, e la ruota non si assesta mai. In un cerchio vero, la conduzione del calore lo pareggia."
+      },
+      "sweet": {
+        "trick": "Il magnete tira solo metallo magnetizzato. Il calore toglie il magnetismo al cerchio accanto al magnete, il cerchio freddo dall'altra parte lo conserva: viene attirato nel campo, quello caldo non oppone resistenza, e la ruota gira. Così facendo porta essa stessa cerchio freddo e allontana quello caldo. La ruota è una macchina termica con il cerchio come sostanza di lavoro: magnetizzato quando entra freddo nel campo, smagnetizzato quando ne esce caldo.",
+        "numbers": "Più gira veloce, meno ogni pezzo resta nel calore, più piccola è la sua differenza, più debole la trazione: da 2,56 mN·m da fermo la coppia cala finché eguaglia la resistenza. Così il cerchio di gadolinio gira a 29,5 giri/min, quello di nichel in una fiamma di 700 °C a 45,4 giri/min. A 600 °C il cerchio di nichel gira a 11,4 giri/min, a 580 °C si trascina appena: solo una fiamma che porta il cerchio ben oltre 250 °C gli toglie abbastanza magnetizzazione."
+      },
+      "symbols": {
+        "m": "frazione della magnetizzazione piena",
+        "BJ": "funzione di Brillouin",
+        "J": "numero quantico di momento angolare del momento",
+        "mu": "momento magnetico pieno di un atomo",
+        "B": "campo del magnete",
+        "kB": "costante di Boltzmann",
+        "T": "temperatura e punto di Curie",
+        "M": "magnetizzazione del cerchio",
+        "M0": "magnetizzazione piena, tutti i momenti allineati",
+        "N": "fattore smagnetizzante, 1/2",
+        "mu0": "costante magnetica",
+        "tau": "coppia",
+        "A": "sezione del cerchio",
+        "R": "raggio fino al centro del cerchio",
+        "s": "percorso lungo il cerchio dal centro del magnete",
+        "V": "volume del cerchio",
+        "B0": "campo più forte sul cerchio",
+        "sigma": "larghezza del campo",
+        "Tha": "temperatura della fonte di calore e della stanza",
+        "tauha": "costanti di tempo nel calore e nell'aria",
+        "rhoc": "calore che il metallo assorbe per metro cubo e kelvin",
+        "VS": "metallo sotto ogni metro quadrato di superficie",
+        "h": "coefficiente di scambio termico",
+        "t": "tempo",
+        "omega": "velocità angolare",
+        "b": "resistenza per velocità angolare",
+        "v": "velocità del cerchio",
+        "Tinout": "temperatura del cerchio all'entrata nel calore e all'uscita",
+        "eta": "rendimento e limite di Carnot",
+        "L": "lunghezza di cerchio nel calore, 10 mm",
+        "e": "fattori exp(−L/(v·τ_h)) ed exp(−(2πR − L)/(v·τ_a))"
+      }
+    },
+    "checks": {
+      "cases": {
+        "curie": {
+          "exponent": {
+            "title": "Il nichel al punto di Curie: esponente 0,51",
+            "setting": "Il cerchio di nichel della pagina; letto senza campo, 0,1 % e 0,01 % sotto 627 K.",
+            "reads": "Wikipedia: vicino alla temperatura di Curie la magnetizzazione spontanea cala come (T_C − T)^β; misurato, l'esponente è 0,34 per il ferro e 0,51 per il nichel. Nel modello di campo medio β = 1/2.",
+            "why": "Confronta il campo medio della pagina con la misura sul nichel: 0,4998 contro 0,51, 2,0 % di scarto, consentito 5 %. Il campo medio trascura le fluttuazioni dei vicini; nel nichel conta poco."
+          },
+          "paramagnet": {
+            "title": "Il gadolinio sopra il punto di Curie: 7,98 magnetoni di Bohr",
+            "setting": "Il gadolinio della pagina a 600 K in 0,01 T, senza smagnetizzazione.",
+            "reads": "Nigh, Legvold e Spedding (1963) misurarono su monocristalli un momento pieno di 7,55 magnetoni di Bohr per atomo e nella regione paramagnetica uno efficace di 7,98. Kishore e colleghi: J = 7/2.",
+            "why": "Mette alla prova la pagina dove solo il campo magnetizza il gadolinio: il campo medio fa di 7,55 e J = 7/2 un momento efficace di 8,56, 7,3 % sopra la misura, consentito 10 %. Per questo nella pagina il magnete tira il gadolinio caldo un po' troppo."
+          },
+          "work": {
+            "title": "Lavoro per giro tra 22 e 40 °C: 3,5 J/kg",
+            "setting": "Il cerchio di gadolinio in acqua a 40 °C, 0,22 T, stanza a 22 °C.",
+            "reads": "Kishore e colleghi (2019) integrarono curve misurate del gadolinio lungo il ciclo tra 0 e 0,22 T e tra 22 e 40 °C: circa 3,5 J/kg. Tantillo e colleghi: il lavoro è l'area tra le due isoterme, W = μ₀∮M dH.",
+            "why": "Confronta il metallo della pagina con gadolinio misurato: 3,73 J/kg, 6,5 % in più, consentito 10 %. Appena sopra 22 °C il campo medio rende il gadolinio un po' più magnetico di quanto misurato."
+          },
+          "carnot": {
+            "title": "Carnot tra 22 e 40 °C: 5,8 %",
+            "setting": "Il cerchio di gadolinio in acqua a 40 °C, 0,22 T, stanza a 22 °C.",
+            "reads": "Kishore e colleghi: il rendimento di Carnot di una macchina termica tra 22 °C e 40 °C è il 5,8 %. Tantillo e colleghi: η_Carnot = 1 − T_freddo/T_caldo.",
+            "why": "Verifica che la pagina calcoli in kelvin: 1 − 295,15/313,15 = 5,75 %, a due cifre 5,8 %; 0,9 % di scarto, consentito 1 %."
+          },
+          "torque": {
+            "title": "Coppia da fermo: 2,56 mN·m",
+            "setting": "La ruota della pagina, ferma: gadolinio, acqua a 40 °C, 0,22 T, stanza a 20 °C.",
+            "reads": "Thompson e colleghi: la densità di forza su un pezzo magnetizzato è (M·∇)B, la coppia il suo integrale; dentro resta il campo H − N·M. Wikipedia: trasversalmente a un lungo cilindro N = 1/2.",
+            "why": "Confronta la somma della pagina lungo il cerchio con una somma sul campo: da fermo ogni tratto di cerchio è ∫M dB, e insieme resta A·R·∫(M freddo − M caldo) dB da B(L) a B₀.",
+            "step": "Nessuna fonte calcola una ruota simile. Lungo il cerchio la magnetizzazione segue il campo, e dove non scorre corrente (M·∇)B lungo il cerchio è M·dB/ds; con il braccio R e la sezione A dà la coppia."
+          },
+          "cooling": {
+            "title": "Di nuovo al magnete: 35,48 °C",
+            "setting": "La ruota della pagina che gira regolare a 29,5 giri/min.",
+            "reads": "Wikipedia: secondo la legge di raffreddamento di Newton la temperatura varia come dT/dt = −(T − T_ambiente)/τ, τ = m·c/(h·A); il coefficiente di scambio è da 10 a 100 nell'aria, da 500 a 10 000 W/(m²·K) nell'acqua.",
+            "why": "Confronta la soluzione chiusa della pagina con passi di Runge-Kutta, giro dopo giro attorno al cerchio, finché nulla cambia più.",
+            "step": "Nessuna fonte calcola il cerchio. Ogni pezzo segue la legge di Newton, verso 40 °C nell'acqua con τ_h, verso 20 °C nell'aria con τ_a; in moto regolare, dopo un giro ha di nuovo la stessa temperatura."
+          }
+        }
+      },
+      "symbols": {
+        "curie_M": "magnetizzazione",
+        "curie_T": "temperatura e punto di Curie",
+        "curie_beta": "esponente critico",
+        "curie_m": "frazione della magnetizzazione piena in ε₁ ed ε₂",
+        "curie_eps": "distanza sotto il punto di Curie, come frazione",
+        "curie_chi": "suscettività μ₀M/B",
+        "curie_n": "atomi per metro cubo",
+        "curie_mu": "momento efficace e pieno di un atomo",
+        "curie_constants": "costante magnetica, magnetone di Bohr, costante di Boltzmann",
+        "curie_J": "numero quantico di momento angolare, 7/2",
+        "curie_W": "lavoro per chilogrammo e per giro",
+        "curie_B": "campo e campo più forte del magnete",
+        "curie_Tah": "temperatura della stanza e della fonte di calore",
+        "curie_rho": "densità",
+        "curie_etaC": "rendimento di Carnot",
+        "curie_Tah_k": "stanza e fonte di calore in kelvin",
+        "curie_tau": "coppia",
+        "curie_A": "sezione del cerchio",
+        "curie_R": "raggio fino al centro del cerchio",
+        "curie_s": "percorso lungo il cerchio",
+        "curie_L": "lunghezza di cerchio nell'acqua",
+        "curie_Trim": "temperatura di un pezzo di cerchio",
+        "curie_tauh": "costanti di tempo nell'acqua e nell'aria",
+        "curie_rhoc": "calore per metro cubo e kelvin",
+        "curie_VS": "metallo sotto ogni metro quadrato di superficie",
+        "curie_h": "coefficiente di scambio termico"
+      }
+    }
+  }
+}

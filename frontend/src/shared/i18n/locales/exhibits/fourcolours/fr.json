@@ -1,0 +1,202 @@
+{
+  "experiments": {
+    "fourcolours": {
+      "at": {
+        "map": "Sur la table se trouve une carte blanche de la Suisse avec ses 26 cantons. Coloriez chaque canton. Deux cantons qui ont une frontière commune ne doivent pas avoir la même couleur, et il faut s’en tirer avec le moins de couleurs possible.",
+        "page": "Ici, vous coloriez vous-même, ou la page le fait pour vous. Sans prévoyance, elle n’y arrive pas avec quatre couleurs : il reste un canton pour lequel aucune couleur n’est libre. Outre la Suisse, il y a deux petites cartes pour réfléchir et autant de cartes tirées au sort que l’on veut.",
+        "history": "La question est ancienne. En 1852, Francis Guthrie colorie une carte des comtés d’Angleterre, s’en tire avec quatre couleurs et demande s’il en va toujours ainsi. La réponse s’est fait attendre jusqu’en 1976. Le même problème se cache dans les horaires d’examens : deux examens que doit passer la même personne ne peuvent pas avoir lieu en même temps. Mais là, quatre créneaux ne suffisent pas toujours."
+      },
+      "view_map": "Carte dont vous coloriez les pays",
+      "view_schwyz": "Schwytz au milieu, autour ses sept voisins en trois couleurs",
+      "view_before": "Barres pour chaque canton dans deux ordres : combien de ses voisins sont déjà coloriés",
+      "country_painted": "{{name}}, couleur {{colour}}",
+      "country_white": "{{name}}, pas encore colorié",
+      "country": "Pays {{n}}",
+      "cantons": {
+        "ZH": "Zurich",
+        "BE": "Berne",
+        "LU": "Lucerne",
+        "UR": "Uri",
+        "SZ": "Schwytz",
+        "OW": "Obwald",
+        "NW": "Nidwald",
+        "GL": "Glaris",
+        "ZG": "Zoug",
+        "FR": "Fribourg",
+        "SO": "Soleure",
+        "BS": "Bâle-Ville",
+        "BL": "Bâle-Campagne",
+        "SH": "Schaffhouse",
+        "AR": "Appenzell Rhodes-Extérieures",
+        "AI": "Appenzell Rhodes-Intérieures",
+        "SG": "Saint-Gall",
+        "GR": "Grisons",
+        "AG": "Argovie",
+        "TG": "Thurgovie",
+        "TI": "Tessin",
+        "VD": "Vaud",
+        "VS": "Valais",
+        "NE": "Neuchâtel",
+        "GE": "Genève",
+        "JU": "Jura"
+      },
+      "before": {
+        "listed": "Dans l’ordre de la Constitution fédérale",
+        "peeled": "Dans un ordre astucieux"
+      },
+      "play": {
+        "title": "La carte",
+        "hint": "Choisissez une couleur et touchez les pays. Un second toucher avec la même couleur l’enlève. Sur la carte de Suisse, les pays sont les cantons.",
+        "paint": "Faire colorier",
+        "wipe": "Effacer la carte",
+        "another": "Tirer une nouvelle carte",
+        "map": "Carte",
+        "maps": {
+          "swiss": "Suisse",
+          "ring": "Anneau",
+          "twelve": "Douze pays",
+          "drawn": "Au hasard"
+        },
+        "captions": {
+          "swiss": "Les 26 cantons, composés d’hexagones et sans exclaves. Les petits cantons sont dessinés plus grands qu’ils ne sont. Frontières d’après l’Office fédéral de topographie swisstopo.",
+          "ring": "Un pays au milieu, cinq autour.",
+          "twelve": "Douze pays, le douzième tout autour des autres. Chacun a exactement cinq voisins.",
+          "drawn": "Des pays inventés, qui ont poussé à partir de cases tirées au sort."
+        },
+        "brushes": "Couleur du pinceau",
+        "brush": "Couleur {{k}}",
+        "way": "Comment la page colorie",
+        "ways": {
+          "listed": "L’un après l’autre",
+          "unlucky": "Dans un ordre défavorable",
+          "peeled": "Dans un ordre astucieux",
+          "search": "En revenant en arrière"
+        },
+        "way_hints": {
+          "listed": "Pays après pays selon leur numéro, les cantons comme dans la Constitution fédérale. Chacun reçoit la première couleur qu’aucun voisin n’a. On ne revient sur rien.",
+          "unlucky": "La même règle, mais dans le pire de 300 ordres tirés au sort.",
+          "peeled": "La même règle. Auparavant, la page retire de la carte, encore et encore, le pays qui a le moins de voisins. Elle colorie ensuite à rebours.",
+          "search": "Quand plus aucune couleur ne convient, la page reprend le dernier pays et y essaie la suivante. À la fin, la carte est coloriée, ou tous les chemins ont été essayés."
+        },
+        "colours": "Couleurs dans le pot",
+        "countries": "Pays",
+        "net": "Montrer le réseau",
+        "net_hint": "Un point pour chaque pays, une ligne pour chaque frontière commune",
+        "borders": "Paires de voisins",
+        "borders_note": "parmi {{n}} pays",
+        "most": "Le plus de voisins",
+        "most_others": "{{a}} (+{{n}})",
+        "used": "Couleurs",
+        "used_note": "sur la carte",
+        "possible": "Façons de colorier cette carte sans faute avec {{colours}} couleurs : {{ways}}.",
+        "status": {
+          "start": "Rien n’est encore colorié.",
+          "clash": "La même couleur des deux côtés d’une frontière : {{a}} et {{b}}.",
+          "clashes": "La même couleur des deux côtés de {{n}} frontières, par exemple : {{a}} et {{b}}.",
+          "going": "Coloriés : {{n}} sur {{all}}. Couleurs : {{k}}.",
+          "back": "Coloriés : {{n}} sur {{all}}. Repris : {{back}}.",
+          "stuck": "Bloqué à {{a}} : les voisins ont déjà les {{colours}} couleurs. Coloriés : {{n}}.",
+          "failed": "Tous les chemins essayés : avec {{colours}} couleurs, cette carte est impossible.",
+          "done": "Réussi : {{all}} pays, {{k}} couleurs, aucun voisin pareil.",
+          "fewer": "C’est aussi possible avec moins de couleurs.",
+          "fewest": "Moins de couleurs ne suffisent pas pour cette carte."
+        }
+      },
+      "model": {
+        "intro": "Pour colorier, une seule chose compte sur une carte : qui touche qui. Mettez un point dans chaque pays et reliez les voisins à travers leur frontière. Il en résulte un réseau dont les lignes n’ont pas besoin de se croiser. Deux pays qui ne se touchent qu’en un point ne comptent pas comme voisins.",
+        "rule": "La règle : des voisins reçoivent des couleurs différentes.",
+        "ring": "C’est le nombre de façons de colorier un anneau de m pays avec k couleurs. Pour sept pays et deux couleurs, il est nul, comme pour tout nombre impair. Un anneau impair a donc besoin de trois couleurs, et un pays en son milieu qui les touche tous, d’une quatrième.",
+        "exclaves": "Un pays doit être d’un seul tenant, sinon quatre couleurs ne suffisent pas toujours. La carte de Suisse de cette page laisse donc de côté toutes les exclaves. Une frontière se perd ainsi : Obwald et Uri ne se touchent qu’à Engelberg. Les frontières dans un lac comptent. La plus courte est celle du Jura et de Neuchâtel, environ 260 mètres.",
+        "euler": "La formule d’Euler pour un réseau sans croisement, d’un seul tenant, avec au moins trois pays. Chaque surface a au moins trois lignes à son bord, et chaque ligne a deux côtés. Un pays a donc en moyenne moins de six voisins.",
+        "six_five": "Il y a donc toujours un pays qui a au plus cinq voisins. Retirez-le, et il en va de même pour le reste. En coloriant ensuite à rebours, chaque pays rencontre au plus cinq voisins coloriés, et six couleurs suffisent. Percy Heawood a montré en 1890 que cinq suffisent aussi : si cinq voisins ont cinq couleurs, on peut échanger deux couleurs dans une partie de la carte de façon à en libérer une.",
+        "four": "Pour quatre, ce raisonnement ne suffit pas, car il existe des cartes où chaque pays a cinq voisins, comme celle des douze pays. En 1879, Alfred Kempe crut avoir une preuve pour quatre aussi. Onze ans plus tard, Heawood y trouva une erreur. Ce n’est qu’en 1976 que Kenneth Appel et Wolfgang Haken ont démontré que quatre suffisent toujours : leur ordinateur a vérifié une à une bien plus de mille cartes partielles. Une preuve ultérieure se contente de 633. Elle aussi a besoin de l’ordinateur."
+      },
+      "computed": {
+        "maps": "Chaque carte tient sur une feuille de 23 hexagones sur 17. Deux pays sont voisins si deux de leurs hexagones partagent un côté. Les pays tirés au sort poussent chacun à partir d’une case, jusqu’à ce que la feuille soit pleine. Chacun reste ainsi d’un seul tenant.",
+        "greedy": "La règle sans retour en arrière : toujours la première couleur qu’aucun voisin colorié n’a. Son numéro dépasse au plus de un le nombre de voisins coloriés.",
+        "orders": "Tout dépend de l’ordre. Pour la carte de Suisse, la règle demande cinq couleurs dans l’ordre de la Constitution et six dans l’ordre défavorable. Elle n’en demande jamais sept ici, comme le montre une recherche complète dans les tests de la page. Dans l’ordre astucieux, il en faut quatre. Pour les douze pays, même celui-ci n’aide pas : la règle en demande cinq.",
+        "search": "En revenant en arrière, quatre suffisent là aussi. La recherche n’ouvre une nouvelle couleur que lorsque toutes les précédentes sont sur la carte, car échanger des couleurs donne au fond la même image. Une fois tous les chemins essayés, il est prouvé que les couleurs ne suffisent pas. Avec trois couleurs, la Suisse échoue dès le sixième canton, Obwald : ses voisins Berne, Lucerne et Nidwald ont les trois.",
+        "count": "Pour compter, la page va d’ouest en est. Des pays coloriés, elle ne retient que ceux qui ont des voisins à colorier, et de ceux-ci seulement lesquels sont de même couleur. Un nouveau pays prend l’une des g couleurs présentes là et qu’aucun voisin n’a, ou l’une des k − g autres. Pour la Suisse, cela donne 6 314 112 façons avec quatre couleurs, et aucune avec trois.",
+        "left_out": "Laissés de côté : les pays en plusieurs morceaux, pour lesquels quatre couleurs ne suffisent pas toujours, la mer, qui n’est pas un pays ici, et les cartes sur d’autres surfaces. Sur une bouée, une carte peut avoir besoin de sept couleurs."
+      },
+      "symbols": {
+        "uv": "deux pays",
+        "f": "numéro de la couleur d’un pays",
+        "sim": "ont une frontière commune",
+        "m": "nombre de pays de l’anneau",
+        "k": "nombre de couleurs dans le pot",
+        "Pm": "nombre de façons de colorier l’anneau",
+        "n": "nombre de pays",
+        "e": "nombre de paires de voisins, de lignes du réseau",
+        "a": "nombre de surfaces entre les lignes, l’extérieure comprise",
+        "d": "voisins d’un pays en moyenne",
+        "vi": "le pays dont c’est le tour en i-ième position",
+        "b": "nombre de ses voisins déjà coloriés",
+        "W": "nombre de façons jusqu’ici, avant et après le nouveau pays",
+        "g": "nombre de couleurs sur les pays qui ont encore des voisins à colorier"
+      },
+      "sweet": {
+        "three": "Trois couleurs ne suffisent pas pour la Suisse. Un anneau le montre : autour de Schwytz se trouvent sept cantons, et chacun touche le suivant. Deux couleurs en alternance ne tombent pas juste avec sept, l’anneau en demande une troisième. Schwytz touche les sept et a besoin de la quatrième.",
+        "schwyz_caption": "Schwytz (SZ) et ses sept voisins, schématique.",
+        "order": "Que quatre suffisent est une question d’ordre. Dans celui de la Constitution fédérale, l’Argovie vient en dix-neuvième. Six de ses voisins sont alors coloriés, en quatre couleurs, et il en faut une cinquième. Dans l’ordre astucieux, aucun canton ne rencontre plus de trois voisins coloriés. Sur quatre couleurs, il en reste alors toujours une.",
+        "before_caption": "Hauteur de la barre : voisins déjà coloriés. Jusqu’à la ligne en tirets, à trois, l’une des quatre couleurs est libre à coup sûr ; au-dessus, seulement avec de la chance.",
+        "every": "Sur toute carte dont les pays sont d’un seul tenant, il existe un ordre dans lequel aucun pays ne rencontre plus de cinq voisins coloriés. Six couleurs suffisent donc toujours, et cinq aussi, avec une astuce. Que quatre suffisent toujours a été démontré en 1976 à l’aide de l’ordinateur."
+      }
+    },
+    "checks": {
+      "cases": {
+        "fourcolours": {
+          "ring": {
+            "title": "Cinq autour : 120 façons",
+            "setting": "Carte « Anneau », quatre couleurs, en revenant en arrière.",
+            "reads": "Un pays et cinq autour : 4 · ((4 − 2)⁵ − (4 − 2)) = 4 · 30 = 120 façons (Wikipédia).",
+            "why": "Vérifie le comptage des façons sur un cas que l’on peut calculer à la main."
+          },
+          "twelve": {
+            "title": "Douze pays : 240 façons",
+            "setting": "Carte « Douze pays », quatre couleurs, en revenant en arrière.",
+            "reads": "Le réseau de cette carte est celui d’un icosaèdre. Avec quatre couleurs, il y a 240 façons (OEIS A218514).",
+            "why": "Vérifie le comptage sur une carte où chaque pays a cinq voisins."
+          },
+          "edges": {
+            "title": "Pas plus de 30 frontières",
+            "setting": "Carte « Douze pays », dans un ordre astucieux, six couleurs.",
+            "reads": "Avec douze pays, 3 · 12 − 6 = 30 paires de voisins sont possibles au plus (Wikipédia). Cette carte les atteint.",
+            "why": "Vérifie que la page trouve les bons voisins sur les hexagones.",
+            "step": "La source donne une limite supérieure. Elle est atteinte quand chaque surface du réseau a exactement trois lignes à son bord, et cette carte est construite ainsi."
+          },
+          "schwyz": {
+            "title": "La Suisse en demande quatre",
+            "setting": "Carte « Suisse », quatre couleurs, en revenant en arrière.",
+            "reads": "Un pays entouré d’un anneau de voisins en nombre impair a besoin de quatre couleurs (Wikipédia, sur l’exemple du Nevada). Schwytz a sept voisins (Wikipédia).",
+            "why": "Vérifie qu’avec trois couleurs il ne reste aucune façon et qu’avec quatre il en reste au moins une.",
+            "step": "Les sept voisins se touchent en cercle : Zurich, Saint-Gall, Glaris, Uri, Nidwald, Lucerne, Zoug et de nouveau Zurich. Sept est impair, il faut donc au moins quatre couleurs, et aucune carte n’en demande plus de quatre."
+          },
+          "bern": {
+            "title": "Berne a onze voisins",
+            "setting": "Carte « Suisse », cinq couleurs, l’un après l’autre.",
+            "reads": "Le canton de Berne touche 3 cantons au nord, 3 à l’ouest, 4 à l’est et 1 au sud, soit 11 (Wikipédia).",
+            "why": "Vérifie la carte dessinée sur le canton qui a le plus de voisins."
+          },
+          "peeled": {
+            "title": "Trois voisins, donc quatre couleurs",
+            "setting": "Carte « Suisse », dans un ordre astucieux, sept couleurs dans le pot.",
+            "reads": "Si aucun pays ne rencontre plus de d voisins coloriés, la règle demande au plus d + 1 couleurs (Wikipédia). Dans l’ordre astucieux, d = 3.",
+            "why": "Vérifie que, sur sept couleurs dans le pot, la page n’en utilise que quatre.",
+            "step": "La source donne une limite supérieure : au plus quatre. Ce n’est pas moins, car trois couleurs ne suffisent en aucun cas pour la Suisse."
+          }
+        }
+      },
+      "symbols": {
+        "fourcolours_P": "nombre de façons de colorier la carte avec k couleurs",
+        "fourcolours_k": "nombre de couleurs",
+        "fourcolours_e": "nombre de paires de voisins",
+        "fourcolours_n": "nombre de pays",
+        "fourcolours_chi": "plus petit nombre de couleurs qui suffit",
+        "fourcolours_dB": "voisins du canton de Berne",
+        "fourcolours_d": "plus grand nombre de voisins déjà coloriés",
+        "fourcolours_F": "couleurs que demande la règle"
+      }
+    }
+  }
+}

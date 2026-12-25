@@ -1,0 +1,209 @@
+{
+  "experiments": {
+    "photometer": {
+      "at": {
+        "bench": "Sur un rail, deux lampes se font face. Entre elles se tient un papier blanc avec une tache de graisse, qui glisse le long du rail et se regarde des deux côtés.",
+        "spot": "Quand le papier est plus près d’une lampe, la tache se voit : plus sombre que le papier du côté de cette lampe, plus claire de l’autre. Faites-le glisser jusqu’à ce qu’elle disparaisse. Là, les deux lampes envoient autant de lumière, et les distances disent quelle est leur intensité.",
+        "disc": "Devant la lampe de gauche, on peut faire tourner vite un disque à secteurs ouverts. Il atténue cette lampe, et la tache réapparaît. Au XIXᵉ siècle, on comparait ainsi des lampes à des bougies."
+      },
+      "view_scene": "Le papier vu de gauche et de droite, et le banc avec les deux lampes et le papier",
+      "view_chart": "Combien la tache ressort vue de gauche et de droite, selon l’endroit où se tient le papier sur le banc",
+      "view_trick": "La clarté du papier et de la tache vus d’un côté, selon le rapport de la lumière de devant à celle de derrière",
+      "scene": {
+        "left_view": "De gauche",
+        "right_view": "De droite",
+        "darker": "{{n}} % plus sombre",
+        "brighter": "{{n}} % plus claire",
+        "gone": "invisible"
+      },
+      "chart": {
+        "caption": "Combien la tache ressort, vue de gauche (trait plein) et de droite (tirets), selon l’endroit où se tient le papier sur le banc, en échelle logarithmique. En tirets horizontaux, le seuil de l’œil : en dessous, la tache ne se voit pas. En grisé, la portion où elle ne se voit d’aucun côté ; la ligne verticale, votre papier.",
+        "threshold": "seuil de l’œil",
+        "left": "de gauche",
+        "right": "de droite",
+        "axis_x": "place du papier sur le banc",
+        "axis_c": "contraste de la tache"
+      },
+      "trick": {
+        "caption": "La clarté du papier et de la tache vus d’un côté, selon le rapport de la lumière de devant à celle de derrière, tous deux en échelle logarithmique : le papier renvoie davantage, la tache laisse passer davantage. En tirets, autant de lumière des deux côtés, là où les courbes se croisent.",
+        "paper": "papier",
+        "spot": "tache",
+        "equal": "autant de lumière",
+        "behind": "plus de lumière derrière",
+        "behind_seen": "tache plus claire",
+        "front": "plus de lumière devant",
+        "front_seen": "tache plus sombre",
+        "axis_ratio": "lumière de devant : de derrière",
+        "axis_b": "clarté"
+      },
+      "play": {
+        "title": "Glisser et comparer",
+        "hint": "Faites glisser le papier jusqu’à ce que la tache disparaisse des deux côtés, et choisissez les lampes. Le disque atténue la lampe de gauche. « Équilibrer » place le papier là où la même lumière arrive des deux côtés.",
+        "balance": "Équilibrer",
+        "disc": "Disque devant la lampe de gauche",
+        "discs": {
+          "none": "aucun",
+          "half": "½ ouvert",
+          "quarter": "¼ ouvert"
+        },
+        "left": "Lampe de gauche",
+        "right": "Lampe de droite",
+        "lamps": {
+          "candle": "bougie, 1 cd",
+          "hefner": "lampe Hefner, 0,92 cd",
+          "bulb25": "ampoule 25 W, 15,9 cd",
+          "bulb40": "ampoule 40 W, 35,8 cd",
+          "bulb60": "ampoule 60 W, 63,7 cd"
+        },
+        "position": "Distance à la lampe de gauche",
+        "position_hint": "Où le papier se tient sur le banc, qui mesure 1,2 m d’une lampe à l’autre. Le repère : le milieu.",
+        "grease": "Diffusion dans la tache",
+        "grease_hint": "Ce que la graisse laisse, dans la tache, de la diffusion du papier : moins il en reste, plus la tache est claire. Le repère : un cinquième, comme le suppose la page.",
+        "threshold": "Seuil de l’œil",
+        "threshold_hint": "Le plus petit contraste que l’œil voit encore. Les repères : 0,27 % pour le meilleur œil en laboratoire, 1 % comme sur cette page, et 2 %.",
+        "caption": "En haut, le papier vu de gauche et de droite, la tache aussi sombre ou claire que la page le calcule ; en bas, le banc de profil, avec les deux lampes, le papier et ses distances. En couleur sur le rail, la portion où la tache ne se voit d’aucun côté.",
+        "status": {
+          "gone": "La tache a disparu des deux côtés. D’après les distances, la lampe de droite est {{found}} fois plus intense que celle de gauche ; en réalité {{true}} fois.",
+          "gone_disc": "La tache a disparu des deux côtés. D’après les distances et le disque, la lampe de droite est {{found}} fois plus intense que celle de gauche ; en réalité {{true}} fois.",
+          "more_left": "Il arrive {{n}} fois plus de lumière de gauche que de droite.",
+          "more_right": "Il arrive {{n}} fois plus de lumière de droite que de gauche.",
+          "left_darker": "De gauche, la tache paraît {{n}} % plus sombre que le papier.",
+          "left_brighter": "De gauche, la tache paraît {{n}} % plus claire que le papier.",
+          "left_gone": "De gauche, elle ne se voit pas.",
+          "right_darker": "De droite, elle paraît {{n}} % plus sombre.",
+          "right_brighter": "De droite, elle paraît {{n}} % plus claire.",
+          "right_gone": "De droite, elle ne se voit pas."
+        },
+        "left_lx_tile": "Lumière de gauche",
+        "right_lx_tile": "Lumière de droite",
+        "c_left_tile": "Tache vue de gauche",
+        "c_right_tile": "Tache vue de droite",
+        "stretch_tile": "Invisible sur",
+        "error_tile": "Lu à ±",
+        "never": "jamais visible",
+        "found_tile": "Droite : gauche, lu",
+        "true_tile": "Droite : gauche, réel"
+      },
+      "model": {
+        "intro": "La page calcule la clarté du papier et de la tache vus de chaque côté, et où l’œil ne voit plus la différence. Trois étapes : la lumière des lampes sur le papier, ce que le papier et la tache en renvoient et en laissent passer, et la plus petite différence que l’œil remarque.",
+        "light_intro": "Une lampe petite devant sa distance éclaire une feuille tournée vers elle de son intensité divisée par le carré de la distance (Wikipedia, « Candela »). Le disque devant la lampe de gauche ne laisse passer la lumière qu’une partie du temps ; s’il tourne assez vite, l’œil voit la moyenne. C’est la loi de Talbot : la clarté baisse dans le rapport t/(t + t′) (Encyclopædia Britannica, 1911).",
+        "light": "L’éclairement venant de gauche est la part ouverte du disque fois l’intensité de la lampe de gauche divisée par le carré de sa distance ; celui de droite, l’intensité de la lampe de droite divisée par le carré du reste du chemin.",
+        "light_numbers": "Sur le banc de cette page, deux ampoules de 25 W se tiennent à 1,2 m l’une de l’autre. Chacune donne au moins 200 lm (Wikipedia, « Lumen »), également dans toutes les directions 15,9 cd ; une bougie a environ 1 cd, une lampe Hefner 0,92 cd. Le papier à 40 cm de la lampe de gauche reçoit 99,5 lx de gauche et 24,9 lx de droite, quatre fois moins.",
+        "sheet_intro": "Le papier est un feutre de fibres de cellulose et d’air. La lumière est diffusée là où elle passe des unes à l’autre, car leurs indices de réfraction diffèrent (Hubbe et ses collègues, 2008). La graisse, d’indice proche de celui des fibres, remplit l’air entre elles : la tache diffuse moins. La page prend une feuille comme la couche de Kubelka et Munk, qui diffuse par S et absorbe par K, tous deux par masse, et pèse W par surface.",
+        "sheet": "Ce qu’une feuille renvoie (R) et ce qu’elle laisse passer (T), sans rien derrière elle, ne dépend que de sa diffusion S·W et de son absorption K·W. Sans absorption, R = S·W/(S·W + 1), et le reste passe.",
+        "sheet_numbers": "Le papier pèse 80 g/m² comme le papier de bureau (Wikipedia), diffuse 300 cm²/g et absorbe 3 cm²/g, dans les valeurs de la pâte kraft blanchie de feuillus (Hubbe et ses collègues). Il renvoie 69,3 % et laisse passer 28,3 %. Dans la tache, la graisse laisse un cinquième de la diffusion, une hypothèse, car aucune source n’a mesuré une tache de graisse : elle renvoie 31,7 % et laisse passer 65,9 %. Tous deux absorbent 2,3 à 2,4 %.",
+        "seen_intro": "Papier et tache sont mats. Chacun paraît d’un côté aussi clair que la lumière qu’il envoie de ce côté : ce qu’il renvoie de la lampe de ce côté et ce qu’il laisse passer de l’autre. Combien la tache ressort, c’est son contraste de Weber, la différence divisée par la clarté du papier (Wikipedia, « Weber–Fechner law »).",
+        "seen": "Vu de gauche, le contraste est la clarté de la tache divisée par celle du papier, moins un. Seul compte combien de fois plus de lumière vient de gauche, ρ ; de droite, il en va de même avec 1/ρ.",
+        "null": "Le contraste est nul là où la tache gagne en lumière transmise ce qu’elle perd en lumière renvoyée. Si la tache absorbe autant que le papier, c’est exactement pour une lumière égale des deux côtés.",
+        "null_numbers": "Avec plus de lumière devant, la tache paraît plus sombre, avec plus derrière plus claire : éclairée par derrière seulement, 133 % plus claire, par devant seulement 54 % plus sombre. Comme la tache absorbe 0,018 % de plus que le papier, elle disparaît vue de gauche et vue de droite en deux endroits, distants de 0,14 mm sur le banc de cette page. À lumière égale, les deux côtés se ressemblent exactement, quoi que le papier absorbe : c’est pourquoi on retournait l’écran et prenait le milieu des deux endroits (Encyclopædia Britannica, 1911), ou deux miroirs montraient les deux côtés à la fois.",
+        "eye_intro": "L’œil ne voit plus la tache quand son contraste passe sous un seuil. Pour la clarté, il est de 1 à 2 % à clarté moyenne (Wikipedia en allemand, « Weber-Fechner-Gesetz ») ; la page prend 1 %. Dans les essais de laboratoire de Blackwell et de Taylor, des yeux entraînés voyaient un grand disque en plein jour dès 0,272 % (d’après Crumey, 2014).",
+        "eye": "La tache ne se voit d’aucun côté tant que les deux contrastes restent sous c. Le contraste étant un quotient de deux droites en ρ, C = ±c donne les bornes ρ± sous forme fermée ; de droite, il en va de même avec 1/ρ.",
+        "eye_numbers": "Sur le banc de cette page, la tache ne se voit pas de 596,1 à 603,9 mm, sur 7,7 mm autour du milieu. Qui lit n’importe où là a le rapport des lampes à −2,5 à +2,6 % près. Avec un seuil de 2 %, c’est 15,6 mm et environ 5 %, avec 0,272 % plus que 2,0 mm et 0,66 %.",
+        "read": "Les distances donnent le rapport des lampes : la part ouverte du disque fois le carré du rapport des distances. Lu à un endroit où la lumière est dans le rapport ρ, il se trompe du facteur ρ."
+      },
+      "computed": {
+        "system": "Rien ici ne change avec le temps : la page calcule des formules fermées, dans le navigateur les mêmes que dans le moteur. À chaque rapport de lumière ρ correspond exactement un endroit du banc, car la lumière de gauche baisse avec la distance et celle de droite augmente.",
+        "place": "L’endroit où la lumière de gauche vaut ρ fois celle de droite : la longueur du banc divisée par un plus la racine de ρ fois le rapport des lampes divisé par la part ouverte du disque. Ainsi le milieu, les deux zéros et les bouts de la portion invisible deviennent des endroits du rail.",
+        "numbers": "À moitié ouvert, le disque déplace le milieu à 49,7 cm, ouvert au quart à 40,0 cm. Une bougie et une ampoule de 25 W donnent autant de lumière à 24,05 cm, une bougie et une de 60 W à 13,4 cm ; la portion invisible se réduit à 4,9 et 3,0 mm, sa précision en pour cent reste la même. Une ampoule de 60 W donne quatre fois la lumière d’une de 25 W : l’équilibre est à 40,0 cm. Si la graisse laisse la moitié de la diffusion, la portion mesure 18,5 mm.",
+        "left_out": "Laissé de côté : que les lampes ont une taille et n’éclairent pas autant dans toutes les directions (Encyclopædia Britannica, 1911) ; des lampes de couleurs différentes, que l’œil ne peut égaler par la clarté seule (Wikipedia en allemand : fiable seulement si les deux sources ont à peu près la même couleur) ; la lumière des murs de la pièce ; le brillant du papier et deux faces différentes ; que le seuil de l’œil croît fortement en faible lumière ; qu’un fort scintillement paraît plus clair que la moyenne de Talbot (Grünbaum, 1898) ; et que la couche de Kubelka et Munk est pensée pour des feuilles qui laissent passer peu de lumière (Hubbe et ses collègues), contrairement à la tache."
+      },
+      "sweet": {
+        "trick": "Chaque point du papier se voit dans la lumière des deux lampes : celle que renvoie son propre côté et celle qu’il laisse passer de l’autre. Le papier renvoie davantage, la tache laisse passer davantage. Ce que la tache perd d’un côté, elle le gagne de l’autre, et à lumière égale des deux côtés tout se compense : elle est aussi claire que le papier autour d’elle, des deux côtés à la fois. L’œil juge mal la clarté d’une chose, mais bien si deux plages voisines sont aussi claires ; c’est pourquoi il trouve cet endroit à quelques pour cent près.",
+        "numbers": "Sur la figure : la tache perd 37,6 points de pourcentage de la lumière de devant et gagne 37,6 points de pourcentage de la lumière de derrière. Avec plus de lumière devant, elle passe sous le papier, avec plus derrière au-dessus ; à lumière égale, les courbes se croisent."
+      },
+      "symbols": {
+        "E": "éclairement de gauche et de droite",
+        "I": "intensité de la lampe de gauche et de celle de droite",
+        "x": "distance du papier à la lampe de gauche",
+        "L": "longueur du banc, d’une lampe à l’autre",
+        "s": "part ouverte du disque",
+        "t": "temps ouvert et temps fermé",
+        "R": "part qu’une feuille renvoie",
+        "T": "part qu’une feuille laisse passer",
+        "S": "diffusion par masse",
+        "K": "absorption par masse",
+        "W": "masse de la feuille par surface",
+        "C": "contraste de Weber de la tache, vue de gauche",
+        "RTp": "papier : renvoyé et transmis",
+        "RTs": "tache : renvoyé et transmis",
+        "rho": "lumière de gauche divisée par lumière de droite",
+        "rho0": "rapport de lumière où la tache disparaît vue de gauche",
+        "c": "seuil de l’œil",
+        "rhopm": "rapports de lumière aux bouts de la portion invisible",
+        "ratio": "rapport des lampes, lu sur les distances"
+      }
+    },
+    "checks": {
+      "cases": {
+        "photometer": {
+          "equal_light": {
+            "title": "Bougie contre ampoule : 24,05 cm",
+            "setting": "Une bougie à gauche, une ampoule de 25 W à droite, à 1,2 m ; le papier là où toutes deux donnent autant de lumière.",
+            "reads": "Encyclopædia Britannica (1911) : si deux lumières d’intensités A et B donnent des éclairements égaux aux distances a et b, alors A : B = a² : b². Wikipedia : quand la tache ne se voit d’aucun côté, l’éclairement des deux côtés est égal. Une bougie a environ 1 cd, 1 cd répartie également fait 4π lm, et une ampoule de 25 W donne au moins 200 lm.",
+            "why": "Vérifie que la tache disparaît là où les lampes donnent autant de lumière selon la loi de l’inverse du carré : 200 lm font 15,9 cd, et a/(1,2 m − a) = 1/√15,9 donne 0,24051 m. La tache absorbe 0,018 % de plus que le papier et disparaît, vue de gauche, à 0,05 mm de là. Admis : 0,1 %."
+          },
+          "talbot": {
+            "title": "Disque à moitié ouvert : 49,71 cm",
+            "setting": "Deux ampoules de 25 W, à 1,2 m, et devant celle de gauche un disque ouvert la moitié du temps.",
+            "reads": "Encyclopædia Britannica (1911), loi de Talbot : un rayon interrompu régulièrement pendant des intervalles t′ et laissé passer pendant t voit sa clarté apparente réduite dans le rapport t/(t + t′) ; un disque tournant percé de secteurs le fait. Wikipedia : plus l’obscurité est longue, plus la lumière est faible.",
+            "why": "Vérifie le milieu quand la lampe de gauche ne compte que pour moitié : ½·I/a² = I/b² donne a = 1,2 m/(1 + √2) = 0,49706 m. Admis : 10⁻¹²."
+          },
+          "sheet": {
+            "title": "Le papier renvoie 69,32 %",
+            "setting": "Le papier de la page : 80 g/m², diffusion 300 cm²/g, absorption 3 cm²/g.",
+            "reads": "Hubbe et ses collègues (2008) : R∞ = 1 + K/S − √((K/S)² + 2K/S) et R₀ = (e^q − 1)/(e^q/R∞ − R∞) avec q = S·W·(1/R∞ − R∞), R₀ pour une feuille seule sur un noir parfait ; la pâte kraft blanchie de feuillus diffuse 250 à 400 cm²/g et absorbe 1 à 10 cm²/g. Wikipedia : le papier de bureau fait 80 g/m².",
+            "why": "Vérifie ce que renvoie le papier, sous la forme exponentielle au lieu de la forme hyperbolique de la page : K/S = 0,01, R∞ = 0,8682, q = 0,6805, R₀ = 0,6932. Admis : 10⁻¹²."
+          },
+          "art": {
+            "title": "La tache : A(R, T) = 0,1000",
+            "setting": "La tache de la page : un cinquième de la diffusion du papier, donc K/S = 0,05.",
+            "reads": "Wikipedia (Dahm) : la fonction ART A(R, T) = ((1 − R)² − T²)/R est la même pour un échantillon d’un nombre quelconque de couches identiques ; pour des couches infinitésimales, elle vaut environ 2a/r. Wikipedia (Kubelka–Munk) : elle est donc égale à 2K/S.",
+            "why": "Vérifie ce que la tache renvoie et laisse passer, les deux ensemble : ((1 − 0,3175)² − 0,6588²)/0,3175 = 0,1000 = 2·0,05. Admis : 10⁻⁹.",
+            "step": "La source écrit « environ » : pour une couche de parts a et r, (2 − a − 2r)·a/r vaut 2a/r à des termes près qui deviennent petits avec a et r eux-mêmes. Quand les couches deviennent infiniment minces, a et r deviennent K·dx et S·dx, ces termes disparaissent, et il reste exactement 2K/S."
+          },
+          "turn_round": {
+            "title": "Retourné et moyenné : 24,051 cm",
+            "setting": "Comme plus haut : une bougie contre une ampoule de 25 W, à 1,2 m.",
+            "reads": "Encyclopædia Britannica (1911) : régler d’abord du côté d’une source, puis retourner l’écran et régler du côté de l’autre ; prendre la moyenne des deux positions, d’ordinaire très proches, et les quantités de lumière sont comme les carrés des distances des sources à ce point.",
+            "why": "Vérifie le milieu des deux endroits où la tache disparaît de gauche et de droite : ils sont à 0,09 mm l’un de l’autre, et leur milieu tombe sur 0,24051 m à 10⁻⁸ près. Admis : 10⁻⁶."
+          },
+          "weber": {
+            "title": "Invisible sur 7,70 mm",
+            "setting": "Le banc de la page avec deux ampoules de 25 W, le papier au milieu, un œil au seuil de 1 %.",
+            "reads": "Wikipedia : pour la clarté, la fraction de Weber est de 0,01 à 0,02 à clarté moyenne. Wikipedia : le contraste de Weber est C = ΔB/B. Wikipedia : le papier gras réfléchit mal la lumière mais en laisse passer relativement beaucoup. Hubbe et ses collègues : R₀ d’une feuille sur noir.",
+            "why": "Vérifie la portion où la tache ne se voit d’aucun côté : ρ de 0,9747 à 1,0260, sur le banc de 596,15 à 603,85 mm. Admis : 10⁻⁹.",
+            "step": "Aucune source ne donne cette portion. Vue de gauche, la tache est (R_s·ρ + T_s)/(R_p·ρ + T_p) − 1 plus claire que le papier ; égalé à ±c, c’est une droite en ρ. R vient du R₀ de Hubbe, T de la fonction ART ; de droite vaut 1/ρ, et avec deux lampes égales ρ = ((L − x)/x)² à l’endroit x."
+          }
+        }
+      },
+      "symbols": {
+        "photometer_IA": "intensité de la lampe A",
+        "photometer_IB": "intensité de la lampe B",
+        "photometer_a": "distance du papier à la lampe A (gauche)",
+        "photometer_b": "distance du papier à la lampe B (droite)",
+        "photometer_L": "longueur du banc, d’une lampe à l’autre",
+        "photometer_t": "temps pendant lequel le disque est ouvert",
+        "photometer_tp": "temps pendant lequel le disque est fermé",
+        "photometer_I": "intensité de chacune des deux lampes",
+        "photometer_Rinf": "ce que renvoie une pile infiniment épaisse",
+        "photometer_R0": "ce que renvoie une feuille seule sur noir",
+        "photometer_K": "absorption par masse",
+        "photometer_S": "diffusion par masse",
+        "photometer_W": "masse de la feuille par surface",
+        "photometer_q": "une étape de la formule",
+        "photometer_A": "fonction ART",
+        "photometer_R": "part que la feuille renvoie",
+        "photometer_T": "part que la feuille laisse passer",
+        "photometer_a12": "les deux endroits où la tache disparaît vue de gauche et vue de droite",
+        "photometer_abar": "leur milieu",
+        "photometer_C": "contraste de Weber de la tache, vue de gauche",
+        "photometer_c": "seuil de l’œil",
+        "photometer_RTp": "papier : renvoyé et transmis",
+        "photometer_RTs": "tache : renvoyé et transmis",
+        "photometer_rho": "lumière de gauche divisée par lumière de droite",
+        "photometer_E": "éclairement de gauche et de droite",
+        "photometer_x": "distance du papier à la lampe de gauche"
+      }
+    }
+  }
+}

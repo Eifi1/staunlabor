@@ -16,7 +16,7 @@ Krein were read.
 
 The whirls are root-found by the engine (``whirl.py``); the page draws the
 browser port (``simulate/whirl.ts``), held to the engine by
-``engine-cases.json``. The expected values are the sources' formulas worked by
+``simulate/cases``. The expected values are the sources' formulas worked by
 hand: the cubic ``L_3`` solved in closed form, the conical pendulum's angle
 from its period, never the engine's halving.
 """

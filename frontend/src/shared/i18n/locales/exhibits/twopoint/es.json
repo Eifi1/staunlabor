@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "twopoint": {
+      "at": {
+        "points": "Dos puntas romas tocan la piel a la vez. Si están lejos una de otra, se sienten dos puntos. Al acercarlas, en algún momento se funden en uno, aunque sigan siendo dos.",
+        "page": "Aquí usted elige un lugar del cuerpo y la separación de las puntas. La página dibuja las fibras nerviosas de la piel y dice si esa separación bastó, en promedio, a dieciséis adultos que fueron medidos.",
+        "home": "Entre dos personas funciona también sin pantalla, con un clip doblado en forma de U y una regla: una cierra los ojos y la otra apoya unas veces una punta y otras las dos, con suavidad, sin apretar y no en la cara. La página no mide ni guarda nada."
+      },
+      "view_skin": "La piel desde arriba con sus fibras nerviosas y dos puntas",
+      "view_places": "Separación necesaria en once lugares del cuerpo",
+      "view_body": "Dos cuerpos hechos de discos, según la piel y según las fibras del tacto",
+      "places": {
+        "fingertip": "Yema del dedo",
+        "palm": "Palma",
+        "forehead": "Frente",
+        "sole": "Planta del pie",
+        "hand_back": "Dorso de la mano",
+        "foot_back": "Empeine",
+        "forearm": "Antebrazo",
+        "lower_back": "Zona lumbar",
+        "thigh": "Muslo",
+        "shoulder": "Hombro",
+        "calf": "Pantorrilla"
+      },
+      "scene": {
+        "gap": "Separación {{gap}} mm",
+        "one": "Regla, aquí: un punto",
+        "two": "Regla, aquí: dos puntos",
+        "caption": "La piel desde arriba; los puntos son fibras nerviosas para el detalle fino. En color: la fibra más cercana a cada punta. Con borde: las fibras intermedias que siguen en calma. La escala cambia con el lugar y la separación."
+      },
+      "chart": {
+        "axis": "separación de las puntas en mm",
+        "caption": "Barras: la separación necesaria medida, en color donde basta la suya (línea discontinua). Trazo vertical: desde aquí la regla dice siempre dos."
+      },
+      "body": {
+        "hands": "Palmas",
+        "face": "Cara",
+        "by_skin": "según la piel",
+        "by_fibres": "según las fibras",
+        "caption": "Dos cuerpos hechos de discos. A la izquierda, cada disco es tan grande como la piel de esa parte; a la derecha, como el número de sus fibras del tacto. Las manos son solo las palmas y los pies solo las plantas."
+      },
+      "play": {
+        "title": "Apoye las dos puntas",
+        "hint": "Acerque las puntas hasta que se fundan en un punto. Elija después otro lugar con la misma separación.",
+        "elsewhere": "Tocar al lado",
+        "place": "Lugar",
+        "gap": "Separación de las puntas",
+        "gap_hint": "Pasos iguales en el control son múltiplos iguales.",
+        "measured": "Medido: separación necesaria",
+        "sure": "Regla: siempre dos desde",
+        "spacing": "Distancia entre fibras",
+        "density": "Fibras por cm²",
+        "needed": "Necesario, en distancias entre fibras",
+        "places": "Basta en tantos de los 11 lugares",
+        "status": {
+          "enough": "{{place}}, {{gap}} mm: en promedio, a las personas medidas les bastó para sentir dos puntos.",
+          "too_close": "{{place}}, {{gap}} mm: en promedio, a las personas medidas les resultó demasiado cerca para sentir dos puntos; necesitaron {{needed}} mm.",
+          "always": "La regla del modelo dice aquí siempre dos.",
+          "never": "La regla del modelo no dice aquí nunca dos.",
+          "some": "La regla del modelo dice aquí dos en el {{share}} % de los toques."
+        }
+      },
+      "model": {
+        "intro": "Del detalle fino informa sobre todo uno de los cuatro tipos de fibras del tacto, las de adaptación lenta de tipo I. Cada una solo avisa de que algo aprieta en su pequeña mancha de piel. En la yema del dedo esas manchas están en promedio a 1,2 mm una de otra; en la zona lumbar, a 7,5 mm.",
+        "density": "Cuántas de esas fibras terminan en un centímetro cuadrado si forman una cuadrícula. En la yema del dedo son 69; en la zona lumbar, 1,8.",
+        "rule": "Los manuales dicen: dos puntos se sienten como dos cuando entre los lugares excitados queda uno en calma. En este modelo cada punta excita solo la fibra más cercana. Si las puntas están más juntas que las fibras, no cabe ninguna en calma entre ellas. Si están al doble de distancia que las fibras, siempre hay una en medio.",
+        "chance": "La parte de los toques que, según la regla, dan dos puntos cuando las puntas caen en cualquier sitio. A una distancia y media entre fibras es la mitad.",
+        "sure": "Desde esta separación la regla dice siempre dos: 2,4 mm en la yema del dedo, 7,1 mm en la palma.",
+        "compare": "Lo medido fueron 2,5 mm en la yema del dedo y 7,5 mm en la palma, cerca de la regla. Pero los valores no son tan exactos; parte de ello puede ser casualidad. En todos los demás lugares hace falta más de lo que pide la regla: en la frente 11,5 en vez de 4,7 mm, en la pantorrilla 37,5 en vez de 14,5 mm, 2,6 veces más.",
+        "more": "Así pues, con las dos puntas a la vez hizo falta en todas partes al menos lo que pide la regla. Cuando las puntas tocaban la piel una tras otra, en el mismo trabajo bastaron unos 4,5 mm en la palma; para eso la regla no vale. El modelo no explica por qué el brazo, la pierna y la frente necesitan más."
+      },
+      "computed": {
+        "grid": "Las fibras forman una cuadrícula y las puntas caen sobre una de sus filas. La fibra k está en (k + u)·s, contado desde el centro entre las puntas. El desplazamiento u es, tras cada nuevo toque, un número al azar entre 0 y 1.",
+        "nearest": "El número de la fibra más cercana a la punta izquierda (menos) y a la derecha (más); los corchetes redondean hacia abajo. Si los números difieren en dos o más, queda en medio una fibra en calma.",
+        "sources": "Las separaciones necesarias son promedios de dieciséis adultos, de 23 años de media (Mancini y otros, 2014), leídos en un gráfico de barras con precisión de medio milímetro. Las distancias entre fibras son estimaciones (Corniani y Saal, 2020), leídas también en una figura. Para el dorso de la mano tomamos el valor del brazo y para el empeine el de la pierna. Para la palma, el texto del mismo trabajo da 10 fibras por cm², aquí son 7,9; con 10, la regla pediría 6,3 en vez de 7,1 mm.",
+        "disputed": "La propia prueba es discutida. En un estudio de 2013, las personas distinguían dos puntas de una mejor que al azar incluso cuando las dos puntas estaban juntas. Probablemente dos puntas excitan la piel con otra fuerza que una sola, y eso se nota sin sentir dos lugares.",
+        "left_out": "Queda fuera que las fibras se ramifican, se solapan y están repartidas de forma irregular; también la presión, la edad, la práctica y los otros tres tipos de fibras del tacto. Otras mediciones dan otros valores: una de 1968 tiene unos 43 mm en la espalda, donde aquí figuran 24,5 mm."
+      },
+      "sweet": {
+        "answer": "¿Con qué finura siente la piel? Depende mucho del lugar: en esta medición bastaron 2,5 mm en la yema del dedo, mientras que la pantorrilla necesitó 37,5 mm, quince veces más. Por lo general, el tacto es fino donde las fibras están apretadas; la frente es una excepción.",
+        "body": "El cuerpo reparte sus fibras del tacto de forma desigual. Las dos palmas son el 2,5 % de la piel, pero según una estimación terminan allí el 14 % de todas las fibras del tacto. En la cara está el 20 % en el 4,5 % de la piel. El tronco tiene el 30 % de la piel y solo el 18 % de las fibras.",
+        "brain": "Es famosa una figura humana deformada de modo parecido, el homúnculo: el mapa del cuerpo en la corteza cerebral. También allí las manos y la cara son enormes, incluso más de lo que explican sus fibras por sí solas. La investigación reciente dibuja ese mapa de forma menos sencilla que la imagen conocida.",
+        "weber": "La prueba de las dos puntas se conoce desde el libro de Ernst Heinrich Weber sobre el tacto, de 1834. También lleva su nombre la ley que hay detrás de este experimento:",
+        "feel": "Qué más sienten las yemas de los dedos:"
+      },
+      "symbols": {
+        "n": "fibras para el detalle fino en una superficie",
+        "s": "distancia de una fibra a la siguiente",
+        "P": "parte de los toques que dan dos puntos",
+        "d": "separación de las dos puntas",
+        "d2": "separación desde la que la regla dice siempre dos",
+        "k": "número de la fibra más cercana, a la izquierda y a la derecha",
+        "u": "desplazamiento de la cuadrícula bajo las puntas, en distancias entre fibras"
+      }
+    },
+    "checks": {
+      "cases": {
+        "twopoint": {
+          "tip_density": {
+            "title": "Yema del dedo: unas 70 fibras por cm²",
+            "setting": "Yema del dedo, puntas a 3 mm.",
+            "reads": "Cuántas fibras para el detalle fino terminan en un centímetro cuadrado.",
+            "why": "Comprueba la distancia entre fibras en la yema del dedo. Se leyó en una figura; la densidad está en el texto del mismo trabajo."
+          },
+          "palm_spacing": {
+            "title": "Palma: una fibra cada 3,53 mm",
+            "setting": "Palma, puntas a 3 mm.",
+            "reads": "La distancia de una fibra a la siguiente.",
+            "why": "Comprueba con otro trabajo el valor de 3,55 mm leído en una figura."
+          },
+          "tip_gap": {
+            "title": "Yema del dedo: hacen falta 2,5 mm",
+            "setting": "Yema del dedo, puntas a 2,4 mm.",
+            "reads": "La separación desde la que la regla dice siempre dos.",
+            "why": "Comprueba la regla donde las fibras están más juntas. En la mayoría de los demás lugares queda muy por debajo de lo medido, como muestran las barras."
+          },
+          "forearm_chance": {
+            "title": "Antebrazo, 10 mm: 57 de 100 toques",
+            "setting": "Antebrazo, puntas a 10 mm.",
+            "reads": "La parte de los toques que, según la regla, dan dos puntos.",
+            "why": "Comprueba contando la fórmula de esa parte.",
+            "step": "La fuente da la regla en palabras: dos puntos solo si hay dos lugares excitados separados. Se colocan las fibras bajo las puntas en 20 000 posiciones, se buscan cada vez las dos más cercanas y se cuenta el toque cuando hay otra en medio."
+          },
+          "palms": {
+            "title": "Palmas: el 15 % de las fibras del tacto",
+            "setting": "Los números están bajo el dibujo de los dos cuerpos.",
+            "reads": "La parte de las fibras del tacto que terminan en las dos palmas.",
+            "why": "Comprueba la suma de todas las partes del cuerpo. La fuente redondea; su propia tabla da el 14,4 %."
+          },
+          "six_times": {
+            "title": "Palmas: seis veces más densas",
+            "setting": "Los números están bajo el dibujo de los dos cuerpos.",
+            "reads": "Cuántas veces más fibras del tacto tienen las palmas de lo que correspondería a su piel.",
+            "why": "Comprueba a la vez la piel y las fibras.",
+            "step": "La tabla de la fuente tiene 90 fibras por cm² en la palma y 15 como media de toda la piel; 90 entre 15 son 6."
+          }
+        }
+      },
+      "symbols": {
+        "twopoint_n": "fibras para el detalle fino en una superficie",
+        "twopoint_s": "distancia de una fibra a la siguiente",
+        "twopoint_d": "separación de las dos puntas",
+        "twopoint_P": "parte de los toques que dan dos puntos",
+        "twopoint_d2": "separación desde la que la regla dice siempre dos",
+        "twopoint_f": "parte de las palmas en todas las fibras del tacto",
+        "twopoint_q": "densidad de fibras de la palma comparada con la de toda la piel"
+      }
+    }
+  }
+}

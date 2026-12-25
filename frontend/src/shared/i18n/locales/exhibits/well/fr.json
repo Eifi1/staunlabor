@@ -1,0 +1,108 @@
+{
+  "experiments": {
+    "well": {
+      "at": {
+        "funnel": "Un large entonnoir, presque plat au bord et de plus en plus raide vers le centre. Une bille lancée au bord tourne longtemps autour du trou du milieu.",
+        "faster": "À chaque tour, elle tourne plus bas et plus vite, enfin dans un tourbillon, jusqu'à tomber dedans."
+      },
+      "view_top": "L'entonnoir vu d'en haut : courbes de niveau tous les 2 cm, le trou, la bille et sa trace",
+      "view_side": "L'entonnoir en coupe vu de côté, avec la bille à sa hauteur",
+      "play": {
+        "title": "Lancer et laisser tourner",
+        "hint": "« Cercle » lance la bille exactement à la vitesse qui la garderait sur un cercle sans frottement. Avec frottement, elle descend tour après tour ; le graphique compare chaque tour à Kepler.",
+        "launch": "Lancer",
+        "circle": "Cercle",
+        "push": "Vitesse du lancer",
+        "aim": "Direction",
+        "aim_hint": "Par rapport à la direction du bord, positive vers le trou.",
+        "resistance": "Résistance au roulement",
+        "resistance_hint": "La part de la poussée de la paroi qui freine la bille. 0 signifie : aucun frottement.",
+        "laps": "Tours",
+        "last_lap": "Dernier tour",
+        "distance": "Distance au centre",
+        "speed_now": "Vitesse",
+        "dropped": "Tombée dans le trou après {{t}} s et {{laps}} tours.",
+        "out": "Sortie par-dessus le bord : lancée trop vite ou trop vers l'extérieur."
+      },
+      "chart": {
+        "lap": "Tour de la bille",
+        "kepler": "Cercle selon Kepler",
+        "period": "Durée du tour",
+        "radius": "Distance moyenne du tour",
+        "caption": "Chaque tour de la bille à côté de la durée du tour d'un cercle à cette distance"
+      },
+      "model": {
+        "intro": "La bille roule sur la paroi de l'entonnoir. Comme pour une planète, ce qui compte est la force qui la tire vers le centre – ici, la pente de la paroi.",
+        "wall": "La paroi de l'entonnoir : plus on est près du centre, plus elle est profonde, et sa pente décroît vers l'extérieur en 1/r².",
+        "circle": "Sur un cercle, la pente fournit la force vers le centre – en 1/r², comme la gravité du Soleil. Le 5/7 vient du roulement : une partie de chaque poussée fait tourner la bille.",
+        "kepler": "D'où la troisième loi de Kepler : le carré de la durée du tour croît comme le cube de la distance.",
+        "resistance": "La résistance au roulement freine la bille avec une petite partie de la force dont la paroi la pousse."
+      },
+      "symbols": {
+        "z": "la hauteur de la paroi, mesurée depuis la hauteur dont elle s'approche vers l'extérieur",
+        "r": "la distance au centre",
+        "k": "la forme de l'entonnoir",
+        "v": "la vitesse de la bille",
+        "g": "l'accélération de la pesanteur",
+        "t": "la durée du tour",
+        "f": "la force qui freine",
+        "c": "la résistance au roulement",
+        "n": "la force dont la paroi pousse la bille"
+      },
+      "sweet": {
+        "kepler": "Plus c'est bas, plus c'est rapide – comme Mercure face à Neptune. Au départ, douze fois plus loin du centre que le bord du trou, un tour dure 5,1 s ; au trou, 0,12 s seulement, 42 fois moins. C'est la troisième loi de Kepler, et l'entonnoir la respecte parce que sa pente décroît vers l'extérieur comme la gravité du Soleil : chaque tour de la bille retrouve la durée de son cercle à 3 % près.",
+        "faster": "Le frottement freine la bille – et pourtant elle accélère. Elle perd de l'énergie, descend sur un cercle plus bas, et là la vitesse du cercle est plus grande. Depuis le cercle de départ, elle tombe dans le trou après 46 s et 75 tours, dont 42 dans les 10 dernières secondes, enfin plus de trois fois plus vite qu'au départ. Un satellite freiné par l'air ténu descend lui aussi et accélère.",
+        "rosette": "Ici, la comparaison s'arrête. Sans frottement et lancée pas tout à fait sur un cercle – à 0,30 m/s au lieu de 0,44 m/s – la trajectoire ne se referme pas en ellipse comme celle d'une planète : son point le plus proche du centre avance de 40° à chaque tour. La paroi raide et sa courbure ont leur mot à dire."
+      },
+      "computed": {
+        "system": "La bille roule sans glisser ; sa rotation compte comme 2/5 d'inertie en plus, si bien que chaque poussée le long de la paroi la déplace à 5/7. Les équations du mouvement sur la surface, en distance et en angle, sont résolues par Runge–Kutta par pas d'une milliseconde. La résistance au roulement s'oppose à toute la poussée de la paroi, y compris la part qui maintient la bille sur sa trajectoire courbe. Le test vérifie l'énergie et le moment cinétique sans frottement, le cercle, et la durée jusqu'au trou par rapport à un calcul indépendant tiré de l'énergie des cercles.",
+        "left_out": "Laissé de côté : la rotation de la bille autour de la normale à la paroi, sa taille face à la courbure de la paroi, l'air. Une pièce, qui roule sur sa tranche et se penche, est un autre problème."
+      }
+    },
+    "checks": {
+      "cases": {
+        "well": {
+          "kepler_period": {
+            "title": "La troisième loi de Kepler dans l’entonnoir",
+            "setting": "Sans résistance au roulement, lancée à 36 cm à la vitesse du cercle, 0,4411 m/s (« Cercle ») ; mesuré sur le premier tour.",
+            "reads": "Sur le cercle, la pente de la paroi tire la bille vers le centre avec (5/7)·g·k/r² : un carré inverse, comme la gravité d’une étoile. C’est pourquoi la loi de Kepler T² = 4π²r³/(GM) s’applique, avec (5/7)·g·k à la place de GM.",
+            "why": "Vérifie le mouvement vers le centre et la part de 5/7 de la bille qui roule : 5,127873 s pour le tour. En glissant, sans le 5/7, elle serait plus rapide.",
+            "step": "La première source donne la loi de Kepler pour une attraction de GM/r² par kilogramme. La deuxième indique qu’une bille pleine qui roule sur une pente ne ressent que g·sin α/(1 + 2/5), soit 5/7 du glissement, avec le moment d’inertie 2/5·m·r² de la bille pleine tiré de la troisième. Sur le cercle, cette part retient la bille : (v²/r)·cos α = (5/7)·g·sin α, et avec tan α = k/r², cela donne v²/r = (5/7)·g·k/r²."
+          },
+          "equal_areas": {
+            "title": "Des aires égales en des temps égaux",
+            "setting": "Sans résistance au roulement, lancée à 36 cm le long du bord à 0,30 m/s, plus lentement que le cercle ; relevé après 20 s.",
+            "reads": "La paroi pousse dans le plan qui passe par l’axe, la pesanteur tire verticalement : rien ne fait tourner la bille autour de l’axe. Ainsi r²·φ̇ reste le même : le double de l’aire que la ligne vers le centre balaie en une seconde.",
+            "why": "Vérifie l’équation de la révolution autour du centre, sur une rosette qui va loin vers l’intérieur et ressort : après 20 s, on a 0,108 m²/s à 10⁻¹⁰ près, comme au lancer, 0,36 m fois 0,30 m/s.",
+            "step": "La source déduit la deuxième loi de Kepler de la conservation du moment cinétique. Ici, c’est le moment cinétique autour de l’axe, avec la rotation de la bille qui roule, (7/5)·r²·φ̇ par kilogramme ; le facteur 7/5 est fixe, donc r²·φ̇ se conserve."
+          },
+          "energy": {
+            "title": "L’énergie se conserve",
+            "setting": "Comme ci-dessus : sans résistance au roulement, lancée à 36 cm à 0,30 m/s ; après 20 s, soit 20 000 pas.",
+            "reads": "Sans pertes, la somme du mouvement, de la rotation et de la hauteur reste la même ; la rotation de la bille pleine porte 2/5 de ce que porte le mouvement.",
+            "why": "Vérifie la boucle des pas de temps sur une rosette qui tourne un peu plus à chaque tour : −0,209407 J/kg au lancer et après 20 s, identiques à 10⁻¹⁰ près."
+          },
+          "brake": {
+            "title": "Ce que coûte la résistance au roulement",
+            "setting": "Résistance au roulement 0,002 comme sur la page, lancée à 36 cm sur le cercle ; relevé sur le premier pas.",
+            "reads": "La résistance au roulement freine avec C·N contre le mouvement ; cela coûte C·N·v par seconde. N, la poussée de la paroi, est la part du poids perpendiculaire à la paroi, plus ce qui maintient la bille sur son cercle.",
+            "why": "Vérifie le freinage et la poussée de la paroi dont il découle : 8,6625 mW par kilogramme. Dès la première milliseconde, la bille ralentit un peu, et le freinage avec elle ; et en dessous de 1 mm/s, la page atténue la résistance jusqu’à l’annuler : ensemble, un écart de 2 · 10⁻⁵.",
+            "step": "La première source donne la résistance au roulement C·N. La deuxième traite le virage relevé : N·sin θ = mv²/r et N·cos θ = mg. Additionnées perpendiculairement à la paroi, elles donnent N = mg·cos α + (mv²/r)·sin α ; l’adhérence de la bille qui roule se trouve dans le plan de la paroi et n’apporte rien perpendiculairement à elle."
+          }
+        }
+      },
+      "symbols": {
+        "T_lap": "durée d’un tour",
+        "r_well": "distance de la bille au centre",
+        "GM": "intensité de l’attraction d’une étoile : la constante gravitationnelle multipliée par sa masse",
+        "k_funnel": "forme de l’entonnoir : la paroi se trouve à z = −k/r",
+        "phidot": "vitesse angulaire autour du centre",
+        "r0_well": "distance au lancer",
+        "v0_push": "vitesse du lancer",
+        "P_loss": "perte par seconde",
+        "C_rr": "résistance au roulement : la part de la poussée de la paroi qui freine",
+        "alpha_wall": "pente de la paroi"
+      }
+    }
+  }
+}

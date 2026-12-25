@@ -11,7 +11,7 @@ Hohenkerk 2016 and Farhat et al. 2022 in full. J. G. Williams and Boggs 2016 is
 behind a sign-in: its 38.30 ± 0.08 mm a year is quoted from the last of these.
 
 The page draws the browser port (``simulate/moonbrake.ts``), held to this engine
-by ``engine-cases.json``. The expected values are the sources' numbers, or their
+by ``simulate/cases``. The expected values are the sources' numbers, or their
 formula worked by hand.
 """
 

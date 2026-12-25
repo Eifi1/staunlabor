@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "towershape": {
+      "at": {
+        "tower": "La torre Eiffel es ancha en la base y cada vez más esbelta hacia arriba. Sus aristas no son rectas: se curvan hacia dentro.",
+        "wind": "En 1885 Gustave Eiffel explicó la forma por el viento. El viento empuja toda la torre, y abajo se junta todo lo que ha empujado más arriba.",
+        "page": "Aquí es usted quien dobla las patas de una torre. Mide 10 m de ancho arriba y 107 m abajo, como la de verdad, pero sus patas todavía son rectas. Busque la forma en que las diagonales entre ellas tengan que soportar lo menos posible."
+      },
+      "view_tower": "Una torre al viento, cortada a una altura, con la fuerza del viento como flecha y las patas prolongadas",
+      "view_profile": "A la izquierda el contorno de la torre y la curva tumbada del momento flector, a la derecha la parte del viento que soportan las patas",
+      "view_trick": "Dos estructuras al viento: una con patas verticales y otra con patas que apuntan a la flecha del viento",
+      "scene": {
+        "wind": "Viento {{force}} MN",
+        "meeting": "Encuentro",
+        "cut": "Corte {{level}} m",
+        "caption": "La flecha gruesa reúne todo el viento por encima del corte. Las líneas de trazos prolongan las patas. Cuanto más gruesa es la cruz del corte, más soportan las diagonales."
+      },
+      "chart": {
+        "tower": "Torre",
+        "moment": "Momento flector",
+        "share": "Parte de las patas",
+        "caption": "A la izquierda, el momento flector del viento está tumbado y dibujado abajo tan ancho como la torre. A la derecha, para cada altura, cuánto viento soporta la inclinación de las patas."
+      },
+      "trick": {
+        "trellis": "Diagonales {{share}} %",
+        "caption": "A la izquierda las patas son verticales y las diagonales sostienen todo el viento. A la derecha las patas prolongadas se encuentran en la flecha del viento y las diagonales no tienen nada que hacer."
+      },
+      "play": {
+        "title": "Doble la torre",
+        "hint": "Cambie la curvatura y observe cuánto les queda a las diagonales. Después mueva el corte.",
+        "straight": "Patas rectas",
+        "drawn": "Curva del viento",
+        "shape": "Torre",
+        "shape_own": "Propia",
+        "shape_eiffel": "Torre Eiffel",
+        "level": "Altura del corte",
+        "level_hint": "Medida desde el pie de la torre. Cuenta todo el viento que hay por encima.",
+        "bow": "Curvatura de las patas",
+        "bow_hint": "En 0 las patas son rectas, por encima se curvan hacia dentro, por debajo hacia fuera.",
+        "top": "Ancho arriba",
+        "base": "Ancho abajo",
+        "tip": "Por encima de la punta",
+        "tip_off": "nada",
+        "tip_on": "resto de la curva",
+        "wind": "Viento",
+        "wind_even": "igual en todas partes",
+        "wind_growing": "más fuerte arriba",
+        "mean": "Diagonales, toda la torre",
+        "lean": "Patas en el corte",
+        "force": "Viento sobre el corte",
+        "trellis": "Diagonales en el corte",
+        "centre": "El viento actúa, sobre el corte",
+        "apex": "Las patas se encontrarían, sobre el corte",
+        "never": "Aquí las patas son verticales.",
+        "leg": "Fuerza vertical en cada pata",
+        "status": {
+          "upright": "A {{level}} m las patas están casi verticales. Allí sostienen el viento las diagonales.",
+          "free": "A {{level}} m la inclinación de las patas soporta todo el viento. Las diagonales no tienen allí nada que hacer.",
+          "less": "A {{level}} m la inclinación de las patas soporta el {{share}} % del viento. El {{rest}} % restante lo sostienen las diagonales.",
+          "more": "A {{level}} m las patas se inclinan demasiado: empujan en contra con el {{share}} % de la fuerza del viento. Las diagonales retienen el {{rest}} % que sobra."
+        }
+      },
+      "model": {
+        "intro": "En este modelo el viento empuja la torre como si fuera una pared cerrada. Se corta la torre a una altura y se pregunta qué hace allí el viento que hay por encima. Empuja la parte superior hacia un lado y quiere volcarla. La fuerza con que la vuelca se llama momento flector: fuerza por distancia.",
+        "wind": "La fuerza F suma la presión del viento en todo el ancho por encima del corte. En el momento M cada trozo cuenta más cuanto más alto está sobre el corte. Por eso M crece hacia abajo cada vez más deprisa.",
+        "legs": "El vuelco lo recogen las dos patas: una se comprime y la otra se estira. Si están inclinadas, empujan además hacia un lado, contra el viento. Lo que aún falta deben sostenerlo las diagonales entre las patas.",
+        "trellis": "D es lo que les queda a las diagonales si se cruzan justo en el corte. Es cero cuando las patas prolongadas se encuentran a la altura en que actúa la fuerza del viento.",
+        "straight": "Con patas rectas, las prolongaciones se encuentran demasiado arriba. A 60 m de altura el viento actúa 77 m por encima del corte, y las patas no se encontrarían hasta los 238 m. Así soportan el 33 % del viento. En el conjunto de la torre les queda a las diagonales el 68 %.",
+        "curve": "Solo una forma cumple la regla a todas las alturas: la curva exponencial. Con cada metro hacia abajo se ensancha en la misma proporción, aquí hasta el doble cada 79 m. El momento flector del viento es entonces la misma curva, solo que a otra escala. El viento actúa 114 m por encima de cualquier corte, y la parte vertical de la fuerza en cada pata es la misma a todas las alturas, 38,1 MN. Un meganewton (MN) equivale al peso de unas 100 toneladas.",
+        "tip": "Esta curva no termina por arriba. Si se corta, falta el viento sobre el resto: entonces les queda a las diagonales un 38 % de media. Con «resto de la curva», ese viento que falta empuja sobre la punta y la cuenta sale exacta. Sin él ayuda una curvatura más fuerte, de 3,8, pero queda un 20 %.",
+        "real": "La torre de verdad sigue bien al viento abajo, pero no arriba. Si el viento es más fuerte arriba, las patas soportan entre el 80 y el 115 %, aproximadamente, en los 109 m más bajos, según el corte. A 200 m es solo el 20 %. Allí arriba diez tramos seguidos tienen la misma inclinación, así que la arista es recta.",
+        "truss": "Cómo se reparten una carga las barras y las diagonales:"
+      },
+      "computed": {
+        "sums": "La página calcula de arriba abajo: en cada trozo suma su viento a la fuerza, y su fuerza por la distancia al momento. La torre propia tiene 60 trozos, la de verdad sus 29 tramos. La presión del viento es la que usó Eiffel: 300 kg en cada metro cuadrado, o 200 kg en el pie y 400 kg en la punta.",
+        "own": "La forma de la torre propia entre sus dos anchos. Con b = 0 es recta. Con b = 2,37 es, para 10 y 107 m, exactamente la curva exponencial, y abajo las patas se inclinan 10,7 veces más que arriba.",
+        "table": "La torre de verdad está como tabla en el trabajo de Weidman y Pinelis: altura e inclinación de los 29 tramos, según los datos de la empresa que gestiona la torre. Del punto más bajo al más alto hay 270 m.",
+        "left_out": "No están en el modelo el peso de la torre, que además comprime todas las patas, los huecos de la celosía, las plataformas, los arcos ni las rachas. Parte del viento pasa a través de la celosía, por eso aquí las fuerzas son demasiado grandes. Eiffel trató la mitad superior y la zona de la primera plataforma como paredes cerradas, y el resto con superficies contadas varias veces. Además, aquí la torre es plana, con dos patas en vez de cuatro."
+      },
+      "sweet": {
+        "answer": "¿Por qué la torre Eiffel se curva hacia dentro? Eiffel lo explicó con el viento, que dobla la torre mucho más abajo que arriba. Las patas pueden soportar esa carga con su inclinación si la torre se ensancha hacia abajo igual que crece el momento flector: despacio arriba y cada vez más deprisa abajo.",
+        "aim": "El truco de Eiffel es una regla de dibujo. Desde el corte se prolongan las patas en línea recta hacia arriba. Si se encuentran en la línea de la fuerza del viento, no necesitan entre ellas diagonales contra el viento. Eso ahorra hierro y ofrece menos superficie al viento.",
+        "real": "Si se tumba el momento flector de la torre de verdad, abajo encaja bastante bien: a 60 m de altura la torre mide 56 m de ancho y la curva tumbada 50 m. A 200 m son 16 y 4 m. Arriba del todo aún no ha empujado ningún viento, así que la curva empieza en cero. La torre, en cambio, acaba en una plataforma y allí mide 10 m de ancho.",
+        "history": "Eiffel presentó la regla en París el 30 de marzo de 1885, cuatro años antes de que se terminara la torre. La torre no salió de una fórmula: los ingenieros trabajaron con dibujos y experiencia. Que a la regla le corresponde la curva exponencial lo mostraron Patrick Weidman e Iosif Pinelis en 2004. Los dos leen la torre de verdad de otro modo que esta página: trazan una curva propia por la mitad superior y otra por la inferior. Según ellos, arriba encaja más o menos con la regla y abajo la torre se hizo más ancha por seguridad. Esta página mide toda la torre con un solo viento.",
+        "arch": "También un arco obtiene su forma de la carga que soporta:"
+      },
+      "symbols": {
+        "F": "fuerza del viento por encima del corte",
+        "M": "momento flector del viento en el corte",
+        "p": "presión del viento",
+        "f": "mitad del ancho de la torre",
+        "x": "profundidad del corte bajo la punta",
+        "t": "profundidad de un trozo por encima del corte",
+        "D": "fuerza que les queda a las diagonales, transversal a la torre",
+        "slope": "inclinación de las patas: metros hacia fuera por metro hacia abajo",
+        "A": "mitad del ancho en la punta",
+        "gamma": "aumento del ancho en un metro, como proporción",
+        "f0": "mitad del ancho arriba",
+        "f1": "mitad del ancho abajo",
+        "b": "curvatura de las patas",
+        "H": "altura de la torre"
+      }
+    },
+    "checks": {
+      "cases": {
+        "towershape": {
+          "scale": {
+            "title": "Momento flector en el pie: 4,078 · 10⁹ N·m",
+            "setting": "10 m de ancho arriba, 107 m abajo, curva del viento con el resto por encima de la punta, corte en el pie.",
+            "reads": "El momento flector en el corte.",
+            "why": "Comprueba la suma de arriba abajo con la fórmula cerrada de la fuente. También dice que torre y momento son la misma curva."
+          },
+          "meeting": {
+            "title": "El viento actúa 113,8 m por encima del corte",
+            "setting": "La misma torre, cortada a 100 m de altura.",
+            "reads": "La altura sobre el corte a la que actúa la fuerza del viento.",
+            "why": "Comprueba la regla de Eiffel: a esa altura deben encontrarse también las patas prolongadas."
+          },
+          "fit": {
+            "title": "0,89 % más ancha con cada metro",
+            "setting": "La torre propia con la curva del viento.",
+            "reads": "El aumento γ del ancho en un metro.",
+            "why": "Comprueba si la curva de esta página se acerca a la torre de verdad. La fuente ajusta su curva a todos los vértices, la página solo une los dos extremos. La diferencia es del 1,5 %."
+          },
+          "panels": {
+            "title": "La torre de verdad: 106,92 m de ancho abajo",
+            "setting": "Torre Eiffel, corte en el pie.",
+            "reads": "El ancho en el corte.",
+            "why": "Comprueba la tabla copiada: el ancho se deduce también de la altura y la inclinación de los 29 tramos."
+          },
+          "straight": {
+            "title": "Las patas rectas soportan el 32,8 %",
+            "setting": "Patas rectas, nada por encima de la punta, corte en el pie.",
+            "reads": "La parte del viento que soporta la inclinación de las patas.",
+            "why": "Comprueba esa parte en una forma que se puede calcular a mano.",
+            "step": "El contorno es un trapecio. Su centro está 97,6 m por encima del pie, y allí actúa el viento. Las patas se encontrarían 297,6 m por encima del pie. Lo uno dividido por lo otro da 0,328."
+          },
+          "growing": {
+            "title": "Viento creciente sobre patas rectas: 42,2 MN",
+            "setting": "Patas rectas, nada por encima de la punta, viento más fuerte arriba, corte en el pie.",
+            "reads": "La fuerza del viento por encima del corte.",
+            "why": "Comprueba el viento que aumenta con la altura.",
+            "step": "La presión baja de manera uniforme de 400 kg por metro cuadrado en la punta a 200 kg en el pie. Multiplicada por el ancho y sumada trozo a trozo de arriba abajo da 42,2 MN."
+          }
+        }
+      },
+      "symbols": {
+        "towershape_F": "fuerza del viento por encima del corte",
+        "towershape_M": "momento flector del viento en el corte",
+        "towershape_p": "presión del viento",
+        "towershape_f": "mitad del ancho de la torre",
+        "towershape_x": "profundidad del corte bajo la punta",
+        "towershape_slope": "inclinación de las patas: metros hacia fuera por metro hacia abajo",
+        "towershape_gamma": "aumento del ancho en un metro, como proporción",
+        "towershape_f0": "mitad del ancho arriba",
+        "towershape_f1": "mitad del ancho abajo",
+        "towershape_H": "altura de la torre",
+        "towershape_centre": "altura sobre el corte a la que actúa el viento",
+        "towershape_hi": "altura del tramo i",
+        "towershape_alphai": "inclinación del tramo i respecto al suelo",
+        "towershape_g": "aceleración de la gravedad, 9,81"
+      }
+    }
+  }
+}

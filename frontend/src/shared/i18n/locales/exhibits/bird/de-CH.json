@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "bird": {
+      "at": {
+        "toy": "Ein Vogel aus Glas steht auf einem Gestell vor einem Glas Wasser: unten eine Kugel als Körper, darüber ein langer Hals und ein Kopf mit Filz, Schnabel und Hut. Im Körper steckt eine rote Flüssigkeit. Einmal den Schnabel ins Wasser getaucht, und es geht los.",
+        "dips": "Die rote Flüssigkeit steigt langsam im Hals hoch, der Vogel neigt sich nach vorn, kippt, taucht den Schnabel ins Glas und richtet sich wieder auf. Dann beginnt alles von vorn – stundenlang, ohne Batterie und ohne Feder."
+      },
+      "view_rising": "Der Trinkvogel richtet sich auf; die rote Flüssigkeit steht {{column}} cm hoch im Hals, bei {{tip}} cm kippt er",
+      "view_dipping": "Der Trinkvogel ist nach vorn gekippt und taucht den Schnabel ins Wasser",
+      "view_still": "Der Trinkvogel steht still; die rote Flüssigkeit steht {{column}} cm hoch, zum Kippen bräuchte sie {{tip}} cm",
+      "play": {
+        "title": "Der Vogel im Zimmer",
+        "hint": "Stellen Sie die Temperatur und die Feuchtigkeit der Luft ein. Der Vogel nickt im Takt, den das verdunstende Wasser auf seinem Kopf vorgibt.",
+        "air": "Temperatur der Luft",
+        "air_hint": "Der Körper des Vogels ist so warm wie die Luft.",
+        "humidity": "Relative Luftfeuchtigkeit",
+        "humidity_hint": "Je trockener die Luft, desto schneller verdunstet das Wasser auf dem Filz.",
+        "caption": "Der Vogel, den Güémez und Kollegen vermessen haben: ein Hals von 6.68 cm, ein Kopf von 1.41 cm innen. Die Säule ist massstäblich gezeichnet; die rote Marke zeigt, wo sie den Vogel kippt, {{tip}} cm über dem Spiegel im Körper.",
+        "works": "Der Vogel trinkt alle {{interval}} s, {{dips}}-mal in der Minute.",
+        "still": "Der Vogel steht still. In dieser Luft kühlt der nasse Kopf höchstens auf {{wet}} °C: Das hebt die Flüssigkeit {{column}} cm, zum Kippen braucht sie {{tip}} cm."
+      },
+      "figures": {
+        "head": "Kopf",
+        "body": "Körper",
+        "pressure": "Druckunterschied",
+        "column": "Säule im Hals",
+        "dips": "Nicken pro Minute",
+        "still": "steht still",
+        "wet": "Feuchtkugeltemperatur",
+        "carnot": "Carnot-Grenze"
+      },
+      "chart": {
+        "dips": "Nicken pro Minute",
+        "humidity": "Relative Luftfeuchtigkeit",
+        "model": "Rechnung bei {{air}} °C",
+        "measured": "Gemessen bei {{air}} °C",
+        "here": "Sie sind hier",
+        "dips_hint": "Wie oft der Vogel nickt, über der Luftfeuchtigkeit, bei der eingestellten Temperatur. Gestrichelt, was Güémez und Kollegen in ihrem Zimmer gemessen haben, von etwa 52 bis 96 %: In feuchter Luft nickte ihr Vogel seltener, als die Rechnung sagt.",
+        "column": "Säule",
+        "colder": "Kopf kälter als der Körper",
+        "tips": "kippt",
+        "needs": "nötig",
+        "column_hint": "Welche Säule der Druckunterschied hält, wenn der Kopf kälter ist als der Körper, bis hinab zur Feuchtkugeltemperatur. Die waagrechte Linie ist die Säule, die den Vogel kippt, die senkrechte, wie viel kälter der Kopf dafür sein muss."
+      },
+      "sweet": {
+        "intro": "Der Trick steckt in der Flüssigkeit im Vogel. Dichlormethan siedet schon bei rund 40 °C, und sein Dampfdruck ändert sich bei Zimmertemperatur stark: bei {{air}} °C um {{slope}} kPa je Grad. Ist der Kopf auch nur ein wenig kälter als der Körper, drückt der wärmere Dampf unten die Flüssigkeit zentimeterweise den Hals hinauf.",
+        "now": "Bei {{air}} °C und {{humidity}} % kann die Verdunstung den Kopf bis auf {{wet}} °C kühlen, {{depression}} °C unter die Luft. Das hielte eine Säule von {{most}} cm. Der Vogel kippt aber schon bei {{tip}} cm, wenn sein Kopf {{need}} °C kälter ist als sein Körper.",
+        "now_still": "Bei {{air}} °C und {{humidity}} % kann die Verdunstung den Kopf nur bis auf {{wet}} °C kühlen, {{depression}} °C unter die Luft. Das hält eine Säule von {{most}} cm. Zum Kippen bei {{tip}} cm müsste der Kopf {{need}} °C kälter sein als der Körper: Der Vogel steht still.",
+        "carnot": "Als Wärmekraftmaschine zwischen der Luft und dem nassen Kopf könnte der Vogel höchstens {{carnot}} % der Wärme, die er umsetzt, in Arbeit verwandeln: die Carnot-Grenze. Er nutzt aber nur einen Unterschied von {{need}} °C, und damit wären es höchstens {{working}} %."
+      },
+      "model": {
+        "intro": "Der Trinkvogel ist eine Wärmekraftmaschine. In seinem Glas ist keine Luft, nur Dichlormethan, eine Flüssigkeit, die bei rund 40 °C siedet, und ihr Dampf. Die warme Seite der Maschine ist die Luft, die den Körper wärmt, die kalte der nasse Kopf, den das verdunstende Wasser kühlt.",
+        "air": "Wie kalt der Kopf höchstens wird, sagt die Feuchtkugeltemperatur: die Temperatur eines nassen Thermometers im Luftzug. Die Rechnung folgt Stulls Lehrbuch der Meteorologie. Die Luft trägt r Gramm Wasserdampf je Kilogramm trockene Luft, aus dem Dampfdruck e ihres Wassers; gesättigte Luft trägt so viel, wie der Sättigungsdampfdruck e_s erlaubt.",
+        "air_reads": "Der Sättigungsdampfdruck wächst steil mit der Temperatur; die Luftfeuchtigkeit φ sagt, welcher Teil davon in der Luft ist, und daraus folgt, wie viel Wasser sie trägt.",
+        "wet_bulb": "Am nassen Filz nimmt die Luft Wasser auf, bis sie gesättigt ist, und kühlt dabei ab: Jedes Gramm mehr kostet sie 1/β Grad. Wo beides aufgeht, liegt die Feuchtkugeltemperatur T_w. Bei 22.5 °C und 50 % sind es 15.8 °C; in gesättigter Luft ist sie die Temperatur der Luft.",
+        "vapour": "Im Vogel hängt der Dampfdruck nur von der Temperatur ab. Die Antoine-Gleichung mit den Konstanten des NIST für Dichlormethan gibt 51.8 kPa bei 22.5 °C und 57.3 kPa bei 25 °C.",
+        "antoine": "Der Logarithmus des Dampfdrucks fällt mit dem Kehrwert der Temperatur: ein wenig kälter, deutlich weniger Druck.",
+        "column": "Ist der Kopf kälter als der Körper, ist der Dampfdruck oben kleiner als unten, und der Unterschied hält eine Säule der Flüssigkeit, z über dem Spiegel im Körper. Der Vogel, den Güémez und Kollegen vermessen haben, beginnt jedes Mal mit halb vollem Hals, z_0 = 3.34 cm, und kippt, wenn die Flüssigkeit den Kopf halb gefüllt hat, z_1 = 7.4 cm: Dafür braucht es 438 und 968 Pa, und der Kopf muss 0.21 und dann 0.47 °C kälter sein als der Körper.",
+        "evaporation": "Das Wasser auf dem Filz verdunstet nach dem Gesetz von Fick, im Verhältnis zum Dampf, der der Luft bis zur Sättigung fehlt. Die Konstante ist gemessen: Güémez und Kollegen wogen ihren Vogel, er verlor 0.0644 mg Wasser je Sekunde, bei 50 % und, so nimmt die Rechnung an, den 22.5 °C ihres Zimmers.",
+        "fick": "Trockenere und wärmere Luft nimmt schneller Wasser auf: Die Verdunstung wächst mit dem fehlenden Anteil 1 − φ und mit der Dichte des gesättigten Dampfs.",
+        "cooling": "Die Verdunstung kühlt den Kopf mit voller Kraft, solange er so warm ist wie die Luft, und gar nicht mehr bei T_w, wo die Luft den Filz so schnell wärmt, wie das Wasser ihn kühlt; dazwischen nimmt die Rechnung eine Gerade. So kühlt der Kopf wie ein Tee nach Newtons Abkühlungsgesetz, nur zur Feuchtkugeltemperatur hin, mit der Zeitkonstante τ: bei 22.5 °C und 50 % 220 s.",
+        "interval": "Der Vogel kippt, wenn der Kopf T_1 erreicht, und liegt etwa eine Sekunde im Wasser, bis er sich aufrichtet. Bei 22.5 °C und 50 % nickt er alle 9.8 s, 6.1-mal in der Minute; Güémez und Kollegen massen 9 und 10 s.",
+        "heat": "Jedes Nicken entzieht dem Kopf die Wärme Q, bei 22.5 °C und 50 % 1.22 J; sie verlässt ihn mit 0.54 mg verdunstetem Wasser. Mehr als den Anteil η_C davon, die Carnot-Grenze zwischen Luft und Feuchtkugel, kann keine Maschine in Arbeit verwandeln: hier 2.3 %.",
+        "left_out": "Was die Rechnung weglässt: Das Nicken fächelt dem Kopf selbst Luft zu. Güémez und Kollegen fanden, dass die Pause mit der Feuchtigkeit steiler wächst als nach Fick, und schreiben das diesem Luftzug zu: Bei 65 % nickte ihr Vogel alle 19.5 s, der gerechnete alle 13.9 s, bei 85 % alle 76 gegen 35 s. Bei 22.5 °C steht der gerechnete Vogel ab gut 96 % still. Es fehlen auch ein Ventilator, das Schaukeln und die Reibung am Drehpunkt, der warme Dampf, der beim Kippen in den Kopf steigt, die Abkühlung des Körpers, der Luftdruck (gerechnet auf Meereshöhe) und das Glas, das irgendwann leer ist."
+      },
+      "symbols": {
+        "es": "Sättigungsdampfdruck von Wasser",
+        "T": "Temperatur der Luft und des Körpers",
+        "bca": "Stulls Konstanten: b = 1.631 1/kPa, c = 17.67, α = 243.5 °C",
+        "r": "Mischungsverhältnis: Gramm Wasserdampf je Kilogramm trockene Luft",
+        "epsilon": "Verhältnis der Molmassen von Wasser und Luft, 622 g/kg",
+        "e": "Dampfdruck des Wassers in der Luft",
+        "P": "Luftdruck, 101.325 kPa auf Meereshöhe",
+        "phi": "relative Luftfeuchtigkeit, als Anteil",
+        "rs": "Mischungsverhältnis gesättigter Luft bei T_w",
+        "beta": "Stulls psychrometrische Konstante, 0.40224 g/(kg·K)",
+        "Tw": "Feuchtkugeltemperatur: so kalt wird der nasse Kopf höchstens",
+        "p": "Dampfdruck des Dichlormethans",
+        "ABC": "Antoine-Konstanten des NIST: A = 4.53691, B = 1327.016, C_A = −20.474",
+        "Th": "Temperatur im Kopf",
+        "rho": "Dichte des Dichlormethans, 1336 kg/m³",
+        "g": "Erdbeschleunigung",
+        "z": "Höhe der Säule über dem Spiegel im Körper",
+        "z01": "Säule beim Aufrichten und beim Kippen",
+        "L": "Länge des Halses, 6.68 cm",
+        "d": "Innendurchmesser des Kopfs, 1.41 cm",
+        "mdot": "verdunstendes Wasser je Sekunde",
+        "measured": "die Messung von Güémez und Kollegen: 0.0644 mg/s bei 50 % und 22.5 °C",
+        "C": "wirksame Wärmekapazität des Kopfs, 4.75 J/K",
+        "Lv": "Verdampfungswärme von Wasser, wie Güémez und Kollegen sie nehmen, 2257 J/g",
+        "t": "Zeit seit dem Aufrichten",
+        "t1": "Zeit vom Aufrichten bis zum Kippen",
+        "tau": "Zeitkonstante, mit der der Kopf abkühlt",
+        "T01": "Temperatur im Kopf beim Aufrichten und beim Kippen",
+        "T0": "Temperatur im Kopf beim Aufrichten",
+        "interval": "Zeit von einem Nicken zum nächsten",
+        "td": "Zeit, die der Vogel gekippt trinkt, etwa 1 s",
+        "Q": "Wärme, die der Kopf je Nicken abgibt",
+        "eta": "Carnot-Grenze: höchster Anteil der Wärme, der Arbeit werden kann",
+        "TK": "Temperatur der Luft in Kelvin"
+      },
+      "computed": {
+        "system": "Alles ist geschlossen gerechnet, ohne Zeitschritte. Die Gleichung erster Ordnung für die Temperatur im Kopf hat eine Lösung, die exponentiell zur Feuchtkugeltemperatur hin abfällt; aus ihr folgt die Zeit bis zum Kippen.",
+        "solution": "Der Abstand des Kopfs zur Feuchtkugeltemperatur schrumpft in jeder Zeitkonstante τ auf gut ein Drittel.",
+        "halving": "Gesucht wird nur die Feuchtkugeltemperatur: Die Rechnung halbiert ein Intervall von 40 °C unter der Luft sechzigmal, bis die psychrometrische Gleichung aufgeht.",
+        "drawing": "Zu jedem Zeitpunkt gibt die Temperatur des Kopfs über die Antoine-Gleichung den Druckunterschied und damit die Säule, die die Zeichnung zeigt. Das Neigen, Kippen und Zurückschwingen des Vogels zeichnet die Seite nur nach: Die Rechnung sagt, wann er kippt, nicht wie er schaukelt."
+      }
+    },
+    "checks": {
+      "cases": {
+        "bird": {
+          "wet_bulb": {
+            "title": "Stulls Beispiel: 13.7 °C bei 20 °C und 50 %",
+            "setting": "Die Luft bei 20 °C und 50 % Luftfeuchtigkeit, auf Meereshöhe.",
+            "reads": "Stulls Näherung für die Feuchtkugeltemperatur aus der Temperatur und der Feuchtigkeit der Luft auf Meereshöhe, gefunden als Anpassung; für 20 °C und 50 % rechnet Stull 13.7 °C. Über ihren Bereich weicht sie um −1 bis +0.65 °C ab, im Mittel um weniger als 0.3 °C.",
+            "why": "Prüft die Feuchtkugeltemperatur, die die Seite aus der psychrometrischen Gleichung sucht: 13.71 °C, 0.11 % über Stulls Näherung. Ein falsches β, Kelvin statt Celsius in e_s oder der Dampfdruck statt des Mischungsverhältnisses lägen Grade daneben. Erlaubt sind 2.2 %, Stulls mittlerer Fehler von 0.3 °C."
+          },
+          "vapour": {
+            "title": "Der Dampf des Dichlormethans bei 25 °C: 57.3 kPa",
+            "setting": "Die Luft und der Körper des Vogels bei 25 °C.",
+            "reads": "log₁₀ P = A − B/(T + C), P in bar, T in Kelvin, mit den Konstanten des NIST für Dichlormethan: A = 4.53691, B = 1327.016, C = −20.474, von 233 bis 313 K. Wikipedia gibt 57.3 kPa bei 25 °C und den Siedepunkt 39.6 °C.",
+            "why": "Prüft die Antoine-Gleichung, auf der jede Säule und jede Temperatur im Kopf steht: 57.27 kPa, 0.06 % unter den drei Stellen der Quelle. Dieselben Konstanten setzen den Siedepunkt auf 40.2 °C; bei 35 °C geben sie 83.95 kPa, 5 % mehr als die 79.99 kPa, die Wikipedia aus einer anderen Quelle nennt: am warmen Ende der Schieber ist der Dampf etwas zu stark."
+          },
+          "column": {
+            "title": "Die Säule, die der kälteste Kopf hält: 96.3 cm",
+            "setting": "Die Luft des Zimmers, 22.5 °C bei 50 %.",
+            "reads": "Der Druckunterschied zwischen Kopf und Körper ist −ρ_I·g·z, z die Höhe der Flüssigkeit im Hals über ihrem Spiegel im Körper (Güémez und Kollegen); der Dampfdruck nach Antoine, die Feuchtkugeltemperatur nach Stulls psychrometrischer Gleichung.",
+            "why": "Prüft, wie weit unter seiner Grenze der Vogel arbeitet: Ein Kopf bei der Feuchtkugeltemperatur, 15.76 °C, hielte 96.3 cm, der Vogel kippt schon bei 7.4 cm. Ein vergessenes g, Gramm statt Kilogramm in ρ oder die Luft statt der Feuchtkugel im Kopf gäben eine andere Säule.",
+            "step": "Die Feuchtkugeltemperatur löst r_w − β·(T − T_w) = r mit r = ε·e/(P − e) und e = φ·e_s(T), von Hand neu gesucht; dann ist z = (p(T) − p(T_w))/(ρ_I·g), p aus der Antoine-Gleichung."
+          },
+          "carnot": {
+            "title": "Die Carnot-Grenze zwischen Luft und Feuchtkugel: 2.3 %",
+            "setting": "Die Luft des Zimmers, 22.5 °C bei 50 %.",
+            "reads": "Der Wirkungsgrad einer Carnot-Maschine ist η = 1 − T_C/T_H, beide Temperaturen absolut. Den grössten Nutzen aus dem Wasser, das der Vogel trinkt, rechnet man aus dem Unterschied zwischen trockenem und nassem Thermometer, mit der Carnot-Grenze und der Psychrometrie.",
+            "why": "Prüft die Grenze, die die Seite nennt: 2.28 %, die Feuchtkugel als kalte Seite und die Luft als warme, beide in Kelvin. In Celsius gerechnet wären es 30 %; die Temperatur, bei der der Vogel kippt, als kalte Seite gäbe nur 0.16 %."
+          },
+          "heat": {
+            "title": "Die Wärme je Nicken: gemessen 1.26 J",
+            "setting": "Der Vogel in der Luft des Zimmers, 22.5 °C bei 50 %.",
+            "reads": "C·ΔT = −Δm_E·Δh_v^E, C die wirksame Wärmekapazität des Kopfs; für Wasser bei 50 % massen Güémez und Kollegen C·ΔT = −1.30 ± 0.07 J und −1.22 ± 0.06 J, im Mittel −1.26 J, und daraus C = 4.75 J/K.",
+            "why": "Prüft, wie weit der Kopf je Nicken abkühlt, aus dem Hals des Vogels und der Antoine-Gleichung: 0.256 °C, wo Güémez und Kollegen aus der gemessenen Steighöhe von 4.2 cm 0.266 °C rechneten. Mal ihr C sind es 1.22 J, 3.4 % unter 1.26 J. Erlaubt sind 8 %: so weit reichen ihre beiden Messungen um den Mittelwert."
+          },
+          "interval": {
+            "title": "Die Pause bei 65 %: gemessen 19.5 s",
+            "setting": "Der Vogel bei 22.5 °C und 65 % Luftfeuchtigkeit.",
+            "reads": "Nach Fick verdunstet Wasser im Verhältnis zu 100 − H, doch der nickende Vogel weicht davon ab: Bis etwa 75 % fanden Güémez und Kollegen die Pause wie (100 − H)^−1.82 wachsend und schreiben das dem Luftzug zu. Bei 65 % gemessen: 19.5 ± 0.5 s.",
+            "why": "Prüft die Rechnung dort, wo sie am meisten weglässt: Sie nickt alle 13.9 s, 29 % zu oft. Von 50 auf 65 % wird ihre Pause 1.42-mal so lang, die gemessene etwa doppelt so lang; den Luftzug des nickenden Vogels, der das ausmacht, kennt die Rechnung nicht. Erlaubt sind 35 %."
+          }
+        }
+      },
+      "symbols": {
+        "bird_Tw": "Feuchtkugeltemperatur",
+        "bird_T": "Temperatur der Luft",
+        "bird_RH": "relative Luftfeuchtigkeit in Prozent",
+        "bird_P": "Dampfdruck des Dichlormethans",
+        "bird_TK": "Temperatur",
+        "bird_ABC": "Antoine-Konstanten des NIST",
+        "bird_z": "Säule über dem Spiegel im Körper",
+        "bird_p": "Dampfdruck des Dichlormethans nach Antoine",
+        "bird_rhoI": "Dichte des Dichlormethans",
+        "bird_rw": "Mischungsverhältnis gesättigter Luft bei T_w",
+        "bird_r": "Mischungsverhältnis der Luft",
+        "bird_beta": "psychrometrische Konstante",
+        "bird_eta": "Carnot-Grenze",
+        "bird_TC": "kalte Seite: die Feuchtkugel",
+        "bird_TH": "warme Seite: die Luft",
+        "bird_C": "wirksame Wärmekapazität des Kopfs",
+        "bird_dT": "Abkühlung im Kopf je Nicken",
+        "bird_dm": "je Nicken verdunstetes Wasser",
+        "bird_dh": "Verdampfungswärme von Wasser",
+        "bird_T01": "Temperatur im Kopf beim Aufrichten und beim Kippen",
+        "bird_tau": "Zeit von einem Nicken zum nächsten",
+        "bird_H": "relative Luftfeuchtigkeit in Prozent",
+        "bird_kappa": "gemessener Vorfaktor",
+        "bird_beta_fit": "gemessener Exponent"
+      }
+    }
+  }
+}

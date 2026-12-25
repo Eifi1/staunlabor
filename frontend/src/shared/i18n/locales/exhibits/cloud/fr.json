@@ -1,0 +1,205 @@
+{
+  "experiments": {
+    "cloud": {
+      "at": {
+        "chamber": "Une boîte de verre repose sur une plaque noire refroidie bien en dessous de zéro. En haut, sous le couvercle tiède, de l’alcool s’évapore d’un feutre et descend.",
+        "tracks": "Juste au-dessus de la plaque apparaissent de fins traits de brume, qui durent un instant puis retombent : le plus souvent des traces longues, fines et droites, parfois des traces courtes et épaisses. Aucune ne revient deux fois au même endroit.",
+        "muons": "Les traces fines sont des muons. Ils naissent à environ 15 km d’altitude et ne vivent en moyenne que 2,2 millionièmes de seconde : sans la dilatation du temps de la relativité, presque aucun n’arriverait en bas."
+      },
+      "view_top": "La plaque vue de dessus : les traces des derniers instants",
+      "view_side": "La chambre en coupe : le couvercle tiède, la plaque froide, la couche sensible, et à côté la sursaturation selon la hauteur",
+      "view_trick": "Part des muons qui atteignent le sol selon l’altitude où ils naissent : avec et sans dilatation du temps",
+      "play": {
+        "title": "La chambre",
+        "hint": "Les muons arrivent au hasard, en moyenne un par centimètre carré et par minute. Comptez pendant une minute, ou avancez d’une minute.",
+        "minute": "1 minute plus loin",
+        "new_run": "Nouveau tirage",
+        "dilation": "Dilatation du temps",
+        "dilation_on": "avec",
+        "dilation_off": "sans",
+        "plate": "Température de la plaque",
+        "plate_hint": "Le couvercle reste à 20 °C. Le repère à −26 °C : selon Wikipédia, la plaque est en général au moins aussi froide.",
+        "made": "Altitude de naissance du muon",
+        "made_hint": "Typiquement environ 15 km (Particle Data Group).",
+        "energy": "Énergie du muon au sol",
+        "energy_hint": "Environ 4 GeV en moyenne, énergie au repos de 0,106 GeV comprise.",
+        "loss": "Énergie perdue en chemin",
+        "loss_hint": "Environ 2 GeV sur 15 km, répartis également : 133,3 MeV par km.",
+        "top_caption": "La plaque vue de dessus, 20 × 20 cm : fines les traces des muons, épaisses celles des alphas.",
+        "side_caption": "En coupe, 10 cm de haut : en clair la couche où naissent les traces ; à droite la sursaturation S selon la hauteur, en tirets le seuil.",
+        "status": {
+          "counting": "{{n}} muons à travers la plaque en {{seconds}} s. Attendu en une minute : {{mean}} ± {{spread}}.",
+          "minute": "Dans la dernière minute, {{n}} muons à travers la plaque. Attendu : {{mean}} ± {{spread}}.",
+          "blind": "La plaque est trop chaude : nulle part la vapeur n’atteint {{threshold}} fois la saturation. Les muons traversent toujours la chambre, mais ne laissent aucune trace.",
+          "without": "Sans dilatation du temps, un muon ne traverserait cette plaque en moyenne qu’une fois tous les {{years}} ans. Ce qui laisse encore des traces, ce sont les alphas du radon."
+        }
+      },
+      "side": {
+        "lid": "Couvercle",
+        "plate": "Plaque",
+        "axis": "Sursaturation S"
+      },
+      "figures": {
+        "counted": "Muons comptés",
+        "clock": "Temps",
+        "expected": "Attendus par minute",
+        "alphas": "Alphas par minute",
+        "layer": "Couche sensible",
+        "peak": "Sursaturation maximale",
+        "survival": "Arrivent en bas",
+        "dilation": "Horloge du muon ralentie",
+        "years": "Sans dilatation, un muon tous les",
+        "years_unit": "ans",
+        "without_note": "Il en arriverait {{share}}.",
+        "decay": "Longueur de désintégration au sol"
+      },
+      "trick": {
+        "with": "avec dilatation du temps",
+        "without": "sans",
+        "axis_share": "Part qui arrive en bas",
+        "axis_height": "Altitude de naissance (km)",
+        "caption": "Part des muons qui atteignent le sol selon l’altitude où ils naissent, pour l’énergie et la perte réglées plus haut ; chaque ligne une puissance de dix. En tirets l’altitude choisie."
+      },
+      "model": {
+        "intro": "Les muons arrivent indépendamment les uns des autres, à des instants aléatoires, comme les désintégrations d’une source radioactive : on compte un flux de Poisson. La règle empirique du Particle Data Group donne environ un muon par centimètre carré et par minute à travers une surface horizontale.",
+        "poisson": "En moyenne il arrive J·A·t muons ; le nombre en une minute fluctue de sa racine carrée, sur 20 × 20 cm donc 400 ± 20. La page tire les attentes de nombres aléatoires u uniformes.",
+        "zenith": "L’intensité décroît avec l’angle zénithal comme cos²θ (Particle Data Group). À travers une plaque horizontale s’ajoute un facteur cos θ, car elle paraît plus petite vue de biais ; d’où cos θ = (1 − u)^(1/4) (dérivé). En moyenne tan θ vaut alors π/4 : une trace est en moyenne un peu plus longue que les trois quarts de l’épaisseur de la couche.",
+        "vapour_intro": "Le couvercle est tiède, la plaque froide. La chaleur et la vapeur se propagent toutes deux par diffusion, régulièrement et sans courant : température et pression de vapeur varient en ligne droite de bas en haut. Au couvercle la vapeur est saturée, sur la plaque elle se condense.",
+        "vapour": "La pression de saturation p_s baisse avec la température bien plus vite qu’en ligne droite. Entre les deux, l’air contient donc plus de vapeur qu’il ne peut : S est partout supérieur à 1, au plus, 4,01 fois, à 2,1 cm au-dessus de la plaque. Là où S atteint le seuil de 3, des gouttelettes grossissent sur les ions d’une trace : de 0,7 à 4,6 cm au-dessus de la plaque. Le seuil est supposé ; les sources lues n’en donnent pas pour l’isopropanol. Avec lui, la chambre devient aveugle dès que la plaque est plus chaude que −24,9 °C.",
+        "antoine": "La pression de saturation de l’isopropanol selon Antoine, passant par les trois points du CRC Handbook : 1 mmHg à −26,1 °C, 10 mmHg à 2,4 °C, 40 mmHg à 23,8 °C. Trois points fixent A, B et C (dérivé). À 20 °C cela fait 42,4 hPa, à −30 °C 0,92 hPa.",
+        "alphas_intro": "L’air contient du radon, en moyenne 48 Bq par mètre cube dans un logement (Wikipédia) : dans les 4 litres de la chambre, 11,5 désintégrations par minute. Chacune envoie une particule alpha dans une direction aléatoire.",
+        "geiger": "L’alpha reçoit la part de l’énergie de désintégration Q = 5,590 MeV que lui laisse le noyau qui recule : 5,49 MeV (dérivé de la conservation de la quantité de mouvement). Sa portée selon la règle de Geiger est de 4,18 cm à 15 °C, et de 3,72 cm seulement au milieu de la couche froide, à −16,7 °C : l’air froid est plus dense.",
+        "decay_intro": "Un muon se désintègre en moyenne après τ = 2,197 µs, mesurées sur sa propre horloge. S’il vole presque à la vitesse de la lumière, cette horloge ralentit d’un facteur γ.",
+        "decay": "Il arrive en bas la part e^(−τ'/τ), τ' le temps sur l’horloge du muon. Sans dilatation, τ' serait t, le temps des horloges au sol, et la moitié serait déjà désintégrée après 456 m (Wikipedia, « Muon »).",
+        "closed": "Le muon perd de l’énergie régulièrement en chemin, γ passe de γ₀ à γ₁ ; les deux temps s’intègrent alors exactement (dérivé). De 6 GeV à 15 km d’altitude à 4 GeV au sol : γ de 56,8 à 37,9, t = 50,0 µs mesurées en bas, τ' = 1,07 µs sur l’horloge du muon, 46,7 fois moins. Il en arrive 61 % ; sans dilatation, ce serait 1,3 · 10⁻¹⁰."
+      },
+      "computed": {
+        "system": "Rien n’avance par pas de temps. La descente du muon est un système du premier ordre en la distance : son énergie baisse de k par mètre, et les horloges au sol et celle du muon avancent de 1/(βc) et 1/(βγc) par mètre. Les deux s’intègrent exactement (la leçon « Premier ordre » des bases).",
+        "ode": "La descente du muon en équations du premier ordre en la distance x : γ baisse en ligne droite, les deux horloges avancent à l’inverse de la vitesse.",
+        "heat": "Selon Clausius et Clapeyron, la pente de la courbe de saturation dépend de la chaleur de vaporisation. La courbe donne donc la chaleur de vaporisation, que la page vérifie avec Wikipédia.",
+        "clapeyron": "Clausius–Clapeyron, la vapeur comme gaz parfait, le volume du liquide négligé : à 25 °C la courbe donne {{heat}} kJ/mol.",
+        "drawing": "Les muons et les alphas sont tirés par un générateur propre à la page (Mulberry32), le même tirage après tirage dans le moteur et le navigateur : les muons à partir de la graine, les alphas de la suivante. Un muon traverse la plaque en un point tiré uniformément ; on dessine le tronçon de sa trajectoire dans la couche sensible, entre les parois. Au premier tirage, à partir de 1963, 359 muons arrivent dans la première minute, un peu plus de deux écarts-types sous la moyenne ; sur les 400 premiers, 381 laissent une trace. Une trace reste visible 1,5 s.",
+        "left_out": "Laissé de côté : les électrons et leurs traces sinueuses, les protons, les descendants du radon ; la convection, le poids de la vapeur et la chaleur dégagée par les gouttelettes ; un seuil qui dépend de la température ; des traces qui s’étalent et retombent ; les muons qui entrent et sortent par les parois sans traverser la plaque ; le spectre d’énergie des muons et leurs trajets obliques plus longs ; la vraie atmosphère, plus dense en bas."
+      },
+      "sweet": {
+        "trick": "L’astuce : le muon a le temps, car son horloge ralentit. Né à 15 km d’altitude, il lui faut 50 µs pour atteindre le sol, 23 fois sa durée de vie moyenne ; sur sa propre horloge ne passe guère plus d’une microseconde. Pour le muon lui-même, l’atmosphère est raccourcie dans la même proportion.",
+        "numbers": "Depuis {{km}} km, avec {{gev}} GeV au sol : {{lab}} µs mesurées en bas, {{proper}} µs sur l’horloge du muon. Il en arrive {{share}} %, sans dilatation du temps {{without}}.",
+        "frisch": "Frisch et Smith ont compté au mont Washington, à 1917 m d’altitude, 563 muons par heure allant de 0,9950 à 0,9954 c, et au niveau de la mer 412 par heure (Am. J. Phys. 1963). Sans dilatation, il y en aurait eu environ 30 ; Wikipédia donne 27, d’après leurs temps de désintégration mesurés. Pour leur descente, la page calcule 396 par heure et une horloge 8,35 fois plus lente ; les auteurs donnaient 8,4."
+      },
+      "symbols": {
+        "N": "nombre moyen de muons",
+        "J": "muons par surface et par temps",
+        "A": "surface de la plaque",
+        "t": "temps",
+        "sigma": "écart-type du nombre",
+        "dt": "attente jusqu’au muon suivant",
+        "u": "nombre aléatoire uniforme entre 0 et 1",
+        "I": "intensité sous l’angle zénithal θ",
+        "Iv": "intensité verticale",
+        "theta": "angle zénithal",
+        "T": "température à la hauteur z",
+        "Tpd": "températures de la plaque et du couvercle",
+        "z": "hauteur au-dessus de la plaque",
+        "H": "hauteur de la chambre",
+        "p": "pression de vapeur de l’alcool",
+        "ps": "pression de saturation à cette température",
+        "S": "saturation, p sur p_s",
+        "theta_c": "température en °C",
+        "ABC": "constantes de la courbe",
+        "Ea": "énergie de la particule alpha",
+        "Q": "énergie libérée par la désintégration, 5,590 MeV",
+        "An": "nombre de masse du noyau qui se désintègre, 222",
+        "R": "portée dans l’air",
+        "TK": "température de l’air",
+        "share": "part qui arrive",
+        "proper": "temps sur l’horloge du muon",
+        "tau": "durée de vie moyenne au repos, 2,197 µs",
+        "gamma": "facteur de Lorentz",
+        "E": "énergie du muon, énergie au repos comprise",
+        "m": "énergie au repos du muon, 105,66 MeV",
+        "beta": "vitesse rapportée à celle de la lumière",
+        "lab": "temps de vol sur les horloges au sol",
+        "L": "chemin de la naissance jusqu’au sol",
+        "g01": "facteur de Lorentz en haut et en bas",
+        "c": "vitesse de la lumière",
+        "x": "distance depuis le haut",
+        "k": "énergie perdue par mètre",
+        "Lv": "chaleur de vaporisation molaire",
+        "gas": "constante des gaz"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cloud": {
+          "flux": {
+            "title": "Une minute sur 20 × 20 cm : 400 muons",
+            "setting": "Le premier tirage de la page (graine 1963), compté pendant une minute.",
+            "reads": "Particle Data Group : l’intensité intégrale des muons verticaux au-dessus de 1 GeV/c au niveau de la mer est ≈ 70 m⁻² s⁻¹ sr⁻¹ ; les expérimentateurs la connaissent sous la forme I ≈ 1 cm⁻² min⁻¹ pour des détecteurs horizontaux. Wikipédia : environ 10 000 muons atteignent chaque mètre carré de la surface terrestre par minute.",
+            "why": "Vérifie le flux aléatoire de la page avec la règle empirique. À la main : 1 · 20 · 20 · 1 = 400. Le premier tirage compte 359 ; un nombre voisin de 400 fluctue de √400 = 20, soit 5 %. Le triple est permis, 15 % ; 359 est un peu plus de deux écarts-types en dessous."
+          },
+          "decay_length": {
+            "title": "Un muon de 2,4 GeV : 15 km de longueur de désintégration",
+            "setting": "Un muon de 2,4 GeV, sans perte d’énergie.",
+            "reads": "Particle Data Group : les muons de 2,4 GeV ont une longueur de désintégration de 15 km. La masse du muon est 105,6583755 MeV/c², sa durée de vie moyenne 2,1969811 µs (Wikipédia, d’après le Particle Data Group).",
+            "why": "Vérifie la dilatation du temps de la page sur un chiffre de la source. À la main : γ = 2400/105,66 = 22,71, βγ = 22,69, c·τ = 658,6 m, λ = 14,946 km. La source donne deux chiffres, 15 km ; un demi-kilomètre est permis, 3,4 %."
+          },
+          "dilation": {
+            "title": "Frisch et Smith : l’horloge 8,4 fois plus lente",
+            "setting": "Leur descente : 1917 m, 0,9952 c en haut, 0,9889 c en bas, le milieu de leurs plages ; la perte d’énergie régulière.",
+            "reads": "Frisch et Smith : des muons au sommet du mont Washington, choisis avec des vitesses entre 0,9950 c et 0,9954 c ; le facteur de dilatation effectif calculé pour eux vaut 8,4 ± 2. Wikipédia : en descendant, l’atmosphère les freine à 0,9881 c à 0,9897 c ; le facteur passe d’environ 10,2 à 6,8.",
+            "why": "Vérifie la forme exacte de la page avec le calcul des auteurs. À la main : γ₀ = 10,22, γ₁ = 6,73, (βγ₀ − βγ₁)/(arcosh γ₀ − arcosh γ₁) = 3,514/0,4207 = 8,35. Sur les plages de vitesses, le facteur va de 8,31 à 8,41 ; 1,5 % est permis.",
+            "step": "Aucune source n’écrit la forme exacte. Si le muon perd la même énergie à chaque mètre, dE = −k·dx, le temps de vol est t = ∫dx/(βc) = (p₀c − p₁c)/(k·c) et le temps sur son horloge τ' = ∫dx/(βγc) = mc²·(arcosh γ₀ − arcosh γ₁)/(k·c) ; leur rapport ne dépend que de γ₀ et γ₁."
+          },
+          "sea_level": {
+            "title": "Au niveau de la mer : 396 au lieu de 412 par heure",
+            "setting": "Comme ci-dessus : 1917 m, de 0,9952 c à 0,9889 c.",
+            "reads": "Wikipédia : environ 563 muons par heure au mont Washington, à 1917 m d’altitude ; sans dilatation du temps, seulement 27 par heure atteindraient Cambridge au niveau de la mer, mais il en est arrivé environ 412, un facteur de dilatation de 8,8 ± 0,8.",
+            "why": "Vérifie la page avec une mesure. À la main : τ' = 6,441 µs/8,352 = 0,771 µs, 563 · e^(−0,771/2,197) = 396,3 par heure, 3,8 % sous les 412 comptés. 10 % est permis : le facteur mesuré est précis à 9 %, une heure de comptage à 5 %.",
+            "step": "Les sources donnent les comptages et les vitesses en haut et en bas. Le temps sur l’horloge du muon entre les deux est la forme exacte de la page pour une perte d’énergie régulière, comme au cas précédent ; il arrive la part e^(−τ'/τ)."
+          },
+          "alpha_range": {
+            "title": "Un alpha de 5,5 MeV : 4,19 cm au lieu de 4,12 cm",
+            "setting": "La chambre comme au départ ; la portée à 15 °C et une atmosphère.",
+            "reads": "Akrawy et Poenaru : approximativement Rα = 0,325·Eα^(3/2), Eα en MeV, la portée dans l’air (à 15 °C et une atmosphère) en cm. NIST ASTAR, air sec : à 5,5 MeV une portée (CSDA) de 5,048 · 10⁻³ g/cm². Wikipédia : la masse volumique de l’air à 101,325 kPa et 15 °C est 1,2250 kg/m³.",
+            "why": "Vérifie la règle de Geiger, telle que la page l’applique aux alphas, avec la table : 0,325 · 5,5^1,5 = 4,192 cm contre 5,048 · 10⁻³/1,2250 · 10⁻³ = 4,121 cm, 1,7 % de plus. 3 % est permis : la règle vaut « approximativement », et le chemin le long de la trace (CSDA) est 0,76 % plus long que la portée dans la direction du vol."
+          },
+          "latent_heat": {
+            "title": "La chaleur de vaporisation tirée de la courbe : 43,4 kJ/mol",
+            "setting": "La chambre comme au départ ; la courbe de saturation à 25 °C.",
+            "reads": "Wikipédia : l’enthalpie de vaporisation de l’isopropanol est 44,0 kJ/mol. Clausius–Clapeyron : dP/dT = PL/(T²R) aux basses températures et pressions, aussi avec des valeurs molaires, L en kJ/mol. La courbe de la page passe par 1, 10 et 40 mmHg à −26,1, 2,4 et 23,8 °C (CRC Handbook).",
+            "why": "Vérifie la forme de la courbe, pas seulement ses trois points : sa pente à 25 °C donne L = 8,314 · 298,15² · ln 10 · 1631,86/252,98² = 43,39 kJ/mol, 1,4 % sous 44,0. La source ne donne pas de température ; la page prend 25 °C, celle de l’état standard. 3 % est permis : la vapeur n’est pas tout à fait parfaite, et la courbe repose sur trois points écartés de 50 °C."
+          }
+        }
+      },
+      "symbols": {
+        "cloud_N": "nombre moyen de muons dans la minute",
+        "cloud_I": "muons par surface et par temps à travers une surface horizontale",
+        "cloud_A": "surface de la plaque",
+        "cloud_t": "temps",
+        "cloud_sigma": "écart-type du nombre",
+        "cloud_lambda": "longueur de désintégration",
+        "cloud_E": "énergie du muon",
+        "cloud_m": "énergie au repos du muon",
+        "cloud_tau": "durée de vie moyenne au repos",
+        "cloud_c": "vitesse de la lumière",
+        "cloud_lab": "temps de vol sur les horloges au sol",
+        "cloud_proper": "temps sur l’horloge du muon",
+        "cloud_g01": "facteur de Lorentz en haut et en bas",
+        "cloud_b01": "vitesse en haut et en bas, rapportée à celle de la lumière",
+        "cloud_N01": "muons par heure en haut et en bas",
+        "cloud_L": "hauteur de la descente",
+        "cloud_RG": "portée selon la règle de Geiger",
+        "cloud_RA": "portée selon ASTAR",
+        "cloud_Ea": "énergie de la particule alpha",
+        "cloud_Rrho": "portée en masse par surface",
+        "cloud_rho": "masse volumique de l’air à 15 °C",
+        "cloud_p": "pression de saturation",
+        "cloud_T": "température",
+        "cloud_Lv": "chaleur de vaporisation molaire",
+        "cloud_gas": "constante des gaz",
+        "cloud_BC": "constantes de la courbe d’Antoine",
+        "cloud_theta": "température en °C"
+      }
+    }
+  }
+}

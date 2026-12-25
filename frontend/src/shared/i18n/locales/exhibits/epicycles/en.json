@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "epicycles": {
+      "at": {
+        "machine": "A circle turns. On its rim sits the middle of a second circle, on that one's rim the middle of a third, and so on. At the very end sits a pen. Every circle turns evenly, some slowly, others fast, and some the other way.",
+        "page": "Here you choose a line or draw one yourself. The page finds the circles for it, and you decide how many of them take part. Your line stays in this browser: nothing is stored or sent."
+      },
+      "view_scene": "A chain of circles, each on the rim of the one before; the pen at the end follows the line shown faintly behind",
+      "view_board": "An empty board for a line of your own",
+      "view_chart": "How far the pen is at most from where it should be at that moment, against the number of circles",
+      "view_trick": "One corner of the square, magnified: the more circles, the closer the line fits into it, but it always stays round",
+      "play": {
+        "title": "Add circles",
+        "hint": "Give the square more and more circles and watch its corners. Then draw a line of your own.",
+        "caption": "Faint and wide: the line as it should be. Coloured: what the circles draw, the largest first, starting from the middle. Circles too small to see still count.",
+        "draw": "Draw your own",
+        "cancel": "Stop drawing",
+        "draw_here": "Draw a line here",
+        "line": "Line",
+        "shape_square": "Square",
+        "shape_star": "Star",
+        "shape_heart": "Heart",
+        "shape_eight": "Eight",
+        "shape_own": "Your own",
+        "circles": "Number of circles",
+        "circles_hint": "The largest come first. The slider runs from 1 to 200, in finer steps on the left.",
+        "furthest": "Furthest from its place",
+        "typical": "Distance, root mean square",
+        "needed": "Circles until it is at most 1 %",
+        "needed_none": "more than 200",
+        "first": "Radius of the largest circle",
+        "last": "Radius of the last circle",
+        "turns": "Turns of the last circle per round",
+        "with": "anticlockwise",
+        "against": "clockwise",
+        "status": {
+          "one": "With a single circle the pen is up to {{far}} % away from where it should be at that moment.",
+          "many": "With {{n}} circles the pen is up to {{far}} % away from where it should be at that moment.",
+          "scale": "100 % is the way from the middle of the line to its furthest point.",
+          "draw": "Draw a line with the mouse or a finger, in one go. When you let go, the page closes it with a straight stroke."
+        }
+      },
+      "chart": {
+        "up": "Furthest the pen is from its place",
+        "along": "Number of circles",
+        "caption": "Both axes go in powers of ten. Coloured: your line. Dashed: the square for comparison. Dotted: 1 %. The dot stands at your number of circles."
+      },
+      "trick": {
+        "curve": "{{n}} circles: {{far}} %",
+        "caption": "The top right corner of the square, magnified. After each number, how far the pen is at most from its place; it is always furthest at the corners."
+      },
+      "sweet": {
+        "answer": "Can circles draw a square? Almost, and as closely as you like, but never quite. With 21 circles the pen is nowhere more than 1 % away from its place. The corners still stay a little round, even with 200 circles.",
+        "corner": "At a corner the pen would have to change direction all at once. No circle can do that, and many together cannot either: they only swing the pen round faster and faster. What is more, at the corner all the circles left out are missing in the same direction. That is why it takes twice as many to halve the distance: 5 circles leave 4 %, 10 leave 2 % and 20 leave 1 %.",
+        "eight": "An eight has no corner, and there it goes much faster. From 20 to 40 circles its distance falls to less than a seventeenth, the square's only to a half."
+      },
+      "model": {
+        "intro": "The pen goes round the line at an even pace, once in a time of 1. Its place is written as a single number z with two parts: x to the right, y upwards. To turn an arrow then means to multiply it by a number. That is why a circle on a circle is simply a sum.",
+        "sum": "The middle of the line, plus one turning arrow for every circle. Each turns a whole number n of times in one round; where n is negative, clockwise.",
+        "coefficient": "This is how to find the arrow for n: turn the whole line back n times and take the average. Everything that turns differently cancels out. What remains is that one circle.",
+        "mean": "The squares of the radii add up. The circles left out are, on average, exactly the error. That is why the page takes the largest first: no other choice of as many of its circles comes closer to the line on average.",
+        "square": "For the square the circles turn 1, 3, 5, 7 times and so on, by turns one way and the other. The first reaches 81 % of the way to the corner, the second is only a ninth of that. On the right: roughly what k circles leave at the corner.",
+        "history": "Circles on circles are an old idea: Ptolemy described the planets' motions that way, with a few circles for each. It is often said that later astronomers kept adding more. Historians have found no trace of that in the books of the Middle Ages. That enough circles come as close as you like to any smooth curve was shown only by Fourier analysis. Where the planets' loops come from is shown here:",
+        "sound": "The same sum takes a sound apart into pure tones:"
+      },
+      "computed": {
+        "system": "Every line here is made of straight pieces, even the eight and the heart, with 360 each. For straight pieces the average can be worked out exactly, and only the corners remain:",
+        "corners": "The corners make the circles. Each counts for as much as the pen's direction changes there. The square of n below the fraction line makes the fast circles small.",
+        "solved": "The page works out every circle up to 400 turns a round and keeps the 200 largest. At 480 moments it then compares the pen with the place where it should be just then. The line itself is often nearer: at the square's corner the pen falls short slantwise, and the nearest side is only some 0.7 times as far as the corner.",
+        "left_out": "Here the pen always goes round the line at an even pace. At any other pace the same line would need other circles. There is no line with a gap here, since the page closes every line with a straight stroke. A real machine with so many wheels would also have play and friction."
+      },
+      "symbols": {
+        "z": "place of the pen: x to the right, y upwards",
+        "t": "share of the round, from 0 to 1",
+        "n": "turns of the circle per round",
+        "cn": "arrow of the circle at the start; its length is the radius",
+        "c0": "middle of the line",
+        "i": "the number that turns an arrow by a quarter circle when it is multiplied by it",
+        "qk": "root mean square distance with k circles",
+        "missing": "all circles left out",
+        "rn": "radius of the circle with n turns",
+        "R": "distance from the middle to the corner",
+        "fk": "distance at the corner with k circles",
+        "k": "number of circles",
+        "L": "length of the line",
+        "j": "number of the corner",
+        "uv": "direction of the pen before the corner, an arrow of length 1",
+        "un": "direction of the pen after the corner, an arrow of length 1",
+        "tj": "share of the round up to the corner"
+      }
+    },
+    "checks": {
+      "cases": {
+        "epicycles": {
+          "first": {
+            "title": "The square's largest circle: 0.81",
+            "setting": "Square, 1 circle.",
+            "reads": "The first term of the triangle wave, 8/π². From the middle to the corner is 1.",
+            "why": "Tests the first circle. The width and the height of a square standing on its tip both follow a triangle wave."
+          },
+          "turns": {
+            "title": "The second turns three times, the other way",
+            "setting": "Square, 2 circles.",
+            "reads": "The terms with n = 3 in width and height, put together. Minus means clockwise.",
+            "why": "Tests which way it turns. Three turns the same way round would not make a square.",
+            "step": "In the triangle wave the sign changes from term to term. Shifted by a quarter it gives the width, and there all signs are the same. So the point made of the two third terms runs backwards."
+          },
+          "corner": {
+            "title": "Five circles leave 0.040 at the corner",
+            "setting": "Square, 5 circles.",
+            "reads": "What the first five terms of the triangle wave leave open at its peak.",
+            "why": "Tests the furthest distance: it is at the corner, 4 % of the way to the middle.",
+            "step": "At its peak the wave is 1, and each term adds 1/n² times 8/π². With the square standing on its tip, its corner is the peak of one wave, and the other is zero there."
+          },
+          "needed": {
+            "title": "Within a hundredth: 21 circles",
+            "setting": "Square, 21 circles.",
+            "reads": "How many terms of the triangle wave it takes until at most 0.01 is missing at the peak.",
+            "why": "Tests the number that answers the page's question. With 20 circles 1.013 % is still missing.",
+            "step": "Added up term by term as in the example before, until the rest is small enough."
+          },
+          "mean": {
+            "title": "One circle alone: 0.098 off on average",
+            "setting": "Square, 1 circle.",
+            "reads": "The mean square distance from the middle, 2/3, less the square of the first radius.",
+            "why": "Tests Parseval's theorem, on which the order of the circles rests.",
+            "step": "A side lies √½ from the middle and reaches √½ both ways. So the mean square distance is 1/2 + 1/6 = 2/3. By Parseval's theorem the rest is the sum of the squares of all other radii."
+          },
+          "star": {
+            "title": "The star's second circle: 0.177",
+            "setting": "Star, 2 circles.",
+            "reads": "The integral from the definition of the Fourier series, summed in 20,000 small steps.",
+            "why": "Tests the formula with the corners on a line that has no ready-made series. The circle turns four times, clockwise."
+          }
+        }
+      },
+      "symbols": {
+        "epicycles_r1": "radius of the largest circle, as a share of the way to the corner",
+        "epicycles_xy": "width and height of a square standing on its tip",
+        "epicycles_n": "turns per round, odd",
+        "epicycles_alpha": "angle that goes round once in a round",
+        "epicycles_f5": "distance at the corner with 5 circles, as a share of the way to the corner",
+        "epicycles_k": "number of circles",
+        "epicycles_j": "number of the circle",
+        "epicycles_q1": "root mean square distance with 1 circle, as a share of the way to the corner",
+        "epicycles_r": "radius of the circle",
+        "epicycles_z": "place on the star, as a number with two parts",
+        "epicycles_t": "share of the round",
+        "epicycles_i": "the number that turns an arrow by a quarter circle"
+      }
+    }
+  }
+}

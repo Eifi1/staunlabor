@@ -2,44 +2,14 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "@/shared/api/client";
 import { queryKeys } from "@/shared/api/endpoints";
 import type { Exhibit } from "./exhibits";
-import CHECKS from "./checks.json";
 
 /**
- * The exhibits' checks as a page shows them: limiting cases worked out by hand
- * from a published source, beside what the page computes. The cases' runs take
- * seconds, so they are computed once into `checks.json`
- * (`scripts/write-checks.py`, held to the engine by `test_checks_file.py`); the
- * server answers only which exhibits an admin has checked, on the code now
- * deployed (`staunlabor/exhibit_checks.py`).
+ * Which exhibits' checks an admin has gone through, on the code now deployed:
+ * the server's answer (`staunlabor/exhibit_checks.py`), and an admin's verdict.
+ * The cases themselves are each page's own (`checks/<exhibit>.ts`): their runs
+ * take seconds, so they are computed once into files (`scripts/write-checks.py`,
+ * held to the engine by `test_checks_file.py`).
  */
-
-export interface CheckSource {
-  cite: string;
-  url: string;
-  /** As the source has it, untranslated. */
-  quote: string;
-}
-
-export interface CheckCase {
-  key: string;
-  unit: string;
-  expected: number;
-  measured: number;
-  /** Relative, or absolute where the expected value is zero. */
-  deviation: number;
-  tolerance: number;
-  /** No source states the formula as used: the case's words give the step. */
-  derived: boolean;
-  setting: Record<string, number | string>;
-  sources: CheckSource[];
-}
-
-// The file's types are inferred per case; the shape is the one written above.
-const CASES = CHECKS as unknown as Record<string, CheckCase[] | undefined>;
-
-export function checkCases(exhibit: Exhibit): CheckCase[] {
-  return CASES[exhibit] ?? [];
-}
 
 export interface ChecksAnswer {
   with_cases: string[];

@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/millikan";
 import { ExhibitFrame } from "./exhibit-frame";
 import { MillikanComputed, MillikanModel, MillikanTrick } from "./millikan-sections";
 import { ChamberView, ChargesChart, reachM } from "./millikan-views";
@@ -123,6 +124,7 @@ export function MillikanPage() {
   return (
     <ExhibitFrame
       exhibit="millikan"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.millikan.at.drops")}</p>

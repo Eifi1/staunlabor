@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "leonardo": {
+      "side_view": "Il ponte di lato: un bastone disteso su ogni sponda, i bastoni lunghi in due colori, le traverse come cerchi, un punto per la forza a ogni contatto e la persona che si può trascinare sul ponte",
+      "top_view": "Il ponte dall’alto: le traverse di traverso, i bastoni lunghi a coppie all’esterno e all’interno, alternatamente sopra e sotto le traverse",
+      "at": {
+        "bridge": "Un arco fatto solo di bastoni di legno uguali scavalca un fosso. Niente è inchiodato, legato o incollato: ogni coppia di bastoni lunghi poggia con le estremità su due traverse e ne regge una terza al centro.",
+        "build": "Lo si costruisce pezzo per pezzo da una sponda: una coppia di bastoni lunghi, una traversa sul loro centro, una sotto le loro estremità, sotto ancora la coppia seguente. A ogni coppia l’arco sale un po’ di più. Una volta finito, lo si può attraversare.",
+        "drawn": "Leonardo da Vinci disegnò un ponte così nel Codice Atlantico, la raccolta dei suoi schizzi conservata oggi a Milano."
+      },
+      "play": {
+        "title": "Il ponte",
+        "hint": "Trascini la persona sul ponte, aggiunga o tolga bastoni, li renda più lunghi o più spessi. I punti mostrano quanto forte i bastoni premono gli uni sugli altri e se l’attrito basta.",
+        "caption": "Di lato, la persona non è in scala. Ogni punto è un contatto: più è grande, più forte premono lì i bastoni; il verde tiene anche su legno secco liscio, il giallo solo su legno secco ruvido, il rosso scivola. Le frecce alle sponde mostrano quanto forte il ponte vi preme verso il basso.",
+        "top_caption": "Dall’alto, di traverso non in scala: ogni traversa poggia sul centro di una coppia e sotto le estremità delle due coppie vicine.",
+        "sticks": "Numero di bastoni",
+        "sticks_hint": "Tre alla volta: una coppia di bastoni lunghi e una traversa. La pagina non ne ammette più di quanti arrivino al semicerchio.",
+        "length": "Lunghezza di un bastone",
+        "length_hint": "Tutti i bastoni sono lunghi uguali; le traverse sono lunghe quanto il ponte è largo.",
+        "thickness": "Spessore di un bastone",
+        "thickness_hint": "Più i bastoni sono spessi rispetto alla lunghezza, più il ponte si piega a ogni traversa.",
+        "walker": "Massa della persona",
+        "walker_hint": "Sta in piedi sulle traverse; il suo peso si divide fra le due fra cui si trova.",
+        "walker_place": "Dove sta la persona",
+        "walker_value": "a {{m}} m dal centro",
+        "weight": "I bastoni",
+        "weights": {
+          "with": "con il loro peso",
+          "without": "senza peso"
+        },
+        "smooth": "Il ponte tiene, perfino su legno secco liscio: nessun contatto richiede un coefficiente d’attrito superiore a {{grip}}.",
+        "rough": "Il ponte tiene su legno secco ruvido: un contatto richiede un coefficiente d’attrito di {{grip}}, più dello {{low}} del legno liscio.",
+        "slips": "Il ponte scivola: nei punti rossi servirebbe un coefficiente d’attrito di {{grip}}, e il legno secco dà al massimo {{high}}.",
+        "apart": "Il ponte si sfascia: in un contatto un bastone dovrebbe tirarne un altro.",
+        "limit": "Con questi bastoni il ponte tiene su legno secco ruvido fino a {{sticks}} bastoni, con la persona al centro: {{span}} m di luce. Fino al semicerchio ne starebbero {{most}} per {{widest}} m, ma l’attrito del legno non basta.",
+        "limit_all": "Con questi bastoni il ponte tiene fino al semicerchio: {{sticks}} bastoni, {{span}} m di luce. Altri bastoni non lo allungherebbero, lo piegherebbero sotto i suoi stessi piedi.",
+        "limit_none": "Con questi bastoni scivola già il ponte più piccolo, di sei bastoni: il legno secco dà un coefficiente d’attrito di al massimo {{high}}."
+      },
+      "figures": {
+        "span": "Luce",
+        "height": "Altezza",
+        "kink": "Piega a ogni traversa",
+        "wood": "Legno in tutto",
+        "grip": "Attrito necessario",
+        "grip_note": "più di quanto dà il legno secco",
+        "push": "Spinta su una sponda",
+        "strongest": "Contatto più carico"
+      },
+      "chart": {
+        "hint": "La luce e l’attrito necessario rispetto al numero di bastoni, per questi bastoni e la persona al centro; le linee orizzontali sono il massimo che danno il legno secco e quello bagnato, il punto è il ponte ora.",
+        "span": "Luce",
+        "grip": "Attrito necessario",
+        "sticks": "Numero di bastoni",
+        "dry": "legno secco",
+        "wet": "legno bagnato",
+        "now": "ora"
+      },
+      "model": {
+        "intro": "Vista di lato, ogni traversa è un cerchio e ogni coppia di bastoni lunghi una striscia, tutte dello stesso spessore. Una coppia passa sotto la propria traversa e sopra le due alle sue estremità: le sue estremità stanno così due spessori più in alto del suo centro. Per questo la fila di coppie si piega dello stesso angolo a ogni traversa, e le traverse stanno su un cerchio.",
+        "shape": "La piega a ogni traversa: tanto più forte quanto più i bastoni sono spessi rispetto alla distanza fra i due appoggi di una coppia. Ogni bastone sporge di uno spessore oltre la traversa su cui poggia. Senza spessore il ponte resterebbe piatto.",
+        "circle": "Il cerchio su cui stanno le traverse e la luce fra i bastoni delle due sponde: n traverse e le due delle sponde abbracciano l’angolo (n + 1)·θ.",
+        "numbers": "Con bastoni lunghi {{length}} m e spessi {{thickness}} cm, una coppia poggia su due appoggi distanti {{reach}} m, e il ponte si piega di {{kink}}° a ogni traversa. {{sticks}} bastoni coprono {{span}} m, su un cerchio di {{radius}} m di raggio.",
+        "lever": "Una coppia è una trave su tre contatti: la traversa sul suo centro la spinge in giù, le due sotto le estremità la sostengono. Finché il ponte è piatto, ogni estremità porta la metà.",
+        "chain": "Così ogni coppia passa il carico alle vicine, e le forze crescono verso il centro. Con il carico F sulla traversa centrale, questa preme con C su ogni bastone sotto di sé; con un numero pari, F si divide fra le due centrali e ciascuna preme con B. Aummonier e coautori lo hanno ricavato nel 2025 per il ponte piatto.",
+        "friction": "Dove l’arco si inclina, i bastoni non premono più ad angolo retto gli uni sugli altri, e l’attrito deve portare il resto. Un bastone non scivola finché la forza lungo di esso è al massimo μ volte la pressione che riceve: per legno secco su legno da {{low}} a {{high}}, bagnato {{wet}}.",
+        "left_out": "Tralasciato: la larghezza del ponte (lo si calcola di lato, ogni coppia come un bastone), il suo ribaltarsi e torcersi di lato, la flessione dei bastoni e lo schiacciarsi del legno, il cedere dei bastoni sulle sponde e ciò che accade quando un bastone scivola: la pagina dice solo dove l’attrito non basta. Le traverse non rotolano; una tonda potrebbe, e i ponti costruiti le hanno piatte o intagliate."
+      },
+      "symbols": {
+        "theta": "la piega a ogni traversa",
+        "d": "lo spessore di un bastone",
+        "ell": "la distanza fra i due appoggi di una coppia",
+        "L": "la lunghezza di un bastone",
+        "R": "il raggio del cerchio delle traverse",
+        "S": "la luce fra i bastoni delle sponde",
+        "n": "il numero di traverse",
+        "N_end": "la pressione a un’estremità di una coppia",
+        "N_middle": "la pressione della traversa sul suo centro",
+        "C": "la pressione della traversa centrale (C), o di una delle due centrali (B), su un bastone sottostante",
+        "F": "il carico sul ponte",
+        "Ft": "la forza lungo il bastone portata dall’attrito",
+        "N": "la pressione perpendicolare al bastone",
+        "mu": "il coefficiente d’attrito statico",
+        "x": "le incognite: pressione e attrito a ogni contatto, e dove agisce la pressione sotto ogni traversa",
+        "A": "le condizioni d’equilibrio: lungo, di traverso e nella rotazione, per ogni coppia e ogni traversa",
+        "b": "i pesi dei bastoni e della persona",
+        "W": "sceglie da x le forze d’attrito",
+        "lambda": "i moltiplicatori di Lagrange, uno per equazione"
+      },
+      "sweet": {
+        "thick": "Che il ponte diventi un arco dipende solo dallo spessore dei bastoni: qui si piega di {{kink}}° a ogni traversa, con bastoni spessi la metà solo di {{half}}°.",
+        "more": "Ogni coppia in più piega il ponte un po’ di più. Si allunga, ma sempre meno, e oltre un semicerchio si piegherebbe sotto i suoi stessi piedi. Già prima diventa troppo ripido: i bastoni sulle sponde si inclinano tanto che l’attrito del legno non li regge più.",
+        "banks": "Quanto le sponde portano verso il basso lo fissa la statica da sola, comunque si divida l’attrito: qui {{left}} N a sinistra, {{right}} N a destra, insieme il peso dei bastoni e della persona. Quanto il ponte spinga le sponde di lato non lo fissa: dipende da come l’attrito si divide fra i contatti, e con ciò anche se verso l’interno o verso l’esterno. Per questo la pagina mostra solo la spinta verso il basso."
+      },
+      "computed": {
+        "system": "Ogni bastone è rigido. A ogni contatto ci sono due forze incognite, la pressione perpendicolare al bastone lungo e l’attrito lungo di esso, e sotto ogni traversa, posata piatta sulla sua coppia, il punto in cui agisce la sua pressione: 7n incognite per n traverse. Ogni coppia e ogni traversa devono essere in equilibrio, lungo, di traverso e nella rotazione: 6n equazioni. Restano più incognite che equazioni; la statica da sola non fissa le forze.",
+        "solve": "Di tutte le soluzioni la pagina prende quella che richiede meno attrito: la più piccola somma dei quadrati delle forze d’attrito. È un unico sistema di equazioni lineari, risolto con l’eliminazione di Gauss.",
+        "choice": "È una scelta, la più naturale: così si dispongono le forze se i contatti sono rigidi di traverso e cedono un poco lungo i bastoni (principio del minimo lavoro di Menabrea). Un ponte piatto non richiede così alcun attrito, e dà esattamente la catena di leve di Aummonier e coautori.",
+        "check": "Lo stesso calcolo è scritto in Python (nel motore) e nel browser; entrambi devono dare gli stessi numeri."
+      }
+    },
+    "checks": {
+      "cases": {
+        "leonardo": {
+          "odd": {
+            "title": "Il carico sulla traversa centrale",
+            "setting": "Un ponte quasi piatto di tre traverse e bastoni lunghi 4 m e spessi 5 mm, senza peso; 100 kg sulla traversa centrale.",
+            "reads": "Nel ponte piatto con un numero dispari N di traverse, la traversa centrale preme con C_N = F·(N + 1)/4 su ogni bastone della coppia sottostante: con tre traverse, con tutto il carico.",
+            "why": "Verifica la catena di leve attraverso tutto il ponte: la forza sotto la traversa centrale è pari al carico, 981 N. Questo ponte si piega di 0,57° a ogni traversa, il che cambia la forza di meno di un decimillesimo."
+          },
+          "even": {
+            "title": "Due traverse centrali",
+            "setting": "Lo stesso ponte con quattro traverse; il carico sta fra le due centrali.",
+            "reads": "Con un numero pari il carico F si divide fra le due traverse centrali, e ciascuna preme con B_N = F·N/4 sulla coppia sottostante: con quattro traverse, con tutto il carico.",
+            "why": "Verifica la catena anche per un numero pari: di nuovo 981 N, a meno di un decimillesimo."
+          },
+          "lever": {
+            "title": "Ciò che porta la sponda lontana",
+            "setting": "Il ponte della pagina, senza peso; la persona, 70 kg, a metà strada fra il centro e la sponda destra.",
+            "reads": "Tutto il ponte è una leva attorno al punto in cui poggia a sinistra: la sponda destra porta la quota a/b del peso della persona, la sua distanza dall’appoggio sinistro divisa per la distanza fra i due appoggi.",
+            "why": "Verifica che le forze di tutti i contatti insieme tengano in equilibrio tutto il ponte: 513 N sulla sponda destra."
+          },
+          "kit_span": {
+            "title": "La luce di un kit",
+            "setting": "Un kit per la scuola: dieci listelli lunghi 24 cm, cinque traverse; i listelli spessi 10 mm, le traverse 5 mm. Calcolato con bastoni tondi di 7,5 mm i cui centri, toccandosi, si avvicinano altrettanto.",
+            "reads": "Cinque traverse e le due delle sponde abbracciano sei pieghe θ sul cerchio di raggio R.",
+            "why": "Verifica la forma su un ponte costruito: le istruzioni dicono circa 60 cm, il modello 61 cm.",
+            "step": "Le istruzioni danno i listelli e la luce, non la forma. L’unico passo: listelli piatti come bastoni tondi con la stessa distanza fra i centri, la traversa sotto un’estremità a uno spessore da essa. Da qui il 5 % di margine, oltre al «circa» delle istruzioni."
+          },
+          "kit_height": {
+            "title": "L’altezza del kit",
+            "setting": "Lo stesso kit, calcolato allo stesso modo.",
+            "reads": "Il ponte si alza quanto l’arco delle traverse sopra le sponde, più circa due spessori per i bastoni che poggiano sopra la traversa centrale.",
+            "why": "Verifica l’altezza sullo stesso ponte: le istruzioni dicono circa 15 cm, il modello 14,5 cm.",
+            "step": "Come per la luce: listelli piatti come bastoni tondi con la stessa distanza fra i centri. Da qui il 5 % di margine, oltre al «circa» delle istruzioni."
+          }
+        }
+      },
+      "symbols": {
+        "leonardo_C": "la pressione della traversa centrale su un bastone della coppia sottostante",
+        "leonardo_B": "la pressione di una delle due traverse centrali su un bastone della coppia sottostante",
+        "leonardo_F": "il carico sul ponte",
+        "leonardo_N": "il numero di traverse",
+        "leonardo_FB": "quanto del peso della persona porta la sponda destra",
+        "leonardo_FA": "il peso della persona",
+        "leonardo_a": "la distanza della persona dall’appoggio sinistro",
+        "leonardo_b": "la distanza fra i due appoggi",
+        "leonardo_S": "la luce fra i bastoni delle sponde",
+        "leonardo_R": "il raggio del cerchio delle traverse",
+        "leonardo_theta": "la piega a ogni traversa",
+        "leonardo_ell": "la distanza fra i due appoggi di una coppia",
+        "leonardo_d": "lo spessore di un bastone",
+        "leonardo_h": "l’altezza del ponte sopra le sponde"
+      }
+    }
+  }
+}

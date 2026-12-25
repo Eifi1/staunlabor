@@ -1,0 +1,163 @@
+[
+ {
+  "key": "peak",
+  "unit": "",
+  "expected": 292.295074209,
+  "measured": 292.295075186,
+  "deviation": 3.34483903623e-09,
+  "tolerance": 1e-07,
+  "derived": false,
+  "setting": {
+   "r0": 3.77,
+   "days_ill": 2.26,
+   "vaccinated": 0.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia (de), “SIR-Modell”, §Maximale Zahl der Infizierten",
+    "url": "https://de.wikipedia.org/wiki/SIR-Modell",
+    "quote": "I(t) + S(t) − ρ ln S(t) = I₀ + S₀ − ρ ln S₀ = const. … Die maximale Zahl der Infizierten ergibt sich offensichtlich für S₀ ≥ ρ und bei S(t) = ρ. Mit der obigen Gleichung ergibt sich unter Annahme von R(0) = 0: I_max = −ρ + ρ ln(ρ) + I₀ + S₀ − ρ ln S₀ = N − ρ + ρ ln(ρ/S₀)"
+   },
+   {
+    "cite": "Wikipedia, “Compartmental models (epidemiology)”, §The SIR model without birth and death",
+    "url": "https://en.wikipedia.org/wiki/Compartmental_models_(epidemiology)",
+    "quote": "dS/dt = −(β/N) I S, dI/dt = (β/N) I S − γ I, dR/dt = γ I, where S is the stock of susceptible population in unit number of people, I is the stock of infected in unit number of people, R is the stock of removed population (either by death or recovery) in unit number of people, and N is the sum of these three in unit number of people. … R₀ = β/γ, the so-called basic reproduction number"
+   }
+  ]
+ },
+ {
+  "key": "threshold",
+  "unit": "",
+  "expected": 0.73474801061,
+  "measured": 0.734749745721,
+  "deviation": 2.36150470671e-06,
+  "tolerance": 1e-05,
+  "derived": false,
+  "setting": {
+   "r0": 3.77,
+   "days_ill": 2.26,
+   "vaccinated": 0.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia (de), “SIR-Modell”, §Basisreproduktionszahl und Verlauf einer Epidemie",
+    "url": "https://de.wikipedia.org/wiki/SIR-Modell",
+    "quote": "Das Wachstum der Infizierten nimmt ab (Abflauen bzw. Ende der Epidemie), falls S den Wert ρ = N/R₀ unterschreitet."
+   },
+   {
+    "cite": "Wikipedia, “Herd immunity”, §Theoretical basis",
+    "url": "https://en.wikipedia.org/wiki/Herd_immunity",
+    "quote": "p_c = 1 − 1/R₀. With p being by itself on the left side of the equation, it can be renamed as p_c, representing the critical proportion of the population needed to be immune to stop the transmission of disease, which is the same as the HIT."
+   },
+   {
+    "cite": "Wikipedia, “Compartmental models (epidemiology)”, §The SIR model without birth and death",
+    "url": "https://en.wikipedia.org/wiki/Compartmental_models_(epidemiology)",
+    "quote": "dS/dt = −(β/N) I S, dI/dt = (β/N) I S − γ I, dR/dt = γ I, where S is the stock of susceptible population in unit number of people, I is the stock of infected in unit number of people, R is the stock of removed population (either by death or recovery) in unit number of people, and N is the sum of these three in unit number of people. … R₀ = β/γ, the so-called basic reproduction number"
+   }
+  ]
+ },
+ {
+  "key": "final",
+  "unit": "",
+  "expected": 0.118000316122,
+  "measured": 0.118000317171,
+  "deviation": 8.88911537535e-09,
+  "tolerance": 1e-06,
+  "derived": false,
+  "setting": {
+   "r0": 3.77,
+   "days_ill": 2.26,
+   "vaccinated": 0.5
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Compartmental models (epidemiology)”, §The SIR model without birth and death",
+    "url": "https://en.wikipedia.org/wiki/Compartmental_models_(epidemiology)",
+    "quote": "s∞ = 1 − r∞ = s₀ e^{−R₀(r∞ − r₀)} (note that the infectious compartment empties in this limit). This transcendental equation has a solution in terms of the Lambert W function, namely s∞ = 1 − r∞ = −R₀⁻¹ W(−s₀ R₀ e^{−R₀(1−r₀)}). … The epidemic does not typically end because of a complete lack of susceptible individuals."
+   },
+   {
+    "cite": "Wikipedia, “Compartmental models (epidemiology)”, §The SIR model without birth and death",
+    "url": "https://en.wikipedia.org/wiki/Compartmental_models_(epidemiology)",
+    "quote": "dS/dt = −(β/N) I S, dI/dt = (β/N) I S − γ I, dR/dt = γ I, where S is the stock of susceptible population in unit number of people, I is the stock of infected in unit number of people, R is the stock of removed population (either by death or recovery) in unit number of people, and N is the sum of these three in unit number of people. … R₀ = β/γ, the so-called basic reproduction number"
+   }
+  ]
+ },
+ {
+  "key": "doubling",
+  "unit": "d",
+  "expected": 0.566538594905,
+  "measured": 0.567149975312,
+  "deviation": 0.0010791504982,
+  "tolerance": 0.01,
+  "derived": false,
+  "setting": {
+   "r0": 3.77,
+   "days_ill": 2.26,
+   "vaccinated": 0.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia (de), “SIR-Modell”, §Näherungen: Reduziere Zahl der Parameter",
+    "url": "https://de.wikipedia.org/wiki/SIR-Modell",
+    "quote": "Diese drei Parameter sind also A = αγ (bei dem anfänglich exponentiellen Wachstum entspricht A = ln 2/t_d mit t_d der Verdopplungszeit) … Setzt man I₀ = 0 und S₀ > ρ erhält man α = S₀/ρ − 1"
+   },
+   {
+    "cite": "Wikipedia, “Compartmental models (epidemiology)”, §The SIR model without birth and death",
+    "url": "https://en.wikipedia.org/wiki/Compartmental_models_(epidemiology)",
+    "quote": "dS/dt = −(β/N) I S, dI/dt = (β/N) I S − γ I, dR/dt = γ I, where S is the stock of susceptible population in unit number of people, I is the stock of infected in unit number of people, R is the stock of removed population (either by death or recovery) in unit number of people, and N is the sum of these three in unit number of people. … R₀ = β/γ, the so-called basic reproduction number"
+   }
+  ]
+ },
+ {
+  "key": "school",
+  "unit": "",
+  "expected": 298.0,
+  "measured": 286.866290188,
+  "deviation": 0.0373614423215,
+  "tolerance": 0.06,
+  "derived": false,
+  "setting": {
+   "r0": 3.77,
+   "days_ill": 2.26,
+   "vaccinated": 0.0
+  },
+  "sources": [
+   {
+    "cite": "L. Grinsztajn, E. Semenova, C. C. Margossian, J. Riou, “Bayesian workflow for disease transmission modeling in Stan”, Statistics in Medicine 40 (2021) 6209–6234 (doi:10.1002/sim.9164), as the Stan case study, §1 Simple SIR, Data",
+    "url": "https://mc-stan.org/learn-stan/case-studies/boarding_school_case_study.html",
+    "quote": "There were 763 male students who were mostly full boarders and 512 of them became ill. The outbreak lasted from the 22nd of January to the 4th of February. It is reported that one infected boy started the epidemic, which spread rapidly in the relatively closed community of the boarding school. … ##         date in_bed convalescent … ## 6 1978-01-27    298           17"
+   },
+   {
+    "cite": "L. Grinsztajn, E. Semenova, C. C. Margossian, J. Riou, “Bayesian workflow for disease transmission modeling in Stan”, Statistics in Medicine 40 (2021) 6209–6234 (doi:10.1002/sim.9164), as the Stan case study, §Fitting the model in R",
+    "url": "https://mc-stan.org/learn-stan/case-studies/boarding_school_case_study.html",
+    "quote": "t0 = 0 … #initial conditions i0 <- 1 s0 <- N - i0 r0 <- 0"
+   }
+  ]
+ },
+ {
+  "key": "textbook",
+  "unit": "",
+  "expected": 730.0,
+  "measured": 743.674311568,
+  "deviation": 0.0187319336543,
+  "tolerance": 0.03,
+  "derived": false,
+  "setting": {
+   "r0": 3.77,
+   "days_ill": 2.26,
+   "vaccinated": 0.0
+  },
+  "sources": [
+   {
+    "cite": "M. Y. Li, “An Epidemic Enigma: Challenges in Modeling the Influenza Epidemic in a Boarding School”, abstract, Canadian Mathematical Society Summer Meeting, Ottawa, June 2023",
+    "url": "https://www2.cms.math.ca/Reunions/ete23/abs/pdf/mmi-ml.pdf",
+    "quote": "What the modeling examples failed to check is that the final size, which is the total number or percentage of infected people during the epidemic, predicted by the calibrated models (close to 730 students or 96%) hugely overestimated the final size given in the BMJ paper (512 students or 67%)."
+   },
+   {
+    "cite": "K. K. Avilov, Q. Li, L. Lin, H. Demirhan, L. Stone, D. He, “The 1978 English boarding school influenza outbreak: where the classic SEIR model fails”, J. R. Soc. Interface 21 (2024) 20240394, read from the accepted version at the Hong Kong Polytechnic University",
+    "url": "https://doi.org/10.1098/rsif.2024.0394",
+    "quote": "SIR and SEIR models with a completely naïve starting population (R_{t=0} = 0, the typical approach) fail to approximate the attack rate: they converge to a nearly-100% attack rate"
+   }
+  ]
+ }
+]

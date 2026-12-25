@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "meander": {
+      "at": {
+        "river": "Felülről nézve a síkvidéki folyó hurkot hurok után rajzol. Mellette gyakran íves tavak fekszenek: holtágak, amelyeket maga vágott le.",
+        "page": "Itt egy majdnem egyenes folyónak kis kanyart ad, és egy számítási modellben legfeljebb 300 évet hagy eltelni."
+      },
+      "view_river": "A folyó felülről, halványabban a levágott hurkok",
+      "view_chart": "Mennyivel lesz hosszabb a folyó a völgynél az évek során",
+      "view_growth": "Milyen gyorsan nőnek vagy simulnak el az enyhe kanyarok a hosszuk szerint",
+      "scene": {
+        "year": "{{year}}. év",
+        "downstream": "folyásirány"
+      },
+      "play": {
+        "title": "Hagyja vándorolni a folyót",
+        "hint": "Hagyja futni az éveket, vagy ugorjon 50 évet előre; {{most}} év után vége. Minden új beállítás a 0. évben kezdődik újra.",
+        "leap": "+{{years}} év",
+        "start": "Így indul a folyó",
+        "start_one": "egy kanyar",
+        "start_crooked": "kissé görbe",
+        "start_even": "egyforma kanyarok",
+        "size": "Az első kanyarok magassága",
+        "size_hint": "Ennyire tér el a folyó eleinte az egyenestől; a „kissé görbe” esetben csak nagyjából. A kis kanyaroknak több idő kell, de az oldal folyójában 5 m is elég.",
+        "bends": "Kanyarok a völgyben",
+        "bends_hint": "12 km völgyön; egy bal és egy jobb kanyar együtt számít egynek. 5-nél az oldal folyójában majdnem a leggyorsabban nőnek, 100 m magasságnál pedig 10-től eleinte ellaposodnak.",
+        "width": "A folyó szélessége",
+        "width_hint": "Ebben a modellben a széles folyó gyorsabban vándorol, és hamarabb levágja hurkait. A leggyorsabban növő kanyarok hosszát a szélesség egymagában nem változtatja meg.",
+        "depth": "A folyó mélysége",
+        "depth_hint": "Mélyebb vízben a meder kevésbé fékez: a kanyar lejjebb is érződik, és a modellben a kanyarok hosszabbak lesznek.",
+        "caption": "Egy másodperc {{years}} év. A folyó méretarányos szélességgel van rajzolva; halványabban a levágott hurkok. A kiszámított 12 km-es völgyszakasz balra és jobbra ismétlődik.",
+        "status": {
+          "straight": "{{years}}. év: a folyó majdnem egyenesnek látszik.",
+          "curved": "{{years}}. év: a folyó ide-oda leng, hossza a völgy hosszának {{times}}-szorosa.",
+          "meandering": "{{years}}. év: a folyó meanderezik, hossza a völgy hosszának {{times}}-szorosa.",
+          "cut_one": "Egy hurkot már levágott.",
+          "cut_many": "{{count}} hurkot már levágott.",
+          "even_grow": "A {{length}} m-es kanyarok itt évi {{percent}} %-kal nőnek, amíg enyhék.",
+          "even_fade": "A {{length}} m-es kanyarok itt évi {{percent}} %-kal laposodnak, amíg enyhék."
+        },
+        "sinuosity": "Folyóhossz / völgyhossz",
+        "length": "A folyó hossza",
+        "belt": "A meanderöv szélessége",
+        "cut_offs": "Levágott hurkok",
+        "fastest": "Ilyen hosszú kanyarok nőnek leggyorsabban",
+        "widths": "Folyószélességben",
+        "growth": "Növekedésük, amíg enyhék",
+        "percent": "% évente",
+        "drift": "Vándorlásuk lefelé",
+        "per_year": "m/év",
+        "shortest": "A rövidebb kanyarok elsimulnak",
+        "memory": "Eddig érződik egy kanyar"
+      },
+      "chart": {
+        "caption": "Hányszor olyan hosszú a folyó, mint a völgy. A görbe a kanyarokkal emelkedik, és minden levágott hurokkal esik. Szaggatva: 1,5-től nevezik a folyót meanderezőnek.",
+        "axis_times": "Folyóhossz / völgyhossz",
+        "axis_years": "év"
+      },
+      "trick": {
+        "caption": "Az oldal folyója: milyen gyorsan nőnek az enyhe kanyarok aszerint, milyen hosszú egy bal és egy jobb kanyar együtt. Szaggatva a győztes hossz.",
+        "axis_growth": "Növekedés, % évente",
+        "axis_length": "A kanyarok hossza, km",
+        "fastest": "Leggyorsabb",
+        "grow": "a vonal fölött: nőnek",
+        "fade": "alatta: elsimulnak"
+      },
+      "model": {
+        "water": "A kanyar külső ívén gyorsabban folyik a víz, és ott elhordja a partot. Közben a fenéken a belső oldal felé áramlik, ahol homok és kavics marad vissza. Így az egész folyó kifelé mozdul, szélessége pedig nagyjából megmarad.",
+        "rate": "Ilyen gyorsan mozdul oldalra a folyó. Minél szűkebb a kanyar, annál nagyobb a görbülete. A modellben a helybeli kanyar mínusz eggyel, a feljebb fekvők átlaga 2,5-del számít, a közeliek jobban, mint a távoliak. Hosszú, egyenletes kanyarban 1,5 marad, és a folyó kifelé mozdul.",
+        "memory": "Ennyivel lejjebb érződik még a kanyar, bő harmadára csökkenve. Ekkora távolságon fékezi le a meder a féloldalas áramlást. Az oldal 6 m mély folyójában ez 273 m.",
+        "growth": "Enyhe, egyforma kanyarokra a szabály kiszámítható: évente ugyanakkora arányban nőnek. Ha σ negatív, elsimulnak.",
+        "fastest": "A leggyorsabban növő kanyarok hossza, és a határ, amely alatt mind elsimul. Az oldal folyójában 2248 m és 1399 m. A modellben mindkettő csak attól függ, meddig érződik egy kanyar, vagyis a mélységtől és a súrlódástól.",
+        "widths": "2248 m ennek a folyónak 11,2 szélessége. Valódi folyókon Leopold és Langbein 10–14 szélességet talált, átlagosan 11-et. Valódi folyókon a hossz a szélességgel nő; a modellben csak a mélységtől és a súrlódástól függ. A jó egyezés ezért a választott folyón múlik: ugyanilyen szélességnél és 10 m mélységnél a modell 18,7-et adna.",
+        "sinuosity": "Mennyire kanyarog a folyó: a hossza osztva a völgyével. Az egyenesé 1; 1,5-től nevezik meanderezőnek.",
+        "oxbow": "Ha egy hurok nyaka túl keskeny lesz, a folyó áttöri, gyakran árvízkor, és a rövidebb utat választja. A régi hurok végei feltöltődnek, és íves tó marad: holtág.",
+        "to_teacup": "A fenéken befelé tartó áramlás, kicsiben:",
+        "to_washboard": "Itt is egy kis egyenetlenség nő magától mintázattá:"
+      },
+      "computed": {
+        "points": "A folyó pontok lánca, nagyjából 50 méterenként egy, a két part között középen. Minden pontban a rajta és két szomszédján átmenő kör adja a görbületet.",
+        "chain": "A feljebb fekvő kanyarok átlagához nem kell az egész folyót összegezni: minden pont az előzőtől veszi át, kissé gyengítve, és hozzáadja a saját görbületét.",
+        "step": "Ezután minden pont a folyóra merőlegesen mozdul, évente 25-ször. Minél hosszabb a folyó, annál kisebb az esése, és annál lassabb minden; így számol az a program is, amelyet az oldal követ.",
+        "neck": "Ha a folyó két helye középtől középig két folyószélességnél közelebb kerül, a köztük lévő hurok levágódik.",
+        "chosen": "A modell Alan Howardé és Thomas Knutsoné (1984); a számítás Zoltan Sylvester nyílt meanderpy programját követi, annak példafolyójával: 200 m széles, 6 m mély, súrlódási tényezője 0,011, k = évi 60 m. Az oldal évei ettől a k-tól függnek; ahol a part szilárdabb, minden tovább tart.",
+        "left_out": "Kimaradt: maga a víz, amelyet a szabály helyettesít; az árvizek és az átvágások, amelyeket a széles hurkokon át vájnak; a kemény és a puha partok; a völgy széle; a holtágak feltöltődése. A kezdeti beállításokkal a modellben a hurkok 300 év alatt 31 folyószélességre terjednek; a valódi meanderövek jellemzően 15–18 szélességűek. Howardnál és Knutsonnál a nagyon szűk kanyarok ismét lassabban vándoroltak; újabb mérések az Amazonas medencéjében ezt nem találták, az oldal ezeket követi. Ami jobbra kifolyik, balról visszajön."
+      },
+      "sweet": {
+        "push": "Az egyenes folyó olyan, mint a hegyére állított ceruza: lehetséges, de nem sokáig. A legkisebb kanyar is a külső partnak tereli a gyors vizet. Ott elhordja a földet, a kanyar megnő, és még jobban eltéríti a vizet. Ebben a modellben egyetlen, 100 m-es kanyarból – ez a folyó szélességének fele – 76 év után meanderek lesznek, és valamivel több mint 100 év után levágódik az első hurok.",
+        "memory": "Miért lesz minden hurok nagyjából egyforma méretű? A modellben azért, mert a víz nem felejti el azonnal a kanyart. Ha bal és jobb túl sűrűn követi egymást, az utóhatásuk kioltja egymást, és a kis kanyarok elsimulnak. A nagyon hosszúak olyan enyhék, hogy alig hatnak. A kettő között van egy hossz, amely a leggyorsabban nő. Ezen utóhatás nélkül a legkisebb törések nőnének a leggyorsabban.",
+        "never": "Próbálja ki 12 egyforma, 100 m magas kanyarral: elsimulnak, és 50 év után a folyó egyenesnek tűnik. 300 év után mégis kanyarog, mert a számítás parányi pontatlanságai is elegendők. A természetben elég bármilyen akadály, amelyet a véletlen a folyó útjába tesz."
+      },
+      "symbols": {
+        "v": "a folyó oldalirányú sebessége, jobbra pozitív",
+        "k": "milyen könnyen enged a part",
+        "W": "a folyó szélessége",
+        "C": "görbület, egy osztva a kanyar sugarával; bal kanyarban pozitív, jobb kanyarban negatív",
+        "Cbar": "felfelé átlagolt görbület",
+        "s": "hely a folyó mentén, lefelé",
+        "xi": "távolság felfelé",
+        "ell": "távolság, ameddig a kanyar érződik",
+        "D": "a folyó mélysége",
+        "Cf": "a meder súrlódási tényezője",
+        "sigma": "az enyhe kanyarok növekedése",
+        "q": "a kanyarok hullámszáma",
+        "lambda": "egy bal és egy jobb kanyar együttes hossza",
+        "lmax": "a leggyorsabban növő kanyarok hossza",
+        "l0": "hossz, amely alatt a kanyarok elsimulnak",
+        "S": "kanyargósság (szinuozitás)",
+        "L": "a folyó hossza",
+        "Lv": "a völgy hossza",
+        "Cbari": "átlagolt görbület az i pontban",
+        "Ci": "görbület az i pontban, bal kanyarban pozitív, jobb kanyarban negatív",
+        "di": "távolság az előző ponttól",
+        "xi_point": "az i pont helye a térképen",
+        "ni": "a folyóra merőleges irány, folyásirányba nézve jobbra",
+        "vi": "sebesség az i pontban",
+        "dt": "időlépés, 1/25 év"
+      }
+    },
+    "checks": {
+      "cases": {
+        "meander": {
+          "memory": {
+            "title": "Eddig érződik egy kanyar: 273 m",
+            "setting": "Egy 100 m-es kanyar, a folyó 200 m széles és 6 m mély, 0. év.",
+            "reads": "A mélység osztva a súrlódási tényező kétszeresével.",
+            "why": "Azt a hosszt ellenőrzi, amelytől a modellben minden más függ. 6 m osztva 0,022-del 273 m."
+          },
+          "widths": {
+            "title": "Körülbelül tizenegy folyószélességnyi kanyarok",
+            "setting": "Egy 100 m-es kanyar, a folyó 200 m széles és 6 m mély, 0. év.",
+            "reads": "A leggyorsabban növő kanyarok hossza osztva a folyó szélességével.",
+            "why": "A modellt valódi folyókkal veti össze: 10–14 szélesség, átlagosan 11. Az eredmény 11,2, de csak ennél a mélységnél és súrlódásnál; ez nem bizonyítja a modellt."
+          },
+          "sine": {
+            "title": "Szinuszgörbe: 1,216-szor olyan hosszú",
+            "setting": "5 egyforma, 382 m magas kanyar, a folyó 200 m széles és 6 m mély, 0. év.",
+            "reads": "A sin x görbe hossza osztva az egyenes távolsággal.",
+            "why": "Azt ellenőrzi, hogyan méri az oldal a folyó hosszát. Pontjai 50 m-re vannak egymástól, ezért 0,02 %-kal rövidebb."
+          },
+          "grows": {
+            "title": "A 2400 m-es kanyarok nőnek: 10 m-ből 29 m lesz",
+            "setting": "5 egyforma, 5 m magas kanyar, a folyó 200 m széles és 6 m mély, 20 év után.",
+            "reads": "A bal szélső ponttól a jobb szélsőig, kezdettől évi 5,5 %-os növekedéssel.",
+            "why": "A lépésenkénti számítást veti össze a kiszámított szabállyal. 1 % megengedett, mert a pontok 50 m-re vannak egymástól.",
+            "step": "Egyetlen olvasott forrás sem adja meg ezt a képletet. A program szabályából következik enyhe szinuszhullámra: a görbület q²-szer a magasság, és a felfelé vett átlag ebből 1/(1 + q²ℓ²) részt hagy a kanyarral egy ütemben."
+          },
+          "fades": {
+            "title": "Az 1000 m-es kanyarok elsimulnak: 40 m-ből 7 m lesz",
+            "setting": "12 egyforma, 20 m magas kanyar, a folyó 200 m széles és 6 m mély, 10 év után.",
+            "reads": "A bal szélső ponttól a jobb szélsőig, kezdettől évi 15,9 %-os csökkenéssel.",
+            "why": "Azt ellenőrzi, hogy a túl rövid kanyarok eltűnnek. Egy bal és egy jobb kanyarra csak 20 pont jut, ezért 3 % megengedett.",
+            "step": "Egyetlen olvasott forrás sem adja meg ezt a képletet. A program szabályából következik enyhe szinuszhullámra: a görbület q²-szer a magasság, és a felfelé vett átlag ebből 1/(1 + q²ℓ²) részt hagy a kanyarral egy ütemben."
+          },
+          "drift": {
+            "title": "A kanyarok vándorolnak: évi 40 m",
+            "setting": "Egy 100 m-es kanyar, a folyó 200 m széles és 6 m mély, 0. év.",
+            "reads": "A leggyorsabban növő enyhe kanyarok sebessége lefelé.",
+            "why": "Az utóhatás másik következményét ellenőrzi: csak a tetőpont után nyom a legerősebben, így a kanyar lefelé tolódik.",
+            "step": "Egyetlen olvasott forrás sem adja meg ezt a képletet. Ugyanabból a szabályból következik: az átlagnak a kanyartól negyed hullámmal lemaradó része eltolja, nem pedig növeli a kanyart. Ellenőrzésül itt az átlag integrálként van kiszámítva, nem a képlettel."
+          }
+        }
+      },
+      "symbols": {
+        "meander_k": "milyen könnyen enged a part",
+        "meander_W": "a folyó szélessége",
+        "meander_ell": "távolság, ameddig a kanyar érződik",
+        "meander_D": "a folyó mélysége",
+        "meander_Cf": "a meder súrlódási tényezője",
+        "meander_sigma": "az enyhe kanyarok növekedése",
+        "meander_q": "a kanyarok hullámszáma",
+        "meander_lmax": "a leggyorsabban növő kanyarok hossza",
+        "meander_S": "kanyargósság (szinuozitás)",
+        "meander_x": "szög a szinuszgörbében",
+        "meander_B": "a meanderöv szélessége",
+        "meander_a": "a kanyarok kezdeti magassága",
+        "meander_t": "idő",
+        "meander_c": "a kanyarok sebessége lefelé"
+      }
+    }
+  }
+}

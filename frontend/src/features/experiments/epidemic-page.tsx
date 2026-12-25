@@ -10,6 +10,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
 import { EpidemicComputed, EpidemicModel, EpidemicTrick } from "./epidemic-sections";
 import { CourseView, SchoolView } from "./epidemic-views";
+import { CHECKS } from "./checks/epidemic";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
@@ -68,6 +69,7 @@ export function EpidemicPage() {
   return (
     <ExhibitFrame
       exhibit="epidemic"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.epidemic.at.school")}</p>

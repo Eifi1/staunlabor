@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "rijke": {
+      "at": {
+        "tubes": "Upright tubes stand side by side, open at the top and the bottom. In each sits a wire grid, heated electrically until it glows. Each tube howls at a tone of its own, by its length – an organ played by hot air.",
+        "grid": "With the grid a quarter of the tube's length above its lower end, the tube howls for as long as the grid is hot. With the grid in the middle or in the upper half, the tube stays silent, however brightly the grid glows. Where must it sit, and why there?"
+      },
+      "view": "The tube upright with the heated grid, the cool air below it and the warm air above; beside it the standing wave, pressure and the air's motion. The grid can be moved.",
+      "play": {
+        "title": "Move the grid",
+        "hint": "Slide the hot grid up or down the tube, in the drawing or with the slider. Where does the tube howl, where does it stay silent?",
+        "grid": "Height of the grid",
+        "grid_hint": "How high the grid sits above the tube's lower end. The ticks mark a quarter and a half of the length. The page computes no higher than three quarters.",
+        "heat": "Heat the grid",
+        "heat_hint": "The grid glows and warms the air flowing through it. Switched off, the tube falls silent.",
+        "warming": "Warming of the air",
+        "warming_hint": "How much warmer the air leaves the grid than it came. More warmth draws more air through the tube and takes more heater power.",
+        "sound_hint": "Plays the tube's tone as a pure sine, as strong as the drawn swing is.",
+        "volume": "Volume",
+        "caption": "The tube upright, drawn wider than it is. Below, cool air (blue) flows to the grid; above, the warm air (orange) rises, drawn ten times slower than it flows. On the right the standing wave, slowed down as a strobe lamp would show it: the pressure swings most in the middle, the air most at the ends. The swing grows and fades at the computed rate; how loud the tube gets, the page does not compute.",
+        "pressure": "Pressure",
+        "motion": "Air",
+        "tone": "Tone",
+        "growth": "Growth rate",
+        "power": "Heater power",
+        "draft": "Draft",
+        "verdict": "The tube howls with the grid between {{lowest}} and {{highest}} cm above its lower end, most strongly at {{best}} cm, a little over a quarter of its length. In the middle and above it stays silent, however hard you heat.",
+        "verdict_none": "At this warming the tube howls nowhere: the heat drives the swing more weakly than the losses damp it. Heat harder – though in the upper half it stays silent even then.",
+        "onset": "Warming needed here",
+        "onset_w": "Heater power for it",
+        "tenfold": "Ten times stronger in"
+      },
+      "chart": {
+        "rate": "Rate",
+        "place": "Height of the grid",
+        "drive": "Drive by the heat",
+        "losses": "Losses",
+        "sounds": "Here the tube howls",
+        "here": "You are here",
+        "caption": "How strongly the heat drives the swing, over the grid's height, at {{warming}} K of warming. Where the drive beats the losses (dashed), the tube howls: the shaded area. In the upper half it is negative, and there the heat damps."
+      },
+      "change": {
+        "title": "Change the tube",
+        "hint": "Another tube, another room.",
+        "length": "Length of the tube",
+        "length_hint": "A longer tube sounds lower. It is also harder to drive: the heat comes a fixed time late, and that is a smaller share of its slower swing.",
+        "diameter": "Diameter",
+        "diameter_hint": "A wider tube sounds a little lower, as its end correction grows, and needs more power for the same warming. The tube stays at least five times as long as it is wide.",
+        "air": "Temperature of the air",
+        "air_hint": "The air in the room and in the tube. Warmer, the tube sounds higher, with the square root of the absolute temperature.",
+        "losses": "Losses",
+        "losses_hint": "How fast a swing dies without heat: by friction at the wall and by the sound the open ends send out. The page takes 10 per second, its own choice.",
+        "tone": "Tone",
+        "end": "End correction per end",
+        "onset": "Warming needed at a quarter",
+        "onset_w": "Heater power for it"
+      },
+      "model": {
+        "intro": "A tube open at the top and the bottom is an organ pipe. At its lowest tone half a wave swings between its ends. The pressure swings most in the middle and hardly at the open ends, where the outside air is. The air itself swings up and down most at the ends, and not at all in the middle.",
+        "tone": "The tone of an open pipe: half a wave over the length L′. The pressure's node lies a little outside each end, 0.6133 radii (Levine and Schwinger). Rijke's own tube, 80 cm long and 3.5 cm wide, at 20 °C: 343.2 m/s, 1.07 cm more at each end, 208.9 Hz. Without the end correction it would be 214.5 Hz: the correction lowers the tone by 2.6 %. From 0 °C to 40 °C the tone rises 7.1 %, from 201.7 to 215.9 Hz.",
+        "rayleigh": "Why does the tube howl? Lord Rayleigh: heat given to the air at the moment of its greatest compression drives the swing; given at the moment of greatest rarefaction, it damps it. The hot grid gives off the more heat, the faster fresh, cool air flows past it. The draft carries the air steadily upwards, the swing rocks it up and down: the heat swings with it, a little late. That delay brings part of the heat into step with the pressure.",
+        "drive": "How fast the heat drives the swing, per second. The last factor is pressure times the air's motion at the grid: positive below, nought in the middle, where the air does not swing, negative above, where the heat damps. It is greatest 5.4 mm below a quarter of the length, at 19.5 cm; the end corrections move it down.",
+        "losses": "Without heat every swing dies away: the air rubs on the wall, and the open ends send out sound. The page puts all of it into one rate δ, 10 per second, its own choice.",
+        "growth": "Where the drive beats the losses, a whisper of sound grows by itself, and the tube howls.",
+        "numbers": "With the grid warming the air by 500 K, Rijke's tube howls with the grid between 11.3 and 30.0 cm, most strongly at 20.9 cm. At 20 cm the sound grows at 3.2 per second and is ten times stronger in 0.72 s; the heater gives 1030 W there, about the kilowatt Rijke needed. At 800 K the zone reaches from 6.8 to 33.9 cm; below 353 K the tube does not howl at 20 cm at all. In the middle the heat drives nothing, above it damps: at 60 cm every swing dies at 32.8 per second."
+      },
+      "symbols": {
+        "f": "the tube's tone",
+        "c": "speed of sound in the tube's air",
+        "l": "length of the tube",
+        "l_eff": "length with the end corrections",
+        "r": "radius of the tube",
+        "theta": "temperature of the air",
+        "drive": "drive by the heat",
+        "omega": "angular frequency of the tone",
+        "tau": "delay of the heat behind the air's motion",
+        "warming": "warming of the air at the grid",
+        "room": "temperature of the air, absolute",
+        "x": "height of the grid above the lower end",
+        "end": "end correction per end",
+        "growth": "growth rate: positive, the sound grows; negative, it dies",
+        "losses": "losses: how fast a swing dies without heat",
+        "draft": "speed of the cool air rising to the grid",
+        "discharge": "discharge coefficient, 0.65",
+        "gravity": "gravitational acceleration",
+        "column": "height of the warm column of air above the grid",
+        "power": "heater power",
+        "rho": "density of the room's air",
+        "cp": "heat capacity of air at constant pressure",
+        "area": "cross-section of the tube",
+        "heat": "the grid's heat: its swing and its mean",
+        "swing": "swing of the air's speed at the grid",
+        "t": "time",
+        "wire": "diameter of the wire, 0.5 mm",
+        "s": "eigenvalue of the swing: its real part the growth, its imaginary part the angular frequency",
+        "k": "strength of the coupling between heat and swing",
+        "a": "drawn swing, as a share of its full size"
+      },
+      "computed": {
+        "system": "Computed in your browser, with the same formulas as the site's engine. The tube's tone is one of its natural modes; the heat shifts that mode's eigenvalue, and when its real part turns positive, the swing grows. What brings the heat to the grid is the draft.",
+        "draft": "The warm column of air above the grid, h tall, draws air in at the bottom like a chimney (the stack effect, with C = 0.65). The heater gives that air its warmth. A grid sitting lower has a taller column above it, draws more air through and needs more power for the same warming: at 500 K, 1190 W at the very bottom, 1030 W at 20 cm, 595 W at 60 cm. At 20 cm the air rises at 1.77 m/s.",
+        "lag": "A wire's heat grows with the square root of the speed of the air flowing round it (King's law): when the speed swings by a share, the heat swings by half of it. It follows late, by τ = 0.2 d/ū (Lighthill); the wire is 0.5 mm thick, the page's own choice. At 20 cm and 500 K that is 4.2° of a swing – little, but enough.",
+        "root": "Taken over the tube's lowest mode, this gives an equation for s with a root near iω: its imaginary part is the tone, its real part the growth. To first order the real part is exactly the drive D above; the exact root, found by Newton's method, differs from it by less than a part in a thousand at 20 cm.",
+        "swell": "How loud the tube gets, the model does not say, for it is linear. So the drawn swing a grows at the rate g from a noise of a thousandth and is held at its full size, the simplest form of a swing that starts by itself; or it dies at g. Both are closed formulas, so every frame is exact, however long it lasts.",
+        "drawing": "The drawing shows the tube wider than it is and the standing wave slowed down, as a strobe lamp just off the tone would show it; the air flows ten times slower than it would.",
+        "left_out": "Left out: the warm air above the grid, which raises a real tube's tone and moves its best place – the page takes the whole tube at the room's temperature; the part of the heat in step with the air's motion, which shifts the tone as well; the wall cooling the warm air; the losses as one single rate; the grid's resistance to the draft and its heat lost by conduction and radiation; how loud the tube gets (Heckl found that the heat no longer answers linearly once the air swings by a third of the draft); the tube's higher tones. The page computes nothing above three quarters of the height: there the warm column is so short that the draft nearly stops."
+      },
+      "sweet": {
+        "trick": "The trick: the grid needs two things at once. The air must swing there, so that its heat swings – most at the ends. And the pressure must swing there, so that the heat can drive it – most in the middle. The product of the two is greatest at a quarter. In the upper half the air swings against the pressure: there the heat comes at the wrong moment and damps.",
+        "numbers": "So the grid's place is not critical as long as it sits in the lower half: at 500 K, Rijke's tube howls from 11.3 to 30.0 cm. On the page the best place is at 20.9 cm, 4.5 % above the quarter, because higher up the draft is weaker and the heat comes a little later.",
+        "sources": "Rijke found it in 1859 with a glass tube about 0.8 m long and 3.5 cm across, the gauze about 20 cm from the end; heated electrically it took about 1 kW. Lord Rayleigh explained it with his criterion. With 1 kW at 20 cm, the page's grid warms the air by 488 K, and the sound grows at 2.9 per second."
+      },
+      "trick": {
+        "pressure": "Pressure",
+        "motion": "Air's motion",
+        "product": "Pressure × air's motion",
+        "share": "Share of the greatest",
+        "place": "Height in the tube",
+        "caption": "How strongly the pressure and the air swing in the lowest mode, over the height in the tube, and their product (dashed): positive below, greatest at a quarter, nought in the middle, negative above."
+      }
+    },
+    "checks": {
+      "cases": {
+        "rijke": {
+          "tone": {
+            "title": "The tone of Rijke's tube",
+            "setting": "Rijke's tube, 80 cm long and 3.5 cm wide, at 20 °C.",
+            "reads": "A pipe open at both ends holds half a wave along its length; its open ends are nodes of the pressure. A pipe of finite width acts a little longer, 0.6133 radii at each end (Levine and Schwinger). At 20 °C sound travels at 343.2 m/s.",
+            "why": "Checks the tone the page plays: 208.90 Hz against 208.89 Hz by hand. The table's 343.2 m/s is the page's 343.215 m/s, rounded."
+          },
+          "warm": {
+            "title": "A warmer room",
+            "setting": "Rijke's tube at 40 °C instead of 0 °C.",
+            "reads": "The speed of sound in dry air grows with the square root of the absolute temperature, c ≈ 331.32 m/s × √(1 + θ/273.15), and a pipe's tone with it.",
+            "why": "Checks how the tone rises with the temperature: from 0 °C to 40 °C by √(313.15/273.15) = 1.0707, exactly as by hand."
+          },
+          "middle": {
+            "title": "The grid in the middle",
+            "setting": "Rijke's tube, the grid at 40 cm, in the middle, warming the air by 500 K.",
+            "reads": "In the middle the lowest mode has its greatest pressure, but the air does not swing there. A heat source in the middle feels no swing of the air, its heat does not swing, and it can neither drive nor damp the sound.",
+            "why": "Checks the nought in the middle: the page's drive is nought there, but for the last digit of sin(π)."
+          },
+          "quarter": {
+            "title": "The best place",
+            "setting": "Rijke's tube, warming the air by 500 K.",
+            "reads": "Rayleigh's criterion: heat given at the moment of greatest compression drives the swing. With the heat following the air's swing a little late, the product of pressure and heat is greatest at about a quarter of the length.",
+            "why": "Checks where the page finds the grid best: at 20.9 cm instead of 20.0 cm, 4.5 % above. The sources say \"about\" a quarter. The end corrections move the place 5.4 mm down, the draft 1.4 cm up: higher up it is weaker, and the heat comes later. So the case allows 5 %."
+          },
+          "upper": {
+            "title": "The upper half",
+            "setting": "Rijke's tube, the grid at 60 cm, warming the air by 800 K.",
+            "reads": "With the grid in the upper half the tube is silent. Move a flame up into the tube from below and the sound grows until about a quarter of the way, then falls off, and from the middle on it is gone.",
+            "why": "Checks the silent half: the page reads the growth at 60 places from the middle up to three quarters and at 40 warmings from 20 to 800 K – nowhere does the tube howl."
+          },
+          "rijke": {
+            "title": "Rijke's own tube",
+            "setting": "Rijke's tube, the grid at 20 cm, heated with 1 kW: the air warmed by 488 K.",
+            "reads": "Rijke used a glass tube about 0.8 m long and 3.5 cm across, a wire gauze about 20 cm from one end, in the lower half. Heated electrically it took about 1 kW, and the sound went on.",
+            "why": "Checks that Rijke's tube howls with his heater: with 1 kW the page's sound grows at 2.9 per second, and it howls from 678 W.",
+            "step": "The losses of 10 per second and the 0.5 mm wire are the page's own choice, so the case checks the order of magnitude, not the watt."
+          }
+        }
+      },
+      "symbols": {
+        "rijke_f": "the pipe's tone",
+        "rijke_n": "number of the mode, 1 for the lowest",
+        "rijke_v": "speed of sound",
+        "rijke_L": "length of the tube",
+        "rijke_Lp": "length with the end corrections",
+        "rijke_r": "radius of the tube",
+        "rijke_c": "speed of sound in dry air",
+        "rijke_theta": "temperature of the air",
+        "rijke_I": "Rayleigh's integral: pressure times the heat's swing, averaged over a swing",
+        "rijke_T": "time of one swing",
+        "rijke_p": "swing of the pressure",
+        "rijke_q": "swing of the heat given off",
+        "rijke_u": "swing of the air's speed",
+        "rijke_tau": "the heat's delay",
+        "rijke_x": "height of the grid above the lower end",
+        "rijke_count": "number of places where the tube howls",
+        "rijke_P": "heater power",
+        "rijke_g": "growth rate of the sound"
+      }
+    }
+  }
+}

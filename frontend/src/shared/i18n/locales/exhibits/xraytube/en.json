@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "xraytube": {
+      "at": {
+        "tube": "A tube without air. On the left a wire glows and gives off electrons. A voltage of many thousand volts pulls them to the right until they hit a piece of metal, the anode.",
+        "picture": "Where they land, the metal gets hot. A small part of the energy leaves as X-rays. Going down, they meet a sheet of aluminium, then a part of a body with a bone in it, and last a film.",
+        "you": "You set the voltage and choose the metal. See which rays are made and how the bone stands out from the flesh."
+      },
+      "view_scene": "An X-ray tube from the side: electrons fly from the glowing wire to the slanted anode, rays go through the filter and the body to the film. Beside it the picture from above",
+      "view_chart": "Spectrum: the rays' energy over the energy of a single ray, as made in the metal and behind the filter",
+      "view_trick": "Spectra of tungsten at 60, 100 and 140 kV. The end moves with the voltage, the lines stay where they are and are missing at 60 kV",
+      "view": {
+        "wire": "Glowing wire",
+        "anode": "Anode: {{metal}}",
+        "heat": "Heat: {{heat}} J of 1000 J",
+        "rays": "Rays: {{rays}} J",
+        "filter": "{{mm}} mm aluminium",
+        "limb": "Body: {{cm}} cm",
+        "film": "Film",
+        "picture": "The picture",
+        "contrast": "Bone: {{share}}% less"
+      },
+      "chart": {
+        "caption": "Outline: what is made in the metal. Filled: what the filter lets through. Each step is 1 keV wide, its height is the energy in it. Peaks that touch the top are cut off.",
+        "end": "End at {{kev}} keV",
+        "line": "Line {{kev}} keV",
+        "axis": "Energy of one ray, keV"
+      },
+      "play": {
+        "title": "Make X-rays",
+        "hint": "Move the voltage from 60 to 100 kV. What moves in the spectrum, and what is new?",
+        "caption": "Not to scale, and with far more rays per electron than in reality. How many end in the filter, in the body or on the film follows from the calculation. The picture is always exposed so that the flesh is equally dark.",
+        "metal": "Metal of the anode",
+        "voltage": "Voltage",
+        "voltage_hint": "Each electron has this many kiloelectronvolts (keV) when it hits. Medical pictures take about 20 to 150 kV.",
+        "filter": "Aluminium in the beam",
+        "filter_hint": "The sheet holds back mostly the soft rays, those with little energy.",
+        "limb": "Thickness of the body part",
+        "limb_hint": "1 cm of it is bone. Marked are 5 and 20 cm.",
+        "of_1000": "of 1000 J",
+        "metals": {
+          "tungsten": "Tungsten",
+          "molybdenum": "Molybdenum",
+          "copper": "Copper"
+        },
+        "status": {
+          "none": "{{metal}}: no ray above {{end}} keV, and no lines from the innermost shell. For those the electrons would have to bring more than {{edge}} keV.",
+          "barely": "{{metal}}: no ray above {{end}} keV, and hardly any lines. The electrons bring only a little more than the {{edge}} keV it takes.",
+          "lines": "{{metal}}: no ray above {{end}} keV. Lines as well, the strongest at {{line}} keV, because the electrons bring more than {{edge}} keV.",
+          "rough": "{{metal}}: no ray above {{end}} keV. Lines as well, the strongest at {{line}} keV. This far above the threshold of {{edge}} keV their strength is only an estimate."
+        },
+        "tiles": {
+          "heat": "Heat",
+          "brake": "Braking rays",
+          "line": "Rays in the lines",
+          "line_rays": "Rays in the lines per million electrons",
+          "shortest": "Shortest wave",
+          "mean": "Energy of a ray behind the filter, on average",
+          "filter": "Reaches the body",
+          "flesh": "Of that through the flesh",
+          "contrast": "Less behind the bone"
+        }
+      },
+      "model": {
+        "intro": "In the metal, electrons are turned aside and braked, mostly close to the atoms' nuclei. What an electron loses there can fly off as a ray: bremsstrahlung, German for braking radiation.",
+        "end": "An electron cannot give away more energy than it brings. The voltage therefore sets a sharp end. The more energy a ray has, the shorter its wave.",
+        "end_numbers": "At 100 kV each electron has 100 keV, and no wave is shorter than 12.4 picometres. A picometre is a trillionth of a metre.",
+        "kramers": "Kramers' law: the energy of the braking rays falls in a straight line down to the end. Added up, this is a share that grows with the voltage and with the number of protons in the nucleus.",
+        "kramers_numbers": "With tungsten at 100 kV, of 1000 J in this model 7.4 J become braking rays and 0.16 J lines. A good 992 J are heat. The rule's k, a millionth per kilovolt, is known only roughly: a series of measurements at Los Alamos found 0.22 to 0.74 millionths for tungsten.",
+        "knock": "A fast electron can also knock another one out of an atom's innermost shell. When one from further out moves in, the difference flies off as a ray. It differs from metal to metal and is always the same for one: a line.",
+        "moseley": "Moseley's law for the strongest line, called Kα: its energy grows with the square of the atomic number less one.",
+        "moseley_numbers": "For copper this gives 8.00 keV, and 8.05 are measured. For molybdenum it is 17.15 instead of 17.48 keV, for tungsten 54.4 instead of 59.3. For heavy atoms the formula is too simple, so the page draws with the measured values.",
+        "lines": "This many rays an electron gives on average for the lines. Below the threshold U_K there are none.",
+        "lines_numbers": "For tungsten the threshold is 69.5 kV. At 100 kV a million electrons give 259 such rays. For tungsten the formula agrees with Storm’s calculation of 1972 up to three times the threshold. That N₀ = 0.00103 holds for the other two metals too is assumed.",
+        "through": "Each centimetre takes the same share out of rays of one energy. Soft rays lose far more than hard ones.",
+        "filter_numbers": "At 100 kV, with 2.5 mm of aluminium, 42% of the rays' energy still reaches the body. The share of that energy in rays below 30 keV drops from 45 to 11%. Almost all these soft rays would otherwise stay in the body and add hardly anything to the picture.",
+        "contrast_numbers": "Bone holds much calcium and swallows more than flesh, most clearly with soft rays. With 5 cm at 50 kV, 72% less arrives behind the bone, at 100 kV still 40%. In return more gets through: with 20 cm at 100 kV a good six times as much of the beam as at 50 kV. Whoever takes a picture weighs the two.",
+        "real": "In reality the picture is flatter than here. Some of the rays are only turned aside in the body and still reach the film, in the wrong place. The page leaves that out, and it works out no dose either.",
+        "photoeffect": "It also works the other way round: a particle of light gives its energy to an electron.",
+        "bragg": "Copper's line makes crystals readable.",
+        "shielding": "Another page shows what stops radiation."
+      },
+      "computed": {
+        "system": "One differential equation is enough: on every bit of the way the same share disappears. For each energy its solution is an exponential function.",
+        "sum": "The rays are sorted by their energy into bins of 1 keV. Each bin goes through aluminium, flesh and bone on its own, then everything is added up.",
+        "table": "How strongly the materials weaken the rays stands in the tables of the American institute NIST. Between two energies the page reads on logarithmic scales. It counts from 5 keV up. Softer rays are taken as stuck in the tube.",
+        "left_out": "Left out are the rays the metal itself swallows again, the softer lines of the second shell, the ripple of the voltage and the direction of the rays. The film here simply counts the energy."
+      },
+      "sweet": {
+        "trick": "Two things are made at once. The voltage decides where the spectrum ends. The metal decides where the lines stand.",
+        "sixty": "At 60 kV tungsten's braking rays reach up to 60 keV, beyond the line at 59.3 keV. Yet the line is missing. First an electron has to get out of the innermost shell altogether, and that costs 69.5 keV."
+      },
+      "trick": {
+        "caption": "Tungsten without a filter at three voltages, all on the same scale, for equally many electrons. Dashed: the end."
+      },
+      "symbols": {
+        "E": "energy of one ray",
+        "e": "charge of an electron",
+        "U": "voltage of the tube",
+        "lambda": "shortest wave",
+        "h": "Planck's constant",
+        "c": "speed of light",
+        "w": "energy of the braking rays per electron, in each keV of the spectrum",
+        "k": "value from experience, 0.000001 per kilovolt",
+        "Z": "number of protons in the metal's nucleus",
+        "eta": "share of the electrons' energy that becomes braking rays",
+        "EK": "energy of the strongest line",
+        "ER": "energy that binds the electron in hydrogen, 0.0136 keV",
+        "N": "rays in the lines per electron",
+        "N0": "rays per electron at twice the threshold",
+        "UK": "threshold: voltage from which an electron is knocked out of the innermost shell",
+        "I": "what is left of the rays",
+        "I0": "what is there at the start",
+        "mu": "weakening per centimetre, depending on material and energy",
+        "x": "way in the material",
+        "W": "energy that arrives behind the flesh and behind the bone",
+        "Wi": "energy in bin i, as made in the metal",
+        "mus": "weakening in aluminium, flesh and bone",
+        "a": "thickness of the aluminium",
+        "d": "thickness of the body part",
+        "b": "thickness of the bone, 1 cm",
+        "C": "how much less arrives behind the bone"
+      }
+    },
+    "checks": {
+      "cases": {
+        "xraytube": {
+          "end": {
+            "title": "At 60 kV: no wave below 21 pm",
+            "setting": "Tungsten at 60 kV.",
+            "reads": "The law of Duane and Hunt: the shortest wave follows from the voltage alone.",
+            "why": "Checks the sharp end of the spectrum. The source rounds to 21 pm, its formula gives 20.66."
+          },
+          "share": {
+            "title": "Of 1000 J, 7.4 J become braking rays",
+            "setting": "Tungsten at 100 kV.",
+            "reads": "Voltage times number of protons times a millionth.",
+            "why": "Checks how little becomes rays. The source itself calls the rule approximate."
+          },
+          "nicholas": {
+            "title": "Measured at 40 kV: 3.9 J of 1000 J",
+            "setting": "Tungsten at 40 kV.",
+            "reads": "The share Nicholas worked out in 1930 from measurements by Rump.",
+            "why": "Checks the rule of thumb against a measurement. It gives 2.96 J, about a quarter less. The sources' numbers for its factor lie far apart."
+          },
+          "moseley": {
+            "title": "Copper's line after Moseley: 8.00 keV",
+            "setting": "Copper at 40 kV, without a filter.",
+            "reads": "Moseley's law with Z = 29 and the binding energy in hydrogen.",
+            "why": "Checks the formula by which elements could be put in order from their lines. Measured are 8.05 keV."
+          },
+          "lines": {
+            "title": "259 rays in the lines per million electrons",
+            "setting": "Tungsten at 100 kV.",
+            "reads": "Storm's formula, added up over all directions and divided by the number of electrons.",
+            "why": "Checks the strength of the lines above the threshold.",
+            "step": "The source counts rays per second, milliampere and solid angle. The sphere has 4π, and a milliampere is 6.2415 · 10¹⁵ electrons per second. So 5.1 · 10¹¹ · 4π · (100/69.525 − 1)^1.67 / 6.2415 · 10¹⁵ = 0.000259 per electron."
+          },
+          "shadow": {
+            "title": "The bone in the picture: 62.5% less",
+            "setting": "Tungsten at 60 kV, 2.5 mm of aluminium, 5 cm of body.",
+            "reads": "Kramers' straight line, weakened in aluminium, flesh and bone, added up over all energies.",
+            "why": "Checks the picture on the film. By hand the steps are a hundred times finer than the page's.",
+            "step": "No source gives this value. It follows from Kramers' line and NIST's tables: behind the aluminium each energy goes once through 5 cm of flesh, once through 4 cm of flesh and 1 cm of bone. The sum in steps of 0.01 keV gives 62.48% less."
+          }
+        }
+      },
+      "symbols": {
+        "xraytube_U": "voltage of the tube",
+        "xraytube_Z": "number of protons in the metal's nucleus",
+        "xraytube_W": "energy of the braking rays",
+        "xraytube_eta": "share of the electrons' energy that becomes braking rays",
+        "xraytube_lambda": "shortest wave",
+        "xraytube_E": "energy of the strongest line",
+        "xraytube_N": "rays in the lines per million electrons",
+        "xraytube_C": "Storm's constant, 5.1 · 10¹¹ rays per second, milliampere and solid angle",
+        "xraytube_n": "electrons a milliampere brings per second",
+        "xraytube_UK": "threshold: voltage from which an electron is knocked out of the innermost shell",
+        "xraytube_contrast": "how much less arrives behind the bone",
+        "xraytube_s": "spectrum behind the aluminium",
+        "xraytube_ray": "energy of one ray",
+        "xraytube_mu": "weakening per centimetre in aluminium, flesh and bone"
+      }
+    }
+  }
+}

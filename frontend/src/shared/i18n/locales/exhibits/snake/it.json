@@ -1,0 +1,146 @@
+{
+  "experiments": {
+    "snake": {
+      "at": {
+        "row": "Sessanta dadi, lanciati e disposti in una lunga fila: un serpente. Parta da uno dei primi sei, legga i suoi punti e avanzi di altrettanti dadi. Legga lì i punti e avanzi di nuovo, finché il passo successivo andrebbe oltre la fine: quello è il suo ultimo dado.",
+        "other": "Un’altra persona parte da un altro dei primi sei e conta allo stesso modo. Quasi sempre finisce sul suo ultimo dado.",
+        "trick": "Così un mago può nominare il suo ultimo dado senza sapere da dove è partito: conta lui stesso dal primo dado."
+      },
+      "view": "La fila di dadi disposta a serpente dalla testa in alto a sinistra, ogni dado con i suoi punti; i salti dei percorsi come archi, l’ultimo dado di ogni percorso cerchiato, il dado dove tutti i percorsi si incontrano evidenziato",
+      "play": {
+        "title": "Lanciare e contare",
+        "hint": "Spunti i dadi da cui partono i percorsi, tra i primi {{count}}, oppure li clicchi nella fila; ogni percorso è disegnato salto per salto. «Nuova fila» lancia la fila successiva; dieci, cento o mille file in più contano quanto spesso i percorsi finiscono sullo stesso dado. Le stesse file cadono ogni volta allo stesso modo.",
+        "starts": "Partenza dal dado",
+        "all": "Tutti i {{count}}",
+        "new": "Nuova fila",
+        "throw": "Lanciare {{batch}} file",
+        "caption": "Fila {{row}} della serie: {{dice}} dadi dalla testa in alto a sinistra, le partenze sui primi {{count}}. Archi: i salti di ogni percorso; cerchiati: gli ultimi dadi; evidenziato: dove si incontrano tutti i percorsi. Schematico.",
+        "status_one": "Fila {{row}}: il percorso dal dado {{start}} finisce sul dado {{last}}.",
+        "status_met": "Fila {{row}}: i percorsi dai dadi {{starts}} si incontrano sul dado {{meet}} e finiscono tutti sul dado {{last}}.",
+        "status_apart": "Fila {{row}}: i percorsi dai dadi {{starts}} finiscono su {{count}} dadi diversi: {{lasts}}.",
+        "expected": "Calcolato esattamente per una fila di questa lunghezza: la probabilità che i percorsi dai dadi spuntati finiscano sullo stesso dado, e che lo facciano i percorsi da tutte le {{count}} partenze."
+      },
+      "figures": {
+        "rows": "File lanciate",
+        "together": "File con un solo ultimo dado",
+        "share": "Quota delle file (%)",
+        "chance": "Probabilità, queste partenze (%)",
+        "all": "Probabilità, tutte le {{count}} partenze (%)"
+      },
+      "length": {
+        "title": "La lunghezza della fila",
+        "hint": "La probabilità che i percorsi finiscano sullo stesso dado, in funzione del numero di dadi nella fila: dai dadi spuntati e da tutte le {{count}} partenze. Tratteggiata: la fila impostata.",
+        "these": "Dadi spuntati",
+        "all": "Tutte le {{count}} partenze",
+        "dice": "Dadi nella fila",
+        "value": "Finire su un solo dado (%)",
+        "now": "questa fila"
+      },
+      "change": {
+        "title": "Cambiare il serpente",
+        "hint": "Allunghi o accorci la fila, o prenda altri dadi. Una fila più lunga tiene i suoi dadi e ne riceve di nuovi in coda.",
+        "dice": "Dadi nella fila",
+        "die": "Dado",
+        "die_option": "d{{sides}}",
+        "status": "Un percorso avanza in media di {{mean}} dadi; i percorsi partono dai primi {{count}} dadi."
+      },
+      "model": {
+        "intro": "Due percorsi che cadono sullo stesso dado leggono da lì in poi gli stessi punti: proseguono insieme, fino allo stesso ultimo dado. Conta quindi solo se si incontrano prima che la fila finisca.",
+        "step": "Un percorso avanza di quanto mostra il suo dado, in media della media delle facce: 3,5 dadi con un dado a sei facce.",
+        "hop": "Finché non si incontrano, fa il salto successivo il percorso che sta dietro. Cade su uno dei sei dadi davanti a sé, ognuno probabile quanto gli altri, e il percorso davanti sta su uno di essi: ciascuno di questi salti lo raggiunge con la probabilità 1/6, qualunque cosa sia successa prima.",
+        "landing": "La probabilità che un percorso cada su un dado dato si assesta presto su uno diviso il passo medio: un percorso cade su due dadi su sette.",
+        "numbers": "In una fila di sessanta dadi, due percorsi fanno insieme circa 2 · 60/3,5 ≈ 34 salti, ciascuno con la sua probabilità di 1/6. I percorsi dai dadi 1 e 5 finiscono sullo stesso dado con una probabilità del 99,6 %, tutti e sei con il 99,1 %. In una fila di venti tutti e sei ci riescono solo con il 58,8 %; in una di trenta, con l’83,8 %.",
+        "fade": "Abbastanza avanti nella fila, ogni dado in più moltiplica la probabilità di restare separati per lo stesso fattore: 0,908 con dadi a sei facce, quindi si dimezza ogni 7,2 dadi."
+      },
+      "symbols": {
+        "step": "passo medio: di quanti dadi avanza in media un percorso",
+        "a": "punti che mostra un dado",
+        "s": "facce del dado",
+        "hop": "probabilità che un salto cada sul dado dell’altro percorso",
+        "u": "probabilità che il percorso dal primo dado cada sul dado n",
+        "n": "posto del dado nella fila",
+        "q": "probabilità che i percorsi non finiscano tutti sullo stesso dado",
+        "N": "dadi nella fila",
+        "alpha": "ritmo con cui cala quella probabilità, per dado",
+        "C": "un fattore fissato dalle partenze"
+      },
+      "computed": {
+        "system": "Qui nulla si muove secondo un’equazione differenziale. La pagina calcola la probabilità esattamente, con una catena di Markov sulle distanze tra i percorsi (la catena a cavallina di Lagarias, Rains e Vanderbei): il suo stato è quanto ogni percorso sta davanti all’ultimo, e quanti dadi ha ancora davanti quello in testa.",
+        "chain": "Per due percorsi: l’ultimo avanza di a = 1 … s, ciascuno con la probabilità 1/s. Sul dado dell’altro: diventano uno. Prima di esso: la distanza si riduce. Oltre: ora l’altro sta dietro, e quello in testa ha meno dadi davanti; un salto oltre la fine della fila lascia i percorsi separati per sempre, ed è ciò che conta l’ultimo termine.",
+        "q": "probabilità che i due percorsi non cadano mai sullo stesso dado",
+        "d": "distanza: di quanti dadi il percorso in testa sta davanti",
+        "m": "dadi che il percorso in testa ha ancora davanti",
+        "a": "punti del dado su cui sta l’ultimo percorso",
+        "s": "facce del dado",
+        "many": "Con più percorsi lo stato è l’insieme delle loro distanze: al massimo 2⁵ = 32 insiemi per sei partenze con dadi a sei facce, 2¹¹ per dodici. Un dado su cui nessun percorso è ancora stato è un lancio nuovo ed equo, perciò la catena è esatta. La probabilità di restare separati è calcolata in sé, non come uno meno la probabilità di incontrarsi: così conserva le sue cifre anche dove è minuscola.",
+        "random": "Le file vengono da un generatore casuale con seme (Mulberry32, su numeri interi a 32 bit). La fila k della serie è lanciata con il seme più k, i suoi dadi in ordine. Lo stesso seme dà la stessa fila nel suo browser, nel motore della pagina e nei suoi test.",
+        "face": "L’i-esimo numero del generatore diventa i punti dell’i-esimo dado.",
+        "ai": "punti del dado i",
+        "ui": "i-esimo numero del generatore casuale, da 0 a meno di 1",
+        "check": "I test della pagina lanciano tutte le file possibili di pochi dadi e contano, in numeri interi, quanto spesso i percorsi finiscono insieme; confrontano la catena con le tabelle dell’articolo per carte di valore da 1 a 10, e le file lanciate con la probabilità esatta, entro tre errori standard. Il calcolo avviene nel suo browser, con le stesse formule del motore della pagina.",
+        "left_out": "Lasciato fuori: dadi che non cadono in modo equo o che sono disposti in disordine, e un visitatore che sbaglia a contare. E un vero mazzo di carte, le cui carte non sono indipendenti tra loro come i dadi: per 52 carte l’articolo trova una differenza inferiore all’uno per cento."
+      },
+      "sweet": {
+        "trick": "Il trucco: è un gioco di carte, quello di Martin Kruskal. Uno spettatore sceglie in segreto una delle prime carte di un mazzo mescolato e avanza nel mazzo secondo i valori delle carte; anche il mago conta, dalla prima carta, e nomina l’ultima carta dello spettatore. Ha ragione perché i due percorsi si incontrano quasi sempre. Partire dalla prima carta è la sua scelta migliore.",
+        "magician": "Il mago indovina (%)",
+        "landing": "Percorso dal dado 1 che finisce sull’ultimo dado (%)",
+        "factor": "Restare separati, fattore per dado",
+        "halving": "Si dimezza ogni … dadi",
+        "cards": "Con dadi a dieci facce, una fila di 52 vale come un mazzo di 52 carte di valore da 1 a 10: lì il mago sbaglia nel 15,1 % dei casi, come hanno calcolato Lagarias, Rains e Vanderbei. Con dadi a sei facce in una fila di sessanta indovina nel 99,7 % dei casi: più corti sono i passi, prima si incontrano i percorsi.",
+        "chart_hint": "La probabilità che il mago sbagli in funzione della lunghezza della fila, in scala logaritmica, per ogni dado. Rette: la probabilità cala dello stesso fattore a ogni dado, tanto più lentamente quanto più grande è il dado.",
+        "misses": "Il mago sbaglia",
+        "halves": "Si dimezza ogni 3,4 dadi con quattro facce, ogni 7,2 con sei, 12,4 con otto, 19,0 con dieci e 27,0 con dodici: all’incirca come il quadrato del numero di facce.",
+        "last": "E il percorso dal primo dado finisce esattamente sull’ultimo dado della fila solo due volte su sette: contando dalla testa, il più delle volte si supera la coda. Tagli la fila dopo il suo ultimo dado e conti di nuovo da un’altra partenza: ora il conto torna esattamente alla fine ogni volta che il nuovo percorso incontra il vecchio, cioè quasi sempre."
+      }
+    },
+    "checks": {
+      "cases": {
+        "snake": {
+          "landing": {
+            "title": "Un percorso cade su due dadi su sette",
+            "setting": "Una fila di sessanta dadi a sei facce; il percorso dal primo dado.",
+            "reads": "Un dado mostra in media 3,5 punti: un percorso avanza quindi di 3,5 dadi a salto e, molto avanti nella fila, cade su un dado dato con la probabilità 1/3,5 = 2/7.",
+            "why": "Verifica la probabilità della pagina che il percorso dal primo dado cada sull’ultimo dado della fila: 0,2857142873 al sessantesimo dado, 5,5 miliardesimi sopra 2/7. Un salto contato male o una faccia dimenticata la sposterebbe.",
+            "step": "Le fonti danno la media di un dado, 3,5, e il teorema del rinnovo: il numero atteso di arrivi tra t e t + h tende a h/μ, con μ il passo medio. Con h = 1 è la probabilità di cadere su un dado, 1/3,5."
+          },
+          "cards": {
+            "title": "Il gioco di carte con carte da 1 a 10",
+            "setting": "Una fila di 52 dadi a dieci facce: un mazzo di 52 carte con valori casuali da 1 a 10.",
+            "reads": "Il mago conta dalla prima carta, lo spettatore da una delle prime dieci, scelta a caso. Lagarias, Rains e Vanderbei hanno calcolato esattamente quanto spesso finiscono su carte diverse: 0,150944.",
+            "why": "Verifica l’intera catena contro un valore calcolato altrove: la pagina dà 0,1509440, entro mezza unità dell’ultima cifra della tabella."
+          },
+          "rows": {
+            "title": "Diecimila file",
+            "setting": "Sessanta dadi a sei facce, percorsi dai dadi 1 e 2, 10 000 file dal seme 1975.",
+            "reads": "La catena a cavallina per due percorsi dà la probabilità che finiscano sullo stesso dado: p = 99,650 %. La quota di R file lanciate dalla pagina si disperde attorno a p con l’errore standard √(p·(1 − p)/R).",
+            "why": "Verifica le file che la pagina lancia: in 9973 delle 10 000 i percorsi finiscono insieme, 99,73 %, 1,4 errori standard sopra p. Ne sono ammessi tre, lo 0,18 % di p. Un generatore che favorisse alcune facce fallirebbe qui.",
+            "step": "La catena a cavallina dell’articolo fa avanzare la pedina dietro del valore di una carta, ciascuno con la probabilità 1/B, finché le due condividono una carta; per due percorsi in una fila di sessanta dadi dà p. Una fila conta 1 dove i percorsi finiscono insieme, altrimenti 0: media p, dispersione √(p·(1 − p)); la quota di R file ha l’errore standard √(p·(1 − p)/R). Si scosta di più di tre solo circa tre volte su mille."
+          },
+          "rate": {
+            "title": "Quanto in fretta cala la probabilità di restare separati",
+            "setting": "Dadi a sei facce, due percorsi, una fila lunga.",
+            "reads": "La probabilità di restare separati cala come exp(−αN). L’articolo limita α tra α⁺ = 0,0901 e α⁻ = 0,1192, le radici delle sue due equazioni per B = 6.",
+            "why": "Verifica la probabilità molto avanti nella fila: l’α della pagina, 0,0961, sta tra i limiti. Una catena che facesse incontrare i percorsi troppo spesso o troppo di rado ne cadrebbe fuori.",
+            "step": "Teorema 4.1: la probabilità cala come exp(−αN). La (4.13) la pone tra P⁺ e P⁻, che secondo il teorema 4.2 calano come exp(−α⁺N) ed exp(−α⁻N); quindi α sta tra α⁺ e α⁻. Il caso prende il loro punto medio, 0,1047, e ammette metà della loro distanza, 13,9 %."
+          }
+        }
+      },
+      "symbols": {
+        "snake_mu": "il passo medio: di quanti dadi avanza in media un percorso",
+        "snake_eyes": "punti che mostra un dado, da 1 a 6",
+        "snake_renewal": "numero atteso di dadi su cui cade il percorso fino al dado t",
+        "snake_die": "posto del dado nella fila",
+        "snake_miss": "probabilità che il mago nomini l’ultima carta sbagliata",
+        "snake_q": "probabilità che i percorsi dalle carte 1 e j su 52 finiscano su carte diverse",
+        "snake_start": "la carta da cui parte lo spettatore, una delle prime dieci",
+        "snake_share": "quota delle R file in cui i percorsi finiscono sullo stesso dado",
+        "snake_together": "file in cui i percorsi finiscono sullo stesso dado",
+        "snake_rows": "file lanciate",
+        "snake_p": "probabilità che i percorsi finiscano sullo stesso dado",
+        "snake_error": "errore standard della quota",
+        "snake_alpha": "ritmo con cui cala la probabilità di restare separati, per dado",
+        "snake_bounds": "i limiti dell’articolo per quel ritmo, per B = 6"
+      }
+    }
+  }
+}

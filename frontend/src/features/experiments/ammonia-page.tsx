@@ -9,6 +9,7 @@ import { AmmoniaComputed, AmmoniaModel, AmmoniaTrick } from "./ammonia-sections"
 import { GasView, percentOf, PORTIONS, WarmthView } from "./ammonia-views";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/ammonia";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton } from "./play-controls";
@@ -65,6 +66,7 @@ export function AmmoniaPage() {
   return (
     <ExhibitFrame
       exhibit="ammonia"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.ammonia.at.air")}</p>

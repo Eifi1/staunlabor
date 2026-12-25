@@ -1,0 +1,199 @@
+{
+  "experiments": {
+    "fogmirror": {
+      "at": {
+        "glasses": "Egy szemüveg a hidegből 21 °C-os szobába kerül. Az imént még tiszta volt, most semmit sem látni rajta át. Néhány perc múlva magától újra kitisztul.",
+        "air": "A víz a szoba levegőjéből jön. Ott láthatatlan, és semmi sem lesz tőle nedves. Csak a hideg üvegnél nem fér már el a levegőben.",
+        "computed": "Az üveg és a levegő számított. Az, hogy a pára milyen sűrűnek látszik a rajzon, csak szemléltetés."
+      },
+      "view_scene": "Balra az üveg a párával, jobbra, hogy mennyi vizet tarthat a levegő az egyes hőmérsékleteken, a szobával, az üveggel és a kinti levegővel",
+      "view_course": "Az üveg hőmérséklete az idő függvényében, a harmatponttal",
+      "view_life": "Meddig marad párás egy szemüveg a szoba páratartalmától függően",
+      "scene": {
+        "film": "{{n}} g víz m²-enként",
+        "room": "szoba",
+        "outside": "kint",
+        "glass": "üveg",
+        "axis": "hőmérséklet",
+        "wet": "túl sok víz"
+      },
+      "course": {
+        "axis": "perc",
+        "dew": "harmatpont",
+        "caption": "Így melegszik az üveg. Vastagon és színesen: amíg víz van rajta. Szaggatottan: a szoba harmatpontja."
+      },
+      "life": {
+        "axis": "páratartalom a szobában, %",
+        "minutes": "perc",
+        "caption": "Meddig marad párás a modellben egy 0 °C-os szemüveg egy 21 °C-os szobában. A pont: 50 % páratartalom."
+      },
+      "play": {
+        "title": "Az üveg a szobába kerül",
+        "hint": "Indítsa el a folyamatot, és figyelje a harmatpontot. Aztán szellőztesse ki a szobát, és próbálja újra.",
+        "preset": {
+          "cold": "Szemüveg a hidegből",
+          "shower": "Tükör zuhanyozás után",
+          "air": "Szellőztetés"
+        },
+        "humidity": "Páratartalom a szobában",
+        "humidity_hint": "Annak a víznek a hányada, amennyit a szoba levegője legfeljebb tarthat.",
+        "surface": "Az üveg az elején",
+        "surface_hint": "Ilyen hideg a szemüveg vagy a tükör, amikor a folyamat kezdődik.",
+        "room": "Levegő a szobában",
+        "minutes": "Az indulás óta eltelt idő",
+        "minutes_hint": "Minden folyamat 20 másodpercbe van sűrítve.",
+        "outside": "Levegő odakint",
+        "outside_pct": "Páratartalom odakint",
+        "outside_hint": "Csak a szellőztetésnél számít.",
+        "caption": "Jobbra a görbe alatt a levegő elbírja a vizét, fölötte túl sok van benne. A szobától a vonal balra vezet a görbén lévő gyűrűig: ez a harmatpont. Ha az üveg még ennél is hidegebb, a vastag vonás mutatja, mennyit nem tud ott megtartani a levegő. Szaggatottan: a kinti levegő a szoba hőmérsékletére hozva.",
+        "dew_tile": "Harmatpont a szobában",
+        "at_glass_tile": "Ugyanez a levegő az üveg hőmérsékletén",
+        "film_tile": "Víz az üvegen",
+        "peak_tile": "A legtöbb víz",
+        "clear_tile": "Újra tiszta ennyi idő után",
+        "never_wet": "nem párásodik be",
+        "not_yet": "nem a folyamat végéig",
+        "water_tile": "Víz a szoba levegőjében",
+        "outside_tile": "Víz a kinti levegőben",
+        "aired_tile": "Páratartalom szellőztetés után",
+        "over": "több, mint amennyit megtarthat",
+        "status": {
+          "fogging": "{{t}} °C: az üveg hidegebb, mint a harmatpont ({{dew}} °C). Párásodik, eddig négyzetméterenként {{film}} g vízzel.",
+          "drying": "{{t}} °C: az üveg elérte a harmatpontot ({{dew}} °C), és szárad. Négyzetméterenként még {{film}} g víz van rajta.",
+          "dry": "{{t}} °C: az üveg újra tiszta; a pára {{clear}} perc után eltűnt.",
+          "clear": "{{t}} °C: az üveg tiszta marad. A harmatpont {{dew}} °C, és az üveg sosem hidegebb ennél."
+        },
+        "airing": {
+          "dries": "A szellőztetés szárít: a kinti levegő páratartalma {{room}} °C-ra hozva {{aired}} %.",
+          "same": "A szellőztetés nem változtat semmin: a kinti levegő páratartalma {{room}} °C-ra hozva szintén {{aired}} %.",
+          "wets": "A szellőztetés nedvesebbé teszi a szobát: a kinti levegő páratartalma {{room}} °C-ra hozva {{aired}} %.",
+          "drips": "A szellőztetéstől vizes lesz a szoba: a kinti levegő több vizet hoz, mint amennyit a {{room}} °C-os levegő megtarthat."
+        }
+      },
+      "model": {
+        "intro": "Minél melegebb a levegő, annál több vízgőzt tarthat. Ha a szoba levegője lehűl, a benne lévő víz ugyanannyi marad, de egyre kevesebb hely jut neki. A harmatponton elfogy a hely: 100 % páratartalom. Mindenen, ami ennél is hidegebb, víz csapódik le.",
+        "holds": "Legfeljebb ennyi vizet tart egy kilogramm száraz levegő. A számok a Magnus-képlethez tartoznak, amely mért értékek közelítése.",
+        "holds_numbers": "0 °C-on ez 3,8 g, 21 °C-on 15,6 g, négyszer annyi. Ha a szobában 50 % a páratartalom, a levegőben 7,7 g van. Egy 0 °C-os üvegnél ugyanennek a levegőnek 203 % lenne a páratartalma.",
+        "dew": "A harmatpont: az a hőmérséklet, amelyen a levegő éppen annyi vizet tarthat, amennyi már benne van.",
+        "dew_numbers": "21 °C-ra és 50 %-ra ez 10,2 °C. 70 %-nál már 15,3 °C, 30 %-nál csak 2,8 °C. Ezért a szobában először az párásodik be, ami a leghidegebb.",
+        "settles": "Ilyen gyorsan csapódik le a víz. Az számít, mennyivel több víz van a szoba levegőjében, mint amennyit az üvegnél lévő levegő megtarthatna. Ha kevesebb, akkor j negatív lesz, és a pára szárad.",
+        "warms": "Így melegszik az üveg: a levegőtől, a szoba hősugárzásától és a víztől, amely lecsapódáskor hőt ad le.",
+        "warms_numbers": "A 0 °C-os szemüvegnél az elején a hő csaknem ötödét a víz adja. A modellben 114 másodperc után éri el az üveg a harmatpontot. Ekkor van rajta a legtöbb víz, négyzetméterenként 1,1 g: sima rétegként ez egy ezredmilliméter vastag. Két, 5 cm átmérőjű lencse mindkét oldalán ez összesen 9 milligramm.",
+        "airing": "A kinti levegő melegedés közben megtartja a vizét. Páratartalma ezért ugyanolyan arányban csökken, ahogyan a víznek jutó hely nő.",
+        "airing_numbers": "A 0 °C-os, 80 %-os téli levegő páratartalma a 21 °C-os szobában már csak 20 %. Harmatpontja ekkor 0 °C alatt van, és a kintről jövő szemüveg tiszta marad. Szellőztetés nélkül a modellben 25 % páratartalomtól párásodik be."
+      },
+      "computed": {
+        "system": "A számítógép másodpercről másodpercre halad, a tükörnél 10 másodperces lépésekben, a Runge–Kutta-módszerrel. Addig követi a hőmérsékletet és a vizet, amíg az üveg meg nem szárad, a szemüvegnél legfeljebb egy, a tükörnél négy óráig.",
+        "plate": "Azt, hogy az álló levegő mennyi hőt visz egy függőleges laphoz, egy méréseket összefoglaló képlet mondja meg. Kis üveghez könnyebben jut hő, mint nagyhoz.",
+        "plate_numbers": "Egy szemüveglencsénél ez négyzetméterenként és fokonként 5,3 W, egy tükörnél 2,7, mindkettő 10 fokos különbségre számítva, majd rögzítve. A hősugárzás ehhez 5,4-et tesz hozzá. Feltevésünk: 5 cm magas, 2 mm vastag, üvegből készült lencse, és 60 cm magas, 4 mm vastag tükör, amely hátul nem veszít hőt.",
+        "dry": "Pára nélkül az üveg a szoba hőmérsékletéhez közelít, és a különbség mindig ugyanolyan arányban csökken.",
+        "left_out": "Kimaradt: a lehelet, a meleg arc és minden léghuzat, amely a párásodást és a száradást is gyorsítaná. A víz valójában cseppecskékben ül az üvegen, és le is folyhat. 0 °C alatt zúzmarává fagyhat, itt folyékony marad. A szoba levegője mindig ugyanolyan párás, és a szellőztetés teljes. A percek ezért tájékoztató értékek, nem mérések. Egy valódi szemüveglencsékkel végzett kísérletben a polikarbonát lencsék gyorsabban kitisztultak, mint a CR39 műanyagból készültek, ezek pedig gyorsabban, mint az üvegből valók."
+      },
+      "sweet": {
+        "trick": "A szemüveg azért párásodik be, mert hidegebb, mint a szoba levegőjének harmatpontja. Közvetlenül az üvegnél a levegő annyira lehűl, hogy már nem tudja megtartani a vizét. Három lépéssel arrébb ugyanez a levegő száraz.",
+        "turn": "A modellben a pára éppen akkor a legvastagabb, amikor az üveg eléri a harmatpontot. Onnantól szárad, pedig senki sem törli le. Minél párásabb a szoba, annál tovább tart: 30 % páratartalomnál 54 másodpercig, 50 %-nál valamivel több mint 4 percig, 70 %-nál csaknem 10 percig.",
+        "mirror": "A fürdőszobai tükörrel ugyanez történik. Zuhanyozás után, 24 °C-on és 90 %-nál, a harmatpont 22,3 °C. Egy 20 °C-os tükör bepárásodik, egy 23 °C-os tiszta marad.",
+        "airing": "Télen a szellőztetés segít, mert a hideg levegőben kevés víz van. Nyáron egy hűvös pincében ez fordítva lehet: a 28 °C-os, 60 %-os levegő több vizet hoz, mint amennyit a 15 °C-os levegő megtarthat. A német Szövetségi Környezetvédelmi Hivatal azt tanácsolja, hogy a pincét nyáron ne nappal, hanem éjjel vagy a hűvös reggeli órákban szellőztessük.",
+        "links": "Innen tovább: a levegő, amely emelkedve addig hűl, amíg felhő nem lesz belőle, az izzadság, amely párás levegőben nem szárad fel, és a hideg folt a falban:"
+      },
+      "symbols": {
+        "ws": "a legtöbb víz, amennyit a T hőmérsékletű levegő tart",
+        "w": "víz a szoba levegőjében",
+        "es": "a vízgőz nyomása telített levegőben",
+        "p": "légnyomás, 101 325",
+        "T": "hőmérséklet; a mérleg képleteiben az üvegé",
+        "Td": "harmatpont",
+        "gamma": "közbenső érték",
+        "phi": "páratartalom a szobában, hányadként: 50 % az 0,5",
+        "TR": "hőmérséklet a szobában",
+        "j": "a lecsapódó víz; ha negatív, ennyi szárad",
+        "h": "hőátadás a levegőn át",
+        "hs": "hőátadás sugárzással, 5,4",
+        "cp": "a levegő hőkapacitása, 1003,5",
+        "C": "az üveg hőkapacitása felületenként: szemüveg 2100, tükör 8400",
+        "L": "a hő, amelyet a vízgőz lecsapódáskor lead, 2 501 000",
+        "t": "idő",
+        "phiA": "páratartalom odakint, hányadként",
+        "phiN": "páratartalom a kiszellőztetett szobában, hányadként",
+        "TA": "hőmérséklet odakint",
+        "k": "a levegő hővezető képessége, 0,02514",
+        "H": "az üveg magassága",
+        "Ra": "Rayleigh-szám: milyen erősen hajtja a levegőt a hőmérséklet-különbség",
+        "Pr": "a levegő Prandtl-száma, 0,7309",
+        "T0": "az üveg hőmérséklete az elején",
+        "tau": "időállandó: szemüveg 196, tükör 1035"
+      }
+    },
+    "checks": {
+      "cases": {
+        "fogmirror": {
+          "warm": {
+            "title": "Harmatpont egy párás szobában",
+            "setting": "22 °C és 70 % páratartalom a szobában.",
+            "reads": "Wikipédia: 22 °C-on és 70 %-nál a harmatpont körülbelül 16 °C.",
+            "why": "A harmatpontot ellenőrzi, amelyen ezen az oldalon minden múlik."
+          },
+          "cool": {
+            "title": "Harmatpont egy hűvös, száraz szobában",
+            "setting": "18 °C és 40 % páratartalom a szobában.",
+            "reads": "Wikipédia: 18 °C-on és 40 %-nál a harmatpont 4 °C körül van.",
+            "why": "A harmatpontot egy hűvösebb és szárazabb szobában ellenőrzi."
+          },
+          "aired": {
+            "title": "Téli levegő a meleg szobában",
+            "setting": "20 °C a szobában, odakint 0 °C és 80 %.",
+            "reads": "A német biztosítók táblázata a Wikipédián: 3,9 g/m³ 0 °C-on és 80 %-nál, 17,3 g/m³ 20 °C-on és 100 %-nál.",
+            "why": "A szellőztetést olyan táblázattal ellenőrzi, amely nem ennek az oldalnak a Magnus-képletéből származik.",
+            "step": "A levegő melegedéskor kitágul: 3,9 g/m³-ből 3,9 · 273,15/293,15 = 3,63 g/m³ lesz. Ezt 17,3-del osztva 21,0 % adódik."
+          },
+          "warming": {
+            "title": "Egy üveg, amely nem párásodik be",
+            "setting": "0 °C-os szemüveg, 21 °C és 19 % a szobában, 100 másodperc után.",
+            "reads": "Wikipédia: a függőleges lap képlete; az üveg köbcentiméterenként és fokonként 2,1 J hőt vesz fel.",
+            "why": "Azt ellenőrzi, milyen gyorsan melegszik a száraz üveg.",
+            "step": "2 mm üveg két oldallal négyzetméterenként és fokonként 2100 J. Ezt az 5,30 + 5,43 = 10,72 W-tal osztva 195,8 s adódik. 100 s után a hőmérséklet 21 · (1 − e^(−100/195,8)) = 8,4 °C."
+          },
+          "film": {
+            "title": "A legtöbb víz a szemüvegen",
+            "setting": "0 °C-os szemüveg, 21 °C és 50 % a szobában, röviddel azelőtt, hogy az üveg eléri a harmatpontot.",
+            "reads": "Wikipédia: a Magnus-képlet, a függőleges lap, az üveg hőkapacitása; a hő és a vízgőz csaknem egyforma könnyen jut át a levegőn.",
+            "why": "A hőmérséklet és a víz együttes számítását ellenőrzi.",
+            "step": "Egy második program más, finomabb, 0,05 s-os lépésekkel halad, és csak a források számait használja. Legfeljebb 1,137 g/m²-t talál."
+          },
+          "gone": {
+            "title": "Mikor tiszta újra a szemüveg",
+            "setting": "0 °C-os szemüveg, 21 °C és 50 % a szobában, röviddel azelőtt, hogy az utolsó víz is eltűnik.",
+            "reads": "Ugyanazok a források, mint a szemüvegen lévő legtöbb víznél.",
+            "why": "A száradást ellenőrzi a végéig.",
+            "step": "A második program addig számol tovább, amíg el nem fogy a víz. Ez 253,4 s után következik be."
+          }
+        }
+      },
+      "symbols": {
+        "fogmirror_Td": "harmatpont",
+        "fogmirror_gamma": "közbenső érték",
+        "fogmirror_phi": "páratartalom a szobában, hányadként: 50 % az 0,5",
+        "fogmirror_TR": "hőmérséklet a szobában",
+        "fogmirror_phiN": "páratartalom a kiszellőztetett szobában, hányadként",
+        "fogmirror_tau": "időállandó: szemüveg 196, tükör 1035",
+        "fogmirror_t": "idő",
+        "fogmirror_T": "hőmérséklet; a mérleg képleteiben az üvegé",
+        "fogmirror_C": "az üveg hőkapacitása felületenként: szemüveg 2100, tükör 8400",
+        "fogmirror_h": "hőátadás a levegőn át",
+        "fogmirror_hs": "hőátadás sugárzással, 5,4",
+        "fogmirror_j": "a lecsapódó víz; ha negatív, ennyi szárad",
+        "fogmirror_w": "víz a szoba levegőjében",
+        "fogmirror_ws": "a legtöbb víz, amennyit a T hőmérsékletű levegő tart",
+        "fogmirror_L": "a hő, amelyet a vízgőz lecsapódáskor lead, 2 501 000",
+        "fogmirror_cp": "a levegő hőkapacitása, 1003,5",
+        "fogmirror_rhoA": "víz egy köbméter 0 °C-os, 80 %-os levegőben, 3,9",
+        "fogmirror_rhoS": "víz egy köbméter 20 °C-os telített levegőben, 17,3",
+        "fogmirror_mmax": "a legtöbb víz az üvegen",
+        "fogmirror_TRk": "hőmérséklet a szobában, 293,15",
+        "fogmirror_TAk": "hőmérséklet odakint, 273,15",
+        "fogmirror_tg": "idő, amíg az üveg újra tiszta lesz",
+        "fogmirror_tT": "idő, amíg az üveg eléri a harmatpontot"
+      }
+    }
+  }
+}

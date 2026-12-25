@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "queens": {
+      "at": {
+        "board": "Ein Schachbrett und acht Damen. Eine Dame zieht waagrecht, senkrecht und schräg, so weit sie will. Stellen Sie alle acht so auf, dass keine auf der Linie einer anderen steht.",
+        "page": "Hier setzen Sie die Damen selbst, oder die Seite sucht. Sie setzt in jede Reihe eine Dame, von oben nach unten. Bleibt in einer Reihe kein Feld frei, nimmt sie die letzte Dame zurück und versucht das nächste Feld. Ein Baum zeigt, wo sie schon war und was noch vor ihr liegt.",
+        "history": "Der Schachspieler Max Bezzel stellte die Aufgabe 1848. Franz Nauck gab 1850 alle 92 Lösungen an. Carl Friedrich Gauss, dem man das Rätsel oft zuschreibt, hatte bis dahin 72 gefunden. Dass es nicht mehr als 92 sind, bewiesen 1874 James Glaisher und Emil Pauls."
+      },
+      "view_board": "Schachbrett, auf das Sie Damen setzen",
+      "view_tree": "Baum aller Aufstellungen ohne Streit, eine Reihe unter der anderen",
+      "view_ways": "Balken für vier Arten zu suchen: wie viele Aufstellungen dabei anzusehen sind",
+      "view_levels": "Zwei Balken für jede Reihe: alle Aufstellungen und jene ohne Streit",
+      "square": {
+        "queen": "Reihe {{row}}, Feld {{column}}: Dame",
+        "free": "Reihe {{row}}, Feld {{column}}: frei",
+        "threatened": "Reihe {{row}}, Feld {{column}}: bedroht"
+      },
+      "play": {
+        "title": "Das Brett",
+        "hint": "Tippen Sie auf ein Feld, um eine Dame zu setzen oder wegzunehmen. «Suchen lassen» geht Schritt für Schritt, «Nächste Lösung» springt bis zur nächsten.",
+        "search": "Suchen lassen",
+        "clear": "Brett leeren",
+        "next": "Nächste Lösung",
+        "pace": "Tempo der Suche",
+        "paces": {
+          "slow": "Zum Zusehen",
+          "fast": "Schnell",
+          "full": "Sehr schnell"
+        },
+        "board_caption": "Rote Punkte: bedrohte Felder. Rote Linien: Damen, die einander bedrohen.",
+        "tree_caption": "Jeder Strich setzt eine Dame in die nächste Reihe, die Punkte unten sind die Lösungen. Farbig: schon angesehen. Dick: die Damen auf dem Brett, wenn sie von oben an lückenlos und ohne Streit stehen.",
+        "side": "Reihen und Damen",
+        "boards": "Aufstellungen angesehen",
+        "boards_note": "von {{all}}, leeres Brett inbegriffen",
+        "tests": "Felder geprüft",
+        "tests_note": "ob eine Dame dort bedroht wäre",
+        "found": "Lösungen gefunden",
+        "found_note": "von {{all}}",
+        "free": "Freie Felder",
+        "free_note": "weder besetzt noch bedroht",
+        "possible": "Mögliche Lösungen",
+        "possible_note": "mit den Damen, wie sie stehen",
+        "count": "{{n}} × {{n}} Felder, {{n}} Damen: Es gibt {{ways}} Arten, sie aufzustellen. Richtig sind davon: {{all}}.",
+        "families": "Gedrehte und gespiegelte nur einmal gezählt: {{families}}.",
+        "status": {
+          "start": "Ein leeres Brett für {{n}} Damen.",
+          "clash": "Zwei Damen bedrohen einander.",
+          "clashes": "Paare von Damen, die einander bedrohen: {{pairs}}.",
+          "going": "Bisher bedroht keine Dame eine andere. Es fehlen noch: {{missing}}.",
+          "lost": "Noch bedroht keine eine andere, und es gibt freie Felder. Trotzdem führt von hier kein Weg zu einer Lösung.",
+          "stuck": "Kein Feld ist mehr frei, und es fehlen noch: {{missing}}. Eine Dame muss wieder weg.",
+          "hopeless": "Auf diesem Brett gibt es keine Lösung, wie Sie auch anfangen.",
+          "solved": "Geschafft! Die Suche findet diese Lösung als Nr. {{i}} von {{all}}.",
+          "begin": "Die Suche beginnt in Reihe 1.",
+          "set": "Reihe {{row}}: Dame auf das nächste freie Feld gesetzt.",
+          "back": "Reihe {{row}}: Dame zurückgenommen. Unter ihr ist alles versucht.",
+          "found": "Lösung Nr. {{i}} von {{all}}.",
+          "done": "Fertig, alles versucht. Lösungen: {{all}}. Angesehene Aufstellungen: {{boards}}.",
+          "none": "Fertig, alles versucht: Dieses Brett hat keine Lösung. Angesehene Aufstellungen: {{boards}}."
+        }
+      },
+      "ways": {
+        "anywhere": "Acht beliebige Felder",
+        "row": "Eine Dame in jeder Reihe",
+        "column": "Eine in jeder Reihe und Spalte",
+        "back": "Umkehren beim ersten Streit",
+        "time_anywhere": "140 Jahre",
+        "time_row": "194 Tage",
+        "time_column": "11 Stunden",
+        "time_back": "34 Minuten"
+      },
+      "levels_axis": "Reihen mit einer Dame",
+      "sweet": {
+        "early": "Sieht jemand jede fertige Aufstellung einzeln an, eine pro Sekunde, so braucht er 140 Jahre. Eine Dame in jeder Reihe genügt aber, denn zwei in derselben bedrohen einander ohnehin. So sind es noch 194 Tage. Der eigentliche Trick ist, nach jeder Dame nachzusehen. Bedrohen sich schon die ersten beiden, braucht niemand die 262 144 Arten anzusehen, die übrigen sechs Reihen zu besetzen.",
+        "ways_caption": "Aufstellungen, die anzusehen sind, und die Zeit bei einer pro Sekunde. Jeder Abschnitt eines Balkens steht für zehnmal so viele. Beim Umkehren zählen auch Aufstellungen mit weniger als acht Damen.",
+        "rows": "Reihe für Reihe sieht man, was das spart. Bei freier Wahl gäbe es mit jeder Reihe achtmal so viele Aufstellungen. Ohne Streit sind es bei fünf Damen am meisten, 568, danach werden es wieder weniger. Alles zusammen, mit dem leeren Brett, sieht die Suche 2057 Aufstellungen an, und keine Lösung entgeht ihr.",
+        "levels_caption": "Links alle Aufstellungen mit einer Dame in jeder Reihe bis hierher, rechts mit Zahl jene ohne Streit. Von Linie zu Linie sind es tausendmal so viele.",
+        "lost": "Vorausschauen kann die Suche nicht. Steht die erste Dame in der Ecke und die zweite auf dem dritten Feld der zweiten Reihe, bedroht keine die andere. Eine Lösung gibt es so aber nicht mehr. Die Suche merkt das erst, wenn sie alle 38 Aufstellungen mit diesen beiden durchhat."
+      },
+      "model": {
+        "intro": "Acht Damen haben acht Reihen, und zwei in derselben Reihe bedrohen einander. In jeder Reihe steht also genau eine. Eine Aufstellung ist damit nichts als eine Liste von acht Zahlen: für jede Reihe die Spalte ihrer Dame.",
+        "rule": "Die Regel für zwei Damen: nicht in derselben Spalte und nicht auf derselben Schrägen. Auf einer Schrägen stehen sie, wenn sie gleich viele Spalten wie Reihen auseinander sind. Ob eine dritte dazwischensteht, zählt hier nicht.",
+        "ways": "So viele Arten gibt es, acht von 64 Feldern auszuwählen. Auf eine Lösung kommen 48 Millionen Aufstellungen.",
+        "fewer": "Mit einer Dame in jeder Reihe bleiben 8⁸ = 16 777 216 Aufstellungen. Steht auch in jeder Spalte nur eine, sind es 8! = 40 320.",
+        "cut": "So viele volle Aufstellungen fallen weg, sobald nur die ersten beiden Reihen geprüft sind. Von den 64 Arten, dort je eine Dame zu setzen, sind 22 falsch, und jede hätte 8⁶ Fortsetzungen.",
+        "families": "Dreht oder spiegelt man eine Lösung, entsteht wieder eine. Aus elf Lösungen werden so je acht. Eine zwölfte sieht nach einer halben Drehung wieder gleich aus und ergibt nur vier.",
+        "sizes": "Auf anderen Brettern ist es anders. Mit zwei und mit drei Damen geht es gar nicht, mit fünf auf zehn Arten, mit sechs nur auf vier, mit zehn auf 724. Eine genaue Formel dafür kennt niemand, man muss zählen. Für 27 Damen lief die Rechnung bis 2016 etwas mehr als ein Jahr, auf eigens dafür eingerichteten Chips: 234 907 967 154 122 528 Lösungen. Die Online-Enzyklopädie der Zahlenfolgen (OEIS) führt inzwischen Werte bis 30 Damen auf."
+      },
+      "computed": {
+        "search": "Die Suche geht Reihe für Reihe von oben nach unten und in jeder Reihe von links nach rechts. Sie setzt die Dame auf das erste Feld, das keine obere bedroht. Findet sie keines, nimmt sie die Dame darüber zurück und sucht dort beim nächsten Feld weiter. In der Informatik heisst das Backtracking. So lässt sie nichts aus: Ist sie am Ende, steht fest, dass es nicht mehr als 92 Lösungen gibt.",
+        "boards": "Alle Aufstellungen, welche die Suche ansieht, nach der Zahl der Damen geordnet: vom leeren Brett bis zu den 92 Lösungen.",
+        "tests": "So oft prüft sie, ob ein Feld bedroht ist: bei jeder Aufstellung, die noch nicht voll ist, alle acht Felder der nächsten Reihe. Bis zur ersten Lösung sind es 876 Prüfungen.",
+        "page": "Setzen Sie die Damen selbst, sucht die Seite nach jedem Tippen neu, wobei Ihre Damen stehen bleiben. Daher weiss sie, wie viele Lösungen noch möglich sind.",
+        "left_out": "Weggelassen sind Abkürzungen. Wer die Spiegelbilder nutzt, muss in der ersten Reihe nur die halbe Breite versuchen. Wer nur eine einzige Lösung will, braucht keine Suche, denn für jedes Brett ab vier Reihen gibt es Baupläne. Man kann auch alle Damen hinstellen und dann immer wieder eine bedrohte auf ein besseres Feld rücken. Ein Bericht von 1992 bringt so eine Million Damen in weniger als vier Minuten unter."
+      },
+      "symbols": {
+        "c": "Spalten der Damen in der i-ten und in der j-ten Reihe",
+        "ij": "Nummern zweier Reihen, von oben gezählt",
+        "A": "Zahl der Arten, acht Damen auf 64 Felder zu stellen",
+        "W": "volle Aufstellungen mit einer Dame in jeder Reihe, die niemand mehr ansehen muss",
+        "all": "Zahl aller Lösungen",
+        "eleven": "Lösungen, die keiner ihrer Drehungen gleichen",
+        "alike": "so viele verschiedene Lösungen entstehen durch Drehen und Spiegeln",
+        "B": "Zahl der Aufstellungen, welche die Suche ansieht",
+        "bk": "davon jene mit k Damen",
+        "k": "Zahl der Damen auf dem Brett",
+        "T": "Zahl der Prüfungen, ob ein Feld bedroht ist",
+        "b8": "volle Aufstellungen, also die Lösungen"
+      }
+    },
+    "checks": {
+      "cases": {
+        "queens": {
+          "ways": {
+            "title": "Über vier Milliarden Arten",
+            "setting": "Acht Reihen, leeres Brett.",
+            "reads": "Acht aus 64 Feldern: 64 · 63 · … · 57, geteilt durch 8 · 7 · … · 1, gibt 4 426 165 368 (Wikipedia).",
+            "why": "Prüft, wie viele Arten die Seite für das Aufstellen angibt."
+          },
+          "families": {
+            "title": "Elfmal acht und einmal vier",
+            "setting": "Acht Reihen, die Suche am Ende.",
+            "reads": "Elf Grundlösungen ergeben durch Drehen und Spiegeln je acht Lösungen, die zwölfte ergibt vier: 88 + 4 = 92 (Wikipedia).",
+            "why": "Prüft die Zahl der Lösungen auf einem zweiten Weg: Die zwölf Grundlösungen werden gedreht und gespiegelt, und gezählt wird, was entsteht."
+          },
+          "four": {
+            "title": "Vier Damen, ganz von Hand",
+            "setting": "Vier Reihen, die Suche am Ende.",
+            "reads": "Mit keiner bis vier Damen gibt es 1, 4, 6, 4 und 2 Aufstellungen ohne Streit, zusammen 17 (OEIS A319283).",
+            "why": "Prüft die ganze Suche auf einem Brett, das sich auf Papier durchspielen lässt."
+          },
+          "nodes": {
+            "title": "2057 Aufstellungen statt Milliarden",
+            "setting": "Acht Reihen, die Suche am Ende.",
+            "reads": "Mit keiner bis acht Damen gibt es 1, 8, 42, 140, 344, 568, 550, 312 und 92 Aufstellungen ohne Streit (OEIS A319235), zusammen 2057.",
+            "why": "Prüft, dass die Suche jede genau einmal ansieht."
+          },
+          "tests": {
+            "title": "15 720 geprüfte Felder",
+            "setting": "Acht Reihen, die Suche am Ende.",
+            "reads": "Für jede Aufstellung, die noch nicht voll ist, werden die acht Felder der nächsten Reihe geprüft: 8 · (2057 − 92) = 15 720 (Wikipedia).",
+            "why": "Prüft, dass die Suche kein Feld auslässt und keines doppelt prüft.",
+            "step": "Die Quelle nennt nur das Ergebnis und spricht von geprüften Stellungen. Die Rechnung mit acht Feldern für jede unvollständige Aufstellung ergibt genau diese Zahl."
+          },
+          "first": {
+            "title": "Die erste Lösung nach 876 Prüfungen",
+            "setting": "Acht Reihen, einmal «Nächste Lösung».",
+            "reads": "Das Programm im Lehrbuch von Niklaus Wirth prüft 876 Felder, bis die erste Lösung steht (Tabelle 3.2).",
+            "why": "Prüft auch die Reihenfolge der Suche, nicht nur ihr Ende."
+          }
+        }
+      },
+      "symbols": {
+        "queens_A": "Zahl der Arten, acht Damen aufzustellen",
+        "queens_L": "Zahl der Lösungen",
+        "queens_B": "Zahl der Aufstellungen, welche die Suche ansieht",
+        "queens_T": "Zahl der geprüften Felder",
+        "queens_T1": "geprüfte Felder bis zur ersten Lösung"
+      }
+    }
+  }
+}

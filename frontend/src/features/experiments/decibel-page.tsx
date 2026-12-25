@@ -11,6 +11,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
 import { DecibelComputed, DecibelModel, DecibelTrick } from "./decibel-sections";
 import { GainChart, ViolinsView } from "./decibel-views";
+import { CHECKS } from "./checks/decibel";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, SoundSwitch } from "./play-controls";
@@ -51,6 +52,7 @@ export function DecibelPage() {
   return (
     <ExhibitFrame
       exhibit="decibel"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.decibel.at.violins")}</p>

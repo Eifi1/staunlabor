@@ -1,0 +1,110 @@
+{
+  "experiments": {
+    "foucault": {
+      "at": {
+        "swing": "Egy nehéz inga hosszú kötélen órákon át nyugodtan leng ide-oda. Semmi sem löki oldalra – mégis egy óra múlva a lengési síkja más irányba mutat.",
+        "pins": "A padlón bábukból álló koszorú áll; egymás után dőlnek el, ahogy a sík elsöpör mellettük. Winterthurban óránként 11,1°-kal fordul, az óramutató járásával egyezően: egy teljes kör 32,5 óra."
+      },
+      "view": "Az inga felülről: szaggatottan a lengési sík, a golyó nyomvonala és a bábuk koszorúja",
+      "play": {
+        "title": "Hagyja forogni a Földet",
+        "hint": "Gyorsítva látszik, ahogy a sík vándorol és a bábuk eldőlnek. Válasszon más helyet, és a tempó megváltozik.",
+        "places_label": "Hely:",
+        "places": {
+          "winterthur": "Winterthur",
+          "pole": "Északi-sark",
+          "equator": "Egyenlítő",
+          "sydney": "Sydney"
+        },
+        "speed": "Gyorsítás",
+        "speeds": {
+          "1": "Valós idő",
+          "60": "1 perc/s",
+          "600": "10 perc/s",
+          "3600": "1 óra/s"
+        },
+        "latitude": "Földrajzi szélesség",
+        "latitude_hint": "Északon pozitív, délen negatív.",
+        "hours": "Eltelt",
+        "turned": "A sík elfordult",
+        "rate": "Óránként",
+        "never": "Az Egyenlítőn a sík nem fordul el.",
+        "full_turn": "Itt egy teljes kör {{hours}} óráig tart."
+      },
+      "change": {
+        "title": "A kiállítási tárgy módosítása",
+        "hint": "A hossz és a kitérés a lengés ütemét változtatja, nem azt, milyen gyorsan fordul a sík.",
+        "length": "Az inga hossza",
+        "amplitude": "Kitérés"
+      },
+      "model": {
+        "intro": "A padló a Földdel együtt forog. Aki rajta áll, ezért úgy látja, hogy az ingát egy erő téríti el, amely csak a forgó vonatkoztatási rendszerben lép fel: a Coriolis-erő.",
+        "coriolis": "A golyót visszahúzza a középpont, a Coriolis-erő pedig mozgására merőlegesen téríti el – északon jobbra.",
+        "latitude": "Hogy milyen gyorsan fordul a padló az inga alatt, az a szélességtől függ: a sarkon a Föld teljes forgásával, az Egyenlítőn egyáltalán nem."
+      },
+      "symbols": {
+        "xy": "a golyó helye a padló fölött",
+        "omega0": "a lengés körfrekvenciája",
+        "omega_z": "milyen gyorsan fordul a padló az inga alatt",
+        "omega": "a Föld forgása, csillagnaponként egyszer",
+        "phi": "a földrajzi szélesség"
+      },
+      "sweet": {
+        "floor": "Az inga nem fordul el a padlóval: Winterthurban a padló óránként {{rate}}°-kal fordul el a lengési síkja alatt. Így mutatta meg Foucault 1851-ben Párizsban, hogy a Föld forog, anélkül hogy az égre nézett volna.",
+        "period": "Egy lengés itt {{period}} s; a sík ettől függetlenül fordul. Egy rövidebb inga ugyanezt mutatja, ha elég sokáig leng."
+      },
+      "chart": {
+        "rate": "Elfordulás óránként",
+        "latitude": "Földrajzi szélesség",
+        "here": "Itt"
+      },
+      "computed": {
+        "system": "Kis kitérésnél az egyenlet lineáris, és zárt megoldása van: egy lengés, amelynek síkja a padlóval együtt fordul. Ezzel az oldal bármely órát azonnal megmutat, lépésenkénti számolás nélkül; a teszt száz lengésen át egy lépésenkénti számítással veti össze.",
+        "zeta": "a golyó helye komplex számként",
+        "a": "a kitérés elengedéskor",
+        "omega_p": "a lengés körfrekvenciája a forgó rendszerben"
+      }
+    },
+    "checks": {
+      "cases": {
+        "foucault": {
+          "winterthur": {
+            "title": "Winterthurban: óránként 11,1°",
+            "setting": "Winterthur, északi szélesség 47,5°; az inga 12 m hosszú, 50 cm-rel kitérítve. Az egy óra utáni első fordulópontban leolvasva.",
+            "reads": "A lengési sík a padlóhoz képest Ω·sin φ szögsebességgel fordul, északon az óramutató járásával egyezően: a Föld csillagokhoz viszonyított minden fordulatára 360° · sin φ.",
+            "why": "Magát a megrajzolt lengést ellenőrzi, nem csak a mellette álló számot: ahol a golyó egy óra után visszafordul, a sík 11,09°-kal van elfordulva az óramutató járásával egyezően. A 2 · 10⁻⁸ eltérés a Föld forgásának nyolcadik jegye, amellyel az oldal számol: másodpercenként 7,2921150 · 10⁻⁵.",
+            "step": "Az első forrás az Ω·sin λ forgási sebességet adja meg, a második az irányát: északon az óramutató járásával egyező. Ω helyére a Föld egy, a csillagokhoz viszonyított fordulata kerül, 86 164,0989 s (harmadik forrás)."
+          },
+          "pole": {
+            "title": "Az Északi-sarkon: egy kör a Föld minden fordulatára",
+            "setting": "Az Északi-sarkon, északi szélesség 90°; egyébként mint Winterthurban.",
+            "reads": "A sarkon az inga megtartja síkját a csillagokhoz képest, és a Föld teljes egészében elfordul alatta: egy kör a Föld egy, a csillagokhoz viszonyított fordulata alatt.",
+            "why": "A Föld forgását ellenőrzi, amellyel az oldal számol: egy kör 23,934 h alatt, a csillagokhoz és nem a Naphoz viszonyítva.",
+            "step": "A sarkon a Föld teljes Ω-jával fordul el az inga alatt (első forrás), a csillagokhoz képest egyszer teljesen körbe 86 164,0989 s alatt (második forrás)."
+          },
+          "south": {
+            "title": "Sydneyben: fordítva",
+            "setting": "Sydney, déli szélesség 33,9°; egyébként mint Winterthurban.",
+            "reads": "Az Egyenlítőtől délre sin φ negatív: a sík az óramutatóval ellentétesen fordul.",
+            "why": "A szélesség előjelét ellenőrzi az oldal „Óránként” számában: −8,39°, vagyis óránként 8,39° az óramutatóval ellentétesen.",
+            "step": "Az első forrás az óramutató járásával egyező irányt veszi pozitívnak, a déli szélességeket pedig negatívnak. A nap helyére, mint fent, a Föld egy, a csillagokhoz viszonyított fordulata kerül (második forrás)."
+          },
+          "period": {
+            "title": "A lengés üteme",
+            "setting": "Winterthur, az inga 12 m hosszú; az elengedéstől az egy óra utáni fordulópontig mérve, a közbeeső összes féllengésen át.",
+            "reads": "Egy kis kitérésű inga T = 2π√(L/g) periódussal leng, tömegétől és kitérésétől függetlenül.",
+            "why": "A hosszt és a nehézségi gyorsulást ellenőrzi a megrajzolt lengésben: 6,9504 s. A Föld forgása ezt csak 2 · 10⁻⁹-nel változtatja meg."
+          }
+        }
+      },
+      "symbols": {
+        "plane_rate": "milyen gyorsan fordul a lengési sík a padlóhoz képest, az óramutató járásával egyezően pozitív",
+        "earth_rate": "a Föld forgása a csillagokhoz képest",
+        "latitude": "földrajzi szélesség, délen negatív",
+        "stellar_day": "a Föld egy fordulata a csillagokhoz képest",
+        "full_turn": "a lengési sík egy teljes körének ideje",
+        "foucault_length": "az inga hossza"
+      }
+    }
+  }
+}

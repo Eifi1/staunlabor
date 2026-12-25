@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/flock";
 import { ExhibitFrame } from "./exhibit-frame";
 import { advance, begin, MARKED, startle, type Run } from "./flock-run";
 import { FlockComputed, FlockModel, FlockTrick } from "./flock-sections";
@@ -60,6 +61,7 @@ export function FlockPage() {
   return (
     <ExhibitFrame
       exhibit="flock"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.flock.at.roost")}</p>

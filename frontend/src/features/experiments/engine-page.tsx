@@ -10,6 +10,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
 import { EngineComputed, EngineModel, EngineTrick } from "./engine-sections";
 import { SceneView, TorqueChart } from "./engine-views";
+import { CHECKS } from "./checks/engine";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RunPauseButton } from "./play-controls";
@@ -77,6 +78,7 @@ export function EnginePage() {
   return (
     <ExhibitFrame
       exhibit="engine"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.engine.at.cylinder")}</p>

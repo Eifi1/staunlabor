@@ -10,6 +10,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
 import { EggcatchComputed, EggcatchModel, EggcatchTrick } from "./eggcatch-sections";
 import { FLIGHT_M, ForceChart, SceneView } from "./eggcatch-views";
+import { CHECKS } from "./checks/eggcatch";
 import { ExhibitFrame } from "./exhibit-frame";
 import { startsRunning, useRunning } from "./play";
 import { RestartButton, RunPauseButton } from "./play-controls";
@@ -68,6 +69,7 @@ export function EggcatchPage() {
   return (
     <ExhibitFrame
       exhibit="eggcatch"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.eggcatch.at.egg")}</p>

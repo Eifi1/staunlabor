@@ -10,6 +10,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/geiger";
 import { ExhibitFrame } from "./exhibit-frame";
 import { GeigerComputed, GeigerModel, GeigerTrick } from "./geiger-sections";
 import { GapChart, TapeView } from "./geiger-views";
@@ -56,6 +57,7 @@ export function GeigerPage() {
   return (
     <ExhibitFrame
       exhibit="geiger"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.geiger.at.counter")}</p>

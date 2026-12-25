@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "slingshot": {
+      "at": {
+        "probe": "Una sonda espacial se acerca a Júpiter con el motor apagado. El planeta la atrae, ella acelera, gira a su alrededor y se aleja. Voyager 2 lo hizo en 1979 y después viajó alrededor del Sol casi al doble de velocidad que antes.",
+        "puzzle": "Es extraño: lo que la sonda gana al caer lo pierde al alejarse, porque Júpiter la sigue atrayendo. Vista desde Júpiter, se va tan rápida como llegó. Y sin embargo algo queda.",
+        "you": "Aquí ve el mismo vuelo dos veces: a la izquierda como si Júpiter estuviera quieto, a la derecha tal como se ve desde el Sol. Haga pasar la sonda por detrás de Júpiter y luego por delante."
+      },
+      "view_flight": "El mismo sobrevuelo dos veces: a la izquierda Júpiter está quieto, a la derecha avanza hacia la derecha; debajo, la velocidad de la sonda",
+      "view_speed": "La velocidad de la sonda a lo largo de los días, vista desde Júpiter y desde el Sol",
+      "view_trick": "Flechas: la velocidad de Júpiter y, en su punta, la de la sonda antes y después, ambas hasta el mismo círculo",
+      "scene": {
+        "planet": "Visto desde Júpiter",
+        "sun": "Visto desde el Sol"
+      },
+      "chart": {
+        "axis": "días antes y después del punto más cercano",
+        "caption": "La curva simétrica es la velocidad vista desde Júpiter; la otra, la vista desde el Sol, en km/s. A trazos: la velocidad vista desde el Sol, mucho antes y mucho después."
+      },
+      "play": {
+        "title": "Haga pasar la sonda junto a Júpiter",
+        "hint": "Mueva la puntería por detrás o por delante de Júpiter y compare la velocidad antes y después.",
+        "caption": "La misma escala a la izquierda y a la derecha; solo Júpiter y la sonda están dibujados demasiado grandes. A trazos: el camino sin la atracción de Júpiter. Abajo, la velocidad en este momento.",
+        "behind": "Por detrás",
+        "front": "Por delante",
+        "aim": "Puntería junto a Júpiter",
+        "mkm": "mill. de km",
+        "aim_hint": "A qué distancia del centro de Júpiter apunta la sonda. Por encima de cero: detrás de Júpiter; por debajo: delante. Cerca de cero choca.",
+        "speed": "Velocidad de llegada",
+        "speed_hint": "A qué velocidad se acerca la sonda a Júpiter, muy lejos y vista desde Júpiter.",
+        "angle": "Dirección de llegada",
+        "angle_hint": "El ángulo entre la dirección en que vuela Júpiter y la de la sonda, visto desde Júpiter. Por encima de 90° le viene de frente.",
+        "before_tile": "Antes, vista desde el Sol",
+        "after_tile": "Después, vista desde el Sol",
+        "turn_tile": "Desviada",
+        "nearest_tile": "Punto más cercano, desde el centro",
+        "nearest_note": "{{radii}} radios de Júpiter",
+        "peak_tile": "Velocidad máxima, desde Júpiter",
+        "planet_loses": "Júpiter se frena en",
+        "planet_gains": "Júpiter se acelera en",
+        "planet_note": "con una sonda de una tonelada",
+        "status": {
+          "gained": "El punto más cercano está en el lado trasero de Júpiter: la sonda llega a {{before}} km/s y se va a {{after}} km/s. Ha ganado velocidad.",
+          "lost": "El punto más cercano está en el lado delantero de Júpiter: la sonda llega a {{before}} km/s y se va a {{after}} km/s. Ha perdido velocidad.",
+          "same": "El punto más cercano está al lado de Júpiter: la sonda se va a {{after}} km/s, tan rápida como llegó. Solo cambia su dirección.",
+          "hits": "Apuntó demasiado cerca: la sonda cae en las nubes de Júpiter."
+        }
+      },
+      "trick": {
+        "planet": "Júpiter {{speed}} km/s",
+        "before": "antes {{speed}} km/s",
+        "after": "después {{speed}} km/s"
+      },
+      "sweet": {
+        "train": "La NASA lo explica con una pelota y un tren. Alguien lanza una pelota a 30 contra un tren que viene a 50. El maquinista la ve llegar a 80 y rebotar a 80. Desde el andén, sale a 80 + 50 = 130. Júpiter es el tren, solo que atrae la sonda en vez de golpearla.",
+        "arrows": "Así que la sonda toma su velocidad de Júpiter, porque él se mueve. Visto desde Júpiter, el sobrevuelo solo cambia la dirección: la flecha de la sonda gira sobre un círculo. Desde el Sol se le suma la flecha de Júpiter, y la suma se alarga o se acorta. Si la sonda pasa por detrás de Júpiter, este la arrastra hacia delante; si pasa por delante, tira de ella hacia atrás.",
+        "caption": "El vuelo del comienzo de la página. En horizontal, la velocidad de Júpiter; en su punta, la de la sonda vista desde Júpiter: a trazos antes, continua después. Del origen al círculo: la velocidad vista desde el Sol.",
+        "payer": "Nada es gratis. Júpiter se frena, con una sonda de una tonelada, en 6·10⁻²¹ m/s. A esa velocidad se avanzaría un quinto de milímetro en mil millones de años."
+      },
+      "model": {
+        "intro": "Vista desde Júpiter, la sonda viene de lejos, es atraída y se va de nuevo muy lejos. Solo tira Júpiter. Su camino es entonces una hipérbola, una curva abierta con dos extremos rectos.",
+        "path": "La velocidad y la puntería fijan todo el camino: a es su escala, e dice lo abierto que es, y de ahí sale cuánto se acerca la sonda.",
+        "turn": "La sonda se desvía este ángulo: tanto más cuanto más cerca apunta y más despacio llega.",
+        "path_numbers": "Al comienzo de la página a = 2,19 millones de km y e = 1,33. La sonda se acerca a 722 000 km del centro de Júpiter, diez radios de Júpiter, va allí a 20,2 km/s y se desvía 98°.",
+        "sun": "Pero el propio Júpiter vuela alrededor del Sol, a 12,7 km/s. Para el breve sobrevuelo, el modelo toma su camino como recto.",
+        "sum": "Desde el Sol se suman las flechas de Júpiter y de la sonda, antes y después. La flecha de la sonda conserva su longitud y solo apunta a otro lado.",
+        "gain": "Esta es la energía de movimiento que gana cada kilogramo de la sonda. Importa dónde está el punto más cercano: justo detrás de Júpiter φ = 0 y la ganancia es máxima para el mismo desvío, al lado es cero, y delante se vuelve pérdida.",
+        "gain_numbers": "Al comienzo de la página el punto más cercano está a solo 8° de justo detrás. La flecha de la sonda cambia en 11,4 km/s, de ellos 11,3 en la dirección de Júpiter, y cada kilogramo gana 144 millones de julios. Si apunta 4,8 millones de km por delante de Júpiter, la sonda se va a solo 5,1 km/s.",
+        "loss": "La cantidad de movimiento que la sonda gana en la dirección de Júpiter la pierde Júpiter. Como tiene muchísima más masa, no se le nota.",
+        "loss_numbers": "Júpiter tiene 1,9·10²⁷ kg. Una tonelada que gana 11,3 km/s lo frena en 6·10⁻²¹ m/s.",
+        "voyager": "El ejemplo es Voyager 2 el 9 de julio de 1979, ligeramente redondeado. Según los datos orbitales del JPL de la NASA, volaba alrededor del Sol a 10,0 km/s 30 días antes y a 19,9 km/s 30 días después. En esos mismos días el modelo da 9,6 y 20,2 km/s; le falta sobre todo la atracción del Sol. Los 9,7 y 19,5 km/s de la página valen lejos de Júpiter, donde este tampoco tira ya."
+      },
+      "computed": {
+        "system": "Una ecuación diferencial de segundo orden: la aceleración apunta a Júpiter y disminuye con el cuadrado de la distancia.",
+        "kepler": "La solución de esta ecuación se conoce. El tiempo da el número auxiliar H, y H da el lugar.",
+        "solved": "La primera ecuación no se puede despejar para H. La página halla H para cada imagen en pocos pasos del método de Newton. Una prueba recalcula los mismos caminos con el método de Runge-Kutta en pasos de tiempo pequeños.",
+        "left_out": "Se omiten la atracción del Sol, las lunas de Júpiter, su achatamiento y la tercera dimensión: la trayectoria de Voyager estaba inclinada 6° respecto a la dirección de Júpiter. Al comienzo de la página el vuelo mostrado dura 16 días; en sus extremos Júpiter aún tira de forma apreciable, por eso las curvas quedan allí junto a las líneas a trazos."
+      },
+      "symbols": {
+        "a": "escala de la hipérbola",
+        "GM": "atracción de Júpiter: constante de gravitación por masa, 1,267·10⁸",
+        "v": "velocidad de la sonda muy lejos, vista desde Júpiter",
+        "e": "excentricidad: lo abierta que es la hipérbola, al menos 1",
+        "B": "puntería: a qué distancia del centro de Júpiter pasaría la sonda sin atracción",
+        "rmin": "distancia del punto más cercano al centro de Júpiter",
+        "delta": "ángulo que se desvía la sonda",
+        "w": "velocidad de la sonda vista desde el Sol, antes y después",
+        "u": "velocidad de Júpiter alrededor del Sol, 12,7 km/s",
+        "vv": "velocidad de la sonda vista desde Júpiter, antes y después",
+        "phi": "ángulo desde justo detrás de Júpiter hasta el punto más cercano",
+        "du": "cambio de la velocidad de Júpiter",
+        "m": "masa de la sonda",
+        "M": "masa de Júpiter",
+        "dwx": "velocidad que gana la sonda en la dirección de Júpiter",
+        "r": "lugar de la sonda desde el centro de Júpiter; r es la distancia",
+        "t": "tiempo desde el punto más cercano",
+        "H": "número auxiliar, cero en el punto más cercano"
+      }
+    },
+    "checks": {
+      "cases": {
+        "slingshot": {
+          "closest": {
+            "title": "Lo cerca que pasó Voyager 2",
+            "setting": "Voyager 2 el 9 de julio de 1979: 7,616 km/s, puntería 1,916 millones de km detrás de Júpiter.",
+            "reads": "2 184 219 km · 0,330267 = 721 375 km, como dicen los datos orbitales del JPL.",
+            "why": "Comprueba el camino alrededor de Júpiter con la distancia que da el JPL para el punto más cercano."
+          },
+          "turn": {
+            "title": "Desviada 98°",
+            "setting": "El vuelo del comienzo de la página.",
+            "reads": "2 · arctan(126 686 532 / (1 920 000 · 7,6²)) = 97,6°.",
+            "why": "Comprueba el desvío con una fórmula distinta de la de la página: a partir de la puntería y no de la excentricidad."
+          },
+          "before": {
+            "title": "Voyager 2, un mes antes",
+            "setting": "Voyager 2 el 9 de julio de 1979.",
+            "reads": "El 10 de junio de 1979 volaba alrededor del Sol a 9,96 km/s según los datos orbitales; el modelo da 9,59.",
+            "why": "Comprueba el modelo con el vuelo real. Se admite un 5 % porque el modelo omite la atracción del Sol."
+          },
+          "after": {
+            "title": "Voyager 2, un mes después",
+            "setting": "Voyager 2 el 9 de julio de 1979.",
+            "reads": "El 9 de agosto de 1979 volaba alrededor del Sol a 19,93 km/s según los datos orbitales; el modelo da 19,53 lejos de Júpiter.",
+            "why": "Comprueba la ganancia con el vuelo real. Se admite un 5 %: a los 30 días Júpiter aún tiraba de la sonda, y el modelo omite la atracción del Sol."
+          },
+          "in_front": {
+            "title": "Justo contra la marcha de Júpiter",
+            "setting": "Puntería 4,81 millones de km delante de Júpiter, velocidad y dirección como al comienzo de la página.",
+            "reads": "El desvío es de 49°; con 131° son 180°. Quedan 12,749 − 7,6 = 5,149 km/s.",
+            "why": "Comprueba que pasar por delante frena. Deducido: si las dos flechas apuntan en sentidos contrarios, se restan.",
+            "step": "Vista desde Júpiter, la velocidad no cambia y solo gira la dirección. Si luego apunta justo contra el camino de Júpiter, la velocidad respecto al Sol es la diferencia de ambas."
+          },
+          "loss": {
+            "title": "Lo que pierde Júpiter",
+            "setting": "El vuelo del comienzo de la página, con una sonda de una tonelada.",
+            "reads": "5·10⁻²⁵ km/s por cada km/s ganado, por 11,33: 5,7·10⁻²¹ m/s.",
+            "why": "Comprueba quién paga. Se admite un 6 % porque la fuente redondea; la página obtiene 6,0·10⁻²¹ m/s."
+          }
+        }
+      },
+      "symbols": {
+        "slingshot_dwx": "velocidad que gana la sonda en la dirección de Júpiter",
+        "slingshot_u": "velocidad de Júpiter alrededor del Sol, 12,7 km/s",
+        "slingshot_du": "cambio de la velocidad de Júpiter",
+        "slingshot_B": "puntería: a qué distancia del centro de Júpiter pasaría la sonda sin atracción",
+        "slingshot_e": "excentricidad: lo abierta que es la hipérbola, al menos 1",
+        "slingshot_delta": "ángulo que se desvía la sonda",
+        "slingshot_a": "escala de la hipérbola",
+        "slingshot_v": "velocidad de la sonda muy lejos, vista desde Júpiter",
+        "slingshot_GM": "atracción de Júpiter: constante de gravitación por masa, 1,267·10⁸",
+        "slingshot_rmin": "distancia del punto más cercano al centro de Júpiter",
+        "slingshot_alpha": "ángulo entre la dirección de Júpiter y la sonda que llega",
+        "slingshot_w": "velocidad de la sonda vista desde el Sol, antes",
+        "slingshot_wp": "velocidad de la sonda vista desde el Sol, después",
+        "slingshot_k": "pérdida por ganancia con una tonelada, según Wikipedia unos 5·10⁻²⁵"
+      }
+    }
+  }
+}

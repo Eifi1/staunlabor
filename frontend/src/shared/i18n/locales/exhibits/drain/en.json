@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "drain": {
+      "at": {
+        "vessel": "A glass vessel 30 cm wide stands full of water, a drain in the middle of its floor. A pump brings the water back in along the wall: the level stays where it is, and the water slowly goes round in the vessel.",
+        "funnel": "Over the drain the surface sinks into a narrow funnel in which the water whirls at a furious speed. From the side it looks like a hose of air hanging into the water.",
+        "valve": "With a valve you set how much water flows out. Does the funnel get deeper or shallower when more flows out?"
+      },
+      "view_scene": "The vessel from the side, with the funnel over the drain",
+      "view_chart": "How fast the water goes round at every distance from the axis",
+      "view_trick": "The speeds at half, the same and twice the outflow",
+      "play": {
+        "title": "Open the drain",
+        "hint": "Set the outflow and the swirl. «×2» doubles the outflow, «÷2» halves it, «To the floor» sets it so the funnel just reaches the floor. The dots on the surface show how fast the water goes round there.",
+        "half": "Halve the outflow",
+        "double": "Double the outflow",
+        "to_floor": "To the floor",
+        "outflow": "Outflow",
+        "outflow_hint": "How much water flows through the drain a minute. More outflow stretches the vortex harder. The marks: 4 L/min as on this page, and the outflow at which the funnel reaches the floor. More than the drain lets through in free fall is not possible.",
+        "swirl": "Swirl at the wall",
+        "swirl_hint": "How fast the water goes round at the wall, 15 cm from the axis. Without a swirl there is no funnel. The marks: 5 cm/s as on this page, and 11.8 cm/s, the swirl in Clemens and Duinmeijer's tank.",
+        "drain": "Drain diameter",
+        "drain_hint": "A narrower drain lets the same water through faster and stretches the vortex harder. The marks: 2 cm as on this page, and 4.4 cm as at Clemens and Duinmeijer's.",
+        "depth": "Water depth",
+        "depth_hint": "How deep the water is far from the axis. The marks: 50 cm as on this page, and 90 cm as in Clemens and Duinmeijer's tank.",
+        "caption": "The vessel from the side, cut through the axis and to scale: the surface with the funnel over the drain, dashed the level far out. The dots on the surface go round as fast as the water there, in slow motion if chosen. Below, the drain with its outflow.",
+        "level": "{{cm}} cm of water",
+        "air": "Air!",
+        "funnel": "Funnel depth",
+        "core": "Core radius",
+        "fastest": "Fastest water",
+        "spin": "Core's turns",
+        "critical": "Funnel at the floor from",
+        "never": "never, without a swirl",
+        "pull": "Stretch a",
+        "through": "In the drain",
+        "bucket": "Turned as one body: middle lower by",
+        "status": {
+          "funnel": "The funnel reaches {{s}} cm deep. Near the axis the water goes round at {{v}} m/s, the core {{turns}} times a second.",
+          "reaches": "The funnel reaches into the drain: air is drawn down. That happens from {{q}} L/min.",
+          "still": "No swirl, no funnel: the water flows straight out, and the surface stays flat."
+        }
+      },
+      "chart": {
+        "caption": "How fast the water goes round at every distance from the axis, the distance logarithmic. Dashed the line vortex without a core; thin the water if it turned as one body, as in the rotating bucket, at the same speed along the wall. Dotted the core radius, the dot the fastest water.",
+        "axis_r": "Distance from the axis",
+        "axis_v": "m/s",
+        "core": "core",
+        "bucket": "bucket"
+      },
+      "trick": {
+        "caption": "The same swirl, three outflows: half as much as on this page, the same, twice as much. More outflow stretches the core thinner, the fastest water goes faster, the funnel deeper.",
+        "curve": "{{q}} L/min: {{s}} cm"
+      },
+      "model": {
+        "intro": "The model is Burgers' vortex, an exact solution of the Navier–Stokes equations, as Odgaard (1986) applied it to a drain: the swirl comes from the wall, the outflow pulls the core thin, and the surface follows the pressure.",
+        "swirl": "As the water flows towards the axis it keeps its angular momentum: distance times speed stays the same. Half as far from the axis it goes round twice as fast, as in a line vortex. The circulation Γ sums up the swirl at the wall.",
+        "swirl_numbers": "With 5 cm/s at the wall, 15 cm from the axis, Γ = 0.047 m²/s; 1 cm from the axis that would already be 0.75 m/s.",
+        "burgers": "Burgers' vortex: in the core, within the radius c, the water turns as one body, outside it as the line vortex. It also flows towards the axis at −a·r and downwards at 2a·z; this stretching keeps the core narrow against friction.",
+        "burgers_numbers": "The water is fastest 1.121 core radii from the axis.",
+        "pull": "Odgaard's assumption for a drain: the water gets evenly faster downwards, from naught at the surface to the drain's mean speed at the floor. That gives the stretch a.",
+        "pull_numbers": "With 4 litres a minute through a drain of 2 cm under 50 cm of water, it flows through the drain at 0.21 m/s, and a is 0.21 a second.",
+        "eddy": "Near the core the flow grows unsteady, and small eddies add their friction. Odgaard takes this eddy viscosity as proportional to the circulation.",
+        "eddy_numbers": "On this page ν_t = 3.8·10⁻⁶ m²/s, nearly four times the water's own viscosity. The core radius is thus 6.0 mm; the water goes round fastest 6.7 mm from the axis, at 0.80 m/s, and the core turns 33 times a second.",
+        "slope": "Where the water goes round, the pressure falls towards the axis. The surface is everywhere under the same air pressure and so sinks with it: its slope is v²/(g·r).",
+        "depth": "Summed from the axis far out, that gives the funnel's depth. As c² falls as 1/Q, it grows with the outflow Q: twice the outflow, twice as deep.",
+        "depth_numbers": "On this page that is 11.0 cm, with 8 litres a minute 22.0 cm, with 2 litres 5.5 cm. At 18.2 litres a minute the funnel reaches the floor, and air is drawn into the drain; more than 59 litres a minute the drain does not take even in free fall. Twice the swirl makes the funnel 2.3 times as deep, not four: the eddy viscosity grows with the swirl too.",
+        "bucket": "For comparison, the rotating bucket: if the water turns as one body, at the same speed along the wall, its surface rises to the wall as a paraboloid.",
+        "bucket_numbers": "Its middle lies only 0.13 mm below the wall. The drain vortex's funnel is over 800 times as deep: only the angular momentum the water carries towards the axis makes a fast turn of a little swirl.",
+        "measured": "Measured funnels are shallower. Andersen and colleagues (2003) found that most of the water does not come down from the surface: it flows in a thin layer over the floor to the middle and rises again round a narrow «drainpipe» of falling water. Near the surface the vortex is therefore stretched less than Odgaard's assumption says. Clemens and Duinmeijer (2016) found that the model greatly overestimates the depth: in their tank, 90 cm deep, it gives 36.5 cm already at 2.5 m³/h and more than the whole depth at 4.3 m³/h. But their funnels did get deeper with the outflow, and far more clearly than with the swirl."
+      },
+      "computed": {
+        "system": "The surface follows an ordinary differential equation of first order whose right-hand side depends on the distance r alone: it is integrated from r far out, with no time steps.",
+        "surface": "The surface at the distance r in closed form: J comes from integrating by parts, E₁ is the exponential integral. On the axis J = 2 ln 2, far out 1/x, the line vortex.",
+        "solved": "These closed forms are computed, E₁ up to 1 by its series and beyond by its continued fraction; the browser computes the same lines as the server. The dots on the surface turn on by v(r)/r frame by frame, in real time or in slow motion.",
+        "left_out": "Left out: how the water really reaches the drain, through the boundary layer on the floor (Andersen and colleagues); surface tension at the funnel's tip and the bubbles that tear off there; waves on the funnel; the water the funnel pushes aside, which raises the level; that the water is not equally fast everywhere in the drain; how the swirl is made and lost at the walls."
+      },
+      "sweet": {
+        "trick": "The water takes its angular momentum along as it flows towards the axis: at half the distance it goes round twice as fast, like a figure skater pulling in her arms. Right in the middle friction brakes it, and a core turns there as one body. How thick that core is, the outflow decides: it pulls the water down and stretches the vortex, the core gets thinner and turns faster, and the surface sinks with the square of the speed.",
+        "numbers": "On this page twice the outflow, 8 instead of 4 litres a minute, makes the core √2 times thinner, 4.2 instead of 6.0 mm, and the fastest water √2 times faster, 1.13 instead of 0.80 m/s: the funnel gets twice as deep, 22.0 instead of 11.0 cm. Without a swirl the surface stays flat, however much flows out."
+      },
+      "symbols": {
+        "v": "speed at which the water goes round the axis",
+        "r": "distance from the axis",
+        "Gamma": "circulation: the swirl at the wall",
+        "R": "radius of the vessel",
+        "vR": "speed of the water at the wall",
+        "c": "core radius",
+        "nut": "viscosity with the eddy viscosity",
+        "a": "stretch: how fast the water speeds up downwards",
+        "vrvz": "speed towards the axis and downwards",
+        "z": "depth below the surface",
+        "Q": "outflow",
+        "D": "diameter of the drain",
+        "H": "water depth far from the axis",
+        "nu": "viscosity of water",
+        "k": "Odgaard's factor",
+        "h": "height of the surface",
+        "g": "gravitational acceleration",
+        "s": "depth of the funnel",
+        "dh": "how far the middle lies below the wall",
+        "omega": "angular velocity of the bucket",
+        "J": "shape of the surface, without unit",
+        "x": "distance squared, in core radii",
+        "E1": "exponential integral",
+        "t": "variable of integration"
+      }
+    },
+    "checks": {
+      "cases": {
+        "drain": {
+          "lautrup": {
+            "title": "Lautrup's example: 2.8 cm",
+            "setting": "The vortex of Lautrup's example: core radius 1 cm, the core's angular velocity 63 a second; on this page 4.2 cm/s at the wall and 1.27 L/min of outflow.",
+            "reads": "Lautrup: integrating the surface's slope for the interpolating vortex from the axis to infinity, the central depression is k·Ω²c²/g₀ deep, with k = 0.693147 by numerical integration. Example: core radius 1 cm, ten turns a second, Ω = 63 s⁻¹: the depression becomes 2.8 cm.",
+            "why": "Checks the funnel's depth against Lautrup's formula: 0.693147 · (63 s⁻¹)² · (0.01 m)² / 9.80665 m/s² = 2.805 cm; the page computes with ln 2."
+          },
+          "surface": {
+            "title": "The surface 1 cm from the axis: 2.79 cm lower",
+            "setting": "This page's vessel: 4 L/min, 5 cm/s at the wall, a 2 cm drain, 50 cm of water.",
+            "reads": "Lautrup: with constant pressure at the open surface, dh/dr = v²/(g₀·r). Clemens and Duinmeijer: Burgers' speed with a = 2Q/(πD²H) and ν_t = ν + kΓ, k ≈ 6·10⁻⁵. Water at 20 °C: 1.0016 mPa·s and 0.9982071 g/cm³.",
+            "why": "Checks the surface's closed form, with E₁, against Lautrup's slope summed by hand from 1 cm far out: 2.79 cm below the level far out."
+          },
+          "odgaard": {
+            "title": "Clemens and Duinmeijer's tank: 36.5 cm",
+            "setting": "Their tank: 0.90 m of water, a 0.044 m outlet, 2.5 m³/h, Γ = 0.111 m²/s; on this page 41.7 L/min and 11.8 cm/s at the wall.",
+            "reads": "Clemens and Duinmeijer: the air core's depth is (1/g)·(Γ/2π)²·∫(1 − exp(−ar²/(2ν_t)))² r⁻³ dr. After Odgaard a = 2Q/(πD²H), as Vz = 2az at z = H is the outlet's mean speed, and ν_t = ν + kΓ with k ≈ 6·10⁻⁵.",
+            "why": "Checks the page's depth against the source's integral summed by hand: a = 0.2537 a second, ν_t = 7.66·10⁻⁶ m²/s, 36.52 cm. Their measured air core was shallower: the model greatly overestimates the depth, they write."
+          },
+          "core": {
+            "title": "The fastest water: 6.72 mm from the axis",
+            "setting": "This page's vessel.",
+            "reads": "Clemens and Duinmeijer write Burgers' speed as Γ/(2πr)·[1 − exp(−1.25 r²/r_c²)] = Γ/(2πr)·[1 − exp(−ar²/(2ν_t))]; the water is fastest at r = r_c, as many measurements show.",
+            "why": "Checks where the page finds the fastest water: √(2.5 · ν_t/a) = 6.72 mm by the source, 6.74 mm on the page. The source's 1.25 is the exact 1.2564 to two decimals: 0.26 % on the radius, 0.5 % allowed."
+          },
+          "burgers": {
+            "title": "Burgers' vortex 1 cm from the axis: 0.703 m/s",
+            "setting": "This page's vessel.",
+            "reads": "Wikipedia: Burgers' vortex has v_r = −αr, v_z = 2αz and v_θ = Γ/(2πr)·(1 − exp(−αr²/(2ν))), with the strain rate α and the circulation Γ. Clemens and Duinmeijer: α = 2Q/(πD²H), and ν_t = ν + kΓ stands for ν.",
+            "why": "Checks the speed the page draws: the line vortex's 0.75 m/s, slowed by the core to 0.703 m/s."
+          },
+          "bucket": {
+            "title": "The rotating bucket: 0.127 mm",
+            "setting": "This page's vessel, turned as one body at 5 cm/s along the wall.",
+            "reads": "Menker and Herczyński: the surface of a rotating liquid is the paraboloid z(r) = αr² + d with α = ω²/(2g).",
+            "why": "Checks the page's comparison: ω = 0.05/0.15 a second, the wall α·R² = 0.127 mm above the middle. The funnel is over 800 times as deep."
+          }
+        }
+      },
+      "symbols": {
+        "drain_depth": "depth of the depression",
+        "drain_k": "Lautrup's coefficient",
+        "drain_Omega": "angular velocity of the core",
+        "drain_c": "core radius",
+        "drain_h": "height of the surface",
+        "drain_L": "level far out",
+        "drain_v": "speed round the axis",
+        "drain_Gamma": "circulation",
+        "drain_a": "stretch",
+        "drain_nut": "viscosity with the eddy viscosity",
+        "drain_r": "distance from the axis",
+        "drain_HD": "depth of the air core",
+        "drain_Q": "outflow",
+        "drain_D": "diameter of the outlet",
+        "drain_H": "water depth",
+        "drain_nu": "viscosity of water",
+        "drain_kO": "Odgaard's factor",
+        "drain_rc": "radius of the fastest water",
+        "drain_alpha": "strain rate",
+        "drain_z": "height of the surface",
+        "drain_alphaP": "steepness of the paraboloid",
+        "drain_d": "height of the middle",
+        "drain_omega": "angular velocity",
+        "drain_R": "radius of the vessel",
+        "drain_vR": "speed at the wall"
+      }
+    }
+  }
+}

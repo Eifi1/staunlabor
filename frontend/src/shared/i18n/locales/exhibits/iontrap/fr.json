@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "iontrap": {
+      "at": {
+        "trap": "Entre quatre tiges de métal flotte un seul atome chargé, un ion, dans le vide. Rien ne le touche. Un laser le fait briller, et une caméra sensible le montre comme un point de lumière.",
+        "field": "C’est un champ électrique qui le tient. Un champ immobile ne le peut pas : s’il pousse l’ion vers le milieu dans une direction, il le tire au-dehors dans l’autre. On inverse donc le champ, des millions de fois par seconde.",
+        "you": "Ici, vous arrêtez le champ ou le laissez alterner, et vous choisissez l’ion, la tension et la fréquence. Avec les valeurs de départ, tout va 23,5 millions de fois plus lentement qu’en réalité."
+      },
+      "view_scene": "Un ion comme une bille sur une selle qui bascule de haut en bas, et dessous son chemin entre quatre tiges",
+      "view_chart": "Le chemin de l’ion au fil du temps dans les deux directions, entre les tiges",
+      "view_edge": "Le nombre q des trois ions à cette tension et à cette fréquence, et la limite jusqu’où le champ tient",
+      "view_trick": "Deux cycles du champ : en haut le tremblement de l’ion, en bas la poussée vers l’intérieur et vers l’extérieur",
+      "scene": {
+        "energy": "Énergie de l’ion dans le champ",
+        "rods": "Le piège, vu le long des tiges"
+      },
+      "chart": {
+        "rod": "tige",
+        "a": "direction A",
+        "b": "direction B",
+        "flips": "{{n}} cycles",
+        "caption": "Le chemin de l’ion une fois lâché, vers les tiges A et vers les tiges B. Les tiges sont en haut et en bas ; une croix montre où l’ion heurte."
+      },
+      "lanes": {
+        "caption": "Un seul nombre, q, décide. En couleur : jusqu’où tient le champ alternatif. À tension égale, les ions légers ont un q plus grand que les lourds ; une flèche veut dire : encore plus à droite."
+      },
+      "trick": {
+        "farther": "plus au-dehors",
+        "nearer": "plus au-dedans",
+        "inwards": "poussée vers l’intérieur : {{times}} fois",
+        "outwards": "vers l’extérieur : {{times}} fois",
+        "caption": "Deux cycles du champ avec les valeurs de départ, en première approximation. En haut : où se trouve l’ion. En bas : la force du champ à cet endroit, comparée à celle sur un ion qui ne tremble pas."
+      },
+      "play": {
+        "title": "Lâcher un ion",
+        "hint": "Arrêtez le champ : l’ion s’échappe. Laissez-le de nouveau alterner, puis montez la tension jusqu’à ce que l’ion se perde quand même.",
+        "let_go": "Lâcher",
+        "caption": "En haut, l’énergie de l’ion comme une selle : il est tiré vers le bas de la pente. Cette hauteur n’est pas une hauteur dans l’espace. L’ion est lâché à environ 0,2 mm du milieu pour qu’on voie son chemin ; un ion refroidi au laser bouge beaucoup moins.",
+        "field": "Le champ",
+        "fields": {
+          "still": "immobile",
+          "flip": "alterne"
+        },
+        "ion": "L’ion",
+        "ions": {
+          "magnesium": "Magnésium",
+          "calcium": "Calcium",
+          "barium": "Baryum"
+        },
+        "volts": "Tension",
+        "volts_hint": "La valeur maximale de la tension alternative entre les deux paires de tiges. Le repère, 1600 V, est notre choix pour le piège d’Innsbruck.",
+        "mhz": "Fréquence",
+        "mhz_hint": "Combien de millions de fois par seconde le champ fait l’aller-retour. Le repère, 23,5 MHz, est la fréquence du piège d’Innsbruck.",
+        "q": "Nombre q (tient sous 0,908)",
+        "edge": "Tient sous",
+        "swing": "Lent va-et-vient",
+        "swing_note": "formule simple : {{simple}} MHz",
+        "depth": "Retenue jusqu’à la tige, environ",
+        "pair": "Deux ions côte à côte",
+        "pair_note": "tenus à {{mhz}} MHz en long",
+        "nothing": "rien ne tient",
+        "status": {
+          "still": "Le champ est immobile : l’ion roule au bas de la selle et heurte une tige après {{time}} ns.",
+          "held": "L’ion reste piégé : il va et vient lentement autour du milieu, {{swing}} millions de fois par seconde, et tremble en plus au rythme du champ.",
+          "wide": "Près du milieu, l’ion resterait piégé. Lâché si loin, il oscille plus large que le piège et heurte une tige après {{time}} ns.",
+          "lost": "Perdu : à q = {{q}}, le champ alternatif ne tient pas cet ion. Il heurte une tige après {{time}} ns."
+        }
+      },
+      "model": {
+        "intro": "L’ion est ici un atome auquel il manque un électron : il porte une charge élémentaire positive. Le modèle le suit en travers des tiges, dans deux directions ; le long des tiges, dans un vrai piège, deux pointes à tension constante le retiennent.",
+        "saddle": "L’énergie électrique de l’ion entre les tiges : une selle, montante vers une paire de tiges, descendante vers l’autre. Le cosinus la fait basculer au rythme de la tension.",
+        "still": "Pourquoi cela ne marche jamais sans alternance : dans le vide, les courbures de l’énergie électrique dans les trois directions s’annulent toujours. Si cela monte dans une direction, cela descend dans une autre ; il n’y a pas de creux (théorème d’Earnshaw). À 1600 V, l’ion de calcium de cette page heurte une tige après 36 ns.",
+        "motion": "Masse fois accélération égale force, pour chaque direction séparément. Les deux équations ne diffèrent que par le signe : ce qui pousse vers le milieu en x tire au-dehors en y, et l’inverse une demi-oscillation plus tard.",
+        "q": "Si l’on compte le temps en cycles du champ, il ne reste qu’un seul nombre. Sous 0,908, un ion près du milieu reste piégé ; au-dessus, il est perdu, quelle que soit la façon de le lâcher. Seulement bien au-delà des valeurs de cette page, il y aurait de nouveau d’étroites plages qui tiennent.",
+        "q_numbers": "Les dimensions du piège suivent celles d’un piège d’Innsbruck : environ 0,8 mm du milieu aux tiges, 23,5 MHz, calcium 40. Avec 1600 V, q = 0,554, et l’ion est perdu à partir de 2624 V. La source dit seulement quelques kilovolts de crête à crête. Nous avons choisi les 1600 V pour que l’ion oscille près des 5,0 MHz observés là-bas : dans le modèle, à 4,94. Cela ne confirme donc pas le modèle.",
+        "mass": "Plus l’ion est léger, plus q est grand. À 23,5 MHz, le magnésium est perdu dès 1575 V, le baryum seulement à partir de 9055 V. C’est ainsi qu’on trie les atomes selon leur masse ; un parent de ce piège est un spectromètre de masse très répandu. Et cela marche aussi en plus grand : en 1959, des grains d’aluminium chargés ont flotté dans un tel piège, à environ 50 Hz.",
+        "bowl": "Tant que q est petit, le champ alternatif agit en moyenne comme un bol rond. L’ion y va et vient à la pulsation ω ; D est la hauteur qu’atteint le bol aux tiges. Cette hauteur est déduite ici.",
+        "bowl_numbers": "Avec les valeurs de départ, la formule simple donne 4,60 MHz au lieu de 4,94 : q est déjà un peu grand pour elle. Le bol a une profondeur d’environ 111 eV (une charge élémentaire gagne 1 eV en parcourant 1 V). Un atome à température ambiante n’apporte en moyenne que 0,04 eV d’énergie cinétique.",
+        "pair": "Deux ions dans le même piège se repoussent et s’immobilisent là où le piège les serre tout aussi fort.",
+        "pair_numbers": "Avec 1,2 MHz le long des tiges, cela fait 5,0 µm pour le calcium. À Innsbruck, les ions étaient à cette distance, assez pour qu’un faisceau laser en touche un seul à la fois.",
+        "disc": "Dans sa conférence Nobel de 1989, Wolfgang Paul a montré l’idée avec une bille d’acier sur un disque en forme de selle qui tournait. C’est apparenté, mais pas pareil : dans le piège, la selle ne tourne pas, elle bascule, et c’est une autre équation qui s’applique.",
+        "uses": "Pour le piège à ions, Hans Dehmelt et Wolfgang Paul ont reçu en 1989 une moitié du prix Nobel de physique, Norman Ramsey l’autre. Les ions piégés servent aujourd’hui d’horloges très exactes et de composants d’ordinateurs quantiques."
+      },
+      "computed": {
+        "system": "Chacune des deux directions est une équation différentielle du second ordre, donc deux nombres : position et vitesse. Son coefficient varie au rythme du champ ; c’est l’équation de Mathieu.",
+        "matrix": "Comme l’équation est linéaire, chaque cycle du champ fait la même chose à la position et à la vitesse : il les multiplie par une matrice M. Si la somme de sa diagonale est inférieure à 2 en valeur absolue, ses valeurs propres sont sur le cercle unité et rien ne croît.",
+        "solved": "La page calcule le chemin par la méthode classique de Runge-Kutta, 100 pas par cycle, pendant 24 cycles ou jusqu’à la tige. Pour M, elle calcule un cycle en 400 pas à partir des départs (1, 0) et (0, 1). La limite q = 0,908 a été trouvée par dichotomie ; M donne aussi le lent va-et-vient.",
+        "left_out": "Laissés de côté : les pointes au bout des tiges, dont le champ pousse un peu l’ion au-dehors ; la vraie forme des tiges ; les champs parasites qui décalent l’ion du milieu ; le laser qui le refroidit et le fait briller ; et la mécanique quantique, que suit un ion refroidi presque jusqu’au repos."
+      },
+      "sweet": {
+        "trick": "Le champ pousse l’ion vers l’intérieur aussi longtemps que vers l’extérieur, et on croirait que cela s’annule. Mais plus au-dehors, le champ est plus fort, et l’ion tremble à son rythme. Quand le champ pousse vers l’intérieur, l’ion est justement plus au-dehors ; quand il pousse vers l’extérieur, l’ion est plus au-dedans. C’est pourquoi la poussée vers l’intérieur gagne à chaque fois.",
+        "numbers": "Avec les valeurs de départ, la poussée vers l’intérieur vaut, à son moment le plus fort, 1,28 fois celle sur un ion qui ne tremble pas, celle vers l’extérieur seulement 0,72 fois : en première approximation, valable pour q petit.",
+        "limit": "Trop en faire nuit : avec plus de tension, l’ion tremble davantage, et dès q = 0,908 ses oscillations s’amplifient au lieu de rester petites. Moins de tension ou une alternance plus rapide aide alors.",
+        "kapitza": "Un proche parent de cette astuce tient une tige debout dans l’objet exposé « Le pendule qui tient la tête en bas »."
+      },
+      "symbols": {
+        "W": "énergie électrique de l’ion",
+        "e": "charge élémentaire, la charge de l’ion",
+        "V0": "valeur maximale de la tension entre les paires de tiges",
+        "r0": "distance du milieu aux tiges",
+        "Omega": "pulsation du champ, 2π fois sa fréquence",
+        "t": "temps",
+        "xy": "position de l’ion depuis le milieu, vers les deux paires de tiges",
+        "m": "masse de l’ion",
+        "acc": "accélération dans les deux directions",
+        "q": "le nombre qui décide",
+        "omega": "pulsation du lent va-et-vient",
+        "D": "hauteur du bol aux tiges, en tension",
+        "d": "distance de deux ions au repos",
+        "eps0": "constante électrique",
+        "omegaz": "pulsation du va-et-vient le long des tiges",
+        "M": "matrice d’un cycle",
+        "state": "position et vitesse, avant et après un cycle"
+      }
+    },
+    "checks": {
+      "cases": {
+        "iontrap": {
+          "edge": {
+            "title": "Le calcium est perdu dès 2624 V",
+            "setting": "Calcium 40 à 23,5 MHz, 0,8 mm du milieu aux tiges, la tension juste sous la limite.",
+            "reads": "Sans tension continue, le domaine où l’équation de Mathieu reste bornée s’arrête là où b₁(q) s’annule. La source donne b₁ en série jusqu’à q⁸.",
+            "why": "Vérifie la limite au-delà de laquelle l’ion est perdu. À la main : b₁(q) = 0 pour q = 0,90805, soit 2623,9 V pour le calcium à 23,5 MHz.",
+            "step": "Pour a = 0, le domaine stable commence à q = 0 et finit à la courbe a = b₁(q). Son zéro, mis dans q = 2eV₀/(m·r₀²·Ω²) et résolu pour V₀, donne la tension."
+          },
+          "swing": {
+            "title": "Le lent va-et-vient : 4,94 MHz",
+            "setting": "Les valeurs de départ : calcium 40, 1600 V, 23,5 MHz.",
+            "reads": "La fraction continue de la source relie a et q à l’exposant ν de l’équation de Mathieu. Avec a = 0 et q = 0,5537, ν = 0,42013 ; l’ion va et vient ν/2 fois par cycle du champ.",
+            "why": "Vérifie le cycle calculé pas à pas avec la fraction continue. À la main : 0,42013 · 23,5 MHz/2 = 4,9366 MHz. Dans le piège d’Innsbruck, on a observé 5,0 MHz, à une tension que la source ne donne pas exactement. Nos 1600 V sont choisis pour que le va-et-vient s’en approche ; cela ne confirme donc pas le modèle."
+          },
+          "simple": {
+            "title": "Baryum : 1,33 MHz par la formule simple",
+            "setting": "Baryum 138 à 1600 V et 23,5 MHz, q = 0,16.",
+            "reads": "Si l’on néglige le tremblement, l’ion se déplace comme s’il était dans un bol, à la pulsation eV₀/(√2·Ω·m·r₀²).",
+            "why": "Vérifie qu’à petit q le champ alternatif agit comme un bol. À la main 1,3331 MHz ; la page calcule exactement et trouve 1,3399, un demi pour cent de plus : c’est le terme suivant, 3q²/16."
+          },
+          "depth": {
+            "title": "Le bol a 111 eV de profondeur",
+            "setting": "Les valeurs de départ : calcium 40, 1600 V, 23,5 MHz.",
+            "reads": "Le bol a l’énergie ½·m·ω²·(x² + y²) avec ω = eV₀/(√2·Ω·m·r₀²). Pour son piège rond, Paul donne la profondeur (q/8)·V.",
+            "why": "Vérifie avec quelle fermeté l’ion est tenu. À la main : ½·m·ω²·r₀² = 110,74 eV, comme q·V₀/8.",
+            "step": "À la tige, x = r₀ et y = 0. Avec le ω de la source, ½·m·ω²·r₀² devient e²V₀²/(4·m·Ω²·r₀²), et c’est e·q·V₀/8."
+          },
+          "pair": {
+            "title": "Deux ions, à 5 µm l’un de l’autre",
+            "setting": "Deux ions de calcium côte à côte, tenus à 1,2 MHz le long des tiges.",
+            "reads": "Dans la chaîne d’Innsbruck, les ions étaient à environ 5 µm, avec 1,2 MHz le long des tiges. Pour deux ions, la distance est (2·e²/(4πε₀·m·ω²))^(1/3).",
+            "why": "Vérifie la distance avec la valeur d’un laboratoire. À la main, la formule donne 4,96 µm ; la source n’a qu’un chiffre."
+          },
+          "still": {
+            "title": "Dans un champ immobile : à la tige après 36 ns",
+            "setting": "Calcium 40, 1600 V, le champ est immobile.",
+            "reads": "À tension constante, la force vers une paire de tiges est toujours dirigée au-dehors et croît avec la distance au milieu.",
+            "why": "Vérifie le chemin calculé pas à pas là où il existe une solution exacte. À la main : arcosh(1/0,12)/√(eV₀/(m·r₀²)) = 36,17 ns.",
+            "step": "De m·ÿ = (eV₀/r₀²)·y vient ÿ = κ²·y et, lâché au repos, y = y₀·cosh(κt). Avec y₀ = 0,12·r₀, y = r₀ quand cosh(κt) = 1/0,12."
+          }
+        }
+      },
+      "symbols": {
+        "iontrap_q": "le nombre qui décide",
+        "iontrap_V0": "valeur maximale de la tension",
+        "iontrap_m": "masse de l’ion",
+        "iontrap_r0": "distance du milieu aux tiges",
+        "iontrap_Omega": "pulsation du champ",
+        "iontrap_e": "charge élémentaire",
+        "iontrap_nu": "exposant de l’équation de Mathieu",
+        "iontrap_f": "fréquence du champ",
+        "iontrap_fs": "fréquence du lent va-et-vient",
+        "iontrap_D": "profondeur du bol",
+        "iontrap_d": "distance des deux ions",
+        "iontrap_eps0": "constante électrique",
+        "iontrap_omegaz": "pulsation du va-et-vient le long des tiges",
+        "iontrap_t": "temps jusqu’à la tige"
+      }
+    }
+  }
+}

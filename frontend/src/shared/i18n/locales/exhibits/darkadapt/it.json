@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "darkadapt": {
+      "at": {
+        "dark": "La luce si spegne e non vede quasi nulla. Su un muro siedono sei gatti, ognuno dieci volte meno luminoso del precedente. Minuto dopo minuto ne compare un altro, gli ultimi soltanto in grigio.",
+        "lamp": "Poi qualcuno accende una lampada, solo per un minuto. Dopo mancano di nuovo dei gatti e l’attesa ricomincia. Quanto dura dipende da quanto è luminosa la lampada e dal suo colore."
+      },
+      "view_scene": "Sei gatti su un muro di notte, e quali di essi l’occhio vede",
+      "view_chart": "Quanta luce serve all’occhio, minuto per minuto",
+      "view_trick": "Il pigmento torna, la sensibilità è in ritardo",
+      "play": {
+        "title": "Aspetti i gatti",
+        "hint": "Faccia scorrere la notte: un secondo mostra due minuti. Accenda la lampada quando vuole e ne cambi il colore.",
+        "lamp": "Lampada",
+        "lamp_white": "Bianca",
+        "lamp_red": "Rossa",
+        "lamp_none": "Nessuna",
+        "lamp_now": "Lampada ora",
+        "minute": "Minuto della notte",
+        "minute_hint": "Minuti da quando la luce si è spenta. Trascinando, la notte si ferma.",
+        "luminance": "Luminosità della lampada",
+        "luminance_hint": "La luminanza della superficie che guarda, come la valuta l’occhio di giorno; rossa e bianca sono quindi ugualmente luminose per i coni. La luce entra da una pupilla di 3 mm.",
+        "seconds": "Per quanto resta accesa",
+        "seconds_hint": "Per tutto questo tempo guarda la lampada. Più è lungo, più pigmento si sbianca.",
+        "lamp_min": "Quando si accende",
+        "lamp_min_hint": "Il minuto della notte in cui la lampada si accende. Il pulsante della lampada lo imposta sul minuto mostrato.",
+        "bleached": "Sbiancato all’inizio",
+        "bleached_hint": "Quanta parte del pigmento di bastoncelli e coni la luce ha sbiancato prima della notte. Il 98 % è quasi tutto, come dopo una luce molto intensa nella misura di Lamb e Pugh.",
+        "caption": "Si vedono i gatti che l’occhio del modello distingue in questo momento: a colori dove bastano i coni, grigi dove vedono solo i bastoncelli. L’immagine stessa non è buia come i gatti.",
+        "need": "Luce necessaria",
+        "need_note": "rispetto all’occhio del tutto adattato",
+        "need_lit": "non calcolato con la lampada accesa",
+        "pigment": "Pigmento dei bastoncelli pronto",
+        "takeover": "I bastoncelli subentrano dopo",
+        "all_cats": "Tutti e sei i gatti dopo",
+        "undisturbed": "senza lampada",
+        "white_back": "La lampada bianca costa",
+        "red_back": "La lampada rossa costa",
+        "back": "finché tornano tutti e sei",
+        "rod_td": "Luce della lampada per i bastoncelli",
+        "lost": "Pigmento mancante dopo la lampada",
+        "lost_note": "nei bastoncelli",
+        "status": {
+          "lit": "Minuto {{min}}: la lampada è accesa. Che cosa si veda ancora accanto a essa, il modello non lo calcola; per questo nell’immagine mancano i gatti.",
+          "cones": "Minuto {{min}}: vedono ancora i coni. Gatti visibili: {{seen}} su {{all}}, tutti a colori.",
+          "rods": "Minuto {{min}}: ora i bastoncelli vedono più dei coni. Gatti visibili: {{seen}} su {{all}}, a colori: {{coloured}}."
+        }
+      },
+      "scene": {
+        "minute": "Minuto {{min}}",
+        "brightness": "Luminosità di ogni gatto, in cd/m²",
+        "lamp": "La lampada è accesa",
+        "rods": "Vedono i bastoncelli",
+        "cones": "Vedono i coni"
+      },
+      "chart": {
+        "caption": "Quante volte più luce che nel suo momento migliore serve all’occhio (spesso, ogni linea dieci volte quella sotto), quella che servirebbe ai soli coni (tratteggiata) e la lampada (fascia). Il punto è il minuto mostrato.",
+        "minutes": "Minuti al buio",
+        "light": "Luce necessaria (× il minimo)"
+      },
+      "trick": {
+        "caption": "Il pigmento dei bastoncelli torna (linea continua, da niente a tutto) e la luce che serve loro ancora cala (tratteggiata, in potenze di dieci). Al segno, dopo 15,9 minuti, manca ancora un centesimo del pigmento.",
+        "pigment": "{{pct}} % è tornato",
+        "light": "ancora {{n}}× la luce"
+      },
+      "model": {
+        "intro": "Nella retina ci sono due tipi di cellule visive: i coni per il giorno e i colori, i bastoncelli per la notte. Entrambi catturano la luce con un pigmento, che nei bastoncelli si chiama rodopsina o porpora visiva. La luce lo sbianca: resta la proteina opsina, a cui manca una parte, l’11-cis-retinale. Solo quando questa parte è stata fornita di nuovo il pigmento è tornato.",
+        "pigment": "Come cambia la quota sbiancata O: la lampada sbianca ciò che c’è ancora e la fornitura lo ripristina. Finché manca molto procede a ritmo quasi costante; quando manca poco rallenta in proporzione a O.",
+        "rates": "Per i bastoncelli v = 0,094 al minuto e K = 0,17 (Lamb e Pugh 2006), per i coni circa 0,5 al minuto e 0,2 (Mahroo e Lamb 2004): si riprendono poco più di cinque volte più in fretta. Q vale 10⁷ troland-secondi scotopici per i bastoncelli e 1,4 milioni per i coni.",
+        "threshold_intro": "L’opsina non è solo pigmento mancante. Secondo Lamb e Pugh agisce come una debole luce continua che vede solo la cellula stessa: tutto ciò che è scuro deve risaltare su questa luce interna. T dice quante volte più luce serve all’occhio che nel suo momento migliore, a circa 10⁻⁵ cd/m².",
+        "rods": "La soglia dei bastoncelli. Il fattore k è scelto in modo che un quinto di opsina la alzi di 3,5 potenze di dieci, come Lamb e Pugh hanno letto su una persona.",
+        "cones": "La soglia dei coni. Non scendono mai sotto 5000 volte quella dei bastoncelli al loro meglio. Che salga in proporzione alla loro opsina è un’ipotesi di questa pagina; dopo uno sbiancamento totale è a 100 000 volte, come misurato.",
+        "takeover": "Vede chi ha bisogno di meno luce. Dopo uno sbiancamento quasi totale sono i coni per 7,5 minuti, poi i bastoncelli. Sopra la soglia più bassa dei coni, nelle misure usate qui i coni nascondono i bastoncelli, e il modello non conta questi ultimi. I due gatti più luminosi stanno sopra la soglia dei coni e restano a colori; gli altri quattro li trovano solo i bastoncelli: di notte sono grigi.",
+        "lamp_intro": "Perché il colore della lampada conta: i bastoncelli vedono meglio la luce verde-azzurra e quasi per niente il rosso profondo. Ciò che vedono appena li sbianca anche appena.",
+        "lamp": "La luce della lampada sulla retina, pesata come vedono i bastoncelli: luminanza per area della pupilla per il rapporto R. Vale 1,41 per la luce bianca a incandescenza (w) e 0,0157 per la luce rossa di 650 nm (r).",
+        "lamp_numbers": "Un minuto davanti a una superficie bianca di 100 cd/m² sbianca lo 0,44 % della rodopsina. Basta per perdere i due gatti più scuri per 6,6 minuti. Un rosso altrettanto luminoso dà ai bastoncelli 90 volte meno luce, e nel modello tutti e sei restano visibili. A 10 000 cd/m² il bianco costa 17,3 minuti, ma anche il rosso 6,8: il rosso risparmia i bastoncelli, non è senza effetto.",
+        "doubt": "Quanto è preciso? Le curve sono state misurate su poche persone e le fonti non concordano. Secondo Webvision i bastoncelli subentrano dopo 5-8 minuti, nel soggetto di Lamb e Pugh dopo circa 10. Webvision scrive che sbiancare l’uno per cento della rodopsina alza la soglia di dieci volte; il modello, che segue Lamb e Pugh, ottiene 214 volte.",
+        "to_pupil": "Anche la pupilla si allarga al buio, ma è solo una piccola parte:",
+        "to_afterimage": "Un’altra traccia che la luce lascia nell’occhio:"
+      },
+      "computed": {
+        "dark": "Al buio il termine della lampada scompare e l’equazione si può risolvere rispetto al tempo. Da qui viene ogni tempo di questa pagina: il passaggio ai bastoncelli, la comparsa di ogni gatto, il costo di una lampada.",
+        "time": "Quanto tempo ci vuole perché della quota iniziale O₀ resti solo O: una parte uniforme e una logaritmica, che alla fine prevale.",
+        "solved": "Nel verso opposto, dal tempo alla quota, serve la funzione W di Lambert; la pagina la trova con il metodo di Newton. Finché la lampada è accesa, l’equazione è risolta con il metodo classico di Runge-Kutta a passi di al massimo un secondo.",
+        "left_out": "Tralasciati: il tempo dopo ogni lampada in cui si resta abbagliati anche se quasi nessun pigmento si sbianca; la pupilla, che si allarga; i passaggi tra rodopsina e opsina; il chiarore del cielo notturno su cui si vede in realtà; il luogo, la grandezza e la durata di ciò che si vede, perché al centro dello sguardo non ci sono bastoncelli; l’età e le malattie. Tutti i gatti hanno un colore che coni e bastoncelli trovano ugualmente luminoso."
+      },
+      "sweet": {
+        "trick": "Il trucco è l’attesa dell’ultimo resto. Dopo 15,9 minuti il 99 % del pigmento è tornato, eppure ai bastoncelli serve ancora 214 volte la luce del loro momento migliore; al 99,9 %, dopo 19,5 minuti, ancora 27 volte. Perché la poca opsina rimasta fa credere alla cellula che ci sia luce. Dopo un po’ si vede di più perché questa falsa luce si spegne.",
+        "red": "Per questo chi vuole conservare gli occhi della notte usa luce rossa: con essa leggono i coni, e i bastoncelli quasi non se ne accorgono. Wilhelm Trendelenburg inventò per questo occhiali rossi nel 1916; i medici li portavano prima di guardare immagini a raggi X su uno schermo fluorescente al buio."
+      },
+      "symbols": {
+        "O": "quota sbiancata del pigmento, come opsina",
+        "t": "tempo al buio",
+        "I": "luce della lampada sulla retina",
+        "Q": "quantità di luce che sbianca tutto tranne il 37 %",
+        "v": "ritmo del ritorno quando tutto è sbiancato",
+        "K": "quota di opsina sotto la quale il ritorno rallenta nettamente",
+        "Ts": "soglia dei bastoncelli, come multiplo della migliore",
+        "Tz": "soglia dei coni, nella stessa unità",
+        "R": "quanto vale la luce per i bastoncelli, rispetto ai coni",
+        "L": "luminanza della lampada",
+        "d": "larghezza della pupilla",
+        "k": "quanto conta l’opsina come luce",
+        "Oz": "quota sbiancata nei coni",
+        "O0": "quota sbiancata all’inizio"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "darkadapt_O": "quota sbiancata del pigmento, come opsina",
+        "darkadapt_t": "tempo al buio",
+        "darkadapt_I": "luce della lampada sulla retina",
+        "darkadapt_Q": "quantità di luce che sbianca tutto tranne il 37 %",
+        "darkadapt_v": "ritmo del ritorno quando tutto è sbiancato",
+        "darkadapt_K": "quota di opsina sotto la quale il ritorno rallenta nettamente",
+        "darkadapt_Ts": "soglia dei bastoncelli, come multiplo della migliore",
+        "darkadapt_Tz": "soglia dei coni, nella stessa unità",
+        "darkadapt_R": "quanto vale la luce per i bastoncelli, rispetto ai coni",
+        "darkadapt_L": "luminanza della lampada",
+        "darkadapt_d": "larghezza della pupilla",
+        "darkadapt_s": "calo della soglia, in potenze di dieci al minuto",
+        "darkadapt_T": "soglia dell’occhio, come multiplo della migliore",
+        "darkadapt_L6": "luminosità del gatto più scuro",
+        "darkadapt_L0": "la cosa più scura che l’occhio vede al suo meglio",
+        "darkadapt_H": "quantità di luce del lampo per i bastoncelli"
+      },
+      "cases": {
+        "darkadapt": {
+          "slope": {
+            "title": "La soglia cala di 0,24 potenze di dieci al minuto",
+            "setting": "La notte della pagina senza lampada, dal minuto 14 al 20.",
+            "reads": "Le rette nella figura di Lamb e Pugh calano di 0,24 potenze di dieci al minuto, a quanto pare un valore generale nei giovani adulti sani.",
+            "why": "Controlla il ritmo dei bastoncelli dove la curva della pagina è più dritta: 0,2393 in media, lo 0,3 % di scarto."
+          },
+          "takeover": {
+            "title": "I bastoncelli subentrano dopo 5-8 minuti",
+            "setting": "La notte della pagina senza lampada, minuto 7,5.",
+            "reads": "Dopo 5-8 minuti entra in gioco un secondo meccanismo di visione e la soglia cala di nuovo rapidamente.",
+            "why": "Controlla il passaggio: 7,5 minuti, confrontati con la metà, 6,5, e ammessi nell’intervallo della fonte. Il soggetto di Lamb e Pugh impiegò circa 10 minuti."
+          },
+          "all_six": {
+            "title": "Del tutto adattato dopo 20-30 minuti",
+            "setting": "La notte della pagina senza lampada, minuto 24.",
+            "reads": "L’occhio impiega circa 20-30 minuti per adattarsi del tutto dalla piena luce del sole all’oscurità completa.",
+            "why": "Controlla la durata. Del tutto adattato significa qui che compare il sesto gatto, al triplo della soglia migliore: dopo 23,9 minuti, confrontati con la metà, 25."
+          },
+          "fifth": {
+            "title": "Un quinto di opsina dopo 9,76 minuti",
+            "setting": "Tutto sbiancato all’inizio, nessuna lampada, minuto 9,76.",
+            "reads": "La quota di opsina rimasta segue una funzione W di Lambert del tempo, con v = 0,094 al minuto e K = 0,17.",
+            "why": "Controlla come la pagina risolve la funzione W: al tempo calcolato a mano deve restare esattamente un quinto.",
+            "step": "Da y = W(x) segue y + ln y = ln x. Con y = O/K e B = 1 diventa (1 − O) + K·ln(1/O) = (1 + K)·v·t, e per O = 0,2 t = 9,76 minuti."
+          },
+          "flash": {
+            "title": "Un lampo sbianca lo 0,5 %",
+            "setting": "Dopo 30 minuti al buio, cinque secondi di luce bianca di 1005,7 cd/m²: in tutto 10^4,7 troland-secondi scotopici.",
+            "reads": "Si stimò che esposizioni da 10^4,7 a 10^7,6 troland-secondi scotopici sbiancassero dallo 0,5 % al 98 % della rodopsina.",
+            "why": "Controlla quanto sbianca la lampada della pagina: 0,487 % invece di 0,5 %, perché nei cinque secondi un po’ torna già. Q è stato scelto dalla stessa figura: si controlla quindi soprattutto il calcolo."
+          },
+          "red_lamp": {
+            "title": "Il rosso dà ai bastoncelli 11,1 troland",
+            "setting": "La lampada rossa della pagina, 100 cd/m² attraverso una pupilla di 3 mm.",
+            "reads": "A 650 nm un watt di luce vale 73,081 lumen per i coni e 1,151 per i bastoncelli. I troland sono luminanza per area della pupilla.",
+            "why": "Controlla come la pagina valuta il colore. A mano: 100 · 7,07 mm² · 0,01575 = 11,13.",
+            "step": "Nessuna fonte dà il numero stesso. La stessa potenza luminosa dà R = 1,151/73,081 troland scotopici per ogni fotopico; la lampada ne dà 100 · π · 3²/4 = 707 fotopici."
+          }
+        }
+      }
+    }
+  }
+}

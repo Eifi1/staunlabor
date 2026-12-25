@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "golfball": {
+      "at": {
+        "ball": "A golf ball has 300 to 500 dents, called dimples, each some 0.25 mm deep. They look as if they ought to slow it down. The opposite is the case.",
+        "origin": "It was found out by playing: in the early days of golf in Scotland people noticed that old, battered balls flew further than new, smooth ones. Soon they were nicking new balls on purpose. By 1905 balls came from the factory with dimples.",
+        "you": "Here two balls take off from the same stroke, one smooth, one with dents. You choose speed, spin and angle. The flight is calculated without wind, up to the first bounce."
+      },
+      "view_flight": "The air round the smooth ball and round the dented one, below them both flights",
+      "view_drag": "The drag coefficient of both balls against the speed",
+      "play": {
+        "title": "Take your stroke",
+        "hint": "Every slider starts the stroke afresh. Take the spin away: what is left of the dents’ lead?",
+        "men": "Men’s tour",
+        "women": "Women’s tour",
+        "no_spin": "No spin",
+        "smooth_lift": "Lift of the smooth ball",
+        "lift_none": "None",
+        "lift_same": "As with dents",
+        "speed": "Speed off the club",
+        "speed_hint": "269 km/h is the mean of the drives on the men’s US tour, 225 km/h on the women’s.",
+        "spin": "Spin",
+        "spin_hint": "Backspin in turns a minute: the top of the ball turns backwards.",
+        "launch": "Launch angle",
+        "launch_hint": "How steeply the ball starts, from the horizontal.",
+        "dimpled_tile": "Carry with dents",
+        "smooth_tile": "Carry, smooth",
+        "share_tile": "Smooth compared",
+        "share_note": "of the carry with dents",
+        "drag_tile": "Drag coefficient with dents",
+        "smooth_drag_tile": "Drag coefficient, smooth",
+        "drag_note": "at launch",
+        "top_tile": "Highest point with dents",
+        "caption": "Below, the flights to scale and in real time. Above, the air as a sketch: where it leaves the ball comes from a simulation, the rest is drawn freely. The numbers are for the moment shown; after landing they stay.",
+        "status": {
+          "none": "With dents the ball flies {{dimpled}} m, smooth only {{smooth}} m. That is {{share}} %.",
+          "same": "If the smooth ball got lift just as well, it would fly {{smooth}} m, {{share}} % of the {{dimpled}} m with dents. What is still missing is the cost of its greater drag.",
+          "still": "Without spin the air carries neither of them. With dents it is {{dimpled}} m, smooth {{smooth}} m, that is {{share}} %."
+        }
+      },
+      "scene": {
+        "smooth": "Smooth",
+        "dimpled": "With dents",
+        "drag": "Drag: {{n}} × weight",
+        "lift": "Lift: {{n}} × weight",
+        "no_lift": "No lift",
+        "time": "{{t}} s"
+      },
+      "chart": {
+        "caption": "The lower the line, the less the air brakes at the same speed. For both balls it drops at some point, but at very different speeds. Grey: the speeds of the dented ball on this flight. The drop is drawn as a step; in reality it is spread out.",
+        "axis": "Speed of a golf ball in km/h",
+        "smooth": "smooth",
+        "dimpled": "with dents",
+        "falls": "from {{v}} km/h"
+      },
+      "sweet": {
+        "answer": "Because the dents keep the air on the ball for longer. What brakes a ball is mostly the wake of swirls behind it. Along a smooth skin the air flows calmly and lets go at the widest place already: the wake is as wide as the ball. The dents stir up the thin layer next to the skin. Such air follows the curve further round the back, and the wake becomes narrower.",
+        "between": "On a smooth ball this layer starts to swirl too, but only once it is fast enough: a golf ball would have to fly at some 456 km/h. With dents some 62 km/h is enough. This page’s drive starts at 269 km/h and never gets slower than 88 km/h. So all of it lies in the range where only the dents help.",
+        "lift": "The surprise is that the smaller drag is not even the main thing. Without spin the dented ball flies 124 m in this model, the smooth one 100 m. Only with spin do the 124 m become 227 m. The spinning ball turns the air downwards and is lifted in return, at the start with twice its own weight. The smooth ball lacks this help: in a wind tunnel in 1949 it was even pushed down at less than 5000 turns a minute."
+      },
+      "model": {
+        "intro": "The flying ball feels its weight and the air. The air brakes it, and if it spins, the air lifts it as well.",
+        "forces": "Drag and lift both grow with the square of the speed. All that the ball’s skin does is in the two coefficients.",
+        "reynolds": "Whether the layer at the skin stays calm or swirls is decided by the Reynolds number: speed times diameter, divided by the viscosity of the air. Above a critical number the drag falls. For each ball this gives a critical speed.",
+        "crisis_numbers": "For smooth spheres the critical number is about 370,000, for golf balls with dimples about 50,000; another pattern of dimples gave about 80,000. At launch this page’s ball has 218,000. In a simulation without spin, at similar Reynolds numbers, the air leaves the smooth ball 87° behind its foremost point already, the one with dents only at 105 to 110°.",
+        "fit_intro": "The coefficients of the dented ball were found by A. J. Smits and D. R. Smith in 1994 from measurements in a wind tunnel. The page takes their formulas from a patent that reproduces them.",
+        "drag_fit": "The drag coefficient stays near 0.3 for the whole flight. It rises slightly with the spin: S says how fast the skin moves compared to the flight.",
+        "lift_fit": "The lift coefficient grows with the spin, but not in proportion: twice the spin gives only about a third more.",
+        "start_numbers": "At the launch of the men’s drive the coefficient with dents is 0.31, smooth 0.50. The air brakes the one with 3.4 times its weight, the other with 5.4 times. The lift of the dented ball is 2.1 times its weight. That is why it climbs even more steeply at first.",
+        "smooth": "For the smooth ball the lift is an assumption. In 1949 J. M. Davies measured one that points downwards below 5000 turns a minute. The page reckons with none at all, which is rather generous. The switch gives it the other ball’s lift coefficient: then it flies 155 m, 68 % instead of 44 %.",
+        "measured": "How well does that fit? Measured, the drives on the men’s US tour carry 251 m on average; the model gives 227 m. For the women it is 199 m, in the model 193 m. That a smooth ball would get only about half as far was also written in 2005 by two experts of a ball maker."
+      },
+      "computed": {
+        "motion": "Three arrows together accelerate the ball: its weight downwards, the drag against the flight, the lift across it, upwards.",
+        "spin": "The air brakes the spin too, the more strongly the faster the ball flies. In this page’s flight it falls from 2686 to 2145 turns a minute.",
+        "solved": "The page calculates with the Runge–Kutta method in steps of 10 ms until the ball is on the ground. The ball weighs 45.93 g and measures 42.67 mm, the limits in the rules of golf. The air is that at sea level and 15 °C.",
+        "range": "The formulas are proposed for Reynolds numbers from 70,000 to 210,000 and for S from 0.08 to 0.2. Outside, the page holds the sine at its value at the edge and lets S run on. The flight the page starts with lies almost wholly inside: the Reynolds number begins at 218,000, and S rises to 0.21.",
+        "left_out": "Left out: wind, sidespin and the roll after landing. The smooth ball’s drag is uncertain too: the page takes the coefficient 0.5 of a sphere. Davies measured 0.36 N in the wind tunnel where that gives 0.45 N. With his value the smooth ball would get 111 m far, 49 %. How spin bends a path sideways is shown by"
+      },
+      "symbols": {
+        "D": "drag, against the flight",
+        "L": "lift, across the flight",
+        "rho": "density of the air, 1.225",
+        "CD": "drag coefficient",
+        "CL": "lift coefficient",
+        "A": "cross-section of the ball",
+        "v": "speed of the ball",
+        "d": "diameter of the ball, 0.04267",
+        "Re": "Reynolds number",
+        "nu": "viscosity of the air over its density, 1.46·10⁻⁵",
+        "Rek": "critical Reynolds number: 370,000 smooth, 50,000 with dents",
+        "vk": "critical speed",
+        "S": "spin factor: speed of the skin over speed of the ball",
+        "r": "radius of the ball",
+        "omega": "speed of turning, the spin; with a dot its change",
+        "m": "mass of the ball, 0.04593",
+        "vec_v": "velocity as an arrow; with a dot its change",
+        "g": "acceleration of gravity, downwards",
+        "vhat": "direction of flight, an arrow of length 1",
+        "nhat": "across the flight, upwards, an arrow of length 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "golfball": {
+          "men": {
+            "title": "The men’s drive: 251 m",
+            "setting": "167 mph (269 km/h), 10.9°, 2686 turns a minute, with dents.",
+            "reads": "TrackMan measures balls by radar and gives a mean carry of 251 m for the men’s US tour.",
+            "why": "Checks the whole model against measurements. It falls 9 % short: the formulas are of 1994, the balls of today, and both are averages."
+          },
+          "women": {
+            "title": "The women’s drive: 199 m",
+            "setting": "140 mph (225 km/h), 13.2°, 2611 turns a minute, with dents.",
+            "reads": "TrackMan gives a mean carry of 199 m for the women’s US tour.",
+            "why": "A slower, steeper stroke: checks whether the model holds there as well. It gives 193 m, 3 % less."
+          },
+          "half": {
+            "title": "Smooth, about half as far",
+            "setting": "The men’s drive, the smooth ball without lift.",
+            "reads": "Two experts of a ball maker in Scientific American: a smooth ball would fly only about half as far.",
+            "why": "Checks the page’s answer. The model gives 0.44; “about” leaves room, and the smooth ball’s lift is an assumption."
+          },
+          "tunnel": {
+            "title": "The smooth ball in the wind tunnel: 0.36 N",
+            "setting": "A smooth ball in a wind of 105 feet per second (115 km/h). The sliders show the men’s drive, as no stroke here starts that slowly.",
+            "reads": "In 1949 Davies measured about 0.08 lb, which is 0.36 N.",
+            "why": "Here the page is visibly off: with a smooth sphere’s coefficient of 0.5 it is 0.45 N, a quarter more. With Davies’s value the smooth ball would get 49 % as far instead of 44 %."
+          },
+          "decay": {
+            "title": "How long the spin lasts: 23.8 s",
+            "setting": "A ball at a steady 100 mph (161 km/h). The sliders show the men’s drive.",
+            "reads": "The patent works out a time constant of 23.8 s from Smits and Smith’s measurements.",
+            "why": "Checks how the spin is braked. A flight lasts only 7 s, so the ball keeps most of its spin."
+          },
+          "steps": {
+            "title": "Both flights, calculated again",
+            "setting": "The men’s drive. Compared is the sum of the two carries.",
+            "reads": "The same flight with speed and slope instead of two velocities, together 327.1 m.",
+            "why": "Checks the calculation, not nature: a slip in the forces or in the time step would show here.",
+            "step": "The forces split along and across the path, by the midpoint rule in steps of 1 ms."
+          }
+        }
+      },
+      "symbols": {
+        "golfball_D": "drag, against the flight",
+        "golfball_L": "lift, across the flight",
+        "golfball_rho": "density of the air, 1.225",
+        "golfball_CD": "drag coefficient",
+        "golfball_CL": "lift coefficient",
+        "golfball_A": "cross-section of the ball",
+        "golfball_Re": "Reynolds number",
+        "golfball_S": "spin factor: speed of the skin over speed of the ball",
+        "golfball_v": "speed of the ball",
+        "golfball_r": "radius of the ball, 0.021335",
+        "golfball_m": "mass of the ball, 0.04593",
+        "golfball_g": "acceleration of gravity, 9.80665",
+        "golfball_xs": "carry of the smooth ball",
+        "golfball_xd": "carry of the dented ball",
+        "golfball_tau": "time in which the spin falls to a good third",
+        "golfball_gamma": "slope of the path"
+      }
+    }
+  }
+}

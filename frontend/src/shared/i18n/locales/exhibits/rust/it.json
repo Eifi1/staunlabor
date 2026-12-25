@@ -1,0 +1,197 @@
+{
+  "experiments": {
+    "rust": {
+      "at": {
+        "bucket": "Un secchio zincato ha un graffio sottile che arriva al ferro. Sta per anni sotto la pioggia e nel graffio c’è appena ruggine. Lì lo zinco non copre più il ferro, eppure lo protegge.",
+        "tin": "Una scatola di conserva è rivestita di stagno, che di suo quasi non viene intaccato. Se la si graffia all’esterno e la si lascia bagnata, nel graffio arrugginisce più in fretta di quanto farebbe il ferro nudo. Due rivestimenti, due graffi: che cosa fa di diverso lo zinco?"
+      },
+      "view_scene": "Una lamiera d’acciaio graffiata sotto una goccia d’acqua, in sezione",
+      "view_chart": "Quanto perdono ferro e zinco lungo la goccia",
+      "view_trick": "Quanti elettroni danno ferro e zinco a ogni potenziale",
+      "coats": {
+        "none": "nessuno",
+        "zinc": "zinco",
+        "tin": "stagno"
+      },
+      "waters": {
+        "rain": "pioggia",
+        "tap": "acqua di rubinetto",
+        "sea": "acqua di mare"
+      },
+      "chart": {
+        "axis_loss": "perdita (mm all’anno)",
+        "axis_along": "distanza dal centro (mm)",
+        "iron": "ferro",
+        "zinc": "zinco",
+        "caption": "Quanto perde il metallo sotto la goccia finché questa vi resta. Tratteggiato: ferro nudo. Per lo stagno non è calcolata alcuna perdita propria."
+      },
+      "trick": {
+        "axis_potential": "potenziale (V)",
+        "axis_current": "elettroni ceduti (A/m²)",
+        "oxygen": "quanto prende l’ossigeno",
+        "alone": "ferro da solo",
+        "beside": "lo stesso ferro accanto allo zinco",
+        "zinc": "zinco",
+        "caption": "Più alto è il potenziale, più elettroni cede un metallo; ogni numero verso destra significa cento volte tanto. Da solo, ogni metallo si ferma dove la sua linea incontra quella tratteggiata. Uniti, lo zinco li tiene entrambi al suo basso potenziale, e lì il ferro non cede quasi più nulla."
+      },
+      "play": {
+        "title": "Graffiare la lamiera",
+        "hint": "Scelga il rivestimento e l’acqua, e allarghi il graffio. Ogni modifica comincia con una lamiera nuova. L’orologio corre otto giorni al secondo finché la goccia resta: fino a quando qualcosa è consumato del tutto, al massimo un anno.",
+        "coat": "Rivestimento",
+        "water": "Goccia di",
+        "scratch": "Larghezza del graffio",
+        "scratch_hint": "Tanto ferro resta scoperto al centro della goccia. La goccia è larga 20 mm e profonda 1 mm.",
+        "scratch_none": "Senza rivestimento il ferro è scoperto sotto tutta la goccia.",
+        "sheet": "lamiera d’acciaio",
+        "days": "dopo {{days}} giorni",
+        "caption": "La lamiera in sezione, con le profondità disegnate cinque volte più grandi delle larghezze: lo zinco spesso 0,085 mm, la lamiera 0,5 mm. Nell’acqua: l’ossigeno (O₂) diretto al metallo e gli ioni del metallo che si scioglie (con lo stagno è il ferro). Sotto la lamiera: il cammino degli elettroni (e⁻) nel metallo. Numero e velocità dei punti sono disegnati, non calcolati.",
+        "mm_year": "mm all’anno",
+        "years": "anni",
+        "iron_tile": "Il ferro nel graffio perde",
+        "times_tile": "Rispetto al ferro nudo",
+        "zinc_tile": "Lo zinco al bordo del graffio perde",
+        "widest_tile": "Protetto fino a una larghezza di",
+        "widest_over_tile": "Ancora protetto a una larghezza di",
+        "air_tile": "Lo zinco all’aperto dura circa",
+        "middle_tile": "Potenziale al centro",
+        "status": {
+          "bare": "In questo modello il ferro nudo perde {{rate}} mm all’anno, lo stesso ovunque sotto la goccia e in ciascuna delle tre acque.",
+          "protected": "In questo modello il ferro nel graffio non perde quasi nulla, benché sia scoperto: gli elettroni li dà lo zinco. Al bordo del graffio questo costa allo zinco {{zinc}} mm all’anno.",
+          "too_wide": "In questo modello il graffio è troppo largo per quest’acqua: conduce troppo male e lo zinco non arriva al centro. Lì il ferro perde il {{share}} % di quanto perderebbe da nudo.",
+          "tin": "In questo modello, nel punto peggiore, il ferro del graffio perde {{rate}} mm all’anno, {{times}} volte quanto il ferro nudo: lo stagno passa elettroni all’ossigeno, e a darli deve essere il ferro.",
+          "zinc_through": "Secondo questo calcolo, dopo {{days}} giorni sotto acqua ferma lo zinco al bordo è consumato e il graffio si allarga. In realtà la ruggine e la pelle dello zinco rallentano tutto.",
+          "hole": "Secondo questo calcolo, dopo {{days}} giorni sotto acqua ferma la lamiera è bucata. In realtà la ruggine rallenta tutto."
+        }
+      },
+      "model": {
+        "intro": "Arrugginire è un commercio di elettroni. L’ossigeno nell’acqua li prende e un metallo deve darli: i suoi atomi passano nell’acqua come ioni e il metallo si scioglie. Da ioni di ferro, acqua e ossigeno nasce poi la ruggine. Poiché la lamiera conduce gli elettroni, il metallo che li dà non deve trovarsi dove l’ossigeno li prende. Con due metalli e un filo in mezzo si ottiene una pila:",
+        "reactions": "Ferro e zinco danno due elettroni per atomo, una molecola di ossigeno ne prende quattro. Il conto deve tornare: i metalli devono dare tanti elettroni quanti ne prende l’ossigeno.",
+        "limit_intro": "Qui il ritmo lo dà l’ossigeno. Deve arrivare dall’aria fino al metallo attraverso l’acqua ferma.",
+        "limit": "Più profonda è la goccia, più lungo è il cammino e meno ossigeno arriva. Non vengono presi più elettroni di quanti ne possa accogliere.",
+        "faraday": "A ogni atomo sciolto corrispondono due elettroni. La corrente per superficie diventa così una profondità che il metallo perde col tempo (legge di Faraday).",
+        "limit_numbers": "Attraverso una goccia profonda 1 mm arriva, a 25 °C, ossigeno per 0,20 A/m². Sotto di essa il ferro nudo perderebbe 0,23 mm all’anno se la goccia restasse sempre lì. La profondità della goccia è una scelta: metà profondità vorrebbe dire velocità doppia.",
+        "tafel_intro": "Quale metallo dia gli elettroni lo decide il potenziale: la tensione della lamiera rispetto all’acqua. Zinco e ferro sono uniti dal metallo, quindi vicini l’uno all’altro hanno quasi lo stesso.",
+        "tafel": "Un piccolo passo nel potenziale moltiplica quanto un metallo cede (equazione di Tafel). Ogni metallo ha un proprio E₀, al quale si assesta da solo nell’acqua di mare.",
+        "tafel_numbers": "Nell’acqua di mare lo zinco sta a −1,00 V e il ferro a −0,65 V, misurati rispetto a un elettrodo di riferimento. Per lo stagno la pagina usa −0,32 V; la fonte non nomina l’elettrodo, quindi il valore è meno sicuro. Con i valori che un produttore d’acciaio ha trovato in acqua salata al cinque per cento, il ferro al potenziale dello zinco cede circa 37 000 volte meno che da solo. La pagina usa questi valori anche per la pioggia e l’acqua di rubinetto: è un’ipotesi.",
+        "water_intro": "La corrente ritorna attraverso l’acqua, portata dagli ioni. L’acqua conduce molto peggio del metallo. Perciò, più ci si allontana dallo zinco, più il potenziale sale e più deve dare il ferro stesso.",
+        "water": "Lungo la goccia il potenziale si incurva dove il metallo dà più o meno elettroni di quanti ne prenda l’ossigeno in quel punto.",
+        "reach": "A questa distanza dallo zinco il potenziale sale al valore in cui il ferro da solo si assesta: è la portata della protezione da un bordo. Un’acqua che conduce meglio o più profonda la porta più lontano.",
+        "reach_numbers": "Sotto 1 mm di pioggia sono 1,7 mm, sotto acqua di rubinetto 13 mm, sotto acqua di mare 132 mm. Ben protetto, con meno di un centesimo della perdita, è sotto la pioggia un graffio fino a 2,4 mm. Le prove hanno trovato protezione completa fino a 2 mm nell’aria di città e fino a 5 mm nell’aria industriale sul mare. Che la pagina vada così vicino dipende dalla profondità scelta: strati d’acqua più sottili proteggono meno lontano.",
+        "areas": "Con lo stagno è il contrario. Anche sullo stagno l’ossigeno prende elettroni, ma lo stagno quasi non si scioglie. Devono venire tutti dal graffio stretto, finché l’acqua conduce abbastanza bene.",
+        "areas_numbers": "Perciò un graffio di 2 mm sotto una goccia di 20 mm arrugginisce nell’acqua di mare dieci volte più in fretta del ferro nudo, e con la pioggia, al bordo, 2,3 volte: lì il graffio raggiunge solo lo stagno più vicino. In questo modello il sale accelera soltanto così. In realtà attacca anche gli strati protettivi.",
+        "air": "All’aperto tutto va molto più lentamente, perché lì il metallo è bagnato solo a tratti e sullo zinco cresce una pelle protettiva di carbonato di zinco. Secondo i dati dell’Empa, oggi lo zinco perde circa 7 g per metro quadrato all’anno nei siti di una rete internazionale, misurati su campioni normalizzati, per esempio di zinco-titanio, non su acciaio zincato. Un rivestimento di 85 µm, usuale sull’acciaio spesso, durerebbe così 87 anni. Nell’aria pulita dello Chaumont, presso Neuchâtel, l’acciaio perde 30 g per metro quadrato, cioè 4 µm all’anno; nelle zone industriali da 100 a 150 g."
+      },
+      "computed": {
+        "system": "Si cerca un potenziale per ogni punto della goccia. La pagina la divide in 200 strisce, dal centro del graffio al bordo, e chiede in ciascuna lo stesso bilancio.",
+        "cells": "Ciò che affluisce attraverso l’acqua dalle due strisce vicine compensa la differenza tra quanto dà il metallo e quanto prende l’ossigeno. Al centro e al bordo manca una vicina: lì non scorre nulla.",
+        "solved": "Poiché la corrente cresce così ripida col potenziale, la pagina si avvicina alla soluzione con i passi di Newton finché nulla cambia più. Nel tempo la corrente resta uguale; la profondità cresce semplicemente con i giorni. Ciò che il grafico e le cifre mostrano come perdita è una media su 1 mm da ogni lato, perché il modello non vale su scale più fini della profondità della goccia.",
+        "left_out": "Alcune cose sono tralasciate: la ruggine e la pelle sullo zinco, che frenano entrambi; gli ioni disciolti, che col tempo fanno condurre meglio la pioggia e l’acqua di rubinetto, sicché lì la protezione dovrebbe arrivare più lontano del calcolato; che al bordo di una goccia arriva più ossigeno che al centro; e la forma che l’attacco dà alla lamiera. Si suppone che lo stagno non si sciolga affatto. Dentro una scatola, con cibi acidi e senza aria, il modello non vale."
+      },
+      "sweet": {
+        "trick": "Lo zinco non protegge solo come coperchio, ma come donatore. Cede i suoi elettroni più facilmente del ferro, e attraverso il metallo arrivano fin dentro il graffio. Lì l’ossigeno prende ora gli elettroni dello zinco, e il ferro si tiene i propri. In cambio lo zinco si scioglie, soprattutto al bordo. Finché ce n’è a portata, il ferro è risparmiato. Così lavorano anche i blocchi di zinco sullo scafo di una nave.",
+        "tin": "Lo stagno sta dall’altra parte del ferro: cede i suoi elettroni più difficilmente. Intatto è un buon coperchio. Con un graffio diventa una superficie di raccolta su cui molto più ossigeno prende elettroni, e a pagarli è il poco ferro scoperto."
+      },
+      "symbols": {
+        "Fe": "atomo di ferro nella lamiera, ione di ferro nell’acqua",
+        "Zn": "atomo di zinco nel rivestimento, ione di zinco nell’acqua",
+        "e": "elettrone",
+        "O2": "ossigeno disciolto nell’acqua",
+        "OH": "ione idrossido",
+        "iO": "corrente per superficie che l’ossigeno può prendere",
+        "F": "costante di Faraday, 96 485",
+        "D": "rapidità con cui l’ossigeno diffonde nell’acqua, 1,9·10⁻⁹",
+        "c": "ossigeno disciolto in superficie, 0,267",
+        "d": "profondità della goccia, 0,001",
+        "s": "profondità persa dal metallo",
+        "i": "corrente per superficie che dà il metallo",
+        "t": "tempo",
+        "M": "massa molare: 0,0558 per il ferro, 0,0654 per lo zinco",
+        "rho": "densità: 7874 per il ferro, 7140 per lo zinco",
+        "iE": "corrente per superficie che dà il metallo al potenziale E",
+        "i0": "corrente per superficie a E₀: 0,18 per il ferro, 0,25 per lo zinco",
+        "alpha": "ripidità misurata: 0,38 per il ferro, 1,2 per lo zinco",
+        "E": "potenziale del metallo rispetto all’acqua",
+        "E0": "potenziale del metallo da solo nell’acqua di mare",
+        "Rg": "costante dei gas, 8,314",
+        "T": "temperatura, 298",
+        "kappa": "conducibilità: 0,0008 per la pioggia, 0,05 per l’acqua di rubinetto, 4,8 per l’acqua di mare",
+        "x": "posizione lungo la goccia",
+        "L": "portata della protezione dal bordo dello zinco",
+        "dE": "distanza tra i potenziali in cui ferro e zinco si assestano da soli, 0,36",
+        "iFe": "corrente per superficie che dà il ferro nel graffio",
+        "B": "larghezza della goccia, 0,020",
+        "b": "larghezza del graffio",
+        "a": "larghezza di una striscia, 0,00005",
+        "Ek": "potenziale nella striscia numero k"
+      }
+    },
+    "checks": {
+      "cases": {
+        "rust": {
+          "faraday": {
+            "title": "1 µA/cm² mangia 11,6 µm di ferro all’anno",
+            "setting": "Una lamiera senza rivestimento.",
+            "reads": "King Fahd University of Petroleum & Minerals: per il ferro 1 µA/cm² equivale a 0,457 millesimi di pollice all’anno. Un millesimo di pollice è 25,4 µm.",
+            "why": "Verifica come la pagina trasforma una corrente in una profondità. La fonte usa la densità 7,86 g/cm³, la pagina 7,874. È ammesso lo 0,3 %."
+          },
+          "bare": {
+            "title": "Ferro nudo sotto la goccia: 0,23 mm all’anno",
+            "setting": "Una lamiera senza rivestimento sotto acqua di mare.",
+            "reads": "Okada, Nishihara e Matsumoto (Nippon Steel): la corrente al catodo è fissata dall’ossigeno che arriva, quattro elettroni per molecola; con la loro formula per l’ossigeno disciolto e il loro valore di diffusione. DoITPoMS, Cambridge: il metallo non può perdere di più.",
+            "why": "Verifica la perdita con cui la pagina confronta tutto il resto.",
+            "step": "Nessuna fonte lo calcola per 1 mm d’acqua. Il cammino dell’ossigeno è qui la profondità scelta della goccia, il resto è la legge di Faraday."
+          },
+          "beside_zinc": {
+            "title": "Accanto allo zinco restano 28 milionesimi della perdita",
+            "setting": "Zinco con un graffio di 2 mm sotto acqua di mare.",
+            "reads": "Okada, Nishihara e Matsumoto: α = 1,2 e 0,25 A/m² per lo zinco, α = 0,38 e 0,18 A/m² per l’acciaio, trovati in acqua salata al cinque per cento. Scheda su asti.com.au: nell’acqua di mare lo zinco sta a −1,0 V, l’acciaio dolce a −0,65 V.",
+            "why": "Verifica la soluzione lungo la goccia in un caso calcolabile a mano. È ammesso il 3 %, perché anche l’acqua di mare ha una resistenza.",
+            "step": "Se l’acqua conduce molto bene, tutta la goccia ha un solo potenziale. Allora 18 mm di zinco danno gli elettroni per 20 mm di goccia; ne segue il potenziale e da questo la corrente del ferro."
+          },
+          "tin": {
+            "title": "Con lo stagno il graffio arrugginisce dieci volte più in fretta",
+            "setting": "Stagno con un graffio di 2 mm sotto acqua di mare.",
+            "reads": "DoITPoMS, Cambridge: lo stagno non reagisce nella maggior parte delle soluzioni acquose; se la barriera cede, l’acciaio della scatola si corrode. Scheda su asti.com.au: più grande è l’area del catodo rispetto all’anodo, più rapida è la corrosione.",
+            "why": "Verifica che in un’acqua che conduce bene contino solo le aree. È ammesso lo 0,5 %.",
+            "step": "Nessuna fonte dà il fattore. L’ossigeno prende ovunque lungo i 20 mm gli stessi elettroni, e solo 2 mm sono ferro che può darli."
+          },
+          "width": {
+            "title": "Pioggia: lo zinco protegge graffi di circa 2 mm",
+            "setting": "Zinco con un graffio di 2 mm sotto la pioggia.",
+            "reads": "American Galvanizers Association: nell’aria urbana le zone scoperte fino a 2 mm sono completamente protette, in un altro studio fino a 5 mm nell’aria industriale sul mare. Cantone Ticino: la pioggia conduce in media annua da 5 a 12 µS/cm; la pagina prende 8.",
+            "why": "Confronta la portata della pagina, 2,4 mm, con prove all’aperto. Dipende dalla profondità scelta della goccia; l’accordo mostra solo l’ordine di grandezza. È ammesso il 25 %."
+          },
+          "air": {
+            "title": "85 µm di zinco all’aperto: 87 anni",
+            "setting": "Una lamiera zincata.",
+            "reads": "Empa, sul sito della Confederazione: oggi lo zinco perde in tutti i siti solo circa 7 g per metro quadrato. Galvanizers Association: 85 µm sono richiesti per l’acciaio di 7 mm e nel Regno Unito e in Irlanda proteggono spesso da 60 a 100 anni. Wikipedia: densità 7,14 g/cm³.",
+            "why": "Verifica quanto dura il rivestimento a perdita costante. La misura vale per un anno; in luoghi umidi o salini va più in fretta."
+          }
+        }
+      },
+      "symbols": {
+        "rust_s": "profondità persa dal metallo",
+        "rust_i": "corrente per superficie che dà il metallo",
+        "rust_t": "tempo",
+        "rust_M": "massa molare: 0,0558 per il ferro, 0,0654 per lo zinco",
+        "rust_F": "costante di Faraday, 96 485",
+        "rust_rho": "densità: 7874 per il ferro, 7140 per lo zinco",
+        "rust_iO": "corrente per superficie che l’ossigeno può prendere",
+        "rust_D": "rapidità con cui l’ossigeno diffonde nell’acqua, 1,9·10⁻⁹",
+        "rust_c": "ossigeno disciolto in superficie, 0,267",
+        "rust_d": "profondità della goccia, 0,001",
+        "rust_E": "potenziale del metallo rispetto all’acqua",
+        "rust_iFe": "corrente per superficie che dà il ferro nel graffio",
+        "rust_iM": "corrente per superficie che danno zinco e ferro al potenziale E",
+        "rust_q": "perdita del ferro rispetto al ferro nudo",
+        "rust_B": "larghezza della goccia",
+        "rust_b": "larghezza del graffio",
+        "rust_iMid": "corrente per superficie del ferro al centro del graffio",
+        "rust_ta": "anni finché il rivestimento è consumato",
+        "rust_sZn": "spessore dello zinco",
+        "rust_rhoZn": "densità dello zinco",
+        "rust_v": "zinco perso all’anno all’aperto"
+      }
+    }
+  }
+}

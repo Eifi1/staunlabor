@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "airbag": {
+      "at": {
+        "crash": "Un coche choca contra un muro rígido, como en un ensayo de choque. Dentro va sentado un maniquí. Usted ve el impacto treinta veces más lento: la parte delantera se pliega y la cabina de detrás queda entera.",
+        "hold": "Usted decide cuánto se arruga la parte delantera, lo flojo que está el cinturón y qué sujeta al maniquí: un cinturón, un cinturón con airbag o nada.",
+        "g": "La fuerza de una frenada se da en g. 1 g significa: la velocidad cambia tan deprisa como en caída libre. Con 16 g, el cinturón aprieta con 16 veces el peso del cuerpo."
+      },
+      "view_scene": "Un coche con un maniquí choca contra un muro",
+      "view_speed": "La velocidad del coche y del maniquí a lo largo del tiempo",
+      "view_g": "La frenada del coche y del maniquí a lo largo del tiempo",
+      "view_trick": "La frenada del maniquí según el recorrido de deformación, con cinturón, con airbag y sin nada",
+      "play": {
+        "title": "Contra el muro, treinta veces más lento",
+        "hint": "Deje que el coche choque y cambie el recorrido de deformación, el cinturón y la velocidad. Cada cambio lo devuelve al principio.",
+        "caption": "El coche, los recorridos y el maniquí están dibujados a la misma escala; falta la parte trasera. Las dos barras de abajo muestran cuánto han avanzado el coche y el maniquí desde el contacto.",
+        "car": "Coche",
+        "person": "Maniquí",
+        "clock": "{{ms}} ms",
+        "kmh": "Velocidad",
+        "kmh_hint": "A esta velocidad choca el coche contra el muro.",
+        "crumple": "Recorrido de deformación",
+        "crumple_hint": "Lo que se acorta la parte delantera. En un ensayo a 57 km/h, un coche de 2025 se acortó unos 45 cm.",
+        "slack": "Cinturón flojo",
+        "slack_hint": "Lo que avanza el maniquí antes de que el cinturón sujete. Sin cinturón, este control no cuenta.",
+        "hold": "Qué sujeta al maniquí",
+        "holds": {
+          "belt": "cinturón",
+          "bag": "cinturón y airbag",
+          "none": "nada",
+          "belt_note": "El cinturón cede 15 cm y frena de manera uniforme.",
+          "bag_note": "El airbag ayuda a detener al maniquí, así que el cinturón puede ceder más. Juntos aprovechan 25 cm de la cabina.",
+          "none_note": "El maniquí vuela 30,5 cm hasta el volante y allí se detiene en 6 cm."
+        },
+        "status": {
+          "start": "El coche choca contra el muro y pierde velocidad. El maniquí solo frena cuando algo lo sujeta.",
+          "held": "El maniquí está parado. Se frenó con {{g}} g, tan fuerte como al parar desde toda la velocidad en {{way}} cm.",
+          "none": "El maniquí dio contra el volante a {{u}} km/h y se frenó con {{g}} g, tan fuerte como al parar desde toda la velocidad en {{way}} cm."
+        },
+        "person_tile": "Frenada del maniquí",
+        "car_tile": "Frenada de la cabina",
+        "way_tile": "Parada igual de fuerte en",
+        "caught_tile": "Velocidad respecto al coche cuando algo sujeta",
+        "stop_tile": "El maniquí está parado tras",
+        "fall_tile": "Igual de rápido tras caer desde"
+      },
+      "chart": {
+        "time": "tiempo en ms",
+        "speed": "velocidad en km/h",
+        "g": "frenada en g",
+        "crumple": "deformación en cm",
+        "speed_caption": "Cuanto más suave cae la línea, más suave es la parada. Donde el maniquí va más rápido que el coche, avanza dentro de la cabina.",
+        "g_caption": "El mismo movimiento visto como frenada: una barra baja y larga quita tanta velocidad como una alta y corta."
+      },
+      "sweet": {
+        "trick": "El maniquí dispone de dos recorridos seguidos para parar: el de deformación del coche y el que le deja el cinturón en la cabina. Al principio de esta página suman 45 + 15 = 60 cm. Cuanto más largo el recorrido, más suave la parada. Pero la zona de deformación solo ayuda de verdad a quien está unido al coche.",
+        "caption": "Lo fuerte que se frena el maniquí según cuánto se arruga el coche. El punto muestra su ajuste.",
+        "slack": "Un cinturón flojo regala recorrido. Con solo 5 cm de holgura, el maniquí sigue volando 30 cm sin frenar, porque mientras el cinturón no sujeta, el coche frena sin él. Del recorrido quedan 35 cm en lugar de 60, y 16 g se convierten en 28.",
+        "none": "Sin cinturón, el maniquí vuela casi tanto tiempo como frena el coche. Llega al volante a los 53 ms; el coche está parado a los 65. El recorrido de deformación se pierde entonces casi por completo: son 131 g con 45 cm y serían 161 g con 5 cm.",
+        "bag": "El airbag tiene que estar listo, pues, en unos 50 ms. Se enciende unos 15 ms después del impacto y está lleno a los 50 ms. Completa el cinturón y no lo sustituye: según una estimación de la NHTSA, la agencia de seguridad vial de EE. UU., el riesgo de morir en un choque frontal baja un 61 % con cinturón y airbag, un 50 % solo con el cinturón y un 34 % solo con el airbag."
+      },
+      "model": {
+        "intro": "Primero el coche. Tiene que perder toda su velocidad en el recorrido en que se acorta su parte delantera.",
+        "car": "La frenada es el cuadrado de la velocidad dividido entre el doble del recorrido. Con el doble de deformación se queda en la mitad.",
+        "car_numbers": "Desde 50 km/h y en 45 cm son 21,9 g. Con una parte delantera que cediera solo 5 cm serían 197 g. El impacto equivale a una caída desde 9,8 m de altura.",
+        "momentum": "Lo mismo se puede decir con el tiempo. Fuerza por tiempo es el impulso que hay que quitar. Quien alarga el tiempo necesita menos fuerza. El coche está parado a los 65 ms, el maniquí con cinturón a los 86 ms y con airbag a los 101 ms.",
+        "impulse": "La fuerza media por la duración es igual a la masa por la velocidad.",
+        "slack_intro": "Ahora el maniquí. Hasta que el cinturón sujeta o llega el volante, nada lo frena. Mientras tanto, el coche se queda atrás.",
+        "slack": "Durante este tiempo vuela libre, y esta es después su velocidad respecto al coche. Vale mientras el recorrido libre sea más corto que el de deformación. Si no, el coche ya está parado y el maniquí choca a toda velocidad.",
+        "slack_numbers": "Sin cinturón hay 30,5 cm hasta el volante. El maniquí choca contra él a 41 km/h, porque para entonces el coche ya ha perdido mucha velocidad.",
+        "person": "Sobre el suelo, el maniquí recorre s + d + p hasta quedar parado. De ello vuela 2√(ds) sin frenar. En el resto tiene que perder toda su velocidad.",
+        "person_numbers": "Con el cinturón ceñido son 60 cm y 16,4 g; con airbag, 70 cm y 14,1 g. Con 10 cm de holgura ambos aprovechan los mismos 25 cm de la cabina, y son 35,7 g.",
+        "early": "Si el recorrido p es tan corto que el maniquí ya va tan lento como el coche antes de que este pare, hace el resto con él. Entonces vale esta fórmula. Así ocurre sin cinturón: d es cinco veces más largo que p, y el maniquí se frena seis veces más fuerte que el coche."
+      },
+      "computed": {
+        "system": "Todo son fórmulas cerradas; nada se aproxima paso a paso. Para cada momento, la página calcula hasta dónde han llegado el coche y el maniquí. Aquí está el recorrido del maniquí mientras se frena.",
+        "way": "Primero vuelo libre hasta el tiempo t₁, después frenada uniforme hasta parar.",
+        "test": "El modelo es demasiado suave. En un ensayo de la NHTSA de 2025, un Nissan Murano chocó a 56,66 km/h contra un muro. Su parte delantera se acortó 44,7 cm; en las puertas se midió después una diferencia de 3 mm como máximo. El pecho del maniquí conductor, con cinturón y airbag, se frenó con 46,5 g como máximo. El modelo da 18,1 g. Frena igual de fuerte de principio a fin, y ningún impacto real es tan uniforme.",
+        "assumed": "La distancia hasta el volante, 30,5 cm, se midió en ese maniquí. Los 15 cm que cede un cinturón y los 6 cm del volante siguen un ejemplo de cálculo de la Georgia State University. Los 25 cm con airbag son una suposición.",
+        "left_out": "Se omiten: el rebote del coche, el pretensor, que tensa el cinturón en los primeros milisegundos, la cabeza, que se mueve por su cuenta, y que el airbag reparte la presión sobre una gran superficie. Lo que aguanta una persona no lo dice esta página."
+      },
+      "symbols": {
+        "a": "frenada del coche",
+        "v": "velocidad en el impacto",
+        "s": "recorrido de deformación",
+        "F": "fuerza media sobre el maniquí",
+        "T": "tiempo hasta que está parado",
+        "m": "masa del maniquí",
+        "t1": "tiempo hasta que algo sujeta al maniquí",
+        "u": "velocidad del maniquí respecto al coche en ese momento",
+        "d": "recorrido libre en la cabina",
+        "ap": "frenada del maniquí",
+        "p": "recorrido en la cabina en el que se frena el maniquí",
+        "x": "recorrido del maniquí desde el contacto",
+        "t": "tiempo desde el contacto"
+      }
+    },
+    "checks": {
+      "cases": {
+        "airbag": {
+          "foot": {
+            "title": "Parar en un pie: 30 g",
+            "setting": "48,3 km/h (30 millas por hora), deformación 30,5 cm (un pie), cinturón ceñido.",
+            "reads": "En un ejemplo de cálculo de la Georgia State University, un coche para desde 30 millas por hora en un pie; la frenada es de unos 30 g.",
+            "why": "Comprueba la frenada del coche. La página da 30,09 g; la fuente redondea."
+          },
+          "stretch": {
+            "title": "Medio pie más de cinturón: 20 g",
+            "setting": "El mismo coche; el cinturón cede 15 cm.",
+            "reads": "Si el cinturón se estira medio pie, la frenada del conductor baja a 20 g.",
+            "why": "Comprueba que la deformación y lo que cede el cinturón se suman. La página da 20,16 g: medio pie son 15,24 cm y ella usa 15."
+          },
+          "unbelted": {
+            "title": "Sin cinturón: el quíntuple",
+            "setting": "El mismo coche, nada sujeta al maniquí.",
+            "reads": "Sin cinturón, la distancia de parada es alrededor de un quinto de la que hay con un cinturón que no se estira, y la fuerza media unas cinco veces mayor. Cinco veces 30 g son 150 g.",
+            "why": "Comprueba el choque contra el volante cuando el coche ya está parado. La página da 150,3 g."
+          },
+          "fall": {
+            "title": "50 km/h: como caer desde 10 m",
+            "setting": "50 km/h.",
+            "reads": "En una caída desde 10 m de altura se alcanza una velocidad de aproximadamente 50 km/h.",
+            "why": "Comprueba la altura de la caída. La página da 9,84 m; la fuente dice «aproximadamente»."
+          },
+          "slack": {
+            "title": "5 cm de holgura: quedan 35 cm",
+            "setting": "50 km/h, 45 cm de deformación, el cinturón 5 cm flojo.",
+            "reads": "Todo el recorrido del maniquí sobre el suelo, menos la parte que vuela sin frenar.",
+            "why": "Comprueba lo que cuesta el cinturón flojo. A mano: 45 + 5 + 15 − 2 · √(45 · 5) = 65 − 30 = 35 cm.",
+            "step": "Ninguna fuente escribe la fórmula así. Mientras nada sujeta, el coche se retrasa ½at². Tras 2√(ds)/v eso es el recorrido libre d. En ese tiempo el maniquí vuela 2√(ds). Para la frenada queda el resto de s + d + p."
+          },
+          "early": {
+            "title": "Sin cinturón con 45 cm de deformación: 131 g",
+            "setting": "50 km/h, 45 cm de deformación, nada sujeta al maniquí.",
+            "reads": "Al dar contra el volante, el maniquí pierde su velocidad respecto al coche, y el coche sigue frenando.",
+            "why": "Comprueba el caso en que el maniquí iguala la velocidad del coche antes de que este pare. A mano: respecto al coche 41,16 km/h, en 6,1 cm 109,3 g; más los 21,9 g del coche.",
+            "step": "Ninguna fuente escribe la fórmula así. Visto desde el coche, el maniquí para desde u en el recorrido p, lo que exige u²/(2p). El propio coche se frena con a. Juntos son a · (1 + d/p)."
+          }
+        }
+      },
+      "symbols": {
+        "airbag_a": "frenada del coche",
+        "airbag_v": "velocidad en el impacto",
+        "airbag_s": "recorrido de deformación",
+        "airbag_p": "lo que ceden el cinturón o el volante",
+        "airbag_ap": "frenada del maniquí",
+        "airbag_h": "altura de la caída",
+        "airbag_g": "aceleración de la caída libre",
+        "airbag_w": "recorrido en el que se frena el maniquí",
+        "airbag_d": "recorrido libre en la cabina",
+        "airbag_u": "velocidad del maniquí respecto al coche"
+      }
+    }
+  }
+}

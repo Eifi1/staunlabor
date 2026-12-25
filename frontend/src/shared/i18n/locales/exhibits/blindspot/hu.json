@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "blindspot": {
+      "at": {
+        "cross": "Egy kártyán egy kereszt és mellette egy pont van. Csukja be a bal szemét, és a jobbal nézze mereven a keresztet.",
+        "vanish": "Közelítse lassan a kártyát az arcához. Egy bizonyos távolságban a pont hirtelen eltűnik; közelebb vagy távolabb újra megjelenik.",
+        "fill": "Ha egy vonal fut át ezen a helyen, ott nem látszik megszakadtnak: az agy a hiányzó darabot a környezetéből egészíti ki. A másik szemmel a folt a másik oldalon van."
+      },
+      "view_top": "A szem és a képernyő felülről: a kereszt egyenesen előre, a pontból a szemen át a retinára futó sugarak, és ott a vakfolt, ahol a látóideg kilép",
+      "top": {
+        "screen": "képernyő",
+        "spot": "vakfolt",
+        "away": "{{distance}} cm",
+        "nerve": "látóideg",
+        "nose": "orr",
+        "temple": "halánték"
+      },
+      "calibrate": {
+        "title": "Először mérje meg a képernyőt",
+        "hint": "Tartson egy bankkártyát vagy más, ilyen méretű kártyát a képernyőhöz, és változtassa a téglalapot, amíg pontosan akkora nem lesz, mint a kártya. Utána már ne nagyítson: így az oldal a tesztet valódi méretében rajzolja.",
+        "label": "Egy bankkártya méretű téglalap",
+        "inside": "Ide tegye a kártyát",
+        "size": "A téglalap hossza",
+        "size_hint": "A hosszabb oldal, a böngésző pixeleiben. Egy bankkártya 85,60 mm hosszú és 53,98 mm magas (ISO/IEC 7810).",
+        "orientation": "Kártya",
+        "lying": "fekvő",
+        "upright": "álló",
+        "guess": "Még nincs megmérve: az oldal feltételezi, hogy 96 pixel egy hüvelyk, ahogy a CSS előírja. A legtöbb képernyőn ez nem így van, és akkor a lenti távolságok hibásak.",
+        "measured": "Megmérve: az oldal a tesztet a kártyája által megadott méretben rajzolja.",
+        "wide": "A téglalap szélesebb a képernyőnél: állítsa a kártyát állóra."
+      },
+      "test": {
+        "title": "A teszt",
+        "hint_right": "Csukja be a bal szemét, és a jobbal a keresztet nézze, ne a pontot. Közeledjen lassan a képernyőhöz, amíg a pont el nem tűnik.",
+        "hint_left": "Csukja be a jobb szemét, és a ballal a keresztet nézze, ne a pontot. Közeledjen lassan a képernyőhöz, amíg a pont el nem tűnik.",
+        "label_dot": "A tesztkártya valódi méretben: egy kereszt és mellette egy pont",
+        "label_gap": "A tesztkártya valódi méretben: egy kereszt és mellette egy megszakított vonal",
+        "eye": "Nyitott szem",
+        "eyes": {
+          "right": "jobb",
+          "left": "bal"
+        },
+        "target": "A kereszt mellett",
+        "targets": {
+          "dot": "egy pont",
+          "gap": "egy rés egy vonalban"
+        },
+        "separation": "Kereszt–pont",
+        "separation_hint": "A képernyőn mérve, a kereszttől a pont közepéig. Minél messzebb van a pont a kereszttől, annál messzebbről tűnik el.",
+        "dot": "A pont átmérője",
+        "dot_hint": "Egyben a rés szélessége is. A túl nagy pont már nem fér el egészen a vakfoltban.",
+        "clamped": "Hogy a kártya elférjen a képernyőn, a pont {{cm}} cm-re van a kereszttől. Fekvő helyzetben a telefonon több a hely.",
+        "too_wide": "Ez a pont szélesebb a vakfoltnál: soha nem tűnik el egészen. Ekkora távolságnál legfeljebb {{cm}} cm átmérőjű pontok tűnnek el."
+      },
+      "figures": {
+        "per_mm": "Pixel milliméterenként",
+        "per_px": "Egy pixel mérete",
+        "vanish": "Pont a folt közepén",
+        "near": "Egészen eltűnik ettől",
+        "far": "Egészen eltűnik eddig",
+        "angle": "A pont látószöge"
+      },
+      "eye": {
+        "title": "A szemben, felülről",
+        "hint": "Vigye közelebb a szemet a képernyőhöz. Ahol a pontból jövő sugarak a látóidegnél érik a retinát, ott a szem nem látja.",
+        "distance": "A szem távolsága",
+        "distance_hint": "A szemtől a képernyőn lévő keresztig, a szem pontosan a kereszt előtt.",
+        "caption": "Felülről, a szem nagyítva, a szögek valódiak. A sugarak a szem közepén keresztezik egymást. Színesen a vakfolt: a retinán, ahol a látóideg kilép, és a látótérben ékként a képernyőig."
+      },
+      "status": {
+        "gone": "A pont {{angle}}°-ra van a kereszttől, egészen a vakfoltban: a szem nem látja.",
+        "partly": "A pont {{angle}}°-ra van a kereszttől, részben a vakfoltban: az egyik széle hiányzik.",
+        "seen": "A pont {{angle}}°-ra van a kereszttől, a vakfolton kívül: a szem látja."
+      },
+      "model": {
+        "intro": "Ahol a látóideg elhagyja a szemet, a papillánál, a retinának nincsenek érzékelősejtjei. Ennek képe a látótérben a vakfolt; Edme Mariotte fedezte fel 1660 körül. Az oldal kiszámítja, hol van, és mikor esik bele a pont.",
+        "angle": "A kereszttől s távolságra lévő pont d távolságból nézve θ szöggel van oldalt. A folt közepe θ₀ = 15,5°-ra van attól a ponttól, amelyre a szem néz, 104 szemen mérve (Rohrschneider 2004). A pont ott d₀ távolságban van, 3,6-szor olyan messze, mint amennyire a kereszt mellett áll.",
+        "ellipse": "A folt nagyjából 5,5° széles és 7,5° magas, közepe 1,5°-kal a kereszt magassága alatt. A modell a = 2,75° és b = 3,75° féltengelyű ellipszisnek veszi. A kereszt magasságában mindkét oldalra csak c = 2,52°-ig ér: ott 5,0° széles, nem 5,5°.",
+        "range": "Az r sugarú pont egészen eltűnik, amíg mindkét széle a foltban van. A legközelebb a külső széle a folt külső szélén van, a legtávolabb a belső széle a belsőn. Az oldal pontja, 6 mm széles és 8 cm-re a kereszttől, 25,5 és 33,4 cm között tűnik el.",
+        "largest": "Minél szélesebb a pont, annál rövidebb ez a szakasz; D_max-nál bezárul. Ennél szélesebb pont soha nem tűnik el egészen: 8 cm-re a kereszttől ez 2,7 cm.",
+        "card": "Egy oldal a méreteit csak a böngésző pixeleiben ismeri, és a CSS szerint ezekből 96 egy hüvelyk papíron, nem a képernyőn. Ezért a téglalap: ha w pixel hosszú, ugyanolyan hosszú, mint a 85,60 mm-es kártya, akkor egy pixel m milliméter."
+      },
+      "symbols": {
+        "theta": "a szög, amelyben a szem a kereszt melletti pontot látja",
+        "s": "a kereszt és a pont közepének távolsága a képernyőn",
+        "d": "a szem távolsága a képernyőtől",
+        "d0": "a távolság, amelyben a pont a folt közepén van",
+        "theta0": "a vakfolt közepe a szem által nézett pont mellett, 15,5°",
+        "c": "a folt félszélessége a kereszt magasságában",
+        "a": "a folt félszélessége, 2,75°",
+        "b": "a folt félmagassága, 3,75°",
+        "phi0": "a folt közepe a kereszt magassága alatt, 1,5°",
+        "near": "a legkisebb távolság, amelyben az egész pont eltűnik",
+        "far": "a legnagyobb távolság, amelyben az egész pont eltűnik",
+        "r": "a pont sugara",
+        "largest": "a legszélesebb pont átmérője, amely még egészen eltűnik",
+        "tangents": "a folt két szélének tangense",
+        "m": "milliméter pixelenként",
+        "w": "a téglalap hossza pixelben, amikor olyan hosszú, mint a kártya"
+      },
+      "sweet": {
+        "trick": "A trükk: a vakfolt 15,5°-ra van attól a ponttól, amelyre Ön néz, és tan 15,5° = 0,28. A pontnak tehát 3,6-szor olyan messze kell lennie a szemétől, mint amennyire a kereszt mellett áll: 8 cm-nél ez 28,8 cm.",
+        "range": "Ott a folt a képernyő 2,7 cm-ét takarja. Egy 6 mm-es pont bőven elfér benne, és eltűnve marad, miközben Ön 25,5 és 33,4 cm között mozog. A 2,7 cm-nél nagyobb pont soha nem fér el benne egészen.",
+        "spread": "A 15,5° átlag: a 104 szemnél a folt helye 1,1°-kal szórt (egy szórásnyit), és vele a távolság 8 cm-nél 26,8 és 31,2 cm között. Próbálja ki: az Ön foltja kissé közelebb vagy távolabb lehet.",
+        "chart_hint": "Milyen távolságban van a pont a folt közepén (folytonos), és honnan meddig tűnik el egészen (szaggatott), a kereszt–pont távolság függvényében, az Ön pontjára. A függőleges vonal az Ön kártyája; ahol a szaggatott vonalak hiányoznak, ott a pont túl széles.",
+        "vanish": "a folt közepe",
+        "near": "eltűnik ettől",
+        "far": "eltűnik eddig",
+        "distance": "A szem távolsága",
+        "separation": "Kereszt–pont",
+        "now": "most"
+      },
+      "computed": {
+        "system": "Itt nincs megoldandó differenciálegyenlet: hogy hol jelenik meg a pont, az egy arkusz tangens, és hogy hol ér véget a folt a kereszt magasságában, az egy ellipszis húrja. Minden zárt képlet.",
+        "card": "A tesztkártyát a böngészője pixelekben rajzolja, azzal a léptékkel átszámítva, amelyet Ön a bankkártyával beállított. Ez a lépték az oldalon marad: nem kerül sem mentésre, sem elküldésre, és a következő látogatáskor újra becsült.",
+        "check": "A tesztek ellenőrzik, hogy a megadott távolságban a pont pontosan 15,5°-ra van a kereszttől, hogy a tartomány végein éppen érinti a folt szélét, és hogy a megadottnál szélesebb pont soha nem tűnik el egészen. A számítás az Ön böngészőjében fut, ugyanazokkal a képletekkel, mint az oldal számítómagja.",
+        "left_out": "Kimaradt: mennyire különböznek a szemek – már a folt helye is 1,1°-kal szór; a valódi alakja, amely nem ellipszis, és a belőle kiinduló erek, amelyek saját kis vak helyeket okoznak. A pont magassága: a modell csak azt kérdezi, hogy a szélessége a saját magasságában belefér-e a foltba. Hogy a szem forog és saját mérete van: a szögeket a szem helyéről mérjük, pontosan a kereszt előtt. És amit az agy tesz: a foltot a környezetével tölti ki; az oldal csak azt számítja ki, hol van."
+      }
+    },
+    "checks": {
+      "cases": {
+        "blindspot": {
+          "position": {
+            "title": "Az oldal távolságában: 15,5°-ra a kereszttől",
+            "setting": "Az oldal kártyája, a pont 8 cm-re a kereszttől, a szem abban a távolságban, amelyben az oldal szerint eltűnik.",
+            "reads": "A papilla és a fovea távolsága függőlegesen jobban különbözött, mint vízszintesen: −1,5 ± 0,9° szemben 15,5 ± 1,1°-kal.",
+            "why": "Azt a számot ellenőrzi, amelyen minden nyugszik: az oldal által megadott távolságból a pont pontosan olyan messze van a kereszttől, mint a folt közepe a foveától."
+          },
+          "distance": {
+            "title": "8 cm-re a kereszttől: 28,8 cm-re a képernyő előtt",
+            "setting": "Az oldal kártyája, a pont 8 cm-re a kereszttől.",
+            "reads": "A papilla és a fovea távolsága függőlegesen jobban különbözött, mint vízszintesen: −1,5 ± 0,9° szemben 15,5 ± 1,1°-kal.",
+            "why": "Az oldal által az eltűnésre megadott távolságot ellenőrzi, kézzel számolva: 288,5 mm.",
+            "step": "Ha a pont s = 80 mm-re van a kereszttől és a szem d-re előtte, a szem tan θ = s/d szögben látja. θ = 15,5°-nál d = s · cos 15,5° / sin 15,5° = 80 mm · 3,606 = 288,5 mm."
+          },
+          "width": {
+            "title": "A kereszt magasságában: 5,0° széles",
+            "setting": "Az oldal kártyája, egy 6 mm-es pont 8 cm-re a kereszttől.",
+            "reads": "Az embernél a vakfolt nagyjából 12–15°-kal a halánték felé és 1,5°-kal a vízszintes alatt van, és nagyjából 7,5° magas és 5,5° széles.",
+            "why": "Azt a szélességet ellenőrzi, amelyet az oldal pontja a foltnak talál: a legkisebb távolságban a külső széle a folt külső szélén van, a legnagyobban a belső a belsőn. A kettő között 5,04° van.",
+            "step": "5,5° széles és 7,5° magas ellipszisként, közepével 1,5°-kal a kereszt magassága alatt, a folt ebben a magasságban 2 · 2,75° · √(1 − (1,5/3,75)²) = 5,04° széles. A 15,5°-os közép a második forrásból való; az első durvábban 12–15°-ot ad."
+          },
+          "near": {
+            "title": "Egészen eltűnik 25,5 cm-től",
+            "setting": "Az oldal kártyája, a szem 25,5 cm-re a képernyő előtt.",
+            "reads": "Az embernél a vakfolt nagyjából 12–15°-kal a halánték felé és 1,5°-kal a vízszintes alatt van, és nagyjából 7,5° magas és 5,5° széles.",
+            "why": "A legkisebb távolságot ellenőrzi, amelyben az egész pont eltűnik, az oldal saját ítéletének („eltűnt”) felezésével, amíg át nem fordul: 255,1 mm.",
+            "step": "A legkisebb távolságban a pont külső széle, s + r = 83 mm-re a kereszttől, a folt külső szélén van, 15,5° + 2,52° = 18,02°: d = 83 mm / tan 18,02° = 255,1 mm."
+          },
+          "far": {
+            "title": "Egészen eltűnik 33,4 cm-ig",
+            "setting": "Az oldal kártyája, a szem 33,4 cm-re a képernyő előtt.",
+            "reads": "Az embernél a vakfolt nagyjából 12–15°-kal a halánték felé és 1,5°-kal a vízszintes alatt van, és nagyjából 7,5° magas és 5,5° széles.",
+            "why": "Ugyanígy a legnagyobb távolságot ellenőrzi, az oldal ítéletét felezve: 334,1 mm.",
+            "step": "A legnagyobb távolságban a pont belső széle, s − r = 77 mm-re a kereszttől, a folt belső szélén van, 15,5° − 2,52° = 12,98°: d = 77 mm / tan 12,98° = 334,1 mm."
+          },
+          "card": {
+            "title": "A bankkártya a CSS-hüvelyk szerint: 204,0 pixel magas",
+            "setting": "A téglalap olyan hosszú, amilyennek a CSS a kártyát rajzolja: 323,5 pixel.",
+            "reads": "Egy ID-1 formátumú kártya 85,60 × 53,98 milliméteres. A CSS szerint 2,54 cm 96 pixel; ha a pixel a horgonyegység, a hosszak a képernyőn nem feltétlenül egyeznek.",
+            "why": "A kártya méreteit és azt a hüvelyket ellenőrzi, amellyel az oldal becsül, mielőtt Ön mérne: ha valamelyik hibás volna, a téglalap nem illene a kártyához.",
+            "step": "A CSS szerint egy hüvelyk, 25,4 mm, 96 pixel. A kártya így 85,60 / 25,4 · 96 = 323,5 pixel hosszú és 53,98 / 25,4 · 96 = 204,0 pixel magas."
+          }
+        }
+      },
+      "symbols": {
+        "blindspot_theta": "a szög, amelyben a szem a kereszt melletti pontot látja",
+        "blindspot_theta0": "a vakfolt közepe a szem által nézett pont mellett",
+        "blindspot_s": "a kereszt és a pont közepének távolsága a képernyőn",
+        "blindspot_d0": "a szem távolsága, amelyben a pont a folt közepén van",
+        "blindspot_c": "a folt félszélessége a kereszt magasságában",
+        "blindspot_a": "a folt félszélessége",
+        "blindspot_b": "a folt félmagassága",
+        "blindspot_phi0": "a folt közepe a kereszt magassága alatt",
+        "blindspot_r": "a pont sugara",
+        "blindspot_near": "a szem legkisebb távolsága, amelyben az egész pont eltűnik",
+        "blindspot_far": "a szem legnagyobb távolsága, amelyben az egész pont eltűnik",
+        "blindspot_w": "a bankkártya hosszabb oldala pixelben, a CSS-hüvelyk szerint",
+        "blindspot_h": "a bankkártya rövidebb oldala pixelben, a CSS-hüvelyk szerint"
+      }
+    }
+  }
+}

@@ -18,7 +18,7 @@ outflow Odgaard's (1986), read as Clemens and Duinmeijer state it; Odgaard's
 own paper is paid and was not read.
 
 There is no time loop: the page draws the browser port (``simulate/drain.ts``),
-held to this engine by ``engine-cases.json``; what is measured here is the
+held to this engine by ``simulate/cases``; what is measured here is the
 engine's :func:`figures` and the surface and speed it draws. The expected values
 are the sources' formulas worked by hand, the integrals summed here, never the
 engine's closed forms.

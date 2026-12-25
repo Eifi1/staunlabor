@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "shrew": {
+      "at": {
+        "shrew": "Les musaraignes ne sont pas des souris, mais des parentes du hérisson et de la taupe. Une musaraigne carrelet pèse environ 8 g et mange en un jour à peu près son propre poids. Un éléphant mange environ 150 kg par jour ; s'il pèse 6 t, c'est un quarantième de son poids.",
+        "page": "Ici, vous composez un mammifère, de la plus petite musaraigne de 1,8 g à l'éléphant de 6 t. Vous décidez du froid de l'air, de la chaleur du pelage et de la graisse que l'animal porte sur lui. La page calcule ce qu'il doit manger par jour."
+      },
+      "view_scene": "Un animal en silhouette, des ondes au-dessus pour la chaleur perdue ; à côté, sa nourriture d'un jour, un carré par centième de son poids",
+      "view_chart": "Nourriture par jour rapportée au poids, selon le poids de l'animal : la ligne descend de la musaraigne à l'éléphant, avec trente musaraignes mesurées",
+      "view_trick": "Deux lignes qui montent avec le poids : la chaleur qu'un animal produit au repos et celle que l'air lui prend ; elles se croisent",
+      "units": {
+        "hours": "{{n}} h",
+        "days": "{{n}} jours"
+      },
+      "scene": {
+        "air": "Air {{c}} °C",
+        "fat": "La graisse dure {{time}}",
+        "food": "nourriture en un jour",
+        "more": "plus de quatre fois son poids",
+        "square": "1 carré = 1 % de l'animal"
+      },
+      "chart": {
+        "axis_mass": "poids de l'animal",
+        "axis_share": "nourriture par jour, en pour cent du poids",
+        "model": "modèle, air {{c}} °C",
+        "moving": "mouvement seul, sans froid",
+        "measured": "musaraignes mesurées",
+        "elephant": "éléphant, environ 150 kg",
+        "caption": "Le grand anneau est votre animal. Points : 30 valeurs de musaraignes en captivité, réunies par Pernetta (1976). La ligne ne compte pas le sommeil froid."
+      },
+      "trick": {
+        "axis_mass": "poids de l'animal",
+        "axis_heat": "chaleur, en watts",
+        "rest": "produite au repos",
+        "loss": "perdue, air {{c}} °C",
+        "caption": "À gauche du point, un animal au repos perd plus de chaleur qu'il n'en produit. L'air et le pelage sont ceux que vous avez réglés plus haut."
+      },
+      "play": {
+        "title": "Faites passer la journée à un animal",
+        "hint": "Alourdissez l'animal : à partir de quel poids un dixième lui suffit-il par jour ? Refroidissez ensuite l'air.",
+        "caption": "L'animal est toujours dessiné à peu près à la même taille ; trois silhouettes représentent petit, moyen et grand. Chaque onde vaut la chaleur qu'il produit au repos, huit au plus sont dessinées. Le cadre contient cent carrés : le poids de l'animal lui-même.",
+        "shrew": "Musaraigne",
+        "cat": "Chat",
+        "elephant": "Éléphant",
+        "mass": "Poids de l'animal",
+        "mass_hint": "De la musaraigne étrusque de 1,8 g, le mammifère le plus léger, à l'éléphant de 6 t.",
+        "air": "Air",
+        "air_hint": "L'animal reste toute la journée dans cet air. Les vrais animaux se retirent dans un nid plus chaud.",
+        "fur": "Pelage",
+        "fur_hint": "1 est la moyenne des mammifères de cette taille, 2 laisse passer moitié moins de chaleur.",
+        "fat": "Graisse du corps",
+        "fat_hint": "La réserve pour le temps sans nourriture. Les 10 % sont supposés.",
+        "cold": "Sommeil froid",
+        "cold_hint": "Pendant ce temps, l'animal ne se chauffe pas et se laisse refroidir, jusqu'à 12 °C. Certaines musaraignes le peuvent, beaucoup d'animaux non.",
+        "food": "Nourriture par jour",
+        "fast": "La graisse dure",
+        "days": "jours",
+        "rest": "Chaleur au repos",
+        "loss": "Chaleur que l'air prend",
+        "awake": "Chaleur qu'il produit éveillé",
+        "critical": "Le repos suffit dès cet air",
+        "frosty": "même sous −20 °C",
+        "warm_from": "Le repos suffit dès ce poids",
+        "cooling": "Constante de temps du refroidissement",
+        "status": {
+          "heats": "L'air lui prend {{times}} fois la chaleur qu'il produit au repos : il doit se chauffer.",
+          "moves": "Le mouvement le réchauffe assez ; au repos seulement, il devrait se chauffer en plus.",
+          "rests": "Même au repos, il produit assez de chaleur.",
+          "eats": "Dans ce modèle, il mange par jour {{share}} % de son poids, et sa graisse dure {{time}}.",
+          "stays_warm": "Dans le sommeil froid, il ne se refroidit pas du tout : même sans se chauffer, il produit assez de chaleur, et n'économise rien.",
+          "cools": "Le sommeil froid finit avec un corps à {{c}} °C et économise {{saved}} % de la nourriture par rapport à un sommeil chaud."
+        }
+      },
+      "sweet": {
+        "answer": "Pourquoi un petit animal mange-t-il tellement plus pour son poids ? Surtout parce qu'un petit corps brûle bien davantage par gramme, même au repos et sans froid. C'est ce que dit la règle de Kleiber ; pourquoi elle vaut, cette page ne l'explique pas. Rien que pour cela, dans ce modèle, la musaraigne de 8 g mange pour son poids 29 fois plus que l'éléphant de 6 t. Le froid s'y ajoute : la chaleur se perd par la peau, et un petit corps en a beaucoup pour peu de poids. L'air à 10 °C prend à la musaraigne 4,7 fois la chaleur qu'elle produit au repos. Elle doit se chauffer, et sa nourriture est encore multipliée par 1,6. À l'éléphant, le même air ne prend que 15 % de sa chaleur au repos, ce qui ne lui coûte rien de plus.",
+        "crossing": "Les deux chaleurs croissent avec le poids, mais celle du repos croît plus vite que celle qui se perd. À 10 °C et avec un pelage moyen, elles sont égales dans le modèle à 3,6 kg. Plus lourd, on reste chaud rien qu'en se reposant. Plus léger, il faut bouger, frissonner ou se glisser dans un nid.",
+        "always": "Et pourquoi sans arrêt ? Parce que la réserve est petite, elle aussi. Si tous deux portent un dixième de leur poids en graisse, ce qui est supposé ici, elle dure dans le modèle 19 heures à la musaraigne et 37 jours à l'éléphant. Avec 2 % de graisse, la musaraigne tient 3,8 heures. De la musaraigne étrusque, Wikipédia dit qu'elle meurt de faim après quatre heures sans nourriture."
+      },
+      "model": {
+        "intro": "Les mammifères gardent leur corps au chaud, ici tous à 37 °C. Pour cela, ils brûlent de la nourriture. Deux règles disent combien : l'une pour la chaleur qu'un animal produit de toute façon au repos, l'autre pour celle que l'air lui prend.",
+        "rest": "La règle de Kleiber : un animal cent fois plus lourd ne produit au repos qu'environ 32 fois plus de chaleur. La musaraigne de 8 g produit 0,091 W, l'éléphant de 6 t 2318 W.",
+        "loss": "Ce que l'air prend croît avec l'écart de température et à peu près avec la racine carrée du poids. Herreid et Kessel (1967) ont ajusté les nombres à 24 espèces de mammifères. À 10 °C, la musaraigne perd 0,43 W, l'éléphant 349 W. Pour lui, la règle est très étirée : sa peau nue et ses oreilles servent à se débarrasser de la chaleur.",
+        "food": "Qui bouge produit aussi de la chaleur : ici le triple du repos, supposé d'après des mesures sur de petits mammifères en liberté. Si l'air en prend plus, l'animal doit en brûler d'autant plus. Divisé par l'énergie d'un gramme de nourriture, cela donne la ration du jour : 8,0 g pour la musaraigne, 128 kg pour l'éléphant. Ici, tous mangent les mêmes petites proies, avec 75 % d'eau.",
+        "critical": "Au-dessous de cette température de l'air, le repos ne suffit plus. Pour la musaraigne, c'est 31 °C, pour une souris de 20 g 29,8 °C. Chez des souris au repos le jour, on a mesuré 29 °C. Une pièce agréable pour nous est donc trop froide pour une souris.",
+        "fast": "Voilà combien de temps dure la graisse à consommation égale. La réserve croît avec le poids, la consommation plus lentement : c'est pourquoi un grand animal tient plus longtemps. Pour la plus petite musaraigne, le modèle donne 9 heures.",
+        "measured": "La comparaison : John Pernetta a réuni en 1976 ce que mangeaient des musaraignes en captivité, de 0,42 à 3,84 fois leur poids par jour. Sur les 30 valeurs comparables ici, 28 se situent entre la moitié et le double du modèle à 10 °C. Son tableau ne dit pas quelle température avaient les animaux. S'ils avaient 20 °C, ils mangeaient en moyenne 1,7 fois ce que dit le modèle.",
+        "wild": "En liberté, la musaraigne carrelet a besoin de plus qu'ici. Le modèle lui donne 37 kJ par jour ; on a mesuré 58 kJ en été en Pologne, environ 90 dans un autre travail. Même au repos, elle brûle trois fois plus que ne le dit la règle de Kleiber. Pourquoi, ce modèle ne l'explique pas.",
+        "colder": "Le froid aussi frappe moins durement les vrais animaux. De 10 à 0 °C, la musaraigne du modèle a besoin de 37 % de nourriture en plus. Chez les petits mammifères en liberté, c'est en moyenne environ 20 % de plus pour dix degrés, car ils passent beaucoup de temps au terrier. Et dans une expérience de 2020, des musaraignes carrelets n'ont eu besoin que d'un peu plus par temps froid.",
+        "torpor": "Certains petits animaux économisent en cessant un temps de se chauffer. La musaraigne étrusque abaisse sa température jusqu'à environ 12 °C. Huit heures ainsi lui épargnent dans le modèle 30 % de sa nourriture. À l'éléphant, cela n'apporte rien : même sans se chauffer, il produit plus de chaleur que l'air ne lui en prend.",
+        "scaling": "Pourquoi le même rapport entre surface et poids touche aussi les os :",
+        "thermos": "Comment retenir la chaleur sans pelage :"
+      },
+      "computed": {
+        "system": "La journée d'éveil n'a besoin que des formules ci-dessus. Seul le sommeil froid est suivi pas à pas, en 480 pas.",
+        "night": "Sans chauffage, le corps se refroidit. Sa chaleur au repos baisse avec lui, d'un facteur 2,5 pour dix degrés, jusqu'à ce qu'il atteigne 12 °C et s'y maintienne. La constante de temps dit à quelle vitesse : 29 minutes pour la musaraigne, 19 jours pour l'éléphant. À la fin, il faut ramener le corps à 37 °C, ce que la page compte aussi.",
+        "crossing": "Le poids auquel R et V sont égaux. V croît avec la puissance 0,495, R avec 0,75, la différence est 0,255. À 10 °C, cela donne 3,6 kg, à 0 °C déjà 12 kg.",
+        "assumed": "On suppose : 37 °C pour chaque animal, le triple du repos pour la journée d'éveil, un dixième de graisse, le facteur 2,5 et les mêmes proies pour tous. De 5 kcal par gramme de matière sèche, 75 % d'eau et 89,4 % d'assimilation viennent 4,7 kJ par gramme. Un vrai éléphant mange des plantes.",
+        "left_out": "On néglige le nid et le terrier, le vent et le pelage mouillé, la sueur et le halètement, la croissance et les petits, ainsi que la chaleur perdue au réveil. Un être humain sans pelage n'entre pas dans le modèle."
+      },
+      "symbols": {
+        "R": "chaleur que l'animal produit au repos chaque seconde",
+        "M": "masse de l'animal",
+        "V": "chaleur que l'air prend au corps",
+        "W": "masse de l'animal, en grammes",
+        "p": "pelage par rapport à la moyenne",
+        "TL": "température de l'air",
+        "m": "nourriture en un jour",
+        "Tk": "température de l'air dès laquelle le repos suffit",
+        "t": "durée de la graisse",
+        "f": "part de graisse dans le poids",
+        "c": "capacité thermique du corps, 3500 J/(kg K)",
+        "T": "température du corps",
+        "G": "chaleur perdue par degré d'écart, V divisé par l'écart entre 37 °C et l'air",
+        "tau": "constante de temps du refroidissement",
+        "Mw": "masse dès laquelle le repos suffit",
+        "V1": "chaleur que l'air prend à un animal de 1 kg"
+      }
+    },
+    "checks": {
+      "cases": {
+        "shrew": {
+          "food": {
+            "title": "Une musaraigne carrelet en un jour : 10 g de nourriture",
+            "setting": "Animal de 7,5 g, air à 10 °C, pelage moyen.",
+            "reads": "La droite de Pernetta par les mesures de musaraignes en captivité.",
+            "why": "Confronte tout le modèle à ce que les animaux ont vraiment mangé. Il donne 7,7 g. On ne sait pas quelle température il faisait lors des mesures."
+          },
+          "elephant": {
+            "title": "Un éléphant en un jour : environ 150 kg",
+            "setting": "Animal de 6 t, air à 10 °C, pelage moyen.",
+            "reads": "Les plantes qu'un éléphant d'Afrique adulte mange en moyenne par jour. Une autre source va jusqu'à 300 kg.",
+            "why": "Teste l'autre bout de la balance. Le modèle donne 128 kg. Être si près tient aussi à la chance, car il compte avec les proies de la musaraigne et non avec des plantes."
+          },
+          "mouse": {
+            "title": "Une souris au repos : 29 °C",
+            "setting": "Animal de 20 g, pelage moyen.",
+            "reads": "La température de l'air sous laquelle une souris se chauffe même au repos, mesurée le jour, quand elle se repose.",
+            "why": "Teste les deux règles l'une contre l'autre. Le modèle donne 29,8 °C ; le poids de la souris est supposé."
+          },
+          "loss": {
+            "title": "Un animal de 100 g perd 1,51 W",
+            "setting": "Animal de 100 g, air à 10 °C, pelage moyen.",
+            "reads": "La droite de Herreid et Kessel, fois le poids et 27 degrés d'écart : 1295 cal par heure.",
+            "why": "Teste la conversion des calories, grammes et heures en watts, dont tout le reste dépend."
+          },
+          "fast": {
+            "title": "Un dixième de graisse dure 19 h à la musaraigne",
+            "setting": "Animal de 8 g, air à 10 °C, 10 % de graisse.",
+            "reads": "L'énergie de la graisse, divisée par la chaleur que l'air prend.",
+            "why": "C'est pourquoi elle mange jour et nuit. Le dixième est supposé.",
+            "step": "0,8 g de graisse à 37 kJ font 29,6 kJ. Selon la droite de Herreid et Kessel, l'air prend 0,4312 W pour 27 degrés d'écart, plus du triple du repos. 29 600 J / 0,4312 W = 68 640 s = 19,1 h."
+          },
+          "crossing": {
+            "title": "Dès 3,58 kg, le repos suffit à 10 °C",
+            "setting": "Animal de 3,578 kg, air à 10 °C, pelage moyen.",
+            "reads": "Le poids auquel la règle de Kleiber et la droite de Herreid et Kessel donnent la même chaleur.",
+            "why": "Le point où se croisent les deux lignes de l'astuce. Les deux règles sont dispersées ; les vrais animaux ne les suivent pas si exactement.",
+            "step": "3,4 · M^0,75 = V₁ · M^0,495 avec V₁ = 4,71 W pour 1 kg et 27 degrés d'écart. D'où M^0,255 = V₁/3,4 = 1,384, donc M = 1,384^(1/0,255) = 3,58 kg."
+          }
+        }
+      },
+      "symbols": {
+        "shrew_V": "chaleur que l'air prend au corps",
+        "shrew_W": "masse de l'animal, en grammes",
+        "shrew_TL": "température de l'air",
+        "shrew_m": "nourriture en un jour",
+        "shrew_Tk": "température de l'air dès laquelle le repos suffit",
+        "shrew_t": "durée de la graisse",
+        "shrew_f": "part de graisse dans le poids",
+        "shrew_Mw": "masse dès laquelle le repos suffit",
+        "shrew_V1": "chaleur que l'air prend à un animal de 1 kg",
+        "shrew_q": "nourriture par jour, divisée par le poids",
+        "shrew_c": "chaleur perdue par gramme, heure et degré",
+        "shrew_eF": "énergie d'un gramme de graisse, 37 kJ"
+      }
+    }
+  }
+}

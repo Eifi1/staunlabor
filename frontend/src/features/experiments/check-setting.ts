@@ -5,7 +5,7 @@ import { create } from "zustand";
  * "Set it up": a check case's button sets the exhibit above it to the case
  * (Marcel, 2026-11-19: the cases should be tried, not only read, so the
  * sliders reach every case). The case's setting is in the page's own inputs
- * (`checks.json`, written from `backend/staunlabor/domain/checks/`): the build's
+ * (`checks/<exhibit>.json`, written from `backend/staunlabor/domain/checks/`): the build's
  * fields and how the twin starts.
  *
  * The section and the twin are far apart in the tree, and a twin is built

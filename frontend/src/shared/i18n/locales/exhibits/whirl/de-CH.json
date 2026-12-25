@@ -1,0 +1,189 @@
+{
+  "experiments": {
+    "whirl": {
+      "at": {
+        "motor": "Von der Decke hängt eine Schnur mit drei leichten Kugeln, oben an einem Motor. Mit einem Hebel stellen Sie ein, wie schnell er dreht.",
+        "shapes": "Langsam gedreht, hängt die Schnur fast still. Bei einer bestimmten Drehzahl fliegen die Kugeln plötzlich aus und kreisen, alle auf einer Seite. Schneller fallen sie zurück – bis die Schnur bei einer zweiten Drehzahl in zwei Teilen kreist und bei einer dritten in drei.",
+        "question": "Wo liegen diese Drehzahlen, und warum gerade dort?"
+      },
+      "view_side": "Die Schnur mit den Kugeln von der Seite, wie sie mit dem Motor dreht",
+      "view_chart": "Alle Kreisformen über der Drehzahl: wie weit die äusserste Kugel kreist",
+      "view_modes": "Die drei Eigenschwingungen der hängenden Schnur",
+      "parts_1": "einteilig",
+      "parts_2": "zweiteilig",
+      "parts_3": "dreiteilig",
+      "play": {
+        "title": "Den Motor drehen",
+        "hint": "Starten Sie den Motor: Er dreht langsam hoch bis 150 Umdrehungen pro Minute und wieder hinunter. Oder stellen Sie die Drehzahl selbst ein.",
+        "count": "Kugeln an der Schnur",
+        "count_1": "eine",
+        "count_2": "zwei",
+        "count_3": "drei",
+        "rate": "Tempo des Hochdrehens",
+        "rate_2": "langsam",
+        "rate_5": "mittel",
+        "rate_10": "rasch",
+        "speed": "Drehzahl des Motors",
+        "speed_hint": "Die Marken: die kritischen Drehzahlen. Eine Form hält, solange es geht – beim Hochdrehen länger als beim Hinunterdrehen.",
+        "link": "Länge jedes Schnurstücks",
+        "link_hint": "Vom Motor zur ersten Kugel und von Kugel zu Kugel. Viermal so lang, halb so schnell: Die kritischen Drehzahlen gehen mit 1/√ℓ.",
+        "caption": "Die Schnur von der Seite und etwas von oben, wie sie mit dem Motor dreht. Gestrichelt die Kreise der Kugeln; was hinter der Achse liegt, ist blasser. Die Kurbel oben ist grösser gezeichnet, als sie ist (2 cm).",
+        "rpm_unit": "U/min",
+        "rpm_now": "{{rpm}} U/min",
+        "critical": "{{k}}. kritische Drehzahl",
+        "chain": "Gleich lange Kette",
+        "radius": "Kreis der {{k}}. Kugel",
+        "tension": "Zug am Motor",
+        "power": "Leistung an die Luft",
+        "status": {
+          "still": "Die Schnur hängt fast senkrecht: Die Kugeln kreisen höchstens {{r}} cm weit.",
+          "parts_1": "Die Schnur fliegt als einteiliges Pendel aus: alle Kugeln auf einer Seite, die äusserste {{r}} cm weit.",
+          "parts_2": "Die Schnur fliegt als zweiteiliges Pendel aus: Sie kreuzt die Achse einmal, die äusserste Kugel kreist {{r}} cm weit.",
+          "parts_3": "Die Schnur fliegt als dreiteiliges Pendel aus: Sie kreuzt die Achse zweimal, die unterste Kugel bewegt sich kaum, die äusserste kreist {{r}} cm weit."
+        }
+      },
+      "chart": {
+        "caption": "Alle Kreisformen über der Drehzahl: wie weit die äusserste Kugel kreist, jede Form als Punkt in der Farbe der Eigenschwingung, der sie am meisten gleicht (wie unten im Trick). Gestrichelt die kritischen Drehzahlen, punktiert die Grenze, ab der die Schnur ausfliegt (5 % ihrer Länge), umkreist die Form, in der sie jetzt ist.",
+        "axis_x": "Drehzahl (U/min)",
+        "axis_y": "äusserste Kugel (cm)"
+      },
+      "trick": {
+        "caption": "Die Eigenschwingungen der hängenden Schnur mit drei Kugeln, wie die Laguerre-Polynome sie geben, und darunter die Drehzahl, bei der die Schnur in dieser Form ausfliegt.",
+        "speed": "{{rpm}} U/min"
+      },
+      "model": {
+        "intro": "Im Rahmen, der mit dem Motor dreht, steht eine gleichmässig kreisende Schnur still. Jedes Schnurstück ist gerade, und sein Zug hält zwei Dinge im Gleichgewicht: senkrecht das Gewicht der Kugeln darunter, waagrecht die Kraft, die diese Kugeln auf ihre Kreise zwingt, und den Luftwiderstand. Die Lage einer Kugel in der Ebene schreibt man als komplexe Zahl z: der Realteil längs der Kurbel, der Imaginärteil quer dazu.",
+        "balance": "Der senkrechte Teil des Zugs im i-ten Stück trägt die Kugeln darunter; seine Neigung w, waagrecht durch senkrecht, ist die Summe dessen, was diese Kugeln nach innen ziehen müssen, geteilt durch ihr Gewicht.",
+        "drag": "Die Luft bremst jede Kugel quer zu ihrem Radius, quadratisch mit ihrer Geschwindigkeit ω·|z|: darum das i, eine Vierteldrehung.",
+        "drag_numbers": "Die Kugeln dieser Seite sind 15 cm gross und 50 g schwer; mit Luft von 1.2041 kg/m³ und c_w = 0.47 ist k = 0.0050 kg/m: Bei 1 m/s bremst die Luft eine Kugel mit 5.0 mN, einem Hundertstel ihres Gewichts.",
+        "pass": "Von der untersten Kugel aus findet man Stück für Stück die nächste Kugel darüber: jedes Stück so steil, wie seine Neigung sagt, und ℓ lang. Eine Kreisform ist eine, bei der man oben genau auf dem Kreis der Kurbel ankommt.",
+        "pass_numbers": "Der Motor bewegt das obere Ende auf einem kleinen Kreis, einer Kurbel von 2 cm: Eine Schnur, die nur um sich selbst gedreht würde, verdrillte sich bloss, denn eine Schnur überträgt kein Drehmoment. Jedes Schnurstück ist 0.8 m lang, die ganze Schnur 2.4 m.",
+        "linear_intro": "Kleine Kreise gehorchen den linearen Gleichungen der hängenden Kette. Ein Kreis ist nichts anderes als zwei Schwingungen um eine Viertelperiode versetzt; darum kreist die gerade Schnur ohne Kurbel gerade bei den Eigenfrequenzen der Schnur.",
+        "linear": "Für gleiche Kugeln an gleichen Stücken sind die kritischen Drehzahlen die Nullstellen des Laguerre-Polynoms L_n (Müller 2007, nach Braun 2003).",
+        "linear_numbers": "Für drei Kugeln an Stücken von 0.8 m: x = 0.416, 2.294 und 6.290, also 21.6, 50.6 und 83.9 Umdrehungen pro Minute. Eine Kugel allein kreist bei 33.4, zwei bei 25.6 und 61.8.",
+        "modes": "Die Form der k-ten Schwingung: wie weit die j-te Kugel ausschlägt, die unterste auf 1 gesetzt.",
+        "modes_numbers": "In der ersten Form liegen alle Kugeln auf einer Seite (0.25 : 0.58 : 1), in der zweiten die oberen beiden auf der einen und die unterste auf der anderen (−0.96 : −1.29 : 1), in der dritten die mittlere gegenüber den beiden anderen (8.20 : −5.29 : 1): Die unterste bewegt sich nur ein Achtel so weit wie die oberste (0.122).",
+        "chain": "Kolodner (1955) zeigte für eine gleichmässige schwere Schnur, die um die Senkrechte dreht: Sie verlässt die Senkrechte, wo J₀ verschwindet. Mit n Kugeln liegt nx₁ über der Schranke der DLMF, die mit n gegen Kolodners Wert geht.",
+        "chain_numbers": "Eine gleichmässige Kette von 2.4 m verliesse die Senkrechte bei 23.2, 53.3 und 83.5 Umdrehungen pro Minute. Die drei Kugeln liegen 7 % und 5 % darunter und 0.4 % darüber; hundert Kugeln auf derselben Länge nur noch 0.25 % darunter. Ohne Kurbel und Luft hat die Schnur mit drei Kugeln zwischen der ersten und der zweiten kritischen Drehzahl genau eine Form neben der geraden, zwischen der zweiten und der dritten genau zwei, darüber drei, wie Kolodners Kette; ab 131 Umdrehungen pro Minute aber fünf.",
+        "follow": "Nahe einer kritischen Drehzahl gibt es drei Kreisformen: eine grosse, eine kleine und eine dazwischen, die nie hält. Dreht man langsam, behält die Schnur ihre Form, solange es sie gibt, und fällt erst dann auf die nächste übrige. Grosse Kreise reichen über ihre kritische Drehzahl hinaus, denn ein ausgeschwungenes Pendel braucht mehr Tempo – bis die Luft die Kugeln zu stark bremst und die Form endet.",
+        "follow_numbers": "Langsam hochgedreht fliegt die Schnur dieser Seite von 19.5 bis 23.5 Umdrehungen pro Minute einteilig aus, die unterste Kugel bis 54 cm weit; von 50 bis 56 zweiteilig, bis 28 cm; von 83 bis 89.5 dreiteilig, bis 26 cm. Hinuntergedreht kommt die dreiteilige Form erst bei 87, die zweiteilige bei 53.",
+        "power": "Der Zug am Motor ist das Gewicht der Kugeln, längs des obersten Stücks; die Leistung, die der Motor über die Kurbel hineingibt, nimmt die Luft wieder auf.",
+        "power_numbers": "In Ruhe zieht die Schnur mit 1.47 N am Motor, dem Gewicht der drei Kugeln. Zweiteilig bei 56 Umdrehungen pro Minute sind es 1.54 N, und der Motor gibt 53 mW an die Luft ab; dreiteilig bei 89.5 sind es 95 mW."
+      },
+      "computed": {
+        "system": "Gesucht sind die Kreisformen, die mit dem Motor umlaufen. Statt alle Kugeln zugleich zu suchen, gibt man den Kreis ρ der untersten vor und rechnet Stück für Stück hinauf bis zum Motor – das Schiessverfahren. Eine Kreisform ist ein ρ, bei dem man auf dem Kreis der Kurbel ankommt.",
+        "scan": "Wie weit man den Kreis der Kurbel verfehlt, wird auf 600 Zellen ausgewertet, nahe der Achse feiner; jeder Vorzeichenwechsel wird 52-mal halbiert. Weiter als a + L kann die unterste Kugel nicht draussen sein.",
+        "cost": "So kostet eine Drehzahl höchstens 601 + 12 · 53 = 1237 Durchgänge die Schnur hinauf, je drei Stücke, auch im ungünstigsten Fall – 52 Halbierungen je Form und ein Durchgang, sie festzuhalten: Mehr als zwölf Formen sucht der Rechner nicht, und zwei Formen, die näher beisammen liegen als eine Zelle, übersieht er. Die kritischen Drehzahlen sind die Eigenwerte der Matrix der Kette, mit 60 Halbierungen nach dem Vorzeichenzähler von Sturm gefunden.",
+        "follow": "Ändert die Drehzahl, folgt der Rechner der Form, in der die Schnur ist: in Schritten von 0.02 rad/s zur nächstgelegenen Form, zuerst unter den 20 Zellen um die bisherige, und erst wenn sie dort endet, unter allen. Der Browser rechnet dieselben Zeilen wie der Server.",
+        "checked": "Ob die Schnur eine Form auch behält, wurde nachgerechnet: Aus jeder Form, die langsames Hoch- und Hinunterdrehen durchläuft, wurde die Bewegung mit einem kleinen Stoss 20 s lang gerechnet. Bei einer bis drei Kugeln an Stücken von 0.5 bis 1.2 m blieb sie jedes Mal, die mittlere der drei Formen nie. Mit Tennisbällen oder einer längeren Kurbel nicht: Dort laufen grosse Formen weiter, als sie halten. Darum bietet die Seite nur diese an.",
+        "left_out": "Weggelassen: das Gewicht und die Steifigkeit der Schnur; die Grösse der Kugeln ausser im Luftwiderstand und ihr Drall; ein Beiwert, der sich mit der Geschwindigkeit ändert, und die Luft, welche die Kugeln mitreissen; ein Motor, der unter Last langsamer wird; die Übergänge selbst, die «unregelmässigen Schleifen» zwischen zwei Formen, und jede Bewegung, die nicht im Takt des Motors kreist."
+      },
+      "sweet": {
+        "trick": "Eine hängende Schnur mit Kugeln kann auf so viele Arten frei hin und her schwingen, wie sie Kugeln hat, jede mit eigener Frequenz: alle zusammen, die unterste gegen die oberen, die mittlere gegen die beiden anderen. Dreht der Motor gerade so schnell, wie eine dieser Schwingungen schwingt, schaukelt die kleine Kurbel sie auf, und die Schnur fliegt in genau dieser Form aus. Dazwischen bremst die Luft sie wieder ab.",
+        "numbers": "Für die Schnur dieser Seite liegen die drei Eigenfrequenzen bei 21.6, 50.6 und 83.9 Umdrehungen pro Minute – genau dort fliegen die Kugeln aus."
+      },
+      "symbols": {
+        "V": "senkrechter Teil des Zugs im i-ten Stück",
+        "g": "Fallbeschleunigung",
+        "m": "Masse einer Kugel",
+        "w": "Neigung des i-ten Stücks, komplex: waagrecht durch senkrecht",
+        "omega": "Winkelgeschwindigkeit des Motors",
+        "z": "Lage der j-ten Kugel in der drehenden Ebene, komplex",
+        "F": "Luftwiderstand der j-ten Kugel, komplex",
+        "k": "Luftwiderstand einer Kugel durch ihr Geschwindigkeitsquadrat",
+        "rho": "Dichte der Luft",
+        "cw": "Widerstandsbeiwert einer Kugel",
+        "d": "Durchmesser einer Kugel",
+        "h": "Höhe des i-ten Stücks",
+        "ell": "Länge eines Schnurstücks",
+        "z0": "oberes Ende der Schnur",
+        "a": "Radius der Kurbel",
+        "omega_k": "k-te kritische Winkelgeschwindigkeit",
+        "x": "k-te Nullstelle von Lₙ",
+        "L": "Laguerre-Polynom",
+        "n": "Zahl der Kugeln",
+        "q": "Ausschlag der j-ten Kugel, die unterste 1",
+        "Lc": "Länge der ganzen Schnur",
+        "sigma": "k-te Nullstelle der Besselfunktion J₀",
+        "J0": "Besselfunktion nullter Ordnung",
+        "T": "Zug am Motor",
+        "P": "Leistung, die der Motor an die Luft abgibt",
+        "r": "Kreis der j-ten Kugel",
+        "rho_j": "j-te Stelle, an der gerechnet wird",
+        "f": "wie weit man den Kreis der Kurbel verfehlt"
+      }
+    },
+    "checks": {
+      "cases": {
+        "whirl": {
+          "laguerre": {
+            "title": "Laguerre: 2.2576 rad/s",
+            "setting": "Die Schnur dieser Seite: drei Kugeln an je 0.8 m, bei 21.6 U/min.",
+            "reads": "Müller: N gleiche Massen im Abstand a = L/N; die Eigenfrequenzen mit Ω² = (a/g)ω² sind die Nullstellen von L_N (Gleichung 19).",
+            "why": "Prüft die erste kritische Drehzahl der Seite gegen die kleinste Nullstelle von L₃, von Hand: x³ − 9x² + 18x − 6 = 0 wird mit x = t + 3 zu t³ − 9t − 6 = 0, nach Viète x₁ = 0.415775; √(0.415775 · 9.80665/0.8) = 2.2576 rad/s, 21.56 U/min."
+          },
+          "third_mode": {
+            "title": "Die dritte Form: 0.1219",
+            "setting": "Die Schnur dieser Seite bei 83.9 U/min, der dritten kritischen Drehzahl.",
+            "reads": "Müller: Die Form ist q_j = L_{N−j}(ω²) (Gleichung 18). Phaeno: «Sometimes one of the balls is moving not at all.»",
+            "why": "Prüft die dritte Form: L₂(6.28995) = 1 − 12.580 + 19.781 = 8.2018, die unterste Kugel also 1/8.2018 = 0.1219 so weit draussen wie die oberste – die Kugel, die sich kaum bewegt."
+          },
+          "bound": {
+            "title": "Die Schranke der DLMF: 0.33 % darunter",
+            "setting": "Die Schnur dieser Seite bei 21.5 U/min, der Schranke.",
+            "reads": "DLMF 18.16.10: x_{n,1} > j²_{0,1}/ν mit ν = 4n + 2; das Verhältnis der beiden Seiten geht für grosse n gegen 1. MathWorld: j_{0,1} = 2.4048.",
+            "why": "Prüft die erste kritische Drehzahl gegen eine unabhängige Schranke: x₁ > 2.4048²/14 = 0.41308, also ω₁ > 2.2502 rad/s; die Seite liegt 0.33 % darüber, erlaubt 0.5 %. Mit vielen Kugeln wird daraus Kolodners Kette."
+          },
+          "kolodner": {
+            "title": "Hundert Kugeln: Kolodners Kette",
+            "setting": "Hundert Kugeln an je 2.4 cm, zusammen 2.4 m (die Seite zeigt ihre drei), bei 23.2 U/min.",
+            "reads": "Kolodner, wie Amore, Boyd und Márquez ihn zitieren: Die gleichmässige Schnur verlässt die Senkrechte bei ω²l/g = σₙ²/4, σₙ die Nullstellen von J₀; das sind die Eigenwerte des linearisierten Problems.",
+            "why": "Prüft, ob viele Kugeln zur gleichmässigen Kette werden: σ₁/2 · √(g/L) = 1.2024 · √(9.80665/2.4) = 2.4305 rad/s; hundert Kugeln liegen 0.25 % darunter, erlaubt 1 %."
+          },
+          "conical": {
+            "title": "Eine Kugel: das Kegelpendel, 0.7746 m",
+            "setting": "Eine Kugel an 0.8 m, ohne Kurbel und ohne Luft, bei 2·√(g/ℓ), 66.9 U/min (die Seite zeigt sie mit Kurbel und Luft).",
+            "reads": "T sin θ = mv²/r, T cos θ = mg; die Umlaufzeit t = 2π√(L cos θ/g).",
+            "why": "Prüft die Rechnung von unten nach oben am einfachsten Fall: Bei ω = 2√(g/L) ist cos θ = 1/4, der Kreis r = 0.8 m · √(15/16) = 0.7746 m."
+          },
+          "power": {
+            "title": "Kurbel und Luft: 6.75 mW",
+            "setting": "Die Schnur dieser Seite bei 50.6 U/min, der zweiten kritischen Drehzahl.",
+            "reads": "F = ½ρu²c_dA, für eine Kugel A = πr²; eine glatte Kugel hat c_d = 0.47 bei turbulenter Strömung.",
+            "why": "Hergeleitet: Im Gleichgewicht nimmt die Luft genau auf, was die Kurbel hineingibt. Ihr Ende läuft mit a·ω quer zur Kurbel, und das oberste Stück zieht es mit n·m·g·(y₀ − y₁)/h₁ quer zurück; die Kugeln verlieren k·ω³·r³. Beides gibt 6.75 mW.",
+            "step": "Keine Quelle gibt diese Bilanz. Im gleichmässigen Kreisen ändert sich der Drehimpuls um die Achse nicht: Das Drehmoment, mit dem das oberste Stück an der Kurbel zieht, a·n·m·g·(y₀ − y₁)/h₁, hebt die Drehmomente der Luft an den Kugeln, k·ω²·r³, auf; mal ω gibt beides die Leistung."
+          }
+        }
+      },
+      "symbols": {
+        "whirl_omega1": "erste kritische Winkelgeschwindigkeit",
+        "whirl_x1": "kleinste Nullstelle von L₃",
+        "whirl_L3": "Laguerre-Polynom dritten Grades",
+        "whirl_ell": "Länge eines Schnurstücks (Müllers a)",
+        "whirl_q13": "Ausschlag der obersten und der untersten Kugel",
+        "whirl_x3": "grösste Nullstelle von L₃",
+        "whirl_Ln": "Laguerre-Polynome",
+        "whirl_xn1": "kleinste Nullstelle von Lₙ",
+        "whirl_j01": "erste Nullstelle von J₀",
+        "whirl_nu": "Hilfsgrösse der DLMF",
+        "whirl_n": "Zahl der Kugeln",
+        "whirl_L": "Länge der Kette",
+        "whirl_sigma1": "erste Nullstelle von J₀",
+        "whirl_t": "Umlaufzeit",
+        "whirl_Lpend": "Länge des Pendels",
+        "whirl_theta": "Winkel der Schnur zur Senkrechten",
+        "whirl_omega": "Winkelgeschwindigkeit",
+        "whirl_r": "Kreis der Kugel",
+        "whirl_rho": "Dichte der Luft",
+        "whirl_cd": "Widerstandsbeiwert",
+        "whirl_A": "Querschnitt einer Kugel",
+        "whirl_d": "Durchmesser einer Kugel",
+        "whirl_rj": "Kreis der j-ten Kugel",
+        "whirl_a": "Radius der Kurbel",
+        "whirl_nm": "Zahl und Masse der Kugeln",
+        "whirl_y": "wie weit die erste Kugel hinter der Kurbel zurückbleibt",
+        "whirl_h1": "Höhe des obersten Stücks"
+      }
+    }
+  }
+}

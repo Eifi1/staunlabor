@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "mill": {
+      "top_view": "Le moulin vu d’en haut : l’arbre au milieu, deux roues sur leurs axes, la manivelle pour le tourner et le moment cinétique de chaque roue en flèche",
+      "side_view": "Une roue de côté, en travers de son axe : l’arbre, l’articulation, la roue sur son bout de piste et la balance dessous, avec les forces en flèches",
+      "at": {
+        "wheels": "Deux lourdes roues se tiennent debout sur une piste ronde. Chacune tourne sur un axe horizontal, et chaque axe est accroché à un arbre vertical par une articulation : la roue peut monter et descendre. C’est ainsi qu’est construit un moulin à meules verticales, de ceux qui écrasent noix, minerai ou vieux papiers.",
+        "turn": "Quand on tourne l’arbre, les roues roulent en cercle sur la piste. La piste repose sur des ressorts ; de combien elle s’enfonce montre la force avec laquelle les roues appuient – et cela dépend de leur vitesse."
+      },
+      "play": {
+        "title": "Le moulin",
+        "hint": "Démarrez le moulin, faites tourner la manivelle ou réglez la rotation de l’arbre. À l’arrêt, la balance n’indique que le poids de la roue.",
+        "rpm": "Rotation de l’arbre",
+        "rpm_unit": "tr/min",
+        "rpm_hint": "Tours par minute ; en dessous de zéro, l’arbre tourne dans l’autre sens.",
+        "radius": "Rayon de la roue",
+        "radius_hint": "De l’axe au bord de la roue.",
+        "track": "Distance à l’arbre",
+        "track_hint": "De l’arbre au milieu de la roue, là où elle repose sur la piste.",
+        "mass": "Masse d’une roue",
+        "mass_hint": "Change toutes les forces dans la même proportion, mais pas leur rapport au poids.",
+        "shape": "La roue",
+        "shapes": {
+          "disc": "Disque",
+          "ring": "Anneau"
+        },
+        "caption": "À gauche vu d’en haut, à droite une roue de côté. Les flèches du bas montrent avec quoi la roue appuie sur la piste – en gris son poids m·g, en couleur le surplus ΔN –, les flèches à l’articulation avec quoi l’axe tire sur l’arbre : de ΔN vers le haut et de F vers l’extérieur. L est le moment cinétique de chaque roue.",
+        "verdict": "À {{rpm}} tours par minute, la balance indique {{scale}} kg au lieu de {{mass}} kg : la roue appuie sur la piste {{share}} % plus fort qu’elle ne pèse. Tournée dans l’autre sens, exactement pareil.",
+        "verdict_still": "L’arbre à l’arrêt, la roue appuie sur la piste de son poids, pas plus. Tournez l’arbre, dans un sens ou dans l’autre.",
+        "scale": "Balance"
+      },
+      "figures": {
+        "scale": "La balance indique",
+        "extra": "En plus du poids",
+        "spin": "Rotation de la roue",
+        "torque": "Couple gyroscopique",
+        "pull": "Traction vers le centre",
+        "lift": "Traction sur l’arbre, vers le haut",
+        "twice": "Double du poids dès"
+      },
+      "chart": {
+        "hint": "La force avec laquelle la roue appuie sur la piste, selon la rotation de l’arbre dans les deux sens ; la ligne en tirets est son poids, le point le moulin maintenant.",
+        "press": "Appui sur la piste",
+        "rpm": "Rotation de l’arbre",
+        "weight": "Poids",
+        "now": "maintenant"
+      },
+      "model": {
+        "intro": "Une roue qui roule tourne autour de son axe. L’arbre fait tourner l’axe en cercle, donc la direction autour de laquelle la roue tourne tourne aussi – et il faut pour cela un couple.",
+        "rolling": "La roue roule sans glisser : son milieu parcourt le cercle à Ω·R, le point sur la piste reste immobile. Elle tourne donc R/a fois plus vite que l’arbre.",
+        "spin": "Le moment cinétique de la roue est le long de son axe et pointe vers l’arbre. Un disque plein a autour de son axe le moment d’inertie ½·m·a², un anneau mince, toute sa masse au bord, le double : k vaut ½ ou 1.",
+        "torque": "L’arbre tourne l’axe et avec lui le moment cinétique : sa direction change de Ω chaque seconde. Cela exige un couple L·Ω autour de la ligne horizontale qui passe par l’articulation, en travers de l’axe.",
+        "press": "Autour de cette ligne, l’articulation laisse l’axe basculer librement ; elle ne peut donner aucun couple. Le poids fait tourner la roue vers le bas, la piste pousse contre. Le couple qui manque, seule la piste peut le fournir : elle pousse de ΔN en plus, au bras de levier R – et R se simplifie.",
+        "hinge": "Pour que la roue parcoure le cercle, l’axe la tire vers le centre avec F. Et comme rien ne monte ni ne descend, l’articulation retient l’axe vers le bas avec ΔN : la balance indique plus, l’arbre est soulevé d’autant, et le moulin entier ne pèse pas plus.",
+        "numbers": "Dans ce montage, la roue tourne {{spin}} fois par minute. Son moment cinétique vaut {{momentum}} kg·m²/s, l’arbre le tourne avec {{torque}} N·m, et au bras de levier de {{track}} m cela fait {{extra}} kN de plus sur la piste.",
+        "left_out": "Omis : la largeur de la roue – un cylindre large ne peut pas rouler sur un cercle sans glisser en travers, et c’est justement ce qui broie la matière –, la masse de l’axe, la résistance au roulement, l’air, la souplesse de la piste et l’inclinaison de l’axe qu’elle entraîne. La rotation est régulière. Chaque roue a sa propre articulation : deux roues sur un même axe rigide traversant l’arbre annuleraient leurs couples dans l’axe, qui ne ferait que fléchir."
+      },
+      "symbols": {
+        "omega": "la rotation de la roue autour de son axe",
+        "Omega": "la rotation de l’arbre",
+        "R": "la distance du milieu de la roue à l’arbre",
+        "a": "le rayon de la roue",
+        "L": "le moment cinétique de la roue",
+        "Is": "le moment d’inertie de la roue autour de son axe",
+        "k": "½ pour le disque, 1 pour l’anneau",
+        "m": "la masse de la roue",
+        "M": "le couple qui tourne la direction du moment cinétique",
+        "dN": "l’appui sur la piste au-delà du poids",
+        "F": "la traction de l’axe vers le centre",
+        "g": "l’accélération de la pesanteur",
+        "Omega2": "la rotation de l’arbre à laquelle la roue appuie du double de son poids",
+        "phi": "l’angle de l’arbre",
+        "psi": "l’angle de la roue autour de son axe",
+        "dt": "la durée d’une image"
+      },
+      "sweet": {
+        "ratio": "Divisez le surplus par le poids : la masse et la distance à l’arbre disparaissent. Il reste le rayon de la roue et la rotation, au carré – c’est pourquoi le moulin appuie exactement autant dans l’autre sens.",
+        "formula": "Le surplus rapporté au poids : pour le disque, moitié moins que pour l’anneau.",
+        "numbers": "À {{rpm}} tours par minute, un disque de {{radius}} m de rayon appuie {{disc}} % de plus qu’il ne pèse, un anneau de même taille {{ring}} % – le double, car toute sa masse est au bord.",
+        "twice_formula": "La vitesse à laquelle l’arbre doit tourner pour que la roue appuie du double de son poids.",
+        "twice": "Le disque appuie du double de son poids dès {{disc}} tours par minute, l’anneau dès {{ring}}. Les grandes roues en demandent moins : la rotation baisse comme la racine carrée du rayon.",
+        "magnus": "Un exemple tiré du livre de Kurt Magnus sur les gyroscopes (1971) : une roue de 20 cm de rayon, menée en cercle 100 fois par minute, appuie sur la piste en plus de son poids d’une force déjà supérieure à celui-ci – {{share}} % de plus.",
+        "chart_hint": "La rotation pour le double du poids selon le rayon de la roue, pour le disque et l’anneau ; le point est la roue maintenant."
+      },
+      "computed": {
+        "system": "Il n’y a ici aucune équation différentielle à résoudre : pour une rotation régulière, chaque force est une formule fermée. À chaque image, le dessin fait avancer l’arbre de Ω·Δt et la roue de ω·Δt autour de son axe :",
+        "step": "L’angle de l’arbre et celui de la roue après une image.",
+        "hand": "Quand on tire la manivelle, l’angle de l’arbre suit la main, et la rotation est ce que la main a tenu à peu près pendant le dernier quart de seconde.",
+        "check": "Les mêmes formules se trouvent en Python (dans le moteur de calcul) et dans le navigateur ; les deux doivent donner les mêmes nombres."
+      }
+    },
+    "checks": {
+      "cases": {
+        "mill": {
+          "spin": {
+            "title": "La vitesse à laquelle la roue roule",
+            "setting": "Le moulin de la page : un disque de 50 cm de rayon et d’une tonne, à 80 cm de l’arbre, 30 tours par minute.",
+            "reads": "Si la roue roule sans glisser, son milieu va à Ω·R et son bord sur la piste reste immobile : ω = Ω·R/a.",
+            "why": "Vérifie le nombre sur lequel repose tout le reste : 5,03 par seconde, 48 tours par minute."
+          },
+          "magnus": {
+            "title": "L’exemple de Magnus",
+            "setting": "Un disque de 20 cm de rayon, 100 tours par minute.",
+            "reads": "Pour un disque plein, le surplus rapporté au poids vaut a·Ω²/(2g), quelles que soient la distance à l’arbre et la masse.",
+            "why": "Vérifie le surplus contre un exemple de la littérature : 1,118 fois le poids, donc plus que le poids, comme le dit la source."
+          },
+          "twice": {
+            "title": "Du double du poids",
+            "setting": "Le disque de la page, tourné si vite qu’il appuie du double de son poids.",
+            "reads": "Quand la piste pousse du double du poids, le surplus donne au bras de levier tout juste m·g·R ; avec L·Ω = ½·m·a·R·Ω², il vient Ω = √(2g/a).",
+            "why": "Vérifie la rotation que la page donne pour le double du poids : 59,81 tours par minute."
+          },
+          "ring": {
+            "title": "Un anneau au lieu d’un disque",
+            "setting": "Le moulin de la page avec un anneau mince de même masse et de même taille.",
+            "reads": "Dans l’anneau, toute la masse est au bord : son moment d’inertie vaut m·a², le double de celui du disque, et le surplus aussi.",
+            "why": "Vérifie le surplus de l’anneau : 0,5032 fois le poids, le double de celui du disque.",
+            "step": "La première source donne N = C·ψ̇²/r pour une roue de moment d’inertie C autour de son axe ; on y met le C = m·r² de l’anneau mince de la deuxième, divisé par G = m·g."
+          },
+          "couple": {
+            "title": "L’articulation retient l’axe vers le bas",
+            "setting": "Le moulin de la page.",
+            "reads": "L’arbre tourne le moment cinétique L à Ω : il faut pour cela le couple Ω·L. La piste et l’articulation le fournissent comme couple de forces au bras de levier R : la piste pousse de ΔN en plus, l’articulation tire de ΔN vers le bas.",
+            "why": "Vérifie que le surplus sur la piste et la traction de l’articulation correspondent au couple gyroscopique par le bras de levier R : 2467 N.",
+            "step": "Le τ = Ω × L de Tatum vaut pour tout moment cinétique qu’une rotation Ω emporte ; ici L = I·ω avec le I = ½·m·a² du disque (troisième source) et ω tiré du roulement (quatrième). Que l’articulation ne donne aucun couple et tire vers le bas, la deuxième le dit ; le couple de forces au bras de levier R est le seul pas."
+          },
+          "pull": {
+            "title": "La traction vers le centre",
+            "setting": "Le moulin de la page : une tonne, à 80 cm de l’arbre, 30 tours par minute.",
+            "reads": "Le milieu de la roue parcourt un cercle : il faut pour cela la force centripète m·R·Ω², et l’axe la fournit.",
+            "why": "Vérifie la traction que la page indique : 7896 N."
+          }
+        }
+      },
+      "symbols": {
+        "mill_omega": "la rotation de la roue autour de son axe",
+        "mill_Omega": "la rotation de l’arbre",
+        "mill_R": "la distance du milieu de la roue à l’arbre",
+        "mill_a": "le rayon de la roue",
+        "mill_dN": "l’appui sur la piste au-delà du poids",
+        "mill_m": "la masse de la roue",
+        "mill_Omega2": "la rotation de l’arbre à laquelle la roue appuie du double de son poids",
+        "mill_Is_ring": "le moment d’inertie de l’anneau mince autour de son axe",
+        "mill_Is": "le moment d’inertie du disque autour de son axe",
+        "mill_hold": "le surplus sur la piste et la traction de l’articulation vers le bas",
+        "mill_L": "le moment cinétique de la roue",
+        "mill_F": "la traction de l’axe vers le centre"
+      }
+    }
+  }
+}

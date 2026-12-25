@@ -1,0 +1,128 @@
+{
+  "experiments": {
+    "waterwheel": {
+      "at": {
+        "wheel": "Egy kerék körül alul lyukas vödrök lógnak. Felül víz folyik beléjük, alul kicsöpög. Ha kinyitják a csapot, a felső vödör elnehezül, a kerék elbillen és forogni kezd.",
+        "never": "Hol sokáig az egyik irányba forog, lassul, megáll, aztán a másikba fordul – hogy mikor és hányszor, annak nincs üteme. Sosem ismétli önmagát."
+      },
+      "views": {
+        "wheel": "A vízkerék a vödreivel, fent a csap",
+        "butterfly": "A kerék útja az állapotai terében: a forgása a víz eloszlásának magassága ellenében – Lorenz pillangója",
+        "wheel_caption": "A kerék",
+        "butterfly_caption": "Lorenz pillangója",
+        "axes": "Tengelyek",
+        "axes_low": "a víz inkább lent",
+        "axes_high": "a víz inkább fent",
+        "axes_ccw": "az óramutatóval ellentétesen",
+        "axes_cw": "az óramutató irányába",
+        "axes_steady": "Itt a kerék egyenletesen forogna"
+      },
+      "play": {
+        "title": "A csap kinyitása",
+        "hint": "Állítsa a csapot kevés, több, majd sok vízre, és figyelje meg, mit csinál a kerék minden esetben.",
+        "tap": "Csap",
+        "tap_hint": "ρ: mennyi víz folyik be, a szivárgáshoz és a fékhez mérve.",
+        "brake": "Fék",
+        "brake_hint": "σ: mennyire fékez a tengely, a kerék tehetetlenségéhez és a szivárgáshoz mérve.",
+        "turn_hint": "Vagy forgassa el egérrel vagy ujjal a csap karját és a tengelyen lévő gombot, a féket. Elengedéskor a kerék elölről indul.",
+        "regime_still": "Túl kevés víz: a szivárgás elviszi, mielőtt a felső vödör elég nehéz lenne. A kerék áll.",
+        "regime_steady": "A kerék egyenletesen forog az egyik irányba – hogy melyikbe, az első kis lökés dönti el.",
+        "regime_chaotic": "Káosz: a kerék nem talál egyenletes forgásba. Irányt vált, anélkül hogy mintát követne.",
+        "regime_pattern": "A kerék újra meg újra irányt vált, de rögzített, ismétlődő minta szerint.",
+        "regime_starting": "A kerék itt 200 másodperc alatt még nem talál egyenletes járásba.",
+        "rate": "A kerék fordulatszáma",
+        "rpm": "ford./perc",
+        "hopf": "Nyugtalan ettől a csaptól"
+      },
+      "model": {
+        "intro": "Az számít, hogyan oszlik el a víz a kerék körül – pontosabban, milyen messze van a súlypontja oldalt a tengelytől, és fölötte vagy alatta. Ezzel és a kerék forgásával három egyenlet írható fel.",
+        "wheel": "A víz eloszlása a kerékkel együtt forog, felül víz folyik be, mindenhol szivárog; a nehézségi erő forgatja a kereket, ha a víz oldalt van, és a tengely fékez.",
+        "lorenz": "Az időt a szivárgás egységeiben mérve és alkalmasan skálázva ezek pontosan Lorenz egyenletei, amelyeket 1963-ban a levegő áramlásának egy modelljéből kapott – b = 1-gyel 8/3 helyett.",
+        "hopf": "E befolyás fölött már az egyenletes forgás sem stabil: a kerék újra meg újra irányt vált, többnyire kaotikusan, egyes befolyásoknál rögzített minta szerint. Már e határ alatt is kaotikus maradhat nyugalomból indulva, noha az egyenletes forgás megmaradna."
+      },
+      "symbols": {
+        "ab": "hogyan oszlik el a víz: oldalra, és fent kontra lent",
+        "omega": "a kerék forgása",
+        "k": "milyen gyorsan szivárognak a vödrök",
+        "q": "mennyi víz folyik be felül",
+        "nu": "a tengely fékje",
+        "i": "a kerék tehetetlenségi nyomatéka",
+        "r": "a kerék sugara",
+        "x": "a forgás a szivárgás egységeiben",
+        "yz": "a víz súlypontjának helye, skálázva",
+        "sigma": "a fék a tehetetlenséghez és a szivárgáshoz mérve",
+        "rho": "a befolyás a fékhez és a szivárgáshoz mérve"
+      },
+      "sweet": {
+        "lorenz": "A kerék forgása 200 másodpercen át. Lorenz 1963-ban egyszerű időjárásmodellt keresett, és megtalálta ezt a három egyenletet – meg azt, hogy az apró kezdeti különbségek rövid idő alatt értéktelenné teszik az előrejelzést. A vízkerék ez a modell, kézzelfoghatóan.",
+        "chaotic": "200 másodperc alatt a kerék itt {{reversals}}-szor fordul vissza, sosem azonos ütemben.",
+        "pattern": "200 másodperc alatt a kerék itt {{reversals}}-szor fordul vissza, beindulás után rögzített ütemben: a váltások közti szünetek ismétlődnek. A káosz határa fölött is vannak ilyen befolyások.",
+        "starting": "A kerék itt 200 másodperc alatt még nem talál egyenletes járásba: hogy később megnyugszik-e, ez az idő nem mutatja meg.",
+        "steady": "Ennél a befolyásnál a kerék beindulás után egyenletesen forog, percenként {{rpm}} fordulattal.",
+        "still": "Ennél a befolyásnál a kerék áll."
+      },
+      "chart": {
+        "time": "Idő"
+      },
+      "computed": {
+        "system": "Három elsőrendű egyenlet, Lorenz egyenletei, a Runge–Kutta-módszerrel a szivárgási idő századrészének lépéseiben. Visszaszámolva megadják a kerék forgását, és hogy mennyire tele van minden vödör. A teszt a kerék saját egyenleteit másodpercekben számolja, és ugyanezeket a számokat kapja.",
+        "tau": "az idő a szivárgás egységeiben"
+      }
+    },
+    "checks": {
+      "cases": {
+        "waterwheel": {
+          "start": {
+            "title": "Az első lökés növekszik",
+            "setting": "Csap ρ = 28, fék σ = 10, ahogy az oldal megnyílik: a kerék állásból, felül tele, egy leheletnyit meglökve; 1,5 s és 2,5 s között mérve.",
+            "reads": "Állásból egy kis lökés az álló kerék egyenleteinek nagyobbik sajátértéke szerint nő, amely 1/K szivárgási időre vetítve (−1 − σ + √((1 − σ)² + 4ρσ))/2.",
+            "why": "A csapot és a féket ellenőrzi az időléptető ciklusban, amíg a kerék még szinte áll: másodpercenként 2,37, a lökés 0,29 s-onként megduplázódik. A 3 · 10⁻⁵ eltérés nagyrészt a második, lecsengő részből adódik, amely 1,5 s után még nem tűnt el teljesen."
+          },
+          "steady": {
+            "title": "Kevés víz: egyenletes forgás",
+            "setting": "Csap ρ = 5, fék σ = 10; a kerék állásból indul, az oldalon látható 200 s végén leolvasva.",
+            "reads": "ρ = 1 fölött a kerék egyenletesen foroghat, x = √(b(ρ − 1)) forgással a szivárgás egységeiben; a vízkeréknél b = 1.",
+            "why": "A nemlineáris tagokat és a kerék b-jét ellenőrzi: 3,82 ford./perc. Lorenz levegőre vonatkozó b = 8/3 értékével 6,24 ford./perc lenne.",
+            "step": "Az első forrás bármely b-re megadja Lorenz egyenleteinek egyenletes forgását; hogy a vízkeréknél b = 1, az a másodikban áll. Vissza a kerékre: a forgás Ω = K·x, egy fordulat 2π."
+          },
+          "threshold": {
+            "title": "A káosz határa",
+            "setting": "Fék σ = 15 a 10 helyett; a „Nyugtalan ettől a csaptól” mezőről leolvasva.",
+            "reads": "ρ_H = σ(σ + b + 3)/(σ − b − 1) fölött már az egyenletes forgás sem stabil.",
+            "why": "Az oldal által megadott határt ellenőrzi, a kerék b-jével: 21,9 σ = 15 mellett. Lorenz b = 8/3 értékével 27,4 állna ott.",
+            "step": "Az első két forrás bármely b-re megadja a határt; ebbe a vízkerék b = 1 értéke kerül, a harmadik forrásból."
+          },
+          "volume": {
+            "title": "Az állapotok egy térfogata összezsugorodik",
+            "setting": "Csap ρ = 28, fék σ = 10: állapotok egy parányi, 2 · 10⁻⁵ széles doboza a kerék 20 s utáni állapota körül, további 2,5 s-ig számolva, ahogy az oldalon.",
+            "reads": "Lorenz egyenletei az állapotok minden térfogatát ugyanolyan gyorsan húzzák össze, e^(−(σ + 1 + b)·K·t) szerint, bárhol tart is éppen a kerék.",
+            "why": "Egyszerre ellenőrzi a három csillapítást, a féket, a szivárgást és a kerék b-jét, a káosz kellős közepén: 2,5 s után a térfogat 0,248 %-a marad meg. A 2 · 10⁻⁵ eltérés a Runge–Kutta-módszer hibája erre az 50 lépésre.",
+            "step": "A források bármely b-re megadják a zsugorodást, Lorenz τ idejében; ebbe a vízkerék b = 1 értéke kerül a harmadik forrásból, valamint τ = K·t."
+          },
+          "wheel": {
+            "title": "A kerék saját egyenletei",
+            "setting": "Csap ρ = 28, fék σ = 10, ahogy az oldal megnyílik; 12 s után leolvasva, az első két irányváltás után.",
+            "reads": "A víz eloszlása a kerékkel együtt forog, felül víz folyik be, mindenhol szivárog; a nehézségi erő forgatja a kereket, a tengely fékez. Itt másodpercekben számolva, egy 0,5 m sugarú kerékre és 1 N·m·s-os fékre.",
+            "why": "Azt ellenőrzi, hogy Lorenz egyenletei b = 1-gyel maga a kerék, a fordulatokra való átszámítással együtt: 12 s után 19,04 ford./perc. Bármely más sugár és más fék ugyanazzal a σ-val és ρ-val ugyanezt a számot adja.",
+            "step": "A forrás a féket κ + Q_tot·R² alakban, a megdöntött kerékre ható nehézségi erőt g·sin α alakban írja; itt ezek neve ν és g. A tehetetlenség és a befolyás σ = ν/(K·I)-ből és ρ = π·g·r·q/(ν·K²)-ből következik."
+          }
+        }
+      },
+      "symbols": {
+        "wheel_growth": "a lökés növekedési üteme",
+        "wheel_leak": "a vödrök szivárgási üteme, másodpercenként 0,2",
+        "wheel_sigma": "a fék a tehetetlenséghez és a szivárgáshoz mérve, ν/(K·I)",
+        "wheel_rho": "a csap: a befolyás a fékhez és a szivárgáshoz mérve, π·g·r·q/(ν·K²)",
+        "wheel_b": "Lorenz harmadik paramétere; a vízkeréknél 1",
+        "wheel_rpm": "a kerék fordulatszáma",
+        "wheel_rhoH": "a csapállás, amely fölött az egyenletes forgás már nem stabil",
+        "wheel_volume": "állapotok egy kis dobozának térfogata",
+        "wheel_ab": "hogyan oszlik el a víz: oldalra, és fent kontra lent",
+        "wheel_rate": "a kerék forgása",
+        "wheel_inflow": "befolyás felül",
+        "wheel_nu": "a tengely fékje",
+        "wheel_radius": "a kerék sugara"
+      }
+    }
+  }
+}

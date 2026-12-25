@@ -1,0 +1,191 @@
+{
+  "experiments": {
+    "vacuum": {
+      "at": {
+        "jar": "Unter einer Glasglocke läutet eine elektrische Klingel, gut zu hören. Eine Pumpe saugt die Luft ab, und das Läuten wird leiser und leiser, bis man es kaum mehr hört – dabei sieht man den Hammer weiter auf die Schale schlagen. Strömt die Luft zurück, ist es wieder laut.",
+        "boyle": "Robert Boyle hängte um 1660 eine Taschenuhr an einem Faden in seine Glasglocke. Leergepumpt hörte niemand mehr ihr Ticken, nicht einmal mit dem Ohr am Glas, und doch lief der Sekundenzeiger weiter. Eine Glocke, die ein Stab gegen das Glas stemmte, klang dagegen kaum leiser.",
+        "here": "Hier pumpen Sie selbst, wählen, worauf die Klingel steht, und sehen, wie weit man sie noch hört."
+      },
+      "view_scene": "Die Glasglocke im Schnitt, mit der Klingel auf ihrem Halter, der Luft und dem Schall",
+      "view_chart": "Wie laut die Klingel draussen ist, über dem Druck in der Glocke",
+      "view_trick": "Was die Klingel in die Luft abgibt, was das Glas durchlässt und die Dämpfung in der Luft, über dem Druck",
+      "scene": {
+        "pressure": "Druck",
+        "heard": "zu hören bis",
+        "pump": "Pumpe"
+      },
+      "play": {
+        "title": "Abpumpen und hinhören",
+        "hint": "Lassen Sie die Pumpe laufen: Die Klingel wird leiser, der Hammer schlägt weiter. Wählen Sie, worauf sie steht, oder stellen Sie den Druck direkt ein. Lassen Sie die Luft wieder hinein, ist sie wieder laut.",
+        "vent": "Luft einlassen",
+        "mount": "Die Klingel steht",
+        "mount_foam": "auf Schaumstoff",
+        "mount_stick": "auf einem Stab am Glas",
+        "pressure": "Luft in der Glocke",
+        "pressure_hint": "Der Druck, der noch in der Glocke ist, von voller Luft (101 325 Pa) bis 0.1 Pa. Die Marken: ein Zehntel und ein Hundertstel der vollen Luft.",
+        "sound_hint": "Ein Ton von 2 kHz, so laut, wie die Klingel draussen noch zu hören ist.",
+        "caption": "Die Glasglocke im Schnitt, stark vereinfacht: die Klingel mit ihrem Hammer auf dem Halter, die verbliebene Luft als Punkte (einer für jedes Neunzigstel der vollen Luft), der Schall innen und aussen so kräftig gezeichnet, wie er ist.",
+        "level": "Gegenüber voller Luft",
+        "heard": "Zu hören bis",
+        "air": "Durch die Luft",
+        "mount_tile": "Durch den Halter",
+        "impedance": "Impedanz der Luft",
+        "speed": "Schallgeschwindigkeit",
+        "glass": "Das Glas hält zurück",
+        "loss": "Dämpfung in der Luft",
+        "free_path": "Freie Weglänge",
+        "crossing": "Halter trägt mehr ab",
+        "status": {
+          "full": "Volle Luft: Die Klingel ist bis {{r}} weit zu hören.",
+          "pumped": "Noch {{p}}: {{db}} dB leiser als bei voller Luft, zu hören bis {{r}}.",
+          "floor": "Noch {{p}}: Der Halter trägt jetzt mehr Schall nach aussen als die Luft – viel leiser als {{db}} dB wird die Klingel nicht mehr. Zu hören bis {{r}}.",
+          "rarefied": "Unter {{pc}} ist die Luft für diesen Ton kein zusammenhängendes Gas mehr; dort zeichnet die Seite den Weg durch die Luft gestrichelt."
+        }
+      },
+      "chart": {
+        "caption": "Wie laut die Klingel draussen ist, gegenüber voller Luft, über dem Druck in der Glocke, von links nach rechts abgepumpt: durch die Luft allein (dünn), durch den Halter allein (gestrichelt) und beides zusammen (dick); grau, wo die Luft kein zusammenhängendes Gas mehr ist. Der Punkt ist der jetzige Druck.",
+        "axis_pressure": "Druck in Pa",
+        "axis_level": "Pegel in dB",
+        "air_line": "Luft",
+        "mount_line": "Halter",
+        "rarefied": "kein Kontinuum"
+      },
+      "trick": {
+        "caption": "Was das Abpumpen kostet: was die Klingel in die Luft abgibt (10 dB pro Zehntel), was das Glas davon nach aussen lässt (nochmals 10 dB), die Dämpfung in der Luft selbst und alles zusammen; grau, wo die Luft kein zusammenhängendes Gas mehr ist.",
+        "bell": "Klingel → Luft",
+        "glass": "Luft → Glas → aussen",
+        "loss": "Dämpfung",
+        "both": "zusammen"
+      },
+      "model": {
+        "intro": "Pumpt man ab, wird die Luft dünner, aber nicht langsamer: Druck und Dichte sinken gemeinsam, und die Schallgeschwindigkeit hängt nur von ihrem Verhältnis ab. Was sinkt, ist die Impedanz der Luft: wie stark sie zurückdrückt, wenn man sie anstösst.",
+        "air": "Die Dichte der Luft sinkt mit dem Druck, die Schallgeschwindigkeit nicht. Ihr Produkt, die Impedanz, sinkt darum wie der Druck.",
+        "air_numbers": "Bei voller Luft und 20 °C sind es 1.204 kg/m³ und 343.2 m/s, eine Impedanz von 413 Pa·s/m; bei einem Zehntel der Luft 41.3 Pa·s/m, bei denselben 343.2 m/s.",
+        "bell": "Die Klingel: Ihr Metall schwingt so, wie der Hammer es anstösst, gleich welche Luft es umgibt. Bewegt es sich mit der Schnelle v, drückt es auf die Luft mit z·v und gibt die Leistung A·z·v² ab: den Anteil z/z₀ dessen, was es bei voller Luft abgibt.",
+        "glass": "Das Glas, eine dünne Wand zwischen der dünnen Luft innen und der vollen Luft aussen, lässt den Anteil τ des Schalls durch, der es trifft (hergeleitet aus Tiwaris Durchgang durch drei Medien, für eine dünne Wand). Weil ω·M viel grösser ist als z₀, sinkt auch τ wie z.",
+        "glass_numbers": "6 mm Glas wiegen 15.1 kg/m²; bei den 2 kHz der Klingel ist ω·M 230-mal so gross wie 2·z₀. Senkrecht getroffen hält das Glas bei voller Luft 47.2 dB zurück, bei einem Zehntel der Luft 57.2 dB. Hauksbee fand schon 1705, das Glas zwischen Glocke und Ohr sei ein grosses Hindernis für den Klang.",
+        "together": "Beides zusammen: Was draussen ankommt, sinkt wie das Quadrat des Drucks, 20 dB für jedes Zehntel; dazu kommt die Dämpfung in der Luft selbst.",
+        "together_numbers": "Ein Zehntel der Luft: 20.0 dB leiser; ein Hundertstel: 40.0 dB. Wer die Klingel bei voller Luft bis 27.4 m weit hört, hört sie bei einem Zehntel der Luft noch bis 2.7 m.",
+        "hauksbee": "Francis Hauksbee pumpte 1705 umgekehrt Luft in ein Messinggefäss mit einer Glocke: Ohne zusätzliche Luft hörte man sie auf freiem Feld 30 Yards weit, mit doppelter Luft 60, mit dreifacher 90 Yards. Der Schalldruck draussen wächst wie die Luft drinnen und nimmt mit dem Abstand wie 1/r ab: dasselbe Gesetz, von der anderen Seite gelesen.",
+        "loss": "Die Luft dämpft den Schall auch selbst, durch innere Reibung und Wärmeleitung, und zwar umso stärker, je dünner sie ist. ISO 9613-1 gibt dafür einen Anteil, der mit f² wächst und mit dem Druck fällt; die Seite rechnet ihn über die 10 cm von der Klingel zum Glas.",
+        "loss_numbers": "Bei voller Luft sind das 0.00006 dB, bei 100 Pa 0.06 dB, bei 10 Pa 0.65 dB. Die Norm verbürgt ihre Formel bis 10 Hz/Pa, für die Klingel also bis 200 Pa; darunter ist es die Dämpfung eines zusammenhängenden Gases, weitergerechnet.",
+        "rarefied": "Wann ist die Luft kein zusammenhängendes Gas mehr? Wenn die Moleküle zwischen zwei Stössen so weit fliegen, dass der Ton sie kaum mehr mitnimmt. Fischer und Marques messen das am Verdünnungsparameter R: Für grosse R stimmt die Rechnung des zusammenhängenden Gases mit Greenspans Messungen überein, zwischen R = 1 und 10 dämpft sie rund 23 % zu stark, darunter stimmt sie nur noch ungefähr.",
+        "rarefied_numbers": "Für den 2-kHz-Ton der Klingel ist R = 10 bei 2.3 Pa. Die freie Weglänge ist dann 2.9 mm, die Wellenlänge 17.2 cm, 59-mal so lang; bei voller Luft sind es 65 nm, bei einem Zehntausendstel der Luft 0.65 mm. Darunter zeichnet die Seite den Weg durch die Luft gestrichelt.",
+        "mount": "Der Halter: Was die Klingel über ihn an Glas und Sockel weitergibt, hängt nicht von der Luft drinnen ab. Ein steifer Stab gibt alles weiter. Auf weichem Schaumstoff ist die Klingel eine Masse auf einer Feder: Weit über ihrer Eigenfrequenz gibt sie nur den Anteil α₄ ihres Schüttelns weiter.",
+        "mount_numbers": "Für den Stab nimmt die Seite an, er trage so viel nach aussen wie die volle Luft, wie bei Boyles Glocke, die abgepumpt kaum leiser wurde: Die Klingel wird nur 3.0 dB leiser und ist bis 19.4 m zu hören. Der Schaumstoff, angenommen mit 25 Hz Eigenfrequenz und Dämpfung 0.1, gibt bei 2 kHz 0.0025 weiter, 52.0 dB unter voller Luft: Unter 255 Pa trägt er mehr als die Luft, und die Klingel bleibt bis 6.9 cm zu hören."
+      },
+      "computed": {
+        "system": "Das Ganze ist eine Kette von Anteilen, keine Bewegung: Was draussen ankommt, ist die Summe zweier Wege, durch die Luft und durch den Halter, beide gegenüber voller Luft gerechnet und als Leistungen addiert.",
+        "whole": "Der Pegel draussen gegenüber voller Luft: der Weg durch die Luft und der durch den Halter, als Leistungen addiert, P_m = 1 für den Stab und α₄² für den Schaumstoff. Wie weit man die Klingel hört, sinkt mit dem Schalldruck, von Hauksbees 30 Yards bei voller Luft aus.",
+        "solved": "Nichts wird Schritt für Schritt simuliert: Jeder Druck gibt seine Zahlen aus geschlossenen Formeln; wo der Halter mehr trägt als die Luft, findet die Seite durch Halbieren im Logarithmus des Drucks. Die Pumpe der Seite senkt den Druck gleichmässig in Zehnerschritten; das ist nur die Darstellung, keine gerechnete Pumpe.",
+        "left_out": "Weggelassen: der Nachhall in der Glocke – der Schall trifft hier einmal aufs Glas, und dass die Wände ihn mit dünner werdender Luft stärker schlucken, rechnet die Seite nicht; das Glas als flache Wand, senkrecht getroffen, ohne Eigenschwingungen und ohne den Sockel als eigenen Weg; der Ton als eine einzige Frequenz, ohne Obertöne und ohne das Rasseln des Hammers; das Abkühlen beim Abpumpen. Angenommen sind die 2 kHz der Klingel, ihre 10 cm bis zum Glas, die 6 mm Glas, der Schaumstoff und der Stab. Hauksbees «kleinen, schrillen Ton» der letzten Reste erklärt dieses Modell nicht."
+      },
+      "sweet": {
+        "trick": "Die dünne Luft trägt den Schall noch gut weiter, die Schallgeschwindigkeit hängt gar nicht vom Druck ab. Aber die Klingel kann dünne Luft kaum anstossen, und dünne Luft kann das Glas kaum anstossen. Jedes Zehntel der Luft kostet darum zweimal 10 dB: einmal an der Klingel, einmal am Glas.",
+        "numbers": "Mit einem Zehntel der Luft ist die Klingel 20 dB leiser, mit einem Hundertstel 40 dB. Die Dämpfung in der Luft selbst zählt erst bei einigen Pa: Bei 2.3 Pa, wo die Luft für den Ton der Klingel kein zusammenhängendes Gas mehr ist, nimmt sie auf den 10 cm bis zum Glas 2.8 dB weg – die beiden Übergänge kosten dort 93 dB."
+      },
+      "symbols": {
+        "rho": "Dichte der Luft in der Glocke",
+        "p": "Druck in der Glocke",
+        "Rs": "spezifische Gaskonstante trockener Luft",
+        "T": "Temperatur, 20 °C",
+        "c": "Schallgeschwindigkeit",
+        "gamma": "Verhältnis der Wärmekapazitäten der Luft, 7/5",
+        "z": "Impedanz der Luft in der Glocke",
+        "pb": "Schalldruck vor dem schwingenden Metall",
+        "v": "Schnelle des schwingenden Metalls",
+        "P": "Leistung, die die Klingel in die Luft abgibt",
+        "A": "schwingende Fläche der Klingel",
+        "full": "dasselbe bei voller Luft",
+        "tau": "Anteil des Schalls, den das Glas nach aussen lässt",
+        "omega": "Kreisfrequenz des Tons, 2π·f",
+        "M": "Masse des Glases pro Quadratmeter",
+        "Lair": "Pegel auf dem Weg durch die Luft, gegenüber voller Luft",
+        "tau0": "Anteil des Glases bei voller Luft",
+        "alpha": "Dämpfung in der Luft, in Neper pro Meter; α₀ bei voller Luft",
+        "d": "Weg von der Klingel zum Glas, 10 cm",
+        "p0": "Druck bei voller Luft, 101 325 Pa",
+        "reference": "Bezugsdruck und Bezugstemperatur der Norm, 101 325 Pa und 293.15 K",
+        "f": "Frequenz des Tons, 2 kHz",
+        "R": "Verdünnungsparameter",
+        "mu": "Viskosität der Luft",
+        "ell": "mittlere freie Weglänge der Moleküle",
+        "alpha4": "Anteil des Schüttelns, den der Halter weitergibt",
+        "D": "Dämpfungsgrad des Halters",
+        "eta": "Verhältnis von Ton- und Eigenfrequenz",
+        "fn": "Eigenfrequenz der Klingel auf dem Halter",
+        "L": "Pegel draussen gegenüber voller Luft",
+        "Pm": "Anteil des Halters, als Leistung gegenüber voller Luft",
+        "r": "wie weit man die Klingel hört",
+        "r0": "wie weit bei voller Luft: 30 Yards, 27.4 m"
+      }
+    },
+    "checks": {
+      "cases": {
+        "vacuum": {
+          "twenty_db": {
+            "title": "Ein Zehntel der Luft: −20 dB",
+            "setting": "Die Klingel der Seite, die Glocke auf ein Zehntel der Luft abgepumpt, 10.13 kPa: der Weg durch die Luft.",
+            "reads": "UCLA: Die Klingel wird leiser, weil die Impedanz zwischen Luft und Klingel und zwischen Luft und Glas nicht mehr passt; die Impedanz der Luft ist proportional zur Wurzel aus Druck mal Dichte. Wikipedia: Bei gleicher Temperatur hat der Druck keinen Einfluss auf die Schallgeschwindigkeit; die Schallleistung durch eine Fläche ist P = A·p²/(ρc), die Impedanz z₀ = ρc. Tiwari: der Durchgang durch drei Medien.",
+            "why": "Prüft, wie die Seite den Weg durch die Luft rechnet: Ein Zehntel des Drucks ist ein Zehntel der Impedanz, an der Klingel 10·lg 0.1 = −10 dB und am Glas nochmals −10 dB, zusammen −20 dB. Die Seite zeigt −20.0005 dB; das Glas selbst und die Dämpfung auf 10 cm machen 0.0005 dB aus, erlaubt ist ein Tausendstel.",
+            "step": "Keine Quelle nennt die 20 dB pro Zehntel. Schwingt das Metall mit der Schnelle v, drückt es mit p = z·v und gibt P = A·p²/z = A·z·v² ab, also z/z₀ der vollen Luft. Das Glas lässt nach Tiwaris drei Medien, für eine dünne Wand, τ = 4·z·z₀/((z + z₀)² + (ω·M)²) durch, bei ω·M ≫ z₀ ebenfalls proportional zu z. Zusammen (z/z₀)², und z sinkt wie der Druck."
+          },
+          "hauksbee": {
+            "title": "Hauksbees Glocke: ein Drittel der Luft, 10 Yards",
+            "setting": "Die Klingel der Seite auf Schaumstoff, die Glocke auf ein Drittel der Luft abgepumpt, 33.8 kPa: wie weit man sie hört.",
+            "reads": "Hauksbee 1705: Ohne zusätzliche Luft war die Glocke auf 30 Yards gerade noch zu hören; mit einer weiteren Atmosphäre auf 60 Yards so gut wie zuvor auf 30, mit einer zweiten auf 90 Yards. Wikipedia: Der Schalldruck einer Kugelwelle nimmt wie 1/r ab.",
+            "why": "Prüft das Gesetz der Seite an einer Messung: Mit dreimal so viel Luft hörte Hauksbee seine Glocke dreimal so weit, mit einem Drittel der Luft also ein Drittel so weit: 30 Yards · 30/90 = 10 Yards = 9.144 m. Die Seite hört die Klingel bis 9.144 m; der Schaumstoff trägt 0.0016 % bei. Seine Entfernungen sind in Schritten von 30 Yards angegeben; erlaubt ist ein halber Schritt bei 90 Yards, 17 %."
+          },
+          "glass": {
+            "title": "Das Glas bei voller Luft: 47.23 dB",
+            "setting": "Die Glocke der Seite bei voller Luft: was 6 mm Glas vom Ton der Klingel zurückhalten, senkrecht getroffen.",
+            "reads": "Tiwari, Vorlesung 35: Für eine dünne Wand zwischen gleichen Medien ist der Durchgangsverlust TL = 10·lg(1 + (M·ω/(2ρ₁c₁))²), M = ρ₂·l, das Massengesetz der biegeweichen Wand. Hauksbee 1705: Das Glas zwischen Glocke und Ohr war ein grosses Hindernis für ihren Klang. Luft bei 20 °C: 1.2041 kg/m³ und 343.2 m/s; Kalk-Natron-Glas für Behälter: 2.52 g/cm³.",
+            "why": "Prüft das Glas der Seite gegen das Massengesetz von Hand: M = 2520 kg/m³ · 6 mm = 15.12 kg/m², ω = 2π · 2000 Hz, M·ω/(2ρc) = 229.9, 10·lg(1 + 229.9²) = 47.23 dB. Die gerundeten Werte der Luft machen 0.002 % aus, erlaubt sind 0.01 %."
+          },
+          "free_path": {
+            "title": "Freie Weglänge bei voller Luft: 65.3 nm",
+            "setting": "Die Glocke der Seite bei voller Luft, 101.325 kPa und 20 °C: wie weit ein Molekül zwischen zwei Stössen fliegt.",
+            "reads": "Wikipedia: In Luft bei Umgebungsdruck sind es 64 bis 68 nm; aus der Viskosität ℓ = (μ/p)·√(π·R_s·T/2), mit R_s = 287 J/(kg·K) für Luft. Die Viskosität der Luft ist μ = 2.791·10⁻⁷·T^0.7355 Pa·s.",
+            "why": "Prüft die freie Weglänge der Seite gegen die Tabelle der Quelle: Die Seite rechnet 65.3 nm, die Tabelle gibt 64 bis 68 nm. Verglichen wird mit ihrer Mitte, 66 nm; erlaubt ist ihre Spanne, 2 nm nach jeder Seite, 3.0 %."
+          },
+          "transition": {
+            "title": "Wo die Luft kein Kontinuum mehr ist: 2.83 dB",
+            "setting": "Die Glocke der Seite bei 2.288 Pa, wo R = p/(μ·ω) für den 2-kHz-Ton auf 10 fällt: die Dämpfung in der Luft auf den 10 cm von der Klingel zum Glas.",
+            "reads": "ISO 9613-1: α = 8.686·f²·[1.84·10⁻¹¹·(p_a/p_r)⁻¹·(T/T₀)^½ + …] dB/m, mit p_r = 101.325 kPa und T₀ = 293.15 K; die Genauigkeit gilt bis 10 Hz/Pa. Fischer und Marques: R = p₀/(μ₀·ω) ist der Verdünnungsparameter; zwischen R = 1 und 10 dämpft die Rechnung des zusammenhängenden Gases rund 23 % zu stark.",
+            "why": "Prüft die Dämpfung der Seite an ihrer Grenze von Hand: μ = 18.21 µPa·s, p = 10·μ·2π·2000 Hz = 2.288 Pa, α = 1.84·10⁻¹¹ · (101 325/2.288) · 2000² = 3.26 Np/m, auf 10 cm 8.686 · 0.326 = 2.83 dB. Die Norm rechnet mit 8.686, die Seite mit 20/ln 10; das macht 0.0013 % aus, erlaubt sind 0.002 %. Bei 2000 Hz und 2.3 Pa liegt die Seite weit jenseits der 10 Hz/Pa der Norm; nach Fischer und Marques stimmt die Rechnung dort noch auf rund ein Viertel."
+          },
+          "pad": {
+            "title": "Schaumstoff: −52.02 dB",
+            "setting": "Die Klingel der Seite auf Schaumstoff, die Glocke auf 1 Pa abgepumpt: was nur noch über den Halter nach aussen dringt.",
+            "reads": "Deutsche Wikipedia: Die Vergrösserungsfunktion eines Einmassenschwingers bei Fusspunktanregung ist α₄ = √((1 + 4D²η²)/((1 − η²)² + 4D²η²)), mit der Dämpfung D und dem Verhältnis η von Anregungs- zu Eigenfrequenz. Englische Wikipedia: Elastomer- und Korkplatten haben Eigenfrequenzen von 3 bis 40 Hz.",
+            "why": "Prüft den Boden der Seite von Hand: η = 2000/25 = 80, D = 0.1, α₄ = √(257/(6399² + 256)) = 0.002505, 20·lg α₄ = −52.02 dB. Bei 1 Pa trägt die Luft 55 dB weniger als der Schaumstoff; die Abweichung ist 0.00002 %, erlaubt sind 0.001 %."
+          }
+        }
+      },
+      "symbols": {
+        "vacuum_L": "Pegel draussen gegenüber voller Luft",
+        "vacuum_z": "Impedanz der Luft in der Glocke; z₀ bei voller Luft",
+        "vacuum_tau": "Anteil, den das Glas durchlässt; τ₀ bei voller Luft",
+        "vacuum_p": "Druck in der Glocke",
+        "vacuum_p0": "Druck bei voller Luft",
+        "vacuum_r": "wie weit man die Klingel hört",
+        "vacuum_r0": "wie weit bei voller Luft: Hauksbees 30 Yards",
+        "vacuum_TL": "was das Glas zurückhält (Durchgangsverlust)",
+        "vacuum_M": "Masse des Glases pro Quadratmeter",
+        "vacuum_omega": "Kreisfrequenz des Tons",
+        "vacuum_rhoc": "Impedanz der vollen Luft",
+        "vacuum_ell": "mittlere freie Weglänge",
+        "vacuum_mu": "Viskosität der Luft",
+        "vacuum_Rs": "spezifische Gaskonstante der Luft",
+        "vacuum_T": "Temperatur",
+        "vacuum_dL": "Dämpfung auf dem Weg von der Klingel zum Glas",
+        "vacuum_pr": "Bezugsdruck der Norm, 101 325 Pa",
+        "vacuum_f": "Frequenz des Tons",
+        "vacuum_d": "Weg von der Klingel zum Glas",
+        "vacuum_alpha4": "Anteil des Schüttelns, den der Schaumstoff weitergibt",
+        "vacuum_eta": "Verhältnis von Ton- und Eigenfrequenz",
+        "vacuum_D": "Dämpfungsgrad des Schaumstoffs"
+      }
+    }
+  }
+}

@@ -12,9 +12,7 @@ held to their words.
 
 from __future__ import annotations
 
-import json
 import math
-from pathlib import Path
 from typing import Any
 
 import pytest
@@ -22,11 +20,11 @@ import pytest
 from staunlabor.domain.checks import results
 from staunlabor.domain.experiments import electron_repulsion as engine
 from staunlabor.domain.experiments import molecules_look
+from tests.unit.written_files import words_of
 
 pytestmark = pytest.mark.unit
 
-LOCALES = Path(__file__).parents[3] / "frontend/src/shared/i18n/locales"
-WORDS: dict[str, Any] = json.loads((LOCALES / "en.json").read_text(encoding="utf-8"))["experiments"]
+WORDS: dict[str, Any] = words_of("en")["experiments"]
 SAID = WORDS["molecules"]
 
 #: Wikipedia, "Thomson problem": the least energies of 2 to 6 points.

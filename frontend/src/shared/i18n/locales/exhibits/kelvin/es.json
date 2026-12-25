@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "kelvin": {
+      "at": {
+        "build": "De un depósito de agua caen dos chorros finos uno junto al otro. Cada uno se rompe en gotas dentro de un anillo metálico, y las gotas caen en una lata metálica sobre un pie aislante. Los cables van en cruz: del anillo izquierdo a la lata derecha, del anillo derecho a la izquierda.",
+        "sparks": "Entre las latas hay dos esferas metálicas a pocos milímetros. No se enciende nada y no hay ninguna pila. Al cabo de unos segundos una chispa restalla en el hueco, luego otra, cada pocos segundos, mientras corre el agua.",
+        "origin": "Lord Kelvin describió el aparato en 1867 y lo llamó su «condensador de gotas de agua». También se conoce como la tormenta de Kelvin."
+      },
+      "view": "Dos chorros de agua gotean a través de dos anillos en dos latas, los cables en cruz; entre las latas, el explosor",
+      "play": {
+        "title": "Dejar correr el agua",
+        "hint": "El agua corre. Las gotas están coloreadas según su carga, más intensas cuanta más carga. Cambie cuántas gotas caen y cuánto se separan las esferas, también mientras corre.",
+        "restart": "Descargar las latas",
+        "positive": "carga positiva",
+        "negative": "carga negativa",
+        "caption": "Las gotas, los anillos y las latas están coloreados según su carga. Debajo, la tensión entre las latas en los últimos {{seconds}} s; a trazos, la tensión de ruptura.",
+        "trace": "La tensión entre las latas en los últimos {{seconds}} s; a {{kv}} kV salta la chispa",
+        "waiting": "Aún no hay chispa. Al principio una lata tiene {{start}} V más; desde ahí crece la tensión.",
+        "rate": "Gotas por segundo, en cada chorro",
+        "rate_hint": "En la exposición, 50. El doble de gotas trae el doble de carga: todo va el doble de rápido.",
+        "gap": "Separación de las esferas",
+        "gap_hint": "En la exposición, 5 mm. El aire aguanta unos 3 kV por milímetro; luego salta la chispa.",
+        "time": "Tiempo",
+        "between": "Tensión entre las latas",
+        "sparks": "Chispas",
+        "next": "Próxima chispa en",
+        "charge": "Carga de una gota"
+      },
+      "figures": {
+        "title": "Lo que da el montaje",
+        "hint": "Para el número de gotas y la separación que ha ajustado arriba.",
+        "growth": "Tasa de crecimiento α",
+        "breakdown": "Tensión de ruptura",
+        "first": "Primera chispa tras",
+        "interval": "Tiempo entre dos chispas",
+        "spark": "Energía de una chispa",
+        "drop": "Carga de una gota en la chispa",
+        "share": "Parte de la energía de caída para el campo"
+      },
+      "model": {
+        "intro": "Un anillo metálico con tensión atrae hacia el chorro de agua de su interior carga del signo contrario. Si allí se desprende una gota, se la lleva a su lata. Como cada anillo está unido a la otra lata, las dos latas se impulsan mutuamente.",
+        "drop": "La carga que se lleva una gota en el anillo: tanto más cuanto mayor es la tensión del anillo, con el signo contrario.",
+        "cans": "Cada lata recoge la carga de sus gotas, n cada segundo; las gotas la reciben del anillo unido a la otra lata.",
+        "grows": "La diferencia entre las dos latas, la tensión entre ellas, crece, y tanto más rápido cuanto mayor es ya. Su parte común se apaga: al final las latas están igual de altas, con signos opuestos.",
+        "exponential": "Por eso la tensión crece cada segundo en el mismo factor: de forma exponencial, desde la pequeña diferencia que siempre existe.",
+        "breakdown": "La chispa salta cuando la tensión perfora el aire entre las esferas: a unos 3 kV por milímetro de separación.",
+        "interval": "Tras una chispa queda un pequeño resto. Desde ahí la tensión vuelve a crecer hasta la tensión de ruptura, y eso tarda siempre lo mismo.",
+        "energy": "Lo que las latas ganan en energía lo pagan las gotas que caen: cada una lleva su carga a una lata que la repele."
+      },
+      "symbols": {
+        "q": "la carga que se lleva una gota",
+        "c": "cuánta carga se lleva una gota por voltio en el anillo (el acoplamiento)",
+        "ring": "la tensión del anillo, es decir, la de la otra lata",
+        "C": "la capacidad de una lata con su anillo y su cable",
+        "v": "las tensiones de la lata izquierda y la derecha respecto al entorno",
+        "n": "las gotas por segundo de cada chorro",
+        "t": "el tiempo",
+        "U": "la tensión entre las latas",
+        "S": "la suma de las dos tensiones",
+        "alpha": "la tasa de crecimiento",
+        "U0": "la diferencia al principio",
+        "Vb": "la tensión de ruptura",
+        "Eb": "el campo de ruptura del aire, unos 3 MV/m",
+        "d": "la separación de las esferas",
+        "T": "el tiempo entre dos chispas",
+        "Vr": "lo que deja una chispa",
+        "E": "la energía en las dos latas",
+        "qLR": "la carga de una gota a la izquierda y a la derecha",
+        "m": "la masa de una gota",
+        "g": "la aceleración de la gravedad",
+        "h": "cuánto cae una gota"
+      },
+      "computed": {
+        "system": "Las dos ecuaciones se resuelven de forma exacta, la suma y la diferencia de las latas por separado. La página calcula así fotograma a fotograma, unas 60 veces por segundo, y pone una chispa justo donde la diferencia alcanza la tensión de ruptura. Si cambia el número de gotas o la separación, el paso siguiente ya calcula con ello.",
+        "exact": "En un paso la diferencia crece con e^(αΔt) y la suma mengua con e^(−αΔt). Si antes la diferencia alcanza la tensión de ruptura, salta una chispa tras el tiempo τ; deja el resto, y el paso sigue desde ahí.",
+        "dt": "la duración de un paso, un fotograma",
+        "tau": "el tiempo hasta la chispa",
+        "check": "Las pruebas de la página contrastan esta solución con las dos ecuaciones de las latas, calculadas paso a paso (Runge-Kutta), y con el balance de energía: lo que ganan las latas es exactamente el trabajo de las gotas. Se calcula en su navegador, con las mismas fórmulas que el motor de cálculo del sitio.",
+        "drops": "Las ecuaciones tratan la carga como una corriente uniforme. En realidad cada par de gotas añade de golpe un 2 % (c/C). Calculada gota a gota, la primera chispa salta en torno a un 1 % más tarde.",
+        "left_out": "Se deja fuera: que las gotas cargadas se repelen entre sí, que los chorros se abren en abanico, que los anillos atraen gotas o las latas las rechazan; que la carga se escapa por el aire y por los pies; que en pocos milímetros el aire aguanta algo más de 3 kV por milímetro, y que eso depende de la humedad y de la forma de las esferas. Cuánto deja una chispa es una suposición: 100 V. Diez veces menos alargaría la espera en ln 10/α, 2,3 s en la exposición. Los valores son un ejemplo: un acoplamiento de 0,2 pF, latas de 10 pF, gotas de 0,05 g que caen 30 cm y 1 V de diferencia al principio."
+      },
+      "sweet": {
+        "cross": "El truco es el cruce. Una lata con un poco de carga positiva carga a través de su cable el anillo del otro lado. Ese anillo atrae carga negativa a las gotas de allí, que vuelven negativa la otra lata, y el anillo de esta envía carga positiva a la primera lata. Cada lata convierte a la otra en su contraria, y al revés.",
+        "numbers": "Como cada gota trae tanta más carga cuanto mayor es ya la tensión, esta crece cada segundo en el mismo factor, e ≈ 2,7 en la exposición. De 1 V a 15 kV tarda 9,6 s; las latas están entonces a +7,5 kV y −7,5 kV. Tras la chispa, desde 100 V, faltan 5,0 s para la siguiente.",
+        "gap": "Por eso con el doble de separación apenas se espera más: el doble de lejos significa el doble de tensión, pero cada duplicación le cuesta a la tensión solo ln 2/α = 0,69 s. A cambio, la chispa lleva cuatro veces más energía. Con 1 mm salta una chispa cada 3,4 s a 3 kV; con 10 mm, una cada 5,7 s a 30 kV. El doble de gotas reduce a la mitad cada espera.",
+        "energy": "La energía viene del agua que cae. Cada gota cae en una lata con la misma carga que ella; la lata la repele y la frena. Lo que le falta de su energía de caída está entonces en las latas. En la chispa, el campo le quita a cada gota el 7,6 % de su energía de caída (0,05 g desde 30 cm); una chispa libera 0,56 mJ. Con 54 kV entre las latas sería el 100 %: las gotas ya no llegarían.",
+        "share": "La parte de su energía de caída que el campo le quita a una gota en la chispa: su carga por la tensión de su lata, dividida por su energía de caída."
+      },
+      "chart": {
+        "hint": "La tensión entre las latas desde el inicio, en escala logarítmica: cada subida es una recta con la misma pendiente α, cada chispa un salto atrás. Para el montaje que ha ajustado arriba.",
+        "between": "Tensión entre las latas",
+        "axis": "Tensión (V, logarítmica)",
+        "breakdown": "Ruptura",
+        "remainder": "Resto tras la chispa",
+        "time": "Tiempo desde el inicio"
+      }
+    },
+    "checks": {
+      "cases": {
+        "kelvin": {
+          "growth": {
+            "title": "La tensión crece de forma exponencial",
+            "setting": "La exposición: 50 gotas por segundo, 5 mm de separación; desde 1 V de diferencia, durante cinco segundos.",
+            "reads": "Las dos latas obedecen dos ecuaciones lineales acopladas; su diferencia crece con el valor propio positivo b = n·C_ind/C_L, es decir, como U₀·e^(bt).",
+            "why": "Comprueba que la página carga fotograma a fotograma exactamente así de rápido: 148,41 V tras 5 s. Si la carga de una gota tuviera el signo equivocado, la tensión se apagaría en vez de crecer.",
+            "step": "La fuente escribe las ecuaciones con dos resistencias, R_L y R_g. En el montaje clásico R_L = 0 y R_g es infinita: entonces m = 1 y a = 0, y los valores propios son −b y +b."
+          },
+          "fades": {
+            "title": "La parte común se apaga",
+            "setting": "Como arriba; tras tres segundos, la suma de las dos latas.",
+            "reads": "La solución de la fuente tiene dos partes: la diferencia crece con e^(bt), la suma se apaga con e^(−bt). Al final las latas están igual de altas, con signos opuestos.",
+            "why": "Comprueba la segunda parte, que ninguna chispa toca: 1 V de suma se convierte en 49,79 mV tras 3 s. Si la página calculara solo con la diferencia, las latas por separado estarían mal.",
+            "step": "Con a = 0 como en el primer caso, c₁·e^((−a−b)t) pasa a ser c₁·e^(−bt); al principio c₁ = ½·(1 V + 0 V)."
+          },
+          "breakdown": {
+            "title": "La chispa salta a 3 kV por milímetro",
+            "setting": "50 gotas por segundo, 8 mm de separación; la primera chispa.",
+            "reads": "El aire se perfora a unos 3 MV/m, 3 kV por milímetro; entonces una chispa salva todo el hueco.",
+            "why": "Comprueba la tensión a la que salta la primera chispa de la página: 24 kV con 8 mm. Un error de unidades, milímetros por metros, se vería aquí mil veces."
+          },
+          "interval": {
+            "title": "El tiempo entre dos chispas",
+            "setting": "80 gotas por segundo, 2 mm de separación; las cuatro primeras chispas.",
+            "reads": "Tras una chispa queda V_r; la tensión crece con e^(bt) hasta alcanzar V_b: T = ln(V_b/V_r)/b.",
+            "why": "Comprueba el compás de las chispas, promediado sobre tres intervalos: 2,559 s con b = 1,6/s y 6 kV. Una chispa en el sitio equivocado o un resto con el signo equivocado lo desplazaría.",
+            "step": "La primera fuente da el crecimiento exponencial, la segunda la tensión de ruptura. Cuánto deja una chispa, V_r = 100 V, es una suposición del modelo; despejando el tiempo sale la fórmula."
+          },
+          "energy": {
+            "title": "La energía viene del agua que cae",
+            "setting": "La exposición, desde el inicio hasta 9 s, poco antes de la primera chispa.",
+            "reads": "Las gotas que caen realizan trabajo contra el campo de la lata en la que caen; un condensador almacena el trabajo V·dq con el que entra su carga como ½CV².",
+            "why": "Comprueba el balance de energía de la página: el trabajo de las gotas, su carga por la tensión de su lata sumado en el tiempo, es de 164,1 µJ, exactamente lo que ganan las latas. Si las gotas de la página tuvieran el signo equivocado, el trabajo sería negativo.",
+            "step": "La tercera fuente (2.4) da las tensiones de las latas, la segunda la energía en cada lata; la primera dice de dónde viene. Cada gota lleva su carga q a una lata a la tensión V, es decir, el trabajo q·V, n gotas por segundo de cada chorro."
+          }
+        }
+      },
+      "symbols": {
+        "kelvin_between": "tensión entre las latas",
+        "kelvin_start": "diferencia al principio",
+        "kelvin_b": "tasa de crecimiento",
+        "kelvin_n": "gotas por segundo de cada chorro",
+        "kelvin_cind": "carga por gota y por voltio en el anillo",
+        "kelvin_cl": "capacidad de una lata",
+        "kelvin_resistors": "resistencias de un montaje de la fuente, aquí ninguna",
+        "kelvin_t": "tiempo desde el inicio",
+        "kelvin_cans": "tensiones de las dos latas",
+        "kelvin_x0": "tensiones de las dos latas al principio",
+        "kelvin_vb": "tensión de ruptura",
+        "kelvin_eb": "campo de ruptura del aire",
+        "kelvin_gap": "separación de las esferas",
+        "kelvin_interval": "tiempo entre dos chispas",
+        "kelvin_vr": "lo que deja una chispa",
+        "kelvin_q": "carga de una gota de cada chorro"
+      }
+    }
+  }
+}

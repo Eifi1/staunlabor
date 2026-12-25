@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "tiles": {
+      "at": {
+        "wall": "An der Wand schwarze und weisse Quadrate im Wechsel, Reihe über Reihe, jede Reihe gegen die darunter um eine halbe Kachel verschoben, dazwischen schmale graue Fugen. Die Fugen sind gerade und laufen parallel – und sehen doch schief aus: Die eine steigt, die nächste fällt, wie lange Keile.",
+        "change": "Die Reihen lassen sich verschieben, bis die Kacheln Streifen bilden oder ein Schachbrett, und die Fugen lassen sich heller oder dunkler machen. Bei Streifen und beim Schachbrett laufen die Linien gerade, bei weissen oder schwarzen Fugen fast.",
+        "ruler": "Legen Sie ein Lineal an eine Fuge: Sie ist gerade. Nimmt man es weg, kippt sie wieder."
+      },
+      "view_wall": "Die Wand mit ihren Kacheln und Fugen",
+      "view_close": "Die gerahmte Fuge aus der Nähe, viermal höher als breit gezeichnet",
+      "view_filtered": "Die gerahmte Fuge aus der Nähe, gefiltert wie von den ersten Zellen des Auges",
+      "play": {
+        "title": "Die Wand",
+        "hint": "Verschieben Sie die untere Reihe, machen Sie die Fugen heller oder dunkler und legen Sie das Lineal an. Das zweite Bild zeigt die gerahmte Fuge aus der Nähe: so, wie sie ist, oder gefiltert, wie die ersten Zellen des Auges sie weitergeben.",
+        "caption_wall": "Die Wand; gerahmt die Fuge, die das zweite Bild vergrössert zeigt",
+        "caption_close": "Die Fuge aus der Nähe, viermal höher als breit",
+        "caption_filtered": "Gefiltert: hell, wo das Bild heller ist als seine Umgebung, dunkel, wo dunkler; die Linie zeigt die Neigung des Modells, viermal steiler",
+        "filtered": "Gefiltertes Bild",
+        "filtered_hint": "Zeigt die Fuge so, wie die ersten Zellen des Auges sie weitergeben: als Differenz zweier Gaussglocken.",
+        "ruler": "Lineal anlegen",
+        "ruler_hint": "Ein gerades Lineal an einer Fuge; ziehen Sie es an eine andere.",
+        "offset": "Verschiebung der unteren Reihe",
+        "offset_hint": "Wie weit die Reihe unter der gerahmten Fuge gegen die darüber nach rechts verschoben ist: 0 gibt Streifen, 1 ein Schachbrett.",
+        "tile_unit": "Kacheln",
+        "grey": "Helligkeit der Fugen",
+        "grey_hint": "Wie viel Licht die Fugen zurückwerfen, im Verhältnis zu den weissen Kacheln: 0 % ist schwarz, 100 % weiss."
+      },
+      "status": {
+        "rises": "Im Modell steigt die gerahmte Fuge nach rechts um {{tilt}}° an; die Fugen darüber und darunter fallen ebenso: Keile.",
+        "falls": "Im Modell fällt die gerahmte Fuge nach rechts um {{tilt}}° ab; die Fugen darüber und darunter steigen ebenso: Keile.",
+        "straight": "Im Modell laufen die Fugen gerade."
+      },
+      "figures": {
+        "tilt": "Neigung der gerahmten Fuge",
+        "wedge": "Keil zwischen zwei Fugen",
+        "arcmin": "Fugenbreite an Gregory und Heards Wand"
+      },
+      "chart": {
+        "hint": "Die Neigung im Modell bei jeder Helligkeit der Fugen, von schwarz bis weiss, für Ihre Verschiebung und Fugenbreite.",
+        "tilt": "Neigung",
+        "grey": "Helligkeit der Fugen",
+        "now": "Sie"
+      },
+      "change": {
+        "title": "Die Fugen verändern",
+        "hint": "Wie breit die Fugen sind, im Verhältnis zur Höhe einer Kachel. Breite Fugen kehren im Modell die Neigung um.",
+        "mortar": "Fugenbreite",
+        "mortar_hint": "Breite der Fugen in Prozent der Kachelhöhe. Gregory und Heards Kacheln waren 7.5 cm hoch, aus 2 m gesehen.",
+        "chart_hint": "Die Neigung im Modell bei jeder Fugenbreite, für Ihre Verschiebung und Helligkeit. Wo die Kurve unter null fällt, kippt die gerahmte Fuge im Modell in die andere Richtung.",
+        "width": "Fugenbreite"
+      },
+      "model": {
+        "intro": "Die ersten Zellen des Auges melden nicht das Licht an einer Stelle, sondern wie viel heller oder dunkler sie ist als ihre Umgebung. Das Modell (Morgan und Moulden, 1986) filtert das Bild der Wand so und schaut, was aus der grauen Fuge wird.",
+        "dog": "Jede Zelle zählt einen kleinen Fleck positiv und einen grösseren Hof darum negativ: die Differenz zweier Gaussglocken, die zusammen nichts ergeben. Eine gleichmässige Fläche gibt darum null.",
+        "blur": "Die Wand besteht aus Rechtecken, Kacheln und Fugen. Eine Gaussglocke verteilt ein Rechteck auf das Produkt zweier Fehlerfunktionen, eine quer, eine hoch; so ist das gefilterte Bild an jeder Stelle genau.",
+        "middle": "In der Mitte einer Fuge zwischen zwei schwarzen Kacheln, weit von jeder weissen: der Anteil der inneren Glocke, der auf die Fuge fällt, weniger der der äusseren, mal ihre Helligkeit.",
+        "pieces": "Gefiltert zerfällt eine graue Fuge in kurze helle und dunkle Stücke: hell, wo sie zwischen zwei schwarzen Kacheln liegt, dunkel zwischen zwei weissen. Wo eine schwarze und eine weisse Kachel versetzt aneinanderstossen, liegen die Stücke schräg, oben weiter rechts als unten: eine «gedrehte Schnur», wie Fraser sie 1908 zeichnete. Das Modell misst, wie schräg sie liegen.",
+        "lean": "Jedes helle Stück zählt +1, jedes dunkle −1, mit seiner Fläche an seinem Schwerpunkt. D sagt, wo entlang der Fuge die Stücke liegen, C, wie sich dieser Ort vom unteren zum oberen Rand der Fuge verschiebt. θ ist die Neigung; positiv steigt die Fuge nach rechts.",
+        "numbers": "An der Wand dieser Seite (eine halbe Kachel verschoben, die Fugen halb so hell wie die weissen Kacheln, 4 % einer Kachel breit) steigt die gerahmte Fuge im Modell um 1.09°, die nächste fällt ebenso: Keile von 2.19°. In der Mitte der Fuge zwischen zwei schwarzen Kacheln gibt der Filter 0.107. Mit schwarzen oder weissen Fugen bleiben 0.008°, kein Hundertstel davon; mit Streifen und mit dem Schachbrett nichts. Breiter als 5.7 % einer Kachel, an Gregory und Heards Wand 7.3′, kehrt sich die Neigung im Modell um."
+      },
+      "symbols": {
+        "K": "Gewicht, mit dem eine Zelle das Licht im Abstand r zählt, pro Kachelhöhe im Quadrat",
+        "r": "Abstand von der Mitte der Zelle, in Kachelhöhen",
+        "sigma_c": "Breite der inneren Glocke: 2 % einer Kachelhöhe",
+        "sigma_s": "Breite der äusseren Glocke: 1.6-mal so breit",
+        "F": "gefiltertes Bild: positiv heller als die Umgebung, negativ dunkler",
+        "L": "Helligkeit eines Rechtecks, Kachel oder Fuge: 0 schwarz, 1 weiss",
+        "B": "Anteil einer Gaussglocke um x, der auf die Strecke von a bis b fällt",
+        "xy": "Stelle an der Wand, quer und hoch, in Kachelhöhen",
+        "ab": "Enden eines Rechtecks, quer oder hoch, in Kachelhöhen",
+        "F_middle": "gefiltertes Bild in der Mitte einer Fuge zwischen zwei schwarzen Kacheln",
+        "g": "Helligkeit der Fuge: 0 schwarz, 1 weiss",
+        "L_d": "Helligkeit der schwarzen Kacheln: 0",
+        "w": "Breite der Fuge, in Kachelhöhen",
+        "theta": "Neigung der Fuge im Modell, positiv nach rechts steigend",
+        "DC": "Summen über die Stücke: wo sie liegen, und wie sich das über die Breite der Fuge verschiebt",
+        "s_k": "+1 für ein helles Stück, −1 für ein dunkles",
+        "A_k": "Fläche eines Teilstücks, in Kachelhöhen im Quadrat",
+        "xy_k": "Schwerpunkt des Teilstücks: entlang der Fuge und über ihrer Mitte, in Kachelhöhen",
+        "kappa": "π pro Kachelhöhe: eine Umdrehung auf zwei Kacheln, schwarz und weiss",
+        "x_erf": "Stelle, an der die Fehlerfunktion gerechnet wird",
+        "n": "Nummer des Glieds der Reihe",
+        "dx": "wie weit gleichmässig schräge Stücke vom unteren zum oberen Rand der Fuge nach rechts rücken, in Kachelhöhen"
+      },
+      "sweet": {
+        "cords": "Die Täuschung steckt nicht in der Wand, sondern im ersten Schritt des Sehens: Die Zellen melden Unterschiede zur Umgebung, und so wird aus einer geraden grauen Fuge eine Kette schräger heller und dunkler Stücke. Das Sehen setzt sie zu einer Linie zusammen, die schräg liegt wie sie.",
+        "grey": "Dafür braucht es graue Fugen: Nur sie werden zwischen schwarzen Kacheln hell und zwischen weissen dunkel. Eine weisse Fuge ist fast überall heller als ihre Umgebung, eine schwarze fast überall dunkler; bis auf Flecken an den Ecken der Kacheln gibt es keine Stücke, die schräg liegen könnten, und die Linie läuft so gut wie gerade.",
+        "offset": "Und es braucht den Versatz: Streifen und Schachbrett sind ihr eigenes Spiegelbild, eine Neigung nach rechts hätte dort eine gleich grosse nach links neben sich. Dazwischen neigt sich die gerahmte Fuge an der Wand dieser Seite immer in dieselbe Richtung, am meisten bei gut einer halben Kachel – wie Gregory und Heard es sahen: kein plötzlicher Wechsel, wenn die Reihen über die Mitte geschoben werden.",
+        "chart_hint": "Die Neigung im Modell bei jeder Verschiebung, von Streifen (0) bis zum Schachbrett (1), für Ihre Fugen.",
+        "offset_axis": "Verschiebung (Kacheln)"
+      },
+      "computed": {
+        "system": "Kein Zeitschritt und keine Differentialgleichung: Das gefilterte Bild ist eine Summe geschlossener Ausdrücke, die Neigung eine Summe darüber. Die Fehlerfunktion rechnet die Seite selbst, mit einer Reihe aus lauter positiven Gliedern, im Browser wie im Python-Modell gleich; ab x = 6 ist sie 1 bis auf 2·10⁻¹⁷.",
+        "series": "Die Fehlerfunktion als Reihe positiver Glieder: Nichts hebt sich auf, und jedes Glied folgt aus dem vorigen mit einem Mal und einem Geteilt.",
+        "grid": "Gelesen wird die gerahmte Fuge auf einem Gitter: eine Periode, zwei Kacheln lang, in 200 Zellen, ihre Breite in 16. Jede Zelle wird um ihre Mitte in vier Dreiecke geteilt, das gefilterte Bild darauf als linear genommen und jedes Dreieck dort geschnitten, wo es das Vorzeichen wechselt (Marr und Hildreths Nulldurchgänge); was weniger als ein Milliardstel von null abweicht, zählt weder hell noch dunkel. Gespiegelt ist das Gitter dasselbe, darum geben Streifen und Schachbrett genau null.",
+        "even": "Was θ bedeutet: Für Stücke, die gleichmässig schräg liegen, um Δx vom unteren zum oberen Rand der Fuge verschoben, ist θ die Neigung der langen Achse eines Stücks, das eine Kachel lang ist.",
+        "left_out": "Weggelassen, und gesagt: wie stark Menschen die Neigung sehen – das Modell gibt die Richtung und wo sie verschwindet; sein Winkel ist die Schräglage der Stücke, keine gemessene Täuschung. Der Schritt von den Stücken zur gesehenen Linie, den das Sehen über viele Stücke macht; Kitaoka und Kollegen fanden, dass ein runder Filter für ihre Figuren nicht zuverlässig gedrehte Schnüre ergab. Die Optik des Auges, seine vielen Filtergrössen zugleich und der Abstand: Der Filter hat hier eine Grösse gegen die Kacheln. Und die leichte Neigung, die Menschen bei dünnen schwarzen Fugen noch sehen (Münsterbergs Figur): Das Modell verliert sie."
+      }
+    },
+    "checks": {
+      "cases": {
+        "tiles": {
+          "uniform": {
+            "title": "Gleichmässig schwarz: Der Filter gibt null",
+            "setting": "Schwarze Fugen; gelesen in der Mitte einer Fuge zwischen zwei schwarzen Kacheln, eine Viertelkachel von der nächsten weissen.",
+            "reads": "Die Differenz zweier Gaussglocken hat in der Summe null; auf eine gleichmässige Fläche antwortet sie nicht.",
+            "why": "Prüft, dass innere und äussere Glocke dasselbe Gewicht haben: Wäre eine zu schwer, gäbe eine gleichmässig schwarze Stelle einen Rest, und jede Fuge bekäme einen falschen Sockel.",
+            "step": "Schwarze Fuge zwischen schwarzen Kacheln: So weit der Filter reicht, ist alles schwarz. Die weissen Kacheln liegen eine Viertelkachel weg, 12.5 Breiten der inneren Glocke; was von der äusseren noch dorthin reicht, liegt unter 10⁻¹⁴."
+          },
+          "filter": {
+            "title": "Die Mitte einer grauen Fuge zwischen Schwarz: 0.107",
+            "setting": "Die Wand der Seite: eine halbe Kachel verschoben, die Fugen halb so hell wie Weiss, 4 % einer Kachel breit; gelesen in der Mitte der Fuge zwischen zwei schwarzen Kacheln.",
+            "reads": "Die Wahrscheinlichkeit, dass eine normalverteilte Grösse zwischen L_a und L_b liegt, ist ½(erf((L_b − μ)/(√2σ)) − erf((L_a − μ)/(√2σ))); die Differenz zweier Gaussglocken ist die eine weniger die andere, und Marr und Hildreths Verhältnis der Breiten ist 1.6.",
+            "why": "Prüft das gefilterte Bild selbst, mit der Fehlerfunktion der Standardbibliothek statt der Reihe der Seite: Ein falscher Faktor √2, vertauschte Glocken oder eine falsche Breite verschöben den Wert.",
+            "step": "Längs der Fuge fällt alles auf sie, quer von jeder Glocke der Anteil erf(w/(2√2σ)); die Kacheln daneben sind schwarz, 0. Mit w = 0.04, σ_c = 0.02 und σ_s = 0.032: 0.5·(erf 0.7071 − erf 0.4419) = 0.5·(0.6827 − 0.4680) = 0.107."
+          },
+          "grey": {
+            "title": "Schwarze oder weisse Fugen: fast keine Neigung",
+            "setting": "Die Wand der Seite mit schwarzen Fugen; verglichen mit weissen und mit grauen.",
+            "reads": "Gregory und Heard: Die Verzerrung tritt nur auf, wenn die Helligkeit der Fugen zwischen der der dunklen und der hellen Kacheln liegt oder nicht viel dunkler oder heller ist. Nematzadeh und Powers fanden in ihrem Filtermodell für schwarze und weisse Fugen nur sehr geringe Neigungen.",
+            "why": "Prüft das Herz der Täuschung: Eine schwarze Fuge ist fast überall dunkler als ihre Umgebung, eine weisse fast überall heller, es gibt keine Stücke, die schräg liegen. Zählte das Modell auch blosse Rundungsreste als Stücke, bliebe eine Neigung.",
+            "step": "Gemessen wird die grössere der beiden Neigungen, geteilt durch die bei grauen Fugen: 0.008° gegen 1.09°, 0.0075. Erlaubt ist ein Hundertstel; der Rest stammt von Flecken an den Ecken der weissen Kacheln."
+          },
+          "stripes": {
+            "title": "Streifen und Schachbrett: keine Neigung",
+            "setting": "Die Wand der Seite ohne Verschiebung (Streifen); verglichen mit einer Kachel Verschiebung (Schachbrett).",
+            "reads": "Die Fugen zwischen versetzten Reihen dunkler und heller Rechtecke scheinen schräg; die Keile kehren sich um, wenn jede zweite Reihe um eine halbe Periode verschoben wird.",
+            "why": "Prüft die Messung selbst: Streifen und Schachbrett sind ihr eigenes Spiegelbild. Mässe das Modell eine Neigung, die nicht aus den Stücken kommt, etwa aus seinem Gitter, bliebe sie hier stehen.",
+            "step": "Gespiegelt (x → −x) wird eine Neigung θ zu −θ. Streifen sind um die Mitte einer Kachel spiegelgleich, das Schachbrett um die Kante zweier Kacheln; also θ = −θ = 0. Das Gitter der Seite ist um dieselbe Stelle gespiegelt dasselbe."
+          },
+          "wide": {
+            "title": "Breite Fugen: Die Neigung kehrt sich um, bei 7.3′",
+            "setting": "Die Wand der Seite mit Fugen, 6 % einer Kachel breit.",
+            "reads": "Gregory und Heard: Die Verzerrung gibt es nur bei schmalen Fugen, nicht breiter als etwa 10 Bogenminuten, sonst geht sie verloren; ihre Kacheln waren 7.5 cm hoch, aus 2 m gesehen. Earle und Maskell sagten aus Morgan und Mouldens Filter voraus, dass sich die Neigung bei genügend breiten Fugen umkehrt, und zeigten es.",
+            "why": "Prüft die Grösse des Filters gegen die Wand: Wäre er viel grösser oder kleiner, endete die Neigung bei ganz anderen Fugen. Erlaubt ist ein Drittel: «etwa», und das Modell hat nur eine Filtergrösse.",
+            "step": "Gesucht wird die Fugenbreite, bei der die Neigung im Modell durch null geht, durch Halbieren zwischen 5 % und 6 % einer Kachel: 5.68 %. An einer Kachel von 7.5 cm sind das 4.26 mm, aus 2 m gesehen 7.3′."
+          }
+        }
+      },
+      "symbols": {
+        "tiles_F": "gefiltertes Bild",
+        "tiles_K": "Differenz der beiden Gaussglocken",
+        "tiles_L": "Helligkeit, überall gleich",
+        "tiles_g": "Helligkeit der Fuge: 0.5",
+        "tiles_Ld": "Helligkeit der schwarzen Kacheln: 0",
+        "tiles_w": "Breite der Fuge, in Kachelhöhen",
+        "tiles_sigma": "Breiten der inneren und der äusseren Glocke: 0.02 und 0.032 Kachelhöhen",
+        "tiles_theta": "Neigung der Fuge im Modell bei der Helligkeit g oder der Verschiebung s",
+        "tiles_grey": "Helligkeit der Fuge: 0 schwarz, ½ grau, 1 weiss",
+        "tiles_s": "Verschiebung der unteren Reihe, in Kacheln",
+        "tiles_wstar": "Fugenbreite, bei der die Neigung im Modell durch null geht, in Kachelhöhen",
+        "tiles_hd": "Höhe einer Kachel und Abstand des Auges: 7.5 cm und 2 m"
+      }
+    }
+  }
+}

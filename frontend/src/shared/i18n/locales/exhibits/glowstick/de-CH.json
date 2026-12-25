@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "glowstick": {
+      "at": {
+        "stick": "Ein Knicklicht ist ein Kunststoffstab mit zwei Flüssigkeiten. Knickt man ihn, mischen sie sich, und eine chemische Reaktion beginnt. Ihre Energie geht auf einen Farbstoff über, und der leuchtet. Je schneller die Reaktion, desto heller das Licht.",
+        "play": "Hier werden zwei gleiche Stäbe im selben Moment geknickt. Der eine liegt in Eiswasser, der andere in heissem Wasser. Stellen Sie beide Temperaturen ein, und schauen Sie, welcher Stab heller ist und welcher länger leuchtet.",
+        "milk": "Was der Stab zeigt, gilt für viele Reaktionen: Kälte hält sie nicht an, aber sie bremst sie stark. Auch Milch wird im Kühlschrank sauer, nur viel später."
+      },
+      "view_sticks": "Zwei leuchtende Knicklichter in zwei Bechern Wasser; darunter Temperatur, Helligkeit und das bisher abgegebene Licht",
+      "view_time": "Die Helligkeit beider Stäbe über der Zeit, von einer Minute bis hundert Stunden",
+      "view_tail": "Der Anteil der Moleküle mit mindestens so viel Energie, über der Energie, bei 0 und bei 60 °C",
+      "view_measured": "Das gemessene Licht echter Knicklichter über der Zeit und die Linie des Modells",
+      "time": {
+        "min": "{{n}} min",
+        "h": "{{n}} h",
+        "d": "{{n}} Tage"
+      },
+      "scene": {
+        "time": "{{time}} nach dem Knicken",
+        "light": "jetzt {{light}} % hell",
+        "half": "halb so hell in {{time}}",
+        "given": "Licht abgegeben: {{given}} %"
+      },
+      "chart": {
+        "axis_time": "Zeit nach dem Knicken",
+        "axis_light": "Helligkeit (%)",
+        "left": "links, {{c}} °C",
+        "right": "rechts, {{c}} °C",
+        "caption": "Nach oben ist jeder Schritt zehnmal so viel; nach rechts rücken lange Zeiten zusammen. 100 % ist ein frischer Stab bei 22 °C. Gestrichelt: 1 %, darunter zählt ein Stab hier als fast dunkel.",
+        "axis_energy": "Energie (kJ/mol)",
+        "axis_share": "Anteil mit mindestens so viel Energie",
+        "needed": "nötig: {{kj}}",
+        "one_in": "{{c}} °C: 1 von {{n}} Milliarden",
+        "axis_minutes": "Minuten nach dem Knicken",
+        "axis_lamberts": "Helligkeit (Foot-Lambert)"
+      },
+      "play": {
+        "title": "Zwei Stäbe, zwei Temperaturen",
+        "hint": "Ändern Sie eine Temperatur, und lassen Sie die Zeit laufen. Im Bild vergehen in zwanzig Sekunden hundert Stunden, erst langsam, dann immer schneller.",
+        "level": "Gleich hell",
+        "left_c": "Linker Stab T₁",
+        "left_c_hint": "Temperatur des Wassers und des Stabs. Der Stab ist im Modell sofort so warm wie das Wasser.",
+        "right_c": "Rechter Stab T₂",
+        "right_c_hint": "Höchstens 70 °C: Darüber schmilzt die Hülle, warnt die University of California in San Diego.",
+        "minutes": "Zeit nach dem Knicken t",
+        "minutes_hint": "Die Marken stehen bei einer Stunde und bei einem Tag.",
+        "energy_kj": "Nötige Energie E",
+        "energy_kj_hint": "So viel Energie braucht die Reaktion zum Start. Die Marken: 56.4 kJ/mol für Knicklichter, 66.7 für das Sauerwerden von Milch in einem Versuch.",
+        "caption": "Beide Stäbe sind gleich gefüllt. 100 % hell ist ein frischer Stab bei 22 °C. Das Bild staucht die Helligkeit: Gleiche Stufen im Bild sind gleiche Verhältnisse. Der Balken zeigt, wie viel von seinem ganzen Licht ein Stab schon abgegeben hat.",
+        "fresh_tile": "Frisch geknickt",
+        "fresh_note": "mal so hell ist der wärmere Stab",
+        "level_tile": "Gleich hell nach",
+        "left_tile": "Links fast dunkel nach",
+        "right_tile": "Rechts fast dunkel nach",
+        "faint_note": "unter 1 % eines frischen Stabs bei 22 °C",
+        "unit": {
+          "min": "min",
+          "h": "h",
+          "d": "Tage"
+        },
+        "status": {
+          "same": "Beide Stäbe sind gleich warm und darum gleich hell: {{light}} %.",
+          "warm": "Der wärmere Stab leuchtet jetzt {{times}}-mal so hell wie der kältere.",
+          "level": "Beide Stäbe leuchten jetzt etwa gleich hell.",
+          "cool": "Jetzt ist der kältere Stab der hellere: {{times}}-mal so hell wie der wärmere.",
+          "burnt": "Der wärmere Stab ist fast dunkel. Der kältere leuchtet noch mit {{light}} %.",
+          "dark": "Beide Stäbe sind fast dunkel: unter 1 %."
+        }
+      },
+      "model": {
+        "intro": "Moleküle stossen ständig zusammen, aber die meisten prallen nur ab. Eine Reaktion gelingt erst, wenn genug Energie zusammenkommt. Diese Schwelle heisst Aktivierungsenergie E.",
+        "arrhenius": "Das ist die Gleichung von Arrhenius für das Tempo k einer Reaktion. Der Faktor mit e ist der Anteil der Moleküle, die mindestens die Energie E haben. Je wärmer es ist, desto grösser ist er.",
+        "rule": "Eine bekannte Faustregel sagt: Zehn Grad mehr, und eine Reaktion läuft zwei- bis dreimal so schnell. Ein Naturgesetz ist das nicht. Von 25 auf 35 °C stimmt es nur, wenn E zwischen etwa 53 und 84 kJ/mol liegt.",
+        "fading": "In jeder Minute wird der gleiche Anteil des Vorrats c verbraucht. Das Licht I ist so stark, wie die Reaktion schnell ist, und nimmt darum genauso ab.",
+        "half": "So lange dauert es, bis das Licht halb so stark ist. Läuft die Reaktion doppelt so schnell, dauert es halb so lange.",
+        "total": "Alles Licht zusammengezählt: Ein schneller Stab startet mit grösserem I₀, aber sein k ist im gleichen Mass grösser. Das Ergebnis ist bei jeder Temperatur dasselbe."
+      },
+      "computed": {
+        "ratio": "So rechnet die Seite: Sie vergleicht jeden Stab mit demselben Stab bei 22 °C. Der Faktor A fällt dabei weg. Bei 22 °C halbiert sich das Licht im Modell alle 100 Minuten.",
+        "energy": "Die 56.4 kJ/mol stammen von Bassam Shakhashiri, gemessen an Stäben in Bädern von −5 bis 50 °C; darüber setzt die Seite die Gleichung ungeprüft fort. Andere fanden mit anderen Stäben und Verfahren Werte von 49 bis 105 kJ/mol. Das macht viel aus: Mit 105 wäre der Stab bei 60 °C nicht 88-mal, sondern 4100-mal so hell wie der bei 0 °C.",
+        "level": "In diesem Moment sind beide Stäbe gleich hell. Vorher leuchtet der wärmere stärker, danach der kältere.",
+        "measured_caption": "Punkte: das Licht von 14 echten Stäben im Mittel, aus einem Bild abgelesen. Linie: Halbierung alle 100 Minuten, gelegt durch den Punkt bei 30 Minuten.",
+        "measured": "Die 100 Minuten kommen von echten Stäben. Lee Task berichtete 1998 aus einem Labor der US-Luftwaffe über 14 Stäbe, die für 12 Stunden verkauft wurden. Von der 30. bis zur 210. Minute liegen seine Werte höchstens 9 % neben der Linie. Wie warm der Raum war, steht nicht dabei; die Seite nimmt 22 °C an.",
+        "real": "In den ersten Minuten passt das Modell nicht: Nach 3 Minuten ist ein echter Stab 41 % heller, als die Linie sagt, und wird dann viel schneller schwächer. Auch die Temperatur wirkt anders als gerechnet. Nach einer Stunde gaben Tasks Stäbe bei 10 °C etwa ein Fünftel so viel Licht wie die bei 21 °C; im Modell ist es die Hälfte. Und bei 27 °C leuchteten sie nicht heller als bei 21 °C.",
+        "left_out": "Weggelassen: der Farbstoff, der mit der Temperatur anders leuchten kann; dass die Flüssigkeit kalt zäher ist; und dass ein Stab Zeit braucht, bis er so warm ist wie das Wasser."
+      },
+      "sweet": {
+        "trick": "Von 0 auf 60 °C steigt die Temperatur, vom absoluten Nullpunkt aus gezählt, nur um 22 %. Das Licht wird im Modell aber 88-mal so stark. Der Grund: Nicht das durchschnittliche Molekül zählt, sondern nur die seltenen mit sehr viel Energie. Von ihnen gibt es bei Wärme gleich ein Vielfaches.",
+        "numbers": "Bei 0 °C hat im Modell eines von 61 Milliarden Molekülen die nötige Energie, bei 60 °C eines von 0.7 Milliarden. Am Anfang der Linien, bei wenig Energie, liegen beide Temperaturen nah beisammen. Weit rechts trennen sie sich.",
+        "caption": "Anteil der Moleküle, die mindestens so viel Energie haben, im einfachsten Modell. Jeder beschriftete Schritt nach unten ist zehntausendmal weniger. Die Punkte liegen bei der Energie, die das Knicklicht braucht.",
+        "same": "Geschenkt gibt es das helle Licht nicht. Der heisse Stab ist im Modell nach gut einer Stunde fast dunkel, der kalte erst nach knapp zwei Tagen. Zusammengezählt geben beide gleich viel Licht.",
+        "milk": "Darum hält Milch im Kühlschrank länger: In der Kälte läuft langsamer, was sie sauer macht. Eric Xu und Laisheng Sun errechneten aus einem Versuch: Bei 25 °C ist eine Milch nach 53 Stunden so weit wie bei 4 °C nach 17 Tagen. Dahinter stecken aber Bakterien, die sich vermehren, und die bremst Kälte oft noch stärker. In einer Studie von 2018 hielt Milch bei 5 °C 30 Tage, bei 19 °C nur 24 Stunden. Das ist 30-mal so lang; mit den 66.7 kJ/mol des ersten Versuchs wären es 4-mal.",
+        "safe": "Kälte bremst, sie hält nicht an. Und ob ein Lebensmittel noch sicher ist, sagt diese Seite nicht. Das Bundesamt für Lebensmittelsicherheit und Veterinärwesen rät, Verderbliches und Reste kühl aufzubewahren."
+      },
+      "symbols": {
+        "k": "Tempo der Reaktion: der Anteil des Vorrats, der pro Minute verbraucht wird",
+        "A": "wie oft Moleküle passend zusammenstossen; hängt kaum von der Temperatur ab",
+        "E": "Aktivierungsenergie; für das Knicklicht 56 400 J/mol",
+        "R": "Gaskonstante, 8.314",
+        "T": "Temperatur über dem absoluten Nullpunkt: °C plus 273.15",
+        "c": "was vom Vorrat noch da ist",
+        "t": "Zeit nach dem Knicken",
+        "I": "Helligkeit jetzt und am Anfang",
+        "half": "Zeit, in der sich das Licht halbiert",
+        "k22": "Tempo bei der Temperatur T und bei 22 °C",
+        "T22": "Temperatur des Stabs und die von 22 °C, 295.15 K",
+        "level": "Zeit, bis beide gleich hell sind",
+        "k12": "Tempo im kälteren und im wärmeren Stab"
+      }
+    },
+    "checks": {
+      "cases": {
+        "glowstick": {
+          "share": {
+            "title": "1.21 von einer Milliarde Molekülen",
+            "setting": "Links 20 °C, rechts 30 °C, nötige Energie 50 kJ/mol; verglichen wird der Anteil der Moleküle mit genug Energie bei 20 °C.",
+            "reads": "Jim Clark rechnet auf chemguide vor: bei 293 K und 50 kJ/mol ist der Anteil 1.21 · 10⁻⁹.",
+            "why": "Prüft den Faktor, auf dem alles steht. Die Seite gibt 1.23, 2 % mehr, weil Clark R und die Temperatur rundet. Erlaubt sind 3 %."
+          },
+          "double": {
+            "title": "Zehn Grad mehr: fast doppelt so schnell",
+            "setting": "Links 20 °C, rechts 30 °C, nötige Energie 50 kJ/mol; verglichen wird, wievielmal so schnell die Reaktion rechts läuft.",
+            "reads": "Bei Clark steigt der Anteil von 1.21 auf 2.38 · 10⁻⁹. Er nennt das den Kern der Faustregel und schränkt sie ein: nur bei etwa 50 kJ/mol und nahe der Zimmertemperatur.",
+            "why": "Prüft, wie stark das Tempo mit der Temperatur steigt. Die Seite gibt 1.97. Erlaubt ist 1 %."
+          },
+          "cooler": {
+            "title": "Zehn Grad kälter: doppelt so lang",
+            "setting": "Links 14 °C, rechts 24 °C, 56.4 kJ/mol; verglichen wird, wievielmal so lange das Licht links bis zur Hälfte braucht.",
+            "reads": "Ein Händler von Cyalume-Stäben schreibt: Derselbe Stab leuchtet bei 14 °C halb so hell wie bei 24 °C, aber doppelt so lang.",
+            "why": "Prüft die Dauer an der Faustregel für echte Stäbe. Die Seite gibt 2.21, 11 % mehr. Erlaubt sind 12 %, denn die Regel ist gerundet."
+          },
+          "warmer": {
+            "title": "Zehn Grad wärmer: doppelt so hell",
+            "setting": "Links 24 °C, rechts 34 °C, 56.4 kJ/mol; verglichen wird, wievielmal so hell der frische Stab rechts ist.",
+            "reads": "Derselbe Händler: Bei 34 °C leuchtet der Stab doppelt so hell wie bei 24 °C, aber halb so lang.",
+            "why": "Prüft die Helligkeit an derselben Regel. Die Seite gibt 2.10, 5 % mehr. Erlaubt sind 12 %."
+          },
+          "milk": {
+            "title": "Milch: 17 Tage bei 4 °C, 53 Stunden bei 25 °C",
+            "setting": "Links 4 °C, rechts 25 °C, 66.7 kJ/mol; verglichen wird, wievielmal so lange dasselbe links dauert.",
+            "reads": "Xu und Sun liessen Milch bei vier Temperaturen sauer werden, je eine Probe, und fanden 66.7 kJ/mol. 53 Stunden bei 25 °C kosten nach ihrer Rechnung 404 Stunden bei 4 °C.",
+            "why": "Prüft, dass die Gleichung nicht nur für Knicklichter gilt. Die Seite gibt 7.68 statt 7.62. Erlaubt sind 2 %. Es ist der Vergleich zweier Rechnungen mit derselben gemessenen Energie, keine neue Messung."
+          },
+          "school": {
+            "title": "Eine Schulklasse misst 58.6 kJ/mol",
+            "setting": "Links 35 °C, rechts 65 °C, 56.4 kJ/mol; verglichen wird die Energie, die aus den beiden Helligkeiten folgt.",
+            "reads": "Smith und Kraft liessen Stäbe von etwa 65 auf 35 °C abkühlen. Ihre Gruppen fanden 53.0 bis 74.0 kJ/mol, im Mittel 58.6.",
+            "why": "Prüft den Wert für das Knicklicht an einer zweiten Messung. Die Seite gibt ihre 56.4 zurück, 4 % weniger. Erlaubt sind 5 %."
+          }
+        }
+      },
+      "symbols": {
+        "glowstick_E": "Aktivierungsenergie",
+        "glowstick_R": "Gaskonstante, 8.31",
+        "glowstick_T": "Temperatur, 293 K",
+        "glowstick_k": "Tempo der Reaktion",
+        "glowstick_half": "Zeit, in der sich das Licht halbiert",
+        "glowstick_I": "Helligkeit eines frischen Stabs",
+        "glowstick_t": "Zeit, bis die Milch gleich weit ist",
+        "glowstick_I12": "Helligkeit beim kälteren und beim wärmeren Stab",
+        "glowstick_T12": "die beiden Temperaturen"
+      }
+    }
+  }
+}

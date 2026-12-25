@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/lithium";
 import { ExhibitFrame } from "./exhibit-frame";
 import { LithiumComputed, LithiumModel, LithiumTrick } from "./lithium-sections";
 import { CourseChart, SceneView } from "./lithium-views";
@@ -64,6 +65,7 @@ export function LithiumPage() {
   return (
     <ExhibitFrame
       exhibit="lithium"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.lithium.at.charge")}</p>

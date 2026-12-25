@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "chromatography": {
+      "at": {
+        "stroke": "On a strip of paper there is a stroke of a black felt-tip pen. The strip stands with its foot in water, the stroke just above it. The water climbs in the paper, reaches the stroke and takes its colour along. On the way, black turns into blue, red and yellow.",
+        "pens": "There are four pens to choose from, two of them black. On paper they look the same, but they are mixed differently. The water shows which one it was. The mixtures are invented; real pens have others. This only works with ink that dissolves in water: the stroke of a waterproof pen stays where it is.",
+        "tsvet": "Around 1900 the botanist Mikhail Tsvet separated the dyes of leaves this way, in calcium carbonate instead of on paper. In 1906 he called the method chromatography in print, colour writing. In laboratories other forms have mostly taken the place of paper today, such as thin layers on plates."
+      },
+      "view_strip": "A strip of paper in a glass of water with the pen’s dyes on it; beside it, at the same height, each dye’s molecules under their bell curve",
+      "view_trick": "Chart over the way of the water: the distance of two spots is a straight line, their width a curve that grows ever flatter",
+      "dyes": {
+        "blue": "Blue",
+        "red": "Red",
+        "yellow": "Yellow",
+        "turquoise": "Turquoise",
+        "violet": "Violet",
+        "orange": "Orange"
+      },
+      "scene": {
+        "water": "water",
+        "rf": "Rf {{rf}}",
+        "scale": "mm"
+      },
+      "chart": {
+        "gap": "distance",
+        "width": "width",
+        "apart": "apart",
+        "way": "way of the water past the stroke, mm",
+        "caption": "The black pen’s blue and red: the distance of the two spots and their mean width. On the grey area the distance is at least one and a half times the width."
+      },
+      "play": {
+        "title": "A stroke in climbing water",
+        "hint": "Let the water climb. Two minutes pass in every second. Then compare the two black pens.",
+        "draw": "Draw anew",
+        "to_apart": "Until they are apart",
+        "pen": "Pen",
+        "pens": {
+          "black": "black",
+          "other": "black, another",
+          "green": "green",
+          "red": "red"
+        },
+        "time": "Time in the water",
+        "time_hint": "The water grows slower and slower: for twice the height it needs four times as long.",
+        "hold": "Hold of the paper",
+        "hold_hint": "Another paper or another liquid. At 2 every dye clings twice as long as usual here, at 0.5 half as long.",
+        "stroke": "Width of the stroke",
+        "stroke_hint": "Every spot is as wide as the stroke from the start.",
+        "step": "Way per lot",
+        "step_hint": "After each such piece of way chance decides anew whether a molecule rides along. The half millimetre is assumed. The shorter the piece, the narrower the spots.",
+        "caption": "On the left the strip in its glass. On the right, at the same height, the dyes one by one: dots are molecules drawn by lot, the curve is the calculation. The scale counts from the stroke. Rf is the part of the water’s way that a dye manages.",
+        "way_tile": "Water past the stroke",
+        "dye_tile": "{{dye}}, way",
+        "rf_note": "Rf {{rf}}",
+        "gap_tile": "Distance of the closest two",
+        "width_tile": "Their mean width",
+        "resolution_tile": "Resolution Rs",
+        "apart_tile": "All apart after",
+        "status": {
+          "start": "The stroke is still dry. Let the water climb.",
+          "below": "The water stands {{front}} mm high and has not reached the stroke yet.",
+          "single": "The water is {{way}} mm past the stroke. This pen holds only one dye: its spot is {{width}} mm wide and stays one.",
+          "together": "The water is {{way}} mm past the stroke. The two closest dyes still run into each other: {{gap}} mm apart, {{width}} mm wide, {{percent}} % of each on the wrong side.",
+          "apart": "The water is {{way}} mm past the stroke, and all the dyes are apart. The two closest are {{gap}} mm from each other and {{width}} mm wide.",
+          "never": "Set like this, they do not come apart in the 40 minutes of this strip."
+        }
+      },
+      "model": {
+        "intro": "Paper is made of fibres with fine gaps between them, and in these the water climbs. A dye molecule is by turns in the water and on the paper. In the water it rides along, on the paper it stays where it is. How long it clings is different for every dye.",
+        "front": "The water climbs as the square root of the time (the law of Lucas and Washburn). For twice the height it needs four times as long.",
+        "front_numbers": "A common paper for chromatography is given as 130 mm in 30 minutes. The first 65 mm of these the water covers in 7.5 minutes. The stroke is 15 mm above the water and is reached after 24 seconds.",
+        "rf": "k compares the time on the paper with the time in the water. From it follows Rf, the share of time in the water. The middle of a spot gets Rf times as far as the water.",
+        "rf_numbers": "This page’s blue has an Rf of 0.70, its red 0.50 and its yellow 0.30. When the water is 100 mm past the stroke, the colours are 70, 50 and 30 mm along. These values are invented: no table for real pen dyes on paper in water was found. Real values also depend on the paper, the liquid and the temperature.",
+        "walk": "Not all molecules of a dye get equally far. The page cuts the way into pieces of half a millimetre. At each piece chance decides for every molecule: with probability Rf it rides along, otherwise it stays. Martin and Synge, too, cut the way into pieces for their theory, in each of which the substance shares itself out between the two sides. The half millimetre is assumed here, and how wide the spots become depends on it.",
+        "width": "The width of a spot, counted as four standard deviations: 95 % of the molecules lie within it. Under the root stand the width of the stroke and what chance adds.",
+        "width_numbers": "When the water is 100 mm past the stroke, that makes 200 lots. The blue is then 13.1 mm wide and the red 14.3 mm. After a quarter of this way they were 6.8 and 7.3 mm, already a good half of it.",
+        "resolution": "The resolution Rs compares the distance of two spots with their mean width. From 1.5 on this page calls them apart: 0.13 % of each dye then still lies on the other’s side.",
+        "resolution_numbers": "With these assumptions the black pen is apart after 26 minutes, when the water is 105 mm past the stroke. The green pen takes 3 minutes, since its two dyes cling very differently."
+      },
+      "computed": {
+        "system": "The spots follow straight from the formulas, without small steps in time. The dots beside them are drawn by lot, 150 molecules for each dye. Each has a lot of its own for every piece of way. They should fill the curve of the formula.",
+        "lot": "The place of a molecule: where it was in the stroke, and in addition all the pieces at which chance let it ride along.",
+        "tail": "The part of a bell curve that lies beyond the border. The border is where both spots are equally many standard deviations away, namely 2 Rs.",
+        "cling": "Why a dye clings to the paper in water at all, this page does not answer. The website Chemguide writes that it found no easy explanation for water. Here it only says how strongly it clings.",
+        "left_out": "In the model every piece of way counts the same. In reality the water slows down as it climbs, and the pieces are not all alike. Also left out are gravity, evaporation, colour running sideways, and the tails that real spots often draw behind them."
+      },
+      "sweet": {
+        "trick": "Why does the water separate the colours instead of just smearing them? The distance of two spots grows with the way, their width only with the square root of the way. That blue rides along more often than red counts at every piece. The good and bad luck of a molecule partly evens out over many lots.",
+        "numbers": "After 25 mm of water’s way, blue and red are 5 mm from each other and 7.1 mm wide: they run into each other. After 100 mm they are 20 mm from each other and 13.7 mm wide. So a longer way separates better, although the spots grow wider.",
+        "hold": "Too firm is as bad as too loose here. If everything clings four times as long, or only a quarter as long, the black pen’s three dyes are not apart in the model even after 40 minutes.",
+        "black": "And what is black ink made of? It can be a mixture of coloured dyes. Each swallows a part of the light, and where all lie on top of each other hardly any is left. Which dyes they are differs from pen to pen."
+      },
+      "symbols": {
+        "h": "height of the water in the paper",
+        "t": "time in the water",
+        "Rf": "share of the time that a dye is in the water",
+        "k": "time on the paper divided by time in the water",
+        "x": "way of the middle of a spot",
+        "l": "way of the water past the stroke",
+        "w": "width of a spot",
+        "s": "width of the stroke, 2",
+        "delta": "way per lot, 0.5",
+        "Rs": "resolution of two spots",
+        "xs": "ways of the two spots",
+        "ws": "widths of the two spots",
+        "y": "place of a molecule above the middle of the stroke",
+        "y0": "its place in the stroke at the start",
+        "n": "number of lots so far",
+        "z": "1 if it rides along at lot i, otherwise 0",
+        "q": "share of each dye on the wrong side",
+        "u": "distance from the middle in standard deviations"
+      }
+    },
+    "checks": {
+      "cases": {
+        "chromatography": {
+          "water": {
+            "title": "After 7.5 minutes: 65 mm",
+            "setting": "Black pen, 7.5 minutes.",
+            "reads": "Espinosa et al.: In the paper water climbs 130 mm in 30 minutes. Kalish et al.: The way of the water is proportional to the square root of the time.",
+            "why": "Checks how the water climbs: a quarter of the time, half the height. Exact but for rounding."
+          },
+          "held": {
+            "title": "Three times as long on the paper: 25 mm",
+            "setting": "Red pen, hold of the paper 3, the water 100 mm past the stroke.",
+            "reads": "Wikipedia: From k, the time on the paper relative to the time in the water, follows R = 1/(1 + k). Rf is the way of the substance divided by the way of the water.",
+            "why": "Checks how far a spot gets. With k = 3 the dye is in the water a quarter of the time. Exact but for rounding."
+          },
+          "tosses": {
+            "title": "A hundred tosses of a coin: 10 mm wide",
+            "setting": "Red pen, a stroke without width, 0.5 mm per lot, the water 50 mm past the stroke.",
+            "reads": "LibreTexts: Particles stay or move along, and the band turns into a bell curve; its width is four standard deviations. Wikipedia: The variance of n lots with chance p is n p (1 − p).",
+            "why": "Checks the molecules drawn by lot against the formula, 20 drawings of 150. Their width scatters by some 1.3 %; allowed are 4 %.",
+            "step": "50 mm are 100 lots. The red rides along with chance ½, as with a coin. The standard deviation is √(100 · ½ · ½) = 5 pieces, that is 2.5 mm, and four times as much is the width."
+          },
+          "neighbours": {
+            "title": "Blue next to red: resolution 1.48",
+            "setting": "Black pen, a stroke without width, 0.5 mm per lot, the water 100 mm past the stroke.",
+            "reads": "LibreTexts: The resolution is twice the distance divided by the sum of the two widths.",
+            "why": "Checks how well two spots are apart: 20 mm of distance at widths of 12.96 and 14.14 mm. Exact but for rounding."
+          },
+          "four_times": {
+            "title": "Four times as far: twice as well apart",
+            "setting": "Green pen, a stroke without width, 0.5 mm per lot, the water 120 mm past the stroke.",
+            "reads": "LibreTexts: The resolution grows as the square root of the number of plates, and the number of plates with the length.",
+            "why": "Checks the page’s trick: at 30 mm the resolution is 1.69 by hand, at 120 mm twice that. Exact but for rounding."
+          },
+          "overlap": {
+            "title": "Resolution 1.5: 0.13 % on the wrong side",
+            "setting": "Green pen, a stroke 0.8 mm wide, 0.5 mm per lot, the water 24 mm past the stroke.",
+            "reads": "LibreTexts: With two spots of equal size and a resolution of 1.50, only 0.13 % overlap.",
+            "why": "Checks from when on dyes are called apart here. The source gives two digits, the page finds 0.135 %; allowed are 5 %."
+          }
+        }
+      },
+      "symbols": {
+        "chromatography_h": "height of the water",
+        "chromatography_x": "way of the middle of the spot",
+        "chromatography_l": "way of the water past the stroke",
+        "chromatography_k": "time on the paper divided by time in the water, 3",
+        "chromatography_w": "width of the spot",
+        "chromatography_delta": "way per lot, 0.5",
+        "chromatography_n": "number of lots, 100",
+        "chromatography_R": "chance to ride along, ½",
+        "chromatography_Rs": "resolution of two spots",
+        "chromatography_xs": "ways of the two spots",
+        "chromatography_ws": "widths of the two spots",
+        "chromatography_q": "share of each dye on the wrong side"
+      }
+    }
+  }
+}

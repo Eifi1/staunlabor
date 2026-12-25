@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "airbag": {
+      "at": {
+        "crash": "Un’auto urta un muro rigido, come in una prova d’urto. Dentro è seduto un manichino. Lei vede l’urto rallentato trenta volte: la parte anteriore si ripiega, l’abitacolo dietro resta intero.",
+        "hold": "Lei decide di quanto si accartoccia la parte anteriore, quanto è lenta la cintura e che cosa trattiene il manichino: una cintura, una cintura con airbag o niente.",
+        "g": "La forza di una frenata si dà in g. 1 g significa: la velocità cambia tanto in fretta quanto in caduta libera. A 16 g la cintura preme con 16 volte il peso del corpo."
+      },
+      "view_scene": "Un’auto con un manichino urta un muro",
+      "view_speed": "La velocità dell’auto e del manichino nel tempo",
+      "view_g": "La frenata dell’auto e del manichino nel tempo",
+      "view_trick": "La frenata del manichino secondo la corsa di deformazione, con la cintura, con l’airbag e senza niente",
+      "play": {
+        "title": "Contro il muro, rallentato trenta volte",
+        "hint": "Lasci che l’auto urti il muro e cambi la corsa di deformazione, la cintura e la velocità. Ogni modifica la riporta all’inizio.",
+        "caption": "Auto, distanze e manichino sono disegnati nella stessa scala; la parte posteriore manca. Le due barre in basso mostrano quanta strada hanno fatto l’auto e il manichino dal contatto.",
+        "car": "Auto",
+        "person": "Manichino",
+        "clock": "{{ms}} ms",
+        "kmh": "Velocità",
+        "kmh_hint": "La velocità con cui l’auto urta il muro.",
+        "crumple": "Corsa di deformazione",
+        "crumple_hint": "Di quanto si accorcia la parte anteriore. In una prova a 57 km/h un’auto del 2025 si è accorciata di circa 45 cm.",
+        "slack": "Cintura lenta",
+        "slack_hint": "Di quanto avanza il manichino prima che la cintura trattenga. Senza cintura questo cursore non conta.",
+        "hold": "Che cosa trattiene il manichino",
+        "holds": {
+          "belt": "cintura",
+          "bag": "cintura e airbag",
+          "none": "niente",
+          "belt_note": "La cintura cede di 15 cm e intanto frena in modo uniforme.",
+          "bag_note": "L’airbag aiuta a fermare il manichino, quindi la cintura può cedere di più. Insieme sfruttano 25 cm dell’abitacolo.",
+          "none_note": "Il manichino vola per 30,5 cm fino al volante e lì viene fermato in 6 cm."
+        },
+        "status": {
+          "start": "L’auto urta il muro e rallenta. Il manichino viene frenato solo quando qualcosa lo trattiene.",
+          "held": "Il manichino è fermo. È stato frenato con {{g}} g, forte come in un arresto da piena velocità in {{way}} cm.",
+          "none": "Il manichino ha urtato il volante a {{u}} km/h ed è stato frenato con {{g}} g, forte come in un arresto da piena velocità in {{way}} cm."
+        },
+        "person_tile": "Frenata del manichino",
+        "car_tile": "Frenata dell’abitacolo",
+        "way_tile": "Arresto altrettanto duro in",
+        "caught_tile": "Velocità rispetto all’auto quando qualcosa trattiene",
+        "stop_tile": "Il manichino è fermo dopo",
+        "fall_tile": "Altrettanto veloce dopo una caduta da"
+      },
+      "chart": {
+        "time": "tempo in ms",
+        "speed": "velocità in km/h",
+        "g": "frenata in g",
+        "crumple": "deformazione in cm",
+        "speed_caption": "Più la linea scende dolcemente, più l’arresto è dolce. Dove il manichino è più veloce dell’auto, avanza nell’abitacolo.",
+        "g_caption": "Lo stesso moto visto come frenata: una barra bassa e lunga toglie tanta velocità quanta una alta e corta."
+      },
+      "sweet": {
+        "trick": "Il manichino ha due distanze, una dopo l’altra, per fermarsi: la corsa di deformazione dell’auto e quella che la cintura gli lascia nell’abitacolo. All’inizio di questa pagina sono insieme 45 + 15 = 60 cm. Più lunga è la distanza, più dolce è l’arresto. Ma la zona di deformazione aiuta davvero solo chi è legato all’auto.",
+        "caption": "Quanto forte viene frenato il manichino, secondo quanto si accartoccia l’auto. Il punto mostra la Sua regolazione.",
+        "slack": "Una cintura lenta spreca distanza. Con soli 5 cm di gioco il manichino vola ancora per 30 cm senza frenare, perché finché la cintura non trattiene l’auto frena senza di lui. Della distanza restano 35 cm invece di 60, e 16 g diventano 28.",
+        "none": "Senza cintura il manichino vola quasi tanto a lungo quanto l’auto frena. Raggiunge il volante dopo 53 ms; l’auto è ferma dopo 65. La corsa di deformazione è allora quasi sprecata: sono 131 g con 45 cm e sarebbero 161 g con 5 cm.",
+        "bag": "L’airbag deve quindi essere pronto in circa 50 ms. Si accende circa 15 ms dopo l’urto ed è pieno dopo 50 ms. Completa la cintura e non la sostituisce: secondo una stima della NHTSA, l’ente statunitense per la sicurezza stradale, il rischio di morire in un urto frontale cala del 61 % con cintura e airbag, del 50 % con la sola cintura e del 34 % con il solo airbag."
+      },
+      "model": {
+        "intro": "Prima l’auto. Deve perdere tutta la sua velocità nella distanza di cui si accorcia la parte anteriore.",
+        "car": "La frenata è il quadrato della velocità diviso per il doppio della distanza. Una deformazione doppia la dimezza.",
+        "car_numbers": "Da 50 km/h e in 45 cm sono 21,9 g. Con una parte anteriore che cedesse di soli 5 cm sarebbero 197 g. L’urto equivale a una caduta da 9,8 m di altezza.",
+        "momentum": "Lo stesso si può dire con il tempo. Forza per tempo è la quantità di moto da togliere. Chi allunga il tempo ha bisogno di meno forza. L’auto è ferma dopo 65 ms, il manichino con la cintura dopo 86 ms, con l’airbag dopo 101 ms.",
+        "impulse": "La forza media per la durata è uguale alla massa per la velocità.",
+        "slack_intro": "Ora il manichino. Finché la cintura non trattiene o non arriva il volante, niente lo frena. Intanto l’auto resta indietro.",
+        "slack": "Per questo tempo vola libero, e questa è poi la sua velocità rispetto all’auto. Vale finché la distanza libera è più corta della corsa di deformazione. Altrimenti l’auto è già ferma e il manichino urta a piena velocità.",
+        "slack_numbers": "Senza cintura ci sono 30,5 cm fino al volante. Il manichino lo urta a 41 km/h, perché a quel punto l’auto ha già perso molta velocità.",
+        "person": "Rispetto al suolo il manichino percorre s + d + p prima di fermarsi. Di questi vola 2√(ds) senza frenare. Nel resto deve perdere tutta la sua velocità.",
+        "person_numbers": "Con la cintura ben tesa sono 60 cm e 16,4 g, con l’airbag 70 cm e 14,1 g. Con 10 cm di gioco entrambi sfruttano gli stessi 25 cm dell’abitacolo, e sono 35,7 g.",
+        "early": "Se la distanza p è così corta che il manichino è già lento come l’auto prima che questa si fermi, fa il resto insieme a lei. Allora vale questa formula. È così senza cintura: d è cinque volte più lunga di p, e il manichino viene frenato sei volte più forte dell’auto."
+      },
+      "computed": {
+        "system": "Sono tutte formule chiuse; niente viene approssimato passo per passo. Per ogni istante la pagina calcola dove sono arrivati l’auto e il manichino. Ecco la strada del manichino mentre viene frenato.",
+        "way": "Prima volo libero fino al tempo t₁, poi frenata uniforme fino all’arresto.",
+        "test": "Il modello è troppo dolce. In una prova della NHTSA del 2025 una Nissan Murano ha urtato un muro a 56,66 km/h. La parte anteriore si è accorciata di 44,7 cm; alle porte si è misurata poi una differenza di 3 mm al massimo. Il torace del manichino alla guida, con cintura e airbag, è stato frenato con 46,5 g al massimo. Il modello dà 18,1 g. Frena con la stessa forza dall’inizio alla fine, e nessun urto reale è così uniforme.",
+        "assumed": "La distanza dal volante, 30,5 cm, è stata misurata su quel manichino. I 15 cm di cui cede una cintura e i 6 cm al volante seguono un esempio di calcolo della Georgia State University. I 25 cm con l’airbag sono un’ipotesi.",
+        "left_out": "Sono tralasciati: il rimbalzo dell’auto, il pretensionatore, che tende la cintura nei primi millisecondi, la testa, che si muove per conto suo, e il fatto che l’airbag distribuisce la pressione su una grande superficie. Che cosa sopporta una persona, questa pagina non lo dice."
+      },
+      "symbols": {
+        "a": "frenata dell’auto",
+        "v": "velocità all’urto",
+        "s": "corsa di deformazione",
+        "F": "forza media sul manichino",
+        "T": "tempo fino al suo arresto",
+        "m": "massa del manichino",
+        "t1": "tempo finché qualcosa trattiene il manichino",
+        "u": "velocità del manichino rispetto all’auto in quel momento",
+        "d": "distanza libera nell’abitacolo",
+        "ap": "frenata del manichino",
+        "p": "distanza nell’abitacolo in cui il manichino viene frenato",
+        "x": "strada del manichino dal contatto",
+        "t": "tempo dal contatto"
+      }
+    },
+    "checks": {
+      "cases": {
+        "airbag": {
+          "foot": {
+            "title": "Fermarsi in un piede: 30 g",
+            "setting": "48,3 km/h (30 miglia all’ora), deformazione 30,5 cm (un piede), cintura tesa.",
+            "reads": "In un esempio di calcolo della Georgia State University un’auto si ferma da 30 miglia all’ora in un piede; la frenata è di circa 30 g.",
+            "why": "Verifica la frenata dell’auto. La pagina dà 30,09 g; la fonte arrotonda."
+          },
+          "stretch": {
+            "title": "Mezzo piede di cintura in più: 20 g",
+            "setting": "La stessa auto; la cintura cede di 15 cm.",
+            "reads": "Se la cintura si allunga di mezzo piede, la frenata del conducente scende a 20 g.",
+            "why": "Verifica che la deformazione e la corsa della cintura si sommano. La pagina dà 20,16 g: mezzo piede sono 15,24 cm, la pagina usa 15."
+          },
+          "unbelted": {
+            "title": "Senza cintura: cinque volte tanto",
+            "setting": "La stessa auto, niente trattiene il manichino.",
+            "reads": "Senza cintura la distanza di arresto è circa un quinto di quella con una cintura che non si allunga, e la forza media circa cinque volte maggiore. Cinque volte 30 g sono 150 g.",
+            "why": "Verifica l’urto contro il volante quando l’auto è già ferma. La pagina dà 150,3 g."
+          },
+          "fall": {
+            "title": "50 km/h: come cadere da 10 m",
+            "setting": "50 km/h.",
+            "reads": "In una caduta da 10 m di altezza si raggiunge una velocità di all’incirca 50 km/h.",
+            "why": "Verifica l’altezza della caduta. La pagina dà 9,84 m; la fonte dice «all’incirca»."
+          },
+          "slack": {
+            "title": "5 cm di gioco: restano 35 cm",
+            "setting": "50 km/h, 45 cm di deformazione, la cintura lenta di 5 cm.",
+            "reads": "Tutta la strada del manichino rispetto al suolo, meno la parte che vola senza frenare.",
+            "why": "Verifica quanto costa la cintura lenta. A mano: 45 + 5 + 15 − 2 · √(45 · 5) = 65 − 30 = 35 cm.",
+            "step": "Nessuna fonte scrive la formula così. Finché niente trattiene, l’auto resta indietro di ½at². Dopo 2√(ds)/v questa è la distanza libera d. In questo tempo il manichino vola 2√(ds). Per la frenata rimane il resto di s + d + p."
+          },
+          "early": {
+            "title": "Senza cintura con 45 cm di deformazione: 131 g",
+            "setting": "50 km/h, 45 cm di deformazione, niente trattiene il manichino.",
+            "reads": "Urtando il volante il manichino perde la sua velocità rispetto all’auto, e l’auto continua a frenare.",
+            "why": "Verifica il caso in cui il manichino arriva alla velocità dell’auto prima che questa sia ferma. A mano: rispetto all’auto 41,16 km/h, in 6,1 cm 109,3 g; più i 21,9 g dell’auto.",
+            "step": "Nessuna fonte scrive la formula così. Visto dall’auto, il manichino si ferma da u nella distanza p, e questo richiede u²/(2p). L’auto stessa viene frenata con a. Insieme fa a · (1 + d/p)."
+          }
+        }
+      },
+      "symbols": {
+        "airbag_a": "frenata dell’auto",
+        "airbag_v": "velocità all’urto",
+        "airbag_s": "corsa di deformazione",
+        "airbag_p": "quanto cedono la cintura o il volante",
+        "airbag_ap": "frenata del manichino",
+        "airbag_h": "altezza della caduta",
+        "airbag_g": "accelerazione della caduta libera",
+        "airbag_w": "distanza in cui il manichino viene frenato",
+        "airbag_d": "distanza libera nell’abitacolo",
+        "airbag_u": "velocità del manichino rispetto all’auto"
+      }
+    }
+  }
+}

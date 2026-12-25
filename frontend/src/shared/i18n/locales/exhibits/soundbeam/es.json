@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "soundbeam": {
+      "at": {
+        "row": "Ocho altavoces están en fila y tocan el mismo tono. Ninguno gira. Aun así, la fila puede enviar el tono hacia donde usted está sentado, y al lado se oye poco.",
+        "delay": "Para ello cada uno empieza un poquito más tarde que su vecino, una fracción de milésima de segundo. Busque el retraso con el que suena fuerte en su sitio."
+      },
+      "view_waves": "Desde arriba: la fila de altavoces, delante las ondas de su tono y su sitio",
+      "view_directions": "Curva: cuánto sonido va en cada dirección, de 90 grados a la izquierda a 90 grados a la derecha",
+      "view_arrows": "Ocho flechas una tras otra, para tres direcciones: rectas, curvadas, cerradas en anillo",
+      "play": {
+        "title": "Apunte al sitio",
+        "hint": "Mueva el retraso hasta que el haz llegue a la cabeza. Un toque en la imagen cambia su sitio.",
+        "take_aim": "Apuntar",
+        "together": "Todos a la vez",
+        "delay": "Retraso por altavoz",
+        "delay_hint": "Más: cada uno empieza después que su vecino de la izquierda. Menos: antes.",
+        "seat": "Su sitio",
+        "seat_hint": "0° es de frente a la fila, más es a la derecha.",
+        "tone": "Tono",
+        "tone_hint": "Una onda mide {{cm}} cm.",
+        "spacing": "Distancia entre altavoces",
+        "speakers": "Número de altavoces",
+        "sound_hint": "El mismo tono, tan fuerte como llega a su sitio. Donde hay silencio no oye nada.",
+        "caption": "Desde arriba, 6 m de ancho. Claro: crestas; oscuro: valles; color uniforme: silencio. A trazos: donde todas van al compás. Una oscilación dura aquí un segundo. La imagen no muestra que el sonido se debilita con la distancia. Las cifras valen para lejos.",
+        "chart_caption": "Cuánto llega lejos en cada dirección, en decibelios por debajo del nivel completo. Triángulos: todas al compás. Punto: su sitio. Lo que queda más de 40 dB por debajo se dibuja en el borde inferior.",
+        "still": "silencio",
+        "aim": "El retraso apunta a",
+        "width": "Haz, de silencio a silencio",
+        "side": "Haz lateral más fuerte",
+        "gain": "En el sitio, frente a uno solo",
+        "phase": "Desfase por vecino",
+        "last": "El último empieza tras",
+        "status": {
+          "ahead": "De frente, todas las ondas llegan al compás.",
+          "right": "A {{deg}}° a la derecha, todas las ondas llegan al compás.",
+          "left": "A {{deg}}° a la izquierda, todas las ondas llegan al compás.",
+          "many": "En {{n}} direcciones, todas las ondas llegan al compás.",
+          "none": "En ninguna dirección llegan todas las ondas al compás.",
+          "wide": "Delante de la fila no hay silencio total en ninguna parte.",
+          "seat_still": "En su sitio se anulan.",
+          "seat_full": "En su sitio suena tan fuerte como puede esta fila.",
+          "seat_less": "A su sitio llegan {{db}} dB menos que si todas fueran al compás."
+        }
+      },
+      "sweet": {
+        "answer": "Si se sienta a la derecha delante de la fila, de cada altavoz al siguiente el camino hasta usted se acorta un poco. Si el más cercano empieza más tarde justo lo que el sonido tarda en ese trozo, todas las ondas llegan al compás. Para 30° a la derecha, con 17 cm entre vecinos, son 8,5 cm y 248 millonésimas de segundo.",
+        "caption": "Cada flecha es la onda de un altavoz, 1000 Hz, 17 cm entre vecinos. A la izquierda, la dirección respecto al haz; a la derecha, lo que queda de ocho. En el haz todas las flechas apuntan igual. Al lado, cada una está girada respecto a la anterior: a 7,2° queda el tramo a trazos, 5,1. A 14,6° el anillo se cierra y hay silencio.",
+        "pitch": "Hacia dónde apunta el haz no depende de la altura del tono: el retraso compensa un camino. Su anchura sí. Apuntando de frente, un tono de 1000 Hz calla a los 14,6°; una octava más arriba, ya a los 7,2°. Un tono de 200 Hz es demasiado grave para esta fila: sale casi sin concentrarse, y a 30° de lado solo faltan 2 dB.",
+        "apart": "Los tonos agudos, en cambio, traen un segundo haz. Si la fila apunta 2000 Hz a 30° a la derecha, otro tanto va a 31° a la izquierda, porque las ondas también encajan desplazadas una oscilación entera. Mientras los altavoces estén separados menos de media longitud de onda, en el modelo nunca hay más de un haz."
+      },
+      "model": {
+        "intro": "Se calcula para un sitio lejano, a muchas longitudes de la fila. Allí los caminos desde todos los altavoces corren uno junto a otro.",
+        "way": "En esto es más corto el camino desde el vecino de la derecha si usted está sentado en el ángulo θ a la derecha del frente.",
+        "aim": "A la izquierda, lo que recorre el sonido durante el retraso. Si es tan largo como el trozo en que el vecino está más cerca, ambas ondas llegan al compás. La altura del tono no aparece. Si es más largo que la propia distancia entre vecinos, no existe tal dirección.",
+        "share": "q cuenta cuántas oscilaciones va cada onda por delante de la de su vecino de la izquierda. A es lo que queda de N ondas igual de fuertes: todo si q es entero; nada si N·q es entero pero q no. En medio hay haces laterales más débiles. Con ocho altavoces, el más fuerte tiene algo menos de un cuarto de la presión sonora completa.",
+        "edges": "Aquí está la primera dirección en silencio a cada lado del haz. Cuanto más larga la fila y más corta la onda, más estrecho el haz. Si el seno sale mayor que 1, en ese lado no hay ninguna.",
+        "second": "Desplazadas oscilaciones enteras, las ondas también van al compás. Cada número entero m que da un seno entre −1 y 1 es un haz igual de fuerte; m = 0 es el apuntado.",
+        "low": "Los tonos graves apenas se dejan dirigir así. De las filas de menos de unos tres metros, una fuente dice que por debajo de 100 Hz empiezan a radiar en todas direcciones. El modelo concuerda: doce altavoces cada 25 cm solo tienen una dirección en silencio a partir de 114 Hz.",
+        "elsewhere": "Con las mismas cuentas, los radares dirigen su haz sin girar la antena. Al revés, una fila de micrófonos escucha en la dirección elegida.",
+        "links": "También aquí hay ondas que se refuerzan o se anulan:"
+      },
+      "computed": {
+        "closed": "Aquí nada se calcula paso a paso en el tiempo: la curva evalúa la fórmula de A en cada dirección. La página busca el haz lateral más fuerte entre las dos primeras direcciones en silencio, acortando el tramo una y otra vez en un tercio.",
+        "level": "La parte de la presión sonora completa se convierte en decibelios. La mitad de presión son 6 dB menos.",
+        "picture": "Para la imagen, la página suma en cada punto las ondas de todos los altavoces, cada una por su propio camino. La fracción r/rₙ quita la pérdida con la distancia, para que también el borde se vea claro.",
+        "left_out": "Se ha dejado fuera que los altavoces reales concentran por sí mismos los agudos hacia delante. Aquí cada uno radia igual hacia todos los lados, también hacia atrás. Tampoco hay ecos del suelo y las paredes, que en una sala llenan los sitios en silencio."
+      },
+      "symbols": {
+        "x": "trozo en que el vecino está más cerca",
+        "d": "distancia entre altavoces",
+        "theta": "dirección, desde el frente hacia la derecha",
+        "theta0": "dirección a la que se apunta",
+        "c": "velocidad del sonido, 343 m/s",
+        "tau": "retraso de vecino a vecino",
+        "q": "adelanto de vecino a vecino, en oscilaciones",
+        "f": "frecuencia del tono",
+        "lambda": "longitud de onda",
+        "A": "parte de la presión sonora completa",
+        "N": "número de altavoces",
+        "m": "número entero",
+        "L": "nivel comparado con el haz",
+        "p": "oscilación en un punto, 1 = todas al compás",
+        "n": "número del altavoz",
+        "rn": "camino desde el altavoz n",
+        "r": "camino desde el centro de la fila",
+        "t": "tiempo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "soundbeam": {
+          "radar": {
+            "title": "Un radar apunta a 40°: desfase de 347,1°",
+            "setting": "Ocho altavoces, cada 15 cm, 3430 Hz, apuntando a 40°.",
+            "reads": "De vecino a vecino el tono se desplaza el camino d·sen θ, en grados de una oscilación.",
+            "why": "Comprueba el retraso con un ejemplo de radar resuelto. En el aire, un tono de 3430 Hz tiene la misma longitud de onda, 10 cm."
+          },
+          "second": {
+            "title": "La misma fila tiene un segundo haz: −1,4°",
+            "setting": "Como antes, el sitio casi de frente.",
+            "reads": "Una oscilación entera menos también encaja, y queda casi de frente.",
+            "why": "Comprueba los demás haces cuando los elementos están separados más de media onda.",
+            "step": "Según la primera fuente, las ondas también encajan desplazadas oscilaciones enteras; los números están en la segunda. Una oscilación menos: sen θ = sen 40° − 10/15 = −0,024."
+          },
+          "direction": {
+            "title": "250 millonésimas de segundo: 30°",
+            "setting": "Separación 17,15 cm, retraso 250 µs.",
+            "reads": "Durante el retraso el sonido avanza 8,575 cm, la mitad de la separación.",
+            "why": "Comprueba la dirección que da un retraso.",
+            "step": "La primera fuente da el camino más corto d·sen θ, la segunda la velocidad del sonido. Se iguala a él el camino c·τ: sen θ = 0,08575/0,1715 = 1/2."
+          },
+          "silence": {
+            "title": "La primera dirección en silencio: 14,5°",
+            "setting": "Todos a la vez, separación media onda, 17,15 cm.",
+            "reads": "El seno es un cuarto: la longitud de onda entre ocho veces la separación.",
+            "why": "Comprueba la anchura del haz.",
+            "step": "El numerador de la fórmula se anula por primera vez cuando N·ψ/2 = π. Con ψ = 2π·d·sen θ/λ resulta sen θ = λ/(N·d) = 1/4."
+          },
+          "sidebeam": {
+            "title": "El haz lateral más fuerte: −13 dB",
+            "setting": "La fila tal como está al principio.",
+            "reads": "Queda 13 dB por debajo del haz.",
+            "why": "Comprueba la búsqueda del haz lateral. La fuente redondea; para ocho altavoces la página calcula −12,8 dB."
+          },
+          "eight": {
+            "title": "Ocho al compás frente a uno: 18 dB",
+            "setting": "Apuntando al sitio a 30°.",
+            "reads": "Ocho veces la presión sonora de uno solo, en decibelios.",
+            "why": "Comprueba el nivel en el haz.",
+            "step": "La fuente da la medida, 20·log(p₁/p₂). Ocho ondas iguales al compás tienen ocho veces la presión: 20·log 8 = 18,06 dB."
+          }
+        }
+      },
+      "symbols": {
+        "soundbeam_theta": "dirección, desde el frente hacia la derecha",
+        "soundbeam_theta0": "dirección a la que se apunta",
+        "soundbeam_d": "distancia entre vecinos",
+        "soundbeam_lambda": "longitud de onda",
+        "soundbeam_dphi": "desfase de vecino a vecino",
+        "soundbeam_c": "velocidad del sonido, 343 m/s",
+        "soundbeam_tau": "retraso de vecino a vecino",
+        "soundbeam_N": "número de altavoces",
+        "soundbeam_L": "nivel del haz lateral respecto al haz",
+        "soundbeam_dL": "diferencia de niveles",
+        "soundbeam_p1": "presión sonora de ocho altavoces al compás",
+        "soundbeam_p2": "presión sonora de uno solo"
+      }
+    }
+  }
+}

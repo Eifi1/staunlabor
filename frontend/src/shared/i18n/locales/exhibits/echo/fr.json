@@ -1,0 +1,200 @@
+{
+  "experiments": {
+    "echo": {
+      "at": {
+        "tube": "Un long tube est posé dehors, ouvert aux deux bouts. Vous vous tenez à l’une des ouvertures et vous y frappez dans vos mains, criez ou sifflez.",
+        "echo": "Le son parcourt le tube jusqu’à l’autre bout, y est renvoyé et ressort au bout d’un moment. Ce qui revient n’est pas tout à fait ce que vous y avez mis.",
+        "question": "Combien de temps le son voyage-t-il, et que lui fait le tube ?"
+      },
+      "view_tube": "Le tube de côté, le son à l’intérieur au ralenti",
+      "view_trace": "L’appel et l’écho au fil du temps",
+      "view_spectrum": "Spectre de l’appel et de l’écho",
+      "view_arrival": "Quand chaque fréquence revient",
+      "view": {
+        "you": "Vous",
+        "open": "ouvert"
+      },
+      "caption": "À gauche l’ouverture où vous vous tenez, à droite l’extrémité ouverte. La bande est l’onde plane de votre appel ({{call}}) ; les points sont des parties du mode transversal, chacune à sa propre vitesse et d’autant plus marquée qu’elle revient plus fort. Le temps s’écoule {{slow}} fois plus lentement.",
+      "play": {
+        "title": "Un appel dans le tube",
+        "hint": "Frappez dans vos mains, criez ou sifflez : le son parcourt le tube aller et retour, fortement ralenti. En dessous, l’écho au fil du temps et son spectre. Changez la longueur, la largeur et la température.",
+        "calls": {
+          "clap": "Frapper",
+          "shout": "Crier",
+          "whistle": "Siffler"
+        },
+        "place": "Où vous appelez dans l’ouverture",
+        "places": {
+          "rim": "Au bord",
+          "middle": "Au milieu"
+        },
+        "length": "Longueur du tube",
+        "length_hint": "La page commence à 50 m. Deux fois plus long, deux fois plus tard.",
+        "diameter": "Diamètre",
+        "diameter_hint": "La page commence à 40 cm. Plus le tube est large, plus le mode transversal commence bas, et plus l’extrémité ouverte laisse sortir d’aigus.",
+        "air": "Température de l’air",
+        "air_hint": "La page commence à 20 °C. Dans l’air chaud le son va plus vite : à 30 °C l’écho de 50 m revient après 0,2865 s.",
+        "frequency": "Fréquence des chiffres",
+        "frequency_hint": "Les chiffres ci-dessous valent pour cette fréquence ; la page commence à 250 Hz. Le repère montre où commence le mode transversal.",
+        "delay": "Écho après",
+        "cutoff": "Mode transversal dès",
+        "walls": "Perte aux parois",
+        "end": "Perte à l’extrémité ouverte",
+        "together": "Écho plus faible de",
+        "cross": "Mode transversal de retour après",
+        "status": {
+          "clap": "Après {{delay}} s revient un coup sourd, {{db}} dB sous le claquement.",
+          "tone": "Après {{delay}} s l’écho revient, à son plus fort {{db}} dB plus faible.",
+          "sweep": "Au-dessus de {{fc}} Hz le son revient aussi dans le mode transversal, d’autant plus tard qu’il est près de {{fc}} Hz : le tube continue de siffler.",
+          "middle": "Lancé au milieu, l’appel n’excite pas le mode transversal : rien ne continue de siffler.",
+          "narrow": "Le mode transversal ne commence qu’à {{fc}} Hz, au-dessus du son des appels : rien ne continue de siffler."
+        }
+      },
+      "trace": {
+        "call": "Appel",
+        "echo": "Écho",
+        "level": "Niveau",
+        "time": "Temps après l’appel",
+        "caption": "La plus grande oscillation par tranches de 3,9 ms, en dB sous la plus grande de l’appel, coupée en bas à −80 dB. En tirets l’appel, en trait plein l’écho."
+      },
+      "spectrum": {
+        "call": "Appel",
+        "plane": "Écho, onde plane",
+        "cross": "Écho, mode transversal",
+        "level": "Niveau",
+        "frequency": "Fréquence",
+        "caption": "Quelle est la force de chaque fréquence dans l’appel et avec quelle force elle revient, en dB sous la plus forte de l’appel. Un son tenu a des raies, sa fondamentale et ses harmoniques, dessinées en points. Le mode transversal seulement au-dessus de sa fréquence de coupure."
+      },
+      "arrival": {
+        "plane": "onde plane",
+        "cross": "mode transversal",
+        "back": "De retour après",
+        "frequency": "Fréquence",
+        "caption": "Le tube de la page : l’onde plane revient après 0,291 s à toutes les fréquences, le mode transversal seulement à partir de 503 Hz, et d’autant plus tard qu’il est près de 503 Hz. Coupé en haut à 2 s."
+      },
+      "model": {
+        "intro": "La page prend un tube de 50 m de long et 40 cm de diamètre, dans de l’air à 20 °C ; la longueur et la largeur d’un vrai tube à écho varient de l’un à l’autre. Le son va jusqu’à l’extrémité ouverte, y est renvoyé et revient.",
+        "delay": "Le son va dans l’air sec à la vitesse c, d’autant plus vite qu’il fait chaud. L’écho met 2L/c pour l’aller et le retour : dans le tube de la page 343,2 m/s et 0,291 s, par une journée à 30 °C 349,0 m/s et 0,2865 s.",
+        "walls_intro": "Contre la paroi, l’air frotte dans une couche mince, et il y échange de la chaleur avec la paroi. Les deux prennent de l’énergie au son. Kirchhoff l’a calculé en 1868.",
+        "walls": "L’amplitude décroît le long du tube comme e^(−αx). α croît comme la racine de la fréquence : quatre fois la fréquence, deux fois l’amortissement ; un tube deux fois plus étroit amortit deux fois plus. L’onde est ralentie d’autant. Dans le tube de la page, les parois prennent à l’écho 2,02 dB à 250 Hz et 4,04 dB à 1 kHz.",
+        "end_intro": "À l’extrémité ouverte l’onde est renvoyée, sa pression retournée. Les notes graves reviennent presque entières ; des aiguës, une part sort à l’air libre.",
+        "end": "Levine et Schwinger ont calculé en 1948 la réflexion à l’extrémité ouverte d’un tube à paroi mince ; Silva et ses collègues ont ajusté en 2009 cette formule à leurs valeurs. Pour ka petit, |R| ≈ 1 − (ka)²/2, et l’onde semble faire demi-tour 0,6133 rayon au-delà de l’extrémité. Les valeurs vont jusqu’à l’apparition du premier mode transversal symétrique ; au-delà la page garde la formule.",
+        "end_numbers": "Dans le tube de la page, ka = 0,92 à 250 Hz : l’extrémité ouverte prend à l’écho 2,89 dB, les parois 2,02 dB, 4,91 dB en tout, et l’onde fait demi-tour 0,53 rayon au-delà de l’extrémité. À 1 kHz l’extrémité prend 15,0 dB. C’est pourquoi l’écho sonne plus sourd que l’appel.",
+        "cross_intro": "Outre l’onde plane, un tube large porte des modes transversaux : du son qui va en biais d’une paroi à l’autre. Le premier commence à une fréquence de coupure, et juste au-dessus il n’avance que lentement le long du tube.",
+        "cross": "j′₁₁ = 1,84118 est le premier zéro de la dérivée de J₁. Dans le tube de la page le mode transversal commence à 503 Hz, dans un tube large de 10 cm à 2011 Hz, dans un tube de 5 cm à 4023 Hz. Le long du tube il va à la vitesse de groupe v_g, d’autant plus lente que f est près de f_c.",
+        "sweep": "Les parties d’un claquement reviennent donc l’une après l’autre : 838 Hz après 0,364 s, 675 Hz après 0,437 s, 581 Hz après 0,583 s, 519 Hz après 1,165 s. On entend une note qui descend vers 503 Hz. Un sifflement de 1 kHz revient deux fois : en onde plane après 0,291 s, dans le mode transversal 46 ms plus tard.",
+        "choices": "La page suppose elle-même trois choses ; aucune de ses sources ne les donne. Appelé au bord de l’ouverture, le mode transversal reçoit à chaque fréquence au-dessus de f_c autant que l’onde plane ; au milieu rien, car sur l’axe il ne vibre pas. L’extrémité lointaine le renvoie comme l’onde plane au nombre d’onde du mode le long du tube : entièrement à la fréquence de coupure, comme l’écrivent Rienstra et Hirschberg, et bien au-dessus comme l’onde plane. Et les parois lui prennent par seconde autant qu’à l’onde plane."
+      },
+      "computed": {
+        "system": "La page n’a besoin d’aucune boucle dans le temps. Pour chaque fréquence, le chemin dans le tube aller et retour est une formule fermée : onde plane et mode transversal, chacun avec l’amortissement par les parois, le retard et la réflexion à l’extrémité. L’écho est le spectre de l’appel multiplié par ce chemin.",
+        "trip": "L’aller et retour pour chaque fréquence : l’onde plane et, avec la part s, le mode transversal, qui a le long du tube le nombre d’onde k_z et est amorti de α/q par mètre.",
+        "inverse": "Retour dans le temps : les fréquences positives, doublées sauf en zéro, additionnées ; la partie réelle est le son.",
+        "transform": "La page calcule le spectre en 8193 fréquences de 0 à 4096 Hz, espacées de 0,5 Hz, et le ramène dans le temps par une transformée de Fourier rapide sur 16384 points : 8192 valeurs par seconde, 2 s de long, l’appel à 0,15 s. Ce que le mode transversal apporterait plus de 1,65 s après l’appel est estompé dès 1,35 s, pour que rien ne passe de la fin au début. On montre la plus grande oscillation de chaque tranche de 32 valeurs, 3,9 ms.",
+        "calls": "Les appels sont des formes propres à la page : le claquement, un clic de 0,12 ms dont le son monte jusqu’à environ 2 kHz (tombé à 1/e à 1,88 kHz) ; le cri, la voyelle a sur 200 Hz, ses harmoniques les plus fortes à 800 et 1600 Hz, près des deux formants d’une voix d’homme à 850 et 1610 Hz ; le sifflement, un son de 1 kHz avec une faible octave.",
+        "causal": "L’écho n’arrive pas trop tôt : jusqu’à 5 ms avant le retard il reste plus de 80 dB sous le coup, car la formule de l’extrémité ouverte est causale.",
+        "left_out": "Laissés de côté : l’ouverture proche (l’écho est l’onde quand elle y arrive à nouveau ; les échos suivants qu’elle renvoie, la page ne les suit pas) ; tous les modes transversaux sauf le premier, et comment un mode transversal est réellement excité et renvoyé ; l’amortissement dans l’air lui-même ; que la viscosité de l’air croît avec la température ; un tube rugueux ou courbé, le vent et l’oreille. La page ne fait pas entendre l’écho."
+      },
+      "sweet": {
+        "trick": "L’astuce : pour le son, le tube est à la fois filtre et prisme. L’extrémité ouverte laisse sortir les aigus, et les parois les amortissent plus que les graves : l’écho sonne sourd. Au-dessus de la coupure du mode transversal, de plus, chaque fréquence va à sa propre vitesse, d’autant plus lente qu’elle est près de la coupure.",
+        "numbers": "Ainsi les parties d’un claquement reviennent l’une après l’autre, les aiguës d’abord, celles près de 503 Hz en dernier : le claquement devient un sifflement qui descend. Un tube de 5 cm de diamètre ne continue pas de siffler ; son mode transversal ne commencerait qu’à 4023 Hz."
+      },
+      "symbols": {
+        "c": "vitesse du son",
+        "theta": "température de l’air",
+        "tE": "retard de l’écho",
+        "L": "longueur du tube",
+        "alpha": "amortissement par les parois, par mètre",
+        "a": "rayon du tube",
+        "f": "fréquence",
+        "nu": "viscosité cinématique de l’air, 1,5·10⁻⁵ m²/s",
+        "gamma": "rapport des chaleurs spécifiques, 1,4",
+        "Pr": "nombre de Prandtl de l’air, 0,72",
+        "R": "réflexion à l’extrémité ouverte : pression renvoyée sur pression arrivante",
+        "k": "nombre d’onde, 2πf/c",
+        "fit": "nombres de la formule ajustée : 1,2266 et 0,504",
+        "delta": "correction d’extrémité : à quelle distance au-delà de l’extrémité l’onde semble faire demi-tour",
+        "fc": "fréquence de coupure du premier mode transversal",
+        "j11": "premier zéro de la dérivée de J₁",
+        "d": "diamètre du tube",
+        "vg": "vitesse de groupe du mode transversal le long du tube",
+        "H": "aller et retour : écho sur appel, à chaque fréquence",
+        "s": "part de l’appel dans le mode transversal : 1 au bord, 0 au milieu",
+        "q": "vitesse de groupe du mode transversal divisée par c",
+        "kz": "nombre d’onde du mode transversal le long du tube",
+        "p": "son de l’écho",
+        "C": "spectre de l’appel",
+        "fn": "n-ième fréquence",
+        "df": "écart entre les fréquences, 0,5 Hz",
+        "wn": "poids : 1 en n = 0, sinon 2",
+        "N": "nombre de points, 16384",
+        "t": "temps"
+      }
+    },
+    "checks": {
+      "cases": {
+        "echo": {
+          "delay": {
+            "title": "L’écho par une journée chaude : 0,2865 s",
+            "setting": "Le tube de la page, long de 50 m, dans de l’air à 30 °C.",
+            "reads": "Pour de l’air sec à θ degrés Celsius, c ≈ 331,32 m/s · √(1 + θ/273,15).",
+            "why": "Vérifie la vitesse du son et le retard. À la main : c = 331,32 · √(1 + 30/273,15) = 349,04 m/s, 2 · 50 m/349,04 m/s = 0,2865 s. La page calcule avec 331,3 m/s à 0 °C, 6·10⁻⁵ d’écart.",
+            "step": "La source donne la vitesse, pas le retard. Le pas : l’écho parcourt le tube aller et retour, le chemin 2L à la vitesse c."
+          },
+          "wall": {
+            "title": "Les parois à 1 kHz : 4,6535·10⁻³ par mètre",
+            "setting": "Le tube de la page, large de 40 cm, à 1 kHz.",
+            "reads": "Dans un tube de section A et de périmètre L_p, l’amplitude d’une onde plane décroît comme e^(−αx), avec α = (L_p/(2Ac))·√(πfν)·(1 + (γ − 1)/√(ν/a)) ; pour l’air γ = 1,4, ν/a = 0,72 et ν = 1,5·10⁻⁵ m²/s. C’est le résultat de Kirchhoff.",
+            "why": "Vérifie l’amortissement par les parois. À la main, avec L_p/A = 2/a pour un tube rond : α = (1/(0,2 · 343,2)) · √(π · 1000 · 1,5·10⁻⁵) · (1 + 0,4/√0,72) = 4,6535·10⁻³ par mètre."
+          },
+          "reflection": {
+            "title": "Une note grave à l’extrémité ouverte : 1 − |R| = (ka)²/2",
+            "setting": "Le tube le plus étroit de la page, large de 5 cm, à 50 Hz.",
+            "reads": "Aux basses fréquences |R| = 1 − β(ka)² + o(ka)², avec β = 1/2 pour un tube sans bride. La formule ajustée est R(ω) = −(1 − jka/α)^−(ν+1) avec α = 1,2266 et ν = 0,504, pour la dépendance temporelle exp(−jωt).",
+            "why": "Vérifie quelle part d’une note grave l’extrémité ouverte laisse sortir. À la main : ka = 2π · 50/343,2 · 0,025 = 0,02289, (ka)²/2 = 2,619·10⁻⁴. La formule de la page a β = 0,49982, et le terme suivant croît comme (ka)⁴ : en tout 7,5·10⁻⁴ d’écart."
+          },
+          "end": {
+            "title": "La correction d’extrémité : 0,6133 rayon",
+            "setting": "Le tube le plus étroit de la page, large de 5 cm, à 50 Hz.",
+            "reads": "Aux basses fréquences la correction de longueur vaut L/a = η = 0,6133 pour un tube sans bride, d’après Levine et Schwinger. Un tube agit acoustiquement comme s’il était un peu plus long qu’il n’est.",
+            "why": "Vérifie où l’onde semble faire demi-tour au-delà de l’extrémité. À la main : 0,6133 · 0,025 m = 15,33 mm. La formule de la page donne 0,61308 rayon aux notes graves, 3,6·10⁻⁴ de moins."
+          },
+          "cutoff": {
+            "title": "Le mode transversal commence à 502,84 Hz",
+            "setting": "Le tube de la page, large de 40 cm ; les chiffres à 600 Hz, juste au-dessus de la coupure.",
+            "reads": "La plus petite valeur propre après celle de l’onde plane est j′₁₁ = 1,84118 ; un mode se propage quand la fréquence dépasse f_c = j′c₀/(2πa), et le long du tube à la vitesse de groupe k/ω. Pour un guide d’ondes rond, le même nombre vaut : ω_c = c · 1,8412/r.",
+            "why": "Vérifie à partir de quelle fréquence le mode transversal se propage. À la main : 1,84118 · 343,2/(2π · 0,2) = 502,84 Hz. La page trouve j′₁₁ elle-même, par dichotomie."
+          },
+          "damping": {
+            "title": "L’écho à 250 Hz : 4,91 dB plus faible",
+            "setting": "Le tube de la page à 250 Hz.",
+            "reads": "Les parois amortissent selon Kirchhoff de α par mètre ; l’extrémité ouverte renvoie |R| = |1 − jka/1,2266|^−1,504, la formule ajustée.",
+            "why": "Vérifie de combien l’onde plane revient plus faible. À la main : 8,686 · 2 · 50 m · α = 2,02 dB aux parois, −20 · log₁₀|R| = 2,89 dB à l’extrémité, 4,91 dB en tout.",
+            "step": "Aucune source n’additionne les deux. Le pas : sur le chemin 2L l’amplitude diminue du facteur e^(−2Lα), à l’extrémité de |R| ; en décibels les deux pertes s’additionnent, avec 20 · log₁₀(e) = 8,686 dB par néper."
+          }
+        }
+      },
+      "symbols": {
+        "echo_tE": "retard de l’écho",
+        "echo_L": "longueur du tube",
+        "echo_c": "vitesse du son",
+        "echo_theta": "température de l’air",
+        "echo_alpha": "amortissement par les parois, par mètre",
+        "echo_Lp": "périmètre du tube",
+        "echo_A": "section du tube",
+        "echo_f": "fréquence",
+        "echo_nu": "viscosité cinématique de l’air",
+        "echo_gamma": "rapport des chaleurs spécifiques",
+        "echo_aT": "diffusivité thermique de l’air",
+        "echo_a": "rayon du tube",
+        "echo_R": "réflexion à l’extrémité ouverte",
+        "echo_beta": "facteur devant (ka)²",
+        "echo_k": "nombre d’onde",
+        "echo_delta": "correction d’extrémité : à quelle distance au-delà de l’extrémité l’onde semble faire demi-tour",
+        "echo_eta": "correction d’extrémité en rayons",
+        "echo_fc": "fréquence de coupure du premier mode transversal",
+        "echo_j11": "premier zéro de la dérivée de J₁",
+        "echo_loss": "de combien l’onde plane revient plus faible"
+      }
+    }
+  }
+}

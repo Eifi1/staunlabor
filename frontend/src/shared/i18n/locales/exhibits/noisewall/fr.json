@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "noisewall": {
+      "view_scene": "Route, mur et oreille de profil : les ondes d’un son passent l’arête du mur et s’incurvent vers le bas derrière lui.",
+      "view_bands": "Barres pour huit octaves : ce qu’émet le véhicule et ce qui passe par-dessus le mur.",
+      "view_detour": "Courbes pour la lumière et trois sons : ce que prend une arête selon la longueur du détour.",
+      "at": {
+        "wall": "Une route, un mur, un jardin derrière. De là, on ne voit plus le camion, mais on l’entend : le son passe par-dessus l’arête du mur et s’incurve derrière elle. La lumière aussi, mais si peu qu’on ne le remarque pas.",
+        "page": "Ici, vous construisez le mur, placez l’oreille derrière et choisissez le son dessiné. Les barres montrent ce que le mur prend à chaque hauteur de son."
+      },
+      "play": {
+        "title": "Un mur au bord de la route",
+        "hint": "Choisissez un son grave, puis un aigu, et comparez ce qui arrive derrière le mur. Levez ensuite l’oreille jusqu’à ce qu’elle voie par-dessus.",
+        "caption": "À l’échelle, ondes très ralenties : chaque crête du son choisi, derrière le mur d’autant plus pâle qu’elle est faible. Trait épais : le chemin par l’arête ; tirets : le chemin droit.",
+        "caption_some": "À l’échelle, ondes très ralenties ; pour ce son, une crête sur {{step}} seulement est dessinée, derrière le mur d’autant plus pâle qu’elle est faible. Trait épais : le chemin par l’arête ; tirets : le chemin droit.",
+        "vehicle": "Ce qui passe",
+        "vehicles": {
+          "lorry": "Camion",
+          "car": "Voiture"
+        },
+        "tone": "Son dessiné (Hz)",
+        "wall": "Hauteur du mur",
+        "wall_hint": "Du sol à l’arête. Dans le modèle, le mur est mince, étanche et infiniment long.",
+        "ear": "Hauteur de l’oreille",
+        "ear_hint": "1,6 m : quelqu’un debout dans le jardin. Plus de 2 m : à la fenêtre d’une maison.",
+        "behind": "Oreille derrière le mur",
+        "behind_hint": "À quelle distance du mur se trouve l’oreille.",
+        "road": "Route devant le mur",
+        "road_hint": "À quelle distance du mur se trouve le véhicule. Plus il est près, plus le détour est long.",
+        "speed": "Vitesse",
+        "speed_hint": "Avec la vitesse, le bruit des pneus croît plus vite que celui du moteur.",
+        "tiles": "Voici ce que prend le mur",
+        "whole": "à tout le bruit",
+        "from_engine": "au moteur seul",
+        "from_tyres": "aux pneus seuls",
+        "from_road": "à toute une route",
+        "light": "la lumière entrerait ainsi dans l’ombre",
+        "sound_hint": "Un bruit où chaque octave est aussi forte que calculé. Les petits haut-parleurs rendent à peine les deux plus graves ; mieux vaut un casque.",
+        "place": "On entend",
+        "places": {
+          "behind": "avec le mur",
+          "open": "sans le mur"
+        },
+        "status": {
+          "shadow": "Le chemin par l’arête est plus long de {{detour}} que le chemin droit. À {{hz}} Hz, le mur prend {{loss}} dB ; il arrive {{share}} % de la puissance.",
+          "most": "Le chemin par l’arête est plus long de {{detour}} que le chemin droit. À {{hz}} Hz, le mur prend {{loss}} dB : le modèle n’accorde pas plus à une seule arête.",
+          "seen": "L’oreille voit la route par-dessus le mur. L’arête prend pourtant encore {{loss}} dB à {{hz}} Hz.",
+          "nothing": "L’oreille voit la route par-dessus le mur. À {{hz}} Hz, le mur ne prend rien."
+        }
+      },
+      "chart": {
+        "level": "puissance sonore, dB",
+        "octave": "octave autour de … Hz",
+        "caption": "Contour : ce qu’émet le véhicule. Plein : ce qui passe par-dessus le mur, sans le trajet dans l’air, qui affaiblit tous les sons également. Au-dessus, la différence en dB.",
+        "loss": "ce que prend l’arête, dB",
+        "detour": "détour par l’arête",
+        "light": "lumière",
+        "detour_caption": "La même courbe quatre fois, pour la lumière et pour 8000, 1000 et 63 Hz ; vers la droite par puissances de dix. Tirets : le détour à votre mur, s’il fait obstacle."
+      },
+      "model": {
+        "intro": "Là où le mur barre le chemin droit, il reste au son le chemin par l’arête. Seul compte de combien il est plus long : le détour.",
+        "detour": "Le détour est le trajet du véhicule à l’arête puis à l’oreille, moins le trajet droit. Si l’oreille voit par-dessus le mur, il compte négativement.",
+        "fresnel": "C’est la longueur d’onde qui décide si un détour est long. En 1968, le Japonais Maekawa mesura combien de son se perd derrière un écran et le traça selon le nombre de Fresnel, le détour en demi-longueurs d’onde. Cette formule suit assez bien son graphique :",
+        "loss": "Plus le détour est long et l’onde courte, plus la perte est grande. Quand l’arête effleure la ligne de vue, elle est de 4,8 dB. Le modèle n’accorde pas plus de 20 dB à une seule arête, comme la norme ISO 9613-2 ; sous zéro, il compte zéro.",
+        "numbers": "À l’ouverture de la page, le mur fait 3 m, la route est 8 m devant, l’oreille 20 m derrière : le détour mesure 53 cm. À l’octave la plus grave, autour de 63 Hz, cela prend 8,4 dB, il reste un septième de la puissance ; dès 2000 Hz, 20 dB, il reste un centième. Devant le mur, l’octave la plus forte du camion est celle de 1000 Hz ; derrière, celle de 63 Hz.",
+        "real": "Les vrais murs font moins bien. L’administration américaine des routes compte 5 dB dès que le mur cache la vue et environ 1,5 dB par mètre de plus : pour ce mur, 8,8 dB. Le modèle donne 17,4 dB(A) pour un véhicule juste en face et 13,8 dB(A) pour toute une route. Le (A) signifie que chaque hauteur de son compte à peu près comme l’oreille l’entend.",
+        "left_out": "Le modèle laisse de côté : le sol, qui renvoie et absorbe le son ; les bouts du mur et ce qui le traverse ; les maisons qui renvoient le son ; et l’air. Le vent et les couches d’air de températures différentes courbent les chemins du son.",
+        "decibel": "Ce qu’est un décibel, et pourquoi les décibels ne s’additionnent pas simplement :"
+      },
+      "computed": {
+        "source": "Le bruit de départ vient de la méthode européenne pour les cartes de bruit, CNOSSOS-EU. Elle dit pour chaque octave la force des pneus et celle du moteur, et leur croissance avec la vitesse ; les chiffres valent pour 70 km/h. Les deux partent d’un point à 5 cm au-dessus de la route, et leurs puissances s’ajoutent.",
+        "weighting": "Le calcul retire ensuite à chaque octave ce que prend le mur, la pondère comme l’oreille et additionne les puissances.",
+        "road": "Toute une route, ce sont des véhicules dans chaque direction depuis l’oreille. Pour les lointains, le chemin par le mur n’est guère plus long que le chemin droit, et le mur leur prend moins. On fait la moyenne de ce qui reste sur des angles égaux ; cette formule est établie ici.",
+        "closed": "Tout tient en formules directes, sans pas de temps. Les ondes du dessin sont des cercles autour du véhicule et, derrière le mur, des arcs autour de l’arête ; la même formule dit la pâleur d’un arc."
+      },
+      "sweet": {
+        "answer": "L’astuce : toute onde contourne une arête, mais elle mesure le détour à sa propre longueur. Pour qu’il ne reste qu’un centième dans ce modèle, le détour doit atteindre 2,4 longueurs d’onde. Pour un son de 63 Hz, c’est 13 m, pour 1000 Hz 83 cm, pour 8000 Hz 10 cm. Pour la lumière, un millième de millimètre.",
+        "light": "Voilà pourquoi on ne voit pas derrière le coin. Une onde de 63 Hz mesure 5,4 m, celle de la lumière verte est dix millions de fois plus courte. Selon la même formule, au mur du début, la lumière n’entrerait que de 14 mm dans l’ombre, mesurés 20 m derrière, avant qu’il n’en reste qu’un centième. Au son, tout le jardin est ouvert.",
+        "weighted": "Que derrière le mur « le grondement reste et le sifflement s’en va » est vrai des hauteurs de son, pas du moteur et des pneus. Les pneus aussi sont les plus forts autour de 1000 Hz. En dB(A), le mur du début prend 17,2 au moteur et 17,5 aux pneus : presque autant. Sans la pondération de l’oreille, 11 et 16 dB, car le moteur émet beaucoup de sons graves.",
+        "slits": "Que la lumière aussi contourne les arêtes, on le voit si l’ouverture est assez étroite :",
+        "whisper": "À l’inverse, les ondes courtes obéissent à un miroir, les longues passent à côté :"
+      },
+      "symbols": {
+        "delta": "détour par l’arête",
+        "a": "distance de la route au mur",
+        "b": "distance de l’oreille au mur",
+        "H": "hauteur du mur",
+        "h": "hauteur de l’oreille",
+        "s": "hauteur de la source au-dessus de la route, 0,05 m",
+        "loss": "ce que le mur prend au son",
+        "lambda": "longueur d’onde : 343 m/s divisés par la fréquence",
+        "LR": "puissance sonore des pneus dans une octave",
+        "LM": "puissance sonore du moteur dans une octave",
+        "tyres": "chiffres du tableau pour les pneus",
+        "engine": "chiffres du tableau pour le moteur",
+        "v": "vitesse",
+        "v0": "vitesse pour laquelle vaut le tableau : 70 km/h",
+        "loss_road": "ce que le mur prend à toute une route dans une octave",
+        "loss_k": "ce qu’il prend à un véhicule dans la direction k",
+        "n": "nombre d’angles égaux, 90"
+      }
+    },
+    "checks": {
+      "cases": {
+        "noisewall": {
+          "touch": {
+            "title": "L’arête effleure la ligne de vue : 5 dB",
+            "setting": "Un mur de 1 m, une oreille à 3,375 m de hauteur, 20 m derrière ; la route, 8 m devant.",
+            "reads": "Ce que prend un mur qui cache tout juste la vue.",
+            "why": "Vérifie le début de la courbe avec la règle pratique de l’administration des routes. La formule donne 4,77 dB, la règle arrondit à 5 ; d’où la tolérance."
+          },
+          "chart": {
+            "title": "La courbe de Maekawa, ajustée autrement : 14,9 dB",
+            "setting": "Le mur du début : 3 m de haut, 8 m de route, 20 m de jardin ; l’octave autour de 500 Hz.",
+            "reads": "Ce que le mur prend à cette octave selon la formule de Yamamoto et Takagi.",
+            "why": "Vérifie la formule de la page avec un second ajustement, plus fin, de la même courbe mesurée. Les deux diffèrent de 0,4 dB."
+          },
+          "tanh": {
+            "title": "Une troisième formule : 12,1 dB",
+            "setting": "Le même mur ; l’octave autour de 250 Hz.",
+            "reads": "Ce que le mur prend à cette octave selon la formule d’un bureau d’ingénieurs.",
+            "why": "Vérifie la formule de la page avec une autre, bâtie autrement. Elles diffèrent de 0,6 dB : voilà la précision de tout cela."
+          },
+          "lorry": {
+            "title": "Le camion à 70 km/h : 108 dB",
+            "setting": "Un camion à 70 km/h ; l’octave autour de 1000 Hz.",
+            "reads": "La puissance sonore des pneus et du moteur ensemble.",
+            "why": "Vérifie le bruit de départ avec le tableau. À 70 km/h, la vitesse disparaît des deux formules."
+          },
+          "rule": {
+            "title": "Ce que font les vrais murs : 8,8 dB",
+            "setting": "Le mur du début ; on compare toute la route, non un seul véhicule.",
+            "reads": "5 dB à la ligne de vue et 1,5 dB par mètre au-dessus.",
+            "why": "Montre de combien le modèle dépasse l’expérience : il donne 13,8 dB(A), plus de moitié en plus. Il lui manque le sol, les bouts du mur et le vent ; d’où la large tolérance."
+          },
+          "light": {
+            "title": "La lumière derrière le même mur : 14 mm",
+            "setting": "Le mur du début, mesuré 20 m derrière ; lumière verte de 550 nm.",
+            "reads": "À quelle profondeur dans l’ombre arrive encore un centième de la lumière.",
+            "why": "Vérifie la réponse à la question de la page : la même formule, avec la longueur d’onde de la lumière.",
+            "step": "La formule atteint 20 dB quand 40 fois le détour divisé par la longueur d’onde vaut 97 : à 1,33 millième de millimètre. Selon Pythagore, le chemin s’allonge d’autant à 13,7 mm sous la limite de l’ombre ; on le trouve par dichotomie, sans l’approximation de la page."
+          }
+        }
+      },
+      "symbols": {
+        "noisewall_loss": "ce que prend le mur",
+        "noisewall_delta": "détour par l’arête",
+        "noisewall_lambda": "longueur d’onde",
+        "noisewall_N": "nombre de Fresnel : le détour en demi-longueurs d’onde",
+        "noisewall_L": "puissance sonore totale",
+        "noisewall_AR": "pneus, d’après le tableau : 105,3 dB",
+        "noisewall_AM": "moteur, d’après le tableau : 104,6 dB",
+        "noisewall_H": "hauteur du mur, 3 m",
+        "noisewall_H0": "hauteur où la ligne de vue rencontre le mur, 0,49 m",
+        "noisewall_y": "profondeur dans l’ombre où il reste un centième",
+        "noisewall_a": "de la route au mur, 8 m",
+        "noisewall_b": "du mur à l’oreille, 20 m"
+      }
+    }
+  }
+}

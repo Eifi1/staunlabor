@@ -1,0 +1,195 @@
+{
+  "experiments": {
+    "tippe": {
+      "at": {
+        "top": "Ein kleiner Kreisel: eine abgeschnittene Kugel mit einem kurzen Stiel auf der flachen Seite. Sein Schwerpunkt liegt unter der Mitte der Kugel, zur runden Seite hin.",
+        "climb": "Drehen Sie ihn am Stiel kräftig an, die runde Seite unten. Nach wenigen Sekunden neigt er sich immer weiter, legt sich auf die Seite und stellt sich auf den Stiel. Sein Schwerpunkt liegt jetzt höher als vorher.",
+        "spin": "Woher nimmt er die Energie dafür, und dreht er sich auf dem Kopf andersherum? Die Seite rechnet ihn als Kugel mit verschobenem Schwerpunkt, ohne Stiel: Bis der Stiel den Tisch berührt, ist das dasselbe."
+      },
+      "view_scene": "Der Kreisel von der Seite: die schwere Hälfte schattiert, der Platz des Stiels farbig, der Schwerpunkt mit seiner Höhe über dem Tisch.",
+      "view_chart": "Die Neigung des Kreisels und die Höhe seines Schwerpunkts über der Zeit.",
+      "view_trick": "Die Drehung des Kreisels um seine eigene Achse und von oben gesehen, über der Zeit.",
+      "view": {
+        "tilt": "Neigung",
+        "vertical": "von oben",
+        "own": "um die Achse"
+      },
+      "play": {
+        "title": "Andrehen und zusehen",
+        "hint": "Der Kreisel wird mit der eingestellten Drehung angedreht, jede Änderung dreht ihn neu an. In der Zeitlupe sieht man die Punkte um seine Mitte mitdrehen; die Pfeile oben zeigen den Drehsinn.",
+        "caption": "Gerechnet wird eine Kugel, deren Schwerpunkt (Punkt) unter der Mitte liegt, ohne Stiel; farbig sein Platz. Schattiert die schwere Hälfte. ↺ und ↻: der Drehsinn von oben und um die Achse, vom Stiel aus gesehen, in U/s.",
+        "spin": "Andrehen",
+        "turns_unit": "U/s",
+        "spin_hint": "Die Marken: Ab der ersten kippt der Kreisel aus der aufrechten Lage, ab der zweiten reicht die Energie für den ganzen Weg, ab der dritten bleibt er auf dem Kopf. Der Regler endet bei 25 U/s: Mit 27 U/s würde der Kreisel der Seite vom Tisch abheben.",
+        "offset": "Schwerpunkt unter der Mitte (α)",
+        "offset_hint": "Als Anteil des Radius. Beim Umdrehen steigt der Schwerpunkt um fast 2α·R, beim Kreisel der Seite von 20.0 auf 30.0 mm.",
+        "ratio": "Form (A/C)",
+        "ratio_hint": "Das Trägheitsmoment quer zur Achse (A) geteilt durch das um die Achse (C). Zwischen den Marken 1 − α und 1 + α dreht sich der Kreisel ganz um; darunter nie, darüber nur bis zu einem Winkel.",
+        "friction": "Reibung (μ)",
+        "friction_hint": "Gleitreibung zwischen Kugel und Tisch. Mehr hilft nur bis zu einem Punkt: Der Kreisel der Seite liegt mit μ = 0.05 nach 3.97 s waagrecht, mit 0.3 nach 1.14 s, mit 0.6 erst nach 1.68 s.",
+        "tilt": "Neigung beim Andrehen",
+        "tilt_hint": "Kein Kreisel wird genau senkrecht angedreht. Die Marke: 0.1 rad, 5.7°, wie bei Cohen.",
+        "own_tile": "Um die eigene Achse",
+        "vertical_tile": "Von oben gesehen",
+        "lost_tile": "Energie an die Reibung",
+        "level_tile": "Waagrecht nach",
+        "upright_tile": "Kippt ab",
+        "energy_tile": "Energie reicht ab",
+        "inverted_tile": "Bleibt auf dem Kopf ab",
+        "end_tile": "Auf dem Kopf (Jellett)",
+        "never": "nie",
+        "status": {
+          "now": "Nach {{t}} s: {{tilt}}° geneigt, der Schwerpunkt {{h}} mm über dem Tisch.",
+          "over": "Er steht auf dem Kopf: waagrecht nach {{half}} s, nach {{t}} s {{tilt}}° geneigt, der Schwerpunkt {{rise}} mm höher. Von oben gesehen dreht er sich weiter gleich herum, um seine eigene Achse aber rückwärts: {{own}} U/s.",
+          "part": "Er kommt nur einen Teil des Wegs: nach {{t}} s {{tilt}}° geneigt, der Schwerpunkt {{h}} mm über dem Tisch.",
+          "up": "Er bleibt aufrecht: nach {{t}} s {{tilt}}° geneigt.",
+          "lifted": "Nach {{t}} s würde er vom Tisch abheben: Der Tisch drückt nicht mehr, hier endet das Modell."
+        },
+        "kind": {
+          "stays": "Mit A/C ≤ 1 − α dreht sich dieser Kreisel nie um, wie schnell er auch angedreht wird.",
+          "turns": "Mit 1 − α < A/C < 1 + α ist es ein Stehaufkreisel: Schnell genug angedreht, stellt er sich ganz auf den Kopf.",
+          "part": "Mit A/C ≥ 1 + α kippt dieser Kreisel nur bis zu einem Winkel, nie ganz auf den Kopf."
+        }
+      },
+      "chart": {
+        "caption": "Die Neigung über der Zeit, links in Grad, rechts als Höhe des Schwerpunkts in mm, R − a·cos θ. Gestrichelt: der Moment, in dem die Achse waagrecht liegt.",
+        "axis_t": "Zeit in s",
+        "axis_tilt": "Neigung",
+        "axis_height": "Schwerpunkt in mm"
+      },
+      "trick": {
+        "caption": "Der Kreisel der Seite über zwölf Sekunden: Um seine eigene Achse dreht er erst vorwärts, dann rückwärts; von oben gesehen dreht er immer gleich herum. Gestrichelt die Werte, die Jelletts Integral für den umgedrehten Kreisel gibt.",
+        "axis_t": "Zeit in s",
+        "axis_spin": "Drehung in U/s",
+        "vertical": "von oben",
+        "own": "um die Achse"
+      },
+      "model": {
+        "intro": "Die Seite rechnet den Kreisel wie Ueda, Sasaki und Watanabe (2005) und Bou-Rabee, Marsden und Romero (2004) als Kugel mit dem Radius R, deren Schwerpunkt G um a = α·R unter ihrer Mitte liegt, auf der Seite weg vom Stiel. Den Stiel lassen sie weg: Bis er den Tisch berührt, ändert er nichts.",
+        "newton": "Newton und Euler: Auf den Kreisel wirken die Schwerkraft, der Druck N des Tisches und die Reibung F am Berührpunkt P. Beide greifen im Abstand r von G an und ändern den Drehimpuls L.",
+        "friction": "Die Reibung ist Coulombs Gleitreibung μ·N gegen die Richtung, in der der Berührpunkt gleitet; für sehr langsames Gleiten weich gemacht, wie bei Ueda und Kollegen.",
+        "contact": "Die Kugel bleibt auf dem Tisch: Ihre Mitte bleibt R über ihm, der Schwerpunkt steigt und sinkt mit der Neigung θ der Achse. Daraus folgt in jedem Moment der Druck N des Tisches.",
+        "jellett_intro": "Wie auch immer die Reibung wirkt, sie greift am Berührpunkt an, und ihr Drehmoment steht senkrecht auf r. Darum bleibt eine Grösse erhalten, Jelletts Integral.",
+        "jellett": "Jelletts Integral bleibt gleich. Steht der Kreisel am Ende ganz auf dem Kopf, legt es seine Drehung fest: von oben gesehen gleich herum wie am Anfang, nur langsamer, und weil die Achse jetzt nach unten zeigt, um die eigene Achse rückwärts.",
+        "energy": "Die Reibung nimmt nur Energie weg. Steigen kann der Schwerpunkt also nur, wenn die Drehung genug Energie abgibt: Der umgedrehte Kreisel dreht langsamer, und der Unterschied muss die Hubarbeit bezahlen. Das gibt die kleinste Drehung, die dafür reicht (hergeleitet).",
+        "kinds_intro": "Ob er sich umdreht, hängt an seiner Form: an A, dem Trägheitsmoment quer zur Achse durch G, und an C, dem um die Achse.",
+        "kinds": "Ebenfeld und Scheck (1995) und Ueda und Kollegen finden drei Arten: Zwischen diesen Grenzen dreht sich der Kreisel ganz um, darunter nie, darüber nur bis zu einem Winkel. Schneller als n₁ angedreht, kippt er aus der aufrechten Lage; schneller als n₄, bleibt er auf dem Kopf.",
+        "numbers": "Für den Kreisel der Seite, Cohens (15 g, 2.5 cm, α = 0.2, A = C, μ = 0.3): n₁ = 25.1 rad/s (4.0 U/s), die Energie reicht ab 37.3 rad/s (5.9 U/s), n₄ = 56.4 rad/s (9.0 U/s). Mit 100 rad/s (15.9 U/s) angedreht, liegt er nach 1.14 s waagrecht, ist nach 2.18 s über 150° und nach 12 s bei 175°; dabei wandert er bis 20 cm weit. Sein Schwerpunkt steigt von 20.0 auf 30.0 mm; von 21.7 mJ bleiben 12.6 mJ, 42 % nimmt die Reibung. Um seine eigene Achse dreht er am Ende mit −66.27 rad/s, Jelletts Integral sagt −66.25 rad/s."
+      },
+      "computed": {
+        "system": "Der Zustand des Kreisels sind 13 Zahlen: die Richtung seiner Achse, seine Winkelgeschwindigkeit, die Geschwindigkeit und der Ort seines Schwerpunkts auf dem Tisch und eine Marke quer zur Achse, die nur für die Zeichnung mitdreht. In jedem Moment folgen aus ihnen der Druck des Tisches und die Beschleunigungen.",
+        "step": "Ein Schritt des klassischen Runge-Kutta-Verfahrens. Die Reibung bremst ein kleines Gleiten sehr schnell, mit der Rate κ; der Schritt h bleibt so kurz, dass h·κ höchstens 2 ist.",
+        "solved": "Der Schritt ist 0.5 ms, wo die Reibung steifer ist ein ganzzahliger Teil davon: 24 000 Schritte für die zwölf Sekunden des Kreisels der Seite. Der Browser rechnet dieselben Zeilen wie der Server. Fällt der Druck des Tisches auf null, endet der Lauf: Dort würde der Kreisel springen.",
+        "left_out": "Weggelassen: der Stiel und die flache Seite der abgeschnittenen Kugel, also das Aufsetzen auf dem Stiel; Roll- und Bohrreibung, darum dreht der umgedrehte Kreisel hier ewig weiter, wo ein echter langsamer wird und umfällt; die Luft; ein Sprung, wo der Tisch nicht mehr drückt."
+      },
+      "sweet": {
+        "trick": "Der Trick: Die Reibung am Berührpunkt bremst nicht nur, sie kippt die Achse. Weil der Schwerpunkt unter der Mitte liegt, gleitet der Berührpunkt seitwärts, und die Reibung dort neigt den Kreisel immer weiter. Jelletts Integral legt dabei fest, wie er sich am Ende dreht: von oben gesehen in dieselbe Richtung. Seine Achse aber zeigt jetzt nach unten, und so dreht er sich, vom Stiel aus gesehen, rückwärts.",
+        "numbers": "Der Kreisel der Seite dreht um seine Achse erst mit 15.9 U/s und am Ende mit −10.5 U/s; von oben gesehen dreht er die ganze Zeit gleich herum und endet bei 10.5 U/s."
+      },
+      "symbols": {
+        "M": "die Masse des Kreisels",
+        "rG": "der Ort des Schwerpunkts G",
+        "N": "der Druck des Tisches, senkrecht nach oben",
+        "F": "die Reibungskraft am Berührpunkt, waagrecht",
+        "L": "der Drehimpuls um den Schwerpunkt",
+        "omega": "die Winkelgeschwindigkeit",
+        "AC": "die Trägheitsmomente quer zur Achse und um die Achse, durch G",
+        "k": "die Richtung der Achse, zum Stiel hin",
+        "r": "der Weg vom Schwerpunkt zum Berührpunkt",
+        "aR": "der Abstand des Schwerpunkts von der Mitte, der Radius der Kugel",
+        "g": "die Fallbeschleunigung",
+        "mu": "der Gleitreibungskoeffizient",
+        "vP": "die Gleitgeschwindigkeit des Berührpunkts",
+        "vG": "die Geschwindigkeit des Schwerpunkts",
+        "Lambda": "die Gleitgeschwindigkeit, unter der die Reibung weich wird",
+        "zG": "die Höhe des Schwerpunkts über dem Tisch",
+        "theta": "die Neigung der Achse gegen die Senkrechte",
+        "lambda": "Jelletts Integral",
+        "Omega": "die Drehung um die Senkrechte, wenn er auf dem Kopf steht",
+        "n0": "die Drehung um die Achse beim Andrehen",
+        "theta0": "die Neigung beim Andrehen",
+        "alpha": "der Abstand des Schwerpunkts von der Mitte in Radien",
+        "E": "die Energie des Kreisels",
+        "q": "das Verhältnis der Drehungen auf dem Kopf und am Anfang",
+        "n1": "die Drehung, ab der der aufrechte Kreisel kippt",
+        "n4": "die Drehung beim Andrehen, ab der er auf dem Kopf bleibt",
+        "y": "der Zustand des Kreisels",
+        "e": "die Marke quer zur Achse",
+        "xG": "der Ort des Schwerpunkts auf dem Tisch",
+        "h": "der Zeitschritt",
+        "stages": "die vier Steigungen eines Runge-Kutta-Schritts",
+        "kappa": "die Rate, mit der die Reibung ein kleines Gleiten bremst"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tippe": {
+          "upright": {
+            "title": "Aufrecht bis 36.39 rad/s",
+            "setting": "Der Kreisel von Ueda und Kollegen: 1.5 cm Radius, 15 g, a = 0.15 cm, A = C = (2/5)·M·R², μ = 0.1.",
+            "reads": "Ueda, Sasaki und Watanabe: Kreisel der Gruppen II und III werden in der aufrechten Lage instabil, wenn n > n₁ = √(M·g·a/(C·(A/C − (1 − a/R))))·(1 − a/R); für diesen Kreisel nennen sie n₁ = 36 rad/s.",
+            "why": "Prüft die Drehung, ab der der aufrechte Kreisel kippt: 36.39 rad/s mit g = 9.80665 m/s² (die Quelle rechnet mit 980 cm/s²). Langsamer angedreht, bleibt er stehen: Mit 30 rad/s bleibt er bei Ueda und Kollegen wie auf der Seite aufrecht."
+          },
+          "part_way": {
+            "title": "Nur bis 2.214 rad",
+            "setting": "Der Kreisel der Gruppe III von Ueda und Kollegen: a/R = 0.15, A/C = 1.25, C = 0.8·(2/5)·M·R².",
+            "reads": "Ueda und Kollegen: Kreisel mit A/C > 1 + a/R kippen nur bis zum Winkel θ_f = arccos(a/(R·(1 − A/C))); für diesen Kreisel 2.21 rad, und ihr Lauf bleibt darunter.",
+            "why": "Prüft den Winkel, über den die Seite einen solchen Kreisel nicht kippen lässt: arccos(−0.6) = 2.214 rad, 126.9°. Im Lauf der Seite steht er nach 12 s bei 107°, darunter, wie bei Ueda und Kollegen."
+          },
+          "inverted": {
+            "title": "Auf dem Kopf ab 56.37 rad/s",
+            "setting": "Der Kreisel der Seite, Cohens.",
+            "reads": "Bou-Rabee, Marsden und Romero (Satz 4.1): Der umgedrehte Zustand ist stabil, wenn −εμ(1 + ε)⁴ + Fr²(1 − ε)²(σ(1 + ε) − 1) > 0, mit σ = C/A, μ = M·R²/A und ε dem Abstand des Schwerpunkts von der Mitte in Radien.",
+            "why": "Prüft die Drehung, ab der der Kreisel auf dem Kopf bleibt, an einer anderen Schreibweise derselben Bedingung: Fr² = 8.1, die Drehung √(8.1·g/R) = 56.37 rad/s. Fr ist dabei die Drehung in Einheiten von √(g/R), wie es das Quadrat im Satz verlangt."
+          },
+          "jellett": {
+            "title": "Rückwärts mit 66.25 rad/s",
+            "setting": "Der Kreisel der Seite, zwölf Sekunden lang.",
+            "reads": "Bou-Rabee und Kollegen: Jelletts Integral J = −π·q bleibt erhalten; der umgedrehte Zustand dreht mit σFr·(1 − ε)/(1 + ε) um die Senkrechte. Wikipedia: Auf dem Stiel dreht der Kreisel von oben gesehen gleich herum wie beim Andrehen.",
+            "why": "Prüft die Drehung um die eigene Achse am Ende des Laufs: Jelletts Integral beim Start, C·n₀·(R·cos θ₀ − a), geteilt durch C·(R + a), gibt 66.25 rad/s, um die nun nach unten zeigende Achse also −66.25 rad/s. Nach 12 s nickt die Achse noch knapp 5° neben der Senkrechten; die Seite steht bei −66.27 rad/s, 3·10⁻⁴ daneben, erlaubt sind 10⁻³."
+          },
+          "energy": {
+            "title": "Energie reicht ab 37.35 rad/s",
+            "setting": "Der Kreisel der Seite, Cohens.",
+            "reads": "Bou-Rabee und Kollegen: Bei festem J dreht der umgedrehte Kreisel langsamer als der aufrechte; ist die Anfangsdrehung schnell genug, überwiegt der Verlust an Drehenergie den Gewinn an Lageenergie. Wikipedia: Die Reibung nimmt auch Drehenergie weg; die Gesamtenergie steigt nicht.",
+            "why": "Prüft die Drehung, ab der die Energie für den ganzen Weg reicht: von Hand durch Halbieren 37.35 rad/s, wie auf der Seite.",
+            "step": "Keine Quelle gibt die Formel. Die Energie beim Start, ½·C·n₀² + M·g·(R − a·cos θ₀), muss mindestens die des umgedrehten Kreisels sein, ½·C·Ω² + M·g·(R + a), mit Ω aus Jelletts Integral, n₀·(R·cos θ₀ − a)/(R + a)."
+          },
+          "level": {
+            "title": "Waagrecht nach 2.33 s",
+            "setting": "Der Kreisel von Ueda und Kollegen, mit 100 rad/s und 0.1 rad Neigung angedreht.",
+            "reads": "Ueda und Kollegen, Abbildung 3: die Neigung θ dieses Kreisels über der Zeit, mit Coulombs Reibung, für langsames Gleiten mit Λ = 1 cm/s weich gemacht.",
+            "why": "Prüft den Lauf selbst: In der Abbildung kreuzt die Kurve θ die Höhe π/2 nach 2.33 s (abgelesen); auf der Seite liegt der Kreisel nach 2.329 s waagrecht. Abgelesen auf ±0.02 s, und die Kurve nickt um ebenso viel: erlaubt sind 2 %."
+          }
+        }
+      },
+      "symbols": {
+        "tippe_n1": "die Drehung, ab der der aufrechte Kreisel kippt",
+        "tippe_M": "die Masse des Kreisels",
+        "tippe_a": "der Abstand des Schwerpunkts von der Mitte",
+        "tippe_R": "der Radius der Kugel",
+        "tippe_AC": "die Trägheitsmomente quer zur Achse und um die Achse, durch den Schwerpunkt",
+        "tippe_thetaf": "der Winkel, bis zu dem der Kreisel kippt",
+        "tippe_eps": "der Abstand des Schwerpunkts von der Mitte in Radien",
+        "tippe_mass": "die Masse in Einheiten von A/R²",
+        "tippe_sigma": "das Verhältnis der Trägheitsmomente",
+        "tippe_Fr": "die Drehung in Einheiten von √(g/R)",
+        "tippe_Omega0": "die Drehung beim Andrehen, ab der er auf dem Kopf bleibt",
+        "tippe_lambda": "Jelletts Integral",
+        "tippe_n0": "die Drehung beim Andrehen",
+        "tippe_theta0": "die Neigung beim Andrehen",
+        "tippe_Omega": "die Drehung um die Senkrechte auf dem Kopf",
+        "tippe_omega3": "die Drehung um die eigene Achse auf dem Kopf",
+        "tippe_C": "das Trägheitsmoment um die Achse",
+        "tippe_aR": "der Abstand des Schwerpunkts von der Mitte, der Radius",
+        "tippe_thalf": "der Moment, in dem die Achse waagrecht liegt",
+        "tippe_theta": "die Neigung der Achse",
+        "tippe_F": "die Reibungskraft",
+        "tippe_mu": "der Gleitreibungskoeffizient",
+        "tippe_N": "der Druck des Tisches",
+        "tippe_vP": "die Gleitgeschwindigkeit des Berührpunkts",
+        "tippe_Lambda": "die Gleitgeschwindigkeit, unter der die Reibung weich wird"
+      }
+    }
+  }
+}

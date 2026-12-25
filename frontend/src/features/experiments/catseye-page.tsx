@@ -10,6 +10,7 @@ import { BuildPending } from "./build-pending";
 import { CatseyeComputed, CatseyeModel, CatseyeTrick } from "./catseye-sections";
 import { ApertureView, CornerView, lengthText, SpotsView } from "./catseye-views";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/catseye";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RunPauseButton } from "./play-controls";
@@ -66,6 +67,7 @@ export function CatseyePage() {
   return (
     <ExhibitFrame
       exhibit="catseye"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.catseye.at.mirrors")}</p>

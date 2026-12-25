@@ -1,0 +1,189 @@
+{
+  "experiments": {
+    "pumping": {
+      "at": {
+        "rope": "Un peso grande cuelga de una cuerda. La cuerda pasa arriba por una polea y baja por el otro lado hasta un asa.",
+        "pull": "No está permitido tocar el peso. Solo puede tirar del asa y volver a soltarla: así el peso cuelga un poco más alto o más bajo.",
+        "question": "El peso ya oscila un poco. Si tira con el ritmo adecuado, oscila cada vez más; con el equivocado se detiene. ¿En qué momento de la oscilación tira usted, y cuándo suelta?"
+      },
+      "view_scene": "El péndulo en su cuerda, la polea y el asa",
+      "view_chart": "El ángulo del péndulo a lo largo del tiempo y debajo la cuerda, suelta o recogida",
+      "view_tension": "La tensión de la cuerda durante una oscilación",
+      "view_timing": "Lo que aporta un tirón según el momento",
+      "play": {
+        "title": "Tirar de la cuerda",
+        "hint": "«Tirar» recoge la cuerda en el tirón ajustado, «Soltar» la deja salir de nuevo. Pruébelo usted mismo o deje tirar a la mano automática: el momento indica cuánto después del punto más bajo tira; suelta un cuarto de oscilación más tarde.",
+        "pull": "Tirar",
+        "give": "Soltar",
+        "hand": "Quién tira",
+        "hand_own": "Su mano",
+        "hand_auto": "Automática",
+        "friction": "Rozamiento",
+        "friction_on": "Con",
+        "friction_off": "Sin",
+        "timing": "Momento del tirón",
+        "timing_hint": "En qué punto de la oscilación tira la mano automática: 0° en el punto más bajo, 90° en los puntos de retorno, negativo antes, positivo después. Suelta siempre 90° más tarde. Solo para la mano automática.",
+        "share": "Tirón",
+        "share_hint": "Cuánta cuerda recoge un tirón, en porcentaje de su longitud: ahora {{cm}} cm. Las marcas: el umbral por debajo del cual la oscilación no crece con rozamiento, y 5 % como en esta página.",
+        "length": "Longitud de la cuerda",
+        "length_hint": "De la polea al centro del peso, con la cuerda suelta. Las marcas: 2 m como en esta página y 20,6 m como en el Botafumeiro.",
+        "start": "Soltado a",
+        "start_hint": "Cuánto se separa el peso al reiniciar. Las marcas: 0°, donde cuelga quieto y ningún tirón sirve, y 10° como en esta página.",
+        "amplitude": "Amplitud",
+        "rope_tile": "Cuerda ahora",
+        "tension": "Tensión de la cuerda",
+        "weights": "pesos",
+        "pulls": "Tirones",
+        "work": "Trabajo de la mano",
+        "spin": "Giro por tirón",
+        "gain": "1 − cos A por tirón",
+        "period": "Período",
+        "threshold": "Umbral",
+        "no_threshold": "sin rozamiento, ninguno",
+        "caption": "A la izquierda, el péndulo, su cuerda sobre la polea y el asa, que baja al tirar; a trazos, la última amplitud; tenue, el camino del peso en el último segundo. A la derecha, el ángulo a lo largo del tiempo y debajo la cuerda: arriba suelta, abajo recogida.",
+        "rope_in": "recogida",
+        "rope_out": "suelta",
+        "slack_short": "Cuerda floja",
+        "status": {
+          "start": "El péndulo oscila {{deg}}°. Tire de la cuerda y vuelva a soltarla.",
+          "rest": "El peso cuelga quieto. Tirar solo lo levanta y lo deja bajar: así un péndulo en reposo no empieza a oscilar.",
+          "growing": "La amplitud crece: de {{from}}° a {{to}}° en la última media oscilación.",
+          "shrinking": "La amplitud disminuye: de {{from}}° a {{to}}° en la última media oscilación.",
+          "steady": "La amplitud se mantiene en {{deg}}°.",
+          "slack": "A {{deg}}° la cuerda se afloja: aquí el peso caería. Vuelva a empezar."
+        },
+        "timing_gain": "Por tirón en δ",
+        "timing_note": "oscilación pequeña, sin rozamiento; aproximación {{rule}}"
+      },
+      "chart": {
+        "axis_t": "Tiempo (s)",
+        "axis_angle": "Ángulo (°)",
+        "long": "suelta",
+        "short": "recogida"
+      },
+      "trick": {
+        "pull": "tirar",
+        "give": "soltar",
+        "axis_swing": "una oscilación:",
+        "axis_tension": "Tensión (pesos)",
+        "axis_timing": "Momento δ",
+        "axis_gain": "Factor sobre 1 − cos A",
+        "caption": "A la izquierda, la tensión de la cuerda durante una oscilación de 45° con la cuerda de esta página, en pesos, tenue el ángulo: dos veces la cuerda tira con más fuerza, en el punto más bajo, y dos veces con menos, en los puntos de retorno. A la derecha, lo que un tirón y una soltada hacen con una oscilación pequeña sin rozamiento, según el momento δ; a trazos, la aproximación. Por encima de 1 la oscilación crece."
+      },
+      "sweet": {
+        "trick": "La cuerda no tira siempre con la misma fuerza. En el punto más bajo sostiene todo el peso y además lo mantiene en su círculo; en los puntos de retorno el peso se detiene y la cuerda solo sostiene una parte. Quien recoge la cuerda mientras tira fuerte y la devuelve mientras tira poco mete la diferencia en el péndulo. El peso pasa dos veces por el punto más bajo en cada oscilación y da la vuelta dos veces: por eso se tira dos veces.",
+        "numbers": "A 45° la cuerda tira con 1,59 pesos en el punto más bajo y con 0,71 en los puntos de retorno. Con el tirón de esta página, 5 %, un tirón en el punto más bajo hace 1 − cos A 1,166 veces mayor; 45° fuera queda casi igual (1,006); tirando en los puntos de retorno se reduce a 0,857 veces. Así la mano automática impulsa el péndulo, con rozamiento, de 10° a más de 45° en 35 s; a los 51 s, a 94°, la cuerda se afloja."
+      },
+      "model": {
+        "intro": "El peso es un punto al final de la cuerda, cuya longitud L fija la mano. Mientras no la mueve, es un péndulo corriente frenado por un poco de rozamiento.",
+        "motion": "La gravedad devuelve el peso al centro, el rozamiento lo frena en proporción a su velocidad angular. Con rozamiento, c se elige en esta página de modo que el factor de calidad sea Q = 100 (supuesto).",
+        "momentum_intro": "Si la mano tira rápido, la longitud cambia antes que el ángulo. La cuerda tira justo hacia la polea y por eso no hace girar el peso: su momento angular respecto a la polea se conserva (Butikov).",
+        "momentum": "Más corta, el peso gira más rápido, en el cuadrado de la razón de las longitudes; con la cuerda suelta, más lento en lo mismo.",
+        "momentum_numbers": "En esta página un tirón recoge el 5 % de la cuerda, de 2 m a 1,9 m: la velocidad angular salta a 1,108 veces.",
+        "cubed_intro": "Tirado en el punto más bajo, el peso sube más alto con su mayor velocidad en la cuerda más corta; en los puntos de retorno está quieto, y soltar no le quita velocidad. La conservación de la energía en ambas mitades da el resultado de Butikov:",
+        "cubed": "Cada tirón en el punto más bajo hace 1 − cos A en el siguiente punto de retorno mayor en el cubo de la razón de las longitudes.",
+        "cubed_numbers": "En esta página son 1,166 veces por tirón y 1,360 veces por oscilación con sus dos tirones. Con amplitud pequeña, la amplitud misma crece un 8,0 % con cada tirón.",
+        "small": "Para un tirón pequeño la energía crece por tirón en unas seis veces la profundidad de modulación m (Butikov). En esta página m = 0,026: 6m = 0,154, exactamente 0,166.",
+        "tension_intro": "¿Por qué justo entonces? La cuerda sostiene el peso en su dirección y además lo mantiene en su círculo:",
+        "tension": "La tensión de la cuerda: máxima en el punto más bajo, donde el peso va más rápido, mínima en los puntos de retorno, donde está quieto.",
+        "work": "Si la mano recoge ΔL mientras la cuerda tira con T y lo devuelve con T′, al péndulo le queda la diferencia (McMillan, Blasing y Whitney); al revés, la mano se la quita.",
+        "timing_intro": "La mano automática mide el momento como fase de la oscilación: 0° en el punto más bajo, 90° en el punto de retorno. Tira en δ y suelta en δ + 90°, ambas cosas dos veces por oscilación.",
+        "timing": "Lo que un tirón y una soltada hacen con 1 − cos A de una oscilación pequeña, a partir de la tensión en δ y en δ + 90° (deducido, para un tirón pequeño): lo máximo en δ = 0, nada en ±45°, el mayor frenado en ±90°.",
+        "timing_numbers": "En esta página el cálculo da 1,166 en el punto más bajo (la aproximación 1,150), 1,085 a 30° (1,075), 1,006 a 45° (1,000) y 0,857 en los puntos de retorno (0,850).",
+        "damping_intro": "Con rozamiento, el péndulo pierde en cada oscilación una parte fija de su energía; un tirón aporta también una parte fija. Si el tirón es demasiado pequeño, gana el rozamiento, por grande que sea la amplitud. Butikov da el umbral:",
+        "damping": "La menor profundidad de modulación con la que la oscilación crece pese al rozamiento; el factor de calidad Q dice cuán poco amortiguado está un péndulo.",
+        "damping_numbers": "Con Q = 100 la amplitud se reduce a la mitad sin tirar tras 22 oscilaciones, en 63 s. El umbral es m = 0,0052, un tirón del 1,04 % de la cuerda, 2,1 cm de 2 m. Tirando al revés, en los puntos de retorno, la mano frena el péndulo de 60° a 10° en 29 s; solo, tarda 160 s.",
+        "rest": "Un péndulo en reposo sigue en reposo: tirar y soltar solo suben y bajan el peso, pues sin velocidad angular un tirón no tiene nada que aumentar. Hace falta un primer empujón.",
+        "censer": "El Botafumeiro, el gran incensario de la catedral de Santiago de Compostela, cuelga de una cuerda de 20,6 m. Ocho hombres lo suben 2,9 m en cada paso y lo vuelven a bajar en los puntos de retorno. Desde 13°, el modelo sin rozamiento supera los 82° en el 8.º tirón, a los 36 s; el real necesita unos 17 ciclos y 80 s (Sanmartín): al modelo le faltan la resistencia del aire y tirones que llevan tiempo."
+      },
+      "computed": {
+        "system": "El modelo como sistema de primer orden: el ángulo y la velocidad angular, y la longitud, que solo salta. Entre dos saltos es un péndulo amortiguado, no lineal por sin θ y sin solución cerrada.",
+        "equations": "Entre tirones, la ecuación del movimiento como dos ecuaciones de primer orden; en un tirón la longitud salta, el ángulo se mantiene y la velocidad angular crece con el cuadrado de la razón de las longitudes.",
+        "solved": "Resuelto con el método clásico de Runge-Kutta cada 2 ms. Donde tira la mano automática, el cálculo busca el instante dentro del paso partiéndolo 40 veces por la mitad y hace saltar la cuerda exactamente allí; encuentra los puntos de retorno donde la velocidad angular cambia de signo. Si la tensión se vuelve negativa, se detiene: allí la cuerda se aflojaría. El navegador calcula las mismas líneas que el servidor.",
+        "left_out": "Se omite: la masa y el estiramiento de la cuerda y el rozamiento de las poleas; un tirón que lleva tiempo (aquí la longitud salta); el tamaño del peso y una resistencia del aire que crece con el cuadrado de la velocidad (aquí el rozamiento es lineal); todo lo que pasa después de que la cuerda se afloja."
+      },
+      "symbols": {
+        "theta": "ángulo de la cuerda con la vertical",
+        "L": "longitud de la cuerda desde la polea hasta el centro del peso",
+        "g": "aceleración de la gravedad",
+        "c": "amortiguamiento",
+        "L12": "cuerda suelta y recogida",
+        "omega12": "velocidad angular antes y después del tirón",
+        "M": "masa del peso",
+        "A": "amplitud en los puntos de retorno, antes y después de un tirón",
+        "E": "energía de la oscilación",
+        "m": "profundidad de modulación",
+        "T": "tensión de la cuerda",
+        "W": "trabajo de la mano por un tirón y una soltada",
+        "T12": "tensión al recoger y al soltar",
+        "dL": "longitud recogida",
+        "G": "factor sobre 1 − cos A por un tirón y una soltada",
+        "delta": "momento del tirón, fase tras el punto más bajo",
+        "L1": "cuerda suelta",
+        "mmin": "menor profundidad de modulación con la que la oscilación crece",
+        "Q": "factor de calidad del péndulo",
+        "omega0": "frecuencia angular de las oscilaciones pequeñas",
+        "gamma": "tasa de decaimiento de la amplitud",
+        "omega": "velocidad angular"
+      }
+    },
+    "checks": {
+      "cases": {
+        "pumping": {
+          "spin_up": {
+            "title": "Tirón en el punto más bajo: 1,2346 veces más rápido",
+            "setting": "La cuerda de 2 m, soltada a 10°, sin rozamiento; recogida un 10 % hasta 1,8 m en el punto más bajo.",
+            "reads": "Butikov: en un desplazamiento brusco del peso a lo largo de la varilla se conserva el momento angular M·l²·φ̇; la velocidad angular pasa de φ̇₁ a (1 + m)²/(1 − m)²·φ̇₁. Igual las diapositivas de Cornell según Wirkus, Rand y Ruina: L² antes · x′ antes = L² después · x′ después.",
+            "why": "Comprueba el salto que hace la página al tirar frente al momento angular conservado: (2 m / 1,8 m)² = 1,2346."
+          },
+          "cubed": {
+            "title": "Un tirón: de 10° a 11,72°",
+            "setting": "La cuerda de 2 m, un tirón del 10 %, soltada a 10°, sin rozamiento; la mano automática tira en el punto más bajo y suelta en los puntos de retorno.",
+            "reads": "Butikov: si la longitud cambia entre l₁ = l₀(1 + m) y l₂ = l₀(1 − m), acortada al pasar y alargada en los puntos de retorno, la conservación de la energía da E₂ = E₁·((1 + m)/(1 − m))³; es la forma más eficaz de impulsar. Así tiran también los hombres del Botafumeiro.",
+            "why": "Comprueba el primer punto de retorno tras el primer tirón: 1 − cos 10° = 0,015192, por (2/1,8)³ = 1,3717, da 0,020840, es decir 11,72°."
+          },
+          "brake": {
+            "title": "Tirado al revés: 30° pasan a 15,81° tras cuatro tirones",
+            "setting": "La misma cuerda, soltada a 30°; la mano tira en los puntos de retorno y suelta en el punto más bajo (momento 90°).",
+            "reads": "Butikov: el frenado más rápido se logra invirtiendo la fase, alargando el péndulo al pasar y acortándolo en los puntos de retorno. Sanmartín: con el ciclo invertido, el Botafumeiro podría detenerse con rapidez.",
+            "why": "Comprueba el quinto punto de retorno: cada soltada en el punto más bajo divide 1 − cos A entre (2/1,8)³; tras cuatro queda 0,9¹² = 0,2824 de 1 − cos 30°, es decir 15,81°."
+          },
+          "threshold": {
+            "title": "En el umbral: 5° siguen siendo 5°",
+            "setting": "La cuerda de 2 m con rozamiento, Q = 100, soltada a 5°; un tirón del 1,04 %, el umbral de Butikov.",
+            "reads": "Butikov: la menor profundidad de modulación que excita la resonancia principal pese al rozamiento es m_min = π/(6Q), con el factor de calidad Q = ω₀/(2γ); en ella el péndulo oscila con amplitud constante, la regeneración paramétrica.",
+            "why": "Comprueba la amplitud tras 20 oscilaciones frente a la inicial: m = π/600 = 0,0052, un tirón de 2m/(1 + m) = 1,04 % de la cuerda. El umbral de Butikov es una estimación de primer orden; un 10 % más de tirón hace crecer la oscilación un 7 % en ese tiempo, un 10 % menos la reduce un 6 %; se permite un 1 %."
+          },
+          "timing": {
+            "title": "Tirado 45° después del punto más bajo: casi nada",
+            "setting": "La cuerda de 2 m, un tirón del 5 %, sin rozamiento; la mano automática tira 45° después del punto más bajo y suelta 45° después del punto de retorno.",
+            "reads": "McMillan, Blasing y Whitney: si la mano recoge Δℓ mientras la cuerda tira con F_t y la suelta después con F_t′, la energía del péndulo cambia en (F_t − F_t′)·Δℓ; la cuerda tira más en el punto más bajo y menos en los extremos de la oscilación.",
+            "why": "Comprueba el factor que muestra la página para una oscilación pequeña frente a la regla de primer orden: 1 + 3 · 0,05 · cos 90° = 1. La página da 1,006; se permite el orden siguiente, 6s² = 1,5 %.",
+            "step": "Para una oscilación pequeña θ = A·sin χ la tensión es T/(Mg) = 1 − θ²/2 + Lθ′²/g; en χ = δ menos en χ = δ + 90° da (3/2)·A²·cos 2δ. Por ΔL, dividido entre la energía ½·g·L·A²: 1 + 3·(ΔL/L)·cos 2δ."
+          },
+          "botafumeiro": {
+            "title": "Botafumeiro: más de 82° en el 8.º tirón",
+            "setting": "La cuerda del Botafumeiro, 20,6 m, recogida 2,9 m en cada paso, soltada a 13°, sin rozamiento.",
+            "reads": "Fernández González según Sanmartín: una cuerda de 20,6 m, subida 2,9 m en cada paso, unos 13° tras el primer empujón. Butikov: 1 − cos A crece por tirón en ((1 + m)/(1 − m))³. Sanmartín: se observan unos 82° tras unos 17 ciclos y 80 s.",
+            "why": "Comprueba en qué tirón el modelo supera los 82°: (1 − cos 82°)/(1 − cos 13°) = 33,6 y ln 33,6/(3·ln(20,6/17,7)) = 7,7, es decir en el 8.º. El Botafumeiro real necesita unas dos veces más: al modelo le faltan la resistencia del aire y tirones que llevan tiempo.",
+            "step": "El factor de Butikov por tirón aplicado n veces: 1 − cos Aₙ = (L₁/L₂)³ⁿ·(1 − cos A₀); el menor n entero con Aₙ ≥ 82°."
+          }
+        }
+      },
+      "symbols": {
+        "pumping_L12": "cuerda suelta y recogida",
+        "pumping_w12": "velocidad angular antes y después del tirón",
+        "pumping_A0": "amplitud al soltar",
+        "pumping_A1": "amplitud en el primer punto de retorno tras el tirón",
+        "pumping_A4": "amplitud tras cuatro tirones",
+        "pumping_m": "profundidad de modulación (L₁ − L₂)/(L₁ + L₂) y su umbral",
+        "pumping_Q": "factor de calidad del péndulo",
+        "pumping_w0g": "frecuencia angular de las oscilaciones pequeñas y tasa de decaimiento",
+        "pumping_n": "tirones hasta superar 82°",
+        "pumping_G": "factor sobre 1 − cos A por un tirón y una soltada",
+        "pumping_delta": "momento del tirón tras el punto más bajo",
+        "pumping_s": "parte de la cuerda recogida"
+      }
+    }
+  }
+}

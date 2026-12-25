@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "gps": {
+      "at": {
+        "listen": "Über uns kreisen Satelliten mit Atomuhren an Bord. Jeder meldet ständig, wo er ist und wie spät es ist. Das Handy schickt ihnen nichts, es hört nur zu. Kommt eine Meldung verspätet an, verrät die Verspätung die Entfernung: Funk legt in einer Tausendstelsekunde 300 km zurück.",
+        "clock": "Dafür müsste das Handy genau wissen, wie spät es ist. Seine Uhr ist aber keine Atomuhr. Geht sie eine einzige Tausendstelsekunde vor, scheint jeder Satellit 300 km zu weit weg.",
+        "you": "Hier geht die Handyuhr falsch, und Sie stellen sie richtig: zuerst mit zwei Satelliten, dann mit drei. Die Seite zeichnet alles in einer Ebene, dort genügen drei; im Raum braucht es vier. Nach Ihrem eigenen Standort fragt die Seite nicht."
+      },
+      "view_sky": "Die Erde mit dem Handy, darüber die Satelliten auf ihrer Bahn, um jeden ein Ring; rechts eine Lupe auf das Handy",
+      "view_fixes": "200 gefundene Orte als Punktwolke um das Handy",
+      "view_miss": "Um wie viel Ring 3 den Kreuzungspunkt der anderen verfehlt, über der Korrektur der Uhr: eine fallende Linie, die nur einmal durch null geht",
+      "scene": {
+        "lens": "Lupe: {{km}} km breit"
+      },
+      "fixes": {
+        "caption": "200-mal nacheinander geortet, mit richtig gestellter Uhr. Das Kreuz ist das Handy. Oben ist oben, unten links der Massstab; er passt sich der Wolke an."
+      },
+      "miss": {
+        "axis": "von der Handyuhr abgezogen, ms"
+      },
+      "play": {
+        "title": "Stellen Sie die Uhr des Handys",
+        "hint": "Hören Sie zuerst zwei Satelliten, dann alle drei, und ziehen Sie so viel von der Handyuhr ab, bis sich die drei Ringe in einem Punkt treffen. Die Satelliten lassen sich verschieben.",
+        "caption": "Links Erde und Bahn im richtigen Verhältnis, rechts die Gegend um das Handy vergrössert. Auf jedem Ring wäre das Handy nach der Uhr, wie sie gerade steht. Der Punkt: wo sich Ring 1 und 2 kreuzen; liegt er ausserhalb der Lupe, steht er hohl am Rand.",
+        "taken": "Von der Handyuhr abziehen",
+        "taken_hint": "Jede Millisekunde macht alle Ringe um {{km}} km kleiner. Unter null wird etwas dazugezählt.",
+        "satellite": "Satellit {{number}}",
+        "satellite_hint": "Der Winkel am Erdmittelpunkt, gemessen von der Senkrechten über dem Handy, nach rechts positiv. Bei 60° steht der Satellit noch 17° über dem Horizont.",
+        "jitter": "Unschärfe einer Messung",
+        "jitter_hint": "So weit streut eine gemessene Laufzeit, in Milliardstelsekunden (eine Standardabweichung). Hier macht das {{metres}} m in jeder Entfernung.",
+        "off": "Kreuzungspunkt neben dem Handy",
+        "across": "Unschärfe seitwärts",
+        "up": "Unschärfe in der Höhe",
+        "blur": "Unschärfe zusammen",
+        "heard": "Das Handy hört",
+        "heard_two": "zwei Satelliten",
+        "heard_three": "drei Satelliten",
+        "reckon": "Handy rechnen lassen",
+        "random": "Ein anderes Handy",
+        "status": {
+          "apart": "Die Ringe 1 und 2 sind zu klein und berühren sich nicht mehr: Es ist zu viel abgezogen.",
+          "two": "Die zwei Ringe kreuzen sich, aber {{off}} km neben dem Handy. Dem Handy fällt nichts auf: Zwei Ringe verraten nicht, dass die Uhr falsch geht.",
+          "two_right": "Die zwei Ringe kreuzen sich genau beim Handy. Wissen kann es das nicht: Sie kreuzten sich auch bei falscher Uhr, nur anderswo.",
+          "open": "Ring 1 und 2 kreuzen sich {{off}} km neben dem Handy, und Ring 3 verfehlt diesen Punkt um {{miss}} km. Also geht die Uhr noch falsch.",
+          "met_fast": "Alle drei Ringe treffen sich beim Handy. Damit steht beides fest: der Ort und dass die Uhr {{ms}} ms vorging.",
+          "met_slow": "Alle drei Ringe treffen sich beim Handy. Damit steht beides fest: der Ort und dass die Uhr {{ms}} ms nachging."
+        }
+      },
+      "sweet": {
+        "trick": "So weiss ein Handy, wo es ist: Es hört einen Satelliten mehr, als es für den Ort bräuchte. Zwei Ringe kreuzen sich in der Ebene auch dann, wenn die Uhr falsch geht. Erst der dritte Ring widerspricht. Weil der Fehler in allen Entfernungen gleich gross ist, gibt es nur eine Korrektur, bei der sich alle drei treffen.",
+        "caption": "Der Himmel vom Anfang der Seite, die Uhr 3 ms vor: um wie viele Kilometer Ring 3 den Kreuzungspunkt der Ringe 1 und 2 verfehlt. Unter null liegt der Punkt innerhalb von Ring 3. Nur bei 3 ms (Punkt) treffen sich alle.",
+        "clock": "Nebenbei bekommt das Handy so auch die genaue Zeit. Es leiht sich die Atomuhren am Himmel aus, statt selbst eine zu tragen."
+      },
+      "model": {
+        "intro": "Jeder Satellit meldet Ort und Uhrzeit. Das Handy vergleicht die Uhrzeit mit seiner eigenen. Der Unterschied mal die Lichtgeschwindigkeit ist die Entfernung, und das Handy muss irgendwo auf dem Ring mit diesem Radius um den Satelliten liegen. Ein Fehler der Handyuhr steckt in jeder Entfernung gleich.",
+        "ring": "Eine solche Gleichung gibt es für jeden Satelliten: links die Entfernung, rechts die Laufzeit nach der Handyuhr, um deren Fehler berichtigt. Unbekannt sind der Ort x, y und der Fehler b, also drei Zahlen; dafür braucht es drei Gleichungen.",
+        "ring_numbers": "Ein Signal ist hier 67 bis 80 Tausendstelsekunden unterwegs. Geht die Uhr 3 ms vor, ist jeder Ring 900 km zu gross, und am Anfang der Seite kreuzen sich Ring 1 und 2 sogar 1470 km neben dem Handy, unter dem Boden.",
+        "space": "Im Raum werden aus den Ringen Kugeln, und zum Ort gehört eine Zahl mehr. Darum sind es dort vier Satelliten. Die USA wollen für ihr GPS in 95 % der Zeit mindestens 24 bereithalten, vier auf jeder von sechs Bahnebenen, so verteilt, dass fast überall auf der Erde vier über dem Horizont stehen.",
+        "blur": "Um wie viel der gefundene Ort streut, wenn jede Laufzeit für sich um τ streut. D sagt, wie viel schlechter der Ort ist als eine einzelne Entfernung. Es hängt nur davon ab, wie die Satelliten stehen.",
+        "blur_numbers": "10 Milliardstelsekunden machen 3 m in jeder Entfernung. Am Anfang der Seite ist D = 3.2, der Ort also auf 9.5 m unscharf, fast alles davon in der Höhe. Stehen zwei Satelliten 60° links und rechts und der dritte oben, sind es 5.6 m; rücken die zwei auf 10° heran, sind es 141 m, 25-mal so viel. Im Raum geben ein Satellit senkrecht oben und drei ringsum in 30° Höhe D = 2.7, stehen die drei in 60° Höhe, D = 8.9. Nach GPS.gov ist ein Smartphone unter freiem Himmel typischerweise auf 4.9 m genau.",
+        "orbit": "Keplers drittes Gesetz für eine Kreisbahn: Aus der Umlaufzeit folgt der Abstand vom Erdmittelpunkt.",
+        "orbit_numbers": "Ein GPS-Satellit umrundet die Erde zweimal am Tag, genau genommen in einem halben Sterntag. Daraus folgen rund 20 200 km Höhe.",
+        "gain": "Um diesen Anteil geht nach Einstein eine Uhr im Satelliten schneller als eine auf Meereshöhe. Das erste Glied steht für Anziehung und Drehung der Erde auf Meereshöhe, das zweite für Anziehung und Tempo auf der Bahn.",
+        "gain_numbers": "Das sind 38.6 Millionstelsekunden am Tag: 45.8 mehr, weil die Uhr oben schwächer angezogen wird, und 7.2 weniger, weil sie so schnell fliegt. Darum werden die Uhren schon vor dem Start etwas langsamer gestellt oder ihr Gang wird mitgeteilt und verrechnet.",
+        "gain_sober": "Mal die Lichtgeschwindigkeit sind das 11.6 km am Tag, und oft heisst es, um so viel wäre der Ort sonst falsch. In diesem Modell stimmt das nicht: Gingen alle Satellitenuhren gleich viel vor, hielte das Handy es für einen Fehler seiner eigenen Uhr und fände den Ort trotzdem. Falsch wären seine Uhrzeit und, um rund 15 cm je Tag, die Orte der Satelliten, die in dieser Zeit weiterfliegen. Schlimm wird es, wenn die Uhren verschieden falsch gehen."
+      },
+      "computed": {
+        "closed": "Wo sich zwei Ringe kreuzen, sagt eine Formel. Das Handy im Modell weiss seinen Ort nicht und sucht ihn darum in Schritten, nach Newton: Es beginnt im Erdmittelpunkt mit einer Uhr, die es für richtig hält.",
+        "newton": "Ein Schritt: Um den bisherigen Ort herum werden die Ringe durch Geraden ersetzt. Die drei Gleichungen sagen dann, wie weit Ort und Uhr zu verschieben sind.",
+        "newton_numbers": "Beim Himmel vom Anfang der Seite liegt das Handy nach dem ersten Schritt noch 1583 km daneben, nach dem zweiten 86 km, nach dem dritten 261 m und nach dem vierten gut 2 mm.",
+        "dilution": "Dieselben Geraden sagen, wie sich kleine Messfehler auf den Ort übertragen. Von Q zählen für D nur die zwei Einträge für den Ort; der dritte gehört zur Uhr.",
+        "cloud": "Die Punktwolke würfelt für jede Ortung drei Messfehler aus der Glockenkurve, mit einem Zufallsgenerator mit Startwert (Mulberry32). Angenommen ist, dass alle Satelliten gleich genau und unabhängig voneinander gemessen werden.",
+        "left_out": "Weggelassen sind die Luft, die das Signal bremst, Echos von Hauswänden, die Fehler der Satelliten selbst und dass sich Satelliten und Erde weiterbewegen, während das Signal unterwegs ist. Auch wie das Handy die schwachen Signale aus dem Rauschen liest, zeigt die Seite nicht. Eine echte Ortung ist also mehr als dieses Modell."
+      },
+      "symbols": {
+        "c": "Lichtgeschwindigkeit, 299 792 458 m/s",
+        "GM": "Anziehungskraft der Erde: Gravitationskonstante mal Masse, 3.986·10¹⁴",
+        "T": "Umlaufzeit, ein halber Sterntag, 43 082 s",
+        "a": "Abstand des Satelliten vom Erdmittelpunkt, 26 562 km",
+        "g": "Anteil, um den die Satellitenuhr schneller geht",
+        "Phi": "Anziehung und Drehung der Erde auf Meereshöhe, als Energie je Kilogramm",
+        "D": "wievielmal unschärfer der Ort ist als eine Entfernung",
+        "b": "Fehler der Handyuhr, positiv, wenn sie vorgeht",
+        "xy": "Ort des Handys",
+        "xyj": "Ort des Satelliten Nummer j",
+        "tj": "Laufzeit seines Signals, nach der Handyuhr",
+        "sigma": "Unschärfe des Ortes",
+        "tau": "Unschärfe einer Laufzeit",
+        "uv": "Richtung vom Satelliten j zum bisherigen Ort, als Pfeil der Länge eins",
+        "dxy": "Verschiebung des Ortes in diesem Schritt",
+        "db": "Änderung des Uhrfehlers in diesem Schritt",
+        "pj": "gemessene Entfernung, c mal Laufzeit nach der Handyuhr",
+        "rj": "Entfernung vom Satelliten j zum bisherigen Ort",
+        "b_so_far": "bisher angenommener Uhrfehler",
+        "Q": "Tabelle mit den Streuungen von Ort und Uhr im Quadrat",
+        "G": "Tabelle mit einer Zeile (u, v, 1) je Satellit, T: gespiegelt"
+      }
+    },
+    "checks": {
+      "cases": {
+        "gps": {
+          "nanosecond": {
+            "title": "Eine Milliardstelsekunde sind 30 cm",
+            "setting": "Unschärfe einer Messung 1 ns.",
+            "reads": "Ein Zeitfehler von 1 ns macht einen Fehler in der Grössenordnung von 30 cm.",
+            "why": "Prüft das Mass für alle Entfernungen. Von Hand: 299 792 458 · 10⁻⁹ = 0.2998 m. 1 % ist erlaubt, weil die Quelle rundet."
+          },
+          "orbit": {
+            "title": "Zweimal am Tag um die Erde: 20 200 km hoch",
+            "setting": "Der Himmel vom Anfang der Seite, mit drei Satelliten.",
+            "reads": "Die Satelliten fliegen rund 20 200 km hoch und umrunden die Erde zweimal am Tag.",
+            "why": "Prüft die Bahn, auf der die Satelliten gezeichnet sind. Von Hand mit 43 082 s: 26 562 km vom Erdmittelpunkt, also 20 191 km über dem Boden. 0.1 % ist erlaubt, weil die Quelle rundet."
+          },
+          "rate": {
+            "title": "Die Uhren im Satelliten gehen vor",
+            "setting": "Der Himmel vom Anfang der Seite, mit drei Satelliten.",
+            "reads": "2.5046·10⁻¹⁰ − 6.9693·10⁻¹⁰ = −4.4647·10⁻¹⁰; das Minus heisst, dass die Uhr auf der Bahn zu schnell geht.",
+            "why": "Prüft Einsteins Formel aus dem Hintergrund. Mal 86 400 s sind es 38.6 Millionstelsekunden am Tag. Die Seite nennt den Anteil ohne Minus."
+          },
+          "clock": {
+            "title": "Die falsche Uhr, von Hand gefunden",
+            "setting": "Satellit 1 und 2 bei 40° links und rechts, Satellit 3 senkrecht oben. Die Handyuhr geht 3 ms vor.",
+            "reads": "Gemessen sind 22 964.27 km zu Satellit 1 und 2 und 21 090.38 km zu Satellit 3. Damit ist K = 28 435.89 km, y = 6371 km und b = 3.000 ms.",
+            "why": "Prüft das schrittweise Suchen gegen eine Lösung in einem Zug. Hergeleitet: Senkrecht über dem Handy gilt p₃ = a − y + c·b. Setzt man c·b daraus in die Gleichung für Satellit 1 ein, fällt y² heraus.",
+            "step": "Die Quelle nennt die Gleichungen, nicht ihre Lösung. Senkrecht über dem Telefon gilt p₃ = a − y + c·b; daraus c·b in die Gleichung zu Satellit 1 eingesetzt, fällt y² weg, und y und b lassen sich direkt ausrechnen."
+          },
+          "plane": {
+            "title": "Drei Satelliten: der Ort 2.6-mal unschärfer",
+            "setting": "Satellit 1 und 2 links und rechts in 30° Höhe (48° am Erdmittelpunkt), Satellit 3 senkrecht oben.",
+            "reads": "Seitwärts zählt 1/(2·0.75) = 0.667, in der Höhe 1.5/0.25 = 6; D = √6.667 = 2.58.",
+            "why": "Prüft, wie sich Messfehler auf den Ort übertragen. Hergeleitet: Der Unterschied der Fehler von Satellit 1 und 2 schiebt den Ort zur Seite, ihr Mittel gegen den Fehler von Satellit 3 schiebt ihn auf oder ab.",
+            "step": "Die Matrix der Quelle, hier mit drei Unbekannten: seitwärts, Höhe und Uhr. Seitwärts bleibt 1/(2·cos² 30°), in der Höhe 1.5/(1 − sin 30°)²; D ist die Wurzel aus der Summe."
+          },
+          "space": {
+            "title": "Vier Satelliten im Raum",
+            "setting": "Ein Satellit senkrecht oben, drei ringsum in 30° Höhe, je 120° auseinander. Gezeichnet wird der ebene Fall mit zweien in 30° Höhe.",
+            "reads": "Seitwärts, beide Richtungen zusammen, (4/3)/0.75 = 1.78, in der Höhe (4/3)/0.25 = 5.33; D = √7.11 = 2.67.",
+            "why": "Prüft den Schritt von der Ebene in den Raum, mit vier Unbekannten statt drei. Hergeleitet wie im ebenen Fall.",
+            "step": "Dieselbe Matrix der Quelle mit vier Unbekannten. Drei Satelliten ringsum geben seitwärts (4/3)/cos² 30°, ihr Mittel gegen den oben (4/3)/(1 − sin 30°)²; D ist die Wurzel aus der Summe."
+          }
+        }
+      },
+      "symbols": {
+        "gps_c": "Lichtgeschwindigkeit, 299 792 458 m/s",
+        "gps_GM": "Anziehungskraft der Erde: Gravitationskonstante mal Masse, 3.986·10¹⁴",
+        "gps_T": "Umlaufzeit, ein halber Sterntag, 43 082 s",
+        "gps_a": "Abstand des Satelliten vom Erdmittelpunkt, 26 562 km",
+        "gps_g": "Anteil, um den die Satellitenuhr schneller geht",
+        "gps_Phi": "Anziehung und Drehung der Erde auf Meereshöhe, als Energie je Kilogramm",
+        "gps_D": "wievielmal unschärfer der Ort ist als eine Entfernung",
+        "gps_b": "Fehler der Handyuhr, positiv, wenn sie vorgeht",
+        "gps_s": "Weg des Lichts",
+        "gps_t": "Zeit",
+        "gps_h": "Höhe über dem Boden",
+        "gps_R": "Radius der Erde, 6371 km",
+        "gps_p1": "gemessene Entfernung zu Satellit 1 und zu Satellit 2",
+        "gps_p3": "gemessene Entfernung zu Satellit 3",
+        "gps_y": "Abstand des Handys vom Erdmittelpunkt",
+        "gps_theta": "Winkel am Erdmittelpunkt zu Satellit 1 und 2, 40°",
+        "gps_K": "Abkürzung, in der sich der Uhrfehler aufhebt",
+        "gps_e": "Höhe der seitlichen Satelliten über dem Horizont, 30°"
+      }
+    }
+  }
+}

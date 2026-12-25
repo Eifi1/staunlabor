@@ -1,0 +1,141 @@
+{
+  "experiments": {
+    "lasso": {
+      "at": {
+        "run": "A light chain, closed into a loop, lies over a wheel that a motor turns fast. The chain runs with the wheel's rim, several metres a second, and back through the loop below. Yet the loop hangs there calmly, as if it stood still.",
+        "knock": "A quick knock with a stick makes a kink in the chain. The chain streams on through it, but the kink stays where it is: nearly still at the bottom of the loop, higher up it creeps slowly up to the wheel."
+      },
+      "view": "The wheel with the running chain from the front, the floor below; the dots run along with the chain",
+      "play": {
+        "title": "Run the chain",
+        "hint": "Tap beside the chain to knock it: the stick strikes it there, from your side. The dots run along with the chain; in slow motion you see them stream through the kink. “Throw” lifts the loop off the wheel and throws it forward at 2 m/s and up at 2 m/s.",
+        "tap": "Knock",
+        "throw": "Throw",
+        "hang": "Hang it back",
+        "speed": "Speed of the chain",
+        "clock": "t = {{t}} s",
+        "landed": "Landed: here the model stops; it knows no floor.",
+        "answer": "The kink stays where it is. At the bottom a wave runs against the chain at {{wave}} m/s, and the chain runs the other way at {{speed}} m/s: the two nearly cancel."
+      },
+      "figures": {
+        "pull": "Pull λv²",
+        "bottom": "Pull at the bottom, in the model",
+        "wave": "Wave against the chain, at the bottom"
+      },
+      "chart": {
+        "tension": "Pull",
+        "height": "Height above the lowest point",
+        "model": "Model, at every link",
+        "formula": "λv² and the weight below",
+        "pull": "λv²"
+      },
+      "change": {
+        "title": "Change the exhibit",
+        "hint": "The mass per metre changes only the pull, not the shape. Without gravity – as in a freely falling lift – the chain pulls with λv² all round. In the model the air's drag brakes every bead alike, linearly; the real one grows with the square of the speed.",
+        "density": "Mass per metre",
+        "gravity": "Gravity",
+        "earth": "Earth",
+        "none": "none",
+        "drag": "Air drag"
+      },
+      "model": {
+        "intro": "A piece of chain running at the speed v round a curve of radius r needs a force towards the curve's centre: λv²/r a metre. A pull T in the bent chain gives just such a force, T/r a metre.",
+        "pull": "The radius drops out: with this pull the chain runs round any curve, and every shape stands while the chain runs through it (Biggins and Warner, Eq. 0.1). At 6 m/s and 0.1 kg a metre that is 3.60 N.",
+        "wave": "This is how fast a wave runs along the chain, measured against the chain itself. With T = λv² that is exactly v: the wave that runs against the chain stands still in the room. That is the kink. The other half of the knock runs off with the chain, at 2v in the room.",
+        "hanging": "Hanging from the wheel, the chain also carries its weight. Biggins and Warner: a chain that hangs still in a shape keeps that shape when it runs along its length; its pull grows everywhere by λv². So the loop hangs as a still chain would, a catenary that leaves the wheel 10° below the axle and turns round at the bottom in a bend of 12 cm radius.",
+        "weight": "The pull at the height h above the lowest point: λv², and with it, as in a still catenary, the weight of the chain below. At 6 m/s that is 3.72 N at the bottom and 4.29 N where the chain leaves the wheel. Where the pull is greater than λv², a wave runs faster than the chain: a kink there creeps slowly against the chain, towards the wheel.",
+        "thrown": "Thrown, the loop falls as a whole. Falling along with it, one feels no gravity: the shape stands again, and the chain runs on through it. The forces between the links cancel in pairs, and the centre of mass flies like a stone.",
+        "travel": "This is how far the centre of mass gets forward, with the model's linear air drag (Wikipedia, “Projectile motion”, Eq. 1b). Thrown at 2 m/s and braked at 0.1 a second, the loop lands after 0.67 s, 1.30 m further on.",
+        "left": "What the model leaves out: the links' stiffness and their play; the chain here bends freely, and a kink is as sharp as links 3 cm long allow. The real air drag, which grows with the square of the speed; here it is linear, a stand-in. Any motion out of the wheel's plane. The floor: a thrown loop flies here until it reaches it, and there the model stops."
+      },
+      "symbols": {
+        "T": "the pull in the chain",
+        "r": "the radius of the curve",
+        "lambda": "the chain's mass per metre",
+        "v": "the chain's speed, that of the wheel's rim",
+        "c": "how fast a wave runs along the chain, measured against the chain",
+        "g": "the acceleration of gravity",
+        "a": "the radius of the bend at the bottom; there the still chain pulls with λga",
+        "h": "the height above the loop's lowest point",
+        "x": "how far the centre of mass has come forward",
+        "u0": "the throw's speed forward, 2 m/s",
+        "gamma": "the air's drag, per second",
+        "t": "the time since the throw",
+        "xi": "the place of bead i",
+        "m": "the mass of a bead, an eightieth of the chain",
+        "Fij": "the pull of the link between beads i and j",
+        "lij": "the length of that link",
+        "a0": "the length of a link at rest, 3 cm",
+        "k": "the spring constant of a link",
+        "d": "the damping of a link",
+        "eij": "the unit vector from bead i to bead j",
+        "Wi": "the wheel's force: its rim and its teeth",
+        "Wt": "the teeth's force along the rim",
+        "w": "how far a bead sits among the teeth, from 0 to 1",
+        "kappa": "how quickly the teeth take a bead along: 200 a second",
+        "ut": "the bead's speed along the rim"
+      },
+      "sweet": {
+        "pull": "The pull along the chain running down, after the loop has run half a second: in the model at every link, and by the formula. Nearly all of the pull is λv², the part that holds any shape; the weight of the chain below adds to it further up.",
+        "numbers": "At this speed λv² = {{pull}} N. Where the chain leaves the wheel it pulls with {{top}} N, of which λv² is {{share}} %. The model's links pull a little less than the formula, at 6 m/s 1 to 3 %: they are stretched, and the chain weighs that much less a metre.",
+        "faster": "The faster the chain runs, the greater λv² against the weight, and the stiller a kink stands everywhere. Without gravity the chain pulls with λv² all round, and every kink stands."
+      },
+      "computed": {
+        "chain": "The computation divides the 2.4 m chain into 80 beads, 3 cm apart. Each is pulled by its two neighbours, never pushed – a chain does not push –, falls with g and is braked by the air.",
+        "wheel": "The wheel's rim pushes out beads that reach into it. On its upper half, teeth hold the chain to the rim and take it along at the rim's speed; they take hold gently, over 3 cm, so that no force jumps.",
+        "step": "The links are so stiff that they stretch by 4 % at 10 m/s and by 1.4 % at 6 m/s. The Runge–Kutta method solves the 320 first-order equations – the place and the speed of every bead in two directions – in steps of 0.5 ms, 2000 a second. The page computes with the same steps."
+      }
+    },
+    "checks": {
+      "cases": {
+        "lasso": {
+          "pull": {
+            "title": "The pull that holds any shape",
+            "setting": "The page's chain at 6 m/s, without gravity and without drag; stopped after 0.2 s.",
+            "reads": "A chain running along its length at v pulls with T = λv², Eq. (0.1); at 0.1 kg a metre that is 3.6 N.",
+            "why": "Tests the pull the model builds up in its links, where the button knocks: 3.550 N. The 1.39 % come from the links stretching by 1.4 % under the pull, so that the chain weighs that much less a metre; 2 % are allowed."
+          },
+          "running": {
+            "title": "The kink that runs with the chain",
+            "setting": "The same chain; knocked after 0.2 s, stopped after 0.228 s.",
+            "reads": "A wave runs along the chain at √(T/λ). Running with the chain, it makes v + √(T/λ) = 2v in the room, 12 m/s.",
+            "why": "Tests the wave's speed in the model: between 12 and 28 ms after the knock the front kink makes 12.01 m/s, 0.12 % faster. A chain of links 3 cm long carries a short kink not quite as it does a long wave; 3 % are allowed.",
+            "step": "The first source gives the speed √(T/λ) at which a wave runs against the chain, the second the pull T = λv². In the room the chain's own speed adds to it: v + √(T/λ) = 2v."
+          },
+          "standing": {
+            "title": "The kink that stands",
+            "setting": "The same chain; knocked after 0.2 s, stopped after 0.45 s.",
+            "reads": "Against the chain the wave runs at √(T/λ), the chain at v the other way: in the room v − √(T/λ) = 0 is left. Backward-running waves appear frozen.",
+            "why": "Tests that the back kink stands: between 50 and 250 ms after the knock it moves at −0.014 m/s in the model, a four-hundredth of the chain; 0.1 m/s are allowed.",
+            "step": "As in the case before, but against the chain: with T = λv², v − √(T/λ) is nought. The second source says the same of the lariat chain: its speed equals the waves' speed, and waves against its motion appear to stand still."
+          },
+          "shape": {
+            "title": "Thrown, it keeps its shape",
+            "setting": "The page's loop with gravity and air drag; thrown after 0.2 s, stopped after 0.7 s.",
+            "reads": "A chain running along its length holds any shape standing, with no forces but its pull. Its shape changes by 0 mm.",
+            "why": "Tests the thrown loop: between 0.1 and 0.5 s after the throw it departs from its shape by 4.9 mm at most, on a loop 0.9 m tall. 80 beads draw the curve to a few millimetres; 10 mm are allowed.",
+            "step": "The source asks that no force but the pull acts. The thrown loop falls freely, and falling with it one feels no gravity. The linear air drag brakes every bead in the same proportion: the shape stays, only its run slows down."
+          },
+          "travel": {
+            "title": "The centre of mass flies like a stone",
+            "setting": "The same loop; thrown after 0.2 s at 2 m/s forward and 2 m/s up, stopped 0.5 s later.",
+            "reads": "With linear air drag a body gets x(t) = (v_x0/μ)(1 − e^(−μt)) far, Eq. (1b); here μ = 0.1 a second: after 0.5 s, 0.9754 m.",
+            "why": "Tests that the forces between the links cancel: the model's centre of mass gets 0.9760 m far, 0.061 % more. That comes from the loop swaying on the wheel by 1.2 mm/s before the throw; 0.1 % are allowed.",
+            "step": "The source holds for a single body. The chain is many: its links pull each other in pairs, equally hard in opposite directions, and the air's drag is linear alike for every bead. So its centre of mass moves as the source's single body does."
+          }
+        }
+      },
+      "symbols": {
+        "lasso_T": "pull in the chain",
+        "lasso_lambda": "mass of the chain per metre",
+        "lasso_v": "speed of the chain",
+        "lasso_w": "speed of the kink in the room",
+        "lasso_delta": "largest change of the shape in flight",
+        "lasso_x": "distance of the centre of mass forward",
+        "lasso_vx0": "speed of the throw forward",
+        "lasso_mu": "air drag per second",
+        "lasso_t": "time since the throw"
+      }
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "fundy": {
+      "at": {
+        "shore": "Au fond de la baie de Fundy, au Canada, l’eau monte et descend deux fois par jour d’environ 13 m, et d’environ 16 m en vive-eau. La moyenne mondiale est de 1 m. La Lune n’y attire pas plus fort qu’ailleurs.",
+        "page": "Vous voyez ici une baie coupée dans sa longueur. Au large, la mer monte et descend de 1 m. Réglez la longueur et la profondeur de la baie et regardez ce que cela devient au fond."
+      },
+      "view_bay": "La baie en coupe longitudinale : à gauche la pleine mer, à droite le fond, entre les deux l’eau qui oscille",
+      "view_chart": "La marée au fond selon la longueur de la baie",
+      "view_three": "Trois baies dans la même marée : trop courte, d’un quart d’onde, trop longue",
+      "scene": {
+        "clock": "{{hours}} h après la pleine mer à l’entrée",
+        "mouth": "Entrée",
+        "head": "Fond"
+      },
+      "play": {
+        "title": "Accordez la baie",
+        "hint": "Laissez l’eau osciller et changez la longueur de la baie. « Quart d’onde » règle la longueur qui convient le mieux, « Fundy » le début de la page.",
+        "to_fundy": "Fundy",
+        "to_quarter": "Quart d’onde",
+        "to_alone": "Baie sans le golfe",
+        "tide": "La marée vient",
+        "twice": "deux fois par jour",
+        "once": "une fois par jour",
+        "length": "Longueur de la baie",
+        "length_hint": "De l’entrée au fond. Les repères : 255 km pour la baie de Fundy seule, 375 km avec le golfe du Maine devant elle, les deux pour une baie de remplacement partout profonde de 100 m.",
+        "depth": "Profondeur de l’eau",
+        "depth_hint": "La même partout. En eau plus profonde, l’onde de marée va plus vite et est plus longue ; il faut alors une baie plus longue.",
+        "fade": "Amortissement",
+        "fade_hint": "Le temps que met la baie, sans poussée extérieure, à s’amortir jusqu’à un bon tiers (1/e). Un temps court signifie beaucoup de frottement. Les 21 h sont choisies pour retrouver le facteur de qualité de la baie de Fundy.",
+        "caption": "Une seconde vaut {{hours}} heures. En tirets : jusqu’où l’eau monte et descend en chaque point. Hauteurs et profondeur sont fortement agrandies, chacune à son échelle.",
+        "status": {
+          "swing": "1 m au large devient {{head}} m au fond. Un aller-retour de l’eau dure {{own}} h dans cette baie ; la marée vient toutes les {{tide}} h.",
+          "fits": "La baie mesure un quart d’onde : les deux s’accordent.",
+          "short": "Il manque {{km}} km à la baie pour faire un quart d’onde.",
+          "long": "La baie a {{km}} km de trop pour un quart d’onde."
+        },
+        "head": "Marnage au fond",
+        "own": "Période propre",
+        "tide_tile": "Période de la marée",
+        "quarter": "Quart d’onde dans cette eau",
+        "lag": "Pleine mer après celle de l’entrée",
+        "speed": "Vitesse de l’onde de marée",
+        "quality": "Facteur de qualité Q",
+        "lake": "En lac, entrée fermée"
+      },
+      "chart": {
+        "caption": "Le marnage au fond selon la longueur de la baie, pour la profondeur et le frottement réglés. Tirets horizontaux : 1 m au large. Tirets verticaux : le quart d’onde, tant qu’il tient dans l’image. Le point : votre baie.",
+        "axis_range": "Marnage au fond, m",
+        "axis_length": "Longueur de la baie, km",
+        "quarter": "Quart d’onde"
+      },
+      "model": {
+        "intro": "Une onde de marée est longue de centaines de kilomètres. Pour elle, toute mer est peu profonde, et en eau peu profonde la vitesse d’une onde ne dépend que de la profondeur.",
+        "speed": "La vitesse multipliée par la durée donne la longueur de l’onde. Dans 100 m d’eau, elle va à 113 km/h et mesure quelque 1400 km si la marée vient toutes les 12,4 h.",
+        "own": "La période propre de la baie : au fond, l’eau monte et descend le plus ; à l’entrée, sans poussée, pas du tout. Entre les deux tient un quart d’onde ; une oscillation dure donc le temps que met l’onde à parcourir quatre longueurs.",
+        "fundy": "La baie de Fundy seule oscille en 9 h environ d’après le calcul de Rao de 1968, bien trop vite pour la marée. Avec le golfe du Maine devant elle, Garrett tire des marées mesurées environ 13,3 h ; d’autres trouvent de 12,5 à 13,4 h. C’est proche de 12,4 h, sans tomber juste.",
+        "lake": "Un lac est fermé aux deux bouts. L’eau y monte et descend à chacun, et une demi-onde y tient : c’est la formule de Merian, de 1828.",
+        "geneva": "Le Léman pris comme une boîte de 73 km de long et de 153,4 m de profondeur donne 63 minutes. François-Alphonse Forel a trouvé 73 minutes sur le lac lui-même ; ce n’est justement pas une boîte.",
+        "raised": "Combien de fois l’eau monte et descend plus au fond qu’à l’entrée, ici sans frottement. Plus la période propre approche celle de la marée, plus c’est grand. Pour la baie de la page, ce serait 9,0 fois ; avec son frottement, c’est 5,0 fois.",
+        "quality": "À quel point la baie est finement accordée : un facteur élevé signifie peu de frottement et un pic raide dans la courbe, un faible une bosse plate. Pour la baie et le golfe, Garrett donne environ 5.",
+        "rest": "Si la marée ne vient qu’une fois par jour, toutes les 23,9 h, la même baie est bien trop courte : dans le modèle, 1 m devient 1,5 m.",
+        "to_tides": "D’où viennent les marées :",
+        "to_resonance": "La même chose avec des tiges sur une table vibrante :",
+        "to_tsunami": "Une autre onde longue, qui grandit en eau peu profonde :"
+      },
+      "computed": {
+        "system": "Tout le modèle en deux équations : l’eau descend la pente de sa surface et le frottement la freine ; là où il en entre plus qu’il n’en sort, elle monte. À l’entrée, la mer impose la hauteur ; au fond, rien ne passe.",
+        "solution": "Pour une marée de période fixe, cela se résout d’un coup, sans pas de temps. Le nombre d’onde complexe κ dit à la fois de combien l’onde tourne sur un mètre et ce qu’elle y perd. Le module donne la hauteur en chaque point, l’angle le retard de la pleine mer.",
+        "chosen": "La baie de la page est un modèle de remplacement, pas un relevé. Les 100 m de profondeur sont supposés ; les 375 km et les 21 h d’amortissement sont choisis pour retrouver les 13,3 h de Garrett et son facteur de qualité d’environ 5. Le mètre au large est posé lui aussi : c’est la moyenne mondiale.",
+        "left_out": "Laissés de côté : l’entonnoir et l’eau moins profonde vers le fond ; les deux bras au bout de la baie de Fundy ; la rotation de la Terre ; le frottement, qui croît en réalité avec le carré du courant ; l’attraction de la Lune sur l’eau de la baie elle-même ; et l’effet de la baie en retour sur la mer au large."
+      },
+      "sweet": {
+        "push": "Une onde de marée entre dans la baie, fait demi-tour au fond et revient à l’entrée. Si la baie mesure un quart d’onde, cela prend exactement la moitié du temps entre deux pleines mers. À l’entrée ouverte, elle se retourne encore, et sa crête y devient un creux. Juste à ce moment, la mer envoie elle aussi un creux. À chaque fois s’ajoute donc quelque chose, comme lorsqu’on pousse une balançoire au bon moment, jusqu’à ce que le frottement en retire autant.",
+        "fundy": "Dans le modèle, avec 100 m de profondeur, 1 m au large devient 6,8 m au fond d’une baie de 350 km, 1,3 m seulement pour 150 km et 1,2 m pour 550 km. La baie de la page, longue de 375 km, arrive à 5,0 m.",
+        "both": "Le modèle n’atteint pas les 13 m mesurés ; certaines sources donnent même 16 m en moyenne. En réalité, la baie se resserre et devient moins profonde vers le fond, ce qui élève encore l’eau. Le bon rythme est donc une grande partie de la réponse, pas toute la réponse."
+      },
+      "trick": {
+        "caption": "Trois baies dans la même marée, de l’entrée à gauche au fond à droite. En chaque point, la bande va de la basse à la pleine mer ; à côté, le marnage au fond.",
+        "short": "trop courte",
+        "fits": "un quart d’onde",
+        "long": "trop longue"
+      },
+      "symbols": {
+        "c": "vitesse de l’onde longue",
+        "g": "accélération de la pesanteur",
+        "h": "profondeur de l’eau",
+        "wave": "longueur de l’onde de marée",
+        "T": "temps entre deux pleines mers",
+        "T0": "durée d’une oscillation propre de la baie",
+        "L": "longueur de la baie ou du lac",
+        "TS": "durée d’une oscillation dans un lac",
+        "V": "marnage au fond rapporté à celui de l’entrée",
+        "kappa": "nombre d’onde avec frottement, complexe",
+        "omega": "pulsation de la marée, 2π/T",
+        "lambda": "freinage par frottement, 2/τ",
+        "eta": "hauteur de l’eau au-dessus de la moyenne",
+        "u": "courant vers l’intérieur de la baie",
+        "i": "unité imaginaire",
+        "Q": "facteur de qualité de la baie",
+        "tau": "temps d’amortissement de la baie jusqu’à 1/e",
+        "x": "position, depuis l’entrée",
+        "t": "temps",
+        "eta0": "hauteur à l’entrée"
+      }
+    },
+    "checks": {
+      "cases": {
+        "fundy": {
+          "shelf": {
+            "title": "Un quart d’onde sur 100 m d’eau : 350 km",
+            "setting": "Longueur 350 km, profondeur 100 m, amortissement 21 h, marée deux fois par jour.",
+            "reads": "Le quart du chemin que parcourt l’onde entre deux pleines mers.",
+            "why": "Vérifie la vitesse de l’onde. La source arrondit à 30 m/s et 12 h et trouve ainsi environ 300 km."
+          },
+          "own": {
+            "title": "260 km et 53 m : 12,67 h",
+            "setting": "Longueur 260 km, profondeur 53 m, amortissement 21 h, marée deux fois par jour.",
+            "reads": "La formule de Merian pour une baie : quatre longueurs divisées par la vitesse de l’onde.",
+            "why": "Vérifie seulement le calcul par la formule de Merian, pour une baie uniforme ayant la longueur et la profondeur que Pelling et Green prennent pour la baie de Fundy. Avec les largeurs et profondeurs réelles, Rao trouve environ 9 h pour la baie seule. Que 12,67 h tombe dans la fourchette de 12,5 à 13,4 h ne dit donc rien de la baie elle-même."
+          },
+          "geneva": {
+            "title": "Le Léman comme une boîte : une bonne heure",
+            "setting": "Longueur 73 km, profondeur 153,4 m, amortissement 21 h, marée deux fois par jour.",
+            "reads": "La formule de Merian pour un lac : deux longueurs divisées par la vitesse de l’onde.",
+            "why": "Vérifie le cas où l’entrée est fermée. Cela fait 63 minutes ; Forel en a trouvé 73 sur le lac, car il n’a pas partout la même profondeur ni la même largeur."
+          },
+          "alone": {
+            "title": "La baie sans le golfe : 2,5 fois",
+            "setting": "Longueur 255 km, profondeur 100 m, amortissement 60 h, marée deux fois par jour.",
+            "reads": "Le marnage au fond divisé par celui de l’entrée.",
+            "why": "Vérifie la page sur un calcul d’un autre auteur, avec les largeurs et profondeurs réelles, sans frottement. La baie uniforme de même période propre, 9,05 h, avec le plus faible frottement de la page, donne 2,41, soit 4 % de moins."
+          },
+          "echoes": {
+            "title": "Tous les échos additionnés : 5,05 m",
+            "setting": "Longueur 375 km, profondeur 100 m, amortissement 21 h, marée deux fois par jour.",
+            "reads": "Chaque fois que l’onde atteint le fond, elle compte double, et après chaque retour à l’entrée, avec le signe opposé.",
+            "why": "Vérifie la baie de la page par un autre chemin : comme somme de 200 allers-retours au lieu de la formule finale.",
+            "step": "Aucune source lue n’écrit cette somme. Elle découle de la vitesse de l’onde et de deux règles : un mur la renvoie telle quelle, une entrée ouverte à hauteur imposée la renvoie inversée. La série sommée donne 1/cos κL."
+          },
+          "once": {
+            "title": "Une fois par jour : 1,54 m seulement",
+            "setting": "Longueur 375 km, profondeur 100 m, amortissement 21 h, marée une fois par jour.",
+            "reads": "Les deux équations du modèle, calculées pas à pas du fond jusqu’à l’entrée.",
+            "why": "Vérifie la solution finale sur les équations elles-mêmes, et que le rythme plus lent ne convient pas à la baie.",
+            "step": "La source calcule ainsi un golfe depuis le fond, par pas et avec un frottement linéaire, mais ne donne aucun chiffre pour cette baie. Ici, ce sont 4000 pas, à partir d’une hauteur 1 et sans courant ; un divisé par la hauteur à l’entrée est le résultat."
+          }
+        }
+      },
+      "symbols": {
+        "fundy_g": "accélération de la pesanteur",
+        "fundy_h": "profondeur de l’eau",
+        "fundy_wave": "longueur de l’onde de marée",
+        "fundy_T": "temps entre deux pleines mers",
+        "fundy_T0": "durée d’une oscillation propre de la baie",
+        "fundy_L": "longueur de la baie ou du lac",
+        "fundy_TS": "durée d’une oscillation dans un lac",
+        "fundy_V": "marnage au fond rapporté à celui de l’entrée",
+        "fundy_kappa": "nombre d’onde avec frottement, complexe",
+        "fundy_omega": "pulsation de la marée, 2π/T",
+        "fundy_lambda": "freinage par frottement, 2/τ",
+        "fundy_eta": "hauteur de l’eau au-dessus de la moyenne",
+        "fundy_u": "courant vers l’intérieur de la baie",
+        "fundy_i": "unité imaginaire",
+        "fundy_q": "rotation et perte sur un trajet dans la baie",
+        "fundy_y": "position, depuis le fond"
+      }
+    }
+  }
+}

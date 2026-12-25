@@ -1,0 +1,195 @@
+{
+  "experiments": {
+    "tippe": {
+      "at": {
+        "top": "Une petite toupie : une boule tronquée, avec une courte tige sur sa face plate. Son centre de masse se trouve sous le centre de la boule, du côté rond.",
+        "climb": "Lancez-la vigoureusement par la tige, le côté rond en bas. En quelques secondes elle penche de plus en plus, se couche sur le côté et se dresse sur sa tige. Son centre de masse est maintenant plus haut qu’avant.",
+        "spin": "D’où tire-t-elle l’énergie, et tourne-t-elle dans l’autre sens une fois sur la tête ? La page la calcule comme une boule au centre de masse décalé, sans tige : tant que la tige ne touche pas la table, c’est la même chose."
+      },
+      "view_scene": "La toupie de côté : la moitié lourde ombrée, la place de la tige en couleur, le centre de masse avec sa hauteur au-dessus de la table.",
+      "view_chart": "L’inclinaison de la toupie et la hauteur de son centre de masse au fil du temps.",
+      "view_trick": "La rotation de la toupie autour de son propre axe et vue d’en haut, au fil du temps.",
+      "view": {
+        "tilt": "Inclinaison",
+        "vertical": "vue d’en haut",
+        "own": "autour de l’axe"
+      },
+      "play": {
+        "title": "La lancer et regarder",
+        "hint": "La toupie est lancée avec la rotation choisie ; chaque changement la relance. Au ralenti, on voit les points autour de son milieu tourner avec elle ; les flèches du haut montrent le sens de rotation.",
+        "caption": "On calcule une boule dont le centre de masse (point) est sous le centre, sans tige ; en couleur sa place. Ombrée la moitié lourde. ↺ et ↻ : le sens de rotation vu d’en haut et autour de l’axe, vu depuis la tige, en tours/s.",
+        "spin": "Rotation",
+        "turns_unit": "tours/s",
+        "spin_hint": "Les repères : dès le premier, la toupie quitte la position droite ; dès le deuxième, son énergie suffit pour tout le chemin ; dès le troisième, elle reste sur la tête. Le curseur s’arrête à 25 tours/s : à 27 tours/s, la toupie de la page décollerait de la table.",
+        "offset": "Centre de masse sous le centre (α)",
+        "offset_hint": "En fraction du rayon. En se retournant, le centre de masse monte de presque 2α·R ; pour la toupie de la page, de 20,0 à 30,0 mm.",
+        "ratio": "Forme (A/C)",
+        "ratio_hint": "Le moment d’inertie transversal à l’axe (A) divisé par celui autour de l’axe (C). Entre les repères 1 − α et 1 + α, la toupie se retourne entièrement ; en dessous jamais, au-dessus seulement jusqu’à un angle.",
+        "friction": "Frottement (μ)",
+        "friction_hint": "Frottement de glissement entre la boule et la table. Davantage n’aide que jusqu’à un certain point : la toupie de la page est à l’horizontale après 3,97 s avec μ = 0,05, après 1,14 s avec 0,3, et seulement après 1,68 s avec 0,6.",
+        "tilt": "Inclinaison au lancer",
+        "tilt_hint": "Aucune toupie n’est lancée exactement droite. Le repère : 0,1 rad, 5,7°, comme chez Cohen.",
+        "own_tile": "Autour de son axe",
+        "vertical_tile": "Vue d’en haut",
+        "lost_tile": "Énergie au frottement",
+        "level_tile": "À l’horizontale après",
+        "upright_tile": "Bascule dès",
+        "energy_tile": "Énergie suffisante dès",
+        "inverted_tile": "Reste sur la tête dès",
+        "end_tile": "Sur la tête (Jellett)",
+        "never": "jamais",
+        "status": {
+          "now": "Après {{t}} s : inclinée de {{tilt}}°, le centre de masse à {{h}} mm au-dessus de la table.",
+          "over": "Elle est sur la tête : à l’horizontale après {{half}} s, après {{t}} s inclinée de {{tilt}}°, le centre de masse {{rise}} mm plus haut. Vue d’en haut, elle tourne toujours dans le même sens, mais autour de son propre axe à l’envers : {{own}} tours/s.",
+          "part": "Elle ne fait qu’une partie du chemin : après {{t}} s inclinée de {{tilt}}°, le centre de masse à {{h}} mm au-dessus de la table.",
+          "up": "Elle reste droite : après {{t}} s inclinée de {{tilt}}°.",
+          "lifted": "Après {{t}} s, elle décollerait de la table : la table ne pousse plus, et ici le modèle s’arrête."
+        },
+        "kind": {
+          "stays": "Avec A/C ≤ 1 − α, cette toupie ne se retourne jamais, aussi vite qu’on la lance.",
+          "turns": "Avec 1 − α < A/C < 1 + α, c’est une toupie qui se retourne : lancée assez vite, elle se met entièrement sur la tête.",
+          "part": "Avec A/C ≥ 1 + α, cette toupie ne bascule que jusqu’à un angle, jamais entièrement sur la tête."
+        }
+      },
+      "chart": {
+        "caption": "L’inclinaison au fil du temps, à gauche en degrés, à droite comme hauteur du centre de masse en mm, R − a·cos θ. En tirets : le moment où l’axe est à l’horizontale.",
+        "axis_t": "temps en s",
+        "axis_tilt": "Inclinaison",
+        "axis_height": "centre de masse en mm"
+      },
+      "trick": {
+        "caption": "La toupie de la page pendant douze secondes : autour de son propre axe, elle tourne d’abord en avant, puis en arrière ; vue d’en haut, elle tourne toujours dans le même sens. En tirets, les valeurs que donne l’intégrale de Jellett pour la toupie retournée.",
+        "axis_t": "temps en s",
+        "axis_spin": "rotation en tours/s",
+        "vertical": "vue d’en haut",
+        "own": "autour de l’axe"
+      },
+      "model": {
+        "intro": "La page calcule la toupie comme Ueda, Sasaki et Watanabe (2005) et Bou-Rabee, Marsden et Romero (2004) : une boule de rayon R dont le centre de masse G se trouve a = α·R sous son centre, du côté opposé à la tige. Ils laissent la tige de côté : tant qu’elle ne touche pas la table, elle ne change rien.",
+        "newton": "Newton et Euler : sur la toupie agissent la pesanteur, la poussée N de la table et le frottement F au point de contact P. Tous deux agissent à la distance r de G et changent le moment cinétique L.",
+        "friction": "Le frottement est le frottement de glissement de Coulomb, μ·N, opposé à la direction où glisse le point de contact, adouci pour les glissements très lents, comme chez Ueda et ses collègues.",
+        "contact": "La boule reste sur la table : son centre reste à R au-dessus, et le centre de masse monte et descend avec l’inclinaison θ de l’axe. Cela fixe à chaque instant la poussée N de la table.",
+        "jellett_intro": "Quel que soit son effet, le frottement agit au point de contact, et son moment est perpendiculaire à r. Une grandeur se conserve donc : l’intégrale de Jellett.",
+        "jellett": "L’intégrale de Jellett reste la même. Quand la toupie est entièrement sur la tête, elle fixe sa rotation : vue d’en haut dans le même sens qu’au début, seulement plus lentement, et comme l’axe pointe maintenant vers le bas, à l’envers autour de son propre axe.",
+        "energy": "Le frottement ne fait que retirer de l’énergie. Le centre de masse ne peut donc monter que si la rotation cède assez d’énergie : la toupie retournée tourne plus lentement, et la différence doit payer la montée. Cela donne la plus petite rotation qui suffit (déduit).",
+        "kinds_intro": "Qu’elle se retourne dépend de sa forme : de A, le moment d’inertie transversal à l’axe par G, et de C, celui autour de l’axe.",
+        "kinds": "Ebenfeld et Scheck (1995) et Ueda et ses collègues trouvent trois sortes : entre ces bornes la toupie se retourne entièrement, en dessous jamais, au-dessus seulement jusqu’à un angle. Lancée plus vite que n₁, elle quitte la position droite ; plus vite que n₄, elle reste sur la tête.",
+        "numbers": "Pour la toupie de la page, celle de Cohen (15 g, 2,5 cm, α = 0,2, A = C, μ = 0,3) : n₁ = 25,1 rad/s (4,0 tours/s), son énergie suffit dès 37,3 rad/s (5,9 tours/s), n₄ = 56,4 rad/s (9,0 tours/s). Lancée à 100 rad/s (15,9 tours/s), elle est à l’horizontale après 1,14 s, dépasse 150° après 2,18 s et atteint 175° après 12 s, en se déplaçant jusqu’à 20 cm. Son centre de masse monte de 20,0 à 30,0 mm ; de 21,7 mJ il reste 12,6 mJ, le frottement en prend 42 %. Autour de son propre axe, elle finit à −66,27 rad/s ; l’intégrale de Jellett dit −66,25 rad/s."
+      },
+      "computed": {
+        "system": "L’état de la toupie tient en 13 nombres : la direction de son axe, sa vitesse angulaire, la vitesse et la position de son centre de masse sur la table, et une marque transversale à l’axe qui tourne avec elle pour le dessin seulement. À chaque instant ils donnent la poussée de la table et les accélérations.",
+        "step": "Un pas de la méthode classique de Runge-Kutta. Le frottement arrête très vite un petit glissement, au taux κ ; le pas h reste assez court pour que h·κ vaille au plus 2.",
+        "solved": "Le pas est de 0,5 ms et, là où le frottement est plus raide, une fraction entière de celui-ci : 24 000 pas pour les douze secondes de la toupie de la page. Le navigateur calcule les mêmes lignes que le serveur. Si la poussée de la table tombe à zéro, le calcul s’arrête : la toupie sauterait.",
+        "left_out": "Laissés de côté : la tige et la face plate de la boule tronquée, donc l’appui sur la tige ; le frottement de roulement et de pivotement, si bien que la toupie retournée tourne ici indéfiniment, là où une vraie ralentit et tombe ; l’air ; un saut, là où la table ne pousse plus."
+      },
+      "sweet": {
+        "trick": "L’astuce : le frottement au point de contact ne fait pas que freiner, il bascule l’axe. Comme le centre de masse est sous le centre, le point de contact glisse de côté, et le frottement y incline la toupie de plus en plus. L’intégrale de Jellett fixe pendant ce temps comment elle tournera à la fin : vue d’en haut, dans le même sens. Mais son axe pointe maintenant vers le bas, et ainsi, vue depuis la tige, elle tourne à l’envers.",
+        "numbers": "La toupie de la page tourne autour de son axe d’abord à 15,9 tours/s et à la fin à −10,5 tours/s ; vue d’en haut, elle tourne tout le temps dans le même sens et finit à 10,5 tours/s."
+      },
+      "symbols": {
+        "M": "la masse de la toupie",
+        "rG": "la position du centre de masse G",
+        "N": "la poussée de la table, verticale vers le haut",
+        "F": "la force de frottement au point de contact, horizontale",
+        "L": "le moment cinétique par rapport au centre de masse",
+        "omega": "la vitesse angulaire",
+        "AC": "les moments d’inertie transversal à l’axe et autour de l’axe, par G",
+        "k": "la direction de l’axe, vers la tige",
+        "r": "le chemin du centre de masse au point de contact",
+        "aR": "la distance du centre de masse au centre, le rayon de la boule",
+        "g": "l’accélération de la pesanteur",
+        "mu": "le coefficient de frottement de glissement",
+        "vP": "la vitesse de glissement du point de contact",
+        "vG": "la vitesse du centre de masse",
+        "Lambda": "la vitesse de glissement sous laquelle le frottement s’adoucit",
+        "zG": "la hauteur du centre de masse au-dessus de la table",
+        "theta": "l’inclinaison de l’axe par rapport à la verticale",
+        "lambda": "l’intégrale de Jellett",
+        "Omega": "la rotation autour de la verticale, sur la tête",
+        "n0": "la rotation autour de l’axe au lancer",
+        "theta0": "l’inclinaison au lancer",
+        "alpha": "la distance du centre de masse au centre en rayons",
+        "E": "l’énergie de la toupie",
+        "q": "le rapport des rotations sur la tête et au début",
+        "n1": "la rotation dès laquelle la toupie droite bascule",
+        "n4": "la rotation au lancer dès laquelle elle reste sur la tête",
+        "y": "l’état de la toupie",
+        "e": "la marque transversale à l’axe",
+        "xG": "la position du centre de masse sur la table",
+        "h": "le pas de temps",
+        "stages": "les quatre pentes d’un pas de Runge-Kutta",
+        "kappa": "le taux auquel le frottement arrête un petit glissement"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tippe": {
+          "upright": {
+            "title": "Droite jusqu’à 36,39 rad/s",
+            "setting": "La toupie d’Ueda et ses collègues : rayon de 1,5 cm, 15 g, a = 0,15 cm, A = C = (2/5)·M·R², μ = 0,1.",
+            "reads": "Ueda, Sasaki et Watanabe : les toupies des groupes II et III deviennent instables en position droite quand n > n₁ = √(M·g·a/(C·(A/C − (1 − a/R))))·(1 − a/R) ; pour cette toupie, ils donnent n₁ = 36 rad/s.",
+            "why": "Vérifie la rotation dès laquelle la toupie droite bascule : 36,39 rad/s avec g = 9,80665 m/s² (la source calcule avec 980 cm/s²). Lancée plus lentement, elle reste debout : à 30 rad/s, elle reste droite chez Ueda et ses collègues comme sur la page."
+          },
+          "part_way": {
+            "title": "Seulement jusqu’à 2,214 rad",
+            "setting": "La toupie du groupe III d’Ueda et ses collègues : a/R = 0,15, A/C = 1,25, C = 0,8·(2/5)·M·R².",
+            "reads": "Ueda et ses collègues : les toupies avec A/C > 1 + a/R ne basculent que jusqu’à l’angle θ_f = arccos(a/(R·(1 − A/C))) ; pour cette toupie 2,21 rad, et leur simulation reste en dessous.",
+            "why": "Vérifie l’angle au-delà duquel la page ne laisse pas basculer une telle toupie : arccos(−0,6) = 2,214 rad, 126,9°. Dans le calcul de la page, elle est à 107° après 12 s, en dessous, comme chez Ueda et ses collègues."
+          },
+          "inverted": {
+            "title": "Sur la tête dès 56,37 rad/s",
+            "setting": "La toupie de la page, celle de Cohen.",
+            "reads": "Bou-Rabee, Marsden et Romero (théorème 4.1) : l’état retourné est stable quand −εμ(1 + ε)⁴ + Fr²(1 − ε)²(σ(1 + ε) − 1) > 0, avec σ = C/A, μ = M·R²/A et ε la distance du centre de masse au centre en rayons.",
+            "why": "Vérifie la rotation dès laquelle la toupie reste sur la tête par une autre écriture de la même condition : Fr² = 8,1, la rotation √(8,1·g/R) = 56,37 rad/s. Fr est ici la rotation en unités de √(g/R), comme l’exige le carré du théorème."
+          },
+          "jellett": {
+            "title": "À l’envers à 66,25 rad/s",
+            "setting": "La toupie de la page, pendant douze secondes.",
+            "reads": "Bou-Rabee et ses collègues : l’intégrale de Jellett J = −π·q se conserve ; l’état retourné tourne à σFr·(1 − ε)/(1 + ε) autour de la verticale. Wikipédia : sur sa tige, la toupie tourne, vue d’en haut, dans le même sens qu’au lancer.",
+            "why": "Vérifie la rotation autour de son propre axe à la fin du calcul : l’intégrale de Jellett au départ, C·n₀·(R·cos θ₀ − a), divisée par C·(R + a), donne 66,25 rad/s, donc −66,25 rad/s autour de l’axe qui pointe maintenant vers le bas. Après 12 s, l’axe hoche encore d’un peu moins de 5° autour de la verticale ; la page est à −66,27 rad/s, à 3·10⁻⁴, 10⁻³ admis."
+          },
+          "energy": {
+            "title": "Énergie suffisante dès 37,35 rad/s",
+            "setting": "La toupie de la page, celle de Cohen.",
+            "reads": "Bou-Rabee et ses collègues : à J fixé, la toupie retournée tourne plus lentement que la toupie droite ; si la rotation initiale est assez rapide, la perte d’énergie de rotation l’emporte sur le gain d’énergie potentielle. Wikipédia : le frottement retire aussi de l’énergie de rotation ; l’énergie totale n’augmente pas.",
+            "why": "Vérifie la rotation dès laquelle l’énergie suffit pour tout le chemin : à la main, par dichotomie, 37,35 rad/s, comme sur la page.",
+            "step": "Aucune source ne donne la formule. L’énergie au départ, ½·C·n₀² + M·g·(R − a·cos θ₀), doit valoir au moins celle de la toupie retournée, ½·C·Ω² + M·g·(R + a), avec Ω tiré de l’intégrale de Jellett, n₀·(R·cos θ₀ − a)/(R + a)."
+          },
+          "level": {
+            "title": "À l’horizontale après 2,33 s",
+            "setting": "La toupie d’Ueda et ses collègues, lancée à 100 rad/s avec une inclinaison de 0,1 rad.",
+            "reads": "Ueda et ses collègues, figure 3 : l’inclinaison θ de cette toupie au fil du temps, avec le frottement de Coulomb adouci pour les glissements lents avec Λ = 1 cm/s.",
+            "why": "Vérifie le calcul lui-même : sur la figure, la courbe θ croise la hauteur π/2 à 2,33 s (lu) ; sur la page, la toupie est à l’horizontale après 2,329 s. Lu à ±0,02 s près, et la courbe hoche d’autant : 2 % admis."
+          }
+        }
+      },
+      "symbols": {
+        "tippe_n1": "la rotation dès laquelle la toupie droite bascule",
+        "tippe_M": "la masse de la toupie",
+        "tippe_a": "la distance du centre de masse au centre",
+        "tippe_R": "le rayon de la boule",
+        "tippe_AC": "les moments d’inertie transversal à l’axe et autour de lui, par le centre de masse",
+        "tippe_thetaf": "l’angle jusqu’auquel la toupie bascule",
+        "tippe_eps": "la distance du centre de masse au centre en rayons",
+        "tippe_mass": "la masse en unités de A/R²",
+        "tippe_sigma": "le rapport des moments d’inertie",
+        "tippe_Fr": "la rotation en unités de √(g/R)",
+        "tippe_Omega0": "la rotation au lancer dès laquelle elle reste sur la tête",
+        "tippe_lambda": "l’intégrale de Jellett",
+        "tippe_n0": "la rotation au lancer",
+        "tippe_theta0": "l’inclinaison au lancer",
+        "tippe_Omega": "la rotation autour de la verticale, sur la tête",
+        "tippe_omega3": "la rotation autour de son propre axe, sur la tête",
+        "tippe_C": "le moment d’inertie autour de l’axe",
+        "tippe_aR": "la distance du centre de masse au centre, le rayon",
+        "tippe_thalf": "le moment où l’axe est à l’horizontale",
+        "tippe_theta": "l’inclinaison de l’axe",
+        "tippe_F": "la force de frottement",
+        "tippe_mu": "le coefficient de frottement de glissement",
+        "tippe_N": "la poussée de la table",
+        "tippe_vP": "la vitesse de glissement du point de contact",
+        "tippe_Lambda": "la vitesse de glissement sous laquelle le frottement s’adoucit"
+      }
+    }
+  }
+}

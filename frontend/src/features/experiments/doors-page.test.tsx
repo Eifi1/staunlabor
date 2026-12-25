@@ -2,7 +2,7 @@
  * The three doors against a mocked engine whose answer is the real engine's
  * (`src/test/experiments.ts`): three closed doors and the chances held back,
  * a door picked and the host's goat shown as the engine deals the game
- * (`engine-cases.json`), staying and the car, a new game, a hundred games at a
+ * (`simulate/cases`), staying and the car, a new game, a hundred games at a
  * press letting the chances out, a host who opens at random showing the car,
  * and a check case's "Set it up".
  */
@@ -12,7 +12,7 @@ import { E, legends, mockExperiments, showAnswer } from "@/test/experiments";
 import { renderWithProviders } from "@/test/render";
 import { formatNumber } from "@/shared/lib/format";
 import { DoorsPage } from "./doors-page";
-import cases from "./simulate/engine-cases.json";
+import cases from "./simulate/cases/doors.json";
 import { useTried } from "./tried";
 
 beforeEach(() => {
@@ -28,7 +28,7 @@ const door = (label: string, n: number) => fill(label, { door: n });
 
 /** The engine's first game of the exhibit's seed, three doors, with the reader's `pick`. */
 const dealt = (host: string, pick: number) => {
-  const found = cases.doors.games.find(
+  const found = cases.games.find(
     (g) => g.doors === 3 && g.opened === 1 && g.host === host && g.seed === 1975 && g.index === 0 && g.pick === pick,
   );
   expect(found).toBeDefined();
@@ -91,7 +91,7 @@ describe("the three doors", () => {
     renderWithProviders(<DoorsPage />);
     await ready();
     fireEvent.click(screen.getByRole("button", { name: fill(D.many.play, { batch: "100" }) }));
-    const run = cases.doors.runs.find((r) => r.doors === 3 && r.host === "knows" && r.seed === 1975)!.run as {
+    const run = cases.runs.find((r) => r.doors === 3 && r.host === "knows" && r.seed === 1975)!.run as {
       switch: number[];
       counted: number[];
     };

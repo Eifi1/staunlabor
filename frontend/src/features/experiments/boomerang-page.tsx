@@ -10,6 +10,7 @@ import { BoomerangComputed, BoomerangModel, BoomerangTrick } from "./boomerang-s
 import { FlightView, LeanChart } from "./boomerang-views";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/boomerang";
 import { ExhibitFrame } from "./exhibit-frame";
 import { startsRunning, useRunning } from "./play";
 import { RestartButton, RunPauseButton } from "./play-controls";
@@ -47,6 +48,7 @@ export function BoomerangPage() {
   return (
     <ExhibitFrame
       exhibit="boomerang"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.boomerang.at.wood")}</p>

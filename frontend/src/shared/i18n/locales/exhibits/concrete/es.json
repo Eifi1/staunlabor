@@ -1,0 +1,193 @@
+{
+  "experiments": {
+    "concrete": {
+      "at": {
+        "cube": "Cemento, agua, arena y grava acaban de mezclarse. Un cubo de esta mezcla está en una cubeta con agua. No se deshace en ella. Se vuelve más duro día tras día.",
+        "wall": "Al lado hay un muro del mismo hormigón en su encofrado. Nadie lo calienta y, sin embargo, su centro se calienta.",
+        "model": "La página calcula con un modelo de un cemento corriente. Muestra el principio y no es una receta para construir."
+      },
+      "view_scene": "Un muro de hormigón en sección con su temperatura y, al lado, un cubo de hormigón en agua o seco",
+      "view_course": "La temperatura del muro y la resistencia del cubo durante 28 días",
+      "view_water": "Dónde está el agua de un metro cúbico de hormigón durante 28 días",
+      "scene": {
+        "middle": "Centro: {{t}} °C",
+        "wall": "Muro: {{d}} m de espesor",
+        "air": "Aire: {{t}} °C",
+        "cube": "Cubo: {{f}} MPa",
+        "wet": "en agua",
+        "dry": "secado"
+      },
+      "chart": {
+        "middle": "centro del muro",
+        "face": "superficie del muro",
+        "cube": "su cubo",
+        "wet": "siempre en agua",
+        "days": "días desde la mezcla",
+        "caption": "Arriba, la temperatura del muro, en el centro y en la superficie. Abajo, la resistencia de su cubo; con trazos, la de un cubo que siempre queda en agua. La línea vertical es el momento actual."
+      },
+      "water": {
+        "solid": "en la piedra: {{kg}} kg",
+        "gel": "en los poros más finos: {{kg}} kg",
+        "free": "sobrante: {{kg}} kg",
+        "caption": "El agua de un metro cúbico de hormigón con 300 kg de cemento y 150 kg de agua, durante 28 días a 20 °C. No ha desaparecido nada. Solo está en otro sitio."
+      },
+      "play": {
+        "title": "Esperar 28 días en medio minuto",
+        "hint": "Ponga en marcha el reloj. Después saque el cubo antes del agua y séquelo, o haga más grueso el muro.",
+        "to_end": "28 días",
+        "days": "días",
+        "wet": "Cubo en agua",
+        "wet_hint": "Después se saca y se seca. Con 28 queda en el agua hasta el final.",
+        "water": "Agua por kilogramo de cemento",
+        "water_hint": "Esta es el agua que entra en la mezcla. La marca: a partir de 0,42 habría, según Powers, agua suficiente para todo el cemento.",
+        "thick": "Espesor del muro",
+        "thick_hint": "Cuanto más grueso es el muro, más largo es el camino del calor hacia fuera.",
+        "air": "Aire y agua",
+        "air_hint": "A esta temperatura están el aire, la cubeta y el hormigón fresco.",
+        "caption": "A la izquierda, el muro en sección: cuanto más caliente, más naranja. La línea gruesa es la temperatura a través del muro; la de trazos, la del aire. A la derecha, el cubo: cuanto más cemento ha reaccionado, más oscuro es.",
+        "cube_title": "El cubo",
+        "now_tile": "Resistencia ahora",
+        "end_tile": "A los 28 días",
+        "reacted_tile": "Cemento que ha reaccionado",
+        "solid_tile": "Agua hecha piedra",
+        "wall_title": "El centro del muro",
+        "peak_tile": "Máxima",
+        "when_tile": "Tiempo desde la mezcla",
+        "gap_tile": "Entonces, por encima de la superficie",
+        "most_tile": "Aumento si no se perdiera calor",
+        "speeds": {
+          "6": "6 horas por segundo",
+          "24": "1 día por segundo",
+          "96": "4 días por segundo"
+        },
+        "status": {
+          "mixed": "Recién mezclado: el cubo y el muro están a {{t}} °C y aún blandos.",
+          "wet": "Tras {{d}} días el cubo tiene {{f}} MPa. Está en agua y sigue endureciendo.",
+          "end": "Tras {{d}} días en agua el cubo tiene {{f}} MPa.",
+          "dry": "El cubo está seco desde el día {{d}} y se queda en {{f}} MPa. En agua llegaría a {{wet}} MPa en 28 días.",
+          "wall": "El centro del muro está a {{t}} °C, {{over}} K más que el aire."
+        }
+      },
+      "sweet": {
+        "answer": "El hormigón se pone duro porque el cemento reacciona con el agua. Entre los granos crece una sustancia nueva y sólida, el gel de cemento. Para eso el agua no se va. De los 150 kg de un metro cúbico, en este modelo 48 kg están a los 28 días en la propia piedra y 39 kg en sus poros más finos.",
+        "under": "Por eso el hormigón endurece también bajo el agua. Si se seca demasiado pronto, al cemento le falta agua y deja de ganar resistencia. Un cubo seco al cabo de un día se queda en el modelo en 5,7 MPa en vez de 24,1 MPa.",
+        "too_much": "Aun así, demasiada agua perjudica. La que el cemento no fija deja poros más gruesos, que debilitan el hormigón. Con 0,4 kg de agua por kilogramo de cemento el cubo del modelo tiene 32,0 MPa a los 28 días; con 0,7 kg, solo 14,8 MPa. El hormigón real suele ser más resistente que el del modelo; aquí cuenta la comparación.",
+        "dam": "En las obras gruesas el calor es un problema, porque el hormigón puede agrietarse si no está igual de caliente por dentro que por fuera. Para la presa Hoover, en Estados Unidos, los ingenieros calcularon que, vertida de una sola vez, habría tardado 125 años en enfriarse. Por eso se construyó en columnas separadas y se enfrió con agua en tubos."
+      },
+      "model": {
+        "intro": "El cemento está molido muy fino. Cada grano reacciona con el agua de fuera hacia dentro. El modelo pregunta primero qué parte del cemento ha reaccionado ya. De ahí salen el agua fijada, el calor y la resistencia.",
+        "degree": "La parte α que ha reaccionado apenas crece al principio, luego deprisa y después cada vez más despacio hacia un límite. El límite depende de cuánta agua hay.",
+        "degree_numbers": "Con la mitad de agua que de cemento puede reaccionar el 74 %; a los 28 días a 20 °C es el 69 %. La fórmula del límite es una media de muchos cementos. En el cemento cuyos otros valores se usan aquí se midió 0,887, más que el 0,743 de la fórmula.",
+        "age": "El calor acelera la reacción. No cuenta la hora del reloj, sino la edad equivalente: una hora a la temperatura T vale por estas horas a 20 °C.",
+        "age_numbers": "A 5 °C una hora solo vale por 0,40 horas. Así, 28 días fríos equivalen a 11 días a 20 °C. A 35 °C vale por 2,3 horas.",
+        "water": "Cada gramo de cemento que reacciona incorpora 0,23 g de agua a la piedra y retiene 0,19 g en los poros del gel. Es el modelo de Powers.",
+        "water_numbers": "En total son 0,42 g. Con menos agua en la mezcla no basta para todo el cemento, si no llega agua de fuera. Aun con agua suficiente, en esta página no reacciona todo el cemento: según la fórmula del límite es como máximo el 71 % con 0,42 y el 81 % con 0,7.",
+        "strength": "La resistencia f es la presión a la que se rompe el cubo. Depende de qué parte del espacio entre los granos llena el gel. Los números están ajustados a ensayos con hormigón guardado en agua de cal.",
+        "strength_numbers": "1 MPa es más o menos el peso de 10 kg en cada centímetro cuadrado. En esos ensayos había de 0,30 a 0,40 kg de agua por 1 kg de cemento. Para más agua la página prolonga la fórmula. El cubo de aquí es claramente más débil que el hormigón real: con 0,4 kg de agua llega a 32,0 MPa a los 28 días; en los ensayos fueron 47,3. Con 0,5 kg son 24,1 MPa; para un hormigón típico Wikipedia indica 35. Se debe sobre todo al límite promediado: con el 0,887 medido en vez de 0,743 serían 33,2 MPa.",
+        "rise": "Si no se perdiera calor, el hormigón se calentaría esto hasta que hubiera reaccionado todo el cemento que puede reaccionar.",
+        "rise_numbers": "Serían 48 K. Con aire a 20 °C, el centro de un muro de 20 cm llega en el modelo a 32 °C, el de uno de 1 m a 52 °C y el de uno de 2 m a 60 °C. En 28 días a 20 °C un metro cúbico libera unos 30 kWh.",
+        "compost": "También aquí algo se calienta por dentro, más cuanto más grueso:",
+        "heatpack": "Aquí un líquido se vuelve sólido y se calienta:"
+      },
+      "computed": {
+        "system": "El cubo está en todas partes a la temperatura de su agua. Para él bastan las fórmulas de arriba, sin pasos de tiempo. En el muro cada punto tiene su temperatura y por eso su edad.",
+        "heat": "El muro se calienta por la reacción y por el calor que llega de los puntos vecinos. En la superficie el calor pasa por el encofrado al aire.",
+        "solved": "Se calcula medio muro en 20 capas; la otra mitad es su imagen en el espejo. Un paso de tiempo es media hora. La conducción se calcula con las temperaturas nuevas, para que también un muro fino quede estable.",
+        "assumed": "Se suponen 300 kg de cemento por metro cúbico y, en ambos lados, un encofrado de 18 mm de contrachapado que queda 28 días. Cuando el cubo se seca, aquí la reacción para de golpe. Uno real se seca despacio de fuera hacia dentro.",
+        "left_out": "Se ha dejado fuera: el hormigón que endurece caliente suele quedar al final algo menos resistente. La pausa de las primeras horas. El acero del muro, sus extremos y el suelo. El sol, las grietas y el lento secado del muro."
+      },
+      "symbols": {
+        "alpha": "parte del cemento que ha reaccionado",
+        "alpha_u": "parte que puede reaccionar como máximo",
+        "te": "edad equivalente, convertida a 20 °C",
+        "tau": "tiempo que marca el ritmo de la reacción, 16,88 h",
+        "beta": "forma de la curva, 0,719",
+        "w": "agua por kilogramo de cemento en la mezcla",
+        "t": "tiempo desde la mezcla",
+        "E": "energía de activación, 41 977 J/mol",
+        "R": "constante de los gases",
+        "T": "temperatura del hormigón",
+        "Tr": "temperatura de referencia, 293,15 K (20 °C)",
+        "W": "agua fijada",
+        "C": "cemento por metro cúbico de hormigón",
+        "X": "parte del espacio que llena el gel",
+        "f": "resistencia",
+        "dT": "aumento de temperatura",
+        "H": "calor que libera el cemento, 513 000 J/kg",
+        "rho": "densidad del hormigón",
+        "c": "calor específico del hormigón",
+        "x": "posición a través del muro",
+        "k": "conductividad térmica del hormigón, 2,0 W/(m·K)",
+        "h": "transferencia de calor a través del encofrado, 7 W/(m²·K)",
+        "Ta": "temperatura del aire"
+      }
+    },
+    "checks": {
+      "cases": {
+        "concrete": {
+          "most": {
+            "title": "Poca agua: más de un tercio sigue siendo cemento",
+            "setting": "0,3 kg de agua por kilogramo de cemento.",
+            "reads": "Miarka y sus coautores lo calculan para esta proporción: como máximo puede reaccionar 0,6261 del cemento.",
+            "why": "Comprueba el límite al que tiende la reacción."
+          },
+          "water": {
+            "title": "48 kg de agua se hacen piedra",
+            "setting": "0,5 kg de agua por kilogramo de cemento, 20 °C, el cubo 28 días en agua.",
+            "reads": "Según Powers, cada gramo de cemento que reacciona fija 0,23 g de agua. Son 47,75 kg en un metro cúbico.",
+            "why": "Comprueba el agua fijada.",
+            "step": "De los 300 kg de cemento, tras 672 horas ha reaccionado 0,7428 por e elevado a −(16,88/672)^0,719, es decir, 0,6921. Por 300 kg y por 0,23 son 47,75 kg."
+          },
+          "week": {
+            "title": "Ya avanzado en una semana",
+            "setting": "0,5 kg de agua por kilogramo de cemento, 20 °C, el cubo 28 días en agua.",
+            "reads": "Wikipedia da para un hormigón típico 23 MPa en una semana y 35 MPa en cuatro. La proporción es 0,657. Aquí es 0,796.",
+            "why": "Compara el ritmo con el de un hormigón típico. El cemento de esta página es más rápido la primera semana; de ahí la tolerancia amplia."
+          },
+          "cold": {
+            "title": "El frío lo hace lento",
+            "setting": "Aire y agua a 5 °C.",
+            "reads": "La fórmula de la edad equivalente: una hora a 5 °C vale por 0,395 horas a 20 °C.",
+            "why": "Comprueba cómo la temperatura cambia el ritmo. La fuente calcula con 273 en vez de 273,15 K, lo que supone un 0,1 %."
+          },
+          "sealed": {
+            "title": "48 K si no se pierde nada",
+            "setting": "0,5 kg de agua por kilogramo de cemento.",
+            "reads": "Todo el calor queda en el hormigón. Se calienta 47,95 K.",
+            "why": "Comprueba el calor que hay en el cemento.",
+            "step": "La fuente iguala el calentamiento al calor liberado dividido por la densidad y el calor específico. Sumado en toda la reacción: 513 kJ/kg por 300 kg/m³ por 0,7428, dividido por 2370 kg/m³ y 1,006 kJ/(kg·K)."
+          },
+          "middle": {
+            "title": "El centro de un muro grueso",
+            "setting": "Un muro de 2 m, aire a 20 °C, 0,5 kg de agua por kilogramo de cemento.",
+            "reads": "Siew, Puapansawat y Wu dan para el centro de las estructuras un aumento de 30 a 70 °C, según la forma y la mezcla. El valor medio es 50. Aquí son 40,3 K.",
+            "why": "Comprueba todo el cálculo del muro. La tolerancia es el margen de la fuente."
+          }
+        }
+      },
+      "symbols": {
+        "concrete_alpha_u": "parte del cemento que puede reaccionar como máximo",
+        "concrete_w": "agua por kilogramo de cemento",
+        "concrete_Ws": "agua fija en la piedra, por metro cúbico",
+        "concrete_C": "cemento por metro cúbico de hormigón",
+        "concrete_tau": "tiempo que marca el ritmo de la reacción",
+        "concrete_beta": "forma de la curva",
+        "concrete_t": "tiempo en agua a 20 °C",
+        "concrete_v": "proporción de las resistencias",
+        "concrete_f7": "resistencia a los 7 días",
+        "concrete_f28": "resistencia a los 28 días",
+        "concrete_r": "horas a 20 °C por las que vale una hora",
+        "concrete_E": "energía de activación",
+        "concrete_R": "constante de los gases",
+        "concrete_T": "temperatura del hormigón",
+        "concrete_Tr": "temperatura de referencia, 20 °C",
+        "concrete_dT": "aumento de temperatura",
+        "concrete_H": "calor que libera el cemento",
+        "concrete_rho": "densidad del hormigón",
+        "concrete_c": "calor específico del hormigón",
+        "concrete_Tm": "temperatura máxima en el centro",
+        "concrete_Ta": "temperatura del aire"
+      }
+    }
+  }
+}

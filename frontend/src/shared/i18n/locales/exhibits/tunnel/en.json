@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "tunnel": {
+      "at": {
+        "ball": "A ball that is too slow for a hill rolls back, every time. For an electron, electric repulsion can be such a hill, as steep as a wall. If its energy falls short, it should turn back too. Mostly it does. But sometimes it is found behind, and the wall has no hole.",
+        "play": "In the picture an electron runs from the left at a wall half a millionth of a millimetre thick. The coloured area is its wave: where it is high the electron is found often, where it is low, rarely. Below, a ball with the same energy rolls at the same wall.",
+        "look": "Send electrons and look for each one. It is there whole every time, in front or behind, never half and half. On which side the next one will be, the theory does not predict, only how often it is which. What the wave means beyond that is read in different ways to this day."
+      },
+      "view_scene": "An electron's wave runs at a wall, below it a ball and the electrons found",
+      "view_chart": "What share gets through the wall, by its thickness",
+      "view_trick": "What is left of the wave after every tenth of a nanometre of wall",
+      "play": {
+        "title": "Send and look",
+        "hint": "“+1” and “+100” send electrons, one after the other, and look for each once its wave has parted. Any change to the wall starts the count again.",
+        "one": "Send 1 electron and look for it",
+        "hundred": "Send 100 electrons and look for them",
+        "presets": {
+          "short": "1 eV short",
+          "microscope": "As in the microscope",
+          "enough": "Enough energy"
+        },
+        "electron": "Electron",
+        "wall": "Wall",
+        "ball": "Ball",
+        "found": "Found",
+        "zoom": "behind the wall drawn {{n}} times higher",
+        "energy": "The electron's energy",
+        "energy_hint": "An electronvolt (eV) is the energy an electron gains from a voltage of one volt.",
+        "height": "Height of the wall",
+        "height_hint": "So much energy it takes to get over the wall.",
+        "width": "Thickness of the wall",
+        "width_hint": "A nanometre (nm) is a millionth of a millimetre. An atom measures a few tenths of that.",
+        "caption": "The higher the area, the more often the electron is found there. Dashed, its energy, and beside it the wall's height. The stripes in front of the wall arise where the wave thrown back meets the one arriving. One second of the picture is 3 femtoseconds, 3 millionths of a billionth of a second.",
+        "hits_tile": "Found behind the wall",
+        "hits_note": "of {{n}} looked for",
+        "exact_tile": "At exactly this energy: one in",
+        "tenth_tile": "0.1 nm thicker: so much rarer",
+        "tenth_none": "only where energy is missing",
+        "above_tile": "Of those behind: energy above the wall",
+        "speed_tile": "The electron's speed",
+        "wave_tile": "Wavelength",
+        "status": {
+          "short": "The electron is {{ev}} eV short of getting over the wall. A ball would never get across.",
+          "level": "The electron has exactly as much energy as the wall is high. A ball would just get up and stop there.",
+          "over": "The electron has {{ev}} eV more than it needs. A ball would always get across.",
+          "per_thousand": "Of 1000 electrons, {{n}} are behind the wall on average, by the calculation.",
+          "one_in": "By the calculation, one electron in {{n}} is behind the wall on average.",
+          "above": "{{n}}% of them have enough energy to get over the wall, for a wave packet does not have just one energy."
+        }
+      },
+      "chart": {
+        "caption": "The share that gets through: equal steps down are equal factors. Dashed for exactly one energy, in colour for the page's wave packet. The dot is the wall as it is now.",
+        "axis_width": "Thickness of the wall in nm",
+        "axis_share": "Share behind the wall"
+      },
+      "trick": {
+        "caption": "On the left 100 parts of the wave where the wall begins, then what is still there after each layer. Going in and coming out add a factor that, for thick walls, no longer depends on the thickness.",
+        "missing": "{{ev}} eV short",
+        "layer": "each layer {{nm}} nm"
+      },
+      "model": {
+        "intro": "An electron is described by a wave ψ. The square of its size, |ψ|², is the chance of finding the electron at a place. How the wave runs is told by the equation Erwin Schrödinger published in 1926.",
+        "schroedinger": "How the wave changes in time depends on how strongly it is curved and how high the wall is at that place.",
+        "inside_intro": "In front of the wall and behind it the wave swings up and down. Inside, where the electron lacks energy, it cannot. But it does not break off there either; it dies away.",
+        "inside": "Deep in a thick wall the chance shrinks by the same factor over every stretch of the way: the faster, the more energy is missing and the heavier the particle.",
+        "share": "The share of a wave of exactly one energy that gets through a rectangular wall. Where the wall lets little through, the short formula on the right is enough.",
+        "share_numbers": "At 4 eV against 5 eV, κ = 5.12 per nanometre. Through 0.5 nm come 1.5%, one electron in 66, and with every further tenth of a nanometre 2.8 times fewer.",
+        "over": "If the electron has more energy than the wall is high, the wave swings inside the wall too. A part still turns back, except at certain thicknesses: at 6.5 eV against 5 eV and 0.5 nm nearly everything gets through.",
+        "packet_intro": "An electron that is on its way somewhere has no wave of just one energy. It is a wave packet, a mixture: the shorter the packet, the broader the mixture.",
+        "packet": "The packet's share is the average over its mixture, every wave counted as strongly as it occurs in it.",
+        "packet_numbers": "The page's packet has a width of σ = 1.5 nm, and its energy spreads by 0.26 eV. The faster parts get through more easily, so on average it is 1.7% instead of 1.5%, or 17 in 1000. Only about one in a thousand of those had more energy than the wall is high."
+      },
+      "computed": {
+        "system": "Schrödinger's equation is solved step by step, on 1360 cells of 0.025 nm and every 0.02 femtoseconds, by Crank and Nicolson's method.",
+        "step": "The new wave stands on the left, the old one on the right. Every cell depends only on its two neighbours, so one sweep there and one back solve all the equations at once. The sum of all chances stays 1, but for rounding.",
+        "solved": "On a grid a wave runs a little too slowly and dies away a little wrongly inside the wall. So the cells and the wall's height are adjusted until a wave of the mean energy is exactly right. For walls up to 0.5 nm the wave drawn then differs by at most 5% from the average above. The shares on the page come from the average, the places of the electrons found from the wave drawn, by random numbers.",
+        "left_out": "Left out are the two other directions of space, walls with a sloping edge and the many electrons of a metal. For the microscope the page therefore says only how strongly the current changes, not how large it is. With thick walls and an energy close to their height, a part of the wave is still in the wall when the run ends. How long an electron takes to get through the wall is disputed; the page gives no time."
+      },
+      "sweet": {
+        "layers": "The wave does not end at the wall, it dies away inside it. In a thick wall every layer lets nearly the same share of what reaches it through. So after a few layers very little is left, but never quite nothing. It takes no hole, and the way through the wall costs the electron no energy.",
+        "microscope": "Between two metals that do not touch, electrons mostly lack 4 to 6 eV. At 5 eV about ten times fewer get through for every tenth of a nanometre of distance. So a needle above a metal surface feels, by the current, differences in height much smaller than an atom. The scanning tunnelling microscope rests on that: in the night of 16 March 1981 Gerd Binnig, Heinrich Rohrer and their colleagues, at IBM's laboratory in Rüschlikon near Zurich, first measured clearly how the current falls off like this with the distance. In 1986 Binnig and Rohrer received half of the Nobel Prize in physics for the microscope.",
+        "ball": "Why does the ball never get through? Let a tennis ball of 58 g be 1 cm too low to get over a wall 1 cm thick. For it the same formula gives a nought, a point and then some 2 · 10³⁰ noughts, a 2 with thirty noughts. Only then would another digit come."
+      },
+      "symbols": {
+        "psi": "the electron's wave",
+        "Vx": "energy it takes to be at this place: in the wall its height, elsewhere 0",
+        "x": "place",
+        "t": "time",
+        "m": "mass of the electron, 9.109 · 10⁻³¹ kg",
+        "hbar": "Planck's constant divided by 2π, 0.6582 eV·fs",
+        "i": "square root of −1",
+        "kappa": "how fast the wave dies away in the wall",
+        "V": "height of the wall",
+        "E": "energy of the electron",
+        "T": "share that gets through",
+        "a": "thickness of the wall",
+        "k1": "wave number in the wall when the energy suffices",
+        "Tbar": "share of the wave packet that gets through",
+        "k": "wave number, 2π over the wavelength",
+        "k0": "mean wave number of the packet",
+        "sigma": "width of the packet at the start (standard deviation), 1.5 nm",
+        "sigmak": "spread of the wave numbers",
+        "H": "what the right-hand side of Schrödinger's equation does to a wave",
+        "dt": "time step, 0.02 fs",
+        "psin": "wave after n steps"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tunnel": {
+          "wires": {
+            "title": "7 eV against 10 eV, 1 nm: 6.6 · 10⁻⁸",
+            "setting": "An electron of 7 eV, a wall of 10 eV and 1 nm: the gap between two copper wires from the textbook.",
+            "reads": "For a wide and high wall T = 16·(E/U₀)·(1 − E/U₀)·e^(−2βL). The book's example arrives at 3.36·e^(−17.75·L/nm) for 7 eV against 10 eV.",
+            "why": "Tests the share for exactly one energy. By hand: 3.36 · e^(−17.75) = 6.57 · 10⁻⁸. The book prints a wrong power of ten for e^(−17.75), 5.1 · 10⁻⁷ instead of 1.96 · 10⁻⁸; here its formula counts."
+          },
+          "page": {
+            "title": "4 eV against 5 eV, 0.5 nm: 1.52%",
+            "setting": "The wall the page starts with.",
+            "reads": "Below the wall's height T = 1/(1 + V₀²·sinh²(k₁a)/(4E(V₀ − E))) with k₁ = √(2m(V₀ − E)/ħ²).",
+            "why": "Tests the exact formula with a textbook's rounded values, 511 keV for the electron and ħc = 0.1973 keV·nm. By hand: 1.519%, on the page 1.520%, one in 66."
+          },
+          "level": {
+            "title": "Exactly as high as the wall: 10.9%",
+            "setting": "Electron and wall at 5 eV, 0.5 nm.",
+            "reads": "At E = V₀ the chance of getting through is T = 1/(1 + m·a²·V₀/(2ħ²)).",
+            "why": "Tests the case in which both other formulas divide by nought. By hand: 1/(1 + 8.204) = 10.9%."
+          },
+          "nothing_back": {
+            "title": "Nothing turns back: 100%",
+            "setting": "6.5 eV against 5 eV, 0.5 nm: half a wavelength just fits into the wall.",
+            "reads": "Everything gets through when energy and thickness satisfy k₁·a = n·π, with n = 1, 2, …",
+            "why": "Tests the formula above the wall. By hand: k₁ = π/0.5 nm asks for 1.504 eV above the wall; with 1.5 eV only a hundred-thousandth is missing."
+          },
+          "angstrom": {
+            "title": "0.1 nm further apart: about ten times fewer",
+            "setting": "5 eV against 10 eV, 0.5 nm: about as much energy as electrons lack between metals.",
+            "reads": "In vacuum the tunnelling falls by about a factor 10 for every ångström, 0.1 nm. The wall is about as high as the work function, 4 to 6 eV for most metals.",
+            "why": "Tests the statement from Binnig and Rohrer's Nobel lecture. The page gives 9.9. With 4 eV it would be 7.8, with 6 eV 12.3. The source says “about”, so a deviation of 10% is allowed."
+          },
+          "packet": {
+            "title": "The wave step by step: 1.73%",
+            "setting": "The wall the page starts with, and the wave at the end of its run.",
+            "reads": "The wave numbers of a bell-shaped packet are spread in a bell curve too, with Δx·Δp = ħ/2. Crank and Nicolson's method keeps the sum of all chances at every step.",
+            "why": "Tests the picture against the formula, two quite different calculations. The formula averaged over the packet gives 1.73%, the wave drawn behind the wall 1.71%. The difference comes from the grid's cells.",
+            "step": "No source gives the share for this packet. The step: the formula for one energy, averaged over the bell curve of wave numbers with the width 1/(2 · 1.5 nm)."
+          }
+        }
+      },
+      "symbols": {
+        "tunnel_T": "share that gets through",
+        "tunnel_E": "energy of the electron",
+        "tunnel_V": "height of the wall",
+        "tunnel_beta": "how fast the wave dies away in the wall",
+        "tunnel_a": "thickness of the wall",
+        "tunnel_m": "mass of the electron",
+        "tunnel_hbar": "Planck's constant divided by 2π",
+        "tunnel_k1": "wave number in the wall",
+        "tunnel_n": "a whole number, here 1",
+        "tunnel_ratio": "share at the thickness a, divided by that at 0.1 nm more",
+        "tunnel_Tbar": "share of the wave packet that gets through",
+        "tunnel_k": "wave number",
+        "tunnel_k0": "mean wave number of the packet",
+        "tunnel_sigmak": "spread of the wave numbers, 1/(2 · 1.5 nm)"
+      }
+    }
+  }
+}

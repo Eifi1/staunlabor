@@ -1,0 +1,193 @@
+{
+  "experiments": {
+    "curie": {
+      "at": {
+        "wheel": "Ein leichtes Rad mit einem Rand aus Nickel oder Gadolinium dreht sich frei auf seiner Achse. Neben dem untersten Stück des Randes sitzt ein Magnet; er zieht den Rand an, von beiden Seiten gleich, und das Rad steht still.",
+        "heat": "Nun wärmt eine Flamme den Rand gleich hinter dem Magneten, beim Gadolinium genügt warmes Wasser. Nach einem Augenblick beginnt das Rad sich zu drehen, von selbst und immer in dieselbe Richtung: kalter Rand kommt zum Magneten, der warme zieht weiter und kühlt auf seinem Weg rundherum ab.",
+        "metals": "Nickel verliert seinen Magnetismus bei 354 °C, Gadolinium schon bei 20 °C. Darum braucht das eine eine Flamme und das andere nur einen Topf mit warmem Wasser."
+      },
+      "view_scene": "Das Rad von der Seite mit Magnet und Wärmequelle, daneben die Magnetisierung des Randes über seiner Temperatur",
+      "view_trick": "Das Drehmoment des Magneten über der Drehzahl und der Widerstand des Lagers",
+      "scene": {
+        "magnet": "Magnet",
+        "flame": "Flamme",
+        "water": "Wasser",
+        "speed": "{{n}} U/min"
+      },
+      "chart": {
+        "curie": "Curie-Punkt",
+        "axis_t": "Temperatur (°C)",
+        "axis_m": "M im Feld (kA/m)",
+        "mark_in": "● zurück am Magneten",
+        "mark_out": "● aus der Wärme"
+      },
+      "trick": {
+        "caption": "Das Drehmoment des Magneten über der Drehzahl, beide Skalen logarithmisch: oben der Gadoliniumring in Wasser von 40 °C, darunter der Nickelring in einer Flamme von 700 °C, beide bei 0.22 T. Gestrichelt der Widerstand, der mit der Drehzahl wächst. Wo eine Kurve ihn trifft, dreht sich das Rad gleichmässig.",
+        "axis_w": "Winkelgeschwindigkeit (rad/s)",
+        "axis_tau": "Drehmoment (µN·m)",
+        "drag": "Widerstand b·ω",
+        "gadolinium": "Gadolinium, Wasser 40 °C: {{n}} U/min",
+        "nickel": "Nickel, Flamme 700 °C: {{n}} U/min"
+      },
+      "play": {
+        "title": "Wärmen und drehen lassen",
+        "hint": "Das Rad dreht sich so schnell, wie es nach einer Weile gleichmässig läuft. Wählen Sie das Metall und stellen Sie die Wärme, den Magneten und den Raum ein.",
+        "metal": "Rand aus",
+        "metal_gadolinium": "Gadolinium",
+        "metal_nickel": "Nickel",
+        "water": "Warmes Wasser",
+        "water_hint": "So warm ist das Wasser, in das der Rand neben dem Magneten taucht. Die Marke: 40 °C wie bei Kishore und Kollegen.",
+        "flame": "Flamme",
+        "flame_hint": "So heiss wird ein stillstehender Rand in der Flamme. Unter etwa 600 °C kriecht der Nickelring nur. Die Marken: 600 °C und 700 °C.",
+        "field": "Magnet",
+        "field_hint": "Das stärkste Feld des Magneten am Rand. Die Marke: 0.22 T, das meiste, was Kishore und Kollegen an ihrem Ring fanden.",
+        "room": "Raum",
+        "room_hint": "So warm ist die Luft, die den Rand kühlt. Gadolinium verliert seinen Magnetismus bei 20 °C: In einem kühleren Raum kommt sein Rand stärker magnetisch zum Magneten zurück. Die Marke: 20 °C.",
+        "caption": "Links das Rad von der Seite, der Rand blau, wo er am kühlsten ist, bis rot, wo er am wärmsten ist; die Farben stehen still, während der Rand durch sie läuft. Die Pfeile zeigen den Zug des Magneten am Rand. Rechts die Magnetisierung des Randes im vollen Feld des Magneten über seiner Temperatur, gestrichelt der Curie-Punkt; blau der Rand, wo er zum Magneten zurückkommt, rot, wo er die Wärme verlässt.",
+        "speed_tile": "Drehzahl",
+        "per_minute": "U/min",
+        "rest_tile": "Drehmoment im Stand",
+        "in_tile": "Rand zurück am Magneten",
+        "out_tile": "Rand aus der Wärme",
+        "power_tile": "Leistung gegen den Widerstand",
+        "heat_tile": "Wärme in den Rand",
+        "eta_tile": "Wirkungsgrad",
+        "carnot_tile": "Carnot-Grenze",
+        "status": {
+          "still": "Das Rad steht: Ohne Unterschied in der Temperatur zieht der Magnet den Rand von beiden Seiten gleich.",
+          "creeps": "Das Rad kriecht, eine Umdrehung in {{min}} min: Die Flamme bringt die Stelle neben dem Magneten nur auf {{out}} °C, kaum warm genug, dass der Magnet sie weniger anzieht.",
+          "gadolinium": "Das Rad dreht sich mit {{rpm}} U/min. Der Rand kommt mit {{in}} °C zum Magneten und verlässt das Wasser mit {{out}} °C: Dieser kleine Unterschied genügt.",
+          "nickel": "Das Rad dreht sich mit {{rpm}} U/min. Der Rand kommt mit {{in}} °C zum Magneten und verlässt die Flamme mit {{out}} °C: Dieser kleine Unterschied genügt."
+        }
+      },
+      "model": {
+        "intro": "In Nickel und Gadolinium richten sich die magnetischen Momente der Atome gegenseitig aus. Die Wärme stört sie, und am Curie-Punkt hält die gegenseitige Ausrichtung nicht mehr: Darüber magnetisiert nur noch ein äusseres Feld das Metall, und schwach. Pierre Weiss beschrieb das 1907 mit einem mittleren Feld: Jedes Moment sitzt im Feld des Magneten und in einem Feld, das so stark ist wie die Magnetisierung selbst.",
+        "mean_field": "Der Anteil m der vollen Magnetisierung folgt aus der Brillouin-Funktion B_J dessen, was das Moment μ an Energie gewinnt, gegen die Wärme k_B·T: aus dem Feld B und aus dem mittleren Feld, das mit m wächst. m steht auf beiden Seiten; die Seite sucht es mit dem Newton-Verfahren.",
+        "mean_field_numbers": "Nickel (J = 1/2, 0.61 Bohr-Magnetonen je Atom, voll 517 kA/m) verliert seine eigene Magnetisierung bei 627 K, 354 °C; kalt hat es 97 % davon. Gadolinium (J = 7/2, 7.55 Bohr-Magnetonen, voll 2118 kA/m) verliert sie bei 293.2 K, 20 °C: Bei Raumtemperatur hat es kaum eigene, und erst das Feld des Magneten magnetisiert es.",
+        "soft": "Ein weiches Metall im Feld wird nicht ganz magnetisiert: Seine Bezirke drehen sich nur so weit, bis im Innern kein Feld mehr bleibt, B − μ₀·N·M = 0. Erst wenn die Wärme seine eigene Magnetisierung darunter drückt, bestimmt das mittlere Feld M. Der Rand gilt als langer Stab quer im Feld, N = 1/2.",
+        "soft_numbers": "Kalter Nickel nimmt im Feld von 0.22 T 350 kA/m an, genau was das Feld verlangt; bei 200 °C ist es noch dasselbe. Erst heisser drückt die Wärme seine Magnetisierung darunter. Der Gadoliniumrand hat bei 20 °C 227 kA/m, im Wasser von 40 °C noch 44 kA/m.",
+        "pull": "Der Magnet zieht ein magnetisiertes Stück dorthin, wo sein Feld stärker ist, mit der Kraft M·dB/ds je Kubikmeter entlang des Randes (Thompson und Kollegen). Über den ganzen Rand summiert ergibt das das Drehmoment. Hat der Rand überall dieselbe Temperatur, heben sich die Seiten auf. Ist er dort, wo das Feld ansteigt, stärker magnetisiert als dort, wo es abfällt, bleibt ein Drehmoment: die Fläche der Schleife, die der Rand im Bild von Feld und Magnetisierung durchläuft. Das Feld des Magneten ist hier angenommen, eine Glockenkurve von σ = 5 mm.",
+        "pull_numbers": "Am Ring dieser Seite, dem dünnen Gadoliniumring von Kishore und Kollegen (4.5 mm² Querschnitt, 23.75 mm von der Achse), zieht der Magnet im Stand mit 2.56 mN·m: den kalten Rand ins Feld hinein, und der Rand im Wasser hält kaum dagegen.",
+        "heat": "Der Rand ist dünn und hat überall in seinem Querschnitt dieselbe Temperatur. In der Wärmequelle nähert er sich ihrer Temperatur, an der Luft der des Raumes, beide Male nach Newtons Gesetz. Die Zeitkonstante wächst mit der Wärme, die das Metall je Kubikmeter speichert, und mit seiner Dicke, und sinkt mit der Wärmeübergangszahl h: an Luft 10, in einer Flamme 100, im Wasser 500 W/(m²·K), angenommen.",
+        "heat_numbers": "Der Gadoliniumrand nimmt die Temperatur des Wassers mit τ_h = 1.86 s an und gibt seine Wärme mit τ_a = 93 s an die Luft ab; der Nickelrand in der Flamme mit 19.8 s und an der Luft mit 198 s.",
+        "speed": "Ein Widerstand, der mit der Drehzahl wächst (angenommen, b = 1.5 µN·m·s, Lager und Luft zusammen), bremst das Rad. Es dreht sich gleichmässig, wo das Drehmoment des Magneten ihm gleich ist. Als Wärmekraftmaschine gibt es dem Widerstand τ·ω; die Wärmequelle gibt dem Rand die Wärme, die er zwischen Eintritt und Austritt aufnimmt. Mehr als Carnots Grenze kann keine Maschine zwischen diesen beiden Temperaturen.",
+        "speed_numbers": "Das Rad dieser Seite dreht sich mit 29.5 U/min, 3.09 rad/s. Sein Rand kommt mit 35.5 °C zum Magneten und verlässt das Wasser mit 35.8 °C: Er ist ganz durchwärmt und schwankt nur um ein Drittel Grad, und das genügt. Er gibt dem Widerstand 14.3 µW von den 0.196 W, die ihm das Wasser gibt: 0.0073 %, wo Carnot 6.4 % erlaubt."
+      },
+      "computed": {
+        "system": "Gleichmässig drehend hat der Rand an jeder Stelle immer dieselbe Temperatur. Wo ein Stück in der Zeit dt um v·dt weiterkommt, wird aus Newtons Gesetz eine Differentialgleichung erster Ordnung entlang des Randes: in der Wärmequelle zu T_h hin, an der Luft zu T_a hin.",
+        "loop": "Auf jedem Stück ist die Lösung eine Exponentialfunktion; e_h und e_a sind die Faktoren, um die der Abstand zu T_h über der Wärmequelle und zu T_a an der Luft schrumpft. Weil der Rand nach einer Runde dieselbe Temperatur haben muss, schliesst sich die Schleife, und die Temperatur beim Verlassen der Wärme ist T_out.",
+        "solved": "Das Drehmoment ist das Integral von M·dB/ds über den Rand, mit der Simpson-Regel auf den Stücken vor der Wärmequelle, über ihr und danach. Die Drehzahl sucht die Seite, indem sie von schnell her halbiert, bis das Drehmoment den Widerstand übertrifft, und dann dazwischen weiter halbiert: So stellt sich ein Rad ein, das kalt angeworfen wird und langsamer wird, während sein Rand durchwärmt. Dieselben Formeln rechnet der Browser.",
+        "left_out": "Weggelassen: Wärme, die entlang des Randes fliesst, und dass bei hoher Drehzahl nur seine Oberfläche warm und kalt wird; die Wärme, die das Feld selbst im Gadolinium erzeugt; Hysterese; dass der Wärmeverlust mit der Drehzahl wächst; die genaue Form des Feldes, die Speichen und die Achse. Die Seite zeigt das Rad im gleichmässigen Lauf: Schritt für Schritt gerechnet behält der Rand dieses Modells seine warmen Flecken länger als eine Runde, sie kommen auf der kalten Seite zum Magneten zurück und ziehen dagegen, und das Rad findet keine Ruhe. Am wirklichen Rand gleicht die Wärmeleitung das aus."
+      },
+      "sweet": {
+        "trick": "Der Magnet zieht nur Metall an, das magnetisiert ist. Die Wärme nimmt dem Rand neben dem Magneten den Magnetismus, der kalte Rand auf der anderen Seite behält ihn: Er wird ins Feld gezogen, der warme hält nicht dagegen, und das Rad dreht. Dabei bringt es selbst kalten Rand nach und trägt den warmen fort. Das Rad ist eine Wärmekraftmaschine mit dem Rand als Arbeitsstoff: magnetisiert, wenn er kalt ins Feld kommt, entmagnetisiert, wenn er warm hinausgeht.",
+        "numbers": "Je schneller es dreht, desto kürzer steht jedes Stück in der Wärme, desto kleiner ist sein Unterschied, desto schwächer der Zug: Von 2.56 mN·m im Stand fällt das Drehmoment, bis es dem Widerstand gleich ist. Der Gadoliniumring dreht sich so mit 29.5 U/min, der Nickelring in der Flamme von 700 °C mit 45.4 U/min. Bei 600 °C dreht der Nickelring mit 11.4 U/min, bei 580 °C kriecht er nur noch: Erst eine Flamme, die den Rand weit über 250 °C bringt, nimmt ihm genug von seiner Magnetisierung."
+      },
+      "symbols": {
+        "m": "Anteil der vollen Magnetisierung",
+        "BJ": "Brillouin-Funktion",
+        "J": "Drehimpulsquantenzahl des Moments",
+        "mu": "volles magnetisches Moment eines Atoms",
+        "B": "Feld des Magneten",
+        "kB": "Boltzmann-Konstante",
+        "T": "Temperatur und Curie-Punkt",
+        "M": "Magnetisierung des Randes",
+        "M0": "volle Magnetisierung, alle Momente ausgerichtet",
+        "N": "Entmagnetisierungsfaktor, 1/2",
+        "mu0": "magnetische Feldkonstante",
+        "tau": "Drehmoment",
+        "A": "Querschnitt des Randes",
+        "R": "Radius bis zur Mitte des Randes",
+        "s": "Weg entlang des Randes von der Mitte des Magneten",
+        "V": "Volumen des Randes",
+        "B0": "stärkstes Feld am Rand",
+        "sigma": "Breite des Feldes",
+        "Tha": "Temperatur der Wärmequelle und des Raumes",
+        "tauha": "Zeitkonstanten in der Wärmequelle und an der Luft",
+        "rhoc": "Wärme, die das Metall je Kubikmeter und Kelvin aufnimmt",
+        "VS": "Metall unter jedem Quadratmeter Oberfläche",
+        "h": "Wärmeübergangszahl",
+        "t": "Zeit",
+        "omega": "Winkelgeschwindigkeit",
+        "b": "Widerstand je Winkelgeschwindigkeit",
+        "v": "Geschwindigkeit des Randes",
+        "Tinout": "Temperatur des Randes beim Eintritt in die Wärme und beim Austritt",
+        "eta": "Wirkungsgrad und Carnot-Grenze",
+        "L": "Länge des Randes in der Wärmequelle, 10 mm",
+        "e": "Faktoren exp(−L/(v·τ_h)) und exp(−(2πR − L)/(v·τ_a))"
+      }
+    },
+    "checks": {
+      "cases": {
+        "curie": {
+          "exponent": {
+            "title": "Nickel am Curie-Punkt: Exponent 0.51",
+            "setting": "Der Nickelring der Seite; abgelesen ohne Feld, 0.1 % und 0.01 % unter 627 K.",
+            "reads": "Wikipedia: Nahe der Curie-Temperatur fällt die spontane Magnetisierung wie (T_C − T)^β; gemessen ist der Exponent 0.34 für Eisen und 0.51 für Nickel. Im Modell des mittleren Feldes ist β = 1/2.",
+            "why": "Hält das mittlere Feld der Seite gegen die Messung an Nickel: 0.4998 gegen 0.51, 2.0 % daneben, erlaubt sind 5 %. Das mittlere Feld lässt die Schwankungen der Nachbarn aus; bei Nickel macht das wenig aus."
+          },
+          "paramagnet": {
+            "title": "Gadolinium über dem Curie-Punkt: 7.98 Bohr-Magnetonen",
+            "setting": "Das Gadolinium der Seite bei 600 K in 0.01 T, ohne Entmagnetisierung.",
+            "reads": "Nigh, Legvold und Spedding (1963) massen an Einkristallen ein volles Moment von 7.55 Bohr-Magnetonen je Atom und im paramagnetischen Bereich ein wirksames von 7.98. Kishore und Kollegen: J = 7/2.",
+            "why": "Prüft die Seite dort, wo nur das Feld Gadolinium magnetisiert: Das mittlere Feld macht aus 7.55 und J = 7/2 ein wirksames Moment von 8.56, 7.3 % über der Messung, erlaubt sind 10 %. Warmes Gadolinium zieht der Magnet auf der Seite darum eher etwas zu stark an."
+          },
+          "work": {
+            "title": "Arbeit je Umlauf zwischen 22 und 40 °C: 3.5 J/kg",
+            "setting": "Der Gadoliniumring in Wasser von 40 °C, 0.22 T, Raum 22 °C.",
+            "reads": "Kishore und Kollegen (2019) integrierten gemessene Kurven von Gadolinium über den Kreisprozess zwischen 0 und 0.22 T und 22 und 40 °C: etwa 3.5 J/kg. Tantillo und Kollegen: Die Arbeit ist die Fläche zwischen den beiden Isothermen, W = μ₀∮M dH.",
+            "why": "Hält das Metall der Seite gegen gemessenes Gadolinium: 3.73 J/kg, 6.5 % darüber, erlaubt sind 10 %. Knapp über 22 °C macht das mittlere Feld Gadolinium etwas stärker magnetisch, als es gemessen ist."
+          },
+          "carnot": {
+            "title": "Carnot zwischen 22 und 40 °C: 5.8 %",
+            "setting": "Der Gadoliniumring in Wasser von 40 °C, 0.22 T, Raum 22 °C.",
+            "reads": "Kishore und Kollegen: Der Carnot-Wirkungsgrad einer Wärmekraftmaschine zwischen 22 °C und 40 °C ist 5.8 %. Tantillo und Kollegen: η_Carnot = 1 − T_kalt/T_warm.",
+            "why": "Prüft, dass die Seite in Kelvin rechnet: 1 − 295.15/313.15 = 5.75 %, auf zwei Stellen 5.8 %; 0.9 % daneben, erlaubt ist 1 %."
+          },
+          "torque": {
+            "title": "Drehmoment im Stand: 2.56 mN·m",
+            "setting": "Das Rad der Seite, stillstehend: Gadolinium, Wasser 40 °C, 0.22 T, Raum 20 °C.",
+            "reads": "Thompson und Kollegen: Die Kraftdichte auf ein magnetisiertes Stück ist (M·∇)B, das Drehmoment ihr Integral; im Innern bleibt das Feld H − N·M. Wikipedia: Quer zu einem langen Zylinder ist N = 1/2.",
+            "why": "Prüft die Summe der Seite entlang des Randes gegen eine Summe über das Feld: Im Stand ist jedes Stück des Randes ∫M dB, und zusammen bleibt A·R·∫(M kalt − M warm) dB von B(L) bis B₀.",
+            "step": "Keine Quelle rechnet ein solches Rad. Entlang des Randes zeigt die Magnetisierung in Richtung des Feldes, und wo kein Strom fliesst, ist (M·∇)B längs des Randes M·dB/ds; mit dem Hebel R und dem Querschnitt A wird daraus das Drehmoment."
+          },
+          "cooling": {
+            "title": "Zurück am Magneten: 35.48 °C",
+            "setting": "Das Rad der Seite, mit 29.5 U/min gleichmässig drehend.",
+            "reads": "Wikipedia: Nach Newtons Abkühlungsgesetz ändert sich die Temperatur mit dT/dt = −(T − T_Umgebung)/τ, τ = m·c/(h·A); die Wärmeübergangszahl ist an Luft 10 bis 100, im Wasser 500 bis 10 000 W/(m²·K).",
+            "why": "Prüft die geschlossene Lösung der Seite gegen Runge-Kutta-Schritte, Runde um Runde um den Rand, bis sich nichts mehr ändert.",
+            "step": "Keine Quelle rechnet den Rand. Jedes Stück folgt Newtons Gesetz, im Wasser zu 40 °C hin mit τ_h, an der Luft zu 20 °C hin mit τ_a; im gleichmässigen Lauf hat es nach einer Runde wieder dieselbe Temperatur."
+          }
+        }
+      },
+      "symbols": {
+        "curie_M": "Magnetisierung",
+        "curie_T": "Temperatur und Curie-Punkt",
+        "curie_beta": "kritischer Exponent",
+        "curie_m": "Anteil der vollen Magnetisierung bei ε₁ und ε₂",
+        "curie_eps": "Abstand unter dem Curie-Punkt, als Anteil",
+        "curie_chi": "Suszeptibilität μ₀M/B",
+        "curie_n": "Atome je Kubikmeter",
+        "curie_mu": "wirksames und volles Moment eines Atoms",
+        "curie_constants": "magnetische Feldkonstante, Bohr-Magneton, Boltzmann-Konstante",
+        "curie_J": "Drehimpulsquantenzahl, 7/2",
+        "curie_W": "Arbeit je Kilogramm und Umlauf",
+        "curie_B": "Feld und stärkstes Feld des Magneten",
+        "curie_Tah": "Raumtemperatur und Temperatur der Wärmequelle",
+        "curie_rho": "Dichte",
+        "curie_etaC": "Carnot-Wirkungsgrad",
+        "curie_Tah_k": "Raum und Wärmequelle in Kelvin",
+        "curie_tau": "Drehmoment",
+        "curie_A": "Querschnitt des Randes",
+        "curie_R": "Radius bis zur Mitte des Randes",
+        "curie_s": "Weg entlang des Randes",
+        "curie_L": "Länge des Randes im Wasser",
+        "curie_Trim": "Temperatur eines Stücks des Randes",
+        "curie_tauh": "Zeitkonstanten im Wasser und an der Luft",
+        "curie_rhoc": "Wärme je Kubikmeter und Kelvin",
+        "curie_VS": "Metall unter jedem Quadratmeter Oberfläche",
+        "curie_h": "Wärmeübergangszahl"
+      }
+    }
+  }
+}

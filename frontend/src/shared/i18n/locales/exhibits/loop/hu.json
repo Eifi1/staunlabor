@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "loop": {
+      "at": {
+        "track": "Golyópálya hurokkal: a golyó legurul egy meredek lejtőn, áthalad egy rövid vízszintes szakaszon, majd belülről egyszer körbefut egy függőleges körön, mielőtt a másik oldalon kigurul.",
+        "try": "Engedje el a golyót különböző magasságokból. Ha túl alacsonyról indul, közvetlenül a tető előtt elveszíti a tartást, és átesik a hurkon. Legalább milyen magasról kell indulnia? És egy guruló golyónak több nekifutás kell, mint egy súrlódás nélkül csúszó hasábnak?"
+      },
+      "view_scene": "A golyópálya oldalról a lejtővel, a hurokkal és a kijárattal, a golyóval és a pálya nyomásával",
+      "view_push": "A pálya nyomása a hurok mentén",
+      "view_trick": "A legkisebb indulási magasság a sínek távolságának függvényében",
+      "play": {
+        "title": "A golyó elengedése",
+        "hint": "Állítsa be az indulási magasságot, a testet és a pályát; minden változtatás újra elengedi a golyót. Az „Épp elég” a legkisebb indulási magasságot állítja be, ahonnan a golyó fent a pályán marad.",
+        "just_enough": "Épp elég",
+        "body": "Test",
+        "solid": "Tömör golyó",
+        "hollow": "Üreges golyó",
+        "block": "Hasáb",
+        "start": "Indulási magasság",
+        "start_hint": "Milyen magasról indul a golyó középpontja a hurokbeli legmélyebb pontja fölött.",
+        "gap": "Sínek távolsága",
+        "gap_hint": "Milyen távolságban érinti két sín a golyót; a 0 sík pálya. Minél mélyebben ül a golyó a sínek között, annál gyorsabban forog. A jelölés: mint egy derékszögű vályú falai. A hasáb átcsúszik rajtuk; neki a távolság nem számít.",
+        "ball": "A golyó átmérője",
+        "ball_hint": "Mekkora a golyó, a hasábnál a magassága. Középpontja egy, a gördülési sugarával a huroknál kisebb körön fut. A jelölés: 2 cm, mint ezen az oldalon.",
+        "radius": "A hurok sugara",
+        "radius_hint": "Annak a pályának a sugara, amelyen a golyó a hurokban fut. A jelölés: 15 cm, mint ezen az oldalon.",
+        "caption": "A pálya oldalról, méretarányosan: balra a lejtő, a hurok, jobbra a kijárat. Szaggatottan a legkisebb indulási magasság. A golyón a színes nyíl a pálya nyomása, a szürke a súlya; leesés után szaggatottan a repülés pályája.",
+        "push_caption": "A pálya nyomása a hurok mentén, a súly többszöröseiben, a legmélyebb ponttól (0°) a tetőn (180°) át. Folytonos, ahol a golyó a pályán van; ahol a görbe nulla alá esne, ott a pályának húznia kellene, és a golyó leesik.",
+        "least_tile": "Legkisebb indulás",
+        "ratio_tile": "Legkisebb, sugárban",
+        "path_tile": "Pályasugár ρ",
+        "spin_tile": "Energia a forgásban",
+        "foot_tile": "Nyomás alul",
+        "top_tile": "Nyomás fent",
+        "not_reached": "nem éri el",
+        "speed_tile": "Sebesség alul",
+        "leave_tile": "Leesés szöge",
+        "status": {
+          "through": "Sikerült: fent még {{v}} m/s a sebesség, és ott a pálya a súly többszörösével nyom (szorzó: {{g}}). Legalább ennyi kell: {{least}} cm.",
+          "falls": "Túl alacsony: a pálya már nem nyom (szög: {{phi}}°, magasság: {{h}} cm). Innen szabad repülés a hurkon át, becsapódás itt: {{land}}°. Ennyi kellene: {{least}} cm.",
+          "back": "Nem jut túl a közepén: a sebesség elfogy (szög: {{phi}}°), és visszagurul az indulásig. Ennyi kellene: {{least}} cm."
+        }
+      },
+      "scene": {
+        "least": "kell: {{h}} cm"
+      },
+      "chart": {
+        "axis_phi": "φ szög a legmélyebb ponttól",
+        "axis_push": "Nyomás (× súly)"
+      },
+      "trick": {
+        "caption": "A legkisebb indulási magasság ρ pályasugárban a sínek átmérővel osztott távolságának függvényében: a tömör golyóra, az üregesre és a hasábra, amely nem gurul. A pont a fenti beállítás.",
+        "axis_gap": "Sínek távolsága / átmérő",
+        "axis_least": "legkisebb indulás / ρ",
+        "dot": "{{r}} ρ"
+      },
+      "model": {
+        "intro": "A hurok tetején a golyó fejjel lefelé áll. Ott a pálya csak lefelé tudja nyomni, megtartani nem: egyedül a gravitációnak kell legalább a körpályán tartania. Ehhez a golyónak fent még elég sebességre van szüksége, és ezt az indulásból kell magával hoznia.",
+        "top": "Fent a gravitációnak legalább azt az erőt kell biztosítania, amely a golyót a körön tartja: v² ≥ g·ρ. ρ annak a körnek a sugara, amelyen a középpontja fut, a gördülési sugarával kisebb a huroknál.",
+        "spin": "A guruló golyó az alátámasztási vonala körül forog, ω = v/r_c, és a ½mv² mozgási energián kívül a ½Iω² forgási energiát is hordozza. Együtt ez ½(1 + κ)mv²: az elvesztett magasság energiájából a κ/(1 + κ) rész a forgásba megy.",
+        "spin_numbers": "Sík pályán (r_c = r) ez a tömör golyónál, k = 2/5, 2/7, azaz 28,6 %, az üregesnél, k = 2/3, 40 %. A súrlódás nélkül csúszó hasáb nem forog: κ = 0.",
+        "rails": "Két sínen, amelyek w távolságban érintik, a golyó egy, a középpontjához közelebbi vonalon fekszik. A rövidebb r_c sugáron gurul, és azonos sebességnél gyorsabban forog.",
+        "rails_numbers": "Ha a sínek 14,1 mm távolságban érintik a 2 cm-es golyót, mint egy derékszögű vályú falai, akkor r_c = r/√2, és κ kétszer akkora: a mozgási energia 44,4 %-a a forgásba megy.",
+        "least": "Energia az indulástól a tetőig, 2ρ-val a legmélyebb pont fölött, a legkisebb sebességgel, amely ott még elég: legalább ilyen magasról kell indulnia a golyó középpontjának, a legmélyebb pontjától mérve.",
+        "least_numbers": "Ezen az oldalon a 15 cm sugarú hurokban a 2 cm-es golyóra ρ = 14 cm: a hasábnak 35,0 cm kell (2,5 ρ), a tömör golyónak 37,8 cm (2,7 ρ), az üregesnek 39,7 cm, a tömör golyónak a derékszögű vályúban 41,4 cm (2,9 ρ).",
+        "push": "Milyen erősen nyomja a pálya a golyót, a súlya többszöröseiben, a legmélyebb ponttól mért φ szögnél: alul a legerősebben, fent a leggyengébben.",
+        "push_numbers": "A legkisebb indulási magasságról a pálya a hasábot alul a súlya hatszorosával nyomja, oldalt a háromszorosával, fent egyáltalán nem. A tömör golyó ott lassabb: alul 4,86-szoros, oldalt 2,43-szoros a nyomás.",
+        "leave": "Alacsonyabbról, de a hurok közepe fölül indulva a nyomás már a tető előtt nullára csökken, a φ_a szögnél. Innen a golyó elhajított kőként repül tovább, megtartva forgását, és τ idő múlva újra eléri a kört (levezetett: csak ekkor kerül a repülés ismét ρ távolságra a kör középpontjától).",
+        "leave_numbers": "36 cm-ről, ennek az oldalnak az indulásáról, a tömör golyó 157,6°-nál veszíti el a tartást, 26,9 cm-rel a legmélyebb pontja fölött, 0,18 s-ig repül, és 247,3°-nál csapódik újra a pályába. A hurok közepe alatt, 14 cm alatt, sosem veszíti el a tartást: megáll és visszagurul, 10 cm-ről 73,4°-nál.",
+        "coaster_intro": "A hullámvasutaknak nincsenek kör alakú hurkai. Egy kör már a legkisebb behajtási magasságnál is a súlyuk hatszorosával nyomja alul az utasokat, és behajtáskor a nyomás egyszerre ugrik egyről hatra. Ezért a hurkok fent szűkek, lent szélesek, mint egy fordított csepp; Werner Stengel klotoidokból építette őket, amelyek görbülete az út mentén egyenletesen nő.",
+        "coaster": "Pendrill (2005): ha a pálya görbületi sugara az indulás alatti mélységgel együtt nő, a centripetális gyorsulás mindenütt ugyanakkora marad, és az utas legfeljebb ezt és a súlyát érzi."
+      },
+      "computed": {
+        "system": "A pályán a golyónak egyetlen koordinátája van, középpontjának a pálya menti s útja. A pálya menti gravitáció gyorsítja, a forgással megosztva: másodrendű differenciálegyenlet. A lejtő, az ív, a vízszintes szakasz, a kör és a kijárat minden pontban megadja a θ lejtést és a c görbületet.",
+        "motion": "A pálya menti mozgás és a pálya nyomása: ahol ez nullára csökkenne, ott hagyja el a golyó a pályát.",
+        "solved": "Az oldal az egyenletet a klasszikus Runge–Kutta-módszerrel oldja meg, egy ezredmásodperces lépésekben, és ott, ahol a pálya két darabja találkozik, kettéosztja a lépést, hogy egyetlen lépés se ívelje át a görbület ugrását. Az energia így néhány milliárdodnyi pontossággal megmarad. Hogy hol esik le a golyó, azt a fenti képletből veszi; a repülést és a becsapódást elhajított kő parabolájaként számolja.",
+        "left_out": "Kimaradt: minden veszteség. Mamola és Dittrich 91 cm-ről volt kénytelen elengedni a golyójukat e számítás 58 cm-e helyett; a legtöbbet a körbe való belépésnél vesztette, egy rántással, ahol a nyomás hirtelen ugrik. Továbbá: hogy egy valódi golyó közvetlenül a leesés előtt megcsúszik, mert a gyenge nyomás már nem tartja; a becsapódás a repülés után; a levegő; hogy egy valódi pályán a hurok be- és kijárata egymás mellett van."
+      },
+      "sweet": {
+        "trick": "A hurok tetején csak a sebesség számít: v² ≥ g·ρ a hasábra éppúgy érvényes, mint a golyóra. A golyónak azonban több energiát kell hoznia, mert forog is. Minél mélyebben ül két sín között, annál rövidebb a gördülési sugara, annál gyorsabban forog, és annál magasabbról kell indulnia.",
+        "numbers": "Sík pályán a tömör golyónak 2,5 helyett 2,7 pályasugár kell, az üregesnek 2,83. Ha a sínek a szélessége 0,8-ánál érintik a golyót, a tömörnek 3,06, az üregesnek 3,43 kell."
+      },
+      "symbols": {
+        "v": "a középpont sebessége",
+        "g": "nehézségi gyorsulás",
+        "rho": "annak a körnek a sugara, amelyen a középpont fut",
+        "R": "a hurok sugara ott, ahol a golyó felfekszik",
+        "rc": "gördülési sugár: a középpont távolsága az alátámasztási vonaltól",
+        "m": "a golyó tömege",
+        "h": "a középpont indulási magassága a legmélyebb pontja fölött",
+        "I": "a golyó tehetetlenségi nyomatéka a középpontjára",
+        "omega": "a golyó szögsebessége",
+        "k": "a golyó tényezője: tömör 2/5, üreges 2/3",
+        "r": "a golyó sugara",
+        "kappa": "forgási energia osztva ½mv²-tel",
+        "w": "a sínek érintési pontjainak távolsága",
+        "hmin": "legkisebb indulási magasság",
+        "N": "a pálya nyomása a golyóra",
+        "phi": "szög a hurok legmélyebb pontjától",
+        "phia": "a szög, amelynél a golyó leesik",
+        "va": "sebesség a leeséskor",
+        "tau": "repülési idő a becsapódásig",
+        "theta": "a pálya lejtése",
+        "s": "a középpont útja a pálya mentén",
+        "rk": "a pálya görbületi sugara",
+        "ht": "mélység az indulás alatt",
+        "top0": "görbületi sugár és mélység a hurok tetején",
+        "c": "a pálya görbülete"
+      }
+    },
+    "checks": {
+      "cases": {
+        "loop": {
+          "block": {
+            "title": "Hasáb: 35,0 cm, 2,5 ρ",
+            "setting": "A hasáb ennek az oldalnak a hurkában: 15 cm sugár, 2 cm magas, középpontja egy 14 cm-es körön; indulás 35 cm-ről.",
+            "reads": "UCSB, 16.33-as előadási kísérlet: fent v²/R legalább g kell legyen, R az a sugár, amelyen a golyó halad. Gördülés nélkül legalább R/2-vel a tető fölül kell indulnia, (5/2)R-rel a legmélyebb pont fölül, mindent a középpontnál mérve.",
+            "why": "Az oldal legkisebb indulási magasságát ellenőrzi egy nem guruló testre a forrás számítása szerint: 2 · 14 cm + 14 cm / 2 = 35,0 cm."
+          },
+          "solid": {
+            "title": "Tömör golyó: 37,8 cm, 2,7 ρ",
+            "setting": "Az oldal tömör golyója, 2 cm, sík pályán ugyanabban a hurokban; indulás 37,8 cm-ről.",
+            "reads": "UCSB 16.33: a golyó gurul is, mgh = (1/2)mv² + (1/2)Iω², ahol I = 2mr²/5 és ω = v/r; a legmélyebb ponttól h = 2,5R forgás nélkül és h = 2,7R forgással. Wikipédia: I = 2/5·m·r² tömör gömbre.",
+            "why": "Azt ellenőrzi, hogyan számítja az oldal a forgást az energiába: 2 · 14 cm + (7/10) · 14 cm = 37,8 cm."
+          },
+          "ucsb": {
+            "title": "Az UCSB golyója: 45,51 cm",
+            "setting": "Az UCSB kísérlete: egy 2 hüvelykes golyó, r = 25 mm, amely a vályújában r_c = 22 mm-en gurul, középpontja egy 16,5 cm-es körön; indulás a forrás jelölésétől, 50,5 cm-ről.",
+            "reads": "UCSB 16.33: a rövidebb r_c gördülési sugárral ω = v/r_c és h = R·[(1/2) + (1/5)(r²/r_c²)] a tető fölött; a legmélyebb ponttól 2R + 0,76R = 2,76R, R = 0,165 m-re 0,455 m.",
+            "why": "A síneken mért gördülési sugarat ellenőrzi: az oldal 23,7 mm-re teszi őket egymástól, hogy r_c = 22 mm legyen. Kézzel: 2 · 16,5 cm + 16,5 cm · (1/2 + (1/5) · 25²/22²) = 45,51 cm. A forrás jelölése 11 %-kal magasabban van, 50,5 cm-en: a veszteségek."
+          },
+          "vee": {
+            "title": "Derékszögű vályú: 2,9 ρ",
+            "setting": "Az oldal tömör golyója egy derékszögű vályúban, amelynek falai 14,1 mm távolságban érintik, egy 20 cm-es hurokban; indulás 58 cm-ről.",
+            "reads": "A Physics Today Mamoláról és Dittrichről (2021): pályájuk derékszögben hajtott alumíniumcsík volt, a hatásos gördülési sugár kisebb a golyó sugaránál; veszteségek nélkül a golyónak a hurok sugarának 2,9-szereséről kellene indulnia, az ő pályájukon 58 cm-ről.",
+            "why": "A síneket egy második forrással ellenőrzi: derékszögben a falak 45°-ban érintik a golyót, r_c = r/√2 és r²/r_c² = 2, tehát 2 + 1/2 + 2/5 = 2,9."
+          },
+          "six_g": {
+            "title": "Hasáb alul: hatszoros",
+            "setting": "Az oldal hasábja a legkisebb indulási magasságáról, 35 cm-ről.",
+            "reads": "Pendrill (2005): ha az út fent épp súlytalan, a₀ = g, a centripetális gyorsulás oldalt a₀ + 2g = 3g, alul a₀ + 4g = 5g; a g-erők 3g és 6g.",
+            "why": "A pálya nyomását ellenőrzi a legmélyebb pontban: 5g a körre és 1g a súly ellen, együtt a súly hatszorosa."
+          },
+          "leaves": {
+            "title": "Hasáb 28 cm-ről: leesik 131,81°-nál",
+            "setting": "Az oldal hasábja 28 cm-ről elengedve, kétszer olyan magasról, mint annak a körnek a sugara, amelyen a középpontja fut.",
+            "reads": "UCSB 16.33: fent v²/R legalább g kell legyen. Általában a pálya N = m·v²/ρ + m·g·cos φ erővel nyom, és az energiából v² = 2g·(h − ρ(1 − cos φ)).",
+            "why": "Azt ellenőrzi, hol hagyja el az oldal lépésenként számolt futása a pályát, ahhoz a helyhez képest, ahol N nullává válik, kézzel felezéssel keresve: cos φ = −2/3, 131,81°, 23,3 cm magasan. Levezetett: a források csak a tetőt nevezik meg.",
+            "step": "Egyik forrás sem adja meg, hol esik le a hasáb, csak a tetőt. Útközben a pálya N = m·v²/ρ + m·g·cos φ erővel nyom, az energiából pedig v² = 2g·(h − ρ(1 − cos φ)); N = 0-ból cos φ = −2(h − ρ)/(3ρ), h = 2ρ esetén tehát −2/3."
+          }
+        }
+      },
+      "symbols": {
+        "loop_v": "a golyó középpontjának sebessége",
+        "loop_R": "annak a körnek a sugara, amelyen a középpont fut",
+        "loop_h": "a középpont indulási magassága a legmélyebb pontja fölött",
+        "loop_m": "a golyó tömege",
+        "loop_I": "a golyó tehetetlenségi nyomatéka",
+        "loop_omega": "a golyó szögsebessége",
+        "loop_r": "a golyó sugara",
+        "loop_rc": "a golyó gördülési sugara",
+        "loop_a0": "centripetális gyorsulás fent",
+        "loop_ab": "centripetális gyorsulás alul",
+        "loop_N": "a pálya nyomása",
+        "loop_phi": "szög a legmélyebb ponttól",
+        "loop_rho": "annak a körnek a sugara, amelyen a középpont fut"
+      }
+    }
+  }
+}

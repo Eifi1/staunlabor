@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "bucket": {
+      "view_scene": "La tige dans sa boîte vue de côté, le récipient posé dessus en coupe, et le son en anneaux",
+      "view_chart": "Le niveau à 1 m selon le son, pour la tige seule et le récipient ouvert et avec couvercle",
+      "view_trick": "À quel point une surface transmet son mouvement en son, selon ka",
+      "at": {
+        "pin": "Une tige de métal dépasse d’une boîte. Un excitateur la fait trembler de haut en bas au rythme de la musique, à 440 Hz de moins d’un millième de millimètre. L’oreille tout contre, on n’entend presque rien.",
+        "vessel": "Posez un gobelet, un bocal ou un seau par le fond sur la pointe : la musique sort fort et clair du récipient. Son fond bouge avec la tige et devient la membrane d’un haut-parleur.",
+        "question": "Pourquoi le fond plus grand change-t-il tant les choses ? Et pourquoi un seau ouvert sonne-t-il plus maigre dans les graves qu’un seau avec couvercle ?"
+      },
+      "play": {
+        "title": "Poser et écouter",
+        "hint": "Posez un récipient sur la tige et choisissez le son. Les niveaux valent à 1 m, moyennés sur toutes les directions ; la tige bouge aussi vite avec récipient que sans.",
+        "put_on": "Poser",
+        "take_off": "Retirer",
+        "vessel": "Récipient",
+        "vessels": {
+          "cup": "Gobelet",
+          "jar": "Bocal",
+          "bucket": "Seau"
+        },
+        "top": "Dessus",
+        "open": "ouvert",
+        "lid": "couvercle",
+        "hz": "Son",
+        "hz_hint": "La fréquence que joue la tige, de 50 Hz à 10 kHz. Le repère : 440 Hz, le la par lequel la page commence.",
+        "across": "Diamètre du fond",
+        "across_hint": "Plus le fond est large, plus il pousse d’air. Les repères : gobelet 6 cm, bocal 8 cm, seau 24 cm.",
+        "depth": "Profondeur",
+        "depth_hint": "Le chemin du son de la face intérieure du fond jusqu’à l’ouverture. Les repères : gobelet 9 cm, bocal 12 cm, seau 25 cm ; 0 est une plaque plate.",
+        "speed": "Vitesse de la tige",
+        "speed_hint": "La vitesse maximale à laquelle la tige monte et descend : le volume de l’amplificateur. Le repère : 2 mm/s, comme au départ.",
+        "caption": "La boîte avec l’excitateur, la tige et, une fois posé, le récipient en coupe, son fond sur la pointe. Les anneaux montrent le son, d’autant plus marqués qu’il est fort à 1 m ; le tremblement est très exagéré.",
+        "pin_short": "Tige",
+        "level_short": "À 1 m : {{db}} dB",
+        "status": {
+          "alone": "La tige seule à {{hz}} Hz : {{pin}} dB à 1 m.",
+          "on": "Avec le récipient : {{vessel}} dB au lieu de {{pin}} dB, {{gain}} dB de plus."
+        },
+        "pin_tile": "Tige seule",
+        "vessel_tile": "Avec récipient",
+        "gain_tile": "Plus fort de",
+        "closed_tile": "Avec couvercle",
+        "open_tile": "Ouvert",
+        "low_tile": "Plus fort, tout en bas",
+        "corner_tile": "Ouvert aussi fort que fermé",
+        "swing_tile": "Course de la tige",
+        "area_tile": "Fond sur pointe",
+        "ka_tile": "ka du fond",
+        "sound_hint": "Un son sinusoïdal à la fréquence choisie, aussi fort qu’il l’est à 1 m : 70 dB à plein volume, la tige seule reste muette. Muet au-dessus de 4 kHz."
+      },
+      "chart": {
+        "caption": "Le niveau à 1 m selon le son, de 50 Hz à 10 kHz : la tige seule et, une fois posé, le récipient ouvert et avec couvercle (ce qui n’est pas choisi en tirets) ; le point au son choisi, la ligne pointillée à 0 dB.",
+        "axis_db": "dB à 1 m",
+        "axis_hz": "Hz",
+        "pin_line": "tige",
+        "open_line": "ouvert",
+        "closed_line": "couvercle"
+      },
+      "trick": {
+        "caption": "À quel point une surface transmet son mouvement en son, r selon ka, tous deux en échelle logarithmique : un piston dans un mur (en tirets), une surface libre à face arrière fermée (la moitié) et le seau ouvert. Les points : la pointe de la tige et le fond du seau ouvert à 440 Hz.",
+        "pin_dot": "tige",
+        "bottom_dot": "seau",
+        "wall_line": "dans un mur"
+      },
+      "model": {
+        "intro": "Un haut-parleur pousse l’air d’avant en arrière. Que cela devienne du son dépend de la taille de la surface qui pousse face à la longueur d’onde : une petite surface écarte surtout l’air sur le côté au lieu de l’envoyer au loin comme une onde.",
+        "power": "La puissance qu’une surface S cède à l’air en allant et venant à la vitesse U. r est sa résistance de rayonnement divisée par ρcS (Aarts 2026) : la part du mouvement qui part en son.",
+        "wall": "Pour un piston circulaire de rayon a dans un mur (Aarts 2026, éq. 15) : r croît comme (ka)² tant que ka est petit et atteint 1 au-dessus de ka ≈ 1, avec un dépassement vers ka ≈ 2,5. k est le nombre d’onde, 2π divisé par la longueur d’onde.",
+        "wall_numbers": "À 440 Hz la pointe de la tige, large de 3 mm, a ka = 0,012 ; le fond du seau, large de 24 cm, ka = 0,97 : dans un mur, il transmettrait son mouvement en son avec r = 0,40.",
+        "open_intro": "Ni la tige ni le récipient ne sont dans un mur. Une surface à face arrière fermée, la pointe sur sa tige ou le fond d’un récipient avec couvercle, rayonne dans tout l’espace et a dans les graves moitié moins de résistance que dans un mur (Aarts : le tuyau face au piston).",
+        "half": "Libre, face arrière fermée : la moitié. Exact dans les graves ; à ka = 1, c’est 11 % sous le tuyau d’Aarts, et là où une surface concentre son son vers l’avant, jusqu’à 3 dB trop bas.",
+        "short": "Un récipient ouvert : la face intérieure du fond pousse l’air du récipient en sens inverse, et il sort par l’ouverture, le chemin d plus loin. Deux sources opposées s’annulent presque dans les graves : le court-circuit acoustique. d est la profondeur h plus le bord propre de la plaque, 8a/(3π) (Soares et Debut 2023).",
+        "short_numbers": "Pour le seau, d = 35,2 cm. Ouvert et avec couvercle, il est aussi fort à 294 Hz ; au-dessus, ouvert est plus fort, au-dessous plus faible : de 8,7 dB à 100 Hz, de 14,6 dB à 50 Hz. Une plaque plate sans profondeur est le disque de Mellow et Kärkkäinen oscillant dans l’espace libre.",
+        "level": "Le niveau à 1 m : la puissance sonore rapportée à 1 pW en décibels, répartie sur une sphère de 1 m de rayon (Wikipédia, « Sound power » : L_W = L_p + 10·log₁₀(A_S/A₀)).",
+        "level_numbers": "À 440 Hz et 2 mm/s, la tige seule atteint −17,7 dB, sous les 0 dB du seuil d’audition à 1 kHz. Avec le seau ouvert, c’est 60,3 dB, 78,0 dB de plus : 63 millions de fois la puissance.",
+        "gain": "Dans les graves et avec couvercle, il ne reste du gain que le rapport des diamètres : l’aire croît avec son carré, r avec le carré de ka, donc la puissance avec la puissance quatrième.",
+        "gain_numbers": "Le seau, 80 fois plus large que la pointe, gagne ainsi 76,1 dB, le bocal 57,0 dB, le gobelet 52,0 dB. Deux fois plus large, c’est 12,0 dB de plus."
+      },
+      "computed": {
+        "system": "Tout est en formules fermées : aucune boucle de temps, aucune équation différentielle. La seule fonction que ne connaît aucune calculatrice de poche est la fonction de Bessel J₁ dans la résistance du piston.",
+        "bessel": "L’intégrale de Bessel, calculée par la règle du point milieu en N points. Pour cet intégrande périodique, elle est exacte jusqu’aux derniers chiffres avec N = ⌊x⌋ + 40.",
+        "solved": "Sous ka = 1, la page prend plutôt la série de r, Σ (−1)^(m+1)·(ka)^(2m)/(m!·(m+1)!), pour que 1 − J₁(2ka)/(ka) ne perde aucun chiffre ; de même la série de 1 − sin(kd)/(kd) sous kd = 0,1. Le navigateur recalcule les courbes du graphique à chaque changement.",
+        "left_out": "Laissé de côté : l’excitateur. La tige meut le fond à sa propre vitesse, comme si le récipient ne pesait rien ; un vrai excitateur ralentit sous la masse du récipient, et le gain est plus petit. De même la flexion du fond, les parois et la main, l’air du récipient comme un tuyau avec ses propres résonances, la boîte sous la tige, les échos de la salle et la façon dont l’oreille pondère les sons."
+      },
+      "sweet": {
+        "trick": "L’aire compte deux fois. Un fond 80 fois plus large que la pointe pousse, à la même vitesse, 6400 fois plus d’air. Et il le transmet mieux : sous une petite surface, l’air s’écarte simplement sur le côté, une grande doit le repousser. Ainsi r croît lui aussi avec l’aire, et la puissance avec la puissance quatrième de la largeur.",
+        "numbers": "À 440 Hz la pointe a r = 3,7·10⁻⁵, le seau ouvert 0,36 : 9800 fois plus. Fois 6400 pour l’aire, cela donne 63 millions, 78,0 dB."
+      },
+      "symbols": {
+        "Pi": "puissance sonore rayonnée",
+        "rho": "masse volumique de l’air, 1,2041 kg/m³ à 20 °C",
+        "c": "vitesse du son, 343 m/s à 20 °C",
+        "S": "aire de la surface qui vibre",
+        "U": "vitesse de la surface (amplitude)",
+        "r": "résistance de rayonnement divisée par ρcS",
+        "rwall": "r d’un piston circulaire dans un mur",
+        "J1": "fonction de Bessel de première espèce, d’ordre un",
+        "k": "nombre d’onde, 2π divisé par la longueur d’onde",
+        "a": "rayon de la surface",
+        "f": "son, la fréquence",
+        "rclosed": "r d’une surface libre à face arrière fermée",
+        "ropen": "r du fond d’un récipient ouvert",
+        "d": "chemin de la face arrière du fond jusqu’à sa face avant",
+        "h": "profondeur du récipient",
+        "L": "niveau à 1 m, sur toutes les directions",
+        "P0": "puissance de référence, 1 pW",
+        "DL": "gain du récipient dans les graves",
+        "D": "diamètre du fond",
+        "ds": "diamètre de la pointe de la tige",
+        "x": "argument de la fonction de Bessel, 2ka",
+        "tau": "variable d’intégration",
+        "N": "nombre de points"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bucket": {
+          "pin": {
+            "title": "La tige seule comme monopôle : −17,70 dB",
+            "setting": "La tige seule à 440 Hz et 2 mm/s, sa pointe large de 3 mm.",
+            "reads": "Un monopôle de débit Q crée le champ de pression p = Q/(4πr)·e^(i(ωt − kr)) et rayonne la puissance Π = |Q|²/(8πρc) ; un piston d’aire S vibrant à la vitesse U a Q = iωρSU, dans un écran avec un facteur 2. Le tuyau a moitié moins de résistance que le piston, parce qu’il rayonne dans tout l’espace et le piston dans un demi-espace seulement. La puissance de référence est 1 pW, et L_W = L_p + 10·log₁₀(A_S/A₀). Air à 20 °C : environ 343 m/s et 1,2041 kg/m³.",
+            "why": "Vérifie le niveau de la tige seule face à un monopôle qui rayonne dans tout l’espace. À la main : Π = (2π·440 Hz · 1,2041 kg/m³ · 7,07 mm² · 2 mm/s)²/(8π · 1,2041 kg/m³ · 343 m/s) = 2,13·10⁻¹³ W, et 10·log₁₀(0,213) − 10·log₁₀(4π) = −6,71 − 10,99 = −17,70 dB."
+          },
+          "ka_one": {
+            "title": "Le fond dans un mur à ka = 1 : 0,4233",
+            "setting": "Le seau avec couvercle à 454,9 Hz, où son fond a ka = 1.",
+            "reads": "Le piston circulaire rigide de même rayon dans un écran infini rayonne dans un demi-espace ; pour lui Zp/ρc = 1 − J₁(2ka)/(ka) − i·H₁(2ka)/(ka), H₁ la fonction de Struve. À ka = 1, Z/ρc = 0,238 − 0,558 i pour le tuyau, 0,316 − 0,575 i pour la calotte et 0,423 − 0,647 i pour le piston. J_α(x) = Σ (−1)^m/(m!·Γ(m + α + 1))·(x/2)^(2m+α), Γ la fonction gamma.",
+            "why": "Vérifie l’intégrale de Bessel de la page face à la série. À la main : J₁(2) = 1 − 1/2 + 1/12 − 1/144 + 1/2880 − … = 0,5767248, donc r = 0,4232752 ; Aarts arrondit à 0,423."
+          },
+          "closed_face": {
+            "title": "Avec couvercle face au tuyau d’Aarts : 11 % dessous",
+            "setting": "Le seau avec couvercle à 454,9 Hz, ka = 1.",
+            "reads": "Les résistances des trois tendent vers 1, mais le tuyau et la calotte se suivent de près ; à ka = 1, Z/ρc = 0,238 − 0,558 i pour le tuyau, 0,316 − 0,575 i pour la calotte et 0,423 − 0,647 i pour le piston. Dans les graves, Z/ρc ≈ ¼·(ka)² pour le tuyau et ½·(ka)² pour le piston : le tuyau a moitié moins de résistance, parce qu’il rayonne dans tout l’espace et le piston dans un demi-espace seulement ; la calotte rayonne aussi dans tout l’espace et a dans les graves la même résistance que le tuyau à 4 % près.",
+            "why": "Vérifie de combien la moitié du piston, que la page prend pour une surface libre à face arrière fermée, s’écarte à ka = 1 d’un radiateur dans tout l’espace. La page : 0,4233/2 = 0,2116, 11 % sous le tuyau ; on permet l’écart entre la calotte et le tuyau à cet endroit : 0,316/0,238 − 1 = 33 %."
+          },
+          "free_disc": {
+            "title": "Le disque oscillant librement : 6,76·10⁻⁹",
+            "setting": "Une plaque plate sans profondeur, large de 4 cm, ouverte, à 50 Hz.",
+            "reads": "Aux basses fréquences, l’impédance de rayonnement d’un disque rigide dans l’espace libre est Z_R = 2ρcS·((8/27π²)·(ka)⁴ + i·(4/3π)·ka), et la puissance rayonnée Π = ½·Re(Z)·U² = (ka)⁴·ρcS·(8/27π²)·U². Un dipôle peut aussi se décrire comme une paire de monopôles voisins rayonnant en opposition de phase, séparés d’une petite distance d, pourvu que d ≪ λ.",
+            "why": "Vérifie le court-circuit de la page à la limite qu’une source connaît : sans profondeur, d = 8a/(3π), et ½·(ka)²·(kd)²/6 vaut exactement (16/27π²)·(ka)⁴. À la main à ka = 0,01832 : 6,76·10⁻⁹ ; on permet 10⁻³ pour les termes suivants, de l’ordre de (ka)² = 3,4·10⁻⁴."
+          },
+          "two_sources": {
+            "title": "Le seau ouvert à 100 Hz : −8,68 dB",
+            "setting": "Le seau ouvert à 100 Hz, face au même avec couvercle.",
+            "reads": "Un monopôle de débit Q crée le champ de pression p = Q/(4πr)·e^(i(ωt − kr)) et rayonne Π = |Q|²/(8πρc) ; un piston d’aire S à la vitesse U a Q = iωρSU. Un dipôle peut aussi se décrire comme une paire de monopôles voisins rayonnant en opposition de phase, séparés d’une petite distance d, pourvu que d ≪ λ. Aux basses fréquences, un disque rigide dans l’espace libre rayonne Π = (ka)⁴·ρcS·(8/27π²)·U².",
+            "why": "Vérifie le court-circuit face à deux monopôles opposés, moyenné sur toutes les directions. À la main : ½·∫₀^π |1 − e^(i·kd·cos θ)|² sin θ dθ en 20 000 anneaux, avec d = 25 cm + 8·12 cm/(3π) = 35,2 cm et kd = 0,6445, donne 0,1356 d’un monopôle seul, −8,68 dB.",
+            "step": "Aucune source ne donne la puissance de la paire pour tout kd. Les champs Q/(4πr) des deux, distants de d, additionnés, mis au carré et moyennés sur la sphère, donnent 2·(1 − sin(kd)/(kd)) fois un seul ; c’est le rapport entre ouvert et couvercle quand le couvercle laisse un monopôle."
+          },
+          "low_gain": {
+            "title": "Tout en bas, 80 fois plus large : 76,12 dB",
+            "setting": "Le seau avec couvercle face à la tige seule, à 50 Hz.",
+            "reads": "Le premier terme est la masse de rayonnement M₀ = 8/3π ; le second donne la résistance de rayonnement ½·(ka)². Dans les graves, Z/ρc ≈ ¼·(ka)² pour le tuyau et ½·(ka)² pour le piston ; le tuyau a moitié moins de résistance, parce qu’il rayonne dans tout l’espace. Un monopôle rayonne Π = |Q|²/(8πρc), un piston d’aire S à la vitesse U a Q = iωρSU.",
+            "why": "Vérifie le gain du seau dans les graves face au rapport des diamètres. À la main : 40·log₁₀(240 mm/3 mm) = 76,12 dB ; au ka = 0,11 du fond, le terme suivant de la série retire (ka)²/6 = 0,2 % de sa puissance, 0,009 dB.",
+            "step": "Aucune source ne donne le gain. Avec r = ¼·(ka)² pour les deux surfaces, Π = ½·ρcSU²·r varie comme S·a², la puissance quatrième du diamètre ; à vitesse égale, le rapport est (D/d_s)⁴, en décibels 40·log₁₀(D/d_s)."
+          }
+        }
+      },
+      "symbols": {
+        "bucket_Pi": "puissance sonore rayonnée",
+        "bucket_Q": "débit du monopôle",
+        "bucket_omega": "pulsation, 2π·440 Hz",
+        "bucket_rho": "masse volumique de l’air",
+        "bucket_c": "vitesse du son",
+        "bucket_S": "aire de la surface qui vibre",
+        "bucket_U": "vitesse de la surface (amplitude)",
+        "bucket_L": "niveau à 1 m",
+        "bucket_r": "résistance de rayonnement divisée par ρcS",
+        "bucket_ka": "nombre d’onde fois rayon",
+        "bucket_J1": "fonction de Bessel de première espèce, d’ordre un",
+        "bucket_x": "argument de J₁",
+        "bucket_m": "indice de la série",
+        "bucket_rpipe": "résistance du tuyau d’Aarts à ka = 1",
+        "bucket_rcap": "résistance de la calotte d’Aarts à ka = 1",
+        "bucket_ratio": "puissance de la paire divisée par celle d’un monopôle seul",
+        "bucket_kd": "nombre d’onde fois la distance des sources",
+        "bucket_d": "distance entre les deux sources",
+        "bucket_theta": "angle par rapport à l’axe des sources",
+        "bucket_DL": "gain du seau",
+        "bucket_D": "diamètre du fond",
+        "bucket_ds": "diamètre de la pointe"
+      }
+    }
+  }
+}

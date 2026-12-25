@@ -1,6 +1,6 @@
 /**
  * The forearm as a lever, ported from `backend/staunlabor/domain/experiments/lever_arm_muscle.py` and held to it by
- * `engine-cases.json` (`simulate.test.ts`). The engine's docstring says what is modelled, from which sources, and what
+ * `simulate/cases` (`simulate.test.ts`). The engine's docstring says what is modelled, from which sources, and what
  * is left out.
  */
 

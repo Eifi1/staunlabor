@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "washboard": {
+      "at": {
+        "road": "Senki sem építi, senki sem akarja, a járt murvás utakon mégis újra meg újra megjelennek: keresztbordák egyenlő távolságra, többnyire fél–egy méter hosszúak és legfeljebb 5 cm magasak.",
+        "blade": "Cambridge-i, torontói és lyoni fizikusok laboratóriumba vitték a bordás utat: száraz homokból egy gyűrű, fölötte egy kerék egy karon, rugó és motor nélkül. Kerék helyett még egy ferde lap is bordákat csinál.",
+        "here": "Itt egy ilyen lap halad egy 2,5 m-es gyűrűn, áthaladás áthaladás után. Ön választja meg, milyen gyorsan megy és milyen nehéz, és elegyengeti az utat, ha túl rázóssá válik."
+      },
+      "view_scene": "Az út oldalról, a homokon haladó lappal",
+      "view_history": "Az út minden áthaladás után, egymás alatt",
+      "view_chart": "Mit tesz egy áthaladás a különböző hosszúságú bordákkal",
+      "view_trick": "A lap útja ugyanazon a bordán, lassan és gyorsan",
+      "play": {
+        "title": "Haladni és egyengetni",
+        "hint": "Hagyja menni a lapot, amíg bordák nem állnak. Aztán menjen tovább a határ alatt, egyengetés nélkül.",
+        "one": "1 áthaladás",
+        "ten": "10 áthaladás",
+        "grade": "Egyengetés",
+        "below": "A határ alatt",
+        "above": "A határ fölött",
+        "speed": "Sebesség",
+        "speed_hint": "A jel ennek a lapnak a határa. A laboratóriumi keréknél 1,5 m/s körül volt, valamivel több, mint 5 km/h.",
+        "mass": "A lap tömege",
+        "mass_hint": "Ami a lapot a homokba nyomja. A cikk értékei 150 g-tól 1,7 kg-ig terjednek, nem autókig.",
+        "limit": "Határsebesség",
+        "height": "Magasság most",
+        "wave": "Leggyorsabb borda",
+        "change": "Áthaladásonként",
+        "caption": "A homokgyűrű felvágva és kiterítve: a lap mögött az új út, előtte a régi. Az idő gyorsított, a magasságok nagyítottak.",
+        "heightened": "magasságok × {{times}}",
+        "pass": "Áthaladások: {{n}}",
+        "status": {
+          "fresh_fast": "Frissen egyengetve, legfeljebb {{height}} mm egyenetlenséggel. A lap gyorsabb a {{limit}} m/s-os határnál: bordák fognak nőni.",
+          "fresh_slow": "Frissen egyengetve, legfeljebb {{height}} mm egyenetlenséggel. A lap lassabb a {{limit}} m/s-os határnál: az út simább lesz.",
+          "grows": "A határ fölött: a leggyorsabb borda minden áthaladással {{percent}} %-kal nő. Völgytől taréjig most {{height}} mm.",
+          "shrinks": "A határ alatt: minden borda legalább {{percent}} %-ot veszít áthaladásonként. Völgytől taréjig most {{height}} mm.",
+          "smooth": "Az út sima: völgytől taréjig kevesebb, mint egy tizedmilliméter.",
+          "leaves": "{{n}} áthaladás után a lap felemelkedik; az úton völgytől taréjig {{height}} mm van. Itt véget ér a modell. Menjen lassabban, vagy egyengessen.",
+          "leaves_first": "Ilyen gyorsan a lap már az első áthaladáskor felemelkedik. Itt véget ér a modell. Menjen lassabban."
+        }
+      },
+      "history": {
+        "caption": "Az út minden áthaladás után, a legújabb alul; balra az áthaladások száma. A ferde taréjok azt jelentik, hogy a bordák vándorolnak."
+      },
+      "chart": {
+        "caption": "Mit tesz egy áthaladás egy bordával, a hossza szerint. A szaggatott vonal fölött nő, alatta csökken. Minden pont egy borda, amely egész számszor fér a gyűrűbe.",
+        "axis_change": "Változás áthaladásonként, %",
+        "axis_length": "A borda hossza, cm"
+      },
+      "trick": {
+        "caption": "Ugyanaz a borda (felület) és a lap útja fölötte (vonal), 300 g-mal. Gyorsan magasabbra ugrik és később érkezik.",
+        "path": "a lap útja:",
+        "left": "a homokban marad:"
+      },
+      "model": {
+        "intro": "A modell Percier, Manneville és Taberlet munkája (2013). Megmérték, hogyan tartja a homok a ferde lapot, és ebből kiszámították, mit tesz a sok áthaladás. Kis bordákra érvényes, amíg a lap érinti a homokot.",
+        "motion": "Ami a lapot emeli és süllyeszti: lefelé a súlya, felfelé a homokkupac, amelyet tol. A homok emellett rugóként és fékként is hat: erősebben nyom, ahol az út a lap alatt magasabb vagy emelkedik.",
+        "road": "A kupac annyival nő, amennyit a lap levág, és annyival fogy, amennyit otthagy. A lap útja marad vissza, de csak magasságának 90 %-án.",
+        "ripple_intro": "Egyetlen borda egy áthaladás során ugyanolyan hosszú borda marad. Elég tehát egy szám: mit csinál belőle egy áthaladás?",
+        "gain": "Az áthaladás utáni borda osztva az előtte lévővel, komplex számként. Ha az abszolút értéke 1-nél nagyobb, a borda nő, különben csökken. A szöge megmondja, mennyit vándorol. Az abszolút érték logaritmusa a cikk növekedési üteme.",
+        "parts": "A három rövidítés: a homok kupaca, rugója és fékje, mind a lap tehetetlenségével osztva. Mindegyik függ a sebességtől.",
+        "numbers": "300 g-mal a határ 0,89 m/s, 3,2 km/h: kényelmes séta. 1,2 m/s-nál a 21 cm-es borda nő a leggyorsabban, áthaladásonként 9,4 %-kal. 0,6 m/s-nál minden borda legalább 5,9 %-ot veszít.",
+        "mass_numbers": "Ebben a modellben a nehezebb lap gyorsabban mehet: 100 g-mal 0,58 m/s, 1 kg-mal 1,39 m/s. Cserébe a bordái hosszabbak, 10 helyett 50 cm. Keréknél Taberlet és társai (2007) ennek az ellenkezőjét találták: a nehezebb kerekek magasabb, de rövidebb bordákat hagytak. Itt a határ a tömeg 0,38-adik hatványával nő; a cikk 0,35-öt ad meg, egy korábbi kísérlet 0,25-öt.",
+        "takeoff": "A homok csak tolni tudja a lapot, visszatartani nem. Ha gyorsabban kellene esnie, mint egy kőnek, felemelkedik. Egyetlen bordánál ez a legnagyobb magasság völgytől taréjig; 1,2 m/s-nál 13 mm.",
+        "froude": "A Froude-szám, amely szerint Bitbol és társai (2009) a kísérleteiket rendezik: a mozgó homok erejét veti össze a súlyával. Az ő lapjuknál körülbelül 2,6-tól jöttek a bordák. Ebben a modellben a határ a tömegtől függően 1,3 és 2,4 között van.",
+        "measured": "A határsebesség jól egyezik a cikk értékeivel: 150 g-nál és 900 g-nál 3 %-on belül. Hogy ezeket mérték-e vagy számolták, azt nem mondja ki egyértelműen. A bordák hossza kevésbé: 0,3 kg homokkal a lap előtt, vagyis 168 g-os lappal, a kísérletben 1,1 m/s-nál a kipróbált bordák közül a 19,5 cm-es nőtt a leggyorsabban, itt a 14,7 cm-es. A vándorlás nem egyezik: itt egy borda 18 áthaladás alatt halad saját hosszányit, egy kerekes szimulációban 200–300 alatt. A lap alatt pedig, kevéssel a határ fölött, a kísérletben a bordák hátrafelé mentek."
+      },
+      "computed": {
+        "lap": "A gyűrűbe csak olyan bordák férnek, amelyek egész számszor érnek körbe, itt 4–50 darab, tehát 62,5–5 cm hosszúak. Ebben a tartományban mértek. Az út ennek a 47 hullámnak az összege; egyengetés után mindegyikből van egy kevés, véletlen helyen, összesen 2,3 mm.",
+        "pass": "Egy áthaladás minden hullámot megszoroz a G számával: ez megváltoztatja a magasságát és eltolja. Semmit sem számolunk kis időlépésekben. Utána az oldal 250 helyen ellenőrzi, érinti-e még a lap a homokot.",
+        "sand": "Egy szám hiányzik a cikkből: milyen nehéz a homok. Az oldal 145 kg/m²-t vesz (sűrűség szorozva a lap szélességével), hogy a határ 300 g-nál a cikk 0,9 m/s-os értékéhez illjen. Azzal a sűrűséggel, amelyet Bitbol és társai a homokjukra megadnak, 1,02 m/s lenne, egy heteddel több.",
+        "left_out": "Kimaradt: ami a felemelkedés után jön, amikor a bordák már nem lesznek magasabbak, összeolvadnak és megnyúlnak; hogyan süllyed be egy kerék és tömöríti a homokot; rugózás és gumiabroncs; kövek, nedvesség és az oldalra repülő homok. A számok néhány száz grammos lapra érvényesek, nem autóra."
+      },
+      "sweet": {
+        "trick": "Nem kell hozzá kátyú, rugó vagy kerék, csak sebesség. A lap minden púpra kissé későn és kissé túl magasra emelkedik, mert a tömege továbbviszi. Amit otthagy, az a saját útja.",
+        "limit": "A homok ennek az útnak csak 90 %-át őrzi meg. Ha tehát a lap 11 %-nál kevesebbel ugrik túl magasra, a púp kisebb lesz; ha többel, nagyobb. 0,6 m/s-nál ez 5 %, 1,2 m/s-nál 22 %. A többit az ismétlés végzi: a modellben 33 áthaladás 2,3 mm egyenetlenségből 12,7 mm-es bordákat csinál.",
+        "roads": "Ezért segít a lassú haladás: a határ alatt minden áthaladás simítja, ami ott van, a modellben és a kísérletben is. A valódi utakon azonban a határ alacsony. A laboratóriumi keréknél 1,5 m/s körül volt, valamivel több, mint 5 km/h, és a kutatók azt írják, hogy ez hasonló az utakéhoz."
+      },
+      "symbols": {
+        "m": "a lap tömege",
+        "y": "a lap magassága; egy ponttal a felfelé mutató sebessége, kettővel a gyorsulása",
+        "g": "nehézségi gyorsulás",
+        "mu": "a lap súrlódási együtthatója 45°-nál, 0,56",
+        "heap": "a lap előtti homokkupac tömege",
+        "h_before": "az út magassága az áthaladás előtt",
+        "b": "a homok rugója, B₀·v",
+        "c": "a homok fékje, m·v·γ",
+        "rho": "a homok sűrűsége szorozva a lap szélességével, 145",
+        "v": "sebesség",
+        "h": "az út magassága az áthaladás után",
+        "chi": "az útnak a homokban maradó része, 0,9",
+        "G": "mit csinál egy áthaladás a bordából",
+        "k": "a borda hullámszáma",
+        "lambda": "a borda hossza",
+        "abc": "a homok kupaca, rugója és fékje, a tehetetlenséggel osztva",
+        "i": "képzetes egység",
+        "B0": "a rugó mért értéke, 560",
+        "C0": "a fék mért értéke, 0,087",
+        "v0": "a fék mért értéke, 0,1",
+        "H": "a borda magassága völgytől taréjig",
+        "Fr": "Froude-szám",
+        "A": "a j-edik hullám magassága és helye",
+        "j": "a bordák száma a gyűrűben",
+        "L": "a gyűrű hossza, 2,5",
+        "creep": "a borda útja áthaladásonként, előre pozitív"
+      }
+    },
+    "checks": {
+      "cases": {
+        "washboard": {
+          "light": {
+            "title": "Könnyű lap: 0,70 m/s",
+            "setting": "150 g, 0,70 m/s, frissen egyengetve.",
+            "reads": "Percier és társai a 10. ábrájukon különböző tömegekre adják meg a határt. 150 g-nál 0,70 m/s-ot olvasunk le. Hogy a pontokat mérték-e vagy a modelljükből számolták, azt a cikk nem mondja ki egyértelműen.",
+            "why": "A határt olyan tömegnél ellenőrzi, amelyhez semmit sem igazítottak. A „Határsebesség” mezőt hasonlítjuk össze."
+          },
+          "heavy": {
+            "title": "Nehéz lap: 1,37 m/s",
+            "setting": "900 g, 1,37 m/s, frissen egyengetve.",
+            "reads": "Ugyanarról az ábráról leolvasva: 900 g-os lap, 1,37 m/s.",
+            "why": "Azt ellenőrzi, hogy a nehéz lap gyorsabban mehet, annyival, mint a cikkben."
+          },
+          "rate": {
+            "title": "Növekedés a cikk képlete szerint",
+            "setting": "300 g, 1,1 m/s, tizenkét borda a gyűrűben.",
+            "reads": "A cikk (10) egyenlete, kézzel kiszámítva a mért értékeivel és ennek az oldalnak a homoksűrűségével.",
+            "why": "Azt ellenőrzi, hogy az oldal a közölt képletet számolja. A σ növekedési ütemet hasonlítjuk össze, az áthaladásonkénti változás logaritmusát."
+          },
+          "stepped": {
+            "title": "Ugyanaz, lépésről lépésre végigjárva",
+            "setting": "300 g, 1,1 m/s, tizenkét borda a gyűrűben.",
+            "reads": "A cikk (9) mozgásegyenlete, kis időlépésekben számolva egy 1 mm-es bordán, amíg a kezdet el nem felejtődik.",
+            "why": "A képletet azon a mozgáson ellenőrzi, amelyből következik.",
+            "step": "A taréj magassága utána, szorozva 0,9-del és osztva az előtte mért magassággal; ennek a logaritmusa."
+          },
+          "takeoff": {
+            "title": "Hol emelkedik fel a lap",
+            "setting": "300 g, 1,1 m/s, tizenkét borda a gyűrűben.",
+            "reads": "Bitbol és társai: a homok ereje nullára csökken, amikor a lap elhagyja a felületet.",
+            "why": "Azt a magasságot ellenőrzi, ahol a modell véget ér.",
+            "step": "Egy a magasságú hullám fölött az út lefelé legfeljebb a·(kv)²/χ gyorsulású. Egyenlővé téve g-vel és megkettőzve, völgytől taréjig."
+          }
+        }
+      },
+      "symbols": {
+        "washboard_vc": "határsebesség",
+        "washboard_sigma": "növekedési ütem áthaladásonként",
+        "washboard_k": "a borda hullámszáma",
+        "washboard_abc": "a homok kupaca, rugója és fékje, a tehetetlenséggel osztva",
+        "washboard_chi": "az útnak a homokban maradó része",
+        "washboard_m": "a lap tömege",
+        "washboard_y": "a lap magassága",
+        "washboard_g": "nehézségi gyorsulás",
+        "washboard_mu": "a lap súrlódási együtthatója",
+        "washboard_heap": "a homokkupac tömege",
+        "washboard_b": "a homok rugója",
+        "washboard_c": "a homok fékje",
+        "washboard_h": "az út magassága az áthaladás előtt",
+        "washboard_high": "a borda magassága völgytől taréjig",
+        "washboard_v": "sebesség"
+      }
+    }
+  }
+}

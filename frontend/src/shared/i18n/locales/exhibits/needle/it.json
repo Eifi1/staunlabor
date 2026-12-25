@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "needle": {
+      "at": {
+        "floor": "Un pavimento con righe parallele, tutte alla stessa distanza, e accanto una scatola di aghi lunghi esattamente quanto quella distanza. Lei lascia cadere una manciata di aghi e conta quanti stanno di traverso su una riga.",
+        "pi": "Divida il doppio del numero di aghi per il numero di quelli che attraversano una riga: ne esce circa 3,14, π, il numero del cerchio, anche se di cerchi non ce n’è da nessuna parte. Più aghi, più ci si avvicina, ma solo lentamente.",
+        "buffon": "La domanda è di Buffon. Nel 1733 chiese all’Accademia delle scienze di Parigi quanto è probabile che un ago, lasciato cadere su un pavimento di assi, finisca di traverso su una fessura tra due assi."
+      },
+      "view": "Il pavimento visto dall’alto: righe parallele e gli aghi caduti, a colori quelli che attraversano una riga",
+      "play": {
+        "title": "Lasciar cadere aghi",
+        "hint": "Lasci cadere un ago dopo l’altro, oppure dieci, cento, mille alla volta: ognuno cade a caso, posizione e direzione tratte dal valore iniziale del lancio. A colori: gli aghi di traverso su una riga. «Raccogliere» libera il pavimento per un nuovo lancio.",
+        "drop_one": "Far cadere un ago",
+        "drop_other": "Far cadere {{batch}} aghi",
+        "pick_up": "Raccogliere",
+        "caption": "Lancio {{run}}, visto dall’alto, schematico. A colori: gli aghi di traverso su una riga.",
+        "drawn": "Sono disegnati gli ultimi {{drawn}}.",
+        "waiting": "Il pavimento è vuoto. Lasci cadere degli aghi.",
+        "none_one": "{{needles}} ago, nessuno ancora di traverso su una riga.",
+        "none_other": "{{needles}} aghi, nessuno ancora di traverso su una riga.",
+        "status_one": "Da {{needles}} ago: π ≈ {{estimate}}.",
+        "status_other": "Da {{needles}} aghi: π ≈ {{estimate}}.",
+        "expected": "Tratteggiati nel grafico: π e, sopra e sotto, la dispersione attesa."
+      },
+      "figures": {
+        "needles": "Aghi N",
+        "crossings": "Incroci C",
+        "share": "Di traverso su una riga (%)",
+        "estimate": "Stima di π",
+        "expected_share": "Atteso di traverso P (%)",
+        "expected_spread": "Dispersione attesa ±σ"
+      },
+      "chart": {
+        "hint": "La stima di π dopo ogni ago, da dieci aghi in su, in funzione del numero di aghi (logaritmico). Quando la risposta è mostrata: π tratteggiato e, da entrambi i lati, la dispersione attesa, che si restringe con la radice del numero di aghi.",
+        "estimate": "Stima",
+        "pi": "π",
+        "upper": "π + σ",
+        "lower": "π − σ",
+        "needles": "Aghi N",
+        "value": "Stima di π",
+        "trick_hint": "Per cento aghi, in funzione della lunghezza dell’ago in distanze tra le righe: gli aghi di traverso su almeno una riga, e tutti gli incroci contati. Fino a una distanza coincidono; oltre, gli aghi di traverso si avvicinano a cento e gli incroci continuano a crescere con la lunghezza.",
+        "share": "Aghi di traverso su una riga",
+        "mean": "Incroci",
+        "per_needle": "Per 100 aghi",
+        "ratio": "Lunghezza dell’ago l/d"
+      },
+      "change": {
+        "title": "Cambiare gli aghi",
+        "hint": "Aghi più corti o più lunghi. Gli aghi restano dove sono caduti e si allungano o si accorciano attorno al loro centro: lo stesso lancio, con altri aghi.",
+        "ratio": "Lunghezza dell’ago l/d",
+        "ratio_hint": "La lunghezza dell’ago in distanze tra le righe: a 1 è lungo quanto la distanza tra le righe; un ago più lungo può attraversare più righe.",
+        "short": "L’ago è lungo {{ratio}} volte la distanza tra le righe: attraversa al massimo una riga.",
+        "long": "L’ago è lungo {{ratio}} volte la distanza tra le righe: può attraversare fino a {{most}} righe, e ogni incrocio conta."
+      },
+      "model": {
+        "intro": "Un ago sta di traverso su una riga quando il suo centro è abbastanza vicino a una: più vicino di metà della sua lunghezza per il seno del suo angolo con le righe. Il centro cade in un punto qualsiasi tra due righe e l’ago punta in una direzione qualsiasi, ognuna probabile quanto ogni altra.",
+        "buffon": "In media su ogni posizione e ogni direzione, questa è la probabilità che un ago non più lungo della distanza stia di traverso su una riga: per un ago lungo quanto la distanza 2/π, il 63,7 %, quasi due su tre.",
+        "estimate": "Al contrario: N aghi con C incroci danno π. Con aghi lunghi quanto la distanza, è il doppio degli aghi diviso per gli incroci.",
+        "long": "Un ago più lungo della distanza può attraversare più righe. Allora questa è la probabilità che ne attraversi almeno una (l’ago lungo di Buffon): l’83,7 % per un ago lungo il doppio della distanza.",
+        "mean": "Contando incrocio per incrocio, un ago di qualsiasi lunghezza attraversa in media tante righe: 1,27 al doppio della distanza. Per questo la pagina conta ogni incrocio, e per questo la stima vale anche per gli aghi lunghi (Barbier, 1860).",
+        "spread": "Gli incroci si disperdono come i lanci di una moneta, e così la stima: per aghi lunghi quanto la distanza di 2,37/√N, 0,24 dopo cento aghi, 0,075 dopo mille. È la dispersione al primo ordine; con pochi aghi la stima si disperde di più e in media sta sopra π."
+      },
+      "symbols": {
+        "P": "probabilità che un ago stia di traverso su una riga",
+        "l": "lunghezza dell’ago",
+        "d": "distanza tra le righe",
+        "N": "numero di aghi lanciati",
+        "C": "incroci contati: ogni riga attraversata da un ago",
+        "arccos": "arcocoseno: l’angolo il cui coseno è d/l",
+        "k_mean": "incroci per ago, in media",
+        "sigma": "dispersione attesa della stima dopo N aghi, una deviazione standard"
+      },
+      "computed": {
+        "system": "Qui nulla si muove secondo un’equazione differenziale: decide il caso, e la pagina conta. Ogni ago riceve il suo centro e la sua direzione da un generatore di numeri casuali con valore iniziale (Mulberry32, su numeri interi a 32 bit): lo stesso valore iniziale dà gli stessi aghi nel Suo browser, nel motore di calcolo della pagina e nei suoi test; «Raccogliere» prende il successivo.",
+        "direction": "La direzione non usa π: la pagina estrae un punto nel quadrato da −1 a 1 finché cade dentro il cerchio di raggio uno, e l’ago punta dove sta il punto. Così π esce dal conteggio senza essere stato messo nel lancio.",
+        "ab": "punto estratto a caso nel quadrato da −1 a 1, tenuto appena cade nel cerchio unitario",
+        "theta": "angolo dell’ago con le righe",
+        "count": "Un ago attraversa tante righe quanti sono i numeri interi tra le altezze delle sue due estremità, misurate in distanze tra le righe: nessuna, una o, per un ago lungo, più d’una.",
+        "k": "righe attraversate dall’ago",
+        "y": "altezza del centro dell’ago, in distanze tra le righe",
+        "h": "metà dell’estensione dell’ago trasversalmente alle righe, in distanze tra le righe",
+        "band": "La banda: gli incroci di un ago si disperdono di s; per un ago corto s² = P(1 − P), per uno lungo la pagina lo calcola intervallo di angoli per intervallo di angoli. La stima da N aghi si disperde allora di tanto, al primo ordine.",
+        "s": "dispersione degli incroci di un ago, una deviazione standard",
+        "check": "I test della pagina confrontano la s dell’ago lungo con una somma su duecentomila angoli e con centomila aghi, e gli aghi di un lancio, ago per ago, con quelli del motore di calcolo. Calcolato nel Suo browser, con le stesse formule del motore di calcolo della pagina.",
+        "left_out": "Tralasciato: aghi che rimbalzano, rotolano o cadono uno sull’altro; righe con una larghezza propria; una mano che non lancia a caso. Il disegno taglia gli aghi al bordo del pavimento; il conteggio no."
+      },
+      "sweet": {
+        "ring": "Il trucco: pieghi un ago in un anello largo quanto la distanza tra le righe. Ovunque cada, attraversa le righe esattamente due volte, e la sua lunghezza è π·d. Un ago dritto conta i suoi incroci pezzo per pezzo, ogni pezzo con la stessa probabilità di attraversare di ogni altro, quindi gli incroci crescono con la lunghezza: due per π·d, 2l/(πd) per un ago di lunghezza l. Ecco da dove viene il π.",
+        "slow": "E perché è così lento: gli incroci si disperdono della radice del loro numero, quindi la dispersione si riduce solo con la radice del numero di aghi. Ogni cifra in più di π costa cento volte gli aghi: la dispersione è 0,24 dopo cento aghi, 0,024 dopo diecimila.",
+        "lazzarini": "Nel 1901 Mario Lazzarini riferì di 3408 aghi, lunghi 5/6 della distanza, e 1808 incroci: π ≈ 355/113 = 3,1415929, sbagliato solo alla settima cifra decimale. Aghi onesti di quel tipo si disperdono di 0,051 a 3408; i suoi caddero 190 000 volte più vicino. 3408 è 213 × 16: solo con un multiplo di 213 può uscire 355/113; molto probabilmente si fermò quando uscì, se mai lanciò. Avvicinarsi tanto onestamente richiederebbe circa 120 000 miliardi di aghi.",
+        "guess": "Il 355/113 di Lazzarini",
+        "spread": "Dispersione a 3408 aghi ±σ",
+        "miss": "La sua distanza da π"
+      }
+    },
+    "checks": {
+      "cases": {
+        "needle": {
+          "buffon": {
+            "title": "Aghi lunghi quanto la distanza",
+            "setting": "Gli aghi della mostra, lunghi quanto la distanza tra le righe: 100 000, dal valore iniziale 1777.",
+            "reads": "Un ago non più lungo della distanza d (t nella fonte) sta di traverso su una riga con la probabilità p = (2/π)·(l/d); per l = d è 2/π = 0,63662.",
+            "why": "Verifica gli aghi che la pagina fa cadere, i loro centri, direzioni e incroci tutti insieme: 63 691 dei 100 000 stanno di traverso su una riga, una quota di 0,63691, lo 0,05 % sopra 2/π. Un generatore che preferisse una direzione, o un incrocio contato male, fallirebbe qui.",
+            "step": "La fonte dà la probabilità p. Quanti di N aghi stanno di traverso su una riga segue una distribuzione binomiale di varianza N·p·(1 − p), quindi la quota si disperde di √(p(1 − p)/N) = 0,0015 attorno a p. Ne sono ammesse tre, lo 0,72 % di p: un lancio cade più lontano solo circa tre volte su mille."
+          },
+          "long": {
+            "title": "Aghi lunghi il doppio",
+            "setting": "Aghi lunghi il doppio della distanza, gli stessi 100 000 dal valore iniziale 1777.",
+            "reads": "Un ago più lungo della distanza sta di traverso su almeno una riga con la probabilità P = (2/π)·arccos(d/l) + (2/π)·(l/d)·(1 − √(1 − (d/l)²)); per l = 2d è 2/3 + (4/π)·(1 − √3/2) = 0,83725.",
+            "why": "Verifica gli aghi lunghi, che possono attraversare due righe: 83 730 dei 100 000 stanno di traverso su almeno una, lo 0,006 % di scarto. La cifra della pagina usa la prima forma della fonte, con l’arcoseno; la verifica calcola la seconda, con l’arcocoseno.",
+            "step": "Come per gli aghi lunghi quanto la distanza: che un ago stia di traverso su almeno una riga è un sì o un no con probabilità P, quindi la quota di N aghi si disperde di √(P(1 − P)/N). Ne sono ammesse tre, lo 0,42 % di P."
+          },
+          "noodle": {
+            "title": "Ogni incrocio contato",
+            "setting": "Aghi lunghi il doppio della distanza, gli stessi 100 000 dal valore iniziale 1777; conta ogni riga che un ago attraversa.",
+            "reads": "Contando incrocio per incrocio, un ago di lunghezza ℓ, dritto o piegato (uno spaghetto), attraversa in media 2ℓ/(πD) righe, per qualsiasi lunghezza; per ℓ = 2D è 4/π = 1,27324.",
+            "why": "È ciò che permette alla pagina di stimare π anche con aghi lunghi: 127 350 incroci da 100 000 aghi, 1,2735 per ago, lo 0,02 % di scarto.",
+            "step": "Un ago lungo il doppio della distanza si estende trasversalmente alle righe al massimo per due distanze, quindi attraversa nessuna, una o due righe (tre solo su un insieme senza estensione). Il quadrato del suo numero è allora al massimo il doppio del numero, e la sua varianza al massimo 2μ − μ² = 0,925, con μ = 4/π. La media di N aghi si disperde di σ/√N; ne sono ammesse tre, lo 0,72 % di μ."
+          },
+          "lazzarini": {
+            "title": "Il 355/113 di Lazzarini",
+            "setting": "Aghi lunghi 5/6 della distanza, 3408, come riferì Lazzarini nel 1901.",
+            "reads": "Con aghi di 5/6 della distanza, n aghi e x incroci danno π ≈ (5/3)·n/x. Per riferire 355/113 gli servivano x = 113·n/213 incroci: con n = 3408 = 213 × 16, x = 1808.",
+            "why": "Verifica la stima della pagina, 2lN/(dC), con quella della fonte: 2 · (5/6) · 3408/1808 = 355/113 = 3,1415929, fino all’ultima cifra. «Impostare» fa cadere 3408 aghi di quella lunghezza dal valore iniziale della pagina; non cadono su 1808."
+          },
+          "spread": {
+            "title": "Quanto si disperdono gli aghi di Lazzarini",
+            "setting": "Aghi lunghi 5/6 della distanza, 3408.",
+            "reads": "La stima di 1/π da n aghi di lunghezza L < 1 su assi di larghezza 1, N_n/(2Ln), ha l’errore quadratico medio (π − 2L)/(2Lnπ²); la stima di π ne è il reciproco.",
+            "why": "Verifica la banda che disegna la pagina: una dispersione da ciascun lato di π, 0,0506 per i 3408 aghi di Lazzarini, la stessa con la varianza degli incroci di un ago della pagina e con la fonte, a meno di arrotondamenti. Il suo 355/113 sta a 2,7·10⁻⁷ da π, 190 000 volte più vicino.",
+            "step": "Il reciproco: per f = a·A^b la dispersione è σ_f ≈ |f·b·σ_A/A|; con b = −1, f = π e A = 1/π si ha σ_f = π²·σ_A = π·√((π − 2L)/(2Ln)) = 0,0506. Vale al primo ordine: a cento aghi la stima si disperde il 3 % in più, a mille lo 0,3 %; a 3408 la banda è abbastanza vicina."
+          },
+          "scatter": {
+            "title": "Serie di dieci aghi",
+            "setting": "I 100 000 aghi della mostra dal valore iniziale 1777, divisi in 10 000 serie da dieci.",
+            "reads": "Quanti di n aghi stanno di traverso su una riga segue una distribuzione binomiale: la sua varianza è n·p·(1 − p), per dieci aghi lunghi quanto la distanza 2,3134.",
+            "why": "Verifica che gli aghi cadano indipendentemente l’uno dall’altro, su cui poggia la banda: aghi che si ammassassero o si alternassero si disperderebbero diversamente da serie a serie. La varianza delle serie è 2,3541, l’1,8 % in più.",
+            "step": "Una varianza misurata su M serie si disperde a sua volta: Var[S²] = (σ⁴/M)·(κ − 1 + 2/(M − 1)), con la curtosi della distribuzione binomiale κ = 3 + (1 − 6pq)/(npq) = 2,83 per dieci aghi. Ne sono ammesse tre deviazioni standard, il 4,06 % di σ²."
+          }
+        }
+      },
+      "symbols": {
+        "needle_p": "probabilità che un ago stia di traverso su una riga",
+        "needle_l": "lunghezza dell’ago",
+        "needle_d": "distanza tra le righe (t nella fonte)",
+        "needle_N": "numero di aghi",
+        "needle_sigma_p": "dispersione della quota di traverso, un errore standard",
+        "needle_P": "probabilità che un ago lungo stia di traverso su almeno una riga",
+        "needle_mu": "incroci per ago, in media",
+        "needle_sigma_mu": "dispersione degli incroci medi, un errore standard",
+        "needle_n": "aghi lanciati",
+        "needle_x": "incroci tra questi",
+        "needle_Nn": "incroci tra n aghi",
+        "needle_L": "lunghezza dell’ago, in larghezze di asse",
+        "needle_sigma_pi": "dispersione della stima di π",
+        "needle_sigma_inv": "dispersione della stima di 1/π",
+        "needle_sigma2": "varianza degli aghi di traverso, in una serie",
+        "needle_run": "aghi per serie",
+        "needle_q": "probabilità che un ago non attraversi nessuna riga, 1 − p",
+        "needle_S2": "varianza misurata sulle serie",
+        "needle_M": "numero di serie",
+        "needle_kappa": "curtosi della distribuzione binomiale"
+      }
+    }
+  }
+}

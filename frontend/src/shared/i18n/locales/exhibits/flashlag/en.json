@@ -1,0 +1,192 @@
+{
+  "experiments": {
+    "flashlag": {
+      "at": {
+        "look": "In the dark a bright bar goes by. Halfway along, a second one flashes below it, for a single picture of your screen. Look at the cross meanwhile and do not follow the bar.",
+        "find": "The first time, both stand exactly one above the other. Most people see the bar a little ahead all the same. Say after each pass whether the flash was to the left or to the right of the bar. The next flash is then moved forward or back, until both stand level for you.",
+        "own": "This is how you measure your own lag, in thousandths of a second. Then let the bar stop or turn round at the flash and measure again. Your answers stay on this page and are neither stored nor sent."
+      },
+      "view_scene": "A dark field: at the top the bar going by, under it the flash, at the bottom a cross to look at",
+      "view_chart": "How far ahead of the bar the flash was put in each pass, with the answers and the result",
+      "view_expected": "How far ahead of the flash the bar should seem: three explanations, the measurement of 2000 and your own result, one below the other",
+      "view_trick": "Four bars that go on, stop, turn round or only start: what was seen and what three explanations expect",
+      "chart": {
+        "behind": "flash behind the bar",
+        "ahead": "flash ahead of the bar",
+        "found": "result: level for you",
+        "axis": "pass",
+        "caption": "How many milliseconds the flash was ahead of the bar. Each dot is a pass. “Ahead” and “behind” count in the direction in which the bar went up to the flash."
+      },
+      "expected": {
+        "foreseen": "Foreseen",
+        "sooner": "Seen sooner",
+        "averaged": "Averaged afterwards",
+        "measured": "Measured in 2000",
+        "you": "Your result",
+        "model": "The model's result",
+        "back": "bar back",
+        "ahead": "bar ahead",
+        "caption": "By this many milliseconds the bar seems ahead of the flash or back from it. In 2000 a ring going round in a circle was used, not this bar: compare the direction, not the length. A dash means there is no number."
+      },
+      "trick": {
+        "on": "goes on",
+        "stops": "stops",
+        "turns": "turns",
+        "starts": "only starts",
+        "seen": "As seen (2000)",
+        "foreseen": "Foreseen",
+        "sooner": "Seen sooner",
+        "averaged": "Averaged afterwards",
+        "caption": "Arrow to the right: the bar seems ahead. Dot: level. Arrow to the left: back. A frame marks what contradicts the measurement of 2000."
+      },
+      "run": {
+        "title": "Measure your lag",
+        "hint": "Start, look at the cross and answer after each pass. A run takes about 15 answers.",
+        "start": "Start measuring",
+        "stop": "Stop",
+        "again": "Show it again",
+        "model": "Let the model answer",
+        "answers": "Where was the flash?",
+        "left": "Flash left",
+        "right": "Flash right",
+        "after": "After the flash the bar",
+        "afters": {
+          "on": "goes on",
+          "stops": "stops",
+          "turns": "turns round",
+          "starts": "only starts"
+        },
+        "caption": "The bar at the top, the flash below it. While nothing runs, both stand level. The bar comes from the left and from the right in turn.",
+        "safety": "Each pass has one single flash, small and short, and a second goes by before it. You can stop at any time.",
+        "speed": "Speed of the bar",
+        "speed_hint": "In percent of the picture's width a second. At twice the speed the distance doubles, while in the model the time stays the same.",
+        "change": "It stops or turns after",
+        "change_hint": "This long it still goes on after the flash. The mark at 26 ms is the turn that left no lag in 2000.",
+        "status": {
+          "idle": "Nothing measured yet. Start and look at the cross.",
+          "stopped": "Stopped. Your answers stay until you begin anew.",
+          "look": "Pass {{n}}: look at the cross.",
+          "ask": "Was the flash to the left or to the right of the bar?",
+          "you": "Your result:",
+          "model": "The model's result:",
+          "ahead": "The bar seemed {{ms}} ms ahead of the flash. That is {{pct}} % of the picture's width.",
+          "level": "A difference of {{ms}} ms, {{pct}} % of the picture's width. This close to zero a single run cannot tell it from level.",
+          "back": "The bar seemed {{ms}} ms back from the flash. That is {{pct}} % of the picture's width."
+        }
+      },
+      "play": {
+        "title": "Three explanations for the same bar",
+        "hint": "Choose above what the bar does after the flash, and read here what the three explanations expect.",
+        "lag": "Lag T of the explanations",
+        "lag_hint": "One number for all three. The marks are measured values: 15, 60 and 69 ms, each with a different display.",
+        "scatter": "Scatter of an impression σ",
+        "scatter_hint": "This far one impression lies beside the next. The 40 ms are chosen by one monkey's answers and count for the model only.",
+        "tiles": "How far ahead the bar should seem, in percent of the picture's width, and three more numbers",
+        "foreseen_tile": "Foreseen",
+        "sooner_tile": "Seen sooner",
+        "averaged_tile": "Averaged afterwards",
+        "window_tile": "Averaged over",
+        "level_tile": "Turn that leaves no lag in the average",
+        "behind_tile": "Level, but called “behind”",
+        "afters": {
+          "on": "The bar goes on.",
+          "stops": "The bar stops.",
+          "turns": "The bar turns round.",
+          "starts": "The bar only starts with the flash."
+        },
+        "status": {
+          "same": "Here all three expect the same: {{ms}} ms.",
+          "apart": "Here the three explanations part, by up to {{ms}} ms."
+        }
+      },
+      "model": {
+        "intro": "Where is the bar t milliseconds after the flash? The way is counted as a time here: w is the place where it would be after w milliseconds of steady going. At the flash w is zero. Three explanations each read something else from this way.",
+        "way": "Up to the change the bar goes steadily. After it the second line holds if it stops, the third if it turns.",
+        "foreseen": "Foreseen (Romi Nijhawan, 1994): time goes by until a picture has been processed, and the brain works out where the bar is by T ahead. It knows only the motion before the flash. What happens afterwards changes nothing. If the bar only starts with the flash, there is nothing to work out ahead, and F is zero.",
+        "sooner": "Seen sooner: the flash takes T longer than the bar to be seen. So it is compared with the place where the bar really is T later. A bar that only appears with the flash is as new as the flash. By Eagleman and Sejnowski's argument it takes just as long, and S is zero.",
+        "averaged": "Averaged afterwards (David Eagleman and Terrence Sejnowski, 2000): what one believes to see at the flash is made from the places that come after it. The window is 2T long here, and every moment in it counts alike. The equal weight is a simplification of this page.",
+        "measured": "Eagleman and Sejnowski had five people watch a ring that went round at 360° a second. If it went on, the flash had to stand 5.39° ahead of it for both to seem level. If it stopped, it was −0.36°, so no lag. If it turned round, it was −6.47°. In a further experiment with six people it turned 26 ms after the flash: then too the lag was almost gone. In the model with a window of 80 ms that happens at 23 ms.",
+        "size": "As a time, 5.39° are only 15 ms. Other experiments give far more: 60 ms with Hine, White and Chappell (2003), 69 ms for eleven people with bars as here (Wang, Reynaud and Hess, 2021). With a window of 80 ms the averaging gives 40 ms, too much for the ring and too little for the bars. How large the lag is depends on the display and on the person.",
+        "open": "The dispute is not settled. Hinze Hogendoorn argued in 2020 that seeing does work ahead and corrects itself when things turn out differently. With Khoei, Masson and Perrinet (2017) the forecast counts only as far as it is certain, and then no lag is left at the stop either. In the visual cortex of monkeys moving bars were answered sooner than flashed ones in 2018, which speaks for the second explanation. Several causes may also act at once."
+      },
+      "computed": {
+        "stairs": "Your run is a staircase. If you say the flash was behind the bar, the next one moves forward, otherwise back: by 40 ms at first, by 20 ms after the first turn. It ends after the eighth turn. The result is the mean of the last six turns. If the model answers for you, it says “behind” with this chance:",
+        "chance": "A is the lag from the averaging, s the lead of the flash. If the two are equal, the model says “behind” half the time.",
+        "run": "Every impression scatters, and so does the result. With a scatter of 40 ms the model needs 15 answers on average, and two runs in three lie within 15 ms of the true value. So two results may differ by more than 20 ms without its meaning anything. The 40 ms come from a monkey: with level bars it said “behind” in about 65 cases of 100.",
+        "screen": "In every picture the bar stands where it belongs at that time, and the flash is placed for the picture in which it first appears. A screen with 60 pictures a second shows it in a single one, for 17 ms. Stopping and turning can be seen to within one such picture.",
+        "left_out": "Left out are the brightness and length of the flash, attention, and the distance from where one looks. When the eye followed the moving thing, a ring there, the lag disappeared in an experiment of 2001. Hence the cross."
+      },
+      "sweet": {
+        "after": "All three explanations fit as long as the bar goes on. They can only be told apart when it does something else after the flash, or only starts with it. Whether it goes on, stops or turns round, the way up to the flash is the same. If the picture were finished at the flash, the rest should not matter. But it did: if the ring stopped, the lag was gone. If it turned round, the lag pointed in the new direction.",
+        "now": "So do we see where a thing is now? Not reliably. Signals from the eye take time in the brain; according to Subramaniyan and others (2013) they can need more than 100 ms to reach the higher stages. A car at 70 km/h goes almost two metres in 100 ms. According to Eagleman and Sejnowski, seeing waits for about 80 ms and then settles what was there at the flash. Their experiment speaks against simply working ahead. Whether their own explanation is right is open.",
+        "phi": "Here too the later makes the earlier, between two lights that stand still:"
+      },
+      "symbols": {
+        "w": "place of the bar, as a time of its going",
+        "t": "time after the flash",
+        "tc": "moment at which it stops or turns",
+        "T": "lag, one number for all three",
+        "F": "lead if foreseen",
+        "S": "lead if seen sooner",
+        "A": "lead if averaged afterwards",
+        "P": "chance of “behind”",
+        "Phi": "sum of the normal distribution up to this value",
+        "s": "lead of the flash",
+        "sigma": "scatter of an impression"
+      }
+    },
+    "checks": {
+      "cases": {
+        "flashlag": {
+          "slower": {
+            "title": "Half as fast, the same time",
+            "setting": "The bar goes on at half the speed, the lag is 15 ms, as the fast ring gave it. What is checked is the line “Averaged afterwards”.",
+            "reads": "Eagleman and Sejnowski (2000): at 180° a second it was 3.3° ± 1.3°, that is 18.3 ms.",
+            "why": "Checks that the lag is a time and the distance grows with the speed. The measurement is uncertain by 1.3 in 3.3°, so 40 % deviation is allowed."
+          },
+          "stopped": {
+            "title": "If it stops, the lag is gone",
+            "setting": "The bar stops at the flash. What is checked is the line “Averaged afterwards”.",
+            "reads": "Eagleman and Sejnowski (2000): ring and flash seemed level when they were (−0.36° ± 0.27°).",
+            "why": "Tells the explanations apart: only the foreseen place would keep a lag here."
+          },
+          "turned": {
+            "title": "If it turns, the lag turns",
+            "setting": "The bar turns round at the flash, the lag is 15 ms. What is checked is the line “Averaged afterwards”.",
+            "reads": "Eagleman and Sejnowski (2000): −6.47° ± 0.8° at 360° a second, that is −18.0 ms.",
+            "why": "Checks the sign and the size. Both measurements, 5.39° and 6.47°, are uncertain, together by 21 %."
+          },
+          "cancelled": {
+            "title": "A turn after 26 ms",
+            "setting": "The bar turns round 26 ms after the flash, the window is 80 ms long. What is checked is the tile “Turn that leaves no lag in the average”.",
+            "reads": "Eagleman and Sejnowski (2000): if the ring turns after 26 ms, the lag is practically cancelled; the averaging takes about 80 ms.",
+            "why": "Checks the window independently of the size of the lag. The ring turned in steps of 13 ms, and half a step is a quarter of 26 ms."
+          },
+          "aligned": {
+            "title": "Level, and yet “behind”",
+            "setting": "The lag is 15.5 ms, the scatter 40 ms. What is checked is the tile “Level, but called ‘behind’”.",
+            "reads": "Subramaniyan and others (2013): with level bars a monkey reported the flash as lagging in about 65 % of cases; its lag was 0.31° at 20° a second.",
+            "why": "Checks the chance of an answer. The scatter of 40 ms is chosen by this value."
+          },
+          "way": {
+            "title": "From the lag to the distance",
+            "setting": "The bar goes at 18 % of the picture's width a second, the lag is 68.9 ms. What is checked is the tile “Averaged afterwards”.",
+            "reads": "Wang, Reynaud and Hess (2021): bars at 18° a second, a mean lag of 68.9 ms at full contrast with the dominant eye.",
+            "why": "Checks the step from time to distance, which the page gives in the picture's width.",
+            "step": "Speed times time: 18 a second times 0.0689 seconds is 1.24. In that experiment they would be degrees, here percent of the picture's width."
+          }
+        }
+      },
+      "symbols": {
+        "flashlag_T": "lag",
+        "flashlag_A": "lead if averaged afterwards",
+        "flashlag_tc": "moment of the change after the flash",
+        "flashlag_P": "chance of “behind”",
+        "flashlag_Phi": "sum of the normal distribution up to this value",
+        "flashlag_sigma": "scatter of an impression",
+        "flashlag_d": "lead as a distance, in percent of the picture's width",
+        "flashlag_v": "speed of the bar"
+      }
+    }
+  }
+}

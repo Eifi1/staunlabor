@@ -15,7 +15,7 @@ groove's ``r_c = √(r² − (w/2)²)`` is stated by no source read: the case is
 precision "was consistent with Galileo's report", which no number here rests on.
 
 There is no time loop: the page draws the browser port (``simulate/ramp.ts``),
-held to this engine by ``engine-cases.json``, and what is measured here is the
+held to this engine by ``simulate/cases``, and what is measured here is the
 engine the port copies: :func:`rings`, :func:`place_m`,
 :func:`acceleration_m_s2` and :func:`intervals_s`.
 """

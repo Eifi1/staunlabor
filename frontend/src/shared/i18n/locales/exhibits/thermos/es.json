@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "thermos": {
+      "at": {
+        "flask": "Una botella de vidrio dentro de otra, fundidas entre sí por el cuello. Dentro hay té, echado a 95 °C; al principio el reloj marca seis horas después. Fuera está la habitación.",
+        "gap": "Entre los vidrios hay un hueco de 5 mm. Puede vaciarlo con una bomba y puede platear sus paredes.",
+        "you": "¿Basta con una de las dos cosas? Pruébelas por separado y luego juntas. Después eche agua fría."
+      },
+      "view_scene": "La botella en corte con los tres caminos del calor y, al lado, la temperatura de la bebida durante un día",
+      "view_trick": "La temperatura del té tras seis horas según la presión del aire en el hueco, con vidrio desnudo y plateado",
+      "scene": {
+        "radiation": "Radiación: {{n}} W",
+        "gas": "Aire del hueco: {{n}} W",
+        "neck": "Cuello y tapón: {{n}} W",
+        "total": "En total: {{n}} W"
+      },
+      "chart": {
+        "axis_t": "Horas desde el llenado",
+        "bare": "Aire y vidrio desnudo",
+        "empty": "solo vacío",
+        "silver": "solo plateado",
+        "both": "vacío y plateado",
+        "yours": "su botella"
+      },
+      "trick": {
+        "axis_temp": "Té tras 6 horas (°C)",
+        "axis_p": "Presión del aire en el hueco (Pa), más vacío a la derecha",
+        "silver": "plateado",
+        "glass": "vidrio desnudo",
+        "caption": "A la izquierda el hueco está lleno de aire; en el extremo derecho queda una cienmillonésima parte. De una marca a la siguiente sale el 99 % del resto."
+      },
+      "play": {
+        "title": "Cerrar tres caminos",
+        "hint": "Deje entrar aire en el hueco o quite la plata. La curva muestra siempre el día entero desde el llenado; el punto, la hora.",
+        "caption": "Las flechas muestran adónde va el calor; cuanto más anchas, más. Los puntos del hueco son aire; la capa gris, plata. A la derecha, el mismo contenido en cuatro botellas; la línea horizontal pálida es la habitación.",
+        "empty": "Hueco vaciado",
+        "silvered": "Paredes plateadas",
+        "pour_cold": "Agua fría",
+        "pour_hot": "Té caliente",
+        "drink": "Bebida al llenar",
+        "drink_hint": "Las marcas: 4 °C de la nevera y 95 °C, recién hervido.",
+        "room": "Habitación",
+        "pressure": "Presión del aire en el hueco",
+        "pressure_hint": "A la derecha, la presión del aire que nos rodea; en el extremo izquierdo, una cienmillonésima parte.",
+        "neck": "Cuello y tapón",
+        "neck_hint": "Cuánto calor pasa de largo del hueco por cada grado de diferencia. La marca, 35 mW/K, corresponde a un buen termo de tienda.",
+        "six": "Tras 6 horas",
+        "day": "Tras 24 horas",
+        "flow": "Flujo de calor al llenar",
+        "wall": "Pared exterior al llenar",
+        "status": {
+          "same": "La bebida y la habitación están a la misma temperatura: no fluye calor.",
+          "out": {
+            "radiation": "Lo que más calor saca es la radiación a través del hueco: {{share}} %.",
+            "gas": "Lo que más calor saca es el aire del hueco: {{share}} %.",
+            "neck": "Lo que más calor saca es el camino que rodea el hueco, por cuello y tapón: {{share}} %."
+          },
+          "in": {
+            "radiation": "Lo que más calor mete es la radiación a través del hueco: {{share}} %.",
+            "gas": "Lo que más calor mete es el aire del hueco: {{share}} %.",
+            "neck": "Lo que más calor mete es el camino que rodea el hueco, por cuello y tapón: {{share}} %."
+          }
+        }
+      },
+      "model": {
+        "intro": "El calor fluye de lo caliente a lo frío. De esta botella puede salir por tres caminos: por el aire del hueco, como radiación a través del hueco y rodeándolo, por el cuello y el tapón.",
+        "gas": "El aire conduce el calor de pared a pared. El denominador tiene en cuenta lo enrarecido que está: solo crece mucho cuando casi no queda aire. Es una fórmula aproximada de Lasance.",
+        "gas_numbers": "Menos moléculas llevan menos calor, pero vuelan más lejos antes de chocar. Ambas cosas se compensan. Sin el 99 % del aire, el resto conduce todavía más del 99 % de lo que conducía. Solo cuando una molécula llega a la otra pared sin chocar cuenta cada una que falta. Con una cienmilésima del aire, 1 Pa, vuela 6,5 mm de media, más que el hueco: entonces conduce aún el 18 %.",
+        "convection": "En este hueco el aire apenas puede circular: es demasiado estrecho. Calculamos sin corrientes.",
+        "radiation": "Toda pared irradia calor, incluso a través de la nada. Dos paredes iguales intercambian menos cuanto menor es su emisividad ε.",
+        "radiation_numbers": "El vidrio irradia casi tanto como es posible: ε = 0,91. La plata pulida tiene 0,02. A temperaturas iguales, las paredes plateadas dejan pasar 83 veces menos.",
+        "camera": "Lo poco que irradia el metal pulido se ve también aquí:",
+        "neck": "El tercer camino rodea el hueco. Aquí calculamos con un solo número G para cuello y tapón.",
+        "neck_numbers": "Recién llena, la botella completa pierde 2,9 W. De ellos, 2,6 W salen por cuello y tapón, nueve décimas partes. Con G el doble, el té está a 69 °C tras seis horas, en vez de a 80. Si por ahí no saliera nada, estaría a 93 °C.",
+        "cold": "La botella no sabe si debe mantener caliente o frío. Solo frena el calor, en ambos sentidos. El agua a 4 °C está a 7 °C tras seis horas y a 13 °C tras un día. Para entonces, té y agua han recorrido casi la misma parte del camino hasta la temperatura de la habitación: 59 y 58 %.",
+        "dewar": "El químico y físico James Dewar construyó recipientes así para el oxígeno líquido. En 1893 informó: en alto vacío se evapora solo una quinta parte de lo que se evapora en aire. Con plata en el vidrio se evapora aún bastante menos.",
+        "mug": "Y así se enfría el café en una taza abierta:"
+      },
+      "symbols": {
+        "PL": "flujo de calor por el aire del hueco",
+        "A": "área de la pared interior: 0,0500 m²",
+        "k0": "conductividad térmica del aire denso: 0,0262",
+        "d": "anchura del hueco: 5 mm",
+        "T": "temperatura de la bebida, absoluta",
+        "Tw": "temperatura de la pared exterior, absoluta",
+        "C": "constante de la aproximación: 7,6 · 10⁻⁵",
+        "TL": "temperatura del aire, tomada como 300 K",
+        "p": "presión del aire en el hueco",
+        "PS": "flujo de calor por radiación",
+        "sigma": "constante de Stefan-Boltzmann: 5,67 · 10⁻⁸",
+        "eps": "emisividad de ambas paredes: 1 irradia lo máximo posible",
+        "PH": "flujo de calor por cuello y tapón",
+        "G": "lo que dejan pasar cuello y tapón: 0,035",
+        "Ta": "temperatura de la habitación, absoluta",
+        "m": "masa de la bebida: 0,9 kg",
+        "c": "capacidad calorífica del agua: 4184",
+        "t": "tiempo desde el llenado",
+        "h": "paso de la pared exterior al aire de la habitación: 10, supuesto"
+      },
+      "computed": {
+        "wall": "Lo que cruza el hueco, la pared exterior tiene que cederlo a la habitación. Se calienta justo hasta que ambas cosas se igualan. Sin vacío ni plata son 63 °C al principio; con ambos, 21 °C.",
+        "cooling": "Los tres flujos juntos enfrían la bebida, o la calientan. Lo calculamos en pasos de cinco minutos con el método de Runge y Kutta.",
+        "fitted": "El número G del cuello y el tapón no está calculado, sino ajustado. El fabricante Thermos promete para una botella de acero de 0,9 l: el agua a 95 °C sigue tras seis horas, en una habitación a 20 °C, a 80 °C como mínimo. Con 35 mW/K nuestra botella llega justo a eso. Así, este número encierra todo lo demás que pierde aquella botella. Para agua a 4 °C promete 9 °C como máximo; con el mismo número obtenemos 7 °C.",
+        "left_out": "Se omiten el grosor y el calor de las paredes, la curvatura del hueco, las capas en la bebida, abrir y servir, y el vapor. El té se calcula como agua."
+      },
+      "sweet": {
+        "answer": "En este modelo, con un hueco de 5 mm, el vacío solo sube el té, tras seis horas, de 33 a 40 °C; la plata sola, a 43 °C. Ambas cosas juntas: 80 °C, y aún 51 °C tras un día. Cuál ayuda más por separado depende del hueco: con 3 mm, la plata sola llegaría a solo 36 °C y el vacío solo seguiría en 40 °C. Los caminos van en paralelo. Si se cierra solo uno, el calor pasa por el otro, y más que antes. Solo cuando ambos están cerrados queda casi únicamente el cuello.",
+        "pump": "Y medio vacío no basta. Si se saca el 99 % del aire de la botella plateada, se queda en 43 °C. El hueco debe estar tan vacío que las moléculas ya casi no se encuentren entre sí, sino solo con las paredes. Con una cienmilésima del aire son 67 °C; con una millonésima, 78 °C."
+      }
+    },
+    "checks": {
+      "cases": {
+        "thermos": {
+          "silver": {
+            "title": "Entre paredes plateadas: 0,31 W",
+            "setting": "95 °C en una habitación a 20 °C, hueco vaciado y plateado: el inicio de la página.",
+            "reads": "Dos paredes grandes, una frente a otra, intercambian radiación. Cuanto menor es ε, menos.",
+            "why": "Comprueba la plata. A mano, 0,313 W al llenar, con los 20,6 °C de la pared exterior que calcula la página."
+          },
+          "glass": {
+            "title": "Entre paredes de vidrio desnudo: 16,6 W",
+            "setting": "Vaciado, pero sin plata; lo demás como al inicio.",
+            "reads": "La misma fórmula con la emisividad del vidrio, 0,91.",
+            "why": "Comprueba que el vacío solo no detiene la radiación. A mano, 16,6 W al llenar, con los 53,2 °C de la pared exterior que calcula la página."
+          },
+          "thin": {
+            "title": "El aire enrarecido conduce aún el 31 %",
+            "setting": "2 Pa de aire en el hueco plateado.",
+            "reads": "Solo importa la presión por la anchura del hueco. La lista da 0,00800 en vez de 0,0260 W/(m·K) para 1 mm a 10,1 Pa; es lo mismo que 5 mm a 2,03 Pa.",
+            "why": "La lista se calculó con la misma fórmula aproximada: se comprueba que la página la aplica bien, no el aire mismo. A mano: 0,00800/0,0260 = 30,8 %."
+          },
+          "promise": {
+            "title": "Aún 80 °C tras seis horas",
+            "setting": "95 °C en una habitación a 20 °C, hueco vaciado y plateado: el inicio de la página.",
+            "reads": "El fabricante promete al menos 80 °C para una botella de acero de 0,9 l.",
+            "why": "No es una prueba independiente: el valor de cuello y tapón se eligió para que salga esto. Redondeado a 35 mW/K son 79,9 °C."
+          },
+          "cold": {
+            "title": "Agua fría: 7 °C tras seis horas",
+            "setting": "Agua a 4 °C; lo demás como al inicio.",
+            "reads": "La ley de enfriamiento de Newton, aquí para calentarse. El fabricante promete 9 °C como máximo.",
+            "why": "Comprueba el otro sentido con el mismo número para cuello y tapón. A mano, 7,1 °C.",
+            "step": "Ninguna fuente da este valor. Con diferencias pequeñas, también la radiación crece con la diferencia: 4·σ·T³ por grado. Así basta una sola tasa K."
+          },
+          "day": {
+            "title": "Aún 51 °C tras un día",
+            "setting": "95 °C en una habitación a 20 °C, hueco vaciado y plateado: el inicio de la página.",
+            "reads": "El mismo camino con una sola tasa, durante 24 horas.",
+            "why": "Comprueba el día entero en pasos de cinco minutos. A mano, 50,9 °C; en la página, 50,8 °C.",
+            "step": "T̄ es el punto medio entre la habitación y el té hacia la mitad del tiempo, 68 °C. Aquí la radiación importa tan poco que apenas influye."
+          }
+        }
+      },
+      "symbols": {
+        "thermos_PS": "flujo de calor por radiación",
+        "thermos_A": "área de la pared interior: 0,0500 m²",
+        "thermos_sigma": "constante de Stefan-Boltzmann: 5,67 · 10⁻⁸",
+        "thermos_T": "temperatura de la bebida, absoluta",
+        "thermos_Tw": "temperatura de la pared exterior, absoluta",
+        "thermos_eps": "emisividad de ambas paredes: 1 irradia lo máximo posible",
+        "thermos_k0": "conductividad térmica del aire denso: 0,0262",
+        "thermos_C": "constante de la aproximación: 7,6 · 10⁻⁵",
+        "thermos_TL": "temperatura del aire, tomada como 300 K",
+        "thermos_p": "presión del aire en el hueco",
+        "thermos_d": "anchura del hueco: 5 mm",
+        "thermos_m": "masa de la bebida: 0,9 kg",
+        "thermos_c": "capacidad calorífica del agua: 4184",
+        "thermos_t": "tiempo desde el llenado",
+        "thermos_PL": "flujo de calor por el aire del hueco",
+        "thermos_PH": "flujo de calor por cuello y tapón",
+        "thermos_Ta": "temperatura de la habitación, absoluta",
+        "thermos_G": "lo que dejan pasar cuello y tapón: 0,035",
+        "thermos_k": "conductividad térmica del aire enrarecido",
+        "thermos_T0": "temperatura al llenar, absoluta",
+        "thermos_K": "lo que dejan pasar todos los caminos juntos",
+        "thermos_Tm": "temperatura media de bebida y habitación, absoluta"
+      }
+    }
+  }
+}

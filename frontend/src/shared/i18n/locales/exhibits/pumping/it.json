@@ -1,0 +1,189 @@
+{
+  "experiments": {
+    "pumping": {
+      "at": {
+        "rope": "Un pesante peso è appeso a una corda. La corda passa in alto su una carrucola e scende dall’altra parte fino a una maniglia.",
+        "pull": "Toccare il peso non è permesso. Potete solo tirare la maniglia e ridare la corda: il peso pende allora un po’ più in alto o più in basso.",
+        "question": "Il peso oscilla già un poco. Tirando al ritmo giusto, oscilla sempre più ampio; a quello sbagliato si ferma. In quale momento dell’oscillazione tirate, e quando ridate la corda?"
+      },
+      "view_scene": "Il pendolo sulla sua corda, la carrucola e la maniglia",
+      "view_chart": "L’angolo del pendolo nel tempo e sotto la corda, ridata o tirata",
+      "view_tension": "La tensione della corda durante un’oscillazione",
+      "view_timing": "Che cosa porta una tirata a seconda del momento",
+      "play": {
+        "title": "Tirare la corda",
+        "hint": "«Tirare» recupera la corda della tirata impostata, «Ridare» la lascia ripartire. Provate voi stessi o lasciate tirare la mano automatica: il momento dice quanto dopo il punto più basso tira; ridà la corda un quarto di oscillazione più tardi.",
+        "pull": "Tirare",
+        "give": "Ridare",
+        "hand": "Chi tira",
+        "hand_own": "La vostra mano",
+        "hand_auto": "Automatica",
+        "friction": "Attrito",
+        "friction_on": "Con",
+        "friction_off": "Senza",
+        "timing": "Momento della tirata",
+        "timing_hint": "Dove nell’oscillazione tira la mano automatica: 0° nel punto più basso, 90° nei punti di inversione, negativo prima, positivo dopo. Ridà la corda sempre 90° più tardi. Solo per la mano automatica.",
+        "share": "Tirata",
+        "share_hint": "Quanta corda recupera una tirata, in percentuale della sua lunghezza: ora {{cm}} cm. I segni: la soglia sotto la quale l’oscillazione con attrito non cresce, e 5 % come in questa pagina.",
+        "length": "Lunghezza della corda",
+        "length_hint": "Dalla carrucola al centro del peso, con la corda ridata. I segni: 2 m come in questa pagina e 20,6 m come al Botafumeiro.",
+        "start": "Lasciato a",
+        "start_hint": "Quanto è scostato il peso alla ripartenza. I segni: 0°, dove pende fermo e nessuna tirata serve, e 10° come in questa pagina.",
+        "amplitude": "Ampiezza",
+        "rope_tile": "Corda ora",
+        "tension": "Tensione della corda",
+        "weights": "pesi",
+        "pulls": "Tirate",
+        "work": "Lavoro della mano",
+        "spin": "Rotazione per tirata",
+        "gain": "1 − cos A per tirata",
+        "period": "Periodo",
+        "threshold": "Soglia",
+        "no_threshold": "nessuna senza attrito",
+        "caption": "A sinistra il pendolo, la sua corda sulla carrucola e la maniglia, che scende quando si tira; tratteggiata l’ultima ampiezza, chiaro il percorso del peso nell’ultimo secondo. A destra l’angolo nel tempo e sotto la corda: in alto ridata, in basso tirata.",
+        "rope_in": "tirata",
+        "rope_out": "ridata",
+        "slack_short": "Corda allentata",
+        "status": {
+          "start": "Il pendolo oscilla di {{deg}}°. Tirate la corda e ridatela.",
+          "rest": "Il peso pende fermo. Tirare lo solleva soltanto e lo lascia ridiscendere: così un pendolo fermo non comincia a oscillare.",
+          "growing": "L’ampiezza cresce: da {{from}}° a {{to}}° nell’ultima mezza oscillazione.",
+          "shrinking": "L’ampiezza diminuisce: da {{from}}° a {{to}}° nell’ultima mezza oscillazione.",
+          "steady": "L’ampiezza resta a {{deg}}°.",
+          "slack": "A {{deg}}° la corda si allenta: qui il peso cadrebbe. Ricominciate."
+        },
+        "timing_gain": "Per tirata a δ",
+        "timing_note": "piccola oscillazione, senza attrito; approssimazione {{rule}}"
+      },
+      "chart": {
+        "axis_t": "Tempo (s)",
+        "axis_angle": "Angolo (°)",
+        "long": "ridata",
+        "short": "tirata"
+      },
+      "trick": {
+        "pull": "tirare",
+        "give": "ridare",
+        "axis_swing": "un’oscillazione:",
+        "axis_tension": "Tensione (pesi)",
+        "axis_timing": "Momento δ",
+        "axis_gain": "Fattore su 1 − cos A",
+        "caption": "A sinistra la tensione della corda durante un’oscillazione di 45° con la corda di questa pagina, in pesi, chiaro l’angolo: due volte la corda tira più forte, nel punto più basso, due volte meno, nei punti di inversione. A destra che cosa fanno una tirata e una ridata di una piccola oscillazione senza attrito, a seconda del momento δ; tratteggiata l’approssimazione. Sopra 1 l’oscillazione cresce."
+      },
+      "sweet": {
+        "trick": "La corda non tira sempre con la stessa forza. Nel punto più basso regge tutto il peso e in più lo tiene sul suo cerchio; nei punti di inversione il peso si ferma e la corda ne regge solo una parte. Chi recupera la corda mentre tira forte e la ridà mentre tira poco mette la differenza nel pendolo. Il peso passa due volte per il punto più basso in ogni oscillazione e si inverte due volte: per questo si tira due volte.",
+        "numbers": "A 45° la corda tira con 1,59 pesi nel punto più basso e con 0,71 nei punti di inversione. Con la tirata di questa pagina, 5 %, una tirata nel punto più basso rende 1 − cos A 1,166 volte più grande; spostata di 45° resta quasi uguale (1,006); tirando nei punti di inversione si riduce a 0,857 volte. Così la mano automatica porta il pendolo, con attrito, da 10° a oltre 45° in 35 s; dopo 51 s, a 94°, la corda si allenta."
+      },
+      "model": {
+        "intro": "Il peso è un punto all’estremità della corda, la cui lunghezza L è decisa dalla mano. Finché non la muove, è un pendolo comune, frenato da un po’ di attrito.",
+        "motion": "La gravità riporta il peso verso il centro, l’attrito lo frena in proporzione alla sua velocità angolare. Con attrito, c è scelto in questa pagina perché il fattore di qualità sia Q = 100 (ipotesi).",
+        "momentum_intro": "Se la mano tira in fretta, la lunghezza cambia prima dell’angolo. La corda tira dritta verso la carrucola e quindi non fa ruotare il peso: il suo momento angolare attorno alla carrucola si conserva (Butikov).",
+        "momentum": "Accorciato, il peso ruota più veloce, del quadrato del rapporto delle lunghezze; con la corda ridata, più lento di altrettanto.",
+        "momentum_numbers": "In questa pagina una tirata recupera il 5 % della corda, da 2 m a 1,9 m: la velocità angolare salta a 1,108 volte.",
+        "cubed_intro": "Tirato nel punto più basso, il peso sale più in alto con la sua maggiore velocità sulla corda più corta; nei punti di inversione è fermo, e ridare la corda non gli toglie velocità. La conservazione dell’energia nelle due metà dà il risultato di Butikov:",
+        "cubed": "Ogni tirata nel punto più basso rende 1 − cos A al punto di inversione successivo più grande del cubo del rapporto delle lunghezze.",
+        "cubed_numbers": "In questa pagina sono 1,166 volte per tirata e 1,360 volte per oscillazione con le sue due tirate. Con un’ampiezza piccola, l’ampiezza stessa cresce dell’8,0 % a ogni tirata.",
+        "small": "Per una tirata piccola l’energia cresce a ogni tirata di circa sei volte la profondità di modulazione m (Butikov). In questa pagina m = 0,026: 6m = 0,154, esattamente 0,166.",
+        "tension_intro": "Perché proprio allora? La corda regge il peso nella sua direzione e in più lo tiene sul suo cerchio:",
+        "tension": "La tensione della corda: massima nel punto più basso, dove il peso è più veloce, minima nei punti di inversione, dove è fermo.",
+        "work": "Se la mano recupera ΔL mentre la corda tira con T e lo ridà con T′, al pendolo resta la differenza (McMillan, Blasing e Whitney); al contrario, la mano gliela toglie.",
+        "timing_intro": "La mano automatica misura il momento come fase dell’oscillazione: 0° nel punto più basso, 90° nel punto di inversione. Tira a δ e ridà a δ + 90°, entrambe le cose due volte per oscillazione.",
+        "timing": "Che cosa fanno una tirata e una ridata di 1 − cos A di una piccola oscillazione, dalla tensione a δ e a δ + 90° (derivato, per una tirata piccola): il massimo a δ = 0, niente a ±45°, la frenata più forte a ±90°.",
+        "timing_numbers": "In questa pagina il calcolo dà 1,166 nel punto più basso (l’approssimazione 1,150), 1,085 a 30° (1,075), 1,006 a 45° (1,000) e 0,857 nei punti di inversione (0,850).",
+        "damping_intro": "Con attrito il pendolo perde a ogni oscillazione una quota fissa della sua energia; anche una tirata porta una quota fissa. Se la tirata è troppo piccola, vince l’attrito, per quanto grande sia l’ampiezza. Butikov dà la soglia:",
+        "damping": "La minima profondità di modulazione con cui l’oscillazione cresce nonostante l’attrito; il fattore di qualità Q dice quanto poco è smorzato un pendolo.",
+        "damping_numbers": "Con Q = 100 l’ampiezza si dimezza senza tirare dopo 22 oscillazioni, in 63 s. La soglia è m = 0,0052, una tirata dell’1,04 % della corda, 2,1 cm su 2 m. Tirando a rovescio, nei punti di inversione, la mano frena il pendolo da 60° a 10° in 29 s; da solo ci mette 160 s.",
+        "rest": "Un pendolo fermo resta fermo: tirare e ridare alzano e abbassano soltanto il peso, perché senza velocità angolare una tirata non ha nulla da aumentare. Serve una prima spinta.",
+        "censer": "Il Botafumeiro, il grande turibolo della cattedrale di Santiago de Compostela, è appeso a una corda di 20,6 m. Otto uomini lo tirano su di 2,9 m a ogni passaggio e lo lasciano ridiscendere nei punti di inversione. Da 13° il modello senza attrito supera gli 82° all’8ª tirata, dopo 36 s; quello vero ha bisogno di circa 17 cicli e 80 s (Sanmartín): al modello mancano la resistenza dell’aria e tirate che richiedono tempo."
+      },
+      "computed": {
+        "system": "Il modello come sistema del primo ordine: l’angolo e la velocità angolare, più la lunghezza, che fa solo salti. Fra due salti è un pendolo smorzato, non lineare per via di sin θ e senza soluzione in forma chiusa.",
+        "equations": "Fra le tirate, l’equazione del moto come due equazioni del primo ordine; a una tirata la lunghezza salta, l’angolo resta e la velocità angolare cresce col quadrato del rapporto delle lunghezze.",
+        "solved": "Risolto col metodo classico di Runge-Kutta ogni 2 ms. Dove tira la mano automatica, il calcolo cerca l’istante entro il passo dimezzandolo 40 volte e fa saltare la corda esattamente lì; trova i punti di inversione dove la velocità angolare cambia segno. Se la tensione diventa negativa, si ferma: lì la corda si allenterebbe. Il browser calcola le stesse righe del server.",
+        "left_out": "Tralasciati: la massa e l’allungamento della corda e l’attrito delle carrucole; una tirata che richiede tempo (qui la lunghezza salta); la grandezza del peso e una resistenza dell’aria che cresce col quadrato della velocità (qui l’attrito è lineare); tutto quanto avviene dopo che la corda si allenta."
+      },
+      "symbols": {
+        "theta": "angolo della corda con la verticale",
+        "L": "lunghezza della corda dalla carrucola al centro del peso",
+        "g": "accelerazione di gravità",
+        "c": "smorzamento",
+        "L12": "corda ridata e tirata",
+        "omega12": "velocità angolare prima e dopo la tirata",
+        "M": "massa del peso",
+        "A": "ampiezza nei punti di inversione, prima e dopo una tirata",
+        "E": "energia dell’oscillazione",
+        "m": "profondità di modulazione",
+        "T": "tensione della corda",
+        "W": "lavoro della mano per una tirata e una ridata",
+        "T12": "tensione mentre si recupera e mentre si ridà",
+        "dL": "lunghezza recuperata",
+        "G": "fattore su 1 − cos A per una tirata e una ridata",
+        "delta": "momento della tirata, fase dopo il punto più basso",
+        "L1": "corda ridata",
+        "mmin": "minima profondità di modulazione con cui l’oscillazione cresce",
+        "Q": "fattore di qualità del pendolo",
+        "omega0": "pulsazione delle piccole oscillazioni",
+        "gamma": "tasso di smorzamento dell’ampiezza",
+        "omega": "velocità angolare"
+      }
+    },
+    "checks": {
+      "cases": {
+        "pumping": {
+          "spin_up": {
+            "title": "Tirata nel punto più basso: 1,2346 volte più veloce",
+            "setting": "La corda di 2 m, lasciata a 10°, senza attrito; tirata del 10 % fino a 1,8 m nel punto più basso.",
+            "reads": "Butikov: in uno spostamento brusco del peso lungo l’asta si conserva il momento angolare M·l²·φ̇; la velocità angolare passa da φ̇₁ a (1 + m)²/(1 − m)²·φ̇₁. Così anche le diapositive di Cornell secondo Wirkus, Rand e Ruina: L² prima · x′ prima = L² dopo · x′ dopo.",
+            "why": "Verifica il salto che la pagina fa a una tirata contro il momento angolare conservato: (2 m / 1,8 m)² = 1,2346."
+          },
+          "cubed": {
+            "title": "Una tirata: da 10° a 11,72°",
+            "setting": "La corda di 2 m, una tirata del 10 %, lasciata a 10°, senza attrito; la mano automatica tira nel punto più basso e ridà nei punti di inversione.",
+            "reads": "Butikov: se la lunghezza cambia fra l₁ = l₀(1 + m) e l₂ = l₀(1 − m), accorciata al passaggio e allungata nei punti di inversione, la conservazione dell’energia dà E₂ = E₁·((1 + m)/(1 − m))³; è il modo più efficace di pompare. Così tirano anche gli uomini del Botafumeiro.",
+            "why": "Verifica il primo punto di inversione dopo la prima tirata: 1 − cos 10° = 0,015192, per (2/1,8)³ = 1,3717, dà 0,020840, cioè 11,72°."
+          },
+          "brake": {
+            "title": "Tirato a rovescio: 30° diventano 15,81° dopo quattro tirate",
+            "setting": "La stessa corda, lasciata a 30°; la mano tira nei punti di inversione e ridà nel punto più basso (momento 90°).",
+            "reads": "Butikov: lo smorzamento più rapido si ottiene invertendo la fase, allungando il pendolo al passaggio e accorciandolo nei punti di inversione. Sanmartín: col ciclo invertito il Botafumeiro potrebbe essere fermato in fretta.",
+            "why": "Verifica il quinto punto di inversione: ogni ridata nel punto più basso divide 1 − cos A per (2/1,8)³; dopo quattro resta 0,9¹² = 0,2824 di 1 − cos 30°, cioè 15,81°."
+          },
+          "threshold": {
+            "title": "Alla soglia: 5° restano 5°",
+            "setting": "La corda di 2 m con attrito, Q = 100, lasciata a 5°; una tirata dell’1,04 %, la soglia di Butikov.",
+            "reads": "Butikov: la minima profondità di modulazione che eccita la risonanza principale nonostante l’attrito è m_min = π/(6Q), col fattore di qualità Q = ω₀/(2γ); lì il pendolo oscilla con ampiezza costante, la rigenerazione parametrica.",
+            "why": "Verifica l’ampiezza dopo 20 oscillazioni contro quella iniziale: m = π/600 = 0,0052, una tirata di 2m/(1 + m) = 1,04 % della corda. La soglia di Butikov è una stima del primo ordine; il 10 % di tirata in più fa crescere l’oscillazione del 7 % in quel tempo, il 10 % in meno la riduce del 6 %; è ammesso l’1 %."
+          },
+          "timing": {
+            "title": "Tirato 45° dopo il punto più basso: quasi niente",
+            "setting": "La corda di 2 m, una tirata del 5 %, senza attrito; la mano automatica tira 45° dopo il punto più basso e ridà 45° dopo il punto di inversione.",
+            "reads": "McMillan, Blasing e Whitney: se la mano recupera Δℓ mentre la corda tira con F_t e lo ridà più tardi con F_t′, l’energia del pendolo cambia di (F_t − F_t′)·Δℓ; la corda tira di più nel punto più basso e di meno agli estremi dell’oscillazione.",
+            "why": "Verifica il fattore che la pagina mostra per una piccola oscillazione contro la regola del primo ordine: 1 + 3 · 0,05 · cos 90° = 1. La pagina dà 1,006; è ammesso l’ordine successivo, 6s² = 1,5 %.",
+            "step": "Per una piccola oscillazione θ = A·sin χ la tensione è T/(Mg) = 1 − θ²/2 + Lθ′²/g; a χ = δ meno a χ = δ + 90° dà (3/2)·A²·cos 2δ. Per ΔL, diviso per l’energia ½·g·L·A²: 1 + 3·(ΔL/L)·cos 2δ."
+          },
+          "botafumeiro": {
+            "title": "Botafumeiro: oltre 82° all’8ª tirata",
+            "setting": "La corda del Botafumeiro, 20,6 m, recuperata di 2,9 m a ogni passaggio, lasciata a 13°, senza attrito.",
+            "reads": "Fernández González secondo Sanmartín: una corda di 20,6 m, tirata su di 2,9 m a ogni passaggio, circa 13° dopo la prima spinta. Butikov: 1 − cos A cresce per tirata di ((1 + m)/(1 − m))³. Sanmartín: osservati circa 82° dopo circa 17 cicli e 80 s.",
+            "why": "Verifica a quale tirata il modello supera gli 82°: (1 − cos 82°)/(1 − cos 13°) = 33,6 e ln 33,6/(3·ln(20,6/17,7)) = 7,7, quindi all’8ª. Il Botafumeiro vero ne richiede circa il doppio: al modello mancano la resistenza dell’aria e tirate che richiedono tempo.",
+            "step": "Il fattore di Butikov per tirata applicato n volte: 1 − cos Aₙ = (L₁/L₂)³ⁿ·(1 − cos A₀); il minimo n intero con Aₙ ≥ 82°."
+          }
+        }
+      },
+      "symbols": {
+        "pumping_L12": "corda ridata e tirata",
+        "pumping_w12": "velocità angolare prima e dopo la tirata",
+        "pumping_A0": "ampiezza al rilascio",
+        "pumping_A1": "ampiezza al primo punto di inversione dopo la tirata",
+        "pumping_A4": "ampiezza dopo quattro tirate",
+        "pumping_m": "profondità di modulazione (L₁ − L₂)/(L₁ + L₂) e la sua soglia",
+        "pumping_Q": "fattore di qualità del pendolo",
+        "pumping_w0g": "pulsazione delle piccole oscillazioni e tasso di smorzamento",
+        "pumping_n": "tirate per superare 82°",
+        "pumping_G": "fattore su 1 − cos A per una tirata e una ridata",
+        "pumping_delta": "momento della tirata dopo il punto più basso",
+        "pumping_s": "parte della corda recuperata"
+      }
+    }
+  }
+}

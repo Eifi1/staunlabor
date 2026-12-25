@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "copies": {
+      "at": {
+        "tube": "Egy kis csőben egyetlen darab DNS van: kettős szál, amely valahol tartalmazza a keresett szakaszt. Kerülnek mellé rövid indítószálak (primerek), amelyek csak e szakasz két végére illenek, építőanyag és egy enzim, amely másol. Aztán jön a melegítés és a hűtés, körről körre.",
+        "play": "Indítsa el, és figyelje az első kört: 95 °C-on a két szál szétválik, 60 °C-on az indítószálak a helyükre ülnek, 72 °C-on minden szál megkapja a hiányzó párját. Azután ugorjon előre a „+10” gombbal, amíg a cső világítani nem kezd.",
+        "real": "Ez a polimeráz-láncreakció, röviden PCR. Az ötlet 1983-ban jutott Kary Mullis eszébe, egy péntek este, vezetés közben. Megállt, és kiszámolta: tízszer duplázva körülbelül ezer lesz, húszszor egymillió, harmincszor egymilliárd."
+      },
+      "view_tube": "A DNS szálai a futó körben, és a cső, amely sötét vagy világít",
+      "view_curve": "A másolatok száma a körök mentén, felfelé minden lépés ezerszer annyi",
+      "view_starts": "Hét cső fénye a körök mentén, kezdetben egy darabtól egymillióig",
+      "view_dilution": "Az a kör, amelyben a fény kigyullad, hat oldatnál, mindegyik tízszer olyan tömény, mint az előző, mérve és számolva",
+      "scene": {
+        "begin": "Az első kör előtt",
+        "rest": "{{n}} kör után",
+        "heat": "{{n}}. kör, 95 °C: a szálak szétválnak",
+        "cool": "{{n}}. kör, 60 °C: az indítószálak leülnek",
+        "copy": "{{n}}. kör, 72 °C: új szálak nőnek",
+        "copies": "Másolatok: {{copies}}",
+        "dark": "sötét",
+        "lit": "világít",
+        "original": "kezdeti",
+        "long": "túl hosszú",
+        "wanted": "keresett hossz",
+        "drawn": "a képen: {{k}}"
+      },
+      "chart": {
+        "axis_copies": "másolatok",
+        "axis_rounds": "körök",
+        "light": "innen látja a készülék a fényt",
+        "caption": "A bal tengelyen minden lépés ezerszer annyi. Vastag: az Ön csöve eddig; vékony: hogyan folytatódik. Szaggatott: ugyanez, ha az indítószálak sosem fogynának el. Pontozott: a szám, amely a készüléknek kell, és a kör, amelyben ez megvan."
+      },
+      "starts": {
+        "axis_light": "fény",
+        "at_start": "darabok kezdetben",
+        "shift": "{{rounds}} kör"
+      },
+      "dilution": {
+        "axis_round": "a kör, amelyben a fény kigyullad",
+        "axis_start": "darabok kezdetben, a leghígabb oldathoz képest"
+      },
+      "play": {
+        "title": "Kör kör után",
+        "hint": "Hagyja futni a köröket, vagy ugorjon a „+1 kör” és a „+10” gombbal a következők egyikének végére. Állítsa be azt is, hány darabbal kezdődik, és milyen jól sikerül a másolás.",
+        "one": "+1 kör",
+        "ten": "+10",
+        "start": "Darabok kezdetben N₀",
+        "start_hint": "Ennyi, a keresett szakaszt tartalmazó DNS-darab van a csőben az első kör előtt.",
+        "efficiency": "Lemásolva körönként e",
+        "efficiency_hint": "A daraboknak ez a része másolódik le egy körben, amíg van elég indítószál. 100 %-nál a számuk megduplázódik; alatta minden szám átlag. A laborban legalább 90 % kellene. A jel: 95,1 %, egy készüléken mérve.",
+        "rounds": "Körök n",
+        "rounds_hint": "Ennyi kör futott le. A laborban 20–40 a szokásos; itt 60 után vége.",
+        "caption": "A kép egy kezdeti darabot követ: amíg legfeljebb 16-an vannak, mindent, ami lesz belőle; utána 16-ot közülük, a helyes arányban. Színezett háttérrel: a keresett szakasz. Pontozva: itt a szál messze a képen túl folytatódik. Rövid és vastag: az indítószálak. Egy kör a képen 4 másodpercig tart. Hogy a cső milyen fényes, azt a rajz csak nagyjából mutatja.",
+        "growth_tile": "A következő kör hozama",
+        "short_tile": "Pont a keresett hosszúak",
+        "light_tile": "Körök a fényig",
+        "tenfold_tile": "Tizedannyinál: ennyi körrel több",
+        "used_tile": "Elhasznált indítószálak",
+        "minutes_tile": "Idő a készülékben, melegítés nélkül",
+        "speeds": {
+          "1": "Egyszeres",
+          "10": "Tízszeres"
+        },
+        "status": {
+          "begin": "Még semmi sincs lemásolva. A fény ebben a körben gyullad ki: {{light}}.",
+          "dark": "Lefutott körök: {{n}}, másolatok: {{copies}}. A készülék még nem lát semmit; a fény ebben a körben gyullad ki: {{light}}.",
+          "lit": "Lefutott körök: {{n}}, másolatok: {{copies}}. A fény ebben a körben gyulladt ki: {{light}}.",
+          "spent": "Lefutott körök: {{n}}, másolatok: {{copies}}. Az indítószálak szinte elfogytak; sokkal több másolat már nem lesz."
+        }
+      },
+      "model": {
+        "intro": "A DNS két szálból áll, és mindkettő meghatározza, milyen a másik. Ha szétválasztjuk őket, és mindkettőhöz elkészül a hiányzó pár, egy darabból kettő lett. A következő körben mindkettő újra másolható.",
+        "law": "Átlagosan ennyi másolat van n kör után, amíg az indítószálak kitartanak; a kezdeti darabok is beleszámítanak. Ha minden másolás sikerül, a szám megduplázódik.",
+        "law_numbers": "Egy darabból 10 kör alatt 1024 lesz, 20 alatt 1 048 576, 30 alatt 1 073 741 824. Ha a keresett szakasz 156 betű hosszú, ezek a másolatok együtt 54-szer annyi betűt tartalmaznak, mint a teljes emberi genom a maga 3,1 milliárdjával.",
+        "place": "Csak az másolódik, ami a két indítószál között van. Egy indítószál többnyire 18–24 betű hosszú. 20 betűből 4²⁰ különböző rakható ki, 177-szer annyi, mint ahány hely az emberi genom két szálán van. Ha a betűit kockával dobták volna, egy indítószál szinte soha nem illene véletlenül egy második helyre. A valódi genomot nem kockával dobták, és gyakran ismétli önmagát; ezért az indítószálakat gondosan választják ki.",
+        "short": "Ennyi darab a 2ⁿ közül pontosan a keresett hosszúságú n kör után, ha kezdetben egy volt, és minden másolás sikerül. Az első kettő a harmadik körben jelenik meg, az ötödik után 32-ből 22, a tizedik után 1024-ből 1004.",
+        "short_why": "Egy kezdeti szálon a másolat az indítószálnál kezdődik, és addig fut, amíg a szál vagy az idő véget nem ér: túl hosszú. Ezekből körönként csak kettő jön hozzá, mert a két kezdeti szál sosem lesz több. Ha viszont egy túl hosszú másolat másolódik le, az új szál a másik indítószálnál ér véget, és pontosan a keresett hosszúságú. Ezek a szálak megduplázódnak.",
+        "light": "Ebben a körben van annyi másolat, hogy a készülék a fényüket megkülönbözteti a sötéttől. Egy festék annál fényesebben világít, minél több a másolat.",
+        "light_numbers": "Jansson és Hedman egyik kísérletében ehhez körülbelül 10 milliárd másolat kellett; az oldal ezzel számol. Egyetlen darab ekkor a 34. körben világít, e = 90 %-nál a 36. körben. Más készülékeknek más a küszöbük.",
+        "tenfold": "Ennyi körrel később gyullad ki a fény, ha kezdetben csak tizedannyi volt: 3,32 e = 100 %-nál, 3,59 90 %-nál, 3,92 80 %-nál. Visszafelé olvasva ez a távolság elárulja, milyen jól sikerül a másolás.",
+        "few": "Ha nagyon kevés van, a véletlen dönt. Ha egy oldatból olyan mintákat veszünk, amelyekben átlagosan 3 darab van, 100 mintából 5-ben egy sincs, és ahol egy sincs, ott a másolás sem segít. Fordítva viszont elég egyetlen kívülről bekerült darab: ha benne van a keresett szakasz, ugyanúgy lemásolódik."
+      },
+      "computed": {
+        "system": "Az oldal körről körre számol, véletlen nélkül: minden szám átlag. Négyféle darabot tart külön, aszerint, hogy a két száluk kezdeti, túl hosszú vagy a keresett hosszúságú.",
+        "step": "Minden új másolat elhasznál egy pár indítószálat. Az egy körben lemásolt rész itt ugyanolyan mértékben csökken, mint a készletük: kezdetben e, a végén nulla.",
+        "pairs": "Literenként 0,3 mikromol 20 mikroliterben 3,6 billió pár. Legfeljebb ennyi másolat jöhet hozzá, akár egy darab volt kezdetben, akár egymillió.",
+        "found": "Jansson és Hedman megmérte (2019-ben jelent meg), mi van a végén a csőben: táblázatuk első kísérletében 299 milliárdod gramm, ami 3,31 billió másolat, az indítószálak által megengedett mennyiség 92 %-a. Hogy főleg az indítószálak fogynak el, az az ő eredményük; mások, például Kainz 2000-ben, abban látták az okot, hogy a sok kész másolat elfoglalja az enzimet. Hogy a lemásolt rész pontosan a készlet mértékében csökken, az ennek az oldalnak a feltevése.",
+        "measured": "Hogy a tizedannyi mindig ugyanannyi körbe kerül-e, azt David Svec és csoportja mérése mutatja meg. Egy oldatot ötször egymás után a tizedére hígítottak, és a hat oldat mindegyikét négyszer mérték meg.",
+        "caption": "Pontok: mérve. Vonal: e = 95,1 %-kal számolva. Szaggatott: e = 100 %-kal. Minél inkább jobbra, annál több volt kezdetben.",
+        "measured_numbers": "A 24 mérés átlagosan 0,18 körrel tér el a vonaltól (négyzetes középérték); egy lépés 3,45 körbe kerül. Az összevetés csak részben független: a 95,1 % ugyanezekből a mérésekből származik. Azt viszont senki sem tette bele, hogy egy egyenesen fekszenek.",
+        "rule": "Egy labori ökölszabály szerint 10 darab körülbelül 35 kör után világít. Az oldal e = 90 %-nál 32,3-at kap. Ez a küszöbön múlik: ha 5,7-szer ilyen magas lenne, itt is 35 volna.",
+        "left_out": "Kimaradt a véletlen kevés darabnál, a rosszul másolt betűk, a rossz helyre vagy egymásra ülő indítószálak, és az az idő, amíg a cső fel nem melegszik vagy le nem hűl. Kimaradt az is, hogyan jut a DNS a nyálból a csőbe."
+      },
+      "sweet": {
+        "needle": "Egy 0,05 ml-es csepp nyálban körülbelül 860 billió betűnyi DNS van, ha egy tanulmány átlagát vesszük; emberenként nagyon különböző, és egy része baktériumoktól származik. Amit keresünk, talán egyetlen 156 betűs szakasz. Nem is keressük, hanem megsokszorozzuk: csak az duplázódik körről körre, ami a két indítószál között van, amíg annyi másolat nem lesz, hogy láthatóvá válik.",
+        "trick": "És a körök elárulják, mennyi volt kezdetben. A végén számolni nem segít, mert akkor minden csőben nagyjából ugyanannyi van; ebben a modellben azért, mert az indítószálak elfogynak. De minél több volt kezdetben, annál korábban gyullad ki a fény.",
+        "caption": "Hét cső, minden másolás sikerül. A görbe fölötti szám: a darabok kezdetben.",
+        "numbers": "Tízszer annyi kezdetben, 3,3 körrel korábban, minden alkalommal. Egyetlen darab a 34. körben világít, egymillió darab már a 14. körben."
+      },
+      "symbols": {
+        "Nn": "másolatok n kör után, a kezdeti darabokkal együtt",
+        "N0": "darabok kezdetben",
+        "e": "a daraboknak egy körben lemásolt része, 100 %-nál 1",
+        "n": "a körök száma",
+        "Kn": "pontosan a keresett hosszúságú darabok",
+        "nL": "körök, amíg a készülék meglátja a fényt",
+        "NL": "a készüléknek szükséges másolatok, itt 10 milliárd",
+        "dn": "további körök, ha kezdetben tizedannyi volt",
+        "P": "indítószálpárok a csőben",
+        "c": "az indítószálak koncentrációja",
+        "V": "térfogat a csőben",
+        "NA": "Avogadro-állandó, 6,022·10²³"
+      }
+    },
+    "checks": {
+      "cases": {
+        "copies": {
+          "billion": {
+            "title": "30 kör, egymilliárd",
+            "setting": "Kezdetben 1 darab, 100 % lemásolva, 30 kör.",
+            "reads": "Wikipédia: n kör után 2ⁿ másolat van, 30 után tehát 1 073 741 824. Mullis ugyanezt számolta ki az út szélén: körülbelül egymilliárd.",
+            "why": "A duplázódást ellenőrzi 30 körön át. Az oldal számolja az elhasznált indítószálakat, és 0,015 %-kal kevesebbet kap; 0,1 % a megengedett."
+          },
+          "wanted": {
+            "title": "32-ből 22 a megfelelő hosszúságú",
+            "setting": "Kezdetben 1 darab, 100 % lemásolva, 5 kör.",
+            "reads": "Mullis: néhány kör után a legtöbb másolat ugyanolyan hosszú lenne.",
+            "why": "Azt ellenőrzi, melyik szál milyen hosszú: 32 darab, közülük 10-ben van túl hosszú szál. Kerekítéstől eltekintve pontos.",
+            "step": "A képletet egyetlen forrás sem adja meg. A 2 kezdeti szál 2 marad; rajtuk körönként 2 túl hosszú keletkezik, n kör után 2n. Soha nincs kettő közülük ugyanabban a darabban, és a 2 kezdeti szál mellett is egy-egy ilyen áll. Így 2n darabban van hosszabb szál, és a 2ⁿ darabból 2ⁿ − 2n marad."
+          },
+          "eighty": {
+            "title": "100-ból 180 lesz",
+            "setting": "Kezdetben 100 darab, 80 % lemásolva, 1 kör.",
+            "reads": "Svec és munkatársai: ha 100 molekulából egy kör után 180 lett, a hatékonyság 80 %.",
+            "why": "Azt ellenőrzi, mit jelent a „Lemásolva körönként” csúszka. Kerekítéstől eltekintve pontos."
+          },
+          "tenfold": {
+            "title": "Tizedannyi, 3,3 körrel később",
+            "setting": "Kezdetben 100 darab, 100 % lemásolva, 27 kör; 1000 darabbal összevetve.",
+            "reads": "Svec és munkatársai: tízszeres lépésekben a meredekség 100 %-nál −3,33. Wikipédia: három körrel korábban nyolcszor annyit jelent.",
+            "why": "Azt ellenőrzi, mikor gyullad ki a fény, két teljes futásból: 3,32 kör a távolság. A forrás 3,33-ra kerekít; 0,3 % a megengedett."
+          },
+          "diluted": {
+            "title": "Mérve: 17,2 kör százezerszer kevesebbnél",
+            "setting": "Kezdetben 10 darab, 95,1 % lemásolva, 32 kör; 1 000 000 darabbal összevetve.",
+            "reads": "Svec és munkatársai táblázata, egy készülék: a leghígabb oldat átlagosan 25,55 kör után világít, a százezerszer töményebb 8,35 után. Ebből 95,1 %-os hatékonyságot kaptak.",
+            "why": "Az oldalt egy méréssel veti össze: számolva 17,23 kör a távolság, mérve 17,20. Egy oldat mérései legfeljebb 0,4 körrel térnek el egymástól; 0,2 kör, 1,2 % a megengedett. A hatékonyság ugyanezekből a mérésekből származik."
+          },
+          "spent": {
+            "title": "Mérve: a végén 3,3 billió másolat",
+            "setting": "Kezdetben 1000 darab, 100 % lemásolva, 45 kör.",
+            "reads": "Jansson és Hedman: 45 kör után 299 ng, 0,3 µmol/l indítószállal, az ezek által megengedett mennyiség 92 %-a. Egy másolat 54 407 dalton.",
+            "why": "Azt ellenőrzi, hol ér véget. Az oldal 3,61 billiót kap, 9 %-kal többet, mert minden indítószálat elhasznál. Az ezzel a mennyiséggel végzett hat kísérletük 82–114 %-ot adott; 20 % a megengedett."
+          }
+        }
+      },
+      "symbols": {
+        "copies_N": "másolatok 30 kör után",
+        "copies_K": "pontosan a keresett hosszúságú darabok 5 kör után",
+        "copies_N1": "darabok egy kör után",
+        "copies_N0": "darabok kezdetben",
+        "copies_e": "az egy körben lemásolt rész",
+        "copies_dn": "távolság körökben",
+        "copies_thin": "a fény köre, leghígabb oldat, négy mérés átlaga",
+        "copies_strong": "a fény köre, legtöményebb oldat, négy mérés átlaga",
+        "copies_Ne": "másolatok a végén",
+        "copies_m": "az összes másolat mért tömege",
+        "copies_M": "egy másolat tömege, 54 407 dalton"
+      }
+    }
+  }
+}

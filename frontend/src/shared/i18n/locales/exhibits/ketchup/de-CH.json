@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "ketchup": {
+      "at": {
+        "tube": "Ein durchsichtiges Rohr, oben offen, gefüllt mit 12 cm Ketchup. Sie halten es mit der Mündung nach unten und öffnen sie: Nichts kommt. Sie geben dem Rohr einen Stoss, und nun läuft der Ketchup heraus, auch nachdem der Stoss längst vorbei ist.",
+        "bottle": "Es ist derselbe Ketchup im selben Rohr mit demselben Gewicht, einmal fest, einmal flüssig. Eine richtige Flasche ist mehr als dieses Rohr: Bei ihr muss für jeden Klecks, der herauskommt, auch Luft hinein."
+      },
+      "view_scene": "Das Rohr mit dem Ketchup über einem Teller, daneben der Zug an der Wand",
+      "view_chart": "Wie schnell der Ketchup in Rohren jeder Weite fliesst",
+      "view_push": "Ketchup und Sirup, wenn man stärker schiebt",
+      "scene": {
+        "heading": "Zug an der Wand",
+        "start": "Start ab",
+        "keep": "weiter ab",
+        "weight": "Gewicht",
+        "jolted": "mit Stoss"
+      },
+      "play": {
+        "title": "Öffnen, warten, stossen",
+        "hint": "Öffnen Sie die Mündung, geben Sie dem Rohr einen Stoss, oder ändern Sie Rohr und Ketchup. Jede Änderung füllt das Rohr neu.",
+        "open": "Öffnen",
+        "refill": "Neu füllen",
+        "jolt": "Stoss",
+        "caption": "Links das Rohr im Schnitt, der Pfeil steht für den Stoss; hell der Kern, der als ein Stück gleitet. Unter dem Teller die Zeit, in Klammern der Zeitraffer. Rechts der Zug an der Wand: gefüllt das Gewicht, gestrichelt mit dem Stoss. Was sich während des Stosses selbst bewegt, ist nicht gezeichnet.",
+        "after": "nach {{time}}",
+        "diameter": "Rohrweite",
+        "diameter_hint": "Der Innendurchmesser. Je weiter das Rohr, desto mehr Gewicht kommt auf jedes Stück Wand. Bei 28 mm endet der Bereich, in dem der Ketchup gemessen wurde.",
+        "tilt": "Neigung",
+        "tilt_hint": "0° ist ein liegendes Rohr, 90° die Mündung gerade nach unten.",
+        "jolt_size": "Stärke des Stosses",
+        "jolt_size_hint": "In Vielfachen der Erdbeschleunigung g: 1 g schiebt den Ketchup so stark wie sein eigenes Gewicht, längs des Rohrs.",
+        "wait": "Ruhe seit dem Schütteln",
+        "wait_hint": "Wie lange der Ketchup vor dem Umdrehen stand. Wie rasch er wieder fest wird, ist angenommen: mit einer Zeitkonstante von 1 Minute.",
+        "rest": "Festigkeit in Ruhe",
+        "rest_hint": "Welchen Zug ganz ausgeruhter Ketchup aushält. 20 gekaufte Sorten, bei 23 und 45 °C gemessen, lagen zwischen 25 und 65 Pa, im Mittel bei 45 Pa.",
+        "weight": "Zug des Gewichts",
+        "needs": "Nötig zum Losfliessen",
+        "least": "Kleinster Stoss, der löst",
+        "speed": "Tempo, wenn er fliesst",
+        "wall": "Scherrate an der Wand",
+        "core": "Kern aus einem Stück",
+        "widest": "Weitestes Rohr, das hält",
+        "steepest": "Hält bis zur Neigung",
+        "lasts": "Kommt nach dem Schütteln von selbst",
+        "every_width": "jedes hält",
+        "every_tilt": "in jeder Neigung",
+        "always": "immer",
+        "status": {
+          "closed": "Die Mündung ist zu. Das Gewicht zieht mit {{weight}} Pa an der Wand; damit der Ketchup losfliesst, braucht es {{start}} Pa.",
+          "holds": "Offen, und nichts kommt: Das Gewicht zieht mit {{weight}} Pa, es bräuchte {{start}} Pa.",
+          "weak": "Der Stoss bringt den Zug nur auf {{jolted}} Pa, es bräuchte {{start}} Pa: Der Ketchup bleibt.",
+          "stops": "Der Stoss löst den Ketchup, doch das Gewicht allein, {{weight}} Pa, hält ihn nicht im Fluss: Mit dem Stoss ist es wieder vorbei.",
+          "loose": "Der Stoss, {{jolted}} Pa, hat den Ketchup gelöst, und nun genügt sein Gewicht.",
+          "comes": "Der Ketchup kommt von selbst: Sein Gewicht zieht mit {{weight}} Pa, nötig sind {{start}} Pa.",
+          "speed": "Im Modell läuft er mit {{speed}} mm/s, und nach {{time}} ist das Rohr leer.",
+          "creeps": "Aber er kriecht nur: Selbst nach einem Tag wäre das Rohr nicht leer."
+        }
+      },
+      "chart": {
+        "caption": "Wie schnell der Ketchup bei Ihrer Neigung fliesst, je nach Rohrweite: gestrichelt nur, wenn er gelöst ist, durchgezogen von selbst. An der gepunkteten Grenze springt er im Modell aus dem Stand auf dieses Tempo. Der Punkt ist Ihr Rohr.",
+        "up": "mm/s, jeder Strich das Zehnfache",
+        "along": "Rohrweite in mm"
+      },
+      "push": {
+        "caption": "Dasselbe Rohr, 14 mm weit, der Ketchup schon gelöst: Unter dem einfachen Gewicht fliessen Ketchup und der gedachte Sirup gleich schnell. Bei doppeltem Schub ist der Sirup doppelt so schnell, der Ketchup 52-mal.",
+        "up": "mm/s",
+        "along": "Schub in Vielfachen des Gewichts",
+        "ketchup": "Ketchup",
+        "syrup": "Sirup"
+      },
+      "model": {
+        "intro": "Ketchup ist ein Brei aus feinen Tomatenteilchen, die einander berühren und ein loses Gerüst bilden. Zieht man schwach daran, hält das Gerüst wie bei einem festen Körper. Zieht man stark genug, gibt es nach, und der Ketchup fliesst. Im Rohr hängt sein ganzes Gewicht an der Wand; dort ist der Zug am grössten, dort gibt er zuerst nach.",
+        "wall": "Der Zug an der Wand: Gewicht und Stoss, verteilt auf die Wand. Er wächst mit der Rohrweite, die Länge des Ketchups spielt keine Rolle.",
+        "numbers": "Im Rohr von 14 mm zieht das Gewicht mit 39.5 Pa. Ausgeruhter Ketchup hält hier 45 Pa aus, also bleibt er. Mit einem Stoss von 1 g sind es 79.0 Pa.",
+        "law": "Das Fliessgesetz von Herschel und Bulkley für Ketchup, der schon fliesst. Unter τ₀ steht er. Darüber wächst der Widerstand viel langsamer als das Tempo, denn n ist klein: Je schneller er geschert wird, desto dünner ist er.",
+        "measured": "Ha und Choi massen 1988 an Ketchup, den sie gefriergetrocknet und wieder angerührt hatten, mit 33 % Trockenmasse bei 30 °C: τ₀ = 8.544 Pa, K = 22.5047 Pa·sⁿ, n = 0.2131, bis zu einer Scherrate von 210 je Sekunde. Mit diesen Werten rechnet die Seite, sobald der Ketchup fliesst. Im 14-mm-Rohr genügen seine 39.5 Pa dann gut: Er läuft mit 3.4 mm/s.",
+        "two": "Zum Losfliessen braucht es also mehr als zum Weiterfliessen. In Prag hielten 20 gekaufte Ketchups in Ruhe zwischen 25 und 65 Pa aus, ehe sie nachgaben. Das Gerüst zerbricht beim Fliessen und wächst im Stehen wieder zusammen, dort war bei kleinen Verformungen die Steifigkeit nach einigen Minuten wieder wie zuvor. Dieses Verhalten heisst Thixotropie.",
+        "back": "Wie viel Zug es braucht, wenn der Ketchup t Minuten gestanden hat. Dass die Festigkeit so zurückkommt und dass T eine Minute ist, nimmt die Seite an; gemessen ist nur, dass die Steifigkeit nach einigen Minuten wieder da war, nicht die Festigkeit. Damit kommt im 14-mm-Rohr geschüttelter Ketchup noch 1.9 Minuten lang von selbst.",
+        "others": "Auch Zahnpasta und Farbe sind solche weichen Festkörper: Sie bleiben auf der Bürste und an der Wand, bis man sie drückt oder streicht.",
+        "links": "Was ebenfalls erst fest scheint und dann nachgibt oder umgekehrt:"
+      },
+      "computed": {
+        "system": "Ruht der Ketchup, vergleicht die Seite zwei Zahlen: den Zug an der Wand und den Zug, den er nach seiner Ruhezeit aushält. Reicht der Zug, auch nur während des Stosses, so gilt danach das Fliessgesetz. Aus ihm folgt das Tempo in jedem Abstand von der Mitte und daraus das mittlere. Dabei gilt aller Ketchup im Rohr als gelöst, sobald die Wand nachgibt. In Wirklichkeit beginnt der Bruch an der Wand und wandert nach innen; nahe an der Grenze liefe er darum zuerst viel langsamer.",
+        "speed": "Das mittlere Tempo im Rohr. Innen, wo der Zug unter τ₀ liegt, gleitet ein Kern als ein Stück; sein Anteil am Radius ist φ, im Rohr von 14 mm 22 %.",
+        "assembled": "Der Ketchup der Seite ist zusammengesetzt: Ruhe und Fliessen wurden an verschiedenen Ketchups gemessen, die Dichte, 1150 kg/m³, ist die der amerikanischen Güteklasse «Fancy». Ein einzelner Ketchup kann anders ausfallen.",
+        "left_out": "Weggelassen: die Flasche mit ihrem engen Hals und der Luft, die hineinmuss und einen vollen Ketchup zusätzlich zurückhält; dass Ketchup an glatten Wänden rutschen kann; der Film, der an der Wand bleibt; der Zug des schon heraushängenden Stücks und die Oberflächenspannung; der kurze Anlauf bis zum vollen Tempo. Wie viel während des Stosses selbst herauskommt, gibt die Seite nicht an."
+      },
+      "sweet": {
+        "trick": "Es gibt zwei Schwellen, und das Gewicht liegt dazwischen. Zum Losfliessen reicht es nicht, zum Weiterfliessen schon. Der Stoss muss den Ketchup nur einmal über die obere heben, den Rest macht das Gewicht: Darum kommt erst nichts und dann alles.",
+        "numbers": "Dazu kommt ein Zweites. Schiebt man fliessenden Ketchup im 14-mm-Rohr doppelt so stark, wird er im Modell 52-mal so schnell, 177 statt 3.4 mm/s. Ein Sirup, dessen Zähigkeit immer gleich bleibt, würde nur doppelt so schnell.",
+        "why": "Darum ist Ketchup so schwer zu dosieren: Knapp unter der Schwelle kommt nichts, und wer aus Ungeduld kräftiger schlägt, bekommt nicht etwas mehr, sondern viel mehr."
+      },
+      "symbols": {
+        "tauw": "Zug an der Wand (Schubspannung)",
+        "rho": "Dichte des Ketchups",
+        "g": "Erdbeschleunigung",
+        "alpha": "Neigung des Rohrs gegen die Waagrechte",
+        "a": "Stoss in Vielfachen von g",
+        "D": "Innendurchmesser des Rohrs",
+        "tau0": "Fliessgrenze des schon fliessenden Ketchups",
+        "K": "Konsistenz, ein Mass der Zähigkeit",
+        "shear": "Scherrate: wie rasch benachbarte Schichten aneinander vorbeigleiten",
+        "n": "Fliessindex; unter 1 wird der Ketchup beim Scheren dünner",
+        "taus": "Zug, den ganz ausgeruhter Ketchup aushält",
+        "phi": "Anteil des Kerns am Radius",
+        "U": "mittleres Tempo im Rohr",
+        "tau": "Zug zwischen zwei Schichten (Schubspannung)",
+        "start": "Zug, der nach der Ruhezeit t zum Losfliessen nötig ist",
+        "t": "Ruhezeit seit dem Schütteln oder Fliessen",
+        "T": "Zeitkonstante, angenommen: 1 Minute",
+        "S": "Beitrag des Rings und des Kerns, über den Querschnitt gemittelt"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "ketchup_tauw": "Zug an der Wand (Schubspannung)",
+        "ketchup_rho": "Dichte des Ketchups",
+        "ketchup_g": "Erdbeschleunigung",
+        "ketchup_alpha": "Neigung des Rohrs gegen die Waagrechte",
+        "ketchup_a": "Stoss in Vielfachen von g",
+        "ketchup_D": "Innendurchmesser des Rohrs",
+        "ketchup_tau0": "Fliessgrenze des schon fliessenden Ketchups",
+        "ketchup_K": "Konsistenz, ein Mass der Zähigkeit",
+        "ketchup_shear": "Scherrate: wie rasch benachbarte Schichten aneinander vorbeigleiten",
+        "ketchup_n": "Fliessindex; unter 1 wird der Ketchup beim Scheren dünner",
+        "ketchup_taus": "Zug, den ganz ausgeruhter Ketchup aushält",
+        "ketchup_phi": "Anteil des Kerns am Radius",
+        "ketchup_U": "mittleres Tempo im Rohr",
+        "ketchup_Rp": "Radius des Kerns",
+        "ketchup_R": "Innenradius des Rohrs",
+        "ketchup_J": "Beitrag von Ring und Kern, wie ihn die Quelle schreibt"
+      },
+      "cases": {
+        "ketchup": {
+          "curve": {
+            "title": "Am Ende der Messung: 210 je Sekunde",
+            "setting": "Ein Rohr von 27.97 mm, die Mündung nach unten; an seiner Wand zieht das Gewicht mit 78.87 Pa.",
+            "reads": "Für Ketchup mit 33 % bei 30 °C wurden bis zu einer Scherrate von 210 je Sekunde ein Fliessindex von 0.2131, eine Konsistenz von 22.5047 Pa·sⁿ und eine Fliessgrenze von 8.544 Pa gemessen.",
+            "why": "Prüft das Fliessgesetz der Seite an der Wand des Rohrs. Von Hand: 8.544 Pa + 22.5047 Pa · 210^0.2131 = 78.87 Pa; so viel Zug muss 210 je Sekunde ergeben."
+          },
+          "core": {
+            "title": "Der Kern im 20-mm-Rohr: 15.15 % des Radius",
+            "setting": "Ein Rohr von 20 mm, die Mündung nach unten; der Ketchup kommt von selbst.",
+            "reads": "Der Zug wächst von der Mitte zur Wand gleichmässig, τ_w = −(∂P/∂z)·R/2; darum verhält sich die Fliessgrenze zum Zug an der Wand wie der Radius des Kerns zu dem des Rohrs.",
+            "why": "Prüft, wie dick der Kern gezeichnet wird. Von Hand: 1150 · 9.81 · 0.010/2 = 56.41 Pa an der Wand, 8.544/56.41 = 0.1515."
+          },
+          "speed": {
+            "title": "Das Tempo im 20-mm-Rohr: 39.83 mm/s",
+            "setting": "Dasselbe Rohr von 20 mm, die Mündung nach unten.",
+            "reads": "Das Fliessgesetz, über den Querschnitt des Rohrs summiert, gibt das mittlere Tempo als n·D/2 · (τ_w/K)^(1/n) · J mit φ = τ₀/τ_w.",
+            "why": "Prüft das Tempo, mit dem der Ketchup auf der Seite läuft. Von Hand: 0.2131 · 10 mm · 74.59 je Sekunde · 0.2506 = 39.83 mm/s."
+          },
+          "widest": {
+            "title": "Das weiteste Rohr, das 45 Pa hält: 15.96 mm",
+            "setting": "Ketchup von mittlerer Festigkeit, zehn Minuten ausgeruht, die Mündung nach unten.",
+            "reads": "20 gekaufte Ketchups, bei 23 und 45 °C gemessen, gaben in Ruhe im Mittel bei 45 Pa nach; der kleinste Wert war 25, der grösste 65 Pa.",
+            "why": "Prüft, von welcher Weite an der Ketchup auf der Seite von selbst kommt. Von Hand: 4 · 45/(1150 · 9.81) = 0.01596 m.",
+            "step": "Keine Quelle nennt die Weite. Das Gewicht je Länge, ρ·g·π·D²/4, hängt am Umfang π·D; ihr Verhältnis ist der Zug ρ·g·D/4. Er erreicht τ_s bei D = 4·τ_s/(ρ·g)."
+          },
+          "jolt": {
+            "title": "Der festeste Ketchup im 10-mm-Rohr: ein Stoss von 1.305 g",
+            "setting": "Ein enges Rohr von 10 mm mit Ketchup, der 65 Pa aushält; der Stoss steht auf 1 g und genügt nicht.",
+            "reads": "Der grösste Wert von 20 gekauften Ketchups in Ruhe, bei 23 und 45 °C gemessen, war 65 Pa.",
+            "why": "Prüft den kleinsten Stoss, der löst. Von Hand: Das Gewicht gibt 1150 · 9.81 · 0.010/4 = 28.20 Pa; 65/28.20 = 2.305 Gewichte, eines davon ist das eigene.",
+            "step": "Keine Quelle rechnet den Stoss aus. Er wirkt längs des Rohrs wie ein zusätzliches Gewicht vom a-Fachen: ρ·g·(1 + a)·D/4 = τ_s, nach a aufgelöst."
+          },
+          "tilt": {
+            "title": "Das 20-mm-Rohr lässt bei 52.9° los",
+            "setting": "Ein Rohr von 20 mm mit Ketchup von mittlerer Festigkeit, zehn Minuten ausgeruht.",
+            "reads": "Der Rat eines Rheologen: die Flasche öffnen, neigen und den Winkel vergrössern, bis die Sauce zu fliessen beginnt.",
+            "why": "Prüft, bei welcher Neigung der Ketchup auf der Seite losfliesst. Von Hand: sin α = 45/56.41 = 0.798, also α = 52.9°.",
+            "step": "Die Quelle nennt keinen Winkel. Längs des geneigten Rohrs zieht nur der Anteil sin α des Gewichts: ρ·g·sin α·D/4 = τ_s."
+          }
+        }
+      }
+    }
+  }
+}

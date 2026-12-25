@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "golfball": {
+      "at": {
+        "ball": "Una pallina da golf ha da 300 a 500 fossette, profonde ciascuna circa 0,25 mm. Sembra che debbano frenarla. È il contrario.",
+        "origin": "Lo si scoprì giocando: agli inizi del golf in Scozia si notò che le palline vecchie e ammaccate volavano più lontano di quelle nuove e lisce. Presto si cominciò a intaccare apposta quelle nuove. Verso il 1905 uscivano già di fabbrica con le fossette.",
+        "you": "Qui partono due palline con lo stesso colpo, una liscia e una con le fossette. Lei sceglie velocità, rotazione e angolo. Il volo è calcolato senza vento, fino al primo rimbalzo."
+      },
+      "view_flight": "L’aria intorno alla pallina liscia e a quella con le fossette, sotto i due voli",
+      "view_drag": "Il coefficiente di resistenza delle due palline secondo la velocità",
+      "play": {
+        "title": "Tocca a Lei colpire",
+        "hint": "Ogni cursore fa ripartire il colpo. Tolga la rotazione: che cosa resta del vantaggio delle fossette?",
+        "men": "Tour maschile",
+        "women": "Tour femminile",
+        "no_spin": "Senza rotazione",
+        "smooth_lift": "Portanza della pallina liscia",
+        "lift_none": "Nessuna",
+        "lift_same": "Come con le fossette",
+        "speed": "Velocità dopo il colpo",
+        "speed_hint": "269 km/h è la media dei colpi di partenza nel tour maschile statunitense, 225 km/h in quello femminile.",
+        "spin": "Rotazione",
+        "spin_hint": "Rotazione all’indietro in giri al minuto: la parte alta gira all’indietro.",
+        "launch": "Angolo di partenza",
+        "launch_hint": "Quanto è ripida la partenza, rispetto all’orizzontale.",
+        "dimpled_tile": "Volo con le fossette",
+        "smooth_tile": "Volo, liscia",
+        "share_tile": "Liscia a confronto",
+        "share_note": "del volo con le fossette",
+        "drag_tile": "Coefficiente di resistenza con le fossette",
+        "smooth_drag_tile": "Coefficiente di resistenza, liscia",
+        "drag_note": "alla partenza",
+        "top_tile": "Punto più alto con le fossette",
+        "caption": "Sotto, i voli in scala e in tempo reale. Sopra, l’aria come schizzo: il punto in cui si stacca dalla pallina viene da una simulazione, il resto è disegnato a mano libera. Le cifre valgono per il momento mostrato; dopo l’atterraggio restano ferme.",
+        "status": {
+          "none": "Con le fossette la pallina vola {{dimpled}} m, liscia solo {{smooth}} m. È il {{share}} %.",
+          "same": "Se la pallina liscia avesse una portanza altrettanto buona, volerebbe {{smooth}} m, il {{share}} % dei {{dimpled}} m con le fossette. Quel che ancora manca lo costa la resistenza maggiore.",
+          "still": "Senza rotazione l’aria non sostiene nessuna delle due. Con le fossette sono {{dimpled}} m, liscia {{smooth}} m, cioè il {{share}} %."
+        }
+      },
+      "scene": {
+        "smooth": "Liscia",
+        "dimpled": "Con fossette",
+        "drag": "Resistenza: {{n}} × peso",
+        "lift": "Portanza: {{n}} × peso",
+        "no_lift": "Nessuna portanza",
+        "time": "{{t}} s"
+      },
+      "chart": {
+        "caption": "Più la linea è bassa, meno l’aria frena a pari velocità. Per entrambe le palline a un certo punto cala, ma a velocità molto diverse. In grigio: le velocità della pallina con le fossette in questo volo. Il calo è disegnato come un gradino; in realtà è graduale.",
+        "axis": "Velocità di una pallina da golf in km/h",
+        "smooth": "liscia",
+        "dimpled": "con fossette",
+        "falls": "da {{v}} km/h"
+      },
+      "sweet": {
+        "answer": "Perché le fossette tengono l’aria più a lungo attaccata alla pallina. A frenare una pallina è soprattutto la scia di vortici dietro di lei. Lungo una pelle liscia l’aria scorre calma e si stacca già nel punto più largo: la scia è larga quanto la pallina. Le fossette agitano il sottile strato vicino alla pelle. Quest’aria segue la curva più indietro, e la scia si restringe.",
+        "between": "Anche su una pallina liscia questo strato diventa turbolento, ma solo se è abbastanza veloce: una pallina da golf dovrebbe volare a circa 456 km/h. Con le fossette bastano circa 62 km/h. Il colpo di questa pagina parte a 269 km/h e non scende mai sotto 88 km/h. Sta quindi tutto nella zona in cui aiutano solo le fossette.",
+        "lift": "La sorpresa è che la minore resistenza non è nemmeno la cosa principale. Senza rotazione, in questo modello la pallina con le fossette vola 124 m, quella liscia 100 m. Solo con la rotazione i 124 m diventano 227 m. La pallina che gira devia l’aria verso il basso e in cambio viene sollevata, all’inizio con il doppio del suo peso. Alla liscia manca questo aiuto: in una galleria del vento, nel 1949, sotto i 5000 giri al minuto veniva addirittura spinta in basso."
+      },
+      "model": {
+        "intro": "Sulla pallina in volo agiscono il suo peso e l’aria. L’aria la frena e, se gira, la solleva anche.",
+        "forces": "Resistenza e portanza crescono entrambe con il quadrato della velocità. Tutto ciò che fa la pelle della pallina sta nei due coefficienti.",
+        "reynolds": "Se lo strato vicino alla pelle resta calmo o diventa vorticoso lo decide il numero di Reynolds: velocità per diametro, diviso per la viscosità dell’aria. Sopra un numero critico la resistenza cala. Ne segue una velocità critica per ogni pallina.",
+        "crisis_numbers": "Per le sfere lisce il numero critico è circa 370 000, per le palline da golf con fossette circa 50 000; un altro disegno di fossette ha dato circa 80 000. Alla partenza la pallina di questa pagina ha 218 000. In una simulazione senza rotazione e con numeri di Reynolds simili l’aria si stacca dalla pallina liscia già a 87° dal suo punto più avanzato, da quella con le fossette solo a 105-110°.",
+        "fit_intro": "I coefficienti della pallina con le fossette li hanno ricavati A. J. Smits e D. R. Smith nel 1994 da misure in galleria del vento. La pagina prende le loro formule da un brevetto che le riporta.",
+        "drag_fit": "Il coefficiente di resistenza resta vicino a 0,3 per tutto il volo. Sale un poco con la rotazione: S dice quanto è veloce la pelle rispetto al volo.",
+        "lift_fit": "Il coefficiente di portanza cresce con la rotazione, ma non in proporzione: il doppio della rotazione dà solo circa un terzo in più.",
+        "start_numbers": "Alla partenza del colpo maschile il coefficiente con le fossette è 0,31, liscia 0,50. L’aria frena l’una con 3,4 volte il suo peso, l’altra con 5,4 volte. La portanza della pallina con le fossette è 2,1 volte il suo peso. Perciò all’inizio sale ancora più ripida.",
+        "smooth": "Per la pallina liscia la portanza è un’ipotesi. Nel 1949 J. M. Davies ne misurò una diretta verso il basso, sotto i 5000 giri al minuto. La pagina non ne calcola alcuna, il che è piuttosto generoso. Con il selettore riceve il coefficiente dell’altra: allora vola 155 m, il 68 % invece del 44 %.",
+        "measured": "Quanto corrisponde? Misurati, i colpi di partenza del tour maschile statunitense volano in media 251 m; il modello dà 227 m. Per le donne sono 199 m, nel modello 193 m. Che una pallina liscia arriverebbe solo a circa metà distanza lo scrissero nel 2005 anche due esperti di un produttore di palline."
+      },
+      "computed": {
+        "motion": "Tre frecce insieme accelerano la pallina: il peso verso il basso, la resistenza contro la direzione di volo, la portanza perpendicolare a essa, verso l’alto.",
+        "spin": "L’aria frena anche la rotazione, tanto più quanto più veloce vola la pallina. Nel volo di questa pagina scende da 2686 a 2145 giri al minuto.",
+        "solved": "Si calcola con il metodo di Runge-Kutta a passi di 10 ms, finché la pallina è a terra. La pallina pesa 45,93 g e misura 42,67 mm, i limiti delle regole del golf. L’aria è quella al livello del mare a 15 °C.",
+        "range": "Le formule sono proposte per numeri di Reynolds da 70 000 a 210 000 e per S da 0,08 a 0,2. Fuori, la pagina tiene il seno al valore del bordo e lascia proseguire S. Il volo iniziale della pagina vi rientra quasi del tutto: il numero di Reynolds comincia da 218 000 e S sale fino a 0,21.",
+        "left_out": "Tralasciati: il vento, la rotazione laterale e il rotolamento dopo la caduta. Incerta è anche la resistenza della pallina liscia: la pagina prende il coefficiente 0,5 di una sfera. Davies misurò in galleria del vento 0,36 N dove ne risultano 0,45 N. Con il suo valore la pallina liscia arriverebbe a 111 m, il 49 %. Come la rotazione curva una traiettoria di lato lo mostra"
+      },
+      "symbols": {
+        "D": "resistenza dell’aria, contro il volo",
+        "L": "portanza, perpendicolare al volo",
+        "rho": "densità dell’aria, 1,225",
+        "CD": "coefficiente di resistenza",
+        "CL": "coefficiente di portanza",
+        "A": "sezione della pallina",
+        "v": "velocità della pallina",
+        "d": "diametro della pallina, 0,04267",
+        "Re": "numero di Reynolds",
+        "nu": "viscosità dell’aria divisa per la sua densità, 1,46·10⁻⁵",
+        "Rek": "numero di Reynolds critico: 370 000 liscia, 50 000 con fossette",
+        "vk": "velocità critica",
+        "S": "fattore di rotazione: velocità della pelle su quella della pallina",
+        "r": "raggio della pallina",
+        "omega": "velocità di rotazione; con il punto la sua variazione",
+        "m": "massa della pallina, 0,04593",
+        "vec_v": "velocità come freccia; con il punto la sua variazione",
+        "g": "accelerazione di gravità, verso il basso",
+        "vhat": "direzione di volo, una freccia di lunghezza 1",
+        "nhat": "perpendicolare al volo, verso l’alto, una freccia di lunghezza 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "golfball": {
+          "men": {
+            "title": "Il colpo maschile: 251 m",
+            "setting": "167 mph (269 km/h), 10,9°, 2686 giri al minuto, con fossette.",
+            "reads": "TrackMan misura le palline con il radar e indica per il tour maschile statunitense un volo medio di 251 m.",
+            "why": "Verifica tutto il modello con misure. Resta sotto del 9 %: le formule sono del 1994, le palline di oggi, ed entrambe sono medie."
+          },
+          "women": {
+            "title": "Il colpo femminile: 199 m",
+            "setting": "140 mph (225 km/h), 13,2°, 2611 giri al minuto, con fossette.",
+            "reads": "TrackMan indica per il tour femminile statunitense un volo medio di 199 m.",
+            "why": "Un colpo più lento e più ripido: verifica se il modello regge anche lì. Dà 193 m, il 3 % in meno."
+          },
+          "half": {
+            "title": "Liscia, circa la metà",
+            "setting": "Il colpo maschile, la pallina liscia senza portanza.",
+            "reads": "Due esperti di un produttore di palline su «Scientific American»: una pallina liscia volerebbe solo circa la metà.",
+            "why": "Verifica la risposta della pagina. Il modello dà 0,44; «circa» lascia margine, e la portanza della pallina liscia è un’ipotesi."
+          },
+          "tunnel": {
+            "title": "La pallina liscia in galleria del vento: 0,36 N",
+            "setting": "Una pallina liscia in un vento di 105 piedi al secondo (115 km/h). I cursori mostrano il colpo maschile, perché qui nessuno parte così piano.",
+            "reads": "Davies misurò nel 1949 circa 0,08 libbre, cioè 0,36 N.",
+            "why": "Qui la pagina si scosta visibilmente: con il coefficiente 0,5 di una sfera liscia sono 0,45 N, un quarto in più. Con il valore di Davies la pallina liscia arriverebbe al 49 % invece del 44 %."
+          },
+          "decay": {
+            "title": "Quanto dura la rotazione: 23,8 s",
+            "setting": "Una pallina a 100 mph (161 km/h) costanti. I cursori mostrano il colpo maschile.",
+            "reads": "Il brevetto ricava dalle misure di Smits e Smith una costante di tempo di 23,8 s.",
+            "why": "Verifica il frenamento della rotazione. Un volo dura solo 7 s, perciò la pallina conserva gran parte della rotazione."
+          },
+          "steps": {
+            "title": "I due voli, ricalcolati",
+            "setting": "Il colpo maschile. Si confronta la somma dei due voli.",
+            "reads": "Lo stesso volo con velocità e pendenza invece di due velocità, in tutto 327,1 m.",
+            "why": "Verifica il calcolo, non la natura: un errore nelle forze o nel passo di tempo si vedrebbe qui.",
+            "step": "Le forze scomposte lungo e attraverso la traiettoria, con la regola del punto medio a passi di 1 ms."
+          }
+        }
+      },
+      "symbols": {
+        "golfball_D": "resistenza dell’aria, contro il volo",
+        "golfball_L": "portanza, perpendicolare al volo",
+        "golfball_rho": "densità dell’aria, 1,225",
+        "golfball_CD": "coefficiente di resistenza",
+        "golfball_CL": "coefficiente di portanza",
+        "golfball_A": "sezione della pallina",
+        "golfball_Re": "numero di Reynolds",
+        "golfball_S": "fattore di rotazione: velocità della pelle su quella della pallina",
+        "golfball_v": "velocità della pallina",
+        "golfball_r": "raggio della pallina, 0,021335",
+        "golfball_m": "massa della pallina, 0,04593",
+        "golfball_g": "accelerazione di gravità, 9,80665",
+        "golfball_xs": "volo della pallina liscia",
+        "golfball_xd": "volo della pallina con le fossette",
+        "golfball_tau": "tempo in cui la rotazione scende a poco più di un terzo",
+        "golfball_gamma": "pendenza della traiettoria"
+      }
+    }
+  }
+}

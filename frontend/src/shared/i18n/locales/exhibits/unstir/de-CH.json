@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "unstir": {
+      "at": {
+        "cylinders": "Zwei aufrechte Glaszylinder, einer im anderen, dazwischen ein Spalt von 1.5 cm voll Glycerin. Darin schwebt ein Tropfen Tinte. Mit einer Kurbel drehen Sie den inneren Zylinder; der äussere steht still.",
+        "turn": "Drehen Sie viermal: Der Tropfen wird zu einem dünnen Streifen ausgezogen, der sich um den Spalt windet, und scheint verrührt. Drehen Sie viermal zurück: Der Tropfen sammelt sich wieder, fast wie vorher.",
+        "origin": "Ein Klassiker der Physik-Hörsäle: J. P. Heller beschrieb ihn 1960 als «Entmischungs-Vorführung», G. I. Taylor filmte ihn 1967."
+      },
+      "view": "Die beiden Zylinder von oben: das Glycerin im Spalt, der Tropfen Tinte als Punkte, gestrichelt, wo er hineingegeben wurde, und die Kurbel am inneren Zylinder",
+      "play": {
+        "title": "Die Kurbel drehen",
+        "hint": "Ziehen Sie den gelben Knopf um die Mitte, oder drehen Sie mit den Schaltflächen: viermal vorwärts, dann zurück zum Anfang. Die Pfeiltasten drehen in kleinen Schritten.",
+        "crank": "Kurbel des inneren Zylinders",
+        "turns_value": "{{turns}} Umdrehungen",
+        "forward": "Vier Umdrehungen",
+        "back": "Zurück zum Anfang",
+        "new_drop": "Neuer Tropfen",
+        "caption": "Von oben. Gestrichelt: wo der Tropfen hineingegeben wurde. Am inneren Zylinder dreht das Glycerin mit, am äusseren Glas steht es still.",
+        "fast": "Bei Ihrem Tempo ist die Reynolds-Zahl {{re}}, über 1: Die Trägheit der Flüssigkeit zählt dann mit, und das Modell lässt sie weg. Drehen Sie langsamer.",
+        "turned": "Zylinder gedreht",
+        "turns_unit": "U",
+        "apart": "Tinte vom Ausgangsort entfernt",
+        "reynolds": "Reynolds-Zahl bei Ihrem Tempo",
+        "time": "Seit dem Tropfen"
+      },
+      "change": {
+        "title": "Das Exponat verändern",
+        "hint": "Von Wasser bis Honig: Je dünner die Flüssigkeit, desto schneller wandert die Tinte und desto mehr zählt die Trägheit der Flüssigkeit.",
+        "viscosity": "Zähigkeit der Flüssigkeit",
+        "water": "Wasser",
+        "glycerine": "Glycerin",
+        "honey": "Honig",
+        "viscosity_hint": "Wie dickflüssig die Flüssigkeit ist. Eine neue Flüssigkeit bekommt einen neuen Tropfen. Die Dichte bleibt die von Glycerin, 1261 kg/m³.",
+        "thin": "Bei dieser Zähigkeit ist die Reynolds-Zahl im Tempo des Exponats {{re}} und die Taylor-Zahl {{ta}}: keine langsame Strömung mehr. Das Modell der Seite lässt die Trägheit weg und gilt hier nicht. Eine echte Flüssigkeit, so dünn, käme nicht zurück: Sie dreht weiter, wenn die Hand anhält, und ab einer Taylor-Zahl von 1708 rollt sie sich zu Wirbeln auf, die die Tinte quer durch den Spalt tragen.",
+        "reynolds": "Reynolds-Zahl, eine Umdrehung in 4 s",
+        "minute": "Die Tinte wandert in einer Minute",
+        "settle": "Die Reibung durchquert den Spalt in"
+      },
+      "symbols": {
+        "v": "die Geschwindigkeit der Flüssigkeit um die Achse",
+        "r": "der Abstand von der Achse",
+        "omega": "die Winkelgeschwindigkeit des inneren Zylinders",
+        "r1": "der Radius des inneren Zylinders, 3 cm",
+        "r2": "der Radius des äusseren Glases, 4.5 cm",
+        "a": "eine Konstante des Profils, von den Wänden bestimmt",
+        "b": "eine zweite Konstante des Profils, von den Wänden bestimmt",
+        "phi": "wie weit sich ein Ring der Flüssigkeit gedreht hat",
+        "alpha": "wie weit sich der innere Zylinder gedreht hat",
+        "s": "der Anteil des Rings an der Drehung des Zylinders: 1 an der inneren Wand, 0 an der äusseren",
+        "re": "die Reynolds-Zahl: Trägheit gegen Reibung",
+        "rho": "die Dichte der Flüssigkeit",
+        "eta": "die Zähigkeit der Flüssigkeit",
+        "d": "die Breite des Spalts, 1.5 cm",
+        "x2": "das mittlere Quadrat, wie weit die Tinte in einer Richtung abschweift",
+        "diffusivity": "der Diffusionskoeffizient der Tinte",
+        "t": "die Zeit",
+        "kb": "die Boltzmann-Konstante",
+        "temperature": "die Temperatur, hier 20 °C",
+        "ink": "der Radius eines Tintenmoleküls, angenommen 0.5 nm"
+      },
+      "model": {
+        "intro": "Das Glycerin haftet an beiden Glaswänden. Am inneren Zylinder dreht es mit, am äusseren Glas steht es still, und dazwischen gleitet jeder Ring der Flüssigkeit an seinen Nachbarn vorbei. Zwischen zwei langen Zylindern hat diese Strömung ein einfaches Profil, die kreisförmige Couette-Strömung:",
+        "profile": "Die Geschwindigkeit fällt von der der inneren Wand auf null an der äusseren; Ω ist, wie schnell sich der innere Zylinder dreht.",
+        "share": "Ein Ring im Abstand r dreht sich um den Anteil s(r) dessen, was sich der Zylinder dreht. Die Mitte des Tropfens macht 0.352 jeder Umdrehung mit, sein innerer Rand 0.64, sein äusserer 0.14: Vier Umdrehungen ziehen den Tropfen über zwei Umdrehungen des Spalts aus.",
+        "back": "Der Anteil hängt nur davon ab, wo der Ring ist – nicht davon, wie schnell oder wann der Zylinder dreht. Drehen Sie den Zylinder dorthin zurück, wo er begann, dreht jeder Ring genau so weit zurück, wie er vorwärts gedreht hat: Der Tropfen ist wieder da.",
+        "reynolds": "Das gilt nur, solange die Reibung die Trägheit der Flüssigkeit überwiegt: eine Stokes-Strömung, mit einer Reynolds-Zahl deutlich unter 1. Dann folgt die Strömung dem Zylinder sofort und hat keine eigene Bewegung. Glycerin, einmal in 4 s gedreht, hat Re = 0.63, und die Reibung durchquert den Spalt in 0.20 s.",
+        "diffusion": "Was die Rückkehr stört, ist die Tinte selbst: Ihre Moleküle wandern zufällig umher. In Glycerin ist D = 3.0·10⁻¹³ m²/s, die Tinte schweift in einer Minute 6.0 µm ab. Ein Schritt quer zum Spalt ändert den Anteil an der Drehung: Nach vier Umdrehungen hin und zurück im Tempo des Exponats liegt der Tropfen 0.15 mm daneben, im quadratischen Mittel.",
+        "water": "Wasser ist 1410-mal dünner. Im gleichen Tempo ist seine Reynolds-Zahl 890 (mit der Dichte von Glycerin, wie sie der Schieberegler behält) und die Taylor-Zahl 320 000, weit über 1708. Nur eine Stokes-Strömung läuft rückwärts: Eine Strömung mit Trägheit hängt davon ab, wie sie sich vorher bewegt hat, dreht weiter, wenn die Hand anhält, und rollt sich über 1708 zu Taylor-Wirbeln auf, die die Tinte quer durch den Spalt tragen. Das Modell der Seite lässt die Trägheit weg; mit der Zähigkeit von Wasser zeigt es nur, wie viel schneller die Tinte wandert, 0.23 mm in einer Minute – nicht, was Wasser tut.",
+        "left_out": "Weggelassen: die Trägheit der Flüssigkeit; die Enden der Zylinder oben und unten, wo die Strömung nicht die langer Zylinder ist; das Gewicht der Tinte, das sie langsam sinken lässt; und die Höhe des Tropfens – die Seite zeigt den Spalt von oben."
+      },
+      "computed": {
+        "drop": "Der Tropfen besteht aus 800 Punkten, die eine Scheibe von 8 mm Durchmesser in der Mitte des Spalts füllen, angeordnet auf der Spirale einer Sonnenblume.",
+        "step": "Jedes Bild dreht jeden Punkt exakt um den Anteil seines Rings an der Drehung der Kurbel und gibt ihm dann einen zufälligen Stoss quer zum Spalt und entlang, im Mittel so gross, wie die Diffusion in dieser Zeit wandert.",
+        "point": "wo ein Punkt des Tropfens ist: sein Winkel und sein Abstand von der Achse",
+        "turn": "wie weit sich die Kurbel im Bild gedreht hat",
+        "kick": "der zufällige Stoss des Punkts in zwei Richtungen",
+        "frame": "die Dauer des Bilds, etwa eine Sechzigstelsekunde",
+        "exact": "Es gibt keine Differenzialgleichung, die Schritt für Schritt gelöst wird: Eine langsame Strömung ist in jedem Augenblick so, wie der Zylinder sie macht, darum ist die Drehung exakt. Die Stösse kommen aus einem Zufallsgenerator mit festem Startwert, im Browser dieselben Zahlen wie in der Rechnung; jeder ist gleichverteilt, und ihre Summe über viele Bilder breitet sich aus wie Diffusion. Ein Punkt, der gegen eine Wand gestossen wird, prallt an ihr ab."
+      },
+      "chart": {
+        "turns": "Umdrehungen des Rings",
+        "radius": "Abstand von der Achse",
+        "inner_edge": "Tropfen, innerer Rand",
+        "outer_edge": "Tropfen, äusserer Rand"
+      },
+      "sweet": {
+        "trick": "Der Trick: Jeder Ring der Flüssigkeit dreht sich um seinen eigenen Anteil der Drehung des Zylinders – ganz an der inneren Wand, gar nicht an der äusseren –, und der Anteil hängt nur davon ab, wo der Ring ist. Der Tropfen wird also geschert, nicht vermischt: Jedes Stück Tinte bleibt auf seinem Ring. Zurückdrehen macht die Scherung Ring für Ring rückgängig.",
+        "edges": "Nach vier Umdrehungen des Zylinders ist der innere Rand des Tropfens {{inner}}-mal herumgegangen, der äussere {{outer}}-mal: Der Tropfen ist über {{spread}} Umdrehungen des Spalts ausgezogen.",
+        "blur": "Was bleibt, ist die Diffusion: In Glycerin wandert die Tinte wenige Mikrometer pro Minute, und der Tropfen kommt auf 0.15 mm genau zurück. Je dünner die Flüssigkeit, desto mehr verschwimmt er – probieren Sie den Schieberegler."
+      }
+    },
+    "checks": {
+      "cases": {
+        "unstir": {
+          "profile": {
+            "title": "Die Geschwindigkeit quer über den Spalt",
+            "setting": "Innerer Zylinder mit 3 cm Radius, eine Umdrehung in 4 s, der äussere mit 4.5 cm in Ruhe; die Mitte des Spalts.",
+            "reads": "Zwischen einem drehenden inneren und einem ruhenden äusseren Zylinder läuft die Flüssigkeit mit v = A·r + B/r um: an der inneren Wand mit deren Geschwindigkeit, an der äusseren gar nicht.",
+            "why": "Prüft den Anteil jeder Umdrehung, um den die Seite die Tinte bewegt: in der Mitte des Spalts, 3.75 cm von der Achse, läuft die Flüssigkeit mit 20.73 mm/s, 0.352 der Umdrehung."
+          },
+          "reversal": {
+            "title": "Hin und zurück",
+            "setting": "Glycerin; der Tropfen viermal vorwärts gedreht in 240 Schritten zu 6° und zurück in vier ganzen Umdrehungen, ohne dass Zeit vergeht, so dass die Tinte nicht wandern kann.",
+            "reads": "Eine rückwärts laufende Stokes-Strömung erfüllt dieselben Gleichungen wie die vorwärts laufende. Zurückgedreht bis zum Anfang, bringt der Zylinder jedes Stück Tinte an seinen Anfang zurück, wie auch immer er unterwegs gedreht wurde.",
+            "why": "Prüft den Kern des Exponats: Die 800 Punkte des Tropfens landen dort, wo sie hineingegeben wurden, auf weit unter ein Pikometer genau. Auf der Seite wandert die Tinte unterdessen, und vier Umdrehungen hin und zurück im Tempo des Exponats lassen sie 0.15 mm daneben."
+          },
+          "reynolds": {
+            "title": "Reibung schlägt Trägheit",
+            "setting": "Glycerin bei 20 °C, 1.261 g/cm³ und 1.412 Pa·s; eine Umdrehung in 4 s.",
+            "reads": "Die Reynolds-Zahl ρ·u·L/μ wägt die Trägheit der Flüssigkeit gegen ihre Reibung ab. Eine Stokes-Strömung braucht sie deutlich unter 1.",
+            "why": "Prüft die Zahl, die die Seite für das Exponat zeigt: Re = 0.63, unter 1. Nicht weit darunter: Viermal schneller gedreht, verliesse das Glycerin den Bereich des Modells.",
+            "step": "Die Quelle überlässt u und L der Konvention. Hier ist u die Geschwindigkeit der inneren Wand Ω₁·R₁ und L der Spalt R₂ − R₁, wie für die Strömung zwischen Zylindern üblich."
+          },
+          "taylor": {
+            "title": "Keine Wirbel",
+            "setting": "Glycerin; eine Umdrehung in 4 s; der äussere Zylinder in Ruhe (μ = 0).",
+            "reads": "Ab einer Taylor-Zahl von 1708 rollen sich die Kreise einer Couette-Strömung zu Taylor-Wirbeln auf, die die Flüssigkeit quer durch den Spalt tragen. Die Quelle gibt die Zahl für einen engen Spalt an.",
+            "why": "Prüft, dass Glycerin weit davon entfernt bleibt: Ta = 0.16, zehntausendmal zu wenig. Der Spalt hier, 1.5 cm um 3 cm, ist nicht eng, also ist 1708 ein Anhaltspunkt, keine genaue Schwelle."
+          },
+          "wander": {
+            "title": "Die Tinte wandert",
+            "setting": "Glycerin; der Tropfen 10 s sich selbst überlassen, mit den 60 Bildern pro Sekunde der Seite.",
+            "reads": "Ein zufällig bewegtes Molekül schweift im Mittel √(2·D·t) in jede Richtung ab, mit D = k_B·T/(6π·η·r) für eine Kugel mit Radius r in einer Flüssigkeit der Zähigkeit η. Die Seite nimmt für das Tintenmolekül 0.5 nm Radius an.",
+            "why": "Prüft die zufälligen Stösse der Seite: 2.47 µm erwartet, die 800 Punkte des Tropfens ergeben 2.51. Erlaubt: drei Standardfehler eines Mittels über 800 Punkte, 5.3 %."
+          }
+        }
+      },
+      "symbols": {
+        "unstir_speed": "die Geschwindigkeit der Flüssigkeit um die Achse",
+        "unstir_radius": "der Abstand von der Achse",
+        "unstir_rates": "die Winkelgeschwindigkeiten des inneren und des äusseren Zylinders",
+        "unstir_walls": "die Radien des inneren und des äusseren Zylinders",
+        "unstir_mu": "das Verhältnis der beiden Winkelgeschwindigkeiten, Ω₂/Ω₁: 0, wenn der äussere Zylinder ruht",
+        "unstir_eta": "das Verhältnis der beiden Radien, R₁/R₂",
+        "unstir_ring_turn": "wie weit sich ein Ring der Flüssigkeit dreht",
+        "unstir_share": "der Anteil des Rings an der Drehung des Zylinders",
+        "unstir_cylinder_turn": "wie weit sich der innere Zylinder dreht",
+        "unstir_reynolds": "die Reynolds-Zahl",
+        "unstir_density": "die Dichte der Flüssigkeit",
+        "unstir_wall_speed": "die Geschwindigkeit der inneren Wand",
+        "unstir_gap": "die Breite des Spalts",
+        "unstir_viscosity": "die Zähigkeit der Flüssigkeit",
+        "unstir_taylor": "die Taylor-Zahl",
+        "unstir_a": "die Konstante A des Profils",
+        "unstir_inner_rate": "die Winkelgeschwindigkeit des inneren Zylinders",
+        "unstir_outer": "der Radius des äusseren Zylinders",
+        "unstir_kinematic": "die kinematische Zähigkeit: Zähigkeit durch Dichte",
+        "unstir_displacement": "wie weit ein Molekül in einer Richtung abschweift",
+        "unstir_diffusivity": "der Diffusionskoeffizient",
+        "unstir_time": "die Zeit",
+        "unstir_boltzmann": "die Boltzmann-Konstante",
+        "unstir_temperature": "die Temperatur",
+        "unstir_dynamic": "die Zähigkeit der Flüssigkeit",
+        "unstir_stokes_radius": "der Radius des Moleküls, als Kugel genommen"
+      }
+    }
+  }
+}

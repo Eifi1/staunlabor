@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "leonardo": {
+      "side_view": "Le pont de côté : un bâton couché sur chaque rive, les bâtons longs en deux couleurs, les traverses en cercles, un point pour la force à chaque contact, et la personne que l’on peut faire traverser",
+      "top_view": "Le pont vu d’en haut : les traverses en travers, les bâtons longs par paires à l’extérieur et à l’intérieur, tour à tour au-dessus et au-dessous des traverses",
+      "at": {
+        "bridge": "Un arc fait uniquement de bâtons de bois identiques franchit un fossé. Rien n’est cloué, lié ni collé : chaque paire de bâtons longs repose par ses bouts sur deux traverses et en porte une troisième en son milieu.",
+        "build": "On le construit pièce par pièce depuis une rive : une paire de bâtons longs, une traverse sur leur milieu, une sous leurs bouts, en dessous la paire suivante. À chaque paire, l’arc monte un peu plus. Une fois fini, on peut le traverser.",
+        "drawn": "Léonard de Vinci a dessiné un tel pont dans le Codex Atlanticus, le recueil de ses croquis conservé aujourd’hui à Milan."
+      },
+      "play": {
+        "title": "Le pont",
+        "hint": "Faites traverser la personne, ajoutez ou retirez des bâtons, rendez-les plus longs ou plus épais. Les points montrent avec quelle force les bâtons pressent les uns sur les autres et si le frottement suffit.",
+        "caption": "De côté, la personne n’est pas à l’échelle. Chaque point est un contact : plus il est grand, plus les bâtons y pressent fort ; vert tient même sur du bois sec lisse, jaune seulement sur du bois sec rugueux, rouge glisse. Les flèches aux rives montrent avec quelle force le pont y appuie vers le bas.",
+        "top_caption": "D’en haut, pas à l’échelle en travers : chaque traverse repose sur le milieu d’une paire et sous les bouts des deux paires voisines.",
+        "sticks": "Nombre de bâtons",
+        "sticks_hint": "Trois à la fois : une paire de bâtons longs et une traverse. La page n’en admet pas plus qu’il n’en faut pour un demi-cercle.",
+        "length": "Longueur d’un bâton",
+        "length_hint": "Tous les bâtons ont la même longueur ; les traverses sont aussi longues que le pont est large.",
+        "thickness": "Épaisseur d’un bâton",
+        "thickness_hint": "Plus les bâtons sont épais par rapport à leur longueur, plus le pont se plie à chaque traverse.",
+        "walker": "Masse de la personne",
+        "walker_hint": "Elle se tient sur les traverses ; son poids se partage entre les deux entre lesquelles elle se trouve.",
+        "walker_place": "Où se tient la personne",
+        "walker_value": "à {{m}} m du milieu",
+        "weight": "Les bâtons",
+        "weights": {
+          "with": "avec leur poids",
+          "without": "sans poids"
+        },
+        "smooth": "Le pont tient, même sur du bois sec lisse : aucun contact ne demande un coefficient de frottement supérieur à {{grip}}.",
+        "rough": "Le pont tient sur du bois sec rugueux : un contact demande un coefficient de frottement de {{grip}}, plus que les {{low}} du bois lisse.",
+        "slips": "Le pont glisse : aux points rouges il lui faudrait un coefficient de frottement de {{grip}}, et le bois sec donne au plus {{high}}.",
+        "apart": "Le pont se défait : à un contact, un bâton devrait tirer sur un autre.",
+        "limit": "Avec ces bâtons, le pont tient sur du bois sec rugueux jusqu’à {{sticks}} bâtons, la personne au milieu : {{span}} m de portée. Jusqu’au demi-cercle il en faudrait {{most}} pour {{widest}} m, mais le frottement du bois n’y suffit pas.",
+        "limit_all": "Avec ces bâtons, le pont tient jusqu’au demi-cercle : {{sticks}} bâtons, {{span}} m de portée. Davantage de bâtons ne l’allongeraient pas, ils le recourberaient sous ses propres pieds.",
+        "limit_none": "Avec ces bâtons, même le plus petit pont, de six bâtons, glisse : le bois sec donne un coefficient de frottement d’au plus {{high}}."
+      },
+      "figures": {
+        "span": "Portée",
+        "height": "Hauteur",
+        "kink": "Pli à chaque traverse",
+        "wood": "Bois en tout",
+        "grip": "Frottement nécessaire",
+        "grip_note": "plus que ne donne le bois sec",
+        "push": "Appui sur une rive",
+        "strongest": "Contact le plus chargé"
+      },
+      "chart": {
+        "hint": "La portée et le frottement nécessaire en fonction du nombre de bâtons, pour ces bâtons et la personne au milieu ; les lignes horizontales sont le maximum que donnent le bois sec et le bois mouillé, le point est le pont maintenant.",
+        "span": "Portée",
+        "grip": "Frottement nécessaire",
+        "sticks": "Nombre de bâtons",
+        "dry": "bois sec",
+        "wet": "bois mouillé",
+        "now": "maintenant"
+      },
+      "model": {
+        "intro": "Vue de côté, chaque traverse est un cercle et chaque paire de bâtons longs une bande, toutes de même épaisseur. Une paire passe sous sa propre traverse et sur les deux de ses bouts : ses bouts se trouvent ainsi deux épaisseurs plus haut que son milieu. C’est pourquoi la rangée de paires se plie du même angle à chaque traverse, et les traverses se trouvent sur un cercle.",
+        "shape": "Le pli à chaque traverse : d’autant plus fort que les bâtons sont épais par rapport à la distance entre les deux appuis d’une paire. Chaque bâton dépasse d’une épaisseur la traverse sur laquelle il repose. Sans épaisseur, le pont resterait plat.",
+        "circle": "Le cercle où se trouvent les traverses, et la portée entre les bâtons des deux rives : n traverses et les deux des rives couvrent l’angle (n + 1)·θ.",
+        "numbers": "Avec des bâtons de {{length}} m de long et {{thickness}} cm d’épaisseur, une paire repose sur deux appuis distants de {{reach}} m, et le pont se plie de {{kink}}° à chaque traverse. {{sticks}} bâtons franchissent {{span}} m, sur un cercle de {{radius}} m de rayon.",
+        "lever": "Une paire est une poutre sur trois contacts : la traverse sur son milieu l’appuie vers le bas, les deux sous ses bouts la soutiennent. Tant que le pont est plat, chaque bout porte la moitié.",
+        "chain": "Ainsi chaque paire transmet la charge à ses voisines, et les forces croissent vers le milieu. Quand la charge F est sur la traverse du milieu, celle-ci presse avec C chaque bâton en dessous ; pour un nombre pair, F se partage entre les deux traverses du milieu et chacune presse avec B. Aummonier et ses coauteurs l’ont établi en 2025 pour le pont plat.",
+        "friction": "Là où l’arc s’incline, les bâtons ne pressent plus à angle droit les uns sur les autres, et le frottement doit porter le reste. Un bâton ne glisse pas tant que la force le long de lui vaut au plus μ fois la pression qu’il subit : pour du bois sec sur du bois de {{low}} à {{high}}, mouillé {{wet}}.",
+        "left_out": "Laissé de côté : la largeur du pont (il est calculé de côté, chaque paire comme un bâton), son basculement et sa torsion latéraux, la flexion des bâtons et l’écrasement du bois, le recul des bâtons des rives, et ce qui arrive quand un bâton glisse : la page dit seulement où le frottement ne suffit pas. Les traverses ne roulent pas ; une ronde le pourrait, et les ponts construits en ont de plates ou d’entaillées."
+      },
+      "symbols": {
+        "theta": "le pli à chaque traverse",
+        "d": "l’épaisseur d’un bâton",
+        "ell": "la distance entre les deux appuis d’une paire",
+        "L": "la longueur d’un bâton",
+        "R": "le rayon du cercle des traverses",
+        "S": "la portée entre les bâtons des rives",
+        "n": "le nombre de traverses",
+        "N_end": "la pression à un bout d’une paire",
+        "N_middle": "la pression de la traverse sur son milieu",
+        "C": "la pression de la traverse du milieu (C), ou de l’une des deux du milieu (B), sur un bâton en dessous",
+        "F": "la charge sur le pont",
+        "Ft": "la force le long du bâton que porte le frottement",
+        "N": "la pression perpendiculaire au bâton",
+        "mu": "le coefficient de frottement statique",
+        "x": "les inconnues : pression et frottement à chaque contact, et où agit la pression sous chaque traverse",
+        "A": "les conditions d’équilibre : le long, en travers et en rotation, pour chaque paire et chaque traverse",
+        "b": "les poids des bâtons et de la personne",
+        "W": "retient de x les forces de frottement",
+        "lambda": "les multiplicateurs de Lagrange, un par équation"
+      },
+      "sweet": {
+        "thick": "Que le pont devienne un arc tient uniquement à l’épaisseur des bâtons : ici il se plie de {{kink}}° à chaque traverse, avec des bâtons deux fois plus minces de {{half}}° seulement.",
+        "more": "Chaque paire de plus plie le pont un peu plus. Il s’allonge, mais de moins en moins, et passé un demi-cercle il se recourberait sous ses propres pieds. Avant cela il devient trop raide : les bâtons des rives penchent tant que le frottement du bois ne les retient plus.",
+        "banks": "Ce que les rives portent vers le bas, la statique seule le fixe, quelle que soit la répartition du frottement : ici {{left}} N à gauche, {{right}} N à droite, ensemble le poids des bâtons et de la personne. Avec quelle force le pont pousse les rives de côté, elle ne le fixe pas : cela dépend de la répartition du frottement entre les contacts, et avec elle aussi le sens, vers l’intérieur ou vers l’extérieur. C’est pourquoi la page ne montre que l’appui vers le bas."
+      },
+      "computed": {
+        "system": "Chaque bâton est rigide. À chaque contact il y a deux forces inconnues, la pression perpendiculaire au bâton long et le frottement le long de lui, et sous chaque traverse, posée à plat sur sa paire, l’endroit où agit sa pression : 7n inconnues pour n traverses. Chaque paire et chaque traverse doivent être en équilibre, le long, en travers et en rotation : 6n équations. Il reste plus d’inconnues que d’équations ; la statique seule ne fixe pas les forces.",
+        "solve": "De toutes les solutions, la page prend celle qui demande le moins de frottement : la plus petite somme des carrés des forces de frottement. C’est un seul système d’équations linéaires, résolu par élimination de Gauss.",
+        "choice": "C’est un choix, le plus naturel : les forces s’établissent ainsi si les contacts sont rigides en travers et cèdent un peu le long des bâtons (principe du moindre travail de Menabrea). Un pont plat n’a alors besoin d’aucun frottement, et l’on retrouve exactement la chaîne de leviers d’Aummonier et de ses coauteurs.",
+        "check": "Le même calcul est écrit en Python (dans le moteur) et dans le navigateur ; les deux doivent donner les mêmes nombres."
+      }
+    },
+    "checks": {
+      "cases": {
+        "leonardo": {
+          "odd": {
+            "title": "La charge sur la traverse du milieu",
+            "setting": "Un pont presque plat de trois traverses, bâtons de 4 m de long et 5 mm d’épaisseur, sans poids ; 100 kg sur la traverse du milieu.",
+            "reads": "Pour le pont plat à nombre impair N de traverses, la traverse du milieu presse avec C_N = F·(N + 1)/4 chaque bâton de la paire en dessous : avec trois traverses, avec toute la charge.",
+            "why": "Vérifie la chaîne de leviers à travers tout le pont : la force sous la traverse du milieu est égale à la charge, 981 N. Ce pont se plie de 0,57° à chaque traverse, ce qui change la force de moins d’un dix-millième."
+          },
+          "even": {
+            "title": "Deux traverses au milieu",
+            "setting": "Le même pont avec quatre traverses ; la charge se tient entre les deux du milieu.",
+            "reads": "Pour un nombre pair, la charge F se partage entre les deux traverses du milieu, et chacune presse avec B_N = F·N/4 la paire en dessous : avec quatre traverses, avec toute la charge.",
+            "why": "Vérifie la chaîne aussi pour un nombre pair : de nouveau 981 N, à un dix-millième près."
+          },
+          "lever": {
+            "title": "Ce que porte la rive éloignée",
+            "setting": "Le pont de la page, sans poids ; la personne, 70 kg, à mi-chemin entre le milieu et la rive droite.",
+            "reads": "Tout le pont est un levier autour de l’endroit où il repose à gauche : la rive droite porte la part a/b du poids de la personne, sa distance à l’appui gauche divisée par la distance entre les deux appuis.",
+            "why": "Vérifie que les forces de tous les contacts ensemble tiennent tout le pont en équilibre : 513 N sur la rive droite."
+          },
+          "kit_span": {
+            "title": "La portée d’un kit",
+            "setting": "Un kit scolaire : dix baguettes longues de 24 cm, cinq traverses ; les baguettes de 10 mm, les traverses de 5 mm d’épaisseur. Calculé avec des bâtons ronds de 7,5 mm dont les milieux se rapprochent autant en se touchant.",
+            "reads": "Cinq traverses et les deux des rives couvrent six plis θ sur le cercle de rayon R.",
+            "why": "Vérifie la forme sur un pont construit : la notice dit environ 60 cm, le modèle 61 cm.",
+            "step": "La notice donne les baguettes et la portée, pas la forme. L’unique étape : des baguettes plates comme des bâtons ronds de même distance entre milieux, la traverse sous un bout à une épaisseur de ce bout. D’où 5 % de marge, en plus de l’« environ » de la notice."
+          },
+          "kit_height": {
+            "title": "La hauteur du kit",
+            "setting": "Le même kit, calculé de même.",
+            "reads": "Le pont s’élève autant que l’arc des traverses au-dessus des rives, plus environ deux épaisseurs pour les bâtons posés sur la traverse du milieu.",
+            "why": "Vérifie la hauteur sur le même pont : la notice dit environ 15 cm, le modèle 14,5 cm.",
+            "step": "Comme pour la portée : des baguettes plates comme des bâtons ronds de même distance entre milieux. D’où 5 % de marge, en plus de l’« environ » de la notice."
+          }
+        }
+      },
+      "symbols": {
+        "leonardo_C": "la pression de la traverse du milieu sur un bâton de la paire en dessous",
+        "leonardo_B": "la pression de l’une des deux traverses du milieu sur un bâton de la paire en dessous",
+        "leonardo_F": "la charge sur le pont",
+        "leonardo_N": "le nombre de traverses",
+        "leonardo_FB": "ce que la rive droite porte du poids de la personne",
+        "leonardo_FA": "le poids de la personne",
+        "leonardo_a": "la distance de la personne à l’appui gauche",
+        "leonardo_b": "la distance entre les deux appuis",
+        "leonardo_S": "la portée entre les bâtons des rives",
+        "leonardo_R": "le rayon du cercle des traverses",
+        "leonardo_theta": "le pli à chaque traverse",
+        "leonardo_ell": "la distance entre les deux appuis d’une paire",
+        "leonardo_d": "l’épaisseur d’un bâton",
+        "leonardo_h": "la hauteur du pont au-dessus des rives"
+      }
+    }
+  }
+}

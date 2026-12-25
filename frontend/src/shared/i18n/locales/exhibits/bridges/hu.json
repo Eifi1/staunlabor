@@ -1,0 +1,197 @@
+{
+  "experiments": {
+    "bridges": {
+      "at": {
+        "town": "Königsberg a Pregel folyónál, a 18. században: két part, két sziget, hét híd. Járta egy kérdés: lehet-e úgy sétálni, hogy az ember minden hídon átmenjen, de mindegyiken csak egyszer?",
+        "page": "Itt Ön sétál. Koppintson egy szárazföldre, majd egyik hídra a másik után. Építhet és bonthat is hidakat, hálózattá alakíthatja a várost, vagy saját hálózatot rajzolhat.",
+        "history": "Leonhard Euler azt hallotta, hogy egyesek lehetetlennek tartják, mások kételkednek, és senki sem állítja, hogy sikerülhet. 1735-ben a szentpétervári akadémia elé tárta a válaszát: nem lehet. Ehhez egyetlen útvonalat sem kellett kipróbálnia. A tanulmányt a gráfelmélet, a hálózatok matematikája kezdetének tartják."
+      },
+      "view_town": "Város folyóval és hidakkal, amelyben Ön sétál",
+      "view_net": "Pontokból és vonalakból álló hálózat, amelyben Ön sétál",
+      "view_pairs": "Két hely: négy hídnál a be és a ki párokat alkot, háromnál egy híd kimarad",
+      "view_attempts": "Oszlopok: hány hídon jut át a 372 königsbergi útvonal",
+      "place": "{{name}}, hidak itt: {{count}}",
+      "bridge": {
+        "free": "{{name}}, még nem ment át rajta",
+        "crossed": "{{name}}, átment rajta",
+        "empty": "{{name}}, nincs megépítve"
+      },
+      "lands": {
+        "n0": "Altstadt",
+        "n1": "Kneiphof",
+        "n2": "Vorstadt",
+        "n3": "Lomse"
+      },
+      "sites": {
+        "s0": "Kalmár híd",
+        "s1": "Kovács híd",
+        "s2": "Zöld híd",
+        "s3": "Köttel híd",
+        "s4": "Méz híd",
+        "s5": "Fahíd",
+        "s6": "Magas híd",
+        "s7": "Császár híd",
+        "s8": "Új híd nyugaton",
+        "s9": "Új híd keleten"
+      },
+      "line": "Vonal: {{a}}–{{b}}",
+      "play": {
+        "title": "A séta",
+        "hint": "Koppintson arra a helyre, ahol kezdi, majd a hidakra. A „Sétáljon magától” megmutat egy utat az összesen át.",
+        "walk": "Sétáljon magától",
+        "again": "Elölről",
+        "back": "Egy lépést vissza",
+        "net": "Hálózat",
+        "nets": {
+          "old": "Königsberg",
+          "today": "Ma",
+          "house": "Ház",
+          "star": "Csillag",
+          "euler": "Euler példája",
+          "own": "Saját"
+        },
+        "tap": "A koppintás jelentése",
+        "taps": {
+          "walk": "Séta",
+          "build": "Építés"
+        },
+        "as_net": "Hálózatként",
+        "as_net_note": "A helyekből pontok, a hidakból vonalak lesznek.",
+        "legend": "A körben az áll, hány híd végződik ott; a páratlan számok színesek.",
+        "captions": {
+          "old": "Königsberg, leegyszerűsítve.",
+          "today": "A hét hely közül ma ötön van híd; az újabb hidak itt nem szerepelnek. A nevek a régiek.",
+          "house": "A ház, amelyet egy vonallal kell megrajzolni; minden vonal hídnak számít. Ahol a két ferde keresztezi egymást, ott nincs hely.",
+          "star": "Csillag egy ötszögben: minden pont minden másikkal össze van kötve.",
+          "euler": "Euler tanulmányának második példája: hat hely, tizenöt híd, itt hálózatként.",
+          "own": "Hat pont a saját hálózatához."
+        },
+        "odd": "Páratlan helyek",
+        "odd_note": "ahol a hidak száma páratlan",
+        "ways": "Lehetséges séták",
+        "ways_note": "minden hídon pontosan egyszer",
+        "twice": "Kétszer kell",
+        "twice_note": "ennyi hídon; körsétánál: {{n}}",
+        "twice_apart": "egyetlen út sem éri el mindet",
+        "left": "Hátralévő hidak",
+        "left_note": "még nem ment át rajtuk",
+        "on": "Utak innen",
+        "on_note": "minden hátralévőn pontosan egyszer",
+        "rule": {
+          "round": "Mindenhol páros számú híd végződik. Ezért van körséta: bármely olyan helyen kezdődhet, ahol van híd, és ott is ér véget.",
+          "walk": "Pontosan két helyen végződik páratlan számú híd. Ezért van séta: az egyiken kezdődik, és a másikon ér véget. A kettő: {{a}} és {{b}}.",
+          "none": "Helyek, ahol páratlan számú híd végződik: {{n}}. Ez több kettőnél, ezért nincs olyan séta, amely mindegyik hídon pontosan egyszer megy át.",
+          "apart": "A hidak nem függnek össze mind. Ezért egyetlen séta sem vezet át az összesen."
+        },
+        "status": {
+          "empty": "Még nincs híd. Válassza az „Építés” lehetőséget.",
+          "start": "Hol kezdi? Koppintson egy helyre.",
+          "here": "Ön itt áll: {{place}}. Megtett hidak: {{n}}, összesen: {{all}}.",
+          "blocked": "Oda innen nem vezet szabad híd. Ön itt áll: {{place}}.",
+          "stuck": "Innen nem vezet tovább új híd. Megtett hidak: {{n}}, összesen: {{all}}.",
+          "done": "Sikerült: minden hídon pontosan egyszer!",
+          "closed": "Sikerült: minden hídon pontosan egyszer, és megint a kiindulópontnál van!",
+          "twice": "Mindegyiken átment. Kétszer megtett hidak: {{n}}. Kevesebbel nem megy.",
+          "build_town": "Hidak: {{n}}. Koppintson egy helyre, ha építeni vagy bontani szeretne.",
+          "build_net": "Hidak: {{n}}. Két pontra koppintva összeköti őket, egy vonalra koppintva törli.",
+          "from": "Kezdőpont: {{place}}. Koppintson a második pontra.",
+          "taken": "E két pont között csak két vonalnak van hely.",
+          "full": "Ezen az oldalon legfeljebb ennyi híd fér el: {{n}}."
+        }
+      },
+      "pairs": {
+        "in": "be",
+        "out": "ki",
+        "even": "Négy híd: kijön",
+        "odd": "Három híd: egy kimarad"
+      },
+      "attempts_axis": "Megtett hidak",
+      "sweet": {
+        "pairs": "Aki egy hídon érkezik egy helyre, annak egy második kell a továbbhaladáshoz. Útközben tehát a hidak párosával fogynak, egy be és egy ki. Páratlan számnál egy kimarad. Ilyen helyen a sétának kezdődnie vagy végződnie kell. Csakhogy egyetlen kezdete és egyetlen vége van.",
+        "pairs_caption": "Balra a hidak párokba rendezhetők, jobbra nem.",
+        "four": "Königsbergben mindenhol páratlan számú híd végződik: 5 a Kneiphofon és 3-3 a másik három helyen. Négy ilyen hely kettővel több a kelleténél. Egyetlen híddal több vagy kevesebb elég volna, mindegy, mely helyek között. Két helyen változtatja meg a számot, és csak kettő marad páratlan. Az 1905-ös Császár híddal mint nyolcadikkal menne: az Altstadtból a Kneiphofra vagy fordítva.",
+        "attempts": "E gondolat nélkül minden útvonalat ki kellene próbálni. Königsberg esetében Euler ezt nehéznek és fáradságosnak nevezte, sokkal több hídnál pedig kivihetetlennek. Königsbergben 372 útvonal van, ha az ember mindig addig megy, amíg új híd vezet tovább. 256 jut át hat hídon, hét hídon egy sem. Euler tizenöt hidas példájában már 2 531 770 útvonal volna. A szabálya szerint elég hat helyen megszámolni a hidakat.",
+        "attempts_caption": "Mind a 372 útvonal a régi Königsbergben, aszerint rendezve, hány hídon jut át."
+      },
+      "model": {
+        "intro": "A kérdés szempontjából mindegy, mekkora egy sziget, és pontosan hol áll egy híd. Csak az számít, mely helyeket köti össze. Így lesz a városból hálózat: minden hely egy pont, minden híd egy vonal.",
+        "sum": "Ha minden helyen megszámoljuk a hidakat, és mindent összeadunk, a hidak számának kétszerese jön ki, mert minden hídnak két vége van. Königsbergben: 5 + 3 + 3 + 3 = 14. Ezért a páratlan helyek száma mindig páros: soha nem egy, és soha nem három.",
+        "letters": "Euler így számolt. Aki mind az e hídon átmegy, sorban e + 1 helyet jegyez fel. Egy hely, ahol d híd van, legalább d/2-ször szerepel, felfelé kerekítve. Ez összesen e meg a páratlan helyek u számának a fele. Ennek csak akkor van helye, ha u legfeljebb 2. Königsbergben 9 bejegyzés kellene, de csak 8 fér el.",
+        "proof": "Euler megindokolta, miért nem megy kettőnél több páratlan hellyel. Hogy máskülönben mindig megy, ha az összes híd összefügg, azt csak állította. A bizonyítást Carl Hierholzer találta meg. 1873-ban jelent meg, a halála után.",
+        "postman": "Aki mégis minden hídon át akar menni, annak néhányon kétszer kell: legalább ennyin egy sétánál (s) és egy körsétánál (r). Gyakran ez éppen elég, mert a páratlan helyek szomszédos párokba rendezhetők. Königsbergben ez egy és kettő.",
+        "today": "A várost ma Kalinyingrádnak hívják. A hét híd közül kettő a második világháborúban elpusztult, és nem pótolták; két másik helyén 1972 óta magasút vezet át a szigeten. A hét hely közül tehát ötön még mindig van híd. Ezen az ötön lehetne sétálni, az egyik szigetről a másikra.",
+        "places": "Egészen más a helyzet, ha nem minden hídon, hanem minden helyen akarunk pontosan egyszer megfordulni. Erre senki sem ismer ilyen egyszerű szabályt. A feladat az NP-teljesek közé tartozik, amelyekre nem ismert gyors módszer."
+      },
+      "computed": {
+        "count": "Az oldal így számolja meg a sétákat. Egy helyről minden szabad hidat egyszer elsőnek vesz. Mögötte ugyanaz a feladat áll, eggyel kevesebb híddal. A háznál 44 út indul mindkét alsó sarokból, a többi pontból egy sem.",
+        "both": "Két egymás melletti híd két lehetőségnek számít, egy út és a fordítottja két sétának. Euler példájában 481 536 séta van.",
+        "walk": "Az utat az oldal nem számolással találja meg, hanem Hierholzer gondolatát követi. Szabad hidakon halad, amíg egy sem vezet tovább. Aztán gondolatban visszamegy, és ahol még szabad egy híd, ott beilleszt egy további kört. Minden hídra csak egyszer kerül sor odafelé és egyszer visszafelé. A munka tehát csak úgy nő, ahogyan a hidak száma.",
+        "twice": "Ha nincs séta, az oldal a páratlan helyek minden párosítását kipróbálja. Kettőt kihagy, kezdetnek és végnek. A párok közötti legrövidebb utakon kétszer megy végig.",
+        "left_out": "Kimarad, milyen hosszúak az utak: minden híd egyformán számít. A képen a folyó rajz, nem várostérkép. Egy ilyen oldalon hat hely és 16 híd fér el; a szabály bármilyen számra érvényes."
+      },
+      "symbols": {
+        "d": "a v helyen végződő hidak száma",
+        "v": "egy hely",
+        "e": "a hidak száma",
+        "u": "azoknak a helyeknek a száma, ahol páratlan számú híd végződik",
+        "s": "ennyi hídon kell egy sétánál legalább kétszer átmenni",
+        "r": "ugyanez körsétánál",
+        "W": "a v helyről induló séták száma, amelyek R minden hídján pontosan egyszer mennek át",
+        "R": "a még szabad hidak",
+        "b": "egy szabad híd, amely a v helyen végződik",
+        "vb": "a hely b másik végén"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bridges": {
+          "letters": {
+            "title": "Kilenc bejegyzés, nyolcnak van hely",
+            "setting": "Königsberg a hét hídjával.",
+            "reads": "Az öthidas helynek háromszor kell szerepelnie, minden háromhidasnak kétszer: 3 + 2 + 2 + 2 = 9. Hét híd azonban csak 8 bejegyzést ad (Euler, 14. §).",
+            "why": "Azt ellenőrzi, hogy az oldal minden helyen jól számolja-e a hidakat, és úgy számol-e, mint Euler."
+          },
+          "fifteen": {
+            "title": "Euler példája tizenöt híddal",
+            "setting": "Euler példája, ahogyan megnyílik.",
+            "reads": "A hat helyen 8, 4, 4, 3, 5 és 6 híd végződik. Ez 4 + 2 + 2 + 2 + 3 + 3 = 16, pontosan eggyel több a 15 hídnál: megy, D-ből E-be vagy fordítva (Euler, 15. §).",
+            "why": "Ott ellenőrzi a szabályt, ahol a séta sikerül, egy olyan hálózaton, amelyet maga Euler számolt végig."
+          },
+          "house": {
+            "title": "A ház 44-féleképpen",
+            "setting": "A ház, bal alul kezdve.",
+            "reads": "A hálózatot egy felső és egy alsó félre vágják. Mindegyik 4 + 2 + 2-féleképpen járható be; ahol összeillesztéskor két külön kör keletkezne, ott le kell vonni: 64 − 8 − 4 − 8 = 44 (Sillke).",
+            "why": "Az összes út megszámolását ellenőrzi egy játékon, amelyet sokan gyerekkorukból ismernek. Az oldal 88-at mutat, mert jobb alul is 44 kezdődik."
+          },
+          "star": {
+            "title": "A csillag 2640-féleképpen",
+            "setting": "A csillag az ötszögben.",
+            "reads": "264 körséta van (OEIS A135388). Mindegyik a tíz vonala közül bármelyik előtt kezdődhet: 264 · 10 = 2640.",
+            "why": "Ott ellenőrzi a számolást, ahol minden út körséta, és bármely helyen kezdődhet.",
+            "step": "A forrás kezdet nélküli köröket számol, az oldal kezdettel bíró sétákat. Tíz vonal tíz lehetséges kezdetet ad."
+          },
+          "today": {
+            "title": "Tizenkét séta ma",
+            "setting": "Ma: öt hely, ahol van híd.",
+            "reads": "Szigetről szigetre három út vezet: közvetlenül, az északi és a déli parton át. Egymás után járja be őket az ember, oda, vissza és oda: 3 · 2 · 1 = 6-féleképpen, és ugyanennyiszer a másik szigetről.",
+            "why": "Egy olyan hálózaton ellenőrzi a számolást, amely fejben is végigjárható.",
+            "step": "A forrás azt mondja, hogy van séta, és az egyik szigeten kezdődik, a másikon ér véget. A tizenkettes szám a három útból következik."
+          },
+          "round": {
+            "title": "Kilenc átkelés egy körsétához",
+            "setting": "Königsberg a hét hídjával.",
+            "reads": "A négy páratlan helyet két párba rendezik, és egy pár helyei között egy hídon kétszer mennek át: 7 + 4/2 = 9.",
+            "why": "Azt ellenőrzi, megtalálja-e az oldal a kétszer megteendő hidak legkisebb számát: kettő a körsétához.",
+            "step": "A forrás feleannyi legrövidebb utat kíván, ahány páratlan hely van. Königsbergben két szomszédos pár alkotható, ezért mindegyik ilyen út csak egy híd hosszú."
+          }
+        }
+      },
+      "symbols": {
+        "bridges_S": "összesen legalább ennyiszer kell szerepelniük a helyeknek",
+        "bridges_corner": "egy alsó sarokból induló utak száma",
+        "bridges_W": "az összes séta száma",
+        "bridges_N": "az átkelések száma egy körsétában"
+      }
+    }
+  }
+}

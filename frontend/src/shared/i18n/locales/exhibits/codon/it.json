@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "codon": {
+      "at": {
+        "strand": "Davanti a Lei c’è una striscia con 60 lettere, e ce ne sono solo quattro diverse: U, C, A e G. È l’inizio di un progetto vero, quello di una parte dell’emoglobina, il rosso del sangue. La cellula lo legge in parole di tre lettere, senza spazi, e per ogni parola aggiunge un mattone a una catena, un amminoacido.",
+        "typo": "Scambi una lettera: in circa un caso su quattro la catena resta la stessa, più facilmente all’ultima lettera di una parola. Ne tolga una: tutte le parole successive sono altre. Ne tolga tre, e il resto torna giusto.",
+        "history": "Così Francis Crick, Leslie Barnett, Sydney Brenner e Richard Watts-Tobin trovarono nel 1961 i gruppi di tre. Inserivano lettere in un gene di un virus o ne toglievano. Con una il gene era spesso inservibile, con tre funzionava di nuovo."
+      },
+      "view_strand": "La striscia, parola per parola, e sotto ogni parola letta il suo mattone",
+      "view_table": "La tabella di tutte le 64 parole con i loro mattoni",
+      "view_heap": "Codici sorteggiati, ammucchiati secondo quanto vi costa una lettera sbagliata, e il posto di quello vero",
+      "view_lengths": "Quante parole ci sono di una, due e tre lettere, rispetto alle 21 che servono",
+      "view_places": "Che cosa causano le lettere sbagliate al primo, al secondo e al terzo posto di una parola",
+      "strand": {
+        "caption": "Sopra ogni parola il suo numero, sotto il suo mattone con la sigla consueta. Tinta forte: al mattone piace l’acqua. Bordo spesso: è nuovo nella catena. ■: fine. Ciò che è pallido la cellula non lo legge più."
+      },
+      "table": {
+        "word": "{{word}} significa {{block}}. Di nove errori: {{same}} senza effetto, {{other}} con un altro mattone, {{stop}} con interruzione.",
+        "caption": "A sinistra la prima lettera, in alto la seconda. Cornice spessa: la parola scelta. Sottile: le nove parole che un errore ne ricava; = stesso significato, ≠ un altro mattone, ■ interruzione."
+      },
+      "heap": {
+        "title": "E se la tabella fosse sorteggiata?",
+        "hint": "Quali parole significano lo stesso non cambia. Quale mattone va con quale gruppo lo decide la sorte.",
+        "more": "Sorteggiarne altri {{n}}",
+        "real": "il codice vero: {{cost}}",
+        "axis": "quanto costa in media una lettera sbagliata",
+        "caption": "Ogni barra: codici sorteggiati di costo quasi uguale. Tratteggiato: quello vero. Più a sinistra vuol dire che un errore porta in media un mattone più simile.",
+        "some": "Su {{drawn}} codici sorteggiati, migliori di quello vero: {{better}}.",
+        "none": "Su {{drawn}} codici sorteggiati nessuno è migliore di quello vero.",
+        "real_tile": "Costo nel codice vero",
+        "mean_tile": "media dei sorteggiati"
+      },
+      "play": {
+        "title": "Un progetto e la sua catena",
+        "hint": "Scelga una lettera, sulla striscia o con il cursore, e la cambi. Avviata, la striscia viene letta parola per parola; «+1» legge una parola.",
+        "original": "Striscia originale",
+        "step": "Leggere una parola",
+        "place": "La lettera scelta",
+        "place_hint": "Contata dall’inizio. La parola iniziale AUG resta com’è.",
+        "letter": "Qui c’è",
+        "lose": "Togliere",
+        "double": "Raddoppiare",
+        "chain_tile": "Mattoni nella catena",
+        "kept_tile": "di cui come prima",
+        "kept_note": "dei {{n}} originali, contati da davanti e da dietro",
+        "silent_tile": "Errori senza effetto",
+        "silent_note": "su nove, nella parola della lettera scelta",
+        "status": {
+          "start": "La striscia viene letta appena Lei avvia.",
+          "reading": "Parola {{i}}: {{word}} significa {{block}}.",
+          "original": "La striscia originale: {{n}} parole, {{n}} mattoni. Cambi una lettera.",
+          "same": "La striscia è un’altra, la catena la stessa: tutti i {{n}} mattoni come prima.",
+          "one": "La parola {{i}} è un’altra: {{new}} invece di {{old}}. Tutti gli altri mattoni sono come prima.",
+          "stop": "La parola {{i}}, {{word}}, ora significa fine. La catena si interrompe dopo {{n}} mattoni.",
+          "shift_stop": "I gruppi di tre sono spostati, e la parola {{i}}, {{word}}, significa per caso fine: la catena finisce dopo {{n}} mattoni.",
+          "shift": "I gruppi di tre sono spostati. Come prima sono solo i primi {{n}} mattoni.",
+          "several": "Davanti {{front}} e dietro {{back}} mattoni sono come prima. In mezzo: nuovi {{fresh}}, prima {{gone}}."
+        }
+      },
+      "blocks": {
+        "A": "alanina",
+        "R": "arginina",
+        "N": "asparagina",
+        "D": "acido aspartico",
+        "C": "cisteina",
+        "Q": "glutammina",
+        "E": "acido glutammico",
+        "G": "glicina",
+        "H": "istidina",
+        "I": "isoleucina",
+        "L": "leucina",
+        "K": "lisina",
+        "M": "metionina",
+        "F": "fenilalanina",
+        "P": "prolina",
+        "S": "serina",
+        "T": "treonina",
+        "W": "triptofano",
+        "Y": "tirosina",
+        "V": "valina",
+        "stop": "la fine della catena"
+      },
+      "model": {
+        "intro": "La striscia è RNA messaggero, una copia tratta dal patrimonio genetico; nel DNA c’è una T al posto della U. Una parola di tre lettere si chiama codone. Quale parola significa quale amminoacido lo dice la tabella qui sopra, che vale, con poche eccezioni, per tutto ciò che vive.",
+        "length": "Con quattro lettere si formano 4ⁿ parole di n lettere. Ne servono 21: per venti mattoni e per la fine.",
+        "length_numbers": "Con due lettere ci sono 16 parole, troppo poche. Con tre sono 64: abbastanza, e 43 più del necessario. Questo dice perché due non bastano, non come si sia arrivati a tre.",
+        "frame": "La cellula non mette gli spazi, conta soltanto fino a tre. Se davanti mancano v lettere, la parola k comincia v lettere più avanti nella vecchia striscia.",
+        "frame_numbers": "Se ne manca una, ogni parola successiva comincia con la seconda lettera di una vecchia. Se ne mancano tre, comincia di nuovo con una prima: è semplicemente la vecchia parola seguente. In questa striscia la lettura spostata di uno incontra una parola di fine al più tardi alla 19ª parola, a meno che la lettera manchi proprio alla fine.",
+        "count": "61 parole significano un mattone. In ognuna può esserci, in tre posti, una di tre lettere sbagliate. Tutti questi casi si possono passare in rassegna.",
+        "count_numbers": "134 dei 549 errori, 24 su cento, non cambiano nulla. 392 portano un altro mattone, 23 interrompono la catena. Nella striscia qui sopra 44 su 171 sono senza effetto. Qui ogni errore conta allo stesso modo; in natura alcuni sono più frequenti.",
+        "cost": "Un altro mattone può essere simile o estraneo. David Haig e Laurence Hurst lo misurarono nel 1991 da quanto gli piace l’acqua: il costo è il quadrato della differenza, in media su tutti gli errori che non interrompono. Gli errori senza effetto contano 0.",
+        "cost_numbers": "Nel codice vero un errore costa così in media 5,19, in quelli sorteggiati 9,41. Haig e Hurst ne trovarono due migliori su 10 000. Nel 1998 Stephen Freeland e Hurst pesarono gli errori secondo la loro frequenza: allora era uno su un milione. Se la selezione abbia formato così il codice, e fino a che punto, non è deciso.",
+        "limits": "Quanto sia grave un errore, il numero dei mattoni non lo dice. Alla 20ª lettera una U al posto della A trasforma l’acido glutammico in valina, il sesto mattone se non si conta la parola iniziale. Questo solo scambio dà l’emoglobina S dell’anemia falciforme."
+      },
+      "symbols": {
+        "n": "lettere di una parola",
+        "p": "posto nella vecchia striscia dove comincia la parola k",
+        "k": "numero della parola",
+        "v": "lettere che mancano prima",
+        "same": "errori senza effetto",
+        "other": "errori che portano un altro mattone",
+        "stop": "errori che interrompono la catena",
+        "cost": "costo medio di una lettera sbagliata",
+        "x": "requisito polare dell’amminoacido i: quanto gli piace l’acqua, un numero puro",
+        "Nij": "errori che portano dall’amminoacido i a j",
+        "mean": "lo stesso costo, in media su tutti i codici che si possono sorteggiare",
+        "xa": "requisito polare dell’amminoacido a"
+      },
+      "computed": {
+        "system": "Non c’è nulla da integrare, solo da consultare e contare. La pagina legge la striscia dalla parola iniziale alla prima parola di fine e confronta la catena con quella originale da davanti e da dietro. Per la tabella passa in rassegna tutti i 549 errori.",
+        "lottery": "Per un codice sorteggiato mescola i venti amminoacidi e li distribuisce ai venti gruppi di parole di uguale significato; le tre parole di fine restano. Poi calcola il costo. Il sorteggio parte da un seme fisso, perciò tutti vedono gli stessi primi 10 000: uno di essi è migliore. Su 300 000 sono 34, circa uno su 9000.",
+        "mean": "La media si può dare senza sorteggio: in un codice sorteggiato, a ogni confine tra due gruppi ogni coppia di amminoacidi diversi si incontra altrettanto spesso.",
+        "left_out": "Tralasciato: come la cellula trova la parola iniziale e prima ritaglia la copia; come la catena si ripiega e che cosa fa poi; che le parole di uguale significato non sono lette ovunque con la stessa facilità; e le tabelle diverse, per esempio quella dei mitocondri."
+      },
+      "sweet": {
+        "three": "Il trucco ha due parti. La prima: tre è il numero più piccolo con cui le parole bastano.",
+        "length": "lettere: {{length}}, parole: {{n}}",
+        "lengths_caption": "Tratteggiato: i 21 significati che servono.",
+        "spare": "La seconda: le parole in più non sono vuote. Significano lo stesso di altre, e quelle di uguale significato stanno per lo più vicine e differiscono nell’ultima lettera. Lì 69 errori su cento sono senza effetto, in mezzo nessuno, in tutto circa uno su quattro.",
+        "place": "posto {{i}}: senza effetto {{same}}, altro {{other}}, interruzione {{stop}}",
+        "places_caption": "183 errori ciascuno. Da sinistra: senza effetto, altro mattone, interruzione.",
+        "near": "E dove il mattone cambia davvero, spesso è uno simile: tutte le parole con una U in mezzo significano mattoni che evitano l’acqua. All’exhibit «Un errore che si tradisce da sé» un errore viene trovato e corretto; qui non si trova nulla, l’errore costa solo meno."
+      }
+    },
+    "checks": {
+      "cases": {
+        "codon": {
+          "chain": {
+            "title": "Venti parole, venti mattoni",
+            "setting": "La striscia originale.",
+            "reads": "Tutti i 20 mattoni concordano con quelli che l’NCBI dà per questo RNA messaggero.",
+            "why": "Verifica la tabella e la lettura a tre a tre su un progetto vero."
+          },
+          "sickle": {
+            "title": "Una lettera: il sesto mattone",
+            "setting": "La 20ª lettera è una U invece di una A.",
+            "reads": "La 20ª lettera appartiene alla settima parola. Senza la parola iniziale è la sesta.",
+            "why": "Verifica che uno scambio colpisca proprio il mattone che nomina MedlinePlus: valina invece di acido glutammico al sesto posto."
+          },
+          "third": {
+            "title": "Terza lettera: 69 % senza effetto",
+            "setting": "Tutte le 61 parole, con tre lettere sbagliate ciascuna al terzo posto.",
+            "reads": "Gli errori senza effetto, divisi per tutti quelli di questo posto.",
+            "why": "Verifica il conteggio secondo il posto nella parola. La fonte dà percentuali intere."
+          },
+          "silent": {
+            "title": "134 errori senza effetto",
+            "setting": "Tutti i 549 errori nelle 61 parole.",
+            "reads": "Otto gruppi di quattro, dodici coppie, le tre parole dell’isoleucina e, al primo posto, leucina e arginina.",
+            "why": "Verifica il conteggio senza passare in rassegna tutti i casi.",
+            "step": "In un gruppo di quattro ognuno dei 4 · 3 errori al terzo posto è senza effetto, in una coppia sono 2, per l’isoleucina 3 · 2. Al primo posto 4 errori collegano le parole della leucina e 4 quelle dell’arginina."
+          },
+          "cost": {
+            "title": "Il codice vero: 5,19",
+            "setting": "La tabella vera.",
+            "reads": "Il quadrato medio della differenza su tutti gli errori che non interrompono.",
+            "why": "Verifica il costo con il valore che la letteratura dà per il codice vero."
+          },
+          "dealt": {
+            "title": "Codici sorteggiati: 9,41 in media",
+            "setting": "I primi 10 000 codici sorteggiati.",
+            "reads": "392 errori su 526 portano a un altro mattone; lì vale il quadrato medio della differenza tra due amminoacidi.",
+            "why": "Verifica il sorteggio: se favorisse alcuni amminoacidi, la media si scosterebbe.",
+            "step": "In un codice sorteggiato ogni coppia sta a ogni confine altrettanto spesso. Il quadrato medio su tutte le coppie è 12,63; per 392/526 dà 9,41. È ammesso mezzo per cento, la dispersione di 10 000 sorteggi."
+          }
+        }
+      },
+      "symbols": {
+        "codon_m": "mattoni che concordano",
+        "codon_a": "mattone k della catena",
+        "codon_b": "mattone k secondo l’NCBI",
+        "codon_k": "numero del mattone senza la parola iniziale",
+        "codon_q": "quota senza effetto al terzo posto",
+        "codon_N": "errori senza effetto",
+        "codon_D": "costo medio di una lettera sbagliata",
+        "codon_x": "requisito polare dell’amminoacido",
+        "codon_Nij": "errori che portano dall’amminoacido i a j"
+      }
+    }
+  }
+}

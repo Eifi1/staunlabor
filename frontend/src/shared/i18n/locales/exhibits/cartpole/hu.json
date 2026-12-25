@@ -1,0 +1,199 @@
+{
+  "experiments": {
+    "cartpole": {
+      "view": "Egy kocsi egy sínen, oldalról: rajta egy, két vagy három, egymásra csuklósan illesztett tag áll, mindegyik végén egy súllyal.",
+      "at": {
+        "cart": "Egy sínen futó kocsin egy, két vagy három, egymásra csuklósan illesztett tag áll függőlegesen. Magukra hagyva azonnal eldőlnek. Egy szabályozó méri a szögeiket, és alájuk viszi a kocsit, ahogy egy kéz egy seprűt egyensúlyoz az ujjhegyén.",
+        "push": "Egy lökést elkap. Ha a tagok lelógnak, fellendíti és fent elkapja őket. Ha a szabályozó túl lassú vagy túl későn jön, leesnek: minél több a tag, annál gyorsabban és korábban kell cselekednie.",
+        "here": "A szabályozástechnika klasszikusa. Itt a tagok 20 cm hosszúak, és mindegyik 100 g-ot visel. A hajtás legfeljebb 20 m/s²-tel, nagyjából 2 g-vel gyorsítja a kocsit, legfeljebb 2 m/s-ig, a sín 1 m hosszú. A számok választottak, nem mértek."
+      },
+      "play": {
+        "title": "A kocsi és a tagjai",
+        "hint": "Válassza ki a tagokat, a szabályozó mintavételi frekvenciáját és késését. Lökje meg, kapcsolja ki a szabályozót, hagyja fellendíteni – vagy húzza meg a legfelső súlyt.",
+        "swing": "Fellendítés",
+        "nudge": "Meglökés",
+        "on": "Szabályozó be",
+        "off": "Szabályozó ki",
+        "upright": "Felállítás",
+        "links": "Tagok",
+        "caption": "Szaggatottan a függőleges a kocsi fölött; a sín végein az ütközők. A legfelső súly egérrel vagy ujjal húzható.",
+        "rate": "A szabályozó mintavételi frekvenciája",
+        "rate_hint": "Másodpercenként ennyiszer mér a szabályozó, és ad új parancsot; közben a hajtás az utolsót tartja.",
+        "latency": "Késés",
+        "latency_hint": "Ennyi idő telik el a méréstől, amíg egy parancs a hajtáshoz ér, egész mintavételi lépésekre kerekítve. A szabályozó tud róla, és számol vele."
+      },
+      "links": {
+        "1": "Egy tag",
+        "2": "Két tag",
+        "3": "Három tag"
+      },
+      "status": {
+        "holding": "A szabályozó fent tartja a tagokat.",
+        "swinging": "A szabályozó fellendíti a tagokat.",
+        "off": "A szabályozó ki van kapcsolva: a hajtás lefékezi a kocsit, a tagok szabadon esnek.",
+        "fell": "Leesett: egy tag átbillent a vízszintesen, és a szabályozó feladta.",
+        "lost": "Elveszett: a tagok túl messze kerültek a pályájuktól, és a szabályozó feladta.",
+        "rail": "A sín végén: a kocsi nekiment az ütközőnek és megállt; a szabályozó feladta."
+      },
+      "verdict": {
+        "holds": "Ezzel a mintavételi frekvenciával és késéssel a szabályozó elkapja a lökést.",
+        "falls": "Ezzel a mintavételi frekvenciával és késéssel a tagok a lökés után leesnek."
+      },
+      "figures": {
+        "angle": "{{n}}. tag, a függőlegestől",
+        "cart": "Kocsi, a középtől",
+        "samples": "Késés mintavételi lépésekben",
+        "eigen": "A zárt kör legnagyobb sajátértéke, abszolút érték",
+        "least": "Legkisebb frekvencia késés nélkül",
+        "most": "Legnagyobb késés ezen a frekvencián"
+      },
+      "motion": {
+        "angle": "{{n}}. tag",
+        "angles": "Szög a függőlegestől",
+        "cart": "Kocsi",
+        "time": "Idő",
+        "caption": "Az utolsó tíz másodperc: a tagok szögei a bal tengelyen, a kocsi helye szaggatottan a jobbon."
+      },
+      "map": {
+        "latency": "Késés",
+        "rate": "Mintavételi frekvencia",
+        "here": "itt",
+        "caption": "Minden terület széle alatt a szabályozó elkapja a lökést, fölötte a tagok leesnek. Kiszámolva 15 frekvencián 2 és 200 Hz között; köztük a szél egyenesen van meghúzva."
+      },
+      "model": {
+        "intro": "Minden tag egy könnyű rúd, a végén egy súllyal; θₖ a szöge a függőlegestől, jobbra pozitív. A hajtás merev: a szabályozó a kocsi gyorsulását (a) írja elő, és a tagok nem tolják vissza.",
+        "lagrange": "A tagok Lagrange-egyenletei a gyorsuló kocsin. μₖ a k-adik tagon és fölötte lévő tömeg, μₖⱼ a kettő közül a felsőbb fölötti; C tartalmazza a centrifugális erőket. Amíg a kocsi nem gyorsul, a tagok energiája megmarad.",
+        "top": "A függőleges közelében az egyenletek lineárissá válnak, és megoldásaik úgy nőnek, mint e^(λt):",
+        "poles": "Egy tagnál λ = √(g/l) = 7,00 másodpercenként, két egyforma tagnál 12,94 és 5,36, háromnál 17,56, 10,61 és 4.52. A leggyorsabb ráta minden taggal nő: egy kis dőlés egy tagnál 143 ms alatt nő e-szeresére, kettőnél 77 ms, háromnál 57 ms alatt.",
+        "sample": "A szabályozó csak a mintavételi pillanataiban mér, és a parancsát a következőig tartja. Egy T lépés alatt a z állapot, a kocsi helye, a szögek és sebességeik, ekkor pontosan átmegy a következőbe:",
+        "hold": "Φ és Γ egyetlen mátrix-exponenciálisból adódik; A és B a függőleges közeli lineáris egyenletek.",
+        "lqr_intro": "A szabályozó lineáris-kvadratikus: úgy választja parancsait, hogy az eltérések és gyorsulások egy összege a lehető legkisebb legyen. A súlyok Bryson szabálya szerint: a kocsi maradjon 50 cm-en és 2 m/s-on belül, minden tag 0,2 rad-on és 2 rad/s-on belül, a parancs 20 m/s²-en belül.",
+        "lqr": "A diszkrét Riccati-egyenlet P-re, és belőle a K erősítés; a parancs u = −K·z.",
+        "late_intro": "Ha egy parancs d lépéssel a mérés után ér a hajtáshoz, az úton lévő d parancs az állapot része, és a szabályozó tervez velük. Az eredmény ugyanaz az erősítés, arra az állapotra alkalmazva, amelyet d lépés múlva vár:",
+        "late": "A zárt kör sajátértékei ekkor a késés nélküliek, és még d darab nulla: a késés egyet sem tol ki az egységkörből. Ami a késő szabályozót kudarcra viszi, az a hajtás. Egy hosszabb ideig nőtt lökést kell elkapnia, és ehhez több gyorsulás és több sín kell, mint amennyi van.",
+        "swing_intro": "Egy tagot a szabályozó az energiáján keresztül lendít fel, Åström és Furuta szerint: a kocsi addig pumpál bele energiát, amíg az el nem éri a fenti energiát.",
+        "energy": "Amíg E kisebb E₀-nál, a kocsi úgy mozog, hogy az energia nőjön; −m·a·l·θ̇·cos θ ütemben változik. A gyorsulás 8 m/s²-nél le van vágva. Egy középre húzó tényező (kₓ = 10/s², kᵥ = 5/s) a sínen tartja a kocsit; Åströmnek és Furutának nem kellett, az ő kocsijuknak nem volt sínvége. A függőlegestől 0,35 rad-on (20°) belül a fenti szabályozó veszi át. 100 Hz-cel és 10 ms-mal 1,62 s után kapja el a tagot, és a kocsi 31 cm-en belül marad.",
+        "path_intro": "Két és három tagot így nem lehet felpumpálni. Ahogy Graichen, Treuer és Zeitz (két tag), valamint Glück, Eder és Kugi (három) munkájában, a kocsi előre kiszámolt pályát fut be: gyorsulása egy rövid szinuszsor, amelynek együtthatói úgy vannak választva, hogy a tagok lelógva, nyugalomban induljanak, és felállva, nyugalomban érkezzenek, a kocsi pedig újra középen legyen.",
+        "path": "Peremérték-feladat a pᵢ együtthatókra. Két tagnál a pálya 2,0 s-ig tart, és legfeljebb 12,6 m/s²-t, 1,76 m/s-ot és 42 cm sínt igényel; háromnál 2,5 s, 12,2 m/s², 1,70 m/s és 30 cm. Glück és munkatársai 1,23 m magas hármas ingájukat 3,5 s alatt lendítik fel; egy inga ideje hosszának gyökével nő.",
+        "track": "Egy pálya önmagában nem talál: a függőleges közelében minden kis hiba nő. Egy második szabályozó a pályán tartja a tagokat. A Riccati-egyenletet visszafelé számolja a pálya mentén, a fenti szabályozóból kiindulva, és korrekcióját hozzáadja a pálya gyorsulásához; a pálya végén a fenti szabályozó veszi át.",
+        "left_out": "Nincs a modellben: súrlódás a csuklókban és a levegőben, a rudak és a kocsi tömege (a hajtás bármit visz is, mozgatja), engedő vagy csúszó hajtás, és zaj a mérésekben. A szabályozó pontosan látja az állapotot, csak későn. A fellendítő pályák csak ennek az oldalnak a tagjaira érvényesek."
+      },
+      "symbols": {
+        "theta": "A k-adik tag szöge a függőlegestől, jobbra pozitív",
+        "a": "A kocsi gyorsulása, a hajtás állítja",
+        "mu": "Tömeg egy tagon és fölötte",
+        "l": "Egy tag hossza",
+        "g": "Nehézségi gyorsulás, 9,80665",
+        "c": "A centrifugális erők mátrixa",
+        "upright": "Az egyenletek a függőleges közelében: tehetetlenség, nehézség, hajtás",
+        "lambda": "Egy dőlés növekedési rátája",
+        "z": "Állapot: a kocsi helye, a szögek, sebességeik",
+        "u": "A szabályozó parancsa, egy gyorsulás",
+        "T": "Mintavételi lépés, 1/f",
+        "ab": "A lineáris egyenletek z′ = A·z + B·a",
+        "qr": "Az eltérések és a parancs súlyai",
+        "p": "A Riccati-egyenlet megoldása",
+        "k": "A szabályozó erősítése",
+        "d": "Késés mintavételi lépésekben",
+        "e": "A tag energiája és a fenti energia",
+        "k_e": "Az energiatörvény erősítése",
+        "centre": "A kocsi középre húzása",
+        "xv": "A kocsi helye és sebessége",
+        "m": "Egy súly tömege",
+        "p_i": "A pálya együtthatói",
+        "h_i": "A szinusztagok rendjei",
+        "T_s": "A fellendítés időtartama",
+        "phi_j": "Az egyenletek a pálya mentén, egy lépésre",
+        "star": "Állapot és gyorsulás a pályán",
+        "omega": "A tagok szögsebességei",
+        "held": "A hajtás által a lépés alatt tartott gyorsulás",
+        "f": "A zárt kör mátrixa, az úton lévő parancsokkal",
+        "rho": "A legnagyobb sajátérték abszolút értéke"
+      },
+      "computed": {
+        "system": "A teljes állapot: a kocsi helye és sebessége, a szögek és szögsebességek. Két minta között a hajtás a d lépéssel korábban parancsolt gyorsulást tartja, a saját 2 m/s-ára levágva.",
+        "stepped": "A klasszikus Runge–Kutta-módszerrel számolva, legfeljebb 1 ms-os egyenlő lépésekben. Ha a kocsi ütközőhöz ér, hirtelen megáll; ez M⁻¹·b·v-vel rántja meg a tagokat.",
+        "riccati": "A Riccati-egyenletet duplázással oldja meg a számítás: minden lépés megduplázza a tervezési horizontot, és néhány tucat után P rögzül. Hogy a zárt kör stabil-e, azt legnagyobb sajátértékének abszolút értéke mondja meg:",
+        "gelfand": "Gelfand képlete: a mátrixot harmincszor emeljük négyzetre, és mindig visszavisszük egyes normára. Ha ρ kisebb egynél, a lineáris modellben minden kis lökés elhal.",
+        "paths": "A fellendítő pályákat egyszer, előre számoljuk ki. A 2,0 vagy 2,5 s-ot 16 darabra vágjuk, és minden darab eleje újabb ismeretlenné válik (többszörös lövés). A Gauss–Newton-módszer Levenberg és Marquardt csillapításával megoldja az együtthatókra és a darabokra, először egy kis súllyal az együtthatókon, amely szelíd pályát választ. Olyan szögekből indul, amelyek egyenesen futnak a lelógótól a felállóig, gyorsulás nélkül.",
+        "map": "A térképet ugyanígy: 15 frekvencián a késést addig felezzük, amíg a lökést éppen még elkapja; minden ítélet egy 5 s-os futás. Az Ön beállításához tartozó ítéletet maga a böngésző számolja."
+      },
+      "trick": {
+        "intro": "Ugyanaz a lökés minden taggal többe kerül a kocsinak. A gyorsulás, amelyet a szabályozó a lökés után parancsol, 100 Hz-en és 10 ms késéssel:",
+        "accel": "A kocsi gyorsulása",
+        "time": "Idő a lökés után",
+        "caption": "0,005 N·s-os lökés a legfelső súlyra: egy szabad 100 g-os súly 5 cm/s-mal indulna el.",
+        "why": "Egy tagot a kocsi 4,1 m/s²-tel és 1,9 cm sínnel kap el, kettőt 14,7 m/s²-tel és 5,2 cm-rel, hármat már csak a hajtás teljes 20 m/s²-ével és 15,8 cm-rel. Ennél többje a hajtásnak nincs. Ezért bír el egy tag 100 Hz-en egy ötöd másodperc késést, kettő 120 ms-ot, három csak 10 ms-ot. Késés nélkül egy tagnak másodpercenként 2 mérés is elég, kettőnek 5,1, háromnak 22.5."
+      }
+    },
+    "checks": {
+      "cases": {
+        "cartpole": {
+          "pole": {
+            "title": "Egy tag √(g/l) ütemben esik",
+            "setting": "Egy 20 cm hosszú tag függőlegesen a kocsin.",
+            "reads": "A függőleges közelében θ̈ = (g/l)·sin θ-ból θ̈ = (g/l)·θ lesz. A megoldás e^(λt) szerint nő, λ = √(9,80665/0,2) = 7,0024 másodpercenként.",
+            "why": "Ellenőrzi egy tag egyenletét és a számítás sajátértékeit: az oldal az utolsó bitig eltalálja a képletet.",
+            "step": "A Wikipédia az álló ingát θ̈ = (g/ℓ)·sin θ alakban írja. Kis szögekre sin θ ≈ θ, és θ = e^(λt) behelyettesítve λ² = g/ℓ."
+          },
+          "double": {
+            "title": "Két tag gyorsabban esik",
+            "setting": "Két egyforma, 20 cm-es és 100 g-os tag függőlegesen a kocsin.",
+            "reads": "Az egyforma tömegű és hosszúságú lógó kettős inga ω = ω₀·√(2 ∓ √2) frekvenciával leng, ω₀² = g/L. Fejjel lefelé ebből λ = ω₀·√(2 + √2) = 12,9387 másodpercenként lesz a gyorsabb mozgásra.",
+            "why": "Ellenőrzi két tag csatolt egyenleteit és tömegmátrixukat: az oldal az utolsó bitig eltalálja a képletet.",
+            "step": "A forrás a lógó kettős ingát számolja. Fejjel lefelé a nehézség eltávolítja a szögeket visszahúzás helyett: g-ből −g lesz, ω²-ből −λ²."
+          },
+          "hold": {
+            "title": "Egy mintavételi lépés, tartva",
+            "setting": "Egy tag; a szabályozó másodpercenként 10-szer mér, késés nélkül.",
+            "reads": "Egy T = 0,1 s-os lépés alatt egy θ dőlés Φ_θθ = cosh(√(g/l)·T) = cosh(0,70024) = 1,2553-szorosára változik.",
+            "why": "Ellenőrzi a mátrix-exponenciálist, amelyből Φ és Γ jön: az oldal 3 · 10⁻¹⁵-re eltalálja a zárt alakot.",
+            "step": "Egy tagra θ̇ = ω és ω̇ = (g/l)·θ. E rész e^(AT) sora cosh(λT), sinh(λT)/λ, λ·sinh(λT) és cosh(λT) összegekre adódik, λ = √(g/l)."
+          },
+          "riccati": {
+            "title": "Az erősítés, kézzel ismételve",
+            "setting": "Egy tag; a szabályozó másodpercenként 100-szor mér, késés nélkül.",
+            "reads": "A Riccati-egyenlet, P = Q-tól 2000-szer ismételve, A-val és B-vel az exponenciális saját sorából, a dőlésre F_θ = −118,68 m/s² per rad-ot ad. Ha a tag 0,01 rad-dal megdől, a kocsi 1,19 m/s²-tel fut alá.",
+            "why": "Ellenőrzi a duplázást, amellyel az oldal megoldja az egyenletet: az oldal és a kézi számítás 10⁻¹⁴-re egyezik.",
+            "step": "A forrás az egyenletet különbségként írja. Így ismételve a számítás mintegy 600 lépés után a kerekítésben elveszíti P-ből a kocsi részét, és olyan megoldásnál köt ki, amely nem tartja a kocsit. Ezért F behelyettesítésével ismételjük, P ← (A − BF)ᵀP(A − BF) + FᵀRF + Q, ugyanaz az egyenlet. A Wikipédia szöge fordítva számol, innen ẍ előjele."
+          },
+          "energy": {
+            "title": "Az energia úgy nő, ahogy Åström és Furuta számolja",
+            "setting": "Egy fellendülő tag, 2,5 rad-ra a függőlegestől, 4 rad/s-mal fordulva; a kocsi középen nyugalomban.",
+            "reads": "E − E₀ = m·g·l·(½·(θ̇/ω₀)² + cos θ − 1) = −0,3213 J. A törvény 8 m/s²-nél levág, és θ̇·cos θ előjelével u = 8 m/s²-t parancsol. Az energia ekkor −m·u·l·θ̇·cos θ = 0,5127 W ütemben változik.",
+            "why": "Ellenőrzi a fellendítés törvényét, és hogy az oldal egyenletei úgy változtatják az energiát, ahogy a forrás mondja: 2 · 10⁻⁹-re, olyan pontosan, amennyire egy ±10 µs-os különbség ér."
+          },
+          "swing": {
+            "title": "A pályák felérnek",
+            "setting": "Három tag lóg középen; a szabályozó fellendíti őket.",
+            "reads": "A tárolt pályák, a lógó nyugalomból 1 ms-os lépésekben újraszámolva, két és három tagot felállva tesznek le: a függőlegestől mért legnagyobb szög a végén 10⁻⁵° alatt van.",
+            "why": "Ellenőrzi, hogy a peremfeltételek valóban teljesülnek, és hogy a pályák illenek az oldal egyenleteihez: az elején lógva nyugalomban, a végén felállva nyugalomban, a kocsi újra nyugalomban középen.",
+            "step": "Glück, Eder és Kugi három tagra írják fel a peremfeltételeket: η(0) = [π π π], η̇(0) = 0, η(T) = [0 0 0], η̇(T) = 0, a kocsi az elején és a végén nyugalomban a nullában. Két tagra ugyanezek érvényesek két szöggel; Graichen és munkatársai 2007-es cikke nem volt hozzáférhető, Käpernick és Graichen írja le."
+          }
+        }
+      },
+      "symbols": {
+        "cp_theta": "Dőlés a függőlegestől",
+        "cp_l": "Egy tag hossza, 0.2",
+        "cp_lambda": "A dőlés növekedési rátája",
+        "cp_omega": "A lógó kettős inga frekvenciái",
+        "cp_omega0": "Egy tag frekvenciája, √(g/L)",
+        "cp_ad": "Az egyenletek egy tartott lépésre",
+        "cp_a": "A függőleges közeli lineáris egyenletek",
+        "cp_t": "Mintavételi lépés, 0.1",
+        "cp_ab": "Az egyenletek egy mintavételi lépésre",
+        "cp_qr": "Bryson szerinti súlyok",
+        "cp_p": "A Riccati-egyenlet megoldása",
+        "cp_f": "Erősítés; a dőlésre vonatkozó tagja",
+        "cp_e": "A tag energiája, a fenti energia",
+        "cp_u": "A kocsi gyorsulása",
+        "cp_m": "A súly tömege, 0.1",
+        "cp_theta_rate": "Szög a függőlegestől és sebessége",
+        "cp_k": "Az energiatörvény erősítése",
+        "cp_eta": "A három tag szögei",
+        "cp_y": "A kocsi helye",
+        "cp_transition": "A fellendítés időtartama"
+      }
+    }
+  }
+}

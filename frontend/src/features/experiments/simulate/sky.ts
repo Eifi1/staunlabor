@@ -39,7 +39,7 @@ export interface Tube {
   cloudiness_per_m: number;
 }
 
-function scattering(cloudiness: number, nm: number): number {
+export function scattering(cloudiness: number, nm: number): number {
   return cloudiness * (REFERENCE_NM / nm) ** 4;
 }
 
@@ -64,7 +64,7 @@ function ozoneAirMass(heightDeg: number): number {
   return 1 / Math.sqrt(1 - (ratio * Math.cos(heightDeg * (Math.PI / 180))) ** 2);
 }
 
-function ozoneDepth(): number[] {
+export function ozoneDepth(): number[] {
   const column = OZONE_COLUMN_DU * DOBSON_PER_CM2;
   return OZONE_CROSS_SECTION_E21_CM2.map((sigma) => sigma * 1e-21 * column);
 }

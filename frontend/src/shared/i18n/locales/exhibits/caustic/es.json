@@ -1,0 +1,148 @@
+{
+  "experiments": {
+    "caustic": {
+      "at": {
+        "cup": "Una taza de café está al sol, o un anillo está sobre una mesa bajo una lámpara. Dentro, sobre el café o sobre la mesa, aparece una curva brillante: dos arcos que se juntan en una punta afilada.",
+        "heart": "La punta siempre señala en sentido contrario a la luz. Si se gira la taza, la curva se queda donde está; si se da la vuelta a su alrededor con una lámpara, la curva gira con ella.",
+        "lamp": "Si se sostiene la lámpara justo en el borde, la curva se vuelve más redonda y su punta se acerca al centro: una verdadera forma de corazón, la cardioide."
+      },
+      "cup_view": "La taza vista desde arriba: la luz que entra y la curva brillante sobre el café",
+      "play": {
+        "title": "Luz en la taza",
+        "hint": "Arrastre el sol o la lámpara alrededor de la taza y dé a la luz más rayos hasta que destaque la curva brillante.",
+        "light": "Luz",
+        "lights": {
+          "sun": "Sol",
+          "lamp": "Lámpara"
+        },
+        "reflections": "Reflexiones en la pared",
+        "reflections_value": {
+          "1": "Una",
+          "2": "Dos"
+        },
+        "rays": "Rayos",
+        "rays_hint": "Con cuántos rayos se dibuja la luz, cada uno con la misma parte de ella: con pocos se ve cada uno, con muchos solo dónde se acumulan.",
+        "direction": "La luz viene de",
+        "direction_hint": "La dirección de la luz, vista desde el centro de la taza: 0° desde la derecha, 90° desde el borde superior de la imagen.",
+        "curve": "Mostrar la curva",
+        "curve_hint": "Dibuja con trazos la curva calculada que tocan los rayos y marca dónde se encuentran los rayos del centro.",
+        "sun": "Sol",
+        "lamp": "Lámpara",
+        "far": "a {{distance}} R",
+        "caption": "La taza vista desde arriba, de radio R. Brilla donde se cruzan muchos rayos. Arrastre el sol o la lámpara.",
+        "status": "Los rayos del centro se encuentran a {{meet}} R del centro, en el lado opuesto a la luz: la punta del corazón.",
+        "status_second": "Tras la segunda reflexión vuelven a encontrarse, a {{meet}} R del centro, en el lado de la luz."
+      },
+      "figures": {
+        "meet": "Punta desde el centro",
+        "length": "Longitud de la curva",
+        "meet_second": "Segunda punta desde el centro",
+        "length_second": "Longitud de la segunda curva"
+      },
+      "change": {
+        "title": "Alejar la lámpara",
+        "hint": "Aleje la lámpara del borde cada vez más: su luz se parece cada vez más a la del sol.",
+        "distance": "Distancia de la lámpara al centro",
+        "distance_hint": "En radios R de la taza: 1 es sobre el borde. Al moverlo, la luz pasa a ser la lámpara.",
+        "chart_hint": "Dónde se encuentran los rayos del centro, según la distancia de la lámpara: de R/3 con la lámpara en el borde hacia R/2, el valor del sol.",
+        "chart": {
+          "lamp": "Lámpara",
+          "sun": "Sol",
+          "meet": "Punta, desde el centro",
+          "distance": "Distancia de la lámpara"
+        }
+      },
+      "model": {
+        "intro": "Vista desde arriba, la pared de la taza es un espejo redondo. Un rayo de luz que la alcanza se devuelve con el mismo ángulo con el que llegó.",
+        "reflect": "La dirección del rayo antes y después de la pared: reflejada respecto a la normal de la pared, de modo que el ángulo de salida es igual al de entrada.",
+        "cross": "Los rayos que alcanzan la pared un poco separados se devuelven de forma un poco distinta y se cruzan. Donde se cruzan rayos vecinos, la luz se acumula: sobre la curva que toca cada rayo reflejado, la cáustica.",
+        "touch": "A qué distancia de la pared toca un rayo la curva: a partir del ángulo con que alcanza la pared y de cuán lejos viene su luz (la ecuación de Coddington para un espejo redondo).",
+        "sun": "El sol está tan lejos que 1/s es cero: cada rayo toca la curva a un cuarto de su camino a través de la taza. Para el rayo del centro, θ = 0, eso es R/2: la punta del corazón está a medio camino entre la pared y el centro, en el foco de un espejo redondo.",
+        "nephroid": "Juntos, los rayos del sol dibujan media nefroide, la «curva del riñón»: el rayo que alcanza la pared en el ángulo φ la toca en este punto (el sol a la izquierda, el centro en cero).",
+        "lamp": "Una lámpara en el borde envía su luz desde s = 2R·cos θ: cada rayo toca la curva a un tercio de su camino. Los rayos dibujan la cardioide, la «curva del corazón»: su punta está a R/3 del centro y, desde allí, en el ángulo ψ respecto a la dirección de la lámpara, la curva está a una distancia r.",
+        "twice": "Si se siguen los rayos a través de una segunda reflexión, tocan una segunda curva. Su punta está en el lado de la luz: a un cuarto del radio del centro con el sol, a un quinto con una lámpara en el borde."
+      },
+      "symbols": {
+        "d": "Dirección del rayo antes de la pared",
+        "r_out": "Dirección del rayo después de la pared",
+        "n": "Normal de la pared, hacia fuera de la taza",
+        "s": "Distancia hacia atrás a lo largo del rayo hasta donde viene su luz",
+        "s_touch": "Distancia de la pared al punto donde el rayo toca la curva",
+        "R": "Radio de la taza",
+        "theta": "Ángulo con que el rayo alcanza la pared, respecto a su normal",
+        "xy": "Punto de la curva, desde el centro de la taza",
+        "phi": "Dónde alcanza el rayo la pared, como ángulo alrededor de la taza",
+        "r": "Distancia de la curva a su punta",
+        "psi": "Ángulo respecto a la dirección hacia la lámpara"
+      },
+      "sweet": {
+        "near": "El truco: los rayos cerca del centro cruzan la línea central casi todos en el mismo punto. Un rayo a un quinto del radio del centro la cruza solo 0,01 R más afuera que el rayo del centro. Allí llega junta la luz de muchos rayos: la punta del corazón.",
+        "arcs": "Los rayos más alejados cruzan cada vez más lejos del centro: a medio radio, en 0,58 R; a siete décimos, en 0,70 R. Cada uno toca la curva antes de cruzar, y juntos dibujan sus dos arcos, brillantes porque allí cada rayo tiene encima a sus vecinos.",
+        "lamp": "Una lámpara en el borde está cerca: sus rayos vuelven más inclinados y cruzan más cerca del centro, a R/3 de él. Cuanto más lejos la lámpara, más se acerca su punta a la del sol, R/2.",
+        "chart_hint": "Dónde cruza cada rayo reflejado una vez la línea que va de la luz al centro, según lo lejos del centro que pasa. Donde la curva es plana, muchos rayos llegan casi al mismo lugar.",
+        "chart": {
+          "sun": "Sol",
+          "lamp": "Lámpara en el borde",
+          "crossing": "Cruce, desde el centro",
+          "offset": "Distancia del rayo al centro"
+        }
+      },
+      "computed": {
+        "system": "La página sigue cada rayo con vectores: desde donde cruza el borde hasta la pared, reflejado allí, a través hasta la pared otra vez, y una vez más con dos reflexiones; allí se detiene la luz. La imagen es la longitud de cada rayo en cada una de 240 × 240 celdas, suavizada en pantalla con las celdas vecinas, cada rayo con la misma parte de la luz: los del sol repartidos por igual a lo ancho de la taza, los de la lámpara por igual en sus ángulos.",
+        "curve": "La curva de trazos es el punto de cada rayo según la ecuación de Coddington, para 2001 rayos de un borde al otro. Las pruebas la sujetan al lugar donde se cruzan dos rayos separados por un pelo, la del sol a la nefroide y la de la lámpara a la cardioide. La curva del sol mide 3 R, una vez y media el ancho de la taza; la cardioide 16/3 R, unos 5,33 R.",
+        "check": "En la imagen del sol, la celda más brillante está en la punta del corazón. El cálculo se hace en su navegador, con las mismas fórmulas que el motor del sitio.",
+        "left_out": "Se omite: la tercera dimensión. En una taza la luz entra desde arriba, por encima del borde; la pared es vertical, así que desvía el camino de la luz a través de la taza como aquí y deja su inclinación como está, y la curva vista desde arriba es esta. Pero la pared cercana da sombra a parte del café, y con el sol alto, la luz reflejada abajo en la pared llega al café antes de la curva. Aquí la pared devuelve toda la luz, en cualquier ángulo; el esmalte devuelve solo una parte, un anillo pulido la mayor parte. La luz se sigue a través de una o dos reflexiones, no más. También se omiten el tamaño del sol, que difumina un poco la punta, y los colores de la luz."
+      }
+    },
+    "checks": {
+      "cases": {
+        "caustic": {
+          "nephroid": {
+            "title": "La curva del sol es la nefroide",
+            "setting": "Sol desde abajo; el rayo que alcanza la pared en φ = 60°, a medio radio del centro.",
+            "reads": "Los rayos paralelos reflejados por media circunferencia de radio 4 tocan una nefroide: el rayo del punto 4(cos φ, sin φ) de la circunferencia la toca en (3 cos φ + cos 3φ, 3 sin φ + sin 3φ). Dividido entre 4 para la taza.",
+            "why": "Comprueba la curva dibujada punto por punto: la página coloca el punto con la ecuación de Coddington sobre el rayo trazado, la fuente con la fórmula de la nefroide. Ambas lo sitúan a √7/4 = 0,661 R del centro."
+          },
+          "cusp": {
+            "title": "La punta: la mitad del radio",
+            "setting": "Sol desde la izquierda; el rayo del centro.",
+            "reads": "La distancia focal de un espejo redondo es la mitad de su radio: los rayos del centro se encuentran a R/2 antes de la pared, es decir, a R/2 del centro.",
+            "why": "Comprueba la punta del corazón, la cifra que da la página: 0,5 R del centro, en el lado opuesto al sol."
+          },
+          "length": {
+            "title": "La longitud de la curva del sol",
+            "setting": "Sol desde la izquierda, una reflexión.",
+            "reads": "La nefroide mide 24a; en la circunferencia de radio 4 de la fuente tiene a = 1, así que en la taza a = R/4.",
+            "why": "Comprueba la curva entera, no un punto: 3 R. La página la mide como 2000 trozos rectos, que acortan sus curvas en 4 · 10⁻⁷ de su longitud.",
+            "step": "El sol ilumina una mitad de la pared, así que sus rayos dibujan una mitad de la nefroide, de pared a pared pasando por la punta: 24a/2 = 12a = 3R."
+          },
+          "cardioid": {
+            "title": "Una lámpara en el borde: la cardioide",
+            "setting": "Lámpara en el borde, a la derecha; el rayo del centro.",
+            "reads": "Una fuente de luz en el borde de una circunferencia: los rayos reflejados tocan la cardioide r = 2(1 + cos φ), con la circunferencia de radio 3 y centro en (1, 0), la lámpara a la derecha. Su punta, donde r = 0, es el origen: a 1 del centro de la circunferencia, un tercio de su radio.",
+            "why": "Comprueba la curva de la lámpara: su punta a R/3 del centro, en el lado opuesto a la lámpara, más cerca del centro que la del sol en R/2."
+          },
+          "twice": {
+            "title": "Tras una segunda reflexión",
+            "setting": "Sol desde la izquierda, dos reflexiones; el rayo del centro.",
+            "reads": "1/d_o + 1/d_i = 1/f con f = R/2: los rayos del centro, reunidos a R/2 antes de la pared lejana, están a 3R/2 de la pared cercana, que los reúne otra vez a 3R/4 delante de ella.",
+            "why": "Comprueba la punta de la segunda curva: a R/4 del centro, en el lado del sol.",
+            "step": "La ecuación de los espejos de la fuente, aplicada dos veces: el punto de la primera reflexión es el objeto de la pared cercana, d_o = 2R − R/2 = 3R/2; luego 1/d_i = 2/R − 2/(3R) da d_i = 3R/4, y R − 3R/4 = R/4."
+          }
+        }
+      },
+      "symbols": {
+        "caustic_point": "punto de la curva que toca el rayo, en una circunferencia de radio 4",
+        "caustic_phi": "punto de la circunferencia donde se refleja el rayo, como ángulo",
+        "caustic_f": "distancia focal",
+        "caustic_R": "radio de la taza",
+        "caustic_meet": "dónde se encuentran los rayos del centro, desde el centro",
+        "caustic_L": "longitud de la curva",
+        "caustic_a": "tamaño de la nefroide, el radio de su círculo rodante",
+        "caustic_r": "distancia de la cardioide a su punta",
+        "caustic_do": "distancia del objeto",
+        "caustic_di": "distancia de la imagen"
+      }
+    }
+  }
+}

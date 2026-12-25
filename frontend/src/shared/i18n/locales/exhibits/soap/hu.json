@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "soap": {
+      "at": {
+        "water": "Egy serpenyőre zsír tapadt, és a víz egymagában lepereg róla. Egy csepp mosogatószer változtat ezen.",
+        "soap": "A szappanmolekula kétféle egyszerre: a feje kedveli a vizet, hosszú, szénből való farka kerüli, és a zsírt kedveli. Engedjen szappant a vízbe, és figyelje, hová mennek a farkak.",
+        "window": "Egy parányi vízdarabot lát, 40 milliomod milliméter széleset, a bal szélén egy csepp zsírral. A szappan itt nátrium-dodecil-szulfát, röviden SDS, amely a samponban és a fogkrémben is megtalálható: erről jó mérések vannak. Minden számított, nem filmfelvétel."
+      },
+      "view_scene": "Egy darab víz magányos szappanmolekulákkal és szappangömböcskékkel, a bal szélén egy csepp zsír",
+      "view_split": "Mennyi szappan úszik egyenként és mennyi van gömböcskékben, a vízben lévő összes szappan függvényében",
+      "view_tail": "A határ, amelytől gömböcskék képződnek, a farok hosszának függvényében, hat mért értékkel",
+      "scene": {
+        "grease": "zsír"
+      },
+      "split": {
+        "axis": "szappan a vízben, mmol/L",
+        "singles": "egyenként",
+        "balls": "gömböcskékben",
+        "limit": "határ",
+        "caption": "Jobbra az összes szappan, felfelé az, hogy hol van. A két pont az Ön keveréke, a szaggatott vonal a határ."
+      },
+      "tail": {
+        "axis": "szénatomok a farokban",
+        "limit": "határ, mmol/L",
+        "caption": "Minél hosszabb a farok, annál kevesebb szappan kell a gömböcskékhez. A vonal az oldal szabálya, a három teli ponton át fektetve; a három gyűrűt nem ismerte. A bal oldali tengely tízszeres lépésekben halad."
+      },
+      "play": {
+        "title": "Szappant a vízbe",
+        "hint": "Engedjen be szappant, vagy húzza a csúszkát. Eleinte csak több lesz, aztán valami megváltozik. Utána hosszabbítsa meg a farkat.",
+        "to_limit": "A határig",
+        "total": "Szappan a vízben",
+        "total_hint": "3,5 mmol/L SDS nagyjából 1 gramm egy liter vízben. A jel a határ.",
+        "tail": "Szénatomok a farokban",
+        "tail_hint": "Az SDS-ben 12 van. Minden továbbival a farok még kevésbé kedveli a vizet.",
+        "caption": "Egy darab víz, 40 nm széles, 24 nm magas és 8 nm mély, méretarányosan; a gömböcskék félbe vannak vágva. Annyi szappan látszik, amennyi átlagosan benne van, egész molekulákra és gömböcskékre kerekítve. Hogy mennyi ül a zsírcseppen, az csak jelzés.",
+        "singles_tile": "Magányos molekulák",
+        "inside_tile": "Szappan gömböcskékben",
+        "limit_tile": "Határ",
+        "ball_tile": "Molekulák egy gömböcskében",
+        "soap_tile": "Szappan a vízben",
+        "grease_tile": "Zsír a gömböcskékben, legfeljebb kb.",
+        "grease_note": "gömböcskénként két zsírmolekulával",
+        "grease_note_other": "gömböcskénként két zsírmolekulával, csak 12-re mérték",
+        "status": {
+          "water": "Csak víz: a zsír csepp marad a szélen, semmi sem veszi fel.",
+          "below": "Mind a {{total}} mmol/L egyenként úszik. Gömböcskék csak körülbelül {{limit}} mmol/L-től vannak.",
+          "limit": "Itt, {{limit}} mmol/L-nél van a határ: a szappannak még csak {{share}} %-a van gömböcskékben. Ha többet ad hozzá, hamarosan szinte minden a gömböcskékbe megy.",
+          "forming": "Gömböcskék képződnek: a szappan {{share}} %-a van bennük, {{singles}} mmol/L egyenként úszik.",
+          "balls": "Már csak {{singles}} mmol/L úszik egyenként, {{inside}} gömböcskékben van. A több szappan most szinte csak több gömböcskét jelent.",
+          "unseen": "A rajzolt vízdarabban átlagosan még fél gömböcske sincs."
+        }
+      },
+      "model": {
+        "intro": "A vízmolekulák egymásba kapaszkodnak. A zsír ezzel nem versenyezhet, és kiszorul; ezért marad külön a zsír és a víz. A szappan farkával ugyanaz történik, mint a zsírral. A fején azonban töltés van, és azt a víz megtartja. Így a szappan a vízben marad, a farkak pedig víz nélküli helyet keresnek: a zsíron, a felszínen vagy egymás között, egy gömböcske belsejében. Az ilyen gömböcske neve micella.",
+        "balance": "Az összes szappan az egyenként úszó és a gömböcskékben lévő együtt. A gömböcskék folyton képződnek és szétesnek. Mivel egy gömböcskéhez n molekulának kell találkoznia, a gömböcskék száma a magányos molekulák n-edik hatványával nő.",
+        "constant": "Így függ össze K a határral, a kritikus micellaképződési koncentrációval. Határnak azt a helyet vesszük, ahol a görbe a legélesebben megtörik.",
+        "balance_numbers": "50 mmol/L SDS-nél ebben a modellben 9,1 úszik egyenként, és 40,9 van gömböcskékben. Kétszer annyi szappannál 9,2 és 90,8.",
+        "rule": "A farok minden szénatomjával ugyanannyiszorosára csökken a határ. Tízszeres lépésekben haladó ábrán ez egyenes.",
+        "rule_numbers": "25 °C-on 32,7, 8,16 és 2,05 mmol/L-t mértek 10, 12 és 14 szénatomra. Az egyenes e három ponton át fut, és azt mondja: egy szénatommal több, és feleannyi szappan elég. Ugyanannak a gyűjteménynek három további értékét, a 9-re és 11-re 21 °C-on, a 8-ra 30 °C-on mértet, 3 %-on belül eltalálja.",
+        "size": "Ennyi farok tölt ki egy gömböt, amelynek közepét egy kinyújtott farok épp eléri. l a hossza, v a térfogata.",
+        "size_numbers": "Az SDS-re ez 56 molekula. A szokásosan megadott szám körülbelül 62. Az igazi micella tehát nem olyan rendes gömb, mint a rajzolt.",
+        "sheets": "Ha egy fejnek két farka van, azok túl vastagok egy gömbhöz. Ha a fejnek nem kell több hely, az ilyen molekulák kettős rétegbe rendeződnek, farkukkal befelé. Ilyen rétegből áll minden sejt bőre.",
+        "grease": "Ennyi zsír fér a gömböcskékbe: mindegyikbe h molekula.",
+        "grease_numbers": "Hexadekánnal mérték, egy olajjal, amely 16 szénatomos láncokból áll. Durva átlagként gömböcskénként két molekulát vesznek. Ennek az oldalnak a gömböcskéire átszámítva négy mért keverék 0,7 és 2,1 közé esik. Két molekulával egy liter 50 mmol/L-es SDS, azaz 14,4 g, legfeljebb 0,33 g olajat visz, és minden további gramm olajhoz 36 g SDS kell.",
+        "washing": "A gömböcskékben tehát kevés tűnik el. Ruhamosáskor sem oldva megy le a legtöbb szennyeződés, hanem szilárd szemcsékként vagy cseppecskékként. A szappan ebben is segít: farkával előre ráül a zsírra, ahogy a kép bal oldalán, a fejek pedig a víz felé néznek. Ez már a határ alatt megkezdődik, és fölötte alig nő tovább.",
+        "proper": "Az igazi szappannak más a feje. 12 szénatommal a határa 24,4 mmol/L, háromszor akkora, mint az SDS-é. Kemény vízben a kalciummal fehér mészszappanná egyesül. A szintetikus mosószereket a kemény víz kevésbé zavarja."
+      },
+      "computed": {
+        "system": "Itt semmi sem halad kis időlépésekben. Minden szappanmennyiséghez egy egyenlet tartozik egy ismeretlennel: mennyi úszik belőle egyenként.",
+        "root": "Az utolsó mínuszjeltől balra a gömböcskékben lévő szappan logaritmusa áll, jobbra annak a logaritmusa, ami az egyenként úszón kívül marad. A kettőnek egyenlőnek kell lennie. A logaritmus azért kell, mert az 56. hatványok különben túl nagyok vagy túl kicsik lennének a számítógépnek.",
+        "solved": "F nő s-sel, ezért pontosan egy megoldás van. Felezéssel található meg: a számítógép veszi a nulla és az összes szappan közepét, az előjelből látja, melyik oldalon van a megoldás, és újra felez, 60-szor.",
+        "drawn": "Az eredményből következik, hány molekula és gömböcske van a rajzolt vízdarabban: 1 mmol/L ott 4,6 molekula. Hogy hol úsznak, az szabadon választott.",
+        "left_out": "Kimaradt a fejek töltése, és vele a só: a konyhasó a vízben lejjebb viszi a határt. Kimaradt az is, hogy nem minden gömböcske egyforma, hogy a hosszú farkak pálcikákat is képezhetnek, hogy a zsírt tartalmazó gömböcske megduzzad, és hogy a hőmérséklet is számít. Meg az idő: az olajjal végzett mérésben 700 órát hagytak, hogy a gömböcskékbe jusson."
+      },
+      "sweet": {
+        "trick": "A víz a vízbe kapaszkodik, és nem engedi be a zsírt. Ezért nem mossa le a víz egymagában a zsírt. A szappan mindkét oldalhoz tartozik, de egyetlen farok sehol sem tud elbújni, és néhány együtt is még túl sok vizet enged közel. Csak tucatnyian alkotnak olyan gömböt, amelyben a farkak egymás között vannak, és velük a zsír. Mosáskor azonban a gömböcskékben csak kevés tűnik el. A legtöbb szennyeződés szemcseként vagy cseppecskeként távozik, és a szappan ebben is segít.",
+        "power": "Ezért van határ. Egy 56 molekulás gömböcskénél az 56. hatvány számít: ha egytizeddel több molekula úszna egyenként, nagyjából 200-szor annyi gömböcske lenne. A határ alatt ezért szinte egy sincs. Fölötte szinte minden, ami hozzájön, a gömböcskékbe megy, és a magányos molekulák száma csaknem megáll.",
+        "tail": "Hogy a farok mennyire kerüli a vizet, azt a hossza mutatja: minden további szénatom felezi az első gömböcskékhez szükséges szappant. 10-ről 14-re a határ tizenhatodára csökken."
+      },
+      "symbols": {
+        "C": "az összes szappan a vízben",
+        "s": "egyenként úszó szappan",
+        "m": "gömböcskék",
+        "n": "molekulák egy gömböcskében",
+        "K": "a gömböcskék egyensúlyi állandója",
+        "cmc": "a határ, amelytől gömböcskék képződnek",
+        "N": "szénatomok a farokban",
+        "l": "a kinyújtott farok hossza",
+        "v": "egy farok térfogata",
+        "G": "zsír a gömböcskékben",
+        "h": "zsírmolekulák egy gömböcskében, kb. 2",
+        "MF": "a zsír moláris tömege, hexadekánra 226,4",
+        "F": "függvény, amelynek a nullhelyét keressük"
+      }
+    },
+    "checks": {
+      "cases": {
+        "soap": {
+          "eleven": {
+            "title": "Tizenegy szénatom, amelyet a szabály nem ismert",
+            "setting": "11 szénatomos farok, 16 mmol/L szappan.",
+            "reads": "Mukerjee és Mysels, az amerikai szabványügyi hivatal 1971-es gyűjteménye: 0,0160 mol/L 21 °C-on, a zavarosságból mérve.",
+            "why": "Ott ellenőrzi a szabályt, ahol nem illesztették. A listán 14,2 is szerepel, a felületi feszültségből. A 16,0 ennél 13 %-kal több, és ennyivel térhet el az oldal."
+          },
+          "sds": {
+            "title": "SDS: a határ 8,2-nél",
+            "setting": "12 szénatomos farok, 8,2 mmol/L szappan.",
+            "reads": "Mukerjee és Mysels: 0,0082 mol/L 25 °C-on, a legjobbra értékelt mérésük az SDS-re.",
+            "why": "Az SDS határát ellenőrzi. A szabályt ugyanannak a listának egy másik értékéhez, 8,16-hoz illesztették. A lista kiválasztott értékei 8,06 és 8,4 között vannak."
+          },
+          "singles": {
+            "title": "Hatszor annyi szappan, alig több magányos",
+            "setting": "SDS, 50 mmol/L.",
+            "reads": "Wikipédia: az összes szappan az egyenként úszó meg n-szer a gömböcskék, a gömböcskék pedig az egyenként úszó n-edik hatványával nőnek. K a határból következik.",
+            "why": "Az egyensúlyt ellenőrzi: 50 mmol/L-ből 9,1 úszik egyenként. Kézzel a képletet újra meg újra önmagába helyettesítjük; az oldal felez."
+          },
+          "ball": {
+            "title": "56 egy gömböcskében, a szokásos adat szerint kb. 62",
+            "setting": "SDS, 20 mmol/L.",
+            "reads": "Wikipédia: az SDS-re micellánként körülbelül 62 molekulát vesznek. Nagarajan: egy teli gömbbe legfeljebb 4πl³/3v farok fér.",
+            "why": "A gömböcske méretét ellenőrzi a szokásos adattal. Az oldal a teli gömbbel számol, és 10 %-kal alatta marad; 12 % megengedett."
+          },
+          "grease": {
+            "title": "Olaj háromszázalékos SDS-ben",
+            "setting": "SDS, 104 mmol/L, azaz 30 g egy literben.",
+            "reads": "Rahn-Chique és munkatársai Ariyaprakai és Dungan nyomán: a 3 tömegszázalékos SDS 700 óra alatt 0,067 % hexadekánt vesz fel, azaz 0,67 g/L-t.",
+            "why": "A gömböcskénkénti két zsírmolekulát ellenőrzi. Itt az oldal 14 %-kal magasabb. Hígabb keverékekben rosszabb: 1 %-nál háromszor annyit számol, mint amennyit mértek. A kettő durva átlag."
+          },
+          "price": {
+            "title": "36 gramm szappan egy gramm olajhoz",
+            "setting": "SDS, 100 mmol/L, összevetve 50-nel.",
+            "reads": "Rahn-Chique és munkatársai: átlagosan körülbelül két hexadekánmolekula micellánként. Nagarajan: legfeljebb 4πl³/3v farok egy gömbben, SDS-re 56.",
+            "why": "Azt ellenőrzi, mennyi szappan kell minden további gramm olajhoz. A kerekítéstől eltekintve pontos.",
+            "step": "Egy olajmolekulára 56/2 = 28 SDS-molekula jut. Az SDS 288,38 g/mol, a hexadekán 226,448 g/mol. A tömegek aránya 28·288,38/226,448."
+          }
+        }
+      },
+      "symbols": {
+        "soap_cmc": "a határ, amelytől gömböcskék képződnek",
+        "soap_s": "egyenként úszó szappan",
+        "soap_C": "az összes szappan a vízben, 50 mmol/L",
+        "soap_n": "molekulák egy gömböcskében, 56",
+        "soap_K": "a gömböcskék egyensúlyi állandója, a határból",
+        "soap_nm": "molekulák egy micellában, mérve",
+        "soap_G": "olaj a vízben",
+        "soap_mS": "a szappan tömege",
+        "soap_mF": "az olaj tömege"
+      }
+    }
+  }
+}

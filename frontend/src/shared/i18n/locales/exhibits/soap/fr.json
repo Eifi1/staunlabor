@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "soap": {
+      "at": {
+        "water": "De la graisse colle à une poêle, et l’eau seule glisse dessus. Une goutte de liquide vaisselle change tout.",
+        "soap": "Une molécule de savon est deux choses à la fois : sa tête aime l’eau, sa longue queue de carbone la fuit et aime la graisse. Laissez couler du savon dans l’eau et observez où vont les queues.",
+        "window": "On voit un minuscule morceau d’eau, large de 40 millionièmes de millimètre, avec une goutte de graisse à son bord gauche. Le savon est ici du dodécylsulfate de sodium, en abrégé SDS, qu’on trouve aussi dans le shampooing et le dentifrice : on en a de bonnes mesures. Tout est calculé, rien n’est filmé."
+      },
+      "view_scene": "Un morceau d’eau avec des molécules de savon isolées et des boules de savon ; au bord gauche, une goutte de graisse",
+      "view_split": "Combien de savon nage isolé et combien se trouve en boules, selon tout le savon dans l’eau",
+      "view_tail": "La limite à partir de laquelle des boules se forment, selon la longueur de la queue, avec six valeurs mesurées",
+      "scene": {
+        "grease": "graisse"
+      },
+      "split": {
+        "axis": "savon dans l’eau, mmol/L",
+        "singles": "isolées",
+        "balls": "en boules",
+        "limit": "limite",
+        "caption": "Vers la droite, tout le savon ; vers le haut, où il se trouve. Les deux points sont votre mélange, la ligne tiretée est la limite."
+      },
+      "tail": {
+        "axis": "atomes de carbone dans la queue",
+        "limit": "limite, mmol/L",
+        "caption": "Plus la queue est longue, moins il faut de savon pour former des boules. La ligne est la règle de la page, tracée par les trois points pleins ; elle ne connaissait pas les trois anneaux. L’axe de gauche avance de dix fois en dix fois."
+      },
+      "play": {
+        "title": "Du savon dans l’eau",
+        "hint": "Laissez couler du savon ou tirez le curseur. D’abord il y en a seulement plus, puis quelque chose change. Allongez ensuite la queue.",
+        "to_limit": "Jusqu’à la limite",
+        "total": "Savon dans l’eau",
+        "total_hint": "3,5 mmol/L de SDS font environ 1 gramme dans un litre d’eau. Le repère est la limite.",
+        "tail": "Atomes de carbone dans la queue",
+        "tail_hint": "Le SDS en a 12. Avec chacun de plus, la queue aime encore moins l’eau.",
+        "caption": "Un morceau d’eau de 40 nm de large, 24 nm de haut et 8 nm de profondeur, à l’échelle ; les boules sont coupées en deux. On dessine autant de savon qu’il y en a en moyenne, arrondi à des molécules et des boules entières. La quantité posée sur la goutte de graisse est seulement suggérée.",
+        "singles_tile": "Molécules isolées",
+        "inside_tile": "Savon en boules",
+        "limit_tile": "Limite",
+        "ball_tile": "Molécules dans une boule",
+        "soap_tile": "Savon dans l’eau",
+        "grease_tile": "Graisse dans les boules, au plus environ",
+        "grease_note": "à deux molécules de graisse par boule",
+        "grease_note_other": "à deux molécules de graisse par boule, mesuré seulement pour 12",
+        "status": {
+          "water": "L’eau seule : la graisse reste une goutte au bord, rien ne la prend.",
+          "below": "Les {{total}} mmol/L nagent isolés. Il n’y a de boules qu’à partir d’environ {{limit}} mmol/L.",
+          "limit": "Ici, à {{limit}} mmol/L, se trouve la limite : seuls {{share}} % du savon sont déjà en boules. Ajoutez-en, et bientôt presque tout ira dans les boules.",
+          "forming": "Des boules se forment : elles contiennent {{share}} % du savon, {{singles}} mmol/L nagent isolés.",
+          "balls": "Seuls {{singles}} mmol/L nagent encore isolés, {{inside}} sont en boules. Plus de savon ne donne presque plus que davantage de boules.",
+          "unseen": "Dans le morceau d’eau dessiné, il n’y en a pas encore la moitié d’une en moyenne."
+        }
+      },
+      "model": {
+        "intro": "Les molécules d’eau se tiennent les unes aux autres. La graisse ne peut rivaliser et se trouve repoussée ; c’est pourquoi graisse et eau restent séparées. Il en va de même pour la queue du savon. Mais sa tête porte une charge, et l’eau la retient. Le savon reste donc dans l’eau, et les queues cherchent un endroit sans eau : contre la graisse, à la surface ou entre elles, à l’intérieur d’une boule. Une telle boule s’appelle une micelle.",
+        "balance": "Tout le savon, c’est le savon isolé et celui des boules. Les boules se forment et se défont sans cesse. Comme n molécules doivent se rencontrer pour une boule, le nombre de boules croît comme la puissance n des molécules isolées.",
+        "constant": "Voici le lien entre K et la limite, la concentration micellaire critique. On prend pour limite l’endroit où la courbe se plie le plus fort.",
+        "balance_numbers": "À 50 mmol/L de SDS, 9,1 nagent isolés dans ce modèle et 40,9 sont en boules. Avec deux fois plus de savon, ce sont 9,2 et 90,8.",
+        "rule": "Avec chaque atome de carbone dans la queue, la limite baisse du même facteur. Sur un graphique qui avance de dix fois en dix fois, c’est une droite.",
+        "rule_numbers": "À 25 °C, on a mesuré 32,7, 8,16 et 2,05 mmol/L pour 10, 12 et 14 atomes de carbone. La droite passe par ces trois valeurs et dit : un atome de carbone de plus, et la moitié du savon suffit. Trois autres valeurs du même recueil, 9 et 11 à 21 °C et 8 à 30 °C, sont retrouvées à 3 % près.",
+        "size": "Voici combien de queues remplissent une boule dont une queue étirée atteint tout juste le centre. l est sa longueur, v son volume.",
+        "size_numbers": "Pour le SDS, cela fait 56 molécules. Le chiffre admis est d’environ 62. Une vraie micelle n’est donc pas une boule aussi bien rangée que celle du dessin.",
+        "sheets": "Si une tête a deux queues, elles deviennent trop épaisses pour une boule. Si la tête n’a pas besoin de plus de place, ces molécules se rangent en double couche, les queues vers l’intérieur. La peau de chaque cellule est faite d’une telle couche.",
+        "grease": "Voici combien de graisse tient dans les boules : h molécules dans chacune.",
+        "grease_numbers": "On a mesuré avec de l’hexadécane, une huile faite de chaînes de 16 atomes de carbone. Deux molécules par boule sont une moyenne approximative. Rapportés aux boules de cette page, quatre mélanges mesurés donnent de 0,7 à 2,1. Avec deux molécules, un litre à 50 mmol/L de SDS, soit 14,4 g, porte au plus 0,33 g d’huile, et chaque gramme d’huile de plus demande 36 g de SDS.",
+        "washing": "Il ne disparaît donc que peu de chose dans les boules. Dans la lessive aussi, la plus grande partie de la saleté ne part pas dissoute, mais en particules solides ou en gouttelettes. Le savon aide là encore : il se pose sur la graisse, les queues d’abord, comme à gauche du dessin, et les têtes pointent vers l’eau. Cela commence déjà sous la limite et n’augmente presque plus au-dessus.",
+        "proper": "Le vrai savon a une autre tête. Avec 12 atomes de carbone, sa limite est à 24,4 mmol/L, trois fois celle du SDS. Dans l’eau dure, il s’unit au calcium en un savon calcaire blanc. L’eau dure gêne moins les détergents de synthèse."
+      },
+      "computed": {
+        "system": "Rien n’avance ici par petits pas de temps. À chaque quantité de savon correspond une équation à une inconnue : combien en nage isolé.",
+        "root": "À gauche du dernier signe moins se trouve le logarithme du savon en boules, à droite celui de ce qui reste à côté du savon isolé. Les deux doivent être égaux. Il faut des logarithmes, car sans eux les puissances 56 deviennent trop grandes ou trop petites pour l’ordinateur.",
+        "solved": "F croît avec s, il y a donc exactement une solution. On la trouve en coupant en deux : l’ordinateur prend le milieu entre zéro et tout le savon, voit au signe de quel côté est la solution et coupe de nouveau, 60 fois.",
+        "drawn": "Le résultat dit combien de molécules et de boules se trouvent dans le morceau d’eau dessiné : 1 mmol/L y fait 4,6 molécules. L’endroit où elles nagent est choisi librement.",
+        "left_out": "On a laissé de côté la charge des têtes, et avec elle le sel : du sel de cuisine dans l’eau abaisse la limite. On a aussi laissé de côté que les boules n’ont pas toutes la même taille, que de longues queues peuvent former des bâtonnets, qu’une boule gonfle avec la graisse et que la température joue un rôle. Et le temps : lors de la mesure avec l’huile, on lui a laissé 700 heures pour entrer dans les boules."
+      },
+      "sweet": {
+        "trick": "L’eau se tient à l’eau et ne laisse pas entrer la graisse. C’est pourquoi l’eau seule n’enlève pas la graisse. Le savon est des deux côtés à la fois, mais une queue seule n’a nulle part où se cacher, et quelques-unes ensemble laissent encore approcher trop d’eau. Il en faut des dizaines pour former une boule où les queues sont entre elles, et la graisse avec elles. Au lavage, pourtant, peu de chose disparaît dans les boules. La plus grande partie de la saleté part en particules ou en gouttelettes, et le savon aide là aussi.",
+        "power": "C’est pourquoi il y a une limite. Pour une boule de 56 molécules, c’est la puissance 56 qui compte : avec un dixième de molécules isolées en plus, il y aurait quelque 200 fois plus de boules. Sous la limite, il n’y en a donc presque aucune. Au-dessus, presque tout ce qu’on ajoute va dans les boules, et le nombre de molécules isolées ne bouge presque plus.",
+        "tail": "La longueur d’une queue dit combien elle fuit l’eau : chaque atome de carbone de plus réduit de moitié le savon qu’il faut pour les premières boules. De 10 à 14, la limite tombe au seizième."
+      },
+      "symbols": {
+        "C": "tout le savon dans l’eau",
+        "s": "savon qui nage isolé",
+        "m": "boules",
+        "n": "molécules dans une boule",
+        "K": "constante d’équilibre des boules",
+        "cmc": "limite à partir de laquelle des boules se forment",
+        "N": "atomes de carbone dans la queue",
+        "l": "longueur de la queue étirée",
+        "v": "volume d’une queue",
+        "G": "graisse dans les boules",
+        "h": "molécules de graisse dans une boule, environ 2",
+        "MF": "masse molaire de la graisse, 226,4 pour l’hexadécane",
+        "F": "fonction dont on cherche le zéro"
+      }
+    },
+    "checks": {
+      "cases": {
+        "soap": {
+          "eleven": {
+            "title": "Onze atomes de carbone, inconnus de la règle",
+            "setting": "Queue de 11 atomes de carbone, 16 mmol/L de savon.",
+            "reads": "Mukerjee et Mysels, recueil du Bureau des normes américain de 1971 : 0,0160 mol/L à 21 °C, mesuré par la turbidité.",
+            "why": "Vérifie la règle là où elle n’a pas été ajustée. La liste donne aussi 14,2, d’après la tension superficielle. 16,0 est 13 % au-dessus, et la page peut s’écarter d’autant."
+          },
+          "sds": {
+            "title": "SDS : la limite à 8,2",
+            "setting": "Queue de 12 atomes de carbone, 8,2 mmol/L de savon.",
+            "reads": "Mukerjee et Mysels : 0,0082 mol/L à 25 °C, leur mesure la mieux notée pour le SDS.",
+            "why": "Vérifie la limite du SDS. La règle est ajustée à une autre valeur de la même liste, 8,16. Les valeurs retenues par la liste vont de 8,06 à 8,4."
+          },
+          "singles": {
+            "title": "Six fois plus de savon, à peine plus d’isolées",
+            "setting": "SDS, 50 mmol/L.",
+            "reads": "Wikipédia : tout le savon est le savon isolé plus n fois les boules, et les boules croissent comme la puissance n du savon isolé. K découle de la limite.",
+            "why": "Vérifie l’équilibre : sur 50 mmol/L, 9,1 nagent isolés. À la main, on remet la formule en elle-même encore et encore ; la page coupe en deux."
+          },
+          "ball": {
+            "title": "56 dans une boule, environ 62 selon le chiffre admis",
+            "setting": "SDS, 20 mmol/L.",
+            "reads": "Wikipédia : pour le SDS, on admet environ 62 molécules par micelle. Nagarajan : une boule pleine contient au plus 4πl³/3v queues.",
+            "why": "Vérifie la taille de la boule sur le chiffre admis. La page compte avec la boule pleine et se trouve 10 % au-dessous ; 12 % sont admis."
+          },
+          "grease": {
+            "title": "De l’huile dans du SDS à trois pour cent",
+            "setting": "SDS, 104 mmol/L, soit 30 g dans un litre.",
+            "reads": "Rahn-Chique et ses collègues, d’après Ariyaprakai et Dungan : du SDS à 3 % en masse prend 0,067 % d’hexadécane en 700 heures, soit 0,67 g/L.",
+            "why": "Vérifie les deux molécules de graisse par boule. Ici la page est 14 % trop haut. Dans des mélanges plus dilués, c’est pire : à 1 %, elle compte trois fois ce qu’on a mesuré. Deux est une moyenne approximative."
+          },
+          "price": {
+            "title": "36 grammes de savon pour un gramme d’huile",
+            "setting": "SDS, 100 mmol/L, comparé à 50.",
+            "reads": "Rahn-Chique et ses collègues : en moyenne environ deux molécules d’hexadécane par micelle. Nagarajan : au plus 4πl³/3v queues dans une boule, 56 pour le SDS.",
+            "why": "Vérifie combien de savon demande chaque gramme d’huile de plus. Exact aux arrondis près.",
+            "step": "Pour une molécule d’huile, il y a 56/2 = 28 molécules de SDS. Le SDS pèse 288,38 g/mol, l’hexadécane 226,448 g/mol. Le rapport des masses est 28·288,38/226,448."
+          }
+        }
+      },
+      "symbols": {
+        "soap_cmc": "limite à partir de laquelle des boules se forment",
+        "soap_s": "savon qui nage isolé",
+        "soap_C": "tout le savon dans l’eau, 50 mmol/L",
+        "soap_n": "molécules dans une boule, 56",
+        "soap_K": "constante d’équilibre des boules, d’après la limite",
+        "soap_nm": "molécules dans une micelle, mesurées",
+        "soap_G": "huile dans l’eau",
+        "soap_mS": "masse du savon",
+        "soap_mF": "masse de l’huile"
+      }
+    }
+  }
+}

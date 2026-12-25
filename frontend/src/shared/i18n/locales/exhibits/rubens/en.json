@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "rubens": {
+      "at": {
+        "pipe": "A long pipe, closed at both ends, with a row of small holes along its top. It is filled with gas, and the gas that leaks from the holes burns: a row of small flames, all the same height.",
+        "tone": "At one end a loudspeaker plays a tone. Turn the pitch slowly: at certain tones the flames suddenly stand in waves, tall and short, always the same distance apart. In between they are nearly level again."
+      },
+      "view": "The pipe from the side: the loudspeaker on the left, the cap on the right, the flames on top, and inside the pipe how far the sound swings the pressure",
+      "play": {
+        "title": "Finding the tone",
+        "hint": "Turn the pitch until the flames stand in waves. Then make the loudspeaker louder and watch what the flames do.",
+        "tone": "Pitch",
+        "tone_hint": "How often the loudspeaker's cone swings each second. The ticks under the track are the pipe's tones, n·c/(2L).",
+        "drive": "Loudspeaker",
+        "drive_hint": "How hard the loudspeaker pushes: the pressure swing of the wave it sends into the pipe.",
+        "gas": "Gas in the pipe",
+        "gases": {
+          "propane": "Propane",
+          "methane": "Methane (natural gas)",
+          "air": "Air"
+        },
+        "caption": "On top the flames, each as tall as the gas flow that feeds it. Inside the pipe the band: how far the sound swings the pressure there, drawn so that it fills the pipe at one of the pipe's tones; the line in it shows the pressure as a strobe lamp just off the tone shows it: slowed down. Dashed, the gas pressure: where the band reaches past it, for a while in every swing no gas comes out.",
+        "no_flames": "Air does not burn: no flames, only the sound in the pipe.",
+        "sound_hint": "Plays the loudspeaker's tone as a pure sine.",
+        "volume": "Volume",
+        "nearest": "Nearest tone of the pipe, n = {{n}}",
+        "half_wave": "Half a wavelength",
+        "cap": "Pressure swing at the cap",
+        "level": "Sound level at the cap",
+        "speed": "Speed of sound in the gas",
+        "verdict": {
+          "nodes": "The tallest flames stand where the pressure stays still: at the nodes. Where it swings most, the flames are lowest.",
+          "antinodes": "This loud, the picture turns over: the tallest flames now stand where the pressure swings most."
+        },
+        "tallest": "Tallest flame, against one without sound",
+        "shortest": "Shortest flame, against one without sound",
+        "tall": "Flames taller than their neighbours"
+      },
+      "chart": {
+        "cap": "Pressure swing at the cap",
+        "tone": "Pitch",
+        "caption": "The pressure swing at the cap over the pitch: peaks at the pipe's tones, in between hardly more than the loudspeaker's own wave. The line stands at your tone."
+      },
+      "change": {
+        "title": "Change the pipe",
+        "hint": "Another pipe, other losses, another gas pressure.",
+        "length": "Length",
+        "length_hint": "From the loudspeaker to the cap. A longer pipe has lower tones.",
+        "damping": "Losses",
+        "damping_hint": "Walls, holes and loudspeaker together, as one rate: the larger, the lower and broader the peaks.",
+        "gas_pa": "Gas pressure",
+        "gas_pa_hint": "How far the pressure in the pipe stands above the room's. The lower, the sooner the flames turn over.",
+        "f1": "Lowest tone",
+        "in_tune": "Swing at the cap in tune, about",
+        "turn": "Swing from which the flames turn over"
+      },
+      "model": {
+        "intro": "A sound wave stands in the pipe: the loudspeaker sends it off, the cap throws it back, the loudspeaker again, back and forth. Only at certain tones do the returning waves arrive in step with the new ones, and the sound grows loud.",
+        "tones": "The tones of a pipe closed at both ends: a whole number of half-waves fits in. At both ends the pressure swings most; between them lie the nodes, where it stays still, half a wave apart.",
+        "speeds": "How high the tones are depends on the gas: in propane sound travels at 246.59 m/s, in air at 343 m/s, in methane at 445.01 m/s (at 20 °C). In the page's pipe, 1.5 m long, the lowest tone is therefore 82.2 Hz in propane, 114.3 Hz in air and 148.3 Hz in methane; the sixth in propane lies at 493.2 Hz, where half a wave is 25 cm long.",
+        "sound": "The steady sound at the place x. When a whole number of half-waves fits in the pipe, the denominator is nearly nought: the pressure at the cap then swings by about 2cP₀/(γL), in the page's pipe by 205 Pa, more than eight times the loudspeaker's wave. Between two tones it is hardly 25 Pa.",
+        "flames_intro": "And the flames? Gas flows through a hole the faster the larger the pressure difference, but only as its square root (Bernoulli); a flame stands as tall as the gas that feeds it. Without sound the gas stands 150 Pa above the room's pressure, and all flames are alike.",
+        "flames": "A flame's height is the gas flow averaged over one swing of the sound. While the pressure in the pipe is below the room's, no gas comes out."
+      },
+      "symbols": {
+        "fn": "The pipe's n-th tone",
+        "n": "Number of the tone: half-waves in the pipe",
+        "c": "Speed of sound in the gas",
+        "l": "Length from the loudspeaker to the cap",
+        "lambda": "Wavelength of the n-th tone",
+        "p_hat": "Steady pressure swing at the place x, complex",
+        "x": "Place along the pipe, from the loudspeaker",
+        "p0": "The wave the loudspeaker sends into the pipe",
+        "k": "Complex wavenumber",
+        "omega": "The loudspeaker's angular frequency",
+        "gamma": "Losses, as one rate",
+        "h": "A flame's height, with sound and without",
+        "q": "Gas flow through the hole, on average and without sound",
+        "r": "Pressure swing at the hole, divided by the gas pressure",
+        "theta": "Phase of the swing",
+        "pg": "Gas pressure above the room's",
+        "p": "Pressure of the sound",
+        "t": "Time",
+        "ke": "Complete elliptic integrals of the first and second kind",
+        "m": "Their parameters"
+      },
+      "sweet": {
+        "trick": "The trick: the square root bends. When the pressure rises by a step, the gas flow grows less than it shrinks when the pressure falls by the same step. So where the sound swings the pressure, less gas flows on average, and the flames there are lower. They stand tall at the nodes, where the pressure stays still.",
+        "numbers": "A flame is lowest where the sound swings the pressure 1.53 times as far as the gas pressure: 0.844 of its height without sound. At the pipe's sixth tone the flames at the antinodes are 15 % lower than the tallest.",
+        "turn": "Louder still, in every swing the pressure falls below the room's for a while, and no gas comes out; for the rest of the swing it pushes all the harder. From 4.33 times the gas pressure on – with the page's 150 Pa, a sound of 147 dB – the flames where the pressure swings stand taller than without sound: the picture turns over.",
+        "sources": "Ficken and Stephenson (1979) found the tall flames at the nodes and saw the picture turn over at low gas pressure or loud sound; at the antinodes they saw the pipe draw gas, perhaps air too, back in. Why the picture turns over has not been fully explained, write Gardner, Gee and Dix (2009). The model's turn is the square root's; the page says no more about it."
+      },
+      "trick": {
+        "flame": "Flame, against one without sound",
+        "ratio": "Pressure swing at the hole / gas pressure",
+        "caption": "How tall a flame stands, over the pressure swing at its hole divided by the gas pressure. Dashed: where it is lowest, and where the picture turns over."
+      },
+      "computed": {
+        "system": "The page needs no time loop: the sound in the pipe is a closed formula, the steady solution of the damped wave equation between the two ends, and the flames are its average. It is computed in your browser, with the same formulas as in the site's engine.",
+        "wave": "The damped wave equation for the pressure. At the cap the gas cannot move aside; at the loudspeaker the wave P₀ comes in. Its modes are cos(nπx/L), with the eigenvalues (nπc/L)²: the pipe's tones.",
+        "average": "The average of the square root is a closed formula in the complete elliptic integrals K and E, which the page computes with the arithmetic–geometric mean.",
+        "drawing": "A sound that swings hundreds of times a second cannot be shown frame by frame. So the drawing shows the band between the outermost pressures, and in it the pressure as a strobe lamp just off the tone shows it.",
+        "left_out": "Left out: how tall a real flame stands for its flow, and how it flickers in the sound – the model takes the height in step with the flow; the holes themselves, which push a real pipe's low tones upwards (Gardner, Gee and Dix 2009), so that there the tall flames stand more than half a wave apart; the loudspeaker's mechanics; losses that grow with the pitch (here a single rate); the flames' heat, which warms the gas and changes its speed of sound."
+      }
+    },
+    "checks": {
+      "cases": {
+        "rubens": {
+          "fundamental": {
+            "title": "The lowest tone in propane",
+            "setting": "The page's pipe, 1.5 m, filled with propane; the tone where the pressure at the cap swings most.",
+            "reads": "A pipe closed at both ends has pressure antinodes at both ends; its n-th tone has n half-waves: f = nv/(2L). The table gives v = 246.59 m/s for propane at 20 °C.",
+            "why": "Checks the pipe's tones and the gas's speed of sound: the peak lies at 82.13 Hz, the formula says 82.20 Hz. The losses move the peak 0.08 % lower."
+          },
+          "air": {
+            "title": "The same tone in air",
+            "setting": "The same pipe filled with air; the tone where the pressure at the cap swings most.",
+            "reads": "The same formula with the speed of sound in air, 343 m/s at 20 °C.",
+            "why": "Checks that the gas counts: in air the lowest tone lies at 114.29 Hz instead of 82.13 Hz, as the formula with 343 m/s says (114.33 Hz)."
+          },
+          "spacing": {
+            "title": "The distance between the tall flames",
+            "setting": "The page's pipe with propane, at its sixth tone, 493.18 Hz.",
+            "reads": "The tall flames stand at the pressure nodes, two nodes lie half a wave apart, and c = λf.",
+            "why": "Checks what one measures at the exhibit with a ruler: the two tall flames nearest the cap stand 24.998 cm apart; the formula says 25 cm.",
+            "step": "The first source gives c = λf and the distance between two flame peaks, half a wavelength; the second the distance between two nodes, λ/2. So d = λ/2 = c/(2f)."
+          },
+          "tall": {
+            "title": "Three tall flames",
+            "setting": "The page's pipe with propane, at its third tone, 246.59 Hz.",
+            "reads": "At its third tone the pipe has three pressure nodes and four pressure antinodes, the ends counted; the flames are tallest at the nodes.",
+            "why": "Checks the picture itself: the page counts the flames that stand taller than their neighbours and finds three.",
+            "step": "The first source shows the tone with four pressure antinodes and three nodes, the second the tall flames at the nodes, the third n half-waves at the n-th tone of a pipe closed at both ends. So at the third tone, three tall flames."
+          },
+          "speed": {
+            "title": "The speed of sound in methane",
+            "setting": "The pipe filled with methane, the main part of natural gas; the loudspeaker at 12 Pa, the sixth tone, 890.02 Hz.",
+            "reads": "The table gives 445.01 m/s for methane at 20 °C. From the flames: c = λf = 2df.",
+            "why": "Checks that the flames give away the gas's speed of sound: their distance gives 445.00 m/s. The loudspeaker is turned down from 25 Pa because the pipe rings louder in methane, and at 25 Pa the tall flames would no longer stand at the nodes.",
+            "step": "The first source gives the speed of sound, the second c = λf and the distance between two flame peaks, half a wavelength. So c = 2·d·f."
+          },
+          "flow": {
+            "title": "The flame at the cap",
+            "setting": "The page's pipe with propane at its sixth tone; the loudspeaker so loud (36.59 Pa) that the pressure at the cap swings twice as far as the gas pressure.",
+            "reads": "A flame stands as tall as the gas flows, and gas flows as the square root of the pressure difference; averaged over one swing, while the pressure inside is above the room's.",
+            "why": "Checks the page's closed formula against a sum by hand over 100,000 points of one swing: 0.8555 of the height without sound, the two the same to seven decimal places. The flame is lower although the gas pushes as hard on average.",
+            "step": "The source gives flame height ∝ gas flow and gas flow ∝ √Δp. With Δp = p_g + |p̂|·sin θ, averaged over one swing, and nought where Δp falls below nought: h/h₀ = ⟨√max(0, 1 + r·sin θ)⟩ with r = |p̂|/p_g."
+          }
+        }
+      },
+      "symbols": {
+        "rubens_lambda": "Wavelength",
+        "rubens_L": "Length of the pipe",
+        "rubens_n": "Number of the tone: half-waves in the pipe",
+        "rubens_f": "Tone of the pipe",
+        "rubens_v": "Speed of sound in the gas",
+        "rubens_v_air": "Speed of sound, in air",
+        "rubens_c": "Speed of sound in the gas",
+        "rubens_tone": "The loudspeaker's tone",
+        "rubens_d": "Distance between two tall flames",
+        "rubens_nodes": "Number of pressure nodes",
+        "rubens_antinodes": "Number of pressure antinodes, the ends counted",
+        "rubens_h": "Height of the flame, with sound and without",
+        "rubens_q": "Gas flow through the hole, on average and without sound",
+        "rubens_r": "Pressure swing divided by the gas pressure",
+        "rubens_theta": "Phase of the swing",
+        "rubens_p": "Pressure swing at the hole",
+        "rubens_pg": "Gas pressure above the room's"
+      }
+    }
+  }
+}

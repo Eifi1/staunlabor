@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "igloo": {
+      "at": {
+        "house": "Los inuit del Ártico central de Canadá construían para el invierno casas de nieve: bloques de nieve dura, compactada por el viento, colocados en forma de cúpula. Se calentaban con una lámpara que quemaba grasa de foca. ¿Cómo puede hacer calor en una casa de nieve sin que se funda?",
+        "page": "Aquí tiene una de esas casas cortada por la mitad; fuera hace −40 °C. Usted decide quién está dentro, con qué fuerza arde la lámpara y qué grosor tiene la pared."
+      },
+      "view_scene": "Una casa de nieve cortada por la mitad: personas y una lámpara bajo la cúpula, una pared de nieve más fría hacia fuera, a la derecha la entrada hundida",
+      "view_chart": "Temperatura de la habitación y de la cara interior de la pared, según el grosor de la pared",
+      "play": {
+        "title": "Calentar la casa de nieve",
+        "hint": "Apague primero la lámpara. Encienda después el fuego grande y mire cómo se funde la pared. Pruebe también con una pared muy gruesa: ¿hace más calor dentro?",
+        "lamp_off": "Apagar la lámpara",
+        "big_fire": "Fuego grande",
+        "lamp": "Calor de la lámpara",
+        "lamp_hint": "600 W equivalen a 1,3 kg de grasa de foca al día. El fuego grande da 1500 W.",
+        "people": "Personas en la casa",
+        "wall": "Grosor de la pared",
+        "outside": "Aire de fuera",
+        "density": "Densidad de la nieve",
+        "density_hint": "Cuanto más densa es la nieve, menos aire contiene. Están marcadas la nieve dura compactada por el viento, 400 kg/m³, y el hielo macizo, 917 kg/m³.",
+        "floor": "Diámetro interior",
+        "caption": "Corte de la casa. El azul está por debajo de cero grados, el naranja por encima; cuanto más intenso, más lejos. La línea discontinua muestra dónde empezaba la pared antes de fundirse. La entrada está más baja que el suelo y arriba hay un respiradero; ambos solo están dibujados, no calculados.",
+        "heat_tile": "Calor de personas y lámpara",
+        "heat_note": "la lámpara quema {{fat}} kg de grasa de foca al día",
+        "loss_tile": "Pérdida por la pared",
+        "loss_note": "por cada grado de diferencia",
+        "holds_tile": "Pared más gruesa que aguanta",
+        "holds_note": "una más gruesa se funde por dentro",
+        "holds_all": "Con este calor, cualquier pared sigue helada",
+        "melt_tile": "Se funde en un día",
+        "melt_note": "al ritmo de este momento",
+        "status": {
+          "nobody": "Nadie calienta: en este modelo, dentro hace tanto frío como fuera.",
+          "cold": "Dentro hay {{air}} °C. Son {{warmer}} grados más que fuera, pero sigue helando. La pared sigue helada.",
+          "warm": "Dentro hay {{air}} °C, {{warmer}} grados más que fuera. La pared sigue helada.",
+          "melting": "La pared se funde: su cara interior está a 0 °C y la habitación a {{air}} °C. Con esta calefacción no se calienta más.",
+          "settled": "De la pared quedan {{left}} cm. Ahora sale tanto calor como entra, y en el modelo ya casi no se funde nada."
+        }
+      },
+      "scene": {
+        "outside": "fuera {{value}} °C",
+        "wall": "pared por dentro {{value}} °C",
+        "left": "Pared {{value}} cm",
+        "day": "día {{value}}"
+      },
+      "chart": {
+        "air": "Aire de la habitación",
+        "wall": "Cara interior de la pared",
+        "across": "grosor de la pared en cm",
+        "caption": "La temperatura que se alcanza con su calefacción tras paredes de distinto grosor. Los puntos son su casa. A la derecha de la línea de puntos la pared se funde: su cara interior se queda a 0 °C y la habitación tampoco se calienta más."
+      },
+      "sweet": {
+        "trick": "El truco: la nieve no puede superar los 0 °C. Por eso una pared más gruesa solo ayuda hasta que su cara interior llega a ese límite. A partir de ahí, todo el calor sobrante se gasta en fundir y no en calentar la habitación.",
+        "numbers": "En números, con −40 °C fuera, dos personas y una lámpara de 600 W: tras 10 cm de nieve hay en el modelo −6,1 °C, tras 15 cm 4,5 °C. Tras 20 cm hay 8,2 °C, y tras 60 cm sigue habiendo 8,2 °C.",
+        "stop": "¿Y por qué no se funde la casa entera? Una pared más delgada deja salir más calor. Con el fuego grande, la pared de 15 cm se reduce en el modelo a 7,4 cm en una semana. Entonces escapa todo lo que dan las personas y la lámpara, y deja de fundirse."
+      },
+      "model": {
+        "air": "La nieve no produce calor. Solo lo deja salir despacio. La nieve dura compactada por el viento, de 400 kg/m³, es aire en un 56 %, y los granos de hielo lo mantienen quieto. El aire en reposo conduce mal el calor.",
+        "conductivity": "Lo bien que la nieve conduce el calor según su densidad. La fórmula se ajustó a 488 mediciones; algunas muestras se apartan 0,1 de ella. Para 400 kg/m³ da 0,25, para el hielo unas ocho veces más. Una casa igual de hielo macizo perdería el triple de calor: con −40 °C fuera, dentro habría unos −25 °C.",
+        "balance": "La casa se calienta hasta que por la pared sale tanto calor como dan las personas y la lámpara.",
+        "flow": "El flujo de calor es la diferencia de temperatura dividida por todo lo que lo frena: el aire junto a la pared por dentro, la nieve y el aire junto a la pared por fuera. Lo que más frena es la nieve.",
+        "people": "Aquí una persona da 145 W, lo que gasta quien vive con 3000 kcal al día. Dos personas solas calientan la casa solo 14,5 grados por encima del exterior: con −40 °C quedan unos −25 °C. En el modelo, solo con la lámpara se superan los cero grados. En un experimento con dos casas de nieve en Resolute, en el norte de Canadá, los investigadores estimaron la aportación de una persona en un 8 a 14 % del calor necesario.",
+        "melting": "Si entra más calor del que sale con la cara interior a 0 °C, esta se queda a 0 °C y el resto funde nieve.",
+        "most": "Esto es lo máximo que se calienta entonces la habitación. El grosor de la pared ya no aparece en la fórmula.",
+        "glaze": "En realidad el agua no gotea y desaparece sin más. Se infiltra en la nieve y allí se congela en hielo. Eso hace la pared más resistente, pero aísla peor. También por eso se colgaban pieles: entre la piel y la pared se mantiene más frío. Según los informes, la habitación pasaba con ellas de 1 a 3 °C a 10 a 20 °C.",
+        "entrance": "El aire caliente sube, el frío baja. Por eso la entrada está más baja que el suelo y se duerme en una plataforma elevada. El modelo conoce una única temperatura de la habitación. Se midieron grandes diferencias: 54 grados entre la entrada y el techo en la primera casa de la tabla.",
+        "vent": "Una llama necesita aire fresco y puede desprender monóxido de carbono, que es tóxico. Por eso el manual de campo del Programa Antártico de Estados Unidos pide en el techo un respiradero del diámetro de una pelota de tenis antes de encender un hornillo en un refugio de nieve. En 1959, unos investigadores calificaron de grave el peligro de intoxicación en casas de nieve mal ventiladas, sobre todo si las paredes están heladas por dentro. Las casas de Resolute tenían un agujero de 8 cm.",
+        "thermos": "Mejor aún que el aire, casi nada retiene el calor:",
+        "cellar": "También el suelo guarda el calor mucho tiempo:"
+      },
+      "measured": {
+        "caption": "Medido en cuatro casas de nieve habitadas, publicado en 1928 y 1944. Una raya significa: no medido.",
+        "house": "Casa",
+        "outside": "fuera",
+        "door": "entrada",
+        "platform": "plataforma",
+        "middle": "centro",
+        "roof": "bajo el techo",
+        "stefansson": "con calefacción",
+        "bare": "sin pieles",
+        "rooms": "varias salas, cuatro lámparas",
+        "skins": "pequeña, con pieles, dos lámparas"
+      },
+      "computed": {
+        "shell": "Lo que frena la nieve. La casa se calcula como media esfera, y su pared se agranda hacia fuera. Por eso cada centímetro más aporta un poco menos que el anterior.",
+        "films": "El aire junto a la pared también frena un poco. Se usan los valores de paredes de edificios corrientes: 0,13 m²·K/W por dentro y 0,04 m²·K/W por fuera, divididos por la superficie.",
+        "melt": "La rapidez con que adelgaza la pared. Lo que sobra funde nieve, y fundir 1 kg requiere 334 kJ. Cuanto más se acerca la pared al grosor que aguanta, más despacio va, como una taza de té que se enfría. Se supone que el agua desaparece y que la habitación conserva su tamaño.",
+        "real": "Comparado con la realidad: de las mediciones en Resolute resultan para la casa más pequeña unos 30 W por cada grado de diferencia, el modelo da 23 W. Las casas de nieve reales necesitan, pues, más calefacción de la que aquí se indica; esta, cerca de un tercio más. Con tanta pérdida de más, también el interior del principio se quedaría bajo cero.",
+        "left_out": "Quedan fuera el respiradero, la puerta y las juntas mal cerradas, el viento y las capas del aire. Falta también el suelo: mantuvo una casa de nieve vacía en Resolute 5 grados más caliente que el aire de fuera. Y el modelo no sabe si una pared tan delgada sigue en pie.",
+        "myth": "A menudo se lee que el calor corporal por sí solo calienta un iglú hasta 16 °C con −45 °C fuera. La cifra procede de un trabajo de estudiantes de 2003. Pero allí fuera había −12 °C, y la piel de una persona desnuda se mantenía fija a 37 °C."
+      },
+      "symbols": {
+        "k": "conductividad térmica de la nieve",
+        "rho": "densidad de la nieve",
+        "Q": "calor de personas y lámpara en cada segundo",
+        "Ti": "temperatura del aire de la habitación",
+        "Ta": "temperatura del aire de fuera",
+        "Ria": "resistencia del aire junto a la pared, dentro y fuera",
+        "Ri": "resistencia del aire junto a la pared por dentro",
+        "Rs": "resistencia de la nieve",
+        "Tmax": "temperatura máxima de la habitación cuando la pared se funde",
+        "r1": "radio interior",
+        "r2": "radio exterior",
+        "d": "grosor de la pared",
+        "t": "tiempo",
+        "Q0": "calor que atraviesa la pared con su cara interior a 0 °C",
+        "rho_kg": "densidad de la nieve",
+        "L": "calor necesario para fundir hielo",
+        "A": "superficie interior de la pared"
+      }
+    },
+    "checks": {
+      "cases": {
+        "igloo": {
+          "snow": {
+            "title": "La nieve compactada conduce 0,25 W/(m·K)",
+            "setting": "Nieve de 400 kg/m³.",
+            "reads": "La fórmula obtenida de 488 mediciones da la conductividad térmica a partir de la densidad.",
+            "why": "Comprueba lo bien que aísla la pared. De ello dependen todas las temperaturas de la página.",
+            "step": "0,138 − 1,01 · 0,4 + 3,233 · 0,16 = 0,2513."
+          },
+          "ice": {
+            "title": "Hielo macizo: 2,2 W/(m·K)",
+            "setting": "Una pared de hielo, 917 kg/m³.",
+            "reads": "Los autores de la fórmula dan para el hielo unos 2,2 W/(m·K) y escriben que la fórmula se acerca a ese valor.",
+            "why": "Comprueba el extremo del control. La fórmula se hizo para la nieve y da 1,93 para el hielo, un 12 % menos."
+          },
+          "resolute": {
+            "title": "La casa de Resolute: 30 W por cada grado",
+            "setting": "3,05 m de diámetro, 14,7 cm de nieve de 416 kg/m³, −30 °C fuera.",
+            "reads": "De las mediciones en Resolute resultaron 2,24 W por cada metro cuadrado de pared y cada grado de diferencia; la casa más pequeña tenía 13,41 m² de pared.",
+            "why": "Comprueba el modelo con una casa real. Pierde menos que la real, porque no conoce ni juntas ni nieve húmeda, y además la nieve de una misma densidad varía mucho en su conductividad. Además, en esta casa colgaron pieles delante de la pared durante una parte del tiempo.",
+            "step": "2,24 · 13,41 = 30,0 W por cada grado."
+          },
+          "alone": {
+            "title": "Dos personas solas: 14,5 grados más",
+            "setting": "Sin lámpara, 15 cm de nieve, 3 m de diámetro, −40 °C fuera.",
+            "reads": "Una persona gasta 3000 kcal al día. Las fuentes dan también cuánto frenan el calor la nieve y el aire junto a una pared.",
+            "why": "Comprueba todo el cálculo, desde el calor hasta la temperatura de la habitación.",
+            "step": "Dos personas dan 291 W. La nieve frena con 38,4 milésimas de K/W, el aire de dentro con 9,2 y el de fuera con 2,3, en total 49,9. 291 · 0,0499 = 14,5 grados."
+          },
+          "most": {
+            "title": "Como mucho 16,5 °C tras una pared que se funde",
+            "setting": "Dos personas, el fuego grande de 1500 W, 40 cm de nieve.",
+            "reads": "Para el aire junto a la cara interior de una pared se cuenta con 0,13 m²·K/W.",
+            "why": "Comprueba el límite superior: depende solo del calor y de la superficie, no del grosor.",
+            "step": "Personas y fuego dan 1791 W, la pared tiene por dentro 14,14 m². 0,13 · 1791 / 14,14 = 16,5 °C por encima de la pared, que está a 0 °C."
+          },
+          "holds": {
+            "title": "La pared más gruesa que aguanta: 16,8 cm",
+            "setting": "Dos personas, una lámpara de 600 W, −40 °C fuera.",
+            "reads": "Las mismas fuentes que para las dos personas solas.",
+            "why": "Comprueba dónde deja de fundirse. La página busca el grosor paso a paso; aquí la ecuación está resuelta.",
+            "step": "Con 0 °C por dentro, 891 W deben salir con 40 grados de diferencia. La nieve y el aire de fuera juntos solo pueden frenar con 44,9 milésimas de K/W. Eso hace una pared de 16,8 cm."
+          }
+        }
+      },
+      "symbols": {
+        "igloo_k": "conductividad térmica",
+        "igloo_rho": "densidad de la nieve",
+        "igloo_G": "calor perdido por cada grado de diferencia",
+        "igloo_q": "calor perdido por metro cuadrado y por grado",
+        "igloo_A": "superficie interior de la pared",
+        "igloo_DT": "cuánto más calor hace dentro",
+        "igloo_Q": "calor de personas y lámpara",
+        "igloo_Ri": "resistencia del aire de dentro",
+        "igloo_Rs": "resistencia de la nieve",
+        "igloo_Ra": "resistencia del aire de fuera",
+        "igloo_T": "temperatura de la habitación",
+        "igloo_d": "grosor de la pared",
+        "igloo_Ta": "temperatura de fuera"
+      }
+    }
+  }
+}

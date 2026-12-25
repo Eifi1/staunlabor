@@ -1,0 +1,208 @@
+{
+  "experiments": {
+    "maze": {
+      "at": {
+        "maze": "Ön egy labirintus közepén áll. Térképe nincs. Egy régi szabály azt mondja: tegye az egyik kezét a falra, és soha ne engedje el.",
+        "play": "Itt felülről látja a labirintust. Először járja be maga, aztán engedje el a szabályokat: a kezet, a számlálót, a krétát, a véletlent és a vizet. Figyelje a színes falakat."
+      },
+      "view_maze": "Egy labirintus felülről az eddig megtett úttal",
+      "view_share": "Ötven labirintusból hányban ér célba a kéz, a szigetek száma szerint",
+      "view_trick": "Balra egy kör egy sziget körül, jobbra egy kör a külső fal belső oldalán",
+      "scene": {
+        "you": "Ön. A nyílbillentyűkkel járhat.",
+        "island": "egy sziget körül",
+        "outer": "a külső fal mentén"
+      },
+      "chart": {
+        "axis_share": "labirintusok, ahol a kéz célba ér",
+        "axis_islands": "szigetek",
+        "caption": "Út: {{way}}. Minden szigetszámhoz ötven, az Önéhez hasonló labirintus készült. Erős színnel: az Ön beállítása."
+      },
+      "trick": {
+        "caption": "A jobb kéz a falon van. Balra a sziget marad Öntől jobbra: négyszer jobbra fordul. Jobbra a külső fal marad Öntől jobbra: négyszer balra fordul."
+      },
+      "play": {
+        "title": "Találjon ki",
+        "hint_self": "Húzza az alakot, koppintson egy cellára ugyanabban a folyosóban, vagy használja a nyílbillentyűket.",
+        "hint": "Indítsa el, vagy rajzoltasson új labirintust.",
+        "new": "Új labirintus",
+        "method": "Ki megy",
+        "methods": {
+          "self": "Ön",
+          "hand": "Kéz",
+          "pledge": "Számláló",
+          "marks": "Kréta",
+          "drunk": "Véletlen",
+          "water": "Víz"
+        },
+        "rule": {
+          "self": "Ön megy, a gyűrűtől a zászlóig.",
+          "hand": "A jobb kéz a falon marad: ha lehet, jobbra, ha nem, egyenesen, ha nem, balra, ha nem, vissza.",
+          "pledge": "Egyenesen felfelé, amíg fal nem jön. Akkor kéz a falra, és minden fordulat számít: balra +1, jobbra −1. Ha a számláló 0, ismét felfelé.",
+          "marks": "Krétavonal minden folyosóba. Először olyan folyosóba, ahol nincs vonal. Ha már ismert helyre ér: vissza. Egy folyosón se többször kétszernél.",
+          "drunk": "Minden cellában a sors dönt, a visszaútról is.",
+          "water": "A víz minden folyosóba egyszerre folyik, lépésenként egy cellát. Ahová először ér, oda vezetett a legrövidebb út."
+        },
+        "way": "Út",
+        "ways": {
+          "out": "Kifelé",
+          "in": "Középre",
+          "through": "Ajtótól ajtóig"
+        },
+        "inside": "Csak azt látni, amit bentről lát",
+        "inside_hint": "A rajz csak azokat a folyosókat mutatja, amelyekbe már benézett.",
+        "caption": "Gyűrű: rajt. Zászló: cél. A színes falak egy szigethez tartoznak, a többi a külső fallal függ össze. Az út: erős, ahol egyszer jártak, halványabb, ahol többször.",
+        "steps": "Lépések",
+        "turns": "Számláló",
+        "turns_note": "balra +1, jobbra −1",
+        "islands": "Szigetek",
+        "islands_hint": "Faldarabok, amelyek nem függnek össze a külső fallal. Minden szigethez egy falat kiveszünk.",
+        "side": "Cellák oldalanként",
+        "side_hint": "Ennyi cella széles és hosszú a labirintus. A kicsikben kevesebb hely van szigeteknek.",
+        "kind": "A labirintus fajtája",
+        "kinds": {
+          "long": "Hosszú folyosók",
+          "short": "Sok zsákutca",
+          "even": "Mind egyforma gyakran"
+        },
+        "grown": {
+          "long": "Egyetlen folyosóként nő, amíg tud, aztán ágakat hajt.",
+          "short": "A falak véletlen sorrendben tűnnek el, mindegyik csak akkor, ha még két részt választ el.",
+          "even": "Hurok nélküli bolyongásokkal rajzolva: így sziget nélkül minden lehetséges labirintus egyformán valószínű."
+        },
+        "this_maze": "Ez a labirintus",
+        "shortest": "Legrövidebb út, lépés",
+        "lap": "Egy kör a kézzel, lépés",
+        "lap_note": "a számláló utána: {{turns}}",
+        "dead_ends": "Zsákutcák",
+        "dead_ends_note": "ötven ilyenben átlagosan a cellák {{share}} %-a; végtelen rácson, mind egyforma gyakran: {{endless}} %",
+        "mean": "A véletlen átlagban, lépés",
+        "mean_note": "oda-vissza: {{back}}",
+        "mean_none": "itt csak sziget nélkül számoljuk",
+        "count": "Ennyi labirintus létezik",
+        "digits": "számjegy",
+        "count_note": "ebben a méretben, sziget nélkül",
+        "compared": "{{count}} ilyen labirintus",
+        "arrived": "célba ért",
+        "median": "lépés",
+        "compared_note": "Ugyanaz az út, ugyanaz a fajta, ugyanannyi sziget. Lépés: a célba értek mediánja: a felének kevesebb kellett, a felének több.",
+        "status": {
+          "your_turn": "Ön következik.",
+          "on_your_way": "Eddigi lépések: {{steps}}.",
+          "there": "Célban. Lépések: {{steps}}, a legrövidebb úton {{shortest}}.",
+          "ready": "Még nem indult el.",
+          "walking": "Úton.",
+          "rising": "A víz minden folyosóba betör.",
+          "paused": "Megállítva. Eddigi lépések: {{steps}}.",
+          "water": "A víz célba ért. Lépések a legrövidebb úton: {{shortest}}.",
+          "round_island": "Körbe-körbe. Egy kör ({{steps}} lépés) után ismét a rajtnál, a számláló állása {{turns}}: a kéz egy szigetet fog.",
+          "round_outer": "Körbe-körbe. Egy kör ({{steps}} lépés) után ismét az ajtónál, a számláló állása {{turns}}: a kéz a külső falat fogja, az pedig nem vezet el a cél mellett.",
+          "runs_on": "A számláló már nem tér vissza 0-ra, most {{turns}}. Ez a szabály kifelé vezet, de középre nem mindig.",
+          "lost": "{{steps}} lépés után feladta."
+        }
+      },
+      "model": {
+        "intro": "Hogy a kéz kivezet-e, azt a falak döntik el. Ha mind összefügg, a külső fallal is, akkor a kéz a körén minden fal mellett elhalad, tehát minden ajtó mellett is. Ha egy faldarab magában áll, az sziget. Aki arra teszi a kezét, csak azt kerülgeti.",
+        "islands": "A szigeteket meg lehet számolni anélkül, hogy egyetlen falat megnéznénk. Hurok nélkül a labirintusban eggyel kevesebb átjáró van, mint cella. Minden további átjáró bezár egy hurkot, és minden hurokban áll egy sziget.",
+        "islands_numbers": "A kezdeti labirintusnak 196 cellája és 201 átjárója van, tehát 6 szigete. Ötven ilyen labirintusból a kéz 24-szer vezet ki, egy szigetnél 46-szor, sziget nélkül mindig. Néha a sziget körüli kör az ajtó mellett visz el; ez akkor célba érésnek számít. Ajtótól ajtóig mindig célba ér, szigetekkel is: a külső falnál kezd, és abban van mindkét ajtó.",
+        "round": "Egy teljes kör a kézzel, ha nincs sziget: minden átjárón egyszer oda, egyszer vissza megy át. 14-szer 14 cellánál ez 390 lépés.",
+        "counter": "Egy kör után megint a régi irányba néz, tehát egyszer teljesen körbefordult: sziget körül jobbra, a külső fal belső oldalán balra. Így árulja el a számláló, mit fog a kéz.",
+        "pledge": "Ezen alapul a számlálós szabály. Az exeteri Jon Pledge nevét viseli. Mindig ugyanabba az irányba megy, amíg fal nem jön, és +1-gyel kezd. Szigetnél a számláló körönként 4-gyel csökken. Ezért áthalad a 0-n, ott elengedi a falat és továbbmegy. A külső falnál körönként 4-gyel nő. Egy idő után már nem tér vissza 0-ra, és a kéz ott marad az ajtóig.",
+        "pledge_in": "Ez minden sík labirintusból kivezet. Befelé nem: ötven, 6 szigetes labirintusban a számláló csak 30-szor jutott középre.",
+        "marks": "Krétával mindig sikerül, kifelé és befelé is. Trémaux szabálya 1882-ben Édouard Lucas könyvében jelent meg; 1895-ben Gaston Tarry egy egyszerűbbet bizonyított: azon a folyosón, amelyen először ért egy helyre, csak akkor megy vissza, ha más nem marad. Így minden folyosón legfeljebb egyszer megy oda és egyszer vissza. Sziget nélkül ezen az oldalon a kréta lépésről lépésre úgy halad, mint a kéz, mert mindig a jobb szélső folyosót választja először.",
+        "water": "A legrövidebb utat egyik szabály sem ismeri. Aki bent áll, csak akkor tudhatja, ha már eleget látott. A víz megtalálja, mert mindenütt egyszerre van: a céltól visszafelé megyünk, mindig oda, ahol egy lépéssel korábban volt.",
+        "random": "A véletlen is célba ér, csak későn. Sziget nélkül pontosan tudni, hány lépés kell neki átlagosan oda-vissza: az összes átjáró számának kétszerese szorozva az út hosszával.",
+        "random_numbers": "Ötven, a kezdetihez hasonló labirintusban kifelé körülbelül százszor annyi lépés kellett neki, mint a legrövidebb úton: a medián 2190,5 a 22,5 helyett. A medián azt jelenti: a felének kevesebb kellett, a felének több.",
+        "real": "A sövény nem rács. Egy igazi labirintusban lehetnek hidak, terek és rések a sövényben. Hidakkal a kéz szabálya már nem biztos.",
+        "others": "Rokon témák:"
+      },
+      "computed": {
+        "system": "Itt nem fut differenciálegyenlet. A labirintus cellák és átjárók hálója, és minden szabály celláról cellára halad. A véletlen rögzített számból indul, ezért újraindítás után minden labirintus ugyanaz.",
+        "count": "Ennyi hurok nélküli labirintus fér egy négyzetre. 4-szer 4 cellánál 100 352, 14-szer 14-nél egy 89 jegyű szám.",
+        "kinds": "A három fajta a zsákutcáiban különbözik. 14-szer 14 cellánál a hosszú folyosók a cellák 11 %-ában végződnek, a másik két fajta 30 %-ában és 29 %-ában.",
+        "dead_ends": "Ha minden labirintus egyformán valószínű, és a rácsnak nincs széle, a cellák ekkora része zsákutca.",
+        "islands": "Egy szigethez az oldal kivesz egy falat. Oszlop sosem marad egészen csupaszon, különben a kéz a semmibe nyúlna.",
+        "sources": "A számlálós szabály Abelson és diSessa „Turtle Geometry” című könyvében áll. Azt itt nem olvastuk; a szabály a Wikipédiából és Walter Pullen „Think Labyrinth” oldaláról való, Tarry cikkét pedig Michael Behrend fordításában olvastuk.",
+        "left_out": "Kimaradt: terek és görbe falak, hidak és alagutak, amit a sövény fölött látni vagy hallani, más emberek, és a fordulás meg a rajzolás ideje."
+      },
+      "sweet": {
+        "trick": "Vegyen kéz helyett zsinórt. Ha minden fal összefügg, a szegélyük egyetlen zárt vonal, mint egy sokujjú kesztyűé. Aki követi, mindenhol elhalad. A szigetnek saját szegélye van, és egyik szegélytől a másikhoz nem vezet kéz.",
+        "answer": "Van tehát biztos út? Igen, de a kéz egymagában csak sziget nélkül az. Aki ki akar jutni, számolja hozzá a fordulatokat. Aki bárhová el akar jutni, annak kréta kell."
+      },
+      "symbols": {
+        "K": "a szigetek száma",
+        "P": "az átjárók száma",
+        "C": "a cellák száma",
+        "s": "egy teljes kör lépései",
+        "z": "a számláló egy kör után, negyedfordulatokban",
+        "nL": "negyedfordulatok balra",
+        "nR": "negyedfordulatok jobbra",
+        "n12": "a véletlen lépései odafelé, átlagban",
+        "n21": "a véletlen lépései visszafelé, átlagban",
+        "d": "az egyetlen út lépései",
+        "N": "a hurok nélküli labirintusok száma",
+        "a": "cellák oldalanként",
+        "ij": "0-tól a − 1-ig futnak, nem mindkettő 0",
+        "p": "a zsákutcák aránya a cellák között"
+      }
+    },
+    "checks": {
+      "cases": {
+        "maze": {
+          "count": {
+            "title": "100 352 labirintus 16 cellából",
+            "setting": "4-szer 4 cella, nincs sziget.",
+            "reads": "Kirchhoff tétele: a hurok nélküli labirintusok száma egy determináns. Az egész számok OEIS A007341 listája 4-szer 4 cellához 100 352-t ad meg.",
+            "why": "Az oldal szorzatát ellenőrzi a 15 soros, egész számokkal kiszámolt determinánssal. Pontosan ugyanaz."
+          },
+          "round": {
+            "title": "Egy kör 390 lépés",
+            "setting": "14-szer 14 cella, nincs sziget, a kéz.",
+            "reads": "Tarry, 1895: minden labirintus egyetlen menetben bejárható, minden folyosó kétszer, ellentétes irányban.",
+            "why": "A kéz szabályát ellenőrzi egy teljes körön: 195 átjáró, mindegyik oda és vissza. Pontosan ugyanaz.",
+            "step": "Sziget nélkül minden folyosó ugyanazon fal mentén fekszik, ezért a kéz is kétszer megy át mindegyiken."
+          },
+          "turns": {
+            "title": "A sziget körül: számláló −4",
+            "setting": "14-szer 14 cella, 6 sziget, a kéz.",
+            "reads": "Wikipédia, teljes görbület: egy sokszög külső szögeinek összege 360°.",
+            "why": "A számlálót ellenőrzi egy kör után. A 360° négy negyedfordulat, és ha a sziget jobbra van, jobbra fordulunk. Pontosan ugyanaz.",
+            "step": "A sziget körüli kör zárt út, amely nem keresztezi önmagát, akkor sem, ha zsákutcákban visszafordul."
+          },
+          "drunk": {
+            "title": "Véletlen oda-vissza: 630 lépés",
+            "setting": "8-szor 8 cella, nincs sziget, a véletlen.",
+            "reads": "Sylvester, 2016: oda-vissza egy bolyongásnak átlagosan az élek számának kétszerese szorozva a két hely közti elektromos ellenállással kell.",
+            "why": "Azt az átlagot ellenőrzi, amelyet az oldal átjárónként ad össze: 241 kifelé, 389 vissza. Kézzel 2-szer 63-szor 5. Pontosan ugyanaz.",
+            "step": "Hurok nélkül az ellenállás akkora, mint az egyetlen út átjáróinak száma, itt 5."
+          },
+          "dead_ends": {
+            "title": "A cellák 29,1 %-a zsákutca",
+            "setting": "20-szor 20 cella, minden labirintus egyforma gyakran; az átlag a „Zsákutcák” alatt áll.",
+            "reads": "Hladký, Nachmias és Tran, 2017: nagy, szél nélküli rácson ez 8/π² szorozva (1 − 2/π)-vel, körülbelül 0,294. Pullen táblázata ehhez a fajtához 29 %-ot ad.",
+            "why": "Azt ellenőrzi, valóban egyforma gyakran rajzolja-e az oldal az összes labirintust. Ötven labirintus 29,1 %-ot ad 29,5 % helyett; 3 % eltérés megengedett, mert szóródnak, és van szélük."
+          },
+          "filling": {
+            "title": "Zsákutcák betömése: 122 lépés marad",
+            "setting": "14-szer 14 cella, nincs sziget, a víz.",
+            "reads": "Wikipédia: ha egy hurok nélküli labirintusban minden zsákutcát betömünk, csak a helyes út marad.",
+            "why": "A víz útját ellenőrzi egészen más módon: celláról cellára betömni, amíg lehet. Pontosan ugyanaz."
+          }
+        }
+      },
+      "symbols": {
+        "maze_N": "a hurok nélküli labirintusok száma",
+        "maze_L": "a rács mátrixa: a szomszédok az átlóban, −1 minden szomszédpárra; az utolsó sor és oszlop nélkül",
+        "maze_s": "egy teljes kör lépései",
+        "maze_C": "a cellák száma",
+        "maze_z": "a számláló egy kör után, negyedfordulatokban",
+        "maze_n12": "a véletlen lépései odafelé, átlagban",
+        "maze_n21": "a véletlen lépései visszafelé, átlagban",
+        "maze_P": "az átjárók száma",
+        "maze_d": "az egyetlen út lépései",
+        "maze_p": "a zsákutcák aránya a cellák között",
+        "maze_rest": "a betömés után maradó cellák"
+      }
+    }
+  }
+}

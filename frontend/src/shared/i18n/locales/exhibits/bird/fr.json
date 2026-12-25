@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "bird": {
+      "at": {
+        "toy": "Un oiseau de verre se tient sur un support devant un verre d’eau : en bas une boule pour le corps, au-dessus un long cou et une tête avec du feutre, un bec et un chapeau. Dans le corps, un liquide rouge. Trempez son bec une fois dans l’eau, et c’est parti.",
+        "dips": "Le liquide rouge monte lentement dans le cou, l’oiseau se penche en avant, bascule, plonge son bec dans le verre et se redresse. Puis tout recommence – pendant des heures, sans pile et sans ressort."
+      },
+      "view_rising": "L’oiseau buveur se redresse ; le liquide rouge est à {{column}} cm dans le cou, à {{tip}} cm il bascule",
+      "view_dipping": "L’oiseau buveur a basculé en avant et plonge son bec dans l’eau",
+      "view_still": "L’oiseau buveur reste immobile ; le liquide rouge est à {{column}} cm, pour basculer il lui faudrait {{tip}} cm",
+      "play": {
+        "title": "L’oiseau dans la pièce",
+        "hint": "Réglez la température et l’humidité de l’air. L’oiseau hoche la tête au rythme que lui donne l’eau qui s’évapore de sa tête.",
+        "air": "Température de l’air",
+        "air_hint": "Le corps de l’oiseau est aussi chaud que l’air.",
+        "humidity": "Humidité relative",
+        "humidity_hint": "Plus l’air est sec, plus l’eau du feutre s’évapore vite.",
+        "caption": "L’oiseau que Güémez et ses collègues ont mesuré : un cou de 6,68 cm, une tête de 1,41 cm à l’intérieur. La colonne est dessinée à l’échelle ; la marque rouge montre où elle fait basculer l’oiseau, {{tip}} cm au-dessus du niveau dans le corps.",
+        "works": "L’oiseau boit toutes les {{interval}} s, {{dips}} fois par minute.",
+        "still": "L’oiseau reste immobile. Dans cet air la tête mouillée se refroidit au plus à {{wet}} °C : cela élève le liquide de {{column}} cm, et il lui faut {{tip}} cm pour basculer."
+      },
+      "figures": {
+        "head": "Tête",
+        "body": "Corps",
+        "pressure": "Différence de pression",
+        "column": "Colonne dans le cou",
+        "dips": "Hochements par minute",
+        "still": "immobile",
+        "wet": "Température humide",
+        "carnot": "Limite de Carnot"
+      },
+      "chart": {
+        "dips": "Hochements par minute",
+        "humidity": "Humidité relative",
+        "model": "Calculé à {{air}} °C",
+        "measured": "Mesuré à {{air}} °C",
+        "here": "vous êtes ici",
+        "dips_hint": "Combien de fois l’oiseau hoche la tête, en fonction de l’humidité, à la température choisie. En tirets, ce que Güémez et ses collègues ont mesuré dans leur pièce, d’environ 52 à 96 % : dans l’air humide leur oiseau hochait moins souvent que ne le dit le calcul.",
+        "column": "Colonne",
+        "colder": "Tête plus froide que le corps",
+        "tips": "bascule",
+        "needs": "nécessaire",
+        "column_hint": "La colonne que tient la différence de pression quand la tête est plus froide que le corps, jusqu’à la température humide. La ligne horizontale est la colonne qui fait basculer l’oiseau, la verticale, de combien la tête doit être plus froide pour cela."
+      },
+      "sweet": {
+        "intro": "L’astuce est le liquide dans l’oiseau. Le dichlorométhane bout déjà vers 40 °C, et près de la température ambiante sa pression de vapeur varie fortement : à {{air}} °C de {{slope}} kPa par degré. Que la tête soit à peine plus froide que le corps, et la vapeur plus chaude d’en bas pousse le liquide de plusieurs centimètres dans le cou.",
+        "now": "À {{air}} °C et {{humidity}} %, l’évaporation peut refroidir la tête jusqu’à {{wet}} °C, {{depression}} °C sous l’air. Cela tiendrait une colonne de {{most}} cm. Mais l’oiseau bascule déjà à {{tip}} cm, quand sa tête est {{need}} °C plus froide que son corps.",
+        "now_still": "À {{air}} °C et {{humidity}} %, l’évaporation ne peut refroidir la tête que jusqu’à {{wet}} °C, {{depression}} °C sous l’air. Cela tient une colonne de {{most}} cm. Pour basculer à {{tip}} cm, la tête devrait être {{need}} °C plus froide que le corps : l’oiseau reste immobile.",
+        "carnot": "En moteur thermique entre l’air et la tête mouillée, l’oiseau pourrait changer en travail au plus {{carnot}} % de la chaleur qui le traverse : la limite de Carnot. Mais il n’utilise qu’une différence de {{need}} °C, et avec elle ce serait au plus {{working}} %."
+      },
+      "model": {
+        "intro": "L’oiseau buveur est un moteur thermique. Dans son verre il n’y a pas d’air, seulement du dichlorométhane, un liquide qui bout vers 40 °C, et sa vapeur. Le côté chaud du moteur est l’air, qui chauffe le corps ; le côté froid, la tête mouillée, que l’eau refroidit en s’évaporant.",
+        "air": "Jusqu’où la tête peut se refroidir, la température humide le dit : la température d’un thermomètre mouillé dans un courant d’air. Le calcul suit le manuel de météorologie de Stull. L’air porte r grammes de vapeur d’eau par kilogramme d’air sec, selon la pression de vapeur e de son eau ; l’air saturé en porte autant que le permet la pression de vapeur saturante e_s.",
+        "air_reads": "La pression de vapeur saturante monte fortement avec la température ; l’humidité φ dit quelle part s’en trouve dans l’air, et de là combien d’eau il porte.",
+        "wet_bulb": "Au feutre mouillé, l’air prend de l’eau jusqu’à saturation et se refroidit ce faisant : chaque gramme de plus lui coûte 1/β degré. Là où les deux s’équilibrent se trouve la température humide T_w. À 22,5 °C et 50 %, elle est de 15,8 °C ; dans l’air saturé, c’est la température de l’air lui-même.",
+        "vapour": "Dans l’oiseau, la pression de vapeur ne dépend que de la température. L’équation d’Antoine avec les constantes du NIST pour le dichlorométhane donne 51,8 kPa à 22,5 °C et 57,3 kPa à 25 °C.",
+        "antoine": "Le logarithme de la pression de vapeur baisse avec l’inverse de la température : un peu plus froid, nettement moins de pression.",
+        "column": "Si la tête est plus froide que le corps, la pression de vapeur est plus basse en haut qu’en bas, et la différence tient une colonne de liquide, z au-dessus de son niveau dans le corps. L’oiseau que Güémez et ses collègues ont mesuré commence chaque fois avec le cou à moitié plein, z_0 = 3,34 cm, et bascule quand le liquide a rempli la moitié de la tête, z_1 = 7,4 cm : il faut pour cela 438 et 968 Pa, et la tête doit être 0,21 puis 0,47 °C plus froide que le corps.",
+        "evaporation": "L’eau du feutre s’évapore selon la loi de Fick, en proportion de la vapeur qui manque à l’air pour être saturé. La constante est mesurée : Güémez et ses collègues ont pesé leur oiseau, qui perdait 0,0644 mg d’eau par seconde, à 50 % et, le calcul le suppose, aux 22,5 °C de leur pièce.",
+        "fick": "Un air plus sec et plus chaud prend l’eau plus vite : l’évaporation croît avec la part manquante 1 − φ et avec la densité de la vapeur saturante.",
+        "cooling": "L’évaporation refroidit la tête de toute sa force tant qu’elle est aussi chaude que l’air, et plus du tout à T_w, où l’air réchauffe le feutre aussi vite que l’eau le refroidit ; entre les deux, le calcul prend une droite. La tête se refroidit donc comme un thé selon la loi de refroidissement de Newton, mais vers la température humide, avec la constante de temps τ : 220 s à 22,5 °C et 50 %.",
+        "interval": "L’oiseau bascule quand la tête atteint T_1, et reste environ une seconde dans l’eau avant de se redresser. À 22,5 °C et 50 %, il hoche toutes les 9,8 s, 6,1 fois par minute ; Güémez et ses collègues ont mesuré 9 et 10 s.",
+        "heat": "Chaque hochement retire à la tête la chaleur Q, 1,22 J à 22,5 °C et 50 % ; elle part avec 0,54 mg d’eau évaporée. Aucun moteur ne peut en changer en travail plus que la part η_C, la limite de Carnot entre l’air et la température humide : ici 2,3 %.",
+        "left_out": "Ce que le calcul laisse de côté : en hochant, l’oiseau s’évente lui-même la tête. Güémez et ses collègues ont trouvé que la pause croît avec l’humidité plus vite que selon Fick, et l’attribuent à ce courant d’air : à 65 % leur oiseau hochait toutes les 19,5 s, l’oiseau calculé toutes les 13,9 s, à 85 % toutes les 76 contre 35 s. À 22,5 °C l’oiseau calculé reste immobile à partir d’un peu plus de 96 %. Manquent aussi un ventilateur, le balancement et le frottement de l’axe, la vapeur chaude qui monte dans la tête quand l’oiseau bascule, le refroidissement du corps, la pression de l’air (celle du niveau de la mer) et le verre qui finit par se vider."
+      },
+      "symbols": {
+        "es": "pression de vapeur saturante de l’eau",
+        "T": "température de l’air et du corps",
+        "bca": "constantes de Stull : b = 1,631 1/kPa, c = 17,67, α = 243,5 °C",
+        "r": "rapport de mélange : grammes de vapeur d’eau par kilogramme d’air sec",
+        "epsilon": "rapport des masses molaires de l’eau et de l’air, 622 g/kg",
+        "e": "pression de vapeur de l’eau dans l’air",
+        "P": "pression de l’air, 101,325 kPa au niveau de la mer",
+        "phi": "humidité relative, en fraction",
+        "rs": "rapport de mélange de l’air saturé à T_w",
+        "beta": "constante psychrométrique de Stull, 0,40224 g/(kg·K)",
+        "Tw": "température humide : le plus froid qu’atteint la tête mouillée",
+        "p": "pression de vapeur du dichlorométhane",
+        "ABC": "constantes d’Antoine du NIST : A = 4,53691, B = 1327,016, C_A = −20,474",
+        "Th": "température dans la tête",
+        "rho": "masse volumique du dichlorométhane, 1336 kg/m³",
+        "g": "accélération de la pesanteur",
+        "z": "hauteur de la colonne au-dessus du niveau dans le corps",
+        "z01": "colonne quand l’oiseau se redresse et quand il bascule",
+        "L": "longueur du cou, 6,68 cm",
+        "d": "diamètre intérieur de la tête, 1,41 cm",
+        "mdot": "eau qui s’évapore par seconde",
+        "measured": "la mesure de Güémez et ses collègues : 0,0644 mg/s à 50 % et 22,5 °C",
+        "C": "capacité thermique effective de la tête, 4,75 J/K",
+        "Lv": "chaleur de vaporisation de l’eau telle que la prennent Güémez et ses collègues, 2257 J/g",
+        "t": "temps depuis que l’oiseau s’est redressé",
+        "t1": "temps entre le redressement et la bascule",
+        "tau": "constante de temps du refroidissement de la tête",
+        "T01": "température dans la tête quand l’oiseau se redresse et quand il bascule",
+        "T0": "température dans la tête quand l’oiseau se redresse",
+        "interval": "temps d’un hochement au suivant",
+        "td": "temps pendant lequel l’oiseau basculé boit, environ 1 s",
+        "Q": "chaleur que la tête cède à chaque hochement",
+        "eta": "limite de Carnot : la plus grande part de la chaleur qui peut devenir travail",
+        "TK": "température de l’air en kelvins"
+      },
+      "computed": {
+        "system": "Tout est calculé sous forme fermée, sans pas de temps. L’équation du premier ordre pour la température de la tête a une solution qui décroît exponentiellement vers la température humide ; d’elle découle le temps jusqu’à la bascule.",
+        "solution": "L’écart entre la tête et la température humide se réduit à un peu plus d’un tiers à chaque constante de temps τ.",
+        "halving": "Seule la température humide est cherchée : le calcul coupe soixante fois en deux un intervalle de 40 °C sous l’air, jusqu’à ce que l’équation psychrométrique s’équilibre.",
+        "drawing": "À chaque instant, la température de la tête donne, par l’équation d’Antoine, la différence de pression et avec elle la colonne que montre le dessin. Le penchement, la bascule et le retour de l’oiseau, la page ne fait que les dessiner : le calcul dit quand il bascule, pas comment il se balance."
+      }
+    },
+    "checks": {
+      "cases": {
+        "bird": {
+          "wet_bulb": {
+            "title": "L’exemple de Stull : 13,7 °C à 20 °C et 50 %",
+            "setting": "L’air à 20 °C et 50 % d’humidité, au niveau de la mer.",
+            "reads": "L’approximation de Stull pour la température humide à partir de la température et de l’humidité de l’air au niveau de la mer, trouvée par ajustement ; pour 20 °C et 50 %, Stull calcule 13,7 °C. Sur son domaine elle s’écarte de −1 à +0,65 °C, de moins de 0,3 °C en moyenne.",
+            "why": "Vérifie la température humide que la page cherche avec l’équation psychrométrique : 13,71 °C, 0,11 % au-dessus de l’approximation de Stull. Un β faux, des kelvins au lieu de degrés Celsius dans e_s ou la pression de vapeur au lieu du rapport de mélange seraient à des degrés. Admis : 2,2 %, l’erreur moyenne de Stull de 0,3 °C."
+          },
+          "vapour": {
+            "title": "La vapeur du dichlorométhane à 25 °C : 57,3 kPa",
+            "setting": "L’air et le corps de l’oiseau à 25 °C.",
+            "reads": "log₁₀ P = A − B/(T + C), P en bar, T en kelvins, avec les constantes du NIST pour le dichlorométhane : A = 4,53691, B = 1327,016, C = −20,474, de 233 à 313 K. Wikipédia donne 57,3 kPa à 25 °C et le point d’ébullition 39,6 °C.",
+            "why": "Vérifie l’équation d’Antoine, sur laquelle reposent chaque colonne et chaque température de la tête : 57,27 kPa, 0,06 % sous les trois chiffres de la source. Les mêmes constantes placent le point d’ébullition à 40,2 °C ; à 35 °C elles donnent 83,95 kPa, 5 % de plus que les 79,99 kPa que Wikipédia donne d’une autre source : au bout chaud des curseurs, la vapeur est un peu trop forte."
+          },
+          "column": {
+            "title": "La colonne que tient la tête la plus froide : 96,3 cm",
+            "setting": "L’air de la pièce, 22,5 °C à 50 %.",
+            "reads": "La différence de pression entre tête et corps est −ρ_I·g·z, z la hauteur du liquide dans le cou au-dessus de son niveau dans le corps (Güémez et ses collègues) ; la pression de vapeur selon Antoine, la température humide selon l’équation psychrométrique de Stull.",
+            "why": "Vérifie à quelle distance de sa limite l’oiseau travaille : une tête à la température humide, 15,76 °C, tiendrait 96,3 cm, et l’oiseau bascule déjà à 7,4 cm. Un g oublié, des grammes au lieu de kilogrammes dans ρ ou l’air au lieu de la température humide dans la tête donneraient une autre colonne.",
+            "step": "La température humide résout r_w − β·(T − T_w) = r avec r = ε·e/(P − e) et e = φ·e_s(T), cherchée de nouveau à la main ; puis z = (p(T) − p(T_w))/(ρ_I·g), p tiré de l’équation d’Antoine."
+          },
+          "carnot": {
+            "title": "La limite de Carnot entre l’air et la température humide : 2,3 %",
+            "setting": "L’air de la pièce, 22,5 °C à 50 %.",
+            "reads": "Le rendement d’un moteur de Carnot est η = 1 − T_C/T_H, les deux températures absolues. Le plus grand travail que peut donner l’eau que boit l’oiseau se calcule à partir de l’écart entre thermomètre sec et thermomètre mouillé, avec la limite de Carnot et la psychrométrie.",
+            "why": "Vérifie la limite que donne la page : 2,28 %, la température humide comme côté froid et l’air comme côté chaud, toutes deux en kelvins. En degrés Celsius ce serait 30 % ; la température à laquelle l’oiseau bascule comme côté froid ne donnerait que 0,16 %."
+          },
+          "heat": {
+            "title": "La chaleur par hochement : 1,26 J mesurés",
+            "setting": "L’oiseau dans l’air de la pièce, 22,5 °C à 50 %.",
+            "reads": "C·ΔT = −Δm_E·Δh_v^E, C la capacité thermique effective de la tête ; pour l’eau à 50 %, Güémez et ses collègues ont mesuré C·ΔT = −1,30 ± 0,07 J et −1,22 ± 0,06 J, −1,26 J en moyenne, et en ont tiré C = 4,75 J/K.",
+            "why": "Vérifie de combien la tête se refroidit à chaque hochement, d’après le cou de l’oiseau et l’équation d’Antoine : 0,256 °C, là où Güémez et ses collègues ont calculé 0,266 °C à partir de la montée de 4,2 cm qu’ils ont mesurée. Fois leur C, cela fait 1,22 J, 3,4 % sous 1,26 J. Admis : 8 %, l’étendue de leurs deux mesures autour de la moyenne."
+          },
+          "interval": {
+            "title": "La pause à 65 % : 19,5 s mesurées",
+            "setting": "L’oiseau à 22,5 °C et 65 % d’humidité.",
+            "reads": "Selon Fick, l’eau s’évapore en proportion de 100 − H, mais l’oiseau qui hoche s’en écarte : jusqu’à environ 75 %, Güémez et ses collègues ont trouvé que la pause croît comme (100 − H)^−1,82, et l’attribuent au courant d’air. Mesuré à 65 % : 19,5 ± 0,5 s.",
+            "why": "Vérifie le calcul là où il laisse le plus de côté : il hoche toutes les 13,9 s, 29 % trop souvent. De 50 à 65 %, sa pause s’allonge de 1,42 fois, la pause mesurée environ du double ; le courant d’air de l’oiseau qui hoche, qui fait la différence, n’est pas dans le calcul. Admis : 35 %."
+          }
+        }
+      },
+      "symbols": {
+        "bird_Tw": "température humide",
+        "bird_T": "température de l’air",
+        "bird_RH": "humidité relative en pour cent",
+        "bird_P": "pression de vapeur du dichlorométhane",
+        "bird_TK": "température",
+        "bird_ABC": "constantes d’Antoine du NIST",
+        "bird_z": "colonne au-dessus du niveau dans le corps",
+        "bird_p": "pression de vapeur du dichlorométhane selon Antoine",
+        "bird_rhoI": "masse volumique du dichlorométhane",
+        "bird_rw": "rapport de mélange de l’air saturé à T_w",
+        "bird_r": "rapport de mélange de l’air",
+        "bird_beta": "constante psychrométrique",
+        "bird_eta": "limite de Carnot",
+        "bird_TC": "côté froid : la température humide",
+        "bird_TH": "côté chaud : l’air",
+        "bird_C": "capacité thermique effective de la tête",
+        "bird_dT": "refroidissement de la tête par hochement",
+        "bird_dm": "eau évaporée par hochement",
+        "bird_dh": "chaleur de vaporisation de l’eau",
+        "bird_T01": "température dans la tête quand l’oiseau se redresse et quand il bascule",
+        "bird_tau": "temps d’un hochement au suivant",
+        "bird_H": "humidité relative en pour cent",
+        "bird_kappa": "facteur mesuré",
+        "bird_beta_fit": "exposant mesuré"
+      }
+    }
+  }
+}

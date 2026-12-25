@@ -10,6 +10,7 @@ import { RowView } from "./adder-views";
 import { WideCard } from "./adder-wide";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/adder";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { IconAction, RestartButton, RunPauseButton } from "./play-controls";
@@ -107,6 +108,7 @@ export function AdderPage() {
   return (
     <ExhibitFrame
       exhibit="adder"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.adder.at.switches")}</p>

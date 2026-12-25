@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "doors": {
+      "at": {
+        "doors": "Tre porte chiuse. Dietro una c’è un’auto, dietro ciascuna delle altre due una capra. Lei sceglie una porta; per ora resta chiusa.",
+        "host": "Il conduttore sa dov’è l’auto. Apre una delle altre due porte, sempre una con una capra dietro, e chiede: vuole cambiare con l’altra porta chiusa?",
+        "question": "Restano due porte. Tenere o cambiare – o è cinquanta e cinquanta?"
+      },
+      "view": "Le porte in fila, numerate da 1: chiuse, oppure aperte con una capra o l’auto dietro; la sua prima scelta segnata sotto la sua porta",
+      "door_closed": "Porta {{door}}, chiusa",
+      "door_mine": "Porta {{door}}, la sua scelta, chiusa",
+      "door_goat": "Porta {{door}}: una capra",
+      "door_car": "Porta {{door}}: l’auto",
+      "mine": "La sua scelta",
+      "play": {
+        "title": "Scelga una porta",
+        "hint": "Clicchi su una porta. Il conduttore ne apre un’altra. Poi clicchi di nuovo sulla sua porta per tenerla, o su un’altra porta chiusa per cambiare – oppure usi i pulsanti: «Cambiare» va all’altra porta chiusa e, dove ne restano diverse, a una di esse a caso. Scelga quante porte ci sono, quante ne apre il conduttore e se sa dov’è l’auto.",
+        "stay": "Tenere",
+        "switch": "Cambiare",
+        "new": "Nuova partita",
+        "caption": "Partita {{game}}. Schematico.",
+        "pick": "Scelga una porta.",
+        "shown_door": "Ha scelto la porta {{pick}}. Il conduttore apre la porta {{opened}}: una capra. Tiene la porta {{pick}} o cambia?",
+        "shown_doors": "Ha scelto la porta {{pick}}. Il conduttore apre le porte {{opened}}: capre. Tiene la porta {{pick}} o cambia?",
+        "void_door": "Ha scelto la porta {{pick}}. Il conduttore apre a caso la porta {{opened}} – e mostra l’auto. Questa partita non conta.",
+        "void_doors": "Ha scelto la porta {{pick}}. Il conduttore apre a caso le porte {{opened}} – e mostra l’auto. Questa partita non conta.",
+        "won_stay": "Ha tenuto la porta {{door}}: l’auto!",
+        "lost_stay": "Ha tenuto la porta {{door}}: una capra. L’auto era dietro la porta {{car}}.",
+        "won_switch": "Ha cambiato con la porta {{door}}: l’auto!",
+        "lost_switch": "Ha cambiato con la porta {{door}}: una capra. L’auto era dietro la porta {{car}}."
+      },
+      "setting": {
+        "doors": "Porte",
+        "opened": "Il conduttore apre",
+        "one": "Una porta",
+        "all": "Tutte tranne una",
+        "host": "Il conduttore",
+        "knows": "Sa",
+        "random": "Apre a caso"
+      },
+      "tally": {
+        "stayed": "Tenuto",
+        "stay_won": "Vinte tenendo",
+        "switched": "Cambiato",
+        "switch_won": "Vinte cambiando",
+        "void": "Auto mostrata, non contata"
+      },
+      "many": {
+        "title": "Molte partite",
+        "hint": "Giochi cento o mille partite con un clic. Ogni partita viene contata in entrambi i modi: tenere vince se l’auto è dietro la prima scelta, cambiare se è dietro la porta verso cui si cambia. «Nuove partite» ricomincia con altri numeri casuali; le stesse partite cadono ogni volta allo stesso modo.",
+        "play": "Giocare {{batch}} partite, ciascuna contata per entrambe le strategie",
+        "new": "Nuove partite",
+        "expected": "Tratteggiate nel grafico: le probabilità che tenere e cambiare vincano, contate esattamente su tutte le partite.",
+        "expected_random": "Tratteggiate nel grafico: le probabilità che tenere e cambiare vincano, contate esattamente sulle partite in cui il conduttore mostra solo capre. Le partite in cui mostra l’auto non contano."
+      },
+      "figures": {
+        "games": "Partite N",
+        "counted": "Contate, solo capre",
+        "stay": "Tenere ha vinto (%)",
+        "switch": "Cambiare ha vinto (%)",
+        "p_stay": "Probabilità tenere (%)",
+        "p_switch": "Probabilità cambiare (%)",
+        "error": "Errore standard, cambiare (punti)"
+      },
+      "chart": {
+        "hint": "Serie {{run}}: la quota delle partite vinte tenendo e cambiando, dopo ogni partita, in funzione del numero di partite (logaritmico). Una volta svelata la risposta: le loro probabilità, tratteggiate.",
+        "stay": "Tenere",
+        "switch": "Cambiare",
+        "p_stay": "p tenere",
+        "p_switch": "p cambiare",
+        "games": "Partite N",
+        "value": "Vinte (%)"
+      },
+      "model": {
+        "intro": "Una partita: l’auto sta dietro ogni porta con la stessa frequenza, e la sua prima scelta può cadere su qualunque porta con la stessa probabilità. Il conduttore sa dov’è l’auto; apre sempre una porta che Lei non ha scelto, con una capra dietro, e offre sempre il cambio. La sua prima scelta è giusta una volta su tre – e nulla di ciò che il conduttore fa dopo lo cambia, perché può sempre aprire una porta con una capra.",
+        "three": "Tenere vince quando la prima scelta era giusta: 1/3. I restanti 2/3, la probabilità che l’auto sia dietro una delle porte che Lei non ha scelto, ricadono interi sull’unica porta che il conduttore lascia chiusa.",
+        "n_doors": "Con n porte, di cui il conduttore ne apre k con capre, tenere vince ancora 1/n; i restanti (n − 1)/n si ripartiscono sulle n − k − 1 porte ancora chiuse oltre alla sua, e cambiare va a una di esse (D. L. Ferguson, 1975). Con dieci porte e una aperta, cambiare vince 9/80 = 11,25 %, tenere 10 %; con tutte tranne una aperte (k = 8), cambiare vince nove volte su dieci.",
+        "fall": "Un conduttore che non sa dov’è l’auto apre una porta a caso. Con tre porte mostra l’auto in una partita su tre. Quelle partite non contano: la domanda arriva solo dopo una capra. Quando per caso mostra una capra, è fortuna, non conoscenza.",
+        "proportion": "La regola di proporzionalità di J. S. Rosenthal: dopo ciò che si è visto, B, la probabilità di ogni porta è proporzionale a quanto era probabile B con l’auto dietro quella porta. Poniamo che abbia scelto la porta 1 e che la porta 3 sia stata aperta su una capra. Un conduttore che sa apre la porta 3 metà delle volte quando l’auto è dietro la sua porta, sempre quando è dietro la porta 2, mai quando è dietro la porta 3 (seconda riga). Un conduttore che apre a caso apre la porta 3 metà delle volte, e questa mostra una capra a meno che l’auto non sia dietro (terza riga). Ogni riga elenca le porte 1, 2 e 3 in ordine: prima della freccia quanto era probabile B, dopo le probabilità dell’auto.",
+        "random": "In generale: un conduttore che apre a caso k delle porte che Lei non ha scelto mostra l’auto in una quota k/n delle partite. Quando mostra solo capre, l’auto sta dietro ogni porta chiusa con la stessa frequenza, anche dietro la sua: tenere e cambiare vincono allo stesso modo.",
+        "tally": "Dopo N partite, la quota vinta si disperde intorno alla sua probabilità p con l’errore standard σ della distribuzione binomiale: cambiando con tre porte, di 4,7 punti percentuali dopo 100 partite, di 1,49 dopo 1000. Poche partite dicono poco; mille dicono molto."
+      },
+      "symbols": {
+        "stay": "probabilità che tenere la prima scelta vinca",
+        "switch": "probabilità che cambiare vinca, verso una delle altre porte chiuse a caso",
+        "n": "numero di porte",
+        "k": "porte che il conduttore apre",
+        "a_d": "l’auto è dietro la porta d",
+        "b": "ciò che si è visto: ha scelto la porta 1, è stata aperta la porta 3, una capra",
+        "likelihood": "quanto era probabile B con l’auto dietro la porta d",
+        "proportional": "proporzionale a",
+        "car": "quota delle partite in cui il conduttore mostra l’auto",
+        "share": "quota vinta delle N partite",
+        "wins": "partite vinte",
+        "games": "partite giocate e contate",
+        "p": "probabilità di vincere una partita",
+        "sigma": "errore standard di quella quota"
+      },
+      "computed": {
+        "system": "Qui nulla si muove secondo un’equazione differenziale: la pagina conta. Ogni porta dietro cui può stare l’auto e ogni prima scelta formano n·n coppie, tutte ugualmente probabili, e ciascuna è divisa nello stesso numero L di casi ugualmente probabili. Ogni insieme di porte che il conduttore può aprire lì ne prende la sua parte, e ogni porta verso cui può andare un cambio la sua parte di quella. Così ogni probabilità è un rapporto di numeri interi, esatto.",
+        "cases": "L è scelto in modo che ogni parte risulti intera: il conduttore sceglie tra gli insiemi di k porte che può aprire, il cambio tra le n − 1 − k porte ancora chiuse oltre alla sua.",
+        "L": "casi ugualmente probabili per ogni coppia di porta dell’auto e prima scelta",
+        "n": "numero di porte",
+        "k": "porte che il conduttore apre",
+        "random": "Le partite vengono da un generatore casuale con seme (Mulberry32, su numeri interi a 32 bit). La partita i prende k + 3 numeri a partire dal posto (k + 3)·i: la porta dell’auto, la prima scelta, le k porte del conduttore, ciascuna tra quelle che gli restano, e la porta verso cui va un cambio, tra quelle chiuse. Nelle sue partite il suo clic prende il posto del numero della prima scelta. Lo stesso seme dà le stesse partite nel suo browser, nel motore di calcolo della pagina e nei suoi test; «Nuove partite» prende il successivo.",
+        "door": "Un numero u sceglie tra m porte, nel loro ordine, quella al posto ⌊m·u⌋ + 1.",
+        "d": "posto della porta scelta tra le m",
+        "m": "porte tra cui si sceglie",
+        "u": "numero dal generatore casuale, da 0 a meno di 1",
+        "check": "I test della pagina elencano ogni partita una seconda volta, ogni ordine in cui il conduttore può aprire le sue porte, in frazioni esatte, per ogni impostazione fino a sette porte, e confrontano il conteggio con le formule qui sopra per ogni impostazione fino a dieci. Su 2000 partite di cinque impostazioni da dieci semi verificano che ogni quota stia entro tre errori standard dalla sua probabilità. Il calcolo avviene nel suo browser, con le stesse formule del motore di calcolo della pagina.",
+        "left_out": "Tralasciato: un conduttore che, potendo scegliere, preferisce una porta – allora la porta che apre dice di più; un conduttore che offre il cambio solo quando gli conviene. E il gioco televisivo stesso: il suo conduttore apriva sì una porta sbagliata, ma offriva un premio minore in contanti invece di un cambio."
+      },
+      "sweet": {
+        "knows": "Il trucco è ciò che sa il conduttore. Non apre mai la porta dell’auto. Così, ogni volta che la sua prima scelta è una capra – due volte su tre –, l’unica porta che lascia chiusa deve nascondere l’auto. Cambiare vince esattamente le partite che la sua prima scelta perde.",
+        "ten": "Con più porte diventa evidente. Su dieci porte Lei ne sceglie una; il conduttore, che sa, ne apre otto, tutte con capre. La sua porta vince ancora una volta su dieci, l’ultima porta chiusa nove volte su dieci.",
+        "chart_hint": "La probabilità di vincere in funzione del numero di porte: tenere, e cambiare quando il conduttore apre una porta o tutte tranne una; ed entrambe, quando apre a caso una porta o tutte tranne una e per caso mostra solo capre.",
+        "stay": "Tenere",
+        "switch_one": "Cambiare, una aperta",
+        "switch_all": "Cambiare, tutte tranne una aperte",
+        "random_one": "Entrambe, una aperta a caso",
+        "random_all": "Entrambe, tutte tranne una aperte a caso",
+        "value": "Probabilità di vincere (%)",
+        "doors": "Porte n",
+        "figures": "{{doors}} porte, aperte: {{opened}}",
+        "p_stay": "Tenere (%)",
+        "p_switch": "Cambiare (%)",
+        "p_car": "Auto mostrata (%)",
+        "fall": "Un conduttore che apre a caso può mostrare esattamente la stessa capra – eppure significa meno. La sua capra è fortuna: dice tanto della sua porta quanto dell’altra, così entrambe restano ugualmente probabili, metà ciascuna con tre porte (il «Monty Fall» di Rosenthal). Non conta solo ciò che si vede, ma come si è arrivati a mostrarlo."
+      }
+    },
+    "checks": {
+      "cases": {
+        "doors": {
+          "three_doors": {
+            "title": "Tre porte, un conduttore che sa",
+            "setting": "Tre porte; il conduttore sa dov’è l’auto e ne apre una.",
+            "reads": "L’auto è con 2/3 dietro una delle due porte che Lei non ha scelto, e la capra del conduttore non cambia questo: tutto ricade sulla porta che lascia chiusa. Cambiare vince 1 − 1/3 = 2/3.",
+            "why": "Confronta il conteggio della pagina con la risposta classica: dei 18 casi ugualmente probabili in cui la pagina divide la partita, cambiare ne vince 12."
+          },
+          "ten_one": {
+            "title": "Dieci porte, una aperta",
+            "setting": "Dieci porte; il conduttore sa e ne apre una.",
+            "reads": "La generalizzazione di D. L. Ferguson: con N porte, di cui il conduttore ne apre p, cambiare vince (1/N)·(N − 1)/(N − p − 1). Per N = 10 e p = 1: 1/10·9/8 = 9/80.",
+            "why": "Confronta il conteggio dove cambiare rende meno: 11,25 % contro il 10 % di tenere. I nove decimi che non stanno sulla sua porta si ripartiscono su otto porte chiuse."
+          },
+          "ten_all_but_one": {
+            "title": "Dieci porte, tutte tranne una aperte",
+            "setting": "Dieci porte; il conduttore sa e ne apre otto.",
+            "reads": "Con p = N − 2 porte aperte, la probabilità di Ferguson diventa (N − 1)/N: 9/10 con dieci porte. Il milione di porte di Marilyn vos Savant è la stessa idea: il conduttore apre tutte tranne la sua e un’altra.",
+            "why": "Confronta l’altro estremo: le otto capre del conduttore mettono nove decimi sull’unica porta che lascia chiusa."
+          },
+          "monty_fall": {
+            "title": "Un conduttore che apre a caso",
+            "setting": "Tre porte; il conduttore ne apre una a caso.",
+            "reads": "La regola di proporzionalità di Rosenthal: la porta contro cui cade il conduttore non mostra l’auto con 1, 1 e 0 se l’auto è dietro la porta 1, 2 o 3. Le probabilità dell’auto stanno nella stessa proporzione, 1/2, 1/2 e 0: cambiare vince 1/2.",
+            "why": "Verifica che la pagina conti solo le partite in cui il conduttore mostra per caso una capra. Contando come perse le partite che mostrano l’auto, cambiare avrebbe 1/3; come vinte, 2/3."
+          },
+          "seeded_run": {
+            "title": "Mille partite",
+            "setting": "Tre porte, un conduttore che sa, mille partite, seme 1975.",
+            "reads": "Cambiare vince ogni partita con p = 2/3. Perciò la quota di N partite si disperde intorno a p con l’errore standard √(p·(1 − p)/N), 1,49 punti percentuali per mille partite.",
+            "why": "Verifica le partite che gioca la pagina: cambiare ne vince 670 su mille, 67,0 %, 0,2 errori standard sopra 2/3. Ne sono ammessi tre, il 6,71 % di 2/3. Un generatore casuale che favorisse una porta fallirebbe qui.",
+            "step": "Le fonti danno la media n·p e la varianza n·p·(1 − p) della distribuzione binomiale, e l’errore standard σ/√N di una media di N valori. Una partita conta 1 quando cambiare vince, altrimenti 0: media p, dispersione σ = √(p·(1 − p)). La quota di partite vinte è la media di N valori così. Si discosta di più di tre errori standard solo in circa tre serie su mille; è lo scarto ammesso, 3·√(2/9)/√1000 diviso per 2/3 = 6,71 %."
+          }
+        }
+      },
+      "symbols": {
+        "doors_stay": "probabilità che tenere la prima scelta vinca",
+        "doors_switch": "probabilità che cambiare vinca",
+        "doors_N": "numero di porte",
+        "doors_p": "porte che il conduttore apre",
+        "doors_a_d": "l’auto è dietro la porta d",
+        "doors_b": "la porta contro cui cade il conduttore non mostra l’auto",
+        "doors_share": "quota delle N partite vinte cambiando",
+        "doors_wins": "partite vinte cambiando",
+        "doors_games": "partite giocate",
+        "doors_chance": "probabilità che cambiare vinca una partita",
+        "doors_error": "errore standard della quota"
+      }
+    }
+  }
+}

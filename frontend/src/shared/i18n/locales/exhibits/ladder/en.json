@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "ladder": {
+      "at": {
+        "ladder": "A 5 m ladder leans against a smooth wall. Empty, it stands safely. Someone climbs it, nothing happens up to the middle, and a little further up the foot slips away.",
+        "you": "Here you send someone up. You set how steeply the ladder stands, how much the floor grips and how heavy the person is."
+      },
+      "view_scene": "A ladder at a wall from the side, someone climbing it; lines mark its middle and the place at which it slips, a bar under the foot the friction it needs",
+      "view_chart": "The friction coefficient needed from the foot to the top of the ladder, for this ladder and for one set at one to four",
+      "view_trick": "The friction coefficient needed for the empty ladder, for 15 kg and for 75 kg: all three lines meet at the middle",
+      "scene": {
+        "middle": "middle",
+        "slips": "here it slips",
+        "gauge": "needs {{need}}, there is {{floor}}",
+        "angle": "angle {{deg}}°",
+        "steep": "1 in {{n}}"
+      },
+      "chart": {
+        "this": "this ladder, {{deg}}°",
+        "rule": "the same ladder set at 1 in 4",
+        "floor": "the friction the floor gives",
+        "foot": "foot",
+        "middle": "middle",
+        "top": "top",
+        "place": "where the person stands",
+        "caption": "How much friction the foot needs, depending on where the person stands. Where the line rises above what the floor gives, the ladder slips."
+      },
+      "trick": {
+        "need": "friction coefficient needed",
+        "empty": "empty",
+        "foot": "foot",
+        "middle": "middle",
+        "top": "top",
+        "caption": "The same ladder at 65°, empty and under two people of different weight. Below the middle it needs less friction than empty, above it more."
+      },
+      "play": {
+        "title": "Send someone up",
+        "hint": "Start, and watch the bar under the foot. Then set the ladder steeper: does the person reach the top?",
+        "caption": "Ladder and person are drawn to scale. The bar shows the friction needed, the frame the friction there is. When the ladder slips is computed; how it slides down is only drawn.",
+        "flat": "Flat, 60°",
+        "rule": "1 in 4",
+        "enough": "Steep enough",
+        "place": "Height on the ladder",
+        "place_hint": "0% is the foot, 100% the top.",
+        "angle": "Angle to the floor",
+        "angle_hint": "1 in 4 is about 76°.",
+        "friction": "Friction coefficient of the floor",
+        "friction_hint": "The greatest friction divided by the weight on the foot. 0.3 is assumed; a textbook gives 0.5 for wood on wood.",
+        "climber": "Person",
+        "climber_hint": "At 0 kg the ladder stands empty.",
+        "ladder": "Ladder",
+        "wall": "Friction coefficient of the wall",
+        "wall_hint": "0 is a perfectly smooth wall.",
+        "need": "Friction coefficient needed",
+        "need_note": "with the person where he or she stands",
+        "empty": "Empty ladder",
+        "empty_note": "friction coefficient needed",
+        "limit": "Holds up to",
+        "limit_note": "{{m}} m along the ladder",
+        "top": "To the top from",
+        "top_note": "this steep, it holds at the very top too",
+        "push": "Push on the wall",
+        "push_note": "as large as the friction at the foot",
+        "push_rough": "at least this much for it to stand",
+        "status": {
+          "empty_holds": "The empty ladder stands: it needs {{need}}, the floor gives {{floor}}.",
+          "empty_slips": "It slips even empty: it needs {{need}}, the floor gives only {{floor}}.",
+          "at_once": "Too flat for this floor: it slips as soon as someone stands even at its foot.",
+          "slipped": "Slipped away: above {{limit}}% of the length the foot needs more than the {{floor}} the floor gives.",
+          "only_with": "It holds only because someone stands low on it. Empty it would need {{empty}}, the floor gives {{floor}}. At {{limit}}% it slips.",
+          "top": "At the top. It holds: needed {{need}}, available {{floor}}.",
+          "lower": "It holds, and better than empty: it needs {{need}} instead of {{empty}}.",
+          "upper": "It still holds: needed {{need}}, available {{floor}}. At {{limit}}% it slips.",
+          "upper_safe": "It holds all the way up. Here it needs {{need}}, and there is {{floor}}."
+        }
+      },
+      "sweet": {
+        "trick": "Someone on the ladder does two things: they press the foot harder onto the floor, and they press the ladder against the wall, which pushes back just as hard and tries to shove the foot away. The first is the same on every rung. The second grows with height. Exactly at the middle they cancel: there the ladder needs as much friction as when empty, whoever stands on it.",
+        "once": "So a ladder that feels firm low down says nothing about higher up. And being lighter helps little: at 65° and a friction coefficient of 0.3 someone of 40 kg gets to 70% of the length, someone of 110 kg to 66%. Once it slips it gets flatter and needs even more friction. In this model it never catches itself again.",
+        "rule": "So how steeply must it stand? So steeply that the floor suffices even with someone at the very top. With a friction coefficient of 0.3 that is 71.9° here. The British Health and Safety Executive names the 1-in-4 rule: one part out from the wall, four parts up. In the model with its smooth wall this means: whoever climbs, the ladder never needs more than a quarter, 0.25."
+      },
+      "model": {
+        "intro": "The model takes a straight, uniform ladder at a perfectly smooth wall: the wall pushes only horizontally. The person is a weight at one place on the ladder.",
+        "forces": "The floor carries all the weight. The friction at the foot must hold the push of the wall.",
+        "turning": "About the foot two turning moments balance: the wall sets the ladder up, the weights press it down. The length L and the gravitational acceleration g cancel in the end.",
+        "need": "The friction coefficient needed: where on the ladder all the weight sits on average, divided by the steepness. Empty, s = ½. As the person climbs, s moves up.",
+        "furthest": "This is how far the person gets if the floor offers the friction coefficient μ. At 65° and 0.3 it is 67% of the length, 3.36 m. If more than 1 comes out, the ladder holds to the top.",
+        "top": "This is how steeply it must stand to hold even at the very top, here at least 71.9°.",
+        "measured": "In measurements with people climbing, the foot needed 73 to 77% more friction on average when the ladder stood at 65° instead of 75°. The model says 74%.",
+        "to_overhang": "A stack, too, holds exactly until a limit is reached:",
+        "to_tablecloth": "What else friction does not manage:"
+      },
+      "computed": {
+        "smooth": "At the smooth wall there are three equations for three unknown forces. Everything on this page follows from them without time steps.",
+        "rough": "If the wall rubs as well, it carries part of the weight. Then there are four unknowns, and how they share is not settled. The ladder can stand as long as there is one way of sharing that both frictions allow. The last one is that with the wall already giving all it can.",
+        "helps": "The wall does not help much here: with a friction coefficient of 0.5 at the wall the person gets to 73% of the length at 65° instead of 67%.",
+        "left_out": "Not in the model: the jolts of climbing, a body leaning back or to the side, a ladder that bends, uneven ground, tipping over backwards when it stands too steeply. Real friction varies with wet and dirt. The page explains a balance and is no substitute for a ladder’s instructions."
+      },
+      "symbols": {
+        "N": "push of the floor on the foot",
+        "R": "friction at the foot",
+        "P": "push of the wall",
+        "m": "mass of the person",
+        "M": "mass of the ladder",
+        "g": "gravitational acceleration",
+        "L": "length of the ladder",
+        "alpha": "angle between ladder and floor",
+        "x": "place of the person as a share of the length, 0 at the foot, 1 at the top",
+        "need": "friction coefficient needed at the foot",
+        "s": "place of all the weight as a share of the length",
+        "tan": "steepness: height over distance from the wall",
+        "xmax": "highest place at which the ladder still holds",
+        "mu": "friction coefficient the floor offers",
+        "muw": "friction coefficient at the wall"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ladder": {
+          "friction": {
+            "title": "Textbook ladder: coefficient 0.377",
+            "setting": "An empty ladder of 400 N at 53° against a smooth wall.",
+            "reads": "The friction coefficient the foot needs.",
+            "why": "Checks the balance on a worked textbook example."
+          },
+          "push": {
+            "title": "Textbook ladder: 150.7 N at the wall",
+            "setting": "The same ladder of 400 N at 53°.",
+            "reads": "The push of the ladder on the wall.",
+            "why": "Checks the force itself, not only the ratio."
+          },
+          "wall": {
+            "title": "Rough wall: 0.15 at the floor is enough",
+            "setting": "An empty ladder at 70°, friction coefficient at the wall 1.19.",
+            "reads": "The friction coefficient the foot then still needs.",
+            "why": "Checks the formula with friction at the wall. The source goes the other way, from 0.15 at the floor to the wall’s value, and rounds on its way."
+          },
+          "flatter": {
+            "title": "Set flatter: 75% more friction",
+            "setting": "The ladder at 65°, compared with 75°.",
+            "reads": "By how much the friction coefficient needed goes up.",
+            "why": "Compares the model with measurements on people climbing, which gave 73 to 77%."
+          },
+          "halfway": {
+            "title": "About to slip: up to the middle",
+            "setting": "A ladder at 60° that only just stands when empty. The person stands just below the middle.",
+            "reads": "The highest place at which the ladder still holds, as a share of the length.",
+            "why": "Checks the page’s main point. In the source’s lecture demonstration someone climbs such a ladder almost to the middle.",
+            "step": "Empty, the weight sits at s = ½, and this ladder bears no more. With the person, s = ½ only at x = ½, for any mass."
+          },
+          "four": {
+            "title": "1 in 4, person at the top: 0.229",
+            "setting": "The ladder stands four parts up and one out, 75 kg stand at its top.",
+            "reads": "The friction coefficient needed.",
+            "why": "Checks that in the model the 1-in-4 rule makes do with less than a quarter.",
+            "step": "With tan α = 4 a quarter of (75 + 7.5)/90 remains."
+          }
+        }
+      },
+      "symbols": {
+        "ladder_alpha": "angle to the floor",
+        "ladder_need": "friction coefficient needed at the foot",
+        "ladder_push": "push on the wall",
+        "ladder_weight": "weight of the ladder",
+        "ladder_wall": "friction coefficient at the wall",
+        "ladder_x": "place of the person as a share of the length",
+        "ladder_m": "mass of the person",
+        "ladder_M": "mass of the ladder"
+      }
+    }
+  }
+}

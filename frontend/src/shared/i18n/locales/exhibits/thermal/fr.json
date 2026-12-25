@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "thermal": {
+      "at": {
+        "table": "Devant une caméra thermique se trouvent une tasse peinte en noir et une peinte en blanc, une tasse en acier poli et un verre, tous remplis de la même eau chaude. Tenez votre main à côté de l’un d’eux.",
+        "screen": "Sur l’écran, les tasses peintes et le verre brillent, chauds, la blanche autant que la noire. La tasse en acier est tout aussi chaude et ressemble pourtant presque à la pièce – seule votre main y brille, chaude."
+      },
+      "objects": {
+        "black": "Tasse noire",
+        "metal": "Tasse en acier",
+        "white": "Tasse blanche",
+        "glass": "Verre",
+        "hand": "Main"
+      },
+      "in_text": {
+        "black": "La tasse noire",
+        "metal": "La tasse en acier",
+        "white": "La tasse blanche",
+        "glass": "Le verre"
+      },
+      "play": {
+        "title": "La table devant la caméra",
+        "hint": "Allumez la caméra, touchez une tasse ou la main, et rendez l’eau et la pièce plus chaudes ou plus froides.",
+        "camera": "Caméra thermique allumée",
+        "camera_hint": "Devinez d’abord quelle tasse brille le plus dans l’image thermique.",
+        "off": "Caméra éteinte – touchez pour l’allumer",
+        "off_view": "La caméra thermique est éteinte",
+        "guess": "La caméra est éteinte. Quelle tasse brille le plus dans l’image thermique : la noire, la blanche, celle en acier ou le verre ?",
+        "target": "Ce que mesure la caméra",
+        "water": "Température de l’eau",
+        "water_hint": "Les quatre récipients l’ont tous ; l’eau glacée est à 0 °C.",
+        "room": "Température de la pièce",
+        "room_hint": "Murs, table et air : ce que reflète une tasse.",
+        "eye_view": "La table telle que l’œil la voit : une tasse noire, une tasse en acier, une tasse blanche et un verre, tous avec de l’eau à {{water}} °C, et une main à côté",
+        "heat_view": "L’image thermique : tasse noire {{black}} °C, tasse en acier {{metal}} °C, tasse blanche {{white}} °C, verre {{glass}} °C, main {{hand}} °C, pièce {{room}} °C",
+        "caption_heat": "Ce que montre la caméra, en fausses couleurs du sombre (froid) au clair (chaud). Comme sur une caméra, l’échelle va du plus froid au plus chaud de l’image ; la pièce est à {{room}} °C. Le réticule mesure ce que vous avez touché.",
+        "caption_off": "La caméra est éteinte. Touchez l’image ou allumez-la avec l’interrupteur.",
+        "caption_eye": "La même table telle que vous la voyez. Dans l’acier poli, la main se reflète aussi pour l’œil.",
+        "status_cup": "{{cup}} est à {{true}} °C ; la caméra montre {{seen}} °C, et {{mirror}} °C là où votre main s’y reflète.",
+        "status_hand": "Votre main est à {{true}} °C ; la caméra montre {{seen}} °C."
+      },
+      "figures": {
+        "emissivity": "Émissivité ε",
+        "true": "Température réelle",
+        "seen": "La caméra montre",
+        "mirror": "Là où la main se reflète",
+        "water_peak": "Le plus brillant : eau",
+        "hand_peak": "Le plus brillant : peau",
+        "room_peak": "Le plus brillant : pièce",
+        "hand_share": "Lumière de la peau dans la bande de la caméra",
+        "black_exitance": "Corps noir à la température de la peau",
+        "skin_exitance": "Votre peau émet"
+      },
+      "curves": {
+        "title": "La lumière que compte la caméra",
+        "hint": "Les courbes de Planck de l’eau et de la pièce, et la lumière de ce que vous avez touché. La caméra ne compte que ce qui se trouve entre 8 et 14 µm : la surface ombrée.",
+        "radiance": "Luminance spectrale",
+        "wavelength": "Longueur d’onde",
+        "black_body": "Corps noir à {{t}} °C",
+        "band": "Ce que la caméra en compte",
+        "sent": {
+          "black": "Lumière de la tasse noire",
+          "metal": "Lumière de la tasse en acier",
+          "white": "Lumière de la tasse blanche",
+          "glass": "Lumière du verre",
+          "hand": "Lumière de la main"
+        }
+      },
+      "model": {
+        "intro": "Une caméra thermique ne mesure pas une température. Elle compte une lumière que l’œil ne voit pas, l’infrarouge de grande longueur d’onde entre 8 et 14 µm, et montre la température qu’il faudrait à un corps noir pour en émettre autant.",
+        "planck": "La brillance d’un corps noir à chaque longueur d’onde, c’est la loi de Planck. À 34 °C, aussi chaud que la peau, 38 % de sa lumière tombent dans la bande de la caméra.",
+        "stefan": "Sur toutes les longueurs d’onde ensemble, une surface émet M = εσT⁴ (Stefan et Boltzmann ; σ découle de la loi de Planck). Un corps noir à 34 °C émet 505 W par mètre carré, la peau, avec ε = 0,98, 495 W. L’émissivité ε est la part de la lumière d’un corps noir qu’émet une surface : la peinture en a environ 0,9, blanche ou noire, le verre 0,95, l’acier poli 0,075.",
+        "wien": "Un corps brille le plus à λ_max = b/T : la peau à 34 °C à 9,4 µm, l’eau à 60 °C à 8,7 µm, la pièce à 21 °C à 9,9 µm, tous au milieu de la bande de la caméra. Un filament incandescent à 2500 K brille le plus à 1,2 µm, bien en dessous.",
+        "camera": "Ce qu’une surface envoie à la caméra, c’est pour la part ε sa propre lumière et pour la part 1 − ε ce qu’elle reflète de son entourage, la pièce ou la main devant elle : la lumière qu’elle n’absorbe pas, elle la renvoie.",
+        "apparent": "La caméra cherche la température T_S à laquelle un corps noir envoie autant de lumière dans sa bande, et l’affiche. Avec de l’eau à 60 °C et la pièce à 21 °C, cela fait 56,6 °C pour les deux tasses peintes, 58,3 °C pour le verre et 24,4 °C pour la tasse en acier. Là où votre main se reflète dans l’acier, elle affiche 35,9 °C – plus que pour la main elle-même, 33,8 °C, car la tasse ajoute sa propre lumière."
+      },
+      "symbols": {
+        "b_lambda": "luminance spectrale d’un corps noir par longueur d’onde",
+        "lambda": "longueur d’onde",
+        "t": "température absolue",
+        "h": "constante de Planck",
+        "c": "vitesse de la lumière",
+        "k": "constante de Boltzmann",
+        "m": "puissance rayonnée par unité de surface, sur toutes les longueurs d’onde",
+        "epsilon": "émissivité : part de la lumière d’un corps noir",
+        "sigma": "constante de Stefan-Boltzmann",
+        "lambda_max": "longueur d’onde à laquelle un corps noir brille le plus",
+        "b": "constante de déplacement de Wien",
+        "l": "luminance que la caméra reçoit de la surface, dans la bande",
+        "l_b": "luminance d’un corps noir dans la bande de la caméra",
+        "l_u": "luminance de ce que reflète la surface : pièce ou main",
+        "t_s": "température apparente : ce que montre la caméra"
+      },
+      "sweet": {
+        "light": "L’astuce : la caméra voit de la lumière, pas de la chaleur. Une tasse à faible ε émet peu de lumière propre et en reflète beaucoup ; ce qu’elle montre à la caméra, c’est surtout ce qui l’entoure. Voilà pourquoi la tasse en acier chaude paraît fraîche et pourquoi votre main y brille. Qu’une peinture paraisse blanche ou noire à l’œil ne dit rien de son ε dans l’infrarouge : les deux ont environ 0,9.",
+        "room": "Quand l’eau est aussi chaude que la pièce, la caméra ne voit aucune différence, quel que soit l’éclat des tasses : ce qu’une tasse reflète est alors exactement aussi clair que la lumière propre qui lui manque. Réglez l’eau à la température de la pièce, et toutes les tasses disparaissent de l’image, sauf le reflet de votre main.",
+        "chart_hint": "Ce que la caméra montre d’une tasse d’eau à {{water}} °C dans une pièce à {{room}} °C, en fonction de son émissivité : à gauche un miroir parfait, qui ne montre que ce qu’il reflète ; à droite un corps noir, qui montre sa température réelle. Les points sont les tasses de la table."
+      },
+      "trick": {
+        "room": "Reflète la pièce",
+        "hand": "Reflète votre main",
+        "seen": "La caméra montre",
+        "emissivity": "Émissivité ε",
+        "mark_metal": "Acier",
+        "mark_paint": "Peinture"
+      },
+      "computed": {
+        "system": "Rien n’est calculé ici pas à pas dans le temps ; ce que voit la caméra découle de formules fermées. La page somme la loi de Planck sur la bande de la caméra avec une série dont les termes décroissent vite, jusqu’à passer sous 10⁻¹⁸ du premier. Elle trouve la température apparente en coupant soixante fois en deux un intervalle de 100 à 1000 K.",
+        "data": "Les émissivités viennent de tables : peinture, blanche aussi, 0,9, verre lisse 0,95, eau pure 0,96 et peau 0,97 à 0,999, ici 0,98, de la table de Wikipédia ; acier inoxydable poli 0,075 de l’Engineering ToolBox. Les tables donnent des valeurs sur toutes les longueurs d’onde ; le calcul les prend pour la bande de la caméra. h, c et k sont les valeurs exactes du SI.",
+        "check": "Les tests de la page somment une seconde fois la loi de Planck, pas à pas sur la bande, et la comparent à la série. Ils vérifient qu’un corps noir montre sa propre température et un miroir parfait celle de la pièce, et que toutes les tasses se ressemblent quand tout est à la même température. Le calcul se fait dans votre navigateur, avec les mêmes formules que dans le moteur de la page.",
+        "left_out": "Laissé de côté : que ε change avec la longueur d’onde et avec l’angle sous lequel on voit une surface – au bord d’une tasse, elle reflète davantage ; qu’un reflet soit net ou flou – une surface peinte reflète tout autant, mais de façon floue ; l’air entre la caméra et la tasse ; la paroi de la tasse, dont la face extérieure est plus froide que l’eau, différemment selon la matière ; et le réglage de la caméra : elle suppose ici ε = 1, comme une caméra à qui personne n’a encore dit de quoi sont faites les choses."
+      }
+    },
+    "checks": {
+      "cases": {
+        "thermal": {
+          "sigma": {
+            "title": "Stefan et Boltzmann à partir de Planck",
+            "setting": "Un corps noir à 34 °C, aussi chaud que la peau.",
+            "reads": "Un corps noir émet M° = σT⁴, avec σ = 2π⁵k⁴/(15c²h³) ; le CODATA donne σ = 5,670 374 419 × 10⁻⁸ W/(m²·K⁴), exacte.",
+            "why": "Vérifie la σ que la page calcule à partir de h, c et k : 504,68 W/m² à 34 °C. Un π oublié ou une constante à la mauvaise puissance donnerait une valeur tout autre."
+          },
+          "wien": {
+            "title": "Là où la peau brille le plus",
+            "setting": "Un corps noir à 34 °C.",
+            "reads": "Loi de déplacement de Wien λ_peak = b/T ; le CODATA donne b = 2,897 771 955 × 10⁻³ m·K, exacte.",
+            "why": "Vérifie la racine de x = 5(1 − e⁻ˣ) dont la page tire b : 9,434 µm. Qui prendrait le maximum par fréquence au lieu de par longueur d’onde obtiendrait 16,6 µm."
+          },
+          "median": {
+            "title": "La moitié de la lumière",
+            "setting": "Un corps noir à 34 °C, sa lumière en dessous de 4107 µm·K / T = 13,37 µm.",
+            "reads": "La table des percentiles : la moitié de la lumière d’un corps noir se trouve à des longueurs d’onde inférieures à 4107/T µm.",
+            "why": "Vérifie la série avec laquelle la page somme la loi de Planck sur une bande : 0,49996 au lieu de 0,5, dans les quatre chiffres de la table. La moitié de la lumière de la peau se trouve au-delà de 13,4 µm."
+          },
+          "band": {
+            "title": "La part dans la bande de la caméra",
+            "setting": "Un corps noir à 34 °C, la bande de 8 à 14 µm.",
+            "reads": "Loi de Planck par longueur d’onde : B_λ(λ, T) = (2hc²/λ⁵) · 1/(e^(hc/(λkT)) − 1).",
+            "why": "Vérifie la part qu’annonce la page : 38,05 % de la lumière de la peau tombent dans la bande. La série de la page et la somme d’ici ne partagent rien que les constantes de la nature.",
+            "step": "La loi de Planck est sommée de 8 à 14 µm en 2000 pas (règle du point milieu) et divisée par toute la lumière par stéradian, σT⁴/π, avec σ = 2π⁵k⁴/(15c²h³) tiré de la démonstration de Stefan et Boltzmann."
+          },
+          "polished": {
+            "title": "La tasse en acier dans l’image thermique",
+            "setting": "Acier poli (ε = 0,075) à 60 °C, la pièce à 21 °C, la bande de 8 à 14 µm.",
+            "reads": "Ce que reçoit une caméra thermique a deux parts : l’émission thermique de la surface, qui dépend de sa température et de son émissivité, et le rayonnement qu’elle réfléchit de son entourage. Les surfaces métalliques qui réfléchissent comme un miroir ont une faible émissivité, l’acier inoxydable poli 0,075.",
+            "why": "Vérifie ce que la caméra de la page montre pour la tasse en acier : 24,42 °C. Qui mélangerait les températures au lieu de la lumière, 0,075 · 60 + 0,925 · 21, obtiendrait 23,9 °C.",
+            "step": "La surface émet ε·L(T) et reflète (1 − ε)·L(T_pièce) : ce qu’elle n’absorbe pas, elle le renvoie. Les deux L sont la loi de Planck sommée sur la bande ; la température apparente est celle d’un corps noir de même somme, trouvée en coupant quarante fois un intervalle en deux."
+          },
+          "mirror": {
+            "title": "La main dans la tasse en acier",
+            "setting": "Comme pour la tasse en acier, avec une main à 34 °C (ε = 0,98) devant elle.",
+            "reads": "La peau a une émissivité de 0,97 à 0,999. Sur un cube dont une face est polie, l’image thermique montre clairement le reflet d’une main chaude.",
+            "why": "Vérifie la tache chaude dans la tasse en acier : 35,93 °C, plus chaude que la main elle-même dans l’image, car la tasse ajoute sa propre lumière.",
+            "step": "Comme pour la tasse en acier, mais ce qu’elle reflète, c’est la main : sa propre lumière ε_H·L(T_main) et celle de la pièce qu’elle reflète, (1 − ε_H)·L(T_pièce)."
+          }
+        }
+      },
+      "symbols": {
+        "thermal_M": "rayonnement d’un corps noir par unité de surface, sur toutes les longueurs d’onde",
+        "thermal_sigma": "constante de Stefan-Boltzmann",
+        "thermal_T": "température absolue",
+        "thermal_hck": "constante de Planck, vitesse de la lumière, constante de Boltzmann",
+        "thermal_lambda_peak": "longueur d’onde à laquelle un corps noir brille le plus",
+        "thermal_b": "constante de déplacement de Wien",
+        "thermal_x": "hc/(λkT) au point le plus brillant, 4,965…",
+        "thermal_lambda_50": "longueur d’onde sous laquelle se trouve la moitié de la lumière",
+        "thermal_B": "luminance spectrale de Planck par longueur d’onde",
+        "thermal_eta": "part de la lumière dans la bande de la caméra",
+        "thermal_lambda": "longueur d’onde",
+        "thermal_L": "luminance que la caméra reçoit de la surface",
+        "thermal_LB": "luminance d’un corps noir dans la bande",
+        "thermal_LH": "luminance de la main : sa propre lumière et celle de la pièce qu’elle reflète",
+        "thermal_eps": "émissivité de la surface",
+        "thermal_T_cup": "température de la surface",
+        "thermal_TR": "température de la pièce",
+        "thermal_TS": "température apparente : ce que montre la caméra",
+        "thermal_epsH": "émissivité de la peau",
+        "thermal_TH": "température de la main"
+      }
+    }
+  }
+}

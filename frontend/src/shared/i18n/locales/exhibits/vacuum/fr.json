@@ -1,0 +1,191 @@
+{
+  "experiments": {
+    "vacuum": {
+      "at": {
+        "jar": "Sous une cloche de verre sonne une sonnette électrique, bien audible. Une pompe aspire l’air, et la sonnerie faiblit de plus en plus jusqu’à ce qu’on l’entende à peine – pendant qu’on voit le marteau continuer à frapper le timbre. Quand l’air revient, elle sonne de nouveau fort.",
+        "boyle": "Vers 1660, Robert Boyle suspendit une montre à un fil dans son récipient de verre. Une fois vidé, plus personne n’entendait son tic-tac, même l’oreille contre le verre, et pourtant la trotteuse avançait toujours. Une cloche tenue par un bâton appuyé contre le verre, en revanche, ne sonnait guère plus faiblement.",
+        "here": "Ici, vous pompez vous-même, choisissez sur quoi repose la sonnette et voyez jusqu’à quelle distance on l’entend encore."
+      },
+      "view_scene": "La cloche de verre en coupe, avec la sonnette sur son support, l’air et le son",
+      "view_chart": "L’intensité de la sonnette à l’extérieur, selon la pression dans la cloche",
+      "view_trick": "Ce que la sonnette cède à l’air, ce que le verre laisse passer et l’atténuation dans l’air, selon la pression",
+      "scene": {
+        "pressure": "Pression",
+        "heard": "audible jusqu’à",
+        "pump": "Pompe"
+      },
+      "play": {
+        "title": "Pomper et écouter",
+        "hint": "Faites tourner la pompe : la sonnette faiblit, le marteau continue à frapper. Choisissez sur quoi elle repose, ou réglez directement la pression. Laissez rentrer l’air, et elle sonne de nouveau fort.",
+        "vent": "Laisser entrer l’air",
+        "mount": "La sonnette repose",
+        "mount_foam": "sur de la mousse",
+        "mount_stick": "sur un bâton contre le verre",
+        "pressure": "Air dans la cloche",
+        "pressure_hint": "La pression qui reste dans la cloche, de l’air plein (101 325 Pa) à 0,1 Pa. Les repères : un dixième et un centième de l’air plein.",
+        "sound_hint": "Un son de 2 kHz, aussi fort qu’on entend encore la sonnette à l’extérieur.",
+        "caption": "La cloche de verre en coupe, très simplifiée : la sonnette et son marteau sur le support, l’air restant en points (un pour chaque quatre-vingt-dixième de l’air plein), le son dedans et dehors dessiné aussi fort qu’il est.",
+        "level": "Par rapport à l’air plein",
+        "heard": "Audible jusqu’à",
+        "air": "Par l’air",
+        "mount_tile": "Par le support",
+        "impedance": "Impédance de l’air",
+        "speed": "Vitesse du son",
+        "glass": "Le verre retient",
+        "loss": "Atténuation dans l’air",
+        "free_path": "Libre parcours moyen",
+        "crossing": "Le support porte plus sous",
+        "status": {
+          "full": "Air plein : on entend la sonnette jusqu’à {{r}}.",
+          "pumped": "Il reste {{p}} : {{db}} dB plus faible qu’avec l’air plein, audible jusqu’à {{r}}.",
+          "floor": "Il reste {{p}} : le support porte maintenant plus de son vers l’extérieur que l’air – la sonnette ne deviendra guère plus faible que {{db}} dB. Audible jusqu’à {{r}}.",
+          "rarefied": "Sous {{pc}}, l’air n’est plus un gaz continu pour ce son ; la page y dessine le chemin par l’air en pointillé."
+        }
+      },
+      "chart": {
+        "caption": "L’intensité de la sonnette à l’extérieur, par rapport à l’air plein, selon la pression dans la cloche, vidée de gauche à droite : par l’air seul (fin), par le support seul (pointillé) et les deux ensemble (épais) ; en gris, là où l’air n’est plus un gaz continu. Le point est la pression actuelle.",
+        "axis_pressure": "Pression en Pa",
+        "axis_level": "Niveau en dB",
+        "air_line": "Air",
+        "mount_line": "Support",
+        "rarefied": "plus de continuum"
+      },
+      "trick": {
+        "caption": "Ce que coûte le vide : ce que la sonnette cède à l’air (10 dB par dixième), ce que le verre en laisse sortir (10 dB de plus), l’atténuation dans l’air lui-même et le tout ; en gris, là où l’air n’est plus un gaz continu.",
+        "bell": "sonnette → air",
+        "glass": "air → verre → dehors",
+        "loss": "atténuation",
+        "both": "ensemble"
+      },
+      "model": {
+        "intro": "En pompant, l’air devient plus ténu, mais pas plus lent : pression et densité baissent ensemble, et la vitesse du son ne dépend que de leur rapport. Ce qui baisse, c’est l’impédance de l’air : la force avec laquelle il repousse quand on le pousse.",
+        "air": "La densité de l’air baisse avec la pression, la vitesse du son non. Leur produit, l’impédance, baisse donc comme la pression.",
+        "air_numbers": "À l’air plein et à 20 °C, cela fait 1,204 kg/m³ et 343,2 m/s, une impédance de 413 Pa·s/m ; avec un dixième de l’air, 41,3 Pa·s/m, aux mêmes 343,2 m/s.",
+        "bell": "La sonnette : son métal vibre comme le marteau le frappe, quel que soit l’air qui l’entoure. S’il se déplace à la vitesse v, il pousse l’air avec z·v et lui cède la puissance A·z·v² : la part z/z₀ de ce qu’il cède à l’air plein.",
+        "glass": "Le verre, paroi mince entre l’air ténu à l’intérieur et l’air plein à l’extérieur, laisse passer la part τ du son qui l’atteint (déduite de la transmission à travers trois milieux de Tiwari, pour une paroi mince). Comme ω·M est bien plus grand que z₀, τ baisse lui aussi comme z.",
+        "glass_numbers": "6 mm de verre pèsent 15,1 kg/m² ; aux 2 kHz de la sonnette, ω·M vaut 230 fois 2·z₀. Frappé à angle droit, le verre retient 47,2 dB à l’air plein, 57,2 dB avec un dixième de l’air. Dès 1705, Hauksbee trouvait que le verre entre la cloche et l’oreille était un grand obstacle au son.",
+        "together": "Les deux ensemble : ce qui arrive dehors baisse comme le carré de la pression, 20 dB par dixième ; s’y ajoute l’atténuation dans l’air lui-même.",
+        "together_numbers": "Un dixième de l’air : 20,0 dB plus faible ; un centième : 40,0 dB. Une sonnette qu’on entend jusqu’à 27,4 m à l’air plein ne s’entend plus que jusqu’à 2,7 m avec un dixième de l’air.",
+        "hauksbee": "En 1705, Francis Hauksbee fit l’inverse et força de l’air dans un récipient de laiton contenant une cloche : sans air ajouté, on l’entendait à 30 yards en plein champ, avec deux fois plus d’air à 60, avec trois fois plus à 90 yards. La pression sonore dehors croît comme l’air dedans et décroît avec la distance comme 1/r : la même loi, lue de l’autre côté.",
+        "loss": "L’air atténue aussi le son lui-même, par frottement interne et conduction de la chaleur, d’autant plus qu’il est ténu. La norme ISO 9613-1 en donne une part qui croît avec f² et baisse avec la pression ; la page la calcule sur les 10 cm entre la sonnette et le verre.",
+        "loss_numbers": "À l’air plein, cela fait 0,00006 dB, à 100 Pa 0,06 dB, à 10 Pa 0,65 dB. La norme garantit sa formule jusqu’à 10 Hz/Pa, donc pour la sonnette jusqu’à 200 Pa ; en dessous, c’est l’atténuation d’un gaz continu, prolongée.",
+        "rarefied": "Quand l’air cesse-t-il d’être un gaz continu ? Quand les molécules volent si loin entre deux chocs que le son ne les entraîne presque plus. Fischer et Marques le mesurent au paramètre de raréfaction R : pour R grand, le calcul du gaz continu s’accorde avec les mesures de Greenspan, entre R = 1 et 10 il atténue environ 23 % de trop, en dessous il ne vaut plus qu’approximativement.",
+        "rarefied_numbers": "Pour le son de 2 kHz de la sonnette, R = 10 à 2,3 Pa. Le libre parcours moyen est alors de 2,9 mm, la longueur d’onde de 17,2 cm, 59 fois plus longue ; à l’air plein, il est de 65 nm, à un dix-millième de l’air de 0,65 mm. En dessous, la page dessine le chemin par l’air en pointillé.",
+        "mount": "Le support : ce que la sonnette transmet par lui au verre et au socle ne dépend pas de l’air à l’intérieur. Un bâton rigide transmet tout. Sur de la mousse souple, la sonnette est une masse sur un ressort : bien au-dessus de sa fréquence propre, elle ne transmet que la part α₄ de ses secousses.",
+        "mount_numbers": "Pour le bâton, la page suppose qu’il porte vers l’extérieur autant que l’air plein, comme pour la cloche de Boyle, qui ne sonnait guère plus faiblement une fois le récipient vidé : la sonnette ne faiblit que de 3,0 dB et s’entend jusqu’à 19,4 m. La mousse, supposée avec une fréquence propre de 25 Hz et un amortissement de 0,1, transmet 0,0025 à 2 kHz, 52,0 dB sous l’air plein : sous 255 Pa, elle porte plus que l’air, et la sonnette reste audible jusqu’à 6,9 cm."
+      },
+      "computed": {
+        "system": "Le tout est une chaîne de parts, pas un mouvement : ce qui arrive dehors est la somme de deux chemins, par l’air et par le support, tous deux comptés par rapport à l’air plein et additionnés comme des puissances.",
+        "whole": "Le niveau dehors par rapport à l’air plein : le chemin par l’air et celui par le support, additionnés comme des puissances, P_m = 1 pour le bâton et α₄² pour la mousse. La distance à laquelle on entend la sonnette baisse avec la pression sonore, à partir des 30 yards de Hauksbee à l’air plein.",
+        "solved": "Rien n’est simulé pas à pas : chaque pression donne ses nombres par des formules fermées ; là où le support porte plus que l’air, la page le trouve par dichotomie dans le logarithme de la pression. La pompe de la page baisse la pression régulièrement par pas de dix ; ce n’est que la représentation, pas une pompe calculée.",
+        "left_out": "Laissés de côté : la réverbération dans la cloche (ici le son atteint une fois le verre, et que les parois l’absorbent davantage quand l’air se raréfie n’est pas calculé) ; le verre comme paroi plane frappée à angle droit, sans vibrations propres et sans le socle comme chemin à part ; le son comme une seule fréquence, sans harmoniques et sans le cliquetis du marteau ; le refroidissement en pompant. Sont supposés les 2 kHz de la sonnette, ses 10 cm jusqu’au verre, les 6 mm de verre, la mousse et le bâton. Ce modèle n’explique pas le « petit son aigu » des derniers restes décrit par Hauksbee."
+      },
+      "sweet": {
+        "trick": "L’air ténu porte encore bien le son ; la vitesse du son ne dépend même pas de la pression. Mais la sonnette ne peut guère pousser l’air ténu, et l’air ténu ne peut guère pousser le verre. Chaque dixième de l’air coûte donc deux fois 10 dB : une fois à la sonnette, une fois au verre.",
+        "numbers": "Avec un dixième de l’air, la sonnette est 20 dB plus faible, avec un centième 40 dB. L’atténuation dans l’air lui-même ne compte qu’à quelques Pa : à 2,3 Pa, où l’air n’est plus un gaz continu pour le son de la sonnette, elle enlève 2,8 dB sur les 10 cm jusqu’au verre – les deux passages y coûtent 93 dB."
+      },
+      "symbols": {
+        "rho": "densité de l’air dans la cloche",
+        "p": "pression dans la cloche",
+        "Rs": "constante spécifique de l’air sec",
+        "T": "température, 20 °C",
+        "c": "vitesse du son",
+        "gamma": "rapport des capacités thermiques de l’air, 7/5",
+        "z": "impédance de l’air dans la cloche",
+        "pb": "pression sonore devant le métal qui vibre",
+        "v": "vitesse du métal qui vibre",
+        "P": "puissance que la sonnette cède à l’air",
+        "A": "surface vibrante de la sonnette",
+        "full": "la même chose à l’air plein",
+        "tau": "part du son que le verre laisse sortir",
+        "omega": "pulsation du son, 2π·f",
+        "M": "masse du verre par mètre carré",
+        "Lair": "niveau par le chemin de l’air, par rapport à l’air plein",
+        "tau0": "part du verre à l’air plein",
+        "alpha": "atténuation dans l’air, en népers par mètre ; α₀ à l’air plein",
+        "d": "chemin de la sonnette au verre, 10 cm",
+        "p0": "pression de l’air plein, 101 325 Pa",
+        "reference": "pression et température de référence de la norme, 101 325 Pa et 293,15 K",
+        "f": "fréquence du son, 2 kHz",
+        "R": "paramètre de raréfaction",
+        "mu": "viscosité de l’air",
+        "ell": "libre parcours moyen des molécules",
+        "alpha4": "part des secousses que transmet le support",
+        "D": "taux d’amortissement du support",
+        "eta": "rapport de la fréquence du son à la fréquence propre",
+        "fn": "fréquence propre de la sonnette sur son support",
+        "L": "niveau dehors par rapport à l’air plein",
+        "Pm": "part du support, en puissance par rapport à l’air plein",
+        "r": "jusqu’où l’on entend la sonnette",
+        "r0": "jusqu’où à l’air plein : 30 yards, 27,4 m"
+      }
+    },
+    "checks": {
+      "cases": {
+        "vacuum": {
+          "twenty_db": {
+            "title": "Un dixième de l’air : −20 dB",
+            "setting": "La sonnette de la page, la cloche vidée jusqu’à un dixième de l’air, 10,13 kPa : le chemin par l’air.",
+            "reads": "UCLA : la sonnette faiblit parce que l’impédance ne s’accorde plus entre l’air et la sonnette ni entre l’air et le verre ; l’impédance de l’air est proportionnelle à la racine de la pression fois la densité. Wikipédia : à température constante, la pression n’influe pas sur la vitesse du son ; la puissance sonore à travers une surface est P = A·p²/(ρc), l’impédance z₀ = ρc. Tiwari : la transmission à travers trois milieux.",
+            "why": "Vérifie comment la page calcule le chemin par l’air : un dixième de la pression est un dixième de l’impédance, à la sonnette 10·lg 0,1 = −10 dB et au verre encore −10 dB, −20 dB en tout. La page affiche −20,0005 dB ; le verre lui-même et l’atténuation sur 10 cm font 0,0005 dB, un millième est admis.",
+            "step": "Aucune source ne donne les 20 dB par dixième. Vibrant à la vitesse v, le métal pousse avec p = z·v et cède P = A·p²/z = A·z·v², soit z/z₀ de l’air plein. Selon les trois milieux de Tiwari, pour une paroi mince, le verre laisse passer τ = 4·z·z₀/((z + z₀)² + (ω·M)²), pour ω·M ≫ z₀ lui aussi proportionnel à z. Ensemble (z/z₀)², et z baisse comme la pression."
+          },
+          "hauksbee": {
+            "title": "La cloche de Hauksbee : un tiers de l’air, 10 yards",
+            "setting": "La sonnette de la page sur de la mousse, la cloche vidée jusqu’à un tiers de l’air, 33,8 kPa : jusqu’où on l’entend.",
+            "reads": "Hauksbee 1705 : sans air ajouté, la cloche était tout juste audible à 30 yards ; avec une atmosphère de plus, aussi audible à 60 yards qu’auparavant à 30, avec une deuxième à 90 yards. Wikipédia : la pression sonore d’une onde sphérique décroît comme 1/r.",
+            "why": "Vérifie la loi de la page sur une mesure : avec trois fois plus d’air, Hauksbee entendait sa cloche trois fois plus loin, donc avec un tiers de l’air trois fois moins loin : 30 yards · 30/90 = 10 yards = 9,144 m. La page entend la sonnette jusqu’à 9,144 m ; la mousse y ajoute 0,0016 %. Ses distances vont par pas de 30 yards ; un demi-pas à 90 yards est admis, 17 %."
+          },
+          "glass": {
+            "title": "Le verre à l’air plein : 47,23 dB",
+            "setting": "La cloche de la page à l’air plein : ce que 6 mm de verre retiennent du son de la sonnette, frappés à angle droit.",
+            "reads": "Tiwari, leçon 35 : pour une paroi mince entre milieux identiques, l’affaiblissement est TL = 10·lg(1 + (M·ω/(2ρ₁c₁))²), M = ρ₂·l, la loi de masse de la paroi souple. Hauksbee 1705 : le verre entre la cloche et l’oreille était un grand obstacle à son son. Air à 20 °C : 1,2041 kg/m³ et 343,2 m/s ; verre sodocalcique pour récipients : 2,52 g/cm³.",
+            "why": "Vérifie à la main le verre de la page avec la loi de masse : M = 2520 kg/m³ · 6 mm = 15,12 kg/m², ω = 2π · 2000 Hz, M·ω/(2ρc) = 229,9, 10·lg(1 + 229,9²) = 47,23 dB. Les valeurs arrondies de l’air font 0,002 %, 0,01 % est admis."
+          },
+          "free_path": {
+            "title": "Libre parcours moyen à l’air plein : 65,3 nm",
+            "setting": "La cloche de la page à l’air plein, 101,325 kPa et 20 °C : la distance qu’une molécule parcourt entre deux chocs.",
+            "reads": "Wikipédia : dans l’air à la pression ambiante, c’est 64 à 68 nm ; à partir de la viscosité ℓ = (μ/p)·√(π·R_s·T/2), avec R_s = 287 J/(kg·K) pour l’air. La viscosité de l’air est μ = 2,791·10⁻⁷·T^0,7355 Pa·s.",
+            "why": "Vérifie le libre parcours moyen de la page avec la table de la source : la page calcule 65,3 nm, la table donne 64 à 68 nm. On compare avec leur milieu, 66 nm ; leur étendue est admise, 2 nm de part et d’autre, 3,0 %."
+          },
+          "transition": {
+            "title": "Là où l’air cesse d’être un continuum : 2,83 dB",
+            "setting": "La cloche de la page à 2,288 Pa, où R = p/(μ·ω) tombe à 10 pour le son de 2 kHz : l’atténuation dans l’air sur les 10 cm entre la sonnette et le verre.",
+            "reads": "ISO 9613-1 : α = 8,686·f²·[1,84·10⁻¹¹·(p_a/p_r)⁻¹·(T/T₀)^½ + …] dB/m, avec p_r = 101,325 kPa et T₀ = 293,15 K ; sa précision vaut jusqu’à 10 Hz/Pa. Fischer et Marques : R = p₀/(μ₀·ω) est le paramètre de raréfaction ; entre R = 1 et 10, le calcul du gaz continu atténue environ 23 % de trop.",
+            "why": "Vérifie à la main l’atténuation de la page à sa limite : μ = 18,21 µPa·s, p = 10·μ·2π·2000 Hz = 2,288 Pa, α = 1,84·10⁻¹¹ · (101 325/2,288) · 2000² = 3,26 Np/m, sur 10 cm 8,686 · 0,326 = 2,83 dB. La norme prend 8,686, la page 20/ln 10 ; cela fait 0,0013 %, 0,002 % est admis. À 2000 Hz et 2,3 Pa, la page est bien au-delà des 10 Hz/Pa de la norme ; selon Fischer et Marques, le calcul y vaut encore à un quart près."
+          },
+          "pad": {
+            "title": "Mousse : −52,02 dB",
+            "setting": "La sonnette de la page sur de la mousse, la cloche vidée jusqu’à 1 Pa : ce qui sort encore par le seul support.",
+            "reads": "Wikipédia en allemand : la fonction d’amplification d’un oscillateur à une masse excité par la base est α₄ = √((1 + 4D²η²)/((1 − η²)² + 4D²η²)), avec l’amortissement D et le rapport η de la fréquence d’excitation à la fréquence propre. Wikipédia en anglais : les plaques d’élastomère et de liège ont des fréquences propres de 3 à 40 Hz.",
+            "why": "Vérifie à la main le plancher de la page : η = 2000/25 = 80, D = 0,1, α₄ = √(257/(6399² + 256)) = 0,002505, 20·lg α₄ = −52,02 dB. À 1 Pa, l’air porte 55 dB de moins que la mousse ; l’écart est de 0,00002 %, 0,001 % est admis."
+          }
+        }
+      },
+      "symbols": {
+        "vacuum_L": "niveau dehors par rapport à l’air plein",
+        "vacuum_z": "impédance de l’air dans la cloche ; z₀ à l’air plein",
+        "vacuum_tau": "part que le verre laisse passer ; τ₀ à l’air plein",
+        "vacuum_p": "pression dans la cloche",
+        "vacuum_p0": "pression de l’air plein",
+        "vacuum_r": "jusqu’où l’on entend la sonnette",
+        "vacuum_r0": "jusqu’où à l’air plein : les 30 yards de Hauksbee",
+        "vacuum_TL": "ce que retient le verre (affaiblissement)",
+        "vacuum_M": "masse du verre par mètre carré",
+        "vacuum_omega": "pulsation du son",
+        "vacuum_rhoc": "impédance de l’air plein",
+        "vacuum_ell": "libre parcours moyen",
+        "vacuum_mu": "viscosité de l’air",
+        "vacuum_Rs": "constante spécifique de l’air",
+        "vacuum_T": "température",
+        "vacuum_dL": "atténuation sur le chemin de la sonnette au verre",
+        "vacuum_pr": "pression de référence de la norme, 101 325 Pa",
+        "vacuum_f": "fréquence du son",
+        "vacuum_d": "chemin de la sonnette au verre",
+        "vacuum_alpha4": "part des secousses que transmet la mousse",
+        "vacuum_eta": "rapport de la fréquence du son à la fréquence propre",
+        "vacuum_D": "taux d’amortissement de la mousse"
+      }
+    }
+  }
+}

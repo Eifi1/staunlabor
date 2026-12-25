@@ -1,0 +1,192 @@
+{
+  "experiments": {
+    "dance": {
+      "at": {
+        "build": "Egy műanyag lapot egy darab bőrrel megdörzsölnek, majd egy peremes rézlemezre fektetik, néhány centiméterrel a réz fölé. A résben apró hungarocellgolyócskák fekszenek.",
+        "dance": "Amint a lap a helyén van, a golyócskák ugrálni kezdenek: fel a laphoz, le a rézhez, másodpercenként sokszor. Idővel lelassulnak, egyik a másik után lent marad, és néhány másodperc múlva minden mozdulatlan.",
+        "beads": "Az oldal 25 golyócskával számol, 1,2–1,8 mm sugárral, egy 20 × 20 cm-es lap alatt, 3 cm-rel a réz fölött."
+      },
+      "view": "A műanyag lap a réz fölött oldalról, köztük a golyócskák, töltésük szerint színezve",
+      "play": {
+        "title": "A lap megdörzsölése",
+        "hint": "A lap megdörzsölve a helyén van. A golyócskák töltésük szerint vannak színezve: minél erősebb a szín, annál nagyobb a töltés. A „Dörzsölés” újra feltölti a lapot; a töltést, a golyócskák méretét és a rést mellette állíthatja be.",
+        "rub": "Dörzsölés",
+        "plastic": "műanyag lap",
+        "copper": "réz, földelve",
+        "supply_short": "tápegység",
+        "positive": "pozitív töltésű",
+        "negative": "negatív töltésű",
+        "plate": "A lap töltése",
+        "rate": "Oda-vissza utak másodpercenként",
+        "caption": "A golyócskák és a lapok töltésük szerint vannak színezve. Alatta az utolsó {{seconds}} s: a lap töltése és az összes golyócska oda-vissza útjai másodpercenként; szaggatottan az a töltés, amelynél a legkisebb golyócska még éppen felemelkedik.",
+        "trace": "A lap töltése és az oda-vissza utak másodpercenként az utolsó {{seconds}} s alatt; {{lift}} nC-tól emelkedik fel a legkisebb golyócska",
+        "weak": "Túl kevés a töltés: egyetlen golyócska sem emelkedik fel. A legkisebbnek {{first}} nC kell a lapon.",
+        "over": "{{time}} s után vége a táncnak: minden golyócska mozdulatlanul fekszik.",
+        "held_status": "Tápegységre kötve a lap semmit sem veszít: {{total}} golyócskából {{dancing}} táncol tovább.",
+        "dancing": "{{total}} golyócskából {{dancing}} táncol.",
+        "plate_mode": "A lap",
+        "plates": {
+          "rubbed": "megdörzsölve",
+          "held": "tápegységen"
+        },
+        "air": "Levegő",
+        "air_hint": "Levegő nélkül a golyócskák úgy ugrálnak, mint vákuumban: gyorsabban, és addig, amíg a lapon kevesebb töltés marad.",
+        "time": "Idő",
+        "field": "Térerősség a lapok között",
+        "current": "Áram",
+        "charge": "Töltés dörzsölés után",
+        "charge_hint": "Itt 100 nC 20 × 20 cm-en. Minél több a töltés, annál erősebb a tér; 1062,5 nC fölött szikra ütne át a levegőn.",
+        "radius": "A golyócskák mérete (sugár)",
+        "radius_hint": "A közepes sugár; a golyócskák legfeljebb {{spread}} %-kal kisebbek és nagyobbak. A nagyobbaknak erősebb tér kell a felemelkedéshez.",
+        "gap": "Rés",
+        "gap_hint": "A réztől a lap alsó oldaláig. Szélesebb rés ugyanabban a térben hosszabb repülést jelent."
+      },
+      "figures": {
+        "title": "Amit az elrendezés ad",
+        "hint": "A fent beállított töltésre, méretre és résre, a közepes golyócskára.",
+        "field": "Tér dörzsölés után",
+        "bead": "Egy golyócska töltése",
+        "lift": "Töltés, amely felemeli",
+        "across": "Első repülés a lapig",
+        "rate": "Oda-vissza utak másodpercenként, rögzített töltésnél",
+        "current": "Egy golyócska árama",
+        "stop": "Töltés, amelynél megáll",
+        "still": "A tánc vége",
+        "left": "A lapon marad",
+        "verdict": "Nem. A lapon {{start}} nC-ból {{left}} nC marad, {{share}} %. Egy nyugvó golyócska csak akkor emelkedik fel, ha a lapon legalább {{first}} nC van: ezért semmi sem táncol többé, még ha újra le is teszik a lapot. Csak egy új dörzsölés hozza vissza a táncot.",
+        "verdict_weak": "Itt semmi sem táncol: egy nyugvó golyócska csak akkor emelkedik fel, ha a lapon legalább {{first}} nC van."
+      },
+      "model": {
+        "intro": "A megdörzsölt lapon Q töltés van. Az alatta lévő, földelt rézben ugyanannyi, ellentétes előjelű töltés gyűlik össze. A kettő között egyenletes tér van.",
+        "field": "A tér a résben: a lap töltése a felületére elosztva. A kiállítási tárgynál 100 nC 20 × 20 cm-en, 282 kV/m.",
+        "charge": "Egy golyócska, amely hozzáér egy laphoz, töltést vesz fel tőle: π²/6-szor annyit, amennyi a lap egy, a golyócska felületével egyező darabján ül. Ezt Maxwell számolta ki egy síkon fekvő vezető gömbre. A kiállítási tárgynál a közepes golyócska töltése 116 pC.",
+        "lift": "A rézen a réz töltését hordozza, és felfelé nyomódik. Mivel a sík még visszatartja, ez a nyomás csak q·E 83 %-a. Felemelkedik, amint a nyomás meghaladja a súlyát: a közepes golyócska 90 kV/m-től, vagyis 31,9 nC-tól a lapon.",
+        "flight": "Repülés közben töltés a térben: a golyócskára q·E, a súlya és a légellenállás hat. A réztől jövet q negatív, és felfelé repül; a laptól jövet q pozitív, és lefelé repül.",
+        "touch": "Minden érintéskor megtartja sebessége e hányadát, feltételezés szerint a felét, és töltését kicseréli a megérintett lapéra. A műanyag lap leadja, amit a golyócska elvisz; a réznél a föld pótolja.",
+        "current": "Minden oda-vissza út 2q-t visz a laptól a rézhez. Másodpercenként f úttal ez áram, és amit elvisz, az a lapról hiányzik.",
+        "stop": "Levegő nélkül egy golyócska addig ugrál, amíg q·E a súlya (1 − e²)/(1 + e²) hányada alá nem esik: a többit a lendület adja, amelyet útról útra visz. A közepes golyócska levegő nélkül 63,6 kV/m-nél áll meg, levegővel már 69,1 kV/m-nél, mindkettő a 90 kV/m alatt, amely nyugalomból felemeli.",
+        "foam": "Amit az oldal a hungarocellről feltételez: a képletek vezető gömbökre érvényesek, a hab viszont szigetel. Az oldal feltételezi, hogy felületén egy nedvességréteg az érintés alatt az egész töltést felveszi, és hogy a műanyag lap ott, ahol egy golyócska hozzáér, vezetőként ad le töltést. A valódi hab lassabban és kevésbé töltődik: ritkábban ugrál, és tánca tovább tart, mint itt számolva."
+      },
+      "symbols": {
+        "E": "a tér a lapok között",
+        "Q": "a műanyag lap töltése",
+        "eps0": "a vákuum permittivitása",
+        "A": "a lap területe",
+        "q": "egy golyócska töltése: pozitív, mint a lap, miután hozzáért, negatív, miután a rézhez ért",
+        "r": "a golyócska sugara",
+        "F0": "a tér nyomása egy lapon fekvő golyócskára",
+        "zeta": "az 1 + 1/2³ + 1/3³ + … összeg, körülbelül 1,202",
+        "m": "a golyócska tömege",
+        "g": "a nehézségi gyorsulás",
+        "rho": "a hab sűrűsége",
+        "v": "a golyócska sebessége, felfelé pozitív",
+        "t": "az idő",
+        "rhoL": "a levegő sűrűsége",
+        "cd": "egy gömb légellenállási tényezője",
+        "e": "a sebesség érintéskor megmaradó hányada",
+        "vv": "a sebesség az érintés előtt és után",
+        "qq": "a golyócska töltése az érintés előtt és után",
+        "dQ": "ennyivel változik a műanyag lap töltése, amikor egy golyócska hozzáér",
+        "I": "az áram, amelyet egy golyócska visz",
+        "dt": "egy oda-vissza út ideje",
+        "f": "az oda-vissza utak másodpercenként",
+        "Ec": "a tér, amelynél egy ugráló golyócska megáll"
+      },
+      "computed": {
+        "system": "Két érintés között a golyócskára ható erő állandó: töltése, a tér és a súlya nem változik. A sebesség négyzetével növekvő légellenállással ennek a repülésnek pontos megoldása van. Az oldal ezzel számol érintésről érintésre: megkeresi azt a golyócskát, amely legközelebb ér el egy lapot, eddig a pillanatig számol, és alkalmazza az érintést.",
+        "exact": "Az erő irányában a sebesség a V határsebességhez tart, az út pedig logaritmus. Az erővel szemben ugyanez érvényes tanh helyett tan-nal, amíg a golyócska vissza nem fordul. Levegő nélkül ebből a szokásos hajítás lesz.",
+        "u": "a sebesség V egységeiben, kezdetben u₀",
+        "V": "a határsebesség, amelynél a légellenállás és az erő egyenlő",
+        "a": "a tömegegységre jutó erő, q·E/m-ből és g-ből",
+        "k": "a légellenállás megtett méterenként, ρ_L·c_d·π·r²/(2m)",
+        "y": "a golyócska magassága a réz fölött, kezdetben y₀",
+        "touches": "Amikor egy golyócska a műanyag laphoz ér, annak töltése csökken, és ettől a pillanattól minden más golyócska a gyengébb térben repül tovább. A réznél csak az érintő golyócska változik. Ha egy rézről való visszapattanás utáni ugrás 0,1 ms-nál rövidebb lenne, a golyócska lent marad.",
+        "check": "Az oldal tesztjei minden repülést a mozgásegyenlettel vetnek össze, lépésről lépésre számolva (Runge–Kutta), a böngészőjében futó számítást pedig képkockáról képkockára az oldal számítómotorjáéval.",
+        "left_out": "Kimarad: hogy a repülő golyócskák töltése megváltoztatja a teret, és taszítják egymást; oldalirányú mozgásuk és ütközéseik; a lap széle; alakjuk, gömbök helyett darabok, és forgásuk; az erő egy lap közelében, amelyet repülés közben q·E-ként, fekvő golyócskánál F₀-ként számolunk; a levegőn át elszivárgó töltés. Az értékek példák: 20 kg/m³-es hab, e = 0,5 és 0,47-es légellenállási tényező."
+      },
+      "sweet": {
+        "shuttle": "A trükk: minden golyócska egy töltéstaxi. A réznél negatívra töltődik, és a laphoz repül, ott pozitívra töltődik, és visszarepül. Minden oda-vissza út 2q-t visz a laptól a rézbe. Ha egy tápegység állandóan tartaná a töltést, mind a 25 golyócska együtt másodpercenként 890 oda-vissza utat tenne meg, 0,21 µA áramot.",
+        "square": "Kétszeres töltés kétszer annyit jelent utanként és kétszer annyi utat: négyszeres áramot. Ezért a töltés nem egyenlő idők alatt feleződik, mint egy bomlásnál. A kiállítási tárgynál az első fele fél másodperc alatt eltűnik, a következő feléhez egy egész másodperc kell.",
+        "stop": "És a tánc véget ér, mielőtt a lap kiürülne: egy ugráló golyócska útról útra lendületet visz magával, és még feljut oda, ahol a tér nyugalomból már nem tudná felemelni. A kiállítási tárgynál 4,5 s és 651 út után vége, és 22,2 nC marad a lapon, jó egyötöde. A legkisebb golyócskának 28,5 nC kellene az újbóli felemelkedéshez, a legnagyobbnak 34,9 nC. A nagyok állnak meg először, a kicsik utoljára.",
+        "foam": "A valódi hungarocellgolyócskák lassabban és nem teljesen veszik fel a töltésüket. Ezért ritkábban ugrálnak és kevesebbet visznek; táncuk tovább tart, mint itt számolva, de ugyanúgy zajlik: előbb vadul, aztán lassabban, és mozdulatlan, mielőtt a lap kiürülne."
+      },
+      "chart": {
+        "hint": "A közepes golyócska oda-vissza útjai másodpercenként a lap töltésének függvényében, amelyet egy tápegység állandóan tart. Nyugalomból csak a felemelkedésnél kezd; ha már ugrál, a megállásig folytatja. Az Ön elrendezésére, {{travel}} mm repülési úttal.",
+        "rest": "nyugalomból",
+        "hopping": "már ugrálva",
+        "rate": "Oda-vissza utak másodpercenként",
+        "charge": "A lap töltése",
+        "lift": "felemelkedik",
+        "stop": "megáll"
+      }
+    },
+    "checks": {
+      "cases": {
+        "dance": {
+          "charge": {
+            "title": "Egy golyócska töltése",
+            "setting": "A kiállítási tárgy: 100 nC 20 × 20 cm-en; a közepes golyócska, 1,5 mm sugárral, a rézen, amikor a lapot lefektetik.",
+            "reads": "Egy r sugarú vezető gömb, amely σ₀ felületi töltésű síkhoz ér, q = (2/3)·π³·r²·σ₀ töltést hordoz: π²/6-szor annyit, amennyi σ₀ mellett a saját felületén ülne (Maxwell megoldása).",
+            "why": "Ellenőrzi a töltést, amellyel az oldal számol: 116,27 pC. Egy 4π-s tényező többlete vagy hiánya, vagy egy kétszeres ε₀ itt kiderülne. A lap alatt a földelt réz felületegységenként annyi töltést hordoz, mint a lap: σ₀ = Q/A."
+          },
+          "lift": {
+            "title": "Felemelkedés nyugalomból",
+            "setting": "A kiállítási tárgy; a lap legkisebb töltése, amelynél a közepes golyócska elhagyja a rezet.",
+            "reads": "Egy síkhoz érő vezető gömbre ható erő c·a²·E², ahol c = ζ(3) + 1/6; felemelkedhet, amint ez az erő elbírja a (4/3)·π·ρ·g·a³ súlyát.",
+            "why": "Ellenőrzi, mikor engedi el az oldal a golyócskát: 31,86 nC-nál a lapon. Ha az érintéskori erő helyett q·E-vel számolna, már 29,1 nC-nál felemelkedne.",
+            "step": "Az első forrás Gauss-egységekben számol: 4πρga/(3c)-ből SI-ben ρga/(3c·ε₀) lesz. A második forrás ugyanezt a képletet SI-ben adja c = 1,368-cal. A lap töltése ehhez a térhez ε₀·A·E₁; ζ(3)-at itt sorként összegezzük."
+          },
+          "across": {
+            "title": "Az első repülés",
+            "setting": "A lap tápegységen 100 nC-mal; a közepes golyócska a rézen nyugalomból a lap első érintéséig.",
+            "reads": "Egy test, amely nyugalomból a sebesség négyzetével arányos légellenállással szemben esik, t idő alatt (v∞²/g)·ln cosh(g·t/v∞) utat tesz meg, v∞ = √(2mg/(ρ·C_D·A)) határsebességgel.",
+            "why": "Ellenőrzi az oldal repüléseit légellenállással: 23,26 ms 27 mm-re. A légellenállás vagy a tér erejének hibája eltolná ezt az időt.",
+            "step": "A térben a súly helyett az állandó q·E − m·g erő hat felfelé: az egyenlet ugyanaz marad, g helyett a = q·E/m − g-vel. Az időre megoldva: t = (v∞/a)·arcosh(e^(a·s/v∞²))."
+          },
+          "current": {
+            "title": "Egy ugráló golyócska árama",
+            "setting": "A lap tápegységen 100 nC-mal, levegő nélkül; a közepes golyócska, amint útjai ismétlődnek.",
+            "reads": "Egy két lap között ide-oda repülő korong minden úton 2q-t visz: árama I = 2q/(t₊ + t₋). A repülési idők a másodfokú egyenletekből adódnak a beállt állapot sebességeivel.",
+            "why": "Ellenőrzi az oldal útjait levegő nélkül: 9,335 nA, másodpercenként 40,1 út. Hibás ütközési tényező vagy repülési idő megváltoztatná az áramot.",
+            "step": "A forrás egy lapos koronggal számol, V feszültségen, d távolságon át. Itt egy Maxwell-töltésű gömb repüli az s = d − 2r utat: q·V-ből q·E·s, d-ből s lesz."
+          },
+          "stop": {
+            "title": "Mikor áll meg egy ugráló golyócska",
+            "setting": "Levegő nélkül, a lap tápegységen; a legkisebb töltés, amelynél a közepes golyócska útról útra még eléri a lapot.",
+            "reads": "A korong megáll, amikor nulla sebességgel érkezne fel: q·V_c = (1 − η²)/(1 + η²)·m·g·d.",
+            "why": "Ellenőrzi az oldal megállását: 22,51 nC-nál, a 31,86 nC alatt, amely a golyócskát nyugalomból felemeli. Az útról útra vitt lendület nélkül már 29,1 nC-nál megállna.",
+            "step": "q·V-ből q·E·s, d-ből s lesz; s kiesik. Maxwell q = (2/3)·π³·ε₀·E·r² töltésével a térre megoldva; a lap töltése ε₀·A·E_c."
+          }
+        }
+      },
+      "symbols": {
+        "dance_q": "a golyócska töltése",
+        "dance_r": "a gömb sugara",
+        "dance_sigma": "a sík felületi töltése",
+        "dance_Q": "a lap töltése",
+        "dance_A": "a lap területe",
+        "dance_E1": "a tér, amelynél a gömb felemelkedik",
+        "dance_c": "a forrás száma az érintéskori erőre",
+        "dance_rho": "a gömb sűrűsége",
+        "dance_eps0": "a vákuum permittivitása",
+        "dance_zeta": "az 1 + 1/2³ + 1/3³ + … összeg",
+        "dance_Q1": "a lap töltése ehhez a térhez",
+        "dance_s": "repülési út a réztől a lapig",
+        "dance_t": "repülési idő",
+        "dance_vinf": "határsebesség",
+        "dance_accel": "gyorsulás a térből és a súlyból",
+        "dance_m": "a golyócska tömege",
+        "dance_rho_air": "a levegő sűrűsége",
+        "dance_cd": "légellenállási tényező",
+        "dance_E": "a tér a lapok között",
+        "dance_I": "egy golyócska árama",
+        "dance_tpm": "repülési idők felfelé és lefelé",
+        "dance_v0": "sebességek az indulásnál lent és fent",
+        "dance_apm": "gyorsulások felfelé és lefelé",
+        "dance_eta": "a sebesség érintéskor megmaradó hányada",
+        "dance_Ec": "a tér, amelynél az ugrálás megáll",
+        "dance_Qc": "a lap töltése ehhez a térhez"
+      }
+    }
+  }
+}

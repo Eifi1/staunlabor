@@ -11,7 +11,7 @@ the page says of them is Wikipedia's. The distance of the change itself has no s
 says "a few meters" and gives no size of picture for it.
 
 There is no time loop: the page draws the browser port (``simulate/hybrid.ts``), held to this
-engine by ``engine-cases.json``.
+engine by ``simulate/cases``.
 """
 
 from __future__ import annotations

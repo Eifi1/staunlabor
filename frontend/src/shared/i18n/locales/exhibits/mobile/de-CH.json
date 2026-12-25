@@ -1,0 +1,145 @@
+{
+  "experiments": {
+    "mobile": {
+      "at": {
+        "rods": "An einem Faden hängt ein Stab, an seinen Enden hängen zwei weitere Stäbe, und an diesen Blätter oder noch ein Stab. Jeder Stab ist eine kleine Waage für sich, und das Ganze ist ein Mobile.",
+        "you": "Sie machen die Blätter schwerer oder leichter und verschieben die Fäden, bis alle vier Stäbe waagrecht hängen. In den Rätseln ist es umgekehrt: Die Fäden stehen fest, und Sie suchen die Gewichte."
+      },
+      "view_scene": "Das Mobile von der Seite: vier Stäbe, fünf Blätter, die Neigung jedes Stabes",
+      "view_answers": "Welche Stäbe kippen, wenn ein Blatt um 1 g schwerer wird",
+      "drawing": {
+        "rod": "Stab {{n}}",
+        "more": "{{leaf}} +1 g"
+      },
+      "play": {
+        "title": "Das Mobile",
+        "hint": "Machen Sie ein Blatt schwerer und bringen Sie danach die Stäbe wieder ins Gleichgewicht, am besten von unten nach oben.",
+        "caption": "Der Punkt ist der Schwerpunkt der Lasten an den Enden, mit dem Stab selbst. Ist alles in Ruhe, hängt er senkrecht unter dem Faden. Gestrichelt ist die Waagrechte.",
+        "which_leaf": "Blatt",
+        "leaf": "Gewicht von Blatt {{leaf}}",
+        "which_rod": "Stab, von oben gezählt",
+        "thread": "Faden an Stab {{rod}}, ab dem linken Ende",
+        "thread_hint": "Hier sitzt der Faden, der diesen Stab trägt. Er lässt sich bis 1 cm vor die Enden schieben.",
+        "bail": "Höhe der Bügel",
+        "bail_hint": "Jeder Stab hängt an einem steifen Bügel. So hoch über dem Stab ist der Faden angeknüpft.",
+        "own": "Gewicht der Stäbe",
+        "own_hint": "Bei 0 wiegen die Stäbe nichts. Sonst zählt jeder Stab in seiner Mitte mit.",
+        "balance": "Ausbalancieren",
+        "more": "Blatt {{leaf}}: +1 g",
+        "puzzle": "Rätsel",
+        "left": "Links an Stab {{rod}}",
+        "right": "Rechts an Stab {{rod}}",
+        "tilt": "Neigung von Stab {{rod}}",
+        "down_left": "links tiefer",
+        "down_right": "rechts tiefer",
+        "level_at": "Waagrecht bei",
+        "level_note": "ab dem linken Ende",
+        "total": "Last am obersten Faden",
+        "status": {
+          "level": "Alle vier Stäbe hängen waagrecht. Der oberste Faden trägt {{total}} g.",
+          "tilted": "Waagrecht hängen {{done}} von 4 Stäben. Am stärksten kippt Stab {{rod}}: {{tilt}}°.",
+          "puzzle": "Rätsel {{n}} von {{of}}: Die Fäden bleiben, gesucht sind die fünf Blätter in ganzen Gramm. Waagrecht hängen {{done}} von 4 Stäben.",
+          "solved": "Rätsel {{n}} von {{of}} gelöst: Alle vier Stäbe hängen waagrecht."
+        }
+      },
+      "sweet": {
+        "answer": "Man beginnt unten. Ein Stab hängt waagrecht, wenn auf beiden Seiten Gewicht mal Abstand zum Faden gleich ist. Dafür muss man nur wissen, was an seinen Enden hängt. Sind die unteren Stäbe fertig, zählen sie für den nächsten Stab wie ein einziges Gewicht. Alexander Calder, der seine Mobiles so baute, sagte es selbst: Er beginne mit dem Kleinsten und arbeite sich hinauf.",
+        "weight": "Ein Faden gibt nur Gewicht weiter. Ob der Stab darunter schief hängt und wie sich die Last auf ihm verteilt, erfährt der Stab darüber nicht. Ein Gramm von Blatt D zu Blatt E verschoben kippt deshalb nur Stab 4. Ein Gramm mehr auf Blatt E kippt dagegen alle Stäbe, die darüber liegen: Stab 4 um 16.7°, Stab 3 um 10.8° und Stab 1 um 14.4°. Stab 2 im anderen Zweig rührt sich nicht.",
+        "caption": "Das Mobile dieser Seite, waagrecht, dann ein Blatt um 1 g schwerer: So weit kippt jeder Stab. Es antworten nur die Stäbe über dem Blatt."
+      },
+      "model": {
+        "intro": "Zuerst ein einzelner Stab, der selbst nichts wiegt. An seinen Enden ziehen zwei Lasten nach unten, dazwischen hält ihn der Faden. Das ist ein Hebel.",
+        "lever": "Der Stab hängt waagrecht, wenn die linke Last mal ihr Abstand zum Faden so gross ist wie die rechte Last mal ihr Abstand. Bei 2 g links, 4 g rechts und 18 cm Länge sitzt der Faden 12 cm vom linken Ende: näher bei der schwereren Last.",
+        "sums": "Die Lasten zählt man von den Blättern zur Decke zusammen. Rechts am obersten Stab hängt alles, was Stab 3 trägt, gleichgültig wie es dort verteilt ist.",
+        "tilt_intro": "Stimmt der Ort des Fadens nicht, kippt der Stab. Er dreht sich, bis der Schwerpunkt seiner Lasten senkrecht unter dem Faden liegt.",
+        "tilt": "Je weiter der Schwerpunkt neben dem Faden liegt, desto stärker kippt der Stab. Je höher der Faden über dem Stab angeknüpft ist, desto weniger kippt er.",
+        "bail": "Der Bügel macht das Mobile gutmütig. Mit einem Gramm mehr auf Blatt E kippt der oberste Stab bei 2 cm hohen Bügeln um 37.6°, bei 6 cm um 14.4° und bei 12 cm nur um 7.3°. Eine feine Waage braucht das Gegenteil: Bei ihr liegt der Schwerpunkt nur wenig unter der Drehachse. Läge er darüber, kippte der Stab um. Wer die Stäbe nach unten biegt, erreicht dasselbe auch ohne Bügel.",
+        "forks": "Aus demselben Grund fallen auch diese Gabeln nicht vom Glas:"
+      },
+      "computed": {
+        "order": "Die Seite rechnet zuerst Stab 4, dann Stab 3, Stab 2 und zuletzt Stab 1. Jeder Stab braucht nur die Last der Stäbe unter ihm, darum genügt ein Durchgang ohne Probieren.",
+        "own": "Hier hat der Faden seinen Ort, wenn auch der Stab etwas wiegt. Sein Gewicht wirkt in der Mitte und zieht den Faden dorthin. Bei 0.1 g pro Zentimeter hängt Stab 2 mit dem Faden bei 11.3 cm statt 12 cm waagrecht.",
+        "energy": "Das ist die Lageenergie des ganzen Mobiles bis auf einen festen Betrag. In jedem Glied steht nur die Neigung eines Stabes. Deshalb findet jeder Stab seine tiefste Lage für sich, und es gibt nur eine.",
+        "level": "Als waagrecht zählt ein Stab hier bis zu einer Neigung von 0.5°. Diese Grenze ist gewählt. Jedes Rätsel hat genau eine Lösung mit ganzen Gramm von 1 bis 9.",
+        "left_out": "Weggelassen sind das Schwingen, bis alles ruht, das Drehen der Stäbe um ihre Fäden, der Luftzug, die Reibung an den Knoten, das Gewicht von Fäden und Bügeln und das Biegen der Stäbe. In der Zeichnung dürfen Teile einander überdecken. In einem echten Mobile sollen sie sich nicht berühren."
+      },
+      "symbols": {
+        "l": "Last am linken Ende",
+        "r": "Last am rechten Ende",
+        "L": "Länge des Stabes",
+        "p": "Ort des Fadens, ab dem linken Ende",
+        "l1": "Last links am obersten Stab",
+        "r1": "Last rechts am obersten Stab",
+        "m": "Gewichte der Blätter A bis E",
+        "theta": "Neigung des Stabes, positiv mit dem rechten Ende unten",
+        "x": "Abstand des Schwerpunkts vom Faden, längs des Stabes nach rechts",
+        "h": "Höhe des Bügels",
+        "own": "Gewicht des Stabes selbst",
+        "E": "Lageenergie",
+        "g": "Fallbeschleunigung",
+        "M": "Last am Faden von Stab i, mit dem Stab",
+        "xi": "Abstand des Schwerpunkts vom Faden bei Stab i",
+        "thetai": "Neigung von Stab i"
+      }
+    },
+    "checks": {
+      "cases": {
+        "mobile": {
+          "lever": {
+            "title": "Der Faden an Stab 2: 12 cm",
+            "setting": "Das Mobile der Seite, Stab 2 mit 2 g links und 4 g rechts.",
+            "reads": "Last mal Abstand ist links und rechts gleich, und beide Abstände geben zusammen 18 cm.",
+            "why": "Prüft das Hebelgesetz an einem einzelnen Stab."
+          },
+          "bottom_up": {
+            "title": "Von unten gebaut: 32 cm",
+            "setting": "Die Blätter A bis E wiegen 1, 2, 3, 4 und 5 g.",
+            "reads": "Die Lasten der unteren Stäbe zusammengezählt, dann das Hebelgesetz am obersten Stab.",
+            "why": "Prüft, dass jeder Stab alles mitzählt, was unter ihm hängt.",
+            "step": "Stab 2 trägt 1 + 2 = 3 g. Stab 4 trägt 4 + 5 = 9 g, Stab 3 also 3 + 9 = 12 g. Am obersten Stab von 40 cm hängen links 3 g und rechts 12 g. Nach dem Hebelgesetz ist 3·p = 12·(40 − p)."
+          },
+          "gram": {
+            "title": "Ein Gramm mehr auf Blatt E: 16.7°",
+            "setting": "Das Mobile der Seite, Blatt E mit 2 g statt 1 g.",
+            "reads": "Der Schwerpunkt liegt, am waagrechten Stab gemessen, 1.8 cm neben dem Faden und 6 cm unter der Spitze des Bügels.",
+            "why": "Prüft die Neigung eines Stabes, der nicht im Gleichgewicht ist.",
+            "step": "Der Faden sitzt 3 cm vom linken Ende des 12 cm langen Stabes. Links hängen 3 g, rechts 2 g im Abstand von 9 cm. Der Schwerpunkt liegt (2·9 − 3·3)/5 = 1.8 cm rechts vom Faden. Er hängt senkrecht unter dem Faden, also ist tan θ = 1.8/6."
+          },
+          "bail": {
+            "title": "Höhere Bügel: 7.3°",
+            "setting": "Blatt E mit 2 g, alle Bügel 12 cm hoch.",
+            "reads": "Ein Gramm in 20 cm Abstand, geteilt durch die Last von 13 g und die Höhe von 12 cm.",
+            "why": "Prüft, dass ein hoher Bügel das Mobile weniger empfindlich macht.",
+            "step": "Ohne das Gramm mehr ist der oberste Stab im Gleichgewicht. Das Gramm wirkt 20 cm rechts vom Faden und schiebt den Schwerpunkt um 1·20/13 = 1.54 cm. Dann ist tan θ = 1.54/12."
+          },
+          "heavy_rod": {
+            "title": "Ein Stab mit Gewicht: 11.3 cm",
+            "setting": "Das Mobile der Seite, die Stäbe wiegen 0.1 g pro Zentimeter.",
+            "reads": "Der Schwerpunkt von 2 g am linken Ende, 4 g am rechten und 1.8 g in der Mitte.",
+            "why": "Prüft, dass der Stab selbst mitgezählt wird.",
+            "step": "Stab 2 ist 18 cm lang und wiegt 1.8 g, gerechnet in seiner Mitte bei 9 cm. Waagrecht hängt er, wenn der Faden über dem Schwerpunkt sitzt: (4·18 + 1.8·9)/(2 + 4 + 1.8)."
+          },
+          "lowest": {
+            "title": "Die tiefste Lage: 41.6°, links unten",
+            "setting": "Das Mobile der Seite, Blatt C mit 5 g statt 2 g.",
+            "reads": "Die Neigung, bei der die Lasten an Stab 3 zusammen am tiefsten hängen, durch Suchen gefunden.",
+            "why": "Prüft die Neigung auf einem zweiten Weg, ohne die Formel für den Winkel.",
+            "step": "Links hängen 5 g, 16 cm vom Faden, rechts 4 g, 8 cm vom Faden, beide 6 cm unter der Spitze des Bügels. Für jeden Winkel wird Gewicht mal Höhe zusammengezählt. Der kleinste Wert liegt bei −41.6°."
+          }
+        }
+      },
+      "symbols": {
+        "mobile_p": "Ort des Fadens, ab dem linken Ende",
+        "mobile_l": "Last am linken Ende",
+        "mobile_r": "Last am rechten Ende",
+        "mobile_L": "Länge des Stabes",
+        "mobile_theta": "Neigung des Stabes",
+        "mobile_x": "Abstand des Schwerpunkts vom Faden",
+        "mobile_h": "Höhe des Bügels",
+        "mobile_m": "Gewicht des Stabes",
+        "mobile_E": "Lageenergie der Lasten an Stab 3",
+        "mobile_g": "Fallbeschleunigung"
+      }
+    }
+  }
+}

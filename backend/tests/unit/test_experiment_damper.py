@@ -7,16 +7,13 @@ swing against the steady one."""
 from __future__ import annotations
 
 import cmath
-import json
 import math
 from dataclasses import replace
-from pathlib import Path
 
 import pytest
 
 from staunlabor.domain.experiments import tuned_mass_damper as e
-
-LOCALE = Path(__file__).parents[3] / "frontend/src/shared/i18n/locales/de-CH.json"
+from tests.unit.written_files import words_of
 
 #: What the texts quote of Taipei 101 and model nothing by. English Wikipedia, "Taipei 101": the tower's
 #: height and the ball's width, m, its upper floor, "up to 40%", 1 m on 8 August 2015.
@@ -88,7 +85,7 @@ def test_the_sources_figures_fit_the_model_and_the_texts() -> None:
     # A tower 7 % slower is off the ball's beat by more than the best tuning's 1 %.
     assert 1 - e.best_tuning(0.01) < SLOWER
     # The German page says what the sources say.
-    texts = json.loads(LOCALE.read_text(encoding="utf8"))["experiments"]["damper"]
+    texts = words_of("de-CH")["experiments"]["damper"]
     for figure in (f"{TOWER_M} m", f"{FLOOR}. Stock", f"{BALL_M} m"):
         assert figure in texts["at"]["ball"]
     assert f"bis zu {100 * UP_TO:.0f} %" in texts["model"]["gusts"]

@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "bat": {
+      "at": {
+        "home": "Une nuit d’été sans lune. Une chauve-souris vole vers un papillon de nuit qu’elle ne peut pas voir et le happe en plein vol. Elle crie sans arrêt, mais si aigu que les humains ne l’entendent pas.",
+        "code": "Chaque cri va jusqu’au papillon, et un peu de son en revient. Plus l’écho tarde, plus le papillon est loin : presque six millièmes de seconde par mètre. S’il ne revient aucun écho assez fort, la chauve-souris ne sait rien de lui.",
+        "play": "Ici, elle vole si lentement que vous pouvez regarder le son. Réglez la hauteur et la force de ses cris et la taille de l’insecte. Pour entendre les cris, activez le son : il est ralenti autant que l’image."
+      },
+      "view_hunt": "Une chauve-souris vole vers la droite, vers un papillon de nuit. Des arcs montrent ses cris, des cercles les échos, une barre en dessous le temps depuis le dernier cri",
+      "view_rate": "Combien de cris par seconde pousse la chauve-souris selon la distance de l’insecte, et combien l’écho en permettrait",
+      "view_pitch": "De quelle distance on entend un insecte selon la hauteur du cri, pour trois tailles",
+      "scene": {
+        "since": "depuis le dernier cri : {{ms}} ms",
+        "echo": "Écho"
+      },
+      "chart": {
+        "axis_rate": "Cris par seconde",
+        "axis_distance": "Distance (m)",
+        "limit": "limite de l’écho",
+        "bat": "chauve-souris"
+      },
+      "pitch": {
+        "axis_range": "audible jusqu’à (m)",
+        "axis_pitch": "Hauteur du cri (kHz)",
+        "band": "insectivores"
+      },
+      "play": {
+        "title": "La chasse au ralenti",
+        "hint": "La barre sous l’image grandit jusqu’à ce que l’écho arrive. Elle est alors à peu près aussi longue que la distance sur l’image : c’est ainsi que la chauve-souris mesure le chemin par le temps. Choisissez le ralenti le plus lent pour voir le son, le plus rapide pour entendre toute la chasse.",
+        "speed": "Ralenti",
+        "speed_of": "{{n}} fois plus lent",
+        "sound_hint": "Les cris et leurs échos, ralentis comme l’image et donc assez graves pour nos oreilles. Les échos sont rendus bien plus forts qu’ils ne le seraient.",
+        "distance": "Distance au départ",
+        "approach": "Rapprochement",
+        "approach_hint": "À quelle vitesse les deux se rapprochent.",
+        "pitch": "Hauteur du cri",
+        "pitch_hint": "Une onde mesure alors {{wave}} mm. Les humains entendent jusqu’à 20 kHz environ.",
+        "prey": "Taille de l’insecte",
+        "prey_hint": "Ici, l’insecte est une boule dure de ce diamètre.",
+        "level": "Force du cri",
+        "level_hint": "Niveau de pression acoustique à 10 cm de la bouche.",
+        "caption_hunt": "En jaune le cri, en bleu l’écho ; en tirets s’il est trop faible. Les distances et le son sont à l’échelle, les animaux non.",
+        "caption_rate": "En épais : combien la chauve-souris crie ici. En fin : combien elle pourrait crier au plus si chaque écho doit être revenu avant le cri suivant. Le point est la distance du moment.",
+        "delay_tile": "Temps jusqu’à l’écho",
+        "echo_tile": "Niveau de l’écho (audible dès {{least}} dB)",
+        "range_tile": "L’insecte s’entend jusqu’à",
+        "rate_tile": "Cris par seconde",
+        "clear_tile": "Échos revenus avant le cri suivant jusqu’à",
+        "shift_tile": "L’écho est plus aigu de",
+        "status": {
+          "quiet": "{{distance}} m : l’écho est trop faible. La chauve-souris n’entend l’insecte qu’à moins de {{range}} m ; d’ici là, elle crie dix fois par seconde.",
+          "close": "{{distance}} m : l’écho revient au bout de {{delay}} ms. La chauve-souris crie {{rate}} fois par seconde.",
+          "buzz": "{{distance}} m : maintenant la chauve-souris crie aussi vite qu’elle peut, {{rate}} fois par seconde.",
+          "caught": "Attrapé, après {{calls}} cris en {{time}} s.",
+          "missed": "Passée à côté : aucun cri n’a ramené un écho assez fort."
+        }
+      },
+      "model": {
+        "intro": "Les chauves-souris ne sont pas aveugles. Mais là où il n’y a pas de lumière, elles non plus ne voient rien. Beaucoup fabriquent donc leur propre signal : elles crient et déchiffrent l’écho. Ici, il leur dit quatre choses : s’il y a quelque chose, à quelle distance, à quelle vitesse cela approche et si cela bat des ailes.",
+        "delay": "À quelle distance ? Dans l’air de la nuit, le son parcourt 340 m par seconde ; aller et retour, il lui faut 5,9 ms par mètre. Pendant ce temps, la chauve-souris vole un peu à la rencontre de l’écho, c’est pourquoi v figure aussi sous la barre.",
+        "fine": "Elle entend les temps très précisément. Dans des expériences, des chauves-souris ont distingué deux cibles dont les distances différaient de moins d’un demi-millimètre. Cela fait trois millionièmes de seconde.",
+        "level": "Y a-t-il quelque chose ? Seulement si l’écho est assez fort. Du niveau du cri, on retire deux fois ce que coûte le chemin : le son se répartit sur une surface de plus en plus grande, et l’air en avale une partie.",
+        "fourth": "D’un à deux mètres, l’écho perd 12 dB parce qu’il se dilue à l’aller et au retour, et encore 2,8 dB dans l’air. Crier plus fort aide donc peu : un cri d’une pression acoustique dix fois plus grande, 140 au lieu de 120 dB, ne porte dans ce modèle que deux fois plus loin, 6,0 au lieu de 3,1 m. Chez des chauves-souris en chasse, on a mesuré en moyenne de 114 à 134 dB, à dix centimètres de la bouche. Lors d’un concert de rock bruyant, c’est de 115 à 120 dB.",
+        "strength": "Ce qu’un insecte renvoie dépend de la longueur d’onde. Ici, une boule dure représente l’insecte. Si elle est bien plus petite que l’onde, le son la contourne presque sans être troublé ; un son deux fois plus aigu ramène alors 12 dB de plus. Si elle est bien plus grande, seule sa taille compte. À 45 kHz, une onde mesure 7,6 mm.",
+        "shift": "À quelle vitesse ? Qui vole vers un mur entend l’écho plus aigu que son cri. À 5 m/s et 45 kHz, c’est 1,3 kHz, trois pour cent.",
+        "horseshoe": "Le grand rhinolophe en fait un art. Son oreille entend avec une finesse particulière les sons autour de 83 kHz, et en vol il crie juste assez plus grave pour que les échos arrivent là ; à 5 m/s, cela fait 2,4 kHz. Des expériences avec son parent japonais ont montré en 2026 qu’il se règle sur les murs et non sur le papillon. Rien ne revient alors de plus aigu que leurs échos, sauf quand battent les ailes d’un papillon : elles rendent l’écho plus aigu pour un instant. C’est ainsi qu’il se trahit.",
+        "moth": "Beaucoup de papillons de nuit entendent le cri. Pour les atteindre, il n’a qu’un trajet à faire, l’écho en a deux. Avec une oreille qui entend dès 54 dB, un papillon de 10 mm remarque cette chauve-souris à environ 16 m, elle ne le remarque qu’à 3,1 m. Dans ce modèle, cela ne lui sert à rien : il reste où il est.",
+        "real": "Les vraies chasses sont plus embrouillées. Le cri de la plupart des chasseuses d’insectes n’est pas un son unique, sa hauteur chute vite. De près, elles crient moins fort, et juste après leur propre cri elles entendent moins bien. Elles entendent la direction avec deux oreilles, entre les feuilles les échos viennent de partout, et une aile qui bat renvoie tantôt plus, tantôt moins qu’une boule. On a vu des pipistrelles en chasse ne réagir qu’à un ou deux mètres, plus tard que ce modèle ne les laisse entendre."
+      },
+      "computed": {
+        "order": "Pour une distance, tous les nombres découlent directement de formules ; il n’y a pas d’équation différentielle. La chasse est une liste de cris : la distance à un cri donne la pause, la pause donne la distance au cri suivant, jusqu’à ce que l’insecte soit à portée, à 10 cm de la bouche.",
+        "pause": "Tant que la chauve-souris n’entend rien, elle crie toutes les 100 ms. Ensuite, elle attend trois fois le temps que met l’écho, mais jamais moins de 1/170 s.",
+        "rule": "Le facteur trois est notre hypothèse. Il est choisi pour que les nombres s’accordent aux mesures : de 20 à 80 cris par seconde à l’approche et environ 170 à la fin. Les chercheurs appellent cette fin le « buzz », le bourdonnement.",
+        "air": "Ce que l’air avale est donné par la norme ISO 9613-1, ici pour 15 °C et 80 % d’humidité. Pour une voix de 1 kHz, c’est moins d’un centième de décibel par mètre, à 45 kHz 1,4 dB, à 100 kHz 3,3 dB. Un écho s’entend dès 20 dB, avec un peu de marge pour le bruit de son propre vol.",
+        "left_out": "On laisse de côté la direction, le temps de réflexion, les échos des feuilles et du sol, la fuite du papillon et le fait que de vrais insectes ne sont pas des boules. Le passage de la petite à la grande boule est une courbe lisse ; pour une vraie boule, il oscille de quelques décibels."
+      },
+      "sweet": {
+        "time": "Le truc de la chauve-souris : elle mesure le temps au lieu du chemin. Et plus elle approche, plus l’écho revient tôt, donc plus elle peut demander souvent, juste quand cela compte. Dans ce modèle, elle attend après chaque cri trois fois le temps de retour de l’écho. À moins de 34 cm environ, il lui faudrait pour cela crier plus de 170 fois par seconde, et son larynx n’est pas aussi rapide.",
+        "pitch": "Pour cela, il lui faut le bon son. Les sons graves contournent un moustique comme s’il n’était pas là. Les sons très aigus rebondissent bien, mais l’air les avale en route. Entre les deux, il y a pour chaque taille un meilleur son.",
+        "caption": "Distance d’où l’on entend un insecte avec un cri de 120 dB, dans ce modèle. La bande : c’est là que crient la plupart des chauves-souris qui chassent les insectes en vol, de 20 à 60 kHz.",
+        "best": "Pour un insecte de 3 mm, le meilleur son est vers 33 kHz, et même alors on ne l’entend que jusqu’à 2,0 m. À 4 kHz, encore à la portée de nos oreilles, ce ne serait même pas un demi-mètre, à 150 kHz 1,3 m.",
+        "large": "Pour un insecte de 10 mm, 12 à 13 kHz seraient encore meilleurs ; le cri porte alors à 4,3 m. Pourtant, la plupart crient plus aigu. Le modèle ne compte que la portée ; les sons aigus montrent aussi des détails plus fins et se remarquent moins des insectes."
+      },
+      "symbols": {
+        "t": "temps du cri à l’écho, en secondes",
+        "d": "distance de l’insecte au moment du cri, en mètres",
+        "c": "vitesse du son, 340 m/s à 15 °C",
+        "v": "vitesse de rapprochement, en m/s",
+        "L": "niveau de l’écho à la chauve-souris, en dB",
+        "L0": "niveau du cri à 10 cm de la bouche, en dB",
+        "S": "index de cible : de combien l’écho, à 10 cm de l’insecte, est plus fort ou plus faible que le son qui arrive, en dB",
+        "d0": "distance de référence, 0,1 m",
+        "alpha": "ce que l’air avale par mètre, en dB/m",
+        "a": "rayon de la boule, en mètres",
+        "x": "5/3·(2πa/λ)², petit pour les petites boules, grand pour les grandes",
+        "lambda": "longueur d’onde du cri, en mètres",
+        "fe": "hauteur de l’écho, en kHz",
+        "f": "hauteur du cri, en kHz",
+        "T": "temps d’un cri au suivant, en secondes"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bat": {
+          "near": {
+            "title": "85 cm, 5 ms",
+            "setting": "Insecte à 0,85 m, rapprochement de 1 m/s.",
+            "reads": "Qui crie toutes les 5 ms n’entend à temps que des échos venus de 85 cm au plus. À l’inverse, un écho venu de 85 cm met 5 ms.",
+            "why": "Vérifie le temps aller et retour. La chauve-souris de la source est immobile, la nôtre vole à 1 m/s ; cela fait 0,3 %."
+          },
+          "pause": {
+            "title": "La pause en cherchant",
+            "setting": "Insecte à 6 m, trop loin. La chauve-souris crie toutes les 100 ms.",
+            "reads": "En 100 ms, le son parcourt environ 34 m ; la chauve-souris entend donc des échos venus de 17 m au plus avant de crier à nouveau.",
+            "why": "Vérifie la pause entre deux cris pendant la recherche et jusqu’où elle porte. On admet un demi-mètre sur les 34."
+          },
+          "range": {
+            "title": "Un petit papillon au Panama",
+            "setting": "Cri à 32 kHz et 123,4 dB ; boule de 40 mm, qui renvoie −20 dB.",
+            "reads": "En 2008, Surlykke et Kalko calculent, à partir de cris mesurés, à quelle distance neuf espèces entendent leur proie. Pour Lasiurus ega et un petit papillon : 7 m.",
+            "why": "Vérifie ensemble la force, la propagation et l’air. Il faisait là-bas 28 °C et humide, et cet air avale à cette hauteur un tiers de moins que le nôtre ; ici, cela donne donc 6,3 m. On admet un mètre."
+          },
+          "shift": {
+            "title": "Le rhinolophe crie plus grave",
+            "setting": "Cri à 28,5 kHz, rapprochement de 3,8 m/s.",
+            "reads": "Schoeppler et d’autres, 2023 : pour que les échos arrivent à sa meilleure hauteur, un rhinolophe qui vole à 3,8 m/s crie 625 Hz plus grave.",
+            "why": "Vérifie l’effet Doppler sur un animal vivant. Ici, l’écho revient 644 Hz plus aigu. On admet 5 %."
+          },
+          "ball": {
+            "title": "Une boule bien plus grande que l’onde",
+            "setting": "Cri à 100 kHz, l’onde mesure 3,4 mm ; boule de 40 mm.",
+            "reads": "Une boule de rayon a, grande devant la longueur d’onde, a à un mètre de distance un index de cible de 10·log₁₀(a²/4).",
+            "step": "Ici, l’écho est compté à 10 cm au lieu de 1 m. Si près, la pression acoustique est dix fois plus grande, soit 20 dB de plus : −40 + 20 = −20 dB.",
+            "why": "Vérifie ce que renvoie l’insecte là où l’onde ne joue plus de rôle."
+          },
+          "echo": {
+            "title": "Le niveau de l’écho, à la main",
+            "setting": "Cri à 100 kHz et 130 dB, boule de 40 mm à 2,5 m.",
+            "reads": "Surlykke et Kalko nomment les termes de l’équation du sonar, la norme ISO 9613-1 ce que l’air avale.",
+            "step": "130 dB − 20 dB pour la boule − 2·28,0 dB parce que le son se répartit de 0,1 à 2,5 m − 2·8,0 dB pour 2,4 m d’air à 3,35 dB par mètre. Il reste 38,0 dB.",
+            "why": "Vérifie toute l’équation à une hauteur que l’air avale fortement."
+          }
+        }
+      },
+      "symbols": {
+        "bat_t": "temps du cri à l’écho",
+        "bat_d": "distance de l’insecte",
+        "bat_c": "vitesse du son, 340 m/s",
+        "bat_dP": "distance d’où un écho est revenu avant le cri suivant",
+        "bat_T": "temps d’un cri au suivant",
+        "bat_L": "niveau de l’écho",
+        "bat_L0": "niveau du cri, à 10 cm de la bouche",
+        "bat_S": "index de cible, à 10 cm de l’insecte",
+        "bat_V": "perte sur un trajet de longueur d",
+        "bat_Lmin": "écho le plus faible audible, 20 dB",
+        "bat_df": "de combien l’écho est plus aigu que le cri",
+        "bat_a": "rayon de la boule, 0,02 m",
+        "bat_d0": "distance de référence, 0,1 m",
+        "bat_alpha": "ce que l’air avale par mètre"
+      }
+    }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "experiments": {
+    "chaos": {
+      "at": {
+        "pendulum": "De un péndulo cuelga un segundo. Empujados suavemente, ambos oscilan tranquilos; con fuerza, el brazo inferior se agita, da vueltas, se detiene y sigue agitándose – nunca dos veces igual.",
+        "twice": "Quien lo empuja dos veces «igual» ve dos bailes distintos. Aquí se hace con más precisión que a mano: dos péndulos cuyos comienzos difieren en una milésima de grado."
+      },
+      "view": "El péndulo doble y su gemelo, que empezó con un ángulo diminuto distinto, con la traza del peso inferior",
+      "play": {
+        "title": "Soltar dos péndulos",
+        "hint": "El péndulo intenso y su gemelo más pálido empiezan casi igual. Fíjese en cuándo se separan.",
+        "let_go": "Soltar",
+        "presets_label": "Inicio:",
+        "presets": {
+          "gentle": "Suave",
+          "wild": "Salvaje",
+          "headstand": "Casi cabeza abajo"
+        },
+        "upper": "Brazo superior al inicio",
+        "lower": "Brazo inferior al inicio",
+        "nudge": "Diferencia del gemelo",
+        "time": "Tiempo",
+        "gap": "Distancia entre los dos: {{gap}}"
+      },
+      "change": {
+        "title": "Cambiar el objeto expuesto",
+        "hint": "Cada cambio vuelve a soltar ambos.",
+        "length1": "Longitud del brazo superior",
+        "length2": "Longitud del brazo inferior",
+        "mass1": "Masa en el brazo superior",
+        "mass2": "Masa en el brazo inferior",
+        "damping": "Amortiguación"
+      },
+      "model": {
+        "intro": "Dos masas en dos varillas ligeras, la inferior colgada del extremo de la superior. Las ecuaciones del movimiento se obtienen de la energía con el método de Lagrange; son largas pero sin misterio – y no tienen solución cerrada.",
+        "energy": "La energía del péndulo doble: el movimiento de ambas masas, su acoplamiento por el ángulo entre los brazos y su altura. Sin amortiguación se conserva – es el control del cálculo.",
+        "modes": "Con oscilaciones pequeñas todo es ordenado: dos modos propios, lento al unísono y rápido uno contra otro (aquí con brazos y masas iguales).",
+        "lyapunov": "Con oscilaciones grandes, una diferencia diminuta crece cada segundo por el mismo factor hasta ser tan grande como el propio movimiento. La tasa de ese crecimiento es el exponente de Liapunov."
+      },
+      "symbols": {
+        "theta": "los ángulos de los dos brazos con la vertical",
+        "lengths": "las longitudes de los brazos",
+        "masses": "las dos masas",
+        "g": "aceleración de la gravedad, 9,81 m/s²",
+        "omega": "las frecuencias angulares de los dos modos",
+        "d": "la distancia entre los dos péndulos, en ángulos y velocidades angulares",
+        "lambda": "el exponente de Liapunov"
+      },
+      "sweet": {
+        "gap": "La distancia entre los dos péndulos con el tiempo, en escala logarítmica: una recta significa que crece por el mismo factor cada segundo.",
+        "chaotic": "Medido para este inicio durante medio minuto: λ ≈ {{lambda}} por segundo – un solo tramo de trayectoria, así que unas décimas más o menos. Una diferencia se duplica más o menos cada {{doubling}} s. Hacerla mil veces menor solo gana el tiempo de diez duplicaciones – por eso el péndulo no se puede predecir, aunque cada cálculo sea exacto.",
+        "regular": "Medido para este inicio: λ = {{lambda}} por segundo, prácticamente cero. Con oscilaciones tan suaves la diferencia sigue pequeña: el péndulo es predecible."
+      },
+      "chart": {
+        "gap": "Distancia entre los dos",
+        "time": "Tiempo"
+      },
+      "figures": {
+        "lambda": "Exponente de Liapunov",
+        "slow": "Modo lento"
+      },
+      "computed": {
+        "system": "Cuatro ecuaciones de primer orden, ambos ángulos y sus velocidades, con el método de Runge-Kutta en pasos de un milisegundo, para el péndulo y su gemelo; donde un brazo superior ligero bajo uno inferior pesado gira con violencia, en partes iguales de él, de modo que ningún brazo gire más de 0,035 rad en un paso. El motor mide el exponente a la manera de Benettin: un gemelo empieza a una cienmillonésima, cada décima de segundo se anota cuánto creció la distancia y el gemelo vuelve a la distancia pequeña. La media de los logaritmos es el exponente – sea cual sea la distancia pequeña elegida.",
+        "d0": "la distancia pequeña a la que vuelve el gemelo cada vez",
+        "dk": "la distancia tras la k-ésima décima de segundo",
+        "t": "todo el tiempo medido"
+      }
+    },
+    "checks": {
+      "cases": {
+        "chaos": {
+          "slow_mode": {
+            "title": "El modo propio lento",
+            "setting": "Dos varillas de 30 cm, dos pesas de 500 g, sin amortiguación; arriba 1°, abajo √2° = 1,41°, soltadas desde el reposo.",
+            "reads": "Con oscilaciones pequeñas, el péndulo doble tiene dos modos propios. En el lento, ambas varillas oscilan al unísono, la inferior √2 veces más, con ω₀·√(2 − √2).",
+            "why": "Comprueba las ecuaciones del movimiento y el bucle de pasos de tiempo de la página con oscilaciones pequeñas: una oscilación en 1,43585 s. Como 1° no es infinitamente pequeño, el péndulo oscila 2,5 · 10⁻⁵ más despacio."
+          },
+          "energy": {
+            "title": "La energía se conserva, aunque se vuelva salvaje",
+            "setting": "Sin amortiguación; ambas varillas soltadas desde el reposo a 120° («Salvaje»), durante 20 s.",
+            "reads": "Sin rozamiento, la suma de la energía cinética y potencial de ambas pesas se mantiene igual. Al principio todo es energía potencial: 2,2065 J, contada desde la altura del punto de suspensión.",
+            "why": "Comprueba el bucle de pasos de tiempo donde más trabajo tiene: tras 20 000 pasos de 1 ms, la energía es la misma con una precisión de 1,0 · 10⁻⁷. Calculada aquí a partir de las posiciones y velocidades de las pesas, no con la fórmula de energía de la página.",
+            "step": "La segunda fuente da las posiciones y velocidades de las dos pesas a partir de los ángulos; con ½mv² y mgy, eso da la energía que, según la primera, se conserva mientras nada frene."
+          },
+          "damping": {
+            "title": "La amortiguación apaga la oscilación",
+            "setting": "Como en el modo propio lento, pero con una amortiguación de 0,1 por segundo; leído en el séptimo punto de retorno de la varilla superior.",
+            "reads": "Una oscilación amortiguada se apaga con e^(−bt/2m). La página resta de cada aceleración angular c por la velocidad angular; por eso la amplitud cae con e^(−ct/2).",
+            "why": "Comprueba la amortiguación de la página: la amplitud cae a razón de 0,05 por segundo, la mitad de la amortiguación ajustada. La desviación de 5 · 10⁻⁵ se debe a la amplitud de 1°.",
+            "step": "La primera fuente da la solución de m·x″ + b·x′ + k·x = 0, aquí con b/m = c. Eso vale para el modo propio lento de la segunda fuente, cuya forma no cambia con la amortiguación, porque esta frena por igual ambas varillas."
+          }
+        }
+      },
+      "symbols": {
+        "omega_slow": "la frecuencia angular del modo propio lento",
+        "omega0_pend": "la frecuencia angular de un péndulo simple de longitud L",
+        "length_rod": "la longitud de cada una de las dos varillas",
+        "theta12": "los ángulos de la varilla superior y de la inferior respecto a la vertical",
+        "E_pend": "la energía de ambas pesas juntas",
+        "m12": "las masas de la pesa superior y de la inferior",
+        "v12": "las velocidades de las dos pesas",
+        "y12": "las alturas de las dos pesas, hacia arriba desde el punto de suspensión",
+        "L12": "las longitudes de la varilla superior y de la inferior",
+        "theta_mode": "la amplitud de la varilla superior en el modo propio lento",
+        "c_damp": "la amortiguación de la página, por segundo",
+        "omega_d": "la frecuencia angular de la oscilación amortiguada",
+        "alpha_decay": "lo rápido que se apaga la amplitud"
+      }
+    }
+  }
+}

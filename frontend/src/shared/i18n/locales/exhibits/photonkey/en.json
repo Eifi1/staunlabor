@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "photonkey": {
+      "at": {
+        "photons": "Anna sends Ben a secret key, a random row of zeros and ones. Each digit sits in a single particle of light, a photon: in the direction in which it vibrates.",
+        "crosses": "Anna has two filter crosses for this, + for level and upright, × for the two slants. Ben does not know which one she takes and picks his at random. Afterwards the two say openly which cross they had, but not which digit. If it was the same one, they keep the digit.",
+        "you": "You sit in the middle and listen in. Read a photon and send it on. In the end Anna and Ben compare some of their digits aloud, and then it shows whether you have left traces."
+      },
+      "view_scene": "A photon on its way from Anna past the listener to Ben, with the filters and digits; below, the bits compared",
+      "view_table": "Table of the last photons: filter and bit of Anna, the listener and Ben, and what became of them",
+      "view_errors": "Share of wrong bits over the angle of the listener's filter: rising for +, falling for ×, on average always 25%",
+      "view_left": "What is left of the key over the share of wrong bits: from 100% down to nothing at 11%",
+      "scene": {
+        "anna": "Anna",
+        "listener": "Listener",
+        "ben": "Ben",
+        "bit": "Bit {{bit}}",
+        "passes": "lets it pass",
+        "dropped": "Different crosses: the bit is dropped.",
+        "same": "Same cross, same bit.",
+        "wrong": "Same cross, and yet different bits!"
+      },
+      "table": {
+        "anna_filter": "Anna: cross",
+        "anna_bit": "Anna: bit",
+        "listener_filter": "Listener: filter",
+        "listener_bit": "Listener: bit",
+        "ben_filter": "Ben: cross",
+        "ben_bit": "Ben: bit",
+        "result": "Comparison",
+        "caption": "The last eight photons, the newest at the right. Shaded are those for which Anna and Ben had the same cross. ✓: same bit, ✗: different bit, dot: dropped."
+      },
+      "errors": {
+        "upright": "bits sent with +",
+        "slanted": "bits sent with ×",
+        "mean": "all together",
+        "axis": "Angle of the listener's filter against +",
+        "caption": "How many of the kept bits are wrong if the listener reads every photon, by the angle of her filter. 0° is +, 45° is ×."
+      },
+      "left": {
+        "axis": "Share of wrong bits",
+        "limit": "11%: the end",
+        "all": "all listened to",
+        "caption": "What share of the bits is left as a secret key, after Shor and Preskill's proof. With 5% errors it is still 43%, from 11% on nothing."
+      },
+      "play": {
+        "title": "Listen in on the line",
+        "hint": "Read the next photon with + or with ×, or let it pass. Or send many and let the listener work by your settings.",
+        "burst": "{{photons}} at once",
+        "caption": "The double arrow shows how the photon vibrates: level or slanting up to the right means 0, upright or slanting up to the left means 1. The boxes are the bits compared aloud: a tick for the same, a cross on red for different.",
+        "hand": "The next photon",
+        "hands": {
+          "upright": "read with +",
+          "slanted": "read with ×",
+          "pass": "let pass"
+        },
+        "filter": "The listener's filter",
+        "filters": {
+          "coin": "+ or × by a coin",
+          "fixed": "fixed angle"
+        },
+        "filter_deg": "Angle of her filter",
+        "filter_deg_hint": "0° is the cross +, 45° the cross ×. The mark, 22.5°, lies right between them.",
+        "read_pct": "Photons listened to",
+        "read_pct_hint": "What share of the photons the listener reads. She leaves the others untouched.",
+        "compared": "Bits compared aloud",
+        "compared_hint": "So many of the kept bits Anna and Ben tell each other openly. These are no longer secret afterwards; the key is made from the others.",
+        "noise_pct": "The line's own errors",
+        "noise_pct_hint": "So many bits in a hundred the line itself turns over. The mark, 11%, is the limit for a secret key.",
+        "theory": "By the theory",
+        "error": "Wrong among the kept bits",
+        "once": "All compared bits the same: once in",
+        "tries": "cases",
+        "learned": "What she knows of each kept bit",
+        "bit": "bit",
+        "key_left": "Left as a key",
+        "status": {
+          "none": "No photon is on its way yet.",
+          "waiting": "Sent: {{sent}}. Anna and Ben have not had the same cross yet.",
+          "clean": "Compared: {{compared}}, no difference. If someone reads every photon, that happens in one case out of {{odds}} at most.",
+          "caught": "Compared: {{compared}}, different: {{wrong}}. This line makes no errors of its own, so someone has been listening. The key is thrown away.",
+          "high": "Compared: {{compared}}, different: {{wrong}}, that is {{rate}}%. This is more than 11%: the key is thrown away, whether the line is to blame or the listener.",
+          "low": "Compared: {{compared}}, different: {{wrong}}, that is {{rate}}%. Whether it was the line or the listener cannot be seen. Anna and Ben assume the worse and shorten the key."
+        }
+      },
+      "model": {
+        "intro": "A filter asks a photon a question with two possible answers: along or across? Afterwards it vibrates the way it has answered; what was before is lost.",
+        "pass": "The probability that a photon leaves the filter along it. If the cross stands right, the answer is certain. If it is 45° off, it is the toss of a coin.",
+        "sift": "Anna and Ben choose their crosses independently, so on average they have the same one for every second photon. Without a listener and without errors of the line these bits all agree.",
+        "quarter": "The share of wrong bits among those kept if the listener reads every photon. The first term is for bits sent with +, the second for bits sent with ×; together they come to the same at every angle (derived). If a coin decides between + and ×, it is a quarter as well.",
+        "unseen": "The probability that n compared bits all agree although every photon was read.",
+        "unseen_numbers": "With 20 bits that is 3 cases in 1000, with 72 bits only one in a billion. It is never ruled out altogether.",
+        "noise": "A real line makes errors of its own, and nobody can tell from a wrong bit where it comes from. Anna and Ben assume the worst: all errors are the listener's. They mend the errors and shorten the key until she knows next to nothing about it.",
+        "left": "This share of the bits is left as a secret key, by the proof of Peter Shor and John Preskill (2000). At 11% errors it is nothing.",
+        "fibre": "In glass most photons are lost. In 2018 a group around the University of Geneva reported such a key through 421 km of optical fibre on spools, with a related method. With a loss of 71.9 decibels one photon in a good 15 million arrives; what was left was about one secret bit in four seconds. An amplifier does not help: it would have to copy an unknown photon, and quantum mechanics rules that out.",
+        "history": "Charles Bennett and Gilles Brassard proposed the method in 1984; it is called BB84 after them. In the literature Anna, Ben and the listener are Alice, Bob and Eve. In October 2007 the canton of Geneva used a device of the company ID Quantique to protect the line used for counting votes in the Swiss national elections."
+      },
+      "computed": {
+        "draws": "No time steps are needed. For every photon eight random numbers are drawn: Anna's bit, her cross, whether the listener reads, her coin, her answer, Ben's cross, his answer and whether the line turns the bit over. The random generator has a seed (Mulberry32), so every photon can be worked out on its own.",
+        "both": "Listener and line together: a bit is wrong if exactly one of the two has turned it over.",
+        "first": "Here the first bits kept are the ones compared. In reality they are drawn by lot once all photons have arrived, or the listener would leave just those alone. Besides, 20 bits give only a rough estimate of the share of errors; a real key needs far longer rows.",
+        "left_out": "Left out is that real light sources sometimes send two photons at once; then the listener can keep one. This one also measures every photon at once. Shor and Preskill's proof allows her everything quantum mechanics permits, but takes a perfect source for granted. What happens in a measurement the model does not say, only how often each answer comes.",
+        "genuine": "Anyone may listen to the talk afterwards, but nobody may forge it. Otherwise the listener would pass herself off to each of the two as the other, like the forger in \"A secret agreed in public\". There a hard calculation protects the key, here the measurement does."
+      },
+      "sweet": {
+        "trick": "The listener has to guess. You cannot tell from a photon whether it was sent with + or with ×, and she can read it only once. For every second one she takes the wrong cross; then it vibrates in her direction afterwards instead of Anna's. If Ben now asks with Anna's cross, he gets the wrong bit in half of these cases. Together that makes a quarter on average.",
+        "between": "And if she holds the filter in between? At 22.5° she even reads 85 bits in 100 correctly, with one of the crosses only 75. It is no use to her: Ben's answer to her photons is just as uncertain, and again a quarter is wrong. If she turns the filter towards +, she spares the bits sent with + and spoils all the more of those sent with ×.",
+        "price": "So reading has its price. A photon she reads tells her half a bit at most, on average, and makes every fourth kept bit wrong. If she reads only every tenth, only one in forty is wrong; with 20 bits compared that goes unnoticed in six cases out of ten. But then she knows next to nothing."
+      },
+      "symbols": {
+        "P": "probability of leaving the filter along it",
+        "alpha": "direction in which the photon vibrates",
+        "beta": "angle of the filter",
+        "e": "share of wrong bits among those kept",
+        "phi": "angle of her filter against +",
+        "U": "probability that no difference turns up",
+        "n": "number of bits compared",
+        "r": "share of the bits left as a key",
+        "h": "entropy: how uncertain a bit is that is wrong with the share e",
+        "q": "share the listener turns over",
+        "f": "share the line turns over",
+        "p": "share of the photons she reads"
+      }
+    },
+    "checks": {
+      "cases": {
+        "photonkey": {
+          "half": {
+            "title": "Same cross: every second photon",
+            "setting": "Nobody listens, a line without errors.",
+            "reads": "Ben gets useful bits from only half of the photons, those for which he guessed the right cross.",
+            "why": "Checks the choice of the crosses on photons drawn. Of 40,000, 50.0% are kept."
+          },
+          "quarter": {
+            "title": "Every photon read with +: a quarter wrong",
+            "setting": "The listener reads every photon, her filter fixed at 0°.",
+            "reads": "If someone reads and replaces all photons with the same cross, a quarter of the bits that Ben reads with Anna's cross are wrong.",
+            "why": "Checks the listening photon by photon. Of some 20,000 bits kept 24.6% are wrong, a quarter within the play of chance."
+          },
+          "learned": {
+            "title": "What she learns: half a bit at most",
+            "setting": "The listener reads every photon, + or × by a coin.",
+            "reads": "No measurement made before the cross is announced yields more than half a bit a photon on average.",
+            "why": "Checks what listening brings. By hand: with the right cross she learns a whole bit, with the wrong one nothing; both are equally frequent."
+          },
+          "seventytwo": {
+            "title": "72 bits: once in a billion",
+            "setting": "The listener reads every photon, 72 bits are compared.",
+            "reads": "To detect a listener with the probability 0.999999999, 72 bits have to be compared.",
+            "why": "Checks the chance of staying unnoticed. By hand: (3/4)⁷² = 1.01·10⁻⁹. 2% are allowed, as the source rounds to whole bits."
+          },
+          "limit": {
+            "title": "From 11% errors on no key",
+            "setting": "Nobody listens, the line turns over 11% of the bits.",
+            "reads": "The method works as long as less than 11% of the bits are wrong; there 1 − 2h(e) reaches zero.",
+            "why": "Checks the formula for what is left of the key. The page looks for its zero and finds 0.1100."
+          },
+          "between": {
+            "title": "Filter right in between: a quarter again",
+            "setting": "The listener reads every photon, her filter fixed at 22.5°.",
+            "reads": "A single photon passes a filter with the probability cos²(α − β) and is absorbed otherwise.",
+            "why": "Checks that no angle saves her. By hand: c = cos² 22.5° = 0.8536, so 1 − 0.7286 − 0.0214 = 0.25.",
+            "step": "At 22.5° her filter stands equally slanted to both crosses. Ben's bit is right if both filters answer correctly, c², or both wrongly, (1 − c)². What remains is wrong."
+          }
+        }
+      },
+      "symbols": {
+        "photonkey_k": "share of the photons that are kept",
+        "photonkey_e": "share of wrong bits among those kept",
+        "photonkey_I": "what she learns about a kept bit, in bits",
+        "photonkey_U": "probability that no difference turns up",
+        "photonkey_n": "number of bits compared",
+        "photonkey_h": "entropy: how uncertain a bit is that is wrong with the share e",
+        "photonkey_c": "probability that a filter answers correctly",
+        "photonkey_phi": "angle of the filter against the cross"
+      }
+    }
+  }
+}

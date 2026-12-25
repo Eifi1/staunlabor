@@ -16,7 +16,7 @@ not read; Wikipedia credits him.
 What is measured is the engine's :func:`~staunlabor.domain.experiments.logistic_growth.amount`
 and :func:`~staunlabor.domain.experiments.logistic_growth.figures`, the numbers
 the page shows through its port (``simulate/yeast.ts``, held to the engine by
-``engine-cases.json``). The expected values are the sources' formulas worked by
+``simulate/cases``). The expected values are the sources' formulas worked by
 hand, Pearl's numbers written out again.
 """
 

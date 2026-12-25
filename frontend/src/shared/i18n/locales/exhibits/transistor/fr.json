@@ -1,0 +1,207 @@
+{
+  "experiments": {
+    "transistor": {
+      "at": {
+        "cut": "Voici un transistor en coupe. En bas se trouve le silicium, dessus une mince couche qui ne conduit pas, et sur elle une plaque, la grille. Les électrons viennent de la source, à gauche, et doivent atteindre le drain, à droite.",
+        "tap": "Appliquez une tension à la grille et regardez un canal se former dessous. Une lampe est placée dans le circuit du drain. Le calcul utilise les données du 2N7000, un transistor isolé très courant.",
+        "pair": "Passez ensuite à la paire : deux transistors sur une même entrée. Les puces des ordinateurs sont faites de telles paires."
+      },
+      "view_scene": "Un transistor en coupe : la grille, la couche isolante, le canal avec ses électrons et la lampe",
+      "view_pair": "Deux transistors l’un au-dessus de l’autre sur une même entrée, la sortie entre les deux",
+      "view_chart": "Le courant selon la tension aux bornes du transistor, avec la droite de la lampe et le point où les deux s’accordent",
+      "view_curve": "La tension à la sortie de la paire selon la tension à l’entrée",
+      "view_trick": "Ce qui reste du courant sous le seuil, par puissances de dix",
+      "scene": {
+        "gate": "Grille",
+        "source": "Source",
+        "drain": "Drain",
+        "silicon": "Silicium",
+        "input": "Entrée",
+        "output": "Sortie",
+        "open": "ouvert",
+        "part": "à demi ouvert",
+        "shut": "fermé"
+      },
+      "chart": {
+        "axis_i": "Courant en mA",
+        "axis_v": "Tension au transistor en V",
+        "caption": "Courbe forte : ce que le transistor laisse passer à la grille réglée ; pâle, à quatre autres tensions. Droite : ce que la lampe laisse passer. Le point est sur les deux."
+      },
+      "curve": {
+        "axis_out": "Sortie en V",
+        "axis_in": "Entrée en V",
+        "through": "en travers, jusqu’à {{ma}} mA",
+        "caption": "En gras : la sortie. Elle bascule à la moitié de la tension d’alimentation. En fin, à sa propre échelle : le courant qui traverse alors les deux."
+      },
+      "trick": {
+        "axis_y": "ce qui reste, par puissances de dix",
+        "axis_x": "sous le seuil, en mV",
+        "typical": "usuel : 70 mV par dixième",
+        "ideal": "au mieux : 60 mV",
+        "caption": "Chaque ligne est le dixième de celle du dessus. En tirets : 200 mV sous le seuil."
+      },
+      "play": {
+        "title": "Ouvrir le robinet",
+        "hint": "Montez lentement la tension de la grille au-delà de 2,1 V, et regardez le canal et la lampe.",
+        "kind": "Montage",
+        "kinds": {
+          "one": "Un avec lampe",
+          "pair": "Une paire"
+        },
+        "shut": "Appliquer 0 V",
+        "full": "Appliquer 5 V",
+        "gate": "Tension à la grille",
+        "gate_hint": "Le repère à 2,1 V est le seuil : au-dessus, le canal se forme.",
+        "input": "Tension à l’entrée",
+        "input_hint": "Les repères : dès 2,1 V celui du bas s’ouvre, à 2,5 V la sortie bascule, dès 2,9 V celui du haut est fermé.",
+        "supply": "Tension d’alimentation",
+        "supply_hint": "La tension aux bornes de la lampe et du transistor ensemble.",
+        "load": "Résistance de la lampe",
+        "load_hint": "Comptée comme une résistance fixe. Une vraie lampe à filament en a bien moins à froid qu’à chaud.",
+        "caption_one": "En couleur sous la grille : la couche isolante, puis le canal, le plus profond là où la grille attire le plus. Les points représentent des électrons. Leur nombre, leur vitesse et la profondeur du canal sont seulement suggérés.",
+        "caption_pair": "Deux transistors entre le plus et la terre. Celui du bas s’ouvre quand la tension d’entrée est haute, celui du haut quand elle est basse. À droite, la tension de sortie.",
+        "current": "Courant",
+        "drain": "Tension au transistor",
+        "tap_heat": "Chaleur dans le transistor",
+        "lamp_heat": "Puissance de la lampe",
+        "gain": "Amplification",
+        "gain_note": "variation au drain par variation à la grille",
+        "left": "Reste sous le seuil",
+        "left_note": "au mieux, du courant au seuil",
+        "left_open": "au-dessus du seuil",
+        "out": "Sortie",
+        "through": "À travers les deux",
+        "energy": "Une montée et descente",
+        "energy_note": "pour les deux grilles d’une paire suivante",
+        "status": {
+          "off": "Fermé : {{gate}} V à la grille ne dépassent pas le seuil de 2,1 V. Dans ce modèle, aucun courant ne passe.",
+          "saturated": "À demi ouvert : {{ma}} mA. Le canal s’arrête avant le drain, et la grille fixe le courant. Il reste {{v}} V au transistor.",
+          "linear": "Ouvert : {{ma}} mA. Le canal va jusqu’au drain. Il reste {{v}} V au transistor, la lampe a le reste.",
+          "high": "Avec {{gate}} V à l’entrée, seul celui du haut est ouvert. La sortie a {{v}} V, et aucun courant ne passe.",
+          "low": "Avec {{gate}} V à l’entrée, seul celui du bas est ouvert. La sortie a {{v}} V, et aucun courant ne passe.",
+          "both": "À {{gate}} V, les deux sont un peu ouverts : {{ma}} mA les traversent. La sortie a {{v}} V.",
+          "half": "À la moitié exacte de l’alimentation, la sortie bascule ; on montre le milieu, {{v}} V. {{ma}} mA traversent les deux, plus que partout ailleurs.",
+          "under": "moins de {{ma}}"
+        }
+      },
+      "model": {
+        "intro": "Plus la tension de la grille dépasse le seuil, plus elle attire d’électrons. Vers le drain, le canal s’amincit, car le drain y attire lui-même, et il reste moins à la grille.",
+        "piece": "Le même courant traverse chaque morceau du canal : charge fois vitesse. Là où il y a peu de charge, elle doit aller plus vite.",
+        "law": "Tous les morceaux additionnés. Sous le seuil, rien ne passe. Au-dessus, le courant croît d’abord avec la tension du drain, puis reste le même dès que le canal s’arrête avant le drain.",
+        "part": "Le seuil et K viennent des valeurs typiques de la fiche technique. Un exemplaire peut s’ouvrir dès 0,8 V ou seulement à 3 V. Pour les forts courants, la loi promet trop : à 5 V sur la grille, 1,08 A, alors que la courbe de la fiche montre environ 0,8 A. Cette page reste sous 200 mA.",
+        "lamp": "Le même courant traverse la lampe et le transistor. Ce que la lampe laisse passer dépend de la tension qui lui reste.",
+        "lamp_numbers": "Avec 5 V d’alimentation et 50 Ω, il passe 32 mA à 2,6 V sur la grille, 89 mA à 3 V et 97 mA à 5 V. La lampe ne laisse pas passer plus de 100 mA.",
+        "heat": "À demi ouvert, le transistor chauffe le plus : jusqu’à 125 mW, autant que reçoit alors la lampe. Avec 5 V sur la grille, c’est 13 mW, et la lampe reçoit 474 mW. Pour commuter, on ouvre donc tout à fait ou pas du tout. À demi ouvert, en revanche, il amplifie : autour de 2,6 V sur la grille, la tension du drain varie un peu plus de six fois autant que celle de la grille, en sens inverse.",
+        "pair_intro": "Dans la paire, le transistor du haut est de l’autre type : il s’ouvre quand l’entrée est loin au-dessous de l’alimentation de 5 V. Ici, il est l’image exacte de celui du bas dans un miroir.",
+        "pair": "Les deux laissent passer le même courant ; la sortie en découle. La formule vaut du seuil à la moitié de l’alimentation ; au-delà, c’est son image en miroir.",
+        "pair_numbers": "Entre 2,4 et 2,6 V à l’entrée, la sortie tombe de 4,9 à 0,1 V. Jusqu’à 20 mA traversent alors les deux. Sous 2,1 V et au-dessus de 2,9 V, l’un des deux est toujours fermé : au repos, aucun courant ne passe dans ce modèle.",
+        "energy": "Ce qu’il en coûte de charger une ligne une fois à la tension d’alimentation puis de la décharger. Tout finit en chaleur.",
+        "energy_numbers": "Deux grilles du 2N7000 font ensemble 40 pF. À 5 V, une montée et descente coûte 1 nJ. Un milliard de fois par seconde, cela ferait 1 W. Dans une puce, les grilles sont bien plus petites.",
+        "nand": "Quatre transistors forment une porte logique dont la sortie n’est basse que si les deux entrées sont hautes. Ce qu’on peut construire avec des portes logiques :"
+      },
+      "computed": {
+        "system": "Ici, le temps ne s’écoule pas. Pour chaque réglage, on cherche le point où le transistor et la lampe laissent passer le même courant. C’est une équation du second degré.",
+        "depth": "Avec quelle force la grille attire encore à chaque endroit. Le dessin en tire la profondeur du canal et la densité des électrons.",
+        "solved": "Pour la paire, la sortie a une formule sur chaque tronçon. À la moitié exacte de l’alimentation seulement, le modèle la laisse indéterminée ; on montre le milieu.",
+        "left_out": "On laisse de côté la résistance des connexions, l’échauffement, la diode entre source et drain et le temps que prend la commutation. Dans les vrais transistors, le courant augmente encore un peu une fois le canal pincé. Dans les minuscules transistors des puces actuelles, les électrons sont souvent déjà à leur vitesse maximale, et le carré n’est plus juste."
+      },
+      "sweet": {
+        "trick": "La grille ne touche pas le silicium. Entre les deux se trouve une couche qui ne conduit pas. Mais le champ électrique la traverse : la charge positive de la grille rassemble des électrons sous elle, et là où il y en a assez, le silicium conduit. Si l’on retire la tension, le canal disparaît. Seuls des électrons ont bougé.",
+        "numbers": "C’est pourquoi la grille n’a presque pas besoin de courant. La fiche technique admet au plus 10 nA, à 15 V. La lampe reçoit 97 mA avec 5 V sur la grille, presque dix millions de fois plus.",
+        "seep_intro": "Le robinet n’est pourtant pas tout à fait étanche. Même sous le seuil, quelques électrons passent, car avec la chaleur ils ne bougent pas tous aussi fort.",
+        "seep": "Pour réduire le courant au dixième, il faut à température ambiante au moins 60 mV de moins à la grille. C’est la température qui le fixe.",
+        "seep_numbers": "Dans les puces, le seuil est souvent bas, par exemple 0,2 V. Avec 0 V à la grille, il reste alors au mieux 1/2300 du courant au seuil, et 1/720 avec les 70 mV courants par dixième. C’est peu, mais avec des milliards de transistors cela s’additionne : une des raisons pour lesquelles une puce consomme du courant même quand elle ne fait rien.",
+        "history": "Julius Lilienfeld déposa un brevet pour cette idée en 1925 ; il ne put la réaliser. En 1947, John Bardeen et Walter Brattain présentèrent aux Bell Labs un transistor d’un autre type, et en 1960 y fonctionna le premier à grille sur oxyde. Le premier microprocesseur, l’Intel 4004 de 1971, avait environ 2300 transistors ; la puce d’un téléphone de 2023 en a 19 milliards."
+      },
+      "symbols": {
+        "I": "courant du drain à la source",
+        "K": "force du transistor, ici 0,256",
+        "VGS": "tension de la grille par rapport à la source",
+        "VT": "seuil, ici 2,1 V",
+        "VDS": "tension du drain par rapport à la source",
+        "V": "tension dans le canal à l’endroit y",
+        "y": "endroit dans le canal, depuis la source",
+        "L": "longueur du canal",
+        "U": "tension d’alimentation",
+        "R": "résistance de la lampe",
+        "Vin": "tension à l’entrée",
+        "Vout": "tension à la sortie",
+        "a": "de combien celui du bas dépasse son seuil",
+        "b": "de combien celui du haut dépasse son seuil",
+        "E": "énergie d’une montée et descente",
+        "C": "capacité des grilles branchées",
+        "IT": "courant au seuil",
+        "S": "tension pour un facteur 10",
+        "k": "constante de Boltzmann",
+        "T": "température, 300 K",
+        "q": "charge de l’électron"
+      }
+    },
+    "checks": {
+      "cases": {
+        "transistor": {
+          "open": {
+            "title": "Ouvert : 0,14 V sont perdus",
+            "setting": "4,5 V sur la grille, 3,9 V d’alimentation et 50 Ω : il passe ainsi 75 mA.",
+            "reads": "La fiche technique du 2N7000 donne comme tension typique 0,14 V à 4,5 V sur la grille et 75 mA.",
+            "why": "Vérifie la loi sur un vrai composant. Elle donne 0,126 V, 10 % de moins, car la résistance des connexions manque. Cette valeur n’a pas servi à fixer K."
+          },
+          "pinched": {
+            "title": "À demi ouvert : 20,5 mA",
+            "setting": "2,5 V sur la grille, 5 V d’alimentation, 50 Ω.",
+            "reads": "Le carré de 0,4 V, fois la moitié de 0,256.",
+            "why": "Vérifie le courant quand le canal s’arrête avant le drain. La source connaît encore un petit supplément selon la tension du drain ; ici, il est nul."
+          },
+          "lamp": {
+            "title": "Transistor et lampe d’accord : 97,3 mA",
+            "setting": "5 V sur la grille, 5 V d’alimentation, 50 Ω.",
+            "reads": "Le canal additionné en 200 morceaux, et la tension encadrée par moitiés jusqu’à ce que les deux laissent passer le même courant.",
+            "why": "Vérifie le point où la courbe et la droite se croisent.",
+            "step": "La source donne l’équation d’un morceau du canal. Le courant de la lampe est (U − V)/R ; on égale les deux."
+          },
+          "pair": {
+            "title": "La paire à 2,3 V : 4,97 V à la sortie",
+            "setting": "La paire avec 2,3 V à l’entrée.",
+            "reads": "Le transistor du bas laisse passer 5,1 mA. Celui du haut perd juste la tension avec laquelle il laisse passer 5,1 mA lui aussi.",
+            "why": "Vérifie la sortie tant qu’elle est encore haute, avant qu’elle bascule.",
+            "step": "La source dit lequel des deux est pincé sur quel tronçon. Les deux courants égalés donnent la sortie."
+          },
+          "seep": {
+            "title": "0,2 V sous le seuil : il reste 0,044 %",
+            "setting": "1,9 V sur la grille.",
+            "reads": "À 300 K, le courant tombe au mieux au dixième tous les 60 mV, plus exactement 59,5 mV.",
+            "why": "Vérifie ce qui reste sous le seuil. 0,2 V, c’est un peu plus de trois de ces pas."
+          },
+          "energy": {
+            "title": "Une montée et descente : 1 nJ",
+            "setting": "La paire avec 0 V à l’entrée.",
+            "reads": "La capacité fois le carré de la tension : 40 pF fois 25 V².",
+            "why": "Vérifie l’énergie de la commutation. La fiche technique donne 20 pF pour une grille, mesurés à 0 V sur la grille et 25 V au drain."
+          }
+        }
+      },
+      "symbols": {
+        "transistor_VDS": "tension au transistor",
+        "transistor_VGS": "tension à la grille",
+        "transistor_VT": "seuil, 2,1",
+        "transistor_K": "force du transistor, 0,256",
+        "transistor_U": "tension d’alimentation",
+        "transistor_R": "résistance de la lampe, 50",
+        "transistor_I": "courant",
+        "transistor_V": "tension dans le canal",
+        "transistor_a": "transistor du bas au-dessus de son seuil",
+        "transistor_b": "transistor du haut au-dessus de son seuil",
+        "transistor_v": "tension au transistor du haut",
+        "transistor_Vout": "sortie",
+        "transistor_Vin": "entrée",
+        "transistor_IT": "courant au seuil",
+        "transistor_S": "tension pour un facteur 10",
+        "transistor_kB": "constante de Boltzmann",
+        "transistor_T": "température, 300",
+        "transistor_q": "charge de l’électron",
+        "transistor_E": "énergie",
+        "transistor_C": "capacité de deux grilles, 40 pF"
+      }
+    }
+  }
+}

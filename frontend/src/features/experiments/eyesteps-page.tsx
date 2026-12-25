@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/eyesteps";
 import { ExhibitFrame } from "./exhibit-frame";
 import { EyestepsComputed, EyestepsModel, EyestepsTrick } from "./eyesteps-sections";
 import { ClimbView, degreesOf, PairView } from "./eyesteps-views";
@@ -84,6 +85,7 @@ export function EyestepsPage() {
   return (
     <ExhibitFrame
       exhibit="eyesteps"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.eyesteps.at.strips")}</p>

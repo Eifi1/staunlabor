@@ -9,7 +9,7 @@ breath of 400 cm³; for the half litre usual today the reckoning gives one and a
 worked by hand from the sea's volume, and its text says what the quotation has.
 
 The page draws the browser port (``simulate/breath.ts``), held to this engine by
-``engine-cases.json``. The expected values are the sources' numbers or their formulas worked
+``simulate/cases``. The expected values are the sources' numbers or their formulas worked
 by hand, never the engine's.
 """
 

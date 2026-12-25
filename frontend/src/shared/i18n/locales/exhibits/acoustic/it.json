@@ -1,0 +1,200 @@
+{
+  "experiments": {
+    "acoustic": {
+      "at": {
+        "arrays": "Due matrici di piccoli altoparlanti stanno una di fronte all’altra, una sopra e una sotto. Entrambe emettono lo stesso suono di 40 kHz, troppo acuto per essere udito.",
+        "beads": "Con una pinzetta si mettono piccole palline di polistirolo espanso nello spazio tra le due. Restano ferme nell’aria, una sopra l’altra, a distanze uguali di 4,3 mm, mezza lunghezza d’onda.",
+        "quieter": "Se abbassate il suono, scendono un poco e alla fine cadono. Una goccia d’acqua richiede molto più suono di una pallina di polistirolo; quanto sia grande una pallina piccola, invece, non conta."
+      },
+      "view_scene": "La colonna tra le due matrici di altoparlanti con l’onda stazionaria e le palline, accanto l’energia di una pallina",
+      "view_trick": "La spinta del suono attorno a un nodo e il peso delle palline",
+      "play": {
+        "title": "Più forte, più piano, più pesante",
+        "hint": "Regolate il livello, il suono, la pallina e l’aria. «Quanto basta» imposta il livello più basso che sostiene ancora la pallina.",
+        "enough": "Quanto basta",
+        "material": "Pallina di",
+        "materials": {
+          "eps": "Polistirolo espanso (21,5 kg/m³)",
+          "water": "Acqua (1000 kg/m³)",
+          "sugar": "Zucchero (1500 kg/m³)",
+          "silica": "Silice fusa (2200 kg/m³)",
+          "iridium": "Iridio (22 560 kg/m³)"
+        },
+        "level": "Livello",
+        "level_hint": "Quanto è forte il suono nei punti rumorosi dell’onda. 150 dB, come all’inizio, è forte come un motore a reazione a 1 m, solo troppo acuto per essere udito.",
+        "frequency": "Suono",
+        "frequency_hint": "La frequenza di entrambe le matrici. TinyLev lavora a 40 kHz, la frequenza della maggior parte dei piccoli trasduttori a ultrasuoni. Più il suono è acuto, più i nodi sono vicini.",
+        "diameter": "Diametro della pallina",
+        "diameter_hint": "Il calcolo di Gor'kov vale fino a un raggio di un decimo della lunghezza d’onda, a 40 kHz fino a 1,7 mm di diametro. Più larga di mezza lunghezza d’onda, una pallina non entra tra due punti rumorosi.",
+        "temp": "Temperatura dell’aria",
+        "temp_hint": "Nell’aria calda il suono corre più veloce e la lunghezza d’onda cresce: a 40 kHz da 8,28 mm a 0 °C a 8,87 mm a 40 °C.",
+        "caption": "In scala, di lato: sopra e sotto le matrici di altoparlanti, a 40 mm di distanza; in mezzo, quanto oscilla la pressione (banda) e come oscilla ora (linea, molto rallentata); tratteggiati i nodi. A destra l’energia di una pallina alla stessa altezza: resta nelle sue conche.",
+        "energy": "Energia della pallina",
+        "energy_axis": "più alta →",
+        "spacing_short": "λ/2 =",
+        "amplitude": "Pressione nei punti rumorosi",
+        "threshold": "Necessario per restare sospesa",
+        "threshold_note": "{{pa}} Pa",
+        "carry": "Forza portante su peso",
+        "wavelength": "Lunghezza d’onda",
+        "sag": "Sotto il nodo",
+        "trap": "Oscilla a",
+        "weight": "Peso senza spinta dell’aria",
+        "share": "Raggio su lunghezza d’onda",
+        "share_note": "Gor'kov vale fino a 0,1",
+        "falls_note": "cade",
+        "status": {
+          "floats": "{{n}} palline restano sospese, ciascuna {{sag}} µm sotto un nodo e a {{spacing}} mm l’una sopra l’altra. Il suono potrebbe sostenere {{carry}} volte il loro peso.",
+          "falls": "Troppo piano: il suono sostiene al massimo il {{share}} % del peso, e le palline cadono. Da {{db}} dB restano sospese.",
+          "too_big": "Troppo grande: una pallina di {{d}} mm è più larga di mezza lunghezza d’onda, {{half}} mm, e non entra tra due punti rumorosi. Cade.",
+          "rough": "Il suo raggio supera un decimo della lunghezza d’onda: qui il calcolo di Gor'kov vale solo in modo approssimato."
+        }
+      },
+      "trick": {
+        "caption": "La spinta del suono sulla pallina di polistirolo di 1 mm a 150 dB attorno a un nodo (tratteggiato): sotto verso l’alto, sopra verso il basso, massima a un ottavo di lunghezza d’onda. Dove eguaglia il peso, la pallina resta sospesa (punto); il peso di una goccia d’acqua non lo raggiunge da nessuna parte.",
+        "axis_push": "Spinta verso l’alto",
+        "node": "nodo",
+        "eighth": "λ/8",
+        "below": "← sotto",
+        "above": "sopra →",
+        "foam_line": "Polistirolo",
+        "water_line": "Acqua"
+      },
+      "model": {
+        "intro": "Due matrici di piccoli altoparlanti emettono lo stesso suono l’una verso l’altra. Le loro onde si attraversano e si sommano in un’onda stazionaria: in alcuni punti la pressione oscilla molto, in altri per nulla. Una piccola pallina lo sente come una spinta verso il punto tranquillo più vicino.",
+        "wave": "L’onda stazionaria tra le matrici: la pressione oscilla con la frequenza del suono, di più al centro e per nulla nei nodi, a un quarto di lunghezza d’onda da esso e poi ogni mezza lunghezza d’onda. La velocità del suono dipende solo dalla temperatura dell’aria.",
+        "wave_numbers": "A 20 °C il suono corre a 343,2 m/s; a 40 kHz una lunghezza d’onda è lunga 8,58 mm e i nodi distano 4,29 mm. A 25 °C sono 8,65 mm, come indica TinyLev.",
+        "level": "Il livello in decibel misura la pressione efficace nei punti rumorosi, la sua ampiezza divisa per √2, rispetto a 20 µPa, la soglia dell’udito.",
+        "level_numbers": "150 dB sono 894 Pa di ampiezza e 632 Pa efficaci: forte come un motore a reazione a 1 m, che Wikipedia indica con 630 Pa e 150 dB – solo che 40 kHz non si sentono.",
+        "potential_intro": "Dove la pressione oscilla molto, l’energia di una pallina è alta; dove l’aria scorre molto avanti e indietro, è bassa. Gor'kov (1962) riunì le due cose in un’espressione che dipende solo dalla pressione e dal flusso nel punto della pallina, finché essa è molto più piccola della lunghezza d’onda.",
+        "potential": "L’energia di Gor'kov di una piccola pallina di raggio a: l’oscillazione della pressione la alza, il flusso dell’aria la abbassa. f₁ dice quanto la pallina è più rigida dell’aria (1 per una pallina solida), f₂ quanto è più densa.",
+        "force": "La spinta è la pendenza di questa energia. Nell’onda stazionaria punta da entrambi i lati verso il nodo più vicino, oscilla con sin(2kz) il doppio delle volte della pressione ed è massima a un ottavo di lunghezza d’onda dal nodo.",
+        "force_numbers": "Per la pallina di polistirolo di 1 mm a 150 dB, Φ = 0,79, quasi il 5 % in meno dei 5/6 di una pallina densa, perché è solo 18 volte più densa dell’aria. Il suono la spinge con al massimo 1,29 µN; la sua massa è di 11,3 µg, il suo peso senza la spinta dell’aria 0,104 µN.",
+        "sag": "Il peso tira la pallina sotto il suo nodo finché la spinta è altrettanto grande. Più in basso di un ottavo di lunghezza d’onda non può andare: lì la spinta è massima, e se lì è troppo debole, la pallina cade.",
+        "sag_numbers": "A 150 dB la pallina di polistirolo pende 55 µm sotto il suo nodo; il suono potrebbe sostenere 12,3 volte il suo peso. A 40 kHz il limite è 1,07 mm sotto il nodo.",
+        "threshold": "Il suono più debole che sostiene una pallina: spinta e peso crescono entrambi con il suo volume, perciò il diametro non compare.",
+        "threshold_numbers": "A 40 kHz il polistirolo richiede 255 Pa (139,1 dB), una goccia d’acqua 1743 Pa (155,8 dB), la silice fusa 2586 Pa (159,2 dB) e l’iridio 8281 Pa (169,3 dB). Più il suono è acuto, meno ne serve: il polistirolo a 100 kHz 135,1 dB, a 20 kHz 142,1 dB.",
+        "tremble": "Spinta fuori dal suo posto, la pallina oscilla attorno come una massa su una molla. La molla è la pendenza della spinta in quel punto; più in basso pende la pallina, più è morbida.",
+        "tremble_numbers": "A 150 dB la pallina di polistirolo oscilla 65 volte al secondo, una goccia d’acqua a 160 dB 30 volte, 266 µm sotto il suo nodo."
+      },
+      "computed": {
+        "system": "Nessun passo temporale: la pallina pende dove spinta e peso sono uguali, F_max · sin(2kδ) = W, un’unica equazione risolta con l’arcoseno. Spinta, oscilla attorno a quel posto, un moto del secondo ordine.",
+        "motion": "Il moto della pallina su e giù: la spinta del suono meno il peso. Vicino all’equilibrio è una massa su una molla di rigidezza K, che oscilla con Ω.",
+        "solved": "La pagina calcola tutto in forma chiusa: la lunghezza d’onda, la spinta massima, la posizione sotto il nodo, il livello più basso e l’oscillazione, senza seguire il moto passo per passo. L’onda è mostrata molto rallentata: nessuno schermo mostra 40 000 oscillazioni al secondo.",
+        "left_out": "Tralasciato: che l’onda di un apparecchio vero è focalizzata e più forte al centro, e le forze trasversali all’asse che tengono le palline in fila; palline con un raggio oltre un decimo della lunghezza d’onda, per le quali il calcolo di Gor'kov vale solo in modo approssimato; che una pallina ceda un poco; la viscosità dell’aria e lo smorzamento dell’oscillazione; il flusso che un suono forte mette in moto; la distorsione dell’onda a livelli alti; come le palline disturbano l’onda e l’una l’altra."
+      },
+      "sweet": {
+        "trick": "Il suono spinge sempre una pallina verso il punto tranquillo più vicino, dal basso verso l’alto e dall’alto verso il basso. Questi punti ci sono solo ogni mezza lunghezza d’onda: per questo le palline restano sospese a quella distanza, ciascuna un po’ più in basso, dove la spinta sostiene il suo peso.",
+        "numbers": "A 150 dB e 40 kHz il suono sostiene una pallina di polistirolo 12,3 volte, una goccia d’acqua della stessa grandezza solo al 26 %: cade. Perché resti sospesa servono 155,8 dB, quasi sette volte la pressione che serve al polistirolo."
+      },
+      "symbols": {
+        "p1": "oscillazione di pressione dell’onda stazionaria",
+        "p0": "ampiezza della pressione nei punti rumorosi",
+        "z": "altezza sopra il centro tra le matrici",
+        "k": "numero d’onda",
+        "omega": "pulsazione del suono, 2π·f",
+        "lambda": "lunghezza d’onda",
+        "f": "frequenza del suono",
+        "c": "velocità del suono nell’aria",
+        "gamma": "rapporto delle capacità termiche dell’aria, 1,4",
+        "R": "costante dei gas",
+        "M": "massa molare dell’aria",
+        "T": "temperatura dell’aria",
+        "L": "livello",
+        "U": "energia di Gor'kov della pallina",
+        "a": "raggio della pallina",
+        "means": "medie del quadrato della pressione e del quadrato del flusso su un’oscillazione",
+        "rho0": "densità dell’aria",
+        "kappa": "comprimibilità della pallina e dell’aria",
+        "rhotilde": "densità della pallina su quella dell’aria",
+        "f12": "quote della pressione e del flusso",
+        "F": "spinta del suono sulla pallina, contata verso l’alto",
+        "Phi": "fattore di contrasto",
+        "Eac": "densità di energia dell’onda",
+        "W": "peso della pallina senza la spinta dell’aria",
+        "rhop": "densità della pallina",
+        "V": "volume della pallina",
+        "g": "accelerazione di gravità",
+        "delta": "distanza della pallina sotto il suo nodo",
+        "Fmax": "spinta massima, a un ottavo di lunghezza d’onda dal nodo",
+        "pmin": "ampiezza minima che sostiene la pallina",
+        "Omega": "pulsazione con cui oscilla la pallina",
+        "K": "rigidezza della molla che forma il suono",
+        "m": "massa della pallina",
+        "zn": "altezza del nodo",
+        "epsilon": "spostamento dall’equilibrio"
+      }
+    },
+    "checks": {
+      "cases": {
+        "acoustic": {
+          "spacing": {
+            "title": "TinyLev a 25 °C: palline a 4,33 mm",
+            "setting": "Il suono di 40 kHz nell’aria a 25 °C; la pallina di polistirolo di 1 mm a 150 dB.",
+            "reads": "La velocità del suono nell’aria secca come gas ideale con γ = 1,4; i nodi dell’onda stazionaria a un quarto di lunghezza d’onda dal punto rumoroso e poi ogni mezza lunghezza d’onda, le palline ciascuna alla stessa distanza sotto.",
+            "why": "Verifica la distanza tra le palline, la domanda della pagina. A mano: √(1,4 · 287,055 · 298,15 K) = 346,15 m/s, diviso per 2 · 40 kHz dà 4,327 mm; gli 8,65 mm di TinyLev dimezzati sono 4,33 mm."
+          },
+          "review": {
+            "title": "Una goccia d’acqua a 20 kHz: 2466 Pa",
+            "setting": "Una goccia d’acqua (1000 kg/m³) di 1 mm, il suono a 20 kHz, l’aria a 20 °C.",
+            "reads": "La pressione minima alla quale la spinta del suono sostiene il peso di una piccola sfera densa; il suo raggio si semplifica.",
+            "why": "Verifica il suono più debole che sostiene una goccia d’acqua. A mano con l’aria della pagina: 2465,7 Pa. La rassegna usa 343 m/s e 1,2 kg/m³ e ottiene 2458 Pa, i suoi «≈2460 Pa». La pagina aggiunge la spinta dell’aria e f₂ = 0,998; insieme fanno 6 centomillesimi."
+          },
+          "push": {
+            "title": "La spinta massima sulla pallina di polistirolo: 1,285 µN",
+            "setting": "La pallina di polistirolo di 1 mm a 150 dB e 40 kHz, l’aria a 20 °C.",
+            "reads": "Il potenziale di Gor'kov di una piccola pallina, qui nell’onda stazionaria piana; la spinta è la sua pendenza negativa.",
+            "why": "Verifica la spinta che tiene le palline, e il fattore di contrasto di una pallina leggera. A mano: il potenziale di Bruus con f₁ = 1 e f₂ = 0,918, derivato numericamente a un ottavo di lunghezza d’onda sotto il nodo, dà 1,285 µN."
+          },
+          "sag": {
+            "title": "Una goccia d’acqua a 170 dB: 25,9 µm sotto il nodo",
+            "setting": "Una goccia d’acqua di 1 mm a 170 dB e 40 kHz, l’aria a 20 °C.",
+            "reads": "Vicino al nodo il suono agisce come una molla di rigidezza K; il peso la allunga di mg/K.",
+            "why": "Verifica quanto pende una pallina sotto il suo nodo. A mano: 4 · 1,204 · 1000 · 343,23² · 9,807 / (5 · 732,2² · 8944²) = 25,9 µm. La pagina usa l’arcoseno al posto della molla, e la spinta dell’aria e il contrasto; si scosta di 1,2 decimillesimi."
+          },
+          "tremble": {
+            "title": "La silice fusa a 170 dB oscilla a 66 Hz",
+            "setting": "Una pallina di silice fusa (2200 kg/m³) di 1 mm a 170 dB e 40 kHz, l’aria a 20 °C.",
+            "reads": "Senza smorzamento una sfera spinta oscilla attorno al nodo come un oscillatore armonico, e la sua frequenza cresce con l’ampiezza della pressione.",
+            "why": "Verifica l’oscillazione della pallina. A mano: √(5 · 732,2² · 8944² / (4 · 1,204 · 2200 · 343,23²)) / 2π = 66,0 Hz. La pallina della pagina pende 57 µm sotto il nodo, dove la molla è più morbida; oscilla a 65,8 Hz, lo 0,2 % in meno."
+          },
+          "edge": {
+            "title": "Sostenuta appena: un ottavo di lunghezza d’onda sotto il nodo",
+            "setting": "La pallina di polistirolo di 1 mm a 40 kHz, il livello un milionesimo di decibel sopra il più basso che la sostiene, 139,09 dB.",
+            "reads": "Sotto il nodo la spinta cresce come sin(2kδ) ed è massima a 2kδ = π/2; se lì eguaglia appena il peso, la pallina pende lì.",
+            "why": "Verifica il limite al quale le palline cadono. A mano: 343,23 m/s / (8 · 40 kHz) = 1,073 mm; un milionesimo di decibel sopra, la pallina pende lo 0,04 % più in alto.",
+            "step": "Nessuna fonte nomina l’ottavo di lunghezza d’onda. La spinta di Bruus 4πΦka³E_ac·sin(2kz) è massima dove sin(2kδ) = 1, cioè a δ = π/(4k) = λ/8; più debole non sostiene il peso da nessuna parte."
+          }
+        }
+      },
+      "symbols": {
+        "acoustic_lambda": "lunghezza d’onda",
+        "acoustic_c": "velocità del suono nell’aria",
+        "acoustic_f": "frequenza del suono",
+        "acoustic_gamma": "rapporto delle capacità termiche",
+        "acoustic_Rstar": "costante specifica dei gas dell’aria, R/M",
+        "acoustic_T": "temperatura dell’aria",
+        "acoustic_zn": "altezza dell’n-esimo nodo",
+        "acoustic_pmin": "ampiezza di pressione minima che sostiene la sfera",
+        "acoustic_rho0": "densità dell’aria",
+        "acoustic_rhop": "densità della sfera",
+        "acoustic_g": "accelerazione di gravità",
+        "acoustic_k": "numero d’onda",
+        "acoustic_U": "potenziale della forza di radiazione acustica",
+        "acoustic_a": "raggio della sfera",
+        "acoustic_f12": "coefficienti di monopolo e di dipolo",
+        "acoustic_kappa0": "comprimibilità dell’aria, 1/(ρ₀c₀²)",
+        "acoustic_means": "medie temporali del quadrato della pressione e della velocità dell’onda incidente",
+        "acoustic_F": "forza di radiazione acustica",
+        "acoustic_Phi": "fattore di contrasto",
+        "acoustic_Eac": "densità di energia dell’onda",
+        "acoustic_dz": "distanza della sfera sotto il nodo",
+        "acoustic_mK": "massa della sfera e rigidezza della molla acustica",
+        "acoustic_Omega": "pulsazione dell’oscillazione",
+        "acoustic_pa": "ampiezza della pressione",
+        "acoustic_delta": "distanza sotto il nodo",
+        "acoustic_WF": "peso su spinta massima"
+      }
+    }
+  }
+}

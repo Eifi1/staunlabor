@@ -9,7 +9,7 @@ hold. Mayor and Queloz's paper of 1995 stands behind a paywall and was not read;
 names no star's mass; with one sun's, Trifonov's equation gives just its 0.47.
 
 There is no time loop: the page draws the browser port (``simulate/wobble.ts``), held to
-this engine by ``engine-cases.json``. The expected values are the sources' numbers, or worked
+this engine by ``simulate/cases``. The expected values are the sources' numbers, or worked
 by hand from them, never the engine's functions.
 """
 

@@ -1,0 +1,202 @@
+{
+  "experiments": {
+    "benford": {
+      "view_digits": "I numeri della lista come punti su un regolo logaritmico da 1 a 10 e, sotto, la quota di ogni cifra come barra accanto alla legge",
+      "at": {
+        "table": "Su uno schermo ci sono lunghe liste: le popolazioni dei 237 paesi del mondo, le 355 costanti della fisica, le potenze di due, i numeri civici di una via.",
+        "count": "Conti con quale cifra cominciano i numeri. Ci si aspetterebbe che ognuna delle nove cifre stia davanti altrettanto spesso. Eppure quasi un numero su tre comincia con 1, e appena uno su venti con 9.",
+        "history": "L’astronomo Simon Newcomb lo notò nel 1881 dalle prime pagine consumate delle sue tavole dei logaritmi. Nel 1938 il fisico Frank Benford contò 20 229 numeri presi da venti fonti."
+      },
+      "play": {
+        "title": "Contare le prime cifre",
+        "hint": "Scelga una lista. In alto ogni numero è un punto su un regolo da 1 a 10, in basso la quota di ogni cifra accanto alla legge. Converta i numeri in un’altra unità, o conti la seconda cifra.",
+        "list": "Lista",
+        "lists": {
+          "countries": "Popolazione di 237 paesi (ONU, 2023)",
+          "constants": "355 costanti della natura (CODATA 2022)",
+          "benford": "Le 20 tabelle di Benford (1938)",
+          "powers": "Potenze di due 1, 2, 4, 8 …",
+          "houses": "Numeri civici di una via",
+          "stick": "Un bastone, spezzato più volte"
+        },
+        "group": "Tabella di Benford",
+        "place": "Cifra contata",
+        "first": "Prima",
+        "second": "Seconda",
+        "powers": "Potenze di due",
+        "powers_hint": "Si contano da 2⁰ a 2ⁿ⁻¹. Delle prime 96, 29 cominciano con 1.",
+        "houses": "Case nella via",
+        "houses_hint": "I numeri civici da 1 a N. Con 999 case un numero su nove comincia con 1, con 1999 più di uno su due.",
+        "breaks": "Rotture per bastone",
+        "breaks_hint": "Mille bastoni di un metro, ognuno spezzato tante volte in un punto a caso; ogni volta se ne tiene un pezzo.",
+        "factor": "Tutti i numeri per",
+        "factor_hint": "Come in un’altra unità: da metri a piedi è per 3,28084. Dopo un fattore 10 le cifre si ripetono.",
+        "new_sticks": "Spezzare nuovi bastoni",
+        "caption": "In alto ogni numero come punto su un regolo logaritmico da 1 a 10: la fascia di una cifra è larga quanto la sua quota secondo la legge. In basso la quota di ogni prima cifra (barre) e la legge (tratti).",
+        "caption_second": "In alto ogni numero come punto sul regolo logaritmico, con i decimi di ogni prima cifra come tacche. In basso la quota di ogni seconda cifra (barre) e la legge (tratti).",
+        "caption_exact": "Tratteggiate, le quote esatte per un bastone spezzato altrettante volte.",
+        "shares_only": "Benford diede solo quote, non i numeri stessi.",
+        "verdict": {
+          "mean": "La media di Benford sulle sue 20 tabelle: una media di quote, nessun test possibile.",
+          "fits": "Compatibile con la legge: {{numbers}} numeri, χ² = {{chi2}} resta sotto la soglia di {{limit}}. Numeri che seguono la legge se ne scostano tanto nel {{chance}} % dei casi.",
+          "strays": "Non compatibile: {{numbers}} numeri, χ² = {{chi2}} supera la soglia di {{limit}}. Numeri che seguono la legge se ne scostano tanto solo nel {{chance}} % dei casi.",
+          "far": "Lontano dalla legge: {{numbers}} numeri, χ² = {{chi2}} supera di molto la soglia di {{limit}}. Numeri che seguono la legge se ne scostano tanto in meno di un caso su mille."
+        },
+        "figures": {
+          "numbers": "Numeri contati",
+          "share": "Quota di {{digit}} (legge {{law}} %)",
+          "exact": "Esatta, spezzato {{breaks}}×: quota di {{digit}}",
+          "chi2": "χ²",
+          "limit": "Soglia al 5 %",
+          "p": "Probabilità di scostarsi tanto"
+        }
+      },
+      "groups": {
+        "A": "A · Superfici di fiumi (335)",
+        "B": "B · Popolazioni, USA (3259)",
+        "C": "C · Costanti fisiche (104)",
+        "D": "D · Notizie di giornale (100)",
+        "E": "E · Calori specifici (1389)",
+        "F": "F · Perdita di pressione in una corrente d’aria (703)",
+        "G": "G · Perdita di potenza in una corrente d’aria (690)",
+        "H": "H · Pesi molecolari (1800)",
+        "I": "I · Portate di fiumi (159)",
+        "J": "J · Pesi atomici (91)",
+        "K": "K · n⁻¹, √n … (5000)",
+        "L": "L · Dati di progetto di generatori (560)",
+        "M": "M · Reader’s Digest (308)",
+        "N": "N · Dati di costo, calcestruzzo (741)",
+        "O": "O · Tensioni di raggi X (707)",
+        "P": "P · American League 1936 (1458)",
+        "Q": "Q · Radiazione di corpo nero (1165)",
+        "R": "R · Indirizzi stradali (342)",
+        "S": "S · n¹, n² … n! (900)",
+        "T": "T · Tassi di mortalità (418)",
+        "mean": "Media delle 20 tabelle"
+      },
+      "model": {
+        "intro": "Ogni numero si scrive s · 10ⁿ con s tra 1 e 10: le sue cifre stanno in s, la potenza di dieci dice solo dove va la virgola. Su un regolo logaritmico il tratto da 1 a 2 occupa già il 30,1 % della decade, quello da 9 a 10 solo il 4,6 %. Newcomb scriveva nel 1881: tutte le mantisse dei logaritmi sono ugualmente probabili.",
+        "first": "La quota della prima cifra d è la larghezza della sua fascia sul regolo logaritmico: 30,1 % di uni, 17,6 % di due, fino al 4,6 % di nove, 6,6 volte meno degli uni. Newcomb diede esattamente questa tabella a quattro decimali nel 1881, Benford la stessa formula nel 1938.",
+        "ruler": "Un numero comincia con d quando il suo logaritmo senza la parte intera sta tra log₁₀ d e log₁₀(d + 1). La pagina però legge le cifre come una persona, dal numero scritto, a 15 cifre: 9,999999999999998 vi è scritto 10,0000000000000 e comincia con 1, benché il suo logaritmo sia sotto 1.",
+        "second_intro": "Anche la seconda cifra segue il regolo: la fascia di ogni prima cifra si divide in dieci pezzi che si stringono verso destra.",
+        "second": "La quota della seconda cifra b è la somma dei suoi pezzi sotto tutte le nove prime cifre: 12,0 % di zeri, 8,5 % di nove. È distribuita molto più uniformemente della prima; Newcomb diede anche questa.",
+        "unit_intro": "Perché proprio questo regolo? Una lunghezza in metri o in piedi, un prezzo in franchi o in euro: una legge delle prime cifre valida in ogni unità non può cambiare quando tutti i numeri si moltiplicano per lo stesso fattore c.",
+        "unit": "Moltiplicare per c sposta ogni logaritmo di log₁₀ c. Solo una distribuzione ugualmente densa lungo tutto il regolo resta la stessa a ogni spostamento. Hill (1995) lo enuncia come teorema: una legge delle cifre non dipende dall’unità se e solo se è quella logaritmica.",
+        "houses": "I numeri civici invece non hanno unità, e la loro quota di uni oscilla con la lunghezza della via: con 999 case un numero su nove comincia con 1, con 1999 sono 1111, il 55,6 %, quasi 5/9. Hill cita proprio questa oscillazione tra 1/9 e 5/9.",
+        "stick_intro": "Da dove vengono liste distribuite uniformemente su molte potenze di dieci? Dai prodotti: un bastone di un metro si spezza in un punto a caso e se ne tiene un pezzo, che si spezza di nuovo, e così via. La sua lunghezza è il prodotto delle quote tenute, il suo logaritmo una somma che si allarga a ogni rottura.",
+        "stick": "Spezzata una volta, la lunghezza è uniforme e ogni cifra sta davanti in 1/9 dei casi. Il logaritmo di k quote ha una distribuzione gamma: spezzati due volte, il 24,1 % dei bastoni comincia con 1, tre volte il 30,07 %, dieci volte il 30,10 %, come vuole la legge.",
+        "test_intro": "Se una lista segue la legge lo decide un test, perché anche numeri che la seguono esattamente se ne scostano per caso in una lista finita.",
+        "test": "Il χ² di Pearson somma gli scarti delle quote, pesati con il numero N dei numeri. Con otto gradi di libertà per la prima cifra la soglia è 15,51: oltre si arriva per caso solo nel 5 % dei casi. I 237 paesi restano sotto con 10,33, le 3259 popolazioni di Benford sono molto sopra con 118,6, benché il 33,9 % di uni sembri vicino alla legge: più numeri, più fine il test.",
+        "fraud": "Chi controlla contabilità o risultati elettorali lo usa per cercare liste sospette. Ma uno scarto non è una prova: anche una lista onesta fallisce nel 5 % dei casi, come le seconde cifre dei paesi con 18,05 sopra 16,92. E molte liste non seguono affatto la legge, come i numeri civici o i prezzi fissati dalle persone."
+      },
+      "computed": {
+        "system": "La pagina riconta ogni lista appena Lei cambia qualcosa: ogni numero viene moltiplicato per il fattore, scritto a 15 cifre e ne viene contata la prima o la seconda cifra. Per il bastone calcola inoltre le quote esatte, per il test la probabilità del χ².",
+        "exact": "Le quote esatte del bastone spezzato (derivato): −ln L ha una distribuzione gamma, e le fasce di una cifra si ripetono in ogni decade. La pagina somma le probabilità G sulle decadi finché resta meno di 10⁻¹⁸.",
+        "chance": "La probabilità del χ² è la funzione gamma incompleta superiore regolarizzata: come serie sotto h + 1, come frazione continua sopra, con Γ esatta, poiché h è intero o mezzo intero. La soglia al 5 % la pagina la cerca per bisezione: 15,51 per la prima cifra, 16,92 per la seconda.",
+        "draw": "I bastoni li spezza Mulberry32, un generatore di numeri casuali su interi a 32 bit che nel browser dà gli stessi bit che in Python. Ogni bastone ha 50 numeri casuali suoi: una rottura in più accorcia quindi soltanto ogni bastone.",
+        "left_out": "Non calcolato: liste con un minimo o un massimo, che rompono la legge; arrotondamenti; test per liste piccole, come quello di Kolmogorov e Smirnov. La tabella di Benford è come lui la stampò: la media delle sue righe dà 12,3 % di tre e 4,8 % di nove dove lui stampò 12,4 e 4,7."
+      },
+      "sweet": {
+        "trick": "La legge non misura i numeri, ma i loro logaritmi. Dove i numeri si distribuiscono uniformemente su molte potenze di dieci, il 30,1 % cade nella larga fascia dell’uno. E solo questa distribuzione sopravvive a un cambio di unità: sposta tutto lungo il regolo, e una distribuzione uniforme resta uniforme.",
+        "numbers": "Converta la lista in un’altra unità: le popolazioni restano tra il 22,8 e il 37,1 % di uni con qualunque fattore, tanto quanto 237 numeri si scostano per caso. Un bastone spezzato una volta salta dall’11,1 % in metri al 55,6 % in mezzi metri; più è spezzato, più la curva si calma."
+      },
+      "trick": {
+        "law": "Legge",
+        "countries": "Paesi",
+        "stick": "Bastone, spezzato {{breaks}}×",
+        "axis_ones": "Quota di uni (%)",
+        "axis_factor": "Fattore (tutti i numeri per)",
+        "caption": "La quota di uni quando tutti i numeri si moltiplicano per un fattore da 1 a 10: piatta solo per la legge."
+      },
+      "symbols": {
+        "P": "quota dei numeri con prima cifra d",
+        "d": "prima cifra, da 1 a 9",
+        "x": "un numero della lista",
+        "s": "il suo significando: le cifre, con la virgola dopo la prima",
+        "n": "numero intero, la potenza di dieci",
+        "D1": "prima cifra di x",
+        "P2": "quota dei numeri con seconda cifra b",
+        "a": "prima cifra, da 1 a 9",
+        "b": "seconda cifra, da 0 a 9",
+        "c": "fattore per cui si moltiplicano tutti i numeri: un’altra unità",
+        "t": "posizione sul regolo, da 1 a 10",
+        "fN": "quota dei numeri da 1 a N che cominciano con 1",
+        "N": "case nella via",
+        "k_houses": "numero intero",
+        "L": "lunghezza del bastone dopo k rotture",
+        "U": "quota tenuta alla j-esima rottura, uniforme tra 0 e 1",
+        "k": "numero di rotture",
+        "y": "soglia per −ln L_k",
+        "chi2": "statistica di test di Pearson",
+        "N_numbers": "quantità di numeri contati",
+        "phat": "quota contata della cifra d",
+        "p": "probabilità che numeri che seguono la legge se ne scostino almeno tanto",
+        "f": "gradi di libertà: numero delle cifre meno uno",
+        "G": "probabilità che −ln L superi y",
+        "gamma": "spostamento dovuto al fattore: log₁₀ c senza la parte intera",
+        "j": "numero della decade",
+        "Q": "funzione gamma incompleta superiore regolarizzata",
+        "h": "metà dei gradi di libertà",
+        "z": "metà del χ²",
+        "Gamma": "funzione gamma",
+        "Lr": "lunghezza del bastone r",
+        "u": "numero casuale i di Mulberry32",
+        "r": "numero del bastone, da 0 a 999"
+      }
+    },
+    "checks": {
+      "cases": {
+        "benford": {
+          "nine": {
+            "title": "Un nove davanti: 4,58 %",
+            "setting": "La lista dei paesi, prima cifra.",
+            "reads": "Newcomb: tutte le mantisse dei logaritmi sono ugualmente probabili; la sua tabella dà 0,0458 per un 9 iniziale. Benford: 0,047 osservato, confrontato con log 10/9 = 0,046; F_a = log((a + 1)/a).",
+            "why": "Verifica la legge della pagina nel punto più stretto del regolo: la fascia da 9 a 10, calcolata con i logaritmi naturali, 0,045757."
+          },
+          "second": {
+            "title": "Lo zero come seconda cifra: 11,97 %",
+            "setting": "La lista dei paesi, seconda cifra.",
+            "reads": "Newcomb dà 0,1197 per uno 0 al secondo posto. Hill, equazione (2): Prob(seconda cifra significativa = d) = Σ_{k=1}^{9} log₁₀(1 + (10k + d)⁻¹).",
+            "why": "Verifica la legge della seconda cifra: i nove pezzi da a,0 ad a,1 sul regolo, calcolati uno per uno e sommati, 0,119679."
+          },
+          "powers": {
+            "title": "96 potenze di due: 29 con un 1",
+            "setting": "Le potenze di due da 2⁰ a 2⁹⁵.",
+            "reads": "Wikipedia: le prime 96 cifre iniziali di 2ⁿ (1, 2, 4, 8, 1, 3, 6, 1, …) seguono la legge più da vicino delle successioni casuali; 29 di esse sono un 1, il 30,2 %.",
+            "why": "Verifica come la pagina legge le cifre: contato a mano in numeri interi, 29; una potenza letta male darebbe 28 o 30."
+          },
+          "houses": {
+            "title": "Numeri civici da 1 a 1999: quasi 5/9",
+            "setting": "Una via di 1999 case.",
+            "reads": "Hill: la quota degli interi con prima cifra 1 non ha limite; oscilla di continuo tra 1/9 e 5/9.",
+            "why": "Verifica il conteggio della pagina a un capo dell’oscillazione: 1 + 10 + 100 + 1000 = 1111 numeri su 1999 cominciano con 1, lo 0,04 % sopra 5/9; è ammesso un millesimo."
+          },
+          "two_breaks": {
+            "title": "Spezzato due volte: 24,13 % di uni",
+            "setting": "Mille bastoni, ognuno spezzato due volte.",
+            "reads": "Wikipedia: il prodotto di due numeri uniformi su [0, 1] ha la funzione di ripartizione F(z) = z − z log z; il prodotto di n di essi ha una distribuzione gamma in −log z.",
+            "why": "Verifica le quote esatte del bastone, che la pagina calcola con la distribuzione gamma, contro la funzione di ripartizione del prodotto: 0,241348.",
+            "step": "Nessuna fonte conta le prime cifre del prodotto. Il passo: la lunghezza comincia con 1 quando sta tra 10⁻ⁿ e 2 · 10⁻ⁿ metri, cioè F(2 · 10⁻ⁿ) − F(10⁻ⁿ), sommato su ogni n."
+          },
+          "limit": {
+            "title": "La soglia del test: 15,51",
+            "setting": "La lista dei paesi, prima cifra: otto gradi di libertà.",
+            "reads": "Wikipedia, la tabella dei valori del χ² secondo Fisher e Yates: 15,51 a 8 gradi di libertà per p = 0,05.",
+            "why": "Verifica la soglia con cui giudica la pagina: la bisezione sulla sua probabilità del χ² dà 15,5073; la tabella ha due decimali, è ammesso mezzo centesimo."
+          }
+        }
+      },
+      "symbols": {
+        "benford_P": "quota dei numeri con prima cifra d",
+        "benford_P2": "quota dei numeri con seconda cifra b",
+        "benford_a": "prima cifra, da 1 a 9",
+        "benford_D1": "prima cifra del numero x",
+        "benford_n": "esponente della potenza di due",
+        "benford_fN": "quota dei numeri civici da 1 a N che cominciano con 1",
+        "benford_F": "probabilità che il bastone spezzato due volte sia lungo al più z",
+        "benford_z": "lunghezza del bastone",
+        "benford_chi8": "χ² con otto gradi di libertà"
+      }
+    }
+  }
+}

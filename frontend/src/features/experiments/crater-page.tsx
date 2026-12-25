@@ -10,6 +10,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
 import { CraterComputed, CraterModel, CraterTrick } from "./crater-sections";
 import { CraterView, FILM_S, lengthText, WidthChart } from "./crater-views";
+import { CHECKS } from "./checks/crater";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { PreviewPending, type PreviewProps } from "./preview-mode";
@@ -70,6 +71,7 @@ export function CraterPage() {
   return (
     <ExhibitFrame
       exhibit="crater"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.crater.at.stone")}</p>

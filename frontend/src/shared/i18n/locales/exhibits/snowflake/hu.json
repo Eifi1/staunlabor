@@ -1,0 +1,148 @@
+{
+  "experiments": {
+    "snowflake": {
+      "at": {
+        "flake": "Hópehely a sötét kabátujjon: néha hatkarú csillag, néha apró lapka, többnyire valami szabálytalan. Esés közben nőtt, a levegő vízgőzéből.",
+        "play": "Itt egyetlen jégszemből nő egy, sejtről sejtre. Változtassa meg útközben az időjárást, és nézze meg, hol látszik meg rajta utána."
+      },
+      "view_flake": "Hatszögű sejtekből álló hópehely nedves levegőben, felülről",
+      "view_reach": "Meddig érnek a pehely karjai és a köztük lévő hézagok, lépésről lépésre",
+      "view_corner": "Hatszögű jéglapka, és hogy mennyi párát kap egy oldalának minden sejtje",
+      "chart": {
+        "axis_reach": "Sejtek a középtől",
+        "axis_steps": "Lépések",
+        "tips": "karvégek",
+        "between": "a karok között",
+        "hexagon": "hatszög oldala",
+        "caption": "Meddig ér a jég: a leghosszabb karban, és ott, ahol két kar között a legmesszebb jut. Szaggatva: itt állnának az oldalak, ha a pehely teli hatszög volna."
+      },
+      "trick": {
+        "corner": "sarok",
+        "middle": "az oldal közepe",
+        "caption": "Balra a lapka és a peremén lévő sejtek; minél nagyobb a pont, annál több a pára. Jobbra a színes oldal saroktól sarokig. A közép értéke 1."
+      },
+      "play": {
+        "title": "Növesszen hópelyhet",
+        "hint": "Változtassa meg, mennyi víz jön felülről és alulról, miközben a pehely nő: mind a hat kar egyformán felel. Azután tegye egyenetlenné a levegőt.",
+        "given": "Víz felülről és alulról",
+        "little": "kevés",
+        "some": "közepes",
+        "much": "sok",
+        "given_hint": "A jég melletti minden sejt megkapja minden lépésben. Azonnal hat; ha a pehely kész, új nő.",
+        "vapour": "Pára a levegőben",
+        "vapour_hint": "Víz a levegő minden sejtjében; az 1-es sejt jég. A változtatás új pelyhet kezd.",
+        "uneven": "Egyenetlen levegő",
+        "uneven_hint": "A levegő minden sejtje induláskor legfeljebb ennyivel tér el az átlagtól, sorsolva. A változtatás új pelyhet kezd.",
+        "finish": "A peremig",
+        "other_air": "Más levegő",
+        "steps": "Lépések",
+        "ice": "Jégsejtek",
+        "longest": "Leghosszabb kar",
+        "shortest": "Legrövidebb kar",
+        "cells": "sejt",
+        "share": "Hatszor előforduló jég",
+        "share_note": "60°-kal elforgatva is jég, mind a hat oldalon",
+        "caption": "Fehér: jég. Narancs: most fagyott meg. Kék: pára, minél világosabb, annál több. Fekete: a jég melletti, vizet gyűjtő sejtek.",
+        "status": {
+          "growing": "A pehely nő.",
+          "grain": "Egyetlen jégszem, körülötte nedves levegő.",
+          "counted": "Jégsejtek: {{ice}}, lépések: {{steps}}.",
+          "hexagon": "Teli hatszög, a sarkai {{arm}} sejtre vannak a középtől.",
+          "alike": "Mind a hat kar egyforma, és {{arm}} sejtre ér.",
+          "unlike": "A karok {{low}} és {{high}} sejt közötti távolságra érnek; a jég {{share}} %-a mind a hat oldalon egyforma.",
+          "unlike_same": "A karok mind {{arm}} sejtre érnek, de nem egyformák: a jég {{share}} %-a egyezik mind a hat oldalon.",
+          "done": "Elérte a modell peremét."
+        }
+      },
+      "model": {
+        "six": "A pehelynek azért van hat karja, mert a jégben a vízmolekulák hatszögekből álló rácsba rendeződnek. Parányi hatszögű hasábként kezdi. Ennek sarkai kinyúlnak a nedves levegőbe, több párát fognak el, mint az oldalak, és előreszaladnak: hat sarok, hat kar.",
+        "cells": "A modell, Clifford Reiter (2005) nyomán, hatszögű sejtekkel számolja ezt végig. A hatos tehát már benne van a rácsában; az, hogy karok lesznek belőle, a számítás eredménye. Minden sejtben van valamennyi víz, és minden lépésben két dolog történik. Először szétterjed a pára.",
+        "spread": "A levegő egy sejtje megtartja párájának felét, és mind a hat szomszédjától megkapja azok párájának tizenketted részét. A jég és a jég melletti sejtek nem adnak semmit.",
+        "keep": "Másodszor, a jég melletti minden sejt összegyűjti, ami hozzá érkezik, és ezenfelül egy állandó mennyiséget a sík fölül és alól. Ha elérte az 1-et, jég lett.",
+        "forms": "Ha felülről és alulról kevés jön, a levegő párája dönt, és páfrányok nőnek: 1831 jégsejt 1011 lépés után, 0,4-es pára mellett. Ha sok jön, az oldalak utolérik a sarkokat, és a csillag kiszélesedik. Egészen száraz levegőben teli hatszög marad.",
+        "alike": "Miért hasonlítanak egymásra a karok? Egyik kar sem tud a másikról. Mind a hat ugyanakkor ugyanazt az időjárást éli át, és minden változás mindegyiken ugyanazt a nyomot hagyja. Mivel minden pehely a maga útján hull át a felhőn, két nagy, elágazó pehely szinte soha nem látszik pontosan egyformának.",
+        "uneven": "A modellben kevés is elég, hogy ezt megzavarja. Ha a levegő minden sejtje induláskor legfeljebb 1 %-kal tér el, ennek az oldalnak a kisorsolt levegőjében a jégnek már csak 72 %-a egyforma mind a hat oldalon. A karok mégis majdnem egyenlő hosszúak, 47–48 sejt; az oldalágaik különböznek.",
+        "real": "Az igazi hó több ennél a modellnél. A pelyhek kevesebb mint 0,1 %-a mutatja az eszményi hatos szimmetriát. Ukichiro Nakaya 1936-ban növesztette az első mesterséges hókristályt, és megmutatta, hogyan függ az alak a hőmérséklettől és a nedvességtől: lapkák, oszlopok, tűk, csillagok. Páfrányszerű csillagok csak −15 °C körül, nagyon nedves levegőben keletkeznek; ritkán nagyobbak 10 mm-nél. A modell nem ismer hőmérsékletet és harmadik dimenziót.",
+        "others": "Hatszögek egészen más okból:"
+      },
+      "symbols": {
+        "u": "pára egy sejtben, egy jégsejt hányadaként",
+        "u_after": "a benne lévő pára a lépés után",
+        "u_six": "pára a hat szomszédos sejtben; nulla ott, ahol jég vagy jég melletti sejt van",
+        "w": "egy jég melletti sejt összegyűjtött vize; 1-től jég",
+        "w_after": "a vize a lépés után",
+        "u_rim": "az ebben a lépésben hozzá érkező pára",
+        "gamma": "víz felülről és alulról lépésenként: 0,0005, 0,01 vagy 0,05",
+        "t": "idő, lépésekben",
+        "D": "diffúziós együttható, sejtszélesség négyzete lépésenként",
+        "laplace": "mennyivel több a pára körülötte, mint itt (Laplace-operátor)"
+      },
+      "sweet": {
+        "corner": "Egy sarok körül több a levegő, mint egy oldal mellett. Egy olyan lapka körül, amelynek sarkai nyolc sejtre vannak a középtől, a modellben a sarokban lévő sejt 2,3-szer annyi párát kap, mint az oldal közepén lévő. Négy sejtnél ez 2,0-szeres, tizenhatnál 2,7-szeres: minél nagyobb a lapka, annál nagyobb az előny.",
+        "arms": "Ami előreszalad, még jobban kinyúlik a friss levegőbe, és még többet kap. Így lesznek a sarkokból karok, és ugyanígy a karokon oldalágak. Ezt a modellben csak az a víz fékezheti, amelyet a jég melletti sejtek mind egyformán kapnak: felülről és alulról."
+      },
+      "computed": {
+        "grid": "A számítás egy 60 sejt sugarú, kerek területen fut. A peremén a levegőben mindig a beállított pára van. A pehely 48 sejtnél kész, hogy a perem ne táplálja túlságosan.",
+        "diffusion": "A felezés és a tizenkettedek szabálya a diffúziós egyenlet, sejtekre és lépésekre vágva.",
+        "whole": "A vizet egy jégsejt 2⁻⁴⁰ részének egész számú többszöröseiben számoljuk. Kerekített tizedes törtekkel az összeg függhet attól, milyen sorrendben adjuk össze a szomszédokat. Akkor nem volna garantált, hogy a hat kar az utolsó sejtig egyforma; egész számokkal az.",
+        "rest": "A lapka sarkaihoz a párát nyugalomban számoljuk: akkor nem változik tovább, ha minden sejtben a szomszédok átlaga van.",
+        "sources": "A modell Reiter cikkéből való, itt az előzetes változatát olvastuk; az egyenetlen levegő és az egész számok ennek az oldalnak a hozzátételei. Li és Schaposnik (2015) újra leírja. Amit az igazi hóról mondunk, Kenneth Libbrecht „Snow Crystals” című könyvéből és a Wikipédiából származik, az eszményi pelyhek aránya John Bohannon nyomán. Libbrecht azt is írja, hogy a szabálynak, amely szerint itt a párából jég lesz, kevés köze van a megszilárdulás fizikájához.",
+        "left_out": "Kimaradt: a hőmérséklet, a pehely vastagsága, a szél és az esés, az olvadás és a párolgás, az összetapadt pelyhek. Hogy mekkora egy sejt és meddig tart egy lépés, azt a modell nem mondja meg."
+      }
+    },
+    "checks": {
+      "cases": {
+        "snowflake": {
+          "first": {
+            "title": "Az első lépés: 0,5005",
+            "setting": "Pára 0,4, kevés víz felülről és alulról, egy lépés.",
+            "reads": "Reiter, 2005: maga a sejt 1/2-del számít, a hat szomszéd mindegyike 1/12-del; a jég melletti sejtek megtartják a vizüket, és állandó mennyiséget kapnak hozzá.",
+            "why": "Mindkét szabályt ellenőrzi egy szem melletti sejten. Kézzel: három szomszédja szabad levegő, tehát 0,4 + 3 · 0,4/12 + 0,0005 = 0,5005. A legkisebb számolt vízmennyiségig pontos."
+          },
+          "plate": {
+            "title": "Száraz levegő: 331 sejtes hatszög",
+            "setting": "Nincs pára, sok víz felülről és alulról, 200 lépés.",
+            "reads": "Reiter, 2005: ha a levegőben nincs pára, de a síkon kívülről jön víz, lapkák keletkeznek, annál gyorsabban, minél több van belőle.",
+            "why": "A rácsot és a fagyást ellenőrzi. Kézzel: lépésenként 0,05-dal egy gyűrű 20 lépés után telik meg, 200 után tíz, tehát 1 + 3 · 10 · 11 = 331 sejt. Pontos."
+          },
+          "water": {
+            "title": "Nem vész el víz",
+            "setting": "Pára 0,4, kevés víz felülről és alulról, 60 lépés.",
+            "reads": "Li és Schaposnik, 2015: minden sejt egyenlően oszt szét egy részt a hat szomszédja között, és ugyanígy kap mindegyiktől; összesen a pára megmarad.",
+            "why": "A szétterjedést ellenőrzi: ami a jégben és a peremsejtekben van, annak hiányoznia kell a levegőből, vagy felülről és alulról kellett jönnie. Mindkét oldal 55,0 jégsejtet ad; egymilliomod eltérés megengedett, mert minden sejt lefelé kerekít.",
+            "step": "A mérleget itt állítottuk fel: az első szem a helyén volt levegő nélkül, hozzá a hiányzó pára és γ minden peremsejtért minden lépésben. 60 lépés után a levegő peremén még semmi mérhető nem változott."
+          },
+          "corner": {
+            "title": "Egy sarok 2,27-szer annyit kap",
+            "setting": "Lapka, amelynek sarkai nyolc sejtre vannak a középtől; a párája „A trükk” alatt látható.",
+            "reads": "Libbrecht, 2019: egy vékony lapka hat sarka kinyúlik a nedves levegőbe, a pára inkább ott csapódik le, és még jobban kinyúlnak. A súlyok Reiteréi.",
+            "why": "A lapka körüli nyugvó párát egy második számítással veti össze, amely a területnek csak a tizenketted részét oldja meg. Kerekítésig egyenlők.",
+            "step": "A forrás nem ad számot. Itt minden sejt a szomszédai átlaga, a lapkánál nulla, 40 sejtre teli; a sarkot az oldal közepével hasonlítjuk össze."
+          },
+          "alike": {
+            "title": "Hatszor ugyanaz a jég",
+            "setting": "Pára 0,8, kevés víz felülről és alulról, 95 lépés.",
+            "reads": "Li és Schaposnik, 2015: a hatos szimmetria miatt a sejteknek csak a tizenketted részét nézik.",
+            "why": "Azt ellenőrzi, hogy a számítás egyik irányt sem részesíti előnyben: 60°-kal elforgatva minden jégsejt ismét jégre esik. Pontos, mert egész számokkal számolunk."
+          }
+        }
+      },
+      "symbols": {
+        "snowflake_w1": "egy szem melletti sejt vize egy lépés után",
+        "snowflake_beta": "pára a levegő minden sejtjében induláskor",
+        "snowflake_gamma": "víz felülről és alulról lépésenként",
+        "snowflake_N": "a jégsejtek száma",
+        "snowflake_n": "a teli gyűrűk száma a szem körül",
+        "snowflake_t": "a lépések száma",
+        "snowflake_w": "egy jégsejt vagy jég melletti sejt vize",
+        "snowflake_u": "pára egy sejtben most",
+        "snowflake_Z": "peremsejtek, minden lépésre összeadva",
+        "snowflake_ac": "a sarokban lévő sejt párája lépésenként",
+        "snowflake_am": "az oldal közepén lévő sejt párája lépésenként",
+        "snowflake_ui": "nyugvó pára a hat szomszédos sejtben",
+        "snowflake_g": "a hatszor előforduló jég aránya",
+        "snowflake_N6": "jégsejtek, amelyek minden 60°-os forgatásnál ismét jégre esnek"
+      }
+    }
+  }
+}

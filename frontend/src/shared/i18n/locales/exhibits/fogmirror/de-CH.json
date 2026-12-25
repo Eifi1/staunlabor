@@ -1,0 +1,199 @@
+{
+  "experiments": {
+    "fogmirror": {
+      "at": {
+        "glasses": "Eine Brille kommt aus der Kälte in einen Raum mit 21 °C. Eben war sie klar, jetzt sieht man nichts mehr. Nach ein paar Minuten ist sie von selbst wieder klar.",
+        "air": "Das Wasser kommt aus der Luft im Raum. Dort ist es unsichtbar und nichts wird nass. Nur am kalten Glas hat es keinen Platz mehr in der Luft.",
+        "computed": "Glas und Luft sind gerechnet. Wie dicht der Beschlag gezeichnet ist, soll nur anschaulich sein."
+      },
+      "view_scene": "Links das Glas mit seinem Beschlag, rechts, wie viel Wasser Luft bei jeder Temperatur halten kann, mit Raum, Glas und Aussenluft",
+      "view_course": "Die Temperatur des Glases über der Zeit, mit dem Taupunkt",
+      "view_life": "Wie lange eine Brille beschlagen bleibt, über der Luftfeuchtigkeit im Raum",
+      "scene": {
+        "film": "{{n}} g Wasser je m²",
+        "room": "Raum",
+        "outside": "draussen",
+        "glass": "Glas",
+        "axis": "Temperatur",
+        "wet": "zu viel Wasser"
+      },
+      "course": {
+        "axis": "Minuten",
+        "dew": "Taupunkt",
+        "caption": "So erwärmt sich das Glas. Dick und farbig: Solange liegt Wasser darauf. Gestrichelt: der Taupunkt des Raums."
+      },
+      "life": {
+        "axis": "Luftfeuchtigkeit im Raum, %",
+        "minutes": "min",
+        "caption": "Wie lange eine Brille von 0 °C in einem Raum mit 21 °C beschlagen bleibt, im Modell. Der Punkt: 50 % Luftfeuchtigkeit."
+      },
+      "play": {
+        "title": "Das Glas kommt in den Raum",
+        "hint": "Starten Sie den Lauf und achten Sie auf den Taupunkt. Lüften Sie dann den Raum und versuchen Sie es noch einmal.",
+        "preset": {
+          "cold": "Brille aus der Kälte",
+          "shower": "Spiegel nach dem Duschen",
+          "air": "Raum lüften"
+        },
+        "humidity": "Luftfeuchtigkeit im Raum",
+        "humidity_hint": "Anteil am Wasser, das die Luft im Raum höchstens halten kann.",
+        "surface": "Glas am Anfang",
+        "surface_hint": "So kalt ist die Brille oder der Spiegel, wenn der Lauf beginnt.",
+        "room": "Luft im Raum",
+        "minutes": "Zeit seit dem Anfang",
+        "minutes_hint": "Jeder Lauf ist auf 20 Sekunden zusammengedrängt.",
+        "outside": "Luft draussen",
+        "outside_pct": "Luftfeuchtigkeit draussen",
+        "outside_hint": "Zählt nur für das Lüften.",
+        "caption": "Rechts trägt Luft unter der Kurve ihr Wasser, darüber ist es zu viel. Vom Raum führt die Linie nach links bis zum Ring auf der Kurve: Das ist der Taupunkt. Ist das Glas noch kälter, zeigt der dicke Strich, was die Luft dort nicht halten kann. Gestrichelt: die Luft von draussen, auf die Temperatur des Raums gebracht.",
+        "dew_tile": "Taupunkt im Raum",
+        "at_glass_tile": "Dieselbe Luft, so kalt wie das Glas",
+        "film_tile": "Wasser auf dem Glas",
+        "peak_tile": "Am meisten Wasser",
+        "clear_tile": "Wieder klar nach",
+        "never_wet": "beschlägt nicht",
+        "not_yet": "nicht bis zum Ende des Laufs",
+        "water_tile": "Wasser in der Luft im Raum",
+        "outside_tile": "Wasser in der Luft draussen",
+        "aired_tile": "Luftfeuchtigkeit nach dem Lüften",
+        "over": "mehr, als sie halten kann",
+        "status": {
+          "fogging": "{{t}} °C: Das Glas ist kälter als der Taupunkt von {{dew}} °C. Es beschlägt, bis jetzt mit {{film}} g Wasser je Quadratmeter.",
+          "drying": "{{t}} °C: Das Glas hat den Taupunkt von {{dew}} °C erreicht und trocknet. Noch liegen {{film}} g Wasser auf dem Quadratmeter.",
+          "dry": "{{t}} °C: Das Glas ist wieder klar, der Beschlag war nach {{clear}} Minuten weg.",
+          "clear": "{{t}} °C: Das Glas bleibt klar. Der Taupunkt liegt bei {{dew}} °C, und kälter ist es nie."
+        },
+        "airing": {
+          "dries": "Lüften trocknet: Die Luft von draussen hat, auf {{room}} °C gebracht, {{aired}} % Luftfeuchtigkeit.",
+          "same": "Lüften ändert nichts: Die Luft von draussen hat, auf {{room}} °C gebracht, ebenfalls {{aired}} % Luftfeuchtigkeit.",
+          "wets": "Lüften macht den Raum feuchter: Die Luft von draussen hat, auf {{room}} °C gebracht, {{aired}} % Luftfeuchtigkeit.",
+          "drips": "Lüften macht den Raum nass: Die Luft von draussen bringt mehr Wasser mit, als Luft von {{room}} °C halten kann."
+        }
+      },
+      "model": {
+        "intro": "Luft kann umso mehr Wasserdampf halten, je wärmer sie ist. Kühlt man die Luft eines Raums ab, bleibt das Wasser darin dasselbe, aber der Platz dafür wird knapper. Beim Taupunkt ist er aufgebraucht: 100 % Luftfeuchtigkeit. An allem, was noch kälter ist, setzt sich Wasser ab.",
+        "holds": "So viel Wasser hält ein Kilogramm trockene Luft höchstens. Die Zahlen gehören zur Magnus-Formel, einer Näherung an Messwerte.",
+        "holds_numbers": "Bei 0 °C sind es 3.8 g, bei 21 °C 15.6 g, viermal so viel. Hat der Raum 50 % Luftfeuchtigkeit, sind 7.7 g darin. An einem Glas von 0 °C hätte dieselbe Luft 203 % Luftfeuchtigkeit.",
+        "dew": "Der Taupunkt: die Temperatur, bei der die Luft genau so viel Wasser hält, wie sie schon hat.",
+        "dew_numbers": "Für 21 °C und 50 % ergibt das 10.2 °C. Bei 70 % sind es schon 15.3 °C, bei 30 % nur 2.8 °C. Im Raum beschlägt darum zuerst, was am kältesten ist.",
+        "settles": "So schnell setzt sich Wasser ab. Entscheidend ist, wie viel mehr Wasser in der Luft des Raums ist, als Luft am Glas halten könnte. Ist es weniger, wird j negativ, und der Beschlag trocknet.",
+        "warms": "So erwärmt sich das Glas: durch die Luft, durch die Wärmestrahlung des Raums und durch das Wasser, das beim Absetzen Wärme abgibt.",
+        "warms_numbers": "Bei der Brille von 0 °C liefert das Wasser am Anfang fast ein Fünftel der Wärme. Nach 114 Sekunden ist im Modell der Taupunkt erreicht. Dann liegt am meisten Wasser auf dem Glas, 1.1 g je Quadratmeter: als glatter Film ein tausendstel Millimeter dick. Auf beiden Seiten von zwei Gläsern mit 5 cm Durchmesser sind das zusammen 9 Milligramm.",
+        "airing": "Die Luft von draussen behält beim Erwärmen ihr Wasser. Ihre Luftfeuchtigkeit sinkt darum im selben Mass, wie der Platz für Wasser wächst.",
+        "airing_numbers": "Winterluft von 0 °C und 80 % hat im Raum mit 21 °C noch 20 %. Ihr Taupunkt liegt dann unter 0 °C, und die Brille von draussen bleibt klar. Ohne Lüften beschlägt sie im Modell ab 25 % Luftfeuchtigkeit."
+      },
+      "computed": {
+        "system": "Der Rechner geht Sekunde um Sekunde vorwärts, beim Spiegel in Schritten von 10 Sekunden, mit dem Runge-Kutta-Verfahren. Er folgt Temperatur und Wasser, bis das Glas trocken ist, bei der Brille höchstens eine Stunde, beim Spiegel vier.",
+        "plate": "Wie gut stehende Luft Wärme an eine aufrechte Platte bringt, sagt eine Formel, die Messungen zusammenfasst. Kleine Gläser haben es leichter als grosse.",
+        "plate_numbers": "Für ein Brillenglas sind es 5.3 W je Quadratmeter und Grad, für einen Spiegel 2.7, beide für einen Unterschied von 10 Grad gerechnet und dann festgehalten. Dazu kommen 5.4 aus der Wärmestrahlung. Angenommen sind ein Brillenglas aus Glas, 5 cm hoch und 2 mm dick, und ein Spiegel, 60 cm hoch und 4 mm dick, der hinten keine Wärme verliert.",
+        "dry": "Ohne Beschlag nähert sich das Glas dem Raum, und der Unterschied nimmt immer im gleichen Verhältnis ab.",
+        "left_out": "Weggelassen: der Atem, das warme Gesicht und jeder Luftzug, der Beschlagen und Trocknen beschleunigen würde. Das Wasser liegt in Wirklichkeit in Tröpfchen auf dem Glas und kann ablaufen. Unter 0 °C kann es zu Reif gefrieren, hier bleibt es flüssig. Die Luft im Raum bleibt immer gleich feucht, und gelüftet wird vollständig. Die Minuten sind darum ein Anhaltspunkt, kein Messwert. In einem Versuch mit wirklichen Brillengläsern wurden solche aus Polycarbonat rascher klar als solche aus dem Kunststoff CR39, und diese rascher als Glas."
+      },
+      "sweet": {
+        "trick": "Die Brille beschlägt, weil sie kälter ist als der Taupunkt der Luft im Raum. Direkt am Glas kühlt die Luft so weit ab, dass sie ihr Wasser nicht mehr halten kann. Drei Schritte weiter ist dieselbe Luft trocken.",
+        "turn": "Am dichtesten ist der Beschlag im Modell genau dann, wenn das Glas den Taupunkt erreicht. Von da an trocknet er, obwohl niemand wischt. Je feuchter der Raum ist, desto länger dauert das: bei 30 % Luftfeuchtigkeit 54 Sekunden, bei 50 % gut 4 Minuten, bei 70 % fast 10.",
+        "mirror": "Beim Spiegel im Bad ist es dasselbe. Nach dem Duschen, bei 24 °C und 90 %, liegt der Taupunkt bei 22.3 °C. Ein Spiegel von 20 °C beschlägt, einer von 23 °C bleibt klar.",
+        "airing": "Im Winter hilft Lüften, weil kalte Luft wenig Wasser enthält. Im Sommer kann es im kühlen Keller umgekehrt sein: Luft von 28 °C und 60 % bringt mehr Wasser mit, als Luft von 15 °C halten kann. Das deutsche Umweltbundesamt rät, Kellerräume im Sommer nicht am Tag zu lüften, sondern nachts oder in den kühlen Morgenstunden.",
+        "links": "Weiter geht es mit der Luft, die beim Aufsteigen abkühlt, bis eine Wolke entsteht, mit dem Schweiss, der in feuchter Luft nicht trocknet, und mit der kalten Stelle in der Wand:"
+      },
+      "symbols": {
+        "ws": "Wasser, das Luft der Temperatur T höchstens hält",
+        "w": "Wasser in der Luft des Raums",
+        "es": "Druck des Wasserdampfs in gesättigter Luft",
+        "p": "Luftdruck, 101 325",
+        "T": "Temperatur, in den Formeln der Bilanz jene des Glases",
+        "Td": "Taupunkt",
+        "gamma": "Zwischenwert",
+        "phi": "Luftfeuchtigkeit im Raum, als Anteil: 50 % sind 0.5",
+        "TR": "Temperatur im Raum",
+        "j": "Wasser, das sich absetzt; negativ: das trocknet",
+        "h": "Wärmeübergang durch die Luft",
+        "hs": "Wärmeübergang durch Strahlung, 5.4",
+        "cp": "Wärmekapazität der Luft, 1003.5",
+        "C": "Wärmekapazität des Glases je Fläche: Brille 2100, Spiegel 8400",
+        "L": "Wärme, die Wasserdampf beim Absetzen abgibt, 2 501 000",
+        "t": "Zeit",
+        "phiA": "Luftfeuchtigkeit draussen, als Anteil",
+        "phiN": "Luftfeuchtigkeit im gelüfteten Raum, als Anteil",
+        "TA": "Temperatur draussen",
+        "k": "Wärmeleitfähigkeit der Luft, 0.02514",
+        "H": "Höhe des Glases",
+        "Ra": "Rayleigh-Zahl: wie stark der Temperaturunterschied die Luft antreibt",
+        "Pr": "Prandtl-Zahl der Luft, 0.7309",
+        "T0": "Temperatur des Glases am Anfang",
+        "tau": "Zeitkonstante: Brille 196, Spiegel 1035"
+      }
+    },
+    "checks": {
+      "cases": {
+        "fogmirror": {
+          "warm": {
+            "title": "Taupunkt in einem feuchten Raum",
+            "setting": "22 °C und 70 % Luftfeuchtigkeit im Raum.",
+            "reads": "Wikipedia: Bei 22 °C und 70 % liegt der Taupunkt bei etwa 16 °C.",
+            "why": "Prüft den Taupunkt, an dem alles auf dieser Seite hängt."
+          },
+          "cool": {
+            "title": "Taupunkt in einem kühlen, trockenen Raum",
+            "setting": "18 °C und 40 % Luftfeuchtigkeit im Raum.",
+            "reads": "Wikipedia: Bei 18 °C und 40 % liegt der Taupunkt bei rund 4 °C.",
+            "why": "Prüft den Taupunkt in einem kühleren und trockeneren Raum."
+          },
+          "aired": {
+            "title": "Winterluft im warmen Raum",
+            "setting": "20 °C im Raum, draussen 0 °C und 80 %.",
+            "reads": "Tabelle der deutschen Versicherer bei Wikipedia: 3.9 g/m³ bei 0 °C und 80 %, 17.3 g/m³ bei 20 °C und 100 %.",
+            "why": "Prüft das Lüften an einer Tabelle, die nicht aus der Magnus-Formel dieser Seite stammt.",
+            "step": "Beim Erwärmen dehnt sich die Luft aus: Aus 3.9 g/m³ werden 3.9 · 273.15/293.15 = 3.63 g/m³. Geteilt durch 17.3 sind das 21.0 %."
+          },
+          "warming": {
+            "title": "Ein Glas, das nicht beschlägt",
+            "setting": "Brille von 0 °C, 21 °C und 19 % im Raum, nach 100 Sekunden.",
+            "reads": "Wikipedia: die Formel für die aufrechte Platte; Glas nimmt 2.1 J je Kubikzentimeter und Grad auf.",
+            "why": "Prüft, wie schnell sich das trockene Glas erwärmt.",
+            "step": "2 mm Glas mit zwei Seiten sind 2100 J je Quadratmeter und Grad. Geteilt durch 5.30 + 5.43 = 10.72 W je Quadratmeter und Grad gibt das 195.8 s. Nach 100 s sind es 21 · (1 − e^(−100/195.8)) = 8.4 °C."
+          },
+          "film": {
+            "title": "Das meiste Wasser auf der Brille",
+            "setting": "Brille von 0 °C, 21 °C und 50 % im Raum, kurz bevor das Glas den Taupunkt erreicht.",
+            "reads": "Wikipedia: die Magnus-Formel, die aufrechte Platte, die Wärmekapazität von Glas; Wärme und Wasserdampf gehen fast gleich leicht durch die Luft.",
+            "why": "Prüft die Rechnung von Temperatur und Wasser zusammen.",
+            "step": "Ein zweites Programm geht mit anderen, feineren Schritten von 0.05 s vor und braucht nur die Zahlen der Quellen. Es findet höchstens 1.137 g/m²."
+          },
+          "gone": {
+            "title": "Wann die Brille wieder klar ist",
+            "setting": "Brille von 0 °C, 21 °C und 50 % im Raum, kurz bevor das letzte Wasser weg ist.",
+            "reads": "Dieselben Quellen wie beim meisten Wasser auf der Brille.",
+            "why": "Prüft das Trocknen bis zum Schluss.",
+            "step": "Das zweite Programm rechnet weiter, bis kein Wasser mehr da ist. Das ist nach 253.4 s der Fall."
+          }
+        }
+      },
+      "symbols": {
+        "fogmirror_Td": "Taupunkt",
+        "fogmirror_gamma": "Zwischenwert",
+        "fogmirror_phi": "Luftfeuchtigkeit im Raum, als Anteil: 50 % sind 0.5",
+        "fogmirror_TR": "Temperatur im Raum",
+        "fogmirror_phiN": "Luftfeuchtigkeit im gelüfteten Raum, als Anteil",
+        "fogmirror_tau": "Zeitkonstante: Brille 196, Spiegel 1035",
+        "fogmirror_t": "Zeit",
+        "fogmirror_T": "Temperatur, in den Formeln der Bilanz jene des Glases",
+        "fogmirror_C": "Wärmekapazität des Glases je Fläche: Brille 2100, Spiegel 8400",
+        "fogmirror_h": "Wärmeübergang durch die Luft",
+        "fogmirror_hs": "Wärmeübergang durch Strahlung, 5.4",
+        "fogmirror_j": "Wasser, das sich absetzt; negativ: das trocknet",
+        "fogmirror_w": "Wasser in der Luft des Raums",
+        "fogmirror_ws": "Wasser, das Luft der Temperatur T höchstens hält",
+        "fogmirror_L": "Wärme, die Wasserdampf beim Absetzen abgibt, 2 501 000",
+        "fogmirror_cp": "Wärmekapazität der Luft, 1003.5",
+        "fogmirror_rhoA": "Wasser je Kubikmeter Luft bei 0 °C und 80 %, 3.9",
+        "fogmirror_rhoS": "Wasser je Kubikmeter gesättigte Luft bei 20 °C, 17.3",
+        "fogmirror_mmax": "das meiste Wasser auf dem Glas",
+        "fogmirror_TRk": "Temperatur im Raum, 293.15",
+        "fogmirror_TAk": "Temperatur draussen, 273.15",
+        "fogmirror_tg": "Zeit, bis das Glas wieder klar ist",
+        "fogmirror_tT": "Zeit, bis das Glas den Taupunkt erreicht"
+      }
+    }
+  }
+}

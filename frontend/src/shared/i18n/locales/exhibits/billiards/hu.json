@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "billiards": {
+      "at": {
+        "table": "Egy biliárdasztal posztóján két egyforma méretű és súlyú golyó fekszik. A dákó a fehér golyót a színes célgolyónak löki, és oldalt találja el.",
+        "rules": "A játékosok két szabályt ismernek arra, merre megy a fehér golyó. Középen lökve, úgy, hogy pörgés nélkül csúszik, derékszögben távozik a célgolyótól. Magasabban lökve, úgy, hogy gurul, először ezen a vonalon halad tovább, aztán előre kanyarodik: fél golyós találat után nagyjából 30°-kal hagyja el a saját vonalát.",
+        "coriolis": "Hogy miért kanyarodik, azt Gaspard-Gustave Coriolis számolta ki 1835-ben, egy külön a biliárdjátékról szóló könyvben."
+      },
+      "table_view": "Az asztal felülről: a fehér golyó balról érkezik, és eltalálja a színes célgolyót. Szaggatott: a fehér golyó vonala, valamint a 90°-os és a 30°-os vonal.",
+      "cue_view": "A fehér golyó hátulról: a pont mutatja, hol találja el a dákó",
+      "trick_view": "A sebességek az ütközés után: a fehér golyó saját sebessége az érintő mentén, v₀, az, amelyet a pörgése adna neki, w₀, és ahová az egyik öt hetede és a másik két hetede vezet, v_f",
+      "play": {
+        "title": "Az asztal",
+        "hint": "Húzza a fogantyút a célgolyó vonalán a vágás beállításához, válassza ki, hol talál a dákó, és lökjön. A sebességet és a posztót lent állíthatja be.",
+        "shoot": "Lökés",
+        "caption": "A fehér golyó útja vastag, amíg csúszik, és vékony, amint gurul; a pont jelzi, hol kezd gurulni. Szaggatottan a találat helyéről: az érintő, 90°-ban a célgolyó útjához, és a saját vonalához 30°-os vonal.",
+        "stroke": "Hol talál a dákó",
+        "strokes": {
+          "draw": "Visszahúzás",
+          "stun": "Megállítás",
+          "follow": "Utánfutás"
+        },
+        "tip": "A dákóhegy magassága a közép fölött",
+        "tip_hint": "A golyó sugarában mérve. A közép fölött előre pörgetést ad, alatta hátra pörgetést. 0,4-nél, a sugár két ötödénél, a golyó kezdettől gurul. Az oldal ezt a pörgést veszi a találatkori pörgésnek.",
+        "cut": "Vágási szög",
+        "cut_hint": "A fehér golyó vonala és a két középpontot összekötő vonal között a találatkor. 0° a teli találat, 30° a fél golyós.",
+        "phase": {
+          "ready": "Kész, {{cut}}°-os vágással. Lökjön.",
+          "coming": "A fehér golyó a célgolyó felé fut.",
+          "sliding": "Találat. A fehér golyó csúszik a posztón.",
+          "rolling": "Mindkét golyó egyenesen gurul tovább.",
+          "done": "Kész: a golyók állnak, vagy kigurultak a képből."
+        },
+        "verdict": {
+          "stop": "A fehér golyó megáll: telibe és pörgés nélkül talált, minden sebességét átadta a célgolyónak, és semmit sem tartott meg.",
+          "full": "Telibe találva a fehér golyónak nem marad saját sebessége, csak a pörgése. A posztó ebből gurulást csinál: egyenesen előre vagy hátra fut {{speed}} m/s-mal, annak két hetedével, amit a pörgése vitt.",
+          "stun": "Derékszög: pörgés nélkül a fehér golyó az érintőn marad, és {{between}}°-ban válik el a célgolyótól. A posztón csak lassul.",
+          "follow": "Hegyesebb: a fehér golyó először az érintő mentén csúszik, derékszögben a célgolyóhoz, aztán a pörgése {{bend}}°-kal előre hajlítja. {{between}}°-ban válik el a célgolyótól, és {{cue}}°-kal hagyja el a saját vonalát.",
+          "draw": "Tompább: a fehér golyó először az érintő mentén csúszik, aztán a hátra pörgése {{bend}}°-kal visszahajlítja. {{between}}°-ban válik el a célgolyótól, és {{cue}}°-kal hagyja el a saját vonalát."
+        }
+      },
+      "figures": {
+        "cut": "Vágási szög φ",
+        "fraction": "Golyótakarás",
+        "spin": "Pörgés a találatkor, R·ω/v",
+        "cue": "Fehér golyó a vonalához, θ",
+        "between": "A két golyó között",
+        "bend": "Hajlás csúszás közben",
+        "stopped": "Megáll.",
+        "slide": "A fehér golyó csúszik",
+        "roll": "A fehér golyó gurul innen",
+        "speed": "A fehér golyó tovább gurul",
+        "target_roll": "A célgolyó gurul innen",
+        "stun_roll": "Középen lökve gurul innen"
+      },
+      "chart": {
+        "hint": "Merre megy a fehér golyó minden vágásnál: pörgés nélkül, gurulva, és a dákóval ott, ahová Ön állította. Pörgés nélkül az érintőn marad, 90° − φ; gurulva széles tartományban 30° közelében marad.",
+        "stun": "Pörgés nélkül",
+        "rolling": "Gurulva",
+        "yours": "Az Ön lökése",
+        "angle": "Fehér golyó a vonalához θ",
+        "cut": "Vágási szög φ",
+        "now": "az Ön vágása"
+      },
+      "change": {
+        "title": "A lökés módosítása",
+        "hint": "A sebesség és a posztó azt változtatja meg, meddig és milyen messzire csúszik a fehér golyó, de azt nem, hová megy végül.",
+        "speed": "A fehér golyó sebessége a találatkor",
+        "speed_hint": "Milyen erősen lökik meg a fehér golyót. Kétszer olyan gyorsan a görbe négyszer olyan hosszú.",
+        "friction": "Csúszási súrlódás a posztón, μ",
+        "friction_hint": "Golyó és posztó között 0,15 és 0,4 között, jellemzően {{typical}}. Kétszeres súrlódás, fele akkora görbe."
+      },
+      "model": {
+        "intro": "Az oldal két egyforma golyót számol egy vízszintes posztón, két lépésben: az ütközést, aztán a futást a posztón. Mindkettőnek zárt megoldása van; semmit sem számol lépésenként.",
+        "hit": "Az ütközéskor a golyók csak a két középpontot összekötő vonal mentén nyomják egymást: simának és tökéletesen rugalmasnak vesszük őket. Így a célgolyó átveszi a fehér golyó sebességét e vonal mentén, a fehér golyó pedig megtartja a rá merőleges részt, az érintő mentén. A pörgését teljesen megtartja: sima golyók nem adhatnak át pörgést.",
+        "tip": "A pörgés a dákótól jön. A közép fölött h magasságban eltalálva a golyó elindulva forog is. h = 2R/5-nél a forgása illik a sebességéhez, és kezdettől gurul; a közép alatt hátrafelé forog.",
+        "slip": "A posztón a golyó érintkezési pontja csúszik, amíg a forgása nem illik a sebességéhez. A súrlódás a csúszás ellen hat: fékezi a golyó középpontját és megváltoztatja a forgását, mindkettőt magának a csúszásnak az irányában, így a csúszás elfordulás nélkül zsugorodik.",
+        "parabola": "Állandó nagyságú és irányú erő, mint egy eldobott kőnél: az út parabola, ahogy Coriolis 1835-ben megmutatta. Δt ideig tart; aztán a golyó egyenesen gurul tovább.",
+        "final": "Merre gurul tovább: az ütközés utáni sebessége öt hetede, plusz annak a sebességnek két hetede, amelyet a pörgése adna neki. A μ súrlódás kiesik.",
+        "rolling": "A találatkor guruló fehér golyóra ebből adódik a saját vonalához mért θ szöge (Wallace és Schroeder). Legfeljebb 33,7°, 28,1°-os vágásnál, és negyed és háromnegyed golyótakarás között 27,3° és 33,7° között marad: a játékosok 30°-os szabálya.",
+        "stun": "Egy pörgés nélkül csúszó golyó – a célgolyó az ütközés után, vagy egy középen meglökött golyó – a d út után gurul, és megtartja sebessége öt hetedét."
+      },
+      "symbols": {
+        "vO": "a célgolyó sebessége az ütközés után",
+        "vC": "a fehér golyó sebessége az ütközés után, az érintő mentén",
+        "v": "a fehér golyó sebessége a találatkor",
+        "phi": "vágási szög, a fehér golyó vonala és a középpontok vonala között",
+        "R": "a golyó sugara",
+        "omega": "a golyó forgása",
+        "h": "a dákóhegy magassága a golyó közepe fölött",
+        "u": "az érintkezési pont csúszása a posztón",
+        "w": "sebesség, amelyet egyedül a forgás adna a guruló golyónak",
+        "mu": "csúszási súrlódás golyó és posztó között",
+        "g": "nehézségi gyorsulás",
+        "dt": "meddig csúszik a golyó",
+        "u0": "csúszás közvetlenül az ütközés után",
+        "vf": "sebesség, amint gurul",
+        "v0": "sebesség közvetlenül az ütközés után",
+        "w0": "sebesség, amelyet a forgás közvetlenül az ütközés után adna",
+        "theta": "a guruló fehér golyó szöge a saját vonalához",
+        "d": "út, amíg gurulni kezd",
+        "p": "a golyó középpontjának helye",
+        "p0": "hely az ütközéskor",
+        "t": "idő az ütközés óta",
+        "u0hat": "a csúszás iránya, végig ugyanaz"
+      },
+      "sweet": {
+        "intro": "A trükk az érintkezési pont csúszása. A súrlódás egy rögzített irányban húz ellene, amíg el nem tűnik, és hogy a fehér golyó mivel végez, az már az ütközéskor eldől: sebessége öt hetedével és annak két hetedével, amit a pörgése adna neki.",
+        "view_hint": "Szaggatott: a fehér golyó sebessége az ütközés után, v₀, és a pörgéséé, w₀, mindkettő a találatkori sebessége egységében. Folytonos: az egyik öt hetede és a másik két hetede egymás után téve. A v_f nyíl mutatja, merre gurul tovább.",
+        "now": "Itt a fehér golyó az érintő mentén hagyja el az ütközést {{v0}} m/s-mal, a pörgése pedig {{w0}} m/s-mal vinné a régi vonala mentén; a mínusz hátrafelé jelent. Az egyik öt hetede és a másik két hetede: {{vf}} m/s-mal gurul tovább, {{cue}}°-ra a vonalától.",
+        "stun": "Pörgés nélkül nincs mit hozzáadni: a fehér golyó az érintőn marad, derékszögben a célgolyóhoz, és öt hetedére lassul. Gurulva a pörgés két hetede a régi vonal mentén mutat, és előre húzza az utat; visszahúzásnál hátrafelé mutat.",
+        "speed": "Sem a sebesség, sem a posztó nem szerepel az öt és két hetedben. Erősebb lökés vagy simább posztó csak megnyújtja a görbét: itt a fehér golyó {{slide}} s-ig csúszik, és {{roll}} cm-től gurul. Egy középen meglökött golyó {{speed}} m/s-nál {{stun}} cm-t csúszik, mielőtt gurulni kezd.",
+        "approach": "A dákótól a célgolyóig vezető úton a posztó szintén lassan minden pörgést gurulássá alakít. Ezért a játékosok messziről megállításhoz kicsit lejjebb lökik a golyót. Az oldal ezt az utat kihagyja, és a dákó adta pörgést veszi a találatkori pörgésnek."
+      },
+      "computed": {
+        "system": "Itt semmit sem oldunk meg lépésenként. Minden golyó futásának zárt alakja van: amíg csúszik, középpontja állandó gyorsulással mozog; aztán egyenesen, állandó sebességgel.",
+        "position": "Hol van a középpont az ütközés utáni t időpontban, amíg a golyó csúszik; Δt-től egyenesen halad v_f-fel.",
+        "drawing": "Az oldal így számolja ki mindkét golyó helyét minden képkockára. A fehér golyó útját a célgolyóig a találatkori sebességgel rajzolja; amit ott a posztó tesz vele, az kimarad.",
+        "data": "A golyók poolgolyók, 57,15 mm (2,25 hüvelyk) átmérővel. A posztó csúszási súrlódása 0,2, az Alciatore által megadott jellemző érték (0,15 és 0,4 között).",
+        "check": "Az oldal tesztjei a számítást a forrásokhoz kötik: a megállítás derékszögét és a fél golyós találat utáni 33,67°-ot Alciatore technikai bizonyításaihoz, a legnagyobb szöget, 33,75°-ot felezéssel keresve; a visszahúzott golyó szögét az ő bármely pörgésre érvényes képletéhez; a gurulásig megtett utat az ő és Coriolis 12/49-éhez; és azt, meddig hajlik az út, egyedül a számolt helyekből leolvasva. A számítás az Ön böngészőjében fut, ugyanazokkal a képletekkel, mint az oldal számítómagjában.",
+        "left_out": "Kimarad: a golyók közötti súrlódás, amely a célgolyót kissé eltéríti a középpontok vonalától; a golyók kis veszteségei az ütközéskor; az oldalpörgés; a dákó dőlése és a megtartott sebessége; a gördülési ellenállás, így a golyók addig gurulnak, amíg ki nem érnek a képből; a falak; és a dákótól a célgolyóig vezető út."
+      }
+    },
+    "checks": {
+      "cases": {
+        "billiards": {
+          "stun": {
+            "title": "A derékszög: 90°",
+            "setting": "40°-os vágás, a dákó középen: nincs pörgés a találatkor; 2 m/s, posztó 0,2.",
+            "reads": "Két egyenlő tömegű sima golyó, az egyik nyugalomban: az ütközés után az egyik csak az érintő mentén mozog, a másik csak a középpontok vonala mentén. Útjaik merőlegesek (Alciatore, TP 3.1; az érintő a Wikipedia szójegyzékében).",
+            "why": "A két golyó útja közötti szöget ellenőrzi, amint mindkettő gurul: 90°, bár a fehér golyó előbb csúszik."
+          },
+          "half_ball": {
+            "title": "A 30°-os szabály: 33,67°",
+            "setting": "Fél golyós találat, 30°-os vágás; a dákó a sugár két ötödével a közép fölött, így a fehér golyó a találatkor gurul.",
+            "reads": "Egy guruló fehér golyó θ szöggel hagyja el a vonalát, ahol tg θ = sin φ·cos φ/(sin² φ + 2/5) és φ = arcsin(1 − f) az f golyótakarásra (Wallace és Schroeder; Alciatore, TP 3.3).",
+            "why": "Azt ellenőrzi, merre megy az oldal guruló fehér golyója fél golyós találat után: 33,67°-ra a vonalától."
+          },
+          "widest": {
+            "title": "A legnagyobb szög: 33,75°",
+            "setting": "Gurulva, 28,13°-os vágás.",
+            "reads": "A guruló fehér golyó szöge ott a legnagyobb, ahol sin φ = √2/3, 28,126°-os vágásnál: 33,749° (Alciatore, TP 3.3).",
+            "why": "Az oldal fehér golyójának az összes vágás közül elért legnagyobb szögét ellenőrzi, 10° és 50° közötti felezéssel keresve: 33,749°."
+          },
+          "draw": {
+            "title": "Öt hetedek és két hetedek",
+            "setting": "Fél golyós találat, a dákó a sugár két ötödével a közép alatt: visszahúzás.",
+            "reads": "A fehér golyó az ütközés utáni sebessége öt hetedével és annak két hetedével végez, amit a pörgése adna neki, bármilyen is a posztó (Alciatore, TP A.4; Coriolis 1835): tg θ = 5v·sin φ·cos φ/(5v·sin² φ − 2Rω).",
+            "why": "Egy visszahúzott, visszafutó fehér golyót ellenőriz: 109,11°-ra a vonalától."
+          },
+          "roll": {
+            "title": "Amíg gurulni kezd: 49,95 cm",
+            "setting": "Teli találat 2 m/s-mal, posztó 0,2: a célgolyó 2 m/s-mal, pörgés nélkül indul, mint egy középen meglökött golyó.",
+            "reads": "Egy pörgés nélkül csúszó golyó d = 12·v²/(49·μ·g) után gurul (Alciatore, TP 4.1; Coriolisnál 24/49·W₀²/(2fg)).",
+            "why": "Azt ellenőrzi, milyen messzire csúszik az oldal célgolyója, mielőtt gurulni kezd: 49,95 cm."
+          },
+          "bend": {
+            "title": "A parabola vége: 0,2523 s",
+            "setting": "Az oldal kezdete: fél golyós találat, gurulva, 2 m/s, posztó 0,2.",
+            "reads": "A csúszás megtartja irányát, így az út parabola (Coriolis 1835) Δt = 2u₀/(7μg) ideig; guruló fehér golyóra Δt = (2v·sin φ/(7μg))·√(cos² φ + (sin φ − 1/sin φ)²) (Alciatore, TP A.4).",
+            "why": "Azt ellenőrzi, hol hagy fel a számolt út a hajlással, egyedül a helyeiből leolvasva: 0,2523 s-mal az ütközés után."
+          }
+        }
+      },
+      "symbols": {
+        "billiards_phi": "vágási szög",
+        "billiards_theta": "a fehér golyó szöge a vonalához, amint gurul",
+        "billiards_f": "golyótakarás",
+        "billiards_v": "a fehér golyó sebessége a találatkor",
+        "billiards_vC": "a fehér golyó sebessége az ütközés után",
+        "billiards_vO": "a célgolyó sebessége az ütközés után",
+        "billiards_R": "a golyó sugara",
+        "billiards_omega": "a fehér golyó forgása a vonalára merőleges tengely körül",
+        "billiards_omega0": "forgás közvetlenül az ütközés után",
+        "billiards_r": "az érintkezési ponttól fel a középpontig",
+        "billiards_mu": "csúszási súrlódás golyó és posztó között",
+        "billiards_d": "út, amíg gurulni kezd",
+        "billiards_dt": "meddig hajlik az út",
+        "billiards_u0": "az érintkezési pont csúszása az ütközés után",
+        "billiards_vf": "sebesség, amint gurul",
+        "billiards_v0": "sebesség az ütközés után"
+      }
+    }
+  }
+}

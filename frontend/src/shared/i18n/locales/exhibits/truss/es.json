@@ -1,0 +1,191 @@
+{
+  "experiments": {
+    "truss": {
+      "at": {
+        "bridge": "Un puente visto de lado, de 30 m: 23 barras rectas, unidas por los extremos de modo que pueden girar, cada una dibujada tan gruesa como la fuerza que tira de ella o la empuja. Bajo el tablero cuelga una carga que puede recorrer todo el puente.",
+        "do": "Haga rodar la carga y observe cómo algunas barras pasan de tracción a compresión. Después toque una barra y quítela.",
+        "where": "Estas celosías cruzan ríos y están en tejados y grúas. El puente ferroviario sobre el Rin en Eglisau, en Suiza, tiene una de hierro de 90 m de largo y 9 m de alto."
+      },
+      "view_bridge": "El puente de lado, cada barra tan gruesa como su fuerza, con la carga",
+      "view_chart": "La fuerza en la barra elegida mientras la carga cruza el puente",
+      "view_trick": "Un triángulo, un cuadrado que se inclina y un cuadrado con una barra cruzada",
+      "play": {
+        "title": "Cargar, tocar, quitar",
+        "hint": "Toque una barra o elíjala con el control, y quítela.",
+        "take_out": "Quitar la barra",
+        "put_back": "Poner la barra",
+        "kind": "Tipo",
+        "warren": "Warren",
+        "pratt": "Pratt",
+        "howe": "Howe",
+        "spread": "Carga",
+        "spread_one": "en un punto",
+        "spread_all": "repartida",
+        "rod": "Barra elegida",
+        "rod_hint": "Se cuentan abajo desde la izquierda, luego arriba y luego entre medias.",
+        "place": "Lugar de la carga",
+        "load": "Carga",
+        "load_hint": "100 kN es el peso de unas diez toneladas.",
+        "height": "Altura",
+        "height_hint": "El doble de alto: la mitad de fuerza en las barras de arriba y de abajo.",
+        "panel": "Longitud de un tramo",
+        "panel_hint": "De un nudo del tablero al siguiente.",
+        "panels": "Número de tramos",
+        "rod_mm": "Grosor de las barras",
+        "rod_mm_hint": "Acero redondo, todas iguales. El grosor no cambia las fuerzas, solo cuándo pandea una barra.",
+        "caption": "Cuanto más ancha la barra, mayor su fuerza. Las traccionadas son dos hilos, las comprimidas un bloque, las ociosas van a trazos. Cuando el puente se pliega, las fuerzas ya no valen: las barras son grises.",
+        "pulled": "traccionada",
+        "pushed": "comprimida",
+        "pull_tile": "Mayor tracción",
+        "push_tile": "Mayor compresión",
+        "in_rod": "en la barra {{rod}}",
+        "breaks_tile": "Soporta como mucho",
+        "by_rod": "luego pandea la barra {{rod}}",
+        "length_tile": "Barra elegida: longitud",
+        "strut_tile": "Barra elegida: pandea a",
+        "rods_tile": "Barras",
+        "rods_note": "entre {{joints}} nudos",
+        "part": {
+          "lower": "cordón inferior",
+          "upper": "cordón superior",
+          "end": "diagonal extrema",
+          "upright": "montante",
+          "diagonal": "diagonal"
+        },
+        "status": {
+          "stands": "El puente aguanta. La primera en pandear sería la barra {{rod}}, con {{kn}} kN de carga.",
+          "buckles": "Demasiado: la barra {{rod}} pandea. En este modelo, el puente soporta así como mucho {{kn}} kN.",
+          "over_support": "La carga está sobre el apoyo y no necesita ninguna barra.",
+          "pulled": "De la barra {{rod}} tiran {{kn}} kN.",
+          "pushed": "A la barra {{rod}} la comprimen {{kn}} kN.",
+          "idle": "La barra {{rod}} no soporta nada ahora mismo.",
+          "folds_pulled": "Falta la barra {{rod}}; tiraban de ella {{kn}} kN. Ahora sus extremos se separan y el puente se pliega.",
+          "folds_pushed": "Falta la barra {{rod}}; la comprimían {{kn}} kN. Ahora sus extremos se acercan y el puente se pliega.",
+          "loose": "Falta la barra {{rod}} y el puente sigue en pie: con esta carga no soportaba nada. Mueva la carga: en cuanto haga falta, el puente se pliega.",
+          "never": "Falta la barra {{rod}} y el puente de este modelo sigue en pie: ninguna carga sobre el tablero la necesita. En un puente real evita que pandee el cordón superior comprimido.",
+          "out_idle": "Falta la barra {{rod}}; con esta carga no soportaba nada."
+        }
+      },
+      "chart": {
+        "caption": "La barra {{rod}} mientras una sola carga va de izquierda a derecha. El punto: la carga ahora.",
+        "pulled": "tracción",
+        "pushed": "compresión",
+        "place": "Lugar de la carga, hasta"
+      },
+      "trick": {
+        "caption": "Tres, cuatro y cinco barras que pueden girar en las esquinas.",
+        "stiff": "firme",
+        "moves": "se inclina"
+      },
+      "model": {
+        "intro": "El modelo supone que las barras giran sin rozamiento en los nudos y que las cargas cuelgan solo de los nudos. Entonces cada barra recibe fuerzas solo en sus dos extremos: se tira de ella o se la comprime a lo largo, nunca se dobla. Una carga entre dos nudos la reparte entre ambos una viga corta del tablero, según la ley de la palanca.",
+        "joint": "En cada nudo las fuerzas se compensan: en horizontal suman cero, en vertical las barras sostienen la carga del nudo. En los dos apoyos se añade la fuerza de estos.",
+        "joint_numbers": "Al principio cuelgan 100 kN en el centro y cada apoyo sostiene 50 kN. La diagonal extrema está inclinada: para que su parte vertical sea de 50 kN tiene que empujar con 55,9 kN.",
+        "count": "Dos ecuaciones por nudo, una incógnita por barra y tres por los apoyos: si cuadran, cada fuerza queda determinada y no sobra ninguna barra.",
+        "count_numbers": "El puente de Warren tiene 13 nudos y 23 barras: 26 = 23 + 3. Los de Pratt y Howe tienen 12 nudos y 21 barras: 24 = 21 + 3. La cuenta es necesaria pero no basta: las barras también tienen que estar en su sitio.",
+        "chord": "En conjunto, el puente actúa como una viga: comprimida arriba, traccionada abajo. Esta ecuación vale para la barra central del cordón superior del puente de Warren, con la carga en el centro.",
+        "chord_numbers": "100 kN en 30 m de largo y 5 m de alto dan 150 kN, más que la propia carga. Con la mitad de altura serían 300 kN. Con 90 m por 9 m, las medidas de Eglisau, una carga en el centro comprimiría en este modelo con dos veces y media su peso.",
+        "euler": "Una barra larga comprimida no se aplasta: se curva hacia un lado en cuanto la compresión llega a la carga de Euler. El doble de larga significa la cuarta parte.",
+        "euler_numbers": "Una barra redonda de acero de 5 m de largo y 100 mm de grosor resiste 388 kN de compresión. En el centro del cordón superior la compresión es una vez y media la carga, así que pandea a 258 kN. Barras el doble de gruesas soportarían dieciséis veces más. Hay más en la página «La regla que pandea».",
+        "patterns": "Los puentes de Pratt y de Howe solo se distinguen en hacia dónde caen las diagonales. Con carga repartida, de las diagonales interiores de Pratt se tira; en el interior, las barras comprimidas más largas son los montantes, de 5 m. En Howe las diagonales están comprimidas y, con 7,07 m, resisten solo la mitad: 194 en vez de 388 kN. Aquí, con todas las barras igual de gruesas, eso no ayuda a Pratt: en ambos puentes pandea primero una diagonal extrema, a 329 kN. La ventaja es que las diagonales traccionadas de Pratt pueden ser más finas.",
+        "real": "Los puentes reales suelen tener nudos remachados, atornillados o soldados en lugar de articulaciones, así que sus barras también se doblan un poco. En barras esbeltas eso es poco frente a la tracción y la compresión."
+      },
+      "computed": {
+        "system": "Todos los nudos a la vez: un sistema lineal, de 26 ecuaciones para el puente de Warren, resuelto por la eliminación de Gauss.",
+        "motion": "La misma matriz, traspuesta, dice cómo se mueven los nudos si solo la barra k cambia de longitud. El trabajo de las cargas es entonces la fuerza de esa barra por su alargamiento. Si no soportaba nada, ninguna carga baja al empezar a moverse, y nada se pliega.",
+        "solved": "El plegado sigue este único movimiento paso a paso con el método de Runge y Kutta, hasta que un nudo llega al agua, 6 m bajo el tablero, o la carga no puede bajar más. Se calcula el camino, no el tiempo: la rapidez solo está dibujada.",
+        "left_out": "Se omite: el peso propio del puente y el viento; los nudos rígidos; que las barras se alargan y se acortan; la segunda viga y los arriostramientos; que las barras cortas y gruesas ceden antes de pandear; frenazos, golpes y fatiga. Muchos puentes tienen barras de más y pueden sobrevivir a la pérdida de una; este no tiene ninguna."
+      },
+      "sweet": {
+        "trick": "Tres barras de longitud fija se cierran en un solo triángulo. Cuatro se pueden torcer sin que ninguna se alargue ni se acorte; solo una quinta cruzada divide el cuadrado en dos triángulos y lo sujeta. De ahí los triángulos: una estructura así solo cambia de forma si una barra se alarga o se acorta, y a eso la barra se resiste con tracción o compresión.",
+        "along": "Cuando una carga cruza el puente de Warren, las barras de arriba siempre están comprimidas y de las de abajo siempre se tira. Pero la mayoría de las diagonales cambian: de la barra 16 primero tiran hasta 37,3 kN y enseguida la comprimen hasta 55,9 kN. Un cable no bastaría; tiene que servir para ambas cosas.",
+        "missing": "En estos puentes no sobra ninguna barra. Si falta una, al resto le queda exactamente un movimiento, y la carga lo impulsa en cuanto la barra ausente tuviera algo que soportar. En el puente de Pratt, quite la barra 12 mientras la carga cuelga en el centro: el puente aguanta. Luego lleve la carga a la izquierda, hasta el primer nudo: se pliega."
+      },
+      "symbols": {
+        "N": "fuerza en la barra k, positiva en tracción",
+        "alpha": "ángulo de la barra k con la horizontal, desde el nudo",
+        "Wj": "carga en el nudo j",
+        "j": "número de nudos",
+        "b": "número de barras",
+        "chord": "compresión en el centro del cordón superior",
+        "W": "carga en el centro",
+        "span": "longitud del puente entre apoyos",
+        "h": "altura del puente",
+        "NE": "carga de Euler",
+        "E": "módulo de elasticidad del acero, 200 GPa",
+        "I": "momento de inercia de la sección redonda",
+        "ell": "longitud de la barra",
+        "d": "grosor de la barra",
+        "A": "matriz de las direcciones de las barras en los nudos",
+        "NR": "fuerzas de todas las barras y de los tres apoyos",
+        "Wall": "cargas en todos los nudos",
+        "v": "velocidades de todos los nudos",
+        "ek": "solo la barra k cambia de longitud",
+        "uj": "rapidez con que baja el nudo j",
+        "Nk": "fuerza que soportaba la barra ausente",
+        "elldot": "rapidez con que se separan sus extremos"
+      }
+    },
+    "checks": {
+      "cases": {
+        "truss": {
+          "count": {
+            "title": "9 nudos necesitan 15 barras",
+            "setting": "El puente de Warren con cuatro tramos.",
+            "reads": "Una celosía isostática con 9 nudos tiene 2 · 9 − 3 = 15 barras. Si se quita una, falla el conjunto.",
+            "why": "Comprueba que la página pone exactamente las barras que piden los nudos. Su puente de cuatro tramos tiene 5 nudos abajo y 4 arriba."
+          },
+          "joint": {
+            "title": "La barra extrema de un manual: 34,6 kN",
+            "setting": "Triángulos equiláteros de 5 m, cuatro tramos, 60 kN en el centro.",
+            "reads": "Una ménsula de triángulos equiláteros con 30 kN colgados del extremo libre: 0,866 · AB − 30 = 0, luego AB = 34,6 kN de tracción.",
+            "why": "Comprueba las ecuaciones del nudo. El extremo del puente es esa ménsula al revés: el apoyo empuja hacia arriba con 30 kN, así que la fuerza es igual de grande, pero de compresión."
+          },
+          "pratt": {
+            "title": "De las diagonales de Pratt se tira: 212,1 kN",
+            "setting": "El puente de Pratt, 600 kN repartidos.",
+            "reads": "Una celosía Pratt tiene montantes y diagonales que bajan hacia el centro; con carga equilibrada las diagonales interiores trabajan a tracción y los montantes a compresión.",
+            "why": "Comprueba el signo y el tamaño de la fuerza en la segunda diagonal desde la izquierda, la barra 13.",
+            "step": "Ninguna fuente da el valor. Un corte por el segundo tramo: a la izquierda el apoyo sostiene 250 kN y del primer nudo cuelgan 100 kN. La diagonal a 45° debe llevar en vertical los 150 kN restantes: 150 · √2 = 212,1 kN."
+          },
+          "howe": {
+            "title": "Las diagonales de Howe se comprimen: −212,1 kN",
+            "setting": "El puente de Howe, 600 kN repartidos.",
+            "reads": "Al contrario que en la celosía Pratt, las diagonales trabajan a compresión y los montantes a tracción.",
+            "why": "Comprueba la misma barra 13 en el puente de Howe: lo mismo, pero de compresión, porque la diagonal se inclina al revés.",
+            "step": "Ninguna fuente da el valor. Un corte por el segundo tramo: a la izquierda el apoyo sostiene 250 kN y del primer nudo cuelgan 100 kN. La diagonal a 45° debe llevar en vertical los 150 kN restantes: 150 · √2 = 212,1 kN."
+          },
+          "chord": {
+            "title": "El cordón superior: una vez y media la carga",
+            "setting": "El inicio de la página: puente de Warren, 30 m de largo, 5 m de alto, 100 kN en el centro.",
+            "reads": "Los cordones inferior y superior soportan tracción y compresión y cumplen la misma función que las alas de una viga en I.",
+            "why": "Comprueba la mayor compresión de la página con el puente tomado como una sola viga.",
+            "step": "La fuente no da fórmula. Un corte junto al centro, momentos respecto al nudo cargado: el apoyo gira con 50 kN · 15 m = 750 kN·m, el cordón superior lo contrarresta a 5 m de altura: 750/5 = 150 kN."
+          },
+          "euler": {
+            "title": "A 258 kN pandea el cordón superior",
+            "setting": "El inicio de la página, barras de acero redondo de 100 mm.",
+            "reads": "La carga crítica de Euler es la compresión con la que una columna esbelta se dobla de repente: P = π²·E·I/(K·L)², con K = 1 para dos extremos articulados. Para un círculo, I = π·r⁴/4.",
+            "why": "Comprueba con qué carga pandea la primera barra: la barra de 5 m resiste 387,6 kN y la comprime una vez y media la carga, así que a 258,4 kN."
+          }
+        }
+      },
+      "symbols": {
+        "truss_b": "número de barras",
+        "truss_j": "número de nudos",
+        "truss_N": "fuerza en la barra k, positiva en tracción",
+        "truss_push": "compresión en el centro del cordón superior",
+        "truss_W": "carga en el centro",
+        "truss_span": "longitud del puente entre apoyos",
+        "truss_h": "altura del puente",
+        "truss_E": "módulo de elasticidad del acero, 200 GPa",
+        "truss_I": "momento de inercia de la sección redonda",
+        "truss_ell": "longitud de la barra",
+        "truss_R": "fuerza del apoyo izquierdo",
+        "truss_W1": "carga en el primer nudo tras el apoyo",
+        "truss_Wbreak": "carga con la que pandea la barra",
+        "truss_r": "radio de la barra"
+      }
+    }
+  }
+}

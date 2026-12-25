@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/oilfilm";
 import { ExhibitFrame } from "./exhibit-frame";
 import { OilfilmComputed, OilfilmModel, OilfilmTrick } from "./oilfilm-sections";
 import { LENGTH, StandingView, WaterView } from "./oilfilm-views";
@@ -66,6 +67,7 @@ export function OilfilmPage() {
   return (
     <ExhibitFrame
       exhibit="oilfilm"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.oilfilm.at.franklin")}</p>

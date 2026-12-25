@@ -1,0 +1,205 @@
+{
+  "experiments": {
+    "predator": {
+      "at": {
+        "woods": "On a screen, a forest in the north of Canada seen from above: snowshoe hares and the lynxes that hunt them. Below it the years run from 1900, and two curves show how many thousand there are of each.",
+        "play": "Four sliders set how fast the hares multiply, how many a lynx catches, how much a caught hare helps the lynxes and how fast lynxes die without food. Let the years run: first the hares grow, then the lynxes, then the hares fall, then the lynxes, and it all begins again.",
+        "pelts": "The rings are real numbers: the hare and lynx pelts the Hudson's Bay Company bought from 1900 to 1920. There too the lynxes peak one or two years after the hares."
+      },
+      "view_scene": "The forest from above with hares and lynxes, below it their numbers over the years",
+      "view_phase": "The lynxes over the hares: the path round the balance",
+      "view_trick": "The four quarters round the balance and the tops of the hares and the lynxes",
+      "units": {
+        "years": "years",
+        "per_year": "per year",
+        "k": "thousand",
+        "k_short": "k",
+        "per_k": "per thousand per year",
+        "k_year": "thousand per year"
+      },
+      "scene": {
+        "hares": "{{n}} k hares",
+        "lynxes": "{{n}} k lynxes"
+      },
+      "chart": {
+        "axis_n": "thousand"
+      },
+      "phase": {
+        "axis_x": "Hares (thousand)",
+        "axis_y": "Lynxes (thousand)",
+        "balance": "balance"
+      },
+      "trick": {
+        "q_both_up": "hares ↑ lynxes ↑",
+        "q_lynx_up": "hares ↓ lynxes ↑",
+        "q_both_down": "hares ↓ lynxes ↓",
+        "q_hare_up": "hares ↑ lynxes ↓",
+        "hare_peak": "most hares",
+        "lynx_peak": "most lynxes, {{n}} years later",
+        "caption": "This page's forest's path. Right of the upright line (γ/δ hares) the lynxes grow, below the level one (α/β lynxes) the hares. The hares are most where the path crosses the level line, the lynxes only where it crosses the upright one: a quarter turn on."
+      },
+      "play": {
+        "title": "Let the years run",
+        "hint": "Let the years run and watch which curve reaches its top first. The sliders change the forest from 1900 on; “limited” gives the hares a ceiling of food.",
+        "alpha": "Hares multiply (α)",
+        "alpha_hint": "How much the hares would grow in a year with no lynxes. The mark: 0.55, from Howard's fit to the pelts.",
+        "beta": "Lynxes catch hares (β)",
+        "beta_hint": "The share of the hares a thousand lynxes catch in a year, in per cent: β = 0.028 is 2.8 %. The mark: 2.8 %.",
+        "gamma": "Lynxes die (γ)",
+        "gamma_hint": "How much the lynxes would shrink in a year with no hares. The mark: 0.84.",
+        "delta": "Hares feed lynxes (δ)",
+        "delta_hint": "By how many per cent the lynxes grow in a year per thousand hares: δ = 0.026 is 2.6 %. The mark: 2.6 %.",
+        "hares": "Hares in 1900",
+        "hares_hint": "How many thousand hares there are at the start; 30 as the pelts of 1900.",
+        "lynxes": "Lynxes in 1900",
+        "lynxes_hint": "How many thousand lynxes there are at the start; 4 as the pelts of 1900.",
+        "capacity": "Food for at most",
+        "capacity_hint": "So many thousand hares the food could feed. Below the hares' balance, γ/δ, the lynxes die out. The mark: 100.",
+        "food": "The hares' food",
+        "food_off": "unlimited",
+        "food_on": "limited",
+        "speed": "Years a second",
+        "caption": "Above, the forest: as many hares and lynxes as each kind's number against its highest. Below, both numbers over the years, the whole run faint; the triangles mark the tops, the rings the pelts of 1900 to 1920.",
+        "caption_phase": "The lynxes over the hares: the forest draws a closed path round the balance, where the dashed lines cross. With limited food it becomes a spiral.",
+        "period_tile": "One cycle",
+        "small_tile": "Cycle near the balance",
+        "lag_tile": "Lynxes after the hares",
+        "share_tile": "Share of the cycle",
+        "hares_eq_tile": "Balance: hares",
+        "lynxes_eq_tile": "Balance: lynxes",
+        "hares_max_tile": "Hares at most",
+        "lynxes_max_tile": "Lynxes at most",
+        "misfit_tile": "Miss against the pelts",
+        "halving_tile": "Swing halves in",
+        "swing_tile": "One swing",
+        "status": {
+          "both_up": "{{year}}: {{hares}} k hares, {{lynxes}} k lynxes. Plenty of hares and few lynxes: both grow.",
+          "lynx_up": "{{year}}: {{hares}} k hares, {{lynxes}} k lynxes. Plenty of hares, but many lynxes too: the hares fall, the lynxes still grow.",
+          "both_down": "{{year}}: {{hares}} k hares, {{lynxes}} k lynxes. Few hares and many lynxes: both fall.",
+          "hare_up": "{{year}}: {{hares}} k hares, {{lynxes}} k lynxes. Few hares and few lynxes: the hares grow, the lynxes still fall.",
+          "still": "At the balance: {{hares}} k hares and {{lynxes}} k lynxes, and nothing changes."
+        }
+      },
+      "sweet": {
+        "trick": "The lynxes grow as long as there are more hares than γ/δ: then they catch enough to increase. So their top comes not when the hares are most, but only when the hares, already falling, drop below γ/δ. In the same way the hares are most when the growing lynxes reach α/β. The two lines cut the plane into four quarters, and the forest passes through them in turn: hares up, lynxes up, hares down, lynxes down.",
+        "numbers": "In this page's forest the lynxes peak 1.49 years after the hares, 14 % of a cycle of 10.30 years. Near the balance it would be exactly a quarter; this page's large path is lopsided, and the two tops lie closer together."
+      },
+      "model": {
+        "intro": "Lotka (1925) and Volterra (1926) described two kinds, one eating the other, with two equations that now carry their names. The numbers here are thousands of animals, the time is in years. It is a model of living things: every animal is a fraction of a number that changes smoothly, and whatever is not hare or lynx is missing.",
+        "system": "Without lynxes the hares would grow exponentially at α; every meeting costs them, the more, the more hares and lynxes there are. Without hares the lynxes would die out at γ; the hares they catch make them grow.",
+        "system_numbers": "The numbers on this page are Howard's (2009), who fitted the equations to the Hudson's Bay Company's pelts of 1900 to 1920: α = 0.5486, β = 0.0283, γ = 0.8375 and δ = 0.0264 a year, from 30.0 thousand hares and 4.0 thousand lynxes in 1900.",
+        "balance": "Where neither number changes: there the hares depend only on the lynxes' numbers, the lynxes only on the hares'.",
+        "balance_numbers": "Here the balance lies at 31.7 thousand hares and 19.4 thousand lynxes. If the hares multiply twice as fast (α = 1.10), only the lynxes' balance rises, to 38.9 thousand; the hares' stays at 31.7.",
+        "conserved": "Divide the two equations by each other and separate the variables, and a quantity V stays the same along every path. Its contour lines are closed curves round the balance: the forest comes back to its numbers again and again.",
+        "conserved_numbers": "For this page's forest V = −2.704, and a hundred years later the same to ten digits.",
+        "linear": "Near the balance the forest behaves like a pendulum: the Jacobian there has purely imaginary eigenvalues, and a small path is an ellipse, gone round once in T₀. Lotka wrote in 1925 that the formula holds only near the balance.",
+        "linear_numbers": "Here T₀ = 9.27 years. This page's large path takes longer, 10.30 years.",
+        "quarter": "Near the balance both swing like a cosine and a sine: the lynxes follow the hares by a quarter turn, 90°, a quarter of the period.",
+        "quarter_numbers": "One per cent beside the balance (32.0 thousand hares, 19.4 thousand lynxes) the tops lie 0.249 of a cycle apart. On this page's large path it is only 14 %: 1.49 years.",
+        "means": "Volterra proved it: averaged over a whole cycle, each number is exactly its balance, however large the path.",
+        "means_numbers": "This page's forest swings between 9.4 and 75.6 thousand hares and between 4.0 and 54.8 thousand lynxes; on average they are still 31.7 and 19.4 thousand.",
+        "food": "If the hares' food runs short, they grow the more slowly the more of them there are, and at most to K. Then the balance is stable: the forest spirals into it. If K is not above γ/δ, there is not enough for the lynxes, and they die out.",
+        "food_numbers": "With food for 100 thousand hares this page's forest settles at 31.7 thousand hares and 13.24 thousand lynxes; the swing halves every 7.97 years, and one swing takes 11.36 years.",
+        "pelts": "How well the calculation meets the pelts: the misses of all 21 years, squared and added up. Howard chose the four numbers so that this was smallest.",
+        "pelts_numbers": "With his numbers E = 757.9; Howard gives 744.8: his numbers are rounded to four digits, and he solved the equations with MATLAB's ode45. The calculated tops fall in 1902.7 and 1913.0 for the hares and in 1904.2 and 1914.5 for the lynxes; the pelts have theirs in 1903 and 1913, and in 1904 and 1915."
+      },
+      "computed": {
+        "system": "The whole model is the two first-order equations above, one system for z = (x, y). It has no solution in simple functions; the page computes it step by step.",
+        "step": "The classical Runge–Kutta method: each step of a 200th of a year evaluates the equations four times and averages the slopes.",
+        "solved": "A top lies where one kind's growth per animal changes sign; the page finds it within its step by halving it forty times. It sums the means with the same steps. The quantity V checks the calculation: a hundred years later it is the same to ten digits. The browser computes the same steps.",
+        "left_out": "Left out: that animals come in whole numbers and chance can wipe a kind out at its low (Wikipedia's “atto-fox”); the seasons and the births in spring; that lynxes are not the only hunters: in the Yukon coyotes, goshawks and great horned owls eat the hares too (Krebs and colleagues, 2001), and food and hunters together drive the real ten-year cycle; that a lynx cannot eat without limit; that pelts are not counts, and hungry lynxes walk into traps more easily (Hewitt 1921, after Carpenter). The lynx pelts of 1821 to 1910 swing every 9.6 years on average (Elton and Nicholson 1942, after Krebs and colleagues); this page's forest takes 7 % longer."
+      },
+      "symbols": {
+        "x": "hares",
+        "y": "lynxes",
+        "t": "time",
+        "alpha": "the hares' growth without lynxes",
+        "beta": "the share of the hares a thousand lynxes catch in a year",
+        "gamma": "the lynxes' deaths without hares",
+        "delta": "the lynxes' growth per thousand hares",
+        "xstar": "hares at the balance",
+        "ystar": "lynxes at the balance",
+        "V": "the quantity that stays the same on every path",
+        "x0y0": "hares and lynxes at the start",
+        "J": "the Jacobian at the balance",
+        "lambda": "eigenvalues",
+        "T0": "period near the balance",
+        "A": "small swing of the hares",
+        "omega": "angular frequency",
+        "T": "length of a cycle",
+        "K": "the most hares the food feeds",
+        "E": "miss against the pelts, thousand squared",
+        "HL": "hare and lynx pelts in year j",
+        "tj": "years since 1900",
+        "z": "both numbers after n steps",
+        "h": "step",
+        "k": "slopes within the step"
+      }
+    },
+    "checks": {
+      "cases": {
+        "predator": {
+          "means": {
+            "title": "The mean is the balance: 31.72 thousand hares",
+            "setting": "This page's forest: Howard's numbers, from 30.0 thousand hares and 4.0 thousand lynxes, food unlimited; one whole cycle from one top of the hares to the next.",
+            "reads": "Volterra, after German Wikipedia: the means over a period do not depend on the start and equal the numbers of the balance. English Wikipedia: the balance lies at x = γ/δ, y = α/β.",
+            "why": "Checks the hares' mean that the page sums with its Runge–Kutta steps over a cycle against γ/δ = 0.8375/0.0264 = 31.72 thousand. Allowed: 10⁻⁹."
+          },
+          "small": {
+            "title": "Near the balance: 9.27 years",
+            "setting": "Howard's numbers, but from 32.0 thousand hares and 19.4 thousand lynxes, about one per cent beside the balance.",
+            "reads": "Wikipedia: the eigenvalues at the balance are ±i√(αγ); paths nearby are small ellipses with the period T = 2π/√(λ₁λ₂). Lotka (1925): the formula for the period holds only near the balance.",
+            "why": "Checks the length of a cycle, from one top of the hares to the next, against 2π/√(0.5486 · 0.8375) = 9.27 years. One per cent beside the balance it is off by 8·10⁻⁶; allowed is 10⁻³, as the formula is exact only at the balance itself."
+          },
+          "quarter": {
+            "title": "A quarter of a cycle apart",
+            "setting": "As above: Howard's numbers, one per cent beside the balance.",
+            "reads": "Wikipedia: linearised, the equations give a solution like simple harmonic motion, the predators trailing the prey by 90° in the cycle.",
+            "why": "Checks by what share of a cycle the lynxes' top comes after the hares': 0.249, 0.4 % short of a quarter. Allowed is 1 %: one per cent beside the balance the path is already a little lopsided; on this page's large path it is only 14 %."
+          },
+          "conserved": {
+            "title": "V stays: −2.704",
+            "setting": "This page's forest, computed for a hundred years.",
+            "reads": "Wikipedia: separating the variables and integrating gives V = δx − γ ln x + βy − α ln y, a constant that depends on the initial conditions and is conserved on each curve.",
+            "why": "Checks V of the numbers the page shows after a hundred years against V of 30.0 and 4.0 thousand by hand: −2.704. The page is off by 7·10⁻¹²; allowed is 10⁻⁹."
+          },
+          "pelts": {
+            "title": "Miss against the pelts: 744.8",
+            "setting": "This page's forest from 1900 to 1920.",
+            "reads": "Howard (2009), Table 2.6: the Hudson's Bay Company's pelts of 1900 to 1920 in thousands. He chooses the numbers that make the sum E of the squared misses smallest, and finds a = 0.5486, b = 0.0283, c = 0.0264, r = 0.8375 with E = 744.7935.",
+            "why": "Checks the page's miss against the 21 years of pelts against Howard's value: 757.9, 1.8 % more. Allowed is 3 %: Howard solved the equations with MATLAB's ode45 at its default setting, the page with 200 Runge–Kutta steps a year, and his numbers are rounded to four digits."
+          },
+          "food": {
+            "title": "Food for 100 thousand hares: 13.24 thousand lynxes",
+            "setting": "Howard's numbers, the food limited to 100 thousand hares, after 200 years.",
+            "reads": "German Wikipedia: competition within a kind enters as a term −α₁N₁², for instance because the growth rate is proportional to the distance from a capacity limit; the inner balance is N₂* = (γ₂ε₁ − α₁ε₂)/(α₁α₂ + γ₁γ₂), and it is asymptotically stable.",
+            "why": "Checks the lynxes the page shows after 200 years against the formula with ε₁ = α, γ₁ = β, α₁ = α/K, ε₂ = γ, γ₂ = δ and α₂ = 0, since the lynxes have no food limit of their own here: 13.24 thousand. The spiral halves its distance every 7.97 years; after 200 years 2.6·10⁻⁸ are left, allowed is 10⁻⁶."
+          }
+        }
+      },
+      "symbols": {
+        "predator_means": "means of the hares and the lynxes over a cycle, in thousands",
+        "predator_xy": "hares and lynxes, in thousands",
+        "predator_T": "length of a cycle",
+        "predator_t": "time",
+        "predator_alpha_gamma": "the hares' growth without lynxes, the lynxes' deaths without hares",
+        "predator_beta_delta": "catch rate per thousand lynxes, the lynxes' growth per thousand hares",
+        "predator_lambda": "eigenvalues at the balance",
+        "predator_T0": "period near the balance",
+        "predator_phase": "phase lag of the lynxes behind the hares",
+        "predator_tL": "time from the hares' top to the lynxes'",
+        "predator_V": "conserved quantity",
+        "predator_x0y0": "hares and lynxes at the start, in thousands",
+        "predator_E": "sum of the squared misses, thousand squared",
+        "predator_xy_tj": "computed hares and lynxes in year j, in thousands",
+        "predator_HL": "hare and lynx pelts in year j, in thousands",
+        "predator_tj": "years since 1900",
+        "predator_N2": "lynxes at the balance, in thousands",
+        "predator_eps": "the prey's growth, the predators' deaths (Wikipedia's ε₁, ε₂)",
+        "predator_gam12": "eating and breeding rates (Wikipedia's γ₁, γ₂)",
+        "predator_alp12": "competition within the prey and within the predators",
+        "predator_K": "the most hares the food feeds, in thousands"
+      }
+    }
+  }
+}

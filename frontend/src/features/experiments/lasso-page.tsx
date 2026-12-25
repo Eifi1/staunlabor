@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { sameBuild, useCheckSetting, useTakeCheckRequest } from "./check-setting";
+import { CHECKS } from "./checks/lasso";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import { LassoBuild, LassoComputed, LassoModel, LassoTrick, caseBuild } from "./lasso-sections";
@@ -81,6 +82,7 @@ export function LassoPage() {
   return (
     <ExhibitFrame
       exhibit="lasso"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.lasso.at.run")}</p>

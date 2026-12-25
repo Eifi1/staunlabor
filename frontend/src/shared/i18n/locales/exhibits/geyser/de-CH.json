@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "geyser": {
+      "at": {
+        "shaft": "Ein enger Schacht im Boden, dem Geysir Old Faithful im Yellowstone-Nationalpark nachgebaut: Er füllt sich mit heissem Wasser und wird von unten geheizt. Eineinhalb Stunden lang geschieht oben fast nichts. Dann steigt ein Strahl 40 m hoch, und alles beginnt von vorn.",
+        "try": "Sie sehen in den Schacht hinein und daneben, wie heiss das Wasser in jeder Tiefe ist und wo es dort kochen würde. Sie wählen, wie tief das Wasser steht, wie stark geheizt wird und wie viel Wasser zufliesst.",
+        "weak": "Heizen Sie nur schwach, bleibt der Ausbruch aus. Dann kocht es tatsächlich dauernd, aber nur oben."
+      },
+      "view_shaft": "Der Schacht des Geysirs im Schnitt, daneben die Temperatur des Wassers und sein Siedepunkt in jeder Tiefe",
+      "view_wait": "Die Temperaturen unten, in der Mitte und oben im Schacht von einem Ausbruch bis zum nächsten",
+      "view_trick": "Der Siedepunkt in jeder Tiefe vor und nach dem ersten Schwall, dazu die Temperatur des Wassers",
+      "play": {
+        "title": "In den Schacht schauen",
+        "hint": "Lassen Sie den Schacht volllaufen und warten Sie auf den Ausbruch. Heizen Sie dann schwächer.",
+        "jump": "Zum Ausbruch",
+        "faithful": "Wie Old Faithful",
+        "weak": "Zu schwach geheizt",
+        "depth": "Wassertiefe",
+        "depth_hint": "Wie tief das Wasser steht, wenn der Schacht voll ist. Die Marke sind die 15 m von Old Faithful.",
+        "power": "Heizung von unten",
+        "power_hint": "Heisses Wasser und Dampf aus der Tiefe bringen diese Wärme. Die Marke ist so gewählt, dass die Pausen so lang sind wie am Old Faithful.",
+        "inflow": "Zufluss",
+        "inflow_hint": "Wasser von 80 °C. Bei 5 Litern pro Sekunde ist der Schacht von Old Faithful nach 75 Minuten voll.",
+        "eruption": "Die Ausbrüche sind",
+        "long": "lang: Schacht leer",
+        "short": "kurz: ein Drittel bleibt",
+        "caption": "Links der Schacht, rechts auf gleicher Höhe die Temperatur seines Wassers (Balken) und sein Siedepunkt (Linie). Berührt ein Balken die Linie, kocht es dort; ausgefüllt ist, was heisser ist als sein Siedepunkt. Die Minuten zählen seit dem Beginn des letzten Ausbruchs. Den Strahl zeichnet das Bild in kleinerem Massstab als den Schacht.",
+        "since": "nach {{min}} min",
+        "interval_tile": "Von Ausbruch zu Ausbruch",
+        "bottom_tile": "Unten zuletzt",
+        "floor_tile": "Siedepunkt am Grund",
+        "height_tile": "Höhe des Strahls",
+        "speed_tile": "Tempo am Boden",
+        "thrown_tile": "Wasser pro Ausbruch",
+        "lasts_tile": "Dauer des Ausbruchs",
+        "steam_tile": "Davon wird Dampf",
+        "status": {
+          "filling": "Der Schacht füllt sich: {{level}} von {{depth}} m.",
+          "heating": "Der Schacht ist voll und heizt sich auf. Dem obersten Wasser fehlen noch {{k}} °C, bis es kocht.",
+          "simmering": "Oben kocht es und spritzt. In der Mitte fehlen noch {{k}} °C, bis ein Schwall alles auslöst.",
+          "spring": "Oben kocht es und spritzt, und dabei bleibt es: Für einen Ausbruch müsste die Heizung stärker sein als {{kw}} kW.",
+          "splash": "Der erste Schwall ist draussen, 2 m Wasser weniger drücken nach unten. Die Mitte ist {{hot}} °C heiss, dort kocht es jetzt schon bei {{boils}} °C.",
+          "erupting": "Ausbruch: In der ganzen Tiefe wird ein Teil des Wassers zu Dampf und schleudert das übrige hinaus, bis {{h}} m hoch."
+        }
+      },
+      "scene": {
+        "heat": "Wärme von unten",
+        "water": "Balken: so heiss ist das Wasser",
+        "curve": "Linie: hier kocht es"
+      },
+      "film": {
+        "faster": "Zeitraffer: {{k}}-mal schneller",
+        "still": "Zeit angehalten"
+      },
+      "wait": {
+        "axis_temp": "Temperatur in °C",
+        "axis_time": "Minuten seit dem Ende des letzten Ausbruchs",
+        "full": "voll",
+        "bottom": "unten",
+        "middle": "Mitte",
+        "top": "oben",
+        "caption": "Eine Pause von Anfang bis Ende: wie heiss das Wasser unten, in der Mitte und oben wird, sobald es da ist. Gestrichelt der Siedepunkt an der Oberfläche, 92 °C. Erreicht ihn das oberste Wasser im vollen Schacht, schwappt es über."
+      },
+      "trick": {
+        "axis_depth": "Tiefe unter dem vollen Wasserspiegel",
+        "axis_temp": "Temperatur in °C",
+        "caption": "Ihr Schacht am Ende der Pause, gleich nach dem ersten Schwall. Gestrichelt der Siedepunkt vorher, durchgezogen nachher. Wo der Balken über die durchgezogene Linie hinausreicht (ausgefüllt), ist das Wasser jetzt zu heiss."
+      },
+      "model": {
+        "intro": "Der Schacht ist jener, mit dem Kieran O’Hara und E. K. Esawi 2013 Old Faithful nachrechneten: 1.5 m² weit, das Wasser 15 m tief, in drei Portionen übereinander, jede in sich gut durchmischt. Einen echten Schacht, eng und verwinkelt, vereinfacht das stark.",
+        "pressure": "In der Tiefe z drückt die Luft und dazu das Wasser darüber. In Yellowstone, 2240 m über Meer, sind es an der Oberfläche 772 hPa und in 15 m Tiefe fast dreimal so viel.",
+        "boiling": "Je höher der Druck, desto heisser muss Wasser werden, bis es kocht (Gleichung von Clausius und Clapeyron).",
+        "curve": "So kocht das Wasser an der Oberfläche schon bei 92 °C, in 5 m Tiefe bei 106 °C und in 10 m bei 116 °C. Jede Portion kocht zuerst an ihrer Oberseite, wo am wenigsten auf ihr liegt.",
+        "splash": "Kocht die oberste Portion des vollen Schachts, wirft ein Schwall zwei Meter Wasser hinaus. So viel, 0.2 bar, fiel der Druck im Old Faithful, unmittelbar bevor er ausbrach. Kocht nun auch die mittlere Portion, leert sich der Schacht. Sonst läuft der Schwall zurück, und es heizt weiter.",
+        "threshold": "Damit es je so weit kommt, muss genug Wärme von unten nachfliessen. Bei 15 m Tiefe sind es in diesem Modell 157 kW. Mit weniger bleibt die Mitte zu kalt, und es kocht nur oben.",
+        "steam": "Fällt der Druck weg, ist das Wasser heisser, als es sein kann. Die überschüssige Wärme macht aus einem Teil davon Dampf.",
+        "steam_numbers": "Mit 116 °C werden aus dem untersten Wasser 4.3 % zu Dampf, über den ganzen Schacht gerechnet sind es 2.1 %. Das klingt nach wenig, aber ein Kilogramm Wasser gibt so 47 Liter Dampf.",
+        "jet": "Was der Dampf im besten Fall leisten könnte, und die Höhe und das Tempo des Strahls, der einen Anteil η davon abbekommt.",
+        "jet_numbers": "Ganz ausgenutzt würde diese Arbeit das Wasser 126 m hoch werfen. Old Faithful erreicht im Mittel 40 m; darauf ist η = 0.32 eingestellt. Der Rest geht verloren, vermutlich vor allem, weil sich der Strahl reibt, wirbelt und Luft mitreisst. Mit 101 km/h verlässt das Wasser hier den Boden."
+      },
+      "computed": {
+        "system": "Im vollen Schacht sind es drei Differentialgleichungen erster Ordnung, eine für jede Portion Wasser. Jede gibt Wärme an die nächste darüber ab, umso mehr, je grösser der Unterschied ist.",
+        "balance": "Unten kommt die Heizung hinein, oben bleibt die Wärme, bis es kocht.",
+        "solved": "Der Browser rechnet in Schritten von zwei Sekunden: Er mischt den Zufluss ein, gibt die Wärme nach oben weiter und prüft, ob eine Portion ihren Siedepunkt erreicht hat. Kocht sie, steigt der Überschuss als Dampf in die nächste und wärmt sie. Bricht es einen Tag lang nicht aus, gilt der Schacht als kochende Quelle.",
+        "set": "Eingestellt und nicht vorhergesagt sind die 470 kW Heizung, so dass 92 Minuten vergehen, der Anteil η und wie schnell sich der Schacht leert. Dass es nach einem kurzen Ausbruch 66 Minuten sind, folgt daraus. Warum manche Ausbrüche kurz sind, erklärt das Modell nicht.",
+        "left_out": "Weggelassen: eine seitliche Kammer, in der sich Dampf sammelt, wie man sie unter mehreren Geysiren vermutet; Engstellen im Schacht; Gase im Wasser; Wärme, die an Fels und Luft verloren geht; der Zufluss, sobald der Schacht voll ist. Echte Geysire sind auch unregelmässiger: Old Faithful spritzt oft minutenlang, bevor er ausbricht, und seine Pausen schwanken stark."
+      },
+      "sweet": {
+        "trick": "Wasser kocht nicht immer bei derselben Temperatur: Je stärker es gedrückt wird, desto heisser kann es werden. Zuoberst im Schacht kocht es hier bei 92 °C, 15 m tiefer erst bei 123 °C. Darum wird das Wasser unten 116 °C heiss und bleibt still. Das Wasser darüber hält es zu wie ein Deckel.",
+        "numbers": "Zuletzt kocht das oberste Wasser und schwappt über. Sind zwei Meter draussen, kocht es in der Mitte schon bei 101 °C, das Wasser dort ist aber 104 °C heiss. Es wird zum Teil zu Dampf und wirft hinaus, was auf ihm liegt. Damit fehlt auch dem untersten Wasser der Deckel.",
+        "wait": "Danach ist der Schacht leer, und darum die Pause: Er füllt sich in 75 Minuten und braucht noch 14, bis es oben wieder kocht. Dauernd kocht er in diesem Modell nur, wenn zu wenig Wärme nachkommt: Dann verliert er sie oben, und die Mitte wird nie heiss genug.",
+        "rangers": "Bleibt nach einem kurzen Ausbruch das unterste Drittel im Schacht, ist er schneller wieder voll, und der nächste kommt in diesem Modell nach 66 statt nach 92 Minuten. So sagten es 2004 auch die Ranger am Old Faithful voraus: 65 Minuten nach einem kurzen Ausbruch, 92 nach einem langen. Seine Pausen sind seither länger geworden; Anfang 2025 lagen sie im Median bei 102 Minuten."
+      },
+      "symbols": {
+        "p": "Druck in der Tiefe z",
+        "p0": "Druck der Luft an der Oberfläche, 77 200 Pa",
+        "rho": "Dichte des heissen Wassers, 960 kg/m³",
+        "g": "Fallbeschleunigung, 9.81 m/s²",
+        "z": "Tiefe unter dem Wasserspiegel",
+        "Ts": "Siedepunkt beim Druck p",
+        "hundred": "Siedepunkt von 100 °C (373.15 K) bei 101 325 Pa",
+        "R": "Gaskonstante, 8.314 J/(mol K)",
+        "M": "Masse eines Mols Wasser, 0.018 kg",
+        "L": "Wärme, die ein Kilogramm Wasser zu Dampf macht, 2.257 MJ",
+        "P": "Heizleistung von unten",
+        "K": "Wärme, die pro Grad Unterschied von einer Portion zur nächsten fliesst, 18 000 W/K",
+        "d": "Tiefe des Wassers im vollen Schacht",
+        "Tsz": "Siedepunkt unter so viel Wasser",
+        "x": "Anteil des Wassers, der zu Dampf wird",
+        "c": "Wärme, die ein Kilogramm Wasser um 1 K erwärmt, 4190 J",
+        "T": "Temperatur des Wassers vor dem Ausbruch",
+        "T0": "Siedepunkt an der Oberfläche, 365.5 K",
+        "w": "Arbeit, die ein Kilogramm Wasser im besten Fall leistet",
+        "wmean": "dieselbe, gemittelt über den Schacht, 1235 J/kg",
+        "eta": "Anteil davon, den der Strahl bekommt, 0.32",
+        "h": "Höhe des Strahls",
+        "v": "Tempo des Wassers am Boden",
+        "T123": "Temperatur unten, in der Mitte und oben",
+        "m": "Masse einer Portion, 7200 kg bei 15 m",
+        "t": "Zeit"
+      }
+    },
+    "checks": {
+      "cases": {
+        "geyser": {
+          "thin_air": {
+            "title": "Siedepunkt am Old Faithful: 93 °C",
+            "setting": "Die Oberfläche des Wassers, 2240 m über Meer.",
+            "reads": "Das Merkblatt des Nationalparks sagt, dass Wasser auf dieser Höhe, 2245 m, bei 93 °C kocht.",
+            "why": "Prüft das obere Ende der Siedekurve. Die Seite rechnet mit der Normalatmosphäre, 772 hPa, und liegt 0.6 °C darunter; das Merkblatt rundet auf ganze Grade."
+          },
+          "weight": {
+            "title": "Unter vier Metern Wasser: 105 °C",
+            "setting": "Der Schacht der Seite, 11 m unter dem Boden.",
+            "reads": "O’Hara und Esawi geben für 11 m Tiefe im Schacht einen Siedepunkt von 105 °C an. Das Wasser steht dort nie höher als etwa 7 m unter dem Boden.",
+            "why": "Prüft, wie stark das Gewicht des Wassers den Siedepunkt hebt. Von Hand: 11 − 7 = 4 m Wasser. Die Seite kommt auf 103.6 °C; ein halber Meter mehr oder weniger macht gut 1 °C aus."
+          },
+          "long_wait": {
+            "title": "Nach einem langen Ausbruch: 92 Minuten",
+            "setting": "Der Schacht der Seite, von einem langen Ausbruch zum nächsten.",
+            "reads": "Das Merkblatt von 2004 nennt 92 Minuten bis zum nächsten Ausbruch, wenn der letzte länger als 2.5 Minuten dauerte. Zufluss, Weite und Tiefe des Schachts sind die von O’Hara und Esawi.",
+            "why": "Hier ist das Modell eingestellt, nicht geprüft: Die Heizleistung wurde so gewählt, dass die Seite diese Zahl trifft. Erst der nächste Fall prüft etwas."
+          },
+          "short_wait": {
+            "title": "Nach einem kurzen Ausbruch: 65 Minuten",
+            "setting": "Der Schacht der Seite; nach jedem Ausbruch bleibt das unterste Drittel darin.",
+            "reads": "Das Merkblatt von 2004 nennt 65 Minuten, wenn der letzte Ausbruch kürzer als 2.5 Minuten war. O’Hara und Esawi fanden für die Jahre 2000 bis 2011 eine zweite Häufung bei etwa 60 bis 65 Minuten.",
+            "why": "Prüft das Modell an einer Zahl, die bei seiner Einstellung nicht verwendet wurde. Es kommt auf 66 Minuten: Ein Drittel weniger zu füllen spart 25 Minuten. Dass ein kurzer Ausbruch gerade ein Drittel übrig lässt, ist eine Annahme von O’Hara und Esawi."
+          },
+          "steam": {
+            "title": "Dampf aus Wasser von 118 °C: 4.5 %",
+            "setting": "Wasser von 118 °C, dem höchsten Wert aus 21.7 m Tiefe, von kurzen Spitzen abgesehen.",
+            "reads": "Hurwitz und andere rechnen, dass aus Wasser von 118 °C, das sich ohne Reibung bis auf 93 °C ausdehnt, 4.5 % Dampf entstehen. Ohne genaue Tabellen gilt X = c·(T − T₀)/L.",
+            "why": "Prüft den Anteil Dampf. Die Seite kommt auf 4.8 %, etwas mehr, weil sie nicht abzieht, was der Dampf beim Hinauswerfen an Wärme verbraucht."
+          },
+          "jet": {
+            "title": "Ein Strahl von 40 m: 28 m/s",
+            "setting": "Der Ausbruch der Seite.",
+            "reads": "Ohne Luftwiderstand hängen Höhe und Tempo eines Strahls durch v² = 2·g·h zusammen. Old Faithful wirft im Mittel 40 m hoch.",
+            "why": "Prüft das Tempo gegen die mittlere Höhe. Von Hand: √(2 · 9.81 · 40) = 28.0 m/s, 101 km/h. Die Höhe selbst ist im Modell eingestellt, nicht vorhergesagt."
+          }
+        }
+      },
+      "symbols": {
+        "geyser_Ts": "Siedepunkt",
+        "geyser_hundred": "Siedepunkt von 100 °C (373.15 K) bei 101 325 Pa",
+        "geyser_R": "Gaskonstante",
+        "geyser_M": "Masse eines Mols Wasser",
+        "geyser_L": "Wärme, die ein Kilogramm Wasser zu Dampf macht",
+        "geyser_p": "Druck in der Tiefe z",
+        "geyser_p0": "Druck der Luft auf 2240 m über Meer",
+        "geyser_rho": "Dichte des heissen Wassers, 960 kg/m³",
+        "geyser_z": "Wasser darüber",
+        "geyser_dt": "Zeit von Ausbruch zu Ausbruch",
+        "geyser_V": "Wasser, das ein Ausbruch hinauswirft",
+        "geyser_q": "Zufluss, 0.005 m³/s",
+        "geyser_th": "Heizen bis zum Sieden, nachdem der Schacht voll ist",
+        "geyser_Q": "Abfluss beim Ausbruch, 0.11 m³/s",
+        "geyser_x": "Anteil des Wassers, der zu Dampf wird",
+        "geyser_c": "Wärme, die ein Kilogramm Wasser um 1 K erwärmt",
+        "geyser_T": "Temperatur des Wassers",
+        "geyser_T0": "Siedepunkt an der Oberfläche",
+        "geyser_v": "Tempo am Boden",
+        "geyser_h": "Höhe des Strahls"
+      }
+    }
+  }
+}

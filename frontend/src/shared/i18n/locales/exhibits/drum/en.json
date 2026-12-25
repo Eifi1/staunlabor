@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "drum": {
+      "at": {
+        "membrane": "A round membrane, 30 cm across, is stretched tight over a ring. It vibrates over a hundred times a second, far too fast for the eye: all one sees is a shimmer.",
+        "lamp": "In the dark only a flashing lamp lights it, its rate set by you. When it flashes almost as often as the membrane vibrates, the membrane seems to swing slowly; when it flashes exactly as often, the membrane freezes. Then its pattern shows: rings and spokes standing still.",
+        "strike": "Struck with a beater, the membrane vibrates in many shapes at once. Can it still be frozen then?"
+      },
+      "view_top": "The membrane from above",
+      "view_mesh": "The membrane seen at a slant",
+      "view_ladder": "The membrane's notes against the whole multiples of the lowest",
+      "view_trick": "How fast each vibration seems when the lamp flashes at the lowest note",
+      "play": {
+        "title": "The membrane under the flashing lamp",
+        "hint": "Choose a mode, or tap the membrane to strike it there. Bring the lamp close to the note: the motion slows down and at last stands still.",
+        "excitation": "Excitation",
+        "excitations": {
+          "mode": "One mode",
+          "strike": "Struck"
+        },
+        "mode": "Mode (diameters, circles)",
+        "in_time": "Flash in time",
+        "slower": "1 Hz slower",
+        "lamp": "Flashes a second",
+        "lamp_hint": "The page starts at 217 Hz. Type a number to hit it exactly. The mark shows the chosen mode's note: if the lamp flashes that often, or half or a third as often, the mode stands still.",
+        "tension": "Tension",
+        "tension_hint": "The page starts at 400 N per metre of edge. Four times as much doubles every note; the lamp stays where it is.",
+        "strike_at": "Where it is struck, from the centre",
+        "strike_hint": "Struck in the centre, only the rings vibrate. The mark at 43.6 % is the nodal circle of the mode (0, 2): struck there, that mode is missing.",
+        "tone": "Note of the mode",
+        "ratio": "Times the lowest",
+        "seen": "Apparent vibration",
+        "still": "stands still",
+        "speed": "Wave speed",
+        "none": "no mode",
+        "caption": "Drawn as the flashes show the membrane: the picture stays until the next flash. Red where it rises, blue where it sinks, the nodal lines dashed. The swing is greatly exaggerated.",
+        "status": {
+          "mode": "Mode ({{m}}, {{n}}) at {{hz}} Hz, the lamp flashing {{lamp}} times a second: the membrane seems to vibrate {{seen}} times a second.",
+          "still": "Mode ({{m}}, {{n}}) at {{hz}} Hz, the lamp flashing {{lamp}} times a second: the membrane stands still.",
+          "struck": "Struck at {{at}} % of the radius. Standing still: {{still}}. The lowest other modes seem to vibrate at {{others}} Hz."
+        }
+      },
+      "ladder": {
+        "axis": "note / lowest",
+        "caption": "The notes of the 17 lowest modes as multiples of the lowest; dashed, the whole multiples where a string's overtones lie. The chosen mode in red. Once struck, each line is as tall as its mode vibrates (root mean square over the membrane, the strongest full)."
+      },
+      "trick": {
+        "axis_seen": "apparent / lowest",
+        "axis_tone": "note / lowest",
+        "caption": "How fast each vibration seems to vibrate when the lamp flashes in time with the lowest note, as a share of it; to the right its note as a multiple of the lowest. Hollow: a string's overtones, all at naught. Filled: the membrane's notes. Dashed: the teeth every note lies on."
+      },
+      "model": {
+        "intro": "The page's membrane is 30 cm across, weighs 0.25 kg per square metre and is pulled with 400 N per metre of edge. Waves run on it at 40 m/s.",
+        "wave": "An ideal membrane has no stiffness of its own; only the tension pulls it back, and it is held at the rim. Its small swing obeys the wave equation, and the waves run at the square root of tension over mass per area.",
+        "modes_intro": "Separated in polar co-ordinates, there are vibrations that keep their shape: the modes. The mode (m, n) has m nodal diameters and n nodal circles, the rim counted.",
+        "modes": "Each mode vibrates at its own frequency. For the rim to stand still, j_mn must be a zero of the Bessel function J_m, the n-th.",
+        "bessel": "The Bessel function as a power series. The page sums it until a term no longer changes the sum.",
+        "zeros": "Its first zeros: j₀₁ = 2.405, j₁₁ = 3.832, j₂₁ = 5.136, j₀₂ = 5.520. So the membrane's notes stand in the ratios 1 : 1.593 : 2.136 : 2.295 : 2.653 : 2.917, no whole numbers as on a string. On the page's membrane that is 102.1, 162.6, 218.0 and 234.3 Hz for the first four. The page shows the 17 modes below five times the lowest note.",
+        "rings": "The inner nodal circles lie at j_mk/j_mn of the radius: the ring of the mode (0, 2) at 0.436, that of the mode (1, 2) at 0.546. The m nodal diameters cut the circle into 2m equal pieces. Four times the tension doubles every note.",
+        "lamp": "The eye sees the membrane only at the flashes. A vibration at the frequency f, lit f_s times a second, looks from flash to flash exactly like one at f − n·f_s, for any whole number n. A standing vibration has no direction; the eye sees the slowest.",
+        "strobe": "The apparent frequency. At the start the mode (2, 1) vibrates at 217.96 Hz, and the lamp flashes 217 times: the membrane seems to vibrate 0.96 times a second. It stands still when f is a whole multiple of f_s: at 217.96 Hz, at half that, 108.98 Hz, and at a third, 72.65 Hz.",
+        "strike_intro": "A blow of the beater pushes the membrane at one point. Each mode takes as much of it as it swings there itself, divided by its norm and its note, and vibrates from naught as a sine. This follows from the modes' orthogonality; the page's sources do not write it so.",
+        "strike": "How strongly each mode vibrates after the blow; the angle counts from the diameter through the point struck. Measured as the root mean square over the membrane: struck in the centre, only the rings (m = 0) vibrate, as 1 : 0.66 : 0.53 : 0.46. At 0.436 of the radius the mode (0, 2) is missing. At half the radius (1, 1) vibrates with 99 % of (0, 1)."
+      },
+      "computed": {
+        "system": "The page needs no time loop: notes, shapes and picture are closed forms, computed in your browser with the same formulas as in the page's engine.",
+        "eigen": "The modes are the eigenfunctions of the Laplace operator on the disc, naught at the rim; their eigenvalues are (j_mn/a)². Each mode is an undamped oscillator with its own angular frequency.",
+        "series": "The Bessel function is summed as a power series, each term from the one before; on the page's range it keeps Bessel's recurrence J_(m−1) + J_(m+1) = (2m/x)·J_m to 10⁻¹². The page looks for its zeros in steps of 0.25 for a change of sign, then halves the interval until it cannot be halved.",
+        "drawing": "The membrane is drawn at the last flash; the picture stays until the next. When the lamp flashes more often than the screen shows pictures, one sees the latest flash. The swing is greatly exaggerated: a mode alone is in full colour at its highest point. Struck, the largest swings of all the modes count, added as squares; the rare places beyond stay in full colour.",
+        "left_out": "Left out: every loss (struck, the membrane here rings for ever); the air above and below the membrane, which it has to move, and its own stiffness, both of which shift a real drum's notes; swings so wide that the tension changes; the ring's give; how long a flash lasts; after a blow, every mode above five times the lowest note; and how the exhibit drives its membrane."
+      },
+      "sweet": {
+        "trick": "The trick: the lamp freezes a vibration when the vibration goes back and forth a whole number of times between two flashes. A string's overtones are whole multiples of its fundamental: if the lamp flashes at the fundamental, they all stand still, and the whole string freezes.",
+        "numbers": "The drumhead's notes are no whole multiples: 1.593, 2.136, 2.295 … times the lowest. If the lamp flashes at the lowest note, only that one stands still. The mode (1, 1) then seems to vibrate 41.5 times a second, (2, 1) 13.8 times, (0, 2) 30.2 times: the struck membrane keeps trembling. Only one mode at a time can be stilled."
+      },
+      "symbols": {
+        "u": "displacement of the membrane",
+        "t": "time",
+        "c": "wave speed",
+        "a": "radius of the membrane, to the rim",
+        "phi": "angle round the centre",
+        "T": "tension, force per metre of edge",
+        "sigma": "mass per area",
+        "m": "number of nodal diameters",
+        "n": "number of nodal circles, the rim counted",
+        "Jm": "Bessel function of the first kind of order m",
+        "jmn": "n-th zero of J_m",
+        "r": "distance from the centre",
+        "fmn": "note of the mode (m, n)",
+        "x": "argument of the function",
+        "k": "number of the term",
+        "fseen": "apparent frequency",
+        "f": "frequency of the vibration",
+        "fs": "flashes a second",
+        "ns": "the whole number nearest f/f_s",
+        "bmn": "swing of the mode (m, n) after the blow, up to the blow's strength",
+        "rho0": "point struck: distance from the centre as a share of the radius",
+        "Nmn": "square of the mode, summed over the disc of radius 1",
+        "eps": "integral over the angle: π without, π/2 with nodal diameters",
+        "shape": "mode (m, n)",
+        "kmn": "wave number of the mode, the square root of its eigenvalue",
+        "q": "swing of the mode over time",
+        "omega": "angular frequency of the mode"
+      }
+    },
+    "checks": {
+      "cases": {
+        "drum": {
+          "first_zero": {
+            "title": "The first zero of J₀: 2.40483",
+            "setting": "The mode (0, 1), the membrane as at the start.",
+            "reads": "The Bessel function of the first kind can be written as a power series: J_α(x) = Σ (−1)^m/(m!·Γ(m + α + 1))·(x/2)^(2m+α). The first zeros of J₀ lie at about 2.40483, 5.52008 and 8.65373.",
+            "why": "Checks the page's series and its search: the first zero it finds by halving is the tabled one, to five places."
+          },
+          "fundamental": {
+            "title": "The lowest note: 102.064 Hz",
+            "setting": "The mode (0, 1) on the page's membrane: radius 15 cm, 400 N per metre of edge, 0.25 kg per square metre.",
+            "reads": "The wave speed is c = √(N*_rr/(ρh)): the tension at the edge per metre over the mass per area, density times thickness. The modes vibrate at the angular frequencies ω_mn = α_mn·c/a, α_mn the zeros of J_m; the source gives α₀₁ = 2.40483.",
+            "why": "Checks the page's lowest note against the source's formulas. By hand: c = √(400/0.25) = 40 m/s, f = ω/(2π) = 2.40483 · 40/(2π · 0.15) = 102.064 Hz."
+          },
+          "ratio_11": {
+            "title": "The second note: 1.593 times the lowest",
+            "setting": "The mode (1, 1): one nodal diameter and the rim.",
+            "reads": "The source gives α₁₁ = 3.83171 and α₀₁ = 2.40483; the frequencies go as the zeros. Russell: the frequency of the (1,1) mode is 1.593 times that of the (0,1) mode.",
+            "why": "Checks that the second note is no whole multiple of the lowest; this is where a drum differs from a string. By hand: 3.83171/2.40483 = 1.59334."
+          },
+          "ratio_02": {
+            "title": "The ring: 2.295 times the lowest note",
+            "setting": "The mode (0, 2): no diameter, one ring and the rim.",
+            "reads": "The source gives α₀₂ = 5.52008. Russell: the frequency of the (0,2) mode is 2.295 times that of the (0,1) mode.",
+            "why": "Checks the note of the mode with a ring. By hand: 5.52008/2.40483 = 2.29541."
+          },
+          "nodal_ring": {
+            "title": "The nodal circle of the mode (0, 2): 0.436 of the radius",
+            "setting": "The mode (0, 2); its inner nodal circle dashed.",
+            "reads": "The mode (0, 2) has two nodal circles: the rim and one at 0.436·a from the centre, a the radius (Russell). Its shape is J₀(α₀₂·r/a), and the zeros are those of J₀.",
+            "why": "Checks the drawing's nodal lines: the inner circle lies at α₀₁/α₀₂ = 2.40483/5.52008 = 0.43565 of the radius.",
+            "step": "The shape J₀(α₀₂·r/a) is naught inside where its argument reaches the first zero of J₀: α₀₂·r/a = α₀₁, so r/a = α₀₁/α₀₂. None of the sources writes this quotient; Russell gives its result, 0.436."
+          },
+          "strobe": {
+            "title": "Under the lamp: 0.96 times a second",
+            "setting": "The page as it starts: the mode (2, 1), the lamp at 217 flashes a second.",
+            "reads": "Sampled, a real oscillation has the alias frequencies |f + N·f_s|; the usual reconstruction gives the smallest of them. An object turning 60 times a second, lit by 60 flashes a second, appears to stand still.",
+            "why": "Checks how fast the membrane seems to vibrate under the lamp at the start. By hand: f₂₁ =5.13562 · 40/(2π · 0.15) = 217.9625 Hz; of all |217.9625 + N · 217| Hz, 0.9625 Hz is the smallest. The source's rounded zero moves this by 10⁻⁴ Hz.",
+            "step": "The first source gives the alias frequencies of a real oscillation and that the reconstruction takes the smallest; the second, that a picture which looks the same at every flash stands still. A mode's swing, cos(2π·f·t), is at the flashes the same as the one at the smallest alias frequency; the eye puts the pictures together into that slow swing."
+          }
+        }
+      },
+      "symbols": {
+        "drum_J0": "Bessel function of order zero",
+        "drum_j01": "first zero of J₀",
+        "drum_f01": "the membrane's lowest note",
+        "drum_omega": "angular frequency of the mode",
+        "drum_alpha": "zero of the Bessel function, as the source gives it",
+        "drum_c": "wave speed",
+        "drum_a": "radius of the membrane",
+        "drum_T": "tension per metre of edge",
+        "drum_sigma": "mass per area",
+        "drum_fmn": "note of the mode (m, n)",
+        "drum_r": "radius of the inner nodal circle",
+        "drum_fseen": "apparent frequency",
+        "drum_N": "whole number",
+        "drum_fs": "flashes a second"
+      }
+    }
+  }
+}

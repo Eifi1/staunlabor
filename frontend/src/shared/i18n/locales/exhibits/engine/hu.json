@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "engine": {
+      "at": {
+        "cylinder": "Egy benzinmotor felvágott hengere: dugattyú, két szelep, gyújtógyertya. A dugattyút hajtókar köti a forgattyúhoz, amely a fel-le mozgásból forgást csinál.",
+        "strokes": "Két fordulat, négy ütem. A dugattyú levegőt és benzint szív be, összenyomja, a szikra meggyújtja, a forró gáz lenyomja a dugattyút, és a következő löketben távozik a kipufogón.",
+        "wheel": "Hajtás tehát négy ütemből csak egyben van. A sűrítéshez a forgattyúnak még adnia is kell valamit. Ezt a lendkerékből veszi, a tengelyén ülő nehéz tárcsából."
+      },
+      "view_scene": "Henger, dugattyú, forgattyú és lendkerék, mellette az ütem és a nyomás–térfogat hurok",
+      "view_chart": "A forgattyú nyomatéka két fordulaton át",
+      "view_trick": "A hő mekkora része lesz munka: a modellben és az utcai autókban",
+      "play": {
+        "title": "Forgassa a forgattyút",
+        "hint": "Hagyja járni a motort, vagy forgassa kézzel a forgattyút. Aztán vegye a lendkereket egyre könnyebbre.",
+        "cylinders": "Hengerek",
+        "caption": "Balra egy henger, erősen lelassítva, a lendkerék kicsinyítve. Jobbra a nyomás a térfogat szerint: a hurok területe egy kör munkája, a karika a gáz mostani állapota. Több hengernél mind ugyanazt teszi, csak egymás után.",
+        "crank": "Forgattyú",
+        "crank_hint": "Forgassa kézzel: 720° két fordulat, minden 180° egy ütem. A motor addig megáll.",
+        "ratio": "Sűrítés",
+        "ratio_hint": "Hányszor kisebbre nyomja a dugattyú a teret. A benzines személyautók többnyire a jelek között vannak, 8 és 12 között.",
+        "wheel": "Lendkerék",
+        "wheel_hint": "A tömege, egy 30 cm átmérőjű tárcsa. 1 kg-nál és tízszeres sűrítésnél a motor négy hengerig leáll.",
+        "share_tile": "Munkává váló hő",
+        "spent_tile": "Gáz a szelep nyitásakor",
+        "push_tile": "A munkaütem ad",
+        "take_tile": "A sűrítés elvesz",
+        "mean_tile": "Átlagos nyomaték",
+        "most_tile": "Legnagyobb nyomaték",
+        "swing_tile": "A kerék felvesz és visszaad",
+        "stored_tile": "A kerékben 1000/min-nél",
+        "status": {
+          "heat": "Hengerenként és körönként {{heat}} J hőből a modellben {{work}} J lesz munka, {{lost}} J a kipufogógázzal távozik.",
+          "turns": "Percenkénti 1000 fordulatnál a sebesség {{slowest}} és {{fastest}} között ingadozik.",
+          "stops": "A motor leáll: a lendkerék túl könnyű ahhoz, hogy a következő lökésig átvigye a forgattyút. Ha járna:"
+        }
+      },
+      "scene": {
+        "draw": "Szívás",
+        "squeeze": "Sűrítés",
+        "push": "Munka",
+        "blow": "Kipufogás",
+        "axis_pressure": "Nyomás, bar",
+        "axis_volume": "Térfogat, L"
+      },
+      "chart": {
+        "caption": "Az összes henger együttes nyomatéka két fordulaton át. A nullvonal fölött hajtanak, alatta a sűrítés fékez. Szaggatva: az átlag, amennyit a motor lead. Ami fölötte van, azt a lendkerék felveszi, ami alatta hiányzik, azt visszaadja.",
+        "axis_torque": "Nyomaték, N·m",
+        "axis_angle": "A forgattyú szöge"
+      },
+      "trick": {
+        "five": "Modell, 5-szörös sűrítés: {{least}} % munka",
+        "ten": "Modell, 10-szeres sűrítés: {{least}} % munka",
+        "burnt": "10-szeres, γ = 1,3, mint az égett gázé: {{least}} % munka",
+        "road": "A legtöbb utcai autó: {{least}}–{{most}} % munka",
+        "caption": "Minden sáv a benzin teljes hője. Erős szín: ami a forgattyút forgatja. Halvány: ami hő marad."
+      },
+      "sweet": {
+        "trick": "Mert a gáznak nincs elég helye, hogy kihűljön. Tolja a dugattyút, és közben hűl, de csak addig, amíg a henger tágulni engedi. Tízszeres sűrítésnél a modellben 1596-ról 471 °C-ra hűl. Ekkor a dugattyú lent van, a szelep kinyílik, és ami még forró, az távozik: 516 J-ból 205.",
+        "squeeze": "Aki jobban összenyomja, az utána több utat ad a gáznak a hűlésre: 5-szörösnél a hő 47 %-a lesz munka, 10-szeresnél 60 %-a. Hogy mennyi benzin ég el, az a modellben ezen az arányon nem változtat.",
+        "real": "A valódi motor ez alatt marad. A forró égett gáz táguláskor kevésbé hűl, mint a modell levegője; az ő értékével 50 % maradna. Ráadásul fűti a falakat, az égéshez idő kell, a dugattyúk és a csapágyak pedig súrlódnak. A legtöbb utcai autó 20–40 %-ot ér el, a benzin nagyobb része tehát a kipufogót és a hűtőt fűti."
+      },
+      "model": {
+        "intro": "A modell az ideális Otto-körfolyamat: a hengerben benzinkeverék helyett levegő van. Összenyomáskor és táguláskor nem cserél hőt, a benzin hője egyszerre érkezik, amikor a dugattyú fent áll, és amikor lent áll, kinyílik a szelep.",
+        "gas": "Összenyomva a levegő felmelegszik (T₂), a benzin tovább hevíti (T₃), táguláskor pedig ugyanannyiszorosára hűl, ahányszorosára előbb melegedett (T₄).",
+        "gas_numbers": "Tízszeres sűrítésnél: beszívva 27 °C, összenyomva 480 °C, elégve 1596 °C és 62 bar, a munkaütem végén 471 °C. Kelvinben számolva a legmagasabb hőmérséklet 40 %-a marad. Egy benzinkeverékkel teli henger sokkal forróbb lenne.",
+        "share": "A hatásfok: ami munkává lesz, osztva a hővel. Elvész, amivel a gáz a szelep nyitásakor még melegebb a külső levegőnél. Maga a hő kiesik, csak a sűrítés marad.",
+        "share_numbers": "Tízszeres sűrítésnél 516 J hőből 311 J munka lesz, vagyis 60 %, és 205 J távozik.",
+        "carnot": "1596 és 27 °C között egy gép Carnot szerint legfeljebb 84 %-ot érhetne el. Az Otto-körfolyamat ez alatt marad: a hőt akkor veszi fel, amikor a gáz még csak melegszik, nem mindet 1596 °C-on, és akkor adja le, amikor még forró, nem mindet 27 °C-on.",
+        "crank_intro": "A nyomástól a forgásig: a dugattyú a hajtókaron és a forgattyún függ. Negyed fordulat után már 49,5 mm-rel van lejjebb a 86-ból, több mint a felénél, mert a hajtókar ekkor ferdén áll.",
+        "crank": "Milyen mélyen áll a dugattyú a legfelső pontja alatt, amikor a forgattyú θ szöggel elfordult.",
+        "torque": "Egy henger nyomatéka: a gáz nyomása a dugattyú alatti levegőén felül, szorozva a dugattyú felületével és a szögre jutó útjával. Összenyomáskor az út negatív, és a nyomaték fékez.",
+        "torque_numbers": "A munkaütem 470 J-t ad a forgattyúnak, a sűrítés ennek bő harmadát, 160 J-t vesz vissza. Átlagban 25 N·m marad. Közben egy henger nyomatéka 444 és −172 N·m között ingadozik.",
+        "wheel_intro": "Amit a motor hajt, az a modellben mindig ugyanannyit vesz el, az átlagot. A különbség a lendkerékbe megy, majd vissza: egy hengerrel körönként 403 J. Hat henger 720° helyett 120°-onként gyújt, ekkor már csak 175 J.",
+        "wheel": "Mennyire ingadozik a sebesség: a lendkerék által felvett és leadott energia, osztva a tehetetlenségi nyomatékával és az átlagos szögsebességgel. A nehéz kerék kevésbé ingadozik.",
+        "wheel_numbers": "Egy hengerrel, 10 kg-os kerékkel és percenként 1000 fordulattal a sebesség 837 és 1163 között ingadozik, hat hengerrel 929 és 1071 között. Itt mindent a kerék visz egyedül; a főtengely, a dugattyúk és a haladó autó is segítene.",
+        "knock": "Miért ne sűrítsünk akkor 16-szorosra? A keverék az összenyomástól olyan forró lesz, hogy a szikra után az a része, amelyet a láng még nem ért el, magától felrobbanhat: a motor kopog, és ez kárt tehet benne. A modell erről semmit sem tud. A dízelmotor ebből csinál módszert: csak levegőt sűrít, erősebben, és a forróságba fecskendezi az üzemanyagot. Hogy a levegő puszta nyomástól hogyan gyújt, azt a „Tűz a levegőből” mutatja."
+      },
+      "computed": {
+        "intro": "A nyomást, a hőmérsékletet és a munkát a forgattyú minden szögénél zárt képlet adja; itt semmit sem számolunk apró időlépésekben. A henger által a kör kezdete óta leadott munka is közvetlenül a nyomásból és a térfogatból következik.",
+        "speed": "A sebesség az energiából következik: amit a hengerek az átlagon felül adnak, az gyorsítja a lendkereket, ami hiányzik, az lassítja.",
+        "steps": "A kerék készletét a forgattyú minden fokánál leolvassuk. A leggyorsabb és a leglassabb fordulatszám közepe mindig 1000. Ha ehhez a leglassabbnak nullának vagy kevesebbnek kellene lennie, a motor leáll.",
+        "assumed": "A méretek feltételezettek: furat és löket 86 mm, vagyis hengerenként fél liter, 145 mm-es hajtókar, 30 cm-es kerék. Az 1 bar nyomású, 27 °C-os levegő és a levegő kilogrammjára jutó 800 kJ hő egy tankönyvi feladatból való, ezzel vetnek össze a példák. Egy benzinkeverékkel egészen teli henger három-négyszer ennyi hőt kapna, és a nyomás meg a forgatónyomaték sokkal nagyobb lenne; a modellben munkává váló hányadon ez nem változtat.",
+        "left_out": "Kimaradt: a súrlódás, a falaknak átadott hő, az időt igénylő láng, a korábban nyíló szelepek, a fojtószelep, a dugattyúk tehetetlensége és a kopogás. Ezért pazarol a modell motorja kevesebbet, mint egy hasonló valódi."
+      },
+      "symbols": {
+        "T1": "a beszívott levegő hőmérséklete",
+        "T2": "hőmérséklet a sűrítés után",
+        "T3": "hőmérséklet az égés után",
+        "T4": "hőmérséklet a szelep nyitásakor",
+        "r": "sűrítés: legnagyobb osztva legkisebb térfogattal",
+        "gamma": "adiabatikus kitevő, levegőre 1,4",
+        "q": "egy kilogramm levegőre jutó hő",
+        "cv": "a levegő hőkapacitása állandó térfogaton",
+        "eta": "hatásfok: a hő munkává váló része",
+        "Tall": "a fenti négy hőmérséklet",
+        "x": "a dugattyú útja felülről",
+        "R": "a forgattyú sugara, a fél löket",
+        "l": "a hajtókar hossza",
+        "theta": "a forgattyú szöge, fent nulla",
+        "M": "egy henger nyomatéka",
+        "p": "a gáz nyomása",
+        "p0": "a dugattyú alatti levegő nyomása, 1 bar",
+        "A": "a dugattyú felülete",
+        "ends": "legnagyobb és legkisebb szögsebesség",
+        "mean": "a közepük, percenkénti 1000 fordulatnál",
+        "dE": "a kerék által felvett és leadott energia",
+        "J": "a lendkerék tehetetlenségi nyomatéka",
+        "omega": "a forgattyú szögsebessége",
+        "slowest": "a kör legkisebb szögsebessége",
+        "E": "amennyit a kerék a kör kezdete óta nyert",
+        "Emin": "ennek legkisebb értéke a körben",
+        "Mn": "az összes henger együttes nyomatéka",
+        "Mmean": "ennek átlaga a körre"
+      }
+    },
+    "checks": {
+      "cases": {
+        "engine": {
+          "six": {
+            "title": "Hatszoros sűrítés: 51 %",
+            "setting": "Egy motor, amely a gázt hatodára nyomja össze.",
+            "reads": "Mutassa meg, hogy r = 6 és γ = 1,4, a levegő értéke mellett a hatásfok 51 %.",
+            "why": "A hatásfokot egy tankönyv feladatán ellenőrzi. Kézzel: 6 a −0,4-ediken 0,488, marad 0,512."
+          },
+          "spent": {
+            "title": "A távozó gáz még 786 K-es",
+            "setting": "Nyolcszoros sűrítés, a forgattyú a munkaütem végén.",
+            "reads": "Egy ideális Otto-motor nyolcszorosra sűrít, 300 K-es levegőt szív be, és kilogrammonként 800 kJ-t kap. Milyen forró a levegő, amikor a szelep kinyílik?",
+            "why": "A veszteséget okozó hőmérsékletet egy kidolgozott példán ellenőrzi. Kézzel: 689 K a sűrítés után, 1805 K az égés után, osztva 2,30-cal."
+          },
+          "net": {
+            "title": "Egy kilogramm levegő 451,5 kJ munkát végez",
+            "setting": "Nyolcszoros sűrítés, 800 kJ hő egy kilogramm levegőre.",
+            "reads": "Mennyi munkát ad le az ideális Otto-motor egy körben a levegő minden kilogrammjára?",
+            "why": "A munkát ugyanazon a feladaton ellenőrzi. Kézzel: 800 kJ 56,47 %-a 451,8 kJ; a forrás kerekített hőmérsékletekkel számol."
+          },
+          "rod": {
+            "title": "Negyed fordulat: 49,52 mm",
+            "setting": "A forgattyú 90°-kal a legfelső pont után.",
+            "reads": "A forgattyú, a hajtókar és a henger tengelye háromszöget alkot. Hol áll a dugattyú, amikor a forgattyú keresztben áll?",
+            "why": "A dugattyú mozgását ellenőrzi. Kézzel, Pitagorasz szerint: 188 mm mínusz 145² − 43² gyöke, vagyis mínusz 138,48 mm."
+          },
+          "torque": {
+            "title": "Négy henger: átlagban 98,9 N·m",
+            "setting": "Négy félliteres henger, tízszeres sűrítés.",
+            "reads": "Egy kör munkájából és a lökettérfogatból középnyomás adódik, abból a nyomaték. Ugyanazt adja-e az oldal görbéje fokonként átlagolva?",
+            "why": "A nyomaték görbéjét egy olyan képlettel ellenőrzi, amely csak a munkát és a lökettérfogatot ismeri. Kézzel: 6,22 bar 1,998 literen, minden második fordulatban."
+          },
+          "wheel": {
+            "title": "A lendkerékben 617 J van",
+            "setting": "Egy 10 kg-os, 30 cm átmérőjű tárcsa percenként 1000 fordulattal.",
+            "reads": "Mennyi energia van egy forgó tömör tárcsában?",
+            "why": "A kerék készletét ellenőrzi. Kézzel: fél szorozva 0,1125 kg·m²-rel és 104,72²-tel, másodperc a négyzetenként."
+          }
+        }
+      },
+      "symbols": {
+        "engine_eta": "hatásfok: a hő munkává váló része",
+        "engine_r": "sűrítés: legnagyobb osztva legkisebb térfogattal",
+        "engine_gamma": "adiabatikus kitevő, levegőre 1,4",
+        "engine_T1": "a beszívott levegő hőmérséklete",
+        "engine_T4": "hőmérséklet a szelep nyitásakor",
+        "engine_q": "egy kilogramm levegőre jutó hő",
+        "engine_cv": "a levegő hőkapacitása állandó térfogaton",
+        "engine_x": "a dugattyú útja felülről",
+        "engine_R": "a forgattyú sugara, a fél löket",
+        "engine_l": "a hajtókar hossza",
+        "engine_J": "a lendkerék tehetetlenségi nyomatéka",
+        "engine_w": "egy kilogramm levegőre jutó munka",
+        "engine_M": "átlagos nyomaték",
+        "engine_pm": "középnyomás: egy kör munkája osztva a lökettérfogattal",
+        "engine_Vd": "az összes henger lökettérfogata",
+        "engine_i": "munkaütem fordulatonként és hengerenként: fél",
+        "engine_E": "a lendkerék energiája",
+        "engine_omega": "szögsebesség percenkénti 1000 fordulatnál",
+        "engine_m": "a lendkerék tömege",
+        "engine_Rw": "a sugara, 0,15 m"
+      }
+    }
+  }
+}

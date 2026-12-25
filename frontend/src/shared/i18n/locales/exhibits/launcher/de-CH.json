@@ -1,0 +1,187 @@
+{
+  "experiments": {
+    "launcher": {
+      "at": {
+        "machine": "Zwei Räder stehen eine Ballbreite auseinander und drehen gegeneinander. Ein Ball, den man dazwischenschiebt, wird von beiden Laufflächen gepackt und vorne hinausgeschossen.",
+        "throw": "Drehen beide Räder gleich schnell, fliegt der Ball geradeaus. Dreht eines schneller, verlässt er die Maschine mit Drall, und im Flug krümmt sich seine Bahn: mit den Rädern nebeneinander nach links oder rechts, mit einem über dem anderen nach oben oder unten.",
+        "pitching": "So arbeiten Wurfmaschinen im Baseball: Die Geschwindigkeiten der beiden Räder bestimmen, wie schnell der Ball fliegt und wie stark er sich dreht."
+      },
+      "flight_view": "Der Wurf von oben (oben) und von der Seite (unten), links jeweils die Maschine vergrössert. Durchgezogen: der Ball mit dem Drall der Räder; gestrichelt: derselbe Wurf ohne Drall.",
+      "trick_view": "Quer durch den Ball, von der ersten Lauffläche (unten) zur zweiten (oben): wie schnell sich jeder Punkt des Balls vorwärts bewegt",
+      "play": {
+        "title": "Die Maschine",
+        "hint": "Stellen Sie die Geschwindigkeit jeder Lauffläche ein, die Räder nebeneinander oder übereinander, und werfen Sie. Winkel, Höhe und Luft stellen Sie unten ein.",
+        "throw": "Werfen",
+        "caption": "Oben: von oben, die linke Seite des Werfers oben. Unten: von der Seite. Durchgezogen: mit dem Drall der Räder; gestrichelt: derselbe Wurf ohne Drall. Die gestrichelte Querlinie zeigt, wo die Ablenkung abgelesen wird. Quer zum Flug ist der Massstab gestreckt.",
+        "above": "Von oben",
+        "side": "Von der Seite",
+        "layout": "Räder",
+        "layouts": {
+          "side": "Nebeneinander",
+          "stacked": "Übereinander"
+        },
+        "wheel1": {
+          "side": "Lauffläche des linken Rads",
+          "stacked": "Lauffläche des unteren Rads"
+        },
+        "wheel2": {
+          "side": "Lauffläche des rechten Rads",
+          "stacked": "Lauffläche des oberen Rads"
+        },
+        "wheel_hint": "Wie schnell sich jede Lauffläche dort bewegt, wo sie den Ball packt. 10 m/s sind 36 km/h.",
+        "distance": "Ablenkung ablesen bei",
+        "distance_hint": "Entlang dem Boden, von der Maschine aus.",
+        "phase": {
+          "ready": "Bereit. Werfen Sie den Ball.",
+          "flying": "Im Flug: {{t}} s.",
+          "done": "Gelandet nach {{t}} s, {{landing}} m von der Maschine."
+        },
+        "verdict": {
+          "straight": "Geradeaus: Beide Laufflächen sind gleich schnell, der Ball dreht sich nicht und fliegt wie ohne Drall.",
+          "airless": "Nichts biegt ab: Ohne Luft hat der Drall nichts, woran er drücken kann, und der Ball fliegt wie ohne Drall.",
+          "right": "Nach rechts, zum langsameren Rad hin: Bei {{distance}} m liegt der Ball {{bend}} cm rechts vom Wurf ohne Drall.",
+          "left": "Nach links, zum langsameren Rad hin: Bei {{distance}} m liegt der Ball {{bend}} cm links vom Wurf ohne Drall.",
+          "floats": "Er schwebt: Das untere Rad ist schneller und gibt ihm Rückwärtsdrall. Bei {{distance}} m fliegt er {{bend}} cm höher als ohne Drall.",
+          "dives": "Er taucht ab: Das obere Rad ist schneller und gibt ihm Vorwärtsdrall. Bei {{distance}} m fliegt er {{bend}} cm tiefer als ohne Drall.",
+          "short": "Der Ball landet vor {{distance}} m. Lesen Sie die Ablenkung näher bei der Maschine ab, oder werfen Sie höher oder schneller."
+        }
+      },
+      "figures": {
+        "launch": "Tempo beim Abwurf",
+        "spin": "Drall, Umdrehungen pro Sekunde",
+        "spin_factor": "Drallzahl S",
+        "lift": "Magnuskraft beim Abwurf, vom Gewicht",
+        "landing": "Landet nach",
+        "bend": "Ablenkung bei der Distanz",
+        "short": "landet vorher",
+        "drag": "Luftwiderstand beim Abwurf, pro Masse",
+        "lift_accel": "Magnuskraft beim Abwurf, pro Masse",
+        "top": "Höchster Punkt",
+        "flight": "Zeit in der Luft",
+        "plain_landing": "Landet ohne Drall nach"
+      },
+      "chart": {
+        "hint_side": "Die Bahn von oben gesehen: wie weit rechts, gegen den Weg entlang dem Boden, mit und ohne Drall. Negativ ist links.",
+        "hint_stacked": "Die Bahn von der Seite gesehen: die Höhe gegen den Weg entlang dem Boden, mit und ohne Drall.",
+        "ahead": "Entlang dem Boden",
+        "across": "Nach rechts",
+        "height": "Höhe",
+        "spin": "Mit Drall",
+        "plain": "Ohne Drall",
+        "read": "hier abgelesen"
+      },
+      "change": {
+        "title": "Den Wurf ändern",
+        "hint": "Winkel und Höhe der Maschine, und die Luft. Ohne Luft dreht sich der Ball immer noch, aber nichts biegt ab.",
+        "elevation": "Abwurfwinkel",
+        "elevation_hint": "Über der Waagrechten. 0° wirft waagrecht.",
+        "height": "Höhe der Maschine",
+        "height_hint": "Wo der Ball sie verlässt, über dem Boden.",
+        "air": "Dichte der Luft",
+        "air_hint": "{{sea}} kg/m³ ist Nathans Luft, nahe Meereshöhe; weiter oben ist sie dünner. 0 ist ein Vakuum."
+      },
+      "model": {
+        "intro": "Gerechnet wird ein Baseball, den zwei Räder werfen, in zwei Teilen: der Abwurf von den Laufflächen, geschlossen, dann der Flug, Schritt für Schritt.",
+        "contact": "Der Ball rollt auf beiden Laufflächen, ohne zu rutschen: Wo er eine berührt, bewegt sich seine Oberfläche so schnell wie sie. Dreht er sich mit ω, bewegt sich seine eine Seite mit v + rω, die andere mit v − rω. Also fliegt er mit dem Mittel der beiden Laufflächen los und dreht sich mit ihrem Unterschied geteilt durch seinen Durchmesser.",
+        "factor": "Wie viel der Drall gegen das Tempo zählt, sagt die Drallzahl S. Aus den Laufflächen ist sie ihr Unterschied geteilt durch ihre Summe: Die Grösse des Balls fällt heraus. Steht ein Rad still, ist S = 1.",
+        "drag": "Im Flug bremst die Luft den Ball, gegen seine Bewegung und mit dem Quadrat seines Tempos.",
+        "magnus": "Ein Ball, der sich dreht, wird ausserdem quer zu seiner Bahn gedrückt, rechtwinklig zu seiner Bewegung und zu seiner Achse: die Magnuskraft. Sie zeigt von der Seite des Balls an der schnelleren Lauffläche zur Seite an der langsameren: Der Ball biegt zum langsameren Rad hin ab.",
+        "fit": "Wie gross C_L ist, wurde gemessen. Nathan (2008) warf Baseballs aus einer Wurfmaschine mit zwei Rädern und filmte sie, bei Drallzahlen von 0.09 bis 0.6; von 0.1 bis 0.3 folgen seine Werte den zwei Geraden von Sawicki, Hubbard und Stronge (2003). Über 0.6 hinaus verlängert die Seite die Gerade über die Messungen hinaus.",
+        "ball": "Der Ball ist ein offizieller Baseball wie Nathans, 0.145 kg schwer, mit 36.4 mm Radius; die Luft hat 1.23 kg/m³, ebenfalls seine. Für den Luftwiderstand nimmt die Seite C_D = 0.35: Kagan und Nathan fanden 0.346 für einen Wurf, und zwischen 0.28 und 0.58 über Tausende."
+      },
+      "symbols": {
+        "v": "Tempo des Balls beim Abwurf",
+        "v12": "Geschwindigkeiten der ersten und der zweiten Lauffläche",
+        "omega": "Drall des Balls (Winkelgeschwindigkeit)",
+        "r": "Radius des Balls",
+        "S": "Drallzahl",
+        "FD": "Luftwiderstand",
+        "CD": "Widerstandsbeiwert",
+        "rho": "Dichte der Luft",
+        "A": "Querschnitt des Balls, πr²",
+        "FM": "Magnuskraft",
+        "CL": "Auftriebsbeiwert",
+        "hats": "Richtungen der Drehachse und der Bewegung",
+        "m": "Masse des Balls",
+        "vec_v": "Geschwindigkeit des Balls",
+        "g": "Fallbeschleunigung, nach unten",
+        "vec_omega": "Drall des Balls, als Vektor entlang seiner Achse",
+        "vec_r": "Ort des Balls",
+        "t": "Zeit seit dem Abwurf"
+      },
+      "sweet": {
+        "intro": "Der Trick geschieht dort, wo der Ball die Laufflächen berührt. Er rollt auf beiden zugleich, also bewegt sich seine Oberfläche an jedem Rad so schnell wie dessen Lauffläche. Quer durch den Ball ändert sich das Tempo seiner Punkte gleichmässig von der einen Lauffläche zur anderen: Die Mitte bekommt das Mittel, und der Unterschied dreht ihn.",
+        "view_hint": "Jeder Pfeil zeigt, wie schnell sich dieser Punkt des Balls vorwärts bewegt; gestrichelt die gleichmässige Änderung von der einen Lauffläche zur anderen. Der mittlere Pfeil ist das Tempo, mit dem der Ball losfliegt; wie schräg die Linie steht, ist sein Drall.",
+        "now": "Hier laufen die Laufflächen mit {{v1}} und {{v2}} m/s: Der Ball fliegt mit {{v}} m/s los und dreht sich {{turns}}-mal pro Sekunde. Seine Drallzahl ist {{s}}, der Unterschied der Laufflächen geteilt durch ihre Summe.",
+        "faster": "Beide Laufflächen im selben Verhältnis schneller geben dieselbe Drallzahl und denselben Auftriebsbeiwert; die Magnuskraft wächst dann mit dem Quadrat des Tempos. Hier beträgt sie beim Abwurf {{share}} % des Gewichts des Balls.",
+        "air": "Stellen Sie unten die Dichte der Luft auf 0: Der Ball dreht sich immer noch, aber nichts drückt ihn zur Seite, und er fliegt wie ohne Drall. Die Ablenkung ist das Werk der Luft."
+      },
+      "computed": {
+        "system": "Der Flug ist ein System von sechs Gleichungen, Ort und Geschwindigkeit des Balls in drei Richtungen, mit Schwerkraft, Luftwiderstand und Magnuskraft:",
+        "motion": "Der Teil des Dralls quer zur Bewegung bestimmt in jedem Moment die Drallzahl S und mit ihr C_L. Der Drall selbst bleibt, wie die Räder ihn gaben.",
+        "steps": "Gelöst wird mit dem klassischen Runge-Kutta-Verfahren in Schritten von 5 ms, in Ihrem Browser mit denselben Schritten wie im Rechenkern der Seite. Wo der Ball den Boden erreicht und wo er die Distanz passiert, wird innerhalb seines Schritts durch vierzigfaches Halbieren gefunden. Jeder Wurf wird zweimal geflogen, mit dem Drall und ohne; die Ablenkung ist, wie weit die beiden auseinanderliegen, wo sie die Distanz passieren.",
+        "check": "Die Tests der Seite halten die Rechnung an die Quellen: den Drall aus den Laufflächen, hergeleitet aus dem Rollen ohne Rutschen; Magnuskraft und Luftwiderstand beim Abwurf an Nathans Formeln, mit der Anpassung von Sawicki, Hubbard und Stronge und dem Widerstandsbeiwert von Kagan und Nathan; die Ablenkung eines Wurfs mit 75 mph und 1800 Umdrehungen pro Minute nach 55 Fuss an Nathans Tabelle, 21 Zoll, die Seite 21.3; und die Wurfweite ohne Luft an die Formel aus dem Lehrbuch.",
+        "left_out": "Weggelassen: das langsame Abklingen des Dralls im Flug; wie sich der Luftwiderstand mit Tempo und Drall ändert; die Nähte; der Griff der Räder, der hier nie rutscht, und der Ball, der zwischen ihnen zusammengedrückt wird; Wind. Über eine Drallzahl von 0.6 hinaus läuft die Gerade für C_L über die Messungen hinaus weiter."
+      }
+    },
+    "checks": {
+      "cases": {
+        "launcher": {
+          "contact": {
+            "title": "Rollen auf zwei Laufflächen: 21.86 Umdrehungen pro Sekunde",
+            "setting": "Der Start der Seite: Laufflächen mit 30 und 20 m/s, die Räder nebeneinander.",
+            "reads": "Rollt ein Körper, ohne zu rutschen, bewegen sich seine Berührpunkte wie die Flächen, die sie berühren (Wikipedia, «Rolling»). In einer Wurfmaschine mit zwei Rädern bestimmen die Geschwindigkeiten der beiden Räder Tempo und Drall des Balls (Nathan 2008).",
+            "why": "Prüft den Drall, mit dem die Seite den Ball fliegen lässt: (30 − 20)/(2 · 36.4 mm) = 137.4 pro Sekunde, 21.86 Umdrehungen.",
+            "step": "Die beiden Berührpunkte liegen einen Durchmesser auseinander, quer zum Wurf. Fliegt der Ball mit v und dreht sich mit ω, bewegt sich der eine mit v + rω, der andere mit v − rω. Gleich den Laufflächen gesetzt: v = (v₁ + v₂)/2 und ω = (v₁ − v₂)/(2r)."
+          },
+          "lift": {
+            "title": "Die Magnuskraft beim Abwurf: 2.32 m/s²",
+            "setting": "Der Start der Seite: Der Ball fliegt mit 25 m/s los, Drallzahl 0.2.",
+            "reads": "F_M = ½·C_L·ρ·A·v², in Richtung ω̂ × v̂ (Nathan 2008), mit C_L = 0.09 + 0.6·S über S = 0.1 (Sawicki, Hubbard und Stronge, wie Meyer und Bohn es angeben); das beschreibt Nathans Messungen von S = 0.1 bis 0.3 ausgezeichnet.",
+            "why": "Prüft, was der Drall in den Bewegungsgleichungen der Seite beim Abwurf zur Beschleunigung beiträgt: C_L = 0.21, 2.317 m/s², etwa ein Viertel von g."
+          },
+          "drag": {
+            "title": "Der Luftwiderstand beim Abwurf: 3.86 m/s²",
+            "setting": "Der Start der Seite: Der Ball fliegt mit 25 m/s los.",
+            "reads": "F_D = ½·C_D·ρ·A·v², gegen die Bewegung (Nathan 2008); für einen geworfenen Baseball fanden Kagan und Nathan C_D = 0.346, und 0.28 bis 0.58 über fast 8000 Würfe.",
+            "why": "Prüft den Luftwiderstand in den Bewegungsgleichungen der Seite: Mit 0.346 wären es 3.818 m/s². Die Seite nimmt 0.35, den Wert auf zwei Stellen, also sind ihre 3.862 m/s² 1.2 % mehr, innerhalb einer halben letzten Stelle."
+          },
+          "table": {
+            "title": "Nathans Wurf: 21 Zoll nach 55 Fuss",
+            "setting": "Ein Wurf mit 75 mph (33.5 m/s) und 1800 Umdrehungen pro Minute, S = 0.20: Laufflächen mit 40.39 und 26.67 m/s, nebeneinander, waagrecht aus 2 m geworfen; die Ablenkung bei 55 Fuss (16.76 m) abgelesen.",
+            "reads": "Nathans Tabelle gibt die Ablenkung eines solchen Wurfs nach 55 Fuss mit 21 Zoll an, gerechnet mit Adairs Luftwiderstand und dem Auftrieb von Sawicki, Hubbard und Stronge, und im Einklang mit Beobachtungen.",
+            "why": "Prüft den Flug der Seite als Ganzes: ihre Ablenkung nach 55 Fuss, 54.0 cm (21.3 Zoll), gegen die 53.3 cm der Tabelle, innerhalb eines halben Zolls, ihrer Rundung."
+          },
+          "vacuum": {
+            "title": "Ohne Luft: 56.87 m",
+            "setting": "Keine Luft; gleiche Laufflächen mit 25 m/s, also kein Drall; unter 30° aus 1 m geworfen.",
+            "reads": "Ein Körper, mit v unter θ aus der Höhe y₀ geworfen, landet nach d = (v·cos θ/g)·(v·sin θ + √((v·sin θ)² + 2g·y₀)) (Wikipedia, «Projectile motion»).",
+            "why": "Prüft den schrittweise gerechneten Flug und die Landung, innerhalb ihres Schritts gefunden: 56.87 m entlang dem Boden."
+          }
+        }
+      },
+      "symbols": {
+        "launcher_v": "Tempo des Balls beim Abwurf",
+        "launcher_r": "Radius des Balls",
+        "launcher_omega": "Drall des Balls",
+        "launcher_v12": "Geschwindigkeiten der beiden Laufflächen",
+        "launcher_f": "Umdrehungen pro Sekunde",
+        "launcher_aM": "Magnuskraft pro Masse des Balls",
+        "launcher_FM": "Magnuskraft",
+        "launcher_m": "Masse des Balls",
+        "launcher_CL": "Auftriebsbeiwert",
+        "launcher_rho": "Dichte der Luft",
+        "launcher_A": "Querschnitt des Balls",
+        "launcher_S": "Drallzahl",
+        "launcher_aD": "Luftwiderstand pro Masse des Balls",
+        "launcher_FD": "Luftwiderstand",
+        "launcher_CD": "Widerstandsbeiwert",
+        "launcher_d": "Ablenkung nach 55 Fuss",
+        "launcher_x": "Ort quer zum Wurf, mit und ohne Drall",
+        "launcher_range": "Wurfweite entlang dem Boden",
+        "launcher_theta": "Abwurfwinkel über der Waagrechten",
+        "launcher_y0": "Höhe, aus der der Ball losfliegt"
+      }
+    }
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "lithium": {
+      "at": {
+        "charge": "En la batería de un teléfono hay, uno junto al otro, dos materiales hechos de capas finas: óxido de cobalto y grafito. Ambos tienen sitio para el litio entre sus capas. Con el teléfono en el cargador, el litio pasa de uno al otro.",
+        "use": "Con el teléfono en uso, el litio vuelve. Por cada ion de litio que cruza por dentro, un electrón recorre el cable por fuera: es la corriente de la que vive el teléfono.",
+        "slow": "La carga es rápida al principio y cada vez más lenta hacia el final. Aquí usted deja que una celda así se cargue y se vacíe de nuevo, diez minutos en cada segundo."
+      },
+      "view_scene": "La celda en corte: a la izquierda capas de óxido de cobalto, a la derecha de grafito, entre ellas iones de litio, y encima el cable con los electrones",
+      "view_chart": "Tensión y corriente durante toda la carga o todo el uso",
+      "view_trick": "Cuánto litio sigue participando tras hasta mil vueltas, para tres pérdidas distintas",
+      "scene": {
+        "cobalt": "Óxido de cobalto",
+        "electrolyte": "Electrolito",
+        "graphite": "Grafito",
+        "charge": "Cargador",
+        "use": "Teléfono"
+      },
+      "chart": {
+        "volts": "Tensión (V)",
+        "amps": "Corriente (A)",
+        "limit": "Límite {{v}} V",
+        "time": "Tiempo ({{unit}})",
+        "caption": "Arriba la tensión, abajo la corriente; la línea vertical es el momento presente. Al cargar, la corriente se mantiene hasta que la tensión llega a su límite, y luego baja. Vertical discontinua: se alcanza el 80 %."
+      },
+      "trick": {
+        "lost": "{{n}} de {{all}} por vuelta",
+        "rounds": "Vueltas de carga y uso",
+        "caption": "Qué parte del litio que viaja sigue participando si en cada vuelta falta la misma proporción. En este modelo baja con ella lo que cabe en la batería."
+      },
+      "play": {
+        "title": "Ida y vuelta",
+        "hint": "Deje que la batería se cargue y después se vacíe. Al final, el botón de marcha envía el litio de vuelta. Si cambia la corriente o la resistencia, se sigue desde el nivel actual.",
+        "mode": "La batería",
+        "modes": {
+          "charge": "se carga",
+          "use": "se usa"
+        },
+        "current": "Corriente",
+        "current_hint": "Al cargar, lo máximo que da el cargador; en uso, lo que toma el teléfono. En la celda caben 4 amperios hora: sobre el papel, 4 A la llenan en una hora.",
+        "resistance": "Resistencia de la celda",
+        "resistance_hint": "Todo lo que frena la corriente en la celda, en un solo número. La marca, 50 mΩ, es un supuesto. La resistencia crece con la edad.",
+        "caption": "Puntos con un más: iones de litio. Puntos con un menos en el cable: electrones. Veinte iones representan a todos los que viajan; los demás se quedan en el óxido de cobalto.",
+        "level_tile": "Nivel de carga",
+        "lithium_tile": "Litio que ha pasado",
+        "ions_tile": "Iones por segundo",
+        "volts_tile": "Tensión fuera",
+        "rest_tile": "Tensión en reposo",
+        "eighty_tile": "80 % tras",
+        "eighty_use": "solo al cargar",
+        "eighty_above": "ya por encima",
+        "end_tile": "Termina tras",
+        "stored_tile": "Energía en su máximo",
+        "status": {
+          "steady": "El cargador empuja {{i}} A hacia la celda y el litio pasa al grafito. A los {{limit}} min la tensión llega a su límite.",
+          "held": "La tensión está en su límite de {{max}} V. Cuanto más llena la celda, menos corriente pasa: termina a los {{end}} min.",
+          "full": "Cargada: {{level}} %. El botón de marcha envía el litio de vuelta.",
+          "use": "El litio vuelve al óxido de cobalto e impulsa {{i}} A por el teléfono. Se acaba a los {{end}} min.",
+          "empty": "Vacía: todo el litio que puede viajar está de vuelta en el óxido de cobalto. El botón de marcha la carga de nuevo.",
+          "low": "El teléfono se apaga aunque queda un {{level}} %: con {{i}} A y esta resistencia, la tensión baja de {{low}} V."
+        }
+      },
+      "model": {
+        "intro": "Al cargar se mueve litio. En la celda mostrada, cerca de un gramo pasa en forma de iones del óxido de cobalto al grafito, y el cargador lleva otros tantos electrones por fuera. Por sí solo no iría: el litio está menos a gusto en el grafito. Por eso, en uso, vuelve por su cuenta y devuelve la energía. Los dos materiales de capas siguen siendo, en lo esencial, lo que son.",
+        "history": "En 1980 John Goodenough mostró que el óxido de cobalto con litio dentro puede dar hasta cuatro voltios. En 1985 Akira Yoshino construyó con él la primera batería de iones de litio comercialmente viable, con un carbono al otro lado en lugar de litio metálico, que es reactivo. Junto con Stanley Whittingham recibieron en 2019 el Premio Nobel de Química.",
+        "shelves": "La carga, leída de izquierda a derecha: el óxido de cobalto cede la mitad de su litio en forma de iones y electrones. En el grafito, un ion con un electrón encuentra sitio entre seis átomos de carbono. En uso, ambas cosas van al revés.",
+        "shelves_note": "Por el electrolito, el líquido intermedio, solo avanzan los iones; por el cable, solo los electrones. Como el litio se mece de un lado a otro, en inglés estas baterías se llaman también «rocking-chair batteries», baterías mecedora.",
+        "faraday": "A cada electrón del cable le corresponde un ion de litio en la batería. Así, la carga dice cuánto litio pasa al otro lado.",
+        "faraday_numbers": "Para los 4 amperios hora de la celda mostrada, 14 400 culombios, son 1,04 g de litio o 9,0 · 10²² iones. Con 4 A cambian de lado 2,5 · 10¹⁹ iones cada segundo.",
+        "gram": "Cuánto puede admitir un gramo de un material depende de cuántos gramos corresponden a un mol de litio. El 3,6 convierte culombios en miliamperios hora.",
+        "gram_numbers": "El grafito necesita seis átomos de carbono por ion, 72,1 g/mol: 372 mAh por gramo. El óxido de cobalto, con 97,87 g/mol, daría 274 mAh por gramo, pero en la práctica solo sale cerca de la mitad del litio; con más tensión sufre su estructura. Por eso la celda necesita 29 g de óxido de cobalto y 13 g de grafito para mecer un gramo de litio.",
+        "volts": "En reposo, la tensión es la diferencia entre los dos lados. Si pasa corriente, interviene la resistencia: al cargar suma, en uso resta.",
+        "volts_numbers": "En este modelo la tensión en reposo sube de 3,27 V vacía a 4,10 V llena. Llena, la celda da como mucho 15,1 Wh. Contando solo los dos materiales serían 361 Wh por kilogramo; las celdas enteras, con envoltura, láminas y electrolito, dan de 160 a 300.",
+        "charger": "El cargador da su corriente hasta que la tensión llega al límite. Desde ahí mantiene la tensión, y solo pasa lo que el resto de la diferencia empuja a través de la resistencia.",
+        "charger_numbers": "Con 4 A y 50 mΩ, la celda pasa del 10 al 80 % en 42 minutos. El resto necesita otros 50. El doble de corriente no reduce el tiempo a la mitad: con 8 A son 25 minutos hasta el 80 % y 65 hasta el final. Con el doble de resistencia la tensión llega al límite ya a los 15 minutos, y se tarda 130 minutos."
+      },
+      "computed": {
+        "cell": "Se calcula una celda de 4 amperios hora con óxido de cobalto y grafito. Su tamaño, su resistencia, lo llenos que están los sitios en ambos extremos y los 3 V a los que se apaga el teléfono son supuestos. El límite de 4,1 V es el de la celda de la que proceden las curvas; muchas celdas llegan a 4,2 V.",
+        "level": "El nivel sube o baja con la corriente. Con él, los sitios del óxido de cobalto se vacían del 95 al 45 %, y los del grafito se llenan del 2 al 87 %.",
+        "fits": "Las dos tensiones U₊ y U₋ son curvas ajustadas a mediciones. Proceden del programa Dualfoil de John Newman y figuran en el conjunto de parámetros «Marquis2019» del programa abierto PyBaMM.",
+        "solved": "Mientras la corriente es constante, el recorrido es una recta. En el límite de tensión la página calcula en pasos de 10 segundos según Runge y Kutta, hasta que queda el 3 % de la primera corriente. En uso se acaba cuando la celda está vacía o su tensión baja de 3 V.",
+        "left_out": "Aquí una sola resistencia lo representa todo. En realidad el litio necesita tiempo para repartirse en los granos y en el electrolito, y una celda real llega antes al límite. Faltan también el frío, el calor, el envejecimiento y el control del teléfono. Los tiempos son los del modelo, no los de su teléfono."
+      },
+      "sweet": {
+        "trick": "La proeza no es la carga, sino el regreso. Casi todos los iones tienen que volver a casa en cada vuelta, durante años. Si cada vez falta la misma pequeña parte, se acumula.",
+        "rounds": "Tras cada vuelta queda la misma fracción de lo que había antes, y las fracciones se multiplican.",
+        "numbers": "Según Wikipedia, las baterías de iones de litio pierden cerca del 20 % en 1000 a 2000 vueltas a 25 °C. Repartido por igual entre 1000 vueltas, serían 2,2 de cada 10 000 iones por vuelta. Si fuera uno de cada mil, tras 1000 vueltas quedaría el 37 %; con uno de cada cien, quedaría el 37 % ya tras 100. Parte del litio se queda atrapada, por ejemplo, en una capa fina que se forma sobre el grafito."
+      },
+      "symbols": {
+        "LCO": "óxido de litio y cobalto, todos los sitios ocupados",
+        "Li": "ion de litio",
+        "e": "electrón",
+        "LiC6": "grafito, todos los sitios ocupados",
+        "m": "masa del litio que pasa al otro lado",
+        "Q": "carga; 14 400 C para la celda llena",
+        "M": "masa de un mol de litio, 6,94 g",
+        "F": "constante de Faraday, 96 485 C/mol: la carga de un mol de electrones",
+        "q": "carga que admite un gramo del material",
+        "Mf": "masa del material que corresponde a un mol de litio",
+        "V": "tensión en los bornes",
+        "U": "tensión en reposo, sin corriente",
+        "Up": "tensión del óxido de cobalto frente al litio metálico",
+        "Un": "tensión del grafito frente al litio metálico",
+        "I": "corriente",
+        "R": "resistencia de la celda",
+        "IL": "corriente máxima que da el cargador",
+        "Vmax": "límite de tensión, aquí 4,1 V",
+        "z": "nivel de carga, de 0 a 1",
+        "t": "tiempo",
+        "y": "parte de los sitios ocupada en el óxido de cobalto",
+        "x": "parte de los sitios ocupada en el grafito",
+        "cN": "parte que sigue participando tras N vueltas",
+        "eps": "parte que falta en cada vuelta",
+        "N": "número de vueltas"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lithium": {
+          "graphite": {
+            "title": "Un gramo de grafito: 372 mAh",
+            "setting": "Sin ajuste: un número que sale de la fórmula del material.",
+            "reads": "Wikipedia: el grafito lleno de litio, LiC₆, tiene una capacidad teórica de 372 mAh/g.",
+            "why": "Comprueba la ley de Faraday y los seis átomos de carbono por ion: 96 485 / (3,6 · 72,066) = 371,9 mAh/g."
+          },
+          "cobalt": {
+            "title": "Un gramo de óxido de cobalto: cerca de 140 mAh",
+            "setting": "La celda vacía de la página en el cargador.",
+            "reads": "Li y coautores (2025): en teoría 274 mAh/g; en la práctica, a unos 4,2 V, 140 mAh/g.",
+            "why": "Comprueba que en la celda viaja la mitad del litio: 4000 mAh en 29,2 g son 136,9 mAh/g, un 2,2 % por debajo del valor redondeado de la fuente; se admite un 3 %."
+          },
+          "gram": {
+            "title": "Un gramo de litio: 13 901 C",
+            "setting": "Sin ajuste: vale para cualquier celda.",
+            "reads": "Wikipedia: cada gramo de litio representa la constante de Faraday dividida entre 6,941, o sea 13 901 culombios.",
+            "why": "Comprueba cuánto litio da la página para una carga. Calcula con 6,94 g/mol y obtiene 13 903 C."
+          },
+          "rest": {
+            "title": "Medio llena en reposo: 3,728 V",
+            "setting": "La celda al 50 %: ocupados el 70 % de los sitios en el óxido de cobalto y el 44,5 % en el grafito.",
+            "reads": "PyBaMM, conjunto de parámetros «Marquis2019»: las curvas ajustadas del óxido de cobalto y del grafito.",
+            "why": "Comprueba las dos curvas, escritas por segunda vez término a término: 3,939 V − 0,211 V."
+          },
+          "three_percent": {
+            "title": "Fin al 3 % de la corriente",
+            "setting": "La carga de la página: 4 A, 50 mΩ, desde el 10 %.",
+            "reads": "Wikipedia: normalmente la carga se termina al 3 % de la corriente inicial de carga.",
+            "why": "Comprueba la corriente justo antes del final: 0,12 A de 4 A."
+          },
+          "whole_charge": {
+            "title": "Una carga: 5499 s",
+            "setting": "La carga de la página: 4 A, 50 mΩ, desde el 10 %.",
+            "reads": "Wikipedia: primero corriente constante con tensión creciente, luego tensión constante con corriente decreciente, hasta una corriente mínima.",
+            "why": "Comprueba los pasos de tiempo de la página con una suma sobre el nivel: 42,1 min a corriente constante y 49,6 min en el límite de tensión.",
+            "step": "Ninguna fuente da este tiempo. En el límite I = (V_max − U)/R, y dz/dt = I/Q; despejando el tiempo, dt = R·Q/(V_max − U)·dz, sumado sobre el nivel."
+          }
+        }
+      },
+      "symbols": {
+        "lithium_Iend": "corriente a la que termina la carga",
+        "lithium_z012": "nivel al principio, en el límite de tensión y al final",
+        "lithium_q": "carga que admite un gramo del material",
+        "lithium_F": "constante de Faraday, 96 485 C/mol: la carga de un mol de electrones",
+        "lithium_Mf": "masa del material que corresponde a un mol de litio",
+        "lithium_Q": "carga",
+        "lithium_m": "masa del litio que pasa al otro lado",
+        "lithium_M": "masa de un mol de litio, 6,94 g",
+        "lithium_U": "tensión en reposo, sin corriente",
+        "lithium_Up": "tensión del óxido de cobalto frente al litio metálico",
+        "lithium_Un": "tensión del grafito frente al litio metálico",
+        "lithium_IL": "corriente máxima que da el cargador",
+        "lithium_t": "tiempo",
+        "lithium_R": "resistencia de la celda",
+        "lithium_Vmax": "límite de tensión, aquí 4,1 V"
+      }
+    }
+  }
+}

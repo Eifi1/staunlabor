@@ -6,14 +6,16 @@ import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
-import type { Orbit, SphereFigures, SphereRequest } from "@/shared/types";
+import type { SphereFigures, SphereRequest } from "@/shared/types";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
+import { CHECKS } from "./checks/sphere";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { angleOf, handStep, startState, type SphereParameters, type SphereState } from "./simulate/sphere";
 import {
   type Hand,
+  tempoFor,
   autopilotTarget,
   clampPush,
   follow,
@@ -60,22 +62,6 @@ function viewOf(s: SphereParameters, y: SphereState, hand: Hand): View {
   };
 }
 
-/** The tempo the backbone gives for a height, interpolated between the
- *  engine's whole degrees; nothing above its last orbit. */
-export function tempoFor(backbone: Orbit[], angleDeg: number): number | null {
-  if (backbone.length === 0) return null;
-  if (angleDeg <= backbone[0].angle_deg) return backbone[0].rate_hz;
-  for (let j = 1; j < backbone.length; j++) {
-    const a = backbone[j - 1];
-    const b = backbone[j];
-    if (angleDeg <= b.angle_deg) {
-      const f = (angleDeg - a.angle_deg) / (b.angle_deg - a.angle_deg);
-      return a.rate_hz + f * (b.rate_hz - a.rate_hz);
-    }
-  }
-  return null;
-}
-
 /**
  * The ball in the hanging sphere (`experiments.sphere`): push the sphere round
  * with a finger, or let a steady circle or perfect timing do it, and watch the
@@ -112,6 +98,7 @@ export function SpherePage() {
   return (
     <ExhibitFrame
       exhibit="sphere"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.sphere.at.sphere")}</p>

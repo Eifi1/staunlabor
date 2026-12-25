@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "titration": {
+      "at": {
+        "glass": "The glass holds 25 millilitres of acid with a little phenolphthalein dissolved in it, a dye that is colourless in acid. Above it hangs a tube of sodium hydroxide, a lye. Lye is the acid’s opposite: where the two meet, they cancel each other.",
+        "drip": "Open the tap. For five hundred drops there is nothing to see. Then one more falls, and the whole glass is pink.",
+        "why": "Whoever counts the drops knows afterwards how much acid was in the glass. Not every dye is fit for it: try acetic acid, the acid in vinegar, with methyl orange. The glass here is computed; every drop spreads through it at once."
+      },
+      "view_scene": "A glass under a tube with a tap, the liquid in the dye’s colour; beside it the pH over the drops of lye",
+      "view_trick": "The drops before and after the leap, one by one: above, how much acid is left, below, the pH",
+      "scene": {
+        "drops": "Drops: {{n}}"
+      },
+      "chart": {
+        "equal": "equal amounts",
+        "axis": "drops of lye"
+      },
+      "trick": {
+        "acid": "acid still there",
+        "lye": "lye too much",
+        "ph": "pH",
+        "axis": "drops of lye",
+        "caption": "The last ten drops before and the first ten after drop 500, in hydrochloric acid with phenolphthalein. Above, what is left over, counted in drops; below, the pH, every dot in the glass’s colour."
+      },
+      "play": {
+        "title": "Drop by drop",
+        "hint": "Let the lye drip. The tap runs fast at first, drop by drop at the end, and closes as soon as half of the dye has turned. Open it again and it runs on.",
+        "before": "Just before",
+        "one": "+1 drop",
+        "acid": "Acid",
+        "acids": {
+          "hydrochloric": "Hydrochloric acid (strong)",
+          "acetic": "Acetic acid (weak)"
+        },
+        "indicator": "Dye",
+        "indicators": {
+          "phenolphthalein": "Phenolphthalein",
+          "bromothymol": "Bromothymol blue",
+          "methyl_orange": "Methyl orange"
+        },
+        "drops": "Drops of lye",
+        "drops_hint": "A drop is 0.05 mL. The lye always has the same concentration as the acid.",
+        "volume": "Acid in the glass",
+        "volume_hint": "Twice as much acid takes twice as many drops. Every change starts with a fresh glass.",
+        "strength": "Concentration of acid and lye",
+        "strengths": {
+          "0": "0.1 mol/L",
+          "1": "10 times thinner",
+          "2": "100 times thinner"
+        },
+        "caption": "On the left the glass, in the colour the dye has at this pH. On the right the pH over the drops; the strip along the axis shows the colour at every pH. Dashed upright: as much lye as acid.",
+        "ph_tile": "pH",
+        "share_tile": "Dye turned",
+        "step_tile": "pH rise with the next drop",
+        "lye_tile": "Lye in the glass",
+        "acid_tile": "Acid poured in",
+        "counted_tile": "Acid read off the colour",
+        "counted_note": "once the dye has turned",
+        "status": {
+          "start": "No drop of lye yet: pH {{ph}}. The first will raise it by {{step}}.",
+          "waiting": "After drop {{n}}: pH {{ph}}. The next will raise it by {{step}}.",
+          "turning": "After drop {{n}}: pH {{ph}}, and {{share}} % of the dye has turned. The next drop will raise the pH by {{step}}.",
+          "sharp": "Drop {{n}} did it: it raised the pH from {{from}} to {{to}}. Before it {{before}} % of the dye had turned, now {{after}} % has.",
+          "gradual": "With drop {{n}} half of the dye has turned. A tenth had turned by drop {{begun}} already: here it was no single drop.",
+          "gradual_start": "With drop {{n}} half of the dye has turned. A tenth or more had turned before the first already: here it was no single drop.",
+          "after": "After drop {{n}}: pH {{ph}}. The dye turned at drop {{turned}}; the acid in the glass was good for {{equal}}.",
+          "at_once": "Without any lye {{share}} % of the dye has turned already: it is no use for this acid.",
+          "after_at_once": "After drop {{n}}: pH {{ph}}. The dye had turned without any lye; the acid in the glass was good for {{equal}} drops."
+        }
+      },
+      "model": {
+        "intro": "In water an acid gives off hydrogen ions: hydrogen atoms without their electron, written H⁺. The more of them in a litre, the more acid it is. Sodium hydroxide brings sodium ions (Na⁺) and hydroxide ions (OH⁻). H⁺ and OH⁻ together become water. So every drop of lye takes the same amount away from the acid.",
+        "ph": "The pH does not give the amount of the ions but their power of ten. One more means ten times less H⁺.",
+        "ph_numbers": "The hydrochloric acid has pH 1.00 at the start. After drop 499 a five-hundredth of it is still there, in almost twice as much water, and the pH is only 4.00.",
+        "balance": "A solution as a whole carries no charge: positive and negative ions make up for each other. A⁻ is what remains of the acid without its H⁺, chloride for hydrochloric acid, acetate for acetic acid.",
+        "parts": "Sodium comes with the lye alone. In water OH⁻ and H⁺ multiplied always make K_w. Hydrochloric acid gives off all its H⁺, and the last fraction is 1; acetic acid gives off only a part.",
+        "jump": "With drop 500 there is as much lye as acid in the glass: pH 7.00. Drop 501 finds no acid left to cancel it. It is diluted about a thousandfold in 50 mL of water, and even that makes pH 10.00. From drop 499 to 501, [H⁺] falls to a millionth.",
+        "half": "This is the equation of Henderson and Hasselbalch, K_a written another way. HA is the acid that still has its H⁺. Where there is as much with it as without, the pH equals pK_a.",
+        "half_numbers": "Acetic acid has pK_a 4.756. At the start its pH is 2.88, not 1.00: only 1.3 % of it has given off its H⁺. Half way, after drop 250, the pH is 4.76, and there a drop raises it least, by 0.0035. Such a mixture is called a buffer. With drop 500 the pH is 8.73, not 7: what is left is acetate, and it takes a little H⁺ back from the water.",
+        "dye": "The dye is a weak acid itself. With H⁺ it has one colour, without H⁺ another; f is the share without. Phenolphthalein can give off two H⁺ and is pink only without both. For bromothymol blue and methyl orange one step counts, and the bracket drops out.",
+        "dye_numbers": "At pH 8.3, where tables let phenolphthalein begin to turn, 1 % of it is pink in this model, at pH 10 it is 74 %. That is why, at 0.1 mol/L, it turns both acids with one drop. Methyl orange has half turned at pH 3.47 already. In hydrochloric acid that is at drop 497, just before the leap, but in acetic acid at drop 23.",
+        "count": "This is what a titration is for: the number of drops until the dye turns tells the concentration of the acid.",
+        "count_numbers": "501 drops of 0.05 mL make 2.505 mmol of acid here; 2.500 were poured in. The one drop too many is 0.2 %. For comparison: vinegar from a shop mostly has 5 to 6 g of acetic acid in 100 mL, eight to ten times as much as the solution here."
+      },
+      "computed": {
+        "system": "Nothing here is computed in small steps. Every number of drops has one equation with one unknown, h = [H⁺], and it is the same before the leap, in it and after it.",
+        "root": "All charges together make nought. F grows with h, so there is exactly one solution. For hydrochloric acid the last fraction is 1.",
+        "solved": "It is found by halving: between pH −1 and pH 15 the computer takes the middle, sees from the sign of F on which side the solution lies, and halves again, 56 times.",
+        "table": "The textbook “Chemistry 2e” by OpenStax works out the same two glasses with an approximation of its own for each stretch. Its 38 values and the page’s differ by 0.02 at most; for acetic acid it takes pK_a 4.74.",
+        "left_out": "Left out is the mixing: in a real glass it flashes pink where the drop falls in, until it is stirred. Left out too are carbon dioxide from the air, which makes water a little acid, other temperatures than 25 °C, the lye the dye itself takes, and that ions get in each other’s way, so a meter shows slightly other values. That the dye counts as turned at one half is the page’s choice: a first hint of pink can be seen earlier."
+      },
+      "sweet": {
+        "trick": "Every drop takes the same amount of acid away, the first like the last. But the pH and the dye do not go by how much is gone; they go by the fraction to which H⁺ falls. At the start a drop is a five-hundredth of the acid. At the end it is all that is left.",
+        "numbers": "The first drop raises the pH of the hydrochloric acid by 0.0017. Drop 499 halves what is left and raises it by 0.30. Drop 500 takes the rest: 3.00 at once. Drop 501 meets no acid any more, and its lye raises the pH by another 3.00. After that it is quiet again. In solutions a hundred times thinner the leap is smaller: there drop 501 raises the pH only from 7.00 to 8.00, and phenolphthalein turns pink little by little."
+      },
+      "symbols": {
+        "pH": "how acid: below 7 acid, above 7 basic (at 25 °C)",
+        "H": "hydrogen ions in a litre, in moles (1 mol is 6.02·10²³ particles)",
+        "Na": "sodium ions from the lye",
+        "OH": "hydroxide ions",
+        "A": "acid that has given off its H⁺",
+        "c": "concentration of the lye and of the acid poured in",
+        "n": "drops of lye",
+        "v": "one drop, 0.05 mL",
+        "V": "acid poured in",
+        "Kw": "water’s ion product, 10⁻¹⁴ at 25 °C",
+        "Ka": "how easily the acid gives off its H⁺",
+        "pKa": "K_a written like the pH: −log₁₀ K_a",
+        "HA": "acid that still has its H⁺",
+        "f": "share of the dye that has turned",
+        "K12": "the same as K_a for the dye’s first and second H⁺; for phenolphthalein pK 9.05 and 9.50",
+        "ca": "concentration of the acid, which is wanted",
+        "nf": "drops until the dye turns",
+        "F": "charge that would be left over"
+      }
+    },
+    "checks": {
+      "cases": {
+        "titration": {
+          "before": {
+            "title": "Two drops too few: pH 3.70",
+            "setting": "25 mL of hydrochloric acid, 0.1 mol/L; 498 drops of lye, 24.9 mL.",
+            "reads": "OpenStax: The lye uses up as much acid; what is left is divided by the whole volume. That is 0.01 mmol in 49.9 mL. The book’s table has 3.70.",
+            "why": "Checks the pH just before the leap. The book leaves out the water’s own ions; the difference is less than a millionth here."
+          },
+          "after": {
+            "title": "Two drops too many: pH 10.30",
+            "setting": "25 mL of hydrochloric acid, 0.1 mol/L; 502 drops of lye, 25.1 mL.",
+            "reads": "OpenStax: After the leap the lye that is left over counts: pH = 14 + log [OH⁻]. That is 0.01 mmol in 50.1 mL. The book’s table has 10.30.",
+            "why": "Checks the pH just after the leap. Four drops on from the first example it is 6.6 higher."
+          },
+          "vinegar": {
+            "title": "Acetic acid does not end at 7",
+            "setting": "25 mL of acetic acid, 0.1 mol/L; 500 drops of lye, 25 mL.",
+            "reads": "OpenStax: With as much lye as acid only acetate is left, 0.05 mol/L. It takes H⁺ from the water: [OH⁻]² = (K_w/K_a)·0.05. The book reckons with pK_a 4.74 and finds 8.72.",
+            "why": "Checks that the weak acid’s leap lies higher. The page takes pK_a 4.756, which makes 8.73. Allowed is about three times what the book’s approximation amounts to."
+          },
+          "half": {
+            "title": "Half way there: pH 4.76",
+            "setting": "25 mL of acetic acid, 0.1 mol/L; 250 drops of lye, 12.5 mL.",
+            "reads": "OpenStax: Half of the acetic acid has become acetate, there is as much of the one as of the other, and the logarithm is nought. Wikipedia: pK_a = 4.756.",
+            "why": "Checks the flat stretch of the curve. The acid gives off a little more H⁺ by itself, which shifts the pH by 0.0005."
+          },
+          "thin": {
+            "title": "A hundred times thinner: only pH 8.00",
+            "setting": "25 mL of hydrochloric acid, 0.001 mol/L; 501 drops of lye just as thin.",
+            "reads": "Wikipedia: With very little acid or lye the water’s own ions count as well. OpenStax: At 25 °C, K_w = 10⁻¹⁴.",
+            "why": "Checks how small the leap becomes in thin solutions: the same drop raises the pH to 10.00 above. Exact but for rounding.",
+            "step": "One drop of lye is left over, d = 0.001·0.05/50.05 mol/L. The water adds as many H⁺ as OH⁻. With x for all the OH⁻, [H⁺] = x − d, and x·(x − d) = K_w. That is a quadratic equation."
+          },
+          "pink": {
+            "title": "Three quarters pink with one drop",
+            "setting": "25 mL of hydrochloric acid, 0.1 mol/L, phenolphthalein; 501 drops of lye.",
+            "reads": "Wikipedia: Phenolphthalein is colourless while it has an H⁺ and pink without both; its pK_a are 9.05 and 9.50. The ratio of the forms follows the pH.",
+            "why": "Checks the glass’s colour at drop 501: 74 % of the dye is pink, a drop earlier it was next to nothing.",
+            "step": "The equation for one step, twice in a row: with one H⁺ there is K₁/h times as much dye as with two, without H⁺ again K₂/h times as much. The share without H⁺ is then K₁K₂/(h² + K₁h + K₁K₂)."
+          }
+        }
+      },
+      "symbols": {
+        "titration_pH": "how acid the solution is",
+        "titration_OH": "hydroxide ions",
+        "titration_Kw": "water’s ion product, 10⁻¹⁴",
+        "titration_Ka": "acetic acid’s acid constant, 10⁻⁴·⁷⁵⁶",
+        "titration_c": "strength of acid and lye at the start",
+        "titration_pKa": "−log₁₀ K_a of acetic acid, 4.756",
+        "titration_A": "acetate",
+        "titration_HA": "acetic acid that still has its H⁺",
+        "titration_x": "hydroxide ions in the glass",
+        "titration_d": "lye left over",
+        "titration_f": "share of the dye that is pink",
+        "titration_h": "hydrogen ions after drop 501, 1.001·10⁻¹⁰",
+        "titration_K12": "phenolphthalein’s two acid constants, 10⁻⁹·⁰⁵ and 10⁻⁹·⁵⁰"
+      }
+    }
+  }
+}

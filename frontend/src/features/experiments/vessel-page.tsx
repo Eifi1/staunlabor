@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { DrainingVesselRequest } from "@/shared/types";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
+import { CHECKS } from "./checks/vessel";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { sameBuild, settingNumber, useCheckSetting, useTakeCheckRequest, type CheckSetting } from "./check-setting";
@@ -61,6 +62,7 @@ export function VesselPage() {
   return (
     <ExhibitFrame
       exhibit="vessel"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.vessel.at.build")}</p>

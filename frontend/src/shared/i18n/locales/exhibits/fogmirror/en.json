@@ -1,0 +1,199 @@
+{
+  "experiments": {
+    "fogmirror": {
+      "at": {
+        "glasses": "A pair of glasses comes in from the cold to a room at 21 °C. A moment ago they were clear, now you cannot see a thing. A few minutes later they are clear again, all by themselves.",
+        "air": "The water comes out of the air in the room. There it is invisible, and nothing gets wet. Only at the cold glass is there no longer room for it in the air.",
+        "computed": "Glass and air are computed. How dense the fog is drawn is only an illustration."
+      },
+      "view_scene": "On the left the glass with its fog, on the right how much water air can hold at each temperature, with the room, the glass and the outside air",
+      "view_course": "The temperature of the glass over time, with the dew point",
+      "view_life": "How long a pair of glasses stays fogged, over the humidity in the room",
+      "scene": {
+        "film": "{{n}} g of water per m²",
+        "room": "room",
+        "outside": "outside",
+        "glass": "glass",
+        "axis": "temperature",
+        "wet": "too much water"
+      },
+      "course": {
+        "axis": "minutes",
+        "dew": "dew point",
+        "caption": "How the glass warms. Thick and coloured: as long as there is water on it. Dashed: the room’s dew point."
+      },
+      "life": {
+        "axis": "humidity in the room, %",
+        "minutes": "min",
+        "caption": "How long glasses at 0 °C stay fogged in a room at 21 °C, in the model. The dot: 50 % humidity."
+      },
+      "play": {
+        "title": "The glass comes into the room",
+        "hint": "Start the run and watch the dew point. Then air the room and try again.",
+        "preset": {
+          "cold": "Glasses from the cold",
+          "shower": "Mirror after a shower",
+          "air": "Air the room"
+        },
+        "humidity": "Humidity in the room",
+        "humidity_hint": "The share of the most water the room’s air can hold.",
+        "surface": "Glass at the start",
+        "surface_hint": "How cold the glasses or the mirror are when the run begins.",
+        "room": "Air in the room",
+        "minutes": "Time since the start",
+        "minutes_hint": "Every run is squeezed into 20 seconds.",
+        "outside": "Air outside",
+        "outside_pct": "Humidity outside",
+        "outside_hint": "Counts only for airing.",
+        "caption": "On the right, air below the curve carries its water; above it there is too much. From the room the line runs left to the ring on the curve: that is the dew point. If the glass is colder still, the thick stroke shows what the air there cannot hold. Dashed: the air from outside, brought to the room’s temperature.",
+        "dew_tile": "Dew point in the room",
+        "at_glass_tile": "The same air, as cold as the glass",
+        "film_tile": "Water on the glass",
+        "peak_tile": "Most water",
+        "clear_tile": "Clear again after",
+        "never_wet": "does not fog",
+        "not_yet": "not by the end of the run",
+        "water_tile": "Water in the room’s air",
+        "outside_tile": "Water in the air outside",
+        "aired_tile": "Humidity after airing",
+        "over": "more than it can hold",
+        "status": {
+          "fogging": "{{t}} °C: the glass is colder than the dew point of {{dew}} °C. It is fogging, so far with {{film}} g of water per square metre.",
+          "drying": "{{t}} °C: the glass has reached the dew point of {{dew}} °C and is drying. There are still {{film}} g of water on the square metre.",
+          "dry": "{{t}} °C: the glass is clear again; the fog was gone after {{clear}} minutes.",
+          "clear": "{{t}} °C: the glass stays clear. The dew point is {{dew}} °C, and the glass is never colder than that."
+        },
+        "airing": {
+          "dries": "Airing dries: brought to {{room}} °C, the air from outside has a humidity of {{aired}} %.",
+          "same": "Airing changes nothing: brought to {{room}} °C, the air from outside has a humidity of {{aired}} % too.",
+          "wets": "Airing makes the room damper: brought to {{room}} °C, the air from outside has a humidity of {{aired}} %.",
+          "drips": "Airing makes the room wet: the air from outside brings more water than air at {{room}} °C can hold."
+        }
+      },
+      "model": {
+        "intro": "The warmer air is, the more water vapour it can hold. Cool the air of a room and the water in it stays the same, but the room for it shrinks. At the dew point it is used up: 100 % humidity. On anything colder still, water settles.",
+        "holds": "This is the most water a kilogram of dry air can hold. The numbers belong to the Magnus formula, an approximation to measured values.",
+        "holds_numbers": "At 0 °C it is 3.8 g, at 21 °C 15.6 g, four times as much. With 50 % humidity the room’s air has 7.7 g in it. At a glass of 0 °C the same air would have a humidity of 203 %.",
+        "dew": "The dew point: the temperature at which the air can hold exactly as much water as it already has.",
+        "dew_numbers": "For 21 °C and 50 % that makes 10.2 °C. At 70 % it is already 15.3 °C, at 30 % only 2.8 °C. So in a room the coldest thing fogs first.",
+        "settles": "How fast water settles. What counts is how much more water there is in the room’s air than air at the glass could hold. If it is less, j turns negative and the fog dries.",
+        "warms": "How the glass warms: by the air, by the heat radiation of the room, and by the water, which gives off heat as it settles.",
+        "warms_numbers": "With glasses at 0 °C the water supplies almost a fifth of the heat at the start. After 114 seconds the dew point is reached, in the model. That is when most water lies on the glass, 1.1 g per square metre: as a smooth film, a thousandth of a millimetre thick. On both sides of two lenses 5 cm across that makes 9 milligrams in all.",
+        "airing": "The air from outside keeps its water as it warms. So its humidity falls just as the room for water grows.",
+        "airing_numbers": "Winter air at 0 °C and 80 % has only 20 % left in a room at 21 °C. Its dew point is then below 0 °C, and glasses from outside stay clear. Without airing they fog in the model from 25 % humidity on."
+      },
+      "computed": {
+        "system": "The computer goes forward second by second, for the mirror in steps of 10 seconds, with the Runge–Kutta method. It follows temperature and water until the glass is dry, for at most an hour with the glasses and four with the mirror.",
+        "plate": "How well still air brings heat to an upright plate is told by a formula that sums up measurements. Small glasses have it easier than large ones.",
+        "plate_numbers": "For a lens it is 5.3 W per square metre and degree, for a mirror 2.7, both worked out for a difference of 10 degrees and then held there. Heat radiation adds 5.4. Assumed are a lens made of glass, 5 cm high and 2 mm thick, and a mirror 60 cm high and 4 mm thick that loses no heat at its back.",
+        "dry": "Without fog the glass approaches the room, and the difference shrinks always in the same proportion.",
+        "left_out": "Left out: the breath, the warm face and any draught, which would speed up both fogging and drying. In reality the water sits on the glass in droplets and can run down. Below 0 °C it can freeze to frost; here it stays liquid. The room’s air always stays equally humid, and airing is complete. So the minutes are a guide, not a measurement. In an experiment with real lenses, those of polycarbonate cleared faster than those of the plastic CR39, and these faster than glass."
+      },
+      "sweet": {
+        "trick": "Glasses fog up because they are colder than the dew point of the air in the room. Right at the glass the air cools so far that it can no longer hold its water. Three steps away the same air is dry.",
+        "turn": "In the model the fog is thickest exactly when the glass reaches the dew point. From then on it dries, although nobody wipes. The more humid the room, the longer that takes: 54 seconds at 30 % humidity, a good 4 minutes at 50 %, almost 10 at 70 %.",
+        "mirror": "The mirror in the bathroom does the same. After a shower, at 24 °C and 90 %, the dew point is 22.3 °C. A mirror at 20 °C fogs, one at 23 °C stays clear.",
+        "airing": "In winter airing helps, because cold air contains little water. In summer it can be the other way round in a cool cellar: air at 28 °C and 60 % brings more water than air at 15 °C can hold. The German Environment Agency advises airing cellar rooms in summer not by day but at night or in the cool hours of the morning.",
+        "links": "It goes on with the air that cools as it rises until a cloud forms, with the sweat that does not dry in humid air, and with the cold spot in the wall:"
+      },
+      "symbols": {
+        "ws": "most water that air at the temperature T can hold",
+        "w": "water in the room’s air",
+        "es": "pressure of the water vapour in saturated air",
+        "p": "air pressure, 101,325",
+        "T": "temperature; in the balance’s formulas that of the glass",
+        "Td": "dew point",
+        "gamma": "intermediate value",
+        "phi": "humidity in the room, as a share: 50 % is 0.5",
+        "TR": "temperature in the room",
+        "j": "water that settles; negative: that dries",
+        "h": "heat transfer by the air",
+        "hs": "heat transfer by radiation, 5.4",
+        "cp": "heat capacity of air, 1003.5",
+        "C": "heat capacity of the glass per area: glasses 2100, mirror 8400",
+        "L": "heat that water vapour gives off as it settles, 2,501,000",
+        "t": "time",
+        "phiA": "humidity outside, as a share",
+        "phiN": "humidity in the aired room, as a share",
+        "TA": "temperature outside",
+        "k": "thermal conductivity of air, 0.02514",
+        "H": "height of the glass",
+        "Ra": "Rayleigh number: how strongly the temperature difference drives the air",
+        "Pr": "Prandtl number of air, 0.7309",
+        "T0": "temperature of the glass at the start",
+        "tau": "time constant: glasses 196, mirror 1035"
+      }
+    },
+    "checks": {
+      "cases": {
+        "fogmirror": {
+          "warm": {
+            "title": "Dew point in a humid room",
+            "setting": "22 °C and 70 % humidity in the room.",
+            "reads": "Wikipedia: at 22 °C and 70 % the dew point is about 16 °C.",
+            "why": "Checks the dew point, on which everything on this page hangs."
+          },
+          "cool": {
+            "title": "Dew point in a cool, dry room",
+            "setting": "18 °C and 40 % humidity in the room.",
+            "reads": "Wikipedia: at 18 °C and 40 % the dew point is around 4 °C.",
+            "why": "Checks the dew point in a cooler and drier room."
+          },
+          "aired": {
+            "title": "Winter air in the warm room",
+            "setting": "20 °C in the room, 0 °C and 80 % outside.",
+            "reads": "The German insurers’ table at Wikipedia: 3.9 g/m³ at 0 °C and 80 %, 17.3 g/m³ at 20 °C and 100 %.",
+            "why": "Checks the airing against a table that does not come from this page’s Magnus formula.",
+            "step": "Air expands as it warms: 3.9 g/m³ become 3.9 · 273.15/293.15 = 3.63 g/m³. Divided by 17.3 that is 21.0 %."
+          },
+          "warming": {
+            "title": "A glass that does not fog",
+            "setting": "Glasses at 0 °C, 21 °C and 19 % in the room, after 100 seconds.",
+            "reads": "Wikipedia: the formula for the upright plate; glass takes up 2.1 J per cubic centimetre and degree.",
+            "why": "Checks how fast the dry glass warms.",
+            "step": "2 mm of glass with two sides make 2100 J per square metre and degree. Divided by 5.30 + 5.43 = 10.72 W per square metre and degree that gives 195.8 s. After 100 s it is 21 · (1 − e^(−100/195.8)) = 8.4 °C."
+          },
+          "film": {
+            "title": "The most water on the glasses",
+            "setting": "Glasses at 0 °C, 21 °C and 50 % in the room, just before the glass reaches the dew point.",
+            "reads": "Wikipedia: the Magnus formula, the upright plate, the heat capacity of glass; heat and water vapour pass through air almost equally easily.",
+            "why": "Checks the computation of temperature and water together.",
+            "step": "A second program goes forward in other, finer steps of 0.05 s and needs only the sources’ numbers. It finds 1.137 g/m² at most."
+          },
+          "gone": {
+            "title": "When the glasses are clear again",
+            "setting": "Glasses at 0 °C, 21 °C and 50 % in the room, just before the last water is gone.",
+            "reads": "The same sources as for the most water on the glasses.",
+            "why": "Checks the drying to its end.",
+            "step": "The second program goes on until there is no water left. That is so after 253.4 s."
+          }
+        }
+      },
+      "symbols": {
+        "fogmirror_Td": "dew point",
+        "fogmirror_gamma": "intermediate value",
+        "fogmirror_phi": "humidity in the room, as a share: 50 % is 0.5",
+        "fogmirror_TR": "temperature in the room",
+        "fogmirror_phiN": "humidity in the aired room, as a share",
+        "fogmirror_tau": "time constant: glasses 196, mirror 1035",
+        "fogmirror_t": "time",
+        "fogmirror_T": "temperature; in the balance’s formulas that of the glass",
+        "fogmirror_C": "heat capacity of the glass per area: glasses 2100, mirror 8400",
+        "fogmirror_h": "heat transfer by the air",
+        "fogmirror_hs": "heat transfer by radiation, 5.4",
+        "fogmirror_j": "water that settles; negative: that dries",
+        "fogmirror_w": "water in the room’s air",
+        "fogmirror_ws": "most water that air at the temperature T can hold",
+        "fogmirror_L": "heat that water vapour gives off as it settles, 2,501,000",
+        "fogmirror_cp": "heat capacity of air, 1003.5",
+        "fogmirror_rhoA": "water per cubic metre of air at 0 °C and 80 %, 3.9",
+        "fogmirror_rhoS": "water per cubic metre of saturated air at 20 °C, 17.3",
+        "fogmirror_mmax": "most water on the glass",
+        "fogmirror_TRk": "temperature in the room, 293.15",
+        "fogmirror_TAk": "temperature outside, 273.15",
+        "fogmirror_tg": "time until the glass is clear again",
+        "fogmirror_tT": "time until the glass reaches the dew point"
+      }
+    }
+  }
+}

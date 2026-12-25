@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "pixels": {
+      "at": {
+        "file": "Una foto está hecha de puntos, y cada uno tiene su claridad en forma de número. Pero un JPEG no anota esos números. Corta la imagen en pequeños cuadrados, escribe cada uno como suma de ondas y omite lo que apenas se nota.",
+        "page": "Aquí ve usted, a la izquierda de la línea, la imagen como era, y a la derecha lo que se recupera de ella. Ajuste la calidad o componga la imagen onda a onda. Esta página dibujó ella misma las imágenes, en tonos de gris. No le pide las suyas.",
+        "history": "Nasir Ahmed, T. Raj Natarajan y K. R. Rao describieron esta descomposición en ondas en enero de 1974. Desde 1992 es el núcleo del estándar JPEG, el formato más extendido para fotos en la web."
+      },
+      "view_picture": "La imagen: a la izquierda de la línea antes, a la derecha después",
+      "view_waves": "Un bloque antes, sus 64 ondas y el bloque después",
+      "view_edge": "Borde duro y rampa: la intensidad de sus siete ondas comparada con la de una sola media oscilación",
+      "curtain": "Línea entre antes y después",
+      "block": "Bloque en la columna {{column}}, fila {{row}}; las flechas eligen el siguiente",
+      "before": "antes",
+      "after": "después",
+      "waves_axis": "onda, según el número de sus medias oscilaciones",
+      "play": {
+        "title": "Menos ondas, menos números",
+        "hint": "Arrastre la línea de un lado a otro y toque un lugar de la imagen: debajo aparece su bloque con sus ondas.",
+        "run": "Onda a onda",
+        "picture": "Imagen",
+        "pictures": {
+          "lake": "Lago",
+          "face": "Cara",
+          "letters": "Letras",
+          "one": "Un bloque"
+        },
+        "which": "Bloque",
+        "blocks": {
+          "wikipedia": "Wikipedia",
+          "wallace": "Wallace",
+          "edge": "Borde duro",
+          "ramp": "Rampa"
+        },
+        "caption": "{{width}} puntos de ancho. A la izquierda de la línea antes, a la derecha después. El bloque que se ve abajo está enmarcado.",
+        "caption_block": "Un solo bloque de 8 por 8 puntos. A la izquierda de la línea antes, a la derecha después.",
+        "caption_waves": "Las 64 ondas de este bloque, las más lentas arriba a la izquierda. Quedan: {{left}}. Las pálidas faltan.",
+        "way": "Cómo se ahorra",
+        "ways": {
+          "quality": "Redondear",
+          "waves": "Quitar rápidas"
+        },
+        "quality": "Calidad",
+        "quality_hint": "Con 50 valen los pasos de la tabla de ejemplo del estándar. Los valores menores redondean más; los mayores, menos.",
+        "waves": "Ondas por bloque",
+        "waves_hint": "En el orden en que las escribe un archivo: en zigzag, de las lentas a las rápidas.",
+        "share": "Números que quedan",
+        "share_note": "de 64 por bloque",
+        "size": "Espacio",
+        "size_note": "frente a 8 bits por punto",
+        "size_none": "solo se cuenta con números redondeados",
+        "bits": "Bits",
+        "bits_note": "sin la cabecera del archivo",
+        "error": "Error medio",
+        "error_note": "niveles de gris por punto, de 255",
+        "status": {
+          "rounded": "Tras redondear, el {{share}} % de los números aún no es cero. La imagen necesita el {{size}} % de su espacio.",
+          "waves": "De cada bloque están las primeras {{waves}} de las 64 ondas, empezando por las más lentas. Es el {{share}} % de los números.",
+          "mean": "De cada bloque solo está su media: la onda 0, que no oscila.",
+          "all": "Están las 64 ondas, y cada punto vuelve a tener exactamente su nivel de gris. Descomponer por sí solo no pierde nada."
+        }
+      },
+      "sweet": {
+        "slow": "En una foto, dos puntos vecinos suelen ser casi igual de claros. Por eso casi todo está en las ondas lentas, y las rápidas son casi cero. En cambio, un borde duro necesita también las rápidas.",
+        "caption": "A la izquierda, ocho puntos seguidos. A la derecha, la intensidad de sus ondas, en porcentaje de la de una sola media oscilación: con el borde, la de siete sigue siendo fuerte; con la rampa casi desaparece.",
+        "eye": "Además está el ojo: ve mal los dibujos finos y tenues. Por eso un archivo puede redondearlos más. La tabla de ejemplo del estándar se basa en ensayos con el ojo; sus pasos van de 10 a 121. Lo que es menor que medio paso se vuelve cero.",
+        "noughts": "Y los ceros no cuestan casi nada. Si todos los números que faltan de un bloque son cero, lo dice una sola palabra de código de cuatro bits.",
+        "numbers": "Así cabe nuestro lago, con calidad 50, en el 10,6 % de su espacio: de los 64 números de un bloque quedan 10 de media. La cara necesita el 6,9 %. Las letras necesitan el 21,0 %, el doble que el lago, y aun así las rodea un velo de grises falsos. Por eso, para texto y dibujos de líneas conviene un formato que no redondee nada, como PNG."
+      },
+      "model": {
+        "intro": "La imagen consta de niveles de gris de 0, negro, a 255, blanco, uno por punto; son 8 bits. Se corta en bloques de 8 por 8 puntos, y cada bloque se calcula por separado.",
+        "forward": "Cada bloque se convierte en 64 intensidades, una por onda. Una onda tiene u medias oscilaciones a lo ancho y v hacia abajo. Su intensidad dice cuánto se parece el bloque a ella.",
+        "round": "Cada intensidad se divide por su paso y se redondea a un número entero. Solo aquí se pierde algo. Se anota n; al leer se vuelve a multiplicar por q.",
+        "inverse": "Sumadas, las 64 ondas devuelven el bloque. Sin redondear es exactamente el de antes; redondeando, solo casi.",
+        "squares": "La suma de los cuadrados no cambia. Por eso un error en las ondas, contado en cuadrados, es en la imagen exactamente tan grande como sobre el papel. Omitir una onda débil hace, pues, poco daño.",
+        "edge": "En una fila de ocho puntos, un borde duro tiene una onda con siete medias oscilaciones que aún mide el 20 % de la que tiene una sola. Con una rampa entre los mismos dos grises es el 0,8 %.",
+        "bits": "Los números enteros de un bloque se leen en zigzag, de las ondas lentas a las rápidas. Así los ceros quedan juntos al final. Los números frecuentes reciben palabras de código cortas y los raros, largas; por qué eso ahorra lo muestra la página «¿Cuánto hay en un mensaje?»."
+      },
+      "computed": {
+        "pictures": "Las imágenes están calculadas, no fotografiadas: montañas, nubes y olas hechas con números al azar que siempre salen iguales, más un grano fino como el de una cámara. Cada una tiene 192 por 144 puntos, es decir, 432 bloques. Una foto real puede necesitar más espacio o menos.",
+        "steps": "La calidad estira o encoge la tabla de ejemplo del estándar, tal como lo hace el programa del Independent JPEG Group. Con 75 los pasos son la mitad. El estándar dice que entonces la imagen apenas suele distinguirse del original. Nuestro lago necesita para ello el 16,5 % de su espacio.",
+        "error": "El error medio cuenta en cuántos niveles de gris se desvía un punto. No dice cuánto molesta: el mismo error se ve antes en un cielo liso que en la maraña de los abetos.",
+        "colour": "Para fotos en color, Gregory Wallace, que presentó el método en 1991, dio una regla práctica: con 1,5 a 2 bits por punto, la imagen suele ser indistinguible del original. Sin comprimir son 24 bits, de doce a dieciséis veces más.",
+        "left_out": "Falta el color: un archivo lo anota como dos imágenes más, casi siempre más gruesas. Faltan también la cabecera del archivo con sus tablas y las demás variantes del estándar. Los bits se cuentan tal como están en un archivo JPEG sencillo."
+      },
+      "symbols": {
+        "S": "intensidad de una onda",
+        "s": "nivel de gris de un punto, de 0 a 255",
+        "s2": "nivel de gris que se recupera",
+        "uv": "medias oscilaciones de la onda a lo ancho y hacia abajo, de 0 a 7",
+        "xy": "columna y fila del punto en el bloque, de 0 a 7",
+        "C": "1/√2 para la onda 0; si no, 1",
+        "n": "número entero que está en el archivo",
+        "q": "paso de esta onda",
+        "R": "intensidad redondeada",
+        "S17": "intensidad de las ondas con una y con siete medias oscilaciones",
+        "one": "borde duro",
+        "two": "rampa uniforme",
+        "Q": "paso en la tabla de ejemplo",
+        "G": "calidad, de 1 a 100",
+        "p": "escala de la tabla en porcentaje",
+        "e": "error medio, en niveles de gris",
+        "N": "número de puntos"
+      }
+    },
+    "checks": {
+      "cases": {
+        "pixels": {
+          "mean": {
+            "title": "El primer número es la media",
+            "setting": "El bloque de Wikipedia, solo su media.",
+            "reads": "Los 64 niveles de gris suman 4869. Divididos por 8 y menos 8 · 128 dan −415,375; Wikipedia imprime −415,38.",
+            "why": "Comprueba la descomposición con un ejemplo publicado. Los otros 63 números los compara una prueba."
+          },
+          "error": {
+            "title": "Cuatro niveles de gris y siete octavos",
+            "setting": "El bloque de Wikipedia, calidad 50.",
+            "reads": "Los 64 puntos se desvían en total 312 niveles de gris, 4,875 de media.",
+            "why": "Comprueba a la vez el redondeo y la recomposición: un solo punto equivocado daría otro número."
+          },
+          "bits": {
+            "title": "De 512 bits a 34",
+            "setting": "El bloque de Gregory Wallace, calidad 50.",
+            "reads": "Palabra de código y número: 3 + 2 para el primero, 5 + 2 para el −2, tres veces 2 + 1, luego 5 + 1, otra vez 2 + 1 y 4 para el final.",
+            "why": "Comprueba la cuenta de los bits. Wallace llega a 31 porque imprime un número como 0: −7,1 entre 14 es −0,51, y eso se redondea a −1.",
+            "step": "Las palabras de código están en las fuentes. El número de más y sus 3 bits los hemos añadido nosotros."
+          },
+          "squares": {
+            "title": "Descomponer no pierde nada",
+            "setting": "El bloque de Wikipedia con las 64 ondas.",
+            "reads": "Los cuadrados de los 64 niveles de gris, cada uno menos 128, suman 200 537. Los cuadrados de las 64 intensidades dan lo mismo.",
+            "why": "Comprueba que las ondas tienen la medida correcta: una onda mal estirada cambiaría la suma.",
+            "step": "La fuente dice que las ondas son perpendiculares entre sí. Si además cada una mide uno, la suma de los cuadrados no cambia, como en el teorema de Pitágoras."
+          },
+          "step": {
+            "title": "La calidad 75 reduce los pasos a la mitad",
+            "setting": "El lago, calidad 75.",
+            "reads": "Con 75 la tabla se encoge al 200 − 2 · 75 = 50 %. El paso 16 de la media se vuelve 8.",
+            "why": "Comprueba qué significa el control. De los pasos a la mitad, el estándar dice que la imagen apenas suele distinguirse del original."
+          },
+          "edge": {
+            "title": "Un borde necesita también la onda más rápida",
+            "setting": "El bloque con el borde duro, las 64 ondas.",
+            "reads": "La onda con siete medias oscilaciones aún mide el 19,9 % de la que tiene una sola. Es la tangente de π/16.",
+            "why": "Comprueba las ondas rápidas, que en imágenes lisas son casi cero, y explica por qué las letras necesitan más espacio.",
+            "step": "Con cuatro puntos oscuros y cuatro claros en una fila, las intensidades de las ondas impares caen como 1/sen(uπ/16). Y sen(7π/16) es cos(π/16)."
+          }
+        }
+      },
+      "symbols": {
+        "pixels_S00": "intensidad de la onda 0, la media",
+        "pixels_e": "error medio, en niveles de gris",
+        "pixels_B": "bits del bloque",
+        "pixels_s": "nivel de gris de un punto",
+        "pixels_S": "intensidad de una onda",
+        "pixels_q": "paso de la onda 0 con calidad 75",
+        "pixels_S17": "intensidad de las ondas con una y con siete medias oscilaciones",
+        "pixels_s2": "nivel de gris que se recupera"
+      }
+    }
+  }
+}

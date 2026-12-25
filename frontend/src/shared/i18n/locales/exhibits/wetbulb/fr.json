@@ -1,0 +1,189 @@
+{
+  "experiments": {
+    "wetbulb": {
+      "at": {
+        "room": "Une personne en t-shirt et en short se tient dans une pièce très chaude. À côté d’elle, deux thermomètres sont suspendus dans le même air. L’un est sec, l’autre est glissé dans une chaussette mouillée et indique le plus souvent moins.",
+        "play": "Réglez la chaleur et l’humidité de l’air. Quelle part de la sueur s’évapore, et quelle part ne fait que couler ?"
+      },
+      "view_scene": "Une personne entre deux thermomètres et deux barres : la sueur monte en vapeur ou coule en gouttes",
+      "view_chart": "Température et humidité de l’air : où transpirer suffit et où cela ne suffit pas",
+      "view_trick": "À 35 °C : la chaleur que la sueur peut emporter au plus, de l’air sec à l’air saturé",
+      "scene": {
+        "dry": "sec",
+        "wet": "mouillé",
+        "need": "à évacuer",
+        "gone": "s’évapore"
+      },
+      "chart": {
+        "up": "humidité de l’air en %",
+        "along": "température de l’air en °C",
+        "enough": "transpirer suffit",
+        "too_much": "ne suffit pas",
+        "deadly": "Ici, le thermomètre mouillé indique 35 °C",
+        "measured": "limite mesurée chez de jeunes adultes (2025)",
+        "caption": "Chaque point de la carte est un air. Dans la zone colorée, la personne du modèle garde sa température. Le gros point est l’air réglé. Les mesures valent pour une activité minime."
+      },
+      "trick": {
+        "along": "humidité de l’air en %",
+        "most": "ce qui peut s’évaporer au plus",
+        "need": "À évacuer : {{w}} W",
+        "caption": "De l’air à 35 °C, de tout à fait sec à saturé. À gauche du point, transpirer suffit ; à droite, plus."
+      },
+      "play": {
+        "title": "Transpirer",
+        "hint": "Comparez d’abord les trois airs des boutons. Deux d’entre eux sont aussi chauds l’un que l’autre.",
+        "caption": "À gauche, les deux thermomètres. Les lignes ondulées sont la sueur qui s’évapore, les gouttes celle qui coule. La barre de gauche est la chaleur à évacuer : en bas celle du corps, au-dessus celle de l’air. Celle de droite est ce que la sueur emporte.",
+        "air": "Température de l’air",
+        "air_hint": "Ce qu’indique le thermomètre sec. Le repère est la température de la peau : au-dessus, l’air chauffe le corps.",
+        "humidity": "Humidité de l’air",
+        "humidity_hint": "La vapeur d’eau contenue dans l’air, comparée au maximum possible à cette température. Le repère montre jusqu’où transpirer suffit dans le modèle.",
+        "heat": "Chaleur du corps",
+        "heat_hint": "La chaleur que le corps produit. Les repères viennent de mesures : environ 90 W assis (personnes âgées), 159 W pour une activité minime, 260 W en marchant tranquillement.",
+        "sweat": "Sueur possible au plus",
+        "sweat_hint": "La personne ne transpire pas davantage. 0,5 L par heure est une hypothèse. Cela varie beaucoup d’une personne à l’autre.",
+        "skin": "Température de la peau",
+        "skin_hint": "Dans le modèle, elle reste où vous la réglez. Dans les mesures, la peau était à la limite entre 36 et 39 °C.",
+        "per_hour": "L/h",
+        "degrees_per_hour": "°C/h",
+        "wet_tile": "Thermomètre mouillé",
+        "gained_tile": "Chaleur venant de l’air",
+        "most_tile": "Au plus par évaporation",
+        "evaporated_tile": "Sueur qui s’évapore",
+        "runs_tile": "Sueur qui coule",
+        "warming_tile": "Le corps se réchauffe de",
+        "limit_tile": "Transpirer suffit jusqu’à",
+        "no_limit": "Dans aucun air à cette température",
+        "deadly_tile": "Thermomètre mouillé à 35 °C dès",
+        "too_cool": "Possible seulement dès 35 °C d’air",
+        "status": {
+          "none": "Pas besoin de sueur : l’air prend déjà assez de chaleur au corps.",
+          "enough": "Transpirer suffit : {{evaporated}} L par heure s’évaporent, et le corps ne se réchauffe pas.",
+          "damp": "L’air est trop humide : sur {{sweat}} L de sueur par heure, seuls {{evaporated}} L s’évaporent. Le reste coule, et le corps se réchauffe.",
+          "shut": "Plus rien ne s’évapore : l’air contient au moins autant de vapeur que celui juste au-dessus de la peau mouillée. Le corps se réchauffe, d’abord de {{warming}} °C par heure.",
+          "dry": "La sueur manque : les {{evaporated}} L par heure s’évaporent tous, mais il en faudrait plus. Le corps se réchauffe."
+        }
+      },
+      "model": {
+        "intro": "Un corps produit sans cesse de la chaleur, même quand on ne fait presque rien. Pour qu’il ne se réchauffe pas, elle doit partir. Elle peut passer directement à l’air, ou la sueur l’emporte. Le modèle compare ce qui doit partir à ce qui peut partir.",
+        "need": "Voici la chaleur que la sueur doit emporter : celle du corps, plus celle que l’air apporte à travers les vêtements. Si l’air est plus froid que la peau, il prend lui-même de la chaleur, et la seconde partie est négative.",
+        "need_numbers": "La personne du modèle produit 159 W, comme de jeunes adultes lors d’une mesure avec une activité minime. Sa peau est à 35 °C. Dans de l’air à 35 °C, rien ne passe donc directement, et tout dépend de la sueur. De l’air à 45 °C ajoute 117 W.",
+        "most": "Voici ce qui peut partir au plus par évaporation. La vapeur d’eau exerce une pression comme tout gaz, et cette pression dit combien il y en a. Ce qui compte, c’est de combien elle est plus forte juste au-dessus de la peau mouillée que dans l’air. La température de l’air n’y figure pas.",
+        "most_numbers": "Au-dessus de la peau mouillée à 35 °C, la vapeur a 5,6 kPa. L’air à 35 °C et 40 % contient de la vapeur à 2,3 kPa ; 372 W pourraient donc partir, plus qu’assez. À 90 %, c’est 5,1 kPa, et seuls 62 W partent encore.",
+        "sweat": "Voici la sueur qui doit s’évaporer pour cela. Pour devenir vapeur, l’eau a besoin de chaleur, et elle la prend à la peau. La sueur qui goutte ne l’a pas fait et ne refroidit presque pas.",
+        "sweat_numbers": "Un litre emporte 2418 kJ, ce que la personne produit en un peu plus de quatre heures. Pour 159 W, 0,24 L par heure suffisent donc. Dans le modèle, elle peut transpirer 0,5 L au plus, une hypothèse. Chez de jeunes adultes à activité minime, à leur limite, on a mesuré en moyenne 0,23 à 0,37 L. Selon Wikipédia, les adultes vont jusqu’à 2 à 4 L par heure.",
+        "warm": "Ce qui ne part pas reste dans le corps et le réchauffe. La formule vaut pour le début ; ensuite, la peau change aussi.",
+        "warm_numbers": "À 35 °C et 90 %, c’est d’abord 1,6 °C par heure ; à 100 %, 2,6 °C.",
+        "wet": "Le thermomètre mouillé se refroidit lui aussi par évaporation. Il baisse jusqu’à ce que l’air lui apporte autant de chaleur que l’évaporation en prend. Cette température s’appelle température du thermomètre mouillé. r dit combien de vapeur porte un kilogramme d’air sec.",
+        "wet_numbers": "Dans de l’air à 35 °C, il indique 23,8 °C à 40 % d’humidité, 33,4 °C à 90 % et 35 °C à 100 %. Un jouet vit de cette différence :",
+        "deadly": "En 2010, Steven Sherwood et Matthew Huber écrivaient : si le thermomètre mouillé indique plus de 35 °C pendant longtemps, l’être humain surchauffe, car il ne peut plus se défaire de sa propre chaleur. Une étude de 2023 appelle cette limite le cas le plus favorable : très en forme, sans vêtements, au vent et à l’ombre.",
+        "measured": "Mesurée, la limite est plus basse. Chez de jeunes adultes en bonne santé, Daniel Vecellio et ses collègues ont trouvé en 2022 une moyenne de 30,55 °C au thermomètre mouillé, dans de l’air humide de 36 à 40 °C. Le modèle tombe juste avec 30,0 à 30,6 °C, mais en partie par chance : à la limite, la vraie peau était plus chaude que dans le modèle, et il s’évaporait moins que possible, 71 et 65 % à 34 et 36 °C. Les deux se compensent presque.",
+        "measured_dry": "Dans la chaleur sèche de 44 à 49 °C, l’accord est moins bon : le modèle y permet d’un quart à deux tiers d’humidité de plus que la mesure. Une seule valeur au thermomètre mouillé, écrivent les chercheurs, ne vaut pas pour tous les climats.",
+        "official": "Cette page calcule, elle ne conseille pas. Les personnes âgées ou malades atteignent leur limite plus tôt que le modèle. L’Organisation mondiale de la santé qualifie le coup de chaleur d’urgence médicale. Elle ne recommande les ventilateurs qu’en dessous de 40 °C ; au-dessus, ils chauffent le corps."
+      },
+      "computed": {
+        "system": "On calcule un état, pas un déroulement : à chaque air sa réponse. Ne peut s’évaporer que ce que trois limites permettent.",
+        "least": "La plus petite des trois valeurs compte : ce que le corps doit perdre, ce que l’air absorbe, et la sueur dont il dispose. Si rien ne doit partir, il ne transpire pas. Si l’air est plus humide que la peau, E devient négatif : l’eau se dépose sur la peau et la chauffe.",
+        "limit": "En égalant ce qui doit partir et ce qui peut partir, on obtient l’air le plus humide où transpirer suffit encore. C’est le bord de la zone colorée. Là où même toute la sueur ne suffit pas, elle s’arrête.",
+        "solved": "Seul le thermomètre mouillé ne se calcule pas directement. Le navigateur coupe pour cela 60 fois en deux l’intervalle où se trouve la solution.",
+        "left_out": "Absents du modèle : le vent, le soleil et les murs chauds ; une peau qui se réchauffe avec le corps ; la sueur qui goutte déjà avant la limite ; l’âge, la maladie, l’acclimatation et la soif."
+      },
+      "sweet": {
+        "trick": "Le thermomètre sec dit seulement comment la chaleur passe directement. À 35 °C, dans le modèle, il n’en passe pas du tout, car la peau est aussi chaude. Reste la sueur, et c’est la vapeur de l’air qui décide combien s’en évapore. C’est pourquoi 35 °C secs et 35 °C humides sont deux choses différentes.",
+        "numbers": "Dans de l’air tout à fait sec à 35 °C, l’évaporation pourrait emporter 619 W ; dans l’air saturé, rien. 159 W doivent partir, ce qui marche jusqu’à 74 % d’humidité. Assis, avec 90 W, cela marche jusqu’à 85 % ; en marchant, avec 260 W, seulement jusqu’à 58 %. Pourtant, à 45 °C et 10 %, la personne garde sa température : le thermomètre mouillé y indique 21,0 °C.",
+        "chill": "En hiver, c’est le vent qui rend différente une même température :"
+      },
+      "symbols": {
+        "Q": "chaleur que la sueur doit emporter",
+        "M": "chaleur que le corps produit",
+        "A": "surface de la peau, 1,9 m²",
+        "T": "température de l’air",
+        "Ts": "température de la peau, 35 °C",
+        "I": "isolation des vêtements et de l’air immobile, 0,163",
+        "Emax": "chaleur qui peut partir au plus par évaporation",
+        "ps": "pression de la vapeur juste au-dessus de la peau mouillée",
+        "p": "pression de la vapeur dans l’air",
+        "R": "frein des vêtements et de l’air à la vapeur, 0,0173",
+        "S": "sueur qui s’évapore en une seconde",
+        "E": "chaleur que la sueur emporte",
+        "L": "chaleur qu’il faut à un kilogramme d’eau pour s’évaporer",
+        "dT": "réchauffement du corps",
+        "dt": "durée pendant laquelle cela se passe",
+        "m": "masse du corps, 75 kg",
+        "c": "chaleur qui réchauffe de 1 °C un kilogramme de corps, 2980",
+        "r": "vapeur par kilogramme d’air sec",
+        "psat": "pression la plus forte que la vapeur peut avoir à une température",
+        "Tw": "température au thermomètre mouillé",
+        "beta": "vapeur que gagne r quand l’air se refroidit de 1 °C : 0,402",
+        "Smax": "sueur possible au plus",
+        "phi": "humidité la plus forte où transpirer suffit, en fraction"
+      }
+    },
+    "checks": {
+      "cases": {
+        "wetbulb": {
+          "wet": {
+            "title": "Le thermomètre mouillé à 36 °C",
+            "setting": "Air à 36,0 °C avec 66,5 % d’humidité.",
+            "reads": "Fisher et ses collègues (2025) donnent pour cet air 30,4 °C au thermomètre mouillé.",
+            "why": "Vérifie le thermomètre mouillé : 30,2 °C. La valeur de la source est une moyenne sur de nombreux essais ; 1 % est admis."
+          },
+          "most": {
+            "title": "Ce que l’air humide absorbe au plus",
+            "setting": "Air à 33,9 °C avec 79,7 % d’humidité, peau à 36,2 °C.",
+            "reads": "Fisher et ses collègues (2025), équation 5 et tableau 2 : 101 W par mètre carré de peau. Sur 1,9 m², cela fait 192 W.",
+            "why": "Vérifie la chaleur qui part au plus par évaporation : 197 W. La source fait la moyenne de personnes à la peau plus ou moins chaude ; 6 % sont admis, à peu près sa propre marge."
+          },
+          "limit": {
+            "title": "La limite dans la chaleur humide",
+            "setting": "Air à 38 °C avec 58 % d’humidité, juste sous la limite du modèle.",
+            "reads": "Vecellio et ses collègues (2022) : dans l’air humide de 36 à 40 °C, la limite de jeunes adultes est de 30,55 ± 0,98 °C au thermomètre mouillé.",
+            "why": "Vérifie tout le modèle contre une mesure : 30,3 °C. 3,2 % sont admis, la dispersion de la mesure. L’accord tient en partie à la chance, comme l’explique l’arrière-plan."
+          },
+          "share": {
+            "title": "À 35 °C, cela marche jusqu’à 74 %",
+            "setting": "Air et peau à 35 °C, 74 % d’humidité, 159 W.",
+            "reads": "Fisher et ses collègues (2025), équations 5 et 6 : ce qui s’évapore au plus et ce qui doit s’évaporer. Cottle et ses collègues (2023) : 159 W pour une activité minime.",
+            "why": "Vérifie la réponse de la page : 74,3 %. À partir de là, la sueur coule.",
+            "step": "L’air et la peau sont aussi chauds l’un que l’autre : M = 159 W doivent donc s’évaporer exactement. De A(p_s − φp_s)/R = M suit φ = 1 − MR/(A p_s) = 1 − 1,450/5,649."
+          },
+          "sweat": {
+            "title": "La sueur à 45 °C dans l’air sec",
+            "setting": "Air à 45 °C avec 10 % d’humidité, peau à 35 °C, 159 W.",
+            "reads": "Fisher et ses collègues (2025), équations 4 et 6 : ce que l’air apporte et ce qui doit partir. Wikipédia : la chaleur qu’il faut à l’eau pour s’évaporer.",
+            "why": "Vérifie le passage de la chaleur à la sueur : 0,41 L par heure, et tout s’évapore.",
+            "step": "L’air apporte 1,9 · 10/0,163 = 116,6 W ; avec les 159 W, cela fait 275,6 W. En une heure, c’est 992 kJ. Divisé par 2417,6 kJ par litre, on obtient 0,41 L."
+          },
+          "shut": {
+            "title": "Air saturé à 35 °C",
+            "setting": "Air et peau à 35 °C, 100 % d’humidité, 159 W.",
+            "reads": "Sherwood et Huber (2010) : au-dessus de 35 °C au thermomètre mouillé, on ne peut plus céder sa propre chaleur. Vanos et ses collègues (2023) : un kilogramme de corps demande 2,98 kJ pour 1 °C.",
+            "why": "Vérifie le cas où les deux voies sont fermées : le corps se réchauffe d’abord de 2,56 °C par heure.",
+            "step": "L’air et la peau sont aussi chauds et ont autant de vapeur l’un que l’autre : rien ne part. 159 W font 572 kJ en une heure. Répartis sur 75 kg · 2,98 kJ, cela donne 2,56 °C."
+          }
+        }
+      },
+      "symbols": {
+        "wetbulb_Q": "chaleur que la sueur doit emporter",
+        "wetbulb_M": "chaleur que le corps produit",
+        "wetbulb_A": "surface de la peau, 1,9 m²",
+        "wetbulb_T": "température de l’air",
+        "wetbulb_I": "isolation des vêtements et de l’air immobile, 0,163",
+        "wetbulb_Emax": "chaleur qui peut partir au plus par évaporation",
+        "wetbulb_ps": "pression de la vapeur juste au-dessus de la peau mouillée",
+        "wetbulb_p": "pression de la vapeur dans l’air",
+        "wetbulb_R": "frein des vêtements et de l’air à la vapeur, 0,0173",
+        "wetbulb_L": "chaleur qu’il faut à un kilogramme d’eau pour s’évaporer",
+        "wetbulb_dT": "réchauffement du corps",
+        "wetbulb_dt": "durée pendant laquelle cela se passe",
+        "wetbulb_m": "masse du corps, 75 kg",
+        "wetbulb_c": "chaleur qui réchauffe de 1 °C un kilogramme de corps, 2980",
+        "wetbulb_r": "vapeur par kilogramme d’air sec",
+        "wetbulb_psat": "pression la plus forte que la vapeur peut avoir à une température",
+        "wetbulb_Tw": "température au thermomètre mouillé",
+        "wetbulb_beta": "vapeur que gagne r quand l’air se refroidit de 1 °C : 0,402",
+        "wetbulb_phi": "humidité la plus forte où transpirer suffit, en fraction",
+        "wetbulb_S": "sueur qui s’évapore en une seconde"
+      }
+    }
+  }
+}

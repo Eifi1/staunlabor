@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "drift": {
+      "at": {
+        "flies": "In 1956 Peter Buri published an experiment with 107 bottles of fruit flies. Each held 16, eight females and eight males, and every fly carried two different copies of a gene for eye colour: one for white, one for red. Which of the two a fly has neither helps nor harms it.",
+        "play": "From the young of each bottle he took 16, just as they came, and from their young another 16, for 19 generations. Here you run the generations and watch what becomes of the red copy. You decide how many flies live in a bottle and how common the copy is at the start.",
+        "end": "After 19 generations the red copy was gone from 30 of Buri's bottles, and in 28 others there was nothing else. Nobody had chosen anything."
+      },
+      "view_shelf": "The shelf of 107 bottles, each filled as high as the red copy is common",
+      "view_flies": "The flies in bottle 1 with their eyes",
+      "view_paths": "The red copy's share in every bottle over the generations",
+      "view_both": "The bottles that still hold both copies over the generations, with Buri's count",
+      "view_trick": "The mean share and the mixedness over twenty generations",
+      "shelf": {
+        "generation": "Generation {{g}}",
+        "lost": "no red: {{n}}",
+        "both": "both: {{n}}",
+        "taken": "only red: {{n}}"
+      },
+      "flies": {
+        "copies": "Bottle 1: {{k}} of {{m}} copies are red"
+      },
+      "paths": {
+        "axis_generation": "generation",
+        "axis_share": "red copies (%)",
+        "bottles": "bottles"
+      },
+      "both": {
+        "axis_bottles": "bottles with both copies"
+      },
+      "trick": {
+        "axis": "per cent",
+        "mean": "mean share of the red copy",
+        "size": "mixedness, {{n}} flies",
+        "caption": "Reckoned from one half: the mean share (red) stays, the mixedness (blue) falls, the faster the fewer the flies. Mixedness means: how often do two copies drawn from a bottle differ? The dots are Buri's 107 bottles of 16 flies, red their mean share, grey their mixedness.",
+        "flies": "{{n}} flies"
+      },
+      "play": {
+        "title": "Generation after generation",
+        "hint": "“Start” lets the generations go by, “Throw again” takes other dice, “To the end” goes on until every bottle is decided. “As Buri” sets 16 flies and one half. Look for the number of flies that lays the dashed line on Buri's dots.",
+        "again": "Throw again",
+        "as_buri": "As Buri",
+        "to_end": "To the end",
+        "speed": "Generations a second",
+        "animals": "Flies in a bottle",
+        "animals_hint": "This many flies move into a bottle each generation. Each carries two copies of the gene. The marks: 16 as Buri had, and 9.",
+        "share": "Red copy at the start",
+        "share_hint": "Its share in every bottle at the start, rounded to whole copies, at least one. The mark: one half, as Buri had. Try 1 % too.",
+        "caption_shelf": "The 107 bottles: each is filled as high as the red copy's share in it. Empty: it is gone. Full: there is nothing else. Top left, bold: bottle 1.",
+        "caption_flies": "Bottle 1 close up. Red eyes: two red copies. Light red: one. White: none.",
+        "caption_paths": "The red copy's share, a line for each bottle, bottle 1 bold. Blue: it is gone. Red: there is nothing else. At the right: how many bottles stand at which height now.",
+        "caption_both": "How many bottles still hold both copies. The line: your bottles. Dashed: what the model expects on average. The dots: Buri's count, shown when the red copy makes up one half, as with him.",
+        "generations": "gen.",
+        "takes_over_tile": "Chance to take over",
+        "decided_tile": "Decided on average after",
+        "decided_taken_tile": "… where it takes over",
+        "decided_lost_tile": "… where it is lost",
+        "both_tile": "Expected: bottles with both",
+        "mixed_tile": "Mixedness now",
+        "kept_tile": "Mixedness lost a generation",
+        "status": {
+          "start": "In every bottle {{k}} of {{m}} copies are red. Nothing is decided yet.",
+          "running": "Generation {{g}}: the red copy is gone from {{lost}} bottles, alone in {{taken}}, and {{both}} hold both.",
+          "done": "After {{g}} generations every bottle is decided: {{lost}} without the red copy, {{taken}} with nothing else. Now chance changes nothing any more.",
+          "capped": "After {{g}} generations the reckoning stops: {{lost}} bottles without the red copy, {{taken}} with nothing else, {{both}} with both."
+        }
+      },
+      "model": {
+        "intro": "The model is named after Sewall Wright and Ronald Fisher. A bottle with N flies has 2N copies of the gene, for each fly carries two. Each copy of the next generation is drawn from all copies of the last, each with the same chance, and put back afterwards. So one parent copy may be drawn several times and another not at all. There is no more to it, and above all no advantage for either colour.",
+        "draw": "If k of the 2N copies are red today, this is the probability that j are red in the next generation: that many draws with the chance x of a hit. At x = 0 and x = 1 there is nothing left to draw.",
+        "draw_numbers": "With 16 flies and one half at the start, only one bottle in seven, 14 %, has exactly 16 of 32 again in the next generation.",
+        "throw": "On average the share stays as it is. But a single bottle strays from it by about s each time, up or down: the fewer the flies, the further. And it does not turn back, but draws from the new share the next time.",
+        "throw_numbers": "From one half that is 8.8 percentage points with 16 flies, 3.5 with 100.",
+        "hardy": "In a huge population s becomes vanishingly small. Then x stays the same from generation to generation, and the flies fall into Hardy and Weinberg's three groups: with two red copies, with one of each kind, with two white ones. At x = ½ these are a quarter, a half and a quarter.",
+        "mixed": "H is the mixedness: the chance that two copies drawn from a bottle differ, averaged over all bottles, H = 2x(1 − x). Each generation the part 1/2N of it is lost. That is the chance that two new copies come from the same parent copy.",
+        "mixed_numbers": "With 16 flies that is 3.1 % a generation, with 9 flies 5.6 %. It sounds like little, but it never stops.",
+        "takes_over": "At some point all copies in a bottle descend from a single one at the start. Each had the same chance of that. So the chance that the red copy takes over is exactly its share at the start.",
+        "newcomer": "A new copy, made by a mutation, is a single one at first. Among 16 flies it takes over in 3.1 % of cases and needs 61 generations for it on average. In the others it is gone again after 6.5 on average. The slider at 1 % shows this too.",
+        "time": "This many generations it takes on average until the red copy has taken over, where it does. The time grows with the number of flies. For a single new copy in a large population it becomes 4N.",
+        "time_numbers": "From one half that is 44.4 generations with 16 flies, 277.3 with 100. Chance is at work in large populations too, only slowly.",
+        "effective": "Buri's bottles were faster than the model. With 16 flies it expects 82 of the 107 bottles to hold both copies after 19 generations; there were 49. With 9 flies it expects 50. In a real bottle some flies have many young and others none. Buri reckoned that of 32 copies only 17.86 were effective, 56 %. Biologists call this the effective population size.",
+        "wild": "In nature there is more to it: selection, new mutations, newcomers. Chance shows most where a population was once small. All European bison alive today descend from 12 animals, and they are genetically very much alike. In the model a single generation of 12 animals costs only 4 % of the mixedness. But if there are only 12 for 50 generations, 88 % is gone."
+      },
+      "computed": {
+        "dice": "Your browser throws the dice for the bottles. For every copy in every bottle it draws a number between 0 and 1; if it is smaller than x, the new copy is red. With 16 flies that is up to 3424 throws a generation. The numbers come from a generator with a fixed start: “Start again” shows the same course once more, “Throw again” another.",
+        "handed_on": "The dashed line needs no dice. w is the part of the bottles that has k red copies. Each generation spreads it over all j with the probabilities P; what arrives at 0 or 2N stays there.",
+        "times": "The mean times: one generation passes, and then it takes as long as from where one has landed. That gives one equation for each k, all solved together by elimination.",
+        "times_numbers": "The formula in the background reckons as if time flowed without steps. The draws themselves are a little faster: 42.7 instead of 44.4 generations with 16 flies, 275.0 instead of 277.3 with 100.",
+        "source": "Buri's paper has been read for this page. The dots stand in his tables 7 and 13; the mixedness is worked out from table 13. He had a second series too, with 105 larger bottles. There things went more slowly: after 19 generations 43 were decided, 13 without the red copy and 30 with nothing else. With 11 flies the model expects 44.",
+        "left_out": "Left out: selection (Buri found none to speak of), new mutations, flies from outside, bottles whose number of flies varies, the two sexes, and that a fly's two copies come from two parents."
+      },
+      "sweet": {
+        "trick": "Chance favours neither colour. Averaged over all bottles, the share therefore stays where it was. But in a single bottle nothing brings it back once it has strayed, and at both ends there is no way back: what is no longer there nobody can pass on. So every bottle finishes at one of the two ends, the fewer the flies, the sooner.",
+        "numbers": "Buri's bottles show both. Their mean share lay between 46.9 and 50.6 % through all 19 generations. The mixedness fell from 50 to 16.2 % meanwhile. The model arrives at 16.9 % with 9 flies, 27.4 % with 16, 45.5 % with 100."
+      },
+      "symbols": {
+        "N": "flies in a bottle",
+        "k": "red copies today",
+        "j": "red copies in the next generation",
+        "x": "share of the red copies",
+        "Pkj": "probability that k red copies become j",
+        "xnext": "share in the next generation, on average",
+        "s": "how far a bottle mostly strays (standard deviation)",
+        "xx": "share of the flies with two red copies",
+        "xy": "with one of each kind",
+        "yy": "with two white ones",
+        "Hg": "mixedness after g generations",
+        "H0": "mixedness at the start",
+        "g": "number of generations",
+        "Pall": "chance that the red copy takes over",
+        "x0": "share of the red copies at the start",
+        "T": "mean number of generations until it has taken over",
+        "w": "part of the bottles with k red copies in generation g",
+        "Tk": "mean number of generations until the bottle is decided, from k red copies"
+      }
+    },
+    "checks": {
+      "cases": {
+        "drift": {
+          "four": {
+            "title": "Four copies, sixteen ways",
+            "setting": "2 flies in a bottle, half of the copies red; after 1 generation.",
+            "reads": "Wikipedia, on four bacteria that survive from a large colony: each has the variant with a chance of ½, and each of the 16 possible combinations is equally likely, 1/16.",
+            "why": "Checks a single draw. Two of the 16 combinations are of one colour, all four red or all four white. In 14 of 16, 87.5 %, both copies are still there."
+          },
+          "spread": {
+            "title": "How far the bottles drift apart",
+            "setting": "9 flies in a bottle, half of the copies red; after 19 generations.",
+            "reads": "For the variance of the share among all bottles Buri gives q₀(1 − q₀)[1 − (1 − 1/2Ne)ⁿ], after Wright. With 2Ne = 18 his table 17 has 0.166 for generation 19; he measured 0.170.",
+            "why": "Checks that the distribution is handed on rightly through 19 generations. The page reckons without this formula and arrives at 0.1656. The variance follows from the mixedness H as ¼ − H/2. Allowed is half of the table's last digit."
+          },
+          "buri": {
+            "title": "49 bottles with both copies",
+            "setting": "9 flies in a bottle, half of the copies red; after 19 generations.",
+            "reads": "Buri, table 13: after 19 generations 30 of his 107 bottles held only the white copy, 28 only the red one; each had begun with 16 flies and one half. Of 32 genes he estimates 17.86 to be effective.",
+            "why": "Checks the model against the experiment itself. With 9 flies, that is 18 copies, it expects 50.2 bottles with both. Chance alone scatters such a number by 5.2; twice that is allowed, 21 %. With 16 flies it would be 82, far off."
+          },
+          "fifth": {
+            "title": "One fifth wins one time in five",
+            "setting": "10 flies in a bottle, 20 % of the copies red, 4 of 20; at the start.",
+            "reads": "Wikipedia: without selection the probability that a variant finally takes over is simply its frequency at that time. Example: with A at 20 % and a at 80 %, there is an 80 % chance that a prevails.",
+            "why": "Checks the page's chance, which it does not take from the share but works out from the draws: 19 equations, one for each number of red copies that is not yet decided."
+          },
+          "newcomer": {
+            "title": "A new copy needs 200 generations",
+            "setting": "50 flies in a bottle, 1 % of the copies red, one of 100; at the start.",
+            "reads": "Wikipedia, after Kimura and Ohta (1969): a new mutation that finally prevails takes 4Ne generations on average.",
+            "why": "Checks the mean time in the rarest case. 4 · 50 = 200, the draws themselves take 196.7. The rule holds for vanishingly rare copies and a time without steps; that makes 1.6 % here, 2 % is allowed."
+          },
+          "half": {
+            "title": "From one half to all red",
+            "setting": "16 flies in a bottle, half of the copies red; at the start.",
+            "reads": "Wikipedia: approximately it takes T = −4Ne(1 − p)·ln(1 − p)/p generations on average until a neutral variant with the share p has taken over.",
+            "why": "Checks the mean time in Buri's case. 64 · ln 2 = 44.4, the draws themselves take 42.7. The approximation lets time flow without steps, which makes just under two generations; in so small a population that is 3.7 %, 5 % is allowed."
+          }
+        }
+      },
+      "symbols": {
+        "drift_b1": "share of the bottles that still hold both copies after one generation",
+        "drift_sigma2": "variance of the red share among all bottles",
+        "drift_x0": "share of the red copies at the start",
+        "drift_N": "flies in a bottle",
+        "drift_g": "number of generations",
+        "drift_B19": "bottles that still hold both copies after 19 generations",
+        "drift_b19": "the same as a share, as the model expects it",
+        "drift_P": "chance that the red copy takes over",
+        "drift_T": "mean number of generations until it has taken over"
+      }
+    }
+  }
+}

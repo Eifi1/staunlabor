@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "capstan": {
+      "at": {
+        "post": "A rakparton acél kikötőbak áll. Egy csónak húzza a kötelét, a kötél a bak köré van vetve, és a másik végét Ön tartja a kezében.",
+        "turns": "Menet nélkül ugyanolyan erősen kellene húznia, mint a csónaknak. Tekerjen menetet menet után a bak köré: mindegyikkel ugyanakkora hányaddal kevesebb kell, és három menet után a keze megtartja azt, ami több mint százszor erősebben húz.",
+        "ease": "Engedjen egy kicsit, és a kötél megcsúszik, és akkor ugyanaz a húzás már nem elég, hogy újra megállítsa. A csónakot a rögzített bak körül behúzni viszont alig tudja."
+      },
+      "view_scene": "A kikötőbak felülről a kötéllel, a csónakkal és a kézzel",
+      "view_along": "A feszítőerő a kötél mentén",
+      "view_trick": "A csónak húzásának az a része, amely a kéznek kell, a menetek szerint",
+      "play": {
+        "title": "Tekerni, tartani, engedni",
+        "hint": "Tekerje a kötelet negyed menetenként a bak köré (−¼ és +¼), válassza ki a kötelet és a bakot, és állítsa be, milyen erősen húz a csónak és tart a keze. Az „Épp elég” annyi negyed menetet tesz fel, amennyi a tartáshoz kell; ha a kötél már csúszik, többet. Az „Újrakezdés” egy menettel teszi fel újra a kötelet.",
+        "less": "Negyed menettel kevesebb",
+        "more": "Negyed menettel több",
+        "enough": "Épp elég",
+        "pair": "Kötél és bak",
+        "pairs": {
+          "euler": "Euler μ = 1/3 értéke",
+          "climbing": "Mászókötél acélon",
+          "wire": "Drótkötél acél bakon",
+          "hmpe": "HMPE kikötőkötél acélon",
+          "custom": "Saját súrlódási tényező"
+        },
+        "turns": "Menetek",
+        "turns_hint": "Hányszor fut körbe a kötél a bakon. Fél menetnél visszafordul a csónak felé. A jelek: egy menet, mint az elején, és három.",
+        "mu": "Tapadási súrlódási tényező μ",
+        "mu_hint": "Milyen erősen tapad a kötél a bakhoz. Aki ezt a csúszkát mozgatja, saját tényezőt választ; a csúszási tényező ekkor ennek 93 %-a. A jelek: 0,10 a kikötőkötél, 0,15 a drótkötél, 0,25 a mászókötél acélon.",
+        "load": "A csónak húzása",
+        "load_hint": "Milyen erősen húzza a csónak a kötelét. A jel: 20 kN, mint ezen az oldalon, annyi, mint 2 tonna súlya.",
+        "hand": "Az Ön kezének húzása",
+        "hand_hint": "Milyen erősen tartja a keze a kötél végét. A jel: 200 N, mint ezen az oldalon, annyi, mint 20 kg súlya.",
+        "radius": "A bak sugara",
+        "radius_hint": "Milyen vastag a bak. A tartáson nem változtat, csak azon, milyen erősen nyomja a kötél. A jel: 15 cm, mint ezen az oldalon.",
+        "caption": "Felülről: balra a víz a csónakkal, jobbra a rakpart a bakkal. Minden menet kicsit kijjebb van rajzolva, hogy meg lehessen számolni; a kötél olyan vastag és olyan sötét, amilyen feszes. Ha a kötél fut, vonalkák futnak vele.",
+        "moving": {
+          "rest": "tart",
+          "out": "csúszik",
+          "in": "bejön"
+        },
+        "boat_short": "Csónak",
+        "hand_short": "Kéz",
+        "turns_short": "Menetek: {{n}}",
+        "status": {
+          "holds": "A kötél tart: {{turns}} menetnél {{hold}} is elég lenne, az Ön keze {{hand}} erővel húz. A maradékot, {{friction}} erőt, a bakon fellépő súrlódás veszi fel.",
+          "holds_alone": "A kötél tart: az Ön keze ugyanolyan erősen húz, mint a csónak, vagy erősebben. Behúzni csak {{haul}} erővel tudná.",
+          "out": "A kötél a csónak felé csúszik: a keze csak {{catch}} erővel állítja meg, vagy {{turns}} menettel.",
+          "out_never": "A kötél a csónak felé csúszik: a keze csak {{catch}} erővel állítja meg; tíz menet ehhez nem elég.",
+          "in": "Az Ön keze behúzza a csónakot: {{hand}} erővel erősebben húz, mint amennyit a csónak és a súrlódás együtt megtart."
+        },
+        "per_turn": "Menetenként",
+        "factor": "Erősítés",
+        "hold": "Tartáshoz kell",
+        "catch": "Megállításhoz kell",
+        "haul": "Behúzáshoz kell",
+        "turns_hold": "Menetek a tartáshoz",
+        "friction": "Súrlódás a bakon",
+        "press": "Nyomás a bakon"
+      },
+      "chart": {
+        "caption": "A feszítőerő a kötél mentén, logaritmikus skálán: balra, ahol a csónak felé indul, jobbra, ahol a kéz felé, menetekben. Ahol a súrlódás hat, egyenes, ahol a kötél nyugszik, vízszintes. Szaggatott: ennél mélyebbre nem eshet a feszítőerő. A vonal: az Ön keze.",
+        "axis_turns": "menet",
+        "axis_tension": "feszítőerő",
+        "hand_line": "kéz"
+      },
+      "trick": {
+        "caption": "A csónak húzásának mekkora része marad a kézre, a menetek szerint, logaritmikus skálán: minden kötélre egy egyenes, mert minden menet ugyanazzal a tényezővel oszt. A pontok: Euler táblázatának fél és egész menetei. Vastagon: a kiválasztott kötél.",
+        "axis_share": "a kézre jutó rész"
+      },
+      "sweet": {
+        "trick": "Minden menet ugyanazzal a tényezővel osztja a kéz szükséges húzását. Ezért nem ugyanannyival csökken menetről menetre, hanem ugyanannyiszorosára: amit egy menet 4,81-szer könnyebbé tesz, azt három menet 111-szer könnyebbé.",
+        "numbers": "A mászókötéllel acélon így három menet után 200 N megtartja a csónak 20 kN-ját. Euler 1/3-ával egy menet 8,12-dal oszt, három 535-tel; a drótkötéllel az acél bakon 2,57-tel és 16,9-cel, a csúszós kikötőkötéllel 1,87-tel és 6,6-tal."
+      },
+      "model": {
+        "intro": "Ahol a kötél a bak körül fekszik, rányomódik: egy rövid darabot, amely a kis dθ szöggel hajlik, a két végén ható feszítőerők T·dθ erővel szorítanak a bakhoz. A kötél mentén a súrlódás legfeljebb ennek μ-szeresét tudja megtartani.",
+        "piece": "Darabról darabra a feszítőerő ezért legfeljebb μ·dθ hányaddal változik (Euler 1769, 7–9. §): elsőrendű egyenlet, amelynek megoldása exponenciális függvény.",
+        "capstan": "A kötélsúrlódás képlete Euler és Eytelwein szerint: a teljes φ szögön, menetenként 2π, a feszítőerő e^(μφ)-szeresére nő. A bak sugara nem szerepel benne.",
+        "capstan_numbers": "Menetenként ez e^(2πμ): a mászókötéllel acélon (μ = 0,25) 4,81, Euler 1/3-ával 8,12, a drótkötéllel az acél bakon (0,15) 2,57, a HMPE kikötőkötéllel (0,10) 1,87. Három menet ebből 111-et, 535-öt, 16,9-et és 6,6-ot csinál.",
+        "range_intro": "Amíg a kötél nyugszik, a súrlódás mindkét irányba hathat. A kéz addig tartja a csónakot, amíg húzása két határ közé esik:",
+        "range": "Alatta a csónak a bak körül maga felé húzza a kötelet, felette a kéz behúzza a csónakot; közöttük a bak annyit tart, amennyi kell (Euler, 9. §).",
+        "range_numbers": "Fél menetre az 1/3-ával Euler a teher 0,35092- és 2,84965-szörösét számolta: a tartáshoz valamivel több mint egyharmad kell, az emeléshez majdnem a háromszorosa. Ezen az oldalon egy menet mászókötélnek 4158 N kell a csónak 20 kN-jának megtartásához és 96,2 kN a behúzásához.",
+        "turns": "Hány menet kell ahhoz, hogy a kéz T_H erővel megtartsa a T_L terhet: az arányuk logaritmusa, osztva azzal, amit egy menet hoz.",
+        "turns_numbers": "20 kN-hoz 200 N-nal, 100-as arányhoz, a mászókötélnek 2,93 menet kell. Három menetnél már 180 N is elég.",
+        "sliding_intro": "Ha a kötél egyszer fut, csúszik, és a μ_k csúszási tényező kisebb a μ_s tapadásinál: Kane (2007) tizenkét mászókötelet mért acélgyűrűkön, tapadva 0,23–0,29, csúszva 0,22–0,27 értékkel; átlagosan a csúszási súrlódás a tapadási 93 %-a volt.",
+        "sliding": "Egy futó kötél megállításához a kéznek ezért több kell, mint amennyi a tartásához kellett, és a különbség a szöggel nő.",
+        "sliding_numbers": "Három menet mászókötél (tapadva 0,25, csúszva 0,23) 180 N-nal tartja a 20 kN-t. Ha a kötél megcsúszik, csak 262 N-nál áll meg, 46 %-kal többnél; 200 N-nal ekkor 3,25 menet kell.",
+        "press": "Milyen erősen nyomja a kötél a bak egy méterét: a feszítőerő osztva a sugárral. A vastag bak nem tart jobban, csak ugyanazt a nyomást osztja el több kötélen.",
+        "press_numbers": "Ahol a csónak 20 kN-ja megérkezik, a kötél egy 15 cm sugarú bakot centiméterenként 1333 N-nal nyom, egy 30 cm-est 667 N-nal."
+      },
+      "computed": {
+        "system": "A kötél mentén ez egyetlen elsőrendű egyenlet, dT/dθ = −μ·T a csónak felőli végtől, ahol T = T_L. Ha a kötelet K egyenlő darabra vágjuk, és minden darab a kezdetén mért feszítőerő μ·Δθ hányadát veszi el, az Euler módszere:",
+        "steps": "Minél több a darab, annál közelebb kerül a szorzat az exponenciális függvényhez, a pontos megoldáshoz.",
+        "steps_numbers": "Három menet mászókötél: 12 darabban, egyenként negyed menetben, a kézre a csónak húzásának 0,25 %-a maradna, 100 darabban 0,80 %-a, 1000 darabban 0,888 %-a; pontosan 0,898 %.",
+        "solved": "Az oldal a pontos megoldással számol, lépések nélkül. Hogy a kötél tart, csúszik vagy bejön, attól függ, mit csinált előtte: a nyugvó kötél csak a tartó húzás alatt kezd csúszni, a futó csak a megállító húzás felett áll meg újra. A böngésző ugyanazt számolja, mint a szerver.",
+        "left_out": "Kimarad: a kötél súlya (Euler a 15–24. §-ban megmutatja, hogy elég menet után a nehéz kötél egymaga megtartja a terhet); a nyúlása és a merevsége, amelyek merev kötélnél vékony bakon megváltoztatják az arányt (Grandgeorge, Sano és Reis, 2022); egymásra futó menetek; terheléssel és sebességgel változó súrlódási tényező; hogy milyen gyorsan fut a csúszó kötél."
+      },
+      "symbols": {
+        "T": "feszítőerő a kötélben",
+        "theta": "szög a kötél mentén; dθ egy rövid darabja",
+        "N": "erő, amellyel egy kötéldarab a bakra nyom",
+        "mu": "a kötél tapadási súrlódási tényezője a bakon",
+        "TL": "húzás a csónak felőli végen",
+        "TH": "húzás a kéz felőli végen",
+        "phi": "a teljes szög, amelyen a kötél a bak körül fekszik",
+        "n": "a menetek száma",
+        "TLH": "húzás a csónaknál és a kéznél",
+        "TS": "húzás, amely megállítja a futó kötelet",
+        "mus": "tapadási súrlódási tényező",
+        "muk": "csúszási súrlódási tényező",
+        "q": "a kötél nyomása a bakra méterenként",
+        "r": "a bak sugara",
+        "Tk": "feszítőerő a k-adik darab után",
+        "dtheta": "egy darab szöge",
+        "K": "a darabok száma"
+      }
+    },
+    "checks": {
+      "cases": {
+        "capstan": {
+          "euler_table": {
+            "title": "Euler táblázata, 4½ menet: 80,7 N tart 1000 kN-t",
+            "setting": "Euler feltevése, μ = 1/3, négy és fél menet; a csónak 1000 kN-nal húz, a kéz ennek tizenkétezred részével, 83,3 N-nal.",
+            "reads": "A feszítőerő a másik végen P·e^(−λγ), γ a teljes szög; nagyobb erő nyugalomban tartja a P súlyt, amíg meg nem haladja P·e^(λγ) értékét. Euler feltételezi, ahogy rendszerint lenni szokott, hogy λ = 1/3, és táblázatot számol: négy és fél menetnél 0,000081 P elég. Ha P 1000 font volna, 81/1000 font, egy font tizenkettede, elég volna, hogy megakadályozza a süllyedését.",
+            "why": "Ellenőrzi az oldal tartó húzását Euler képletével és táblázatával. Kézzel: 1 000 000 N · e^(−9π/3) = 80,7 N; Euler: 0,000081 · 1 000 000 N = 81 N."
+          },
+          "euler_half": {
+            "title": "Fél menet: az emeléshez a teher 2,84965-szöröse kell",
+            "setting": "Euler μ = 1/3 értéke, fél menet, 1000 N a kötélen; a kéz 2850 N-nal húz, és épp behúzza.",
+            "reads": "Fél menetre és λ = 1/3-ra, π = 3,14159-cel, a Q ellensúly két határa 0,35092 P és 2,84965 P: ha Q könnyebb, P süllyed, ha nehezebb, P emelkedik.",
+            "why": "Ellenőrzi a felső határt, a behúzáshoz szükséges húzást. Kézzel: 1000 N · e^(π/3) = 2849,65 N, Euler 2,84965 P értéke."
+          },
+          "bollard": {
+            "title": "Drótkötél acél bakon, három menet: 5,9 %",
+            "setting": "Drótkötél acél bakon (μ = 0,15), három menet; a csónak 20 kN-nal húz, a kéz 1200 N-nal.",
+            "reads": "Egy szintén acélból készült hajókikötő bakra vetett acélkötélnek (μ_H ≈ 0,15) a tartáshoz három teljes körülfonásnál (α = 6π = 1080°) a legjobb esetben is már csak az F_z erő mintegy 5,9 %-a kell; a többit a tapadási súrlódás végzi.",
+            "why": "Ellenőrzi azt a részt, amelyet a kéznek tartania kell. Kézzel: e^(−0,15 · 6π) = 0,0592, a forrás 5,9 %-a."
+          },
+          "samson": {
+            "title": "Kikötőkötél, nyolcadik menet: 100 t-ból 0,66 t",
+            "setting": "HMPE kikötőkötél acélon (μ = 0,10), nyolc menet; a teher 100 t súlya, a kéz a végén 6500 N-nal húz.",
+            "reads": "Samson kötelei acéldobon: az AmSteel-Blue tényezője μ = 0,10; a nyolcadik menetnél T1 = 100 tonnából T2 = 0,7 tonna lesz. A nagyobb tényezőjű kötél ugyanannyi menet alatt több terhet vesz le.",
+            "why": "Ellenőrzi a tartó húzást nehéz teherre. Kézzel: 980 665 N · e^(−0,10 · 16π) = 6435 N, 0,656 t súlya, kerekítve a forrás 0,7 tonnája."
+          },
+          "nimitz": {
+            "title": "Öt menet μ = 0,6-tal: 153 552 935-szörös tényező",
+            "setting": "Saját tényező, μ = 0,6, öt menet; a teher két, egyenként 97 000 t-s repülőgép-hordozó súlya, a kéz 1,3 kg súlyával húz.",
+            "reads": "A 153 552 935-ös tényező öt menetből egy 0,6-os súrlódási tényezőjű csörlő körül elméletben azt jelenti, hogy egy kisgyerek megtarthatná (de nem mozdíthatná el) két Nimitz-osztályú szuperhordozó súlyát, egyenként 97 000 tonnát; a gyereknek ez csak valamivel több mint 1 kg volna.",
+            "why": "Ellenőrzi az e^(μφ) tényezőt nagy számoknál. Kézzel: e^(0,6 · 10π) = 153 552 935; 194 000 000 kg osztva vele 1,26 kg."
+          },
+          "catch": {
+            "title": "Tapadás és csúszás, három menet: 1,458-szor több",
+            "setting": "A mászókötél acélon (tapadva 0,25, csúszva 0,23), három menet; a csónak 20 kN-nal húz, a kéz 200 N-nal.",
+            "reads": "A kötélsúrlódás képlete a tapadási vagy a csúszási tényezővel érvényes; ha a feszítőerők aránya kívül esik az e^(−μφ)–e^(μφ) tartományon, a kötél megcsúszik. Kane acélgyűrűkön mért mászóköteleket, tapadva mintegy 0,25, csúszva 0,23 értékkel; átlagosan a csúszási súrlódás a tapadási 93 %-a volt, hasonlóan a drótkötelekre közölt 90 %-hoz.",
+            "why": "Ellenőrzi, mennyivel több kell egy futó kötél megállításához, mint egy nyugvó megtartásához. Kézzel: e^((0,25 − 0,23) · 6π) = 1,458; 180 N tart, 262 N megállít.",
+            "step": "Egyik forrás sem adja meg az arányt. A tartáshoz T_L·e^(−μ_s·φ) kell (tapadási súrlódás), a megállításhoz T_L·e^(−μ_k·φ) (csúszási súrlódás); a hányadosuk e^((μ_s − μ_k)·φ)."
+          }
+        }
+      },
+      "symbols": {
+        "capstan_Q": "erő a kötél másik végén (Euler ellensúlya)",
+        "capstan_P": "a teher súlya",
+        "capstan_lambda": "súrlódási tényező (Euler λ-ja)",
+        "capstan_gamma": "a kötél teljes szöge az oszlop körül",
+        "capstan_Qmax": "a legnagyobb erő, amely még nem emeli a terhet",
+        "capstan_Fhz": "tartó és húzó erő",
+        "capstan_muH": "tapadási súrlódási tényező",
+        "capstan_alpha": "körülfonási szög",
+        "capstan_T12": "feszítőerő a menetek előtt és után",
+        "capstan_mu": "súrlódási tényező",
+        "capstan_theta": "a menetek szöge",
+        "capstan_Tlh": "húzás, amelynél a kötél megcsúszik, és a tartó húzás",
+        "capstan_phi": "a kötél teljes szöge",
+        "capstan_musk": "tapadási és csúszási súrlódási tényező"
+      }
+    }
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "doors": {
+      "at": {
+        "doors": "Három zárt ajtó. Az egyik mögött autó áll, a másik kettő mögött egy-egy kecske. Ön választ egy ajtót; az egyelőre zárva marad.",
+        "host": "A műsorvezető tudja, hol az autó. Kinyitja a másik két ajtó egyikét, mindig olyat, amely mögött kecske van, és megkérdezi: át akar váltani a másik zárt ajtóra?",
+        "question": "Két ajtó maradt. Maradni vagy váltani – vagy fele-fele az esély?"
+      },
+      "view": "Az ajtók sorban, 1-től számozva: zárva, vagy nyitva, mögöttük kecskével vagy az autóval; az Ön első választása jelölve az ajtaja alatt",
+      "door_closed": "{{door}}. ajtó, zárva",
+      "door_mine": "{{door}}. ajtó, az Ön választása, zárva",
+      "door_goat": "{{door}}. ajtó: egy kecske",
+      "door_car": "{{door}}. ajtó: az autó",
+      "mine": "Az Ön választása",
+      "play": {
+        "title": "Válasszon ajtót",
+        "hint": "Kattintson egy ajtóra. A műsorvezető kinyit egy másikat. Utána kattintson újra a saját ajtajára, ha marad, vagy egy másik zárt ajtóra, ha vált – vagy használja a gombokat: a „Váltás” a másik zárt ajtóra megy, ahol pedig több maradt, azok egyikére véletlenszerűen. Válassza ki, hány ajtó van, hányat nyit ki a műsorvezető, és tudja-e, hol az autó.",
+        "stay": "Maradás",
+        "switch": "Váltás",
+        "new": "Új játék",
+        "caption": "{{game}}. játék. Vázlatosan.",
+        "pick": "Válasszon egy ajtót.",
+        "shown_door": "Ön a(z) {{pick}}. ajtót választotta. A műsorvezető kinyitja a(z) {{opened}}. ajtót: egy kecske. Marad a(z) {{pick}}. ajtónál, vagy vált?",
+        "shown_doors": "Ön a(z) {{pick}}. ajtót választotta. A műsorvezető kinyitja ezeket az ajtókat: {{opened}}; mögöttük kecskék. Marad a(z) {{pick}}. ajtónál, vagy vált?",
+        "void_door": "Ön a(z) {{pick}}. ajtót választotta. A műsorvezető véletlenszerűen kinyitja a(z) {{opened}}. ajtót – és az autót mutatja. Ez a játék nem számít.",
+        "void_doors": "Ön a(z) {{pick}}. ajtót választotta. A műsorvezető véletlenszerűen kinyitja ezeket az ajtókat: {{opened}} – és az autó köztük van. Ez a játék nem számít.",
+        "won_stay": "Ön a(z) {{door}}. ajtónál maradt: az autó!",
+        "lost_stay": "Ön a(z) {{door}}. ajtónál maradt: egy kecske. Az autó a(z) {{car}}. ajtó mögött volt.",
+        "won_switch": "Ön a(z) {{door}}. ajtóra váltott: az autó!",
+        "lost_switch": "Ön a(z) {{door}}. ajtóra váltott: egy kecske. Az autó a(z) {{car}}. ajtó mögött volt."
+      },
+      "setting": {
+        "doors": "Ajtók",
+        "opened": "A műsorvezető kinyit",
+        "one": "Egy ajtót",
+        "all": "Egy kivételével mindet",
+        "host": "A műsorvezető",
+        "knows": "Tudja",
+        "random": "Véletlenszerűen nyit"
+      },
+      "tally": {
+        "stayed": "Maradt",
+        "stay_won": "Nyert maradva",
+        "switched": "Váltott",
+        "switch_won": "Nyert váltva",
+        "void": "Autó mutatva, nem számít"
+      },
+      "many": {
+        "title": "Sok játék",
+        "hint": "Játsszon le egy kattintással száz vagy ezer játékot. Minden játék mindkét módon számít: a maradás nyer, ha az autó az első választás mögött van, a váltás, ha azon ajtó mögött van, amelyre vált. Az „Új játékok” más véletlenszámokkal kezdi elölről; ugyanazok a játékok mindig ugyanúgy alakulnak.",
+        "play": "{{batch}} játék lejátszása, mindegyik mindkét stratégiára számítva",
+        "new": "Új játékok",
+        "expected": "Szaggatottan a grafikonon: annak valószínűsége, hogy a maradás és a váltás nyer, minden játékra pontosan megszámolva.",
+        "expected_random": "Szaggatottan a grafikonon: annak valószínűsége, hogy a maradás és a váltás nyer, pontosan megszámolva azokra a játékokra, amelyekben a műsorvezető csak kecskéket mutat. Azok a játékok, amelyekben az autót mutatja, nem számítanak."
+      },
+      "figures": {
+        "games": "Játékok N",
+        "counted": "Számított, csak kecske",
+        "stay": "Maradás nyert (%)",
+        "switch": "Váltás nyert (%)",
+        "p_stay": "Valószínűség, maradás (%)",
+        "p_switch": "Valószínűség, váltás (%)",
+        "error": "Standard hiba, váltás (pont)"
+      },
+      "chart": {
+        "hint": "{{run}}. sorozat: a maradással és a váltással megnyert játékok aránya minden játék után, a játékok számának függvényében (logaritmikus). Ha a válasz már látható: a valószínűségeik, szaggatottan.",
+        "stay": "Maradás",
+        "switch": "Váltás",
+        "p_stay": "p maradás",
+        "p_switch": "p váltás",
+        "games": "Játékok N",
+        "value": "Nyert (%)"
+      },
+      "model": {
+        "intro": "Egy játék: az autó minden ajtó mögött egyformán gyakran áll, és az Ön első választása bármelyik ajtóra egyforma valószínűséggel esik. A műsorvezető tudja, hol az autó; mindig olyan ajtót nyit ki, amelyet Ön nem választott és amely mögött kecske van, és mindig felajánlja a cserét. Az első választás háromból egyszer helyes – és semmi, amit a műsorvezető ezután tesz, nem változtat ezen, hiszen kecskés ajtót mindig ki tud nyitni.",
+        "three": "A maradás akkor nyer, ha az első választás helyes volt: 1/3. A maradék 2/3, annak valószínűsége, hogy az autó az Ön által nem választott ajtók egyike mögött van, teljes egészében arra az egy ajtóra esik, amelyet a műsorvezető zárva hagy.",
+        "n_doors": "n ajtónál, amelyek közül a műsorvezető k-t nyit ki kecskékkel, a maradás továbbra is 1/n valószínűséggel nyer; a maradék (n − 1)/n az Ön ajtaján kívül még zárt n − k − 1 ajtó között oszlik meg, és a váltás ezek egyikére megy (D. L. Ferguson, 1975). Tíz ajtónál, egy kinyitottal, a váltás 9/80 = 11,25 % valószínűséggel nyer, a maradás 10 %-kal; ha egy kivételével mindet kinyitja (k = 8), a váltás tízből kilencszer nyer.",
+        "fall": "Egy műsorvezető, aki nem tudja, hol az autó, véletlenszerűen nyit ki egy ajtót. Három ajtónál háromból egy játékban az autót mutatja. Ezek a játékok nem számítanak: a kérdés csak kecske után jön. Ha véletlenül kecskét mutat, az szerencse, nem tudás.",
+        "proportion": "J. S. Rosenthal arányossági szabálya: a látottak, B után minden ajtó valószínűsége arányos azzal, mennyire volt valószínű B, ha az autó az adott ajtó mögött áll. Tegyük fel, hogy Ön az 1. ajtót választotta, és a 3. ajtót nyitották ki, mögötte kecske. A tudó műsorvezető az esetek felében nyitja ki a 3. ajtót, ha az autó az Ön ajtaja mögött van, mindig, ha a 2. mögött, soha, ha a 3. mögött (második sor). A véletlenszerűen nyitó műsorvezető az esetek felében nyitja ki a 3. ajtót, és az kecskét mutat, hacsak nem mögötte az autó (harmadik sor). Minden sor sorban az 1., 2. és 3. ajtót adja meg: a nyíl előtt azt, mennyire volt valószínű B, utána az autó valószínűségeit.",
+        "random": "Általában: aki az Ön által nem választott ajtók közül k-t véletlenszerűen nyit ki, a játékok k/n részében az autót mutatja. Ha csak kecskéket mutat, az autó minden zárt ajtó mögött egyformán gyakran áll, az Önénél is: a maradás és a váltás egyformán nyer.",
+        "tally": "N játék után a megnyert arány a p valószínűsége körül szóródik, a binomiális eloszlás σ standard hibájával: három ajtónál váltva 100 játék után 4,7 százalékponttal, 1000 után 1,49-dal. Kevés játék keveset mond; ezer sokat."
+      },
+      "symbols": {
+        "stay": "annak valószínűsége, hogy az első választásnál maradva nyer",
+        "switch": "annak valószínűsége, hogy a váltás nyer, véletlenszerűen a többi zárt ajtó egyikére",
+        "n": "az ajtók száma",
+        "k": "a műsorvezető által kinyitott ajtók",
+        "a_d": "az autó a d. ajtó mögött áll",
+        "b": "a látottak: Ön az 1. ajtót választotta, a 3. ajtót kinyitották, kecske",
+        "likelihood": "mennyire volt valószínű B, ha az autó a d. ajtó mögött áll",
+        "proportional": "arányos vele",
+        "car": "azon játékok aránya, amelyekben a műsorvezető az autót mutatja",
+        "share": "az N játékból megnyert arány",
+        "wins": "megnyert játékok",
+        "games": "lejátszott és számított játékok",
+        "p": "egy játék megnyerésének valószínűsége",
+        "sigma": "az arány standard hibája"
+      },
+      "computed": {
+        "system": "Itt semmi sem mozog differenciálegyenlet szerint: az oldal számol. Minden ajtó, amely mögött az autó állhat, és minden első választás n·n párt ad, mind egyformán valószínű, és mindegyiket ugyanannyi, L egyformán valószínű esetre osztjuk. Minden ajtókészlet, amelyet a műsorvezető ott kinyithat, megkapja a maga részét belőlük, és minden ajtó, amelyre váltani lehet, a maga részét abból. Így minden valószínűség egész számok hányadosa, pontosan.",
+        "cases": "L-t úgy választjuk, hogy minden rész egész legyen: a műsorvezető a kinyitható k ajtós készletek közül választ, a váltás az Ön ajtaján kívül még zárt n − 1 − k ajtó közül.",
+        "L": "egyformán valószínű esetek az autó ajtajának és az első választásnak minden párjára",
+        "n": "az ajtók száma",
+        "k": "a műsorvezető által kinyitott ajtók",
+        "random": "A játékok egy kezdőértékkel indított véletlenszám-generátorból jönnek (Mulberry32, 32 bites egész számokkal). Az i. játék k + 3 számot vesz a (k + 3)·i. helytől: az autó ajtaját, az első választást, a műsorvezető k ajtaját, mindegyiket a neki megmaradtak közül, és azt az ajtót, amelyre a váltás megy, a zártak közül. Saját játékaiban az Ön kattintása az első választás számának helyére lép. Ugyanaz a kezdőérték ugyanazokat a játékokat adja az Ön böngészőjében, az oldal számítómagjában és a tesztjeiben; az „Új játékok” a következőt veszi.",
+        "door": "Egy u szám m ajtó közül, sorrendjükben, a ⌊m·u⌋ + 1. helyen állót választja.",
+        "d": "a választott ajtó helye az m közül",
+        "m": "ajtók, amelyek közül választunk",
+        "u": "a véletlenszám-generátor száma, 0-tól 1 alattig",
+        "check": "Az oldal tesztjei minden játékot másodszor is felsorolnak, minden sorrendet, amelyben a műsorvezető kinyithatja az ajtóit, pontos törtekkel, minden beállításra hét ajtóig, és a számlálást a fenti képletekhez mérik minden beállításra tízig. Öt beállítás 2000 játékán, tíz kezdőértékből ellenőrzik, hogy minden arány három standard hibán belül van a valószínűségétől. A számítás az Ön böngészőjében fut, ugyanazokkal a képletekkel, mint az oldal számítómagjában.",
+        "left_out": "Kimarad: a műsorvezető, aki választás esetén előnyben részesít egy ajtót – akkor a kinyitott ajtó többet árul el; a műsorvezető, aki csak akkor ajánlja fel a cserét, ha neki úgy tetszik. És maga a tévéműsor: a műsorvezetője kinyitott ugyan egy rossz ajtót, de csere helyett kisebb készpénzes nyereményt ajánlott."
+      },
+      "sweet": {
+        "knows": "A trükk a műsorvezető tudása. Soha nem nyitja ki az autó ajtaját. Ezért valahányszor az első választás kecske – háromból kétszer –, annak az egy ajtónak, amelyet zárva hagy, az autót kell rejtenie. A váltás pontosan azokat a játékokat nyeri meg, amelyeket az első választás elveszít.",
+        "ten": "Több ajtóval világossá válik. Tíz ajtó közül Ön választ egyet; a tudó műsorvezető kinyit nyolcat, mind kecskével. Az Ön ajtaja továbbra is tízből egyszer nyer, az utolsó zárt ajtó tízből kilencszer.",
+        "chart_hint": "A nyerés valószínűsége az ajtók számának függvényében: maradás, valamint váltás, ha a műsorvezető egy ajtót vagy egy kivételével mindet kinyitja; és mindkettő, ha egy ajtót vagy egy kivételével mindet véletlenszerűen nyit ki, és véletlenül csak kecskéket mutat.",
+        "stay": "Maradás",
+        "switch_one": "Váltás, egy kinyitva",
+        "switch_all": "Váltás, egy kivételével mind kinyitva",
+        "random_one": "Mindkettő, egy véletlenül kinyitva",
+        "random_all": "Mindkettő, egy kivételével mind véletlenül kinyitva",
+        "value": "Nyerési valószínűség (%)",
+        "doors": "Ajtók n",
+        "figures": "{{doors}} ajtó, ebből {{opened}} kinyitva",
+        "p_stay": "Maradás (%)",
+        "p_switch": "Váltás (%)",
+        "p_car": "Autó mutatva (%)",
+        "fall": "A véletlenszerűen nyitó műsorvezető pontosan ugyanazt a kecskét mutathatja – és mégis kevesebbet jelent. Az ő kecskéje szerencse: ugyanannyit mond az Ön ajtajáról, mint a másikról, így mindkettő egyformán valószínű marad, három ajtónál fele-fele (Rosenthal „Monty Fall”-ja). Nemcsak az számít, mit lát az ember, hanem az is, hogyan került elő."
+      }
+    },
+    "checks": {
+      "cases": {
+        "doors": {
+          "three_doors": {
+            "title": "Három ajtó, tudó műsorvezető",
+            "setting": "Három ajtó; a műsorvezető tudja, hol az autó, és kinyit egyet.",
+            "reads": "Az autó 2/3 valószínűséggel a két nem választott ajtó egyike mögött van, és a műsorvezető kecskéje ezen nem változtat: az egész arra az ajtóra esik, amelyet zárva hagy. A váltás 1 − 1/3 = 2/3 valószínűséggel nyer.",
+            "why": "Az oldal számlálását a klasszikus válaszhoz méri: abból a 18 egyformán valószínű esetből, amelyre az oldal a játékot osztja, a váltás 12-t nyer."
+          },
+          "ten_one": {
+            "title": "Tíz ajtó, egy kinyitva",
+            "setting": "Tíz ajtó; a műsorvezető tudja, hol az autó, és kinyit egyet.",
+            "reads": "D. L. Ferguson általánosítása: N ajtónál, amelyek közül a műsorvezető p-t nyit ki, a váltás (1/N)·(N − 1)/(N − p − 1) valószínűséggel nyer. N = 10 és p = 1 esetén: 1/10·9/8 = 9/80.",
+            "why": "Ott méri a számlálást, ahol a váltás a legkevesebbet hozza: 11,25 % a maradás 10 %-ával szemben. Az Ön ajtaján kívüli kilenc tized nyolc zárt ajtó között oszlik meg."
+          },
+          "ten_all_but_one": {
+            "title": "Tíz ajtó, egy kivételével mind kinyitva",
+            "setting": "Tíz ajtó; a műsorvezető tudja, hol az autó, és nyolcat kinyit.",
+            "reads": "p = N − 2 kinyitott ajtónál Ferguson valószínűsége (N − 1)/N lesz: tíz ajtónál 9/10. Marilyn vos Savant millió ajtaja ugyanez a gondolat: a műsorvezető az Önén és egy máson kívül mindet kinyitja.",
+            "why": "A másik végletet méri: a műsorvezető nyolc kecskéje kilenc tizedet tesz arra az egy ajtóra, amelyet zárva hagy."
+          },
+          "monty_fall": {
+            "title": "Véletlenszerűen nyitó műsorvezető",
+            "setting": "Három ajtó; a műsorvezető véletlenszerűen kinyit egyet.",
+            "reads": "Rosenthal arányossági szabálya: az ajtó, amelynek a műsorvezető nekiesik, 1, 1 és 0 valószínűséggel nem mutat autót, ha az autó az 1., 2. vagy 3. ajtó mögött van. Az autó valószínűségei ugyanilyen arányban állnak, 1/2, 1/2 és 0: a váltás 1/2 valószínűséggel nyer.",
+            "why": "Ellenőrzi, hogy az oldal csak azokat a játékokat számolja, amelyekben a műsorvezető véletlenül kecskét mutat. Ha az autót mutató játékokat elveszettnek számolnánk, a váltás 1/3-ot kapna, ha megnyertnek, 2/3-ot."
+          },
+          "seeded_run": {
+            "title": "Ezer játék",
+            "setting": "Három ajtó, tudó műsorvezető, ezer játék, 1975-ös kezdőérték.",
+            "reads": "A váltás minden játékot p = 2/3 valószínűséggel nyer meg. Ezért N játék aránya p körül szóródik, √(p·(1 − p)/N) standard hibával, ezer játékra 1,49 százalékponttal.",
+            "why": "Az oldal által lejátszott játékokat ellenőrzi: a váltás az ezerből 670-et nyer, 67,0 %-ot, 0,2 standard hibával 2/3 fölött. Három a megengedett, 2/3 6,71 %-a. Az a véletlenszám-generátor, amely egy ajtót előnyben részesítene, itt elbukna.",
+            "step": "A források megadják a binomiális eloszlás n·p átlagát és n·p·(1 − p) szórásnégyzetét, valamint N érték átlagának σ/√N standard hibáját. Egy játék 1-et ér, ha a váltás nyer, különben 0-t: átlag p, szórás σ = √(p·(1 − p)). A megnyert játékok aránya N ilyen érték átlaga. Három standard hibánál messzebb csak nagyjából ezerből három sorozatban esik; ez a megengedett eltérés, 3·√(2/9)/√1000 osztva 2/3-dal = 6,71 %."
+          }
+        }
+      },
+      "symbols": {
+        "doors_stay": "annak valószínűsége, hogy az első választásnál maradva nyer",
+        "doors_switch": "annak valószínűsége, hogy a váltás nyer",
+        "doors_N": "az ajtók száma",
+        "doors_p": "a műsorvezető által kinyitott ajtók",
+        "doors_a_d": "az autó a d. ajtó mögött áll",
+        "doors_b": "az ajtó, amelynek a műsorvezető nekiesik, nem mutat autót",
+        "doors_share": "az N játékból a váltással megnyert arány",
+        "doors_wins": "a váltással megnyert játékok",
+        "doors_games": "lejátszott játékok",
+        "doors_chance": "annak valószínűsége, hogy a váltás megnyer egy játékot",
+        "doors_error": "az arány standard hibája"
+      }
+    }
+  }
+}

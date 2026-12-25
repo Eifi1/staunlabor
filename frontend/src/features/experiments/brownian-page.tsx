@@ -10,6 +10,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BrownianComputed, BrownianModel, BrownianTrick, type Build, LINE_HUE } from "./brownian-sections";
 import { DROPLET_HUE, MicroscopeView } from "./brownian-views";
+import { CHECKS } from "./checks/brownian";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -86,6 +87,7 @@ export function BrownianPage() {
   return (
     <ExhibitFrame
       exhibit="brownian"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.brownian.at.microscope")}</p>

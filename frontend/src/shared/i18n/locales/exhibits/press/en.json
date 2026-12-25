@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "press": {
+      "at": {
+        "pump": "A hand pump and a car lift, joined by a pipe full of oil. Under the finger sits a narrow piston, under the car a wide one. When the finger pushes the narrow one down, the wide one rises, but only by a fraction of a millimetre.",
+        "valves": "Two ball valves make a pump of it: as the finger goes down, oil flows to the lift; as it comes up, one valve closes and holds the car, and fresh oil comes from the tank through the other.",
+        "history": "Blaise Pascal described the machine in a treatise that appeared in 1663, a year after his death. Joseph Bramah had his hydraulic press patented in 1795. One often reads that Pascal burst a barrel in 1646 with a thin tube of water; his surviving writings do not mention it."
+      },
+      "view_scene": "The pump and the lift cut open, with the tank, the valves, the oil and the car",
+      "view_chart": "The push on the narrow piston along one stroke",
+      "view_trick": "The narrow and the wide piston from above, to the same scale",
+      "play": {
+        "title": "Pump until the car is up",
+        "hint": "Pump one, ten or a hundred strokes. Moving a slider lets the car down again.",
+        "pump": "One stroke",
+        "pump_many": "{{n}} strokes",
+        "let_down": "Let it down",
+        "tank": "Oil tank",
+        "caption": "The arrows under the pistons are equally long because the pressure is the same everywhere while the finger pushes. More of them fit under the wide one. The pistons' widths are to one scale; the car's rise is drawn larger than they are.",
+        "narrow": "Narrow piston",
+        "narrow_hint": "Its diameter. A stroke is always 10 cm long. Twice as wide means four times the push and a quarter of the strokes.",
+        "wide": "Wide piston",
+        "wide_hint": "Its diameter. At 10 cm it is a hundred times as large as one of 1 cm: Pascal's example.",
+        "load": "Load",
+        "load_hint": "What stands on the lift, without the weight of the piston and the platform.",
+        "air": "Air in the pump",
+        "air_hint": "Its volume before the finger pushes. With this page's car, from 10 mL on a stroke lifts nothing at all.",
+        "force": "Push on the narrow piston",
+        "ratio": "Force multiplied",
+        "pressure": "Pressure in the oil, above the air's",
+        "lift": "A stroke lifts by",
+        "top": "Strokes to 20 cm",
+        "path": "The finger's way to 20 cm",
+        "lost": "Share of the stroke lost to air",
+        "give": "The oil gives by",
+        "never": "Never gets up",
+        "status": {
+          "start": "The car is down. The narrow piston needs {{force}} N, as much as {{kg}} kg weigh. A stroke lifts the car by {{lift}} mm.",
+          "lifted": "Stroke {{n}}: the car is {{height}} higher. The finger has travelled {{path}} m for it.",
+          "top": "Up, with stroke {{n}}: 20 cm. The finger has travelled {{path}} m for it.",
+          "stuck": "Too much air: a whole stroke only squeezes the bubble and does not reach the {{force}} N the car asks for. It stays down."
+        }
+      },
+      "chart": {
+        "caption": "The push on the narrow piston as it goes down once. Dashed: what the car asks for. The areas are work. Without air the push is there at once; with air it comes only little by little.",
+        "axis_force": "Push in N",
+        "axis_way": "The finger's way in cm",
+        "into_air": "into the air",
+        "into_lift": "lifts the car"
+      },
+      "sweet": {
+        "trick": "From the pressure. It is the same throughout the oil, and the oil pushes equally hard on every square centimetre, whoever made the pressure. The wide piston has 576 times the area of the narrow one, so it is pushed 576 times as hard: 34 N become 19,600 N, the weight of two tonnes.",
+        "caption": "On the left the 1 cm piston, on the right the 24 cm one. Each dot stands for the narrow piston's area and for 34 N.",
+        "price": "It is no gift. Under the wide piston, a stroke's oil spreads over 576 times the area and so lifts it 576 times less: 0.17 mm instead of 10 cm. Getting to 20 cm takes 1153 strokes, and the finger travels 115 m. Force times distance stays the same, as with a lever.",
+        "jack": "A garage jack is built smaller. With a lifting piston of only 5 cm, the same car needs 100 bar instead of 4.3, and 785 N on the narrow piston. That is why there is also a long lever before the pump, which multiplies the hand's force once more."
+      },
+      "model": {
+        "intro": "Push on an enclosed liquid and the pressure rises by the same amount everywhere in it, at the walls too. This is Pascal's principle. Pressure is force divided by area, so on the larger area it makes the larger force.",
+        "force": "The car asks for a certain pressure under the wide piston. The finger has to make the same pressure at the narrow one, and there a force smaller in the ratio of the areas is enough.",
+        "force_numbers": "For this page's car that is 4.3 bar above the air's pressure and 34 N at the finger, as much as 3.5 kg weigh. With a pump 2 cm across instead of 1 cm it would be 136 N.",
+        "way_intro": "Oil does not vanish: what the narrow piston pushes away has to find room under the wide one.",
+        "way": "The wide piston rises by the stroke times the ratio of the areas. So the finger's work equals the work done on the car.",
+        "way_numbers": "A stroke of 10 cm with 34 N is 3.4 J of work. That is just what it takes to lift two tonnes by 0.17 mm.",
+        "oil_intro": "Oil is not perfectly stiff. A trade article gives 0.4 to 0.5 % less volume per 1000 psi for mineral oil, which is 69 bar. The page takes the middle, 0.45 %.",
+        "oil": "The share of its volume that the oil loses under pressure is the pressure divided by the bulk modulus. The 0.45 % make a modulus of 1.53 GPa.",
+        "oil_numbers": "At this page's 4.3 bar that is 0.03 %, at 100 bar 0.65 %. A stroke falls short by that much.",
+        "air_intro": "Air gives far more. With a bubble in the pump, the finger first has to squeeze it before the pressure is high enough and the valve to the lift opens. On the way back the bubble swells again and takes the room fresh oil should fill.",
+        "air": "What every stroke loses to the bubble: its volume before, less its volume under the car's pressure, by Boyle's law at constant temperature.",
+        "air_numbers": "With this page's car, 3 mL of air cost 2.4 mL, which is 31 % of the stroke, and getting up takes 1670 strokes instead of 1153. With 10 mL the car no longer rises: at the end of the stroke only 29 of the 34 N are reached. A brake pedal feels like this when there is air in the brake line: it goes down softly, and less pressure arrives at the brake."
+      },
+      "computed": {
+        "system": "Nothing is simulated step by step. Between strokes the car stands still, so the balance of the forces and the account of the oil are enough. Every stroke lifts by the same amount.",
+        "stroke": "A stroke lifts the car by the oil it pushes away, less what the air swallows and what the oil itself gives, spread over the wide piston. The number of strokes to 20 cm is rounded up.",
+        "push_intro": "The curve of the push follows the bubble as long as both valves are shut.",
+        "push": "The push when the narrow piston has gone down by x: the bubble is smaller by what was swept, and its pressure higher by Boyle's law. Once the push reaches what the car asks for, the valve opens and the push stays there.",
+        "left_out": "Left out: the friction of the seals and of the oil in the pipe, the weight of the pistons, the give of hoses and cylinders, the oil's own give in the chart of the push, the warming of the air, and that it is carried to the lift with the oil bit by bit. The oil also presses with its own weight; a column 20 cm higher makes less than half a per cent of this page's pressure. The space under the narrow piston is taken to be just as large as the squeezed air needs."
+      },
+      "symbols": {
+        "p": "pressure in the oil, above the air's",
+        "m": "mass on the lift",
+        "g": "acceleration of free fall",
+        "F1": "push on the narrow piston that lifts the car",
+        "A1": "area of the narrow piston",
+        "A2": "area of the wide piston",
+        "h": "the wide piston's way in one stroke",
+        "s": "stroke of the narrow piston",
+        "dV": "volume the oil loses",
+        "V": "volume of the oil",
+        "K": "bulk modulus of the oil",
+        "v": "what a stroke loses to the air",
+        "Va": "volume of the air without load",
+        "p0": "pressure of the air outside",
+        "n": "strokes to 20 cm, rounded up",
+        "F": "push on the narrow piston",
+        "x": "how far it has gone down"
+      }
+    },
+    "checks": {
+      "cases": {
+        "press": {
+          "car": {
+            "title": "Two tonnes on 24 cm: 136 N",
+            "setting": "A 2000 kg car on a 24 cm piston, a pump 2 cm across.",
+            "reads": "What force is needed on the pedal cylinder of a hydraulic lift to support a 2000 kg car, if the pedal cylinder is 2.00 cm and the other 24.0 cm across? The forces are as the areas, provided the pistons are at the same height and friction is negligible.",
+            "why": "Checks the push on the narrow piston against a textbook's problem. By hand: 2000 kg · 9.80665 m/s² · (2/24)² = 136.2 N."
+          },
+          "hundred": {
+            "title": "Pascal's machine: one against a hundred",
+            "setting": "Pistons of 1 cm and 10 cm, so the wide one a hundred times as large.",
+            "reads": "If a closed vessel full of water has two openings, one a hundred times the other, with a fitting piston in each, a man pushing the small piston equals the force of a hundred men on the large one, and overcomes ninety-nine.",
+            "why": "Checks the ratio of the forces against Pascal's own example. The weight on the wide piston is a hundred times the push on the narrow one."
+          },
+          "path": {
+            "title": "The price: a hundredth of the way",
+            "setting": "Pascal's ratio of a hundred, after one stroke of 100 mm.",
+            "reads": "If the man pushes the small piston in by an inch, he pushes the other back by only the hundredth part.",
+            "why": "Checks the wide piston's way. By hand: 100 mm / 100 = 1 mm. The page comes to 0.16 % less because its oil gives a little at 25 bar."
+          },
+          "oil": {
+            "title": "The oil gives: 0.45 % at 1000 psi",
+            "setting": "As much load on a 5 cm piston as puts the oil under 1000 psi: 1380 kg.",
+            "reads": "Compression of 0.4 to 0.5 per cent by volume per 1000 psi, up to 4000 psi, is typical of mineral oil.",
+            "why": "Checks that at 1000 psi the page comes to the middle of the source's span. The page has its modulus from this very figure, so what is checked is the pressure and the conversion of pounds and inches."
+          },
+          "air": {
+            "title": "3 mL of air cost 2.43 mL",
+            "setting": "This page's car, with 3 mL of air in the pump.",
+            "reads": "Boyle's law: at constant temperature, the product of the pressure and volume of a confined amount of gas stays the same. Brake fluid cannot be compressed, air bubbles can; they greatly reduce the pressure that can build up in a brake.",
+            "why": "Checks what a stroke loses to the bubble. By hand: 3 mL · (1 − 101,325/534,874) = 2.4317 mL.",
+            "step": "No source gives the formula for the pump. Under the car there are 101,325 Pa of air pressure and 433,549 Pa on top. By p₁V₁ = p₂V₂ the 3 mL shrink to 0.568 mL; the difference is way on which no oil flows yet."
+          },
+          "work": {
+            "title": "A thousand strokes: 3405 J",
+            "setting": "This page's press after 1000 strokes.",
+            "reads": "A simple hydraulic system can increase force but cannot do more work than is done on it. Work is force times distance, and the larger piston moves through the smaller distance.",
+            "why": "Checks that the car receives what the finger puts in. By hand: 34.05 N · 100 m = 3405 J. The page has 0.03 % less because the oil gives."
+          }
+        }
+      },
+      "symbols": {
+        "press_F1": "push on the narrow piston",
+        "press_F2": "force on the wide piston",
+        "press_m": "mass on the lift",
+        "press_g": "acceleration of free fall",
+        "press_d1": "diameter of the narrow piston",
+        "press_d2": "diameter of the wide piston",
+        "press_A1": "area of the narrow piston",
+        "press_A2": "area of the wide piston",
+        "press_h": "the wide piston's way",
+        "press_s": "stroke of the narrow piston",
+        "press_dV": "volume the oil loses",
+        "press_V": "volume of the oil",
+        "press_p": "pressure in the oil, above the air's",
+        "press_K": "bulk modulus of the oil",
+        "press_v": "what a stroke loses to the air",
+        "press_Va": "volume of the air without load",
+        "press_p0": "pressure of the air outside",
+        "press_H": "the car's height after all strokes",
+        "press_n": "number of strokes"
+      }
+    }
+  }
+}

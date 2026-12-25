@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "core": {
+      "at": {
+        "quake": "Un gran terremoto envía ondas a través de toda la Tierra, y estaciones de todo el mundo las registran. Dos clases recorren la roca: las ondas P la comprimen y la estiran en su dirección, las ondas S la sacuden de través.",
+        "ring": "Pero al otro lado de la Tierra hay un ancho anillo donde faltan las dos: ninguna llega allí por un camino directo. Algo en el centro desvía a unas y detiene a las otras.",
+        "try": "Aquí la Tierra está cortada por la mitad. Hágala temblar: una vez sin núcleo, otra con un núcleo líquido, otra con el núcleo interno dentro. Mueva su estación y vea qué le llega."
+      },
+      "view_earth": "La Tierra en corte, con el terremoto arriba, las ondas en su interior y las estaciones en el borde",
+      "view_times": "El tiempo de recorrido de las ondas según la distancia de la estación",
+      "view_depth": "El punto más profundo de una onda P según la distancia a la que sale",
+      "play": {
+        "title": "Un terremoto, cuatro Tierras",
+        "hint": "Inicie: aquí un minuto dura un segundo. Arrastre su estación por el borde de la Tierra. «Todas las ondas» salta al final; después, cada una de las otras Tierras muestra enseguida todas sus ondas.",
+        "all": "Todas las ondas",
+        "earth": "Tierra",
+        "earths": {
+          "none": "Sin núcleo",
+          "liquid": "Núcleo líquido",
+          "inner": "Con núcleo interno",
+          "sketch": "Boceto de Lehmann"
+        },
+        "notes": {
+          "none": "Una Tierra inventada: la roca del manto llega hasta el centro.",
+          "liquid": "Así se imaginaba la Tierra antes de 1936: un manto de roca y, dentro, un único núcleo, líquido.",
+          "inner": "La Tierra tal como la muestran hoy los terremotos: dentro del núcleo líquido hay otro, sólido.",
+          "sketch": "La Tierra simplificada de Inge Lehmann, de 1936: 10 km/s en el manto, 8 km/s en el núcleo, y por eso caminos rectos. No tiene ondas S."
+        },
+        "wave": "Onda",
+        "waves": {
+          "p": "Onda P",
+          "s": "Onda S"
+        },
+        "caption": "El terremoto está arriba. Los rayos muestran hasta dónde han llegado sus ondas; el grueso es el camino de la primera onda hacia su estación. Los triángulos pequeños son otras estaciones: relleno significa que ha llegado una onda.",
+        "clock": "Tiempo desde el terremoto",
+        "clock_hint": "Lleve las ondas adelante y atrás con la mano.",
+        "station": "Su estación",
+        "station_hint": "Lo lejos que está la estación del terremoto alrededor de la Tierra: 90° es un cuarto de vuelta, 180° es justo enfrente.",
+        "first_tile": "Primera onda tras",
+        "depth_tile": "Su punto más profundo",
+        "ways_tile": "Caminos a su estación",
+        "surface_tile": "Por la superficie",
+        "from_tile": "Sombra desde",
+        "to_tile": "Sombra hasta",
+        "status": {
+          "ready": "Arriba está a punto de temblar. Su estación está a {{d}}°, es decir, a {{km}} km por la superficie. Inicie.",
+          "waiting": "Las ondas están en camino. A su estación aún no ha llegado ninguna.",
+          "p_mantle": "A los {{min}} min llegó la primera onda P. Atravesó el manto y bajó hasta {{km}} km de profundidad.",
+          "p_core": "A los {{min}} min llegó la primera onda P. Atravesó el núcleo y bajó hasta {{km}} km de profundidad.",
+          "p_inner": "A los {{min}} min llegó la primera onda P. Atravesó el núcleo interno y bajó hasta {{km}} km de profundidad.",
+          "p_dark": "No le llega ninguna onda P. De {{from}}° a {{to}}° está la sombra en este modelo: el núcleo aparta de ella las ondas.",
+          "s_mantle": "A los {{min}} min llegó la primera onda S. Atravesó el manto y bajó hasta {{km}} km de profundidad.",
+          "s_dark": "No le llega ninguna onda S. A partir de {{from}}°, en este modelo tendría que atravesar el núcleo líquido, y no puede."
+        }
+      },
+      "scene": {
+        "quake": "terremoto",
+        "mantle": "manto",
+        "core": "núcleo",
+        "inner": "n. interno",
+        "shadow": "sombra"
+      },
+      "times": {
+        "axis_time": "Minutos tras el terremoto",
+        "axis_station": "Distancia de la estación al terremoto",
+        "caption": "Cuándo llegan las ondas a cada lugar; la línea horizontal sube con el reloj. Donde la curva tiene un hueco, no llega ninguna onda. Donde tiene varias ramas, llegan varias una tras otra."
+      },
+      "depth": {
+        "axis_depth": "Profundidad en km",
+        "axis_station": "Distancia al terremoto",
+        "last": "98°: la última que pasa",
+        "core": "núcleo",
+        "caption": "Hasta dónde se sumerge una onda P según lo lejos que vuelve a salir. A trazos: así seguiría sin núcleo. Con puntos: el camino recto. En el zigzag de los 20° la velocidad salta en la roca, y allí llegan varias ondas. El círculo es su estación, en la Tierra sin núcleo."
+      },
+      "model": {
+        "intro": "Una onda sísmica atraviesa la Tierra como la luz el vidrio: donde cambia su velocidad, cambia de dirección. En el manto va cada vez más rápida hacia abajo; una onda P corre a 5,8 km/s justo bajo la superficie y a 13,7 km/s en el fondo del manto.",
+        "snell": "La ley de la refracción en una Tierra redonda: en todo el camino p conserva su valor. Cuanto más rápida se vuelve la onda en lo profundo, más tendida corre, hasta quedar horizontal, dar la vuelta y volver a subir.",
+        "snell_numbers": "En el núcleo, la velocidad de la onda P cae de 13,7 a 8,0 km/s. Una onda que llega allí a 64° de la vertical sigue a 32°, es decir, más derecha hacia el centro. El núcleo actúa como una lente: lanza las ondas al otro lado, y en este modelo ninguna sale a menos de 144°. La última onda que aún pasa junto al núcleo sale a 98°. Entre ambas está la sombra.",
+        "shear": "Así de rápida es una onda S. Un líquido no recupera su forma cuando se lo empuja de lado: su módulo de cizalla es cero, y la onda S no pasa. Por eso, a partir de 99°, en este modelo no sale ninguna.",
+        "sketch_intro": "Para una sombra bastan dos velocidades. Inge Lehmann lo mostró en 1936 con una Tierra simplificada: 10 km/s en el manto, 8 km/s en un núcleo cuyo radio mide cinco novenos del de la Tierra. En ella los caminos son rectos y solo se quiebran en el núcleo.",
+        "near": "Un borde: la onda que apenas roza el núcleo sale aquí. Lehmann da 112°.",
+        "far": "El otro borde: una onda que cruza el núcleo se quiebra dos veces. Dónde sale depende del ángulo con que parte, pero ninguna sale más cerca que aquí. Lehmann da 154°.",
+        "inner": "Sin embargo, en los registros había ondas en plena sombra, por ejemplo del terremoto de Nueva Zelanda del 16 de junio de 1929. Por eso Lehmann puso dentro del núcleo otro más pequeño, en el que las ondas son más rápidas. Este desvía algunas hacia la sombra, en este modelo a partir de 114°. Así encontró en 1936 el núcleo interno.",
+        "warning": "En la sombra nunca hay silencio completo. También hay ondas que se difractan alrededor del núcleo, corren por la superficie o rebotan por el camino; el modelo las omite. Los bordes también se dan de distinta manera: de 104° a 140° o de 103° a 142°, según Lehmann de 102° a 143°. Los rayos directos de este modelo dejan libre de 98° a 144°."
+      },
+      "computed": {
+        "shells": "Las velocidades proceden del modelo IASPEI 1991 de Kennett y Engdahl. Está construido de modo que sus tiempos de recorrido concuerden con las horas de llegada comunicadas de los terremotos de 1964 a 1987. Tiene once capas; la página las divide en cáscaras de 100 km como máximo.",
+        "shell": "En cada cáscara la velocidad es una potencia del radio. Entonces se puede calcular directamente cuánto avanza en ella la onda alrededor de la Tierra y cuánto tarda. Todas las cáscaras juntas, al bajar y al subir, dan el lugar y el tiempo.",
+        "solved": "Así que no hay que resolver nada paso a paso. Para su estación, el navegador busca todos los rayos que salen allí: divide por la mitad el intervalo entre dos rayos hasta que uno acierta. De los tiempos publicados del mismo modelo, que están en los ejemplos, se aparta menos de una décima de segundo.",
+        "earths": "Dos de las cuatro Tierras son inventadas: sin núcleo, la onda sigue por dentro tan rápida como en el fondo del manto; con solo un núcleo líquido, tan rápida como en el extremo inferior de este.",
+        "left_out": "Se omiten: las ondas que rebotan en una capa o cambian de clase, como las ondas S que cruzan el núcleo como ondas P; las ondas difractadas y las de la superficie; la fuerza de una onda; la profundidad del terremoto; el achatamiento de la Tierra y todas las diferencias de un lugar a otro. Que el núcleo externo es líquido no lo descubre el modelo: la onda S tiene allí de antemano velocidad cero."
+      },
+      "sweet": {
+        "trick": "No hace falta bajar para medir a qué profundidad está el núcleo. En el manto, a cada distancia le corresponde una profundidad: cuanto más lejos vuelve a salir una onda, más hondo se ha sumergido. Donde las ondas cesan de golpe, la última acababa de pasar junto al núcleo.",
+        "numbers": "Una onda P que sale a 30° bajó en este modelo a 800 km; a 60° son 1500 km, a 90° son 2700 km. La última sale a 98°, y su punto más profundo está a 2889 km bajo nosotros: allí empieza el núcleo. Por el camino recto solo habría bajado a 2200 km.",
+        "far": "En 1914, Beno Gutenberg llegó a 2900 km. Y como más allá ya no llega ninguna onda S por el camino directo, el núcleo tiene que ser líquido por fuera."
+      },
+      "symbols": {
+        "p": "parámetro del rayo, un número fijo para cada onda",
+        "r": "distancia al centro de la Tierra",
+        "i": "ángulo entre la onda y la vertical",
+        "v": "velocidad de la onda a esa profundidad",
+        "vS": "velocidad de la onda S",
+        "mu": "módulo de cizalla: la resistencia a un empuje de lado",
+        "rho": "densidad",
+        "D1": "distancia a la que sale la onda que roza el núcleo",
+        "rK": "radio del núcleo",
+        "R": "radio de la Tierra",
+        "D2": "distancia mínima a la que sale una onda que cruza el núcleo",
+        "alpha": "ángulo con la vertical en la superficie",
+        "beta": "ángulo con la vertical en el núcleo, por fuera",
+        "gamma": "ángulo con la vertical en el núcleo, por dentro",
+        "dtheta": "lo que avanza la onda alrededor de la Tierra en la cáscara",
+        "dt": "el tiempo que tarda en ello",
+        "u": "radio dividido por velocidad, arriba y abajo en la cáscara",
+        "ab": "números que describen la velocidad en la cáscara"
+      }
+    },
+    "checks": {
+      "cases": {
+        "core": {
+          "quarter": {
+            "title": "Onda P, un cuarto de vuelta a la Tierra: 781,33 s",
+            "setting": "La Tierra con el núcleo interno, la estación a 90°, la onda P.",
+            "reads": "En el modelo IASPEI 1991, la onda P tarda 781,33 s desde un terremoto en la superficie hasta una estación a 90°.",
+            "why": "Comprueba los rayos a través del manto con el tiempo que da el programa TauP para el mismo modelo. Son 13 minutos. La página calcula con cáscaras de 100 km como máximo, de ahí unas centésimas de segundo de diferencia."
+          },
+          "shear": {
+            "title": "Onda S, un cuarto de vuelta a la Tierra: 1435,77 s",
+            "setting": "La Tierra con el núcleo interno, la estación a 90°, la onda S.",
+            "reads": "En el modelo IASPEI 1991, la onda S tarda 1435,77 s desde un terremoto en la superficie hasta una estación a 90°.",
+            "why": "Comprueba la segunda velocidad del modelo: 24 minutos, casi el doble que la onda P."
+          },
+          "through": {
+            "title": "Por el centro de la Tierra: 1212,08 s",
+            "setting": "La Tierra con el núcleo interno, la estación a 180°, es decir, justo enfrente.",
+            "reads": "En el modelo IASPEI 1991, la onda P que cruza en línea recta el manto, el núcleo líquido y el núcleo interno tarda 1212,08 s.",
+            "why": "Comprueba todas las capas a la vez, también los dos núcleos. Recto por el centro, 12 742 km, tarda 20 minutos."
+          },
+          "ring": {
+            "title": "Donde el núcleo reúne las ondas: unos 145°",
+            "setting": "La Tierra con el núcleo líquido, la onda P, la estación a 145°.",
+            "reads": "El núcleo actúa como una lente y reúne las ondas P en un anillo a unos 145° del epicentro. Su sombra está entre 100° y 145°.",
+            "why": "Comprueba el borde lejano de la sombra. Es la distancia mínima a la que sale una onda que cruza el núcleo; la página halla 144,5°. La fuente redondea a grados enteros."
+          },
+          "sketch_near": {
+            "title": "Boceto de Lehmann, borde cercano: 112°",
+            "setting": "La Tierra de Lehmann: 10 km/s en el manto, 8 km/s en el núcleo, cuyo radio mide cinco novenos del de la Tierra.",
+            "reads": "La curva de las ondas P que se quedan en el manto termina a 112° del epicentro.",
+            "why": "Comprueba el borde cercano de la sombra con el número de la propia Lehmann. A mano: 2 · arccos(5/9) = 112,5°. Ella da grados enteros."
+          },
+          "sketch_far": {
+            "title": "Boceto de Lehmann, borde lejano: 154°",
+            "setting": "La misma Tierra, la estación a 154°.",
+            "reads": "Entre 112° y 154° no sale ningún rayo.",
+            "why": "Comprueba la refracción en el núcleo, dos veces seguidas. A mano, 180° + 2(β − α − γ) es mínimo con α = 26,3°, β = 52,9° y γ = 39,7°, y entonces vale 153,9°."
+          }
+        }
+      },
+      "symbols": {
+        "core_T": "tiempo de recorrido de la onda",
+        "core_r": "distancia al centro de la Tierra",
+        "core_R": "radio de la Tierra",
+        "core_rt": "distancia del punto más profundo al centro de la Tierra",
+        "core_p": "parámetro de la onda que sale en la estación",
+        "core_vP": "velocidad de la onda P en el modelo",
+        "core_vS": "velocidad de la onda S en el modelo",
+        "core_D": "distancia a la que sale la onda",
+        "core_D1": "borde cercano de la sombra",
+        "core_D2": "borde lejano de la sombra",
+        "core_rK": "radio del núcleo",
+        "core_alpha": "ángulo con la vertical en la superficie",
+        "core_beta": "ángulo con la vertical en el núcleo, por fuera",
+        "core_gamma": "ángulo con la vertical en el núcleo, por dentro",
+        "core_u": "radio dividido por velocidad"
+      }
+    }
+  }
+}

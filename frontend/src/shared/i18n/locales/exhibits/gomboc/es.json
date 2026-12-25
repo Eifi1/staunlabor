@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "gomboc": {
+      "at": {
+        "body": "Sobre la mesa hay un cuerpo, casi una bola, del mismo material por todas partes. Lo ponga como lo ponga, echa a rodar y siempre acaba descansando sobre el mismo punto.",
+        "toy": "Un tentetieso también puede, pero lleva un peso abajo. Aquí no hay ninguno, y el cuerpo tampoco tiene hendiduras. Póngalo como quiera y cambie su forma.",
+        "found": "En 1995 el matemático Vladímir Arnold supuso que tal cuerpo existe. En 2006 Gábor Domokos y Péter Várkonyi demostraron que sí y construyeron uno: el gömböc, del húngaro «gömb», esfera. El cuerpo de aquí tiene otra forma, pero la misma propiedad."
+      },
+      "view_body": "El cuerpo sobre la mesa, con su centro de masas, la plomada y el punto de contacto",
+      "view_slice": "El disco de canto sobre la mesa, con su centro de masas, la plomada y el punto de contacto",
+      "view_map": "La superficie del cuerpo desenrollada y coloreada según su distancia al centro de masas",
+      "view_rim": "La distancia al centro de masas, una vuelta alrededor del disco",
+      "view_trick": "Los empujes de todas las capas puestos uno tras otro, para tres giros",
+      "play": {
+        "title": "Ponerlo y dejarlo rodar",
+        "hint": "Póngalo de cualquier manera, póngalo cabeza abajo o toque en la segunda imagen el punto sobre el que debe quedar.",
+        "anyhow": "Ponerlo de cualquier manera",
+        "head": "Cabeza abajo",
+        "figure": "¿Qué hay sobre la mesa?",
+        "figure_body": "El cuerpo",
+        "figure_slice": "Un disco plano",
+        "caption_body": "El cuerpo, a escala, en dos colores: uno muestra dónde la superficie está más cerca del centro de masas que en la bola; el otro, dónde está más lejos. Mientras el punto de contacto (punto) quede al lado de la plomada que pasa por el centro de masas (cruz), rueda.",
+        "caption_slice": "El disco está de canto y solo puede rodar a la izquierda o a la derecha. La cruz es su centro de masas, la línea discontinua la plomada y el punto pequeño el lugar donde toca la mesa.",
+        "oval": "Alargado",
+        "oval_hint": "Cuánto sobresale el disco por dos lados y falta por los otros dos, en porcentaje del radio.",
+        "egg": "Triangular",
+        "egg_hint": "Una onda con tres crestas alrededor del borde. Junto con la forma alargada da un huevo.",
+        "weight": "Peso en el borde",
+        "weight_hint": "Su parte de la masa total. Con bastante peso, el disco se convierte en un tentetieso.",
+        "turn": "Giros del empuje",
+        "turn_hint": "El cuerpo es una bola de capas finas, cada una empujada un poco a un lado. Tantas veces gira la dirección de abajo arriba.",
+        "depth": "Fuerza del empuje",
+        "depth_hint": "En porcentaje del límite explicado más abajo. El control termina antes de que aparezca una hendidura.",
+        "lows": "Puntos de reposo",
+        "highs": "Puntos de vuelco",
+        "saddles": "Puntos de silla",
+        "height": "Centro de masas sobre la mesa",
+        "lowest": "Posición más baja",
+        "highest": "Posición más alta",
+        "off": "Centro de masas fuera del medio",
+        "push": "Empuje de una capa",
+        "status": {
+          "anywhere": "Un disco redondo sin peso se queda quieto en cualquier punto.",
+          "body_one": "Un único punto de reposo, sin ningún peso dentro.",
+          "body_many": "{{lows}} puntos de reposo: así no siempre se levanta igual.",
+          "slice_one": "Un único punto de reposo.",
+          "slice_many": "{{lows}} puntos de reposo. Sin peso, ningún disco tiene menos de dos.",
+          "slice_weighted_one": "Un único punto de reposo, gracias al peso: un tentetieso.",
+          "slice_weighted_many": "{{lows}} puntos de reposo: el peso aún no basta.",
+          "rolling": "El punto de contacto está al lado de la plomada: aún no hay reposo.",
+          "lying": "Ahora el centro de masas está justo sobre el punto de contacto, más bajo que en todo su alrededor.",
+          "balanced": "En equilibrio, pero a punto de volcar: basta el menor empujón."
+        }
+      },
+      "chart": {
+        "round": "una vuelta alrededor del borde",
+        "caption_body": "Toda la superficie, desenrollada como un mapamundi, en los mismos colores: alrededor del punto de reposo está cerca del centro de masas; alrededor del de vuelco, lejos. Triángulo hacia abajo: punto de reposo; hacia arriba: punto de vuelco; cruz: punto de silla; línea: el camino del punto de contacto. Toque en cualquier lugar para apoyar ahí el cuerpo.",
+        "caption_slice": "La distancia del centro de masas al borde. Triángulo hacia abajo: punto de reposo; hacia arriba: punto de vuelco; punto: donde se apoya ahora el disco. Toque en cualquier lugar para apoyarlo ahí."
+      },
+      "trick": {
+        "caption": "Cada flecha pequeña es el empuje de unas capas, puestas una tras otra de abajo arriba. La flecha grande es lo que sobra: hacia ahí se va el centro de masas.",
+        "turn_0": "Ningún giro",
+        "turn_1": "Medio giro",
+        "turn_2": "Un giro entero",
+        "left_0": "sobra todo",
+        "left_1": "sobra el 64 %",
+        "left_2": "no sobra nada"
+      },
+      "model": {
+        "intro": "Un cuerpo está quieto sobre una mesa cuando su centro de masas queda justo encima del punto de contacto. Así ocurre donde la distancia del centro de masas a la superficie ni crece ni mengua en todo el entorno: un mínimo de esa distancia es un punto de reposo; un máximo, un punto de vuelco. Primero, el disco plano, de grosor uniforme y puesto de canto.",
+        "rim": "El borde del disco: un círculo con dos ondas, una de dos crestas y otra de tres. La integral dice que el centro de masas sigue en el medio, desde donde se mide R.",
+        "plane": "Si R solo tuviera un mínimo y un máximo en toda la vuelta, habría una recta por el centro de masas con el borde más cerca en todo un lado que en el otro. Esa mitad sería la más delgada en todas partes, y el centro de masas estaría en el otro lado, no en la recta. Por eso todo disco uniforme y abombado por todas partes tiene al menos dos puntos de reposo y dos de vuelco.",
+        "weight": "Un peso en el borde invalida la demostración: saca el centro de masas del medio. En el disco de esta página, a partir de un tercio de la masa total, más o menos, solo queda un punto de reposo.",
+        "solid_intro": "En el espacio hay una dirección más. El cuerpo de esta página lo dio M. L. Sloan en 2023: una bola de capas horizontales finas, cada una empujada a un lado la misma pequeña distancia, girando la dirección de capa en capa.",
+        "solid": "La superficie del cuerpo. Para ε pequeño es la bola en capas; P es la dirección en que está empujada la capa a la altura z.",
+        "centre": "El centro de masas, desde el centro de la bola: lo que queda de todos los empujes al sumarlos según el volumen de las capas. La página usa el volumen exacto; esta fórmula vale para ε pequeño.",
+        "centre_numbers": "Tras medio giro, en una bola de 50 mm de radio, sobran 2,7 mm; tras uno entero, nada. Entonces el centro de masas está en el medio, y la distancia hasta él solo tiene un mínimo y un máximo. Con solo 0,2 mm de desvío, a 0,9 giros, ya hay un segundo punto de reposo; solo a partir de unos 0,96 giros queda uno.",
+        "count": "Los puntos de reposo, de vuelco y de silla suman así en todo cuerpo abombado por todas partes (teorema de Poincaré y Hopf). A 0,9 giros son 2 + 2 − 2; a un giro entero, 1 + 1 − 0.",
+        "hollow": "Cuando el empuje llega a este límite, el punto de reposo se hunde de arriba abajo. El cuerpo se apoyaría entonces en los bordes de una hendidura.",
+        "hollow_numbers": "Con un giro entero, ε_max = 0,0368, es decir, 1,84 mm para un radio de 50 mm. En dirección oblicua la hendidura empieza antes, aquí hacia el 97 % de ese valor; por eso la página solo llega hasta el 90 %. La nota de Sloan dice que basta con 0,17 o menos. Al calcular su ecuación no resulta así: con 0,17 el cuerpo está hundido en su punto de reposo.",
+        "real": "El primer cuerpo de este tipo que dieron Domokos y Várkonyi se apartaba de una esfera menos de 0,00005 de su radio: con un metro de diámetro, 0,025 mm como mucho. El gömböc construido tiene aristas y una forma muy distinta. El cuerpo de esta página está calculado; no sabemos si alguien lo ha construido. En los caparazones muy abombados de tortugas terrestres, los dos investigadores hallaron una forma cercana a la óptima para volver a ponerse en pie.",
+        "others": "Este también se levanta, pero solo porque gira:"
+      },
+      "computed": {
+        "rests": "Los puntos de reposo: en el disco, la página busca a lo largo del borde dónde empieza a crecer o a menguar la distancia. En el cuerpo, cada altura z tiene un punto más lejano y otro más cercano; la página sigue ambos de altura en altura y halla así cada mínimo, cada máximo y cada punto de silla.",
+        "rolling": "El rodar: n es la dirección del cuerpo que apunta ahora hacia abajo, h la altura del centro de masas sobre la mesa. El cuerpo gira siempre de modo que el centro de masas baje por donde es más empinado.",
+        "solved": "La página resuelve la ecuación en el navegador con 1200 pasos por segundo (Runge-Kutta). Qué camino toma el cuerpo se deduce de su forma. A qué velocidad lo recorre está elegido para que se pueda mirar.",
+        "left_out": "Un cuerpo real tiene impulso: pasa rodando más allá del punto de reposo y se balancea antes de quedar quieto. Aquí está tan frenado como si estuviera en miel. También se omite la resistencia a la rodadura: donde el cuerpo y la mesa ceden un poco, un cuerpo real puede quedarse justo al lado de su punto de reposo."
+      },
+      "sweet": {
+        "plane": "Un disco plano nunca lo consigue. Para tener un solo punto de reposo, una mitad tendría que ser más delgada en todas partes que la otra. Pero entonces el centro de masas estaría en la mitad gruesa y la cuenta no saldría.",
+        "space": "El truco en el espacio: lo grueso y lo delgado se enroscan uno en torno al otro. Cada capa de la bola está empujada un poco a un lado, y la dirección da una vuelta completa de abajo arriba. Cada capa por sí sola está descentrada; todas juntas, no.",
+        "numbers": "Si el radio del cuerpo es de 50 mm, el centro de masas está a 48,3 mm de la mesa en el punto de reposo y a 51,6 mm cabeza abajo. Esos 3,3 mm bastan: desde todas partes se va cuesta abajo, y solo en un punto termina el camino."
+      },
+      "symbols": {
+        "R": "distancia del centro de masas al borde, en radios",
+        "phi": "ángulo alrededor",
+        "a": "altura de la onda de dos crestas (alargado)",
+        "b": "altura de la onda de tres crestas (triangular)",
+        "r": "distancia de la superficie al centro, en radios de la bola",
+        "theta": "ángulo desde arriba",
+        "eps": "empuje de cada capa, en radios",
+        "P": "dirección del empuje a la altura z",
+        "tau": "giros del empuje de abajo arriba",
+        "z": "altura en la bola, de −1 a 1",
+        "c": "centro de masas fuera del medio, en radios",
+        "S": "número de puntos de reposo",
+        "U": "número de puntos de vuelco",
+        "D": "número de puntos de silla: mínimo en una dirección, máximo en la otra",
+        "epsmax": "empuje con el que el punto de reposo se hunde de arriba abajo",
+        "k": "con qué rapidez gira P con z en el medio de la bola",
+        "n": "dirección del cuerpo que apunta hacia abajo",
+        "h": "altura del centro de masas sobre la mesa, en radios",
+        "grad": "pendiente de la altura h al girar n",
+        "drop": "altura entre la posición más alta y la más baja",
+        "v": "mayor velocidad de giro, aquí 0,8",
+        "q": "cuánta pendiente hace falta para que ruede con brío, aquí 0,06"
+      }
+    },
+    "checks": {
+      "cases": {
+        "gomboc": {
+          "plane": {
+            "title": "Un disco sin peso: 4 equilibrios",
+            "setting": "Un disco alargado sin peso, de canto.",
+            "reads": "Puntos de reposo y de vuelco sumados: dos y dos.",
+            "why": "Comprueba cómo cuenta la página. Según el teorema de Domokos, Papadopulos y Ruina, ningún disco uniforme tiene menos de cuatro."
+          },
+          "toy": {
+            "title": "El tentetieso: 35 mm de altura",
+            "setting": "Un disco redondo con el 30 % de la masa como peso en el borde.",
+            "reads": "El centro de masas se acerca al borde en la proporción del peso.",
+            "why": "Comprueba el centro de masas con un peso en su palanca: 0,3 de 50 mm son 15 mm; quedan 35 mm.",
+            "step": "La fuente da el centro de masas de dos masas, no la altura: el disco (parte 1 − w) lo tiene en el medio, el peso (parte w) a la distancia r₀. Juntos queda a w·r₀ del medio; en reposo el peso está abajo, así que la altura es r₀·(1 − w)."
+          },
+          "two": {
+            "title": "El cuerpo: 2 equilibrios",
+            "setting": "El cuerpo con un giro entero, como lo muestra la página al principio.",
+            "reads": "Todos los equilibrios: un punto de reposo, uno de vuelco, ninguno de silla.",
+            "why": "Comprueba la búsqueda en toda la superficie con la ecuación 17 de Sloan: exactamente un lugar de cada clase."
+          },
+          "low": {
+            "title": "El punto de reposo: 48,26 mm",
+            "setting": "El cuerpo con un giro entero y el 90 % del empuje máximo.",
+            "reads": "La ecuación de Sloan en el lugar donde sitúa la posición estable.",
+            "why": "Comprueba a mano la altura del centro de masas en reposo."
+          },
+          "half_turn": {
+            "title": "Medio giro: 2,73 mm de desvío",
+            "setting": "El cuerpo con medio giro.",
+            "reads": "El centro de masas como suma sobre todo el volumen, en 180 por 180 direcciones.",
+            "why": "Comprueba la fórmula corta de lo que queda de los empujes.",
+            "step": "La fuente solo calcula el giro entero. Aquí la dirección del empuje se multiplica por τ = ½ y el centro de masas se suma directamente: ∫r⁴/4 entre ∫r³/3, cada dirección ponderada con su ángulo sólido."
+          },
+          "hollow": {
+            "title": "Hundido de arriba abajo desde 0,0368",
+            "setting": "El cuerpo con un giro entero.",
+            "reads": "Con este empuje, la superficie en el punto de reposo es recta de arriba abajo; más allá se hunde.",
+            "why": "Comprueba el límite del que la página toma como mucho el 90 %, con pasos pequeños sobre la ecuación de Sloan. El propio Sloan dio 0,17 o menos.",
+            "step": "La fuente nombra la condición, no este límite. En todo corte plano por el medio, la curva es recta donde r² + 2r′² − r·r″ = 0. En el punto de reposo, a lo largo del corte φ = π, las derivadas se obtienen de la ecuación de Sloan con pasos pequeños; se busca el ε con el que la expresión se anula."
+          }
+        }
+      },
+      "symbols": {
+        "gomboc_S": "número de puntos de reposo",
+        "gomboc_U": "número de puntos de vuelco",
+        "gomboc_D": "número de puntos de silla: mínimo en una dirección, máximo en la otra",
+        "gomboc_R": "distancia del centro de masas al borde, en radios",
+        "gomboc_phi": "ángulo alrededor",
+        "gomboc_r": "distancia de la superficie al centro, en radios de la bola",
+        "gomboc_eps": "empuje de cada capa, en radios",
+        "gomboc_epsmax": "empuje con el que el punto de reposo se hunde",
+        "gomboc_h": "altura del centro de masas sobre la mesa",
+        "gomboc_r0": "radio del disco o de la bola",
+        "gomboc_w": "parte del peso en la masa total",
+        "gomboc_c": "centro de masas fuera del medio",
+        "gomboc_angles": "ángulos desde arriba y alrededor",
+        "gomboc_slopes": "primera y segunda derivada de r respecto a θ"
+      }
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "experiments": {
+    "vessel": {
+      "at": {
+        "build": "Su un supporto, sopra una lunga vasca, c’è un tubo trasparente alto un metro e largo 8 cm, pieno d’acqua fino a 90 cm. Sul fianco ha tre fori uno sopra l’altro, a 5, 35 e 65 cm, ciascuno chiuso da un tappo.",
+        "drain": "Se si toglie il tappo in basso, un getto schizza lontano nella vasca. Poi ricade sempre più vicino al tubo, e il livello dell’acqua scende sempre più lentamente; gli ultimi centimetri sono i più lunghi. Con tutti e tre i fori aperti, il getto di mezzo arriva più lontano, e quelli in alto e in basso ricadono nello stesso punto.",
+        "origin": "Un classico delle lezioni di fisica, costruito qui abbastanza alto da vedere il getto accorciarsi."
+      },
+      "view": "Il tubo sul suo supporto sopra la vasca, disegnato in sezione: l’acqua, i tappi e i getti, con un righello lungo il fondo della vasca",
+      "play": {
+        "title": "Togliere i tappi",
+        "hint": "Clicchi su un tappo nell’immagine o su uno dei pulsanti per aprire un foro o richiuderlo. Il tempo parte dal primo foro aperto.",
+        "refill": "Riempire di nuovo",
+        "caption": "Un tubo largo {{diameter}} cm con fori di {{hole}} mm; il segno tratteggiato indica fin dove era pieno. Tutto nella stessa scala.",
+        "plugs": "Fori, dall’alto in basso",
+        "hole": "Foro a {{height}} cm",
+        "full": "Il tubo è pieno fino a {{fill}} cm, tutti i fori sono tappati.",
+        "time": "Tempo",
+        "level": "Livello dell’acqua",
+        "flow": "Portata in uscita",
+        "jet": "Getto più lungo",
+        "halved": "A metà altezza ({{height}} cm) dopo"
+      },
+      "change": {
+        "title": "Ricostruire il tubo",
+        "hint": "Cambi il tubo, i fori, il riempimento e il supporto. Poi il tubo è di nuovo pieno e tutti i tappi sono rimessi; i fori restano a 5, 35 e 65 cm. Le cifre valgono per il solo foro in basso.",
+        "diameter": "Larghezza del tubo",
+        "diameter_hint": "Diametro interno. Largo il doppio vuol dire quattro volte tanta acqua: ci vuole quattro volte tanto. Quella dell’exhibit: 8 cm.",
+        "hole": "Larghezza dei fori",
+        "hole_hint": "Al massimo un quarto della larghezza del tubo. Largo il doppio, vuoto in un quarto del tempo. Quella dell’exhibit: 8 mm.",
+        "fill": "Riempimento",
+        "fill_hint": "A che altezza sopra il fondo del tubo sta l’acqua all’inizio. Quello dell’exhibit: 90 cm.",
+        "discharge": "Coefficiente di efflusso μ",
+        "discharge_hint": "Quanto si restringe il getto subito dopo il foro: circa 0,61 per un foro a spigolo vivo, oltre 0,9 se l’acqua esce da un tubetto corto. Quello dell’exhibit: 0,61.",
+        "stand": "Altezza del supporto",
+        "stand_hint": "A che altezza sta il fondo del tubo sopra il fondo della vasca. Più è alto, più a lungo cadono i getti e più lontano arrivano. Quella dell’exhibit: 20 cm.",
+        "dry": "I fori sopra il livello dell’acqua restano asciutti."
+      },
+      "figures": {
+        "drain": "Vuoto fino al foro in basso",
+        "half": "Metà altezza dopo",
+        "speed": "Velocità del primo getto",
+        "flow": "Prima portata",
+        "volume": "Acqua sopra il foro in basso",
+        "farthest": "Getto più lungo possibile"
+      },
+      "chart": {
+        "range": "Gittata",
+        "hole": "Altezza del foro sopra il fondo del tubo",
+        "range_hint": "Fin dove arriva un getto dal tubo pieno, a seconda dell’altezza del suo foro: più lontano da metà strada tra la superficie dell’acqua e il fondo della vasca.",
+        "depth": "Acqua sopra il foro",
+        "time": "Tempo dall’apertura",
+        "time_hint": "Il solo foro in basso, per il montaggio impostato sopra: il livello scende sempre più lentamente, la gittata diminuisce a ritmo costante, lungo una retta."
+      },
+      "model": {
+        "intro": "L’acqua preme su un foro tanto più forte quanto più il foro è profondo sotto la superficie. Esce veloce quanto una pietra caduta dalla superficie fino al foro. Subito dopo il foro il getto si restringe: da un foro a spigolo vivo esce solo poco più di sei decimi di quanto farebbe pensare la sua area.",
+        "torricelli": "La legge di Torricelli: la velocità del getto in base alla profondità del foro sotto la superficie.",
+        "flow": "Quanto esce ogni secondo: l’area del foro, ridotta a quella del getto contratto, per la sua velocità.",
+        "balance": "Quello che esce manca nel tubo: la superficie scende tanto in fretta quanto tutti i fori aperti sotto di essa lasciano uscire acqua insieme. Un’equazione differenziale del primo ordine per il livello dell’acqua.",
+        "range": "Il getto lascia la parete in orizzontale e cade come una pietra lanciata in orizzontale: a questa distanza dal tubo tocca il fondo della vasca."
+      },
+      "symbols": {
+        "v": "la velocità del getto",
+        "g": "l’accelerazione di gravità",
+        "h": "il livello dell’acqua sopra il fondo del tubo",
+        "y": "l’altezza del foro sopra il fondo del tubo",
+        "q": "la portata in uscita",
+        "mu": "il coefficiente di efflusso, il restringimento del getto",
+        "a": "l’area di un foro",
+        "area": "la sezione del tubo",
+        "t": "il tempo",
+        "yk": "l’altezza del foro aperto k; si somma sui fori aperti sotto la superficie",
+        "x": "a che distanza dalla parete il getto tocca il fondo della vasca",
+        "s": "l’altezza del supporto",
+        "half": "il tempo finché la profondità sopra il foro è scesa a metà"
+      },
+      "computed": {
+        "system": "I fori si aprono e si chiudono quando vuole Lei, perciò la pagina calcola il livello passo dopo passo: ogni 5 ms un passo di Runge-Kutta dell’equazione sopra, nel Suo browser, con le stesse formule del motore di calcolo del sito. Con un solo foro aperto esiste anche una soluzione esatta.",
+        "exact": "La radice quadrata della profondità dell’acqua sopra il foro diminuisce a ritmo costante finché l’acqua non arriva al foro, dopo il tempo T.",
+        "h0": "il livello dell’acqua all’apertura",
+        "T": "il tempo finché l’acqua sopra il foro è uscita",
+        "check": "I test della pagina confrontano i passi con questa soluzione: fino a un secondo prima della fine il livello se ne discosta meno di un miliardesimo della profondità, e il tubo è vuoto con la precisione di un passo.",
+        "left_out": "Tralasciati: la velocità con cui scende l’acqua nel tubo stesso (qui meno di un decimillesimo del calcolo); la frenata del getto per viscosità e aria (misurata sotto un millesimo per getti veloci da fori a spigolo vivo); l’inerzia della colonna d’acqua quando un foro si apre o si chiude; la tensione superficiale, che alla fine spezza il getto sottile in gocce; la larghezza dei tappi."
+      },
+      "sweet": {
+        "root": "Il trucco è la radice quadrata. L’acqua esce tanto più veloce quanto più sta in alto, ma solo con la radice quadrata dell’altezza. Quando la superficie scende il getto rallenta, e la superficie scende ancora più piano. Per questo la prima metà dell’acqua esce molto prima della seconda.",
+        "numbers": "All’exhibit, con il solo foro in basso: dopo 20 s l’acqua sta solo a metà altezza sopra il foro, ma il tubo è vuoto solo dopo 68 s. Metà dell’acqua non richiede metà del tempo, ma il 29 %; l’ultimo decimo richiede il 32 %. Con tutti e tre i fori aperti il tubo è sceso dopo 57 s, appena prima, perché i fori in alto restano presto all’asciutto.",
+        "jet": "Il getto invece si accorcia a ritmo costante: la sua gittata cresce con la radice quadrata della profondità, e proprio quella radice diminuisce in modo uniforme. All’inizio esce a 4,1 m/s, 7,5 litri al minuto, e ricade a 0,92 m dal tubo; a metà tempo, dopo 34 s, ricade a 0,46 m.",
+        "half": "La profondità sopra il foro scende con il quadrato del tempo che resta: metà è uscita dopo (1 − 1/√2) T, dopo il 29 % del tempo, qualunque sia la larghezza del tubo e del foro."
+      }
+    },
+    "checks": {
+      "cases": {
+        "vessel": {
+          "flow": {
+            "title": "Il primo getto",
+            "setting": "Il tubo della pagina: largo 8 cm, pieno fino a 90 cm; il foro in basso, a 5 cm, aperto, di 8 mm, μ = 0,61.",
+            "reads": "Torricelli: l’acqua esce dal foro a v = √(2gH). Attraverso il foro scorre μ·A_A·v, con la contrazione μ, circa 0,611 per un foro a spigolo vivo.",
+            "why": "Verifica la portata della pagina nel primo istante: 7,512 litri al minuto con 85 cm d’acqua sopra il foro. Un fattore 2 dimenticato sotto la radice o un’area del foro senza contrazione si noterebbe subito."
+          },
+          "drain_time": {
+            "title": "Finché il tubo è vuoto",
+            "setting": "Come sopra; calcolato passo dopo passo finché l’acqua arriva al foro in basso.",
+            "reads": "Un recipiente cilindrico con un foro sul fondo è vuoto dopo T = (A/A_A)·√(2H/g).",
+            "why": "Verifica i passi della pagina per tutto il minuto: 68,25 s. Si conta in passi di 5 ms, quindi con la precisione di un decimillesimo.",
+            "step": "La prima fonte calcola con l’area intera del foro A_A, la seconda la sostituisce con quella del getto contratto, μ·A_A. H è la profondità dell’acqua sopra il foro, che qui sta 5 cm sopra il fondo del tubo."
+          },
+          "half": {
+            "title": "Metà altezza",
+            "setting": "Come sopra; finché la profondità sopra il foro è scesa a metà, a 42,5 cm.",
+            "reads": "Il livello dell’acqua scende come h(t) = H·(1 − t/T)².",
+            "why": "Verifica il punto chiave della pagina: metà altezza è raggiunta dopo 19,99 s, dopo (1 − 1/√2) = 29 % dei 68,25 s. Misurato dentro il passo in cui avviene, con la precisione di un miliardesimo.",
+            "step": "Da h(t) = H·(1 − t/T)² = H/2 segue 1 − t/T = 1/√2. T è il tempo della seconda fonte, con la contrazione della terza."
+          },
+          "farthest": {
+            "title": "Il getto più lungo",
+            "setting": "Il tubo della pagina con tutti e tre i tappi tolti. Misurata dal fondo della vasca, la superficie sta a 110 cm e i fori a 25, 55 e 85 cm.",
+            "reads": "Un foro all’altezza h sotto una superficie all’altezza H lancia il getto a D = 2√(h(H − h)); più lontano, cioè H, da h = H/2.",
+            "why": "Verifica i getti della pagina, cercando su tutte le altezze di foro la gittata massima: 1,1 m da 55 cm sopra il fondo della vasca, proprio al foro di mezzo. Quelli in alto e in basso stanno alla stessa distanza sopra e sotto e arrivano entrambi a 0,92 m."
+          }
+        }
+      },
+      "symbols": {
+        "vessel_flow": "portata in uscita",
+        "vessel_mu": "coefficiente di efflusso, A_C/A_A",
+        "vessel_hole": "area del foro",
+        "vessel_speed": "velocità del getto al foro",
+        "vessel_head": "profondità dell’acqua sopra il foro all’inizio",
+        "vessel_area": "sezione del tubo",
+        "vessel_T": "tempo finché l’acqua sopra il foro è uscita",
+        "vessel_depth": "profondità dell’acqua sopra il foro",
+        "vessel_D": "gittata del getto sul fondo della vasca",
+        "vessel_orifice": "altezza del foro sopra il fondo della vasca",
+        "vessel_surface": "altezza della superficie sopra il fondo della vasca"
+      }
+    }
+  }
+}

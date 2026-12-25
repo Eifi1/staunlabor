@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "iondrive": {
+      "at": {
+        "ships": "Due navicelle uguali partono fianco a fianco nello spazio vuoto. Una ha un motore chimico, che brucia il suo propellente. L’altra ha un motore ionico: carica elettricamente gli atomi del gas xeno e li scaglia all’indietro con una tensione elevata. Gli atomi carichi si chiamano ioni.",
+        "page": "Massa, serbatoio e motore ionico sono quelli della sonda Dawn, partita nel 2007 verso Vesta e Cerere. Il motore chimico riceve altrettanto propellente. Lei avvia la gara e cambia tensione, potenza e masse."
+      },
+      "view_scene": "Due navicelle in gara; sotto, la spinta del motore ionico in fogli di carta",
+      "view_chart": "Grafico: velocità delle due navicelle nel corso dei giorni",
+      "view_trick": "Grafico: spinta in funzione della velocità di scarico a parità di potenza",
+      "scene": {
+        "day": "Giorno {{day}}",
+        "chemical": "Chimico",
+        "ion": "Ionico",
+        "lane": "{{v}} km/s · {{s}} mln km",
+        "unit": "mln km",
+        "sheets": "Spinta {{mn}} mN, come {{n}} fogli di carta"
+      },
+      "play": {
+        "title": "Avvii la gara",
+        "hint": "In quale giorno la navicella ionica raggiunge l’altra? Poi cambi la tensione.",
+        "caption": "La scala cresce con il percorso della navicella in testa, che perciò resta a destra. Il colore nella navicella mostra che cosa resta nel serbatoio. Un foglio è carta da ufficio A4 da 80 g/m² e pesa 5 g.",
+        "day": "Giorno",
+        "day_hint": "Dalla partenza. La gara dura almeno finché il serbatoio di xeno è vuoto.",
+        "voltage": "Tensione",
+        "voltage_hint": "Accelera gli ioni. Il motore di Dawn lavorava a 1100 V a piena spinta.",
+        "power": "Potenza elettrica",
+        "power_hint": "Viene da celle solari. Per il motore di Dawn 2325 W era il livello più alto.",
+        "xenon": "Propellente per navicella",
+        "xenon_hint": "Xeno per il motore ionico, altrettanti chilogrammi di propellente per quello chimico.",
+        "ship": "Navicella senza propellente",
+        "ship_hint": "Per Dawn 793 kg: 1218 kg al lancio meno 425 kg di xeno.",
+        "dawn": "Come Dawn",
+        "slow": "Getto lento",
+        "fast": "Getto veloce",
+        "thrust_tile": "Spinta",
+        "ion_tile": "Velocità di uno ione",
+        "exhaust_tile": "Velocità di scarico, media",
+        "beam_tile": "Corrente del fascio",
+        "flow_tile": "Xeno al giorno",
+        "burn_tile": "Serbatoio di xeno vuoto il giorno",
+        "level_tile": "Ugualmente veloci il giorno",
+        "end_tile": "Velocità a serbatoio vuoto",
+        "need_tile": "Necessario con motore chimico",
+        "status": {
+          "start": "Le due navicelle sono pronte. Il motore chimico spinge con {{chemical}} N, {{times}} volte i {{mn}} mN del motore ionico.",
+          "behind": "Il motore chimico è rimasto acceso solo {{min}} minuti. La sua navicella vola a {{chemical}} km/s ed è avanti di {{lead}} milioni di km. Quella ionica è a {{v}} km/s e accelera ancora.",
+          "faster": "La navicella ionica ora è più veloce, {{v}} contro {{chemical}} km/s. Ma è ancora indietro di {{lead}} milioni di km. Raggiunge l’altra verso il giorno {{day}}.",
+          "faster_empty": "Il serbatoio di xeno è vuoto. La navicella ionica prosegue a {{v}} km/s, più veloce dell’altra a {{chemical}} km/s. È ancora indietro di {{lead}} milioni di km e la raggiunge verso il giorno {{day}}.",
+          "ahead": "La navicella ionica è avanti di {{lead}} milioni di km, vola a {{v}} km/s e spinge ancora. Ha consumato {{kg}} kg di xeno.",
+          "over": "Il serbatoio di xeno è vuoto. Con {{v}} km/s la navicella ionica è {{times}} volte più veloce dell’altra. Per questa velocità il motore chimico avrebbe avuto bisogno di {{need}} t di propellente."
+        }
+      },
+      "chart": {
+        "axis_speed": "Velocità, km/s",
+        "axis_day": "Giorni dalla partenza",
+        "caught": "raggiunta",
+        "chemical": "chimico",
+        "ion": "ionico",
+        "caption": "Il motore chimico dà tutta la sua velocità il primo giorno. Quello ionico ne aggiunge un po’ ogni giorno, e sempre un po’ di più, perché la navicella si alleggerisce. Raggiunge l’altra solo molto dopo averne eguagliato la velocità."
+      },
+      "trick": {
+        "axis_thrust": "Spinta, mN",
+        "axis_exhaust": "Velocità di scarico, km/s",
+        "caption": "Sempre 2325 W, da 400 a 2500 V, in questo modello: più veloce è il getto, più debole è la spinta."
+      },
+      "sweet": {
+        "fast": "Una navicella si spinge via da ciò che getta all’indietro. Più veloce lo getta, più velocità guadagna da ogni chilogrammo. Il motore chimico getta a circa 3 km/s, quello ionico di Dawn a 31 km/s in media. Per questo la navicella ionica diventa dieci volte più veloce con altrettanto propellente. Nello spazio vuoto alla fine non conta quanto forte spinge un motore, ma quanto veloce getta.",
+        "weak": "La spinta è debole per lo stesso motivo. Un getto veloce costa molta energia, e qui questa viene da celle solari, non dal propellente. A parità di potenza un getto più veloce spinge perciò di meno: 114 mN a 500 V, 68 mN a 2500 V. Con 500 V la navicella ionica raggiunge l’altra già il giorno 311, ma arriva solo a 8,9 km/s. Con 2500 V ci vuole fino al giorno 538, ma alla fine sono 19,8 km/s.",
+        "earth": "Un motore ionico non può decollare dalla Terra: la sua spinta non regge nemmeno 10 grammi. Per i 489 N del motore chimico un fascio di ioni come questo richiederebbe circa 12 milioni di watt. Anche Dawn dovette prima essere portata nello spazio da un normale razzo."
+      },
+      "model": {
+        "intro": "Nel motore ogni atomo di xeno perde un elettrone e resta carico positivamente. Tra due griglie sottili c’è una tensione che trascina lo ione all’indietro. Un secondo fascio aggiunge di nuovo gli elettroni, altrimenti la navicella si caricherebbe e richiamerebbe gli ioni.",
+        "ion": "Ecco quanto è veloce uno ione caduto attraverso la tensione: tutta l’energia elettrica diventa moto. A 1100 V sono 40,2 km/s.",
+        "thrust": "La spinta è la massa degli ioni al secondo per la loro velocità. La corrente dice quanti sono gli ioni, ed è limitata dalla potenza. Il fattore γ toglie ciò che il fascio perde perché si allarga e perché alcuni ioni hanno carica doppia.",
+        "exhaust": "In questo modello circa un quinto dello xeno sfugge senza essere mai stato uno ione. Per la navicella conta perciò solo una velocità di scarico media di 30,7 km/s.",
+        "fitted": "Due numeri sono adattati: ε = 221 V e η = 0,796. Con essi tornano spinta e consumo del motore di Dawn al suo livello più alto, 92,7 mN e 3127 s nella tabella della NASA. Li prendiamo uguali ovunque, anche dove il motore non ha mai funzionato.",
+        "jet": "Lo stesso visto dal lato dell’energia: Pₛ è la potenza utile del getto, qui 1414 W. Corrente per tensione darebbe 1936 W; il resto non serve alla spinta, perché il fascio si allarga e un po’ di xeno esce lentamente. A parità di potenza utile, il doppio della velocità significa metà della forza.",
+        "rocket": "L’equazione del razzo dice quanta velocità ha guadagnato la navicella quando la sua massa è scesa da m₀ a m. La spinta non vi compare. Qui sono 13,2 km/s, con il motore chimico 1,31 km/s.",
+        "dawn": "Fino a giugno 2018 la vera Dawn aveva consumato circa 416 kg di xeno, cambiando così la sua velocità di quasi 11,5 km/s, sommando tutte le variazioni. Il motore funzionò per questo 51 250 ore, quasi sei anni. Con altrettanto xeno il nostro modello arriva a 12,8 km/s in 4,4 anni, perché ha sempre la piena potenza. Lontano dal Sole le celle solari danno meno. Per 11,5 km/s un motore chimico avrebbe avuto bisogno, in questo modello, di circa 33 tonnellate di propellente.",
+        "to_staging": "Che cosa chiede l’equazione del razzo al decollo dalla Terra lo mostra",
+        "to_lightsail": "Senza alcun propellente spinge"
+      },
+      "computed": {
+        "way": "Il consumo al secondo resta uguale, quindi la massa cala in modo uniforme. Dall’equazione del razzo segue allora il percorso in forma chiusa, senza piccoli passi di tempo. A serbatoio vuoto la navicella prosegue alla stessa velocità.",
+        "solved": "Il giorno in cui entrambe sono ugualmente veloci viene dall’equazione del razzo invertita: il giorno 196. Quello del sorpasso si cerca per dimezzamenti: il giorno 390. Le due navicelle sono allora a 44 milioni di chilometri. Il motore chimico è l’R-4D, che regolava l’assetto delle navicelle Apollo, con 489 N e un impulso specifico di 312 s, cioè 3,06 km/s.",
+        "left_out": "Manca il Sole. A Dawn la spinta serviva soprattutto per allontanarsene e per frenare presso Vesta e Cerere. Mancano anche i pannelli solari, che una navicella chimica non dovrebbe portare, il combustibile dei piccoli propulsori di manovra (idrazina per Dawn) e l’usura delle griglie. Il modello non verifica se un motore regge tanta corrente a 400 V o sopporta 2500 V."
+      },
+      "symbols": {
+        "vi": "velocità di uno ione",
+        "e": "carica di uno ione, una carica elementare",
+        "V": "tensione tra le griglie",
+        "M": "massa di un atomo di xeno",
+        "T": "spinta",
+        "gamma": "parte della spinta che resta, 0,958",
+        "I": "corrente degli ioni del fascio",
+        "P": "potenza elettrica del motore",
+        "eps": "costo per produrre gli ioni, 221 V",
+        "ve": "velocità di scarico media",
+        "eta": "parte dello xeno che esce come ioni, 0,796",
+        "Ps": "potenza utile del getto, T·vₑ/2",
+        "v": "velocità guadagnata",
+        "m0": "massa all’inizio, a serbatoio pieno",
+        "m": "massa nel momento",
+        "s": "percorso dalla partenza",
+        "t": "tempo dalla partenza",
+        "mdot": "massa consumata nel tempo"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "iondrive_vi": "velocità di uno ione",
+        "iondrive_e": "carica di uno ione, una carica elementare",
+        "iondrive_V": "tensione tra le griglie",
+        "iondrive_M": "massa di un atomo di xeno",
+        "iondrive_T": "spinta",
+        "iondrive_gamma": "parte della spinta che resta, 0,958",
+        "iondrive_I": "corrente degli ioni del fascio",
+        "iondrive_P": "potenza elettrica del motore",
+        "iondrive_eps": "costo per produrre gli ioni, 221 V",
+        "iondrive_v": "velocità guadagnata",
+        "iondrive_ve": "velocità di scarico media",
+        "iondrive_m0": "massa all’inizio, a serbatoio pieno",
+        "iondrive_mdot": "massa consumata nel tempo",
+        "iondrive_t": "tempo dalla partenza",
+        "iondrive_vc": "velocità della navicella chimica dopo l’accensione",
+        "iondrive_Isp": "impulso specifico del motore chimico",
+        "iondrive_g0": "gravità standard, 9,80665 m/s²",
+        "iondrive_m1": "massa a serbatoio vuoto"
+      },
+      "cases": {
+        "iondrive": {
+          "ion": {
+            "title": "Uno ione a 1100 V: 40,2 km/s",
+            "setting": "Il motore di Dawn a 1100 V.",
+            "reads": "La velocità di uno ione di xeno caduto attraverso la tensione.",
+            "why": "Da qui segue quanto è parsimonioso il motore. Il manuale scrive la stessa formula con costanti arrotondate, perciò i valori differiscono dello 0,04 %."
+          },
+          "nstar": {
+            "title": "Il motore di Dawn: 92,7 mN",
+            "setting": "1100 V e 2325 W, il livello più alto.",
+            "reads": "La spinta, confrontata con la tabella del motore.",
+            "why": "La corrente di 1,76 A è adattata, la formula della spinta no. Coglie il valore entro lo 0,5 %."
+          },
+          "xips": {
+            "title": "Un altro motore: 165 mN",
+            "setting": "1200 V e 3 A nel fascio; per questo al modello servono 4263 W.",
+            "reads": "La spinta, confrontata con quella del motore XIPS di satelliti per telecomunicazioni.",
+            "why": "Nel modello nulla è adattato a questo motore. Eppure la spinta coincide entro lo 0,5 %."
+          },
+          "leg": {
+            "title": "I primi 270 giorni di spinta di Dawn: 1,81 km/s",
+            "setting": "Dawn con 1218 kg alla partenza, 270 giorni a piena spinta.",
+            "reads": "La velocità guadagnata, confrontata con il volo. Il motore funzionò per 270 giorni, l’85 % della prima fase del volo.",
+            "why": "Qui il modello deve cogliere un volo reale. Anche il consumo torna: 70 kg nel modello, meno di 72 kg per Dawn."
+          },
+          "chemical": {
+            "title": "La stessa navicella, chimica: 1,31 km/s",
+            "setting": "1218 kg, di cui 425 kg di propellente, il primo giorno.",
+            "reads": "La velocità della navicella chimica dopo l’accensione.",
+            "why": "È la velocità con cui si misura la navicella ionica. Segue dall’equazione del razzo e dall’impulso specifico dell’R-4D."
+          },
+          "level": {
+            "title": "Ugualmente veloci il giorno 196",
+            "setting": "Entrambe le navicelle come Dawn, il giorno 196.",
+            "reads": "Il giorno in cui la navicella ionica è veloce quanto quella chimica.",
+            "why": "Da quel giorno la navicella ionica recupera. Nessuna fonte lo indica; lo ricaviamo dai due motori.",
+            "step": "L’equazione del razzo risolta per la massa consumata: per 1,31 km/s devono essere usciti 51 kg di xeno. A 0,26 kg al giorno ci vogliono 196 giorni."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "sorting": {
+      "at": {
+        "deck": "Venti carte numerate da 1 a 20 stanno in fila, mescolate. Quattro metodi ordinano lo stesso mazzo uno accanto all’altro, e ognuno può fare una sola cosa: confrontare due carte e sapere quale è la più grande. Si contano questi confronti.",
+        "methods": "Il bubble sort confronta sempre due vicine e le scambia se sono nell’ordine sbagliato. L’insertion sort sposta ogni carta a sinistra finché trova il suo posto, come le carte in mano. Il merge sort divide il mazzo a metà, ordina le due metà e le fonde. Il quicksort prende l’ultima carta come perno e mette davanti le più piccole.",
+        "guess": "Indovini prima di partire: quale metodo finisce per primo, e quanti confronti servono al più lento?"
+      },
+      "view_race": "Quattro riquadri con le stesse carte come barre, uno per metodo",
+      "view_trick": "Quanto rivela in media un confronto, rispetto al numero di carte",
+      "methods": {
+        "bubble": "Bubble sort",
+        "insertion": "Insertion sort",
+        "merge": "Merge sort",
+        "quick": "Quicksort"
+      },
+      "play": {
+        "title": "Quattro metodi, un mazzo",
+        "hint": "Ogni passo è un confronto, in tutti e quattro i riquadri insieme; a colori le due carte appena confrontate. «+1» fa un solo passo.",
+        "caption": "Ogni carta è una barra alta quanto il suo numero: sopra bubble sort e insertion sort, sotto merge sort e quicksort. Il numero a destra conta i confronti, ✓ vuol dire finito; a colori le ultime due carte confrontate, tutto a colori un riquadro ordinato.",
+        "order": "Mazzo",
+        "orders": {
+          "shuffled": "mescolato",
+          "sorted": "ordinato",
+          "reversed": "rovesciato"
+        },
+        "pace": "Ritmo",
+        "paces": {
+          "40": "Lento",
+          "15": "Medio",
+          "5": "Veloce"
+        },
+        "cards": "Carte nel mazzo",
+        "cards_hint": "Da 2 a 100. Un altro numero dà un nuovo mazzo dello stesso tipo.",
+        "again": "Ancora",
+        "new": "Mescola",
+        "step": "+1",
+        "bits": "Bit nell’ordine",
+        "orders_note": "{{orders}} ordini possibili",
+        "bound": "Minimo necessario per il mazzo peggiore",
+        "wrong": "Coppie nell’ordine sbagliato",
+        "mean": "{{method}} in media",
+        "worst": "al massimo {{most}}",
+        "status": {
+          "ready": "{{n}} carte, {{wrong}} coppie nell’ordine sbagliato. Pronti.",
+          "none": "Dopo {{k}} confronti nessun metodo ha ancora finito.",
+          "some": "Finiti dopo {{k}} confronti: {{done}}.",
+          "over": "Tutti finiti. Il più veloce è {{first}} con {{fewest}} confronti, il più lento {{last}} con {{most}}."
+        }
+      },
+      "many": {
+        "title": "Tante carte",
+        "hint": "Le medie su tutti gli ordini, fino a un miliardo di carte, e quanto durano a una certa velocità.",
+        "cards": "Carte",
+        "cards_hint": "Da 2 a un miliardo; tacche a 20 e a un milione.",
+        "speed": "Confronti",
+        "per_second": "al s",
+        "speed_hint": "A mano circa uno al secondo, un computer qualche cento milioni (entrambi ipotizzati).",
+        "status": "{{n}} carte a {{v}} confronti al secondo: il bubble sort impiega {{slow}}, il merge sort {{fast}}.",
+        "note": "{{q}} confronti, {{b}} bit ciascuno",
+        "bound": "Limite inferiore in media",
+        "bound_note": "log₂ n! = {{q}} confronti"
+      },
+      "units": {
+        "us": "µs",
+        "ms": "ms",
+        "s": "s",
+        "min": "min",
+        "h": "h",
+        "d": "giorni",
+        "y": "anni"
+      },
+      "trick": {
+        "axis_cards": "carte",
+        "axis_bits": "bit per confronto",
+        "caption": "Quanto rivela in media un confronto, log₂ n! diviso per il numero medio di confronti, da 2 carte a un miliardo; tratteggiato un bit intero."
+      },
+      "sweet": {
+        "trick": "Ogni confronto è una domanda a cui si risponde sì o no e rivela al massimo un bit. Venti carte possono stare in 20! = 2,43·10¹⁸ ordini; per distinguerli servono log₂ 20! = 61,1 bit, quindi in media almeno 61,1 confronti e 62 per il mazzo peggiore. È veloce chi fa domande la cui risposta resta aperta.",
+        "numbers": "Il merge sort confronta le prime carte di due metà ordinate, e la risposta è quasi sempre aperta: 0,96 bit per confronto con 20 carte, 0,99 con un milione. Il bubble sort confronta di continuo vicine già in ordine, e ogni scambio ripara solo una delle 95 coppie sbagliate che ci sono in media: 0,34 bit con 20 carte, 0,000037 con un milione. L’insertion sort rivela 0,55 e scende anch’esso verso zero; il quicksort scende verso 1/(2 ln 2) = 0,72 per moltissime carte."
+      },
+      "model": {
+        "intro": "Si contano solo i confronti tra due carte; scambiare e spostare qui non costano nulla. Ogni metodo è scritto come lo dà in pseudocodice la Wikipedia inglese.",
+        "bound": "Un mazzo di n carte diverse può stare in n! ordini, e ogni confronto ha solo due risposte: dopo C confronti si distinguono al massimo 2^C casi. Il mazzo peggiore richiede quindi almeno ⌈log₂ n!⌉ confronti, e i mazzi in media almeno log₂ n! (Wikipedia inglese, «Comparison sort»).",
+        "bound_numbers": "Venti carte: 20! = 2,43·10¹⁸ ordini, 61,1 bit, quindi 62 confronti per il mazzo peggiore. Un singolo mazzo può essere fortunato: il merge sort ordina il primo mazzo della pagina con 61.",
+        "stirling": "Per tante carte la formula di Stirling conta i bit: circa n·log₂ n, meno n·log₂ e.",
+        "stirling_numbers": "Per un milione di carte almeno 18 488 885 confronti, come nella tabella della Wikipedia inglese. Fino a 1000 carte la pagina somma i logaritmi; oltre, prende la serie di Stirling.",
+        "bubble": "Bubble sort: su un mazzo rovesciato confronta e scambia ogni coppia, n(n − 1)/2 volte, e nessuna istruzione gira più spesso (Wikipedia tedesca, «Bubblesort»). Ogni scambio ripara esattamente una coppia nell’ordine sbagliato; in media ce ne sono n(n − 1)/4.",
+        "bubble_mean": "Ogni passata toglie a ogni carta una più grande dalla sua sinistra. Servono quindi tante passate quante il massimo di carte più grandi che una carta ha a sinistra, più una senza scambi; rispetto a n(n − 1)/2 il bubble sort risparmia solo gli ultimi D(D − 1)/2 confronti. I conteggi a sinistra delle carte sono indipendenti e uniformi, e da essi segue D (derivato).",
+        "bubble_numbers": "Venti carte: al massimo 190, in media 181,0 confronti e 95 scambi. Il primo mazzo della pagina li richiede tutti e 190: il 2 sta in fondo, con 18 carte più grandi alla sua sinistra, e avanza di un solo posto per passata.",
+        "insertion": "Insertion sort: ogni coppia nell’ordine sbagliato costa uno scambio, I in tutto, e ogni carta fa una domanda in più, tranne se arriva fino all’inizio perché è la più piccola finora (L carte). In media n(n − 1)/4 + n − H_n confronti (derivato; gli scambi medi dalla Wikipedia tedesca).",
+        "insertion_numbers": "Venti carte: in media 111,4 confronti, al massimo 190. Il primo mazzo: 88 coppie sbagliate, 19 carte da inserire, solo l’1 arriva all’inizio, quindi 88 + 19 − 1 = 106.",
+        "merge": "Merge sort: due metà ordinate si fondono confrontando le loro prime carte e prendendo la più piccola; quando una metà è esaurita, il resto segue senza domande. Al massimo n·l − 2^l + 1 confronti (Wikipedia tedesca, «Mergesort»); in media fondere a e b carte costa a + b meno le carte che restano alla fine (derivato).",
+        "merge_numbers": "Venti carte: al massimo 69, in media 63,5. Sedici: in media 45,689, come nella tabella della Wikipedia tedesca.",
+        "quick": "Quicksort: ogni partizione confronta tutte le carte di un tratto con l’ultima, n − 1 confronti, e il perno finisce in un posto a caso. Ne viene la ricorrenza della Wikipedia inglese; risolta, 2(n + 1)·H_n − 4n, per moltissime carte circa 2n·ln n = 1,39·n·log₂ n.",
+        "quick_numbers": "Venti carte: in media 71,1. Su un mazzo già ordinato il perno è ogni volta il più grande: 19 + 18 + … + 1 = 190 confronti. Ordinato, bubble sort e insertion sort ne richiedono 19 ciascuno, il merge sort 40."
+      },
+      "computed": {
+        "system": "I quattro metodi avanzano passo per passo sul mazzo della pagina: ogni confronto, ogni scambio e ogni carta spostata. La gara li mostra allo stesso passo, un confronto per riquadro e passo; le medie su tutti gli ordini sono formule e somme.",
+        "time": "Quanto dura: il numero medio di confronti diviso per i confronti al secondo.",
+        "bits": "Quanto rivela in media un confronto: i bit dell’ordine divisi per il numero medio di confronti.",
+        "solved": "Nessun passo di tempo e nessuna equazione differenziale, solo passi e somme. Un milione di carte a cento milioni di confronti al secondo: bubble sort 83,3 minuti, insertion sort 41,7, merge sort 0,187 secondi, quicksort 0,248. A mano, un confronto al secondo: venti carte richiedono 3,0 minuti col bubble sort, 64 secondi col merge sort; un milione, 15 844 anni col bubble sort, 216 giorni col merge sort.",
+        "deck": "Il mazzo si mescola secondo Fisher e Yates, con numeri casuali da Mulberry32 e un seme. Il primo mazzo della pagina viene dal 1945, l’anno in cui John von Neumann inventò il merge sort (Wikipedia inglese, «Merge sort»); «Mescola» prende il seme successivo.",
+        "left_out": "Lasciato fuori: ordinare senza confronti, per esempio mettendo le carte in caselle secondo il loro numero, che il limite non vincola; quanto costano gli scambi, la memoria e le cache di un computer; carte uguali; altri perni e la partizione di Hoare; i metodi misti in uso oggi (Timsort, introsort)."
+      },
+      "symbols": {
+        "n": "numero di carte",
+        "C": "numero di confronti",
+        "Cbar": "numero medio di confronti su tutti gli ordini",
+        "Cmax": "confronti per il mazzo peggiore",
+        "e": "numero di Eulero",
+        "S": "numero medio di scambi",
+        "D": "passate risparmiate dal bubble sort",
+        "d": "indice delle passate risparmiate",
+        "P": "probabilità su tutti gli ordini",
+        "I": "coppie nell’ordine sbagliato",
+        "L": "carte che arrivano fino all’inizio",
+        "H": "numero armonico, 1 + 1/2 + … + 1/n",
+        "l": "livelli di divisione, ⌈log₂ n⌉",
+        "M": "confronti medi di una fusione",
+        "ab": "carte delle due metà",
+        "i": "carte a sinistra del perno",
+        "t": "durata",
+        "v": "confronti al secondo",
+        "b": "bit per confronto"
+      }
+    },
+    "checks": {
+      "cases": {
+        "sorting": {
+          "reversed": {
+            "title": "Venti rovesciate: bubble sort 190",
+            "setting": "Venti carte messe al contrario, col bubble sort.",
+            "reads": "Wikipedia tedesca: sulla lista ordinata al contrario il bubble sort fa n·(n − 1)/2 scambi, e poiché scambia solo coppie confrontate prima, almeno altrettanti confronti; nessuna istruzione può girare più di ½(n² − n) volte.",
+            "why": "Verifica i confronti contati dalla pagina con la formula: 20·19/2 = 190; ogni passata scambia tutto ciò che confronta."
+          },
+          "sorted": {
+            "title": "Venti ordinate: quicksort 190",
+            "setting": "Venti carte già ordinate, col quicksort.",
+            "reads": "Wikipedia inglese: la partizione di Lomuto prende l’ultimo elemento come perno, e su una lista già in ordine la partizione diventa la peggiore possibile, O(n²). Una partizione di n elementi fa n − 1 confronti; nel caso più sbilanciato lascia parti di 0 e n − 1 elementi.",
+            "why": "Verifica il quicksort della pagina sul suo mazzo peggiore: 19 + 18 + … + 1 = 190, quanti il bubble sort sul mazzo rovesciato.",
+            "step": "Nessuna fonte dà il numero. Su un mazzo ordinato l’ultima carta di ogni tratto è la più grande: la partizione confronta tutte le altre con essa, n − 1 confronti, e lascia un tratto di n − 1 carte. In tutto (n − 1) + (n − 2) + … + 1 = n(n − 1)/2."
+          },
+          "merge_mean": {
+            "title": "Sedici carte: merge sort 45,689 in media",
+            "setting": "Sedici carte, il merge sort in media su tutti gli ordini.",
+            "reads": "Wikipedia tedesca: fondere due successioni ordinate della stessa lunghezza l₀ richiede in media 2·l₀²/(l₀ + 1) confronti; la sua tabella dà per un merge sort completo di 16 elementi 45,689 in media e 49 al massimo.",
+            "why": "Verifica la media della pagina, sommata livello per livello su tutte le fusioni, con la formula della fonte in frazioni: 2·(2·(2·1 + 8/3) + 32/5) + 128/9 = 45,68889, il 45,689 della tabella."
+          },
+          "quick_mean": {
+            "title": "Venti carte: quicksort 71,105066 in media",
+            "setting": "Venti carte, il quicksort in media su tutti gli ordini.",
+            "reads": "Wikipedia inglese: la partizione fa n − 1 confronti e il perno cade in un posto a caso, quindi C(n) = n − 1 + (2/n)·Σ C(i), i da 0 a n − 1; risolta, C(n) ≈ 2n ln n ≈ 1,39·n·log₂ n.",
+            "why": "Verifica la formula chiusa della pagina, 2(n + 1)·H_n − 4n, con la ricorrenza della fonte, venti passi in frazioni: 71,105066."
+          },
+          "twenty": {
+            "title": "Venti carte: almeno 62",
+            "setting": "Le venti carte della pagina.",
+            "reads": "Wikipedia inglese: un metodo che finisce sempre dopo al massimo f(n) passi non può distinguere più di 2^f(n) casi, quindi 2^f(n) ≥ n!, cioè f(n) ≥ log₂(n!); la sua tabella dà ⌈log₂(n!)⌉ = 62 per 20 elementi.",
+            "why": "Verifica il limite inferiore della pagina in numeri interi: 20! = 2 432 902 008 176 640 000 sta tra 2⁶¹ e 2⁶², quindi 62."
+          },
+          "million": {
+            "title": "Un milione di carte: almeno 18 488 885",
+            "setting": "Tante carte: un milione.",
+            "reads": "Wikipedia inglese, la stessa tabella: per n = 1 000 000, ⌈log₂(n!)⌉ = 18 488 885, ben approssimato da n·log₂ n − n/ln 2.",
+            "why": "Verifica la serie di Stirling, che la pagina usa da 1001 carte in su, con la tabella: lo stesso numero intero."
+          }
+        }
+      },
+      "symbols": {
+        "sorting_n": "numero di carte",
+        "sorting_Cmax": "confronti per il mazzo peggiore",
+        "sorting_C": "numero di confronti",
+        "sorting_V": "confronti medi per fondere due successioni",
+        "sorting_l0": "lunghezza di ciascuna delle due successioni",
+        "sorting_S": "confronti medi di un merge sort completo",
+        "sorting_Cn": "confronti medi del quicksort per n carte",
+        "sorting_i": "carte a sinistra del perno",
+        "sorting_f": "confronti dopo i quali un metodo ha di sicuro finito"
+      }
+    }
+  }
+}

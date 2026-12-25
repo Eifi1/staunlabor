@@ -1,0 +1,202 @@
+{
+  "experiments": {
+    "fourcolours": {
+      "at": {
+        "map": "Sul tavolo c’è una carta bianca della Svizzera con i suoi 26 cantoni. Colori ogni cantone. Due cantoni con un confine in comune non possono avere lo stesso colore, e bisogna cavarsela con meno colori possibile.",
+        "page": "Qui colora Lei, oppure la pagina colora per Lei. Senza accortezza non le bastano quattro colori: resta un cantone per il quale nessun colore è libero. Oltre alla Svizzera ci sono due piccole carte su cui ragionare e quante carte a caso si vogliono.",
+        "history": "La domanda è antica. Nel 1852 Francis Guthrie colorò una carta delle contee inglesi, se la cavò con quattro colori e chiese se fosse sempre così. La risposta si fece attendere fino al 1976. Lo stesso problema si nasconde nei calendari d’esame: due esami che deve sostenere la stessa persona non possono svolgersi insieme. Lì però quattro turni non sempre bastano."
+      },
+      "view_map": "Carta di cui Lei colora i paesi",
+      "view_schwyz": "Svitto al centro e attorno i suoi sette vicini in tre colori",
+      "view_before": "Barre per ogni cantone in due ordini: quanti dei suoi vicini sono già colorati",
+      "country_painted": "{{name}}, colore {{colour}}",
+      "country_white": "{{name}}, non ancora colorato",
+      "country": "Paese {{n}}",
+      "cantons": {
+        "ZH": "Zurigo",
+        "BE": "Berna",
+        "LU": "Lucerna",
+        "UR": "Uri",
+        "SZ": "Svitto",
+        "OW": "Obvaldo",
+        "NW": "Nidvaldo",
+        "GL": "Glarona",
+        "ZG": "Zugo",
+        "FR": "Friburgo",
+        "SO": "Soletta",
+        "BS": "Basilea Città",
+        "BL": "Basilea Campagna",
+        "SH": "Sciaffusa",
+        "AR": "Appenzello Esterno",
+        "AI": "Appenzello Interno",
+        "SG": "San Gallo",
+        "GR": "Grigioni",
+        "AG": "Argovia",
+        "TG": "Turgovia",
+        "TI": "Ticino",
+        "VD": "Vaud",
+        "VS": "Vallese",
+        "NE": "Neuchâtel",
+        "GE": "Ginevra",
+        "JU": "Giura"
+      },
+      "before": {
+        "listed": "Nell’ordine della Costituzione federale",
+        "peeled": "In un ordine accorto"
+      },
+      "play": {
+        "title": "La carta",
+        "hint": "Scelga un colore e tocchi i paesi. Un secondo tocco con lo stesso colore lo toglie. Sulla carta della Svizzera i paesi sono i cantoni.",
+        "paint": "Far colorare",
+        "wipe": "Cancellare la carta",
+        "another": "Sorteggiare un’altra carta",
+        "map": "Carta",
+        "maps": {
+          "swiss": "Svizzera",
+          "ring": "Anello",
+          "twelve": "Dodici paesi",
+          "drawn": "A caso"
+        },
+        "captions": {
+          "swiss": "I 26 cantoni, composti di esagoni e senza exclavi. I cantoni piccoli sono disegnati più grandi di quanto siano. Confini secondo l’Ufficio federale di topografia swisstopo.",
+          "ring": "Un paese al centro e cinque attorno.",
+          "twelve": "Dodici paesi, il dodicesimo attorno a tutti gli altri. Ciascuno ha esattamente cinque vicini.",
+          "drawn": "Paesi inventati, cresciuti da caselle scelte a caso."
+        },
+        "brushes": "Colore del pennello",
+        "brush": "Colore {{k}}",
+        "way": "Come colora la pagina",
+        "ways": {
+          "listed": "Uno dopo l’altro",
+          "unlucky": "In un ordine sfavorevole",
+          "peeled": "In un ordine accorto",
+          "search": "Tornando sui propri passi"
+        },
+        "way_hints": {
+          "listed": "Paese per paese secondo il numero, i cantoni come nella Costituzione federale. Ciascuno riceve il primo colore che nessun vicino ha. Non si torna indietro.",
+          "unlucky": "La stessa regola, ma nel peggiore di 300 ordini sorteggiati.",
+          "peeled": "La stessa regola. Prima la pagina toglie più volte dalla carta il paese con meno vicini. Poi colora a ritroso.",
+          "search": "Se nessun colore va più bene, la pagina annulla l’ultimo paese e vi prova il seguente. Alla fine la carta è colorata, oppure tutte le vie sono state provate."
+        },
+        "colours": "Colori a disposizione",
+        "countries": "Paesi",
+        "net": "Mostrare la rete",
+        "net_hint": "Un punto per ogni paese, una linea per ogni confine comune",
+        "borders": "Coppie di vicini",
+        "borders_note": "tra {{n}} paesi",
+        "most": "Più vicini",
+        "most_others": "{{a}} (+{{n}})",
+        "used": "Colori",
+        "used_note": "sulla carta",
+        "possible": "Modi di colorare questa carta senza errori con {{colours}} colori: {{ways}}.",
+        "status": {
+          "start": "Non c’è ancora niente di colorato.",
+          "clash": "Lo stesso colore ai due lati di un confine: {{a}} e {{b}}.",
+          "clashes": "Lo stesso colore ai due lati di {{n}} confini, per esempio: {{a}} e {{b}}.",
+          "going": "Colorati: {{n}} su {{all}}. Colori: {{k}}.",
+          "back": "Colorati: {{n}} su {{all}}. Annullati: {{back}}.",
+          "stuck": "Bloccato a {{a}}: i vicini hanno già tutti e {{colours}} i colori. Colorati: {{n}}.",
+          "failed": "Provate tutte le vie: con {{colours}} colori questa carta non si può fare.",
+          "done": "Fatto: {{all}} paesi, {{k}} colori, nessun vicino uguale.",
+          "fewer": "Si può anche con meno colori.",
+          "fewest": "Con meno colori questa carta non si può fare."
+        }
+      },
+      "model": {
+        "intro": "Per colorare, di una carta conta solo chi confina con chi. Metta un punto in ogni paese e unisca i vicini attraverso il loro confine. Nasce così una rete le cui linee non hanno bisogno di incrociarsi. Due paesi che si toccano solo in un punto non valgono come vicini.",
+        "rule": "La regola: i vicini ricevono colori diversi.",
+        "ring": "È il numero di modi in cui si può colorare un anello di m paesi con k colori. Con sette paesi e due colori è zero, come per ogni numero dispari. Un anello dispari ha quindi bisogno di tre colori, e un paese al suo centro che li tocca tutti, di un quarto.",
+        "exclaves": "Un paese deve essere di un solo pezzo, altrimenti quattro colori non sempre bastano. La carta della Svizzera di questa pagina tralascia perciò tutte le exclavi. Così si perde un confine: Obvaldo e Uri si toccano solo a Engelberg. I confini dentro un lago contano. Il più corto è quello tra Giura e Neuchâtel, circa 260 metri.",
+        "euler": "La formula di Eulero per una rete senza incroci, di un solo pezzo e con almeno tre paesi. Ogni area ha almeno tre linee sul bordo, e ogni linea ha due lati. Perciò un paese ha in media meno di sei vicini.",
+        "six_five": "C’è quindi sempre un paese con al massimo cinque vicini. Lo tolga, e per il resto vale lo stesso. Colorando poi a ritroso, ogni paese incontra al massimo cinque vicini colorati, e sei colori bastano. Percy Heawood mostrò nel 1890 che ne bastano anche cinque: se cinque vicini hanno cinque colori, in una parte della carta si possono scambiare due colori in modo che uno si liberi.",
+        "four": "Per quattro questo ragionamento non basta, perché ci sono carte in cui ogni paese ha cinque vicini, come quella dei dodici paesi. Nel 1879 Alfred Kempe credette di avere una dimostrazione anche per quattro. Undici anni dopo Heawood vi trovò un errore. Solo nel 1976 Kenneth Appel e Wolfgang Haken dimostrarono che quattro bastano sempre: il loro computer controllò una per una ben più di mille carte parziali. Una dimostrazione successiva se la cava con 633. Anche questa ha bisogno del computer."
+      },
+      "computed": {
+        "maps": "Ogni carta sta su un foglio di 23 per 17 esagoni. Due paesi sono vicini se due dei loro esagoni hanno un lato in comune. I paesi a caso crescono ciascuno da una casella sorteggiata finché il foglio è pieno. Così ognuno resta di un solo pezzo.",
+        "greedy": "La regola senza tornare indietro: sempre il primo colore che nessun vicino colorato ha. Il suo numero supera al massimo di uno il numero dei vicini colorati.",
+        "orders": "Conta l’ordine. Per la carta della Svizzera la regola richiede cinque colori nell’ordine della Costituzione e sei in quello sfavorevole. Lì non ne richiede mai sette, come mostra una ricerca completa nei test della pagina. Nell’ordine accorto sono quattro. Con i dodici paesi non aiuta nemmeno questo: lì la regola ne richiede cinque.",
+        "search": "Tornando indietro ne bastano quattro anche lì. La ricerca apre un nuovo colore solo quando tutti i precedenti sono sulla carta, perché scambiando i colori l’immagine in fondo è la stessa. Provate tutte le vie, è dimostrato che i colori non bastano. Con tre colori la Svizzera fallisce già al sesto cantone, Obvaldo: i suoi vicini Berna, Lucerna e Nidvaldo li hanno tutti e tre.",
+        "count": "Per contare, la pagina va da ovest a est. Dei paesi colorati ricorda solo quelli con vicini da colorare, e di questi solo quali sono dello stesso colore. Un nuovo paese prende uno dei g colori presenti lì che nessun vicino ha, oppure uno dei k − g restanti. Per la Svizzera risultano 6 314 112 modi con quattro colori e nessuno con tre.",
+        "left_out": "Tralasciati: i paesi di più pezzi, per i quali quattro colori non sempre bastano, il mare, che qui non è un paese, e le carte su altre superfici. Su un salvagente una carta può aver bisogno di sette colori."
+      },
+      "symbols": {
+        "uv": "due paesi",
+        "f": "numero del colore di un paese",
+        "sim": "hanno un confine in comune",
+        "m": "numero di paesi nell’anello",
+        "k": "numero di colori a disposizione",
+        "Pm": "numero di modi di colorare l’anello",
+        "n": "numero di paesi",
+        "e": "numero di coppie di vicini, di linee della rete",
+        "a": "numero di aree fra le linee, compresa quella esterna",
+        "d": "vicini di un paese in media",
+        "vi": "il paese a cui tocca per i-esimo",
+        "b": "numero dei suoi vicini già colorati",
+        "W": "numero di modi fin qui, prima e dopo il nuovo paese",
+        "g": "numero di colori sui paesi che hanno ancora vicini da colorare"
+      },
+      "sweet": {
+        "three": "Tre colori sono troppo pochi per la Svizzera. Lo mostra un anello: attorno a Svitto ci sono sette cantoni, e ciascuno confina con il successivo. Due colori alternati con sette non tornano, l’anello ne richiede un terzo. Svitto li tocca tutti e sette e ha bisogno del quarto.",
+        "schwyz_caption": "Svitto (SZ) e i suoi sette vicini, schematico.",
+        "order": "Che quattro bastino è questione di ordine. In quello della Costituzione federale l’Argovia viene per diciannovesima. Sei dei suoi vicini sono allora colorati, in quattro colori, e ne serve un quinto. Nell’ordine accorto nessun cantone incontra più di tre vicini colorati. Di quattro colori ne resta quindi sempre uno libero.",
+        "before_caption": "Altezza della barra: vicini già colorati. Fino alla linea tratteggiata, a tre, uno dei quattro colori è libero di sicuro; sopra, solo con fortuna.",
+        "every": "Su ogni carta i cui paesi siano di un solo pezzo c’è un ordine in cui nessun paese incontra più di cinque vicini colorati. Così sei colori bastano sempre, e con un accorgimento anche cinque. Che quattro bastino sempre è stato dimostrato nel 1976 con il computer."
+      }
+    },
+    "checks": {
+      "cases": {
+        "fourcolours": {
+          "ring": {
+            "title": "Cinque attorno: 120 modi",
+            "setting": "Carta «Anello», quattro colori, tornando sui propri passi.",
+            "reads": "Un paese e cinque attorno: 4 · ((4 − 2)⁵ − (4 − 2)) = 4 · 30 = 120 modi (Wikipedia).",
+            "why": "Verifica il conteggio dei modi su un caso che si può calcolare a mano."
+          },
+          "twelve": {
+            "title": "Dodici paesi: 240 modi",
+            "setting": "Carta «Dodici paesi», quattro colori, tornando sui propri passi.",
+            "reads": "La rete di questa carta è quella di un icosaedro. Con quattro colori ci sono 240 modi (OEIS A218514).",
+            "why": "Verifica il conteggio su una carta in cui ogni paese ha cinque vicini."
+          },
+          "edges": {
+            "title": "Non più di 30 confini",
+            "setting": "Carta «Dodici paesi», in un ordine accorto, sei colori.",
+            "reads": "Con dodici paesi sono possibili al massimo 3 · 12 − 6 = 30 coppie di vicini (Wikipedia). Questa carta le raggiunge.",
+            "why": "Verifica che la pagina trovi i vicini giusti sugli esagoni.",
+            "step": "La fonte indica un limite superiore. Si raggiunge quando ogni area della rete ha esattamente tre linee sul bordo, e questa carta è fatta così."
+          },
+          "schwyz": {
+            "title": "La Svizzera ne richiede quattro",
+            "setting": "Carta «Svizzera», quattro colori, tornando sui propri passi.",
+            "reads": "Un paese con un anello di vicini in numero dispari ha bisogno di quattro colori (Wikipedia, sull’esempio del Nevada). Svitto ha sette vicini (Wikipedia).",
+            "why": "Verifica che con tre colori non resti alcun modo e con quattro almeno uno.",
+            "step": "I sette vicini confinano tra loro in cerchio: Zurigo, San Gallo, Glarona, Uri, Nidvaldo, Lucerna, Zugo e di nuovo Zurigo. Sette è dispari, quindi servono almeno quattro colori, e nessuna carta ne richiede più di quattro."
+          },
+          "bern": {
+            "title": "Berna ha undici vicini",
+            "setting": "Carta «Svizzera», cinque colori, uno dopo l’altro.",
+            "reads": "Il Canton Berna confina con 3 cantoni a nord, 3 a ovest, 4 a est e 1 a sud, in tutto 11 (Wikipedia).",
+            "why": "Verifica la carta disegnata sul cantone con più vicini."
+          },
+          "peeled": {
+            "title": "Tre vicini, quindi quattro colori",
+            "setting": "Carta «Svizzera», in un ordine accorto, sette colori a disposizione.",
+            "reads": "Se nessun paese incontra più di d vicini colorati, la regola richiede al massimo d + 1 colori (Wikipedia). Nell’ordine accorto d = 3.",
+            "why": "Verifica che, su sette colori a disposizione, la pagina ne usi solo quattro.",
+            "step": "La fonte indica un limite superiore: al massimo quattro. Non sono meno, perché per la Svizzera tre colori non bastano in nessun caso."
+          }
+        }
+      },
+      "symbols": {
+        "fourcolours_P": "numero di modi di colorare la carta con k colori",
+        "fourcolours_k": "numero di colori",
+        "fourcolours_e": "numero di coppie di vicini",
+        "fourcolours_n": "numero di paesi",
+        "fourcolours_chi": "minimo numero di colori che basta",
+        "fourcolours_dB": "vicini del Canton Berna",
+        "fourcolours_d": "massimo numero di vicini già colorati",
+        "fourcolours_F": "colori che la regola richiede"
+      }
+    }
+  }
+}

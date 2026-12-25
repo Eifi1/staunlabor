@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "copies": {
+      "at": {
+        "tube": "In einem Röhrchen ist ein einziges Stück DNA: ein Doppelstrang, der irgendwo die gesuchte Stelle enthält. Dazu kommen kurze Startstücke, die nur an die beiden Enden dieser Stelle passen, Baustoff und ein Enzym, das kopiert. Dann wird aufgewärmt und abgekühlt, Runde um Runde.",
+        "play": "Starten Sie, und sehen Sie der ersten Runde zu: Bei 95 °C trennen sich die beiden Stränge, bei 60 °C setzen sich die Startstücke an, bei 72 °C entsteht zu jedem Strang der fehlende zweite. Springen Sie danach mit «+10» weiter, bis das Röhrchen leuchtet.",
+        "real": "Das ist die Polymerase-Kettenreaktion, kurz PCR. Die Idee kam Kary Mullis 1983, an einem Freitagabend am Steuer. Er hielt an und rechnete nach: Zehnmal verdoppeln gibt rund tausend, zwanzigmal eine Million, dreissigmal eine Milliarde."
+      },
+      "view_tube": "Die Stränge der DNA in der laufenden Runde und das Röhrchen, das dunkel ist oder leuchtet",
+      "view_curve": "Die Zahl der Kopien über den Runden, jeder Schritt nach oben tausendmal so viel",
+      "view_starts": "Das Licht von sieben Röhrchen über den Runden, am Anfang mit einem bis zu einer Million Stücken",
+      "view_dilution": "Die Runde, in der das Licht angeht, für sechs Lösungen, jede zehnmal so stark wie die vorige, gemessen und gerechnet",
+      "scene": {
+        "begin": "Vor der ersten Runde",
+        "rest": "Nach Runde {{n}}",
+        "heat": "Runde {{n}}, 95 °C: Die Stränge trennen sich",
+        "cool": "Runde {{n}}, 60 °C: Startstücke setzen sich an",
+        "copy": "Runde {{n}}, 72 °C: Neue Stränge entstehen",
+        "copies": "Kopien: {{copies}}",
+        "dark": "dunkel",
+        "lit": "leuchtet",
+        "original": "vom Anfang",
+        "long": "Kopie, zu lang",
+        "wanted": "gesuchte Länge",
+        "drawn": "im Bild: {{k}}"
+      },
+      "chart": {
+        "axis_copies": "Kopien",
+        "axis_rounds": "Runden",
+        "light": "ab hier sieht das Gerät das Licht",
+        "caption": "Jeder Schritt an der linken Achse ist tausendmal so viel. Kräftig: Ihr Röhrchen bis jetzt; dünn: wie es weitergeht. Gestrichelt: dasselbe, wenn die Startstücke nie ausgingen. Gepunktet: die Zahl, die das Gerät braucht, und die Runde, in der sie erreicht ist."
+      },
+      "starts": {
+        "axis_light": "Licht",
+        "at_start": "Stücke am Anfang",
+        "shift": "{{rounds}} Runden"
+      },
+      "dilution": {
+        "axis_round": "Runde, in der das Licht angeht",
+        "axis_start": "Stücke am Anfang, verglichen mit der dünnsten Lösung"
+      },
+      "play": {
+        "title": "Eine Runde nach der anderen",
+        "hint": "Lassen Sie die Runden laufen, oder springen Sie mit «+1 Runde» und «+10» ans Ende einer der nächsten. Stellen Sie auch ein, mit wie vielen Stücken es beginnt und wie gut das Kopieren gelingt.",
+        "one": "+1 Runde",
+        "ten": "+10",
+        "start": "Stücke am Anfang N₀",
+        "start_hint": "So viele Stücke DNA mit der gesuchten Stelle sind vor der ersten Runde im Röhrchen.",
+        "efficiency": "Kopiert pro Runde e",
+        "efficiency_hint": "Dieser Anteil der Stücke wird in einer Runde kopiert, solange es genug Startstücke gibt. Bei 100 % verdoppelt sich ihre Zahl; darunter sind alle Zahlen Mittelwerte. Im Labor sollten es mindestens 90 % sein. Die Marke: 95.1 %, gemessen an einem Gerät.",
+        "rounds": "Runden n",
+        "rounds_hint": "So viele Runden sind gelaufen. Üblich sind im Labor 20 bis 40; hier ist nach 60 Schluss.",
+        "caption": "Das Bild folgt einem Stück vom Anfang: solange es höchstens 16 sind, allem, was aus ihm wird; danach 16 davon, im richtigen Verhältnis. Farbig hinterlegt: die gesuchte Stelle. Gepunktet: Hier geht der Strang noch weit über das Bild hinaus. Kurz und dick: die Startstücke. Eine Runde dauert im Bild 4 Sekunden. Wie hell das Röhrchen leuchtet, ist nur ungefähr gezeichnet.",
+        "growth_tile": "Nächste Runde bringt",
+        "short_tile": "Haben die gesuchte Länge",
+        "light_tile": "Runden bis zum Licht",
+        "tenfold_tile": "Bei zehnmal weniger: Runden mehr",
+        "used_tile": "Startstücke verbraucht",
+        "minutes_tile": "Zeit im Gerät, ohne Aufwärmen",
+        "speeds": {
+          "1": "Einfach",
+          "10": "Zehnfach"
+        },
+        "status": {
+          "begin": "Noch ist nichts kopiert. Das Licht geht in Runde {{light}} an.",
+          "dark": "Nach Runde {{n}}, Kopien: {{copies}}. Das Gerät sieht noch nichts; das Licht geht in Runde {{light}} an.",
+          "lit": "Nach Runde {{n}}, Kopien: {{copies}}. Das Licht ging in Runde {{light}} an.",
+          "spent": "Nach Runde {{n}}, Kopien: {{copies}}. Die Startstücke sind so gut wie aufgebraucht, viel mehr Kopien werden es nicht."
+        }
+      },
+      "model": {
+        "intro": "DNA besteht aus zwei Strängen, und jeder legt fest, wie der andere aussieht. Trennt man sie und ergänzt zu jedem den fehlenden zweiten, so sind aus einem Stück zwei geworden. Beide können in der nächsten Runde wieder kopiert werden.",
+        "law": "So viele Kopien sind es nach n Runden im Mittel, solange die Startstücke reichen; das Stück vom Anfang ist mitgezählt. Gelingt jede Kopie, so verdoppelt sich die Zahl.",
+        "law_numbers": "Aus einem Stück werden in 10 Runden 1024, in 20 Runden 1 048 576, in 30 Runden 1 073 741 824. Ist die gesuchte Stelle 156 Buchstaben lang, so enthalten diese Kopien zusammen 54-mal so viele Buchstaben wie das ganze menschliche Erbgut mit seinen 3.1 Milliarden.",
+        "place": "Kopiert wird nur, was zwischen den beiden Startstücken liegt. Ein Startstück ist meist 18 bis 24 Buchstaben lang. Aus 20 Buchstaben lassen sich 4²⁰ verschiedene bilden, 177-mal so viele, wie das menschliche Erbgut auf beiden Strängen Plätze hat. Wären seine Buchstaben gewürfelt, so passte ein Startstück kaum je zufällig noch an einer zweiten Stelle. Echtes Erbgut ist nicht gewürfelt und wiederholt sich oft; darum werden Startstücke sorgfältig ausgesucht.",
+        "short": "So viele der 2ⁿ Stücke haben nach n Runden genau die gesuchte Länge, wenn eines am Anfang da war und jede Kopie gelingt. In der dritten Runde entstehen die ersten beiden, nach der fünften sind es 22 von 32, nach der zehnten 1004 von 1024.",
+        "short_why": "Auf einem Strang vom Anfang beginnt die Kopie beim Startstück und läuft weiter, bis der Strang oder die Zeit zu Ende ist: Sie ist zu lang. Von solchen kommen je Runde nur zwei dazu, denn die beiden Stränge vom Anfang werden nie mehr. Wird aber eine zu lange Kopie kopiert, so endet der neue Strang am anderen Startstück und hat genau die gesuchte Länge. Diese Stränge verdoppeln sich.",
+        "light": "In dieser Runde sind es genug Kopien, dass das Gerät ihr Licht vom Dunkel unterscheidet. Ein Farbstoff leuchtet umso heller, je mehr Kopien da sind.",
+        "light_numbers": "In einem Versuch von Jansson und Hedman brauchte es dafür rund 10 Milliarden Kopien; damit rechnet die Seite. Ein einziges Stück leuchtet dann in Runde 34, bei e = 90 % in Runde 36. Andere Geräte haben eine andere Schwelle.",
+        "tenfold": "So viele Runden später geht das Licht an, wenn am Anfang nur ein Zehntel da war: 3.32 bei e = 100 %, 3.59 bei 90 %, 3.92 bei 80 %. Umgekehrt verrät dieser Abstand, wie gut das Kopieren gelingt.",
+        "few": "Ist sehr wenig da, entscheidet der Zufall. Nimmt man aus einer Lösung Proben, in denen im Mittel 3 Stücke sind, so enthalten 5 von 100 Proben gar keines, und wo keines ist, hilft auch kein Kopieren. Umgekehrt genügt ein einziges Stück, das von aussen hineingerät: Hat es die gesuchte Stelle, wird es genauso kopiert."
+      },
+      "computed": {
+        "system": "Die Seite rechnet Runde für Runde, ohne Zufall: Alle Zahlen sind Mittelwerte. Sie führt vier Sorten Stücke getrennt, je nachdem, ob ihre beiden Stränge vom Anfang stammen, zu lang sind oder die gesuchte Länge haben.",
+        "step": "Jede neue Kopie verbraucht ein Paar Startstücke. Der Anteil, der in einer Runde kopiert wird, sinkt hier im selben Mass wie ihr Vorrat: am Anfang ist er e, am Ende null.",
+        "pairs": "0.3 Mikromol pro Liter in 20 Mikrolitern sind 3.6 Billionen Paare. So viele Kopien können höchstens dazukommen, ob am Anfang ein Stück da war oder eine Million.",
+        "found": "Jansson und Hedman haben nachgemessen (veröffentlicht 2019), was am Ende im Röhrchen ist: im ersten Versuch ihrer Tabelle 299 Milliardstel Gramm, das sind 3.31 Billionen Kopien oder 92 % dessen, was die Startstücke erlauben. Dass vor allem die Startstücke ausgehen, ist ihr Befund; andere, etwa Kainz im Jahr 2000, sahen den Grund darin, dass die vielen fertigen Kopien das Enzym blockieren. Dass der Anteil genau im Mass des Vorrats sinkt, ist eine Annahme dieser Seite.",
+        "measured": "Ob es stimmt, dass zehnmal weniger immer gleich viele Runden kostet, zeigt eine Messung von David Svec und seiner Gruppe. Sie verdünnten eine Lösung fünfmal auf ein Zehntel und massen jede der sechs Lösungen viermal.",
+        "caption": "Punkte: gemessen. Linie: gerechnet mit e = 95.1 %. Gestrichelt: mit e = 100 %. Je weiter rechts, desto mehr war am Anfang da.",
+        "measured_numbers": "Die 24 Messungen liegen im Mittel 0.18 Runden neben der Linie (quadratisches Mittel); eine Stufe kostet 3.45 Runden. Unabhängig ist der Vergleich nur zum Teil: Die 95.1 % stammen aus denselben Messungen. Dass sie auf einer Geraden liegen, hat aber niemand hineingesteckt.",
+        "rule": "Eine Faustregel aus dem Labor sagt, dass 10 Stücke nach etwa 35 Runden leuchten. Die Seite kommt bei e = 90 % auf 32.3. Das liegt an der Schwelle: Wäre sie 5.7-mal so hoch, so wären es auch hier 35.",
+        "left_out": "Weggelassen sind der Zufall bei wenigen Stücken, falsch kopierte Buchstaben, Startstücke, die sich an der falschen Stelle oder aneinander festsetzen, und die Zeit, bis das Röhrchen warm oder kühl ist. Weggelassen ist auch, wie die DNA aus dem Speichel ins Röhrchen kommt."
+      },
+      "sweet": {
+        "needle": "In einem Tropfen Speichel von 0.05 ml stecken rund 860 Billionen Buchstaben DNA, wenn man den Mittelwert einer Studie nimmt; von Mensch zu Mensch ist es sehr verschieden, und ein Teil stammt von Bakterien. Gesucht ist vielleicht eine einzige Stelle von 156 Buchstaben. Man sucht sie gar nicht. Man vermehrt sie: Nur was zwischen den beiden Startstücken liegt, verdoppelt sich Runde um Runde, bis es so viele Kopien sind, dass man sie sieht.",
+        "trick": "Und die Runden verraten, wie viel am Anfang da war. Am Ende hilft das Zählen nicht, denn da ist in jedem Röhrchen ungefähr gleich viel; in diesem Modell liegt das daran, dass die Startstücke ausgehen. Aber je mehr es am Anfang waren, desto früher geht das Licht an.",
+        "caption": "Sieben Röhrchen, jede Kopie gelingt. Die Zahl über einer Kurve: die Stücke am Anfang.",
+        "numbers": "Zehnmal so viel am Anfang, 3.3 Runden früher, jedes Mal. Ein einziges Stück leuchtet in Runde 34, eine Million Stücke schon in Runde 14."
+      },
+      "symbols": {
+        "Nn": "Kopien nach n Runden, die Stücke vom Anfang mitgezählt",
+        "N0": "Stücke am Anfang",
+        "e": "Anteil der Stücke, der in einer Runde kopiert wird, 1 für 100 %",
+        "n": "Zahl der Runden",
+        "Kn": "Stücke mit genau der gesuchten Länge",
+        "nL": "Runden, bis das Gerät das Licht sieht",
+        "NL": "Kopien, die das Gerät braucht, hier 10 Milliarden",
+        "dn": "zusätzliche Runden bei einem Zehntel am Anfang",
+        "P": "Paare von Startstücken im Röhrchen",
+        "c": "Konzentration der Startstücke",
+        "V": "Volumen im Röhrchen",
+        "NA": "Avogadro-Konstante, 6.022·10²³"
+      }
+    },
+    "checks": {
+      "cases": {
+        "copies": {
+          "billion": {
+            "title": "30 Runden, eine Milliarde",
+            "setting": "1 Stück am Anfang, 100 % kopiert, 30 Runden.",
+            "reads": "Wikipedia: Nach n Runden sind es 2ⁿ Kopien, nach 30 also 1 073 741 824. Mullis rechnete am Strassenrand dasselbe: rund eine Milliarde.",
+            "why": "Prüft das Verdoppeln über 30 Runden. Die Seite zählt die verbrauchten Startstücke mit und kommt auf 0.015 % weniger; erlaubt ist 0.1 %."
+          },
+          "wanted": {
+            "title": "22 von 32 haben die richtige Länge",
+            "setting": "1 Stück am Anfang, 100 % kopiert, 5 Runden.",
+            "reads": "Mullis: Nach wenigen Runden wären die meisten Kopien gleich lang.",
+            "why": "Prüft, welche Stränge wie lang sind: 32 Stücke, 10 davon mit einem zu langen Strang. Genau bis auf die Rundung.",
+            "step": "Keine Quelle nennt die Formel. Die 2 Stränge vom Anfang bleiben 2; auf ihnen entstehen je Runde 2 zu lange, nach n Runden sind es 2n. Keine zwei davon stecken im selben Stück, und auch die 2 Stränge vom Anfang haben je einen von ihnen neben sich. Also haben 2n Stücke einen längeren Strang, und von den 2ⁿ Stücken bleiben 2ⁿ − 2n."
+          },
+          "eighty": {
+            "title": "Aus 100 werden 180",
+            "setting": "100 Stücke am Anfang, 80 % kopiert, 1 Runde.",
+            "reads": "Svec und Kollegen: Sind aus 100 Molekülen nach einer Runde 180 geworden, so ist die Effizienz 80 %.",
+            "why": "Prüft, was der Regler «Kopiert pro Runde» bedeutet. Genau bis auf die Rundung."
+          },
+          "tenfold": {
+            "title": "Zehnmal weniger, 3.3 Runden später",
+            "setting": "100 Stücke am Anfang, 100 % kopiert, 27 Runden; verglichen mit 1000 Stücken.",
+            "reads": "Svec und Kollegen: Über Zehnerstufen ist die Steigung −3.33 bei 100 %. Wikipedia: Drei Runden früher heisst achtmal so viel.",
+            "why": "Prüft, wann das Licht angeht, aus zwei ganzen Läufen: 3.32 Runden Abstand. Die Quelle rundet auf 3.33; erlaubt sind 0.3 %."
+          },
+          "diluted": {
+            "title": "Gemessen: 17.2 Runden für hunderttausendmal weniger",
+            "setting": "10 Stücke am Anfang, 95.1 % kopiert, 32 Runden; verglichen mit 1 000 000 Stücken.",
+            "reads": "Tabelle von Svec und Kollegen, ein Gerät: Die dünnste Lösung leuchtet im Mittel nach 25.55 Runden, die hunderttausendmal so starke nach 8.35. Daraus fanden sie eine Effizienz von 95.1 %.",
+            "why": "Prüft die Seite an einer Messung: gerechnet 17.23 Runden Abstand, gemessen 17.20. Die Messungen einer Lösung liegen bis zu 0.4 Runden auseinander; erlaubt sind 0.2 Runden, 1.2 %. Die Effizienz stammt aus denselben Messungen."
+          },
+          "spent": {
+            "title": "Gemessen: 3.3 Billionen Kopien am Ende",
+            "setting": "1000 Stücke am Anfang, 100 % kopiert, 45 Runden.",
+            "reads": "Jansson und Hedman: 299 ng nach 45 Runden mit 0.3 µmol/l Startstücken, 92 % dessen, was diese erlauben. Eine Kopie wiegt 54 407 Dalton.",
+            "why": "Prüft, wo es aufhört. Die Seite kommt auf 3.61 Billionen, 9 % mehr, weil sie jedes Startstück verbraucht. Ihre sechs Versuche mit dieser Menge gaben 82 bis 114 %; erlaubt sind 20 %."
+          }
+        }
+      },
+      "symbols": {
+        "copies_N": "Kopien nach 30 Runden",
+        "copies_K": "Stücke mit genau der gesuchten Länge nach 5 Runden",
+        "copies_N1": "Stücke nach einer Runde",
+        "copies_N0": "Stücke am Anfang",
+        "copies_e": "Anteil, der in einer Runde kopiert wird",
+        "copies_dn": "Abstand in Runden",
+        "copies_thin": "Runde des Lichts, dünnste Lösung, Mittel aus vier Messungen",
+        "copies_strong": "Runde des Lichts, stärkste Lösung, Mittel aus vier Messungen",
+        "copies_Ne": "Kopien am Ende",
+        "copies_m": "gemessene Masse aller Kopien",
+        "copies_M": "Masse einer Kopie, 54 407 Dalton"
+      }
+    }
+  }
+}

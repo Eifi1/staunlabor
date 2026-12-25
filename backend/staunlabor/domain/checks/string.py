@@ -6,7 +6,7 @@ nodes' spacing against ``√(T/μ)``, and the page's time loop, stepped a frame
 at a time, against the steady standing wave worked out by hand.
 
 The page draws the browser port (``simulate/string.ts``), held to this engine
-by ``engine-cases.json``. What is measured here is the engine the port copies.
+by ``simulate/cases``. What is measured here is the engine the port copies.
 """
 
 from __future__ import annotations

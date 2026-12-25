@@ -1,0 +1,189 @@
+{
+  "experiments": {
+    "pipes": {
+      "notes": "C,Cis,D,Dis,E,F,Fis,G,Gis,A,Ais,H",
+      "at": {
+        "pipes": "Ein Blasebalg gibt Wind auf fünf Pfeifen: vier kurze aus Zinn, jede mit ihrem eigenen Ton, und eine aus Holz, die sich verlängern und verkürzen lässt. Je länger die Holzpfeife, desto tiefer klingt sie.",
+        "blow": "Drücken Sie den Blasebalg erst sanft, dann kräftiger: Auf einmal klingt die Pfeife viel höher. Im Zwilling unten können Sie die Pfeife ausserdem oben zudecken. Klingt sie dann höher oder tiefer?"
+      },
+      "view_pipe": "Die Pfeife von der Seite, {{state}}; darüber die stehende Welle ihrer Luft, darunter ein Lineal",
+      "state_open": "oben offen",
+      "state_stopped": "oben zugedeckt",
+      "view_ladder": "Der Ton der Pfeife über dem Winddruck, beide Achsen logarithmisch: eine Treppe, die mit mehr Wind nach oben springt",
+      "view_trick": "Wellenlängen der Störung auf dem Aufschnitt über dem Winddruck, für die ersten vier Eigentöne, mit dem Band von einem Viertel bis drei Vierteln",
+      "play": {
+        "title": "Die Pfeife anblasen",
+        "hint": "Wählen Sie eine Pfeife, verlängern Sie die Holzpfeife, decken Sie sie zu und drücken Sie den Blasebalg stärker. Wann springt der Ton?",
+        "caption": "Die Pfeife von der Seite, auf die Breite der Zeichnung gestreckt und dicker gezeichnet, als sie ist; links der Fuss, durch den der Wind kommt, und der Mund. Darüber die stehende Welle, so verlangsamt, wie ein Stroboskop sie zeigt: eine Schwingung in {{seconds}} Sekunden. Gestrichelt ihr Stück jenseits der Enden, die Endkorrekturen M am Mund und Δ oben.",
+        "pipe": "Pfeife",
+        "wood": "Holz",
+        "tin": "Zinn {{note}}",
+        "length": "Länge",
+        "length_hint": "Vom Mund bis zum oberen Ende. Die Holzpfeife beginnt bei 50 cm, die vier Zinnpfeifen sind 12.8 bis 26.8 cm lang.",
+        "cap": "Deckel oben",
+        "cap_hint": "Zugedeckt ist die Pfeife oben geschlossen: eine gedackte Pfeife.",
+        "pressure": "Winddruck",
+        "pressure_hint": "Wie stark der Blasebalg drückt, über dem Druck im Raum; logarithmisch. Der Strich zeigt, wo der tiefste Ton der Pfeife nach oben springt.",
+        "show": "Über der Pfeife",
+        "show_pressure": "Druck",
+        "show_motion": "Luftbewegung",
+        "sound_hint": "Spielt den Ton, den die Pfeife gerade klingt, als reinen Sinuston.",
+        "volume": "Lautstärke",
+        "tone": "Ton",
+        "partial": "Teilton",
+        "jet": "Luftband",
+        "water": "Winddruck in Wassersäule",
+        "status": {
+          "lowest": "{{hz}} Hz: {{note}}, {{cents}} Cent – der Grundton",
+          "over": "{{hz}} Hz: {{note}}, {{cents}} Cent – überblasen, der {{partial}}. Teilton",
+          "little": "Stumm: zu wenig Wind. Der Grundton setzt erst bei {{from}} Pa ein.",
+          "much": "Stumm: zu viel Wind für die ersten {{modes}} Eigentöne."
+        },
+        "verdict": "Tiefer, fast eine Oktave. Offen hält die Pfeife eine halbe Welle, zugedeckt nur eine Viertelwelle: Die Welle ist fast doppelt so lang, der Ton fast halb so hoch. Ganz eine Oktave wird es nicht, weil die zugedeckte Pfeife oben keine Endkorrektur hat.",
+        "open_tone": "Grundton offen",
+        "stopped_tone": "Grundton zugedeckt",
+        "interval": "Abstand"
+      },
+      "ladder": {
+        "pressure": "Winddruck (Pa)",
+        "caption": "Der Ton über dem Winddruck. Blass die Fenster der Eigentöne: der Druckbereich, in dem jeder zum Luftband passt. Dick, was die Pfeife klingt: der tiefste Eigenton, dessen Fenster den Druck enthält. Der Punkt ist Ihr Blasebalg."
+      },
+      "change": {
+        "title": "Die Pfeife ändern",
+        "hint": "Wie weit die Pfeife ist, wie hoch ihr Mund aufgeschnitten und wie warm die Luft.",
+        "diameter": "Durchmesser",
+        "diameter_hint": "Innen gemessen. Die Holzpfeife hat 6 cm. Eine Pfeife ist hier mindestens viermal so lang wie weit; wird sie kürzer, wird sie auch schmaler.",
+        "cut_up": "Aufschnitt, Anteil an der Mundbreite",
+        "cut_up_hint": "Die Höhe des Mundes, vom Spalt bis zur Oberlippe. Üblich ist ein Viertel der Mundbreite, und der Mund ist ein Viertel des Umfangs breit. Höher aufgeschnitten braucht die Pfeife mehr Wind.",
+        "air": "Lufttemperatur",
+        "air_hint": "In wärmerer Luft läuft der Schall schneller, und die Pfeife klingt höher.",
+        "mouth_end": "Endkorrektur am Mund, M",
+        "open_end": "Endkorrektur oben, Δ",
+        "sound": "Schallgeschwindigkeit",
+        "from": "Grundton ab",
+        "to": "Grundton bis"
+      },
+      "model": {
+        "intro": "Der Wind aus dem Blasebalg tritt als flaches Band aus einem schmalen Spalt und bläst über den Mund der Pfeife auf eine scharfe Kante, die Oberlippe. Das Band pendelt abwechselnd in die Pfeife hinein und an ihr vorbei. So regt es die Luft in der Pfeife an – doch die schwingt nur in bestimmten Tönen: denen, deren Welle in die Pfeife passt.",
+        "open": "Eine offene Pfeife ist an beiden Enden offen; auch der Mund ist eine Öffnung. Dort kann der Druck nicht schwingen, und dazwischen passen eine halbe Welle und ihre Vielfachen. Die Holzpfeife der Seite, 50 cm lang und 6 cm weit, klingt offen 281.3 Hz.",
+        "open_eq": "Die Eigentöne einer offenen Pfeife: alle ganzen Vielfachen des tiefsten, mit der Länge, die der Schall spürt.",
+        "stopped": "Zugedeckt ist die Pfeife oben geschlossen, und dort schwingt der Druck am stärksten. In die Pfeife passen eine Viertelwelle und ihre ungeraden Vielfachen: Es gibt nur ungerade Teiltöne, und der tiefste liegt fast eine Oktave tiefer, bei 145.0 Hz. Zur ganzen Oktave fehlen 53 Cent.",
+        "stopped_eq": "Die Eigentöne einer zugedeckten Pfeife: nur die ungeraden Vielfachen des tiefsten. Oben fehlt die Endkorrektur.",
+        "ends": "Die Welle endet nicht genau an den Öffnungen, sondern ein Stück ausserhalb, als wäre die Pfeife länger. Bei der Holzpfeife sind es oben 1.8 cm und am Mund 9.2 cm, das 1.53-Fache des Durchmessers.",
+        "ends_eq": "Die Endkorrekturen: oben am offenen Ende nach Levine und Schwinger, am Mund nach Ingerslev und Frobenius, für einen Mund, der etwa ein Viertel so hoch aufgeschnitten wie breit ist.",
+        "jet": "Der Blasebalg drückt die Luft durch den Spalt, und nach Bernoulli wird sie dabei so schnell, wie es der Druck erlaubt. Bei 80 Pa sind es 11.5 m/s.",
+        "jet_eq": "Die Geschwindigkeit des Luftbands: Der ganze Überdruck wird zu Bewegung.",
+        "window": "Eine kleine Störung des Bandes wandert mit etwa halber Geschwindigkeit des Bandes vom Spalt zur Oberlippe. Die Pfeife klingt in einem Eigenton nur, solange ein Viertel bis drei Viertel einer Wellenlänge dieser Störung auf den Aufschnitt passen: Dann trifft das Band im richtigen Takt auf die Lippe. Bei 80 Pa sind es für den Grundton der Holzpfeife 0.57.",
+        "window_eq": "Wie viele Wellenlängen der Störung auf dem Aufschnitt liegen: Ihre Wellenlänge ist ihre Geschwindigkeit U/2 geteilt durch die Frequenz.",
+        "jump": "Jeder Eigenton hat so ein Fenster von Drücken, und sein oberes Ende ist das Neunfache des unteren. Bei der offenen Holzpfeife reicht das Fenster des Grundtons von 47 bis 423 Pa. Darüber ist das Band zu schnell für ihn, und die Pfeife springt eine Oktave hinauf, auf 562.6 Hz. Zugedeckt endet das Fenster schon bei 112 Pa, und der Ton springt eine Duodezime, auf 435.1 Hz.",
+        "jump_eq": "Wo das Fenster des n-ten Eigentons beginnt und endet: bei drei Vierteln und bei einem Viertel einer Wellenlänge auf dem Aufschnitt."
+      },
+      "symbols": {
+        "f_n": "Frequenz des n-ten Eigentons",
+        "n": "Nummer des Eigentons: 1, 2, 3 …",
+        "c": "Schallgeschwindigkeit in der Luft",
+        "L_prime": "Länge, die der Schall spürt",
+        "l": "Länge der Pfeife, vom Mund bis oben",
+        "M": "Endkorrektur am Mund",
+        "Delta": "Endkorrektur am offenen Ende oben",
+        "r": "Radius der Pfeife, innen",
+        "d": "Durchmesser der Pfeife, innen",
+        "w": "Breite des Mundes",
+        "h": "Aufschnitt: Höhe des Mundes, vom Spalt bis zur Oberlippe",
+        "U": "Geschwindigkeit des Luftbands",
+        "p": "Winddruck, über dem Druck im Raum",
+        "rho": "Dichte der Luft",
+        "N": "Wellenlängen der Störung auf dem Aufschnitt",
+        "p_from": "Winddruck, ab dem der n-te Eigenton klingen kann",
+        "p_to": "Winddruck, bis zu dem er klingen kann",
+        "theta": "Lufttemperatur",
+        "p0": "Luftdruck im Raum, 101 325 Pa",
+        "R": "Gaskonstante trockener Luft, 287.05 J/(kg·K)",
+        "q": "Nummer des Tons in Halbtönen, von C0 an gezählt; A4 ist 69",
+        "f": "Frequenz des Tons",
+        "cents": "Abweichung von der nächsten Note"
+      },
+      "computed": {
+        "system": "Die Seite braucht keine Zeitschleife: Eigentöne, Fenster und Luftband sind geschlossene Formeln, gerechnet in Ihrem Browser mit denselben Formeln wie im Rechenkern der Seite.",
+        "air": "Schallgeschwindigkeit und Dichte trockener Luft folgen aus ihrer Temperatur; bei 20 °C sind es 343.2 m/s und 1.204 kg/m³.",
+        "rule": "Welcher Eigenton klingt? Die Fenster benachbarter Eigentöne überlappen sich. Die Seite lässt den tiefsten klingen, dessen Fenster den Druck enthält: den, den eine Pfeife erreicht, wenn der Blasebalg von null an immer stärker drückt. Eine echte Pfeife hält, wieder sanfter angeblasen, den höheren Ton noch eine Weile; diese Hysterese rechnet die Seite nicht.",
+        "note": "Der Name eines Tons: q zählt die Halbtöne von C0 an, A4 mit 440 Hz ist 69. Die nächste ganze Zahl gibt die Note, der Rest in Hundertsteln die Cent.",
+        "sound": "Der Ton: ein Sinus bei der Frequenz, die die Pfeife gerade klingt. Den Klang einer echten Pfeife, die Stärke ihrer Teiltöne, rechnet die Seite nicht.",
+        "drawing": "Die Zeichnung streckt die Pfeife auf ihre Breite; das Lineal darunter gibt die Länge. Die stehende Welle schwingt einmal in {{seconds}} Sekunden, und die Luftteilchen in der Pfeife pendeln mit: Wo sie sich drängen, ist der Druck hoch.",
+        "left_out": "Weggelassen: die Hysterese; was eine Pfeife unter ihrem tiefsten Fenster tut und wie laut sie klingt; die weiteren Phasen des Antriebs, die bestimmen, wo im Fenster eine Pfeife am besten klingt; dass die Endkorrektur am Mund bei hohen Tönen kleiner wird, sodass die höheren Eigentöne einer echten Pfeife etwas zu hoch liegen; dass der Wind selbst den Ton ein wenig verschiebt; Wände, Seitenbärte und Bart am Mund; feuchte Luft. Die Seite folgt den ersten {{modes}} Eigentönen."
+      },
+      "sweet": {
+        "trick": "Der Trick: Das Luftband gibt den Takt, und sein Takt hängt vom Wind ab. Eine Störung braucht eine Weile, bis sie über den Aufschnitt gewandert ist. Passt diese Laufzeit zur Schwingung in der Pfeife, schiebt das Band im richtigen Moment Luft hinein. Mit mehr Wind wird die Laufzeit kürzer, und bald passt sie nur noch zu einem schnelleren Eigenton: Der Ton springt.",
+        "numbers": "Ein Viertel bis drei Viertel einer Wellenlänge sind ein Faktor 3 in der Geschwindigkeit des Bandes und, weil diese mit der Wurzel des Drucks wächst, ein Faktor 9 im Druck. Bei der offenen Holzpfeife: 47 bis 423 Pa.",
+        "sources": "Die Endkorrektur am offenen Ende berechneten Harold Levine und Julian Schwinger 1948, die am Mund schätzten Ingerslev und Frobenius 1947. Wie das Luftband eine Orgelpfeife antreibt, beschrieb der Physiker Neville Fletcher 1998 für Orgelbauer."
+      },
+      "trick": {
+        "pressure": "Winddruck (Pa), logarithmisch",
+        "caption": "Wellenlängen der Störung auf dem Aufschnitt über dem Winddruck, für die ersten vier Eigentöne, beide Achsen logarithmisch; die Zahlen nennen ihre Teiltöne. Grau das Band von einem Viertel bis drei Vierteln: Nur darin kann ein Eigenton klingen. Mit mehr Wind sinken alle Linien; dick, wo ein Eigenton klingt."
+      }
+    },
+    "checks": {
+      "cases": {
+        "pipes": {
+          "tone": {
+            "title": "Der Grundton der Holzpfeife: 281.3 Hz",
+            "setting": "Die Holzpfeife der Seite, 50 cm lang und 6 cm weit, offen, bei 20 °C.",
+            "reads": "Eine offene Röhre klingt bei f = nv/2L, mit v ≈ 343 m/s bei 20 °C, genauer 343.2 m/s. Die Endkorrektur einer Röhre ist 0.6133 r (Levine und Schwinger). Am Mund kommt M = 0.6 d²/√(wh) dazu (Ingerslev und Frobenius, nach Fletcher), und für eine offene Pfeife ist die klingende Länge L = l + M + 0.3 d.",
+            "why": "Prüft die Länge, die der Schall spürt: von Hand 281.28 Hz mit 343.2 m/s, der Rechenkern 281.29 Hz mit seinen 343.21 m/s. Ohne die Endkorrekturen wären es 343 Hz."
+          },
+          "stopped": {
+            "title": "Zugedeckt: 145.0 Hz",
+            "setting": "Dieselbe Pfeife, oben zugedeckt.",
+            "reads": "Eine an einem Ende geschlossene Röhre klingt bei f = nv/4L mit ungeradem n; sie hat nur ungerade Obertöne, und ihr Grundton liegt eine Oktave unter dem einer offenen. Eine gedackte Pfeife klingt eine Oktave tiefer als eine offene gleicher Länge. Ihre klingende Länge ist L = l + M (Fletcher).",
+            "why": "Prüft die zugedeckte Pfeife: von Hand 145.01 Hz, der Rechenkern 145.02 Hz. Weil oben die Endkorrektur fehlt, liegt sie 1147 Cent unter der offenen statt einer ganzen Oktave mit 1200."
+          },
+          "twelfth": {
+            "title": "Überblasen: eine Duodezime",
+            "setting": "Die zugedeckte Holzpfeife bei 200 Pa statt 80 Pa.",
+            "reads": "Eine an einem Ende geschlossene Röhre heisst in der Orgel gedackte Pfeife. Überblasen gibt sie etwa eine Duodezime über dem Grundton, eine Quinte über der Oktave. Eine gedackte Pfeife klingt nur mit ungeraden Teiltönen.",
+            "why": "Prüft den Sprung: Über 112 Pa passt der Grundton nicht mehr zum Luftband, und die Pfeife springt auf ihren nächsten Eigenton. Weil sie nur ungerade hat, ist es der dritte Teilton, dreimal so hoch."
+          },
+          "jet": {
+            "title": "Das Luftband bei 10 cm Wassersäule: 40.4 m/s",
+            "setting": "Der Blasebalg bei 10 cm Wassersäule, 980.7 Pa, dem Winddruck einer typischen Principalpfeife nach Fletcher.",
+            "reads": "Bernoulli: v²/2 + gz + p/ρ bleibt längs einer Strömung gleich, wenn sich die Dichte nicht ändert. Trockene Luft hat bei 20 °C und 101.325 kPa eine Dichte von 1.2041 kg/m³. Fletcher gibt die Geschwindigkeit der Luft im Band als 13√p in Metern pro Sekunde, p in Zentimetern Wassersäule.",
+            "why": "Von Hand: √(2 · 980.665 Pa / 1.2041 kg/m³) = 40.36 m/s. Fletchers gerundetes 13 · √10 gibt 41.1 m/s; seine 13 sind 12.76 gerundet."
+          },
+          "jump": {
+            "title": "Wo der Ton springt: 423 Pa",
+            "setting": "Die offene Holzpfeife bei 430 Pa, knapp über dem Sprung: Sie klingt die Oktave.",
+            "reads": "Die Störungen wandern mit etwa halber Geschwindigkeit der Luft im Band; die Pfeife klingt, wenn ein Viertel bis drei Viertel ihrer Wellenlänge zwischen Spalt und Lippe liegen. Eine offene Röhre gibt überblasen die Oktave.",
+            "why": "Prüft das Fenster des Grundtons an seinem oberen Ende: Der Rechenkern sucht den Druck, bei dem die Pfeife vom Grundton zur Oktave springt, durch fortgesetztes Halbieren; von Hand folgt er aus einer Viertelwellenlänge auf dem Aufschnitt. Beide geben 423.1 Pa.",
+            "step": "Fletcher nennt das Fenster, nicht den Sprung. Der Schritt: Am oberen Ende des Fensters liegt eine Viertelwellenlänge der Störung auf dem Aufschnitt h, h = (U/2)/(4f₁); also U = 8hf₁ und p = ρU²/2. Der Aufschnitt ist ein Viertel der Mundbreite, der Mund ein Viertel des Umfangs breit; f₁ ist der Grundton von Hand, ρ die Dichte aus der Tabelle."
+          },
+          "range": {
+            "title": "Das Fenster des Grundtons: 9 zu 1",
+            "setting": "Die offene Holzpfeife bei 48 Pa, knapp über dem Einsatz ihres Grundtons.",
+            "reads": "Richtig ist es, wenn etwa ein Viertel bis drei Viertel einer Wellenlänge der Störung zwischen Spalt und Lippe liegen. Das entspricht einem Druckbereich von fast 10 zu 1; ausserhalb klingt die Pfeife nicht in diesem Ton.",
+            "why": "Prüft, wie das Fenster vom Druck abhängt: Der Rechenkern sucht beide Enden durch fortgesetztes Halbieren, 47 und 423 Pa; ihr Verhältnis ist 9.",
+            "step": "Ein Viertel bis drei Viertel ist ein Faktor 3 in der Wellenlänge, also in der Geschwindigkeit des Bandes. Nach Bernoulli wächst sie mit der Wurzel des Drucks, und so wird daraus 3² = 9 im Druck: Fletchers «fast 10 zu 1»."
+          }
+        }
+      },
+      "symbols": {
+        "pipes_f": "Frequenz des Grundtons",
+        "pipes_v": "Schallgeschwindigkeit bei 20 °C",
+        "pipes_L": "Länge, die der Schall spürt",
+        "pipes_l": "Länge der Pfeife, vom Mund bis oben",
+        "pipes_M": "Endkorrektur am Mund",
+        "pipes_r": "Radius der Pfeife",
+        "pipes_d": "Durchmesser der Pfeife",
+        "pipes_w": "Breite des Mundes, ein Viertel des Umfangs",
+        "pipes_h": "Aufschnitt, ein Viertel der Mundbreite",
+        "pipes_n": "Nummer des Teiltons, ungerade",
+        "pipes_fn": "Frequenz des n-ten Teiltons",
+        "pipes_U": "Geschwindigkeit des Luftbands",
+        "pipes_p": "Winddruck",
+        "pipes_rho": "Dichte trockener Luft bei 20 °C",
+        "pipes_pcm": "Winddruck in Zentimetern Wassersäule",
+        "pipes_f1": "Frequenz des Grundtons",
+        "pipes_ratio": "oberes Ende des Fensters über dem unteren"
+      }
+    }
+  }
+}

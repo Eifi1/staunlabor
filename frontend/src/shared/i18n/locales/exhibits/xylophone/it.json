@@ -1,0 +1,196 @@
+{
+  "experiments": {
+    "xylophone": {
+      "at": {
+        "run": "Una pista inclinata con barre di legno poste di traverso. Lasciate andare una pallina in cima: rotola sulle barre e le colpisce una dopo l’altra.",
+        "bars": "Ogni barra suona la sua nota: più è corta e spessa, più è acuta. I suoi armonici non stanno al doppio e al triplo della sua nota come su una corda – a meno che non sia incavata sotto come le barre di uno xilofono e di una marimba.",
+        "question": "Chi ordina bene le barre sente una melodia. Ma di quanto deve essere più corta una barra per suonare un’ottava più in alto?"
+      },
+      "view_bar": "La barra di lato, con la flessione di ogni modo",
+      "view_run": "La pista dall’alto e di lato",
+      "view_spectrum": "I tre suoni della barra",
+      "view_trick": "Come l’incavo sposta gli armonici",
+      "play": {
+        "title": "Le barre sonore sulla pista",
+        "hint": "Toccate la barra per colpirla lì, e una barra della pista per alzarla di un grado. Poi lasciate andare la pallina.",
+        "strike": "Colpire",
+        "roll": "Lasciare la pallina",
+        "caption": "A sinistra, la barra di lato, in scala nella lunghezza, il suo spessore disegnato 2,5 volte più grande: sotto, l’incavo; sopra, la flessione di ogni modo ampia quanto oscilla ora, molto esagerata (la fondamentale spessa); i triangoli: i cordini sui nodi della fondamentale. A destra, la pista dall’alto, le sue otto barre nella stessa scala, numerate secondo il loro grado della scala e chiare finché suonano; sotto, la pista di lato.",
+        "length": "Lunghezza della barra",
+        "length_hint": "La pagina parte da 40 cm: 595,3 Hz. Il secondo segno, 28,28 cm, suona un’ottava più in alto. La pista ricava le sue otto barre da questa, più corte per una nota più acuta.",
+        "thickness": "Spessore della barra",
+        "thickness_hint": "La pagina parte da 2 cm. Spessa il doppio suona un’ottava più in alto. Al massimo così spessa che la barra più corta della pista resti cinque volte più lunga che spessa.",
+        "depth": "Profondità dell’incavo",
+        "depth_hint": "Quanto dello spessore è tolto al centro; 0 significa senza incavo.",
+        "width": "Larghezza dell’incavo",
+        "width_hint": "Quale parte della lunghezza copre l’incavo, una parabola di traverso al centro.",
+        "tune_xylophone": "Come uno xilofono: 1 : 3 : 6",
+        "tune_marimba": "Come una marimba: 1 : 4 : 9",
+        "uncut": "Senza incavo",
+        "octave": "Un’ottava più in alto",
+        "at": "Dove viene colpita, frazione della lunghezza",
+        "at_hint": "La pagina parte dal centro, dove colpisce anche la pallina. Il segno al 22,4 % è un nodo della fondamentale: colpita lì, manca.",
+        "tunes": {
+          "scale": "Scala",
+          "jacques": "Fra Martino"
+        },
+        "slope": "Pendenza della pista",
+        "slope_hint": "La pagina parte da 3°. Più è ripida, più veloce rotola la pallina e più rapida è la melodia.",
+        "fundamental": "Fondamentale",
+        "second": "Secondo suono",
+        "third": "Terzo suono",
+        "times": "{{ratio}} × fondamentale",
+        "octave_length": "Lunghezza un’ottava sopra",
+        "node": "Nodo della fondamentale",
+        "decay": "Tempo di smorzamento, fondamentale",
+        "tune_length": "Ultima barra dopo",
+        "speed": "Pallina all’ultima barra",
+        "sound_hint": "Suona i tre suoni dell’ultima barra colpita e di quella prima, forti quanto oscillano ora; un suono sopra i 4 kHz resta muto.",
+        "status": {
+          "rolling": "La pallina rotola verso la prima barra.",
+          "struck": "La pallina colpisce la barra {{k}} (grado {{step}}) dopo {{t}} s, a {{v}} m/s.",
+          "middle": "Colpita al centro: fondamentale {{hz}} Hz, gli armonici a {{second}} e {{third}} volte. Il secondo tace: ha un nodo al centro.",
+          "bar": "Colpita al {{at}} % della lunghezza: fondamentale {{hz}} Hz, gli armonici a {{second}} e {{third}} volte."
+        }
+      },
+      "spectrum": {
+        "axis": "× fondamentale",
+        "caption": "I tre suoni della barra sopra la sua fondamentale, ognuno alto quanto oscilla ora; tratteggiati, i multipli interi su cui stanno gli armonici di una corda."
+      },
+      "trick": {
+        "axis_depth": "Profondità dell’incavo",
+        "axis_ratio": "× fondamentale",
+        "caption": "Il secondo e il terzo suono sopra la fondamentale man mano che l’incavo sul 60 % della lunghezza si fa più profondo; tratteggiati, i multipli interi 3, 4, 6, 9 e 10 su cui si accordano xilofoni e marimbe."
+      },
+      "model": {
+        "intro": "La barra della pagina è di palissandro dell’Honduras (22 GPa, 1025 kg/m³), lunga 40 cm e spessa 2 cm. Poggia su due cordini ed è libera a entrambe le estremità: una trave che si flette.",
+        "beam": "L’equazione della trave di Euler e Bernoulli: la rigidezza flessionale E·I richiama la barra, la sua massa μ per metro la tiene in moto. Dove è incavata sotto, entrambe sono minori. Alle due estremità libere non agiscono né momento flettente né taglio.",
+        "tones": "Senza incavo, solo certi valori λ_n soddisfano tutte e quattro le condizioni, ognuno con la sua frequenza. Per una barra rettangolare di spessore t, I/A = t²/12.",
+        "roots": "Le prime soluzioni sono λ₁ = 4,7300, λ₂ = 7,8532 e λ₃ = 10,9956. Gli armonici stanno quindi a 2,7565 e 5,4039 volte la fondamentale, non al doppio e al triplo come su una corda. Sulla barra della pagina sono 595,3, 1640,9 e 3216,8 Hz. Il suono sale con lo spessore e scende con il quadrato della lunghezza.",
+        "octave": "La lunghezza un’ottava sopra e le lunghezze di una scala: s semitoni più in alto vuol dire 2^(s/12) volte la frequenza, quindi 2^(−s/24) volte la lunghezza.",
+        "nodes": "Un’ottava più in alto non richiede dunque metà lunghezza, come su una corda, ma L/√2: 28,28 cm invece di 40, il 29,3 % più corta. Il doppio dello spessore fa lo stesso: 1190,6 Hz. Le otto barre della pista vanno così da 40,00 a 28,28 cm. La fondamentale sta ferma al 22,4 % da ogni estremità, 8,97 cm sulla barra della pagina; lì la barra poggia sui suoi cordini. Il secondo suono ha nodi al 13,2, 50 e 86,8 %, il terzo al 9,4, 35,6, 64,4 e 90,6 %.",
+        "cut": "L’incavo: una parabola di traverso al centro, profonda d dello spessore al centro e larga c della lunghezza, come la assume Orduña-Bustamante (1991).",
+        "tuning": "L’incavo toglie rigidezza al centro, dove la fondamentale si flette di più: la fondamentale scende più degli armonici. Incavata bene, la barra mette il secondo suono a 3 e il terzo a 6 volte la fondamentale, come uno xilofono; oppure il secondo a 4 volte, due ottave sopra, come una marimba. La pagina cerca profondità e larghezza: 16,1 % e 53,8 % per 1 : 3 : 6, 52,8 % e 47,5 % per 1 : 4 : 9; la barra della pagina suona allora a 506,9 e 299,5 Hz. Il 10 su cui i costruttori di marimbe accordano il terzo suono è fuori portata per una parabola: accordata 1 : 4, il terzo sta al massimo a 9,40 volte, con una larghezza vicina al 70 %.",
+        "blow": "Un colpo breve in ξ₀ dà a ogni modo tanta energia quanto esso stesso oscilla lì, al quadrato. Poi ogni oscillazione cala a ogni periodo del decremento logaritmico δ. Per la fondamentale di una barra di palissandro, Murata, Matsumoto e Nakamura (2023) mostrano circa 0,008 (letto dalla loro figura); che tutti i modi abbiano lo stesso δ è un’ipotesi – il loro terzo modo perdeva circa nove volte tanto per periodo.",
+        "blow_numbers": "Colpita al centro, il secondo suono non riceve nulla: si piega in su a sinistra e in giù a destra e ha un nodo al centro. Il terzo lì oscilla perfino più della fondamentale, 1 contro 0,85. Colpita all’estremità, tutti e tre ricevono lo stesso; colpita sul nodo della fondamentale, la fondamentale manca. Le oscillazioni scendono a 1/e in 0,210, 0,076 e 0,039 s; dopo 1,45 s la fondamentale è calata di 60 dB.",
+        "run": "La pallina rotola senza strisciare: una parte della sua energia potenziale va nella rotazione, e accelera solo i 5/7 di quanto farebbe strisciando (una sfera piena ha il momento d’inerzia 2/5·m·r²).",
+        "numbers": "Sulla pista della pagina, inclinata di 3°, con le barre a 6 cm l’una dall’altra e la prima 6 cm sotto la partenza, sono 0,367 m/s². La pallina colpisce le barre fra 0,57 e 1,62 s, all’inizio a 0,24 s l’una dall’altra e alla fine a 0,10 s: la melodia accelera. All’ultima barra, 2,51 cm più in basso, rotola a 0,59 m/s."
+      },
+      "computed": {
+        "system": "Ogni modo della barra è una soluzione dell’equazione della trave con estremità libere, ed esiste solo per certe ω: un problema agli autovalori. La pagina divide la barra in pezzi di sezione uguale, le due estremità non incavate e l’incavo in 100 fette, ognuna con la media di h e di h³ su di essa.",
+        "krylov": "In un pezzo con E·I e μ costanti, la soluzione è una somma di cosh, sinh, cos e sin: le funzioni di Krylov portano spostamento, inclinazione, momento flettente e taglio esattamente attraverso il pezzo.",
+        "solved": "Alla prima estremità la barra è libera (M = V = 0); la pagina porta due partenze, (w₀, w₀′) = (1, 0) e (0, 1), attraverso tutti i pezzi. Anche la seconda estremità è libera dove il determinante dei loro M e V si annulla: la pagina cerca questi λ a quarti e dimezza l’intervallo finché non si può più dimezzare. La forma di ogni modo viene dallo stesso percorso, scalata in modo che il suo quadrato, pesato con la massa, abbia media 1. Il metodo di Newton trova gli incavi per 1 : 3 : 6 e 1 : 4 : 9 in profondità e larghezza.",
+        "drawing": "Il browser esegue lo stesso calcolo (simulate/xylophone.ts), verificato sui casi del server. La pallina che rotola e lo smorzamento sono formule chiuse; non c’è un ciclo nel tempo.",
+        "left_out": "Tralasciati: il taglio e l’inerzia rotazionale, che abbassano gli armonici di una barra spessa (Murata e colleghi hanno misurato il terzo suono della loro barra rettangolare di palissandro a 4,8 volte la fondamentale); la larghezza della barra e i suoi modi torsionali; i cordini e il tubo risonatore sotto; quanto bene ogni modo cede il suo suono all’aria; la durata del colpo e un rimbalzo della pallina; gli urti che la pallina riceve sulle barre e la sua resistenza al rotolamento."
+      },
+      "sweet": {
+        "trick": "Una barra non è una corda. Una corda è richiamata dalla sua tensione, e ognuno dei suoi modi vi fa stare mezze onde intere: gli armonici stanno al doppio, al triplo della sua nota. Una barra è richiamata dalla sua stessa rigidezza flessionale, che agisce tanto più quanto più corta è l’onda: la frequenza cresce con il quadrato del numero d’onda. Ecco perché l’ottava richiede solo L/√2, ed ecco perché gli armonici stanno a 2,76 e 5,40 volte.",
+        "numbers": "Chi la incava sotto la rende morbida dove la fondamentale si flette di più: la fondamentale scende, gli armonici meno. Man mano che l’incavo si approfondisce, salgono oltre i numeri interi – prima il secondo suono raggiunge il 3, poi il 4. Il grafico lo mostra per un incavo sul 60 % della lunghezza."
+      },
+      "symbols": {
+        "E": "Modulo di Young del legno",
+        "I": "Momento d’inerzia della sezione",
+        "w": "Spostamento della barra",
+        "x": "Posizione lungo la barra",
+        "omega": "Pulsazione del modo",
+        "mu": "Massa per metro di barra",
+        "L": "Lunghezza della barra",
+        "lambda": "Autovalore dell’n-esimo modo, β_n·L",
+        "fn": "Frequenza dell’n-esimo modo",
+        "t": "Spessore della barra dove non è incavata",
+        "rho": "Densità del legno",
+        "Loct": "Lunghezza che suona un’ottava sopra",
+        "s": "Semitoni sopra la nota più grave",
+        "Ls": "Lunghezza per s semitoni più in alto",
+        "fs": "Frequenza s semitoni più in alto",
+        "h": "Spessore della barra in x",
+        "d": "Profondità dell’incavo al centro, frazione dello spessore",
+        "u": "Posizione nell’incavo, da −1 a 1",
+        "c": "Larghezza dell’incavo, frazione della lunghezza",
+        "En": "Energia dell’n-esimo modo dopo il colpo",
+        "phi": "Forma dell’n-esimo modo",
+        "xi0": "Posizione del colpo, frazione della lunghezza",
+        "an": "Oscillazione dell’n-esimo modo",
+        "delta": "Decremento logaritmico, per periodo",
+        "a": "Accelerazione della pallina lungo la pista",
+        "g": "Accelerazione di gravità",
+        "alpha": "Pendenza della pista",
+        "tk": "Istante in cui la pallina colpisce la k-esima barra",
+        "sk": "Percorso della pallina dalla partenza alla k-esima barra",
+        "v": "Velocità della pallina alla k-esima barra",
+        "drop": "Altezza di cui la pallina scende fino alla k-esima barra",
+        "w0": "Spostamento e inclinazione all’inizio di un pezzo",
+        "M": "Momento flettente all’inizio di un pezzo",
+        "V": "Taglio all’inizio di un pezzo",
+        "S": "Funzioni di Krylov di β·x",
+        "beta": "Numero d’onda della flessione nel pezzo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "xylophone": {
+          "fundamental": {
+            "title": "La fondamentale della barra: 595,277 Hz",
+            "setting": "La barra della pagina: palissandro, lunga 40 cm, spessa 2 cm, senza incavo, colpita al centro.",
+            "reads": "Una trave senza appoggi ha modi libero–libero dove cosh(β_nL)·cos(β_nL) − 1 = 0; le prime radici sono β₁L = 1,50562π, β₂L = 2,49975π, β₃L = 3,50001π. La prima pulsazione è ω₁ = (22,3733/L²)·√(EI/μ). Un rettangolo di base b e altezza h ha I = b·h³/12. Palissandro dell’Honduras: 1025 kg/m³, modulo elastico 22 GPa.",
+            "why": "Verifica la fondamentale della pagina con la formula della fonte, con i valori del legno. A mano: 22,3733/(2π · 0,4²) · 0,02 · √(22·10⁹/(12 · 1025)) = 595,277 Hz."
+          },
+          "second": {
+            "title": "Il secondo suono: 2,75653 volte",
+            "setting": "La barra della pagina, colpita all’estremità, dove il secondo suono oscilla di più.",
+            "reads": "Le radici β₁L = 1,50562π e β₂L = 2,49975π; la frequenza cresce con β².",
+            "why": "Verifica che la pagina trovi le radici: il secondo suono non sta al doppio della fondamentale come su una corda. A mano: (2,49975/1,50562)² = 2,75653."
+          },
+          "third": {
+            "title": "Il terzo suono: 5,40391 volte",
+            "setting": "La barra della pagina, colpita al centro, dove il terzo suono oscilla di più.",
+            "reads": "Le radici β₁L = 1,50562π e β₃L = 3,50001π.",
+            "why": "L’armonico che si sente quando la pallina colpisce la barra al centro. A mano: (3,50001/1,50562)² = 5,40391, non 3 come su una corda."
+          },
+          "node": {
+            "title": "Il nodo della fondamentale: al 22,4 % dall’estremità",
+            "setting": "La barra della pagina, colpita sul nodo della fondamentale: la fondamentale manca.",
+            "reads": "I fori per il cordino di una barra di vibrafono sono posti circa nei nodi; per una barra uniforme, al 22,4 % da ogni estremità. Murata e colleghi hanno appeso le loro barre di 300 mm a 67 mm dall’estremità, sul nodo del modo flessionale.",
+            "why": "Verifica la forma della fondamentale: la barra della pagina sta ferma a 0,22416 della sua lunghezza, a 0,07 % dal 22,4 % della fonte; è ammesso il suo arrotondamento a tre cifre."
+          },
+          "cut": {
+            "title": "Incavata, circa un’ottava più grave: 0,493 contro 0,521 misurato",
+            "setting": "Le barre di Murata e colleghi, lunghe 30 cm e spesse 2 cm, incavate di 10 mm al centro; sulla pagina una parabola della stessa profondità e luce: profonda il 50 %, larga il 66,33 %.",
+            "reads": "Barre di 300 × 40 × 20 mm, il tipo xilofono incavato ad arco al centro fino a 10 mm, raggio di curvatura 500 mm. Misurato: la barra rettangolare di palissandro 925,2 Hz, quella incavata 481,6 Hz. Orduña-Bustamante assume l’incavo come una parabola con una profondità e una larghezza.",
+            "why": "Verifica su una misura quanto l’incavo abbassa la fondamentale. La pagina dà 0,493, si sono misurati 481,6/925,2 = 0,521: il 5,3 % sotto. È ammesso il 10 %, perché la pagina tratta la barra spessa come una trave sottile; gli elementi finiti degli autori stessi davano 453,3/906,6 = 0,500.",
+            "step": "L’arco di raggio 500 mm e 10 mm di profondità copre 2·√(2 · 500 · 10 − 10²) = 199 mm, 0,6633 della lunghezza; la pagina mette al suo posto una parabola della stessa profondità e luce. Nessuna fonte calcola così questa barra."
+          },
+          "rolling": {
+            "title": "La pallina all’ultima barra: 0,59324 m/s",
+            "setting": "La pista della pagina: inclinata di 3°, l’ultima di otto barre 48 cm sotto la partenza.",
+            "reads": "Un oggetto che rotola senza strisciare su un piano inclinato accelera con a = g·sin θ/(1 + (r_g/r)²). Una sfera piena ha I = (2/5)·m·r².",
+            "why": "Verifica la pallina che rotola: con (r_g/r)² = 2/5, a = 9,80665 · sin 3°/1,4 = 0,36660 m/s², e dalla quiete dopo 0,48 m, v = √(2 · 0,36660 · 0,48) = 0,59324 m/s.",
+            "step": "Da un’accelerazione costante dalla quiete segue v = √(2·a·s); le fonti danno a, non v."
+          }
+        }
+      },
+      "symbols": {
+        "xylophone_f1": "Fondamentale della barra",
+        "xylophone_L": "Lunghezza della barra",
+        "xylophone_E": "Modulo di Young del legno",
+        "xylophone_I": "Momento d’inerzia della sezione",
+        "xylophone_mu": "Massa per metro di barra",
+        "xylophone_b": "Larghezza della barra",
+        "xylophone_t": "Spessore della barra",
+        "xylophone_fn": "Frequenza dell’n-esimo modo",
+        "xylophone_betaL": "Radice di cosh βL · cos βL − 1 = 0",
+        "xylophone_x1": "Primo nodo della fondamentale, dall’estremità",
+        "xylophone_farch": "Fondamentale della barra incavata, misurata",
+        "xylophone_frect": "Fondamentale della barra rettangolare, misurata",
+        "xylophone_c": "Larghezza della parabola, frazione della lunghezza",
+        "xylophone_R": "Raggio di curvatura dell’arco",
+        "xylophone_dd": "Profondità dell’arco",
+        "xylophone_v": "Velocità della pallina",
+        "xylophone_a": "Accelerazione della pallina lungo la pista",
+        "xylophone_s": "Percorso dalla quiete",
+        "xylophone_theta": "Pendenza della pista",
+        "xylophone_rg": "Raggio d’inerzia della pallina sul suo raggio"
+      }
+    }
+  }
+}

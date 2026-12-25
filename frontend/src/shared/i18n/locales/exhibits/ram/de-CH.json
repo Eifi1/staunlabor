@@ -1,0 +1,198 @@
+{
+  "experiments": {
+    "ram": {
+      "at": {
+        "pipe": "Aus einem Becken fliesst Wasser durch ein langes Stahlrohr bergab und unten aus einem Ventil ins Freie. Es fliesst schneller und schneller, bis es das Ventil mitreisst: Es schlägt zu.",
+        "hammer": "Es klopft, und der Schlag drückt Wasser durch ein zweites Ventil in einen Kessel voll Luft und von dort durch ein dünnes Rohr hinauf zu einem Behälter, mehr als zehnmal so hoch, wie das Becken über dem Ventil steht. Dann fällt das erste Ventil wieder auf, und alles beginnt von vorn.",
+        "no_motor": "Kein Motor, kein Strom: Knapp anderthalbmal in der Sekunde hebt das fallende Wasser einen kleinen Teil von sich hinauf, Tag und Nacht."
+      },
+      "view_scene": "Der Widder von der Seite: die Quelle, das Triebrohr, die zwei Ventile, der Windkessel, die Leitung zum Behälter und der Druck am Widder",
+      "view_chart": "Die Geschwindigkeit des Wassers am Widder während eines Schlags",
+      "view_trick": "Der Anteil des Wassers, der oben ankommt, über der Höhe des Behälters",
+      "scene": {
+        "source": "Quelle",
+        "tank": "Behälter",
+        "vessel": "Windkessel",
+        "waste": "Stossventil",
+        "head": "Druck {{m}} m",
+        "speed": "{{v}} m/s",
+        "lifted": "{{l}} L gehoben",
+        "beats": "Schläge: {{n}}"
+      },
+      "chart": {
+        "axis_t": "Sekunden seit dem Öffnen des Stossventils",
+        "axis_v": "m/s am Widder",
+        "closing": "schliesst bei {{v}} m/s"
+      },
+      "trick": {
+        "caption": "Welcher Anteil des Wassers aus der Quelle oben ankommt, über der Höhe des Behälters, in Zehnerpotenzen: gestrichelt die Grenze der Energie, Fallhöhe durch Förderhöhe; ausgezogen der Widder, knapp darunter; senkrecht gestrichelt die Grenze des Schlags, über der nichts mehr ankommt. Der Punkt: Ihr Behälter.",
+        "axis_h": "Förderhöhe (m)",
+        "axis_share": "Anteil gehoben (%)",
+        "energy": "Energie: Fallhöhe/Förderhöhe",
+        "ceiling": "Grenze des Schlags: {{m}} m",
+        "here": "{{p}} %"
+      },
+      "play": {
+        "title": "Schlag um Schlag",
+        "hint": "Einmal gestartet, schlägt der Widder von selbst weiter. In Zeitlupe sehen Sie, wie jede Druckwelle das Wasser beim Heben um eine Stufe bremst. Stellen Sie die Fallhöhe, die Förderhöhe, das Triebrohr und das Ventil ein.",
+        "supply": "Fallhöhe",
+        "supply_hint": "So hoch steht der Wasserspiegel der Quelle über dem Stossventil. Die Marke: 3 m wie im Versuchsstand in Delft.",
+        "delivery": "Förderhöhe",
+        "delivery_hint": "So hoch steht der Behälter über dem Stossventil. Je höher, desto weniger kommt an, und über der Grenze des Schlags gar nichts mehr. Die Marke: 35 m.",
+        "length": "Länge des Triebrohrs",
+        "length_hint": "Das Stahlrohr von der Quelle hinab zum Widder. Ein langes Rohr kommt langsamer in Fahrt und reibt mehr. Die Marke: 11.9 m.",
+        "diameter": "Weite des Triebrohrs",
+        "diameter_hint": "Sein Innendurchmesser; die Wand ist 3.5 mm dick. Ein weiteres Rohr hebt mehr und braucht mehr Wasser. Die Marke: 38 mm.",
+        "closing": "Stossventil schliesst bei",
+        "closing_hint": "So schnell muss das Wasser fliessen, bis es das Stossventil zuschlägt; ein schwereres Ventil schliesst später. Die Marke: 1.2 m/s.",
+        "caption": "Der Widder von der Seite, nicht massstäblich. Das Wasser fliesst aus der Quelle durch das Triebrohr hinab, die weissen Striche ziehen mit ihm. Ist das Stossventil offen, spritzt es dort hinaus; schlägt es zu, öffnet der Druck das Druckventil unter dem Windkessel, und Wasser steigt zum Behälter. Rechts der Druck am Widder als Wassersäule, gestrichelt die Förderhöhe.",
+        "chart_caption": "Wie schnell das Wasser am Widder fliesst, während eines Schlags: Bei offenem Stossventil wird es schneller, bis es bei der gestrichelten Geschwindigkeit zuschlägt. Dann nimmt ihm jede Druckwelle eine Stufe, solange es in den Kessel strömt (schattiert), und es fliesst kurz zurück, bevor das Stossventil wieder öffnet. Der Punkt: jetzt.",
+        "beats_tile": "Schläge",
+        "per_minute_unit": "pro min",
+        "lifted_tile": "Gehoben pro Schlag",
+        "day_tile": "Gehoben pro Tag",
+        "share_tile": "Anteil gehoben",
+        "efficiency_tile": "Wirkungsgrad",
+        "hammer_tile": "Druckstoss",
+        "ceiling_tile": "Höchste Förderhöhe",
+        "drawn_tile": "Aus der Quelle",
+        "status": {
+          "rest": "Das Wasser im Triebrohr steht still. Starten Sie den Widder.",
+          "open": "Das Stossventil ist offen, und das Wasser wird schneller: {{v}} m/s. Bei {{vc}} m/s schlägt es zu.",
+          "lift": "Zu! Der Schlag drückt Wasser in den Kessel, gegen {{hd}} m. Am Widder fliesst es noch mit {{v}} m/s.",
+          "shut": "Beide Ventile sind zu, bis die Druckwelle zur Quelle und zurück gelaufen ist.",
+          "weak": "Der Schlag hebt den Druck nur um {{hammer}} m, zu wenig für {{hd}} m: Oben kommt nichts an.",
+          "run": "Das Wasser wird höchstens {{top}} m/s schnell, das Ventil schliesst erst bei {{vc}} m/s: Es bleibt offen, und alles fliesst unten weg."
+        }
+      },
+      "model": {
+        "intro": "Das Modell ist das von Verspuy und Tijsseling (Delft, 1993): Der Widder sind zwei Ventile am unteren Ende eines elastischen Triebrohrs, die augenblicklich öffnen und schliessen. Sie haben es mit Tackes Messungen an einem Versuchsstand verglichen, und dessen Masse sind die dieser Seite. Alle Höhen zählen vom Stossventil aus.",
+        "rise": "Bei offenem Stossventil treibt die Fallhöhe das Wasser im ganzen Rohr an wie eine starre Säule; die Reibung bremst mit dem Quadrat der Geschwindigkeit. Fliesst das Wasser noch zurück, hilft ihm die Reibung beim Umkehren.",
+        "top": "So schnell würde das Wasser, wenn die Reibung die ganze Fallhöhe aufzehrt. Ein Ventil, das erst bei dieser Geschwindigkeit schliesst, schliesst nie.",
+        "rise_numbers": "Die Reibungszahl f = 0.04 ist die, mit der Verspuy und Tijsseling die Messung treffen; sie steht für alle Verluste. Damit würde das Wasser im Rohr dieser Seite höchstens 2.17 m/s schnell. Das Stossventil schliesst bei 1.2 m/s, 0.62 s nachdem es geöffnet hat.",
+        "wave": "Wie schnell ein Druckstoss durchs Wasser läuft, hängt davon ab, wie sehr sich das Wasser zusammendrücken und das Rohr dehnen lässt.",
+        "wave_numbers": "Im Stahlrohr dieser Seite, 38 mm weit mit 3.5 mm Wand, sind das 1352 m/s: In 17.6 ms läuft eine Welle die 11.9 m zur Quelle und zurück.",
+        "hammer": "Schlägt das Stossventil zu, steht das Wasser dort still, und sein Druck springt nach Joukowsky um die Geschwindigkeit der Welle mal die des Wassers, hier als Höhe einer Wassersäule. Nur einen Behälter bis zu dieser Höhe über der Quelle erreicht der Schlag.",
+        "hammer_numbers": "Bei 1.2 m/s sind das 165 m, über 16 bar. Der Behälter steht nur 35 m hoch: Das Druckventil öffnet sofort. Höher als 168.5 m käme der Widder mit diesem Ventil nie.",
+        "steps": "Solange das Druckventil offen ist, steht am Widder der Druck des Behälters. Jedes Mal, wenn eine Druckwelle an einem Rohrende zurückgeworfen wird, nimmt sie dem Wasser im Rohr eine Stufe Geschwindigkeit.",
+        "steps_numbers": "Hier ist eine Stufe 0.232 m/s: Am Widder fliesst das Wasser je 17.6 ms lang mit 0.968, 0.504 und 0.040 m/s in den Kessel. Die nächste Stufe kehrte es um: Nach drei Wellen, 52.8 ms, schliesst das Druckventil, und das Wasser fliesst mit 0.192 m/s zurück, bis das Stossventil wieder öffnet. Gemessen wurden drei Wellen in etwa 0.05 s.",
+        "lifted": "Was ein Schlag in den Kessel bringt, ist die Summe der Stufen. Bei vielen kleinen Stufen wird daraus die Regel, die schon Montgolfier 1803 angab: Länge mal Geschwindigkeit, geteilt durch g mal Höhe, ist die Zeit, die das Druckventil offen steht.",
+        "lifted_numbers": "Ein Schlag hebt hier 30.2 mL, mit sehr vielen kleinen Stufen wären es 31.0 mL. Er dauert 0.677 s, 88.6 Schläge in der Minute: 3850 L am Tag.",
+        "efficiency": "Das gehobene Wasser gewinnt Höhe über der Quelle, das verschüttete verliert seine Fallhöhe. Rankines Wirkungsgrad setzt die beiden ins Verhältnis (de Jong). Bei 100 % käme gerade der Anteil Fallhöhe durch Förderhöhe oben an.",
+        "efficiency_numbers": "Hier kommen 7.25 % des Wassers aus der Quelle oben an, 36.9 L in der Minute fliessen hindurch; der Wirkungsgrad ist 83 %. Echte Widder erreichen typisch 60 %, höchstens etwa 80 % (Wikipedia): Die Verluste der Ventile kennt das Modell nicht. Bis 100 m Förderhöhe bleibt sein Wirkungsgrad zwischen 82 und 84 %, erst gegen die Grenze des Schlags fällt er, bei 150 m auf 62 %; bei echten Widdern sinkt er schon früher mit der Förderhöhe (de Jong)."
+      },
+      "computed": {
+        "system": "Ein Schlag ist eine Kette aus drei Stücken. Das Steigen bei offenem Stossventil ist eine Gleichung erster Ordnung, in geschlossener Form gelöst: solange das Wasser zurückfliesst mit dem Tangens, danach mit dem Tangens hyperbolicus. Ihre Umkehrung gibt die Zeit bis zum Schliessen.",
+        "motion": "Aus der Ruhe wächst die Geschwindigkeit wie der Tangens hyperbolicus gegen die Höchstgeschwindigkeit; vom Rückfluss aus braucht sie bis zum Schliessen die Zeit T_a.",
+        "numbers": "Das Heben: Die Stufen werden gezählt, solange das Wasser am Widder vorwärts fliesst; dann steht die ganze Säule bei u = V_c − 2k·ΔV. Ist u positiv, bleiben beide Ventile 2L/c lang zu, und die zurückkehrende Welle dreht die Säule auf −u. Jeder weitere Schlag beginnt so bei −|u|, hier −0.192 m/s; nur der erste beginnt in Ruhe, nach 0.547 s schliesst das Stossventil zum ersten Mal.",
+        "solved": "Kein Zeitschritt: Der Browser rechnet jeden Augenblick eines Schlags aus diesen Formeln, und dieselben Formeln in Python sind die Rechnung, gegen die er geprüft wird.",
+        "left_out": "Weggelassen sind die Masse, der Weg und die Verluste der Ventile (f steht für alle), die Reibung, während die Wellen das Wasser bremsen, die schwachen Wellen beim Steigen, die Nachgiebigkeit des Windkessels, die Luft, die ein Schnüffelventil einsaugt, und die Druckspitze, bevor das Druckventil öffnet. Echte Ventile brauchen einige Millisekunden zum Schliessen; darum soll das Triebrohr 4- bis 7-mal so lang sein wie die Fallhöhe (de Jong)."
+      },
+      "sweet": {
+        "trick": "Der Trick ist der Schwung einer langen Wassersäule. Sie kommt langsam in Fahrt, aber anhalten lässt sie sich nur mit einem gewaltigen Druck: Für kurze Zeit drückt sie gegen eine Höhe weit über ihrer eigenen und schiebt dabei Wasser hinauf.",
+        "numbers": "Zwei Grenzen setzen ihr Schranken. Die Energie: Was 3 m fällt, kann höchstens den Anteil 3/35 = 8.57 % auf 35 m heben; hier kommen 7.25 % an. Der Schlag: Über 168.5 m öffnet sich das Druckventil nie, so viel Druck baut das Wasser bei 1.2 m/s nicht auf."
+      },
+      "symbols": {
+        "L": "Länge des Triebrohrs",
+        "V": "Geschwindigkeit des Wassers im Triebrohr",
+        "t": "Zeit",
+        "g": "Fallbeschleunigung, 9.80665 m/s²",
+        "Hs": "Fallhöhe: Wasserspiegel der Quelle über dem Stossventil",
+        "f": "Reibungszahl des Triebrohrs, 0.04",
+        "D": "Innendurchmesser des Triebrohrs",
+        "Vinf": "Höchstgeschwindigkeit bei offenem Stossventil",
+        "c": "Geschwindigkeit der Druckwelle",
+        "rho": "Dichte des Wassers, 1000 kg/m³",
+        "K": "Kompressionsmodul des Wassers, 2.02 GPa",
+        "e": "Wandstärke des Rohrs, 3.5 mm",
+        "E": "Elastizitätsmodul des Stahls, 210 GPa",
+        "dh": "Druckanstieg als Höhe einer Wassersäule",
+        "Vc": "Geschwindigkeit, bei der das Stossventil schliesst",
+        "Hmax": "höchste Förderhöhe",
+        "dV": "Stufe der Geschwindigkeit je Druckwelle",
+        "Hd": "Förderhöhe: Wasserspiegel im Behälter über dem Stossventil",
+        "Vj": "Geschwindigkeit am Widder während der Welle j",
+        "j": "Nummer der Welle, ab 0",
+        "q": "pro Schlag gehobenes Wasser",
+        "A": "Querschnitt des Triebrohrs",
+        "k": "Zahl der Wellen, die heben",
+        "eta": "Wirkungsgrad nach Rankine",
+        "Q": "pro Schlag verschüttetes Wasser",
+        "Ta": "Zeit vom Öffnen bis zum Schliessen des Stossventils",
+        "u": "Geschwindigkeit der Wassersäule, wenn das Druckventil schliesst"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ram": {
+          "hammer": {
+            "title": "Der Druckstoss: 165.5 m",
+            "setting": "Der Widder der Seite: Tackes Versuchsstand, das Stahlrohr 38 mm weit mit 3.5 mm Wand, das Stossventil schliesst bei 1.2 m/s.",
+            "reads": "Verspuy und Tijsseling: Die Druckwelle läuft mit c = 1/√(ρ/K + Dρ/(eE)); mit K = 2.02 GPa ergibt das 1352 m/s. Das Stossventil schliesst, wenn das Wasser V_c erreicht, und nach Joukowsky steigt die Druckhöhe um (c/g)·V_c = 165 m. Wikipedia: ΔP = ρ·a₀·Δv.",
+            "why": "Prüft den Druckstoss, den die Seite zeigt, gegen die beiden Formeln von Hand mit den Daten der Quelle: 1352.4 m/s · 1.2 m/s / 9.80665 m/s² = 165.5 m."
+          },
+          "waves": {
+            "title": "Ein Schlag hebt 30.17 mL",
+            "setting": "Der Widder der Seite.",
+            "reads": "Verspuy und Tijsseling: Wird der Widder auf Position 2 geschaltet, bremsen kräftige Druckwellen die Wassersäule, um ΔV₂ jedes Mal, wenn sie an einem Rohrende zurückgeworfen werden; ohne Reibung ist ΔV₂ = (g/c)·(H_s − H_d). Dazu ihre Gleichungen der Druckwellen, mit H = H_s an der Quelle und H = H_d am Widder.",
+            "why": "Prüft, was die Seite pro Schlag hebt, gegen das Rohr in 40 Stücken, von Hand Schritt für Schritt entlang der Charakteristiken gerechnet, bis das Wasser am Widder umkehren würde: 30.17 mL. Erlaubt sind 10⁻⁹.",
+            "step": "Keine Quelle zählt das gehobene Wasser so. Ohne Reibung trägt jede Charakteristik ihren Wert unverändert; die Summe der Flüsse in den Kessel, Schritt für Schritt, ergibt darum genau die Stufen der Seite."
+          },
+          "rise": {
+            "title": "Bis das Stossventil schliesst: 0.6243 s",
+            "setting": "Der Widder der Seite, im steten Takt.",
+            "reads": "Verspuy und Tijsseling: Die Beschleunigung lässt sich gut mit der Theorie der starren Wassersäule beschreiben; die Reibungszahl f steht oft für alle Verluste. Ihre Impulsgleichung ∂V/∂t + g·∂H/∂x = −(f/2D)·V|V|, mit H = 0 am offenen Ventil.",
+            "why": "Prüft die Zeit vom Öffnen bis zum Schliessen, die die Seite rechnet, gegen die Gleichung, von Hand mit dem Runge-Kutta-Verfahren gelöst: Schritte von 0.1 ms ab dem Rückfluss von 0.192 m/s ergeben 0.6243 s. Erlaubt sind 10⁻⁹.",
+            "step": "Keine Quelle schreibt die Gleichung für eine einzige Geschwindigkeit im ganzen Rohr. Über das Rohr zusammengezählt, mit H = H_s an der Quelle und H = 0 am offenen Ventil, wird aus ihrer Impulsgleichung L·dV/dt = g·H_s − f·L·V|V|/(2D)."
+          },
+          "period": {
+            "title": "Tackes gemessener Takt: 0.70 s",
+            "setting": "Der Widder der Seite: 3 m Fallhöhe, 35 m Förderhöhe, 11.9 m Rohr.",
+            "reads": "Verspuy und Tijsseling: Ein Zyklus dauert etwa 0.70 s, die Beschleunigung etwa 0.64 s, das Bremsen etwa 0.05 s; drei Wellen laufen dabei durch das Rohr, eine in 17.6 ms, also mit 1352 m/s.",
+            "why": "Prüft den Takt der Seite gegen die Messung: 0.677 s gegen etwa 0.70 s. Die Messung ist von einer Aufzeichnung abgelesen, und das Steigen des Modells ist 2 % kürzer als die gemessenen 0.64 s: Erlaubt ist ein Zehntel, die Abweichung ist 3.3 %."
+          },
+          "montgolfier": {
+            "title": "Montgolfiers Widder: 6¾ Linien pro Schlag",
+            "setting": "Montgolfiers Widder von 1802: 5 Fuss Fall, 20 Fuss Rohr, 4 Zoll weit, 100 Fuss Förderhöhe, das Ventil schliesst bei 3¾ Fuss pro Sekunde; Stahl und Wasser der Seite.",
+            "reads": "Montgolfier: Nach einer halben Sekunde fliesst das Wasser mit 3¾ Fuss pro Sekunde, und das Stossventil schliesst. Die Länge der Säulen mal die Geschwindigkeit, geteilt durch 30-mal die Höhe, ist die Zeit, die das Druckventil offen steht: 0.025 s. Mit der halben Geschwindigkeit im Mittel tritt ein Wasserzylinder von 6¾ Linien Länge in den Windkessel. Ein Fuss sind 4500/13 853 m, ein Zoll ein Zwölftel davon, eine Linie ein Zwölftel Zoll.",
+            "why": "Prüft, was die Seite für seinen Widder pro Schlag hebt, als Länge seines Rohrs: 15.32 mm, 6.79 Linien, gegen seine 6¾, 15.23 mm. Er rechnet mit g = 30 Fuss/s² und lässt die Säule gegen die ganzen 100 Fuss drücken statt gegen die 95 über der Quelle: Erlaubt sind 5 %, die Abweichung ist 0.6 %."
+          },
+          "wikipedia": {
+            "title": "Von 2 m auf 10 m: 14 % des Wassers",
+            "setting": "Der Widder der Seite, 2 m unter der Quelle, der Behälter 10 m über ihm.",
+            "reads": "Wikipedia: Typisch ist ein Wirkungsgrad von 60 %, bis 80 % ist möglich. Steht die Quelle 2 m über dem Widder und wird das Wasser 10 m hoch gehoben, kommen bei 100 % nur 20 % des Wassers an; bei 70 % sind es 70 % davon, 14 %.",
+            "why": "Prüft den Anteil, den die Seite oben ankommen lässt: 15.7 %. Wikipedias eigener Bereich, 60 bis 80 %, sind hier 12 bis 16 %: Erlaubt ist ein Siebtel, die Abweichung ist 12 %."
+          }
+        }
+      },
+      "symbols": {
+        "ram_c": "Geschwindigkeit der Druckwelle",
+        "ram_rho": "Dichte des Wassers",
+        "ram_K": "Kompressionsmodul des Wassers",
+        "ram_D": "Innendurchmesser des Triebrohrs",
+        "ram_e": "Wandstärke des Rohrs",
+        "ram_E": "Elastizitätsmodul des Stahls",
+        "ram_dh": "Druckanstieg als Höhe einer Wassersäule",
+        "ram_Vc": "Geschwindigkeit, bei der das Stossventil schliesst",
+        "ram_H": "Druckhöhe an einem Punkt des Rohrs und an seinen Nachbarn einen Schritt zuvor",
+        "ram_V": "Geschwindigkeit an einem Punkt des Rohrs und an seinen Nachbarn einen Schritt zuvor",
+        "ram_Hsd": "Fallhöhe und Förderhöhe über dem Stossventil",
+        "ram_L": "Länge des Triebrohrs",
+        "ram_q": "pro Schlag gehobenes Wasser",
+        "ram_A": "Querschnitt des Triebrohrs",
+        "ram_dt": "Zeitschritt, L/(40·c)",
+        "ram_t": "Zeit",
+        "ram_f": "Reibungszahl, 0.04",
+        "ram_u": "Geschwindigkeit der Wassersäule, wenn das Druckventil schliesst",
+        "ram_k": "Zahl der Wellen, die heben",
+        "ram_T": "Dauer eines Schlags",
+        "ram_Tar": "Dauer des Beschleunigens und des Bremsens",
+        "ram_topen": "Zeit, die das Druckventil offen steht",
+        "ram_h": "Förderhöhe",
+        "ram_ell": "Länge des Wasserzylinders, der in den Windkessel tritt",
+        "ram_Q": "pro Schlag verschüttetes Wasser",
+        "ram_eta": "Wirkungsgrad"
+      }
+    }
+  }
+}

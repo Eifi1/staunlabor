@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "dome": {
+      "at": {
+        "dome": "Eine Kuppel aus Steinen, Ring auf Ring gelegt, die Fugen lose. Nur ihr eigenes Gewicht lastet auf ihr. Oben hält sie wie von selbst, unten öffnen sich Risse.",
+        "you": "Sie wählen, wie weit die Kuppel hinabreicht, wie dick sie ist und ob sie oben ein Loch hat. Die Farbe jedes Steinrings zeigt, ob er gedrückt oder gezogen wird. Mit Eisenringen halten Sie sie zusammen."
+      },
+      "view_scene": "Eine Steinkuppel von aussen, jeder Steinring gefärbt danach, ob er gedrückt oder gezogen wird",
+      "view_section": "Die Kuppel im Schnitt mit ihrer Dicke, gefärbt nach Druck und Zug, mit dem Winkel, bei dem der Zug beginnt",
+      "view_trick": "Oben: der Stoss nach aussen vom Scheitel bis zum Fuss. Unten: die Kraft im Steinring, erst Druck, dann Zug",
+      "scene": {
+        "pressed": "Ring gedrückt",
+        "pulled": "Ring gezogen",
+        "radius": "Radius {{m}} m"
+      },
+      "trick": {
+        "push": "Stoss nach aussen",
+        "ring": "Kraft im Steinring",
+        "pressed": "gedrückt",
+        "pulled": "gezogen",
+        "crown": "Scheitel",
+        "foot": "Fuss",
+        "caption": "Vom Scheitel links bis zum Fuss einer gleichmässig dicken Halbkugel rechts. Solange der Stoss wächst, werden die Ringe gedrückt; wo er abnimmt, werden sie gezogen."
+      },
+      "play": {
+        "title": "Bauen Sie die Kuppel",
+        "hint": "Lassen Sie die Kuppel weniger weit hinabreichen: Ab wann reisst sie nicht mehr? Und wer hält dann ihren Rand?",
+        "caption": "Die Kuppel ist immer gleich gross gezeichnet. Die Risse stehen dort, wo dieses Modell Zug findet; sie sind viel zu breit gezeichnet.",
+        "section_caption": "Die Kuppel im Schnitt, die Dicke im richtigen Verhältnis. Am gestrichelten Strahl ist der Ring weder gedrückt noch gezogen.",
+        "half": "Halbkugel",
+        "flat": "Flache Kappe",
+        "holed": "Mit Loch, oben dünn",
+        "rings": "Was hält die Kuppel?",
+        "rings_stone": "Nur Steine",
+        "rings_iron": "Eisenringe",
+        "foot": "Fuss der Kuppel",
+        "foot_hint": "Als Winkel vom Scheitel, gemessen im Mittelpunkt der Kugel. 90° ist eine Halbkugel.",
+        "hole": "Rand des Lochs",
+        "hole_hint": "Als Winkel vom Scheitel. Bei 0° ist die Kuppel oben geschlossen.",
+        "top_m": "Dicke oben",
+        "top_m_hint": "Am Scheitel oder am Rand des Lochs. Dazwischen ändert sich die Dicke gleichmässig bis zum Fuss.",
+        "base_m": "Dicke am Fuss",
+        "base_m_hint": "Machen Sie beide Dicken gleich gross und verdoppeln Sie sie: Der Zug am Fuss ändert sich nicht.",
+        "radius": "Radius",
+        "radius_hint": "Bis zur Mitte der Schale. Eine doppelt so grosse Kuppel wird am Fuss doppelt so stark gezogen.",
+        "density": "Dichte des Steins",
+        "density_hint": "Überall gleich. 2000 kg/m³ ist angenommen.",
+        "change": "Zug beginnt bei",
+        "change_note": "vom Scheitel aus",
+        "change_none": "nirgends, alle Ringe gedrückt",
+        "at_top": "Oberster Ring",
+        "at_foot": "Unterster Ring",
+        "is_pressed": "gedrückt",
+        "is_pulled": "gezogen",
+        "iron": "Zug für Eisenringe",
+        "iron_note": "zusammen; wie {{t}} t, die daran hängen",
+        "edge": "Davon am Rand",
+        "edge_note": "weil der Rand nach aussen stösst",
+        "weight": "Gewicht der Kuppel",
+        "status": {
+          "pressed_stone": "Jeder Steinring wird gedrückt, keiner reisst. Aber der Rand stösst nach aussen: Eine Mauer oder ein Ring muss ihn halten.",
+          "pressed_iron": "Jeder Steinring wird gedrückt. Der Eisenring am Fuss hält den Rand, mit {{kn}} kN Zug.",
+          "pulled_stone": "Unterhalb von {{deg}}° werden die Steinringe auseinandergezogen. Lose Fugen halten das nicht: Die Kuppel reisst.",
+          "pulled_iron": "Unterhalb von {{deg}}° halten Eisenringe, was die Steine nicht können: zusammen {{kn}} kN Zug."
+        }
+      },
+      "sweet": {
+        "lean": "Eine Kuppel besteht aus Ringen. Oben liegen die Steine fast flach und wollen nach innen fallen. Dabei verkeilen sie sich: Jeder Ring drückt gegen sich selbst und hält. Darum braucht eine Kuppel, anders als ein Bogen, keinen Schlussstein. Auch rund um ein Loch hält der oberste Ring.",
+        "steep": "Schräge Steine stossen aber auch nach aussen auf den Ring darunter. Dieser Stoss wächst bis 51.8° vom Scheitel. Weiter unten wird die Wand steil, und eine steile Wand kann kaum nach aussen stossen; am Fuss der Halbkugel steht sie senkrecht. Den Stoss von oben müssen deshalb die unteren Ringe auffangen. Dabei werden sie auseinandergezogen.",
+        "thick": "Gleichmässig dicker bauen hilft nicht: Doppelt so viel Stein trägt doppelt so viel Last. Am Fuss dieser Halbkugel von 10 m Radius bleibt der Zug bei 196 kPa, und Eisenringe müssten 589 statt 294 kN halten. Es hilft, oben Gewicht zu sparen: Mit 25 cm Dicke oben, 1 m am Fuss und einem Loch bis 15° sind es noch 131 kPa. Eine flache Kappe bis 45° reisst nirgends. Ihr Rand braucht aber fast denselben Ring, für 287 kN."
+      },
+      "model": {
+        "intro": "Das Modell nimmt die Kuppel als dünne Schale aus einem Stück Kugel. Nur ihr Gewicht lastet auf ihr. Druck und Zug wirken in der Schale, sie biegt sich nicht. Drei Gleichgewichte genügen: hangabwärts, quer zur Schale und nach aussen.",
+        "slope": "Hangabwärts: Was über einem Ring liegt, ruht auf ihm. N ist der Druck auf jeden Meter seines Umfangs. Er nimmt zum Fuss hin zu, wenn die Kuppel oben geschlossen und überall gleich dick ist.",
+        "ring": "Quer zur Schale: Das Gewicht drückt den Ring nach innen, der Druck N hebt die gewölbte Schale nach aussen. Was fehlt, trägt der Ring. Ist H negativ, wird er gedrückt, ist H positiv, wird er gezogen.",
+        "change": "Wo H null ist, kippt Druck in Zug. Bei gleicher Dicke und ohne Loch hängt das weder von der Grösse noch vom Stein ab. Ein Loch oder ein dünner Scheitel schiebt die Stelle weiter hinab.",
+        "pull": "Das Modell rechnet, als hielten die Ringe jeden Zug aus. Lose Fugen halten keinen. Wo H positiv ist, öffnen sie sich also, wenn nichts anderes die Kuppel zusammenhält.",
+        "foot": "Der Zug am Fuss einer geschlossenen, gleichmässig dicken Halbkugel. Die Dicke fällt heraus, nur Dichte und Radius zählen. 100 kPa sind rund das Gewicht von 10 t auf jedem Quadratmeter.",
+        "outward": "So stark würde ein einzelner Ring gezogen, der den Stoss der Kuppel über ihm allein auffinge. R wächst, solange die Steinringe gedrückt werden, und nimmt ab, wo sie gezogen werden. Der grösste Wert ist darum der Zug, den alle Eisenringe zusammen halten müssen.",
+        "cracked": "Risse sind nicht das Ende. Sie teilen den unteren Teil in Keile, die sich wie Bögen aneinander lehnen. Das kann stehen bleiben, wenn die Kuppel dick genug und ihr Fuss gehalten ist; dieses Modell sagt nicht, wann. Baumeister legten Ketten um Kuppeln oder stützten sie von aussen.",
+        "pantheon": "Das Pantheon in Rom überspannt 43.3 m ohne Eisen im Beton. Seine Kuppel hat oben ein Loch und ist dort 1.2 m dick, am Fuss 6.4 m. Risse hat sie trotzdem. Sie reichen rund 57° vom Fuss hinauf, höher als der Zug in der Halbkugel dieses Modells, der 38° über dem Fuss endet. Nach einer Rechnung von 2018 genügen das Schwinden des Betons beim Erhärten und sein Gewicht, um sie zu erklären. Andere Ursachen schliesst sie nicht aus.",
+        "to_arch": "Ein Bogen hat keine Ringe, die ihn halten. Wie er trotzdem steht:",
+        "to_truss": "Druck und Zug, auf gerade Stäbe verteilt:"
+      },
+      "computed": {
+        "closed": "Nichts muss Schritt für Schritt gerechnet werden: Die Dicke ändert sich gleichmässig mit dem Winkel, und das Gewicht über jedem Ring hat dann eine geschlossene Formel.",
+        "weight": "Das Gewicht vom Rand des Lochs bis zum Ring beim Winkel φ.",
+        "solved": "Wo Druck in Zug kippt, wird durch Halbieren gesucht, in 60 Schritten. Dort nimmt R seinen grössten Wert an. Wird kein Ring gezogen, zählt der Rand allein.",
+        "left_out": "Nicht im Modell: die Biegung einer dicken Schale, die Mauer unter dem Fuss, was nach dem Reissen geschieht, Wind, Frost, Erdbeben, das Schwinden von Beton, Steine, die zerdrückt werden oder rutschen, und ein Aufsatz auf dem Loch."
+      },
+      "symbols": {
+        "N": "Druck hangabwärts, je Meter Umfang",
+        "W": "Gewicht der Kuppel über dem Ring",
+        "a": "Radius der Kugel",
+        "phi": "Winkel des Rings vom Scheitel",
+        "H": "Kraft rund um den Ring, je Meter hangabwärts, Zug positiv",
+        "rho": "Dichte des Steins",
+        "g": "Fallbeschleunigung",
+        "t": "Dicke der Kuppel am Ring",
+        "sigma": "Zug am Fuss, je Fläche",
+        "R": "Zug in einem Ring, der allein hält",
+        "t0": "Dicke oben",
+        "phi0": "Winkel vom Scheitel zum Rand des Lochs",
+        "beta": "Zunahme der Dicke mit dem Winkel"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "dome_phi": "Winkel des Rings vom Scheitel",
+        "dome_H": "Kraft rund um den Ring, je Meter hangabwärts, Zug positiv",
+        "dome_t": "Dicke der Kuppel am Ring",
+        "dome_rho": "Dichte des Steins",
+        "dome_g": "Fallbeschleunigung",
+        "dome_a": "Radius der Kugel",
+        "dome_R": "Zug in einem Ring, der allein hält",
+        "dome_N": "Druck hangabwärts, je Meter Umfang",
+        "dome_phi0": "Winkel vom Scheitel zum Rand des Lochs",
+        "dome_gamma": "Gewicht eines Kubikmeters"
+      },
+      "cases": {
+        "dome": {
+          "change": {
+            "title": "Zug beginnt bei 51°49′",
+            "setting": "Eine geschlossene Halbkugel, überall gleich dick.",
+            "reads": "Der Winkel vom Scheitel, bei dem der Ring weder gedrückt noch gezogen wird.",
+            "why": "Prüft die Stelle, an der Druck in Zug kippt. Die Quelle rundet auf ganze Bogenminuten."
+          },
+          "foot": {
+            "title": "Zug am Fuss: 196 kPa",
+            "setting": "Eine geschlossene Halbkugel von 10 m Radius, 2000 kg/m³ schwer.",
+            "reads": "Der Zug rund um den untersten Ring, geteilt durch die Dicke.",
+            "why": "Prüft, dass die Dicke herausfällt. Die Quelle nennt N₂ = pR, mit dem Gewicht p je Quadratmeter Schale."
+          },
+          "concrete": {
+            "title": "Betonkuppel bis 60°: 12.5 kN je Meter",
+            "setting": "Radius 10 m, 30 cm dick, 2549 kg/m³ schwer; der Fuss liegt 60° vom Scheitel.",
+            "reads": "Der Zug rund um den untersten Ring, je Meter hangabwärts.",
+            "why": "Vergleicht mit einer Übungsaufgabe der Technischen Universität Budapest. Die Kachel zeigt denselben Zug je Fläche: 42 kPa."
+          },
+          "edge_ring": {
+            "title": "Ring am Rand: 216.5 kN",
+            "setting": "Dieselbe Betonkuppel bis 60°, am Rand nur senkrecht gestützt.",
+            "reads": "Der Zug in einem Ring, der den Stoss des Randes nach aussen aufnimmt.",
+            "why": "Prüft den Stoss nach aussen. Es ist der Wert «Davon am Rand»; die Quelle rundet auf ein Zehntel."
+          },
+          "hole": {
+            "title": "Ein Loch schiebt den Zug auf 60°",
+            "setting": "Dieselbe Halbkugel mit einem Loch bis 29.0° vom Scheitel, wo der Kosinus ⅞ ist.",
+            "reads": "Der Winkel vom Scheitel, bei dem der Zug beginnt.",
+            "why": "Prüft das Loch mit einem Fall, der sich von Hand ausrechnen lässt.",
+            "step": "Über dem Ring liegt nur das Stück ab dem Loch: Im Gewicht steht cos φ₀ − cos φ statt 1 − cos φ. H = 0 verlangt dann cos φ₀ = cos φ·(2 − cos²φ). Mit cos φ = ½ gibt das ⅞."
+          },
+          "iron": {
+            "title": "Eisen für die Halbkugel: 294 kN",
+            "setting": "Eine geschlossene Halbkugel von 10 m Radius, 50 cm dick, 2000 kg/m³ schwer.",
+            "reads": "Der Zug, den alle Eisenringe zusammen halten.",
+            "why": "Prüft den grössten Wert von R mit einer Formel, die keine Suche braucht.",
+            "step": "Beim Wechsel ist H = 0, also N = ϱ·g·t·a·cos φ, und R = ϱ·g·t·a²·cos²φ·sin φ. Dort ist cos φ = (√5 − 1)/2 und sin²φ = 1 − cos²φ = cos φ. So wird aus cos²φ·sin φ die Potenz 5/2 von cos φ."
+          }
+        }
+      }
+    }
+  }
+}

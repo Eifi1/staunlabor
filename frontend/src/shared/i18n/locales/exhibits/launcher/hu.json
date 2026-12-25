@@ -1,0 +1,187 @@
+{
+  "experiments": {
+    "launcher": {
+      "at": {
+        "machine": "Két kerék áll egy labdányi távolságra egymástól, és egymással szemben forog. A közéjük tolt labdát mindkét futófelület megragadja, és előre kilövi.",
+        "throw": "Ha mindkét kerék egyformán gyorsan forog, a labda egyenesen repül. Ha az egyik gyorsabban forog, a labda pörögve indul, és repülés közben a pályája elhajlik: egymás mellett álló kerekekkel balra vagy jobbra, egymás fölött állókkal felfelé vagy lefelé.",
+        "pitching": "Így működnek a baseball dobógépei: a két kerék sebessége szabja meg, milyen gyorsan repül a labda, és mennyire pörög."
+      },
+      "flight_view": "A dobás felülről (fent) és oldalról (lent), mindkét nézet bal szélén a gép nagyítva. Folytonos: a labda a kerekek adta pörgéssel; szaggatott: ugyanaz a dobás pörgés nélkül.",
+      "trick_view": "Keresztben a labdán, az első futófelülettől (lent) a másodikig (fent): a labda egyes pontjai milyen gyorsan haladnak előre",
+      "play": {
+        "title": "A gép",
+        "hint": "Állítsa be mindkét kerék futófelületének sebességét, tegye a kerekeket egymás mellé vagy egymás fölé, és dobjon. A szöget, a magasságot és a levegőt lent állíthatja be.",
+        "throw": "Dobás",
+        "caption": "Fent: felülről, a dobó bal oldala felül. Lent: oldalról. Folytonos: a kerekek adta pörgéssel; szaggatott: ugyanaz a dobás pörgés nélkül. A szaggatott keresztvonal jelzi, hol olvassuk le az elhajlást. A repülésre merőlegesen a lépték nyújtott.",
+        "above": "Felülről",
+        "side": "Oldalról",
+        "layout": "Kerekek",
+        "layouts": {
+          "side": "Egymás mellett",
+          "stacked": "Egymás fölött"
+        },
+        "wheel1": {
+          "side": "A bal kerék futófelülete",
+          "stacked": "Az alsó kerék futófelülete"
+        },
+        "wheel2": {
+          "side": "A jobb kerék futófelülete",
+          "stacked": "A felső kerék futófelülete"
+        },
+        "wheel_hint": "Milyen gyorsan mozog a futófelület ott, ahol megragadja a labdát. 10 m/s az 36 km/h.",
+        "distance": "Az elhajlás leolvasása itt:",
+        "distance_hint": "A talaj mentén, a géptől mérve.",
+        "phase": {
+          "ready": "Kész. Dobja el a labdát.",
+          "flying": "Repül: {{t}} s.",
+          "done": "Földet ért {{t}} s után, {{landing}} m-re a géptől."
+        },
+        "verdict": {
+          "straight": "Egyenesen: a két futófelület egyformán gyors, a labda nem pörög, és úgy repül, mint pörgés nélkül.",
+          "airless": "Semmi sem hajlik el: levegő nélkül a pörgésnek nincs mibe kapaszkodnia, és a labda úgy repül, mint pörgés nélkül.",
+          "right": "Jobbra, a lassabb kerék felé: {{distance}} m-nél a labda {{bend}} cm-rel jobbra van a pörgés nélküli dobástól.",
+          "left": "Balra, a lassabb kerék felé: {{distance}} m-nél a labda {{bend}} cm-rel balra van a pörgés nélküli dobástól.",
+          "floats": "Lebeg: az alsó kerék a gyorsabb, és hátrapörgést ad neki. {{distance}} m-nél {{bend}} cm-rel magasabban van, mint pörgés nélkül.",
+          "dives": "Lebukik: a felső kerék a gyorsabb, és előrepörgést ad neki. {{distance}} m-nél {{bend}} cm-rel mélyebben van, mint pörgés nélkül.",
+          "short": "A labda {{distance}} m előtt földet ér. Olvassa le az elhajlást közelebb a géphez, vagy dobjon magasabbra vagy gyorsabban."
+        }
+      },
+      "figures": {
+        "launch": "Sebesség a dobáskor",
+        "spin": "Pörgés, fordulat másodpercenként",
+        "spin_factor": "Pörgési tényező, S",
+        "lift": "Magnus-erő a dobáskor, a súly arányában",
+        "landing": "Földet ér",
+        "bend": "Elhajlás a távolságnál",
+        "short": "előbb földet ér",
+        "drag": "Légellenállás a dobáskor, tömegegységre",
+        "lift_accel": "Magnus-erő a dobáskor, tömegegységre",
+        "top": "Legmagasabb pont",
+        "flight": "Idő a levegőben",
+        "plain_landing": "Pörgés nélkül földet ér"
+      },
+      "chart": {
+        "hint_side": "A pálya felülről nézve: mennyire jobbra, a talaj mentén megtett úthoz képest, pörgéssel és anélkül. A negatív balra jelent.",
+        "hint_stacked": "A pálya oldalról nézve: a magasság a talaj mentén megtett úthoz képest, pörgéssel és anélkül.",
+        "ahead": "A talaj mentén",
+        "across": "Jobbra",
+        "height": "Magasság",
+        "spin": "Pörgéssel",
+        "plain": "Pörgés nélkül",
+        "read": "itt leolvasva"
+      },
+      "change": {
+        "title": "A dobás megváltoztatása",
+        "hint": "A gép szöge és magassága, és a levegő. Levegő nélkül a labda még pörög, de semmi sem hajlik el.",
+        "elevation": "A dobás szöge",
+        "elevation_hint": "A vízszintes fölött. 0° vízszintesen dob.",
+        "height": "A gép magassága",
+        "height_hint": "Ahol a labda elhagyja, a talaj fölött.",
+        "air": "A levegő sűrűsége",
+        "air_hint": "{{sea}} kg/m³ Nathan levegője, a tengerszint közelében; feljebb ritkább. 0 a vákuum."
+      },
+      "model": {
+        "intro": "Az oldal egy két kerékkel eldobott baseball-labdát számol, két részben: a dobást a futófelületekről zárt alakban, aztán a repülést lépésről lépésre.",
+        "contact": "A labda csúszás nélkül gördül mindkét futófelületen: ahol egy futófelülethez ér, a felülete olyan gyorsan mozog, mint az. ω-val pörögve az egyik oldala v + rω-val, a másik v − rω-val mozog. Így a két futófelület átlagával indul, és a különbségük meg az átmérője hányadosával pörög.",
+        "factor": "Hogy a pörgés mennyit számít a sebességhez képest, azt az S pörgési tényező mondja meg. A futófelületekből ez a különbségük és az összegük hányadosa: a labda mérete kiesik. Ha az egyik kerék áll, S = 1.",
+        "drag": "Repülés közben a levegő fékezi a labdát, a mozgásával szemben, a sebessége négyzetével.",
+        "magnus": "A pörgő labdát ráadásul a pályájára merőlegesen is nyomja valami, derékszögben a mozgására és a tengelyére: a Magnus-erő. A labda gyorsabb futófelület felőli oldalától a lassabb felőli felé mutat, így a labda a lassabb kerék felé hajlik el.",
+        "fit": "C_L értékét megmérték. Nathan (2008) kétkerekű dobógéppel dobott baseball-labdákat és filmre vette őket, 0,09 és 0,6 közötti pörgési tényezőkkel; 0,1 és 0,3 között értékei Sawicki, Hubbard és Stronge (2003) két egyenesét követik. 0,6 fölött az oldal a méréseken túl meghosszabbítja az egyenest.",
+        "ball": "A labda hivatalos baseball-labda, mint Nathané: 0,145 kg, 36,4 mm sugarú; a levegő 1,23 kg/m³, szintén az övé. A légellenálláshoz az oldal C_D = 0,35-öt vesz: Kagan és Nathan egy dobásra 0,346-ot talált, több ezerre 0,28 és 0,58 közöttit."
+      },
+      "symbols": {
+        "v": "a labda sebessége induláskor",
+        "v12": "az első és a második futófelület sebessége",
+        "omega": "a labda pörgése (szögsebesség)",
+        "r": "a labda sugara",
+        "S": "pörgési tényező",
+        "FD": "légellenállás",
+        "CD": "ellenállási tényező",
+        "rho": "a levegő sűrűsége",
+        "A": "a labda keresztmetszete, πr²",
+        "FM": "Magnus-erő",
+        "CL": "felhajtóerő-tényező",
+        "hats": "a forgástengely és a mozgás iránya",
+        "m": "a labda tömege",
+        "vec_v": "a labda sebessége",
+        "g": "nehézségi gyorsulás, lefelé",
+        "vec_omega": "a labda pörgése, a tengelye menti vektorként",
+        "vec_r": "a labda helye",
+        "t": "a dobás óta eltelt idő"
+      },
+      "sweet": {
+        "intro": "A trükk ott történik, ahol a labda a futófelületekhez ér. Egyszerre gördül mindkettőn, így mindegyik futófelületnél a felülete olyan gyorsan mozog, mint az. A labdán keresztben pontjainak sebessége egyenletesen változik az egyik futófelületétől a másikéig: a közép az átlagot kapja, a különbség pedig megforgatja.",
+        "view_hint": "Minden nyíl azt mutatja, milyen gyorsan halad előre a labda adott pontja; szaggatottan az egyenletes változás az egyik futófelülettől a másikig. A középső nyíl az a sebesség, amellyel a labda elindul; amennyire a vonal ferde, az a pörgése.",
+        "now": "Itt a futófelületek {{v1}} és {{v2}} m/s-mal futnak: a labda {{v}} m/s-mal indul, és másodpercenként {{turns}} fordulatot tesz. Pörgési tényezője {{s}}, a futófelületek különbsége osztva az összegükkel.",
+        "faster": "Ha mindkét futófelület ugyanabban az arányban gyorsabb, ugyanaz marad a pörgési tényező és a felhajtóerő-tényező; a Magnus-erő ekkor a sebesség négyzetével nő. Itt a dobáskor a labda súlyának {{share}} %-a.",
+        "air": "Állítsa lent a levegő sűrűségét 0-ra: a labda még pörög, de semmi sem nyomja oldalra, és úgy repül, mint pörgés nélkül. Az elhajlás a levegő műve."
+      },
+      "computed": {
+        "system": "A repülés hat egyenletből álló rendszer, a labda helye és sebessége három irányban, a nehézségi erővel, a légellenállással és a Magnus-erővel:",
+        "motion": "A pörgés mozgásra merőleges része minden pillanatban megszabja az S pörgési tényezőt, és vele C_L-t. Maga a pörgés úgy marad, ahogy a kerekek adták.",
+        "steps": "A rendszert a klasszikus Runge–Kutta-módszer oldja meg 5 ms-os lépésekben, az Ön böngészőjében, ugyanazokkal a lépésekkel, mint az oldal számítómagjában. Hogy a labda hol éri el a talajt, és hol halad át a távolságon, azt a lépésén belül a lépés negyvenszeri felezésével találja meg. Minden dobás kétszer repül, pörgéssel és anélkül; az elhajlás az, hogy a kettő milyen messze van egymástól, ahol áthaladnak a távolságon.",
+        "check": "Az oldal tesztjei a forrásokhoz mérik a számítást: a pörgést a futófelületekből, a csúszásmentes gördülésből levezetve; a Magnus-erőt és a légellenállást a dobáskor Nathan képleteihez, Sawicki, Hubbard és Stronge illesztésével és Kagan és Nathan ellenállási tényezőjével; egy 75 mph-s, percenként 1800 fordulattal pörgő dobás elhajlását 55 láb után Nathan táblázatához, 21 hüvelyk, az oldalé 21,3; és a levegő nélküli dobástávolságot a tankönyvi képlethez.",
+        "left_out": "Kimaradt: a pörgés lassú csökkenése repülés közben; ahogy a légellenállás a sebességgel és a pörgéssel változik; a varratok; a kerekek tapadása, amely itt soha nem csúszik meg, és a közéjük szorított labda összenyomódása; a szél. 0,6-os pörgési tényező fölött C_L egyenese a méréseken túl folytatódik."
+      }
+    },
+    "checks": {
+      "cases": {
+        "launcher": {
+          "contact": {
+            "title": "Gördülés két futófelületen: másodpercenként 21,86 fordulat",
+            "setting": "Az oldal kezdete: a futófelületek 30 és 20 m/s-mal, a kerekek egymás mellett.",
+            "reads": "Csúszás nélkül gördülve egy test érintkezési pontjai úgy mozognak, mint a felületek, amelyekhez érnek (Wikipedia, „Rolling”). Kétkerekű dobógépben a labda sebességét és pörgését a két kerék sebessége szabja meg (Nathan 2008).",
+            "why": "Azt a pörgést ellenőrzi, amellyel az oldal a labdát repíti: (30 − 20)/(2 · 36,4 mm) = 137,4 másodpercenként, 21,86 fordulat.",
+            "step": "A két érintkezési pont egy átmérőnyire van egymástól, a dobásra merőlegesen. Ha a labda v-vel halad és ω-val pörög, az egyik v + rω-val, a másik v − rω-val mozog. A futófelületekkel egyenlővé téve: v = (v₁ + v₂)/2 és ω = (v₁ − v₂)/(2r)."
+          },
+          "lift": {
+            "title": "A Magnus-erő a dobáskor: 2,32 m/s²",
+            "setting": "Az oldal kezdete: a labda 25 m/s-mal indul, 0,2-es pörgési tényezővel.",
+            "reads": "F_M = ½·C_L·ρ·A·v², ω̂ × v̂ irányában (Nathan 2008), C_L = 0,09 + 0,6·S-sel S = 0,1 fölött (Sawicki, Hubbard és Stronge, ahogy Meyer és Bohn megadja); ez kitűnően leírja Nathan méréseit S = 0,1 és 0,3 között.",
+            "why": "Azt ellenőrzi, mit ad hozzá a pörgés a labda gyorsulásához az oldal mozgásegyenleteiben a dobáskor: C_L = 0,21, 2,317 m/s², nagyjából g negyede."
+          },
+          "drag": {
+            "title": "A légellenállás a dobáskor: 3,86 m/s²",
+            "setting": "Az oldal kezdete: a labda 25 m/s-mal indul.",
+            "reads": "F_D = ½·C_D·ρ·A·v², a mozgással szemben (Nathan 2008); egy eldobott baseball-labdára Kagan és Nathan C_D = 0,346-ot talált, közel 8000 dobásra pedig 0,28 és 0,58 közöttit.",
+            "why": "A légellenállást ellenőrzi az oldal mozgásegyenleteiben: 0,346-tal 3,818 m/s² lenne. Az oldal 0,35-öt vesz, az értéket két jegyre, így 3,862 m/s²-e 1,2 %-kal több, az utolsó jegye felén belül."
+          },
+          "table": {
+            "title": "Nathan dobása: 21 hüvelyk 55 láb után",
+            "setting": "Egy 75 mph-s (33,5 m/s) dobás percenként 1800 fordulattal, S = 0,20: a futófelületek 40,39 és 26,67 m/s-mal, egymás mellett, vízszintesen 2 m-ről dobva; az elhajlás 55 lábnál (16,76 m) leolvasva.",
+            "reads": "Nathan táblázata egy ilyen dobás elhajlását 55 láb után 21 hüvelyknek adja, Adair légellenállásával és Sawicki, Hubbard és Stronge felhajtóerejével számolva, összhangban a megfigyelésekkel.",
+            "why": "Az oldal repülését egészében ellenőrzi: elhajlása 55 láb után 54,0 cm (21,3 hüvelyk), a táblázat 53,3 cm-ével szemben, fél hüvelyken belül, ami a táblázat kerekítése."
+          },
+          "vacuum": {
+            "title": "Levegő nélkül: 56,87 m",
+            "setting": "Nincs levegő; egyenlő futófelületek 25 m/s-mal, tehát nincs pörgés; 30°-ban dobva 1 m-ről.",
+            "reads": "Egy v sebességgel, θ szögben, y₀ magasságból eldobott test d = (v·cos θ/g)·(v·sin θ + √((v·sin θ)² + 2g·y₀)) után ér földet (Wikipedia, „Projectile motion”).",
+            "why": "A lépésenként számolt repülést és a lépésén belül megtalált földet érést ellenőrzi: 56,87 m a talaj mentén."
+          }
+        }
+      },
+      "symbols": {
+        "launcher_v": "a labda sebessége induláskor",
+        "launcher_r": "a labda sugara",
+        "launcher_omega": "a labda pörgése",
+        "launcher_v12": "a két futófelület sebessége",
+        "launcher_f": "fordulat másodpercenként",
+        "launcher_aM": "Magnus-erő a labda tömegére vetítve",
+        "launcher_FM": "Magnus-erő",
+        "launcher_m": "a labda tömege",
+        "launcher_CL": "felhajtóerő-tényező",
+        "launcher_rho": "a levegő sűrűsége",
+        "launcher_A": "a labda keresztmetszete",
+        "launcher_S": "pörgési tényező",
+        "launcher_aD": "légellenállás a labda tömegére vetítve",
+        "launcher_FD": "légellenállás",
+        "launcher_CD": "ellenállási tényező",
+        "launcher_d": "elhajlás 55 láb után",
+        "launcher_x": "hely a dobásra merőlegesen, pörgéssel és anélkül",
+        "launcher_range": "dobástávolság a talaj mentén",
+        "launcher_theta": "a dobás szöge a vízszintes fölött",
+        "launcher_y0": "a magasság, ahonnan a labda indul"
+      }
+    }
+  }
+}

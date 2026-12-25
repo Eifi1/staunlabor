@@ -1,0 +1,193 @@
+{
+  "experiments": {
+    "girder": {
+      "at": {
+        "plank": "A spruce plank, 20 cm wide and 3 cm thick, lies across a gap of 3 m, resting on both ends. Laid flat, it bends visibly under a weight of 30 kg in its middle: by 4.3 cm.",
+        "edge": "Stood on its edge and held at the sides so that it cannot tip over, the same plank hardly gives under the same weight: by less than a millimetre.",
+        "fibres": "Where it bends, the wood is squeezed at the top and stretched at the bottom; between the two lies a line that keeps its length. Here you lay the plank flat or on edge, make its wood into an I-beam or a tube, and load it until it breaks."
+      },
+      "view_scene": "The plank from the side across the gap, with the load, the stresses and the sag",
+      "view_section": "The plank's cross-section and the stress across its height",
+      "view_trick": "The stiffness of the same wood against the height of its cross-section",
+      "play": {
+        "title": "Load, turn, break",
+        "hint": "Lay the plank flat or stand it on its edge, make its wood into an I-beam or a tube, and choose the material. With ▶ the load walks across the plank and back. “Until it breaks” puts on one kilogram more than the plank bears at that place. “Start again” puts 30 kg back on the middle of the flat spruce plank.",
+        "to_break": "Until it breaks",
+        "section": "Cross-section",
+        "sections": {
+          "flat": "Flat",
+          "edge": "On edge",
+          "ibeam": "I-beam",
+          "tube": "Tube"
+        },
+        "material": "Material",
+        "materials": {
+          "spruce": "Spruce",
+          "oak": "Oak",
+          "steel": "Steel"
+        },
+        "load": "Load",
+        "load_hint": "The mass standing on the plank; none at the far left. The marks: 30 kg as on this page, and 80 kg.",
+        "place": "Where the load stands",
+        "place_hint": "How far the load stands from the left support. The mark: the middle.",
+        "span": "Span",
+        "span_hint": "The distance between the two supports. The sag under a load grows with the cube of the span. The mark: 3 m as on this page.",
+        "width": "Plank's width",
+        "width_hint": "On edge the width is the height. The I-beam and the tube of the same wood are as tall as the plank is wide. The mark: 200 mm as on this page.",
+        "thickness": "Plank's thickness",
+        "thickness_hint": "Laid flat the thickness is the height; at most half the width. The mark: 30 mm as on this page.",
+        "own_weight": "Own weight",
+        "own_weight_hint": "Whether the plank also sags under its own weight.",
+        "caption": "From the side: the plank on its two supports, as thick as it is against its span. It is squeezed at the top and stretched at the bottom, in two colours, the stronger the nearer the stress comes to the strength; dashed, the line that keeps its length. The sag is drawn enlarged, as the bottom left corner says.",
+        "true_scale": "Sag true to scale",
+        "enlarged": "Sag enlarged {{n}} times",
+        "breaks_word": "Broken!",
+        "yields": "Yields!",
+        "status": {
+          "holds_wood": "The plank holds: it sags {{sag}} and reaches {{share}} % of its bending strength. It would break under {{kg}} at this place.",
+          "holds_steel": "The plank holds: it sags {{sag}} and reaches {{share}} % of its yield strength. It would bend for good under {{kg}} at this place.",
+          "breaks_wood": "The plank breaks: at its edge the stress reaches {{stress}}, more than the bending strength of {{strength}}.",
+          "breaks_steel": "The plank yields: at its edge the stress reaches {{stress}}, more than the yield strength of {{strength}}; it bends for good.",
+          "own_wood": "The plank breaks under its own weight alone.",
+          "own_steel": "The plank bends for good under its own weight alone.",
+          "support": "The load stands on a support and does not bend the plank. Sag: {{sag}}."
+        },
+        "compare": "In the middle {{mid}}; laid flat it would be {{flat}}.",
+        "outside": "Here beam theory holds only roughly: the plank is less than ten times as long as it is high, or it sags by more than a tenth of its span.",
+        "sag": "Largest sag",
+        "stiffer": "Stiffer than flat",
+        "stronger": "Stronger than flat",
+        "stress": "Largest stress",
+        "share": "Of the strength",
+        "bears": "Bears at this place",
+        "on_support": "on the support",
+        "mass": "Plank's mass",
+        "inertia": "Second moment of area"
+      },
+      "chart": {
+        "squeezed": "squeezed",
+        "stretched": "stretched",
+        "strength": "Strength",
+        "caption": "The plank cut through where it is stressed most: on the left its cross-section in true proportions, on the right the stress across its height, squeezed at the top, stretched at the bottom, nothing on the middle line. Dashed, the material's strength where it falls within the scale; its value stands at the bottom left."
+      },
+      "trick": {
+        "axis_height": "Height of the cross-section",
+        "axis_stiffer": "Stiffer than flat",
+        "caption": "The same wood stood up to different heights: as a rectangle it grows stiffer with the square of its height, from flat (the thickness) to on edge (the width). The I-beam and the tube, as tall as the plank is wide, lie above."
+      },
+      "sweet": {
+        "trick": "What makes a plank stiff is not how much wood it has but how far its wood lies from the middle line. Each fibre is squeezed or stretched the more, the further out it lies, and resists with that longer lever: it counts with the square of its distance. The same wood stood on its edge therefore grows stiffer with the square of its height.",
+        "numbers": "The spruce plank, 200 × 30 mm: on its edge 44.4 times as stiff as flat, as an I-beam of the same wood 75.6 times, as a tube 60.3 times. On its edge it is even 2.22 times as stiff as the same plank of steel laid flat; the steel plank weighs 140 kg and sags 7.2 mm under 30 kg, 5.4 mm of them under its own weight."
+      },
+      "model": {
+        "intro": "Euler and Bernoulli's beam theory describes a slender plank that bends: every cross-section stays flat and at right angles to the bent middle line. Fibres above it get shorter, fibres below it longer; the middle line itself keeps its length.",
+        "bending": "The curvature of the bending line is the bending moment over the flexural rigidity E·I: where the moment is large the plank bends a lot, where the plank is stiff, little.",
+        "middle": "In the middle, the sag from a load F in the middle and the sag from the own weight q per metre add up.",
+        "middle_numbers": "The spruce plank, 200 × 30 mm, laid flat across 3 m: 36.8 mm from 30 kg and 6.5 mm from its own 8.5 kg, together 43.3 mm.",
+        "anywhere": "With the load at a, it bends the plank like this to its left, and as in a mirror to its right. The plank lies deepest where it is level, between the load and the middle.",
+        "anywhere_numbers": "With the 30 kg at a quarter, 0.75 m from the left support, the plank without its own weight sinks by 25.7 mm at most, 1.32 m from the left support.",
+        "section": "The second moment of area counts every fibre with the square of its distance from the middle line. Laid flat the thickness h is the height, on edge the width b, and the height counts cubed.",
+        "section_numbers": "200 over 30 mm: (200/30)² = 44.4 times stiffer. On its edge the spruce plank sags 0.97 mm instead of 43.3 mm.",
+        "shapes": "The same wood shared out differently: as an I-beam as tall as the plank is wide, its flanges half as wide, flanges and web equally thick; as a tube as wide across as the plank is wide. The wall follows from the wood's area.",
+        "shapes_numbers": "The I-beam has flanges 16.3 mm thick and is 75.6 times as stiff as the flat plank, the tube with its 10.1 mm wall 60.3 times, the plank on edge 44.4 times.",
+        "stress": "The stress grows in a straight line from nothing on the middle line to the edges, squeezed at the top, stretched at the bottom. It is largest at the edge where the moment is largest.",
+        "stress_numbers": "Under 30 kg in its middle the flat spruce plank reaches 8.4 MPa, 12 % of its bending strength of 68 MPa.",
+        "breaking": "The plank breaks when the stress at its edge reaches the bending strength σ_B. For a load in the middle, without the own weight, the breaking load follows from σ = 3FL/(2bh²).",
+        "breaking_numbers": "Flat 2720 N, the weight of 277 kg, with its own weight 273 kg. On edge it bears 6.67 times as much, 1845 kg with its own weight, unless it tips over sideways first.",
+        "galileo": "Galileo asked exactly this in 1638: why a ruler stood on edge bears a great weight while laid flat it does not bear a smaller one. His answer, in the ratio of the width to the thickness, is right. His reckoning, though, let every fibre pull with its full strength about the bottom edge and promised three times the load. His rule for a load off the middle holds too: at a quarter of the span the plank bears 4/3 as much as in the middle."
+      },
+      "computed": {
+        "system": "The whole model is a boundary-value problem: the bending line, differentiated four times, is the load per length, the own weight everywhere and the load at its place.",
+        "beam": "Differentiated four times, the bending line gives the load per length; at both supports the plank does not sink and carries no moment.",
+        "solved": "It is solved in closed form: the known solutions for the point load and for the even load, added. The page finds the deepest point by halving the span 60 times: the slope falls from left to right, since the moment is nowhere negative, so there is exactly one place where it is zero. The largest moment lies under the load or where the shear force changes sign, and the breaking load follows from it without trial and error.",
+        "left_out": "Left out: that a plank on edge tips over sideways and twists under a load unless something holds it, and that an I-beam's thin flanges buckle; shear, which bends a short, deep beam further; knots, grain and moisture in the wood and its creep under a load that stays; steel bending for good past its yield strength; how a load stands on a narrow edge. The formulas hold within 5 % for beams more than ten times as long as high that sag by less than a tenth of their span; the wood's values are for clear wood without knots."
+      },
+      "symbols": {
+        "E": "the material's Young's modulus",
+        "I": "the cross-section's second moment of area",
+        "w": "sag, counted downwards",
+        "x": "distance from the left support",
+        "M": "bending moment",
+        "wm": "sag in the middle",
+        "F": "the load's weight",
+        "L": "span",
+        "q": "own weight per metre",
+        "a": "the load's distance from the left support",
+        "La": "the load's distance from the right support",
+        "I12": "second moment of area flat and on edge",
+        "b": "the plank's width",
+        "h": "the plank's thickness",
+        "Ishapes": "second moment of area of the I-beam and of the tube",
+        "BH": "the I-beam's flange width and height",
+        "t": "thickness of the flanges and the web",
+        "Dd": "the tube's outer and inner diameter",
+        "sigma": "stress",
+        "z": "distance from the middle line, counted downwards",
+        "Mmax": "largest bending moment",
+        "c": "the edge's distance from the middle line",
+        "FB": "breaking load in the middle",
+        "sigmaB": "bending strength",
+        "w4": "fourth derivative of the sag",
+        "delta": "Dirac's delta function: the whole load at one place"
+      }
+    },
+    "checks": {
+      "cases": {
+        "girder": {
+          "centre": {
+            "title": "Flat, 30 kg in the middle: 36.8 mm",
+            "setting": "The spruce plank, 200 × 30 mm, laid flat across 3 m, 30 kg in the middle, without its own weight; E = 10 000 N/mm².",
+            "reads": "A beam on two supports sinks under a load in its middle by F·L³/(48·E·I) there; a rectangle's second moment of area is b·h³/12.",
+            "why": "Checks the bending line and the flat plank's second moment of area. By hand: 294.2 N · 27 m³/(48 · 10 GPa · 4.5·10⁻⁷ m⁴) = 36.8 mm."
+          },
+          "on_edge": {
+            "title": "On edge: 0.83 mm, 44.4 times less",
+            "setting": "The same plank on its edge, otherwise as above.",
+            "reads": "On edge the width is the rectangle's height: I = h·b³/12.",
+            "why": "Checks that on edge the width counts cubed. By hand: I = 0.03 · 0.2³/12 = 2·10⁻⁵ m⁴, so 0.83 mm, (200/30)² = 44.4 times less than flat."
+          },
+          "off_centre": {
+            "title": "The load at a quarter: 25.7 mm",
+            "setting": "The flat plank, the 30 kg 0.75 m from the left support, without its own weight.",
+            "reads": "Under a load at a distance a from the nearer support a beam sinks by F·a·(L² − a²)^(3/2)/(9√3·L·E·I) at most.",
+            "why": "Checks the bending line for a load off the middle, and the search for the deepest point. By hand: 25.7 mm. The source puts the deepest point √((L² − a²)/3) = 1.68 m from the nearer support; it lies that far from the farther one, 1.32 m from the left."
+          },
+          "own_weight": {
+            "title": "Its own weight alone: 6.5 mm",
+            "setting": "The flat plank without a load, with its own weight: 470 kg/m³, 27.7 N per metre.",
+            "reads": "Under an even load q per length the middle of a beam on two supports sinks by 5·q·L⁴/(384·E·I).",
+            "why": "Checks the own weight's share. By hand: 5 · 27.7 N/m · 81 m⁴/(384 · 4500 N·m²) = 6.5 mm."
+          },
+          "rupture": {
+            "title": "The breaking load flat: 2720 N",
+            "setting": "The flat plank, the load in the middle, without its own weight; bending strength 68 N/mm².",
+            "reads": "The bending strength is the largest stress at the edge at the moment of fracture; for a rectangle with the load in the middle σ = 3FL/(2bd²).",
+            "why": "Checks the breaking load. By hand: F = 2 · 68 MPa · 0.2 m · (0.03 m)²/(3 · 3 m) = 2720 N, the weight of 277 kg."
+          },
+          "galileo": {
+            "title": "Galileo's ruler: 6.67 times stronger on edge",
+            "setting": "The plank on its edge, compared with flat, without its own weight.",
+            "reads": "Galileo, 1638: a ruler wider than it is thick resists fracture more on its edge than lying flat, in the ratio of the width to the thickness.",
+            "why": "Checks the breaking load both ways against the oldest source. By hand: 200/30 = 6.67; on edge 18 133 N, flat 2720 N."
+          }
+        }
+      },
+      "symbols": {
+        "girder_delta": "sag in the middle",
+        "girder_deltamax": "largest sag",
+        "girder_F": "the load's weight",
+        "girder_L": "span",
+        "girder_E": "Young's modulus",
+        "girder_I": "second moment of area",
+        "girder_bh": "the plank's width and thickness",
+        "girder_a": "the load's distance from the nearer support",
+        "girder_q": "own weight per metre",
+        "girder_rho": "the wood's density",
+        "girder_sigma": "bending strength",
+        "girder_Fbreak": "breaking load",
+        "girder_bd": "the specimen's width and thickness",
+        "girder_TX": "the loads the ruler just bears on edge and flat"
+      }
+    }
+  }
+}

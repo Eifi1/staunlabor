@@ -7,6 +7,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/fluorescence";
 import { ExhibitFrame } from "./exhibit-frame";
 import { FluorescenceComputed, FluorescenceModel, FluorescenceTrick } from "./fluorescence-sections";
 import { LevelView, SceneView, SpectrumView } from "./fluorescence-views";
@@ -59,6 +60,7 @@ export function FluorescencePage() {
   return (
     <ExhibitFrame
       exhibit="fluorescence"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.fluorescence.at.room")}</p>

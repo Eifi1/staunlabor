@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "leidenfrost": {
+      "at": {
+        "plate": "Egy fémlapot az Ön által beállított hőmérsékletre fűtenek, és fölötte egy pipetta cseppenként vizet ejt rá. Valamivel 100 °C fölött a csepp szétterül a fémen, felforr, és egy-két másodperc alatt sistergve eltűnik.",
+        "drop": "Ha a lapot nagyjából 200 °C fölé fűti, a cseppek egészen másként viselkednek: golyóvá húzódnak össze, ide-oda cikáznak a lapon, mintha be volna olajozva, és egy percig vagy tovább is megmaradnak. Még forróbb lapon megint valamivel hamarabb eltűnnek – de sosem olyan gyorsan, mint a hidegebb lapon."
+      },
+      "view_hanging": "A csepp a pipettán lóg a {{plate}} °C-os lap fölött",
+      "view_floating": "A csepp a {{plate}} °C-os lap fölött lebeg, {{film}} µm gőzön",
+      "view_touching": "A csepp szétterülve fekszik a {{plate}} °C-os lapon, és forr",
+      "view_gone": "A csepp eltűnt; a lap {{plate}} °C-os",
+      "play": {
+        "title": "A forró lap",
+        "hint": "Állítsa be a lap hőmérsékletét, és ejtsen rá egy cseppet. A lapot fel- vagy lecsavarhatja, amíg a csepp él.",
+        "plate": "A lap hőmérséklete",
+        "plate_hint": "A lap Leidenfrost-pontja, {{point}} °C fölött a csepp lebeg.",
+        "drop": "Csepp ejtése",
+        "caption": "Egy {{radius}} mm sugarú csepp. A lebegő csepp alatti gőzréteg tízszer vastagabbnak van rajzolva, mint amilyen.",
+        "ready": "A csepp a pipettán lóg. Állítsa be a lapot, és ejtse le.",
+        "floating": "A csepp {{film}} µm gőzön lebeg. Ezen a lapon {{life}} s-ig él.",
+        "touching": "A csepp hozzáér a fémhez, és sistergve elforr: {{life}} s alatt.",
+        "gone": "{{time}} s után a csepp eltűnt."
+      },
+      "figures": {
+        "time": "A csepp leesése óta",
+        "radius": "A csepp sugara",
+        "film": "Gőzréteg alatta",
+        "life": "Élettartam ezen a lapon"
+      },
+      "chart": {
+        "lifetime": "Élettartam",
+        "plate": "A lap hőmérséklete",
+        "point": "Leidenfrost-pont",
+        "here": "Ön itt áll",
+        "flux": "Hőáram az alsó oldalba",
+        "lifetime_hint": "Mennyi ideig él egy friss csepp a lapon, a lap hőmérsékletének függvényében, logaritmikus skálán: minden dekád tízszerese az alatta lévőnek."
+      },
+      "change": {
+        "title": "A lap és a csepp megváltoztatása",
+        "hint": "Egy érdes, vízköves vagy oxidálódott lap megemeli a Leidenfrost-pontot; egy nagyobb csepp tovább él.",
+        "radius": "A csepp sugara",
+        "radius_hint": "A kapilláris hossz, 2,5 mm fölött egy valódi csepp tócsává lapul; a számítás gömbnek hagyja.",
+        "point": "A lap Leidenfrost-pontja",
+        "point_hint": "Víznél sima fémen nagyjából 193 °C.",
+        "at_point": "A Leidenfrost-pontban, {{point}} °C-on",
+        "peak": "Élettartam a pontban, a leghosszabb",
+        "touching": "Közvetlenül alatta, érintkezve",
+        "film": "Gőzréteg a pontban",
+        "ratio": "A ponton át a csepp élete {{times}}-szorosára nő."
+      },
+      "model": {
+        "intro": "Ahol a csepp alja a forró laphoz ér, azonnal felforr. A Leidenfrost-pont fölött a közben keletkező gőz leemeli a csepp többi részét a fémről, mielőtt az újra hozzáérhetne. Ettől kezdve minden hőnek egy vékony gőzrétegen kell átjutnia, a gőz pedig rosszul vezeti a hőt: a csepp a saját szigetelésén él.",
+        "flux": "A rétegen átvezetett hő, négyzetméterenként k·ΔT/e, vizet párologtat el a csepp aljáról: J kilogrammot négyzetméterenként és másodpercenként. Minél vékonyabb a réteg, annál gyorsabban.",
+        "film": "Hogy milyen vastag a réteg, azt a saját nyomása dönti el: a gőznek oldalt kell kiszöknie a szűk résen, ehhez nyomás kell, és ez a nyomás tartja a csepp súlyát. Több hő több gőzt és vastagabb réteget ad. Egy 2 mm-es csepp alatt a 250 °C-os lapon 62 µm.",
+        "shrink": "A víz, amelyet a csepp elveszít, elsőrendű egyenletet ad a sugarára, r-re: hő a rétegen át a csepp teljes szélességén, πr², és a körülötte lévő forró gőzből, mint egy golyó körül, 4πk·r·ΔT. 250 °C-on 89 % jön a rétegen át. Egy 2 mm-es csepp ott 148 s-ig él; a pontban, 193 °C-on 225 s-ig, a legtovább.",
+        "touch": "A pont alatt a csepp hozzáér a fémhez. Ezt durván számoljuk: a csepp a sugara s = 3-szorosára terülő tócsává válik, és rajta át rögzített h = 40 000 W/(m²·K) mellett kap hőt, így a sugara egyenletesen csökken. 120 °C-on 2,4 s alatt tűnik el, 150 °C-on 0,96 s alatt; közvetlenül a pont alatt 0,52 s alatt, 436-szor hamarabb, mint közvetlenül fölötte."
+      },
+      "symbols": {
+        "J": "az alsó oldalról elpárolgott víz négyzetméterenként és másodpercenként",
+        "q": "hőáram a rétegen át",
+        "k": "a gőz hővezető képessége",
+        "dT": "a lap hőmérséklete a csepp 100 °C-a fölött",
+        "L": "a víz párolgáshője, 2256 kJ/kg",
+        "e": "a gőzréteg vastagsága",
+        "mu": "a gőz viszkozitása",
+        "r": "a csepp sugara",
+        "rho_v": "a gőz sűrűsége",
+        "rho_w": "a víz sűrűsége 100 °C-on, 958 kg/m³",
+        "g": "nehézségi gyorsulás",
+        "t": "idő",
+        "s": "a tócsa sugara a cseppéhez képest, 3",
+        "h": "az érintkező tócsa hőátadási tényezője, 40 000 W/(m²·K)",
+        "tau": "a csepp élettartama",
+        "r0": "a csepp sugara, amikor leesik",
+        "E": "párolgási szám",
+        "gamma": "a víz felületi feszültsége 100 °C-on",
+        "lc": "kapilláris hossz, 2,5 mm"
+      },
+      "computed": {
+        "system": "A sugarat a klasszikus Runge–Kutta-módszer 10 ms-onként számolja, mégpedig r²-ben, amelynek változási sebessége véges marad, amikor a csepp eltűnik – mert a lapot bármikor el lehet csavarni, és a cseppnek azonnal válaszolnia kell; érintkezve a sugár egyenletes sebességgel csökken, pontosan. A grafikonhoz, amely háromszáz hőmérsékleten kéri az élettartamot, ugyanazt az egyenletet kvadratúrával összegezzük, a Simpson-szabállyal r^(1/4)-ben; a kettő az ezredmásodperc töredékéig egyezik.",
+        "lifetime": "Az élettartam az az idő, amely alatt a sugár r₀-ról nullára csökken: a sugár minden dr darabja dr osztva azzal a sebességgel, amellyel csökken.",
+        "number": "A réteg Sobac és munkatársai párolgási számával, E-vel felírva: a gőz hővezető képessége és viszkozitása szorozva a lap túlhevítésével, a víz felületi feszültségéhez és párolgáshőjéhez viszonyítva. A réteg E negyedik gyöke szerint nő – ezt a kitevőt találta Biance, Clanet és Quéré egy tócsa alatt; kis csepp alatt a köbgyököt találták.",
+        "data": "A víz sűrűsége, párolgáshője és felületi feszültsége 100 °C-on, valamint a gőz sűrűsége, viszkozitása és hővezető képessége 1 atm-en a NIST adatai; a gőzé a réteg középhőmérsékletén értendő, félúton a lap és a csepp között, ahogy Sobac és munkatársai veszik (175 °C a 250 °C-os lap fölött).",
+        "check": "Az oldal tesztjei a lépéseket a kvadratúrához és egy saját, magában a sugárban futó Runge–Kutta-módszerhez mérik; a réteg nyomását erők összegeként írják ki, és megkapják a csepp súlyát. 370 °C-on az oldal E-je 1,214·10⁻⁶, 0,37 %-kal Sobac és munkatársai 1,21·10⁻⁶-ja fölött. A számítás az Ön böngészőjében fut, ugyanazokkal a képletekkel, mint az oldal számítómotorja.",
+        "compare": "Sobac és munkatársai a réteg valódi alakját számolják, egy vékony gyűrűt egy vastagabb zseb körül, és a gőzt a csepp körül mindenütt; egy 0,1 ml-es cseppnek 300 °C-on 230 s-ot adnak. Ez az oldal 189 s-ot ad neki, 18 %-kal kevesebbet.",
+        "left_out": "Kimarad: a réteg valódi alakja (egy csepp alatt vékony gyűrű, a nyak, egy vastagabb zseb körül, és a víz nagy része a nyaknál párolog el; itt a réteg lapos és olyan széles, mint a csepp); hogy a kapilláris hossznál, 2,5 mm-nél nagyobb csepp tócsává lapul; hogy kis csepp alatt a réteg E köbgyöke szerint nő, nem a negyedik gyöke szerint; a levegő a csepp körüli gőzben, és a konvekció, amely a tetejét melegíti; a lap lehűlése a csepp alatt; a sugárzás; az átmenet a pont alatt, ahol egy valódi csepp időnként hozzáér, és élettartama az utolsó néhány tíz fokon a csúcs felé emelkedik – itt ugrik; és hogy maga a pont is a laptól függ."
+      },
+      "sweet": {
+        "jump": "A trükk: több hő kevesebbet hoz. Közvetlenül a pont alatt a fém négyzetméterenként 3,7 MW-ot önt a cseppbe; közvetlenül fölötte a gőz 51 kW-ot enged át, 73-szor kevesebbet. A csepp élettartama ezt tükrözi: fél másodpercről csaknem négy percre.",
+        "flux": "A pont fölött a forróbb lap vastagabb réteget csinál, amely kicsit rosszabbul engedi át a hőt; ezért a csepp hamarabb eltűnik, de csak lassan: 400 °C-on egy 2 mm-es csepp még 77 s-ig él, 85 µm gőzön. A pontban a párolgási szám {{number}}.",
+        "chart_hint": "A csepp alsó oldalába jutó hőáram a lap hőmérsékletének függvényében, logaritmikus skálán: a pont alatt a fémen át, fölötte a gőzön át. Zuhanása a pontban a forrásgörbe minimuma."
+      }
+    },
+    "checks": {
+      "cases": {
+        "leidenfrost": {
+          "point": {
+            "title": "A leghosszabb élet a Leidenfrost-pontban",
+            "setting": "Az oldal 2 mm-es cseppje; a grafikonja félfokonként végigpásztázva 105 és 400 °C között.",
+            "reads": "A víz Leidenfrost-pontja nagyjából 193 °C; úgy is vehető, mint az a hőmérséklet, amelyen a lebegő csepp a legtovább tart.",
+            "why": "Ellenőrzi, hogy az oldal élettartama ott tetőzik, ahol a csepp lebegni kezd: 193,0 °C-on, 225 s, szemben a közvetlenül alatta mért fél másodperccel. Egy réteg, amely forróbb lapon vékonyodna, vagy egy érintkező csepp, amely kitartana, elmozdítaná a csúcsot."
+          },
+          "number": {
+            "title": "Sobac és munkatársai párolgási száma",
+            "setting": "A lap 370 °C-on; a gőz a réteg középhőmérsékletén, 235 °C-on.",
+            "reads": "E = λ_v·μ_v·ΔT/(γ·ρ_v·ℓ_c·L), a gőz tulajdonságai a réteg középhőmérsékletén, a folyadéké a forrásponton; vízre 1 atm-en és 370 °C-on E = 1,21·10⁻⁶.",
+            "why": "Ellenőrzi a víz és a gőz adatait, amelyekből a réteg felépül: a NIST sorai 1,214·10⁻⁶-ot adnak, 0,37 %-kal a forrás három jegye fölött. A gőz a lap hőmérsékletén véve a rétegé helyett más E-t adna."
+          },
+          "film": {
+            "title": "A gőzréteg a csepp alatt",
+            "setting": "Egy 2 mm-es csepp a 250 °C-os lapon; a gőz 175 °C-on.",
+            "reads": "A gőz Stokes-áramlásként áramlik ki a rétegből, q = −(e³/12μ_v)·∇P; a rétegen átvezetett hőből keletkezik, J = λ_v·(T_w − T_sat)/(L·e). Biance és munkatársai mérték meg elsőként a réteget: 30–100 µm.",
+            "why": "Ellenőrzi a réteget, amelyet az oldal rajzol, és amelyen minden élettartam nyugszik: 62,49 µm, a mért tartományon belül. 1/12 helyett 1/6-tal, vagy a csepp súlya nélkül más lenne.",
+            "step": "A csepp πr² szélességén keletkező gőz oldalt szökik ki: w = J/ρ_v mellett az alatta lévő nyomás p = 3μ_v·w·(r² − x²)/e³ (x a középtől mért távolság), ereje πr²·3μ_v·w·r²/(2e³). Ez az erő a súly, (4/3)πr³·ρ_w·g: e⁴ = 9μ_v·λ_v·ΔT·r/(8ρ_v·L·ρ_w·g)."
+          },
+          "scaling": {
+            "title": "Biance és munkatársai negyedik gyöke",
+            "setting": "Egy 2 mm-es csepp a 250 °C-os és a 400 °C-os lapon.",
+            "reads": "A réteg vastagsága E egy hatványa szerint nő: tócsa alatt E^(1/4) szerint, találták Biance és munkatársai, kis csepp alatt E^(1/3) szerint; Sobac és munkatársai a legvékonyabb helyen, a nyaknál, minden méretre E^(1/3)-ot találnak.",
+            "why": "Ellenőrzi, hogyan nő a réteg a lap hőjével: 250-ről 400 °C-ra 1,365-szer vastagabb. Az oldal rétege minden cseppre megtartja a tócsa negyedik gyökét, egy lapos, a cseppel egyforma széles réteget, amely a súlyát tartja; a köbgyök a kis cseppek alatt azok közé tartozik, amiket kihagy.",
+            "step": "Adott sugárnál a réteg e ∝ E^(1/4), és E ∝ λ_v·μ_v·ΔT/ρ_v (a víz γ-ja, ℓ_c-je és L-je mindkét lapnál ugyanaz), a NIST gőzével 175 és 250 °C-on."
+          },
+          "lifetime": {
+            "title": "Egy 2 mm-es csepp 250 °C-on",
+            "setting": "Egy 2 mm-es csepp a 250 °C-on tartott lapra ejtve, lépésenként számolva, amíg el nem tűnik.",
+            "reads": "A rétegen át a hő vezetéssel jut át, J = λ_v·ΔT/(L·e); egy magányos csepp körül a gőz hőmérséklete T(r) = T₁ + (T₀ − T₁)·R/r, ahol T₁ a távoli hőmérséklet, itt a lapé; az élettartam τ = ρ_w∫dV/(−Ṁ). Sobac és munkatársai teljesebb modellje 0,1 ml-nek 300 °C-on 230 s-ot ad.",
+            "why": "Ellenőrzi az oldal óráját ugyanazzal a kézzel összegzett törvénnyel szemben: 148,41 s, egy milliomodnál kisebb eltéréssel. Lépések, amelyek a csepp végét egy lépésen belül elvesztenék, vagy az r²-beli sebesség r-belinek véve, egy lépéssel vagy egy tényezővel tévednének.",
+            "step": "Az elvesztett víz, ρ_w·4πr²·dr/dt, a rétegen átjutó hő, πr²·λ_v·ΔT/e, és a csepp körüli gőzből jövő hő, 4π·λ_v·r·ΔT, osztva L-lel: dr/dt = −(λ_v·ΔT/(ρ_w·L))·(1/(4e) + 1/r). Majd τ = ∫₀^r₀ dr/|dr/dt|, a középponti szabállyal 20 000 darabban összegezve."
+          }
+        }
+      },
+      "symbols": {
+        "leidenfrost_TL": "Leidenfrost-pont",
+        "leidenfrost_tau": "a csepp élettartama",
+        "leidenfrost_Tw": "a lap hőmérséklete",
+        "leidenfrost_T12": "a két lap hőmérséklete",
+        "leidenfrost_E": "párolgási szám",
+        "leidenfrost_k": "a gőz hővezető képessége",
+        "leidenfrost_mu": "a gőz viszkozitása",
+        "leidenfrost_dT": "a lap hőmérséklete a forráspont fölött, T_w − T_sat",
+        "leidenfrost_gamma": "a víz felületi feszültsége",
+        "leidenfrost_rho_v": "a gőz sűrűsége",
+        "leidenfrost_lc": "kapilláris hossz",
+        "leidenfrost_L": "párolgáshő",
+        "leidenfrost_e": "a gőzréteg vastagsága",
+        "leidenfrost_r": "a csepp sugara",
+        "leidenfrost_r0": "a csepp sugara, amikor leesik",
+        "leidenfrost_rho_w": "a víz sűrűsége",
+        "leidenfrost_g": "nehézségi gyorsulás",
+        "leidenfrost_q": "a gőz térfogatárama a rétegen át",
+        "leidenfrost_P": "nyomás a rétegben",
+        "leidenfrost_J": "elpárolgott víz négyzetméterenként és másodpercenként"
+      }
+    }
+  }
+}

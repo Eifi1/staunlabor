@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "knots": {
+      "at": {
+        "ropes": "Dos cuerdas unidas por un nudo de rizo. Se tira de dos extremos; los otros dos están libres. No hay gancho ni pegamento, y aun así el nudo puede aguantar.",
+        "turn": "Ate la mitad superior al revés. El nudo parece casi igual y ahora se llama nudo de la abuela. ¿Cuál de los dos aguanta?",
+        "computed": "Las fuerzas están calculadas, no medidas. El nudo está dibujado flojo para que se vean los cruces. Debajo hay otra cuerda, con los extremos unidos."
+      },
+      "view_knot": {
+        "reef": "Un nudo de rizo flojo de dos cuerdas: arriba los extremos libres, abajo los tensados",
+        "granny": "Un nudo de la abuela flojo de dos cuerdas: arriba los extremos libres, abajo los tensados"
+      },
+      "view_chart": "La parte del tirón que llega al extremo libre según el coeficiente de rozamiento, para ambos nudos",
+      "view_twists": "Nudo de rizo y nudo de la abuela uno junto a otro, con un más o un menos en cada cruce según el sentido de giro",
+      "view_closed": {
+        "trefoil": "Una cuerda cerrada con tres cruces, el nudo de trébol, en tres trozos numerados",
+        "ring": "La misma cuerda cerrada con un cruce cambiado, en tres trozos numerados"
+      },
+      "scene": {
+        "free": "libre"
+      },
+      "play": {
+        "title": "¿Aguanta o resbala?",
+        "hint": "Elija el nudo y tire. Después haga la cuerda más lisa o más áspera.",
+        "knot": "Nudo",
+        "knots": {
+          "reef": "Nudo de rizo",
+          "granny": "Nudo de la abuela"
+        },
+        "caption": "Abajo se tira, arriba están los extremos libres. Un nudo real queda apretado. La rapidez con que resbala no está calculada.",
+        "friction": "Coeficiente de rozamiento μ",
+        "friction_hint": "Cuerda sobre cuerda. El nailon tiene cerca de 0,22; el Dyneema, muy liso, unos 0,05 a 0,08, valor incierto.",
+        "tight": "Cuánto está apretado",
+        "tight_hint": "0 % es flojo, 100 % muy apretado. Cuanto más apretado, más se curvan las cuerdas una alrededor de otra.",
+        "pull": "Tirón en cada cuerda",
+        "pull_hint": "100 N es más o menos la fuerza necesaria para sostener 10 kg.",
+        "held": "Sujeción del extremo libre",
+        "held_hint": "La fuerza con que una mano sujeta cada uno de los dos extremos libres.",
+        "needed": "Necesario en el extremo libre",
+        "share": "Como parte del tirón",
+        "threshold": "Aguanta solo desde μ",
+        "wrap": "Curvatura de la cuerda en vueltas",
+        "status": {
+          "locks": "Aguanta: con μ = {{mu}}, este nudo se bloquea solo en el modelo. No hay que sujetar ningún extremo libre.",
+          "held": "Aguanta solo gracias a la mano: cada extremo libre necesita al menos {{need}} N.",
+          "slips": "Resbala: para sujetarlo, cada extremo libre necesitaría {{need}} N. En el modelo aguantaría solo desde μ = {{threshold}}.",
+          "undone": "Deshecho: los extremos libres han pasado por el nudo. {{need}} N en cada uno lo habrían evitado."
+        }
+      },
+      "chart": {
+        "up": "Tirón en el extremo libre",
+        "along": "coeficiente de rozamiento μ",
+        "caption": "La parte del tirón que aún llega al extremo libre. Donde una línea llega a cero, el nudo aguanta solo. El punto es su ajuste."
+      },
+      "colours": {
+        "title": "Un nudo sin rozamiento",
+        "hint": "Aquí los extremos están unidos. Coloree los tres trozos con al menos dos colores. En cada cruce solo pueden encontrarse colores iguales o todos distintos.",
+        "rope": "Cuerda cerrada",
+        "trefoil": "Nudo de trébol",
+        "ring": "Un cruce cambiado",
+        "caption": "Un trozo va de un paso por debajo al siguiente. Un círculo discontinuo indica que allí no se cumple la regla.",
+        "piece": "{{n}}: {{colour}}",
+        "names": {
+          "blue": "azul",
+          "orange": "naranja",
+          "green": "verde"
+        },
+        "status": {
+          "one": "El mismo color en todas partes: la regla se cumple, pero eso funciona con cualquier cuerda. Añada un segundo color.",
+          "broken": "En al menos un cruce se encuentran exactamente dos colores. Eso no está permitido.",
+          "proven": "Conseguido: con un simple anillo esto nunca se logra. Así que esta cuerda está anudada de verdad."
+        },
+        "allowed": "Coloraciones permitidas de 27",
+        "plain": "De ellas, con un solo color"
+      },
+      "model": {
+        "friction": "¿Qué sujeta el nudo? El rozamiento, y precisamente el que produce el propio tirón. El coeficiente de rozamiento μ (mi) dice cuánta fuerza se opone al deslizamiento, comparada con la que aprieta una cuerda contra la otra. Para nailon sobre nailon, Ben Crowell midió 0,22, con un error de 0,05.",
+        "wrap": "Una cuerda que se curva alrededor de algo cede fuerza por el camino. Del tirón F₀ queda F al final: tanto menos cuanto mayores son μ y el ángulo Φ (fi) que la cuerda se curva en total.",
+        "wrap_numbers": "En un nudo de rizo flojo, cada cuerda se curva unas 1,3 vueltas. Con μ = 0,22, de 100 N quedarían así 17 N. Es poco, pero nunca cero: solo con la curvatura, todo nudo necesitaría una mano en el extremo libre.",
+        "to_capstan": "La misma fórmula en un poste:",
+        "squeeze": "En el nudo se añade algo. Cada cuerda queda pinzada por la otra en dos puntos, uno al entrar y otro al salir. La fuerza M que la pinza es la tensión en el centro del lazo.",
+        "both_ends": "En el extremo tensado (F₀), el rozamiento del punto pinzado se suma al tirón; en el extremo libre (F₄), se resta. Cuenta doble, porque la cuerda pinzada roza por ambos lados.",
+        "scale": "M crece con el tirón: quien tira el doble, pinza el doble. Por eso, en el modelo no es el tirón lo que decide si el nudo aguanta, sino solo μ y Φ.",
+        "hold": "Si el lado izquierdo es al menos 1, al extremo libre ya no llega ninguna fuerza. El nudo se sujeta solo.",
+        "hold_numbers": "Flojo, el nudo de rizo aguanta en el modelo desde μ = 0,21; el de la abuela, solo desde 0,26. El valor 0,22 queda en medio: con un tirón de 100 N habría que sujetar cada extremo libre del nudo de la abuela con 6,2 N. Muy apretados, los umbrales bajan a 0,20 y 0,24.",
+        "measured": "¿Y en la realidad? Crowell lo probó con cuatro materiales. Con satén de rayón, el nudo de rizo aguantó y el de la abuela no. Con nailon aguantaron ambos, pero el de la abuela solo si se colocaba y apretaba con cuidado. Con los materiales muy lisos Dyneema y teflón resbalaron ambos.",
+        "spill": "El modelo solo conoce el deslizamiento. Un nudo de rizo también puede volcarse si se tira de un extremo libre hacia un lado. Wikipedia lo llama inseguro y no apto para sostener peso. Para unir dos cuerdas se usan otros nudos.",
+        "closed": "En matemáticas, un nudo es otra cosa: una cuerda cerrada. El rozamiento no cuenta allí. Se dice que está anudada si nunca puede convertirse en un simple anillo sin cortarla. Al unir los extremos de medio nudo de rizo hecho en una sola cuerda, resulta el nudo de trébol.",
+        "proof": "La demostración se basta con tres colores. Se mueva como se mueva la cuerda, el número de coloraciones permitidas no cambia. Un anillo solo tiene las tres de un color; el nudo de trébol tiene nueve. Así que nunca se convierte en anillo. Si se cambia un cruce, solo quedan tres: esa cuerda puede desenredarse hasta ser un anillo.",
+        "to_mobius": "Cómo una tira de papel se convierte en un nudo de trébol:"
+      },
+      "computed": {
+        "halving": "La desigualdad no se puede despejar sin más para μ. El ordenador busca el umbral entre 0 y 0,5 dividiendo por la mitad 60 veces el intervalo en que se encuentra.",
+        "angles": "Las fórmulas y los ángulos proceden de un artículo de Ulrich Leuthäusser (2023), publicado en un sitio web. Los ángulos son estimaciones: de 1,3 a 1,5 vueltas en el nudo de rizo, de 0,8 a 1 en el de la abuela. Que el control vaya de un valor a otro de manera uniforme es una suposición nuestra.",
+        "colours": "El ordenador llama 0, 1 y 2 a los tres colores. Si en un cruce se encuentran los colores a, b y c, son todos iguales o todos distintos exactamente cuando su suma es divisible por tres. Así comprueba las 27 coloraciones.",
+        "left_out": "Se han omitido la rigidez de la cuerda, los tirones bruscos y el vuelco del nudo. El modelo tampoco tiene en cuenta que el rozamiento no crece exactamente en proporción a la fuerza."
+      },
+      "sweet": {
+        "bent": "¿Por qué importa tanto que una mitad esté atada al revés? Según Leuthäusser, porque entonces las cuerdas se curvan menos una alrededor de otra. En el nudo de rizo los lazos serpentean por el espacio; en el de la abuela quedan casi planos: 1,3 vueltas frente a 0,8, ambos flojos.",
+        "twist": "Una segunda explicación es de Vishal Patil y sus colegas del MIT (2020). Donde se cruzan dos cuerdas que resbalan, cada una intenta hacer rodar a la otra, en un sentido (+) o en el otro (−). Los giros opuestos se bloquean; los iguales dejan rodar las cuerdas.",
+        "caption": "En el nudo de rizo hay tres más contra tres menos; en el de la abuela, los seis cruces giran en el mismo sentido.",
+        "tau": "La medida de Patil. Cada cruce cuenta +1 o −1. Si se compensan, τ (tau) vale 1, como en el nudo de rizo; si todos giran igual, τ vale 0, como en el de la abuela. τ compara nudos; no es una fuerza.",
+        "measured": "Sus experimentos con fibras finas de Dyneema confirmaron el orden: de media, el nudo de rizo soportó más que el de la abuela. Las mediciones individuales, sin embargo, variaron mucho."
+      },
+      "symbols": {
+        "mu": "coeficiente de rozamiento, cuerda sobre cuerda",
+        "Phi": "ángulo total que la cuerda se curva en el nudo",
+        "F": "fuerza que queda tras la curvatura",
+        "F0": "tirón en el extremo tensado",
+        "F4": "fuerza con que hay que sujetar el extremo libre",
+        "M": "tensión en el centro del lazo",
+        "tau": "medida de Patil de cuánto se compensan los giros, de 0 a 1",
+        "q": "sentido de giro en cada cruce, +1 o −1",
+        "abc": "colores de los tres trozos en un cruce, cada uno 0, 1 o 2",
+        "k": "un número entero"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "knots_mu": "coeficiente de rozamiento, cuerda sobre cuerda",
+        "knots_Phi": "ángulo total que la cuerda se curva en el nudo",
+        "knots_F0": "tirón en el extremo tensado",
+        "knots_F4": "fuerza con que hay que sujetar el extremo libre",
+        "knots_M": "tensión en el centro del lazo",
+        "knots_tau": "medida de Patil de cuánto se compensan los giros, de 0 a 1",
+        "knots_x": "la mitad del ángulo por el coeficiente de rozamiento",
+        "knots_n": "número de coloraciones permitidas"
+      },
+      "cases": {
+        "knots": {
+          "turn": {
+            "title": "Desde cuándo aguanta un nudo con una vuelta",
+            "setting": "Nudo de la abuela, muy apretado, μ = 0,24.",
+            "reads": "Wikipedia, «Reef knot»: un nudo de rizo aguanta si 2μ·e^(μπ) es al menos 1, es decir, desde unos 0,24. En los experimentos el límite es algo más bajo.",
+            "why": "Comprueba el umbral. El cálculo más antiguo supone exactamente una vuelta para el nudo de rizo. Aquí se curva así el nudo de la abuela muy apretado."
+          },
+          "granny": {
+            "title": "Desde cuándo aguanta el nudo de la abuela",
+            "setting": "Nudo de la abuela, flojo, μ = 0,26.",
+            "reads": "Leuthäusser, tabla 1: umbral de 0,24 a 0,26 para ángulos de 2π a 1,6π.",
+            "why": "Comprueba el umbral con menos curvatura. El valor exacto queda justo por encima de 0,26; por eso, con este ajuste el nudo aún resbala por poco."
+          },
+          "tight": {
+            "title": "Cuánto retiene un nudo de rizo apretado",
+            "setting": "Nudo de rizo, muy apretado, μ = 0,08.",
+            "reads": "Leuthäusser, tabla 1: el tirón es 3,08 veces la fuerza en el extremo libre.",
+            "why": "Comprueba las fuerzas de un nudo que resbala. El artículo supone 0,08 para el Dyneema."
+          },
+          "free_end": {
+            "title": "La fuerza en el extremo libre",
+            "setting": "Nudo de la abuela, flojo, μ = 0,22, tirón de 100 N.",
+            "reads": "Leuthäusser, sección 4: la fuerza que pinza es igual a la tensión en el centro del lazo.",
+            "why": "Sigue la cuerda trozo a trozo en lugar de usar la fórmula final.",
+            "step": "Supongamos 1 N en el centro del lazo. Hacia el extremo tensado la fuerza crece hasta e^0,553 = 1,738, más 0,44 del pinzamiento: 2,178 N. Hacia el extremo libre baja a 0,575, menos 0,44: 0,135 N. 0,135 entre 2,178, por 100 N, son 6,2 N."
+          },
+          "twists": {
+            "title": "Tres contra tres en el nudo de rizo",
+            "setting": "Nudo de rizo.",
+            "reads": "Patil et al., Science 2020, figura 3D: el nudo de rizo tiene seis cruces y τ = 1,0.",
+            "why": "Comprueba si los cruces están bien dibujados. Los sentidos de giro se calculan a partir del dibujo."
+          },
+          "nine": {
+            "title": "Nueve coloraciones del nudo de trébol",
+            "setting": "Nudo de trébol, en la segunda tarjeta.",
+            "reads": "Wikipedia, «Fox n-coloring»: el nudo de trébol tiene nueve coloraciones distintas, contando las tres de un solo color.",
+            "why": "Comprueba la regla y el recuento. Tres de un color, más cada orden de tres colores: 3 · 2 · 1 = 6."
+          }
+        }
+      }
+    }
+  }
+}

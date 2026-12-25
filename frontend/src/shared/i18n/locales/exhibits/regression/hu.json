@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "regression": {
+      "view_crowd": "Két teszt egymás mellett: minden pont egy ember, vonalak kötik össze a legjobbak és a leggyengébbek eredményeit",
+      "view_change": "Sávok: hány ponttal változtak a legjobbak és a leggyengébbek",
+      "view_back": "Balra az első teszt legjobbjai, jobbra a másodikéi, mindkét tesztbeli átlagukkal",
+      "view_galton": "Galton táblázata: a gyerekek magassága a szülők átlagos magassága szerint, két egyenessel",
+      "at": {
+        "test": "Száz ember tesztet ír. A tíz legjobbat megdicsérik, a tíz leggyengébbet megszidják. Aztán mindenki ír még egy ugyanolyan nehéz tesztet.",
+        "do": "Nyomja meg a „Második teszt” gombot, és kövesse a vonalakat. Kezdetben a szavak úgy vannak beállítva, hogy egyáltalán ne hassanak. Mégis úgy látszik, mintha a dicséret ártott, a szidás pedig segített volna.",
+        "instructor": "Egy tapasztalt repülésoktató egyszer ellentmondott Daniel Kahneman pszichológusnak: akit megdicsért, az a következő próbán általában rosszabbul repült, akivel üvöltött, az jobban. Amit látott, igaz volt; amit levont belőle, nem."
+      },
+      "play": {
+        "title": "Dicsérni, szidni, újra tesztelni",
+        "hint": "Ebben a modellben minden pontszám tudás és szerencse. A tudás marad, a szerencsét minden teszthez újra kisorsoljuk.",
+        "people": "Emberek",
+        "share": "Legjobbak és leggyengébbek",
+        "spoken": "Akikhez szólnak",
+        "spoken_all": "mindannyian",
+        "spoken_half": "a felük, sorsolással",
+        "test": "Második teszt",
+        "new": "Új emberek",
+        "points": "pont",
+        "skill": "A tudás része",
+        "skill_hint": "0: csupa szerencse. 100: csupa tudás, ekkor minden eredmény pontosan megismétlődik.",
+        "praise": "A dicséret hatása",
+        "praise_hint": "Ennyi pontot ad a dicséret valóban a második tesztben. 0-nál semmit sem tesz.",
+        "blame": "A szidás hatása",
+        "blame_hint": "50% tudásnál állítsa nyugodtan −3-ra: a szidás árt, a megszidottak többnyire mégis javulnak.",
+        "best_tile": "A legjobbak: változás",
+        "worst_tile": "A leggyengébbek: változás",
+        "from_to": "{{from}} pontról {{to}} pontra",
+        "foreseen_tile": "A második tesztben várható",
+        "foreseen_note": "{{from}} pont után, szavak nélkül",
+        "less_tile": "Legközelebb rosszabb",
+        "less_note": "akinek {{from}} pontja volt, szavak nélkül",
+        "spread_first": "Szórás az első tesztben",
+        "spread_second": "Szórás a második tesztben",
+        "legend_best": "a legjobbak",
+        "legend_worst": "a leggyengébbek",
+        "legend_left": "pontozott: nem szóltak hozzájuk",
+        "caption": "Minden pont egy ember. A vastag vonalak a két csoport átlagai, a szaggatott a közép, 50 pont.",
+        "caption_change": "A változás pontokban. A szaggatott jel azt mutatja, mi várható egy nagyon nagy csoportban egyetlen szó nélkül.",
+        "status": {
+          "first": "Első teszt: a {{n}} legjobb átlaga {{best}} pont, a {{n}} leggyengébbé {{worst}}.",
+          "second": "A {{n}} legjobb: átlagosan {{best}} pont az első teszthez képest, közülük {{down}} rosszabb lett. A {{n}} leggyengébb: átlagosan {{worst}} pont, közülük {{up}} jobb lett.",
+          "nothing": "A szavaknak ehhez nem volt közük.",
+          "words": "A beállított hatás azokra, akikhez szóltak: dicséret {{praise}}, szidás {{blame}} pont.",
+          "lot": "Szóval és szó nélkül a második tesztben: a legjobbaknál {{praise}}, a leggyengébbeknél {{blame}} pont a különbség. A puszta véletlen itt háromból körülbelül két esetben legfeljebb {{doubt}} pontot tesz ki."
+        }
+      },
+      "chart": {
+        "first": "1. teszt",
+        "second": "2. teszt",
+        "praised": "A legjobbak, megdicsérve",
+        "best_left": "A legjobbak, szó nélkül",
+        "scolded": "A leggyengébbek, megszidva",
+        "worst_left": "A leggyengébbek, szó nélkül",
+        "by_first": "Az 1. teszt legjobbjai",
+        "by_second": "A 2. teszt legjobbjai",
+        "children": "gyerekek, cm",
+        "parents": "a két szülő átlaga, cm"
+      },
+      "model": {
+        "intro": "Aki az első tesztben egészen elöl végez, az tud valamit, és többnyire szerencséje is volt. A tudást magával viszi a második tesztbe, a szerencsét nem. Ezért a legjobbak átlagosan visszaesnek, a leggyengébbek pedig, akiknek többnyire balszerencséjük is volt, felzárkóznak.",
+        "scores": "A két pontszámban közös a tudás, a szerencse minden alkalommal más. Az átlag 50, a szórás 10; mindkettőt ez az oldal választotta.",
+        "foreseen": "Az átlagtól mért távolságból átlagosan az r rész marad meg. Ez a rész egyben a két teszt korrelációja.",
+        "foreseen_numbers": "Ha r = 0,5, 70 pont után 60 várható, 30 pont után 40. Egyes emberek messze esnek ettől; ez csak átlagosan igaz.",
+        "group": "Ennyivel van egy nagyon nagy csoport legjobb tizede az átlag előtt, szórásban mérve, és ennyit esik vissza. A leggyengébbek ugyanennyit emelkednek.",
+        "group_numbers": "A legjobb tizednél ez 17,5 pont előny. Ha r = 0,5, a fele elvész, körülbelül 8,8 pont.",
+        "less": "Annak a valószínűsége, hogy x pont után legközelebb rosszabb az eredmény, amíg nem minden tudás.",
+        "less_numbers": "Ha r = 0,5, 60 pont után 100-ból 72 esetben lefelé megy, 70 pont után 88 esetben. Minél jobb a nap, annál biztosabban követi egy kevésbé jó.",
+        "spread": "A csoport közben nem húzódik össze: a második teszt ugyanolyan szélesen szór, mint az első. Most mások állnak elöl, akiknek ezúttal volt szerencséjük."
+      },
+      "computed": {
+        "drawn": "Mindenkinek a tudása és a szerencséje egy véletlengenerátorból jön, amely ugyanabból a kezdőszámból mindig ugyanazokat az embereket állítja elő. Ezért maradnak ugyanazok, amikor Ön egy csúszkát mozgat.",
+        "doubt": "Ennyire tér el egy csoport két fele a második tesztben pusztán a sorsolás miatt: háromból körülbelül két esetben legfeljebb d-vel.",
+        "table": "Galton táblázatához az oldal a legkisebb négyzetek egyenesét számolja ki mind a 928 gyerekre. A nyitott mezőit („fölötte” és „alatta”) egy lépéssel az utolsó mező mellé teszi; ezt mi választottuk.",
+        "left_out": "Kimaradt minden más, ami két teszt között változik: gyakorlás, fáradtság, becsvágy. Hogy a dicséret és a szidás valóban hogyan hat az emberekre, azt ez a modell nem mondja meg."
+      },
+      "symbols": {
+        "X": "pontszám az első és a második tesztben",
+        "S": "tudás, szórásban mérve",
+        "U": "szerencse az első és a második tesztben, szórásban mérve",
+        "r": "a tudás része a varianciában, 0-tól 1-ig",
+        "E": "mindazok átlagos második pontszáma, akiknek először x pontjuk volt",
+        "x": "pontszám az első tesztben",
+        "i": "a kiválasztottak előnye az átlaghoz képest, szórásban",
+        "p": "a kiválasztottak aránya, például 0,1",
+        "alpha": "küszöb, amely fölött a kiválasztottak vannak, szórásban",
+        "phi": "a normált haranggörbe magassága",
+        "delta": "a legjobbak átlagos változása, pontban",
+        "P": "valószínűség",
+        "Phi": "a normált haranggörbe alatti terület eddig a helyig",
+        "d": "a két fél különbségének szórása, pontban",
+        "n": "azok száma, akikhez szóltak, és azoké, akikhez nem"
+      },
+      "sweet": {
+        "trick": "Dicsérni jó nap után szokás, szidni rossz nap után. Mindkettő után átlagosan maguktól a közép felé tartanak a dolgok. 1000 kisorsolt csoportban, amilyen a kezdeti is, 998-szor lettek a legjobbak átlagosan rosszabbak és a leggyengébbek jobbak. És még ha a szidás mindenkinek 3 pontjába kerül is, a megszidottak 1000 csoportból 983-ban utána jobban álltak.",
+        "back": "Hogy nem kell hozzá ok, az visszafelé nézve látszik. Ha a második teszt alapján választjuk ki a legjobbakat, az elsőben kevésbé voltak jók: 67,1 helyett 61,6 pont. Erről az első teszt utáni dicséret nem tehet.",
+        "caption_back": "Ugyanaz a száz ember, kétszer kiválasztva. A teli kör az a teszt, amely alapján választottunk; a szaggatott vonal a közép, 50 pont.",
+        "lot": "Hogy egy szó valóban mit tesz, azt csak az összehasonlítás mutatja meg: a sors kettéosztja a csoportot, az egyik félhez szólnak, a másikhoz nem. Mindkettő a közép felé tart; a köztük lévő különbség a szótól származik, a véletlentől eltekintve. Ugyanezért kell minden kezelés próbájához összehasonlító csoport.",
+        "galton": "Francis Galton a testmagasságokon írta le ezt. 1886-ban táblázatot közölt 928 felnőtt gyerekről és szüleikről; a nők magasságát 1,08-dal szorozva számította át férfimagasságra. Az átlagosan 181,6 cm-es szülők gyerekei átlagosan 178,1 cm magasak voltak; a 163,8 cm-es szülőké 166,0 cm. A közép 173,4 cm-nél volt, és a szülők távolságából a gyerekeknek körülbelül kétharmad maradt. Galton ezt „regression”-nek nevezte.",
+        "caption_galton": "Minden kör az egyforma magas szülők összes gyerekét jelenti, a nagyobb körök több gyereket. A folytonos vonal az összes gyerekre illesztett egyenes; a szaggatott: a szüleikkel egyforma magas gyerekek.",
+        "heights": "A testmagasság nem teszt, és a szerencse itt mindazt jelenti, amit a szülők magassága nem árul el. Az emberek mégsem lesznek mind egyforma magasak. És visszafelé is igaz: a nagyon magas gyerekek szülei átlagosan kevésbé magasak náluk."
+      }
+    },
+    "checks": {
+      "cases": {
+        "regression": {
+          "tenth_back": {
+            "title": "Egytizednyit vissza: a 100-ból 98 lesz",
+            "setting": "A tudás része 90 %. A számítás a forrás 80-as átlagával megy, az oldalé 50.",
+            "reads": "Aki 20 ponttal van az átlag fölött, e távolság kilenc tizedét tartja meg.",
+            "why": "A modell magját ellenőrzi: az átlagtól mért távolság zsugorodik, az átlag marad."
+          },
+          "guessing": {
+            "title": "Mindenki csak tippel: a legjobbak középen végzik",
+            "setting": "1000 ember, a tudás része 0 %, a legjobb tizedet választjuk ki.",
+            "reads": "Tudás nélkül az első teszt semmit sem mond a másodikról: az átlag várható.",
+            "why": "A kisorsolt csoportot ellenőrzi a csúszka egyik végén. Száz véletlen pontszám nem adja ki pontosan az 50-et, ezért némi eltérés megengedett."
+          },
+          "best_tenth": {
+            "title": "A legjobb tized 67,55 pontnál áll",
+            "setting": "Az oldal kezdőértékei, nagyon nagy csoportra számolva.",
+            "reads": "Egy haranggörbe átlaga, amelyből csak a felső tized maradt meg.",
+            "why": "Azt ellenőrzi, mennyivel vannak elöl a legjobbak az első tesztben. Ettől függ, mennyit esnek vissza."
+          },
+          "fifty": {
+            "title": "Ezerből ötven: 10,3 pont magától",
+            "setting": "1000 ember, a tudás része 50 %, a legalsó 5 %-ot választjuk ki. A szavaknak nincs hatásuk.",
+            "reads": "A legalsó öt százaléknak az átlagtól mért távolsága, annak a fele.",
+            "why": "A kisorsolt csoportot a forrás példáján ellenőrzi: egy csoport javul, noha a kezelés semmit sem ér. Ötven ember eredménye szóródik, ezért nagy eltérés megengedett.",
+            "step": "A forrás csak az irányt adja meg. A szám két állításából következik: milyen messze van az átlagtól egy haranggörbe legszélső huszada, és hogy ebből az r rész marad meg."
+          },
+          "children": {
+            "title": "Galton gyerekei: kétharmad",
+            "setting": "A tudás része kétharmadon áll, hogy a csoport annyira essen vissza, mint Galton gyerekei. A számítás az ő táblázatával megy.",
+            "reads": "A 928 gyerek magasságára illesztett egyenes meredeksége a szülők átlagos magassága szerint.",
+            "why": "A lemásolt táblázatot és az egyenest ellenőrzi. Galton simított számokról olvasta le a törtet, ezért a számítás nem találja el pontosan."
+          },
+          "parents": {
+            "title": "És visszafelé olvasva: egyharmad",
+            "setting": "A tudás része egyharmadon áll. A számítás Galton táblázatával megy.",
+            "reads": "Ugyanaz a táblázat a másik oldalról: a szülők a gyerekek magassága szerint.",
+            "why": "Azt ellenőrzi, hogy a visszaesés mindkét irányban érvényes: a magas gyerekek szülei is átlagosan kevésbé magasak náluk."
+          }
+        }
+      },
+      "symbols": {
+        "regression_E": "a második tesztben várható pontszám",
+        "regression_m": "az összes pontszám átlaga",
+        "regression_r": "a tudás része",
+        "regression_x": "pontszám az első tesztben",
+        "regression_M": "a legjobb tized átlaga",
+        "regression_sigma": "a pontszámok szórása",
+        "regression_phi": "a normált haranggörbe magassága",
+        "regression_alpha": "küszöb: ennyi szórással az átlag fölött kezdődnek a kiválasztottak",
+        "regression_p": "a kiválasztottak aránya",
+        "regression_delta": "átlagos változás az első tesztről a másodikra",
+        "regression_b": "meredekség: a gyerek centiméterei a szülők egy centiméterére",
+        "regression_bp": "meredekség: a szülők centiméterei a gyerek egy centiméterére",
+        "regression_n": "a gyerekek száma a táblázat egy mezőjében",
+        "regression_e": "a két szülő átlagos magassága",
+        "regression_k": "a felnőtt gyerek magassága",
+        "regression_bar": "átlagok az összes gyerekre"
+      }
+    }
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "experiments": {
+    "forks": {
+      "at": {
+        "setup": "Due forchette sono incastrate per i rebbi, e tra i rebbi è infilato uno stuzzicadenti. La sua punta è appoggiata sul bordo di un bicchiere.",
+        "hangs": "Le forchette pendono accanto al bicchiere, in aria, e restano lì. Se le si spinge appena, oscillano e tornano.",
+        "burn": "Si può perfino bruciare la parte dello stuzzicadenti sopra il bicchiere, fino al bordo: le forchette restano appese."
+      },
+      "view": "Il bicchiere di lato, lo stuzzicadenti sul suo bordo e le due forchette appese; i cerchi all’incastro delle forchette e all’estremità dei manici si possono trascinare",
+      "play": {
+        "title": "Appendere le forchette",
+        "hint": "Trascini il cerchio all’estremità dei manici per cambiare l’angolo delle forchette, e quello all’incastro per spostarle lungo lo stuzzicadenti, oppure usi i cursori. Poi dia loro una spinta.",
+        "angle": "Angolo delle forchette sotto lo stuzzicadenti",
+        "angle_hint": "A 0° le forchette proseguono lo stuzzicadenti, a 90° pendono ad angolo retto, oltre puntano lontano dal bicchiere; sotto 0° i manici puntano verso l’alto.",
+        "crossing": "Forchette dal bordo",
+        "crossing_hint": "A quale distanza dal bordo le forchette tengono lo stuzzicadenti; il resto dei suoi {{length}} cm sta sopra il bicchiere.",
+        "grip_handles": "Estremità dei manici: le frecce cambiano l’angolo delle forchette",
+        "grip_joint": "Incastro delle forchette: le frecce lo spostano lungo lo stuzzicadenti",
+        "nudge": "Spingere",
+        "still": "A riposo",
+        "burn": "Bruciare",
+        "fresh": "Stuzzicadenti nuovo",
+        "caption": "Di lato, con l’inclinazione in cui riposa. Le due forchette stanno l’una dietro l’altra; i loro manici passano ai due lati del bicchiere. Il punto, non appena l’ha provato, è il baricentro comune di forchette e stuzzicadenti; la linea tratteggiata è la verticale per il bordo.",
+        "holds": "Regge: le forchette pendono dal bordo.",
+        "leans": "Regge solo se il bordo trattiene lo stuzzicadenti con un coefficiente d’attrito di almeno {{mu}}: a riposo è inclinato di {{tilt}}°, e solo l’attrito gli impedisce di scivolare.",
+        "tips": "Si ribalta: il baricentro sta sopra lo stuzzicadenti. Nessuna inclinazione lo porta sotto il bordo finché lo stuzzicadenti vi poggia: le forchette si girano e cadono.",
+        "where": "Il baricentro pende {{depth}} cm sotto il bordo, proprio sotto il punto dove poggia lo stuzzicadenti – in aria, accanto al bicchiere.",
+        "tilt": "Inclinazione, estremità esterna in basso",
+        "reach": "Le forchette sporgono oltre il bordo",
+        "back": "I manici tornano dietro il bordo",
+        "depth": "Baricentro sotto il bordo",
+        "period": "Periodo di una piccola oscillazione",
+        "friction": "Attrito necessario sul bordo, μ"
+      },
+      "model": {
+        "intro": "Visti di lato, forchette e stuzzicadenti sono un unico corpo rigido che poggia su un solo punto: dove lo stuzzicadenti sta sul bordo. Ogni parte è collocata a partire da quel punto, lungo lo stuzzicadenti verso l’esterno (x) e di traverso, verso l’alto finché è orizzontale (z). Ogni forchetta è una testa (un blocco) e un manico (un’asta) in linea; le due stanno l’una dietro l’altra.",
+        "centre": "Il baricentro comune è la media dei baricentri delle parti, ciascuno pesato con la sua massa: due forchette da {{fork}} g ciascuna e uno stuzzicadenti da {{pick}} g, {{total}} g in tutto.",
+        "rest": "Appeso al bordo, il corpo ruota finché il suo baricentro sta proprio sotto il bordo, sul filo a piombo che passa per esso; questo fissa l’inclinazione dello stuzzicadenti. Può pendere solo finché il baricentro sta sotto lo stuzzicadenti (z_S < 0). Qui sta {{depth}} cm sotto il bordo, e lo stuzzicadenti è quasi orizzontale, con l’estremità esterna {{tilt}}° più in alto.",
+        "inertia": "Il momento d’inerzia rispetto al bordo: quello proprio di ogni parte attorno al suo baricentro, più la sua massa per il quadrato della sua distanza dal bordo (Steiner).",
+        "period": "Spinto, oscilla attorno al bordo come un pendolo fisico: più il suo baricentro è in basso sotto il bordo, più è rigido; più grande il suo momento d’inerzia, più è lento. Qui un’oscillazione dura {{period}} s.",
+        "friction": "Solo l’attrito impedisce allo stuzzicadenti di scivolare lungo il bordo, e più è inclinato, più attrito serve. Qui basta {{mu}}, quasi nulla. Non si è trovato alcun attrito misurato del legno sul vetro; perciò da {{level}} in su la pagina non dice «Regge», ma quanto forte deve trattenerlo il bordo."
+      },
+      "symbols": {
+        "r_s": "dove si trova il baricentro comune, dal bordo",
+        "m_i": "massa di una parte: testa o manico di una forchetta, lo stuzzicadenti",
+        "r_i": "dove si trova il baricentro di quella parte, dal bordo",
+        "theta0": "inclinazione dello stuzzicadenti a riposo, estremità esterna in basso",
+        "xz_s": "il baricentro lungo lo stuzzicadenti e di traverso",
+        "d": "distanza del baricentro dal bordo",
+        "i_o": "momento d’inerzia rispetto al bordo",
+        "i_i": "momento d’inerzia proprio di una parte attorno al suo baricentro",
+        "dist_i": "distanza del baricentro di quella parte dal bordo",
+        "t_period": "periodo di una piccola oscillazione",
+        "m": "massa di forchette e stuzzicadenti",
+        "g": "accelerazione di gravità",
+        "mu": "coefficiente di attrito statico tra stuzzicadenti e bordo",
+        "theta": "inclinazione dello stuzzicadenti, estremità esterna in basso",
+        "a": "di quanto la spinta lo fa oscillare da ogni lato",
+        "t": "tempo dalla spinta"
+      },
+      "computed": {
+        "system": "Qui non si calcola nulla passo per passo: la pagina ricava baricentro, riposo e periodo direttamente, nel suo browser, con le stesse formule del motore di calcolo del sito. Una spinta fa oscillare le forchette di {{nudge}}° da ogni lato del riposo; un’oscillazione così piccola è un coseno:",
+        "swing": "L’inclinazione dopo una spinta: il riposo più un coseno con il periodo del pendolo fisico.",
+        "check": "I test della pagina confrontano il baricentro con la media pesata delle parti, l’inclinazione con il filo a piombo per il bordo, il riposo con un minimo dell’energia potenziale, il periodo con la formula del pendolo fisico e con un’oscillazione calcolata passo per passo con Runge-Kutta, e lo stuzzicadenti bruciato con una massa negativa.",
+        "left_out": "Tralasciato: lo stuzzicadenti che scivola sul bordo (la pagina dice quanto attrito serve per trattenerlo); la curvatura del bordo; lo smorzamento dell’oscillazione, così qui oscilla finché non lo mette a riposo; la rotazione attorno alla verticale e il dondolio laterale, che una vista di lato non vede; il bicchiere e il tavolo sulla strada dei manici. La forchetta è una forchetta da tavola ZWILLING Nova come la indica il produttore, 20,5 cm e 38 g; che la sua massa sia distribuita uniformemente lungo di essa e che la testa sia un blocco di 6 cm di lunghezza e 1 cm di altezza è un’ipotesi, come lo stuzzicadenti: 6,5 cm e 0,13 g, di betulla, spesso 2 mm."
+      },
+      "sweet": {
+        "below": "Il trucco: le forchette tornano verso il bicchiere e verso il basso. I loro rebbi sporgono di {{reach}} cm oltre il bordo, e le estremità dei manici tornano altrettanto dietro di esso, {{drop}} cm più in basso: il centro di ogni forchetta pende sotto il bordo. Così il baricentro comune sta in aria accanto al bicchiere, {{depth}} cm sotto l’unico punto su cui tutto poggia, e vi pende come un pendolo. Da qualunque parte lo si inclini, il baricentro sale, e torna indietro.",
+        "burn": "Bruciare lo stuzzicadenti fino al bordo toglie i suoi {{inside}} cm sopra il bicchiere, {{mg}} mg su {{total}} g. Il baricentro si sposta di {{shift}} µm e l’inclinazione di {{dtilt}}° – troppo poco per vederlo.",
+        "down": "Se invece le forchette pendono dritte verso il basso, a 90° sotto lo stuzzicadenti, lo inclinano di {{tilt}}°, estremità esterna in basso; allora il bordo deve trattenerlo con un coefficiente d’attrito di {{mu}}. Con i manici verso l’alto, il baricentro sta sopra lo stuzzicadenti e nessuna inclinazione lo porta sotto il bordo: le forchette cadono."
+      },
+      "chart": {
+        "hint": "L’altezza del baricentro sopra il bordo in funzione dell’inclinazione dello stuzzicadenti, per le forchette come le ha impostate e con i manici {{up}}° verso l’alto. Riposa dove la curva è più bassa: una valle regge, una collina si ribalta.",
+        "as_set": "Come impostato",
+        "up": "Manici {{up}}° verso l’alto",
+        "tilt": "Inclinazione dello stuzzicadenti, estremità esterna in basso",
+        "height": "Baricentro sopra il bordo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "forks": {
+          "centre": {
+            "title": "Il baricentro comune",
+            "setting": "L’impostazione della pagina: l’incastro delle forchette a 5 cm dal bordo, le forchette 60° sotto lo stuzzicadenti.",
+            "reads": "Ogni forchetta, con la massa distribuita uniformemente, ha il baricentro nel mezzo, a 10,25 cm dai rebbi; lo stuzzicadenti nel suo mezzo. Il baricentro comune è la media dei tre, ciascuno pesato con la sua massa: R = Σ mᵢrᵢ / Σ mᵢ.",
+            "why": "Verifica la somma della pagina su teste e manici delle forchette, ciascuno una parte a sé, contro due forchette intere e uniformi: il baricentro sta a 8,862 cm dal bordo."
+          },
+          "rest_tilt": {
+            "title": "L’inclinazione a riposo",
+            "setting": "L’impostazione della pagina, a riposo.",
+            "reads": "Appeso al bordo, il baricentro sta sul filo a piombo che passa per esso. Ruotato di θ, il baricentro dista x·cos θ + z·sin θ dal bordo in orizzontale; ciò è nullo per tan θ = x/(−z).",
+            "why": "Verifica l’inclinazione con cui la pagina disegna le forchette: −0,787°, l’estremità esterna un po’ più in alto; un segno sbagliato le mostrerebbe inclinate al contrario.",
+            "step": "Le fonti dicono che il baricentro di un corpo sospeso sta sul filo a piombo che passa per il punto di sospensione, sotto di esso. Lo stuzzicadenti ruota attorno al bordo finché la distanza orizzontale del baricentro dal bordo è nulla."
+          },
+          "stable": {
+            "title": "Una valle, non una collina",
+            "setting": "Le forchette che pendono dritte verso il basso, a 90° sotto lo stuzzicadenti, l’incastro a 5 cm.",
+            "reads": "L’energia potenziale è il peso per l’altezza del baricentro. Ruotando attorno al bordo, il baricentro mantiene la sua distanza d: la sua altezza è −d·cos(θ − θ₀), minima a riposo, e lì V'' = m·g·d.",
+            "why": "Verifica che il riposo della pagina sia un minimo dell’energia potenziale, da cui una spinta viene respinta: la curvatura a riposo, come differenza seconda delle altezze della pagina, è m·g·d = 0,0850 N·m/rad. Un baricentro sopra il bordo darebbe lo stesso numero negativo.",
+            "step": "La fonte chiama stabile un equilibrio in cui la derivata seconda dell’energia potenziale è positiva. V(θ) = m·g·h(θ), e h = −d·cos(θ − θ₀) per un corpo che ruota attorno a un punto fisso a distanza d dal suo baricentro."
+          },
+          "period": {
+            "title": "La piccola oscillazione",
+            "setting": "L’impostazione della pagina, spinta.",
+            "reads": "Un corpo rigido che oscilla attorno a un perno è un pendolo fisico: T = 2π·√(I_O/(m·g·r⊕)), r⊕ la distanza del suo baricentro dal perno. Ogni forchetta è un’asta sottile attorno alla sua estremità all’incastro, m·ℓ²/3, spostata al bordo con il teorema di Steiner; lo stuzzicadenti un’asta sottile attorno al suo mezzo, spostata allo stesso modo.",
+            "why": "Verifica il periodo con cui la pagina fa oscillare le forchette, dai momenti d’inerzia propri delle parti, contro aste intere attorno alla loro estremità: 0,7186 s.",
+            "step": "Le fonti danno il periodo, i momenti dell’asta sottile attorno all’estremità e al centro, quello della lastra attorno al centro e il teorema di Steiner. L’altezza della testa, che un’asta sottile non ha, viene dal (h² + w²)/12 della lastra contro il w²/12 dell’asta: m_k·h²/12 in più."
+          },
+          "burnt": {
+            "title": "Bruciato fino al bordo",
+            "setting": "L’impostazione della pagina, lo stuzzicadenti bruciato fino al bordo.",
+            "reads": "La parte sopra il bicchiere, 1,5 cm di stuzzicadenti, 30 mg, viene tolta come una massa negativa nel suo mezzo: R' = (m·R − m_in·r_in)/(m − m_in).",
+            "why": "Verifica lo stuzzicadenti bruciato della pagina: il baricentro si sposta di 35,0 µm, soprattutto verso il basso, lontano dallo stuzzicadenti di cui manca una parte. Troppo poco per cambiare qualcosa di visibile.",
+            "step": "La fonte conta un foro come una massa negativa. Bruciato, lo stuzzicadenti è quello intero meno la sua parte sopra il bicchiere, un’asta uniforme di 1,5 cm il cui mezzo sta 0,75 cm all’interno del bordo."
+          }
+        }
+      },
+      "symbols": {
+        "forks_R": "il baricentro comune, dal bordo",
+        "forks_mi": "massa di una forchetta o dello stuzzicadenti",
+        "forks_ri": "dove si trova il suo baricentro, dal bordo",
+        "forks_d": "distanza del baricentro dal bordo",
+        "forks_theta0": "inclinazione dello stuzzicadenti a riposo, estremità esterna in basso",
+        "forks_xz": "il baricentro lungo lo stuzzicadenti e di traverso",
+        "forks_V": "energia potenziale",
+        "forks_m": "massa di forchette e stuzzicadenti, 76,13 g",
+        "forks_h": "altezza del baricentro sopra il bordo",
+        "forks_theta": "inclinazione dello stuzzicadenti",
+        "forks_IO": "momento d’inerzia rispetto al bordo",
+        "forks_Icm": "momento d’inerzia di una parte attorno al proprio baricentro",
+        "forks_a": "distanza tra i due assi",
+        "forks_Iend": "momento d’inerzia di una forchetta attorno ai rebbi",
+        "forks_mf": "massa di una forchetta, 38 g",
+        "forks_l": "lunghezza di una forchetta, 20,5 cm",
+        "forks_Icenter": "momento d’inerzia dello stuzzicadenti attorno al suo mezzo",
+        "forks_mt": "massa dello stuzzicadenti, 0,13 g",
+        "forks_L": "lunghezza dello stuzzicadenti, 6,5 cm",
+        "forks_Rb": "il baricentro dopo la bruciatura",
+        "forks_min": "massa della parte di stuzzicadenti sopra il bicchiere",
+        "forks_rin": "dove si trova il suo mezzo, 0,75 cm all’interno del bordo"
+      }
+    }
+  }
+}

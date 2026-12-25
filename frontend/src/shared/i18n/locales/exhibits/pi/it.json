@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "pi": {
+      "at": {
+        "station": "All’exhibit c’è un computer. Lei digita sei cifre, per esempio una data, e lui le cerca tra i primi dieci milioni di decimali di π. Le trova quasi sempre e mostra in quale posizione si trovano.",
+        "date": "Ecco come una data diventa cifre: giorno, mese e anno, due cifre ciascuno. Il 15 luglio 1970 è 150770; con l’anno intero è 15071970, otto cifre.",
+        "here": "Questa pagina calcola da sé il primo milione di decimali di π, sul suo server, e cerca lì. È un decimo di quanto cerca l’exhibit – e fa una grande differenza."
+      },
+      "view": "I decimali di π intorno al primo ritrovamento della data: sopra con sei cifre, sotto con otto, le cifre cercate incorniciate ed evidenziate; tratteggiato dove non stanno nel primo milione",
+      "view_short": "6 cifre",
+      "view_long": "8 cifre",
+      "view_place": "dalla posizione {{place}}",
+      "view_absent": "non nel primo milione",
+      "view_searching": "cerca …",
+      "play": {
+        "title": "Cercare una data",
+        "hint": "Inserisca una data, per esempio il Suo compleanno, oppure ne estragga una a caso tra il {{first}} e il {{last}}. Viene cercata con sei cifre (GGMMAA) e con otto (GGMMAAAA).",
+        "date": "Data",
+        "random": "Data a caso",
+        "strings": "Si cerca: {{short}} e {{long}}",
+        "caption": "Le posizioni si contano dalla prima cifra dopo la virgola: l’1 di 3,14 sta in posizione 1. Le cifre le calcola il server; il Suo browser non le scarica mai.",
+        "status": "{{date}}: {{short}}; {{long}}.",
+        "found_one": "{{string}} sta dalla posizione {{place}}, una volta nel primo milione",
+        "found_other": "{{string}} sta dalla posizione {{place}}, {{count}} volte nel primo milione",
+        "absent": "{{string}} non sta nel primo milione",
+        "searching": "Cerca {{short}} e {{long}} …",
+        "first_time": "La prima domanda dopo l’avvio del server attende alcuni secondi: è allora che calcola il milione di cifre, una volta, e lo conserva.",
+        "expected": "Per cifre casuali: con sei cifre una data sta in un milione di posizioni con una probabilità di poco meno di due terzi; con otto, solo circa una volta su cento."
+      },
+      "figures": {
+        "short": "Posizione di {{string}}",
+        "long": "Posizione di {{string}}",
+        "short_chance": "Probabilità, 6 cifre (%)",
+        "long_chance": "Probabilità, 8 cifre (%)"
+      },
+      "chance": {
+        "title": "Quante posizioni servono",
+        "hint": "La probabilità di trovare una data in funzione del numero di posizioni cercate, in scala logaritmica: con sei cifre e con otto. Segnati: il milione di questa pagina e i dieci milioni dell’exhibit.",
+        "short": "6 cifre",
+        "long": "8 cifre",
+        "page": "pagina",
+        "station": "exhibit",
+        "value": "Trovata (%)",
+        "decimals": "Posizioni cercate",
+        "read": "Ogni curva sale più ripida dove le posizioni sono tante quanti i numeri possibili: a un milione per sei cifre, a cento milioni per otto. Dieci volte più posizioni fanno del 63 % quasi una certezza."
+      },
+      "model": {
+        "intro": "Se le cifre di π fossero estratte a caso, ciascuna con la stessa frequenza delle altre e indipendente da esse, il conto sarebbe semplice: il numero cercato può cominciare in ogni posizione, e vi comincia davvero con la probabilità 1/10ᵏ, dove k è il numero delle sue cifre.",
+        "finds": "Il numero atteso di ritrovamenti: tanti inizi quanti ce ne stanno, per la probabilità di ciascuno. Per sei cifre in un milione di posizioni vale quasi esattamente 1.",
+        "chance": "Tante occasioni rare e indipendenti: il numero di ritrovamenti segue la distribuzione di Poisson, e con la probabilità e^(−λ) non ce n’è nessuno. Il resto è la probabilità di trovare il numero almeno una volta.",
+        "six_page": "6 cifre, 1 milione di posizioni (%)",
+        "eight_page": "8 cifre, 1 milione di posizioni (%)",
+        "six_station": "6 cifre, 10 milioni di posizioni (%)",
+        "eight_station": "8 cifre, 10 milioni di posizioni (%)",
+        "station": "Ecco perché l’exhibit trova quasi tutto: in dieci milioni di posizioni λ vale 10 per sei cifre, e del milione di numeri di sei cifre ne mancano in media solo circa 45. Questa pagina ne cerca un decimo: una data con sei cifre vi sta solo con il 63,2 %, con otto con l’1,0 %.",
+        "real": "Che le cifre di π si comportino davvero come casuali, nessuno l’ha dimostrato. Il primo milione si comporta così: ogni cifra compare tra 99 548 e 100 359 volte. Del milione di numeri di sei cifre, 631 548 vi stanno, il 63,15 %, dove il conto dice 63,21 %. Dei 36 525 giorni degli anni dal 1925 al 2024, 22 986 vi stanno con sei cifre (62,9 %) e 331 con otto (0,91 %)."
+      },
+      "symbols": {
+        "N": "numero di posizioni cercate",
+        "k": "numero di cifre del numero cercato",
+        "lambda": "numero atteso di ritrovamenti",
+        "P": "probabilità di trovare il numero almeno una volta",
+        "W": "attesa media: quante posizioni si leggono finché il numero compare per intero la prima volta",
+        "R": "le lunghezze delle fini del numero che sono anche il suo inizio, compresa la sua intera lunghezza k",
+        "L": "lunghezza di una tale fine, in cifre"
+      },
+      "computed": {
+        "system": "Qui niente si muove secondo un’equazione differenziale. Si calcola π stesso: il server della pagina determina il primo milione di decimali con la serie dei fratelli Chudnovsky. Ogni termine aggiunge poco più di 14 posizioni.",
+        "series": "La serie per 1/π. I suoi termini diventano piccoli così in fretta che bastano circa 70 500 termini per un milione di posizioni.",
+        "t": "il j-esimo termine della serie",
+        "j": "numero del termine, da 0",
+        "abc": "i numeri della serie: A = 13591409, B = 545140134, C = 640320",
+        "split": "I termini non si sommano uno a uno, ma si dividono a metà: i termini da a a b si compongono dalle metà da a a m e da m a b, come tre numeri interi P, Q e T. Così alla fine il calcolatore moltiplica pochi numeri enormi invece di moltissimi piccoli.",
+        "join": "Due metà unite. Con tutti gli n termini, Q diviso T dà π; la radice di 10005 la fornisce il metodo di Newton.",
+        "PQT": "numeri interi che riassumono i termini da a a b",
+        "amb": "primo termine, metà e fine di una metà",
+        "n": "numero di termini",
+        "kept": "Ci vogliono alcuni secondi, e succede una volta, alla prima domanda dopo l’avvio del server. Una seconda domanda attende lo stesso calcolo invece di avviarlo di nuovo. Poi il server conserva il milione di cifre, un megabyte, e ogni ricerca è una consultazione di millisecondi. Le probabilità e le attese le calcola il Suo browser, con le stesse formule del motore di calcolo della pagina.",
+        "check": "I test confrontano le cifre con quelle pubblicate: le prime mille posizioni, i sei nove dalla posizione 762 e quante volte compare ogni cifra nel primo milione. E calcolano π una seconda volta, con la formula di Machin, fino a 20 000 posizioni.",
+        "left_out": "Lasciato fuori: la dimostrazione che le cifre di π si comportano come casuali – nessuno ce l’ha. Le probabilità valgono per cifre casuali; quelle vere qui sono verificate solo nel loro primo milione. L’approssimazione di Poisson prende le posizioni come indipendenti; per un numero che si sovrappone a sé stesso è un po’ troppo alta. E una data scritta in un altro modo, per esempio senza gli zeri, è un altro numero."
+      },
+      "sweet": {
+        "trick": "Il trucco: non tutti i numeri di sei cifre si fanno attendere allo stesso modo. In media ciascuno compare una volta ogni milione di posizioni. Ma 111111 arriva a grappoli: appena compare, già l’1 successivo lo completa una seconda volta. In cambio, tra i grappoli restano vuoti più grandi, e il primo ritrovamento arriva più tardi.",
+        "wait": "L’attesa media finché un numero compare per la prima volta: 10 elevato alla sua lunghezza, più 10 elevato alla lunghezza di ogni fine che è anche il suo inizio.",
+        "table": "Numeri che si sovrappongono a sé stessi",
+        "string": "Numero",
+        "borders": "Fini uguali all’inizio",
+        "waits": "Attesa W",
+        "first": "Per primo in π dalla posizione",
+        "none": "non nel primo milione",
+        "clumps": "123456 non ha nessuna fine così e attende in media 1 000 000 di posizioni, 111111 invece 1 111 110, l’11,1 % in più. 121212 attende 1 010 100 posizioni, 123123 1 001 000.",
+        "luck": "Una media dice poco del singolo caso: 123456, che attende meno di tutti, non sta neppure nel primo milione, mentre 111111 sta dalla posizione 255 945.",
+        "nines": "E i sei nove dalla posizione 762, che prendono il nome dal fisico Richard Feynman: un dato numero di sei cifre sta così presto solo con una probabilità dello 0,08 %. Compaiono una seconda volta dalla posizione 193 034."
+      }
+    },
+    "checks": {
+      "cases": {
+        "pi": {
+          "feynman": {
+            "title": "Sei nove dalla posizione 762",
+            "setting": "Il numero 999999 nel primo milione di decimali.",
+            "reads": "Una serie di sei nove comincia alla 762ª posizione dopo la virgola, il cosiddetto punto di Feynman; una seconda volta dalla posizione 193 034.",
+            "why": "Verifica le prime 767 posizioni della pagina e come conta: trova 999999 dalla posizione 762. Una cifra sbagliata prima, o un conteggio a partire dal 3 davanti alla virgola, si noterebbe."
+          },
+          "counts": {
+            "title": "Quante volte compare ogni cifra",
+            "setting": "Il primo milione di decimali.",
+            "reads": "Il primo milione di posizioni contiene 99 959 zeri, 99 758 uno, 100 026 due, 100 229 tre, 100 230 quattro, 100 359 cinque, 99 548 sei, 99 800 sette, 99 985 otto e 100 106 nove.",
+            "why": "Verifica tutte le cifre del milione: la pagina conta ciascuno dei dieci numeri esattamente così. Una sola cifra sbagliata in qualunque punto ne cambierebbe due."
+          },
+          "million": {
+            "title": "Sei cifre in un milione di posizioni",
+            "setting": "Un numero di sei cifre, un milione di cifre casuali.",
+            "reads": "In ogni posizione il numero comincia con la probabilità 0,1⁶; lo si trova con 1 − (1 − 0,1⁶)^N, per N = 1 000 000 dunque con il 63,212 %. La tabella della fonte dà il 63 % per otto cifre in cento milioni di posizioni, lo stesso rapporto.",
+            "why": "Verifica la probabilità della pagina, 63,2119 %. Conta solo gli N − 5 inizi che ci stanno e usa l’esponenziale invece della potenza; insieme fa 3,2 milionesimi, e ne sono ammessi 10."
+          },
+          "station": {
+            "title": "Sei cifre in dieci milioni di posizioni",
+            "setting": "Un numero di sei cifre, dieci milioni di cifre casuali: tante quante ne cerca l’exhibit.",
+            "reads": "La stessa formula con N = 10 000 000 dà 99,99546 %. La tabella della fonte dà 99,995 % per sette cifre in cento milioni di posizioni, di nuovo lo stesso rapporto.",
+            "why": "Verifica la probabilità per i dieci milioni dell’exhibit: la pagina dà 99,99546 %, uguale a meno di un milionesimo. Del milione di numeri di sei cifre ne mancano allora in media solo circa 45."
+          },
+          "share": {
+            "title": "Le cifre vere contro il conto",
+            "setting": "Tutto il milione di numeri di sei cifre, da 000000 a 999999, cercati nel primo milione di decimali.",
+            "reads": "Se le cifre fossero casuali, ogni numero di sei cifre vi starebbe con p = 63,212 %. La quota trovata si disperde intorno a p con l’errore standard √(p·(1 − p)/M) per M = 1 000 000 numeri.",
+            "why": "Verifica le cifre vere di π: 631 548 dei numeri vi stanno, il 63,155 %, 1,2 errori standard sotto p. Ne sono ammessi tre, lo 0,23 % di p.",
+            "step": "Ogni numero conta 1 se vi sta, altrimenti 0: in media p secondo la formula della pagina Pi-Search, con la dispersione √(p·(1 − p)). La quota di M numeri ha l’errore standard √(p·(1 − p)/M) se i numeri fossero trovati indipendentemente l’uno dall’altro. Non è del tutto così, perché numeri che si sovrappongono condividono posizioni; il conto lo prende come approssimazione."
+          },
+          "wait": {
+            "title": "111111 si fa attendere di più",
+            "setting": "Il numero 111111, cifre casuali.",
+            "reads": "Un casinò equo: prima di ogni cifra un nuovo giocatore punta 1 franco sul fatto che sia la prima cifra del numero e punta ogni vincita sulla successiva. Quando il numero compare, hanno vinto tutti quelli le cui cifre sono state giuste fino all’ultima: 10⁶ + 10⁵ + 10⁴ + 10³ + 10² + 10 = 1 111 110 franchi. Tante cifre cadono in media fino ad allora.",
+            "why": "Verifica l’attesa della pagina: 1 111 110, esattamente. Un conto senza le sovrapposizioni darebbe 1 000 000, come per 123456.",
+            "step": "La fonte lo calcola per ABRACADABRA con 26 lettere: 26¹¹ + 26⁴ + 26, perché A e ABRA sono fini che sono anche inizi. Con dieci cifre e 111111 ogni fine è anche un inizio, e ciascuno degli ultimi sei giocatori vince."
+          }
+        }
+      },
+      "symbols": {
+        "pi_place": "posizione in cui comincia il numero, contata dalla prima cifra dopo la virgola",
+        "pi_count": "quante volte la cifra d compare nel primo milione della pagina",
+        "pi_published": "quante volte compare secondo la fonte",
+        "pi_chance": "probabilità di trovare il numero almeno una volta",
+        "pi_digits": "numero di cifre del numero cercato",
+        "pi_decimals": "numero di posizioni cercate",
+        "pi_share": "quota dei numeri di sei cifre che stanno nel primo milione",
+        "pi_found": "numero dei numeri di sei cifre trovati",
+        "pi_strings": "numero di tutti i numeri di sei cifre, 1 000 000",
+        "pi_p": "probabilità per un numero, secondo la formula della pagina Pi-Search",
+        "pi_error": "errore standard della quota",
+        "pi_wait": "numero medio di cifre finché 111111 compare per la prima volta"
+      }
+    }
+  }
+}

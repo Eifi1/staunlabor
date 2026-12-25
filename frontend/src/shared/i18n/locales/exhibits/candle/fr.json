@@ -1,0 +1,192 @@
+{
+  "experiments": {
+    "candle": {
+      "at": {
+        "balance": "Une bougie brûle sur une balance. Elle raccourcit, elle s’allège, et à la fin le plateau est vide. Où elle s’en va, Michael Faraday se le demandait déjà dans ses conférences sur la bougie.",
+        "caught": "Passez à « gaz recueillis ». Un récipient au-dessus de la flamme retient maintenant ce qui en monte, et il est posé lui aussi sur la balance. Celle-ci indique alors de plus en plus.",
+        "glass": "Sous le verre fermé, la balance ne montre aucun changement, et la flamme s’éteint bientôt. Tout ici est calculé, le récipient aussi : il retient tout, ce qu’un vrai ne fait pas tout à fait."
+      },
+      "view_scene": "Une bougie sur une balance avec son affichage, au-dessus les gaz ; à côté, un graphique selon le temps",
+      "view_trick": "Deux barres de même longueur : en haut, un gramme de cire et l’oxygène de l’air ; en bas, le dioxyde de carbone et l’eau, colorés selon les atomes",
+      "scene": {
+        "fumes": "CO₂ {{co2}} g, eau {{water}} g",
+        "balance": "depuis l’allumage"
+      },
+      "chart": {
+        "weight": "balance en g",
+        "hours": "heures",
+        "caught": "recueillis",
+        "open": "à l’air libre",
+        "oxygen": "oxygène en %",
+        "seconds": "secondes",
+        "rest": "reste inutilisé"
+      },
+      "trick": {
+        "wax": "cire {{g}} g",
+        "air": "oxygène de l’air {{g}} g",
+        "co2": "dioxyde de carbone {{g}} g",
+        "water": "eau {{g}} g",
+        "in": "au total {{g}} g",
+        "out": "au total {{g}} g",
+        "atoms": {
+          "carbon": "carbone",
+          "hydrogen": "hydrogène",
+          "oxygen": "oxygène"
+        },
+        "caption": "Un gramme de paraffine avant de brûler et après. La longueur est le poids, la couleur la sorte d’atome. De chaque sorte, il y en a autant en bas qu’en haut."
+      },
+      "play": {
+        "title": "Une bougie sur la balance",
+        "hint": "Laissez brûler la bougie à l’air libre, avec ses gaz recueillis et sous le verre. À l’air libre et avec les gaz recueillis, dix minutes passent à chaque seconde ; sous le verre, cinq secondes.",
+        "to_end": "Jusqu’à l’extinction",
+        "way": "La bougie brûle",
+        "ways": {
+          "open": "à l’air libre",
+          "caught": "gaz recueillis",
+          "closed": "sous le verre"
+        },
+        "wax": "Cire",
+        "waxes": {
+          "paraffin": "Paraffine",
+          "stearin": "Stéarine",
+          "beeswax": "Cire d’abeille"
+        },
+        "time": "Allumée depuis",
+        "hours_hint": "Jusqu’à ce que la bougie soit consumée.",
+        "seconds_hint": "Jusqu’à ce que la flamme s’éteigne sous le verre.",
+        "rate": "Cire par heure",
+        "rate_hint": "Une longue bougie mesurée brûlait 6,3 g par heure. Une bougie chauffe-plat consomme moins.",
+        "candle": "Bougie au départ",
+        "glass": "Air dans le verre",
+        "glass_hint": "Deux fois plus d’air dure deux fois plus longtemps.",
+        "limit": "Flamme éteinte à un oxygène de",
+        "limit_hint": "L’air frais en a 20,9 %. Les sources donnent environ 14 %, ou de 10 à 14 %.",
+        "caption": "À gauche, la bougie sur la balance ; au-dessus, ce qu’elle a dégagé. À droite, la balance selon le temps, en tirets jusqu’à la fin : à l’air libre et avec les gaz recueillis.",
+        "caption_closed": "À gauche, la bougie sous le verre ; au-dessus, ce qu’elle a dégagé. À droite, l’oxygène dans le verre. La zone grise est la part avec laquelle la flamme ne brûle plus.",
+        "burnt_tile": "Cire brûlée",
+        "oxygen_tile": "Oxygène de l’air",
+        "co2_tile": "Dioxyde de carbone",
+        "water_tile": "Eau",
+        "share_tile": "Oxygène dans le verre",
+        "air_tile": "Air nécessaire, au moins",
+        "power_tile": "Chaleur de la flamme",
+        "end_tile": "Flamme éteinte après",
+        "status": {
+          "start": "La balance est à zéro. Allumez la bougie.",
+          "open": "{{burnt}} g de cire ont brûlé, et la balance indique autant de moins. À la place, il y a dans l’air {{fumes}} g de dioxyde de carbone et d’eau.",
+          "open_out": "La bougie a disparu, la balance indique {{burnt}} g de moins. Dans l’air, il y a {{fumes}} g de dioxyde de carbone et d’eau.",
+          "caught": "{{burnt}} g de cire ont brûlé, et la balance indique {{oxygen}} g de plus. C’est l’oxygène venu de l’air.",
+          "caught_out": "La bougie a disparu, et la balance indique {{oxygen}} g de plus qu’au départ. C’est l’oxygène venu de l’air.",
+          "closed": "Il reste {{percent}} % d’oxygène dans le verre. {{burnt}} g de cire ont brûlé, et la balance ne montre aucun changement.",
+          "closed_out": "Après {{seconds}} s, la flamme est éteinte, à {{percent}} % d’oxygène. {{burnt}} g de cire ont brûlé, et la balance ne montre aucun changement : rien n’est sorti."
+        }
+      },
+      "model": {
+        "intro": "La paraffine est faite de longues chaînes d’atomes de carbone (C) auxquels sont accrochés des atomes d’hydrogène (H). Une bougie mélange des chaînes de 19 à 36 atomes de carbone, 25 en moyenne. Une molécule les représente donc toutes ici, C₂₅H₅₂. Dans la flamme, la cire s’évapore et ses atomes s’unissent à l’oxygène (O).",
+        "burning": "Une molécule de cire et 38 molécules d’oxygène deviennent 25 molécules de dioxyde de carbone et 26 molécules d’eau.",
+        "atoms": "Comptez : à gauche et à droite, il y a 25 C, 52 H et 76 O. Aucun atome ne se perd, aucun n’est créé. Seulement, les atomes de la cire sont maintenant dans deux gaz qu’on ne voit pas. L’eau se montre sur une cuillère froide au-dessus de la flamme : elle se couvre de buée.",
+        "masses": "Le poids découle du nombre d’atomes. Une molécule de cire de x atomes de carbone, y d’hydrogène et z d’oxygène a besoin de a molécules d’oxygène ; pour la paraffine, z est nul.",
+        "masses_numbers": "Un gramme de paraffine prend 3,45 g d’oxygène et devient 3,12 g de dioxyde de carbone et 1,33 g d’eau. La stéarine et la cire d’abeille contiennent déjà un peu d’oxygène et en demandent moins à l’air : 2,92 g et 3,21 g. Pour la stéarine, la page calcule avec de l’acide stéarique pur ; pour la cire d’abeille, avec un de ses composants principaux.",
+        "balance": "Ce que la balance indique depuis l’allumage : (1) à l’air libre, (2) avec les gaz recueillis, (3) sous le verre fermé. Avec les gaz recueillis, leur poids moins la cire brûlée est exactement l’oxygène.",
+        "balance_numbers": "Une bougie de 50 g dégage 156 g de dioxyde de carbone et 66 g d’eau, au total 222 g. Il lui faut pour cela 172 g d’oxygène, ce que contiennent environ 620 litres d’air.",
+        "heat": "La chaleur est la cire qui brûle en une seconde, multipliée par la chaleur d’un gramme.",
+        "heat_numbers": "Avec 0,105 g de cire par minute et 43,8 kJ par gramme, la bougie dégage 77 W. Pour les autres cires, la page passe par l’oxygène : chaque gramme en libère environ 12,7 kJ.",
+        "glass": "Sous le verre, la flamme n’attend pas que l’oxygène soit épuisé. Dans ce modèle, elle brûle jusqu’à ce qu’il soit tombé de 20,9 à 14 % ; environ deux tiers de l’oxygène restent. Dans 3 litres d’air, cela prend 48 secondes, et 0,084 g de cire ont alors brûlé. Les 14 % viennent d’une étude de 1967 ; une autre source donne de 10 à 14 %.",
+        "water_trick": "Si le verre est posé dans une assiette d’eau, l’eau y monte une fois la flamme éteinte. On dit souvent qu’elle prend la place de l’oxygène consommé. C’est inexact : pour 38 molécules d’oxygène, 25 de dioxyde de carbone reviennent, et dans le modèle le gaz ne rétrécit que de 2,5 %, l’eau étant comptée comme buée. Selon une étude de 1999, l’eau monte parce que de l’air chauffé s’est échappé et que le reste refroidit ensuite."
+      },
+      "computed": {
+        "system": "Ici, rien n’est calculé par petits pas. La bougie brûle toujours à la même vitesse ; le temps donne la cire brûlée, et celle-ci tout le reste. Seul le verre fermé demande une équation de plus.",
+        "out": "Le temps qu’il faut à la part d’oxygène pour tomber de x₀ à x₁. Le dénominateur tient compte du fait que, pour a molécules d’oxygène, seules x de dioxyde de carbone reviennent et que le gaz rétrécit donc. L’eau compte comme buée sur le verre.",
+        "beakers": "Une expérience scolaire de l’université de Bayreuth couvre une bougie chauffe-plat de béchers de 150, 250 et 400 mL : elle s’éteint après 6, 9 et 13 secondes environ. Le calcul donne 5,3, 8,8 et 14,1 secondes si la bougie a 35 W et s’éteint à 14 %. À 10 %, ce serait 8,2, 13,7 et 21,9. Les deux valeurs sont supposées, la proximité prouve donc peu ; que plus d’air dure plus longtemps, l’expérience le montre bien.",
+        "left_out": "Sont laissés de côté la suie et le monoxyde de carbone, ensemble quelques centièmes de gramme par gramme de cire, la mèche et les premières minutes avant qu’une bougie brûle régulièrement. Sous le verre, l’air est ici partout le même. En réalité, l’oxygène manque d’abord près de la flamme, et elle rapetisse avant de s’éteindre. Est laissé de côté aussi que l’air chaud monte et tire un peu sur la balance."
+      },
+      "sweet": {
+        "trick": "De la bougie, tout reste, mais plus sous forme de bougie. Son carbone est maintenant dans le dioxyde de carbone et son hydrogène dans la vapeur d’eau. Les deux sont invisibles et se répandent dans l’air. Et ils pèsent plus que la cire, parce que ses atomes se sont unis à l’oxygène de l’air.",
+        "numbers": "1 g de cire et 3,45 g d’oxygène deviennent 4,45 g de gaz. Plus des trois quarts de leur poids venaient donc de l’air. Si l’on n’en remarque rien, c’est une question de place : un gramme de cire remplit un peu plus d’un millilitre, son dioxyde de carbone 1,7 litre, environ 1500 fois plus."
+      },
+      "symbols": {
+        "wax": "paraffine : 25 atomes de carbone et 52 atomes d’hydrogène",
+        "O2": "oxygène, deux atomes",
+        "CO2": "dioxyde de carbone : un atome de carbone, deux atomes d’oxygène",
+        "H2O": "eau : deux atomes d’hydrogène, un atome d’oxygène",
+        "xyz": "atomes de carbone, d’hydrogène et d’oxygène dans une molécule de cire",
+        "a": "molécules d’oxygène pour une molécule de cire",
+        "mc": "dioxyde de carbone formé",
+        "mw": "eau formée",
+        "mo": "oxygène de l’air",
+        "m": "cire brûlée",
+        "Mw": "poids d’une mole de cire (6,02·10²³ molécules)",
+        "M": "poids d’une mole de dioxyde de carbone (44,0), d’eau (18,0) et d’oxygène (32,0)",
+        "D": "ce que la balance indique depuis l’allumage",
+        "P": "chaleur par seconde",
+        "r": "cire qui brûle en une seconde",
+        "h": "chaleur d’un gramme de cire, 43 800 pour la paraffine",
+        "t": "temps jusqu’à l’extinction",
+        "n": "gaz dans le verre au départ",
+        "x0": "part d’oxygène dans l’air frais, 0,209",
+        "xe": "part à laquelle la flamme s’éteint, 0,14",
+        "k": "partie de l’oxygène pour laquelle aucun dioxyde de carbone ne revient ; 13/38 pour la paraffine"
+      }
+    },
+    "checks": {
+      "cases": {
+        "candle": {
+          "co2": {
+            "title": "Une heure : 19,65 g de dioxyde de carbone",
+            "setting": "Paraffine, 6,3 g par heure, à l’air libre ; une heure.",
+            "reads": "Hamins et al. : la molécule moyenne de paraffine a 25 atomes de carbone. Wikipédia : CₙH₂ₙ₊₂ devient n CO₂. Les masses atomiques sont celles de l’UICPA.",
+            "why": "Vérifie le poids du dioxyde de carbone : trois fois celui de la cire brûlée. Exact aux arrondis près."
+          },
+          "faraday": {
+            "title": "Les 6, 16 et 22 parts de Faraday",
+            "setting": "Paraffine, 6,3 g par heure, gaz recueillis ; une heure.",
+            "reads": "Faraday : 6 parts de carbone et 16 parts d’oxygène donnent 22 parts d’acide carbonique, comme il appelait le dioxyde de carbone.",
+            "why": "Vérifie combien de dioxyde de carbone donne un gramme de carbone. Les nombres ronds de Faraday s’écartent de 0,07 % des masses atomiques d’aujourd’hui."
+          },
+          "gain": {
+            "title": "Plus lourd avec les gaz recueillis : 21,72 g",
+            "setting": "Paraffine, 6,3 g par heure, gaz recueillis ; une heure.",
+            "reads": "Université de Rostock, expérience 18 : avec un récipient qui retient les gaz, le poids augmente sans cesse, par l’oxygène de l’air. Wikipédia : CₙH₂ₙ₊₂ devient n CO₂ et n + 1 H₂O.",
+            "why": "Vérifie ce que la balance indique avec les gaz recueillis. Exact aux arrondis près ; un vrai récipient ne retient pas tout.",
+            "step": "La bougie et les gaz sont sur la balance. Seul s’est ajouté ce qui vient de l’air : 38 molécules d’oxygène pour chaque molécule de cire de 25 C et 52 H."
+          },
+          "heat": {
+            "title": "Une bougie chauffe avec 77 W",
+            "setting": "Paraffine, 6,3 g par heure, à l’air libre ; une heure.",
+            "reads": "Hamins et al. : ils ont mesuré 0,105 g de cire par minute et 43,8 kJ par gramme, soit 77 ± 9 W.",
+            "why": "Vérifie la chaleur de la flamme. Sont admis les ± 9 W de la source."
+          },
+          "stearin": {
+            "title": "La chaleur de la stéarine d’après l’oxygène",
+            "setting": "Stéarine, 6,3 g par heure, à l’air libre ; une heure.",
+            "reads": "Wikipédia : une mole d’acide stéarique donne 11 342,4 kJ en brûlant, avec de l’eau liquide à la fin. Hamins et al. : pour la paraffine, ce sont 46,5 kJ par gramme avec de l’eau liquide et 43,3 avec de la vapeur.",
+            "why": "Vérifie sur une autre cire la règle selon laquelle chaque gramme d’oxygène libère 12,7 kJ. Est admis 1 %, la précision des nombres de la source.",
+            "step": "Dans la flamme, l’eau reste vapeur et garde une partie de la chaleur. D’après les deux valeurs de la paraffine, ce sont 3,2 kJ pour 0,1477 g d’hydrogène. L’acide stéarique contient 12,8 % d’hydrogène ; on retire donc 2,8 des 39,9 kJ par gramme."
+          },
+          "beaker": {
+            "title": "Un chauffe-plat sous 400 mL : 13 secondes",
+            "setting": "Paraffine, 2,88 g par heure (35 W), 400 mL d’air ; flamme éteinte à 14 % d’oxygène.",
+            "reads": "Université de Bayreuth : sous des béchers de 150, 250 et 400 mL, une bougie chauffe-plat s’est éteinte après 6, 9 et 13 secondes environ. Wikipédia : elle a de 30 à 40 W.",
+            "why": "Vérifie le temps sous le verre sur une expérience. Le calcul demande deux valeurs supposées, 35 W et 14 % ; avec 10 %, il donnerait 21,9 secondes. Sont admis 20 %."
+          }
+        }
+      },
+      "symbols": {
+        "candle_mc": "dioxyde de carbone",
+        "candle_mC": "carbone de la cire brûlée",
+        "candle_mo": "oxygène de l’air",
+        "candle_m": "cire brûlée, 6,3",
+        "candle_Mw": "une mole de cire : paraffine 352,7, acide stéarique 284,5",
+        "candle_Mc": "une mole de dioxyde de carbone, 44,009",
+        "candle_Mo": "une mole d’oxygène, 31,998",
+        "candle_D": "ce que la balance indique depuis l’allumage",
+        "candle_P": "chaleur par seconde",
+        "candle_r": "cire qui brûle en une seconde",
+        "candle_h": "chaleur d’un gramme de cire",
+        "candle_H": "chaleur d’une mole d’acide stéarique, 11 342,4",
+        "candle_wH": "part de l’hydrogène dans le poids, 0,1276",
+        "candle_t": "temps jusqu’à l’extinction"
+      }
+    }
+  }
+}

@@ -16,7 +16,7 @@ row's "silent along 45° directions" did not hold: Russell (2000) shows that
 quadrupole is quiet at about 54° close by and across the tines far off.
 
 There is no time loop: the page draws the browser port
-(``simulate/tuningfork.ts``), held to this engine by ``engine-cases.json``;
+(``simulate/tuningfork.ts``), held to this engine by ``simulate/cases``;
 what is measured here is the engine the port copies: :func:`frequency_hz`,
 :func:`ratio`, :func:`nodes`, :func:`decay_s`, :func:`quietest_deg` and
 :func:`pattern`. The expected values are the sources' rounded roots and

@@ -10,6 +10,7 @@ import { BuildPending } from "./build-pending";
 import { ChainComputed, ChainModel, ChainTrick } from "./chain-sections";
 import { GrowthChart, SceneView, type Shown } from "./chain-views";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/chain";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import { useRunning } from "./play";
@@ -117,6 +118,7 @@ export function ChainPage() {
   return (
     <ExhibitFrame
       exhibit="chain"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.chain.at.beaker")}</p>

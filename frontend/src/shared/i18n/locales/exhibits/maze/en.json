@@ -1,0 +1,208 @@
+{
+  "experiments": {
+    "maze": {
+      "at": {
+        "maze": "You are standing in the middle of a maze. You have no map. An old rule says: put one hand on the wall and never let go.",
+        "play": "Here you see the maze from above. Walk it yourself first, then let the rules run: the hand, a counter, chalk, chance and water. Watch the coloured walls."
+      },
+      "view_maze": "A maze from above with the way walked so far",
+      "view_share": "In how many of fifty mazes the hand reaches the goal, by the number of islands",
+      "view_trick": "On the left one round about an island, on the right one round inside the outer wall",
+      "scene": {
+        "you": "You. Walk with the arrow keys.",
+        "island": "round an island",
+        "outer": "along the outer wall"
+      },
+      "chart": {
+        "axis_share": "mazes in which the hand arrives",
+        "axis_islands": "islands",
+        "caption": "Way: {{way}}. For each number of islands, fifty mazes of your kind were drawn. Strong: your setting."
+      },
+      "trick": {
+        "caption": "The right hand is on the wall. On the left the island stays to your right: four right turns. On the right the outer wall stays to your right: four left turns."
+      },
+      "play": {
+        "title": "Find your way out",
+        "hint_self": "Drag the figure, tap a cell in the same passage or use the arrow keys.",
+        "hint": "Let it run, or draw a new maze.",
+        "new": "New maze",
+        "method": "Who walks",
+        "methods": {
+          "self": "You",
+          "hand": "Hand",
+          "pledge": "Counter",
+          "marks": "Chalk",
+          "drunk": "Chance",
+          "water": "Water"
+        },
+        "rule": {
+          "self": "You walk yourself, from the ring to the flag.",
+          "hand": "The right hand stays on the wall: right if possible, else straight on, else left, else back.",
+          "pledge": "Straight up until a wall comes. Then the hand on the wall, and count every turn: left +1, right −1. When the counter is at 0, up again.",
+          "marks": "A chalk line in every passage. First into a passage without a line. If you come to a place you already know, turn back. Through no passage more than twice.",
+          "drunk": "In every cell a draw decides, on the way back as well.",
+          "water": "Water runs into all passages at once, one cell a step. Where it arrives first, the way was shortest."
+        },
+        "way": "Way",
+        "ways": {
+          "out": "Out",
+          "in": "To the middle",
+          "through": "Door to door"
+        },
+        "inside": "See only what one sees inside",
+        "inside_hint": "The plan shows only the passages you have already looked into.",
+        "caption": "Ring: start. Flag: goal. Coloured walls belong to an island, the others hang together with the outer wall. The way: strong where it was walked once, paler where more often.",
+        "steps": "Steps",
+        "turns": "Counter",
+        "turns_note": "left +1, right −1",
+        "islands": "Islands",
+        "islands_hint": "Pieces of wall that do not hang together with the outer wall. For each island one wall is taken out.",
+        "side": "Cells per side",
+        "side_hint": "The maze is this many cells wide and long. Small mazes have less room for islands.",
+        "kind": "Kind of maze",
+        "kinds": {
+          "long": "Long passages",
+          "short": "Many dead ends",
+          "even": "Each as often"
+        },
+        "grown": {
+          "long": "Grown as a single passage that runs on as long as it can and then puts out branches.",
+          "short": "The walls go in a random order, each only if it still parts two regions.",
+          "even": "Drawn with random walks without loops: that way, without islands, every possible maze is equally likely."
+        },
+        "this_maze": "This maze",
+        "shortest": "Shortest way, steps",
+        "lap": "Once round with the hand, steps",
+        "lap_note": "counter afterwards: {{turns}}",
+        "dead_ends": "Dead ends",
+        "dead_ends_note": "in fifty of this kind {{share}}% of the cells on average; endless and each as often: {{endless}}%",
+        "mean": "Chance on average, steps",
+        "mean_note": "there and back: {{back}}",
+        "mean_none": "worked out here only without islands",
+        "count": "How many mazes there are",
+        "digits": "digits",
+        "count_note": "of this size, without islands",
+        "compared": "{{count}} mazes like this",
+        "arrived": "at the goal",
+        "median": "steps",
+        "compared_note": "Same way, same kind, as many islands. Steps: the median of those that arrived: half needed fewer, half more.",
+        "status": {
+          "your_turn": "Your turn.",
+          "on_your_way": "Steps so far: {{steps}}.",
+          "there": "At the goal. Steps: {{steps}}, on the shortest way {{shortest}}.",
+          "ready": "Not set off yet.",
+          "walking": "On the way.",
+          "rising": "The water rises into all passages.",
+          "paused": "Stopped. Steps so far: {{steps}}.",
+          "water": "The water is at the goal. Steps on the shortest way: {{shortest}}.",
+          "round_island": "In a circle. After a round of {{steps}} steps back at the start, the counter at {{turns}}: the hand is on an island.",
+          "round_outer": "In a circle. After a round of {{steps}} steps back at the door, the counter at {{turns}}: the hand is on the outer wall, and that does not lead past the goal.",
+          "runs_on": "The counter no longer comes back to 0 and now stands at {{turns}}. This rule leads out, but not always to the middle.",
+          "lost": "Given up after {{steps}} steps."
+        }
+      },
+      "model": {
+        "intro": "Whether the hand leads out is decided by the walls. If they all hang together, the outer wall too, the hand passes every wall on its round, and so every door. If a piece of wall stands by itself, it is an island. Whoever puts a hand on it only goes round it.",
+        "islands": "One can count the islands without looking at a wall. Without a loop a maze has one passage fewer than cells. Every further passage closes a loop, and in every loop stands an island.",
+        "islands_numbers": "The maze at the start has 196 cells and 201 passages, so 6 islands. In fifty such mazes the hand leads out 24 times, with one island 46 times, without an island always. Sometimes the round about an island leads past the door; that then counts as arriving. From door to door it always arrives, with islands too: it begins on the outer wall, and both doors are in that.",
+        "round": "A whole round with the hand when there is no island: it goes through every passage once there and once back. With 14 by 14 cells that is 390 steps.",
+        "counter": "After a round you face the old way again, so you have turned round completely once: to the right about an island, to the left inside the outer wall. That is how the counter gives away what the hand is on.",
+        "pledge": "The rule with the counter rests on this. It is named after Jon Pledge of Exeter. You always walk the same way until a wall comes, and begin with +1. On an island the counter falls by 4 with every round. So it passes 0, and there you let go and walk on. On the outer wall it rises by 4 with every round. At some point it no longer comes to 0, and the hand stays there until the door.",
+        "pledge_in": "This leads out of every flat maze. Not in: in fifty mazes with 6 islands the counter reached the middle only 30 times.",
+        "marks": "With chalk it always works, out and in. Trémaux's rule stood in a book by Édouard Lucas in 1882; in 1895 Gaston Tarry proved a simpler one: the passage by which you first came to a place is taken back only when no other is left. That way you go through every passage at most once there and once back. Without islands the chalk on this page walks step for step like the hand, as it always takes the rightmost passage first.",
+        "water": "None of these rules knows the shortest way. Whoever stands inside can know it only after seeing enough. Water finds it because it is everywhere at once: from the goal you walk backwards, always to where it was one step earlier.",
+        "random": "Chance arrives as well, only late. Without islands one knows exactly how many steps it needs on average for there and back: twice the number of all passages times the length of the way.",
+        "random_numbers": "In fifty mazes like the one at the start it needed about a hundred times as many steps to get out as the shortest way: the median is 2190.5 instead of 22.5. Median means: half needed fewer, half more.",
+        "real": "A hedge is not a grid. A real maze may have bridges, open places and gaps in the hedge. Over bridges the rule with the hand is no longer sure.",
+        "others": "Related:"
+      },
+      "computed": {
+        "system": "No differential equation runs here. The maze is a net of cells and passages, and every rule goes cell by cell. Chance has a fixed starting number, so every maze is the same after a restart.",
+        "count": "This many mazes without a loop fit on a square. With 4 by 4 cells there are 100,352, with 14 by 14 it is a number of 89 digits.",
+        "kinds": "The three kinds differ in their dead ends. With 14 by 14 cells the long passages end in 11% of the cells, the other two kinds in 30% and 29%.",
+        "dead_ends": "If every maze is equally likely and the grid has no edge, this share of the cells is a dead end.",
+        "islands": "For an island the page takes out a wall. No post is ever left quite bare, or the hand would reach into nothing.",
+        "sources": "The rule with the counter is in Abelson and diSessa's “Turtle Geometry”. That book was not read here; the rule comes from Wikipedia and from Walter Pullen's page “Think Labyrinth”, and Tarry's paper was read in Michael Behrend's translation.",
+        "left_out": "Left out: open places and crooked walls, bridges and tunnels, what one sees or hears over the hedge, other people, and the time it takes to turn and to draw."
+      },
+      "sweet": {
+        "trick": "Take a string instead of the hand. If all walls hang together, their edge is one single closed line, like that of a glove with many fingers. Whoever follows it passes everywhere. An island has an edge of its own, and no hand leads from one edge to the other.",
+        "answer": "So is there a sure way? Yes, but the hand alone is one only without islands. If you want out, count the turns as well. If you want to get anywhere at all, you need chalk."
+      },
+      "symbols": {
+        "K": "number of islands",
+        "P": "number of passages",
+        "C": "number of cells",
+        "s": "steps of a whole round",
+        "z": "counter after a round, in quarter turns",
+        "nL": "quarter turns to the left",
+        "nR": "quarter turns to the right",
+        "n12": "steps of chance on the way there, on average",
+        "n21": "steps of chance on the way back, on average",
+        "d": "steps on the only way",
+        "N": "number of mazes without a loop",
+        "a": "cells per side",
+        "ij": "run from 0 to a − 1, not both 0",
+        "p": "share of dead ends among the cells"
+      }
+    },
+    "checks": {
+      "cases": {
+        "maze": {
+          "count": {
+            "title": "100,352 mazes from 16 cells",
+            "setting": "4 by 4 cells, no island.",
+            "reads": "Kirchhoff's theorem: the number of mazes without a loop is a determinant. The list of whole numbers OEIS A007341 gives 100,352 for 4 by 4 cells.",
+            "why": "Checks the page's product against the determinant of 15 rows, worked out in whole numbers. Exactly the same."
+          },
+          "round": {
+            "title": "Once round is 390 steps",
+            "setting": "14 by 14 cells, no island, the hand.",
+            "reads": "Tarry, 1895: any labyrinth can be walked in a single movement, every alley twice in opposite directions.",
+            "why": "Checks the rule with the hand over a whole round: 195 passages, each there and back. Exactly the same.",
+            "step": "Without an island every passage lies along the same wall, so the hand too goes through each one twice."
+          },
+          "turns": {
+            "title": "Round the island: counter −4",
+            "setting": "14 by 14 cells, 6 islands, the hand.",
+            "reads": "Wikipedia, total curvature: the exterior angles of a polygon add up to 360°.",
+            "why": "Checks the counter after a round. 360° is four quarter turns, and with the island to the right one turns right. Exactly the same.",
+            "step": "The round about an island is a closed way that does not cross itself, even if it turns back in dead ends."
+          },
+          "drunk": {
+            "title": "Chance there and back: 630 steps",
+            "setting": "8 by 8 cells, no island, chance.",
+            "reads": "Sylvester, 2016: there and back a random walk needs on average twice the number of edges times the electrical resistance between the two places.",
+            "why": "Checks the mean the page adds up passage by passage: 241 out, 389 back. By hand 2 times 63 times 5. Exactly the same.",
+            "step": "Without a loop the resistance equals the number of passages on the only way, here 5."
+          },
+          "dead_ends": {
+            "title": "29.1% of the cells are dead ends",
+            "setting": "20 by 20 cells, each maze as often; the mean stands under “Dead ends”.",
+            "reads": "Hladký, Nachmias and Tran, 2017: on a large grid without an edge it is 8/π² times (1 − 2/π), about 0.294. Pullen's table gives 29% for this kind.",
+            "why": "Checks whether the page really draws each maze as often. Fifty mazes give 29.1% instead of 29.5%; a deviation of 3% is allowed, for they scatter and have an edge."
+          },
+          "filling": {
+            "title": "Fill up the dead ends: 122 steps remain",
+            "setting": "14 by 14 cells, no island, the water.",
+            "reads": "Wikipedia: if all dead ends of a maze without loops are filled up, only the right way remains.",
+            "why": "Checks the water's way in quite another manner: fill up cell by cell until nothing more can be filled. Exactly the same."
+          }
+        }
+      },
+      "symbols": {
+        "maze_N": "number of mazes without a loop",
+        "maze_L": "the grid's matrix: neighbours on the diagonal, −1 for each pair of neighbours; without its last row and column",
+        "maze_s": "steps of a whole round",
+        "maze_C": "number of cells",
+        "maze_z": "counter after a round, in quarter turns",
+        "maze_n12": "steps of chance on the way there, on average",
+        "maze_n21": "steps of chance on the way back, on average",
+        "maze_P": "number of passages",
+        "maze_d": "steps on the only way",
+        "maze_p": "share of dead ends among the cells",
+        "maze_rest": "cells left after the filling"
+      }
+    }
+  }
+}

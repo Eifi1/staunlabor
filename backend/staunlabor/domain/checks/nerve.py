@@ -16,7 +16,7 @@ as Europe PMC serves it). The internodes' 100 fibre diameters are Ford et al.'s
 
 What is measured is the engine's :func:`~staunlabor.domain.experiments.nerve_impulse.figures`
 and its reference run, the numbers the page shows through its port
-(``simulate/nerve.ts``, held to the engine by ``engine-cases.json``). The
+(``simulate/nerve.ts``, held to the engine by ``simulate/cases``). The
 expected values are the sources' numbers and formulas worked by hand.
 """
 

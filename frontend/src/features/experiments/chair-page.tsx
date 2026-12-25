@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { useCheckSetting, settingNumber } from "./check-setting";
 import { OrbitView, frameOf } from "./chair-views";
+import { CHECKS } from "./checks/chair";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
@@ -59,6 +60,7 @@ export function ChairPage() {
   return (
     <ExhibitFrame
       exhibit="chair"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.chair.at.boxes")}</p>

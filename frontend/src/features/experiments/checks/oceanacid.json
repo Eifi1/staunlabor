@@ -1,0 +1,157 @@
+[
+ {
+  "key": "surface",
+  "unit": "",
+  "expected": 8.07,
+  "measured": 8.07605147383,
+  "deviation": 0.000749872841576,
+  "tolerance": 0.0025,
+  "derived": false,
+  "setting": {
+   "co2_ppm": 368.96,
+   "temp_c": 18.35
+  },
+  "sources": [
+   {
+    "cite": "L.-Q. Jiang et al., “Surface ocean pH and buffer capacity: past, present and future”, Sci. Rep. 9 (2019) 18624, §Surface pH distribution",
+    "url": "https://doi.org/10.1038/s41598-019-55039-4",
+    "quote": "with a global average of 8.07 ± 0.02 between 60°N to 60°S."
+   },
+   {
+    "cite": "L.-Q. Jiang et al., “Surface ocean pH and buffer capacity: past, present and future”, Sci. Rep. 9 (2019) 18624, §Methods",
+    "url": "https://doi.org/10.1038/s41598-019-55039-4",
+    "quote": "examining seawater at the average global SST, salinity, DIC, and TA of 18.35 °C, 34.87, 2020 µmol kg−1, 2306 µmol kg–1 respectively"
+   },
+   {
+    "cite": "NOAA Global Monitoring Laboratory, global annual mean CO₂, as republished in the open dataset “co2-ppm” (year, mean, uncertainty)",
+    "url": "https://raw.githubusercontent.com/datasets/co2-ppm/main/data/co2-annmean-gl.csv",
+    "quote": "2000,368.96,0.06"
+   }
+  ]
+ },
+ {
+  "key": "before",
+  "unit": "",
+  "expected": 8.17,
+  "measured": 8.16491413967,
+  "deviation": 0.000622504324257,
+  "tolerance": 0.0015,
+  "derived": false,
+  "setting": {
+   "co2_ppm": 287.7,
+   "temp_c": 18.35
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Ocean acidification”, table “Estimated past and future global mean surface pH for different emission scenarios” (values estimated from the IPCC’s Sixth Assessment Report, figure TS.11)",
+    "url": "https://en.wikipedia.org/wiki/Ocean_acidification",
+    "quote": "Pre-industrial (1850) | 8.17"
+   },
+   {
+    "cite": "P. Friedlingstein et al., “Global Carbon Budget 2025”, Earth Syst. Sci. Data 18 (2026) 3211",
+    "url": "https://doi.org/10.5194/essd-18-3211-2026",
+    "quote": "To estimate the total carbon accumulated in the atmosphere since 1750 or 1850, we use an atmospheric CO2 concentration of 278.0 ± 3 ppm or 287.7 ± 3 ppm, respectively"
+   }
+  ]
+ },
+ {
+  "key": "gas",
+  "unit": "µmol/kg",
+  "expected": 28.390519783,
+  "measured": 28.4110865743,
+  "deviation": 0.000724424612215,
+  "tolerance": 0.002,
+  "derived": false,
+  "setting": {
+   "co2_ppm": 1000.0,
+   "temp_c": 25.0
+  },
+  "sources": [
+   {
+    "cite": "A. G. Dickson, C. L. Sabine, J. R. Christian (eds.), Guide to Best Practices for Ocean CO₂ Measurements (2007), chapter 5, §7.1, after Weiss (1974)",
+    "url": "https://www.ncei.noaa.gov/access/ocean-carbon-acidification-data-system/oceans/Handbook_2007/Guide_all_in_one.pdf",
+    "quote": "The fugacity of CO2 gas (see Chapter 2) is expressed in atm; k° = 1 mol kg-soln–1. At S = 35 and t = 25°C (298.15 K), ln (K0/k°) = –3.5617."
+   }
+  ]
+ },
+ {
+  "key": "needed",
+  "unit": "µmol/kg",
+  "expected": 63.0521303502,
+  "measured": 62.9981939336,
+  "deviation": 0.000855425760625,
+  "tolerance": 0.002,
+  "derived": false,
+  "setting": {
+   "co2_ppm": 425.6,
+   "temp_c": 25.0
+  },
+  "sources": [
+   {
+    "cite": "PyCO2SYS, solubility.py, “Aragonite solubility following M83” (Mucci 1983), before the pressure's correction",
+    "url": "https://github.com/mvdh7/PyCO2SYS/blob/main/PyCO2SYS/solubility.py",
+    "quote": "logKAr = -171.945 - 0.077993 * TempK + 2903.293 / TempK logKAr = logKAr + 71.595 * np.log10(TempK) logKAr = logKAr + (-0.068393 + 0.0017276 * TempK + 88.135 / TempK) * np.sqrt(Sal) logKAr = logKAr - 0.10018 * Sal + 0.0059415 * np.sqrt(Sal) * Sal"
+   },
+   {
+    "cite": "seacarb (J.-P. Gattuso and others), manual page “Kspa: Solubility product of aragonite”, example at S = 35, T = 25, P = 0",
+    "url": "https://rdrr.io/rforge/seacarb/man/Kspa.html",
+    "quote": "[1] 6.481759e-07"
+   },
+   {
+    "cite": "A. G. Dickson, C. L. Sabine, J. R. Christian (eds.), Guide to Best Practices for Ocean CO₂ Measurements (2007), chapter 5, table 2, sea water of S = 35 (relative concentration, mol per kg, reference)",
+    "url": "https://www.ncei.noaa.gov/access/ocean-carbon-acidification-data-system/oceans/Handbook_2007/Guide_all_in_one.pdf",
+    "quote": "Calcium 0.02127 0.01028 Riley and Tongudai (1967)"
+   },
+   {
+    "cite": "Wikipedia, “Ocean acidification”, §Decrease in saturation state",
+    "url": "https://en.wikipedia.org/wiki/Ocean_acidification",
+    "quote": "The saturation state (known as Ω) of seawater for a mineral is a measure of the thermodynamic potential for the mineral to form or to dissolve"
+   }
+  ]
+ },
+ {
+  "key": "cold",
+  "unit": "",
+  "expected": 1.4,
+  "measured": 1.46444030277,
+  "deviation": 0.0460287876938,
+  "tolerance": 0.07,
+  "derived": false,
+  "setting": {
+   "co2_ppm": 368.96,
+   "temp_c": 0.0
+  },
+  "sources": [
+   {
+    "cite": "L.-Q. Jiang et al., “Surface ocean pH and buffer capacity: past, present and future”, Sci. Rep. 9 (2019) 18624, §Two cancelling effects of SST on pH",
+    "url": "https://doi.org/10.1038/s41598-019-55039-4",
+    "quote": "Ωarag varies from ~3.7 at sea surface temperature, or SST, of ~25 °C in the subtropical and tropical regions to ~1.4 at SST of ~0 °C in the high latitudes"
+   },
+   {
+    "cite": "NOAA Global Monitoring Laboratory, global annual mean CO₂, as republished in the open dataset “co2-ppm” (year, mean, uncertainty)",
+    "url": "https://raw.githubusercontent.com/datasets/co2-ppm/main/data/co2-annmean-gl.csv",
+    "quote": "2000,368.96,0.06"
+   }
+  ]
+ },
+ {
+  "key": "onset",
+  "unit": "ppm",
+  "expected": 511.0,
+  "measured": 581.974004179,
+  "deviation": 0.138892376084,
+  "tolerance": 0.2,
+  "derived": false,
+  "setting": {
+   "co2_ppm": 511.0,
+   "temp_c": 0.0
+  },
+  "sources": [
+   {
+    "cite": "T. P. Sasse et al., “Quantifying the influence of CO₂ seasonality on future aragonite undersaturation onset”, Biogeosciences 12 (2015) 6017, abstract",
+    "url": "https://doi.org/10.5194/bg-12-6017-2015",
+    "quote": "This earlier onset will result in large-scale undersaturation once atmospheric CO2 reaches 496 ppm in the North Pacific and 511 ppm in the Southern Ocean, independent of emission scenario."
+   }
+  ]
+ }
+]

@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/linkage";
 import { ExhibitFrame } from "./exhibit-frame";
 import { LinkageComputed, LinkageModel, LinkageTrick } from "./linkage-sections";
 import { LinkageView } from "./linkage-views";
@@ -87,6 +88,7 @@ export function LinkagePage() {
   return (
     <ExhibitFrame
       exhibit="linkage"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.linkage.at.rods")}</p>

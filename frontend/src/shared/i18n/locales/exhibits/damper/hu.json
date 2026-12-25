@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "damper": {
+      "at": {
+        "tower": "Egy magas torony nem áll mozdulatlanul. Ha a szél a megfelelő ütemben lökdösi, egyre jobban kileng, mint a hinta, amelyet mindig ugyanabban a pillanatban löknek meg. A torony ezt kibírja; a fent lévők rosszul lehetnek tőle.",
+        "ball": "Ezért függ a tajvani Taipei 101-ben, egy 508 m magas toronyban, a 92. emeletről köteleken egy 660 tonnás, 5,5 m átmérőjű acélgolyó. Dugattyúk kötik az épülethez. A látogatók megnézhetik.",
+        "you": "Itt Ön akasztja be a golyót, és látja, hogyan csillapodik a lengés. Utána hangolja el: hosszabb vagy rövidebb kötelekkel, túl gyenge vagy túl erős dugattyúkkal, másik széllel."
+      },
+      "view_scene": "A torony csúcsa alatti terem, amely a szélben ide-oda leng, benne a golyó a kötelein; mellette az egész torony kicsiben",
+      "view_trace": "A torony lengése és a golyó helye az utolsó percben",
+      "view_response": "Mennyire leng ki a torony a szél egyes ütemeinél, golyóval és anélkül",
+      "view_lag": "Egy lengés alatt: milyen gyorsan mozog a torony, és hol van a golyó, egymással ellentétesen",
+      "view_points": "Három görbe gyenge, megfelelő és erős dugattyúkkal, amelyek ugyanazon a két ponton mennek át",
+      "scene": {
+        "wind": "Szél",
+        "beyond": "messzebb, mint a rajzon"
+      },
+      "chart": {
+        "tower": "Torony",
+        "ball": "Golyó",
+        "now": "most",
+        "ago": "{{s}} másodperce",
+        "axis": "A szél ennyi idő alatt tol egyszer oda-vissza, s",
+        "without": "golyó nélkül (szaggatott)",
+        "with": "golyóval",
+        "speed": "Torony: milyen gyorsan, merre",
+        "place": "Golyó: hol van",
+        "one_sway": "egy lengés",
+        "weak": "túl gyenge dugattyúk",
+        "right": "megfelelő dugattyúk",
+        "strong": "túl erős dugattyúk",
+        "trace_caption": "Az utolsó perc a földről nézve: mennyire lendül ki a torony és a golyó jobbra (fent) és balra (lent).",
+        "response_caption": "Mennyire leng ki végül a torony mindkét oldalra a szél üteme szerint. A pont az Ön által beállított szél. Ami magasabb a képnél, azt felül levágtuk."
+      },
+      "play": {
+        "title": "A torony megnyugtatása",
+        "hint": "Akassza be a golyót, és várjon egy percet a torony ideje szerint. Aztán hosszabbítsa vagy rövidítse a köteleket, vagy állítsa a dugattyúkat 0 %-ra, és keresse meg a legrosszabb szelet.",
+        "hang": "Golyó beakasztása",
+        "take_out": "Golyó kivétele",
+        "tune": "Legjobb hangolás",
+        "in_beat": "Szél a torony ütemében",
+        "worst_wind": "Legrosszabb szél",
+        "caption": "Oldalirányban centiméterben, a lenti skála szerint, nagyjából hatszor nagyobbítva a magassághoz képest. A szaggatott vonal a talajhoz képest áll, a nyíl a szél tolása.",
+        "rope": "A kötelek hossza",
+        "rope_hint": "Egyedül ez szabja meg a golyó ütemét. 11,26 m-nél a 660 t-s golyó majdnem a torony ütemében leng.",
+        "pistons": "A dugattyúk fékezése",
+        "pistons_hint": "Annak a fékezésnek a százalékában, amelynél a golyó éppen nem lengene már ide-oda. 660 t-hoz nagyjából 6 % illik.",
+        "mass": "A golyó tömege",
+        "mass_hint": "A jelölés, 660 t, a Taipei 101 golyója. A modellben olyan toronyban leng, amelyből 66 000 t leng együtt.",
+        "wind": "A szél üteme",
+        "wind_hint": "Ennyi idő alatt tol a szél egyszer oda-vissza. A jelölés, 6,67 s, a torony üteme.",
+        "own": "A torony saját csillapítása",
+        "own_hint": "A torony golyó nélkül is felemészt valamennyit a lendületéből, a szerkezet súrlódása révén. A jelölés, 1 %, a mi feltevésünk.",
+        "worst": "Legrosszabb szél: kilengés",
+        "worst_note": "{{s}} s-os ütemnél",
+        "ball": "A golyó üteme",
+        "swing": "A golyó lengése a toronyban",
+        "behind": "A golyó késése a toronyhoz képest",
+        "behind_note": "egy lengés hányada",
+        "taken": "A dugattyúk nyelik el",
+        "gusts": "Széllökésekben, golyó nélkül = 100 %",
+        "endless": "vég nélkül nő",
+        "status": {
+          "bare": "Golyó nélkül a torony ebben a szélben végül {{bare}} cm-re leng ki mindkét oldalra.",
+          "less": "A golyóval a torony végül {{house}} cm-re leng ki mindkét oldalra {{bare}} cm helyett.",
+          "no_help": "Ebben a szélben a golyó nem segít: a torony végül {{house}} cm-re leng ki mindkét oldalra, nélküle {{bare}} cm-re.",
+          "saved": "A golyóval a torony végül {{house}} cm-re leng ki mindkét oldalra. Nélküle a modellben a lengés vég nélkül nőne.",
+          "endless": "Semmi sem fékez: a modellben ez a szél vég nélkül növeli a torony lengését."
+        }
+      },
+      "model": {
+        "intro": "Két tömeggel számolunk: a torony együtt lengő részével és a benne ingázó golyóval. A toronynak saját üteme van; a Taipei 101 másodpercenként körülbelül 0,15-ször leng, 6,7 s alatt egyszer.",
+        "assumed": "Három érték a mi feltevésünk. 66 000 t-t lengetünk: a golyó az egész épület 0,24 %-a, az tehát nagyjából 275 000 t, és egy egyenletes, hajló árboc csúcsán ennek a negyede számít. A saját csillapítást 1 %-ra tesszük. A szél pedig olyan erős, hogy ha egyenletesen fújna, 1 cm-rel döntené meg a tornyot.",
+        "tower": "A torony visszarugózik, kissé fékezi önmagát, és a szél tolja. Az utolsó tag a golyó húzása a köteleken és a dugattyúkon át.",
+        "ball": "A lengő toronyban a golyó lemarad, mintha valami oldalra húzná. Az üteme csak a kötelek hosszától függ, a tömegétől nem, mint minden kis kitérésű ingáé.",
+        "ball_numbers": "A 11,26 m-es kötél 6,7 s-os ütemet ad. Ez egy egyszerű inga hossza; a Taipei 101-ben a köteleken eltolható tömbökkel állítják be az ütemet.",
+        "pull": "Végül minden a szél ütemében leng. Ekkor a golyó mindig oda húzza a tornyot, ahol éppen maga van, és annál erősebben, minél messzebb jár.",
+        "pull_numbers": "A kezdő beállításnál ez legfeljebb 470 kN, nagyjából 48 t súlya. A golyó negyed lengéssel jár a torony mögött (92°). A torony 50 cm helyett már csak 9,8 cm-re leng ki, a golyó 81 cm-re leng benne.",
+        "tuning_intro": "A szél nem mindig találja el pontosan a torony ütemét. Azt a golyót keressük, amellyel a legrosszabb ütem is a legkevesebb bajt okozza. A szabályok Jacob Pieter Den Hartogtól és John Brocktól származnak.",
+        "best": "A golyó lengjen egy kicsit lassabban, mint a torony, és minél nehezebb, annál erősebben kell fékezni.",
+        "height": "Körülbelül ennyire leng ki ekkor a torony a legrosszabb szélben, ha maga egyáltalán nem fékez. Egy századnyi golyó 14,2 cm-t hagy meg ott, ahol a lengés különben vég nélkül nőne.",
+        "best_numbers": "Az 1 %-os saját csillapítással a legrosszabb szélben 11,6 cm marad, 7,0 s-os ütemnél. Egy ötször nehezebb golyó, újra behangolva, 5,9 cm-re viszi le.",
+        "wrong": "Rosszul beállítva keveset segít. 20 m-es kötelekkel a legrosszabb szélben 41 cm. Majdnem merev dugattyúkkal (60 %) 35 cm. Dugattyúk nélkül a torony a saját ütemében szinte áll, 2,0 cm-rel, de 7,0 s-nál 53 cm-re leng ki, jobban, mint golyó nélkül.",
+        "gusts": "Az igazi szél lökésekben jön, és nincs állandó üteme. Ha minden ütemben egyformán erősen tol, ebben a modellben a torony a golyóval átlagosan 44 %-kal kevésbé leng. A Taipei 101-re legfeljebb 40 %-ot adnak meg. Ez összeillik, de nem igazolja a modellt: a mi számunk a feltételezett 1 %-os csillapításon múlik.",
+        "real": "Az igazi dugattyúk a sebesség négyzetével fékeznek, csendes időben tehát alig. 2015. augusztus 8-án, a Soudelor tájfunban a golyó 1 m-re lengett ki, messzebbre, mint addig bármikor. Abban a viharban a torony üteme legfeljebb 7 %-kal lassult, és egy rögzített kötelű golyó ilyenkor már nem illik hozzá egészen.",
+        "elsewhere": "A londoni Millennium Bridge a megnyitásakor, 2000 júniusában oldalirányban lengeni kezdett a tömeg alatt, és sokan akaratlanul átvették az ütemét. Hogy ez indította-e el a lengést, vagy csak következett belőle, vitatott. Utána 37 viszkózus csillapítót szereltek be, főleg az oldalirányú lengés ellen, és 52 lengő tömeget a fel-le mozgás ellen."
+      },
+      "symbols": {
+        "x": "a torony kilengése",
+        "r": "a golyó kitérése a toronyból nézve",
+        "omega1": "a torony üteme (körfrekvencia)",
+        "omega2": "a golyó üteme (körfrekvencia)",
+        "both": "a torony és a golyó üteme (körfrekvencia)",
+        "zeta1": "a torony saját csillapítása",
+        "zeta2": "a dugattyúk csillapítása",
+        "s": "ennyire döntené meg a szél a tornyot, ha egyenletesen tolna",
+        "phi": "hol tart a szél az oda-vissza mozgásában",
+        "mu": "a golyó tömege osztva a torony együtt lengő tömegével",
+        "g": "nehézségi gyorsulás",
+        "L": "a kötelek hossza",
+        "F": "a golyó húzása a tornyon",
+        "m": "a golyó tömege",
+        "omega": "a szél üteme (körfrekvencia)",
+        "place": "a golyó helye a földről nézve",
+        "h": "a két közös pont magassága: ennyire leng ki ott a torony",
+        "X": "a torony kilengése a késésével együtt, komplex szám",
+        "Omega": "a szél üteme osztva a toronyéval",
+        "f": "a golyó üteme osztva a toronyéval",
+        "P": "a kötelek és a dugattyúk húzása",
+        "i": "képzetes egység"
+      },
+      "computed": {
+        "system": "Két másodrendű differenciálegyenlet, amelyeket a golyó köt össze: kéttömegű lengőrendszer, amelyet a szél hajt. Négy elsőrendű egyenletként, a szél fázisával együtt, az oldal a klasszikus Runge–Kutta-módszerrel számolja, legfeljebb 0,01 s-os lépésekben.",
+        "steady": "Egy idő után csak a szél ütemében végzett lengés marad. Ehhez nem kellenek lépések: komplex számokkal a differenciálegyenletekből két közönséges egyenlet lesz, és ez a megoldásuk.",
+        "solved": "Az állapot, a számok és a görbe ebből a képletből jönnek. A legrosszabb ütemet az oldal a görbén keresi, először durván, aztán szűkítve. A széllökések száma a görbe négyzete alatti terület, kész képletként.",
+        "left_out": "Kimaradt a torony gyorsabb lengése és csavarodása, a golyó nagy kitérése, a dugattyúk valódi fékezése, az ütközők, amelyek földrengéskor megtartják a golyót, és két kisebb csillapító a torony csúcsában."
+      },
+      "sweet": {
+        "trick": "A golyó köteleken függ, és késve veszi észre, hogy a torony mozog. Ha a két ütem majdnem egyforma, és a szél is ebben az ütemben lök, nagyjából negyed lengéssel marad le. Amikor a torony jobbra lendül, a golyó még balra van, és fordítva. Így mindig a mozgása ellen húz: fékezi a tornyot, pedig nincs a földhöz rögzítve.",
+        "heat": "Az energia nem tűnt el, a golyóban van. Ott a dugattyúk elveszik tőle, és hővé alakítják: a kezdő beállításnál mindannak a 80 %-át, amit a szél betáplál. A többit maga a torony emészti fel.",
+        "lag_caption": "Egy lengés a kezdő beállításnál, mindkét görbe a saját magasságára hozva. Amíg a torony jobbra megy, a golyó balra függ.",
+        "points": "És milyen erősek legyenek a dugattyúk? Egy saját csillapítás nélküli toronyban minden görbe ugyanazon a két ponton megy át, bármennyire fékezünk is. A legmagasabb csúcs tehát sosem kerül e pontok alá. A megfelelő kötelekkel a két pont egyforma magas, a megfelelő dugattyúkkal a görbe ott majdnem lapos.",
+        "points_caption": "Mennyire leng ki egy saját csillapítás nélküli torony, 660 t-val a kezdő beállítás kötelein. Túl gyenge fék: két magas csúcs. Túl erős: a golyó és a torony egy darabként leng. A vékony görbék csúcsait felül levágtuk."
+      }
+    },
+    "checks": {
+      "cases": {
+        "damper": {
+          "bare": {
+            "title": "Golyó nélkül: 50 cm",
+            "setting": "Nincs golyó, a saját csillapítás 1 %, a szél a torony ütemében fúj.",
+            "reads": "A saját ütemében lökdösve valami 1/(2ζ)-szor akkorát leng, mint amennyire ugyanaz a tolás nyugalomban eltolná.",
+            "why": "Azt ellenőrzi, mennyire lengeti ki a szél a csupasz tornyot. Kézzel: 1 cm/(2 · 0,01) = 50 cm."
+          },
+          "ropes": {
+            "title": "A legjobb kötelek: 11,26 m",
+            "setting": "660 t egy toronyban, amelyből 66 000 t leng, másodpercenként 0,15-ször.",
+            "reads": "A golyó 1/(1 + µ)-szer olyan gyorsan lengjen, mint a torony; az inga képlete ebből hosszt ad.",
+            "why": "Azt a hosszt ellenőrzi, amelyet a „Legjobb hangolás” állít be. Kézzel: a torony ütemének 0,990-szerese, vagyis 11,262 m."
+          },
+          "pistons": {
+            "title": "A legjobb dugattyúk: 13,4 %",
+            "setting": "Az együtt lengő tömeg huszada, 3300 t-s golyó a legjobb kötelein.",
+            "reads": "Az egyszerű szabály a dugattyúk csillapítására. A forrás a pontos, hosszabb képlettel számol.",
+            "why": "Azt a csillapítást ellenőrzi, amelyet a „Legjobb hangolás” állít be, egy tanulmány számpéldáján: ott 0,134. Ennek az oldalnak az egyszerű szabálya 0,1336-ot ad."
+          },
+          "points": {
+            "title": "Ezen a ponton minden görbe átmegy: 14,2 cm",
+            "setting": "Nincs saját csillapítás, 660 t a legjobb köteleken, a dugattyúk 30 %-on, a szél 6,48 s-os.",
+            "reads": "A szél két üteménél a dugattyúk nem számítanak. A legjobb kötelekkel a torony mindkettőnél egyformán leng ki.",
+            "why": "A hangolás lényegét ellenőrzi. Kézzel: 1 cm · √(1 + 200) = 14,177 cm. Állítson a dugattyúkon: a szám marad.",
+            "step": "A forrás törtként adja meg a görbét. Dugattyúk nélkül és merev dugattyúkkal ott ugyanakkora abszolút értékűnek kell lennie; β = 1/(1 + µ) mellett Ω² = β·(1 ± √(µ/(2 + µ))), ebből pedig a magasság √(1 + 2/µ)."
+          },
+          "still": {
+            "title": "A torony áll, a golyó 100 cm-re leng",
+            "setting": "Nincs csillapítás, nincsenek dugattyúk, a golyó pontosan a szél ütemében leng.",
+            "reads": "Ha a golyó fékezetlenül leng a szél ütemében, a torony állva marad: a golyó húzása minden pillanatban kioltja a szél tolását.",
+            "why": "A tiszta lengéselnyelőt ellenőrzi, ahogy Hermann Frahm 1909-ben javasolta. Kézzel: 1 cm/0,01 = 100 cm.",
+            "step": "Ha a torony áll, a golyó húzása, m·ω²·A, egyenlő a szél tolásával, M·ω²·s. Tehát A = s/µ."
+          },
+          "new_beat": {
+            "title": "Dugattyúk nélkül a 7,04 s lesz a legrosszabb ütem",
+            "setting": "660 t a legjobb köteleken, a dugattyúk 0 %-on, a saját csillapítás 1 %.",
+            "reads": "A toronynak és a golyónak együtt két új üteme van, egy lassabb és egy gyorsabb. Ott a görbe nevezője nullává válik.",
+            "why": "Azt ellenőrzi, hogy a fékezetlen golyó csak eltolja a lengést. Kézzel: Ω = 0,94653, tehát 6,667 s/0,94653 = 7,0433 s."
+          }
+        }
+      },
+      "symbols": {
+        "damper_A": "kilengés a saját ütemben",
+        "damper_s": "eltolódás ugyanattól a tolástól, ha egyenletes",
+        "damper_zeta1": "a torony saját csillapítása",
+        "damper_L": "a kötelek hossza",
+        "damper_g": "nehézségi gyorsulás",
+        "damper_f1": "a torony lengései másodpercenként",
+        "damper_beta": "a golyó üteme osztva a toronyéval",
+        "damper_mu": "a golyó tömege osztva az együtt lengő tömeggel",
+        "damper_zeta2": "a dugattyúk csillapítása",
+        "damper_h": "kilengés a közös pontoknál",
+        "damper_r": "a golyó kitérése",
+        "damper_Omega": "a szél üteme osztva a toronyéval",
+        "damper_T": "egy oda-vissza ideje"
+      }
+    }
+  }
+}

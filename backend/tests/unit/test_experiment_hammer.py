@@ -3,18 +3,17 @@ docs state, the blow against the laws of momentum and energy, and what the engin
 
 from __future__ import annotations
 
-import json
 import math
 import random
 from dataclasses import replace
 from itertools import product
-from pathlib import Path
 from typing import Any
 
 import pytest
 
 from staunlabor.domain.checks import hammer as checks
 from staunlabor.domain.experiments import dead_blow as e
+from tests.unit.written_files import words_of
 
 PAGE = e.Setup()
 #: The shot's share of the head in the patent US 7,134,363 B2, and the preferred one, per cent.
@@ -24,11 +23,10 @@ PATENT, PREFERRED = (25, 70), (30, 60)
 POCKET_FULL_PERCENT, BALL_MM = 85, 0.76
 #: Pacheco-Vázquez and Dorbolo (Sci. Rep. 3, 2158, 2013): no bounce from about 1.5·e times the empty tube's mass on.
 TUBE_FACTOR = 1.5
-_LOCALES = Path(__file__).parents[3] / "frontend/src/shared/i18n/locales"
 
 
 def _words(language: str) -> dict[str, Any]:
-    return json.loads((_LOCALES / f"{language}.json").read_text(encoding="utf-8"))["experiments"]["hammer"]
+    return words_of(language)["experiments"]["hammer"]
 
 
 def _of(**change: float | str) -> e.BlowFigures:

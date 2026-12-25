@@ -1,0 +1,187 @@
+{
+  "experiments": {
+    "homopolar": {
+      "at": {
+        "setup": "Una pila sta in piedi su un magnete a disco al neodimio. Un filo di rame nudo, piegato a telaio, poggia sul suo polo positivo; le sue due gambe scendono e toccano il magnete di lato.",
+        "spin": "Appena il filo collega i due poli, scorrono alcuni ampere e il telaio comincia a girare attorno alla pila, sempre più veloce, finché se ne vede solo un velo.",
+        "faraday": "Così Michael Faraday mostrò nel 1821 il primo motore elettrico: un filo che gira attorno a un magnete. Pila e filo si scaldano mentre gira."
+      },
+      "view_scene": "La pila sul magnete vista di lato con il telaio di filo che gira, accanto la velocità di rotazione nel tempo",
+      "view_trick": "La spinta da fermo e l’attrito secondo la parete di un anello di rame attorno al magnete",
+      "scene": {
+        "cell": "1,5 V",
+        "speed": "{{n}} giri/min"
+      },
+      "chart": {
+        "axis_t": "Tempo dalla chiusura (s)",
+        "axis_n": "Velocità (giri/min)",
+        "steady": "a regime {{n}} giri/min",
+        "stands": "fermo"
+      },
+      "trick": {
+        "caption": "La spinta del magnete sul filo fermo (linea continua) e l’attrito che deve vincere (tratteggiato), secondo la parete di un anello di rame attorno al magnete, sul cui esterno strisciano le gambe; il punto è la vostra impostazione. Dove la spinta scende sotto l’attrito, il filo non parte più.",
+        "axis_ring": "Parete dell’anello (mm)",
+        "axis_tau": "Momento (µN·m)",
+        "friction": "Attrito",
+        "push": "Spinta da fermo"
+      },
+      "play": {
+        "title": "Chiudere il circuito e lasciarlo girare",
+        "hint": "Il filo parte da fermo appena il circuito è chiuso. Impostate il magnete, un anello attorno a esso, la pressione delle gambe e la pila; ogni modifica fa ripartire il filo.",
+        "diameter": "Magnete: diametro",
+        "diameter_hint": "Il segno: 15 mm, un po’ più largo della pila.",
+        "thickness": "Magnete: spessore",
+        "thickness_hint": "Un magnete più spesso, o più magneti impilati, ha dentro un campo più forte. Il segno: 6 mm.",
+        "ring": "Anello di rame attorno al magnete",
+        "ring_hint": "Le gambe strisciano sul suo esterno, più lontano dall’asse. I segni: 1 mm e 5 mm come nell’esperimento di Härtel.",
+        "press": "Pressione di ogni gamba",
+        "press_hint": "Quanto preme ogni gamba sul lato del magnete; da qui viene l’attrito. Il segno: 5 mN, un contatto leggero (ipotizzato).",
+        "cell": "Resistenza interna della pila",
+        "cell_hint": "Una pila alcalina AA nuova ha circa 0,15 Ω (il segno); una scarica ne ha di più.",
+        "caption": "A sinistra la pila sul magnete vista di lato, il filo che le gira attorno; tratteggiato, il cerchio su cui corrono le sue gambe. A destra la velocità dalla chiusura del circuito, tratteggiata quella a regime.",
+        "current_tile": "Corrente all’avvio",
+        "push_tile": "Spinta da fermo",
+        "friction_tile": "Attrito",
+        "steady_tile": "Velocità a regime",
+        "per_minute": "giri/min",
+        "rise_tile": "90 % raggiunto dopo",
+        "emf_tile": "Forza controelettromotrice",
+        "cell_tile": "Potenza della pila",
+        "work_tile": "Potenza della spinta",
+        "status": {
+          "spins": "Il filo gira a {{rpm}} giri/min. A regime gira a {{steady}} giri/min e ne raggiunge il 90 % dopo {{rise}} s.",
+          "stands": "Il filo è fermo: la spinta di {{push}} µN·m non vince l’attrito di {{friction}} µN·m."
+        }
+      },
+      "model": {
+        "intro": "La corrente va dal polo positivo della pila giù lungo il filo, entra nel magnete di lato e lo attraversa fino al polo negativo. Dove incrocia il campo del magnete, la forza di Lorentz spinge il filo di lato, attorno all’asse, uguale in ogni posizione: per questo questo motore non ha bisogno di commutatore.",
+        "push": "Su ogni pezzo di filo agisce la forza I·dl × B. Sommato lungo tutto il filo, il suo momento attorno all’asse è la corrente per il flusso magnetico attraverso il cerchio su cui il filo tocca il magnete, diviso per 2π (ricavato: il filo spazza una superficie il cui bordo è quel cerchio, e nel mezzo non si perde flusso). La forma del filo non conta, solo il punto in cui tocca. Per un campo B uniforme su un disco di raggio r è il T = iBr²/2 di Stewart.",
+        "push_numbers": "Con la pila di questa pagina all’avvio scorrono 3,33 A; la spinta è allora di 62,8 µN·m.",
+        "flux": "Il magnete è magnetizzato in modo uniforme lungo il suo asse, con la rimanenza del neodimio, B_r = 1,3 T. Il suo campo è quello di uno strato di corrente attorno al suo lato, un solenoide corto; Wikipedia ne dà il potenziale vettore A_φ in forma chiusa con integrali ellittici completi, e il flusso attraverso un cerchio attorno all’asse è 2πρ·A_φ. Al centro, sull’asse, dà il campo B₀ di Do e Nguyen.",
+        "flux_numbers": "Il magnete di questa pagina, largo 15 mm e spesso 6 mm, ha 0,483 T al centro. Attraverso il suo bordo passano 118,5 µWb, il 39 % in più di quanto darebbe un B₀ uniforme: verso il lato il campo interno si rafforza. Se il filo tocca il magnete sullo spigolo superiore, ne riceve il 69 %; al doppio della distanza, solo il 42 %: lì il campo del magnete sta già tornando indietro.",
+        "circuit": "La pila è una tensione V dietro la sua resistenza interna. Girando, il filo spazza il flusso Φ una volta a giro e produce una forza controelettromotrice ε = Φω/2π (in Stewart ½Br²ω). La corrente è ciò che resta, diviso per tutta la resistenza: la pila, il percorso nel magnete con i suoi contatti e i due bracci del filo affiancati.",
+        "circuit_numbers": "Una pila AA nuova ha 1,5 V e 0,15 Ω; il magnete con i suoi contatti 0,3 Ω, come lo ha misurato Stewart; il filo 0,7 mΩ. È quasi un cortocircuito: all’avvio i morsetti della pila scendono a 1,00 V.",
+        "drag": "Due cose frenano il filo. L’attrito, dove le gambe strisciano sul magnete e dove il telaio poggia sul polo positivo, con μ = 0,36 (rame su acciaio). E l’aria: ogni pezzo di filo che avanza di lato a ωr incontra ½ρ_L(ωr)²C_d·d per metro, con C_d = 1,2 per i fili; sommato sul telaio cresce con il quadrato della velocità.",
+        "drag_numbers": "Il telaio di questa pagina, di rame da 1 mm, pesa 0,94 g; le sue gambe stanno a 10,5 mm dall’asse e premono ciascuna con 5 mN (ipotizzato): 28,7 µN·m di attrito. A regime gira a 5620 giri/min, e l’aria prende allora 33,6 µN·m. La forza controelettromotrice è allora solo 11,1 mV, lo 0,74 % della pila, e la corrente scende solo a 3,30 A; solo verso 760 000 giri/min la annullerebbe del tutto."
+      },
+      "computed": {
+        "system": "Tutto il modello è un’equazione del primo ordine per la velocità angolare ω: la spinta, un po’ ridotta dalla forza controelettromotrice, contro l’attrito e l’aria, divisa per il momento d’inerzia J del telaio.",
+        "equation": "Il secondo membro è quadratico in ω con coefficienti costanti, un’equazione di Riccati. Risolta da fermo, ω sale alla velocità a regime ω∞, la radice positiva del secondo membro; λ e q derivano dai coefficienti.",
+        "solved": "La soluzione è in forma chiusa, e così l’angolo, il suo integrale: la pagina calcola entrambi a ogni fotogramma, senza passi. Senza l’aria sarebbe l’esponenziale di Stewart. Dove la spinta da fermo non supera l’attrito, il filo resta fermo. Il flusso viene dall’algoritmo di Bulirsch per gli integrali ellittici, iterato fino all’ultima cifra. Per il motore di questa pagina: il 90 % dei 5620 giri/min dopo 2,34 s; un secondo dopo la chiusura, 3138 giri/min e già 27,8 giri.",
+        "left_out": "Lasciato fuori: la resistenza dei contatti che cambia con la pressione, e le scintille; la pila che si scalda e si scarica; il percorso esatto della corrente nel magnete (contano solo l’ingresso e l’uscita); l’oscillare del filo e le sue gambe che si allargano girando; un attrito statico maggiore di quello radente; un C_d che cambia con la velocità; la disputa di Härtel su dove agisca la reazione."
+      },
+      "sweet": {
+        "trick": "Conta solo dove il filo tocca il magnete: la spinta è la corrente per il flusso attraverso il cerchio su cui corrono le gambe. Sul bordo del magnete quel cerchio racchiude tutto il suo campo interno. Più fuori il campo torna indietro e toglie di nuovo parte della spinta. Già Faraday vedeva il suo filo girare più lentamente quanto più lo allontanava dal magnete.",
+        "numbers": "Nel motore di questa pagina il magnete spinge senza anello con 62,8 µN·m. Con un anello di 1 mm il filo gira ancora a 3870 giri/min; da 3,1 mm in su non parte più. Con i 5 mm di Härtel restano 32,6 µN·m contro 46,8 µN·m di attrito: il filo resta fermo, come il magnete di Härtel con il suo anello."
+      },
+      "symbols": {
+        "F": "forza su un pezzo di filo",
+        "I": "corrente",
+        "dl": "pezzo di filo nel verso della corrente",
+        "B": "campo del magnete",
+        "tau": "momento attorno all’asse",
+        "Phi": "flusso attraverso il cerchio in cui tocca il filo",
+        "rho_z": "distanza dall’asse e altezza sopra il centro del magnete",
+        "A": "potenziale vettore dello strato di corrente",
+        "Br": "rimanenza del magnete, 1,3 T",
+        "B0": "campo al centro del magnete",
+        "l_r": "spessore e raggio del magnete",
+        "V": "tensione della pila, 1,5 V",
+        "emf": "forza controelettromotrice",
+        "omega": "velocità angolare",
+        "R": "resistenza totale",
+        "Rparts": "pila, percorso nel magnete, filo",
+        "taufl": "attrito e resistenza dell’aria come momenti",
+        "mu": "coefficiente d’attrito, 0,36",
+        "N": "pressione di una gamba",
+        "rc_rp": "raggio del contatto e dell’appoggio in alto",
+        "mg": "peso del telaio",
+        "rhoL": "densità dell’aria",
+        "Cd": "coefficiente di resistenza di un filo, 1,2",
+        "d": "spessore del filo",
+        "r_s": "distanza di un pezzo di filo dall’asse, percorso lungo il filo",
+        "c": "resistenza dell’aria per quadrato della velocità angolare",
+        "J": "momento d’inerzia del telaio",
+        "t": "tempo dalla chiusura",
+        "omega_inf": "velocità angolare a regime",
+        "lambda": "rapidità dell’avvio",
+        "q": "forma dell’avvio, da spinta, forza controelettromotrice e aria"
+      }
+    },
+    "checks": {
+      "cases": {
+        "homopolar": {
+          "axis": {
+            "title": "Campo al centro del magnete: 0,4828 T",
+            "setting": "Il magnete della pagina, largo 15 mm e spesso 6 mm; un cerchio di un millesimo del suo raggio attorno all’asse, al suo centro.",
+            "reads": "Do e Nguyen: un magnete cilindrico di raggio r e lunghezza l, magnetizzato in modo uniforme, ha dentro il campo B₀ = μ₀M·l/(2√((l/2)² + r²)). Wikipedia: i magneti al neodimio hanno tipicamente una rimanenza di 1,3 T.",
+            "why": "Verifica il flusso della pagina vicino all’asse: attraverso un piccolo cerchio, diviso per la sua area, dà il campo in quel punto, 0,4828 T, con uno scarto di 3·10⁻⁷, ammesso 10⁻⁵; sulla larghezza del piccolo cerchio il campo cambia più o meno di tanto."
+          },
+          "current": {
+            "title": "Corrente all’avvio: 3,328 A",
+            "setting": "Il motore della pagina, fermo.",
+            "reads": "Wikipedia: una pila si può modellare come un generatore di tensione in serie con una resistenza; una pila Energizer E91 nuova ha circa 0,15 Ω a temperatura ambiente. Stewart: la corrente è la tensione divisa per tutta la resistenza; tra il centro e il bordo del suo magnete misurò circa 0,3 Ω, V = 1,5 V. Il rame ha 1,68·10⁻⁸ Ω·m, una pila AA è lunga 50,5 mm.",
+            "why": "Verifica a mano il circuito della pagina: 1,5 V divisi per 0,15 Ω, 0,3 Ω e i due bracci di filo di 67 mm ciascuno affiancati, 0,7 mΩ: 3,328 A."
+          },
+          "long_magnet": {
+            "title": "Un magnete lungo e sottile: T = iBr²/2",
+            "setting": "Un magnete di 5 mm di diametro e 40 mm di lunghezza sotto la pila, per il resto come nella pagina.",
+            "reads": "Stewart: se il campo sul disco del magnete è uniforme, il momento è T = iBr²/2. Wikipedia: in un solenoide, lontano dalle estremità, il campo diventa uniforme, B = μ₀NI/l; per il magnete è la sua rimanenza di 1,3 T.",
+            "why": "Verifica la spinta della pagina dove vale la formula di Stewart: 3,326 A · 1,3 T · (2,5 mm)²/2 = 13,51 µN·m; la pagina dà 13,41 µN·m, lo 0,76 % in meno, ammesso l’1 %. Lungo otto raggi, il campo al centro non è ancora del tutto quello uniforme."
+          },
+          "flux": {
+            "title": "Flusso attraverso il bordo: 1,1849·10⁻⁴ Wb",
+            "setting": "Il magnete della pagina; il cerchio su cui corrono le gambe, sul suo bordo, a metà altezza.",
+            "reads": "Derby e Olbert danno il campo B_z di uno strato cilindrico di corrente con un solo integrale ellittico completo generalizzato C (eq. 4), e il flusso attraverso una spira come integrale di B_z sulla sua area (eq. 19).",
+            "why": "Verifica il potenziale vettore della pagina contro il campo sommato sul disco, con la regola del punto medio su 2000 raggi e l’algoritmo di Derby e Olbert per C: 1,1849·10⁻⁴ Wb, con uno scarto di 1,1·10⁻⁷, ammesso 10⁻⁶."
+          },
+          "air": {
+            "title": "Resistenza dell’aria a 5000 giri/min: 26,6 µN·m",
+            "setting": "Il telaio della pagina, che gira a 5000 giri/min.",
+            "reads": "Wikipedia: la forza di resistenza è F = ½ρu²c_dA; per fili e cavi c_d vale da 1,0 a 1,3; l’aria secca a 20 °C ha 1,2041 kg/m³.",
+            "why": "Verifica la resistenza dell’aria della pagina: le gambe, a 10,5 mm dall’asse, avanzano a 5,50 m/s; sommato pezzo per pezzo lungo i bracci con la regola di Simpson dà 26,6 µN·m.",
+            "step": "Nessuna fonte calcola un telaio di filo che gira. Su ogni pezzo di filo alla distanza r agisce la forza di resistenza con u = ωr e l’area d per metro, con il braccio di leva r: il braccio superiore dall’asse verso l’esterno, la gamba tutta alla distanza a, il piede dal magnete verso l’esterno."
+          },
+          "spin_up": {
+            "title": "Un secondo dopo la chiusura: 328,6 rad/s",
+            "setting": "Il motore della pagina, un secondo dopo la chiusura del circuito.",
+            "reads": "Stewart: la forza controelettromotrice di un disco che gira è |ε| = ½Br²ω, e il suo rullo prende velocità da fermo come v(t) = v_t(1 − e^{−t/τ}). Wikipedia: il metodo classico di Runge-Kutta.",
+            "why": "Verifica la soluzione in forma chiusa della pagina contro 20 000 passi di Runge-Kutta: 328,6 rad/s, 3138 giri/min; le due coincidono fino a 10⁻¹³.",
+            "step": "L’equazione di Stewart non ha l’aria; con essa il secondo membro è quadratico in ω. I passi risolvono la stessa equazione con i numeri della pagina per J, Φ/2π, R, l’attrito e c, senza conoscere la soluzione chiusa."
+          }
+        }
+      },
+      "symbols": {
+        "homopolar_B0": "campo al centro del magnete",
+        "homopolar_Br": "magnetizzazione come rimanenza, 1,3 T",
+        "homopolar_lr": "lunghezza e raggio del magnete",
+        "homopolar_I": "corrente",
+        "homopolar_V": "tensione della pila, 1,5 V",
+        "homopolar_R": "resistenza interna, percorso nel magnete, filo",
+        "homopolar_rhoe": "resistività del rame",
+        "homopolar_ell": "lunghezza di un braccio di filo",
+        "homopolar_A": "sezione del filo",
+        "homopolar_T": "momento",
+        "homopolar_B": "campo nel magnete, la sua rimanenza",
+        "homopolar_r": "raggio del magnete",
+        "homopolar_Phi": "flusso attraverso il cerchio",
+        "homopolar_Bz": "campo lungo l’asse",
+        "homopolar_rho": "distanza dall’asse",
+        "homopolar_tau": "momento dell’aria",
+        "homopolar_f": "forza di resistenza per metro di filo",
+        "homopolar_radii": "distanza dall’asse, della gamba e del contatto",
+        "homopolar_h": "lunghezza di una gamba",
+        "homopolar_rhoL": "densità dell’aria",
+        "homopolar_omega": "velocità angolare",
+        "homopolar_Cd": "coefficiente di resistenza, 1,2",
+        "homopolar_d": "spessore del filo",
+        "homopolar_J": "momento d’inerzia del telaio",
+        "homopolar_t": "tempo",
+        "homopolar_k": "spinta per ampere, Φ/2π",
+        "homopolar_Rsum": "resistenza totale",
+        "homopolar_tauf": "attrito",
+        "homopolar_c": "resistenza dell’aria per quadrato della velocità angolare"
+      }
+    }
+  }
+}

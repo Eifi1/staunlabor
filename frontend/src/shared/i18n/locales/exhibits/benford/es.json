@@ -1,0 +1,202 @@
+{
+  "experiments": {
+    "benford": {
+      "view_digits": "Los números de la lista como puntos en una regla logarítmica de 1 a 10 y, debajo, la proporción de cada cifra como barra junto a la ley",
+      "at": {
+        "table": "En una pantalla hay listas largas: las poblaciones de los 237 países del mundo, las 355 constantes de la física, las potencias de dos, los números de las casas de una calle.",
+        "count": "Cuente por qué cifra empiezan los números. Se esperaría que cada una de las nueve cifras fuera delante igual de a menudo. Sin embargo, casi uno de cada tres números empieza por 1, y apenas uno de cada veinte por 9.",
+        "history": "El astrónomo Simon Newcomb lo notó en 1881 en las primeras páginas, muy gastadas, de sus tablas de logaritmos. En 1938 el físico Frank Benford contó 20 229 números de veinte fuentes."
+      },
+      "play": {
+        "title": "Contar primeras cifras",
+        "hint": "Elija una lista. Arriba, cada número es un punto en una regla de 1 a 10; abajo, la proporción de cada cifra junto a la ley. Pase los números a otra unidad, o cuente la segunda cifra.",
+        "list": "Lista",
+        "lists": {
+          "countries": "Población de 237 países (ONU, 2023)",
+          "constants": "355 constantes de la naturaleza (CODATA 2022)",
+          "benford": "Las 20 tablas de Benford (1938)",
+          "powers": "Potencias de dos 1, 2, 4, 8 …",
+          "houses": "Números de las casas de una calle",
+          "stick": "Una vara, rota una y otra vez"
+        },
+        "group": "Tabla de Benford",
+        "place": "Cifra contada",
+        "first": "Primera",
+        "second": "Segunda",
+        "powers": "Potencias de dos",
+        "powers_hint": "Se cuentan de 2⁰ a 2ⁿ⁻¹. De las primeras 96, 29 empiezan por 1.",
+        "houses": "Casas en la calle",
+        "houses_hint": "Los números de casa de 1 a N. Con 999 casas, uno de cada nueve empieza por 1; con 1999, más de uno de cada dos.",
+        "breaks": "Roturas por vara",
+        "breaks_hint": "Mil varas de un metro, cada una rota tantas veces por un punto al azar; cada vez se guarda un trozo.",
+        "factor": "Todos los números por",
+        "factor_hint": "Como en otra unidad: de metros a pies es por 3,28084. Tras un factor 10, las cifras se repiten.",
+        "new_sticks": "Romper varas nuevas",
+        "caption": "Arriba, cada número como un punto en una regla logarítmica de 1 a 10: la franja de una cifra es tan ancha como su proporción según la ley. Abajo, la proporción de cada primera cifra (barras) y la ley (trazos).",
+        "caption_second": "Arriba, cada número como un punto en la regla logarítmica, con las décimas de cada primera cifra como marcas. Abajo, la proporción de cada segunda cifra (barras) y la ley (trazos).",
+        "caption_exact": "En discontinua, las proporciones exactas para una vara rota tantas veces.",
+        "shares_only": "Benford solo dio proporciones, no los números mismos.",
+        "verdict": {
+          "mean": "La media de Benford de sus 20 tablas: una media de proporciones, sin prueba posible.",
+          "fits": "Compatible con la ley: {{numbers}} números, χ² = {{chi2}} queda por debajo del límite {{limit}}. Números que siguen la ley se desvían tanto en el {{chance}} % de los casos.",
+          "strays": "No compatible: {{numbers}} números, χ² = {{chi2}} supera el límite {{limit}}. Números que siguen la ley se desvían tanto solo en el {{chance}} % de los casos.",
+          "far": "Lejos de la ley: {{numbers}} números, χ² = {{chi2}} supera con mucho el límite {{limit}}. Números que siguen la ley se desvían tanto en menos de un caso de cada mil."
+        },
+        "figures": {
+          "numbers": "Números contados",
+          "share": "Proporción de {{digit}} (ley {{law}} %)",
+          "exact": "Exacto, rota {{breaks}}×: proporción de {{digit}}",
+          "chi2": "χ²",
+          "limit": "Límite al 5 %",
+          "p": "Probabilidad de desviarse tanto"
+        }
+      },
+      "groups": {
+        "A": "A · Áreas de ríos (335)",
+        "B": "B · Poblaciones, EE. UU. (3259)",
+        "C": "C · Constantes físicas (104)",
+        "D": "D · Noticias de periódico (100)",
+        "E": "E · Calores específicos (1389)",
+        "F": "F · Pérdida de presión en corriente de aire (703)",
+        "G": "G · Pérdida de potencia en corriente de aire (690)",
+        "H": "H · Pesos moleculares (1800)",
+        "I": "I · Caudales de ríos (159)",
+        "J": "J · Pesos atómicos (91)",
+        "K": "K · n⁻¹, √n … (5000)",
+        "L": "L · Datos de diseño de generadores (560)",
+        "M": "M · Reader’s Digest (308)",
+        "N": "N · Datos de costes, hormigón (741)",
+        "O": "O · Tensiones de rayos X (707)",
+        "P": "P · American League 1936 (1458)",
+        "Q": "Q · Radiación de cuerpo negro (1165)",
+        "R": "R · Direcciones postales (342)",
+        "S": "S · n¹, n² … n! (900)",
+        "T": "T · Tasas de mortalidad (418)",
+        "mean": "Media de las 20 tablas"
+      },
+      "model": {
+        "intro": "Todo número puede escribirse como s · 10ⁿ con s entre 1 y 10: sus cifras están en s, y la potencia de diez solo dice dónde va la coma. En una regla logarítmica, el tramo de 1 a 2 ya ocupa el 30,1 % de la década; el de 9 a 10, solo el 4,6 %. Newcomb escribió en 1881: todas las mantisas de los logaritmos son igual de probables.",
+        "first": "La proporción de la primera cifra d es la anchura de su franja en la regla logarítmica: 30,1 % de unos, 17,6 % de doses, hasta 4,6 % de nueves, 6,6 veces menos que unos. Newcomb dio exactamente esta tabla con cuatro decimales en 1881; Benford, la misma fórmula en 1938.",
+        "ruler": "Un número empieza por d cuando su logaritmo sin la parte entera está entre log₁₀ d y log₁₀(d + 1). Pero la página lee las cifras como una persona, en el número escrito, con 15 cifras: 9,999999999999998 se escribe allí como 10,0000000000000 y empieza por 1, aunque su logaritmo quede por debajo de 1.",
+        "second_intro": "También la segunda cifra sigue la regla: la franja de cada primera cifra se divide en diez trozos que se estrechan hacia la derecha.",
+        "second": "La proporción de la segunda cifra b es la suma de sus trozos bajo las nueve primeras cifras: 12,0 % de ceros, 8,5 % de nueves. Está repartida de forma mucho más uniforme que la primera; Newcomb también la dio.",
+        "unit_intro": "¿Por qué precisamente esta regla? Una longitud en metros o en pies, un precio en francos o en euros: una ley de las primeras cifras que valga en cualquier unidad no puede cambiar al multiplicar todos los números por un mismo factor c.",
+        "unit": "Multiplicar por c desplaza cada logaritmo en log₁₀ c. Solo una distribución igual de densa a lo largo de toda la regla sigue igual con cualquier desplazamiento. Hill (1995) lo formula como teorema: una ley de las cifras no depende de la unidad si y solo si es la logarítmica.",
+        "houses": "Los números de casa, en cambio, no tienen unidad, y su proporción de unos oscila con la longitud de la calle: con 999 casas, uno de cada nueve números empieza por 1; con 1999 son 1111, el 55,6 %, casi 5/9. Hill menciona justamente esta oscilación entre 1/9 y 5/9.",
+        "stick_intro": "¿De dónde salen listas repartidas por igual sobre muchas potencias de diez? De productos: una vara de un metro se rompe por un punto al azar y se guarda un trozo, que se vuelve a romper, y así sucesivamente. Su longitud es el producto de las proporciones guardadas; su logaritmo, una suma que se dispersa más con cada rotura.",
+        "stick": "Rota una vez, la longitud es uniforme y cada cifra va delante en 1/9 de los casos. El logaritmo de k proporciones sigue una distribución gamma: rotas dos veces, el 24,1 % de las varas empieza por 1; tres veces, el 30,07 %; diez veces, el 30,10 %, como dice la ley.",
+        "test_intro": "Si una lista sigue la ley lo decide una prueba, porque incluso números que la siguen exactamente se desvían de ella por azar en una lista finita.",
+        "test": "La χ² de Pearson suma las desviaciones de las proporciones, ponderadas por la cantidad N de números. Con ocho grados de libertad para la primera cifra, el límite está en 15,51: por encima solo se llega por azar en el 5 % de los casos. Los 237 países quedan por debajo con 10,33; las 3259 poblaciones de Benford, muy por encima con 118,6, aunque un 33,9 % de unos parezca cercano a la ley: cuantos más números, más fina la prueba.",
+        "fraud": "Quien revisa contabilidades o resultados electorales lo usa para buscar listas llamativas. Pero una desviación no es una prueba: también una lista honrada falla en el 5 % de los casos, como las segundas cifras de los países con 18,05 sobre 16,92. Y muchas listas no siguen la ley de entrada, como los números de casa o los precios que fijan las personas."
+      },
+      "computed": {
+        "system": "La página vuelve a contar cada lista en cuanto usted cambia algo: cada número se multiplica por el factor, se escribe con 15 cifras y se cuenta su primera o segunda cifra. Para la vara calcula además las proporciones exactas; para la prueba, la probabilidad de χ².",
+        "exact": "Las proporciones exactas de la vara rota (derivado): −ln L sigue una distribución gamma, y las franjas de una cifra se repiten en cada década. La página suma las probabilidades G sobre las décadas hasta que queda menos de 10⁻¹⁸.",
+        "chance": "La probabilidad de χ² es la función gamma incompleta superior regularizada: como serie por debajo de h + 1, como fracción continua por encima, con Γ exacta, ya que h es entero o medio. El límite al 5 % la página lo busca por bisección: 15,51 para la primera cifra, 16,92 para la segunda.",
+        "draw": "Las varas las rompe Mulberry32, un generador de números aleatorios sobre enteros de 32 bits que da en el navegador los mismos bits que en Python. Cada vara tiene 50 números aleatorios propios, así que una rotura más solo acorta cada vara.",
+        "left_out": "No se calcula: listas con un mínimo o un máximo, que rompen la ley; redondeos; pruebas para listas pequeñas, como la de Kolmogórov y Smirnov. La tabla de Benford está tal como la imprimió: la media de sus filas da 12,3 % de treses y 4,8 % de nueves donde él imprimió 12,4 y 4,7."
+      },
+      "sweet": {
+        "trick": "La ley no mide los números, sino sus logaritmos. Donde los números se reparten por igual sobre muchas potencias de diez, el 30,1 % cae en la franja ancha del uno. Y solo esta distribución sobrevive a un cambio de unidad: este desplaza todo a lo largo de la regla, y un reparto uniforme sigue siendo uniforme.",
+        "numbers": "Pase la lista a otra unidad: las poblaciones se quedan entre el 22,8 y el 37,1 % de unos con cualquier factor, lo que 237 números se desvían por azar. Una vara rota una vez salta del 11,1 % en metros al 55,6 % en medios metros; cuanto más se rompe, más tranquila la curva."
+      },
+      "trick": {
+        "law": "Ley",
+        "countries": "Países",
+        "stick": "Vara, rota {{breaks}}×",
+        "axis_ones": "Proporción de unos (%)",
+        "axis_factor": "Factor (todos los números por)",
+        "caption": "La proporción de unos al multiplicar todos los números por un factor de 1 a 10: plana solo para la ley."
+      },
+      "symbols": {
+        "P": "proporción de los números con primera cifra d",
+        "d": "primera cifra, de 1 a 9",
+        "x": "un número de la lista",
+        "s": "su significando: las cifras, con la coma tras la primera",
+        "n": "número entero, la potencia de diez",
+        "D1": "primera cifra de x",
+        "P2": "proporción de los números con segunda cifra b",
+        "a": "primera cifra, de 1 a 9",
+        "b": "segunda cifra, de 0 a 9",
+        "c": "factor por el que se multiplican todos los números: otra unidad",
+        "t": "lugar en la regla, de 1 a 10",
+        "fN": "proporción de los números de 1 a N que empiezan por 1",
+        "N": "casas en la calle",
+        "k_houses": "número entero",
+        "L": "longitud de la vara tras k roturas",
+        "U": "proporción guardada en la j-ésima rotura, uniforme entre 0 y 1",
+        "k": "número de roturas",
+        "y": "umbral para −ln L_k",
+        "chi2": "estadístico de prueba de Pearson",
+        "N_numbers": "cantidad de números contados",
+        "phat": "proporción contada de la cifra d",
+        "p": "probabilidad de que números que siguen la ley se desvíen al menos tanto",
+        "f": "grados de libertad: número de cifras menos uno",
+        "G": "probabilidad de que −ln L sea mayor que y",
+        "gamma": "desplazamiento por el factor: log₁₀ c sin su parte entera",
+        "j": "número de la década",
+        "Q": "función gamma incompleta superior regularizada",
+        "h": "la mitad de los grados de libertad",
+        "z": "la mitad de χ²",
+        "Gamma": "función gamma",
+        "Lr": "longitud de la vara r",
+        "u": "número aleatorio i de Mulberry32",
+        "r": "número de la vara, de 0 a 999"
+      }
+    },
+    "checks": {
+      "cases": {
+        "benford": {
+          "nine": {
+            "title": "Un nueve delante: 4,58 %",
+            "setting": "La lista de países, primera cifra.",
+            "reads": "Newcomb: todas las mantisas de los logaritmos son igual de probables; su tabla da 0,0458 para un 9 inicial. Benford: 0,047 observado, comparado con log 10/9 = 0,046; F_a = log((a + 1)/a).",
+            "why": "Comprueba la ley de la página en el lugar más estrecho de la regla: la franja de 9 a 10, calculada con logaritmos naturales, 0,045757."
+          },
+          "second": {
+            "title": "El cero como segunda cifra: 11,97 %",
+            "setting": "La lista de países, segunda cifra.",
+            "reads": "Newcomb da 0,1197 para un 0 en segundo lugar. Hill, ecuación (2): Prob(segunda cifra significativa = d) = Σ_{k=1}^{9} log₁₀(1 + (10k + d)⁻¹).",
+            "why": "Comprueba la ley de la segunda cifra: los nueve trozos de a,0 a a,1 en la regla, calculados uno a uno y sumados, 0,119679."
+          },
+          "powers": {
+            "title": "96 potencias de dos: 29 con un 1",
+            "setting": "Las potencias de dos de 2⁰ a 2⁹⁵.",
+            "reads": "Wikipedia: las primeras 96 cifras iniciales de 2ⁿ (1, 2, 4, 8, 1, 3, 6, 1, …) siguen la ley más de cerca que las sucesiones al azar; 29 de ellas son un 1, el 30,2 %.",
+            "why": "Comprueba cómo lee la página las cifras: contado a mano en números enteros, 29; una potencia mal leída daría 28 o 30."
+          },
+          "houses": {
+            "title": "Números de casa de 1 a 1999: casi 5/9",
+            "setting": "Una calle de 1999 casas.",
+            "reads": "Hill: la proporción de enteros con primera cifra 1 no tiene límite; oscila una y otra vez entre 1/9 y 5/9.",
+            "why": "Comprueba el recuento de la página en un extremo de la oscilación: 1 + 10 + 100 + 1000 = 1111 números de 1999 empiezan por 1, un 0,04 % por encima de 5/9; se permite una milésima."
+          },
+          "two_breaks": {
+            "title": "Rota dos veces: 24,13 % de unos",
+            "setting": "Mil varas, cada una rota dos veces.",
+            "reads": "Wikipedia: el producto de dos números uniformes en [0, 1] tiene la función de distribución F(z) = z − z log z; el producto de n de ellos sigue una distribución gamma en −log z.",
+            "why": "Comprueba las proporciones exactas de la vara, que la página calcula con la distribución gamma, frente a la función de distribución del producto: 0,241348.",
+            "step": "Ninguna fuente cuenta las primeras cifras del producto. El paso: la longitud empieza por 1 cuando está entre 10⁻ⁿ y 2 · 10⁻ⁿ metros, es decir F(2 · 10⁻ⁿ) − F(10⁻ⁿ), sumado sobre todo n."
+          },
+          "limit": {
+            "title": "El límite de la prueba: 15,51",
+            "setting": "La lista de países, primera cifra: ocho grados de libertad.",
+            "reads": "Wikipedia, la tabla de valores de χ² según Fisher y Yates: 15,51 con 8 grados de libertad para p = 0,05.",
+            "why": "Comprueba el límite con el que juzga la página: la bisección sobre su probabilidad de χ² da 15,5073; la tabla tiene dos decimales, se permite media centésima."
+          }
+        }
+      },
+      "symbols": {
+        "benford_P": "proporción de los números con primera cifra d",
+        "benford_P2": "proporción de los números con segunda cifra b",
+        "benford_a": "primera cifra, de 1 a 9",
+        "benford_D1": "primera cifra del número x",
+        "benford_n": "exponente de la potencia de dos",
+        "benford_fN": "proporción de los números de casa de 1 a N que empiezan por 1",
+        "benford_F": "probabilidad de que la vara rota dos veces mida como mucho z",
+        "benford_z": "longitud de la vara",
+        "benford_chi8": "χ² con ocho grados de libertad"
+      }
+    }
+  }
+}

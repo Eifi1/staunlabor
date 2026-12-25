@@ -9,6 +9,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/folding";
 import { ExhibitFrame } from "./exhibit-frame";
 import { FoldingComputed, FoldingModel, FoldingTrick } from "./folding-sections";
 import { FoldView, FunnelChart, YearsChart, power } from "./folding-views";
@@ -77,6 +78,7 @@ export function FoldingPage() {
   return (
     <ExhibitFrame
       exhibit="folding"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.folding.at.thread")}</p>

@@ -20,7 +20,7 @@ arXiv:1712.04255; Bhagat, Wilson and Linden 2020, Duchesne, Andersen and Bohr
 2019 and Duchesne and Limat 2022 from arXiv in full.
 
 There is no time loop: the page draws the browser port (``simulate/jump.ts``),
-held to this engine by ``engine-cases.json``; what is measured here is the
+held to this engine by ``simulate/cases``; what is measured here is the
 engine's :func:`figures`, the numbers the page shows. The expected values are
 the sources' formulas worked by hand, never the engine's.
 """

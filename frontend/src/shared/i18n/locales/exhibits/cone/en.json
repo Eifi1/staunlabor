@@ -1,0 +1,131 @@
+{
+  "experiments": {
+    "cone": {
+      "at": {
+        "rails": "Two straight rails spread apart in a V from one point and rise as they go. Across them at the narrow, low end lies a double cone: two cones base to base.",
+        "rolls": "Let go, it rolls by itself up to the wide, high end – against gravity, it seems."
+      },
+      "refused": {
+        "fall_through": "Spread this far, the rails reach nearly to the cone's tips: it would fall through. Shorter rails, less spread or a slimmer cone help.",
+        "too_wide": "The rails start further apart than the cone is long: it would not lie on them."
+      },
+      "play": {
+        "title": "Let the cone go",
+        "hint_up": "The cone lies at the low end. Let it go and see where it rolls.",
+        "hint_down": "The cone lies at the high end. Let it go and see where it rolls.",
+        "hint_stays": "The cone lies at the low end. Let it go and see where it rolls.",
+        "let_go": "Let go",
+        "verdict_up": "The rails rise, the cone's axis falls: it rolls up.",
+        "verdict_down": "The rails rise more steeply than the cone sinks: it rolls down.",
+        "verdict_stays": "Axis exactly level: the cone stays where it lies.",
+        "along": "Along the rails",
+        "axis": "Height of the axis",
+        "speed_now": "Speed of the axis",
+        "spin": "Spin",
+        "spin_unit": "per s"
+      },
+      "views": {
+        "side": "The double cone from the side: the rising rails, the cone with the circle it rolls on, and dashed the path of its axis",
+        "front": "The double cone from the front: the rails spread as they climb, and the cone sinks between them",
+        "side_caption": "From the side",
+        "front_caption": "From the front, up the rails"
+      },
+      "change": {
+        "title": "Change the exhibit",
+        "hint": "Three angles decide: how steeply the rails rise, how far they spread and how pointed the cone is.",
+        "slope": "Slope of the rails γ",
+        "slope_hint": "How steeply the rails rise.",
+        "spread": "Spread of the rails β",
+        "spread_hint": "Each rail's angle to the centre line, seen from above.",
+        "cone": "Cone angle α",
+        "cone_hint": "The angle between the cone's surface and its axis: the larger, the faster it thins towards its tips.",
+        "radius": "Radius at the middle",
+        "length": "Length of the rails",
+        "start_gap": "Gap between the rails at the bottom",
+        "start_gap_hint": "How far apart the rails are at the low end."
+      },
+      "model": {
+        "intro": "The cone does what every body does: it rolls to where its centre of mass is lower. The only question is where that is.",
+        "thin": "The double cone is thickest in the middle and thins evenly towards its tips.",
+        "rails": "The rails spread as they go up, and rise.",
+        "axis": "Where the rails are further apart, they hold the cone further out, where it is thinner: it sits lower between them. So the height of its axis is the rails' height plus a radius that shrinks towards the top.",
+        "condition": "Both parts change evenly: the axis runs on a straight line. If it falls while the rails rise, the cone rolls up – exactly when tan γ is smaller than tan α · tan β."
+      },
+      "symbols": {
+        "r": "the cone's radius at a distance y from its middle",
+        "radius": "the radius at the middle",
+        "y": "the distance from the middle, along the axis",
+        "alpha": "the cone angle, between surface and axis",
+        "x": "the place along the rails, from the low end",
+        "d": "each rail's distance from the centre line",
+        "h": "the height of the rails",
+        "beta": "each rail's spread",
+        "gamma": "the slope of the rails",
+        "z": "the height of the cone's axis",
+        "c": "the exact contact's factor, close to 1"
+      },
+      "sweet": {
+        "heights": "Over their whole length the rails rise by {{rise}} cm. The cone's axis {{direction}} by {{fall}} cm meanwhile.",
+        "falls": "falls",
+        "climbs": "climbs",
+        "threshold": "Up to a slope of {{threshold}}° this cone rolls up; the rails here rise at {{slope}}°.",
+        "exact": "Computed exactly, a rail that runs skew and rises touches the cone a little off the point under its axis. The engine finds that point: for the default exhibit the axis stands 1.002 times as high above the rail as the textbook assumes. At the boundary, though, the contact lies right under the axis – there the textbook's condition is exact."
+      },
+      "chart": {
+        "rail": "Height of the rails",
+        "axis": "Height of the cone's axis",
+        "height": "Height",
+        "along": "Along the rails"
+      },
+      "figures": {
+        "threshold": "Boundary slope",
+        "time": "To the end of the rails"
+      },
+      "computed": {
+        "energy": "A single coordinate, the place along the rails. The cone rolls without slipping, so it spins as fast as its axis moves on, divided by the radius it is rolling on – which shrinks towards the top. The energy of motion, spin and height stays the same. Lagrange's method makes a second-order equation of it, which the engine solves with the Runge–Kutta method in steps of a millisecond.",
+        "m": "the slope of the axis's path",
+        "rho": "the radius the cone rolls on",
+        "x_dot": "the speed along the rails",
+        "g": "gravitational acceleration, 9.81 m/s²"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cone": {
+          "axis_path": {
+            "title": "The axis falls, the rails rise",
+            "setting": "The standard exhibit: radius 6 cm, cone angle 20°, spread 20°, slope 4°, rails 30 cm long and 6 cm apart at the bottom.",
+            "reads": "The line from the axis to the contact is tilted by the angle δ, with sin δ = tan β·cos γ·tan α. So the axis runs on a straight line that falls by δ − γ.",
+            "why": "Checks the exact contact, which the engine finds another way, by the rail's distance from the cone: over 30 cm the axis falls by 1.88426 cm; the two ways meet to 10⁻¹².",
+            "step": "The source measures its angles in the rails' plane and calls δ its α. That plane rises at γ; a rail that spreads by tan β per metre seen from above spreads by tan β·cos γ in the plane. With tan φ = tan β·cos γ and the cone angle α as ψ, sin δ follows, and seen from above the axis falls over the length l by l·tan(δ − γ)."
+          },
+          "threshold": {
+            "title": "The boundary between up and down",
+            "setting": "The standard exhibit's cone and spread; the slope at which the axis keeps the same height all along is found by halving between 0° and 15°.",
+            "reads": "The cone rolls up as long as δ is greater than the slope γ; at the boundary the two are equal. That gives the textbook's condition tan γ* = tan α·tan β, here exactly.",
+            "why": "Checks the boundary the page names: 7.54628°. It is found on the engine's exact contact, not with the page's formula; the two meet to 10⁻¹².",
+            "step": "The first source gives the condition sin(δ − γ) > 0, at the boundary therefore δ = γ; the second sin δ = tan φ·tan ψ, converted as above to tan β·cos γ·tan α. With δ = γ, sin γ = tan β·cos γ·tan α, so tan γ = tan α·tan β."
+          },
+          "speed": {
+            "title": "The speed from the energy",
+            "setting": "The standard exhibit, let go at the low end; read after one second.",
+            "reads": "What the axis loses in height becomes motion and spin: ½(1 + I/(M a²))·v² = g·Δz, with a the radius the cone rolls on, and I = (3/10)·M·R² for two solid cones.",
+            "why": "Checks the time loop and the rolling on the shrinking radius a: 28.5357 cm/s after one second, to 10⁻⁹. The higher up, the more of the energy is in the spin.",
+            "step": "The first source gives the energy and, with its equations (7) and (8), where the axis is and on what radius a the cone rolls, the angles converted as above to the view from above. The second gives a cone's moment of inertia; two equal cones, base to base, have the same I/(M·R²)."
+          }
+        }
+      },
+      "symbols": {
+        "delta_cone": "tilt of the line from the axis to the contact, against the normal to the rails' plane",
+        "alpha_cone": "cone angle, between surface and axis",
+        "beta_rail": "spread of each rail, seen from above",
+        "gamma_rail": "slope of the rails",
+        "gamma_star": "boundary slope",
+        "dz_axis": "how far the axis falls",
+        "l_rails": "length of the rails, seen from above",
+        "a_roll": "radius the cone rolls on: from the axis to the contact",
+        "radius_cone": "radius of the cone at the middle"
+      }
+    }
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "sewing": {
+      "at": {
+        "seam": "Une machine à coudre, ouverte en coupe. L’aiguille pousse son fil à travers le tissu et ressort du même côté. Dessous se trouve une canette avec un second fil, et un crochet tourne autour d’elle. À la fin, les deux fils tiennent le tissu.",
+        "play": "Tournez le volant et suivez la boucle que le crochet prend à l’aiguille. Mettez ensuite la canette sur un axe fixe et essayez encore.",
+        "real": "Les premières machines de ce genre faisaient passer la canette dans la boucle au moyen d’une navette. En 1852, Allen B. Wilson a fait breveter aux États-Unis un crochet qui mène la boucle autour d’une canette au repos ; beaucoup de machines travaillent encore ainsi."
+      },
+      "view_machine": "La machine à coudre en coupe : tissu, aiguille, crochet et canette avec les deux fils",
+      "view_seam": "Un morceau de couture en coupe, à l’échelle",
+      "view_loop": "La boucle sur son chemin autour de la canette, en quatre images",
+      "scene": {
+        "needle": "fil d’aiguille",
+        "bobbin": "fil de canette",
+        "hook": "crochet",
+        "wheel": "volant",
+        "stitches": "Points : {{n}}",
+        "through": "{{share}} % déjà passés",
+        "fixed": "canette sur axe fixe",
+        "needle_uses": "Fil d’aiguille : {{mm}} mm par point",
+        "bobbin_uses": "Fil de canette : {{mm}} mm par point"
+      },
+      "play": {
+        "title": "Tourner le volant",
+        "hint": "« 1 point » tourne le volant jusqu’à ce que le point suivant soit fait. Avec le curseur, vous le tournez à la main, en avant et en arrière.",
+        "once": "1 point",
+        "bobbin_lies": "La canette est",
+        "loose": "libre dans le crochet",
+        "on_axle": "sur un axe fixe",
+        "wheel": "Position du volant",
+        "wheel_hint": "À 0°, l’aiguille est tout en haut, à 180° tout en bas. Le crochet prend le fil à 200°.",
+        "pull": "Traction du fil d’aiguille",
+        "pull_hint": "Comparée au fil de canette : à 100 %, les deux tirent autant.",
+        "stitch": "Longueur du point",
+        "cloth": "Épaisseur du tissu",
+        "bobbin": "Fil sur la canette",
+        "rate": "Vitesse de la machine",
+        "rate_unit": "points/min",
+        "rate_hint": "Pour les chiffres seulement : l’image va bien plus lentement.",
+        "needle_thread": "Fil d’aiguille par point",
+        "bobbin_thread": "Fil de canette par point",
+        "ratio": "Fil pour 1 m de couture",
+        "seam": "Couture avec une canette",
+        "passes": "Descentes par le chas",
+        "eye_speed": "Fil dans le chas, en moyenne",
+        "hook_turn": "Un tour du crochet",
+        "caption": "La partie du fil d’aiguille devant la canette est en trait plein, celle derrière en pointillé. Est teinté ce qui est déjà passé dans la boucle. Ici, les distances et le point ne sont pas à l’échelle.",
+        "seam_caption": "20 mm de couture en coupe, à l’échelle selon vos curseurs ; seuls les fils sont toujours dessinés de la même épaisseur.",
+        "status": {
+          "needle": "L’aiguille est en route avec son fil ; le crochet ne l’a pas encore.",
+          "loop": "Le crochet mène la boucle autour de la canette.",
+          "tight": "Toute la canette est passée. Le releveur de fil reprend la boucle et serre le point.",
+          "feed": "Le point est fait, le tissu avance d’une longueur de point.",
+          "fixed": "La canette est sur un axe fixe. Continuez à tourner.",
+          "stuck": "La boucle reste accrochée à l’axe et ne peut faire le tour de la canette : pas de point."
+        },
+        "crossing": {
+          "top": "Dans ce modèle, le fil d’aiguille repose maintenant tout droit sur le tissu, tenu seulement par les boucles du fil de canette.",
+          "above": "Les fils se croisent plus près du dessus.",
+          "middle": "Les fils se croisent au milieu du tissu.",
+          "below": "Les fils se croisent plus près du dessous.",
+          "foot": "Dans ce modèle, le fil de canette court maintenant tout droit sous le tissu, tenu seulement par les boucles du fil d’aiguille."
+        }
+      },
+      "model": {
+        "intro": "Dans la couture finie, chaque fil reste de son côté et ne plonge dans le tissu qu’aux trous de l’aiguille, jusqu’à l’autre fil. Ici, il court tout droit : en long sur le tissu, à la verticale dedans.",
+        "stitch": "Un point demande à chaque fil la longueur du point et deux fois le chemin jusqu’au croisement. Avec des points de 2,5 mm, un tissu de 1 mm et un croisement au milieu, cela fait 3,5 mm pour chacun.",
+        "ratio": "Ensemble, les deux fils demandent autant pour chaque mètre de couture, où qu’ils se croisent : 2,8 m avec les valeurs du départ. Des points courts et un tissu épais en demandent plus.",
+        "crossing": "Si les deux fils tirent aussi fort, ils se croisent au milieu. Si le fil d’aiguille tire plus fort, il fait monter le croisement.",
+        "crossing_assumed": "Que le croisement se déplace régulièrement et atteigne la surface avec moitié plus ou moitié moins de traction est supposé. Dans une vraie machine, cela dépend du fil, du tissu et de l’aiguille.",
+        "passes": "Pour chaque boucle, la machine fait descendre environ 11 cm de fil par le chas de l’aiguille et en remonte presque tout ; il ne reste que 3,5 mm dans le tissu. Avec les valeurs du départ, chaque morceau de fil descend donc environ 33 fois avant de rester dans la couture.",
+        "bobbin": "La canette dure jusqu’à ce que son fil soit épuisé ; chaque point en prend sa part.",
+        "bobbin_numbers": "Avec 50 m de fil sur la canette, on va jusqu’à 35,7 m, soit environ 14 300 points. Une canette plus grande durerait plus longtemps, mais elle doit passer dans la boucle à chaque point, et la boucle devrait grandir avec elle."
+      },
+      "computed": {
+        "system": "Il n’y a pas de pas de temps : tout découle de la position du volant. Le crochet fait deux tours quand le volant en fait un ; à 200°, sa pointe prend le fil ; à 380°, soit à 20° du tour suivant, la boucle a fait le tour de la canette.",
+        "loop": "La boucle est faite de deux morceaux de fil droits, du trou de l’aiguille à la pointe du crochet, l’un devant, l’autre derrière la canette. Ils sont le plus longs quand le crochet est en bas.",
+        "through": "La ligne du trou au crochet coupe la boîte ronde de la canette ; ce qui se trouve au-delà est déjà passé. Quand le crochet est en bas, c’est exactement la moitié.",
+        "drawing": "La hauteur du trou, le serrage et l’avance sont choisis pour le dessin. Que les fils se lient dépend seulement de ce que la boucle fasse une fois tout le tour de la canette.",
+        "left_out": "Sont laissés de côté : l’épaisseur et l’élasticité des fils ; qu’ils compriment le tissu ; le frottement ; les machines à crochet oscillant ou à navette, dont le mouvement est différent mais qui mènent tout autant la boucle autour de la canette.",
+        "capstan": "Une autre page montre combien de frottement font quelques tours de fil ou de corde :"
+      },
+      "sweet": {
+        "trick": "Pour que deux fils s’enroulent l’un autour de l’autre comme ici, il faut que l’un fasse le tour de l’autre avec son extrémité. Quand on coud à la main, toute l’aiguille traverse pour cela le tissu. La machine fait l’inverse : elle fait passer l’extrémité du fil du dessous, la canette entière, dans la boucle de celui du dessus. C’est pourquoi la canette ne doit être fixée à rien ; on empêche seulement sa boîte, avec du jeu, de tourner avec le crochet.",
+        "caption": "Quatre moments sur le chemin du crochet. Teintée, et en chiffre : la part de la canette déjà passée dans la boucle. Tout à droite, le fil de canette passe dans la boucle.",
+        "ends": "Il ne se forme aucun nœud. Les fils sont seulement enroulés l’un autour de l’autre, d’un tour entier par point. Si tous deux ont leurs bouts libres, on peut en retirer un dans sa longueur ; dans le tissu, le frottement les tient.",
+        "chain": "On peut aussi se passer du second fil : au point de chaînette simple, chaque boucle est tirée à travers la précédente. Mais il suffit alors de tirer sur le bon bout pour défaire toute la couture, un avantage pour les sacs de produits en vrac. Deux fils aussi peuvent s’enchaîner par des boucles seules, sans canette.",
+        "eye": "Le prix de la canette libre est la longue boucle : le même fil descend et remonte encore et encore par le chas de l’aiguille avant de rester dans la couture."
+      },
+      "symbols": {
+        "l": "fil d’aiguille et fil de canette dans un point",
+        "s": "longueur du point",
+        "h": "épaisseur du tissu",
+        "d": "profondeur du croisement sous le dessus",
+        "sum": "les deux fils dans un point",
+        "dh": "profondeur du croisement en part de l’épaisseur : 0 dessus, 1 dessous",
+        "TN": "traction du fil d’aiguille",
+        "TS": "traction du fil de canette",
+        "n": "combien de fois un morceau de fil descend par le chas",
+        "D": "fil qui descend par le chas pour une boucle",
+        "lN": "fil d’aiguille dans un point",
+        "L": "longueur de couture pour laquelle suffit une canette",
+        "B": "fil sur la canette",
+        "lS": "fil de canette dans un point",
+        "phi": "position du volant, 0° quand l’aiguille est tout en haut",
+        "alpha": "rotation du crochet depuis qu’il tient le fil",
+        "lambda": "longueur d’un des deux morceaux de fil, en rayons de la boîte à canette",
+        "H": "hauteur du trou de l’aiguille au-dessus du centre de la canette, en rayons : 1,7",
+        "A": "part de la canette passée dans la boucle",
+        "alphabeta": "directions où la ligne coupe le bord de la boîte à canette"
+      }
+    },
+    "checks": {
+      "cases": {
+        "sewing": {
+          "passes": {
+            "title": "Cinquante fois en bas, cinquante fois en haut",
+            "setting": "Point de 1/16 de pouce (1,59 mm), tissu de 0,5 mm d’épaisseur, croisement au milieu.",
+            "reads": "Quand on coud une matière assez mince ou légère à seize points par pouce, chaque particule du fil passe environ cent fois par le chas de l’aiguille, cinquante fois vers le bas et cinquante vers le haut, avant d’être dans la couture.",
+            "why": "Vérifie ensemble le fil par point et la longueur de la boucle. La page trouve 54,8 ; la source ne donne pas l’épaisseur du tissu, elle est choisie ici.",
+            "step": "La boucle demande 4½ pouces, soit 114,3 mm de fil, dont le point garde s + h = 2,09 mm. C’est le nombre de fois que l’un tient dans l’autre."
+          },
+          "eye_speed": {
+            "title": "Fil dans le chas : 19 mètres par seconde",
+            "setting": "Vitesse de 5000 points par minute.",
+            "reads": "À 5000 points par minute, 45 000 pouces de fil passent par le chas en une minute, soit 750 pouces par seconde.",
+            "why": "Vérifie la vitesse moyenne du fil. À la main : 750 · 25,4 mm = 19,05 m par seconde, descente et montée comptées."
+          },
+          "hook_turn": {
+            "title": "Un tour du crochet : 1/113 de seconde",
+            "setting": "Vitesse de 3400 points par minute.",
+            "reads": "Dans une machine au rapport de 2 à 1, le crochet fait deux tours par tour de l’arbre principal ; à 3400 tours par minute, il ne reste au releveur que 1/113 de seconde, un tour du crochet.",
+            "why": "Vérifie que le crochet fait deux tours par point. À la main : 60/(2 · 3400) s = 8,82 ms, arrondi 1/113 s."
+          },
+          "ratio": {
+            "title": "2,5 mètres de fil pour un mètre de couture",
+            "setting": "7 points par centimètre (1,43 mm), tissu de 0,36 mm d’épaisseur.",
+            "reads": "Un point noué demande 2,5 cm de fil par centimètre de couture, moitié fil d’aiguille, moitié fil du dessous, à 7 points par centimètre.",
+            "why": "Vérifie l’ordre de grandeur de la consommation. La source ne donne pas d’épaisseur ; 0,36 mm est celle avec laquelle le modèle retrouve sa valeur.",
+            "step": "Les deux fils demandent 2(s + h) par point. Divisé par s, cela fait 2(1 + 0,36 · 0,7) = 2,504."
+          },
+          "twist": {
+            "title": "Un tour entier par point",
+            "setting": "Le volant après huit points, la canette libre.",
+            "reads": "À chaque point, le fil du dessus enlace celui du dessous, toujours dans le même sens. Sans le tissu, on verrait les fils régulièrement enroulés l’un autour de l’autre, d’un tour complet par point.",
+            "why": "Vérifie que la canette passe exactement une fois dans la boucle par point : huit points, huit tours."
+          },
+          "axle": {
+            "title": "Sur un axe fixe : aucun point",
+            "setting": "Le même volant, la canette sur un axe fixe.",
+            "reads": "La boîte à canette doit flotter librement, sans être fixée à un axe, pour que le fil du dessus puisse faire tout le tour de la canette et accrocher le fil du dessous.",
+            "why": "Vérifie le cas contraire : sur un axe, la page ne compte pas un seul tour.",
+            "step": "La source dit que la boîte doit être libre. Le pas : si elle ne l’est pas, la boucle ne fait jamais tout le tour, et le nombre de tours reste 0."
+          }
+        }
+      },
+      "symbols": {
+        "sewing_n": "combien de fois un morceau de fil descend par le chas",
+        "sewing_D": "fil pour une boucle",
+        "sewing_s": "longueur du point",
+        "sewing_h": "épaisseur du tissu",
+        "sewing_v": "vitesse moyenne du fil dans le chas",
+        "sewing_f": "points par seconde",
+        "sewing_t": "durée d’un tour du crochet",
+        "sewing_R": "longueur des deux fils pour une longueur de couture",
+        "sewing_W": "tours des deux fils l’un autour de l’autre",
+        "sewing_N": "nombre de points"
+      }
+    }
+  }
+}

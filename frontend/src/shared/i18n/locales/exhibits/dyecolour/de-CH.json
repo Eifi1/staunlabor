@@ -1,0 +1,169 @@
+{
+  "experiments": {
+    "dyecolour": {
+      "at": {
+        "glass": "In einem Glas steckt gelöst ein Stoff, dessen Moleküle aus vielen Kohlenstoffatomen gebaut sind. Auf einem Stück davon wechseln einfache und doppelte Bindungen ab; dieses Stück heisst hier die Kette. Mit drei Doppelbindungen ist der Stoff klar wie Wasser.",
+        "play": "Lassen Sie die Kette wachsen und achten Sie auf das Glas: Ab welcher Länge hat es Farbe, und welche? Daneben sehen Sie, welcher Teil des Tageslichts durchkommt. Oder wählen Sie einen Stoff, den es in Tomaten und Karotten gibt.",
+        "real": "In der Tomate wird das Molekül dabei nicht länger: Es hat immer 40 Kohlenstoffatome. Die Pflanze nimmt klarem Phytoen Schritt für Schritt Wasserstoff weg, so wechseln sich die Bindungen auf einem immer längeren Stück ab, und es entsteht rotes Lycopin. Schliesst sie dessen Enden zu Ringen, entsteht Beta-Carotin, der Farbstoff der Karotte."
+      },
+      "view_scene": "Eine Kette aus Atomen, darunter ein Glas mit dem gelösten Stoff und zwei Farbbänder: das Tageslicht und was davon durchkommt",
+      "view_box": "Die Kette als Kasten mit den Energien ihrer Elektronen, daneben der Sprung als Säule aus zwei Teilen",
+      "view_chains": "Die geschluckte Wellenlänge über der Zahl der Doppelbindungen: Kasten allein, mit Lücke und gemessen",
+      "view_cyanines": "Vier Cyanin-Farbstoffe: die gemessene Wellenlänge und die des Kastens allein",
+      "scene": {
+        "chain": "{{bonds}} Doppelbindungen",
+        "clear": "klar",
+        "yellow": "gelb",
+        "orange": "orange",
+        "red": "rot",
+        "daylight": "Tageslicht",
+        "rest": "kommt durch"
+      },
+      "box": {
+        "axis": "Energie in eV",
+        "box": "Kasten",
+        "gap": "Lücke",
+        "caption": "So breit wie die Kette lang: Auf jeder Linie sitzen zwei Elektronen, die gestrichelte ist leer. Licht hebt ein Elektron über den Pfeil hinauf. Der Pfeil zeigt nur den Teil des Kastens; die Säule rechts zählt die Lücke dazu. Eine Doppelbindung im Ring zählt nur teilweise, darum ist die Zahl der Linien gerundet."
+      },
+      "chart": {
+        "axis_nm": "Geschluckt bei nm",
+        "axis_bonds": "Doppelbindungen",
+        "axis_pairs": "Eingeschobene Paare von Kohlenstoffatomen",
+        "box": "Kasten allein",
+        "kuhn": "mit Lücke",
+        "limit": "endlos lange Kette: {{nm}} nm",
+        "measured": "gemessen"
+      },
+      "play": {
+        "title": "Eine Kette, die wächst",
+        "hint": "Lassen Sie die Kette wachsen, wählen Sie einen Stoff oder stellen Sie die Kette selbst ein. Achten Sie auf die Farbe im Glas und auf die Lücke, die im unteren Farbband entsteht.",
+        "caption": "Oben vom Gerüst des Moleküls nur das Stück, in dem sich die Bindungen abwechseln, samt Ringen, falls es welche hat; eine Linie je Bindung, die doppelten farbig. Das Dreieck zeigt, wo der Stoff am stärksten schluckt, der Pfeil nach links weist ins unsichtbare Ultraviolett. Die Farbe im Glas ist aus dem Licht berechnet, das durchkommt.",
+        "substance": "Stoff",
+        "substances": {
+          "phytoene": "Phytoen",
+          "phytofluene": "Phytofluen",
+          "zeta": "Zeta-Carotin",
+          "neurosporene": "Neurosporin",
+          "lycopene": "Lycopin (Tomate)",
+          "beta": "Beta-Carotin (Karotte)"
+        },
+        "bonds": "Doppelbindungen",
+        "bonds_hint": "So viele Doppelbindungen wechseln in einer Reihe mit einfachen ab. Die Marken: 7, ab etwa so vielen gilt ein Carotin als farbig, und 11 wie in Tomate und Karotte.",
+        "rings": "Davon in Ringen am Ende",
+        "amount": "Dicke der Karottenschicht",
+        "amount_hint": "So viel Farbstoff liegt im Weg des Lichts, wie in einer Schicht roher Karotte von dieser Dicke steckt. Die Marke ist 1 cm.",
+        "light_tile": "Am stärksten geschluckt",
+        "jump_tile": "Sprung eines Elektrons",
+        "bare_tile": "Kasten allein",
+        "electrons_tile": "Elektronen in der Kette",
+        "status": {
+          "unseen": "Der Stoff schluckt am stärksten bei {{nm}} nm, im Ultraviolett, das niemand sieht.",
+          "seen": "Der Stoff schluckt am stärksten bei {{nm}} nm, im sichtbaren Licht.",
+          "clear": "Das Glas sieht klar aus.",
+          "yellow": "Das Glas sieht gelb aus.",
+          "orange": "Das Glas sieht orange aus.",
+          "red": "Das Glas sieht rot aus."
+        }
+      },
+      "model": {
+        "intro": "Zu jeder Doppelbindung gehören zwei Elektronen, die nicht an ihrem Platz bleiben: Sie verteilen sich über die ganze Kette. Dort sind sie eingesperrt wie in einem Kasten, und dann sind nur bestimmte Energien möglich. Man zählt so kleine Energien in Elektronenvolt (eV).",
+        "levels": "Die Energien in einem Kasten. Auf jeder haben zwei Elektronen Platz, also füllen die N Elektronen der Kette die untersten N/2. Ein Lichtquant, eine einzelne Portion Licht, wird geschluckt, wenn es ein Elektron von der obersten gefüllten auf die nächste leere hebt. Je länger der Kasten, desto kleiner dieser Sprung.",
+        "gap": "In einer solchen Kette sind die doppelten Bindungen aber kürzer als die einfachen, und die Elektronen laufen nicht über ebenen Boden, sondern über Wellen. Hans Kuhn rechnete 1949 aus, was das ausmacht: Der Sprung wird nie kleiner als eine Lücke.",
+        "jump": "Kuhns Formel für Carotine: die Lücke plus der Sprung im Kasten. Bei elf Doppelbindungen sind das 1.81 eV und 0.85 eV.",
+        "light": "Aus dem Sprung folgt die Wellenlänge, die geschluckt wird. Drei Doppelbindungen: 284 nm, unsichtbar. Elf: 466 nm, blau. Von weissem Licht ohne Violett und Blau bleibt ein gelber bis roter Rest.",
+        "rings": "Beta-Carotin hat wie Lycopin elf Doppelbindungen, doch zwei davon stecken in Ringen, die aus der Ebene der Kette gedreht sind. Sie zählen nur zum Teil mit. Es schluckt darum bei 452 statt 472 nm, lässt mehr Grün durch, und die Farbe rückt vom Rot zum Gelb hin.",
+        "nature": "Die Grenzen zwischen den Farben sind nicht scharf: Lycopin nennen die einen Fachleute rot, die anderen orange; hier wird es ein dunkles Orange. Auch die Menge zählt. Beta-Carotin sieht hier in dünner Schicht gelb aus und erst ab etwa einem halben Zentimeter Karotte orange.",
+        "quantumdot": "Ein Kasten für Elektronen, und die Grösse macht die Farbe: Das gibt es auch bei winzigen Körnern.",
+        "fluorescence": "Manche Farbstoffe geben das geschluckte Licht wieder her, nur röter."
+      },
+      "computed": {
+        "fit": "Kuhns Formel sagt nicht, wie gross die Lücke ist. Die Seite nimmt 1.90 eV: Mit dieser einen Zahl liegen alle fünf gemessenen Carotine mit offener Kette höchstens 9 nm neben der Rechnung. Eine Doppelbindung im Ring zählt als 0.43 einer geraden; das ist eine Annahme dieser Seite, angepasst an Beta-Carotin. Lutein mit nur einer solchen Doppelbindung ist die Probe darauf: gerechnet 446 nm, gemessen 445.",
+        "length": "Die Länge des Kastens: alle Bindungen der Kette und an jedem Ende eine dazu, jede 0.139 nm lang wie in Benzol. Bei elf Doppelbindungen sind das 3.2 nm.",
+        "through": "Der Anteil des Lichts, der durchkommt. Mehr Farbstoff vergrössert A und verbreitert so auch die Lücke im Farbband. Für 1 cm rohe Karotte, 8.3 mg Beta-Carotin in 100 g, ist A = 21.5: Violett und Blau kommen gar nicht durch.",
+        "colour": "Die Form der Kurve s ist an Beta-Carotin in Hexan gemessen. Die Seite verschiebt sie für jede Kette an deren Sprung und nimmt sie überall gleich hoch an. Aus dem Tageslicht mal D wird die Farbe berechnet, wie ein Auge sie sieht. Klar, Gelb, Orange und Rot trennt die Seite selbst, in der Mitte zwischen den Bildschirmfarben dieser Namen.",
+        "left_out": "Nicht gerechnet sind die Seitengruppen, das Lösungsmittel und die Bewegung der Atome; sie verschieben die Farbe ein wenig. Gerechnet ist ein klares Glas. In der Karotte wird das Licht dazu noch gestreut."
+      },
+      "sweet": {
+        "trick": "Ein Farbstoff leuchtet nicht, er nimmt weg. In der langen Kette haben Elektronen viel Platz, und je länger der Platz, desto weniger Energie braucht ein Sprung. Kurze Ketten holen sich dafür Ultraviolett, lange violettes und blaues Licht. Was die Karotte übrig lässt, sehen wir: Orange.",
+        "caption": "Volle Punkte: gemessene Carotine mit offener Kette. Hohle: Lutein und Beta-Carotin mit Doppelbindungen in Ringen; auch sie stehen bei ihrer ganzen Zahl. Links am Rand die Farben des Lichts. Die Linien gelten für offene Ketten.",
+        "gap": "Der Kasten allein geht an der Karotte vorbei: Für elf Doppelbindungen sagt er 1465 nm voraus, tief im Infrarot, weit weg von Violett und Blau. Erst die Lücke bringt die Rechnung zur Messung. Sie setzt auch eine Grenze: Selbst eine endlos lange Kette käme in diesem Modell nur auf 653 nm.",
+        "cyanines": "Es gibt Farbstoffe ohne diese Lücke. In Cyaninen sind alle Bindungen der Kette etwa gleich lang, und der Kasten allein kommt ohne jede Anpassung in die Nähe: beim kürzesten der vier 23 Prozent zu tief, beim längsten 7. Mit drei eingeschobenen Paaren reicht ein Cyanin schon über das Rot hinaus, bis 758 nm.",
+        "caption_cyanines": "Vier Cyanine, jedes um ein Paar Kohlenstoffatome länger als das vorige. Die Punkte sind gemessen, die Linie ist der Kasten ohne Lücke; nichts ist angepasst."
+      },
+      "symbols": {
+        "Ek": "k-te Energie im Kasten",
+        "k": "Nummer der Energie: 1, 2, 3 …",
+        "h": "Plancksche Konstante, 6.626·10⁻³⁴ J·s",
+        "m": "Masse des Elektrons, 9.109·10⁻³¹ kg",
+        "L": "Länge des Kastens",
+        "dE": "Energie des Sprungs",
+        "V0": "Lücke einer endlos langen Kette, 1.90 eV",
+        "N": "Zahl der Elektronen, zwei je Doppelbindung",
+        "lambda": "Wellenlänge des Lichts",
+        "c": "Lichtgeschwindigkeit, 299’792’458 m/s",
+        "l": "Länge einer Bindung, 0.139 nm",
+        "D": "Anteil des Lichts, der durchkommt",
+        "A": "Extinktion am Maximum: 1 lässt ein Zehntel durch, 2 ein Hundertstel",
+        "s": "Höhe der gemessenen Kurve, 1 am Maximum"
+      }
+    },
+    "checks": {
+      "cases": {
+        "dyecolour": {
+          "phytoene": {
+            "title": "Drei Doppelbindungen: 286 nm",
+            "setting": "Phytoen, 3 Doppelbindungen.",
+            "reads": "Gupta und andere, 2015, Tabelle 1: Phytoen schluckt am stärksten bei 286.0 nm. Meléndez-Martínez und andere, 2019: farblos, 3 Doppelbindungen.",
+            "why": "Prüft das kurze Ende der Reihe. Die Lücke von 1.90 eV ist an diesem und vier weiteren Werten angepasst; geprüft ist, wie gut eine Zahl für alle fünf taugt. Erlaubt sind 3 %."
+          },
+          "lycopene": {
+            "title": "Elf Doppelbindungen: 472 nm",
+            "setting": "Lycopin, 11 Doppelbindungen, keine im Ring.",
+            "reads": "Gupta und andere, 2015, Tabelle 1: Lycopin mit Gipfeln bei 446.0, 472.0 und 503.0 nm, der mittlere am höchsten.",
+            "why": "Prüft das lange Ende der Reihe, den Farbstoff der Tomate. Auch dieser Wert ist einer der fünf, an denen die Lücke angepasst ist. Erlaubt sind 3 %."
+          },
+          "lutein": {
+            "title": "Lutein, ein Ring zählt: 445 nm",
+            "setting": "10 Doppelbindungen, davon 1 im Ring.",
+            "reads": "Gupta und andere, 2015, Tabelle 1: Lutein am stärksten bei 445.0 nm. Meléndez-Martínez und andere, 2019: gelb, 10 Doppelbindungen, 1 im Ring.",
+            "why": "Prüft die Regel für Ringe an einem Stoff, an dem nichts angepasst ist. Erlaubt sind 3 %."
+          },
+          "kuhn": {
+            "title": "Kuhns Formel von Hand: 405 nm",
+            "setting": "7 Doppelbindungen, also 14 Elektronen.",
+            "reads": "Hans Kuhn, 1949, Zusammenfassung: für Carotine 1/λ₁ = V₀/(hc)·(1 − 1/N) + h/(8mc)·(N + 1)/L².",
+            "why": "Prüft, dass die Seite die Formel richtig ausrechnet, nicht dass die Natur ihr folgt: Gemessen sind für diese Kette 403 nm. Genau bis auf Rundung."
+          },
+          "levels": {
+            "title": "Der Kasten allein: 1.02 eV",
+            "setting": "9 Doppelbindungen, also 18 Elektronen.",
+            "reads": "Wikipedia: Eine Kette mit n Doppelbindungen hat 2n Elektronen in n Energien; geschluckt wird für den Sprung von der obersten gefüllten zur untersten leeren. Universität Lakehead: Länge der Kette plus eine Bindung an jedem Ende, je 0.139 nm.",
+            "why": "Prüft den Teil des Kastens für sich. Genau bis auf Rundung.",
+            "step": "19 Bindungen sind 2.641 nm. Von der 9. zur 10. Energie: (100 − 81) · 4.390·10⁻⁶⁷ J²s² geteilt durch 8 · 9.109·10⁻³¹ kg · 6.975·10⁻¹⁸ m² ergibt 1.641·10⁻¹⁹ J."
+          },
+          "carrot": {
+            "title": "Ein Zentimeter Karotte: 21.5",
+            "setting": "Beta-Carotin, Schicht von 1 cm.",
+            "reads": "Wikipedia: 100 g rohe Karotte enthalten 8285 µg Beta-Carotin. PhotochemCAD: Extinktionskoeffizient 139’500 L/(mol·cm) am Maximum.",
+            "why": "Prüft, wie viel Farbstoff die Seite unter 1 cm Karotte versteht. Der Farbstoff ist dabei gleichmässig gelöst gedacht und 100 g Karotte als ein Deziliter. Genau bis auf Rundung.",
+            "step": "8.285 mg geteilt durch 536.9 g/mol sind 15.43 µmol in 0.1 L, also 154.3 µmol/L. Mal 139’500 L/(mol·cm) mal 1 cm ergibt 21.5."
+          }
+        }
+      },
+      "symbols": {
+        "dyecolour_h": "Plancksche Konstante, 6.626·10⁻³⁴ J·s",
+        "dyecolour_m": "Masse des Elektrons, 9.109·10⁻³¹ kg",
+        "dyecolour_L": "Länge des Kastens",
+        "dyecolour_V0": "Lücke einer endlos langen Kette, 1.90 eV",
+        "dyecolour_N": "Zahl der Elektronen, zwei je Doppelbindung",
+        "dyecolour_lambda": "Wellenlänge des Lichts",
+        "dyecolour_c": "Lichtgeschwindigkeit, 299’792’458 m/s",
+        "dyecolour_A": "Extinktion am Maximum: 1 lässt ein Zehntel durch, 2 ein Hundertstel",
+        "dyecolour_box": "Sprung im Kasten ohne Lücke",
+        "dyecolour_eps": "Extinktionskoeffizient von Beta-Carotin, 139’500 L/(mol·cm)",
+        "dyecolour_conc": "Menge des Farbstoffs je Liter",
+        "dyecolour_d": "Weg des Lichts durch den Stoff"
+      }
+    }
+  }
+}

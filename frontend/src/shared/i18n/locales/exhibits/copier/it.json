@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "copier": {
+      "at": {
+        "drum": "Una fotocopiatrice non ha una lastra da stampa. Nell’apparecchio classico, analogico, mostrato qui gira un tamburo con uno strato sottile che al buio trattiene la carica elettrica e alla luce la lascia andare. Il foglio sul vetro viene illuminato, la sua immagine cade sul tamburo, che poi viene cosparso di toner, una fine polvere nera.",
+        "page": "Qui Lei copia con un tamburo calcolato. Decide quanto viene caricato e quanto è forte la lampada, e vede perché una copia riesce pallida, grigia o nera."
+      },
+      "view_scene": "Tre immagini affiancate: l’originale, il tamburo, su cui la carica resta solo sotto le parti scure, e la copia fatta di granelli neri",
+      "view_chart": "La tensione del tamburo secondo la luce: una curva scende a zero, con quattro punti per nero, grigio scuro, grigio chiaro e bianco, e la polarizzazione come linea tratteggiata",
+      "view_trick": "Sezione del tamburo: a sinistra, al buio, la carica sta sullo strato e trattiene i granelli; a destra entra la luce e lo strato è vuoto",
+      "scene": {
+        "original": "Originale",
+        "drum": "Carica del tamburo",
+        "copy": "Copia"
+      },
+      "chart": {
+        "axis": "tensione del tamburo, V",
+        "foot": "luce fino a",
+        "dust": "qui la polvere aderisce",
+        "bias": "polarizzazione",
+        "black": "nero",
+        "dark": "grigio scuro",
+        "pale": "grigio chiaro",
+        "white": "bianco",
+        "caption": "La luce fa scendere la tensione lungo la curva. Ogni tono dell’originale si ferma dove finisce la sua luce; sopra la polarizzazione (ombreggiato) attira polvere."
+      },
+      "play": {
+        "title": "Faccia una copia",
+        "hint": "Cambi la luce e la carica finché il bianco è bianco e il nero è nero. Provi poi con i grigi.",
+        "caption": "La barra di luce cancella dietro di sé la carica dal tamburo, poi arriva la polvere. I granelli sono disegnati molto più grandi di quanto siano. Su un tamburo vero l’immagine è rovesciata come allo specchio.",
+        "picture": "Originale",
+        "picture_house": "Casa",
+        "picture_steps": "Grigi",
+        "picture_ball": "Palla",
+        "light": "Luce",
+        "light_hint": "Quella che cade sul tamburo dove l’originale è bianco. Il nero ne rimanda un ventesimo, i due grigi il 40 e il 70% (ipotesi).",
+        "charge": "Carica del tamburo",
+        "charge_hint": "Data come tensione al buio. Più carica richiede più luce per essere cancellata.",
+        "bias": "Polarizzazione",
+        "bias_hint": "Una tensione sul rullo che porta il toner. Solo ciò che il tamburo ha in più attira polvere. Così un resto di carica non rende grigia la carta.",
+        "layer": "Spessore dello strato",
+        "layer_hint": "Lo strato sensibile alla luce sul tamburo. Uno più spesso raggiunge la stessa tensione con meno carica, perciò basta meno luce.",
+        "black_v": "Tamburo sotto il nero",
+        "white_v": "Tamburo sotto il bianco",
+        "grains": "Granelli per mm² nel nero",
+        "covered": "Carta coperta nel nero",
+        "clean": "Luce per un bianco pulito",
+        "clean_never": "pulito anche senza luce",
+        "yield": "Cariche ogni 100 fotoni, all’inizio",
+        "status": {
+          "light": "La luce percorre il foglio. Dove è bianco, la carica lascia il tamburo.",
+          "dust": "La polvere si posa dove c’è ancora carica, e la carta la prende.",
+          "clean": "Il nero ha conservato {{black}} V ed è coperto di polvere al {{covered}}%, il bianco è pulito. Il grigio chiaro è sparito.",
+          "greys": "Il nero ha conservato {{black}} V ed è coperto di polvere al {{covered}}%, il bianco è pulito. Anche i due grigi attirano polvere.",
+          "bright": "Il nero è coperto al {{covered}}% e il bianco è pulito, ma i due grigi sono spariti: la luce ha lasciato loro troppo poca carica.",
+          "weak": "Il bianco è pulito, ma il nero ha conservato solo {{black}} V, troppo poco per uno strato pieno di polvere. La copia è pallida, coperta al {{covered}}%.",
+          "veil": "Il bianco ha conservato {{white}} V, più della polarizzazione: un velo grigio copre il foglio.",
+          "same": "Il bianco attira tanta polvere quanta il nero: dell’immagine non resta nulla.",
+          "blank": "Il nero ha conservato {{black}} V, non più della polarizzazione: la polvere non aderisce, il foglio resta vuoto."
+        }
+      },
+      "model": {
+        "intro": "Al buio lo strato sul tamburo è un isolante: la carica che vi si depone resta. Un fotone assorbito può liberare una carica, che ne annulla una in superficie.",
+        "light": "Quanto in fretta la tensione V cala con la luce X. Più è forte il campo V/d nello strato, più fotoni tolgono una carica. L’esponente 0,4 è stato misurato in un brevetto su uno strato organico.",
+        "measured": "Il brevetto indica anche la luce che dimezza 700 V, per cinque spessori: 4,5, 3,6, 2,6, 2,3 e 2,0 mJ/m² a 10, 17, 25, 30 e 40 µm. Il modello è regolato sul valore centrale e per gli altri dà 4,5, 3,3, 2,3 e 2,0, nel caso peggiore con uno scarto del 9%.",
+        "dust": "Il toner si accumula finché la sua stessa carica compensa la tensione sopra la polarizzazione. La prima parte viene dall’altezza del toner, la seconda dallo strato sottostante.",
+        "full": "All’inizio bastano 147 V per uno strato pieno di 8 g/m². Il modello non ne mette di più, perché una macchina può dare solo una certa quantità di toner; il numero è lo strato più spesso di un secondo brevetto. Il nero ha 490 V, più che abbastanza.",
+        "black": "I granelli cadono a caso, alcuni uno sull’altro. Questa è la parte di carta che coprono: con 40 000 granelli per mm² è il 79%. In una macchina vera il calore fonde poi i granelli, e i vuoti si chiudono.",
+        "pull": "Che cosa trattiene un granello carico sul tamburo: attira sotto di sé la carica opposta, come se là ci fosse la sua immagine allo specchio. La formula vale per una superficie conduttrice.",
+        "weight": "Sono {{pull}} nN, e il granello pesa {{weight}} nN. Sullo strato isolante del tamburo la forza è circa la metà, ma ancora circa cinquecento volte il peso: il tamburo può portare il granello a testa in giù. I granelli veri possono tenere ancora di più, dove la loro carica sta nei punti di contatto.",
+        "photoeffect": "Come la luce toglie del tutto le cariche da un metallo:",
+        "dance": "Che cosa fa la carica con palline leggere:"
+      },
+      "computed": {
+        "start": "Il tamburo parte al buio da V₀. L’equazione della luce si risolve allora in un colpo solo, senza piccoli passi:",
+        "solved": "La tensione dopo la luce X. A X₀ il tamburo è vuoto, con le impostazioni iniziali a 7,6 mJ/m².",
+        "toner": "Il toner segue da un’equazione di secondo grado, perché la sua altezza h cresce con la sua massa m. Ogni tono dell’immagine è calcolato per sé, e ogni punto dell’immagine riceve un granello se il numero casuale estratto per esso è minore della parte coperta.",
+        "assumed": "Ipotizzati e non misurati sono: quanta luce rimandano il nero e i grigi dell’originale, che il toner sia sempre ugualmente denso, e il limite netto della riserva.",
+        "left_out": "Sono tralasciati i pochi volt che restano anche in piena luce, la carica persa al buio, il campo più forte ai bordi delle linee, i granelli con la carica sbagliata e la polvere che resta sul tamburo invece di passare alla carta."
+      },
+      "sweet": {
+        "answer": "Il tamburo ricorda l’immagine come carica. Sotto la carta bianca la luce la cancella, sotto le linee nere resta, e lì si attacca il toner, che ha la carica opposta. La carta prende la polvere, e il calore ve la fonde. Le stampanti laser e le fotocopiatrici digitali fanno il contrario: la loro luce disegna le lettere, e un toner con la stessa carica del tamburo va dove la carica non c’è più.",
+        "greys": "Perché le foto riescono così dure? Con le impostazioni iniziali, nel modello tutto ciò che rimanda meno del 38% della luce riceve lo strato pieno, e tutto ciò che supera il 58% non riceve nulla. I grigi esistono solo nel mezzo. Per questo le stampanti digitali compongono il grigio con minuscoli punti neri e bianchi.",
+        "first": "La prima immagine di questo tipo la fecero Chester Carlson e il suo assistente Otto Kornei il 22 ottobre 1938 ad Astoria, New York: con una lastra di zinco coperta di zolfo e caricata strofinandola con un fazzoletto, un vetrino illuminato scritto a china e spore di licopodio come polvere.",
+        "kelvin": "La carica può anche raccogliersi da sola, dall’acqua che cade:"
+      },
+      "trick": {
+        "dark": "sotto il nero",
+        "lit": "sotto il bianco",
+        "layer": "strato fotosensibile",
+        "metal": "metallo, a terra",
+        "caption": "Una sezione del tamburo. I segni possono anche essere scambiati: i tamburi al selenio si caricano positivamente."
+      },
+      "symbols": {
+        "V": "tensione del tamburo",
+        "X": "luce per superficie",
+        "d": "spessore dello strato fotosensibile",
+        "n": "esponente del campo, misurato",
+        "k": "sensibilità dello strato",
+        "U": "polarizzazione",
+        "q": "carica del toner per massa",
+        "m": "massa del toner per superficie",
+        "h": "altezza dello strato di toner",
+        "eps0": "costante elettrica",
+        "epst": "permittività relativa del toner, 2,5",
+        "epsd": "permittività relativa dello strato, 3,3",
+        "B": "parte coperta della carta",
+        "N": "granelli per superficie",
+        "r": "raggio di un granello, 3,5 µm",
+        "F": "forza che trattiene un granello",
+        "Q": "carica di un granello",
+        "V0": "tensione al buio",
+        "X0": "luce che svuota il tamburo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "copier": {
+          "thin": {
+            "title": "Strato sottile: 4,5 mJ/m² dimezzano 700 V",
+            "setting": "700 V, uno strato di 10 µm, luce di 4,5 mJ/m².",
+            "reads": "La tensione del tamburo sotto il bianco.",
+            "why": "Confronta il modello con una misura su cui non è regolato. Il brevetto dà due cifre, che qui contano fino al 3%."
+          },
+          "thick": {
+            "title": "Strato spesso: bastano 2,0 mJ/m²",
+            "setting": "700 V, uno strato di 40 µm, luce di 2,0 mJ/m².",
+            "reads": "La tensione del tamburo sotto il bianco.",
+            "why": "Verifica che uno strato più spesso richieda meno luce. Anche questa misura ha solo due cifre; è ammesso il 4%."
+          },
+          "yield": {
+            "title": "Su 100 fotoni ne agiscono 40",
+            "setting": "700 V su 25 µm, all’inizio della luce.",
+            "reads": "Le cariche che spariscono dalla superficie per ogni fotone.",
+            "why": "Verifica il passaggio dai volt alle cariche e dall’energia ai fotoni. Sopra 1 lo strato sarebbe troppo bello per essere vero.",
+            "step": "Dal dimezzamento a 2,6 mJ/m² e dall’esponente 0,4 segue quanto ripida cala la tensione all’inizio: 152 700 V per J/m². Per la capacità di 1,17 µF/m² dà la carica cancellata; divisa per i fotoni da 2,25 eV ciascuno dà 0,40."
+          },
+          "full": {
+            "title": "147 V per uno strato pieno di polvere",
+            "setting": "Strato di 25 µm, 8 g/m² di toner con 16 µC/g.",
+            "reads": "La tensione che uno strato pieno di toner compensa.",
+            "why": "Verifica le due parti della formula: 37 V dal toner stesso, 110 V dallo strato sottostante."
+          },
+          "covered": {
+            "title": "Il nero è coperto al 79%",
+            "setting": "Impostazioni iniziali: strato pieno nel nero.",
+            "reads": "La parte di carta sotto i granelli.",
+            "why": "I granelli sparsi a caso lasciano vuoti, anche se le loro superfici insieme coprirebbero la carta una volta e mezza.",
+            "step": "8 g/m² sono 40 000 granelli per mm². Ognuno copre 38,5 µm², quindi sopra ogni punto ce ne sono in media 1,54. Che non ce ne sia nessuno ha la probabilità e^(−1,54) = 0,21."
+          },
+          "pull": {
+            "title": "Un granello aderisce con 1,9 nN",
+            "setting": "Un granello di 7 µm con 20 000 cariche elementari su una superficie conduttrice.",
+            "reads": "La forza nello sfondo matematico.",
+            "why": "Non dipende dai cursori. Verifica la distanza dall’immagine: due raggi, non uno."
+          }
+        }
+      },
+      "symbols": {
+        "copier_V": "tensione del tamburo dopo questa luce",
+        "copier_eta": "cariche cancellate per fotone",
+        "copier_C": "capacità dello strato per superficie",
+        "copier_E": "energia di un fotone",
+        "copier_slope": "calo della tensione con la luce, all’inizio",
+        "copier_e": "carica elementare",
+        "copier_dV": "tensione che il toner compensa",
+        "copier_q": "carica del toner per massa",
+        "copier_m": "massa del toner per superficie",
+        "copier_h": "altezza dello strato di toner",
+        "copier_d": "spessore dello strato fotosensibile",
+        "copier_eps0": "costante elettrica",
+        "copier_epst": "permittività relativa del toner",
+        "copier_epsd": "permittività relativa dello strato",
+        "copier_B": "parte coperta della carta",
+        "copier_N": "granelli per superficie",
+        "copier_r": "raggio di un granello",
+        "copier_F": "forza che trattiene un granello",
+        "copier_Q": "carica di un granello"
+      }
+    }
+  }
+}

@@ -5,7 +5,7 @@ of the Pleiades, derived.
 
 The measured and the calculated stars are there to show how rough the rule is: 12 to 29 % off, which the
 cases say. There is no time loop: the page draws the browser port (``simulate/starlife.ts``), held to this
-engine by ``engine-cases.json``.
+engine by ``simulate/cases``.
 """
 
 from __future__ import annotations

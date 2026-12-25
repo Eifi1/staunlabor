@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "rollers": {
+      "at": {
+        "board": "Una tabla descansa sobre dos rodillos que no son redondos: su sección es un triángulo de lados abombados. Usted empuja la tabla, los rodillos giran debajo, y la tabla se desliza plana y tranquila, como si debajo hubiera rodillos redondos.",
+        "axle": "Como rueda en un eje, en cambio, la misma forma no sirve. Fíjese en el centro de un rodillo: sube y baja al rodar."
+      },
+      "view": "La tabla sobre dos rodillos, vista de lado",
+      "play": {
+        "title": "La tabla sobre los rodillos",
+        "hint": "Empuje la tabla con el ratón o con el dedo, o déjela deslizarse. Elija la forma de los rodillos y active los rastros.",
+        "roller": "Rodillos",
+        "shapes": {
+          "circle": "Círculo",
+          "triangle": "Triángulo de Reuleaux",
+          "pentagon": "Pentágono de Reuleaux",
+          "oval": "Óvalo"
+        },
+        "trace": "Rastros",
+        "trace_hint": "Dibuja el camino del centro del rodillo delantero y la altura de la tabla en su extremo delantero; a trazos, la anchura de los rodillos.",
+        "caption": "Los dos rodillos ruedan sin deslizar, sobre el suelo y bajo la tabla. La línea a trazos une los dos puntos en los que un rodillo toca el suelo y la tabla.",
+        "turned": "El rodillo trasero está girado de otra manera que el delantero; a la tabla no le afecta.",
+        "in_step": "Los dos óvalos están girados igual: puestos girados uno respecto al otro, inclinarían la tabla, y el modelo no conoce la inclinación.",
+        "level": "La tabla se mantiene a {{board}} cm, justo la anchura de los rodillos, y aun así el centro de cada rodillo sube y baja {{bob}} cm.",
+        "round": "La tabla se mantiene a {{board}} cm y el centro del rodillo a {{centre}} cm: con el círculo, ambos quedan quietos.",
+        "heaves": "La tabla sube y baja {{bob}} cm: el óvalo no tiene la misma anchura en todas las direcciones.",
+        "push": "Tabla empujada",
+        "board": "Altura de la tabla",
+        "centre": "Altura del centro del rodillo delantero",
+        "turn": "Giro del rodillo delantero",
+        "bob": "Subida y bajada de los centros de los rodillos",
+        "heave": "Subida y bajada de la tabla sobre ellos"
+      },
+      "change": {
+        "title": "Cambiar los rodillos",
+        "hint": "Haga los rodillos más gruesos o más finos. Sobre rodillos de anchura constante, la tabla queda siempre tan alta como anchos son ellos.",
+        "width": "Anchura de los rodillos",
+        "width_hint": "La distancia entre dos rectas paralelas que tocan un rodillo por ambos lados, w; para el óvalo, su anchura media."
+      },
+      "figures": {
+        "perimeter": "Perímetro",
+        "area": "Área de la sección",
+        "corner": "Del centro a un vértice",
+        "centre_bob": "Subida y bajada del centro",
+        "board_bob": "Subida y bajada de la tabla",
+        "per_turn": "Avance de la tabla por vuelta"
+      },
+      "model": {
+        "intro": "Bajo la tabla, cada rodillo mantiene separadas dos rectas paralelas: el suelo abajo y la tabla arriba. Ambas tocan el rodillo sin cortarlo. Su distancia es la anchura del rodillo en esa dirección, y para la tabla solo cuenta ella.",
+        "width": "La anchura en una dirección es la suma de dos distancias: del centro a la recta que toca por un lado y a la del otro lado. Anchura constante significa que esta suma es la misma en todas las direcciones, w. Entonces la tabla queda siempre a w sobre el suelo, gire como gire el rodillo.",
+        "reuleaux": "Un polígono de Reuleaux se obtiene de un polígono regular con un número impar n de vértices: cada dos vértices vecinos se unen con un arco de radio w centrado en el vértice opuesto. Sus vértices están a R del centro; en el triángulo, w/√3.",
+        "centre": "El centro está tan alto sobre el suelo como el rodillo llega justo debajo de él. Con un vértice apuntando hacia abajo, eso es R; con el centro de un arco sobre el suelo, solo w − R, porque el arco tiene su centro en el vértice opuesto, a w sobre el suelo y a R sobre el centro del rodillo. Así que el centro sube y baja 2R − w: en el triángulo, el 15,5 % de la anchura; en el pentágono, el 5,1 %.",
+        "barbier": "El teorema de Barbier: toda curva de anchura w mide π·w, sea cual sea su forma. El triángulo de Reuleaux son tres arcos de radio w de 60° cada uno, juntos medio círculo de radio w.",
+        "area": "El área, en cambio, no es la misma: el triángulo de Reuleaux tiene la menor que puede tener una forma de anchura w (teorema de Blaschke-Lebesgue), y el círculo, con πw²/4, la mayor.",
+        "roll": "Sin deslizar, el rodillo gira en cada instante alrededor del punto en que toca el suelo. Con anchura constante, el punto en que toca la tabla está justo encima, w más alto; se mueve w veces tan rápido como gira el rodillo, y la tabla con él. Si el rodillo gira ψ, la tabla avanza w·ψ: tras una vuelta, 2π·w, el doble que el rodillo, que entretanto despliega su perímetro π·w sobre el suelo.",
+        "oval": "Para comparar, un óvalo que no es de anchura constante: su distancia del centro a la recta que lo toca varía con cos 2θ, de modo que los lados opuestos no se compensan. Con d = 0,075·w mide 0,85·w de ancho tumbado y 1,15·w de pie, y la tabla encima sube y baja 4d."
+      },
+      "symbols": {
+        "b": "anchura del rodillo en la dirección θ: distancia entre las dos rectas paralelas que lo tocan",
+        "h": "distancia del centro del rodillo a la recta que lo toca en la dirección θ",
+        "theta": "dirección en la que está la recta que toca, vista desde el centro",
+        "w": "anchura del rodillo (en el óvalo, su anchura media)",
+        "R": "distancia del centro a un vértice",
+        "n": "número de vértices, impar: 3 en el triángulo, 5 en el pentágono",
+        "yM": "altura del centro del rodillo sobre el suelo",
+        "dyM": "cuánto sube y baja el centro al rodar",
+        "U": "perímetro del rodillo",
+        "A3": "área de la sección del triángulo de Reuleaux",
+        "X": "cuánto se ha empujado la tabla",
+        "psi": "cuánto ha girado el rodillo",
+        "d": "cuánto varía en el óvalo la distancia del centro a la recta que lo toca"
+      },
+      "sweet": {
+        "width": "La tabla descansa encima de los rodillos y el suelo los sostiene debajo: dos rectas paralelas que tocan cada rodillo. Su distancia es la anchura del rodillo en esa dirección, y en su rodillo es la misma en todas las direcciones, {{width}} cm. Gire como gire el rodillo, la tabla se queda a esa altura.",
+        "width_oval": "La tabla descansa encima de los rodillos y el suelo los sostiene debajo: dos rectas paralelas que tocan cada rodillo. Su distancia es la anchura del rodillo en esa dirección, y en el óvalo varía, entre {{low}} cm tumbado y {{high}} cm de pie. Por eso la tabla sube y baja al rodar.",
+        "centre": "El centro del rodillo, en cambio, no está a medio camino entre el suelo y la tabla. Con un vértice hacia abajo está a {{high}} cm de altura; con un arco sobre el suelo, solo a {{low}} cm. Sube y baja {{bob}} cm, el {{share}} % de la anchura. Un eje por ese centro saltaría lo mismo: como rueda, la forma no sirve.",
+        "centre_circle": "Solo en el círculo también el centro queda quieto, a {{centre}} cm sobre el suelo, justo a medio camino entre el suelo y la tabla: por eso sirve como rueda en un eje.",
+        "centre_oval": "Su centro queda siempre a medio camino entre el suelo y la tabla y sube y baja con la tabla, entre {{low}} y {{high}} cm.",
+        "barbier": "Anchura constante significa también la misma longitud alrededor: toda curva de {{width}} cm de anchura mide π veces eso, {{perimeter}} cm (teorema de Barbier), sea un círculo, un triángulo de Reuleaux o un pentágono de Reuleaux. Eso despliega un rodillo sobre el suelo en una vuelta, y otro tanto bajo la tabla: la tabla avanza {{board}} cm, el doble que el rodillo.",
+        "area": "Las áreas, en cambio, difieren: el triángulo de Reuleaux {{triangle}} cm², lo menos que puede tener una forma de anchura constante; el pentágono de Reuleaux {{pentagon}} cm²; el círculo {{circle}} cm², lo más que puede tener.",
+        "oval": "También el óvalo mide {{perimeter}} cm alrededor, π veces su anchura media, y sin embargo no es de anchura constante. El teorema de Barbier no se puede invertir: el perímetro por sí solo no mantiene plana ninguna tabla."
+      },
+      "chart": {
+        "hint": "Su rodillo a lo largo de una vuelta entera: la altura de la tabla y la de su centro, frente al avance de la tabla. A trazos: el centro de un rodillo redondo de la misma anchura.",
+        "board": "Tabla",
+        "centre": "Centro del rodillo",
+        "round": "Centro de un rodillo redondo",
+        "height": "Altura sobre el suelo",
+        "push": "Avance de la tabla"
+      },
+      "computed": {
+        "system": "Aquí no hay ninguna ecuación diferencial que resolver: todo es geometría, en fórmulas cerradas. Para cada lugar al que usted empuja la tabla, la página calcula cuánto ha girado cada rodillo (con anchura constante, el avance de la tabla dividido por w; en el óvalo, con el método de Newton), qué punto de su contorno está abajo, cuánto del contorno se ha desplegado ya sobre el suelo y, con ello, dónde está su centro. Que la tabla se mantenga a la misma altura es un resultado, no una suposición: la altura sale de las dos rectas que tocan, y solo con anchura constante su distancia es la misma en todas partes.",
+        "drawing": "El dibujo coloca cada rodillo por separado bajo la tabla, cada uno en su sitio, y apoya la tabla sobre ellos. Cuando la tabla se desliza, avanza de manera uniforme, como si una mano empujara de manera uniforme, y al final vuelve a empezar.",
+        "check": "Las pruebas de la página comprueban, para el círculo, el triángulo de Reuleaux y el pentágono de Reuleaux en tres tamaños y cinco posiciones de partida, que la tabla se mantiene a la anchura con una precisión de 10⁻¹⁴; que el rodillo rueda sin deslizar, sobre el suelo y bajo la tabla; que una vuelta despliega π·w sobre el suelo; y que el contorno dibujado mide π·w y tiene el área que da la fórmula. El cálculo se hace en su navegador, con las mismas fórmulas que el motor de cálculo del sitio.",
+        "left_out": "Omitido: todo excepto la geometría. Los rodillos nunca deslizan, rodillos, tabla y suelo no ceden, y el ritmo es un empuje uniforme, no un cálculo de fuerzas. Los rodillos están paralelos; los de anchura constante pueden estar girados de cualquier manera, los dos óvalos la página los pone igual, porque uno girado inclinaría la tabla, y el modelo no conoce la inclinación."
+      }
+    },
+    "checks": {
+      "cases": {
+        "rollers": {
+          "perimeter": {
+            "title": "El perímetro: π veces la anchura",
+            "setting": "El triángulo de Reuleaux de la página, de 20 cm de anchura.",
+            "reads": "El teorema de Barbier: toda curva de anchura constante tiene un perímetro de π veces su anchura, sea cual sea su forma exacta. Un triángulo de Reuleaux de anchura w consta de tres arcos de circunferencia de radio w, cada uno con ángulo central π/3; su perímetro es, pues, la mitad del de un círculo de radio w, πw. Un análisis similar de otros polígonos de Reuleaux da la misma respuesta.",
+            "why": "Comprueba el contorno que dibuja la página: su longitud se mide como suma de 30 000 cuerdas cortas, sin fórmula para los arcos, solo a partir de los puntos. Es π · 20 cm = 62,83 cm, con una precisión de 10⁻⁹; cada cuerda es un poco más corta que su arco."
+          },
+          "area": {
+            "title": "El área mínima",
+            "setting": "El triángulo de Reuleaux de la página, de 20 cm de anchura.",
+            "reads": "Por el teorema de Blaschke-Lebesgue, el triángulo de Reuleaux tiene la menor área posible de todas las curvas de una anchura constante dada; es ½(π − √3)s² ≈ 0,705s², s la anchura. Se compone del triángulo equilátero central y de tres segmentos circulares de ángulo π/3: A = 3A_s + A_t = ½(π − √3)r², r el radio de los arcos.",
+            "why": "Comprueba el área del contorno dibujado, calculada con la fórmula del área de Gauss a partir de 30 000 puntos: (π − √3)/2 · (20 cm)² = 281,91 cm², con una precisión de 10⁻⁸; entre cada cuerda y su arco falta una franja estrecha."
+          },
+          "level": {
+            "title": "La tabla se mantiene a la anchura",
+            "setting": "El triángulo de Reuleaux de la página, de 20 cm de anchura, bajo la tabla.",
+            "reads": "El triángulo de Reuleaux tiene anchura constante: cada par de rectas de apoyo paralelas, que lo tocan sin atravesarlo, están a la misma distancia, sea cual sea su orientación. Cualquier cilindro con una curva así como sección puede servir de rodillo, que sostiene un plano horizontal y lo mantiene plano mientras rueda; el centro del rodillo, en cambio, sube y baja, de modo que la forma no serviría como rueda en un eje fijo.",
+            "why": "Comprueba la altura de la tabla a lo largo de una vuelta entera del rodillo, en 6001 lugares, tal como la página coloca el rodillo bajo la tabla: incluso el lugar que más se desvía está a 20 cm, con una precisión de 10⁻¹². El suelo y la tabla son las dos rectas de apoyo paralelas."
+          },
+          "turn": {
+            "title": "Una vuelta despliega π·w sobre el suelo",
+            "setting": "El pentágono de Reuleaux, de 20 cm de anchura, bajo la tabla.",
+            "reads": "Toda curva de anchura constante tiene un perímetro de π veces su anchura; el análisis de los polígonos de Reuleaux da la misma respuesta. Cuando una rueda rueda sin deslizar, las longitudes de arco de la rueda y del camino entre puntos de contacto correspondientes son iguales.",
+            "why": "Comprueba cómo la página hace rodar el pentágono: la tabla se empuja 2π · 20 cm, el rodillo da una vuelta y su centro avanza π · 20 cm = 62,83 cm, con una precisión de 10⁻¹². Para ello el rodar tiene que cuadrar en los cinco vértices y los cinco arcos.",
+            "step": "Sin deslizar, el rodillo deposita en una vuelta todo su perímetro sobre el suelo, cada arco con su longitud, los vértices con ninguna. Después vuelve a estar igual que al principio, y su centro ha avanzado tanto como el punto de contacto: el perímetro, π·w."
+          },
+          "centre": {
+            "title": "El centro sube y baja",
+            "setting": "El triángulo de Reuleaux de la página, de 20 cm de anchura, bajo la tabla.",
+            "reads": "Para un polígono de Reuleaux con un número impar n de vértices sobre el círculo unidad, el radio de los arcos es w = 2cos(π/(2n)), la cuerda más larga entre vértices. En coordenadas polares, su borde está en r(θ) = √(w² − sin²δ) − cos δ, con δ el ángulo respecto a la dirección del vértice opuesto más cercano. El centro de un rodillo de anchura constante sube y baja al rodar.",
+            "why": "Comprueba cuánto sube y baja el centro del triángulo, medido a lo largo de una vuelta entera en 6001 lugares: 3,09 cm, (2/√3 − 1) · 20 cm, con una precisión de 10⁻¹². A mano no se hace rodar nada; solo se recorre el borde, en 60 000 direcciones.",
+            "step": "Al rodar, el centro está tan alto como llega el borde justo debajo de él, y en una vuelta cada dirección apunta una vez hacia abajo. Así que el centro sube y baja la mayor distancia r del borde menos la menor: en el triángulo, w = √3, de 1 en un vértice a √3 − 1 en el centro de un arco, es decir 2 − √3. Pasado a la anchura de 20 cm: 20 cm · (2 − √3)/√3 = 3,09 cm."
+          },
+          "pentagon": {
+            "title": "En el pentágono, menos",
+            "setting": "El pentágono de Reuleaux, de 20 cm de anchura, bajo la tabla.",
+            "reads": "Para un polígono de Reuleaux con un número impar n de vértices sobre el círculo unidad, el radio de los arcos es w = 2cos(π/(2n)), la cuerda más larga entre vértices. En coordenadas polares, su borde está en r(θ) = √(w² − sin²δ) − cos δ, con δ el ángulo respecto a la dirección del vértice opuesto más cercano. El centro de un rodillo de anchura constante sube y baja al rodar.",
+            "why": "Comprueba lo mismo para el pentágono: su centro sube y baja solo 1,03 cm, (1/cos 18° − 1) · 20 cm, con una precisión de 10⁻¹².",
+            "step": "Con w = 2cos 18°, el borde está entre 1 en un vértice y w − 1 en el centro de un arco; el centro sube y baja 2 − w. Pasado a la anchura de 20 cm: 20 cm · (2 − w)/w = 20 cm · (1/cos 18° − 1) = 1,03 cm."
+          }
+        }
+      },
+      "symbols": {
+        "rollers_U": "perímetro del rodillo",
+        "rollers_w": "anchura del rodillo",
+        "rollers_A": "área de la sección del triángulo de Reuleaux",
+        "rollers_b": "distancia entre el suelo y la tabla, las dos rectas paralelas que tocan el rodillo",
+        "rollers_h": "distancia del centro a la recta que toca el rodillo en la dirección θ",
+        "rollers_theta": "dirección en la que está la recta que toca",
+        "rollers_xM": "posición del centro del rodillo a lo largo del suelo",
+        "rollers_X": "cuánto se ha empujado la tabla",
+        "rollers_bob": "cuánto sube y baja el centro al rodar",
+        "rollers_r": "distancia del borde al centro, en unidades del radio circunscrito",
+        "rollers_delta": "ángulo respecto a la dirección del vértice opuesto más cercano",
+        "rollers_w1": "radio de los arcos con los vértices sobre el círculo unidad",
+        "rollers_n": "número de vértices"
+      }
+    }
+  }
+}

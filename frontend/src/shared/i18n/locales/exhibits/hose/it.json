@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "hose": {
+      "view": "Un tubo pende da un braccio sopra una vasca; si piega di lato, e dalla sua estremità un getto d’acqua cade nella vasca.",
+      "at": {
+        "hangs": "Sopra una vasca un tubo pende da un braccio, e dalla sua estremità inferiore esce l’acqua. Con poca acqua l’estremità oscilla lentamente avanti e indietro, quasi come un pendolo.",
+        "flow": "Aprendo l’acqua al massimo non si calma: il tubo comincia a serpeggiare e alla fine sferza all’impazzata, il getto spruzza in ogni direzione.",
+        "here": "Qui pende per 1 m un tubo da giardino con 16 mm di diametro interno. Il cursore regola l’acqua in litri al minuto."
+      },
+      "play": {
+        "title": "Il tubo sopra la vasca",
+        "hint": "Scegliete quanta acqua scorre e date una spinta al tubo. Si calma – o comincia a sferzare?",
+        "nudge": "Spingere",
+        "still": "Fermare",
+        "caption": "Tratteggiata la verticale sotto il morsetto. Il getto lascia l’estremità nella sua direzione e cade nella vasca.",
+        "caption_flat": "Senza gravità il tubo oscilla come su una superficie liscia e orizzontale, qui vista dall’alto; il getto va dritto.",
+        "flow": "Acqua",
+        "flow_hint": "L’acqua scorre nel tubo a {{speed}} m/s.",
+        "hangs": "Il tubo pende fermo. Dategli una spinta.",
+        "sways": "Senza acqua continua a oscillare: nel modello nulla lo frena.",
+        "settles": "L’acqua lo calma: ogni oscillazione si smorza.",
+        "whips": "Sferza: un’oscillazione cresce da sola finché il disegno non la limita."
+      },
+      "verdict": {
+        "sways": "Senza acqua il tubo oscilla senza smorzamento: nel modello nulla lo frena.",
+        "settles": "A {{flow}} L/min ogni oscillazione si smorza: l’acqua calma il tubo.",
+        "whips": "A {{flow}} L/min un’oscillazione cresce da sola: il tubo sferza."
+      },
+      "figures": {
+        "speed": "Velocità dell’acqua",
+        "push": "Spinta all’estremità",
+        "critical": "Sferza da",
+        "hz": "Oscilla allora a"
+      },
+      "argand": {
+        "label": "Le frequenze del tubo nel piano complesso mentre l’acqua aumenta: ogni modo un percorso, la portata scelta un punto.",
+        "hint": "Ogni modo del tubo oscilla come e^(iωτ): Re ω è la sua frequenza, Im ω il suo smorzamento. Con più acqua gli ω si spostano; dove Im ω di un modo scende sotto zero, il modo cresce.",
+        "re": "Re ω (frequenza)",
+        "im": "Im ω (smorzamento)",
+        "grows": "cresce",
+        "crossing": "u_cr",
+        "mode": "Modo {{n}}",
+        "caption": "Dal tubo senza acqua fino a un terzo oltre il suo limite, in chiaro; in pieno fino alla portata scelta. Nelle unità adimensionali di Païdoussis. Sotto l’asse un modo cresce; l’anello indica dove il primo lo attraversa."
+      },
+      "model": {
+        "intro": "Il tubo è calcolato come una trave elastica, incastrata in alto e libera in basso, attraversata dall’acqua (Gregory e Païdoussis, 1966). Oscilla in un piano e si piega solo poco. Il suo spostamento laterale, diviso per la lunghezza, obbedisce a questa equazione:",
+        "motion": "Il primo termine è la rigidezza flessionale. u²η″ è l’acqua deviata insieme al tubo; all’estremità libera spinge nella direzione del tubo stesso, una forza seguace. 2√β·u·η̇′ è la forza di Coriolis dell’acqua in un tubo che ruota. I termini con γ sono il peso sotto ogni punto, che raddrizza il tubo appeso.",
+        "numbers_intro": "Tre numeri decidono tutto: quanto veloce scorre l’acqua, quanto pesa rispetto al tubo e quanto forte il suo peso tira contro la rigidezza.",
+        "numbers": "u è la velocità dell’acqua in unità del tubo, β la quota d’acqua nella massa, γ il peso rispetto alla rigidezza flessionale, τ il tempo in unità del tubo.",
+        "hose": "Il tubo qui è un tubo da giardino misurato: 16 mm dentro, 20 mm fuori, la sua rigidezza flessionale EI = 0,0634 N·m² (Guo e colleghi, 2021). La sua massa, 0,147 kg/m, deriva dalla parete con 1300 kg/m³ ipotizzati per PVC morbido; l’acqua al suo interno pesa 0,201 kg/m. Così β = 0,58, con 1 m γ = 53,8, e u vale 1,78 volte la velocità in m/s.",
+        "push_intro": "L’acqua lascia l’estremità con la sua quantità di moto e spinge indietro il tubo, come i gas di scarico un razzo:",
+        "push": "La spinta all’estremità è sempre diretta lungo il tubo. A 95 L/min vale 12,5 N, il peso di 1,27 kg.",
+        "omega_intro": "Ogni piccolo moto del tubo è una somma di modi, ciascuno con una frequenza complessa ω:",
+        "omega": "Re ω è la frequenza di un modo, Im ω il suo smorzamento. Se Im ω è positiva, il modo si smorza. Se alla velocità u_cr diventa negativa per un modo, quel modo cresce da solo: il tubo sbatte come una bandiera.",
+        "found": "Senza acqua il tubo appeso oscilla lentamente come un pendolo, 0,66 volte al secondo (ogni 1,51 s; un pendolo di 1 m impiega 2,01 s). Un po’ d’acqua lo smorza: a 40 L/min un’oscillazione cala a 1/e in 0,30 s, nel modo più rapido a 74 L/min. Appena sopra 95 L/min, con l’acqua a 7,89 m/s (u_cr = 14,04), cresce il terzo modo, 3,66 volte al secondo. Senza gravità il tubo sferzerebbe già da 67 L/min. Uno più corto richiede più acqua, 139 L/min a 50 cm, uno più lungo meno, 87 L/min a 1,20 m.",
+        "left_out": "Fuori dal modello: il vento che spinge il tubo, lo smorzamento nella parete e dell’aria (per questo, senza acqua, il tubo oscilla per sempre), le grandi curvature (il calcolo vale per piccole pendenze; quando il tubo sferza, il disegno ne fissa l’ampiezza invece di lasciarla crescere senza fine), l’oscillare in ogni direzione invece che in un piano, un ugello, i vortici dell’acqua e la pressione che allunga un tubo vero. Si calcolano otto modi; con dodici u_cr scende dello 0,14 %."
+      },
+      "computed": {
+        "galerkin_intro": "Il moto è composto dai modi di una trave incastrata senza acqua:",
+        "modes": "I modi della trave: λ₁ = 1,8751, λ₂ = 4,6941 … sono le radici dell’equazione delle frequenze, trovate per bisezione; σⱼ deriva da λⱼ.",
+        "galerkin": "Otto di questi modi, inseriti e proiettati su ciascuno, danno otto equazioni accoppiate. B, C e D sono integrali dei modi e delle loro derivate, con la regola di Gauss e Legendre.",
+        "roots_intro": "Con soluzioni come e^(sτ) resta un’equazione di grado 16 in s:",
+        "roots": "Le sue 16 radici si cercano con il metodo di Durand e Kerner, valutando il determinante a ogni stima. Dal tubo senza acqua ogni radice segue il suo modo a passi di al più 0,25 in u; dove una radice attraversa l’asse, il passo viene dimezzato 41 volte: u_cr.",
+        "loop": "Il moto nell’immagine: le 16 equazioni del primo ordine, passo dopo passo con Runge-Kutta, 0,002 in τ alla volta. Oltre u_cr le equazioni lineari crescerebbero senza fine; perciò il disegno fissa la pendenza media del tubo a 0,5 rad riducendo l’intero stato: forma e ritmo restano. Una spinta dà all’estremità 0,5 m/s di lato."
+      },
+      "symbols": {
+        "eta": "spostamento laterale, diviso per la lunghezza",
+        "xi": "posizione lungo il tubo dal morsetto, divisa per la lunghezza",
+        "primes": "derivate rispetto a ξ e a τ",
+        "u": "velocità dell’acqua in unità del tubo",
+        "beta": "quota d’acqua nella massa",
+        "gamma": "peso rispetto alla rigidezza flessionale",
+        "U": "velocità dell’acqua nel tubo",
+        "L": "lunghezza del tubo sotto il morsetto",
+        "M": "massa dell’acqua per metro",
+        "m": "massa del tubo vuoto per metro",
+        "EI": "rigidezza flessionale del tubo",
+        "g": "accelerazione di gravità",
+        "t": "tempo",
+        "tau": "tempo in unità del tubo",
+        "F": "spinta all’estremità",
+        "rho": "densità dell’acqua, 1000",
+        "A": "sezione interna",
+        "Q": "acqua per unità di tempo",
+        "eta_hat": "forma di un modo",
+        "omega": "frequenza complessa in unità del tubo",
+        "u_cr": "u da cui un modo cresce",
+        "phi": "j-esimo modo della trave incastrata",
+        "lambda": "radice dell’equazione delle frequenze",
+        "sigma": "misura del modo, da λⱼ",
+        "q": "quota del j-esimo modo nel moto",
+        "bcd": "integrali dei modi con le loro derivate",
+        "Lambda": "diagonale delle λⱼ⁴, la rigidezza dei modi",
+        "s": "tasso di una soluzione come e^(sτ)",
+        "K": "la matrice davanti a q",
+        "I": "matrice identità"
+      },
+      "trick": {
+        "intro": "Quanto velocemente un’oscillazione si smorza (sotto zero) o cresce (sopra), rispetto all’acqua: prima più acqua calma il tubo, poi tutto si ribalta.",
+        "rate": "Tasso",
+        "flow": "Acqua",
+        "here": "qui",
+        "crossing": "sferza da",
+        "caption": "Il moto che si smorza più lentamente, o che cresce più in fretta, del tubo della pagina, al secondo.",
+        "coriolis": "Perché prima più calmo? L’acqua che scorre in un tubo che ruota subisce una forza di Coriolis contro la rotazione, e all’estremità l’acqua porta via slancio. Questo frena ogni moto, tanto più quanto più veloce scorre l’acqua.",
+        "follower": "Perché poi così selvaggio? La spinta all’estremità è sempre diretta lungo il tubo, anche quando l’estremità è inclinata: una forza seguace, come sulla colonna di Beck. Immette lavoro nel tubo, e oltre u_cr vince sullo smorzamento. La letteratura la chiama l’instabilità del tubo da giardino."
+      },
+      "change": {
+        "title": "Cambiare il tubo",
+        "hint": "Più lungo, più peso pende sotto ogni punto; senza gravità oscilla come su una superficie liscia e orizzontale.",
+        "length": "Lunghezza sotto il morsetto",
+        "length_hint": "Lungo il doppio, otto volte la γ.",
+        "gravity": "Gravità",
+        "gravity_hint": "Spenta: il tubo oscilla in un piano orizzontale, come in Gregory e Païdoussis.",
+        "never": "Questo tubo non sferza con nessuna portata tra quelle che il calcolo esplora.",
+        "whips_from": "Questo tubo sferza da {{flow}} L/min.",
+        "u_per": "u per m/s",
+        "water": "Acqua per metro",
+        "wall": "Tubo per metro"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hose": {
+          "root": {
+            "title": "La prima radice della trave: 1,8751",
+            "setting": "Il tubo della pagina, senza acqua.",
+            "reads": "Una trave incastrata vibra solo dove cosh(βL) · cos(βL) + 1 = 0. La prima radice sta a β₁L = 0,596864π.",
+            "why": "Verifica la radice da cui parte il primo modo: la pagina coincide con la fonte a 3 · 10⁻⁷."
+          },
+          "second": {
+            "title": "La seconda radice: 4,6941",
+            "setting": "Il tubo della pagina, senza acqua.",
+            "reads": "La seconda radice della stessa equazione sta a β₂L = 1,49418π.",
+            "why": "Verifica il secondo modo, che partecipa allo sbattimento: a 3 · 10⁻⁶, entro le sei cifre della fonte."
+          },
+          "frequency": {
+            "title": "Senza acqua né gravità: 3,5160",
+            "setting": "Il tubo senza acqua, la gravità spenta.",
+            "reads": "La frequenza propria più bassa di una trave incastrata è ω₁ = 3,5160/L² · √(EI/μ); in unità del tubo, 3,5160.",
+            "why": "Verifica insieme gli otto modi, i loro integrali e la ricerca delle radici: senza acqua né gravità la radice più lenta deve essere λ₁². La pagina coincide con la fonte a 4 · 10⁻⁶."
+          },
+          "beck": {
+            "title": "Acqua senza massa: la colonna di Beck, 20,05",
+            "setting": "La gravità spenta, 70 L/min, appena sopra il limite di questo tubo. Il caso stesso calcola con acqua senza massa, β = 0.",
+            "reads": "Con β = 0 il tubo è una colonna incastrata con una forza seguace all’estremità, la colonna di Beck. Resta stabile finché p = PL²/EI rimane sotto circa 20,05.",
+            "why": "Verifica la forza seguace da sola, senza la forza di Coriolis che smorza: u_cr² coincide con 20,05 a 1 · 10⁻⁵ (u_cr = 4,478)."
+          },
+          "hanging": {
+            "title": "Il tubo appeso della letteratura: u_cr = 6,109",
+            "setting": "Il tubo lungo 71 cm: così ha quasi la γ = 18,9 della fonte (19,3; il suo β è 0,58, non 0,142); 110 L/min, appena sopra il suo limite.",
+            "reads": "Per un tubo appeso con β = 0,142 e γ = 18,9, un calcolo con tre, quattro e cinque funzioni dà u_cr = 6,175, 6,1425 e 6,1225.",
+            "why": "Verifica insieme gravità, forza di Coriolis e forza seguace: la pagina trova 6,109, lo 0,22 % sotto il valore con cinque funzioni, meno dell’ultimo passo di quel valore, lo 0,33 %."
+          },
+          "thrust": {
+            "title": "La spinta all’estremità: 12,5 N",
+            "setting": "95 L/min nel tubo da 16 mm.",
+            "reads": "Un razzo è spinto dalla quantità di moto dei suoi gas: spinta = velocità dei gas per massa espulsa nell’unità di tempo.",
+            "why": "Verifica le unità tra litri al minuto, sezione e velocità.",
+            "step": "Q = 95 L/min = 1,583 · 10⁻³ m³/s e A = π · (8 mm)² = 2,011 · 10⁻⁴ m², quindi U = Q/A = 7,875 m/s. Si espellono ρQ = 1,583 kg/s, e F = U · ρQ = ρAU² = 12,47 N."
+          }
+        }
+      },
+      "symbols": {
+        "hose_lambda": "radice dell’equazione delle frequenze della trave incastrata, per la lunghezza",
+        "hose_omega1": "frequenza propria più bassa della trave",
+        "hose_L": "lunghezza del tubo",
+        "hose_EI": "rigidezza flessionale",
+        "hose_mu": "massa per metro",
+        "hose_beta": "quota d’acqua nella massa per metro",
+        "hose_gamma": "peso rispetto alla rigidezza flessionale",
+        "hose_eta": "spostamento laterale diviso per la lunghezza",
+        "hose_xi": "posizione lungo il tubo dal morsetto, divisa per la lunghezza",
+        "hose_u": "velocità dell’acqua in unità del tubo",
+        "hose_ucr": "u da cui un modo cresce",
+        "hose_p": "forza seguace in unità della colonna",
+        "hose_P": "forza seguace all’estremità",
+        "hose_T": "spinta",
+        "hose_v": "velocità dell’acqua che esce",
+        "hose_dmdt": "massa espulsa nell’unità di tempo",
+        "hose_U": "velocità dell’acqua nel tubo",
+        "hose_Q": "acqua per unità di tempo",
+        "hose_A": "sezione interna",
+        "hose_rho": "densità dell’acqua"
+      }
+    }
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "moonlanding": {
+      "at": {
+        "moon": "Egy leszállóegység ereszkedik a Holdra. Ejtőernyő itt nem segít, mert nincs levegő. Fékezni csak az alján lévő hajtómű tud, és az is csak addig, amíg van valami a tankban.",
+        "page": "Ön dönti el, milyen magasan gyulladjon be a hajtómű, vagy maga vezet. Az egység nagyjából annyit nyom, mint az Apollo 11-é, és 150 m magasról indul, 5 m/s-mal lefelé. A tankban lévő 400 kg a mi választásunk."
+      },
+      "view_scene": "A leszállóegység a Hold talaja fölött, mellette a tank és a sebesség",
+      "view_chart": "Diagram: magasság a sebesség függvényében, a határral, amelyen túl a fékezés már nem elég",
+      "view_cost": "Diagram: elégetett üzemanyag a gyújtási magasság függvényében",
+      "scene": {
+        "lit": "Gyújtás {{at}} m-en",
+        "tank": "Tank",
+        "speed": "Sebesség",
+        "faster": "Gyorsítva {{rate}}×"
+      },
+      "play": {
+        "title": "Szállítsa le az egységet",
+        "hint": "Milyen magasan kell begyújtani a hajtóművet, hogy a lehető legkevesebb égjen el? Utána vezessen kézzel.",
+        "caption": "A sebességnél a vonás 3 m/s-nál áll: ennyire tervezték az Apollo leszállóegység lábait. Ha az egység emelkedik, a sebesség negatív. Ha gyorsabb, mint ameddig a sáv ér, csak a szám mutatja.",
+        "pilot": "Ki vezet?",
+        "plan": "Terv szerint",
+        "hand": "Kézzel",
+        "at_once": "Azonnali gyújtás",
+        "last_moment": "Az utolsó pillanatban",
+        "second_late": "Egy másodperccel később",
+        "engine_on": "Hajtómű be",
+        "engine_off": "Hajtómű ki",
+        "ignition": "Gyújtási magasság",
+        "ignition_hint": "Idáig az egység szabadon esik. Aztán teljes tolóerővel 1 m/s-ra fékez, és így süllyed tovább a talajig.",
+        "height": "Magasság az elején",
+        "height_hint": "Az Apollo 11-nél nagyjából 150 m magasan kezdődött a leszállás utolsó szakasza.",
+        "start_speed": "Sebesség az elején",
+        "start_speed_hint": "Egyenesen lefelé.",
+        "thrust": "Teljes tolóerő",
+        "thrust_hint": "Az Apollo hajtóműve üzemben legfeljebb 43,6 kN-t adott. Ennek az oldalnak a teli egysége a Holdon 12 kN-t nyom.",
+        "fuel": "Üzemanyag a tankban",
+        "fuel_hint": "Tüzelőanyag és oxidálószer együtt. Ha több van, az egység is nehezebb.",
+        "height_tile": "Magasság",
+        "speed_tile": "Sebesség lefelé",
+        "time_tile": "Repülési idő",
+        "used_tile": "Elégetve",
+        "paid_tile": "A hajtómű teljesítette",
+        "second_tile": "Egy másodperc lebegés",
+        "least_tile": "Legtakarékosabb terv",
+        "status": {
+          "fall": "Szabadesés. A hajtómű {{at}} m magasan gyullad be.",
+          "never": "Szabadesés. A hajtómű kikapcsolva marad.",
+          "off": "A hajtómű ki van kapcsolva. A Hold lefelé húzza az egységet.",
+          "full": "Teljes tolóerő.",
+          "hold": "Az egység 1 m/s-mal süllyed. Minden másodperc nagyjából {{kg}} kg-ba kerül.",
+          "dry": "A tank kiürült, semmi sem fékez már.",
+          "landed": "Leszállt {{v}} m/s-mal, {{t}} s után. Elégetve: {{kg}} kg.",
+          "spared": "Az utolsó pillanatban begyújtva csak {{kg}} kg lenne.",
+          "sparing": "Ebben a modellben ennél sokkal kevesebbel nem megy.",
+          "crash_unlit": "A hajtómű kikapcsolva maradt: becsapódás {{v}} m/s-mal.",
+          "crash_dry": "A tank kiürült, mielőtt az egység leért volna: becsapódás {{v}} m/s-mal.",
+          "crash_late": "Nem maradt elég út a fékezéshez: becsapódás {{v}} m/s-mal.",
+          "crash_hand": "Becsapódás {{v}} m/s-mal. A lábakat 3 m/s-ra építették.",
+          "hopeless": "Innen nem sikerülhet: bármikor gyújtják is be a hajtóművet, az egység gyorsabban ér talajt, mint amit a lábak kibírnak.",
+          "try": "Adjon meg egy gyújtási magasságot.",
+          "gentlest": "Mégis sikerülhet: {{at}} m magasan begyújtva az egység {{v}} m/s-mal ér talajt, és ezt a lábak kibírják."
+        }
+      },
+      "chart": {
+        "axis_height": "Magasság, m",
+        "axis_speed": "Sebesség lefelé, m/s",
+        "too_late": "túl késő",
+        "caption": "A repülés balról fentről indul. A színes területen már a teljes tolóerő sem elég, hogy időben 1 m/s-ra lassuljon, teli tankkal számolva."
+      },
+      "trick": {
+        "axis_fuel": "Elégetve, kg",
+        "axis_height": "Gyújtási magasság, m",
+        "late": "túl késő",
+        "lands": "leszállt",
+        "dry": "üres tank",
+        "caption": "Mennyit éget el ennek az oldalnak az egysége 400 kg-mal a tankban, attól függően, milyen magasan gyullad be a hajtómű. A színes területeken becsapódik."
+      },
+      "sweet": {
+        "time": "A Holdon a hajtóműnek két dolga van: elvenni azt a sebességet, amellyel az egység érkezik, és mindazt, amit a Hold útközben hozzáad. A Hold másodpercenként 1,6 m/s-ot ad hozzá, akár esik, akár fékez, akár lebeg az egység. Ennek az egységnek ezért minden másodperc nagyjából 4 kg-ba kerül. Takarékoskodni annyi, mint gyorsan leérni.",
+        "moment": "A legtakarékosabb ezért esni, és az utolsó pillanatban teljes erővel fékezni. 150 m-ről indulva a hajtómű ekkor 43,4 m magasan gyullad be, és 62 kg-ot éget el. Ha már 100 m-en begyullad, 350 kg-ot, nagyjából 112 m-től pedig a 400 kg már nem elég. De az utolsó pillanat nem bocsát meg semmit: egy másodperccel később az egység 15 m/s-mal, azaz 56 km/h-val csapódik be.",
+        "apollo": "Az Apollo 11 nem repült ilyen szűken. A legénység 148 másodpercet szánt az utolsó 150 m-re, közben kráter és szikla nélküli helyet keresett. Ebben a modellben már ez az idő nagyjából 610 kg-ba kerül, körülbelül tízszer annyiba, mint a legtakarékosabb leszállás. A NASA jelentése szerint a talajfogáskor az üzemanyag még 40–50 másodpercre lett volna elég."
+      },
+      "model": {
+        "intro": "A hajtómű gázt lövell lefelé, és attól löki el magát. Hogy mennyi sebességet tud elvenni az egységtől, csak attól függ, milyen gyors a gáz, és a tömeg mekkora része ég el.",
+        "rocket": "A rakétaegyenlet. Ennek a hajtóműnek a gáza nagyjából 2990 m/s-mal távozik.",
+        "law": "A hajtómű teljesítményének két dolgot kell fedeznie: azt a sebességet, amely a végére eltűnik, és azt, amit a Hold a teljes repülés alatt hozzáad. A kezdet és a vég adott, tehát csak az idő számít. Ez minden repülésre igaz, a kézire is.",
+        "second": "Ennyit éget el másodpercenként egy egység, amely tartja a sebességét. Teli tankkal ez itt 4,0 kg.",
+        "meaning": "A leszállás akkor a legrövidebb, ha az egység előbb szabadon esik, majd teljes tolóerővel fékez a talajig. Hogy így is ég el a legkevesebb, azt J. S. Meditch mutatta meg 1964-ben a holdra szállásra.",
+        "latest": "Az utolsó pillanat, ha a tömeget állandónak vesszük: a fékúton a tolóerőnek fel kell emésztenie a magasság és a mozgás energiáját. Kézzel számolva ez 43,5 m. Az közben elégő üzemanyaggal számolva 43,4 m.",
+        "weak": "Egy gyengébb hajtóműnek több idő kell, és korábban kell begyulladnia: 20 kN-nal ez 95 m magasság és 82 kg.",
+        "to_staging": "Hogy mit követel a rakétaegyenlet az induláskor, azt mutatja:",
+        "to_parachute": "Hogyan megy ez ott, ahol a levegő fékez, azt mutatja:"
+      },
+      "computed": {
+        "system": "Így változik a sebesség, az út és a tömeg teljes tolóerőnél. Mindhárom zárt alakban felírható, kis időlépésekre nincs szükség.",
+        "legs": "A tervezett repülés legfeljebb négy szakaszból áll: szabadesés, teljes tolóerő, süllyedés 1 m/s-mal, és ha a tank kiürült, ismét szabadesés. Hogy egy szakasz hol ér véget, azt felezéssel keressük meg. Kézi vezetésnél az oldal képkockánként ugyanezekkel a képletekkel számol.",
+        "chosen": "A NASA jelentéseiből származik a tolóerő, a gáz sebessége, a lábakra vonatkozó 3 m/s és az a 7 tonna, amennyit az Apollo 11 a talajfogáskor a tankokban maradt rész nélkül nyomott. A kezdeti magasság és sebesség kerekített: a terv 152 m magasan 4,9 m/s-ot írt elő lefelé.",
+        "left_out": "Kimarad az oldalirányú mozgás: ebben a magasságban az Apollo még nagyjából 17 m/s-mal haladt előre, ezért ferdén repült. Az igazi hajtóművet csak 10 és 60 százalék között lehetett szabályozni, vagy teljesen kinyitni; visszavéve valamivel többet égetett. Hiányzik a gyújtás ideje, a por és a talaj alakja is."
+      },
+      "symbols": {
+        "dv": "a hajtómű által adott sebességváltozás",
+        "ve": "a gáz sebessége, nagyjából 2990 m/s",
+        "m0": "tömeg az elején",
+        "m": "az egység pillanatnyi tömege",
+        "v0": "lefelé irányuló sebesség az elején",
+        "v": "sebesség lefelé",
+        "g": "nehézségi gyorsulás a Holdon, 1,625 m/s²",
+        "h0": "magasság az elején",
+        "v1": "sebesség a fékezés után, 1 m/s",
+        "F": "teljes tolóerő",
+        "hz": "az utolsó lehetséges gyújtási magasság",
+        "t": "az indulás óta eltelt idő",
+        "mdot": "másodpercenként elégetett tömeg",
+        "va": "sebesség a gyújtáskor",
+        "ma": "tömeg a gyújtáskor",
+        "tb": "a gyújtás óta eltelt idő",
+        "s": "a gyújtás óta lefelé megtett út",
+        "q": "másodpercenként elégetett tömeg teljes tolóerőnél"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "moonlanding_dv": "a hajtómű által adott sebességváltozás",
+        "moonlanding_ve": "a gáz sebessége, nagyjából 2990 m/s",
+        "moonlanding_m0": "tömeg az elején",
+        "moonlanding_g": "nehézségi gyorsulás a Holdon, 1,625 m/s²",
+        "moonlanding_v0": "lefelé irányuló sebesség az elején",
+        "moonlanding_h0": "magasság az elején",
+        "moonlanding_v1": "sebesség a fékezés után, 1 m/s",
+        "moonlanding_F": "teljes tolóerő",
+        "moonlanding_hz": "az utolsó lehetséges gyújtási magasság",
+        "moonlanding_t": "időtartam",
+        "moonlanding_mb": "elégetett üzemanyag",
+        "moonlanding_m1": "tömeg üres tankkal",
+        "moonlanding_v": "sebesség a talajon",
+        "moonlanding_hd": "magasság, ahol a tank kiürül",
+        "moonlanding_ts": "idő 1 m/s-mal, míg a tank kiürül",
+        "moonlanding_tb": "a fékezés ideje",
+        "moonlanding_sb": "a fékezés közben megtett út"
+      },
+      "cases": {
+        "moonlanding": {
+          "seconds": {
+            "title": "16 másodperccel tovább: 26 m/s",
+            "setting": "Az egység 16 m magasról süllyed 1 m/s-mal, tehát 16 s-ig.",
+            "reads": "Amit a hajtómű teljesít; összevetve az Apollo 11 tervének ráhagyásával, 104 helyett 120 másodpercre.",
+            "why": "Azt ellenőrzi, hogy minden repülési másodperc 1,6 m/s-ba kerül. A NASA egész láb per másodpercben számolt, ezért fél százalék megengedett."
+          },
+          "margin": {
+            "title": "32 másodperc tartalék: 137 kg",
+            "setting": "Az egység 32 m magasról süllyed 1 m/s-mal, tehát 32 s-ig.",
+            "reads": "Az elégetett üzemanyag; összevetve az Apollo 11 tervének tartalékával, 301 font 32 másodpercre.",
+            "why": "A tömeget és a gáz sebességét együtt ellenőrzi a NASA egyik számán. Az igazi hajtómű visszavéve valamivel többet égetett, mint a modell, ezért 10 % megengedett."
+          },
+          "rocket": {
+            "title": "100 másodperc süllyedés: 392 kg",
+            "setting": "Az egység 100 m magasról 1 m/s-mal süllyed a talajig.",
+            "reads": "Az elégetett üzemanyag a rakétaegyenlet szerint.",
+            "why": "Azt ellenőrzi, hogy az egység útközben könnyebb lesz, ezért egyre kevesebb kell neki."
+          },
+          "fall": {
+            "title": "Hajtómű nélkül: 22,6 m/s",
+            "setting": "Az egység 150 m magasról indul 5 m/s-mal. A hajtómű kikapcsolva marad.",
+            "reads": "A becsapódás sebessége a szabadesés törvénye szerint.",
+            "why": "A szabadesést ellenőrzi a Hold nehézségi erejével."
+          },
+          "latest": {
+            "title": "Az utolsó pillanat: 43,4 m",
+            "setting": "Az egység 150 m magasról indul 5 m/s-mal, a tolóerő 43,6 kN, a tank teli.",
+            "reads": "A legalacsonyabb gyújtási magasság, ahonnan az egység a talajig még 1 m/s-ra lassul.",
+            "why": "Az energián keresztül ellenőrzi a fékezést, az idő nélkül. Kézzel számolva a tömeg nem változik, valójában fékezés közben alig 1 %-kal csökken; ezért fél százalék megengedett.",
+            "step": "A tolóerő a gyújtási magasság mentén végez munkát, a nehézségi erő a teljes magasság mentén. Együtt változtatják meg a mozgási energiát: F · h_z = m · g · h₀ + ½ · m · (v₀² − v₁²). h_z-re rendezve ez a képlet."
+          },
+          "empty": {
+            "title": "Azonnal begyújtva: 12,6 m/s",
+            "setting": "A hajtómű már 150 m magasan begyullad, a tankban 400 kg van.",
+            "reads": "A becsapódás sebessége, miután a tank kiürült.",
+            "why": "Együtt ellenőrzi a fékezést, a süllyedést és az esést. Kézzel számolva a tömeg a fékezés egy másodperce alatt nem változik, ezért egy ezred megengedett.",
+            "step": "A 400 kg 165,8 m/s-ra elég. Ebből 4 m/s megy el az 5-ről 1 m/s-ra fékezésre, a többi a nehézségi erőt tartja: fékezés közben, majd 1 m/s-os süllyedéskor. Így marad 48,6 m, amelyet az egység 1 m/s-ról indulva szabadon esik."
+          }
+        }
+      }
+    }
+  }
+}

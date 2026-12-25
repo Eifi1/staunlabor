@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "needle": {
+      "at": {
+        "floor": "Un sol rayé de lignes parallèles, toutes à la même distance, et à côté une boîte d’aiguilles exactement aussi longues que cette distance. Vous lâchez une poignée d’aiguilles et comptez combien sont en travers d’une ligne.",
+        "pi": "Divisez le double du nombre d’aiguilles par le nombre de celles qui croisent une ligne : il sort environ 3,14, π, le nombre du cercle, alors qu’il n’y a de cercle nulle part. Plus il y a d’aiguilles, plus on s’approche, mais lentement.",
+        "buffon": "La question est de Buffon. En 1733, il demanda à l’Académie des sciences de Paris quelle chance a une aiguille, lâchée sur un parquet, de tomber en travers d’un joint entre deux lames."
+      },
+      "view": "Le sol vu d’en haut : des lignes parallèles et les aiguilles tombées dessus, en couleur celles qui croisent une ligne",
+      "play": {
+        "title": "Lâcher des aiguilles",
+        "hint": "Lâchez une aiguille après l’autre, ou dix, cent, mille à la fois : chacune tombe au hasard, sa place et sa direction tirées de la valeur de départ du lancer. En couleur : les aiguilles en travers d’une ligne. « Ramasser » dégage le sol pour un nouveau lancer.",
+        "drop_one": "Lâcher une aiguille",
+        "drop_other": "Lâcher {{batch}} aiguilles",
+        "pick_up": "Ramasser",
+        "caption": "Lancer {{run}}, vu d’en haut, schématique. En couleur : les aiguilles en travers d’une ligne.",
+        "drawn": "Les {{drawn}} dernières sont dessinées.",
+        "waiting": "Le sol est vide. Lâchez des aiguilles.",
+        "none_one": "{{needles}} aiguille, aucune encore en travers d’une ligne.",
+        "none_other": "{{needles}} aiguilles, aucune encore en travers d’une ligne.",
+        "status_one": "Avec {{needles}} aiguille : π ≈ {{estimate}}.",
+        "status_other": "Avec {{needles}} aiguilles : π ≈ {{estimate}}.",
+        "expected": "En tirets dans le graphique : π et, au-dessus et au-dessous, la dispersion attendue."
+      },
+      "figures": {
+        "needles": "Aiguilles N",
+        "crossings": "Croisements C",
+        "share": "En travers d’une ligne (%)",
+        "estimate": "Estimation de π",
+        "expected_share": "Attendu en travers P (%)",
+        "expected_spread": "Dispersion attendue ±σ"
+      },
+      "chart": {
+        "hint": "L’estimation de π après chaque aiguille, à partir de dix aiguilles, en fonction du nombre d’aiguilles (logarithmique). Une fois la réponse affichée : π en tirets et, de part et d’autre, la dispersion attendue, qui se resserre avec la racine du nombre d’aiguilles.",
+        "estimate": "Estimation",
+        "pi": "π",
+        "upper": "π + σ",
+        "lower": "π − σ",
+        "needles": "Aiguilles N",
+        "value": "Estimation de π",
+        "trick_hint": "Pour cent aiguilles, en fonction de la longueur de l’aiguille en écarts entre lignes : les aiguilles en travers d’au moins une ligne, et tous les croisements comptés. Jusqu’à un écart, les deux sont égaux ; au-delà, les aiguilles en travers approchent cent et les croisements continuent de croître avec la longueur.",
+        "share": "Aiguilles en travers d’une ligne",
+        "mean": "Croisements",
+        "per_needle": "Pour 100 aiguilles",
+        "ratio": "Longueur de l’aiguille l/d"
+      },
+      "change": {
+        "title": "Changer les aiguilles",
+        "hint": "Des aiguilles plus courtes ou plus longues. Les aiguilles restent où elles sont tombées et grandissent ou rapetissent autour de leur milieu : le même lancer, avec d’autres aiguilles.",
+        "ratio": "Longueur de l’aiguille l/d",
+        "ratio_hint": "La longueur de l’aiguille en écarts entre lignes : à 1, elle est aussi longue que l’écart entre les lignes ; une aiguille plus longue peut croiser plusieurs lignes.",
+        "short": "L’aiguille mesure {{ratio}} fois l’écart entre les lignes : elle croise au plus une ligne.",
+        "long": "L’aiguille mesure {{ratio}} fois l’écart entre les lignes : elle peut croiser jusqu’à {{most}} lignes, et chaque croisement compte."
+      },
+      "model": {
+        "intro": "Une aiguille est en travers d’une ligne quand son milieu en est assez proche : plus proche que la moitié de sa longueur fois le sinus de son angle avec les lignes. Le milieu tombe n’importe où entre deux lignes et l’aiguille pointe dans n’importe quelle direction, chacune aussi probable que toute autre.",
+        "buffon": "En moyenne sur chaque position et chaque direction, voici la probabilité qu’une aiguille pas plus longue que l’écart soit en travers d’une ligne : pour une aiguille aussi longue que l’écart, 2/π, 63,7 %, presque deux sur trois.",
+        "estimate": "À l’envers : N aiguilles avec C croisements donnent π. Avec des aiguilles aussi longues que l’écart, c’est le double des aiguilles divisé par les croisements.",
+        "long": "Une aiguille plus longue que l’écart peut croiser plusieurs lignes. Voici alors la probabilité qu’elle en croise au moins une (la longue aiguille de Buffon) : 83,7 % pour une aiguille deux fois plus longue que l’écart.",
+        "mean": "Comptés croisement par croisement, une aiguille de n’importe quelle longueur croise en moyenne autant de lignes : 1,27 pour le double de l’écart. C’est pourquoi la page compte chaque croisement, et pourquoi l’estimation vaut aussi pour les longues aiguilles (Barbier, 1860).",
+        "spread": "Les croisements se dispersent comme les lancers d’une pièce, et l’estimation aussi : pour des aiguilles aussi longues que l’écart, de 2,37/√N, 0,24 après cent aiguilles, 0,075 après mille. C’est la dispersion au premier ordre ; avec peu d’aiguilles, l’estimation se disperse davantage et se trouve en moyenne au-dessus de π."
+      },
+      "symbols": {
+        "P": "probabilité qu’une aiguille soit en travers d’une ligne",
+        "l": "longueur de l’aiguille",
+        "d": "écart entre les lignes",
+        "N": "nombre d’aiguilles lâchées",
+        "C": "croisements comptés : chaque ligne qu’une aiguille traverse",
+        "arccos": "arc cosinus : l’angle dont le cosinus vaut d/l",
+        "k_mean": "croisements par aiguille, en moyenne",
+        "sigma": "dispersion attendue de l’estimation après N aiguilles, un écart-type"
+      },
+      "computed": {
+        "system": "Rien ici ne bouge selon une équation différentielle : le hasard décide, et la page compte. Chaque aiguille reçoit son milieu et sa direction d’un générateur de nombres aléatoires avec valeur de départ (Mulberry32, sur des entiers de 32 bits) : la même valeur de départ donne les mêmes aiguilles dans votre navigateur, dans le moteur de calcul de la page et dans ses tests ; « Ramasser » prend la suivante.",
+        "direction": "La direction n’utilise pas π : la page tire un point dans le carré de −1 à 1 jusqu’à ce qu’il tombe dans le cercle de rayon un, et l’aiguille pointe là où se trouve le point. Ainsi π sort du comptage sans avoir été mis dans le lancer.",
+        "ab": "point tiré au hasard dans le carré de −1 à 1, gardé dès qu’il tombe dans le cercle unité",
+        "theta": "angle de l’aiguille avec les lignes",
+        "count": "Une aiguille croise autant de lignes qu’il y a de nombres entiers entre les hauteurs de ses deux extrémités, mesurées en écarts entre lignes : aucune, une ou, pour une longue aiguille, plusieurs.",
+        "k": "lignes que croise l’aiguille",
+        "y": "hauteur du milieu de l’aiguille, en écarts entre lignes",
+        "h": "moitié de l’étendue de l’aiguille en travers des lignes, en écarts entre lignes",
+        "band": "La bande : les croisements d’une aiguille se dispersent de s ; pour une aiguille courte s² = P(1 − P), pour une longue la page le calcule plage d’angles par plage d’angles. L’estimation à partir de N aiguilles se disperse alors d’autant, au premier ordre.",
+        "s": "dispersion des croisements d’une aiguille, un écart-type",
+        "check": "Les tests de la page comparent le s de la longue aiguille à une somme sur deux cent mille angles et à cent mille aiguilles, et les aiguilles d’un lancer, aiguille par aiguille, à celles du moteur de calcul. Calculé dans votre navigateur, avec les mêmes formules que le moteur de calcul de la page.",
+        "left_out": "Laissé de côté : les aiguilles qui rebondissent, roulent ou tombent les unes sur les autres ; des lignes ayant leur propre largeur ; une main qui ne lance pas au hasard. Le dessin coupe les aiguilles au bord du sol ; le comptage, non."
+      },
+      "sweet": {
+        "ring": "L’astuce : courbez une aiguille en un anneau aussi large que l’écart entre les lignes. Où qu’il tombe, il croise les lignes exactement deux fois, et sa longueur vaut π·d. Une aiguille droite compte ses croisements morceau par morceau, chaque morceau ayant autant de chances de croiser que n’importe quel autre ; les croisements croissent donc avec la longueur : deux pour π·d, 2l/(πd) pour une aiguille de longueur l. Voilà d’où vient le π.",
+        "slow": "Et pourquoi c’est si lent : les croisements se dispersent de la racine de leur nombre, donc la dispersion ne diminue qu’avec la racine du nombre d’aiguilles. Chaque chiffre de π en plus coûte cent fois plus d’aiguilles : la dispersion est de 0,24 après cent aiguilles, de 0,024 après dix mille.",
+        "lazzarini": "En 1901, Mario Lazzarini rapporta 3408 aiguilles, longues de 5/6 de l’écart, et 1808 croisements : π ≈ 355/113 = 3,1415929, faux seulement à la septième décimale. Des aiguilles honnêtes de ce genre se dispersent de 0,051 à 3408 ; les siennes tombèrent 190 000 fois plus près. 3408 vaut 213 × 16 : seul un multiple de 213 permet à 355/113 de sortir ; selon toute vraisemblance, il s’arrêta quand ce fut le cas, s’il lança jamais. S’en approcher autant honnêtement demanderait quelque 120 000 milliards d’aiguilles.",
+        "guess": "Le 355/113 de Lazzarini",
+        "spread": "Dispersion à 3408 aiguilles ±σ",
+        "miss": "Son écart à π"
+      }
+    },
+    "checks": {
+      "cases": {
+        "needle": {
+          "buffon": {
+            "title": "Aiguilles aussi longues que l’écart",
+            "setting": "Les aiguilles de l’exposition, aussi longues que l’écart entre les lignes : 100 000, depuis la valeur de départ 1777.",
+            "reads": "Une aiguille pas plus longue que l’écart d (t dans la source) est en travers d’une ligne avec la probabilité p = (2/π)·(l/d) ; pour l = d, c’est 2/π = 0,63662.",
+            "why": "Vérifie les aiguilles que lâche la page, leurs milieux, directions et croisements tout à la fois : 63 691 des 100 000 sont en travers d’une ligne, une proportion de 0,63691, 0,05 % au-dessus de 2/π. Un générateur qui favoriserait une direction, ou un croisement mal compté, échouerait ici.",
+            "step": "La source donne la probabilité p. Le nombre d’aiguilles en travers d’une ligne parmi N suit une loi binomiale de variance N·p·(1 − p) ; la proportion se disperse donc de √(p(1 − p)/N) = 0,0015 autour de p. Trois de ces écarts, 0,72 % de p, sont admis : un lancer tombe plus loin seulement environ trois fois sur mille."
+          },
+          "long": {
+            "title": "Aiguilles deux fois plus longues",
+            "setting": "Aiguilles longues de deux écarts, les mêmes 100 000 depuis la valeur de départ 1777.",
+            "reads": "Une aiguille plus longue que l’écart est en travers d’au moins une ligne avec la probabilité P = (2/π)·arccos(d/l) + (2/π)·(l/d)·(1 − √(1 − (d/l)²)) ; pour l = 2d, c’est 2/3 + (4/π)·(1 − √3/2) = 0,83725.",
+            "why": "Vérifie les longues aiguilles, qui peuvent croiser deux lignes : 83 730 des 100 000 sont en travers d’au moins une, 0,006 % d’écart. Le chiffre de la page prend la première forme de la source, avec l’arc sinus ; la vérification calcule la seconde, avec l’arc cosinus.",
+            "step": "Comme pour les aiguilles aussi longues que l’écart : qu’une aiguille soit en travers d’au moins une ligne est un oui ou un non de probabilité P ; la proportion de N aiguilles se disperse donc de √(P(1 − P)/N). Trois de ces écarts, 0,42 % de P, sont admis."
+          },
+          "noodle": {
+            "title": "Chaque croisement compté",
+            "setting": "Aiguilles longues de deux écarts, les mêmes 100 000 depuis la valeur de départ 1777 ; chaque ligne qu’une aiguille croise compte.",
+            "reads": "Comptés croisement par croisement, une aiguille de longueur ℓ, droite ou courbée (une nouille), croise en moyenne 2ℓ/(πD) lignes, quelle que soit sa longueur ; pour ℓ = 2D, c’est 4/π = 1,27324.",
+            "why": "C’est ce qui permet à la page d’estimer π aussi avec de longues aiguilles : 127 350 croisements pour 100 000 aiguilles, 1,2735 par aiguille, 0,02 % d’écart.",
+            "step": "Une aiguille longue de deux écarts s’étend en travers des lignes sur deux écarts au plus ; elle croise donc zéro, une ou deux lignes (trois seulement sur un ensemble sans étendue). Le carré de son nombre vaut alors au plus le double du nombre, et sa variance au plus 2μ − μ² = 0,925, avec μ = 4/π. La moyenne de N aiguilles se disperse de σ/√N ; trois de ces écarts, 0,72 % de μ, sont admis."
+          },
+          "lazzarini": {
+            "title": "Le 355/113 de Lazzarini",
+            "setting": "Aiguilles longues de 5/6 de l’écart, 3408, comme Lazzarini le rapporta en 1901.",
+            "reads": "Avec des aiguilles de 5/6 de l’écart, n aiguilles et x croisements donnent π ≈ (5/3)·n/x. Pour annoncer 355/113, il lui fallait x = 113·n/213 croisements : pour n = 3408 = 213 × 16, x = 1808.",
+            "why": "Vérifie l’estimation de la page, 2lN/(dC), contre celle de la source : 2 · (5/6) · 3408/1808 = 355/113 = 3,1415929, jusqu’au dernier chiffre. « Régler » lâche 3408 aiguilles de cette longueur depuis la valeur de départ de la page ; elles ne tombent pas sur 1808."
+          },
+          "spread": {
+            "title": "La dispersion des aiguilles de Lazzarini",
+            "setting": "Aiguilles longues de 5/6 de l’écart, 3408.",
+            "reads": "L’estimation de 1/π à partir de n aiguilles de longueur L < 1 sur des lames de largeur 1, N_n/(2Ln), a l’erreur quadratique moyenne (π − 2L)/(2Lnπ²) ; l’estimation de π en est l’inverse.",
+            "why": "Vérifie la bande que dessine la page : une dispersion de part et d’autre de π, 0,0506 pour les 3408 aiguilles de Lazzarini, la même par la variance des croisements d’une aiguille de la page que par la source, à l’arrondi près. Son 355/113 se trouve à 2,7·10⁻⁷ de π, 190 000 fois plus près.",
+            "step": "L’inverse : pour f = a·A^b, la dispersion vaut σ_f ≈ |f·b·σ_A/A| ; avec b = −1, f = π et A = 1/π, σ_f = π²·σ_A = π·√((π − 2L)/(2Ln)) = 0,0506. C’est au premier ordre : à cent aiguilles, l’estimation se disperse 3 % de plus, à mille 0,3 % ; à 3408, la bande est assez proche."
+          },
+          "scatter": {
+            "title": "Séries de dix aiguilles",
+            "setting": "Les 100 000 aiguilles de l’exposition depuis la valeur de départ 1777, coupées en 10 000 séries de dix.",
+            "reads": "Le nombre d’aiguilles en travers d’une ligne parmi n suit une loi binomiale : sa variance vaut n·p·(1 − p), pour dix aiguilles aussi longues que l’écart 2,3134.",
+            "why": "Vérifie que les aiguilles tombent indépendamment les unes des autres, ce sur quoi repose la bande : des aiguilles qui s’agglutinent ou alternent se disperseraient autrement d’une série à l’autre. La variance des séries vaut 2,3541, 1,8 % au-dessus.",
+            "step": "Une variance mesurée sur M séries se disperse elle-même : Var[S²] = (σ⁴/M)·(κ − 1 + 2/(M − 1)), avec le kurtosis de la loi binomiale κ = 3 + (1 − 6pq)/(npq) = 2,83 pour dix aiguilles. Trois de ses écarts-types, 4,06 % de σ², sont admis."
+          }
+        }
+      },
+      "symbols": {
+        "needle_p": "probabilité qu’une aiguille soit en travers d’une ligne",
+        "needle_l": "longueur de l’aiguille",
+        "needle_d": "écart entre les lignes (t dans la source)",
+        "needle_N": "nombre d’aiguilles",
+        "needle_sigma_p": "dispersion de la proportion en travers, une erreur type",
+        "needle_P": "probabilité qu’une longue aiguille soit en travers d’au moins une ligne",
+        "needle_mu": "croisements par aiguille, en moyenne",
+        "needle_sigma_mu": "dispersion des croisements moyens, une erreur type",
+        "needle_n": "aiguilles lâchées",
+        "needle_x": "croisements parmi elles",
+        "needle_Nn": "croisements parmi n aiguilles",
+        "needle_L": "longueur de l’aiguille, en largeurs de lame",
+        "needle_sigma_pi": "dispersion de l’estimation de π",
+        "needle_sigma_inv": "dispersion de l’estimation de 1/π",
+        "needle_sigma2": "variance des aiguilles en travers, dans une série",
+        "needle_run": "aiguilles par série",
+        "needle_q": "probabilité qu’une aiguille ne croise aucune ligne, 1 − p",
+        "needle_S2": "variance mesurée sur les séries",
+        "needle_M": "nombre de séries",
+        "needle_kappa": "kurtosis de la loi binomiale"
+      }
+    }
+  }
+}

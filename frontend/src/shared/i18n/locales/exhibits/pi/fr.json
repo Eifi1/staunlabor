@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "pi": {
+      "at": {
+        "station": "À l’exposition, un ordinateur vous attend. Vous tapez six chiffres, une date par exemple, et il les cherche parmi les dix premiers millions de décimales de π. Il les trouve presque toujours et montre à quel rang ils se trouvent.",
+        "date": "Voici comment une date devient des chiffres : jour, mois et année, deux chiffres chacun. Le 15 juillet 1970 donne 150770 ; avec l’année entière, 15071970, huit chiffres.",
+        "here": "Cette page calcule elle-même le premier million de décimales de π, sur son serveur, et y cherche. C’est un dixième de ce que parcourt l’objet exposé – et cela fait une grande différence."
+      },
+      "view": "Les décimales de π autour de la première occurrence de la date : en haut avec six chiffres, en bas avec huit, les chiffres cherchés encadrés et mis en évidence ; en pointillé là où ils ne figurent pas dans le premier million",
+      "view_short": "6 chiffres",
+      "view_long": "8 chiffres",
+      "view_place": "dès le rang {{place}}",
+      "view_absent": "pas dans le premier million",
+      "view_searching": "recherche …",
+      "play": {
+        "title": "Chercher une date",
+        "hint": "Saisissez une date, votre anniversaire par exemple, ou tirez-en une au hasard entre {{first}} et {{last}}. Elle est cherchée avec six chiffres (JJMMAA) et avec huit (JJMMAAAA).",
+        "date": "Date",
+        "random": "Date au hasard",
+        "strings": "Recherche : {{short}} et {{long}}",
+        "caption": "Les rangs se comptent à partir du premier chiffre après la virgule : le 1 de 3,14 est au rang 1. Le serveur calcule les chiffres ; votre navigateur ne les télécharge jamais.",
+        "status": "{{date}} : {{short}} ; {{long}}.",
+        "found_one": "{{string}} figure dès le rang {{place}}, une fois dans le premier million",
+        "found_other": "{{string}} figure dès le rang {{place}}, {{count}} fois dans le premier million",
+        "absent": "{{string}} ne figure pas dans le premier million",
+        "searching": "Recherche de {{short}} et {{long}} …",
+        "first_time": "La première question après le démarrage du serveur attend quelques secondes : il calcule alors le million de chiffres, une fois, et le garde.",
+        "expected": "Pour des chiffres au hasard : avec six chiffres, une date figure dans un million de rangs avec une probabilité d’un peu moins de deux tiers ; avec huit, à peu près une fois sur cent seulement."
+      },
+      "figures": {
+        "short": "Rang de {{string}}",
+        "long": "Rang de {{string}}",
+        "short_chance": "Probabilité, 6 chiffres (%)",
+        "long_chance": "Probabilité, 8 chiffres (%)"
+      },
+      "chance": {
+        "title": "Combien de rangs il faut",
+        "hint": "La probabilité de trouver une date en fonction du nombre de rangs parcourus, en échelle logarithmique : avec six chiffres et avec huit. Marqués : le million de cette page et les dix millions de l’objet exposé.",
+        "short": "6 chiffres",
+        "long": "8 chiffres",
+        "page": "page",
+        "station": "exposition",
+        "value": "Trouvée (%)",
+        "decimals": "Rangs parcourus",
+        "read": "Chaque courbe monte le plus vite là où il y a autant de rangs que de nombres possibles : à un million pour six chiffres, à cent millions pour huit. Dix fois plus de rangs font de 63 % presque une certitude."
+      },
+      "model": {
+        "intro": "Si les chiffres de π étaient tirés au hasard, chacun aussi souvent que les autres et indépendamment d’eux, le calcul serait simple : le nombre cherché peut commencer à n’importe quel rang, et il y commence vraiment avec la probabilité 1/10ᵏ, k étant le nombre de ses chiffres.",
+        "finds": "Le nombre attendu d’occurrences : autant de débuts qu’il y a de place, fois la probabilité de chacun. Pour six chiffres dans un million de rangs, il vaut presque exactement 1.",
+        "chance": "Beaucoup d’occasions rares et indépendantes : le nombre d’occurrences suit la loi de Poisson, et avec la probabilité e^(−λ) il n’y en a aucune. Le reste est la probabilité de trouver le nombre au moins une fois.",
+        "six_page": "6 chiffres, 1 million de rangs (%)",
+        "eight_page": "8 chiffres, 1 million de rangs (%)",
+        "six_station": "6 chiffres, 10 millions de rangs (%)",
+        "eight_station": "8 chiffres, 10 millions de rangs (%)",
+        "station": "Voilà pourquoi l’objet exposé trouve presque tout : dans dix millions de rangs, λ vaut 10 pour six chiffres, et du million de nombres à six chiffres il n’en manque en moyenne qu’environ 45. Cette page en parcourt un dixième : une date à six chiffres n’y figure qu’avec 63,2 %, à huit avec 1,0 %.",
+        "real": "Que les chiffres de π se comportent vraiment comme au hasard, personne ne l’a démontré. Le premier million se comporte ainsi : chaque chiffre y apparaît entre 99 548 et 100 359 fois. Du million de nombres à six chiffres, 631 548 y figurent, 63,15 %, là où le calcul dit 63,21 %. Des 36 525 jours des années 1925 à 2024, 22 986 y figurent avec six chiffres (62,9 %) et 331 avec huit (0,91 %)."
+      },
+      "symbols": {
+        "N": "nombre de rangs parcourus",
+        "k": "nombre de chiffres du nombre cherché",
+        "lambda": "nombre attendu d’occurrences",
+        "P": "probabilité de trouver le nombre au moins une fois",
+        "W": "attente moyenne : combien de rangs on lit jusqu’à ce que le nombre figure en entier pour la première fois",
+        "R": "les longueurs des fins du nombre qui sont aussi son début, sa longueur entière k comprise",
+        "L": "longueur d’une telle fin, en chiffres"
+      },
+      "computed": {
+        "system": "Ici, rien ne bouge selon une équation différentielle. Ce qui est calculé, c’est π lui-même : le serveur de la page détermine le premier million de décimales avec la série des frères Chudnovsky. Chaque terme ajoute un peu plus de 14 rangs.",
+        "series": "La série pour 1/π. Ses termes deviennent petits si vite qu’environ 70 500 termes suffisent pour un million de rangs.",
+        "t": "le j-ième terme de la série",
+        "j": "numéro du terme, à partir de 0",
+        "abc": "les nombres de la série : A = 13591409, B = 545140134, C = 640320",
+        "split": "Les termes ne sont pas additionnés un à un mais coupés en moitiés : les termes de a à b sont assemblés à partir des moitiés de a à m et de m à b, sous forme de trois nombres entiers P, Q et T. Ainsi, à la fin, l’ordinateur multiplie quelques nombres énormes au lieu d’un très grand nombre de petits.",
+        "join": "Deux moitiés assemblées. Avec les n termes, Q divisé par T donne π ; la racine de 10005 est fournie par la méthode de Newton.",
+        "PQT": "nombres entiers qui résument les termes de a à b",
+        "amb": "premier terme, milieu et fin d’une moitié",
+        "n": "nombre de termes",
+        "kept": "Cela prend quelques secondes et n’arrive qu’une fois, à la première question après le démarrage du serveur. Une deuxième question attend ce même calcul au lieu de le relancer. Ensuite, le serveur garde le million de chiffres, un mégaoctet, et chaque recherche est une consultation de quelques millisecondes. Les probabilités et les attentes sont calculées par votre navigateur, avec les mêmes formules que le moteur de calcul de la page.",
+        "check": "Les tests comparent les chiffres à des chiffres publiés : les mille premiers rangs, les six neuf dès le rang 762 et le nombre d’apparitions de chaque chiffre dans le premier million. Et ils calculent π une seconde fois, avec la formule de Machin, sur 20 000 rangs.",
+        "left_out": "Laissé de côté : la preuve que les chiffres de π se comportent comme au hasard – personne ne l’a. Les probabilités valent pour des chiffres au hasard ; les vrais ne sont vérifiés ici que dans leur premier million. L’approximation de Poisson prend les rangs pour indépendants ; pour un nombre qui se chevauche lui-même, elle est un peu trop haute. Et une date écrite autrement, sans les zéros par exemple, est un autre nombre."
+      },
+      "sweet": {
+        "trick": "L’astuce : tous les nombres à six chiffres ne se font pas attendre aussi longtemps. En moyenne, chacun figure une fois par million de rangs. Mais 111111 arrive par paquets : dès qu’il figure une fois, le 1 suivant le complète une deuxième fois. En contrepartie, les trous entre les paquets sont plus grands, et la première occurrence arrive plus tard.",
+        "wait": "L’attente moyenne jusqu’à la première apparition d’un nombre : 10 puissance sa longueur, plus 10 puissance la longueur de chaque fin qui est aussi son début.",
+        "table": "Nombres qui se chevauchent eux-mêmes",
+        "string": "Nombre",
+        "borders": "Fins égales au début",
+        "waits": "Attente W",
+        "first": "D’abord dans π dès le rang",
+        "none": "pas dans le premier million",
+        "clumps": "123456 n’a aucune fin de ce genre et attend en moyenne 1 000 000 rangs, 111111 en revanche 1 111 110, 11,1 % de plus. 121212 attend 1 010 100 rangs, 123123 1 001 000.",
+        "luck": "Une moyenne dit peu du cas isolé : 123456, qui attend le moins, ne figure même pas dans le premier million, alors que 111111 figure dès le rang 255 945.",
+        "nines": "Et les six neuf dès le rang 762, qui portent le nom du physicien Richard Feynman : un nombre donné à six chiffres ne figure aussi tôt qu’avec une probabilité de 0,08 %. Ils figurent une deuxième fois dès le rang 193 034."
+      }
+    },
+    "checks": {
+      "cases": {
+        "pi": {
+          "feynman": {
+            "title": "Six neuf dès le rang 762",
+            "setting": "Le nombre 999999 dans le premier million de décimales.",
+            "reads": "Une suite de six neuf commence au 762ᵉ rang après la virgule, le point dit de Feynman ; une deuxième fois dès le rang 193 034.",
+            "why": "Vérifie les 767 premiers rangs de la page et sa façon de compter : elle trouve 999999 dès le rang 762. Un chiffre faux avant, ou un comptage à partir du 3 devant la virgule, se verrait."
+          },
+          "counts": {
+            "title": "Combien de fois chaque chiffre apparaît",
+            "setting": "Le premier million de décimales.",
+            "reads": "Le premier million de rangs contient 99 959 zéros, 99 758 uns, 100 026 deux, 100 229 trois, 100 230 quatre, 100 359 cinq, 99 548 six, 99 800 sept, 99 985 huit et 100 106 neuf.",
+            "why": "Vérifie tous les chiffres du million : la page compte chacun des dix nombres exactement ainsi. Un seul chiffre faux n’importe où en changerait deux."
+          },
+          "million": {
+            "title": "Six chiffres dans un million de rangs",
+            "setting": "Un nombre à six chiffres, un million de chiffres au hasard.",
+            "reads": "À chaque rang, le nombre commence avec la probabilité 0,1⁶ ; on le trouve avec 1 − (1 − 0,1⁶)^N, donc pour N = 1 000 000 avec 63,212 %. Le tableau de la source donne 63 % pour huit chiffres dans cent millions de rangs, le même rapport.",
+            "why": "Vérifie la probabilité de la page, 63,2119 %. Elle ne compte que les N − 5 débuts qui ont la place et prend l’exponentielle au lieu de la puissance ; ensemble, cela fait 3,2 millionièmes, et 10 sont permis."
+          },
+          "station": {
+            "title": "Six chiffres dans dix millions de rangs",
+            "setting": "Un nombre à six chiffres, dix millions de chiffres au hasard : autant que l’objet exposé en parcourt.",
+            "reads": "La même formule avec N = 10 000 000 donne 99,99546 %. Le tableau de la source donne 99,995 % pour sept chiffres dans cent millions de rangs, de nouveau le même rapport.",
+            "why": "Vérifie la probabilité pour les dix millions de l’objet exposé : la page donne 99,99546 %, identique à moins d’un millionième près. Du million de nombres à six chiffres, il n’en manque alors en moyenne qu’environ 45."
+          },
+          "share": {
+            "title": "Les vrais chiffres face au calcul",
+            "setting": "Tout le million de nombres à six chiffres, de 000000 à 999999, cherchés dans le premier million de décimales.",
+            "reads": "Si les chiffres étaient au hasard, chaque nombre à six chiffres y figurerait avec p = 63,212 %. La part trouvée fluctue autour de p avec l’erreur type √(p·(1 − p)/M) pour M = 1 000 000 nombres.",
+            "why": "Vérifie les vrais chiffres de π : 631 548 des nombres y figurent, 63,155 %, 1,2 erreur type sous p. Trois sont permises, 0,23 % de p.",
+            "step": "Chaque nombre compte 1 s’il y figure, sinon 0 : en moyenne p selon la formule de la page Pi-Search, avec la dispersion √(p·(1 − p)). La part de M nombres a l’erreur type √(p·(1 − p)/M) si les nombres étaient trouvés indépendamment les uns des autres. Ce n’est pas tout à fait le cas, car des nombres qui se chevauchent partagent des rangs ; le calcul le prend comme une approximation."
+          },
+          "wait": {
+            "title": "111111 se fait attendre plus longtemps",
+            "setting": "Le nombre 111111, des chiffres au hasard.",
+            "reads": "Un casino équitable : avant chaque chiffre, un nouveau joueur mise 1 franc sur le fait que c’est le premier chiffre du nombre et remise chaque gain sur le suivant. Quand le nombre figure, ont gagné tous ceux dont les chiffres ont concordé jusqu’au bout : 10⁶ + 10⁵ + 10⁴ + 10³ + 10² + 10 = 1 111 110 francs. C’est le nombre de chiffres qui tombent en moyenne jusque-là.",
+            "why": "Vérifie l’attente de la page : 1 111 110, exactement. Un calcul sans les chevauchements donnerait 1 000 000, comme pour 123456.",
+            "step": "La source le calcule pour ABRACADABRA avec 26 lettres : 26¹¹ + 26⁴ + 26, car A et ABRA sont des fins qui sont aussi des débuts. Avec dix chiffres et 111111, chaque fin est aussi un début, et chacun des six derniers joueurs gagne."
+          }
+        }
+      },
+      "symbols": {
+        "pi_place": "rang où commence le nombre, compté à partir du premier chiffre après la virgule",
+        "pi_count": "combien de fois le chiffre d apparaît dans le premier million de la page",
+        "pi_published": "combien de fois il apparaît selon la source",
+        "pi_chance": "probabilité de trouver le nombre au moins une fois",
+        "pi_digits": "nombre de chiffres du nombre cherché",
+        "pi_decimals": "nombre de rangs parcourus",
+        "pi_share": "part des nombres à six chiffres qui figurent dans le premier million",
+        "pi_found": "nombre de nombres à six chiffres trouvés",
+        "pi_strings": "nombre de tous les nombres à six chiffres, 1 000 000",
+        "pi_p": "probabilité pour un nombre, selon la formule de la page Pi-Search",
+        "pi_error": "erreur type de la part",
+        "pi_wait": "nombre moyen de chiffres jusqu’à la première apparition de 111111"
+      }
+    }
+  }
+}

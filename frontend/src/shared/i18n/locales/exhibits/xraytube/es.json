@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "xraytube": {
+      "at": {
+        "tube": "Un tubo sin aire. A la izquierda, un hilo incandescente suelta electrones. Una tensión de muchos miles de voltios los arrastra hacia la derecha hasta que chocan contra una pieza de metal, el ánodo.",
+        "picture": "Donde caen, el metal se calienta. Una pequeña parte de la energía sale en forma de rayos X. Hacia abajo encuentran una lámina de aluminio, luego una parte del cuerpo con un hueso y al final una película.",
+        "you": "Usted ajusta la tensión y elige el metal. Mire qué rayos nacen y cómo se distingue el hueso de la carne."
+      },
+      "view_scene": "Un tubo de rayos X de lado: los electrones vuelan del hilo incandescente al ánodo inclinado, los rayos atraviesan el filtro y el cuerpo hasta la película. Al lado, la imagen desde arriba",
+      "view_chart": "Espectro: energía de los rayos según la energía de cada rayo, tal como nacen en el metal y detrás del filtro",
+      "view_trick": "Espectros del wolframio a 60, 100 y 140 kV. El final se mueve con la tensión, las líneas se quedan en su sitio y faltan a 60 kV",
+      "view": {
+        "wire": "Hilo incandescente",
+        "anode": "Ánodo: {{metal}}",
+        "heat": "Calor: {{heat}} J de 1000 J",
+        "rays": "Rayos: {{rays}} J",
+        "filter": "{{mm}} mm de aluminio",
+        "limb": "Cuerpo: {{cm}} cm",
+        "film": "Película",
+        "picture": "La imagen",
+        "contrast": "Hueso: {{share}} % menos"
+      },
+      "chart": {
+        "caption": "Contorno: lo que nace en el metal. Relleno: lo que deja pasar el filtro. Cada escalón mide 1 keV de ancho y su altura es la energía que contiene. Los picos que tocan el borde de arriba están cortados.",
+        "end": "Final en {{kev}} keV",
+        "line": "Línea {{kev}} keV",
+        "axis": "Energía de un rayo, keV"
+      },
+      "play": {
+        "title": "Produzca rayos X",
+        "hint": "Suba la tensión de 60 a 100 kV. ¿Qué se mueve en el espectro y qué aparece de nuevo?",
+        "caption": "No está a escala, y hay muchos más rayos por electrón que en la realidad. Cuántos acaban en el filtro, en el cuerpo o en la película resulta del cálculo. La imagen se expone siempre de modo que la carne quede igual de oscura.",
+        "metal": "Metal del ánodo",
+        "voltage": "Tensión",
+        "voltage_hint": "Cada electrón tiene estos kiloelectronvoltios (keV) al chocar. Para las imágenes médicas se usan unos 20 a 150 kV.",
+        "filter": "Aluminio en el haz",
+        "filter_hint": "La lámina retiene sobre todo los rayos blandos, los de poca energía.",
+        "limb": "Grosor de la parte del cuerpo",
+        "limb_hint": "1 cm es hueso. Están marcados 5 y 20 cm.",
+        "of_1000": "de 1000 J",
+        "metals": {
+          "tungsten": "Wolframio",
+          "molybdenum": "Molibdeno",
+          "copper": "Cobre"
+        },
+        "status": {
+          "none": "{{metal}}: ningún rayo por encima de {{end}} keV, y ninguna línea de la capa más interna. Para eso los electrones tendrían que traer más de {{edge}} keV.",
+          "barely": "{{metal}}: ningún rayo por encima de {{end}} keV, y apenas líneas. Los electrones traen solo un poco más de los {{edge}} keV necesarios.",
+          "lines": "{{metal}}: ningún rayo por encima de {{end}} keV. Además hay líneas, la más fuerte en {{line}} keV, porque los electrones traen más de {{edge}} keV.",
+          "rough": "{{metal}}: ningún rayo por encima de {{end}} keV. Además hay líneas, la más fuerte en {{line}} keV. Tan lejos del umbral de {{edge}} keV, su intensidad es solo una estimación."
+        },
+        "tiles": {
+          "heat": "Calor",
+          "brake": "Rayos de frenado",
+          "line": "Rayos de las líneas",
+          "line_rays": "Rayos de las líneas por millón de electrones",
+          "shortest": "Onda más corta",
+          "mean": "Energía media de un rayo tras el filtro",
+          "filter": "Llega al cuerpo",
+          "flesh": "De ello, a través de la carne",
+          "contrast": "Menos detrás del hueso"
+        }
+      },
+      "model": {
+        "intro": "Dentro del metal los electrones se desvían y se frenan, sobre todo cerca de los núcleos de los átomos. Lo que un electrón pierde ahí puede salir como un rayo: radiación de frenado.",
+        "end": "Un electrón no puede entregar más energía de la que trae. Por eso la tensión fija un final nítido. Cuanta más energía tiene un rayo, más corta es su onda.",
+        "end_numbers": "A 100 kV cada electrón tiene 100 keV, y ninguna onda es más corta que 12,4 picómetros. Un picómetro es la billonésima parte de un metro.",
+        "kramers": "Ley de Kramers: la energía de los rayos de frenado baja en línea recta hasta el final. Sumada, es una parte que crece con la tensión y con el número de protones del núcleo.",
+        "kramers_numbers": "Con wolframio a 100 kV, de 1000 J se convierten en este modelo 7,4 J en rayos de frenado y 0,16 J en líneas. Algo más de 992 J son calor. La k de la regla, una millonésima por kilovoltio, solo se conoce a grandes rasgos: una serie de medidas en Los Álamos halló de 0,22 a 0,74 millonésimas en wolframio.",
+        "knock": "Un electrón rápido también puede arrancar a otro de la capa más interna de un átomo. Cuando uno de más afuera ocupa su lugar, la diferencia sale como un rayo. En cada metal es distinta y siempre la misma: una línea.",
+        "moseley": "Ley de Moseley para la línea más fuerte, llamada Kα: su energía crece con el cuadrado del número atómico menos uno.",
+        "moseley_numbers": "Para el cobre da 8,00 keV, y se miden 8,05. Para el molibdeno son 17,15 en vez de 17,48 keV, para el wolframio 54,4 en vez de 59,3. Para átomos pesados la fórmula es demasiado simple, por eso la página dibuja con los valores medidos.",
+        "lines": "Tantos rayos da un electrón, de media, para las líneas. Por debajo del umbral U_K no hay ninguno.",
+        "lines_numbers": "Para el wolframio el umbral está en 69,5 kV. A 100 kV, un millón de electrones da 259 de estos rayos. Para el wolframio, la fórmula coincide con el cálculo de Storm de 1972 hasta el triple del umbral. Que N₀ = 0,00103 valga también para los otros dos metales es una suposición.",
+        "through": "Cada centímetro quita la misma parte a los rayos de una energía. Los rayos blandos pierden mucho más que los duros.",
+        "filter_numbers": "A 100 kV, con 2,5 mm de aluminio, llega al cuerpo aún el 42 % de la energía de los rayos. La parte de la energía que llevan los rayos por debajo de 30 keV baja del 45 al 11 %. Casi todos esos rayos blandos se quedarían, si no, en el cuerpo y apenas aportarían nada a la imagen.",
+        "contrast_numbers": "El hueso contiene mucho calcio y absorbe más que la carne, sobre todo con rayos blandos. Con 5 cm y 50 kV llega detrás del hueso un 72 % menos, a 100 kV aún un 40 %. A cambio pasa más: con 20 cm y 100 kV, más de seis veces lo que pasa del haz a 50 kV. Quien toma una imagen sopesa ambas cosas.",
+        "real": "En la realidad la imagen tiene menos contraste que aquí. Una parte de los rayos solo se desvía en el cuerpo y llega igualmente a la película, en el lugar equivocado. La página no lo cuenta, y tampoco calcula ninguna dosis.",
+        "photoeffect": "También ocurre al revés: una partícula de luz entrega su energía a un electrón.",
+        "bragg": "La línea del cobre permite leer los cristales.",
+        "shielding": "Qué detiene la radiación lo muestra otra página."
+      },
+      "computed": {
+        "system": "Basta una ecuación diferencial: en cada trozo de camino desaparece la misma parte. Para cada energía su solución es una función exponencial.",
+        "sum": "Los rayos se reparten por su energía en casillas de 1 keV. Cada casilla atraviesa por su cuenta el aluminio, la carne y el hueso, y luego se suma todo.",
+        "table": "Cuánto debilitan los materiales está en las tablas del instituto estadounidense NIST. Entre dos energías la página lee en escalas logarítmicas. Se cuenta desde 5 keV. Los rayos más blandos se dan por retenidos en el tubo.",
+        "left_out": "Se omiten los rayos que el propio metal vuelve a absorber, las líneas más blandas de la segunda capa, la ondulación de la tensión y la dirección de los rayos. La película cuenta aquí simplemente la energía."
+      },
+      "sweet": {
+        "trick": "Nacen dos cosas a la vez. La tensión decide dónde termina el espectro. El metal decide dónde están las líneas.",
+        "sixty": "A 60 kV los rayos de frenado del wolframio llegan hasta 60 keV, más allá de la línea de 59,3 keV. Y sin embargo la línea falta. Primero un electrón tiene que salir del todo de la capa más interna, y eso cuesta 69,5 keV."
+      },
+      "trick": {
+        "caption": "Wolframio sin filtro a tres tensiones, todas a la misma escala, para el mismo número de electrones. A trazos: el final."
+      },
+      "symbols": {
+        "E": "energía de un rayo",
+        "e": "carga de un electrón",
+        "U": "tensión del tubo",
+        "lambda": "onda más corta",
+        "h": "constante de Planck",
+        "c": "velocidad de la luz",
+        "w": "energía de los rayos de frenado por electrón, en cada keV del espectro",
+        "k": "valor empírico, 0,000001 por kilovoltio",
+        "Z": "número de protones en el núcleo del metal",
+        "eta": "parte de la energía de los electrones que se vuelve rayos de frenado",
+        "EK": "energía de la línea más fuerte",
+        "ER": "energía que ata al electrón en el hidrógeno, 0,0136 keV",
+        "N": "rayos de las líneas por electrón",
+        "N0": "rayos por electrón al doble del umbral",
+        "UK": "umbral: tensión a partir de la cual sale un electrón de la capa más interna",
+        "I": "lo que queda de los rayos",
+        "I0": "lo que hay al principio",
+        "mu": "debilitamiento por centímetro, según material y energía",
+        "x": "camino en el material",
+        "W": "energía que llega detrás de la carne y detrás del hueso",
+        "Wi": "energía en la casilla i, tal como nace en el metal",
+        "mus": "debilitamiento en aluminio, carne y hueso",
+        "a": "grosor del aluminio",
+        "d": "grosor de la parte del cuerpo",
+        "b": "grosor del hueso, 1 cm",
+        "C": "cuánto menos llega detrás del hueso"
+      }
+    },
+    "checks": {
+      "cases": {
+        "xraytube": {
+          "end": {
+            "title": "A 60 kV: ninguna onda por debajo de 21 pm",
+            "setting": "Wolframio a 60 kV.",
+            "reads": "La ley de Duane y Hunt: la onda más corta depende solo de la tensión.",
+            "why": "Comprueba el final nítido del espectro. La fuente redondea a 21 pm, su fórmula da 20,66."
+          },
+          "share": {
+            "title": "De 1000 J, 7,4 J se vuelven rayos de frenado",
+            "setting": "Wolframio a 100 kV.",
+            "reads": "Tensión por número de protones por una millonésima.",
+            "why": "Comprueba qué poco se vuelve rayos. La propia fuente llama aproximada a la regla."
+          },
+          "nicholas": {
+            "title": "Medido a 40 kV: 3,9 J de 1000 J",
+            "setting": "Wolframio a 40 kV.",
+            "reads": "La parte que Nicholas determinó en 1930 con medidas de Rump.",
+            "why": "Comprueba la regla práctica con una medida. Da 2,96 J, más o menos un cuarto menos. Los números de las fuentes para su factor difieren mucho."
+          },
+          "moseley": {
+            "title": "La línea del cobre según Moseley: 8,00 keV",
+            "setting": "Cobre a 40 kV, sin filtro.",
+            "reads": "Ley de Moseley con Z = 29 y la energía de enlace del hidrógeno.",
+            "why": "Comprueba la fórmula con la que se pudieron ordenar los elementos por sus líneas. Se miden 8,05 keV."
+          },
+          "lines": {
+            "title": "259 rayos de las líneas por millón de electrones",
+            "setting": "Wolframio a 100 kV.",
+            "reads": "La fórmula de Storm, sumada en todas las direcciones y dividida por el número de electrones.",
+            "why": "Comprueba la intensidad de las líneas por encima del umbral.",
+            "step": "La fuente cuenta rayos por segundo, miliamperio y ángulo sólido. La esfera tiene 4π, y un miliamperio son 6,2415 · 10¹⁵ electrones por segundo. Así, 5,1 · 10¹¹ · 4π · (100/69,525 − 1)^1,67 / 6,2415 · 10¹⁵ = 0,000259 por electrón."
+          },
+          "shadow": {
+            "title": "El hueso en la imagen: 62,5 % menos",
+            "setting": "Wolframio a 60 kV, 2,5 mm de aluminio, 5 cm de cuerpo.",
+            "reads": "La línea recta de Kramers, debilitada en aluminio, carne y hueso, sumada sobre todas las energías.",
+            "why": "Comprueba la imagen en la película. A mano los pasos son cien veces más finos que en la página.",
+            "step": "Ninguna fuente da este valor. Resulta de la línea de Kramers y de las tablas del NIST: detrás del aluminio cada energía atraviesa una vez 5 cm de carne, y otra vez 4 cm de carne y 1 cm de hueso. La suma en pasos de 0,01 keV da un 62,48 % menos."
+          }
+        }
+      },
+      "symbols": {
+        "xraytube_U": "tensión del tubo",
+        "xraytube_Z": "número de protones en el núcleo del metal",
+        "xraytube_W": "energía de los rayos de frenado",
+        "xraytube_eta": "parte de la energía de los electrones que se vuelve rayos de frenado",
+        "xraytube_lambda": "onda más corta",
+        "xraytube_E": "energía de la línea más fuerte",
+        "xraytube_N": "rayos de las líneas por millón de electrones",
+        "xraytube_C": "constante de Storm, 5,1 · 10¹¹ rayos por segundo, miliamperio y ángulo sólido",
+        "xraytube_n": "electrones que trae un miliamperio por segundo",
+        "xraytube_UK": "umbral: tensión a partir de la cual sale un electrón de la capa más interna",
+        "xraytube_contrast": "cuánto menos llega detrás del hueso",
+        "xraytube_s": "espectro detrás del aluminio",
+        "xraytube_ray": "energía de un rayo",
+        "xraytube_mu": "debilitamiento por centímetro en aluminio, carne y hueso"
+      }
+    }
+  }
+}

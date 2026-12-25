@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "gps": {
+      "at": {
+        "listen": "Au-dessus de nous tournent des satellites avec des horloges atomiques à bord. Chacun annonce sans cesse où il est et quelle heure il est. Le téléphone ne leur envoie rien, il ne fait qu’écouter. Le message arrive en retard, et ce retard trahit la distance : la radio parcourt 300 km en un millième de seconde.",
+        "clock": "Pour cela, le téléphone devrait connaître l’heure exacte. Or son horloge n’est pas atomique. Si elle avance d’un seul millième de seconde, chaque satellite semble 300 km trop loin.",
+        "you": "Ici, l’horloge du téléphone est fausse et vous la mettez à l’heure : d’abord avec deux satellites, puis avec trois. La page dessine tout dans un plan, où trois suffisent ; dans l’espace, il en faut quatre. La page ne demande pas votre propre position."
+      },
+      "view_sky": "La Terre avec le téléphone, au-dessus les satellites sur leur orbite, un anneau autour de chacun ; à droite une loupe sur le téléphone",
+      "view_fixes": "200 lieux trouvés, en nuage de points autour du téléphone",
+      "view_miss": "De combien l’anneau 3 manque le croisement des autres, selon la correction de l’horloge : une ligne descendante qui ne passe qu’une fois par zéro",
+      "scene": {
+        "lens": "Loupe de {{km}} km"
+      },
+      "fixes": {
+        "caption": "Localisé 200 fois de suite, avec l’horloge à l’heure. La croix est le téléphone. Le haut est en haut ; l’échelle, en bas à gauche, s’adapte au nuage."
+      },
+      "miss": {
+        "axis": "retiré à l’horloge du téléphone, ms"
+      },
+      "play": {
+        "title": "Mettez l’horloge du téléphone à l’heure",
+        "hint": "Écoutez d’abord deux satellites, puis les trois, et retirez du temps à l’horloge du téléphone jusqu’à ce que les trois anneaux se rejoignent en un point. Les satellites se déplacent à la main.",
+        "caption": "À gauche, la Terre et l’orbite à l’échelle ; à droite, les environs du téléphone agrandis. Sur chaque anneau se trouverait le téléphone d’après l’horloge telle qu’elle est réglée. Le point : là où les anneaux 1 et 2 se croisent ; hors de la loupe, il est creux, au bord.",
+        "taken": "Retirer à l’horloge du téléphone",
+        "taken_hint": "Chaque milliseconde réduit tous les anneaux de {{km}} km. En dessous de zéro, on ajoute du temps.",
+        "satellite": "Satellite {{number}}",
+        "satellite_hint": "L’angle au centre de la Terre depuis la verticale du téléphone, positif vers la droite. À 60°, le satellite est encore à 17° au-dessus de l’horizon.",
+        "jitter": "Flou d’une mesure",
+        "jitter_hint": "La dispersion d’un temps de parcours mesuré, en milliardièmes de seconde (un écart-type). Ici, cela fait {{metres}} m sur chaque distance.",
+        "off": "Croisement, écart au téléphone",
+        "across": "Flou latéral",
+        "up": "Flou en hauteur",
+        "blur": "Flou total",
+        "heard": "Le téléphone entend",
+        "heard_two": "deux satellites",
+        "heard_three": "trois satellites",
+        "reckon": "Laisser calculer",
+        "random": "Un autre téléphone",
+        "status": {
+          "apart": "Les anneaux 1 et 2 sont trop petits et ne se touchent plus : on a trop retiré.",
+          "two": "Les deux anneaux se croisent, mais à {{off}} km du téléphone. Celui-ci ne remarque rien : deux anneaux ne trahissent pas l’erreur de l’horloge.",
+          "two_right": "Les deux anneaux se croisent exactement au téléphone. Il ne peut pas le savoir : avec une horloge fausse, ils se croisaient aussi, mais ailleurs.",
+          "open": "Les anneaux 1 et 2 se croisent à {{off}} km du téléphone, et l’anneau 3 manque ce point de {{miss}} km. L’horloge est donc encore fausse.",
+          "met_fast": "Les trois anneaux se rejoignent au téléphone. Voilà les deux établis : le lieu, et l’avance de l’horloge, {{ms}} ms.",
+          "met_slow": "Les trois anneaux se rejoignent au téléphone. Voilà les deux établis : le lieu, et le retard de l’horloge, {{ms}} ms."
+        }
+      },
+      "sweet": {
+        "trick": "Voilà comment un téléphone sait où il est : il écoute un satellite de plus qu’il n’en faudrait pour le lieu. Dans le plan, deux anneaux se croisent même quand l’horloge est fausse. Seul le troisième proteste. Comme l’erreur est la même sur toutes les distances, une seule correction les fait se rejoindre tous les trois.",
+        "caption": "Le ciel du début de la page, l’horloge en avance de 3 ms : de combien de kilomètres l’anneau 3 manque le croisement des anneaux 1 et 2. En dessous de zéro, le croisement est à l’intérieur de l’anneau 3. Ce n’est qu’à 3 ms (point) que tous se rejoignent.",
+        "clock": "Au passage, le téléphone obtient aussi l’heure exacte. Il emprunte les horloges atomiques du ciel au lieu d’en porter une."
+      },
+      "model": {
+        "intro": "Chaque satellite annonce son lieu et son heure. Le téléphone compare cette heure à la sienne. La différence multipliée par la vitesse de la lumière est la distance, et le téléphone doit se trouver quelque part sur l’anneau de ce rayon autour du satellite. Une erreur de l’horloge du téléphone est la même dans chaque distance.",
+        "ring": "Il y a une telle équation par satellite : à gauche la distance, à droite le temps de parcours d’après l’horloge du téléphone, corrigé de son erreur. Les inconnues sont le lieu x, y et l’erreur b, soit trois nombres ; il faut donc trois équations.",
+        "ring_numbers": "Ici, un signal met de 67 à 80 millièmes de seconde. Avec une horloge en avance de 3 ms, chaque anneau est trop grand de 900 km, et au début de la page les anneaux 1 et 2 se croisent même à 1470 km du téléphone, sous le sol.",
+        "space": "Dans l’espace, les anneaux deviennent des sphères et le lieu a un nombre de plus. C’est pourquoi il y faut quatre satellites. Les États-Unis s’engagent à en tenir au moins 24 prêts pour leur GPS, 95 % du temps, quatre sur chacun des six plans d’orbite, répartis de sorte que presque partout sur Terre quatre soient au-dessus de l’horizon.",
+        "blur": "De combien le lieu trouvé se disperse quand chaque temps de parcours se disperse de τ de son côté. D dit combien le lieu est moins bon qu’une seule distance. Il ne dépend que de la position des satellites.",
+        "blur_numbers": "10 milliardièmes de seconde font 3 m sur chaque distance. Au début de la page, D = 3,2 : le lieu est flou à 9,5 m, presque tout en hauteur. Avec deux satellites à 60° à gauche et à droite et le troisième au-dessus, c’est 5,6 m ; si les deux se rapprochent à 10°, c’est 141 m, 25 fois plus. Dans l’espace, un satellite à la verticale et trois autour à 30° de hauteur donnent D = 2,7 ; avec les trois à 60°, D = 8,9. Selon GPS.gov, un smartphone à ciel ouvert est typiquement précis à 4,9 m.",
+        "orbit": "La troisième loi de Kepler pour une orbite circulaire : la durée d’un tour donne la distance au centre de la Terre.",
+        "orbit_numbers": "Un satellite GPS fait le tour de la Terre deux fois par jour, plus exactement en un demi-jour sidéral. Il en résulte une altitude d’environ 20 200 km.",
+        "gain": "D’après Einstein, une horloge dans le satellite va plus vite qu’une autre au niveau de la mer, dans cette proportion. Le premier terme tient compte de l’attraction et de la rotation de la Terre au niveau de la mer, le second de l’attraction et de la vitesse sur l’orbite.",
+        "gain_numbers": "Cela fait 38,6 millionièmes de seconde par jour : 45,8 de plus parce que l’horloge est moins attirée là-haut, et 7,2 de moins parce qu’elle vole si vite. C’est pourquoi on règle les horloges un peu plus lentes avant le lancement, ou bien on communique leur marche et on en tient compte.",
+        "gain_sober": "Multiplié par la vitesse de la lumière, cela fait 11,6 km par jour, et l’on dit souvent que le lieu serait faux d’autant. Dans ce modèle, ce n’est pas le cas : si toutes les horloges des satellites avançaient autant, le téléphone y verrait une erreur de sa propre horloge et trouverait quand même le lieu. Seraient faux son heure et, d’environ 15 cm par jour, les lieux des satellites, qui volent pendant ce temps. Cela devient grave quand les horloges se trompent différemment."
+      },
+      "computed": {
+        "closed": "Une formule dit où deux anneaux se croisent. Le téléphone du modèle ne connaît pas son lieu et le cherche donc pas à pas, selon Newton : il part du centre de la Terre avec une horloge qu’il croit juste.",
+        "newton": "Un pas : autour du lieu actuel, on remplace les anneaux par des droites. Les trois équations disent alors de combien déplacer le lieu et l’horloge.",
+        "newton_numbers": "Avec le ciel du début de la page, le téléphone se trompe encore de 1583 km après le premier pas, de 86 km après le deuxième, de 261 m après le troisième et d’environ 2 mm après le quatrième.",
+        "dilution": "Les mêmes droites disent comment de petites erreurs de mesure se reportent sur le lieu. De Q, seules les deux cases du lieu comptent pour D ; la troisième est celle de l’horloge.",
+        "cloud": "Pour chaque localisation, le nuage tire trois erreurs de mesure dans la courbe en cloche, avec un générateur aléatoire à graine (Mulberry32). On suppose que tous les satellites sont mesurés avec la même précision et indépendamment les uns des autres.",
+        "left_out": "On a laissé de côté l’air, qui freine le signal, les échos sur les murs, les erreurs des satellites eux-mêmes et le fait que satellites et Terre continuent de bouger pendant le trajet du signal. La page ne montre pas non plus comment le téléphone tire du bruit ces signaux faibles. Une vraie localisation est donc plus que ce modèle."
+      },
+      "symbols": {
+        "c": "vitesse de la lumière, 299 792 458 m/s",
+        "GM": "attraction de la Terre : constante de gravitation fois masse, 3,986·10¹⁴",
+        "T": "durée d’un tour, un demi-jour sidéral, 43 082 s",
+        "a": "distance du satellite au centre de la Terre, 26 562 km",
+        "g": "part dont l’horloge du satellite va plus vite",
+        "Phi": "attraction et rotation de la Terre au niveau de la mer, en énergie par kilogramme",
+        "D": "combien de fois le lieu est plus flou qu’une distance",
+        "b": "erreur de l’horloge du téléphone, positive si elle avance",
+        "xy": "lieu du téléphone",
+        "xyj": "lieu du satellite numéro j",
+        "tj": "temps de parcours de son signal, d’après l’horloge du téléphone",
+        "sigma": "flou du lieu",
+        "tau": "flou d’un temps de parcours",
+        "uv": "direction du satellite j vers le lieu actuel, flèche de longueur un",
+        "dxy": "déplacement du lieu à ce pas",
+        "db": "changement de l’erreur d’horloge à ce pas",
+        "pj": "distance mesurée, c fois le temps d’après l’horloge du téléphone",
+        "rj": "distance du satellite j au lieu actuel",
+        "b_so_far": "erreur d’horloge supposée jusqu’ici",
+        "Q": "tableau des dispersions du lieu et de l’horloge au carré",
+        "G": "tableau avec une ligne (u, v, 1) par satellite, T : transposé"
+      }
+    },
+    "checks": {
+      "cases": {
+        "gps": {
+          "nanosecond": {
+            "title": "Un milliardième de seconde fait 30 cm",
+            "setting": "Flou d’une mesure : 1 ns.",
+            "reads": "Une erreur de temps de 1 ns fait une erreur de l’ordre de 30 cm.",
+            "why": "Vérifie la mesure de toutes les distances. À la main : 299 792 458 · 10⁻⁹ = 0,2998 m. 1 % est admis, car la source arrondit."
+          },
+          "orbit": {
+            "title": "Deux tours de Terre par jour : à 20 200 km",
+            "setting": "Le ciel du début de la page, avec trois satellites.",
+            "reads": "Les satellites volent à environ 20 200 km et font deux fois par jour le tour de la Terre.",
+            "why": "Vérifie l’orbite où sont dessinés les satellites. À la main, avec 43 082 s : 26 562 km du centre de la Terre, donc 20 191 km au-dessus du sol. 0,1 % est admis, car la source arrondit."
+          },
+          "rate": {
+            "title": "Les horloges du satellite avancent",
+            "setting": "Le ciel du début de la page, avec trois satellites.",
+            "reads": "2,5046·10⁻¹⁰ − 6,9693·10⁻¹⁰ = −4,4647·10⁻¹⁰ ; le moins signifie que l’horloge en orbite va trop vite.",
+            "why": "Vérifie la formule d’Einstein exposée plus bas. Multiplié par 86 400 s, cela fait 38,6 millionièmes de seconde par jour. La page donne la part sans le moins."
+          },
+          "clock": {
+            "title": "L’horloge fausse, trouvée à la main",
+            "setting": "Satellites 1 et 2 à 40° à gauche et à droite, satellite 3 à la verticale. L’horloge du téléphone avance de 3 ms.",
+            "reads": "On mesure 22 964,27 km jusqu’aux satellites 1 et 2 et 21 090,38 km jusqu’au satellite 3. Donc K = 28 435,89 km, y = 6371 km et b = 3,000 ms.",
+            "why": "Vérifie la recherche pas à pas par une solution d’un seul coup. Déduit : à la verticale du téléphone, p₃ = a − y + c·b. En portant c·b dans l’équation du satellite 1, y² disparaît.",
+            "step": "La source donne les équations, pas leur solution. À la verticale du téléphone, p₃ = a − y + c·b ; en portant ce c·b dans l’équation du satellite 1, y² disparaît, et y et b se calculent directement."
+          },
+          "plane": {
+            "title": "Trois satellites : le lieu 2,6 fois plus flou",
+            "setting": "Satellites 1 et 2 à gauche et à droite à 30° de hauteur (48° au centre de la Terre), satellite 3 à la verticale.",
+            "reads": "Sur le côté, 1/(2·0,75) = 0,667, en hauteur 1,5/0,25 = 6 ; D = √6,667 = 2,58.",
+            "why": "Vérifie comment les erreurs de mesure se reportent sur le lieu. Déduit : la différence des erreurs des satellites 1 et 2 déplace le lieu sur le côté ; leur moyenne, comparée à l’erreur du satellite 3, le monte ou l’abaisse.",
+            "step": "La matrice de la source, ici à trois inconnues : côté, hauteur et horloge. De côté, il reste 1/(2·cos² 30°), en hauteur 1,5/(1 − sin 30°)² ; D est la racine de la somme."
+          },
+          "space": {
+            "title": "Quatre satellites dans l’espace",
+            "setting": "Un satellite à la verticale, trois autour à 30° de hauteur, à 120° les uns des autres. On dessine le cas plan, avec deux à 30° de hauteur.",
+            "reads": "Sur les côtés, deux directions ensemble, (4/3)/0,75 = 1,78, en hauteur (4/3)/0,25 = 5,33 ; D = √7,11 = 2,67.",
+            "why": "Vérifie le passage du plan à l’espace, avec quatre inconnues au lieu de trois. Déduit comme dans le cas plan.",
+            "step": "La même matrice de la source, à quatre inconnues. Trois satellites tout autour donnent de côté (4/3)/cos² 30° ; leur moyenne face à celui du haut, (4/3)/(1 − sin 30°)² ; D est la racine de la somme."
+          }
+        }
+      },
+      "symbols": {
+        "gps_c": "vitesse de la lumière, 299 792 458 m/s",
+        "gps_GM": "attraction de la Terre : constante de gravitation fois masse, 3,986·10¹⁴",
+        "gps_T": "durée d’un tour, un demi-jour sidéral, 43 082 s",
+        "gps_a": "distance du satellite au centre de la Terre, 26 562 km",
+        "gps_g": "part dont l’horloge du satellite va plus vite",
+        "gps_Phi": "attraction et rotation de la Terre au niveau de la mer, en énergie par kilogramme",
+        "gps_D": "combien de fois le lieu est plus flou qu’une distance",
+        "gps_b": "erreur de l’horloge du téléphone, positive si elle avance",
+        "gps_s": "chemin de la lumière",
+        "gps_t": "temps",
+        "gps_h": "hauteur au-dessus du sol",
+        "gps_R": "rayon de la Terre, 6371 km",
+        "gps_p1": "distance mesurée au satellite 1 et au satellite 2",
+        "gps_p3": "distance mesurée au satellite 3",
+        "gps_y": "distance du téléphone au centre de la Terre",
+        "gps_theta": "angle au centre de la Terre vers les satellites 1 et 2, 40°",
+        "gps_K": "abréviation où l’erreur d’horloge s’annule",
+        "gps_e": "hauteur des satellites latéraux au-dessus de l’horizon, 30°"
+      }
+    }
+  }
+}

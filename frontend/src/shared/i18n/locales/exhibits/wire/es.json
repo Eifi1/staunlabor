@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "wire": {
+      "at": {
+        "block": "Un bloque de hielo descansa sobre dos soportes y, encima, un lazo de alambre con un peso pesado. El alambre se hunde despacio en el hielo, atraviesa todo el bloque y sale por abajo, y el bloque queda de una pieza.",
+        "track": "Bajo el alambre el hielo se funde, porque la presión baja su punto de fusión. El agua rodea el alambre y se vuelve a congelar encima; solo queda una huella fina.",
+        "race": "Aquí cuelgan dos alambres uno junto a otro en el mismo bloque, igual de gruesos e igual de cargados, pero de distinto material. ¿Cuál pasa primero?"
+      },
+      "view_scene": "El bloque de hielo de lado, con dos alambres y sus pesos",
+      "view_chart": "Qué tan rápido se hunden los cinco alambres, comparados",
+      "view_cut": "Un alambre en corte: abajo el hielo se funde, arriba se congela, el calor lo atraviesa",
+      "play": {
+        "title": "Colgar los pesos y mirar",
+        "hint": "Elija los dos alambres y arranque: los pesos cuelgan y los alambres se hunden. El reloj corre a cámara rápida.",
+        "left": "Alambre izquierdo",
+        "right": "Alambre derecho",
+        "materials": {
+          "copper": "Cobre",
+          "aluminium": "Aluminio",
+          "steel": "Acero",
+          "stainless": "Acero inoxidable",
+          "nylon": "Nailon"
+        },
+        "diameter": "Diámetro de los alambres",
+        "diameter_hint": "Un alambre más fino aprieta más y el calor tiene un camino más corto: con la mitad de grosor se hunde cuatro veces más rápido. Las marcas: 0,45 mm como en Telford y Turner, 0,5 mm como en esta página.",
+        "load": "Peso en cada alambre",
+        "load_hint": "Con el doble de peso, el alambre se hunde el doble de rápido. La marca inferior es el salto a 1 bar de sobrepresión: por debajo, en las mediciones todos los alambres se hundieron mucho más despacio de lo calculado.",
+        "width": "Grosor del bloque",
+        "width_hint": "Esta es la longitud de cada alambre dentro del hielo; repartido en más longitud, el mismo peso aprieta menos. Las marcas: 1 cm como en Telford y Turner, 10 cm como en esta página. El bloque mide 10 cm de alto.",
+        "lapse": "Cámara rápida",
+        "lapse_60": "1 s = 1 min",
+        "lapse_600": "1 s = 10 min",
+        "lapse_3600": "1 s = 1 h",
+        "caption": "El bloque de hielo de lado, mirando a lo largo de los alambres: cada alambre es un punto, su lazo cuelga delante y detrás del bloque hasta el peso. Con trazos, sobre el alambre, la huella que se ha vuelto a congelar.",
+        "clock": "tras {{time}}",
+        "through": "atravesado tras {{time}}",
+        "whole": "El bloque queda entero.",
+        "minutes": "{{n}} min",
+        "hours": "{{n}} h",
+        "pressure": "Presión bajo el alambre",
+        "stress": "Sobrepresión en la base",
+        "drop": "Punto de fusión en la base",
+        "speed": "{{wire}}: velocidad",
+        "through_tile": "{{wire}}: a través del bloque",
+        "heat": "{{wire}}: flujo de calor",
+        "transition": "1 bar desde",
+        "status": {
+          "left_faster": "{{left}} a la izquierda pasa tras {{tl}}, {{right}} a la derecha tras {{tr}}: el alambre izquierdo se hunde {{ratio}} veces más rápido.",
+          "right_faster": "{{left}} a la izquierda pasa tras {{tl}}, {{right}} a la derecha tras {{tr}}: el alambre derecho se hunde {{ratio}} veces más rápido.",
+          "same": "Los dos alambres son iguales ({{left}}) e igual de rápidos: pasan tras {{tl}}.",
+          "fast": "En la base la sobrepresión supera 1 bar. En las mediciones, aquí los alambres poco conductores se hundieron más o menos tan rápido como lo calculado, pero los de cobre a veces solo a un octavo (Drake y Shreve, 1973).",
+          "slow": "En la base la sobrepresión queda por debajo de 1 bar. En las mediciones, aquí todos los alambres se hundieron mucho más despacio de lo calculado (Drake y Shreve, 1973)."
+        }
+      },
+      "chart": {
+        "caption": "Qué tan rápido se hunde cada uno de los cinco alambres con este diámetro, este peso y este bloque, según el cálculo, en milímetros por minuto (escala logarítmica). Los dos elegidos van en color; con trazos en el cobre, cuánto más lento puede ser medido: hasta un octavo.",
+        "axis": "mm por minuto"
+      },
+      "trick": {
+        "caption": "Un alambre en corte, muy ampliado. Abajo aprieta el hielo, que se funde; el agua lo rodea en una película fina y arriba se vuelve a congelar. El calor que se libera arriba baja por el alambre (flechas gruesas) y por el hielo de al lado (finas).",
+        "freezes": "se congela a +{{dt}} °C",
+        "melts": "se funde a −{{dt}} °C",
+        "water": "agua",
+        "heat": "calor"
+      },
+      "model": {
+        "intro": "El hielo es más ligero que el agua: al congelarse, el agua ocupa cerca de un 9 % más. Por eso, bajo presión, el hielo se funde ya por debajo de 0 °C: la presión lo empuja hacia el agua, más densa.",
+        "clapeyron": "Cuánto baja el punto de fusión por cada pascal de presión (Clausius-Clapeyron): la temperatura de fusión por la diferencia de los volúmenes específicos del agua y del hielo, dividida por el calor de fusión.",
+        "clapeyron_numbers": "Con agua de 999,84 kg/m³, hielo de 916,7 kg/m³ y un calor de fusión de 333,55 kJ/kg, son 0,0743 K por megapascal, 0,0074 K por bar. La curva de fusión de la IAPWS, ajustada a mediciones, tiene en su inicio la misma pendiente con una diferencia de 0,03 %.",
+        "stress_intro": "El alambre no aprieta igual en todas partes: en la base aprieta el hielo con más fuerza, en los flancos no más que el entorno, arriba lo descarga. Según Nye, la presión se reparte como el coseno del ángulo.",
+        "stress": "La presión alrededor del alambre, con el ángulo medido desde arriba. Su pico en la base es la carga por unidad de longitud repartida sobre medio perímetro del alambre; Drake y Shreve la llaman tensión motriz. El peso dividido por la sombra del alambre es mayor, en un factor π/2.",
+        "stress_numbers": "Con 5 kg en un alambre de 0,5 mm y un bloque de 10 cm de grosor, son 6,2 bar en la base; dividido por la sombra del alambre serían 9,8 bar.",
+        "drop": "Por eso, en la base el hielo se funde ΔT por debajo de su punto de fusión, y arriba el agua se congela otro tanto por encima.",
+        "drop_numbers": "A 6,2 bar son solo 0,046 K; entre la base y la parte de arriba del alambre hay 0,093 K.",
+        "heat_intro": "El calor: donde abajo se funde hielo, cada segundo hace falta el calor de fusión de una franja tan ancha como el alambre. Arriba, al congelarse, se libera exactamente lo mismo. Tiene que bajar por el diminuto salto de temperatura, a través del alambre y del hielo de al lado.",
+        "heat": "El calor que cada segundo debe ir de arriba abajo, y el salto de temperatura que necesita para ello. Para una película de agua fina, la conductividad térmica efectiva es la media de la del alambre y la del hielo (Nye 1967, tal como la escriben Meyer, Bellamy y Rempel 2024).",
+        "speed": "Ambas juntas dan la velocidad de Nye: crece con la conductividad térmica y con el peso, y baja con el cuadrado del diámetro.",
+        "speed_numbers": "El cobre, 401 W/(m·K), se hunde así 14,7 mm por minuto, y fluyen 3,7 W de arriba abajo. El aluminio logra 8,7 mm, el acero 2,0 mm, el acero inoxidable 0,60 mm y un hilo de nailon aún 0,09 mm por minuto; con él conduce casi solo el hielo, 2,22 W/(m·K).",
+        "measured": "Medido, es más complicado. En 1973 Drake y Shreve hicieron pasar alambres de cobre, cromel y nailon a través del hielo: con una tensión motriz de cerca de 1 bar las velocidades saltan, en el cobre sesenta veces. Por debajo, todos los alambres fueron mucho más lentos de lo calculado, porque se acumulan sustancias disueltas alrededor del alambre. Por encima, el cálculo acertó con los alambres poco conductores, y el cobre fue hasta ocho veces más lento. Con el alambre de esta página el salto llega a 0,80 kg.",
+        "cold": "¿Y por debajo de 0 °C? En 1963 Telford y Turner vieron que un alambre de acero seguía hundiéndose en hielo muy por debajo de su punto de fusión, solo que mucho más despacio: entre alambre e hielo queda una película de agua que fluye sin fusión por presión. Su alambre, de 0,45 mm, con 2,1 kg sobre 1 cm de hielo, apretaba con unas 45 atmósferas.",
+        "skating": "Al patinar, la presión de una cuchilla no alcanza ni de lejos para esta fusión; la regelación no explica por qué el hielo resbala (Wikipedia en inglés, «Regelation»)."
+      },
+      "computed": {
+        "system": "El modelo no necesita pasos de tiempo: mientras el peso y el hielo sigan iguales, el alambre se hunde de forma uniforme. Su profundidad crece linealmente con el tiempo hasta que sale por abajo.",
+        "motion": "La profundidad del alambre tras el tiempo t, y el tiempo a través del bloque de altura H.",
+        "solved": "Se calcula la fórmula cerrada de Nye; el navegador calcula las mismas líneas que el servidor y, en cada imagen, la profundidad a partir del reloj. El reloj corre a cámara rápida: un segundo por un minuto, diez minutos o una hora.",
+        "left_out": "Se omite: lo que Drake y Shreve midieron más allá de Nye (las sustancias disueltas que frenan cualquier alambre por debajo de 1 bar, el subenfriamiento y la inestabilidad del frente de congelación que frenan el cobre por encima, las burbujas en su huella); hielo por debajo de 0 °C, por el que un alambre se arrastra mucho más despacio; el calor del recinto que entra a lo largo del alambre; que el alambre se doble y si aguanta el peso; el tiempo hasta que se enfría un alambre tibio."
+      },
+      "sweet": {
+        "trick": "Fundir requiere calor, y bajo el alambre no hay ninguna llama. El calor viene de arriba, donde el agua se vuelve a congelar y libera exactamente el mismo calor. Tiene que atravesar el alambre hacia abajo, con un salto de temperatura de ni siquiera una décima de grado, y el cobre conduce el calor 28 veces mejor que el acero inoxidable.",
+        "numbers": "Con el hielo de al lado, que también conduce, el alambre de cobre de esta página se hunde 24 veces más rápido que el de acero inoxidable: 14,7 mm por minuto frente a 0,60 mm, 10 cm en 6,8 minutos en vez de 2,8 horas. Medido, el cobre puede ser hasta ocho veces más lento; incluso un octavo seguiría siendo tres veces más rápido que el acero inoxidable según el cálculo."
+      },
+      "symbols": {
+        "C": "pendiente de Clapeyron: cuánto baja el punto de fusión por pascal",
+        "Tm": "temperatura de fusión del hielo",
+        "rho_w": "densidad del agua a 0 °C",
+        "rho_i": "densidad del hielo a 0 °C",
+        "L": "calor de fusión",
+        "sigma": "presión del hielo sobre el alambre en el ángulo θ",
+        "sigma0": "presión en los flancos, la del entorno",
+        "tau": "sobrepresión en la base: la tensión motriz",
+        "theta": "ángulo, medido desde la parte de arriba del alambre",
+        "F": "peso en el alambre",
+        "r": "radio del alambre",
+        "d": "diámetro del alambre",
+        "ell": "grosor del bloque a lo largo del alambre",
+        "p": "peso dividido por la sombra del alambre",
+        "dT": "cuánto por debajo de su punto de fusión se funde el hielo en la base",
+        "P": "calor que fluye cada segundo de arriba abajo",
+        "v": "velocidad del alambre",
+        "k": "conductividad térmica efectiva",
+        "kD": "conductividad térmica del alambre",
+        "kE": "conductividad térmica del hielo",
+        "y": "profundidad del alambre en el bloque",
+        "t": "tiempo desde que se colgaron los pesos",
+        "H": "altura del bloque",
+        "tH": "tiempo a través del bloque"
+      }
+    },
+    "checks": {
+      "cases": {
+        "wire": {
+          "iapws": {
+            "title": "Bajo el alambre: 0,0464 K más bajo",
+            "setting": "El alambre de cobre de esta página, 0,5 mm, 5 kg, en el bloque de 10 cm: 6,243 bar de sobrepresión en la base.",
+            "reads": "IAPWS: la presión de fusión del hielo Ih es π = 1 + Σ aᵢ(1 − θ^bᵢ), con π = p/611,657 Pa y θ = T/273,16 K, con un 2 % de precisión. Meyer, Bellamy y Rempel: alrededor del alambre la tensión varía como f·cos θ/(πaℓ), y el cambio de temperatura para fundir y recongelar es ΔT = C₀·f/(πaℓ). Drake y Shreve: la tensión motriz es la fuerza por unidad de longitud dividida por medio perímetro.",
+            "why": "Comprueba la recta de la página contra la curva de fusión medida. A mano, con la ecuación de la IAPWS invertida: bajo 101 325 Pa y 6,243 bar más, el hielo se funde 0,04644 K más bajo que bajo el aire solo; la página calcula 0,04638 K, un 0,15 % menos."
+          },
+          "nye": {
+            "title": "Cobre según Nye: 0,2446 mm/s",
+            "setting": "El alambre de cobre de esta página: 0,5 mm, 5 kg, bloque de 10 cm.",
+            "reads": "Los datos se escalan con la velocidad de regelación de Nye, v·a/(2k·C₀) = f/(πaℓ·ρᵢ·ℒ), siendo la conductividad efectiva k la media de la del hielo y la del alambre, para películas de agua finas; C₀ = Tₘ(ρw − ρᵢ)/(ρᵢρw·ℒ). El cobre conduce 401 W/(m·K) a 0 °C, el hielo 2,22; el hielo tiene 0,9167 g/cm³ a 0 °C, el agua 0,99984 g/mL; fundir 1 kg de hielo requiere 333,55 kJ.",
+            "why": "Comprueba la velocidad de la página con la fórmula de Nye, a mano: 2 · 201,61 W/(m·K) · 7,428·10⁻⁸ K/Pa · 49,03 N / (π · (0,25 mm)² · 0,1 m · 916,7 kg/m³ · 333 550 J/kg) = 0,2446 mm/s, 14,7 mm por minuto."
+          },
+          "copper_steel": {
+            "title": "Cobre frente a acero inoxidable: 24,26 veces",
+            "setting": "A la izquierda cobre, a la derecha acero inoxidable, lo demás igual.",
+            "reads": "La regelación funciona mejor con materiales de alta conductividad térmica como el cobre, porque el calor de fusión tiene que ir de arriba abajo. El cobre conduce 401 W/(m·K), el acero inoxidable (tipo 304) 14,4, el hielo 2,22.",
+            "why": "Comprueba la razón de las dos velocidades: (401 + 2,22)/(14,4 + 2,22) = 24,26.",
+            "step": "Ninguna fuente da la razón. En la fórmula de Nye todo es igual para los dos alambres salvo la conductividad efectiva k = (k_alambre + k_hielo)/2; por eso las velocidades son como k_alambre + k_hielo."
+          },
+          "telford": {
+            "title": "Telford y Turner: unas 45 atmósferas",
+            "setting": "Un alambre de acero de 0,45 mm con 2,1 kg en un bloque de 1 cm, como el de Telford y Turner.",
+            "reads": "Un alambre de acero de 0,045 cm de diámetro, una carga de 2,1 kg, un bloque de 1,0 cm de grosor medio: la presión bajo el área proyectada del alambre era de unas 45 atmósferas. Gilpin: la presión sobre la sección del alambre, P = F/(2Rl).",
+            "why": "Comprueba la presión de la página con la medición: 2,1 kg · 9,80665 m/s² / (0,045 cm · 1,0 cm) = 4,58 MPa, 45,2 atm; la fuente dice «unas 45», con precisión de una atmósfera."
+          },
+          "transition": {
+            "title": "El salto a 1 bar: 0,801 kg",
+            "setting": "El alambre de esta página, 0,5 mm en 10 cm de hielo, con el peso con que la tensión motriz es 1 bar.",
+            "reads": "El cálculo simple predice velocidades proporcionales a la tensión motriz, la fuerza por unidad de longitud dividida por medio perímetro. Medidas, las velocidades saltan a cerca de 1 bar (10⁵ Pa), seis veces en el nailon, sesenta en el cobre.",
+            "why": "Comprueba desde qué peso la página calcula por encima del salto: 10⁵ Pa · π · 0,25 mm · 0,1 m / 9,80665 m/s² = 0,801 kg."
+          }
+        }
+      },
+      "symbols": {
+        "wire_pmelt": "presión de fusión",
+        "wire_triple": "presión y temperatura del punto triple",
+        "wire_ab": "coeficientes de la ecuación de la IAPWS",
+        "wire_T": "temperatura de fusión",
+        "wire_dT": "cuánto más bajo se funde el hielo en la base",
+        "wire_p0": "presión del aire",
+        "wire_tau": "tensión motriz",
+        "wire_v": "velocidad del alambre",
+        "wire_k": "conductividad térmica efectiva",
+        "wire_kci": "conductividad térmica del alambre y del hielo",
+        "wire_C0": "pendiente de Clapeyron",
+        "wire_f": "carga en el alambre",
+        "wire_a": "radio del alambre",
+        "wire_ell": "longitud del alambre en el hielo",
+        "wire_rho": "densidad del hielo y del agua",
+        "wire_L": "calor de fusión",
+        "wire_Tm": "temperatura de fusión",
+        "wire_v12": "velocidades de los dos alambres",
+        "wire_k12": "conductividad térmica de los dos alambres",
+        "wire_ki": "conductividad térmica del hielo",
+        "wire_P": "presión sobre la sección del alambre",
+        "wire_F": "carga en el alambre",
+        "wire_R": "radio del alambre",
+        "wire_m": "masa con la que la tensión motriz es 1 bar"
+      }
+    }
+  }
+}

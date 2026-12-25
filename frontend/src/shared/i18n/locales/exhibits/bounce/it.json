@@ -1,0 +1,136 @@
+{
+  "experiments": {
+    "bounce": {
+      "at": {
+        "plate": "Sopra una piastra dura pendono una sfera d’acciaio e una pallina da ping-pong. Lasciate cadere, risalgono, ogni volta un po’ meno in alto.",
+        "rhythm": "Lo si sente dai clic: i colpi arrivano sempre più rapidi, finché si fondono in un ronzio e tacciono.",
+        "steel": "La sfera d’acciaio ticchetta molto più a lungo della pallina da ping-pong."
+      },
+      "view": "La piastra con sopra la sfera d’acciaio e la pallina da ping-pong",
+      "strip": "Ogni colpo delle due palle su un asse del tempo",
+      "short": {
+        "steel": "Sfera d’acciaio",
+        "tennis": "Pallina da ping-pong"
+      },
+      "play": {
+        "title": "Lasciarle cadere",
+        "hint": "Le due palle pendono sopra la piastra. Le lasci andare e ascolti: con il suono acceso, ogni colpo fa clic. Sotto, ogni colpo su un asse del tempo.",
+        "drop": "Lasciare",
+        "top": "Sollevarle di nuovo",
+        "sound_hint": "Un clic a ogni colpo, forte quanto il colpo. Muto finché non lo accende.",
+        "waiting": "Le palle pendono sopra la piastra e aspettano.",
+        "caption": "Le palle in grandezza reale sopra la piastra, da {{height}} cm; sotto, ogni colpo sull’asse del tempo, finché entrambe sono ferme.",
+        "time": "Tempo",
+        "strikes": "Colpi: {{ball}}"
+      },
+      "change": {
+        "title": "Una palla sua",
+        "hint": "Scelga una palla, cambi il suo coefficiente di restituzione e l’altezza di caduta. L’altezza vale anche per le due palle sopra.",
+        "kind": "Palla",
+        "restitution": "Coefficiente di restituzione",
+        "restitution_hint": "La parte della velocità che un colpo restituisce.",
+        "height": "Altezza di caduta",
+        "height_hint": "A che altezza sopra la piastra si lascia andare la palla.",
+        "status": "La sua palla si ferma dopo {{time}} s; {{count}} dei suoi rimbalzi durano più di un centesimo di secondo."
+      },
+      "figures": {
+        "still": "Finché è ferma",
+        "counted": "Rimbalzi oltre 0,01 s",
+        "apex": "Primo rimbalzo, altezza",
+        "flight": "Primo rimbalzo, durata",
+        "rhythm": "Secondo rimbalzo sul primo",
+        "terminal": "Velocità limite in aria"
+      },
+      "chart": {
+        "height": "Altezza",
+        "time": "Tempo",
+        "still": "Finché è ferma",
+        "restitution": "Coefficiente di restituzione",
+        "still_hint": "Quanto rimbalzano le due palle, secondo il loro coefficiente di restituzione, dall’altezza scelta; tratteggiato, senz’aria. Vicino a 1 il tempo cresce senza limite.",
+        "no_air": "senz’aria"
+      },
+      "model": {
+        "intro": "A ogni colpo la palla perde una parte fissa della sua velocità: lei e la piastra si deformano un poco, e il moto diventa calore e suono. Ciò che resta lo dice il coefficiente di restituzione.",
+        "bounce": "Un colpo restituisce la parte e della velocità; perciò la palla risale a e² dell’altezza precedente.",
+        "series": "Senz’aria ogni rimbalzo dura e volte il precedente.",
+        "sum": "La durata di tutti i rimbalzi insieme è una serie geometrica: infiniti termini, ma una somma finita.",
+        "air": "L’aria frena con il quadrato della velocità. Per la pesante sfera d’acciaio è quasi niente, per la leggera pallina da ping-pong si nota."
+      },
+      "symbols": {
+        "e": "coefficiente di restituzione",
+        "v": "velocità al colpo",
+        "h": "altezza dell’n-esimo rimbalzo",
+        "tn": "durata dell’n-esimo rimbalzo",
+        "still": "tempo finché la palla è ferma",
+        "t0": "durata della caduta fino al primo colpo",
+        "m": "massa della palla",
+        "g": "accelerazione di gravità",
+        "rho": "densità dell’aria",
+        "cd": "coefficiente di resistenza di una sfera",
+        "a": "sezione della palla",
+        "vt": "velocità limite in aria"
+      },
+      "sweet": {
+        "zeno": "Il trucco: i rimbalzi diventano non solo più bassi, ma anche più brevi, ognuno della stessa parte. Così infiniti rimbalzi stanno in un tempo finito, come nel paradosso di Zenone di Achille e la tartaruga.",
+        "steel": "Da 30 cm la sfera d’acciaio, coefficiente 0,95, si ferma dopo 9,6 s, con 75 rimbalzi più lunghi di un centesimo di secondo; la pallina da ping-pong, 0,92, dopo 5,2 s, con 44. La piccola differenza di coefficiente conta molto, perché il tempo cresce con 1/(1 − e).",
+        "rhythm": "Il coefficiente si può sentire nel ritmo: il secondo rimbalzo della sfera d’acciaio dura 0,95 volte il primo, esattamente il suo coefficiente. Per la pallina da ping-pong è 0,89 invece di 0,92, perché la frena anche l’aria, che la regge del tutto già a 8,6 m/s; la sfera d’acciaio solo a 60 m/s.",
+        "rules": "Le regole del tennistavolo esigono che una pallina lasciata cadere da 305 mm su un blocco d’acciaio rimbalzi tra 240 e 265 mm. Con un coefficiente di 0,92 e l’aria, questa rimbalza a 240 mm, al limite inferiore."
+      },
+      "computed": {
+        "system": "Tra due colpi la palla vola in verticale, solo con il suo peso e la resistenza dell’aria. Per questo c’è una soluzione esatta: in salita con la tangente, in discesa con la tangente iperbolica. La pagina calcola volo dopo volo; quando i voli durano meno di un decimo di millisecondo, il resto della serie si somma in forma chiusa, dove l’aria non conta più da tempo.",
+        "exact": "Lanciata in alto a v₀: la velocità e l’altezza della cima; in discesa, la velocità dopo un tempo t di caduta.",
+        "v0": "velocità dopo il colpo",
+        "top": "altezza della cima",
+        "check": "I test della pagina confrontano ogni volo con l’equazione del moto con l’aria calcolata passo per passo (Runge-Kutta), e la somma, per una palla che l’aria tocca appena, con la serie geometrica √(2h/g)·(1 + e)/(1 − e). Il calcolo avviene nel suo browser, con le stesse formule del motore di calcolo della pagina.",
+        "left_out": "Tralasciato: che il coefficiente di restituzione dipende dalla velocità (qui è fisso); il tempo che la palla passa sulla piastra a ogni colpo, meno di un decimillesimo di secondo, che nella realtà chiude la serie con un ronzio prima della sua somma; la rotazione; il cedere della piastra. I valori: una sfera d’acciaio di 20 mm (33 g) con coefficiente 0,95 su acciaio temprato, un’ipotesi; una pallina da ping-pong regolamentare (2,7 g, 40 mm) con 0,92."
+      }
+    },
+    "checks": {
+      "cases": {
+        "bounce": {
+          "landing": {
+            "title": "La caduta nell'aria",
+            "setting": "La pallina da ping-pong (2,7 g, Ø 40 mm) da 30 cm; il tempo fino al primo colpo.",
+            "reads": "L'aria frena con il quadrato della velocità. Perciò la pallina cade di (v∞²/g)·ln cosh(gt/v∞) e si avvicina alla sua velocità limite v∞, dove l'aria frena tanto quanto tira il peso.",
+            "why": "Verifica la caduta nell'aria e la velocità limite della pallina leggera: 0,24898 s. La pagina risolve lo stesso moto in un'altra forma; i due coincidono a meno di 10⁻¹⁵."
+          },
+          "apex": {
+            "title": "La prima risalita",
+            "setting": "Come sopra, e = 0,92; l'altezza dopo il primo colpo.",
+            "reads": "La pallina rimbalza con e volte la velocità con cui è arrivata e sale, contro il peso e l'aria, fino a (v∞²/2g)·ln(1 + u²/v∞²).",
+            "why": "Verifica il colpo e la risalita nell'aria: 23,66 cm, il numero che la pagina mostra come altezza del primo rimbalzo.",
+            "step": "La prima fonte dà la velocità al colpo a partire dal tempo di caduta, la seconda che la pallina ne riceve indietro e, la terza l'altezza di un lancio verticale con resistenza dell'aria; lì μ = g/v∞²."
+          },
+          "flight": {
+            "title": "Il primo volo",
+            "setting": "Come sopra, e = 0,92; il tempo dal primo al secondo colpo.",
+            "reads": "In salita peso e aria frenano insieme, in discesa agiscono l'uno contro l'altra. Il tempo di salita e quello di discesa formano insieme il volo.",
+            "why": "Verifica il tempo che la pagina mostra come durata del primo rimbalzo: 0,4394 s.",
+            "step": "La prima fonte dà la velocità al colpo, la seconda che la pallina ne riceve indietro e. La terza dà il tempo di salita, t_f·arctan(u/v∞), e l'altezza; in discesa, secondo essa, la pallina cade di ln cosh(t/t_f)/μ, finché non ha percorso tutta l'altezza."
+          },
+          "still": {
+            "title": "Infiniti rimbalzi, un tempo finito",
+            "setting": "La sfera d'acciaio con e = 0,5 da 5 cm: così lenta che l'aria la frena appena.",
+            "reads": "Ogni volo dura e volte il precedente. Infiniti voli si sommano, come una serie geometrica, in un tempo finito: √(2h/g)·(1 + e)/(1 − e).",
+            "why": "Verifica la serie della pagina, che somma in forma chiusa i suoi ultimi rimbalzi, i più brevi: 0,3029 s. L'aria, che la formula tralascia, conta per 6 · 10⁻⁵.",
+            "step": "La prima fonte dà il tempo di caduta, √(2h/g), e la velocità in basso, √(2gh); la seconda che ogni volo dura e volte il precedente. Il primo dura 2e·√(2gh)/g; la serie geometrica li somma tutti in 2e·√(2h/g)/(1 − e), a cui si aggiunge la caduta."
+          }
+        }
+      },
+      "symbols": {
+        "v_inf": "velocità limite: quella in cui l'aria frena tanto quanto tira il peso",
+        "e_rest": "la parte della velocità che un colpo restituisce",
+        "u_up": "la velocità dopo il primo colpo",
+        "y_peak": "l'altezza della prima risalita",
+        "h_drop": "l'altezza da cui cade la palla",
+        "rho_air": "la densità dell'aria",
+        "c_drag": "il coefficiente di resistenza di una sfera liscia, 0,47",
+        "A_cross": "la sezione della palla",
+        "t_land": "il tempo fino al primo colpo",
+        "T_flight": "la durata del primo volo",
+        "t_f": "la costante di tempo dell'aria, v∞/g",
+        "T_still": "il tempo finché la palla è ferma"
+      }
+    }
+  }
+}

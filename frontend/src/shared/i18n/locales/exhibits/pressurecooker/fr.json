@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "pressurecooker": {
+      "at": {
+        "pots": "Deux casseroles sur le feu, avec des cubes de pomme de terre de même taille. L’une est ouverte. Sur l’autre, le couvercle est verrouillé, et une soupape ne laisse sortir la vapeur que si elle pousse assez fort : un autocuiseur.",
+        "play": "Réglez la surpression que retient la soupape, la taille des cubes et l’altitude de la cuisine. Laissez ensuite cuire les deux casseroles et regardez dans les cubes coupés."
+      },
+      "view_pots": "Une casserole ouverte et une verrouillée, chacune avec un cube de pomme de terre coupé",
+      "view_times": "Temps de cuisson selon la surpression dans la casserole",
+      "view_pieces": "De combien la casserole verrouillée est prête plus tôt, selon la taille des cubes",
+      "pots": {
+        "open": "Casserole ouverte",
+        "locked": "Casserole verrouillée",
+        "soft": "{{share}} % tendre",
+        "done": "{{share}} % tendre : cuit"
+      },
+      "play": {
+        "title": "Deux casseroles sur le feu",
+        "hint": "Le film dure dix secondes, jusqu’à ce que la casserole ouverte soit prête elle aussi. Avant le départ et après chaque changement, l’image montre le moment où la casserole verrouillée est prête.",
+        "sea": "Au bord de la mer",
+        "summit": "Mont Blanc",
+        "valve": "Surpression à la soupape",
+        "valve_hint": "De combien la vapeur pousse plus fort que l’air du dehors avant que la soupape ne s’ouvre. Les repères : 0,8 et 1 bar, entre lesquels travaillent la plupart des autocuiseurs.",
+        "edge": "Arête des cubes",
+        "edge_hint": "Deux fois plus épais signifie : la chaleur met quatre fois plus de temps jusqu’au milieu.",
+        "height": "Altitude de la cuisine",
+        "height_hint": "Au-dessus de la mer. Plus on monte, plus l’air est ténu. Les repères : Zurich et Saint-Moritz.",
+        "locked_water": "Eau, casserole verrouillée",
+        "open_water": "Eau, casserole ouverte",
+        "locked_done": "Cuit, casserole verrouillée, après",
+        "open_done": "Cuit, casserole ouverte, après",
+        "sooner": "Prêt plus tôt, d’un facteur",
+        "chemistry": "Ramollit plus vite, sans le trajet de la chaleur",
+        "caption": "Dans chaque casserole, un cube coupé par le milieu : la couleur montre où il est chaud et combien. À l’anneau, on compte le ramollissement ; au trait de la barre, le cube est cuit. Les grands cubes sont dessinés plus grands, mais pas à l’échelle.",
+        "status": {
+          "sooner": "Dans la casserole verrouillée, l’eau est à {{locked}} au lieu de {{open}} °C. Dans ce modèle, les cubes y sont cuits après {{quick}} au lieu de {{slow}} min : {{times}} fois plus vite.",
+          "same": "La soupape ne retient rien : dans les deux casseroles, l’eau bout à {{open}} °C, et dans ce modèle les cubes sont cuits après {{slow}} min.",
+          "cool": "Mais attention : dans une eau à 85 °C ou moins, les cubes mesurés n’étaient pas assez tendres, même après plus de 40 min."
+        }
+      },
+      "times": {
+        "up": "Temps en min",
+        "along": "Surpression en bar",
+        "caption": "Temps, dans ce modèle, jusqu’à ce que les cubes soient cuits. Trait plein : avec le trajet de la chaleur dans le cube. Tirets : si tout le cube était aussitôt aussi chaud que l’eau. Point : votre réglage."
+      },
+      "pieces": {
+        "up": "prêt plus tôt, d’un facteur",
+        "along": "Arête en cm",
+        "caption": "Au niveau de la mer avec 1 bar de surpression, dans ce modèle : de combien la casserole verrouillée est prête plus tôt. Tirets : de combien le ramollissement seul va plus vite."
+      },
+      "model": {
+        "intro": "L’eau bout dès que sa vapeur pousse aussi fort que ce qui pèse sur elle. Dans la casserole ouverte, c’est l’air. Dans la casserole verrouillée, la vapeur reste dedans et la pression monte ; l’eau devient plus chaude avant de bouillir. Ce n’est qu’en soulevant le poids de la soupape que la vapeur s’échappe. C’est ainsi que la pression cesse de monter.",
+        "water": "Sur l’eau pèsent l’air et la surpression que retient la soupape. L’équation de Clausius-Clapeyron dit à quelle température T l’eau bout sous la pression p : plus il y a de pression, plus c’est chaud.",
+        "water_numbers": "Au niveau de la mer avec 1 bar de surpression, cela fait 2,01 bar et 120,6 °C. L’équation suppose qu’évaporer coûte la même énergie à toute température. Ici, elle s’écarte partout de moins de 0,4 °C des tables de vapeur.",
+        "rate": "Voici à quelle vitesse la pomme de terre perd la dureté qu’elle peut encore perdre. Midori Kasai et Atsuko Shimada l’ont mesuré en 1985 sur des cubes dans une eau allant jusqu’à 99,5 °C.",
+        "rate_numbers": "De 100 à 110 °C, cela va 3,4 fois plus vite. Si tout le cube était aussitôt aussi chaud que l’eau, il serait cuit après 5,5 min à 100 °C et après 0,48 min à 120,6 °C.",
+        "sum": "Mais le cube ne chauffe que peu à peu. Chaque instant compte autant que les choses avancent à sa température. Quand x = 0,9 est atteint, le cube passe pour cuit ; c’est ainsi qu’ont jugé les goûteurs de l’étude.",
+        "beyond": "Tout ce qui dépasse 99,5 °C est cette loi prolongée. Une seconde mesure, de 1992, va jusqu’à 105 °C et monte plus raide : avec ses 160 kJ/mol, le ramollissement à 120,6 °C irait environ 15 fois plus vite qu’à 100 °C, au lieu de 11,5 fois.",
+        "cool": "Vers le bas, la loi est plutôt trop aimable. Dans une eau à 85 °C ou moins, des cubes de 1 cm n’étaient pas assez tendres, même après plus de 40 min. Les 51 min que donne le modèle pour des cubes de 2 cm au mont Blanc sont donc à lire avec prudence.",
+        "to_egg": "La même chose avec un œuf, sans couvercle mais en montagne :",
+        "to_geyser": "Où l’eau sous pression dépasse 100 °C dans la nature :",
+        "to_glowstick": "Que la chaleur accélère une réaction, on le voit aussi ici :"
+      },
+      "computed": {
+        "system": "Le cube entre à 20 °C dans l’eau chaude, et ses faces sont aussitôt aussi chaudes que l’eau. Pour la chaleur qui entre de tous les côtés, l’équation de la chaleur a une solution en produit : une série pour chaque direction.",
+        "series": "La température dans le cube après le temps t ; X, Y et Z se comptent depuis le milieu. Chaque terme de la série est une onde qui s’éteint d’elle-même, les courtes d’abord.",
+        "place": "Le cube ramollit plus tôt dehors que dedans. Kasai et Shimada ont trouvé un endroit qui peut représenter le cube entier : à 0,55 du chemin du milieu à une face. C’est là que la page additionne le ramollissement par petits pas. Pour les cinq cubes de l’étude, de 1 à 4,6 cm, elle trouve des temps plus courts de 4 à 5 %.",
+        "left_out": "Laissés de côté : les minutes jusqu’à ce que la casserole soit sous pression et jusqu’à ce qu’elle soit rouverte ; le fait que des pommes de terre froides refroidissent l’eau ; la vapeur au lieu de l’eau autour des aliments ; peau, variété et forme ; vitamines et goût. Ceci n’est pas un guide de cuisine."
+      },
+      "sweet": {
+        "trick": "Un autocuiseur cuit plus vite parce que son eau devient plus chaude. La soupape retient la vapeur, la pression monte, et avec 1 bar de surpression l’eau ne bout que vers 120 °C. À cette chaleur, la pomme de terre ramollit 11,5 fois plus vite dans ce modèle. Pourtant elle n’est pas prête 11,5 fois plus tôt : la chaleur doit d’abord y entrer, et la pression ne raccourcit pas ce trajet.",
+        "pieces": "Dans ce modèle, des cubes de 0,5 cm sont cuits 7,3 fois plus vite, des cubes de 5 cm seulement 1,6 fois. Ce qu’on dit d’ordinaire, un tiers du temps, vaut ici pour des cubes de 1,4 cm.",
+        "mountain": "Au mont Blanc, l’eau de la casserole ouverte bout dès 83,6 °C. Dans la casserole verrouillée, elle atteint 112,6 °C, et des cubes de 2 cm sont cuits, dans ce modèle, après 5,6 au lieu de 51 min. Là-haut, on n’arrive pas aux 120 °C du bord de mer : la soupape travaille contre l’air du dehors, et il est plus ténu."
+      },
+      "symbols": {
+        "p": "pression sur l’eau",
+        "pa": "pression de l’air",
+        "dp": "surpression que retient la soupape",
+        "p0": "pression de l’air au niveau de la mer, 101 325",
+        "T": "température à laquelle l’eau bout",
+        "T0": "température d’ébullition au niveau de la mer, 373,15",
+        "L": "énergie pour évaporer une mole d’eau, 40 660",
+        "R": "constante des gaz, 8,314",
+        "k": "vitesse à laquelle la pomme de terre ramollit",
+        "Tp": "température dans la pomme de terre",
+        "x": "part déjà tendre",
+        "t": "temps dans l’eau chaude",
+        "Tt": "température dans la pomme de terre au temps t′",
+        "Tw": "température de l’eau",
+        "Ts": "température au début, 20",
+        "u": "ce qui reste de l’écart avec l’eau, pour une direction",
+        "X": "distance au milieu, dans chacune des trois directions",
+        "A": "demi-arête",
+        "a": "diffusivité thermique de la pomme de terre, 0,09",
+        "n": "numéro du terme",
+        "mu": "nombre propre au terme n"
+      }
+    },
+    "checks": {
+      "cases": {
+        "pressurecooker": {
+          "locked": {
+            "title": "L’eau sous 2 bar : 120,4 °C",
+            "setting": "Soupape à 1 bar, au niveau de la mer.",
+            "reads": "Tables de vapeur (IAPWS, 1992, chez Wikipédia) : la pression de la vapeur sur l’eau à chaque température. Wikipédia, « Pressure cooking » : avec 1 bar de surpression, environ 120 °C.",
+            "why": "Vérifie où l’eau bout dans la casserole verrouillée. La page calcule avec une énergie de vaporisation fixe et trouve 120,6 °C."
+          },
+          "summit": {
+            "title": "Bouillir au mont Blanc : 83,9 °C",
+            "setting": "Casserole ouverte, à 4805,59 m.",
+            "reads": "La formule barométrique donne la pression de l’air au sommet, 55 438 Pa ; les tables de vapeur disent où l’eau bout sous elle.",
+            "why": "Vérifie l’air et l’ébullition en altitude. La page trouve 83,6 °C ; l’écart vient de l’énergie de vaporisation fixe."
+          },
+          "above": {
+            "title": "La casserole verrouillée au mont Blanc : 112,4 °C",
+            "setting": "Soupape à 1 bar, à 4805,59 m.",
+            "reads": "Wikipédia, « Pressure cooking » : le régulateur travaille contre l’air du dehors, la pression dans la casserole est donc plus basse en altitude. S’y ajoutent les tables de vapeur.",
+            "why": "Vérifie que la surpression s’ajoute à l’air ténu et non à la pression du bord de mer. La page trouve 112,6 °C.",
+            "step": "L’air au sommet, 55 438 Pa, et 1 bar de plus font 155 438 Pa. Dans les tables de vapeur, 112,4 °C y correspondent."
+          },
+          "chemistry": {
+            "title": "Ramollir à 120,6 au lieu de 100 °C : 11,5 fois plus vite",
+            "setting": "Soupape à 1 bar, au niveau de la mer.",
+            "reads": "Kasai et Shimada 1985 : k = 7,49 · 10¹⁹ · e^(−17 400/T), mesuré de 80 à 99,5 °C.",
+            "why": "Vérifie ce que fait la chaleur seule. Au-dessus de 99,5 °C, la loi est prolongée, pas mesurée.",
+            "step": "Dans le rapport de deux valeurs, le nombre devant l’exponentielle disparaît. 1/373,15 − 1/393,78 = 0,0001404, fois 17 400 font 2,443, et e^2,443 = 11,5."
+          },
+          "cube": {
+            "title": "Un cube de 3 cm à 99,5 °C : 17,0 min",
+            "setting": "Casserole ouverte à 148 m, où l’eau bout ici à 99,5 °C ; cubes de 3 cm.",
+            "reads": "Kasai et Shimada 1985, tableau 1 : meilleur temps de cuisson calculé, 17,0 min ; les goûteurs lui ont donné 3,1 points, et 3 veut dire cuit à point.",
+            "why": "Vérifie l’ensemble : chaleur, ramollissement et l’endroit qui représente le cube. La page trouve 16,2 min, 4,4 % de moins que l’étude, qui calculait avec dix points du cube et la méthode des trapèzes."
+          },
+          "steps": {
+            "title": "Un cube de 2 cm sous pression, calculé autrement : 4,49 min",
+            "setting": "Soupape à 1 bar, au niveau de la mer, cubes de 2 cm.",
+            "reads": "Kasai et Shimada 1985 : conduction de la chaleur avec 0,09 cm²/min, la loi du ramollissement et l’endroit à 0,55.",
+            "why": "Vérifie la série de la page et son addition. Ici, les deux sont résolues d’une autre façon.",
+            "step": "L’équation de la chaleur a une seconde solution, faite de fonctions d’erreur. Avec elle, on additionne le ramollissement par pas de 0,001 min jusqu’à 0,9 : après 4,494 min."
+          }
+        }
+      },
+      "symbols": {
+        "pressurecooker_pc": "pression critique de l’eau, 22 064 000",
+        "pressurecooker_Tc": "température critique de l’eau, 647,096",
+        "pressurecooker_tau": "distance à la température critique",
+        "pressurecooker_f": "de combien le ramollissement va plus vite",
+        "pressurecooker_T1": "eau dans la casserole verrouillée",
+        "pressurecooker_p": "pression sur l’eau",
+        "pressurecooker_T": "température à laquelle l’eau bout",
+        "pressurecooker_T0": "température d’ébullition au niveau de la mer, 373,15",
+        "pressurecooker_x": "part déjà tendre",
+        "pressurecooker_t": "temps dans l’eau chaude",
+        "pressurecooker_Tt": "température dans la pomme de terre au temps t′",
+        "pressurecooker_Tp": "température dans la pomme de terre",
+        "pressurecooker_Tw": "température de l’eau",
+        "pressurecooker_Ts": "température au début, 20",
+        "pressurecooker_u": "ce qui reste de l’écart avec l’eau, pour une direction",
+        "pressurecooker_X": "distance au milieu, dans chacune des trois directions",
+        "pressurecooker_A": "demi-arête",
+        "pressurecooker_a": "diffusivité thermique de la pomme de terre, 0,09",
+        "pressurecooker_n": "numéro du terme"
+      }
+    }
+  }
+}

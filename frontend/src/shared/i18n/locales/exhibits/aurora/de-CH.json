@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "aurora": {
+      "at": {
+        "look": "Links steht ein Polarlicht nach der Höhe, von 90 bis 400 km. Elektronen fallen von oben in die Luft und regen sie zum Leuchten an. Unten ist der Vorhang grün, oben rot. Beide Farben kommen vom selben Stoff: von einzelnen Sauerstoffatomen.",
+        "why": "Ein angeregtes Sauerstoffatom leuchtet nicht sofort. Bis zum grünen Licht wartet es im Mittel eine Dreiviertelsekunde, bis zum roten über zwei Minuten. Nimmt ihm vorher ein Stoss die Energie, bleibt es dunkel. Dem grünen Zustand schaden die meisten Stösse nicht, dem roten viel eher. Unten ist die Luft so dicht, dass der rote Zustand fast nie bis zum Leuchten durchhält. Darum bleibt dort nur das Grün.",
+        "stop": "Verschieben Sie die Höhe und sehen Sie rechts nach, wie viele von hundert Atomen zum Leuchten kommen. Stoppen Sie dann die Elektronen: Welche Farbe erlischt zuerst?"
+      },
+      "view_scene": "Ein Polarlicht nach der Höhe, unten grün und oben rot, daneben je hundert angeregte Sauerstoffatome, gefüllt jene, die leuchten",
+      "view_chart": "Von hundert angeregten Atomen leuchten so viele, nach der Höhe: Grün fast überall die meisten, Rot erst weit oben",
+      "scene": {
+        "height": "Höhe {{km}} km",
+        "green": "grün leuchten: {{n}} von 100",
+        "red": "rot leuchten: {{n}} von 100"
+      },
+      "chart": {
+        "green": "grün",
+        "red": "rot, die Hälfte ab {{km}} km",
+        "axis_share": "von 100 angeregten Atomen leuchten",
+        "axis_height": "Höhe in km",
+        "caption": "Durchgezogen das Grün, gestrichelt das Rot. Der Punkt steht, wo die Hälfte der roten Atome leuchtet, bevor ein Stoss ihr die Energie nimmt."
+      },
+      "sweet": {
+        "trick": "Die Farbe verrät, wie viel Ruhe ein Atom hatte. In 110 km Höhe trifft im Mittel nach 30 s ein Teilchen, das dem grünen Zustand die Energie nimmt. Da hat das Atom längst geleuchtet. Dem roten Zustand nimmt sie schon nach 16 Tausendstelsekunden ein Treffer: Von zehntausend Atomen leuchtet etwa eines. In 300 km Höhe dauert es bis dahin 167 s, und mehr als die Hälfte leuchtet rot.",
+        "height": "Deshalb zählt für die Farbe nur die Höhe. In diesem Modell überwiegt ab 218 km das Rot, gleich welche Elektronen kommen. Die Zahl hängt an einer Annahme, die im Hintergrund steht. Die Elektronen entscheiden, in welcher Höhe es leuchtet: Schnelle dringen tief ein und machen das Licht grün, langsame bleiben oben und machen es rot."
+      },
+      "model": {
+        "intro": "Ein angeregtes Atom hat zwei Auswege: Es leuchtet, oder ein Stoss nimmt ihm die Energie. Was öfter geschieht, gewinnt.",
+        "share": "Der Anteil P der Atome, die leuchten, ist die Rate des Leuchtens geteilt durch die Summe beider Raten. Für das Grün ist A = 1.34 pro Sekunde, für das Rot 0.0075.",
+        "loss": "Die Verluste sind für jedes Gas die Zahl seiner Teilchen mal eine gemessene oder berechnete Zahl k. Dem Rot nehmen vor allem die Stickstoffmoleküle die Energie. Dem Grün schaden sie kaum; ihm nehmen Sauerstoffatome und -moleküle die Energie, und selbst die selten.",
+        "numbers": "Nach den Raten des NIST wartet der rote Zustand 134 s, rund 180-mal so lange wie der grüne. Andere Quellen nennen für Rot 100 oder 107 s.",
+        "energy": "Wie tief die Elektronen kommen, sagt eine Näherung von Fang und anderen (2010): Aus der Energie E und der Luftmasse über einer Höhe folgt, wie viele Ionenpaare dort auf jeden Kilometer entstehen. Je mehr Energie, desto tiefer. Elektronen von 1 keV machen das Grün hier in 156 km am hellsten, solche von 5 keV in 114 km und solche von 20 keV in 99 km.",
+        "light": "Rot leuchtet Sauerstoff, den ein Elektron selbst angeregt hat. Das Grün nimmt einen Umweg: Ein Elektron regt ein Stickstoffmolekül an, und dieses gibt die Energie an ein Sauerstoffatom weiter. W ist der Anteil, bei dem das gelingt.",
+        "assumed": "Zwei Annahmen haben keine Quelle: Stickstoff und Sauerstoff nehmen die Energie nach ihrem Anteil an der Luftmasse auf, und auf jedes Ionenpaar kommt ein angeregtes Teilchen. Darum sind die Höhen der Farben verlässlicher als ihr Helligkeitsverhältnis. Dass 0.2-keV-Elektronen hier neunmal so viele rote wie grüne Photonen machen, gilt nur mit diesen Annahmen.",
+        "edge": "Warum hört das Grün unten auf? Ein Artikel des U.S. National Park Service nennt die Stösse, die unter etwa 95 km kein Grün mehr zulassen. In diesem Modell leuchten in 90 km noch 70 von 100 Atomen. Dort fehlen vor allem die Sauerstoffatome, die dem Stickstoff die Energie abnehmen: Das gelingt in 90 km nur noch bei 9 von 100, in 110 km bei 62. So begründet es auch Wikipedia.",
+        "to_terrella": "Warum das Polarlicht in Ringen um die Pole steht, zeigt",
+        "to_balmer": "Warum jedes Element nur seine eigenen Farben hat, zeigt"
+      },
+      "computed": {
+        "system": "Stoppen die Elektronen, so laufen zwei Vorräte leer: die Energie im Stickstoff und die in den grünen Sauerstoffatomen. Der erste füllt den zweiten.",
+        "balance": "N nimmt mit der Rate a ab. Z bekommt, was N verliert, und verliert selbst mit der Rate g.",
+        "solved": "So viel Grün ist nach der Zeit t noch da, wenn vorher alles im Gleichgewicht war. Das Rot hat nur einen Vorrat und nimmt einfach exponentiell ab. In 114 km ist nach 5 s kein Hundertstel des Grüns mehr da. In 285 km bleiben nach einer Minute noch 38 % des Rots.",
+        "sources": "Die Luft ist die U.S. Standard Atmosphere von 1976, an 21 Höhen aus ihrer Tabelle, dazwischen im Logarithmus gerade verbunden. Die Raten des Leuchtens stammen vom NIST, die Verluste aus einem Artikel von Chiang und anderen (2018) und aus dem Rechenmodell GLOW. Den Artikel von Fang konnten wir nicht lesen; seine Zahlen stehen im Programmpaket eppaurora. Die Zahlen zum Umweg über den Stickstoff nennen Whiter und andere (2022) und Llewellyn und andere (1999).",
+        "left_out": "Weggelassen sind das blaue und rote Licht des Stickstoffs, das kräftige Polarlichter unten violett säumt, und weitere Quellen der beiden Farben: Sauerstoffionen etwa, die ein Elektron einfangen, nähren beide. Auch hinterlässt jedes grüne Leuchten ein Atom im roten Zustand; das ist nicht mitgezählt. Echte Elektronen haben viele Energien zugleich, und die Luft über den Polen ist nicht immer die Standardatmosphäre."
+      },
+      "symbols": {
+        "P": "Anteil der angeregten Atome, die leuchten",
+        "A": "Rate des Leuchtens",
+        "L": "Rate der Verluste durch Stösse",
+        "k": "Verlustzahl für das Gas i",
+        "n": "Teilchen des Gases i in einem Kubikzentimeter",
+        "q": "Ionenpaare auf einen Kilometer Höhe, für jedes keV von oben",
+        "R": "rote Photonen auf einen Kilometer",
+        "G": "grüne Photonen auf einen Kilometer",
+        "mO": "Anteil der Sauerstoffatome an der Luftmasse",
+        "mN": "Anteil des Stickstoffs an der Luftmasse",
+        "W": "Anteil, bei dem Stickstoff seine Energie an ein Sauerstoffatom gibt und dieses grün leuchten kann",
+        "b": "Anteil des sichtbaren Grüns am Licht dieses Zustands, 0.94",
+        "E": "Energie eines Elektrons",
+        "y": "Luftmasse über der Höhe, an der Reichweite des Elektrons gemessen (ohne Einheit)",
+        "f": "Anteil der Energie, der in dieser Tiefe bleibt, als Kurve",
+        "rho": "Dichte der Luft",
+        "H": "Skalenhöhe: so weit oben ist der Druck auf gut ein Drittel gefallen",
+        "eps": "Energie für ein Ionenpaar, 0.035 keV",
+        "N": "angeregte Stickstoffmoleküle, deren Energie noch zu einem grünen Atom wird",
+        "Z": "Sauerstoffatome im grünen Zustand",
+        "a": "Rate, mit der Stickstoff seine Energie verliert",
+        "g": "Rate, mit der der grüne Zustand endet, durch Licht oder Stoss",
+        "t": "Zeit, seit die Elektronen ausbleiben"
+      },
+      "play": {
+        "title": "Ein Polarlicht zum Anhalten",
+        "hint": "Schieben Sie die Höhe von 110 auf 300 km. Stoppen Sie dann die Elektronen und warten Sie.",
+        "stop": "Elektronen stoppen",
+        "again": "Elektronen wieder an",
+        "beam": "Welche Elektronen kommen",
+        "beams": {
+          "slow": "langsame",
+          "both": "beide",
+          "fast": "schnelle"
+        },
+        "height": "Höhe",
+        "height_hint": "Hier sehen Sie nach, wie rasch ein Stoss einem Atom die Energie nimmt. Die Marken stehen bei 110 und 300 km.",
+        "fast": "Energie der schnellen",
+        "fast_hint": "Mehr Energie dringt tiefer ein. Die langsamen Elektronen haben immer 0.2 keV. Bei «beide» teilen sie sich die Energie zur Hälfte.",
+        "off": "Zeit seit dem Stopp",
+        "off_hint": "Bei 0 s kommen die Elektronen noch. Danach läuft die Zeit so schnell wie eine Uhr, bis 120 s.",
+        "green_peak": "Grün am hellsten in",
+        "red_peak": "Rot am hellsten in",
+        "green_wait": "Bis zum grünen Licht",
+        "red_wait": "Bis zum roten Licht",
+        "warm": "Temperatur der Luft dort",
+        "pairs": "Ionenpaare je keV",
+        "caption": "Die Farben sind so hell, wie das Modell sie dort macht; Schwaches ist angehoben, damit das Rot zu sehen ist. Rechts zeigt jeder Kreis ein angeregtes Atom.",
+        "status": {
+          "wait": "In {{km}} km nimmt ein Stoss dem grünen Zustand die Energie im Mittel nach {{green}}, dem roten nach {{red}}. So kommen {{green_share}} der grünen und {{red_share}} der roten Atome zum Leuchten.",
+          "off": "{{s}} s nach dem Stopp ist hier vom grünen Licht noch da: {{green}}, vom roten: {{red}}."
+        }
+      }
+    },
+    "checks": {
+      "cases": {
+        "aurora": {
+          "green_wait": {
+            "title": "Warten auf Grün: 0.75 s",
+            "setting": "400 km Höhe, wo kaum noch etwas stört.",
+            "reads": "Der Zustand, der das Grün macht, hält im Mittel 0.7 s.",
+            "why": "Prüft die Wartezeit der Seite gegen einen Fachmann. Die Quelle gibt eine einzige Ziffer, darum 7 % Spielraum."
+          },
+          "red_wait": {
+            "title": "Warten auf Rot: 134 s",
+            "setting": "400 km Höhe, wo kaum noch etwas stört.",
+            "reads": "Fünf Übergänge führen aus dem roten Zustand hinaus; das NIST gibt für jeden die Rate.",
+            "why": "Prüft die zweite Wartezeit. Der National Park Service nennt rund 100 s; die Quellen sind sich hier nicht einig.",
+            "step": "Die Raten zusammengezählt geben 0.007475 pro Sekunde. Eins geteilt durch die Summe ist die mittlere Wartezeit, 133.8 s."
+          },
+          "green_hit": {
+            "title": "In 100 km: Energie weg nach 9.03 s",
+            "setting": "100 km Höhe, eine Zeile der Standardatmosphäre.",
+            "reads": "Die Zahl der Teilchen aus der Tabelle, die Verlustzahlen aus dem Modell GLOW.",
+            "why": "Prüft, warum das Grün tief unten möglich ist: Es leuchtet meist, bevor ein Stoss ihm die Energie nimmt.",
+            "step": "Bei 195.08 K sind es 4.298·10¹¹ · 2·10⁻¹⁴ = 0.0086 pro Sekunde durch Atome und 2.151·10¹² · 4.75·10⁻¹⁴ = 0.1021 durch Moleküle. Eins durch die Summe ist 9.03 s."
+          },
+          "red_hit": {
+            "title": "In 250 km: Energie weg nach 47.6 s",
+            "setting": "250 km Höhe, eine Zeile der Standardatmosphäre.",
+            "reads": "Die Zahl der Teilchen aus der Tabelle, die Verlustzahlen aus einem Artikel von 2018.",
+            "why": "Prüft, warum das Rot Höhe braucht: Selbst hier nimmt ein Stoss die Energie oft vor dem Leuchten.",
+            "step": "Bei 941.3 K sind es 0.01082 pro Sekunde durch Stickstoff, 0.00077 durch Sauerstoffmoleküle und 0.00941 durch Sauerstoffatome. Eins durch die Summe ist 47.6 s."
+          },
+          "warm": {
+            "title": "In 200 km: 854.56 K",
+            "setting": "200 km Höhe.",
+            "reads": "Die Temperatur, die Tabelle I der Standardatmosphäre für 200 km druckt.",
+            "why": "Von der Temperatur hängen die Verluste und die Tiefe der Elektronen ab."
+          },
+          "pairs": {
+            "title": "28.6 Ionenpaare je keV",
+            "setting": "Nur schnelle Elektronen, 5 keV.",
+            "reads": "Ein Elektron gibt für jedes Ionenpaar 35 eV ab, also 1000/35 für jedes keV.",
+            "why": "Prüft, ob die Seite die ganze Energie in der Luft verteilt. Die Kurve ist eine Näherung und trifft auf ein halbes Prozent."
+          }
+        }
+      },
+      "symbols": {
+        "aurora_tau": "mittlere Wartezeit bis zum Licht",
+        "aurora_A": "Rate des Leuchtens, alle Linien zusammen",
+        "aurora_t": "Zeit, bis ein Stoss die Energie nimmt, im Mittel",
+        "aurora_k": "Verlustzahl für das jeweilige Gas",
+        "aurora_n": "Teilchen in einem Kubikzentimeter",
+        "aurora_T": "Temperatur der Luft",
+        "aurora_Tinf": "Temperatur ganz oben, 1000 K",
+        "aurora_T10": "Temperatur in 120 km, 360 K",
+        "aurora_lambda": "Steilheit des Anstiegs, 0.01875",
+        "aurora_xi": "Höhe über 120 km, um die abnehmende Schwerkraft berichtigt",
+        "aurora_Z": "Höhe",
+        "aurora_r0": "Erdradius der Standardatmosphäre, 6356.766 km",
+        "aurora_N": "Ionenpaare je keV",
+        "aurora_E": "Energie von oben",
+        "aurora_eps": "Energie für ein Ionenpaar"
+      }
+    }
+  }
+}

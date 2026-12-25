@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "rijke": {
+      "at": {
+        "tubes": "Tubi verticali stanno uno accanto all'altro, aperti in alto e in basso. In ciascuno c'è una griglia di filo, riscaldata elettricamente fino a diventare rovente. A seconda della lunghezza, ogni tubo ulula con un suono suo: un organo suonato dall'aria calda.",
+        "grid": "Con la griglia a un quarto della lunghezza sopra l'estremità inferiore, il tubo ulula finché la griglia è calda. Con la griglia al centro o nella metà superiore, il tubo resta muto, per quanto la griglia sia rovente. Dove deve stare, e perché proprio lì?"
+      },
+      "view": "Il tubo verticale con la griglia riscaldata, l'aria fresca sotto e quella calda sopra; accanto l'onda stazionaria, pressione e moto dell'aria. La griglia si può spostare.",
+      "play": {
+        "title": "Spostare la griglia",
+        "hint": "Fate salire o scendere la griglia calda nel tubo, nel disegno o con il cursore. Dove ulula il tubo, dove resta muto?",
+        "grid": "Altezza della griglia",
+        "grid_hint": "A che altezza sta la griglia sopra l'estremità inferiore del tubo. I trattini segnano un quarto e metà della lunghezza. La pagina non calcola oltre i tre quarti.",
+        "heat": "Riscaldare la griglia",
+        "heat_hint": "La griglia arde e scalda l'aria che la attraversa. Spenta, il tubo tace.",
+        "warming": "Riscaldamento dell'aria",
+        "warming_hint": "Di quanto l'aria lascia la griglia più calda di come è arrivata. Più calore richiama più aria nel tubo e richiede più potenza.",
+        "sound_hint": "Suona il suono del tubo come seno puro, forte quanto l'oscillazione disegnata.",
+        "volume": "Volume",
+        "caption": "Il tubo verticale, disegnato più largo di quanto sia. Sotto, l'aria fresca (blu) sale verso la griglia; sopra, quella calda (arancione) sale, disegnata dieci volte più lenta di quanto scorra. A destra l'onda stazionaria, rallentata come sotto una lampada stroboscopica: la pressione oscilla di più al centro, l'aria alle estremità. L'oscillazione cresce e si spegne al tasso calcolato; quanto forte suoni il tubo, la pagina non lo calcola.",
+        "pressure": "Pressione",
+        "motion": "Aria",
+        "tone": "Suono",
+        "growth": "Tasso di crescita",
+        "power": "Potenza di riscaldamento",
+        "draft": "Corrente ascendente",
+        "verdict": "Il tubo ulula con la griglia tra {{lowest}} e {{highest}} cm sopra l'estremità inferiore, più forte a {{best}} cm, poco più di un quarto della sua lunghezza. Al centro e sopra resta muto, per quanto scaldiate.",
+        "verdict_none": "Con questo riscaldamento il tubo non ulula da nessuna parte: il calore eccita l'oscillazione più debolmente di quanto le perdite la smorzino. Scaldate di più – nella metà superiore però resterà muto comunque.",
+        "onset": "Riscaldamento necessario qui",
+        "onset_w": "Potenza necessaria",
+        "tenfold": "Dieci volte più forte in"
+      },
+      "chart": {
+        "rate": "Tasso",
+        "place": "Altezza della griglia",
+        "drive": "Eccitazione dal calore",
+        "losses": "Perdite",
+        "sounds": "Qui il tubo ulula",
+        "here": "Voi siete qui",
+        "caption": "Quanto il calore eccita l'oscillazione, in funzione dell'altezza della griglia, con {{warming}} K di riscaldamento. Dove l'eccitazione supera le perdite (tratteggiate), il tubo ulula: la superficie. Nella metà superiore è negativa: lì il calore smorza."
+      },
+      "change": {
+        "title": "Cambiare il tubo",
+        "hint": "Un altro tubo, un'altra sala.",
+        "length": "Lunghezza del tubo",
+        "length_hint": "Un tubo più lungo suona più grave. È anche più difficile da eccitare: il calore arriva con un ritardo fisso, che è una parte minore della sua oscillazione più lenta.",
+        "diameter": "Diametro",
+        "diameter_hint": "Un tubo più largo suona un po' più grave, perché cresce la correzione d'estremità, e richiede più potenza per lo stesso riscaldamento. Il tubo resta almeno cinque volte più lungo che largo.",
+        "air": "Temperatura dell'aria",
+        "air_hint": "L'aria della sala e del tubo. Più calda, il tubo suona più acuto, con la radice della temperatura assoluta.",
+        "losses": "Perdite",
+        "losses_hint": "Quanto in fretta si spegne un'oscillazione senza calore: per attrito con la parete e per il suono emesso dalle estremità aperte. La pagina prende 10 al secondo, una scelta propria.",
+        "tone": "Suono",
+        "end": "Correzione per estremità",
+        "onset": "Riscaldamento necessario a un quarto",
+        "onset_w": "Potenza necessaria"
+      },
+      "model": {
+        "intro": "Un tubo aperto in alto e in basso è una canna d'organo. Nel suo suono più grave mezza onda oscilla tra le estremità. La pressione oscilla di più al centro e appena alle estremità aperte, dove c'è l'aria esterna. L'aria invece sale e scende di più alle estremità e per nulla al centro.",
+        "tone": "Il suono di una canna aperta: mezza onda sulla lunghezza L′. Il nodo di pressione sta un po' fuori da ogni estremità, a 0,6133 raggi (Levine e Schwinger). Il tubo di Rijke stesso, lungo 80 cm e largo 3,5 cm, a 20 °C: 343,2 m/s, 1,07 cm in più per estremità, 208,9 Hz. Senza la correzione d'estremità sarebbero 214,5 Hz: la correzione abbassa il suono del 2,6 %. Da 0 °C a 40 °C il suono sale del 7,1 %, da 201,7 a 215,9 Hz.",
+        "rayleigh": "Perché il tubo ulula? Lord Rayleigh: il calore dato all'aria nel momento della sua massima compressione eccita l'oscillazione; dato nel momento della massima rarefazione, la smorza. La griglia calda cede tanto più calore quanto più in fretta le passa accanto aria fresca. La corrente porta l'aria costantemente verso l'alto, l'oscillazione la culla su e giù: il calore oscilla con essa, con un piccolo ritardo. Quel ritardo mette una parte del calore al passo con la pressione.",
+        "drive": "Quanto in fretta il calore eccita l'oscillazione, al secondo. L'ultimo fattore è pressione per moto dell'aria alla griglia: positivo in basso, nullo al centro, dove l'aria non oscilla, negativo in alto, dove il calore smorza. È massimo 5,4 mm sotto un quarto della lunghezza, a 19,5 cm; le correzioni d'estremità lo abbassano.",
+        "losses": "Senza calore ogni oscillazione si spegne: l'aria sfrega contro la parete e le estremità aperte emettono suono. La pagina riunisce tutto in un unico tasso δ, 10 al secondo, una scelta propria.",
+        "growth": "Se l'eccitazione supera le perdite, un soffio di suono cresce da sé, e il tubo ulula.",
+        "numbers": "Se la griglia riscalda l'aria di 500 K, il tubo di Rijke ulula con la griglia tra 11,3 e 30,0 cm, più forte a 20,9 cm. A 20 cm il suono cresce a 3,2 al secondo e in 0,72 s è dieci volte più forte; il riscaldamento lì dà 1030 W, circa il kilowatt di cui Rijke aveva bisogno. A 800 K la zona va da 6,8 a 33,9 cm; sotto 353 K il tubo a 20 cm non ulula affatto. Al centro il calore non eccita nulla, sopra smorza: a 60 cm ogni oscillazione muore a 32,8 al secondo."
+      },
+      "symbols": {
+        "f": "suono del tubo",
+        "c": "velocità del suono nell'aria del tubo",
+        "l": "lunghezza del tubo",
+        "l_eff": "lunghezza con le correzioni d'estremità",
+        "r": "raggio del tubo",
+        "theta": "temperatura dell'aria",
+        "drive": "eccitazione dal calore",
+        "omega": "pulsazione del suono",
+        "tau": "ritardo del calore rispetto al moto dell'aria",
+        "warming": "riscaldamento dell'aria alla griglia",
+        "room": "temperatura assoluta dell'aria",
+        "x": "altezza della griglia sopra l'estremità inferiore",
+        "end": "correzione per estremità",
+        "growth": "tasso di crescita: positivo, il suono cresce; negativo, si spegne",
+        "losses": "perdite: quanto in fretta si spegne un'oscillazione senza calore",
+        "draft": "velocità dell'aria fresca che sale verso la griglia",
+        "discharge": "coefficiente di efflusso, 0,65",
+        "gravity": "accelerazione di gravità",
+        "column": "altezza della colonna d'aria calda sopra la griglia",
+        "power": "potenza di riscaldamento",
+        "rho": "densità dell'aria della sala",
+        "cp": "capacità termica dell'aria a pressione costante",
+        "area": "sezione del tubo",
+        "heat": "calore della griglia: la sua oscillazione e la sua media",
+        "swing": "oscillazione della velocità dell'aria alla griglia",
+        "t": "tempo",
+        "wire": "diametro del filo, 0,5 mm",
+        "s": "autovalore dell'oscillazione: parte reale la crescita, parte immaginaria la pulsazione",
+        "k": "intensità dell'accoppiamento tra calore e oscillazione",
+        "a": "oscillazione disegnata, come frazione della sua grandezza piena"
+      },
+      "computed": {
+        "system": "Il calcolo avviene nel vostro browser, con le stesse formule del motore di calcolo del sito. Il suono del tubo è uno dei suoi modi propri; il calore ne sposta l'autovalore, e quando la parte reale diventa positiva, l'oscillazione cresce. Ciò che porta il calore alla griglia è la corrente ascendente.",
+        "draft": "La colonna d'aria calda sopra la griglia, alta h, richiama aria dal basso come un camino (l'effetto camino, con C = 0,65). Il riscaldamento dà a quell'aria il suo calore. Una griglia più in basso ha sopra di sé una colonna più alta, richiama più aria e richiede più potenza per lo stesso riscaldamento: a 500 K, 1190 W in fondo, 1030 W a 20 cm, 595 W a 60 cm. A 20 cm l'aria sale a 1,77 m/s.",
+        "lag": "Il calore di un filo cresce con la radice della velocità dell'aria che lo lambisce (legge di King): se la velocità oscilla di una frazione, il calore oscilla della metà. Segue in ritardo, di τ = 0,2 d/ū (Lighthill); il filo è di 0,5 mm, una scelta propria della pagina. A 20 cm e 500 K sono 4,2° di un'oscillazione – poco, ma abbastanza.",
+        "root": "Riferito al modo più grave del tubo, ciò dà un'equazione per s con una radice vicina a iω: la parte immaginaria è il suono, la parte reale la crescita. Al primo ordine la parte reale è esattamente l'eccitazione D di sopra; la radice esatta, cercata con il metodo di Newton, se ne discosta di meno di un millesimo a 20 cm.",
+        "swell": "Quanto forte suoni il tubo, il modello non lo dice, perché è lineare. L'oscillazione disegnata a cresce perciò al tasso g da un rumore di un millesimo ed è tenuta alla sua grandezza piena, la forma più semplice di un'oscillazione che parte da sé; oppure si spegne al tasso g. Entrambe sono formule chiuse, così ogni fotogramma è esatto, per quanto duri.",
+        "drawing": "Il disegno mostra il tubo più largo di quanto sia e l'onda stazionaria rallentata, come la mostrerebbe una lampada stroboscopica appena fuori dal suono; l'aria scorre dieci volte più lenta di quanto farebbe.",
+        "left_out": "Omesso: l'aria calda sopra la griglia, che alza il suono di un tubo vero e ne sposta il posto migliore – la pagina prende tutto il tubo alla temperatura della sala; la parte del calore al passo con il moto dell'aria, che sposta anch'essa il suono; la parete che raffredda l'aria calda; le perdite come un unico tasso; la resistenza della griglia alla corrente e il suo calore perso per conduzione e irraggiamento; quanto forte suoni il tubo (Heckl trovò che il calore non risponde più in modo lineare appena l'aria oscilla di un terzo della corrente); i suoni più acuti del tubo. Oltre i tre quarti dell'altezza la pagina non calcola: lì la colonna calda è così corta che la corrente quasi si ferma."
+      },
+      "sweet": {
+        "trick": "Il trucco: la griglia ha bisogno di due cose insieme. Lì l'aria deve oscillare, perché il suo calore oscilli – di più alle estremità. E lì la pressione deve oscillare, perché il calore la spinga – di più al centro. Il prodotto delle due è massimo a un quarto. Nella metà superiore l'aria oscilla contro la pressione: lì il calore arriva nel momento sbagliato e smorza.",
+        "numbers": "Perciò il posto della griglia non è critico finché sta nella metà inferiore: a 500 K il tubo di Rijke ulula da 11,3 a 30,0 cm. Nella pagina il posto migliore è a 20,9 cm, il 4,5 % sopra il quarto, perché più in alto la corrente è più debole e il calore arriva un po' più tardi.",
+        "sources": "Rijke lo scoprì nel 1859 con un tubo di vetro lungo circa 0,8 m e largo 3,5 cm, la reticella a circa 20 cm dall'estremità; riscaldata elettricamente richiedeva circa 1 kW. Lord Rayleigh lo spiegò con il suo criterio. Con 1 kW a 20 cm, la griglia della pagina riscalda l'aria di 488 K, e il suono cresce a 2,9 al secondo."
+      },
+      "trick": {
+        "pressure": "Pressione",
+        "motion": "Moto dell'aria",
+        "product": "Pressione × moto dell'aria",
+        "share": "Frazione del massimo",
+        "place": "Altezza nel tubo",
+        "caption": "Quanto oscillano la pressione e l'aria nel modo più grave, in funzione dell'altezza nel tubo, e il loro prodotto (tratteggiato): positivo in basso, massimo a un quarto, nullo al centro, negativo in alto."
+      }
+    },
+    "checks": {
+      "cases": {
+        "rijke": {
+          "tone": {
+            "title": "Il suono del tubo di Rijke",
+            "setting": "Il tubo di Rijke, lungo 80 cm e largo 3,5 cm, a 20 °C.",
+            "reads": "Una canna aperta alle due estremità contiene mezza onda sulla sua lunghezza; le estremità aperte sono nodi di pressione. Una canna di larghezza finita si comporta come un po' più lunga, 0,6133 raggi per estremità (Levine e Schwinger). A 20 °C il suono viaggia a 343,2 m/s.",
+            "why": "Verifica il suono che la pagina suona: 208,90 Hz contro 208,89 Hz a mano. I 343,2 m/s della tabella sono i 343,215 m/s della pagina, arrotondati."
+          },
+          "warm": {
+            "title": "Una sala più calda",
+            "setting": "Il tubo di Rijke a 40 °C invece che a 0 °C.",
+            "reads": "La velocità del suono nell'aria secca cresce con la radice della temperatura assoluta, c ≈ 331,32 m/s × √(1 + θ/273,15), e il suono di una canna con essa.",
+            "why": "Verifica come sale il suono con la temperatura: da 0 °C a 40 °C del fattore √(313,15/273,15) = 1,0707, esattamente come a mano."
+          },
+          "middle": {
+            "title": "La griglia al centro",
+            "setting": "Il tubo di Rijke, la griglia a 40 cm, al centro, l'aria riscaldata di 500 K.",
+            "reads": "Al centro il modo più grave ha la pressione massima, ma lì l'aria non oscilla. Una sorgente di calore al centro non sente alcun moto dell'aria, il suo calore non oscilla, e non può né eccitare né smorzare il suono.",
+            "why": "Verifica lo zero al centro: l'eccitazione della pagina lì è nulla, a parte l'ultima cifra di sin(π)."
+          },
+          "quarter": {
+            "title": "Il posto migliore",
+            "setting": "Il tubo di Rijke, l'aria riscaldata di 500 K.",
+            "reads": "Il criterio di Rayleigh: il calore dato nel momento della massima compressione eccita l'oscillazione. Se il calore segue il moto dell'aria con un po' di ritardo, il prodotto di pressione e calore è massimo verso un quarto della lunghezza.",
+            "why": "Verifica dove la pagina trova il posto migliore per la griglia: a 20,9 cm invece di 20,0 cm, il 4,5 % più in alto. Le fonti dicono «circa» un quarto. Le correzioni d'estremità abbassano il posto di 5,4 mm, la corrente lo alza di 1,4 cm: più in alto è più debole e il calore arriva più tardi. Perciò il caso ammette il 5 %."
+          },
+          "upper": {
+            "title": "La metà superiore",
+            "setting": "Il tubo di Rijke, la griglia a 60 cm, l'aria riscaldata di 800 K.",
+            "reads": "Con la griglia nella metà superiore il tubo è muto. Se si fa salire una fiamma nel tubo dal basso, il suono cresce fin verso un quarto, poi cala, e dalla metà in su sparisce.",
+            "why": "Verifica la metà muta: la pagina legge la crescita in 60 punti dal centro fino a tre quarti e per 40 riscaldamenti da 20 a 800 K – in nessun punto il tubo ulula."
+          },
+          "rijke": {
+            "title": "Il tubo di Rijke stesso",
+            "setting": "Il tubo di Rijke, la griglia a 20 cm, riscaldata con 1 kW: l'aria riscaldata di 488 K.",
+            "reads": "Rijke usò un tubo di vetro lungo circa 0,8 m e largo 3,5 cm, con una reticella metallica a circa 20 cm da un'estremità, nella metà inferiore. Riscaldata elettricamente richiedeva circa 1 kW, e il suono continuava.",
+            "why": "Verifica che il tubo di Rijke ululi con il suo riscaldamento: con 1 kW il suono della pagina cresce a 2,9 al secondo, e ulula da 678 W in su.",
+            "step": "Le perdite di 10 al secondo e il filo di 0,5 mm sono una scelta propria della pagina; perciò il caso verifica l'ordine di grandezza, non il watt."
+          }
+        }
+      },
+      "symbols": {
+        "rijke_f": "suono della canna",
+        "rijke_n": "numero del modo, 1 per il più grave",
+        "rijke_v": "velocità del suono",
+        "rijke_L": "lunghezza del tubo",
+        "rijke_Lp": "lunghezza con le correzioni d'estremità",
+        "rijke_r": "raggio del tubo",
+        "rijke_c": "velocità del suono nell'aria secca",
+        "rijke_theta": "temperatura dell'aria",
+        "rijke_I": "integrale di Rayleigh: pressione per l'oscillazione del calore, mediata su un'oscillazione",
+        "rijke_T": "durata di un'oscillazione",
+        "rijke_p": "oscillazione di pressione",
+        "rijke_q": "oscillazione del calore ceduto",
+        "rijke_u": "oscillazione della velocità dell'aria",
+        "rijke_tau": "ritardo del calore",
+        "rijke_x": "altezza della griglia sopra l'estremità inferiore",
+        "rijke_count": "numero di punti in cui il tubo ulula",
+        "rijke_P": "potenza di riscaldamento",
+        "rijke_g": "tasso di crescita del suono"
+      }
+    }
+  }
+}

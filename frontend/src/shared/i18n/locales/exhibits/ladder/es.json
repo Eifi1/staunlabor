@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "ladder": {
+      "at": {
+        "ladder": "Una escalera de 5 m se apoya en una pared lisa. Vacía, se sostiene bien. Alguien sube, hasta la mitad no pasa nada, y un poco más arriba el pie resbala.",
+        "you": "Aquí usted hace subir a alguien. Usted decide qué inclinación tiene la escalera, cuánto agarra el suelo y cuánto pesa la persona."
+      },
+      "view_scene": "Una escalera contra la pared vista de lado, alguien sube; unas líneas marcan la mitad y el punto en que resbala, y una barra bajo el pie el rozamiento necesario",
+      "view_chart": "El coeficiente de rozamiento necesario desde el pie hasta la punta, para esta escalera y para una puesta a razón de 1 a 4",
+      "view_trick": "El coeficiente de rozamiento necesario con la escalera vacía, con 15 kg y con 75 kg: las tres líneas se cruzan en la mitad",
+      "scene": {
+        "middle": "mitad",
+        "slips": "aquí resbala",
+        "gauge": "necesita {{need}}, hay {{floor}}",
+        "angle": "ángulo {{deg}}°",
+        "steep": "1 a {{n}}"
+      },
+      "chart": {
+        "this": "esta escalera, {{deg}}°",
+        "rule": "la misma escalera puesta 1 a 4",
+        "floor": "el rozamiento que da el suelo",
+        "foot": "pie",
+        "middle": "mitad",
+        "top": "punta",
+        "place": "dónde está la persona",
+        "caption": "Cuánto rozamiento necesita el pie según dónde está la persona. Donde la línea supera lo que da el suelo, la escalera resbala."
+      },
+      "trick": {
+        "need": "coeficiente de rozamiento necesario",
+        "empty": "vacía",
+        "foot": "pie",
+        "middle": "mitad",
+        "top": "punta",
+        "caption": "La misma escalera a 65°, vacía y con dos personas de distinto peso. Por debajo de la mitad necesita menos rozamiento que vacía, por encima más."
+      },
+      "play": {
+        "title": "Haga subir a alguien",
+        "hint": "Empiece y mire la barra bajo el pie. Ponga después la escalera más empinada: ¿llega la persona arriba?",
+        "caption": "La escalera y la persona están dibujadas a escala. La barra muestra el rozamiento necesario; el marco, el que hay. Cuándo resbala la escalera está calculado; cómo se desliza hasta el suelo solo está dibujado.",
+        "flat": "Tendida, 60°",
+        "rule": "1 a 4",
+        "enough": "Lo bastante empinada",
+        "place": "Altura en la escalera",
+        "place_hint": "0 % es el pie, 100 % la punta.",
+        "angle": "Ángulo con el suelo",
+        "angle_hint": "1 a 4 son unos 76°.",
+        "friction": "Coeficiente de rozamiento del suelo",
+        "friction_hint": "El mayor rozamiento dividido por el peso sobre el pie. 0,3 es un valor supuesto; un libro de texto da 0,5 para madera sobre madera.",
+        "climber": "Persona",
+        "climber_hint": "Con 0 kg la escalera está vacía.",
+        "ladder": "Escalera",
+        "wall": "Coeficiente de rozamiento de la pared",
+        "wall_hint": "0 es una pared totalmente lisa.",
+        "need": "Coeficiente necesario",
+        "need_note": "con la persona donde está",
+        "empty": "Escalera vacía",
+        "empty_note": "coeficiente de rozamiento necesario",
+        "limit": "Aguanta hasta",
+        "limit_note": "{{m}} m a lo largo de la escalera",
+        "top": "Hasta arriba desde",
+        "top_note": "con este ángulo aguanta incluso en la punta",
+        "push": "Empuje en la pared",
+        "push_note": "igual al rozamiento en el pie",
+        "push_rough": "como mínimo, para que se sostenga",
+        "status": {
+          "empty_holds": "La escalera vacía se sostiene: necesita {{need}} y el suelo da {{floor}}.",
+          "empty_slips": "Resbala incluso vacía: necesita {{need}} y el suelo solo da {{floor}}.",
+          "at_once": "Demasiado tendida para este suelo: resbala en cuanto alguien se pone siquiera al pie.",
+          "slipped": "Ha resbalado: por encima del {{limit}} % de la longitud el pie necesita más que los {{floor}} que da el suelo.",
+          "only_with": "Aguanta solo porque alguien está en la parte baja. Vacía necesitaría {{empty}} y el suelo da {{floor}}. Al {{limit}} % resbala.",
+          "top": "Arriba. Aguanta: necesita {{need}}, hay {{floor}}.",
+          "lower": "Aguanta, y mejor que vacía: necesita {{need}} en lugar de {{empty}}.",
+          "upper": "Todavía aguanta: necesita {{need}}, hay {{floor}}. Al {{limit}} % resbala.",
+          "upper_safe": "Aguanta hasta arriba del todo. Aquí necesita {{need}} y hay {{floor}}."
+        }
+      },
+      "sweet": {
+        "trick": "Quien está en la escalera hace dos cosas: aprieta el pie contra el suelo y aprieta la escalera contra la pared, que empuja de vuelta con la misma fuerza e intenta desplazar el pie. Lo primero es igual en todos los peldaños. Lo segundo crece con la altura. Justo en la mitad se compensan: allí la escalera necesita el mismo rozamiento que vacía, sea quien sea quien esté en ella.",
+        "once": "Por eso, que una escalera parezca firme abajo no dice nada de arriba. Y pesar menos ayuda poco: a 65° y con un coeficiente de 0,3, alguien de 40 kg llega al 70 % de la longitud y alguien de 110 kg al 66 %. Una vez que resbala, queda más tendida y necesita aún más rozamiento. En este modelo ya no se detiene sola.",
+        "rule": "¿Qué inclinación necesita entonces? La suficiente para que el suelo baste incluso con alguien en la punta. Con un coeficiente de 0,3 son aquí 71,9°. El organismo británico de seguridad laboral HSE da la regla de 1 a 4: una parte de separación de la pared por cuatro de altura. En el modelo, con la pared lisa, eso significa: suba quien suba, la escalera nunca necesita más de un cuarto, 0,25."
+      },
+      "model": {
+        "intro": "El modelo toma una escalera recta y uniforme contra una pared totalmente lisa: la pared solo empuja en horizontal. La persona es un peso en un punto de la escalera.",
+        "forces": "El suelo soporta todo el peso. El rozamiento en el pie debe aguantar el empuje de la pared.",
+        "turning": "Alrededor del pie se equilibran dos momentos: la pared levanta la escalera y los pesos la empujan hacia abajo. La longitud L y la aceleración de la gravedad g se cancelan al final.",
+        "need": "El coeficiente de rozamiento necesario: el lugar medio de todo el peso en la escalera, dividido por la pendiente. Vacía, s = ½. Al subir la persona, s se desplaza hacia arriba.",
+        "furthest": "Hasta aquí llega la persona si el suelo ofrece el coeficiente μ. A 65° y con 0,3 es el 67 % de la longitud, 3,36 m. Si sale más de 1, la escalera aguanta hasta arriba.",
+        "top": "Esta es la inclinación con la que aguanta incluso en la punta, aquí al menos 71,9°.",
+        "measured": "En mediciones con personas subiendo, el pie necesitó de media entre un 73 y un 77 % más de rozamiento con la escalera a 65° en lugar de 75°. El modelo da un 74 %.",
+        "to_overhang": "También una pila aguanta justo hasta que se alcanza un límite:",
+        "to_tablecloth": "Otra cosa que el rozamiento no consigue:"
+      },
+      "computed": {
+        "smooth": "Con la pared lisa hay tres ecuaciones para tres fuerzas desconocidas. Todo lo de esta página se sigue de ellas sin pasos de tiempo.",
+        "rough": "Si la pared también roza, soporta una parte del peso. Entonces hay cuatro incógnitas y el reparto no queda fijado. La escalera puede sostenerse mientras exista un reparto que permitan ambos rozamientos. El último es aquel en que la pared ya da todo lo que puede.",
+        "helps": "Aquí la pared no ayuda mucho: con un coeficiente de 0,5 en la pared, la persona llega a 65° al 73 % de la longitud en lugar del 67 %.",
+        "left_out": "Fuera del modelo: las sacudidas al subir, un cuerpo que se inclina hacia atrás o a un lado, una escalera que se dobla, un suelo irregular, el vuelco hacia atrás si está demasiado empinada. El rozamiento real varía con la humedad y la suciedad. La página explica un equilibrio y no sustituye las instrucciones de una escalera."
+      },
+      "symbols": {
+        "N": "empuje del suelo sobre el pie",
+        "R": "rozamiento en el pie",
+        "P": "empuje de la pared",
+        "m": "masa de la persona",
+        "M": "masa de la escalera",
+        "g": "aceleración de la gravedad",
+        "L": "longitud de la escalera",
+        "alpha": "ángulo entre la escalera y el suelo",
+        "x": "lugar de la persona como parte de la longitud, 0 en el pie, 1 en la punta",
+        "need": "coeficiente de rozamiento necesario en el pie",
+        "s": "lugar de todo el peso como parte de la longitud",
+        "tan": "pendiente: altura entre distancia a la pared",
+        "xmax": "lugar más alto en que la escalera aún aguanta",
+        "mu": "coeficiente de rozamiento que ofrece el suelo",
+        "muw": "coeficiente de rozamiento en la pared"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ladder": {
+          "friction": {
+            "title": "Escalera de libro: coeficiente 0,377",
+            "setting": "Una escalera vacía de 400 N a 53° contra una pared lisa.",
+            "reads": "El coeficiente de rozamiento que necesita el pie.",
+            "why": "Comprueba el equilibrio con un ejemplo resuelto de un libro de texto."
+          },
+          "push": {
+            "title": "Escalera de libro: 150,7 N en la pared",
+            "setting": "La misma escalera de 400 N a 53°.",
+            "reads": "El empuje de la escalera contra la pared.",
+            "why": "Comprueba la fuerza misma, no solo la proporción."
+          },
+          "wall": {
+            "title": "Pared rugosa: basta 0,15 en el suelo",
+            "setting": "Una escalera vacía a 70°, coeficiente en la pared 1,19.",
+            "reads": "El coeficiente que el pie todavía necesita.",
+            "why": "Comprueba la fórmula con rozamiento en la pared. La fuente va al revés, de 0,15 en el suelo al valor de la pared, y redondea por el camino."
+          },
+          "flatter": {
+            "title": "Más tendida: un 75 % más de rozamiento",
+            "setting": "La escalera a 65°, comparada con 75°.",
+            "reads": "Cuánto aumenta el coeficiente necesario.",
+            "why": "Compara el modelo con mediciones de personas subiendo, que dieron entre un 73 y un 77 %."
+          },
+          "halfway": {
+            "title": "A punto de resbalar: hasta la mitad",
+            "setting": "Una escalera a 60° que vacía apenas se sostiene. La persona está justo por debajo de la mitad.",
+            "reads": "El lugar más alto en que la escalera aún aguanta, como parte de la longitud.",
+            "why": "Comprueba la idea central de la página. En la demostración de la fuente alguien sube por una escalera así casi hasta la mitad.",
+            "step": "Vacía, el peso está en s = ½, y esta escalera no soporta más. Con la persona, s = ½ solo en x = ½, con cualquier masa."
+          },
+          "four": {
+            "title": "1 a 4, persona en la punta: 0,229",
+            "setting": "La escalera sube cuatro partes y se separa una; 75 kg están en la punta.",
+            "reads": "El coeficiente de rozamiento necesario.",
+            "why": "Comprueba que en el modelo la regla de 1 a 4 se conforma con menos de un cuarto.",
+            "step": "Con tan α = 4 queda un cuarto de (75 + 7,5)/90."
+          }
+        }
+      },
+      "symbols": {
+        "ladder_alpha": "ángulo con el suelo",
+        "ladder_need": "coeficiente de rozamiento necesario en el pie",
+        "ladder_push": "empuje en la pared",
+        "ladder_weight": "peso de la escalera",
+        "ladder_wall": "coeficiente de rozamiento en la pared",
+        "ladder_x": "lugar de la persona como parte de la longitud",
+        "ladder_m": "masa de la persona",
+        "ladder_M": "masa de la escalera"
+      }
+    }
+  }
+}

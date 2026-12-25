@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "kelvin": {
+      "at": {
+        "build": "Aus einem Wasserbehälter fallen zwei dünne Strahlen nebeneinander. Jeder zerfällt in einem Metallring in Tropfen, die in eine Metalldose auf einem isolierenden Fuss fallen. Die Drähte laufen über Kreuz: vom linken Ring zur rechten Dose, vom rechten Ring zur linken.",
+        "sparks": "Zwischen den Dosen stehen zwei Metallkugeln wenige Millimeter auseinander. Eingeschaltet wird nichts, eine Batterie gibt es nicht. Nach einigen Sekunden knallt ein Funke über die Lücke, dann wieder einer, alle paar Sekunden, solange das Wasser läuft.",
+        "origin": "Lord Kelvin beschrieb das Gerät 1867 und nannte es seinen «wassertropfenden Kondensator». Bekannt ist es auch als Kelvins Gewitter."
+      },
+      "view": "Zwei Wasserstrahlen tropfen durch zwei Ringe in zwei Dosen, die Drähte über Kreuz; zwischen den Dosen die Funkenstrecke",
+      "play": {
+        "title": "Das Wasser laufen lassen",
+        "hint": "Das Wasser läuft. Die Tropfen sind nach ihrer Ladung gefärbt, je kräftiger, desto mehr. Ändern Sie, wie viele Tropfen fallen und wie weit die Kugeln auseinanderstehen, auch während es läuft.",
+        "restart": "Dosen entladen",
+        "positive": "positiv geladen",
+        "negative": "negativ geladen",
+        "caption": "Tropfen, Ringe und Dosen sind nach ihrer Ladung gefärbt. Darunter die Spannung zwischen den Dosen in den letzten {{seconds}} s, gestrichelt die Durchschlagspannung.",
+        "trace": "Die Spannung zwischen den Dosen in den letzten {{seconds}} s; bei {{kv}} kV springt der Funke",
+        "waiting": "Noch kein Funke. Zu Beginn hat die eine Dose {{start}} V mehr; von da an wächst die Spannung.",
+        "rate": "Tropfen pro Sekunde, je Strahl",
+        "rate_hint": "Beim Exponat 50. Doppelt so viele Tropfen bringen doppelt so viel Ladung: Alles geht doppelt so schnell.",
+        "gap": "Abstand der Kugeln",
+        "gap_hint": "Beim Exponat 5 mm. Die Luft hält rund 3 kV pro Millimeter aus, dann schlägt der Funke durch.",
+        "time": "Zeit",
+        "between": "Spannung zwischen den Dosen",
+        "sparks": "Funken",
+        "next": "Nächster Funke in",
+        "charge": "Ladung eines Tropfens"
+      },
+      "figures": {
+        "title": "Was der Aufbau ergibt",
+        "hint": "Für die Tropfenzahl und den Abstand, die Sie oben eingestellt haben.",
+        "growth": "Wachstumsrate α",
+        "breakdown": "Durchschlagspannung",
+        "first": "Erster Funke nach",
+        "interval": "Zeit zwischen zwei Funken",
+        "spark": "Energie eines Funkens",
+        "drop": "Ladung eines Tropfens beim Funken",
+        "share": "Anteil der Fallenergie fürs Feld"
+      },
+      "model": {
+        "intro": "Ein Metallring mit einer Spannung zieht im Wasserstrahl in seinem Innern Ladung des anderen Vorzeichens an. Reisst dort ein Tropfen ab, nimmt er sie mit und bringt sie in seine Dose. Weil jeder Ring mit der anderen Dose verbunden ist, schaukeln sich die beiden Dosen gegenseitig auf.",
+        "drop": "Die Ladung, die ein Tropfen im Ring mitnimmt: umso mehr, je höher die Spannung des Rings, mit umgekehrtem Vorzeichen.",
+        "cans": "Jede Dose sammelt die Ladung ihrer Tropfen, n in jeder Sekunde; die Tropfen bekommen sie vom Ring, der an der anderen Dose hängt.",
+        "grows": "Der Unterschied der beiden Dosen, die Spannung zwischen ihnen, wächst, und zwar umso schneller, je grösser er schon ist. Ihr gemeinsamer Teil klingt ab: Am Ende stehen die Dosen gleich hoch, mit entgegengesetztem Vorzeichen.",
+        "exponential": "Darum wächst die Spannung in jeder Sekunde um denselben Faktor: exponentiell, von dem kleinen Unterschied an, der immer da ist.",
+        "breakdown": "Der Funke springt, wenn die Spannung die Luft zwischen den Kugeln durchschlägt: bei rund 3 kV pro Millimeter Abstand.",
+        "interval": "Nach einem Funken bleibt ein kleiner Rest. Von dort wächst die Spannung wieder bis zur Durchschlagspannung, und das dauert jedes Mal gleich lang.",
+        "energy": "Was die Dosen an Energie gewinnen, leisten die fallenden Tropfen: Jeder trägt seine Ladung in eine Dose, die ihn abstösst."
+      },
+      "symbols": {
+        "q": "die Ladung, die ein Tropfen mitnimmt",
+        "c": "wie viel Ladung ein Tropfen pro Volt am Ring mitnimmt (die Kopplung)",
+        "ring": "die Spannung des Rings, also der anderen Dose",
+        "C": "die Kapazität einer Dose mit Ring und Draht",
+        "v": "die Spannungen der linken und der rechten Dose gegenüber der Umgebung",
+        "n": "die Tropfen pro Sekunde aus jedem Strahl",
+        "t": "die Zeit",
+        "U": "die Spannung zwischen den Dosen",
+        "S": "die Summe der beiden Spannungen",
+        "alpha": "die Wachstumsrate",
+        "U0": "der Unterschied zu Beginn",
+        "Vb": "die Durchschlagspannung",
+        "Eb": "die Durchschlagfeldstärke der Luft, rund 3 MV/m",
+        "d": "der Abstand der Kugeln",
+        "T": "die Zeit zwischen zwei Funken",
+        "Vr": "was ein Funke übrig lässt",
+        "E": "die Energie in beiden Dosen",
+        "qLR": "die Ladung eines Tropfens links und rechts",
+        "m": "die Masse eines Tropfens",
+        "g": "die Erdbeschleunigung",
+        "h": "wie tief ein Tropfen fällt"
+      },
+      "computed": {
+        "system": "Die beiden Gleichungen lassen sich exakt lösen, Summe und Unterschied der Dosen getrennt. Die Seite rechnet damit Bild für Bild, rund 60-mal pro Sekunde, und setzt genau dort einen Funken, wo der Unterschied die Durchschlagspannung erreicht. Ändern Sie die Tropfenzahl oder den Abstand, rechnet schon der nächste Schritt damit.",
+        "exact": "Über einen Schritt wächst der Unterschied mit e^(αΔt), die Summe schrumpft mit e^(−αΔt). Erreicht der Unterschied vorher die Durchschlagspannung, springt nach der Zeit τ ein Funke; er lässt den Rest übrig, und der Schritt geht von dort weiter.",
+        "dt": "die Dauer eines Schritts, ein Bild",
+        "tau": "die Zeit bis zum Funken",
+        "check": "Die Tests der Seite halten diese Lösung gegen die beiden Gleichungen der Dosen, Schritt für Schritt gerechnet (Runge-Kutta), und gegen die Energiebilanz: Was die Dosen gewinnen, ist genau die Arbeit der Tropfen. Gerechnet wird in Ihrem Browser, mit denselben Formeln wie im Rechenkern der Seite.",
+        "drops": "Die Gleichungen behandeln die Ladung als gleichmässigen Strom. Tatsächlich bringt jedes Tropfenpaar auf einmal 2 % dazu (c/C). Tropfen für Tropfen gerechnet, springt der erste Funke rund 1 % später.",
+        "left_out": "Weggelassen: dass sich die geladenen Tropfen gegenseitig abstossen, dass die Strahlen auffächern, dass Tropfen von den Ringen angezogen oder von den Dosen weggestossen werden; dass Ladung über die Luft und die Füsse abfliesst; dass die Luft auf wenigen Millimetern etwas mehr als 3 kV pro Millimeter aushält und dass das von der Feuchte und der Form der Kugeln abhängt. Wie viel ein Funke übrig lässt, ist angenommen: 100 V. Zehnmal weniger verlängerte die Wartezeit um ln 10/α, beim Exponat um 2.3 s. Die Werte sind ein Beispiel: eine Kopplung von 0.2 pF, Dosen von 10 pF, Tropfen von 0.05 g, die 30 cm fallen, und 1 V Unterschied zu Beginn."
+      },
+      "sweet": {
+        "cross": "Der Trick ist die Überkreuzung. Eine Dose mit etwas Plus lädt über ihren Draht den Ring auf der anderen Seite. Der zieht dort Minus in die Tropfen, die die andere Dose negativ machen – und deren Ring schickt Plus in die erste Dose. Jede Dose macht die andere zu ihrem Gegenteil, und umgekehrt.",
+        "numbers": "Weil jeder Tropfen umso mehr Ladung bringt, je höher die Spannung schon ist, wächst sie in jeder Sekunde um denselben Faktor, beim Exponat um e ≈ 2.7. Von 1 V bis 15 kV dauert das 9.6 s; die Dosen stehen dann bei +7.5 kV und −7.5 kV. Nach dem Funken, ab 100 V, sind es bis zum nächsten noch 5.0 s.",
+        "gap": "Darum wartet man bei doppeltem Abstand kaum länger: Doppelt so weit heisst doppelt so hohe Spannung, aber für jede Verdopplung braucht die Spannung nur ln 2/α = 0.69 s. Der Funke trägt dafür viermal so viel Energie. Bei 1 mm springt alle 3.4 s ein Funke bei 3 kV, bei 10 mm alle 5.7 s einer bei 30 kV. Doppelt so viele Tropfen halbieren jede Wartezeit.",
+        "energy": "Die Energie kommt vom fallenden Wasser. Jeder Tropfen fällt in eine Dose mit derselben Ladung wie er; sie stösst ihn ab und bremst ihn. Was ihm an Fallenergie fehlt, steckt dann in den Dosen. Beim Funken nimmt das Feld jedem Tropfen 7.6 % seiner Fallenergie (0.05 g aus 30 cm); ein Funke setzt 0.56 mJ frei. Bei 54 kV zwischen den Dosen wären es 100 %: Dann kämen die Tropfen nicht mehr an.",
+        "share": "Der Anteil der Fallenergie, den das Feld einem Tropfen beim Funken nimmt: seine Ladung mal die Spannung seiner Dose, geteilt durch seine Fallenergie."
+      },
+      "chart": {
+        "hint": "Die Spannung zwischen den Dosen vom Start an, auf einer logarithmischen Skala: Jeder Anstieg ist eine Gerade mit derselben Steigung α, jeder Funke ein Sprung zurück. Für den Aufbau, den Sie oben eingestellt haben.",
+        "between": "Spannung zwischen den Dosen",
+        "axis": "Spannung (V, logarithmisch)",
+        "breakdown": "Durchschlag",
+        "remainder": "Rest nach dem Funken",
+        "time": "Zeit seit dem Start"
+      }
+    },
+    "checks": {
+      "cases": {
+        "kelvin": {
+          "growth": {
+            "title": "Die Spannung wächst exponentiell",
+            "setting": "Das Exponat: 50 Tropfen pro Sekunde, 5 mm Abstand; von 1 V Unterschied an, fünf Sekunden lang.",
+            "reads": "Die beiden Dosen gehorchen zwei gekoppelten linearen Gleichungen; ihr Unterschied wächst mit dem positiven Eigenwert b = n·C_ind/C_L, also wie U₀·e^(bt).",
+            "why": "Prüft, dass die Seite Bild für Bild genau so schnell auflädt: 148.41 V nach 5 s. Hätte die Ladung eines Tropfens das falsche Vorzeichen, klänge die Spannung ab, statt zu wachsen.",
+            "step": "Die Quelle schreibt die Gleichungen mit zwei Widerständen, R_L und R_g. Beim klassischen Aufbau ist R_L = 0 und R_g unendlich: Dann ist m = 1 und a = 0, und die Eigenwerte sind −b und +b."
+          },
+          "fades": {
+            "title": "Der gemeinsame Teil klingt ab",
+            "setting": "Wie oben; nach drei Sekunden die Summe der beiden Dosen.",
+            "reads": "Die Lösung der Quelle hat zwei Teile: Der Unterschied wächst mit e^(bt), die Summe klingt mit e^(−bt) ab. Am Ende stehen die Dosen gleich hoch, mit entgegengesetztem Vorzeichen.",
+            "why": "Prüft den zweiten Teil, den kein Funke berührt: Aus 1 V Summe werden nach 3 s 49.79 mV. Rechnete die Seite nur mit dem Unterschied, stimmten die einzelnen Dosen nicht.",
+            "step": "Mit a = 0 wie im ersten Fall wird c₁·e^((−a−b)t) zu c₁·e^(−bt); zu Beginn ist c₁ = ½·(1 V + 0 V)."
+          },
+          "breakdown": {
+            "title": "Der Funke springt bei 3 kV pro Millimeter",
+            "setting": "50 Tropfen pro Sekunde, 8 mm Abstand; der erste Funke.",
+            "reads": "Luft schlägt bei rund 3 MV/m durch, 3 kV pro Millimeter; dann überbrückt ein Funke die ganze Lücke.",
+            "why": "Prüft die Spannung, bei der der erste Funke der Seite springt: 24 kV bei 8 mm. Ein Fehler in den Einheiten, Millimeter statt Meter, fiele hier um das Tausendfache auf."
+          },
+          "interval": {
+            "title": "Die Zeit zwischen zwei Funken",
+            "setting": "80 Tropfen pro Sekunde, 2 mm Abstand; die ersten vier Funken.",
+            "reads": "Nach einem Funken bleibt V_r übrig; die Spannung wächst mit e^(bt), bis sie V_b erreicht: T = ln(V_b/V_r)/b.",
+            "why": "Prüft den Takt der Funken, gemittelt über drei Abstände: 2.559 s bei b = 1.6/s und 6 kV. Ein Funke an der falschen Stelle oder ein Rest mit falschem Vorzeichen verschöbe ihn.",
+            "step": "Die erste Quelle gibt das exponentielle Wachstum, die zweite die Durchschlagspannung. Wie viel ein Funke übrig lässt, V_r = 100 V, ist eine Annahme des Modells; nach der Zeit aufgelöst folgt die Formel."
+          },
+          "energy": {
+            "title": "Die Energie kommt vom fallenden Wasser",
+            "setting": "Das Exponat, vom Start bis 9 s, kurz vor dem ersten Funken.",
+            "reads": "Die fallenden Tropfen leisten Arbeit gegen das Feld der Dose, in die sie fallen; ein Kondensator speichert die Arbeit V·dq, mit der seine Ladung hineinkommt, als ½CV².",
+            "why": "Prüft die Energiebilanz der Seite: Die Arbeit der Tropfen, ihre Ladung mal die Spannung ihrer Dose, über die Zeit summiert, ist 164.1 µJ, genau was die Dosen gewinnen. Hätten die Tropfen der Seite das falsche Vorzeichen, wäre die Arbeit negativ.",
+            "step": "Die Spannungen der Dosen gibt die dritte Quelle (2.4), die Energie in jeder Dose die zweite; die erste sagt, woher sie kommt. Jeder Tropfen bringt seine Ladung q in eine Dose bei der Spannung V, also die Arbeit q·V, n Tropfen pro Sekunde aus jedem Strahl."
+          }
+        }
+      },
+      "symbols": {
+        "kelvin_between": "Spannung zwischen den Dosen",
+        "kelvin_start": "Unterschied zu Beginn",
+        "kelvin_b": "Wachstumsrate",
+        "kelvin_n": "Tropfen pro Sekunde aus jedem Strahl",
+        "kelvin_cind": "Ladung pro Tropfen und Volt am Ring",
+        "kelvin_cl": "Kapazität einer Dose",
+        "kelvin_resistors": "Widerstände eines Aufbaus der Quelle, hier keine",
+        "kelvin_t": "Zeit seit dem Start",
+        "kelvin_cans": "Spannungen der beiden Dosen",
+        "kelvin_x0": "Spannungen der beiden Dosen zu Beginn",
+        "kelvin_vb": "Durchschlagspannung",
+        "kelvin_eb": "Durchschlagfeldstärke der Luft",
+        "kelvin_gap": "Abstand der Kugeln",
+        "kelvin_interval": "Zeit zwischen zwei Funken",
+        "kelvin_vr": "was ein Funke übrig lässt",
+        "kelvin_q": "Ladung eines Tropfens aus jedem Strahl"
+      }
+    }
+  }
+}

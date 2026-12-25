@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "greenhouse": {
+      "at": {
+        "board": "En una pantalla se ve un trozo de la Tierra en corte: desde arriba entra la luz del sol, una parte se devuelve y el resto calienta el suelo. El suelo irradia el calor como infrarrojo invisible, y un termómetro muestra su temperatura media.",
+        "air": "Unos deslizadores fijan cuánto brilla el sol, cuánta luz devuelve la Tierra y cuánta radiación térmica absorbe el aire. Si no absorbe nada, el termómetro marca −18,6 °C; si absorbe el 78 %, como el aire real en el modelo más simple, 14,9 °C.",
+        "co2": "Más CO₂ hace que el aire absorba un poco más, y la Tierra se calienta, pero no enseguida: el mar tarda años en seguirla."
+      },
+      "view_scene": "La radiación a través de un metro cuadrado de la Tierra y, al lado, la temperatura del suelo a lo largo de los años",
+      "view_trick": "La temperatura del suelo en equilibrio frente a la fracción que absorbe el aire",
+      "scene": {
+        "space": "Espacio",
+        "air": "Capa de aire {{t}} °C",
+        "ground": "Suelo y mar"
+      },
+      "chart": {
+        "axis_years": "años",
+        "axis_temp": "°C"
+      },
+      "trick": {
+        "caption": "Cuánto se calienta el suelo en equilibrio, frente a la fracción de su radiación térmica que absorbe el aire, con su sol y su albedo. Puntos en 0 (sin aire que absorba), 0,78 (la Tierra en el modelo) y 1 (el aire lo absorbe todo); el anillo es su aire ahora.",
+        "axis_share": "fracción que absorbe el aire (ε)",
+        "axis_temp": "°C"
+      },
+      "play": {
+        "title": "Sol, aire y mar",
+        "hint": "Al principio el suelo está tan frío como si el aire no absorbiera nada. «Empezar» hace correr los años, y se calienta hasta su equilibrio. Ajuste el sol, el albedo, el aire y el CO₂: el suelo va entonces desde su temperatura hacia el nuevo equilibrio.",
+        "sun": "Sol",
+        "sun_hint": "La radiación sobre un metro cuadrado orientado al sol. Las marcas: 1361 W/m² hoy y 953 W/m², el 70 %, como el sol joven al principio de la historia de la Tierra: con el aire de hoy, la Tierra estaría entonces a −9,6 °C.",
+        "albedo": "Albedo",
+        "albedo_hint": "La fracción de la luz solar que nubes, hielo y suelo devuelven directamente. La marca: 0,30, como la Tierra. Con 0 estaría a 41,8 °C; con 0,6, a −22,7 °C.",
+        "absorbed": "El aire absorbe (ε)",
+        "absorbed_hint": "Qué fracción de la radiación térmica del suelo se queda en la capa de aire, con 278 ppm de CO₂. La marca: 0,78, la Tierra en el modelo. Con 1 el aire lo absorbe todo, y el suelo llega a 29,6 °C.",
+        "co2": "CO₂",
+        "co2_hint": "Las marcas: 278 ppm como en 1750 y el doble, 556 ppm. Cada duplicación empuja lo mismo: 3,71 W/m².",
+        "vapour": "Vapor de agua",
+        "vapour_off": "no cambia",
+        "vapour_on": "amplifica",
+        "caption": "A la izquierda, la radiación a través de un metro cuadrado, cada flecha tan ancha como sus W/m²: en amarillo la luz solar, una parte devuelta; en rojo la radiación térmica del suelo, de la que solo una parte atraviesa la capa de aire; en naranja la radiación de la propia capa, hacia arriba y hacia abajo. A la derecha, la temperatura del suelo desde el último cambio, su equilibrio en trazos, abajo τ.",
+        "capped": "La capa de aire está en su tope: lo absorbe todo o nada, y más o menos CO₂ ya no cambia nada en este modelo. El aire real no tiene ese límite: con más CO₂ irradia al espacio desde más arriba, donde hace más frío.",
+        "years": "años",
+        "absorbed_tile": "Sol retenido",
+        "bare_tile": "Sin aire",
+        "surface_tile": "Equilibrio",
+        "greenhouse_tile": "Más caliente por el aire",
+        "share_tile": "El aire absorbe",
+        "forcing_tile": "Forzamiento del CO₂",
+        "warming_tile": "Más caliente por el CO₂",
+        "tau_tile": "Constante de tiempo",
+        "speeds": {
+          "1": "1 año por segundo",
+          "2": "2 años por segundo",
+          "5": "5 años por segundo"
+        },
+        "status": {
+          "balance": "En equilibrio: {{t}} °C. La Tierra irradia al espacio tanto como retiene de la luz solar.",
+          "ready": "El suelo está a {{t}} °C, su equilibrio a {{target}} °C. Ponga en marcha el tiempo.",
+          "warming": "Año {{year}}: {{t}} °C. El suelo se calienta hacia {{target}} °C.",
+          "cooling": "Año {{year}}: {{t}} °C. El suelo se enfría hacia {{target}} °C."
+        }
+      },
+      "model": {
+        "intro": "El modelo es el más simple que muestra el efecto invernadero, tal como Wikipedia lo describe como «modelo idealizado de efecto invernadero»: una Tierra de una sola temperatura, promediada sobre el día y la noche, los polos y el ecuador, y encima una capa de aire.",
+        "sun": "El sol ilumina el disco de la Tierra, pero su luz se reparte sobre toda la esfera, cuatro veces más superficie. La fracción α, el albedo, la devuelven directamente nubes, hielo y suelo; el resto, Q, se lo queda la Tierra.",
+        "sun_numbers": "Con 1361 W/m², el valor nominal de la Unión Astronómica Internacional, llega de media una cuarta parte, 340,25 W/m², a cada metro cuadrado; con α = 0,30 retiene 238,2 W/m².",
+        "bare": "Sin aire que absorba, el suelo irradia como un cuerpo negro según Stefan y Boltzmann, σT⁴; en equilibrio, tanto como retiene.",
+        "bare_numbers": "Eso da 254,6 K, −18,6 °C. Wikipedia da 255 K, −18 °C, calculados con 1366 W/m². Así de fría estaría la Tierra sin efecto invernadero, y a esta temperatura irradia, vista desde el espacio, también con su aire.",
+        "air": "El aire deja pasar la luz solar casi sin obstáculos, pero absorbe parte de la radiación térmica: el vapor de agua, el CO₂ y otros gases. El modelo lo resume en una capa que absorbe la fracción ε de la radiación térmica del suelo. Lo que absorbe lo vuelve a irradiar, según Kirchhoff, la mitad hacia arriba y la mitad hacia abajo.",
+        "layer": "La capa de aire está en equilibrio cuando irradia, hacia arriba y hacia abajo juntas, tanto como absorbe del suelo; por eso es más fría que el suelo por el factor 2^(1/4), absorba lo que absorba.",
+        "ground": "El suelo recibe la luz solar y la radiación de la capa hacia abajo y tiene que irradiar ambas; por eso está más caliente que sin aire, tanto más cuanto más absorbe el aire.",
+        "ground_numbers": "Wikipedia toma ε = 0,78: el suelo llega a 288,1 K, 14,9 °C, 33,5 K más que sin aire; la capa de aire está a 242,2 K, −30,9 °C. Si el aire lo absorbe todo, ε = 1, el suelo llega a 302,7 K, 29,6 °C.",
+        "co2": "Más CO₂ absorbe algo más de radiación térmica: el forzamiento ΔF crece con el logaritmo del CO₂ (Myhre y colaboradores, 1998), y Wikipedia lo convierte en una fracción ε mayor, tanto mayor que, a las temperaturas de antes, sale ΔF menos al espacio.",
+        "co2_numbers": "El doble del CO₂ de 1750, 556 en lugar de 278 ppm, empuja con 3,71 W/m²; la capa absorbe 0,019 más, y el suelo se calienta 1,13 K, hasta 16,0 °C. El aire más cálido contiene más vapor de agua, que también absorbe; Wikipedia cuenta para ello el paso del CO₂ una segunda vez: entonces 2,29 K, 17,2 °C. La mitad del CO₂ enfría 1,11 K, y cuatro veces más calienta tanto como el doble con el vapor de agua.",
+        "effect": "El efecto invernadero en vatios: la radiación térmica que sale del suelo pero no llega al espacio; en el modelo, su fracción es la mitad de lo que absorbe el aire.",
+        "effect_numbers": "El suelo de esta página irradia 390,5 W/m² y al espacio salen 238,2 W/m²: 152,3 W/m², una fracción de 0,39. El IPCC da, a partir de mediciones, 398 y 239 W/m², es decir, 159 W/m² y 0,40.",
+        "earth": "Dónde la Tierra es más que el modelo: el aire real no es una capa de una sola temperatura; se enfría con la altura e irradia al espacio desde una altura que sube con más CO₂. Por eso no tiene un límite como el de la capa, que en algún momento lo absorbe todo. Las nubes devuelven luz y a la vez retienen calor; el hielo y la nieve se funden cuando hace más calor, y la Tierra devuelve menos luz; el agua se evapora y lleva calor hacia arriba. El modelo deja todo eso fuera, y la Tierra real no está igual de caliente en todas partes."
+      },
+      "computed": {
+        "system": "La rapidez con que la Tierra sigue a su equilibrio la fija sobre todo el mar. La página toma su capa superior mezclada, de 70 m de profundidad sobre el 70 % de la Tierra (Kleeman): 2,10·10⁸ J por cada kelvin y cada metro cuadrado. El aire sigue al suelo de inmediato; todo su calor equivale al de los 2,5 m superiores del mar.",
+        "equations": "El suelo se calienta con lo que recibe del sol y del aire, menos lo que irradia; cerca de su equilibrio se acerca a él con la constante de tiempo τ, como en toda ecuación de primer orden.",
+        "solved": "Como la radiación crece con la cuarta potencia de la temperatura, la ecuación no es lineal, y la página calcula por pasos: con el método clásico de Runge-Kutta cada 0,05 años, una muestra cada décima de año, durante cinco constantes de tiempo. Para la Tierra de esta página τ = 2,0 años; tras duplicarse el CO₂, el suelo ha recorrido el 63 % del camino al cabo de 2 años. El navegador da los mismos pasos.",
+        "left_out": "Se deja fuera: que el aire se enfría con la altura y con más CO₂ irradia desde más arriba; las distintas longitudes de onda de la radiación térmica, una sola ε para todas; las nubes; el hielo y la nieve, cuyo albedo depende de la temperatura; la evaporación y la convección; el océano profundo, que tarda siglos; el día y la noche, las estaciones y las latitudes; otros gases y el polvo. El vapor de agua es un sustituto, no una retroalimentación sobre la temperatura."
+      },
+      "sweet": {
+        "trick": "El aire deja pasar la luz solar, pero frena parte de la radiación térmica del suelo y devuelve la mitad hacia abajo. Así el suelo recibe más que solo la luz solar y tiene que estar más caliente para volver a irradiarlo todo. Al final sale al espacio exactamente tanto como la Tierra retiene del sol: solo que una parte viene de la fría capa de aire y otra por la ventana que esta deja abierta.",
+        "numbers": "En la Tierra de esta página, el suelo recibe 238,2 W/m² del sol y 152,3 W/m² del aire, 390,5 W/m² en total. Para irradiar tanto tiene que estar a 14,9 °C en lugar de −18,6 °C. Al espacio salen 85,9 W/m² por la ventana y 152,3 W/m² desde la capa de aire, de nuevo 238,2 W/m²."
+      },
+      "symbols": {
+        "Q": "luz solar que retiene de media un metro cuadrado de la Tierra",
+        "S": "radiación del sol sobre un metro cuadrado orientado hacia él",
+        "alpha": "albedo: la fracción devuelta directamente",
+        "sigma": "constante de Stefan-Boltzmann",
+        "Te": "temperatura del suelo sin aire que absorba",
+        "eps": "fracción de la radiación térmica que absorbe la capa de aire",
+        "Ta": "temperatura de la capa de aire",
+        "Ts": "temperatura del suelo",
+        "back": "radiación de la capa hacia abajo",
+        "dF": "forzamiento del CO₂: tanto menos sale al espacio",
+        "C": "CO₂ en el aire",
+        "C0": "CO₂ de 1750, 278 ppm",
+        "deps": "cuánto más absorbe la capa",
+        "G": "efecto invernadero: radiación térmica que no llega al espacio",
+        "cap": "capacidad calorífica de un metro cuadrado de la Tierra",
+        "t": "tiempo",
+        "tau": "constante de tiempo",
+        "f": "fracción de la Tierra cubierta por el mar",
+        "rho": "densidad del agua de mar",
+        "c": "capacidad calorífica específica del agua",
+        "h": "profundidad de la capa mezclada"
+      }
+    },
+    "checks": {
+      "cases": {
+        "greenhouse": {
+          "bare": {
+            "title": "Sin aire que absorba, 254,8 K",
+            "setting": "El sol de Wikipedia, 1366 W/m², el albedo 0,30, el aire sin absorber nada (ε = 0).",
+            "reads": "Wikipedia calcula el modelo con S₀ = 1366 W/m² y α = 0,30; sin atmósfera, T_s es igual a T_e = [S₀(1 − α)/(4σ)]^(1/4), 255 K, −18 °C, en su tabla 254,8 K. Penn State: con A = 0,3 y S = 1370 W/m², 255 K, «Too cold!».",
+            "why": "Comprueba lo caliente que la página deja el suelo sin aire que absorba: la fórmula de Wikipedia a mano con 1366 W/m² da 254,81 K, −18,3 °C; con los 1361 W/m² de esta página son 254,6 K."
+          },
+          "earth": {
+            "title": "Bajo la capa de aire, 288,3 K",
+            "setting": "El sol de Wikipedia, 1366 W/m², el albedo 0,30 y su aire, ε = 0,78, con 278 ppm de CO₂.",
+            "reads": "Wikipedia: la capa irradia hacia arriba y hacia abajo, 2εσT_a⁴ = εσT_s⁴; con ε = 0,78, T_s = 288,3 K y T_a = 242,5 K, cerca de los 287,2 K medidos. «Earth's energy budget» de Wikipedia: 288 K y 242 K, cerca de los promedios observados. Penn State: con ε = 0,77, 288 K, «Just right!».",
+            "why": "Comprueba el suelo bajo la capa de aire: la fórmula de Wikipedia a mano da 288,33 K y para la capa 242,45 K, como Wikipedia hasta la décima."
+          },
+          "window": {
+            "title": "El doble de CO₂: la capa absorbe 0,019 más",
+            "setting": "El sol de Wikipedia, 1366 W/m², el albedo 0,30 y su aire, ε = 0,78, con 556 ppm de CO₂, el doble que en 1750.",
+            "reads": "Wikipedia: el CO₂ duplicado empuja con 3,71 W/m²; ΔF↑ = Δε(σT_a⁴ − σT_s⁴) con las temperaturas para ε = 0,78 da Δε = 0,019. «Radiative forcing» de Wikipedia, según Myhre y colaboradores: ΔF = 5,35 · ln(C/C₀) W/m², C₀ = 278 ppm (1750). Myhre y colaboradores: su forzamiento del CO₂ es un 15 % menor que el anterior del IPCC.",
+            "why": "Comprueba cómo la página lleva el CO₂ a la capa de aire: 5,35 · ln 2 = 3,71 W/m² dividido por σT_s⁴ − σT_a⁴ a 288,33 y 242,45 K da a mano Δε = 0,01893, el 0,019 de Wikipedia."
+          },
+          "vapour": {
+            "title": "Con el vapor de agua, 2,28 K más",
+            "setting": "El sol de Wikipedia, 1366 W/m², el albedo 0,30 y su aire, ε = 0,78, con 556 ppm de CO₂; el vapor de agua amplifica.",
+            "reads": "Wikipedia: un sustituto sencillo de la retroalimentación del vapor de agua es otro Δε = 0,02, 0,04 en total; entonces el modelo predice 2,4 K para el doble de CO₂. «Climate change feedbacks» de Wikipedia: el vapor de agua duplica aproximadamente el calentamiento del CO₂ solo.",
+            "why": "Comprueba el vapor de agua de la página: cuenta el paso del CO₂ dos veces, 0,0379, y el suelo se calienta 2,28 K, un 5,0 % menos que los 2,4 K de Wikipedia. Se permite un 6 %: Wikipedia redondea dos veces 0,019 a 0,02, y su 0,04 es un 5,7 % más."
+          },
+          "effect": {
+            "title": "Efecto invernadero de 152,3 W/m²",
+            "setting": "La Tierra de esta página: 1361 W/m², el albedo 0,30, ε = 0,78, 278 ppm de CO₂.",
+            "reads": "Wikipedia, según el IPCC: de la superficie salen de media 398 W/m² de radiación térmica, solo 239 W/m² llegan al espacio; el efecto invernadero es de 159 W/m², una fracción de 0,40. «Earth's energy budget» de Wikipedia: el modelo de una capa da temperaturas cercanas a los promedios observados.",
+            "why": "Comprueba el efecto invernadero de la página frente al medido: σT_s⁴ − Q = 390,5 − 238,2 = 152,3 W/m², un 4,2 % menos que 159 W/m². Se permite una vigésima parte: la página tiene una sola temperatura para todo el suelo; el real está más caliente aquí y más frío allá, y por eso irradia más que a su temperatura media."
+          },
+          "course": {
+            "title": "Al cabo de 2 años, 288,77 K",
+            "setting": "La Tierra de esta página con 556 ppm de CO₂; el suelo parte de su equilibrio con 278 ppm.",
+            "reads": "Kleeman: la capacidad calorífica de un metro cuadrado de la Tierra a partir de 0,7 de mar, 1025 kg/m³, 4186 J/(kg·K) y 70 m de capa mezclada; δT = (P_gain − P_loss)δt/C_E; la temperatura puede tardar muchos años en alcanzar su nuevo equilibrio. Wikipedia: el equilibrio de la capa. Myhre y colaboradores, a través de Wikipedia: 5,35 · ln(C/C₀).",
+            "why": "Comprueba los pasos de tiempo de la página: la ecuación tiene solución cerrada; despejada a mano la temperatura, da 288,77 K al cabo de 2 años, el 63 % del camino; la página, con Runge-Kutta cada 0,05 años, lo mismo con más de diez cifras.",
+            "step": "Ninguna fuente escribe la ecuación así. Un metro cuadrado de mar con capacidad calorífica C recibe Q del sol y εσT_a⁴ del aire e irradia σT_s⁴; con T_a⁴ = T_s⁴/2 queda C·dT_s/dt = Q − (1 − ε/2)σT_s⁴. Descomponiendo 1/(T∞⁴ − T⁴) en dos fracciones, se puede integrar."
+          }
+        }
+      },
+      "symbols": {
+        "greenhouse_Te": "temperatura del suelo sin aire que absorba",
+        "greenhouse_S": "radiación del sol, 1366 W/m² en Wikipedia",
+        "greenhouse_alpha": "albedo, 0,30",
+        "greenhouse_sigma": "constante de Stefan-Boltzmann",
+        "greenhouse_Ts": "temperatura del suelo",
+        "greenhouse_Ta": "temperatura de la capa de aire",
+        "greenhouse_eps": "fracción que absorbe la capa de aire, 0,78",
+        "greenhouse_dF": "forzamiento: tanto menos sale al espacio",
+        "greenhouse_C": "CO₂, y el de 1750, 278 ppm",
+        "greenhouse_deps": "cuánto más absorbe la capa",
+        "greenhouse_dTs": "calentamiento del suelo",
+        "greenhouse_G": "efecto invernadero",
+        "greenhouse_SLR": "radiación térmica del suelo",
+        "greenhouse_OLR": "radiación térmica al espacio",
+        "greenhouse_cap": "capacidad calorífica de un metro cuadrado de la Tierra",
+        "greenhouse_b": "(1 − ε/2)·σ",
+        "greenhouse_T": "temperatura del suelo en el instante t, al principio T₀",
+        "greenhouse_Tinf": "equilibrio del suelo",
+        "greenhouse_t": "tiempo"
+      }
+    }
+  }
+}

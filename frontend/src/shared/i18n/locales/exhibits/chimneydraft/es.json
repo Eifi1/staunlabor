@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "chimneydraft": {
+      "at": {
+        "scene": "En la casa arde un fuego, y sobre él se alza una chimenea de ocho metros. Nadie bombea, nada gira y, sin embargo, abajo entra sin cesar aire fresco al fuego y arriba sale el humo.",
+        "page": "Aquí se ponen lado a lado dos columnas de aire de igual altura: a la izquierda el aire de fuera, a la derecha el de la chimenea. La más ligera sube. Elija altura, anchura y temperaturas, y vea con qué fuerza tira y cuánto aire pasa."
+      },
+      "view_scene": "A la izquierda, a trazos, una columna del aire exterior; a la derecha, una chimenea igual de alta con aire caliente; entre ambas, una flecha hacia donde empuja el aire",
+      "view_chart": "Tiro y cantidad de aire según la altura de la chimenea: el tiro sube en línea recta, el aire cada vez más despacio",
+      "view_heat": "Tiro y cantidad de aire según la temperatura en la chimenea: el tiro sigue subiendo, la cantidad de aire tiene un máximo",
+      "play": {
+        "title": "Haga tirar la chimenea",
+        "hint": "«Invierno» es la chimenea de una casa con fuego; «Verano», la misma sin fuego en un día caluroso. «Torre» tiene las medidas de la torre solar de Manzanares, en España.",
+        "winter": "Invierno",
+        "summer": "Verano",
+        "tower": "Torre",
+        "wall": "Pared de la chimenea",
+        "soot": "Con hollín",
+        "sheet": "Chapa lisa",
+        "caption": "Más puntos significan aire más denso. Altura y anchura no están a la misma escala, y el aire rápido se dibuja más lento de lo que va. La columna de la izquierda está solo para comparar.",
+        "height": "Altura",
+        "height_hint": "Del fuego a la boca. Las marcas: chimenea de casa, 8 m; torre solar, 194,6 m.",
+        "width": "Anchura",
+        "width_hint": "Medida por dentro, redonda. Las marcas: 20 cm y 10,16 m.",
+        "inside": "Temperatura dentro",
+        "inside_hint": "La media de toda la altura. Las marcas: 20 °C sin fuego, 150 °C con fuego.",
+        "outside": "Temperatura fuera",
+        "outside_hint": "Las marcas: 5 °C y 30 °C.",
+        "losses": "Resistencia en el camino",
+        "losses_hint": "Todo menos la pared. 1 significa paso libre: solo se pierde el impulso del aire que sale. 13 vale con un fuego de carbón en la parrilla.",
+        "status": {
+          "still": "Igual de caliente dentro que fuera: ambas columnas pesan lo mismo y nada tira.",
+          "up": "Tira: abajo el aire exterior empuja con {{pa}} Pa más. El aire sube a {{v}} m/s, {{kg}} kg por minuto.",
+          "down": "Tira al revés: dentro hace más frío y la columna de la chimenea pesa más. El aire baja a {{v}} m/s, {{kg}} kg por minuto.",
+          "best": "Lo máximo pasaría a {{best}} °C; ahora es el {{share}} % de eso."
+        },
+        "pull": "Tiro",
+        "speed": "Velocidad del aire",
+        "flow": "Aire por la chimenea",
+        "best": "Mejor temperatura dentro",
+        "limit": "Como máximo, a cualquier altura",
+        "wall_share": "Resistencia de la pared",
+        "weight": "{{kg}} kg por m²",
+        "outside_label": "Fuera {{c}} °C",
+        "inside_label": "Dentro {{c}} °C"
+      },
+      "chart": {
+        "pull": "Tiro",
+        "flow": "Aire por la chimenea",
+        "axis_share": "% del valor más alto",
+        "axis_height": "Altura de la chimenea, m",
+        "caption": "Su chimenea a cualquier altura, 100 % a 200 m; los puntos son su altura. El doble de alta tira el doble, pero deja pasar menos del doble de aire."
+      },
+      "heat": {
+        "pull": "Tiro",
+        "flow": "Aire por la chimenea",
+        "axis_share": "% del valor más alto",
+        "axis_heat": "Temperatura dentro, °C",
+        "caption": "Para la chimenea que ha ajustado arriba. La línea de puntos es la mejor temperatura: por encima tira más, pero pasa menos aire. Donde las curvas quedan por debajo del 0 %, dentro hace más frío que fuera y el aire baja."
+      },
+      "sweet": {
+        "trick": "El truco: arriba nada aspira. El aire frío de fuera empuja por abajo, porque su columna pesa más. Ocho metros de aire a 5 °C pesan 10,2 kg sobre cada metro cuadrado; ocho metros a 150 °C, solo 6,7 kg.",
+        "numbers": "En la abertura de esta chimenea, la diferencia es de 109 gramos. Basta para empujar 3,7 kg de aire por minuto a través del fuego. Cada metro de altura añade otro tanto: por eso una chimenea alta tira más.",
+        "heat": "Pero más caliente no siempre es mejor. El aire caliente sube más rápido, pero también es menos denso. Con 5 °C fuera, pasa más aire cuando la chimenea está a 283 °C. A 800 °C es solo el 88 % de eso."
+      },
+      "model": {
+        "intro": "Dos columnas de aire de igual altura descansan sobre el mismo suelo, una fuera y otra en la chimenea. El aire caliente es menos denso, así que su columna pesa menos. Abajo, donde se encuentran, la más pesada empuja más.",
+        "pull": "El tiro es la diferencia de ambos pesos sobre un metro cuadrado. Crece al mismo ritmo que la altura.",
+        "pull_numbers": "En la chimenea de la casa son 34 Pa, el peso de 3,5 kg sobre un metro cuadrado. Con 16 m de altura serían 68 Pa.",
+        "way_intro": "Para que el aire fluya, el tiro debe vencer lo que estorba: el fuego, la pared de la chimenea y la inercia del propio aire.",
+        "way": "Ir el doble de rápido exige cuatro veces más tiro. ζ reúne lo que se pierde en el fuego y al salir. La segunda parte es el roce con la pared: crece con la altura y es pequeña en chimeneas anchas.",
+        "way_numbers": "En la chimenea de la casa, la pared supone el 13 % de la resistencia. Con el doble de anchura, 40 cm, deja pasar cuatro veces más aire: 15,2 kg por minuto.",
+        "speed": "Las dos ecuaciones juntas dan la velocidad. En una chimenea muy alta solo frena la pared, que es tan larga como alta es la chimenea. Por eso la altura se cancela y queda una velocidad máxima.",
+        "speed_numbers": "La chimenea de la casa llega a 2,3 m/s. Con 16 m tiraría el doble, pero solo pasaría un tercio más de aire. Ocho veces más alta, con 64 m, sería algo más del doble. En este modelo nunca superaría 6,5 m/s.",
+        "best_intro": "Para el fuego no cuenta la velocidad, sino cuántos kilogramos de aire llegan.",
+        "best": "La masa es densidad por velocidad por área. Es máxima cuando el aire de dentro tiene la mitad de densidad que el de fuera. Para aire puro: el doble de caliente, contado en kelvin.",
+        "best_numbers": "Con 5 °C fuera son 283 °C. El máximo es plano: ya a 150 °C pasa el 95 %, y calentar más sería derrochar. El ingeniero William Rankine calculó en el siglo XIX con humos algo más pesados que el aire y obtuvo 318 °C con 10 °C fuera. Su regla: tan caliente que casi funda el plomo.",
+        "summer": "Si fuera hace más calor que en la chimenea, todo se invierte. Un día de verano a 30 °C, el aire de la chimenea, a 20 °C, es el más pesado. Tira hacia abajo con 3,1 Pa y el aire desciende a 0,59 m/s.",
+        "tower": "A quien construye bien alto le basta poco calor. En Manzanares, en España, el sol calentaba hasta 17 °C el aire bajo un gran techo. Una torre de 194,6 m lo hacía subir, según el pasaje de la fuente, a hasta 12 o hasta 15 m/s. El modelo da 12,7 m/s si nada más estorba.",
+        "to_balloon": "El mismo aire ligero sostiene también una cesta con personas:",
+        "to_rijke": "Y aquí el propio tiro hace sonar un tubo:"
+      },
+      "computed": {
+        "order": "La página calcula por orden: de las temperaturas, las densidades; de ellas, el tiro; luego, la velocidad y la cantidad de aire. Todo son fórmulas cerradas, nada se calcula paso a paso.",
+        "density": "La densidad del aire seco al nivel del mar, dentro y fuera. El doble de temperatura en kelvin da la mitad de densidad.",
+        "assumed": "Los números de la resistencia proceden de Péclet, según los recoge Rankine: 12 para la parrilla, medido con fuegos de carbón, más 1 para la salida; λ = 0,048 para paredes con hollín es una estimación suya. Para chapa lisa, λ = 0,019. Un fuego de leña o una estufa con registro tiene otros valores; de ahí el control. La altura, la anchura y los 150 °C de la chimenea de casa son supuestos.",
+        "left_out": "Fuera del modelo: el humo se enfría al subir, así que una chimenea muy alta sobre un fuego pequeño tira peor que aquí. Faltan también el viento sobre la boca, el combustible quemado en el humo y una casa tan hermética que apenas entra aire."
+      },
+      "symbols": {
+        "dp": "Tiro: la diferencia de las dos presiones abajo",
+        "g": "Aceleración de la gravedad, 9,81 m/s²",
+        "H": "Altura de la chimenea",
+        "rhoo": "Densidad del aire de fuera",
+        "rhoi": "Densidad del aire de dentro",
+        "v": "Velocidad del aire en la chimenea",
+        "zeta": "Resistencia del fuego y de la salida",
+        "lambda": "Rozamiento de la pared: con hollín 0,048, chapa lisa 0,019",
+        "D": "Anchura interior de la chimenea",
+        "Ti": "Temperatura dentro, contada desde el cero absoluto",
+        "To": "Temperatura fuera, contada desde el cero absoluto",
+        "p": "Presión del aire al nivel del mar, 101 325 Pa",
+        "vmax": "Velocidad que ninguna altura supera",
+        "m": "Masa de aire por segundo",
+        "A": "Área de la abertura",
+        "rho": "Densidad del aire",
+        "M": "Masa de un mol de aire, 0,02896 kg/mol",
+        "R": "Constante de los gases, 8,314 J/(mol·K)",
+        "T": "Temperatura, contada desde el cero absoluto"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "chimneydraft_dp": "Tiro: la diferencia de las dos presiones abajo",
+        "chimneydraft_g": "Aceleración de la gravedad, 9,81 m/s²",
+        "chimneydraft_H": "Altura de la chimenea",
+        "chimneydraft_rhoo": "Densidad del aire de fuera",
+        "chimneydraft_rhoi": "Densidad del aire de dentro",
+        "chimneydraft_v": "Velocidad del aire en la chimenea",
+        "chimneydraft_zeta": "Resistencia del fuego y de la salida",
+        "chimneydraft_lambda": "Rozamiento de la pared: con hollín 0,048, chapa lisa 0,019",
+        "chimneydraft_D": "Anchura interior de la chimenea",
+        "chimneydraft_Ti": "Temperatura dentro, contada desde el cero absoluto",
+        "chimneydraft_To": "Temperatura fuera, contada desde el cero absoluto",
+        "chimneydraft_p": "Presión del aire al nivel del mar, 101 325 Pa",
+        "chimneydraft_C": "Gravedad por masa molar del aire entre la constante de los gases, 0,0342 K/m"
+      },
+      "cases": {
+        "chimneydraft": {
+          "inches": {
+            "title": "Chimenea de fábrica de 100 pies: 0,67 pulgadas de agua",
+            "setting": "30,48 m de alto, 260 °C dentro, 15,6 °C fuera. La anchura de 1,5 m no influye en el tiro.",
+            "reads": "El tiro.",
+            "why": "Comprueba el tiro con el ejemplo del manual de un fabricante de calderas. Su resultado equivale a 166,9 Pa, redondeado a dos cifras; la página da 167,6 Pa."
+          },
+          "peclet": {
+            "title": "Chimenea de casa según Péclet: 2,34 m/s",
+            "setting": "8 m de alto, 20 cm de ancho, con hollín, 150 °C dentro, 5 °C fuera, fuego de carbón en la parrilla.",
+            "reads": "La velocidad del aire.",
+            "why": "Comprueba la velocidad con la fórmula de Péclet y sus propios números, tal como la imprime Rankine. Allí son pies y un cuarto de la anchura; aquí, metros y la anchura entera."
+          },
+          "tower": {
+            "title": "Torre solar de Manzanares: de 12 a 15 m/s",
+            "setting": "194,6 m de alto, 10,16 m de ancho, chapa lisa, 17 °C más caliente dentro que fuera, nada más en el camino.",
+            "reads": "La velocidad del aire.",
+            "why": "Comprueba la velocidad con lo que se dice de la planta real. La fuente da «hasta» 12 m/s en un pasaje y como mucho 15 m/s en otro, y «hasta» 17 °C, no necesariamente a la vez. Se compara con el punto medio, 13,5 m/s; la tolerancia llega a ambos. La página da 12,7 m/s. No conoce el techo ni la turbina, que también frenan; que quede entre los dos es en parte suerte."
+          },
+          "summer": {
+            "title": "Verano sin fuego: 3,1 Pa hacia abajo",
+            "setting": "La chimenea de casa, 20 °C dentro, 30 °C fuera.",
+            "reads": "El tiro, con su signo.",
+            "why": "Comprueba que el tiro se invierte. La fuente redondea su constante a 0,0342 K/m; de ahí la pequeña diferencia."
+          },
+          "best": {
+            "title": "Mejor temperatura con 10 °C fuera: 293 °C",
+            "setting": "La chimenea de casa con 10 °C fuera y ya 293 °C dentro.",
+            "reads": "La mejor temperatura dentro.",
+            "why": "Comprueba dónde pasa más aire. Rankine da 318 °C para los humos, porque los toma cuatro centésimas más pesados que el aire.",
+            "step": "Según Rankine, el gas tiene entonces la mitad de densidad que el aire exterior. El aire llega a la mitad de densidad cuando su temperatura en kelvin se duplica: 2 · 283,15 K = 566,3 K, es decir, 293 °C."
+          },
+          "duct": {
+            "title": "Conducto de ventilación en invierno: 3,19 m/s",
+            "setting": "8 m de alto, 20 cm de ancho, chapa lisa, 20 °C dentro, −10 °C fuera, nada más en el camino.",
+            "reads": "La velocidad del aire.",
+            "why": "Comprueba la velocidad sin fuego, solo con el calor de la habitación. La fuente calcula un conducto de solo 3,5 m en la misma casa y obtiene 3,7 m/s.",
+            "step": "La fórmula de la fuente, con el conducto tan largo como alta es la columna: √(2 · 9,81 · 0,114 · 8 / (0,019 · 8 / 0,2 + 1)) = 3,19 m/s."
+          }
+        }
+      }
+    }
+  }
+}

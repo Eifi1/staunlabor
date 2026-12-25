@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "vessels": {
+      "at": {
+        "fork": "Eine Ader kommt von links und gabelt sich in zwei Äste. Sie bestimmen, wie weit jede der drei ist.",
+        "costs": "Durch eine enge Ader muss das Herz das Blut mit viel Druck pressen. Eine weite Ader fasst viel Blut, und Blut zu erhalten kostet den Körper Energie. Irgendwo dazwischen ist die Ader am günstigsten. Finden Sie die Stelle?",
+        "model": "Die Idee beschrieb Cecil D. Murray 1926. Die Seite zeigt ein Modell für Adern von etwa 1 mm Weite. Über eine bestimmte Ader in einem Menschen sagt sie nichts."
+      },
+      "view_fork": "Eine Ader, die sich in zwei Äste gabelt, mit dem Blut, das hindurchfliesst",
+      "view_cost": "Was die gewählte Ader kostet, über ihrer Weite",
+      "view_drag": "Wie stark das Blut an der Wand reibt, über der Weite, für zwei Adern",
+      "scene": {
+        "label": "{{width}} mm, Reibung {{drag}} Pa"
+      },
+      "chart": {
+        "up": "Kosten in µW für 1 cm",
+        "along": "Weite der Ader in mm",
+        "push": "Pumpen",
+        "keep": "Unterhalt",
+        "sum": "zusammen",
+        "caption": "Was 1 cm der gewählten Ader kostet, bei dem Blut, das sie führt. Der Punkt ist Ihre Weite. Kostet sie mehr, als das Bild zeigt, liegt er am oberen Rand."
+      },
+      "drag": {
+        "up": "Reibung an der Wand in Pa",
+        "along": "Weite der Ader in mm",
+        "narrow": "zu eng: weiter werden",
+        "wide": "zu weit: enger werden",
+        "caption": "Kräftige Linie: eine Ader mit 2.5 mL pro Minute. Blasse Linie: ein Ast mit der Hälfte. Beide sind dort am günstigsten, wo sie die gestrichelte Linie kreuzen."
+      },
+      "play": {
+        "title": "Die günstigste Weite suchen",
+        "hint": "Wählen Sie eine Ader und ändern Sie ihre Weite, bis ihre Wand grün wird. Dann die nächste. Die Knöpfe darunter setzen alle drei auf einmal.",
+        "vessel": "Welche Ader?",
+        "parts": {
+          "trunk": "Stamm",
+          "upper": "Oberer Ast",
+          "lower": "Unterer Ast"
+        },
+        "rules_label": "Alle drei Weiten nach einer Regel setzen",
+        "rules": {
+          "cubes": "Günstigste (3)",
+          "coronary": "Wie am Herzen (2.39)",
+          "squares": "Gleiche Fläche (2)"
+        },
+        "half": "Halbieren",
+        "width": "Weite",
+        "width_hint": "Der innere Durchmesser der gewählten Ader.",
+        "flow": "Blut im Stamm",
+        "flow_hint": "So viel fliesst hindurch, egal wie weit die Adern sind. Das Modell hält den Fluss fest.",
+        "share": "Davon in den oberen Ast",
+        "share_hint": "Der Rest fliesst durch den unteren Ast.",
+        "caption": "Ockerfarbene Wand: zu eng. Blaue Wand: zu weit. Grüne Wand: die günstigste Weite. Die Punkte laufen 40-mal langsamer als das Blut, sehr schnelle noch langsamer.",
+        "fork_title": "Die Gabel",
+        "push_tile": "Pumpen",
+        "keep_tile": "Unterhalt des Bluts",
+        "drag_tile": "Reibung an der Wand",
+        "speed_tile": "Tempo des Bluts",
+        "drop_tile": "Druckverlust",
+        "drop_note": "{{times}}-mal der bei günstigster Weite",
+        "trunk_cube_tile": "Stammweite hoch 3",
+        "branch_cubes_tile": "Astweiten hoch 3, zusammen",
+        "exponent_tile": "Exponent der Gabel",
+        "no_exponent": "keiner: Ein Ast ist so weit wie der Stamm oder weiter",
+        "status": {
+          "narrow": "{{name}}: zu eng. Das Pumpen ist zu teuer, der Zentimeter kostet {{more}} % mehr als nötig. Das Blut reibt mit {{drag}} Pa an der Wand.",
+          "wide": "{{name}}: zu weit. Der Unterhalt ist zu teuer, der Zentimeter kostet {{more}} % mehr als nötig. Das Blut reibt mit {{drag}} Pa an der Wand.",
+          "best": "{{name}}: die günstigste Weite. Das Blut reibt mit {{drag}} Pa an der Wand.",
+          "fork": "Die ganze Gabel kostet {{more}} % mehr als nötig.",
+          "fork_best": "Alle drei sitzen: Die Kuben der Astweiten ergeben ungefähr den Kubus der Stammweite."
+        }
+      },
+      "sweet": {
+        "feel": "Keine Ader kennt den Plan des ganzen Netzes. Im Modell braucht sie ihn auch nicht. Bei der günstigsten Weite reibt das Blut an jeder Wand gleich stark, hier mit 1.5 Pa, ob viel hindurchfliesst oder wenig. Also genügt eine Regel: Reibt es stärker, werde weiter. Reibt es schwächer, werde enger.",
+        "answer": "Die Reibung bestimmt auch in echten Arterien wesentlich mit, wie weit sie sind, sofort und auf Dauer. Das ist in Versuchen gut belegt. Überall gleich ist sie dort aber nicht. Beim Menschen wurden im Mittel 1.1 bis 1.3 Pa in der Halsschlagader, 0.3 bis 0.5 Pa in den Schlagadern von Oberarm und Oberschenkel gemessen, bei Tieren in kleinsten Arterien etwa 1 bis 5 Pa.",
+        "nearly": "Genau treffen muss eine Ader die Weite nicht, denn um den günstigsten Punkt ist die Kurve flach. Eine Auswertung von 18 Studien fand für die Arterien des Herzens den Exponenten 2.39 statt 3. Teilt sich das Blut in zwei Hälften, ist ein Ast damit 0.75-mal so weit wie der Stamm statt 0.79-mal. In diesem Modell kostet eine solche Gabel nur 0.8 % mehr als die günstigste."
+      },
+      "model": {
+        "intro": "Jedes Stück Ader kostet zweimal: Das Blut muss hindurch, und das Blut darin muss erhalten werden. Das eine spricht für weite Adern, das andere für enge.",
+        "cost": "Links die Leistung fürs Pumpen, nach dem Gesetz von Hagen und Poiseuille, rechts die für den Unterhalt des Bluts. Das Pumpen wird mit der vierten Potenz der Weite billiger, der Unterhalt mit der zweiten teurer.",
+        "prices": "Das Blut ist mit 3.5 mPa·s angesetzt. Was sein Unterhalt kostet, ist hier angenommen: λ ist so gewählt, dass die günstigste Reibung 1.5 Pa beträgt. Diesen Wert nennen Reneman und Hoeks als den der Theorie. Das ergibt 643 W/m³. Die Verhältnisse der Weiten hängen nicht davon ab.",
+        "best": "Am günstigsten ist die Ader, wo der Unterhalt genau doppelt so viel kostet wie das Pumpen. Dann wächst der Fluss mit dem Kubus der Weite: Achtmal so viel Blut braucht nur eine doppelt so weite Ader.",
+        "flat": "Für 2.5 mL pro Minute sind das 1.00 mm, für die Hälfte davon 0.79 mm. Ein Fünftel zu eng kostet 24 % mehr, ein Fünftel zu weit 12 % mehr.",
+        "cubes": "Was durch den Stamm kommt, fliesst durch die Äste weiter. Sind alle drei am günstigsten, ergeben die Kuben der Astweiten zusammen den Kubus der Stammweite. Das ist das Gesetz von Murray.",
+        "drag": "So stark reibt das Blut auf jedem Quadratmeter der Wand. Bei der günstigsten Weite fällt der Fluss heraus: Die Reibung ist in jeder Ader gleich.",
+        "measured": "Für den ganzen Körper gilt das Gesetz nicht. Reneman und Hoeks schliessen aus Messungen, dass sich der Exponent ändert, möglicherweise von 2 in grossen Arterien bis etwa 3 in den kleinsten. Beim Exponenten 2 bleibt die Querschnittsfläche gleich und damit das Tempo.",
+        "plants": "Auch Pflanzen leiten Wasser durch Röhren. Katherine McCulloh und ihre Mitautoren fanden in zusammengesetzten Blättern und in Kletterpflanzen im Allgemeinen eine Übereinstimmung mit dem Gesetz. Im Holz von Nadelbäumen fanden sie keine: Dort stützen die Röhren auch den Baum.",
+        "half": "Halb so weit bei gleichem Fluss heisst: 16-mal so viel Druckverlust auf jedem Zentimeter. Diese Ader kostet dann 5.5-mal so viel wie die günstigste. In einem Körper muss der Fluss dabei nicht gleich bleiben.",
+        "heart": "Warum das Blut auch zwischen zwei Herzschlägen fliesst:",
+        "lung": "Röhren, die sich mit Luft statt Blut immer wieder gabeln:",
+        "tree": "Wie das Wasser durch die Röhren im Holz steigt:"
+      },
+      "computed": {
+        "closed": "Für jede Ader genügen fertige Formeln, ohne Zeitschritte. Gerechnet wird je 1 cm von Stamm und Ästen.",
+        "exponent": "Zu drei Weiten sucht die Seite durch fortgesetztes Halbieren den Exponenten x, mit dem die Rechnung aufgeht. Umgekehrt legt ein Exponent fest, wie weit ein Ast für seinen Teil des Bluts wird. So setzen die drei Knöpfe die Äste.",
+        "assumed": "Der Stamm bekommt bei allen drei Knöpfen seine günstigste Weite. Als günstigste Weite zählt hier, was höchstens 1.5 % daneben liegt; das kostet weniger als 0.1 % mehr.",
+        "left_out": "Weggelassen sind: der Puls, die dehnbaren Wände, Blut, das in engen Adern und bei schnellem Fluss dünnflüssiger wird, die Verluste an der Gabel selbst, Wirbel und der Winkel der Äste."
+      },
+      "symbols": {
+        "P": "Leistung, die ein Stück Ader kostet",
+        "Q": "Fluss, das Blut je Sekunde",
+        "r": "Radius der Ader, die halbe Weite",
+        "r_best": "günstigster Radius der Ader",
+        "l": "Länge des Stücks",
+        "mu": "Zähigkeit des Bluts",
+        "lambda": "Leistung für den Unterhalt je Kubikmeter Blut",
+        "Q0": "Fluss im Stamm",
+        "Q12": "Fluss in den Ästen",
+        "d0": "Weite des Stamms",
+        "d12": "Weiten der Äste",
+        "tau": "Reibung an der Wand (Schubspannung)",
+        "x": "Exponent der Gabel"
+      }
+    },
+    "checks": {
+      "cases": {
+        "vessels": {
+          "cost": {
+            "title": "Was ein Stamm von 1.4 mm kostet",
+            "setting": "2.5 mL pro Minute, der Stamm 1.4 mm weit.",
+            "reads": "Die Summe, wie sie Wikipedia nach Murray schreibt: 0.64 µW fürs Pumpen und 9.90 µW für den Unterhalt, zusammen 10.54 µW je Zentimeter.",
+            "why": "Prüft beide Kosten einer Ader."
+          },
+          "drag": {
+            "title": "Überall dieselbe Reibung",
+            "setting": "2.5 mL pro Minute, alle drei Adern bei der günstigsten Weite.",
+            "reads": "Alarcón, Byrne und Maini: Die Reibung ist die Wurzel aus Unterhalt mal Zähigkeit. Mit 643 W/m³ und 3.5 mPa·s sind das 1.5 Pa.",
+            "why": "Prüft die Reibung im oberen Ast, der nur die Hälfte des Bluts führt."
+          },
+          "young": {
+            "title": "Zwei gleiche Äste: 1.26",
+            "setting": "2.5 mL pro Minute, je zur Hälfte in die Äste.",
+            "reads": "Die Regel von Thomas Young aus dem frühen 19. Jahrhundert: Zwei gleiche Äste gehören zu einem Stamm, der um die dritte Wurzel aus 2 weiter ist, also 1.26-mal.",
+            "why": "Prüft das Verhältnis der günstigsten Weiten."
+          },
+          "half": {
+            "title": "Halb so weit: 16-mal der Druck",
+            "setting": "2.5 mL pro Minute, der Stamm mit 0.498 mm halb so weit wie der günstigste.",
+            "reads": "Der Widerstand geht mit der vierten Potenz des Radius zurück. Bei halber Weite ist er 16-mal so gross.",
+            "why": "Prüft den Druckverlust.",
+            "step": "Bei gleichem Fluss ist der Druckverlust so vielmal grösser wie der Widerstand. 1 geteilt durch ½ hoch 4 ist 16."
+          },
+          "least": {
+            "title": "Das Tiefste, durch Probieren gefunden",
+            "setting": "2.5 mL pro Minute, der Stamm bei der günstigsten Weite von 0.997 mm.",
+            "reads": "Von Hand werden Weiten probiert und das Gebiet immer enger eingegrenzt. Weniger als 7.52 µW je Zentimeter gibt es nicht.",
+            "why": "Prüft, dass die günstigste Weite wirklich die günstigste ist und das Pumpen dort ein Drittel kostet.",
+            "step": "Die Seite nimmt dreimal die Kosten fürs Pumpen bei ihrer günstigsten Weite. Das kann nur dann das Tiefste sein, wenn der Unterhalt dort genau doppelt so viel kostet."
+          },
+          "coronary": {
+            "title": "Eine Gabel wie am Herzen",
+            "setting": "2.5 mL pro Minute, je zur Hälfte, der Stamm 0.997 mm, die Äste 0.746 mm weit.",
+            "reads": "Eine Auswertung von 18 Studien fand für Herzarterien den Exponenten 2.39. In diesem Modell kostet eine solche Gabel 0.81 % mehr als die günstigste.",
+            "why": "Prüft die Mehrkosten der ganzen Gabel.",
+            "step": "Die Äste sind 2 hoch −1/2.39 mal so weit wie der Stamm, also 0.748-mal. Die Kostenformel gibt dafür und für die günstigste Gabel je eine Summe; verglichen werden die beiden."
+          }
+        }
+      },
+      "symbols": {
+        "vessels_P": "Leistung, die ein Stück Ader kostet",
+        "vessels_Pmin": "kleinste Leistung",
+        "vessels_l": "Länge des Stücks",
+        "vessels_Q": "Fluss, das Blut je Sekunde",
+        "vessels_r": "Radius der Ader",
+        "vessels_mu": "Zähigkeit des Bluts",
+        "vessels_lambda": "Leistung für den Unterhalt je Kubikmeter Blut",
+        "vessels_tau": "Reibung an der Wand (Schubspannung)",
+        "vessels_d0": "Weite des Stamms",
+        "vessels_d1": "Weite eines Astes",
+        "vessels_p": "Druckverlust bei der günstigsten Weite",
+        "vessels_ph": "Druckverlust bei halber Weite",
+        "vessels_k": "Mehrkosten der Gabel"
+      }
+    }
+  }
+}

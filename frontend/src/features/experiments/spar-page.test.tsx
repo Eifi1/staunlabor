@@ -18,7 +18,7 @@ const S = E.spar;
 const fill = (line: string, values: Record<string, string> = {}) =>
   Object.entries(values).reduce((text, [key, value]) => text.replace(`{{${key}}}`, value), line);
 /** The play's line under the controls: the one status that reads as one of the page's. */
-const shapes = Object.values(S.play.status).map(
+const shapes = Object.values<string>(S.play.status).map(
   (line) => new RegExp(`^${line.replace(/[.*+?^$()|[\]\\]/g, "\\$&").replace(/\{\{\w+\}\}/g, ".*")}$`),
 );
 const status = () =>

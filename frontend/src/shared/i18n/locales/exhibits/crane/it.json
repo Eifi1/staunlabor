@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "crane": {
+      "at": {
+        "site": "In un cantiere c’è una gru a torre: davanti un braccio di 50 m, dietro uno corto con blocchi di calcestruzzo. In questo momento al gancio non è appeso nulla. Perché la gru non cade all’indietro? E perché non cade in avanti quando un carico pende molto lontano?",
+        "page": "Qui lei appende i carichi, li porta verso l’esterno e cambia il contrappeso. Una freccia mostra dove tutto il peso della gru preme sulla base. Se cade fuori dalla base, la gru si ribalta."
+      },
+      "view_scene": "La gru di lato con contrappeso, carrello e carico, e accanto la sua base ingrandita con tutto il peso come freccia",
+      "view_chart": "Carico secondo lo sbraccio: ciò che consente la curva di carico, il carico con cui nulla tira sulla torre e quello che ribalta la gru",
+      "view_trick": "Tre barre: il momento sulla torre dalla gru vuota a quella piena, senza contrappeso, con uno per il solo braccio e con quello della scheda tecnica",
+      "play": {
+        "title": "Carichi la gru",
+        "hint": "«Vuota», «Torre a zero» e «Piena» appendono nulla, il carico che equilibra o il carico massimo consentito per lo sbraccio scelto.",
+        "hang_none": "Vuota",
+        "hang_even": "Torre a zero",
+        "hang_full": "Piena",
+        "base": "Larghezza della base",
+        "caption": "La torre è disegnata più corta perché si veda la base. Una gru che si ribalta è disegnata all’inizio della caduta. A più di 3,4 m dal centro la freccia resta al bordo.",
+        "load": "Carico",
+        "load_hint": "Ciò che pende dal gancio. La tacca indica quanto consente la curva di carico a questo sbraccio.",
+        "reach": "Sbraccio",
+        "reach_hint": "Quanto è lontano dalla torre il carrello con il carico.",
+        "counter": "Contrappeso",
+        "counter_hint": "I blocchi di calcestruzzo dietro. Le tacche: 7,3 t equilibrano solo il braccio, 11,2 t ha la gru della scheda tecnica.",
+        "ballast": "Zavorra sulla base",
+        "ballast_hint": "Peso in basso, al centro. Non cambia ciò che tira sulla torre, ma rende più difficile il ribaltamento.",
+        "status": {
+          "back": "La gru è tirata all’indietro, con {{tm}} t·m. Il suo peso agisce {{x}} m dietro il centro: sta in piedi.",
+          "front": "La gru è tirata in avanti, con {{tm}} t·m. Il suo peso agisce {{x}} m davanti al centro: sta in piedi.",
+          "even": "Carico e contrappeso si equilibrano: nulla tira sulla torre e il peso agisce proprio al centro.",
+          "falls_back": "La gru si ribalta all’indietro: il suo peso agisce {{x}} m dietro il centro, fuori dalla base.",
+          "falls_front": "La gru si ribalta in avanti: il suo peso agisce {{x}} m davanti al centro, fuori dalla base.",
+          "over": "Il carico supera la curva di carico: qui sono consentite {{allowed}} t."
+        },
+        "moment": "Momento sulla torre",
+        "to_back": "all’indietro",
+        "to_front": "in avanti",
+        "reserve": "Manca al ribaltamento",
+        "fallen": "si ribalta",
+        "allowed": "Consentito a questo sbraccio",
+        "tips": "Si ribalta in avanti da",
+        "tips_bare": "si ribalta anche vuota",
+        "tips_far": "oltre 8 t",
+        "even": "Torre a zero con",
+        "even_none": "già vuota tira in avanti",
+        "even_far": "più del consentito",
+        "weight": "Peso totale",
+        "least": "Contrappeso minimo",
+        "most": "Contrappeso massimo",
+        "inset": "La base, 5 volte più grande",
+        "rear": "dietro",
+        "front": "davanti",
+        "off_middle": "a {{x}} m dal centro",
+        "counter_label": "Contrappeso {{t}} t",
+        "load_label": "Carico {{t}} t, a {{m}} m"
+      },
+      "chart": {
+        "tips": "La gru si ribalta in avanti",
+        "allowed": "Consentito; cerchi: scheda tecnica",
+        "even": "Nulla tira sulla torre",
+        "axis_load": "Carico, t",
+        "axis_reach": "Sbraccio, m",
+        "caption": "Il punto è il suo carico. Più pende lontano, meno può pesare. Una curva manca dove supererebbe 8 t o scenderebbe sotto zero."
+      },
+      "trick": {
+        "none": "Senza contrappeso",
+        "jib": "{{t}} t: equilibra solo il braccio",
+        "half": "{{t}} t: equilibra anche metà del carico",
+        "caption": "Momento sulla torre in t·m, a sinistra all’indietro, a destra in avanti. Ogni barra va dalla gru vuota, con il carrello vicino alla torre, a quella piena."
+      },
+      "sweet": {
+        "trick": "Il trucco: il contrappeso è troppo pesante apposta. Non equilibra solo il braccio, ma anche metà del massimo che vi pende, compresi carrello e gancio. Perciò la gru vuota tira all’indietro, quella piena in avanti, e più o meno con la stessa forza.",
+        "numbers": "Dalla gru vuota a quella piena il momento sulla torre cambia sempre di circa 84 t·m; nessun contrappeso può farci nulla. Può solo spostare l’intervallo. Con 7,3 t va da 1 a 85 t·m in avanti, con 11,2 t da 42 all’indietro a 43 in avanti (arrotondato). Così il tiro più forte sulla torre è solo la metà.",
+        "real": "Ecco perché la gru non si ribalta: vuota o piena, il suo peso agisce al massimo a poco più di un metro dal centro, e la base arriva a 1,9 m. In questo modello, senza vento e senza zavorra sulla base, senza contrappeso cadrebbe in avanti anche vuota, e con 7,3 t sollevando il carico pieno."
+      },
+      "model": {
+        "intro": "Un peso fa ruotare tanto più forte quanto più lontano pende. Questo momento è la massa per la distanza. Qui è dato in tonnellate per metro: 1 t·m corrisponde a 9,81 kN·m.",
+        "moment": "Sulla torre il braccio e il carico tirano in avanti, il contrappeso tira all’indietro. Un segno meno significa all’indietro.",
+        "numbers": "Vuota e con il carrello vicino alla torre sono 42 t·m all’indietro, a pieno carico 43 t·m in avanti. Se il carrello vuoto si allontana, il tiro all’indietro diminuisce: a 30 m è di 30 t·m.",
+        "curve_intro": "La scheda tecnica di una gru dice quanto può sollevare a quale sbraccio: qui 5 t fino a 15,8 m, ma solo 1,3 t a 50 m.",
+        "curve": "Dietro la tabella c’è una regola semplice: carico, carrello e gancio insieme non possono superare un certo momento.",
+        "curve_numbers": "Con C = 85,5 t·m e 0,41 t per carrello e gancio, questa regola ritrova tutti i 14 valori della tabella entro 15 kg. I due numeri sono calcolati dai due estremi della curva; la scheda tecnica non li riporta.",
+        "edge_intro": "Se la gru sta in piedi si decide in basso. Si immagina tutto il suo peso in un solo punto: là dove tutti i momenti si annullano.",
+        "edge": "Questo punto è a distanza x dal centro. Finché è sopra la base, la gru sta in piedi. Se raggiunge un bordo, comincia a ribaltarsi oltre quel bordo.",
+        "edge_numbers": "Vuota sono al massimo 1,03 m all’indietro, piena al massimo 1,02 m in avanti; il bordo è a 1,9 m. Con 50 m di sbraccio la gru del modello si ribalta da 2,07 t; sono consentite 1,30 t. Sta in piedi vuota e piena con un contrappeso da 8,3 a 15,1 t.",
+        "out": "Nel modello non ci sono il vento, un carico che oscilla, strattona o si stacca, il terreno che cede e la torre che si piega. Ciò che qui manca al ribaltamento non dice quindi nulla sulla sicurezza di una gru vera."
+      },
+      "computed": {
+        "source": "Carichi, sbracci, contrappeso e larghezza della base vengono dalla scheda tecnica di una gru Liebherr (85 EC-B 5 FR.tronic) con braccio di 50 m. Non dice quanto tira in avanti il braccio stesso.",
+        "half": "La pagina lo fissa con una regola della Wikipedia tedesca: a mezzo carico sul braccio non ci deve essere momento sulla torre. Ne risultano 80,5 t·m.",
+        "tips_intro": "Per il ribaltamento si sommano i momenti attorno al bordo anteriore: a sinistra ciò che fa ruotare in avanti, a destra ciò che trattiene.",
+        "tips": "Risolvendo per m si ottiene il carico con cui la gru si ribalta. Per il bordo posteriore si fa allo stesso modo.",
+        "assumed": "Tre cose sono ipotesi: il contrappeso agisce 11 m dietro la torre, più o meno dove la scheda disegna i blocchi. Senza contrappeso, zavorra e gancio la gru pesa 29 t, circa la somma della lista dei colli per una torre di 43,5 m. E il braccio è perpendicolare a un lato della base, dove il bordo è più vicino."
+      },
+      "symbols": {
+        "M": "momento sulla torre, positivo in avanti",
+        "M0": "momento con cui la gru stessa tira in avanti",
+        "m": "carico al gancio",
+        "mT": "carrello e gancio, 0,41 t",
+        "r": "sbraccio del carico",
+        "G": "contrappeso",
+        "a": "braccio di leva del contrappeso, 11 m",
+        "C": "massimo momento di carico consentito, 85,5 t·m",
+        "x": "distanza del peso totale dal centro, positiva in avanti",
+        "W": "peso totale della gru con il carico, come massa",
+        "b": "larghezza della base",
+        "G0": "contrappeso della scheda tecnica, 11,2 t",
+        "m_tips": "carico con cui la gru si ribalta in avanti",
+        "mK": "la gru senza contrappeso, zavorra e gancio, 29 t",
+        "B": "zavorra sulla base"
+      }
+    },
+    "checks": {
+      "cases": {
+        "crane": {
+          "thirty": {
+            "title": "Carico consentito a 30 m: 2,43 t",
+            "setting": "La gru con 2,43 t al gancio, a 30 m.",
+            "reads": "Il carico consentito con uno sbraccio di 30 m.",
+            "why": "Verifica la curva di carico con la tabella del costruttore. A mano: 85,47/30 − 0,41 = 2,44 t, 10 kg più che nella tabella."
+          },
+          "twenty": {
+            "title": "Carico consentito a 20 m: 3,85 t",
+            "setting": "La gru con 3,85 t al gancio, a 20 m.",
+            "reads": "Il carico consentito con uno sbraccio di 20 m.",
+            "why": "Verifica la curva in un secondo punto. A mano: 85,47/20 − 0,41 = 3,86 t, 14 kg più che nella tabella."
+          },
+          "half": {
+            "title": "Torre a zero a 50 m: 0,45 t",
+            "setting": "La gru con 0,45 t all’estremità del braccio.",
+            "reads": "Il carico con cui non c’è momento sulla torre.",
+            "why": "Verifica la regola del mezzo carico. A 50 m il braccio porta al massimo 1,30 t, più 0,41 t di carrello e gancio; la metà è 0,85 t, senza carrello e gancio 0,45 t."
+          },
+          "full": {
+            "title": "A pieno carico: 42,7 t·m in avanti",
+            "setting": "1,30 t all’estremità del braccio, a 50 m.",
+            "reads": "Il momento sulla torre.",
+            "why": "Verifica il momento della gru piena. Deve essere la metà del momento di carico, perché il contrappeso regge l’altra metà.",
+            "step": "A metà del momento di carico il momento sulla torre è zero. Dalla metà al totale si aggiunge ancora una volta la metà: 85,47/2 = 42,7 t·m."
+          },
+          "forwards": {
+            "title": "Si ribalta in avanti da 2,07 t",
+            "setting": "2,07 t all’estremità del braccio: il peso agisce proprio sopra il bordo anteriore.",
+            "reads": "Il carico oltre il quale la gru si ribalta in avanti.",
+            "why": "Verifica il bordo anteriore con i momenti attorno a esso. Gli 11 m e le 29 t sono ipotesi della pagina.",
+            "step": "All’indietro trattengono 29 · 1,9 + 11,2 · 12,9 = 199,6 t·m. Il braccio ne richiede 80,5. Il resto, diviso per 48,1 m, è 2,48 t, senza carrello e gancio 2,07 t."
+          },
+          "backwards": {
+            "title": "Vuota si ribalta all’indietro da 15,1 t di contrappeso",
+            "setting": "La gru vuota, il carrello vicino alla torre, 15,1 t di contrappeso: il peso agisce proprio sopra il bordo posteriore.",
+            "reads": "Il contrappeso massimo con cui la gru vuota sta in piedi.",
+            "why": "Verifica il bordo posteriore. Anche qui gli 11 m e le 29 t sono ipotesi della pagina.",
+            "step": "In avanti trattengono 29 · 1,9 + 80,5 + 0,41 · 4,3 = 137,3 t·m. Il contrappeso pende 9,1 m dietro il bordo: 137,3/9,1 = 15,1 t."
+          }
+        }
+      },
+      "symbols": {
+        "crane_m": "carico consentito",
+        "crane_mT": "carrello e gancio, 0,41 t",
+        "crane_C": "massimo momento di carico consentito, 85,5 t·m",
+        "crane_r": "sbraccio",
+        "crane_even": "carico con cui nulla tira sulla torre",
+        "crane_M": "momento sulla torre, positivo in avanti",
+        "crane_M0": "momento con cui la gru stessa tira in avanti, 80,5 t·m",
+        "crane_G": "contrappeso, 11,2 t",
+        "crane_a": "braccio di leva del contrappeso, 11 m",
+        "crane_tips": "carico con cui la gru si ribalta",
+        "crane_mK": "la gru senza contrappeso e gancio, 29 t",
+        "crane_h": "metà della larghezza della base, 1,9 m",
+        "crane_Gmost": "contrappeso con cui la gru vuota si ribalta"
+      }
+    }
+  }
+}

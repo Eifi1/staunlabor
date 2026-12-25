@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "reactor": {
+      "at": {
+        "core": "Trifft ein Neutron einen Kern von Uran-235, kann er sich spalten. Dabei werden Wärme frei und zwei oder drei neue Neutronen. Spaltet im Schnitt genau eines davon den nächsten Kern, trägt sich die Kette selbst, und die Lampe brennt ruhig.",
+        "play": "Die Steuerstäbe schlucken Neutronen. Ziehen Sie sie ein wenig heraus, sodass auf 1000 Neutronen 1001 folgen, und sehen Sie der Lampe zu. Wiederholen Sie es dann ohne die Nachzügler. So heissen hier die wenigen Neutronen, die verspätet kommen, im Schnitt 13 Sekunden nach der Spaltung.",
+        "oklo": "Die Natur kam uns zuvor: In Oklo in Gabun liefen vor etwa 1.7 Milliarden Jahren Kettenreaktionen im Uranerz. Sie brauchten Grundwasser, das die Neutronen langsam macht. Verkochte es, setzte die Reaktion aus: eine halbe Stunde Betrieb, zweieinhalb Stunden Pause, immer wieder."
+      },
+      "scene": {
+        "power": "Leistung",
+        "free": "freie Neutronen",
+        "waiting": "wartende Kerne"
+      },
+      "chart": {
+        "axis_power": "Leistung, in Vielfachen des Anfangs",
+        "ago": "vor {{s}} s",
+        "now": "jetzt",
+        "caption": "Die letzten zwei Minuten auf der Uhr des Modells, senkrecht in Zehnerschritten. Durchgezogen: die Leistung. Gestrichelt: die Kerne, die noch einen Nachzügler abgeben werden."
+      },
+      "times": {
+        "axis_time": "Sekunden, bis sich die Leistung verdoppelt",
+        "axis_next": "Neutronen, die auf 1000 folgen",
+        "late": "mit Nachzüglern: {{s}} s",
+        "bare": "ohne: {{s}} s",
+        "snap": "ab {{next}}"
+      },
+      "play": {
+        "title": "Stäbe, Neutronen, Leistung",
+        "hint": "Der Schieber bewegt die Stäbe und sagt, wie viele Neutronen auf 1000 folgen. Vergleichen Sie dieselbe Stellung mit und ohne Nachzügler.",
+        "rods_in": "Ganz hinein",
+        "rods_out": "Etwas heraus",
+        "mode": "Die Kette läuft",
+        "modes": {
+          "late": "Mit Nachzüglern",
+          "none": "Ohne Nachzügler",
+          "warm": "Mit, und Wärme bremst"
+        },
+        "rods": "Auf 1000 Neutronen folgen",
+        "rods_hint": "Je weiter heraus die Stäbe, desto mehr. Marken: 1000, das Gleichgewicht, und gut 1006.5. Von da an reichen die sofortigen Neutronen allein.",
+        "caption": "Schnitt durch den Reaktorkern: Brennstäbe im Wasser, dazwischen hängen von oben die Steuerstäbe. Ein Punkt steht für sehr viele Neutronen oder Kerne. Stäbe und Bahnen sind nur ein Bild, nicht massstäblich.",
+        "power_tile": "Leistung, mal Anfang",
+        "waiting_tile": "Wartende Kerne, mal Anfang",
+        "no_waiting": "keine",
+        "now_tile": "Auf 1000 folgen sofort",
+        "late_tile": "Auf 1000 folgen verspätet",
+        "doubles_late": "Verdoppelt sich mit Nachzüglern alle",
+        "doubles_none": "Verdoppelt sich ohne sie alle",
+        "halves_late": "Halbiert sich mit Nachzüglern alle",
+        "halves_none": "Halbiert sich ohne sie alle",
+        "never": "nie",
+        "status": {
+          "late_even": "Auf 1000 Neutronen folgen 1000: Die Kette trägt sich, und auf Dauer bleibt die Leistung gleich.",
+          "late_up": "Auf 1000 Neutronen folgen {{next}}, sofort aber nur {{now}}. Die Kette muss auf die Nachzügler warten: Auf Dauer verdoppelt sich die Leistung alle {{t}} s.",
+          "snapped": "Auf 1000 Neutronen folgen {{next}}, und {{now}} davon sofort. Die Kette wartet nicht mehr: Die Leistung verdoppelt sich alle {{t}} s.",
+          "late_down": "Auf 1000 Neutronen folgen nur {{next}}. Auf jeden Ruck der Stäbe antwortet die Leistung rasch mit einem Sprung, dann bestimmen die wartenden Kerne das Tempo: Auf Dauer halbiert sie sich alle {{t}} s.",
+          "none_even": "Auf 1000 Neutronen folgen 1000, alle sofort. Die Leistung bleibt, wo sie ist, solange niemand die Stäbe berührt.",
+          "none_up": "Auf 1000 Neutronen folgen {{next}}, alle sofort. Die Leistung verdoppelt sich alle {{t}} s.",
+          "none_down": "Auf 1000 Neutronen folgen nur {{next}}, alle sofort. Die Leistung halbiert sich alle {{t}} s.",
+          "warm": "Die Wärme bremst mit: Die Leistung strebt zum {{power}}-Fachen des Anfangs und bleibt dort.",
+          "cold": "So weit drin schlucken die Stäbe zu viel: Auch kühler trägt sich die Kette nicht mehr, sie geht aus.",
+          "away": "Durchgegangen: {{t}} s nach der letzten Änderung das Tausendfache des Anfangs. Hier hält das Modell an.",
+          "out": "Aus: {{t}} s nach der letzten Änderung weniger als ein Tausendstel des Anfangs. Hier hält das Modell an."
+        }
+      },
+      "model": {
+        "intro": "Zählen wir in Generationen: Neutronen spalten Kerne, und die Neutronen daraus sind die nächste Generation. Bei Uran-235 werden pro Spaltung im Schnitt 2.43 frei. Die meisten gehen verloren: Sie entweichen, oder etwas schluckt sie, die Stäbe zum Beispiel. Wie viele im Schnitt auf eines folgen, heisst Multiplikationsfaktor k.",
+        "chain": "Nach g Generationen ist die Zahl der Neutronen g-mal mit k malgenommen. Eine Generation dauert in einem Reaktor, der seine Neutronen erst langsam macht, etwa eine Zehntausendstelsekunde. Kämen alle sofort, wären es bei k = 1.001 schon nach einer halben Sekunde 148-mal so viele.",
+        "late": "Nicht alle kommen sofort. 0.65 % stammen aus Bruchstücken der Spaltung, die erst noch zerfallen müssen. In der Fachsprache heissen sie verzögerte Neutronen, hier Nachzügler. Im Schnitt verspäten sie sich um 13 Sekunden.",
+        "split": "Das ist die Leine: Die sofortigen Neutronen allein, links, sollen weniger als eines auf eines sein. Dann stirbt die Kette ohne die Nachzügler aus und muss auf sie warten. Von gut k = 1.0065 an wartet sie nicht mehr. In die Nähe dieser Grenze lässt man einen Reaktor im Normalbetrieb nie, schreibt das Handbuch des US-Energieministeriums.",
+        "kinetics": "Oben die Leistung: Sie lebt von den sofortigen Neutronen und von dem, was die wartenden Kerne liefern. Unten die wartenden Kerne in sechs Gruppen, die schnellste mit 0.23, die langsamste mit knapp 56 Sekunden Halbwertszeit. Alles ist in Vielfachen des Anfangs gezählt.",
+        "waiting": "Im Gleichgewicht warten auf jedes freie Neutron rund 850 solche Kerne, wenn eine Generation eine Zehntausendstelsekunde dauert. Darum fällt die Leistung mit den Stäben ganz drin zuerst fast sofort auf knapp ein Viertel und dann nur noch langsam.",
+        "brake": "Die zweite Leine, in der Einstellung «Wärme bremst»: Ist ein Reaktor so gebaut, dass bei mehr Wärme weniger Neutronen folgen, bremst er sich selbst. Die Leistung kommt dort zur Ruhe, wo die Wärme zurücknimmt, was die Stäbe gegeben haben. Mit unseren angenommenen Werten a = 0.005 und τ = 5 s ist das bei k = 1.001 das 1.2-Fache.",
+        "real": "Nicht jeder Reaktor bremst sich so. Hat er mehr Wasser oder Graphit, als er zum Verlangsamen der Neutronen braucht, kann Wärme ihn auch antreiben."
+      },
+      "computed": {
+        "system": "Acht Grössen hängen zusammen: Leistung, Wärme und sechs Gruppen wartender Kerne. Ihr Browser rechnet sie in Schritten von zwei Tausendstelsekunden nach Runge und Kutta. Der ganze Kern ist dabei ein einziger Punkt.",
+        "inhour": "Auf Dauer wächst oder fällt die Leistung wie e hoch s·t. Zu jeder Stellung der Stäbe hat diese Gleichung sieben Lösungen, und die grösste setzt sich durch; der Computer sucht sie durch Halbieren. Tiefer als −0.0124 pro Sekunde kommt sie nie: Mit Nachzüglern halbiert sich die Leistung auf Dauer nicht schneller als alle 56 Sekunden.",
+        "jump": "Vorher macht die Leistung einen Sprung, denn die sofortigen Neutronen antworten in Hundertstelsekunden, die wartenden Kerne noch nicht. Bei k = 1.001 springt sie auf das 1.18-Fache.",
+        "ends": "Beim Tausendfachen hält das Modell an, weil sich ein echter Kern längst verändert hätte. Bei einem Tausendstel hält es auch an: Tief unten zählen Neutronenquellen, die es nicht kennt.",
+        "left_out": "Nicht gerechnet sind: wo im Kern etwas geschieht, der Zufall, der bei wenigen Neutronen regiert, Plutonium, das weniger Nachzügler hat, und Xenon, das Neutronen schluckt.",
+        "afterheat": "Auch die Nachwärme fehlt. Ist die Kette aus, zerfallen die Bruchstücke weiter: Gleich nach dem Abschalten gibt das laut demselben Handbuch noch etwa 5 bis 6 % der Leistung, nach einer Stunde etwa 1 %. Darum muss man einen Reaktor auch dann noch kühlen."
+      },
+      "sweet": {
+        "trick": "Man stellt die Stäbe so, dass die sofortigen Neutronen allein nicht reichen. Folgen 1001 auf 1000, sind es sofort nur 994.5. Die Kette stürbe aus, kämen nicht die 6.5 Nachzügler dazu. Auf sie muss sie jedes Mal warten.",
+        "leash": "So verdoppelt sich die Leistung auf Dauer alle 38 Sekunden statt alle 0.07. Das ist langsam genug, um die Stäbe nachzustellen. Bei 1005 bleiben allerdings nur noch 0.9 Sekunden, und bei gut 1006.5 reisst die Leine ganz: Von da an genügen die sofortigen allein.",
+        "caption": "Beide Linien nach dem Modell, senkrecht in Zehnerschritten. Die Punkte gelten für 1001. Gestrichelt: Ab hier braucht die Kette die Nachzügler nicht mehr, und die Linien nähern sich an."
+      },
+      "symbols": {
+        "Ng": "Neutronen nach g Generationen",
+        "N0": "Neutronen am Anfang",
+        "k": "Neutronen, die im Schnitt auf eines folgen",
+        "g": "Zahl der Generationen",
+        "beta": "Anteil der Nachzügler an allen Neutronen, 0.0065",
+        "betai": "Anteil der Gruppe i",
+        "lambdai": "Zerfallskonstante der Gruppe i",
+        "n": "Leistung, in Vielfachen des Anfangs",
+        "ci": "wartende Kerne der Gruppe i, in Vielfachen des Anfangs",
+        "t": "Zeit",
+        "rho": "Reaktivität: wie weit die Kette vom Gleichgewicht weg ist",
+        "Lambda": "Dauer einer Generation, 0.0001 s",
+        "rho0": "Reaktivität, welche die Stäbe einstellen",
+        "w": "Wärme im Kern, in Vielfachen des Anfangs",
+        "a": "wie viel Reaktivität die Wärme des Anfangs kostet, 0.005",
+        "tau": "wie lange der Kern zum Erwärmen braucht, 5 s",
+        "s": "wie schnell die Leistung auf Dauer wächst",
+        "T2": "Zeit zum Verdoppeln oder Halbieren",
+        "nplus": "Leistung nach dem Sprung",
+        "nbefore": "Leistung davor"
+      },
+      "view_scene": "Der Reaktorkern im Schnitt: Brennstäbe, Steuerstäbe, freie Neutronen und wartende Kerne, daneben eine Lampe, die mit der Leistung heller wird",
+      "view_chart": "Leistung und wartende Kerne in den letzten zwei Minuten",
+      "view_times": "Zeit, in der sich die Leistung verdoppelt, mit und ohne Nachzügler, über den Neutronen, die auf 1000 folgen"
+    },
+    "checks": {
+      "cases": {
+        "reactor": {
+          "generations": {
+            "title": "5000 Generationen: 148-mal so viele",
+            "setting": "Ohne Nachzügler, 1001 auf 1000, nach einer halben Sekunde.",
+            "reads": "Handbuch des US-Energieministeriums: Die Zahl der Neutronen nach n Generationen ist N₀·kⁿ. Wikipedia: Ein sofortiges Neutron lebt in einem thermischen Reaktor etwa 10⁻⁴ s.",
+            "why": "Prüft den Lauf ohne Nachzügler. Erlaubt ist ein halbes Prozent: Von Hand geht es Generation um Generation, die Seite rechnet stetig.",
+            "step": "In 0.5 s passen 5000 Generationen zu 0.0001 s, also 1.001⁵⁰⁰⁰."
+          },
+          "period": {
+            "title": "14 Sekunden statt 0.45",
+            "setting": "Nicht am Exponat: Reaktivität 0.0022, eine Generation dauert 0.001 s.",
+            "reads": "Wikipedia, nach Glasstone und Sesonske: Ohne verzögerte Neutronen wäre die Periode 0.45 s, mit ihnen ist sie 14 s.",
+            "why": "Prüft, wie schnell die Leistung mit Nachzüglern auf Dauer wächst. Erlaubt sind 10 %: Die Quelle sagt nicht, welche Gruppen sie nahm."
+          },
+          "jump": {
+            "title": "Der Sprung auf das 1.44-Fache",
+            "setting": "Mit Nachzüglern, 1002.004 auf 1000, das ist eine Reaktivität von 0.002.",
+            "reads": "Wikipedia: Die Leistung springt von P₀ auf P₀·β/(β − ρ); bei 200 pcm auf etwa das 1.44-Fache.",
+            "why": "Prüft den ersten Augenblick, bevor die wartenden Kerne antworten. Erlaubt ist ein Tausendstel: Die Seite zählt β aus sechs Gruppen zusammen.",
+            "step": "Ein pcm ist ein Hunderttausendstel, 200 pcm sind 0.002. Von Hand mit β = 0.0065."
+          },
+          "delay": {
+            "title": "Im Schnitt 13 Sekunden zu spät",
+            "setting": "Keine Einstellung: die sechs Gruppen von Uran-235.",
+            "reads": "Handbuch des US-Energieministeriums: Halbwertszeiten und Anteile der sechs Gruppen, eine zweite Tabelle neben der, mit der die Seite rechnet.",
+            "why": "Prüft die Verspätung der Nachzügler an einer anderen Quelle. Erlaubt ist 1 %, denn die Tabellen sind verschieden gerundet.",
+            "step": "Jede Gruppe kommt im Schnitt um ihre Halbwertszeit geteilt durch ln 2 zu spät, gewichtet mit ihrem Anteil."
+          },
+          "shutdown": {
+            "title": "Schneller als 80 Sekunden geht es nicht",
+            "setting": "Mit Nachzüglern, Stäbe ganz drin: 980 auf 1000.",
+            "reads": "Wikipedia: Tief unter dem Gleichgewicht bestimmt die langsamste Gruppe das Tempo; die Periode strebt gegen −1/λ₁, bei Uran-235 etwa −80 s. Bei Reaktoren mit Graphit oder Wasser wird das auch beobachtet.",
+            "why": "Prüft, wie langsam die Kette ausgeht: die Zeit, in der die Leistung auf Dauer auf 1/e fällt. Erlaubt sind 3 %, denn die Stäbe des Modells reichen nicht beliebig tief."
+          },
+          "brake": {
+            "title": "Die Wärme hält die Leistung beim 1.2-Fachen",
+            "setting": "Mit Nachzüglern, Wärme bremst, 1001 auf 1000, nach 40 s.",
+            "reads": "Handbuch des US-Energieministeriums: Mehr Leistung heizt den Kern, das senkt die Reaktivität und bremst den Anstieg oder kehrt ihn um. Die Formel ist daraus hergeleitet.",
+            "why": "Prüft, wo die gebremste Kette zur Ruhe kommt. Erlaubt sind 2 %: Nach 40 s sind die langsamen Gruppen noch unterwegs.",
+            "step": "In Ruhe ist die Wärme gleich der Leistung und die Reaktivität null: 0.000999 = 0.005·(P/P₀ − 1)."
+          }
+        }
+      },
+      "symbols": {
+        "reactor_N": "Neutronen nach g Generationen",
+        "reactor_N0": "Neutronen am Anfang",
+        "reactor_k": "Neutronen, die auf eines folgen",
+        "reactor_g": "Zahl der Generationen",
+        "reactor_rho": "Reaktivität",
+        "reactor_l": "Lebensdauer eines Neutrons",
+        "reactor_T": "Periode: Zeit, in der die Leistung auf das e-Fache wächst",
+        "reactor_betai": "Anteil der Gruppe i an allen Neutronen",
+        "reactor_lambdai": "Zerfallskonstante der Gruppe i",
+        "reactor_P": "Leistung danach",
+        "reactor_P0": "Leistung am Anfang",
+        "reactor_beta": "Anteil der Nachzügler",
+        "reactor_delay": "mittlere Verspätung",
+        "reactor_half": "Halbwertszeit der Gruppe i",
+        "reactor_lambda1": "Zerfallskonstante der langsamsten Gruppe",
+        "reactor_Tdown": "Zeit, in der die Leistung auf 1/e fällt",
+        "reactor_a": "was die Wärme des Anfangs an Reaktivität kostet"
+      }
+    }
+  }
+}

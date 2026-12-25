@@ -22,7 +22,7 @@ formulas written out from their markup; Philips' brochure as the PDF that
 Wikipedia's "Infrared heater" cites, its text extracted; NIST's CODATA page.
 
 There is no time loop: the page draws the browser port
-(``simulate/hotspot.ts``), held to this engine by ``engine-cases.json``; what is
+(``simulate/hotspot.ts``), held to this engine by ``simulate/cases``; what is
 measured here is the engine the port copies, as :func:`figures` gives it to the
 page. The expected values are worked here from the sources' formulas and
 figures, written out again, never the engine's functions.

@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "sail": {
+      "at": {
+        "boat": "The wind blows from a buoy you would like to sail to. Straight at it will not do: the sail flutters or pushes the boat back. But at a slant to the wind the boat goes, and whoever turns again and again gets there in a zigzag.",
+        "try": "Turn the boat nearer to the wind or further from it, and let the sail out more or less. Which course brings you to the buoy soonest? Then swap the boat for an ice yacht."
+      },
+      "view_scene": "At the left the lake from above with two buoys and the boat's zigzag, at the right the boat large with the wind, the wind it feels and the forces on its sail",
+      "view_chart": "The speed on every course with the best sail, the course counted from the wind",
+      "view_trick": "Two angles, for the keelboat and the ice yacht: the felt wind above the course, split into the sail's part and the hull's",
+      "play": {
+        "title": "A boat that wants to go against the wind",
+        "hint": "Set the course and the sail and let the boat go. It turns by itself.",
+        "craft": "Craft",
+        "crafts": {
+          "keelboat": "Keelboat",
+          "iceboat": "Ice yacht"
+        },
+        "course": "Course to the wind",
+        "course_hint": "0° is straight against the wind, 90° across it, 180° with it.",
+        "boom": "Sail let out",
+        "boom_hint": "The angle between the sail and the boat's axis. 0° is pulled in all the way.",
+        "wind": "Wind",
+        "wind_hint": "5 m/s are 18 km/h: leaves and thin twigs move.",
+        "caption": "Left: the lake, {{times}} times as fast as in reality; the boat is drawn far too large. Right: the same boat on its leg to the right. The force arrows show how the force is shared out, not how strong it is.",
+        "speed_tile": "Speed",
+        "ratio_tile": "Compared with the wind",
+        "windward_tile": "Against the wind",
+        "time_tile": "Time to the buoy",
+        "way_tile": "Way to the buoy",
+        "felt_tile": "Felt wind, from {{deg}}°",
+        "ahead_tile": "Force ahead",
+        "side_tile": "Force to the side",
+        "best_sail": "Best sail",
+        "best_course": "Best course",
+        "status": {
+          "flutters": "The sail flutters: the felt wind blows along it. Pull it in.",
+          "badly_set": "With the sail like this the boat does not get going. Another angle would do it.",
+          "no_way": "Too near the wind: on this course no sail gets the boat going. Turn further away from the wind.",
+          "away": "On this course the boat gains nothing against the wind. It makes {{speed}} m/s, {{times}} times the wind.",
+          "stalled": "The sail is in too tight, the air breaks away from it: only {{speed}} m/s, {{gain}} m/s of them against the wind.",
+          "faster": "{{times}} times the wind: the boat makes {{speed}} m/s and is at the buoy in {{time}} s.",
+          "nearer": "The boat makes {{speed}} m/s, {{gain}} m/s of them against the wind. In {{time}} s it is at the buoy."
+        }
+      },
+      "scene": {
+        "metres": "{{m}} m",
+        "wind": "wind over the lake",
+        "felt": "wind the boat feels",
+        "force": "force of the wind on the boat",
+        "ahead": "of it ahead",
+        "side": "of it to the side",
+        "keel": "the keel holds against it",
+        "runners": "the runners hold against it"
+      },
+      "chart": {
+        "speeds": "best sail on each course",
+        "wind": "as fast as the wind",
+        "best": "best course: {{deg}}°",
+        "here": "your setting",
+        "caption": "The further from the middle at the left, the faster; at the top is the course against the wind, at the bottom the one before it. The curve's highest point gains most against the wind."
+      },
+      "trick": {
+        "sail": "sail: {{deg}}°",
+        "water": "water: {{deg}}°",
+        "ice": "runners: under 1°",
+        "keelboat": "Keelboat: {{deg}}° together",
+        "iceboat": "Ice yacht: {{deg}}° together",
+        "caption": "Both on their best course against a wind of 5 m/s. The line at the bottom is the course, the arrow the felt wind. The flatter it may come in, the faster the craft."
+      },
+      "sweet": {
+        "trick": "The wind pushes the sail mostly to the side, only a little ahead. The keel hardly lets the boat go sideways: it is broad and stands across the water. Ahead, the hull is slim. So what is left of the push is the way ahead, even when the wind comes at a slant from the front.",
+        "zigzag": "Too near the wind, the small part ahead no longer suffices. Hence the zigzag, and hence there is a best course. In a wind of 5 m/s with the best sail: at 30° to the wind the way to the buoy is 346 m and takes 169 s, at 42° it is 404 m and 138 s, at 60° already 600 m and 176 s.",
+        "ice": "An ice yacht glides almost without drag. In this model its runners hold 1.7 kN to the side and brake with only 12 N. It cannot tip over here, unlike a real one. On its best course against the wind it goes 3.2 times as fast as the wind itself. The wind it feels then comes almost from the front, and the sail is pulled in tight.",
+        "real": "Real sailing boats get to within 30 to 50° of the wind, depending on their build. The model lets the keelboat sail from 28° on in 5 m/s, for its boat does not heel, and its lake has no waves."
+      },
+      "model": {
+        "intro": "The boat goes steadily when the wind pushes it ahead as hard as the water or the ice holds it back, and when the keel or the runners take the whole force to the side. The course is counted from the wind: 0° is straight against it, 180° is with it.",
+        "felt": "The boat does not feel the wind over the lake but that wind and its own headwind together. Against the wind and across it, the faster the boat goes, the stronger the felt wind and the more it comes from the front. With the wind from behind it first grows weaker.",
+        "parts": "The lift stands across the felt wind, the drag points along it. Put together along and across the boat, they give the force ahead and the force to the side.",
+        "numbers": "At the page's start, at 60° in a wind of 5 m/s, the boat feels 7.3 m/s from 37°. It is pushed ahead with 0.56 kN and to the side with 1.11 kN, twice as hard. It makes 3.3 m/s, 1.7 m/s of them against the wind.",
+        "windward": "Against the wind only the part of the speed counts that points towards the wind.",
+        "best": "Nearer to the wind this part is larger, but the boat is slower. In a wind of 5 m/s the keelboat gains most at 42°: a speed of 2.9 m/s, 2.2 m/s of them against the wind.",
+        "theorem": "At a steady speed the angle the felt wind comes from is the sum of two angles: how much drag there is to the lift, and how much braking to the force to the side. For the keelboat on its best course these are 11° and 16°, for the ice yacht 11° and 0.4°. Without a keel the water would only brake straight backwards, the second angle would be 90°, and no course would lead against the wind.",
+        "rule": "If this angle stayed the same on every course, the speed would follow from the wind triangle alone, and the best course would lie at 45° and half of it. For the ice yacht that gives 51°; the page's search finds 52°. For the keelboat the rule does not hold: its angle grows with the course, from 27° at 42° to 37° at the page's start.",
+        "wing": "Where the lift comes from is shown on another page:"
+      },
+      "computed": {
+        "sail": "Lift and drag grow with the square of the felt wind. The coefficients depend on how slantingly it meets the sail; mast, hull and crew add a fixed area.",
+        "sail_numbers": "Up to 28° the coefficients are those of a mainsail in the Offshore Racing Congress's method of calculation, with the drag that the lift itself costs. There they are listed by the angle between the felt wind and the boat. The page assumes that they hold just as well for the angle between wind and sail, and on the keelboat for the foresail too. Beyond 28° the air breaks away, and the page follows Viterna and Janetzke's formula for stalled wings. The sails measure 33 m² and 6.2 m². Assumed are a rig 10 m high and 1.5 m² of windage for the keelboat.",
+        "water": "The water holds the boat back by friction, by waves and by what the keel asks for the force to the side. This last part grows the slower the boat is: that is why it does not get going too near the wind. The measures are a J/24's: a waterline of 6.10 m, a draught of 1.23 m, a wetted area of 11.73 m²; its hull speed is 3.1 m/s. That the waves cost as much there as the friction is rounded from an overview by Anderson.",
+        "ice": "The runners brake with a fixed share of the weight, 0.8 per cent on good ice. The ice yacht is a DN: 68 kg and an assumed person of 80 kg.",
+        "balance": "The page looks for the greatest speed at which the wind still pushes as hard as water or ice hold back, from the top in a hundred steps and then by halving. It looks for the best sail in whole degrees, and so for the best course.",
+        "compared": "Compared at 10 knots, 5.1 m/s: the Offshore Racing Congress computes 2.07 m/s against the wind at 40° for a J/24, the page 2.20 m/s at 42°; across the wind 3.15 against 3.63 m/s, 15 per cent too much. The ice yacht's windage of 0.6 m² is chosen so that against the wind it goes about three times as fast as the wind, as in a track recorded by Dill. With the wind the model then gives 3.8 times; the track showed 4 times.",
+        "left_out": "Left out are heeling, waves, gusts and currents, the boat's drifting sideways, a second sail for running before the wind, and the time each turn costs. In strong wind real ice yachts are slower than here."
+      },
+      "symbols": {
+        "WA": "wind the boat feels",
+        "W": "wind over the lake",
+        "V": "speed of the boat",
+        "gamma": "course, counted from the wind",
+        "gammaBest": "course that gains most against the wind",
+        "beta": "angle between the course and the felt wind",
+        "FV": "force ahead",
+        "FS": "force to the side",
+        "L": "lift of the sail, across the felt wind",
+        "D": "drag of sail and rig, along the felt wind",
+        "VW": "speed against the wind",
+        "deltaS": "angle of the sail: drag to lift",
+        "deltaR": "angle of the hull: braking force to side force",
+        "R": "braking force of water or ice",
+        "rho": "density of the air",
+        "S": "area of the sail",
+        "ST": "windage of mast, hull and crew",
+        "c": "coefficients of lift and drag",
+        "s": "angle of the sail to the boat's axis",
+        "q": "dynamic pressure of the water",
+        "SB": "wetted area",
+        "cF": "friction coefficient",
+        "VR": "hull speed",
+        "T": "draught",
+        "rhoW": "density of the water",
+        "g": "acceleration of gravity",
+        "l": "length of the waterline",
+        "mu": "friction of the runners",
+        "m": "mass with a person"
+      }
+    },
+    "checks": {
+      "cases": {
+        "sail": {
+          "fourteen": {
+            "title": "Ten and ten make 14.14",
+            "setting": "A craft goes at 10 knots across a wind of 10 knots.",
+            "reads": "The wind and the headwind stand at right angles; the felt wind is the diagonal of the square.",
+            "why": "Checks the wind triangle. By hand: √(10² + 10²) = 14.14."
+          },
+          "theorem": {
+            "title": "Two angles make the third: 36.6°",
+            "setting": "The page's start: keelboat, 5 m/s, course 60°, sail 25°.",
+            "reads": "The sail's angle and the hull's together give the angle of the felt wind.",
+            "why": "From the page's own forces: 9.95° + 26.67° = 36.6°. Checks that the search for the speed finds the balance.",
+            "step": "The theorem is in the source, the figures are not. The sail's and the hull's angles each follow from the page's sideways and lengthways forces; their sum must be the angle of the felt wind."
+          },
+          "windward": {
+            "title": "Against the wind: 4.03 knots",
+            "setting": "The keelboat in 10 knots of wind on its best course, 42°.",
+            "reads": "Speed times the cosine of the course, against the Offshore Racing Congress's prediction for a J/24.",
+            "why": "Checks the whole play of forces against a far finer calculation. The page computes 4.28 knots, 6% more."
+          },
+          "across": {
+            "title": "Across the wind: 6.12 knots",
+            "setting": "The keelboat in 10 knots of wind, course 90°, sail 27°.",
+            "reads": "At a steady speed the force ahead equals the braking force of the water.",
+            "why": "Checks the drag of the hull. The page computes 7.06 knots, 15% more: its boat does not heel, and its waves are simplified."
+          },
+          "ice": {
+            "title": "With the wind, four times as fast",
+            "setting": "The ice yacht in 10 miles an hour of wind, course 140°.",
+            "reads": "Dill's track of a DN race: 40 miles an hour in a wind of 10 miles an hour.",
+            "why": "Checks the ice yacht on the course nothing was fitted for. The page computes 3.78 times."
+          },
+          "rule": {
+            "title": "45° and the half: 50.9°",
+            "setting": "The ice yacht in 10 miles an hour of wind on its best course.",
+            "reads": "If the felt wind's angle stays the same, the best course lies at 45° and half of it.",
+            "why": "Checks the search for the best course. Derived: the wind triangle gives cos γ · sin(γ − β), greatest at 45° + β/2. The page finds 52° in whole degrees.",
+            "step": "From the wind triangle the speed to windward is proportional to cos γ · sin(γ − β). That is ½·(sin(2γ − β) − sin β), greatest at 2γ − β = 90°."
+          }
+        }
+      },
+      "symbols": {
+        "sail_WA": "wind the boat feels",
+        "sail_W": "wind over the lake",
+        "sail_V": "speed of the boat",
+        "sail_gamma": "course, counted from the wind",
+        "sail_gammaBest": "course that gains most against the wind",
+        "sail_beta": "angle between the course and the felt wind",
+        "sail_FV": "force ahead",
+        "sail_L": "lift of the sail, across the felt wind",
+        "sail_D": "drag of sail and rig, along the felt wind",
+        "sail_FS": "force to the side",
+        "sail_R": "braking force of water or ice",
+        "sail_VW": "speed against the wind"
+      }
+    }
+  }
+}

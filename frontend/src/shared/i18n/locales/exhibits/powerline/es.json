@@ -1,0 +1,152 @@
+{
+  "experiments": {
+    "powerline": {
+      "at": {
+        "line": "A la izquierda una central, a la derecha una ciudad pequeña, entre ambas tres cables desnudos. La ciudad necesita 10 megavatios y la línea mide 50 km. Usted elige con qué tensión sale la corriente de viaje. El brillo de los cables muestra el calor que desprenden; en una línea real no se ve.",
+        "levels": "La red suiza tiene cuatro niveles de tensión: 380 y 220 kV para las largas distancias, por debajo de 36 a 150 kV, luego de 1 a 36 kV, y menos de 1 kV para las casas. Entre los niveles hay transformadores. 400 V entre dos cables son 230 V en el enchufe.",
+        "history": "En 1891 la corriente trifásica recorrió por primera vez una gran distancia: 175 km de Lauffen del Neckar a Fráncfort, con unos 16 000 V. Allí encendió 1060 lámparas. Con los 54 V de la máquina de Lauffen, en este modelo no habrían pasado por los mismos cables ni 10 W, menos de lo que pedía una sola de aquellas lámparas."
+      },
+      "view_scene": "Una central, una línea sobre tres torres y una ciudad pequeña; debajo, una banda con la parte que llega",
+      "view_chart": "La parte perdida según la tensión",
+      "view_trick": "Las secciones de los cables con cuatro tensiones, junto a una persona",
+      "play": {
+        "title": "Enviar la corriente de viaje",
+        "hint": "Elija una tensión y mire qué llega. Los controles cambian también la ciudad y la línea.",
+        "caption": "El brillo alrededor de los cables muestra el calor por metro, con la mayor fuerza a partir de 49 W. La banda reparte lo que entrega la central. Las torres crecen con la tensión, pero no a escala.",
+        "station": "Central",
+        "town": "Ciudad",
+        "dark": "a oscuras",
+        "band_arrives": "llega: {{share}} %",
+        "band_heat": "calienta el aire: {{share}} %",
+        "band_dead": "Tanta potencia no consigue pasar",
+        "voltage": "Tensión en la central",
+        "voltage_hint": "Entre dos de los tres cables. En casa son 0,4 kV; 16, 110 y 380 kV están en los tres niveles superiores.",
+        "power": "Potencia para la ciudad",
+        "power_hint": "Para comparar: toda Suiza consumió en 2025 una media de 6600 MW.",
+        "length": "Longitud de la línea",
+        "length_hint": "El doble de larga significa el doble de resistencia.",
+        "wire": "Aluminio por cable",
+        "wire_hint": "El cable de esta página tiene 243 mm² de aluminio alrededor de un alma de acero. El doble de aluminio significa la mitad de resistencia.",
+        "lost": "Perdido por el camino",
+        "current": "Corriente por cable",
+        "arriving": "Tensión en la ciudad",
+        "heat": "Calor por metro de cable",
+        "limit": "Como máximo llegan",
+        "ohms": "Resistencia por cable",
+        "bird": "Entre las patas del pájaro",
+        "never": "No llega",
+        "status": {
+          "arrives": "La ciudad recibe sus {{power}}. Por el camino se pierden {{lost}} en forma de calor, el {{share}} % de lo que entrega la central.",
+          "hot": "La ciudad recibe sus {{power}}, y el {{share}} % se pierde por el camino. Pero cada metro de cable desprende {{heat}} W de calor. La hoja de datos admite para el cable de esta página {{most}} W como máximo.",
+          "dead": "Con {{volts}} pasan por la línea como máximo {{limit}}, entregue lo que entregue la central. La ciudad necesita {{power}} y se queda a oscuras."
+        }
+      },
+      "chart": {
+        "caption": "Qué parte de la potencia de la central se queda en la línea si solo cambia la tensión. En la zona gris no llega la potencia pedida; en su borde se pierde la mitad. La tensión está dibujada de modo que multiplicarla por diez ocupa siempre el mismo ancho.",
+        "axis_lost": "perdido en %",
+        "axis_volts": "tensión en kV",
+        "dead": "no llega"
+      },
+      "sweet": {
+        "trick": "Con diez veces más tensión basta una décima parte de la corriente para la misma potencia. El calor del cable crece con el cuadrado de la corriente, así que queda una centésima parte. Quien no quiera subir la tensión tiene que engrosar los cables: para perder solo el 5 % con 400 V, la línea de esta página necesitaría tres barras de aluminio de 1,56 m de grosor cada una.",
+        "caption": "El grosor que tendría que tener cada uno de los tres cables para perder el 5 % en 50 km con 10 MW. La persona mide 1,70 m, a la misma escala. Los dos puntos de la derecha están dibujados demasiado grandes; si no, no se verían.",
+        "instead": "Con 16 kV bastan 39 mm, con 110 kV 5,7 mm, con 380 kV 1,6 mm: diez veces más tensión, un cable diez veces más fino. Las líneas reales de 380 kV lo aprovechan para llevar más. En este modelo, 300 MW a lo largo de 100 km pierden el 2,5 % en el cable de esta página; con 110 kV llegarían como máximo 255 MW.",
+        "down": "Lo hacen posible los transformadores: suben la tensión en la central y la bajan de nuevo en varios pasos antes de las casas. Sin ninguna pérdida no se puede. En Suiza, según la Oficina Federal de Energía, en 2025 se perdieron en el transporte y la distribución 4,3 de 62,3 mil millones de kilovatios hora, cerca del 7 %."
+      },
+      "model": {
+        "intro": "La potencia es tensión por corriente. Pero para el calor del cable solo cuenta la corriente. La corriente trifásica circula por tres cables; U es la tensión entre dos de ellos, de ahí la raíz de 3.",
+        "heat": "En cada uno de los tres cables se produce el calor I²R. En total es la resistencia por el cuadrado de la potencia entre la tensión. La fórmula supone que llega casi toda la tensión.",
+        "heat_numbers": "50 km del cable de esta página tienen 5,94 Ω. Para 10 MW con 110 kV circulan 53 A, y 50 kW se convierten en calor, el 0,49 %. Con 380 kV son 4,1 kW, el 0,041 %.",
+        "limit_intro": "Con poca tensión la suposición ya no vale. El propio cable necesita tensión, así que llega menos, la ciudad toma más corriente para su potencia, y esta necesita aún más tensión. Eso solo funciona hasta un límite.",
+        "limit": "No llega más potencia, entregue lo que entregue la central. En el límite se pierde la mitad. Es el teorema de la máxima transferencia de potencia, con la línea como resistencia interna.",
+        "limit_numbers": "Con 400 V son 6,7 kW en esta línea, con 16 kV 10,8 MW. Por eso a la ciudad le bastan por poco los 16 kV, y se pierde el 37 %. Por debajo de 15,4 kV se queda a oscuras.",
+        "bird_intro": "¿Y el pájaro en el cable? Sus patas están casi a la misma tensión. Entre ellas solo hay lo que la corriente necesita en ese corto trozo de cable.",
+        "bird": "La tensión entre las patas es la corriente por la resistencia del cable que hay entre ellas.",
+        "bird_numbers": "Con las patas a 5 cm, son 0,31 milivoltios con 110 kV en la línea. Incluso con 645 A, el máximo de la hoja de datos, son 3,8 milivoltios. Para un pájaro puede ser mortal tocar a la vez dos cables con tensiones distintas.",
+        "higher": "¿Por qué no más alto todavía? A los cables desnudos solo los aísla el aire, y más tensión necesita más distancia, es decir, torres más altas. Además, el aire junto al cable empieza a conducir, crepita y cuesta potencia: es el efecto corona. Para una línea de 765 kV y 1000 MW, el operador American Electric Power indicó 4,4 MW de calor en el cable cada 100 millas, y 6,4 MW de corona de media anual. Varios cables juntos en lugar de uno solo lo reducen."
+      },
+      "computed": {
+        "system": "Nada se simula paso a paso. La central mantiene su tensión, la ciudad toma su potencia, y cada cable entre ambas es una resistencia. De ahí sale una ecuación de segundo grado para la tensión que llega.",
+        "arriving": "De las dos soluciones vale la de mayor tensión; la otra daría la misma potencia con más corriente y más pérdidas. Si el número bajo la raíz es negativo, la potencia no llega. Se pierde la parte 1 − Uᵣ/U de la potencia de la central.",
+        "needed_intro": "Para la imagen del truco se da la vuelta al cálculo: ¿qué sección mantiene la pérdida en una parte fija?",
+        "needed": "La sección crece con la longitud y la potencia y disminuye con el cuadrado de la tensión. La resistividad sale de la hoja de datos: 0,1188 Ω/km por 243,05 mm² son 28,9 Ω·mm²/km.",
+        "left_out": "No se incluye: que para la corriente alterna una línea es también una bobina y un condensador, lo que a menudo limita las líneas largas antes que su resistencia; el efecto corona; las pérdidas de los transformadores; que un cable caliente conduce peor y que la corriente alterna se desplaza hacia el borde de los cables gruesos; que las líneas reales de 380 kV suelen tener varios cables por fase. Los 10 MW, los 50 km, el 5 % y los 5 cm entre las patas los ha elegido esta página."
+      },
+      "symbols": {
+        "I": "corriente en un cable",
+        "P": "potencia que necesita la ciudad",
+        "U": "tensión entre dos cables en la central",
+        "Ph": "calor de los tres cables",
+        "R": "resistencia de un cable",
+        "Pmax": "mayor potencia que puede llegar",
+        "dU": "tensión entre las patas",
+        "r": "resistencia de un metro de cable",
+        "a": "distancia entre las patas",
+        "Ur": "tensión entre dos cables en la ciudad",
+        "A": "sección del aluminio de un cable",
+        "rho": "resistividad del aluminio",
+        "L": "longitud de la línea",
+        "v": "parte perdida de la potencia de la central, aquí 0,05"
+      }
+    },
+    "checks": {
+      "cases": {
+        "powerline": {
+          "rail": {
+            "title": "Una línea real de 765 kV: 4,4 MW",
+            "setting": "1000 MW a lo largo de 100 millas (161 km) con 765 kV, cuatro cables del tipo Rail por fase.",
+            "reads": "American Electric Power indica para esta línea con 1000 MW 4,4 MW de pérdidas resistivas cada 100 millas, y además 6,4 MW de corona. Un fabricante da para el cable 0,05988 Ω/km a 20 °C.",
+            "why": "Comprueba el calor del cable con el dato de un operador de red. A mano: 2,41 Ω · (1000 MW / 765 kV)² = 4,1 MW. La página queda un 6 % por debajo porque calcula con un cable a 20 °C y corriente continua; un cable real está más caliente y pierde más."
+          },
+          "square": {
+            "title": "El doble de tensión, un cuarto del calor",
+            "setting": "La línea de esta página con 220 kV, comparada con 110 kV.",
+            "reads": "Las pérdidas son proporcionales al cuadrado de la corriente. Reducir la corriente a la mitad divide por cuatro la energía perdida en el conductor.",
+            "why": "Comprueba el cuadrado. La página obtiene 4,03 porque con 110 kV llega algo menos de tensión y la corriente es algo más del doble."
+          },
+          "half": {
+            "title": "En el límite se pierde la mitad",
+            "setting": "La línea de esta página con 15,4 kV, la tensión más baja con la que aún llegan 10 MW.",
+            "reads": "Para sacar la máxima potencia de una fuente con resistencia interna, la resistencia de la carga debe ser igual a la de la fuente.",
+            "why": "Comprueba la parte perdida en el límite. Si la línea y la ciudad son resistencias iguales, cada una recibe la mitad: 50 %."
+          },
+          "socket": {
+            "title": "Con 400 V: 6,73 kW como máximo",
+            "setting": "La línea de esta página con 400 V, como en casa.",
+            "reads": "El fabricante da para el cable 240/40 0,1188 Ω/km a 20 °C. Una carga recibe la máxima potencia cuando su resistencia es igual a la de la fuente.",
+            "why": "Comprueba el límite con la tensión de casa. A mano: (400 V / 2)² / 5,94 Ω = 6,73 kW.",
+            "step": "El teorema solo dice cuándo es máxima la potencia. Entonces la ciudad tiene la mitad de la tensión, 200 V, y una resistencia de 5,94 Ω. Con la tensión entre dos cables, la misma fórmula vale para la corriente trifásica."
+          },
+          "lauffen": {
+            "title": "De Lauffen a Fráncfort en 1891: 3,45 kW en los cables",
+            "setting": "58 kW a lo largo de 175 km con 16 kV por cables de cobre de 4 mm, que conducen tan bien como 21,6 mm² de aluminio.",
+            "reads": "Según Emil Huber, la tensión media fue de 16 000 V. En Lauffen, voltios por amperios daban 80 500 W y en Fráncfort ardieron 1060 lámparas con 58 000 W: un rendimiento del 72 %. Pero la corriente y la tensión estaban desfasadas, así que entraba menos; Huber estimó el rendimiento un 5 % más alto, más o menos. El cable de cobre tenía 4 mm de grosor.",
+            "why": "Comprueba la ecuación de segundo grado por otro camino: se calculan por turnos la corriente y la caída de tensión hasta que dejan de cambiar.",
+            "step": "Los cables tienen 234 Ω cada uno; se supone que los 16 000 V estaban entre dos cables. En los cables se quedan solo 3,45 kW. Entre Lauffen y Fráncfort faltaban como mucho 22,5 kW, así que el resto se perdió en otra parte, y eso no lo calcula esta página."
+          },
+          "bird": {
+            "title": "El pájaro en la línea de 110 kV: 0,31 mV",
+            "setting": "La línea de esta página con 110 kV, un pájaro con 5 cm entre las patas.",
+            "reads": "No es el pájaro el que tiene una resistencia despreciable, sino el cable. La corriente sigue por el cable; casi nada se desvía por el pájaro.",
+            "why": "Comprueba la tensión entre las patas. A mano: 52,5 A · 0,1188 Ω/km · 5 cm = 0,312 mV. En la página circula un 0,5 % más de corriente porque no llegan los 110 kV completos.",
+            "step": "La fuente no da ninguna fórmula. Es la ley de Ohm para el trozo de cable entre las patas; los 5 cm los ha elegido esta página."
+          }
+        }
+      },
+      "symbols": {
+        "powerline_I": "corriente en un cable",
+        "powerline_P": "potencia que necesita la ciudad",
+        "powerline_U": "tensión entre dos cables en la central",
+        "powerline_Ph": "calor de los tres cables",
+        "powerline_R": "resistencia de un cable",
+        "powerline_Pmax": "mayor potencia que puede llegar",
+        "powerline_dU": "tensión entre las patas",
+        "powerline_r": "resistencia de un metro de cable",
+        "powerline_a": "distancia entre las patas",
+        "powerline_v": "parte perdida de la potencia de la central",
+        "powerline_U1": "la tensión más baja, 110 kV",
+        "powerline_U2": "la tensión más alta, 220 kV"
+      }
+    }
+  }
+}

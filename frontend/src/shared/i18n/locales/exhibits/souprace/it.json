@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "souprace": {
+      "names": {
+        "ball": "Palla",
+        "cylinder": "Cilindro",
+        "ring": "Anello",
+        "can": "Lattina"
+      },
+      "view_race": "Quattro piste su una rampa con una palla, un cilindro, un anello e una lattina di zuppa",
+      "view_energy": "Quanta energia sta nell’avanzare ai piedi della rampa, per ciascuno dei quattro",
+      "view_tie": "Tempo della lattina con zuppe più o meno dense, a confronto con palla, cilindro e anello",
+      "energy": {
+        "caption": "A colori: la parte dell’energia che sta nell’avanzare ai piedi della rampa. Il resto sta nella rotazione. Con la zuppa liquida una parte è anche diventata calore, e la barra da sola non dice chi arriva primo."
+      },
+      "tie": {
+        "up": "Tempo fino ai piedi della rampa, s",
+        "along": "Viscosità della zuppa, mm²/s",
+        "caption": "Più in basso è più veloce. Curva: la lattina su 2 m di rampa a 10°, secondo la zuppa. Cerchi: qui arriva insieme alla palla o al cilindro."
+      },
+      "at": {
+        "ramp": "In cima a una rampa ci sono una palla, un cilindro pieno, un anello e una lattina di zuppa. Tutti e quattro vengono lasciati andare nello stesso istante.",
+        "guess": "Provi prima a indovinare chi vince. Poi versi un’altra zuppa nella lattina e li lasci rotolare di nuovo."
+      },
+      "play": {
+        "title": "Lasciar andare tutti e quattro",
+        "hint": "Indovini chi arriva giù per primo e avvii la gara. Poi cambi il contenuto della lattina.",
+        "contents": "Nella lattina",
+        "contents_liquid": "Liquida",
+        "contents_solid": "Solida",
+        "contents_free": "Non gira mai",
+        "viscosity": "Viscosità della zuppa",
+        "viscosity_hint": "L’acqua ha 1 mm²/s, l’olio d’oliva circa 60, il miele oltre 1000. Il brodo chiaro qui vale come acqua.",
+        "steel": "Acciaio della lattina",
+        "steel_hint": "L’acciaio gira sempre con la lattina. Una lattina vera ne ha circa 50 g. La zuppa pesa 296 g.",
+        "angle": "Pendenza della rampa",
+        "length": "Lunghezza della rampa",
+        "size": "Raggio di palla, cilindro e anello",
+        "size_hint": "Provi: i tempi dei tre restano uguali. Anche il loro peso non conta.",
+        "caption": "La lattina si vede di fronte, come se il coperchio fosse di vetro. I punti galleggiano nella zuppa e mostrano quanto gira con la lattina. Corpi e piste non sono nella stessa scala, e le piste sono disegnate meno ripide. Il cuneo in basso mostra la vera pendenza.",
+        "start_tile": "Lattina alla partenza: accelerazione rispetto allo scivolare libero",
+        "foot_tile": "Lattina ai piedi della rampa",
+        "end_tile": "Lattina quando il contenuto tiene il passo",
+        "grip_tile": "Aderenza che serve alla rampa (coefficiente d’attrito)",
+        "status": {
+          "guess": "Tutti e quattro sono pronti. Che ne dice: chi arriva giù per primo?",
+          "rolling": "Stanno rotolando.",
+          "down": "Giù, in quest’ordine: {{places}}."
+        }
+      },
+      "sweet": {
+        "energy": "La rampa dà a ogni corpo la stessa energia per chilogrammo. Chi rotola deve dividerla: una parte lo fa avanzare, l’altra va nella rotazione. Tra i corpi solidi il più veloce è quello che ne cede meno alla rotazione.",
+        "shape": "Nell’anello tutto sta sul bordo, dove si muove più in fretta. Gli resta solo metà dell’energia per avanzare. Al cilindro resta il 67 %, alla palla il 71 %. Per questi tre conta solo come è distribuita la massa, non quanto sono grandi o pesanti.",
+        "soup": "Una zuppa liquida fa ciò che nessun corpo solido può fare: nella rotazione resta semplicemente indietro. La lattina le rotola intorno e gira quasi solo l’acciaio. Così nel modello l’84 % dell’energia va nell’avanzare e la lattina batte perfino la palla.",
+        "thick": "Più la zuppa è densa, prima la parete la trascina. La lattina quindi parte in fretta e perde il suo vantaggio di velocità solo per strada: con 50 mm²/s, nel modello, arriva in fondo prima della palla, anche se lì rotola già un po’ più piano. Su questa rampa, nel modello, la lattina resta dietro la palla da 79 mm²/s in su, e anche dietro il cilindro da 316 mm²/s. L’anello lo batte sempre, anche con la zuppa congelata."
+      },
+      "model": {
+        "intro": "Nel rotolare, avanzare e girare sono legati. Per andare più veloce, un corpo deve anche girare più veloce. Perciò si comporta come se avesse più massa di quella che ha.",
+        "roll": "Così accelera un corpo che rotola senza slittare. β dice quanto la sua massa sta all’esterno. Massa e raggio si semplificano.",
+        "betas": "Per la palla piena β = 2/5, per il cilindro pieno 1/2, per l’anello sottile 1. Su 2 m di rampa a 10° la palla impiega 1,81 s, il cilindro 1,88 s e l’anello 2,17 s.",
+        "grip": "La rotazione viene dall’attrito col suolo. Il coefficiente d’attrito deve essere almeno così grande, altrimenti il corpo slitta.",
+        "slide": "Con un coefficiente d’attrito di 0,5 l’anello slitta da 45°, il cilindro da 56° e la palla da 60°. Qui la rampa arriva a 30°, e il modello suppone che tenga abbastanza.",
+        "can": "La lattina viene da un esperimento in classe: larga 65 mm, parete di 38,5 g, due coperchi da 6,25 g ciascuno, 296 g di brodo. La parete gira come un anello, i coperchi come dischi.",
+        "ends": "Sopra: la zuppa non gira ancora e resta l’89 % dell’accelerazione senza alcuna rotazione. Sotto: il contenuto tiene il passo e resta il 64 %, come per una lattina dal contenuto solido.",
+        "liquid": "Nel mezzo la parete sfrega sulla zuppa. Il moto penetra strato dopo strato, tanto più in fretta quanto più densa è la zuppa. Alla parete la zuppa si muove veloce come la lattina.",
+        "spread": "Ci vuole all’incirca R²/ν: con l’acqua circa 18 minuti, con un olio da 100 mm²/s 11 s. Con l’acqua, nel modello la lattina è giù molto prima, dopo 1,66 s.",
+        "real": "Un brodo vero non scorre così ordinato. Secondo un calcolo di Supekar e Panchagnula questo flusso diventa instabile, con l’acqua quasi subito. I vortici allora trascinano probabilmente la zuppa prima che nel modello. Nelle lezioni di Richard Bankhead in un college statunitense, la lattina di brodo di pollo ha comunque battuto nettamente altre quattro lattine. Lì non rotolava nessuna palla.",
+        "ramp_link": "Come una palla che rotola va sempre più veloce si sente qui:",
+        "maxwell_link": "E qui quasi tutta l’energia sta nella rotazione:"
+      },
+      "computed": {
+        "closed": "La forza resta uguale, quindi bastano formule chiuse, senza passi di tempo. Per i tre corpi solidi il percorso è a·t²/2. Per la lattina con il liquido si aggiunge una somma.",
+        "sum": "La velocità della lattina, trovata con la trasformata di Laplace. Ogni addendo è una figura del flusso che svanisce col tempo. La seconda riga dice quali figure esistono. La pagina prende le prime cento.",
+        "parts": "Questo è il contributo di ogni figura. All’inizio si annullano tutte, perché la lattina è ferma.",
+        "left_out": "Sono trascurati: i vortici nella zuppa, l’attrito della zuppa sui coperchi, una bolla d’aria nella lattina, la resistenza al rotolamento e l’aria. Nel modello nulla slitta."
+      },
+      "symbols": {
+        "a": "accelerazione",
+        "g": "accelerazione di gravità, 9,81",
+        "alpha": "pendenza della rampa",
+        "I": "momento d’inerzia: la resistenza a girare più in fretta",
+        "m": "massa del corpo",
+        "r": "raggio del corpo",
+        "M": "massa di tutta la lattina",
+        "S": "inerzia dell’acciaio: la parete più metà dei coperchi",
+        "mf": "massa della zuppa",
+        "t": "tempo",
+        "nu": "viscosità cinematica della zuppa",
+        "R": "raggio della lattina",
+        "beta": "quanto la massa sta all’esterno",
+        "mu": "coefficiente d’attrito fra corpo e rampa",
+        "a0": "accelerazione della lattina alla partenza",
+        "aend": "accelerazione quando il contenuto tiene il passo",
+        "u": "velocità della zuppa attorno all’asse della lattina",
+        "rr": "distanza dall’asse della lattina",
+        "v": "velocità della lattina",
+        "C": "vantaggio di velocità che la lattina conserva alla fine",
+        "Ak": "contributo di una figura del flusso",
+        "k": "numero di una figura: più è grande, più è fine",
+        "kappa": "la lattina rispetto alla zuppa",
+        "J": "funzioni di Bessel: le forme d’onda in un cerchio"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "souprace_a": "accelerazione",
+        "souprace_g": "accelerazione di gravità, 9,81",
+        "souprace_alpha": "pendenza della rampa",
+        "souprace_I": "momento d’inerzia: la resistenza a girare più in fretta",
+        "souprace_m": "massa del corpo",
+        "souprace_r": "raggio del corpo",
+        "souprace_M": "massa di tutta la lattina",
+        "souprace_S": "inerzia dell’acciaio: la parete più metà dei coperchi",
+        "souprace_mf": "massa della zuppa",
+        "souprace_t": "tempo",
+        "souprace_nu": "viscosità cinematica della zuppa",
+        "souprace_R": "raggio della lattina",
+        "souprace_v": "velocità ai piedi della rampa",
+        "souprace_L": "lunghezza della rampa",
+        "souprace_h": "altezza della rampa",
+        "souprace_me": "massa di un coperchio, 6,25 g",
+        "souprace_ms": "massa della parete, 38,5 g",
+        "souprace_pim": "massa dell’acciaio divisa per la massa del liquido",
+        "souprace_x": "percorso della lattina; con il cappuccio, la sua trasformata di Laplace",
+        "souprace_s": "variabile della trasformata di Laplace",
+        "souprace_lambda": "zeri della funzione di Bessel J₁"
+      },
+      "cases": {
+        "souprace": {
+          "ball": {
+            "title": "La palla: 2,206 m/s",
+            "setting": "La rampa della pagina, 2 m a 10°.",
+            "reads": "Se un corpo rotola senza slittare, la sua accelerazione è la forza divisa per m + I/r². Per una palla piena I = 2/5 · m · r².",
+            "why": "Verifica la velocità della palla ai piedi della rampa. A mano: a = 1,216 m/s², v = √(2 · 1,216 · 2) = 2,206 m/s."
+          },
+          "ring": {
+            "title": "L’anello: 1,845 m/s",
+            "setting": "La rampa della pagina, 2 m a 10°.",
+            "reads": "La parete di una lattina senza fondi rotola come un anello e arriva giù a √(g·h), qualunque siano massa e raggio.",
+            "why": "Verifica la velocità dell’anello. La rampa è alta 0,347 m, quindi √(9,807 · 0,347) = 1,845 m/s."
+          },
+          "broth": {
+            "title": "Brodo che non gira mai: 1,331",
+            "setting": "La lattina della pagina, con un contenuto che non gira mai.",
+            "reads": "Il brodo è pochissimo viscoso, perciò si suppone che non giri. Il quadrato della velocità è allora 1,77 · g · h.",
+            "why": "Verifica la lattina della pagina con la fonte da cui viene. A mano: (25 + 77 + 592)/(18,75 + 77 + 296) = 1,77, la radice è 1,331."
+          },
+          "tomato": {
+            "title": "Zuppa di pomodoro densa: 1,134",
+            "setting": "La stessa lattina con 303 g di contenuto solido.",
+            "reads": "La zuppa di pomodoro concentrata è trattata come un cilindro solido che gira con la lattina. Il quadrato della velocità è 1,29 · g · h.",
+            "why": "Verifica la lattina dal contenuto solido. A mano: (25 + 77 + 606)/(18,75 + 77 + 454,5) = 1,29, la radice è 1,134."
+          },
+          "settled": {
+            "title": "Un contenuto molto denso: 63,6 % dell’accelerazione",
+            "setting": "Una lattina con 51 g di acciaio solo nella parete e 296 g di un liquido da 100 000 mm²/s.",
+            "reads": "Un tubo pieno di liquido finisce con un’accelerazione costante. Non dipende dalla viscosità, solo dal rapporto delle masse.",
+            "why": "Verifica l’accelerazione della lattina ai piedi della rampa quando il liquido tiene il passo. A mano: π_m = 51/296, quindi 2,345/3,689 = 0,636."
+          },
+          "oil": {
+            "title": "Olio nella lattina: 1,827 s",
+            "setting": "La lattina della pagina con un liquido da 100 mm²/s.",
+            "reads": "La trasformata di Laplace della velocità di rotazione, per un tubo senza coperchi pieno di liquido.",
+            "why": "Verifica la somma usata dalla pagina con una via di calcolo del tutto diversa.",
+            "step": "La fonte dà solo la trasformata, non il tempo. Qui le si aggiungono i due coperchi, si passa dalla velocità al percorso e la si inverte numericamente. Il tempo si restringe finché il percorso è di 2 m."
+          }
+        }
+      }
+    }
+  }
+}

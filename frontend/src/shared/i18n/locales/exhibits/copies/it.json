@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "copies": {
+      "at": {
+        "tube": "In una provetta c’è un solo pezzo di DNA: un doppio filamento che contiene da qualche parte il tratto cercato. Si aggiungono gli inneschi, pezzi corti che si adattano solo alle due estremità di quel tratto, materiale da costruzione e un enzima che copia. Poi si scalda e si raffredda, giro dopo giro.",
+        "play": "Avvii e osservi il primo giro: a 95 °C i due filamenti si separano, a 60 °C si posano gli inneschi, a 72 °C ogni filamento riceve il compagno che gli manca. Poi vada avanti con «+10» finché la provetta brilla.",
+        "real": "È la reazione a catena della polimerasi, in breve PCR. L’idea venne a Kary Mullis nel 1983, un venerdì sera al volante. Si fermò e fece il conto: raddoppiare dieci volte dà circa mille, venti volte un milione, trenta volte un miliardo."
+      },
+      "view_tube": "I filamenti di DNA nel giro in corso e la provetta, scura o luminosa",
+      "view_curve": "Il numero di copie lungo i giri, ogni passo verso l’alto mille volte tanto",
+      "view_starts": "La luce di sette provette lungo i giri, con un pezzo fino a un milione all’inizio",
+      "view_dilution": "Il giro in cui si accende la luce per sei soluzioni, ognuna dieci volte più concentrata della precedente, misurato e calcolato",
+      "scene": {
+        "begin": "Prima del primo giro",
+        "rest": "Dopo il giro {{n}}",
+        "heat": "Giro {{n}}, 95 °C: i filamenti si separano",
+        "cool": "Giro {{n}}, 60 °C: si posano gli inneschi",
+        "copy": "Giro {{n}}, 72 °C: crescono nuovi filamenti",
+        "copies": "Copie: {{copies}}",
+        "dark": "scura",
+        "lit": "brilla",
+        "original": "dell’inizio",
+        "long": "copia lunga",
+        "wanted": "lunghezza giusta",
+        "drawn": "nell’immagine: {{k}}"
+      },
+      "chart": {
+        "axis_copies": "copie",
+        "axis_rounds": "giri",
+        "light": "da qui lo strumento vede la luce",
+        "caption": "Ogni passo sull’asse sinistro è mille volte tanto. Spessa: la vostra provetta finora; sottile: come prosegue. Tratteggiata: lo stesso se gli inneschi non finissero mai. Punteggiata: il numero che serve allo strumento e il giro in cui è raggiunto."
+      },
+      "starts": {
+        "axis_light": "luce",
+        "at_start": "pezzi all’inizio",
+        "shift": "{{rounds}} giri"
+      },
+      "dilution": {
+        "axis_round": "giro in cui si accende la luce",
+        "axis_start": "pezzi all’inizio, rispetto alla soluzione più diluita"
+      },
+      "play": {
+        "title": "Un giro dopo l’altro",
+        "hint": "Lasci scorrere i giri, o salti con «+1 giro» e «+10» alla fine di uno dei prossimi. Regoli anche con quanti pezzi si comincia e quanto bene riesce la copia.",
+        "one": "+1 giro",
+        "ten": "+10",
+        "start": "Pezzi all’inizio N₀",
+        "start_hint": "Tanti pezzi di DNA con il tratto cercato ci sono nella provetta prima del primo giro.",
+        "efficiency": "Copiati per giro e",
+        "efficiency_hint": "Questa parte dei pezzi viene copiata in un giro finché ci sono inneschi a sufficienza. Al 100 % il loro numero raddoppia; sotto, tutti i numeri sono medie. In laboratorio dovrebbe essere almeno il 90 %. Il segno: 95,1 %, misurato su uno strumento.",
+        "rounds": "Giri n",
+        "rounds_hint": "Tanti giri sono stati fatti. In laboratorio di solito sono da 20 a 40; qui si finisce dopo 60.",
+        "caption": "L’immagine segue un pezzo dell’inizio: finché sono al massimo 16, tutto ciò che ne nasce; poi 16 di essi, nelle proporzioni giuste. Su fondo colorato: il tratto cercato. Punteggiato: qui il filamento continua ben oltre l’immagine. Corti e spessi: gli inneschi. Nell’immagine un giro dura 4 secondi. Quanto brilla la provetta è disegnato solo in modo approssimativo.",
+        "growth_tile": "Il prossimo giro porta",
+        "short_tile": "Hanno la lunghezza giusta",
+        "light_tile": "Giri fino alla luce",
+        "tenfold_tile": "Con dieci volte meno: giri in più",
+        "used_tile": "Inneschi consumati",
+        "minutes_tile": "Tempo nello strumento, senza riscaldare",
+        "speeds": {
+          "1": "Singola",
+          "10": "Dieci volte"
+        },
+        "status": {
+          "begin": "Non è ancora stato copiato nulla. La luce si accende al giro {{light}}.",
+          "dark": "Dopo il giro {{n}}, copie: {{copies}}. Lo strumento non vede ancora nulla; la luce si accende al giro {{light}}.",
+          "lit": "Dopo il giro {{n}}, copie: {{copies}}. La luce si è accesa al giro {{light}}.",
+          "spent": "Dopo il giro {{n}}, copie: {{copies}}. Gli inneschi sono quasi esauriti; non ci saranno molte altre copie."
+        }
+      },
+      "model": {
+        "intro": "Il DNA ha due filamenti, e ognuno determina com’è fatto l’altro. Se si separano e a ognuno si dà il compagno che gli manca, un pezzo è diventato due. Tutti e due possono essere copiati di nuovo nel giro seguente.",
+        "law": "Tante copie ci sono in media dopo n giri, finché bastano gli inneschi; i pezzi dell’inizio sono compresi. Se ogni copia riesce, il numero raddoppia.",
+        "law_numbers": "Un pezzo diventa 1024 in 10 giri, 1 048 576 in 20 e 1 073 741 824 in 30. Se il tratto cercato è lungo 156 lettere, queste copie contengono insieme 54 volte tante lettere quante l’intero genoma umano con i suoi 3,1 miliardi.",
+        "place": "Si copia solo ciò che sta tra i due inneschi. Un innesco è lungo per lo più da 18 a 24 lettere. Con 20 lettere se ne possono formare 4²⁰ diversi, 177 volte tanti quanti sono i posti sui due filamenti del genoma umano. Se le sue lettere fossero tirate a sorte, un innesco non si adatterebbe quasi mai per caso a un secondo posto. Un vero genoma non è tirato a sorte e spesso si ripete; per questo gli inneschi si scelgono con cura.",
+        "short": "Tanti dei 2ⁿ pezzi hanno esattamente la lunghezza cercata dopo n giri, se all’inizio ce n’era uno e ogni copia riesce. I primi due compaiono nel terzo giro; dopo il quinto sono 22 su 32, dopo il decimo 1004 su 1024.",
+        "short_why": "Su un filamento dell’inizio la copia comincia dall’innesco e prosegue finché finisce il filamento o il tempo: è troppo lunga. Di queste se ne aggiungono solo due per giro, perché i due filamenti dell’inizio non aumentano mai. Ma quando si copia una copia troppo lunga, il nuovo filamento finisce all’altro innesco e ha esattamente la lunghezza cercata. Questi filamenti raddoppiano.",
+        "light": "In questo giro le copie sono abbastanza perché lo strumento distingua la loro luce dal buio. Un colorante brilla tanto più quante più copie ci sono.",
+        "light_numbers": "In un esperimento di Jansson e Hedman ci vollero circa 10 miliardi di copie; la pagina calcola con questo numero. Un solo pezzo brilla allora al giro 34, con e = 90 % al giro 36. Altri strumenti hanno un’altra soglia.",
+        "tenfold": "Tanti giri più tardi si accende la luce se all’inizio c’era solo un decimo: 3,32 con e = 100 %, 3,59 con 90 %, 3,92 con 80 %. Letta al contrario, questa distanza dice quanto bene riesce la copia.",
+        "few": "Quando c’è molto poco, decide il caso. Se da una soluzione si prendono campioni con 3 pezzi in media, 5 su 100 non ne contengono nessuno, e dove non ce n’è nessuno copiare non serve. Al contrario, basta un solo pezzo entrato da fuori: se ha il tratto cercato, viene copiato allo stesso modo."
+      },
+      "computed": {
+        "system": "La pagina calcola giro per giro, senza caso: tutti i numeri sono medie. Tiene separati quattro tipi di pezzi, a seconda che i loro due filamenti siano dell’inizio, troppo lunghi o della lunghezza cercata.",
+        "step": "Ogni nuova copia consuma una coppia di inneschi. La parte copiata in un giro cala qui nella stessa misura della loro scorta: all’inizio è e, alla fine zero.",
+        "pairs": "0,3 micromoli per litro in 20 microlitri sono 3600 miliardi di coppie. Tante copie possono aggiungersi al massimo, che all’inizio ci fosse un pezzo o un milione.",
+        "found": "Jansson e Hedman hanno misurato (pubblicato nel 2019) che cosa c’è alla fine nella provetta: nella prima prova della loro tabella 299 miliardesimi di grammo, cioè 3310 miliardi di copie, il 92 % di quanto permettono gli inneschi. Che a finire siano soprattutto gli inneschi è il loro risultato; altri, come Kainz nel 2000, vedevano la causa nelle molte copie finite che bloccano l’enzima. Che la parte copiata cali esattamente come la scorta è un’ipotesi di questa pagina.",
+        "measured": "Se dieci volte meno costa sempre lo stesso numero di giri lo mostra una misura di David Svec e del suo gruppo. Hanno diluito una soluzione cinque volte a un decimo e misurato quattro volte ognuna delle sei soluzioni.",
+        "caption": "Punti: misurato. Linea: calcolato con e = 95,1 %. Tratteggiata: con e = 100 %. Più a destra, più ce n’era all’inizio.",
+        "measured_numbers": "Le 24 misure si scostano dalla linea in media di 0,18 giri (media quadratica); un passo costa 3,45 giri. Il confronto è indipendente solo in parte: il 95,1 % viene dalle stesse misure. Ma che stiano su una retta non ce l’ha messo nessuno.",
+        "rule": "Una regola pratica di laboratorio dice che 10 pezzi brillano dopo circa 35 giri. La pagina ottiene 32,3 con e = 90 %. Dipende dalla soglia: se fosse 5,7 volte più alta, anche qui sarebbero 35.",
+        "left_out": "Sono tralasciati il caso quando i pezzi sono pochi, le lettere copiate male, gli inneschi che si posano nel posto sbagliato o l’uno sull’altro, e il tempo che la provetta impiega a scaldarsi o raffreddarsi. È tralasciato anche come il DNA passa dalla saliva alla provetta."
+      },
+      "sweet": {
+        "needle": "In una goccia di saliva di 0,05 ml ci sono circa 860 000 miliardi di lettere di DNA, secondo la media di uno studio; varia molto da persona a persona, e una parte viene da batteri. Quello che si cerca può essere un solo tratto di 156 lettere. Non lo si cerca affatto, lo si moltiplica: solo ciò che sta tra i due inneschi raddoppia giro dopo giro, finché le copie sono così tante che si vedono.",
+        "trick": "E i giri rivelano quanto ce n’era all’inizio. Contare alla fine non serve, perché allora ogni provetta contiene più o meno lo stesso; in questo modello è perché gli inneschi finiscono. Ma più ce n’era all’inizio, prima si accende la luce.",
+        "caption": "Sette provette, ogni copia riesce. Il numero sopra una curva: i pezzi all’inizio.",
+        "numbers": "Dieci volte tanto all’inizio, 3,3 giri prima, ogni volta. Un solo pezzo brilla al giro 34, un milione di pezzi già al giro 14."
+      },
+      "symbols": {
+        "Nn": "copie dopo n giri, compresi i pezzi dell’inizio",
+        "N0": "pezzi all’inizio",
+        "e": "parte dei pezzi copiata in un giro, 1 per il 100 %",
+        "n": "numero di giri",
+        "Kn": "pezzi di esattamente la lunghezza cercata",
+        "nL": "giri finché lo strumento vede la luce",
+        "NL": "copie che servono allo strumento, qui 10 miliardi",
+        "dn": "giri in più con un decimo all’inizio",
+        "P": "coppie di inneschi nella provetta",
+        "c": "concentrazione degli inneschi",
+        "V": "volume nella provetta",
+        "NA": "costante di Avogadro, 6,022·10²³"
+      }
+    },
+    "checks": {
+      "cases": {
+        "copies": {
+          "billion": {
+            "title": "30 giri, un miliardo",
+            "setting": "1 pezzo all’inizio, 100 % copiato, 30 giri.",
+            "reads": "Wikipedia: dopo n giri ci sono 2ⁿ copie, quindi 1 073 741 824 dopo 30. Mullis fece lo stesso conto a bordo strada: circa un miliardo.",
+            "why": "Verifica il raddoppio lungo 30 giri. La pagina conta gli inneschi consumati e ottiene lo 0,015 % in meno; è ammesso lo 0,1 %."
+          },
+          "wanted": {
+            "title": "22 su 32 hanno la lunghezza giusta",
+            "setting": "1 pezzo all’inizio, 100 % copiato, 5 giri.",
+            "reads": "Mullis: dopo pochi giri la maggior parte delle copie sarebbe della stessa lunghezza.",
+            "why": "Verifica quanto è lungo ogni filamento: 32 pezzi, 10 dei quali con un filamento troppo lungo. Esatto salvo arrotondamento.",
+            "step": "Nessuna fonte dà la formula. I 2 filamenti dell’inizio restano 2; su di essi nascono a ogni giro 2 filamenti troppo lunghi, 2n dopo n giri. Non ce ne sono mai due nello stesso pezzo, e anche i 2 filamenti dell’inizio hanno ciascuno uno di essi accanto. Quindi 2n pezzi hanno un filamento più lungo, e dei 2ⁿ pezzi ne restano 2ⁿ − 2n."
+          },
+          "eighty": {
+            "title": "100 diventano 180",
+            "setting": "100 pezzi all’inizio, 80 % copiato, 1 giro.",
+            "reads": "Svec e colleghi: se 100 molecole sono diventate 180 dopo un giro, l’efficienza è dell’80 %.",
+            "why": "Verifica che cosa significa il cursore «Copiati per giro». Esatto salvo arrotondamento."
+          },
+          "tenfold": {
+            "title": "Dieci volte meno, 3,3 giri più tardi",
+            "setting": "100 pezzi all’inizio, 100 % copiato, 27 giri; confrontato con 1000 pezzi.",
+            "reads": "Svec e colleghi: a passi di dieci volte la pendenza è −3,33 al 100 %. Wikipedia: tre giri prima significa otto volte tanto.",
+            "why": "Verifica quando si accende la luce, da due serie intere: 3,32 giri di distanza. La fonte arrotonda a 3,33; è ammesso lo 0,3 %."
+          },
+          "diluted": {
+            "title": "Misurato: 17,2 giri per centomila volte meno",
+            "setting": "10 pezzi all’inizio, 95,1 % copiato, 32 giri; confrontato con 1 000 000 di pezzi.",
+            "reads": "Tabella di Svec e colleghi, uno strumento: la soluzione più diluita brilla in media dopo 25,55 giri, quella centomila volte più concentrata dopo 8,35. Ne ricavarono un’efficienza del 95,1 %.",
+            "why": "Verifica la pagina con una misura: 17,23 giri di distanza calcolati, 17,20 misurati. Le misure di una stessa soluzione differiscono fino a 0,4 giri; sono ammessi 0,2 giri, l’1,2 %. L’efficienza viene dalle stesse misure."
+          },
+          "spent": {
+            "title": "Misurato: 3300 miliardi di copie alla fine",
+            "setting": "1000 pezzi all’inizio, 100 % copiato, 45 giri.",
+            "reads": "Jansson e Hedman: 299 ng dopo 45 giri con 0,3 µmol/l di inneschi, il 92 % di quanto questi permettono. Una copia pesa 54 407 dalton.",
+            "why": "Verifica dove finisce. La pagina ottiene 3610 miliardi, il 9 % in più, perché consuma tutti gli inneschi. Le loro sei prove con questa quantità diedero dall’82 al 114 %; è ammesso il 20 %."
+          }
+        }
+      },
+      "symbols": {
+        "copies_N": "copie dopo 30 giri",
+        "copies_K": "pezzi di esattamente la lunghezza cercata dopo 5 giri",
+        "copies_N1": "pezzi dopo un giro",
+        "copies_N0": "pezzi all’inizio",
+        "copies_e": "parte copiata in un giro",
+        "copies_dn": "distanza in giri",
+        "copies_thin": "giro della luce, soluzione più diluita, media di quattro misure",
+        "copies_strong": "giro della luce, soluzione più concentrata, media di quattro misure",
+        "copies_Ne": "copie alla fine",
+        "copies_m": "massa misurata di tutte le copie",
+        "copies_M": "massa di una copia, 54 407 dalton"
+      }
+    }
+  }
+}

@@ -7,6 +7,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/tornado";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import { useRunning } from "./play";
@@ -55,6 +56,7 @@ export function TornadoPage() {
   return (
     <ExhibitFrame
       exhibit="tornado"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.tornado.at.ring")}</p>

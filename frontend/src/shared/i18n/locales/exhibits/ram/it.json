@@ -1,0 +1,198 @@
+{
+  "experiments": {
+    "ram": {
+      "at": {
+        "pipe": "Da una vasca l’acqua scende in un lungo tubo d’acciaio ed esce in basso da una valvola. Scorre sempre più veloce, finché trascina con sé la valvola: questa si chiude di colpo.",
+        "hammer": "Si sente un colpo, e il colpo spinge acqua attraverso una seconda valvola in una campana piena d’aria e da lì su per un tubo sottile fino a un serbatoio più di dieci volte più alto di quanto la vasca stia sopra la valvola. Poi la prima valvola ricade aperta, e tutto ricomincia.",
+        "no_motor": "Niente motore, niente corrente: poco meno di una volta e mezza al secondo l’acqua che cade solleva una piccola parte di sé, giorno e notte."
+      },
+      "view_scene": "L’ariete visto di lato: la sorgente, il tubo di alimentazione, le due valvole, la campana d’aria, il tubo verso il serbatoio e la pressione all’ariete",
+      "view_chart": "La velocità dell’acqua all’ariete durante un colpo",
+      "view_trick": "La quota d’acqua che arriva in alto, in funzione dell’altezza del serbatoio",
+      "scene": {
+        "source": "Sorgente",
+        "tank": "Serbatoio",
+        "vessel": "Campana d’aria",
+        "waste": "Valvola di scarico",
+        "head": "Pressione {{m}} m",
+        "speed": "{{v}} m/s",
+        "lifted": "{{l}} L sollevati",
+        "beats": "Colpi: {{n}}"
+      },
+      "chart": {
+        "axis_t": "Secondi dall’apertura della valvola di scarico",
+        "axis_v": "m/s all’ariete",
+        "closing": "si chiude a {{v}} m/s"
+      },
+      "trick": {
+        "caption": "Quale quota dell’acqua della sorgente arriva in alto, in funzione dell’altezza del serbatoio, in potenze di dieci: tratteggiato il limite dell’energia, salto diviso prevalenza; a tratto pieno l’ariete, poco sotto; la verticale tratteggiata, il limite del colpo, oltre il quale non arriva più nulla. Il punto: il vostro serbatoio.",
+        "axis_h": "Prevalenza (m)",
+        "axis_share": "Quota sollevata (%)",
+        "energy": "Energia: salto/prevalenza",
+        "ceiling": "Limite del colpo: {{m}} m",
+        "here": "{{p}} %"
+      },
+      "play": {
+        "title": "Colpo dopo colpo",
+        "hint": "Una volta avviato, l’ariete continua a battere da solo. Al rallentatore vedete ogni onda di pressione frenare l’acqua di un gradino mentre viene sollevata. Regolate il salto, la prevalenza, il tubo di alimentazione e la valvola.",
+        "supply": "Salto",
+        "supply_hint": "L’altezza del pelo della sorgente sopra la valvola di scarico. Il segno: 3 m, come nel banco di prova di Delft.",
+        "delivery": "Prevalenza",
+        "delivery_hint": "L’altezza del serbatoio sopra la valvola di scarico. Più è alto, meno acqua arriva, e oltre il limite del colpo più niente. Il segno: 35 m.",
+        "length": "Lunghezza del tubo di alimentazione",
+        "length_hint": "Il tubo d’acciaio che scende dalla sorgente all’ariete. Un tubo lungo si avvia più lentamente e ha più attrito. Il segno: 11,9 m.",
+        "diameter": "Diametro del tubo di alimentazione",
+        "diameter_hint": "Il diametro interno; la parete è spessa 3,5 mm. Un tubo più largo solleva di più e consuma più acqua. Il segno: 38 mm.",
+        "closing": "Valvola di scarico chiusa a",
+        "closing_hint": "La velocità che l’acqua deve raggiungere per chiudere di colpo la valvola di scarico; una valvola più pesante si chiude più tardi. Il segno: 1,2 m/s.",
+        "caption": "L’ariete visto di lato, non in scala. L’acqua scende dalla sorgente nel tubo di alimentazione, i trattini bianchi si muovono con essa. Finché la valvola di scarico è aperta l’acqua zampilla fuori; quando sbatte, la pressione apre la valvola di mandata sotto la campana d’aria, e l’acqua sale al serbatoio. A destra la pressione all’ariete come colonna d’acqua, la prevalenza tratteggiata.",
+        "chart_caption": "La velocità dell’acqua all’ariete durante un colpo: con la valvola di scarico aperta accelera, finché la chiude alla velocità tratteggiata. Poi ogni onda di pressione le toglie un gradino finché entra nella campana (in ombra), e rifluisce brevemente prima che la valvola di scarico si riapra. Il punto: adesso.",
+        "beats_tile": "Colpi",
+        "per_minute_unit": "al min",
+        "lifted_tile": "Sollevato per colpo",
+        "day_tile": "Sollevato al giorno",
+        "share_tile": "Quota sollevata",
+        "efficiency_tile": "Rendimento",
+        "hammer_tile": "Colpo d’ariete",
+        "ceiling_tile": "Prevalenza massima",
+        "drawn_tile": "Dalla sorgente",
+        "status": {
+          "rest": "L’acqua nel tubo di alimentazione è ferma. Avviate l’ariete.",
+          "open": "La valvola di scarico è aperta, e l’acqua accelera: {{v}} m/s. A {{vc}} m/s sbatte.",
+          "lift": "Chiusa! Il colpo spinge acqua nella campana, contro {{hd}} m. All’ariete scorre ancora a {{v}} m/s.",
+          "shut": "Entrambe le valvole sono chiuse, finché l’onda è andata alla sorgente e tornata.",
+          "weak": "Il colpo alza la pressione solo di {{hammer}} m, troppo poco per {{hd}} m: in alto non arriva nulla.",
+          "run": "L’acqua non supera {{top}} m/s, e la valvola si chiude solo a {{vc}} m/s: resta aperta, e tutto defluisce in basso."
+        }
+      },
+      "model": {
+        "intro": "Il modello è quello di Verspuy e Tijsseling (Delft, 1993): l’ariete sono due valvole al piede di un tubo di alimentazione elastico, che si aprono e si chiudono istantaneamente. Lo hanno confrontato con le misure di Tacke su un banco di prova, le cui dimensioni sono quelle di questa pagina. Tutte le altezze si contano dalla valvola di scarico.",
+        "rise": "Con la valvola di scarico aperta, il salto spinge l’acqua di tutto il tubo come una colonna rigida; l’attrito la frena con il quadrato della velocità. Finché l’acqua rifluisce ancora, l’attrito la aiuta a invertire il moto.",
+        "top": "La velocità che l’acqua raggiungerebbe se l’attrito consumasse tutto il salto. Una valvola regolata per chiudersi solo a questa velocità non si chiude mai.",
+        "rise_numbers": "Il coefficiente d’attrito f = 0,04 è quello con cui Verspuy e Tijsseling ritrovano la misura; rappresenta tutte le perdite. Con esso l’acqua nel tubo di questa pagina non supererebbe 2,17 m/s. La valvola di scarico si chiude a 1,2 m/s, 0,62 s dopo essersi aperta.",
+        "wave": "La velocità con cui un’onda di pressione corre nell’acqua dipende da quanto l’acqua si lascia comprimere e il tubo dilatare.",
+        "wave_numbers": "Nel tubo d’acciaio di questa pagina, largo 38 mm con parete di 3,5 mm, sono 1352 m/s: un’onda percorre gli 11,9 m fino alla sorgente e ritorno in 17,6 ms.",
+        "hammer": "Quando la valvola di scarico sbatte, l’acqua lì si ferma, e secondo Joukowsky la sua pressione salta della velocità dell’onda per quella dell’acqua, qui come altezza di una colonna d’acqua. Il colpo raggiunge un serbatoio solo fino a quest’altezza sopra la sorgente.",
+        "hammer_numbers": "A 1,2 m/s sono 165 m, oltre 16 bar. Il serbatoio sta solo a 35 m: la valvola di mandata si apre subito. Più in alto di 168,5 m questo ariete non arriverebbe mai con questa valvola.",
+        "steps": "Finché la valvola di mandata è aperta, all’ariete c’è la pressione del serbatoio. Ogni volta che un’onda di pressione viene riflessa a un’estremità del tubo, toglie all’acqua nel tubo un gradino di velocità.",
+        "steps_numbers": "Qui un gradino vale 0,232 m/s: all’ariete l’acqua entra nella campana a 0,968, 0,504 e 0,040 m/s, per 17,6 ms ciascuna. Il gradino seguente la farebbe tornare indietro: dopo tre onde, 52,8 ms, la valvola di mandata si chiude, e l’acqua rifluisce a 0,192 m/s finché la valvola di scarico si riapre. Misurate: tre onde in circa 0,05 s.",
+        "lifted": "Ciò che un colpo porta nella campana è la somma dei gradini. Con molti piccoli gradini diventa la regola che Montgolfier dava già nel 1803: la lunghezza per la velocità, divisa per g per l’altezza, è il tempo in cui la valvola di mandata resta aperta.",
+        "lifted_numbers": "Un colpo qui solleva 30,2 mL; con moltissimi piccoli gradini sarebbero 31,0 mL. Dura 0,677 s, 88,6 colpi al minuto: 3850 L al giorno.",
+        "efficiency": "L’acqua sollevata guadagna altezza sopra la sorgente, quella scaricata perde il suo salto. Il rendimento di Rankine mette in rapporto le due (de Jong). Al 100 % arriverebbe in alto esattamente la quota salto diviso prevalenza.",
+        "efficiency_numbers": "Qui arriva in alto il 7,25 % dell’acqua della sorgente, ne passano 36,9 L al minuto; il rendimento è dell’83 %. Gli arieti veri raggiungono tipicamente il 60 %, al massimo circa l’80 % (Wikipedia): il modello non conosce le perdite delle valvole. Fino a 100 m di prevalenza il suo rendimento resta tra l’82 e l’84 %, e cala solo verso il limite del colpo, al 62 % a 150 m; negli arieti veri cala prima, al crescere della prevalenza (de Jong)."
+      },
+      "computed": {
+        "system": "Un colpo è una catena di tre pezzi. La salita con la valvola di scarico aperta è un’equazione del primo ordine risolta in forma chiusa: con la tangente finché l’acqua rifluisce, poi con la tangente iperbolica. La sua inversa dà il tempo fino alla chiusura.",
+        "motion": "Dalla quiete la velocità cresce come la tangente iperbolica verso la sua velocità massima; dal riflusso le serve il tempo T_a per arrivare alla velocità della valvola.",
+        "numbers": "Il sollevamento: si contano i gradini finché l’acqua all’ariete avanza; allora tutta la colonna è a u = V_c − 2k·ΔV. Se u è positivo, entrambe le valvole restano chiuse per 2L/c, e l’onda che torna rovescia la colonna a −u. Ogni colpo successivo comincia così a −|u|, qui −0,192 m/s; solo il primo parte dalla quiete, e la valvola di scarico si chiude per la prima volta dopo 0,547 s.",
+        "solved": "Nessun passo di tempo: il browser calcola ogni istante di un colpo con queste formule, e le stesse formule in Python sono il calcolo con cui viene verificato.",
+        "left_out": "Sono omessi la massa, la corsa e le perdite delle valvole (f le rappresenta tutte), l’attrito mentre le onde frenano l’acqua, le onde deboli della salita, la cedevolezza della campana d’aria, l’aria aspirata da una valvola di sfiato e il picco di pressione prima che si apra la valvola di mandata. Le valvole vere impiegano qualche millisecondo a chiudersi; per questo il tubo di alimentazione dovrebbe essere da 4 a 7 volte più lungo del salto (de Jong)."
+      },
+      "sweet": {
+        "trick": "Il trucco è lo slancio di una lunga colonna d’acqua. Si avvia lentamente, ma si ferma solo con una pressione enorme: per un breve istante spinge contro un’altezza ben superiore alla propria e intanto spinge acqua verso l’alto.",
+        "numbers": "Due limiti la contengono. L’energia: ciò che cade di 3 m può sollevare a 35 m al massimo la quota 3/35 = 8,57 %; qui ne arriva il 7,25 %. Il colpo: sopra 168,5 m la valvola di mandata non si apre mai, perché l’acqua a 1,2 m/s non crea tanta pressione."
+      },
+      "symbols": {
+        "L": "lunghezza del tubo di alimentazione",
+        "V": "velocità dell’acqua nel tubo di alimentazione",
+        "t": "tempo",
+        "g": "accelerazione di gravità, 9,80665 m/s²",
+        "Hs": "salto: pelo della sorgente sopra la valvola di scarico",
+        "f": "coefficiente d’attrito del tubo, 0,04",
+        "D": "diametro interno del tubo di alimentazione",
+        "Vinf": "velocità massima con la valvola di scarico aperta",
+        "c": "velocità dell’onda di pressione",
+        "rho": "densità dell’acqua, 1000 kg/m³",
+        "K": "modulo di comprimibilità dell’acqua, 2,02 GPa",
+        "e": "spessore della parete, 3,5 mm",
+        "E": "modulo di Young dell’acciaio, 210 GPa",
+        "dh": "aumento di pressione come altezza di colonna d’acqua",
+        "Vc": "velocità a cui si chiude la valvola di scarico",
+        "Hmax": "prevalenza massima",
+        "dV": "gradino di velocità per onda di pressione",
+        "Hd": "prevalenza: pelo del serbatoio sopra la valvola di scarico",
+        "Vj": "velocità all’ariete durante l’onda j",
+        "j": "numero dell’onda, da 0",
+        "q": "acqua sollevata per colpo",
+        "A": "sezione del tubo di alimentazione",
+        "k": "numero di onde che sollevano",
+        "eta": "rendimento di Rankine",
+        "Q": "acqua scaricata per colpo",
+        "Ta": "tempo dall’apertura alla chiusura della valvola di scarico",
+        "u": "velocità della colonna quando la valvola di mandata si chiude"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ram": {
+          "hammer": {
+            "title": "Il colpo d’ariete: 165,5 m",
+            "setting": "L’ariete della pagina: il banco di prova di Tacke, il tubo d’acciaio largo 38 mm con parete di 3,5 mm, la valvola di scarico che si chiude a 1,2 m/s.",
+            "reads": "Verspuy e Tijsseling: l’onda di pressione corre a c = 1/√(ρ/K + Dρ/(eE)); con K = 2,02 GPa fanno 1352 m/s. La valvola di scarico si chiude quando l’acqua raggiunge V_c, e secondo Joukowsky l’altezza di pressione sale di (c/g)·V_c = 165 m. Wikipedia: ΔP = ρ·a₀·Δv.",
+            "why": "Verifica il colpo d’ariete mostrato dalla pagina contro le due formule a mano con i dati della fonte: 1352,4 m/s · 1,2 m/s / 9,80665 m/s² = 165,5 m."
+          },
+          "waves": {
+            "title": "Un colpo solleva 30,17 mL",
+            "setting": "L’ariete della pagina.",
+            "reads": "Verspuy e Tijsseling: quando l’ariete passa alla posizione 2, forti onde di pressione rallentano la colonna d’acqua, di ΔV₂ ogni volta che si riflettono a un’estremità del tubo; senza attrito ΔV₂ = (g/c)·(H_s − H_d). Con le loro equazioni del colpo d’ariete, H = H_s alla sorgente e H = H_d all’ariete.",
+            "why": "Verifica ciò che la pagina solleva per colpo contro il tubo diviso in 40 tratti, calcolato a mano passo per passo lungo le caratteristiche finché l’acqua all’ariete tornerebbe indietro: 30,17 mL. Tolleranza: 10⁻⁹.",
+            "step": "Nessuna fonte conta così l’acqua sollevata. Senza attrito ogni caratteristica porta il suo valore invariato; la somma dei flussi nella campana, passo per passo, dà quindi esattamente i gradini della pagina."
+          },
+          "rise": {
+            "title": "Fino alla chiusura della valvola di scarico: 0,6243 s",
+            "setting": "L’ariete della pagina, a regime.",
+            "reads": "Verspuy e Tijsseling: la fase di accelerazione si descrive bene con la teoria della colonna rigida; il coefficiente d’attrito f rappresenta spesso tutti i meccanismi dissipativi. La loro equazione della quantità di moto ∂V/∂t + g·∂H/∂x = −(f/2D)·V|V|, con H = 0 alla valvola aperta.",
+            "why": "Verifica il tempo dall’apertura alla chiusura calcolato dalla pagina contro l’equazione, risolta a mano con il metodo di Runge-Kutta: passi di 0,1 ms dal riflusso di 0,192 m/s danno 0,6243 s. Tolleranza: 10⁻⁹.",
+            "step": "Nessuna fonte scrive l’equazione per un’unica velocità in tutto il tubo. Sommata sul tubo, con H = H_s alla sorgente e H = 0 alla valvola aperta, la loro equazione diventa L·dV/dt = g·H_s − f·L·V|V|/(2D)."
+          },
+          "period": {
+            "title": "Il colpo misurato da Tacke: 0,70 s",
+            "setting": "L’ariete della pagina: 3 m di salto, 35 m di prevalenza, 11,9 m di tubo.",
+            "reads": "Verspuy e Tijsseling: il ciclo dura circa 0,70 s, l’accelerazione circa 0,64 s, la frenata circa 0,05 s; nel frattempo tre onde percorrono il tubo, una in 17,6 ms, cioè a 1352 m/s.",
+            "why": "Verifica il colpo della pagina contro la misura: 0,677 s contro circa 0,70 s. La misura è letta da una registrazione, e la salita del modello è più corta del 2 % dei 0,64 s misurati: è tollerato un decimo, lo scarto è del 3,3 %."
+          },
+          "montgolfier": {
+            "title": "L’ariete di Montgolfier: 6 linee ¾ per colpo",
+            "setting": "L’ariete di Montgolfier del 1802: 5 piedi di salto, 20 piedi di tubo largo 4 pollici, 100 piedi di prevalenza, la valvola che si chiude a 3 piedi ¾ al secondo; l’acciaio e l’acqua della pagina.",
+            "reads": "Montgolfier: dopo mezzo secondo l’acqua corre a 3 piedi ¾ al secondo, e la valvola di scarico si chiude. La lunghezza delle colonne per la velocità, divisa per 30 volte l’altezza, è il tempo in cui la valvola di mandata resta aperta: 0,025 s. A metà della velocità in media, entra nella campana un cilindro d’acqua lungo 6 linee ¾. Un piede vale 4500/13 853 m, un pollice un dodicesimo di piede, una linea un dodicesimo di pollice.",
+            "why": "Verifica ciò che la pagina solleva per colpo per il suo ariete, come lunghezza del suo tubo: 15,32 mm, 6,79 linee, contro le sue 6 ¾, 15,23 mm. Lui calcola con g = 30 piedi/s² e fa spingere la colonna contro tutti i 100 piedi invece dei 95 sopra la sorgente: è tollerato il 5 %, lo scarto è dello 0,6 %."
+          },
+          "wikipedia": {
+            "title": "Da 2 m a 10 m: il 14 % dell’acqua",
+            "setting": "L’ariete della pagina, 2 m sotto la sorgente, il serbatoio 10 m sopra di esso.",
+            "reads": "Wikipedia: un rendimento tipico è del 60 %, fino all’80 % è possibile. Con la sorgente 2 m sopra l’ariete e l’acqua sollevata a 10 m, al 100 % può arrivare solo il 20 % dell’acqua; al 70 % è il 70 % di questo, il 14 %.",
+            "why": "Verifica la quota che la pagina fa arrivare in alto: 15,7 %. L’intervallo di Wikipedia stessa, dal 60 all’80 %, dà qui dal 12 al 16 %: è tollerato un settimo, lo scarto è del 12 %."
+          }
+        }
+      },
+      "symbols": {
+        "ram_c": "velocità dell’onda di pressione",
+        "ram_rho": "densità dell’acqua",
+        "ram_K": "modulo di comprimibilità dell’acqua",
+        "ram_D": "diametro interno del tubo di alimentazione",
+        "ram_e": "spessore della parete",
+        "ram_E": "modulo di Young dell’acciaio",
+        "ram_dh": "aumento di pressione come altezza di colonna d’acqua",
+        "ram_Vc": "velocità a cui si chiude la valvola di scarico",
+        "ram_H": "altezza di pressione in un punto del tubo e nei suoi vicini un passo prima",
+        "ram_V": "velocità in un punto del tubo e nei suoi vicini un passo prima",
+        "ram_Hsd": "salto e prevalenza sopra la valvola di scarico",
+        "ram_L": "lunghezza del tubo di alimentazione",
+        "ram_q": "acqua sollevata per colpo",
+        "ram_A": "sezione del tubo di alimentazione",
+        "ram_dt": "passo di tempo, L/(40·c)",
+        "ram_t": "tempo",
+        "ram_f": "coefficiente d’attrito, 0,04",
+        "ram_u": "velocità della colonna quando la valvola di mandata si chiude",
+        "ram_k": "numero di onde che sollevano",
+        "ram_T": "durata di un colpo",
+        "ram_Tar": "durata dell’accelerazione e della frenata",
+        "ram_topen": "tempo in cui la valvola di mandata resta aperta",
+        "ram_h": "prevalenza",
+        "ram_ell": "lunghezza del cilindro d’acqua che entra nella campana d’aria",
+        "ram_Q": "acqua scaricata per colpo",
+        "ram_eta": "rendimento"
+      }
+    }
+  }
+}

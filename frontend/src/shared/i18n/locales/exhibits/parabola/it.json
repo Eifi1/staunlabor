@@ -1,0 +1,142 @@
+{
+  "experiments": {
+    "parabola": {
+      "at": {
+        "vessel": "Un recipiente rotondo pieno d'acqua sta su un piatto girevole. Quando gira, l'acqua scende al centro e sale lungo la parete, tanto più quanto più gira veloce.",
+        "dry": "Nel recipiente standard – largo 30 cm, riempito per 10 cm – il centro resta all'asciutto a 126 giri al minuto."
+      },
+      "refused": "L'acqua deve stare nel recipiente: l'altezza di riempimento deve essere minore dell'altezza del recipiente.",
+      "play": {
+        "title": "Far girare il piatto",
+        "hint": "Imposti la velocità. Il recipiente segue subito, l'acqua ha bisogno del suo tempo – in accelerato la si vede recuperare.",
+        "stop": "Spegnere il piatto",
+        "to_dry": "Esattamente fino al fondo asciutto: {{rpm}} giri/min",
+        "frame": "Vista dall'alto",
+        "frames": {
+          "outside": "Da fuori",
+          "turning": "Girando insieme"
+        },
+        "rate": "Velocità del piatto",
+        "rpm": "giri/min",
+        "rate_hint": "Giri al minuto.",
+        "spills": "A questa velocità l'acqua sale oltre il bordo: trabocca.",
+        "water": "Velocità dell'acqua",
+        "centre": "Altezza al centro",
+        "rim": "Altezza al bordo",
+        "tau": "Tempo di avvio"
+      },
+      "views": {
+        "side": "Il recipiente in sezione: l'acqua sotto la sua superficie incavata, tratteggiato il livello a riposo, e il fuoco della conca come specchio",
+        "top": "Il recipiente dall'alto: i segni sul bordo girano con il recipiente, le particelle nell'acqua con l'acqua",
+        "side_caption": "In sezione, di lato",
+        "top_caption_outside": "Dall'alto, visto da fuori",
+        "top_caption_turning": "Dall'alto, girando con il recipiente: le particelle mostrano quanto l'acqua è ancora in ritardo"
+      },
+      "change": {
+        "title": "Modificare l'oggetto esposto",
+        "hint": "Un recipiente più largo o meno acqua restano all'asciutto prima; uno basso trabocca prima.",
+        "radius": "Raggio del recipiente",
+        "fill": "Altezza a riposo",
+        "height": "Altezza del recipiente"
+      },
+      "model": {
+        "intro": "Se l'acqua gira con il recipiente come un corpo rigido, la sua superficie è ovunque perpendicolare alla somma di gravità e forza centrifuga. La forza centrifuga cresce con la distanza dall'asse, quindi la superficie diventa sempre più ripida verso l'esterno.",
+        "surface": "Ne risulta un paraboloide: l'altezza cresce con il quadrato della distanza dall'asse.",
+        "volume": "L'acqua resta la stessa. Perciò il centro scende esattamente quanto sale il bordo: di ω²R²/(4g).",
+        "dry": "Da questa velocità il centro tocca il fondo. Più veloce, lì si apre una macchia asciutta che cresce con la velocità."
+      },
+      "symbols": {
+        "z": "l'altezza della superficie sopra il fondo",
+        "r": "la distanza dall'asse",
+        "z0": "l'altezza al centro",
+        "omega": "la velocità angolare: 2π per i giri al secondo",
+        "g": "accelerazione di gravità, 9,81 m/s²",
+        "h": "l'altezza di riempimento a riposo",
+        "radius": "il raggio del recipiente",
+        "dry": "la velocità angolare alla quale il centro resta all'asciutto",
+        "f": "la distanza focale della conca come specchio"
+      },
+      "sweet": {
+        "equal": "A {{rpm}} giri al minuto il centro scende di {{drop}} cm – e il bordo sale esattamente altrettanto. Le due linee si separano simmetricamente finché il centro raggiunge il fondo.",
+        "dry": "Il centro è asciutto: da {{rpm}} giri al minuto l'acqua forma solo un anello.",
+        "mirror": "Una conca girevole di liquido riflettente è lo specchio di un telescopio: la luce che cade verticale si riunisce nel fuoco. La velocità regola la distanza focale – un giro in 8,5 s lo pone a 9 m di altezza.",
+        "spin_up": "Se si accende il piatto da fermo a questa velocità, l'acqua impiega circa {{tau}} s a raggiungerne due terzi:"
+      },
+      "chart": {
+        "rim": "Altezza al bordo",
+        "centre": "Altezza al centro",
+        "height": "Altezza",
+        "rate": "Velocità",
+        "you": "Ora",
+        "vessel": "Piatto girevole",
+        "time": "Tempo"
+      },
+      "figures": {
+        "dry": "Asciutto da",
+        "spill": "Trabocca da",
+        "focus": "Distanza focale"
+      },
+      "computed": {
+        "system": "Quanto tempo impiega l'acqua a seguire il recipiente: il fondo la trascina attraverso un sottile strato limite (secondo Greenspan e Howard, uno strato di Ekman sul fondo). La pagina fa seguire alla velocità dell'acqua quella del recipiente con questo tempo, circa mezzo minuto per il recipiente standard, e disegna la superficie come se l'acqua girasse tutta insieme. È un modello di quanto ci vuole, non del flusso nel frattempo.",
+        "omega_v": "la velocità angolare del recipiente",
+        "tau": "il tempo di avvio",
+        "nu": "la viscosità dell'acqua, 10⁻⁶ m²/s",
+        "big_omega": "la maggiore delle due velocità angolari"
+      }
+    },
+    "checks": {
+      "cases": {
+        "parabola": {
+          "centre": {
+            "title": "Il centro scende",
+            "setting": "Recipiente Ø 30 cm, alto 30 cm, riempito per 10 cm; piatto girevole a 90 giri al minuto.",
+            "reads": "Se l'acqua gira tutta insieme, la sua superficie è un paraboloide. Poiché l'acqua non aumenta, il centro scende di ω²R²/(4g) sotto l'altezza di riempimento.",
+            "why": "Verifica insieme la forma e il volume: al centro restano 4,91 cm dei 10 cm d'acqua."
+          },
+          "dry_rate": {
+            "title": "Da quando il centro resta all'asciutto",
+            "setting": "Lo stesso recipiente; piatto girevole a 126 giri al minuto, appena sotto il limite.",
+            "reads": "Il centro raggiunge il fondo quando è sceso di tutta l'altezza di riempimento: a ω₁ = (2/R)·√(h·g).",
+            "why": "Verifica il limite al quale la pagina passa dalla conca all'anello: ω₁ = 13,20 al secondo, 126,1 giri al minuto."
+          },
+          "dry_rim": {
+            "title": "Asciutto al centro: il bordo",
+            "setting": "Lo stesso recipiente; piatto girevole a 160 giri al minuto, oltre il limite di 126.",
+            "reads": "Con il centro asciutto, l'acqua forma un anello attorno a una macchia asciutta di raggio δ. La superficie è lo stesso paraboloide, abbassato; al bordo sta ad α·(R² − δ²) di altezza.",
+            "why": "Verifica il secondo caso della pagina, in cui è la macchia asciutta, e non la profondità al centro, a mantenere il volume: 25,38 cm al bordo. La pagina calcola R·ω·√(h/g), qui la strada passa per δ; i due valori coincidono a meno dell'arrotondamento.",
+            "step": "La fonte dà il raggio δ della macchia asciutta e la superficie z = α·(r² − δ²); al bordo r = R."
+          },
+          "mirror": {
+            "title": "La conca come specchio",
+            "setting": "Lo stesso recipiente; piatto girevole a 7 giri al minuto, un giro in 8,6 s.",
+            "reads": "Una conca profonda D fino alla distanza r riunisce la luce che cade verticale in f = r²/(4D). L'acqua ha D = α·r², quindi f = 1/(4α) = g/(2ω²), qualunque sia la dimensione del recipiente.",
+            "why": "Verifica la distanza focale che mostra la pagina: 9,13 m sopra il punto più basso della conca."
+          },
+          "spin_up": {
+            "title": "L'acqua segue in ritardo",
+            "setting": "Lo stesso recipiente; piatto girevole acceso da fermo a 90 giri al minuto, l'acqua a riposo. Letto dopo un tempo di avvio, con il passo di calcolo della pagina, 10 ms.",
+            "reads": "Il fondo trascina l'acqua attraverso un sottile strato limite. Dopo il tempo di avvio τ = h/√(ν·ω_v) le manca ancora la frazione 1/e della velocità del recipiente.",
+            "why": "Verifica il ciclo dei passi temporali e il tempo di avvio della pagina: dopo 32,58 s l'acqua gira al 63,2 % della velocità del recipiente, a 56,9 dei 90 giri al minuto.",
+            "step": "La fonte tratta un cilindro chiuso di altezza 2L, con uno strato di Ekman in basso e uno in alto. Per simmetria il suo piano medio non porta sforzo di taglio, come una superficie libera piatta: l'acqua di profondità h ne è la metà inferiore, L = h. La fonte tratta piccole variazioni; la pagina fa seguire allo stesso modo anche quelle grandi, con Ω la maggiore delle due velocità."
+          }
+        }
+      },
+      "symbols": {
+        "surface_height": "l'altezza della superficie sopra il fondo",
+        "axis_distance": "distanza dall'asse",
+        "steepness": "la ripidità del paraboloide",
+        "centre_depth": "la profondità dell'acqua sull'asse",
+        "vessel_rate": "la velocità angolare del recipiente",
+        "fill_depth": "l'altezza di riempimento a riposo",
+        "vessel_radius": "il raggio del recipiente",
+        "dry_rate": "la velocità angolare alla quale il centro resta all'asciutto",
+        "rim_height": "l'altezza della superficie al bordo",
+        "dry_radius": "raggio della macchia asciutta",
+        "focus": "distanza focale della conca come specchio",
+        "dish_depth": "la profondità della conca fino alla distanza r",
+        "water_rate": "la velocità angolare dell'acqua",
+        "nu": "la viscosità dell'acqua, 10⁻⁶ m²/s"
+      }
+    }
+  }
+}

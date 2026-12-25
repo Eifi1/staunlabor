@@ -1,0 +1,224 @@
+{
+  "experiments": {
+    "perceptron": {
+      "at": {
+        "dots": "Vingt points sont posés sur un champ, des cercles et des carrés. Une machine doit dire ce qu’est un point et ne connaît que sa place. Elle partage le champ par une ligne droite : d’un côté elle dit « cercle », de l’autre « carré ».",
+        "play": "Montrez-lui un point après l’autre. Si elle se trompe, elle déplace un peu sa ligne ; si elle a raison, elle laisse tout en l’état. Après 21 erreurs, chaque point est juste. Posez aussi vos propres points et cherchez une disposition qui la mette en échec."
+      },
+      "view_plane": "Le champ avec les points et la ligne de la machine",
+      "view_sum": "Le calcul derrière la dernière réponse",
+      "view_layers": "Ce que deux couches disent des quatre coins",
+      "view_rounds": "Les erreurs de chaque tour",
+      "view_length": "La longueur des poids après chaque erreur, entre une droite et une courbe en racine",
+      "view_curve": "La part de bonnes réponses sur de nouveaux points selon le nombre de points montrés",
+      "kinds": {
+        "circle": "Cercle",
+        "square": "Carré"
+      },
+      "dot": "Point {{k}} : {{kind}}",
+      "axes": {
+        "iris_x": "longueur du sépale, cm",
+        "iris_y": "longueur du pétale, cm",
+        "mixed_x": "largeur du sépale, cm",
+        "mixed_y": "largeur du pétale, cm",
+        "mistakes": "erreurs",
+        "round": "tour",
+        "length": "longueur des poids",
+        "taught": "points montrés",
+        "fresh": "nouveaux points justes, %"
+      },
+      "sum": {
+        "sum": "somme",
+        "says": "dit",
+        "is": "est",
+        "wrong": "faux",
+        "right": "juste"
+      },
+      "table": {
+        "corner": "coin",
+        "first": "au moins un 1",
+        "second": "pas les deux",
+        "last": "dit"
+      },
+      "play": {
+        "title": "Montrer des points à la machine",
+        "hint": "« Montrer » présente à la machine un point après l’autre, tour après tour. « Erreur suivante » saute là où elle se trompe la prochaine fois.",
+        "show": "Montrer",
+        "forget": "Tout oublier",
+        "next": "Erreur suivante",
+        "shuffle": "Nouvel ordre",
+        "board": "Points",
+        "boards": {
+          "rule": "Règle cachée",
+          "own": "Les vôtres",
+          "corners": "Quatre coins",
+          "iris": "Fleurs séparées",
+          "mixed": "Fleurs mêlées"
+        },
+        "speed": "Points par seconde",
+        "speeds": {
+          "3": "3",
+          "30": "30",
+          "1000": "1000"
+        },
+        "dots": "Points montrés",
+        "gap": "Distance à la règle",
+        "gap_hint": "Chaque point reste au moins à cette distance de la ligne cachée. Plus la bande est étroite, plus il y a d’erreurs possibles.",
+        "new_rule": "Nouvelle règle",
+        "reveal": "Montrer la règle",
+        "brush": "Nouveau point",
+        "throw": "Point au hasard",
+        "wipe": "Vider le champ",
+        "layers": "Machine",
+        "layer_one": "Une seule",
+        "layer_two": "Deux couches",
+        "step": "Taille du pas η",
+        "step_hint": "Rend les poids plus grands ou plus petits, tous dans la même mesure. La ligne reste la même, car la machine part de zéro.",
+        "captions": {
+          "rule": "Ligne épaisse : ici la réponse change. En tirets : la ligne avant la dernière erreur. Bord épais : ce point est encore faux. Anneau : le dernier point montré.",
+          "own": "Appuyez dans le champ pour poser un point. Appuyer sur un point de la sorte choisie l’enlève, sur un point de l’autre sorte la change.",
+          "corners": "Appuyez sur un coin pour changer sa sorte. Sur 16 répartitions, deux seulement ne s’apprennent pas ; l’une d’elles est posée au début.",
+          "iris": "Carré : Iris setosa. Cercle : Iris versicolor. Cinquante vraies fleurs de chaque ; certaines se recouvrent.",
+          "mixed": "Cercle : Iris versicolor. Carré : Iris virginica. Cinquante vraies fleurs de chaque, et aucune ligne ne les sépare tout à fait.",
+          "sum": "Le dernier point montré, avec les poids qui valaient à cet instant. Si la somme n’est pas au-dessous de zéro, la machine dit « cercle ».",
+          "rounds": "Un tour montre chaque point une fois. Quand la machine les a tous justes à la suite, elle a fini.",
+          "layers": "1 veut dire « oui », 0 veut dire « non ». Deux machines regardent le coin ; la troisième ne regarde que ces deux-là."
+        },
+        "status": {
+          "empty": "Le champ est vide. Posez des cercles et des carrés.",
+          "start": "La machine ne sait encore rien : tous ses poids sont nuls et elle prend chaque point pour un cercle.",
+          "joined": "Un point de plus. La machine garde ce qu’elle a appris.",
+          "right": "Juste. Réponses justes à la suite : {{k}}. La ligne reste.",
+          "missed_circle": "Faux : c’était un cercle. La ligne se déplace.",
+          "missed_square": "Faux : c’était un carré. La ligne se déplace.",
+          "running": "{{looks}} points montrés, erreurs jusqu’ici : {{m}}.",
+          "done": "Fini : les {{n}} points sont justes. Erreurs en chemin : {{m}}.",
+          "endless": "Erreurs jusqu’ici : {{m}}, et cela ne finit jamais. Aucune ligne droite ne sépare ces points.",
+          "two": "Deux lignes au lieu d’une : entre elles le réseau dit « cercle », au dehors « carré ». Les poids sont réglés à la main."
+        }
+      },
+      "figures": {
+        "mistakes": "Erreurs",
+        "limit": "Possibles au plus",
+        "limit_none": "aucune ligne ne les sépare",
+        "looks": "Montrés",
+        "wrong": "Faux en ce moment",
+        "of": "sur {{n}} points",
+        "fresh": "Nouveaux points justes",
+        "fresh_note": "1000 jamais montrés"
+      },
+      "length": {
+        "most": "au plus si longs",
+        "least": "au moins si longs",
+        "real": "{{k}} erreurs",
+        "limit": "fini après {{k}} au plus"
+      },
+      "sweet": {
+        "told": "Personne ne dit la règle à la machine. À la fin, elle a sa propre ligne, qui convient à tous les points, mais qui n’est pas forcément la ligne cachée. Elle apprend seulement si un point était un cercle ou un carré. Si elle avait raison, elle ne change rien. Si elle avait tort, elle fait entrer le point lui-même dans ses poids, et la ligne se déplace en sa faveur. La règle est dans les exemples.",
+        "end": "Pourquoi cela s’arrête-t-il ? Chaque erreur pousse les poids d’au moins une certaine quantité dans la direction d’une ligne qui aurait tout juste. Ils doivent donc grandir à chaque erreur comme la droite. Mais ils grandissent au plus comme la courbe en racine, car chaque correction va contre ce que la machine vient de dire de faux. Les deux ensemble ne tiennent que jusqu’au point où elles se coupent : ici, 107 erreurs au plus seraient possibles ; elle en a fait 21.",
+        "caption_length": "La longueur des poids après chaque erreur, pour les vingt points du début de la page, avec un pas de 1.",
+        "fresh": "Elle a appris plus que les points montrés. Sur 1000 nouveaux points qu’elle n’a jamais vus, la machine en reconnaît en moyenne 84 % après 5 points montrés, 97 % après 20 et 99,5 % après 100.",
+        "caption_curve": "Moyenne sur 100 règles cachées. Chaque pas vers la droite double à peu près les points montrés. Ceux-ci, elle les a tous justes à la fin ; les nouveaux, pas tout à fait.",
+        "limits": "Cela réussit parce qu’il y a vraiment une ligne droite derrière ces points. Là où aucune ne convient, s’exercer ne sert à rien : avec les quatre coins, elle n’a jamais fini d’apprendre."
+      },
+      "model": {
+        "intro": "La machine est un seul calcul. Elle reçoit deux nombres, la place du point, et possède trois poids qu’elle règle elle-même. Qu’il existe une règle, elle ne le sait pas.",
+        "sum": "Chaque nombre est multiplié par son poids, puis on additionne. Si la somme n’est pas au-dessous de zéro, la machine dit « cercle », sinon « carré ». Là où la somme vaut exactement zéro passe sa ligne.",
+        "rule": "Les poids ne changent qu’après une erreur. Le point mal reconnu est ajouté si c’était un cercle, retranché si c’était un carré.",
+        "push": "De tant se déplace la somme de ce même point vers sa sorte après la correction. Pour le premier point du champ, en −1,25 et 0,28, cela fait 2,64. Rien ne dit que cela suffise, et d’autres points peuvent en redevenir faux.",
+        "order": "L’ordre des points compte : dans 400 ordres tirés au sort, la machine a eu besoin de 2 à 30 erreurs pour les mêmes vingt points. Le départ compte aussi, et à la fin on trouve des lignes différentes, qui conviennent toutes. La taille du pas n’y change rien tant que tout part de zéro.",
+        "limit": "Albert Novikoff l’a démontré en 1962 : si une ligne sépare les sortes, la machine fait au plus ce nombre d’erreurs, dans n’importe quel ordre. Plus la bande libre est étroite, plus le nombre est grand. Pour les vingt points, c’est 107.",
+        "corners": "Une droite ne sépare pas tout. Sur les 16 répartitions des quatre coins, la machine en apprend 14. Les deux autres sont le « ou bien, ou bien » : un cercle si exactement un des deux nombres vaut 1, ou juste l’inverse. Là, elle fait quatre erreurs à chaque tour à partir du troisième, et les mêmes quatre jeux de poids reviennent sans cesse.",
+        "xor": "Voilà ce qu’exigent trois des quatre coins : le coin 0, 0 est un carré, 1, 0 et 0, 1 sont des cercles. Ensemble, ils forcent la somme du quatrième coin au-dessus de zéro, mais là aussi il faudrait un carré. Aucun poids n’y parvient.",
+        "layers": "Une deuxième couche aide. Une machine signale « au moins un 1 », une autre « pas les deux », et une troisième exige les deux à la fois. Ici, les neuf poids sont réglés à la main, car la règle de Rosenblatt n’instruit que la dernière couche : personne ne dit aux machines du milieu ce qu’elles auraient dû signaler.",
+        "irises": "Deux champs montrent de vrais iris, publiés par Ronald Fisher en 1936. La machine sépare Iris setosa et Iris versicolor après dix erreurs ; au sixième tour, tout est juste. Versicolor et virginica se chevauchent. Après 25 tours, 47 fleurs sur 100 sont fausses, une fois mélangées seulement 7 : là où elle ne finit jamais, c’est surtout ce qu’elle a vu en dernier qui compte.",
+        "history": "Frank Rosenblatt a décrit le perceptron en 1958. Son « Mark I » voyait avec 400 cellules photoélectriques, et des moteurs électriques réglaient les poids. Le « New York Times » parlait d’un ordinateur qui saurait un jour marcher, parler et écrire. En 1969, Marvin Minsky et Seymour Papert ont montré ce qu’une seule couche ne peut pas faire, et l’intérêt a baissé pendant des années.",
+        "today": "Un perceptron n’est pas un esprit, mais une ligne que l’on peut déplacer. Les réseaux d’aujourd’hui relient un très grand nombre de ces calculs en de nombreuses couches, AlexNet, de 2012, environ 650 000 avec 60 millions de poids. Ils apprennent autrement : chaque poids bouge un peu dans la direction où l’erreur du réseau entier diminue."
+      },
+      "symbols": {
+        "s": "somme ; son signe est la réponse",
+        "x": "place du point, vers la droite et vers le haut",
+        "w": "poids des deux nombres",
+        "b": "troisième poids, il décale la ligne",
+        "eta": "taille du pas",
+        "y": "sorte du point : +1 cercle, −1 carré",
+        "ds": "changement de la somme de ce point",
+        "k": "nombre d’erreurs",
+        "R": "longueur du point le plus long, avec un 1 comme troisième nombre",
+        "gamma": "marge : à quelle distance de la meilleure ligne se trouve, de son côté, le point le plus juste, compté avec un 1 comme troisième nombre",
+        "wb": "les trois poids",
+        "lambda": "part du point i dans le mélange",
+        "yi": "sorte du point i : +1 ou −1",
+        "xi": "place du point i"
+      },
+      "computed": {
+        "counting": "Ici, aucun temps ne s’écoule et il n’y a pas d’équation différentielle : on additionne et on compare. Les points sont posés sur une grille fine, et la page compte en parts entières de cette grille. Aucune erreur d’arrondi ne décide donc si un point est exactement sur la ligne.",
+        "margin": "La marge est la plus courte distance de l’origine à tous les mélanges des points, chacun avec un 1 comme troisième nombre et avec le signe de sa sorte. Si l’origine elle-même est parmi les mélanges, aucune ligne ne les sépare. C’est ainsi que la page sait ce que la machine ignore : si elle finira un jour.",
+        "boards": "Pour la règle cachée, un générateur de hasard fixe trace une ligne, jette des points sur le champ et écarte ceux qui tombent trop près de la ligne. Les 1000 nouveaux points viennent du même jet. Les mesures des iris viennent des archives de l’Université de Californie à Irvine ; pour une des fleurs montrées, la longueur du pétale diffère de 1 mm de la table de Fisher.",
+        "left_out": "Sont laissés de côté : les cellules que Rosenblatt plaçait devant, câblées au hasard, les points mal étiquetés et l’apprentissage de plusieurs couches. Avec une cellule nerveuse, le calcul ne partage que l’idée de base : les entrées sont pondérées et additionnées, et au-dessus d’un seuil il y a un signal."
+      }
+    },
+    "checks": {
+      "cases": {
+        "perceptron": {
+          "iris": {
+            "title": "Cent iris : poids 1,82",
+            "setting": "Fleurs séparées ; pas de 0,2 ; dans l’ordre de la table jusqu’à la fin.",
+            "reads": "Le programme de Sebastian Raschka apprend des mêmes fleurs les poids −0,4, −0,68 et 1,82 et a fini après le sixième tour. Son pas de 0,1 compte double, car il prend la différence entre +1 et −1.",
+            "why": "Vérifie les dix erreurs d’un coup. Une seule autre en chemin donnerait d’autres poids."
+          },
+          "corners": {
+            "title": "Quatre coins : 14 répartitions sur 16",
+            "setting": "Quatre coins ; chacune des 16 répartitions est enseignée.",
+            "reads": "Sur les 16 façons de combiner deux valeurs oui ou non, une droite peut en séparer 14.",
+            "why": "Vérifie ce que la machine peut apprendre. On compte les cas où elle a les quatre coins justes à la fin."
+          },
+          "colourings": {
+            "title": "Six points : 32 coloriages sur 64",
+            "setting": "Vos points, les six du début ; chacun des 64 coloriages est enseigné.",
+            "reads": "Six points dont jamais trois ne sont alignés se laissent séparer par une ligne de 32 façons. K vaut 3, car le troisième nombre de chaque point est un 1.",
+            "why": "Vérifie la machine sur 64 problèmes dont exactement la moitié a une solution."
+          },
+          "pair": {
+            "title": "Deux carrés : deux erreurs, pas davantage",
+            "setting": "Vos points : deux carrés, à 1 à gauche et à droite du milieu.",
+            "reads": "Selon Novikoff, la machine fait au plus (R/γ)² erreurs.",
+            "why": "Vérifie la limite là où elle est exactement atteinte.",
+            "step": "Avec le 1 comme troisième nombre, chaque point a pour longueur √2. La meilleure ligne appelle tout « carré » ; la marge vaut alors 1, et (√2/1)² vaut 2. Partie de zéro, la machine commence par « cercle » : la première erreur. La correction laisse la somme du second point à exactement zéro, donc encore « cercle » : la seconde."
+          },
+          "push": {
+            "title": "Une erreur déplace la somme de 2,64",
+            "setting": "Règle cachée, le premier point montré, pas de 1.",
+            "reads": "Après une erreur, le point, multiplié par sa sorte, est ajouté aux poids.",
+            "why": "Vérifie un seul pas de l’apprentissage.",
+            "step": "À chaque poids s’ajoute y fois le nombre du point lui-même. Si l’on recalcule la somme du même point, chacun de ses nombres est multiplié par lui-même : 1,25² + 0,28² + 1² = 2,64."
+          },
+          "layers": {
+            "title": "Deux couches : 4 coins sur 4",
+            "setting": "Quatre coins, deux couches.",
+            "reads": "« Ou bien, ou bien » revient à « au moins un et pas les deux ».",
+            "why": "Vérifie les neuf poids réglés à la main sur les quatre coins."
+          }
+        }
+      },
+      "symbols": {
+        "perceptron_w2": "poids de la longueur du pétale à la fin",
+        "perceptron_eta": "taille du pas",
+        "perceptron_yk": "sorte de la fleur à la k-ième erreur : +1 ou −1",
+        "perceptron_x2k": "longueur du pétale de la fleur à la k-ième erreur",
+        "perceptron_Z": "nombre de coloriages qu’une ligne sépare",
+        "perceptron_n": "nombre de points, 6",
+        "perceptron_binom": "nombre de façons de choisir k choses parmi n − 1",
+        "perceptron_k": "nombre d’erreurs",
+        "perceptron_R": "longueur du point le plus long, avec un 1 comme troisième nombre",
+        "perceptron_gamma": "marge de la meilleure ligne",
+        "perceptron_y": "sorte du point : +1 cercle, −1 carré",
+        "perceptron_ds": "changement de la somme de ce point",
+        "perceptron_x": "place du point",
+        "perceptron_AB": "les deux nombres du coin, 1 ou 0",
+        "perceptron_xor": "ou bien, ou bien",
+        "perceptron_gates": "au moins un, les deux, pas"
+      }
+    }
+  }
+}

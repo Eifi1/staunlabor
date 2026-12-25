@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "islands": {
+      "at": {
+        "island": "Une île se trouve au large d’une côte. Sur le continent vivent 100 espèces. De temps en temps, l’une d’elles traverse l’eau et reste, et de temps en temps, une autre s’éteint sur l’île.",
+        "play": "Ici, l’île est vide au départ. Laissez passer les années, rendez l’île dix fois plus grande ou deux fois plus petite, et éloignez-la. C’est un modèle : l’île, les espèces et les nombres sont inventés. Ce qui a été compté sur de vraies îles se trouve sous « Le tour » et dans le contexte mathématique."
+      },
+      "view_map": "Le continent avec ses 100 espèces et l’île avec celles qui y vivent en ce moment",
+      "view_curves": "Combien d’espèces arrivent et combien disparaissent par an, selon le nombre déjà présent",
+      "view_time": "Le nombre d’espèces sur l’île au fil des ans",
+      "view_trick": "Les espèces de plantes de 30 îles Galápagos selon leur surface",
+      "map": {
+        "mainland": "Continent",
+        "year": "Année {{y}}",
+        "kinds": "Espèces : {{n}}",
+        "arrived": "nouvelles cette année : {{n}}",
+        "vanished": "disparues : {{n}}"
+      },
+      "curves": {
+        "axis_kinds": "espèces sur l’île",
+        "axis_rate": "espèces par an",
+        "arrive": "de nouvelles arrivent",
+        "vanish": "d’autres disparaissent",
+        "balance": "équilibre à {{b}}"
+      },
+      "time": {
+        "axis_years": "années",
+        "axis_kinds": "espèces sur l’île"
+      },
+      "trick": {
+        "axis_area": "surface de l’île (km²)",
+        "axis_kinds": "espèces de plantes",
+        "tenfold": "dix fois la surface : {{k}} fois les espèces",
+        "caption": "Chaque point est une île de l’archipel des Galápagos. Les deux axes vont par facteurs de dix : un pas vers la droite veut dire dix fois plus grande. La ligne est la meilleure droite à travers les 30 points."
+      },
+      "play": {
+        "title": "Laissez l’île se remplir",
+        "hint": "Attendez que le nombre d’espèces cesse d’augmenter. Rendez alors l’île dix fois plus grande et recomptez. Réduisez de moitié une île pleine et regardez combien de temps il faut pour s’en apercevoir.",
+        "again": "Relancer les dés",
+        "ten": "Surface × 10",
+        "half": "Surface ÷ 2",
+        "speed": "Années par seconde",
+        "area": "Surface de l’île",
+        "area_hint": "Sur une grande île, chaque espèce compte plus d’animaux ou de plantes. C’est pourquoi une espèce s’y éteint plus rarement. Dans le modèle, la surface n’agit que de cette façon. L’île n’est pas dessinée à l’échelle.",
+        "distance": "Distance du continent",
+        "distance_hint": "Plus l’île est loin, plus il est rare qu’une nouvelle espèce arrive. Dans le modèle, la distance n’agit que sur les arrivées.",
+        "caption_map": "Chaque point est une espèce. Un anneau : arrivée cette année. Une croix : disparue cette année.",
+        "caption_curves": "Plus il y a déjà d’espèces, moins il peut en arriver de nouvelles et plus il peut en disparaître. Là où les lignes se croisent, les deux s’équilibrent. Le triangle montre combien il y en a en ce moment.",
+        "caption_time": "La ligne : votre île. En pointillé : la moyenne sur beaucoup d’îles semblables.",
+        "balance_tile": "Espèces à la longue, en moyenne",
+        "tenfold_tile": "Sur une île dix fois plus grande",
+        "times": "fois",
+        "turnover_tile": "Nouvelles par an à l’équilibre",
+        "scatter_tile": "Le nombre varie de (±)",
+        "ninety_tile": "Neuf dixièmes du chemin durent",
+        "years": "ans",
+        "status": {
+          "start": "L’île est vide. Sur le continent vivent 100 espèces.",
+          "filling": "Année {{y}}, nombre d’espèces : {{n}}. En moyenne, il en arrive encore plus qu’il n’en disparaît. On va vers {{b}}.",
+          "losing": "Année {{y}}, nombre d’espèces : {{n}}. En moyenne, il en disparaît maintenant plus qu’il n’en arrive. On redescend vers {{b}}.",
+          "steady": "Année {{y}}, nombre d’espèces : {{n}}. En moyenne, il en arrive autant qu’il en disparaît. Le nombre varie autour de {{b}}, et les espèces changent.",
+          "bare": "Année {{y}}, nombre d’espèces : {{n}}. Pour sa taille, l’île est trop loin : en moyenne, moins d’une espèce y vit.",
+          "capped": "Après {{y}} ans, le calcul s’arrête. Nombre d’espèces : {{n}}."
+        }
+      },
+      "model": {
+        "intro": "En 1963, Robert MacArthur et Edward O. Wilson se demandèrent pourquoi le nombre d’espèces d’une île ne croît pas sans fin. Leur réponse : deux choses se passent en même temps, et leurs courbes se croisent. Voici la forme la plus simple, avec des lignes droites : toutes les espèces sont pareilles, et aucune ne gêne les autres.",
+        "lines": "Voici combien de nouvelles espèces arrivent en un an, et combien disparaissent. Seule peut être nouvelle celle qui n’est pas encore là ; seule peut disparaître celle qui est là.",
+        "balance": "Là où les deux sont égaux, le nombre reste le même en moyenne. Avec les valeurs du début de la page, cela fait 24,4 espèces, et chaque année il en arrive en moyenne 1,4 nouvelle et il en disparaît autant.",
+        "rates": "La distance rend les arrivées plus rares, la surface les extinctions. Que les arrivées diminuent ainsi avec la distance se trouve chez MacArthur et Wilson. La racine de la surface est choisie ici pour que dix fois la surface donne au début environ deux fois plus d’espèces.",
+        "far": "Sur une île lointaine, la surface compte davantage. Dans le modèle, à 10 km de la côte, une île de 100 km² abrite 69,5 espèces et une île de 10 km² 41,8, soit 1,7 fois plus. À 150 km, c’est 12,1 contre 4,2, soit 2,9 fois. C’est ce que MacArthur et Wilson avaient prédit : sur les îles lointaines, le nombre d’espèces croît plus vite avec la surface.",
+        "time": "Le chemin vers l’équilibre devient de plus en plus lent, par en haut comme par en bas. Neuf dixièmes prennent 31 ans avec les valeurs du début de la page. MacArthur et Wilson comptaient 30 ans pour les oiseaux du Krakatoa ; le temps est choisi ici d’après cela.",
+        "scatter": "Même ensuite, le nombre ne reste pas immobile, car le hasard décide qui arrive et qui disparaît. Environ deux années sur trois, il est au plus à σ de la moyenne, soit 4,3 espèces avec les valeurs du début de la page.",
+        "turnover": "Le nombre reste à peu près le même, les espèces changent. Dans la première histoire de cette page, 24 espèces vivent sur l’île en l’an 60 et 29 en l’an 90. Seules 8 sont les mêmes.",
+        "krakatau": "Un exemple réel : en 1883, lors de l’éruption du Krakatoa, la plus grande partie de l’île disparut, et le reste fut enseveli sous la ponce et la cendre brûlantes. Presque certainement, rien n’y survécut. En 1908, on y compta 13 espèces d’oiseaux de terre et d’eau douce qui restent toute l’année, vers 1920 il y en avait 27, et vers 1933 de nouveau 27. Parmi celles de 1920, 5 ne furent plus retrouvées, et 5 étaient nouvelles. MacArthur et Wilson y virent leur équilibre. Ce n’est pas tout à fait sûr : lors d’un comptage, une espèce peut aussi passer inaperçue.",
+        "wood": "Une île n’est pas forcément en mer. Une forêt entre des routes et des champs, un lac ou un sommet en est une aussi pour beaucoup d’espèces. Si une route coupe une forêt en deux, il ne manque pas tout de suite des espèces dans chaque moitié, mais peu à peu. Avec la moitié de la surface, le modèle perd 24 % de ses espèces, de 24,4 à 18,6, et met 23 ans pour neuf dixièmes de cela. Bien sûr, une route peut aussi se traverser ; cela manque ici.",
+        "drift": "Le même hasard dans un flacon de mouches :",
+        "predator": "Quand les espèces se gênent bel et bien :"
+      },
+      "computed": {
+        "dice": "Votre navigateur lance les dés une fois par an pour chacune des 100 espèces : un nombre entre 0 et 1 tiré d’un générateur au départ fixé. Si l’espèce manque, elle arrive quand le nombre est inférieur à p₊. Si elle est là, elle disparaît quand le nombre est inférieur à p₋. Recommencer montre donc la même histoire, d’autres dés en montrent une autre.",
+        "year": "Ce sont les chances exactes pour une année entière. Elles sont un peu plus petites que i et e, car une espèce peut arriver et disparaître la même année ; cela ne se voit pas ici.",
+        "chosen": "Sont choisis, et non mesurés : 100 espèces sur le continent ; une arrivée à 5 % par an juste au bord de la côte, qui tombe à 37 % tous les 50 km ; une extinction à 18 % par an sur 1 km². Sur 10 km², à 50 km, cela donne 1,8 et 5,7 %.",
+        "source": "L’article de MacArthur et Wilson de 1963 a été lu pour cette page. Les nombres des îles Galápagos viennent de Johnson et Raven (1973), repris du jeu de données « gala » du paquet R faraway ; leur article lui-même n’a pas été lu.",
+        "left_out": "Laissé de côté : que certaines espèces voyagent mieux et restent plus longtemps que d’autres, ce qui creuse les vraies courbes ; que les îles proches reçoivent des renforts qui sauvent des espèces ; que les grandes îles se trouvent plus facilement ; les différents milieux ; les espèces nouvelles qui naissent sur l’île même ; et l’être humain."
+      },
+      "sweet": {
+        "trick": "Sur une île vivent autant d’espèces qu’il en faut pour qu’en moyenne il en disparaisse autant qu’il en arrive de nouvelles. Sur la grande île, chaque espèce a plus de place et s’éteint plus rarement, il y en a donc davantage. Mais pas dix fois plus : plus il y a déjà d’espèces, moins il en reste de nouvelles, et plus il peut en disparaître.",
+        "rule": "Pour les archipels, il existe une règle approximative que Philip Darlington tira en 1957 des amphibiens et reptiles des Antilles : dix fois plus grande, deux fois plus d’espèces. En formule, c’est une puissance avec z = 0,30.",
+        "numbers": "Aux îles Galápagos, la meilleure ligne pour les plantes donne z = 0,39 ± 0,04, soit 2,4 fois pour dix fois la surface ; 30 îles ne le fixent pas mieux qu’entre 2,2 et 2,7. Certaines sont loin de la ligne : Isabela est cinq fois plus grande que Santa Cruz et compte 347 espèces de plantes, Santa Cruz en compte 444.",
+        "care": "Le modèle n’est pas la seule explication. Les grandes îles ont aussi plus de milieux différents, et le hasard seul en amène déjà plus sur une grande surface. Et dans le modèle, « deux fois » ne vaut qu’au début : de 100 à 1000 km², c’est 1,5 fois, ensuite 1,2 fois, car il n’y a pas plus que les 100 espèces du continent."
+      },
+      "symbols": {
+        "I": "nouvelles espèces qui arrivent en un an",
+        "E": "espèces qui disparaissent en un an",
+        "P": "espèces sur le continent, ici 100",
+        "S": "espèces sur l’île",
+        "i": "arrivée : taux auquel une espèce absente arrive",
+        "e": "extinction : taux auquel une espèce présente disparaît",
+        "Sstar": "espèces sur l’île à l’équilibre",
+        "i0": "arrivée juste au bord de la côte, 0,05 par an",
+        "d": "distance du continent",
+        "D": "portée : distance sur laquelle l’arrivée tombe à 37 %, ici 50 km",
+        "e1": "extinction sur 1 km², 0,18 par an",
+        "A": "surface de l’île",
+        "A1": "surface de comparaison, 1 km²",
+        "St": "espèces après le temps t, en moyenne sur beaucoup d’îles semblables",
+        "S0": "espèces au début",
+        "t": "temps",
+        "t90": "temps pour neuf dixièmes du chemin",
+        "sigma": "dispersion : de combien le nombre varie autour de sa moyenne (écart type)",
+        "pplus": "chance qu’une espèce absente soit là au bout d’un an",
+        "pminus": "chance qu’une espèce présente manque au bout d’un an",
+        "i_year": "arrivée en un an, sans unité",
+        "e_year": "extinction en un an, sans unité",
+        "c": "espèces sur 1 km²",
+        "z": "exposant : à quel point le nombre d’espèces croît avec la surface"
+      }
+    },
+    "checks": {
+      "cases": {
+        "islands": {
+          "tenfold": {
+            "title": "Dix fois plus grande, deux fois plus",
+            "setting": "10 km², à 50 km de la côte, comme au début de la page, après 100 ans.",
+            "reads": "Combien de fois plus d’espèces abrite une île dix fois plus grande : la case correspondante.",
+            "why": "Tient la page à la règle de Darlington. Les valeurs du modèle sont choisies pour que cela soit à peu près juste ici : c’est un réglage, pas une preuve. 5 % sont permis."
+          },
+          "balance": {
+            "title": "Autant arrivent que disparaissent",
+            "setting": "10 km², à 50 km de la côte, comme au début de la page, après 100 ans.",
+            "reads": "Combien de nouvelles espèces arrivent par an à l’équilibre : 1,39.",
+            "why": "Vérifie le croisement des deux lignes et combien d’espèces y changent en un an, par un calcul à la main.",
+            "step": "Les arrivées sont i·(100 − S), les extinctions e·S. Elles sont égales à S = 100·i/(i + e) = 24,4. Avec e = 0,0569 par an, cela fait 1,39 espèce par an."
+          },
+          "ninety": {
+            "title": "Neuf dixièmes du chemin",
+            "setting": "10 km², à 50 km de la côte, après 31 ans.",
+            "reads": "Combien de temps il faut en moyenne à l’île vide pour avoir neuf dixièmes de ses espèces.",
+            "why": "C’est l’équation 13a de MacArthur et Wilson. Pour les oiseaux du Krakatoa, ils comptaient 30 ans."
+          },
+          "scatter": {
+            "title": "Le nombre varie de 4,3",
+            "setting": "10 km², à 50 km de la côte, après 200 ans.",
+            "reads": "De combien le nombre d’espèces se disperse autour de sa moyenne à l’équilibre.",
+            "why": "C’est l’équation 17a de MacArthur et Wilson. Même à l’équilibre, des espèces arrivent et disparaissent, le nombre n’est donc jamais tout à fait immobile."
+          },
+          "farther": {
+            "title": "Au loin, la surface compte davantage",
+            "setting": "10 km², à 150 km de la côte, après 200 ans.",
+            "reads": "Combien de fois plus d’espèces abrite là-bas une île dix fois plus grande : 2,9 fois.",
+            "why": "MacArthur et Wilson prédirent que, sur les îles lointaines, le nombre d’espèces croît plus vite avec la surface que sur les proches. À 50 km de la côte, ce n’est ici que 2,1 fois.",
+            "step": "À 150 km, i = 0,05·e⁻³ = 0,00249 par an. Sur 10 km², l’extinction est de 0,0569, sur 100 km² de 0,018. Cela donne 100·i/(i + e) = 4,19 et 12,15 espèces."
+          },
+          "galapagos": {
+            "title": "Les plantes des îles Galápagos",
+            "setting": "La ligne vient des 30 îles de l’image sous « Le tour ». L’expérience montre 100 km², à 50 km de la côte, après 200 ans.",
+            "reads": "Combien de fois plus d’espèces de plantes la ligne donne pour dix fois la surface : 2,4 fois.",
+            "why": "Place des îles comptées à côté de la règle. Elle est approximative : Robert May a établi des exposants de 0,15 à 0,39, et 0,39 signifie 2,45 fois, 23 % de plus que le double. C’est ce qui est permis."
+          }
+        }
+      },
+      "symbols": {
+        "islands_S": "espèces sur l’île à l’équilibre",
+        "islands_A": "surface de l’île",
+        "islands_i": "arrivée : taux auquel une espèce absente arrive",
+        "islands_e": "extinction : taux auquel une espèce présente disparaît",
+        "islands_P": "espèces sur le continent, ici 100",
+        "islands_t90": "temps pour neuf dixièmes du chemin",
+        "islands_sigma": "dispersion : de combien le nombre varie autour de sa moyenne (écart type)",
+        "islands_z": "exposant : à quel point le nombre d’espèces croît avec la surface",
+        "islands_X": "nouvelles espèces par an à l’équilibre, autant disparaissent"
+      }
+    }
+  }
+}

@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/flywheel";
 import { ExhibitFrame } from "./exhibit-frame";
 import { FlywheelComputed, FlywheelModel, FlywheelTrick } from "./flywheel-sections";
 import { LimitChart, SceneView } from "./flywheel-views";
@@ -88,6 +89,7 @@ export function FlywheelPage() {
   return (
     <ExhibitFrame
       exhibit="flywheel"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.flywheel.at.train")}</p>

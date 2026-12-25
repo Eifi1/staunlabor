@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "trebuchet": {
+      "at": {
+        "machine": "Egy gerenda tengelyen fekszik, mint egy féloldalas mérleghinta. A rövid végén kővel teli láda lóg, valamivel több mint öt tonna. A hosszú végére parittya van kötve, abban fekszik egy 50 kg-os golyó. Az ilyen hajítógép neve trebuchet.",
+        "puzzle": "Ha a gerendát elengedik, a láda másfél métert süllyed. Sosem gyorsabb 2,8 m/s-nál, ez egy kocogó tempója. A golyó viszont 49 m/s-mal indul, tizenhétszer olyan gyorsan.",
+        "you": "Itt lassítva hajíthat, és láthatja, hol van éppen az energia. Utána állítson a horgon, a parittyán, a golyón és a ládán."
+      },
+      "view_scene": "A hajítógép oldalról: a gerenda az állványán, a rövid végén a láda, a hosszú végén a parittya a golyóval, és a golyó útja",
+      "view_flight": "A golyó röppályája a géptől a földig, levegő nélkül és levegővel",
+      "view_energy": "Négy sáv, amely együtt mindig egyforma magas: az energia a ládából a gerendába és a golyóba vándorol",
+      "view_sling": "A legnagyobb hajítás 3 és 6 méter közötti parittyákkal, a csúcs valamivel 5 méter alatt van; alatta szaggatva a parittya nélküli hajítás",
+      "scene": {
+        "weight": "Láda {{n}} t",
+        "ball": "Golyó {{n}} kg",
+        "speed": "{{n}} m/s",
+        "time": "{{n}} s"
+      },
+      "chart": {
+        "free": "levegő nélkül",
+        "air": "szaggatott: levegővel",
+        "axis_flight": "méter a tengelytől",
+        "flight_caption": "A repülés, a magasság és a távolság azonos léptékben. A függőleges vonal a gép, olyan magas, mint a tengelye.",
+        "start": "indulás",
+        "release": "a horog elenged",
+        "place_ball": "a golyóban",
+        "place_beam": "a gerendában",
+        "place_weight": "a láda mozgásában",
+        "place_to_fall": "a ládában, még esés előtt",
+        "energy_caption": "Hol van az energia az indulástól az elengedésig, százalékban. Az összeg nem változik; a számok a vonalnál lévő pillanatra érvényesek.",
+        "bare": "parittya nélkül: 87 m",
+        "axis_range": "hajítás m-ben",
+        "axis_sling": "a parittya hossza m-ben"
+      },
+      "play": {
+        "title": "Hajítás",
+        "hint": "Nyomja meg a „Hajítás” gombot, és figyelje a ládát: milyen gyorsan mozog még, amikor a golyó elindul?",
+        "throw": "Hajítás",
+        "best": "Legjobb horog",
+        "caption": "Amíg a horog el nem enged, az idő négyszer lassabban telik, utána valós sebességgel. Pontozva a golyó útja. Minden változtatás után az elengedés pillanata látszik.",
+        "hook": "A horog szöge",
+        "hook_hint": "A horog és a gerenda közötti szög. Amikor a parittya merőleges a horogra, a gyűrűje lecsúszik, és a golyó elrepül. A kis szög korán enged el, a nagy későn.",
+        "ball": "Golyó",
+        "ball_hint": "Kőgolyó. 50 kg-nál 33 cm az átmérője.",
+        "weight": "Láda",
+        "weight_hint": "A láda csuklón lóg, és szabadon leng. A gerenda ugyanaz marad, bár egy igazinak nagyobb teherhez vastagabbnak kellene lennie.",
+        "sling": "Parittya",
+        "sling_hint": "A gerenda végétől a golyóig mért hossz. A gerenda hosszú karja 4,72 m, a rövid 0,85 m.",
+        "range": "Hajítás levegő nélkül",
+        "air": "Hajítás levegővel",
+        "speed": "A golyó sebessége",
+        "climb": "Emelkedési szög",
+        "share": "Energia a golyóban",
+        "pull": "A parittya legnagyobb húzása",
+        "pull_note": "a golyó súlyának ennyiszerese",
+        "top": "Láda legfeljebb",
+        "end": "Láda elengedéskor",
+        "status": {
+          "good": "A láda {{fell}} m-t süllyed, és a golyó levegő nélkül {{range}} m-re repül.",
+          "early": "A horog túl korán enged el: a golyó túl meredeken száll, és {{range}} m-re jut {{best}} m helyett.",
+          "late": "A horog túl későn enged el: a golyó túl laposan repül, és {{range}} m-re jut {{best}} m helyett.",
+          "back": "A horog jóval túl korán enged el: a golyó {{range}} m-rel a gép mögött ér földet."
+        }
+      },
+      "model": {
+        "intro": "A számítás három egymásra függesztett ingát követ: a gerendát a tengelyen, a ládát a rövid végén és a golyót a parittyában. Csak a nehézségi erő hajtja őket. A méretek egy olyan gépéi, amelyet Erik Horsdal fizikus számolt ki 50 kg-os kövekhez és 250 m-es távolsághoz.",
+        "invested": "Legfeljebb ennyi energiát ad a gép: amennyit a láda az indulástól a legmélyebb pontjáig lead, mínusz amennyi a gerenda felállításához kell.",
+        "invested_numbers": "Itt ez 71,7 kilojoule. Elengedéskor ebből 65,4 van a golyóban, vagyis 91 %. A láda mozgásából 0,1 kilojoule marad.",
+        "share": "A hatásfok az a rész, amelyet a golyó magával visz. Ebből ökölszabály adódik a távolságra, ha a golyó nagyjából 45°-ban indul.",
+        "share_numbers": "Az ökölszabály 267 m-t ad, a teljes számítás 250 m-t. A tört alján álló m óriási távolságokat ígér a könnyű golyóknak. Csakhogy azok kevesebb energiát visznek el: a legjobb horoggal 10 kg 650 m-re repül, és csak 47 %-ot kap. 100 kg-nál ez 112 m és 88 %.",
+        "hook": "A horog akkor enged el, amikor a parittya merőleges rá. Ekkor a parittya szöge mínusz a gerenda szöge egyenlő a horog szögével.",
+        "hook_numbers": "60,5°-nál a golyó 41°-ban indul, és a legmesszebbre jut. 20°-nál majdnem függőlegesen, 84°-ban emelkedik, és 31 m-re ér földet; 0°-nál egyenesen 91 m-rel a gép mögött. 90°-nál laposan, 13°-ban repül, és 147 m-re jut. 50° és 90° között a sebessége alig változik. Ott csak az irány számít.",
+        "real": "Az igazi gép kisebbet hajít. Aarhusban fizikusok kis trebuchet-t építettek 54 kg-os súllyal. A számítás szerint egy 717 g-os követ körülbelül 40 m-re hajít, a levegőt is beleszámítva. A szabadban egy 700 g-os a legjobb horoggal 34,4 m-re jutott, 1,5 m bizonytalansággal. Az energia mintegy 5 %-a már az elengedés előtt elveszett, főleg a tengely súrlódásán.",
+        "history": "Az ilyen lengő ellensúlyos gépek 1200 körül vagy korábban jelentek meg, és több mint 200 évig ezek voltak a legfontosabb lövegek. Pontos méreteiket senki sem ismeri. Az itteni gépet is kiszámolták, nem kiásták."
+      },
+      "symbols": {
+        "DU": "a legtöbb energia, amelyet a gép adhat",
+        "M": "a láda tömege",
+        "m": "a golyó tömege",
+        "L2": "a gerenda rövid karja",
+        "mb": "a gerenda tömege",
+        "LCM": "a tengely és a gerenda tömegközéppontjának távolsága",
+        "g": "nehézségi gyorsulás",
+        "thetai": "a gerenda szöge a függőlegeshez induláskor, itt 30°",
+        "eps": "hatásfok: az a rész, amelyet a golyó magával visz",
+        "v": "a golyó sebessége elengedéskor",
+        "h": "a golyó magassága elengedéskor",
+        "R": "hajítás levegő nélkül, a tengelytől",
+        "phi": "a parittya szöge a vízszinteshez",
+        "theta": "a gerenda szöge a függőlegeshez",
+        "alpha": "a horog szöge a gerendához",
+        "psi": "a láda karjának szöge a függőlegeshez",
+        "L": "mozgási energia mínusz helyzeti energia",
+        "T": "a láda, a gerenda és a golyó mozgási energiája",
+        "U": "a helyzeti energiájuk",
+        "q": "a három szög egyike; a pont azt jelzi, milyen gyorsan változik",
+        "t": "idő",
+        "A": "emelkedési szög elengedéskor",
+        "x": "a golyó helye elengedéskor, a tengelytől"
+      },
+      "computed": {
+        "system": "Három szög írja le az egész gépet. Mindegyikhez egy másodrendű egyenlet tartozik, és mindhárom összefügg: ha a parittya húzza a gerendát, azt a láda is érzi.",
+        "lagrange": "Lagrange receptje a mozgási és a helyzeti energiából állítja elő a három egyenletet, anélkül hogy ismerni kellene a csuklókban ható erőket.",
+        "trough": "A golyó eleinte a földön csúszik egy vályúban. Akkor emelkedik fel, amikor a vályúnak már nem kell tartania, itt 0,41 s után.",
+        "range": "Elengedés után a golyó parabolapályán repül. A gyök alatti, h-t tartalmazó rész azt veszi figyelembe, hogy a föld fölül indul.",
+        "air": "Levegőben a sebesség négyzetével növekvő ellenállás fékezi; egy kerek kő tényezője 0,5. Így lesz 250 m-ből 228 m. A könnyű, 10 kg-os golyó többet veszít: 650 m-ből 469 m lesz.",
+        "solved": "Az oldal a klasszikus Runge–Kutta-módszerrel számol 0,001 s-os lépésekben. Az energiák összege egy milliomod részen belül ugyanaz marad. Horsdal 250 m-ét fél méteren belül, a kis aarhusi gép távolságait a kinyomtatott deciméterig visszaadja.",
+        "left_out": "Kimarad a súrlódás, a gerenda hajlása, a kötelek súlya és az a rövid idő, amíg a gyűrű lecsúszik. Az állvány nem mozdul. Ezért leng itt a gép a hajítás után tovább anélkül, hogy elfáradna."
+      },
+      "sweet": {
+        "slow": "A láda nehéz, ezért akkor is sok energia van benne, ha csak lassan süllyed. 0,72 s után a láda, a gerenda és a golyó hasonló részt hordoz: 20, 13 és 15 kilojoule-t. Csak az utolsó három tizedmásodpercben megy át szinte minden a golyóba.",
+        "trick": "Ezt a parittya teszi. A gerenda mögött leng, majd kifelé megelőzi, mint az ostor vége. Közben visszahúzza a gerenda végét, a végén a golyó súlyának 37-szeresével, annyival, mint 1,8 tonna. Ez fékezi a gerendát, és vele a ládát: elengedéskor az már csak 0,16 m/s-mal mozog. A leadott energia legnagyobb része most a golyóban van. Ha a golyó parittya nélkül feküdne a gerenda végén, ebben a modellben legfeljebb 87 m-re jutna.",
+        "sling_caption": "A legnagyobb hajítás a parittya hossza szerint, a horoggal mindig a legjobb állásban. A csúcs, 260 m, nagyjából 4,75 m-nél van; körülbelül ilyen hosszú a gerenda hosszú karja is.",
+        "light": "Az átadás csak akkor sikerül, ha minden összeillik. Egy 10 kg-os golyó túl könnyű ahhoz, hogy lefékezze a ládát: az elengedéskor még 1,7 m/s-mal mozog, és az energia több mint fele a gépben marad."
+      }
+    },
+    "checks": {
+      "cases": {
+        "trebuchet": {
+          "fall": {
+            "title": "3 t-s láda: legfeljebb 38,1 kJ",
+            "setting": "Láda 3 t, golyó 50 kg, parittya 4,19 m.",
+            "reads": "A láda süllyed, a gerenda feláll. A különbség minden, amit a gép adhat.",
+            "why": "A láda és a gerenda magasságát ellenőrzi induláskor és nyugalomban. Kézzel: (3000 · 0,85 − 242 · 1,935) · 9,80665 · 1,866 = 38 095 J."
+          },
+          "start": {
+            "title": "A láda finoman indul: 3,34 m/s²",
+            "setting": "Láda 10 t, golyó 100 kg, parittya 4,19 m.",
+            "reads": "Szabadon esve a láda 9,81 m/s²-tel gyorsulna. De magával kell vinnie a gerendát és a golyót.",
+            "why": "A mozgásegyenleteket ellenőrzi az első pillanatban, az első ezredmásodpercből leolvasva. Kézzel: a nehézségi gyorsulás jó harmada."
+          },
+          "reach": {
+            "title": "Horsdal gépe 250 m-re hajít",
+            "setting": "Láda 5,16 t, golyó 50 kg, parittya 4,19 m, horog 60,5°.",
+            "reads": "A távolság az elengedéskori sebességből, emelkedési szögből és magasságból következik. A várt érték Horsdal táblázatában áll, amelyet ettől az oldaltól függetlenül számolt ki.",
+            "why": "Az egész hajítást ellenőrzi. Horsdal méretei centiméterre vannak kerekítve, és kissé más pillanatban enged el; ezért a fél százalék tűrés."
+          },
+          "share": {
+            "title": "Az energia 91,4 %-a a golyóban",
+            "setting": "Ugyanaz a gép.",
+            "reads": "A golyó mozgási és helyzeti energiája elengedéskor, elosztva mindazzal, amit a gép adhat.",
+            "why": "Az energia átadását ellenőrzi a táblázat ugyanazon során, ismét fél százalékon belül."
+          },
+          "air": {
+            "title": "Levegővel körülbelül 225 m marad",
+            "setting": "Ugyanaz a gép.",
+            "reads": "Becslés kerek kövekre: a veszteség a távolsággal nő, és a tömeg köbgyökével csökken.",
+            "why": "A levegőben való repülést ellenőrzi. Kézzel: 250 · (1 − 0,0015 · 250/3,684) = 224,6 m. A forrás a saját becslését kissé szigorúnak mondja; az oldal lépésről lépésre követi a repülést."
+          }
+        }
+      },
+      "symbols": {
+        "trebuchet_DU": "a legtöbb energia, amelyet a gép adhat",
+        "trebuchet_M": "a láda tömege",
+        "trebuchet_m": "a golyó tömege",
+        "trebuchet_mb": "a gerenda tömege",
+        "trebuchet_L1": "a gerenda hosszú karja",
+        "trebuchet_L2": "a gerenda rövid karja",
+        "trebuchet_LCM": "a tengely és a gerenda tömegközéppontjának távolsága",
+        "trebuchet_theta": "a gerenda szöge a függőlegeshez induláskor",
+        "trebuchet_g": "nehézségi gyorsulás",
+        "trebuchet_a": "a láda gyorsulása az első pillanatban",
+        "trebuchet_I": "a gerenda tehetetlenségi nyomatéka a tengelyre",
+        "trebuchet_R": "hajítás levegő nélkül",
+        "trebuchet_v": "a golyó sebessége elengedéskor",
+        "trebuchet_A": "emelkedési szög elengedéskor",
+        "trebuchet_h": "a golyó magassága elengedéskor",
+        "trebuchet_x": "a golyó helye elengedéskor, a tengelytől",
+        "trebuchet_eps": "az energia azon része, amelyet a golyó magával visz",
+        "trebuchet_T": "a golyó energiája elengedéskor",
+        "trebuchet_Rair": "hajítás levegővel"
+      }
+    }
+  }
+}

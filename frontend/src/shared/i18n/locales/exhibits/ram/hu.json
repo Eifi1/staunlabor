@@ -1,0 +1,198 @@
+{
+  "experiments": {
+    "ram": {
+      "at": {
+        "pipe": "Egy medencéből a víz hosszú acélcsövön folyik lefelé, és alul egy szelepen át kifolyik. Egyre gyorsabban folyik, míg magával rántja a szelepet: az becsapódik.",
+        "hammer": "Koppanás hallatszik, és az ütés egy második szelepen át vizet nyom egy levegővel teli üstbe, onnan pedig vékony csövön fel egy tartályba, amely több mint tízszer olyan magasan áll, mint a medence a szelep fölött. Aztán az első szelep újra kinyílik, és minden kezdődik elölről.",
+        "no_motor": "Se motor, se áram: valamivel kevesebb mint másfélszer másodpercenként a lezúduló víz önmaga egy kis részét felemeli, éjjel-nappal."
+      },
+      "view_scene": "A kos oldalról: a forrás, a hajtócső, a két szelep, a légüst, a cső a tartályig és a nyomás a kosnál",
+      "view_chart": "A víz sebessége a kosnál egy ütés alatt",
+      "view_trick": "A felérő víz aránya a tartály magassága szerint",
+      "scene": {
+        "source": "Forrás",
+        "tank": "Tartály",
+        "vessel": "Légüst",
+        "waste": "Ütőszelep",
+        "head": "Nyomás {{m}} m",
+        "speed": "{{v}} m/s",
+        "lifted": "{{l}} L felemelve",
+        "beats": "Ütések: {{n}}"
+      },
+      "chart": {
+        "axis_t": "Másodperc az ütőszelep nyitása óta",
+        "axis_v": "m/s a kosnál",
+        "closing": "{{v}} m/s-nál zár"
+      },
+      "trick": {
+        "caption": "A forrás vizének mekkora része ér fel, a tartály magassága szerint, tízes hatványokban: szaggatottan az energia korlátja, az esés osztva az emelési magassággal; folytonosan a kos, épp alatta; a szaggatott függőleges az ütés korlátja, amely fölé már semmi sem ér fel. A pont: az Ön tartálya.",
+        "axis_h": "Emelési magasság (m)",
+        "axis_share": "Felemelt arány (%)",
+        "energy": "Energia: esés/emelés",
+        "ceiling": "Az ütés korlátja: {{m}} m",
+        "here": "{{p}} %"
+      },
+      "play": {
+        "title": "Ütésről ütésre",
+        "hint": "Egyszer elindítva a kos magától üt tovább. Lassítva látja, ahogy minden nyomáshullám egy lépcsővel fékezi a vizet, miközben emelődik. Állítsa be az esést, az emelési magasságot, a hajtócsövet és a szelepet.",
+        "supply": "Esés",
+        "supply_hint": "Ilyen magasan áll a forrás vízszintje az ütőszelep fölött. A jel: 3 m, mint a delfti próbapadon.",
+        "delivery": "Emelési magasság",
+        "delivery_hint": "Ilyen magasan áll a tartály az ütőszelep fölött. Minél magasabban, annál kevesebb ér fel, és az ütés korlátja fölött semmi. A jel: 35 m.",
+        "length": "A hajtócső hossza",
+        "length_hint": "Az acélcső a forrástól le a kosig. Egy hosszú cső lassabban lendül be, és jobban súrlódik. A jel: 11,9 m.",
+        "diameter": "A hajtócső átmérője",
+        "diameter_hint": "A belső átmérője; a fal 3,5 mm vastag. Egy bővebb cső többet emel, és több vizet fogyaszt. A jel: 38 mm.",
+        "closing": "Az ütőszelep zár",
+        "closing_hint": "Ilyen gyorsan kell a víznek folynia, hogy becsapja az ütőszelepet; egy nehezebb szelep később zár. A jel: 1,2 m/s.",
+        "caption": "A kos oldalról, nem méretarányosan. A víz a forrásból a hajtócsövön folyik le, a fehér vonalkák vele haladnak. Amíg az ütőszelep nyitva van, ott kifröccsen; amikor becsapódik, a nyomás kinyitja a nyomószelepet a légüst alatt, és víz emelkedik a tartályba. Jobbra a nyomás a kosnál vízoszlopként, szaggatottan az emelési magasság.",
+        "chart_caption": "Milyen gyorsan folyik a víz a kosnál egy ütés alatt: nyitott ütőszelepnél gyorsul, míg a szaggatott sebességnél becsapja. Aztán minden nyomáshullám elvesz tőle egy lépcsőt, amíg az üstbe áramlik (árnyékolva), és rövid ideig visszafolyik, mielőtt az ütőszelep újra kinyílik. A pont: most.",
+        "beats_tile": "Ütések",
+        "per_minute_unit": "percenként",
+        "lifted_tile": "Ütésenként felemelve",
+        "day_tile": "Naponta felemelve",
+        "share_tile": "Felemelt arány",
+        "efficiency_tile": "Hatásfok",
+        "hammer_tile": "Nyomáslökés",
+        "ceiling_tile": "Legnagyobb emelés",
+        "drawn_tile": "A forrásból",
+        "status": {
+          "rest": "A hajtócsőben áll a víz. Indítsa el a kost.",
+          "open": "Az ütőszelep nyitva, a víz gyorsul: {{v}} m/s. {{vc}} m/s-nál becsapódik.",
+          "lift": "Zárva! Az ütés vizet nyom az üstbe, {{hd}} m ellenében. A kosnál még {{v}} m/s-mal folyik.",
+          "shut": "Mindkét szelep zárva, amíg a nyomáshullám el nem jut a forrásig és vissza.",
+          "weak": "Az ütés csak {{hammer}} m-rel emeli a nyomást, ez kevés {{hd}} m-hez: fent semmi sem ér fel.",
+          "run": "A víz legfeljebb {{top}} m/s-ra gyorsul, a szelep csak {{vc}} m/s-nál zárna: nyitva marad, és minden lent folyik el."
+        }
+      },
+      "model": {
+        "intro": "A modell Verspuy és Tijsseling modellje (Delft, 1993): a kos két szelep egy rugalmas hajtócső alján, amelyek pillanatszerűen nyílnak és zárnak. Tacke mérésével vetették össze egy próbapadon, amelynek méretei ennek az oldalnak a méretei. Minden magasságot az ütőszeleptől mérünk.",
+        "rise": "Nyitott ütőszelepnél az esés az egész cső vizét merev oszlopként hajtja; a súrlódás a sebesség négyzetével fékezi. Amíg a víz még visszafolyik, a súrlódás segíti a megfordulásban.",
+        "top": "Ilyen gyors lenne a víz, ha a súrlódás az egész esést felemésztené. Egy szelep, amely csak ennél a sebességnél zárna, sosem zár.",
+        "rise_numbers": "Az f = 0,04 súrlódási tényező az, amellyel Verspuy és Tijsseling eltalálja a mérést; minden veszteséget képvisel. Ezzel az oldal csövében a víz legfeljebb 2,17 m/s-ra gyorsulna. Az ütőszelep 1,2 m/s-nál zár, 0,62 s-mal a nyitása után.",
+        "wave": "Hogy milyen gyorsan fut egy nyomáslökés a vízben, attól függ, mennyire nyomható össze a víz és tágul a cső.",
+        "wave_numbers": "Ennek az oldalnak az acélcsövében, 38 mm átmérővel és 3,5 mm fallal, ez 1352 m/s: egy hullám 17,6 ms alatt fut végig a 11,9 m-en a forrásig és vissza.",
+        "hammer": "Amikor az ütőszelep becsapódik, ott megáll a víz, és Joukowsky szerint a nyomása a hullám sebességének és a víz sebességének szorzatával ugrik meg, itt egy vízoszlop magasságaként. Az ütés csak eddig a magasságig ér el egy tartályt a forrás fölött.",
+        "hammer_numbers": "1,2 m/s-nál ez 165 m, több mint 16 bar. A tartály csak 35 m magasan áll: a nyomószelep azonnal kinyílik. 168,5 m-nél magasabbra ez a kos ezzel a szeleppel sosem jutna.",
+        "steps": "Amíg a nyomószelep nyitva van, a kosnál a tartály nyomása áll. Valahányszor egy nyomáshullám visszaverődik a cső egyik végén, egy lépcsőnyi sebességet vesz el a cső vizétől.",
+        "steps_numbers": "Itt egy lépcső 0,232 m/s: a kosnál a víz 0,968, 0,504 és 0,040 m/s-mal folyik az üstbe, mindegyikkel 17,6 ms-ig. A következő lépcső megfordítaná: három hullám, 52,8 ms után a nyomószelep zár, és a víz 0,192 m/s-mal visszafolyik, míg az ütőszelep újra kinyílik. Mérve: három hullám körülbelül 0,05 s alatt.",
+        "lifted": "Amit egy ütés az üstbe juttat, az a lépcsők összege. Sok kis lépcsőnél ebből lesz az a szabály, amelyet Montgolfier már 1803-ban megadott: a hossz szorozva a sebességgel, osztva g és a magasság szorzatával, az az idő, amíg a nyomószelep nyitva áll.",
+        "lifted_numbers": "Egy ütés itt 30,2 mL-t emel; nagyon sok kis lépcsővel 31,0 mL lenne. 0,677 s-ig tart, percenként 88,6 ütés: naponta 3850 L.",
+        "efficiency": "A felemelt víz magasságot nyer a forrás fölött, az elfolyó víz elveszíti az esését. Rankine hatásfoka a kettőt állítja arányba (de Jong). 100 %-nál épp az esés per emelési magasság aránya érne fel.",
+        "efficiency_numbers": "Itt a forrás vizének 7,25 %-a ér fel, percenként 36,9 L folyik át; a hatásfok 83 %. A valódi kosok jellemzően 60 %-ot érnek el, legfeljebb mintegy 80 %-ot (Wikipédia): a modell nem ismeri a szelepek veszteségeit. 100 m emelési magasságig a hatásfoka 82 és 84 % között marad, és csak az ütés korlátja felé csökken, 150 m-nél 62 %-ra; a valódi kosoknál korábban csökken az emelési magassággal (de Jong)."
+      },
+      "computed": {
+        "system": "Egy ütés három darabból álló lánc. A gyorsulás nyitott ütőszelepnél egyetlen elsőrendű egyenlet, zárt alakban megoldva: amíg a víz visszafolyik, tangenssel, utána hiperbolikus tangenssel. Az inverze adja az időt a zárásig.",
+        "motion": "Nyugalomból a sebesség a hiperbolikus tangens szerint nő a legnagyobb sebesség felé; a visszafolyásból T_a idő kell neki a szelep sebességéig.",
+        "numbers": "Az emelés: a lépcsőket addig számoljuk, amíg a víz a kosnál előre folyik; akkor az egész oszlop u = V_c − 2k·ΔV sebességgel áll. Ha u pozitív, mindkét szelep 2L/c ideig zárva marad, és a visszatérő hullám −u-ra fordítja az oszlopot. Így minden további ütés −|u|-ról indul, itt −0,192 m/s-ról; csak az első indul nyugalomból, és az ütőszelep 0,547 s után zár először.",
+        "solved": "Nincs időlépés: a böngésző egy ütés minden pillanatát ezekből a képletekből számolja, és ugyanezek a képletek Pythonban az a számítás, amelyhez ellenőrizzük.",
+        "left_out": "Kimarad a szelepek tömege, útja és vesztesége (f mindet képviseli), a súrlódás, amíg a hullámok fékezik a vizet, a gyenge hullámok a gyorsuláskor, a légüst engedékenysége, a levegő, amelyet egy szippantószelep beszív, és a nyomáscsúcs, mielőtt a nyomószelep kinyílik. A valódi szelepeknek néhány milliszekundum kell a záráshoz; ezért legyen a hajtócső 4–7-szer olyan hosszú, mint az esés (de Jong)."
+      },
+      "sweet": {
+        "trick": "A trükk egy hosszú vízoszlop lendülete. Lassan jön lendületbe, de megállítani csak hatalmas nyomással lehet: rövid ideig a sajátjánál jóval nagyobb magasság ellen nyom, és közben vizet tol felfelé.",
+        "numbers": "Két korlát szab neki határt. Az energia: ami 3 m-t esik, legfeljebb 3/35 = 8,57 %-ot emelhet 35 m-re; itt 7,25 % ér fel. Az ütés: 168,5 m fölött a nyomószelep sosem nyílik ki, ekkora nyomást a víz 1,2 m/s-nál nem kelt."
+      },
+      "symbols": {
+        "L": "a hajtócső hossza",
+        "V": "a víz sebessége a hajtócsőben",
+        "t": "idő",
+        "g": "nehézségi gyorsulás, 9,80665 m/s²",
+        "Hs": "esés: a forrás vízszintje az ütőszelep fölött",
+        "f": "a cső súrlódási tényezője, 0,04",
+        "D": "a hajtócső belső átmérője",
+        "Vinf": "legnagyobb sebesség nyitott ütőszelepnél",
+        "c": "a nyomáshullám sebessége",
+        "rho": "a víz sűrűsége, 1000 kg/m³",
+        "K": "a víz kompressziós modulusa, 2,02 GPa",
+        "e": "a cső falvastagsága, 3,5 mm",
+        "E": "az acél Young-modulusa, 210 GPa",
+        "dh": "nyomásnövekedés vízoszlop-magasságként",
+        "Vc": "a sebesség, amelynél az ütőszelep zár",
+        "Hmax": "legnagyobb emelési magasság",
+        "dV": "sebességlépcső nyomáshullámonként",
+        "Hd": "emelési magasság: a tartály vízszintje az ütőszelep fölött",
+        "Vj": "sebesség a kosnál a j-edik hullám alatt",
+        "j": "a hullám sorszáma, 0-tól",
+        "q": "ütésenként felemelt víz",
+        "A": "a hajtócső keresztmetszete",
+        "k": "az emelő hullámok száma",
+        "eta": "Rankine-féle hatásfok",
+        "Q": "ütésenként elfolyó víz",
+        "Ta": "idő az ütőszelep nyitásától a zárásáig",
+        "u": "az oszlop sebessége, amikor a nyomószelep zár"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ram": {
+          "hammer": {
+            "title": "A nyomáslökés: 165,5 m",
+            "setting": "Az oldal kosa: Tacke próbapadja, az acélcső 38 mm átmérőjű, 3,5 mm fallal, az ütőszelep 1,2 m/s-nál zár.",
+            "reads": "Verspuy és Tijsseling: a nyomáshullám c = 1/√(ρ/K + Dρ/(eE)) sebességgel fut; K = 2,02 GPa-lal ez 1352 m/s. Az ütőszelep zár, amikor a víz eléri V_c-t, és Joukowsky szerint a nyomásmagasság (c/g)·V_c = 165 m-rel nő. Wikipédia: ΔP = ρ·a₀·Δv.",
+            "why": "Az oldal által mutatott nyomáslökést ellenőrzi a két képlet ellen, kézzel, a forrás adataival: 1352,4 m/s · 1,2 m/s / 9,80665 m/s² = 165,5 m."
+          },
+          "waves": {
+            "title": "Egy ütés 30,17 mL-t emel",
+            "setting": "Az oldal kosa.",
+            "reads": "Verspuy és Tijsseling: amikor a kos a 2. helyzetbe kapcsol, erős nyomáshullámok fékezik a vízoszlopot, ΔV₂-vel minden alkalommal, amikor a cső egyik végén visszaverődnek; súrlódás nélkül ΔV₂ = (g/c)·(H_s − H_d). Hozzá a vízütés egyenletei, H = H_s a forrásnál és H = H_d a kosnál.",
+            "why": "Azt ellenőrzi, amit az oldal ütésenként emel, a 40 darabra vágott cső ellen, kézzel lépésről lépésre a karakterisztikák mentén számolva, amíg a víz a kosnál vissza nem fordulna: 30,17 mL. Megengedett: 10⁻⁹.",
+            "step": "Egyik forrás sem így számolja a felemelt vizet. Súrlódás nélkül minden karakterisztika változatlanul viszi az értékét; ezért az üstbe áramló víz összege lépésről lépésre pontosan az oldal lépcsőit adja."
+          },
+          "rise": {
+            "title": "Amíg az ütőszelep zár: 0,6243 s",
+            "setting": "Az oldal kosa, egyenletes ütemben.",
+            "reads": "Verspuy és Tijsseling: a gyorsulási szakasz jól leírható a merev vízoszlop elméletével; az f súrlódási tényező gyakran minden disszipatív folyamatot képvisel. Az impulzusegyenletük ∂V/∂t + g·∂H/∂x = −(f/2D)·V|V|, H = 0-val a nyitott szelepnél.",
+            "why": "Az oldal által számolt időt a nyitástól a zárásig ellenőrzi az egyenlet ellen, kézzel Runge–Kutta-módszerrel megoldva: 0,1 ms-os lépések a 0,192 m/s-os visszafolyásból 0,6243 s-ot adnak. Megengedett: 10⁻⁹.",
+            "step": "Egyik forrás sem írja fel az egyenletet egyetlen sebességre az egész csőben. A cső mentén összegezve, H = H_s-sel a forrásnál és H = 0-val a nyitott szelepnél, az impulzusegyenletükből L·dV/dt = g·H_s − f·L·V|V|/(2D) lesz."
+          },
+          "period": {
+            "title": "Tacke mért üteme: 0,70 s",
+            "setting": "Az oldal kosa: 3 m esés, 35 m emelés, 11,9 m cső.",
+            "reads": "Verspuy és Tijsseling: egy ciklus körülbelül 0,70 s, a gyorsulás körülbelül 0,64 s, a fékeződés körülbelül 0,05 s; eközben három hullám fut végig a csövön, egy 17,6 ms alatt, tehát 1352 m/s-mal.",
+            "why": "Az oldal ütemét ellenőrzi a mérés ellen: 0,677 s a körülbelül 0,70 s ellen. A mérés egy felvételről van leolvasva, és a modell gyorsulása 2 %-kal rövidebb a mért 0,64 s-nál: egy tized a megengedett, az eltérés 3,3 %."
+          },
+          "montgolfier": {
+            "title": "Montgolfier kosa: ütésenként 6¾ vonal",
+            "setting": "Montgolfier 1802-es kosa: 5 láb esés, 20 láb 4 hüvelykes cső, 100 láb emelés, a szelep 3¾ láb/s-nál zár; az oldal acélja és vize.",
+            "reads": "Montgolfier: fél másodperc után a víz 3¾ láb/s-mal folyik, és az ütőszelep zár. Az oszlopok hossza szorozva a sebességgel, osztva a magasság 30-szorosával, az az idő, amíg a nyomószelep nyitva áll: 0,025 s. Átlagosan a fél sebességgel egy 6¾ vonal hosszú vízhenger lép a légüstbe. Egy láb 4500/13 853 m, egy hüvelyk ennek tizenketted része, egy vonal egy hüvelyk tizenketted része.",
+            "why": "Azt ellenőrzi, amit az oldal az ő kosával ütésenként emel, az ő csövének hosszaként: 15,32 mm, 6,79 vonal, az ő 6¾-e, 15,23 mm ellen. Ő g = 30 láb/s²-tel számol, és az oszlopot a teljes 100 láb ellen nyomatja a forrás fölötti 95 helyett: 5 % a megengedett, az eltérés 0,6 %."
+          },
+          "wikipedia": {
+            "title": "2 m-ről 10 m-re: a víz 14 %-a",
+            "setting": "Az oldal kosa, 2 m-rel a forrás alatt, a tartály 10 m-rel fölötte.",
+            "reads": "Wikipédia: a jellemző hatásfok 60 %, akár 80 % is lehetséges. Ha a forrás 2 m-rel a kos fölött van, és a vizet 10 m-re emelik, 100 %-nál a víznek csak 20 %-a érhet fel; 70 %-nál ennek 70 %-a, 14 %.",
+            "why": "Azt az arányt ellenőrzi, amelyet az oldal felenged: 15,7 %. A Wikipédia saját tartománya, 60–80 %, itt 12–16 %: egy heted a megengedett, az eltérés 12 %."
+          }
+        }
+      },
+      "symbols": {
+        "ram_c": "a nyomáshullám sebessége",
+        "ram_rho": "a víz sűrűsége",
+        "ram_K": "a víz kompressziós modulusa",
+        "ram_D": "a hajtócső belső átmérője",
+        "ram_e": "a cső falvastagsága",
+        "ram_E": "az acél Young-modulusa",
+        "ram_dh": "nyomásnövekedés vízoszlop-magasságként",
+        "ram_Vc": "a sebesség, amelynél az ütőszelep zár",
+        "ram_H": "nyomásmagasság a cső egy pontjában és szomszédainál egy lépéssel korábban",
+        "ram_V": "sebesség a cső egy pontjában és szomszédainál egy lépéssel korábban",
+        "ram_Hsd": "esés és emelési magasság az ütőszelep fölött",
+        "ram_L": "a hajtócső hossza",
+        "ram_q": "ütésenként felemelt víz",
+        "ram_A": "a hajtócső keresztmetszete",
+        "ram_dt": "időlépés, L/(40·c)",
+        "ram_t": "idő",
+        "ram_f": "súrlódási tényező, 0,04",
+        "ram_u": "az oszlop sebessége, amikor a nyomószelep zár",
+        "ram_k": "az emelő hullámok száma",
+        "ram_T": "egy ütés hossza",
+        "ram_Tar": "a gyorsulás és a fékeződés hossza",
+        "ram_topen": "az idő, amíg a nyomószelep nyitva áll",
+        "ram_h": "emelési magasság",
+        "ram_ell": "a légüstbe lépő vízhenger hossza",
+        "ram_Q": "ütésenként elfolyó víz",
+        "ram_eta": "hatásfok"
+      }
+    }
+  }
+}

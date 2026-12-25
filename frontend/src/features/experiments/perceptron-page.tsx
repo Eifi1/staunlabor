@@ -6,6 +6,7 @@ import type { PerceptronRequest } from "@/shared/types/experiments";
 import { WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/perceptron";
 import { ExhibitFrame } from "./exhibit-frame";
 import { RoundsView } from "./perceptron-charts";
 import { PerceptronColumn } from "./perceptron-column";
@@ -89,6 +90,7 @@ export function PerceptronPage() {
   return (
     <ExhibitFrame
       exhibit="perceptron"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.perceptron.at.dots")}</p>

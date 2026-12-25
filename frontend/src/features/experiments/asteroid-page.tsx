@@ -10,6 +10,7 @@ import { AsteroidComputed, AsteroidModel, AsteroidTrick } from "./asteroid-secti
 import { FILM_S, lateText, SceneView, ShiftChart } from "./asteroid-views";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/asteroid";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { PreviewPending, type PreviewProps } from "./preview-mode";
@@ -60,6 +61,7 @@ export function AsteroidPage() {
   return (
     <ExhibitFrame
       exhibit="asteroid"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.asteroid.at.rock")}</p>

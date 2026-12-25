@@ -1,0 +1,130 @@
+{
+  "experiments": {
+    "kapitza": {
+      "at": {
+        "rod": "Ein steifer Stab mit einem Gewicht am Ende hängt an einem Drehpunkt. Richtet man ihn auf und lässt los, kippt er um – wie jeder Bleistift, den man auf die Spitze stellt.",
+        "motor": "Dann schaltet man den Motor ein: Er rüttelt den Drehpunkt auf und ab, um einen Zentimeter, etwa 40-mal pro Sekunde. Jetzt bleibt der Stab kopfüber stehen. Stösst man ihn an, wackelt er und richtet sich wieder auf."
+      },
+      "view": "Der Stab am gerüttelten Drehpunkt, das Gewicht am Ende; gestrichelt die Senkrechte nach oben",
+      "play": {
+        "title": "Aufrichten und rütteln",
+        "hint": "Richten Sie den Stab auf, erst ohne, dann mit Motor. Stossen Sie ihn an oder ziehen Sie das Gewicht zur Seite.",
+        "upright": "Aufrichten",
+        "nudge": "Anstossen",
+        "motor": "Motor",
+        "motor_hint": "Rüttelt den Drehpunkt auf und ab",
+        "drag_hint": "Das Gewicht lässt sich mit der Maus oder dem Finger festhalten und loslassen.",
+        "frequency": "Frequenz des Motors",
+        "amplitude": "Hub des Drehpunkts (auf und ab)",
+        "presets_label": "Einstellungen:",
+        "presets": {
+          "fast": "Schnell und fein",
+          "slow": "Langsam und weit",
+          "swing": "Aufschaukeln"
+        },
+        "holds": "So schnell gerüttelt bleibt der Stab oben stehen.",
+        "falls": "So gerüttelt kippt der Stab von oben weg.",
+        "swings": "So gerüttelt schaukelt sich sogar der hängende Stab auf.",
+        "off": "Ohne Motor kippt der Stab von oben weg."
+      },
+      "figures": {
+        "angle": "Winkel zur Senkrechten nach oben",
+        "least": "Kleinste Frequenz, genau",
+        "kapitza": "Kleinste Frequenz nach Kapitza",
+        "gap": "Unterschied",
+        "wobble": "Wackeln oben, Periode",
+        "multiplier": "Grösster Floquet-Multiplikator (Betrag)"
+      },
+      "change": {
+        "title": "Das Exponat verändern",
+        "hint": "Der Stab läuft dabei weiter, wo er gerade ist.",
+        "length": "Länge des Stabs",
+        "damping": "Dämpfung"
+      },
+      "model": {
+        "intro": "Im Drehpunkt mitbewegt spürt das Gewicht zur Schwerkraft noch die Beschleunigung des Drehpunkts: Einmal wird es schwerer, einmal leichter, 40-mal pro Sekunde. Gemittelt über das schnelle Rütteln heben sich diese Kräfte nicht auf.",
+        "motion": "Die Bewegungsgleichung des Stabs: Schwerkraft und Rütteln drehen ihn zum tiefsten Punkt hin, die Dämpfung bremst. Der Drehpunkt steht bei a·cos ωt unter seiner Mitte.",
+        "potential": "Kapitzas gemitteltes Potential: zur Lageenergie kommt ein Anteil des Rüttelns, der am grössten ist, wenn der Stab waagrecht liegt, und am kleinsten, wenn er senkrecht steht – unten wie oben.",
+        "bound": "Oben ist dieses Potential ein Tal, sobald a²ω² grösser ist als 2gl: Für den Stab von 20 cm, um 1 cm gerüttelt, ab 31.5 Hz. Um oben wackelt der Stab dann langsam mit der Kreisfrequenz Ω."
+      },
+      "symbols": {
+        "theta": "der Winkel des Stabs, ab senkrecht nach unten (π heisst kopfüber)",
+        "g": "Fallbeschleunigung, 9.81 m/s²",
+        "a": "der Hub des Drehpunkts",
+        "omega": "die Kreisfrequenz des Motors, 2π mal seine Frequenz",
+        "l": "die Länge des Stabs bis zum Gewicht",
+        "c": "die Dämpfung",
+        "u": "das gemittelte Potential der langsamen Bewegung",
+        "m": "die Masse des Gewichts",
+        "big_omega": "die Kreisfrequenz des langsamen Wackelns um oben"
+      },
+      "computed": {
+        "system": "Zwei Gleichungen erster Ordnung, Winkel und Winkelgeschwindigkeit, mit dem Runge-Kutta-Verfahren in Schritten von einem Hundertstel einer Motorperiode, nie länger als 1 ms. Ob der Stab oben stehen bleibt, sagt eine zweite Rechnung, ohne zu warten: Nahe oben ist die Gleichung linear und ihr Koeffizient periodisch (Mathieus Gleichung). Nach Floquet macht dann jede Periode aus jeder kleinen Abweichung dasselbe: Sie wird mit einer festen Matrix M multipliziert. Der Rechenkern findet M, indem er zwei Abweichungen über eine Periode rechnet, in 1000 Schritten; ihre Eigenwerte, die Floquet-Multiplikatoren, entscheiden. Die kleinste Frequenz sucht er durch 40 Halbierungen.",
+        "floquet": "Eine Motorperiode bildet die Abweichung von oben mit der Matrix M ab. Liegen beide Eigenwerte von M im Einheitskreis, bleibt jede kleine Abweichung klein: Das ist genau dann, wenn der Betrag der Spur kleiner ist als 1 plus die Determinante. Die Determinante ist e^(−cT), mit der Dämpfung kleiner als 1.",
+        "phi": "die kleine Abweichung von senkrecht oben",
+        "t": "eine Periode des Motors, 1/f",
+        "m": "die Monodromiematrix: was eine Periode aus der Abweichung macht"
+      },
+      "chart": {
+        "gravity": "Schwerkraft",
+        "shaking": "Rütteln",
+        "sum": "Zusammen",
+        "potential": "Potential pro Masse",
+        "angle": "Winkel ab unten"
+      },
+      "sweet": {
+        "potential": "Der Trick: Das schnelle Rütteln mittelt sich zu einem zusätzlichen Potential, das oben ein Minimum hat. Die Schwerkraft allein hat oben einen Berg; ist das Rütteln stark genug, wird daraus in der Summe eine Mulde, in der der Stab liegen bleibt (bei 180°, in der Mitte).",
+        "approach": "Kapitzas Grenze ist das erste Glied einer Näherung in a/l. Die Floquet-Multiplikatoren geben die genaue Grenze: Ohne Dämpfung liegt sie bei a/l = 0.01 um 0.002 % höher, bei 0.05 um 0.055 %, bei 0.2 um 0.86 % – je kleiner der Hub gegen den Stab, desto genauer stimmt Kapitza.",
+        "band": "Und hängend? Der Stab schwingt von sich aus mit {{own}} Hz. Rüttelt der Motor etwa doppelt so schnell, zwischen {{low}} und {{high}} Hz, schaukelt er sich auf (parametrische Resonanz) – probieren Sie «Aufschaukeln».",
+        "no_band": "Und hängend? Der Stab schwingt von sich aus mit {{own}} Hz. Mit diesem Hub und dieser Dämpfung schaukelt ihn auch die doppelte Frequenz nicht auf."
+      }
+    },
+    "checks": {
+      "cases": {
+        "kapitza": {
+          "bound": {
+            "title": "Kapitzas Grenze bei kleinem Hub",
+            "setting": "Stab 20 cm, Hub 2 mm (a/l = 0.01), ohne Dämpfung; der Motor auf 160 Hz, knapp über der Grenze, der Stab 2° neben oben.",
+            "reads": "Oben ist der Stab stabil, wenn die grösste Geschwindigkeit des Drehpunkts, aω, grösser ist als √(2gl), die Geschwindigkeit nach einem freien Fall um die Stablänge. Nach der Frequenz aufgelöst: 157.61 Hz.",
+            "why": "Prüft die Floquet-Rechnung und die Halbierung der Seite dort, wo Kapitzas Näherung fast exakt ist: Die genaue Grenze liegt 2.2 · 10⁻⁵ höher, um (7/32)(a/l)², das nächste Glied der Näherung."
+          },
+          "mathieu": {
+            "title": "Die genaue Grenze bei weitem Hub",
+            "setting": "Stab 20 cm, Hub 4 cm (a/l = 0.2), ohne Dämpfung; der Motor auf 8.5 Hz, der Stab 2° neben oben.",
+            "reads": "Nahe oben ist die Bewegung Mathieus Gleichung. Ihr stabiler Bereich beginnt an der Kurve a₀(q), deren Reihe die Quelle bis q⁸ angibt. Daraus: 7.9478 Hz, wo Kapitzas Näherung 7.88 Hz sagt.",
+            "why": "Prüft die Monodromiematrix dort, wo Kapitzas Näherung 0.86 % daneben liegt: Die Seite trifft die Reihe auf 7.5 · 10⁻⁷, so weit, wie die nach q⁸ abgebrochene Reihe selbst genau ist.",
+            "step": "Mit ωt = 2z wird die Gleichung für eine kleine Abweichung φ von oben, φ″ = (g + aω²·cos ωt)/l · φ, zu Mathieus Gleichung mit λ = −4g/(lω²) und q = 2a/l. Die Grenze des stabilen Bereichs ist λ = a₀(q); nach ω aufgelöst ist das ω² = 4g/(l·|a₀(q)|)."
+          },
+          "wobble": {
+            "title": "Das langsame Wackeln um oben",
+            "setting": "Der Stab der Seite, 20 cm, 1 cm Hub, 40 Hz, ohne Dämpfung; 2° neben oben losgelassen, 10 s lang.",
+            "reads": "Um oben wackelt der Stab langsam, mit Ω² = a²ω²/(2l²) − g/l: eine Periode von 1.1486 s, während der Motor 46-mal rüttelt.",
+            "why": "Prüft die Zeitschleife der Seite: einmal pro Motorperiode gelesen, wie mit einem Stroboskop, wackelt der Stab in 1.1483 s, 3.0 · 10⁻⁴ neben Kapitza. Seine Mittelung lässt Glieder in (a/l)² und (Ω/ω)² weg, beide einige Zehntausendstel."
+          },
+          "swing_up": {
+            "title": "Das Aufschaukeln beim Hängen",
+            "setting": "Stab 20 cm, Hub 1 cm (q = 0.1), ohne Dämpfung; der Motor auf 2.23 Hz, der Stab hängend, 5° ausgelenkt.",
+            "reads": "Hängend ist die kleine Bewegung wieder Mathieus Gleichung. Zwischen den Kurven b₁(q) und a₁(q) liegt ihr erster instabiler Bereich: Der Stab schaukelt sich auf, wenn der Motor zwischen 2.1264 und 2.3511 Hz rüttelt, ein Band von 0.22469 Hz um die doppelte Eigenfrequenz.",
+            "why": "Prüft die Floquet-Rechnung für unten, beide Ränder auf einmal: Die Seite trifft die Breite des Bands auf 3 · 10⁻¹².",
+            "step": "Mit ωt = 2z wird die Gleichung für eine kleine Auslenkung φ von unten, φ″ = −(g + aω²·cos ωt)/l · φ, zu Mathieus Gleichung mit λ = 4g/(lω²) und q = −2a/l. Weil a₁(−q) = b₁(q), sind die Ränder λ = a₁(|q|) und λ = b₁(|q|); nach ω aufgelöst ω² = 4g/(l·λ)."
+          }
+        }
+      },
+      "symbols": {
+        "kap_a": "Hub des Drehpunkts",
+        "kap_omega": "Kreisfrequenz des Motors",
+        "kap_l": "Länge des Stabs",
+        "kap_f": "kleinste Frequenz des Motors",
+        "kap_lambda": "Mathieus Parameter a (bei der Quelle a, hier λ, um ihn vom Hub zu unterscheiden)",
+        "kap_q": "Mathieus Parameter q",
+        "kap_z": "die Zeit in Mathieus Mass, ωt/2",
+        "kap_w": "die kleine Abweichung von oben oder unten",
+        "kap_period": "Periode des Wackelns um oben",
+        "kap_Omega": "Kreisfrequenz des Wackelns um oben",
+        "kap_band": "Breite des Bands, in dem sich der hängende Stab aufschaukelt",
+        "kap_a0": "Mathieus Kennwert, an dem der stabile Bereich beginnt",
+        "kap_a1b1": "Mathieus Kennwerte, zwischen denen der erste instabile Bereich liegt"
+      }
+    }
+  }
+}

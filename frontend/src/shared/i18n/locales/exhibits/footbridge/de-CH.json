@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "footbridge": {
+      "at": {
+        "bridge": "Eine Fussgängerbrücke von oben. Sie kann seitlich schwingen, und wer darüber geht, stösst sie bei jedem Schritt ein wenig nach links oder rechts. Das Vorbild ist die Millennium Bridge in London: Als am 10. Juni 2000 sehr viele Menschen über die neue Brücke gingen, schwankte sie so stark, dass sie zwei Tage später geschlossen wurde.",
+        "page": "Lassen Sie mehr oder weniger Leute darüber gehen. Bis zu einer bestimmten Zahl geschieht fast nichts. Kommen noch einige dazu, wächst ein Schwanken, das niemand beabsichtigt."
+      },
+      "view_bridge": "Die Brücke von oben mit ihren Leuten, seitlich ausgelenkt, und daneben eine Scheibe mit den Schritten aller",
+      "view_chart": "Verlauf über die Zeit: oben die Zahl der Leute, unten das Schwanken der Brücke",
+      "view_steady": "Das bleibende Schwanken über der Zahl der Leute für zwei Dämpfungen: null bis zur kritischen Zahl, danach rasch grösser",
+      "scene": {
+        "now": "{{n}} Leute, Schwanken {{mm}} mm nach jeder Seite",
+        "push": "stösst gerade dorthin",
+        "along": "mit dem Schwanken",
+        "against": "dagegen"
+      },
+      "chart": {
+        "people": "Leute",
+        "sway": "Schwanken (mm)",
+        "time": "Zeit (min)",
+        "caption": "Oben die Zahl der Leute, gestrichelt die kritische Zahl des Modells, wo sie ins Bild passt. Unten, wie weit die Brücke nach jeder Seite schwingt.",
+        "remains": "bleibendes Schwanken (mm)",
+        "remains_caption": "So weit schwingt die Brücke im Modell bei einer grossen Menge am Ende: mit 0.75 % Dämpfung (ausgezogen) ab 149 Leuten, mit 1 % (gestrichelt) erst ab 198."
+      },
+      "play": {
+        "title": "Wie viele Leute trägt sie ruhig?",
+        "hint": "Stellen Sie die Zahl der Leute ein. Bis ein Schwanken gross ist, vergehen Minuten; «+1 Minute» rechnet eine davon voraus. Der Versuch beginnt mit 100 Leuten auf der ruhenden Brücke und lässt jede Minute zehn dazukommen, bis es 200 sind.",
+        "caption": "Das nördliche Feld der Brücke von oben, stark verkürzt; das Schwanken ist zehnfach vergrössert. Gestrichelt: so weit schwingt es gerade. Auf der Scheibe steht jeder Punkt für jemanden; oben ist, wer genau mit dem Schwanken stösst. Der Balken zeigt ihr Mittel und reicht zum Rand, wenn alle zugleich stossen.",
+        "people": "Leute auf der Brücke",
+        "people_hint": "Alle auf dem nördlichen Feld, 81 m lang.",
+        "test": "Versuch: jede Minute 10 mehr",
+        "minute": "+1 Minute",
+        "others": "Andere Leute",
+        "damping": "Dämpfung",
+        "damping_hint": "In Prozent jener Dämpfung, bei der die Brücke gar nicht mehr hin und her schwingt. Im Jahr 2000 mass man 0.6 bis 0.8 %.",
+        "spread": "Streuung der Schritttakte",
+        "spread_hint": "Wie weit die Takte der Leute um den Takt der Brücke streuen (Standardabweichung).",
+        "sway": "Schwanken jetzt, nach jeder Seite",
+        "shake": "Grösste Beschleunigung, in Tausendsteln der Fallbeschleunigung",
+        "together": "Gleichschritt (100 %: alle zugleich)",
+        "carried": "Leute, die so ein Schwanken mitnimmt",
+        "least": "Aufschaukeln im Modell ab … Leuten",
+        "steady": "Bleibendes Schwanken, grosse Menge",
+        "arup": "Grenze nach der Formel der Ingenieure",
+        "status": {
+          "quiet": "{{n}} Leute. Bei einer grossen Menge wächst das Schwanken in diesem Modell erst ab {{least}} von selbst. Der Zufall stösst die Brücke ein wenig an, viel wird daraus nicht.",
+          "calming": "{{n}} Leute, weniger als die {{least}}, ab denen das Schwanken in diesem Modell von selbst wächst. Bei einer grossen Menge klingt es jetzt ab.",
+          "growing": "{{n}} Leute: Ab {{least}} wächst das Schwanken in diesem Modell von selbst. Bei einer grossen Menge wird ein kleines in je {{min}} Minuten 2.7-mal so gross, und am Ende bleiben {{mm}} mm nach jeder Seite."
+        }
+      },
+      "sweet": {
+        "trick": "Schuld ist kein kräftiger Stoss, sondern eine Rechnung, die kippt. Die Dämpfung nimmt jedem Schwanken einen festen Anteil seiner Energie. Zugleich bringt das Schwanken die Leute dazu, ein wenig mit ihm zu stossen, und zwar umso mehr, je stärker es ist. Auch der Gewinn ist also ein fester Anteil, aber er wächst mit der Zahl der Leute. Solange der Verlust überwiegt, beruhigt sich die Brücke. Überwiegt der Gewinn, wird aus dem kleinsten Zufall ein grosses Schwanken.",
+        "cause": "Weshalb stossen die Leute mit? Lange hiess es: weil sie in Tritt fallen, und so rechnet auch das Modell dieser Seite. Neuere Arbeiten widersprechen. Wer auf schwankendem Boden das Gleichgewicht hält, stösst im Mittel schon mit, auch wenn jeder in seinem eigenen Takt geht. Der Gleichschritt wäre dann eine Folge und nicht die Ursache. Die Rechnung aus Verlust und Gewinn bleibt in beiden Fällen dieselbe.",
+        "cure": "Man wollte die Zahl der Leute nicht beschränken und erhöhte darum die Dämpfung; im Modell trägt die Brücke mit doppelter Dämpfung doppelt so viele. Geplant wurden Dämpfer für mehr als 20 % der kritischen Dämpfung. Rund zwanzig Monate nach der Schliessung wurde die Brücke wieder eröffnet. Auch ein Hochhaus lässt sich so beruhigen:"
+      },
+      "model": {
+        "intro": "Gerechnet wird das nördliche Feld der Brücke, so wie es im Jahr 2000 war, nach einem Modell, das Steven Strogatz und vier Kollegen 2005 veröffentlichten. Es hat zwei Teile: eine Brücke, die schwingen kann, und Leute, deren Schritt sich vom Schwanken verschieben lässt. Den zweiten Teil nennen die Autoren selbst viel vorläufiger als den ersten.",
+        "bridge": "Die Brücke schwingt als eine einzige Masse: links Trägheit, Dämpfung und die Kraft, die sie zurückholt, rechts die Summe aller seitlichen Stösse. Gehen die Leute durcheinander, heben sich die Stösse fast ganz auf.",
+        "numbers": "Das nördliche Feld wirkt wie 113 Tonnen, die 1.03-mal pro Sekunde schwingen, mit 0.75 % der kritischen Dämpfung. Jeder stösst abwechselnd mit höchstens 30 N nach links und nach rechts; so viel wiegen rund 3 kg.",
+        "walker": "Jeder hat seinen eigenen Takt. Das Schwanken beschleunigt oder bremst seinen Schritt so, dass sein Stoss in den Takt der Brücke rückt, umso stärker, je weiter sie schwingt. Die Leute achten nicht aufeinander; nur die Brücke verbindet sie.",
+        "fitted": "Den Wert C = 16 hat niemand gemessen. Die Autoren wählten ihn so, dass ihr Modell zu einem Versuch auf der Brücke passt. Dass die kritische Zahl nahe bei der beobachteten liegt, beweist also nichts.",
+        "critical": "Mehr Leute als diese kritische Zahl, und eine grosse Menge schaukelt die Brücke auf. Bei doppelter Dämpfung ist die Zahl doppelt so gross, und ebenso, wenn die Takte der Leute doppelt so weit streuen.",
+        "critical_numbers": "Für das nördliche Feld sind das 148; ab 149 Leuten wächst das Schwanken. In einem Versuch auf der Brücke geschah es bei etwa 165. Dort kamen laufend Leute dazu, schneller, als das Schwanken folgen konnte; das, schreiben die Autoren, lässt die kritische Zahl zu gross erscheinen.",
+        "balance": "Die Ingenieure von Arup kamen ohne Schritte aus. Sie bestimmten, wie stark jemand im Takt der Brücke mitstösst: mit rund 300 N für jeden Meter pro Sekunde, mit dem sie sich bewegt. Das wirkt wie eine Dämpfung mit umgekehrtem Vorzeichen.",
+        "arup": "So viele Leute, gleichmässig über das Feld verteilt, heben die Dämpfung gerade auf.",
+        "arup_numbers": "Mit den Zahlen des nördlichen Felds sind es 73, halb so viele wie im Modell der Schritte. Die Ingenieure nennen ihren Ansatz vorsichtig: In den Versuchen lag die wirkliche Zahl höher.",
+        "seen": "Gesehen hat man den Gleichschritt kaum. Im Modell nimmt die Brücke bei 200 Leuten am Ende neun von zehn mit; auf einer anderen Brücke, in Japan, schätzte man nach Videobildern höchstens ein Fünftel. Eine Arbeit von 2021 (Belykh und andere) geht die Beobachtungen an fast 30 Brücken durch und schliesst: Zuerst schwankt die Brücke, erst dann gehen allenfalls Leute im Takt.",
+        "metronomes": "Uhrwerke, die eine bewegliche Unterlage in denselben Takt bringt, zeigt"
+      },
+      "computed": {
+        "loop": "Brücke und Leute werden zusammen vorangerechnet, in Schritten von höchstens 0.04 Sekunden (Runge-Kutta, vierte Ordnung). Takt und erster Schritt jedes Einzelnen sind ausgelost, die Takte nach einer Glockenkurve um den Takt der Brücke.",
+        "steady": "Das Schwanken, das bei einer grossen Menge am Ende bleibt, erfüllt diese Gleichung. Rechts steht, wie gut die Leute die Brücke noch antreiben, wenn sie schon um A schwingt, verglichen mit einem winzigen Schwanken: umso weniger gut, je weiter. Bei 160 Leuten bleiben 31 mm, bei 200 sind es 66 mm.",
+        "growth": "Ein kleines Schwanken wird in der Zeit 1/λ 2.7-mal so gross. Knapp über der kritischen Zahl dauert das lange: bei 160 Leuten 4.6 Minuten, bei 200 noch 1.1 Minuten.",
+        "chance": "Eine ausgeloste Menge hält sich nicht genau daran. Die erste dieser Seite bleibt im Versuch bis 150 Leute unter 7 mm und schwankt am Ende, bei 200, um 5 cm; eine andere kommt in derselben Zeit nicht über 5 mm hinaus. Es hängt davon ab, wer dazukommt und wann.",
+        "left_out": "Weggelassen ist, dass Leute auf schwankendem Boden breiter gehen und stärker stossen; damit würde das Schwanken rascher wachsen. Weggelassen ist auch, dass sie stehen bleiben, wenn es zu viel wird. Bei sehr vielen Leuten geht das Modell zu weit: Mit 300 bleiben 119 mm, am Eröffnungstag sah man höchstens etwa 70 mm, im mittleren Feld und bei weit mehr Leuten. Es fehlen auch die übrigen Schwingungen und Felder der Brücke und der Ort, an dem jemand geht."
+      },
+      "symbols": {
+        "X": "Auslenkung der Brücke zur Seite",
+        "M": "Masse, mit der die Brücke schwingt",
+        "B": "Dämpfung der Brücke",
+        "K": "Steifigkeit der Brücke",
+        "G": "grösster seitlicher Stoss einer Person",
+        "N": "Zahl der Leute",
+        "Theta": "Stelle im Schritt der i-ten Person",
+        "Omegai": "eigener Takt der i-ten Person",
+        "C": "wie stark das Schwanken einen Schritt verschiebt, 16/(m·s)",
+        "A": "Schwanken nach jeder Seite",
+        "Psi": "Stelle in der Schwingung der Brücke",
+        "Nc": "kritische Zahl der Leute",
+        "zeta": "Dämpfung als Anteil der kritischen",
+        "P0": "Anteil der Leute je Taktbreite, beim Takt der Brücke",
+        "sigma": "Streuung der Takte (Standardabweichung)",
+        "NL": "Grenze für gleichmässig verteilte Leute",
+        "f": "Schwingungen der Brücke pro Sekunde",
+        "k": "Mitstossen einer Person je Geschwindigkeit der Brücke, 300 N·s/m",
+        "Omega0": "Takt der Brücke, 6.47 rad/s",
+        "Asteady": "bleibendes Schwanken nach jeder Seite",
+        "theta": "Stelle im Schritt, über die summiert wird",
+        "lambda": "Wachstum eines kleinen Schwankens",
+        "erfc": "Fläche unter dem Ausläufer der Glockenkurve (komplementäre Fehlerfunktion)"
+      }
+    },
+    "checks": {
+      "cases": {
+        "footbridge": {
+          "beat": {
+            "setting": "100 Leute, 0.75 % Dämpfung, Takte mit 0.1 Hz Streuung.",
+            "title": "Der Takt der Brücke",
+            "reads": "Steifigkeit durch Masse, daraus die Wurzel: 6.47 rad/s sind 1.03 Schwingungen pro Sekunde.",
+            "why": "Prüft Masse und Steifigkeit des nördlichen Felds. Ein Tausendstel ist erlaubt, weil die Quelle drei Ziffern nennt."
+          },
+          "critical": {
+            "setting": "149 Leute, 0.75 % Dämpfung, Takte mit 0.1 Hz Streuung.",
+            "title": "Die kritische Zahl: 148",
+            "reads": "Bis zu so vielen Leuten bleibt die Brücke unter einer grossen Menge ruhig.",
+            "why": "Prüft die Formel für die kritische Zahl am Wert, den die Autoren selbst nennen. Ein halbes Prozent ist erlaubt, weil sie ihn auf eine ganze Zahl runden; hier sind es 148.2."
+          },
+          "onset": {
+            "setting": "164 Leute, 0.75 % Dämpfung, Takte mit 0.1 Hz Streuung.",
+            "title": "Sechzehn zu viel: 200 Sekunden",
+            "reads": "So lange dauert es bei 164 Leuten, bis ein kleines Schwanken 2.7-mal so gross ist.",
+            "why": "Prüft, wie langsam das Schwanken knapp über der kritischen Zahl wächst. 5 % sind erlaubt: Die Faustformel der Quelle gilt genau an der kritischen Zahl und ist gerundet; die Seite rechnet 206 Sekunden."
+          },
+          "steady": {
+            "setting": "200 Leute, 0.75 % Dämpfung, Takte mit 0.1 Hz Streuung.",
+            "title": "Was bei 200 Leuten bleibt: 66 mm",
+            "reads": "Das bleibende Schwanken nach jeder Seite, aus derselben Gleichung auf einem anderen Weg gerechnet.",
+            "why": "Prüft, wie weit die Brücke im Modell am Ende schwingt. Ein Millionstel ist erlaubt; beide Wege summieren endlich viele Glieder.",
+            "step": "In die Gleichung der Quelle wird die Glockenkurve eingesetzt. Mit cos²θ = (1 + cos 2θ)/2 und sin²θ = (1 − cos 2θ)/2 wird das Integral zu zwei Bessel-Funktionen, und s folgt aus N_c/N = 0.741."
+          },
+          "arup": {
+            "setting": "100 Leute, 0.75 % Dämpfung, Takte mit 0.1 Hz Streuung.",
+            "title": "Die Grenze der Ingenieure: 73",
+            "reads": "So viele gleichmässig verteilte Leute heben die Dämpfung des nördlichen Felds auf.",
+            "why": "Prüft die zweite, unabhängige Formel, die nichts über Schritte annimmt.",
+            "step": "Die Formel und k = 300 N·s/m stehen bei Dallard und anderen; Masse, Takt und Dämpfung des nördlichen Felds kommen aus den Angaben von Strogatz und anderen."
+          },
+          "swing": {
+            "setting": "160 Leute, 0.75 % Dämpfung, Takte mit 0.1 Hz Streuung.",
+            "title": "20 mm Schwanken: rund 80 milli-g",
+            "reads": "Die grösste Beschleunigung einer Brücke, die 20 mm nach jeder Seite schwingt, in Tausendsteln der Fallbeschleunigung.",
+            "why": "Prüft die Umrechnung von Schwanken in Beschleunigung am grössten Wert des Versuchs, bevor man ihn abbrach. 10 % sind erlaubt, weil die Quelle auf 20 mm rundet: 80 milli-g wären 18.7 mm."
+          }
+        }
+      },
+      "symbols": {
+        "footbridge_Omega0": "Takt der Brücke, 6.47 rad/s",
+        "footbridge_K": "Steifigkeit der Brücke",
+        "footbridge_M": "Masse, mit der die Brücke schwingt",
+        "footbridge_Nc": "kritische Zahl der Leute",
+        "footbridge_zeta": "Dämpfung als Anteil der kritischen",
+        "footbridge_sigma": "Streuung der Takte (Standardabweichung)",
+        "footbridge_G": "grösster seitlicher Stoss einer Person",
+        "footbridge_C": "wie stark das Schwanken einen Schritt verschiebt, 16/(m·s)",
+        "footbridge_N": "Zahl der Leute",
+        "footbridge_A": "Schwanken nach jeder Seite",
+        "footbridge_NL": "Grenze für gleichmässig verteilte Leute",
+        "footbridge_f": "Schwingungen der Brücke pro Sekunde",
+        "footbridge_k": "Mitstossen einer Person je Geschwindigkeit der Brücke, 300 N·s/m",
+        "footbridge_T": "Zeit, in der das Schwanken 2.7-mal so gross wird",
+        "footbridge_s": "Mass für das Schwanken, (C·A/2σ)²",
+        "footbridge_I": "modifizierte Bessel-Funktionen, als Reihe summiert",
+        "footbridge_a": "grösste Beschleunigung der Brücke"
+      }
+    }
+  }
+}

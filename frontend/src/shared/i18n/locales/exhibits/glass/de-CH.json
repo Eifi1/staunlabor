@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "glass": {
+      "at": {
+        "table": "Auf einem Tisch stehen Weingläser, einige leer, andere verschieden hoch mit Wasser gefüllt. Befeuchten Sie einen Finger und fahren Sie langsam und gleichmässig auf dem Rand im Kreis: Das Glas beginnt zu singen.",
+        "rub": "Welches singt höher, das leere oder das volle? Schauen Sie dabei aufs Wasser: An vier Stellen kräuselt es sich, an vier Stellen dazwischen bleibt es ruhig, und das Muster wandert mit Ihrem Finger."
+      },
+      "view_side": "Das Weinglas von der Seite, mit dem Wasser darin; der Wasserspiegel lässt sich ziehen",
+      "view_top": "Der Rand des Glases von oben in seiner Schwingung mit vier Knoten, und die Wellen auf dem Wasser",
+      "play": {
+        "title": "Das Glas reiben",
+        "hint": "Reiben Sie den Rand und giessen Sie Wasser ein: Ziehen Sie den Wasserspiegel in der Zeichnung oder am Regler. Wie klingt das leere Glas, wie das volle?",
+        "fill": "Wasserstand",
+        "fill_hint": "Wie hoch das Wasser im Kelch steht, gemessen an seiner Höhe. Sie können auch den Wasserspiegel in der Zeichnung ziehen.",
+        "rub": "Am Rand reiben",
+        "rub_hint": "Ein nasser Finger kreist auf dem Rand, und das Glas singt.",
+        "sound_hint": "Spielt den Ton des Glases als reinen Sinuston, solange Sie reiben.",
+        "volume": "Lautstärke",
+        "caption": "Links das Glas von der Seite, massstäblich, mit dem Wasser darin. Rechts der Rand von oben, nicht massstäblich: gestrichelt in Ruhe, farbig in seiner Schwingung, stark vergrössert und verlangsamt; die Striche sind die vier Knoten, der Punkt ist der Finger. Auf dem Wasser die Wellen, wo der Rand schwingt.",
+        "tone": "Ton jetzt",
+        "empty": "Ton leer",
+        "level": "Wasserstand",
+        "verdict": "Das volle Glas singt tiefer: {{full}} Hz statt {{empty}} Hz, {{cents}} Cent tiefer als leer. Eine Oktave sind 1200 Cent.",
+        "cents": "Tiefer als leer",
+        "half": "Halb voll",
+        "full": "Voll"
+      },
+      "chart": {
+        "tone": "Ton",
+        "fill": "Wasserstand",
+        "here": "Sie sind hier",
+        "caption": "Der Ton des Glases über dem Wasserstand: Erst sinkt er kaum, dann immer schneller. Die Linie steht bei Ihrem Wasserstand."
+      },
+      "change": {
+        "title": "Das Glas ändern",
+        "hint": "Ein anderes Glas, eine andere Flüssigkeit.",
+        "radius": "Radius des Rands",
+        "radius_hint": "Ein weiteres Glas singt tiefer, etwa mit 1/R². Die Wand bleibt höchstens ein Achtel des Radius dick, der Kelch mindestens so hoch wie der Radius.",
+        "wall": "Wandstärke",
+        "wall_hint": "Eine dickere Wand singt höher, im Verhältnis zu ihrer Dicke, und mit Wasser sinkt ihr Ton weniger.",
+        "height": "Höhe des Kelchs",
+        "height_hint": "Vom Boden bis zum Rand. Ein niedriger Kelch ist unten steifer und singt höher.",
+        "liquid": "Dichte der Flüssigkeit",
+        "liquid_hint": "Wasser hat 1000 kg/m³, Isopropanol 790 kg/m³. Je dichter die Flüssigkeit, desto tiefer singt das volle Glas.",
+        "ring": "Freier Ring",
+        "empty": "Leer",
+        "full": "Voll",
+        "full_cents": "Voll, tiefer als leer"
+      },
+      "model": {
+        "intro": "Der Finger gleitet nicht gleichmässig: Er haftet, rutscht, haftet wieder, und jedes Mal stösst er den Rand ein wenig an. Der Rand antwortet in seiner tiefsten Biegeschwingung: Von oben gesehen wird der Kreis zur Ellipse, die einmal so und einmal quer liegt. Vier Stellen schwingen ein und aus, vier dazwischen bleiben stehen, die Knoten; einer liegt beim Finger, und das Muster wandert mit ihm um das Glas.",
+        "ring": "Ein dünner Ring vom Radius R mit der Wandstärke a, in seiner n-ten Biegeschwingung. Bei n = 2, mit vier Knoten, ist der Faktor 6/√5 = 2.683. Ein Ring wie der Rand des Glases der Seite – 3.5 cm Radius, 1.2 mm Wand, Kalk-Natron-Glas mit 72 GPa und 2520 kg/m³ – schwingt 645.5-mal in der Sekunde.",
+        "shell": "Ein Glas ist aber kein freier Ring, sondern eine Schale, unten am Stiel festgehalten. French nahm den Kelch als Zylinder, am Boden eingespannt; das macht ihn ein wenig steifer.",
+        "empty": "Der Ton des leeren Kelchs, eines Zylinders der Höhe H, nach French. Für das Glas der Seite, 9 cm hoch, gibt die Formel 655.3 Hz, 1.5 % mehr als der freie Ring. Es ist eine Schätzung aus den Massen des Glases, kein gemessenes Glas.",
+        "water": "Und mit Wasser? Das Wasser macht den Rand nicht steifer. Es muss aber mitschwingen, wo die Wand es hin und her schiebt: Dieselbe Feder trägt mehr Masse, der Ton sinkt. Die Wand schwingt am Rand am weitesten und unten fast gar nicht.",
+        "loaded": "So sinkt der Ton mit dem Wasserstand h (French). Voll bis zum Rand singt das Glas der Seite mit 332.1 Hz statt 655.3 Hz, 1177 Cent tiefer: 23 Cent weniger als eine Oktave. Halb voll sind es 603.0 Hz, nur 144 Cent tiefer, denn (1/2)⁴ ist ein Sechzehntel.",
+        "finger": "Wie schnell und wie fest der Finger reibt, macht das Glas lauter oder leiser, aber nicht höher oder tiefer: Die Tonhöhe ist die des Rands, der Finger stösst ihn nur an. Mehr rechnet die Seite über den Finger nicht."
+      },
+      "symbols": {
+        "omega": "Kreisfrequenz der n-ten Biegeschwingung",
+        "n": "Zahl der Wellen rund um den Rand",
+        "e": "Elastizitätsmodul des Glases",
+        "i": "Flächenträgheitsmoment des Wandquerschnitts",
+        "a_cross": "Querschnittsfläche der Wand",
+        "rho_g": "Dichte des Glases",
+        "r": "Radius des Rands",
+        "a": "Wandstärke am Rand",
+        "f0": "Ton des leeren Glases",
+        "h_bowl": "Höhe des Kelchs, vom Boden bis zum Rand",
+        "f": "Ton des gefüllten Glases",
+        "alpha": "Kopplung von Rand und Flüssigkeit, nach French",
+        "rho_l": "Dichte der Flüssigkeit",
+        "h": "Wasserstand im Kelch, vom Boden aus",
+        "omega_f": "Kreisfrequenz des Tons",
+        "u": "Biegeenergie des Rands bei einem bestimmten Ausschlag",
+        "k": "Bewegungsenergie der Wand, geteilt durch ω²",
+        "w_h": "Bewegungsenergie des mitschwingenden Wassers, geteilt durch ω²",
+        "w": "Ausschlag des Rands nach innen und aussen",
+        "theta": "Winkel rund um den Rand",
+        "phi": "Winkel des Fingers",
+        "amp": "Grösster Ausschlag",
+        "t": "Zeit"
+      },
+      "computed": {
+        "system": "Die Seite braucht keine Zeitschleife: Der Ton ist eine geschlossene Formel. Gerechnet wird in Ihrem Browser, mit denselben Formeln wie im Rechenkern der Seite. Dahinter steht ein Schwinger wie ein Gewicht an einer Feder.",
+        "oscillator": "In jeder Schwingung wechselt die Energie zwischen Biegen und Bewegen (Jundt und andere, 2006). Die Biegeenergie U hängt nur vom Glas ab; das Wasser bewegt sich mit und vergrössert die bewegte Masse. Wie bei einem Gewicht an einer Feder, ω² = k/m: mehr Masse, tieferer Ton. French schätzt den Anteil des Wassers mit der vierten Potenz des Wasserstands.",
+        "swing": "Die Schwingung des Rands bei n = 2: Vier Stellen schwingen am weitesten, abwechselnd nach innen und aussen; dazwischen liegen vier Knoten, π/2 auseinander, einer beim Finger. Mit dem Finger wandert das ganze Muster um das Glas.",
+        "drawing": "Ein Rand, der Hunderte Male in der Sekunde schwingt und dabei nur Mikrometer weit ausschlägt, lässt sich so nicht zeigen. Die Zeichnung von oben zeigt die Schwingung darum stark vergrössert und verlangsamt, wie eine Stroboskoplampe knapp neben dem Ton sie zeigt; wie schnell sie anschwillt und abklingt, ist gezeichnet, nicht gerechnet. Die Wellen auf dem Wasser sind umso stärker gezeichnet, je höher das Wasser steht, wo die Wand weiter schwingt. Die Zeichnung von der Seite ist massstäblich.",
+        "left_out": "Weggelassen: die wahre Form des Kelchs und seine Wand, die unten dicker ist (French rechnet mit einem Zylinder gleicher Wandstärke); Jundt und andere fanden für ihr Glas eine höhere Potenz als 4 besser passend – sie hängt von der Form ab; der Zug der Flüssigkeit an der Form der Schwingung, der bei sehr dichten Flüssigkeiten zählt; der Stiel; der Finger, ausser dass er den Rand anstösst; ein Glas, das nicht ganz rund ist und darum zwei eng benachbarte Töne hat; die Luft."
+      },
+      "sweet": {
+        "trick": "Der Trick: Es zählt fast nur das Wasser nahe am Rand. Die Wand schwingt oben weit und unten kaum, und Wasser am Boden muss kaum mitschwingen. Darum wächst der Anteil des Wassers mit der vierten Potenz des Wasserstands.",
+        "numbers": "Halb voll hat das Glas erst ein Sechzehntel des Zusatzes, 6.25 %, und singt nur 144 Cent tiefer, knapp anderthalb Halbtöne; ein Viertel voll sind es 10 Cent, kaum zu hören. Eine Quarte tiefer singt das Glas der Seite erst bei 72 %: Das letzte Viertel macht das meiste.",
+        "sources": "Die Formeln sind die von A. P. French (1983), wie Terwagne und Bush (2011) sie wiedergeben. Jundt und andere (2006) massen ein Glas mit drei Flüssigkeiten: Je dichter die Flüssigkeit, desto tiefer der Ton, im Verhältnis ihrer Dichten. Die Gläser einer Glasharfe werden mit Wasser um eine Quarte oder mehr tiefer gestimmt."
+      },
+      "trick": {
+        "share": "Anteil am Zusatz des vollen Glases",
+        "fill": "Wasserstand, gemessen an der Höhe des Kelchs",
+        "caption": "Wie viel des Zusatzes, den das volle Glas hat, das Wasser schon bringt, über dem Wasserstand: (h/H)⁴. Gestrichelt: halb voll, ein Sechzehntel."
+      }
+    },
+    "checks": {
+      "cases": {
+        "glass": {
+          "ring": {
+            "title": "Der freie Ring",
+            "setting": "Das Glas der Seite, leer: Rand mit 3.5 cm Radius, Wand 1.2 mm, Kalk-Natron-Glas.",
+            "reads": "Die Formel für die Biegeschwingungen eines dünnen Zylinders mit n Wellen rund um den Rand und m Knotenkreisen. Ohne Knotenkreis, m = 0, ist es die Formel des dünnen Rings; bei n = 2 steht darin der Faktor 3/√(5/4) = 6/√5.",
+            "why": "Prüft die tiefste Biegeschwingung des Rands, mit der die Seite rechnet: 645.52 Hz, genau wie die Formel der Quelle. Der Faktor 6/√5 gehört zu den vier Knoten."
+          },
+          "empty": {
+            "title": "Das leere Glas",
+            "setting": "Das Glas der Seite, leer: 3.5 cm Radius, 1.2 mm Wand, ein 9 cm hoher Kelch.",
+            "reads": "French nimmt den Kelch als Zylinder, unten eingespannt, der am Rand am weitesten schwingt; aus Bewegungs- und Biegeenergie folgt sein Ton.",
+            "why": "Prüft den Ton des leeren Glases, von dem alles ausgeht: 655.28 Hz, 1.5 % über dem freien Ring. Gemessene Gläser singen ähnlich: Bei Arane und anderen sangen die leeren Gläser mit 700 Hz."
+          },
+          "full": {
+            "title": "Voll bis zum Rand",
+            "setting": "Das Glas der Seite mit Wasser bis zum Rand.",
+            "reads": "Frenchs Formel für den gefüllten Kelch: Das Wasser nahe am Rand muss mitschwingen, mit der vierten Potenz des Wasserstands; α ≈ 1.25.",
+            "why": "Prüft den grössten Schritt nach unten: 332.09 Hz statt 655.28 Hz, knapp eine Oktave tiefer."
+          },
+          "half": {
+            "title": "Halb voll",
+            "setting": "Das Glas der Seite, halb voll Wasser.",
+            "reads": "Dieselbe Formel bei H = H₀/2: (1/2)⁴ = 1/16 des Zusatzes, den das volle Glas hat.",
+            "why": "Prüft die vierte Potenz: Halb voll singt das Glas mit 603.02 Hz, nur 144 Cent tiefer als leer, mit einem Sechzehntel des vollen Zusatzes."
+          },
+          "nodes": {
+            "title": "Vier Knoten",
+            "setting": "Das Glas der Seite, halb voll, der Finger am Rand.",
+            "reads": "Die Grundschwingung (2,0) des Gefässes hat 4 Knoten und 4 Bäuche: zwei ganze Wellen rund um den Rand. Das Muster wandert mit dem Finger.",
+            "why": "Prüft das Bild von oben: Die Seite liest die Schwingung des Rands an 3600 Stellen rundherum und findet vier Vorzeichenwechsel, vier Knoten. Wo der Rand schwingt, kräuselt sich das Wasser."
+          },
+          "liquids": {
+            "title": "Isopropanol statt Wasser",
+            "setting": "Das Glas der Seite, voll Isopropanol, 790 kg/m³.",
+            "reads": "Jundt und andere massen ein Glas mit drei Flüssigkeiten und fanden die Kopplung α für Dichlormethan, Wasser und Isopropanol im Verhältnis 1 : 0.80 : 0.59, nahe ihren Dichten, 1 : 0.75 : 0.60.",
+            "why": "Prüft gegen eine Messung, dass die Flüssigkeit mit ihrer Dichte zählt: Gemessen stehen Isopropanol und Wasser im Verhältnis 0.7375, im Modell wie ihre Dichten, 0.79 – 7.1 % auseinander. Eine Messung, keine Formel: Darum lässt der Fall 10 % zu."
+          }
+        }
+      },
+      "symbols": {
+        "glass_fnm": "Ton mit n Wellen rund um den Rand und m Knotenkreisen",
+        "glass_n": "Zahl der Wellen rund um den Rand",
+        "glass_m": "Zahl der Knotenkreise",
+        "glass_Y": "Elastizitätsmodul des Glases",
+        "glass_rho_s": "Dichte des Glases",
+        "glass_a": "Wandstärke am Rand",
+        "glass_R": "Radius des Rands",
+        "glass_H0": "Höhe des Kelchs",
+        "glass_f0": "Ton des leeren Glases",
+        "glass_fH": "Ton des Glases mit dem Wasserstand H",
+        "glass_alpha": "Kopplung von Rand und Flüssigkeit",
+        "glass_rho_l": "Dichte der Flüssigkeit",
+        "glass_H": "Wasserstand im Kelch",
+        "glass_nodes": "Zahl der Knoten",
+        "glass_antinodes": "Zahl der Bäuche",
+        "glass_alpha_fit": "Gemessene Kopplung für Isopropanol und für Wasser",
+        "glass_f0_fH": "Ton leer und voll",
+        "glass_rho_liquids": "Dichte von Isopropanol und von Wasser"
+      }
+    }
+  }
+}

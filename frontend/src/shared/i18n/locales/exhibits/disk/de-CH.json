@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "disk": {
+      "at": {
+        "spin": "Eine schwere Scheibe oder ein Ring aus Stahl wird auf einer glatten, leicht gewölbten Unterlage angedreht. Sie rollt auf ihrem Rand im Kreis herum, neigt sich immer flacher, und ihr Surren wird höher und höher.",
+        "end": "Dann ist es von einem Augenblick auf den anderen still, und sie liegt flach. Schauen Sie von oben auf eine Marke auf der Scheibe: Sie dreht sich kaum, während der Berührpunkt immer schneller herumläuft."
+      },
+      "side_view": "Die Scheibe von der Seite, leicht von oben, auf ihrer Platte",
+      "top_view": "Die Scheibe von oben, mit dem Kreis, auf dem ihr Berührpunkt umläuft, und einer Marke auf ihr",
+      "play": {
+        "title": "Die Scheibe auf der Platte",
+        "hint": "Drehen Sie die Scheibe an. Im Zeitraffer sehen Sie den ganzen Lauf, in Echtzeit und in Zeitlupe das Ende. Neigung und Grösse stellen Sie darunter ein.",
+        "start": "Andrehen",
+        "last": "Die letzten 10 s",
+        "caption": "Links von der Seite, rechts von oben. Der Punkt ist der Berührpunkt, der Strich eine Marke auf der Scheibe. Läuft er zu schnell fürs Auge, zeigt das Bild seinen Weg in einer Sechzigstelsekunde.",
+        "ready": "Die Scheibe steht {{tilt}}° geneigt bereit. Drehen Sie sie an.",
+        "rolling": "Sie rollt: noch {{left}} s bis zum Stillstand.",
+        "still": "Still. Nach {{time}} s liegt die Scheibe flach.",
+        "verdict": "Höher, immer höher: Je flacher die Scheibe liegt, desto schneller läuft ihr Berührpunkt um. Ihr Surren stieg von {{start}} Hz auf {{end}} Hz, dann lag sie nach {{time}} s still."
+      },
+      "figures": {
+        "time": "Seit dem Andrehen",
+        "left": "Bis zum Stillstand",
+        "tilt": "Neigung",
+        "whirr": "Surren, f = Ω/2π",
+        "face": "Marke auf der Scheibe",
+        "per_minute": "U/min",
+        "energy": "Energie",
+        "mass": "Masse",
+        "stop": "Bis zum Stillstand",
+        "start_hz": "Surren am Anfang",
+        "end_hz": "Surren am Ende",
+        "lift": "Abheben vor dem Ende",
+        "turns": "Umläufe des Berührpunkts"
+      },
+      "change": {
+        "title": "Die Scheibe ändern",
+        "hint": "Neigen Sie die Scheibe zum Start mehr oder weniger, und machen Sie sie grösser oder kleiner. Die Zeit bis zum Stillstand wächst mit der dritten Potenz der Neigung.",
+        "tilt": "Neigung zum Start",
+        "tilt_hint": "Moffatts Rechnung gilt für flache Neigungen. Bei 15° läuft der Berührpunkt in Wirklichkeit 0.6 % schneller, als sie sagt.",
+        "radius": "Radius der Scheibe",
+        "radius_hint": "Die Scheibe des Spielzeugs hat 3.75 cm und wiegt 400 g. Grösser oder kleiner ist es dieselbe Scheibe, vergrössert: Ihre Masse wächst mit der dritten Potenz des Radius."
+      },
+      "chart": {
+        "hint": "Die Frequenz des Surrens über die Zeit seit dem Andrehen. Lange steigt sie kaum, dann in den letzten Sekunden steil.",
+        "whirr": "Surren",
+        "hz": "Frequenz f",
+        "time": "Zeit",
+        "now": "jetzt"
+      },
+      "trick_chart": {
+        "hint": "Neigung und Surren über der Zeit, die bis zum Stillstand bleibt, beide Achsen logarithmisch. So werden beide zu Geraden: Die Neigung fällt mit der dritten Wurzel der Restzeit, das Surren steigt mit ihrer sechsten Wurzel im Nenner. Gestrichelt: das Surren.",
+        "tilt": "Neigung",
+        "hz": "Surren",
+        "left": "Zeit bis zum Stillstand"
+      },
+      "model": {
+        "intro": "Gerechnet wird eine dünne, gleichmässig schwere Scheibe mit dem Radius a und der Masse M, die ohne zu rutschen auf einer ebenen Platte rollt, um den Winkel α gegen sie geneigt. Ihre Mitte bleibt an ihrem Ort; nur der Berührpunkt läuft im Kreis herum, mit der Rate Ω. So rechnen McDonald und McDonald (2000) und Moffatt (2000).",
+        "steady": "So schnell muss der Berührpunkt umlaufen, damit die Schwerkraft die Scheibe nicht umkippt, sondern nur ihren Drehimpuls herumführt, wie beim Kreisel: je flacher, desto schneller. Das gilt für kleine Neigungen; genau ist Ω²·sin α = 4g/a, bei 10° 0.25 % schneller.",
+        "face": "Die Scheibe selbst dreht sich dagegen kaum: Bei jedem Umlauf rollt ihr Rand fast eine ganze Runde ab, und es bleibt nur der kleine Unterschied. Mit ihr dreht sich eine Marke auf ihr.",
+        "energy": "Die Energie: die Höhe der Mitte, a·α über dem Liegen, und die Drehung um die Linie von der Mitte zum Berührpunkt. Mit Ω von oben ist die Bewegung halb so viel wie die Höhe. Alles hängt nur an α: Weniger Energie heisst flacher, und flacher heisst schneller.",
+        "air": "Wohin die Energie geht, rechnet Moffatt (2000) so: in die Luft im flachen Keil unter der Scheibe, die bei jedem Umlauf hinaus- und wieder hineingedrückt wird. Je enger der Keil, desto mehr kostet das.",
+        "law": "Geht die Energie mit Φ verloren, wird die Scheibe flacher: Die dritte Potenz der Neigung fällt gleichmässig mit der Zeit. Bei t₀ ist sie null – nach einer endlichen Zeit.",
+        "whirr": "Damit wächst das Surren über alle Grenzen, je näher t₀ rückt, mit der sechsten Wurzel der Restzeit im Nenner: Die Energie geht gegen null, die Frequenz gegen unendlich.",
+        "lift": "Kurz vor dem Ende fällt die Mitte der Scheibe immer schneller. Müsste sie schneller fallen als frei, verliert die Scheibe die Platte: τ vor t₀ endet die Rechnung, und die Scheibe fällt flach.",
+        "ring": "Gerechnet wird eine volle Scheibe. Unter einem Ring gibt es kaum einen Luftkeil. Dass ein Ring seine Energie trotzdem ebenso schnell verliert, ist einer der Hinweise, dass die Luft nicht die ganze Geschichte ist (siehe «Der Trick»)."
+      },
+      "symbols": {
+        "Omega": "wie schnell der Berührpunkt umläuft",
+        "g": "Erdbeschleunigung",
+        "a": "Radius der Scheibe",
+        "alpha": "Neigung der Scheibe gegen die Platte",
+        "OmegaM": "wie schnell sich die Scheibe selbst, und eine Marke auf ihr, um die Senkrechte dreht",
+        "E": "Energie der rollenden Scheibe, gegenüber der flach liegenden",
+        "M": "Masse der Scheibe",
+        "Phi": "Leistung, die die Luft unter der Scheibe aufnimmt",
+        "mu": "Zähigkeit der Luft",
+        "alpha0": "Neigung zum Start",
+        "t": "Zeit seit dem Andrehen",
+        "t0": "Zeit bis zum Stillstand",
+        "A": "Vorfaktor der Neigung, aus der Zähigkeit der Luft",
+        "tau": "wie lange vor t₀ die Scheibe abhebt",
+        "phi": "wie weit der Berührpunkt seit dem Andrehen umgelaufen ist",
+        "Omega0": "Rate des Berührpunkts beim Andrehen"
+      },
+      "sweet": {
+        "energy": "Warum das Surren steigt, statt zu sinken, sagt die Energie. Die rollende Scheibe hat nur so viel davon, wie sie geneigt ist: {{energy}} mJ bei {{tilt}}°, zwei Drittel in der Höhe ihrer Mitte, ein Drittel in der Bewegung. Verliert sie Energie, wird sie flacher, und je flacher sie liegt, desto schneller muss ihr Berührpunkt umlaufen: bei einem Viertel der Neigung doppelt so schnell.",
+        "air": "Die Energie nimmt ihr nach Moffatt die Luft im Keil unter der Scheibe. Je enger der Keil, desto zäher fliesst sie: Die dritte Potenz der Neigung fällt gleichmässig, und so liegt die Scheibe nach endlicher Zeit flach, hier nach {{stop}} s. Eine Sekunde vorher steht sie noch {{second_tilt}}° schräg und surrt mit {{second_hz}} Hz.",
+        "end": "Unendlich schnell wird sie trotzdem nicht: {{lift}} ms vor dem Ende müsste die Platte die Scheibe nach unten ziehen, damit sie der Rechnung folgt. Dort hebt sie ab und fällt flach, bei {{end_hz}} Hz und {{end_tilt}}°. Bis dahin ist der Berührpunkt rund {{turns}}-mal umgelaufen, die Marke auf der Scheibe nur {{face}}-mal.",
+        "measured": "Das ist Moffatts Rechnung. Gemessen wurde anderes. Im Vakuum dreht sich eine Scheibe kaum länger (van den Engh und Kollegen, 2000), und ein Ring statt einer Scheibe verliert seine Energie ebenso schnell (Petrie und Kollegen, 2002): Den grössten Teil nimmt die Rollreibung am Berührpunkt. Die Neigung fällt darum anders, als Moffatt rechnet, und das Ende kommt früher, als die Luft allein es geben würde. Erst in den letzten Sekunden bremst die Luft am stärksten, und auch dann in einer dünnen Schicht an der Scheibe statt im ganzen Keil (Thorne und Kollegen, 2026).",
+        "time": "Die Luft allein liesse die Scheibe des Spielzeugs aus 10° Neigung 496 s rollen, mehr als dreimal so lange, wie echte sich drehen: bis zu 150 s (Thorne und Kollegen, 2026)."
+      },
+      "computed": {
+        "system": "Hier wird keine Gleichung Schritt für Schritt gelöst: Die Energiebilanz dE/dt = −Φ lässt sich geschlossen lösen. Für jedes Bild rechnet die Seite aus der Zeit die Neigung, das Surren und die Energie direkt aus.",
+        "angle": "Wie weit der Berührpunkt seit dem Andrehen umgelaufen ist: Ω über die Zeit summiert, ebenfalls geschlossen. Dorthin zeichnet die Seite ihn, und die Marke ebenso, mit Ω·α²/2.",
+        "drawing": "Läuft der Berührpunkt zu schnell für 60 Bilder in der Sekunde, zeichnet die Seite den Bogen, den er in einer Sechzigstelsekunde zurücklegt, und die Scheibe in mehreren Lagen übereinander, so wie das Auge sie sieht. Die Scheibe ist mit einem Zehntel ihres Radius Dicke gezeichnet; die Rechnung nimmt sie dünn.",
+        "data": "Die Scheibe ist die des Spielzeugs, 3.75 cm Radius und 400 g, wie Bildsten sie nach Moffatts Abbildung angibt. Grössere und kleinere sind dieselbe Scheibe, vergrössert, ihre Masse mit der dritten Potenz des Radius. Die Luft hat 20 °C, ihre Zähigkeit μ = 1.82·10⁻⁵ Pa·s.",
+        "check": "Die Tests der Seite halten die Rechnung an die Formeln der Quellen: das Surren an Ω² = 4g/(aα), die Energie an (3/2)·M·g·a·α, die Exponenten 1/3 und −1/6 auf 10⁻⁹ genau, t₀ an Moffatts Formel, und das Abheben an τ, aus der gerechneten Neigung allein abgelesen. Gerechnet wird in Ihrem Browser, mit denselben Formeln wie im Rechenkern der Seite.",
+        "left_out": "Weggelassen: alles ausser Moffatts Luft. Die Rollreibung und das Rutschen am Berührpunkt, die dünne Schicht, in der die Luft bei weiterem Spalt strömt (Bildsten 2002), die Dicke der Scheibe und ihr gerundeter Rand, die gewölbte Unterlage (hier eben), das Andrehen aus dem Stand und das Taumeln um die gleichmässige Bewegung. Gemessen wird darum anderes; was, steht unter «Der Trick»."
+      }
+    },
+    "checks": {
+      "cases": {
+        "disk": {
+          "steady": {
+            "title": "Das Surren am Anfang",
+            "setting": "Die Scheibe des Spielzeugs, 3.75 cm Radius und 400 g, zum Start 10° geneigt.",
+            "reads": "Für kleine Neigungen läuft der Berührpunkt einer gleichmässigen Scheibe mit Ω² = 4g/(aα) um. Genau gilt Ω²·sin α = 4g/a; bei 10° ist das 0.25 % schneller.",
+            "why": "Prüft die gleichmässige Bewegung, auf der alles Weitere steht: die Frequenz, mit der die Seite das Surren beginnen lässt, 12.32 Hz."
+          },
+          "energy": {
+            "title": "Zwei Drittel Höhe, ein Drittel Bewegung",
+            "setting": "Wie oben.",
+            "reads": "Die Energie der rollenden Scheibe ist E = 3·M·g·a·α/2: M·g·a·α in der Höhe ihrer Mitte, die Hälfte davon in der Bewegung. Ein Drittel ist also Bewegung.",
+            "why": "Prüft, dass die Seite die Bewegung aus dem Surren richtig dazuzählt: 38.51 mJ zum Start."
+          },
+          "tilt_law": {
+            "title": "Die Neigung fällt mit der dritten Wurzel",
+            "setting": "Wie oben; die Neigung 10 s und 10 ms vor dem Stillstand.",
+            "reads": "Nimmt die Luft im Spalt die Energie mit Φ = πμga²/α², fällt die Neigung wie α = A·(t₀ − t)^(1/3), mit A = (2πμa/M)^(1/3).",
+            "why": "Prüft den Exponenten, mit dem die Seite die Neigung fallen lässt: die Steigung von ln α über ln(t₀ − t), 1/3 auf 10⁻⁹ genau."
+          },
+          "whirr_law": {
+            "title": "Das Surren steigt ohne Grenze",
+            "setting": "Wie oben; das Surren 10 s und 10 ms vor dem Stillstand.",
+            "reads": "Mit Ω² ∝ 1/α wird aus dem Exponenten 1/3 der Neigung −1/6 für das Surren: Ω ∼ (t₀ − t)^(−1/6).",
+            "why": "Prüft, dass das Surren gegen das Ende hin über alle Grenzen steigt, genau so steil, wie Moffatt rechnet: −1/6 auf 10⁻⁹ genau."
+          },
+          "stop": {
+            "title": "Nach einer Minute flach",
+            "setting": "Die Scheibe des Spielzeugs, zum Start 5° geneigt; die Luft bei 20 °C, 1.82·10⁻⁵ Pa·s.",
+            "reads": "Die ganze Zeit vom Andrehen bis zum Liegen ist t₀ = α₀³·M/(2πμa), α₀ im Bogenmass; die Zähigkeit der Luft aus der Formel η = 2.791·10⁻⁷·T^0.7355 bei 293.15 K.",
+            "why": "Prüft die Zeit bis zum Stillstand, die die Seite angibt: 62.0 s, aus der Zähigkeit der Luft allein."
+          },
+          "lift_off": {
+            "title": "Wo die Rechnung endet",
+            "setting": "Die Scheibe des Spielzeugs auf 2.5 cm Radius verkleinert, 118.5 g, zum Start 10° geneigt.",
+            "reads": "Die Rechnung endet, wo die Mitte schneller fallen müsste als frei, |a·α̈| = g: τ vor t₀. Moffatt rechnete, dass die Scheibe dort etwa hundertmal in der Sekunde umläuft.",
+            "why": "Prüft, wann die Seite die Scheibe abheben lässt: 1.344 ms vor dem Ende, wo die zweite Ableitung der gerechneten Neigung allein g erreicht. Diese Scheibe läuft dort 112-mal in der Sekunde um."
+          }
+        }
+      },
+      "symbols": {
+        "disk_Omega": "wie schnell der Berührpunkt umläuft",
+        "disk_a": "Radius der Scheibe",
+        "disk_alpha": "Neigung der Scheibe gegen die Platte",
+        "disk_f": "Frequenz des Surrens",
+        "disk_E": "Energie der rollenden Scheibe",
+        "disk_M": "Masse der Scheibe",
+        "disk_A": "Vorfaktor der Neigung",
+        "disk_t0": "Zeitpunkt, an dem die Scheibe flach liegt",
+        "disk_t": "Zeit seit dem Andrehen",
+        "disk_mu": "Zähigkeit der Luft",
+        "disk_alpha0": "Neigung zum Start",
+        "disk_T": "Temperatur der Luft",
+        "disk_tau": "wie lange vor t₀ die Rechnung endet",
+        "disk_alpha_dd": "wie schnell die Neigung immer schneller fällt, ihre zweite Ableitung"
+      }
+    }
+  }
+}

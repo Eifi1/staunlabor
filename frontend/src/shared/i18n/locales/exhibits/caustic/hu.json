@@ -1,0 +1,148 @@
+{
+  "experiments": {
+    "caustic": {
+      "at": {
+        "cup": "Egy csésze kávé áll a napon, vagy egy gyűrű fekszik az asztalon egy lámpa alatt. Belül, a kávén vagy az asztalon, fényes görbe jelenik meg: két ív, amely éles csúcsban találkozik.",
+        "heart": "A csúcs mindig a fénnyel ellentétes irányba mutat. Ha elforgatja a csészét, a görbe a helyén marad; ha egy lámpával körbejárja, a görbe vele fordul.",
+        "lamp": "Ha a lámpát egészen a peremhez tartja, a görbe kerekebb lesz, és a csúcsa közelebb kerül a középponthoz: igazi szívforma, a kardioid."
+      },
+      "cup_view": "A csésze felülről: a beeső fény és a fényes görbe a kávén",
+      "play": {
+        "title": "Fény a csészébe",
+        "hint": "Húzza a napot vagy a lámpát a csésze körül, és adjon a fénynek több sugarat, amíg a fényes görbe ki nem rajzolódik.",
+        "light": "Fény",
+        "lights": {
+          "sun": "Nap",
+          "lamp": "Lámpa"
+        },
+        "reflections": "Visszaverődések a falon",
+        "reflections_value": {
+          "1": "Egy",
+          "2": "Kettő"
+        },
+        "rays": "Sugarak",
+        "rays_hint": "Hány sugárral rajzoljuk a fényt, mindegyik ugyanannyi fényt visz: kevés sugárnál mindegyik látszik, soknál csak az, hol halmozódnak.",
+        "direction": "A fény iránya",
+        "direction_hint": "A fény iránya a csésze közepéről nézve: 0° jobbról, 90° a kép felső széle felől.",
+        "curve": "Görbe mutatása",
+        "curve_hint": "Szaggatottan megrajzolja a kiszámított görbét, amelyet a sugarak érintenek, és jelöli, hol találkoznak a középső sugarak.",
+        "sun": "Nap",
+        "lamp": "Lámpa",
+        "far": "{{distance}} R távolságban",
+        "caption": "A csésze felülről, sugara R. Világos, ahol sok sugár keresztezi egymást. Húzza a napot vagy a lámpát.",
+        "status": "A középső sugarak a középponttól {{meet}} R-re találkoznak, a fénnyel ellentétes oldalon: a szív csúcsa.",
+        "status_second": "A második visszaverődés után újra találkoznak, a középponttól {{meet}} R-re, a fény felőli oldalon."
+      },
+      "figures": {
+        "meet": "Csúcs a középponttól",
+        "length": "A görbe hossza",
+        "meet_second": "Második csúcs a középponttól",
+        "length_second": "A második görbe hossza"
+      },
+      "change": {
+        "title": "A lámpa eltávolítása",
+        "hint": "Vigye a lámpát a peremtől egyre távolabb: a fénye egyre jobban hasonlít a napéhoz.",
+        "distance": "A lámpa távolsága a középponttól",
+        "distance_hint": "A csésze R sugarában: 1 a peremen van. Ha mozgatja, a fény a lámpára vált.",
+        "chart_hint": "Hol találkoznak a középső sugarak, a lámpa távolságának függvényében: a peremen álló lámpánál R/3-tól a nap R/2 értéke felé.",
+        "chart": {
+          "lamp": "Lámpa",
+          "sun": "Nap",
+          "meet": "Csúcs, a középponttól",
+          "distance": "A lámpa távolsága"
+        }
+      },
+      "model": {
+        "intro": "Felülről nézve a csésze fala kerek tükör. Az a fénysugár, amely eléri, ugyanakkora szögben verődik vissza, amekkorában érkezett.",
+        "reflect": "A sugár iránya a fal előtt és után: a fal normálisára tükrözve, így a kilépési szög egyenlő a beesési szöggel.",
+        "cross": "Azok a sugarak, amelyek egymástól kissé távol érik a falat, kissé másképp verődnek vissza, és keresztezik egymást. Ahol szomszédos sugarak keresztezik egymást, ott a fény felhalmozódik: azon a görbén, amelyet minden visszavert sugár érint, a kausztikán.",
+        "touch": "Milyen messze a faltól érinti a sugár a görbét: abból, hogy milyen szögben éri el a falat, és milyen messziről jön a fénye (Coddington egyenlete kerek tükörre).",
+        "sun": "A nap olyan messze van, hogy 1/s nulla: minden sugár a csészén át vezető útja negyedénél érinti a görbét. A középső sugárra, θ = 0, ez R/2: a szív csúcsa félúton van a fal és a középpont között, egy kerek tükör fókuszában.",
+        "nephroid": "A nap sugarai együtt egy fél nefroidot rajzolnak, a „vesegörbét”: a falat φ szögnél érő sugár ebben a pontban érinti (a nap balra, a középpont a nullában).",
+        "lamp": "A peremen álló lámpa s = 2R·cos θ távolságból küldi a fényét: minden sugár az útja harmadánál érinti a görbét. A sugarak a kardioidot rajzolják, a „szívgörbét”: csúcsa a középponttól R/3-ra van, és onnan, a lámpa irányától ψ szögben, a görbe r távolságra van.",
+        "twice": "Ha a sugarakat egy második visszaverődésen át is követjük, egy második görbét érintenek. Ennek csúcsa a fény felőli oldalon van: a nap esetén a sugár negyedére, a peremen álló lámpa esetén ötödére a középponttól."
+      },
+      "symbols": {
+        "d": "A sugár iránya a fal előtt",
+        "r_out": "A sugár iránya a fal után",
+        "n": "A fal normálisa, a csészéből kifelé",
+        "s": "Távolság visszafelé a sugár mentén addig, ahonnan a fénye jön",
+        "s_touch": "Távolság a faltól addig a pontig, ahol a sugár a görbét érinti",
+        "R": "A csésze sugara",
+        "theta": "Az a szög, amelyben a sugár a falat éri, a normálisától mérve",
+        "xy": "A görbe pontja a csésze közepétől",
+        "phi": "Ahol a sugár a falat éri, szögként a csésze körül",
+        "r": "A görbe távolsága a csúcsától",
+        "psi": "Szög a lámpa felé mutató iránytól"
+      },
+      "sweet": {
+        "near": "A trükk: a középpont közelében haladó sugarak szinte mind ugyanabban a pontban keresztezik a középvonalat. A középponttól a sugár ötödére haladó sugár csak 0,01 R-rel távolabb keresztezi, mint a középső sugár. Ott sok sugár fénye érkezik együtt: a szív csúcsa.",
+        "arcs": "A távolabbi sugarak egyre messzebb keresztezik a középponttól: fél sugárnyira haladva 0,58 R-nél, hét tizednyire 0,70 R-nél. Mindegyik érinti a görbét, mielőtt keresztez, és együtt rajzolják meg két ívét – fényesen, mert ott minden sugáron ott vannak a szomszédai is.",
+        "lamp": "A peremen álló lámpa közel van: sugarai meredekebben térnek vissza, és közelebb keresztezik egymást a középponthoz, attól R/3-ra. Minél messzebb van a lámpa, annál közelebb kerül a csúcsa a napéhoz, R/2-höz.",
+        "chart_hint": "Hol keresztezi minden egyszer visszavert sugár a fénytől a középponton át húzott egyenest, aszerint, hogy milyen messze halad a középponttól. Ahol a görbe lapos, sok sugár érkezik majdnem ugyanoda.",
+        "chart": {
+          "sun": "Nap",
+          "lamp": "Lámpa a peremen",
+          "crossing": "Kereszteződés a középponttól",
+          "offset": "A sugár távolsága a középponttól"
+        }
+      },
+      "computed": {
+        "system": "Az oldal minden sugarat vektorokkal követ: onnan, ahol átlépi a peremet, a falig, ott visszaverve, át a falig ismét, és két visszaverődésnél még egyszer; ott a fény véget ér. A kép minden sugár hossza 240 × 240 cella mindegyikében, a képernyőn a szomszédos cellákkal elsimítva, minden sugár ugyanannyi fényt visz: a nap sugarai egyenletesen a csésze szélességében, a lámpáé egyenletesen a szögei szerint.",
+        "curve": "A szaggatott görbe minden sugár pontja Coddington egyenlete szerint, 2001 sugárra az egyik széltől a másikig. A tesztek oda kötik, ahol két hajszálnyira szomszédos sugár keresztezi egymást, a napét a nefroidhoz, a lámpáét a kardioidhoz. A nap görbéje 3 R hosszú, másfélszer olyan hosszú, mint a csésze szélessége; a kardioid 16/3 R, mintegy 5,33 R.",
+        "check": "A nap képén a legvilágosabb cella a szív csúcsánál van. A számítás az Ön böngészőjében fut, ugyanazokkal a képletekkel, mint az oldal számítómotorja.",
+        "left_out": "Kimaradt: a harmadik dimenzió. A csészében a fény felülről, a peremen át érkezik; a fal függőleges, így a fény útját a csészén át úgy téríti el, mint itt, a dőlését pedig nem változtatja meg, és a felülről látott görbe ez. A közeli fal azonban beárnyékolja a kávé egy részét, és magasan álló napnál a falon alacsonyan visszavert fény a görbe előtt éri el a kávét. Itt a fal minden fényt visszaver, minden szögben; a máz csak egy részét, egy polírozott gyűrű a legtöbbjét. A fényt egy vagy két visszaverődésen át követjük, nem tovább. A nap mérete, amely kissé elmossa a csúcsot, és a fény színei szintén kimaradtak."
+      }
+    },
+    "checks": {
+      "cases": {
+        "caustic": {
+          "nephroid": {
+            "title": "A nap görbéje a nefroid",
+            "setting": "Nap alulról; az a sugár, amely a falat φ = 60°-nál éri, fél sugárnyira a középponttól.",
+            "reads": "A 4 sugarú félkörről visszavert párhuzamos sugarak egy nefroidot érintenek: a kör 4(cos φ, sin φ) pontjából jövő sugár a (3 cos φ + cos 3φ, 3 sin φ + sin 3φ) pontban érinti. A csészéhez 4-gyel osztva.",
+            "why": "Pontról pontra ellenőrzi a megrajzolt görbét: az oldal Coddington egyenletével teszi a pontot a követett sugárra, a forrás a nefroid képletével. Mindkettő √7/4 = 0,661 R-re találja a középponttól."
+          },
+          "cusp": {
+            "title": "A csúcs: a sugár fele",
+            "setting": "Nap balról; a középső sugár.",
+            "reads": "Egy kerek tükör fókusztávolsága a sugarának fele: a középső sugarak R/2-vel a fal előtt találkoznak, vagyis a középponttól R/2-re.",
+            "why": "Ellenőrzi a szív csúcsát, azt a számot, amelyet az oldal megad: 0,5 R a középponttól, a nappal ellentétes oldalon."
+          },
+          "length": {
+            "title": "A nap görbéjének hossza",
+            "setting": "Nap balról, egy visszaverődés.",
+            "reads": "A nefroid 24a hosszú; a forrás 4 sugarú körén a = 1, a csészében tehát a = R/4.",
+            "why": "A görbét egészében ellenőrzi, nem egy pontját: 3 R. Az oldal 2000 egyenes darabként méri, amelyek hosszának 4 · 10⁻⁷ részével rövidítik meg az íveit.",
+            "step": "A nap a fal egyik felét világítja meg, így sugarai a nefroid egyik felét rajzolják, faltól falig a csúcson át: 24a/2 = 12a = 3R."
+          },
+          "cardioid": {
+            "title": "Lámpa a peremen: a kardioid",
+            "setting": "Lámpa a peremen, jobbra; a középső sugár.",
+            "reads": "Fényforrás egy kör peremén: a visszavert sugarak az r = 2(1 + cos φ) kardioidot érintik, a kör sugara 3, középpontja (1, 0), a lámpa jobbra. Csúcsa, ahol r = 0, az origó: 1-re a kör középpontjától, a sugarának harmada.",
+            "why": "Ellenőrzi a lámpa görbéjét: csúcsa R/3-ra a középponttól, a lámpával ellentétes oldalon, közelebb a középponthoz, mint a napé R/2-nél."
+          },
+          "twice": {
+            "title": "Egy második visszaverődés után",
+            "setting": "Nap balról, két visszaverődés; a középső sugár.",
+            "reads": "1/d_o + 1/d_i = 1/f, f = R/2: a középső sugarak, amelyek R/2-vel a távoli fal előtt gyűltek össze, 3R/2-re vannak a közeli faltól, amely 3R/4-re maga előtt ismét összegyűjti őket.",
+            "why": "Ellenőrzi a második görbe csúcsát: R/4 a középponttól, a nap felőli oldalon.",
+            "step": "A forrás leképezési egyenlete kétszer alkalmazva: az első visszaverődés pontja a közeli fal tárgya, d_o = 2R − R/2 = 3R/2; ezután 1/d_i = 2/R − 2/(3R) adja d_i = 3R/4-et, és R − 3R/4 = R/4."
+          }
+        }
+      },
+      "symbols": {
+        "caustic_point": "a görbe pontja, amelyet a sugár érint, egy 4 sugarú körön",
+        "caustic_phi": "a kör pontja, ahol a sugár visszaverődik, szögként",
+        "caustic_f": "fókusztávolság",
+        "caustic_R": "a csésze sugara",
+        "caustic_meet": "ahol a középső sugarak találkoznak, a középponttól",
+        "caustic_L": "a görbe hossza",
+        "caustic_a": "a nefroid mérete, gördülő körének sugara",
+        "caustic_r": "a kardioid távolsága a csúcsától",
+        "caustic_do": "tárgytávolság",
+        "caustic_di": "képtávolság"
+      }
+    }
+  }
+}

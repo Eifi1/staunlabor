@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "guess": {
+      "at": {
+        "jar": "Un tarro lleno de caramelos. ¿Cuántos hay? Contarlos no es posible, así que usted estima, y luego pregunta a otros.",
+        "one": "Una sola estimación suele quedar muy lejos, a menudo un tercio o más, por debajo o por encima.",
+        "middle": "Si se toma el centro de muchas estimaciones, la mediana (la mitad queda por encima, la mitad por debajo), queda cerca. Pero no justo: donde todos se equivocan en la misma dirección, también se equivoca el centro."
+      },
+      "jar_view": "Un tarro lleno de caramelos, visto de lado: cada caramelo un círculo de color",
+      "histogram": "Las estimaciones de las personas preguntadas, contadas en clases por tamaño, sobre un eje logarítmico; en vertical, la mediana, la media, la media geométrica, su estimación y, en cuanto la respuesta está a la vista, el número en el tarro",
+      "jars": {
+        "small": "Pequeño",
+        "medium": "Mediano",
+        "large": "Grande",
+        "huge": "Enorme"
+      },
+      "play": {
+        "title": "Haga su estimación",
+        "hint": "Elija un tarro y estime cuántos caramelos contiene. Cada caramelo está dibujado, ninguno oculto. Su estimación cuenta en cuanto sale del campo o pulsa Intro; entonces la página muestra el número en el tarro.",
+        "jar": "Tarro",
+        "guess": "Su estimación",
+        "unit": "caramelos",
+        "caption": "Esquemático: los caramelos están planos en filas, todos a la vista.",
+        "ask": "¿Cuántos caramelos hay en el tarro? Estime antes de mirar la respuesta.",
+        "revealed": "En el tarro hay {{count}} caramelos.",
+        "low": "Su estimación: {{guess}}. En el tarro hay {{count}} caramelos: un {{off}} % por debajo.",
+        "high": "Su estimación: {{guess}}. En el tarro hay {{count}} caramelos: un {{off}} % por encima.",
+        "exact": "Su estimación: {{guess}}. En el tarro hay exactamente {{count}} caramelos: ¡acertó!",
+        "your_guess": "Su estimación",
+        "count": "En el tarro",
+        "off": "Desviación (%)"
+      },
+      "crowd": {
+        "title": "Pregunte a la gente",
+        "hint": "Pregunte a una persona más, a diez, a cien o a mil, hasta diez mil. Cada una estima por su cuenta, sin oír a las demás. Las estimaciones salen de un modelo medido en tarros reales (Kao y sus colegas, 2018); «Gente nueva» pregunta a otro grupo, y el mismo grupo estima siempre igual.",
+        "ask_one": "Preguntar a una persona más",
+        "ask_other": "Preguntar a {{people}} personas más",
+        "new": "Gente nueva",
+        "caption": "Las estimaciones, contadas en clases; el eje logarítmico, cada clase una vigésima parte de una potencia de diez.",
+        "chart_held": "El gráfico de cuánto se desvía la mediana llega con el número en el tarro: estime primero."
+      },
+      "figures": {
+        "people": "Preguntadas N",
+        "median": "Mediana",
+        "mean": "Media",
+        "geometric": "Media geométrica",
+        "median_off": "Desviación de la mediana (%)",
+        "mean_off": "Desviación de la media (%)",
+        "geometric_off": "Desviación de la media geom. (%)",
+        "median_beats": "Más lejos que la mediana (%)",
+        "you_beat": "Más lejos que usted (%)"
+      },
+      "legend": {
+        "median": "Mediana",
+        "mean": "Media",
+        "geometric": "Media geométrica",
+        "guess": "Su estimación",
+        "truth": "Número en el tarro"
+      },
+      "chart": {
+        "hint": "Grupo {{run}}: cuánto se desvía la mediana de las primeras n personas, frente a n (logarítmico). En trazos, el sesgo común del grupo y, a partir de diez personas, la banda en la que cae la mediana dos de cada tres veces: se estrecha, el sesgo se queda.",
+        "median": "Mediana de las primeras n",
+        "lean": "Sesgo del grupo",
+        "band": "Banda, dos de tres",
+        "people": "Personas preguntadas n",
+        "value": "Desviación (%)"
+      },
+      "model": {
+        "intro": "Las estimaciones de una cantidad no se dispersan lo mismo hacia arriba que hacia abajo, sino en factores en torno a su centro: el doble del centro aparece tan a menudo como la mitad. Sus logaritmos se dispersan de forma normal en torno a un centro μ, con la dispersión σ; las estimaciones mismas son lognormales.",
+        "lognormal": "Una estimación G es e elevado a un número con distribución normal: centro μ, dispersión σ, z un número normal estándar.",
+        "kao": "Albert Kao y sus colegas pidieron en Princeton y Santa Fe estimar tarros con 54, 139, 659, 5897 y 27 852 objetos (publicado en 2018), cada persona un solo tarro. El centro y la dispersión de los logaritmos crecen ambos en línea recta con ln J; los cuatro tarros de la página son sus cuatro primeros.",
+        "fit": "Las rectas que Kao y sus colegas ajustaron a sus mediciones: con el número en el tarro crece la dispersión, y el centro se queda atrás.",
+        "middles": "El sesgo b dice hacia dónde se equivoca el grupo en común. Muchas estimaciones tienen la mediana y la media geométrica e^μ, la media e^(μ + σ²/2): la larga cola de las estimaciones altas la empuja hacia arriba. En el tarro de 659: mediana 559, un 15,1 % por debajo; media 735, un 11,5 % por encima. En el de 139 la mediana queda solo un 3,9 % por encima.",
+        "median": "¿Cuánto se acerca la mediana de n estimaciones? Es e elevado a la mediana de sus logaritmos, y esta, para muchas estimaciones, se dispersa de forma normal en torno a μ, con el error estándar que Laplace halló para la mediana de una muestra.",
+        "scatter": "La dispersión de la mediana encoge como 1/√n, hasta que solo queda el sesgo b, que todos comparten. Cien estimaciones del tarro de 659: s = 0,093; dos de cada tres veces la mediana cae entre un 23 % y un 7 % por debajo.",
+        "within": "Con qué frecuencia la mediana de n estimaciones se desvía un 5 % como mucho. Con 139 caramelos, donde el sesgo es pequeño, para cien estimaciones aproximadamente una vez de cada dos (49 %); con 659 solo una vez de cada diez (10 %), y con mil estimaciones casi nunca, porque el sesgo se queda."
+      },
+      "symbols": {
+        "G": "estimación de una persona",
+        "mu": "centro de los logaritmos de las estimaciones",
+        "sigma": "dispersión de los logaritmos de las estimaciones",
+        "z": "número con distribución normal, centro 0, dispersión 1",
+        "J": "número de caramelos en el tarro",
+        "b": "sesgo del grupo: cuánto se desvía su centro, en el logaritmo",
+        "median": "mediana de muchas estimaciones",
+        "mean": "media de muchas estimaciones",
+        "median_n": "mediana de n estimaciones",
+        "n": "número de personas preguntadas",
+        "s": "dispersión de la mediana de n estimaciones, en el logaritmo",
+        "P": "probabilidad de que la mediana se desvíe un 5 % como mucho",
+        "Phi": "función de distribución de la distribución normal"
+      },
+      "computed": {
+        "system": "Aquí nada se mueve según una ecuación diferencial: la página extrae estimaciones. Un generador aleatorio con semilla (Mulberry32, con números enteros de 32 bits) da números u entre 0 y 1; cada dos dan, por el método polar de Marsaglia, dos números z con distribución normal.",
+        "polar": "Se extrae un punto en el cuadrado hasta que cae dentro del círculo de radio 1; estirado, da dos números normales independientes, que se usan uno tras otro.",
+        "u": "números del generador aleatorio, de 0 a menos de 1",
+        "xy": "el punto en el cuadrado de −1 a 1",
+        "q": "su distancia al centro, al cuadrado",
+        "z": "los dos números normales",
+        "round": "Estimación i, redondeada a caramelos enteros, al menos uno.",
+        "G_i": "estimación de la i-ésima persona preguntada",
+        "z_i": "el i-ésimo número normal",
+        "stream": "Quien pregunta a más gente recibe las siguientes estimaciones del mismo flujo: el grupo de diez empieza con la estimación de la primera persona. Los mil grupos de cien del truco son mil tramos de un flujo. La misma semilla da las mismas estimaciones en su navegador, en el motor de cálculo de la página y en sus pruebas; «Gente nueva» toma la siguiente. La página calcula Φ con la serie de Marsaglia ½ + φ(x)·(x + x³/3 + x⁵/(3·5) + …).",
+        "check": "Las pruebas de la página contrastan las rectas de Kao y sus colegas con diez mil estimaciones extraídas, el error estándar de la mediana con mil grupos, Φ con la función error de la biblioteca estándar, y que cada tarro dibuje tantos caramelos como tiene. Se calcula en su navegador, con las mismas fórmulas que en el motor de cálculo de la página.",
+        "left_out": "Omitido: por qué las personas subestiman cantidades grandes y cómo estiman; personas que se ponen de acuerdo o ven otras estimaciones (Kao y sus colegas también lo midieron, y desplaza al grupo); tarros de menos de 54 o más de 27 852, sobre los que las mediciones no dicen nada. Y el buey de Galton es otro caso: las estimaciones de carniceros y granjeros se dispersaron mucho menos, y su larga cola quedaba del lado bajo."
+      },
+      "sweet": {
+        "cancel": "El truco: los errores al azar se anulan, los comunes no. Cada persona se equivoca de otra manera, una por encima, otra por debajo, y en el centro de muchas estimaciones esos errores se compensan: la dispersión de la mediana encoge como 1/√n. Lo que todos tienen en común se queda: quien subestima cantidades grandes lo hace también en grupo. Por eso preguntar más solo ayuda hasta el sesgo.",
+        "chart_hint": "Con qué frecuencia la mediana de n estimaciones se desvía un 5 % como mucho, frente a n (logarítmico, a partir de diez personas), para cada uno de los cuatro tarros. Donde el sesgo supera el 5 %, la curva cae hacia cero al preguntar a más gente; solo donde es menor sube hacia uno.",
+        "value": "Desviación de un 5 % como mucho (%)",
+        "people": "Personas preguntadas n",
+        "figures": "Tarro «{{jar}}»",
+        "lean": "Sesgo del grupo (%)",
+        "sigma": "Dispersión σ",
+        "scatter": "Mediana de 100: s",
+        "spread": "1000 grupos de 100: dispersión",
+        "chance": "Mediana de 100 a un 5 % como mucho (%)",
+        "inside": "1000 grupos de 100: tan a menudo (%)",
+        "galton": "Francis Galton lo descubrió en 1906 en una feria de ganado en Plymouth: 787 personas estimaron el peso de un buey sacrificado. La estimación central fue 1207 libras, el buey pesó 1198 libras: la voz del pueblo quedó 9 libras por encima.",
+        "error": "Cuánto se desvía una estimación, como parte del número verdadero: positivo por encima. La mediana de Galton quedó un 0,75 % por encima; él escribió «0.8 per cent».",
+        "e": "cuánto se desvía, como parte",
+        "G_hat": "la estimación: la mediana de Galton",
+        "J": "peso verdadero del buey",
+        "archive": "En 2014 Kenneth Wallis encontró en los papeles de Galton que dos cifras se habían copiado mal: la mediana era 1208 libras, el buey pesaba 1197, 11 libras o un 0,92 % de desviación. Y la media de las 787 estimaciones, que Galton aportó cuando se la pidieron, 1197 libras, acertó exactamente con el buey."
+      }
+    },
+    "checks": {
+      "cases": {
+        "guess": {
+          "galton_ox": {
+            "title": "El buey de Galton",
+            "setting": "Las cifras de Galton; nada que ajustar en la página.",
+            "reads": "787 estimaciones del peso en canal de un buey: la mediana fue 1207 libras, el buey pesó 1198. Galton: «9 lb., or 0.8 per cent.» de más; 9/1198 = 0,75 %.",
+            "why": "Comprueba cómo mide la página un error: como parte del número verdadero, no de la estimación. Wallis encontró en los papeles de Galton 1208 y 1197 libras, 11 libras o 0,92 %; la media de todas las estimaciones, 1197 libras, acertó exactamente."
+          },
+          "kao_median": {
+            "title": "La mediana de diez mil",
+            "setting": "El tarro grande, diez mil personas preguntadas, semilla 1906.",
+            "reads": "Kao y sus colegas: los logaritmos de las estimaciones tienen el centro μ = 0,87·ln J + 0,68, y la mediana de muchas estimaciones es e^μ. Para J = 659: 559,4, un 15,1 % por debajo.",
+            "why": "Comprueba el generador aleatorio y el modelo juntos: las diez mil estimaciones de la página tienen la mediana 556, un 0,6 % por debajo de e^μ. Se admiten tres errores estándar de la mediana, 2,8 %.",
+            "step": "Wikipedia da la varianza de la mediana, 1/(4n·f(m)²), y para valores normales (π/2)·σ²/n. Los logaritmos de las estimaciones son normales, y su mediana es el logaritmo de la mediana: su error estándar es σ·√(π/(2n)), con n = 10 000 y σ = 0,739, 0,0093. Tres de ellos, como el factor e^(3·0,0093) − 1, son 2,8 %."
+          },
+          "kao_mean": {
+            "title": "La media de diez mil",
+            "setting": "El tarro grande, diez mil personas preguntadas, semilla 1906.",
+            "reads": "Kao y sus colegas: la media de muchas estimaciones es e^(μ + σ²/2), con σ = 0,16·ln J − 0,30. Para J = 659: σ = 0,739 y 734,8, un 11,5 % por encima: la larga cola de las estimaciones altas.",
+            "why": "Comprueba la dispersión del modelo: las diez mil estimaciones de la página tienen la media 732,7, un 0,3 % por debajo de la esperada. Se admiten tres errores estándar de una media, SD/√n con SD = E[X]·√(e^(σ²) − 1): 2,6 %."
+          },
+          "median_scatter": {
+            "title": "Mil medianas de cien",
+            "setting": "El tarro grande, mil grupos de cien, semilla 1906.",
+            "reads": "La mediana de n estimaciones se dispersa en el logaritmo en σ·√(π/(2n)): con n = 100 y σ = 0,739, en 0,0926.",
+            "why": "Comprueba la fórmula con la que la página dibuja la banda: los logaritmos de las mil medianas se dispersan en 0,0909, un 1,8 % menos. Se admite un 6,7 %: la dispersión de 1000 valores varía ella misma en 1/√(2·999) = 2,2 % de su tamaño, tres veces eso.",
+            "step": "Wikipedia da la varianza (π/2)·σ²/n para la mediana de n valores normales. Los logaritmos de las estimaciones son normales con la dispersión σ, y el logaritmo de la mediana es la mediana de los logaritmos: su dispersión es σ·√(π/(2n)). Que la dispersión de N valores varíe en σ/√(2(N − 1)) se sigue del teorema de Cochran y de la aproximación de Fisher para √(2χ²)."
+          },
+          "within_five": {
+            "title": "Un 5 % como mucho",
+            "setting": "El tarro mediano, mil grupos de cien, semilla 1906.",
+            "reads": "La mediana de cien estimaciones del tarro de 139 se desvía un 5 % como mucho con Φ((ln 1,05 − b)/s) − Φ((ln 0,95 − b)/s): con el sesgo b = 0,039 y s = 0,061, un 49,5 %.",
+            "why": "Comprueba que la página da la expectativa correcta: de mil grupos de cien, 472 se desvían un 5 % como mucho, 47,2 %, un 4,6 % por debajo de la fórmula. Se admiten tres errores estándar de una parte de mil, √(p·(1 − p)/1000) dividido por p: 9,6 %.",
+            "step": "Wikipedia da la probabilidad de que una magnitud normal esté entre a y b mediante la función error, y la varianza de la mediana. Para muchas estimaciones, el logaritmo de la mediana es normal en torno a ln J + b, con la dispersión s = σ·√(π/(2n)); desviarse un 5 % como mucho significa estar entre ln J + ln 0,95 y ln J + ln 1,05. Eso da la fórmula. Contando los grupos que lo logran, su parte es binomial."
+          }
+        }
+      },
+      "symbols": {
+        "guess_e": "cuánto se desvía, como parte del número verdadero",
+        "guess_estimate": "la estimación: la mediana de Galton",
+        "guess_ox": "peso del buey",
+        "guess_median": "mediana de muchas estimaciones",
+        "guess_mu": "centro de los logaritmos de las estimaciones",
+        "guess_J": "número de caramelos en el tarro",
+        "guess_mean": "media de muchas estimaciones",
+        "guess_sigma": "dispersión de los logaritmos de las estimaciones",
+        "guess_n": "número de personas preguntadas",
+        "guess_median_n": "mediana de n estimaciones",
+        "guess_density": "densidad de los logaritmos en su centro",
+        "guess_P": "probabilidad de desviarse un 5 % como mucho",
+        "guess_Phi": "función de distribución de la distribución normal",
+        "guess_b": "sesgo del grupo, en el logaritmo",
+        "guess_s": "dispersión de la mediana de n estimaciones, en el logaritmo"
+      }
+    }
+  }
+}

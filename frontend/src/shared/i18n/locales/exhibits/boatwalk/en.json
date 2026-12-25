@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "boatwalk": {
+      "at": {
+        "jetty": "A small boat lies with its bow just short of the jetty, not tied up. You stand at the back and walk forward to get out. When you reach the front, the jetty is further from the boat than before.",
+        "page": "Here you see the boat from the side. You choose how heavy the person and the boat are, how far and how fast the walk goes, and how the water brakes. And you see what the boat does after the last step."
+      },
+      "view_scene": "A boat from the side with a person in it walking towards the jetty; dashed, where the boat lay at first; under the water, their common centre of mass",
+      "view_place": "The place of the bow over time: the jetty at the top, the start dashed, a dot for the moment shown",
+      "view_trick": "The place of the bow over 70 s for three ways the water can brake: in one the boat stays away, in one it nears its start, in one it goes past it to the jetty",
+      "scene": {
+        "jetty": "jetty",
+        "centre": "common centre of mass",
+        "behind": "Boat: {{cm}} cm further away",
+        "ahead": "Boat: {{cm}} cm closer to the jetty",
+        "start": "Boat: at its start"
+      },
+      "chart": {
+        "axis": "Place of the bow in m, 0 = start",
+        "none": "no braking",
+        "linear": "in proportion to the speed",
+        "towed": "like a towed hull",
+        "caption_place": "The bow over time, until {{minutes}} minutes after the walk or until it touches the jetty. Dashed: the start.",
+        "caption_trick": "The same three steps, 70 kg in a boat of 80 kg, worked out three times. In both cases with braking the drag is 2 N at 0.5 m/s."
+      },
+      "play": {
+        "title": "Walk to the front",
+        "hint": "First let the person walk with water that does not brake. Then switch the braking on and wait after the last step: what does the boat do?",
+        "walker": "Mass of the person",
+        "boat": "Mass of the boat",
+        "way": "Way along the boat",
+        "way_hint": "2.1 m are three steps of 70 cm.",
+        "pace": "Speed along the boat, on average",
+        "drag": "Drag at 0.5 m/s",
+        "drag_hint": "How hard the water brakes when the boat goes at half a metre per second. A towed ship's model 4.5 m long had about 2 N.",
+        "water": "The water brakes",
+        "slip": "Boat has slid away after the walk",
+        "ground": "Person's way over the ground",
+        "gap": "From bow to jetty after the walk",
+        "centre": "Centre of mass shifted after the walk",
+        "push": "Momentum towards the jetty after the walk",
+        "last": "Boat {{s}} s after the walk",
+        "farther": "further away than at the start",
+        "nearer": "closer to the jetty than at the start",
+        "caption": "Seen from the side, to scale. Dashed: the boat at the start. The triangle under the water shows the common centre of mass of person and boat.",
+        "waters": {
+          "none": "not at all",
+          "linear": "in proportion to the speed",
+          "towed": "as on a towed hull"
+        },
+        "status": {
+          "slid": "After {{way}} m along the boat, it lies {{cm}} cm further from the jetty.",
+          "none": "There it stays, for nothing pushes it back.",
+          "linear": "Then the water slowly pushes it back. Two minutes later {{rest}} cm are still missing, and in this model it gets as close to the start as you like but never past it.",
+          "linear_there": "Then the water pushes it back. Two minutes later it lies at its start again, to the centimetre.",
+          "coming": "Then the water slowly pushes it back. Two minutes later it is still {{rest}} cm short of the start.",
+          "touched": "Then it comes back: {{back}} s after the walk it is at its start again, after {{seconds}} s it touches the jetty.",
+          "past": "Then it comes back: {{back}} s after the walk it is at its start again, and after two minutes it lies {{rest}} cm closer to the jetty than before."
+        }
+      },
+      "sweet": {
+        "answer": "Why does the boat slide away? Whoever walks forward pushes backwards with the feet. On land you push the Earth, which is too heavy for anyone to notice. In a boat you push the boat. Here it weighs little more than the person, so it takes almost half of the way: of three steps, 2.1 m together, it slides back 98 cm, and the person gets only 1.12 m closer to the jetty. Without braking, creeping or hurrying makes no difference.",
+        "water": "Once the water brakes, things get strange. While the boat slides away, the water holds against it and so pushes both a little towards the jetty. At the last step the boat is therefore not at rest; it glides back. If the drag grows in proportion to the speed, then in this model it creeps back to exactly its start. If the water brakes harder, the boat slides less far away and is back sooner. It ends at its start in any case.",
+        "past": "A real hull is braked differently: twice as fast means almost four times the drag. While the boat slides away quickly, the water gives it a good push; while it glides back slowly, the water hardly brakes. So in this model the boat goes past its start: 40 s after the last step it is there again, after 63 s at the jetty.",
+        "open": "Do not count on it. The drag was measured only on a ship's model, and only from 0.56 m/s upwards; here the boat comes back at 2.4 cm/s at most. And on a lake, wind and waves push too."
+      },
+      "model": {
+        "intro": "Person and boat are at rest at first. As long as nothing pushes from outside, their common centre of mass stays where it is. If the person walks forward, the boat has to go back.",
+        "shift": "The place of the boat after the walk, without braking water. The fraction is the person's share of the whole mass. With a boat of 500 kg it would be only 26 cm instead of 98.",
+        "rope_link": "That forces between two do not shift their common centre of mass is also shown by",
+        "push": "The momentum of boat and person together. Only the water's drag changes it, for only that comes from outside. While the boat slides away from the jetty, V is negative and the water pushes towards the jetty. After three steps this has added up to 3.6 to 3.8 kg m/s, depending on the law of drag.",
+        "linear": "If the water brakes in proportion to the speed, every metre of way goes with the same amount of momentum. The sum of the momentum and b times the place stays zero. When everything is at rest in the end, the momentum is zero, and so is the place: the boat is back at its start.",
+        "stool": "Chang and Jeon call this damping-induced self-recovery and in 2013 prove it for a whole class of machines. It is known from a swivel stool with a bearing that brakes; as far as they know, Andy Ruina was the first to show it. Sit on it, spin a wheel and stop it again, and the stool then turns back by just as many turns. In experiments it even swung past its start."
+      },
+      "computed": {
+        "steps": "The momentum and the place of the boat are calculated step by step with the method of Runge and Kutta, until two minutes after the walk or until the bow touches the jetty.",
+        "law": "The drag of the water, always against the boat's motion. With n = 1 it grows in proportion to the speed, with n = 1.9 as on a towed hull.",
+        "tank": "The number 1.9 comes from a series of measurements in a towing tank: a ship's model 4.46 m long needed 2.5 N at 0.555 m/s and 12.3 N at 1.277 m/s. Converted to 0.5 m/s, that is the 2 N of the start. Below that the model simply continues the same law.",
+        "assumed": "Assumed are the boat's length of 4 m, the half metre to the jetty and the steps of 70 cm. The person sets off gently and stops gently; the speed is an average.",
+        "left_out": "Left out are the water a boat takes along as it starts to move, waves, wind, current and mooring lines, the rocking, the jerk of each single step, and getting out itself."
+      },
+      "symbols": {
+        "X": "place of the boat, positive towards the jetty, zero at the start",
+        "m": "mass of the person",
+        "M": "mass of the boat",
+        "L": "way of the person along the boat",
+        "P": "momentum of boat and person",
+        "V": "speed of the boat over the ground",
+        "u": "speed of the person along the boat",
+        "F": "drag of the water",
+        "t": "time",
+        "b": "drag per speed",
+        "F0": "drag at 0.5 m/s",
+        "n": "exponent: 1 or 1.9"
+      }
+    },
+    "checks": {
+      "cases": {
+        "boatwalk": {
+          "canoe": {
+            "title": "Canoe, 55 kg against 65 kg: 1.15 m",
+            "setting": "Person 55 kg, boat 65 kg, 2.5 m of way, the water does not brake.",
+            "reads": "How far the canoe slides away under the person walking.",
+            "why": "A worked exercise: if the page meets it, the person's share is right."
+          },
+          "twice": {
+            "title": "Boat twice as heavy: half as far",
+            "setting": "Person 70 kg, boat 140 kg, the water does not brake.",
+            "reads": "How many times further the person gets over the ground than the boat.",
+            "why": "Without a force from outside, the two share the way in inverse proportion to their masses."
+          },
+          "centre": {
+            "title": "The common centre of mass stays put",
+            "setting": "The start: the water does not brake.",
+            "reads": "By how much the common centre of mass shifts during the walk.",
+            "why": "This is the law from which everything else follows. The calculation does not know it; it only adds up forces."
+          },
+          "closed": {
+            "title": "With braking: 94.2 cm at the end of the walk",
+            "setting": "The start, the water braking in proportion to the speed.",
+            "reads": "How far the boat has slid away at the last step.",
+            "why": "Checks the calculation in small steps against a formula.",
+            "step": "From dP/dt = −b V follows (m + M) dX/dt + b X = −m u. With u = ū (1 − cos ωt) this can be solved by hand. With τ = 150 kg / (4 kg/s) = 37.5 s and T = 3 s, 0.942 m comes out."
+          },
+          "back": {
+            "title": "Exactly back at the start",
+            "setting": "Drag of 20 N at 0.5 m/s, in proportion to the speed.",
+            "reads": "Where the boat lies two minutes after the walk.",
+            "why": "Chang and Jeon prove that it always returns to where it began. With so much drag, two minutes are long enough."
+          },
+          "towed": {
+            "title": "2.3 times as fast, 4.9 times the drag",
+            "setting": "The start, the water braking as on a towed hull.",
+            "reads": "The ratio of the drags at 1.277 and 0.555 m/s.",
+            "why": "Two rows from a towing tank's table. The page's law meets the ratio to about 1%."
+          }
+        }
+      },
+      "symbols": {
+        "boatwalk_X": "place of the boat, positive towards the jetty, zero at the start",
+        "boatwalk_L": "way of the person along the boat",
+        "boatwalk_m": "mass of the person",
+        "boatwalk_M": "mass of the boat",
+        "boatwalk_u": "average speed of the person along the boat",
+        "boatwalk_tau": "time in which the boat, with nobody walking, slows to about a third",
+        "boatwalk_T": "duration of the walk",
+        "boatwalk_omega": "angular frequency of the gentle setting off and stopping",
+        "boatwalk_b": "drag per speed",
+        "boatwalk_F": "drag of the water",
+        "boatwalk_V": "two speeds of the boat"
+      }
+    }
+  }
+}

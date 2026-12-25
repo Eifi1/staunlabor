@@ -10,7 +10,7 @@ on the way, hence tolerances of a few ten-thousandths. Its page 21d prints 2.545
 braking at Mars where 21c works out 2.649, the engine's value: a slip of the pen, taken as such.
 
 There is no time loop: the page draws the browser port (``simulate/mars.ts``), held to this
-engine by ``engine-cases.json``. The expected values are the sources' numbers, worked by hand.
+engine by ``simulate/cases``. The expected values are the sources' numbers, worked by hand.
 """
 
 from __future__ import annotations

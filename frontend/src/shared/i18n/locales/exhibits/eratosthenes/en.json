@@ -1,0 +1,191 @@
+{
+  "experiments": {
+    "eratosthenes": {
+      "at": {
+        "sticks": "Two sticks of the same length stand upright on the ground, one far to the north of the other. At noon on the same day you measure the shadow of each. The shadows differ. If the ground under the sticks is curved, the difference tells how much.",
+        "syene": "This is how Eratosthenes measured the earth around 240 BC, as Cleomedes tells it. At the summer solstice the pointers of the sundials in Syene, today's Aswan, threw no shadow; in Alexandria the shadow measured a fiftieth of a circle. Between them lie 5000 stadia, so the earth is 250,000 stadia round.",
+        "page": "Here you move the sticks yourself, read the shadows and work out the earth's girth. And a third stick settles what two cannot: whether the earth is a ball, or a disc under a near sun."
+      },
+      "view_ball": "The earth in section with parallel sunbeams and three sticks; the angle between the first two at the earth's centre is filled. On the right each stick close up with its shadow.",
+      "view_disc": "A flat earth in section with a near sun over three sticks. On the right each stick close up with its shadow, for the third also the one the disc expects.",
+      "view_girth": "The girth worked out on a scale from 30,000 to 50,000 km, with the range the reading leaves and the true value.",
+      "view_chart": "The noon shadow of a metre's stick over its latitude, on the ball and on the disc.",
+      "scene": {
+        "shadow": "Shadow {{length}}",
+        "expected": "Disc: {{length}}",
+        "sun_height": "{{height}} high",
+        "far_sun": "Ball, sun very far away",
+        "near_sun": "Disc, sun near",
+        "n": "N",
+        "s": "S",
+        "girth": "Your girth: {{girth}}"
+      },
+      "chart": {
+        "ball": "Ball",
+        "disc": "Disc",
+        "axis_lat": "latitude",
+        "axis_shadow": "Shadow northwards (cm)",
+        "caption": "The noon shadow of a metre's stick on the day of the summer solstice of 240 BC: solid on the ball, dashed on the disc under a sun 6,311 km up. In Syene and Alexandria (the first two dots) the two agree, in St Petersburg (the third) no longer."
+      },
+      "play": {
+        "title": "Two sticks at noon",
+        "hint": "Drag the sticks along the globe or set their latitudes. Each is a metre long. Then compare the ball with the disc and watch the third stick.",
+        "caption_ball": "On the left the earth in section, the pole at the top, the far sun's rays parallel; the sticks are drawn enormous. On the right each stick close up, a metre high, its shadow to the same scale, north to the right.",
+        "caption_disc": "On the left a flat earth, north to the right: the sun stands where it gives the first two sticks exactly the shadows measured. At the bottom right, dashed, the shadow the disc expects of the third stick, above it the one measured.",
+        "caption_girth": "The dot is your girth, the band the range the reading leaves, the line the girth over the poles, 40,008 km.",
+        "places": "Where do the sticks stand?",
+        "place_syene": "Syene and Alexandria",
+        "place_lugano": "Lugano and Hamburg",
+        "world": "The earth is …",
+        "world_ball": "a ball",
+        "world_disc": "a disc",
+        "measure": "Ground measured",
+        "measure_north": "due north",
+        "measure_direct": "place to place",
+        "measure_stadia": "5000 stadia",
+        "south": "Stick 1, in the south",
+        "south_hint": "Its latitude. The marks: Syene, 24.09°, and Lugano, 46.0°.",
+        "north": "Stick 2, in the north",
+        "north_hint": "Its latitude, at least a degree north of stick 1. The marks: Alexandria, 31.2°, and Hamburg, 53.55°.",
+        "third": "Stick 3",
+        "third_hint": "It does not count for the girth; it tests the ball against the disc. The marks: Syene, Hamburg and St Petersburg.",
+        "sun": "Sun straight above",
+        "sun_hint": "The latitude over which the sun stands straight overhead at noon that day: 23.44° at the summer solstice, 0° at the equinoxes, −23.44° in December. In 240 BC the earth's axis leaned a little more, 23.73°.",
+        "east": "Stick 2 stands further east by",
+        "east_hint": "The difference in longitude; Alexandria lies 3° west of Syene, so −3°. Each stick is read at its own noon.",
+        "error": "Reading error",
+        "error_hint": "How far wrong you may be with each shadow. The shadow's edge is blurred; 5 mm is good reading already.",
+        "stadion": "Length of a stadion",
+        "stadion_hint": "Nobody knows it exactly; estimates run from 150 to 210 m. The marks: 157 m, and the Attic stadion of 185 m.",
+        "shadow1_tile": "Shadow 1",
+        "shadow2_tile": "Shadow 2",
+        "apart_tile": "Angle between them",
+        "ground_tile": "Ground",
+        "girth_tile": "Earth's girth",
+        "low_tile": "At least",
+        "high_tile": "At most",
+        "no_most": "any size: the shadows could be the same",
+        "true_tile": "Girth over the poles",
+        "later_tile": "Noon at stick 2 later by",
+        "blur_tile": "Edge of shadow 2 blurred",
+        "status": {
+          "sum": "The shadows stand {{apart}}° apart, which goes {{parts}} times into the circle. That many times the ground of {{ground}} km makes {{girth}} km.",
+          "short": "That is {{off}} % too little.",
+          "over": "That is {{off}} % too much.",
+          "disc_fails": "A sun {{height}} km up explains the first two shadows on a disc as well. Of the third stick it expects {{disc}} cm, and {{ball}} cm are measured. Reading errors explain a difference of {{slack}} cm at most: the disc is refuted.",
+          "disc_holds": "A sun {{height}} km up explains the first two shadows on a disc as well. Of the third stick it expects {{disc}} cm, and {{ball}} cm are measured. Reading errors explain a difference of up to {{slack}} cm: here ball and disc cannot be told apart. Put it further away or read more closely."
+        }
+      },
+      "model": {
+        "intro": "The model assumes three things that Cleomedes names too: both places lie on one meridian, the distance between them is known, and the sun is so far away that its rays arrive parallel everywhere. “Noon” is the moment when the sun stands highest at that place.",
+        "shadow": "At noon the sun stands off the zenith by the difference between the place's latitude and the one it is straight above. The shadow of an upright stick gives this angle away.",
+        "girth": "Two upright sticks both point at the earth's centre. As the rays are parallel, the angle there equals the difference of the two shadow angles. As often as it goes into the circle, the ground goes into the girth. The day drops out: any sunny noon will do.",
+        "numbers": "Cleomedes' numbers: 7.2° is a fiftieth of the circle, 50 × 5000 = 250,000 stadia. With the real latitudes it is 7.11°, which goes 50.6 times into the circle, and 787.7 km due north: 39,893 km, 0.3 % less than the true girth over the poles, 40,007.863 km. Lugano and Hamburg give 40,041 km on any day of the year.",
+        "stadion": "How good Eratosthenes was nobody knows, for the length of his stadion is unknown: 250,000 stadia are 37,500 km at 150 m, 39,250 km at 157 m, 46,250 km at 185 m and 52,500 km at 210 m. The true girth asks for 160 m.",
+        "wrong": "Two of his assumptions do not quite hold. Syene is not on the tropic: in 240 BC that lay at 23.73°, and a metre's stick in Syene threw 6 mm of shadow. This does no harm if both shadows are measured. And Alexandria lies 3° further west, so the way from place to place is 843 km long; whoever reckons with it gets 42,706 km, 6.7 % too much.",
+        "reading": "If each shadow is read only to within e, the girth lies between two values: in one the longer shadow is read too long and the shorter too short, in the other the other way round.",
+        "reading_numbers": "At 5 mm, Syene and Alexandria allow 36,942 to 43,359 km, 7 % less to 9 % more. It hardly gets finer: the sun is a disc of 0.53°, and the edge of a metre stick's shadow in Alexandria is blurred over 9 mm. Distance helps: from Syene to Hamburg less than 2 % remains.",
+        "disc_intro": "Two shadows do not prove the ball. On a flat earth under a near sun the rays would spread apart and give the same two shadows. Chinese scholars of the 2nd century BC reckoned just so to find the height of the sun.",
+        "disc": "For any two shadows there is always a height at which a near sun throws them on flat ground. Derived from two right triangles with the sun at the top.",
+        "third": "The third stick decides. On the disc the shadow grows evenly with the distance, on the ball faster and faster. The two agree only at the first two sticks.",
+        "disc_numbers": "For Syene and Alexandria the near sun would stand 6,311 km up. In St Petersburg it would give 63.7 cm of shadow, the ball gives 73.2 cm. In Hamburg it is 52.4 against 57.3 cm, and that is a close call: the disc reckons onward from two shadows that may themselves be misread. 5 mm at each stick already explain 42 of the 49 mm between them. And it would have to ride up and down with the seasons: Lugano and Hamburg ask for 5,105 km in June, 2,637 km at the equinoxes, 505 km in December.",
+        "earth": "Where the earth is more than the model: it is flattened at the poles; a degree of latitude measures 110.6 km at the equator and 111.5 km at 65° north. So not every pair of places gives exactly the same girth. The air lifts a low sun a little, and no ground is quite level."
+      },
+      "computed": {
+        "system": "No time runs here: from the latitudes follow the shadows, from the shadows the angles, from the angles the girth. So that what comes out is not simply what was put in, the ground is the real one on the earth ellipsoid WGS 84, which satellite navigation works with too.",
+        "arc": "The piece of meridian between two latitudes: each small piece is as long as the radius of curvature there times the small angle, and the curvature eases towards the pole.",
+        "solved": "The page works out the integral by Simpson's rule in 200 steps, in the browser as in the reference calculation. From pole to pole and back it gives 40,007.863 km, as Wikipedia does. The way from place to place it takes as a great circle on a sphere of the same girth.",
+        "rays": "The rays are not quite parallel, for the sun is only 149.6 million km away. Between Syene and Alexandria that adds 1.1 arcseconds to the angle and takes 1.7 km off the girth. The page leaves it out of its shadows.",
+        "left_out": "Left out: the bending of light in the air, which lifts a low sun; hills and leaning sticks; an error in the ground's length, which falsifies the girth by the same share; that the sun moves on a little between the two noons."
+      },
+      "sweet": {
+        "trick": "A shadow measures an angle, and angles can be had without a journey round the world. Two sticks measure by how much the ground tilts between them; with the distance known, the whole circle follows from a small piece. That the ground curves at all, only the third stick tells.",
+        "numbers": "Syene, Alexandria and a reading error of 5 mm: the girth to within 7 to 9 %. A third stick in St Petersburg: 73.2 cm of shadow on the ball, 63.7 cm on the disc, 95 mm apart. Reading errors at all three sticks explain 51 mm at most: the disc is refuted."
+      },
+      "symbols": {
+        "z": "the sun's angle from the zenith at noon",
+        "phi": "latitude of the place",
+        "delta": "latitude the sun stands straight above that day",
+        "s": "length of the shadow, northwards positive",
+        "l": "length of the stick, here 1 m",
+        "U": "girth of the earth",
+        "D": "ground between the sticks, due north",
+        "dz": "angle between the sticks at the earth's centre",
+        "z12": "sun's angle at the southern and the northern stick",
+        "s12": "shadow of the southern and the northern stick",
+        "e": "reading error",
+        "H": "height of the near sun above the disc",
+        "s3": "shadow of the third stick",
+        "D13": "ground from the first to the third stick, northwards positive",
+        "phi3": "latitude of the third stick",
+        "a": "radius of the equator",
+        "ecc": "eccentricity of the meridian, e² = 0.00669",
+        "f": "flattening of the earth",
+        "dzp": "angle between the shadows with the sun at its real distance",
+        "p": "how much lower the sun stands seen from the ground than from the earth's centre",
+        "R": "mean radius of the meridian, 6,367 km",
+        "r": "distance of the sun, 149,597,870.7 km"
+      }
+    },
+    "checks": {
+      "cases": {
+        "eratosthenes": {
+          "cleomedes": {
+            "title": "Cleomedes: 250,000 stadia",
+            "setting": "The sun straight above stick 1, stick 2 7.2° further north, 5000 stadia between them.",
+            "reads": "Cleomedes (in Heath's translation): Syene and Alexandria lie under the same meridian, 5000 stadia apart, and the sun's rays are parallel. The arc of the shadow in Alexandria is a fiftieth of its circle, so the distance too is a fiftieth of the earth's: 250,000 stadia.",
+            "why": "Checks the method itself: the page reads 7.2° back from the shadow of 12.6 cm and finds fifty times the ground."
+          },
+          "syene": {
+            "title": "Syene, 240 BC: 6 mm of shadow",
+            "setting": "A metre's stick in Syene at noon on the summer solstice of 240 BC.",
+            "reads": "Wikipedia: at noon the sun's zenith angle is the latitude minus its declination. The earth's axis is tilted by 23.44° today, and the tilt shrinks by 46.8″ a century. Aswan lies at 24°05′20″ north.",
+            "why": "Checks the shadow: 24.0889° − 23.7311° = 0.3578°, 6.25 mm by hand, 6.26 mm on the page, which rounds the sun to 23.73°.",
+            "step": "At the summer solstice the declination equals the axis's tilt. 240 BC lies 22.39 centuries before the year 2000, for there was no year nought: 23.44° + 22.39 · 46.8″ = 23.73°."
+          },
+          "ground": {
+            "title": "Lugano to Hamburg: 839 km due north",
+            "setting": "Lugano at 46.005°, Hamburg at 53.55° north.",
+            "reads": "Wikipedia: on the ellipsoid WGS 84 the distance from the equator along the meridian is a series in sines of the latitude. Lugano lies at 46°00′18″ north, Hamburg at 53°33′ north.",
+            "why": "Checks the ground: the page's integral against the printed series, 839,189 m both."
+          },
+          "crow": {
+            "title": "Syene to Alexandria: 843 km place to place",
+            "setting": "Syene and Alexandria, 3° of longitude apart, the ground measured from place to place.",
+            "reads": "Wikipedia: the angle between two places on a sphere follows from the spherical law of cosines, and the distance is that angle times the radius; a circle as long as the meridian has a radius of 6,367,449.146 m. Aswan 24°05′20″ N 32°53′59″ E, Alexandria 31°11′51″ N 29°53′33″ E.",
+            "why": "Checks the wrong way: it is 7 % longer than the 788 km due north, and the girth comes out too large by as much."
+          },
+          "disc": {
+            "title": "The disc: a sun 6,316 km up",
+            "setting": "Cleomedes' angle of 7.2°, drawn as a flat earth.",
+            "reads": "The European eTwinning project “Eratosthenes 2024”: on a flat earth the sun would have to be so near that its rays diverge noticeably. Wikipedia: in the Huainanzi, 2nd century BC, the sun's height is worked out this way, Eratosthenes' calculation inverted.",
+            "why": "Checks the rival assumption: 797.86 km / tan 7.2° = 6,316 km.",
+            "step": "The sun stands straight above stick 1. It, stick 1 and stick 2 make a right triangle with the ground as one leg; the angle at the sun is 7.2°, so the height is the ground over tan 7.2°."
+          },
+          "meridian": {
+            "title": "The whole meridian: 40,007.863 km",
+            "setting": "Any; the value stands among the figures as “Girth over the poles”.",
+            "reads": "Wikipedia: the polar circumference is 40,007.863 km, the perimeter of an ellipse; a circle of the same length has a radius of 6,367,449.146 m.",
+            "why": "Checks the ellipsoid and Simpson's rule: four times the integral from the equator to the pole gives the source's value, which is rounded to a metre."
+          }
+        }
+      },
+      "symbols": {
+        "eratosthenes_Us": "girth of the earth in stadia",
+        "eratosthenes_Ds": "distance from Syene to Alexandria in stadia",
+        "eratosthenes_s": "length of the shadow",
+        "eratosthenes_l": "length of the stick, 1 m",
+        "eratosthenes_phi": "latitude",
+        "eratosthenes_eps": "tilt of the earth's axis in 240 BC",
+        "eratosthenes_D": "ground due north",
+        "eratosthenes_m": "distance from the equator along the meridian",
+        "eratosthenes_d": "way from place to place",
+        "eratosthenes_R": "radius of a circle as long as the meridian",
+        "eratosthenes_dl": "difference in longitude",
+        "eratosthenes_H": "height of the near sun",
+        "eratosthenes_z": "sun's angle from the zenith",
+        "eratosthenes_U": "girth of the earth over the poles"
+      }
+    }
+  }
+}

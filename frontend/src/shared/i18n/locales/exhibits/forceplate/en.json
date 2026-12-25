@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "forceplate": {
+      "at": {
+        "scale": "Stand on a scale with a needle and bend your knees quickly. The needle drops at first, although you have not become lighter. Only as you brake at the bottom does it swing far beyond your weight.",
+        "you": "Here a figure jumps on a scale that follows every instant. You decide how deep it bends its knees, how hard it pushes off and how softly it lands."
+      },
+      "view_scene": "A figure jumps on a scale; beside it the dial with its needle and the weight as a mark",
+      "view_chart": "The scale's reading over time, from standing through the jump to standing again",
+      "view_trick": "Three bars: the take-off gives momentum, the flight takes twice as much away, the landing evens it out",
+      "scene": {
+        "standing": "standing",
+        "weight": "weight {{kg}} kg"
+      },
+      "chart": {
+        "reading": "reading, as a multiple of the weight",
+        "weight": "weight",
+        "time": "time in s",
+        "caption": "1 letting go, 2 catching oneself (braking begins only above the weight line), 3 pushing off, 4 flying, 5 landing, 6 standing up. The areas below and above the weight line are equal in total. Where a part is too short, its number is left out."
+      },
+      "bars": {
+        "push": "take-off",
+        "flight": "flight",
+        "landing": "landing"
+      },
+      "play": {
+        "title": "Jump",
+        "hint": "Let the figure jump and watch the needle just before the take-off. With the slider “Moment” you can hold any instant.",
+        "caption": "Heights, times and reading are computed, the heights to scale. The dot is the centre of mass. How the limbs bend to it is only drawn.",
+        "moment": "Moment",
+        "moment_hint": "Seconds since the figure began to let itself drop.",
+        "depth": "Depth of the dip",
+        "depth_hint": "How far the centre of mass sinks before the take-off.",
+        "most": "Greatest reading in the push",
+        "most_hint": "As a multiple of the weight. The model does not check whether legs can do it.",
+        "least": "Least reading before it",
+        "least_hint": "As a multiple of the weight. The smaller it is, the faster the figure lets itself drop.",
+        "give": "Depth of the landing",
+        "give_hint": "How far below its height in standing the centre of mass sinks on landing.",
+        "lower": "Lower at touchdown",
+        "lower_hint": "By how much the centre of mass is lower than at take-off when the feet touch the scale again.",
+        "mass": "Mass",
+        "mass_hint": "It changes the kilograms on the scale, not the height of the jump.",
+        "height": "Height of the jump",
+        "height_note": "from take-off",
+        "clock": "Height from the flight time",
+        "clock_note": "as a stopwatch reckons",
+        "flight": "Flight time",
+        "takeoff": "Speed at take-off",
+        "contact": "From standing to take-off",
+        "peak": "Greatest reading on landing",
+        "mean": "Mean reading",
+        "mean_note": "from standing to standing",
+        "status": {
+          "before": "The figure stands still and the scale shows its weight: {{kg}} kg. Start the jump.",
+          "sinking": "Less than the weight, down to {{least}} kg: the figure lets itself drop and sinks faster and faster.",
+          "braking": "More than the weight: the legs brake the sinking.",
+          "pushing": "More than the weight, at first {{most}} kg: the legs drive the figure upwards.",
+          "last": "Just before take-off less than the weight again: the figure is still rising but already slowing down.",
+          "flight": "In the air the scale shows nothing. The flight lasts {{flight}} s and goes {{height}} cm up.",
+          "landing": "The landing: up to {{landing}} kg while the legs catch the fall.",
+          "rise": "The figure stands up: the scale shows a little more than the weight at first, then a little less.",
+          "after": "Back to {{kg}} kg. Averaged over the whole jump the scale showed {{mean}} kg as well."
+        }
+      },
+      "sweet": {
+        "answer": "So what does the scale show? Less than the weight during the dip: whoever lets go presses less on the ground. For the figure as it starts, that is briefly only 18 instead of 70 kg. Then it brakes and pushes off, and the scale shows up to 196 kg. In the air it shows nothing, on landing up to 213 kg in this model.",
+        "trick": "The trick: what the scale shows too little of at one time, it shows too much of at another. Before and after the jump the figure stands still, so the two must cancel. In flight alone 378.8 N·s are missing, force times time. The take-off and the landing bring 189.4 N·s each.",
+        "caption": "The momentum of the figure as it starts, step by step: what take-off and landing give, the flight takes away.",
+        "mean": "That is why the reading, averaged over the whole jump, is exactly the weight. This does not depend on the model: it holds for every jump that begins and ends standing still, if the scale is fast enough.",
+        "dip": "Why go so deep? Because the distance counts over which the legs push. If the figure goes only half as deep, 13 instead of 26 cm, it rises 23 instead of 37 cm in this model with the same force. And why dip rather than start from a still squat? Whoever brakes a dip is already pushing hard at the lowest point; from a squat the force has to build up first. Linthorne calls that one advantage; what exactly is behind it is disputed."
+      },
+      "model": {
+        "intro": "The model follows the curve that the sports scientist Nicholas Linthorne recorded with a force plate. That is a scale in the floor, which here measured a thousand times a second. Everything happens straight up and down, and every height is that of the centre of mass.",
+        "reading": "A scale does not measure weight but how hard one presses on it. If the body is accelerated downwards, a is negative and the reading M is less than the mass. If it is accelerated upwards, the reading is greater. In the air a = −g, and it shows nothing.",
+        "area": "Force times time is momentum. The area the curve has gathered above the weight up to some instant, less the area below it, is the mass times the body's speed at that instant.",
+        "area_numbers": "For the figure as it starts, 189 N·s are left at take-off, so 2.71 m/s at 70 kg. In the last 0.02 s before it the scale already shows less than the weight again. That is why the figure is fastest just before take-off, not at the moment of take-off.",
+        "push": "From the lowest point the legs first push with p times the weight, then the force falls to nothing at take-off. The distance is fixed: the depth of the dip and another 9 cm up to tiptoe. Distance and force give the time and the speed. The fifth power is our choice, so that the force falls as late and as steeply as in Linthorne's record.",
+        "push_numbers": "So more force or more distance takes it higher. With at most 2.2 instead of 2.8 times the weight it is 22 instead of 37 cm. How quickly the figure drops beforehand changes only the time in this model, because you set the force yourself. For Linthorne's jumper a quick dip helped: the legs pushed harder at the bottom.",
+        "flight": "The speed at take-off gives the height. One can also just time the flight, as mats with a contact switch do. That is exact if the body lands as stretched as it took off.",
+        "measured": "Usually the knees are already a little bent on landing. If the centre of mass is 4 cm lower then, the clock gives 39.3 instead of 37.3 cm. Linthorne names 0.5 to 2 cm as the usual error. His jumper rose 37.5 cm with a dip, and 3.8 cm less from a squat without one.",
+        "to_weightless": "A scale that shows nothing at all, though no one jumps:",
+        "to_moon": "How high a jump goes on the moon:",
+        "to_muscle": "Why a muscle does not pull fast and hard at once:"
+      },
+      "computed": {
+        "closed": "The curve consists of six pieces, for which speed and height can be given in closed formulas. You choose the least and the greatest reading and the depth; the times follow because the figure is at rest at its lowest point. A test integrates the reading twice in small steps, as Linthorne did with his measurements, and arrives at the same motion.",
+        "dip": "While letting go, the reading falls on half a cosine wave from the weight to its least value; then it rises on a second one to its greatest. The braking begins once it is above the weight.",
+        "landing": "The landing is our assumption: an arch whose height and length are such that the figure comes to rest at the depth you set. After that it stands up within a second.",
+        "left_out": "Not in the model: the sharp impact in the first moment of a real landing, swinging arms, sideways motion, the air, the sluggishness of a bathroom scale, and whether legs can push that hard from that depth. Real curves are less smooth and differ from person to person."
+      },
+      "symbols": {
+        "F": "force between feet and scale",
+        "m": "mass of the figure",
+        "g": "acceleration of free fall",
+        "a": "acceleration of the centre of mass, upwards positive",
+        "M": "reading of the scale",
+        "t": "time; in the formula for the push, from the lowest point on",
+        "v": "speed of the centre of mass; in the formula for the height, that at take-off",
+        "p": "greatest reading divided by the weight",
+        "T": "length of the push",
+        "D": "depth of the dip",
+        "H": "height above standing at take-off, 0.09 m",
+        "h": "height of the jump from take-off",
+        "hU": "height a clock gives",
+        "tF": "flight time",
+        "l": "least reading divided by the weight",
+        "s": "time within the part divided by its length, from 0 to 1",
+        "q": "height of the landing's arch",
+        "Tg": "length of the whole jump, from standing to standing"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "forceplate_J": "momentum at take-off",
+        "forceplate_m": "mass of the figure",
+        "forceplate_v": "speed at take-off",
+        "forceplate_vt": "speed of the centre of mass during the push",
+        "forceplate_g": "acceleration of free fall",
+        "forceplate_t": "flight time",
+        "forceplate_down": "time to the lowest point",
+        "forceplate_T1": "length of the letting go",
+        "forceplate_T2": "length of the catching, down to the lowest point",
+        "forceplate_T3": "length of the push",
+        "forceplate_dh": "the clock's error",
+        "forceplate_h": "height of the jump",
+        "forceplate_F": "force between feet and scale",
+        "forceplate_mean": "mean reading",
+        "forceplate_whole": "length of the whole jump"
+      },
+      "cases": {
+        "forceplate": {
+          "impulse": {
+            "setting": "The figure as it starts: 70 kg, 26 cm deep, at most 2.8 times the weight.",
+            "title": "The take-off gives 188 N·s",
+            "reads": "The momentum at take-off.",
+            "why": "Compares with the jump Linthorne measured. Depth, force and the curve's shape were chosen after his figure; what is checked is that his momentum follows from them too."
+          },
+          "airborne": {
+            "setting": "The figure as it starts: 70 kg, 26 cm deep, at most 2.8 times the weight.",
+            "title": "0.553 s in the air",
+            "reads": "The time from take-off to touchdown.",
+            "why": "Compares with the measured flight time of the same jump."
+          },
+          "down": {
+            "setting": "The figure as it starts: 70 kg, 26 cm deep, at most 2.8 times the weight.",
+            "title": "0.45 s to the lowest point",
+            "reads": "The time from the first letting go to the rest at the bottom.",
+            "why": "Checks the times that the model finds by itself. The value compared with is read off a printed curve, to about 0.01 s."
+          },
+          "mean": {
+            "setting": "The figure as it starts: 70 kg, 26 cm deep, at most 2.8 times the weight.",
+            "title": "On average the weight: 70 kg",
+            "reads": "The reading averaged from standing to standing again.",
+            "why": "Checks the page's answer: the areas under all six pieces of the curve must add up to the weight times the time.",
+            "step": "Before and after, the figure stands still, so its momentum is zero both times. Hence the integral of force minus weight is zero."
+          },
+          "clock": {
+            "title": "Landed 4 cm lower: 2 cm too much",
+            "setting": "At touchdown the centre of mass is 4 cm lower than at take-off.",
+            "reads": "The height from the flight time minus the height of the jump.",
+            "why": "Checks the error the source gives for 1 to 4 cm: 0.5 to 2 cm."
+          },
+          "work": {
+            "title": "The height from the work: 24.6 cm",
+            "setting": "20 cm deep, at most 2.5 times the weight.",
+            "reads": "The height of the jump.",
+            "why": "Checks the height in a second way: by force times distance instead of force times time.",
+            "step": "Force minus weight, times speed, is summed numerically over the push of 29 cm. This work divided by the weight is the height."
+          }
+        }
+      }
+    }
+  }
+}

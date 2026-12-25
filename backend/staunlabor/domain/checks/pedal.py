@@ -18,7 +18,7 @@ assumed as one number: it comes out of an assumed machine (``k``, ``R``,
 published on 8 September 2026.
 
 There is no time loop on the server: the page draws the browser port
-(``simulate/pedal.ts``), held to this engine by ``engine-cases.json``; what is
+(``simulate/pedal.ts``), held to this engine by ``simulate/cases``; what is
 measured here is the engine's :func:`figures`, the numbers the page shows. The
 expected values are the sources' formulas worked by hand, never the engine's
 closed forms.

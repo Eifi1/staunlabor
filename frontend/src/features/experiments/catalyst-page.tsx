@@ -10,6 +10,7 @@ import { BuildPending } from "./build-pending";
 import { CatalystComputed, CatalystModel, CatalystTrick } from "./catalyst-sections";
 import { AirChart, ChannelView, HeatChart } from "./catalyst-views";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/catalyst";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RunPauseButton } from "./play-controls";
@@ -54,6 +55,7 @@ export function CatalystPage() {
   return (
     <ExhibitFrame
       exhibit="catalyst"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.catalyst.at.honeycomb")}</p>

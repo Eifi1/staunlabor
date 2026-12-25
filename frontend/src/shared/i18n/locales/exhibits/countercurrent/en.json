@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "countercurrent": {
+      "at": {
+        "duck": "A duck stands on the ice. Its body is at 40 °C, its feet are bare. Yet they need blood, and that comes warm from the body.",
+        "vein": "Here you look into its leg: an artery brings the blood down, a vein takes it back. Lay the two side by side and see how much warmth the feet still cost."
+      },
+      "view_leg": "The duck’s leg with artery and vein, coloured by the blood’s temperature",
+      "view_chart": "The blood’s temperature in artery and vein from the body to the foot",
+      "view_loss": "The loss of warmth over the contact between the vessels, for all three arrangements",
+      "scene": {
+        "body": "Body {{c}} °C",
+        "arrives": "to the foot",
+        "leaves": "from the foot",
+        "returns": "back in the body",
+        "ground": "Ground {{c}} °C",
+        "loss": "{{watts}} W go into the ground"
+      },
+      "play": {
+        "title": "Move the vein",
+        "hint": "Choose how artery and vein lie in the leg. Watch the watts that go into the ground.",
+        "arrangement": "Artery and vein",
+        "arrangements": {
+          "apart": "apart",
+          "same": "same direction",
+          "opposite": "opposite"
+        },
+        "caption": "Blue is cold blood, red is warm; the leg is drawn far too wide. The small arrows show where the blood flows, not how fast. In the same direction the vein must first go up, then down beside the artery and up again.",
+        "contact": "Contact between the vessels",
+        "contact_hint": "How much warmth passes from vessel to vessel for each degree between them. It acts only when they lie side by side.",
+        "flow": "Blood into the feet",
+        "flow_hint": "For both feet together. A duck can narrow its vessels.",
+        "ground": "Ground",
+        "ground_hint": "0 °C is melting ice.",
+        "loss": "The feet cost",
+        "saved": "Saved",
+        "exchanged": "Handed over in the leg",
+        "arrives": "Blood to the foot",
+        "leaves": "Blood from the foot",
+        "returns": "Blood back in the body",
+        "status": {
+          "frost": "The blood leaves the foot at {{leaves}} °C: in this model it would freeze. More blood keeps it warm but costs more warmth.",
+          "apart": "Apart, the blood reaches the foot at 40 °C. Warm feet, and they cost {{loss}} W.",
+          "none": "Without contact nothing passes from vessel to vessel: {{loss}} W, as when apart.",
+          "same": "Same direction: {{loss}} W instead of {{apart}} W. On the way both streams become equally warm at best, and there it ends.",
+          "opposite": "Opposite: {{loss}} W instead of {{apart}} W. The blood reaches the foot at {{arrives}} °C and comes back into the body at {{returns}} °C."
+        }
+      },
+      "chart": {
+        "up": "Temperature of the blood, °C",
+        "body": "Body",
+        "foot": "Foot",
+        "artery": "in the artery",
+        "vein": "in the vein",
+        "caption": "How warm the blood is along the two vessels. The tinted gap drives the warmth across when they touch. The triangles show where it flows."
+      },
+      "loss": {
+        "up": "Loss in W",
+        "along": "Contact between the vessels in W/K",
+        "apart": "apart",
+        "same": "same direction",
+        "opposite": "opposite",
+        "measured": "measured on mallards in water: {{watts}} W",
+        "caption": "5 ml of blood a minute, ground at 0 °C. In the same direction more contact soon stops helping; in opposite directions it goes on helping."
+      },
+      "model": {
+        "intro": "Two equal streams of blood lie side by side, one warm, one cold. How much warmth crosses over depends on how well they touch, how much blood flows and in which direction.",
+        "stream": "On the left stands how much warmth the blood carries for each degree. N says how large the contact between the vessels is compared with that.",
+        "same": "If both flow the same way, this share crosses over, measured by the difference where they enter. It is half at most: then both are equally warm.",
+        "opposite": "If they flow against each other it is this share. With enough contact it becomes nearly all.",
+        "loss": "In the foot the blood gives up the share φ of what it is warmer than the ground. What goes into the ground depends on both: on the foot, and on what was handed over in the leg already.",
+        "numbers": "With 5 ml of blood a minute and ice under the feet, vessels apart cost 9.0 W, the same direction 5.2 W, opposite 1.1 W. Less blood saves still more: with 2 ml a minute, opposite, only 0.2 W are left.",
+        "measured": "On mallards it was measured in 1975: in water of 0 to 20 °C the feet lost some 0.49 W. That is 5 % of all their warmth, writes Ducks Unlimited Canada; the whole duck would then give off about 10 W. With its assumed values our model starts at a good twice that. It would meet the measurement with more contact, 7.4 W/K, or with less blood, 3.2 ml a minute.",
+        "frost": "It must not be too thrifty. On ground at −10 °C the blood, flowing opposite, would leave the foot at −8 °C, and the foot would freeze. In the model 12 ml a minute keep it just above zero and cost 5.8 W instead of 1.4 W. According to Ducks Unlimited, waterfowl too let more blood into their feet again below freezing.",
+        "links": "How other animals save warmth, and a pipe that is meant to conduct it as well as possible:"
+      },
+      "computed": {
+        "system": "What is computed is a balance: everywhere in the leg the temperature stays the same over time and changes only from place to place.",
+        "balance": "What the artery loses on a stretch of the way, the vein gains. Plus holds for the same direction, minus for opposite.",
+        "solved": "Both equations have an exact solution; nothing is approximated in steps. Then the loop closes: how cold the blood leaves the foot decides how cold the next blood arrives there.",
+        "assumed": "Assumed are: 5 ml of blood a minute for both feet, 3 W/K between the vessels and 0.4 W/K between feet and ground. We found no measurement of these for a duck.",
+        "left_out": "Not in the model: what the leg loses to the air on the way, the veins under the skin that bypass the exchange, and the surges of warm blood in cold feet. Nor does a real mallard have two vessels but a whole net of them."
+      },
+      "sweet": {
+        "trick": "The trick is the direction. If both streams flow the same way, the hottest blood meets the coldest first. The difference melts away, and at half it ends.",
+        "against": "Against each other, hot blood meets blood that is nearly warm already, and cooled blood meets blood that is quite cold. So a small difference remains everywhere, here 3.6 °C, and warmth crosses over all the way. The blood reaches the foot at 5.0 °C and comes back at 36 °C. Cold feet are therefore not the damage but the protection: what is cold already hardly loses any more warmth.",
+        "gill": "Gills use the same for oxygen: the blood flows against the water and, according to Wikipedia, takes out over 80 %. In the same direction, with two equal streams, half at most would cross over."
+      },
+      "symbols": {
+        "C": "warmth the blood carries for each degree",
+        "rho": "density of blood, 1.06",
+        "c": "heat capacity of blood, taken as animal tissue’s, 3.5",
+        "V": "blood each second",
+        "k": "contact between the vessels",
+        "N": "contact compared with the stream of blood",
+        "eps_same": "share handed over, same direction",
+        "eps_opposite": "share handed over, opposite",
+        "phi": "share the blood gives up in the foot",
+        "G": "warmth from the feet into the ground, 0.4",
+        "Q": "loss of warmth from the feet",
+        "Tb": "temperature of the body, 40",
+        "Tg": "temperature of the ground",
+        "eps": "share handed over in the leg",
+        "Ta": "temperature in the artery",
+        "Tv": "temperature in the vein",
+        "x": "place in the leg: 0 at the body, 1 at the foot"
+      }
+    },
+    "checks": {
+      "cases": {
+        "countercurrent": {
+          "half": {
+            "title": "Same direction: never more than half",
+            "setting": "Same direction, contact 10 W/K, 1 ml of blood a minute.",
+            "reads": "Wikipedia: with equal flows only half crosses over, however long the exchanger is.",
+            "why": "Checks the limit with much contact: 50 %."
+          },
+          "same": {
+            "title": "Same direction with little contact",
+            "setting": "Same direction, contact 0.3 W/K, 5 ml of blood a minute.",
+            "reads": "Wikipedia: ε = (1 − e^(−N(1+C_r)))/(1 + C_r). For equal streams C_r = 1.",
+            "why": "Checks the share handed over before half is reached: 42.8 %."
+          },
+          "opposite": {
+            "title": "Opposite: over nine tenths",
+            "setting": "Opposite, contact 3 W/K, 5 ml of blood a minute.",
+            "reads": "Wikipedia: for equal streams against each other ε = N/(1 + N).",
+            "why": "Checks the share handed over in opposite directions: 90.7 %."
+          },
+          "apart": {
+            "title": "Vessels apart: 8.98 W",
+            "setting": "Apart, 5 ml of blood a minute, ground at 0 °C.",
+            "reads": "Wikipedia: against a fixed temperature a stream gives up the share 1 − e^(−N). The body’s 104 °F, that is 40 °C, is from Ehrlich and others.",
+            "why": "Checks what the feet cost without exchange.",
+            "step": "5 ml a minute carry 1.06 · 3.5 · 5/60 = 0.309 W/K. Of that the foot takes 1 − e^(−0.4/0.309) = 72.6 %. Times a difference of 40 °C that is 8.98 W."
+          },
+          "loop": {
+            "title": "Opposite: 1.12 W, round by round",
+            "setting": "Opposite, contact 3 W/K, 5 ml of blood a minute, ground at 0 °C.",
+            "reads": "Wikipedia: the shares for opposite streams and for a stream against a fixed temperature.",
+            "why": "Checks the closed loop of leg and foot.",
+            "step": "Begin with 0 °C in the vein. The blood to the foot is then at 40 − 0.907 · 40 = 3.7 °C, and after the foot 27.4 % of that is left. Start again with it until nothing changes any more: 4.97 °C there, 1.36 °C back, times 0.309 W/K makes 1.12 W."
+          }
+        }
+      },
+      "symbols": {
+        "countercurrent_N": "contact compared with the stream of blood",
+        "countercurrent_k": "contact between the vessels",
+        "countercurrent_C": "warmth the blood carries for each degree",
+        "countercurrent_Q": "loss of warmth from the feet",
+        "countercurrent_G": "warmth from the feet into the ground, 0.4",
+        "countercurrent_Tb": "temperature of the body, 40",
+        "countercurrent_Tg": "temperature of the ground",
+        "countercurrent_phi": "share the blood gives up in the foot",
+        "countercurrent_Ta": "temperature in the artery",
+        "countercurrent_Tv": "temperature in the vein",
+        "countercurrent_epsilon": "share handed over in the leg"
+      }
+    }
+  }
+}

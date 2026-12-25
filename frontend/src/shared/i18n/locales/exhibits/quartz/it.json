@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "quartz": {
+      "at": {
+        "watch": "In un orologio al quarzo c’è un minuscolo diapason di quarzo, lungo poco più di tre millimetri. Qui è scoperto e disegnato in grande. Oscilla 32 768 volte al secondo, troppo in fretta per l’occhio e troppo acuto per l’orecchio.",
+        "push": "Il quarzo si piega quando gli si applica una tensione elettrica. Al contrario, dà una tensione quando si piega. Così un piccolo circuito può spingere il diapason e insieme ascoltarlo.",
+        "look": "Dal diapason una catena di interruttori porta alla lancetta. Segua il ritmo da sinistra a destra e rallenti il tempo finché riesce a vederlo."
+      },
+      "view_scene": "Un diapason di quarzo, una catena di interruttori numerati con lampade e un quadrante con due lancette dei secondi",
+      "view_chart": "Quanti secondi la temperatura costa all’orologio in 30 giorni, con la cima a 25 °C",
+      "view_trick": "Quarzo e acciaio a confronto: il quarzo resta quasi piatto, l’acciaio scende ripido",
+      "play": {
+        "title": "L’orologio, aperto",
+        "hint": "Rallenti il tempo e guardi la catena contare. Scaldi o raffreddi il diapason, ne cambi le misure o il numero di dimezzamenti. A ogni cambiamento le due lancette ripartono dall’alto.",
+        "caption": "La lancetta spessa è quella dell’orologio, quella sottile mostra il secondo vero. Le lampade e i rebbi troppo veloci per l’occhio sono pallidi. Il diapason è ingrandito, la sua oscillazione molto esagerata.",
+        "speeds": {
+          "1": "Tempo reale",
+          "1024": "1024× più lento",
+          "32768": "32 768× più lento"
+        },
+        "trim": "Accordare il diapason",
+        "temperature": "Temperatura",
+        "temperature_hint": "La temperatura del diapason. Al polso è vicina a quella della Sua pelle.",
+        "length": "Lunghezza dei rebbi",
+        "length_hint": "I rebbi più lunghi oscillano più lentamente. Conta già un millesimo di millimetro.",
+        "thickness": "Spessore dei rebbi",
+        "thickness_hint": "Misurato nella direzione in cui oscillano. I rebbi più spessi sono più rigidi e oscillano più in fretta.",
+        "stages": "Dimezzamenti",
+        "stages_hint": "Quanti interruttori ha la catena. Ognuno dimezza il ritmo.",
+        "status": {
+          "right": "In questo modello l’orologio va bene: {{n}} dimezzamenti fanno di {{hz}} oscillazioni un passo.",
+          "fast": "La lancetta fa {{steps}} passi al secondo. L’orologio va troppo in fretta.",
+          "slow": "La lancetta fa solo {{steps}} passi al secondo. L’orologio va troppo lento.",
+          "gains_day": "L’orologio va avanti di {{s}} s al giorno.",
+          "loses_day": "L’orologio resta indietro di {{s}} s al giorno.",
+          "gains_month": "L’orologio va avanti di {{s}} s in 30 giorni.",
+          "loses_month": "L’orologio resta indietro di {{s}} s in 30 giorni."
+        },
+        "hz_tile": "Il diapason oscilla a",
+        "steps_tile": "La lancetta scatta a",
+        "day_tile": "Anticipo in un giorno",
+        "gain_note": "Meno: l’orologio resta indietro.",
+        "month_tile": "Anticipo in 30 giorni",
+        "shift_tile": "Per la temperatura",
+        "ppm_note": "ppm: milionesimi",
+        "trimmed_tile": "La lunghezza giusta sarebbe",
+        "nm_tile": "Lunghezza per un milionesimo"
+      },
+      "chart": {
+        "month": "secondi in 30 giorni",
+        "day": "secondi al giorno",
+        "temperature": "temperatura in °C",
+        "steel": "acciaio",
+        "quartz": "quarzo",
+        "caption": "Solo l’effetto della temperatura, per un diapason giusto a 25 °C. Più caldo o più freddo, l’orologio resta sempre indietro."
+      },
+      "sweet": {
+        "answer": "I secondi li conta una catena di interruttori, e quello che conta davvero sono le oscillazioni. Il primo interruttore scatta a ogni oscillazione, il secondo ogni due, il terzo ogni quattro. Dopo quindici interruttori sono passate 32 768 oscillazioni e la lancetta riceve una spinta. Per questo il diapason è accordato proprio su questo numero: è il prodotto di quindici fattori 2.",
+        "top": "Contare non basta, anche il ritmo deve restare uguale. Il trucco sta nel taglio: il diapason viene tagliato dal cristallo in modo che oscilli più in fretta a circa 25 °C. Intorno a una cima il terreno è piatto, e un grado di differenza non cambia quasi nulla. Un diapason d’acciaio qui non ha una cima. Rallenta di altrettanto a ogni grado.",
+        "caption": "Entrambi i diapason sono giusti a 25 °C. Anche il quarzo perde, ma così poco che qui quasi non si vede.",
+        "numbers": "Un grado in più costa al diapason di quarzo 0,003 s al giorno, a un tipico diapason d’acciaio 7,4 s. Con dieci gradi in più sono 0,29 s e 74 s. Per il quarzo, stare dieci volte più lontano dalla cima costa cento volte tanto, e allo stesso modo da entrambe le parti: anche al freddo l’orologio resta indietro."
+      },
+      "model": {
+        "intro": "Ogni rebbio è un’asta fissata in basso e libera in alto. Se la si piega torna indietro come una molla, e la sua stessa massa la porta oltre il centro.",
+        "fork": "Quanto in fretta oscilla un’asta così dipende dalle sue misure e dal materiale. Più spessa è più veloce, più lunga è più lenta. Quanto è larga non conta.",
+        "fork_numbers": "Con quarzo spesso 0,402 mm questo modello vuole una lunghezza di 3,284 mm per 32 768 Hz. Un’oscillazione dura allora 30,5 milionesimi di secondo.",
+        "length": "La lunghezza conta doppio: se il rebbio è troppo lungo di un milionesimo, il diapason oscilla troppo lento di due milionesimi.",
+        "length_numbers": "Un millesimo di millimetro di troppo, e l’orologio resta indietro di 52,6 s al giorno. Per una precisione di un milionesimo la lunghezza dovrebbe essere giusta entro 1,64 nm. Invece di tagliare con tanta precisione, i diapason veri si regolano dopo, per esempio con il laser.",
+        "chain_intro": "Ogni interruttore della catena ha due posizioni. Scatta quando quello prima di lui torna indietro, cioè la metà delle volte.",
+        "chain": "Ogni dimezzamento divide il ritmo per due. Dopo n interruttori è diviso per 2 alla n.",
+        "chain_numbers": "Da 32 768 si passa a 16 384, poi a 8192 e così via fino a 2 e 1. Con un interruttore in meno la lancetta andrebbe il doppio più veloce, con uno in più la metà.",
+        "temperature": "Lontano dalla cima il diapason rallenta, allo stesso modo da entrambe le parti. La perdita cresce con il quadrato della distanza.",
+        "temperature_numbers": "A 5 °C mancano 13,6 milionesimi, cioè 35,3 s in 30 giorni. A 45 °C è lo stesso. Il numero β viene dalla scheda tecnica di un produttore; da un pezzo all’altro varia un poco.",
+        "beside_fork": "Un grande diapason d’acciaio che si può sentire:",
+        "beside_clock": "Un orologio a cui un pendolo dà il ritmo:"
+      },
+      "computed": {
+        "system": "La pagina usa formule chiuse e conta oscillazioni intere. Le lampade mostrano questo conto, interruttore per interruttore.",
+        "count": "La lancetta ha fatto tanti passi quante volte 2 alla n sta per intero nel numero delle oscillazioni. Ciò di cui il ritmo si scosta da un passo al secondo si accumula durante il giorno.",
+        "real": "La lunghezza è accordata su questo modello, non su un orologio vero. Alcuni ricercatori hanno misurato un diapason vero: lungo 3,12 mm, spesso 0,402 mm. La formula gli dà 36 293 Hz, l’11 % in più dei 32 768 Hz per cui era costruito. Come ragioni probabili indicano il peso degli elettrodi depositati sopra, la direzione nel cristallo e piccole differenze di forma.",
+        "factory": "Ci sono differenze anche da un diapason all’altro. Una scheda tecnica ammette 20 milionesimi in più o in meno a 25 °C, che sarebbero 52 s in 30 giorni. Molti orologi economici lasciano perciò apposta che il diapason oscilli un po’ troppo in fretta e saltano qualche oscillazione a intervalli fissi.",
+        "left_out": "Restano fuori: il circuito che tiene in moto il diapason e il suo effetto sul ritmo, gli elettrodi, le differenze tra i cristalli, l’invecchiamento e il piccolo motore della lancetta. Senza il circuito il diapason si fermerebbe presto."
+      },
+      "symbols": {
+        "f0": "frequenza del diapason a 25 °C",
+        "alpha": "prima soluzione di cos α · cosh α = −1, per un’asta fissata a un capo",
+        "a": "spessore del rebbio nella direzione dell’oscillazione",
+        "l": "lunghezza del rebbio",
+        "E": "modulo di Young del quarzo: quanto è rigido",
+        "rho": "densità del quarzo",
+        "df": "scarto della frequenza",
+        "dl": "di quanto il rebbio è troppo lungo",
+        "fn": "passi della lancetta al secondo",
+        "f": "frequenza del diapason",
+        "n": "numero di dimezzamenti",
+        "beta": "quanto è curva la cima",
+        "T": "temperatura del diapason",
+        "T0": "temperatura alla cima, 25 °C",
+        "N": "passi della lancetta finora",
+        "t": "tempo",
+        "G": "di quanto l’orologio va avanti in un giorno",
+        "D": "durata del giorno, 86 400 s"
+      }
+    },
+    "checks": {
+      "cases": {
+        "quartz": {
+          "chain": {
+            "title": "Dimezzato quindici volte: un passo",
+            "setting": "Il diapason accordato a 25 °C, 15 interruttori.",
+            "reads": "Il ritmo viene diviso quindici volte per due.",
+            "why": "Verifica che la catena faccia di 32 768 oscillazioni esattamente un passo al secondo."
+          },
+          "real_fork": {
+            "title": "Un diapason misurato",
+            "setting": "Rebbi lunghi 3,12 mm e spessi 0,402 mm a 25 °C.",
+            "reads": "La frequenza segue da lunghezza, spessore, rigidità e densità.",
+            "why": "Verifica la formula sul calcolo di un articolo di ricerca: 36 293 Hz. Il diapason era costruito per 32 768 Hz; la pagina spiega la differenza dell’11 % sotto «Come si calcola»."
+          },
+          "example": {
+            "title": "L’esempio della scheda tecnica",
+            "setting": "Il diapason accordato a 45 °C, 20 gradi sopra la cima.",
+            "reads": "La perdita è β per il quadrato della distanza dalla cima.",
+            "why": "Verifica la curva della temperatura. Il produttore calcola −13,6 milionesimi."
+          },
+          "year": {
+            "title": "Dieci gradi di differenza per un anno",
+            "setting": "Il diapason accordato a 35 °C.",
+            "reads": "La perdita in milionesimi, per i secondi di un anno.",
+            "why": "Verifica il passaggio dai milionesimi ai secondi. Wikipedia dà 110 s all’anno e prende β come −0,035; la pagina prende il −0,034 della scheda tecnica e arriva a 107 s."
+          },
+          "cold_month": {
+            "title": "Un mese freddo",
+            "setting": "Il diapason accordato a 5 °C, per 30 giorni.",
+            "reads": "La perdita in milionesimi, per i secondi di 30 giorni.",
+            "why": "Verifica il lato freddo della curva. A mano, −35,25 s.",
+            "step": "La curva è nella fonte, il numero è nostro: −0,034 milionesimi per 20 per 20, per 30 giorni di 86 400 s."
+          },
+          "micron": {
+            "title": "Un millesimo di millimetro di troppo",
+            "setting": "Rebbi più lunghi di 0,001 mm rispetto all’accordatura, a 25 °C.",
+            "reads": "La frequenza cala con il quadrato della lunghezza.",
+            "why": "Verifica quanto è sensibile il diapason. A mano, −52,6 s al giorno.",
+            "step": "La formula è nella fonte, il numero è nostro. Dividiamo la lunghezza giusta per quella troppo grande, ne prendiamo il quadrato e guardiamo che cosa manca a 1. Per 86 400 s, è la perdita di un giorno."
+          }
+        }
+      },
+      "symbols": {
+        "quartz_fn": "passi della lancetta al secondo",
+        "quartz_f": "frequenza del diapason",
+        "quartz_n": "numero di dimezzamenti",
+        "quartz_a": "spessore del rebbio nella direzione dell’oscillazione",
+        "quartz_l": "lunghezza del rebbio",
+        "quartz_E": "modulo di Young del quarzo",
+        "quartz_rho": "densità del quarzo",
+        "quartz_rel": "scarto della frequenza, in proporzione",
+        "quartz_beta": "quanto è curva la cima",
+        "quartz_T": "temperatura del diapason",
+        "quartz_T0": "temperatura alla cima, 25 °C",
+        "quartz_G": "di quanto l’orologio va avanti",
+        "quartz_D": "secondi del periodo",
+        "quartz_l0": "lunghezza accordata"
+      }
+    }
+  }
+}

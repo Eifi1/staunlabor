@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "noisewall": {
+      "view_scene": "Road, wall and ear from the side: a tone’s waves run over the wall’s edge and bend down behind it.",
+      "view_bands": "Bars for eight octaves: what the vehicle gives off and what of it comes over the wall.",
+      "view_detour": "Curves for light and three tones: how much an edge takes, the longer the detour over it.",
+      "at": {
+        "wall": "A road, a wall, a garden behind it. From there the lorry is out of sight, but one still hears it: the sound comes over the wall’s edge and bends down behind it. Light does so too, only so little that nobody notices.",
+        "page": "Here you build the wall yourself, place the ear behind it and choose which tone is drawn. The bars show how much the wall takes from each pitch."
+      },
+      "play": {
+        "title": "A wall beside the road",
+        "hint": "Choose a deep tone and a high one and compare how much arrives behind the wall. Then raise the ear until it sees over the wall.",
+        "caption": "To scale, the waves much slowed: every crest of the chosen tone, behind the wall the paler the weaker it is. Bold: the way over the edge; dashed: the straight way.",
+        "caption_some": "To scale, the waves much slowed; for this tone only one crest in {{step}} is drawn, behind the wall the paler the weaker it is. Bold: the way over the edge; dashed: the straight way.",
+        "vehicle": "What drives past",
+        "vehicles": {
+          "lorry": "Lorry",
+          "car": "Car"
+        },
+        "tone": "Tone drawn (Hz)",
+        "wall": "Height of the wall",
+        "wall_hint": "From the ground to the edge. In the model the wall is thin, tight and endlessly long.",
+        "ear": "Height of the ear",
+        "ear_hint": "1.6 m: someone stands in the garden. Over 2 m: at a house’s window.",
+        "behind": "Ear behind the wall",
+        "behind_hint": "How far the ear is from the wall.",
+        "road": "Road before the wall",
+        "road_hint": "How far the vehicle is from the wall. The nearer, the longer the detour.",
+        "speed": "Speed",
+        "speed_hint": "With speed the tyres grow louder faster than the engine does.",
+        "tiles": "This much the wall takes",
+        "whole": "from the whole noise",
+        "from_engine": "from the engine alone",
+        "from_tyres": "from the tyres alone",
+        "from_road": "from a whole road",
+        "light": "this deep light would get into the shadow",
+        "sound_hint": "Noise in which every octave is as strong as computed. Small loudspeakers hardly give the two deepest; headphones do best.",
+        "place": "Heard",
+        "places": {
+          "behind": "with the wall",
+          "open": "without the wall"
+        },
+        "status": {
+          "shadow": "The way over the edge is {{detour}} longer than the straight one. From {{hz}} Hz the wall takes {{loss}} dB; {{share}} % of the power arrives.",
+          "most": "The way over the edge is {{detour}} longer than the straight one. From {{hz}} Hz the wall takes {{loss}} dB: the model credits one edge with no more.",
+          "seen": "The ear sees over the wall to the road. The edge still takes {{loss}} dB from {{hz}} Hz.",
+          "nothing": "The ear sees over the wall to the road. From {{hz}} Hz the wall takes nothing."
+        }
+      },
+      "chart": {
+        "level": "sound power, dB",
+        "octave": "octave around … Hz",
+        "caption": "Outline: what the vehicle gives off. Filled: what of it comes over the wall, without the way through the air, which weakens all tones alike. Above it the difference in dB.",
+        "loss": "what the edge takes, dB",
+        "detour": "detour over the edge",
+        "light": "light",
+        "detour_caption": "The same curve four times, for light and for 8000, 1000 and 63 Hz; along by powers of ten. Dashed: the detour at your wall, if it stands in the way."
+      },
+      "model": {
+        "intro": "Where the wall blocks the straight way, sound is left with the way over its edge. All that matters is how much longer that is: the detour.",
+        "detour": "The detour is the stretch from the vehicle to the edge and on to the ear, less the straight stretch. Where the ear sees over the wall it counts as negative.",
+        "fresnel": "Whether a detour is long is decided by the wavelength. In 1968 Maekawa of Japan measured how much sound is lost behind a screen and drew it over the Fresnel number, the detour in half wavelengths. This formula runs fairly well through his chart:",
+        "loss": "The longer the detour and the shorter the wave, the more is lost. Where the edge just touches the line of sight it is 4.8 dB. The model lets a single edge take no more than 20 dB, as the standard ISO 9613-2 does; below naught it counts naught.",
+        "numbers": "As the page opens the wall is 3 m high, the road 8 m before it, the ear 20 m behind: the detour is 53 cm. From the deepest octave, around 63 Hz, that takes 8.4 dB, a seventh of the power is left; from 2000 Hz up it is 20 dB, a hundredth is left. Before the wall the lorry’s strongest octave is the one around 1000 Hz, behind it the one around 63 Hz.",
+        "real": "Real walls do less. The U.S. road administration reckons 5 dB as soon as the wall blocks the view, and about 1.5 dB for each metre more: for this wall that would be 8.8 dB. The model gives 17.4 dB(A) for a vehicle right opposite and 13.8 dB(A) for a whole road. The (A) means that each pitch counts roughly as the ear hears it.",
+        "left_out": "The model leaves out: the ground, which throws sound back and swallows it; the wall’s ends and what goes through it; houses that throw sound back; and the air. Wind and layers of air of different warmth bend the ways of sound.",
+        "decibel": "What a decibel is, and why decibels do not simply add up:"
+      },
+      "computed": {
+        "source": "The noise at the start comes from the European method for noise maps, CNOSSOS-EU. For each octave it says how strong the tyres are and how strong the engine, and how that grows with speed; the figures are written for 70 km/h. Both come from one point 5 cm above the road, and their powers add up.",
+        "weighting": "Then the calculation takes from each octave what the wall takes, weights it as the ear does and adds up the powers.",
+        "road": "A whole road is vehicles in every direction from the ear. For the far ones the way over the wall is hardly longer than the straight one, and the wall takes less from them. What is left is averaged over equal angles; this formula is derived here.",
+        "closed": "All of it is closed formulas, no steps in time. The waves in the picture are circles round the vehicle and, behind the wall, arcs round the edge; the same formula says how pale an arc is."
+      },
+      "sweet": {
+        "answer": "The trick: every wave bends round an edge, but it measures the detour by its own length. Until only a hundredth is left in this model, the detour may be 2.4 wavelengths. For a tone of 63 Hz that is 13 m, for 1000 Hz 83 cm, for 8000 Hz 10 cm. For light it is a thousandth of a millimetre.",
+        "light": "That is why one does not see round corners. A wave of 63 Hz is 5.4 m long, one of green light ten million times shorter. By the same formula light would get only 14 mm into the shadow of the wall at the start, measured 20 m behind it, until a hundredth is left. To sound the whole garden there lies open.",
+        "weighted": "That behind the wall “the hum stays and the hiss goes” is true of the pitches, not of engine and tyres. The tyres, too, are strongest around 1000 Hz. In dB(A) the wall at the start takes 17.2 from the engine and 17.5 from the tyres: almost the same. Without the ear’s weighting it is 11 and 16 dB, as the engine gives off much deep sound.",
+        "slits": "That light, too, bends round edges shows once the opening is narrow enough:",
+        "whisper": "The other way round, short waves obey a mirror while long ones run past it:"
+      },
+      "symbols": {
+        "delta": "detour over the edge",
+        "a": "distance from the road to the wall",
+        "b": "distance from the ear to the wall",
+        "H": "height of the wall",
+        "h": "height of the ear",
+        "s": "height of the source above the road, 0.05 m",
+        "loss": "what the wall takes from the tone",
+        "lambda": "wavelength: 343 m/s over the pitch",
+        "LR": "the tyres’ sound power in one octave",
+        "LM": "the engine’s sound power in one octave",
+        "tyres": "the table’s figures for the tyres",
+        "engine": "the table’s figures for the engine",
+        "v": "speed",
+        "v0": "speed the table is written for: 70 km/h",
+        "loss_road": "what the wall takes from a whole road in one octave",
+        "loss_k": "what it takes from a vehicle in direction k",
+        "n": "number of equal angles, 90"
+      }
+    },
+    "checks": {
+      "cases": {
+        "noisewall": {
+          "touch": {
+            "title": "The edge touches the line of sight: 5 dB",
+            "setting": "A wall of 1 m, an ear 3.375 m up, 20 m behind it; the road 8 m before it.",
+            "reads": "How much a wall takes that just blocks the view.",
+            "why": "Checks the curve’s start against the road administration’s rule of thumb. The formula gives 4.77 dB, the rule rounds to 5; hence the tolerance."
+          },
+          "chart": {
+            "title": "Maekawa’s curve, fitted another way: 14.9 dB",
+            "setting": "The wall at the start: 3 m high, 8 m of road, 20 m of garden; the octave around 500 Hz.",
+            "reads": "What the wall takes from this octave by Yamamoto and Takagi’s formula.",
+            "why": "Checks the page’s formula against a second, closer fit to the same measured curve. The two are 0.4 dB apart."
+          },
+          "tanh": {
+            "title": "A third formula: 12.1 dB",
+            "setting": "The same wall; the octave around 250 Hz.",
+            "reads": "What the wall takes from this octave by the formula an engineering firm works with.",
+            "why": "Checks the page’s formula against one of another build. They are 0.6 dB apart: that is how exact all this is."
+          },
+          "lorry": {
+            "title": "The lorry at 70 km/h: 108 dB",
+            "setting": "A lorry at 70 km/h; the octave around 1000 Hz.",
+            "reads": "The sound power of tyres and engine together.",
+            "why": "Checks the noise the calculation starts from against the table. At 70 km/h the speed drops out of both formulas."
+          },
+          "rule": {
+            "title": "What real walls do: 8.8 dB",
+            "setting": "The wall at the start; compared is the whole road, not the one vehicle.",
+            "reads": "5 dB at the line of sight and 1.5 dB for each metre above it.",
+            "why": "Shows how far the model lies above experience: it gives 13.8 dB(A), more than half as much again. It lacks ground, the wall’s ends and wind; hence the wide tolerance."
+          },
+          "light": {
+            "title": "Light behind the same wall: 14 mm",
+            "setting": "The wall at the start, measured 20 m behind it; green light of 550 nm.",
+            "reads": "How deep in the shadow a hundredth of the light still arrives.",
+            "why": "Checks the answer to the page’s question: the same formula, only with light’s wavelength.",
+            "step": "The formula reaches 20 dB when 40 times the detour over the wavelength is 97: at 1.33 thousandths of a millimetre. By Pythagoras the way becomes that much longer 13.7 mm below the shadow’s border; it is found by halving, without the page’s approximation."
+          }
+        }
+      },
+      "symbols": {
+        "noisewall_loss": "what the wall takes",
+        "noisewall_delta": "detour over the edge",
+        "noisewall_lambda": "wavelength",
+        "noisewall_N": "Fresnel number: the detour in half wavelengths",
+        "noisewall_L": "sound power together",
+        "noisewall_AR": "tyres, from the table: 105.3 dB",
+        "noisewall_AM": "engine, from the table: 104.6 dB",
+        "noisewall_H": "height of the wall, 3 m",
+        "noisewall_H0": "height at which the line of sight meets the wall, 0.49 m",
+        "noisewall_y": "depth in the shadow where a hundredth is left",
+        "noisewall_a": "road to wall, 8 m",
+        "noisewall_b": "wall to ear, 20 m"
+      }
+    }
+  }
+}

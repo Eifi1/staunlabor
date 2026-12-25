@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "drum": {
+      "at": {
+        "membrane": "Une membrane ronde de 30 cm de diamètre est tendue sur un anneau. Elle vibre plus de cent fois par seconde, bien trop vite pour l’œil : on ne voit qu’un scintillement.",
+        "lamp": "Dans le noir, seule une lampe à éclats l’éclaire, à un rythme que vous réglez. Quand elle flashe presque aussi souvent que la membrane vibre, la membrane semble vibrer lentement ; quand elle flashe exactement aussi souvent, elle se fige. On voit alors son motif : des anneaux et des rayons immobiles.",
+        "strike": "Frappée avec une mailloche, la membrane vibre de nombreuses façons à la fois. Peut-on encore la figer ?"
+      },
+      "view_top": "La membrane vue d’en haut",
+      "view_mesh": "La membrane vue en biais",
+      "view_ladder": "Les notes de la membrane face aux multiples entiers de la plus grave",
+      "view_trick": "À quelle vitesse chaque vibration semble aller quand la lampe flashe à la note la plus grave",
+      "play": {
+        "title": "La membrane sous la lampe à éclats",
+        "hint": "Choisissez un mode, ou touchez la membrane pour la frapper à cet endroit. Approchez la lampe de la note : le mouvement ralentit et finit par s’arrêter.",
+        "excitation": "Excitation",
+        "excitations": {
+          "mode": "Un mode",
+          "strike": "Frappée"
+        },
+        "mode": "Mode (diamètres, cercles)",
+        "in_time": "Flasher en mesure",
+        "slower": "1 Hz plus lent",
+        "lamp": "Éclats par seconde",
+        "lamp_hint": "La page commence à 217 Hz. Tapez un nombre pour viser juste. La marque indique la note du mode choisi : si la lampe flashe aussi souvent, ou deux ou trois fois moins souvent, le mode s’immobilise.",
+        "tension": "Tension",
+        "tension_hint": "La page commence à 400 N par mètre de bord. Quatre fois plus double chaque note ; la lampe reste où elle est.",
+        "strike_at": "Point de frappe, distance au centre",
+        "strike_hint": "Frappée au centre, seuls les anneaux vibrent. La marque à 43,6 % est le cercle nodal du mode (0, 2) : frappée là, ce mode manque.",
+        "tone": "Note du mode",
+        "ratio": "Fois la plus grave",
+        "seen": "Vibration apparente",
+        "still": "immobile",
+        "speed": "Vitesse des ondes",
+        "none": "aucun mode",
+        "caption": "Dessinée comme les éclats la montrent : l’image reste jusqu’à l’éclat suivant. En rouge où elle monte, en bleu où elle descend, les lignes nodales en tirets. Le déplacement est très exagéré.",
+        "status": {
+          "mode": "Mode ({{m}}, {{n}}) à {{hz}} Hz, la lampe flashe {{lamp}} fois par seconde : la membrane semble vibrer {{seen}} fois par seconde.",
+          "still": "Mode ({{m}}, {{n}}) à {{hz}} Hz, la lampe flashe {{lamp}} fois par seconde : la membrane est immobile.",
+          "struck": "Frappée à {{at}} % du rayon. Immobile : {{still}}. Les autres modes les plus graves semblent vibrer à {{others}} Hz."
+        }
+      },
+      "ladder": {
+        "axis": "note / plus grave",
+        "caption": "Les notes des 17 modes les plus graves, en multiples de la plus grave ; en tirets, les multiples entiers où se trouvent les harmoniques d’une corde. En rouge le mode choisi. Après une frappe, chaque trait est aussi haut que son mode vibre fort (moyenne quadratique sur la membrane, le plus fort en entier)."
+      },
+      "trick": {
+        "axis_seen": "apparente / plus grave",
+        "axis_tone": "note / plus grave",
+        "caption": "À quelle vitesse chaque vibration semble vibrer quand la lampe flashe au rythme de la note la plus grave, en part de celle-ci ; vers la droite sa note en multiple de la plus grave. Creux : les harmoniques d’une corde, tous à zéro. Pleins : les notes de la membrane. En tirets : les dents sur lesquelles se trouve chaque note."
+      },
+      "model": {
+        "intro": "La membrane de la page mesure 30 cm de diamètre, pèse 0,25 kg par mètre carré et est tendue avec 400 N par mètre de bord. Les ondes y courent à 40 m/s.",
+        "wave": "Une membrane idéale n’a pas de raideur propre ; seule la tension la rappelle, et elle est tenue au bord. Son petit déplacement obéit à l’équation des ondes, et les ondes courent à la racine de la tension divisée par la masse par surface.",
+        "modes_intro": "En séparant les variables en coordonnées polaires, on trouve des vibrations qui gardent leur forme : les modes. Le mode (m, n) a m diamètres nodaux et n cercles nodaux, le bord compris.",
+        "modes": "Chaque mode vibre à sa propre fréquence. Pour que le bord reste immobile, j_mn doit être un zéro de la fonction de Bessel J_m, le n-ième.",
+        "bessel": "La fonction de Bessel en série entière. La page la somme jusqu’à ce qu’un terme ne change plus la somme.",
+        "zeros": "Ses premiers zéros : j₀₁ = 2,405, j₁₁ = 3,832, j₂₁ = 5,136, j₀₂ = 5.520. Les notes de la membrane sont donc dans le rapport 1 : 1,593 : 2,136 : 2,295 : 2,653 : 2,917, aucun nombre entier comme pour une corde. Sur la membrane de la page, cela donne 102,1, 162,6, 218,0 et 234,3 Hz pour les quatre premières. La page montre les 17 modes en dessous de cinq fois la note la plus grave.",
+        "rings": "Les cercles nodaux intérieurs se trouvent à j_mk/j_mn du rayon : l’anneau du mode (0, 2) à 0,436, celui du mode (1, 2) à 0.546. Les m diamètres nodaux partagent le cercle en 2m parts égales. Quatre fois la tension double chaque note.",
+        "lamp": "L’œil ne voit la membrane qu’aux éclats. Une vibration de fréquence f, éclairée f_s fois par seconde, a d’éclat en éclat exactement l’air d’une vibration à f − n·f_s, pour tout entier n. Une vibration stationnaire n’a pas de sens ; l’œil voit la plus lente.",
+        "strobe": "La fréquence apparente. Au départ, le mode (2, 1) vibre à 217,96 Hz et la lampe flashe 217 fois : la membrane semble vibrer 0,96 fois par seconde. Elle est immobile quand f est un multiple entier de f_s : à 217,96 Hz, à la moitié, 108,98 Hz, et au tiers, 72,65 Hz.",
+        "strike_intro": "Un coup de mailloche pousse la membrane en un point. Chaque mode en reçoit autant qu’il oscille lui-même à cet endroit, divisé par sa norme et sa note, et vibre à partir de zéro comme un sinus. Cela découle de l’orthogonalité des modes ; les sources de la page ne l’écrivent pas ainsi.",
+        "strike": "La force avec laquelle chaque mode vibre après le coup ; l’angle se compte depuis le diamètre passant par le point frappé. Mesurée comme moyenne quadratique sur la membrane : frappée au centre, seuls les anneaux (m = 0) vibrent, dans le rapport 1 : 0,66 : 0,53 : 0.46. À 0,436 du rayon, le mode (0, 2) manque. À mi-rayon, (1, 1) vibre avec 99 % de (0, 1)."
+      },
+      "computed": {
+        "system": "La page n’a pas besoin de boucle temporelle : notes, formes et image sont des formules fermées, calculées dans votre navigateur avec les mêmes formules que le moteur de la page.",
+        "eigen": "Les modes sont les fonctions propres de l’opérateur de Laplace sur le disque, nulles au bord ; leurs valeurs propres sont (j_mn/a)². Chaque mode est un oscillateur non amorti à sa propre pulsation.",
+        "series": "La fonction de Bessel est sommée en série entière, chaque terme tiré du précédent ; sur le domaine de la page, elle respecte la récurrence de Bessel J_(m−1) + J_(m+1) = (2m/x)·J_m à 10⁻¹² près. La page cherche ses zéros par pas de 0,25 jusqu’à un changement de signe, puis coupe l’intervalle en deux jusqu’à ce qu’il ne puisse plus l’être.",
+        "drawing": "La membrane est dessinée au dernier éclat ; l’image reste jusqu’au suivant. Si la lampe flashe plus souvent que l’écran n’affiche d’images, on voit l’éclat le plus récent. Le déplacement est très exagéré : un mode seul est en pleine couleur à son point le plus haut. Après une frappe, ce sont les plus grands déplacements de tous les modes qui comptent, additionnés en carrés ; les rares endroits au-delà restent en pleine couleur.",
+        "left_out": "Laissé de côté : toute perte (frappée, la membrane sonne ici pour toujours) ; l’air au-dessus et au-dessous de la membrane, qu’elle doit déplacer, et sa propre raideur, qui décalent toutes deux les notes d’un vrai tambour ; des déplacements si grands que la tension change ; le jeu de l’anneau ; la durée d’un éclat ; après un coup, tous les modes au-dessus de cinq fois la note la plus grave ; et la façon dont l’exposition entraîne sa membrane."
+      },
+      "sweet": {
+        "trick": "L’astuce : la lampe fige une vibration quand celle-ci fait un nombre entier d’allers-retours entre deux éclats. Les harmoniques d’une corde sont des multiples entiers de sa fondamentale : si la lampe flashe à la fondamentale, ils s’immobilisent tous, et toute la corde se fige.",
+        "numbers": "Les notes de la peau ne sont pas des multiples entiers : 1,593, 2,136, 2,295 … fois la plus grave. Si la lampe flashe à la note la plus grave, elle seule s’immobilise. Le mode (1, 1) semble alors vibrer 41,5 fois par seconde, (2, 1) 13,8 fois, (0, 2) 30,2 fois : la membrane frappée continue de trembler. On ne peut figer qu’un mode à la fois."
+      },
+      "symbols": {
+        "u": "déplacement de la membrane",
+        "t": "temps",
+        "c": "vitesse des ondes",
+        "a": "rayon de la membrane, jusqu’au bord",
+        "phi": "angle autour du centre",
+        "T": "tension, force par mètre de bord",
+        "sigma": "masse par surface",
+        "m": "nombre de diamètres nodaux",
+        "n": "nombre de cercles nodaux, le bord compris",
+        "Jm": "fonction de Bessel de première espèce d’ordre m",
+        "jmn": "n-ième zéro de J_m",
+        "r": "distance au centre",
+        "fmn": "note du mode (m, n)",
+        "x": "argument de la fonction",
+        "k": "numéro du terme",
+        "fseen": "fréquence apparente",
+        "f": "fréquence de la vibration",
+        "fs": "éclats par seconde",
+        "ns": "l’entier le plus proche de f/f_s",
+        "bmn": "déplacement du mode (m, n) après le coup, à la force du coup près",
+        "rho0": "point frappé : distance au centre en part du rayon",
+        "Nmn": "carré du mode, sommé sur le disque de rayon 1",
+        "eps": "intégrale sur l’angle : π sans, π/2 avec diamètres nodaux",
+        "shape": "mode (m, n)",
+        "kmn": "nombre d’onde du mode, racine de sa valeur propre",
+        "q": "déplacement du mode au cours du temps",
+        "omega": "pulsation du mode"
+      }
+    },
+    "checks": {
+      "cases": {
+        "drum": {
+          "first_zero": {
+            "title": "Le premier zéro de J₀ : 2,40483",
+            "setting": "Le mode (0, 1), la membrane comme au départ.",
+            "reads": "La fonction de Bessel de première espèce s’écrit comme une série entière : J_α(x) = Σ (−1)^m/(m!·Γ(m + α + 1))·(x/2)^(2m+α). Les premiers zéros de J₀ se trouvent à environ 2,40483, 5,52008 et 8.65373.",
+            "why": "Vérifie la série et la recherche de la page : le premier zéro qu’elle trouve par dichotomie est celui des tables, à cinq décimales."
+          },
+          "fundamental": {
+            "title": "La note la plus grave : 102,064 Hz",
+            "setting": "Le mode (0, 1) sur la membrane de la page : rayon 15 cm, 400 N par mètre de bord, 0,25 kg par mètre carré.",
+            "reads": "La vitesse des ondes est c = √(N*_rr/(ρh)) : la tension au bord par mètre divisée par la masse par surface, densité fois épaisseur. Les modes vibrent aux pulsations ω_mn = α_mn·c/a, α_mn les zéros de J_m ; la source donne α₀₁ = 2.40483.",
+            "why": "Vérifie la note la plus grave de la page avec les formules de la source. À la main : c = √(400/0,25) = 40 m/s, f = ω/(2π) = 2,40483 · 40/(2π · 0,15) = 102,064 Hz."
+          },
+          "ratio_11": {
+            "title": "La deuxième note : 1,593 fois la plus grave",
+            "setting": "Le mode (1, 1) : un diamètre nodal et le bord.",
+            "reads": "La source donne α₁₁ = 3,83171 et α₀₁ = 2,40483 ; les fréquences vont comme les zéros. Russell : la fréquence du mode (1,1) vaut 1,593 fois celle du mode (0,1).",
+            "why": "Vérifie que la deuxième note n’est pas un multiple entier de la plus grave ; c’est là que le tambour diffère de la corde. À la main : 3,83171/2,40483 = 1.59334."
+          },
+          "ratio_02": {
+            "title": "L’anneau : 2,295 fois la note la plus grave",
+            "setting": "Le mode (0, 2) : aucun diamètre, un anneau et le bord.",
+            "reads": "La source donne α₀₂ = 5.52008. Russell : la fréquence du mode (0,2) vaut 2,295 fois celle du mode (0,1).",
+            "why": "Vérifie la note du mode à un anneau. À la main : 5,52008/2,40483 = 2.29541."
+          },
+          "nodal_ring": {
+            "title": "Le cercle nodal du mode (0, 2) : 0,436 du rayon",
+            "setting": "Le mode (0, 2) ; en tirets, son cercle nodal intérieur.",
+            "reads": "Le mode (0, 2) a deux cercles nodaux : le bord et un autre à 0,436·a du centre, a le rayon (Russell). Sa forme est J₀(α₀₂·r/a), et les zéros sont ceux de J₀.",
+            "why": "Vérifie les lignes nodales du dessin : le cercle intérieur se trouve à α₀₁/α₀₂ = 2,40483/5,52008 = 0,43565 du rayon.",
+            "step": "La forme J₀(α₀₂·r/a) s’annule à l’intérieur là où son argument atteint le premier zéro de J₀ : α₀₂·r/a = α₀₁, donc r/a = α₀₁/α₀₂. Aucune source n’écrit ce quotient ; Russell en donne le résultat, 0.436."
+          },
+          "strobe": {
+            "title": "Sous la lampe : 0,96 fois par seconde",
+            "setting": "La page telle qu’elle commence : le mode (2, 1), la lampe à 217 éclats par seconde.",
+            "reads": "Échantillonnée, une oscillation réelle a les fréquences alias |f + N·f_s| ; la reconstruction usuelle donne la plus petite. Un objet qui tourne 60 fois par seconde, éclairé par 60 éclats par seconde, semble immobile.",
+            "why": "Vérifie à quelle vitesse la membrane semble vibrer sous la lampe au départ. À la main : f₂₁ =5,13562 · 40/(2π · 0,15) = 217,9625 Hz ; de toutes les |217,9625 + N · 217| Hz, la plus petite est 0,9625 Hz. Le zéro arrondi de la source la déplace de 10⁻⁴ Hz.",
+            "step": "La première source donne les fréquences alias d’une oscillation réelle et que la reconstruction prend la plus petite ; la seconde, qu’une image identique à chaque éclat semble immobile. La vibration d’un mode, cos(2π·f·t), est aux éclats la même que celle de la plus petite fréquence alias ; l’œil assemble les images en cette vibration lente."
+          }
+        }
+      },
+      "symbols": {
+        "drum_J0": "fonction de Bessel d’ordre zéro",
+        "drum_j01": "premier zéro de J₀",
+        "drum_f01": "note la plus grave de la membrane",
+        "drum_omega": "pulsation du mode",
+        "drum_alpha": "zéro de la fonction de Bessel, tel que la source le donne",
+        "drum_c": "vitesse des ondes",
+        "drum_a": "rayon de la membrane",
+        "drum_T": "tension par mètre de bord",
+        "drum_sigma": "masse par surface",
+        "drum_fmn": "note du mode (m, n)",
+        "drum_r": "rayon du cercle nodal intérieur",
+        "drum_fseen": "fréquence apparente",
+        "drum_N": "nombre entier",
+        "drum_fs": "éclats par seconde"
+      }
+    }
+  }
+}

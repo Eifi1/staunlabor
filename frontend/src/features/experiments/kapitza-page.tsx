@@ -4,6 +4,7 @@ import { ArrowUpToLine, Hand } from "lucide-react";
 import { Button, Switch, useDebounce, useFrameLoop } from "@eifi1/ui-kit";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
+import { CHECKS } from "./checks/kapitza";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, useTakeCheckRequest } from "./check-setting";
@@ -115,6 +116,7 @@ export function KapitzaPage() {
   return (
     <ExhibitFrame
       exhibit="kapitza"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.kapitza.at.rod")}</p>

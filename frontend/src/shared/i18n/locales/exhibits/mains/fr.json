@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "mains": {
+      "at": {
+        "wheels": "Dans les centrales tournent de lourds alternateurs. Sur un même réseau, ils tournent tous en cadence : le courant va et vient 50 fois par seconde, ensemble dans plus de vingt pays d’Europe continentale.",
+        "balance": "Un réseau ne stocke presque pas d’électricité. Ce qui est consommé doit être produit au même instant. S’il en manque, ce sont d’abord les masses tournantes qui la donnent, et elles ralentissent.",
+        "you": "Ici, vous débranchez des centrales et regardez qui prend le relais, l’un après l’autre."
+      },
+      "view_scene": "À gauche, une roue à rayons qui représente tous les alternateurs, avec fréquence et vitesse ; à droite, quatre barres : qui donne en ce moment la puissance manquante",
+      "view_frequency": "La fréquence après la perte",
+      "view_shares": "Qui donne la puissance manquante au fil du temps",
+      "view_masses": "La même perte avec toute la masse tournante et avec la moitié : avec la moitié, la fréquence tombe plus vite et plus bas",
+      "helpers": {
+        "wheels": "Masses tournantes",
+        "loads": "Consommateurs",
+        "primary": "Réserve (secondes)",
+        "secondary": "2e réserve (minutes)"
+      },
+      "scene": {
+        "missing": "Il manque {{n}} GW. Qui les donne ?",
+        "nothing": "Il ne manque rien.",
+        "turns": "{{n}} tours/min",
+        "after": "après {{s}} s"
+      },
+      "chart": {
+        "axis_seconds": "Secondes après la perte",
+        "axis_minutes": "Minutes après la perte",
+        "cut_off": "trait épais : 49 Hz, délestage",
+        "steady": "pointillé : sans 2e réserve",
+        "frequency_caption": "La fréquence du réseau. En pointillé : où elle resterait sans la deuxième réserve. Si elle tombe à 49 Hz, des consommateurs sont coupés automatiquement, par paliers.",
+        "shares_caption": "Les quatre mêmes que ci-dessus, au fil du temps. Ensemble, elles font toujours la puissance manquante. Sous zéro, les masses absorbent de la puissance : elles accélèrent de nouveau.",
+        "mass": "Lancement {{s}} s",
+        "masses_caption": "La même perte de 3 GW, avec la masse tournante du départ et avec la moitié (pointillé)."
+      },
+      "play": {
+        "title": "Une centrale tombe en panne",
+        "hint": "Regardez d’abord les quatre barres : qui fournit tout de suite, qui plus tard ? Débranchez ensuite davantage, ou raccourcissez le temps de lancement.",
+        "more": "1 GW de moins",
+        "window": "Temps après la perte",
+        "window_minute": "1 minute",
+        "window_quarter": "15 minutes",
+        "second": "Deuxième réserve",
+        "second_on": "Avec",
+        "second_off": "Sans",
+        "caption": "Tous les alternateurs en une seule roue, quatre fois plus vite qu’en réalité. Une lampe l’éclaire exactement 50 fois par seconde : à 50 Hz elle semble immobile ; en dessous, le rayon coloré prend du retard.",
+        "caption_quarter": "Tous les alternateurs en une seule roue, soixante fois plus vite qu’en réalité. À cette vitesse, on ne voit plus les rayons.",
+        "missing": "Puissance manquante",
+        "missing_hint": "Le repère, 3 GW, est la plus grande perte pour laquelle le réseau européen est conçu. Si à l’inverse 1,5 million de personnes allument chacune une bouilloire de 2 kW, il manque autant.",
+        "start": "Masse tournante : temps de lancement",
+        "start_hint": "C’est le temps qu’il faudrait à la puissance de tout le réseau pour lancer tous les alternateurs depuis l’arrêt. Plus de masse, plus de temps. Pour le réseau européen, on comptait 10 à 12 s.",
+        "reserve": "Réserve",
+        "reserve_hint": "Des centrales qui ne tournent pas à plein et donnent d’elles-mêmes davantage quand la fréquence baisse ; tout, quand il manque 0,2 Hz. En Europe, 3 GW sont prêts.",
+        "ramp": "Réserve entière après",
+        "ramp_hint": "Tout doit être là après 30 s au plus tard. Des installations plus rapides, les batteries par exemple, y arrivent plus tôt.",
+        "load": "Consommation de tout le réseau",
+        "load_hint": "Les repères sont les hypothèses de l’ancien manuel pour l’Europe : environ 150 GW aux heures creuses et 300 GW aux heures de pointe.",
+        "rate": "Tombe d’abord de",
+        "lowest": "Valeur la plus basse",
+        "lowest_note": "après {{s}} s",
+        "steady": "Sans 2e réserve, reste à",
+        "steady_none": "tomberait à 49 Hz",
+        "clock": "Horloge secteur en retard de",
+        "clock_note": "après 15 minutes",
+        "clock_shed": "jusqu’au délestage",
+        "store": "Énergie des masses",
+        "store_note": "de toute la consommation",
+        "lamp": "Une lampe de plus",
+        "lamp_note": "10 W ; milliardièmes de hertz",
+        "status": {
+          "none": "Production et consommation sont égales : le réseau reste à 50 Hz.",
+          "back": "La fréquence tombe à {{low}} Hz. La réserve et les consommateurs seuls la tiendraient à {{steady}} Hz ; la deuxième la ramène à 50 Hz.",
+          "stays": "La fréquence tombe à {{low}} Hz. La réserve et les consommateurs la tiennent ensuite à {{steady}} Hz ; ainsi, elle ne revient pas à 50 Hz.",
+          "loads": "Sans réserve, la fréquence tombe à {{low}} Hz et reste à {{steady}} Hz : des moteurs plus lents consomment moins, et cela seul l’arrête.",
+          "late": "La fréquence tombe à {{low}} Hz. Ce n’est qu’avec la deuxième réserve qu’elle remonte et revient à 50 Hz.",
+          "shed": "Après {{s}} s, 49 Hz sont atteints. Des consommateurs sont alors coupés automatiquement, par paliers, et le calcul de cette page s’arrête."
+        }
+      },
+      "model": {
+        "intro": "Le calcul prend une seule roue pour tous les alternateurs. Si le réseau reçoit moins de puissance qu’il n’en fournit, il prend le reste dans l’élan de cette roue, et la roue ralentit. La fréquence est sa vitesse.",
+        "balance": "L’équation d’oscillation d’un alternateur, ici pour tous ensemble : ce que donnent les réserves et ce que les consommateurs ralentis prennent en moins, moins ce qui manque, change la fréquence. Plus il y a de masse tournante, plus c’est lent.",
+        "balance_numbers": "S’il manque 3 GW sur 300 et que le temps de lancement est de 10 s, la fréquence tombe d’abord de 0,05 Hz par seconde. Les masses contiennent l’énergie que tout le réseau consomme en 5 s. Pour une perte durable, cela ne suffit pas, mais cela donne du temps.",
+        "reserve_intro": "La première réserve ne mesure que la fréquence là où elle est et donne en proportion de l’écart : tout à 0,2 Hz. Les consommateurs aident aussi, car des moteurs plus lents consomment moins ; on compte 1 % par hertz.",
+        "stays": "L’écart pour lequel la réserve et les consommateurs couvrent exactement ce qui manque. Il subsiste, car sans écart cette réserve ne donnerait rien. La formule vaut tant que la réserve n’est pas épuisée.",
+        "stays_numbers": "Au départ, ce sont 18 GW par hertz, il reste donc 0,167 Hz : le réseau se tient à 49,83 Hz. Avant, il tombe à 49,61 Hz, car la réserve met jusqu’à 30 s. Seule la deuxième réserve le ramène à 50 Hz : elle augmente sa puissance tant qu’il manque quelque chose.",
+        "second": "La deuxième réserve additionne l’écart au fil du temps. Elle commence après 30 s et ne cesse de changer qu’une fois les 50 Hz retrouvés.",
+        "clock_intro": "Certaines horloges, celles des fours et des radios-réveils par exemple, comptent les oscillations du courant. Si le réseau est lent, elles retardent.",
+        "clock": "Voilà de combien une telle horloge retarde si, pendant le temps t, la fréquence est en moyenne sous 50 Hz.",
+        "clock_numbers": "Début 2018, on a injecté en Europe un peu trop peu pendant des semaines. De la mi-janvier au 6 mars, la moyenne était de 49,996 Hz. Sur quelque 50 jours, cela fait 5,8 minutes ; l’association des gestionnaires de réseau en annonçait près de six. À 50,01 Hz, une horloge rattrape 17 s par jour : pour six minutes, il faut trois semaines.",
+        "real": "Les chiffres pour l’Europe viennent du manuel des gestionnaires de réseau de 2004 et 2009. Des règles plus récentes s’appliquent aujourd’hui ; les 3 GW de réserve sont restés. Un calcul plus fin de l’association, de 2020, donne un résultat plus doux après une perte de 3 GW : à forte consommation, 49,92 au lieu de 49,83 Hz. À faible consommation, des consommateurs prévus pour cela, 1,5 GW en tout, y sont coupés à 49,82 Hz.",
+        "governor": "Un tel écart permanent existait déjà dans le régulateur de la machine à vapeur :"
+      },
+      "computed": {
+        "steps": "Les équations sont calculées par pas de 0,05 s, sur un quart d’heure. Déplacez un curseur, et une nouvelle perte commence.",
+        "first": "La première réserve suit ce que demande l’écart avec une seconde de retard, mais jamais plus vite que pour être entière au bout du temps T_R, et jamais avec plus que R.",
+        "chosen": "Cette seconde et les 100 s avec lesquelles la deuxième réserve additionne sont notre choix ; 50 à 200 s étaient d’usage. La deuxième réserve n’a ici pas de plafond.",
+        "left_out": "Laissé de côté : que dans les premières secondes la fréquence diffère un peu d’un lieu à l’autre et que des régions entières oscillent les unes contre les autres ; que les régulateurs peuvent ignorer des écarts jusqu’à 0,01 Hz ; comment turbines, chaudières et conduites répondent en détail ; que des consommateurs prévus pour cela peuvent être coupés dès 49,82 Hz ; les installations qui tombent à leur tour ; et tout ce qui est sous 49 Hz."
+      },
+      "sweet": {
+        "trick": "Au premier instant, la centrale n’a rien besoin de savoir. Dès que vous allumez, le courant vient de l’élan de tous les alternateurs qui tournent. Ils ralentissent un peu en le donnant, et c’est là le message : chaque centrale de la réserve mesure la fréquence et donne davantage quand elle baisse.",
+        "lamp": "Votre seule lampe de 10 W s’y perd : dans ce calcul, elle change la fréquence d’un peu plus d’un demi-milliardième de hertz. Il faut 18 millions de ces lampes à la fois, 180 MW, pour un centième de hertz.",
+        "masses": "Le temps dont dispose la réserve dépend de la masse tournante. Avec la moitié, la fréquence tombe deux fois plus vite et plus bas, à 49,46 au lieu de 49,61 Hz. Les installations solaires et beaucoup d’éoliennes injectent par de l’électronique et n’apportent pas d’elles-mêmes une telle masse ; mais on peut régler leur électronique pour qu’elle réponde à la fréquence."
+      },
+      "symbols": {
+        "x": "écart de la fréquence à 50 Hz, négatif vers le bas",
+        "t": "temps",
+        "Ta": "temps de lancement des masses tournantes",
+        "P": "consommation de tout le réseau",
+        "f0": "fréquence nominale, 50 Hz",
+        "dP": "puissance manquante",
+        "k": "part dont la consommation baisse par hertz, 0,01",
+        "R1": "puissance de la première réserve",
+        "R2": "puissance de la deuxième réserve",
+        "lambda": "puissance qu’appellerait un écart permanent d’un hertz",
+        "R": "première réserve entière",
+        "TN": "temps avec lequel la deuxième réserve additionne, 100 s",
+        "TR": "temps jusqu’à ce que toute la réserve soit là",
+        "tau": "retard de l’horloge",
+        "fbar": "fréquence moyenne"
+      }
+    },
+    "checks": {
+      "cases": {
+        "mains": {
+          "falls": {
+            "title": "Le premier instant : 0,1 Hz par seconde",
+            "setting": "Heure creuse : 3 GW manquent pour 150 GW, 10 s de lancement, 3 GW de réserve en 30 s, pas de deuxième réserve.",
+            "reads": "La puissance manquante divisée par celle du réseau est le temps de lancement fois la variation de la fréquence, prise en part de 50 Hz.",
+            "why": "Vérifie combien d’élan il y a dans la roue. À la main : 50 · 3/(10 · 150) = 0,1. On compare la case « Tombe d’abord de », sans signe et en hertz."
+          },
+          "table": {
+            "title": "Le tableau du manuel : 16,5 GW par hertz",
+            "setting": "Heure creuse : 3 GW manquent pour 150 GW, 10 s de lancement, 3 GW de réserve en 30 s, pas de deuxième réserve.",
+            "reads": "Pour un réseau de 150 GW dont la consommation baisse de 1 % par hertz, le manuel donne 16 500 MW par hertz.",
+            "why": "Vérifie comment la réserve et les consommateurs répondent ensemble. À la main : 3/0,2 + 0,01 · 150 = 16,5."
+          },
+          "stays": {
+            "title": "Ce qui reste : 0,18 Hz",
+            "setting": "Heure creuse : 3 GW manquent pour 150 GW, 10 s de lancement, 3 GW de réserve en 30 s, pas de deuxième réserve.",
+            "reads": "Après la plus grande perte prévue, la fréquence peut s’écarter d’au plus 180 millièmes de hertz si les consommateurs aident.",
+            "why": "Vérifie où en est le calcul après un quart d’heure : 0,1818 Hz sous 50. Le manuel arrondit."
+          },
+          "lowest": {
+            "title": "Le point le plus bas : 0,78 Hz sous 50",
+            "setting": "Heure creuse : 3 GW manquent pour 150 GW, 10 s de lancement, 3 GW de réserve en 30 s, pas de deuxième réserve.",
+            "reads": "Le manuel laisse à la réserve au plus 30 s pour être entière. Pour un court moment, il admet 0,8 Hz de moins.",
+            "why": "Vérifie le calcul à son endroit le plus délicat. À la main 0,778 Hz ; ici 0,780, car la réserve a une seconde de retard.",
+            "step": "Si la réserve croît régulièrement, l’équation de la roue se résout à la main. Au point le plus bas, la fréquence ne change pas un instant : là, e^(−a·t) = b/(a·c), après 18,3 s."
+          },
+          "used_up": {
+            "title": "La réserve est épuisée : 0,33 Hz",
+            "setting": "4 GW manquent pour 300 GW, 10 s de lancement, 3 GW de réserve en 30 s, pas de deuxième réserve.",
+            "reads": "À un écart de 0,2 Hz, toute la réserve est appelée. Elle n’a rien de plus.",
+            "why": "Vérifie que la réserve ne donne pas plus qu’elle n’a. À la main : (4 − 3)/(0,01 · 300) = 0,333.",
+            "step": "Sur les 4 GW, la réserve en donne 3. Le quatrième doit être économisé par les consommateurs, et pour cela la fréquence doit baisser jusqu’à ce que 1 % de 300 GW par hertz fasse un gigawatt."
+          },
+          "clocks": {
+            "title": "Les horloges de 2018 : près de six minutes",
+            "setting": "Calculé avec la moyenne annoncée de 49,996 Hz et 50 jours, du 15 janvier au 6 mars. Le bouton montre en plus une horloge qui retarde pendant une perte.",
+            "reads": "Le 6 mars 2018, l’association des gestionnaires de réseau européens a annoncé la moyenne depuis la mi-janvier et des horloges en retard d’environ six minutes.",
+            "why": "Vérifie comment des oscillations manquantes deviennent du temps perdu. À la main 346 s, 4 % de moins que six minutes. La moyenne est arrondie au millième de hertz, ce qui laisse à soi seul un huitième de marge."
+          }
+        }
+      },
+      "symbols": {
+        "mains_t": "temps",
+        "mains_Ta": "temps de lancement des masses tournantes",
+        "mains_P": "consommation de tout le réseau",
+        "mains_f0": "fréquence nominale, 50 Hz",
+        "mains_dP": "puissance manquante",
+        "mains_k": "part dont la consommation baisse par hertz, 0,01",
+        "mains_lambda": "puissance qu’appellerait un écart permanent d’un hertz",
+        "mains_R": "première réserve entière",
+        "mains_TR": "temps jusqu’à ce que toute la réserve soit là",
+        "mains_tau": "retard de l’horloge",
+        "mains_fbar": "fréquence moyenne",
+        "mains_f": "fréquence du réseau",
+        "mains_df": "de combien la fréquence est sous 50 Hz",
+        "mains_a": "rapidité avec laquelle les seuls consommateurs freinent la chute",
+        "mains_b": "rapidité avec laquelle la réserve croissante relève la fréquence",
+        "mains_c": "grandeur auxiliaire tirée de la perte et de la réserve"
+      }
+    }
+  }
+}

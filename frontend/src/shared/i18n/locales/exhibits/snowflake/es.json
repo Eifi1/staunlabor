@@ -1,0 +1,148 @@
+{
+  "experiments": {
+    "snowflake": {
+      "at": {
+        "flake": "Un copo de nieve sobre la manga oscura: a veces una estrella de seis brazos, a veces una plaquita, casi siempre algo irregular. Creció mientras caía, con el vapor de agua del aire.",
+        "play": "Aquí crece uno a partir de un solo grano de hielo, celda a celda. Cambie el tiempo por el camino y mire dónde se nota después."
+      },
+      "view_flake": "Un copo de nieve de celdas hexagonales en aire húmedo, visto desde arriba",
+      "view_reach": "Hasta dónde llegan los brazos del copo y los huecos entre ellos, paso a paso",
+      "view_corner": "Una placa hexagonal de hielo y cuánto vapor recibe cada celda de un lado",
+      "chart": {
+        "axis_reach": "Celdas desde el centro",
+        "axis_steps": "Pasos",
+        "tips": "puntas",
+        "between": "entre brazos",
+        "hexagon": "lado de hexágono",
+        "caption": "Hasta dónde llega el hielo: en el brazo más largo y allí donde más avanza entre dos brazos. A trazos: dónde estarían los lados si el copo fuera un hexágono lleno."
+      },
+      "trick": {
+        "corner": "esquina",
+        "middle": "centro del lado",
+        "caption": "A la izquierda, la placa con las celdas de su borde; cuanto mayor el punto, más vapor. A la derecha, el lado de color de esquina a esquina. El centro vale 1."
+      },
+      "play": {
+        "title": "Hacer crecer un copo",
+        "hint": "Cambie cuánto llega de arriba y de abajo mientras el copo crece: los seis brazos responden igual. Después haga desigual el aire.",
+        "given": "Agua de arriba y de abajo",
+        "little": "poca",
+        "some": "media",
+        "much": "mucha",
+        "given_hint": "La recibe en cada paso cada celda junto al hielo. Actúa enseguida; si el copo está terminado, crece otro.",
+        "vapour": "Vapor en el aire",
+        "vapour_hint": "Agua en cada celda del aire; una celda con 1 es hielo. Un cambio empieza un copo nuevo.",
+        "uneven": "Aire desigual",
+        "uneven_hint": "Cada celda del aire se aparta al principio de la media hasta esto, por sorteo. Un cambio empieza un copo nuevo.",
+        "finish": "Hasta el borde",
+        "other_air": "Otro aire",
+        "steps": "Pasos",
+        "ice": "Celdas de hielo",
+        "longest": "Brazo más largo",
+        "shortest": "Brazo más corto",
+        "cells": "celdas",
+        "share": "Hielo que aparece seis veces",
+        "share_note": "girado 60° vuelve a ser hielo, en los seis lados",
+        "caption": "Blanco: hielo. Naranja: recién helado. Azul: vapor, cuanto más claro, más hay. Negro: celdas junto al hielo que reúnen agua.",
+        "status": {
+          "growing": "El copo crece.",
+          "grain": "Un solo grano de hielo, rodeado de aire húmedo.",
+          "counted": "Celdas de hielo: {{ice}}, pasos: {{steps}}.",
+          "hexagon": "Un hexágono lleno, con las esquinas a {{arm}} celdas del centro.",
+          "alike": "Los seis brazos son iguales y llegan a {{arm}} celdas.",
+          "unlike": "Los brazos llegan a entre {{low}} y {{high}} celdas; el {{share}} % del hielo es igual en los seis lados.",
+          "unlike_same": "Todos los brazos llegan a {{arm}} celdas, pero no son iguales: el {{share}} % del hielo coincide en los seis lados.",
+          "done": "Ha llegado al borde del modelo."
+        }
+      },
+      "model": {
+        "six": "El copo tiene seis brazos porque en el hielo las moléculas de agua se ordenan en una red de hexágonos. Empieza como un diminuto prisma hexagonal. Sus esquinas se asoman al aire húmedo, atrapan más vapor que los lados y se adelantan: seis esquinas, seis brazos.",
+        "cells": "El modelo, según Clifford Reiter (2005), lo calcula con celdas hexagonales. El seis, pues, ya está en su cuadrícula; que de ahí salgan brazos es resultado del cálculo. Cada celda guarda algo de agua, y en cada paso ocurren dos cosas. Primero se reparte el vapor.",
+        "spread": "Una celda de aire conserva la mitad de su vapor y recibe una doceava parte del de cada una de sus seis vecinas. El hielo y las celdas junto al hielo no dan nada.",
+        "keep": "Segundo, cada celda junto al hielo reúne lo que le llega y, además, una cantidad fija de encima y de debajo del plano. Cuando tiene 1, es hielo.",
+        "forms": "Si llega poca agua de arriba y de abajo, decide el vapor del aire y crecen helechos: 1831 celdas de hielo tras 1011 pasos con vapor 0,4. Si llega mucha, los lados se ponen al día y la estrella se ensancha. En aire del todo seco queda un hexágono lleno.",
+        "alike": "¿Por qué se parecen los brazos? Ninguno sabe de los otros. Los seis viven el mismo tiempo a la vez, y cada cambio deja en todos la misma huella. Como cada copo cae por la nube por su propio camino, dos copos grandes y ramificados casi nunca se ven exactamente iguales.",
+        "uneven": "En el modelo basta poco para estropearlo. Si cada celda del aire se aparta al principio un 1 % como mucho, solo el 72 % del hielo sigue siendo igual en los seis lados, en el aire sorteado de esta página. Aun así los brazos son casi igual de largos, de 47 a 48 celdas; lo que difiere son sus ramas laterales.",
+        "real": "La nieve real es más que este modelo. Menos del 0,1 % de los copos tiene la forma ideal de seis partes iguales. Ukichiro Nakaya cultivó en 1936 el primer cristal de nieve artificial y mostró cómo la forma depende de la temperatura y la humedad: placas, columnas, agujas, estrellas. Las estrellas como helechos solo se forman cerca de −15 °C en aire muy húmedo; rara vez pasan de 10 mm. El modelo no conoce la temperatura ni la tercera dimensión.",
+        "others": "Hexágonos por una razón muy distinta:"
+      },
+      "symbols": {
+        "u": "vapor en una celda, como fracción de una celda de hielo",
+        "u_after": "vapor en ella después del paso",
+        "u_six": "vapor en las seis celdas vecinas; cero donde hay hielo o una celda junto al hielo",
+        "w": "agua reunida por una celda junto al hielo; desde 1 es hielo",
+        "w_after": "su agua después del paso",
+        "u_rim": "vapor que le llega en este paso",
+        "gamma": "agua de arriba y de abajo por paso: 0,0005, 0,01 o 0,05",
+        "t": "tiempo, en pasos",
+        "D": "coeficiente de difusión, en anchos de celda al cuadrado por paso",
+        "laplace": "cuánto supera el vapor de alrededor al de aquí (operador de Laplace)"
+      },
+      "sweet": {
+        "corner": "Una esquina tiene más aire alrededor que un lado. En torno a una placa con las esquinas a ocho celdas del centro, en el modelo una celda de la esquina recibe 2,3 veces el vapor de una en el centro del lado. Con cuatro celdas son 2,0 veces; con dieciséis, 2,7: cuanto mayor la placa, mayor la ventaja.",
+        "arms": "Lo que se adelanta se asoma aún más al aire fresco y recibe todavía más. Así las esquinas se vuelven brazos y, del mismo modo, a los brazos les salen ramas. En el modelo solo lo frena el agua que todas las celdas junto al hielo reciben por igual: la de arriba y abajo."
+      },
+      "computed": {
+        "grid": "Se calcula en una superficie redonda de 60 celdas de radio. En su borde el aire tiene siempre el vapor elegido. El copo termina a las 48 celdas, para que el borde no lo alimente demasiado.",
+        "diffusion": "La regla de la mitad y las doceavas partes es la ecuación de difusión, cortada en celdas y pasos.",
+        "whole": "El agua se cuenta en unidades enteras de 2⁻⁴⁰ de una celda de hielo. Con decimales redondeados, una suma puede depender del orden en que se suman las vecinas. Que los seis brazos salgan iguales hasta la última celda no estaría entonces garantizado; con números enteros lo está.",
+        "rest": "Para las esquinas de la placa, el vapor se calcula en reposo: ya no cambia cuando cada celda tiene la media de sus vecinas.",
+        "sources": "El modelo procede del trabajo de Reiter, leído aquí en su versión preliminar; el aire desigual y los números enteros son de esta página. Li y Schaposnik (2015) lo describen de nuevo. Lo que se dice de la nieve real viene del libro «Snow Crystals» de Kenneth Libbrecht y de Wikipedia; la proporción de copos ideales, según John Bohannon. Libbrecht escribe también que la regla por la que aquí el vapor se vuelve hielo tiene poco que ver con la física de la solidificación.",
+        "left_out": "Se ha dejado fuera: la temperatura, el grosor del copo, el viento y la caída, la fusión y la evaporación, los copos pegados entre sí. El modelo no dice cuánto mide una celda ni cuánto dura un paso."
+      }
+    },
+    "checks": {
+      "cases": {
+        "snowflake": {
+          "first": {
+            "title": "El primer paso: 0,5005",
+            "setting": "Vapor 0,4, poca agua de arriba y de abajo, un paso.",
+            "reads": "Reiter, 2005: la propia celda cuenta 1/2 y cada una de las seis vecinas 1/12; las celdas junto al hielo conservan su agua y reciben una cantidad fija más.",
+            "why": "Comprueba ambas reglas en una celda junto al grano. A mano: tres de sus vecinas son aire libre, así que 0,4 + 3 · 0,4/12 + 0,0005 = 0,5005. Exacto hasta la menor cantidad de agua contada."
+          },
+          "plate": {
+            "title": "Aire seco: un hexágono de 331 celdas",
+            "setting": "Sin vapor, mucha agua de arriba y de abajo, 200 pasos.",
+            "reads": "Reiter, 2005: sin vapor en el aire pero con agua de fuera del plano se forman placas, tanto más deprisa cuanta más agua hay.",
+            "why": "Comprueba la cuadrícula y la congelación. A mano: con 0,05 por paso, un anillo se llena en 20 pasos y en 200 son diez, o sea 1 + 3 · 10 · 11 = 331 celdas. Exacto."
+          },
+          "water": {
+            "title": "No se pierde agua",
+            "setting": "Vapor 0,4, poca agua de arriba y de abajo, 60 pasos.",
+            "reads": "Li y Schaposnik, 2015: cada celda reparte una parte por igual entre sus seis vecinas y recibe otro tanto de cada una; en total, el vapor se conserva.",
+            "why": "Comprueba el reparto: lo que tienen el hielo y las celdas de su borde debe faltarle al aire o haber llegado de arriba y abajo. Ambos lados dan 55,0 celdas de hielo; se admite una millonésima, porque cada celda redondea hacia abajo.",
+            "step": "El balance se plantea aquí: el primer grano menos el aire cuyo sitio ocupa, más el vapor que falta, más γ por cada celda del borde en cada paso. Tras 60 pasos nada medible ha cambiado aún en el borde del aire."
+          },
+          "corner": {
+            "title": "Una esquina recibe 2,27 veces lo del centro",
+            "setting": "Una placa con las esquinas a ocho celdas del centro; su vapor se muestra en «El truco».",
+            "reads": "Libbrecht, 2019: las seis esquinas de una placa fina se asoman al aire húmedo, el vapor se deposita allí de preferencia y se asoman aún más. Los pesos son de Reiter.",
+            "why": "Comprueba el vapor en reposo alrededor de la placa con un segundo cálculo que resuelve solo una doceava parte de la superficie. Iguales salvo redondeo.",
+            "step": "La fuente no da ninguna cifra. Aquí cada celda es la media de sus vecinas, cero en la placa y llena a 40 celdas; se compara la esquina con el centro del lado."
+          },
+          "alike": {
+            "title": "Seis veces el mismo hielo",
+            "setting": "Vapor 0,8, poca agua de arriba y de abajo, 95 pasos.",
+            "reads": "Li y Schaposnik, 2015: por la simetría de orden seis miran solo una doceava parte de las celdas.",
+            "why": "Comprueba que el cálculo no favorece ninguna dirección: girada 60°, cada celda de hielo cae otra vez sobre hielo. Exacto, porque se cuenta en números enteros."
+          }
+        }
+      },
+      "symbols": {
+        "snowflake_w1": "agua de una celda junto al grano tras un paso",
+        "snowflake_beta": "vapor en cada celda del aire al principio",
+        "snowflake_gamma": "agua de arriba y de abajo por paso",
+        "snowflake_N": "número de celdas de hielo",
+        "snowflake_n": "número de anillos llenos alrededor del grano",
+        "snowflake_t": "número de pasos",
+        "snowflake_w": "agua de una celda que es hielo o está junto al hielo",
+        "snowflake_u": "vapor en una celda ahora",
+        "snowflake_Z": "celdas del borde, sumadas en todos los pasos",
+        "snowflake_ac": "vapor que recibe por paso la celda de la esquina",
+        "snowflake_am": "vapor que recibe la celda del centro del lado",
+        "snowflake_ui": "vapor en reposo en las seis celdas vecinas",
+        "snowflake_g": "proporción del hielo que aparece seis veces",
+        "snowflake_N6": "celdas de hielo que en cada giro de 60° caen otra vez sobre hielo"
+      }
+    }
+  }
+}

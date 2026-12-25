@@ -1,0 +1,187 @@
+{
+  "experiments": {
+    "cat": {
+      "at": {
+        "cat": "A cat is held upside down, belly up, and let go. It is not turning at first, and in the air it has nothing to push against. Yet it lands on its feet, from as little as about 51 cm.",
+        "model": "Here it is two equal cylinders, the front half and the back half, joined in the middle: the joint bends but does not twist. The cat bends and sends the bend once round its body, from the belly over the side to the back and round to the belly again.",
+        "question": "Choose how far it bends, how slender its halves are, how quickly the bend goes round and how far it falls, and let it go: does it land on its feet? And what is it that turns, when nothing may turn at all?"
+      },
+      "view_scene": "The falling cat from the side and from the front, with the angular momentum of its two halves",
+      "view_trick": "One round's turn over the bend",
+      "scene": {
+        "side": "from the side",
+        "front": "from the front, along its line",
+        "weightless": "weightless",
+        "height": "height in cm",
+        "front_half": "front",
+        "back_half": "back",
+        "sum": "angular momentum together: 0",
+        "turn": "turned by {{turn}}°"
+      },
+      "trick": {
+        "axis_b": "bend in °",
+        "axis_t": "one round's turn in °",
+        "cat": "cat, 2 : 1",
+        "astronaut": "astronaut, 3 : 1",
+        "sphere": "α = 1",
+        "half": "half a turn",
+        "now": "now {{turn}}°",
+        "caption": "How far one round of the bend turns the body, over the bend: for halves twice as long as thick (the cat), three times (the astronaut) and with α = 1, whose turn is the solid angle of their cone. Dashed, half a turn; the dot, the setting now."
+      },
+      "play": {
+        "title": "Let it fall",
+        "hint": "Let the cat go, best in slow motion. You can change the bend during the round too; anything else puts the cat back at the start.",
+        "body": "Who turns",
+        "body_cat": "Cat",
+        "body_astronaut": "Astronaut",
+        "flip": "Bend for 180°",
+        "bend": "Bend",
+        "bend_hint": "How far the cat bends in the middle; 0° is straight. For the cat, one round at 60° turns it by 157.8°, at 67.3° by exactly half a turn, at 90° already by 237.8°. The mark: 60°.",
+        "slender": "Slenderness of the halves",
+        "slender_hint": "How many times longer than thick each half is. A slender half spins easily about its own axis, and a round turns the body further: the cat (2 : 1) needs a bend of 67.3° for half a turn, the astronaut (3 : 1) only 46.0°. The marks: 2 and 3.",
+        "round": "Time for a round",
+        "round_hint": "How long the bend takes to go once round the body. It does not change how far the cat turns, only how long it takes and how far the cat falls meanwhile: 0.3 s take 44.1 cm, 0.5 s already 1.23 m. The mark: 0.3 s.",
+        "drop": "Drop",
+        "drop_hint": "From the hand to the floor. Gerathewohl and Stallings dropped their cats from about 20 inches, 50.8 cm: they land after 0.322 s, and the older ones turned onto their feet every time. The mark: 50.8 cm.",
+        "caption": "Left, the cat from the side as it falls, with its height above the floor in centimetres; the head at the front, the tail at the back. Right, from the front, along its line: the legs show where the belly faces, the arc how far it has turned since it was let go, and the two arrows the angular momentum of the front and the back half, as large as each other and opposite.",
+        "turn_tile": "One round's turn",
+        "flip_tile": "Bend for 180°",
+        "space_tile": "Bend round in space",
+        "landed_tile": "Turned on landing",
+        "round_tile": "Turned after the round",
+        "land_tile": "Lands after",
+        "drop_tile": "Fall during a round",
+        "rounds_tile": "Rounds for 180°",
+        "alpha_tile": "α of the halves",
+        "momentum_tile": "Largest angular momentum of a half",
+        "status": {
+          "ready": "Upside down, belly up, {{height}} cm above the floor and bent by {{bend}}°. Let it go.",
+          "ready_float": "Weightless, belly up and bent by {{bend}}°. Send the bend round.",
+          "turning": "The bend goes round the body, {{round}}° of 360°: turned by {{turn}}°, and the angular momentum stays zero.",
+          "falling": "The round is done, turned by {{turn}}°; {{height}} cm still to the floor.",
+          "feet": "Landed after {{time}} s, turned by {{turn}}°: on its feet.",
+          "short": "Landed after {{time}} s, turned by only {{turn}}°: not on its feet. More bend, or a quicker round.",
+          "over": "Landed after {{time}} s, turned by {{turn}}°, too far: not on its feet. Less bend.",
+          "floated": "The round is done: turned by {{turn}}° in all. Start another round and he turns on."
+        }
+      },
+      "model": {
+        "intro": "Kane and Scher's cat (1969), as Montgomery works it out: two equal cylinders joined where their axes meet. The joint bends by the angle δ, in a direction that can go round the body, but it does not twist. The angular momentum is zero and stays so.",
+        "halves": "Each half is a solid cylinder of half the mass and half the length. It turns far more easily about its own axis than across it; the ratio α depends only on how many times longer than thick it is.",
+        "halves_numbers": "The page's cat: 4 kg and 46 cm from the head to the root of the tail, each half 2 kg, 23 cm long and 11.5 cm thick. So α = 6/19 = 0.316, as for Iwai's cylinders: A = 0.00331 kg·m² and C = 0.0105 kg·m².",
+        "twist": "No twist: each half spins about its own axis as fast as the other, the other way round seen from its own end, like two tins rolling on each other by their lids.",
+        "connection": "The middles of both halves stay on the cat's line, and only the joint goes round it; so the cat can turn only about that line. While the bend goes round the body by dρ, it goes back round in space by Γ·dρ, and the body turns by the rest, (1 − Γ)·dρ. Straight, Γ = 1 and nothing turns; the more it bends, the smaller Γ. A whole round turns the body by Δ.",
+        "connection_numbers": "At 60°, Γ = 0.562: while the bend goes once round the body, it goes round in space by 202.2° one way, and the cat turns by 157.8° the other way. At 10° it is 7.2°, at 30° 56.3°, at 90° already 237.8°.",
+        "flip": "Half a turn with a single round needs Γ = ½. Montgomery gives the bend for it in closed form; the page finds it by halving.",
+        "flip_numbers": "For the cat ψ₀ = 112.7°, the angle between the axes, so a bend of 67.3°; at 60° it needs 1.14 rounds. The astronaut, his halves three times as long as thick (α = 0.154), needs only 46.0° and turns by 228.7° at 60° already; at 20° he turns by 55.9° a round and needs 3.2 rounds.",
+        "spheres": "Halves 0.866 times as long as thick have α = 1, and a round turns the body by exactly the solid angle Ω of the cone each half sweeps round the line: a geometric phase. At 60° that is 48.2°, and half a turn needs 120°.",
+        "momentum": "Each half sweeps a cone round the line and spins about its own axis as it does. Along the line these two parts cancel in each half; what is left points along the bend, the front half's towards it, the back half's away from it.",
+        "momentum_numbers": "For the page's cat in a round of 0.3 s, at most 0.142 kg·m²/s a half, in the middle of the round; together zero all the time.",
+        "fall": "From rest the cat falls the height H in the time t_H; during a round it falls H_T. The round starts as it is let go; if it is not done when the cat lands, the cat lands half turned.",
+        "fall_numbers": "From 50.8 cm it lands after 0.322 s. A round of 0.3 s takes 44.1 cm and is done in time: turned by 157.8°, 22.2° short of half a turn, on its feet (the page allows 30°). A round of 0.5 s has reached only 121.3° on landing; all of it would take 1.23 m. From 1 m there are 0.452 s."
+      },
+      "symbols": {
+        "A": "moment of inertia of a half about its own axis",
+        "C": "moment of inertia of a half across it, through its middle",
+        "m": "mass of a half",
+        "r": "radius of a half",
+        "h": "length of a half",
+        "alpha": "ratio of the two moments",
+        "lambda": "how many times longer than thick a half is",
+        "omega3": "spin of the front and the back half about its own axis, each counted out of the joint",
+        "delta": "bend in the middle, 0° straight",
+        "rho": "how far the bend has gone round the body",
+        "beta": "where the bend stands in space, round the line",
+        "chi": "how far the body has turned",
+        "Gamma": "the share by which the bend goes back round in space (Montgomery's)",
+        "Delta": "turn of the body after a whole round",
+        "delta180": "bend at which one round gives exactly half a turn",
+        "Omega": "solid angle of the cone a half sweeps",
+        "L": "angular momentum of the front and the back half, each about its middle",
+        "rhodot": "how fast the bend goes round the body",
+        "n": "direction of the bend, across the line",
+        "tH": "time to landing",
+        "H": "drop",
+        "g": "acceleration of free fall, 9.80665 m/s²",
+        "HT": "how far the cat falls during a round",
+        "T": "time for a round",
+        "u": "how much of the round is over, 0 to 1"
+      },
+      "computed": {
+        "system": "The whole model is one first-order equation for the turn χ, driven by the shape: how far the cat is bent, δ, and how far the bend has gone round the body, ρ, the page sets; the turn follows from them.",
+        "equation": "The page sends the bend once round in T seconds, from rest to rest. How quickly does not change how far the cat turns: the time cancels.",
+        "solved": "It is solved by the Runge–Kutta method in steps of 1 ms; where the round ends, the step is split. Change the bend in the middle of a round and every step takes the bend of its moment, and the turn follows the path the shape has taken. The browser takes the same steps.",
+        "left_out": "Left out: the legs, the head and the tail. Real cats pull their front legs in and stretch their hind legs, turn the front half first and then the back, and twist their spine as they do (Marey 1894; Essén and Nordmark work out this «legs in, legs out»). Here the halves are equal, rigid and cannot twist. Left out too: the air, and how the muscles send the bend round."
+      },
+      "sweet": {
+        "trick": "What turns when nothing may turn: each half sweeps a cone round the line, like a hula hoop round the hips, and that alone would give an angular momentum about the line. To keep it zero, each half spins about its own axis the other way at the same time, and a slender half spins easily about that axis, so it spins far. The legs turn with it. After a round the cat has its shape again, but it lies another way.",
+        "numbers": "The more slender the halves, the less bend half a turn takes: the cat 67.3°, the astronaut 46.0°, halves with α = 1 as much as 120°."
+      }
+    },
+    "checks": {
+      "cases": {
+        "cat": {
+          "alpha": {
+            "title": "Iwai's cylinders: α = 6/19",
+            "setting": "The halves of the page's cat, twice as long as thick, as Iwai's cylinders of radius 1 and length 4.",
+            "reads": "Iwai: two identical axially symmetric cylinders with I₃ = α·I₁, and he chooses I₁ = 19/12 and α = 6/19. Wikipedia: a solid cylinder has I_z = ½·m·r² and I_x = (1/12)·m·(3r² + h²).",
+            "why": "Checks the α the page computes with against the two moments by hand: ½ over 19/12 = 1.5833 is 0.3158."
+          },
+          "flip": {
+            "title": "One round, half a turn: 67.29°",
+            "setting": "The page's cat, bent so far that one round turns it by exactly 180°.",
+            "reads": "Montgomery: along the meridians ψ = const the cat turns by χ = 2π·α·s/(c² + α·s²); for χ = π, ψ₀ = 2·sin⁻¹((α ± √(1 − α + α²))/(α − 1)).",
+            "why": "Checks the bend the page finds by halving against Montgomery's closed form: ψ₀ = 112.71°, a bend of 67.29°."
+          },
+          "round": {
+            "title": "The bend round in space: 202.23°",
+            "setting": "The page's cat, bent by 60°, a round in 0.3 s.",
+            "reads": "Montgomery: while the bend goes once round the body, the turn is χ = 2π·α·s/(c² + α·s²), with s = sin(ψ/2), c = cos(ψ/2) and ψ the angle between the axes.",
+            "why": "Checks how far the bend has gone round in space in the page's run, Runge–Kutta in steps of 1 ms, against Montgomery's meridian by hand: 202.23°; the cat itself turns by the missing 157.77° the other way."
+          },
+          "spheres": {
+            "title": "α = 1: the solid angle, 48.23°",
+            "setting": "Halves 0.866 times as long as thick, so α = 1, bent by 60°.",
+            "reads": "Montgomery: for α = 1, Γ = sin(ψ/2)·dθ, the Levi-Civita connection on the round sphere.",
+            "why": "Checks the turn the page's run shows after a round against 360°·(1 − cos 30°) = 48.23°, the solid angle of the cone with a half opening of 30°.",
+            "step": "Montgomery counts the turn the other way, as 2π·sin(ψ/2) = 311.77°; that is the same position, a whole turn less. With sin(ψ/2) = cos(δ/2) there remains 2π·(1 − cos(δ/2)), the solid angle of a cone with a half opening of δ/2."
+          },
+          "zero": {
+            "title": "Both halves together: no angular momentum",
+            "setting": "The page's cat in its round, at five moments.",
+            "reads": "Montgomery: the total angular momentum is constant if the body falls freely and the air does not count, and is taken as zero. Guyou (1894): the sum of the areas stays zero throughout, although the algebraic sum of the turns is positive.",
+            "why": "Checks the motion the page draws: computed from it, half by half with the cylinder's moments and the angular velocities from differences of 1 µs, the angular momentum of both halves together is zero, to less than a ten-millionth of a half's."
+          },
+          "drop": {
+            "title": "From 20 inches: 0.3219 s",
+            "setting": "The page's cat, dropped from 20 inches (50.8 cm).",
+            "reads": "Gerathewohl and Stallings dropped their cats upside down from about 20 inches; the older ones turned upright at once, without exception. Wikipedia: the time to fall a distance d is √(2d/g).",
+            "why": "Checks the fall's time the page shows against √(2d/g) by hand: 0.3219 s; the page's round of 0.3 s is done 22 ms before."
+          }
+        }
+      },
+      "symbols": {
+        "cat_alpha": "ratio of a half's moments of inertia, about its own axis over across it",
+        "cat_Iz": "moment of inertia about the cylinder's axis",
+        "cat_Ix": "moment of inertia across the axis, through the middle",
+        "cat_m": "mass of the cylinder",
+        "cat_r": "radius of the cylinder",
+        "cat_h": "length of the cylinder",
+        "cat_delta": "bend in the middle, 0° straight",
+        "cat_psi0": "angle between the axes for half a turn",
+        "cat_chi": "turn after a round, counted as Montgomery counts it",
+        "cat_psi": "angle between the two axes, each pointing out of the joint",
+        "cat_turn": "turn of the cat after a round",
+        "cat_L": "angular momentum of both halves about the centre of mass",
+        "cat_R": "orientation of half i, as a rotation matrix",
+        "cat_I": "moments of inertia of half i in its own axes",
+        "cat_omega": "angular velocity of half i",
+        "cat_mi": "mass of half i",
+        "cat_ri": "position of the middle of half i",
+        "cat_vi": "velocity of the middle of half i",
+        "cat_t": "time of the fall",
+        "cat_d": "drop"
+      }
+    }
+  }
+}

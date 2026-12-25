@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "tsunami": {
+      "at": {
+        "sea": "Au large, on ne voit rien d’un tsunami. L’eau monte de peut-être un demi-mètre et met cinq minutes à le faire. La crête suivante est à plus de 200 km. À bord des navires, personne ne le remarque.",
+        "coast": "Pourtant, la vague traverse l’océan à quelque 700 km/h, presque aussi vite qu’un avion de ligne. Près de la côte, elle devient plus lente, plus courte et plusieurs fois plus haute. Ce qui arrive à terre n’est le plus souvent pas une déferlante, mais une inondation qui monte pendant des minutes.",
+        "page": "Ici, une telle vague va de la haute mer jusque devant la côte. Vous choisissez comment le fond monte, quelle hauteur a la vague au large et quelle profondeur a l’eau devant la côte, et vous comparez ce que vit le navire et ce que vit la côte."
+      },
+      "view_sea": "En haut, la surface de l’eau avec la vague, un navire et la côte à droite, la hauteur fortement agrandie, et en tirets la hauteur selon la loi de Green. En bas, la coupe de la mer avec la bande que la vague occupe en ce moment.",
+      "view_level": "Le niveau de l’eau près du navire et devant la côte pendant les minutes d’une vague.",
+      "view_chart": "De combien une vague grandit quand l’eau sous elle est moins profonde : un tsunami et une vague de vent ordinaire, de 4000 m à 5 m de profondeur.",
+      "scene": {
+        "clock": "Après {{minutes}} minutes",
+        "section": "Coupe de la mer",
+        "ship": "Près du navire",
+        "coast": "Devant la côte",
+        "axis_minutes": "minutes depuis le début de la vague à cet endroit"
+      },
+      "chart": {
+        "axis_height": "Hauteur, comparée à celle sur 4000 m d’eau",
+        "axis_depth": "profondeur de l’eau en m",
+        "tsunami": "Tsunami, 20 minutes",
+        "wind": "Vague de vent, 8 secondes",
+        "caption": "La hauteur d’une vague selon la profondeur de l’eau sous elle. Les points sont à 20 m, au bout du trajet ci-dessus. Au-dessous de 19 m, un tsunami d’un demi-mètre devient trop haut pour ce modèle ; là, la courbe montre seulement où cela mène."
+      },
+      "play": {
+        "title": "De la haute mer jusque devant la côte",
+        "hint": "Laissez courir la vague et regardez le navire et le bord droit.",
+        "caption": "En haut, la surface de l’eau, sa hauteur agrandie plusieurs milliers de fois ; en tirets, la hauteur selon la loi de Green. En bas, la coupe de la mer, étirée elle aussi en hauteur ; en foncé, la bande que la vague occupe en ce moment.",
+        "caption_level": "Le niveau de l’eau près du navire et devant la côte. La vague dure aussi longtemps aux deux endroits, mais devant la côte elle est bien plus haute.",
+        "first": "Qu’est-ce qui arrive en premier ?",
+        "first_crest": "La crête",
+        "first_trough": "Le creux",
+        "minutes": "Minutes depuis le départ",
+        "minutes_hint": "Faites avancer la vague à la main.",
+        "coast_m": "Profondeur devant la côte",
+        "coast_m_hint": "Ici s’arrête le dessin. Ce modèle ne montre pas ce qui se passe sur les derniers mètres et à terre.",
+        "rise_km": "Le fond monte sur",
+        "rise_km_hint": "0 km est une marche, comme un mur sous l’eau. Là, une partie de la vague fait demi-tour.",
+        "height_m": "Crête au large",
+        "height_m_hint": "Au-dessus de l’eau calme. En haute mer, les tsunamis dépassent rarement 1 m.",
+        "period_min": "De crête à crête",
+        "period_min_hint": "Le temps entre deux crêtes. Pour les tsunamis, c’est de cinq minutes à deux heures.",
+        "sea_m": "Profondeur du large",
+        "sea_m_hint": "Le Pacifique a en moyenne quelque 4000 m de profondeur. Plus la mer est profonde, plus la vague est rapide.",
+        "sea_speed_tile": "Vitesse au large",
+        "coast_speed_tile": "Vitesse devant la côte",
+        "sea_length_tile": "Longueur au large",
+        "coast_length_tile": "Longueur devant la côte",
+        "crest_tile": "Crête devant la côte",
+        "green_tile": "Selon la loi de Green",
+        "back_tile": "Repart vers le large",
+        "current_tile": "Courant devant la côte",
+        "water_tile": "Eau par mètre de côte",
+        "warning_tile": "Du navire à la côte",
+        "hilo_tile": "Du Chili à Hawaï à cette profondeur",
+        "status": {
+          "start": "La mer est calme. La vague vient de la gauche, sur {{depth}} m d’eau.",
+          "sea": "La vague file à {{kmh}} km/h. Elle soulève le navire d’au plus {{lift}} mm par seconde. À bord, personne ne le remarque.",
+          "rise": "Sous la crête, l’eau a encore {{depth}} m de profondeur, et la crête file à {{kmh}} km/h. Ce qui suit est encore plus rapide et la rattrape : la vague devient plus courte et plus haute.",
+          "strip": "Devant la côte, la vague va à {{kmh}} km/h. Elle a {{length}} km de long ; au large, c’était {{before}} km.",
+          "done": "Devant la côte, la crête a {{crest}} m de haut, {{times}} fois sa hauteur au large. Elle apporte {{water}} m³ d’eau à chaque mètre de côte.",
+          "back": "Le fond monte brusquement : une partie de la vague, haute de {{back}} m, est repartie vers le large.",
+          "steep": "La crête mesure {{share}} % de la profondeur de l’eau. À cette hauteur, le modèle ne vaut plus : dans la nature, le front deviendrait maintenant raide et monterait sur la terre."
+        }
+      },
+      "model": {
+        "intro": "Le modèle : une vague sur une mer dont le fond est d’abord plat, monte ensuite sur 200 km et redevient plat devant la côte. La vague est beaucoup plus longue que l’eau n’est profonde, et beaucoup plus basse. L’eau bouge alors d’un seul tenant, de la surface au fond, et deux équations suffisent.",
+        "speed": "Une vague longue va d’autant plus vite que l’eau est profonde. Sa longueur et sa hauteur ne jouent aucun rôle.",
+        "speed_numbers": "Sur 4000 m d’eau, cela fait 198 m/s ou 713 km/h, sur 4600 m, 765 km/h. Sur 20 m d’eau, il reste 50 km/h, la vitesse d’une voiture en ville.",
+        "long": "Cette formule vaut pour toute vague sur l’eau. Si la vague est plus longue qu’une vingtaine de profondeurs, elle devient la formule courte ci-dessus.",
+        "long_numbers": "Avec 20 minutes de crête à crête, un tsunami a 238 km de long sur 4000 m d’eau, bien plus que vingt profondeurs, 80 km. Pour lui, même la haute mer est peu profonde, et les deux formules diffèrent de 0,2 %. Une vague de vent de 8 secondes a 100 m de long. Sur 4000 m d’eau, elle ne sent pas le fond et va à 45 km/h.",
+        "green": "L’énergie de la vague continue de couler sans diminuer. Là où la vague va moins vite, la même énergie tient dans une vague plus courte et donc plus haute. C’est la loi que George Green a publiée en 1838. Elle vaut là où le fond monte en pente douce.",
+        "green_numbers": "Sur 20 m d’eau, la vague est alors 3,76 fois plus haute que sur 4000 m : 0,5 m devient 1,88 m. Pour que la hauteur double, la profondeur doit tomber au seizième. Des 238 km de longueur, il reste 17 km.",
+        "edge": "Si le fond monte comme une marche, la vague ne peut pas s’adapter. Elle se partage : une partie continue, l’autre repart vers le large.",
+        "edge_numbers": "À une marche de 4000 à 20 m, 0,5 m ne donne que 0,93 m, et 0,43 m repart. Si le fond monte sur 50 km, la crête atteint 1,53 m, sur 200 km 1,78 m. George, Ketcheson et LeVeque ont montré en 2019 que de vrais tsunamis peuvent se trouver entre les deux lois sur les talus continentaux.",
+        "current": "L’eau elle-même coule bien moins vite que la vague ne court : vers l’avant sous la crête, vers l’arrière sous le creux.",
+        "current_numbers": "Au large, c’est 2,5 cm/s, devant la côte 1,2 m/s, et cela de la surface jusqu’au fond. En dix minutes, la crête pousse quelque 9200 m³ d’eau vers chaque mètre de côte. Avec une vague de vent de 8 secondes et une crête de 1 m, c’est 28 m³ au même endroit.",
+        "way": "Du trajet et de la profondeur découle le temps et, à l’inverse, du temps la profondeur moyenne de la mer.",
+        "way_numbers": "Le 22 mai 1960, la terre a tremblé au Chili, plus fort que jamais depuis le début des mesures. Jusqu’à Hilo, à Hawaï, il y a 10 690 km, donc 15,0 heures sur 4000 m d’eau. Le tsunami est arrivé après 14,8 heures ; cela correspond à une mer profonde de 4100 m. À Hilo, les sirènes ont retenti plus de trois heures avant. Pourtant, 61 personnes y sont mortes. Beaucoup étaient revenues après les premières vagues, petites.",
+        "trough": "Si le creux arrive en premier, la mer se retire. C’est un avertissement : qui le voit doit gagner aussitôt les hauteurs. Avec 20 minutes de crête à crête, l’eau retrouve son niveau d’avant au bout de dix minutes déjà, et la crête arrive cinq minutes plus tard.",
+        "lakes": "Les lacs aussi connaissent les tsunamis, le plus souvent après des glissements. En 563, l’écroulement d’une montagne dans la vallée du Rhône a déclenché dans le Léman une vague atteignant 13 m selon une simulation par ordinateur ; elle a inondé des parties de Genève. En 1601, un séisme a fait glisser des pentes dans le lac des Quatre-Cantons, et une vague atteignant 4 m a inondé des parties de Lucerne. C’est ce que dit un manuel que l’EPF de Zurich et l’Université de Berne ont rédigé pour l’Office fédéral de l’environnement.",
+        "more": "Dans la nature, il s’y ajoute autre chose : il y a plusieurs vagues, et la première n’est pas forcément la plus haute. Les baies rassemblent l’eau, les côtes la renvoient. Et ce modèle ne dit pas jusqu’où elle monte à terre : à Hilo, c’était jusqu’à 10,7 m en 1960."
+      },
+      "computed": {
+        "system": "Deux grandeurs sont calculées en chaque endroit : à quelle hauteur l’eau se trouve au-dessus de la mer calme et à quelle vitesse elle coule.",
+        "equations": "La première équation compte l’eau : s’il en entre plus en un endroit qu’il n’en sort, elle y monte. La seconde est la loi de Newton : l’eau est poussée du niveau le plus haut vers le plus bas.",
+        "grid": "Chaque cellule est aussi large que le chemin de la vague en un pas de temps. Avec 20 minutes de crête à crête, un pas dure 20 secondes ; une cellule a 4,0 km de large en haute mer et 280 m devant la côte. Ainsi, la vague avance d’une cellule à chaque pas, et le calcul ne l’étale pas. Dérivé ; sur un fond plat, c’est exact.",
+        "wind": "Pour la vague de vent du diagramme plus haut, l’énergie court à sa propre vitesse. Sur une eau profonde, celle-ci ne dépend pas de la profondeur. Il en découle de combien la vague grandit.",
+        "left_out": "Ne sont pas compris le déferlement et la montée sur la terre, le frottement, la réflexion par la côte, la propagation sur le globe et tout ce qui est à côté de la seule ligne de la mer à la côte. La crête doit rester basse ; cette page admet jusqu’à un dixième de la profondeur de l’eau. Une vague de 0,5 m le dépasse sur 19 m d’eau."
+      },
+      "sweet": {
+        "trick": "Un tsunami met l’eau en mouvement jusqu’au fond, même en haute mer. Il ralentit donc dès que le fond monte, et son énergie se presse dans toujours moins d’eau : la vague devient plus courte et plus haute. Une vague de vent ne meut que l’eau proche de la surface. Elle ne sent le fond que là où l’eau a moins de 50 m de profondeur environ, et ne grandit guère avant d’arriver tout près de la plage.",
+        "numbers": "De 4000 m à 20 m de profondeur, le tsunami grandit jusqu’à 3,8 fois sa hauteur, la vague de vent se réduit à 0,92 fois la sienne. Seul le temps ne change pas : de crête à crête, il passe toujours 20 minutes. C’est pourquoi personne ne le remarque au large, et pourquoi l’eau monte à la côte pendant des minutes et pas seulement des secondes."
+      },
+      "symbols": {
+        "c": "vitesse de la vague",
+        "g": "accélération de la pesanteur, 9,81",
+        "h": "profondeur de l’eau",
+        "omega": "pulsation de la vague",
+        "k": "nombre d’onde",
+        "T": "temps de crête à crête",
+        "lambda": "longueur de la vague, de crête à crête",
+        "a": "hauteur de la crête au-dessus de l’eau calme",
+        "a12": "hauteur de la crête au large et devant la côte",
+        "h12": "profondeur de l’eau au large et devant la côte",
+        "u": "vitesse de l’eau elle-même",
+        "t_way": "temps du trajet",
+        "D": "trajet de la vague",
+        "h_mean": "profondeur moyenne de la mer",
+        "eta": "hauteur de l’eau au-dessus de la mer calme",
+        "x": "lieu, de la mer à la côte",
+        "t": "temps",
+        "dx": "largeur d’une cellule",
+        "dt": "durée d’un pas de temps",
+        "cg": "vitesse à laquelle court l’énergie"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tsunami": {
+          "speed": {
+            "title": "4600 m d’eau : 765 km/h",
+            "setting": "Le large a 4600 m de profondeur.",
+            "reads": "L’agence américaine de l’océan et de l’atmosphère, NOAA : la vitesse d’un tsunami est la racine de l’accélération de la pesanteur multipliée par la profondeur de l’eau. Avec 4600 m, cela donne 765 km/h.",
+            "why": "Vérifie la vitesse au large, dont tout le reste dépend."
+          },
+          "green": {
+            "title": "De 3200 à 200 m : deux fois plus haute",
+            "setting": "La mer a 3200 m de profondeur, 200 m devant la côte, et le fond monte sur 400 km. La crête a 1 m de haut au large, et de crête à crête il passe 10 minutes.",
+            "reads": "George, Ketcheson et LeVeque : au seizième de la profondeur, la vague devient deux fois plus haute selon la loi de Green, si elle est nettement plus courte que la montée du fond.",
+            "why": "Vérifie tout le calcul sur la pente douce : la crête est lue dans le parcours, pas dans la formule. Les 400 km ne font pas tout à fait quatre longueurs d’onde ; il manque donc un demi pour cent."
+          },
+          "edge": {
+            "title": "Une marche au lieu de la pente : 1,6 fois plus haute",
+            "setting": "La même vague, mais le fond saute de 3200 à 200 m.",
+            "reads": "George, Ketcheson et LeVeque : à une marche de 3200 à 200 m, 1,6 fois la vague continue et 0,6 fois repart.",
+            "why": "Vérifie le calcul à l’autre bout, là où la loi de Green ne vaut pas."
+          },
+          "long": {
+            "title": "La formule pour toute vague : 197,7 m/s",
+            "setting": "Le départ de la page : 4000 m d’eau, 20 minutes de crête à crête.",
+            "reads": "Wikipédia : pour les vagues sur l’eau, on a ω² = g · k · tanh(k · h). À la main, on le résout en remettant k encore et encore jusqu’à ce qu’il ne change plus.",
+            "why": "Vérifie si la formule courte est permise pour cette vague : elle donne 198,1 m/s."
+          },
+          "current": {
+            "title": "Le courant devant la côte : 1,32 m/s",
+            "setting": "De 4000 à 20 m de profondeur sur 400 km, une crête de 0,5 m au large, 10 minutes de crête à crête.",
+            "reads": "George, Ketcheson et LeVeque : sous une vague qui va dans un seul sens, l’eau coule à √(g/h) fois sa hauteur. Wikipédia : au seizième de la profondeur, la vague est deux fois plus haute.",
+            "why": "Vérifie ensemble la hauteur et le courant devant la côte. La crête du parcours reste un bon pour cent au-dessous de la loi de Green.",
+            "step": "La profondeur tombe à 1/200, la hauteur monte donc à 200^(1/4) = 3,76 fois, à 1,88 m. Fois √(9,81/20) = 0,700 par seconde, cela fait 1,32 m/s."
+          },
+          "hilo": {
+            "title": "Du Chili à Hilo en 1960 : 14,8 heures",
+            "setting": "Le départ de la page : une mer de 4000 m de profondeur.",
+            "reads": "University of Washington : le tsunami du 22 mai 1960 a atteint Hilo après 14,8 heures. Wikipédia donne les lieux du séisme et de la ville, et 4000 m comme profondeur moyenne du Pacifique.",
+            "why": "Vérifie le trajet et la vitesse sur un vrai tsunami.",
+            "step": "Le plus court chemin sur le globe de l’épicentre à Hilo mesure 10 686 km. Divisé par 713 km/h, cela fait 15,0 heures. La vraie mer n’a pas partout la même profondeur ; 3,5 % sont donc admis."
+          }
+        }
+      },
+      "symbols": {
+        "tsunami_c": "vitesse de la vague",
+        "tsunami_g": "accélération de la pesanteur, 9,81",
+        "tsunami_h": "profondeur de l’eau",
+        "tsunami_a12": "hauteur de la crête au large et devant la côte",
+        "tsunami_h12": "profondeur de l’eau au large et devant la côte",
+        "tsunami_omega": "pulsation de la vague",
+        "tsunami_k": "nombre d’onde",
+        "tsunami_u": "vitesse de l’eau elle-même",
+        "tsunami_a1": "hauteur de la crête au large",
+        "tsunami_t": "temps du trajet",
+        "tsunami_D": "trajet de la vague",
+        "tsunami_R": "rayon de la Terre, 6371",
+        "tsunami_phi": "latitude de l’épicentre et de Hilo",
+        "tsunami_dlambda": "différence de longitude"
+      }
+    }
+  }
+}

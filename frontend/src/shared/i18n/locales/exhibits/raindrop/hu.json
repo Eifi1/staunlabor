@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "raindrop": {
+      "at": {
+        "drops": "Négy vízcsepp egyszerre kezd zuhanni: az Öné, egy nagy, 5 mm-es, egy 0,5 mm-es szitálócsepp és egy, amely olyan, mint az Öné, de levegő nélkül esik.",
+        "try": "Ön választja meg, mekkora a cseppje és milyen magasról jön, majd elengedi. Mellette felnagyítva látja, a két erővel, amely húzza: a súlyával és a levegő ellenállásával.",
+        "shape": "A nagyok és a kicsik különböző sebességgel érkeznek. De hogy egy csepp tetőről vagy felhőből esik-e, az alig számít."
+      },
+      "view_scene": "Négy zuhanó csepp egymás mellett és a saját csepp felnagyítva, súlyával és a légellenállással",
+      "view_chart": "A cseppek sebessége a megtett út függvényében",
+      "view_trick": "A végsebesség a csepp mérete szerint, az 1949-es mérésekkel",
+      "play": {
+        "title": "Cseppek ejtése",
+        "hint": "Válasszon méretet és magasságot, és engedje el a cseppeket. Hasonlítsa össze a tetőt és a felhőt.",
+        "eaves": "Tetőről, 10 m",
+        "cloud": "Felhőből, 2 km",
+        "size": "Átmérő",
+        "size_hint": "Egy ugyanannyi vízből álló golyóé. A bal szélen egy 0,02 mm-es felhőcseppecske; a jelek a szitálás, egy szokásos és egy nagy esőcsepp. Az oldal 6 mm-nél megáll: a nagyobbak könnyen szétszakadnak.",
+        "height": "Esési magasság",
+        "height_hint": "A jelek egy tető széle, 10 m, és egy felhő, 2000 m.",
+        "caption": "Balra a cseppek útközben, nagyobbnak rajzolva, mint amekkorák. Jobbra az Ön cseppje felnagyítva: a nyilak a súlya és a légellenállás; minél gyorsabban esik, annál laposabbra nyomja a levegő.",
+        "ground_tile": "A földön",
+        "bare_tile": "A földön levegő nélkül",
+        "end_tile": "Végsebesség",
+        "nearly_tile": "Út a 95 %-áig",
+        "time_tile": "Esési idő",
+        "shape_tile": "Magasság a szélességhez",
+        "droplets_tile": "Felhőcseppecske benne",
+        "mass_tile": "Tömeg",
+        "status": {
+          "ready": "Egy csepp, átmérője {{d}} mm, magassága a föld felett {{h}} m. Engedje el.",
+          "gaining": "{{v}} km/h, és még gyorsul: a súlya nagyobb, mint a légellenállás.",
+          "carried": "{{v}} km/h: a légellenállás már szinte kiegyenlíti a súlyát. Ennél alig lesz gyorsabb.",
+          "landed": "Földet ért {{t}} után, sebessége {{v}} km/h. Levegő nélkül {{bare}} km/h lenne, {{bare_t}} után.",
+          "landed_short": "Földet ért {{t}} után, sebessége {{v}} km/h. Az út túl rövid volt a végsebességéhez, amely {{end}} km/h. Levegő nélkül {{bare}} km/h lenne, {{bare_t}} után."
+        }
+      },
+      "scene": {
+        "bare": "légüres tér",
+        "drag": "Légellenállás",
+        "share": "a súly {{share}} %-a",
+        "weight": "Súly"
+      },
+      "film": {
+        "faster": "Gyorsítva: {{k}}×",
+        "slower": "Lassítva: {{k}}×",
+        "real": "valós időben"
+      },
+      "chart": {
+        "axis_depth": "megtett út, m",
+        "axis_speed": "sebesség, m/s",
+        "caption": "Milyen gyors egy csepp mekkora út után; számról számra tízszer olyan messze. Levegő nélkül (szaggatott) egyre gyorsabb, levegőben néhány méter után már alig gyorsul. A pont az Ön cseppje most, a pontozott vonal az esési magassága."
+      },
+      "trick": {
+        "axis_size": "átmérő, mm",
+        "axis_speed": "végsebesség, m/s",
+        "measured": "mérve 1949-ben",
+        "caption": "A végsebesség a modell szerint (vonal) és ahogyan Gunn és Kinzer 1949-ben mérte (pontok). Szaggatottan: a modell a második tényezője nélkül; a nagy golyók a valóságban lassabban esnének. A gyűrű az Ön cseppje.",
+        "one_factor": "második tényező nélkül"
+      },
+      "model": {
+        "intro": "A cseppet két erő húzza: lefelé a súlya, felfelé a levegő ellenállása. A súly ugyanakkora marad, az ellenállás a sebességgel nő. Ha a kettő egyenlő, a csepp nem gyorsul tovább. Az oldal John van Boxel modelljével (1997) számol.",
+        "forces": "A víz súlya és a levegő ellenállása. Az ellenállás a Stokes-törvénnyel kezdődik, 3π·d·μ·V, amely az apró cseppekhez elég; a nagyobbaknál két tényező erősíti.",
+        "stirring": "Egy nagyobb vagy gyorsabb csepp mögött a levegő már nem zárul össze simán, hanem örvénylik. Hogy mennyire, azt a Reynolds-szám mondja meg.",
+        "flattening": "A szembejövő levegő nyomása laposra nyomja a cseppet, a felületi feszültség gömbölyűen tartja. Arányuk a Weber-szám. Van Boxel úgy választotta meg az a, b és c számot, hogy a sebességek a mérésekhez illeszkedjenek: itt a modell illesztett, nem jósol.",
+        "numbers": "A 2 mm-es cseppnél a Reynolds-szám a végén 895: az ellenállás 15,9-szer akkora, mint Stokes szerint, és a második tényező még 1,14-szeresére növeli, 5 mm-nél 2,37-szeresére. Ebben több van, mint a lapulás: nagy cseppeknél az első tényező már egy gömbhöz is túl kicsi, és az illesztett második ezt kiegyenlíti.",
+        "small_intro": "Ködnél és felhőnél csak a Stokes-törvény marad, és a sebesség egyszerűen felírható:",
+        "stokes": "Egy apró cseppecske végsebessége: kétszer akkora, négyszer olyan gyors.",
+        "small_numbers": "Egy 0,02 mm-es felhőcseppecske így 1,2 cm/s-mal süllyed; 2 km-hez nyugodt levegőben 46 óra kellene neki. Egy gyenge feláramlás fenn tartja. Egymillió ilyen cseppecskéből lesz egyetlen 2 mm-es esőcsepp.",
+        "bare": "Levegő nélkül a csepp végig gyorsulna: 2000 m-ről 198 m/s-ot, 713 km/h-t érne el, bármekkora is.",
+        "shape_intro": "Az esőcsepp soha nem könnycsepp alakú. A kicsik gömbök, a nagyok alul laposak, mint egy zsemle. Az oldal lapított gömbként rajzolja őket, felül és alul egyformán:",
+        "shape": "Milyen lapos egy csepp a végsebességénél: a felületi feszültsége egyensúlyt tart a levegő és a víz nyomásával (Green, 1975 nyomán). Ez az alak csak rajz; az ellenállásban a lapulás már benne van a második tényezőben.",
+        "shape_numbers": "Egy 2 mm-es csepp magassága a szélességének 92 %-a, egy 5 mm-esé 71 %-a. A nagyjából 6 mm-nél nagyobb cseppek ritkák; a levegő könnyen zacskóként fújja fel és szaggatja szét őket."
+      },
+      "computed": {
+        "system": "A modell egy elsőrendű differenciálegyenlet a sebességre; a megtett út ennek összege az idő folyamán.",
+        "motion": "A csepp a nehézségi gyorsulással gyorsul, levonva az egy kilogramm vízre jutó légellenállást. Nyugalomból indul.",
+        "solved": "A böngésző az elejét Runge és Kutta módszerével számolja, ezer lépésben, hússzor annyi ideig, amennyi alatt szabadeséssel elérné a végsebességet; utána a csepp egyenletesen esik tovább. Magát a végsebességet felezéssel találja meg: azt keresi, hol egyenlő az ellenállás a súllyal. Minél kisebb a csepp, annál rövidebbek a lépések.",
+        "left_out": "Kimaradt: a szél és a feláramlás; a feljebb ritkább levegő, mert itt a levegő mindenütt olyan sűrű, mint a földnél; hogy a cseppek útközben párolognak, ütköznek és szétszakadnak; hogy a nagy cseppek esés közben rezegnek; a levegő felhajtóereje. Egy igazi záporban sokféle méretű csepp esik együtt."
+      },
+      "sweet": {
+        "trick": "A légellenállás a sebességgel nő, a súly nem. Néhány méter után a kettő egyenlő, és a csepp egyenletesen esik tovább. Ezért a felhő magassága szinte nem számít.",
+        "numbers": "Egy 2 mm-es csepp már 5,6 m után eléri végsebessége 95 %-át. Tetőről, 10 m-ről 23,9 km/h-val érkezik, 2 km-ről 24,1 km/h-val. Levegő nélkül onnan 713 km/h lenne, és 876-szor annyi energiával csapódna be. Ebben a modellben 6 mm-ig egyetlen cseppnek sem kell 7,4 m-nél több a 95 %-hoz.",
+        "size": "A méret viszont számít: a 0,5 mm-es szitálás 7,4 km/h-val érkezik, egy 5 mm-es csepp 33 km/h-val. De ennek is van határa: a levegő a nagy cseppeket laposra nyomja, szélesebben állnak az útjában, és nagyjából 9 m/s-nál gyorsabban alig esik egy is. Egy ugyanilyen nehéz, merev, 5 mm-es golyó Faith Morrison gömbökre vonatkozó képlete (2013) szerint valamivel több mint 40 km/h-t érne el."
+      },
+      "symbols": {
+        "Fg": "a csepp súlya",
+        "Fd": "a levegő ellenállása",
+        "d": "egy ugyanannyi vízből álló golyó átmérője",
+        "V": "esési sebesség",
+        "rhow": "a víz sűrűsége, 1000 kg/m³",
+        "mu": "a levegő viszkozitása, 18·10⁻⁶ Pa·s",
+        "g": "nehézségi gyorsulás, 9,81 m/s²",
+        "Ct": "az örvénylő levegő tényezője",
+        "Cd": "a lapított csepp tényezője",
+        "Re": "Reynolds-szám: a levegő tehetetlensége a viszkozitásához képest",
+        "rhoa": "a levegő sűrűsége, 1,2041 kg/m³ 20 °C-on",
+        "We": "Weber-szám: a levegő nyomása a felületi feszültséghez képest",
+        "sigma": "a víz felületi feszültsége, 0,073 N/m",
+        "abc": "illesztett számok: 0,013, 2,28 és 2,12",
+        "Vend": "végsebesség",
+        "v": "sebesség a földön levegő nélkül",
+        "h": "esési magasság",
+        "q": "a csepp magassága osztva a szélességével",
+        "rhos": "a víz és a levegő sűrűsége",
+        "z": "megtett út",
+        "t": "idő",
+        "factors": "az örvénylő levegő és a lapos csepp tényezői"
+      }
+    },
+    "checks": {
+      "cases": {
+        "raindrop": {
+          "droplet": {
+            "title": "Egy felhőcseppecske: 1,21 cm/s",
+            "setting": "Egy 0,02 mm-es cseppecske, a végsebessége.",
+            "reads": "A 0,05 mm alatti cseppecskék gömbölyűek, és a levegő simán áramlik körülöttük. Ha a g·ρw·π·d³/6 súlyt egyenlővé tesszük a 3π·d·μ·V súrlódással, a Stokes-törvényt kapjuk: Vt = ρw·g·d²/(18·μ), ahol μ = 18·10⁻⁶ Pa·s 20 °C-on.",
+            "why": "A legkisebb cseppeket a Stokes-törvénnyel ellenőrzi. Kézzel: 1000 · 9,81 · (20·10⁻⁶)²/(18 · 18·10⁻⁶) = 0,0121 m/s. Az oldal 1 %-kal kevesebbet ad, mert az ellenállása már itt is számol egy kevés örvénnyel."
+          },
+          "drizzle": {
+            "title": "0,5 mm-es szitálás: 2,06 m/s",
+            "setting": "Egy 0,5 mm-es csepp, a végsebessége.",
+            "reads": "Gunn és Kinzer 1949-ben 206 cm/s-ot mért 0,5 mm-re. Méréseiket a legteljesebbnek tartják, és a meteorológusok szinte mindenütt ezeket használják. 1 mm alatt a modell nagyon jól illeszkedik hozzájuk.",
+            "why": "A modellt egy még gömbölyű csepp mérésével ellenőrzi: a lapulás itt csak 0,2 %-ot számít."
+          },
+          "two_mm": {
+            "title": "Egy 2 mm-es esőcsepp: 6,49 m/s",
+            "setting": "Az oldal cseppje, a végsebessége.",
+            "reads": "Gunn és Kinzer 649 cm/s-ot mért 2,0 mm-re. A modell és a mérés 2 mm körül tér el a legjobban; ott a modell körülbelül 4 %-kal túl gyors.",
+            "why": "Azt a helyet ellenőrzi, ahol a modell a legrosszabbul illeszkedik. Az oldal 3,1 %-kal túl gyors, kevesebbel, mint a szerző által megadott 4 %."
+          },
+          "largest": {
+            "title": "A legnagyobb mért csepp, 5,8 mm: 9,17 m/s",
+            "setting": "Egy 5,8 mm-es csepp, a végsebessége.",
+            "reads": "Gunn és Kinzer 917 cm/s-ot mért 5,8 mm-re, ez a sorozatuk utolsó értéke. A lapulás a = 0,013, b = 2,28 és c = 2,12 számai az ő méréseikhez vannak illesztve.",
+            "why": "A felső véget ellenőrzi: 5,0 és 5,8 mm között a mért cseppek már csak 0,08 m/s-mal lettek gyorsabbak. Mivel a modell ezekhez a mérésekhez van illesztve, az összevetés azt mutatja, mennyire jó az illesztés."
+          },
+          "run_up": {
+            "title": "A végsebesség 95 %-áig: 5,6 m",
+            "setting": "Egy 2 mm-es csepp, 10 m-ről elengedve.",
+            "reads": "Egy 1,0 mm-es cseppnek körülbelül 2,2 m kell a végsebessége 95 %-áig, egy 2,0 mm-esnek körülbelül 5,6 m.",
+            "why": "Az oldal lépésről lépésre számolt útját van Boxel saját, ugyanezzel a modellel végzett számításával ellenőrzi. Az 1 mm-hez tartozó 2,2 m-t is eltalálja."
+          },
+          "no_air": {
+            "title": "2 km-ről levegő nélkül: 198 m/s",
+            "setting": "Az oldal cseppje 2000 m-ről, levegő nélkül.",
+            "reads": "Ha egy test nyugalomból esik, és a légellenállást elhagyjuk, a sebessége d út után v = √(2·g·d).",
+            "why": "Azt a számot ellenőrzi, amelyről a kérdés szól. Kézzel: √(2 · 9,81 · 2000) = 198,1 m/s, 713 km/h."
+          }
+        }
+      },
+      "symbols": {
+        "raindrop_V": "a csepp végsebessége",
+        "raindrop_d": "egy ugyanannyi vízből álló golyó átmérője",
+        "raindrop_mu": "a levegő viszkozitása",
+        "raindrop_rhow": "a víz sűrűsége",
+        "raindrop_Ct": "az örvénylő levegő tényezője, 1 + 0,16·Re^(2/3)",
+        "raindrop_Cd": "a lapított csepp tényezője",
+        "raindrop_zstar": "út a végsebesség 95 %-áig",
+        "raindrop_z": "megtett út",
+        "raindrop_Vend": "végsebesség",
+        "raindrop_v": "sebesség a földön levegő nélkül",
+        "raindrop_h": "esési magasság"
+      }
+    }
+  }
+}

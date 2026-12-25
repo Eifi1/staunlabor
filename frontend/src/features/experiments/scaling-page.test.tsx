@@ -24,7 +24,8 @@ const fill = (line: string, values: Record<string, string | number>) =>
 const status = () =>
   screen
     .getAllByRole("status")
-    .find((s) => Object.values(P.status).some((line) => s.textContent?.startsWith(line.slice(0, 12))))?.textContent;
+    .find((s) => Object.values<string>(P.status).some((line) => s.textContent?.startsWith(line.slice(0, 12))))
+    ?.textContent;
 const drawing = () => screen.findByRole("img", { name: S.view_animal });
 /** A figure tile's text, found by its label. */
 const tile = (label: string) =>

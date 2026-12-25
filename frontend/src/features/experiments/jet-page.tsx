@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
+import { CHECKS } from "./checks/jet";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -41,6 +42,7 @@ export function JetPage() {
   return (
     <ExhibitFrame
       exhibit="jet"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.jet.at.tank")}</p>

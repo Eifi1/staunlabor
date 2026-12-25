@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "heatpack": {
+      "at": {
+        "pad": "Un coussin en plastique rempli d’un liquide clair, aussi frais que la pièce. Dedans flotte une petite pastille de métal bombée.",
+        "click": "Pliez la pastille jusqu’au déclic : à partir d’elle, le coussin devient en quelques secondes blanc laiteux, raide et chaud. Il reste longtemps aussi chaud, puis refroidit lentement.",
+        "recharge": "Plongé dans l’eau bouillante, il redevient tout liquide. Sorti, il refroidit, sous 58 °C et jusqu’à la température de la pièce, et reste pourtant liquide jusqu’au prochain déclic."
+      },
+      "view_scene": "Le coussin vu d’en haut et, à côté, sa température au fil du temps",
+      "view_trick": "La chaleur d’un kilogramme de sel selon sa température",
+      "scene": {
+        "solid": "{{n}} % solide",
+        "disc": "pastille"
+      },
+      "chart": {
+        "axis_t": "Temps ({{unit}})",
+        "axis_temp": "°C"
+      },
+      "trick": {
+        "caption": "La chaleur d’un kilogramme de sel selon sa température, comptée depuis le sel solide à 58 °C : en bas les cristaux, en haut le liquide, en tirets là où il est surfondu. Entre les deux se dresse à 58 °C la marche de la chaleur latente. Le déclic garde la chaleur : depuis 20 °C, il mène tout droit à la marche et y arrive là où 40 % sont solides.",
+        "axis_t": "Température (°C)",
+        "axis_h": "kJ/kg",
+        "solid": "solide",
+        "supercooled": "liquide, surfondu sous 58 °C",
+        "landed": "{{n}} % solide"
+      },
+      "play": {
+        "title": "Déclencher et attendre",
+        "hint": "« Déclic » plie la pastille : le coussin cristallise, et le temps défile en accéléré. « Recharger » le plonge dans l’eau bouillante ; déclenchez-le ensuite quand vous voulez. Réglez le remplissage, l’air et l’enveloppe de laine.",
+        "click": "Déclic",
+        "recharge": "Recharger",
+        "mass": "Remplissage",
+        "mass_hint": "La quantité de sel dans le coussin ; sa taille reste 10 × 15 cm. Deux fois plus reste chaud deux fois plus longtemps. Le repère : 150 g, comme sur cette page.",
+        "air": "Air autour du coussin",
+        "air_hint": "La température de l’air, et celle du coussin une fois qu’il y est resté assez longtemps. Plus il fait froid, plus il en devient solide d’un coup au déclic. Les repères : 0 °C et 20 °C, comme sur cette page.",
+        "wrap": "Feutre de laine autour du coussin",
+        "wrap_hint": "Une enveloppe de feutre de laine retient la chaleur : 5 mm abaissent la perte de chaleur de 0,30 à 0,166 W/K. Le repère : 5 mm.",
+        "caption": "À gauche, le coussin vu d’en haut avec sa pastille : plus il est chaud, plus il est orange, les cristaux en blanc. À droite, la température au fil du temps : le liquide sorti de l’eau bouillante, le coussin après le déclic (en tirets tant qu’il n’est pas déclenché) et sa part solide sur l’échelle de droite ; en tirets 58 °C et 40 °C.",
+        "share_tile": "Solide au déclic",
+        "plateau_tile": "À 58 °C",
+        "warm_tile": "Au-dessus de 40 °C",
+        "loss_tile": "Perte de chaleur UA",
+        "click_tile": "Libéré au déclic",
+        "out_tile": "Cédé",
+        "recharge_tile": "Pour recharger",
+        "speeds": {
+          "60": "1 min par seconde",
+          "300": "5 min par seconde",
+          "900": "15 min par seconde"
+        },
+        "status": {
+          "dud": "La pastille claque, mais rien ne se passe : à {{t}} °C, au-dessus du point de fusion, les germes de cristal fondent aussitôt.",
+          "hot": "Liquide et à {{t}} °C, tout juste sorti de l’eau bouillante. Au-dessus de 58 °C, rien ne peut cristalliser.",
+          "supercooled": "Liquide à {{t}} °C, {{under}} K sous le point de fusion : surfondu. Un déclic maintenant rend {{share}} % solide d’un coup.",
+          "plateau": "Au déclic, {{share}} % sont devenus solides, et leur chaleur a porté le coussin à 58 °C. Il y reste tant qu’il reste du liquide : {{plateau}} min, pendant qu’il cède de la chaleur à l’air.",
+          "cooling": "Entièrement solide. Il refroidit maintenant comme tout corps chaud : {{t}} °C.",
+          "settled": "Solide et de nouveau aussi chaud que l’air. Pour le recharger, dans l’eau bouillante."
+        }
+      },
+      "model": {
+        "intro": "Le coussin contient de l’acétate de sodium trihydraté, un sel avec de l’eau de cristallisation. À 58 °C, il fond dans sa propre eau, et quand la masse fondue refroidit, elle reste liquide : sans germe, les particules ne trouvent pas le chemin du cristal. La pastille a de fines fissures où de minuscules cristaux survivent à la recharge ; la plier les libère (Rogerson et Cardoso, 2003), et à partir d’eux le coussin cristallise presque instantanément.",
+        "salt": "Les valeurs du sel sont celles de Kong et ses collègues (2016) : la chaleur latente 264 kJ/kg à 58 °C, la capacité thermique du liquide 2,8 kJ/(kg·K), celle des cristaux 1,9 kJ/(kg·K) ; le liquide surfondu compte comme le liquide. Wikipédia donne pour la chaleur latente 264 à 289 kJ/kg.",
+        "share": "La chaleur libérée au déclic reste dans le coussin et le réchauffe, cristaux et liquide ensemble. À 58 °C, c’est fini : plus chauds, les cristaux fondraient de nouveau. Il en devient donc solide exactement autant qu’il faut pour porter tout le coussin de T₀ au point de fusion.",
+        "share_numbers": "Depuis 20 °C, 40 % deviennent solides d’un coup ; leurs 16,0 kJ portent les 150 g de cette page à 58 °C. Depuis −15 °C, ce serait 77 %, jamais tout. C’est pourquoi le coussin ne dépasse jamais 58 °C.",
+        "plateau": "Dès lors, le coussin perd de la chaleur vers l’air, d’autant plus qu’il est plus chaud que lui (Kong et ses collègues, équation 1). Chaque joule perdu est remplacé par de nouveaux cristaux tant qu’il reste du liquide : la température reste au point de fusion, et la part solide s croît régulièrement.",
+        "plateau_numbers": "Le coussin de cette page perd 11,4 W à 58 °C et tient la température 34,6 min, jusqu’à ce que les 60 % restants soient solides aussi. Deux fois plus de remplissage reste chaud deux fois plus longtemps.",
+        "newton": "Ensuite, le coussin solide refroidit comme une tasse de café : son écart à la température de l’air diminue de la même part en des temps égaux (loi de refroidissement de Newton). La constante de temps τ croît avec la masse et la capacité thermique et diminue avec la perte de chaleur.",
+        "newton_numbers": "Ici τ = 15,8 min : le coussin reste au-dessus de 40 °C pendant 44,7 min après le déclic, et après une heure et demie, il est de nouveau aussi chaud que l’air.",
+        "loss": "Combien de chaleur le coussin perd par kelvin au-dessus de l’air : ses deux faces de 10 × 15 cm dans l’air calme avec h = 10 W/(m²·K) pour la convection et le rayonnement ensemble, une hypothèse au bas de ce que Wikipédia donne pour l’air ; une enveloppe de feutre de laine d’épaisseur d s’y ajoute comme un mur.",
+        "loss_numbers": "Sans enveloppe, UA = 0,30 W/K. 5 mm de feutre de laine, 0,0623 W/(m·K), l’amènent à 0,166 W/K : le coussin tient alors 58 °C pendant 62,3 min et reste au-dessus de 40 °C pendant 80,6 min.",
+        "content": "Ce que le coussin cède du déclic jusqu’au retour à la température de l’air, par kilogramme (Kong et ses collègues, équation 7), est moins que la chaleur latente : le liquide a perdu plus de chaleur en refroidissant que les cristaux n’en auraient perdu pour le même refroidissement, et cette différence manque.",
+        "content_numbers": "À 20 °C, c’est 230 kJ/kg, 34,5 kJ pour le coussin de cette page. Qui le déclenche après la recharge dès 40 °C obtient 42,9 kJ : 19 % deviennent alors solides d’un coup, et il tient 58 °C pendant 46,8 min.",
+        "recharge": "Dans l’eau bouillante, le coussin solide redevient liquide. Il faut pour cela la chaleur qui porte les cristaux à 58 °C, la chaleur latente et la chaleur qui porte le liquide à la température de l’eau.",
+        "recharge_numbers": "Pour les 150 g de cette page, de 20 °C à 100 °C, cela fait 68,1 kJ. Sorti, le liquide refroidit avec τ = 23,3 min, passe sous 58 °C après 17,4 min et reste pourtant liquide. Ce que l’eau y met, le coussin le rend : en refroidissant comme liquide et après le déclic."
+      },
+      "computed": {
+        "system": "Tout le modèle est une équation différentielle du premier ordre pour la chaleur H d’un kilogramme, comptée depuis le sel solide à 58 °C. Elle varie de la chaleur perdue vers l’air. La température découle de H : tant qu’il reste du liquide (H > 0), c’est le point de fusion ; ensuite, elle baisse avec H.",
+        "enthalpy": "Au déclic, la température saute, la chaleur non : H est d’abord la chaleur du liquide surfondu. Tant que H > 0, le membre de droite reste le même et H baisse en ligne droite ; ensuite, l’équation est linéaire et H décroît exponentiellement.",
+        "solved": "Les deux morceaux se résolvent exactement : une droite jusqu’à la fin de la marche, puis l’exponentielle avec τ = m·c_s/UA. La page ne calcule pas de pas de temps, elle met le temps dans ces solutions ; le navigateur calcule les mêmes formules.",
+        "left_out": "Laissé de côté : que le coussin est plus chaud à l’intérieur qu’en surface (une caméra thermique a mesuré au plus 56,2 °C sur un coussin à l’acétate de sodium) ; les secondes pendant lesquelles les cristaux traversent le coussin ; l’eau en plus dans le sel, qui répartit la chaleur sur des températures sous 58 °C (Dannemand et Furbo, 2014) ; le dépôt du sel après de nombreux cycles ; l’enveloppe en plastique et la main ; et que la perte de chaleur croît plus que proportionnellement à la température. Sous −17 °C, la pastille déclenche le coussin d’elle-même (Rogerson et Cardoso) ; les curseurs ne descendent qu’à −15 °C."
+      },
+      "sweet": {
+        "trick": "Le déclic ne produit pas de chaleur, il la libère : le liquide surfondu porte encore presque toute sa chaleur latente. D’un coup, une partie devient solide, et sa chaleur reste dans le coussin. Elle ne peut pas le chauffer au-delà du point de fusion, car plus chauds, les cristaux fondraient. C’est pourquoi le coussin reste à 58 °C jusqu’à ce que sa chaleur soit passée peu à peu dans l’air.",
+        "numbers": "Sur l’image, le liquide à 20 °C se trouve sur la ligne en tirets. Le déclic mène tout droit, à chaleur égale, jusqu’à la marche à 58 °C et la rencontre là où 40 % sont solides. Au-delà de la marche, impossible : ce serait plus chaud que 58 °C."
+      },
+      "symbols": {
+        "f": "part qui devient solide d’un coup au déclic",
+        "L": "chaleur latente",
+        "cl": "capacité thermique du liquide, surfondu aussi",
+        "Tm": "point de fusion, 58 °C",
+        "T0": "température du liquide au déclic",
+        "m": "masse du remplissage",
+        "s": "part solide",
+        "t": "temps depuis le déclic",
+        "UA": "perte de chaleur par kelvin au-dessus de l’air",
+        "Ta": "température de l’air",
+        "tp": "durée de la marche à 58 °C",
+        "T": "température du coussin",
+        "cs": "capacité thermique des cristaux",
+        "tau": "constante de temps du refroidissement",
+        "A": "aire des deux faces",
+        "h": "coefficient de transfert thermique dans l’air calme",
+        "d": "épaisseur de l’enveloppe de feutre de laine",
+        "k": "conductivité thermique du feutre de laine",
+        "E": "chaleur cédée par kilogramme",
+        "Q": "chaleur pour recharger",
+        "Tb": "température de l’eau bouillante, 100 °C",
+        "H": "chaleur d’un kilogramme, comptée depuis le sel solide à 58 °C",
+        "TH": "température qui correspond à la chaleur H"
+      }
+    },
+    "checks": {
+      "cases": {
+        "heatpack": {
+          "melting": {
+            "title": "Jamais plus chaud que 58 °C",
+            "setting": "Le coussin de la page : 150 g, liquide à 20 °C, sans enveloppe à l’air, déclenché.",
+            "reads": "Wikipédia (allemand) : l’acétate de sodium trihydraté devient liquide à 58 °C. Au déclic, le coussin ne se réchauffe au plus que jusqu’à la température de fusion ; s’il reste alors du liquide, il ne peut cristalliser davantage que si de la chaleur est évacuée. Wikipédia (anglais) : les cristaux fondent à 58 à 58,4 °C.",
+            "why": "Vérifie la plus haute température que la page montre après le déclic, à chaque seconde jusqu’au retour à la température de l’air : exactement 58 °C, jamais plus."
+          },
+          "share": {
+            "title": "Solide au déclic : 40,3 %",
+            "setting": "Le coussin de la page, déclenché à 20 °C.",
+            "reads": "Wikipédia (allemand) : une partie de la chaleur de cristallisation réchauffe le liquide encore surfondu. Kong et ses collègues : le liquide surfondu a la même capacité thermique que le liquide, 2,8 kJ/(kg·K) ; la chaleur latente vaut 264 kJ/kg à 58 °C.",
+            "why": "Vérifie la part solide que la page montre à l’instant du déclic : 2800 J/(kg·K) · 38 K / 264 000 J/kg = 0,4030.",
+            "step": "Aucune source ne donne cette part. La chaleur des cristaux, f·L, reste dans le coussin et le porte tout entier de T₀ à T_m, ce qui demande c_l·(T_m − T₀) ; égaler les deux donne f."
+          },
+          "plateau": {
+            "title": "34,6 min à 58 °C",
+            "setting": "Le coussin de la page, 150 g, sans enveloppe, déclenché à 20 °C : UA = 0,3 W/K.",
+            "reads": "Kong et ses collègues : la perte de chaleur suit m·c·dT/dt = −UA·(T − T_a) ; la chaleur latente vaut 264 kJ/kg à 58 °C.",
+            "why": "Vérifie quand la page laisse le coussin quitter le point de fusion : 0,597 · 0,15 kg · 264 000 J/kg / (0,3 W/K · 38 K) = 2073,7 s, 34,6 min.",
+            "step": "Aucune source ne donne la durée de la marche. Tant qu’il reste du liquide, T = T_m, et de nouveaux cristaux couvrent la perte UA·(T_m − T_a) : m·L·ds/dt = UA·(T_m − T_a). Pour les (1 − f) restants, cela prend le temps t_p."
+          },
+          "newton": {
+            "title": "Dans la laine, 20 min après : 38,86 °C",
+            "setting": "Le coussin de la page dans 5 mm de feutre de laine, UA = 0,166 W/K ; 20 min après la fin de la marche.",
+            "reads": "Kong et ses collègues, équation 1 : m·c·dT/dt = −UA·(T − T_a). Wikipédia : pour des couches l’une derrière l’autre, 1/U = 1/h₁ + d/k + 1/h₂. Le feutre de laine conduit 0,0623 W/(m·K) à 313,2 K.",
+            "why": "Vérifie la température que la page montre par l’équation 1 de la source, résolue à la main par la méthode de Runge-Kutta en pas de 1 s : 38,86 °C. Tolérance : 10⁻⁹."
+          },
+          "content": {
+            "title": "Chaleur cédée : 229,8 kJ/kg",
+            "setting": "Le coussin de la page à 20 °C, déclenché, jusqu’à ce qu’il soit de nouveau aussi chaud que l’air.",
+            "reads": "Kong et ses collègues : la chaleur cédée est E = ∫UA·(T_s − T_a)·dt/m, équation 3 ; pour du sel surfondu déclenché à la température finale, E = L − (T_m − T_end)·(c_l − c_s), équation 7, 230 kJ/kg à 20 °C.",
+            "why": "Vérifie tout le parcours de la page : sa perte de chaleur, additionnée par la règle de Simpson sur la marche et quarante constantes de temps après elle, contre l’équation 7 : 264 − 38 · (2,8 − 1,9) = 229,8 kJ/kg."
+          },
+          "surface": {
+            "title": "Mesuré en surface : 56,2 °C",
+            "setting": "Le coussin de la page, déclenché.",
+            "reads": "Mydske et ses collègues (2025) ont mesuré la surface de coussins chauffants toutes les 30 s avec une caméra thermique ; le coussin à l’acétate de sodium a atteint au plus 50,4 °C en moyenne et 56,2 °C en son point le plus chaud.",
+            "why": "Confronte les 58 °C de la page au point le plus chaud mesuré : 3,2 % au-dessus, 5 % admis. La page traite le coussin avec une seule température, le point de fusion ; la surface est plus froide que l’intérieur, et l’eau en plus dans le sel répartit la chaleur sur des températures sous 58 °C (Dannemand et Furbo, 2014)."
+          }
+        }
+      },
+      "symbols": {
+        "heatpack_Tmax": "plus haute température du coussin",
+        "heatpack_Tm": "point de fusion",
+        "heatpack_f": "part qui devient solide au déclic",
+        "heatpack_L": "chaleur latente",
+        "heatpack_cl": "capacité thermique du liquide",
+        "heatpack_T0": "température au déclic",
+        "heatpack_tp": "durée de la marche",
+        "heatpack_s": "part solide",
+        "heatpack_m": "masse du remplissage",
+        "heatpack_UA": "perte de chaleur par kelvin",
+        "heatpack_Tma": "point de fusion et température de l’air",
+        "heatpack_cs": "capacité thermique des cristaux",
+        "heatpack_Tta": "température du coussin et de l’air",
+        "heatpack_t": "temps",
+        "heatpack_U": "coefficient de transmission thermique",
+        "heatpack_A": "aire",
+        "heatpack_h": "coefficient de transfert thermique dans l’air",
+        "heatpack_d": "épaisseur de l’enveloppe de feutre de laine",
+        "heatpack_k": "conductivité thermique du feutre de laine",
+        "heatpack_E": "chaleur cédée par kilogramme",
+        "heatpack_Ts": "température du sel",
+        "heatpack_Tend": "température de l’air, aussi température finale",
+        "heatpack_cls": "capacité thermique du liquide et des cristaux",
+        "heatpack_Tsurf": "plus haute température de surface mesurée"
+      }
+    }
+  }
+}

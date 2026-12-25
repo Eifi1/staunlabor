@@ -1,0 +1,195 @@
+{
+  "experiments": {
+    "superconductor": {
+      "at": {
+        "disc": "Egy fekete kerámiakorong, YBCO, egy távtartón fekszik egy mágnes fölött. A folyékony nitrogén 77 K-re, −196 °C-ra hűti: szupravezetővé válik.",
+        "float": "Ha kihúzzuk a távtartót, a korong a levegőben marad. Ha meglökjük, rezeg; és a mágnest vele együtt meg is lehet fordítani.",
+        "warm": "Ha a nitrogén elpárolgott, és a korong 93 K-nél melegebb, leesik."
+      },
+      "play": {
+        "title": "Korong és mágnes",
+        "hint": "Válassza meg, milyen távol a mágnestől hűtik le a korongot, és milyen nehéz, majd fordítsa meg mindkettőt. Lökje meg a korongot, vagy melegítse fel.",
+        "side": "A korong helyzete",
+        "sides": {
+          "above": "a mágnes fölött",
+          "below": "a mágnes alatt"
+        },
+        "push": "Meglökés",
+        "cooling": "Távolság hűtéskor",
+        "cooling_hint": "A távtartó vastagsága: ilyen távol a mágnestől hűtötték le a korongot. Az oldal 10 mm-rel indul.",
+        "mass": "A korong tömege",
+        "mass_hint": "Az oldal 20 g-mal indul.",
+        "temperature": "A korong hőmérséklete",
+        "temperature_hint": "Folyékony nitrogénben 77 K. 93 K-től az YBCO már nem szupravezető.",
+        "caption": "A mágnes és a korong oldalról, a távolságok méretarányosak; szaggatottan az a magasság, ahol a korongot lehűtötték. Halványan a mágnes két képe, amelyekkel a modell számol, egymás mellé rajzolva: mindkettő a tengelyén áll. Az oldal először tízszer lassabban fut.",
+        "status": {
+          "floats": "A korong {{gap}} mm-rel a mágnes fölött lebeg, {{sag}} mm-rel lejjebb, mint ahol lehűtötték.",
+          "hangs": "A korong {{gap}} mm-rel a mágnes alatt lóg, {{sag}} mm-rel lejjebb, mint ahol lehűtötték.",
+          "too_heavy": "Túl nehéz: így lehűtve a mágnes fejjel lefelé legfeljebb {{most}} g-ot tart meg. A korong leesik.",
+          "warm_above": "{{tc}} K-től a korong már nem szupravezető: ráesik a mágnesre.",
+          "warm_below": "{{tc}} K-től a korong már nem szupravezető: leesik."
+        }
+      },
+      "view": {
+        "magnet": "Mágnes",
+        "disc": "Szupravezető",
+        "cooled": "hűtve {{mm}} mm-nél",
+        "mirror": "tükörkép",
+        "frozen": "befagyott kép",
+        "label_above": "A korong {{gap}} mm-rel a mágnes fölött, {{cooled}} mm-nél hűtve",
+        "label_below": "A korong {{gap}} mm-rel a mágnes alatt, {{cooled}} mm-nél hűtve"
+      },
+      "figures": {
+        "gap": "Távolság a mágnestől",
+        "sag": "Lejjebb, mint hűtéskor",
+        "push": "A tükörkép taszít",
+        "pull": "A befagyott kép vonz",
+        "net": "Együtt",
+        "weight": "Súly",
+        "frequency": "Rezgés",
+        "heaviest": "Fejjel lefelé legfeljebb",
+        "margin": "Tartalék 93 K-ig"
+      },
+      "forces": {
+        "title": "Az erők a távolság függvényében",
+        "hint": "Pozitív értéknél eltolják a korongot a mágnestől, negatívnál a mágnes felé húzzák. Ahol az összeg eléri a súlyt, ott nyugszik a korong.",
+        "sum": "Összeg",
+        "push": "Tükörkép",
+        "pull": "Befagyott kép",
+        "sum_axis": "Összeg",
+        "images_axis": "Képek",
+        "gap": "Távolság a mágnestől",
+        "weight": "Súly",
+        "cooled": "hűtve",
+        "balance": "Nyugalmi helyzet"
+      },
+      "model": {
+        "cold": "Az YBCO, egy ittriumot és báriumot tartalmazó réz-oxid, kb. 93 K alatt ellenállás nélkül vezet. Ez volt az első anyag, amely ezt 77 K fölött teszi, ahol a folyékony nitrogén forr: a nitrogén elég hidegre hűti.",
+        "pinning": "Az YBCO II. típusú szupravezető: a hűtés közben a korongon áthaladó erővonalak beleragadnak. Ezután a korong ellenáll a rajta áthaladó tér minden változásának.",
+        "magnet": "A mágnes egy neodímium mágneshenger, 15 mm széles és 10 mm magas, feltételezett 1,3 T remanenciával. Távolról úgy hat, mint egy dipólus a közepén, egy pont, amelynek mágneses momentuma",
+        "moment": "A tengelye mentén mágnesezett henger mágneses momentuma: a remanencia szorozva a térfogattal, osztva a mágneses állandóval.",
+        "dipoles": "Két ilyen dipólus egy tengelyen vonzza egymást, ha egy irányba mutatnak, és taszítja, ha szemben állnak, mindkét esetben ugyanakkora erővel:",
+        "coaxial": "Az egy tengelyen álló két dipólus közötti erő a távolságuk negyedik hatványával csökken.",
+        "images": "Alexander Kordyuk 1998-ban megmutatta: a mágnes számára egy korong, amely megtartja a hűtéskori teret, úgy hat, mint a mágnes két képe a felülete mögött. A tükörkép ugyanolyan messze áll a felület mögött, mint a mágnes előtte, fordítva, és együtt mozog vele; csak ez lenne meg egy olyan szupravezetőnél, amely teljesen kiszorítja a teret (a Meissner-effektus). A befagyott kép ott áll, ahol a tükörkép hűtéskor állt, ugyanúgy állva, mint a mágnes, és ott is marad.",
+        "kordyuk": "A tükörkép, 2z-re a mágnestől, taszít; a befagyott kép, z + z₀ távolságra, vonz. Pozitív értéknél az összeg eltolja a korongot.",
+        "spring": "z = z₀-nál a kettő kioltja egymást. Közelebb az összeg taszít, távolabb visszahúz: rugó a hűtés magassága körül, akár fölötte lebeg a korong, akár alatta lóg.",
+        "balance": "Lebegve a korong ott nyugszik, ahol az összeg megtartja a súlyát; lógva ott, ahol megtartja. A legerősebben z₀ 1,35-szörösénél húz; egy nehezebb korong fejjel lefelé leesik.",
+        "rests": "20 g-mal, a mágnestől 10 mm-re lehűtve a korong 9,48 mm-rel lebeg fölötte, 0,52 mm-rel lejjebb, mint hűtéskor; fejjel lefelé 10,71 mm-rel alatta lóg, 0,71 mm-rel lejjebb. Lebegve a tükörkép 2,85 N-nal taszít, a befagyott kép 2,66 N-nal vonz: két nagy erő, amelyek 0,196 N-os különbsége tartja a korong súlyát. Fejjel lefelé így a mágnes legfeljebb 56 g-ot tart meg.",
+        "bounce_intro": "Ha meglökjük a korongot, nyugalmi helyzete körül rezeg, mint egy rugón.",
+        "bounce": "A rugó merevsége az erő meredeksége, ebből adódik a rezgés frekvenciája. z = z₀-nál ez Kordyuk képlete a kis rezgésekre.",
+        "frequencies": "Lebegve a korong másodpercenként 23,3-szor rezeg, lógva 17,1-szer. Kordyuk saját mágnese, 0,021 g tömegű, 2,5 mm-re a szupravezető fölött lehűtve, e képlet szerint 36,5-ször.",
+        "warm": "93 K fölött az YBCO már nem szupravezető: a képek eltűnnek, és a korong leesik."
+      },
+      "computed": {
+        "system": "Az oldal a mágnes tengelye mentén számol. A nyugalmi helyzetet 64 felezéssel találja meg: lebegve a mágnes felülete és z₀ között, lógva z₀ és z* között, ahol az erő a távolsággal csak csökken. Ha egyik helyzet sem tart, a korong leesik.",
+        "push": "Meglökve a korong nyugalmi helyzete körül rezeg, csillapított rezgéssel:",
+        "oscillator": "Egy csillapított rugó válasza egy nyugalomból induló lökésre: majdnem ω-val rezeg, és ζ·ω-val cseng le.",
+        "drawn": "Az oldal A = 1 mm-rel löki meg, és ζ = 0,02-vel csillapít: rajzolva, nem számolva. Hogy egy valódi korong mennyire csillapít, a kritikus áramsűrűségétől függ, amelyet a modell nem ismer. 93 K fölött a korong szabadon esik:",
+        "fall": "A szabadesésben megtett út t idő után.",
+        "slow": "Valós időben mindkettő túl gyors lenne ahhoz, hogy lássuk: a korong másodpercenként 23-szor rezeg, és egy 9,5 mm-es esés 44 ms-ig tart. Ezért az oldal először tízszer lassabban fut.",
+        "left_out": "Kimaradt: hogy a korong nem végtelenül széles, és a mágnes nem pont (a mágnes közelében egy valódi henger tere eltér); hogy a korongot oldalirányban is megtartja; milyen mélyre érnek az áramok a korongban, és a veszteségek, amelyek egy valódi rezgést csillapítanak; egy valódi szupravezető lassú engedése; hogy a tartás gyengül, ahogy a korong közeledik a 93 K-hez (itt 93 K-ig ugyanúgy tart); hogy egy nagyobb rezgés lassabb. Feltételezve, mert a felépítés nincs közzétéve: a mágnes, 15 mm széles, 10 mm magas, 1,3 T."
+      },
+      "sweet": {
+        "trick": "A trükk: a korong emlékszik, hol hűtötték le. A befagyott tér oda húzza vissza, felülről is, alulról is; ezért fejjel lefelé is tart.",
+        "numbers": "Hogy fejjel lefelé mennyit bír, erősen attól függ, milyen közel a mágneshez hűtötték le: a legerősebb húzás a mágnes közepétől mért távolság negyedik hatványával csökken. A mágnestől 2 mm-re lehűtve 1,19 kg-ot tart; 5 mm-nél 286 g-ot, 10 mm-nél 56 g-ot, 15 mm-nél 18 g-ot, 20 mm-nél már csak 7,3 g-ot.",
+        "chart_hint": "A legnehezebb korong, amely fejjel lefelé lógva marad, a hűtéskori távolság függvényében; vízszintesen az Ön korongja, függőlegesen az Ön távolsága.",
+        "heaviest": "A legnehezebb lógó korong",
+        "cooling": "Távolság hűtéskor",
+        "yours": "Az Ön korongja",
+        "cooled": "Az Ön távolsága"
+      },
+      "symbols": {
+        "mu": "a mágnes mágneses momentuma",
+        "Br": "a mágnes remanenciája",
+        "V": "a mágnes térfogata",
+        "mu0": "mágneses állandó",
+        "F": "a dipólusok közötti erő",
+        "mu12": "a két dipólus mágneses momentuma",
+        "d": "a dipólusok távolsága",
+        "Fz": "a mágnes és a korong közötti erő, taszításnál pozitív",
+        "z": "távolság a mágnes közepétől a korong felületéig",
+        "z0": "ugyanez a távolság hűtéskor",
+        "m": "a korong tömege",
+        "g": "nehézségi gyorsulás",
+        "zstar": "a legerősebb húzás távolsága",
+        "k": "merevség",
+        "f": "a rezgés frekvenciája",
+        "x": "kitérés a mágnes felé",
+        "t": "idő",
+        "c": "csillapítás",
+        "A": "a lökés nagysága",
+        "omega": "körfrekvencia csillapítás nélkül",
+        "zeta": "csillapítási tényező",
+        "s": "esési út"
+      }
+    },
+    "checks": {
+      "cases": {
+        "superconductor": {
+          "dipoles": {
+            "title": "A tükörkép taszítása: 2,8513 N",
+            "setting": "Az oldal, ahogy indul: 10 mm-rel a mágnes fölött hűtve, 20 g, lebegve.",
+            "reads": "Ha két mágnes elég kicsi vagy elég messze van egymástól ahhoz, hogy az alakjuk ne számítson, mágneses dipólusnak vehetők. Két mágnes, mindkettő z irányú, a z tengelyen z távolságra: F = −3μ₀m₁m₂/(2πz⁴) z irányban. Kordyuk: a felületre merőleges tér a felületen tükrözött, megfordított képé.",
+            "why": "Ellenőrzi a taszítást, amelyet az oldal a tükörképre mutat. Kézzel: a korong 14,479 mm-re nyugszik a mágnes közepétől (felezéssel), a tükörkép 2z = 28,959 mm-re áll, a mágnessel szemben; μ = 1,83 A·m²-rel F = 3μ₀μ²/(2π(2z)⁴) = 2,8513 N."
+          },
+          "hold": {
+            "title": "A legnehezebb lógó korong: 56,43 g",
+            "setting": "Az oldal, ahogy indul, fejjel lefelé: 10 mm-rel a mágnes alatt hűtve.",
+            "reads": "Kordyuk egy ideálisan kemény szupravezető fölötti pontdipólusra adja meg az erőt: F_z(z₁) = 6μ²[(2z₁)⁻⁴ − (z₁ + z₀)⁻⁴], Gauss-egységekben, z₀ a hűtéskori távolság. A külső tér két képé: a befagyotté és a mágnessel együtt mozgóé.",
+            "why": "Ellenőrzi az oldal által fejjel lefelé megadott legnehezebb korongot Kordyuk képletével, az ő egységeiben számolva (μ = 1828 G·cm³, z₀ = 1,5 cm, az erő dyn-ban), és csak a végén grammra átváltva. Gauss-egységekben μ₀/4π pontosan 10⁻⁷; a CODATA 2022 1,3 · 10⁻¹⁰-zel kisebbnek adja, ezért 10⁻⁹ megengedett.",
+            "step": "Fejjel lefelé a mágnes addig tartja a korongot, amíg a súlya kisebb a legerősebb húzásnál, a legkisebb F_z-nél z₁ > z₀ esetén. Kézzel, aranymetszéssel keresve z₀ és 3z₀ között: 55 343 dyn 2,024 cm-nél, 0,5534 N, g-vel osztva 56,43 g. A forrás nem nevezi meg ezt a húzást; a 2. ábrája a görbék völgyeként mutatja."
+          },
+          "frequency": {
+            "title": "Kordyuk saját mágnese 36,52 Hz-cel rezeg",
+            "setting": "Kordyuk mágnese, 0,021 g és 1,2 G·cm³, 2,5 mm-re a szupravezető fölött hűtve; nem az oldal mágnese, ezért beállítás nélkül.",
+            "reads": "Az erőt a hűtéskori helyzet körül sorba fejtve kapjuk a kis rezgések frekvenciáját, ω₀ = μ·√(k₀/(m·z₀⁵)), m a mágnes tömege; z irányú momentumra, z irányú rezgésre k₀ = 3/4. A mért frekvenciák (m = 0,021 g, μ = 1,2 G·cm³, z₀ = 2,5 mm) egyeznek az elmélettel.",
+            "why": "Ellenőrzi az oldal merevségét ott, ahol a forrás képlete érvényes, a forrás számaival. Kézzel Gauss-egységekben: ω₀ = 1,2 · √(0,75/(0,021 · 0,25⁵)) = 229,5 másodpercenként, f = ω₀/(2π) = 36,52 Hz. 10⁻⁹ megengedett, μ₀ miatt, mint a lógásnál."
+          },
+          "cold": {
+            "title": "Mennyivel melegebb a nitrogénnél: 16 K",
+            "setting": "Az oldal, ahogy indul: a korong folyékony nitrogénben, 77 K.",
+            "reads": "Az YBCO volt az első anyag, amely a folyékony nitrogén forráspontja, 77 K fölött válik szupravezetővé, kb. 93 K-en. A folyékony nitrogén kb. −196 °C-on (77 K) forr.",
+            "why": "Ellenőrzi az oldal kritikus hőmérsékletét és fürdőjét: a korong 93 K − 77 K = 16 K-t melegedhet, mielőtt leesik."
+          },
+          "floating": {
+            "title": "A magasság lebegéskor: 9,479 mm",
+            "setting": "Az oldal, ahogy indul.",
+            "reads": "Kordyuk: F_z(z₁) = 6μ²[(2z₁)⁻⁴ − (z₁ + z₀)⁻⁴] Gauss-egységekben. SI-egységekben két dipólus közötti erő μ₀/(4π) tényezőt kap: F = −3μ₀m₁m₂/(2πz⁴).",
+            "why": "Ellenőrzi a magasságot, amelyen az oldal a korongot lebegteti.",
+            "step": "Lebegve a korong ott nyugszik, ahol Kordyuk ereje megtartja a súlyát: F_z(z) = m·g = 0,196 N, z₀ = 15 mm és μ = 1,83 A·m² mellett. Kézzel 200-szor felezve a mágnes felülete, a közepétől 5 mm, és z₀ között: z = 14,479 mm, vagyis 9,479 mm-rel a mágnes fölött. A forrás az erőt adja meg, nem ezt a helyzetet."
+          },
+          "bounce": {
+            "title": "A rezgés lógáskor: 17,09 Hz",
+            "setting": "Az oldal, ahogy indul, fejjel lefelé.",
+            "reads": "Kordyuk: az erő F_z(z₁) = 6μ²[(2z₁)⁻⁴ − (z₁ + z₀)⁻⁴]; kis rezgések a hűtéskori helyzet körül ω₀ = μ·√(k₀/(m·z₀⁵)) körfrekvenciával.",
+            "why": "Ellenőrzi a frekvenciát, amellyel az oldal a lógó korongot rezegteti. 10⁻⁷ megengedett, egy ±1 µm-es különbség hibája.",
+            "step": "Lógva a korong nem z₀-nál nyugszik, hanem lejjebb, ahol F_z = −m·g: kézzel felezve z = 15,706 mm. Ott a merevség az erő meredeksége, k = −dF/dz, kézzel ±1 µm-es különbségként: 230,66 N/m, és f = √(k/m)/(2π) = 17,09 Hz. z₀-nál ez Kordyuk ω₀-ja lenne; a forrás a súly nélkül számol."
+          }
+        }
+      },
+      "symbols": {
+        "superconductor_F": "a mágnes és a tükörkép közötti erő",
+        "superconductor_Fz": "a mágnes és a szupravezető közötti erő, taszításnál pozitív",
+        "superconductor_mu": "a mágnes mágneses momentuma",
+        "superconductor_z": "távolság a mágnes közepétől a szupravezető felületéig",
+        "superconductor_z0": "ugyanez a távolság hűtéskor",
+        "superconductor_mu0": "mágneses állandó",
+        "superconductor_Br": "a mágnes remanenciája",
+        "superconductor_V": "a mágnes térfogata",
+        "superconductor_mmax": "a legnehezebb lógó korong",
+        "superconductor_g": "nehézségi gyorsulás",
+        "superconductor_omega0": "a kis rezgések körfrekvenciája",
+        "superconductor_k0": "Kordyuk együtthatója a tengely menti rezgésre",
+        "superconductor_m": "a rezgő test tömege",
+        "superconductor_f": "frekvencia",
+        "superconductor_dT": "melegedés az esésig",
+        "superconductor_Tc": "az YBCO kritikus hőmérséklete",
+        "superconductor_TN2": "a folyékony nitrogén forráspontja",
+        "superconductor_h": "távolság a mágnes és a korong között",
+        "superconductor_H": "a mágnes magassága",
+        "superconductor_k": "merevség",
+        "superconductor_delta": "a különbség fél szélessége"
+      }
+    }
+  }
+}

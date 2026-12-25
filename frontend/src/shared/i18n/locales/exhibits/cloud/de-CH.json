@@ -1,0 +1,205 @@
+{
+  "experiments": {
+    "cloud": {
+      "at": {
+        "chamber": "Ein Glaskasten steht auf einer schwarzen Platte, die weit unter den Gefrierpunkt gekühlt ist. Oben, unter dem warmen Deckel, verdunstet Alkohol aus einem Filz und sinkt nach unten.",
+        "tracks": "Knapp über der Platte erscheinen feine Nebelstriche, halten sich einen Augenblick und sinken ab: meist lange, dünne, gerade Spuren, manchmal kurze, dicke. Keine kommt zweimal an derselben Stelle.",
+        "muons": "Die dünnen Spuren sind Myonen. Sie entstehen in rund 15 km Höhe und leben im Mittel nur 2.2 Millionstelsekunden: Ohne die Zeitdilatation der Relativitätstheorie käme kaum eines unten an."
+      },
+      "view_top": "Die Platte von oben: die Spuren der letzten Augenblicke",
+      "view_side": "Die Kammer im Schnitt: der warme Deckel, die kalte Platte, die empfindliche Schicht und daneben die Übersättigung über der Höhe",
+      "view_trick": "Anteil der Myonen, die den Boden erreichen, über der Höhe, in der sie entstehen: mit und ohne Zeitdilatation",
+      "play": {
+        "title": "Die Kammer",
+        "hint": "Die Myonen kommen zufällig, im Mittel eines pro Quadratzentimeter und Minute. Zählen Sie eine Minute lang mit oder springen Sie eine Minute vor.",
+        "minute": "1 Minute vor",
+        "new_run": "Neuer Lauf",
+        "dilation": "Zeitdilatation",
+        "dilation_on": "mit",
+        "dilation_off": "ohne",
+        "plate": "Temperatur der Platte",
+        "plate_hint": "Der Deckel bleibt bei 20 °C. Die Marke bei −26 °C: so kalt muss die Platte laut Wikipedia im Allgemeinen mindestens sein.",
+        "made": "Entstehungshöhe des Myons",
+        "made_hint": "Typisch rund 15 km (Particle Data Group).",
+        "energy": "Energie des Myons am Boden",
+        "energy_hint": "Im Mittel rund 4 GeV, die Ruheenergie von 0.106 GeV eingeschlossen.",
+        "loss": "Energieverlust auf dem Weg",
+        "loss_hint": "Rund 2 GeV auf 15 km, gleichmässig verteilt: 133.3 MeV pro km.",
+        "top_caption": "Die Platte von oben, 20 × 20 cm: dünn die Myonen, dick die Alphas.",
+        "side_caption": "Im Schnitt, 10 cm hoch: hell die Schicht, in der Spuren entstehen; rechts die Übersättigung S über der Höhe, gestrichelt die Schwelle.",
+        "status": {
+          "counting": "{{n}} Myonen in {{seconds}} s durch die Platte. Erwartet in einer Minute: {{mean}} ± {{spread}}.",
+          "minute": "In der letzten Minute {{n}} Myonen durch die Platte. Erwartet: {{mean}} ± {{spread}}.",
+          "blind": "Die Platte ist zu warm: Nirgends erreicht der Dampf die {{threshold}}-fache Sättigung. Die Myonen fliegen weiter durch die Kammer, aber sie hinterlassen keine Spur.",
+          "without": "Ohne Zeitdilatation käme im Mittel nur alle {{years}} Jahre ein Myon durch diese Platte. Was jetzt noch Spuren zieht, sind Alphas aus dem Radon."
+        }
+      },
+      "side": {
+        "lid": "Deckel",
+        "plate": "Platte",
+        "axis": "Übersättigung S"
+      },
+      "figures": {
+        "counted": "Myonen gezählt",
+        "clock": "Zeit",
+        "expected": "Erwartet pro Minute",
+        "alphas": "Alphas pro Minute",
+        "layer": "Empfindliche Schicht",
+        "peak": "Höchste Übersättigung",
+        "survival": "Kommen unten an",
+        "dilation": "Uhr des Myons langsamer",
+        "years": "Ohne Dilatation ein Myon alle",
+        "years_unit": "Jahre",
+        "without_note": "Es kämen {{share}} an.",
+        "decay": "Zerfallslänge am Boden"
+      },
+      "trick": {
+        "with": "mit Zeitdilatation",
+        "without": "ohne",
+        "axis_share": "Anteil, der unten ankommt",
+        "axis_height": "Entstehungshöhe (km)",
+        "caption": "Der Anteil der Myonen, die den Boden erreichen, über der Höhe, in der sie entstehen, für die Energie und den Verlust, die oben eingestellt sind; jede Linie eine Zehnerpotenz. Gestrichelt die gewählte Höhe."
+      },
+      "model": {
+        "intro": "Die Myonen kommen unabhängig voneinander, zu zufälligen Zeiten, wie die Zerfälle eines radioaktiven Präparats: Gezählt wird ein Poisson-Strom. Die Particle Data Group gibt als Faustregel rund ein Myon pro Quadratzentimeter und Minute durch eine waagrechte Fläche.",
+        "poisson": "Im Mittel kommen J·A·t Myonen; die Zahl in einer Minute streut um die Wurzel davon, auf 20 × 20 cm also 400 ± 20. Die Seite zieht die Wartezeiten aus gleichverteilten Zufallszahlen u.",
+        "zenith": "Die Intensität fällt mit dem Zenitwinkel wie cos²θ (Particle Data Group). Durch eine waagrechte Platte kommt ein weiterer Faktor cos θ dazu, weil sie schräg kleiner erscheint; so wird cos θ = (1 − u)^(1/4) (hergeleitet). Im Mittel ist tan θ dann π/4: Eine Spur ist im Mittel gut drei Viertel so lang, wie die Schicht dick ist.",
+        "vapour_intro": "Der Deckel ist warm, die Platte kalt. Wärme und Dampf wandern beide durch Diffusion, gleichmässig und ohne Strömung: Temperatur und Dampfdruck verlaufen gerade von unten nach oben. Am Deckel ist der Dampf gesättigt, an der Platte schlägt er sich nieder.",
+        "vapour": "Der Sättigungsdruck p_s fällt mit der Temperatur viel schneller als gerade. Dazwischen hält die Luft deshalb mehr Dampf, als sie könnte: S ist überall grösser als 1, am meisten, 4.01-mal, 2.1 cm über der Platte. Wo S die Schwelle 3 erreicht, wachsen an den Ionen einer Spur Tröpfchen: von 0.7 bis 4.6 cm über der Platte. Die Schwelle ist angenommen; die gelesenen Quellen geben keine für Isopropanol. Mit ihr bleibt die Kammer blind, sobald die Platte wärmer als −24.9 °C ist.",
+        "antoine": "Der Sättigungsdruck von Isopropanol nach Antoine, durch die drei Punkte des CRC Handbook gelegt: 1 mmHg bei −26.1 °C, 10 mmHg bei 2.4 °C, 40 mmHg bei 23.8 °C. Drei Punkte legen A, B und C fest (hergeleitet). Bei 20 °C sind es 42.4 hPa, bei −30 °C 0.92 hPa.",
+        "alphas_intro": "In der Luft ist Radon, in einer Wohnung im Mittel 48 Bq pro Kubikmeter (Wikipedia): in den 4 Litern der Kammer 11.5 Zerfälle pro Minute. Jeder schickt ein Alphateilchen in eine zufällige Richtung.",
+        "geiger": "Das Alpha bekommt von der Zerfallsenergie Q = 5.590 MeV den Teil, den der zurückgestossene Kern übrig lässt: 5.49 MeV (hergeleitet aus der Impulserhaltung). Seine Reichweite nach Geigers Regel ist bei 15 °C 4.18 cm, in der Mitte der kalten Schicht, bei −16.7 °C, nur 3.72 cm: Kalte Luft ist dichter.",
+        "decay_intro": "Ein Myon zerfällt im Mittel nach τ = 2.197 µs, gemessen auf seiner eigenen Uhr. Fliegt es fast mit Lichtgeschwindigkeit, geht diese Uhr um den Faktor γ langsamer.",
+        "decay": "Unten kommt der Anteil e^(−τ'/τ) an, τ' die Zeit auf der Uhr des Myons. Ohne Dilatation wäre τ' = t, die Zeit auf den Uhren am Boden, und schon nach 456 m wäre die Hälfte zerfallen (Wikipedia, «Muon»).",
+        "closed": "Das Myon verliert auf dem Weg gleichmässig Energie, γ fällt von γ₀ auf γ₁; damit lassen sich beide Zeiten geschlossen integrieren (hergeleitet). Von 6 GeV in 15 km Höhe auf 4 GeV am Boden: γ von 56.8 auf 37.9, unten gemessen t = 50.0 µs, auf der Uhr des Myons τ' = 1.07 µs, 46.7-mal weniger. Es kommen 61 % an; ohne Dilatation wären es 1.3 · 10⁻¹⁰."
+      },
+      "computed": {
+        "system": "Gerechnet wird ohne Zeitschritte. Der Weg des Myons ist ein System erster Ordnung in der Strecke: Die Energie fällt um k pro Meter, und die Uhren am Boden und die des Myons laufen mit 1/(βc) und 1/(βγc) pro Meter. Beides lässt sich geschlossen integrieren (die Lektion «Erste Ordnung» der Grundlagen).",
+        "ode": "Der Weg des Myons als Gleichungen erster Ordnung in der Strecke x: γ fällt gerade, die beiden Uhren laufen mit dem Kehrwert der Geschwindigkeit.",
+        "heat": "Die Steigung der Kurve des Sättigungsdrucks hängt nach Clausius und Clapeyron an der Verdampfungswärme. Aus der Kurve folgt so die Verdampfungswärme, die die Seite gegen Wikipedia prüft.",
+        "clapeyron": "Clausius–Clapeyron, der Dampf als ideales Gas, das Volumen der Flüssigkeit vernachlässigt: Bei 25 °C gibt die Kurve {{heat}} kJ/mol.",
+        "drawing": "Die Myonen und Alphas zieht ein eigener Zufallsgenerator (Mulberry32), Lauf für Lauf derselbe in der Engine und im Browser: die Myonen aus dem Startwert, die Alphas aus dem nächsten. Ein Myon kreuzt die Platte an einer gleichverteilten Stelle; gezeichnet wird das Stück seiner Bahn in der empfindlichen Schicht, innerhalb der Wände. Im ersten Lauf, ab 1963, kommen in der ersten Minute 359 Myonen, gut zwei Standardabweichungen unter dem Mittel; von den ersten 400 ziehen 381 eine Spur. Eine Spur bleibt 1.5 s sichtbar.",
+        "left_out": "Weggelassen: die Elektronen mit ihren gekrümmten Spuren, Protonen, die Folgeprodukte des Radons; Konvektion, das Gewicht des Dampfes und die Wärme der Tröpfchen; eine Schwelle, die von der Temperatur abhängt; Spuren, die zerfliessen und absinken; Myonen, die durch die Wände ein- und austreten, ohne die Platte zu kreuzen; das Energiespektrum der Myonen und ihre längeren schrägen Wege; die echte Atmosphäre, die unten dichter ist."
+      },
+      "sweet": {
+        "trick": "Der Trick: Das Myon hat Zeit, weil seine Uhr langsam geht. In 15 km Höhe entstanden, braucht es 50 µs bis zum Boden, 23-mal seine mittlere Lebensdauer; auf seiner eigenen Uhr vergeht nur gut eine Mikrosekunde. Für das Myon selbst ist die Atmosphäre im selben Mass kürzer.",
+        "numbers": "Aus {{km}} km, mit {{gev}} GeV am Boden: unten gemessen {{lab}} µs, auf der Uhr des Myons {{proper}} µs. Es kommen {{share}} % an, ohne Zeitdilatation {{without}}.",
+        "frisch": "Frisch und Smith zählten auf dem Mount Washington, 1917 m über Meer, 563 Myonen pro Stunde mit 0.9950 bis 0.9954 c und auf Meereshöhe 412 pro Stunde (Am. J. Phys. 1963). Ohne Dilatation wären es rund 30 gewesen; Wikipedia gibt 27, aus ihrer Messung der Zerfallszeiten. Die Seite rechnet für ihren Abstieg 396 pro Stunde und eine 8.35-mal langsamere Uhr; die Autoren gaben 8.4."
+      },
+      "symbols": {
+        "N": "mittlere Zahl der Myonen",
+        "J": "Myonen pro Fläche und Zeit",
+        "A": "Fläche der Platte",
+        "t": "Zeit",
+        "sigma": "Streuung der Zahl",
+        "dt": "Wartezeit bis zum nächsten Myon",
+        "u": "gleichverteilte Zufallszahl zwischen 0 und 1",
+        "I": "Intensität unter dem Zenitwinkel θ",
+        "Iv": "Intensität senkrecht von oben",
+        "theta": "Zenitwinkel",
+        "T": "Temperatur in der Höhe z",
+        "Tpd": "Temperatur der Platte und des Deckels",
+        "z": "Höhe über der Platte",
+        "H": "Höhe der Kammer",
+        "p": "Dampfdruck des Alkohols",
+        "ps": "Sättigungsdruck bei der Temperatur",
+        "S": "Sättigung, p durch p_s",
+        "theta_c": "Temperatur in °C",
+        "ABC": "Konstanten der Kurve",
+        "Ea": "Energie des Alphateilchens",
+        "Q": "beim Zerfall frei werdende Energie, 5.590 MeV",
+        "An": "Massenzahl des zerfallenden Kerns, 222",
+        "R": "Reichweite in Luft",
+        "TK": "Temperatur der Luft",
+        "share": "Anteil, der ankommt",
+        "proper": "Zeit auf der Uhr des Myons",
+        "tau": "mittlere Lebensdauer in Ruhe, 2.197 µs",
+        "gamma": "Lorentzfaktor",
+        "E": "Energie des Myons, mit der Ruheenergie",
+        "m": "Ruheenergie des Myons, 105.66 MeV",
+        "beta": "Geschwindigkeit durch die Lichtgeschwindigkeit",
+        "lab": "Flugzeit auf den Uhren am Boden",
+        "L": "Weg von der Entstehung bis zum Boden",
+        "g01": "Lorentzfaktor oben und unten",
+        "c": "Lichtgeschwindigkeit",
+        "x": "Weg von oben",
+        "k": "Energieverlust pro Meter",
+        "Lv": "molare Verdampfungswärme",
+        "gas": "Gaskonstante"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cloud": {
+          "flux": {
+            "title": "Eine Minute auf 20 × 20 cm: 400 Myonen",
+            "setting": "Der erste Lauf der Seite (Startwert 1963), eine Minute lang gezählt.",
+            "reads": "Particle Data Group: Die Intensität senkrechter Myonen über 1 GeV/c auf Meereshöhe ist ≈ 70 m⁻² s⁻¹ sr⁻¹; gebräuchlich ist I ≈ 1 cm⁻² min⁻¹ für waagrechte Detektoren. Wikipedia: Etwa 10’000 Myonen erreichen jeden Quadratmeter der Erdoberfläche pro Minute.",
+            "why": "Prüft den Zufallsstrom der Seite gegen die Faustregel. Von Hand: 1 · 20 · 20 · 1 = 400. Der erste Lauf zählt 359; eine Zahl um 400 streut um √400 = 20, also 5 %. Erlaubt ist das Dreifache, 15 %; 359 liegt gut zwei Standardabweichungen tief."
+          },
+          "decay_length": {
+            "title": "Ein Myon von 2.4 GeV: 15 km Zerfallslänge",
+            "setting": "Ein Myon von 2.4 GeV, ohne Energieverlust.",
+            "reads": "Particle Data Group: Myonen von 2.4 GeV haben eine Zerfallslänge von 15 km. Die Masse des Myons ist 105.6583755 MeV/c², seine mittlere Lebensdauer 2.1969811 µs (Wikipedia, nach der Particle Data Group).",
+            "why": "Prüft die Zeitdilatation der Seite an einer Zahl der Quelle. Von Hand: γ = 2400/105.66 = 22.71, βγ = 22.69, c·τ = 658.6 m, λ = 14.946 km. Die Quelle gibt zwei Stellen, 15 km; erlaubt ist ein halber Kilometer, 3.4 %."
+          },
+          "dilation": {
+            "title": "Frisch und Smith: die Uhr 8.4-mal langsamer",
+            "setting": "Ihr Abstieg: 1917 m, oben 0.9952 c, unten 0.9889 c, die Mitten ihrer Bereiche; der Energieverlust gleichmässig.",
+            "reads": "Frisch und Smith: Myonen auf dem Mount Washington, ausgewählt mit Geschwindigkeiten zwischen 0.9950 c und 0.9954 c; der für sie berechnete wirksame Dilatationsfaktor ist 8.4 ± 2. Wikipedia: Auf dem Weg nach unten bremst die Atmosphäre sie auf 0.9881 c bis 0.9897 c; der Faktor fällt von rund 10.2 auf 6.8.",
+            "why": "Prüft die geschlossene Form der Seite gegen die Rechnung der Autoren. Von Hand: γ₀ = 10.22, γ₁ = 6.73, (βγ₀ − βγ₁)/(arcosh γ₀ − arcosh γ₁) = 3.514/0.4207 = 8.35. Über die Bereiche der Geschwindigkeiten reicht der Faktor von 8.31 bis 8.41; erlaubt sind 1.5 %.",
+            "step": "Keine Quelle schreibt die geschlossene Form. Verliert das Myon auf jedem Meter gleich viel Energie, dE = −k·dx, dann ist die Flugzeit t = ∫dx/(βc) = (p₀c − p₁c)/(k·c) und die Zeit auf seiner Uhr τ' = ∫dx/(βγc) = mc²·(arcosh γ₀ − arcosh γ₁)/(k·c); ihr Verhältnis hängt nur von γ₀ und γ₁ ab."
+          },
+          "sea_level": {
+            "title": "Auf Meereshöhe: 396 statt 412 pro Stunde",
+            "setting": "Wie oben: 1917 m, von 0.9952 c auf 0.9889 c.",
+            "reads": "Wikipedia: Etwa 563 Myonen pro Stunde auf dem Mount Washington, 1917 m über Meer; ohne Zeitdilatation kämen nur 27 pro Stunde nach Cambridge auf Meereshöhe, doch es kamen etwa 412 an, ein Dilatationsfaktor von 8.8 ± 0.8.",
+            "why": "Prüft die Seite gegen eine Messung. Von Hand: τ' = 6.441 µs/8.352 = 0.771 µs, 563 · e^(−0.771/2.197) = 396.3 pro Stunde, 3.8 % unter den gezählten 412. Erlaubt sind 10 %: Der gemessene Faktor ist auf 9 % genau, eine Stunde Zählung auf 5 %.",
+            "step": "Die Quellen geben die Zählungen und die Geschwindigkeiten oben und unten. Die Zeit auf der Uhr des Myons dazwischen ist die geschlossene Form der Seite für gleichmässigen Energieverlust, wie im Fall davor; ankommen tut der Anteil e^(−τ'/τ)."
+          },
+          "alpha_range": {
+            "title": "Ein Alpha von 5.5 MeV: 4.19 cm statt 4.12 cm",
+            "setting": "Die Kammer wie zu Beginn; die Reichweite bei 15 °C und einer Atmosphäre.",
+            "reads": "Akrawy und Poenaru: Ungefähr gilt R_α = 0.325·E_α^(3/2), E_α in MeV, die Reichweite in Luft (bei 15 °C und einer Atmosphäre) in cm. NIST ASTAR, trockene Luft: bei 5.5 MeV eine Reichweite (CSDA) von 5.048 · 10⁻³ g/cm². Wikipedia: Die Dichte der Luft bei 101.325 kPa und 15 °C ist 1.2250 kg/m³.",
+            "why": "Prüft Geigers Regel, wie die Seite sie für die Alphas nimmt, gegen die Tabelle: 0.325 · 5.5^1.5 = 4.192 cm gegen 5.048 · 10⁻³/1.2250 · 10⁻³ = 4.121 cm, 1.7 % mehr. Erlaubt sind 3 %: Die Regel gilt «ungefähr», und der Weg entlang der Spur (CSDA) ist 0.76 % länger als die Reichweite in Flugrichtung."
+          },
+          "latent_heat": {
+            "title": "Die Verdampfungswärme aus der Kurve: 43.4 kJ/mol",
+            "setting": "Die Kammer wie zu Beginn; die Kurve des Sättigungsdrucks bei 25 °C.",
+            "reads": "Wikipedia: Verdampfungsenthalpie von Isopropanol 44.0 kJ/mol. Clausius–Clapeyron: dP/dT = PL/(T²R) bei tiefen Temperaturen und Drücken, auch mit molaren Werten, L in kJ/mol. Die Kurve der Seite geht durch 1, 10 und 40 mmHg bei −26.1, 2.4 und 23.8 °C (CRC Handbook).",
+            "why": "Prüft die Form der Kurve, nicht nur ihre drei Punkte: Ihre Steigung bei 25 °C gibt L = 8.314 · 298.15² · ln 10 · 1631.86/252.98² = 43.39 kJ/mol, 1.4 % unter 44.0. Die Quelle nennt keine Temperatur; die Seite nimmt 25 °C, den Standardzustand. Erlaubt sind 3 %: Der Dampf ist nicht ganz ideal, und die Kurve ruht auf drei Punkten 50 °C auseinander."
+          }
+        }
+      },
+      "symbols": {
+        "cloud_N": "mittlere Zahl der Myonen in der Minute",
+        "cloud_I": "Myonen pro Fläche und Zeit durch eine waagrechte Fläche",
+        "cloud_A": "Fläche der Platte",
+        "cloud_t": "Zeit",
+        "cloud_sigma": "Streuung der Zahl",
+        "cloud_lambda": "Zerfallslänge",
+        "cloud_E": "Energie des Myons",
+        "cloud_m": "Ruheenergie des Myons",
+        "cloud_tau": "mittlere Lebensdauer in Ruhe",
+        "cloud_c": "Lichtgeschwindigkeit",
+        "cloud_lab": "Flugzeit auf den Uhren am Boden",
+        "cloud_proper": "Zeit auf der Uhr des Myons",
+        "cloud_g01": "Lorentzfaktor oben und unten",
+        "cloud_b01": "Geschwindigkeit oben und unten, durch die Lichtgeschwindigkeit",
+        "cloud_N01": "Myonen pro Stunde oben und unten",
+        "cloud_L": "Höhe des Abstiegs",
+        "cloud_RG": "Reichweite nach Geigers Regel",
+        "cloud_RA": "Reichweite nach ASTAR",
+        "cloud_Ea": "Energie des Alphateilchens",
+        "cloud_Rrho": "Reichweite als Masse pro Fläche",
+        "cloud_rho": "Dichte der Luft bei 15 °C",
+        "cloud_p": "Sättigungsdruck",
+        "cloud_T": "Temperatur",
+        "cloud_Lv": "molare Verdampfungswärme",
+        "cloud_gas": "Gaskonstante",
+        "cloud_BC": "Konstanten der Kurve nach Antoine",
+        "cloud_theta": "Temperatur in °C"
+      }
+    }
+  }
+}

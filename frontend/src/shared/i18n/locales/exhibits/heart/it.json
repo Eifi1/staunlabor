@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "heart": {
+      "at": {
+        "beat": "Il cuore non pompa in modo uniforme, ma a colpi: a ogni battito espelle circa 70 ml di sangue nell’aorta in poco meno di un terzo di secondo, poi la valvola si chiude e fino al battito successivo non arriva più nulla. Eppure la pressione del sangue non scende a zero nel frattempo; oscilla soltanto tra circa 120 e 80 mmHg.",
+        "here": "Qui un cuore batte nella sua aorta, dietro la quale si trovano i vasi sottili del corpo. L’aorta si dilata a ogni battito, e il sangue continua a scorrere anche tra un battito e l’altro. Regolate quanto velocemente batte il cuore, quanto espelle, quanto è elastica l’aorta e quanto sono stretti i vasi.",
+        "try": "Saltate un battito, rendete le arterie rigide come nella vecchiaia, oppure svuotate l’aorta e guardatela riempirsi di nuovo battito dopo battito. La pagina mostra un modello; non dice nulla su una pressione misurata."
+      },
+      "view_heart": "Il cuore, l’aorta che si dilata con la pressione e i vasi sottili attraverso cui il sangue prosegue",
+      "view_pressure": "La pressione nell’aorta negli ultimi quattro secondi",
+      "view_trick": "In un battito: ciò che il cuore pompa nell’aorta e ciò che prosegue verso il corpo",
+      "scene": {
+        "pressure": "{{p}} mmHg",
+        "open": "valvola aperta",
+        "shut": "valvola chiusa",
+        "heart": "cuore",
+        "aorta": "aorta",
+        "vessels": "proseguono {{q}} ml/s"
+      },
+      "chart": {
+        "axis_s": "secondi, adesso = 0",
+        "axis_mmhg": "mmHg",
+        "systolic": "sistolica {{p}}",
+        "diastolic": "diastolica {{p}}",
+        "mean": "media {{p}}",
+        "caption": "La pressione nell’aorta negli ultimi quattro secondi, adesso a destra. Tratteggiate la pressione più alta e quella più bassa del battito stabile; punteggiata la sua media."
+      },
+      "trick": {
+        "caption": "In un battito stabile: in rosso ciò che il cuore pompa nell’aorta, in blu ciò che prosegue nei vasi sottili. L’aorta accoglie l’area rossa finché la valvola è aperta e restituisce quella blu quando è chiusa: la stessa quantità.",
+        "axis_s": "secondi",
+        "axis_flow": "ml/s",
+        "in": "dal cuore",
+        "up": "accoglie {{ml}} ml",
+        "shut": "valvola chiusa",
+        "on": "verso il corpo",
+        "back": "restituisce {{ml}} ml"
+      },
+      "play": {
+        "title": "Cuore e aorta",
+        "hint": "Il cuore batte da solo. «Svuota l’aorta» lo fa battere in un’aorta vuota, «Salta un battito» elimina il battito successivo. Regolate polso, gittata sistolica, elasticità e resistenza, oppure scegliete arterie giovani o rigide.",
+        "empty": "Svuota l’aorta",
+        "skip": "Salta un battito",
+        "model": "Modello",
+        "two": "Due elementi (Frank)",
+        "three": "Tre elementi",
+        "young": "Arterie giovani",
+        "stiff": "Arterie rigide",
+        "rate": "Polso",
+        "rate_unit": "/min",
+        "rate_hint": "Quante volte batte il cuore al minuto. L’espulsione dura sempre 0,3 s; più il cuore batte in fretta, meno tempo resta fino al battito successivo. Il segno: 75 al minuto.",
+        "stroke": "Gittata sistolica",
+        "stroke_hint": "Quanto espelle il cuore a ogni battito. Il segno: 70 ml, a riposo.",
+        "compliance": "Elasticità C",
+        "compliance_hint": "Quanti millilitri accolgono le grandi arterie quando la pressione sale di 1 mmHg. I segni: 1,1 ml/mmHg per arterie giovani, la metà per quelle rigide.",
+        "resistance": "Resistenza R",
+        "resistance_hint": "Quanti mmHg servono perché 1 ml al secondo attraversi i vasi sottili. I segni: 1,08 per arterie giovani, il 15 % in più per quelle rigide.",
+        "caption": "Il cuore espelle nell’aorta; la sua parete è disegnata tanto spessa quanto è alta la pressione al suo interno. I punti nei vasi sottili corrono veloci quanto il sangue defluisce, anche a valvola chiusa.",
+        "systolic_tile": "Sistolica",
+        "diastolic_tile": "Diastolica",
+        "mean_tile": "Pressione media",
+        "tau_tile": "Costante di tempo τ",
+        "stored_tile": "Defluisce dopo la chiusura",
+        "output_tile": "Gittata cardiaca",
+        "rigid_tile": "Tubo rigido: picco",
+        "status": {
+          "skipped": "Salta un battito: la valvola resta chiusa, l’aorta continua a cedere sangue e la pressione scende a {{low}} mmHg prima del battito successivo, non a zero.",
+          "settling": "Non ancora a regime: questo battito comincia a {{p}} mmHg, il battito a regime a {{target}}. A ogni battito la pressione si avvicina.",
+          "steady": "A regime: a ogni battito la pressione sale a {{sys}} mmHg e fino al successivo scende solo a {{dia}}, mai a zero."
+        }
+      },
+      "model": {
+        "intro": "L’aorta e le grandi arterie sono un serbatoio elastico, i vasi sottili dietro di esse una resistenza. Otto Frank scrisse per questo nel 1899 l’equazione del Windkessel, chiamata così dalla camera d’aria delle vecchie pompe antincendio che trasformava i colpi in un getto regolare; Stephen Hales vi aveva paragonato le arterie nel 1733. Ciò che il cuore fa da essere vivente entra nel modello solo come tre numeri: quante volte batte, quanto espelle e per quanto tempo.",
+        "windkessel": "Ciò che il cuore pompa o prosegue attraverso i vasi sottili, P/R, o dilata le arterie: perché la pressione salga di dP, servono loro C·dP di sangue in più. Le vene sono prese senza pressione.",
+        "windkessel_numbers": "Sulla pagina R = 1,08 mmHg·s/ml, le 18 unità Wood dell’esempio di calcolo di Wikipedia in inglese, e C = 1,1 ml/mmHg, scelta perché la pressione differenziale sia vicina ai 40 mmHg che Wikipedia chiama sani. Shi e colleghi riportano, da Liu e colleghi, da 0,47 a 1,86 ml/mmHg; lo studio Asklepios 1,4 in media (Bikia e colleghi).",
+        "inflow": "Il cuore come nell’esempio di Wikipedia in inglese: mezza onda sinusoidale di durata T_s, poi nulla fino al battito successivo. L’area sotto di essa è la gittata sistolica.",
+        "inflow_numbers": "A 75 battiti al minuto un battito dura 0,8 s: per 0,3 s il cuore espelle, per 0,5 s la valvola è chiusa (Wikipedia in inglese). Per 70 ml scorrono 366,5 ml/s a metà dell’espulsione; in tutto 5,25 l/min.",
+        "decay": "A valvola chiusa non entra più nulla, e la pressione cala esponenzialmente con la costante di tempo τ = RC, il «tempo di decadimento caratteristico» di Westerhof e colleghi.",
+        "decay_numbers": "Qui τ = 1,19 s: la pressione si dimezza in 0,82 s, più dei 0,5 s fino al battito successivo. Per questo scende solo da 116 a 75 mmHg.",
+        "mean": "In media attraverso i vasi sottili passa ciò che il cuore pompa: la pressione media è la gittata cardiaca per la resistenza (Klabunde). L’elasticità non la cambia; cambia solo quanto la pressione oscilla intorno a essa.",
+        "mean_numbers": "87,5 ml/s per 1,08 mmHg·s/ml fanno 94,5 mmHg. Si trovano al 48 % della strada dalla pressione più bassa alla più alta. In un polso vero è circa un terzo, 93 mmHg con 120/80 (Klabunde): il polso del modello è più tondo.",
+        "stored": "Ciò che le arterie contengono in più alla chiusura della valvola rispetto all’inizio del battito prosegue solo dopo.",
+        "stored_numbers": "Dei 70 ml di un battito, 26,7 ml proseguono finché la valvola è aperta e 43,3 ml, il 62 %, solo dopo. Poco prima del battito successivo scorrono ancora 69,7 ml/s, l’80 % della media. Un tubo rigido dovrebbe spingere tutto subito avanti: la sua pressione salirebbe a 396 mmHg a ogni battito e nel frattempo scenderebbe a zero.",
+        "three": "Westerhof e colleghi: il modello a due elementi spiega come cala la pressione a valvola chiusa, ma non l’espulsione. Un terzo elemento, l’impedenza caratteristica Z_c all’ingresso dell’aorta, in tutti i mammiferi circa il 5–7 % della resistenza dei vasi sottili, fa salire la pressione non appena il sangue comincia a scorrere.",
+        "three_numbers": "Con il 6 % e la stessa resistenza complessiva, Z_c = 0,061 mmHg·s/ml. La pressione oscilla allora tra 123 e 70 mmHg, la pressione differenziale è 53,3 invece di 41,3 mmHg e la media resta 94,5 mmHg.",
+        "age": "Con l’età, scrivono Westerhof e colleghi, la resistenza può crescere del 10–20 % e l’elasticità scendere alla metà o a un quarto. «Arterie rigide» prende il 15 % di resistenza in più e metà elasticità: la pressione oscilla tra 152 e 71 mmHg, con tre elementi tra 159 e 66. La media sale solo del 15 %, la pressione differenziale quasi raddoppia, a 81,5 mmHg. Le arterie accolgono quasi lo stesso, 42,5 ml, ma per farlo la pressione deve salire il doppio."
+      },
+      "computed": {
+        "system": "Tutto il modello è un’unica equazione differenziale lineare del primo ordine per la pressione nelle arterie, mossa dal cuore. Con la mezza onda sinusoidale ha una soluzione in forma chiusa, battito per battito; la pagina la calcola invece di procedere a piccoli passi.",
+        "closed": "Durante l’espulsione: la pressione iniziale che decade e la risposta all’onda sinusoidale. Dopo, la pressione cala esponenzialmente dal suo valore alla chiusura della valvola.",
+        "map": "Ogni battito porta linearmente la pressione al suo inizio sulla pressione all’inizio del successivo. Il battito a regime è il punto fisso di questa applicazione.",
+        "map_numbers": "Dall’aorta vuota la pressione è a 36,9 mmHg dopo il primo battito, e ogni battito successivo lascia a = e^(−T/τ) = 0,51 di ciò che ancora manca: dopo 7 battiti manca meno dell’1 %. Se salta un battito, la pressione scende a 38,4 mmHg prima del successivo.",
+        "solved": "La pagina trova la pressione più alta e quella più bassa dove dP/dt cambia segno: cercate su 600 passi durante l’espulsione e bisezionate 60 volte. Somma la media con la regola di Simpson su 2000 tratti, non dalla gittata cardiaca per la resistenza; così la media controlla la formula di Klabunde. Per prova, il metodo classico di Runge-Kutta a passi di 0,1 ms ritrova la pressione alla fine di un battito con nove cifre. Il browser calcola le stesse formule.",
+        "left_out": "Tralasciati: il polso come onda che percorre le arterie e si riflette alle loro biforcazioni; l’inerzia del sangue (il modello a quattro elementi); un’elasticità che diminuisce ad alta pressione; i pochi mmHg nelle vene; un’espulsione che ha il flusso massimo presto e che si accorcia con un polso rapido.",
+        "living": "Dove il corpo è più del modello: l’onda e le sue riflessioni danno forma al polso vero, per esempio alla sua incisura dopo la chiusura della valvola; per questo Wikipedia in inglese dice il Windkessel ampiamente superato dai modelli a onde. E cuore e vasi regolano di continuo polso, gittata e resistenza, ciò che qui fanno i cursori. La pagina mostra un modello; non dice nulla su una pressione misurata."
+      },
+      "sweet": {
+        "trick": "L’aorta è un Windkessel, un serbatoio elastico. Finché la valvola è aperta, il cuore pompa molto più di quanto possa defluire dai vasi sottili; l’aorta si dilata e accoglie il resto. A valvola chiusa, la sua parete tesa spinge avanti il sangue: il deflusso non si ferma mai, e con esso resta la pressione.",
+        "numbers": "Di ogni battito, 43,3 dei 70 ml proseguono solo quando la valvola è già chiusa. La costante di tempo τ = 1,19 s è più del doppio dei 0,5 s fino al battito successivo. In un tubo rigido la pressione salirebbe a 396 mmHg a ogni battito e nel frattempo scenderebbe a zero."
+      },
+      "symbols": {
+        "Q": "flusso di sangue dal cuore nell’aorta",
+        "P": "pressione nell’aorta",
+        "R": "resistenza dei vasi sottili",
+        "C": "elasticità (compliance) delle grandi arterie",
+        "t": "tempo",
+        "Q0": "flusso massimo, a metà dell’espulsione",
+        "Ts": "durata dell’espulsione, 0,3 s",
+        "Vs": "gittata sistolica",
+        "td": "istante in cui si chiude la valvola",
+        "tau": "costante di tempo, RC",
+        "Pmean": "pressione media",
+        "CO": "gittata cardiaca",
+        "f": "battiti al secondo",
+        "dV": "sangue che prosegue solo dopo la chiusura della valvola",
+        "Pc": "pressione nel Windkessel dietro l’ingresso dell’aorta",
+        "Zc": "impedenza caratteristica all’ingresso dell’aorta",
+        "Rp": "resistenza dei vasi sottili",
+        "P0": "pressione nel Windkessel all’inizio del battito",
+        "omega": "π/T_s",
+        "Pn": "pressione all’inizio dell’n-esimo battito",
+        "T": "durata di un battito, 60 s diviso il polso",
+        "ab": "ciò che resta della pressione iniziale e ciò che aggiunge il battito",
+        "Pstar": "pressione all’inizio del battito a regime"
+      }
+    },
+    "checks": {
+      "cases": {
+        "heart": {
+          "mean": {
+            "title": "Pressione media 94,5 mmHg = gittata cardiaca × resistenza",
+            "setting": "Il cuore della pagina: 75 battiti al minuto, 70 ml, R = 1,08 mmHg·s/ml, C = 1,1 ml/mmHg, due elementi.",
+            "reads": "Klabunde: la pressione arteriosa media è la gittata cardiaca per la resistenza vascolare sistemica più la pressione venosa centrale; poiché questa è per lo più vicina a zero, PAM ≈ GC × RVS. A gittata sistolica data, la compliance determina la pressione differenziale, non la media. Wikipedia in inglese: 120/80 mmHg e 5 l/min danno 18 unità Wood.",
+            "why": "Controlla la pressione media che la pagina somma sul battito con la regola di Simpson rispetto alla formula: 75/60 · 70 ml = 87,5 ml/s, per 1,08 fanno 94,5 mmHg. Ammesso: 10⁻⁹."
+          },
+          "decay": {
+            "title": "Salta un battito: resta un terzo della pressione",
+            "setting": "Il cuore della pagina; dopo un battito a regime, il successivo salta.",
+            "reads": "Wikipedia in inglese: a valvola aortica chiusa non entra nulla, e P(t) = P(t_d)·e^(−(t − t_d)/(RC)). Westerhof e colleghi: la pressione decade esponenzialmente con un tempo di decadimento caratteristico RC.",
+            "why": "Controlla quanto resta della pressione alla chiusura della valvola quando comincia il battito dopo quello saltato: 0,5 s e un battito intero di 0,8 s, 1,3 s in tutto, e^(−1,3/1,188) = 0,3348. Ammesso: 10⁻¹⁰."
+          },
+          "tau": {
+            "title": "La costante di tempo dal polso: 1,17 invece di 1,19 s",
+            "setting": "Il cuore della pagina: 75 battiti al minuto, 70 ml, R = 1,08 mmHg·s/ml, C = 1,1 ml/mmHg, due elementi.",
+            "reads": "Bikia e colleghi: nel modello a due elementi la costante di tempo del calo diastolico è R per C; dalle misure la stimano come τ = k′·T·MBP/cPP. Su 2263 persone dello studio Asklepios va bene k′ = 0,64, con uno scarto medio del 5,5 %.",
+            "why": "Controlla la costante di tempo della pagina, 1,08 · 1,1 = 1,188 s, rispetto alla stima dalle sue pressioni media e differenziale: 0,64 · 0,8 s · 94,5/41,31 = 1,171 s, l’1,4 % di scarto. Ammesso: il 5,5 % dello studio."
+          },
+          "stored": {
+            "title": "43,3 ml accumulati invece di circa 35 ml",
+            "setting": "Il cuore della pagina: 75 battiti al minuto, 70 ml, R = 1,08 mmHg·s/ml, C = 1,1 ml/mmHg, due elementi.",
+            "reads": "Wikipedia in tedesco: in un giovane adulto vengono accumulati temporaneamente circa 35 ml, all’incirca la metà della normale gittata sistolica.",
+            "why": "Controlla quanto sangue la pagina lascia proseguire solo dopo la chiusura della valvola: 43,3 dei 70 ml, il 24 % in più di 35 ml. «Circa» e «all’incirca» non sono cifre esatte, e l’espulsione del modello è la mezza onda sinusoidale regolare; ammesso: 30 %."
+          },
+          "sv_pp": {
+            "title": "Gittata sistolica diviso pressione differenziale: il 54 % di troppo",
+            "setting": "Il cuore della pagina: 75 battiti al minuto, 70 ml, R = 1,08 mmHg·s/ml, C = 1,1 ml/mmHg, due elementi.",
+            "reads": "Westerhof e colleghi: una parte della gittata sistolica lascia le arterie già attraverso i vasi sottili; perciò la gittata divisa per la pressione differenziale sovrastima la compliance, fino al 60 %.",
+            "why": "Controlla la gittata sistolica divisa per la pressione differenziale della pagina, 70/41,31 = 1,694 ml/mmHg, rispetto alla compliance 1,1: 1,54 volte, il 3,7 % sotto le 1,6 volte che la fonte dà al massimo. Ammesso: 10 %."
+          }
+        }
+      },
+      "symbols": {
+        "heart_Pmean": "pressione media",
+        "heart_CO": "gittata cardiaca",
+        "heart_R": "resistenza dei vasi sottili",
+        "heart_f": "battiti al secondo, 75/60",
+        "heart_Vs": "gittata sistolica, 70 ml",
+        "heart_Ptd": "pressione alla chiusura della valvola",
+        "heart_since": "tempo dalla chiusura della valvola",
+        "heart_C": "elasticità (compliance) delle grandi arterie",
+        "heart_T": "durata di un battito, 0,8 s",
+        "heart_Ts": "durata dell’espulsione, 0,3 s",
+        "heart_tau": "costante di tempo",
+        "heart_k": "fattore adattato allo studio Asklepios",
+        "heart_PP": "pressione differenziale: la più alta meno la più bassa",
+        "heart_dV": "sangue che prosegue solo dopo la chiusura della valvola",
+        "heart_Pends": "pressione alla chiusura della valvola e all’inizio del battito"
+      }
+    }
+  }
+}

@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/impossible";
 import { ExhibitFrame } from "./exhibit-frame";
 import { ImpossibleComputed, ImpossibleModel, ImpossibleTrick } from "./impossible-sections";
 import { AsideView, EyeView } from "./impossible-views";
@@ -73,6 +74,7 @@ export function ImpossiblePage() {
   return (
     <ExhibitFrame
       exhibit="impossible"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.impossible.at.beams")}</p>

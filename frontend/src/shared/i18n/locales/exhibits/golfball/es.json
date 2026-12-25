@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "golfball": {
+      "at": {
+        "ball": "Una pelota de golf tiene de 300 a 500 hoyuelos, cada uno de unos 0,25 mm de profundidad. Parece que deberían frenarla. Ocurre lo contrario.",
+        "origin": "Se descubrió jugando: en los primeros tiempos del golf en Escocia se notó que las pelotas viejas y golpeadas volaban más lejos que las nuevas y lisas. Pronto se empezó a marcar las nuevas a propósito. Hacia 1905 ya salían de fábrica con hoyuelos.",
+        "you": "Aquí salen dos pelotas con el mismo golpe, una lisa y otra con hoyuelos. Usted elige velocidad, giro y ángulo. El vuelo se calcula sin viento y hasta el primer bote."
+      },
+      "view_flight": "El aire alrededor de la pelota lisa y de la que tiene hoyuelos; debajo, los dos vuelos",
+      "view_drag": "El coeficiente de resistencia de las dos pelotas según la velocidad",
+      "play": {
+        "title": "Dé el golpe",
+        "hint": "Cada control inicia el golpe de nuevo. Quite el giro: ¿qué queda de la ventaja de los hoyuelos?",
+        "men": "Circuito masculino",
+        "women": "Circuito femenino",
+        "no_spin": "Sin giro",
+        "smooth_lift": "Sustentación de la pelota lisa",
+        "lift_none": "Ninguna",
+        "lift_same": "Como con hoyuelos",
+        "speed": "Velocidad tras el golpe",
+        "speed_hint": "269 km/h es la media de los golpes de salida en el circuito masculino de EE. UU.; 225 km/h, en el femenino.",
+        "spin": "Giro",
+        "spin_hint": "Giro hacia atrás, en vueltas por minuto: la parte de arriba gira hacia atrás.",
+        "launch": "Ángulo de salida",
+        "launch_hint": "Con qué inclinación sale la pelota, desde la horizontal.",
+        "dimpled_tile": "Vuelo con hoyuelos",
+        "smooth_tile": "Vuelo, lisa",
+        "share_tile": "Lisa, en comparación",
+        "share_note": "del vuelo con hoyuelos",
+        "drag_tile": "Coeficiente de resistencia con hoyuelos",
+        "smooth_drag_tile": "Coeficiente de resistencia, lisa",
+        "drag_note": "a la salida",
+        "top_tile": "Punto más alto con hoyuelos",
+        "caption": "Abajo, los vuelos a escala y en tiempo real. Arriba, el aire como esbozo: el punto donde se separa de la pelota procede de una simulación; el resto es dibujo libre. Las cifras valen para el momento mostrado; tras el aterrizaje quedan fijas.",
+        "status": {
+          "none": "Con hoyuelos la pelota vuela {{dimpled}} m; lisa, solo {{smooth}} m. Es el {{share}} %.",
+          "same": "Si la pelota lisa obtuviera sustentación igual de bien, volaría {{smooth}} m, el {{share}} % de los {{dimpled}} m con hoyuelos. Lo que aún falta lo cuesta su mayor resistencia.",
+          "still": "Sin giro el aire no sostiene a ninguna. Con hoyuelos son {{dimpled}} m; lisa, {{smooth}} m, es decir, el {{share}} %."
+        }
+      },
+      "scene": {
+        "smooth": "Lisa",
+        "dimpled": "Con hoyuelos",
+        "drag": "Resistencia: {{n}} × peso",
+        "lift": "Sustentación: {{n}} × peso",
+        "no_lift": "Sin sustentación",
+        "time": "{{t}} s"
+      },
+      "chart": {
+        "caption": "Cuanto más baja la línea, menos frena el aire a igual velocidad. En ambas pelotas cae en algún momento, pero a velocidades muy distintas. En gris, las velocidades de la pelota con hoyuelos en este vuelo. La caída se dibuja como un escalón; en realidad es gradual.",
+        "axis": "Velocidad de una pelota de golf en km/h",
+        "smooth": "lisa",
+        "dimpled": "con hoyuelos",
+        "falls": "desde {{v}} km/h"
+      },
+      "sweet": {
+        "answer": "Porque los hoyuelos mantienen el aire más tiempo pegado a la pelota. Lo que frena a una pelota es sobre todo la estela de remolinos que deja detrás. Sobre una piel lisa el aire fluye tranquilo y se separa ya en la parte más ancha: la estela es tan ancha como la pelota. Los hoyuelos agitan la fina capa junto a la piel. Ese aire sigue la curva más hacia atrás, y la estela se estrecha.",
+        "between": "También en una pelota lisa esa capa se vuelve turbulenta, pero solo si va bastante rápido: una pelota de golf tendría que volar a unos 456 km/h. Con hoyuelos bastan unos 62 km/h. El golpe de esta página empieza a 269 km/h y nunca baja de 88 km/h. Está, pues, por entero en la zona donde solo ayudan los hoyuelos.",
+        "lift": "Lo sorprendente es que la menor resistencia no es ni siquiera lo principal. Sin giro, en este modelo la pelota con hoyuelos vuela 124 m y la lisa 100 m. Solo con giro los 124 m se vuelven 227 m. La pelota que gira desvía el aire hacia abajo y a cambio es levantada, al principio con el doble de su peso. A la lisa le falta esa ayuda: en un túnel de viento, en 1949, a menos de 5000 vueltas por minuto incluso era empujada hacia abajo."
+      },
+      "model": {
+        "intro": "Sobre la pelota en vuelo actúan su peso y el aire. El aire la frena y, si gira, también la levanta.",
+        "forces": "La resistencia y la sustentación crecen ambas con el cuadrado de la velocidad. Todo lo que hace la piel de la pelota está en los dos coeficientes.",
+        "reynolds": "Si la capa junto a la piel sigue tranquila o se arremolina lo decide el número de Reynolds: velocidad por diámetro, dividido por la viscosidad del aire. Por encima de un número crítico la resistencia cae. De ahí sale una velocidad crítica para cada pelota.",
+        "crisis_numbers": "Para esferas lisas el número crítico es de unos 370 000; para pelotas de golf con hoyuelos, de unos 50 000; otro dibujo de hoyuelos dio unos 80 000. Al salir, la pelota de esta página tiene 218 000. En una simulación sin giro y con números de Reynolds parecidos, el aire se separa de la pelota lisa ya a 87° de su punto delantero; de la que tiene hoyuelos, solo entre 105 y 110°.",
+        "fit_intro": "Los coeficientes de la pelota con hoyuelos los determinaron A. J. Smits y D. R. Smith en 1994 a partir de medidas en un túnel de viento. La página toma sus fórmulas de una patente que las reproduce.",
+        "drag_fit": "El coeficiente de resistencia se mantiene cerca de 0,3 durante todo el vuelo. Sube un poco con el giro: S dice con qué rapidez se mueve la piel en comparación con el vuelo.",
+        "lift_fit": "El coeficiente de sustentación crece con el giro, pero no en proporción: el doble de giro da solo alrededor de un tercio más.",
+        "start_numbers": "A la salida del golpe masculino el coeficiente con hoyuelos es 0,31; lisa, 0,50. El aire frena a la una con 3,4 veces su peso y a la otra con 5,4 veces. La sustentación de la pelota con hoyuelos es 2,1 veces su peso. Por eso al principio sube aún más empinada.",
+        "smooth": "En la pelota lisa la sustentación es una suposición. J. M. Davies midió en 1949, por debajo de 5000 vueltas por minuto, una dirigida hacia abajo. La página calcula sin ninguna, lo que es más bien generoso. Con el interruptor recibe el coeficiente de la otra: entonces vuela 155 m, el 68 % en vez del 44 %.",
+        "measured": "¿Qué tal encaja? Medidos, los golpes de salida del circuito masculino de EE. UU. vuelan de media 251 m; el modelo da 227 m. En las mujeres son 199 m, en el modelo 193 m. Que una pelota lisa llegaría solo a la mitad, más o menos, lo escribieron también en 2005 dos especialistas de un fabricante de pelotas."
+      },
+      "computed": {
+        "motion": "Tres flechas juntas aceleran la pelota: el peso hacia abajo, la resistencia contra la dirección de vuelo y la sustentación perpendicular a ella, hacia arriba.",
+        "spin": "El aire frena también el giro, tanto más cuanto más rápido vuela la pelota. En el vuelo de esta página baja de 2686 a 2145 vueltas por minuto.",
+        "solved": "Se calcula con el método de Runge-Kutta en pasos de 10 ms, hasta que la pelota toca el suelo. La pelota pesa 45,93 g y mide 42,67 mm, los límites de las reglas del golf. El aire es el del nivel del mar a 15 °C.",
+        "range": "Las fórmulas se proponen para números de Reynolds de 70 000 a 210 000 y para S de 0,08 a 0,2. Fuera de ahí la página mantiene el seno en su valor del borde y deja seguir a S. El vuelo inicial de la página está casi por completo dentro: el número de Reynolds empieza en 218 000 y S sube hasta 0,21.",
+        "left_out": "Omitido: el viento, el giro lateral y el rodar tras caer. También es incierta la resistencia de la pelota lisa: la página toma el coeficiente 0,5 de una esfera. Davies midió en el túnel de viento 0,36 N donde eso da 0,45 N. Con su valor la pelota lisa llegaría a 111 m, el 49 %. Cómo el giro curva una trayectoria hacia un lado lo muestra"
+      },
+      "symbols": {
+        "D": "resistencia del aire, contra el vuelo",
+        "L": "sustentación, perpendicular al vuelo",
+        "rho": "densidad del aire, 1,225",
+        "CD": "coeficiente de resistencia",
+        "CL": "coeficiente de sustentación",
+        "A": "sección de la pelota",
+        "v": "velocidad de la pelota",
+        "d": "diámetro de la pelota, 0,04267",
+        "Re": "número de Reynolds",
+        "nu": "viscosidad del aire dividida por su densidad, 1,46·10⁻⁵",
+        "Rek": "número de Reynolds crítico: 370 000 lisa, 50 000 con hoyuelos",
+        "vk": "velocidad crítica",
+        "S": "factor de giro: velocidad de la piel entre la de la pelota",
+        "r": "radio de la pelota",
+        "omega": "velocidad de giro; con punto, su cambio",
+        "m": "masa de la pelota, 0,04593",
+        "vec_v": "velocidad como flecha; con punto, su cambio",
+        "g": "aceleración de la gravedad, hacia abajo",
+        "vhat": "dirección de vuelo, una flecha de longitud 1",
+        "nhat": "perpendicular al vuelo, hacia arriba, una flecha de longitud 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "golfball": {
+          "men": {
+            "title": "El golpe masculino: 251 m",
+            "setting": "167 mph (269 km/h), 10,9°, 2686 vueltas por minuto, con hoyuelos.",
+            "reads": "TrackMan mide las pelotas con radar y da para el circuito masculino de EE. UU. un vuelo medio de 251 m.",
+            "why": "Comprueba todo el modelo con mediciones. Se queda un 9 % corto: las fórmulas son de 1994, las pelotas de hoy, y ambas cosas son medias."
+          },
+          "women": {
+            "title": "El golpe femenino: 199 m",
+            "setting": "140 mph (225 km/h), 13,2°, 2611 vueltas por minuto, con hoyuelos.",
+            "reads": "TrackMan da para el circuito femenino de EE. UU. un vuelo medio de 199 m.",
+            "why": "Un golpe más lento y más empinado: comprueba si el modelo también vale ahí. Da 193 m, un 3 % menos."
+          },
+          "half": {
+            "title": "Lisa, más o menos la mitad",
+            "setting": "El golpe masculino, la pelota lisa sin sustentación.",
+            "reads": "Dos especialistas de un fabricante de pelotas en «Scientific American»: una pelota lisa volaría solo la mitad, más o menos.",
+            "why": "Comprueba la respuesta de la página. El modelo da 0,44; «más o menos» deja margen, y la sustentación de la pelota lisa es una suposición."
+          },
+          "tunnel": {
+            "title": "La pelota lisa en el túnel de viento: 0,36 N",
+            "setting": "Una pelota lisa en un viento de 105 pies por segundo (115 km/h). Los controles muestran el golpe masculino, pues aquí ninguno sale tan despacio.",
+            "reads": "Davies midió en 1949 unas 0,08 libras, es decir, 0,36 N.",
+            "why": "Aquí la página se desvía a ojos vistas: con el coeficiente 0,5 de una esfera lisa son 0,45 N, un cuarto más. Con el valor de Davies la pelota lisa llegaría al 49 % en vez del 44 %."
+          },
+          "decay": {
+            "title": "Cuánto dura el giro: 23,8 s",
+            "setting": "Una pelota a 100 mph (161 km/h) constantes. Los controles muestran el golpe masculino.",
+            "reads": "La patente calcula, a partir de las medidas de Smits y Smith, una constante de tiempo de 23,8 s.",
+            "why": "Comprueba el frenado del giro. Un vuelo dura solo 7 s, así que la pelota conserva la mayor parte de su giro."
+          },
+          "steps": {
+            "title": "Los dos vuelos, calculados otra vez",
+            "setting": "El golpe masculino. Se compara la suma de los dos vuelos.",
+            "reads": "El mismo vuelo con velocidad y pendiente en lugar de dos velocidades, en total 327,1 m.",
+            "why": "Comprueba el cálculo, no la naturaleza: un error en las fuerzas o en el paso de tiempo se vería aquí.",
+            "step": "Las fuerzas descompuestas a lo largo y a través de la trayectoria, con la regla del punto medio en pasos de 1 ms."
+          }
+        }
+      },
+      "symbols": {
+        "golfball_D": "resistencia del aire, contra el vuelo",
+        "golfball_L": "sustentación, perpendicular al vuelo",
+        "golfball_rho": "densidad del aire, 1,225",
+        "golfball_CD": "coeficiente de resistencia",
+        "golfball_CL": "coeficiente de sustentación",
+        "golfball_A": "sección de la pelota",
+        "golfball_Re": "número de Reynolds",
+        "golfball_S": "factor de giro: velocidad de la piel entre la de la pelota",
+        "golfball_v": "velocidad de la pelota",
+        "golfball_r": "radio de la pelota, 0,021335",
+        "golfball_m": "masa de la pelota, 0,04593",
+        "golfball_g": "aceleración de la gravedad, 9,80665",
+        "golfball_xs": "vuelo de la pelota lisa",
+        "golfball_xd": "vuelo de la pelota con hoyuelos",
+        "golfball_tau": "tiempo en que el giro baja a algo más de un tercio",
+        "golfball_gamma": "pendiente de la trayectoria"
+      }
+    }
+  }
+}

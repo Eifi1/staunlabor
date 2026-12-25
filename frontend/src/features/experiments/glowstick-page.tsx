@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/glowstick";
 import { ExhibitFrame } from "./exhibit-frame";
 import { GlowstickComputed, GlowstickModel, GlowstickTrick } from "./glowstick-sections";
 import { FIRST_MIN, LAST_MIN, percentOf, SticksView, timeParts, TimeView } from "./glowstick-views";
@@ -63,6 +64,7 @@ export function GlowstickPage() {
   return (
     <ExhibitFrame
       exhibit="glowstick"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.glowstick.at.stick")}</p>

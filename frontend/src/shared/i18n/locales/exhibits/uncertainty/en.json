@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "uncertainty": {
+      "at": {
+        "slit": "A laser shines through a slit onto a screen. A screw closes the slit, from a few millimetres down to a hair's breadth.",
+        "wider": "At first what one expects happens: the spot on the screen gets narrower. Then it turns round. The narrower the slit, the further the light fans out.",
+        "you": "Here you close the slit yourself, for light, for electrons or for molecules. Look for the narrowest spot."
+      },
+      "view_scene": "From above: a wave comes from the left, goes through the slit in a plate and runs on as a beam to the screen; at the right the screen from the front and its brightness as a curve",
+      "view_chart": "The width of the spot over the width of the slit: a curve that first falls and then rises, with a dot for the slit as it is now",
+      "view_trick": "Three rectangles of the same area: wide and low, half as wide and twice as high, a quarter as wide and four times as high",
+      "scene": {
+        "light": "Red light, wavelength {{wave}}",
+        "electron": "Electrons, wavelength {{wave}}",
+        "c70": "C70 molecules, wavelength {{wave}}",
+        "slit": "Slit",
+        "screen": "Screen"
+      },
+      "chart": {
+        "shadow": "shadow",
+        "fan": "fan",
+        "axis_spot": "Spot in {{unit}}",
+        "axis_slit": "Slit in {{unit}}",
+        "caption": "How wide the spot is for each slit; the dot is now. Coming from the right the curve first follows the shadow, then the wave's fan. Both axes go in equal ratios: 1, 10, 100."
+      },
+      "play": {
+        "title": "Close the slit",
+        "hint": "Close the slit slowly and watch the spot on the right. Where is it narrowest? Then change to the molecules.",
+        "best": "Narrowest spot",
+        "traveller": "Through the slit fly",
+        "travellers": {
+          "light": "Red light",
+          "electron": "Electrons",
+          "c70": "Molecules of 70 carbon atoms (C70)"
+        },
+        "caption": "From above. The coloured beam holds half of all that gets through the slit. Across the beam the picture is to scale, with the measure at the left; along it, it is much shortened. The brightness at the right is relative to its brightest place.",
+        "slit": "Width of the slit",
+        "slit_hint": "This is how exactly it is settled where something gets through.",
+        "distance": "Distance to the screen",
+        "distance_hint": "Further away the fan has more room to grow wide.",
+        "half": "Half lands within",
+        "shadow": "Without a wave",
+        "shadow_note": "the mere shadow: half the slit",
+        "angle": "Direction open up to",
+        "sideways": "That is sideways",
+        "status": {
+          "shadow": "The slit is {{slit}} wide, and half lands within {{half}}. Here the shadow decides: a narrower slit makes the spot narrower.",
+          "best": "The slit is {{slit}} wide, and half lands within {{half}}. At this distance the spot hardly gets any narrower, whether you open or close.",
+          "fan": "The slit is {{slit}} wide, and half lands within {{half}}. Here the wave decides: the narrower the slit, the wider the spot."
+        }
+      },
+      "model": {
+        "intro": "We reckon with a plane wave that meets the slit straight on. Electrons and molecules have a wave too. Where it is strong many of them land, where it is weak few.",
+        "wave": "The greater the momentum, mass times speed, the shorter the wave. Light has momentum too.",
+        "wave_numbers": "Our red light has 650 nm. Electrons that have run through 600 V have 50 pm, and a C70 molecule at 200 m/s has 2.4 pm. A picometre (pm) is a billionth of a millimetre.",
+        "dark": "Beside the bright middle it first gets dark where the way from one edge of the slit is a whole wavelength longer than from the other. Then every piece of the wave finds another that cancels it. This holds for a screen far away.",
+        "dark_numbers": "With a slit of 0.1 mm this place lies 13 mm beside the middle for our red light, if the screen stands 2 m away. Between the two first dark places 90% of everything lands.",
+        "product": "What flies at this angle has the momentum Δp across the beam. The wavelength drops out: slit width times sideways momentum is always h, for everything that flies.",
+        "product_numbers": "A C70 molecule weighs 840 atomic mass units. Behind a slit of 0.07 µm its speed sideways up to the first dark place is a mere 6.8 mm/s, at 200 m/s ahead. With a slit half as wide it would be twice that.",
+        "kennard": "The general rule was proved by Earle Kennard in 1927, the same year Werner Heisenberg published the idea. It measures both widths as standard deviations, and their product is never less than half of ħ.",
+        "kennard_slit": "The limit is reached exactly by a wave shaped like a bell. Behind a slit with sharp edges this measure is no use: there the standard deviation grows without end, the further out one still counts. So we reckon with the first dark place. The product then is h, 12.6 times the limit, because it measures differently.",
+        "vienna": "With the molecules this has been measured: in 2001 Olaf Nairz, Markus Arndt and Anton Zeilinger in Vienna sent C70 from a hot oven through an adjustable slit. Behind 1.4 µm the beam was 17 µm wide, behind the much narrower slit of 0.07 µm it grew to 43 µm. Our wave alone gives 40 µm for the narrow slit, measured at half the curve's height as there. The speed of 200 m/s is our choice, and the slit was known only to 0.03 µm.",
+        "near": "What two slits do, and how a pattern grows from single hits, is shown by:"
+      },
+      "symbols": {
+        "lambda": "wavelength",
+        "h": "Planck constant, 6.626 · 10⁻³⁴ J·s",
+        "p": "momentum ahead",
+        "a": "width of the slit",
+        "theta": "angle from the middle to the first dark place",
+        "dp": "sideways momentum that leads to the first dark place",
+        "sx": "standard deviation of the place",
+        "sp": "standard deviation of the momentum in the same direction",
+        "hbar": "Planck constant divided by 2π",
+        "I": "brightness on the screen; 1 is the light before the slit",
+        "CS": "Fresnel integrals: areas under cos(πt²/2) and sin(πt²/2) from 0 on",
+        "u": "the slit's two edges, seen from the place x",
+        "N": "Fresnel number: large means shadow, small means fan",
+        "x": "place on the screen, from the middle",
+        "L": "distance from the slit to the screen",
+        "abest": "slit with the narrowest spot",
+        "bbest": "strip in which half then lands"
+      },
+      "computed": {
+        "system": "Nothing here develops in time, so there is no differential equation to solve. Every piece of the slit sends a wave to the screen, and at each place we add them all up. The sum is known in one formula.",
+        "fresnel": "One single formula for shadow and fan, at any distance. Far behind a narrow slit it becomes the pattern with the dark place at a·sin θ = λ.",
+        "half": "As the width of the spot we take the strip round the middle in which half of everything lands. For that we add up the brightness from the middle outwards until half is reached.",
+        "best": "The narrowest spot lies where shadow and fan matter about equally. We found the two numbers by trying.",
+        "best_numbers": "For red light and 2 m that is a slit of 1.57 mm and a strip of 0.57 mm. For the electrons and 1 m it is 9.8 µm and 3.5 µm, for the molecules and 1.33 m 2.4 µm and 0.9 µm.",
+        "left_out": "Left out is that a real beam arrives already a little spread, that not everything in it flies equally fast and that the detector has a width too, in Vienna about 10 µm. That is why the beam in Vienna was never as narrow as here. Also left out are the slit's thickness, the pull of its walls and gravity."
+      },
+      "sweet": {
+        "answer": "Because a wave gets a direction only through its width. Through the slit comes a piece of wave as wide as the slit. Slantwise ahead it cancels only where one edge runs a whole wavelength behind the other. A wide piece reaches that at a tiny angle already, so its direction is almost settled. A narrow one needs a large angle for it, and up to there it runs in many directions at once. So an exact place means an inexact direction.",
+        "caption": "Three slits, each half as wide as the one before. Across: where something gets through. Up: the sideways momentum to the first dark place. The area is h every time.",
+        "everything": "This is no fault of the slit, and a finer device does not help. In quantum theory everything that flies has a wave, and no state settles both place and momentum in the same direction as exactly as one likes.",
+        "one_hit": "What is meant is what can be foretold. Once a molecule has landed far out, one can work out afterwards how fast it must have flown sideways if it flew straight. Where the next one lands one does not know from that.",
+        "football": "With a football nobody notices. If the place of a 430 g ball were settled to a thousandth of a millimetre, the rule would allow its speed an uncertainty so small that since the Big Bang it would not have slipped by even the width of an atom."
+      }
+    },
+    "checks": {
+      "cases": {
+        "uncertainty": {
+          "band": {
+            "title": "The bright band behind 0.5 mm is 2.6 mm wide",
+            "setting": "Red light, slit 0.5 mm, screen at 1 m.",
+            "reads": "From the first dark place on the left to the first on the right, by the formula for a far screen.",
+            "why": "Checks the fan's angle. The source works the same out for 0.6 µm and gets 2.4 mm; our light has 0.65 µm."
+          },
+          "product": {
+            "title": "Slit times sideways momentum is h",
+            "setting": "Electrons, slit 0.6 µm, screen at 1 m.",
+            "reads": "The slit's width times the sideways momentum that leads to the first dark place, in units of h.",
+            "why": "Checks what the page is about. The dark place is looked for in the computed wave, not taken from the formula."
+          },
+          "half": {
+            "title": "Measured at half height it is 0.89 h",
+            "setting": "C70 molecules, slit 0.07 µm, screen at 1.33 m: the narrowest slit shown from Vienna.",
+            "reads": "The curve's full width where it is half as high as in the middle, turned into sideways momentum times slit.",
+            "why": "Checks the curve's shape. The source has 0.89; more exactly it is 0.886."
+          },
+          "vienna": {
+            "title": "In Vienna the beam was 43 µm wide",
+            "setting": "C70 molecules at 200 m/s, slit 0.07 µm, screen at 1.33 m.",
+            "reads": "The curve's width at half height, measured and computed.",
+            "why": "Compares with a measurement. 43% are allowed, since the slit was known only to ± 0.03 µm; the speed is our choice, and the measured width holds the detector's too."
+          },
+          "middle": {
+            "title": "90% land between the first dark places",
+            "setting": "Red light, slit 0.1 mm, screen at 2 m.",
+            "reads": "The share of the light in the bright band of the middle.",
+            "why": "Checks that no light gets lost and that the first dark place is a good measure.",
+            "step": "The source only says “most”. The area under sinc² between its first zeros is 90.3% of the whole."
+          },
+          "narrowest": {
+            "title": "The narrowest spot: 0.57 mm",
+            "setting": "Red light, slit 1.57 mm, screen at 2 m.",
+            "reads": "The strip in which half the light lands: the waves of all the slit's pieces are added up one by one.",
+            "why": "Checks the middle ground between shadow and fan, where the simple formula for a far screen no longer holds.",
+            "step": "The slit is cut into 300 pieces. Each wave arrives by its own way; their sum, squared, is the brightness."
+          }
+        }
+      },
+      "symbols": {
+        "uncertainty_a": "width of the slit",
+        "uncertainty_lambda": "wavelength",
+        "uncertainty_dp": "sideways momentum that leads to the first dark place",
+        "uncertainty_h": "Planck constant, 6.626 · 10⁻³⁴ J·s",
+        "uncertainty_x": "place on the screen, from the middle",
+        "uncertainty_L": "distance from the slit to the screen",
+        "uncertainty_d": "width of the bright band",
+        "uncertainty_b": "width of the curve at half height",
+        "uncertainty_dphalf": "sideways momentum across that width",
+        "uncertainty_q": "share between the first dark places",
+        "uncertainty_s": "angle, measured in λ/a",
+        "uncertainty_I": "brightness; 1 is the light before the slit",
+        "uncertainty_half": "strip in which half lands",
+        "uncertainty_xi": "place in the slit, from the middle",
+        "uncertainty_m": "mass of the molecule, 840 u",
+        "uncertainty_v": "speed of the molecule"
+      }
+    }
+  }
+}

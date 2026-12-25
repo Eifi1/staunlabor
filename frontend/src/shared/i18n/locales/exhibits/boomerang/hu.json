@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "boomerang": {
+      "at": {
+        "wood": "A bumerángot majdnem állva dobják, nem laposan, mint a frizbit, és közben gyorsan pörög. Balra kanyarodik, útközben egyre jobban megdől, és a végén lebegve tér vissza a kézhez. Balkezeseknek tükörképe készül.",
+        "origin": "A szó Sydney vidékének egyik őslakos ausztrál nyelvéből származik; a dharawal nép a visszatérő hajítófát hívta így. Az őslakos ausztrál csoportok vadászfáinak többsége nem tért vissza. Egyenesen repült.",
+        "you": "Itt két szárnyból álló keresztet dob, amely 70 g tömegű és 30 cm széles. Ön választja meg a sebességet, a pörgést és a dőlést. A pályát egyszerű modell számítja, szél nélkül."
+      },
+      "view_flight": "A dobás felülről és oldalról, és a bumeráng hátulról",
+      "view_lean": "Mennyire dől meg a bumeráng a repülés során",
+      "view_trick": "A pörgő bumeráng oldalról és a köre felülről",
+      "play": {
+        "title": "Dobjon",
+        "hint": "Mozdítson el egy csúszkát, és a dobás újrakezdődik. Próbálja ki, mi akadályozza meg a visszatérést.",
+        "good": "Jó dobás",
+        "flat": "Laposan",
+        "slack": "Kevés pörgés",
+        "stick": "Szárnyprofil nélkül",
+        "speed": "Sebesség",
+        "speed_hint": "Milyen gyorsan hagyja el a bumeráng a kezet. Összehasonlításul: 20 m/s az 72 km/h.",
+        "spin": "Pörgés",
+        "spin_hint": "Fordulat másodpercenként az eldobáskor.",
+        "lean": "Dőlés az eldobáskor",
+        "lean_hint": "0° álló, 90° lapos. A felső csúcs kifelé dől, el a fejtől.",
+        "climb": "Dobás felfelé",
+        "climb_hint": "Mennyivel a vízszintes fölé dobják.",
+        "mass": "Tömeg",
+        "mass_hint": "A sportbumerángok többnyire 70–110 g-osak. A nehezebb nagyobb kört jelent.",
+        "lift": "Felhajtóerő-tényező",
+        "lift_hint": "Milyen jól emelnek a szárnyak, a teljes súrolt körre vonatkoztatva. A 0 szárnyprofil nélküli bot. A kezdeti 0,2 választott érték, nem mért.",
+        "far_tile": "Legnagyobb távolság",
+        "high_tile": "Legnagyobb magasság",
+        "radius_tile": "A kör sugara",
+        "no_circle": "Szárnyprofil nélkül nincs kör.",
+        "circle_spin_tile": "Pörgés a körhöz",
+        "lift_tile": "Felhajtóerő az eldobáskor",
+        "lift_note": "Súly: {{weight}} N",
+        "top_tile": "Levegő a felső csúcsnál",
+        "top_note": "Az alsónál: {{bottom}} m/s",
+        "caption": "Balra a dobás a rajzon felfelé megy, oldalról jobbra. A szaggatott kör az Ön hatótávolsága, 2 m. A bumeráng nagyobbra van rajzolva, és itt sokkal lassabban forog, mint a számításban; az idő valós.",
+        "status": {
+          "caught": "Visszatér: {{t}} s múlva elérhető, {{lean}}°-kal megdőlve. A legtávolabb {{far}} m-re volt.",
+          "landed": "Nem tér vissza: {{t}} s múlva a földön van, Öntől {{miss}} m-re.",
+          "aloft": "{{t}} s múlva még mindig repül, Öntől {{miss}} m-re. A számítás itt véget ér."
+        }
+      },
+      "scene": {
+        "above": "Felülről",
+        "side": "Oldalról",
+        "behind": "Hátulról: {{lean}}°-os dőlés",
+        "grid": "Rács: {{every}} m",
+        "lift": "Felhajtóerő",
+        "weight": "Súly"
+      },
+      "chart": {
+        "caption": "A dőlés az eldobástól a végéig: 0° álló, 90° lapos. 0° alatt az emelő oldal lefelé néz.",
+        "axis": "Másodperc az eldobás után"
+      },
+      "trick": {
+        "caption": "Balra a bumeráng jobbra repül: milyen gyorsan éri a levegő a felső és az alsó csúcsot, és mekkora részt ad az egyes felek felhajtóereje. Jobbra a köre felülről, súly és légellenállás nélkül."
+      },
+      "model": {
+        "intro": "A bumeráng itt két szárnyból álló kereszt. Olyan gyorsan pörög, hogy egy fordulatra átlagolni lehet: úgy hat, mint egy emelő korong. Így számolt Felix Hess is, aki az 1970-es években vizsgálta ezt a repülést, és Hugh Hunt Cambridge-ben, akitől a képletek a sugárig származnak.",
+        "strip": "Egy kis szárnydarab felhajtóereje annak a sebességnek a négyzetével nő, amellyel a levegő éri. Felül, θ = 90°-nál a repülés és a pörgés összeadódik, alul kivonódik egymásból.",
+        "disc": "Az összes darab együtt: egy erő a korongra merőlegesen és egy forgatónyomaték, amely a felső élt akarja kibillenteni.",
+        "disc_numbers": "20 m/s-nál és másodpercenként 20 fordulatnál a levegő a felső csúcsot 38,8 m/s-mal éri, az alsót csak 1,2 m/s-mal. Ezért a felső fél adja a felhajtóerő 92 %-át. Ez összesen 3,3 N, a súly pedig 0,7 N.",
+        "gyro": "A pörgettyű válasza: a forgatónyomaték nem borítja fel, hanem oldalra fordítja a tengelyét, annál lassabban, minél jobban pörög.",
+        "circle": "Ha a tengely pontosan olyan gyorsan fordul, ahogy a pálya görbül, kör jön létre. A forgatónyomaték a sebesség és a pörgés szorzatával nő. Mindkettő kiesik: a sugár csak a bumerángtól és a levegőtől függ.",
+        "circle_numbers": "Ennek az oldalnak a bumerángjánál ez 5,4 m, és 20 m/s-nál egy kör 1,7 s-ig tart. Kétszeres tömeg kétszeres sugarat ad, kétszeres felhajtóerő fele akkorát.",
+        "flick": "Hogy az erő pontosan ezt a kört kényszerítse ki, a csúcsoknak √2-ször olyan gyorsan kell forogniuk, mint ahogy a bumeráng repül. Hunt ezt a csukló pöccintésének nevezi.",
+        "flick_numbers": "20 m/s-nál ez másodpercenként 30 fordulat volna. Az oldal 20-szal dob. Ekkor a bumeráng kissé kisodródik a kanyarból, a levegő meredekebben éri, és jobban emel.",
+        "over": "Miért dől meg? Főleg a súlya miatt: a bumeráng süllyed, a pályája lefelé mutat, és a tengely, amely követi a pályát, felfelé fordul. Ezenkívül a hátsó szárnyak olyan levegőben repülnek, amelyet az elülsők már megzavartak. A felhajtóerő ezért kissé a közép előtt hat, itt 6 mm-rel. E 6 mm nélkül ebben a számításban 5,8 s múlva csak 36°-kal dőlne meg 50° helyett."
+      },
+      "computed": {
+        "intro": "A térben a bumeráng nem pontosan a saját síkjában repül. Ha arra keresztben is mozog, megváltozik, milyen meredeken éri a levegő a szárnyakat, és vele a felhajtóerő is.",
+        "incidence": "A fenti F erő, kiegészítve: ha a bumeráng az emelő oldala felé mozdul, kevésbé emel; ha attól elsodródik, jobban. Az M forgatónyomaték ugyanígy változik. Ezt a kiegészítést ehhez az oldalhoz vezettük le.",
+        "system": "Három egyenlet az egész repülésre: mi gyorsítja a közepét, mi fordítja a tengelyt és mi fékezi a pörgést.",
+        "solved": "Az oldal ezt a Runge–Kutta-módszerrel számítja 5 ms-onként, az 1,7 m magasból induló dobástól. Akkor áll le, ha a bumeráng a földön van, 20 s után, vagy ha legalább 3 m-re járt, és ismét elérhető: 2 m-nél közelebb és 2,5 m-nél alacsonyabban.",
+        "chosen": "Három szám választott, nem mért: hogyan nő a felhajtóerő a levegő szögével (0,6), a légellenállás (0,015), és mennyivel előrébb hat a felhajtóerő (a szárny hosszának 0,04 része). A 0,2-es felhajtóerő-tényezővel együtt úgy választottuk őket, hogy egy szokásos dobás visszatérjen. A pályák tehát csak példák. A sugár szabályának ezek közül csak a felhajtóerő-tényező kell.",
+        "left_out": "Kimaradt: a szél. A szokásos, két szögben álló karú bumeráng, amely forgás közben egyenetlenül emel. Az, hogy a felhajtóerő összeomlik, ha a levegő túl meredeken érkezik; ezért itt valószínűleg túl gyorsan pörgeti fel a gyengén megpörgetett bumerángot, harmad másodperc alatt 10-ről 31 fordulatra másodpercenként. És az, hogy a levegő részben hátulról éri az alsó szárnyakat; Hunt képletei ezt úgy számolják, mintha elölről jönne."
+      },
+      "sweet": {
+        "answer": "Mert egyszerre szárny és pörgettyű. A felső fele előre forog, a menetszélbe, az alsó hátra. Felül tehát gyorsabb a levegő, és felül jobban emel. Egy deszka ettől felborulna. A pörgettyű oldalra tér ki: a felső lökés csak negyed fordulattal később hat, elöl. Így az elülső éle balra fordul, a felhajtóerő továbbra is a közép felé húz, és a pálya körré zárul.",
+        "circle": "A meglepő benne: ha erősebben dobják, alig jut messzebbre. A sebességgel az is nő, ami fordítja, és a legegyszerűbb modellben a kör pontosan ugyanakkora marad. Súllyal és légellenállással ez még nagyjából igaz: 12 m/s-nál a bumeráng itt 10 m-re jut, 24 m/s-nál 11 m-re. Az igazi sportbumerángok többnyire 20–40 m-re jutnak; ez itt szűkebb kört ír le.",
+        "needs": "Ha valami hiányzik, nem tér vissza. Ebben a modellben laposan eldobva 9 m magasra emelkedik, és 9 m-re ér földet. Másodpercenként csak 10 fordulattal 7 m után a földön van. Szárnyprofil nélkül csak egy bot, amely 0,9 s múlva 16 m-re esik le."
+      },
+      "symbols": {
+        "dF": "egy szárnydarab felhajtóereje",
+        "rho": "a levegő sűrűsége, 1,225",
+        "C": "felhajtóerő-tényező, a kör területére vonatkoztatva",
+        "U": "a levegő sebessége ezen a helyen",
+        "dA": "a darab területe",
+        "V": "a repülés sebessége",
+        "theta": "a szárny szöge a forgásban, 90° van felül",
+        "omega": "szögsebesség, a pörgés",
+        "r": "távolság a középtől",
+        "F": "felhajtóerő, a korongra merőlegesen",
+        "M": "forgatónyomaték, amely a felső élt kibillentené",
+        "a": "egy szárny hossza a középtől a csúcsig, 0,15",
+        "J": "a kereszt tehetetlenségi nyomatéka",
+        "Omega": "milyen gyorsan fordul oldalra a tengely",
+        "m": "tömeg",
+        "R": "a kör sugara",
+        "tip": "a csúcsok sebessége a pörgésből",
+        "u": "sebesség a korong síkjában",
+        "w": "sebesség arra keresztben, az emelő oldal felé",
+        "S": "mennyire nő a felhajtóerő-tényező a levegő szögével, 0,6 radiánonként",
+        "v": "a közép sebessége; ponttal a változása",
+        "nn": "a tengely iránya, az emelő oldal felé",
+        "e": "a repülés iránya a korong síkjában",
+        "D": "légellenállás",
+        "g": "nehézségi gyorsulás, lefelé",
+        "eps": "mennyivel a közép előtt hat a felhajtóerő, az a részeként, 0,04",
+        "Q": "forgatónyomaték, amely a pörgést fékezi"
+      }
+    },
+    "checks": {
+      "cases": {
+        "boomerang": {
+          "radius": {
+            "title": "A kör sugara: 5,39 m",
+            "setting": "A kezdeti dobás: 70 g, felhajtóerő-tényező 0,2.",
+            "reads": "Hunt 7. egyenlete, a kereszt tehetetlenségi nyomatékával kézzel kiszámolva.",
+            "why": "Azt a szabályt ellenőrzi, amelyen az oldal alapul. Az összehasonlított érték: „A kör sugara”."
+          },
+          "any_throw": {
+            "title": "Fele olyan gyorsan, ugyanaz a kör",
+            "setting": "Ugyanaz a bumeráng 10 m/s-mal és másodpercenként 30 fordulattal.",
+            "reads": "Hunt: a sugár sem a pörgéstől, sem a sebességtől nem függ. Marad tehát 5,39 m.",
+            "why": "Azt ellenőrzi, hogy az oldal nem csak a kész képletet mutatja: a sebességet a tengely fordulásával osztja, amely a felhajtóerőből és a pörgésből következik."
+          },
+          "lift": {
+            "title": "Felhajtóerő az eldobáskor: 3,27 N",
+            "setting": "20 m/s és másodpercenként 20 fordulat, 70 g.",
+            "reads": "Hunt 5. egyenlete, kézzel kiszámolva.",
+            "why": "Azt az erőt ellenőrzi, amely a bumerángot a kanyarba húzza."
+          },
+          "flick": {
+            "title": "A pörgés a tökéletes körhöz",
+            "setting": "15 m/s.",
+            "reads": "Hunt 8. egyenlete: a csúcsok √2-ször olyan gyorsan forognak, mint ahogy a bumeráng repül.",
+            "why": "A „Pörgés a körhöz” értéket ellenőrzi: másodpercenként 22,5 fordulat."
+          },
+          "strips": {
+            "title": "Egy egész repülés, szárnydarabról szárnydarabra",
+            "setting": "Egy nehéz, 120 g-os bumeráng, amely nem tér vissza.",
+            "reads": "48 szárnydarab felhajtóereje és légellenállása egyenként kiszámolva és összeadva, minden időlépésben újra, a földet érésig.",
+            "why": "Az átlagolt képleteket ellenőrzi a kiegészítéssel együtt, és a kiszámított repülést. Az összehasonlított érték a legnagyobb távolság, 13,1 m.",
+            "step": "Az erő és a forgatónyomaték térbeli nyilakként összeadva, a perdület nyílként továbbvive, 5 ms-os időlépéssel."
+          }
+        }
+      },
+      "symbols": {
+        "boomerang_R": "a kör sugara",
+        "boomerang_J": "a kereszt tehetetlenségi nyomatéka",
+        "boomerang_rho": "a levegő sűrűsége",
+        "boomerang_C": "felhajtóerő-tényező",
+        "boomerang_a": "egy szárny hossza",
+        "boomerang_m": "tömeg",
+        "boomerang_V": "a repülés sebessége",
+        "boomerang_Omega": "milyen gyorsan fordul oldalra a tengely",
+        "boomerang_F": "felhajtóerő",
+        "boomerang_omega": "szögsebesség",
+        "boomerang_n": "fordulat másodpercenként",
+        "boomerang_dF": "egy szárnydarab felhajtóereje",
+        "boomerang_U": "a levegő sebessége ezen a helyen",
+        "boomerang_dA": "a darab területe"
+      }
+    }
+  }
+}

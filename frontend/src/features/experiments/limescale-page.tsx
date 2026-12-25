@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/limescale";
 import { ExhibitFrame } from "./exhibit-frame";
 import { LimescaleComputed, LimescaleModel, LimescaleTrick } from "./limescale-sections";
 import { SceneView } from "./limescale-views";
@@ -45,6 +46,7 @@ export function LimescalePage() {
   return (
     <ExhibitFrame
       exhibit="limescale"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.limescale.at.rain")}</p>

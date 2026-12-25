@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "thermal": {
+      "at": {
+        "table": "Davanti a una termocamera ci sono una tazza verniciata di nero e una di bianco, una tazza d’acciaio lucidato e un bicchiere, tutti pieni della stessa acqua calda. Tenga la mano accanto a uno di essi.",
+        "screen": "Sullo schermo le tazze verniciate e il bicchiere brillano caldi, la bianca quanto la nera. La tazza d’acciaio è altrettanto calda eppure sembra quasi la stanza – solo la Sua mano vi brilla, calda."
+      },
+      "objects": {
+        "black": "Tazza nera",
+        "metal": "Tazza d’acciaio",
+        "white": "Tazza bianca",
+        "glass": "Bicchiere",
+        "hand": "Mano"
+      },
+      "in_text": {
+        "black": "La tazza nera",
+        "metal": "La tazza d’acciaio",
+        "white": "La tazza bianca",
+        "glass": "Il bicchiere"
+      },
+      "play": {
+        "title": "Il tavolo davanti alla termocamera",
+        "hint": "Accenda la termocamera, tocchi una tazza o la mano, e renda l’acqua e la stanza più calde o più fredde.",
+        "camera": "Termocamera accesa",
+        "camera_hint": "Indovini prima quale tazza brilla di più nell’immagine termica.",
+        "off": "Termocamera spenta – tocchi per accenderla",
+        "off_view": "La termocamera è spenta",
+        "guess": "La termocamera è spenta. Quale tazza brilla di più nell’immagine termica: la nera, la bianca, quella d’acciaio o il bicchiere?",
+        "target": "Che cosa misura la termocamera",
+        "water": "Temperatura dell’acqua",
+        "water_hint": "Ce l’hanno tutti e quattro i recipienti; l’acqua con il ghiaccio è a 0 °C.",
+        "room": "Temperatura della stanza",
+        "room_hint": "Pareti, tavolo e aria: ciò che una tazza riflette.",
+        "eye_view": "Il tavolo come lo vede l’occhio: una tazza nera, una d’acciaio, una bianca e un bicchiere, tutti con acqua a {{water}} °C, e una mano accanto",
+        "heat_view": "L’immagine termica: tazza nera {{black}} °C, tazza d’acciaio {{metal}} °C, tazza bianca {{white}} °C, bicchiere {{glass}} °C, mano {{hand}} °C, stanza {{room}} °C",
+        "caption_heat": "Ciò che mostra la termocamera, in falsi colori dallo scuro (freddo) al chiaro (caldo). Come in una termocamera, la scala va dal più freddo al più caldo dell’immagine; la stanza è a {{room}} °C. Il mirino misura ciò che ha toccato.",
+        "caption_off": "La termocamera è spenta. Tocchi l’immagine o la accenda con l’interruttore.",
+        "caption_eye": "Lo stesso tavolo come lo vede Lei. Nell’acciaio lucidato la mano si riflette anche per l’occhio.",
+        "status_cup": "{{cup}} è a {{true}} °C; la termocamera mostra {{seen}} °C, e {{mirror}} °C dove vi si riflette la Sua mano.",
+        "status_hand": "La Sua mano è a {{true}} °C; la termocamera mostra {{seen}} °C."
+      },
+      "figures": {
+        "emissivity": "Emissività ε",
+        "true": "Temperatura vera",
+        "seen": "La termocamera mostra",
+        "mirror": "Dove si riflette la mano",
+        "water_peak": "Più luminosa: acqua",
+        "hand_peak": "Più luminosa: pelle",
+        "room_peak": "Più luminosa: stanza",
+        "hand_share": "Luce della pelle nella banda della termocamera",
+        "black_exitance": "Corpo nero alla temperatura della pelle",
+        "skin_exitance": "La Sua pelle emette"
+      },
+      "curves": {
+        "title": "La luce che conta la termocamera",
+        "hint": "Le curve di Planck dell’acqua e della stanza, e la luce di ciò che ha toccato. La termocamera conta solo ciò che sta tra 8 e 14 µm: l’area ombreggiata.",
+        "radiance": "Radianza spettrale",
+        "wavelength": "Lunghezza d’onda",
+        "black_body": "Corpo nero a {{t}} °C",
+        "band": "Ciò che la termocamera ne conta",
+        "sent": {
+          "black": "Luce della tazza nera",
+          "metal": "Luce della tazza d’acciaio",
+          "white": "Luce della tazza bianca",
+          "glass": "Luce del bicchiere",
+          "hand": "Luce della mano"
+        }
+      },
+      "model": {
+        "intro": "Una termocamera non misura una temperatura. Conta una luce che l’occhio non vede, l’infrarosso a onda lunga tra 8 e 14 µm, e mostra la temperatura che servirebbe a un corpo nero per emetterne altrettanta.",
+        "planck": "Quanto brilla un corpo nero a ogni lunghezza d’onda lo dice la legge di Planck. A 34 °C, calda come la pelle, il 38 % della sua luce cade nella banda della termocamera.",
+        "stefan": "Su tutte le lunghezze d’onda insieme, una superficie emette M = εσT⁴ (Stefan e Boltzmann; σ discende dalla legge di Planck). Un corpo nero a 34 °C emette 505 W per metro quadrato, la pelle, con ε = 0,98, 495 W. L’emissività ε è la parte della luce di un corpo nero che una superficie emette: la vernice ha circa 0,9, bianca o nera, il vetro 0,95, l’acciaio lucidato 0,075.",
+        "wien": "Un corpo brilla di più a λ_max = b/T: la pelle a 34 °C a 9,4 µm, l’acqua a 60 °C a 8,7 µm, la stanza a 21 °C a 9,9 µm, tutti in mezzo alla banda della termocamera. Un filamento incandescente a 2500 K brilla di più a 1,2 µm, molto più in basso.",
+        "camera": "Ciò che una superficie manda alla termocamera è, per la parte ε, la sua luce e, per la parte 1 − ε, ciò che riflette di quanto la circonda, la stanza o la mano davanti a lei: la luce che non assorbe, la rimanda indietro.",
+        "apparent": "La termocamera cerca la temperatura T_S alla quale un corpo nero manda altrettanta luce nella sua banda, e la mostra. Con l’acqua a 60 °C e la stanza a 21 °C sono 56,6 °C per entrambe le tazze verniciate, 58,3 °C per il bicchiere e 24,4 °C per la tazza d’acciaio. Dove la Sua mano si riflette nell’acciaio mostra 35,9 °C – più che per la mano stessa, 33,8 °C, perché la tazza aggiunge la propria luce."
+      },
+      "symbols": {
+        "b_lambda": "radianza spettrale di un corpo nero per lunghezza d’onda",
+        "lambda": "lunghezza d’onda",
+        "t": "temperatura assoluta",
+        "h": "costante di Planck",
+        "c": "velocità della luce",
+        "k": "costante di Boltzmann",
+        "m": "potenza irradiata per unità di superficie, su tutte le lunghezze d’onda",
+        "epsilon": "emissività: parte della luce di un corpo nero",
+        "sigma": "costante di Stefan-Boltzmann",
+        "lambda_max": "lunghezza d’onda alla quale un corpo nero brilla di più",
+        "b": "costante di spostamento di Wien",
+        "l": "radianza che la termocamera riceve dalla superficie, nella banda",
+        "l_b": "radianza di un corpo nero nella banda della termocamera",
+        "l_u": "radianza di ciò che la superficie riflette: stanza o mano",
+        "t_s": "temperatura apparente: ciò che mostra la termocamera"
+      },
+      "sweet": {
+        "light": "Il trucco: la termocamera vede luce, non calore. Una tazza con ε piccola emette poca luce propria e ne riflette molta; ciò che mostra alla termocamera è soprattutto quanto ha intorno. Per questo la tazza d’acciaio calda sembra fresca e la Sua mano vi brilla. Che una vernice sembri bianca o nera all’occhio non dice nulla della sua ε nell’infrarosso: entrambe hanno circa 0,9.",
+        "room": "Quando l’acqua è calda quanto la stanza, la termocamera non vede alcuna differenza, comunque brillino le tazze: ciò che una tazza riflette è allora esattamente tanto chiaro quanto la luce propria che le manca. Porti l’acqua alla temperatura della stanza, e tutte le tazze spariscono dall’immagine, tranne il riflesso della Sua mano.",
+        "chart_hint": "Ciò che la termocamera mostra di una tazza d’acqua a {{water}} °C in una stanza a {{room}} °C, in funzione della sua emissività: a sinistra uno specchio perfetto, che mostra solo ciò che riflette; a destra un corpo nero, che mostra la sua vera temperatura. I punti sono le tazze sul tavolo."
+      },
+      "trick": {
+        "room": "Riflette la stanza",
+        "hand": "Riflette la Sua mano",
+        "seen": "La termocamera mostra",
+        "emissivity": "Emissività ε",
+        "mark_metal": "Acciaio",
+        "mark_paint": "Vernice"
+      },
+      "computed": {
+        "system": "Qui nulla è calcolato passo per passo nel tempo; ciò che vede la termocamera segue da formule chiuse. La pagina somma la legge di Planck sulla banda della termocamera con una serie i cui termini calano in fretta, finché scendono sotto 10⁻¹⁸ del primo. La temperatura apparente la trova dimezzando sessanta volte un intervallo da 100 a 1000 K.",
+        "data": "Le emissività vengono da tabelle: vernice, anche bianca, 0,9, vetro liscio 0,95, acqua pura 0,96 e pelle da 0,97 a 0,999, qui 0,98, dalla tabella di Wikipedia; acciaio inossidabile lucidato 0,075 dall’Engineering ToolBox. Le tabelle danno valori su tutte le lunghezze d’onda; il calcolo li prende per la banda della termocamera. h, c e k sono i valori esatti del SI.",
+        "check": "I test della pagina sommano una seconda volta la legge di Planck, passo per passo sulla banda, e la confrontano con la serie. Verificano che un corpo nero mostri la propria temperatura e uno specchio perfetto quella della stanza, e che tutte le tazze appaiano uguali quando tutto è alla stessa temperatura. Il calcolo avviene nel Suo browser, con le stesse formule del motore della pagina.",
+        "left_out": "Tralasciato: che ε cambia con la lunghezza d’onda e con l’angolo da cui si guarda una superficie – sul bordo di una tazza riflette di più; se un riflesso è nitido o sfocato – una superficie verniciata riflette altrettanto, ma sfumato; l’aria tra termocamera e tazza; la parete della tazza, la cui faccia esterna è più fredda dell’acqua, in modo diverso secondo il materiale; e l’impostazione della termocamera: qui assume ε = 1, come una termocamera a cui nessuno ha ancora detto di che cosa sono fatte le cose."
+      }
+    },
+    "checks": {
+      "cases": {
+        "thermal": {
+          "sigma": {
+            "title": "Stefan e Boltzmann da Planck",
+            "setting": "Un corpo nero a 34 °C, caldo come la pelle.",
+            "reads": "Un corpo nero emette M° = σT⁴, con σ = 2π⁵k⁴/(15c²h³); il CODATA dà σ = 5,670 374 419 × 10⁻⁸ W/(m²·K⁴), esatta.",
+            "why": "Verifica la σ che la pagina calcola da h, c e k: 504,68 W/m² a 34 °C. Un π dimenticato o una costante alla potenza sbagliata darebbe un valore del tutto diverso."
+          },
+          "wien": {
+            "title": "Dove la pelle brilla di più",
+            "setting": "Un corpo nero a 34 °C.",
+            "reads": "Legge dello spostamento di Wien λ_peak = b/T; il CODATA dà b = 2,897 771 955 × 10⁻³ m·K, esatta.",
+            "why": "Verifica la radice di x = 5(1 − e⁻ˣ) da cui la pagina ricava b: 9,434 µm. Chi prendesse il massimo per frequenza invece che per lunghezza d’onda otterrebbe 16,6 µm."
+          },
+          "median": {
+            "title": "Metà della luce",
+            "setting": "Un corpo nero a 34 °C, la sua luce sotto 4107 µm·K / T = 13,37 µm.",
+            "reads": "La tabella dei percentili: metà della luce di un corpo nero sta a lunghezze d’onda sotto 4107/T µm.",
+            "why": "Verifica la serie con cui la pagina somma la legge di Planck su una banda: 0,49996 invece di 0,5, entro le quattro cifre della tabella. Metà della luce della pelle sta oltre 13,4 µm."
+          },
+          "band": {
+            "title": "La parte nella banda della termocamera",
+            "setting": "Un corpo nero a 34 °C, la banda da 8 a 14 µm.",
+            "reads": "Legge di Planck per lunghezza d’onda: B_λ(λ, T) = (2hc²/λ⁵) · 1/(e^(hc/(λkT)) − 1).",
+            "why": "Verifica la parte che indica la pagina: il 38,05 % della luce della pelle cade nella banda. La serie della pagina e la somma qui non condividono altro che le costanti di natura.",
+            "step": "La legge di Planck è sommata da 8 a 14 µm in 2000 passi (regola del punto medio) e divisa per tutta la luce per steradiante, σT⁴/π, con σ = 2π⁵k⁴/(15c²h³) dalla derivazione di Stefan e Boltzmann."
+          },
+          "polished": {
+            "title": "La tazza d’acciaio nell’immagine termica",
+            "setting": "Acciaio lucidato (ε = 0,075) a 60 °C, la stanza a 21 °C, la banda da 8 a 14 µm.",
+            "reads": "Ciò che riceve una termocamera ha due parti: l’emissione termica della superficie, che dipende dalla sua temperatura e dalla sua emissività, e la radiazione che essa riflette dall’ambiente. Le superfici metalliche che riflettono come uno specchio hanno un’emissività bassa, l’acciaio inossidabile lucidato 0,075.",
+            "why": "Verifica ciò che la termocamera della pagina mostra per la tazza d’acciaio: 24,42 °C. Chi mescolasse le temperature invece della luce, 0,075 · 60 + 0,925 · 21, otterrebbe 23,9 °C.",
+            "step": "La superficie emette ε·L(T) e riflette (1 − ε)·L(T_stanza): ciò che non assorbe, lo rimanda. Entrambe le L sono la legge di Planck sommata sulla banda; la temperatura apparente è quella di un corpo nero con la stessa somma, trovata dimezzando quaranta volte un intervallo."
+          },
+          "mirror": {
+            "title": "La mano nella tazza d’acciaio",
+            "setting": "Come per la tazza d’acciaio, con una mano a 34 °C (ε = 0,98) davanti.",
+            "reads": "La pelle ha un’emissività da 0,97 a 0,999. Su un cubo con una faccia lucidata, l’immagine termica mostra chiaramente il riflesso di una mano calda.",
+            "why": "Verifica la macchia calda nella tazza d’acciaio: 35,93 °C, più calda della mano stessa nell’immagine, perché la tazza aggiunge la propria luce.",
+            "step": "Come per la tazza d’acciaio, ma ciò che riflette è la mano: la sua luce ε_H·L(T_mano) e quella della stanza che essa riflette, (1 − ε_H)·L(T_stanza)."
+          }
+        }
+      },
+      "symbols": {
+        "thermal_M": "radiazione di un corpo nero per unità di superficie, su tutte le lunghezze d’onda",
+        "thermal_sigma": "costante di Stefan-Boltzmann",
+        "thermal_T": "temperatura assoluta",
+        "thermal_hck": "costante di Planck, velocità della luce, costante di Boltzmann",
+        "thermal_lambda_peak": "lunghezza d’onda alla quale un corpo nero brilla di più",
+        "thermal_b": "costante di spostamento di Wien",
+        "thermal_x": "hc/(λkT) nel punto più luminoso, 4,965…",
+        "thermal_lambda_50": "lunghezza d’onda sotto la quale sta metà della luce",
+        "thermal_B": "radianza spettrale di Planck per lunghezza d’onda",
+        "thermal_eta": "parte della luce nella banda della termocamera",
+        "thermal_lambda": "lunghezza d’onda",
+        "thermal_L": "radianza che la termocamera riceve dalla superficie",
+        "thermal_LB": "radianza di un corpo nero nella banda",
+        "thermal_LH": "radianza della mano: la sua luce e quella della stanza che riflette",
+        "thermal_eps": "emissività della superficie",
+        "thermal_T_cup": "temperatura della superficie",
+        "thermal_TR": "temperatura della stanza",
+        "thermal_TS": "temperatura apparente: ciò che mostra la termocamera",
+        "thermal_epsH": "emissività della pelle",
+        "thermal_TH": "temperatura della mano"
+      }
+    }
+  }
+}

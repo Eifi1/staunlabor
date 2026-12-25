@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "bubbles": {
+      "at": {
+        "column": "Eine hohe Glassäule ist mit klarem, sehr zähem Silikonöl gefüllt. Unten am Boden lässt eine Düse Luftblasen ins Öl aufsteigen.",
+        "slow": "Die Blasen steigen so langsam, dass man ihnen mit den Augen folgen kann, und sie bleiben dabei fast kugelrund.",
+        "second": "Schicken Sie einer Blase eine zweite hinterher. Ist die zweite grösser, holt sie die erste ein, und die beiden werden zu einer einzigen Blase. Warum ist die grössere schneller?"
+      },
+      "view_scene": "Die Ölsäule mit den beiden Blasen und daneben ihre Höhe über die Zeit",
+      "view_trick": "Wie schnell eine Blase steigt, über ihrem Durchmesser",
+      "play": {
+        "title": "Zwei Blasen aufsteigen lassen",
+        "hint": "Stellen Sie das Öl und die beiden Blasen ein; die Blasen steigen von selbst auf. «Gleich gross» macht die zweite Blase so gross wie die erste, «Zweite doppelt so gross» doppelt so gross. Das Tempo lässt die Zeit schneller laufen.",
+        "equal": "Gleich gross",
+        "double": "Zweite doppelt so gross",
+        "surface": "Oberfläche der Blasen",
+        "surface_clean": "Sauber",
+        "surface_rigid": "Starr",
+        "viscosity": "Zähigkeit des Öls",
+        "viscosity_hint": "Die kinematische Viskosität des Silikonöls; 1 mm²/s ist 1 cSt, die Einheit auf dem Etikett. Zehnmal so zähes Öl, zehnmal so langsame Blasen. Die Marken: 1000 mm²/s wie auf dieser Seite und 10 000 mm²/s.",
+        "first": "Erste Blase, Durchmesser",
+        "first_hint": "Wie gross die Blase ist, die zuerst aufsteigt. Die Marke: 4 mm wie auf dieser Seite.",
+        "second": "Zweite Blase, Durchmesser",
+        "second_hint": "Wie gross die Blase ist, die hinterher aufsteigt. Die Marken: 4 mm, so gross wie die erste, und 6 mm wie auf dieser Seite.",
+        "delay": "Zweite Blase nach",
+        "delay_hint": "Wie viele Sekunden nach der ersten die zweite Blase die Düse verlässt. Die Marke: 10 s wie auf dieser Seite.",
+        "caption": "Links die Säule, 1 m von der Düse bis zur Oberfläche, mit den Höhen in cm; die Blasen sind {{times}}-mal grösser gezeichnet. Die zweite wartet gestrichelt an der Düse, bis sie losgeht. Rechts die Höhe jeder Blase über die Zeit; ab dem Punkt steigen beide als eine Blase weiter.",
+        "first_tile": "Erste Blase",
+        "second_tile": "Zweite Blase",
+        "ratio": "Zweite schneller",
+        "catch_tile": "Eingeholt nach",
+        "height_tile": "Eingeholt auf",
+        "never": "nicht in der Säule",
+        "re": "Reynolds-Zahl der grösseren",
+        "flat": "Breiter als hoch",
+        "slower": "Mit Trägheit langsamer",
+        "clean_only": "nur für saubere Blasen",
+        "tau": "Anlaufzeit τ",
+        "status": {
+          "caught": "Die zweite Blase steigt {{ratio}}-mal so schnell und holt die erste nach {{t}} s ein, {{h}} cm über der Düse. Zusammen steigen sie als eine Blase von {{d}} mm mit {{v}} mm/s weiter.",
+          "at_once": "Die zweite Blase berührt die erste schon an der Düse: Die beiden werden sofort eine Blase von {{d}} mm, die mit {{v}} mm/s steigt.",
+          "too_late": "Die zweite Blase steigt {{ratio}}-mal so schnell, aber die erste erreicht die Oberfläche, bevor sie eingeholt ist: Dann sind sie noch {{gap}} cm auseinander.",
+          "equal": "Gleich grosse Blasen steigen gleich schnell, beide mit {{v}} mm/s: Der Abstand zwischen ihnen bleibt {{gap}} cm, bis die erste oben ist.",
+          "behind": "Die zweite Blase ist kleiner und steigt nur {{ratio}}-mal so schnell: Sie bleibt zurück, und wenn die erste oben ist, sind sie {{gap}} cm auseinander."
+        }
+      },
+      "chart": {
+        "axis_t": "Zeit ({{unit}})",
+        "axis_h": "Höhe (cm)",
+        "caught": "eingeholt"
+      },
+      "trick": {
+        "caption": "Wie schnell eine Blase im Öl dieser Seite steigt, über ihrem Durchmesser: sauber (durchgezogen) und mit starrer Oberfläche (gestrichelt). Beides sind Parabeln: doppelter Durchmesser, vierfache Geschwindigkeit. Die Punkte sind die beiden Blasen.",
+        "axis_d": "Durchmesser (mm)",
+        "axis_v": "mm/s",
+        "rigid": "starr",
+        "clean": "sauber",
+        "dot": "{{n}}: {{v}} mm/s"
+      },
+      "model": {
+        "intro": "Eine Blase steigt, weil das Öl, das sie verdrängt, schwerer ist als die Luft darin. Das Öl bremst sie umso stärker, je schneller sie steigt. Nach einem Augenblick halten sich Auftrieb und Reibung die Waage, und die Blase steigt gleichmässig.",
+        "balance": "Auftrieb gleich Reibung: Der Auftrieb wächst mit dem Volumen der Blase, mit R³, die Reibung im zähen Öl nur mit ihrem Radius R und ihrer Geschwindigkeit u. Für eine Kugel mit starrer Oberfläche ist k = 6 (Stokes), für eine saubere Blase k = 4.",
+        "hadamard": "Hadamard und Rybczynski (1911): So schnell steigt eine Kugel aus Gas oder Flüssigkeit in einer anderen Flüssigkeit. Weil die Viskosität der Luft über fünfzigtausendmal kleiner ist als die des Öls, bleibt praktisch g·R²/(3ν): Die Geschwindigkeit wächst mit dem Quadrat der Grösse.",
+        "hadamard_numbers": "Im Öl dieser Seite, 1000 mm²/s und 970 kg/m³, steigt eine Blase von 4 mm mit 13.1 mm/s, eine von 6 mm mit 29.4 mm/s: 1.5-mal so gross, 2.25-mal so schnell. Die Luft in der Blase, 1.18 kg/m³, nimmt dem Auftrieb nur 0.12 % weg.",
+        "surface": "Welche Oberfläche? An der Haut einer sauberen Blase gleitet das Öl entlang, die Luft innen kreist mit, und die Reibung ist kleiner. In Wasser sammeln sich schon Spuren von Seife oder Schmutz auf kleinen Blasen und machen ihre Haut starr; sie steigen dann wie feste Kugeln. Silikonöl ist unpolar: Takemura, Magnaudet und Dimitrakopoulos (2009) fanden in ihren Versuchen mit Silikonöl keine Spur von Verschmutzung, und die Reibung passte zu sauberen Blasen. Die Blasen dieser Seite sind darum sauber.",
+        "stokes": "Stokes (1851): Eine Kugel mit starrer Oberfläche steigt nur mit zwei Dritteln dieser Geschwindigkeit.",
+        "stokes_numbers": "Die 4-mm-Blase stiege mit starrer Oberfläche mit 8.7 mm/s statt mit 13.1 mm/s.",
+        "catch_intro": "Beide Blasen verlassen dieselbe Düse, die zweite Δt später, und jede steigt mit ihrer eigenen Geschwindigkeit. Die zweite berührt die erste, wenn der Abstand ihrer Mittelpunkte auf die Summe der Radien geschrumpft ist; dann werden sie eine Blase mit dem Volumen beider.",
+        "catch": "Die Höhen sind Geraden in der Zeit; wo sich die zweite der ersten bis auf die Radien nähert, ist sie eingeholt. Die neue Blase hat das Volumen beider, darum d³ = d₁³ + d₂³.",
+        "catch_numbers": "Auf dieser Seite ist die erste Blase 130.6 mm hoch, wenn die zweite losgeht; zwischen ihren Oberflächen liegen 125.6 mm. Die zweite holt 16.3 mm/s auf und berührt die erste 7.7 s später, 17.7 s nach dem Start der ersten, 22.7 cm über der Düse. Die neue Blase von 6.5 mm steigt mit 34.9 mm/s weiter und ist nach 39.8 s oben; die erste allein hätte 76.6 s gebraucht.",
+        "equal": "Gleich grosse Blasen sind gleich schnell und holen sich nie ein. Bei schleichender Strömung gilt das sogar, wenn man bedenkt, dass jede Blase Öl mitzieht, das die andere mitnimmt: Zwei gleiche Kugeln behalten ihren Abstand (Stimson und Jeffery, 1926). Es ist also die Grösse, die die zweite Blase aufholen lässt. Mit etwas Trägheit stimmt das nicht mehr ganz: Steinberger, Pruppacher und Neiburger (1968) liessen zwei gleiche Kugeln hintereinander fallen, bei Reynolds-Zahlen von 0.06 bis 0.22, und die hintere fiel schneller. Die 6-mm-Blase dieser Seite liegt mit 0.18 in diesem Bereich: So können auch gleiche Blasen in der Säule langsam zusammenfinden. Das lässt diese Seite weg.",
+        "inertia_intro": "Ganz ohne Trägheit bleibt eine steigende Blase eine Kugel, wie gross sie auch ist (Taylor und Acrivos, 1964). Mit etwas Trägheit, bei einer Reynolds-Zahl und einer Weber-Zahl unter 1, plattet sie sich leicht ab und wird etwas langsamer.",
+        "inertia": "Die Reynolds-Zahl vergleicht Trägheit und Reibung, die Weber-Zahl Trägheit und Oberflächenspannung. Nach Taylor und Acrivos ist die Blase χ-mal so breit wie hoch, und ihr Widerstandsbeiwert C_D wächst um Re/8 + We/12.",
+        "inertia_numbers": "Für die 6-mm-Blase dieser Seite ist Re = 0.18 und, mit der Oberflächenspannung des Öls von 21 mN/m, We = 0.24: Sie ist 3.7 % breiter als hoch und steigt 3.8 % langsamer, mit 28.3 mm/s statt 29.4 mm/s. Mit den Reglern dieser Seite bleibt Re unter 0.2; bis Re = 1 stimmt Stokes auf 10 % genau. Die Seite lässt die Blasen mit der Geschwindigkeit ohne Trägheit steigen; diese Zahlen zeigen, wie gut das passt."
+      },
+      "computed": {
+        "system": "Jede Blase folgt einer Differentialgleichung erster Ordnung: Ihre Geschwindigkeit u nähert sich der Endgeschwindigkeit u∞ umso schneller, je weiter sie noch davon entfernt ist. Beschleunigt wird dabei vor allem das Öl um die Blase, so viel Öl, wie in das halbe Volumen der Blase passt (die mitbewegte Masse, Legendre und Zenit).",
+        "relax": "Die Gleichung ist linear, ihre Lösung eine Exponentialfunktion: Nach der Zeit τ hat die Blase 63 % ihrer Endgeschwindigkeit, nach 3τ 95 %. Für eine saubere Blase ist τ = d²/(24ν), wenn man die Masse der Luft weglässt.",
+        "relax_numbers": "Für die 4-mm-Blase im Öl dieser Seite ist τ = 0.67 ms, für die 6-mm-Blase 1.5 ms: Nach 2.0 ms hat die kleinere 95 % ihrer Geschwindigkeit. Darum lässt die Seite jede Blase sofort mit ihrer Endgeschwindigkeit starten.",
+        "solved": "So ist die Höhe jeder Blase eine Gerade, z = u·(t − t₀), und der Zeitpunkt, an dem die zweite die erste berührt, die Lösung einer linearen Gleichung: geschlossene Formeln, keine Zeitschritte. Der Browser rechnet dieselben Zeilen wie der Server.",
+        "left_out": "Weggelassen: der Zug, den jede Blase über das mitgezogene Öl auf die andere ausübt (bei schleichender Strömung nimmt er nur mit dem Abstand ab und ändert bei gleich grossen Blasen nichts); der Schub im Nachlauf bei etwas Trägheit (Steinberger und Kollegen); der Ölfilm zwischen zwei Blasen, die sich berühren, der eine Weile braucht, bis er abgeflossen ist und sie verschmelzen; die Wand der Säule, die eine Blase in ihrer Nähe bremst; dass die Blasen beim Steigen etwas wachsen, weil weniger Öl über ihnen lastet; die Temperatur des Öls (die Viskositäten des Herstellers gelten bei 25 °C); das Anlaufen und die Geschichtskraft."
+      },
+      "sweet": {
+        "trick": "Der Auftrieb einer Blase wächst mit ihrem Volumen, also mit der dritten Potenz ihres Durchmessers. Die Reibung im zähen Öl wächst nur mit dem Durchmesser selbst. Darum steigt eine grössere Blase schneller, mit dem Quadrat ihres Durchmessers: doppelt so gross, viermal so schnell. Ist die Säule hoch genug, holt die grössere die kleinere immer ein.",
+        "numbers": "Auf dieser Seite ist die zweite Blase 1.5-mal so gross wie die erste, 6 statt 4 mm, und steigt 2.25-mal so schnell. Gleich grosse Blasen sind gleich schnell und behalten ihren Abstand. In zehnmal so zähem Öl steigt alles zehnmal langsamer, das Verhältnis bleibt; eine Blase von 1 mm braucht im Öl von 100 000 mm²/s 34 Stunden für den Meter."
+      },
+      "symbols": {
+        "rho": "Dichte des Öls",
+        "rhob": "Dichte der Luft in der Blase",
+        "g": "Fallbeschleunigung",
+        "R": "Radius der Blase",
+        "k": "Faktor der Reibung: 4 für eine saubere Blase, 6 für eine starre Kugel",
+        "mu": "Viskosität des Öls",
+        "u": "Geschwindigkeit der Blase",
+        "mub": "Viskosität der Luft",
+        "nu": "kinematische Viskosität des Öls",
+        "us": "Geschwindigkeit einer Kugel mit starrer Oberfläche",
+        "z": "Höhe der Mittelpunkte über der Düse",
+        "u12": "Geschwindigkeiten der beiden Blasen",
+        "t": "Zeit seit dem Start der ersten Blase",
+        "dt": "wie viel später die zweite Blase startet",
+        "d12": "Durchmesser der beiden Blasen",
+        "tc": "Zeitpunkt, an dem die zweite die erste berührt",
+        "d": "Durchmesser der vereinten Blase",
+        "Re": "Reynolds-Zahl",
+        "We": "Weber-Zahl",
+        "sigma": "Oberflächenspannung des Öls",
+        "chi": "Breite durch Höhe der Blase",
+        "CD": "Widerstandsbeiwert",
+        "uinf": "Endgeschwindigkeit",
+        "tau": "Anlaufzeit",
+        "V": "Volumen der Blase",
+        "trel": "Zeit, seit die Blase losgelassen ist"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bubbles": {
+          "hadamard": {
+            "title": "Hadamard–Rybczynski, 4 mm: 13.06 mm/s",
+            "setting": "Die erste Blase der Seite, 4 mm, sauber, im Silikonöl KF-96-1,000cs: 1000 mm²/s und 970 kg/m³ bei 25 °C.",
+            "reads": "Wikipedia: Die Hadamard-Rybczynski-Gleichung gibt die Endgeschwindigkeit einer langsamen kugelförmigen Blase in einer Flüssigkeit, W_b = (2/3)·R²g(ρ_b − ρ₀)/μ₀·(μ₀ + μ_b)/(2μ₀ + 3μ_b); Oberflächenspannung und Trägheit sind vernachlässigt. Takemura und Kollegen fanden in Silikonöl KF-96 keine Verschmutzung; die Reibung entsprach sauberen Blasen. Die Luft: ρ = pM/(RT) und μ = 2.791·10⁻⁷·T^0.7355.",
+            "why": "Prüft die Geschwindigkeit, mit der die Seite die erste Blase steigen lässt, gegen die Gleichung der Quelle mit den Zahlen des Herstellers und der Luft bei 25 °C. Von Hand: (2/3) · (2 mm)² · 9.80665 m/s² · (970 − 1.18) kg/m³ / 0.97 Pa·s · (0.97 + 1.84·10⁻⁵)/(1.94 + 5.5·10⁻⁵) = 13.06 mm/s."
+          },
+          "stokes": {
+            "title": "Starre Oberfläche, 4 mm: 8.71 mm/s",
+            "setting": "Dieselbe Blase mit starrer Oberfläche, wie eine verschmutzte Blase.",
+            "reads": "Wikipedia: Wirken auf ein Teilchen in einer zähen Flüssigkeit nur sein Gewicht, der Auftrieb und die Reibung, erreicht es die Endgeschwindigkeit v = (2/9)·(ρ_p − ρ_f)/μ·g·R²; ist ρ_p < ρ_f, geht es nach oben. Legendre und Zenit: Für verschmutzte Blasen gilt die Kurve der festen Kugel.",
+            "why": "Prüft die starre Oberfläche gegen das Gesetz von Stokes: (2/9) · (970 − 1.18) kg/m³ / 0.97 Pa·s · 9.80665 m/s² · (2 mm)² = 8.71 mm/s, zwei Drittel der sauberen Blase."
+          },
+          "relaxation": {
+            "title": "Anlaufzeit, 4 mm: 0.667 ms",
+            "setting": "Die erste Blase der Seite, 4 mm, sauber, aus der Ruhe losgelassen.",
+            "reads": "Legendre und Zenit: Mit der mitbewegten Masse C_M = 1/2 folgt die Blase du/dt + u/τ = −2g mit τ = d²/(24νK(Re)), K = 1 bei kleiner Reynolds-Zahl; u = u∞(1 − exp(−t/τ)), 95 % nach etwa 3τ. Die eigene Masse der Blase ist vernachlässigt.",
+            "why": "Prüft die Anlaufzeit der Seite gegen die Formel der Quelle: (4 mm)² / (24 · 1000 mm²/s) = 0.667 ms. Die Seite zählt die Masse der Luft zur mitbewegten Masse des Öls; das macht 0.24 % mehr, erlaubt sind 0.5 %."
+          },
+          "acrivos": {
+            "title": "Mit Trägheit, 6 mm: 28.26 mm/s",
+            "setting": "Die zweite Blase der Seite, 6 mm, sauber, im Öl der Seite.",
+            "reads": "Legendre und Zenit: Für Re ≪ 1 geben Taylor und Acrivos (1964) χ = 1 + (5/32)·We und C_D = (16/Re)·[1 + Re/8 + We/12], mit Re = ρdu/μ und We = du²ρ/σ; ohne Trägheit ist C_D = 16/Re, die Reibung 4πμRu. Die Oberflächenspannung von KF-96 liegt zwischen 20 und 21 mN/m.",
+            "why": "Prüft die Geschwindigkeit mit Trägheit, die die Seite anzeigt, gegen den Widerstand von Taylor und Acrivos, von Hand durch Halbieren gelöst: 28.26 mm/s statt 29.38 mm/s ohne Trägheit, bei Re = 0.17 und We = 0.22. Die Seite rechnet die Viskosität der Luft mit; das macht 1·10⁻⁵ aus, erlaubt sind 10⁻⁴."
+          },
+          "catch": {
+            "title": "Eingeholt nach 17.69 s",
+            "setting": "Die beiden Blasen der Seite: 4 mm, dann 6 mm, 10 s später.",
+            "reads": "Wikipedia: Der Auftrieb wächst mit R³, die Reibung nach Stokes mit R; darum wächst die Endgeschwindigkeit mit R² und hängt stark von der Grösse ab. Die Geschwindigkeit jeder Blase nach Hadamard und Rybczynski.",
+            "why": "Prüft den Zeitpunkt, an dem die Seite die Blasen vereint: Die erste ist 130.6 mm hoch, wenn die zweite losgeht, mit 125.6 mm zwischen den Oberflächen; die zweite holt mit 16.32 mm/s auf, braucht 7.69 s und berührt die erste 17.69 s nach deren Start.",
+            "step": "Keine Quelle gibt das Einholen. Jede Blase steigt mit ihrer Geschwindigkeit von der Düse aus, die zweite Δt später: z₁ = u₁t, z₂ = u₂(t − Δt). Sie berühren sich, wenn z₁ − z₂ die Summe der Radien ist, (d₁ + d₂)/2."
+          },
+          "equal": {
+            "title": "Gleich grosse Blasen: 126.6 mm Abstand",
+            "setting": "Zwei Blasen von 4 mm, 10 s nacheinander.",
+            "reads": "Datt und Elfring über Stimson und Jeffery (1926): Zwei gleich grosse Kugeln, die in einer newtonschen Flüssigkeit hintereinander sinken, sind gleich schnell und behalten ihren Anfangsabstand. Steinberger, Pruppacher und Neiburger (1968): Bei Reynolds-Zahlen von 0.060 bis 0.216 fiel die obere von zwei gleichen Kugeln schneller als die untere, anders als nach Stimson und Jeffery.",
+            "why": "Prüft, dass die Seite gleich grosse Blasen nicht zusammenführt: 130.6 mm zwischen den Mittelpunkten und 126.6 mm zwischen den Oberflächen, wenn die zweite losgeht, und genauso viel, wenn die erste oben ist. Die Seite lässt den Zug zwischen den Blasen weg; nach der Quelle ändert er bei schleichender Strömung am Abstand nichts."
+          }
+        }
+      },
+      "symbols": {
+        "bubbles_W": "Endgeschwindigkeit der Blase",
+        "bubbles_R": "Radius der Blase",
+        "bubbles_rho": "Dichte des Öls und der Luft",
+        "bubbles_mu": "Viskosität des Öls und der Luft",
+        "bubbles_muo": "Viskosität des Öls",
+        "bubbles_air": "Luftdruck, Molmasse der Luft, Gaskonstante, Temperatur",
+        "bubbles_v": "Endgeschwindigkeit, nach oben",
+        "bubbles_rhopf": "Dichte des Teilchens (der Luft) und der Flüssigkeit (des Öls)",
+        "bubbles_tau": "Anlaufzeit",
+        "bubbles_d": "Durchmesser der Blase",
+        "bubbles_nu": "kinematische Viskosität des Öls",
+        "bubbles_ub": "Geschwindigkeit der Blase und ihre Endgeschwindigkeit",
+        "bubbles_u": "Geschwindigkeit der Blase",
+        "bubbles_t": "Zeit seit dem Loslassen",
+        "bubbles_CD": "Widerstandsbeiwert",
+        "bubbles_Re": "Reynolds-Zahl",
+        "bubbles_We": "Weber-Zahl",
+        "bubbles_Rd": "Radius und Durchmesser der Blase",
+        "bubbles_sigma": "Oberflächenspannung des Öls",
+        "bubbles_tc": "Zeitpunkt der Berührung, ab dem Start der ersten Blase",
+        "bubbles_u12": "Geschwindigkeiten der beiden Blasen",
+        "bubbles_dt": "wie viel später die zweite Blase startet",
+        "bubbles_d12": "Durchmesser der beiden Blasen",
+        "bubbles_z": "Höhe der Mittelpunkte über der Düse"
+      }
+    }
+  }
+}

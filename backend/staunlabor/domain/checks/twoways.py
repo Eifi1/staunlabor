@@ -8,7 +8,7 @@ they were read against the paper's own equation 5. Kwiat and others' paper of 19
 behind a paywall and was not read; what the page says of the real experiments is from Kwiat and others 1999
 (arXiv:quant-ph/9909083) and Grangier, Roger and Aspect 1986.
 
-The page draws the browser port (``simulate/twoways.ts``), held to this engine by ``engine-cases.json``.
+The page draws the browser port (``simulate/twoways.ts``), held to this engine by ``simulate/cases``.
 """
 
 from __future__ import annotations

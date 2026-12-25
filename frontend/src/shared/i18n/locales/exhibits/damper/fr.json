@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "damper": {
+      "at": {
+        "tower": "Une haute tour ne reste pas immobile. Si le vent la pousse au bon rythme, son balancement grandit, comme une balançoire que l’on pousse toujours au même moment. La tour le supporte ; les gens tout en haut peuvent en avoir la nausée.",
+        "ball": "C’est pourquoi, dans la Taipei 101, une tour de 508 m à Taïwan, une boule d’acier de 660 tonnes et de 5,5 m de diamètre pend à des câbles depuis le 92e étage. Des vérins la relient à l’édifice. Les visiteurs peuvent la regarder.",
+        "you": "Ici, vous suspendez vous-même la boule et voyez le balancement s’apaiser. Puis vous la déréglez : avec des câbles plus longs ou plus courts, des vérins trop faibles ou trop forts, un autre vent."
+      },
+      "view_scene": "La salle sous le sommet de la tour, qui se balance au vent, avec la boule à ses câbles ; à côté, la tour entière en petit",
+      "view_trace": "Le balancement de la tour et la place de la boule pendant la dernière minute",
+      "view_response": "L’ampleur du balancement de la tour pour chaque rythme du vent, avec et sans boule",
+      "view_lag": "Pendant un balancement : la vitesse de la tour et la place de la boule, en sens contraires",
+      "view_points": "Trois courbes, pour des vérins faibles, justes et forts, qui passent par les deux mêmes points",
+      "scene": {
+        "wind": "Vent",
+        "beyond": "plus loin que dessiné"
+      },
+      "chart": {
+        "tower": "Tour",
+        "ball": "Boule",
+        "now": "maintenant",
+        "ago": "il y a {{s}} s",
+        "axis": "Le vent pousse une fois dans chaque sens en … s",
+        "without": "sans la boule (tirets)",
+        "with": "avec la boule",
+        "speed": "Tour : vitesse et sens",
+        "place": "Boule : où elle est",
+        "one_sway": "un balancement",
+        "weak": "vérins trop faibles",
+        "right": "vérins justes",
+        "strong": "vérins trop forts",
+        "trace_caption": "La dernière minute, vue du sol : jusqu’où la tour et la boule s’écartent à droite (en haut) et à gauche (en bas).",
+        "response_caption": "L’ampleur finale du balancement de la tour de chaque côté, selon le rythme du vent. Le point est le vent que vous avez réglé. Ce qui dépasse l’image est coupé en haut."
+      },
+      "play": {
+        "title": "Calmer la tour",
+        "hint": "Suspendez la boule et attendez une minute du temps de la tour. Allongez ou raccourcissez ensuite les câbles, ou mettez les vérins à 0 % et cherchez le pire vent.",
+        "hang": "Suspendre la boule",
+        "take_out": "Retirer la boule",
+        "tune": "Meilleur réglage",
+        "in_beat": "Vent au rythme de la tour",
+        "worst_wind": "Pire vent",
+        "caption": "Sur les côtés, en centimètres selon l’échelle du bas, environ six fois plus grand qu’en hauteur. La ligne en tirets est fixe par rapport au sol ; la flèche est la poussée du vent.",
+        "rope": "Longueur des câbles",
+        "rope_hint": "Elle seule fixe le rythme de la boule. À 11,26 m, la boule de 660 t oscille presque au rythme de la tour.",
+        "pistons": "Frein des vérins",
+        "pistons_hint": "En pour cent du frein pour lequel la boule cesserait tout juste d’osciller. À 660 t conviennent environ 6 %.",
+        "mass": "Masse de la boule",
+        "mass_hint": "Le repère, 660 t, est la boule de la Taipei 101. Dans le modèle, elle oscille dans une tour dont 66 000 t se balancent.",
+        "wind": "Rythme du vent",
+        "wind_hint": "En ce temps, le vent pousse une fois dans chaque sens. Le repère, 6,67 s, est le rythme de la tour.",
+        "own": "Amortissement propre de la tour",
+        "own_hint": "Même sans boule, la tour absorbe un peu de son élan, par frottement dans sa structure. Le repère, 1 %, est notre hypothèse.",
+        "worst": "Pire vent : balancement",
+        "worst_note": "à un rythme de {{s}} s",
+        "ball": "Rythme de la boule",
+        "swing": "Oscillation de la boule dans la tour",
+        "behind": "Boule en retard sur la tour",
+        "behind_note": "part d’un balancement",
+        "taken": "Absorbé par les vérins",
+        "gusts": "En rafales, sans boule = 100 %",
+        "endless": "grandit sans fin",
+        "status": {
+          "bare": "Sans la boule, la tour finit par se balancer de {{bare}} cm de chaque côté par ce vent.",
+          "less": "Avec la boule, la tour finit par se balancer de {{house}} cm de chaque côté au lieu de {{bare}} cm.",
+          "no_help": "Par ce vent, la boule n’aide pas : la tour finit par se balancer de {{house}} cm de chaque côté, sans elle de {{bare}} cm.",
+          "saved": "Avec la boule, la tour finit par se balancer de {{house}} cm de chaque côté. Sans elle, dans le modèle, le balancement grandirait sans fin.",
+          "endless": "Rien ne freine : dans le modèle, ce vent fait grandir sans fin le balancement de la tour."
+        }
+      },
+      "model": {
+        "intro": "On calcule avec deux masses : la partie de la tour qui se balance et la boule qui oscille à l’intérieur. La tour a son propre rythme ; la Taipei 101 se balance environ 0,15 fois par seconde, une fois en 6,7 s.",
+        "assumed": "Trois valeurs sont nos hypothèses. Nous faisons balancer 66 000 t : la boule représente 0,24 % de tout l’édifice, qui pèse donc environ 275 000 t, et pour un mât uniforme qui fléchit, un quart compte au sommet. Nous fixons l’amortissement propre à 1 %. Et le vent est assez fort pour que sa poussée incline la tour de 1 cm s’il soufflait régulièrement.",
+        "tower": "La tour revient comme un ressort, se freine un peu elle-même et reçoit la poussée du vent. Le dernier terme est la traction de la boule par les câbles et les vérins.",
+        "ball": "Dans la tour qui se balance, la boule reste en arrière, comme si quelque chose la tirait de côté. Son rythme ne dépend que de la longueur des câbles, pas de sa masse, comme pour tout pendule qui s’écarte peu.",
+        "ball_numbers": "11,26 m de câble donnent un rythme de 6,7 s. C’est la longueur d’un pendule simple ; dans la Taipei 101, des blocs déplaçables sur les câbles règlent le rythme.",
+        "pull": "À la fin, tout oscille au rythme du vent. La boule tire alors toujours la tour vers l’endroit où elle se trouve elle-même, et d’autant plus fort qu’elle est loin.",
+        "pull_numbers": "Au réglage de départ, cela va jusqu’à 470 kN, le poids d’environ 48 t. La boule est un quart de balancement derrière la tour (92°). La tour se balance encore de 9,8 cm au lieu de 50 cm, la boule y oscille de 81 cm.",
+        "tuning_intro": "Le vent ne tombe pas toujours juste sur le rythme de la tour. On cherche la boule avec laquelle même le pire rythme fait le moins de dégâts. Les règles viennent de Jacob Pieter Den Hartog et de John Brock.",
+        "best": "La boule doit osciller un peu plus lentement que la tour, et plus elle est lourde, plus il faut la freiner.",
+        "height": "Voilà à peu près l’ampleur du balancement de la tour par le pire vent si elle-même ne freine pas du tout. Une boule d’un centième laisse 14,2 cm là où, sinon, le balancement grandirait sans fin.",
+        "best_numbers": "Avec l’amortissement propre de 1 %, ce sont 11,6 cm par le pire vent, à un rythme de 7,0 s. Une boule cinq fois plus lourde, réglée à nouveau, ramène cela à 5,9 cm.",
+        "wrong": "Mal réglée, elle aide peu. Avec des câbles de 20 m, ce sont 41 cm par le pire vent. Avec des vérins presque bloqués (60 %), 35 cm. Sans vérins du tout, la tour est presque immobile à son propre rythme, avec 2,0 cm, mais à 7,0 s elle se balance de 53 cm, plus que sans boule.",
+        "gusts": "Le vrai vent vient en rafales et n’a pas de rythme fixe. S’il pousse aussi fort à tous les rythmes, la tour de ce modèle se balance en moyenne 44 % de moins avec la boule. Pour la Taipei 101, on cite jusqu’à 40 %. Cela s’accorde, mais ne confirme pas le modèle : notre chiffre dépend de l’amortissement supposé de 1 %.",
+        "real": "Les vrais vérins freinent avec le carré de la vitesse, donc presque pas par temps calme. Le 8 août 2015, pendant le typhon Soudelor, la boule a oscillé de 1 m, plus que jamais auparavant. Dans cette tempête, le rythme de la tour s’est ralenti jusqu’à 7 %, et une boule aux câbles fixes ne convient alors plus tout à fait.",
+        "elsewhere": "À Londres, le Millennium Bridge s’est mis à osciller de côté sous la foule à son ouverture, en juin 2000, et beaucoup de gens se sont mis sans le vouloir à marcher à son rythme. Était-ce la cause du balancement ou seulement sa conséquence ? La question est débattue. On y a ensuite monté 37 amortisseurs visqueux, surtout contre le balancement latéral, et 52 masses oscillantes contre le mouvement vertical."
+      },
+      "symbols": {
+        "x": "balancement de la tour",
+        "r": "écart de la boule, vu de la tour",
+        "omega1": "rythme de la tour (pulsation)",
+        "omega2": "rythme de la boule (pulsation)",
+        "both": "rythme de la tour et de la boule (pulsation)",
+        "zeta1": "amortissement propre de la tour",
+        "zeta2": "amortissement par les vérins",
+        "s": "de combien le vent inclinerait la tour s’il poussait régulièrement",
+        "phi": "où en est le vent dans son va-et-vient",
+        "mu": "masse de la boule divisée par la masse de la tour qui se balance",
+        "g": "accélération de la pesanteur",
+        "L": "longueur des câbles",
+        "F": "traction de la boule sur la tour",
+        "m": "masse de la boule",
+        "omega": "rythme du vent (pulsation)",
+        "place": "place de la boule, vue du sol",
+        "h": "hauteur des deux points communs : l’ampleur du balancement à ces endroits",
+        "X": "balancement de la tour avec son retard, un nombre complexe",
+        "Omega": "rythme du vent divisé par celui de la tour",
+        "f": "rythme de la boule divisé par celui de la tour",
+        "P": "traction des câbles et des vérins",
+        "i": "unité imaginaire"
+      },
+      "computed": {
+        "system": "Deux équations différentielles du second ordre, liées par la boule : un oscillateur à deux masses, entraîné par le vent. Sous forme de quatre équations du premier ordre, plus la phase du vent, la page les calcule par la méthode classique de Runge-Kutta, par pas de 0,01 s au plus.",
+        "steady": "Au bout d’un moment, il ne reste que l’oscillation au rythme du vent. Cela ne demande aucun pas : avec les nombres complexes, les équations différentielles deviennent deux équations ordinaires, et voici leur solution.",
+        "solved": "L’état, les chiffres et la courbe viennent de cette formule. La page cherche le pire rythme sur la courbe, d’abord grossièrement, puis en resserrant. Le chiffre des rafales est l’aire sous le carré de la courbe, sous forme de formule finie.",
+        "left_out": "Sont laissés de côté les balancements plus rapides de la tour et sa torsion, les grands écarts de la boule, le vrai frein des vérins, les butées qui retiennent la boule lors d’un séisme et deux amortisseurs plus petits dans la flèche de la tour."
+      },
+      "sweet": {
+        "trick": "La boule pend à des câbles et remarque avec retard que la tour bouge. Si les deux rythmes sont presque égaux et que le vent pousse lui aussi à ce rythme, elle a environ un quart de balancement de retard. Quand la tour va à droite, la boule est encore à gauche, et inversement. Elle tire donc toujours contre le mouvement : elle freine la tour sans être fixée au sol.",
+        "heat": "L’énergie n’a pas disparu, elle est dans la boule. Là, les vérins la lui prennent et en font de la chaleur : au réglage de départ, 80 % de tout ce que le vent apporte. La tour elle-même absorbe le reste.",
+        "lag_caption": "Un balancement au réglage de départ, chaque courbe ramenée à sa propre hauteur. Quand la tour va à droite, la boule pend à gauche.",
+        "points": "Et quelle force donner aux vérins ? Dans une tour sans amortissement propre, toutes les courbes passent par les deux mêmes points, quel que soit le frein. Le plus haut sommet ne descend donc jamais sous ces points. Avec les bons câbles, les deux sont à la même hauteur ; avec les bons vérins, la courbe y est presque plate.",
+        "points_caption": "L’ampleur du balancement d’une tour sans amortissement propre, avec 660 t aux câbles du réglage de départ. Frein trop faible : deux hauts sommets. Trop fort : boule et tour oscillent d’un bloc. Les sommets des courbes fines sont coupés en haut."
+      }
+    },
+    "checks": {
+      "cases": {
+        "damper": {
+          "bare": {
+            "title": "Sans la boule : 50 cm",
+            "setting": "Pas de boule, amortissement propre 1 %, le vent au rythme de la tour.",
+            "reads": "Poussée à son propre rythme, une chose oscille 1/(2ζ) fois aussi loin que la même poussée la déplacerait au repos.",
+            "why": "Vérifie jusqu’où le vent fait balancer la tour nue. À la main : 1 cm/(2 · 0,01) = 50 cm."
+          },
+          "ropes": {
+            "title": "Les meilleurs câbles : 11,26 m",
+            "setting": "660 t dans une tour dont 66 000 t se balancent, 0,15 fois par seconde.",
+            "reads": "La boule doit osciller 1/(1 + µ) fois aussi vite que la tour ; la formule du pendule en fait une longueur.",
+            "why": "Vérifie la longueur que règle « Meilleur réglage ». À la main : 0,990 fois le rythme de la tour, soit 11,262 m."
+          },
+          "pistons": {
+            "title": "Les meilleurs vérins : 13,4 %",
+            "setting": "Une boule d’un vingtième de la masse qui se balance, 3300 t, à ses meilleurs câbles.",
+            "reads": "La règle simple pour l’amortissement des vérins. La source calcule avec la formule exacte, plus longue.",
+            "why": "Vérifie l’amortissement que règle « Meilleur réglage » sur l’exemple chiffré d’un article : 0,134 là-bas. La règle simple de cette page donne 0,1336."
+          },
+          "points": {
+            "title": "Toutes les courbes passent par ce point : 14,2 cm",
+            "setting": "Pas d’amortissement propre, 660 t aux meilleurs câbles, vérins à 30 %, le vent à 6,48 s.",
+            "reads": "À deux rythmes du vent, les vérins ne comptent pas. Avec les meilleurs câbles, la tour se balance autant aux deux.",
+            "why": "Vérifie le cœur du réglage. À la main : 1 cm · √(1 + 200) = 14,177 cm. Changez les vérins : le chiffre reste.",
+            "step": "La source donne la courbe sous forme de fraction. Sans vérins et avec des vérins bloqués, elle doit avoir là la même valeur absolue ; avec β = 1/(1 + µ), on trouve Ω² = β·(1 ± √(µ/(2 + µ))), puis la hauteur √(1 + 2/µ)."
+          },
+          "still": {
+            "title": "La tour est immobile, la boule oscille de 100 cm",
+            "setting": "Aucun amortissement, pas de vérins, la boule exactement au rythme du vent.",
+            "reads": "Si la boule oscille sans frein au rythme du vent, la tour reste immobile : sa traction annule à chaque instant la poussée du vent.",
+            "why": "Vérifie l’absorbeur pur proposé par Hermann Frahm en 1909. À la main : 1 cm/0,01 = 100 cm.",
+            "step": "Si la tour est immobile, la traction de la boule, m·ω²·A, doit égaler la poussée du vent, M·ω²·s. Donc A = s/µ."
+          },
+          "new_beat": {
+            "title": "Sans vérins, 7,04 s devient le pire rythme",
+            "setting": "660 t aux meilleurs câbles, vérins à 0 %, amortissement propre 1 %.",
+            "reads": "La tour et la boule ensemble ont deux nouveaux rythmes, un plus lent et un plus rapide. Le dénominateur de la courbe s’y annule.",
+            "why": "Vérifie qu’une boule sans frein ne fait que déplacer le balancement. À la main : Ω = 0,94653, donc 6,667 s/0,94653 = 7,0433 s."
+          }
+        }
+      },
+      "symbols": {
+        "damper_A": "balancement à son propre rythme",
+        "damper_s": "déplacement par la même poussée si elle est régulière",
+        "damper_zeta1": "amortissement propre de la tour",
+        "damper_L": "longueur des câbles",
+        "damper_g": "accélération de la pesanteur",
+        "damper_f1": "balancements de la tour par seconde",
+        "damper_beta": "rythme de la boule divisé par celui de la tour",
+        "damper_mu": "masse de la boule divisée par la masse qui se balance",
+        "damper_zeta2": "amortissement par les vérins",
+        "damper_h": "balancement aux points communs",
+        "damper_r": "écart de la boule",
+        "damper_Omega": "rythme du vent divisé par celui de la tour",
+        "damper_T": "temps d’un aller et retour"
+      }
+    }
+  }
+}

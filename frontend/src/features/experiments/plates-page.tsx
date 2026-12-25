@@ -6,6 +6,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
+import { CHECKS } from "./checks/plates";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { PlatesBuild, PlatesComputed, PlatesModel, PlatesTrick } from "./plates-sections";
@@ -71,6 +72,7 @@ export function PlatesPage() {
   return (
     <ExhibitFrame
       exhibit="plates"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.plates.at.build")}</p>

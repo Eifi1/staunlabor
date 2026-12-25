@@ -1,0 +1,209 @@
+{
+  "experiments": {
+    "hover": {
+      "at": {
+        "table": "Una mesa cuyo tablero está lleno de finos agujeros. Debajo, un soplador empuja aire a una caja, y el aire sube por los agujeros. Encima se ponen discos: de papel, de plástico, de metal.",
+        "lift": "Algunos se elevan y flotan sobre un fino colchón de aire; otros se quedan apoyados. No cuenta el peso, sino el peso por superficie.",
+        "glide": "Empujado, un disco que flota se desliza lejos, como si no hubiera rozamiento. Al lado, el mismo disco está sobre una mesa sin aire: se detiene tras un trecho corto."
+      },
+      "view_lane": "Las dos pistas vistas desde arriba: el disco sobre la mesa de aire y sobre la mesa sin aire",
+      "view_side": "Corte de la mesa y el disco; debajo, la presión bajo el disco",
+      "view_trick": "Las fuerzas que frenan el disco frente a su velocidad",
+      "lane": {
+        "air": "con aire",
+        "lies": "con aire – apoyado",
+        "bare": "sin aire"
+      },
+      "side": {
+        "box": "caja de aire {{pa}} Pa",
+        "gap": "a {{h}} mm (exagerado)",
+        "lies": "apoyado en la mesa",
+        "chart": "presión bajo el disco",
+        "table": "caja {{pa}} Pa",
+        "table_above": "caja {{pa}} Pa ↑",
+        "need": "necesaria {{pa}} Pa"
+      },
+      "play": {
+        "title": "Discos sobre la mesa de aire",
+        "hint": "Elija un disco o construya uno propio, ajuste el soplador y empuje: arriba se desliza sobre el colchón de aire; abajo, el mismo disco resbala sobre la mesa sin aire.",
+        "push": "Empujar",
+        "object": "Disco",
+        "objects": {
+          "paper": "Papel",
+          "puck": "Disco de hockey",
+          "coin": "Moneda"
+        },
+        "caption_lane": "Desde arriba: arriba sobre la mesa de aire, abajo sobre la mesa sin aire, ambos empujados igual. La imagen sigue al disco que flota; las marcas están cada medio metro.",
+        "caption_side": "En corte: el aire pasa de la caja por los agujeros bajo el disco y sale por el borde; la rendija está muy exagerada. Debajo, la presión a lo ancho del disco (superficie), la presión en la caja (a trazos) y lo que el disco necesita en promedio (punteado).",
+        "diameter": "Diámetro",
+        "diameter_hint": "La marca es el disco de hockey, 6 cm.",
+        "mass": "Masa",
+        "mass_hint": "La marca es el disco de hockey, 15 g. La hoja de papel redonda, de 28 cm, pesa 4,9 g.",
+        "thickness": "Grosor",
+        "thickness_hint": "Solo lo nota el aire delante del borde: cuanto más grueso el disco, más lo frena ese aire.",
+        "supply": "Presión en la caja de aire",
+        "supply_hint": "La mesa no puede crear más presión bajo ningún disco. La marca muestra lo que necesita el disco: su peso entre su superficie.",
+        "speed_push": "Empuje",
+        "push_hint": "La velocidad con que arranca el disco. La marca es 1 m/s.",
+        "status": {
+          "floats": "El disco flota a {{gap}} mm: necesita {{need}} Pa, la mesa da hasta {{supply}} Pa.",
+          "lies": "Demasiado pesado para esta mesa: el disco necesita {{need}} Pa, la mesa solo da {{supply}} Pa. Se queda apoyado y resbala como sin aire."
+        }
+      },
+      "figures": {
+        "need": "Presión necesaria",
+        "gap": "Altura de flotación",
+        "flow": "Aire debajo",
+        "rim": "Aire en el borde",
+        "x": "Recorrido",
+        "v": "Velocidad",
+        "slide": "Sin aire",
+        "glide": "Deslizamiento entero",
+        "tau": "Constante de tiempo",
+        "shorter": "Más corto con el impulso del aire, como mucho"
+      },
+      "answer": {
+        "glides": "Empujado a {{push}} m/s, el disco se desliza {{glide}} m sobre el colchón de aire, en una mesa llana sin fin; sin aire resbala {{slide}} cm, {{times}} veces menos. La distancia exacta depende también del aire que la mesa sopla bajo el disco en movimiento: si este le quitara todo el impulso que estima Leishman, el recorrido sería como mucho un {{shorter}} % más corto.",
+        "lies": "Este disco no flota: necesita {{need}} Pa, más de lo que da la mesa. Resbala {{slide}} cm, como sobre la mesa sin aire."
+      },
+      "model": {
+        "intro": "Lo que sostiene: el aire bajo el disco empuja toda su superficie. El disco flota cuando esa presión soporta en promedio su peso, como bajo un aerodeslizador (Leishman). Bajo él no puede formarse más presión que la que hay en la caja de aire de la mesa.",
+        "lift": "La presión media bajo el disco es su peso entre su superficie; solo puede flotar si es menor que la presión en la caja de aire.",
+        "lift_numbers": "Solo cuenta el peso por superficie: el papel de oficina de 80 g/m² necesita 0,78 Pa, sea cual sea el tamaño de la hoja. El disco de hockey de la página, de 6 cm y 15 g, necesita 52,0 Pa; la moneda, de 31 mm y 13 g, 169 Pa: con 150 Pa en la caja se queda apoyada, con 300 Pa flota a 0,10 mm.",
+        "feed_intro": "De dónde viene el aire: cada agujero deja pasar el aire como un orificio, impulsado por la diferencia entre la presión de la caja y la de bajo el disco. Los agujeros miden 1,5 mm y están cada 25 mm (supuesto): el 0,28 % del tablero es agujero. El coeficiente de descarga de un orificio de arista viva es 0,61.",
+        "feed": "Cuánto aire llega bajo el disco por metro cuadrado y segundo: la parte de agujero por el coeficiente de descarga por la velocidad que la diferencia de presión da al aire. La presión bajo el disco se toma en su media.",
+        "gap_intro": "A qué altura flota: todo el aire debe salir bajo el borde, por una rendija de altura h. Dos pérdidas seguidas mantienen la presión: el rozamiento en la fina película y la velocidad con que el aire sale por el borde. En la película, el aire fluye hacia fuera como entre dos placas (flujo de Poiseuille plano).",
+        "profile": "Por el anillo de radio r debe pasar todo el aire que entra dentro de él; entre dos placas eso exige un gradiente de presión que disminuye con el cubo de la rendija. Así la presión sube del borde al centro como una parábola.",
+        "gap": "En promedio sobre el disco: la presión que exige la salida por el borde (Bernoulli) y la presión media de la película sostienen juntas el disco. Eso fija h.",
+        "gap_numbers": "Bajo el disco de hockey sobre 150 Pa entran 2,2 cm/s de aire, 3,7 litros por minuto; flota a 0,22 mm. La película sostiene el 97 % de la presión, el aire sale a 1,5 m/s, y bajo el centro hay 103 Pa. El papel flota a 3,0 mm, su película sostiene el 69 %.",
+        "glide_intro": "El deslizamiento: el disco arrastra el aire de la rendija, que se adhiere a la mesa. En la fina película la velocidad crece uniformemente de cero a la suya (flujo de Couette), y el esfuerzo cortante es la viscosidad del aire por la velocidad entre la rendija. Delante de su borde aparta el aire como todo cuerpo romo (coeficiente de arrastre de alrededor de 1).",
+        "drag": "La fuerza de frenado: la película sobre toda la superficie, que crece con la velocidad, y el aire delante del borde, que crece con el cuadrado de la velocidad.",
+        "slide": "Sin aire, el disco se apoya en la mesa y resbala con rozamiento cinético, que no depende de la velocidad (coeficiente 0,3, supuesto); tras esta distancia se detiene.",
+        "glide_numbers": "El disco de hockey, empujado a 1 m/s, se desliza 47,5 m, en una mesa llana sin fin; tras 116 s aún tiene una décima parte de su velocidad. Sin aire se detiene tras 17 cm, a los 0,34 s. A 1,3 m/s, el aire delante de su borde lo frena tanto como la película; desde 3 m/s se desliza 99,6 m, 2,1 veces más lejos que desde 1 m/s."
+      },
+      "computed": {
+        "system": "El modelo tiene dos partes. La altura de flotación sale de una ecuación solo en h, sin tiempo: ambas pérdidas disminuyen al crecer h, así que hay una única solución; la página la encuentra por bisección hasta que el intervalo ya no puede partirse. El deslizamiento es una ecuación diferencial de primer orden para la velocidad:",
+        "ode": "La masa por la aceleración es la fuerza de frenado, una parte proporcional a la velocidad (k = μA/h) y otra a su cuadrado (c = ρ·c_d·D·H/2). Con 1/v en lugar de v la ecuación se vuelve lineal y se resuelve de forma cerrada; el recorrido es la integral de la velocidad.",
+        "solved": "Nada se simula paso a paso: cada imagen pone el tiempo desde el empuje en la fórmula cerrada. Sin el aire delante del borde sería una exponencial con constante de tiempo τ = m/k, 64 s para el disco de hockey, y el recorrido v₀·τ.",
+        "left_out": "Se deja fuera: el aire que la mesa sopla bajo el disco en movimiento debe llevarse a su velocidad; Leishman estima esta resistencia de cantidad de movimiento de un aerodeslizador en como mucho ṁ·v. Para el disco de hockey, el recorrido sería como mucho un 20 % más corto, para el papel ligero y grande con su gran caudal de aire, un 84 %: ahí la cifra de la página es demasiado grande. También se dejan fuera los agujeros uno a uno (el aire se reparte por igual; un disco sobre pocos agujeros recibe aire desigual), una presión bajo el centro mayor que la de la caja (donde los agujeros dan entonces menos), una mesa inclinada (una pendiente de 1,6 mm por metro tira del disco tanto como su película lo frena a 1 m/s), un disco que se inclina o gira, las bandas de los extremos y el empuje del aire sobre el disco."
+      },
+      "sweet": {
+        "trick": "El truco: el colchón de aire cambia el rozamiento por la viscosidad del aire. El rozamiento cinético frena igual a cualquier velocidad; la película de aire frena en proporción a la velocidad, y el aire es muy poco viscoso. Cuanto más lento va el disco, menos se le frena: según el cálculo, nunca llega a pararse del todo.",
+        "numbers": "Para el disco de hockey, a 1 m/s son 0,41 mN frente a 44 mN de rozamiento, 106 veces menos; a 1 cm/s, más de 18 000 veces menos."
+      },
+      "trick": {
+        "caption": "Las fuerzas que frenan el disco de hockey sobre 150 Pa frente a su velocidad, ambos ejes logarítmicos: el rozamiento sin aire (horizontal), la película (con la velocidad), el aire delante del borde (con el cuadrado de la velocidad) y ambos juntos. A trazos, la distancia a 1 m/s.",
+        "friction": "rozamiento",
+        "film": "película",
+        "front": "aire delante",
+        "total": "juntos",
+        "axis_speed": "velocidad en m/s",
+        "axis_force": "fuerza en N"
+      },
+      "symbols": {
+        "p": "presión media bajo el disco, sobre la del entorno",
+        "m": "masa del disco",
+        "g": "aceleración de la gravedad",
+        "A": "superficie del disco",
+        "ps": "presión en la caja de aire de la mesa",
+        "D": "diámetro del disco",
+        "q": "aire que llega bajo el disco por metro cuadrado y segundo",
+        "phi": "parte del tablero que es agujero",
+        "Cd": "coeficiente de descarga de un agujero",
+        "rho": "densidad del aire, 1,2041 kg/m³ a 20 °C",
+        "d": "diámetro de un agujero",
+        "s": "separación de los agujeros",
+        "r": "distancia al centro del disco",
+        "R": "radio del disco",
+        "mu": "viscosidad del aire, 18,2 µPa·s a 20 °C",
+        "h": "altura de la rendija bajo el disco",
+        "V": "velocidad del aire al salir por el borde",
+        "Q": "caudal total de aire bajo el disco",
+        "F": "fuerza de frenado",
+        "v": "velocidad del disco",
+        "cd": "coeficiente de arrastre del borde, 1",
+        "H": "grosor del disco",
+        "d0": "distancia hasta pararse sin aire",
+        "v0": "velocidad del empuje",
+        "muk": "coeficiente de rozamiento cinético, 0,3",
+        "k": "fuerza de frenado de la película por velocidad, μA/h",
+        "c": "fuerza de frenado del aire delante por velocidad al cuadrado",
+        "x": "recorrido desde el empuje",
+        "t": "tiempo desde el empuje",
+        "E": "parte de la velocidad que dejaría la película sola"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hover": {
+          "coin": {
+            "title": "La moneda: 168,91 Pa necesarios",
+            "setting": "La moneda de la página, de 31 mm y 13 g, sobre la mesa a 150 Pa.",
+            "reads": "Bajo un aerodeslizador, la diferencia de presión sobre la superficie efectiva del colchón soporta su peso: Δp_c = W/A_c = W/(π·R_c²).",
+            "why": "Comprueba la presión que la página atribuye a un disco. A mano: 0,013 kg · 9,80665 m/s² / (π · (0,0155 m)²) = 168,91 Pa, más que los 150 Pa de la caja: la moneda se queda apoyada."
+          },
+          "paper": {
+            "title": "Una hoja de papel: 0,78453 Pa",
+            "setting": "La hoja redonda de papel de oficina de la página, de 28 cm y 80 g/m², sobre la mesa a 150 Pa.",
+            "reads": "El papel de oficina habitual tiene 80 g/m², así que una hoja A4, un dieciseisavo de metro cuadrado, pesa 5 g. La presión que sostiene un aerodeslizador es su peso entre la superficie del colchón.",
+            "why": "Comprueba que solo cuenta el peso por superficie. A mano: 0,080 kg/m² · 9,80665 m/s² = 0,78453 Pa, menos de un pascal, sea cual sea el tamaño de la hoja."
+          },
+          "feed": {
+            "title": "Aire bajo el disco de hockey: 2,20 cm/s",
+            "setting": "El disco de hockey de la página, de 6 cm y 15 g, sobre la mesa a 150 Pa.",
+            "reads": "El coeficiente de descarga es la razón entre el caudal real y el ideal: C_d = ṁ/(A·√(2ρΔP)). Los orificios de arista viva tienen coeficientes de alrededor de 0,6 a 0,63. A 20 °C y 101,325 kPa el aire seco tiene una densidad de 1,2041 kg/m³.",
+            "why": "Comprueba cuánto aire dejan pasar los agujeros bajo el disco. A mano, agujero por agujero: 0,61 · π · (0,75 mm)² · √(2 · 97,97 Pa / 1,2041 kg/m³) por agujero, uno por cada (25 mm)²: 2,20 cm/s, es decir 2,20 cm³ por segundo en cada centímetro cuadrado."
+          },
+          "film": {
+            "title": "La película bajo el disco de hockey: 0,2202 mm",
+            "setting": "El disco de hockey de la página sobre la mesa a 150 Pa.",
+            "reads": "Entre dos placas paralelas infinitamente largas separadas h, un gradiente de presión constante G hace pasar Q = G·h³/(12μ) por metro de anchura. En el faldón de un aerodeslizador el aire sale a V_c = √(2Δp_c/ρ) (Bernoulli). La viscosidad del aire es 2,791·10⁻⁷·T^0,7355 Pa·s, T en kelvin.",
+            "why": "Comprueba la altura de flotación de la página con un cálculo a mano: anillo por anillo, 4000 anillos, el gradiente del flujo de Poiseuille plano sumado del borde al centro y promediado sobre la superficie, más la salida por el borde; luego h por bisección hasta que la presión sostiene el disco: 0,2202 mm. La suma difiere de la integral en una parte en 10⁸.",
+            "step": "Ninguna fuente calcula la película bajo un disco. Por el anillo de radio r debe pasar el aire que entra dentro de él, q·π·r², o sea q·r/2 por metro de contorno; el flujo de Poiseuille plano da para ello el gradiente G = 12μ·(q·r/2)/h³. En el borde queda la presión que exige la salida; película y salida son dos pérdidas seguidas y se suman."
+          },
+          "slide": {
+            "title": "Sin aire: 0,16995 m",
+            "setting": "El disco de hockey de la página sobre la mesa sin aire, empujado a 1 m/s.",
+            "reads": "La distancia de frenado desde una velocidad inicial v sale de W = E: d = v²/(2μg). La mayoría de los pares de materiales secos tienen coeficientes de rozamiento entre 0,3 y 0,6.",
+            "why": "Comprueba la comparación de la página, la mesa sin aire. A mano: (1 m/s)² / (2 · 0,3 · 9,80665 m/s²) = 0,16995 m."
+          },
+          "glide": {
+            "title": "Desde 3 m/s: 99,58 m",
+            "setting": "El disco de hockey de la página sobre la mesa a 150 Pa, empujado a 3 m/s.",
+            "reads": "En el flujo de Couette el esfuerzo cortante es igual en todas partes: la viscosidad por U/h. La ecuación de arrastre es F_d = ½·ρ·u²·c_d·A, con A la proyección perpendicular al movimiento; un cuerpo romo y rugoso tiene un c_d de alrededor de 1.",
+            "why": "Comprueba el deslizamiento de la página con su ecuación de movimiento, resuelta a mano paso a paso: Runge-Kutta clásico con 400 pasos por constante de tiempo durante 60 constantes de tiempo, sumando el resto después: 99,58 m, 2,1 veces más lejos que desde 1 m/s. Se toma la película de la página, 0,22 mm.",
+            "step": "Ninguna fuente da el movimiento de un disco que se desliza. El esfuerzo de Couette μ·v/h sobre la superficie A y el arrastre ½·ρ·v²·c_d·D·H del borde son las fuerzas; según Newton m·dv/dt = −(μA/h)·v − ½·ρ·c_d·D·H·v², y el recorrido es la integral de la velocidad."
+          }
+        }
+      },
+      "symbols": {
+        "hover_p": "diferencia de presión bajo el disco",
+        "hover_W": "peso",
+        "hover_Ac": "superficie efectiva del colchón",
+        "hover_m": "masa del disco",
+        "hover_Rc": "radio del colchón",
+        "hover_mA": "masa por superficie del papel",
+        "hover_q": "aire por metro cuadrado y segundo bajo el disco",
+        "hover_s": "separación de los agujeros",
+        "hover_Cd": "coeficiente de descarga de un agujero",
+        "hover_d": "diámetro de un agujero",
+        "hover_ps": "presión en la caja de aire",
+        "hover_rho": "densidad del aire",
+        "hover_r": "distancia al centro",
+        "hover_mu": "viscosidad del aire",
+        "hover_h": "altura de la rendija",
+        "hover_R": "radio del disco",
+        "hover_V": "velocidad del aire en el borde",
+        "hover_d0": "distancia hasta pararse",
+        "hover_v": "velocidad del disco",
+        "hover_muk": "coeficiente de rozamiento cinético",
+        "hover_t": "tiempo",
+        "hover_A": "superficie del disco",
+        "hover_cd": "coeficiente de arrastre del borde",
+        "hover_D": "diámetro del disco",
+        "hover_H": "grosor del disco",
+        "hover_x": "deslizamiento entero"
+      }
+    }
+  }
+}

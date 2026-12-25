@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "lung": {
+      "at": {
+        "tube": "La trachée se divise en deux branches, chaque branche encore en deux, 23 fois en moyenne. À la fin, l’air se trouve dans des centaines de millions d’alvéoles, et derrière leur paroi coule le sang. Ewald Weibel a chiffré cette paroi à 130 m² : un demi-court de tennis, couloirs de double compris.",
+        "play": "Ici, c’est vous qui divisez le tube. À côté se trouve un court de tennis, et dessus est étalée en couleur la paroi que touche l’air des bouts. Combien de divisions faut-il pour qu’on en voie beaucoup ? Et pourquoi la poitrine n’est-elle pas trop petite pour autant ?"
+      },
+      "view_scene": "Un tube qui se divise encore et encore, et un court de tennis où est étalée la paroi de ses bouts",
+      "view_chart": "La vitesse de l’air à chaque division, dans le modèle et dans la table de Weibel",
+      "view_trick": "La paroi et le contenu de tous les tubes après chaque division, comparés à la trachée",
+      "scene": {
+        "measured": "mesuré",
+        "divisions": "Divisions : {{depth}}",
+        "drawn": "dessinées : {{drawn}} divisions sur {{depth}}"
+      },
+      "chart": {
+        "axis_speed": "Vitesse de l’air (mm/s)",
+        "axis_z": "Division (0 : trachée)",
+        "caption": "La vitesse de l’air à chaque division. Ligne : votre arbre ; points : la table de Weibel ; teinté : là où, dans votre arbre, l’oxygène avance plus vite de lui-même qu’avec l’air."
+      },
+      "trick": {
+        "axis": "fois autant que la trachée",
+        "caption": "La paroi (trait plein) et le contenu (tirets) de tous les tubes ensemble, comparés à la trachée seule, avec votre rapport des largeurs. À 0,794, chaque division ajoute le même contenu, mais toujours plus de paroi ; à 0,85, le contenu croît lui aussi de plus en plus vite."
+      },
+      "play": {
+        "title": "Diviser, encore et encore",
+        "hint": "Divisez le tube pas à pas, ou 23 fois d’un coup. Coupez ensuite les bouts en alvéoles, et réglez à quelle allure les tubes se rétrécissent.",
+        "divide": "Diviser une fois",
+        "all": "Jusqu’à 23",
+        "ends": "Bouts",
+        "ends_smooth": "une sphère",
+        "ends_alveoli": "57 alvéoles",
+        "shrink": "Largeur par rapport au tube précédent",
+        "shrink_hint": "La largeur d’un tube comparée à celle du tube dont il part. Les repères : 0,794, le rapport le moins coûteux, et 0,85, celui qu’a donné une analyse ultérieure des données de Weibel.",
+        "flow": "Air dans la trachée",
+        "flow_hint": "Le repère : 250 mL/s, un demi-litre en deux secondes, une inspiration au repos.",
+        "caption": "À gauche le tube, dessiné jusqu’à la neuvième division, la trachée raccourcie ; aux bouts, en sphères, les deux litres d’air des alvéoles, trop petites pour être dessinées. À droite un court de tennis et, en couleur, la paroi de tous les bouts. La surface mesurée va jusqu’au filet.",
+        "surface": "Paroi aux bouts",
+        "piece": "Largeur d’une sphère",
+        "last": "Largeur du dernier tube",
+        "tubes": "Air dans tous les tubes",
+        "walls": "Paroi de tous les tubes",
+        "cost": "Surcoût par division",
+        "cost_note": "par rapport au moins coûteux",
+        "speed": "Air dans le dernier tube",
+        "speed_note": "dans la table de Weibel, {{table}} mm/s",
+        "peclet": "Nombre de Péclet à cet endroit",
+        "peclet_note": "en dessous de 1, l’oxygène est plus rapide de lui-même",
+        "status": {
+          "smooth": "Divisions : {{depth}}, bouts : {{ends}}. L’air y touche {{area}} m² de paroi, {{share}} % d’un court de tennis.",
+          "alveoli": "Divisions : {{depth}}, bouts : {{ends}}, avec {{each}} alvéoles à chacun. L’air qu’elles contiennent touche {{area}} m² de paroi, {{share}} % d’un court de tennis.",
+          "too_wide": "Des tubes aussi larges contiennent à eux seuls {{tubes}} L. Avec les {{sacs}} L des alvéoles, c’est plus que les {{lung}} L d’un poumon rempli à 60 %.",
+          "spreads": "À partir de la division {{turn}}, l’oxygène de ce modèle avance plus vite de lui-même qu’avec l’air.",
+          "carried": "Jusque dans les derniers tubes, l’oxygène avance plus vite avec l’air que de lui-même."
+        }
+      },
+      "model": {
+        "intro": "L’oxygène passe dans le sang là où l’air touche une paroi derrière laquelle coule du sang. C’est donc la surface qui compte, et on gagne de la surface en coupant le même espace en morceaux plus petits. Le modèle prend chaque morceau pour une sphère.",
+        "balls": "La paroi de N sphères égales qui contiennent ensemble le volume V. À volume égal, elle croît comme la racine cubique de leur nombre : huit fois plus de sphères, deux fois plus de paroi.",
+        "balls_numbers": "Ochs et d’autres ont compté en 2004, dans six poumons, 480 millions d’alvéoles en moyenne (de 274 à 790 millions), chacune de 4,2 millions de micromètres cubes en moyenne : 2,0 L en tout. En une seule sphère, cet air aurait 0,077 m² de paroi. En 8,4 millions de sphères, une à chaque bout, il en a 15,7 m² ; en 480 millions, 57 à chaque bout, 60,4 m². Chacune est alors large de 0,2 mm.",
+        "measured": "Weibel donne 130 ± 12 m², plus du double ; Wikipédia dit 70 à 80. Le modèle est en dessous. Il calcule avec des sphères lisses et fermées ; les vraies alvéoles sont des creux ouverts vers le conduit. D’où vient la différence, le modèle ne le dit pas.",
+        "tubes_intro": "L’arbre mène jusqu’aux bouts. La trachée est large de 1,8 cm et longue de 12 cm. Le modèle prend tous les autres tubes trois fois plus longs que larges, ce qui vaut à peu près pour les bronches moyennes.",
+        "tubes": "Nombre, largeur et longueur des tubes après z divisions ; chacun est h fois aussi large que le précédent. Le modèle de Weibel de 1963 est tout aussi régulier. Les vrais poumons se divisent inégalement, en une branche plus large et une plus étroite.",
+        "cost_intro": "À quelle allure les tubes doivent-ils se rétrécir ? Un tube étroit coûte de l’effort quand on respire. Un tube large coûte de la place, et l’air qu’il contient n’arrive pas jusqu’au sang. Hess et Murray ont cherché en 1914 et en 1926, pour les vaisseaux sanguins, la largeur à laquelle les deux ensemble coûtent le moins.",
+        "cost": "Ce que coûte un mètre de tube : à gauche, y pousser l’air (loi de Hagen-Poiseuille) ; à droite, entretenir autant de place. C’est minimal quand le débit Q croît comme le cube du rayon.",
+        "half": "Si un tel tube se divise en deux tubes égaux, chacun porte la moitié du débit. Les cubes des deux nouveaux rayons font ensemble celui de l’ancien.",
+        "cost_numbers": "Weibel et Gomez ont trouvé en 1962, sur un moulage des bronches, justement ce rapport en moyenne : 0,79. Une analyse ultérieure des mêmes données a donné environ 0,85 : les tubes fins sont un peu plus larges que les moins coûteux. Dans le modèle, cela ne coûte que 1,8 % de plus par division. Weibel cite une interprétation : une marge de sécurité pour le cas où les tubes fins se resserrent. Mais 23 fois de suite, dans le modèle, le compte n’y est plus : à 0,85, l’arbre contient 8,3 L, plus qu’un poumon rempli à fond.",
+        "speed_intro": "Et comment l’oxygène y arrive-t-il ? Par tous les tubes d’une division ensemble passe la même quantité d’air. Là où leurs sections réunies sont plus grandes, l’air ralentit. De plus, l’oxygène se répand aussi de lui-même dans l’air, par diffusion.",
+        "speed": "La vitesse de l’air à la division z et le nombre de Péclet : le temps que met l’oxygène à traverser un tube de lui-même, divisé par le temps que met l’air à le parcourir. En dessous de 1, il est plus rapide de lui-même.",
+        "speed_numbers": "Au repos, il entre environ 250 mL/s, un demi-litre en deux secondes. Dans la trachée, cela fait 98 cm/s ; au bout de l’arbre le moins coûteux, 4,8 mm/s. D’après la table de Weibel, ce n’est là que 0,2 mm/s : à partir de la division 16, les vrais tubes ne se rétrécissent presque plus, 0,6 puis à la fin 0,4 mm, et leurs sections font à la fin 1,2 m² ensemble, contre 2,5 cm² pour la trachée. Dans les deux, l’oxygène est plus rapide de lui-même à partir de la division 17. Que deux arbres si différents donnent le même nombre est un hasard : à 0,85, ce serait la division 15."
+      },
+      "computed": {
+        "system": "Aucune équation différentielle ne tourne ici. Le modèle parcourt 24 étages, la trachée et 23 divisions, et additionne leurs parois et leur contenu. À partir de la première division, deux rapports suffisent :",
+        "ratio": "D’une division à la suivante, la paroi de tous les tubes est multipliée par 2h² et leur contenu par 2h³. Si h est la racine cubique de ½, le second vaut exactement 1 : chaque division contient autant d’air, 13,7 mL, mais a 1,26 fois la paroi de la précédente.",
+        "table": "Les points de l’image de la vitesse sont la table de Weibel de 1963, calculée avec le même débit. Elle compte 298 millions d’alvéoles sur les sept dernières divisions ; Weibel arrivait alors à environ 300 millions, des comptages ultérieurs à davantage.",
+        "sources": "Le livre de Weibel de 1963 et les travaux de Murray et de Hess n’ont pas été lus pour cette page : la table vient de deux travaux plus récents qui la reproduisent, la loi du regard en arrière de Weibel en 2009 et de Wikipédia.",
+        "left_out": "Laissé de côté : que les vraies branches se divisent inégalement ; que les alvéoles ne pendent pas comme des raisins au dernier bout, mais tapissent les parois des huit ou neuf dernières divisions ; que les premières branches sont plus courtes qu’ici, si bien que la trachée et les 14 premières divisions contiennent 223 mL dans le modèle et 121 dans la table de Weibel ; l’inspiration et l’expiration ; le film qui garde les alvéoles ouvertes ; le sang. La page n’est pas un conseil médical."
+      },
+      "sweet": {
+        "trick": "Qui divise plus finement le même espace gagne de la paroi sans avoir besoin de plus de place. Toutes les trois divisions, il y a huit fois plus de bouts et deux fois plus de paroi, et l’air qu’ils contiennent est toujours le même. L’arbre qui y mène reste petit lui aussi si chaque tube est un peu moins de 0,8 fois aussi large que le précédent : chaque division ne contient alors qu’autant d’air que la dernière, mais a plus de paroi.",
+        "numbers": "Après 23 divisions, tous les tubes de l’arbre le moins coûteux contiennent ensemble 0,35 L, 11 fois autant que la trachée seule. Leur paroi est 442 fois plus grande, 3,0 m². L’essentiel vient des alvéoles : 2,0 L d’air en 480 millions de sphères touchent 60,4 m² de paroi, 783 fois autant que dans une seule sphère. 783 est la racine cubique de 480 millions."
+      },
+      "symbols": {
+        "S": "paroi de toutes les sphères ensemble",
+        "N": "nombre de sphères",
+        "d": "diamètre d’une sphère",
+        "V": "air dans toutes les sphères ensemble",
+        "z": "combien de fois le tube s’est divisé",
+        "nz": "nombre de tubes après z divisions",
+        "dz": "largeur d’un tube ; d₀ est celle de la trachée, 1,8 cm",
+        "h": "largeur d’un tube par rapport au précédent",
+        "lz": "longueur d’un tube",
+        "P": "ce que coûte un mètre de tube, en puissance",
+        "Q": "air qui passe chaque seconde",
+        "r": "rayon du tube",
+        "a": "viscosité de l’air, fois 8/π",
+        "b": "coût de la place, fois π",
+        "uz": "vitesse de l’air",
+        "Pe": "nombre de Péclet",
+        "D": "coefficient de diffusion de l’oxygène dans l’air, 0,21",
+        "Sz": "paroi de tous les tubes de la division z",
+        "Vz": "contenu de tous les tubes de la division z"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lung": {
+          "cheapest": {
+            "title": "Le moins coûteux est 0,794",
+            "setting": "L’arbre au rapport 0,794, 23 divisions, une sphère à chaque bout.",
+            "reads": "Weibel, 2009 : de division en division, les tubes se rétrécissaient d’un facteur à peu près constant, en moyenne la racine cubique de ½, 0,79. Wikipédia, loi de Murray : il faut le moins d’énergie quand le débit croît comme le cube du rayon.",
+            "why": "Vérifie où le surcoût disparaît. À la main : la racine cubique de ½ est 0,7937. La page cherche le minimum par essais et trouve la même chose ; déplacez le rapport, et 0 % augmente."
+          },
+          "ends": {
+            "title": "Huit millions de bouts",
+            "setting": "23 divisions, une sphère à chaque bout.",
+            "reads": "Weibel, 2009 : l’arbre humain a en moyenne 23 divisions en deux branches. Sa table indique 8 388 608 tubes à la dernière.",
+            "why": "Vérifie le compte : doublé 23 fois, 2 puissance 23 = 8 388 608. Exact."
+          },
+          "speed": {
+            "title": "L’air devient lent : 8 mm/s",
+            "setting": "17 divisions, 250 mL/s dans la trachée ; la valeur est sous « Air dans le dernier tube », pour la table de Weibel.",
+            "reads": "Schmidt et d’autres, 2022 : dans la table de Weibel, la division 17 a 131 072 tubes larges de 0,0543 cm ; à 250 mL/s dans la trachée, l’air y va à 0,80 cm/s.",
+            "why": "Vérifie la section de tous les tubes ensemble et la table de la page, qui donne 8,24 mm/s, 3,0 % de plus. La colonne de la source est arrondie à un chiffre, une demi-unité en est donc permise."
+          },
+          "balls": {
+            "title": "480 millions de sphères : 60 m²",
+            "setting": "23 divisions, 57 alvéoles à chaque bout.",
+            "reads": "Ochs et d’autres, 2004 : 480 millions d’alvéoles en moyenne, chacune de 4,2 millions de µm³ en moyenne. Weibel, 2009 : la surface est de 130 ± 12 m².",
+            "why": "Vérifie la surface de la page contre celle faite à la main : une sphère de 4,2 millions de µm³ est large de 200 µm, et 480 millions d’entre elles ont 60,4 m². On a mesuré plus du double. Exact aux arrondis près.",
+            "step": "Aucune source ne calcule avec des sphères. Du volume v suit le diamètre d = (6v/π)^(1/3), et la paroi d’une sphère est π·d². Les vraies alvéoles sont ouvertes ; pour elles, la somme n’est une limite ni inférieure ni supérieure."
+          },
+          "wide": {
+            "title": "À 0,85, l’arbre ne tient pas",
+            "setting": "Rapport des largeurs 0,85, 23 divisions, une sphère à chaque bout.",
+            "reads": "Sapoval et Filoche, 2013 : le volume d’un arbre est la somme sur toutes les divisions, 2^p fois les cubes des facteurs ; les bronches moyennes sont environ trois fois plus longues que larges. Florens et d’autres, 2011 : la trachée est large de 1,8 cm et longue de 12 cm. Weibel, 2009 : le poumon contenait 4,34 L lors de la mesure, 60 % de sa capacité.",
+            "why": "Vérifie la somme sur tous les tubes : 8,32 L, presque deux fois le poumon lors de la mesure. Exact aux arrondis près.",
+            "step": "La source prend tous les tubes de même forme. Ici, la trachée est plus longue que trois fois sa largeur ; elle est donc seule devant la somme, et W est le volume d’un tube large de 1,8 cm et long de 5,4 cm."
+          },
+          "spreading": {
+            "title": "À partir d’ici, l’oxygène est plus rapide",
+            "setting": "L’arbre à 0,794 après 17 divisions, 250 mL/s dans la trachée.",
+            "reads": "Haut et d’autres, 2023 : Pe = l·u/D compare l’écoulement à la diffusion ; d’une division à la suivante, il est divisé par 2h. Wikipédia : l’oxygène dans l’air à 25 °C a le coefficient de diffusion 0,21 cm²/s.",
+            "why": "Vérifie ensemble la vitesse, la longueur et le passage de l’une à l’autre : calculé depuis les deux premières branches, Pe vaut 0,98 après 17 divisions, juste en dessous de 1. Exact aux arrondis près."
+          }
+        }
+      },
+      "symbols": {
+        "lung_h": "largeur d’un tube par rapport au précédent",
+        "lung_n": "nombre de tubes",
+        "lung_u": "vitesse de l’air",
+        "lung_Q": "air dans tous les tubes ensemble",
+        "lung_d": "largeur d’un tube",
+        "lung_S": "paroi de toutes les alvéoles, prises pour des sphères",
+        "lung_N": "nombre d’alvéoles",
+        "lung_v": "taille d’une alvéole",
+        "lung_V": "contenu de tous les tubes",
+        "lung_V0": "contenu de la trachée",
+        "lung_W": "contenu d’un tube large de 1,8 cm et long de 5,4 cm",
+        "lung_z": "division",
+        "lung_Pe": "nombre de Péclet après autant de divisions",
+        "lung_l": "longueur d’une des deux premières branches",
+        "lung_D": "coefficient de diffusion de l’oxygène dans l’air"
+      }
+    }
+  }
+}

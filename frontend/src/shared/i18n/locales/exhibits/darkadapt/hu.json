@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "darkadapt": {
+      "at": {
+        "dark": "Kialszik a fény, és Ön szinte semmit sem lát. Egy falon hat macska ül, mindegyik tizedannyira fényes, mint az előző. Percről percre feltűnik egy újabb, a későbbiek már csak szürkén.",
+        "lamp": "Aztán valaki felkapcsol egy lámpát, csak egy percre. Utána megint hiányoznak macskák, és a várakozás elölről kezdődik. Hogy meddig tart, az a lámpa fényességétől és színétől függ."
+      },
+      "view_scene": "Hat macska egy falon éjjel, és hogy a szem melyiket látja",
+      "view_chart": "Mennyi fény kell a szemnek, percről percre",
+      "view_trick": "A festék visszatér, az érzékenység lemarad",
+      "play": {
+        "title": "Várja meg a macskákat",
+        "hint": "Hagyja múlni az éjszakát: egy másodperc két percet mutat. Kapcsolja fel a lámpát, amikor akarja, és váltson színt.",
+        "lamp": "Lámpa",
+        "lamp_white": "Fehér",
+        "lamp_red": "Vörös",
+        "lamp_none": "Nincs",
+        "lamp_now": "Lámpa most",
+        "minute": "Az éjszaka perce",
+        "minute_hint": "A fény kialvása óta eltelt percek. Húzáskor az éjszaka megáll.",
+        "luminance": "Milyen fényes a lámpa",
+        "luminance_hint": "A nézett felület fénysűrűsége, ahogy a nappali szem értékeli; a vörös és a fehér így a csapoknak egyformán fényes. A fény 3 mm széles pupillán át jut be.",
+        "seconds": "Meddig világít",
+        "seconds_hint": "Ennyi ideig néz a lámpába. Minél tovább, annál több festék fakul ki.",
+        "lamp_min": "Mikor gyullad fel",
+        "lamp_min_hint": "Az éjszakának az a perce, amikor a lámpa felgyullad. A lámpa gombja a mutatott percre állítja.",
+        "bleached": "Kezdetben kifakult",
+        "bleached_hint": "A pálcikák és csapok festékének mekkora részét fakította ki a fény az éjszaka előtt. A 98 % szinte minden, mint nagyon erős fény után Lamb és Pugh mérésében.",
+        "caption": "Azok a macskák láthatók, amelyeket a modell szeme éppen felismer: színesen, ahol a csapok elegendők, szürkén, ahol csak a pálcikák látnak. Maga a kép nem olyan sötét, mint a macskák.",
+        "need": "Szükséges fény",
+        "need_note": "a teljesen alkalmazkodott szemhez képest",
+        "need_lit": "égő lámpánál nincs kiszámítva",
+        "pigment": "A pálcikák kész festéke",
+        "takeover": "A pálcikák átveszik ennyi idő után",
+        "all_cats": "Mind a hat macska ennyi idő után",
+        "undisturbed": "lámpa nélkül",
+        "white_back": "A fehér lámpa ára",
+        "red_back": "A vörös lámpa ára",
+        "back": "amíg mind a hat visszatér",
+        "rod_td": "A lámpa fénye a pálcikáknak",
+        "lost": "Hiányzó festék a lámpa után",
+        "lost_note": "a pálcikákban",
+        "status": {
+          "lit": "{{min}}. perc: a lámpa ég. Hogy mellette mi látszik még, azt a modell nem számítja ki; ezért hiányoznak a macskák a képről.",
+          "cones": "{{min}}. perc: még a csapok látnak. Látható macskák: {{seen}} a {{all}} közül, mind színesben.",
+          "rods": "{{min}}. perc: most a pálcikák többet látnak, mint a csapok. Látható macskák: {{seen}} a {{all}} közül, színesben: {{coloured}}."
+        }
+      },
+      "scene": {
+        "minute": "{{min}}. perc",
+        "brightness": "Az egyes macskák fényessége, cd/m²",
+        "lamp": "Ég a lámpa",
+        "rods": "A pálcikák látnak",
+        "cones": "A csapok látnak"
+      },
+      "chart": {
+        "caption": "Hányszor több fény kell a szemnek, mint a legjobb állapotában (vastag, minden vonal az alatta lévő tízszerese), mennyi kellene a csapoknak egyedül (szaggatott), és a lámpa (sáv). A pont a mutatott perc.",
+        "minutes": "Percek a sötétben",
+        "light": "Szükséges fény (× a legkevesebb)"
+      },
+      "trick": {
+        "caption": "A pálcikák festéke visszatér (folytonos vonal, a semmitől a teljesig), és a még szükséges fény csökken (szaggatott, tízes lépésekben). A jelnél, 15,9 perc után, a festék századrésze még hiányzik.",
+        "pigment": "{{pct}} % visszatért",
+        "light": "még {{n}}× annyi fény"
+      },
+      "model": {
+        "intro": "A retinában kétféle látósejt van: csapok a nappalhoz és a színekhez, pálcikák az éjszakához. Mindkettő festékkel fogja fel a fényt, a pálcikákban ennek neve rodopszin vagy látóbíbor. A fény kifakítja: az opszin nevű fehérje marad vissza, amelynek hiányzik egy része, a 11-cisz-retinál. A festék csak akkor áll helyre, ha ez a rész újra megérkezett.",
+        "pigment": "Hogyan változik a kifakult O hányad: a lámpa kifakítja, ami még megvan, az utánpótlás helyreállítja. Amíg sok hiányzik, szinte egyenletesen halad; amikor már kevés hiányzik, O-val arányosan lassul.",
+        "rates": "A pálcikáknál v = 0,094 percenként és K = 0,17 (Lamb és Pugh 2006), a csapoknál körülbelül 0,5 percenként és 0,2 (Mahroo és Lamb 2004): jó ötször gyorsabban állnak helyre. Q a pálcikáknál 10⁷ szkotopikus trolandmásodperc, a csapoknál 1,4 millió.",
+        "threshold_intro": "Az opszin nem egyszerűen hiányzó festék. Lamb és Pugh szerint gyenge állandó fényként hat, amelyet csak maga a sejt lát: minden halványnak ettől a belső fénytől kell elütnie. T megmondja, hányszor több fény kell a szemnek, mint a legjobb állapotában, körülbelül 10⁻⁵ cd/m²-nél.",
+        "rods": "A pálcikák küszöbe. A k tényezőt úgy választottuk, hogy egyötöd opszin 3,5 nagyságrenddel emelje, ahogy Lamb és Pugh egy személynél leolvasta.",
+        "cones": "A csapok küszöbe. Sosem kerülnek a legjobb pálcikák 5000-szerese alá. Hogy az opszinjukkal arányosan nő, ennek az oldalnak a feltevése; teljes kifakulás után 100 000-szeresen áll, ahogy mérték.",
+        "takeover": "Az lát, amelyiknek kevesebb fény kell. Szinte teljes kifakulás után ez 7,5 percig a csapoké, aztán a pálcikáké. A csapok legalacsonyabb küszöbe fölött az itt használt mérésekben a csapok elfedik a pálcikákat, ott a modell nem számol velük. A két legfényesebb macska a csapok küszöbe fölött van, és színes marad; a másik négyet csak a pálcikák találják meg: éjjel szürkék.",
+        "lamp_intro": "Miért számít a lámpa színe: a pálcikák a kékeszöld fényt látják a legjobban, a mélyvöröset szinte egyáltalán nem. Amit alig látnak, az alig is fakítja ki őket.",
+        "lamp": "A lámpa fénye a retinán, a pálcikák látása szerint súlyozva: fénysűrűség szorozva a pupilla területével és az R aránnyal. Ez a fehér izzólámpafényre (w) 1,41, a 650 nm-es vörös fényre (r) 0,0157.",
+        "lamp_numbers": "Egy perc egy 100 cd/m²-es fehér felület előtt a rodopszin 0,44 %-át fakítja ki. Ez elég ahhoz, hogy a két leghalványabb macska 6,6 percre eltűnjön. Az ugyanolyan fényes vörös 90-szer kevesebb fényt ad a pálcikáknak, és a modellben mind a hat látható marad. 10 000 cd/m²-nél a fehér 17,3 percbe kerül, de a vörös is 6,8-ba: a vörös kíméli a pálcikákat, de nem hatástalan.",
+        "doubt": "Mennyire pontos ez? A görbéket kevés emberen mérték, és a források nem egyeznek. A pálcikák a Webvision szerint 5–8 perc után veszik át, Lamb és Pugh kísérleti személyénél körülbelül 10 után. A Webvision azt írja, hogy a rodopszin egy százalékának kifakulása tízszeresére emeli a küszöböt; a Lamb és Pugh nyomán készült modell 214-szerest ad.",
+        "to_pupil": "A pupilla is kitágul a sötétben, de ez csak kis része a dolognak:",
+        "to_afterimage": "Egy másik nyom, amelyet a fény a szemben hagy:"
+      },
+      "computed": {
+        "dark": "Sötétben a lámpa tagja kiesik, és az egyenlet megoldható az időre. Innen származik az oldal minden időadata: a pálcikákra váltás, az egyes macskák feltűnése, egy lámpa ára.",
+        "time": "Mennyi idő alatt marad az O₀ kezdeti hányadból csak O: egy egyenletes és egy logaritmikus rész, amely a végén túlsúlyba kerül.",
+        "solved": "Fordítva, az időtől a hányadhoz, a Lambert-féle W függvény kell; az oldal Newton-módszerrel találja meg. Amíg a lámpa ég, az egyenletet a klasszikus Runge–Kutta-módszer számolja legfeljebb egy másodperces lépésekben.",
+        "left_out": "Kimaradt: a lámpa utáni idő, amíg az ember káprázik, akkor is, ha alig fakul ki festék; a pupilla, amely kitágul; a rodopszin és az opszin közötti lépések; az éjszakai ég derengése, amely előtt valójában látunk; a látott dolog helye, mérete és ideje, hiszen a tekintet közepén nincsenek pálcikák; az életkor és a betegségek. Minden macska olyan színű, hogy a csapok és a pálcikák egyformán fényesnek találják."
+      },
+      "sweet": {
+        "trick": "A trükk a várakozás az utolsó maradékra. 15,9 perc után a festék 99 %-a visszatért, a pálcikáknak mégis 214-szer annyi fény kell, mint a legjobb állapotukban; 99,9 %-nál, 19,5 perc után, még mindig 27-szer annyi. A kevés maradék opszin ugyanis fényt hazudik a sejtnek. Egy idő után tehát azért látunk többet, mert ez a hamis fény kialszik.",
+        "red": "Ezért használ vörös fényt, aki meg akarja őrizni éjszakai látását: a csapok olvasnak mellette, a pálcikák alig veszik észre. Wilhelm Trendelenburg 1916-ban vörös szemüveget talált fel erre; orvosok viselték, mielőtt sötét szobában röntgenképet néztek a világító ernyőn."
+      },
+      "symbols": {
+        "O": "a festék kifakult hányada, opszinként",
+        "t": "a sötétben töltött idő",
+        "I": "a lámpa fénye a retinán",
+        "Q": "fénymennyiség, amely 37 % híján mindent kifakít",
+        "v": "a visszatérés üteme, ha minden kifakult",
+        "K": "az az opszinhányad, amely alatt a visszatérés jóval lassabb",
+        "Ts": "a pálcikák küszöbe a legjobb többszöröseként",
+        "Tz": "a csapok küszöbe, ugyanabban az egységben",
+        "R": "mennyit ér a fény a pálcikáknak a csapokhoz képest",
+        "L": "a lámpa fénysűrűsége",
+        "d": "a pupilla szélessége",
+        "k": "mennyire számít az opszin fénynek",
+        "Oz": "a kifakult hányad a csapokban",
+        "O0": "a kifakult hányad kezdetben"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "darkadapt_O": "a festék kifakult hányada, opszinként",
+        "darkadapt_t": "a sötétben töltött idő",
+        "darkadapt_I": "a lámpa fénye a retinán",
+        "darkadapt_Q": "fénymennyiség, amely 37 % híján mindent kifakít",
+        "darkadapt_v": "a visszatérés üteme, ha minden kifakult",
+        "darkadapt_K": "az az opszinhányad, amely alatt a visszatérés jóval lassabb",
+        "darkadapt_Ts": "a pálcikák küszöbe a legjobb többszöröseként",
+        "darkadapt_Tz": "a csapok küszöbe, ugyanabban az egységben",
+        "darkadapt_R": "mennyit ér a fény a pálcikáknak a csapokhoz képest",
+        "darkadapt_L": "a lámpa fénysűrűsége",
+        "darkadapt_d": "a pupilla szélessége",
+        "darkadapt_s": "a küszöb csökkenése, nagyságrend percenként",
+        "darkadapt_T": "a szem küszöbe a legjobb többszöröseként",
+        "darkadapt_L6": "a leghalványabb macska fényessége",
+        "darkadapt_L0": "a leghalványabb, amit a szem a legjobb állapotában lát",
+        "darkadapt_H": "a villanás fénymennyisége a pálcikáknak"
+      },
+      "cases": {
+        "darkadapt": {
+          "slope": {
+            "title": "A küszöb percenként 0,24 nagyságrendet csökken",
+            "setting": "Az oldal éjszakája lámpa nélkül, a 14. perctől a 20.-ig.",
+            "reads": "Lamb és Pugh ábráján az egyenesek percenként 0,24 nagyságrendet esnek, egészséges fiatal felnőtteknél láthatóan általánosan.",
+            "why": "A pálcikák ütemét ellenőrzi ott, ahol az oldal görbéje a legegyenesebb: átlagosan 0,2393, 0,3 % eltérés."
+          },
+          "takeover": {
+            "title": "A pálcikák 5–8 perc után veszik át",
+            "setting": "Az oldal éjszakája lámpa nélkül, 7,5. perc.",
+            "reads": "5–8 perc után egy második látási mechanizmus lép működésbe, és a küszöb ismét gyorsan csökken.",
+            "why": "A váltást ellenőrzi: 7,5 perc, a középértékkel, 6,5-tel összevetve, a forrás tartományán belül. Lamb és Pugh kísérleti személyének körülbelül 10 perc kellett."
+          },
+          "all_six": {
+            "title": "Teljes alkalmazkodás 20–30 perc után",
+            "setting": "Az oldal éjszakája lámpa nélkül, 24. perc.",
+            "reads": "A szemnek körülbelül 20–30 perc kell, hogy erős napfényből teljesen alkalmazkodjon a teljes sötétséghez.",
+            "why": "Az időtartamot ellenőrzi. Teljes alkalmazkodásnak itt az számít, amikor a hatodik macska feltűnik, a legjobb küszöb háromszorosánál: 23,9 perc után, a 25-ös középértékkel összevetve."
+          },
+          "fifth": {
+            "title": "Egyötöd opszin 9,76 perc után",
+            "setting": "Kezdetben minden kifakult, nincs lámpa, 9,76. perc.",
+            "reads": "A maradék opszinhányad az idő Lambert-féle W függvényét követi, v = 0,094 percenként és K = 0,17 értékkel.",
+            "why": "Azt ellenőrzi, hogyan oldja meg az oldal a W függvényt: a kézzel számolt időpontban pontosan egyötödnek kell maradnia.",
+            "step": "y = W(x)-ből következik, hogy y + ln y = ln x. y = O/K és B = 1 mellett ebből (1 − O) + K·ln(1/O) = (1 + K)·v·t lesz, O = 0,2-re pedig t = 9,76 perc."
+          },
+          "flash": {
+            "title": "Egy villanás 0,5 %-ot fakít ki",
+            "setting": "30 perc sötétség után öt másodperc 1005,7 cd/m²-es fehér fény: összesen 10^4,7 szkotopikus trolandmásodperc.",
+            "reads": "A becslés szerint a 10^4,7 és 10^7,6 közötti szkotopikus trolandmásodperc a rodopszin 0,5–98 %-át fakította ki.",
+            "why": "Azt ellenőrzi, mennyit fakít ki az oldal lámpája: 0,5 % helyett 0,487 %, mert az öt másodperc alatt kevés már vissza is tér. Q értékét ugyanebből az ábrából választottuk, így ez főleg a számítást ellenőrzi."
+          },
+          "red_lamp": {
+            "title": "A vörös 11,1 trolandot ad a pálcikáknak",
+            "setting": "Az oldal vörös lámpája, 100 cd/m² egy 3 mm széles pupillán át.",
+            "reads": "650 nm-en egy watt fény a csapoknak 73,081 lument, a pálcikáknak 1,151-et ér. A troland fénysűrűség szorozva a pupilla területével.",
+            "why": "Azt ellenőrzi, hogyan értékeli az oldal a színt. Kézzel: 100 · 7,07 mm² · 0,01575 = 11,13.",
+            "step": "Egyik forrás sem adja meg magát a számot. Ugyanaz a fényteljesítmény fotopikus trolandonként R = 1,151/73,081 szkotopikust ad; a lámpa 100 · π · 3²/4 = 707 fotopikusat ad."
+          }
+        }
+      }
+    }
+  }
+}

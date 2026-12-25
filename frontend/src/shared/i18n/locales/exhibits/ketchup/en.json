@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "ketchup": {
+      "at": {
+        "tube": "A clear tube, open at the top, filled with 12 cm of ketchup. You hold it mouth down and open it: nothing comes. You give the tube a jolt, and now the ketchup runs out, even long after the jolt is over.",
+        "bottle": "It is the same ketchup in the same tube with the same weight, once solid, once liquid. A real bottle is more than this tube: for every blob that comes out of it, air has to get in as well."
+      },
+      "view_scene": "The tube of ketchup over a plate, beside it the pull at the wall",
+      "view_chart": "How fast the ketchup flows in tubes of every width",
+      "view_push": "Ketchup and syrup when pushed harder",
+      "scene": {
+        "heading": "Pull at the wall",
+        "start": "starts at",
+        "keep": "goes on from",
+        "weight": "weight",
+        "jolted": "with jolt"
+      },
+      "play": {
+        "title": "Open, wait, jolt",
+        "hint": "Open the mouth, give the tube a jolt, or change the tube and the ketchup. Every change refills the tube.",
+        "open": "Open",
+        "refill": "Refill",
+        "jolt": "Jolt",
+        "caption": "On the left the tube cut open, the arrow stands for the jolt; pale the core, which slides as one piece. Under the plate the time, in brackets how many times faster it is shown. On the right the pull at the wall: filled the weight, dashed with the jolt. What moves during the jolt itself is not drawn.",
+        "after": "after {{time}}",
+        "diameter": "Tube width",
+        "diameter_hint": "The inner diameter. The wider the tube, the more weight comes on every bit of wall. At 28 mm the range ends in which the ketchup was measured.",
+        "tilt": "Tilt",
+        "tilt_hint": "0° is a tube lying flat, 90° the mouth straight down.",
+        "jolt_size": "Strength of the jolt",
+        "jolt_size_hint": "In multiples of the Earth's gravity g: 1 g pushes the ketchup as hard as its own weight, along the tube.",
+        "wait": "Rest since shaking",
+        "wait_hint": "How long the ketchup stood before it was turned over. How quickly it sets again is assumed: with a time constant of 1 minute.",
+        "rest": "Strength at rest",
+        "rest_hint": "What pull fully rested ketchup stands. 20 kinds off the shelf, measured at 23 and 45 °C, lay between 25 and 65 Pa, 45 Pa on average.",
+        "weight": "Pull of the weight",
+        "needs": "Needed to start",
+        "least": "Smallest jolt that frees it",
+        "speed": "Speed once it flows",
+        "wall": "Shear rate at the wall",
+        "core": "Core in one piece",
+        "widest": "Widest tube that holds",
+        "steepest": "Holds up to a tilt of",
+        "lasts": "Comes by itself after shaking for",
+        "every_width": "every tube holds",
+        "every_tilt": "at every tilt",
+        "always": "always",
+        "status": {
+          "closed": "The mouth is closed. The weight pulls at the wall with {{weight}} Pa; to set the ketchup flowing it takes {{start}} Pa.",
+          "holds": "Open, and nothing comes: the weight pulls with {{weight}} Pa, it would take {{start}} Pa.",
+          "weak": "The jolt brings the pull only to {{jolted}} Pa, it would take {{start}} Pa: the ketchup stays.",
+          "stops": "The jolt frees the ketchup, but the weight alone, {{weight}} Pa, does not keep it flowing: with the jolt it is over again.",
+          "loose": "The jolt, {{jolted}} Pa, has loosened the ketchup, and now its weight is enough.",
+          "comes": "The ketchup comes by itself: its weight pulls with {{weight}} Pa, {{start}} Pa are needed.",
+          "speed": "In the model it runs at {{speed}} mm/s, and after {{time}} the tube is empty.",
+          "creeps": "But it only creeps: even after a day the tube would not be empty."
+        }
+      },
+      "chart": {
+        "caption": "How fast the ketchup flows at your tilt, by the tube's width: dashed only once it is loose, solid by itself. At the dotted limit it leaps, in the model, from standstill to that speed. The dot is your tube.",
+        "up": "mm/s, each step ten times",
+        "along": "tube width in mm"
+      },
+      "push": {
+        "caption": "The same tube, 14 mm wide, the ketchup already loose: under its single weight the ketchup and the imagined syrup flow equally fast. At twice the push the syrup is twice as fast, the ketchup 52 times.",
+        "up": "mm/s",
+        "along": "push in multiples of the weight",
+        "ketchup": "Ketchup",
+        "syrup": "Syrup"
+      },
+      "model": {
+        "intro": "Ketchup is a mash of fine tomato particles that touch each other and form a loose framework. Pull at it weakly, and the framework holds like a solid. Pull hard enough, and it gives way, and the ketchup flows. In the tube its whole weight hangs on the wall; there the pull is greatest, there it gives way first.",
+        "wall": "The pull at the wall: weight and jolt, spread over the wall. It grows with the tube's width; the ketchup's length plays no part.",
+        "numbers": "In the tube of 14 mm the weight pulls with 39.5 Pa. Rested ketchup stands 45 Pa here, so it stays. With a jolt of 1 g it is 79.0 Pa.",
+        "law": "Herschel and Bulkley's flow law for ketchup that already flows. Below τ₀ it stands still. Above it the resistance grows much more slowly than the speed, for n is small: the faster it is sheared, the thinner it is.",
+        "measured": "In 1988 Ha and Choi measured ketchup that they had freeze-dried and stirred up again, with 33 % solids at 30 °C: τ₀ = 8.544 Pa, K = 22.5047 Pa·sⁿ, n = 0.2131, up to a shear rate of 210 a second. The page reckons with these values once the ketchup flows. In the 14 mm tube its 39.5 Pa are then plenty: it runs at 3.4 mm/s.",
+        "two": "So it takes more to start flowing than to keep flowing. In Prague 20 ketchups off the shelf stood between 25 and 65 Pa at rest before they gave way. The framework breaks as it flows and grows together again as it stands; there, after a few minutes, the stiffness under small deformations was as before. This behaviour is called thixotropy.",
+        "back": "How much pull it takes once the ketchup has stood for t minutes. That the strength comes back in this way, and that T is one minute, is the page's assumption; measured is only that the stiffness was back after a few minutes, not the strength. With it, shaken ketchup still comes by itself for 1.9 minutes in the 14 mm tube.",
+        "others": "Toothpaste and paint are such soft solids too: they stay on the brush and on the wall until one squeezes or spreads them.",
+        "links": "Other things that seem solid and then give way, or the other way round:"
+      },
+      "computed": {
+        "system": "While the ketchup rests, the page compares two numbers: the pull at the wall and the pull it stands after its time at rest. If the pull is enough, even only during the jolt, the flow law holds from then on. From it follows the speed at every distance from the middle, and from that the mean. As soon as the wall gives way, all the ketchup in the tube counts as loosened. In reality the break begins at the wall and spreads inwards; close to the limit the ketchup would therefore run much more slowly at first.",
+        "speed": "The mean speed in the tube. Inside, where the pull lies below τ₀, a core slides as one piece; its share of the radius is φ, 22 % in the tube of 14 mm.",
+        "assembled": "The page's ketchup is put together: rest and flow were measured on different ketchups, the density, 1150 kg/m³, is that of the American grade “Fancy”. A single ketchup may turn out differently.",
+        "left_out": "Left out: the bottle with its narrow neck and the air that must get in and holds a full one back even more; that ketchup can slip on smooth walls; the film that stays on the wall; the pull of the piece already hanging out and the surface tension; the short run-up to full speed. How much comes out during the jolt itself the page does not say."
+      },
+      "sweet": {
+        "trick": "There are two thresholds, and the weight lies between them. It is not enough to start the flow, but enough to keep it going. The jolt only has to lift the ketchup over the upper one once, the weight does the rest: that is why first nothing comes and then all of it.",
+        "numbers": "There is a second thing. Push flowing ketchup twice as hard in the 14 mm tube, and in the model it becomes 52 times as fast, 177 instead of 3.4 mm/s. A syrup whose viscosity always stays the same would become only twice as fast.",
+        "why": "That is why ketchup is so hard to portion: just below the threshold nothing comes, and whoever hits harder out of impatience gets not a little more but much more."
+      },
+      "symbols": {
+        "tauw": "pull at the wall (shear stress)",
+        "rho": "density of the ketchup",
+        "g": "acceleration of gravity",
+        "alpha": "the tube's tilt from the horizontal",
+        "a": "jolt in multiples of g",
+        "D": "inner diameter of the tube",
+        "tau0": "yield stress of ketchup already flowing",
+        "K": "consistency, a measure of thickness",
+        "shear": "shear rate: how fast neighbouring layers slide past each other",
+        "n": "flow index; below 1 the ketchup gets thinner when sheared",
+        "taus": "pull that fully rested ketchup stands",
+        "phi": "the core's share of the radius",
+        "U": "mean speed in the tube",
+        "tau": "pull between two layers (shear stress)",
+        "start": "pull needed to start flowing after resting for t",
+        "t": "time at rest since shaking or flowing",
+        "T": "time constant, assumed: 1 minute",
+        "S": "what ring and core contribute, averaged over the section"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "ketchup_tauw": "pull at the wall (shear stress)",
+        "ketchup_rho": "density of the ketchup",
+        "ketchup_g": "acceleration of gravity",
+        "ketchup_alpha": "the tube's tilt from the horizontal",
+        "ketchup_a": "jolt in multiples of g",
+        "ketchup_D": "inner diameter of the tube",
+        "ketchup_tau0": "yield stress of ketchup already flowing",
+        "ketchup_K": "consistency, a measure of thickness",
+        "ketchup_shear": "shear rate: how fast neighbouring layers slide past each other",
+        "ketchup_n": "flow index; below 1 the ketchup gets thinner when sheared",
+        "ketchup_taus": "pull that fully rested ketchup stands",
+        "ketchup_phi": "the core's share of the radius",
+        "ketchup_U": "mean speed in the tube",
+        "ketchup_Rp": "radius of the core",
+        "ketchup_R": "inner radius of the tube",
+        "ketchup_J": "what ring and core contribute, as the source writes it"
+      },
+      "cases": {
+        "ketchup": {
+          "curve": {
+            "title": "At the end of the measurement: 210 a second",
+            "setting": "A tube of 27.97 mm, mouth down; at its wall the weight pulls with 78.87 Pa.",
+            "reads": "For ketchup of 33 % at 30 °C, up to a shear rate of 210 a second, a flow index of 0.2131, a consistency of 22.5047 Pa·sⁿ and a yield stress of 8.544 Pa were measured.",
+            "why": "Checks the page's flow law at the tube's wall. By hand: 8.544 Pa + 22.5047 Pa · 210^0.2131 = 78.87 Pa; so much pull must give 210 a second."
+          },
+          "core": {
+            "title": "The core in the 20 mm tube: 15.15 % of the radius",
+            "setting": "A tube of 20 mm, mouth down; the ketchup comes by itself.",
+            "reads": "The pull grows evenly from the middle to the wall, τ_w = −(∂P/∂z)·R/2; so the yield stress is to the pull at the wall as the core's radius is to the tube's.",
+            "why": "Checks how thick the core is drawn. By hand: 1150 · 9.81 · 0.010/2 = 56.41 Pa at the wall, 8.544/56.41 = 0.1515."
+          },
+          "speed": {
+            "title": "The speed in the 20 mm tube: 39.83 mm/s",
+            "setting": "The same tube of 20 mm, mouth down.",
+            "reads": "The flow law, summed over the tube's section, gives the mean speed as n·D/2 · (τ_w/K)^(1/n) · J with φ = τ₀/τ_w.",
+            "why": "Checks the speed at which the page's ketchup runs. By hand: 0.2131 · 10 mm · 74.59 a second · 0.2506 = 39.83 mm/s."
+          },
+          "widest": {
+            "title": "The widest tube that 45 Pa hold: 15.96 mm",
+            "setting": "Ketchup of average strength, rested for ten minutes, mouth down.",
+            "reads": "20 ketchups off the shelf, measured at 23 and 45 °C, gave way at rest at 45 Pa on average; the lowest value was 25, the highest 65 Pa.",
+            "why": "Checks from which width on the page's ketchup comes by itself. By hand: 4 · 45/(1150 · 9.81) = 0.01596 m.",
+            "step": "No source gives the width. The weight per length, ρ·g·π·D²/4, hangs on the circumference π·D; their ratio is the pull ρ·g·D/4. It reaches τ_s at D = 4·τ_s/(ρ·g)."
+          },
+          "jolt": {
+            "title": "The stiffest ketchup in the 10 mm tube: a jolt of 1.305 g",
+            "setting": "A narrow tube of 10 mm with ketchup that stands 65 Pa; the jolt is set to 1 g and is not enough.",
+            "reads": "The highest value of 20 ketchups off the shelf at rest, measured at 23 and 45 °C, was 65 Pa.",
+            "why": "Checks the smallest jolt that frees it. By hand: the weight gives 1150 · 9.81 · 0.010/4 = 28.20 Pa; 65/28.20 = 2.305 weights, one of them its own.",
+            "step": "No source works out the jolt. Along the tube it acts like an extra weight of a times its own: ρ·g·(1 + a)·D/4 = τ_s, solved for a."
+          },
+          "tilt": {
+            "title": "The 20 mm tube lets go at 52.9°",
+            "setting": "A tube of 20 mm with ketchup of average strength, rested for ten minutes.",
+            "reads": "A rheologist's advice: open the bottle, tilt it and increase the angle until the sauce begins to flow.",
+            "why": "Checks at which tilt the page's ketchup starts to flow. By hand: sin α = 45/56.41 = 0.798, so α = 52.9°.",
+            "step": "The source names no angle. Along the tilted tube only the share sin α of the weight pulls: ρ·g·sin α·D/4 = τ_s."
+          }
+        }
+      }
+    }
+  }
+}

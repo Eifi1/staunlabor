@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "coffee": {
+      "at": {
+        "mugs": "Due tazze appena servite, ciascuna con 200 g di caffè a 90 °C e un termometro. Accanto, un bricco di latte dal frigorifero, a 5 °C. Si beve tra dieci minuti.",
+        "question": "Nella tazza di sinistra il latte va subito, in quella di destra appena prima di bere. Quale è più calda allora? E serve tirare fuori il latte sul tavolo?"
+      },
+      "play": {
+        "title": "Due tazze",
+        "hint": "Scelga quando il latte va nella tazza di destra e dove aspetta fino ad allora, e avvii l'orologio.",
+        "pour": "Latte nella tazza di destra dopo",
+        "pour_hint": "Tutto a destra: appena prima di bere. La tazza di sinistra riceve il suo latte sempre subito.",
+        "milk": "Il latte aspetta",
+        "milks": {
+          "fridge": "in frigorifero",
+          "table": "sul tavolo",
+          "room": "già a temperatura ambiente"
+        },
+        "minute_a_second": "Un minuto al secondo",
+        "restart": "Servire di nuovo",
+        "ready": "Servito. Avvii l'orologio.",
+        "running": "Da quando è servito: {{time}} min.",
+        "done": "Sono passati {{wait}} minuti: si beve.",
+        "caption": "In ogni tazza {{coffee}} g di caffè a {{hot}} °C, più {{milk}} g di latte dal frigorifero a {{fridge}} °C; la stanza è a {{room}} °C. Si beve dopo {{wait}} minuti.",
+        "left": "Latte subito",
+        "right": "Latte dopo {{pour}} min",
+        "right_end": "Latte alla fine",
+        "jug": {
+          "fridge": "Frigo",
+          "table": "Tavolo",
+          "room": "Ambiente"
+        },
+        "verdict_now": "Dopo {{wait}} minuti: a sinistra {{left}} °C, a destra {{right}} °C. Il latte subito tiene il caffè {{gap}} °C più caldo.",
+        "verdict_later": "Dopo {{wait}} minuti: a sinistra {{left}} °C, a destra {{right}} °C. Questa volta la tazza di destra è {{gap}} °C più calda: il suo latte ha preso calore sul tavolo.",
+        "verdict_same": "Dopo {{wait}} minuti: entrambe le tazze a {{left}} °C, calde uguali.",
+        "view": "A sinistra {{left}} °C, a destra {{right}} °C, {{time}} minuti dopo averle servite"
+      },
+      "figures": {
+        "time": "Tempo",
+        "left": "Tazza di sinistra",
+        "right": "Tazza di destra",
+        "black": "Destra, il caffè prima del latte",
+        "milk": "Latte per la destra"
+      },
+      "chart": {
+        "temperature": "Temperatura",
+        "time": "Tempo",
+        "left": "Sinistra: latte subito",
+        "right": "Destra: latte dopo",
+        "later": "Destra: latte alla fine",
+        "pour": "Latte, destra",
+        "heat": "Calore ceduto"
+      },
+      "change": {
+        "title": "Cambiare il caffè, il latte e la stanza",
+        "hint": "Più o meno caffè e latte, una stanza più calda o più fresca, un'attesa più lunga o più breve – e quanto in fretta si scalda il latte sul tavolo.",
+        "coffee": "Caffè in ogni tazza",
+        "coffee_hint": "Più caffè nella stessa tazza si raffredda più lentamente.",
+        "milk": "Latte",
+        "milk_hint": "La pagina comincia con 50 g, un bel goccio.",
+        "room": "Temperatura della stanza",
+        "room_hint": "Il frigorifero resta a 5 °C, il caffè comincia a 90 °C.",
+        "wait": "Si beve dopo",
+        "wait_hint": "La pagina comincia con dieci minuti.",
+        "half": "Latte sul tavolo: scaldato a metà dopo",
+        "half_hint": "Quanto in fretta dipende dal bricco. La pagina comincia con 20 minuti, circa il tempo che il caffè nero impiega a raffreddarsi a metà (19,3 min). Conta solo finché il latte aspetta sul tavolo.",
+        "after": "Dopo {{wait}} minuti, latte {{milk}}",
+        "now": "Latte subito",
+        "later": "Latte appena prima di bere",
+        "warmer": "Vantaggio del latte subito",
+        "mass": "Di cui la sola massa",
+        "turning": "Il latte dal tavolo ribalta la risposta se si scalda a metà strada verso la stanza in meno di {{half}} minuti; il caffè nero impiega {{black}} minuti a raffreddarsi a metà.",
+        "no_turning": "Qui nessun latte dal tavolo ribalta la risposta: anche il latte già a temperatura ambiente lascia la tazza in cui va appena prima di bere {{mass}} °C più fredda."
+      },
+      "model": {
+        "intro": "Una tazza di caffè cede calore alla stanza, tanto più quanto più è calda rispetto a essa. È la legge di raffreddamento di Newton: la differenza dalla temperatura della stanza si riduce della stessa frazione in tempi uguali.",
+        "newton": "Quanto in fretta lo dice k: hA è il calore che la tazza cede per grado di differenza, m·c il calore che il suo contenuto richiede per un grado. Più liquido nella stessa tazza vuol dire un k più piccolo: nero, 200 g di caffè si raffreddano a 0,036 al minuto; con 50 g di latte, a 0,029.",
+        "solution": "La soluzione: la differenza dalla stanza cala in modo esponenziale. Il caffè nero la dimezza in 19,3 minuti; con il latte ci vogliono 23,7 minuti. Dopo dieci minuti il caffè nero è ancora a 68,9 °C.",
+        "mix": "Quando entra il latte, caffè e latte si incontrano alla temperatura di miscela: le loro temperature pesate con la massa per la capacità termica specifica (regola di Richmann). 50 g di latte a 5 °C in 200 g di caffè a 90 °C danno 74,4 °C.",
+        "budget": "Alla fine conta solo il calore: ciò che caffè e latte portano all'inizio, meno il calore Q che la tazza ha ceduto alla stanza. Con il latte fin dall'inizio cede 14,1 kJ in dieci minuti; nera, 17,6 kJ, perché è più calda per tutto il tempo. Al momento di bere la tazza con il latte fin dall'inizio è a 60,6 °C, quella con il latte appena prima di bere a 57,2 °C.",
+        "table": "Se il latte aspetta sul tavolo, si scalda verso la stanza secondo la stessa legge, a metà nel tempo t½. Prende calore dalla stanza, che poi entra con lui nella tazza. Se si scalda a metà in 20 minuti, dopo dieci è a 9,4 °C."
+      },
+      "symbols": {
+        "T": "temperatura del caffè",
+        "t": "tempo da quando è servito",
+        "TR": "temperatura della stanza",
+        "k": "tasso di raffreddamento",
+        "hA": "calore che la tazza cede per grado di differenza (coefficiente di scambio termico per area)",
+        "m": "massa del contenuto",
+        "c": "capacità termica specifica",
+        "T0": "temperatura all'inizio",
+        "Tmix": "temperatura di miscela",
+        "coffee": "massa, capacità termica specifica e temperatura del caffè",
+        "milk": "massa, capacità termica specifica e temperatura del latte",
+        "C": "capacità termiche di caffè e latte, m·c",
+        "TE": "temperatura al momento di bere",
+        "Q": "calore che la tazza ha ceduto alla stanza",
+        "tE": "tempo fino a quando si beve",
+        "TF": "temperatura del frigorifero",
+        "half": "tempo in cui il latte si scalda a metà strada verso la stanza"
+      },
+      "sweet": {
+        "heat": "Il trucco: entrambe le tazze cedono calore in proporzione a quanto sono più calde della stanza. Il caffè nero è il più caldo per tutti i dieci minuti, quindi cede di più: 17,6 kJ invece di 14,1 kJ. Il latte porta lo stesso freddo, presto o tardi – ciò che il caffè nero ha ceduto in più manca alla fine: 3,5 kJ, 3,4 °C.",
+        "mass": "Circa quattro quinti vengono dalla massa: con il latte, la stessa tazza ha più calore da perdere e si raffredda più lentamente. Per questo il latte subito vince anche con latte già a temperatura ambiente, di 2,7 °C, dove il libro di testo, con un solo k per entrambe, trova un pareggio. Il resto, 0,7 °C, è il freddo del latte: versato subito, la stanza ha dieci minuti per compensarlo.",
+        "table": "Solo il latte che aspetta sul tavolo scaldandosi può ribaltare la risposta: prende calore dalla stanza mentre aspetta. All'exhibit non basta. Con cinque minuti di attesa, invece, il latte dopo vince se si scalda a metà strada verso la stanza in meno di 2,75 minuti, circa sette volte più in fretta di quanto si raffredda il caffè nero.",
+        "chart_hint": "Il calore che ogni tazza ha ceduto alla stanza da quando è servita, in kJ: a sinistra con il latte fin dall'inizio, a destra nera fino al suo latte appena prima di bere."
+      },
+      "computed": {
+        "system": "Qui non si calcola passo per passo: ogni temperatura è una formula chiusa. Finché non arriva il latte, il caffè nero si raffredda secondo Newton; al momento di versare vale la regola di Richmann; poi la miscela continua a raffreddarsi con il suo k, più piccolo. La pagina inserisce il tempo che segna l'orologio.",
+        "data": "Il caffè conta come acqua, 4184 J/(kg·K), il latte come latte intero, 3770 J/(kg·K) (Engineering ToolBox). La tazza cede 0,5 W per grado di differenza, tanto con quanto senza latte: così 200 g di caffè nero si raffreddano a 0,036 al minuto, il tasso che Kurzweg (Università della Florida) ha misurato per una tazza di caffè nero.",
+        "check": "I test della pagina ricalcolano tazza e latte passo per passo con Runge-Kutta e controllano il calore: al momento di bere, ogni tazza ha ciò che hanno portato caffè e latte, meno ciò che ha ceduto, più ciò che il latte ha preso sul tavolo. Il calcolo avviene nel Suo browser, con le stesse formule del motore di calcolo del sito.",
+        "left_out": "Tralasciati: l'evaporazione e l'irraggiamento termico, per cui un caffè caldo perde più di quanto dica la sua differenza dalla stanza; per un caffè caldo l'evaporazione porta via perfino la parte maggiore. Non ribaltano la risposta: Israel, Saltzman e Wagon hanno dimostrato che il latte subito resta più caldo ogni volta che la perdita per grado cresce con la temperatura, se caffè e miscela seguono la stessa legge. Tralasciati anche: il latte che alza il livello e bagna più parete della tazza, il che aumenta un po' hA; la tazza stessa, che all'inizio toglie calore al caffè, a entrambe allo stesso modo; il mescolare, qui immediato."
+      }
+    },
+    "checks": {
+      "cases": {
+        "coffee": {
+          "black": {
+            "title": "Dieci minuti nero",
+            "setting": "200 g di caffè a 90 °C nella tazza (hA = 0,5 W/K), la stanza a 20 °C, dopo 600 s, prima che arrivi il latte.",
+            "reads": "La legge di raffreddamento di Newton ha la soluzione T(t) = T_env + (T(0) − T_env)·e^(−rt), con r = hA/C e C = m·c; l'acqua ha 4184 J/(kg·K).",
+            "why": "Controlla il caffè nero che mostra la tazza di destra finché arriva il suo latte: 68,91 °C. Con +rt invece di −rt nell'esponente il caffè salirebbe oltre 90 °C invece di scendere verso la stanza."
+          },
+          "mix": {
+            "title": "Il latte subito",
+            "setting": "50 g di latte a 5 °C in 200 g di caffè a 90 °C, nell'istante in cui si versa.",
+            "reads": "Regola delle miscele di Richmann: T_m = (m₁·c₁·T₁ + m₂·c₂·T₂)/(m₁·c₁ + m₂·c₂); l'acqua ha 4184 J/(kg·K), il latte intero 3,77 kJ/(kg·K).",
+            "why": "Controlla la temperatura di miscela con cui comincia la tazza di sinistra: 74,37 °C. Facendo la media delle sole masse, senza le capacità termiche, si otterrebbero 73,0 °C."
+          },
+          "now": {
+            "title": "Latte subito, dopo dieci minuti",
+            "setting": "Miscelato come sopra, poi 600 s nella stessa tazza.",
+            "reads": "Per il latte versato subito, George dà T(t) = T_R + ((V_c·T_c + V_m·T_m)/(V_c + V_m) − T_R)·e^(−kt), con un solo k per caffè e miscela.",
+            "why": "Controlla la tazza di sinistra al momento di bere: 60,58 °C. Con il k del caffè nero anche per la miscela, come nel libro di testo, sarebbero solo 57,99 °C.",
+            "step": "Due passi dalle fonti: si miscela con le capacità termiche (Richmann) invece che con i volumi, e la miscela si raffredda con il suo k = hA/(m_K·c_K + m_M·c_M), da τ = mc/(hA) per la sua massa e capacità termica."
+          },
+          "later": {
+            "title": "Latte appena prima di bere",
+            "setting": "Il caffè 600 s nero nella tazza, poi si aggiungono 50 g di latte a 5 °C.",
+            "reads": "Per il latte aggiunto dopo, George dà T(t₁⁻) = T_R + (T_C − T_R)·e^(−kt₁) e T(t₁⁺) = (V_c·T(t₁⁻) + V_m·T_m)/(V_c + V_m).",
+            "why": "Controlla la tazza di destra al momento di bere: 57,16 °C, 3,42 °C sotto quella di sinistra.",
+            "step": "Il caffè nero si raffredda con k = hA/(m_K·c_K), da τ = mc/(hA) per il solo caffè; si miscela con le capacità termiche (Richmann) invece che con i volumi."
+          },
+          "room": {
+            "title": "Latte a temperatura ambiente",
+            "setting": "Il latte a 20 °C, caldo come la stanza, una volta versato subito, una volta dopo 600 s.",
+            "reads": "Con un solo k per caffè e miscela, il latte a temperatura ambiente non cambia nulla, comunque lo si versi (George). Israel, Saltzman e Wagon osservano che il latte cambia la massa e con essa il tempo per scendere di un grado.",
+            "why": "Controlla quanto fa la sola massa: il latte subito in vantaggio di 2,72 °C, dove un solo k per entrambe darebbe 0.",
+            "step": "Con T_M = T_R le tazze differiscono di ΔT = m_K·c_K·(T_K − T_R)/(m_K·c_K + m_M·c_M)·(e^(−r_KM·t) − e^(−r_K·t)), con r_K = hA/(m_K·c_K) e r_KM = hA/(m_K·c_K + m_M·c_M) da τ = mc/(hA). È nullo solo se i due r sono uguali."
+          },
+          "turn": {
+            "title": "Quando vince il latte dal tavolo",
+            "setting": "Cinque minuti fino a bere; il latte aspetta sul tavolo e va nella tazza di destra dopo 300 s; si scalda proprio abbastanza in fretta perché le due tazze finiscano calde uguali.",
+            "reads": "George: se il latte è più freddo della stanza, versarlo dopo raffredda di più il caffè. Israel, Saltzman e Wagon: se il latte stesse semplicemente accanto, non ci sarebbe differenza; tenuto freddo, non prende calore mentre il caffè si raffredda.",
+            "why": "Controlla il limite che la pagina indica sotto «Cambiare»: 165 s, 2,75 minuti fino a metà. Scaldandosi più in fretta vince il latte dopo; più lentamente, il latte subito.",
+            "step": "Il latte si scalda verso la stanza secondo la soluzione di Newton, con r_M = ln 2/t½. La pagina trova in forma chiusa il t½ con cui le due tazze finiscono calde uguali dopo cinque minuti; il controllo dimezza per questo 200 volte un intervallo da un secondo a un'ora."
+          }
+        }
+      },
+      "symbols": {
+        "coffee_T": "temperatura al tempo t",
+        "coffee_Tenv": "temperatura dell'ambiente",
+        "coffee_T0": "temperatura all'inizio",
+        "coffee_r": "tasso di raffreddamento",
+        "coffee_t": "tempo",
+        "coffee_hA": "calore che la tazza cede per grado di differenza",
+        "coffee_m": "massa",
+        "coffee_c": "capacità termica specifica",
+        "coffee_Tm": "temperatura di miscela",
+        "coffee_m12": "masse dei due liquidi",
+        "coffee_c12": "le loro capacità termiche specifiche",
+        "coffee_T12": "le loro temperature prima di miscelare",
+        "coffee_TR": "temperatura della stanza",
+        "coffee_mKM": "masse di caffè e latte",
+        "coffee_cKM": "capacità termiche specifiche di caffè e latte",
+        "coffee_t1": "istante in cui si versa il latte",
+        "coffee_TK": "temperatura del caffè all'inizio",
+        "coffee_TM": "temperatura del latte",
+        "coffee_rK": "tasso di raffreddamento del caffè nero",
+        "coffee_rKM": "tasso di raffreddamento della miscela",
+        "coffee_dT": "vantaggio del latte subito sul latte dopo",
+        "coffee_half": "tempo in cui il latte si scalda a metà strada verso la stanza"
+      }
+    }
+  }
+}

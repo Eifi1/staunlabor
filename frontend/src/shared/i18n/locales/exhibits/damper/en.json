@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "damper": {
+      "at": {
+        "tower": "A tall tower does not stand still. If the wind pushes it in the right beat, its sway builds up, like a swing pushed always at the same moment. The tower can take it; people at the top may feel sick.",
+        "ball": "That is why in Taipei 101, a tower 508 m high in Taiwan, a steel ball of 660 tonnes and 5.5 m across hangs on ropes from the 92nd floor. Pistons join it to the building. Visitors can watch it.",
+        "you": "Here you hang the ball in the tower yourself and see the sway die down. Then put it out of tune: with longer or shorter ropes, with pistons too weak or too strong, with another wind."
+      },
+      "view_scene": "The room under the tower's top swaying to and fro in the wind, with the ball on its ropes inside; beside it the whole tower in small",
+      "view_trace": "The tower's sway and the ball's place over the last minute",
+      "view_response": "How far the tower sways for every beat of the wind, with and without the ball",
+      "view_lag": "Over one sway: how fast the tower moves and where the ball is, opposite to each other",
+      "view_points": "Three curves for weak, right and strong pistons, which pass through the same two points",
+      "scene": {
+        "wind": "Wind",
+        "beyond": "further than drawn"
+      },
+      "chart": {
+        "tower": "Tower",
+        "ball": "Ball",
+        "now": "now",
+        "ago": "{{s}} s ago",
+        "axis": "The wind pushes to and fro once in … s",
+        "without": "without the ball (dashed)",
+        "with": "with the ball",
+        "speed": "Tower: how fast, which way",
+        "place": "Ball: where it is",
+        "one_sway": "one sway",
+        "weak": "pistons too weak",
+        "right": "pistons right",
+        "strong": "pistons too strong",
+        "trace_caption": "The last minute, seen from the ground: how far the tower and the ball swing to the right (up) and to the left (down).",
+        "response_caption": "How far the tower sways to each side in the end, for every beat of the wind. The dot is the wind you have set. What is higher than the picture is cut off at the top."
+      },
+      "play": {
+        "title": "Calm the tower",
+        "hint": "Hang the ball in the tower and wait a minute of the tower's time. Then make the ropes longer or shorter, or set the pistons to 0 % and look for the worst wind.",
+        "hang": "Hang the ball",
+        "take_out": "Take the ball out",
+        "tune": "Best tuning",
+        "in_beat": "Wind in the tower's beat",
+        "worst_wind": "Worst wind",
+        "caption": "Sideways in centimetres by the scale below, some six times larger than in height. The dashed line stands fixed on the ground; the arrow is the wind's push.",
+        "rope": "Length of the ropes",
+        "rope_hint": "It alone sets the ball's beat. At 11.26 m the ball of 660 t swings almost in the tower's beat.",
+        "pistons": "Braking by the pistons",
+        "pistons_hint": "In per cent of the braking at which the ball would just stop swinging to and fro. Some 6 % suit 660 t.",
+        "mass": "Mass of the ball",
+        "mass_hint": "The mark, 660 t, is the ball in Taipei 101. In the model it swings in a tower of which 66,000 t sway.",
+        "wind": "Beat of the wind",
+        "wind_hint": "In this time the wind pushes to and fro once. The mark, 6.67 s, is the tower's beat.",
+        "own": "The tower's own damping",
+        "own_hint": "Even without the ball the tower eats up some of its swing, by friction in its structure. The mark, 1 %, is our assumption.",
+        "worst": "Worst wind: sway",
+        "worst_note": "at a beat of {{s}} s",
+        "ball": "The ball's beat",
+        "swing": "Ball's swing in the tower",
+        "behind": "Ball behind the tower",
+        "behind_note": "share of one sway",
+        "taken": "Taken by the pistons",
+        "gusts": "In gusts, without ball = 100 %",
+        "endless": "grows without end",
+        "status": {
+          "bare": "Without the ball the tower ends up swaying {{bare}} cm to each side in this wind.",
+          "less": "With the ball the tower ends up swaying {{house}} cm to each side instead of {{bare}} cm.",
+          "no_help": "In this wind the ball does not help: the tower ends up swaying {{house}} cm to each side, without it {{bare}} cm.",
+          "saved": "With the ball the tower ends up swaying {{house}} cm to each side. Without it, in the model, its sway would build up for ever.",
+          "endless": "Nothing brakes: in the model this wind makes the tower's sway build up for ever."
+        }
+      },
+      "model": {
+        "intro": "The page reckons with two masses: the part of the tower that sways, and the ball that swings inside it. The tower has a beat of its own; Taipei 101 sways about 0.15 times a second, once in 6.7 s.",
+        "assumed": "Three values are our assumptions. We let 66,000 t sway: the ball is 0.24 % of the whole building, which therefore weighs some 275,000 t, and of an even mast that bends a quarter counts at its tip. We set the tower's own damping to 1 %. And the wind is so strong that its push would lean the tower 1 cm if it blew steadily.",
+        "tower": "The tower springs back, brakes itself a little and is pushed by the wind. The last part is the ball's pull through ropes and pistons.",
+        "ball": "In the swaying tower the ball stays behind, as if something drew it aside. Its beat depends only on the length of the ropes, not on its mass, as with any pendulum that swings narrowly.",
+        "ball_numbers": "Ropes of 11.26 m give a beat of 6.7 s. That is the length of a simple pendulum; in Taipei 101 movable blocks on the ropes set the beat.",
+        "pull": "In the end everything swings in the wind's beat. Then the ball always pulls the tower to where it is itself at that moment, and the harder the further out it is.",
+        "pull_numbers": "At the start setting that is up to 470 kN, the weight of some 48 t. The ball is a quarter of a sway behind the tower (92°). The tower still sways 9.8 cm instead of 50 cm, the ball swings 81 cm in it.",
+        "tuning_intro": "The wind does not always hit the tower's beat exactly. What is wanted is the ball with which even the worst beat does least. The rules for it are Jacob Pieter Den Hartog's and John Brock's.",
+        "best": "The ball should swing a little more slowly than the tower, and the heavier it is, the harder it should be braked.",
+        "height": "This is roughly how far the tower then sways in the worst wind if it does not brake at all itself. A ball of one hundredth leaves 14.2 cm where the sway would otherwise build up without end.",
+        "best_numbers": "With the tower's own damping of 1 % it is 11.6 cm in the worst wind, at a beat of 7.0 s. A ball five times as heavy, tuned anew, brings it to 5.9 cm.",
+        "wrong": "Badly set, it helps little. With ropes of 20 m it is 41 cm in the worst wind. With pistons that hardly give (60 %) it is 35 cm. With no pistons at all the tower almost stands still in its own beat, at 2.0 cm, but at 7.0 s it sways 53 cm, more than without a ball.",
+        "gusts": "Real wind comes in gusts and has no fixed beat. If it pushes equally hard at every beat, the tower in this model sways 44 % less on average with the ball. For Taipei 101 a figure of up to 40 % is given. The two go together, but that does not confirm the model: our number hangs on the assumed damping of 1 %.",
+        "real": "The real pistons brake with the square of the speed, so hardly at all in calm weather. On 8 August 2015, in typhoon Soudelor, the ball swung 1 m, further than ever before. In that storm the tower's beat became up to 7 % slower, and a ball on fixed ropes then no longer fits quite as well.",
+        "elsewhere": "London's Millennium Bridge began to sway sideways under the crowd at its opening in June 2000, and many people fell into step with it without meaning to. Whether that set it off or only followed from the sway is disputed. Afterwards 37 viscous dampers were built in, above all against the sideways sway, and 52 swinging masses against the up and down."
+      },
+      "symbols": {
+        "x": "sway of the tower",
+        "r": "swing of the ball, seen from the tower",
+        "omega1": "beat of the tower (angular frequency)",
+        "omega2": "beat of the ball (angular frequency)",
+        "both": "beat of the tower and of the ball (angular frequency)",
+        "zeta1": "the tower's own damping",
+        "zeta2": "damping by the pistons",
+        "s": "how far the wind would lean the tower if it pushed steadily",
+        "phi": "where the wind is in its to and fro",
+        "mu": "mass of the ball divided by the tower's swaying mass",
+        "g": "acceleration of free fall",
+        "L": "length of the ropes",
+        "F": "pull of the ball on the tower",
+        "m": "mass of the ball",
+        "omega": "beat of the wind (angular frequency)",
+        "place": "place of the ball, seen from the ground",
+        "h": "height of the two common points: how far the tower sways there",
+        "X": "sway of the tower with its delay, a complex number",
+        "Omega": "beat of the wind divided by the tower's",
+        "f": "beat of the ball divided by the tower's",
+        "P": "pull of ropes and pistons",
+        "i": "imaginary unit"
+      },
+      "computed": {
+        "system": "Two differential equations of second order, joined through the ball: an oscillator with two masses, driven by the wind. As four equations of first order, and the wind's place in its beat, the page steps them with the classical Runge–Kutta method in steps of at most 0.01 s.",
+        "steady": "After a while only the swing in the wind's beat is left. That needs no steps: with complex numbers the differential equations become two ordinary ones, and this is their solution.",
+        "solved": "The status, the figures and the curve come from this formula. The page looks for the worst beat along the curve, first coarsely, then by narrowing it down. The number for the gusts is the area under the square of the curve, as a finished formula.",
+        "left_out": "Left out are the tower's faster ways of swaying and its twisting, wide swings of the ball, the real braking of the pistons, the bumpers that hold the ball in an earthquake, and two smaller dampers in the tower's spire."
+      },
+      "sweet": {
+        "trick": "The ball hangs on ropes and notices late that the tower is moving. If the two beats are almost equal and the wind pushes in that beat too, it is about a quarter of a sway behind. When the tower swings to the right, the ball is still on the left, and the other way round. So it always pulls against the tower's motion: it brakes the tower without being fixed to the ground.",
+        "heat": "The energy is not gone; it is in the ball. There the pistons take it and turn it into heat: at the start setting 80 % of all the wind puts in. The tower itself eats up the rest.",
+        "lag_caption": "One sway at the start setting, each curve brought to its own height. While the tower moves to the right, the ball hangs on the left.",
+        "points": "And how strong should the pistons be? In a tower without damping of its own all curves pass through the same two points, however hard one brakes. So the highest peak never gets lower than these points. With the right ropes both are equally high; with the right pistons the curve is almost level there.",
+        "points_caption": "How far a tower without damping of its own sways, with 660 t on the ropes of the start setting. Braked too weakly: two high peaks. Too strongly: ball and tower swing as one piece. The peaks of the thin curves are cut off at the top."
+      }
+    },
+    "checks": {
+      "cases": {
+        "damper": {
+          "bare": {
+            "title": "Without the ball: 50 cm",
+            "setting": "No ball, own damping 1 %, the wind in the tower's beat.",
+            "reads": "Pushed in its own beat, a thing swings 1/(2ζ) times as far as the same push would shift it at rest.",
+            "why": "Checks how far the wind builds up the bare tower's sway. By hand: 1 cm/(2 · 0.01) = 50 cm."
+          },
+          "ropes": {
+            "title": "The best ropes: 11.26 m",
+            "setting": "660 t in a tower of which 66,000 t sway, 0.15 times a second.",
+            "reads": "The ball should swing 1/(1 + µ) times as fast as the tower; the pendulum's formula turns that into a length.",
+            "why": "Checks the length that “Best tuning” sets. By hand: 0.990 times the tower's beat, which is 11.262 m."
+          },
+          "pistons": {
+            "title": "The best pistons: 13.4 %",
+            "setting": "A ball of a twentieth of the swaying mass, 3300 t, on its best ropes.",
+            "reads": "The simple rule for the pistons' damping. The source reckons with the exact, longer formula.",
+            "why": "Checks the damping that “Best tuning” sets against a paper's worked example: 0.134 there. This page's simple rule gives 0.1336."
+          },
+          "points": {
+            "title": "All curves pass through this point: 14.2 cm",
+            "setting": "No damping of its own, 660 t on the best ropes, pistons at 30 %, the wind at 6.48 s.",
+            "reads": "At two beats of the wind the pistons do not matter. With the best ropes the tower sways equally far at both.",
+            "why": "Checks the heart of the tuning. By hand: 1 cm · √(1 + 200) = 14.177 cm. Move the pistons: the number stays.",
+            "step": "The source gives the curve as a fraction. Without pistons and with fixed pistons it must have the same size at these places; with β = 1/(1 + µ) this gives Ω² = β·(1 ± √(µ/(2 + µ))) and from it the height √(1 + 2/µ)."
+          },
+          "still": {
+            "title": "The tower stands still, the ball swings 100 cm",
+            "setting": "No damping, no pistons, the ball exactly in the wind's beat.",
+            "reads": "If the ball swings unbraked in the wind's beat, the tower stays put: its pull cancels the wind's push at every moment.",
+            "why": "Checks the pure absorber, as Hermann Frahm proposed it in 1909. By hand: 1 cm/0.01 = 100 cm.",
+            "step": "If the tower stands still, the ball's pull, m·ω²·A, must equal the wind's push, M·ω²·s. So A = s/µ."
+          },
+          "new_beat": {
+            "title": "Without pistons 7.04 s becomes the worst beat",
+            "setting": "660 t on the best ropes, pistons at 0 %, own damping 1 %.",
+            "reads": "Tower and ball together have two new beats, a slower and a faster one. There the curve's denominator becomes naught.",
+            "why": "Checks that an unbraked ball only shifts the sway. By hand: Ω = 0.94653, so 6.667 s/0.94653 = 7.0433 s."
+          }
+        }
+      },
+      "symbols": {
+        "damper_A": "sway in its own beat",
+        "damper_s": "shift by the same push if it acts steadily",
+        "damper_zeta1": "the tower's own damping",
+        "damper_L": "length of the ropes",
+        "damper_g": "acceleration of free fall",
+        "damper_f1": "sways of the tower a second",
+        "damper_beta": "beat of the ball divided by the tower's",
+        "damper_mu": "mass of the ball divided by the swaying mass",
+        "damper_zeta2": "damping by the pistons",
+        "damper_h": "sway at the common points",
+        "damper_r": "swing of the ball",
+        "damper_Omega": "beat of the wind divided by the tower's",
+        "damper_T": "time for once to and fro"
+      }
+    }
+  }
+}

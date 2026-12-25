@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "drain": {
+      "at": {
+        "vessel": "Un récipient en verre de 30 cm de large est plein d’eau ; au milieu de son fond se trouve une bonde. Une pompe ramène l’eau le long de la paroi : le niveau reste le même et l’eau tourne lentement dans le récipient.",
+        "funnel": "Au-dessus de la bonde, la surface se creuse en un entonnoir étroit où l’eau tourne à une vitesse folle. De côté, on dirait un tuyau d’air suspendu dans l’eau.",
+        "valve": "Avec une vanne, vous réglez la quantité d’eau qui s’écoule. L’entonnoir devient-il plus profond ou moins profond quand il en s’écoule davantage ?"
+      },
+      "view_scene": "Le récipient vu de côté, avec l’entonnoir au-dessus de la bonde",
+      "view_chart": "À quelle vitesse l’eau tourne à chaque distance de l’axe",
+      "view_trick": "Les vitesses avec la moitié, le même et le double du débit",
+      "play": {
+        "title": "Ouvrir la bonde",
+        "hint": "Réglez le débit et la rotation. « ×2 » double le débit, « ÷2 » le divise par deux, « Jusqu’au fond » le règle pour que l’entonnoir touche tout juste le fond. Les points sur la surface montrent à quelle vitesse l’eau y tourne.",
+        "half": "Diviser le débit par deux",
+        "double": "Doubler le débit",
+        "to_floor": "Jusqu’au fond",
+        "outflow": "Débit",
+        "outflow_hint": "Combien d’eau passe par la bonde en une minute. Plus de débit étire davantage le tourbillon. Les repères : 4 L/min comme sur cette page, et le débit auquel l’entonnoir atteint le fond. Pas plus que ce que la bonde laisse passer en chute libre.",
+        "swirl": "Rotation au bord",
+        "swirl_hint": "À quelle vitesse l’eau tourne au bord, à 15 cm de l’axe. Sans rotation, pas d’entonnoir. Les repères : 5 cm/s comme sur cette page, et 11,8 cm/s, la rotation dans la cuve de Clemens et Duinmeijer.",
+        "drain": "Diamètre de la bonde",
+        "drain_hint": "Une bonde plus étroite laisse passer la même eau plus vite et étire davantage le tourbillon. Les repères : 2 cm comme sur cette page, et 4,4 cm comme chez Clemens et Duinmeijer.",
+        "depth": "Profondeur d’eau",
+        "depth_hint": "La profondeur de l’eau loin de l’axe. Les repères : 50 cm comme sur cette page, et 90 cm comme dans la cuve de Clemens et Duinmeijer.",
+        "caption": "Le récipient vu de côté, coupé par l’axe et à l’échelle : la surface avec l’entonnoir au-dessus de la bonde, en tirets le niveau loin de l’axe. Les points sur la surface tournent aussi vite que l’eau à cet endroit, au ralenti si on le choisit. En dessous, la bonde avec son débit.",
+        "level": "{{cm}} cm d’eau",
+        "air": "De l’air !",
+        "funnel": "Profondeur de l’entonnoir",
+        "core": "Rayon du cœur",
+        "fastest": "Eau la plus rapide",
+        "spin": "Tours du cœur",
+        "critical": "Entonnoir au fond dès",
+        "never": "jamais, sans rotation",
+        "pull": "Étirement a",
+        "through": "Dans la bonde",
+        "bucket": "Tournant d’un bloc : milieu plus bas de",
+        "status": {
+          "funnel": "L’entonnoir descend à {{s}} cm. Près de l’axe, l’eau tourne à {{v}} m/s, le cœur {{turns}} fois par seconde.",
+          "reaches": "L’entonnoir atteint la bonde : de l’air est entraîné vers le bas. Cela arrive dès {{q}} L/min.",
+          "still": "Sans rotation, pas d’entonnoir : l’eau s’écoule tout droit et la surface reste plane."
+        }
+      },
+      "chart": {
+        "caption": "À quelle vitesse l’eau tourne à chaque distance de l’axe, la distance en échelle logarithmique. En tirets le tourbillon ponctuel sans cœur ; en trait fin l’eau si elle tournait d’un bloc, comme dans le seau en rotation, à la même vitesse au bord. En pointillé le rayon du cœur, le point l’eau la plus rapide.",
+        "axis_r": "Distance à l’axe",
+        "axis_v": "m/s",
+        "core": "cœur",
+        "bucket": "seau"
+      },
+      "trick": {
+        "caption": "La même rotation, trois débits : la moitié de celui de cette page, le même, le double. Plus de débit étire le cœur plus mince, l’eau la plus rapide va plus vite, l’entonnoir est plus profond.",
+        "curve": "{{q}} L/min : {{s}} cm"
+      },
+      "model": {
+        "intro": "Le modèle est le tourbillon de Burgers, une solution exacte des équations de Navier-Stokes, tel qu’Odgaard (1986) l’a appliqué à une bonde : la rotation vient du bord, l’écoulement amincit le cœur, et la surface suit la pression.",
+        "swirl": "En allant vers l’axe, l’eau garde son moment cinétique : distance fois vitesse reste la même. Deux fois plus près de l’axe, elle tourne deux fois plus vite, comme dans un tourbillon ponctuel. La circulation Γ résume la rotation au bord.",
+        "swirl_numbers": "Avec 5 cm/s au bord, à 15 cm de l’axe, Γ = 0,047 m²/s ; à 1 cm de l’axe, ce serait déjà 0,75 m/s.",
+        "burgers": "Le tourbillon de Burgers : dans le cœur, à l’intérieur du rayon c, l’eau tourne comme un corps rigide, à l’extérieur comme le tourbillon ponctuel. Elle s’écoule en outre vers l’axe à −a·r et vers le bas à 2a·z ; cet étirement garde le cœur étroit face au frottement.",
+        "burgers_numbers": "L’eau est la plus rapide à 1,121 rayon du cœur de l’axe.",
+        "pull": "L’hypothèse d’Odgaard pour une bonde : l’eau accélère uniformément vers le bas, de zéro à la surface jusqu’à la vitesse moyenne dans la bonde au fond. On en tire l’étirement a.",
+        "pull_numbers": "Avec 4 litres par minute par une bonde de 2 cm sous 50 cm d’eau, l’eau traverse la bonde à 0,21 m/s, et a vaut 0,21 par seconde.",
+        "eddy": "Près du cœur, l’écoulement devient agité et de petits tourbillons ajoutent leur frottement. Odgaard prend cette viscosité turbulente proportionnelle à la circulation.",
+        "eddy_numbers": "Sur cette page, ν_t = 3,8·10⁻⁶ m²/s, presque quatre fois la viscosité de l’eau seule. Le rayon du cœur est ainsi de 6,0 mm ; l’eau tourne le plus vite à 6,7 mm de l’axe, à 0,80 m/s, et le cœur fait 33 tours par seconde.",
+        "slope": "Là où l’eau tourne, la pression baisse vers l’axe. La surface est partout sous la même pression de l’air et s’abaisse donc avec elle : sa pente vaut v²/(g·r).",
+        "depth": "Sommé de l’axe jusqu’au loin, cela donne la profondeur de l’entonnoir. Comme c² décroît comme 1/Q, elle croît avec le débit Q : deux fois plus de débit, deux fois plus profond.",
+        "depth_numbers": "Sur cette page, cela fait 11,0 cm, avec 8 litres par minute 22,0 cm, avec 2 litres 5,5 cm. À 18,2 litres par minute l’entonnoir atteint le fond et de l’air est aspiré dans la bonde ; plus de 59 litres par minute, la bonde ne les prend pas, même en chute libre. Deux fois plus de rotation rend l’entonnoir 2,3 fois plus profond, pas quatre : la viscosité turbulente croît elle aussi avec la rotation.",
+        "bucket": "Pour comparer, le seau en rotation : si l’eau tourne d’un bloc, à la même vitesse au bord, sa surface monte vers le bord en paraboloïde.",
+        "bucket_numbers": "Son milieu n’est que 0,13 mm sous le bord. L’entonnoir du tourbillon est plus de 800 fois plus profond : seul le moment cinétique que l’eau emporte vers l’axe fait d’une faible rotation un tour rapide.",
+        "measured": "Mesurés, les entonnoirs sont moins profonds. Andersen et ses collègues (2003) ont trouvé que la plus grande partie de l’eau ne descend pas de la surface : elle s’écoule en une couche mince sur le fond vers le milieu et remonte autour d’un étroit « tuyau d’évacuation » d’eau qui tombe. Près de la surface, le tourbillon est donc moins étiré que ne le dit l’hypothèse d’Odgaard. Clemens et Duinmeijer (2016) ont trouvé que le modèle surestime fortement la profondeur : dans leur cuve de 90 cm, il donne déjà 36,5 cm à 2,5 m³/h et plus que toute la profondeur à 4,3 m³/h. Mais leurs entonnoirs se creusaient bien avec le débit, et bien plus nettement qu’avec la rotation."
+      },
+      "computed": {
+        "system": "La surface suit une équation différentielle ordinaire du premier ordre dont le membre de droite ne dépend que de la distance r : on l’intègre de r jusqu’au loin, sans pas de temps.",
+        "surface": "La surface à la distance r sous forme fermée : J vient d’une intégration par parties, E₁ est l’exponentielle intégrale. Sur l’axe J = 2 ln 2, au loin 1/x, le tourbillon ponctuel.",
+        "solved": "On calcule ces formes fermées, E₁ jusqu’à 1 par sa série et au-delà par sa fraction continue ; le navigateur calcule les mêmes lignes que le serveur. Les points sur la surface avancent de v(r)/r image par image, en temps réel ou au ralenti.",
+        "left_out": "Laissé de côté : comment l’eau atteint vraiment la bonde, par la couche limite du fond (Andersen et ses collègues) ; la tension superficielle à la pointe de l’entonnoir et les bulles qui s’en détachent ; les vagues sur l’entonnoir ; l’eau que l’entonnoir déplace et qui élève le niveau ; que l’eau n’est pas partout aussi rapide dans la bonde ; comment la rotation naît et se perd aux parois."
+      },
+      "sweet": {
+        "trick": "L’eau emporte son moment cinétique en allant vers l’axe : à mi-distance, elle tourne deux fois plus vite, comme une patineuse qui ramène les bras. Tout au centre, le frottement la freine, et un cœur y tourne comme un corps rigide. L’épaisseur de ce cœur, c’est le débit qui la décide : il tire l’eau vers le bas et étire le tourbillon, le cœur s’amincit et tourne plus vite, et la surface s’abaisse avec le carré de la vitesse.",
+        "numbers": "Sur cette page, deux fois plus de débit, 8 au lieu de 4 litres par minute, rend le cœur √2 fois plus mince, 4,2 au lieu de 6,0 mm, et l’eau la plus rapide √2 fois plus rapide, 1,13 au lieu de 0,80 m/s : l’entonnoir devient deux fois plus profond, 22,0 au lieu de 11,0 cm. Sans rotation, la surface reste plane, quel que soit le débit."
+      },
+      "symbols": {
+        "v": "vitesse à laquelle l’eau tourne autour de l’axe",
+        "r": "distance à l’axe",
+        "Gamma": "circulation : la rotation au bord",
+        "R": "rayon du récipient",
+        "vR": "vitesse de l’eau au bord",
+        "c": "rayon du cœur",
+        "nut": "viscosité avec la viscosité turbulente",
+        "a": "étirement : combien l’eau accélère vers le bas",
+        "vrvz": "vitesse vers l’axe et vers le bas",
+        "z": "profondeur sous la surface",
+        "Q": "débit",
+        "D": "diamètre de la bonde",
+        "H": "profondeur d’eau loin de l’axe",
+        "nu": "viscosité de l’eau",
+        "k": "facteur d’Odgaard",
+        "h": "hauteur de la surface",
+        "g": "accélération de la pesanteur",
+        "s": "profondeur de l’entonnoir",
+        "dh": "de combien le milieu est plus bas que le bord",
+        "omega": "vitesse angulaire du seau",
+        "J": "forme de la surface, sans unité",
+        "x": "distance au carré, en rayons du cœur",
+        "E1": "exponentielle intégrale",
+        "t": "variable d’intégration"
+      }
+    },
+    "checks": {
+      "cases": {
+        "drain": {
+          "lautrup": {
+            "title": "L’exemple de Lautrup : 2,8 cm",
+            "setting": "Le tourbillon de l’exemple de Lautrup : rayon du cœur 1 cm, vitesse angulaire du cœur 63 par seconde ; sur cette page 4,2 cm/s au bord et un débit de 1,27 L/min.",
+            "reads": "Lautrup : en intégrant la pente de la surface du tourbillon interpolant de l’axe à l’infini, la dépression centrale a une profondeur k·Ω²c²/g₀, avec k = 0,693147 par intégration numérique. Exemple : rayon du cœur 1 cm, dix tours par seconde, Ω = 63 s⁻¹ : la dépression atteint 2,8 cm.",
+            "why": "Vérifie la profondeur de l’entonnoir avec la formule de Lautrup : 0,693147 · (63 s⁻¹)² · (0,01 m)² / 9,80665 m/s² = 2,805 cm ; la page calcule avec ln 2."
+          },
+          "surface": {
+            "title": "La surface à 1 cm de l’axe : 2,79 cm plus bas",
+            "setting": "Le récipient de cette page : 4 L/min, 5 cm/s au bord, une bonde de 2 cm, 50 cm d’eau.",
+            "reads": "Lautrup : avec une pression constante à la surface libre, dh/dr = v²/(g₀·r). Clemens et Duinmeijer : la vitesse de Burgers avec a = 2Q/(πD²H) et ν_t = ν + kΓ, k ≈ 6·10⁻⁵. Eau à 20 °C : 1,0016 mPa·s et 0,9982071 g/cm³.",
+            "why": "Vérifie la forme fermée de la surface, avec E₁, contre la pente de Lautrup sommée à la main de 1 cm jusqu’au loin : 2,79 cm sous le niveau lointain."
+          },
+          "odgaard": {
+            "title": "La cuve de Clemens et Duinmeijer : 36,5 cm",
+            "setting": "Leur cuve : 0,90 m d’eau, une sortie de 0,044 m, 2,5 m³/h, Γ = 0,111 m²/s ; sur cette page 41,7 L/min et 11,8 cm/s au bord.",
+            "reads": "Clemens et Duinmeijer : la profondeur du cœur d’air vaut (1/g)·(Γ/2π)²·∫(1 − exp(−ar²/(2ν_t)))² r⁻³ dr. D’après Odgaard, a = 2Q/(πD²H), car Vz = 2az en z = H est la vitesse moyenne dans la sortie, et ν_t = ν + kΓ avec k ≈ 6·10⁻⁵.",
+            "why": "Vérifie la profondeur de la page contre l’intégrale de la source sommée à la main : a = 0,2537 par seconde, ν_t = 7,66·10⁻⁶ m²/s, 36,52 cm. Leur cœur d’air mesuré était moins profond : le modèle surestime fortement la profondeur, écrivent-ils."
+          },
+          "core": {
+            "title": "L’eau la plus rapide : à 6,72 mm de l’axe",
+            "setting": "Le récipient de cette page.",
+            "reads": "Clemens et Duinmeijer écrivent la vitesse de Burgers Γ/(2πr)·[1 − exp(−1,25 r²/r_c²)] = Γ/(2πr)·[1 − exp(−ar²/(2ν_t))] ; l’eau est la plus rapide en r = r_c, comme le montrent de nombreuses mesures.",
+            "why": "Vérifie où la page trouve l’eau la plus rapide : √(2,5 · ν_t/a) = 6,72 mm selon la source, 6,74 mm sur la page. Le 1,25 de la source est le 1,2564 exact à deux décimales : 0,26 % sur le rayon, 0,5 % admis."
+          },
+          "burgers": {
+            "title": "Le tourbillon de Burgers à 1 cm de l’axe : 0,703 m/s",
+            "setting": "Le récipient de cette page.",
+            "reads": "Wikipédia : le tourbillon de Burgers a v_r = −αr, v_z = 2αz et v_θ = Γ/(2πr)·(1 − exp(−αr²/(2ν))), avec le taux de déformation α et la circulation Γ. Clemens et Duinmeijer : α = 2Q/(πD²H), et ν_t = ν + kΓ tient lieu de ν.",
+            "why": "Vérifie la vitesse que dessine la page : les 0,75 m/s du tourbillon ponctuel, freinés par le cœur à 0,703 m/s."
+          },
+          "bucket": {
+            "title": "Le seau en rotation : 0,127 mm",
+            "setting": "Le récipient de cette page, tournant d’un bloc à 5 cm/s au bord.",
+            "reads": "Menker et Herczyński : la surface d’un liquide en rotation est le paraboloïde z(r) = αr² + d avec α = ω²/(2g).",
+            "why": "Vérifie la comparaison de la page : ω = 0,05/0,15 par seconde, le bord α·R² = 0,127 mm au-dessus du milieu. L’entonnoir est plus de 800 fois plus profond."
+          }
+        }
+      },
+      "symbols": {
+        "drain_depth": "profondeur de la dépression",
+        "drain_k": "coefficient de Lautrup",
+        "drain_Omega": "vitesse angulaire du cœur",
+        "drain_c": "rayon du cœur",
+        "drain_h": "hauteur de la surface",
+        "drain_L": "niveau loin de l’axe",
+        "drain_v": "vitesse autour de l’axe",
+        "drain_Gamma": "circulation",
+        "drain_a": "étirement",
+        "drain_nut": "viscosité avec la viscosité turbulente",
+        "drain_r": "distance à l’axe",
+        "drain_HD": "profondeur du cœur d’air",
+        "drain_Q": "débit",
+        "drain_D": "diamètre de la sortie",
+        "drain_H": "profondeur d’eau",
+        "drain_nu": "viscosité de l’eau",
+        "drain_kO": "facteur d’Odgaard",
+        "drain_rc": "rayon de l’eau la plus rapide",
+        "drain_alpha": "taux de déformation",
+        "drain_z": "hauteur de la surface",
+        "drain_alphaP": "raideur du paraboloïde",
+        "drain_d": "hauteur du milieu",
+        "drain_omega": "vitesse angulaire",
+        "drain_R": "rayon du récipient",
+        "drain_vR": "vitesse au bord"
+      }
+    }
+  }
+}

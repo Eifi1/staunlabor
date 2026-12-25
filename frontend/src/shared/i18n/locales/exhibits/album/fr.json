@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "album": {
+      "at": {
+        "album": "Un album avec 680 places pour des vignettes de football. Les vignettes sont vendues en pochettes de cinq, toutes différentes ; lesquelles s’y trouvent relève du hasard, et chaque vignette est aussi fréquente que les autres.",
+        "buy": "Les premières pochettes remplissent l’album vite. Mais bientôt presque chaque pochette n’apporte plus que des vignettes déjà collées.",
+        "question": "Combien de pochettes faut-il pour que l’album soit plein ? Et combien chacun, si dix amis échangent leurs doubles ?"
+      },
+      "view": "La page de l’album, une case par vignette : {{filled}} places remplies sur {{places}}. Les vignettes du dernier tour entourées ; sous la page, la dernière pochette, ses doubles en pointillés.",
+      "play": {
+        "title": "Ouvrir des pochettes",
+        "hint": "Ouvrez une pochette, dix, ou toutes jusqu’à l’album plein. Choisissez combien de vignettes compte l’album, combien il y en a dans une pochette et combien de collectionneurs échangent : chacun ouvre alors une pochette par tour, et chaque double va à qui en manque.",
+        "open_one": "Ouvrir une pochette chacun",
+        "open_ten": "Ouvrir dix pochettes chacun",
+        "end": "Jusqu’au bout",
+        "new": "Nouvel album",
+        "caption": "Après {{rounds}} pochettes chacun. Schématique.",
+        "start": "Un album vide. Ouvrez la première pochette.",
+        "status_alone": "Pochette {{rounds}} : {{filled}} vignettes sur {{places}} dans l’album, {{doubles}} doubles.",
+        "status_group": "Tour {{rounds}} : les {{collectors}} albums sont remplis à {{percent}} % ; il reste {{doubles}} vignettes en trop.",
+        "full_alone": "Plein après {{rounds}} pochettes : {{stickers}} vignettes achetées pour {{places}} places, dont {{doubles}} doubles.",
+        "full_group": "Les {{collectors}} albums pleins après {{rounds}} pochettes chacun ; il reste {{doubles}} vignettes en trop.",
+        "expected": "En pointillés dans le graphique : la part remplie en moyenne sur de nombreuses collections, et la ligne aux pochettes par personne qu’il faut en moyenne pour que tous les albums soient pleins."
+      },
+      "setting": {
+        "stickers": "Vignettes dans l’album",
+        "packet": "Vignettes par pochette",
+        "collectors": "Collectionneurs qui échangent",
+        "collectors_hint": "1 : vous collectionnez seul. Plus : vous et vos amis achetez des pochettes et échangez jusqu’à ce que tous les albums soient pleins.",
+        "price": "Prix d’une pochette"
+      },
+      "figures": {
+        "rounds": "Pochettes par personne",
+        "filled": "Rempli (%)",
+        "missing": "Places encore vides",
+        "doubles": "Doubles, en trop",
+        "cost": "Coût par personne",
+        "expected": "En moyenne jusqu’au plein : pochettes par personne",
+        "sd": "Dispersion seul (±)",
+        "expected_cost": "Coût attendu par personne"
+      },
+      "chart": {
+        "title": "Rempli en fonction de l’achat",
+        "hint": "La part des albums remplie après chaque pochette par personne, en fonction des pochettes par personne. Dès que la réponse est sortie : la moyenne de nombreuses collections, en pointillés.",
+        "album": "Album {{album}} : « Nouvel album » prend le suivant.",
+        "run": "Cet album",
+        "mean": "En moyenne",
+        "packets": "Pochettes par personne",
+        "value": "Rempli (%)",
+        "expected": "moyenne jusqu’au plein"
+      },
+      "symbols": {
+        "n": "vignettes dans l’album",
+        "k": "vignettes par pochette, toutes différentes",
+        "h_n": "le n-ième nombre harmonique, 1 + 1/2 + … + 1/n",
+        "m": "collectionneurs qui échangent",
+        "e_t": "vignettes achetées une à une jusqu’à l’album plein, en moyenne",
+        "gamma": "la constante d’Euler-Mascheroni, 0,5772",
+        "var_t": "variance des vignettes achetées jusqu’à l’album plein",
+        "h2_n": "la somme des inverses des carrés, 1 + 1/4 + … + 1/n²",
+        "e_p": "pochettes achetées jusqu’à l’album plein, en moyenne",
+        "j": "le nombre de vignettes qui manquent ensemble dans un terme de la somme",
+        "f_p": "part des albums remplie après p pochettes par personne, en moyenne",
+        "p": "pochettes achetées par personne",
+        "b_p": "exemplaires d’une vignette dans les m·p pochettes du groupe",
+        "e_r": "pochettes par personne jusqu’à ce que tous les albums soient pleins, en moyenne",
+        "r": "tours : pochettes par personne",
+        "b_r": "probabilité qu’une vignette ait m exemplaires après r tours",
+        "short": "probabilité que l’album ne soit pas encore plein après t pochettes",
+        "t": "pochettes achetées"
+      },
+      "model": {
+        "intro": "Achetées une à une, chaque vignette aussi probable que les autres : au début, presque toutes sont nouvelles ; quand il n’en manque que quelques-unes, presque toutes sont des doubles. Avec i − 1 vignettes différentes dans l’album, la suivante est nouvelle avec la probabilité (n − i + 1)/n ; la i-ième nouvelle se fait donc attendre n/(n − i + 1) vignettes en moyenne.",
+        "singles": "Additionné : n fois le nombre harmonique H_n. Pour 680 vignettes, cela fait 4828 vignettes achetées une à une, plus de sept fois ce que l’album peut contenir.",
+        "variance": "Les attentes sont indépendantes les unes des autres, donc leurs variances s’additionnent aussi. Pour 680 vignettes, le nombre varie de ± 869 vignettes : la chance compte beaucoup.",
+        "packets": "Une pochette apporte cinq vignettes différentes, jamais deux fois la même. Cela change peu, mais quelque chose : pour leur album de 660, S. Sardy et Y. Velenik (Université de Genève, 2010) donnent, avec cette somme, 930,84 pochettes de cinq (W. Stadje, 1990). Pour 680 vignettes : 963 pochettes, ± 173.",
+        "share": "Quel est le remplissage de l’album après p pochettes ? Chaque vignette se trouve dans une pochette avec la probabilité k/n, indépendamment des autres pochettes ; après p pochettes, elle manque encore avec (1 − k/n)^p. Avec des amis, une vignette compte dans autant d’albums qu’elle a d’exemplaires, au plus m : ces exemplaires suivent une loi binomiale, exactement.",
+        "friends": "Jusqu’à ce que les m albums soient pleins, la page prend la probabilité que chaque vignette ait m exemplaires comme le produit des probabilités de chaque vignette, comme si elles arrivaient indépendamment les unes des autres. Chaque vignette prise seule, elle la compte exactement ; qu’une pochette contienne exactement k vignettes, elle le laisse de côté. Seul, cela donne 0,06 % de moins que le calcul exact, pour les plus petits albums moins de 0,9 % ; c’est pourquoi, seul, la page calcule exactement, et de cette façon seulement avec des amis. Dix collectionneurs de 680 vignettes ont besoin de 311 pochettes chacun au lieu de 963.",
+        "tail": "La probabilité de ne pas avoir fini après t pochettes vaut au plus n fois la probabilité qu’une vignette donnée manque. Avec 680 vignettes et plus du double de la moyenne, 1926 pochettes : environ un collectionneur sur 2200."
+      },
+      "computed": {
+        "system": "Ici, rien ne bouge selon une équation différentielle : la page calcule avec une chaîne de Markov. Son état est le nombre c de vignettes différentes dans l’album. Une pochette en apporte j nouvelles avec la probabilité hypergéométrique ci-dessous. Calculée à rebours depuis l’album plein, la chaîne donne combien de pochettes il manque en moyenne à partir de c, et leur variance : l’attente de la prochaine pochette avec du nouveau, plus ce qu’elle apporte. Calculée en avant, pochette après pochette, elle donne toute la distribution, et de là la probabilité de ne pas avoir fini après tant de pochettes.",
+        "chain": "À partir de c vignettes différentes, une pochette de k en apporte j nouvelles quand j de ses vignettes sont parmi les n − c manquantes et les k − j autres parmi les c collées. L’attente moyenne E_c découle des états suivants.",
+        "p_j": "probabilité qu’une pochette apporte j vignettes nouvelles",
+        "e_c": "pochettes encore nécessaires à partir de c vignettes, en moyenne",
+        "c": "vignettes différentes dans l’album",
+        "j": "vignettes nouvelles qu’apporte une pochette",
+        "n": "vignettes dans l’album",
+        "k": "vignettes par pochette",
+        "random": "Les pochettes viennent d’un générateur de nombres aléatoires avec une valeur de départ (Mulberry32, avec des entiers de 32 bits). La pochette i prend k nombres à partir de la position k·i ; le j-ième choisit une place parmi les vignettes qui ne sont pas encore dans la pochette. Avec des amis, au tour r chaque collectionneur en ouvre une, les pochettes m·r à m·r + m − 1. La même valeur de départ donne les mêmes pochettes dans votre navigateur, dans le moteur de calcul de la page et dans ses tests ; « Nouvel album » prend la suivante.",
+        "draw": "Un nombre u choisit, parmi les n − j vignettes qui ne sont pas encore dans la pochette et dans leur ordre, celle à la position ⌊(n − j)·u⌋ + 1.",
+        "s": "position de la vignette choisie parmi les restantes",
+        "left": "vignettes pas encore dans la pochette",
+        "u": "nombre du générateur aléatoire, de 0 à moins de 1",
+        "check": "Les tests de la page calculent la chaîne une seconde fois en fractions exactes et la confrontent à n·H_n, à la variance et à la somme de Sardy et Velenik ; la probabilité de ne pas avoir fini, à l’inclusion-exclusion sur les vignettes manquantes ; et le produit avec des amis, à 400 collections tirées au sort. Le calcul se fait dans votre navigateur, avec les mêmes formules que dans le moteur de calcul de la page.",
+        "left_out": "Laissé de côté : les vignettes rares – Sardy et Velenik ont compté les vignettes de nombreuses boîtes et n’ont rien trouvé contre le fait que toutes soient aussi fréquentes ; les boîtes de vignettes toutes différentes ; la commande des dernières vignettes manquantes auprès de l’éditeur, dont leur note tient compte et pas ce modèle ; l’échange qui ne marche pas (chacun n’échange que ses propres doubles contre ce qui lui manque) ; et les collectionneurs qui abandonnent."
+      },
+      "sweet": {
+        "last": "Le truc, c’est la dernière vignette. Quand il n’en manque qu’une, chaque pochette l’apporte avec la probabilité k/n : en moyenne, cela prend n/k pochettes, 136 pour l’album de 680 – plus que toute la première moitié de l’album, qui demande 94 pochettes en moyenne.",
+        "last_reads": "S’il manque une vignette, chaque pochette la contient avec la probabilité k/n, quoi qu’il soit venu avant : une attente géométrique de n/k pochettes en moyenne.",
+        "e_last": "pochettes pour la dernière vignette, en moyenne",
+        "n": "vignettes dans l’album",
+        "k": "vignettes par pochette",
+        "friends": "Échanger aide, parce que les doubles des uns sont les trous des autres. Dix collectionneurs ont besoin de 311 pochettes chacun au lieu de 963, plus de deux tiers de moins. Moins de n/k pochettes par personne, c’est impossible : il en faut autant pour que chaque album reçoive assez de vignettes.",
+        "ten": "Sardy et Velenik font le calcul : dix amis achètent 100 pochettes chacun, 5000 vignettes ensemble pour un album de 660 – et pourtant, un peu plus d’une fois sur quatre, au moins une vignette manque à tous les dix. La page calcule 28 %.",
+        "chart_hint": "Pochettes par personne jusqu’à ce que tous les albums soient pleins, en fonction du nombre de collectionneurs qui échangent, pour l’album choisi ; en pointillés, le plancher n/k.",
+        "each": "Pochettes par personne",
+        "floor": "Plancher n/k",
+        "value": "Pochettes par personne",
+        "collectors": "Collectionneurs m",
+        "figures": "{{stickers}} vignettes, {{packet}} par pochette",
+        "alone": "Seul, en moyenne",
+        "group": "À {{collectors}} collectionneurs, chacun",
+        "half": "La première moitié seule",
+        "last_tile": "La dernière vignette seule",
+        "twice": "Plus du double de la moyenne (%)",
+        "tail": "Et la malchance en fait partie : environ un collectionneur sur 2200 a besoin de plus du double de pochettes que la moyenne pour l’album de 680."
+      }
+    },
+    "checks": {
+      "cases": {
+        "album": {
+          "fifty": {
+            "title": "Cinquante vignettes, achetées une à une",
+            "setting": "Un album de 50 vignettes ; chaque vignette achetée seule.",
+            "reads": "Wikipédia : avec 50 coupons, il faut en moyenne 50·(1 + 1/2 + … + 1/50) = 224,9603 achats, n fois le nombre harmonique H_n, environ 225.",
+            "why": "Vérifie la chaîne de la page dans son cas le plus simple : avec une vignette par pochette, chaque pochette en apporte au plus une nouvelle, et la chaîne devient la somme des attentes."
+          },
+          "fifty_spread": {
+            "title": "La dispersion avec cinquante",
+            "setting": "Un album de 50 vignettes ; chaque vignette achetée seule.",
+            "reads": "Les attentes de la première, de la deuxième, … nouvelle vignette sont indépendantes et géométriques ; leurs variances s’additionnent en n²·H_n^(2) − n·H_n. Pour 50 vignettes : un écart type de 61,95 achats.",
+            "why": "Vérifie comment la page calcule la variance : à partir de la variance de l’attente d’une pochette avec du nouveau et de celle de ce qu’elle apporte. Une erreur là se verrait ici."
+          },
+          "packets": {
+            "title": "Sardy et Velenik : 660 vignettes en pochettes de cinq",
+            "setting": "Un album de 660 vignettes, pochettes de cinq différentes, collection en solitaire.",
+            "reads": "La note de Sardy et Velenik (Université de Genève, 2010) donne pour leur album la somme de W. Stadje : 930,84 pochettes. Achetées une à une, ce seraient 4666,3 vignettes, soit 933,27 pochettes : qu’une pochette ne contienne jamais deux fois la même vignette économise 2,4 pochettes.",
+            "why": "Vérifie la chaîne avec pochettes par un calcul tout autre : une somme à signes alternés sur tous les groupes de vignettes qui peuvent manquer, ici en fractions exactes."
+          },
+          "table": {
+            "title": "Un album après 699 pochettes",
+            "setting": "660 vignettes, pochettes de cinq, seul ; 699 pochettes ouvertes.",
+            "reads": "Le tableau de Sardy et Velenik : en moyenne 550 vignettes différentes après 233 pochettes, 640 après 466, 657 après 699 et 660 après 932. Chaque vignette est dans une pochette avec 5/660 et manque après p pochettes avec (1 − 5/660)^p.",
+            "why": "Vérifie la part remplie que la page trace en pointillés : après 699 pochettes, 656,76 vignettes sont collées en moyenne ; la note arrondit à des vignettes entières, une demi-vignette est donc admise. Ses deux premiers chiffres sont arrondis plus grossièrement : 547,8 et 640,9."
+          },
+          "exhibit": {
+            "title": "L’album de l’exposition : 680 vignettes",
+            "setting": "680 vignettes, pochettes de cinq, seul.",
+            "reads": "La même somme que chez Sardy et Velenik, avec 680 vignettes au lieu de 660 : 963,16 pochettes en moyenne.",
+            "why": "Vérifie le chiffre sur lequel porte la question de l’exposition avec la même somme indépendante.",
+            "step": "La source écrit la somme pour 660 vignettes ; pour 680, 680 se met là où figure 660. Rien d’autre ne change : la dérivation (Stadje 1990) vaut pour tout n et tout k."
+          },
+          "twice": {
+            "title": "Malchance : plus du double de pochettes",
+            "setting": "680 vignettes, pochettes de cinq, seul ; plus de 1926 pochettes, le double de la moyenne.",
+            "reads": "S’il manque encore une vignette après t pochettes, alors il en manque au moins une donnée. Une vignette donnée manque avec (1 − k/n)^t, la probabilité vaut donc au plus n·(1 − k/n)^t : 0,0456 % pour 680 vignettes et 1926 pochettes.",
+            "why": "Vérifie la distribution que la page calcule en avant, pochette après pochette, loin dans sa queue : 0,0456 % contre exactement 0,0456 %, la borne 0,022 % plus haut. Elle compte deux fois un album auquel il manque deux vignettes ; ici, ce sont environ 2 sur 10 000 des albums inachevés. Un millième est admis.",
+            "step": "Les sources prennent un coupon par achat : un coupon donné manque après T achats avec (1 − 1/n)^T, et la probabilité qu’il en manque un quelconque vaut au plus n fois plus (l’inégalité de Boole). Avec des pochettes de k vignettes différentes, une vignette donnée est dans une pochette avec k/n, indépendamment des autres pochettes : elle manque après t pochettes avec (1 − k/n)^t ; le reste ne change pas."
+          }
+        }
+      },
+      "symbols": {
+        "album_ET": "achats jusqu’à ce que chaque vignette soit là, en moyenne",
+        "album_n": "vignettes dans l’album",
+        "album_H": "le n-ième nombre harmonique, 1 + 1/2 + … + 1/n",
+        "album_H2": "la somme des inverses des carrés, 1 + 1/4 + … + 1/n²",
+        "album_sigma": "écart type des achats",
+        "album_EP": "pochettes jusqu’à l’album plein, en moyenne",
+        "album_j": "vignettes qui manquent ensemble, dans un terme de la somme",
+        "album_F": "vignettes différentes dans l’album après p pochettes, en moyenne",
+        "album_p": "pochettes ouvertes",
+        "album_short": "probabilité que l’album ne soit pas plein après t pochettes",
+        "album_k": "vignettes par pochette",
+        "album_t": "pochettes achetées"
+      }
+    }
+  }
+}

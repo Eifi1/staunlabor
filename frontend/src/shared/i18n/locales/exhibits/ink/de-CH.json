@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "ink": {
+      "view": "Der Tintenhaufen von oben: jedes Teilchen ein Gitterquadrat, das neueste Zehntel farbig; solange er wächst, gestrichelt der Ring, von dem die Wanderer starten.",
+      "at": {
+        "plates": "Zwischen zwei Acrylplatten liegt Tinte, dünn gepresst. Zieht man die Platten auseinander, wird die Tinte nach innen gezogen, und vom Rand her dringt Luft nach.",
+        "fingers": "Die Grenze zwischen Luft und Tinte bleibt nicht glatt. Finger aus Luft wachsen in die Tinte, ihre Spitzen teilen sich, und die Hälften teilen sich wieder.",
+        "fractal": "Am Ende sieht die Tinte aus wie ein verzweigter Baum, in dem jeder kleine Teil dem grösseren gleicht, zu dem er gehört: ein Fraktal. Wie viel Tinte enthält ein Muster, das doppelt so breit ist?"
+      },
+      "play": {
+        "title": "Die Tinte wachsen lassen",
+        "hint": "Ein Teilchen wandert von weit her zufällig umher, bis es den Haufen berührt, und bleibt dort haften; dann das nächste. Der Haufen verzweigt sich wie die Tinte zwischen den Platten. Wählen Sie, wie viele Teilchen es sind und wie leicht sie haften; «Neuer Startwert» lässt einen anderen Haufen wachsen, derselbe Startwert jedes Mal denselben.",
+        "grow": "Wachsen lassen",
+        "again": "Nochmals wachsen lassen",
+        "finish": "Fertig wachsen",
+        "new": "Neuer Startwert",
+        "particles": "Teilchen",
+        "sticking": "Haftwahrscheinlichkeit",
+        "caption": "Der Haufen auf einem Quadratgitter, von oben gesehen; das neueste Zehntel seiner Teilchen farbig. Schematisch.",
+        "waiting": "Nur der Keim liegt da. «Wachsen lassen» schickt die Wanderer los.",
+        "growing": "{{count}} Teilchen haften.",
+        "grown": "Gewachsen: {{count}} Teilchen. {{walkers}} Wanderer sind losgezogen; {{killed}} davon haben sich zu weit entfernt und wurden ersetzt.",
+        "expected": "Eine Gerade auf logarithmischen Achsen heisst N ∝ R^D, und ihre Steigung ist die Dimension D: etwa 1.71. Doppelt so breit enthält der Haufen 2^1.71 ≈ 3.3-mal so viele Teilchen, nicht 4-mal wie eine gefüllte Scheibe."
+      },
+      "figures": {
+        "particles": "Teilchen",
+        "reach": "Reichweite (Gitterschritte)",
+        "gyration": "Gyrationsradius (Gitterschritte)",
+        "dimension": "Gemessene Dimension"
+      },
+      "chart": {
+        "title": "Masse gegen Radius",
+        "hint": "Die Teilchenzahl N gegen den Gyrationsradius R_g des Haufens, während er wuchs, beide Achsen logarithmisch. Ein Potenzgesetz N ∝ R^D ist eine Gerade der Steigung D.",
+        "empty": "Eine Anpassung braucht mindestens 71 Teilchen.",
+        "measured": "Der Haufen beim Wachsen",
+        "dla": "Steigung 1.71 (DLA)",
+        "disc": "Steigung 2 (gefüllte Scheibe)",
+        "count_axis": "Teilchen N",
+        "radius_axis": "Gyrationsradius R_g (Gitterschritte)",
+        "fit": "Die Gerade durch die Punkte bei 50, 59, 71 und 84 Teilchen und deren Verdopplungen hat die Steigung {{dimension}}."
+      },
+      "model": {
+        "intro": "Zwischen zwei nahen Platten im Abstand b fliesst eine Flüssigkeit, wie Wasser durch poröses Gestein fliesst: Ihre mittlere Geschwindigkeit folgt dem Gefälle des Drucks, nach dem Gesetz von Darcy mit der Durchlässigkeit b²/12; und weil nichts von ihr verloren geht, gehorcht der Druck der Laplace-Gleichung.",
+        "darcy": "Je enger der Spalt und je zäher die Flüssigkeit, desto langsamer fliesst sie das Druckgefälle hinab; und der Druck liegt so glatt wie möglich, an jeder Stelle das Mittel seiner Umgebung.",
+        "unstable": "Wo Luft die Tinte zurückdrängt, trifft eine Beule der Grenze, die vorauseilt, auf ein steileres Druckgefälle und eilt noch schneller voraus: Die ebene Grenze ist instabil (Saffman und Taylor, 1958). Die Oberflächenspannung glättet die kurzen Beulen. Eine Welle der Wellenzahl k wächst mit der Rate",
+        "rate": "Lange Wellen wachsen proportional zur Geschwindigkeit der Grenze; kurze glättet die Oberflächenspannung, je kürzer, desto stärker. Dazwischen wächst eine Wellenlänge am schnellsten: das λc des Tricks.",
+        "channel": "In einem langen, schmalen Kanal gewinnt ein Finger und eilt den anderen davon. Saffman und Taylor fanden seine Form; ihre Versuche zeigten, dass er bei hoher Geschwindigkeit den halben Kanal füllt.",
+        "finger_caption": "Der Finger aus Luft nach Saffman und Taylor in der farbigen Tinte eines Kanals; weit hinter der Spitze füllt er die halbe Breite. Schematisch.",
+        "finger_view": "Ein Finger aus Luft in einem Kanal voller Tinte, die Spitze rechts, weit dahinter halb so breit wie der Kanal.",
+        "finger": "Der Rand des Fingers, seine Spitze bei x = 0; weit dahinter, wo der Kosinus auf null fällt, ist der Finger λ der halben Breite breit, hier die Hälfte.",
+        "walkers": "Diffusionsbegrenzte Aggregation (Witten und Sander, 1981) lässt dieselben Verzweigungen aus dem Zufall wachsen: Ein Teilchen wandert zufällig umher, bis es den Haufen berührt, und haftet. Die Wahrscheinlichkeit, zuerst berührt zu werden, gehorcht der Laplace-Gleichung wie der Druck der Tinte, und der Haufen wächst dort am schnellsten, wo sie am steilsten abfällt, wie die Grenze zwischen den Platten. DLA ist diese Strömung mit Zufall darin (Paterson, 1984).",
+        "mass": "Doppelt so breit enthält der Haufen 2^D ≈ 3.3-mal so viele Teilchen, nicht 4-mal wie eine gefüllte Scheibe: ein Fraktal der Dimension D, zwischen der 1 einer Linie und der 2 einer Fläche.",
+        "lattice": "Auf einem Quadratgitter wachsen sehr grosse Haufen entlang seiner Achsen aus, und ihre Dimension wandert gegen 3/2 (Halsey, 2000); 64 Haufen zu 2000 Teilchen, wie die Seite sie wachsen lässt, messen im Mittel 1.707."
+      },
+      "symbols": {
+        "b": "Spalt zwischen den Platten",
+        "mu": "Viskosität der Flüssigkeit",
+        "u": "mittlere Geschwindigkeit der Flüssigkeit",
+        "p": "Druck",
+        "s": "Wachstumsrate der Welle",
+        "k": "Wellenzahl der Welle: 2π durch ihre Wellenlänge",
+        "V": "Geschwindigkeit der Grenze",
+        "sigma": "Oberflächenspannung",
+        "x": "Ort längs des Kanals, in halben Breiten, ab der Spitze des Fingers",
+        "y": "Ort quer zum Kanal, in halben Breiten",
+        "lambda": "Anteil des Kanals, den der Finger füllt",
+        "N": "Teilchen im Haufen",
+        "Rg": "Gyrationsradius: die Wurzel aus dem mittleren Abstandsquadrat der Teilchen von ihrem Schwerpunkt",
+        "D": "fraktale Dimension",
+        "lattice": "Gitterschritte",
+        "lambda_c": "am schnellsten wachsende Wellenlänge"
+      },
+      "computed": {
+        "system": "Hier bewegt sich nichts nach einer Differentialgleichung. Der Haufen wächst auf einem Quadratgitter aus einem Keim in seiner Mitte, ein Teilchen nach dem anderen, jedes ein Wanderer, der zufällig Schritte macht. Jeder Wanderer startet auf einem Ring fünf Gitterschritte jenseits des fernsten Teilchens, an einem Gitterpunkt, der unter denen des Rings gleich wahrscheinlich gezogen wird.",
+        "ring": "Der Startring: die Gitterpunkte, deren Abstand vom Keim zwischen R_l und R_l + 1 liegt.",
+        "xy": "Gitterplatz",
+        "Rl": "Startradius",
+        "rmax": "Abstand des fernsten Teilchens vom Keim",
+        "walk": "Der Wanderer tritt auf einen seiner vier Nachbarn, jeden mit der Wahrscheinlichkeit 1/4; ein Schritt auf den Haufen wird nicht gemacht. Neben dem Haufen haftet er mit der Haftwahrscheinlichkeit s, bei s = 1 bei der ersten Berührung. Ein Wanderer, der sich dreimal R_l weit vom Keim entfernt, wird entfernt und ein neuer gestartet.",
+        "far": "Wo k Schritte ihn nicht neben ein Teilchen bringen können (gezählt vom Kreis des fernsten Teilchens aus oder aus einer Karte des Abstands jedes Platzes zum Haufen), macht der Wanderer die k Schritte auf einmal: Um 45° gedreht verschiebt jeder Schritt x + y und x − y um je ±1, unabhängig voneinander.",
+        "jump": "Nach k Schritten hat sich jede Diagonale um das Doppelte der Anzahl Einsen unter k Zufallsbits verschoben, weniger k: derselbe Weg wie Schritt für Schritt, nur schneller.",
+        "k": "auf einmal gemachte Schritte",
+        "steps": "Schritte",
+        "B": "Einsen unter k Zufallsbits, jedes 0 oder 1 mit der Wahrscheinlichkeit 1/2",
+        "fit": "Die Dimension wird angepasst, während der Haufen wächst: ln N gegen ln R_g bei N = 50, 59, 71 und 84 Teilchen und deren Verdopplungen, eine Gerade nach der Methode der kleinsten Quadrate.",
+        "least": "Die Steigung der Ausgleichsgeraden durch die Punkte (ξ_j, η_j).",
+        "Nj": "Teilchen beim j-ten Punkt: 50, 59, 71, 84, dann jeweils verdoppelt",
+        "RgN": "Gyrationsradius der ersten N_j Teilchen",
+        "random": "Alle Zufallszahlen kommen aus einem Zufallsgenerator mit Startwert (Mulberry32, auf ganzen 32-Bit-Zahlen): die Richtungen zu je zwei Bits, sechzehn aus einer Zahl. Derselbe Startwert lässt denselben Haufen wachsen, in Ihrem Browser, im Rechenkern der Seite und in ihren Tests, Platz für Platz.",
+        "check": "Die Tests der Seite zählen über jedes Paar von Zufallszahlen, wo ein Sprung von bis zu acht Schritten landet, und finden genau, wohin die einzelnen Schritte führen; sie halten die Abstandskarte an den Abstand jedes Platzes von jedem Teilchen und den Start an jeden Punkt seines Rings. Eine Linie misst 1 und eine gefüllte Scheibe 2. Gerechnet wird in Ihrem Browser, mit denselben Formeln wie im Rechenkern der Seite.",
+        "left_out": "Weggelassen: die Tinte selbst, ihre Viskosität und Oberflächenspannung, der Film, den sie auf den Platten lässt, und wie schnell die Platten auseinandergehen; davon wissen die Wanderer nichts. Ihr Gitterschritt steht für die Breite, unter der die Oberflächenspannung jede Beule glättet. Weggelassen auch: das Quadratgitter, das DLA spürt, und die weit entfernten Wanderer, die in der Ebene früher oder später zurückkämen."
+      },
+      "sweet": {
+        "tips": "Die Spitzen fangen die Wanderer ab. Ein Wanderer, der von aussen kommt, trifft auf die Spitze eines Asts, lange bevor er den Weg hinab in einen Fjord zwischen zwei Ästen findet: So wachsen die Spitzen, und die Fjorde bleiben leer, auf jeder Grösse. Darum verzweigt sich der Haufen und füllt sich nie.",
+        "newest_title": "Wo das neueste Zehntel haftete, im Haufen des Exponats aus {{particles}} Teilchen",
+        "all_inside": "Alle Teilchen innerhalb der halben Reichweite",
+        "inside": "Neuestes Zehntel innerhalb der halben Reichweite beim Ankommen",
+        "outside": "Neuestes Zehntel im äusseren Fünftel",
+        "ink": "Zwischen den Platten setzt die Oberflächenspannung eine kleinste Breite: Eine Welle der Wellenlänge λc wächst am schnellsten. Ein Finger, der viel breiter ist, wird an seiner Spitze instabil und teilt sich; die Hälften wachsen und teilen sich wieder. Bischofberger und Kollegen messen λc als die halbe Breite eines Fingers kurz bevor er sich teilt.",
+        "fastest_reads": "Ein engerer Spalt oder eine schnellere Grenze gibt feinere Finger, eine stärkere Oberflächenspannung gröbere.",
+        "oil": "Gerechnet für das Silikonöl der Zelle von Ristroph und Kollegen, {{viscosity}} mPa·s und {{tension}} mN/m; die Tinte des Exponats kennen wir nicht. Sie massen die Fjorde zwischen den Fingern halb so breit wie λc.",
+        "gap": "Spalt zwischen den Platten",
+        "speed": "Geschwindigkeit der Grenze",
+        "fastest": "Am schnellsten wachsende Wellenlänge λc",
+        "split": "Breitester Finger vor der Teilung, 2λc",
+        "walkers": "Die Wanderer kennen keine Oberflächenspannung: Ihre kleinste Breite ist ein Gitterschritt, und so teilen sich ihre Äste auf jeder Grösse bis hinab zu ihm."
+      }
+    },
+    "checks": {
+      "cases": {
+        "ink": {
+          "dimension": {
+            "title": "Der Haufen des Exponats hat die Dimension von DLA",
+            "setting": "Der Haufen des Exponats: 2000 Teilchen, haftend bei der ersten Berührung, ab dem Startwert 1981.",
+            "reads": "In der Ebene haben DLA-Haufen die fraktale Dimension D ≈ 1.71: Die Zahl der Teilchen wächst mit der Grösse des Haufens wie N ∝ R^D. Witten und Sander nahmen den Gyrationsradius als Grösse.",
+            "why": "Prüft den Weg, den Start, das Haften und die Anpassung zusammen: Der Haufen des Exponats misst 1.729, 1.1 % über 1.71. Erlaubt: dreimal die Streuung eines Haufens, 14 %. Ein Weg, der eine Richtung bevorzugt, oder Wanderer, die in die Fjorde schlüpfen, würden ihn weit verschieben.",
+            "step": "Die Quellen geben D für grosse Haufen ohne Gitter; ein einzelner Haufen von 2000 streut darum. Aus den Startwerten 0 bis 63 gewachsen, messen 64 Haufen von 2000 im Mittel 1.707 und streuen um σ_D = 0.081; dreimal das, durch 1.71, sind die erlaubten 14 %. Auf einem Quadratgitter wandern sehr grosse Haufen gegen 3/2; bei 2000 Teilchen zeigt das Mittel davon nichts."
+          },
+          "sticking": {
+            "title": "Bei einer Hälfte haftet die Hälfte der Versuche",
+            "setting": "1000 Teilchen bei der Haftwahrscheinlichkeit 1/2, ab dem Startwert 1981.",
+            "reads": "Jedes Mal, wenn ein Wanderer neben dem Haufen steht, haftet er mit der Wahrscheinlichkeit s: ein Bernoulli-Versuch. Von T Versuchen haften im Mittel s·T, und der Anteil, der haftet, hat den Standardfehler √(s(1 − s)/T).",
+            "why": "Prüft den Haftversuch: Von 2027 Versuchen hafteten 999, 49.28 %, 1.4 % unter einer Hälfte. Erlaubt: drei Standardfehler des Anteils, 6.7 %.",
+            "step": "Jedes Teilchen ausser dem Keim haftete bei genau einem Versuch; der Anteil ist also (N − 1)/T. Bei rund 2000 Versuchen hat ein Anteil nahe einer Hälfte den Standardfehler √(1/(4·2000)) = 1.1 Prozentpunkte; drei davon, durch eine Hälfte, sind 6.7 %."
+          },
+          "fastest": {
+            "title": "Die schnellste Welle, gefunden durch Absuchen der Wachstumsrate",
+            "setting": "Ein Spalt von 0.508 mm, die Grenze mit 2.5 mm/s, Silikonöl mit 50.6 mPa·s und 20.5 mN/m.",
+            "reads": "Die instabilste Wellenlänge nach Saffman und Taylor in einer Hele-Shaw-Zelle mit dem Spalt b, wie Bischofberger, Ramachandran und Nagel und Ristroph und Kollegen sie schreiben: λc = π·b·√(σ/(µV)).",
+            "why": "Prüft die Wachstumsrate, die die Seite hinschreibt: Ihr Maximum, mit dem goldenen Schnitt gesucht, liegt bei 20.32 mm, wo die Formel es hinsetzt, auf ein Millionstel.",
+            "step": "Die Herleitung in Wikipedia gibt die Wachstumsrate einer Welle der Wellenzahl k auf einer ebenen Grenze, mit dem Drucksprung σk² der Oberflächenspannung darin; mit der Durchlässigkeit b²/12 der Zelle (Hele-Shaw-Strömung) und ohne die Viskosität der Luft lautet sie s(k) = kV − (σb²/(12µ))k³. Am grössten ist sie, wo V = (σb²/(4µ))k², bei λ = 2π/k = π·b·√(σ/(µV))."
+          },
+          "fjord": {
+            "title": "Die halbe schnellste Wellenlänge: die Breite der Fjorde",
+            "setting": "Ein Spalt von 0.508 mm, die Grenze mit 2.5 mm/s, Silikonöl mit 50.6 mPa·s und 20.5 mN/m.",
+            "reads": "Ristroph und Kollegen drückten Luft in Silikonöl in einem Kanal mit einem Spalt von 0.0508 cm und massen die Fjorde aus Öl, die zwischen den Fingern bleiben: Wo einer entstand, bewegte sich die Grenze mit V0 = 0.25 cm/s, und sein Fuss war W0 = 1.08 cm breit. Sie fanden die Fjorde halb so breit wie λc.",
+            "why": "Prüft λc an einer Messung: Die Hälfte davon ist 10.16 mm, 5.9 % unter den gemessenen 10.8 mm. Erlaubt: die Unsicherheiten des Artikels für λc und für W0, 9 % und 6 %, zusammen 10.8 %.",
+            "step": "Das λc der Seite mit Spalt, Geschwindigkeit, Viskosität und Oberflächenspannung des Artikels, halbiert. Die beiden Unsicherheiten sind unabhängig und addieren sich als √(0.09² + 0.06²) = 0.108."
+          },
+          "finger": {
+            "title": "Der Finger nach Saffman und Taylor füllt den halben Kanal",
+            "setting": "Der Finger, der unter «Mathematischer Hintergrund» gezeichnet ist, λ = 1/2, drei halbe Kanalbreiten hinter seiner Spitze.",
+            "reads": "In einem langen Kanal gewinnt ein Finger, und bei hoher Geschwindigkeit ist er halb so breit wie der Kanal. Die Form nach Saffman und Taylor für einen Finger, der den Anteil λ füllt, ist x = (2(1 − λ)/π)·ln cos(πy/(2λ)), die Wände bei y = ±1.",
+            "why": "Prüft die Formel des gezeichneten Fingers: Drei halbe Breiten hinter seiner Spitze füllt er 49.997 % des Kanals. Erlaubt: 0.01 %. Was die Hälfte auswählt, die Oberflächenspannung, rechnet die Seite nicht.",
+            "step": "Nach y aufgelöst: y = (2λ/π)·arccos(e^(πx/(2(1 − λ)))). Mit fallendem x nähert sich der Arkuskosinus π/2 und y dem Wert λ; bei x = −3 fehlen (2λ/π)·e^(−3π) = 2.6·10⁻⁵."
+          }
+        }
+      },
+      "symbols": {
+        "ink_N": "Teilchen",
+        "ink_Rg": "Gyrationsradius des Haufens",
+        "ink_D": "fraktale Dimension",
+        "ink_sigma_D": "Streuung der Dimension eines Haufens",
+        "ink_tries": "Haftversuche: wie oft ein Wanderer neben dem Haufen stand",
+        "ink_s": "Haftwahrscheinlichkeit",
+        "ink_error": "Standardfehler des Anteils, der haftet",
+        "ink_k": "Wellenzahl einer Welle auf der Grenze",
+        "ink_V": "Geschwindigkeit der Grenze",
+        "ink_sigma": "Oberflächenspannung",
+        "ink_b": "Spalt zwischen den Platten",
+        "ink_mu": "Viskosität des Öls",
+        "ink_lambda_c": "am schnellsten wachsende Wellenlänge",
+        "ink_W0": "Breite eines Fjords an seinem Fuss",
+        "ink_x": "Ort längs des Kanals, in halben Breiten, ab der Spitze des Fingers",
+        "ink_y": "Ort quer zum Kanal, in halben Breiten",
+        "ink_lambda": "Anteil des Kanals, den der Finger füllt"
+      }
+    }
+  }
+}

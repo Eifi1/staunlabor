@@ -5,6 +5,7 @@ import type { SeatsRequest } from "@/shared/types/experiments";
 import { WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/seats";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton } from "./play-controls";
@@ -33,6 +34,7 @@ export function SeatsPage() {
   return (
     <ExhibitFrame
       exhibit="seats"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.seats.at.share")}</p>

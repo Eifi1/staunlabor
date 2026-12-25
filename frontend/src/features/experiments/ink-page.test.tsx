@@ -2,7 +2,7 @@
  * The branching ink against a mocked engine whose answer is the real engine's
  * (`src/test/experiments.ts`): the seed alone at first, its dimension and its
  * chart held back; a cluster grown to its end as the engine grows it
- * (`engine-cases.json`) letting the answer out; a new seed; a check case's
+ * (`simulate/cases`) letting the answer out; a new seed; a check case's
  * "Set it up" growing the exhibit's cluster at once; the trick's finger width
  * for the measured cell.
  */
@@ -11,7 +11,7 @@ import { fireEvent, screen } from "@testing-library/react";
 import { E, legends, mockExperiments, setSlider, showAnswer } from "@/test/experiments";
 import { renderWithProviders } from "@/test/render";
 import { InkPage } from "./ink-page";
-import cases from "./simulate/engine-cases.json";
+import cases from "./simulate/cases/ink.json";
 import { useTried } from "./tried";
 
 beforeEach(() => {
@@ -51,7 +51,7 @@ describe("the branching ink", () => {
     renderWithProviders(<InkPage />);
     await ready();
     setSlider(P.particles, "800");
-    const run = cases.ink.runs.find((r) => r.particles === 800 && r.seed === 1981 && r.sticking === 1);
+    const run = cases.runs.find((r) => r.particles === 800 && r.seed === 1981 && r.sticking === 1);
     expect(run).toBeDefined();
     growOut();
     const { walkers, killed } = run!.counts;

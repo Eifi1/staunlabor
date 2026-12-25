@@ -9,7 +9,7 @@ second program written apart from this engine, by its own random numbers and the
 own arctangent, agrees with the engine, so the case keeps the figure and says so.
 
 The page draws the browser port (``simulate/flock.ts``), held to this engine by
-``engine-cases.json``. The expected values are the sources' numbers and formulas
+``simulate/cases``. The expected values are the sources' numbers and formulas
 worked by hand, never the engine's.
 """
 

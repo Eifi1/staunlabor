@@ -10,7 +10,7 @@ forty counts, so the two of them test the fit, not a forecast.
 What is measured is the engine's
 :func:`~staunlabor.domain.experiments.peppered_moth.figures` and
 :func:`~staunlabor.domain.experiments.peppered_moth.run`, which the page shows through its
-port (``simulate/moth.ts``, held to the engine by ``engine-cases.json``). The expected
+port (``simulate/moth.ts``, held to the engine by ``simulate/cases``). The expected
 values are the sources', worked by hand.
 """
 

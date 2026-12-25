@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "bucket": {
+      "view_scene": "A tüske a dobozában oldalról, rajta az edény metszetben, a hang pedig gyűrűkként",
+      "view_chart": "A szint 1 m-en a hang szerint, a tüskére egyedül és a nyitott és fedeles edényre",
+      "view_trick": "Mennyire jól adja tovább egy felület a mozgását hangként, ka szerint",
+      "at": {
+        "pin": "Egy dobozból fémtüske áll ki. Egy rezgetőegység a zene ütemére fel-le remegteti, 440 Hz-en kevesebb mint egy ezred milliméterrel. Ha odatartja a fülét, szinte semmit sem hall.",
+        "vessel": "Tegyen egy poharat, egy befőttesüveget vagy egy vödröt az aljával a hegyére, és a zene hangosan, tisztán szól az edényből. Az alja a tüskével együtt mozog, és egy hangszóró membránja lesz.",
+        "question": "Miért számít ennyit a nagyobb fenék? És miért szól egy nyitott vödör a mélyekben vékonyabban, mint egy fedeles?"
+      },
+      "play": {
+        "title": "Rátenni és hallgatni",
+        "hint": "Tegyen egy edényt a tüskére, és válassza ki a hangot. A szintek 1 m-re értendők, minden irányra átlagolva; a tüske edénnyel és nélküle is ugyanolyan gyorsan mozog.",
+        "put_on": "Rátenni",
+        "take_off": "Levenni",
+        "vessel": "Edény",
+        "vessels": {
+          "cup": "Pohár",
+          "jar": "Üveg",
+          "bucket": "Vödör"
+        },
+        "top": "Teteje",
+        "open": "nyitott",
+        "lid": "fedő",
+        "hz": "Hang",
+        "hz_hint": "A frekvencia, amelyet a tüske játszik, 50 Hz-től 10 kHz-ig. A jel: 440 Hz, az a hang, amellyel az oldal indul.",
+        "across": "A fenék átmérője",
+        "across_hint": "Minél szélesebb a fenék, annál több levegőt tol. A jelek: pohár 6 cm, üveg 8 cm, vödör 24 cm.",
+        "depth": "Mélység",
+        "depth_hint": "Milyen messzire jut a hang a fenék belső oldalától a nyílásig. A jelek: pohár 9 cm, üveg 12 cm, vödör 25 cm; a 0 egy lapos lemez.",
+        "speed": "A tüske sebessége",
+        "speed_hint": "Legfeljebb milyen gyorsan mozog a tüske fel és le: az erősítő hangereje. A jel: 2 mm/s, mint az elején.",
+        "caption": "A doboz a rezgetőegységgel, a tüske és, ha rátette, az edény metszetben, az aljával a hegyen. A gyűrűk a hangot mutatják, annál erősebben, minél hangosabb 1 m-en; a remegés erősen túlzott.",
+        "pin_short": "Tüske",
+        "level_short": "1 m-en: {{db}} dB",
+        "status": {
+          "alone": "A tüske egyedül, {{hz}} Hz: {{pin}} dB 1 m-en.",
+          "on": "Az edénnyel: {{vessel}} dB {{pin}} dB helyett, {{gain}} dB-lel hangosabb."
+        },
+        "pin_tile": "Tüske egyedül",
+        "vessel_tile": "Edénnyel",
+        "gain_tile": "Hangosabb",
+        "closed_tile": "Fedővel",
+        "open_tile": "Nyitva",
+        "low_tile": "Hangosabb, egészen mélyen",
+        "corner_tile": "Nyitva olyan hangos, mint zárva",
+        "swing_tile": "A tüske kitérése",
+        "area_tile": "Fenék a hegyhez képest",
+        "ka_tile": "A fenék ka-ja",
+        "sound_hint": "Szinuszhang a választott frekvencián, olyan hangosan, ahogy 1 m-en szól: 70 dB teljes hangerőn, a tüske egyedül néma marad. 4 kHz fölött csend."
+      },
+      "chart": {
+        "caption": "A szint 1 m-en a hang szerint, 50 Hz-től 10 kHz-ig: a tüske egyedül és, ha rátette, az edény nyitva és fedővel (a nem választott szaggatott); a pont a választott hangnál, a pontozott vonal 0 dB-nél.",
+        "axis_db": "dB 1 m-en",
+        "axis_hz": "Hz",
+        "pin_line": "tüske",
+        "open_line": "nyitott",
+        "closed_line": "fedő"
+      },
+      "trick": {
+        "caption": "Mennyire jól adja tovább egy felület a mozgását hangként: r a ka függvényében, mindkettő logaritmikus skálán. Dugattyú falban (szaggatott), szabad felület zárt hátoldallal (fele annyi) és a nyitott vödör. A pontok: a tüske hegye és a nyitott vödör feneke 440 Hz-en.",
+        "pin_dot": "tüske",
+        "bottom_dot": "vödör",
+        "wall_line": "falban"
+      },
+      "model": {
+        "intro": "Egy hangszóró ide-oda tolja a levegőt. Hogy ebből hang lesz-e, attól függ, mekkora a toló felület a hullámhosszhoz képest: egy kis felület a levegőt főleg oldalra nyomja, ahelyett hogy hullámként elküldené.",
+        "power": "A teljesítmény, amelyet egy S felület átad a levegőnek, miközben U sebességgel ide-oda mozog. r a sugárzási ellenállása ρcS-sel osztva (Aarts 2026): a mozgásnak az a része, amely hangként távozik.",
+        "wall": "Egy a sugarú, kör alakú dugattyúra egy falban (Aarts 2026, 15. egyenlet): r kis ka-nál (ka)²-tel nő, és ka ≈ 1 fölött eléri az 1-et, ka ≈ 2,5 körül túllendüléssel. k a hullámszám, 2π osztva a hullámhosszal.",
+        "wall_numbers": "440 Hz-en a 3 mm-es tüskehegy ka-ja 0,012, a vödör 24 cm-es fenekéé 0,97: falban r = 0,40-del adná tovább a mozgását hangként.",
+        "open_intro": "Sem a tüske, sem az edény nem áll falban. Egy zárt hátoldalú felület – a hegy a tüskéjén vagy egy fedeles edény feneke – az egész térbe sugároz, és mély hangoknál fele akkora az ellenállása, mint falban (Aarts: a cső a dugattyúval szemben).",
+        "half": "Szabadon, zárt hátoldallal: a fele. Mély hangoknál pontos; ka = 1-nél 11 %-kal Aarts csöve alatt van, és ahol egy felület előre nyalábolja a hangját, legfeljebb 3 dB-lel túl alacsony.",
+        "short": "Nyitott edény: a fenék belső oldala az edényben lévő levegőt ellentétes irányba tolja, és az a nyílásnál lép ki, d úttal távolabb. Két ellentétes forrás mély hangoknál szinte kioltja egymást: ez az akusztikus rövidzár. d a h mélység és a lemez saját pereme, 8a/(3π) (Soares és Debut 2023).",
+        "short_numbers": "A vödörnél d = 35,2 cm. Nyitva és fedővel 294 Hz-en egyformán hangos; fölötte nyitva hangosabb, alatta halkabb: 100 Hz-en 8,7 dB-lel, 50 Hz-en 14,6 dB-lel. Egy mélység nélküli lapos lemez Mellow és Kärkkäinen szabad térben rezgő korongja.",
+        "level": "A szint 1 m-en: a hangteljesítmény 1 pW-hoz képest decibelben, egy 1 m sugarú gömbre elosztva (Wikipedia, „Sound power”: L_W = L_p + 10·log₁₀(A_S/A₀)).",
+        "level_numbers": "440 Hz-en és 2 mm/s-nál a tüske egyedül −17,7 dB-t ér el, az 1 kHz-es hallásküszöb 0 dB-je alatt. A nyitott vödörrel 60,3 dB, 78,0 dB-lel több: a teljesítmény 63 milliószorosa.",
+        "gain": "Mély hangoknál és fedővel a nyereségből csak az átmérők aránya marad: a terület a négyzetével nő, r a ka négyzetével, a teljesítmény tehát a negyedik hatvánnyal.",
+        "gain_numbers": "A vödör, amely 80-szor olyan széles, mint a hegy, így 76,1 dB-t nyer, az üveg 57,0 dB-t, a pohár 52,0 dB-t. Kétszer olyan széles: 12,0 dB-lel hangosabb."
+      },
+      "computed": {
+        "system": "Minden zárt képlet: nincs időbeli ciklus, nincs differenciálegyenlet. Az egyetlen függvény, amelyet egyetlen zsebszámológép sem ismer, a J₁ Bessel-függvény a dugattyú ellenállásában.",
+        "bessel": "Bessel integrálja, a középponti szabállyal N pontban számolva. Erre a periodikus integrandusra N = ⌊x⌋ + 40-nel az utolsó jegyekig pontos.",
+        "solved": "ka = 1 alatt az oldal helyette r sorát veszi, Σ (−1)^(m+1)·(ka)^(2m)/(m!·(m+1)!), hogy 1 − J₁(2ka)/(ka) ne veszítsen jegyeket; ugyanígy az 1 − sin(kd)/(kd) sorát kd = 0,1 alatt. A böngésző minden változáskor újraszámolja a diagram görbéit.",
+        "left_out": "Kihagyva: a rezgetőegység. A tüske a saját sebességével mozgatja a feneket, mintha az edény semmit sem nyomna; egy valódi rezgetőegység lelassul az edény tömege alatt, és a nyereség kisebb. Ugyanígy a fenék hajlása, a falak és a kéz, az edényben lévő levegő mint saját rezonanciájú cső, a doboz a tüske alatt, a terem visszhangjai és az, ahogyan a fül a hangokat súlyozza."
+      },
+      "sweet": {
+        "trick": "A terület kétszer számít. Egy fenék, amely 80-szor olyan széles, mint a hegy, azonos sebességnél 6400-szor annyi levegőt tol. És jobban adja tovább: egy kis felület alól a levegő egyszerűen oldalra tér ki, egy nagynak el kell tolnia. Így r is a területtel nő, a teljesítmény pedig a szélesség negyedik hatványával.",
+        "numbers": "440 Hz-en a hegy r-je 3,7·10⁻⁵, a nyitott vödöré 0,36: 9800-szor annyi. Szorozva a terület 6400-ával 63 millió, 78,0 dB."
+      },
+      "symbols": {
+        "Pi": "kisugárzott hangteljesítmény",
+        "rho": "a levegő sűrűsége, 1,2041 kg/m³ 20 °C-on",
+        "c": "hangsebesség, 343 m/s 20 °C-on",
+        "S": "a rezgő felület területe",
+        "U": "a felület sebessége (amplitúdó)",
+        "r": "sugárzási ellenállás ρcS-sel osztva",
+        "rwall": "egy falban álló kör alakú dugattyú r-je",
+        "J1": "elsőfajú, elsőrendű Bessel-függvény",
+        "k": "hullámszám, 2π osztva a hullámhosszal",
+        "a": "a felület sugara",
+        "f": "hang, a frekvencia",
+        "rclosed": "zárt hátoldalú szabad felület r-je",
+        "ropen": "nyitott edény fenekének r-je",
+        "d": "út a fenék hátoldalától az elülső oldaláig",
+        "h": "az edény mélysége",
+        "L": "szint 1 m-en, minden irányra",
+        "P0": "vonatkoztatási teljesítmény, 1 pW",
+        "DL": "az edény nyeresége mély hangoknál",
+        "D": "a fenék átmérője",
+        "ds": "a tüske hegyének átmérője",
+        "x": "a Bessel-függvény argumentuma, 2ka",
+        "tau": "integrálási változó",
+        "N": "a pontok száma"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bucket": {
+          "pin": {
+            "title": "A tüske egyedül mint monopólus: −17,70 dB",
+            "setting": "A tüske egyedül 440 Hz-en és 2 mm/s-mal, a hegye 3 mm-es.",
+            "reads": "Egy Q forráserősségű monopólus a p = Q/(4πr)·e^(i(ωt − kr)) nyomásteret kelti, és Π = |Q|²/(8πρc) teljesítményt sugároz; egy S területű, U sebességgel rezgő dugattyúra Q = iωρSU, ernyőben 2-es szorzóval. A cső ellenállása fele a dugattyúénak, mert az egész térbe sugároz, a dugattyú csak egy féltérbe. A vonatkoztatási teljesítmény 1 pW, és L_W = L_p + 10·log₁₀(A_S/A₀). Levegő 20 °C-on: kb. 343 m/s és 1,2041 kg/m³.",
+            "why": "A tüske egyedüli szintjét veti össze egy, az egész térbe sugárzó monopólussal. Kézzel: Π = (2π·440 Hz · 1,2041 kg/m³ · 7,07 mm² · 2 mm/s)²/(8π · 1,2041 kg/m³ · 343 m/s) = 2,13·10⁻¹³ W, és 10·log₁₀(0,213) − 10·log₁₀(4π) = −6,71 − 10,99 = −17,70 dB."
+          },
+          "ka_one": {
+            "title": "A fenék falban, ka = 1: 0,4233",
+            "setting": "A fedeles vödör 454,9 Hz-en, ahol a fenekének ka-ja 1.",
+            "reads": "Az azonos sugarú merev, kör alakú dugattyú egy végtelen ernyőben egy féltérbe sugároz; rá Zp/ρc = 1 − J₁(2ka)/(ka) − i·H₁(2ka)/(ka), H₁ a Struve-függvény. ka = 1-nél Z/ρc = 0,238 − 0,558 i a csőre, 0,316 − 0,575 i a gömbsüvegre és 0,423 − 0,647 i a dugattyúra. J_α(x) = Σ (−1)^m/(m!·Γ(m + α + 1))·(x/2)^(2m+α), Γ a gammafüggvény.",
+            "why": "Az oldal Bessel-integrálját veti össze a sorral. Kézzel: J₁(2) = 1 − 1/2 + 1/12 − 1/144 + 1/2880 − … = 0,5767248, tehát r = 0,4232752; Aarts 0,423-ra kerekíti."
+          },
+          "closed_face": {
+            "title": "Fedővel Aarts csövével szemben: 11 %-kal alatta",
+            "setting": "A fedeles vödör 454,9 Hz-en, ka = 1.",
+            "reads": "Mindhárom ellenállás az 1-hez közelít, de a cső és a gömbsüveg szorosan követi egymást; ka = 1-nél Z/ρc = 0,238 − 0,558 i a csőre, 0,316 − 0,575 i a gömbsüvegre és 0,423 − 0,647 i a dugattyúra. Mély hangoknál Z/ρc ≈ ¼·(ka)² a csőre és ½·(ka)² a dugattyúra: a cső ellenállása a fele, mert az egész térbe sugároz, a dugattyú csak egy féltérbe; a gömbsüveg is az egész térbe sugároz, és mély hangoknál 4 %-on belül ugyanakkora az ellenállása, mint a csőé.",
+            "why": "Azt vizsgálja, mennyire tér el ka = 1-nél a dugattyú fele, amelyet az oldal egy zárt hátoldalú szabad felületre vesz, egy az egész térbe sugárzó sugárzótól. Az oldal: 0,4233/2 = 0,2116, 11 %-kal a cső alatt; megengedett, amennyire ott a gömbsüveg és a cső eltér: 0,316/0,238 − 1 = 33 %."
+          },
+          "free_disc": {
+            "title": "A szabadon rezgő korong: 6,76·10⁻⁹",
+            "setting": "Mélység nélküli lapos lemez, 4 cm-es, nyitva, 50 Hz-en.",
+            "reads": "Alacsony frekvenciákon egy merev korong sugárzási impedanciája szabad térben Z_R = 2ρcS·((8/27π²)·(ka)⁴ + i·(4/3π)·ka), a kisugárzott teljesítmény pedig Π = ½·Re(Z)·U² = (ka)⁴·ρcS·(8/27π²)·U². Egy dipólus leírható két közeli, ellentétes fázisban sugárzó, kis d távolságra lévő monopólus párjaként is, ha d ≪ λ.",
+            "why": "Az oldal rövidzárát azon a határon vizsgálja, amelyet egy forrás ismer: mélység nélkül d = 8a/(3π), és ½·(ka)²·(kd)²/6 pontosan (16/27π²)·(ka)⁴. Kézzel ka = 0,01832-nél: 6,76·10⁻⁹; a következő tagokra 10⁻³ megengedett, nagyságrendjük (ka)² = 3,4·10⁻⁴."
+          },
+          "two_sources": {
+            "title": "A nyitott vödör 100 Hz-en: −8,68 dB",
+            "setting": "A vödör nyitva 100 Hz-en, ugyanazzal fedővel szemben.",
+            "reads": "Egy Q forráserősségű monopólus a p = Q/(4πr)·e^(i(ωt − kr)) nyomásteret kelti, és Π = |Q|²/(8πρc) teljesítményt sugároz; egy S területű, U sebességű dugattyúra Q = iωρSU. Egy dipólus leírható két közeli, ellentétes fázisban sugárzó, kis d távolságra lévő monopólus párjaként is, ha d ≪ λ. Alacsony frekvenciákon egy merev korong szabad térben Π = (ka)⁴·ρcS·(8/27π²)·U² teljesítményt sugároz.",
+            "why": "A rövidzárat két ellentétes monopólussal veti össze, minden irányra átlagolva. Kézzel: ½·∫₀^π |1 − e^(i·kd·cos θ)|² sin θ dθ 20 000 gyűrűben, d = 25 cm + 8·12 cm/(3π) = 35,2 cm és kd = 0,6445 mellett, egyetlen monopólus 0,1356-szorosát adja, −8,68 dB.",
+            "step": "Egyik forrás sem adja meg a pár teljesítményét minden kd-re. A kettő d távolságra lévő Q/(4πr) terét összeadva, négyzetre emelve és a gömbre átlagolva egyetlen monopólus 2·(1 − sin(kd)/(kd))-szeresét kapjuk; ez a nyitott és a fedeles arány, ha a fedő egy monopólust hagy meg."
+          },
+          "low_gain": {
+            "title": "Egészen mélyen, 80-szor olyan széles: 76,12 dB",
+            "setting": "A fedeles vödör a tüskével szemben, egyedül, 50 Hz-en.",
+            "reads": "Az első tag az M₀ = 8/3π sugárzási tömeg; a második adja a ½·(ka)² sugárzási ellenállást. Mély hangoknál Z/ρc ≈ ¼·(ka)² a csőre és ½·(ka)² a dugattyúra; a cső ellenállása a fele, mert az egész térbe sugároz. Egy monopólus Π = |Q|²/(8πρc) teljesítményt sugároz, egy S területű, U sebességű dugattyúra Q = iωρSU.",
+            "why": "A vödör nyereségét mély hangoknál az átmérők arányával veti össze. Kézzel: 40·log₁₀(240 mm/3 mm) = 76,12 dB; a fenék ka = 0,11 értékénél a sor következő tagja a teljesítmény (ka)²/6 = 0,2 %-át veszi el, 0,009 dB.",
+            "step": "Egyik forrás sem adja meg a nyereséget. Mindkét felületre r = ¼·(ka)²-tel Π = ½·ρcSU²·r arányos S·a²-tel, az átmérő negyedik hatványával; azonos sebességnél az arány (D/d_s)⁴, decibelben 40·log₁₀(D/d_s)."
+          }
+        }
+      },
+      "symbols": {
+        "bucket_Pi": "kisugárzott hangteljesítmény",
+        "bucket_Q": "a monopólus forráserőssége",
+        "bucket_omega": "körfrekvencia, 2π·440 Hz",
+        "bucket_rho": "a levegő sűrűsége",
+        "bucket_c": "hangsebesség",
+        "bucket_S": "a rezgő felület területe",
+        "bucket_U": "a felület sebessége (amplitúdó)",
+        "bucket_L": "szint 1 m-en",
+        "bucket_r": "sugárzási ellenállás ρcS-sel osztva",
+        "bucket_ka": "hullámszám szorozva a sugárral",
+        "bucket_J1": "elsőfajú, elsőrendű Bessel-függvény",
+        "bucket_x": "J₁ argumentuma",
+        "bucket_m": "a sor indexe",
+        "bucket_rpipe": "Aarts csövének ellenállása ka = 1-nél",
+        "bucket_rcap": "Aarts gömbsüvegének ellenállása ka = 1-nél",
+        "bucket_ratio": "a pár teljesítménye egyetlen monopóluséhoz képest",
+        "bucket_kd": "hullámszám szorozva a források távolságával",
+        "bucket_d": "a két forrás távolsága",
+        "bucket_theta": "szög a források tengelyétől",
+        "bucket_DL": "a vödör nyeresége",
+        "bucket_D": "a fenék átmérője",
+        "bucket_ds": "a hegy átmérője"
+      }
+    }
+  }
+}

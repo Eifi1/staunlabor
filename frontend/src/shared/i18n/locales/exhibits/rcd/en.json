@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "rcd": {
+      "at": {
+        "box": "In the fuse box, beside the circuit breakers, there is often a wider switch with a test button. Inside is an iron ring, and both wires of the circuit run through it: the one out to the appliance and the one back.",
+        "you": "Here a side path opens for the current, for instance through a person into the earth. You set how much resistance it has. Does the switch notice, and how fast must it be?"
+      },
+      "view_scene": "Two wires run from the mains through a switch and an iron ring to the appliance; behind the ring a side path branches off",
+      "view_wave": "Above, the currents out and back through the ring; below, what is left of the two, over time",
+      "view_zones": "How long which current may flow: curve c1, the switch’s steps and the current in the side path",
+      "scene": {
+        "ring": "Iron ring",
+        "out": "out {{amps}} A",
+        "back": "back {{amps}} A",
+        "load": "Appliance",
+        "trip": "Release",
+        "mains": "230 V",
+        "time": "{{ms}} ms",
+        "astray": "{{ma}} mA",
+        "ground": "into the earth",
+        "wires": "from wire to wire"
+      },
+      "wave": {
+        "above": "Through the ring, out and back, in A",
+        "below": "What is left, in mA",
+        "caption": "Time runs below in milliseconds; at 0 the side path opens. The current back counts the other way round because it passes the ring in the other direction. What is left has a much finer scale of its own, which adapts; dashed is the switch’s rated current."
+      },
+      "zones": {
+        "c1": "Curve c1: below it, fibrillation is unlikely",
+        "steps": "The longest a {{ma}} mA switch may take",
+        "along": "Current in the side path, in mA",
+        "caption": "Upwards the duration, both axes in powers of ten. The thick line is your current for as long as it can flow at most; an arrow means the switch need not cut off. The curve holds for alternating current from the left hand to the feet."
+      },
+      "compare": {
+        "view": "Two bars: how much of what it is set to each of the two switches is given",
+        "breaker": "Circuit breaker for 16 A",
+        "breaker_says": "{{amps}} A flow; {{holds}} A it must carry for an hour",
+        "ring": "Residual-current device of 30 mA",
+        "ring_says": "{{ma}} mA are missing; from {{rated}} mA on it must cut off",
+        "caption": "The same moment for two switches: 10 A in the appliance, 230 mA into the earth. The line is each one’s own mark, 18.1 A or 30 mA; the bars are multiples of it."
+      },
+      "play": {
+        "title": "Open a side path",
+        "hint": "Let the time run: after two oscillations the side path opens. Then change its resistance, the switch or where the side path leads, and let the time run again.",
+        "caption": "40 times slower than in reality. The arrows show the current at this instant, the numbers its effective value. When current is missing, the ring lights up; how brightly is only a hint. Here the switch takes the longest time it is allowed.",
+        "path": "The side path leads",
+        "path_ground": "into the earth",
+        "path_wires": "to the other wire",
+        "rated": "The switch’s rated current",
+        "load": "Current in the appliance",
+        "load_hint": "What the appliance needs, as an effective value. A 2300 W kettle takes 10 A.",
+        "path_kohm": "Resistance of the side path",
+        "path_kohm_hint": "Everything along the side path taken together. The more of it, the less current takes it.",
+        "out": "Out",
+        "back": "Back",
+        "missing": "Missing",
+        "share": "Missing share",
+        "limit": "Switch off after at most",
+        "curve": "Without cutting off, at c1 after",
+        "status": {
+          "must_high": "{{missing}} mA are missing. The switch must be off after {{limit}} ms at most. Without it the current would reach curve c1 after {{curve}} ms.",
+          "must_low": "{{missing}} mA are missing. The switch must be off after {{limit}} ms at most. Even without it this current would not reach curve c1.",
+          "may_high": "{{missing}} mA are missing, more than half of {{rated}} mA but less than the whole: the switch may cut off but need not. If it stays on, curve c1 is reached after {{curve}} ms.",
+          "may_low": "{{missing}} mA are missing, more than half of {{rated}} mA but less than the whole: the switch may cut off but need not. This current does not reach curve c1.",
+          "not_high": "{{missing}} mA are missing, at most half of {{rated}} mA: the switch must stay on. After {{curve}} ms curve c1 is reached.",
+          "not_low": "{{missing}} mA are missing, at most half of {{rated}} mA: the switch must stay on. This current does not reach curve c1.",
+          "blind_high": "As much flows back as out, the ring misses nothing: the switch stays on although {{astray}} mA take the side path. After {{curve}} ms curve c1 is reached.",
+          "blind_low": "As much flows back as out, the ring misses nothing: the switch stays on although {{astray}} mA take the side path. This current does not reach curve c1."
+        }
+      },
+      "model": {
+        "intro": "No current gets lost in a circuit: as much as flows out to the appliance through one wire flows back through the other. The switch leads both through the same iron ring. Because they pass it in opposite directions, their magnetic fields cancel in the iron.",
+        "ring": "All the way round the ring only the sum of the currents through its hole counts: out minus back, at every instant.",
+        "any_load": "If 10 A flow through the appliance and 230 mA take the side path into the earth, 10.23 A pass the ring on the way out and 10 A on the way back: 2.2 % are missing. Without a side path nothing is left in the model, at 16 A as little as at 1 A. That is why the switch can watch for such small currents.",
+        "to_transformer": "What is left magnetises the iron in step with the mains. A winding round the ring turns this into the current that releases the switch. That is a transformer:",
+        "astray": "Along the side path flows what the mains voltage drives through its resistance. If it leads into the earth, exactly that is missing in the ring.",
+        "resistance": "The slider starts at 1000 Ω. That is what the trade association BEAMA reckons for the inside of the body; the skin can add several thousand ohms, and shoes and floor come on top. An IEC report of 1984 gives for 220 V from hand to hand or hand to foot, with a large area of contact and dry skin: at most 1000 Ω for 5 % of people, at most 1350 Ω for half of them.",
+        "times": "This is the longest a switch without a built-in delay may take under the standard EN 61008-1. Up to half its rated current it must stay on; between half and the whole it may cut off. Between two steps the page takes the longer time.",
+        "curve": "How dangerous a current is depends on its duration too. In ventricular fibrillation the fibres of the heart muscle twitch without order, and the heart no longer pumps. The IEC report draws a curve, c1, below which this is unlikely: 500 mA for 10 ms, 50 mA for 1 s, 40 mA from 3 s on. It rests mostly on experiments with animals. In this calculation 230 mA reach it after about 0.3 s; a 30 mA switch must be off after 0.04 s."
+      },
+      "computed": {
+        "closed": "Nothing is computed step by step: the currents are sine waves of 50 Hz at 230 V, the times follow from the formulas. Except for the arrows and waves, all values are effective values; the crest of a wave is 1.41 times as high.",
+        "between": "Between two known points curve c1 runs straight here when both axes go in powers of ten. From this follows when a current reaches it.",
+        "chosen": "The report gives 500 mA at 10 ms, 400 mA at 100 ms, 50 mA at 1 s and 40 mA from 3 s on. In between it speaks only of a smooth curve. We read 365 mA at 200 ms, 200 mA at 350 ms and 100 mA at 500 ms off its figure, to about a tenth.",
+        "left_out": "Left out are: the skin, whose resistance falls while current flows; the moment in the heartbeat at which the shock comes; small currents that escape to earth in every installation; direct current, which such a ring does not notice; and the arc between the contacts.",
+        "to_mains": "Why the mains current swings to and fro fifty times a second:"
+      },
+      "sweet": {
+        "trick": "The switch does not notice that someone is touching the wire. It notices that current is missing. An ordinary circuit breaker sees only what flows out: 10.23 A instead of 10 A. One for 16 A must carry 18.1 A for an hour without tripping. Here it is not too slow; there is nothing for it to notice, for it protects the wiring from too much current. In the ring, however, 230 mA are left over, more than seven times the 30 mA from which the switch must cut off.",
+        "thirty": "Why 30 mA of all values? Below its rated current a switch never has to cut off, not even after hours. With 30 mA that stays under the 40 mA at which curve c1 ends. With a 100 mA switch almost 100 mA might flow, and in this calculation they reach c1 after half a second. Switches of 100 mA and more, says BEAMA, protect against fire but do not give people full protection.",
+        "limits": "The switch does not prevent the shock: until it is off, the full current flows. Below the curve fibrillation is unlikely, not impossible. And if the side path leads from one wire to the other, all the current comes back through the ring. Then even a person is to the switch just an appliance like any other."
+      },
+      "symbols": {
+        "H": "magnetic field in the iron",
+        "s": "small piece of the way round the ring",
+        "i_out": "current through the ring to the appliance, at this instant",
+        "i_back": "current back through the ring, at this instant",
+        "t": "time",
+        "missing": "missing current, effective value",
+        "U": "mains voltage, 230 V",
+        "R": "resistance of the whole side path",
+        "t_off": "time until the switch is off",
+        "rated": "the switch’s rated current, 30 mA for instance",
+        "t_curve": "time after which the current reaches curve c1",
+        "I": "current in the side path",
+        "first": "the known point before: time and current",
+        "second": "the known point after: time and current",
+        "k": "how far between the two points, 0 to 1"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "rcd_i_out": "current through the ring to the appliance, at this instant",
+        "rcd_i_back": "current back through the ring, at this instant",
+        "rcd_missing": "missing current, effective value",
+        "rcd_U": "mains voltage, 230 V",
+        "rcd_R": "resistance of the whole side path",
+        "rcd_t_off": "time until the switch is off",
+        "rcd_rated": "the switch’s rated current, 30 mA for instance",
+        "rcd_I_c1": "current at which curve c1 lies for a duration"
+      },
+      "cases": {
+        "rcd": {
+          "body": {
+            "title": "The current through 1000 Ω: 230 mA",
+            "setting": "Side path into the earth of 1.0 kΩ.",
+            "reads": "BEAMA: when somebody touches mains voltage and earth, the current is of the order of 230 mA; the inside of the body has about 1000 Ω.",
+            "why": "Checks the current in the side path. By hand: 230 V over 1000 Ω."
+          },
+          "fast": {
+            "title": "Five times what is needed: 40 ms",
+            "setting": "30 mA switch, side path 1.5 kΩ: 153 mA are missing.",
+            "reads": "BEAMA: 30 mA switches disconnect the supply within 40 ms at 150 mA.",
+            "why": "Checks the shortest of the three steps."
+          },
+          "half": {
+            "title": "Up to 15 mA it stays on",
+            "setting": "30 mA switch, side path 15.4 kΩ: 14.9 mA are missing, just under the limit.",
+            "reads": "A switch may trip only above half its rated current.",
+            "why": "Searches for the largest missing current at which it must stay on."
+          },
+          "second": {
+            "title": "Curve c1 at 50 mA: one second",
+            "setting": "Side path 4.6 kΩ: 50 mA.",
+            "reads": "The report IEC 479-1 of 1984 puts the curve at 50 mA for 1 s.",
+            "why": "Checks when a current reaches the curve."
+          },
+          "wires": {
+            "title": "From wire to wire: nothing is missing",
+            "setting": "Side path 1.0 kΩ, from one wire to the other.",
+            "reads": "Such a switch cannot differentiate between current through a person and current through a load.",
+            "why": "Checks the switch’s limit: missing current 0."
+          },
+          "sum": {
+            "title": "What is left in the ring",
+            "setting": "10 A in the appliance, side path 1.0 kΩ into the earth.",
+            "reads": "The switch measures the difference between the currents in the two conductors; if they do not sum to zero, current leaks elsewhere.",
+            "why": "Checks the waves in the drawing: the effective value of their difference from 400 instants of one oscillation.",
+            "step": "Out flow 10 A + 230 V/1000 Ω = 10.23 A, back 10 A. 0.23 A = 230 mA are left."
+          }
+        }
+      }
+    }
+  }
+}

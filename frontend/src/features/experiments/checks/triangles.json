@@ -1,0 +1,170 @@
+[
+ {
+  "key": "parallel",
+  "unit": "m",
+  "expected": 0.2,
+  "measured": 0.2,
+  "deviation": 0.0,
+  "tolerance": 1e-12,
+  "derived": false,
+  "setting": {
+   "triangle": "thin",
+   "lamp_m": 2.0,
+   "tilt_deg": 0.0,
+   "turn_deg": 0.0,
+   "distance_m": 1.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Intercept theorem”, §Formulation of the theorem and §Extensions and conclusions",
+    "url": "https://en.wikipedia.org/wiki/Intercept_theorem",
+    "quote": "The ratio of the two segments on the same ray starting at S equals the ratio of the segments on the parallels: |SA|/|SB| = |SC|/|SD| = |AC|/|BD| … If there are more than two rays starting at S or more than two lines intersecting at S, then each parallel contains more than one line segment and the ratio of two line segments on one parallel equals the ratio of the according line segments on the other parallel."
+   },
+   {
+    "cite": "R. M. Haralick, C.-N. Lee, K. Ottenberg, M. Nölle, “Review and analysis of solutions of the three point perspective pose estimation problem”, Int. J. Computer Vision 13 (3), 331–356 (1994), §1 and §2",
+    "url": "https://doi.org/10.1007/BF02028352",
+    "quote": "Given the perspective projection of three points constituting the vertices of a known triangle in 3D space, it is possible to determine the position of each of the vertices. There may be as many as four possible solutions for point positions in front of the center of perspectivity and four corresponding solutions whose point positions are behind the center of perspectivity. … Let the known side lengths of the triangle be a = ‖p₂ − p₃‖, b = ‖p₁ − p₃‖, c = ‖p₁ − p₂‖. We take the origin of the camera coordinate frame to be the center of perspectivity and the image projection plane to be a distance f in front of the center of perspectivity. … By the perspective equations, uᵢ = f xᵢ/zᵢ, vᵢ = f yᵢ/zᵢ. … Let the angles at the center of perspectivity opposite sides a, b, c be α, β, and γ."
+   }
+  ]
+ },
+ {
+  "key": "grunert",
+  "unit": "m",
+  "expected": 0.158943882848,
+  "measured": 0.158943882848,
+  "deviation": 5.76262501523e-15,
+  "tolerance": 1e-12,
+  "derived": false,
+  "setting": {
+   "triangle": "thin",
+   "lamp_m": 2.0,
+   "pose": 1.0
+  },
+  "sources": [
+   {
+    "cite": "Haralick, Lee, Ottenberg & Nölle (1994), §3 “Grunert’s Solution”, eqs. (1)–(9), after J. A. Grunert, “Das Pothenotische Problem in erweiterter Gestalt nebst über seine Anwendungen in der Geodäsie”, Grunerts Archiv für Mathematik und Physik 1, 238–248 (1841)",
+    "url": "https://doi.org/10.1007/BF02028352",
+    "quote": "Grunert proceeded in the following way. By the law of cosines, s₂² + s₃² − 2s₂s₃ cos α = a² (1) s₁² + s₃² − 2s₁s₃ cos β = b² (2) s₁² + s₂² − 2s₁s₂ cos γ = c² (3) Let s₂ = us₁ and s₃ = vs₁. (4) … s₁² = b²/(1 + v² − 2v cos β) … (5) … u = ((−1 + (a² − c²)/b²) v² − 2((a² − c²)/b²) cos β v + 1 + (a² − c²)/b²)/(2(cos γ − v cos α)) (8) This expression for u can then be substituted back into the equation (6) to obtain a fourth order polynomial in v. A₄v⁴ + A₃v³ + A₂v² + A₁v + A₀ = 0 (9) where A₄ = ((a² − c²)/b² − 1)² − (4c²/b²) cos²α, A₃ = 4[((a² − c²)/b²)(1 − (a² − c²)/b²) cos β − (1 − (a² + c²)/b²) cos α cos γ + 2(c²/b²) cos²α cos β], A₂ = 2[((a² − c²)/b²)² − 1 + 2((a² − c²)/b²)² cos²β + 2((b² − c²)/b²) cos²α − 4((a² + c²)/b²) cos α cos β cos γ + 2((b² − a²)/b²) cos²γ], A₁ = 4[−((a² − c²)/b²)(1 + (a² − c²)/b²) cos β + (2a²/b²) cos²γ cos β − (1 − ((a² + c²)/b²)) cos α cos γ], A₀ = (1 + (a² − c²)/b²)² − (4a²/b²) cos²γ. This fourth order polynomial equation can have as many as four real roots. By equation (8), to every solution for v there will be a corresponding solution for u. Then having values for u and v it is an easy matter to determine a value for s₁ from equation (5). The values for s₂ and s₃ are immediately determined from equation (4). Most of the time it gives two solutions (Wolfe et al. 1991)."
+   },
+   {
+    "cite": "Wikipedia, “Perspective-n-Point”, §P3P",
+    "url": "https://en.wikipedia.org/wiki/Perspective-n-Point",
+    "quote": "However, with just three point correspondences, P3P yields up to four real, geometrically feasible solutions. … Let P be the center of projection for the camera, A, B, and C be 3D world points with corresponding images points u, v, and w. Let X = |PA|, Y = |PB|, Z = |PC|, α = ∠BPC, β = ∠APC, γ = ∠APB, p = 2cos α, q = 2cos β, r = 2cos γ, a′ = |AB|, b′ = |BC|, c′ = |AC|. This forms triangles PBC, PAC, and PAB from which we obtain a sufficient equation system for P3P: Y² + Z² − YZp − b′² = 0, Z² + X² − XZq − c′² = 0, X² + Y² − XYr − a′² = 0."
+   },
+   {
+    "cite": "R. M. Haralick, C.-N. Lee, K. Ottenberg, M. Nölle, “Review and analysis of solutions of the three point perspective pose estimation problem”, Int. J. Computer Vision 13 (3), 331–356 (1994), §1 and §2",
+    "url": "https://doi.org/10.1007/BF02028352",
+    "quote": "Given the perspective projection of three points constituting the vertices of a known triangle in 3D space, it is possible to determine the position of each of the vertices. There may be as many as four possible solutions for point positions in front of the center of perspectivity and four corresponding solutions whose point positions are behind the center of perspectivity. … Let the known side lengths of the triangle be a = ‖p₂ − p₃‖, b = ‖p₁ − p₃‖, c = ‖p₁ − p₂‖. We take the origin of the camera coordinate frame to be the center of perspectivity and the image projection plane to be a distance f in front of the center of perspectivity. … By the perspective equations, uᵢ = f xᵢ/zᵢ, vᵢ = f yᵢ/zᵢ. … Let the angles at the center of perspectivity opposite sides a, b, c be α, β, and γ."
+   }
+  ]
+ },
+ {
+  "key": "two_poses",
+  "unit": "",
+  "expected": 2.0,
+  "measured": 2.0,
+  "deviation": 0.0,
+  "tolerance": 1e-12,
+  "derived": false,
+  "setting": {
+   "triangle": "right",
+   "lamp_m": 2.0,
+   "pose": 0.0
+  },
+  "sources": [
+   {
+    "cite": "Haralick, Lee, Ottenberg & Nölle (1994), §3 “Grunert’s Solution”, eqs. (1)–(9), after J. A. Grunert, “Das Pothenotische Problem in erweiterter Gestalt nebst über seine Anwendungen in der Geodäsie”, Grunerts Archiv für Mathematik und Physik 1, 238–248 (1841)",
+    "url": "https://doi.org/10.1007/BF02028352",
+    "quote": "Grunert proceeded in the following way. By the law of cosines, s₂² + s₃² − 2s₂s₃ cos α = a² (1) s₁² + s₃² − 2s₁s₃ cos β = b² (2) s₁² + s₂² − 2s₁s₂ cos γ = c² (3) Let s₂ = us₁ and s₃ = vs₁. (4) … s₁² = b²/(1 + v² − 2v cos β) … (5) … u = ((−1 + (a² − c²)/b²) v² − 2((a² − c²)/b²) cos β v + 1 + (a² − c²)/b²)/(2(cos γ − v cos α)) (8) This expression for u can then be substituted back into the equation (6) to obtain a fourth order polynomial in v. A₄v⁴ + A₃v³ + A₂v² + A₁v + A₀ = 0 (9) where A₄ = ((a² − c²)/b² − 1)² − (4c²/b²) cos²α, A₃ = 4[((a² − c²)/b²)(1 − (a² − c²)/b²) cos β − (1 − (a² + c²)/b²) cos α cos γ + 2(c²/b²) cos²α cos β], A₂ = 2[((a² − c²)/b²)² − 1 + 2((a² − c²)/b²)² cos²β + 2((b² − c²)/b²) cos²α − 4((a² + c²)/b²) cos α cos β cos γ + 2((b² − a²)/b²) cos²γ], A₁ = 4[−((a² − c²)/b²)(1 + (a² − c²)/b²) cos β + (2a²/b²) cos²γ cos β − (1 − ((a² + c²)/b²)) cos α cos γ], A₀ = (1 + (a² − c²)/b²)² − (4a²/b²) cos²γ. This fourth order polynomial equation can have as many as four real roots. By equation (8), to every solution for v there will be a corresponding solution for u. Then having values for u and v it is an easy matter to determine a value for s₁ from equation (5). The values for s₂ and s₃ are immediately determined from equation (4). Most of the time it gives two solutions (Wolfe et al. 1991)."
+   },
+   {
+    "cite": "Wikipedia, “Perspective-n-Point”, §P3P",
+    "url": "https://en.wikipedia.org/wiki/Perspective-n-Point",
+    "quote": "However, with just three point correspondences, P3P yields up to four real, geometrically feasible solutions. … Let P be the center of projection for the camera, A, B, and C be 3D world points with corresponding images points u, v, and w. Let X = |PA|, Y = |PB|, Z = |PC|, α = ∠BPC, β = ∠APC, γ = ∠APB, p = 2cos α, q = 2cos β, r = 2cos γ, a′ = |AB|, b′ = |BC|, c′ = |AC|. This forms triangles PBC, PAC, and PAB from which we obtain a sufficient equation system for P3P: Y² + Z² − YZp − b′² = 0, Z² + X² − XZq − c′² = 0, X² + Y² − XYr − a′² = 0."
+   }
+  ]
+ },
+ {
+  "key": "four_poses",
+  "unit": "m",
+  "expected": 1.93381724131,
+  "measured": 1.93381724131,
+  "deviation": 3.44465754335e-15,
+  "tolerance": 1e-12,
+  "derived": true,
+  "setting": {
+   "triangle": "equilateral",
+   "lamp_m": 2.0,
+   "pose": 2.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Perspective-n-Point”, §P3P",
+    "url": "https://en.wikipedia.org/wiki/Perspective-n-Point",
+    "quote": "However, with just three point correspondences, P3P yields up to four real, geometrically feasible solutions. … Let P be the center of projection for the camera, A, B, and C be 3D world points with corresponding images points u, v, and w. Let X = |PA|, Y = |PB|, Z = |PC|, α = ∠BPC, β = ∠APC, γ = ∠APB, p = 2cos α, q = 2cos β, r = 2cos γ, a′ = |AB|, b′ = |BC|, c′ = |AC|. This forms triangles PBC, PAC, and PAB from which we obtain a sufficient equation system for P3P: Y² + Z² − YZp − b′² = 0, Z² + X² − XZq − c′² = 0, X² + Y² − XYr − a′² = 0."
+   },
+   {
+    "cite": "R. M. Haralick, C.-N. Lee, K. Ottenberg, M. Nölle, “Review and analysis of solutions of the three point perspective pose estimation problem”, Int. J. Computer Vision 13 (3), 331–356 (1994), §1 and §2",
+    "url": "https://doi.org/10.1007/BF02028352",
+    "quote": "Given the perspective projection of three points constituting the vertices of a known triangle in 3D space, it is possible to determine the position of each of the vertices. There may be as many as four possible solutions for point positions in front of the center of perspectivity and four corresponding solutions whose point positions are behind the center of perspectivity. … Let the known side lengths of the triangle be a = ‖p₂ − p₃‖, b = ‖p₁ − p₃‖, c = ‖p₁ − p₂‖. We take the origin of the camera coordinate frame to be the center of perspectivity and the image projection plane to be a distance f in front of the center of perspectivity. … By the perspective equations, uᵢ = f xᵢ/zᵢ, vᵢ = f yᵢ/zᵢ. … Let the angles at the center of perspectivity opposite sides a, b, c be α, β, and γ."
+   }
+  ]
+ },
+ {
+  "key": "cross_ratio",
+  "unit": "",
+  "expected": 3.0,
+  "measured": 3.0,
+  "deviation": 1.48029736617e-16,
+  "tolerance": 1e-12,
+  "derived": false,
+  "setting": {
+   "triangle": "thin",
+   "lamp_m": 2.0,
+   "pose": 1.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Cross-ratio”, introduction and §Projective geometry",
+    "url": "https://en.wikipedia.org/wiki/Cross-ratio",
+    "quote": "Given four points A, B, C, D on a line, their cross ratio is defined as (A,B;C,D) = (AC·BD)/(BC·AD) where an orientation of the line determines the sign of each distance … if L and L′ are two lines not passing through Q then the perspective transformation from L to L′ with the center Q is a projective transformation that takes the quadruple {Pᵢ} of points on L into the quadruple {Pᵢ′} of points on L′. Therefore, the invariance of the cross-ratio under projective automorphisms of the line implies (in fact, is equivalent to) the independence of the cross-ratio of the four collinear points {Pᵢ} on the lines {Lᵢ} from the choice of the line that contains them."
+   },
+   {
+    "cite": "Wikipedia (de), „Zentralprojektion“, §Bezeichnungen und §Projektionsformeln",
+    "url": "https://de.wikipedia.org/wiki/Zentralprojektion",
+    "quote": "Allerdings lassen sich Längen aus einer Zentralprojektion oder auch nur Verhältnisse von Längen nicht ablesen. Denn im Gegensatz zur Parallelprojektion, die verhältnistreu ist, bleibt bei einer Zentralprojektion nur das Doppelverhältnis (Verhältnis von Verhältnissen) invariant. … Zentralprojektion in dem System (H; e₁, e₂, n₀) auf die x̄-ȳ-Ebene: p̄ = (x̄, ȳ, z̄) → (x̄/(1 − z̄/d), ȳ/(1 − z̄/d))"
+   }
+  ]
+ },
+ {
+  "key": "midpoint",
+  "unit": "",
+  "expected": 0.826086956522,
+  "measured": 0.826086956522,
+  "deviation": 8.06372512622e-16,
+  "tolerance": 1e-12,
+  "derived": true,
+  "setting": {
+   "triangle": "thin",
+   "lamp_m": 2.0,
+   "pose": 1.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia (de), „Zentralprojektion“, §Bezeichnungen und §Projektionsformeln",
+    "url": "https://de.wikipedia.org/wiki/Zentralprojektion",
+    "quote": "Allerdings lassen sich Längen aus einer Zentralprojektion oder auch nur Verhältnisse von Längen nicht ablesen. Denn im Gegensatz zur Parallelprojektion, die verhältnistreu ist, bleibt bei einer Zentralprojektion nur das Doppelverhältnis (Verhältnis von Verhältnissen) invariant. … Zentralprojektion in dem System (H; e₁, e₂, n₀) auf die x̄-ȳ-Ebene: p̄ = (x̄, ȳ, z̄) → (x̄/(1 − z̄/d), ȳ/(1 − z̄/d))"
+   },
+   {
+    "cite": "R. M. Haralick, C.-N. Lee, K. Ottenberg, M. Nölle, “Review and analysis of solutions of the three point perspective pose estimation problem”, Int. J. Computer Vision 13 (3), 331–356 (1994), §1 and §2",
+    "url": "https://doi.org/10.1007/BF02028352",
+    "quote": "Given the perspective projection of three points constituting the vertices of a known triangle in 3D space, it is possible to determine the position of each of the vertices. There may be as many as four possible solutions for point positions in front of the center of perspectivity and four corresponding solutions whose point positions are behind the center of perspectivity. … Let the known side lengths of the triangle be a = ‖p₂ − p₃‖, b = ‖p₁ − p₃‖, c = ‖p₁ − p₂‖. We take the origin of the camera coordinate frame to be the center of perspectivity and the image projection plane to be a distance f in front of the center of perspectivity. … By the perspective equations, uᵢ = f xᵢ/zᵢ, vᵢ = f yᵢ/zᵢ. … Let the angles at the center of perspectivity opposite sides a, b, c be α, β, and γ."
+   },
+   {
+    "cite": "Haralick, Lee, Ottenberg & Nölle (1994), §3 “Grunert’s Solution”, eqs. (1)–(9), after J. A. Grunert, “Das Pothenotische Problem in erweiterter Gestalt nebst über seine Anwendungen in der Geodäsie”, Grunerts Archiv für Mathematik und Physik 1, 238–248 (1841)",
+    "url": "https://doi.org/10.1007/BF02028352",
+    "quote": "Grunert proceeded in the following way. By the law of cosines, s₂² + s₃² − 2s₂s₃ cos α = a² (1) s₁² + s₃² − 2s₁s₃ cos β = b² (2) s₁² + s₂² − 2s₁s₂ cos γ = c² (3) Let s₂ = us₁ and s₃ = vs₁. (4) … s₁² = b²/(1 + v² − 2v cos β) … (5) … u = ((−1 + (a² − c²)/b²) v² − 2((a² − c²)/b²) cos β v + 1 + (a² − c²)/b²)/(2(cos γ − v cos α)) (8) This expression for u can then be substituted back into the equation (6) to obtain a fourth order polynomial in v. A₄v⁴ + A₃v³ + A₂v² + A₁v + A₀ = 0 (9) where A₄ = ((a² − c²)/b² − 1)² − (4c²/b²) cos²α, A₃ = 4[((a² − c²)/b²)(1 − (a² − c²)/b²) cos β − (1 − (a² + c²)/b²) cos α cos γ + 2(c²/b²) cos²α cos β], A₂ = 2[((a² − c²)/b²)² − 1 + 2((a² − c²)/b²)² cos²β + 2((b² − c²)/b²) cos²α − 4((a² + c²)/b²) cos α cos β cos γ + 2((b² − a²)/b²) cos²γ], A₁ = 4[−((a² − c²)/b²)(1 + (a² − c²)/b²) cos β + (2a²/b²) cos²γ cos β − (1 − ((a² + c²)/b²)) cos α cos γ], A₀ = (1 + (a² − c²)/b²)² − (4a²/b²) cos²γ. This fourth order polynomial equation can have as many as four real roots. By equation (8), to every solution for v there will be a corresponding solution for u. Then having values for u and v it is an easy matter to determine a value for s₁ from equation (5). The values for s₂ and s₃ are immediately determined from equation (4). Most of the time it gives two solutions (Wolfe et al. 1991)."
+   }
+  ]
+ }
+]

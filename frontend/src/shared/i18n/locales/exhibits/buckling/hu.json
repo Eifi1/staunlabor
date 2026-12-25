@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "buckling": {
+      "at": {
+        "ruler": "Egy vékony acélvonalzó áll függőlegesen, alul befogva, a felső végén egy kis tányérral. Súlyok kerülnek rá, egyik a másik után.",
+        "snap": "Semmi sem történik, semmi sem történik: a vonalzó egyenes marad. Aztán egy súlynál oldalra hajlik, messzire és egyszerre.",
+        "stiff": "Hogy mennyit bír, nem azon múlik, milyen erős az acél, hanem azon, milyen merev a vonalzó: milyen vastag és milyen hosszú."
+      },
+      "view": "A vonalzó oldalról, a felső végén a súlyokkal; a súlyok lefelé húzhatók, hogy több kerüljön rá",
+      "ends": {
+        "clamped_free": "Befogott, szabad",
+        "pinned_pinned": "Csuklós, csuklós",
+        "clamped_clamped": "Befogott, befogott"
+      },
+      "play": {
+        "title": "A vonalzó terhelése",
+        "hint": "Húzza lefelé a súlyokat, vagy mozgassa a csúszkát, hogy többet tegyen rá, és válassza ki, hogyan vannak megtartva a végek. Ha a vonalzó kihajlott, a „Meglökés” a másik oldalra küldi.",
+        "ends": "Végek: alul, felül",
+        "load": "Súly felül",
+        "load_hint": "A felső végen nyugvó súly. Ha a vonalzó kihajlott, egy jel mutatja a kritikus terhelést.",
+        "mark": "Euler",
+        "push": "Meglökés",
+        "unload": "Mindent le",
+        "straight": "A vonalzó egyenesen áll.",
+        "bowed": "A vonalzó kihajlott: {{cm}} cm-rel áll ki oldalra.",
+        "caption": "Egy {{length}} cm hosszú, {{width}} mm széles és {{thickness}} mm vastag acélvonalzó oldalról; szaggatottan, ahol egyenesen áll. Felül megtartva a vége egy vezetékben csúszik lefelé."
+      },
+      "figures": {
+        "critical": "Kritikus terhelés",
+        "ratio": "A kritikus terhelés része",
+        "sideways": "Oldalra ki",
+        "drop": "A felső vég lejjebb"
+      },
+      "grid": {
+        "title": "A sajátérték egy rácson",
+        "hint": "Az oldal darabokra vágja a vonalzót, és a kritikus terhelést egy mátrixegyenlet legkisebb sajátértékeként találja meg. Minél több a darab, annál közelebb Euler értékéhez.",
+        "pieces": "Darabok",
+        "pieces_hint": "Hány darabra van vágva a vonalzó.",
+        "first": "A rácson",
+        "euler": "Euler szerint",
+        "gap": "Euler értéke alatt",
+        "second": "Második sajátérték / első",
+        "chart_hint": "A rács kritikus terhelése Euler értékének részeként, a darabok száma szerint.",
+        "chart_share": "Rács / Euler"
+      },
+      "change": {
+        "title": "A vonalzó módosítása",
+        "hint": "Az acél marad (200 GPa), a méretei változnak. Alatta a kritikus terhelés a megtartás minden módjára.",
+        "length": "Hossz",
+        "length_hint": "A szabad hossz a befogás fölött.",
+        "width": "Szélesség",
+        "width_hint": "A vonalzón keresztben; a vékony oldala körül hajlik.",
+        "thickness": "Vastagság",
+        "thickness_hint": "A vékony oldal: a köbe számít.",
+        "moment": "Másodrendű nyomaték I",
+        "stiffness": "Hajlítómerevség EI"
+      },
+      "model": {
+        "intro": "Egy egyenes vonalzó a tengelye mentén ható terhelés alatt egyensúlyban van. A kérdés az, hogy egy meghajlott is lehet-e. Ha w-vel oldalra hajlik, a terhelés a P·w karjával tovább hajlítja; a vonalzó EI merevsége visszahajlítja.",
+        "balance": "Egy bizonyos terhelés alatt a merevség győz, bármilyen is az alak, és az egyenes vonalzó az egyetlen egyensúly. Ennél a terhelésnél, Euler kritikus terhelésénél, egy meghajlott vonalzó is egyensúlyban van: a vonalzó kihajlik.",
+        "euler": "A kritikus terhelés a merevséggel nő, és a hajló hossz négyzetével csökken.",
+        "factor": "Hogy hogyan vannak megtartva a végek, az szabja meg ezt a hosszt: a K kihajlási hossztényező 2, ha alul befogott és felül szabad, 1 két csuklóval, ½ mindkét végén befogva. Így a 30 cm-es vonalzó alul befogva 596 g-ot bír, csuklókkal négyszer annyit, 2,39 kg-ot, mindkét végén befogva tizenhatszor annyit, 9,54 kg-ot.",
+        "moment": "A vonalzó a vékony oldala körül hajlik: másodrendű nyomatéka a vastagság köbével nő. Kétszer olyan vastagon nyolcszor annyit bír, kétszer olyan hosszan negyedannyit.",
+        "beyond": "A kritikus terhelés fölött a vonalzó messzire hajlik: Euler elasztikája, bármekkora hajlásra pontos. Már 2 %-kal a kritikus terhelés fölött a befogott vonalzó teteje 7,5 cm-rel áll ki oldalra, 23°-kal dőlve a függőlegeshez.",
+        "elastica": "Hogy a terhelés mennyivel van a kritikus fölött, az szabja meg, mennyire fordul el a vonalzó ott, ahol nem hajlik: szabad felső végén, a csuklóinál vagy az ívei között."
+      },
+      "symbols": {
+        "p_cr": "kritikus terhelés",
+        "e": "Young-modulus, acél 200 GPa",
+        "i": "a keresztmetszet másodrendű nyomatéka",
+        "k_factor": "kihajlási hossztényező",
+        "l": "a vonalzó hossza",
+        "b": "szélesség",
+        "h": "vastagság",
+        "p": "terhelés a felső végen",
+        "k_integral": "elsőfajú teljes elliptikus integrál",
+        "k_modulus": "modulus",
+        "alpha": "szög a terheléshez ott, ahol a vonalzó nem hajlik",
+        "w": "oldalirányú hajlás",
+        "x": "magasság a vonalzó mentén",
+        "ei": "hajlítómerevség",
+        "w_nodes": "a hajlások a rács csomópontjaiban",
+        "a_matrix": "hajlítási mátrix",
+        "b_matrix": "terhelési mátrix"
+      },
+      "computed": {
+        "system": "A tengelye mentén terhelt vonalzó w hajlása egy egyenletet követ, a két végén feltételekkel: befogásnál nincs elmozdulás és nincs dőlés, csuklónál nincs elmozdulás és nincs nyomaték, szabad végen nincs nyomaték és nincs nyíróerő. Csak bizonyos terhelésekre van w = 0-tól különböző megoldása: ezek a terhelések a sajátértékei, és a legkisebb a kritikus terhelés.",
+        "beam": "A vonalzó merevsége a hajlásával szemben, és a terhelés, amely a hajlásból még több hajlást csinál.",
+        "grid": "Az oldal N darabra vágja a vonalzót. Minden derivált szomszédos csomópontok különbségévé válik, az egyenlet pedig mátrixegyenletté a csomópontok hajlásaira:",
+        "matrix": "A a hajlításból, B a terhelésből; azok a P terhelések, amelyek w ≠ 0 hajlást engednek meg, a sajátértékek.",
+        "gap": "Hogy hány sajátérték van egy terhelés alatt, azt A − P·B eliminációja számolja meg: ahány negatív pivotot talál. 64-szer felezve minden sajátérték rögzül. A rács kissé Euler értéke alatt marad, és az eltérés negyedére esik, valahányszor a darabok száma megkétszereződik: 10 darabnál egy ötöd százalék, 200-nál 5 milliomod, az alul befogott vonalzónál. Második sajátértéke a következő alak, eggyel több ívvel: alul befogva kilencszeres, két csuklóval négyszeres terhelés.",
+        "elastica": "A kritikus terhelés fölött az oldal elliptikus integrálokból rajzolja meg az elasztikát, az Ön böngészőjében számolva, ugyanazokkal a képletekkel, mint az oldal számítómotorja; egy teszt ugyanezt a hajlást Runge–Kutta-módszerrel lépi végig, és ugyanahhoz a felső véghez érkezik.",
+        "left_out": "Kimaradt: hogy a vonalzó sosem egészen egyenes, és a terhelés sosem egészen középen ül – egy valódi vonalzó már a kritikus terhelés előtt kicsit hajlik, és a hibája dönti el, merre; itt az oldal dönti el. A vonalzó saját súlya, amely kissé csökkenti a kritikus terhelést; hogy az acél enged, így a messzire hajlított vonalzó görbe marad; a hosszirányú összenyomódása. 200 GPa-os acél, 30 cm, 25 mm széles, 0,8 mm vastag."
+      },
+      "sweet": {
+        "straight": "A trükk: a kritikus terhelés alatt a vonalzó egyáltalán nem hajlik – nem egy kicsit, egyáltalán nem. Nem gyengül, ahogy a súlyok gyűlnek; az egyenes alak egyszerűen az egyetlen egyensúlya. A kritikus terhelésnél egy második jelenik meg mellette, hajlott, és az egyenes már nem tud megmaradni.",
+        "far": "És a hajlott egyensúly rögtön messze van: 2 %-kal a kritikus terhelés fölött a teteje 7,5 cm-rel áll ki oldalra, 10 %-kal fölötte 15 cm-rel, a vonalzó felével. Ezért tűnik úgy, mintha a vonalzó elpattanna, pedig csak hajlik.",
+        "chart_hint": "Mennyire áll ki a vonalzó a felül lévő súly szerint: a kritikus terhelésig egyáltalán nem, aztán egyszerre messze, az egyik vagy a másik oldalra.",
+        "right": "jobbra hajlott",
+        "left": "balra hajlott",
+        "straight_line": "egyenes",
+        "sideways": "Oldalra ki",
+        "stiff": "Nem az dönt, milyen erős az acél, hanem hogy milyen merev: a kritikus terhelés a vastagság köbével nő, és a hossz négyzetével csökken. A feleolyan vastag vonalzó nyolcadannyit bír."
+      }
+    },
+    "checks": {
+      "cases": {
+        "buckling": {
+          "clamped_free": {
+            "title": "Alul befogott, felül szabad",
+            "setting": "Az oldal vonalzója alul befogva, felül szabadon; a legfinomabb rács, 200 darab.",
+            "reads": "Euler kritikus terhelése a K = 2 kihajlási hossztényezővel: a vonalzó úgy hajlik, mint egy kétszer olyan hosszú, csuklós oszlop fele.",
+            "why": "Az oldal sajátértékét veti össze Eulerével: 5,8487 N, 596 g; a rács 5 milliomoddal marad alatta."
+          },
+          "pinned_pinned": {
+            "title": "Csukló mindkét végén",
+            "setting": "Az oldal vonalzója mindkét végén csuklóval; 200 darab.",
+            "reads": "Euler kritikus terhelése K = 1-gyel: a vonalzó egy félhullámban hajlik.",
+            "why": "A csuklók feltételeit ellenőrzi a rácsban: az alul befogott terhelés négyszerese, 23,395 N; a rács 21 milliomoddal alatta."
+          },
+          "clamped_clamped": {
+            "title": "Mindkét végén befogva",
+            "setting": "Az oldal vonalzója mindkét végén befogva; 200 darab.",
+            "reads": "Euler kritikus terhelése K = 0,50-dal: két inflexiós pontja között a vonalzónak csak a fele hajlik úgy, mint egy csuklós oszlop.",
+            "why": "A felső befogást ellenőrzi, a rácsban egy tükrözött csomópontot: a terhelés tizenhatszorosa, 93,58 N; a rács 82 milliomoddal alatta."
+          },
+          "grid": {
+            "title": "Tíz darab, pontosan",
+            "setting": "Az oldal vonalzója mindkét végén csuklóval, 10 darabra vágva.",
+            "reads": "A centrális második differencia egy két rögzített vég közötti, n csomópontú rácson a legkisebb sajátértéke −4/h²·sin²(π/(2(n + 1))); csuklókkal a rács kritikus terhelése ennek −EI-szerese.",
+            "why": "Magát a rácsot ellenőrzi, nem csak azt, hová tart: 23,2028 N, 0,82 %-kal Euler értéke alatt, és az oldal sajátértéke az utolsó jegyekig egyezik.",
+            "step": "A csuklók a hajlást és a görbületét nullán tartják. Ekkor a hajlítási mátrix a második differencia mátrixának négyzete, a terhelési mátrix pedig maga ez a mátrix; így A·w = P·B·w sajátértékei P = −EI·λ_j."
+          },
+          "second_mode": {
+            "title": "A második alak: kilencszer",
+            "setting": "Az oldal vonalzója alul befogva, felül szabadon; 200 darab.",
+            "reads": "Az egyik végén nulla meredekségű, a másikon nulla értékű második derivált sajátértékei −(2j − 1)²π²/(4L²): a második az első kilencszerese.",
+            "why": "A rács második sajátértékét ellenőrzi, az eggyel több ívű alakot: az első 8,9996-szorosa, ahogy a darabok szaporodnak, kilenc.",
+            "step": "Az alul befogott, felül szabad vonalzónál a felső végétől mért hajlása, u = δ − w, az EI·u'' + P·u = 0 egyenletet követi, u' = 0-val a befogásnál és u = 0-val felül: a forrás vegyes esete, P_j = EI·(2j − 1)²π²/(4L²)."
+          },
+          "elastica": {
+            "title": "A teteje derékszögben",
+            "setting": "Az oldal vonalzója alul befogva, addig terhelve, amíg a felső vége derékszögben áll: a kritikus terhelés 1,393-szorosa, 831 g.",
+            "reads": "Az elasztikán a görbület 2√m·cn(s, m) az ív mentén, √(EI/P) egységben mérve: először s = K(m)-nél, a szabad végen tűnik el, ahol sin(θ/2) = √m; ott az y oldaltávolság −2√m-ről 0-ra jutott.",
+            "why": "Az oldal hajlott vonalzóját ellenőrzi, nem csak azt, hol kezd kihajlani: a felső vég 22,88 cm-rel áll ki, szemben a 2√m·L/K(m) értékkel, K(m)-et kézzel összegezve.",
+            "step": "A forrás az elasztikát az ívhossz √(P/EI)-szeresében írja. A szabad vég ott van, ahol a görbület először eltűnik, s = K(m), tehát L·√(P/EI) = K(m); m = ½-del a felső vég 90°-ot fordul, és 2√m·L/K(m)-mel áll ki."
+          }
+        }
+      },
+      "symbols": {
+        "buckling_force": "kritikus erő az oszlopon",
+        "buckling_youngs": "Young-modulus, 200 GPa",
+        "buckling_moment": "a keresztmetszet másodrendű nyomatéka",
+        "buckling_factor": "kihajlási hossztényező",
+        "buckling_length": "a vonalzó hossza, 30 cm",
+        "buckling_width": "szélesség, 25 mm",
+        "buckling_thickness": "vastagság, 0,8 mm",
+        "buckling_grid_load": "a rács kritikus terhelése",
+        "buckling_eigen": "a második differencia legkisebb sajátértéke",
+        "buckling_spacing": "egy darab hossza",
+        "buckling_nodes": "mozgó csomópontok",
+        "buckling_pieces": "darabok",
+        "buckling_stiffness": "hajlítómerevség",
+        "buckling_mode_load": "a j-edik alak terhelése",
+        "buckling_mode": "az alak sorszáma",
+        "buckling_load": "terhelés a felső végen",
+        "buckling_integral": "elsőfajú teljes elliptikus integrál",
+        "buckling_parameter": "paraméter, a modulus négyzete",
+        "buckling_reach": "mennyire áll ki a felső vég",
+        "buckling_angle": "a felső vég szöge a terheléshez"
+      }
+    }
+  }
+}

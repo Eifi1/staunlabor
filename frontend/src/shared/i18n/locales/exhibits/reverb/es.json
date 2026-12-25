@@ -1,0 +1,169 @@
+{
+  "experiments": {
+    "reverb": {
+      "at": {
+        "clap": "Está en una sala y da una sola palmada. En el cuarto de estar se hace el silencio casi enseguida. En la iglesia el sonido queda en el aire durante segundos.",
+        "hits": "El sonido vuela de superficie en superficie a 343 metros por segundo. Cada una que golpea se traga una parte. Lo que queda se oye como reverberación.",
+        "question": "Dé una palmada y llene luego la iglesia de gente. ¿Qué decide cuánto tiempo resuena?"
+      },
+      "view_hall": "La sala de lado con los puntos de sonido",
+      "view_decay": "Cómo se apaga el sonido con el tiempo",
+      "view_fogg": "Las mediciones de Sabine en el aula y la fórmula",
+      "play": {
+        "title": "Una palmada en la sala",
+        "hint": "Dé una palmada y mire cómo el sonido vuela de superficie en superficie y se debilita. Cambie el tamaño, los revestimientos y la gente; luego dé otra palmada.",
+        "clap": "Palmada",
+        "before": "Antes de la palmada",
+        "rooms": "Sala",
+        "room_names": {
+          "church": "Iglesia",
+          "fifth": "Iglesia, cinco veces menor",
+          "hall": "Sala de conciertos, llena",
+          "living": "Cuarto de estar"
+        },
+        "people": "Personas",
+        "people_hint": "Según Sabine, una persona del público se traga tanto como 0,44 m² de ventana abierta. Quien no encuentra sitio abajo se sienta en una galería.",
+        "cushions": "Cojines",
+        "cushions_hint": "Sabine llevó a la sala cojines de los asientos de un teatro. 1 m² se traga tanto como 0,8 m² de ventana abierta.",
+        "length_m": "Largo",
+        "width_m": "Ancho",
+        "height_m": "Alto",
+        "walls": "Paredes",
+        "ceiling": "Techo",
+        "floor": "Suelo",
+        "materials": {
+          "brick": "Ladrillo",
+          "plaster": "Yeso sobre listones",
+          "wood": "Madera",
+          "carpet": "Alfombra",
+          "curtain": "Cortina",
+          "felt": "Fieltro"
+        },
+        "sabine": "reverberación, Sabine",
+        "eyring": "reverberación, Eyring",
+        "dots": "puntos apagados",
+        "open": "equivale a ventana abierta",
+        "surface": "todas las superficies",
+        "path": "camino entre dos golpes",
+        "sound_hint": "Un ruido en torno a 512 Hz que se apaga en el tiempo que dice la fórmula de Sabine. Solo en tiempo real.",
+        "caption": "La sala de lado, dibujada siempre tan grande como cabe; las personas muestran la escala. Cada punto es un trozo de sonido y palidece cuanto más ha perdido. Cuanto más intenso el color de una superficie, más se traga.",
+        "status": {
+          "rings": "Según la fórmula de Sabine, aquí una palmada ha caído a una millonésima tras {{time}} s. Hasta entonces el sonido golpea una superficie unas {{hits}} veces, {{rate}} veces por segundo.",
+          "empty": "Sin las personas serían {{time}} s.",
+          "soft": "Aquí se traga mucho: la fórmula de Eyring dice {{time}} s.",
+          "full": "Aquí se traga más de lo que la sala tiene de superficie: la fórmula de Eyring no da respuesta."
+        }
+      },
+      "chart": {
+        "level": "Nivel, dB",
+        "time": "tiempo tras la palmada",
+        "dots": "Puntos",
+        "caption": "Cuánto sonido queda. A −60 dB queda una millonésima de la energía; hasta ahí se cuenta la reverberación."
+      },
+      "fogg": {
+        "seconds": "Duración, s",
+        "metres": "cojines llevados a la sala, m",
+        "read": "mediciones de Sabine",
+        "line": "fórmula de la página",
+        "caption": "Catorce mediciones en el aula de 2740 m³. Cuánto se traga el aula vacía lo dedujo Sabine de las mismas mediciones; el factor 0,161 viene de la velocidad del sonido. La línea se desvía como mucho un 8 %. Sabine midió cuánto tiempo seguía oyéndose el tono; la fórmula calcula hasta una millonésima. No es exactamente lo mismo, y la línea queda casi siempre algo más arriba."
+      },
+      "model": {
+        "intro": "El modelo conoce el sonido solo como energía que vuela por la sala y pierde algo en cada golpe. Vale para un único tono, una octava por encima del do central (512 Hz): para él midió Wallace Sabine hacia 1900 cuánto se traga cada material.",
+        "path": "Entre dos golpes el sonido vuela, de media, cuatro veces el volumen dividido por todas las superficies.",
+        "path_numbers": "En la iglesia de la página son 10,6 m, es decir, 32 golpes por segundo. Para un aula de la biblioteca de Boston, Sabine halló de 7,8 a 8,0 m; un paralelepípedo de su volumen y proporciones da 7,8 m.",
+        "open": "Cada superficie cuenta tanto como una ventana abierta que deja salir el mismo sonido. Se suman las personas y los cojines; donde se sienta gente, el suelo de debajo no cuenta.",
+        "open_numbers": "La iglesia vacía tiene 1896 m² de superficie y se traga tanto como 66 m² de ventana abierta. 200 personas añaden 82 m², más que toda la iglesia.",
+        "sabine": "La reverberación dura hasta que queda una millonésima de la energía (60 dB). Crece con el volumen y disminuye con todo lo que se traga sonido.",
+        "sabine_numbers": "La iglesia vacía resuena 12,2 s; con 200 personas, 5,5 s.",
+        "eyring": "Sabine calcula como si la energía se fuera de forma continua. Carl Eyring contó golpes en 1930: en cada uno queda la parte 1 − ᾱ. Su tiempo es siempre más corto.",
+        "eyring_numbers": "En la iglesia vacía importa poco, 12,0 en vez de 12,2 s. En la sala de conciertos llena son 2,0 en vez de 2,3 s, y en una sala toda de fieltro 0,11 en vez de 0,22 s.",
+        "real": "Las salas reales se apartan de esto. Una tabla posterior da al yeso sobre listones 0,10 a 500 Hz en vez del 0,034 de Sabine; con ella la iglesia vacía resonaría menos. Para la sala de conciertos de Boston, Sabine calculó 2,31 s antes de construirla; las páginas HyperPhysics de la Georgia State University dan hoy 1,8 s."
+      },
+      "computed": {
+        "why": "¿Por qué precisamente 4V/S? En un paralelepípedo el sonido vuela en todas las direcciones por igual. Golpea dos paredes separadas por L tanto más a menudo cuanto más de frente va hacia ellas; de media en todas las direcciones es la mitad de c/L.",
+        "rate": "Tantas veces por segundo golpea el sonido una superficie: sumados los tres pares de paredes.",
+        "count": "Además la página cuenta, sin ninguna fórmula para el tiempo. Cada punto conserva en cada golpe la parte 1 − α. El sonido se ha apagado cuando a todos los puntos juntos les queda una millonésima.",
+        "dots": "Los puntos salen de la palmada en todas las direcciones, vuelan en línea recta y dejan cada superficie en una dirección al azar, como desde una pared rugosa. Se dibujan 240; en salas que se tragan mucho la página calcula con hasta diez veces más.",
+        "mixed": "En la iglesia vacía se han apagado tras 12,1 s, como dicen las fórmulas. En la sala de conciertos llena, ya tras 1,7 s; el azar lo mueve unas décimas. Allí casi solo traga el suelo, y el sonido no está mezclado por igual, como suponen ambas fórmulas. Unas paredes lisas como espejos harían lo contrario: en un cálculo para la misma iglesia vacía el sonido se queda 25 s, porque una parte vuela mucho tiempo a lo largo.",
+        "left_out": "No está en el modelo: otras alturas de tono, el aire, que también se traga sonido en salas muy grandes y con tonos agudos, ventanas, columnas y naves laterales, ecos sueltos y los tonos propios de las salas pequeñas."
+      },
+      "sweet": {
+        "trick": "Una iglesia es dura y grande. Son dos cosas distintas. De qué está hecha la sala decide a cuántos golpes sobrevive el sonido. Lo grande que es decide cuánto tarda de un golpe al siguiente.",
+        "numbers": "La iglesia vacía y la misma iglesia cinco veces menor necesitan ambas 395 golpes. En la grande los separan 31 milésimas de segundo; en la pequeña, 6,2. Por eso una resuena 12,2 s y la otra 2,4 s.",
+        "sabine": "Lo descubrió Wallace Sabine a partir de 1895 en la Universidad de Harvard. De noche medía con un tubo de órgano y un reloj cuánto tiempo se oía un tono en un aula, y llevaba allí cojines de un teatro: sin cojines 5,61 s, con 242 metros de ellos 2,22 s."
+      },
+      "symbols": {
+        "l": "camino medio entre dos golpes",
+        "V": "volumen de la sala",
+        "S": "todas las superficies juntas",
+        "A": "ventana abierta que se traga lo mismo",
+        "alpha": "parte que se traga la superficie i",
+        "Si": "tamaño de la superficie i",
+        "N": "número de personas",
+        "K": "superficie de los cojines",
+        "T": "tiempo de reverberación según Sabine",
+        "c": "velocidad del sonido, 343 m/s",
+        "TE": "tiempo de reverberación según Eyring",
+        "abar": "parte media que se traga una superficie",
+        "n": "golpes por segundo",
+        "LWH": "largo, ancho y alto",
+        "E": "parte de la energía que aún queda",
+        "M": "número de puntos",
+        "nk": "golpes del punto k hasta el tiempo t",
+        "akj": "parte que se traga la superficie en el golpe j"
+      }
+    },
+    "checks": {
+      "cases": {
+        "reverb": {
+          "gewandhaus": {
+            "title": "La Gewandhaus de Leipzig: 2,30 s",
+            "setting": "38 × 19 × 15,8 m, yeso sobre listones, suelo de madera, 1597 personas.",
+            "reads": "Para la Gewandhaus con público y orquesta, Sabine calcula 2,30 s.",
+            "why": "Comprueba la fórmula de Sabine en una sala llena. La página da 2,33 s: usa 0,161 en vez del 0,164 que midió Sabine, y un paralelepípedo."
+          },
+          "boston": {
+            "title": "Boston, calculada antes de construirla: 2,31 s",
+            "setting": "39,5 × 22,8 × 20,3 m, paredes como de ladrillo (el yeso sobre ladrillo hueco de Sabine se traga lo mismo), techo de yeso, suelo de madera, 2659 personas.",
+            "reads": "Para la nueva sala de conciertos de Boston, Sabine predice 2,31 s.",
+            "why": "Comprueba lo mismo en una sala mayor. La altura se elige para que el volumen sea el correcto, con el escenario; la página da 2,33 s."
+          },
+          "path": {
+            "title": "El camino entre dos golpes: 7,8 m",
+            "setting": "23,4 × 11,7 × 7,8 m, vacía.",
+            "reads": "De sus mediciones Sabine deduce un camino medio de 7,8, 8,0 y 8,0 m.",
+            "why": "Comprueba el camino medio en una sala con el volumen y las proporciones de su aula. La página da 7,80 m."
+          },
+          "cube": {
+            "title": "Un cubo de ladrillo: 10,74 s",
+            "setting": "10 × 10 × 10 m, todo de ladrillo.",
+            "reads": "El tiempo de reverberación es 0,1611 s/m por el volumen, dividido por superficie por coeficiente de absorción.",
+            "why": "Comprueba la fórmula en una sala de un solo material. A mano: 0,1611 · 1000 / (600 · 0,025) = 10,74 s."
+          },
+          "felt": {
+            "title": "Una sala de fieltro: 0,112 s",
+            "setting": "10 × 8 × 4 m, todo de fieltro.",
+            "reads": "En lugar del coeficiente de absorción a, la fórmula de Eyring lleva el logaritmo −ln(1 − a).",
+            "why": "Comprueba el tiempo de Eyring donde se aparta mucho del de Sabine. A mano: 0,161 · 320 / (304 · 1,514) = 0,112 s."
+          },
+          "twice": {
+            "title": "El doble de grande: el doble de largo",
+            "setting": "20 × 20 × 20 m, todo de ladrillo.",
+            "reads": "El camino medio crece con las medidas de la sala; el material es el mismo.",
+            "why": "Comprueba el truco de la página. A mano: 2 · 10,74 s = 21,48 s.",
+            "step": "Ninguna fuente lo escribe así. El doble de largo, ancho y alto da ocho veces el volumen y cuatro veces la superficie, es decir, el doble de V/S."
+          }
+        }
+      },
+      "symbols": {
+        "reverb_T": "tiempo de reverberación según Sabine",
+        "reverb_V": "volumen de la sala",
+        "reverb_A": "ventana abierta que se traga lo mismo",
+        "reverb_l": "camino medio entre dos golpes",
+        "reverb_S": "todas las superficies juntas",
+        "reverb_TE": "tiempo de reverberación según Eyring",
+        "reverb_a": "parte que se traga la superficie"
+      }
+    }
+  }
+}

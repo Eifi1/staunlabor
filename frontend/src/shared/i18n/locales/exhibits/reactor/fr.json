@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "reactor": {
+      "at": {
+        "core": "Quand un neutron touche un noyau d’uranium 235, celui-ci peut se casser. Il libère de la chaleur et deux ou trois nouveaux neutrons. Si en moyenne exactement un d’entre eux casse le noyau suivant, la chaîne s’entretient et la lampe brûle calmement.",
+        "play": "Les barres de commande avalent des neutrons. Sortez-les un peu, pour que 1001 neutrons succèdent à 1000, et regardez la lampe. Recommencez ensuite sans les retardataires. Nous appelons ainsi les rares neutrons qui arrivent en retard, en moyenne 13 secondes après la fission.",
+        "oklo": "La nature nous a devancés : à Oklo, au Gabon, des réactions en chaîne ont eu lieu dans le minerai d’uranium il y a environ 1,7 milliard d’années. Il leur fallait de l’eau souterraine, qui ralentit les neutrons. Quand elle s’évaporait, la réaction s’arrêtait : une demi-heure de marche, deux heures et demie de pause, encore et encore."
+      },
+      "scene": {
+        "power": "puissance",
+        "free": "neutrons libres",
+        "waiting": "noyaux en attente"
+      },
+      "chart": {
+        "axis_power": "Puissance, en multiples du départ",
+        "ago": "il y a {{s}} s",
+        "now": "maintenant",
+        "caption": "Les deux dernières minutes à l’horloge du modèle ; à la verticale, par pas de dix fois. Trait plein : la puissance. Tirets : les noyaux qui donneront encore un retardataire."
+      },
+      "times": {
+        "axis_time": "Secondes pour que la puissance double",
+        "axis_next": "Neutrons qui succèdent à 1000",
+        "late": "avec retardataires : {{s}} s",
+        "bare": "sans : {{s}} s",
+        "snap": "dès {{next}}"
+      },
+      "play": {
+        "title": "Barres, neutrons, puissance",
+        "hint": "Le curseur déplace les barres et dit combien de neutrons succèdent à 1000. Comparez la même position avec et sans retardataires.",
+        "rods_in": "Tout au fond",
+        "rods_out": "Un peu dehors",
+        "mode": "La chaîne marche",
+        "modes": {
+          "late": "Avec retardataires",
+          "none": "Sans retardataires",
+          "warm": "Avec eux, et la chaleur freine"
+        },
+        "rods": "À 1000 neutrons en succèdent",
+        "rods_hint": "Plus les barres sont sorties, plus il y en a. Repères : 1000, l’équilibre, et un peu plus de 1006,5. Dès lors les neutrons immédiats suffisent à eux seuls.",
+        "caption": "Coupe du cœur du réacteur : barres de combustible dans l’eau et, entre elles, les barres de commande suspendues d’en haut. Un point représente un très grand nombre de neutrons ou de noyaux. Barres et trajets ne sont qu’une image, pas à l’échelle.",
+        "power_tile": "Puissance, fois le départ",
+        "waiting_tile": "Noyaux en attente, fois le départ",
+        "no_waiting": "aucun",
+        "now_tile": "Succèdent à 1000 tout de suite",
+        "late_tile": "Succèdent à 1000 en retard",
+        "doubles_late": "Avec retardataires, double toutes les",
+        "doubles_none": "Sans eux, double toutes les",
+        "halves_late": "Avec retardataires, diminue de moitié toutes les",
+        "halves_none": "Sans eux, diminue de moitié toutes les",
+        "never": "jamais",
+        "status": {
+          "late_even": "À 1000 neutrons en succèdent 1000 : la chaîne s’entretient et, à la longue, la puissance reste la même.",
+          "late_up": "À 1000 neutrons en succèdent {{next}}, mais seulement {{now}} tout de suite. La chaîne doit attendre les retardataires : à la longue, la puissance double toutes les {{t}} s.",
+          "snapped": "À 1000 neutrons en succèdent {{next}}, dont {{now}} tout de suite. La chaîne n’attend plus : la puissance double toutes les {{t}} s.",
+          "late_down": "À 1000 neutrons n’en succèdent que {{next}}. À chaque mouvement des barres, la puissance répond par un saut rapide, puis les noyaux en attente donnent le rythme : à la longue, elle diminue de moitié toutes les {{t}} s.",
+          "none_even": "À 1000 neutrons en succèdent 1000, tous immédiatement. La puissance reste où elle est tant que personne ne touche aux barres.",
+          "none_up": "À 1000 neutrons en succèdent {{next}}, tous immédiatement. La puissance double toutes les {{t}} s.",
+          "none_down": "À 1000 neutrons n’en succèdent que {{next}}, tous immédiatement. La puissance diminue de moitié toutes les {{t}} s.",
+          "warm": "La chaleur freine aussi : la puissance tend vers {{power}} fois le départ et y reste.",
+          "cold": "Aussi enfoncées, les barres avalent trop : même plus froide, la chaîne ne s’entretient plus, elle s’éteint.",
+          "away": "Emballée : {{t}} s après le dernier changement, mille fois le départ. Le modèle s’arrête ici.",
+          "out": "Éteinte : {{t}} s après le dernier changement, moins d’un millième du départ. Le modèle s’arrête ici."
+        }
+      },
+      "model": {
+        "intro": "Comptons par générations : des neutrons cassent des noyaux, et les neutrons qui en sortent sont la génération suivante. Avec l’uranium 235, une fission en libère 2,43 en moyenne. La plupart se perdent : ils s’échappent, ou quelque chose les avale, les barres par exemple. Combien en succèdent à un, en moyenne, s’appelle le facteur de multiplication k.",
+        "chain": "Après g générations, le nombre de neutrons a été multiplié g fois par k. Dans un réacteur qui ralentit d’abord ses neutrons, une génération dure environ un dix-millième de seconde. Si tous arrivaient tout de suite, avec k = 1,001 il y en aurait 148 fois plus après une demi-seconde déjà.",
+        "late": "Tous n’arrivent pas tout de suite. 0,65 % proviennent de fragments de la fission qui doivent d’abord se désintégrer eux-mêmes. En langage technique on dit neutrons retardés ; ici, retardataires. En moyenne ils ont 13 secondes de retard.",
+        "split": "Voilà la laisse : à eux seuls, les neutrons immédiats, à gauche, doivent être moins d’un pour un. Alors la chaîne s’éteint sans les retardataires et doit les attendre. Un peu au-delà de k = 1,0065 elle n’attend plus. En marche normale, on ne laisse jamais un réacteur approcher de cette limite, écrit le manuel du Département de l’Énergie des États-Unis.",
+        "kinetics": "En haut, la puissance : elle vit des neutrons immédiats et de ce que fournissent les noyaux en attente. En bas, les noyaux en attente, en six groupes : le plus rapide a une demi-vie de 0,23 seconde, le plus lent de près de 56. Tout est compté en multiples du départ.",
+        "waiting": "À l’équilibre, quelque 850 de ces noyaux attendent pour chaque neutron libre, si une génération dure un dix-millième de seconde. C’est pourquoi, barres tout au fond, la puissance tombe d’abord presque d’un coup à un peu moins d’un quart, puis ne baisse plus que lentement.",
+        "brake": "La seconde laisse, dans le réglage « la chaleur freine » : si un réacteur est construit de telle sorte que moins de neutrons se succèdent quand il chauffe, il se freine lui-même. La puissance se stabilise là où la chaleur reprend ce que les barres ont donné. Avec nos valeurs supposées a = 0,005 et τ = 5 s, pour k = 1,001 c’est à 1,2 fois le départ.",
+        "real": "Tous les réacteurs ne se freinent pas ainsi. S’il a plus d’eau ou de graphite qu’il n’en faut pour ralentir ses neutrons, la chaleur peut aussi le pousser."
+      },
+      "computed": {
+        "system": "Huit grandeurs dépendent les unes des autres : puissance, chaleur et six groupes de noyaux en attente. Votre navigateur les calcule par pas de deux millièmes de seconde, par la méthode de Runge et Kutta. Le cœur entier n’est ici qu’un seul point.",
+        "inhour": "À la longue, la puissance croît ou baisse comme e puissance s·t. Pour chaque position des barres, cette équation a sept solutions, et la plus grande l’emporte ; l’ordinateur la cherche par dichotomie. Elle ne descend jamais sous −0,0124 par seconde : avec les retardataires, la puissance ne diminue pas de moitié, à la longue, plus vite que toutes les 56 secondes.",
+        "jump": "Avant cela, la puissance fait un saut, car les neutrons immédiats réagissent en quelques centièmes de seconde, et les noyaux en attente pas encore. Pour k = 1,001 elle saute à 1,18 fois.",
+        "ends": "À mille fois le départ, le modèle s’arrête, car un cœur réel aurait changé depuis longtemps. À un millième il s’arrête aussi : tout en bas comptent des sources de neutrons qu’il ne connaît pas.",
+        "left_out": "N’est pas calculé : où il se passe quelque chose dans le cœur ; le hasard, qui règne tant qu’il y a peu de neutrons ; le plutonium, qui a moins de retardataires ; et le xénon, qui avale des neutrons.",
+        "afterheat": "La chaleur résiduelle manque aussi. Une fois la chaîne éteinte, les fragments continuent de se désintégrer : juste après l’arrêt, selon le même manuel, cela donne encore environ 5 à 6 % de la puissance, et environ 1 % une heure plus tard. C’est pourquoi il faut encore refroidir un réacteur."
+      },
+      "sweet": {
+        "trick": "On règle les barres pour que les neutrons immédiats ne suffisent pas à eux seuls. Si 1001 succèdent à 1000, il n’en vient que 994,5 tout de suite. La chaîne s’éteindrait si les 6,5 retardataires ne s’y ajoutaient pas. Elle doit chaque fois les attendre.",
+        "leash": "Ainsi, à la longue, la puissance double toutes les 38 secondes au lieu de toutes les 0,07. C’est assez lent pour corriger les barres. À 1005 il ne reste pourtant que 0,9 seconde, et un peu au-delà de 1006,5 la laisse casse tout à fait : dès lors, les immédiats suffisent.",
+        "caption": "Les deux lignes d’après le modèle ; à la verticale, par pas de dix fois. Les points valent pour 1001. Tirets : à partir d’ici la chaîne n’a plus besoin des retardataires, et les lignes se rapprochent."
+      },
+      "symbols": {
+        "Ng": "neutrons après g générations",
+        "N0": "neutrons au départ",
+        "k": "neutrons qui succèdent à un, en moyenne",
+        "g": "nombre de générations",
+        "beta": "part des retardataires parmi tous les neutrons, 0,0065",
+        "betai": "part du groupe i",
+        "lambdai": "constante de désintégration du groupe i",
+        "n": "puissance, en multiples du départ",
+        "ci": "noyaux en attente du groupe i, en multiples du départ",
+        "t": "temps",
+        "rho": "réactivité : à quelle distance de l’équilibre se trouve la chaîne",
+        "Lambda": "durée d’une génération, 0,0001 s",
+        "rho0": "réactivité que règlent les barres",
+        "w": "chaleur du cœur, en multiples du départ",
+        "a": "ce que la chaleur du départ coûte de réactivité, 0,005",
+        "tau": "temps que met le cœur à chauffer, 5 s",
+        "s": "vitesse à laquelle la puissance croît à la longue",
+        "T2": "temps pour doubler ou diminuer de moitié",
+        "nplus": "puissance après le saut",
+        "nbefore": "puissance avant"
+      },
+      "view_scene": "Le cœur du réacteur en coupe : barres de combustible, barres de commande, neutrons libres et noyaux en attente ; à côté, une lampe qui brille plus fort avec la puissance",
+      "view_chart": "Puissance et noyaux en attente pendant les deux dernières minutes",
+      "view_times": "Temps dans lequel la puissance double, avec et sans retardataires, selon les neutrons qui succèdent à 1000"
+    },
+    "checks": {
+      "cases": {
+        "reactor": {
+          "generations": {
+            "title": "5000 générations : 148 fois plus",
+            "setting": "Sans retardataires, 1001 pour 1000, après une demi-seconde.",
+            "reads": "Manuel du Département de l’Énergie des États-Unis : le nombre de neutrons après n générations est N₀·kⁿ. Wikipédia : dans un réacteur thermique, un neutron immédiat vit environ 10⁻⁴ s.",
+            "why": "Vérifie la marche sans retardataires. Un demi pour cent est admis : à la main on va de génération en génération, la page calcule en continu.",
+            "step": "5000 générations de 0,0001 s tiennent dans 0,5 s, donc 1,001⁵⁰⁰⁰."
+          },
+          "period": {
+            "title": "14 secondes au lieu de 0,45",
+            "setting": "Pas à l’objet exposé : réactivité 0,0022, une génération de 0,001 s.",
+            "reads": "Wikipédia, d’après Glasstone et Sesonske : sans neutrons retardés, la période serait de 0,45 s ; avec eux elle est de 14 s.",
+            "why": "Vérifie à quelle vitesse la puissance croît à la longue avec les retardataires. 10 % sont admis : la source ne dit pas quels groupes elle a pris."
+          },
+          "jump": {
+            "title": "Le saut à 1,44 fois",
+            "setting": "Avec retardataires, 1002,004 pour 1000, soit une réactivité de 0,002.",
+            "reads": "Wikipédia : la puissance saute de P₀ à P₀·β/(β − ρ) ; à 200 pcm, à environ 1,44 fois.",
+            "why": "Vérifie le premier instant, avant que les noyaux en attente ne réagissent. Un millième est admis : la page additionne β à partir de six groupes.",
+            "step": "Un pcm est un cent-millième, 200 pcm font 0,002. À la main avec β = 0,0065."
+          },
+          "delay": {
+            "title": "En moyenne 13 secondes de retard",
+            "setting": "Aucun réglage : les six groupes de l’uranium 235.",
+            "reads": "Manuel du Département de l’Énergie des États-Unis : demi-vies et parts des six groupes, une seconde table à côté de celle qu’utilise la page.",
+            "why": "Vérifie le retard des retardataires avec une autre source. 1 % est admis, car les tables sont arrondies autrement.",
+            "step": "Chaque groupe est en retard, en moyenne, de sa demi-vie divisée par ln 2, pondérée par sa part."
+          },
+          "shutdown": {
+            "title": "Pas plus vite que 80 secondes",
+            "setting": "Avec retardataires, barres tout au fond : 980 pour 1000.",
+            "reads": "Wikipédia : loin sous l’équilibre, le groupe le plus lent donne le rythme ; la période tend vers −1/λ₁, environ −80 s pour l’uranium 235. On l’observe aussi dans des réacteurs à graphite ou à eau.",
+            "why": "Vérifie avec quelle lenteur la chaîne s’éteint : le temps dans lequel la puissance tombe à 1/e à la longue. 3 % sont admis, car les barres du modèle ne vont pas infiniment profond."
+          },
+          "brake": {
+            "title": "La chaleur tient la puissance à 1,2 fois",
+            "setting": "Avec retardataires, la chaleur freine, 1001 pour 1000, après 40 s.",
+            "reads": "Manuel du Département de l’Énergie des États-Unis : plus de puissance chauffe le cœur, ce qui abaisse la réactivité et freine la hausse ou l’inverse. La formule en est déduite.",
+            "why": "Vérifie où la chaîne freinée se stabilise. 2 % sont admis : après 40 s, les groupes lents sont encore en route.",
+            "step": "Au repos, la chaleur égale la puissance et la réactivité est nulle : 0,000999 = 0,005·(P/P₀ − 1)."
+          }
+        }
+      },
+      "symbols": {
+        "reactor_N": "neutrons après g générations",
+        "reactor_N0": "neutrons au départ",
+        "reactor_k": "neutrons qui succèdent à un",
+        "reactor_g": "nombre de générations",
+        "reactor_rho": "réactivité",
+        "reactor_l": "durée de vie d’un neutron",
+        "reactor_T": "période : temps dans lequel la puissance est multipliée par e",
+        "reactor_betai": "part du groupe i parmi tous les neutrons",
+        "reactor_lambdai": "constante de désintégration du groupe i",
+        "reactor_P": "puissance après",
+        "reactor_P0": "puissance au départ",
+        "reactor_beta": "part des retardataires",
+        "reactor_delay": "retard moyen",
+        "reactor_half": "demi-vie du groupe i",
+        "reactor_lambda1": "constante de désintégration du groupe le plus lent",
+        "reactor_Tdown": "temps dans lequel la puissance tombe à 1/e",
+        "reactor_a": "ce que la chaleur du départ coûte de réactivité"
+      }
+    }
+  }
+}

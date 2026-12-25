@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "grover": {
+      "at": {
+        "boxes": "Many identical boxes, one is full, and no order gives away which. Whoever opens one after the other needs on average half as many tries as there are boxes. With a million boxes that is half a million.",
+        "machine": "A quantum computer can ask about all the boxes at once. But in the end only a single one can be read, and at first that would be a blind draw. In 1996 Lov Grover found a way to make the full box stand out beforehand: flip, mirror, repeat.",
+        "you": "Here you go through the rounds yourself, with 4 up to a good million boxes. When do you measure? Too early is bad, and so is too late."
+      },
+      "view_scene": "A bar up or down for every box, the mean as a dashed line, the boxes beneath",
+      "view_chart": "Chance of a full box over the rounds: it rises, falls and rises again; by hand it grows slowly",
+      "view_turn": "An arrow that every round turns by the same angle: almost upright after 6 rounds, almost flat after 12",
+      "scene": {
+        "mean": "mean",
+        "chance": "Chance",
+        "opened": "Measured:",
+        "full": "full!",
+        "empty": "empty",
+        "drawn": "Drawn: {{drawn}} of {{boxes}} boxes"
+      },
+      "chart": {
+        "quantum": "with Grover’s rounds",
+        "by_hand": "by hand, as many questions",
+        "axis": "Rounds",
+        "caption": "The chance that a measurement after so many rounds hits a full box. By hand means: open as many boxes and, if all were empty, point blindly at one more."
+      },
+      "turn": {
+        "full": "full box",
+        "empty": "all empty ones together",
+        "caption": "64 boxes, one full. The number at each arrow says after how many rounds it stands so."
+      },
+      "play": {
+        "title": "Search round by round",
+        "hint": "Every round consists of a flip and a mirroring. Measure whenever you like; after that everything starts anew.",
+        "flip": "Flip",
+        "mirror": "Mirror",
+        "measure": "Measure",
+        "to_best": "To the best round",
+        "caption": "One bar per box, its amplitude. Its square is the chance that a measurement gives this box. A flip turns the full boxes’ bars over, mirroring reflects all of them at the dashed line. Only you see where the full box stands.",
+        "qubits": "Qubits",
+        "qubits_hint": "Every further qubit doubles the number of boxes. Now: {{boxes}}.",
+        "hits": "Full boxes",
+        "hits_hint": "If several are full, the best moment comes earlier. So one must know how many there are.",
+        "box": "The full box is number",
+        "box_hint": "Hide the contents elsewhere: the method needs just as many rounds. Any further full boxes stand at equal distances.",
+        "boxes": "Boxes",
+        "asked": "Questions so far",
+        "chance": "Chance if you measure now",
+        "classical": "Chance by hand, as many questions",
+        "best": "Best round",
+        "best_chance": "Chance then",
+        "classical_mean": "Boxes by hand, on average",
+        "status": {
+          "start": "All the bars are equally long. Measuring now is a blind draw: chance {{chance}}%.",
+          "flipped": "Round {{under_way}}, flipped. That does not change the chances yet: {{chance}}%. Now mirror.",
+          "climb": "Rounds so far: {{rounds}}. Chance: {{chance}}%. It is still rising.",
+          "best": "Rounds so far: {{rounds}}. Chance: {{chance}}%. This is the first peak: measure now!",
+          "past": "Rounds so far: {{rounds}}. Chance: {{chance}}%. In round {{best}} it was {{top}}%, with fewer questions.",
+          "spoiled": "Rounds so far: {{rounds}}. Chance: only {{chance}}%. Searched too long: in round {{best}} it was {{top}}%.",
+          "again": "Rounds so far: {{rounds}}. Chance: {{chance}}%. It is again at least as high as in round {{best}}, but has cost more questions.",
+          "useless": "Rounds so far: {{rounds}}. Chance: {{chance}}%. Full boxes: {{hits}} of {{boxes}}. With so many no round helps, a blind draw cannot be beaten.",
+          "fast": "Round after round, it takes {{best}} to the first peak …",
+          "found": "Questions asked: {{under_way}}. The measurement gives box {{box}}, and it is full! The chance of that was {{chance}}%.",
+          "missed": "Questions asked: {{under_way}}. The measurement gives box {{box}}, and it is empty. The chance of a full one was {{chance}}%. All the other bars are gone, it starts anew."
+        }
+      },
+      "sweet": {
+        "answer": "A quantum computer is not faster at everything, but at certain tasks for which someone has found a suitable way of computing. One of them is searching without any order: the number of boxes turns into roughly its square root. In splitting large numbers into factors the lead over the known methods is far greater still, as Peter Shor showed in 1994. And if a list is ordered, twenty questions for a million names are enough for an ordinary computer too.",
+        "trick": "To every box belongs a bar. Its square is the chance that the measurement gives this box. The question “Are you full?” flips only the full box’s bar. Its square stays the same, so a measurement notices nothing. Only the mirroring at the mean makes use of the difference: the flipped bar lies far below the mean and afterwards stands out just as far above it.",
+        "root": "Why the root? By hand, with 64 boxes, every box opened adds a chance of 1/64. A round lengthens the bar instead, at first by almost 2/√64 = 1/4, and only its square is the chance. So it takes only 6 rounds to bring the bar from 1/8 to almost 1.",
+        "turn": "Drawn as an arrow, every round is a turn by the same angle, a good 14° with 64 boxes. The arrow’s height is the full box’s bar. After 6 rounds it stands almost upright, and the chance is 99.7%. After 12 rounds it lies almost flat, and the chance has dropped to 0.01%. So whoever searches too long loses the find again.",
+        "cannot": "Trying everything at once and then reading off all the answers: a quantum computer cannot do that either. A measurement gives a single box, and after that the other bars are gone. Measure right at the start, and it is a blind draw. It has also been proved that for this search there is no quantum method that gets there equally surely with fewer questions (Christof Zalka, 1997).",
+        "real": "So much for the calculation with flawless qubits. In 2017 Caroline Figgatt and her colleagues ran one round on three qubits made of trapped ions, that is, with eight boxes. The right one came out in 39 or 44% of the cases on average, depending on how the question was built. The calculation says 78%; by hand it is 25% with one question. For large searches the lead of the root is so far considered too small to make up for the overhead of today’s quantum computers.",
+        "more": "Related exhibits:"
+      },
+      "model": {
+        "intro": "n qubits carry a number for each of the 2ⁿ boxes, the amplitude; in the drawing it is the bar. A measurement gives exactly one box, each with the square of its amplitude as its probability.",
+        "start": "At the start all boxes have the same amplitude. The chance of a full one is the sum of the squares of the t full boxes, so at first t/N.",
+        "round": "One round: the question turns the sign of the full boxes. Then all amplitudes are mirrored at the mean m. What lay below it by some distance then lies above it by the same distance.",
+        "four": "With four boxes it can be done in one’s head. All amplitudes are ½. Flipped: −½ once, ½ three times, mean ¼. Mirrored: 2 · ¼ + ½ = 1 for the full one, 2 · ¼ − ½ = 0 for the empty ones. A single question, and the measurement is certain to hit.",
+        "closed": "The chance after r rounds in one line. The angle grows by 2θ with every round, so the chance rises and falls like a wave. The formula was found by Michel Boyer, Gilles Brassard, Peter Høyer and Alain Tapp in 1996.",
+        "best": "This is roughly how many rounds it takes to the first peak if only few boxes are full. For 2²⁰ boxes, a good million, it is 804, and after that the measurement hits almost certainly. With a hundred times as many boxes it is only ten times as many rounds.",
+        "unknown": "For this one must know how many boxes are full. After 804 rounds a single full box would be as good as found. But if there were four, the chance after the same 804 rounds would be less than one in a million. For an unknown number there are modified methods."
+      },
+      "computed": {
+        "two": "All full boxes always have the same amplitude, and so do all empty ones. So two numbers are enough instead of 2ⁿ, and the page really flips and mirrors them round by round, with a million boxes too. That does not replace a quantum computer: the page knows from the start which box is full.",
+        "by_hand": "By hand, for comparison. On the left, how many boxes one opens on average until a full one is among them. On the right the chance with one full box if one has opened q boxes and then points blindly at another; Figgatt’s group counts it in the same way.",
+        "draw": "The measurement is a random number from a generator with a seed (Mulberry32). By the squares of the amplitudes it falls on one of the boxes.",
+        "left_out": "Here every step is flawless. A question counts as one, although the machine may look twice per round: once for the answer, once to clear its intermediate results. Counted like that, it would be 1608 looks instead of 804 with a million boxes. How long a question takes the model does not say.",
+        "list": "How the boxes get into the machine is missing too. Reading in a long list first can take far longer than searching it. So the method suits questions whose answer can be worked out, such as whether a solution meets all the conditions of a puzzle."
+      },
+      "symbols": {
+        "N": "number of boxes",
+        "n": "number of qubits",
+        "v": "amplitude of every full box",
+        "l": "amplitude of every empty box",
+        "P": "chance that a measurement gives a full box",
+        "t": "number of full boxes",
+        "m": "mean of all amplitudes after the flip",
+        "Pr": "chance after r rounds",
+        "r": "number of rounds",
+        "theta": "half the angle of one round",
+        "r1": "rounds to the first peak",
+        "qmean": "boxes opened on average",
+        "K": "chance by hand after q boxes opened",
+        "q": "boxes opened"
+      }
+    },
+    "checks": {
+      "cases": {
+        "grover": {
+          "four": {
+            "title": "Four boxes: certain after one round",
+            "setting": "2 qubits, one full box, one round.",
+            "reads": "If exactly a quarter of the boxes is full, a single round is certain to find a full one.",
+            "why": "Checks the flip and the mirroring on numbers one can do in one’s head. By hand: sin θ = ½, θ = 30°, and sin² 90° = 1."
+          },
+          "eight": {
+            "title": "Eight boxes: 78% after one question",
+            "setting": "3 qubits, one full box, one round.",
+            "reads": "After one round the full box’s amplitude is 5/(4√2), its square 78.125%.",
+            "why": "Checks a round that does not lead all the way. By hand: 25/32 = 0.78125. This is the experiment that ran on three real qubits in 2017; it reached only 39 to 44%."
+          },
+          "blind": {
+            "title": "By hand: 13 in 28",
+            "setting": "3 qubits, two full boxes, one round; what is checked is the chance by hand with one question.",
+            "reads": "By hand one hits in 13 cases out of 28, 46.4%; with one round of the method it is 100%.",
+            "why": "Checks the comparison the page sets itself against. By hand: missing twice is 6/8 · 5/7 = 15/28, which leaves 13/28."
+          },
+          "million": {
+            "title": "A million boxes: 804 rounds",
+            "setting": "20 qubits, one full box, 804 rounds.",
+            "reads": "With 2²⁰ boxes, one of them full, success is almost certain after 804 rounds.",
+            "why": "Checks the best round, the number behind the “some 800 questions”. By hand: π/4 · 1024 = 804.2."
+          },
+          "early": {
+            "title": "Stopping earlier: 84% after 596 rounds",
+            "setting": "20 qubits, one full box, 596 rounds.",
+            "reads": "If one stops after only 596 rounds, the chance of success is 0.8442.",
+            "why": "Checks the rise well before the peak. Whoever starts again after a miss needs 596/0.8442 ≈ 706 rounds on average this way, even fewer than 804."
+          },
+          "late": {
+            "title": "Searched too long: 9.5% after 1448 rounds",
+            "setting": "20 qubits, one full box, 1448 rounds, which is √(2N).",
+            "reads": "After r rounds the chance is sin²((r + ½) · 2θ). After √(2N) rounds it has dropped to less than 9.5%.",
+            "why": "Checks that more rounds do harm again, and whether rounding errors pile up over 1448 rounds. By hand: 0.0945."
+          }
+        }
+      },
+      "symbols": {
+        "grover_P": "chance of a full box after that many rounds",
+        "grover_theta": "half the angle of one round",
+        "grover_K": "chance by hand after one box opened",
+        "grover_r": "rounds to the first peak"
+      }
+    }
+  }
+}

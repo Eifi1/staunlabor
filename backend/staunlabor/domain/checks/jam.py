@@ -9,7 +9,7 @@ which a jam runs backwards in the model, and the flow without chance, are quoted
 from later papers on the same model.
 
 The page draws the browser port (``simulate/jam.ts``), held to this engine by
-``engine-cases.json``. The expected values are the sources' numbers and formulas
+``simulate/cases``. The expected values are the sources' numbers and formulas
 worked by hand, never the engine's.
 """
 

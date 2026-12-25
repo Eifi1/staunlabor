@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "dome": {
+      "at": {
+        "dome": "Une coupole de pierres, posées anneau sur anneau, à joints secs. Elle ne porte que son propre poids. En haut, elle tient comme toute seule ; en bas, des fissures s’ouvrent.",
+        "you": "Vous choisissez jusqu’où descend la coupole, son épaisseur et si elle a un trou en haut. La couleur de chaque anneau de pierres montre s’il est comprimé ou tiré. Avec des cercles de fer, vous la maintenez."
+      },
+      "view_scene": "Une coupole de pierre vue de l’extérieur, chaque anneau coloré selon qu’il est comprimé ou tiré",
+      "view_section": "La coupole en coupe avec son épaisseur, colorée selon compression et traction, avec l’angle où commence la traction",
+      "view_trick": "En haut : la poussée vers l’extérieur, du sommet au pied. En bas : la force dans l’anneau, d’abord compression, puis traction",
+      "scene": {
+        "pressed": "anneau comprimé",
+        "pulled": "anneau tiré",
+        "radius": "rayon {{m}} m"
+      },
+      "trick": {
+        "push": "poussée vers l’extérieur",
+        "ring": "force dans l’anneau de pierres",
+        "pressed": "comprimé",
+        "pulled": "tiré",
+        "crown": "sommet",
+        "foot": "pied",
+        "caption": "Du sommet, à gauche, au pied d’une demi-sphère d’épaisseur égale, à droite. Tant que la poussée croît, les anneaux sont comprimés ; là où elle diminue, ils sont tirés."
+      },
+      "play": {
+        "title": "Construisez la coupole",
+        "hint": "Faites descendre la coupole moins bas : à partir d’où ne se fend-elle plus ? Et qu’est-ce qui retient alors son bord ?",
+        "caption": "La coupole est toujours dessinée à la même taille. Les fissures sont là où ce modèle trouve une traction ; elles sont dessinées bien trop larges.",
+        "section_caption": "La coupole en coupe, l’épaisseur à l’échelle. Sur la ligne tiretée, l’anneau n’est ni comprimé ni tiré.",
+        "half": "Demi-sphère",
+        "flat": "Calotte plate",
+        "holed": "Trouée, mince en haut",
+        "rings": "Qu’est-ce qui tient la coupole ?",
+        "rings_stone": "Pierres seules",
+        "rings_iron": "Cercles de fer",
+        "foot": "Pied de la coupole",
+        "foot_hint": "En angle depuis le sommet, mesuré au centre de la sphère. 90° donne une demi-sphère.",
+        "hole": "Bord du trou",
+        "hole_hint": "En angle depuis le sommet. À 0°, la coupole est fermée en haut.",
+        "top_m": "Épaisseur en haut",
+        "top_m_hint": "Au sommet ou au bord du trou. De là, l’épaisseur change régulièrement jusqu’au pied.",
+        "base_m": "Épaisseur au pied",
+        "base_m_hint": "Prenez deux épaisseurs égales et doublez-les : la traction au pied ne change pas.",
+        "radius": "Rayon",
+        "radius_hint": "Jusqu’au milieu de l’épaisseur. Une coupole deux fois plus grande est tirée deux fois plus fort au pied.",
+        "density": "Masse volumique de la pierre",
+        "density_hint": "La même partout. On suppose 2000 kg/m³.",
+        "change": "La traction commence à",
+        "change_note": "depuis le sommet",
+        "change_none": "nulle part, tout est comprimé",
+        "at_top": "Anneau du haut",
+        "at_foot": "Anneau du bas",
+        "is_pressed": "comprimé",
+        "is_pulled": "tiré",
+        "iron": "Traction pour les cercles",
+        "iron_note": "en tout ; comme {{t}} t qui y pendraient",
+        "edge": "Dont au bord",
+        "edge_note": "car le bord pousse vers l’extérieur",
+        "weight": "Poids de la coupole",
+        "status": {
+          "pressed_stone": "Chaque anneau de pierres est comprimé, aucun ne se fend. Mais le bord pousse vers l’extérieur : un mur ou un cercle doit le retenir.",
+          "pressed_iron": "Chaque anneau de pierres est comprimé. Le cercle de fer au pied retient le bord, avec une traction de {{kn}} kN.",
+          "pulled_stone": "Au-dessous de {{deg}}°, les anneaux de pierres sont écartelés. Des joints secs n’y résistent pas : la coupole se fend.",
+          "pulled_iron": "Au-dessous de {{deg}}°, des cercles de fer retiennent ce que les pierres ne peuvent pas : {{kn}} kN de traction en tout."
+        }
+      },
+      "sweet": {
+        "lean": "Une coupole est faite d’anneaux. En haut, les pierres sont presque à plat et voudraient tomber vers l’intérieur. Elles se coincent alors : chaque anneau se serre sur lui-même et tient. C’est pourquoi une coupole, à la différence d’un arc, n’a pas besoin de clé. Même autour d’un trou, l’anneau du haut tient.",
+        "steep": "Mais des pierres inclinées poussent aussi vers l’extérieur sur l’anneau du dessous. Cette poussée croît jusqu’à 51,8° du sommet. Plus bas, la paroi se redresse, et une paroi raide ne peut guère pousser vers l’extérieur ; au pied de la demi-sphère, elle est verticale. Les anneaux du bas doivent donc encaisser la poussée d’en haut. Ils sont alors écartelés.",
+        "thick": "Bâtir partout plus épais n’aide pas : deux fois plus de pierre porte deux fois plus de charge. Au pied de cette demi-sphère de 10 m de rayon, la traction reste de 196 kPa, et les cercles de fer devraient retenir 589 au lieu de 294 kN. Ce qui aide, c’est d’alléger le haut : avec 25 cm d’épaisseur en haut, 1 m au pied et un trou jusqu’à 15°, il reste 131 kPa. Une calotte plate jusqu’à 45° ne se fend nulle part. Mais son bord a besoin de presque le même cercle, pour 287 kN."
+      },
+      "model": {
+        "intro": "Le modèle prend la coupole pour une coque mince, un morceau de sphère. Elle ne porte que son poids. Compression et traction agissent dans la coque ; elle ne fléchit pas. Trois équilibres suffisent : le long de la pente, en travers de la coque et vers l’extérieur.",
+        "slope": "Le long de la pente : ce qui est au-dessus d’un anneau repose sur lui. N est la compression sur chaque mètre de son tour. Elle croît vers le pied si la coupole est fermée en haut et partout aussi épaisse.",
+        "ring": "En travers de la coque : le poids presse l’anneau vers l’intérieur, la compression N soulève la coque courbe vers l’extérieur. L’anneau porte la différence. Si H est négative, il est comprimé ; si H est positive, il est tiré.",
+        "change": "Là où H est nulle, la compression devient traction. À épaisseur égale et sans trou, cela ne dépend ni de la taille ni de la pierre. Un trou ou un sommet mince déplace cet endroit vers le bas.",
+        "pull": "Le modèle calcule comme si les anneaux résistaient à toute traction. Des joints secs n’en supportent aucune. Là où H est positive, ils s’ouvrent donc, si rien d’autre ne tient la coupole.",
+        "foot": "La traction au pied d’une demi-sphère fermée, d’épaisseur égale. L’épaisseur disparaît, seuls comptent la masse volumique et le rayon. 100 kPa, c’est à peu près le poids de 10 t sur chaque mètre carré.",
+        "outward": "Voilà avec quelle force serait tiré un cercle unique qui encaisserait seul la poussée de la coupole au-dessus de lui. R croît tant que les anneaux de pierres sont comprimés et diminue là où ils sont tirés. Sa plus grande valeur est donc la traction que tous les cercles de fer doivent retenir ensemble.",
+        "cracked": "Des fissures ne sont pas la fin. Elles partagent le bas en coins qui s’appuient les uns sur les autres comme des arcs. Cela peut rester debout si la coupole est assez épaisse et son pied retenu ; ce modèle ne dit pas quand. Les bâtisseurs ont ceint des coupoles de chaînes ou les ont épaulées de l’extérieur.",
+        "pantheon": "Le Panthéon de Rome franchit 43,3 m sans fer dans son béton. Sa coupole a un trou en haut ; elle y est épaisse de 1,2 m, au pied de 6,4 m. Elle a pourtant des fissures. Elles montent à environ 57° au-dessus du pied, plus haut que la traction dans la demi-sphère de ce modèle, qui s’arrête à 38° au-dessus du pied. D’après un calcul de 2018, le retrait du béton durant sa prise et son poids suffisent à les expliquer. Il n’exclut pas d’autres causes.",
+        "to_arch": "Un arc n’a pas d’anneaux pour le tenir. Comment il tient quand même debout :",
+        "to_truss": "Compression et traction, réparties entre des barres droites :"
+      },
+      "computed": {
+        "closed": "Rien ne doit se calculer pas à pas : l’épaisseur change régulièrement avec l’angle, et le poids au-dessus de chaque anneau a alors une formule exacte.",
+        "weight": "Le poids depuis le bord du trou jusqu’à l’anneau à l’angle φ.",
+        "solved": "L’endroit où la compression devient traction se cherche par dichotomie, en 60 pas. R y prend sa plus grande valeur. Si aucun anneau n’est tiré, seul compte le bord.",
+        "left_out": "Hors du modèle : la flexion d’une coque épaisse, le mur sous le pied, ce qui suit la fissuration, le vent, le gel, les séismes, le retrait du béton, les pierres qui s’écrasent ou glissent, et une lanterne sur le trou."
+      },
+      "symbols": {
+        "N": "compression le long de la pente, par mètre de tour",
+        "W": "poids de la coupole au-dessus de l’anneau",
+        "a": "rayon de la sphère",
+        "phi": "angle de l’anneau depuis le sommet",
+        "H": "force le long de l’anneau, par mètre de pente, positive en traction",
+        "rho": "masse volumique de la pierre",
+        "g": "accélération de la pesanteur",
+        "t": "épaisseur de la coupole à l’anneau",
+        "sigma": "traction au pied, par surface",
+        "R": "traction dans un cercle qui retient seul",
+        "t0": "épaisseur en haut",
+        "phi0": "angle du sommet au bord du trou",
+        "beta": "accroissement de l’épaisseur avec l’angle"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "dome_phi": "angle de l’anneau depuis le sommet",
+        "dome_H": "force le long de l’anneau, par mètre de pente, positive en traction",
+        "dome_t": "épaisseur de la coupole à l’anneau",
+        "dome_rho": "masse volumique de la pierre",
+        "dome_g": "accélération de la pesanteur",
+        "dome_a": "rayon de la sphère",
+        "dome_R": "traction dans un cercle qui retient seul",
+        "dome_N": "compression le long de la pente, par mètre de tour",
+        "dome_phi0": "angle du sommet au bord du trou",
+        "dome_gamma": "poids d’un mètre cube"
+      },
+      "cases": {
+        "dome": {
+          "change": {
+            "title": "La traction commence à 51°49′",
+            "setting": "Une demi-sphère fermée, partout aussi épaisse.",
+            "reads": "L’angle depuis le sommet où l’anneau n’est ni comprimé ni tiré.",
+            "why": "Vérifie l’endroit où la compression devient traction. La source arrondit à la minute d’arc."
+          },
+          "foot": {
+            "title": "Traction au pied : 196 kPa",
+            "setting": "Une demi-sphère fermée de 10 m de rayon, à 2000 kg/m³.",
+            "reads": "La traction le long de l’anneau du bas, divisée par l’épaisseur.",
+            "why": "Vérifie que l’épaisseur disparaît. La source donne N₂ = pR, avec le poids p d’un mètre carré de coque."
+          },
+          "concrete": {
+            "title": "Coupole en béton jusqu’à 60° : 12,5 kN par mètre",
+            "setting": "Rayon 10 m, épaisseur 30 cm, 2549 kg/m³ ; le pied est à 60° du sommet.",
+            "reads": "La traction le long de l’anneau du bas, par mètre de pente.",
+            "why": "Compare avec un exercice de l’Université polytechnique et économique de Budapest. La case montre la même traction par surface : 42 kPa."
+          },
+          "edge_ring": {
+            "title": "Cercle au bord : 216,5 kN",
+            "setting": "La même coupole en béton jusqu’à 60°, soutenue au bord seulement à la verticale.",
+            "reads": "La traction dans un cercle qui encaisse la poussée du bord vers l’extérieur.",
+            "why": "Vérifie la poussée vers l’extérieur. C’est la valeur « Dont au bord » ; la source arrondit au dixième."
+          },
+          "hole": {
+            "title": "Un trou déplace la traction à 60°",
+            "setting": "La même demi-sphère avec un trou jusqu’à 29,0° du sommet, où le cosinus vaut ⅞.",
+            "reads": "L’angle depuis le sommet où commence la traction.",
+            "why": "Vérifie le trou avec un cas qui se calcule à la main.",
+            "step": "Au-dessus de l’anneau, il n’y a que la partie à partir du trou : dans le poids, cos φ₀ − cos φ remplace 1 − cos φ. H = 0 demande alors cos φ₀ = cos φ·(2 − cos²φ). Avec cos φ = ½, cela donne ⅞."
+          },
+          "iron": {
+            "title": "Du fer pour la demi-sphère : 294 kN",
+            "setting": "Une demi-sphère fermée de 10 m de rayon, épaisse de 50 cm, à 2000 kg/m³.",
+            "reads": "La traction que retiennent ensemble tous les cercles de fer.",
+            "why": "Vérifie la plus grande valeur de R avec une formule qui ne demande aucune recherche.",
+            "step": "Au changement, H = 0, donc N = ϱ·g·t·a·cos φ et R = ϱ·g·t·a²·cos²φ·sin φ. Là, cos φ = (√5 − 1)/2 et sin²φ = 1 − cos²φ = cos φ. Ainsi cos²φ·sin φ devient la puissance 5/2 de cos φ."
+          }
+        }
+      }
+    }
+  }
+}

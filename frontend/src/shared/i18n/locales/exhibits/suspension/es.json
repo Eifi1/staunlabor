@@ -1,0 +1,152 @@
+{
+  "experiments": {
+    "suspension": {
+      "at": {
+        "rope": "Entre dos postes de igual altura cuelga una cuerda. Al principio solo se sostiene a sí misma, como un collar entre dos dedos.",
+        "road": "Usted le cuelga una carretera llana, primero ligera, luego pesada. La cuerda cambia de curva. Dos líneas discontinuas muestran entre qué dos curvas se mueve."
+      },
+      "view_scene": "Una cuerda entre dos postes con una carretera colgada y, en líneas discontinuas, la catenaria y la parábola",
+      "view_gap": "La distancia entre la cuerda y la parábola, muy ampliada",
+      "view_chart": "La mayor distancia entre las dos curvas según la flecha",
+      "play": {
+        "title": "Cuelgue la carretera",
+        "hint": "Mueva el primer control de 0 a 100 % y fíjese en el anillo de la cuerda. Después, cuelgue la cuerda más plana.",
+        "chain": "Cadena",
+        "gate": "Golden Gate",
+        "caption": "A escala, salvo la carretera y el grosor de la cuerda. El anillo está a medio camino entre el centro y el poste. Las tres curvas tienen la misma luz y la misma flecha.",
+        "gap_caption": "Aquí la parábola se dibuja recta y solo se amplía la distancia vertical hasta ella. En el centro y en los postes es cero.",
+        "road": "Parte del peso que es carretera",
+        "road_hint": "Por metro, medido en el centro. 0 %: solo la cuerda. 100 %: una cuerda sin peso propio. Golden Gate: 77 %.",
+        "sag": "Flecha, parte de la luz",
+        "sag_hint": "Cuánto cuelga el centro por debajo de las puntas de los postes. Para ello la cuerda se alarga o se acorta.",
+        "span": "Luz",
+        "span_hint": "La distancia entre los postes. Cambia el tamaño, no la forma.",
+        "load": "Peso por metro",
+        "load_hint": "Cuerda y carretera juntas, en el centro. 0,01 kN/m es más o menos un kilogramo por metro. Cambia la tracción, no la forma.",
+        "halfway": "Altura en el anillo, parte de la flecha",
+        "gap": "Mayor distancia a la parábola",
+        "middle": "Tracción en el centro",
+        "tower": "Tracción en el poste",
+        "weight": "Peso que cuelga entre los postes",
+        "times": "Tracción en el poste entre el peso",
+        "length": "Longitud de la cuerda",
+        "status": {
+          "tiny": "menos de 0,1 mm",
+          "chain": "La cuerda sola cuelga en la catenaria. En el anillo está al {{half}} % de la flecha sobre su punto más bajo; una parábola estaría allí al {{quarter}} %.",
+          "parabola": "La cuerda no pesa nada, solo la carretera: cuelga en la parábola, en el anillo exactamente al {{half}} % de la flecha. Una cuerda sola colgaría hasta {{chain}} más abajo.",
+          "between": "Pesan la cuerda y la carretera: la cuerda cuelga entre las dos curvas, en el anillo al {{half}} % de la flecha. Su mayor distancia a la parábola: {{gap}}; la de una cuerda sola: {{chain}}.",
+          "flat": "Tan tensada, ambas curvas son casi iguales, con carretera o sin ella. Mayor distancia de una cuerda sola a la parábola: {{chain}}. A cambio, la tracción es grande."
+        }
+      },
+      "scene": {
+        "sizes": "{{span}} de luz, {{sag}} de flecha",
+        "chain": "Catenaria",
+        "parabola": "Parábola",
+        "magnified": "Distancia a la parábola, ampliada {{times}} veces",
+        "under": "Cuerda sola: {{chain}} · esta cuerda: {{rope}}"
+      },
+      "chart": {
+        "gap": "distancia en % de la flecha",
+        "sag": "flecha en % de la luz",
+        "caption": "Cuánto cuelga como mucho la cuerda bajo la parábola: línea discontinua, la cuerda sola; línea ancha, la cuerda de arriba con su carretera; el punto, su ajuste. La línea vertical marca la flecha del puente Golden Gate."
+      },
+      "model": {
+        "intro": "Una cuerda solo puede tirar a lo largo de sí misma. En el centro tira en horizontal, y esa tracción horizontal H es igual en toda la cuerda. Hacia fuera hay cada vez más peso que sostener. Por eso la cuerda es cada vez más empinada.",
+        "slope": "La pendiente de la cuerda en un punto es el peso que cuelga entre ese punto y el centro, dividido por la tracción horizontal.",
+        "chain_intro": "Una cuerda sola solo se sostiene a sí misma. Su peso está repartido por igual a lo largo de la cuerda. Donde cuelga empinada, en un metro de ancho hay más cuerda y, por tanto, más peso. De ahí sale la catenaria:",
+        "chain": "La altura sobre el punto más bajo sigue el coseno hiperbólico. La longitud a dice cuán tensa está la cuerda: un trozo de cuerda de esa longitud pesa tanto como la tracción en el centro.",
+        "road_intro": "Una carretera llana pesa lo mismo en cada metro de ancho, por empinada que esté la cuerda encima. Si solo cuenta su peso, la pendiente crece de manera uniforme y sale una parábola:",
+        "parabola": "La altura crece con el cuadrado de la distancia al centro. Por eso, a medio camino del poste es un cuarto de la flecha.",
+        "history": "Galileo escribió en 1638 que una cuerda colgante es solo aproximadamente una parábola, y tanto mejor cuanto más plana cuelga. Joachim Jungius demostró que no lo es; se imprimió en 1669, tras su muerte. La ecuación la hallaron Leibniz, Huygens y Johann Bernoulli en 1691.",
+        "arch": "Puesta boca abajo, la catenaria le muestra a un arco de piedra su forma correcta:"
+      },
+      "computed": {
+        "both": "Cuerda y carretera juntas: a cada metro de ancho le corresponde el peso de la carretera y el de toda la cuerda que hay allí inclinada. Ambos, divididos por la tracción horizontal, dan cuánto aumenta la pendiente.",
+        "solved": "Esta línea está deducida del equilibrio de fuerzas; la fuente solo dice que la curva queda entre la catenaria y la parábola. La página calcula ancho, altura y longitud de la cuerda como sumas desde el punto más bajo hacia fuera y busca, dividiendo por la mitad, la pendiente en el poste con la que cuadran la luz y la flecha. No hay paso de tiempo: la cuerda está en reposo.",
+        "bridge": "Las cifras del puente Golden Gate están en un capítulo de libro de texto que publica el distrito del puente: 1280 m de luz, 144 m de flecha, 330 kN de carretera por metro, repartidos entre dos cables, y 48,7 kN de cable por metro. La página toma la última cifra como el peso de uno de los dos cables; las 22 200 toneladas que el distrito da para ambos con sus péndolas y accesorios llevan casi a lo mismo.",
+        "left_out": "Se omite que la cuerda se estira y que es rígida, el peso de las péndolas, la rigidez de la carretera, el viento y los postes de distinta altura. En esta página la flecha no cambia al añadir la carretera. Una cadena de longitud fija cedería: en este modelo, la cadena del principio bajaría de 1,60 a 1,64 m si solo contara la carretera."
+      },
+      "sweet": {
+        "answer": "Depende de dónde esté el peso. Si está repartido por igual a lo largo de la cuerda, esta cuelga en la catenaria. Si está repartido por igual a lo largo de la carretera, cuelga en la parábola. Si pesan ambas, la curva queda en medio.",
+        "halfway": "Se distinguen con una regla. Mida la altura a medio camino entre el centro y el poste: la parábola está allí siempre exactamente a un cuarto de la flecha; la cadena, más abajo. En la cadena del principio es el 19 %. Si cuelga plana, la diferencia se hace pequeña: si sale del poste a 45 grados, en este modelo se aparta de la parábola como mucho un 1,6 % de la flecha.",
+        "gate": "En el puente Golden Gate la carretera pesa más del triple que los cables. Por eso, en este modelo un cable cuelga como mucho 13 cm por debajo de la parábola, en una luz de 1280 m; un cable solo serían 58 cm. El puente real se mueve mucho más: su centro puede bajar 3,3 m cuando está muy cargado y caliente.",
+        "straight": "Una cuerda nunca queda del todo recta, por mucho que se tire. Su peso solo lo sostiene la inclinación en los extremos; una cuerda recta no tendría ninguna. Con una flecha del 1 % de la luz, la tracción ya es 12,5 veces todo el peso, y con la mitad de flecha se duplica otra vez. Para la carretera sola vale:",
+        "pull": "La tracción en el centro crece con el cuadrado de la luz y es inversa a la flecha. Por eso las torres de un puente colgante largo son tan altas: le dejan flecha al cable.",
+        "capstan": "También aquí se trata de la tracción en una cuerda, pero con rozamiento:"
+      },
+      "symbols": {
+        "slope": "la pendiente de la cuerda",
+        "hanging": "el peso que cuelga entre el centro y el punto x",
+        "H": "la tracción horizontal, que es también la del centro",
+        "y": "la altura sobre el punto más bajo",
+        "x": "la distancia horizontal al centro",
+        "cosh": "el coseno hiperbólico: la media de e^u y e^(−u)",
+        "a": "la longitud de cuerda que pesa tanto como la tracción en el centro",
+        "rope": "el peso de la cuerda por metro de cuerda",
+        "p": "el peso de la carretera por metro de ancho",
+        "f": "la flecha",
+        "L": "la luz",
+        "bend": "cuánto aumenta la pendiente por metro de ancho"
+      }
+    },
+    "checks": {
+      "cases": {
+        "suspension": {
+          "length": {
+            "title": "Una cadena con a = 1 m: 2,35 m de largo",
+            "setting": "Postes a 2 m, flecha de 0,543 m, sin carretera.",
+            "reads": "La longitud de la cadena entre los postes.",
+            "why": "Comprueba la catenaria: la página solo conoce la luz y la flecha y debe hallar la misma longitud que la fórmula de la fuente."
+          },
+          "hook": {
+            "title": "La tracción en el gancho de una cadena: 18,8 N",
+            "setting": "Postes a 2 m, flecha de 1,38 m, 10 N por metro de cadena, sin carretera.",
+            "reads": "La tracción de la cadena en el poste.",
+            "why": "Comprueba la tracción en el punto más empinado, donde es mayor."
+          },
+          "halfway": {
+            "title": "Golden Gate, a medio camino de la torre: un cuarto",
+            "setting": "Luz de 1280 m, flecha de 143 m como en la tabla de la fuente, solo el peso de la carretera.",
+            "reads": "La altura del cable a 320 m del centro, como parte de la flecha: 35,8 de 143 m.",
+            "why": "Comprueba el cuarto por el que se reconoce la parábola. Las alturas de la tabla están redondeadas a 0,1 m; de ahí la tolerancia."
+          },
+          "gate": {
+            "title": "Golden Gate, tracción en el centro: 237 MN",
+            "setting": "Luz de 1280 m, flecha de 144 m, 165 kN de carretera por metro y cable, el cable sin peso.",
+            "reads": "La tracción horizontal en el centro de un cable.",
+            "why": "Comprueba la tracción en un puente real. La fuente calcula con tramos rectos de 160 m en vez de un cable liso; por eso la página queda un 0,8 % por debajo."
+          },
+          "heavy": {
+            "title": "Golden Gate con el peso del cable: 305 MN",
+            "setting": "Como antes, más 48,7 kN de cable por metro: 77 % de carretera, 213,7 kN por metro en total.",
+            "reads": "La tracción en el centro de un cable cuando también pesa el cable.",
+            "why": "Comprueba por un segundo camino la curva entre la catenaria y la parábola, para la que no hay fórmula sencilla.",
+            "step": "La fuente solo dice que la curva queda en medio. El cálculo a mano avanza desde el centro hacia fuera en 400 pasos. En cada paso la pendiente crece en el peso de cuerda y carretera dividido por la tracción. La tracción se acota dividiendo por la mitad hasta que el cable llega, tras 640 m, exactamente 144 m más arriba."
+          },
+          "flat": {
+            "title": "Casi recta: 12,5 veces el peso",
+            "setting": "Postes a 2 m, flecha de 2 cm, solo el peso de la carretera.",
+            "reads": "La tracción en el poste dividida por todo el peso.",
+            "why": "Comprueba por qué una cuerda nunca queda recta: cuanto menos cuelga, más tiene que tirar.",
+            "step": "De la parábola de la fuente sale la tracción en el centro: el peso por L/(8f), aquí por 2 m entre 16 cm, es decir, 12,5. En el poste se suma en vertical la mitad del peso. Ambos dan, por Pitágoras, 12,51."
+          }
+        }
+      },
+      "symbols": {
+        "suspension_a": "la longitud de cuerda que pesa tanto como la tracción en el centro",
+        "suspension_L": "la luz",
+        "suspension_f": "la flecha",
+        "suspension_H": "la tracción horizontal, que es también la del centro",
+        "suspension_p": "el peso de la carretera por metro de ancho",
+        "suspension_slope": "la pendiente de la cuerda",
+        "suspension_bend": "cuánto aumenta la pendiente por metro de ancho",
+        "suspension_rope": "el peso de la cuerda por metro de cuerda",
+        "suspension_s": "la longitud de la cuerda",
+        "suspension_T": "la tracción en el poste",
+        "suspension_q_rope": "el peso por metro de cuerda, 10 N/m",
+        "suspension_y_half": "la altura a medio camino de la torre, sobre el punto más bajo",
+        "suspension_W": "todo el peso entre los postes"
+      }
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "loop": {
+      "at": {
+        "track": "Eine Kugelbahn mit Looping: Die Kugel rollt eine steile Rampe hinunter, über ein kurzes flaches Stück und dann innen einmal um einen senkrechten Kreis herum, bevor sie auf der anderen Seite hinausrollt.",
+        "try": "Lassen Sie die Kugel aus verschiedenen Höhen los. Startet sie zu tief, verliert sie kurz vor dem höchsten Punkt den Halt und fällt quer durch den Looping. Wie hoch muss sie mindestens starten? Und braucht eine rollende Kugel mehr Anlauf als ein Klotz, der reibungslos rutscht?"
+      },
+      "view_scene": "Die Kugelbahn von der Seite mit Rampe, Looping und Ausfahrt, der Kugel und dem Druck der Bahn",
+      "view_push": "Der Druck der Bahn rund um den Looping",
+      "view_trick": "Die kleinste Starthöhe über dem Abstand der Schienen",
+      "play": {
+        "title": "Kugel loslassen",
+        "hint": "Stellen Sie Starthöhe, Körper und Bahn ein; jede Änderung lässt die Kugel neu los. «Gerade genug» setzt die kleinste Starthöhe, aus der sie oben auf der Bahn bleibt.",
+        "just_enough": "Gerade genug",
+        "body": "Körper",
+        "solid": "Volle Kugel",
+        "hollow": "Hohle Kugel",
+        "block": "Klotz",
+        "start": "Starthöhe",
+        "start_hint": "Wie hoch der Mittelpunkt der Kugel über seinem tiefsten Punkt im Looping startet.",
+        "gap": "Abstand der Schienen",
+        "gap_hint": "Wie weit auseinander zwei Schienen die Kugel berühren; 0 ist eine flache Bahn. Je tiefer die Kugel zwischen den Schienen sitzt, desto schneller dreht sie sich. Die Marke: wie die Wände einer rechtwinkligen Rinne. Ein Klotz gleitet darüber, für ihn zählt der Abstand nicht.",
+        "ball": "Durchmesser der Kugel",
+        "ball_hint": "Wie gross die Kugel ist, beim Klotz seine Höhe. Ihr Mittelpunkt läuft auf einem Kreis, der um ihren Rollradius kleiner ist als der Looping. Die Marke: 2 cm wie auf dieser Seite.",
+        "radius": "Radius des Loopings",
+        "radius_hint": "Der Radius der Bahn, auf der die Kugel im Looping läuft. Die Marke: 15 cm wie auf dieser Seite.",
+        "caption": "Die Bahn von der Seite, massstäblich: links die Rampe, der Looping, rechts die Ausfahrt. Gestrichelt die kleinste Starthöhe. Der farbige Pfeil an der Kugel zeigt den Druck der Bahn, der graue ihr Gewicht; nach dem Abfallen gestrichelt die Flugbahn.",
+        "push_caption": "Der Druck der Bahn rund um den Looping, in Vielfachen des Gewichts, vom tiefsten Punkt (0°) über den höchsten (180°). Durchgezogen, wo die Kugel auf der Bahn ist; wo die Kurve unter null fiele, müsste die Bahn ziehen, und die Kugel fällt ab.",
+        "least_tile": "Nötige Starthöhe",
+        "ratio_tile": "Nötig in Bahnradien",
+        "path_tile": "Bahnradius ρ",
+        "spin_tile": "Energie im Drehen",
+        "foot_tile": "Druck unten",
+        "top_tile": "Druck oben",
+        "not_reached": "nicht erreicht",
+        "speed_tile": "Tempo unten",
+        "leave_tile": "Fällt ab bei",
+        "status": {
+          "through": "Geschafft: Oben noch {{v}} m/s, und die Bahn drückt dort mit dem {{g}}-fachen Gewicht. Nötig sind mindestens {{least}} cm.",
+          "falls": "Zu tief: Bei {{phi}}°, {{h}} cm hoch, hört die Bahn auf zu drücken. Von dort geht es im freien Flug quer durch den Looping, Aufprall bei {{land}}°. Nötig wären {{least}} cm.",
+          "back": "Nicht über die Mitte: Bei {{phi}}° ist das Tempo aufgebraucht, und es geht zurück zum Start. Nötig wären {{least}} cm."
+        }
+      },
+      "scene": {
+        "least": "nötig: {{h}} cm"
+      },
+      "chart": {
+        "axis_phi": "Winkel φ vom tiefsten Punkt",
+        "axis_push": "Druck (× Gewicht)"
+      },
+      "trick": {
+        "caption": "Die kleinste Starthöhe in Bahnradien ρ über dem Abstand der Schienen, geteilt durch den Durchmesser: für die volle Kugel, die hohle und den Klotz, der nicht rollt. Der Punkt ist die Einstellung oben.",
+        "axis_gap": "Schienenabstand / Durchmesser",
+        "axis_least": "nötige Starthöhe / ρ",
+        "dot": "{{r}} ρ"
+      },
+      "model": {
+        "intro": "Oben im Looping steht die Kugel kopf. Die Bahn kann sie dort nur nach unten drücken, nicht festhalten: Die Schwerkraft allein muss sie mindestens auf ihrer Kreisbahn halten. Dafür braucht die Kugel oben noch genug Tempo, und das muss sie aus der Starthöhe mitbringen.",
+        "top": "Oben muss die Schwerkraft mindestens die Kraft liefern, die die Kugel auf dem Kreis hält: v² ≥ g·ρ. ρ ist der Radius des Kreises, auf dem ihr Mittelpunkt läuft, um ihren Rollradius kleiner als der Looping.",
+        "spin": "Eine rollende Kugel dreht sich um die Linie, auf der sie aufliegt, ω = v/r_c, und hat neben der Bewegungsenergie ½mv² noch die Drehenergie ½Iω². Zusammen ist das ½(1 + κ)mv²: Von der Energie der Höhe, die sie verliert, steckt der Anteil κ/(1 + κ) im Drehen.",
+        "spin_numbers": "Auf einer flachen Bahn (r_c = r) sind das bei der vollen Kugel, k = 2/5, 2/7 oder 28.6 %, bei der hohlen, k = 2/3, 40 %. Ein Klotz, der reibungslos rutscht, dreht sich nicht: κ = 0.",
+        "rails": "Auf zwei Schienen, die die Kugel im Abstand w berühren, liegt sie auf einer Linie, die näher an ihrem Mittelpunkt liegt. Sie rollt auf dem kürzeren Radius r_c und dreht sich bei gleichem Tempo schneller.",
+        "rails_numbers": "Berühren die Schienen die 2-cm-Kugel 14.1 mm auseinander, wie die Wände einer rechtwinkligen Rinne, ist r_c = r/√2 und κ doppelt so gross: 44.4 % der Bewegungsenergie stecken im Drehen.",
+        "least": "Energie vom Start bis zum höchsten Punkt, 2ρ über dem tiefsten, mit dem kleinsten Tempo, das oben reicht: So hoch muss der Mittelpunkt der Kugel mindestens starten, gemessen von seinem tiefsten Punkt.",
+        "least_numbers": "Im Looping dieser Seite, 15 cm Radius, ist ρ für die 2-cm-Kugel 14 cm: Der Klotz braucht 35.0 cm (2.5 ρ), die volle Kugel 37.8 cm (2.7 ρ), die hohle 39.7 cm, die volle Kugel in der rechtwinkligen Rinne 41.4 cm (2.9 ρ).",
+        "push": "So stark drückt die Bahn auf die Kugel, in Vielfachen ihres Gewichts, beim Winkel φ vom tiefsten Punkt aus: unten am stärksten, oben am schwächsten.",
+        "push_numbers": "Aus seiner kleinsten Starthöhe wird der Klotz unten mit dem Sechsfachen seines Gewichts gedrückt, an der Seite mit dem Dreifachen, oben gar nicht. Die volle Kugel ist dort langsamer: unten das 4.86-fache, an der Seite das 2.43-fache.",
+        "leave": "Startet die Kugel tiefer, aber über der Mitte des Loopings, wird der Druck schon vor dem höchsten Punkt null, beim Winkel φ_a. Dort fliegt sie wie ein geworfener Stein weiter, ihre Drehung behält sie, und trifft den Kreis nach der Zeit τ wieder (hergeleitet: Erst dann ist der Flug wieder ρ vom Mittelpunkt des Kreises entfernt).",
+        "leave_numbers": "Aus 36 cm, dem Start dieser Seite, verliert die volle Kugel den Halt bei 157.6°, 26.9 cm über ihrem tiefsten Punkt, fliegt 0.18 s und schlägt bei 247.3° wieder auf. Unter der Mitte des Loopings, unter 14 cm, verliert sie den Halt nie: Sie bleibt stehen und rollt zurück, aus 10 cm bei 73.4°.",
+        "coaster_intro": "Achterbahnen haben keine kreisrunden Loopings. Ein Kreis drückt die Fahrgäste schon bei der kleinsten Einfahrhöhe unten mit dem Sechsfachen ihres Gewichts, und der Druck springt beim Einfahren schlagartig von einem auf sechs. Darum sind Loopings oben eng und unten weit, wie ein umgekehrter Tropfen; Werner Stengel baute sie aus Klothoiden, deren Krümmung mit dem Weg gleichmässig wächst.",
+        "coaster": "Pendrill (2005): Wächst der Krümmungsradius einer Bahn mit der Tiefe unter dem Start, bleibt die Zentripetalbeschleunigung überall gleich, und der Fahrgast spürt höchstens sie und sein Gewicht."
+      },
+      "computed": {
+        "system": "Auf der Bahn hat die Kugel nur eine Koordinate, den Weg s ihres Mittelpunkts entlang der Bahn. Die Schwerkraft längs der Bahn beschleunigt sie, geteilt mit dem Drehen: eine Differentialgleichung zweiter Ordnung. Rampe, Bogen, Gerade, Kreis und Ausfahrt geben an jeder Stelle die Neigung θ und die Krümmung c.",
+        "motion": "Die Bewegung längs der Bahn und der Druck der Bahn: Wo er null würde, verlässt die Kugel die Bahn.",
+        "solved": "Die Seite löst die Gleichung mit dem klassischen Runge-Kutta-Verfahren in Schritten von einer Millisekunde und teilt einen Schritt dort, wo zwei Stücke der Bahn aneinanderstossen, damit kein Schritt über einen Sprung der Krümmung reicht. Die Energie bleibt so auf wenige Milliardstel erhalten. Wo die Kugel abfällt, nimmt die Seite aus der Formel oben; den Flug und den Aufprall rechnet sie als Wurfparabel.",
+        "left_out": "Weggelassen: alle Verluste. Mamola und Dittrich mussten ihre Kugel aus 91 cm loslassen statt aus den 58 cm dieser Rechnung; am meisten Energie verlor sie beim Ruck am Eingang des Kreises, wo der Druck schlagartig springt. Ausserdem: dass eine echte Kugel kurz vor dem Abfallen rutscht, weil der schwache Druck sie nicht mehr festhält; der Aufprall nach dem Flug; die Luft; dass Ein- und Ausfahrt auf einer echten Bahn nebeneinander liegen."
+      },
+      "sweet": {
+        "trick": "Oben im Looping zählt nur das Tempo: v² ≥ g·ρ gilt für den Klotz wie für die Kugel. Doch die Kugel muss mehr Energie mitbringen, weil sie sich auch dreht. Je tiefer sie zwischen zwei Schienen sitzt, desto kürzer ist ihr Rollradius, desto schneller dreht sie sich, und desto höher muss sie starten.",
+        "numbers": "Auf einer flachen Bahn braucht die volle Kugel 2.7 Bahnradien statt 2.5, die hohle 2.83. Berühren Schienen die Kugel bei 0.8 ihrer Breite, braucht die volle 3.06, die hohle 3.43."
+      },
+      "symbols": {
+        "v": "Tempo des Mittelpunkts",
+        "g": "Fallbeschleunigung",
+        "rho": "Radius des Kreises, auf dem der Mittelpunkt läuft",
+        "R": "Radius des Loopings, wo die Kugel aufliegt",
+        "rc": "Rollradius: Abstand des Mittelpunkts von der Linie, auf der die Kugel aufliegt",
+        "m": "Masse der Kugel",
+        "h": "Starthöhe des Mittelpunkts über seinem tiefsten Punkt",
+        "I": "Trägheitsmoment der Kugel um ihren Mittelpunkt",
+        "omega": "Winkelgeschwindigkeit der Kugel",
+        "k": "Faktor der Kugel: 2/5 voll, 2/3 hohl",
+        "r": "Radius der Kugel",
+        "kappa": "Drehenergie durch ½mv²",
+        "w": "Abstand, in dem die Schienen die Kugel berühren",
+        "hmin": "kleinste Starthöhe",
+        "N": "Druck der Bahn auf die Kugel",
+        "phi": "Winkel vom tiefsten Punkt des Loopings",
+        "phia": "Winkel, bei dem die Kugel abfällt",
+        "va": "Tempo beim Abfallen",
+        "tau": "Flugzeit bis zum Aufprall",
+        "theta": "Neigung der Bahn",
+        "s": "Weg des Mittelpunkts entlang der Bahn",
+        "rk": "Krümmungsradius der Bahn",
+        "ht": "Tiefe unter dem Start",
+        "top0": "Krümmungsradius und Tiefe oben im Looping",
+        "c": "Krümmung der Bahn"
+      }
+    },
+    "checks": {
+      "cases": {
+        "loop": {
+          "block": {
+            "title": "Klotz: 35.0 cm, 2.5 ρ",
+            "setting": "Der Klotz im Looping dieser Seite: 15 cm Radius, 2 cm hoch, sein Mittelpunkt auf einem Kreis von 14 cm; Start aus 35 cm.",
+            "reads": "UCSB, Vorlesungsversuch 16.33: Oben muss v²/R mindestens g sein, R der Radius, auf dem die Kugel läuft. Ohne das Rollen muss sie mindestens R/2 über dem höchsten Punkt starten, (5/2)R über dem tiefsten, alles am Mittelpunkt gemessen.",
+            "why": "Prüft die kleinste Starthöhe der Seite für einen Körper, der nicht rollt, gegen die Rechnung der Quelle: 2 · 14 cm + 14 cm / 2 = 35.0 cm."
+          },
+          "solid": {
+            "title": "Volle Kugel: 37.8 cm, 2.7 ρ",
+            "setting": "Die volle Kugel der Seite, 2 cm, auf einer flachen Bahn im selben Looping; Start aus 37.8 cm.",
+            "reads": "UCSB 16.33: Die Kugel rollt auch, mgh = (1/2)mv² + (1/2)Iω² mit I = 2mr²/5 und ω = v/r; vom tiefsten Punkt aus h = 2.5R ohne und h = 2.7R mit der Drehung. Wikipedia: I = 2/5·m·r² für eine volle Kugel.",
+            "why": "Prüft, wie die Seite die Drehung zur Energie zählt: 2 · 14 cm + (7/10) · 14 cm = 37.8 cm."
+          },
+          "ucsb": {
+            "title": "Die Kugel der UCSB: 45.51 cm",
+            "setting": "Der Versuch der UCSB: eine 2-Zoll-Kugel, r = 25 mm, die in ihrer Rinne mit r_c = 22 mm rollt, ihr Mittelpunkt auf einem Kreis von 16.5 cm; Start bei der Marke der Quelle, 50.5 cm.",
+            "reads": "UCSB 16.33: Mit dem kürzeren Rollradius r_c ist ω = v/r_c und h = R·[(1/2) + (1/5)(r²/r_c²)] über dem höchsten Punkt; vom tiefsten aus 2R + 0.76R = 2.76R, für R = 0.165 m 0.455 m.",
+            "why": "Prüft den Rollradius auf Schienen: Die Seite setzt sie 23.7 mm auseinander, so dass r_c = 22 mm ist. Von Hand: 2 · 16.5 cm + 16.5 cm · (1/2 + (1/5) · 25²/22²) = 45.51 cm. Die Marke der Quelle liegt 11 % höher, bei 50.5 cm: die Verluste."
+          },
+          "vee": {
+            "title": "Rechtwinklige Rinne: 2.9 ρ",
+            "setting": "Die volle Kugel der Seite in einer rechtwinkligen Rinne, deren Wände sie 14.1 mm auseinander berühren, in einem Looping von 20 cm; Start aus 58 cm.",
+            "reads": "Physics Today über Mamola und Dittrich (2021): Ihre Bahn war ein rechtwinklig gefalteter Aluminiumstreifen, der wirksame Rollradius kleiner als der Radius der Kugel; ohne Verluste müsste die Kugel aus dem 2.9-fachen Radius des Loopings starten, auf ihrer Bahn aus 58 cm.",
+            "why": "Prüft die Schienen gegen eine zweite Quelle: In einem rechten Winkel berühren die Wände die Kugel unter 45°, r_c = r/√2 und r²/r_c² = 2, also 2 + 1/2 + 2/5 = 2.9."
+          },
+          "six_g": {
+            "title": "Klotz unten: das Sechsfache",
+            "setting": "Der Klotz der Seite aus seiner kleinsten Starthöhe, 35 cm.",
+            "reads": "Pendrill (2005): Ist die Fahrt oben gerade schwerelos, a₀ = g, ist die Zentripetalbeschleunigung an der Seite a₀ + 2g = 3g und unten a₀ + 4g = 5g; die g-Kräfte sind 3g und 6g.",
+            "why": "Prüft den Druck der Bahn am tiefsten Punkt: 5g für den Kreis und 1g gegen das Gewicht, zusammen das Sechsfache des Gewichts."
+          },
+          "leaves": {
+            "title": "Klotz aus 28 cm: ab bei 131.81°",
+            "setting": "Der Klotz der Seite, aus 28 cm losgelassen, doppelt so hoch wie der Radius des Kreises, auf dem sein Mittelpunkt läuft.",
+            "reads": "UCSB 16.33: Oben muss v²/R mindestens g sein. Allgemein drückt die Bahn mit N = m·v²/ρ + m·g·cos φ, und die Energie gibt v² = 2g·(h − ρ(1 − cos φ)).",
+            "why": "Prüft, wo der Lauf der Seite, Schritt für Schritt gerechnet, die Bahn verlässt, gegen die Stelle, an der N null wird, von Hand durch Halbieren gesucht: cos φ = −2/3, 131.81°, 23.3 cm hoch. Hergeleitet: Die Quellen nennen nur den höchsten Punkt.",
+            "step": "Keine Quelle gibt die Stelle, an der der Klotz abfällt, nur den höchsten Punkt. Unterwegs drückt die Bahn mit N = m·v²/ρ + m·g·cos φ, die Energie gibt v² = 2g·(h − ρ(1 − cos φ)); N = 0 ergibt cos φ = −2(h − ρ)/(3ρ), für h = 2ρ also −2/3."
+          }
+        }
+      },
+      "symbols": {
+        "loop_v": "Tempo des Mittelpunkts der Kugel",
+        "loop_R": "Radius des Kreises, auf dem der Mittelpunkt läuft",
+        "loop_h": "Starthöhe des Mittelpunkts über seinem tiefsten Punkt",
+        "loop_m": "Masse der Kugel",
+        "loop_I": "Trägheitsmoment der Kugel",
+        "loop_omega": "Winkelgeschwindigkeit der Kugel",
+        "loop_r": "Radius der Kugel",
+        "loop_rc": "Rollradius der Kugel",
+        "loop_a0": "Zentripetalbeschleunigung oben",
+        "loop_ab": "Zentripetalbeschleunigung unten",
+        "loop_N": "Druck der Bahn",
+        "loop_phi": "Winkel vom tiefsten Punkt",
+        "loop_rho": "Radius des Kreises, auf dem der Mittelpunkt läuft"
+      }
+    }
+  }
+}

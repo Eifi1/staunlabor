@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "runs": {
+      "view_rows": "Su fila y una lanzada, casilla por casilla: cara y cruz en dos colores, la racha más larga de cada fila enmarcada en cuanto se muestra la respuesta",
+      "face": {
+        "heads": "C",
+        "tails": "X"
+      },
+      "at": {
+        "rows": "En una pizarra hay dos filas de cien lanzamientos de moneda cada una, C de cara y X de cruz. Una se lanzó con una moneda; la otra la inventó alguien que quería imitar una lanzada.",
+        "guess": "¿Cuál es la lanzada? Si se pregunta qué fila parece aleatoria, la mayoría elige la que cambia más a menudo. Y sin embargo basta una mirada al lugar adecuado.",
+        "class": "El experimento viene de un aula: el maestro T. Varga hizo que la mitad de una clase lanzara una moneda 200 veces y que la otra mitad se inventara 200 lanzamientos, y después separó las hojas casi siempre bien, como contó Pál Révész en 1978."
+      },
+      "play": {
+        "title": "Dos filas",
+        "hint": "Escriba con cara y cruz una fila tal como podría salir al lanzar. La página lanza al lado una de verdad. Puede deshacer el último lanzamiento, borrar su fila y hacer que la página lance de nuevo.",
+        "heads": "Cara",
+        "tails": "Cruz",
+        "undo": "Deshacer el último",
+        "clear": "Borrar la fila",
+        "new_throw": "Lanzar de nuevo",
+        "mine": "Su fila",
+        "thrown": "Lanzada",
+        "caption": "Arriba su fila, abajo una lanzada con la moneda de la página; la casilla discontinua es su próximo lanzamiento. Enmarcada, la racha más larga de cada fila en cuanto se muestra la respuesta.",
+        "left": "Faltan {{left}} de {{tosses}} lanzamientos.",
+        "full": "Su fila está completa.",
+        "tosses": "Lanzamientos por fila",
+        "tosses_hint": "La página empieza con 100; la clase de Varga lanzó 200 veces.",
+        "figures": {
+          "mine_longest": "Su racha más larga",
+          "mine_switches": "Sus cambios",
+          "thrown_longest": "Lanzada: racha más larga",
+          "thrown_switches": "Lanzada: cambios",
+          "longer": "Lanzadas con racha más larga",
+          "as_many": "Lanzadas con tantos cambios"
+        },
+        "verdict": {
+          "empty": "Su fila aún está vacía.",
+          "mine_thrown": "Su racha más larga tiene {{run}} lanzamientos: la regla de Varga, una racha de seis o más, tomaría su fila por lanzada.",
+          "mine_made": "Su racha más larga tiene solo {{run}} lanzamientos: la regla de Varga, una racha de seis o más, tomaría su fila por inventada.",
+          "thrown_thrown": "La lanzada tiene una racha de {{run}}: la regla la reconoce.",
+          "thrown_made": "La lanzada tiene solo una racha de {{run}}: aquí la regla se equivoca, como con el {{chance}} % de todas las filas lanzadas de {{tosses}} lanzamientos.",
+          "switches": "Su fila cambia {{switches}} veces en {{pairs}} pares, es decir, un {{share}} %. Las lanzadas cambian alrededor del 50 %; quien se inventa lanzamientos, casi siempre alrededor del {{person}} %."
+        }
+      },
+      "stand": {
+        "title": "Dónde quedan las filas",
+        "hint": "Las probabilidades de filas lanzadas de esta longitud, calculadas exactamente: a la izquierda la racha más larga, a la derecha los cambios. Haga que la página lance y cuente mil filas de una vez.",
+        "run": "Lanzar 1000 filas",
+        "series_thrown": "Lanzada, exacta",
+        "series_person": "Quien cambia un 60 %",
+        "series_rows": "Lanzadas por la página",
+        "mark_mine": "Suya",
+        "mark_thrown": "Lanzada",
+        "axis_share": "Proporción de filas (%)",
+        "axis_longest": "Racha más larga (lanzamientos)",
+        "axis_switches": "Cambios",
+        "six": "Lanzada: racha de 6 o más",
+        "six_person": "Quien cambia un 60 %: racha de 6 o más",
+        "mean": "Racha más larga en promedio",
+        "count": "Filas lanzadas",
+        "six_rows": "De ellas con racha de 6 o más",
+        "mean_rows": "Su racha más larga en promedio"
+      },
+      "model": {
+        "intro": "Schilling (1990) no cuenta la racha más larga recorriendo las 2ⁿ filas, sino con una partición: una fila en la que nunca siguen más de x caras seguidas empieza con X, CX, CCX … o x caras y una X, y después sigue otra fila así, solo más corta.",
+        "recursion": "A_n(x) cuenta las filas de n lanzamientos en las que nunca siguen más de x caras seguidas. Hasta n = x son todas las 2ⁿ; por encima, la suma sobre los comienzos posibles. De las 256 filas de ocho lanzamientos, 208 no tienen racha de caras de más de tres: 0,8125.",
+        "either": "Para cara o cruz solo cuenta si dos vecinos son iguales o distintos: n lanzamientos dan n − 1 pares, y una racha de x lanzamientos son x − 1 pares iguales seguidos. Que el primer lanzamiento sea cara o cruz no importa.",
+        "shift": "La racha más larga de cara o cruz en n lanzamientos se distribuye, por tanto, como la racha de caras más larga en un lanzamiento menos, desplazada en uno (ecuación 2 de Schilling). En 100 lanzamientos mide en promedio 6,98, con más frecuencia 6 (26,4 %); una fila lanzada tiene una racha de 6 o más con un 80,7 %.",
+        "typical": "La longitud típica crece solo con el logaritmo de los lanzamientos, y su dispersión σ apenas depende de n. Para cara o cruz en 200 lanzamientos, la aproximación de Schilling da 7,97; calculada exactamente son 7,98: «unos ocho», como escribe.",
+        "switches": "Con una moneda real, cada par es igual con una mitad y distinto con la otra, independientemente de los demás pares. Por eso el número de cambios sigue una binomial (derivado de los pares de Schilling).",
+        "binomial": "En 100 lanzamientos una fila lanzada cambia en promedio 49,5 veces, con una dispersión de 4,97. Quien cambia un 60 % llega en promedio a 59,4.",
+        "alternation": "Falk y Konold (1997) miden una fila por su proporción de cambios, P(A), a partir del número r de sus rachas. En filas lanzadas está en torno a 0,5; quien debe escribir una fila aleatoria llega en muchos estudios a alrededor de 0,6, en su tabla 1 a entre 0,56 y 0,61.",
+        "person": "Una persona que solo cambia más a menudo y por lo demás escribe al azar es como una moneda cuyos pares son distintos con a = 0,6. Para ella vale la misma partición, ponderada con las probabilidades en vez de contada (derivado).",
+        "weighted": "En 100 lanzamientos, una persona así escribe todavía en el 45,6 % de las filas una racha de seis o más, y su racha más larga mide en promedio 5,60. Los niños de la clase de Varga evitaban rachas de más de cuatro y los estudiantes de Schilling apenas escribían alguna de más de cinco: las personas evitan las rachas largas aún más de lo que explica su cambiar a menudo."
+      },
+      "computed": {
+        "system": "La página calcula las probabilidades exactamente, no lanzando: para cada longitud x de la racha más larga, la partición, hasta que queda menos de 10⁻¹⁵. Los cambios los cuenta de forma binomial, desde el número más frecuente hacia ambos lados.",
+        "recursion": "Si a la suma de Schilling se le resta p veces la misma suma un par antes, queda un único término (derivado): una resta por par en lugar de x + 1 sumandos. Frente a los números enteros de Schilling difiere en menos de 10⁻¹³.",
+        "draw": "Se lanza con Mulberry32, un generador aleatorio sobre números enteros de 32 bits que da en el navegador, bit a bit, lo mismo que en Python: el lanzamiento i es cara si el número u_i está por debajo de un medio. La primera fila de la página sale de la semilla 1990, el año del artículo de Schilling; cada nuevo lanzamiento toma la siguiente, y las mil filas empiezan en esta semilla.",
+        "left_out": "No se calcula: una moneda real no cae exactamente mitad y mitad, y quien lanza aporta sus propias costumbres. Quien se inventa lanzamientos también equilibra caras y cruces y evita patrones, no solo rachas largas. Lo que usted escribe no se guarda: la página lo mide donde está."
+      },
+      "sweet": {
+        "trick": "Quien se inventa el azar cambia demasiado a menudo y corta las rachas demasiado pronto. Una moneda no tiene memoria: tras cinco caras, la sexta es exactamente tan probable como cualquier otro lanzamiento, y como en cien lanzamientos empiezan unas cincuenta rachas, fácilmente una llega a seis.",
+        "numbers": "En 100 lanzamientos una fila lanzada tiene una racha de seis o más con un 80,7 %, en 200 con un 96,5 %: por eso a Varga le bastaba una mirada con 200 lanzamientos. Quien cambia un 60 % en vez de la mitad llega al 45,6 % en 100 lanzamientos y al 71,2 % en 200."
+      },
+      "trick": {
+        "thrown": "Lanzada",
+        "person": "Quien cambia un 60 %",
+        "axis_chance": "Probabilidad de una racha de 6 o más (%)",
+        "axis_tosses": "Lanzamientos en la fila",
+        "caption": "Cuanto más larga la fila, más seguro que contiene una racha de seis: en cuatro de cada cinco filas lanzadas de 100, en casi todas las de 200."
+      },
+      "symbols": {
+        "A": "número de filas de n lanzamientos sin racha de caras de más de x",
+        "F": "probabilidad de que la racha de caras más larga en n lanzamientos mida como mucho x",
+        "n": "lanzamientos de la fila",
+        "x": "longitud de una racha, en lanzamientos",
+        "j": "caras antes de la primera X",
+        "Fprime": "probabilidad de que la racha más larga de cara o cruz mida como mucho x",
+        "L": "racha más larga de cara o cruz en n lanzamientos",
+        "ER": "longitud media de la racha de caras más larga en n lanzamientos",
+        "gamma": "constante de Euler, 0,5772",
+        "sigma": "dispersión de la racha más larga, en lanzamientos",
+        "S": "número de cambios entre cara y cruz",
+        "s": "un número dado de cambios",
+        "a": "probabilidad de que un lanzamiento difiera del anterior",
+        "Sbar": "número medio de cambios",
+        "sigmaS": "dispersión de los cambios",
+        "PA": "proporción de cambios entre los pares",
+        "r": "número de rachas de la fila",
+        "Q": "probabilidad de que m pares nunca tengan más de x iguales seguidos",
+        "m": "número de pares",
+        "p": "probabilidad de que un par sea igual",
+        "Qk": "la misma probabilidad para los primeros k pares",
+        "k": "pares hasta aquí",
+        "w": "lanzamiento i: 1 para cara, 0 para cruz",
+        "u": "número i del generador aleatorio"
+      }
+    },
+    "checks": {
+      "cases": {
+        "runs": {
+          "eight": {
+            "title": "Ocho lanzamientos: 208 de 256",
+            "setting": "Filas de nueve lanzamientos: la racha más larga de cara o cruz en nueve lanzamientos se distribuye como la racha de caras más larga en ocho.",
+            "reads": "Schilling: cada fila favorable empieza con X, CX, CCX o CCCX y sigue con una fila sin más de tres caras seguidas, así que A_n(3) = A_{n−1}(3) + A_{n−2}(3) + A_{n−3}(3) + A_{n−4}(3). Para ocho lanzamientos la probabilidad de que la racha de caras más larga sea como mucho tres es 208/2⁸ = 0,8125. Para cara o cruz, F′_n(x) = F_{n−1}(x − 1).",
+            "why": "Comprueba el cálculo de la página con el propio ejemplo de Schilling, que se puede contar a mano: 1, 2, 4, 8, 15, 29, 56, 108, 208."
+          },
+          "no_six": {
+            "title": "100 lanzamientos sin racha de seis: 19,3 %",
+            "setting": "Filas de 100 lanzamientos, la primera fila lanzada de la página.",
+            "reads": "La recursión (1) de Schilling en números enteros, A_99(4), dividida por 2⁹⁹, con su ecuación (2) para cara o cruz. Révész cuenta la regla de Varga: las hojas con rachas de más de cinco vienen del lanzamiento.",
+            "why": "Comprueba la probabilidad con la que la regla de Varga tomaría por inventada una fila lanzada de 100: A_99(4)/2⁹⁹ = 0,193179, igual en 15 cifras."
+          },
+          "typical": {
+            "title": "200 lanzamientos: la racha más larga, 7,98 en promedio",
+            "setting": "Filas de 200 lanzamientos.",
+            "reads": "Schilling: E R_n = log₂(n/2) + γ/ln 2 − 1/2 + r₁(n) + ε₁(n), r₁ menor que 0,000016, ε₁ tiende a cero para n grande. Para 200 lanzamientos la racha de caras más larga mide en promedio unos siete, la de cara o cruz, por (2), unos ocho.",
+            "why": "Comprueba la media de la página frente a la aproximación de Schilling para 199 lanzamientos más uno: 7,969 frente a exactamente 7,977. La aproximación no conoce ε₁(200); la desviación es una milésima."
+          },
+          "schilling": {
+            "title": "La fila lanzada de Schilling: racha más larga 8",
+            "setting": "Las dos filas de 200 lanzamientos de Schilling: arriba la inventada, abajo la lanzada.",
+            "reads": "Schilling imprime dos filas de 200 lanzamientos, una lanzada de verdad, otra inventada. La auténtica es la número 1, su racha más larga son ocho caras, dos veces; la más larga de la número 2 son solo cinco caras.",
+            "why": "Comprueba cómo mide la página una fila, con la fila de la fuente: un lanzamiento mal leído convertiría el ocho en un siete o un nueve. La inventada tiene solo cinco."
+          },
+          "person": {
+            "title": "Quien cambia un 60 %: racha de seis en el 45,6 %",
+            "setting": "Filas de 100 lanzamientos.",
+            "reads": "Falk y Konold: n − 1 transiciones, r − 1 cambios, P(A) = (r − 1)/(n − 1); el valor preferido de alrededor de 0,6 es estable en muchos estudios (tabla 1: Bakan 0,59, Rapoport y Budescu 0,59). Con la partición de Schilling, ponderada con las probabilidades.",
+            "why": "Comprueba la curva de la persona en los diagramas: contada lanzamiento a lanzamiento sobre la racha en curso, en fracciones, no con la partición de la página, da 0,455621.",
+            "step": "Ninguna fuente calcula a una persona que solo cambia más a menudo. El paso: cada par es distinto con 3/5, independientemente de los demás; la racha en curso vuelve a uno en cada cambio y si no crece en uno, y la probabilidad de una racha de seis es lo que tras 99 pares ya no queda por debajo de seis."
+          },
+          "thousand": {
+            "title": "1000 filas lanzadas: 807 con racha de seis",
+            "setting": "Filas de 100 lanzamientos, 1000 filas desde la primera semilla de la página.",
+            "reads": "La recursión (1) y la ecuación (2) de Schilling: la probabilidad de una racha de seis o más en 100 lanzamientos es 1 − A_99(4)/2⁹⁹ = 0,80682.",
+            "why": "Comprueba el generador aleatorio de la página: de 1000 filas, 807 tienen una racha de seis o más. La proporción se dispersa en 0,0125; tres dispersiones son el 4,6 %, y se permite el 5 %."
+          }
+        }
+      },
+      "symbols": {
+        "runs_Fprime": "probabilidad de que la racha más larga de cara o cruz en n lanzamientos mida como mucho x",
+        "runs_F": "probabilidad de que la racha de caras más larga en n lanzamientos mida como mucho x",
+        "runs_A": "número de filas de n lanzamientos sin racha de caras de más de x",
+        "runs_L": "racha más larga de cara o cruz en n lanzamientos",
+        "runs_EL": "racha media más larga de cara o cruz en n lanzamientos",
+        "runs_ER": "racha media más larga de caras en n lanzamientos",
+        "runs_gamma": "constante de Euler, 0,5772",
+        "runs_L1": "racha más larga de la fila n.º 1 de Schilling, la lanzada",
+        "runs_L2": "racha más larga de la fila n.º 2 de Schilling, la inventada",
+        "runs_pi": "probabilidad de que tras i pares esté en curso una racha de longitud r",
+        "runs_r": "longitud de la racha en curso, en lanzamientos",
+        "runs_a": "probabilidad de que un lanzamiento difiera del anterior",
+        "runs_Phat": "proporción de filas lanzadas con una racha de seis o más",
+        "runs_N6": "número de esas filas entre 1000"
+      }
+    }
+  }
+}

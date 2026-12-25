@@ -1,0 +1,189 @@
+{
+  "experiments": {
+    "pumping": {
+      "at": {
+        "rope": "Un lourd poids pend à une corde. La corde passe en haut sur une poulie et redescend de l’autre côté jusqu’à une poignée.",
+        "pull": "Il est interdit de toucher le poids. Vous pouvez seulement tirer sur la poignée et rendre la corde : le poids pend alors un peu plus haut ou plus bas.",
+        "question": "Le poids oscille déjà un peu. En tirant au bon rythme, il s’écarte toujours plus ; au mauvais, il s’arrête. À quel moment d’une oscillation tirez-vous, et quand rendez-vous la corde ?"
+      },
+      "view_scene": "Le pendule à sa corde, la poulie et la poignée",
+      "view_chart": "L’angle du pendule au cours du temps et dessous la corde, rendue ou tirée",
+      "view_tension": "La tension de la corde au cours d’une oscillation",
+      "view_timing": "Ce qu’apporte une traction selon le moment",
+      "play": {
+        "title": "Tirer sur la corde",
+        "hint": "« Tirer » ramène la corde de la traction réglée, « Rendre » la laisse repartir. Essayez vous-même ou laissez tirer la main automatique : le moment dit combien après le point le plus bas elle tire ; elle rend un quart d’oscillation plus tard.",
+        "pull": "Tirer",
+        "give": "Rendre",
+        "hand": "Qui tire",
+        "hand_own": "Votre main",
+        "hand_auto": "Automatique",
+        "friction": "Frottement",
+        "friction_on": "Avec",
+        "friction_off": "Sans",
+        "timing": "Moment de la traction",
+        "timing_hint": "Où, dans l’oscillation, la main automatique tire : 0° au point le plus bas, 90° aux points de rebroussement, négatif avant, positif après. Elle rend toujours 90° plus tard. Seulement pour la main automatique.",
+        "share": "Traction",
+        "share_hint": "Quelle part de la corde une traction ramène, en pour cent de sa longueur : maintenant {{cm}} cm. Les repères : le seuil sous lequel l’oscillation ne croît pas avec frottement, et 5 % comme sur cette page.",
+        "length": "Longueur de la corde",
+        "length_hint": "De la poulie au milieu du poids, corde rendue. Les repères : 2 m comme sur cette page et 20,6 m comme au Botafumeiro.",
+        "start": "Lâché à",
+        "start_hint": "De combien le poids est écarté au redémarrage. Les repères : 0°, où il pend immobile et où aucune traction n’aide, et 10° comme sur cette page.",
+        "amplitude": "Amplitude",
+        "rope_tile": "Corde maintenant",
+        "tension": "Tension de la corde",
+        "weights": "poids",
+        "pulls": "Tractions",
+        "work": "Travail de la main",
+        "spin": "Rotation par traction",
+        "gain": "1 − cos A par traction",
+        "period": "Période",
+        "threshold": "Seuil",
+        "no_threshold": "aucun sans frottement",
+        "caption": "À gauche, le pendule, sa corde sur la poulie et la poignée, qui descend quand on tire ; en tirets, la dernière amplitude ; pâle, le chemin du poids pendant la dernière seconde. À droite, l’angle au cours du temps et dessous la corde : en haut rendue, en bas tirée.",
+        "rope_in": "tirée",
+        "rope_out": "rendue",
+        "slack_short": "Corde molle",
+        "status": {
+          "start": "Le pendule s’écarte de {{deg}}°. Tirez sur la corde et rendez-la.",
+          "rest": "Le poids pend immobile. Tirer ne fait que le soulever et le laisser redescendre : un pendule au repos ne se met pas ainsi à osciller.",
+          "growing": "L’amplitude croît : de {{from}}° à {{to}}° pendant la dernière demi-oscillation.",
+          "shrinking": "L’amplitude diminue : de {{from}}° à {{to}}° pendant la dernière demi-oscillation.",
+          "steady": "L’amplitude reste à {{deg}}°.",
+          "slack": "À {{deg}}°, la corde devient molle : ici le poids tomberait. Recommencez."
+        },
+        "timing_gain": "Par traction à δ",
+        "timing_note": "petite oscillation, sans frottement ; approximation {{rule}}"
+      },
+      "chart": {
+        "axis_t": "Temps (s)",
+        "axis_angle": "Angle (°)",
+        "long": "rendue",
+        "short": "tirée"
+      },
+      "trick": {
+        "pull": "tirer",
+        "give": "rendre",
+        "axis_swing": "une oscillation :",
+        "axis_tension": "Tension (poids)",
+        "axis_timing": "Moment δ",
+        "axis_gain": "Facteur sur 1 − cos A",
+        "caption": "À gauche, la tension de la corde au cours d’une oscillation de 45° avec la corde de cette page, en poids, l’angle en pâle : deux fois la corde tire le plus fort, au point le plus bas, deux fois le moins, aux points de rebroussement. À droite, ce qu’une traction et une remise font d’une petite oscillation sans frottement, selon le moment δ ; en tirets, l’approximation. Au-dessus de 1, l’oscillation croît."
+      },
+      "sweet": {
+        "trick": "La corde ne tire pas toujours aussi fort. Au point le plus bas, elle porte tout le poids et le retient en plus sur son cercle ; aux points de rebroussement, le poids s’arrête et la corde n’en porte qu’une partie. Ramener la corde pendant qu’elle tire fort et la rendre pendant qu’elle tire peu, c’est mettre la différence dans le pendule. Le poids passe deux fois par le point le plus bas à chaque oscillation et rebrousse chemin deux fois : voilà pourquoi on tire deux fois.",
+        "numbers": "À 45°, la corde tire avec 1,59 poids au point le plus bas et avec 0,71 aux points de rebroussement. Avec la traction de cette page, 5 %, une traction au point le plus bas rend 1 − cos A 1,166 fois plus grand ; décalée de 45°, presque rien ne change (1,006) ; tirée aux points de rebroussement, il tombe à 0,857 fois. Ainsi la main automatique fait passer le pendule, avec frottement, de 10° à plus de 45° en 35 s ; après 51 s, à 94°, la corde devient molle."
+      },
+      "model": {
+        "intro": "Le poids est un point au bout de la corde, dont la main fixe la longueur L. Tant qu’elle ne bouge pas, c’est un pendule ordinaire, freiné par un peu de frottement.",
+        "motion": "La pesanteur ramène le poids vers le milieu, le frottement le freine en proportion de sa vitesse angulaire. Avec frottement, c est choisi sur cette page pour que le facteur de qualité soit Q = 100 (supposé).",
+        "momentum_intro": "Quand la main tire vite, la longueur change avant l’angle. La corde tire droit vers la poulie et ne fait donc pas tourner le poids : son moment cinétique autour de la poulie se conserve (Butikov).",
+        "momentum": "Raccourci, le poids tourne plus vite, du carré du rapport des longueurs ; corde rendue, plus lentement d’autant.",
+        "momentum_numbers": "Sur cette page, une traction ramène 5 % de la corde, de 2 m à 1,9 m : la vitesse angulaire saute à 1,108 fois.",
+        "cubed_intro": "Tiré au point le plus bas, le poids monte plus haut avec sa plus grande vitesse sur la corde plus courte ; aux points de rebroussement, il est immobile, et rendre la corde ne lui ôte aucune vitesse. La conservation de l’énergie sur les deux moitiés donne le résultat de Butikov :",
+        "cubed": "Chaque traction au point le plus bas rend 1 − cos A au point de rebroussement suivant plus grand du cube du rapport des longueurs.",
+        "cubed_numbers": "Sur cette page, c’est 1,166 fois par traction et 1,360 fois par oscillation avec ses deux tractions. Pour une petite amplitude, l’amplitude elle-même croît de 8,0 % à chaque traction.",
+        "small": "Pour une petite traction, l’énergie croît à chaque traction d’environ six fois la profondeur de modulation m (Butikov). Sur cette page, m = 0,026 : 6m = 0,154, exactement 0,166.",
+        "tension_intro": "Pourquoi justement à ces moments ? La corde porte le poids dans sa direction et le retient en plus sur son cercle :",
+        "tension": "La tension de la corde : maximale au point le plus bas, où le poids va le plus vite, minimale aux points de rebroussement, où il est immobile.",
+        "work": "Si la main ramène ΔL pendant que la corde tire avec T et le rend avec T′, le pendule garde la différence (McMillan, Blasing et Whitney) ; dans l’autre sens, la main la lui prend.",
+        "timing_intro": "La main automatique mesure le moment comme phase de l’oscillation : 0° au point le plus bas, 90° au point de rebroussement. Elle tire à δ et rend à δ + 90°, les deux deux fois par oscillation.",
+        "timing": "Ce qu’une traction et une remise font de 1 − cos A d’une petite oscillation, à partir de la tension à δ et à δ + 90° (déduit, pour une petite traction) : le plus à δ = 0, rien à ±45°, le plus fort freinage à ±90°.",
+        "timing_numbers": "Sur cette page, le calcul donne 1,166 au point le plus bas (l’approximation 1,150), 1,085 à 30° (1,075), 1,006 à 45° (1,000) et 0,857 aux points de rebroussement (0,850).",
+        "damping_intro": "Avec frottement, le pendule perd à chaque oscillation une part fixe de son énergie ; une traction apporte aussi une part fixe. Si la traction est trop petite, le frottement l’emporte, quelle que soit l’amplitude. Butikov donne le seuil :",
+        "damping": "La plus petite profondeur de modulation avec laquelle l’oscillation croît malgré le frottement ; le facteur de qualité Q dit combien un pendule est peu amorti.",
+        "damping_numbers": "Avec Q = 100, l’amplitude diminue de moitié sans traction après 22 oscillations, en 63 s. Le seuil est m = 0,0052, une traction de 1,04 % de la corde, 2,1 cm sur 2 m. En tirant à contretemps, aux points de rebroussement, la main freine le pendule de 60° à 10° en 29 s ; seul, il lui faut 160 s.",
+        "rest": "Un pendule au repos reste au repos : tirer et rendre ne font que lever et baisser le poids, car sans vitesse angulaire une traction n’a rien à augmenter. Il faut une première poussée.",
+        "censer": "Le Botafumeiro, le grand encensoir de la cathédrale de Saint-Jacques-de-Compostelle, pend à une corde de 20,6 m. Huit hommes le remontent de 2,9 m à chaque passage et le laissent redescendre aux points de rebroussement. Depuis 13°, le modèle sans frottement dépasse 82° à la 8e traction, après 36 s ; le vrai a besoin d’environ 17 cycles et 80 s (Sanmartín) : la résistance de l’air et des tractions qui prennent du temps manquent au modèle."
+      },
+      "computed": {
+        "system": "Le modèle comme système du premier ordre : l’angle et la vitesse angulaire, plus la longueur, qui ne fait que sauter. Entre deux sauts, c’est un pendule amorti, non linéaire à cause de sin θ et sans solution fermée.",
+        "equations": "Entre les tractions, l’équation du mouvement en deux équations du premier ordre ; à une traction, la longueur saute, l’angle reste et la vitesse angulaire croît du carré du rapport des longueurs.",
+        "solved": "Résolu par la méthode classique de Runge-Kutta toutes les 2 ms. Là où la main automatique tire, le calcul cherche l’instant dans le pas de temps en le coupant 40 fois en deux et fait sauter la corde exactement là ; il trouve les points de rebroussement où la vitesse angulaire change de signe. Si la tension devient négative, il s’arrête : là, la corde deviendrait molle. Le navigateur calcule les mêmes lignes que le serveur.",
+        "left_out": "Omis : la masse et l’allongement de la corde et le frottement des poulies ; une traction qui prend du temps (ici la longueur saute) ; la taille du poids et une résistance de l’air qui croît avec le carré de la vitesse (ici le frottement est linéaire) ; tout ce qui suit le moment où la corde devient molle."
+      },
+      "symbols": {
+        "theta": "angle de la corde avec la verticale",
+        "L": "longueur de la corde de la poulie au milieu du poids",
+        "g": "accélération de la pesanteur",
+        "c": "amortissement",
+        "L12": "corde rendue et tirée",
+        "omega12": "vitesse angulaire avant et après la traction",
+        "M": "masse du poids",
+        "A": "amplitude aux points de rebroussement, avant et après une traction",
+        "E": "énergie de l’oscillation",
+        "m": "profondeur de modulation",
+        "T": "tension de la corde",
+        "W": "travail de la main pour une traction et une remise",
+        "T12": "tension en ramenant et en rendant",
+        "dL": "longueur ramenée",
+        "G": "facteur sur 1 − cos A pour une traction et une remise",
+        "delta": "moment de la traction, phase après le point le plus bas",
+        "L1": "corde rendue",
+        "mmin": "plus petite profondeur de modulation avec laquelle l’oscillation croît",
+        "Q": "facteur de qualité du pendule",
+        "omega0": "pulsation des petites oscillations",
+        "gamma": "taux de décroissance de l’amplitude",
+        "omega": "vitesse angulaire"
+      }
+    },
+    "checks": {
+      "cases": {
+        "pumping": {
+          "spin_up": {
+            "title": "Traction au point le plus bas : 1,2346 fois plus vite",
+            "setting": "La corde de 2 m, lâchée à 10°, sans frottement ; tirée de 10 % jusqu’à 1,8 m au point le plus bas.",
+            "reads": "Butikov : lors d’un déplacement brusque du poids le long de la tige, le moment cinétique M·l²·φ̇ se conserve ; la vitesse angulaire passe de φ̇₁ à (1 + m)²/(1 − m)²·φ̇₁. De même les diapositives de Cornell d’après Wirkus, Rand et Ruina : L² avant · x′ avant = L² après · x′ après.",
+            "why": "Vérifie le saut que fait la page à une traction contre le moment cinétique conservé : (2 m / 1,8 m)² = 1,2346."
+          },
+          "cubed": {
+            "title": "Une traction : de 10° à 11,72°",
+            "setting": "La corde de 2 m, une traction de 10 %, lâchée à 10°, sans frottement ; la main automatique tire au point le plus bas et rend aux points de rebroussement.",
+            "reads": "Butikov : si la longueur passe de l₁ = l₀(1 + m) à l₂ = l₀(1 − m), raccourcie au passage et rallongée aux points de rebroussement, la conservation de l’énergie donne E₂ = E₁·((1 + m)/(1 − m))³ ; c’est la façon la plus efficace de pomper. Les hommes du Botafumeiro tirent de même.",
+            "why": "Vérifie le premier point de rebroussement après la première traction : 1 − cos 10° = 0,015192, fois (2/1,8)³ = 1,3717, donne 0,020840, soit 11,72°."
+          },
+          "brake": {
+            "title": "À contretemps : 30° deviennent 15,81° après quatre tractions",
+            "setting": "La même corde, lâchée à 30° ; la main tire aux points de rebroussement et rend au point le plus bas (moment 90°).",
+            "reads": "Butikov : l’amortissement le plus rapide vient d’une phase inversée, en allongeant le pendule au passage et en le raccourcissant aux points de rebroussement. Sanmartín : avec le cycle inversé, le Botafumeiro pourrait être arrêté rapidement.",
+            "why": "Vérifie le cinquième point de rebroussement : chaque remise au point le plus bas divise 1 − cos A par (2/1,8)³ ; après quatre, il reste 0,9¹² = 0,2824 de 1 − cos 30°, soit 15,81°."
+          },
+          "threshold": {
+            "title": "Au seuil : 5° restent 5°",
+            "setting": "La corde de 2 m avec frottement, Q = 100, lâchée à 5° ; une traction de 1,04 %, le seuil de Butikov.",
+            "reads": "Butikov : la plus petite profondeur de modulation qui excite la résonance principale malgré le frottement est m_min = π/(6Q), avec le facteur de qualité Q = ω₀/(2γ) ; à ce seuil, le pendule oscille avec une amplitude constante, la régénération paramétrique.",
+            "why": "Vérifie l’amplitude après 20 oscillations contre celle du départ : m = π/600 = 0,0052, une traction de 2m/(1 + m) = 1,04 % de la corde. Le seuil de Butikov est une estimation du premier ordre ; 10 % de traction en plus font croître l’oscillation de 7 % dans ce temps, 10 % en moins la font diminuer de 6 % ; 1 % est permis."
+          },
+          "timing": {
+            "title": "Tiré 45° après le point le plus bas : presque rien",
+            "setting": "La corde de 2 m, une traction de 5 %, sans frottement ; la main automatique tire 45° après le point le plus bas et rend 45° après le point de rebroussement.",
+            "reads": "McMillan, Blasing et Whitney : si la main ramène Δℓ pendant que la corde tire avec F_t et le rend plus tard à F_t′, l’énergie du pendule change de (F_t − F_t′)·Δℓ ; la corde tire le plus au point le plus bas et le moins aux extrémités de l’oscillation.",
+            "why": "Vérifie le facteur que la page affiche pour une petite oscillation contre la règle du premier ordre : 1 + 3 · 0,05 · cos 90° = 1. La page donne 1,006 ; l’ordre suivant, 6s² = 1,5 %, est permis.",
+            "step": "Pour une petite oscillation θ = A·sin χ, la tension vaut T/(Mg) = 1 − θ²/2 + Lθ′²/g ; à χ = δ moins à χ = δ + 90°, cela donne (3/2)·A²·cos 2δ. Fois ΔL, divisé par l’énergie ½·g·L·A² : 1 + 3·(ΔL/L)·cos 2δ."
+          },
+          "botafumeiro": {
+            "title": "Botafumeiro : plus de 82° à la 8e traction",
+            "setting": "La corde du Botafumeiro, 20,6 m, ramenée de 2,9 m à chaque passage, lâchée à 13°, sans frottement.",
+            "reads": "Fernández González d’après Sanmartín : une corde de 20,6 m, remontée de 2,9 m à chaque passage, environ 13° après la première poussée. Butikov : 1 − cos A croît par traction de ((1 + m)/(1 − m))³. Sanmartín : on observe environ 82° après environ 17 cycles et 80 s.",
+            "why": "Vérifie à quelle traction le modèle dépasse 82° : (1 − cos 82°)/(1 − cos 13°) = 33,6 et ln 33,6/(3·ln(20,6/17,7)) = 7,7, donc à la 8e. Le vrai Botafumeiro en demande environ deux fois plus : la résistance de l’air et des tractions qui prennent du temps manquent au modèle.",
+            "step": "Le facteur de Butikov par traction appliqué n fois : 1 − cos Aₙ = (L₁/L₂)³ⁿ·(1 − cos A₀) ; le plus petit n entier avec Aₙ ≥ 82°."
+          }
+        }
+      },
+      "symbols": {
+        "pumping_L12": "corde rendue et tirée",
+        "pumping_w12": "vitesse angulaire avant et après la traction",
+        "pumping_A0": "amplitude au lâcher",
+        "pumping_A1": "amplitude au premier point de rebroussement après la traction",
+        "pumping_A4": "amplitude après quatre tractions",
+        "pumping_m": "profondeur de modulation (L₁ − L₂)/(L₁ + L₂) et son seuil",
+        "pumping_Q": "facteur de qualité du pendule",
+        "pumping_w0g": "pulsation des petites oscillations et taux de décroissance",
+        "pumping_n": "tractions pour dépasser 82°",
+        "pumping_G": "facteur sur 1 − cos A pour une traction et une remise",
+        "pumping_delta": "moment de la traction après le point le plus bas",
+        "pumping_s": "part de la corde ramenée"
+      }
+    }
+  }
+}

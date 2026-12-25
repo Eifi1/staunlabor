@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "blindspot": {
+      "at": {
+        "cross": "Auf einer Karte stehen ein Kreuz und daneben ein Punkt. Schliessen Sie das linke Auge und schauen Sie mit dem rechten unverwandt auf das Kreuz.",
+        "vanish": "Führen Sie die Karte langsam näher ans Gesicht. In einem bestimmten Abstand ist der Punkt plötzlich weg; näher oder weiter weg taucht er wieder auf.",
+        "fill": "Läuft eine Linie durch die Stelle, sieht sie dort nicht unterbrochen aus: Das Gehirn ergänzt das fehlende Stück aus der Umgebung. Mit dem anderen Auge liegt der Fleck auf der anderen Seite."
+      },
+      "view_top": "Das Auge und der Bildschirm von oben: das Kreuz geradeaus, die Strahlen vom Punkt durch das Auge auf die Netzhaut, und dort der blinde Fleck, wo der Sehnerv austritt",
+      "top": {
+        "screen": "Bildschirm",
+        "spot": "blinder Fleck",
+        "away": "{{distance}} cm",
+        "nerve": "Sehnerv",
+        "nose": "Nase",
+        "temple": "Schläfe"
+      },
+      "calibrate": {
+        "title": "Zuerst den Bildschirm ausmessen",
+        "hint": "Halten Sie eine Bankkarte oder eine andere Karte in diesem Format an den Bildschirm und ändern Sie das Rechteck, bis es genau so gross ist wie die Karte. Zoomen Sie danach nicht mehr: Dann zeichnet die Seite den Test in seiner wahren Grösse.",
+        "label": "Ein Rechteck in der Grösse einer Bankkarte",
+        "inside": "Karte hier anlegen",
+        "size": "Länge des Rechtecks",
+        "size_hint": "Die lange Seite, in Pixeln des Browsers. Eine Bankkarte ist 85.60 mm lang und 53.98 mm hoch (ISO/IEC 7810).",
+        "orientation": "Karte",
+        "lying": "quer",
+        "upright": "hochkant",
+        "guess": "Noch nicht ausgemessen: Die Seite nimmt an, 96 Pixel seien ein Zoll, wie CSS es festlegt. Auf den meisten Bildschirmen stimmt das nicht, und die Abstände unten sind dann falsch.",
+        "measured": "Ausgemessen: Die Seite zeichnet den Test in der Grösse, die Ihre Karte vorgibt.",
+        "wide": "Das Rechteck ist breiter als der Bildschirm: Stellen Sie die Karte hochkant."
+      },
+      "test": {
+        "title": "Der Test",
+        "hint_right": "Schliessen Sie das linke Auge und schauen Sie mit dem rechten auf das Kreuz, nicht auf den Punkt. Kommen Sie langsam näher an den Bildschirm, bis der Punkt verschwindet.",
+        "hint_left": "Schliessen Sie das rechte Auge und schauen Sie mit dem linken auf das Kreuz, nicht auf den Punkt. Kommen Sie langsam näher an den Bildschirm, bis der Punkt verschwindet.",
+        "label_dot": "Die Testkarte in wahrer Grösse: ein Kreuz und daneben ein Punkt",
+        "label_gap": "Die Testkarte in wahrer Grösse: ein Kreuz und daneben eine Linie mit einer Lücke",
+        "eye": "Offenes Auge",
+        "eyes": {
+          "right": "rechtes",
+          "left": "linkes"
+        },
+        "target": "Neben dem Kreuz",
+        "targets": {
+          "dot": "ein Punkt",
+          "gap": "eine Lücke in einer Linie"
+        },
+        "separation": "Abstand Kreuz–Punkt",
+        "separation_hint": "Auf dem Bildschirm gemessen, vom Kreuz zur Mitte des Punktes. Je weiter der Punkt vom Kreuz steht, desto weiter weg verschwindet er.",
+        "dot": "Durchmesser des Punktes",
+        "dot_hint": "Auch die Breite der Lücke. Ein zu grosser Punkt passt nicht mehr ganz in den blinden Fleck.",
+        "clamped": "Damit die Karte auf den Bildschirm passt, steht der Punkt {{cm}} cm neben dem Kreuz. Ein Telefon, quer gehalten, hat mehr Platz.",
+        "too_wide": "Dieser Punkt ist breiter als der blinde Fleck: Er verschwindet nie ganz. Bei diesem Abstand verschwinden Punkte bis {{cm}} cm Durchmesser."
+      },
+      "figures": {
+        "per_mm": "Pixel pro Millimeter",
+        "per_px": "Ein Pixel misst",
+        "vanish": "Punkt in der Mitte des Flecks",
+        "near": "Ganz weg ab",
+        "far": "Ganz weg bis",
+        "angle": "Punkt gesehen unter"
+      },
+      "eye": {
+        "title": "Im Auge, von oben",
+        "hint": "Schieben Sie das Auge näher an den Bildschirm. Wo die Strahlen vom Punkt die Netzhaut beim Sehnerv treffen, sieht das Auge ihn nicht.",
+        "distance": "Abstand des Auges",
+        "distance_hint": "Vom Auge bis zum Kreuz auf dem Bildschirm, das Auge gerade vor dem Kreuz.",
+        "caption": "Von oben, das Auge vergrössert, die Winkel wahr. Die Strahlen kreuzen sich in der Mitte des Auges. Farbig der blinde Fleck: auf der Netzhaut, wo der Sehnerv austritt, und im Gesichtsfeld als Keil bis zum Bildschirm."
+      },
+      "status": {
+        "gone": "Der Punkt liegt {{angle}}° neben dem Kreuz, ganz im blinden Fleck: Das Auge sieht ihn nicht.",
+        "partly": "Der Punkt liegt {{angle}}° neben dem Kreuz, zum Teil im blinden Fleck: Ein Rand von ihm fehlt.",
+        "seen": "Der Punkt liegt {{angle}}° neben dem Kreuz, ausserhalb des blinden Flecks: Das Auge sieht ihn."
+      },
+      "model": {
+        "intro": "Wo der Sehnerv das Auge verlässt, an der Papille, hat die Netzhaut keine Sinneszellen. Ihr Bild im Gesichtsfeld ist der blinde Fleck; Edme Mariotte entdeckte ihn um 1660. Die Seite rechnet aus, wo er liegt und wann der Punkt hineinfällt.",
+        "angle": "Ein Punkt s neben dem Kreuz liegt, aus dem Abstand d gesehen, um den Winkel θ zur Seite. Die Mitte des Flecks liegt θ₀ = 15.5° neben dem Punkt, auf den das Auge schaut, gemessen an 104 Augen (Rohrschneider 2004). Dort ist der Punkt im Abstand d₀, 3.6-mal so weit, wie er neben dem Kreuz steht.",
+        "ellipse": "Der Fleck ist etwa 5.5° breit und 7.5° hoch, seine Mitte 1.5° unter der Höhe des Kreuzes. Das Modell nimmt ihn als Ellipse mit den Halbachsen a = 2.75° und b = 3.75°. Auf der Höhe des Kreuzes reicht sie zu jeder Seite nur c = 2.52°: Dort ist sie 5.0° breit statt 5.5°.",
+        "range": "Ein Punkt mit dem Radius r ist ganz weg, solange beide Ränder im Fleck liegen. Am nächsten liegt sein äusserer Rand auf dem äusseren Rand des Flecks, am weitesten sein innerer auf dem inneren. Beim Punkt der Seite, 6 mm breit und 8 cm neben dem Kreuz, ist er von 25.5 bis 33.4 cm weg.",
+        "largest": "Je breiter der Punkt, desto kürzer dieses Stück; bei D_max schliesst es sich. Ein breiterer Punkt verschwindet nie ganz: Bei 8 cm neben dem Kreuz sind das 2.7 cm.",
+        "card": "Eine Seite kennt ihre Grössen nur in Pixeln des Browsers, und 96 davon sind nach CSS ein Zoll auf Papier, nicht auf dem Bildschirm. Darum das Rechteck: Ist es w Pixel lang, so lang wie die Karte mit ihren 85.60 mm, misst ein Pixel m Millimeter."
+      },
+      "symbols": {
+        "theta": "Winkel, unter dem das Auge den Punkt neben dem Kreuz sieht",
+        "s": "Abstand vom Kreuz zur Mitte des Punktes auf dem Bildschirm",
+        "d": "Abstand des Auges vom Bildschirm",
+        "d0": "Abstand, in dem der Punkt in der Mitte des Flecks liegt",
+        "theta0": "Mitte des blinden Flecks neben dem Punkt, auf den das Auge schaut, 15.5°",
+        "c": "halbe Breite des Flecks auf der Höhe des Kreuzes",
+        "a": "halbe Breite des Flecks, 2.75°",
+        "b": "halbe Höhe des Flecks, 3.75°",
+        "phi0": "Mitte des Flecks unter der Höhe des Kreuzes, 1.5°",
+        "near": "kleinster Abstand, in dem der ganze Punkt weg ist",
+        "far": "grösster Abstand, in dem der ganze Punkt weg ist",
+        "r": "Radius des Punktes",
+        "largest": "Durchmesser des breitesten Punktes, der noch ganz verschwindet",
+        "tangents": "Tangens der beiden Ränder des Flecks",
+        "m": "Millimeter pro Pixel",
+        "w": "Länge des Rechtecks in Pixeln, wenn es so lang ist wie die Karte"
+      },
+      "sweet": {
+        "trick": "Der Trick: Der blinde Fleck liegt 15.5° neben dem Punkt, auf den Sie schauen, und tan 15.5° ist 0.28. Der Punkt muss also 3.6-mal so weit von Ihrem Auge weg sein, wie er neben dem Kreuz steht: Bei 8 cm sind das 28.8 cm.",
+        "range": "Dort deckt der Fleck 2.7 cm des Bildschirms. Ein Punkt von 6 mm passt gut hinein und bleibt verschwunden, während Sie sich von 25.5 bis 33.4 cm bewegen. Ein Punkt von mehr als 2.7 cm passt nie ganz hinein.",
+        "spread": "Die 15.5° sind ein Mittelwert: Bei den 104 Augen streute die Lage des Flecks um 1.1° (eine Standardabweichung), und damit der Abstand für 8 cm zwischen 26.8 und 31.2 cm. Probieren Sie es aus: Ihr Fleck kann etwas näher oder weiter weg liegen.",
+        "chart_hint": "In welchem Abstand der Punkt in der Mitte des Flecks liegt (durchgezogen) und von wo bis wo er ganz weg ist (gestrichelt), über dem Abstand Kreuz–Punkt, für Ihren Punkt. Die senkrechte Linie ist Ihre Karte; wo die gestrichelten Linien fehlen, ist der Punkt zu breit.",
+        "vanish": "Mitte des Flecks",
+        "near": "ganz weg ab",
+        "far": "ganz weg bis",
+        "distance": "Abstand des Auges",
+        "separation": "Abstand Kreuz–Punkt",
+        "now": "jetzt"
+      },
+      "computed": {
+        "system": "Hier ist keine Differentialgleichung zu lösen: Wo der Punkt erscheint, ist ein Arkustangens, und wo der Fleck auf der Höhe des Kreuzes endet, die Sehne einer Ellipse. Alles sind geschlossene Formeln.",
+        "card": "Die Testkarte zeichnet Ihr Browser in Pixeln, umgerechnet mit dem Massstab, den Sie mit der Bankkarte eingestellt haben. Dieser Massstab bleibt auf der Seite: Er wird weder gespeichert noch gesendet, und beim nächsten Besuch ist er wieder geschätzt.",
+        "check": "Die Tests prüfen, dass der Punkt im angegebenen Abstand genau 15.5° neben dem Kreuz liegt, dass er an den Enden des Bereichs gerade den Rand des Flecks berührt und dass ein breiterer Punkt als der angegebene nie ganz verschwindet. Gerechnet wird in Ihrem Browser, mit denselben Formeln wie im Rechenkern der Seite.",
+        "left_out": "Weggelassen: wie verschieden die Augen sind – schon die Lage des Flecks streut um 1.1°; seine wahre Form, die keine Ellipse ist, und die Blutgefässe, die von ihm ausgehen und kleine blinde Stellen machen. Die Höhe des Punktes: Das Modell fragt nur, ob seine Breite auf seiner Höhe in den Fleck passt. Dass sich das Auge dreht und selbst eine Grösse hat: Die Winkel sind vom Ort des Auges gerade vor dem Kreuz gemessen. Und was das Gehirn tut: Es füllt den Fleck mit seiner Umgebung, die Seite rechnet nur aus, wo er liegt."
+      }
+    },
+    "checks": {
+      "cases": {
+        "blindspot": {
+          "position": {
+            "title": "Im Abstand der Seite: 15.5° neben dem Kreuz",
+            "setting": "Die Karte der Seite, der Punkt 8 cm neben dem Kreuz, das Auge in dem Abstand, in dem er nach der Seite verschwindet.",
+            "reads": "Der Abstand zwischen Papille und Fovea war senkrecht verschiedener als waagrecht: −1.5 ± 0.9° gegen 15.5 ± 1.1°.",
+            "why": "Prüft die Zahl, auf der alles steht: Aus dem Abstand, den die Seite nennt, liegt der Punkt genau so weit neben dem Kreuz wie die Mitte des Flecks neben der Fovea."
+          },
+          "distance": {
+            "title": "8 cm neben dem Kreuz: 28.8 cm vor dem Bildschirm",
+            "setting": "Die Karte der Seite, der Punkt 8 cm neben dem Kreuz.",
+            "reads": "Der Abstand zwischen Papille und Fovea war senkrecht verschiedener als waagrecht: −1.5 ± 0.9° gegen 15.5 ± 1.1°.",
+            "why": "Prüft den Abstand, den die Seite fürs Verschwinden nennt, von Hand gerechnet: 288.5 mm.",
+            "step": "Steht der Punkt s = 80 mm neben dem Kreuz und das Auge d davor, sieht es ihn unter tan θ = s/d. Für θ = 15.5° ist d = s · cos 15.5° / sin 15.5° = 80 mm · 3.606 = 288.5 mm."
+          },
+          "width": {
+            "title": "Auf der Höhe des Kreuzes: 5.0° breit",
+            "setting": "Die Karte der Seite, ein Punkt von 6 mm, 8 cm neben dem Kreuz.",
+            "reads": "Der blinde Fleck liegt beim Menschen etwa 12–15° zur Schläfe hin und 1.5° unter der Waagrechten und ist etwa 7.5° hoch und 5.5° breit.",
+            "why": "Prüft die Breite, die der Punkt der Seite vom Fleck findet: Am nächsten Abstand liegt sein äusserer Rand auf dem äusseren Rand des Flecks, am weitesten sein innerer auf dem inneren. Dazwischen liegen 5.04°.",
+            "step": "Als Ellipse, 5.5° breit und 7.5° hoch, ihre Mitte 1.5° unter der Höhe des Kreuzes, ist der Fleck auf dieser Höhe 2 · 2.75° · √(1 − (1.5/3.75)²) = 5.04° breit. Die Mitte bei 15.5° gibt die zweite Quelle; die erste nennt gröber 12–15°."
+          },
+          "near": {
+            "title": "Ganz weg ab 25.5 cm",
+            "setting": "Die Karte der Seite, das Auge 25.5 cm vor dem Bildschirm.",
+            "reads": "Der blinde Fleck liegt beim Menschen etwa 12–15° zur Schläfe hin und 1.5° unter der Waagrechten und ist etwa 7.5° hoch und 5.5° breit.",
+            "why": "Prüft den nächsten Abstand, in dem der ganze Punkt weg ist, gefunden, indem das Urteil der Seite («ganz weg») halbiert wird, bis es kippt: 255.1 mm.",
+            "step": "Am nächsten Abstand liegt der äussere Rand des Punktes, s + r = 83 mm neben dem Kreuz, auf dem äusseren Rand des Flecks, 15.5° + 2.52° = 18.02°: d = 83 mm / tan 18.02° = 255.1 mm."
+          },
+          "far": {
+            "title": "Ganz weg bis 33.4 cm",
+            "setting": "Die Karte der Seite, das Auge 33.4 cm vor dem Bildschirm.",
+            "reads": "Der blinde Fleck liegt beim Menschen etwa 12–15° zur Schläfe hin und 1.5° unter der Waagrechten und ist etwa 7.5° hoch und 5.5° breit.",
+            "why": "Prüft den weitesten Abstand ebenso, mit dem Urteil der Seite halbiert: 334.1 mm.",
+            "step": "Am weitesten liegt der innere Rand des Punktes, s − r = 77 mm neben dem Kreuz, auf dem inneren Rand des Flecks, 15.5° − 2.52° = 12.98°: d = 77 mm / tan 12.98° = 334.1 mm."
+          },
+          "card": {
+            "title": "Die Bankkarte nach dem CSS-Zoll: 204.0 Pixel hoch",
+            "setting": "Das Rechteck so lang, wie CSS die Karte zeichnet: 323.5 Pixel.",
+            "reads": "Eine Karte im Format ID-1 ist 85.60 auf 53.98 Millimeter gross. Nach CSS sind 2.54 cm 96 Pixel; ist das Pixel der Anker, stimmen die Längen auf dem Bildschirm womöglich nicht.",
+            "why": "Prüft die Masse der Karte und den Zoll, mit dem die Seite schätzt, bevor Sie messen: Stimmte eines nicht, passte das Rechteck nicht zur Karte.",
+            "step": "Nach CSS ist ein Zoll, 25.4 mm, 96 Pixel. Die Karte ist dann 85.60 / 25.4 · 96 = 323.5 Pixel lang und 53.98 / 25.4 · 96 = 204.0 Pixel hoch."
+          }
+        }
+      },
+      "symbols": {
+        "blindspot_theta": "Winkel, unter dem das Auge den Punkt neben dem Kreuz sieht",
+        "blindspot_theta0": "Mitte des blinden Flecks neben dem Punkt, auf den das Auge schaut",
+        "blindspot_s": "Abstand vom Kreuz zur Mitte des Punktes auf dem Bildschirm",
+        "blindspot_d0": "Abstand des Auges, in dem der Punkt in der Mitte des Flecks liegt",
+        "blindspot_c": "halbe Breite des Flecks auf der Höhe des Kreuzes",
+        "blindspot_a": "halbe Breite des Flecks",
+        "blindspot_b": "halbe Höhe des Flecks",
+        "blindspot_phi0": "Mitte des Flecks unter der Höhe des Kreuzes",
+        "blindspot_r": "Radius des Punktes",
+        "blindspot_near": "kleinster Abstand des Auges, in dem der ganze Punkt weg ist",
+        "blindspot_far": "grösster Abstand des Auges, in dem der ganze Punkt weg ist",
+        "blindspot_w": "lange Seite der Bankkarte in Pixeln, nach dem CSS-Zoll",
+        "blindspot_h": "kurze Seite der Bankkarte in Pixeln, nach dem CSS-Zoll"
+      }
+    }
+  }
+}

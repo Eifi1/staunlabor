@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "lung": {
+      "at": {
+        "tube": "La trachea si divide in due rami, ogni ramo di nuovo in due, in media 23 volte. Alla fine l’aria si trova in centinaia di milioni di alveoli, e dietro la loro parete scorre il sangue. Ewald Weibel indicò per questa parete 130 m²: mezzo campo da tennis, contando i corridoi del doppio.",
+        "play": "Qui siete voi a dividere il tubo. Accanto c’è un campo da tennis, e sopra, a colori, è stesa la parete che l’aria tocca alle estremità. Quante divisioni ci vogliono perché se ne veda molta? E perché, ciò nonostante, nel petto lo spazio basta?"
+      },
+      "view_scene": "Un tubo che si divide sempre di nuovo, e un campo da tennis su cui è stesa la parete delle sue estremità",
+      "view_chart": "La velocità dell’aria in ogni divisione, nel modello e nella tabella di Weibel",
+      "view_trick": "La parete e il contenuto di tutti i tubi dopo ogni divisione, confrontati con la trachea",
+      "scene": {
+        "measured": "misurato",
+        "divisions": "Divisioni: {{depth}}",
+        "drawn": "disegnate: {{drawn}} divisioni su {{depth}}"
+      },
+      "chart": {
+        "axis_speed": "Velocità dell’aria (mm/s)",
+        "axis_z": "Divisione (0: trachea)",
+        "caption": "La velocità dell’aria in ogni divisione. Linea: il vostro albero; punti: la tabella di Weibel; in tinta: dove nel vostro albero l’ossigeno avanza più in fretta da sé che con l’aria."
+      },
+      "trick": {
+        "axis": "volte la trachea",
+        "caption": "La parete (linea continua) e il contenuto (tratteggiata) di tutti i tubi insieme, confrontati con la sola trachea, con il vostro rapporto delle larghezze. Con 0,794 ogni divisione aggiunge lo stesso contenuto, ma sempre più parete; con 0,85 anche il contenuto cresce sempre più in fretta."
+      },
+      "play": {
+        "title": "Dividere e dividere",
+        "hint": "Dividete il tubo passo per passo, o 23 volte in un colpo. Poi tagliate le estremità in alveoli e regolate quanto in fretta i tubi si restringono.",
+        "divide": "Dividere una volta",
+        "all": "Fino a 23",
+        "ends": "Estremità",
+        "ends_smooth": "una sfera",
+        "ends_alveoli": "57 alveoli",
+        "shrink": "Larghezza rispetto al tubo precedente",
+        "shrink_hint": "Quanto è largo un tubo rispetto a quello da cui parte. I segni: 0,794, il rapporto più economico, e 0,85, quello dato da un’analisi successiva dei dati di Weibel.",
+        "flow": "Aria nella trachea",
+        "flow_hint": "Il segno: 250 mL/s, mezzo litro in due secondi, un respiro a riposo.",
+        "caption": "A sinistra il tubo, disegnato fino alla nona divisione, con la trachea accorciata; alle estremità, come sfere, i due litri d’aria degli alveoli, troppo piccoli per essere disegnati. A destra un campo da tennis e, a colori, la parete di tutte le estremità. La superficie misurata arriva fino alla rete.",
+        "surface": "Parete alle estremità",
+        "piece": "Larghezza di una sfera",
+        "last": "Larghezza dell’ultimo tubo",
+        "tubes": "Aria in tutti i tubi",
+        "walls": "Parete di tutti i tubi",
+        "cost": "Costo in più per divisione",
+        "cost_note": "rispetto al rapporto più economico",
+        "speed": "Aria nell’ultimo tubo",
+        "speed_note": "nella tabella di Weibel {{table}} mm/s",
+        "peclet": "Numero di Péclet in quel punto",
+        "peclet_note": "sotto 1 l’ossigeno è più veloce da sé",
+        "status": {
+          "smooth": "Divisioni: {{depth}}, estremità: {{ends}}. L’aria vi tocca {{area}} m² di parete, il {{share}} % di un campo da tennis.",
+          "alveoli": "Divisioni: {{depth}}, estremità: {{ends}}, con {{each}} alveoli ciascuna. L’aria che contengono tocca {{area}} m² di parete, il {{share}} % di un campo da tennis.",
+          "too_wide": "Tubi così larghi contengono da soli {{tubes}} L. Con i {{sacs}} L degli alveoli è più dei {{lung}} L di un polmone pieno al 60 %.",
+          "spreads": "Dalla divisione {{turn}} in poi, in questo modello l’ossigeno avanza più in fretta da sé che con l’aria.",
+          "carried": "Fin negli ultimi tubi l’ossigeno avanza più in fretta con l’aria che da sé."
+        }
+      },
+      "model": {
+        "intro": "L’ossigeno passa nel sangue là dove l’aria tocca una parete dietro cui scorre sangue. Conta dunque la superficie, e di superficie ne guadagna chi taglia lo stesso spazio in pezzi più piccoli. Il modello considera ogni pezzo una sfera.",
+        "balls": "La parete di N sfere uguali che insieme contengono il volume V. A parità di volume cresce con la radice cubica del loro numero: otto volte tante sfere, il doppio di parete.",
+        "balls_numbers": "Ochs e altri contarono nel 2004, in sei polmoni, in media 480 milioni di alveoli (da 274 a 790 milioni), ciascuno in media di 4,2 milioni di micrometri cubi: insieme 2,0 L. In una sola sfera quest’aria avrebbe 0,077 m² di parete. In 8,4 milioni di sfere, una a ogni estremità, sono 15,7 m²; in 480 milioni, 57 a ogni estremità, 60,4 m². Ciascuna è allora larga 0,2 mm.",
+        "measured": "Weibel indica 130 ± 12 m², più del doppio; Wikipedia da 70 a 80. Il modello resta al di sotto. Calcola con sfere lisce e chiuse; gli alveoli veri sono insenature aperte verso il condotto. Da dove venga la differenza, il modello non lo dice.",
+        "tubes_intro": "Alle estremità porta l’albero. La trachea è larga 1,8 cm e lunga 12 cm. Tutti gli altri tubi il modello li prende tre volte più lunghi che larghi, come vale all’incirca per i bronchi intermedi.",
+        "tubes": "Numero, larghezza e lunghezza dei tubi dopo z divisioni; ciascuno è h volte largo come il precedente. Altrettanto regolare è il modello di Weibel del 1963. I polmoni veri si dividono in modo diseguale, in un ramo più largo e uno più stretto.",
+        "cost_intro": "Quanto in fretta devono restringersi i tubi? Un tubo stretto costa fatica nel respirare. Uno largo costa spazio, e l’aria che contiene non arriva fino al sangue. Hess e Murray cercarono nel 1914 e nel 1926, per i vasi sanguigni, la larghezza alla quale le due cose insieme costano meno.",
+        "cost": "Quanto costa un metro di tubo: a sinistra spingervi l’aria (legge di Hagen-Poiseuille), a destra mantenere tanto spazio. È minimo quando il flusso Q cresce con il cubo del raggio.",
+        "half": "Se un tubo così si divide in due uguali, ciascuno porta metà del flusso. I cubi dei due nuovi raggi danno insieme quello del vecchio.",
+        "cost_numbers": "Weibel e Gomez trovarono nel 1962, su un calco dei bronchi, in media proprio questo rapporto, 0,79. Un’analisi successiva degli stessi dati diede circa 0,85: i tubi più fini sono un po’ più larghi dei più economici. Nel modello costa solo l’1,8 % in più per divisione. Weibel cita un’interpretazione: un margine di sicurezza nel caso in cui i tubi fini si restringano. Ma per 23 volte di seguito, nel modello, i conti non tornano: con 0,85 l’albero contiene 8,3 L, più di un polmone pieno del tutto.",
+        "speed_intro": "E come ci arriva l’ossigeno? Attraverso tutti i tubi di una divisione passa insieme la stessa aria. Dove le loro sezioni sommate sono maggiori, l’aria rallenta. Inoltre l’ossigeno si diffonde nell’aria anche da sé, per diffusione.",
+        "speed": "La velocità dell’aria nella divisione z e il numero di Péclet: il tempo che l’ossigeno impiega da sé per percorrere un tubo, diviso per il tempo in cui lo percorre l’aria. Sotto 1 è più veloce da sé.",
+        "speed_numbers": "A riposo entrano circa 250 mL/s, mezzo litro in due secondi. Nella trachea sono 98 cm/s, alla fine dell’albero più economico 4,8 mm/s. Secondo la tabella di Weibel lì sono solo 0,2 mm/s: dalla divisione 16 i tubi veri quasi non si restringono più, 0,6 e alla fine 0,4 mm, e le loro sezioni danno alla fine insieme 1,2 m², contro i 2,5 cm² della trachea. In entrambi l’ossigeno è più veloce da sé dalla divisione 17. Che due alberi così diversi diano lo stesso numero è un caso: con 0,85 sarebbe la divisione 15."
+      },
+      "computed": {
+        "system": "Qui non gira alcuna equazione differenziale. Il modello scorre 24 livelli, la trachea e 23 divisioni, e ne somma le pareti e il contenuto. Dalla prima divisione in poi bastano due rapporti:",
+        "ratio": "Da una divisione alla successiva la parete di tutti i tubi diventa 2h² volte tanto, il loro contenuto 2h³ volte. Se h è la radice cubica di ½, il secondo vale esattamente 1: ogni divisione contiene la stessa aria, 13,7 mL, ma ha 1,26 volte la parete della precedente.",
+        "table": "I punti nell’immagine della velocità sono la tabella di Weibel del 1963, calcolata con lo stesso flusso. In essa ci sono 298 milioni di alveoli nelle ultime sette divisioni; Weibel arrivò allora a circa 300 milioni, i conteggi successivi a di più.",
+        "sources": "Il libro di Weibel del 1963 e i lavori di Murray e Hess non sono stati letti per questa pagina: la tabella viene da due lavori più recenti che la riportano, la legge dallo sguardo all’indietro di Weibel del 2009 e da Wikipedia.",
+        "left_out": "Tralasciati: che i rami veri si dividono in modo diseguale; che gli alveoli non pendono come acini d’uva dall’ultima estremità, ma rivestono le pareti delle ultime otto o nove divisioni; che i primi rami sono più corti che qui, tanto che la trachea e le prime 14 divisioni contengono 223 mL nel modello e 121 nella tabella di Weibel; l’inspirazione e l’espirazione; il film che tiene aperti gli alveoli; il sangue. La pagina non è un consiglio medico."
+      },
+      "sweet": {
+        "trick": "Chi divide più finemente lo stesso spazio guadagna parete senza aver bisogno di più posto. Ogni tre divisioni ci sono otto volte tante estremità e il doppio di parete, e l’aria che contengono è sempre la stessa. Anche l’albero che vi porta resta piccolo se ogni tubo è poco meno di 0,8 volte largo come il precedente: allora ogni divisione contiene solo tanta aria quanta l’ultima, ma ha più parete.",
+        "numbers": "Dopo 23 divisioni tutti i tubi dell’albero più economico contengono insieme 0,35 L, 11 volte la sola trachea. La loro parete è 442 volte più grande, 3,0 m². Il più viene dagli alveoli: 2,0 L d’aria in 480 milioni di sfere toccano 60,4 m² di parete, 783 volte quanto in una sola sfera. 783 è la radice cubica di 480 milioni."
+      },
+      "symbols": {
+        "S": "parete di tutte le sfere insieme",
+        "N": "numero di sfere",
+        "d": "diametro di una sfera",
+        "V": "aria in tutte le sfere insieme",
+        "z": "quante volte il tubo si è diviso",
+        "nz": "numero di tubi dopo z divisioni",
+        "dz": "larghezza di un tubo; d₀ è quella della trachea, 1,8 cm",
+        "h": "larghezza di un tubo rispetto al precedente",
+        "lz": "lunghezza di un tubo",
+        "P": "quanto costa un metro di tubo, come potenza",
+        "Q": "aria che passa ogni secondo",
+        "r": "raggio del tubo",
+        "a": "viscosità dell’aria, per 8/π",
+        "b": "costo dello spazio, per π",
+        "uz": "velocità dell’aria",
+        "Pe": "numero di Péclet",
+        "D": "coefficiente di diffusione dell’ossigeno nell’aria, 0,21",
+        "Sz": "parete di tutti i tubi della divisione z",
+        "Vz": "contenuto di tutti i tubi della divisione z"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lung": {
+          "cheapest": {
+            "title": "Il più economico è 0,794",
+            "setting": "L’albero con il rapporto 0,794, 23 divisioni, una sfera a ogni estremità.",
+            "reads": "Weibel, 2009: di divisione in divisione i tubi si restringevano di un fattore all’incirca costante, in media la radice cubica di ½, 0,79. Wikipedia, legge di Murray: serve la minima energia quando il flusso cresce con il cubo del raggio.",
+            "why": "Verifica dove sparisce il costo in più. A mano: la radice cubica di ½ è 0,7937. La pagina cerca il minimo per tentativi e trova lo stesso; spostate il rapporto, e lo 0 % aumenta."
+          },
+          "ends": {
+            "title": "Otto milioni di estremità",
+            "setting": "23 divisioni, una sfera a ogni estremità.",
+            "reads": "Weibel, 2009: l’albero umano ha in media 23 divisioni in due rami. La sua tabella riporta nell’ultima 8 388 608 tubi.",
+            "why": "Verifica il conteggio: raddoppiato 23 volte, 2 alla 23 = 8 388 608. Esatto."
+          },
+          "speed": {
+            "title": "L’aria diventa lenta: 8 mm/s",
+            "setting": "17 divisioni, 250 mL/s nella trachea; il valore sta sotto «Aria nell’ultimo tubo», per la tabella di Weibel.",
+            "reads": "Schmidt e altri, 2022: nella tabella di Weibel la divisione 17 ha 131 072 tubi larghi 0,0543 cm; con 250 mL/s nella trachea l’aria vi scorre a 0,80 cm/s.",
+            "why": "Verifica la sezione di tutti i tubi insieme e la tabella della pagina, che dà 8,24 mm/s, il 3,0 % in più. La colonna della fonte è arrotondata a una cifra, quindi ne è ammessa mezza unità."
+          },
+          "balls": {
+            "title": "480 milioni di sfere: 60 m²",
+            "setting": "23 divisioni, 57 alveoli a ogni estremità.",
+            "reads": "Ochs e altri, 2004: in media 480 milioni di alveoli, ciascuno in media di 4,2 milioni di µm³. Weibel, 2009: la superficie è di 130 ± 12 m².",
+            "why": "Verifica la superficie della pagina con quella fatta a mano: una sfera di 4,2 milioni di µm³ è larga 200 µm, e 480 milioni di esse hanno 60,4 m². La misura dà più del doppio. Esatto salvo arrotondamenti.",
+            "step": "Nessuna fonte calcola con sfere. Dal volume v segue il diametro d = (6v/π)^(1/3), e la parete di una sfera è π·d². Gli alveoli veri sono aperti; per loro la somma non è un limite né inferiore né superiore."
+          },
+          "wide": {
+            "title": "Con 0,85 l’albero non ci sta",
+            "setting": "Rapporto delle larghezze 0,85, 23 divisioni, una sfera a ogni estremità.",
+            "reads": "Sapoval e Filoche, 2013: il volume di un albero è la somma su tutte le divisioni, 2^p per i cubi dei fattori; i bronchi intermedi sono circa tre volte più lunghi che larghi. Florens e altri, 2011: la trachea è larga 1,8 cm e lunga 12 cm. Weibel, 2009: il polmone conteneva alla misura 4,34 L, il 60 % della sua capacità.",
+            "why": "Verifica la somma su tutti i tubi: 8,32 L, quasi il doppio del polmone alla misura. Esatto salvo arrotondamenti.",
+            "step": "La fonte prende tutti i tubi della stessa forma. Qui la trachea è più lunga di tre volte la sua larghezza; perciò sta da sola davanti alla somma, e W è il volume di un tubo largo 1,8 cm e lungo 5,4 cm."
+          },
+          "spreading": {
+            "title": "Da qui l’ossigeno è più veloce",
+            "setting": "L’albero con 0,794 dopo 17 divisioni, 250 mL/s nella trachea.",
+            "reads": "Haut e altri, 2023: Pe = l·u/D confronta la corrente con la diffusione; da una divisione alla successiva viene diviso per 2h. Wikipedia: l’ossigeno nell’aria a 25 °C ha il coefficiente di diffusione 0,21 cm²/s.",
+            "why": "Verifica insieme la velocità, la lunghezza e il passaggio dall’una all’altra: calcolato dai primi due rami, Pe dopo 17 divisioni è 0,98, appena sotto 1. Esatto salvo arrotondamenti."
+          }
+        }
+      },
+      "symbols": {
+        "lung_h": "larghezza di un tubo rispetto al precedente",
+        "lung_n": "numero di tubi",
+        "lung_u": "velocità dell’aria",
+        "lung_Q": "aria in tutti i tubi insieme",
+        "lung_d": "larghezza di un tubo",
+        "lung_S": "parete di tutti gli alveoli, presi come sfere",
+        "lung_N": "numero di alveoli",
+        "lung_v": "grandezza di un alveolo",
+        "lung_V": "contenuto di tutti i tubi",
+        "lung_V0": "contenuto della trachea",
+        "lung_W": "contenuto di un tubo largo 1,8 cm e lungo 5,4 cm",
+        "lung_z": "divisione",
+        "lung_Pe": "numero di Péclet dopo altrettante divisioni",
+        "lung_l": "lunghezza di uno dei primi due rami",
+        "lung_D": "coefficiente di diffusione dell’ossigeno nell’aria"
+      }
+    }
+  }
+}

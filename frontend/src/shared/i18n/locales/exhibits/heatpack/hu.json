@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "heatpack": {
+      "at": {
+        "pad": "Egy átlátszó folyadékkal teli műanyag párna, olyan hűvös, mint a szoba. Benne egy kis, domború fémlapocska úszik.",
+        "click": "Hajlítsa meg a lapocskát, amíg kattan: tőle kiindulva a párna néhány másodperc alatt tejfehér, merev és forró lesz. Sokáig egyformán meleg marad, aztán lassan kihűl.",
+        "recharge": "Forrásban lévő vízbe téve ismét teljesen folyékony lesz. Kivéve lehűl, 58 °C alá és egészen szobahőmérsékletig, mégis folyékony marad a következő kattanásig."
+      },
+      "view_scene": "A párna felülről, mellette a hőmérséklete az idő függvényében",
+      "view_trick": "Egy kilogramm só hőtartalma a hőmérséklete függvényében",
+      "scene": {
+        "solid": "{{n}} % szilárd",
+        "disc": "lapocska"
+      },
+      "chart": {
+        "axis_t": "Idő ({{unit}})",
+        "axis_temp": "°C"
+      },
+      "trick": {
+        "caption": "Egy kilogramm só hőtartalma a hőmérséklete függvényében, az 58 °C-os szilárd sótól számolva: lent a kristályok, fent a folyadék, szaggatottan ott, ahol túlhűtött. Köztük 58 °C-nál áll az olvadáshő lépcsője. A kattanás megtartja a hőt: 20 °C-ról vízszintesen visz át a lépcsőhöz, és ott ér oda, ahol 40 % szilárd.",
+        "axis_t": "Hőmérséklet (°C)",
+        "axis_h": "kJ/kg",
+        "solid": "szilárd",
+        "supercooled": "folyékony, 58 °C alatt túlhűtött",
+        "landed": "{{n}} % szilárd"
+      },
+      "play": {
+        "title": "Kattintás és várakozás",
+        "hint": "A „Kattintás” meghajlítja a lapocskát: a párna kikristályosodik, és az idő gyorsítva telik. A „Feltöltés” forrásban lévő vízbe teszi; utána kattintson, amikor csak akarja. Állítsa be a töltetet, a levegőt és a gyapjúburkot.",
+        "click": "Kattintás",
+        "recharge": "Feltöltés",
+        "mass": "Töltet",
+        "mass_hint": "Mennyi só van a párnában; a mérete 10 × 15 cm marad. Kétszer annyi kétszer olyan sokáig marad meleg. A jel: 150 g, mint ezen az oldalon.",
+        "air": "Levegő a párna körül",
+        "air_hint": "Milyen meleg a levegő, és milyen meleg a párna, ha elég sokáig volt benne. Minél hidegebb, annál több szilárdul meg egyszerre a kattanáskor. A jelek: 0 °C és 20 °C, mint ezen az oldalon.",
+        "wrap": "Gyapjúfilc a párna körül",
+        "wrap_hint": "Egy gyapjúfilc burok visszatartja a hőt: 5 mm a hőveszteséget 0,30-ról 0,166 W/K-re csökkenti. A jel: 5 mm.",
+        "caption": "Balra a párna felülről a lapocskájával: minél melegebb, annál narancssárgább, a kristályok fehérek. Jobbra a hőmérséklet az idő függvényében: a forrásban lévő vízből kivett folyadék, a párna a kattanás után (szaggatottan, amíg nem kattintottak) és szilárd része a jobb oldali skálán; szaggatottan 58 °C és 40 °C.",
+        "share_tile": "Szilárd a kattanáskor",
+        "plateau_tile": "58 °C-on",
+        "warm_tile": "40 °C felett",
+        "loss_tile": "Hőveszteség UA",
+        "click_tile": "Kattanáskor felszabadul",
+        "out_tile": "Leadott",
+        "recharge_tile": "Feltöltéshez",
+        "speeds": {
+          "60": "1 perc másodpercenként",
+          "300": "5 perc másodpercenként",
+          "900": "15 perc másodpercenként"
+        },
+        "status": {
+          "dud": "A lapocska kattan, de semmi sem történik: {{t}} °C-on, az olvadáspont felett a kristálycsírák rögtön újra megolvadnak.",
+          "hot": "Folyékony és {{t}} °C-os, frissen a forrásban lévő vízből. 58 °C felett semmi sem kristályosodhat ki.",
+          "supercooled": "Folyékony {{t}} °C-on, {{under}} K-nel az olvadáspont alatt: túlhűtött. Egy kattanás most egyszerre {{share}} %-ot tesz szilárddá.",
+          "plateau": "A kattanáskor {{share}} % szilárdult meg, és ennek hője 58 °C-ra emelte a párnát. Ott marad, amíg folyadék van benne: {{plateau}} percig, miközben hőt ad le a levegőnek.",
+          "cooling": "Teljesen szilárd. Most úgy hűl, mint bármely meleg test: {{t}} °C.",
+          "settled": "Szilárd, és ismét olyan meleg, mint a levegő. Feltöltéshez forrásban lévő vízbe vele."
+        }
+      },
+      "model": {
+        "intro": "A párnában nátrium-acetát-trihidrát van, egy kristályvizet tartalmazó só. 58 °C-on a saját vizében olvad meg, és ha az olvadék lehűl, folyékony marad: csíra nélkül a részecskék nem találnak bele a kristályba. A lapocskán finom repedések vannak, amelyekben apró kristályok túlélik a feltöltést; meghajlításkor kiszabadulnak (Rogerson és Cardoso, 2003), és belőlük kiindulva a párna szinte azonnal kikristályosodik.",
+        "salt": "A só adatai Kong és munkatársai (2016) adatai: az olvadáshő 264 kJ/kg 58 °C-on, a folyadék hőkapacitása 2,8 kJ/(kg·K), a kristályoké 1,9 kJ/(kg·K); a túlhűtött folyadék folyadéknak számít. A Wikipédia az olvadáshőre 264–289 kJ/kg-ot ad.",
+        "share": "A kattanáskor felszabaduló hő a párnában marad, és melegíti, a kristályokat és a folyadékot együtt. 58 °C-nál vége: melegebben a kristályok újra megolvadnának. Így pontosan annyi szilárdul meg, amennyi az egész párnát T₀-ról az olvadáspontra emeli.",
+        "share_numbers": "20 °C-ról egyszerre 40 % szilárdul meg; ennek 16,0 kJ-ja az oldal 150 g-ját 58 °C-ra melegíti. −15 °C-ról 77 % lenne, soha nem az egész. Ezért nem lesz a párna soha melegebb 58 °C-nál.",
+        "plateau": "Mostantól a párna hőt veszít a levegő felé, annál többet, minél melegebb nála (Kong és munkatársai, 1. egyenlet). Minden elveszett joule-t új kristályok pótolnak, amíg van folyadék: a hőmérséklet az olvadásponton marad, a szilárd rész, s pedig egyenletesen nő.",
+        "plateau_numbers": "Az oldal párnája 58 °C-on 11,4 W-ot veszít, és 34,6 percig tartja a hőmérsékletet, amíg a maradék 60 % is meg nem szilárdul. Kétszer annyi töltet kétszer olyan sokáig marad meleg.",
+        "newton": "Utána a szilárd párna úgy hűl, mint egy csésze kávé: a levegő hőmérsékletétől való eltérése egyenlő idők alatt ugyanakkora hányaddal csökken (Newton lehűlési törvénye). A τ időállandó a tömeggel és a hőkapacitással nő, a hőveszteséggel csökken.",
+        "newton_numbers": "Itt τ = 15,8 perc: a párna a kattanás után 44,7 percig marad 40 °C felett, és másfél óra múlva ismét olyan meleg, mint a levegő.",
+        "loss": "Mennyi hőt veszít a párna kelvinenként a levegő felett: két, 10 × 15 cm-es oldala nyugodt levegőben, h = 10 W/(m²·K) a hőáramlásra és a sugárzásra együtt, feltételezve annak alsó végén, amit a Wikipédia a levegőre ad; elé egy d vastagságú gyapjúfilc burok kerül, mint egy fal.",
+        "loss_numbers": "Burok nélkül UA = 0,30 W/K. 5 mm gyapjúfilc, 0,0623 W/(m·K), 0,166 W/K-re viszi: ekkor a párna 62,3 percig tart 58 °C-ot, és 80,6 percig marad 40 °C felett.",
+        "content": "Amit a párna a kattanástól a levegő hőmérsékletéig lead, kilogrammonként (Kong és munkatársai, 7. egyenlet), kevesebb az olvadáshőnél: a folyadék lehűléskor több hőt veszített, mint amennyit a kristályok ugyanakkora lehűléskor veszítettek volna, és ez a különbség hiányzik.",
+        "content_numbers": "20 °C-on ez 230 kJ/kg, az oldal párnájára 34,5 kJ. Aki feltöltés után már 40 °C-on kattint, 42,9 kJ-t kap: ekkor 19 % szilárdul meg egyszerre, és 46,8 percig tart 58 °C-ot.",
+        "recharge": "Forrásban lévő vízben a szilárd párna újra folyékony lesz. Ehhez kell a hő, amely a kristályokat 58 °C-ra viszi, az olvadáshő és a hő, amely a folyadékot a víz hőmérsékletére viszi.",
+        "recharge_numbers": "Az oldal 150 g-jára 20 °C-ról 100 °C-ra ez 68,1 kJ. Kivéve a folyadék τ = 23,3 perccel hűl, 17,4 perc után 58 °C alá kerül, mégis folyékony marad. Amit a víz belead, a párna visszaadja: folyadékként hűlve és a kattanás után."
+      },
+      "computed": {
+        "system": "Az egész modell egyetlen elsőrendű differenciálegyenlet egy kilogramm H hőtartalmára, az 58 °C-os szilárd sótól számolva. A levegőnek leadott hővel változik. A hőmérséklet H-ból adódik: amíg van folyadék (H > 0), az olvadáspont; utána H-val együtt csökken.",
+        "enthalpy": "A kattanáskor a hőmérséklet ugrik, a hő nem: H kezdetben a túlhűtött folyadék hője. Amíg H > 0, a jobb oldal változatlan, és H egyenes vonalban csökken; utána az egyenlet lineáris, és H exponenciálisan csökken.",
+        "solved": "Mindkét darab pontosan megoldható: egy egyenes a lépcső végéig, aztán az exponenciális függvény τ = m·c_s/UA-val. Az oldal nem számol időlépéseket, hanem az időt helyettesíti be ezekbe a megoldásokba; a böngésző ugyanezeket a képleteket számolja.",
+        "left_out": "Kimaradt: hogy a párna belül melegebb, mint a felületén (egy hőkamera legfeljebb 56,2 °C-ot mért egy nátrium-acetátos párnán); azok a másodpercek, amelyek alatt a kristályok átnőnek a párnán; a sóban lévő többletvíz, amely a hőt 58 °C alatti hőmérsékletekre osztja szét (Dannemand és Furbo, 2014); a só kiülepedése sok ciklus után; a műanyag burok és a kéz; és hogy a hőveszteség a hőmérsékletnél gyorsabban nő. −17 °C alatt a lapocska magától indítja be a párnát (Rogerson és Cardoso); a csúszkák csak −15 °C-ig mennek."
+      },
+      "sweet": {
+        "trick": "A kattanás nem termel hőt, hanem kiengedi: a túlhűtött folyadék még szinte az egész olvadáshőt hordozza. Egy csapásra egy része megszilárdul, és a hője a párnában marad. Az olvadáspontnál jobban nem melegítheti, mert melegebben a kristályok megolvadnának. Ezért áll a párna 58 °C-on, amíg a hője lassanként a levegőbe nem távozik.",
+        "numbers": "A képen a 20 °C-os folyadék a szaggatott vonalon van. A kattanás vízszintesen, ugyanakkora hővel visz át az 58 °C-os lépcsőhöz, és ott éri el, ahol 40 % szilárd. A lépcsőn túl nem lehet: az melegebb lenne 58 °C-nál."
+      },
+      "symbols": {
+        "f": "a kattanáskor egyszerre megszilárduló rész",
+        "L": "olvadáshő",
+        "cl": "a folyadék hőkapacitása, a túlhűtötté is",
+        "Tm": "olvadáspont, 58 °C",
+        "T0": "a folyadék hőmérséklete a kattanáskor",
+        "m": "a töltet tömege",
+        "s": "szilárd rész",
+        "t": "a kattanás óta eltelt idő",
+        "UA": "hőveszteség kelvinenként a levegő felett",
+        "Ta": "a levegő hőmérséklete",
+        "tp": "az 58 °C-os lépcső hossza",
+        "T": "a párna hőmérséklete",
+        "cs": "a kristályok hőkapacitása",
+        "tau": "a lehűlés időállandója",
+        "A": "a két oldal területe",
+        "h": "hőátadási tényező nyugodt levegőben",
+        "d": "a gyapjúfilc burok vastagsága",
+        "k": "a gyapjúfilc hővezetési tényezője",
+        "E": "kilogrammonként leadott hő",
+        "Q": "a feltöltéshez szükséges hő",
+        "Tb": "a forrásban lévő víz hőmérséklete, 100 °C",
+        "H": "egy kilogramm hőtartalma, az 58 °C-os szilárd sótól számolva",
+        "TH": "a H hőtartalomhoz tartozó hőmérséklet"
+      }
+    },
+    "checks": {
+      "cases": {
+        "heatpack": {
+          "melting": {
+            "title": "Soha nem melegebb 58 °C-nál",
+            "setting": "Az oldal párnája: 150 g, folyékony 20 °C-on, burok nélkül a levegőn, kattintva.",
+            "reads": "Wikipédia (német): a nátrium-acetát-trihidrát 58 °C-on lesz folyékony. Kattanáskor a párna legfeljebb az olvadási hőmérsékletig melegszik; ha ekkor folyadék marad, csak akkor kristályosodhat tovább, ha hőt vonnak el. Wikipédia (angol): a kristályok 58–58,4 °C-on olvadnak.",
+            "why": "Ellenőrzi a legmagasabb hőmérsékletet, amelyet az oldal a kattanás után mutat, másodpercenként a levegő hőmérsékletéig: pontosan 58 °C, soha nem több."
+          },
+          "share": {
+            "title": "Szilárd a kattanáskor: 40,3 %",
+            "setting": "Az oldal párnája, 20 °C-on kattintva.",
+            "reads": "Wikipédia (német): a kristályosodási hő egy része a még túlhűtött folyadékot melegíti. Kong és munkatársai: a túlhűtött folyadék hőkapacitása ugyanaz, mint a folyadéké, 2,8 kJ/(kg·K); az olvadáshő 264 kJ/kg 58 °C-on.",
+            "why": "Ellenőrzi a szilárd részt, amelyet az oldal a kattanás pillanatában mutat: 2800 J/(kg·K) · 38 K / 264 000 J/kg = 0,4030.",
+            "step": "Egyetlen forrás sem adja meg ezt a részt. A kristályok hője, f·L, a párnában marad, és az egész párnát T₀-ról T_m-re melegíti, amihez c_l·(T_m − T₀) kell; a kettőt egyenlővé téve adódik f."
+          },
+          "plateau": {
+            "title": "34,6 perc 58 °C-on",
+            "setting": "Az oldal párnája, 150 g, burok nélkül, 20 °C-on kattintva: UA = 0,3 W/K.",
+            "reads": "Kong és munkatársai: a hőveszteség az m·c·dT/dt = −UA·(T − T_a) egyenletet követi; az olvadáshő 264 kJ/kg 58 °C-on.",
+            "why": "Ellenőrzi, mikor engedi az oldal a párnát elhagyni az olvadáspontot: 0,597 · 0,15 kg · 264 000 J/kg / (0,3 W/K · 38 K) = 2073,7 s, 34,6 perc.",
+            "step": "Egyetlen forrás sem adja meg a lépcső hosszát. Amíg van folyadék, T = T_m, és az UA·(T_m − T_a) veszteséget új kristályok fedezik: m·L·ds/dt = UA·(T_m − T_a). A maradék (1 − f) részhez ez t_p időt vesz igénybe."
+          },
+          "newton": {
+            "title": "Gyapjúban, 20 perccel utána: 38,86 °C",
+            "setting": "Az oldal párnája 5 mm gyapjúfilcben, UA = 0,166 W/K; 20 perccel a lépcső vége után.",
+            "reads": "Kong és munkatársai, 1. egyenlet: m·c·dT/dt = −UA·(T − T_a). Wikipédia: egymás mögötti rétegekre 1/U = 1/h₁ + d/k + 1/h₂. A gyapjúfilc hővezetése 0,0623 W/(m·K) 313,2 K-en.",
+            "why": "Ellenőrzi az oldal által mutatott hőmérsékletet a forrás 1. egyenletével, kézzel, Runge–Kutta-módszerrel 1 s-os lépésekben megoldva: 38,86 °C. Megengedett: 10⁻⁹."
+          },
+          "content": {
+            "title": "Leadott hő: 229,8 kJ/kg",
+            "setting": "Az oldal párnája 20 °C-on, kattintva, amíg ismét olyan meleg, mint a levegő.",
+            "reads": "Kong és munkatársai: a leadott hő E = ∫UA·(T_s − T_a)·dt/m, 3. egyenlet; a véghőmérsékleten beindított túlhűtött sóra E = L − (T_m − T_end)·(c_l − c_s), 7. egyenlet, 20 °C-on 230 kJ/kg.",
+            "why": "Ellenőrzi az oldal teljes lefolyását: hőveszteségét a Simpson-szabállyal összegezve a lépcsőn és utána negyven időállandón át, a 7. egyenlettel szemben: 264 − 38 · (2,8 − 1,9) = 229,8 kJ/kg."
+          },
+          "surface": {
+            "title": "A felületen mérve: 56,2 °C",
+            "setting": "Az oldal párnája, kattintva.",
+            "reads": "Mydske és munkatársai (2025) hőkamerával 30 másodpercenként mérték melegítőpárnák felületét; a nátrium-acetátos párna átlagosan legfeljebb 50,4 °C-ot, a legforróbb pontján 56,2 °C-ot ért el.",
+            "why": "Az oldal 58 °C-át a legforróbb mért ponthoz méri: 3,2 %-kal felette, 5 % megengedett. Az oldal a párnát egyetlen hőmérséklettel, az olvadásponttal számolja; a felület hűvösebb a belsejénél, és a sóban lévő többletvíz a hőt 58 °C alatti hőmérsékletekre osztja szét (Dannemand és Furbo, 2014)."
+          }
+        }
+      },
+      "symbols": {
+        "heatpack_Tmax": "a párna legmagasabb hőmérséklete",
+        "heatpack_Tm": "olvadáspont",
+        "heatpack_f": "a kattanáskor megszilárduló rész",
+        "heatpack_L": "olvadáshő",
+        "heatpack_cl": "a folyadék hőkapacitása",
+        "heatpack_T0": "hőmérséklet a kattanáskor",
+        "heatpack_tp": "a lépcső hossza",
+        "heatpack_s": "szilárd rész",
+        "heatpack_m": "a töltet tömege",
+        "heatpack_UA": "hőveszteség kelvinenként",
+        "heatpack_Tma": "olvadáspont és a levegő hőmérséklete",
+        "heatpack_cs": "a kristályok hőkapacitása",
+        "heatpack_Tta": "a párna és a levegő hőmérséklete",
+        "heatpack_t": "idő",
+        "heatpack_U": "hőátbocsátási tényező",
+        "heatpack_A": "terület",
+        "heatpack_h": "hőátadási tényező a levegőn",
+        "heatpack_d": "a gyapjúfilc burok vastagsága",
+        "heatpack_k": "a gyapjúfilc hővezetési tényezője",
+        "heatpack_E": "kilogrammonként leadott hő",
+        "heatpack_Ts": "a só hőmérséklete",
+        "heatpack_Tend": "a levegő hőmérséklete, egyben a véghőmérséklet",
+        "heatpack_cls": "a folyadék és a kristályok hőkapacitása",
+        "heatpack_Tsurf": "a legmagasabb mért felületi hőmérséklet"
+      }
+    }
+  }
+}

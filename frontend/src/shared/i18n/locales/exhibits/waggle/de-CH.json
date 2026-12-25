@@ -1,0 +1,169 @@
+{
+  "experiments": {
+    "waggle": {
+      "at": {
+        "home": "Eine Biene hat ein gutes Blumenfeld gefunden. Zurück im dunklen Stock läuft sie auf der senkrechten Wabe ein kurzes Stück geradeaus und schwänzelt dabei mit dem Hinterleib. Dann kehrt sie im Bogen zum Anfang zurück, einmal rechts herum, einmal links herum, und läuft dieselbe Strecke wieder. Andere Bienen folgen ihr dicht auf und fliegen danach aus.",
+        "code": "Karl von Frisch hat den Tanz entziffert; 1973 erhielt er den Nobelpreis. «Oben» auf der Wabe steht für die Sonne. Liegen die Blumen 40° links der Sonne, zeigt der gerade Lauf 40° links von oben. Und je weiter weg sie sind, desto länger schwänzelt die Biene.",
+        "play": "Hier stehen die Wabe und die Karte nebeneinander. Setzen Sie Blumen auf die Karte und sehen Sie, wie die Biene dafür tanzt. Oder lesen Sie einen Tanz und suchen Sie die Blumen selbst."
+      },
+      "view_dance": "Links die Wabe mit der tanzenden Biene, rechts die Karte mit dem Stock, der Sonne und den Blumen",
+      "view_run": "Die Dauer eines Schwänzellaufs über der Entfernung der Blumen",
+      "view_turn": "Wie weit sich der Tanz für denselben Ort in einer Stunde dreht, über einen Tag im Juni und einen im September",
+      "scene": {
+        "comb": "im Stock: oben = Sonne",
+        "map": "draussen: die Karte",
+        "north": "N",
+        "east": "O",
+        "south": "S",
+        "west": "W",
+        "no_dance": "kein Tanz"
+      },
+      "chart": {
+        "axis_run": "Schwänzellauf (s)",
+        "axis_distance": "Entfernung (km)"
+      },
+      "turn": {
+        "axis_turn": "Drehung in einer Stunde (°)",
+        "axis_clock": "Uhrzeit",
+        "even": "gleichmässig: 15°",
+        "june": "21. Juni",
+        "autumn": "23. September"
+      },
+      "play": {
+        "title": "Die Wabe und die Karte",
+        "hint": "Ziehen Sie die Blumen auf der Karte, oder tippen Sie auf eine Stelle. «+1 Stunde» lässt die Sonne weiterwandern, die Blumen bleiben. Unter «Tanz lesen» kennt nur die Biene den Ort: Lesen Sie den Winkel am Ring ab, ein Strich alle 10°, und die Dauer unten links. Die Kurve sagt, wie weit das ist.",
+        "mode": "Was möchten Sie tun?",
+        "mode_set": "Blumen setzen",
+        "mode_read": "Tanz lesen",
+        "hour": "+1 Stunde",
+        "another": "Neuer Tanz",
+        "check": "Prüfen",
+        "distance_set": "Entfernung der Blumen",
+        "distance_read": "Entfernung Ihres Fähnchens",
+        "bearing_set": "Richtung der Blumen",
+        "bearing_read": "Richtung Ihres Fähnchens",
+        "bearing_hint": "Vom Stock aus, im Uhrzeigersinn: 0° ist Norden, 90° Osten, 180° Süden, 270° Westen.",
+        "clock": "Uhrzeit",
+        "clock_hint": "Die Uhr in Winterthur, im Sommer Sommerzeit. Sie bestimmt, wo die Sonne steht.",
+        "day": "Tag",
+        "sun_up": "Karte drehen, bis die Sonne oben ist",
+        "sun_up_hint": "Dann zeigen der Lauf auf der Wabe und der Weg auf der Karte in dieselbe Richtung.",
+        "patch": "Zeigen, wie stark Tänze streuen",
+        "patch_hint": "Der Fleck, in den in diesem Modell knapp die Hälfte der Tänze für diesen Ort zeigt. Beim Lesen erst nach «Prüfen».",
+        "caption_dance": "Gelb gestrichelt: links «oben», rechts die Sonne. Rosa: links der Schwänzellauf, rechts der Weg zu den Blumen. Der Winkel dazwischen ist auf beiden Seiten gleich.",
+        "caption_run": "Eine Kurve, an Bienen gemessen: So lange dauert der Schwänzellauf für Blumen in dieser Entfernung. Gestrichelt die Dauer von oben, als Band die Streuung von Tanz zu Tanz.",
+        "sun_tile": "Richtung der Sonne, von Norden aus",
+        "angle_tile": "Winkel des Laufs, rechts von oben positiv",
+        "run_tile": "Dauer eines Schwänzellaufs",
+        "turn_tile": "Drehung des Tanzes in der nächsten Stunde, nach links",
+        "stale_tile": "Mit dem Winkel von jetzt in einer Stunde daneben",
+        "aside_tile": "Streuung der Tänze am Ziel, nach jeder Seite",
+        "status": {
+          "night": "{{clock}} Uhr: Die Sonne ist unter dem Horizont, in diesem Modell tanzt jetzt keine Biene.",
+          "up": "Die Blumen liegen {{distance}} m weit, fast genau in Richtung der Sonne. Die Biene läuft fast senkrecht nach oben und schwänzelt dabei {{run}} s.",
+          "down": "Die Blumen liegen {{distance}} m weit, fast genau von der Sonne abgewandt. Die Biene läuft fast senkrecht nach unten und schwänzelt dabei {{run}} s.",
+          "right": "Die Blumen liegen {{distance}} m weit, {{angle}}° rechts der Sonne. Der Lauf der Biene zeigt {{angle}}° rechts von oben, und sie schwänzelt {{run}} s.",
+          "left": "Die Blumen liegen {{distance}} m weit, {{angle}}° links der Sonne. Der Lauf der Biene zeigt {{angle}}° links von oben, und sie schwänzelt {{run}} s.",
+          "reading": "Wo sind die Blumen? Stecken Sie Ihr Fähnchen auf die Karte und drücken Sie «Prüfen».",
+          "inside": "Gut gelesen: Ihr Fähnchen steht {{apart}} m neben den Blumen. So genau trifft in diesem Modell knapp die Hälfte der Tänze selbst.",
+          "outside": "Ihr Fähnchen steht {{apart}} m neben den Blumen: um {{aside}}° in der Richtung und um {{beyond}} m in der Entfernung daneben."
+        }
+      },
+      "model": {
+        "intro": "Ein Tanz enthält zwei Angaben, eine Richtung und eine Entfernung. Beide stecken im geraden Stück, dem Schwänzellauf. Der Rückweg im Bogen bringt die Biene nur wieder zum Anfang.",
+        "angle": "Der Winkel des Laufs von oben aus ist die Himmelsrichtung der Blumen minus die Himmelsrichtung der Sonne. Positiv heisst rechts, negativ links. Die Biene übersetzt damit eine Richtung am Himmel in eine Richtung zur Schwerkraft, denn im dunklen Stock gibt es keine Sonne zu sehen, wohl aber ein Oben.",
+        "sun": "Die Sonne muss auch draussen nicht zu sehen sein. Ein Stück blauer Himmel genügt: Sein Licht ist polarisiert, je nach Stand der Sonne in einer anderen Richtung, und das nehmen Bienen wahr.",
+        "time": "So lange dauert der Schwänzellauf, gerundet angegeben: zwei Geraden, die sich bei rund einem Kilometer treffen. Eine Sekunde heisst rund 500 m, 1.7 s ein Kilometer; danach kommen mit jeder weiteren Sekunde rund 1.5 km dazu.",
+        "measured": "Patrick Kohl und Benjamin Rutschmann haben diese Geraden 2021 an 56 Tänzen Krainer Bienen bestimmt, mit Futterplätzen in 100 m bis 1.7 km Entfernung. Darüber hinaus ist die zweite Gerade nur verlängert. Das passt zu von Frisch, der für 4.5 km etwa 4 s angab; hier sind es 4.1 s. Andere Bienen in anderem Gelände schwänzeln anders lang: Eine andere Eichung liest aus vier Sekunden nur 2.8 km statt 4.4 km.",
+        "aside": "Tänze für denselben Ort zeigen nicht alle genau gleich. Um den Winkel σ weichen sie typischerweise zur Seite ab. Am Ziel macht das umso mehr aus, je weiter es weg ist.",
+        "numbers": "Hier ist σ = 11.6°, der Wert, mit dem eine Forschungsgruppe abgelesene Tänze auf Karten einträgt. In einem Kilometer sind das 200 m nach jeder Seite, in 4.5 km über 900 m. In der Entfernung ist der Tanz genauer: Für Blumen in einem Kilometer reicht die Streuung von rund 890 bis 1190 m.",
+        "arrive": "Der Tanz bringt die anderen also in die Nähe, nicht ans Ziel. In einem Versuch mit Radar verfolgte man 47 Bienen, die einem Tanz gefolgt waren, auf ihrem Flug: zuerst ein gerades Stück ungefähr in die angezeigte Richtung, dann eine verschlungene Suche. Nur 3 fanden die Futterstelle, die nicht duftete. Bei Blumen hilft auf dem letzten Stück der Duft, der an der Tänzerin haftet. Die Bienen suchen zudem enger um das Ziel, als einzelne Läufe es anzeigen; das passt dazu, dass sie über etwa acht Läufe mitteln.",
+        "proof": "Lesen die Bienen den Tanz wirklich, oder folgen sie nur dem Duft? Darüber wurde lange gestritten. Von Frisch legte einen Stock auf die Seite und verdeckte den Himmel: Ohne oben und ohne Sonne tanzten die Bienen wirr, und die ausfliegenden suchten in allen vier Richtungen. Er stellte den Stock wieder auf, und nach wenigen Minuten flogen sie in die Richtung des Futters. Am Duft hatte sich nichts geändert.",
+        "real": "Wirkliche Bienen messen keine Meter. Sie schätzen den Weg danach, wie viel Landschaft an ihren Augen vorbeizieht. Für Blumen nahe am Stock tanzen sie nur im Kreis, bei manchen Winkeln zeigen ihre Tänze regelmässig etwas daneben, und wie lebhaft sie tanzen, verrät den anderen, wie gut das Futter ist. Nichts davon ist in diesem Modell."
+      },
+      "computed": {
+        "order": "Hier wird nichts Schritt für Schritt verfolgt, eine Differentialgleichung gibt es nicht. Aus Tag und Uhrzeit folgt der Stand der Sonne über Winterthur, mit derselben Rechnung wie beim Exponat «Die Sonnenuhr zum Hineinstehen». Davon wird die Richtung der Blumen abgezogen, und die Entfernung wird in Sekunden übersetzt. Beim Ziehen geschieht das für jedes Bild neu.",
+        "azimuth": "Die Himmelsrichtung der Sonne, von Norden über Osten gezählt. Der Stundenwinkel H wächst jede Stunde um 15°, A aber nicht: Das ist der Kern des Tricks.",
+        "spread": "Die Streuung in der Richtung ist σ = 1/√κ mit κ = 24.5, einer Zahl aus der Statistik der Richtungen. Die Streuung der Dauer steigt hier geradlinig von 0.10 s bei 100 m auf 0.19 s bei 1.7 km. Gemessen sind diese beiden Enden, die Gerade dazwischen und darüber hinaus ist unsere Annahme. Der Fleck auf der Karte reicht um je eine Streuung nach allen Seiten; darin liegen 47 % der Tänze.",
+        "left_out": "Weggelassen sind Wind, Hügel und Umwege, die Streuung von Lauf zu Lauf innerhalb eines Tanzes, der Rundtanz und alles, was die Bienen über ihre Gegend schon wissen. Die Länge des Laufs auf dem Bild hat keinen Massstab, seine Dauer stimmt."
+      },
+      "sweet": {
+        "up": "Die Biene sagt es mit einem Winkel und einer Dauer: So weit neben der Sonne, so lange fliegen. Der Trick ist, dass sie die Sonne durch «oben» ersetzt. Drehen Sie die Karte, bis die Sonne oben ist, und beide Bilder zeigen dasselbe.",
+        "turn": "Nur bleibt die Sonne nicht stehen. Die Blumen schon, und deshalb dreht sich der Tanz für sie im Lauf des Tages, um denselben Winkel wie die Sonne, aber andersherum. Und das nicht gleichmässig.",
+        "caption": "So weit dreht sich der Tanz für denselben Ort in einer Stunde nach links, aufgetragen bei der Mitte der Stunde. Gestrichelt: 15°, als liefe die Sonne gleichmässig um den Horizont.",
+        "speed": "Am 21. Juni sind es in Winterthur am frühen Morgen etwa 10° in der Stunde, um die Mittagszeit 33°. Die Sonne steht dann hoch, und ein kurzes Stück Bahn überstreicht viele Himmelsrichtungen. Wer von 13 bis 14 Uhr am alten Winkel festhielte, läge bei Blumen in einem Kilometer Entfernung 570 m daneben. Im September sind es höchstens 20°.",
+        "clock": "Bienen gleichen das aus. Sie kennen den Lauf der Sonne und haben eine innere Uhr: Wer lange im Stock weitertanzt, dreht den Tanz mit."
+      },
+      "symbols": {
+        "alpha": "Winkel des Schwänzellaufs von oben aus, rechts positiv, in Grad",
+        "beta": "Himmelsrichtung der Blumen vom Stock aus, in Grad",
+        "A": "Himmelsrichtung der Sonne, das Azimut, in Grad",
+        "t": "Dauer eines Schwänzellaufs, in Sekunden",
+        "d": "Entfernung der Blumen, in Kilometern",
+        "s": "Abstand zur Seite am Ziel, in Metern",
+        "D": "Entfernung der Blumen, in Metern",
+        "sigma": "typische Abweichung der Tänze in der Richtung, 11.6°",
+        "H": "Stundenwinkel der Sonne, 15° je Stunde ab dem wahren Mittag",
+        "delta": "Deklination der Sonne, ihr Winkel über dem Himmelsäquator, in Grad",
+        "phi": "geografische Breite, in Winterthur 47.5°"
+      }
+    },
+    "checks": {
+      "cases": {
+        "waggle": {
+          "left": {
+            "title": "40° links der Sonne",
+            "setting": "Blumen in 1000 m, Richtung 50°; 21. Juni, 9:00 Uhr. Die Sonne steht bei 90°.",
+            "reads": "Von Frisch 1973: Liegt das Ziel 40° links der Sonne, dreht die Tänzerin den geraden Lauf 40° nach links aus der Senkrechten.",
+            "why": "Prüft die Übersetzung von der Sonne auf «oben» und das Vorzeichen: links bleibt links. Die Sonne steht um neun bei 89.9°; erlaubt ist ein halbes Grad."
+          },
+          "west": {
+            "title": "Mittags für Futter im Westen",
+            "setting": "Blumen in 1000 m, Richtung 270°; 21. Juni, 13:27 Uhr. Die Sonne steht im Süden, bei 180°.",
+            "reads": "Schürch und Couvillon 2013: Futter westlich vom Stock, die Sonne im Süden, also 90° rechts der Sonne. Die Biene tanzt ebenfalls bei 90°.",
+            "why": "Prüft die andere Seite und den Stand der Sonne zugleich. Der wahre Mittag ist in Winterthur an diesem Tag um 13:27 Uhr Sommerzeit."
+          },
+          "run": {
+            "title": "Blumen in 1.7 km",
+            "setting": "Blumen in 1700 m, Richtung 165°; 21. Juni, 11:00 Uhr.",
+            "reads": "Kohl und Rutschmann 2021: Bei 1.7 km dauerte der Schwänzellauf im Mittel 2.20 s, mit einer Streuung von 0.19 s.",
+            "why": "Prüft die Gerade am äussersten gemessenen Punkt. Sie wurde an diese Messung angepasst, das ist also keine Vorhersage. Erlaubt ist die Streuung selbst, 8.6 %."
+          },
+          "far": {
+            "title": "Weit über die Messung hinaus",
+            "setting": "Blumen in 4500 m, Richtung 165°; 21. Juni, 11:00 Uhr.",
+            "reads": "Von Frisch 1973: Für Entfernungen von 200 bis 4500 m steigt die Dauer des Schwänzelns von etwa 0.5 auf etwa 4 Sekunden.",
+            "why": "Prüft die verlängerte Gerade an einer Messung, an die sie nicht angepasst wurde. Die Quelle nennt ganze Sekunden; erlaubt ist eine halbe, 12.5 %."
+          },
+          "noon": {
+            "title": "Der schnelle Mittag",
+            "setting": "Blumen in 1000 m im Süden; 21. Juni, 13:00 Uhr. Gezählt ist die Drehung bis 14:00 Uhr.",
+            "reads": "Das U.S. Naval Observatory gibt die Formel für die Himmelsrichtung der Sonne. Von Frisch 1973: Der Tanz dreht sich um denselben Winkel wie die Sonne, aber andersherum.",
+            "step": "Um den wahren Mittag ist H klein. Dann ändert sich A um cos δ/sin(φ − δ) mal so viel wie H, und H wächst um 15° in der Stunde. Mit φ = 47.5° und δ = 23.44° sind das 33.8°.",
+            "why": "Prüft, wie schnell sich der Tanz dreht. Über eine ganze Stunde sind es 33.2°, etwas weniger als im Augenblick des Mittags; erlaubt sind 3 %."
+          },
+          "aside": {
+            "title": "Zweihundert Meter daneben",
+            "setting": "Blumen in 1000 m, Richtung 165°; 21. Juni, 11:00 Uhr.",
+            "reads": "Ohlinger und andere 2025: Die Richtung eines Tanzes wird als von-Mises-Verteilung mit κ = 24.5 gerechnet, weil Tänze ungenau sind.",
+            "step": "Für eine so schmale Verteilung ist die Standardabweichung 1/√κ = 0.202, im Bogenmass, also 11.6°. Zwei Orte in der Entfernung D, um σ gegeneinander gedreht, liegen 2D·sin(σ/2) auseinander.",
+            "why": "Prüft die Streuung zur Seite. In einem Kilometer sind es 202 m."
+          }
+        }
+      },
+      "symbols": {
+        "waggle_alpha": "Winkel des Schwänzellaufs von oben aus, rechts positiv",
+        "waggle_beta": "Himmelsrichtung der Blumen",
+        "waggle_A": "Himmelsrichtung der Sonne",
+        "waggle_t": "Dauer eines Schwänzellaufs",
+        "waggle_da": "Drehung des Tanzes in einer Stunde, links negativ",
+        "waggle_delta": "Deklination der Sonne, am 21. Juni 23.44°",
+        "waggle_phi": "geografische Breite, 47.5°",
+        "waggle_s": "Abstand zur Seite am Ziel",
+        "waggle_D": "Entfernung der Blumen, 1000 m",
+        "waggle_sigma": "Standardabweichung der Richtung",
+        "waggle_kappa": "Mass für die Schärfe der Richtung, 24.5; je grösser, desto enger"
+      }
+    }
+  }
+}

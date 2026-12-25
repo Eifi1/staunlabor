@@ -1,0 +1,214 @@
+{
+  "experiments": {
+    "hamming": {
+      "at": {
+        "circles": "En un tablero hay tres círculos que se solapan y, dentro, siete fichas con 0 o 1. Cuatro son el mensaje; las otras tres, bits de control: cada una hace que su círculo contenga un número par de unos.",
+        "flip": "Alguien da la vuelta a una ficha mientras usted no mira, como una línea que cambia un bit. Los círculos que ahora son impares señalan la ficha, y se vuelve a girar. Con dos fichas giradas, los círculos engañan.",
+        "history": "En los Bell Labs, a Richard Hamming le irritaban los ordenadores de relés que, de noche y los fines de semana, abandonaban su trabajo a cada error detectado. En 1950 publicó un código que encuentra el error por sí mismo."
+      },
+      "view_venn": "Los siete bits en los tres círculos de control",
+      "view_word": "La palabra, enviada, recibida y corregida",
+      "view_trick": "Qué posición está en qué círculo, como tabla",
+      "view_line": "El texto, enviado, recibido sin protección y con Hamming",
+      "view_chart": "La probabilidad de que cuatro bits lleguen bien, frente al ruido",
+      "bit": "Bit en la posición {{position}} ({{role}}): {{bit}}",
+      "venn": {
+        "even": "Círculo {{check}}: par",
+        "odd": "Círculo {{check}}: impar",
+        "extra": "los ocho: {{parity}}",
+        "even_short": "par",
+        "odd_short": "impar"
+      },
+      "word": {
+        "sent": "enviada",
+        "received": "recibida",
+        "mended": "corregida",
+        "names": "Número de control {{binary}} → posición {{position}}",
+        "none": "Número de control 000: ninguna posición",
+        "refused": "Número de control {{binary}}, los ocho pares: descartada",
+        "message": "Mensaje {{bits}} {{mark}}",
+        "no_message": "ningún mensaje",
+        "caption": "La palabra como fila, sobre cada columna su posición en decimal y en binario: tal como se envió, tal como se recibió (cambiado: borde rojo) y tal como se corrigió (el anillo: la posición que se vuelve a cambiar). Debajo, el número de control y el mensaje leído en las posiciones 3, 5, 6 y 7."
+      },
+      "play": {
+        "title": "Enviar, cambiar, corregir",
+        "hint": "Toque un bit y cambiará, como si la línea lo hubiera alterado. Los círculos que se vuelven impares dan la posición, y el receptor lo vuelve a cambiar. Pruebe con dos.",
+        "unflip": "Deshacer",
+        "caption": "Los tres círculos de control con las siete posiciones: los bits de control 1, 2 y 4 (sombreados), cada uno solo en su círculo, y el mensaje d₁ a d₄ en las posiciones 3, 5, 6 y 7, donde los círculos se solapan. Borde rojo: un bit cambiado; discontinuo: un círculo impar; el anillo: la posición que el receptor vuelve a cambiar.",
+        "message": "Mensaje (d₁ d₂ d₃ d₄)",
+        "message_bit": "Bit del mensaje d{{i}}: {{bit}}",
+        "message_hint": "Toque un bit del mensaje para cambiarlo. Wikipedia calcula con 1011, Hamming con 1100.",
+        "extra": "Enviar un octavo bit",
+        "extra_hint": "Hace pares los ocho. Dos bits cambiados se detectan entonces, pero no se corrigen.",
+        "status": {
+          "clean": "Todos los círculos pares: el mensaje llega tal como se envió. Toque un bit para cambiarlo.",
+          "mended": "Los círculos impares dan {{binary}}, es decir, la posición {{position}}: el receptor la vuelve a cambiar y el mensaje vuelve a ser correcto.",
+          "mended_extra": "Todos los círculos pares, pero los ocho juntos impares: cambió el propio octavo bit. El mensaje es correcto.",
+          "unseen": "Cambiados: {{flips}}. Aun así todos los círculos son pares: el error pasa desapercibido y el mensaje llega mal.",
+          "wrong": "Cambiados: {{flips}}. Los círculos dan {{binary}}, es decir, la posición {{position}}: el receptor cambia esa, y después hay {{wrong}} bits erróneos.",
+          "refused": "Cambiados: {{flips}}. Los círculos dan {{binary}}, pero los ocho juntos son pares: un número par de errores, al menos dos. El receptor no corrige nada y descarta el bloque."
+        },
+        "flips_tile": "Bits cambiados",
+        "syndrome_tile": "Número de control",
+        "syndrome_note": "binario {{binary}}",
+        "wrong_tile": "Erróneos tras corregir",
+        "rate_tile": "Parte de mensaje"
+      },
+      "line": {
+        "title": "Un texto por una línea ruidosa",
+        "hint": "Escriba un texto. Cruza dos veces la misma línea: sin protección y en bloques de Hamming. Más ruido cambia más bits; «Nuevo ruido» vuelve a sortear los números aleatorios.",
+        "again": "Nuevo ruido",
+        "sample": "¡Hola! Un error que se delata solo.",
+        "text": "Texto",
+        "text_hint": "Se envía en UTF-8, cada byte como dos bloques de cuatro bits; como máximo {{most}} bytes.",
+        "noise": "Ruido: bits cambiados",
+        "noise_hint": "Con qué frecuencia la línea cambia un bit, cada uno por separado. MacKay calcula con un 10 %.",
+        "rows": {
+          "sent": "enviado",
+          "bare": "sin protección",
+          "coded": "con Hamming"
+        },
+        "caption": "El texto, un carácter por casilla: tal como se envió, tal como llega sin protección y tal como llega con Hamming (7, 4), corregido. Fondo rojo: un carácter con bytes erróneos; «�»: bytes que no forman ningún carácter; «·»: un carácter de control.",
+        "status": "Sin protección llegan mal {{bare}} de {{n}} caracteres; con Hamming, {{coded}}, y el receptor ha corregido {{mended}} bloques.",
+        "status_empty": "Escriba un texto para enviarlo.",
+        "bare_flips_tile": "Cambiados sin protección",
+        "coded_flips_tile": "Cambiados con Hamming",
+        "of_bits": "de {{bits}} bits",
+        "bare_block_tile": "4 bits correctos",
+        "coded_block_tile": "Bloque (7, 4) correcto"
+      },
+      "chart": {
+        "caption": "La probabilidad de que los cuatro bits de un bloque del mensaje lleguen bien, frente al ruido hasta el 20 %: sin protección, en bloques de Hamming de siete bits y, con el octavo bit, bien o al menos detectados como erróneos (discontinua). La línea vertical: el ruido elegido.",
+        "bare": "sin protección",
+        "coded": "Hamming (7, 4)",
+        "extra": "(8, 4): bien o detectado",
+        "axis_noise": "Ruido en %",
+        "axis_right": "bien en %"
+      },
+      "trick": {
+        "check": "Círculo {{check}}",
+        "odd": "Círculo {{check}}: impar",
+        "named": "Posición {{position}} = {{binary}}: justo sus círculos se vuelven impares",
+        "none": "Cambie arriba un bit: su columna muestra qué círculos se vuelven impares.",
+        "caption": "Una columna por posición, una fila por círculo, el círculo 4 arriba: 1 donde el círculo contiene la posición. Leída desde arriba, cada columna es el número de su posición en binario; no hay dos iguales y ninguna es 000. Enmarcada: la posición que da el número de control de arriba."
+      },
+      "sweet": {
+        "trick": "El truco: cada posición está en una combinación distinta de círculos, justo en los de los unos de su número escrito en binario. Si cambia un bit, se vuelven impares exactamente sus círculos, y leídos del círculo 4 al círculo 1 escriben su número. Siete posiciones y «nada cambiado» son ocho respuestas, y tres comprobaciones de sí o no dan exactamente ocho.",
+        "numbers": "La posición 5 es 101: los círculos 4 y 1 se vuelven impares, el círculo 2 sigue par. La posición 7 = 111 está en los tres; la posición 2 = 010, solo en el círculo 2."
+      },
+      "model": {
+        "intro": "Un bit es 0 o 1. Una línea, un disco o un chip de memoria cambia uno de vez en cuando. Para notarlo, el emisor añade bits que solo repiten lo que dicen los demás.",
+        "parity": "Un único bit de control, la paridad, hace par el número de unos. Un bit cambiado lo vuelve impar y se nota; cuál fue, no lo dice. Dos bits cambiados se anulan y pasan desapercibidos.",
+        "checks_intro": "Hamming puso tres comprobaciones así sobre grupos que se solapan, de modo que cada una de las siete posiciones está en una combinación distinta de ellas:",
+        "checks": "En las posiciones 1, 2 y 4 van los bits de control; en 3, 5, 6 y 7, el mensaje. La comprobación de la posición c hace par toda posición cuyo número en binario tiene el bit de c: 1 toma 1, 3, 5, 7; 2 toma 2, 3, 6, 7; 4 toma 4, 5, 6, 7.",
+        "checks_numbers": "Así, el mensaje 1011 viaja como 0110011, y el símbolo 12 de Hamming, 1100, como 0111100. Cuatro bits llevan 16 mensajes; de las 2⁷ = 128 palabras de siete bits se envían 16, y 112 no significan nada.",
+        "syndrome": "El receptor vuelve a contar cada círculo: su comprobación da 1 donde es impar. Escritas de derecha a izquierda, las tres forman un número binario, el número de control: la posición del bit cambiado, cero si no cambió ninguno.",
+        "syndrome_numbers": "El propio ejemplo de Hamming: el símbolo 12, 0111100, con el 1 de la posición 5 cambiado a 0. Los círculos 1 y 4 se vuelven impares, el 2 sigue par: 101, cinco. Cada posición está en los círculos de los unos de su número, así que un solo bit cambiado vuelve impares justo esos.",
+        "bound": "k comprobaciones dan 2ᵏ respuestas; deben poder nombrar cada una de las m + k posiciones y «ninguna». Por eso cuatro bits de mensaje necesitan tres bits de control (8 ≥ 8), y siete bits llevan cuatro: cuatro séptimos de la línea, el 57,1 %, son mensaje.",
+        "bound_numbers": "Once bits de mensaje necesitan cuatro bits de control, el código (15, 11); 26 bits, cinco, el código (31, 26): cuanto más largo el bloque, menor el coste, pero más fácil que cambien dos bits en él.",
+        "two": "Si cambian dos bits, en las posiciones i y j, el número de control es i ⊕ j (bit a bit, sin acarreo), una tercera posición, que el receptor cambia ahora: la palabra llega con tres bits erróneos, y así con los 21 pares. De las 35 maneras de cambiar tres bits, 7 dejan pares todos los círculos y pasan desapercibidas; de los 127 patrones de uno a siete bits cambiados, 15.",
+        "extra": "El octavo bit de Hamming hace pares los ocho. Un bit cambiado vuelve impar el conjunto, y el número de control lo nombra (cero: el propio octavo). Dos bits cambiados dejan par el conjunto, pero el número de control distinto de cero: el receptor sabe que hay bits erróneos y no corrige ninguno.",
+        "extra_numbers": "Así se detectan los 28 pares de los ocho bits, sin corregir ninguno. A cambio, cuatro bits ocupan ahora ocho, media línea.",
+        "chance": "En una línea que cambia cada bit con la probabilidad p, independientemente de los demás, un bloque de siete bits llega bien si no cambia ninguno o cambia uno; cuatro bits sin protección, solo si no cambia ninguno.",
+        "chance_numbers": "Con un 2 %, como en la página, cuatro bits sin protección llegan bien 92,2 veces de cada cien, los siete de Hamming 99,2. Con el 10 % de MacKay son 65,6 frente a 85,0, y el 6,69 % de los bits del mensaje llega mal (MacKay: «about 7%»). Con cualquier ruido por debajo de la mitad, los siete salen mejor que los cuatro.",
+        "cousins_intro": "Los números que la gente teclea llevan una comprobación del mismo tipo, que encuentra un error pero no dónde está, como un único bit de paridad.",
+        "isbn": "Los trece dígitos de un ISBN-13, ponderados alternativamente con 1 y 3, suman un múltiplo de diez.",
+        "isbn_numbers": "Para 978-0-306-40615-? la suma ponderada es {{sum}} y el dígito de control {{digit}}. Todo dígito erróneo aislado se nota, pero intercambiar el 6 y el 1 no: 978-0-306-40165 también tiene el dígito de control {{swapped}}.",
+        "iban": "Un IBAN, con sus cuatro primeros caracteres pasados al final y cada letra escrita como 10 a 35 (A = 10), es un número largo que deja 1 al dividirlo por 97.",
+        "iban_numbers": "El GB82 WEST 1234 5698 7654 32 de Wikipedia deja {{iban}}; con sus dos últimos dígitos intercambiados, {{swapped}}: detectado. Dónde está el error, la comprobación no lo dice."
+      },
+      "computed": {
+        "system": "Aquí no se integra nada: la página guarda bits y los cuenta. El receptor cuenta cada círculo con números enteros; las probabilidades recorren cada uno de los 2⁷ = 128 patrones de bits cambiados (2⁸ = 256 con el octavo), cada uno con su probabilidad:",
+        "sum": "La probabilidad de un resultado (bien, descartado o mal) es la suma sobre los patrones tras los que el receptor lo entrega. El código es lineal: lo que el receptor hace con un patrón no depende del mensaje.",
+        "line": "La línea: Mulberry32 saca un número entre 0 y 1 para cada bit enviado, y el bit cambia donde es menor que p. Ambos envíos toman sus bits de los mismos sorteos; el texto va en UTF-8, cada byte como dos bloques de cuatro bits.",
+        "left_out": "Se dejan fuera los errores que llegan en ráfagas, los bits que se pierden en vez de cambiar, los códigos que corrigen dos o más errores y un receptor que vuelve a pedir el bloque."
+      },
+      "symbols": {
+        "c": "bit de control (paridad)",
+        "di": "bit i del mensaje",
+        "xor": "o exclusivo: 1 ⊕ 1 = 0",
+        "pc": "bit de control en la posición c = 1, 2, 4",
+        "d14": "los cuatro bits del mensaje, en las posiciones 3, 5, 6, 7",
+        "ri": "bit recibido en la posición i",
+        "zc": "comprobación c: 1 donde su círculo es impar",
+        "s": "número de control: la posición del bit cambiado",
+        "and": "y bit a bit",
+        "k": "número de bits de control",
+        "m": "número de bits del mensaje",
+        "p8": "octavo bit: la paridad de los siete",
+        "p": "probabilidad de que la línea cambie un bit",
+        "P": "probabilidad de que un bloque de siete bits llegue bien",
+        "P0": "probabilidad de que cuatro bits sin protección lleguen bien",
+        "r": "número de bits cambiados en el bloque",
+        "binom": "maneras de elegir r de 7 bits",
+        "xi": "dígito i del ISBN",
+        "mod": "resto de la división",
+        "N": "el IBAN reordenado como número",
+        "A": "los patrones tras los que se da un resultado",
+        "e": "un patrón de bits cambiados",
+        "w": "número de bits cambiados en el patrón",
+        "n": "bits por bloque: 7 u 8"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hamming": {
+          "hamming_1950": {
+            "title": "El ejemplo de Hamming: posición 5",
+            "setting": "Mensaje 1100 (el símbolo 12 de Hamming), posición 5 cambiada.",
+            "reads": "Hamming toma el símbolo 0 1 1 1 1 0 0, de valor decimal 12, y cambia el 1 de la quinta posición a 0. Sus tres comprobaciones sobre 1, 3, 5, 7; 2, 3, 6, 7 y 4, 5, 6, 7, escritas de derecha a izquierda, dan 101, el número 5: el error está en la quinta posición.",
+            "why": "Comprueba cómo forma la página el número de control. A mano: la comprobación 1 falla, la 2 se cumple, la 3 falla: 101 = 5."
+          },
+          "tables": {
+            "title": "Las tablas de Hamming: 16 de 16 símbolos",
+            "setting": "Mensaje 1011, con el octavo bit.",
+            "reads": "La tabla III de Hamming escribe los dieciséis símbolos de siete posiciones; la tabla IV, la octava columna, que hace pares los ocho. Wikipedia envía 1011 como 0110011.",
+            "why": "Comprueba cómo empaqueta la página un mensaje: cada uno de los 16 símbolos tiene los ocho bits como en las tablas de Hamming."
+          },
+          "two_flips": {
+            "title": "Dos errores: tres bits erróneos",
+            "setting": "Mensaje 1011, posiciones 4 y 5 cambiadas.",
+            "reads": "Con el mejor decodificador, cualquier patrón de dos bits cambiados lleva a una palabra con tres errores (MacKay). Wikipedia cambia los bits 4 y 5: solo un círculo se vuelve impar, y los errores no se pueden reparar.",
+            "why": "Comprueba qué hace el receptor de la página con dos errores: para los 21 pares de las siete posiciones, la palabra llega con tres bits erróneos."
+          },
+          "eighth_bit": {
+            "title": "Con el octavo bit: 28 de 28 pares detectados",
+            "setting": "Mensaje 1011 con el octavo bit, posiciones 4 y 5 cambiadas.",
+            "reads": "Hamming añade una posición que hace pares todas las anteriores. Con dos errores, esta última comprobación se cumple y el número de control indica algún error. Wikipedia: un error simple se detecta y se corrige; uno doble, solo se detecta.",
+            "why": "Comprueba que el receptor de la página detecta cada uno de los 28 pares de las ocho posiciones y no corrige ninguno."
+          },
+          "block_error": {
+            "title": "El error de bloque de MacKay con un 10 %: 0,150",
+            "setting": "Ruido del 10 %.",
+            "reads": "Hay error de bloque siempre que el ruido cambia más de un bit de un bloque de siete; su probabilidad es la suma de las probabilidades de 2, 3, 4, 5, 6 o 7 errores en el bloque (MacKay).",
+            "why": "Comprueba las probabilidades de la página. A mano: 1 − 0,9⁷ − 7 · 0,1 · 0,9⁶ = 0,1497; la página cuenta para ello los 128 patrones uno a uno."
+          },
+          "seven_percent": {
+            "title": "El «about 7%» de MacKay: 6,69 %",
+            "setting": "Ruido del 10 %.",
+            "reads": "MacKay envía 10 000 bits con Hamming (7, 4) por una línea que cambia el 10 % de ellos: alrededor del 7 % de los bits decodificados son erróneos.",
+            "why": "Comprueba la parte de bits erróneos del mensaje que la página calcula a partir de todos los patrones: 6,69 %. La cifra de MacKay está medida sobre una imagen y redondeada; se admite medio punto porcentual."
+          }
+        }
+      },
+      "symbols": {
+        "hamming_zc": "comprobación c: 1 donde su círculo es impar",
+        "hamming_ri": "bit recibido en la posición i",
+        "hamming_s": "número de control",
+        "hamming_x": "la palabra enviada, posiciones 1 a 8",
+        "hamming_pc": "bit de control en la posición c",
+        "hamming_di": "bit i del mensaje",
+        "hamming_p8": "octavo bit: la paridad de los siete",
+        "hamming_ij": "las dos posiciones cambiadas",
+        "hamming_xhat": "la palabra tras corregir",
+        "hamming_ei": "la palabra con un único 1, en la posición i",
+        "hamming_pB": "probabilidad de un error de bloque",
+        "hamming_f": "probabilidad de que la línea cambie un bit",
+        "hamming_r": "número de bits cambiados en el bloque",
+        "hamming_pb": "probabilidad de que un bit del mensaje llegue mal",
+        "hamming_e": "un patrón de bits cambiados",
+        "hamming_wd": "bits erróneos del mensaje tras corregir e"
+      }
+    }
+  }
+}

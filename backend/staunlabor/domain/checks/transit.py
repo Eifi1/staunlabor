@@ -11,7 +11,7 @@ Mayor and Queloz's paper of 1995 stands behind a paywall and was not read; its 5
 quoted from the Nobel Committee's background paper.
 
 There is no time loop: the page draws the browser port (``simulate/transit.ts``), held to
-this engine by ``engine-cases.json``. The expected values are the sources' numbers worked by
+this engine by ``simulate/cases``. The expected values are the sources' numbers worked by
 hand, never the engine's functions.
 """
 

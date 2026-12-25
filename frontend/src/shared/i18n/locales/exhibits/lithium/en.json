@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "lithium": {
+      "at": {
+        "charge": "In a phone's battery, two materials made of fine layers lie side by side: cobalt oxide and graphite. Both have room for lithium between their layers. With the phone on its charger, lithium moves from the one into the other.",
+        "use": "With the phone in use, it moves back. For every lithium ion that crosses inside, an electron runs through the wire outside: that is the current the phone lives on.",
+        "slow": "Charging is quick at first and slower and slower towards the end. Here you let such a cell charge and run down again, ten minutes in every second."
+      },
+      "view_scene": "The cell cut open: layers of cobalt oxide on the left, of graphite on the right, lithium ions between them, and above them the wire with the electrons",
+      "view_chart": "Voltage and current over the whole charge or use",
+      "view_trick": "How much lithium still takes part after up to a thousand rounds, for three different losses",
+      "scene": {
+        "cobalt": "Cobalt oxide",
+        "electrolyte": "Electrolyte",
+        "graphite": "Graphite",
+        "charge": "Charger",
+        "use": "Phone"
+      },
+      "chart": {
+        "volts": "Voltage (V)",
+        "amps": "Current (A)",
+        "limit": "Limit {{v}} V",
+        "time": "Time ({{unit}})",
+        "caption": "Above the voltage, below the current; the upright line is the present moment. On charging the current stays the same until the voltage is at its limit, then it falls. Dashed upright: 80 % is reached."
+      },
+      "trick": {
+        "lost": "{{n}} in {{all}} each round",
+        "rounds": "Rounds of charging and use",
+        "caption": "How much of the travelling lithium still takes part if the same share stays away each round. In this model, what the battery holds falls with it."
+      },
+      "play": {
+        "title": "Across and back",
+        "hint": "Let the battery charge and then run down. At the end the run button sends the lithium back again. Change the current or the resistance, and it goes on from the present level.",
+        "mode": "The battery is",
+        "modes": {
+          "charge": "charged",
+          "use": "used"
+        },
+        "current": "Current",
+        "current_hint": "On charging, the most the charger gives; in use, what the phone draws. The cell holds 4 ampere-hours: on paper, 4 A fill it in an hour.",
+        "resistance": "Resistance of the cell",
+        "resistance_hint": "All that holds the current back in the cell, as one number. The mark, 50 mΩ, is assumed. The resistance rises with age.",
+        "caption": "Dots with a plus: lithium ions. Dots with a minus on the wire: electrons. Twenty ions stand for all that travel; the others stay in the cobalt oxide.",
+        "level_tile": "Level",
+        "lithium_tile": "Lithium moved across",
+        "ions_tile": "Ions per second",
+        "volts_tile": "Voltage outside",
+        "rest_tile": "Voltage at rest",
+        "eighty_tile": "80 % after",
+        "eighty_use": "on charging only",
+        "eighty_above": "already above",
+        "end_tile": "Ends after",
+        "stored_tile": "Energy at its fullest",
+        "status": {
+          "steady": "The charger pushes {{i}} A into the cell, and the lithium moves into the graphite. After {{limit}} min the voltage is at its limit.",
+          "held": "The voltage is at its limit of {{max}} V. The fuller the cell, the less current still flows: done after {{end}} min.",
+          "full": "Charged: {{level}} %. The run button sends the lithium back.",
+          "use": "The lithium moves back into the cobalt oxide and drives {{i}} A through the phone. It is over after {{end}} min.",
+          "empty": "Empty: all the lithium that can travel is back in the cobalt oxide. The run button charges again.",
+          "low": "The phone switches off although {{level}} % is still there: at {{i}} A and this resistance the voltage falls below {{low}} V."
+        }
+      },
+      "model": {
+        "intro": "On charging, lithium moves. In the cell shown, about a gram of it goes as ions from the cobalt oxide into the graphite, and the charger takes just as many electrons round the outside. It would not go by itself: the lithium is less well off in the graphite. That is why in use it returns of its own accord and gives the energy back. The two layered materials stay, in essence, what they are.",
+        "history": "In 1980 John Goodenough showed that cobalt oxide with lithium in it can give as much as four volts. In 1985 Akira Yoshino built the first commercially viable lithium-ion battery on it, with a carbon on the other side in place of reactive lithium metal. Together with Stanley Whittingham they received the Nobel Prize in Chemistry in 2019.",
+        "shelves": "Charging, read from left to right: the cobalt oxide gives up half of its lithium as ions and electrons. In the graphite, one ion with one electron finds room among six carbon atoms. In use, both run backwards.",
+        "shelves_note": "In the electrolyte, the liquid between, only the ions get along; in the wire, only the electrons. Because the lithium rocks to and fro between the two sides, such batteries are also called rocking-chair batteries.",
+        "faraday": "To each electron in the wire belongs a lithium ion in the battery. So the charge says how much lithium goes across.",
+        "faraday_numbers": "For the 4 ampere-hours of the cell shown, 14,400 coulombs, that is 1.04 g of lithium or 9.0 · 10²² ions. At 4 A, 2.5 · 10¹⁹ ions change sides every second.",
+        "gram": "How much a gram of a material can take in depends on how many grams of it go with one mole of lithium. The 3.6 turns coulombs into milliampere-hours.",
+        "gram_numbers": "Graphite needs six carbon atoms for an ion, 72.1 g/mol: 372 mAh a gram. Cobalt oxide, at 97.87 g/mol, would give 274 mAh a gram, but in practice only about half its lithium comes out; at higher voltage its structure suffers. So the cell needs 29 g of cobalt oxide and 13 g of graphite to let one gram of lithium rock.",
+        "volts": "At rest, the voltage is the difference between the two sides. When a current flows, the resistance joins in: on charging it adds, in use it takes away.",
+        "volts_numbers": "In this model the voltage at rest rises from 3.27 V empty to 4.10 V full. Full, the cell gives at most 15.1 Wh. Reckoned on the two materials alone, that would be 361 Wh a kilogram; whole cells, with case, foils and electrolyte, come to 160 to 300.",
+        "charger": "The charger gives its current until the voltage is at the limit. From then on it holds the voltage, and only as much flows as the rest of the difference drives through the resistance.",
+        "charger_numbers": "With 4 A and 50 mΩ the cell goes from 10 to 80 % in 42 minutes. The rest takes another 50. Twice the current does not halve the time: with 8 A it is 25 minutes to 80 % and 65 to the end. With twice the resistance the voltage is at its limit after only 15 minutes, and it takes 130 minutes."
+      },
+      "computed": {
+        "cell": "What is computed is a cell of 4 ampere-hours with cobalt oxide and graphite. Its size, its resistance, how full the places are at either end and the 3 V at which the phone switches off are assumed. The voltage limit of 4.1 V belongs to the cell the curves come from; many cells go to 4.2 V.",
+        "level": "The level rises or falls with the current. With it the places in the cobalt oxide empty from 95 to 45 %, and those in the graphite fill from 2 to 87 %.",
+        "fits": "The two voltages U₊ and U₋ are curves fitted to measurements. They come from John Newman's program Dualfoil and stand in the parameter set “Marquis2019” of the open program PyBaMM.",
+        "solved": "As long as the current stays the same, the course is a straight line. At the voltage limit the page reckons in steps of 10 seconds after Runge and Kutta, until 3 % of the first current is left. In use it is over when the cell is empty or its voltage falls below 3 V.",
+        "left_out": "One single resistance stands for everything here. In truth the lithium needs time to spread within the grains and the electrolyte, so a real cell reaches the limit sooner. Cold, heat, ageing and the control in the phone are missing too. The times are the model's, not your phone's."
+      },
+      "sweet": {
+        "trick": "The feat is not the charging but the return. Nearly every ion has to find its way home in every round, for years. If the same small share stays away each time, it adds up.",
+        "rounds": "After each round the same fraction is left of what was there before it, and the fractions multiply.",
+        "numbers": "According to Wikipedia, lithium-ion batteries lose about 20 % in 1000 to 2000 rounds at 25 °C. Spread evenly over 1000 rounds, that would be 2.2 ions in 10,000 each round. Were it one in a thousand, 37 % would be left after 1000 rounds; with one in a hundred it would be 37 % after only 100. Some of the lithium is caught, for example, in a thin layer that forms on the graphite."
+      },
+      "symbols": {
+        "LCO": "lithium cobalt oxide, every place taken",
+        "Li": "lithium ion",
+        "e": "electron",
+        "LiC6": "graphite, every place taken",
+        "m": "mass of the lithium that goes across",
+        "Q": "charge; 14,400 C for the full cell",
+        "M": "mass of one mole of lithium, 6.94 g",
+        "F": "Faraday constant, 96,485 C/mol: the charge of one mole of electrons",
+        "q": "charge that a gram of the material takes in",
+        "Mf": "mass of the material that goes with one mole of lithium",
+        "V": "voltage at the terminals",
+        "U": "voltage at rest, without a current",
+        "Up": "voltage of the cobalt oxide against lithium metal",
+        "Un": "voltage of the graphite against lithium metal",
+        "I": "current",
+        "R": "resistance of the cell",
+        "IL": "the most current the charger gives",
+        "Vmax": "voltage limit, here 4.1 V",
+        "z": "level, from 0 to 1",
+        "t": "time",
+        "y": "share of the places taken in the cobalt oxide",
+        "x": "share of the places taken in the graphite",
+        "cN": "share that still takes part after N rounds",
+        "eps": "share that stays away in each round",
+        "N": "number of rounds"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lithium": {
+          "graphite": {
+            "title": "A gram of graphite: 372 mAh",
+            "setting": "No setting: a number from the material's formula.",
+            "reads": "Wikipedia: graphite full of lithium, LiC₆, has a theoretical capacity of 372 mAh/g.",
+            "why": "Checks Faraday's law and the six carbon atoms for an ion: 96,485 / (3.6 · 72.066) = 371.9 mAh/g."
+          },
+          "cobalt": {
+            "title": "A gram of cobalt oxide: about 140 mAh",
+            "setting": "The page's empty cell on the charger.",
+            "reads": "Li and co-authors (2025): 274 mAh/g in theory; in practice, at about 4.2 V, 140 mAh/g.",
+            "why": "Checks that half of the lithium travels in the cell: 4000 mAh on 29.2 g is 136.9 mAh/g, 2.2 % below the source's round value; 3 % is allowed."
+          },
+          "gram": {
+            "title": "A gram of lithium: 13,901 C",
+            "setting": "No setting: it holds for every cell.",
+            "reads": "Wikipedia: each gram of lithium represents Faraday's constant divided by 6.941, or 13,901 coulombs.",
+            "why": "Checks how much lithium the page gives for a charge. It reckons with 6.94 g/mol and comes to 13,903 C."
+          },
+          "rest": {
+            "title": "Half full at rest: 3.728 V",
+            "setting": "The cell at 50 %: 70 % of the places taken in the cobalt oxide and 44.5 % in the graphite.",
+            "reads": "PyBaMM, parameter set “Marquis2019”: the fitted curves for cobalt oxide and graphite.",
+            "why": "Checks the two curves, written out a second time term by term: 3.939 V − 0.211 V."
+          },
+          "three_percent": {
+            "title": "The end at 3 % of the current",
+            "setting": "The page's charge: 4 A, 50 mΩ, from 10 % on.",
+            "reads": "Wikipedia: typically, the charge is terminated at 3 % of the initial charge current.",
+            "why": "Checks the current just before the end: 0.12 A out of 4 A."
+          },
+          "whole_charge": {
+            "title": "One charge: 5499 s",
+            "setting": "The page's charge: 4 A, 50 mΩ, from 10 % on.",
+            "reads": "Wikipedia: first a constant current at a rising voltage, then a steady voltage at a falling current, down to a least current.",
+            "why": "Checks the page's time steps against a sum over the level: 42.1 min at a steady current and 49.6 min at the voltage limit.",
+            "step": "No source gives this time. At the limit I = (V_max − U)/R, and dz/dt = I/Q; solved for the time, that is dt = R·Q/(V_max − U)·dz, summed over the level."
+          }
+        }
+      },
+      "symbols": {
+        "lithium_Iend": "current at which charging ends",
+        "lithium_z012": "level at the start, at the voltage limit and at the end",
+        "lithium_q": "charge that a gram of the material takes in",
+        "lithium_F": "Faraday constant, 96,485 C/mol: the charge of one mole of electrons",
+        "lithium_Mf": "mass of the material that goes with one mole of lithium",
+        "lithium_Q": "charge",
+        "lithium_m": "mass of the lithium that goes across",
+        "lithium_M": "mass of one mole of lithium, 6.94 g",
+        "lithium_U": "voltage at rest, without a current",
+        "lithium_Up": "voltage of the cobalt oxide against lithium metal",
+        "lithium_Un": "voltage of the graphite against lithium metal",
+        "lithium_IL": "the most current the charger gives",
+        "lithium_t": "time",
+        "lithium_R": "resistance of the cell",
+        "lithium_Vmax": "voltage limit, here 4.1 V"
+      }
+    }
+  }
+}

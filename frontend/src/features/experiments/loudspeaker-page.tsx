@@ -9,6 +9,7 @@ import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
 import { useGlidingTones } from "./doppler-sound";
+import { CHECKS } from "./checks/loudspeaker";
 import { ExhibitFrame } from "./exhibit-frame";
 import { LoudspeakerComputed, LoudspeakerModel, LoudspeakerTrick } from "./loudspeaker-sections";
 import { ResponseChart, SceneView } from "./loudspeaker-views";
@@ -82,6 +83,7 @@ export function LoudspeakerPage() {
   return (
     <ExhibitFrame
       exhibit="loudspeaker"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.loudspeaker.at.coil")}</p>

@@ -4,6 +4,7 @@ import { Switch, ToggleGroup } from "@eifi1/ui-kit";
 import { useChartHue } from "@/shared/state/palette-store";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
+import { CHECKS } from "./checks/arch";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { PreviewPending, type PreviewMode } from "./preview-mode";
@@ -46,6 +47,7 @@ export function ArchPage() {
   return (
     <ExhibitFrame
       exhibit="arch"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.arch.at.stones")}</p>

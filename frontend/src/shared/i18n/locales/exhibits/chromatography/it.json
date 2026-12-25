@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "chromatography": {
+      "at": {
+        "stroke": "Su una striscia di carta c’è un tratto di pennarello nero. La striscia ha il piede nell’acqua, il tratto è appena sopra. L’acqua sale nella carta, raggiunge il tratto e ne porta via il colore. Lungo la strada il nero diventa blu, rosso e giallo.",
+        "pens": "Potete scegliere fra quattro pennarelli, due dei quali neri. Sulla carta sembrano uguali, ma la miscela è diversa. L’acqua mostra quale era. Le miscele sono inventate; i pennarelli veri ne hanno altre. Funziona solo con inchiostro solubile in acqua: il tratto di un pennarello indelebile resta dov’è.",
+        "tsvet": "Intorno al 1900 il botanico Michail Cvet separò così i coloranti delle foglie, nel carbonato di calcio invece che sulla carta. Nel 1906 chiamò il metodo, in un testo stampato, cromatografia, scrittura dei colori. In laboratorio oggi altre forme hanno quasi sempre preso il posto della carta, per esempio strati sottili su lastre."
+      },
+      "view_strip": "Una striscia di carta in un bicchiere d’acqua con i coloranti del pennarello; accanto, alla stessa altezza, le molecole di ogni colorante sotto la loro curva a campana",
+      "view_trick": "Grafico secondo il percorso dell’acqua: la distanza di due macchie è una retta, la loro larghezza una curva sempre più piatta",
+      "dyes": {
+        "blue": "Blu",
+        "red": "Rosso",
+        "yellow": "Giallo",
+        "turquoise": "Turchese",
+        "violet": "Viola",
+        "orange": "Arancione"
+      },
+      "scene": {
+        "water": "acqua",
+        "rf": "Rf {{rf}}",
+        "scale": "mm"
+      },
+      "chart": {
+        "gap": "distanza",
+        "width": "larghezza",
+        "apart": "separati",
+        "way": "percorso dell’acqua oltre il tratto, mm",
+        "caption": "Il blu e il rosso del pennarello nero: la distanza delle due macchie e la loro larghezza media. Nella zona grigia la distanza è almeno una volta e mezza la larghezza."
+      },
+      "play": {
+        "title": "Un tratto nell’acqua che sale",
+        "hint": "Fate salire l’acqua. In ogni secondo passano due minuti. Poi confrontate i due pennarelli neri.",
+        "draw": "Nuova estrazione",
+        "to_apart": "Fino a separarli",
+        "pen": "Pennarello",
+        "pens": {
+          "black": "nero",
+          "other": "nero, un altro",
+          "green": "verde",
+          "red": "rosso"
+        },
+        "time": "Tempo nell’acqua",
+        "time_hint": "L’acqua rallenta sempre di più: per un’altezza doppia le serve il quadruplo del tempo.",
+        "hold": "Presa della carta",
+        "hold_hint": "Un’altra carta o un altro liquido. Con 2 ogni colorante aderisce il doppio del tempo rispetto al solito qui, con 0,5 la metà.",
+        "stroke": "Larghezza del tratto",
+        "stroke_hint": "Fin dall’inizio ogni macchia è larga quanto il tratto.",
+        "step": "Percorso per estrazione",
+        "step_hint": "Dopo ogni pezzo di percorso di questa lunghezza il caso decide di nuovo se una molecola avanza con l’acqua. Il mezzo millimetro è un’ipotesi. Più corto è il pezzo, più strette sono le macchie.",
+        "caption": "A sinistra la striscia nel bicchiere. A destra, alla stessa altezza, i coloranti uno per uno: i punti sono molecole estratte a sorte, la curva è il calcolo. La scala parte dal tratto. Rf è la parte del percorso dell’acqua che un colorante riesce a fare.",
+        "way_tile": "Acqua oltre il tratto",
+        "dye_tile": "{{dye}}, percorso",
+        "rf_note": "Rf {{rf}}",
+        "gap_tile": "Distanza dei due più vicini",
+        "width_tile": "La loro larghezza media",
+        "resolution_tile": "Risoluzione Rs",
+        "apart_tile": "Tutti separati dopo",
+        "status": {
+          "start": "Il tratto è ancora asciutto. Fate salire l’acqua.",
+          "below": "L’acqua è alta {{front}} mm e non ha ancora raggiunto il tratto.",
+          "single": "L’acqua ha superato il tratto di {{way}} mm. Questo pennarello contiene un solo colorante: la sua macchia è larga {{width}} mm e resta una sola.",
+          "together": "L’acqua ha superato il tratto di {{way}} mm. I due coloranti più vicini si mescolano ancora: {{gap}} mm di distanza, {{width}} mm di larghezza, il {{percent}} % di ciascuno dalla parte sbagliata.",
+          "apart": "L’acqua ha superato il tratto di {{way}} mm e tutti i coloranti sono separati. I due più vicini distano {{gap}} mm e sono larghi {{width}} mm.",
+          "never": "Con queste impostazioni non si separano nei 40 minuti di questa striscia."
+        }
+      },
+      "model": {
+        "intro": "La carta è fatta di fibre con spazi sottili fra l’una e l’altra, e lì sale l’acqua. Una molecola di colorante è a turno nell’acqua e sulla carta. Nell’acqua avanza con lei, sulla carta resta ferma. Quanto a lungo aderisce è diverso per ogni colorante.",
+        "front": "L’acqua sale come la radice quadrata del tempo (legge di Lucas e Washburn). Per un’altezza doppia le serve il quadruplo del tempo.",
+        "front_numbers": "Per una comune carta da cromatografia sono indicati 130 mm in 30 minuti. I primi 65 mm l’acqua li percorre già in 7,5 minuti. Il tratto è 15 mm sopra l’acqua, che lo raggiunge dopo 24 secondi.",
+        "rf": "k confronta il tempo sulla carta con il tempo nell’acqua. Ne segue Rf, la parte del tempo passata nell’acqua. Il centro di una macchia arriva Rf volte lontano quanto l’acqua.",
+        "rf_numbers": "Il blu di questa pagina ha un Rf di 0,70, il rosso di 0,50 e il giallo di 0,30. Quando l’acqua ha superato il tratto di 100 mm, i colori sono quindi a 70, 50 e 30 mm. Questi valori sono inventati: non si è trovata una tabella per veri coloranti di pennarelli sulla carta in acqua. I valori veri dipendono anche dalla carta, dal liquido e dalla temperatura.",
+        "walk": "Non tutte le molecole di un colorante arrivano ugualmente lontano. La pagina divide il percorso in pezzi di mezzo millimetro. A ogni pezzo il caso decide per ogni molecola: con probabilità Rf avanza con l’acqua, altrimenti resta ferma. Anche Martin e Synge divisero per la loro teoria il percorso in pezzi, nei quali la sostanza si ripartisce fra le due parti. Il mezzo millimetro qui è un’ipotesi, e da esso dipende la larghezza delle macchie.",
+        "width": "La larghezza di una macchia, contata come quattro deviazioni standard: dentro sta il 95 % delle molecole. Sotto la radice ci sono la larghezza del tratto e ciò che vi aggiunge il caso.",
+        "width_numbers": "Quando l’acqua ha superato il tratto di 100 mm, sono 200 estrazioni. Il blu è allora largo 13,1 mm e il rosso 14,3 mm. Dopo un quarto di questo percorso erano 6,8 e 7,3 mm, già poco più della metà.",
+        "resolution": "La risoluzione Rs confronta la distanza di due macchie con la loro larghezza media. Da 1,5 in poi questa pagina le chiama separate: allora lo 0,13 % di ogni colorante sta ancora dalla parte dell’altro.",
+        "resolution_numbers": "Con queste ipotesi il pennarello nero è separato dopo 26 minuti, quando l’acqua ha superato il tratto di 105 mm. A quello verde bastano 3 minuti, perché i suoi due coloranti aderiscono in modo molto diverso."
+      },
+      "computed": {
+        "system": "Le macchie seguono direttamente dalle formule, senza piccoli passi di tempo. I punti accanto sono estratti a sorte, 150 molecole per ogni colorante. Ognuna ha una propria estrazione per ogni pezzo di percorso. Dovrebbero riempire la curva della formula.",
+        "lot": "Il posto di una molecola: la sua posizione nel tratto più tutti i pezzi in cui il caso l’ha lasciata avanzare.",
+        "tail": "La parte di una curva a campana che sta oltre il confine. Il confine è dove entrambe le macchie distano lo stesso numero di deviazioni standard, cioè 2 Rs.",
+        "cling": "Perché un colorante nell’acqua aderisca alla carta, questa pagina non lo spiega. Il sito Chemguide scrive di non aver trovato una spiegazione semplice per l’acqua. Qui si dice solo con quanta forza aderisce.",
+        "left_out": "Nel modello ogni pezzo di percorso conta allo stesso modo. In realtà l’acqua rallenta salendo e i pezzi non sono tutti uguali. Sono tralasciati anche la gravità, l’evaporazione, il colore che si allarga di lato e le code che le macchie vere spesso si trascinano dietro."
+      },
+      "sweet": {
+        "trick": "Perché l’acqua separa i colori invece di sbavarli soltanto? La distanza di due macchie cresce con il percorso, la loro larghezza solo con la radice quadrata del percorso. Che il blu avanzi più spesso del rosso conta a ogni pezzo. La fortuna e la sfortuna di una molecola in parte si compensano su molte estrazioni.",
+        "numbers": "Dopo 25 mm di percorso dell’acqua, blu e rosso distano 5 mm e sono larghi 7,1 mm: si mescolano. Dopo 100 mm distano 20 mm con una larghezza di 13,7 mm. Un percorso più lungo quindi separa meglio, anche se le macchie si allargano.",
+        "hold": "Troppo forte qui è un male quanto troppo debole. Se tutto aderisce per un tempo quattro volte più lungo, o solo per un quarto, i tre coloranti del pennarello nero nel modello non sono separati nemmeno dopo 40 minuti.",
+        "black": "E di che cosa è fatto l’inchiostro nero? Può essere una miscela di coloranti di vari colori. Ognuno assorbe una parte della luce, e dove si sovrappongono tutti non ne resta quasi più. Quali siano cambia da un pennarello all’altro."
+      },
+      "symbols": {
+        "h": "altezza dell’acqua nella carta",
+        "t": "tempo nell’acqua",
+        "Rf": "parte del tempo che un colorante passa nell’acqua",
+        "k": "tempo sulla carta diviso per tempo nell’acqua",
+        "x": "percorso del centro di una macchia",
+        "l": "percorso dell’acqua oltre il tratto",
+        "w": "larghezza di una macchia",
+        "s": "larghezza del tratto, 2",
+        "delta": "percorso per estrazione, 0,5",
+        "Rs": "risoluzione di due macchie",
+        "xs": "percorsi delle due macchie",
+        "ws": "larghezze delle due macchie",
+        "y": "posto di una molecola sopra il centro del tratto",
+        "y0": "la sua posizione nel tratto all’inizio",
+        "n": "numero di estrazioni finora",
+        "z": "1 se avanza all’estrazione i, altrimenti 0",
+        "q": "parte di ogni colorante dalla parte sbagliata",
+        "u": "distanza dal centro in deviazioni standard"
+      }
+    },
+    "checks": {
+      "cases": {
+        "chromatography": {
+          "water": {
+            "title": "Dopo 7,5 minuti: 65 mm",
+            "setting": "Pennarello nero, 7,5 minuti.",
+            "reads": "Espinosa et al.: nella carta l’acqua sale di 130 mm in 30 minuti. Kalish et al.: il percorso dell’acqua è proporzionale alla radice quadrata del tempo.",
+            "why": "Verifica come sale l’acqua: un quarto del tempo, metà dell’altezza. Esatto a meno di arrotondamenti."
+          },
+          "held": {
+            "title": "Il triplo del tempo sulla carta: 25 mm",
+            "setting": "Pennarello rosso, presa della carta 3, l’acqua 100 mm oltre il tratto.",
+            "reads": "Wikipedia: da k, il tempo sulla carta rispetto al tempo nell’acqua, segue R = 1/(1 + k). Rf è il percorso della sostanza diviso per quello dell’acqua.",
+            "why": "Verifica fin dove arriva una macchia. Con k = 3 il colorante è nell’acqua per un quarto del tempo. Esatto a meno di arrotondamenti."
+          },
+          "tosses": {
+            "title": "Cento lanci di moneta: largo 10 mm",
+            "setting": "Pennarello rosso, tratto senza larghezza, 0,5 mm per estrazione, l’acqua 50 mm oltre il tratto.",
+            "reads": "LibreTexts: le particelle restano ferme o avanzano, e la banda diventa una curva a campana; la sua larghezza è di quattro deviazioni standard. Wikipedia: la varianza di n estrazioni con probabilità p è n p (1 − p).",
+            "why": "Verifica le molecole estratte a sorte con la formula, 20 serie da 150. La loro larghezza oscilla di circa l’1,3 %; è ammesso il 4 %.",
+            "step": "50 mm sono 100 estrazioni. Il rosso avanza con probabilità ½, come con una moneta. La deviazione standard è √(100 · ½ · ½) = 5 pezzi, cioè 2,5 mm, e quattro volte tanto è la larghezza."
+          },
+          "neighbours": {
+            "title": "Il blu accanto al rosso: risoluzione 1,48",
+            "setting": "Pennarello nero, tratto senza larghezza, 0,5 mm per estrazione, l’acqua 100 mm oltre il tratto.",
+            "reads": "LibreTexts: la risoluzione è il doppio della distanza diviso per la somma delle due larghezze.",
+            "why": "Verifica quanto bene sono separate due macchie: 20 mm di distanza con larghezze di 12,96 e 14,14 mm. Esatto a meno di arrotondamenti."
+          },
+          "four_times": {
+            "title": "Quattro volte più lontano: separati due volte meglio",
+            "setting": "Pennarello verde, tratto senza larghezza, 0,5 mm per estrazione, l’acqua 120 mm oltre il tratto.",
+            "reads": "LibreTexts: la risoluzione cresce con la radice quadrata del numero di piatti, e il numero di piatti con la lunghezza.",
+            "why": "Verifica il trucco della pagina: a 30 mm la risoluzione è 1,69 a mano, a 120 mm il doppio. Esatto a meno di arrotondamenti."
+          },
+          "overlap": {
+            "title": "Risoluzione 1,5: lo 0,13 % dalla parte sbagliata",
+            "setting": "Pennarello verde, tratto largo 0,8 mm, 0,5 mm per estrazione, l’acqua 24 mm oltre il tratto.",
+            "reads": "LibreTexts: con due macchie uguali e una risoluzione di 1,50 si sovrappone solo lo 0,13 %.",
+            "why": "Verifica da quando i coloranti qui si dicono separati. La fonte dà due cifre, il calcolo lo 0,135 %; è ammesso il 5 %."
+          }
+        }
+      },
+      "symbols": {
+        "chromatography_h": "altezza dell’acqua",
+        "chromatography_x": "percorso del centro della macchia",
+        "chromatography_l": "percorso dell’acqua oltre il tratto",
+        "chromatography_k": "tempo sulla carta diviso per tempo nell’acqua, 3",
+        "chromatography_w": "larghezza della macchia",
+        "chromatography_delta": "percorso per estrazione, 0,5",
+        "chromatography_n": "numero di estrazioni, 100",
+        "chromatography_R": "probabilità di avanzare, ½",
+        "chromatography_Rs": "risoluzione di due macchie",
+        "chromatography_xs": "percorsi delle due macchie",
+        "chromatography_ws": "larghezze delle due macchie",
+        "chromatography_q": "parte di ogni colorante dalla parte sbagliata"
+      }
+    }
+  }
+}

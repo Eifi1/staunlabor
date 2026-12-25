@@ -1,0 +1,136 @@
+{
+  "experiments": {
+    "orbit": {
+      "at": {
+        "mountain": "A thought experiment of Isaac Newton's: on a mountain so high that it rises above the air stands a cannon. It fires a ball level, slowly at first, then ever faster.",
+        "faster": "The faster the ball flies, the farther away it lands. At one speed it no longer lands at all: it flies once round the Earth and comes back over the mountain. Faster still, it flies off and never returns."
+      },
+      "view": "The Earth with the mountain, the cannon and the ball's paths",
+      "play": {
+        "title": "Fire the cannon",
+        "hint": "Set the speed and press “Fire”. Time runs as a time-lapse. Earlier paths stay faintly drawn, so you see how they grow with the speed.",
+        "fire": "Fire",
+        "clear": "Clear the paths",
+        "speed": "Speed of the ball",
+        "speed_hint": "Level out of the cannon, measured against the stars.",
+        "height": "Height of the mountain",
+        "height_hint": "Newton put the cannon above the air; the model has no air.",
+        "circle": "Circle",
+        "escape": "Escape",
+        "pace": "Time-lapse",
+        "paces": {
+          "120": "2 min per s",
+          "600": "10 min per s",
+          "3600": "1 h per s"
+        },
+        "landed": "Landed after {{t}} min, {{km}} km from the mountain.",
+        "away_back": "Out of the picture. The ball comes back; one lap takes {{h}} hours.",
+        "away_gone": "Out of the picture – the ball never comes back.",
+        "refused": "The model takes mountains up to 2000 km high and speeds up to 15 km/s."
+      },
+      "figures": {
+        "speed": "Speed",
+        "height": "Height",
+        "time": "Flight time",
+        "ground": "Distance over the ground",
+        "laps": "Laps",
+        "lap": "Last lap",
+        "circle": "Circle here",
+        "escape": "Escape here"
+      },
+      "chart": {
+        "low": "Lowest point of the path",
+        "high": "Highest point of the path",
+        "height": "Height above the ground",
+        "speed": "Speed when fired",
+        "ground": "Ground",
+        "circle": "Circle",
+        "escape": "Escape",
+        "caption": "Fired level from a mountain {{km}} km high. Where the lowest point lies below zero, the path runs into the ground: the ball lands."
+      },
+      "model": {
+        "intro": "Only one force acts on the ball: the Earth's pull. By Newton it falls off with the square of the distance from the Earth's centre.",
+        "gravity": "The acceleration towards the Earth's centre: twice as far away, four times smaller. At the ground it is 9.82 m/s².",
+        "circle": "On a circle the pull is exactly the acceleration v²/r that a circular motion needs. That gives the circle's speed: 7.91 km/s at the ground, 7.79 km/s at a height of 200 km.",
+        "period": "This is how long one lap of the circle takes: 84.3 minutes at the ground, 88.4 minutes at a height of 200 km.",
+        "energy": "Motion and height together: this energy per kilogram stays the same along the whole path. If it is below zero, the ball comes back.",
+        "escape": "If it is zero, the ball just escapes: at √2 times the circle's speed, 11.19 km/s at the ground, 11.01 km/s at a height of 200 km."
+      },
+      "symbols": {
+        "a": "the acceleration towards the Earth's centre",
+        "gm": "the gravitational constant times the Earth's mass",
+        "r": "the distance from the Earth's centre",
+        "vc": "the circle's speed",
+        "t": "the time for one lap",
+        "eps": "the energy per kilogram",
+        "v": "the ball's speed",
+        "ve": "the escape speed",
+        "x": "the ball's place across the mountain's direction",
+        "y": "the ball's place along the mountain's direction"
+      },
+      "sweet": {
+        "fall": "The ball falls all the time, like every thrown stone: 4.9 m in the first second. But the Earth is round. Over 7.9 km the ground drops 4.9 m below the horizontal. If the ball flies 7.9 km a second, the ground drops away beneath it as fast as it falls: it falls round the Earth and never comes any closer.",
+        "lands": "Slower, it lands, and the faster, the farther away: from the mountain 200 km high, at 6 km/s after 1936 km, at 7 km/s after 3310 km, at 7.5 km/s after 5911 km. From 7.73 km/s on it no longer lands, already below the circle's 7.79 km/s: it sinks lower on the far side of the Earth, but not down to the ground.",
+        "ellipse": "Faster than the circle, the ball climbs higher on the far side, along an ellipse. At 10 km/s it flies out to 4.8 Earth radii from the Earth's centre and is back over the mountain after 7.1 hours. From 11.01 km/s, √2 times the circle's speed, it never comes back."
+      },
+      "computed": {
+        "system": "The ball flies in a plane through the Earth's centre; two coordinates are enough. The Runge–Kutta method solves its two equations of motion in steps of one second, with the same steps in the browser. Where a step would take the ball below the ground, the step is halved and halved again until the impact sits exactly. The test checks energy and angular momentum over a whole ellipse to 10⁻⁹, the circle's lap, and the landing points against the orbit equation.",
+        "left_out": "Left out: the air – Newton put his mountain above it –, the Earth's turning, since the speeds are against the stars, its flattening, the Moon and the Sun."
+      }
+    },
+    "checks": {
+      "cases": {
+        "orbit": {
+          "circle": {
+            "title": "The circle's speed",
+            "setting": "Mountain 200 km high, fired at the “Circle” mark, 7.788 km/s; measured the speed after half a lap, opposite the mountain.",
+            "reads": "On the circle the pull GM/r² is exactly the acceleration v²/r that keeps the ball on the circle: v = √(GM/r). At this speed the ball goes round the Earth and comes back to the mountain, as Newton describes.",
+            "why": "Checks the mark on the slider and the time loop together: were the mark too slow, the ball would arrive opposite the mountain lower and faster; too fast, higher and slower. 7.788 km/s, equal to 10⁻⁹."
+          },
+          "low_lap": {
+            "title": "One lap just above the ground",
+            "setting": "Mountain 0 km high, fired at the “Circle” mark, 7.910 km/s; measured the first lap.",
+            "reads": "One lap of the circle takes T = 2π·√(r³/GM). Just above the ground that is, by the second source, about 84.4 minutes, as long as the swing of a pendulum as long as the Earth's radius.",
+            "why": "Checks the time loop over some 5000 steps and the counting of the lap, and the ground, which the ball skims without landing: 84.347 minutes. The second source takes g = 9.81 m/s² instead of 9.82 m/s² and arrives at 84.4."
+          },
+          "escape": {
+            "title": "The escape speed",
+            "setting": "Mountain 0 km high, fired at the “Escape” mark.",
+            "reads": "The ball escapes once its energy ½v² − GM/r is no longer below zero: at √2 times the circle's speed, v = √(2GM/r).",
+            "why": "Checks the “Escape” mark and the values of GM and the Earth's radius: 11.186 km/s at the ground, as in the source."
+          },
+          "energy": {
+            "title": "The energy stays",
+            "setting": "Mountain 200 km high, fired at 10 km/s: an ellipse out to 4.8 Earth radii; measured after the first lap, 7.1 hours.",
+            "reads": "Without air the ball loses nothing: motion and height together, ½v² − GM/r per kilogram, stay the same along the whole path.",
+            "why": "Checks the time loop where it has the most to do: 25 440 steps, twice through the fast stretch near the Earth. −10.661 MJ/kg at the shot and after the lap, equal to 10⁻⁹."
+          },
+          "lands": {
+            "title": "Where the ball lands",
+            "setting": "Mountain 200 km high, fired at 7 km/s; measured the distance over the ground to the impact.",
+            "reads": "The path is a piece of a conic section about the Earth's centre, r = p/(1 + e·cos θ). Fired level and slower than the circle, the mountain is its farthest point; the ball lands where r comes down to the Earth's radius.",
+            "why": "Checks the end of the time loop, the impact between two steps: 3309.53 km. The ball counts as landed a millimetre below the ground; on its shallow way down that lies 9 mm farther on, 3 · 10⁻⁹.",
+            "step": "The first source gives the orbit equation with the angular momentum ℓ = m·r₀·v₀, so p = (r₀v₀)²/GM, and e from the energy. By the second, for a level throw slower than the circle the Earth's centre is the far focus: the mountain is the path's farthest point, θ = π. An angle ψ further on, cos ψ = (1 − p/R)/e, and the distance over the ground is R·ψ."
+          }
+        }
+      },
+      "symbols": {
+        "orbit_v": "the circle's speed",
+        "orbit_gm": "the gravitational constant times the Earth's mass",
+        "orbit_r": "the distance from the Earth's centre",
+        "orbit_T": "the time for one lap",
+        "orbit_ve": "the escape speed",
+        "orbit_eps": "the energy per kilogram",
+        "orbit_vball": "the ball's speed",
+        "orbit_p": "the path's parameter, (r₀v₀)²/GM",
+        "orbit_e": "the path's eccentricity",
+        "orbit_theta": "the angle from the point of the path nearest the Earth's centre",
+        "orbit_r0": "the mountain's distance from the Earth's centre",
+        "orbit_v0": "the speed when fired",
+        "orbit_s": "the distance over the ground to the impact",
+        "orbit_R": "the Earth's radius",
+        "orbit_psi": "the angle from the mountain to the impact, seen from the Earth's centre"
+      }
+    }
+  }
+}

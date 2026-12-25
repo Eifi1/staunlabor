@@ -12,15 +12,14 @@ the status lines' cases; the refusals; and the checks' figures held to their wor
 from __future__ import annotations
 
 import itertools
-import json
 import math
 from dataclasses import replace
-from pathlib import Path
 
 import pytest
 
 from staunlabor.domain.checks import results
 from staunlabor.domain.experiments import osmosis_figures, osmotic_pressure
+from tests.unit.written_files import words_of
 
 pytestmark = pytest.mark.unit
 
@@ -37,8 +36,7 @@ SIQUEIRA_WOMEN, SIQUEIRA_MEN, SIQUEIRA_GROUP, SIQUEIRA_G_L = 45, 26, 25, (4.2, 4
 #: Mlekoday, Moore and Levitt 1983: the red cell's part outside the osmosis, and that which is not water.
 MLEKODAY_B, MLEKODAY_F = 0.46, 0.39
 #: The page's words, English.
-LOCALE = Path(__file__).parents[3] / "frontend/src/shared/i18n/locales/en.json"
-SAID = json.loads(LOCALE.read_text(encoding="utf-8"))["experiments"]
+SAID = words_of("en")["experiments"]
 
 
 def test_the_egg_weighs_110_g_after_a_day_and_swells_on():

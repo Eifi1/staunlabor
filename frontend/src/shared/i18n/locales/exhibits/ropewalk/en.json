@@ -1,0 +1,192 @@
+{
+  "experiments": {
+    "ropewalk": {
+      "at": {
+        "rope": "A rope walker holds a long pole across in front of him. On the ground one catches a sway to the side with one's feet. On the rope that hardly works, for sideways he stands on no more than the width of the rope.",
+        "page": "Here you see him from the front. Let him tip over, with the pole and without. Then he holds himself up, with a reaction time you choose. Or you hold him with your own hand."
+      },
+      "view_walker": "Rope walker from the front on the rope, with his tilt; dashed, the same rope walker without a pole",
+      "view_chart": "The tilt over time, from 30° left to 30° right; dashed, without a pole",
+      "view_lengths": "Falling time over the pole's length: from 1 to 14 m it rises from 1.4 to some 2.5 s, with a drooping pole hardly more; without a pole it stays at 1.4 s",
+      "scene": {
+        "tilt": "Tilt {{tilt}}°",
+        "time": "{{t}} s"
+      },
+      "chart": {
+        "axis_tilt": "Tilt: up is to the right, down to the left",
+        "axis_time": "time in s",
+        "with": "with the pole",
+        "without": "without a pole",
+        "caption": "At 30°, the dashed edges, he counts as fallen."
+      },
+      "lengths": {
+        "axis_fall": "Falling time in s, from 1° to 30°",
+        "axis_length": "length of the pole in m",
+        "straight": "pole of 13 kg, straight",
+        "droops": "pole of 13 kg, drooping by 1/6 of its length",
+        "none": "without a pole",
+        "caption": "How long he falls with nobody holding him, for each length of the pole. The longer the pole, the steeper the curve."
+      },
+      "play": {
+        "title": "Keep him on the rope",
+        "hint": "He stands 1° off. Let time run and choose who holds him. Your hand pushes with the two arrows, for as long as you like. None of it is stored or sent.",
+        "caption": "Dashed: the same rope walker without a pole, let go at the same moment and held the same way. While your hand holds him, the second one is left out.",
+        "carries": "He carries",
+        "carries_with": "a pole",
+        "carries_without": "nothing",
+        "holder": "Who holds him?",
+        "holder_none": "Nobody",
+        "holder_reflex": "He himself",
+        "holder_own": "Your hand",
+        "left": "Push to the left",
+        "right": "Push to the right",
+        "push": "Shove",
+        "length": "Length of the pole",
+        "length_hint": "The mark is at 12 m, the length in the source, which follows well-known high-wire artists.",
+        "mass": "Weight of the pole",
+        "mass_hint": "The mark is at 13 kg, the source's value.",
+        "droop": "Droop of the ends",
+        "droop_hint": "How far the ends hang below the hands, a sixth of the length at most.",
+        "delay": "Reaction time",
+        "delay_hint": "How late he answers his tilt. In one experiment 27 novices took 0.27 s on average. The slider only counts when he holds himself up.",
+        "fall": "Falling time from 1° to 30°",
+        "inertia": "Moment of inertia about the rope",
+        "times": "{{n}} times that without a pole",
+        "slowness": "Time in which the tilt grows 2.7-fold",
+        "latest": "Latest reaction that can still hold him at the slightest tilt",
+        "tolerance": "How far he may misjudge",
+        "too_late": "too late for any correction",
+        "centre": "Centre of mass above the rope",
+        "hang": "Depth of the pole's middle below the hands from which he would stand by himself",
+        "no_pole": "no pole",
+        "status": {
+          "start": "He stands on the rope, 1° off.",
+          "fallen": "Fallen after {{t}} s.",
+          "let_go": "Nobody holds him: it takes {{fall}} s to 30°, without a pole {{alone}} s.",
+          "let_go_alone": "Nobody holds him: without a pole it takes {{fall}} s to 30°.",
+          "room_none": "With a reaction time of {{delay}} s every correction comes too late in this model; even at the slightest tilt the limit would be {{latest}} s.",
+          "room_narrow": "With a reaction time of {{delay}} s it is tight: he may misjudge by {{share}} % at most, and close to the latest reaction he falls even without an error. Novices in one experiment were left {{novices}} % on average.",
+          "room_wide": "With a reaction time of {{delay}} s he has room: he may misjudge by up to {{share}} %.",
+          "own": "Your hand holds him.",
+          "own_limit": "Whoever always pushes in full must change sides here within {{limit}} s of his tipping over to the other side."
+        }
+      },
+      "sweet": {
+        "trick": "The pole does not hold him up, it buys him time. Let go, he falls from 1° to 30° in 1.4 s without a pole and in 2.2 s with it. That is 0.8 s more. His correction comes as late as before, but by then he has tipped less far.",
+        "length": "What counts above all is the length: weight close to the hands does nothing. With the same 13 kg as a pole of 1 m he falls in 1.4 s again. With 6 m, half the length, he gains only 0.2 s. For every piece of the pole slows the tipping by its mass and the square of its distance from the rope. So in a long pole more weight helps too: at 12 m the fall takes 1.5 s with 1 kg, 2.6 s with 25 kg.",
+        "droop": "That the ends droop helps too, but little. If they hang 2 m down, the common centre of mass lies 10 cm lower, and the fall takes not even 0.1 s longer. He would only stand by himself if the middle of the pole hung 7 m below his hands."
+      },
+      "model": {
+        "intro": "Body and pole count as one stiff piece here. It tips about the rope like a stick standing on its end.",
+        "tip": "The further he leans, the harder his weight pulls him on. Only inertia works against it: the larger the moment of inertia, the more slowly the tipping gets going. The sum counts body and pole.",
+        "inertia": "Every piece of mass counts with the square of its distance from the rope. That is why the pole's length is squared. The drooping pole is reckoned as a parabola.",
+        "slowness": "Once he is tipping, a small tilt grows 2.7-fold in the time T, in the next T once more, and so on. From rest the first T brings only 1.5-fold. So T says how slowly he tips.",
+        "numbers": "The numbers come from a researcher who modelled walking on the high wire: a body of 78 kg, its centre of mass 1 m above the rope, a pole of 12 m and 13 kg. The pole is only a seventh of the whole weight. Yet the moment of inertia grows from 92 to 261 kg·m², that is 2.8-fold, and T from 0.35 to 0.54 s, 1.56-fold. The same shove, too, turns him 2.8 times more slowly.",
+        "late_intro": "Whoever balances always reacts to what was a moment ago. Until the eye or the sense of balance reports something and the muscles follow, he goes on tipping.",
+        "feedback": "He steers against it, the more strongly the further he leaned one reaction time earlier and the faster he was tipping.",
+        "latest": "If the reaction time is longer, no strength of the answer helps: steering this way, he falls. Without a pole the limit is 0.49 s, with the pole 0.77 s. That holds for very small tilts: from 1° he falls here from about 0.45 s on, with the pole from 0.70 s.",
+        "novices": "Below that he must also get the strength right. At 0.27 s his answer to the tilt may be wrong by 19 % without a pole, by 46 % with it. Compare an experiment in which 27 novices balanced a stick on a screen: at the shortest stick they could still hold, the same reckoning allows 14.1 % on average. So without a pole the rope is close to what novices manage; with the pole there is plenty of room.",
+        "stick": "The same holds for a stick on the hand: a long one tips more slowly than a short one. At 0.27 s this model ends below 54 cm.",
+        "hand": "Your hand has a stricter limit if you always push in full, now this way, now that: after each tipping over you must turn round within this time, or the full force is no longer enough. Without a pole that is 0.24 s, with the pole 0.38 s. With short taps later will do too.",
+        "forks": "On a rope or a point, only what has its centre of mass below its support stands by itself. This is shown by",
+        "cartpole": "Instead of turning the load one can also move the foot under it:",
+        "bicycle": "A bicycle does so while rolling, with no rider at all:"
+      },
+      "computed": {
+        "steps": "The motion is computed 200 times a second, by the Runge–Kutta method. The page remembers every tilt for as long as the reaction time lasts. At the start he stands still, 1° off; until he feels it, nothing happens.",
+        "fall": "The falling time with nobody holding him follows from energy: what the centre of mass loses in height is in the turning. The page sums the integral in 400 parts. As T only stands in front, every fall takes the same number of T.",
+        "region": "The strength p must lie between 1/T² and the highest point of this curve. The reckoned rope walker takes the middle. δ says by what share he may be off; at τ = √2·T, δ becomes zero. The answer may be too weak by exactly this share, too strong by a little less, with the pole by 43 instead of 46 %.",
+        "left_out": "Left out is how he steers: in reality he shifts or turns the pole, bends at the hips and moves the rope under his feet. Here there is simply a torque, as large as needed; your hand gives 80 N·m, a shove 10 N·m·s, both of them assumed. The rope does not swing, the pole does not flex, and there is no wind. A practised rope walker also looks ahead and need not wait until he tips."
+      },
+      "symbols": {
+        "I": "moment of inertia of body and pole about the rope",
+        "theta": "tilt from the vertical",
+        "G": "the weight's tipping moment per radian of tilt",
+        "g": "acceleration of free fall, 9.81 m/s²",
+        "m": "mass of the body or the pole",
+        "h": "height of its centre of mass above the rope",
+        "IK": "the body's moment of inertia about the rope, 92 kg·m²",
+        "mS": "mass of the pole",
+        "L": "length of the pole",
+        "hands": "height of the hands above the rope, 0.997 m",
+        "s": "droop of the ends below the hands",
+        "T": "time in which a small tilt grows 2.7-fold",
+        "t": "time",
+        "tau": "reaction time",
+        "p": "strength of the answer to the tilt",
+        "d": "strength of the answer to the tipping speed",
+        "tauH": "time until your hand changes sides",
+        "tF": "falling time",
+        "u": "auxiliary quantity that runs in place of the tilt, and its final value",
+        "k": "sine of half the starting tilt",
+        "ends": "tilt at the start, 1°, and at the end, 30°",
+        "pedge": "strength at which a sway only just no longer dies away",
+        "omega": "angular frequency of this sway",
+        "pmax": "largest such strength",
+        "delta": "error allowed in the strength"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ropewalk": {
+          "alone": {
+            "title": "Without a pole: 0.3477 s",
+            "setting": "No pole; nobody holds him.",
+            "reads": "The square root of moment of inertia over tipping moment, for the body alone.",
+            "why": "Checks the body against the source's value. It gives four digits; hence the tolerance."
+          },
+          "pole": {
+            "title": "With the pole: 0.5417 s",
+            "setting": "Straight pole of 12 m and 13 kg; nobody holds him.",
+            "reads": "The same square root, the pole counted in the moment of inertia and in the weight.",
+            "why": "Checks what the pole does against the source's value. It gives four digits; hence the tolerance."
+          },
+          "latest": {
+            "title": "Latest reaction: 0.766 s",
+            "setting": "Straight pole of 12 m and 13 kg; he holds himself up, with 0.27 s.",
+            "reads": "Hung upside down from the rope he would swing to and fro in 3.40 s. That period over π√2 is the limit.",
+            "why": "Checks the limit of the reaction time against the source's formula."
+          },
+          "misjudge": {
+            "title": "An error of ten per cent allowed",
+            "setting": "No pole; he holds himself up, with 0.32 s.",
+            "reads": "A stick of 1.665 m bears an error of 10 % at 0.31 s. Without a pole, 0.32 s is as late in proportion.",
+            "why": "Checks the allowed error against the source's figure. It writes 0.3 s, but its own lengths belong to 0.31 s; hence the tolerance."
+          },
+          "fall": {
+            "title": "The fall with the pole: 2.221 s",
+            "setting": "Straight pole of 12 m and 13 kg; nobody holds him.",
+            "reads": "From rest at 1° to 30°, reckoned step by step.",
+            "why": "Checks the page's integral against a reckoning in steps of 20 microseconds.",
+            "step": "The source says that torque is moment of inertia times angular acceleration. With the weight's tipping moment put in, the equation follows, and one reckons it forward."
+          },
+          "droop": {
+            "title": "Drooping pole: 254.3 kg·m²",
+            "setting": "Pole of 12 m and 13 kg, its ends 2 m lower; nobody holds him.",
+            "reads": "The pole cut into 20 000 pieces, each its mass times the square of its distance from the rope.",
+            "why": "Checks the formula for the drooping pole, which stands in no source.",
+            "step": "The source says that the moment of inertia is the sum of all pieces of mass times their distance squared. Each piece's height follows from the parabola; the body is added."
+          }
+        }
+      },
+      "symbols": {
+        "ropewalk_T": "time in which a small tilt grows 2.7-fold",
+        "ropewalk_I": "moment of inertia about the rope",
+        "ropewalk_G": "the weight's tipping moment per radian of tilt",
+        "ropewalk_IK": "the body's moment of inertia about the rope",
+        "ropewalk_M": "mass of the body",
+        "ropewalk_m": "mass of the pole",
+        "ropewalk_L": "length of the pole",
+        "ropewalk_h": "height of the centre of mass and the hands above the rope",
+        "ropewalk_g": "acceleration of free fall",
+        "ropewalk_taumax": "latest reaction that can still hold him",
+        "ropewalk_tau": "reaction time",
+        "ropewalk_ell": "length of the stick in the source",
+        "ropewalk_theta": "tilt from the vertical",
+        "ropewalk_dm": "mass of one piece of the pole",
+        "ropewalk_xy": "place of a piece: distance to the side and height above the rope",
+        "ropewalk_s": "droop of the ends"
+      }
+    }
+  }
+}

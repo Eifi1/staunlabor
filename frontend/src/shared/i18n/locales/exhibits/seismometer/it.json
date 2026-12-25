@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "seismometer": {
+      "at": {
+        "instrument": "In un telaio un peso pende da una molla morbida. Sul peso c’è una penna, sul telaio un foglio di carta. Se il pavimento trema, il telaio trema con lui e la penna traccia una linea sulla carta. I sismografi funzionano ancora oggi secondo questo principio, ma per lo più senza carta.",
+        "page": "Qui il pavimento oscilla dapprima su e giù due volte al secondo. Guardi il peso e la linea tratteggiata. Poi rallenti il pavimento, oppure lo muova Lei."
+      },
+      "view_scene": "Un telaio su un pavimento che oscilla, con un peso su una molla, la sua penna e un foglio con la linea",
+      "view_strip": "Il percorso del pavimento e la linea della penna negli ultimi 12 secondi",
+      "view_chart": "Quanto del percorso del pavimento sta sulla carta e quanto la massa lo segue, secondo il ritmo del pavimento",
+      "view_trick": "Con il pavimento veloce la carta dà il percorso, con quello lento l’accelerazione",
+      "scene": {
+        "mass": "Massa: {{mm}} mm",
+        "floor": "Pavimento: {{mm}} mm",
+        "caption": "La linea tratteggiata non si muove: segna l’altezza della massa a riposo. Se il pavimento sale, la carta sale con lui e la penna traccia verso il basso. Oltre 18 mm non arriva, lì finisce la carta."
+      },
+      "strip": {
+        "floor": "Percorso",
+        "written": "Linea della penna, capovolta",
+        "ago": "{{s}} s fa",
+        "now": "adesso",
+        "caption": "Il tratto spesso è il pavimento, quello sottile la linea della carta, con alto e basso scambiati. Se coincidono, lo strumento ha misurato bene."
+      },
+      "chart": {
+        "title": "Quota del percorso del pavimento, a regime",
+        "paper": "sulla carta",
+        "mass": "moto della massa",
+        "push": "letta come accelerazione",
+        "own": "ritmo proprio",
+        "foot": "Ritmo del pavimento, in secondi",
+        "foot_trick": "Ritmo del pavimento diviso per il ritmo proprio",
+        "caption": "A sinistra il pavimento oscilla veloce, a destra lento. A 1 l’oscillazione sulla carta è ampia quanto quella del pavimento; se le due vanno anche insieme nel tempo, lo mostra la striscia qui sopra. A destra del ritmo proprio della massa ne resta sempre meno, perché la massa segue il pavimento."
+      },
+      "play": {
+        "title": "Faccia tremare il pavimento",
+        "hint": "Metta il ritmo del pavimento a 10 s e guardi che cosa fa la massa. Oppure trascini Lei su e giù il pavimento nel disegno. «Strappo» lo solleva di colpo.",
+        "jerk": "Strappo",
+        "shake": "Chi muove il pavimento?",
+        "wave": "oscilla da sé",
+        "hand": "la Sua mano",
+        "ground": "Ritmo del pavimento",
+        "ground_hint": "Quanto dura un su e giù del pavimento.",
+        "amplitude": "Percorso del pavimento",
+        "amplitude_hint": "Quanto il pavimento si allontana dal centro in alto e in basso.",
+        "height": "Altezza del pavimento",
+        "height_hint": "Dove la Sua mano porta il pavimento. La segue a 100 mm al secondo al massimo.",
+        "own": "Ritmo proprio della massa",
+        "own_hint": "Quanto dura un’oscillazione della massa sulla sua molla quando la si spinge. Più lungo: molla più morbida o più massa.",
+        "damping": "Smorzamento",
+        "damping_hint": "Quanto frena lo smorzatore sotto la massa. Dal 100 % in su non oscilla più avanti e indietro dopo una spinta.",
+        "written": "Carta, a regime",
+        "mass": "Massa, a regime",
+        "accel": "Accelerazione massima del pavimento",
+        "next": "Dopo una spinta: oscillazione seguente",
+        "string": "Pendolo a filo con lo stesso ritmo",
+        "status": {
+          "true": "A regime l’oscillazione della penna è ampia quanto quella del pavimento, con un errore del 5 % al massimo: ±{{written}} mm per ±{{floor}} mm. La massa stessa si muove di ±{{mass}} mm.",
+          "more": "La penna scrive troppo: a regime ±{{written}} mm per ±{{floor}} mm. Con così poco smorzamento questo ritmo fa oscillare la massa, che si muove di ±{{mass}} mm.",
+          "less": "La penna scrive troppo poco: a regime ±{{written}} mm per ±{{floor}} mm. La massa segue il pavimento, di ±{{mass}} mm.",
+          "off": "La penna urta il bordo della carta. A regime dovrebbe scrivere ±{{written}} mm per ±{{floor}} mm del pavimento: la massa si mette a oscillare, di ±{{mass}} mm.",
+          "hand": "Ora è la Sua mano a muovere il pavimento. La penna scrive i movimenti rapidi. Se tiene fermo il pavimento a una nuova altezza, torna col tempo alla sua linea zero come se nulla fosse.",
+          "late": "A regime la penna oscilla circa quanto il pavimento, ±{{written}} mm per ±{{floor}} mm, ma spostata nel tempo: le due linee non coincidono. La massa si muove di ±{{mass}} mm."
+        }
+      },
+      "model": {
+        "intro": "Il telaio poggia sul pavimento, quindi si muove con lui. La massa pende da una molla e per inerzia tende a restare dov’è. La penna può scrivere solo quanto i due si allontanano. Le cifre qui valgono per lo strumento dell’inizio, con 5 s e il 70 % di smorzamento.",
+        "motion": "z dice di quanto il pavimento sta sopra la massa, misurato dal riposo. È la linea sulla carta. La spinge l’accelerazione del pavimento, molla e smorzatore la riportano indietro.",
+        "settled": "Così grande diventa la linea se il pavimento oscilla regolarmente. Due volte al secondo è dieci volte più veloce della massa da sola: allora 5 mm sono 5,0 mm sulla carta. A 10 s ne restano 1,2 mm.",
+        "mass": "Nemmeno la massa sta del tutto ferma. A due oscillazioni al secondo si muove ancora di 0,7 mm, il 14 % del percorso del pavimento. È soprattutto lo smorzatore a trascinarla. A 10 s sono 5,9 mm, più del pavimento stesso.",
+        "slow": "Se il pavimento oscilla molto più lentamente della massa, l’equazione si semplifica. Allora la carta non mostra più il percorso del pavimento ma la sua accelerazione. Più rigida è la molla, più piccola è la linea.",
+        "damping": "Perché frenare la massa? Con solo il 5 % di smorzamento starebbe più ferma su un pavimento veloce: si muoverebbe di 0,07 mm. Ma al suo ritmo oscillerebbe dieci volte più del pavimento, e dopo ogni spinta continuerebbe a lungo.",
+        "swings": "Così grande è, dopo una spinta, ogni oscillazione rispetto alla precedente dall’altra parte. Con il 70 % di smorzamento resta il 4,6 %, con il 5 % ancora l’85 %. Dal 100 % in su la massa non oscilla più avanti e indietro.",
+        "real": "I sismometri moderni non hanno né carta né penna. Molti tengono la massa quasi immobile nella custodia con una forza elettrica e misurano quanta forza serve. Di solito ce ne sono tre insieme: su-giù, nord-sud ed est-ovest."
+      },
+      "computed": {
+        "lines": "Il percorso del pavimento è fissato ogni 0,002 s e in mezzo segue una retta. Su una retta il pavimento non accelera, quindi la massa oscilla libera rispetto al telaio. Per questo c’è una soluzione esatta.",
+        "step": "Un passo: da distanza e velocità all’inizio si ottengono quelle alla fine. Oltre il 100 % di smorzamento, cosh e sinh prendono il posto di cos e sin.",
+        "exact": "A ogni spigolo delle rette salta solo la velocità del pavimento, mai quella della massa. Così si può calcolare ogni movimento, anche quello della Sua mano. Dopo uno strappo di 5 mm la penna dello strumento iniziale traccia 4,8 mm, va di 1,05 mm dall’altra parte e dopo 4,2 s è tornata entro 0,05 mm.",
+        "left_out": "Non sono nel modello: l’attrito della penna, il peso della molla e un pavimento che si inclina. Un sismografo orizzontale distingue a stento un’inclinazione da un’accelerazione. Al bordo della carta la penna nel disegno si ferma, il calcolo continua."
+      },
+      "sweet": {
+        "answer": "Come si misura un pavimento che trema se tutto trema con lui? Si appende qualcosa in modo così lasco che quasi non lo segue. Rispetto a quella massa si vede allora come si muove il pavimento.",
+        "limit": "Ma la massa è abbastanza lasca solo per movimenti più veloci del suo ritmo proprio. Segue un pavimento lento, e sulla carta resta poco. Un pavimento che sale e resta su, la penna lo dimentica del tutto.",
+        "two": "In compenso lo stesso strumento sa fare due cose, qui con il 70 % di smorzamento. Se il pavimento è cinque volte più veloce della massa, la carta dà il percorso giusto. Se è cinque volte più lento, del percorso resta solo il 4 %, ma la linea mostra ora l’accelerazione, e la mostra bene.",
+        "gate": "Perché anche le onde sismiche lente arrivino sulla carta, la massa deve essere ancora più lenta. Un pendolo a filo sarebbe lungo già 6,2 m per 5 s e circa 100 m per 20 s. Molti sismografi appendono perciò la massa come un cancelletto da giardino, a un asse quasi verticale. Lungo 30 cm e inclinato di 0,2 gradi, oscilla lento come il pendolo di 100 m.",
+        "quake": "Che cosa si può leggere nelle linee di più sismografi:",
+        "house": "Un’intera casa appoggiata lasca come questa massa:"
+      },
+      "trick": {
+        "caption": "Con il 70 % di smorzamento. A sinistra il pavimento è più veloce della massa: lì è giusto il percorso. A destra è più lento: lì è giusta l’accelerazione. Le due curve sono l’una lo specchio dell’altra."
+      },
+      "symbols": {
+        "z": "la linea sulla carta: pavimento meno massa",
+        "xdd": "accelerazione del pavimento",
+        "omega0": "pulsazione della massa sulla sua molla",
+        "T0": "ritmo proprio della massa",
+        "T": "ritmo del pavimento",
+        "h": "smorzamento, 1 vuol dire 100 %",
+        "Z": "massima oscillazione sulla carta",
+        "X": "massimo percorso del pavimento",
+        "Y": "massimo percorso della massa",
+        "r": "quante volte più veloce oscilla il pavimento della massa da sola",
+        "q": "un’oscillazione divisa per la precedente dall’altra parte",
+        "z01": "la linea sulla carta all’inizio e alla fine del passo",
+        "w01": "velocità del pavimento rispetto alla massa all’inizio e alla fine",
+        "tau": "durata di un passo, 0,002 s",
+        "E": "quanto lascia lo smorzamento di un passo",
+        "C": "abbreviazione del coseno",
+        "S": "abbreviazione del seno diviso per la pulsazione",
+        "omegad": "pulsazione della massa smorzata"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "seismometer_xdd": "accelerazione del pavimento",
+        "seismometer_omega0": "pulsazione della massa sulla sua molla",
+        "seismometer_T0": "ritmo proprio della massa",
+        "seismometer_T": "ritmo del pavimento",
+        "seismometer_h": "smorzamento, 1 vuol dire 100 %",
+        "seismometer_Z": "massima oscillazione sulla carta",
+        "seismometer_X": "massimo percorso del pavimento",
+        "seismometer_Y": "massimo percorso della massa",
+        "seismometer_q": "un’oscillazione divisa per la precedente dall’altra parte",
+        "seismometer_omega": "pulsazione del pavimento",
+        "seismometer_j": "unità immaginaria, j² = −1",
+        "seismometer_M": "la massa che porta la penna",
+        "seismometer_D": "forza dello smorzatore per velocità",
+        "seismometer_dz": "oscillazione sulla carta",
+        "seismometer_l": "lunghezza del filo del pendolo",
+        "seismometer_g": "accelerazione di caduta libera"
+      },
+      "cases": {
+        "seismometer": {
+          "fast": {
+            "title": "Pavimento veloce: 5,0 mm per 5 mm",
+            "setting": "Il pavimento oscilla di 5 mm due volte al secondo, la massa da sola in 5 s, con il 70 % di smorzamento.",
+            "reads": "La massima oscillazione sulla carta.",
+            "why": "Verifica con la formula del manuale che la carta mostri bene un pavimento veloce. La fonte usa numeri complessi, la pagina no."
+          },
+          "mass": {
+            "title": "La massa si muove di 0,70 mm",
+            "setting": "Il pavimento oscilla di 5 mm due volte al secondo, la massa da sola in 5 s, con il 70 % di smorzamento.",
+            "reads": "Il massimo percorso della massa, visto dalla stanza.",
+            "why": "Verifica quanto sta davvero ferma la massa. È il 14 % del percorso del pavimento.",
+            "step": "Il manuale dà il moto della massa rispetto al suolo. Aggiungendo il percorso del pavimento si ottiene quello della massa nella stanza: Y = X + Z, sommati come numeri complessi."
+          },
+          "corner": {
+            "title": "Al ritmo proprio: dieci volte troppo",
+            "setting": "Pavimento e massa hanno entrambi un ritmo di 5 s, il pavimento va di 1 mm, lo smorzamento è del 5 %.",
+            "reads": "L’oscillazione sulla carta divisa per il percorso del pavimento.",
+            "why": "Verifica che cosa accade senza un forte smorzamento. Al ritmo proprio conta solo lo smorzatore."
+          },
+          "slow": {
+            "title": "Pavimento lento: la carta mostra l’accelerazione",
+            "setting": "Il pavimento va su e giù di 10 mm una volta in 10 s, la massa oscilla da sola in 0,5 s, con il 70 % di smorzamento.",
+            "reads": "L’oscillazione sulla carta, convertita con la formula nell’accelerazione del pavimento.",
+            "why": "Verifica la seconda lettura della carta. La formula vale solo per movimenti lenti, perciò è ammesso uno scarto di un decimillesimo."
+          },
+          "halfwave": {
+            "title": "Dopo uno strappo: ogni oscillazione il 4,3 % della precedente",
+            "setting": "Il pavimento sale di 5 mm con uno strappo e resta su. Lo smorzamento è del 71 %, esattamente 1 diviso la radice di 2.",
+            "reads": "Il terzo punto di ritorno della penna diviso per il secondo.",
+            "why": "Verifica il calcolo a passi con cui la pagina segue anche la Sua mano. Si legge ogni 0,002 s, da qui il piccolo scarto."
+          },
+          "string": {
+            "title": "Per 2 s serve 1 m di filo",
+            "setting": "Il ritmo proprio della massa è di 2 s.",
+            "reads": "La lunghezza del pendolo a filo con lo stesso ritmo.",
+            "why": "Verifica perché i sismografi lenti non sono semplici pendoli. La fonte dice «quasi 2 secondi» per 1 m, perciò è ammesso l’1 %."
+          }
+        }
+      }
+    }
+  }
+}

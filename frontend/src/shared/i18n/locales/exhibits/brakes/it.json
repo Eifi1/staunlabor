@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "brakes": {
+      "at": {
+        "cars": "Due auto uguali viaggiano affiancate, una a 50 e l’altra a 60 km/h. I due conducenti vedono una palla sulla strada nello stesso momento e nello stesso punto, ed entrambi frenano con tutta la forza che la strada permette. La palla si trova dove l’auto più lenta riesce appena a fermarsi.",
+        "reaction": "Finché il conducente non frena, l’auto prosegue senza rallentare. L’Ufficio svizzero di prevenzione degli infortuni (UPI, in tedesco BFU) calcola con un tempo di reazione normale di circa 2 secondi; anche questa pagina comincia così.",
+        "wheels": "Una ruota frenata gira più lentamente di quanto l’auto avanzi. Se si frena troppo, smette del tutto di girare e scivola soltanto. Un sistema antibloccaggio (ABS) lo evita, e l’auto resta governabile."
+      },
+      "view_scene": "Due auto sulla strada con il loro spazio di reazione e il loro spazio di frenata",
+      "view_speed": "La velocità delle due auto lungo il percorso",
+      "view_grip": "L’aderenza in funzione dello slittamento su quattro strade",
+      "view_trick": "I quadrati delle velocità 50 e 60 e ciò che resta fra loro",
+      "play": {
+        "title": "Entrambe frenano nello stesso momento",
+        "hint": "Faccia andare le due auto e cambi la velocità, il tempo di reazione e la strada. Ogni modifica le riporta all’inizio.",
+        "caption": "Ogni riga dà la velocità iniziale e poi spazio di reazione + spazio di frenata = strada percorsa finora. La linea tratteggiata mostra dove si ferma l’auto più lenta. Le distanze sono in scala, le auto sono disegnate più grandi.",
+        "now": "ora {{v}} km/h",
+        "here": "qui ancora {{v}} km/h",
+        "reaction_way": "Spazio di reazione",
+        "braking_way": "Spazio di frenata",
+        "slow": "Velocità della prima auto",
+        "slow_hint": "La più lenta delle due.",
+        "more": "La seconda va più veloce di",
+        "more_hint": "Quanto è più veloce la seconda auto.",
+        "reaction": "Tempo di reazione",
+        "reaction_hint": "Da quando vede a quando frena, uguale per i due conducenti. L’UPI calcola circa 2 s.",
+        "road": "Strada",
+        "roads": {
+          "dry": "asciutta",
+          "wet": "bagnata",
+          "snow": "neve",
+          "ice": "ghiaccio"
+        },
+        "brakes": "Ruote",
+        "kinds": {
+          "abs": "con ABS",
+          "locked": "bloccate",
+          "abs_note": "In questo modello l’ABS tiene sempre lo slittamento migliore. Uno vero vi oscilla attorno.",
+          "locked_note": "Le ruote sono ferme dal primo istante e scivolano. Così l’auto non si può nemmeno sterzare."
+        },
+        "status": {
+          "drive": "I due conducenti vedono la palla nello stesso momento e nello stesso punto.",
+          "rest": "Dove l’auto partita da {{slow}} km/h è ferma, dopo {{way}} m, la seconda va ancora a {{rest}} km/h.",
+          "unbraked": "Dove l’auto partita da {{slow}} km/h è ferma, dopo {{way}} m, il secondo conducente non ha ancora frenato. La sua auto va a {{rest}} km/h."
+        },
+        "rest_tile": "La seconda auto dove è ferma la prima",
+        "floor_tile": "Lo stesso senza tempo di reazione",
+        "further_tile": "Quanto va più lontano la seconda",
+        "ratio_tile": "Frenata della seconda rispetto alla prima",
+        "slows_tile": "Decelerazione",
+        "slip_tile": "Slittamento delle ruote"
+      },
+      "chart": {
+        "way": "Strada in m",
+        "speed": "Velocità in km/h",
+        "from": "da {{v}} km/h",
+        "speed_caption": "La velocità lungo il percorso. All’inizio resta uguale, finché il conducente reagisce. Poi cala, prima dolcemente e negli ultimi metri di colpo. L’anello mostra quanto va veloce la seconda auto dove la prima è ferma.",
+        "slip": "Slittamento in %",
+        "grip": "Aderenza",
+        "grip_caption": "Quanto aderisce uno pneumatico secondo quanto scivola: a sinistra la ruota gira libera, a destra è bloccata. La linea tratteggiata indica lo slittamento migliore. Il punto pieno mostra con quale slittamento frenano ora le ruote."
+      },
+      "sweet": {
+        "trick": "Un freno toglie a un’auto la stessa energia a ogni metro, non la stessa velocità. L’energia cresce con il quadrato della velocità: 50 × 50 fa 2500, 60 × 60 fa 3600. Lo spazio di frenata della prima auto consuma 2500. Nello stesso tratto di frenata anche la seconda perde 2500, e gliene restano 1100. È il quadrato di 33: va ancora a 33 km/h, non a 10.",
+        "caption": "A sinistra il quadrato di 60, con dentro quello di 50. Il bordo che avanza è grande come il quadrato a destra, di lato 33.",
+        "reaction": "A questo si aggiunge il tempo di reazione. In 2 s la seconda auto percorre 5,6 m più della prima prima di frenare, e quei metri le mancano alla fine. Così 33 km/h diventano 50. Con 1 s di reazione sarebbero 42.",
+        "double": "Da qui il titolo di questa pagina: il doppio della velocità, quattro volte la strada. Da 100 km/h lo spazio di frenata sull’asciutto è di 39,3 m, da 50 km/h di 9,8 m. Lo spazio di reazione invece raddoppia soltanto. Con 2 s di reazione, l’intero spazio di arresto diventa quindi due volte e mezzo più lungo: 94,9 m invece di 37,6."
+      },
+      "model": {
+        "intro": "Lo spazio di arresto ha due parti. Nella prima l’auto non sente ancora nulla: il conducente vede, decide e preme il freno.",
+        "reaction": "Lo spazio di reazione è velocità per tempo di reazione. Con 2 s sono 27,8 m da 50 km/h e 33,3 m da 60 km/h.",
+        "energy_intro": "Nella seconda parte l’auto cede la sua energia di movimento a freni e pneumatici. La strada può trattenerla al massimo con l’aderenza μ per il suo peso.",
+        "energy": "L’energia di movimento è uguale alla forza frenante per lo spazio di frenata. La massa si semplifica, e lo spazio di frenata cresce con il quadrato della velocità.",
+        "energy_numbers": "Sull’asciutto l’UPI calcola per un’auto un’aderenza di 1,0, come questa pagina. Da 50 km/h si ottengono 9,8 m di frenata e 37,6 m di arresto, da 60 km/h 14,2 m e 47,5 m. Una velocità 1,2 volte maggiore dà uno spazio di frenata 1,44 volte maggiore.",
+        "rest_intro": "Quanto va veloce allora la seconda auto dove la prima è ferma? Dalla sua energia si toglie quella che il freno le ha preso fin lì.",
+        "rest": "Il quadrato della velocità rimasta è la differenza dei due quadrati più una parte per il tempo di reazione. La formula vale se in quel punto la seconda auto sta già frenando; altrimenti va ancora a piena velocità.",
+        "rest_numbers": "Senza tempo di reazione la strada sparisce dal conto: sull’asfalto come sul ghiaccio restano 33 dei 60 km/h, solo che sul ghiaccio il punto è molto più lontano. Da 50 km/h lo spazio di frenata è di 12,0 m sul bagnato, 32,8 m sulla neve e 98,4 m sul ghiaccio. E dove un’auto partita da 30 km/h è ferma, dopo 20,2 m, un conducente a 50 km/h con 2 s di reazione non ha ancora frenato affatto.",
+        "slip_intro": "Da dove viene l’aderenza? Uno pneumatico frena solo se scivola un po’. Quanto, lo dice lo slittamento.",
+        "slip": "Lo slittamento confronta la velocità con cui rotola la ruota con quella dell’auto. A 0 la ruota gira libera, a 1, cioè 100 %, è ferma.",
+        "grip": "La «Magic Formula» di Hans B. Pacejka descrive pneumatici misurati con quattro numeri. La sua forma non ha una particolare ragione fisica: semplicemente si adatta bene.",
+        "grip_numbers": "Con i numeri usati qui lo pneumatico aderisce meglio al 18 % di slittamento sull’asciutto e al 9 % sul bagnato; un’altra fonte indica per lo slittamento migliore circa dall’8 al 25 %. Su neve e ghiaccio il massimo piatto di queste curve sta più in alto, al 31 e al 39 %. In questo modello le ruote bloccate richiedono il 9 % di frenata in più sull’asciutto e il 29 % sul bagnato.",
+        "antilock": "Un ABS allenta il freno di una ruota che sta per bloccarsi e poi lo stringe di nuovo, in alcuni sistemi 15 volte al secondo. Il vantaggio principale è che l’auto resta governabile: uno pneumatico bloccato non trasmette forze laterali. Un ABS vero non accorcia sempre lo spazio di frenata. Anche sull’asciutto può allungarsi, e su ghiaia sciolta o neve perfino di molto. In questo modello ciò non succede."
+      },
+      "computed": {
+        "system": "Per ogni istante la pagina calcola fin dove è arrivata ciascuna auto. Finché il conducente reagisce, è velocità per tempo; poi la velocità cala in modo uniforme. Sono formule chiuse; nulla è approssimato passo per passo.",
+        "way": "La strada percorsa durante la frenata, finché l’auto si ferma.",
+        "best": "Lo slittamento migliore. Il seno è massimo dove il suo angolo raggiunge π/2. Da lì si ricava φ, e lo slittamento corrispondente si cerca dimezzando.",
+        "left_out": "Sono tralasciati: il breve tempo finché il freno morde del tutto; le oscillazioni di un ABS vero; il fatto che l’aderenza cambia con velocità, carico, temperatura e usura; l’aquaplaning; la resistenza dell’aria e le pendenze. La pagina non calcola che cosa accade in un urto.",
+        "cautious": "Altri calcolano con più prudenza. Sul bagnato l’UPI usa 0,75 invece dello 0,82 di questa pagina e ottiene 13,1 m di frenata da 50 km/h. Nella ricostruzione degli incidenti 0,7 è un valore di base comune; con quello sono 14 m invece di 9,8."
+      },
+      "symbols": {
+        "sr": "spazio di reazione",
+        "sb": "spazio di frenata",
+        "v": "velocità all’inizio",
+        "t": "tempo di reazione",
+        "m": "massa dell’auto",
+        "mu": "aderenza fra pneumatico e strada",
+        "g": "accelerazione di gravità",
+        "vr": "velocità della seconda auto dove la prima è ferma",
+        "v1": "velocità della prima auto",
+        "v2": "velocità della seconda auto",
+        "kappa": "slittamento, da 0 a 1",
+        "omega": "velocità angolare della ruota",
+        "R": "raggio della ruota",
+        "phi": "grandezza intermedia che cresce con lo slittamento",
+        "B": "quanto è ripido l’inizio della curva",
+        "C": "forma della curva",
+        "D": "aderenza massima",
+        "E": "curvatura vicino al massimo",
+        "x": "strada dal momento in cui il conducente vede la palla",
+        "tau": "tempo da quel momento",
+        "best": "slittamento migliore"
+      }
+    },
+    "checks": {
+      "cases": {
+        "brakes": {
+          "fifty": {
+            "title": "Da 50 km/h: 37,6 m fino all’arresto",
+            "setting": "Strada asciutta, 2 s di reazione, la prima auto a 50 km/h.",
+            "reads": "Per 50 km/h la tabella dell’UPI dà 27,8 m di reazione, 9,8 m di frenata e 37,6 m di arresto. Suppone un coefficiente d’attrito di 1,0 e un tempo di reazione di 2 secondi.",
+            "why": "Verifica l’intero spazio di arresto con la tabella dell’ufficio svizzero. La pagina ottiene 37,613 m; la tabella è arrotondata a 0,1 m."
+          },
+          "sixty": {
+            "title": "Da 60 km/h: 14,2 m di frenata",
+            "setting": "Strada asciutta, la seconda auto a 60 km/h.",
+            "reads": "Spazio di frenata di un’automobile su carreggiata asciutta da 60 km/h: 14,2 m.",
+            "why": "Verifica lo spazio di frenata dell’auto più veloce. La pagina ottiene 14,163 m; la tabella è arrotondata a 0,1 m."
+          },
+          "hundred": {
+            "title": "Il doppio della velocità: 39,3 m",
+            "setting": "50 contro 100 km/h sull’asciutto.",
+            "reads": "La tabella dell’UPI dà uno spazio di frenata di 39,3 m per 100 km/h e di 9,8 m per 50 km/h.",
+            "why": "Verifica che il doppio della velocità quadruplichi lo spazio di frenata. La pagina ottiene 39,341 m."
+          },
+          "thirty": {
+            "title": "30 contro 50: non ha ancora frenato",
+            "setting": "La prima auto a 30, la seconda a 50 km/h, 2 s di reazione.",
+            "reads": "Dove un’auto partita da 30 km/h si ferma dopo una frenata a fondo, l’auto a 50 km/h è ancora nella fase di reazione.",
+            "why": "Verifica che lì alla seconda auto non manchi nulla della sua velocità. La prima si ferma dopo 20,2 m, la seconda frena solo dopo 27,8 m."
+          },
+          "ice": {
+            "title": "Senza tempo di reazione, sul ghiaccio: 33 km/h",
+            "setting": "50 contro 60 km/h sul ghiaccio, tempo di reazione 0.",
+            "reads": "Lo spazio di frenata è la velocità al quadrato divisa per due volte l’accelerazione di gravità per il coefficiente d’attrito.",
+            "why": "Verifica che senza tempo di reazione la strada sparisca. A mano: √(60² − 50²) = √1100 = 33,166 km/h.",
+            "step": "Nessuna fonte scrive la formula così. La seconda auto frena lungo lo spazio di frenata della prima, v₁²/(2μg). Il quadrato della sua velocità vi perde 2μg per questo spazio, cioè proprio v₁². Resta v₂² − v₁²."
+          },
+          "locked": {
+            "title": "Bloccate sul bagnato: 0,64",
+            "setting": "Strada bagnata, ruote bloccate: 100 % di slittamento.",
+            "reads": "La Magic Formula, con i numeri per l’asfalto bagnato: B = 12, C = 2,3, D = 0,82, E = 1.",
+            "why": "Verifica l’aderenza alla fine della curva. A mano: 0,82 · sin(2,3 · arctan(arctan 12)) = 0,6372."
+          }
+        }
+      },
+      "symbols": {
+        "brakes_s": "spazio di arresto",
+        "brakes_sb": "spazio di frenata",
+        "brakes_v": "velocità all’inizio",
+        "brakes_t": "tempo di reazione",
+        "brakes_mu": "aderenza fra pneumatico e strada",
+        "brakes_g": "accelerazione di gravità",
+        "brakes_s1": "spazio di arresto della prima auto",
+        "brakes_v1": "velocità della prima auto",
+        "brakes_v2": "velocità della seconda auto",
+        "brakes_vr": "velocità della seconda auto dove la prima è ferma",
+        "brakes_B": "quanto è ripido l’inizio della curva",
+        "brakes_C": "forma della curva",
+        "brakes_D": "aderenza massima"
+      }
+    }
+  }
+}

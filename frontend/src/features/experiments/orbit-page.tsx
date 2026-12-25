@@ -7,6 +7,7 @@ import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
+import { CHECKS } from "./checks/orbit";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HUE, OrbitComputed, OrbitModel, OrbitTrick } from "./orbit-sections";
 import { BuildPending } from "./build-pending";
@@ -147,6 +148,7 @@ export function OrbitPage() {
   return (
     <ExhibitFrame
       exhibit="orbit"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.orbit.at.mountain")}</p>

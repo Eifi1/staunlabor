@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "darkroom": {
+      "at": {
+        "film": "Ante usted hay un trocito diminuto de película en blanco y negro, de 48 micrómetros de ancho, alrededor de una vigésima de milímetro. Acaba de exponerse: una luna sobre una casa. No se ve nada de ello.",
+        "lens": "Bajo la lupa hay unos cuantos granos de bromuro de plata. En algunos hay unos pocos átomos de plata sueltos. Ponga la película en el revelador y observe qué granos se vuelven negros."
+      },
+      "view": {
+        "film": "Un trocito de película con una luna sobre una casa y, al lado, algunos de sus granos bajo la lupa",
+        "chart": "El ennegrecimiento de la película según la luz, con la luna y la pared de la casa",
+        "trick": "La proporción de granos revelados según los átomos por grano, para un umbral de un átomo y de cuatro",
+        "latent": "Expuesta, aún sin revelar",
+        "negative": "Negativo",
+        "print": "Copia",
+        "lens": "Lupa: 5 × 4 granos",
+        "size": "Imagen: 48 × 32 µm"
+      },
+      "play": {
+        "title": "Exponer, revelar, copiar",
+        "hint": "Revele la película y pase después a la copia. La luz, el tamaño del grano y el umbral se pueden cambiar en todo momento; los dados dan una película nueva, a la que llegan otros fotones.",
+        "develop": "Revelar",
+        "fresh": "Película nueva",
+        "stage": "Lo que se ve",
+        "latent": "Expuesta",
+        "negative": "Negativo",
+        "print": "Copia",
+        "caption": "A la izquierda, la imagen; a la derecha, algunos granos del borde de la luna. Los puntos son átomos de plata, contados hasta doce; los granos con borde oscuro tienen suficientes. Se dibuja una sola capa de granos iguales, puestos como baldosas; en la película real están desordenados y unos sobre otros.",
+        "light": "Luz en la luna",
+        "light_hint": "Cuántos fotones absorbe un grano por micrómetro cuadrado donde la imagen es más clara. En este modelo cada uno deja un átomo de plata.",
+        "grain": "Tamaño del grano",
+        "grain_hint": "La arista de un grano. Los granos reales suelen medir de 0,2 a 2 µm. Los grandes captan más luz, pero dibujan una imagen más basta.",
+        "threshold": "Átomos necesarios",
+        "threshold_hint": "Cuántos átomos de plata necesita un grano para que el revelador lo ennegrezca. En la película real son unos cuatro.",
+        "atoms": "Átomos por grano",
+        "in_moon": "en la luna, en promedio",
+        "moon": "Negro en la luna",
+        "wall": "Negro en la pared",
+        "on_film": "de los granos del negativo",
+        "half": "Luz para la mitad de los granos",
+        "gain": "Amplificación",
+        "billion": "mil millones",
+        "ions": "Iones de plata por grano",
+        "contrast": "Punto más empinado de la curva",
+        "contrast_note": "ennegrecimiento por diez veces más luz",
+        "stray": "Negros por luz parásita",
+        "stray_note": "de un millón de granos, con 0,1 átomos por grano",
+        "status": {
+          "latent": "La imagen ya está en la película: en la luna un grano tiene {{atoms}} átomos de plata en promedio, y el {{moon}} % de los granos tiene los {{needed}} necesarios. No se puede ver nada de eso.",
+          "negative": "En el negativo es negro el {{moon}} % de los granos en la luna y el {{wall}} % en la pared de la casa, que recibió la mitad de luz.",
+          "print": "En la copia es negro el {{moon}} % de los granos en la luna y el {{wall}} % en la pared de la casa.",
+          "faint": "Llegó muy poca luz: incluso en la luna, menos del 1 % de los granos tiene los {{needed}} átomos de plata necesarios. El revelador no encontrará casi nada."
+        }
+      },
+      "chart": {
+        "moon": "Luna",
+        "wall": "Pared",
+        "axis_density": "Ennegrecimiento",
+        "axis_light": "Luz, fotones por µm²",
+        "caption": "Cuánto se ennegrece la película con cuánta luz: su película (línea continua) y, si es distinta, la del principio, con granos de 1 µm y cuatro átomos necesarios (línea discontinua)."
+      },
+      "trick": {
+        "one": "1 átomo",
+        "four": "4 átomos",
+        "axis_share": "Granos revelados en %",
+        "axis_atoms": "Átomos de plata por grano, en promedio",
+        "caption": "La proporción de granos que se vuelven negros si basta un átomo y si hacen falta cuatro. Línea discontinua: una décima de átomo por grano, es decir, solo un poco de luz parásita."
+      },
+      "model": {
+        "intro": "Una película en blanco y negro es una capa de gelatina llena de cristales diminutos, casi siempre de bromuro de plata; se llaman granos. Cuando un grano absorbe un fotón, una partícula de luz, se libera un electrón y un ion de plata se convierte en un átomo de plata.",
+        "mean": "Cuántos átomos de plata recibe un grano en promedio: la luz por la superficie del grano. Un grano el doble de ancho capta cuatro veces más.",
+        "chance": "A qué granos llegan los fotones es azar, como las gotas de lluvia en los adoquines. Con dos átomos en promedio, algunos granos no tienen ninguno y otros cinco. Al revelador solo le sirve un grano cuando hay unos cuatro átomos juntos.",
+        "share": "La proporción de granos con al menos n átomos: todos menos los que tienen ninguno, uno, dos, etcétera, hasta n − 1. Cada una de esas proporciones es la de la distribución de Poisson.",
+        "share_numbers": "En la película de la página, un grano de la luna tiene 8 átomos en promedio: el 95,8 % de los granos tiene sus cuatro. A la pared de la casa llega la mitad de luz, 4 átomos en promedio, y como los reparte el azar, solo el 56,7 % tiene suficientes. Esa es la imagen, mucho antes de que se vea.",
+        "developer": "El revelador es una disolución que convierte iones de plata en plata, pero rápidamente solo donde ya hay una mota de plata. Un grano con átomos suficientes se vuelve plata por entero, y la plata tan fina es negra. Los demás granos los disuelve después un baño fijador.",
+        "gain": "Cuántos iones de plata hay en un cubo de bromuro de plata y cuántos son por cada átomo necesario. Con 1 µm son 21 000 millones; con cuatro átomos necesarios, 5200 millones por cada uno.",
+        "black_intro": "Los granos negros están en la película al azar, unos sobre otros. Solo pasa la luz que logra esquivarlos todos.",
+        "density": "El ennegrecimiento cuenta las potencias de diez en que la película debilita la luz. Crece por igual con la proporción de granos negros.",
+        "curve": "La página supone c = 3. Con todos los granos negros, el ennegrecimiento es 1,30 y pasa una vigésima parte de la luz. Dibujada según la luz en potencias de diez, la curva tiene forma de S: abajo, demasiada poca luz; arriba, ya no quedan granos. En su punto más empinado sube 2,34 por diez veces más luz.",
+        "print_intro": "En el negativo la luna es negra. Si se envía luz a través del negativo a una segunda película, todo se invierte otra vez: detrás de la luna negra la segunda queda a oscuras y por eso sale clara. Esa es la copia.",
+        "print": "Los átomos por grano en la copia: cuanto más negro el negativo, menos. La página elige la luz de modo que, detrás del ennegrecimiento medio, la mitad de los granos reciba suficiente.",
+        "print_numbers": "Con la película de la página, en la luna de la copia sigue siendo negro el 1,5 % de los granos, y en la pared de la casa el 35,4 %. El cielo oscuro queda casi del todo negro: la copia es más dura que la imagen, porque aquí actúan dos curvas empinadas una tras otra.",
+        "left_out": "Más sencillo que la realidad: el umbral no es nítido. Según una revisión, un grano con 3 a 6 átomos tiene solo un 50 % de probabilidad, y para estar seguro hacen falta unos 30. A menudo se pierden electrones, así que un grano real necesita más fotones. Las películas reales mezclan granos de muchos tamaños, lo que aplana la curva. La luz muy débil o muy breve actúa menos de lo que su cantidad haría esperar, y algunos granos se vuelven negros sin luz. La página no calcula el tiempo ni la química del revelador.",
+        "to_camera": "Cómo lleva la lente la imagen a la película:",
+        "to_electrons": "Otra imagen hecha de impactos sueltos, esta vez de electrones:"
+      },
+      "computed": {
+        "system": "Todas las proporciones salen de la suma de la distribución de Poisson; la luz para la mitad de los granos, de partir por la mitad una y otra vez. Si bastara un solo impacto, sería una ecuación diferencial lineal de primer orden, como la planteó Silberstein en 1922 en el laboratorio de Kodak.",
+        "one_hit": "Cada fotón más solo alcanza un grano nuevo si cae en uno que aún no ha recibido ninguno. Por eso la proporción de estos disminuye exponencialmente.",
+        "drawn": "Para cada grano dibujado se echa un dado una vez; de ello y de la luz en su sitio sale el número de sus átomos. Más luz nunca quita un átomo a un grano. Para la copia se echan los dados de nuevo, y su luz sale del ennegrecimiento medio del negativo en cada sitio."
+      },
+      "sweet": {
+        "amplifier": "La película recuerda una imagen porque cada grano decide por sí mismo: átomos de plata suficientes o no. La luz apenas hace nada, solo pone un puñado de átomos como marca. El trabajo lo hace el revelador, que convierte por entero en plata un grano marcado.",
+        "threshold": "Que uno no baste es una ventaja. Con un poco de luz parásita, una décima de átomo por grano, en este modelo se volvería negro el 9,5 % de los granos si bastara un átomo. Si hacen falta cuatro, son cuatro de un millón. El precio: hasta que la mitad de los granos tiene bastante, la película necesita en este modelo algo más de cinco veces más luz. También los granos finos necesitan más luz: con la mitad de arista, cuatro veces más."
+      },
+      "symbols": {
+        "H": "luz: fotones que un grano absorbe por µm² de su cara",
+        "a": "arista de un grano",
+        "P": "proporción de granos que se pueden revelar",
+        "n": "átomos de plata que un grano necesita para ello",
+        "k": "átomos de plata en un grano concreto",
+        "N": "iones de plata en un grano",
+        "V": "amplificación: átomos de plata tras el revelado por cada átomo necesario",
+        "rho": "densidad del bromuro de plata",
+        "M": "masa molar del bromuro de plata",
+        "NA": "número de Avogadro, partículas por mol",
+        "D": "ennegrecimiento (densidad óptica)",
+        "T": "proporción de la luz que atraviesa la película",
+        "c": "superficie de todos los granos juntos, dividida por la de la película",
+        "lambda_print": "número medio de átomos en un grano de la copia",
+        "lambda_half": "número medio con el que la mitad de los granos tiene átomos suficientes",
+        "D_half": "ennegrecimiento cuando la mitad de los granos es negra",
+        "P1": "proporción de granos que han absorbido al menos un fotón",
+        "lambda": "átomos de plata en un grano, en promedio"
+      }
+    },
+    "checks": {
+      "cases": {
+        "darkroom": {
+          "one_hit": {
+            "title": "Un fotón por grano alcanza el 63,2 %",
+            "setting": "Granos de 1 µm a los que basta un átomo, un fotón por µm².",
+            "reads": "Con N granos iguales de superficie S y n cuantos de luz, el número de granos alcanzados es q = N·(1 − e^(−nS)).",
+            "why": "Comprueba la página con la fórmula de Silberstein de 1922. A mano: 1 − 1/e = 0,632. Aunque en promedio hay un fotón por grano, el 37 % se queda sin ninguno."
+          },
+          "ninety_five": {
+            "title": "7,75 átomos en promedio: el 95 % tiene cuatro",
+            "setting": "La película de la página con 7,7535 fotones por µm².",
+            "reads": "La tabla de la distribución chi-cuadrado da 15,507 para 8 grados de libertad y el 95 %. La suma de la distribución de Poisson es la misma función, con 2λ y 2n.",
+            "why": "Comprueba la proporción de granos con una tabla independiente. La mitad de 15,507 es 7,7535; ahí el 95 % de los granos debe tener cuatro átomos o más."
+          },
+          "double_size": {
+            "title": "El doble de ancho: una cuarta parte de la luz",
+            "setting": "Granos de 2 µm en vez de 1 µm, cuatro átomos necesarios.",
+            "reads": "La sensibilidad de un grano es proporcional a su superficie vista desde arriba.",
+            "why": "Comprueba cómo cuenta el tamaño del grano: la luz para la mitad de los granos es cuatro veces mayor con 1 µm que con 2 µm."
+          },
+          "stray": {
+            "title": "Una décima de átomo por grano: 3,85 de un millón",
+            "setting": "La película de la página con 0,1 fotones por µm².",
+            "reads": "Con λ sucesos en promedio, el número k tiene la probabilidad λ^k·e^(−λ)/k!. Una marca eficaz necesita al menos cuatro átomos de plata.",
+            "why": "Comprueba la proporción pequeña, en la que 1 menos una suma cercana a 1 perdería exactitud.",
+            "step": "Se suman las probabilidades de 4, 5, 6 y más átomos. La primera sola, 0,1⁴/24 · e^(−0,1), da 3,77 de un millón."
+          },
+          "gain": {
+            "title": "5190 millones de átomos de plata por cada uno necesario",
+            "setting": "La película de la página: granos de 1 µm, cuatro átomos necesarios.",
+            "reads": "El revelador amplifica hasta varios miles de millones de veces. El bromuro de plata tiene 6,473 g/cm³ y 187,77 g/mol.",
+            "why": "Comprueba si un grano de la página cuadra con la amplificación que da la fuente.",
+            "step": "Un cubo de 1 µm pesa 6,473 · 10⁻¹² g. Dividido por la masa molar y multiplicado por el número de Avogadro son 2,076 · 10¹⁰ iones de plata; la cuarta parte, 5,19 · 10⁹."
+          },
+          "blackest": {
+            "title": "La película no pasa de 1,303",
+            "setting": "La película de la página con 200 fotones por µm²: todos los granos son negros.",
+            "reads": "El ennegrecimiento es el logaritmo decimal negativo de la proporción transmitida, y con un exponente de atenuación τ es τ/ln 10.",
+            "why": "Comprueba el ennegrecimiento en lo alto de la curva, con las tres capas de granos supuestas.",
+            "step": "Granos repartidos al azar, en total tres veces la superficie de la película, dejan libre un punto con la probabilidad e^(−3), el término cero de la distribución de Poisson. Su logaritmo decimal es −1,3029."
+          }
+        }
+      },
+      "symbols": {
+        "darkroom_P": "proporción de granos que se pueden revelar",
+        "darkroom_k": "átomos de plata en un grano concreto",
+        "darkroom_H": "luz: fotones que un grano absorbe por µm² de su cara",
+        "darkroom_a": "arista de un grano",
+        "darkroom_V": "amplificación: átomos de plata tras el revelado por cada átomo necesario",
+        "darkroom_M": "masa molar del bromuro de plata",
+        "darkroom_T": "proporción de la luz que atraviesa la película",
+        "darkroom_D": "ennegrecimiento (densidad óptica)",
+        "darkroom_c": "superficie de todos los granos juntos, dividida por la de la película",
+        "darkroom_lambda": "átomos de plata en un grano, en promedio",
+        "darkroom_rho": "densidad del bromuro de plata",
+        "darkroom_NA": "número de Avogadro, partículas por mol",
+        "darkroom_N": "número de granos",
+        "darkroom_q": "número de granos alcanzados",
+        "darkroom_m": "número de fotones",
+        "darkroom_S": "superficie de un grano, dividida por la de la película",
+        "darkroom_F": "función de distribución de la chi-cuadrado, aquí con 8 grados de libertad"
+      }
+    }
+  }
+}

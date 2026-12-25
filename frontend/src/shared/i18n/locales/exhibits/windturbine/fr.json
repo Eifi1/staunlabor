@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "windturbine": {
+      "at": {
+        "wheel": "Une roue se dresse dans le vent, vue de côté. Le vent vient de la gauche ; les points colorés sont l'air qui traverse la roue, les gris l'air qui passe à côté.",
+        "brake": "La roue tire sa puissance de la vitesse de l'air : elle le freine. Vous réglez ce qui reste du vent loin derrière la roue.",
+        "tube": "Freinez plus fort, et chaque mètre cube donne davantage. Mais l'air freiné a besoin de plus de place : le tube s'élargit derrière et se resserre devant, et plus de vent passe à l'extérieur."
+      },
+      "view_scene": "L'éolienne vue de côté, l'air qui la traverse et celui qui la contourne, et le partage du vent sous forme de barre",
+      "view_chart": "Puissance par mètre carré du cercle de la roue selon le vent",
+      "view_trick": "Ce qui passe, ce qu'il cède et ce que la roue capte, selon le vent qui reste",
+      "play": {
+        "title": "Freiner le vent",
+        "hint": "Réglez ce qui reste du vent derrière la roue et cherchez le réglage où la roue capte le plus.",
+        "caption": "La barre partage le vent qui traverserait le cercle de la roue si elle n'était pas là. La roue est ici la roue idéale du calcul. Elle est toujours dessinée à la même taille, et l'air va plus vite qu'en réalité.",
+        "best": "Freiner au mieux",
+        "rest": "Vent qui reste",
+        "rest_hint": "La vitesse de l'air loin derrière la roue, rapportée à celle du vent devant. 100 % signifie : pas freiné.",
+        "wind": "Vent",
+        "wind_hint": "Devant la roue. Les repères : 8 m/s et le double.",
+        "diameter": "Diamètre",
+        "diameter_hint": "Le repère à 126 m est l'éolienne de référence, un projet publié de 5 MW. Les autres tailles sont supposées construites de la même façon, avec la même puissance par mètre carré.",
+        "mean": "Vent moyen de l'année",
+        "mean_hint": "Seulement pour la production annuelle. La fréquence des vents plus faibles et plus forts est supposée (distribution de Rayleigh).",
+        "ahead": "devant",
+        "at_wheel": "à la roue, {{m}} m",
+        "behind": "loin derrière",
+        "share": {
+          "caught": "capté",
+          "left": "poursuit",
+          "round": "à côté",
+          "most": "au plus"
+        },
+        "status": {
+          "free": "La roue ne freine pas : tout le vent passe, et elle ne capte rien.",
+          "gentle": "Freinage doux : {{through}} % du vent traversent la roue, mais ne cèdent que {{given}} % de leur énergie. Capté : {{caught}} %.",
+          "best": "Dans ce modèle, on ne peut pas faire mieux : {{through}} % du vent traversent la roue et cèdent {{given}} % de leur énergie. Capté : {{caught}} %.",
+          "hard": "Freinage trop fort : ce qui passe cède {{given}} % de son énergie, mais {{round}} % du vent passent à l'extérieur. Capté : {{caught}} %."
+        },
+        "wind_tile": "Dans le vent par ce cercle",
+        "caught_tile": "La roue idéale capte ici",
+        "best_tile": "Elle capte au plus",
+        "machine_tile": "Courant de l'éolienne de référence",
+        "machine_off": "Elle est à l'arrêt : elle ne tourne qu'entre 3 et 25 m/s.",
+        "year_tile": "Électricité sur un an",
+        "capacity_tile": "Part d'une année à pleine puissance",
+        "even_tile": "Électricité sur un an de vent constant"
+      },
+      "chart": {
+        "caption": "Les courbes : la puissance du vent, le maximum qu'une roue idéale en capte et le courant de l'éolienne de référence. Les points : la roue idéale telle que vous la freinez (absent s'il sort du graphique) et l'éolienne.",
+        "wind_line": "dans le vent",
+        "best_line": "au plus 59,3 %",
+        "machine_line": "éolienne de référence",
+        "axis_wind": "Vent (m/s)",
+        "axis_power": "W par m²"
+      },
+      "trick": {
+        "caption": "De gauche à droite, la roue freine de moins en moins. Une courbe monte, l'autre descend ; la roue capte leur produit.",
+        "through": "vent qui traverse la roue",
+        "given": "énergie qu'il y cède",
+        "caught": "capté : l'un multiplié par l'autre",
+        "axis": "vent qui reste"
+      },
+      "sweet": {
+        "trick": "Il faut deux choses à la roue : beaucoup d'air, et beaucoup de la vitesse de cet air. Les deux à la fois, c'est impossible. L'air qui repart plus lentement a besoin de plus de place, il s'accumule donc devant la roue, et une partie du vent passe à l'extérieur. Qui veut tout prendre reçoit moins d'air.",
+        "numbers": "Le mieux est de laisser un tiers de la vitesse. Si l'on divise la puissance du vent en 27 parts, 9 passent alors à l'extérieur, 2 repartent avec l'air et 16 sont captées par la roue : 16/27, soit 59,3 %. Inutile de viser juste : entre un cinquième et la moitié, on reste au-dessus de 56 %.",
+        "real": "Ce chiffre vaut pour une roue seule, mince et idéale dans un vent libre. Dans sa meilleure plage, l'éolienne de référence transforme 45,5 % en courant ; sur l'arbre, c'est 48,2 %, soit 81 % du possible. Par vent plus fort, elle prend exprès moins, dès que son générateur est à pleine charge.",
+        "year": "Le vent lui-même compte plus que le dernier pour cent : un vent deux fois plus rapide porte huit fois plus de puissance. C'est pourquoi, dans ce modèle, un vent changeant de 6 m/s en moyenne donne à l'éolienne de référence 1,6 fois plus d'électricité qu'un vent constant de 6 m/s."
+      },
+      "model": {
+        "intro": "On imagine la roue comme un disque mince qui prend de l'énergie à l'air de façon égale sur toute sa surface, sans frottement et sans le faire tourner. C'est ainsi qu'Albert Betz a calculé ; Frederick Lanchester avait trouvé le même maximum avant lui.",
+        "wind": "La puissance du vent à travers un cercle grand comme la roue. La vitesse compte trois fois : un air deux fois plus rapide porte quatre fois plus d'énergie par kilogramme, et il en arrive deux fois plus.",
+        "wind_numbers": "À 4 m/s, cela fait 39 W par mètre carré, à 8 m/s 314 W. Le cercle de 126 m de diamètre reçoit 3,91 MW à 8 m/s.",
+        "middle": "La force multipliée par la vitesse à la roue est la puissance que reçoit la roue ; à gauche elle vient de la quantité de mouvement que perd l'air, à droite de son énergie. Les deux doivent être égales : à la roue, l'air a exactement la moyenne de ses vitesses devant et derrière.",
+        "share": "La part captée. Le premier facteur est l'air qui traverse la roue, rapporté à celui qui traverserait son cercle sans elle. Le second est la part de son énergie qu'il cède.",
+        "best": "Au point le plus haut, la pente est nulle. C'est le cas pour un tiers : deux tiers du vent passent et cèdent huit neuvièmes de leur énergie.",
+        "best_numbers": "Pour la roue de 126 m, cela signifie : elle capte l'air qui, loin devant, passerait par un cercle de 103 m ; loin derrière, son tube mesure 178 m de large. Sur les 3,91 MW, elle en capte 2,32.",
+        "stop": "Et s'il ne reste plus aucun vent derrière la roue ? La formule dit encore 50 %, mais il faudrait à l'air immobile une place infinie. Le modèle décrit mal un freinage aussi fort : derrière une vraie roue, l'air tourbillonne alors au lieu de repartir calmement."
+      },
+      "computed": {
+        "machine_intro": "L'éolienne de référence est un projet que l'institut de recherche américain NREL a publié pour que tout le monde calcule avec les mêmes chiffres : 126 m de diamètre, 5 MW, en marche de 3 à 25 m/s.",
+        "machine": "Son courant : sa meilleure part de la puissance du vent jusqu'à la pleine charge du générateur, et ensuite pas davantage.",
+        "machine_numbers": "Avec 48,2 % sur l'arbre et 94,4 % de cela en courant, elle donne 1779 kW à 8 m/s ; le tableau du NREL indique 1771 kW. Ici, elle est à pleine charge dès 11,3 m/s, dans le rapport dès 11,4 m/s. Par vent faible, cette règle simple est trop favorable : à 3 m/s, elle donne plus du double.",
+        "often": "À quelle fréquence le vent souffle à quelle vitesse, si l'on ne connaît que sa moyenne annuelle : la distribution de Rayleigh. Elle est plus simple et moins exacte qu'une mesure sur place.",
+        "year": "La production d'une année : chaque force de vent avec sa durée. Divisée par une année à pleine puissance, elle donne la part k. La page additionne 200 pas jusqu'à la pleine puissance (méthode de Simpson) ; au-delà, il existe une formule fermée.",
+        "year_numbers": "Avec 6 m/s en moyenne, cela fait 10,8 GWh, 25 % d'une année à pleine puissance ; s'il soufflait toujours à 6 m/s, ce serait 6,6 GWh. Avec 7 m/s en moyenne, soit 17 % de plus, on obtient 38 % d'électricité en plus. Cette part n'a rien à voir avec les 59,3 %. Pour comparer : l'éolienne de 3 MW de Haldenstein, près de Coire, a produit 4,27 GWh en 2025 selon wind-data.ch, 16 % d'une année à pleine puissance.",
+        "drawing": "L'air du tube est dessiné avec les trois vitesses du calcul ; le passage en douceur de l'une à l'autre vient de la formule d'un tube de tourbillons. Sa largeur découle du fait qu'aucun air ne se perd.",
+        "left_out": "Laissés de côté : le vent plus fort en hauteur et les rafales ; l'air moins dense en altitude ; la forme des pales ; l'air qui tourne derrière la roue ; les éoliennes voisines, placées dans le vent freiné ; et les arrêts pour entretien."
+      },
+      "symbols": {
+        "PW": "puissance du vent à travers le cercle de la roue",
+        "rho": "masse volumique de l'air, 1,225 kg/m³",
+        "A": "aire du cercle que balaie la roue",
+        "v1": "vitesse du vent devant la roue",
+        "v": "vitesse de l'air à la roue",
+        "v2": "vitesse de l'air loin derrière la roue",
+        "F": "force avec laquelle la roue freine l'air",
+        "cP": "part captée de la puissance du vent",
+        "r": "ce qui reste du vent : vitesse loin derrière sur vitesse devant",
+        "P": "courant de l'éolienne, en puissance",
+        "PN": "pleine puissance de son générateur (puissance nominale)",
+        "cM": "sa meilleure part sur l'arbre, 0,482",
+        "eta": "rendement du générateur, 0,944",
+        "f": "part de l'année par m/s de vitesse du vent",
+        "mean": "moyenne annuelle du vent",
+        "E": "production d'une année",
+        "T": "durée d'une année",
+        "k": "part d'une année à pleine puissance"
+      }
+    },
+    "checks": {
+      "cases": {
+        "windturbine": {
+          "betz": {
+            "title": "Le maximum : 59,3 %",
+            "setting": "Il reste un tiers du vent.",
+            "reads": "Pour r = 1/3, deux tiers de l'air passent et cèdent huit neuvièmes de leur énergie.",
+            "why": "Vérifie la limite de Betz. À la main : 2/3 · 8/9 = 16/27 = 0,5926."
+          },
+          "two_thirds": {
+            "title": "Le tube devant : 102,9 m",
+            "setting": "La roue de 126 m, freinée au mieux.",
+            "reads": "Loin devant la roue, le tube n'a que deux tiers de l'aire du cercle de la roue.",
+            "why": "Vérifie combien d'air traverse la roue. À la main : 126 m · √(2/3) = 102,9 m."
+          },
+          "eightfold": {
+            "title": "Deux fois le vent, huit fois la puissance",
+            "setting": "25 m/s contre 12,5 m/s.",
+            "reads": "La puissance du vent croît avec le cube de sa vitesse.",
+            "why": "Vérifie le cube. À la main : 2³ = 8."
+          },
+          "table": {
+            "title": "Le tableau du NREL à 8 m/s : 1771 kW",
+            "setting": "L'éolienne de référence de 126 m à 8 m/s.",
+            "reads": "Meilleure part sur l'arbre fois rendement du générateur fois puissance du vent.",
+            "why": "Vérifie la règle simple de la page contre la courbe simulée de la source. La page calcule 1779 kW, 0,5 % de plus."
+          },
+          "rated": {
+            "title": "Pleine puissance : dès 11,4 m/s",
+            "setting": "L'éolienne de référence à 11,4 m/s.",
+            "reads": "Le vent pour lequel la meilleure part donne juste les 5 MW du générateur.",
+            "why": "Vérifie où la courbe se plie. La page calcule 11,29 m/s, 1 % de moins : près de la pleine puissance, la régulation du rapport prend un peu moins que la meilleure part."
+          },
+          "year": {
+            "title": "Une année à 6 m/s en moyenne : 24,7 % de la pleine puissance",
+            "setting": "L'éolienne de référence dans un vent distribué selon Rayleigh, 6 m/s en moyenne annuelle.",
+            "reads": "L'intégrale sur toutes les forces de vent, résolue sous forme fermée avec la fonction gamma incomplète.",
+            "why": "Vérifie la somme de la page par un autre calcul. Déduit : avec s = π/4 · (v/6)², v³ fois la distribution devient la fonction γ(5/2, s). Cela donne 0,2467.",
+            "step": "Les sources donnent la distribution et l’éolienne, pas le rendement. Avec s = π/4 · (v/6)², v³ fois la distribution devient, jusqu’à la puissance nominale, γ(5/2, s) ; au-delà ne compte que la part du temps où le vent est entre vitesse nominale et vitesse d’arrêt."
+          }
+        }
+      },
+      "symbols": {
+        "windturbine_cP": "part captée de la puissance du vent",
+        "windturbine_r": "ce qui reste du vent derrière la roue",
+        "windturbine_d1": "diamètre du tube loin devant la roue",
+        "windturbine_d": "diamètre de la roue",
+        "windturbine_A1": "aire du tube loin devant la roue",
+        "windturbine_A": "aire du cercle que balaie la roue",
+        "windturbine_PW": "puissance du vent",
+        "windturbine_P": "courant de l'éolienne, en puissance",
+        "windturbine_cM": "meilleure part sur l'arbre, 0,482",
+        "windturbine_eta": "rendement du générateur, 0,944",
+        "windturbine_rho": "masse volumique de l'air",
+        "windturbine_v1": "vitesse du vent",
+        "windturbine_vN": "vent qui met le générateur à pleine charge",
+        "windturbine_PN": "pleine puissance du générateur",
+        "windturbine_k": "part d'une année à pleine puissance",
+        "windturbine_mean": "moyenne annuelle du vent",
+        "windturbine_gamma": "fonction gamma incomplète",
+        "windturbine_s": "abréviation du carré de la vitesse du vent, rapportée à la moyenne"
+      }
+    }
+  }
+}

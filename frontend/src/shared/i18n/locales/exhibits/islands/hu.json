@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "islands": {
+      "at": {
+        "island": "Egy part előtt sziget fekszik. A szárazföldön 100 faj él. Időnként egyikük átjut a vízen és ott marad, időnként pedig egy kihal a szigeten.",
+        "play": "Itt a sziget üresen indul. Hagyja múlni az éveket, tegye a szigetet tízszer akkorává vagy feleakkorává, és tolja messzebb a parttól. Ez modell: a sziget, a fajok és a számok kitaláltak. Amit valódi szigeteken számoltak, az a „A trükk” részben és a háttérben áll."
+      },
+      "view_map": "A szárazföld a 100 fajával és a sziget azokkal, amelyek most rajta élnek",
+      "view_curves": "Hány faj érkezik és hány tűnik el egy évben, aszerint, hogy hány van már ott",
+      "view_time": "A sziget fajainak száma az évek során",
+      "view_trick": "30 Galápagos-sziget növényfajai a területük szerint",
+      "map": {
+        "mainland": "Szárazföld",
+        "year": "{{y}}. év",
+        "kinds": "Fajok: {{n}}",
+        "arrived": "új ebben az évben: {{n}}",
+        "vanished": "eltűnt: {{n}}"
+      },
+      "curves": {
+        "axis_kinds": "fajok a szigeten",
+        "axis_rate": "faj évente",
+        "arrive": "újak érkeznek",
+        "vanish": "mások eltűnnek",
+        "balance": "egyensúly: {{b}}"
+      },
+      "time": {
+        "axis_years": "év",
+        "axis_kinds": "fajok a szigeten"
+      },
+      "trick": {
+        "axis_area": "a sziget területe (km²)",
+        "axis_kinds": "növényfajok",
+        "tenfold": "tízszeres terület: {{k}}-szeres fajszám",
+        "caption": "Minden pont a Galápagos-csoport egy szigete. Mindkét tengely tízszerezve halad: egy lépés jobbra tízszer akkorát jelent. A vonal a 30 ponton át húzható legjobb egyenes."
+      },
+      "play": {
+        "title": "Hagyja, hogy a sziget benépesüljön",
+        "hint": "Várja meg, míg a fajok száma már nem nő. Tegye akkor a szigetet tízszer akkorává, és számoljon újra. Felezzen meg egy benépesült szigetet, és nézze meg, mennyi idő múlva látszik meg.",
+        "again": "Új dobás",
+        "ten": "Tízszer akkora",
+        "half": "Feleakkora",
+        "speed": "Év másodpercenként",
+        "area": "A sziget területe",
+        "area_hint": "Nagy szigeten minden fajnak több állata vagy növénye él. Ezért ott ritkábban hal ki egy faj. A modellben a terület csak így hat. A sziget rajza nem méretarányos.",
+        "distance": "Távolság a szárazföldtől",
+        "distance_hint": "Minél messzebb van a sziget, annál ritkábban érkezik új faj. A modellben a távolság csak az érkezésekre hat.",
+        "caption_map": "Minden pont egy faj. Gyűrű: ebben az évben érkezett. Kereszt: ebben az évben tűnt el.",
+        "caption_curves": "Minél több faj van már ott, annál kevesebb új jöhet még, és annál több tűnhet el. Ahol a vonalak metszik egymást, a kettő kiegyenlíti egymást. A háromszög mutatja, hány van most ott.",
+        "caption_time": "A vonal: az Ön szigete. Szaggatottan: sok ilyen sziget átlaga.",
+        "balance_tile": "Fajok hosszú távon, átlagosan",
+        "tenfold_tile": "Tízszer akkora szigeten",
+        "times": "×",
+        "turnover_tile": "Új faj évente egyensúlyban",
+        "scatter_tile": "A szám ingadozása (±)",
+        "ninety_tile": "Az út kilenctizede",
+        "years": "év",
+        "status": {
+          "start": "A sziget üres. A szárazföldön 100 faj él.",
+          "filling": "{{y}}. év, a fajok száma: {{n}}. Átlagosan még több érkezik, mint amennyi eltűnik. A cél: {{b}}.",
+          "losing": "{{y}}. év, a fajok száma: {{n}}. Átlagosan most több tűnik el, mint amennyi érkezik. Visszaesik {{b}} felé.",
+          "steady": "{{y}}. év, a fajok száma: {{n}}. Átlagosan annyi érkezik, amennyi eltűnik. A szám {{b}} körül ingadozik, a fajok cserélődnek.",
+          "bare": "{{y}}. év, a fajok száma: {{n}}. A méretéhez képest a sziget túl messze van: átlagosan egynél kevesebb faj él rajta.",
+          "capped": "{{y}} év után a számítás leáll. A fajok száma: {{n}}."
+        }
+      },
+      "model": {
+        "intro": "Robert MacArthur és Edward O. Wilson 1963-ban azt kérdezte, miért nem nő végtelenül a fajok száma egy szigeten. A válaszuk: két dolog történik egyszerre, és a görbéik metszik egymást. Itt ennek a legegyszerűbb alakja áll, egyenes vonalakkal: minden faj egyforma, és egyik sem zavarja a másikat.",
+        "lines": "Ennyi új faj érkezik egy évben, és ennyi tűnik el. Új csak az lehet, ami még nincs ott; eltűnni csak az tud, ami ott van.",
+        "balance": "Ahol a kettő egyenlő, ott a szám átlagosan megáll. Az oldal kezdőértékeivel ez 24,4 faj, és évente átlagosan 1,4 új érkezik, és ugyanennyi tűnik el.",
+        "rates": "A távolság az érkezést teszi ritkábbá, a terület a kihalást. Hogy az érkezés így csökken a távolsággal, az MacArthurnál és Wilsonnál áll. A terület gyökét itt azért választottuk, hogy tízszeres terület kezdetben nagyjából kétszer annyi fajt adjon.",
+        "far": "Távoli szigeten többet számít a terület. A modellben a parttól 10 km-re egy 100 km²-es szigeten 69,5 faj él, egy 10 km²-esen 41,8, vagyis 1,7-szer annyi. 150 km-re kint 12,1 áll szemben 4,2-vel, ez 2,9-szeres. Pontosan ezt jósolta MacArthur és Wilson: a távoli szigeteken a fajszám gyorsabban nő a területtel.",
+        "time": "Az egyensúly felé vezető út egyre lassabb, felülről is, alulról is. A kilenctizede az oldal kezdőértékeivel 31 évig tart. MacArthur és Wilson a Krakatau madaraira 30 évet vett; az időt itt ehhez választottuk.",
+        "scatter": "A szám ezután sem áll meg, hiszen a véletlen dönti el, ki érkezik és ki tűnik el. Három évből nagyjából kettőben legfeljebb σ-val tér el az átlagtól, az oldal kezdőértékeivel 4,3 fajjal.",
+        "turnover": "A szám nagyjából marad, a fajok cserélődnek. Az oldal első történetében a 60. évben 24 faj él a szigeten, a 90. évben 29. Ezek közül csak 8 ugyanaz.",
+        "krakatau": "Egy valódi példa: 1883-ban, a Krakatau kitörésekor a sziget legnagyobb része eltűnt, a maradékot pedig izzó habkő és hamu temette be. Szinte biztos, hogy ott semmi sem élte túl. 1908-ban 13 olyan szárazföldi és édesvízi madárfajt számoltak ott, amely egész évben marad, 1920 körül 27-et, 1933 körül megint 27-et. Az 1920-asok közül 5 már nem volt meg, és 5 új volt. MacArthur és Wilson ebben a maguk egyensúlyát látta. Ez nem egészen biztos: egy számlálásnál egy faj el is kerülheti a figyelmet.",
+        "wood": "Egy szigetnek nem kell a tengerben lennie. Sok fajnak az utak és szántók közötti erdő, egy tó vagy egy hegycsúcs is az. Ha egy út kettévág egy erdőt, a két félből nem azonnal hiányoznak fajok, hanem lassanként. A modell fele akkora területtel a fajai 24 %-át veszti el, 24,4-ről 18,6-ra, és ennek kilenctizedéhez 23 év kell. Egy úton persze át is lehet kelni; ez itt hiányzik.",
+        "drift": "Ugyanez a véletlen egy üveg légyben:",
+        "predator": "Amikor a fajok mégis zavarják egymást:"
+      },
+      "computed": {
+        "dice": "A böngészője a 100 faj mindegyikére évente egyszer dob: egy 0 és 1 közötti számot egy rögzített kezdetű generátorból. Ha a faj hiányzik, akkor érkezik meg, ha a szám kisebb p₊-nál. Ha ott van, akkor tűnik el, ha a szám kisebb p₋-nál. Ezért az újrakezdés ugyanazt a történetet mutatja, új kockák pedig másikat.",
+        "year": "Ezek egy egész év pontos esélyei. Kicsit kisebbek i-nél és e-nél, mert egy faj ugyanabban az évben érkezhet és el is tűnhet; ez itt nem látszik.",
+        "chosen": "Választott, nem mért értékek: 100 faj a szárazföldön; évi 5 % esély az érkezésre közvetlenül a partnál, amely 50 km-enként a 37 %-ára esik; évi 18 % esély a kihalásra 1 km²-en. 10 km²-en, 50 km-re kint ebből 1,8 és 5,7 % lesz.",
+        "source": "MacArthur és Wilson 1963-as cikkét ehhez az oldalhoz elolvastuk. A Galápagos-szigetek számai Johnsontól és Raventől (1973) valók, az R faraway csomagjának „gala” adathalmazából; magát a cikküket nem olvastuk.",
+        "left_out": "Kihagytuk: hogy egyes fajok jobban utaznak és tovább maradnak másoknál, ami miatt a valódi görbék belógnak; hogy a közeli szigetek utánpótlást kapnak, és ez fajokat ment meg; hogy a nagy szigeteket könnyebb megtalálni; a különböző élőhelyeket; a magán a szigeten keletkező új fajokat; és az embert."
+      },
+      "sweet": {
+        "trick": "Egy szigeten annyi faj él, hogy átlagosan ugyanannyi tűnik el, amennyi új érkezik. A nagy szigeten minden fajnak több a helye, és ritkábban hal ki, így több lesz belőlük. Tízszer annyi mégsem lesz: minél több faj van már ott, annál kevesebb új marad, és annál több tűnhet el.",
+        "rule": "A tengeri szigetcsoportokra egy durva ökölszabály érvényes, amelyet Philip Darlington 1957-ben az Antillák kétéltűin és hüllőin vett észre: tízszer akkora, kétszer annyi faj. Képletként ez hatvány, z = 0,30 kitevővel.",
+        "numbers": "A Galápagos-szigeteken a növényekre a legjobb vonal z = 0,39 ± 0,04 értéket ad, vagyis tízszeres területre 2,4-szeres fajszámot; 30 sziget ezt nem rögzíti pontosabban, mint 2,2 és 2,7 között. Egyesek messze esnek a vonaltól: Isabela ötször akkora, mint Santa Cruz, és 347 növényfaja van, Santa Cruznak 444.",
+        "care": "Nem a modell az egyetlen magyarázat. A nagy szigeteken többféle élőhely is van, és nagy területre már a véletlen folytán is több jut. A modellben pedig a „kétszer annyi” csak az elején igaz: 100-ról 1000 km²-re 1,5-szeres, azután 1,2-szeres, mert a szárazföld 100 fajánál több nincs."
+      },
+      "symbols": {
+        "I": "egy év alatt érkező új fajok",
+        "E": "egy év alatt eltűnő fajok",
+        "P": "fajok a szárazföldön, itt 100",
+        "S": "fajok a szigeten",
+        "i": "érkezés: a ráta, amellyel egy hiányzó faj megérkezik",
+        "e": "kihalás: a ráta, amellyel egy ott élő faj eltűnik",
+        "Sstar": "fajok a szigeten egyensúlyban",
+        "i0": "érkezés közvetlenül a partnál, évi 0,05",
+        "d": "távolság a szárazföldtől",
+        "D": "hatótáv: az a távolság, amelyen az érkezés 37 %-ra esik, itt 50 km",
+        "e1": "kihalás 1 km²-en, évi 0,18",
+        "A": "a sziget területe",
+        "A1": "összehasonlító terület, 1 km²",
+        "St": "fajok t idő után, sok ilyen sziget átlagában",
+        "S0": "fajok kezdetben",
+        "t": "idő",
+        "t90": "az út kilenctizedének ideje",
+        "sigma": "szórás: ennyire ingadozik a szám az átlaga körül",
+        "pplus": "esély, hogy egy hiányzó faj egy év múlva ott van",
+        "pminus": "esély, hogy egy ott élő faj egy év múlva hiányzik",
+        "i_year": "érkezés egy év alatt, mértékegység nélkül",
+        "e_year": "kihalás egy év alatt, mértékegység nélkül",
+        "c": "fajok 1 km²-en",
+        "z": "kitevő: mennyire nő a fajszám a területtel"
+      }
+    },
+    "checks": {
+      "cases": {
+        "islands": {
+          "tenfold": {
+            "title": "Tízszer akkora, kétszer annyi",
+            "setting": "10 km², 50 km-re a parttól, mint az oldal elején, 100 év után.",
+            "reads": "Hányszor annyi faj él egy tízszer akkora szigeten: a hozzá tartozó csempe.",
+            "why": "Az oldalt Darlington ökölszabályához méri. A modell értékeit úgy választottuk, hogy ez itt nagyjából teljesüljön: beállítás, nem bizonyíték. 5 % a megengedett."
+          },
+          "balance": {
+            "title": "Annyi jön, ahány megy",
+            "setting": "10 km², 50 km-re a parttól, mint az oldal elején, 100 év után.",
+            "reads": "Hány új faj érkezik évente egyensúlyban: 1,39.",
+            "why": "A két vonal metszéspontját ellenőrzi, és azt, hány faj cserélődik ott egy év alatt, kézzel kiszámítva.",
+            "step": "Az érkezés i·(100 − S), a kihalás e·S. Egyenlők S = 100·i/(i + e) = 24,4-nél. Évi e = 0,0569 mellett ez évi 1,39 faj."
+          },
+          "ninety": {
+            "title": "Az út kilenctizede",
+            "setting": "10 km², 50 km-re a parttól, 31 év után.",
+            "reads": "Mennyi idő kell átlagosan az üres szigetnek, míg fajai kilenctizede ott van.",
+            "why": "Ez MacArthur és Wilson 13a egyenlete. A Krakatau madaraira 30 évet vettek."
+          },
+          "scatter": {
+            "title": "A szám 4,3-del ingadozik",
+            "setting": "10 km², 50 km-re a parttól, 200 év után.",
+            "reads": "Mennyire szóródik egyensúlyban a fajok száma az átlaga körül.",
+            "why": "Ez MacArthur és Wilson 17a egyenlete. Egyensúlyban is jönnek és mennek fajok, ezért a szám sosem áll meg egészen."
+          },
+          "farther": {
+            "title": "Messze kint többet számít a terület",
+            "setting": "10 km², 150 km-re a parttól, 200 év után.",
+            "reads": "Hányszor annyi faj él odakint egy tízszer akkora szigeten: 2,9-szer annyi.",
+            "why": "MacArthur és Wilson azt jósolta, hogy a távoli szigeteken a fajszám gyorsabban nő a területtel, mint a közelieken. A parttól 50 km-re ez itt csak 2,1-szeres.",
+            "step": "150 km-nél i = 0,05·e⁻³ = évi 0,00249. 10 km²-en a kihalás 0,0569, 100 km²-en 0,018. Ebből 100·i/(i + e) = 4,19 és 12,15 faj adódik."
+          },
+          "galapagos": {
+            "title": "A Galápagos-szigetek növényei",
+            "setting": "A vonal „A trükk” képének 30 szigetéből adódik. A kísérlet 100 km²-t mutat, 50 km-re a parttól, 200 év után.",
+            "reads": "Hányszor annyi növényfajt ad a vonal tízszeres területre: 2,4-szer annyit.",
+            "why": "Megszámolt szigeteket állít az ökölszabály mellé. A szabály durva: Robert May 0,15 és 0,39 közötti kitevőket vezetett le, és 0,39 2,45-szörösét jelenti, 23 %-kal többet a kétszeresnél. Ennyi a megengedett."
+          }
+        }
+      },
+      "symbols": {
+        "islands_S": "fajok a szigeten egyensúlyban",
+        "islands_A": "a sziget területe",
+        "islands_i": "érkezés: a ráta, amellyel egy hiányzó faj megérkezik",
+        "islands_e": "kihalás: a ráta, amellyel egy ott élő faj eltűnik",
+        "islands_P": "fajok a szárazföldön, itt 100",
+        "islands_t90": "az út kilenctizedének ideje",
+        "islands_sigma": "szórás: ennyire ingadozik a szám az átlaga körül",
+        "islands_z": "kitevő: mennyire nő a fajszám a területtel",
+        "islands_X": "új fajok évente egyensúlyban, ugyanennyi tűnik el"
+      }
+    }
+  }
+}

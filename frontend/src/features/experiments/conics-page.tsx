@@ -9,6 +9,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
 import { ConicsComputed, ConicsModel, ConicsTrick } from "./conics-sections";
 import { PlanView, ScreenView, type Show, type SpotPlace } from "./conics-views";
+import { CHECKS } from "./checks/conics";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
@@ -100,6 +101,7 @@ export function ConicsPage() {
   return (
     <ExhibitFrame
       exhibit="conics"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.conics.at.laser")}</p>

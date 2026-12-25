@@ -1,0 +1,179 @@
+[
+ {
+  "key": "moments",
+  "unit": "kg·m²",
+  "expected": 0.000423,
+  "measured": 0.000423304635,
+  "deviation": 0.000720177304965,
+  "tolerance": 0.0012,
+  "derived": false,
+  "setting": {
+   "shape": "phone",
+   "axis": 2.0,
+   "spin_hz": 2.0,
+   "wobble_deg": 3.0
+  },
+  "sources": [
+   {
+    "cite": "M. S. Wheatland, T. Murphy, D. Naoumenko, D. van Schijndel, G. Katsifis, “The mobile phone as a free-rotation laboratory”, Am. J. Phys. 89, 342–348 (2021), arXiv:2011.02024, Table I",
+    "url": "https://arxiv.org/abs/2011.02024",
+    "quote": "TABLE I: Properties of the iPhone 8 Plus. m (kg) h (m) w (m) d (m) Ix (kg m2) Iy (kg m2) Iz (kg m2) 0.202 0.1584 0.0781 0.0075 (4.23 ± 0.02) × 10−4 (1.04 ± 0.02) × 10−4 (5.25 ± 0.02) × 10−4"
+   },
+   {
+    "cite": "M. S. Wheatland, T. Murphy, D. Naoumenko, D. van Schijndel, G. Katsifis, “The mobile phone as a free-rotation laboratory”, Am. J. Phys. 89, 342–348 (2021), arXiv:2011.02024, §II, Eqs. (10)–(12)",
+    "url": "https://arxiv.org/abs/2011.02024",
+    "quote": "Mobile phones are approximately rectangular cuboids, so the moments of inertia may be approximated by Ix = (1/12) m (h² + d²), Iy = (1/12) m (w² + d²), and Iz = (1/12) m (h² + w²), where m, h, w and d are the mass, height, width, and depth of the phone, respectively. For the standard phone shape h > w > d, and hence Iy < Ix < Iz. The x-axis is the “intermediate axis,” i.e. has the intermediate moment of inertia."
+   }
+  ]
+ },
+ {
+  "key": "growth",
+  "unit": "1/s",
+  "expected": 11.1618349852,
+  "measured": 11.1614743288,
+  "deviation": 3.23115680589e-05,
+  "tolerance": 0.0001,
+  "derived": false,
+  "setting": {
+   "shape": "racket",
+   "axis": 2.0,
+   "spin_hz": 2.0,
+   "wobble_deg": 0.0001
+  },
+  "sources": [
+   {
+    "cite": "M. S. Wheatland, T. Murphy, D. Naoumenko, D. van Schijndel, G. Katsifis, “The mobile phone as a free-rotation laboratory”, Am. J. Phys. 89, 342–348 (2021), arXiv:2011.02024, §II, Eqs. (19)–(20)",
+    "url": "https://arxiv.org/abs/2011.02024",
+    "quote": "ε̈y/εy = ε̈z/εz = λ² (19) where λ² = (Iz − Ix)(Ix − Iy)/(Iy Iz) ω1² (20) is positive. Equations (19) have the solutions εy = εy0 e^{|λ|t} and εz = εz0 e^{|λ|t}. If the spin is initially predominantly about the x-axis, any small perturbations in spin about the other two axes grow exponentially, which is the definition of instability."
+   },
+   {
+    "cite": "Wikipedia, “Tennis racket theorem”, §Unstable rotation around the second principal axis",
+    "url": "https://en.wikipedia.org/wiki/Tennis_racket_theorem",
+    "quote": "I₁I₃ω̈₁ = (I₃ − I₂)(I₂ − I₁)(ω₂)²ω₁ i.e. ω̈₁ = (positive quantity)·ω₁ Note that ω₁ is not opposed (and therefore will grow) and so rotation around the second axis is unstable."
+   },
+   {
+    "cite": "Wikipedia, “Tennis racket theorem”, §Theory",
+    "url": "https://en.wikipedia.org/wiki/Tennis_racket_theorem",
+    "quote": "Under torque–free conditions, they take the following form: I₁ω̇₁ = −(I₃−I₂)ω₃ω₂ (1) I₂ω̇₂ = −(I₁−I₃)ω₁ω₃ (2) I₃ω̇₃ = −(I₂−I₁)ω₂ω₁ (3) Here I₁, I₂, I₃ denote the object's principal moments of inertia, and we assume I₁ < I₂ < I₃."
+   }
+  ]
+ },
+ {
+  "key": "swing",
+  "unit": "s",
+  "expected": 0.505765004639,
+  "measured": 0.50576500464,
+  "deviation": 1.99559823718e-12,
+  "tolerance": 1e-09,
+  "derived": true,
+  "setting": {
+   "shape": "phone",
+   "axis": 3.0,
+   "spin_hz": 2.0,
+   "wobble_deg": 0.0001
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Euler-Kreisel”, §Stabilität der Bewegung unsymmetrischer Kreisel",
+    "url": "https://de.wikipedia.org/wiki/Euler-Kreisel",
+    "quote": "0 = ω̈₁ − (Θ₂−Θ₃)/Θ₁ · (Θ₃−Θ₁)/Θ₂ · ω₃²ω₁ = ω̈₁ + kω₁ … mit k := (Θ₁−Θ₃)/Θ₂ · (Θ₂−Θ₃)/Θ₁ · ω₃² Falls k negativ ist, kommt es zu positiver Rückkopplung der Winkelgeschwindigkeiten und damit zum Verlassen der Rotation um die 3-Achse hin zu einem Taumeln. Falls k positiv ist, ergeben sich periodische Bewegungsformen um die 3-Achse."
+   },
+   {
+    "cite": "Wikipedia, “Euler-Kreisel”, §Bewegungsfunktion des asymmetrischen Kreisels",
+    "url": "https://de.wikipedia.org/wiki/Euler-Kreisel",
+    "quote": "Dazu werden die Hauptachsen so nummeriert, dass Θ₁ > Θ₂ > Θ₃ wird. … ergeben sich bei epizykloidischen Bewegungen, wo L² < 2Θ₂E_rot ist, die Winkelgeschwindigkeiten … mit der Frequenz a und dem elliptischen Modul k a = √((Θ₂−Θ₃)(2Θ₁E_rot−L²)/(Θ₁Θ₂Θ₃)), k = √((Θ₁−Θ₂)/(Θ₂−Θ₃) · (L²−2Θ₃E_rot)/(2Θ₁E_rot−L²)) … Die Funktionen sn und cn sind periodisch mit der Periode 4K und dn mit der Periode 2K, … wo K das vollständige elliptische Integral erster Art ist: K := ∫₀^{π/2} dθ/√(1−k²sin²θ). Die Winkelgeschwindigkeiten ω1,2,3 sind somit periodisch mit der Periodenlänge T = 4K/a"
+   }
+  ]
+ },
+ {
+  "key": "period",
+  "unit": "s",
+  "expected": 1.53886119591,
+  "measured": 1.53886119818,
+  "deviation": 1.47378972683e-09,
+  "tolerance": 1e-08,
+  "derived": false,
+  "setting": {
+   "shape": "racket",
+   "axis": 2.0,
+   "spin_hz": 2.0,
+   "wobble_deg": 3.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Euler-Kreisel”, §Bewegungsfunktion des asymmetrischen Kreisels",
+    "url": "https://de.wikipedia.org/wiki/Euler-Kreisel",
+    "quote": "Dazu werden die Hauptachsen so nummeriert, dass Θ₁ > Θ₂ > Θ₃ wird. … ergeben sich bei epizykloidischen Bewegungen, wo L² < 2Θ₂E_rot ist, die Winkelgeschwindigkeiten … mit der Frequenz a und dem elliptischen Modul k a = √((Θ₂−Θ₃)(2Θ₁E_rot−L²)/(Θ₁Θ₂Θ₃)), k = √((Θ₁−Θ₂)/(Θ₂−Θ₃) · (L²−2Θ₃E_rot)/(2Θ₁E_rot−L²)) … Die Funktionen sn und cn sind periodisch mit der Periode 4K und dn mit der Periode 2K, … wo K das vollständige elliptische Integral erster Art ist: K := ∫₀^{π/2} dθ/√(1−k²sin²θ). Die Winkelgeschwindigkeiten ω1,2,3 sind somit periodisch mit der Periodenlänge T = 4K/a"
+   },
+   {
+    "cite": "Wikipedia, “Tennis racket theorem”, §Geometric analysis",
+    "url": "https://en.wikipedia.org/wiki/Tennis_racket_theorem",
+    "quote": "During motion, both the energy and angular momentum-squared are conserved, thus we have two conserved quantities: 2E = Σᵢ Iᵢωᵢ², L² = Σᵢ Iᵢ²ωᵢ²"
+   },
+   {
+    "cite": "Wikipedia, “Tennis racket theorem”, §Theory",
+    "url": "https://en.wikipedia.org/wiki/Tennis_racket_theorem",
+    "quote": "Under torque–free conditions, they take the following form: I₁ω̇₁ = −(I₃−I₂)ω₃ω₂ (1) I₂ω̇₂ = −(I₁−I₃)ω₁ω₃ (2) I₃ω̇₃ = −(I₂−I₁)ω₂ω₁ (3) Here I₁, I₂, I₃ denote the object's principal moments of inertia, and we assume I₁ < I₂ < I₃."
+   }
+  ]
+ },
+ {
+  "key": "turns",
+  "unit": "",
+  "expected": 8.17285623143,
+  "measured": 8.1728562314,
+  "deviation": 3.94508995129e-12,
+  "tolerance": 1e-09,
+  "derived": false,
+  "setting": {
+   "shape": "book",
+   "axis": 2.0,
+   "spin_hz": 2.0,
+   "wobble_deg": 0.0001
+  },
+  "sources": [
+   {
+    "cite": "P. Mardešić, L. Van Damme, G. J. Gutierrez Guillen, D. Sugny, “Geometric Origin of the Tennis Racket Effect”, Phys. Rev. Lett. 125, 064301 (2020), arXiv:2003.13539, supplement, §2 and §4",
+    "url": "https://arxiv.org/abs/2003.13539",
+    "quote": "We introduce the parameters a = Iy/Iz − 1, b = 1 − Iy/Ix and c = 2IyH/J² − 1, with the constraint −b < c < a. Note that c measures the signed distance to the separatrix. … After a very large number of rotations around its central axis, the wing nut flips suddenly around a perpendicular axis. This phenomenon occurs for rotating trajectories for which c > 0. We have: ∆φ = ∫_{−π/2}^{π/2} (1 − b cos²ψ)/√((a + b cos²ψ)(c + b cos²ψ)) dψ."
+   },
+   {
+    "cite": "P. Mardešić, L. Van Damme, G. J. Gutierrez Guillen, D. Sugny, “Geometric Origin of the Tennis Racket Effect”, Phys. Rev. Lett. 125, 064301 (2020), arXiv:2003.13539, supplement, main text",
+    "url": "https://arxiv.org/abs/2003.13539",
+    "quote": "with the convention Iz < Iy < Ix. As displayed in Fig. 1, a tennis racket is a standard example of an asymmetric rigid body in which the z-axis is along the handle of the racket, y lies in the plane of the head of the racket and x is orthogonal to the head (See Sup. Sec. I). TRE consists in a 2π-rotation of the body around the y-axis. The precession of the handle is measured by the angle φ."
+   },
+   {
+    "cite": "Wikipedia, “Tennis racket theorem”, §Geometric analysis",
+    "url": "https://en.wikipedia.org/wiki/Tennis_racket_theorem",
+    "quote": "During motion, both the energy and angular momentum-squared are conserved, thus we have two conserved quantities: 2E = Σᵢ Iᵢωᵢ², L² = Σᵢ Iᵢ²ωᵢ²"
+   }
+  ]
+ },
+ {
+  "key": "ideal",
+  "unit": "°",
+  "expected": 166.824,
+  "measured": 166.828373336,
+  "deviation": 2.62152684054e-05,
+  "tolerance": 5.4e-05,
+  "derived": false,
+  "setting": {
+   "shape": "racket",
+   "axis": 2.0,
+   "spin_hz": 2.0,
+   "wobble_deg": 3.0
+  },
+  "sources": [
+   {
+    "cite": "L. Van Damme, P. Mardešić, D. Sugny, “The tennis racket effect in a three-dimensional rigid body”, Physica D 338, 17–25 (2017), arXiv:1606.08237, note [14] and Table 1",
+    "url": "https://arxiv.org/abs/1606.08237",
+    "quote": "A standard tennis racket is the Wilson T-2000. For this racket, the principal moments of inertia are I1 = 0.121 × 10−2 kg.m2, I2 = 1.638 × 10−2 kg.m2, and I3 = 1.748 × 10−2 kg.m2. This leads to the values of the parameters: a = 12.5372, b = 0.0629. … Object I1 I2 I3 a b ǫ0 ∆ψ|γ=0 Racket (STR) 1210 16380 17480 12.54 0.06 0.1150 π(1 − 0.0732)"
+   },
+   {
+    "cite": "L. Van Damme, P. Mardešić, D. Sugny, “The tennis racket effect in a three-dimensional rigid body”, Physica D 338, 17–25 (2017), arXiv:1606.08237, §6, Eqs. (16) and (19)",
+    "url": "https://arxiv.org/abs/1606.08237",
+    "quote": "In the symmetric situation, the variation of the twist is given by ∆ψ|∆φ=2π = π − 2ǫ, (16) with ǫ = 0 corresponding to an exact π- flip. … Note that, without any approximation, the parameter ǫ0 is obtained by solving the following equation (see A): (√(1 + (b/a) sin²ǫ0) − cos ǫ0)/(√(1 + (b/a) sin²ǫ0) + cos ǫ0) = e^{−2√(ab)[π + arcsin(√(b/(a+b)) cos ǫ0)]}. (19)"
+   }
+  ]
+ }
+]

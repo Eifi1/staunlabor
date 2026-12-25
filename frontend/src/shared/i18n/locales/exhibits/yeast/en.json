@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "yeast": {
+      "at": {
+        "flask": "In 1913 T. Carlson published how yeast grows in wort, measured hour by hour: 9.6 units at the start, 661.8 after 18 hours. At first every hour added more than the hour before, then less, and in the end almost nothing.",
+        "play": "Here is a flask of this yeast, a dot for every two units. Set how fast it grows, how much the flask holds and how much is in it at the start, and compare your curve with Carlson's measurements.",
+        "end": "Then harvest: the same amount every hour. How much can you take without emptying the flask?"
+      },
+      "view_flask": "The flask with the yeast as dots",
+      "view_course": "The yeast in the flask over the hours, with Carlson's measurements",
+      "view_pace": "What grows back an hour, over the amount in the flask, with the harvest",
+      "view_trick": "How fast a unit of yeast grows, over the amount in the flask",
+      "flask": {
+        "hour": "Hour {{hour}}",
+        "amount": "{{n}} units",
+        "grows": "growing {{n}} / h",
+        "taken": "harvest {{n}} / h"
+      },
+      "course": {
+        "axis_hours": "hours",
+        "axis_amount": "yeast (units)",
+        "harvest": "harvest {{n}} an hour",
+        "watershed": "below this it runs out: {{n}}",
+        "caption": "The line is the model, the thick dot the hour now; the small dots are Carlson's measurements. Dashed and steep: the same yeast without a limit; dashed and level: what the flask holds."
+      },
+      "pace": {
+        "axis_amount": "yeast in the flask (units)",
+        "axis_growth": "growth an hour",
+        "caption": "How much grows back an hour, over the amount in the flask: most when it is half full. The small dots are Carlson's hours. With a harvest: where the hill stands above its line there will be more, elsewhere less; if the line is above the top, the flask runs empty."
+      },
+      "trick": {
+        "axis_amount": "yeast in the flask (units)",
+        "axis_growth": "growth per unit and hour",
+        "free": "without a limit: always r = {{r}}",
+        "caption": "How fast a unit of yeast grows, over the amount in the flask: the model's straight line, and Carlson's 18 hours as dots, each ln(N₂/N₁) over the mean of its two amounts. Dashed: the same yeast without a limit."
+      },
+      "play": {
+        "title": "Growing and harvesting",
+        "hint": "“Start” runs the hours, “To the end” jumps to where nothing changes any more or the flask is empty. “As in 1913” sets Carlson's yeast again, without a harvest. Look for the largest harvest that lasts.",
+        "as_1913": "As in 1913",
+        "to_end": "To the end",
+        "per_hour": "per h",
+        "rate": "Growth r",
+        "rate_hint": "How fast yeast grows while the flask is nearly empty: by this share of itself an hour. The mark: 0.5355, Carlson's yeast after Pearl.",
+        "capacity": "The flask holds K",
+        "capacity_hint": "The most yeast there can be, in Carlson's units. The marks: 665 after Pearl, and 432, 65 % of it, as with Richards's 1.2 % of added alcohol.",
+        "start": "At the start",
+        "start_hint": "How much yeast goes into the flask at hour 0. More than K is possible too: then it dwindles. The mark: 9.9, Pearl's curve; Carlson measured 9.6.",
+        "harvest": "Harvest H",
+        "harvest_hint": "How much you take out every hour, steadily and always the same, as long as there is any.",
+        "from": "Harvest from hour",
+        "from_hint": "The harvest begins at this hour. The mark: 18, Carlson's last measurement, the flask nearly full. Try beginning early, too.",
+        "caption": "The flask, a dot for every two units of yeast. How many there are is the model's; where they float is the drawing's.",
+        "doubled_tile": "First doubling",
+        "turn_tile": "Half full after",
+        "most_tile": "Fastest growth",
+        "settles_tile": "Levels off at",
+        "empty_tile": "Empty at hour",
+        "misses_tile": "Off the measurements",
+        "free_tile": "Flasks full without a limit after 18 h",
+        "speeds": {
+          "1": "1 s = 1 h",
+          "3": "1 s = 3 h",
+          "10": "1 s = 10 h"
+        },
+        "status": {
+          "start": "{{n}} units of yeast in the flask. After {{doubled}} hours there are twice as many.",
+          "growing": "Hour {{hour}}: {{n}} units, growing by {{grown}} an hour, and ever faster.",
+          "slowing": "Hour {{hour}}: {{n}} units, more than half full. Still growing by {{grown}} an hour, and ever more slowly.",
+          "full": "Hour {{hour}}: {{n}} units, {{share}} % of what the flask holds. Hardly anything grows any more.",
+          "above": "Hour {{hour}}: {{n}} units, more than the {{k}} the flask holds. It dwindles until it fits.",
+          "lasting": "Hour {{hour}}: {{n}} units. {{taken}} an hour are harvested, {{grown}} grow back. That lasts: {{settles}} are left in the end.",
+          "emptying": "Hour {{hour}}: {{n}} units. {{taken}} an hour are harvested, only {{grown}} grow back. That does not last: at hour {{empty}} the flask is empty.",
+          "empty": "The flask has been empty since hour {{empty}}. Where there is no yeast left, none grows back."
+        }
+      },
+      "model": {
+        "intro": "The model counts no single cells but the amount N in the flask, in Carlson's units. He spun the yeast out and measured its volume and mass; according to Raymond Pearl, who reprinted the numbers in 1925, they are very accurately proportional to the number of cells. What sugar, warmth and alcohol do to the yeast is in two numbers: how fast it grows while there is little of it (r), and how much the flask holds (K).",
+        "free": "While there is room enough, the yeast grows in proportion to its amount: twice as much yeast makes twice as much new. Then it doubles again and again in the same time t₂.",
+        "free_numbers": "For Carlson's yeast Pearl found r = 0.5355 an hour, so t₂ = 1.29 hours. If it went on like that, after 18 hours there would be 229 full flasks instead of one.",
+        "logistic": "The logistic equation, set up by Pierre-François Verhulst in 1838, slows this by the share 1 − N/K, the room still free: 1 in an empty flask, ½ in a half-full one, naught at N = K. Then nothing is added any more.",
+        "alcohol": "Where does the limit come from? Probably not from running out of sugar. The yeast turns sugar into alcohol, which by Richards (1928) and Gause (1934) kills the young buds while there is still sugar left; Klem (1933) disagreed, seeing no effect of so little alcohol. With 1.2 % of alcohol added, Richards got only 65 % as much yeast. Here that would be K = 432.",
+        "curve": "The solution is an S-shaped curve: at first almost as without a limit, steepest at half the flask, after the time t½, then ever flatter towards K.",
+        "curve_numbers": "In this calculation Carlson's yeast takes 1.32 hours for its first doubling, 2.05 from a quarter to a half, and from half on it never doubles again. The flask is half full after 7.8 hours; then it gains 89 units an hour. Carlson measured 93.4 in the best hour, the eighth, and 2.2 in the last.",
+        "harvest": "Whoever takes out H every hour takes it off the growth. That is largest in the half-full flask, r·K/4. No more than that can be harvested for good.",
+        "harvest_numbers": "For Carlson's yeast that is 89.0 an hour. Harvested from hour 18 on, 89 just about lasts: the stock sinks slowly to 338. One unit more, 90, and the flask is empty at hour 122.8; with 100 it is at hour 44.2.",
+        "levels": "Below it there are two amounts at which exactly H grows back. To the upper one, N₊, the stock returns by itself. Under the lower one, N₋, less grows back than is harvested, and it runs out.",
+        "levels_numbers": "With a harvest of 50 these are 552.6 and 112.4. So it also matters when one begins: at hour 5 there are 120 units, and the same harvest lasts; at hour 4 only 76, and the flask is empty at hour 6.8.",
+        "stock": "With a harvest the equation describes a stock of fish rather than a flask; there r·K/4 is called the maximum sustainable yield. In a real flask the alcohol would stay behind, and the yeast would not grow back like this. In fishing, too, that yield is thought dangerous: after a bad year, with the same harvest, the stock goes on dwindling."
+      },
+      "computed": {
+        "system": "The whole model is one differential equation of the first order for N. As r, K and H are fixed, it can be solved in closed form, without time steps: up to the harvest by the S-shaped curve, from then on so:",
+        "solution": "u is the amount measured from K/2, s the time since the harvest began. If H is larger than r·K/4, w² becomes negative and the hyperbolic tangent a tangent: then there is no amount left at which the stock stands still.",
+        "solved": "The flask is empty at u = −K/2; that hour, too, follows from the formula. As a test the same equation was computed in small steps (Runge–Kutta): the amounts agree to ten digits. The browser computes the same formulas.",
+        "misses": "How far the curve is off Carlson's 19 measurements on average: the root mean square of the distances.",
+        "fit_numbers": "With Pearl's numbers it is 3.6 units; he gives 3.59. A least-squares fit of our own, K = 663.0, r = 0.5470 and 9.1 units at the start, comes to 3.2. You can search for it yourself with the sliders.",
+        "source": "Carlson's paper itself was not read here, only Pearl's reprint of 1925. Its equation prints 66.5 instead of 665, and “days” instead of hours; but its table is computed with 665, and others who reprint Carlson's numbers give hours.",
+        "left_out": "Left out: the first hours, in which freshly sown yeast often hardly grows; the days after, in which the cells die; sugar and alcohol as quantities of their own; single cells, and chance. Living yeast is more than two numbers: if the wort, the warmth or the strain changes, r and K change."
+      },
+      "sweet": {
+        "trick": "Nobody stops the yeast; it takes its own room away. The more there is, the more slowly each unit grows, and that along a straight line: from r in an empty flask to naught in a full one. At first the pace is high and the yeast little, in the end the other way round. The product of the two, the growth, is largest in the middle.",
+        "numbers": "Carlson's measurements follow the line: in the third hour a unit grew at 0.49 an hour, in the eighth, with the flask half full, still at 0.31, in the last at 0.003. The dots scatter most at the start: with so little yeast a small error of measurement matters much."
+      },
+      "symbols": {
+        "N": "yeast in the flask, in Carlson's units",
+        "N0": "yeast at the start",
+        "r": "growth rate while there is little yeast",
+        "t": "time since the start",
+        "t2": "doubling time without a limit",
+        "K": "the most the flask holds",
+        "thalf": "time until the flask is half full",
+        "H": "harvest: what is taken out an hour",
+        "Hmax": "largest harvest that lasts",
+        "Nplus": "amount at which the stock settles",
+        "Nminus": "amount below which it runs out",
+        "u": "amount measured from K/2: N − K/2",
+        "u0": "the same when the harvest begins",
+        "s": "time since the harvest began",
+        "w": "distance of the two amounts N₊ and N₋ from K/2",
+        "tau": "auxiliary quantity that grows with time",
+        "Delta": "mean distance of the curve from the measurements",
+        "C": "Carlson's measurement at hour h",
+        "h": "hour of the measurement, 0 to 18"
+      }
+    },
+    "checks": {
+      "cases": {
+        "yeast": {
+          "pearl": {
+            "title": "506.9 after ten hours",
+            "setting": "Carlson's yeast with Pearl's numbers: K = 665, r = 0.5355 an hour, 9.9 at the start, no harvest; after 10 hours.",
+            "reads": "Pearl, 1925: the smooth curve is y = 66.5/(1 + e^(4.1896 − 0.5355x)), y the quantity of yeast, x the time in days. His table: at 10 observed 513.3, calculated 506.9; root mean square deviation 3.59. Lomen and Lovelock give the same measurements in hours.",
+            "why": "Checks the page's curve against Pearl's own table. The printed 66.5 would give 50.7: a misprint for 665. Allowed is half of the last digit, 0.05 of 506.9."
+          },
+          "steepest": {
+            "title": "Carlson's best hour: 93.4",
+            "setting": "Carlson's yeast with Pearl's numbers: K = 665, r = 0.5355 an hour, 9.9 at the start, no harvest; after 8 hours.",
+            "reads": "Carlson's measurements in Pearl's table: 257.3 after 7 and 350.7 after 8 hours, 93.4 more. In no other hour was so much added.",
+            "why": "Checks the model against the measurement itself: in this hour the curve gains 87.8, 5.9 % less. On average it is 3.59 off a measurement, 5.1 for a difference of two; twice that is allowed, 10.9 %."
+          },
+          "doubling": {
+            "title": "Twice as much after some 1.3 hours",
+            "setting": "Carlson's yeast with Pearl's numbers: K = 665, r = 0.5355 an hour, 9.9 at the start, no harvest; at the start.",
+            "reads": "Wikipedia: what grows at a constant rate doubles in a fixed time: the natural logarithm of 2 divided by the rate. In the logistic equation that is the beginning, r·P.",
+            "why": "Checks the first doubling the page shows against ln 2/0.5355 = 1.294 hours. It takes 1.323 hours, 2.2 % longer, for the flask is not quite empty: 1.5 % of the room is taken at first, 3.0 % at the end. It cannot be slowed by more; 3 % is allowed."
+          },
+          "fastest": {
+            "title": "At most 89 an hour",
+            "setting": "Carlson's yeast with Pearl's numbers: K = 665, r = 0.5355 an hour, 9.9 at the start, no harvest; after 7.8 hours, half full.",
+            "reads": "Wikipedia: the maximum sustained harvest is one-fourth of the carrying capacity times the growth rate, H = K·r/4. It lies where the population grows fastest, at half the capacity.",
+            "why": "Checks the growth the page shows for the half-full flask: 665·0.5355/4 = 89.03 an hour. No more ever grows back, so it is also the largest harvest that lasts. Exact but for rounding."
+          },
+          "settles": {
+            "title": "Harvest 50: 552.6 are left",
+            "setting": "Carlson's yeast with Pearl's numbers, from hour 18 on a harvest of 50 an hour; shown at hour 48.",
+            "reads": "Wikipedia: with a constant harvest H, dN/dt = rN(1 − N/K) − H; at equilibrium as much grows back as is harvested. Below the maximum sustainable yield a stable population is reached if the start was large enough.",
+            "why": "Checks where the page's stock sinks to after a long harvest against the balance by hand: 332.5·(1 + √(1 − 50/89.03)) = 552.6. Computed 102 hours after the beginning.",
+            "step": "The source states the balance, not its solution. rN(1 − N/K) = H is a quadratic equation for N with the solutions K/2·(1 ± √(1 − 4H/(rK))); at the larger one less grows back if the stock rises and more if it falls: it is the stable one."
+          },
+          "emptied": {
+            "title": "Harvest 100: empty at hour 44.2",
+            "setting": "Carlson's yeast with Pearl's numbers, from hour 18 on a harvest of 100 an hour; shown as it begins.",
+            "reads": "Wikipedia: if more than the maximum sustainable yield is constantly harvested from a population, it declines to extinction. The equation is dN/dt = rN(1 − N/K) − H.",
+            "why": "Checks the hour at which the page shows the flask empty against a sum by hand: each unit takes 1/(H − growth) hours to go, from the 662.2 of hour 18 to naught 26.2 hours together. Allowed is 10⁻⁹.",
+            "step": "No source gives the hour. From dN/dt = rN(1 − N/K) − H follows dt = dN/(rN(1 − N/K) − H); summed over N from 662.2 to naught (Simpson's rule in 2000 steps) it gives the time."
+          }
+        }
+      },
+      "symbols": {
+        "yeast_N": "yeast in the flask, in Carlson's units",
+        "yeast_K": "the most the flask holds",
+        "yeast_r": "growth rate while there is little yeast",
+        "yeast_t2": "doubling time without a limit",
+        "yeast_Hmax": "largest harvest that lasts",
+        "yeast_H": "harvest: what is taken out an hour",
+        "yeast_Nplus": "amount at which the stock settles",
+        "yeast_N10": "yeast after 10 hours",
+        "yeast_C78": "Carlson's measurements after 7 and 8 hours",
+        "yeast_N78": "the same in the model",
+        "yeast_t0": "hour at which the flask is empty",
+        "yeast_N18": "yeast when the harvest begins, at hour 18"
+      }
+    }
+  }
+}

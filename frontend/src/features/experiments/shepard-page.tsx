@@ -10,6 +10,7 @@ import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
 import { HIGHEST_PLAYED_HZ, LOWEST_PLAYED_HZ, useGlidingTones, type Voice } from "./doppler-sound";
+import { CHECKS } from "./checks/shepard";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld } from "./held";
 import { SoundSwitch } from "./play-controls";
@@ -109,6 +110,7 @@ export function ShepardPage() {
   return (
     <ExhibitFrame
       exhibit="shepard"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.shepard.at.keys")}</p>

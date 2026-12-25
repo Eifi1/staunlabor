@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "firehose": {
+      "at": {
+        "scene": "Una gruesa manguera de bomberos describe una curva en el suelo, con la lanza en su extremo. Mientras está cerrada, se sujeta sin esfuerzo. Al abrirse, el agua sale disparada hacia delante y la lanza empuja hacia atrás. Una norma alemana exige al menos tres personas para una lanza tan grande si no lleva un apoyo.",
+        "page": "Aquí se ajustan la presión, la abertura y la manguera, se abre y se cierra la lanza y se envían hasta tres personas a sujetarla. Cuanto más fuerte es el retroceso, más tienen que inclinarse hacia delante."
+      },
+      "view_scene": "Una manguera en curva en el suelo, en su extremo la lanza con el chorro de agua; quienes la sujetan se inclinan contra el retroceso",
+      "view_chart": "Retroceso según el ancho de la abertura: con la misma presión aumenta, con la misma agua disminuye",
+      "view_trick": "Tres barras: el retroceso de la misma cantidad de agua por aberturas de 16, 22 y 30 mm",
+      "play": {
+        "title": "Sujete la lanza",
+        "hint": "«Lanza C» y «Lanza B» ajustan dos lanzas alemanas sin boquilla: 12 mm en la manguera de 52 y 22 mm en la de 75.",
+        "nozzle_c": "Lanza C",
+        "nozzle_b": "Lanza B",
+        "valve": "Lanza",
+        "open": "Abierta",
+        "shut": "Cerrada",
+        "people": "Personas que la sujetan",
+        "caption": "Cada persona pesa 80 kg y sujeta la lanza a 1 m del suelo; ambas cosas son supuestos. Su inclinación se dibuja hasta 60 cm. El agua va cuarenta veces más lenta que en la realidad y el chorro está dibujado demasiado grueso. El retroceso está calculado sin el roce de la manguera con el suelo; las mediciones dieron menos.",
+        "pressure": "Presión en la lanza",
+        "pressure_hint": "Sobrepresión donde la manguera se une a la lanza. La marca: 5 bar.",
+        "jet": "Ancho de la abertura",
+        "jet_hint": "Las marcas: lanzas alemanas, C con 9 y 12 mm, B con 16 y 22 mm, con y sin boquilla.",
+        "hose": "Ancho de la manguera",
+        "hose_hint": "Medido por dentro. Las marcas: mangueras C de 42 y 52 mm, manguera B de 75 mm.",
+        "status": {
+          "shut": "Cerrada: no corre agua y nada empuja contra las manos. Solo tira la pared de la manguera, con {{t}} N.",
+          "push": "{{water}} kg de agua por segundo empujan la lanza hacia atrás con {{n}} N, el peso de {{kg}} kg.",
+          "within": "Son {{each}} N por persona, no más que la regla práctica de 334 N.",
+          "over": "Son {{each}} N por persona, más que la regla práctica de 334 N."
+        },
+        "push": "Retroceso",
+        "each": "Por persona",
+        "lean": "Peso por delante del pie trasero",
+        "lean_far": "más de lo dibujado",
+        "needed": "Personas según la regla práctica",
+        "flow": "Caudal",
+        "speed": "Velocidad del chorro",
+        "plug": "Presión por abertura",
+        "tension": "Tracción en la pared de la manguera",
+        "on_nozzle": "Sobre la lanza: {{n}} N",
+        "on_water": "Sobre el agua: {{n}} N",
+        "no_push": "Cerrada: sin retroceso",
+        "per_second": "{{kg}} kg por segundo",
+        "at_speed": "a {{v}} m/s",
+        "pressure_label": "{{bar}} bar en la lanza",
+        "each_label": "{{n}} N por persona"
+      },
+      "chart": {
+        "pressure": "Misma presión: {{bar}} bar",
+        "water": "Misma agua: {{q}} L/min",
+        "limit": "Regla práctica: {{n}} × 334 N",
+        "axis_push": "Retroceso, N",
+        "axis_jet": "Ancho de la abertura, mm",
+        "caption": "Para la lanza abierta. El punto es su abertura. Con la misma presión, una abertura más ancha empuja más; con la misma agua, menos. Una curva falta donde se saldría por arriba."
+      },
+      "trick": {
+        "row": "{{mm}} mm: {{v}} m/s, requiere {{bar}} bar",
+        "caption": "Tres veces los mismos 724 L/min en la manguera de 75 mm, por tres aberturas de distinto ancho."
+      },
+      "sweet": {
+        "trick": "El truco: la manguera no se apoya en el aire ni en la pared que recibe el chorro. Se apoya en su propia agua. Lo que cuenta son los kilogramos por segundo por su velocidad: 12,1 kg/s por 31,7 m/s dan 383 N.",
+        "numbers": "Por eso importa la abertura. Por 16 mm, la misma agua tiene que salir a 60 m/s y empuja con 724 N. Por 30 mm bastan 17 m/s y quedan 206 N.",
+        "three": "¿Y por qué tres personas? Según la regla práctica de 334 N por persona, para 383 N bastarían dos. Aun así, el reglamento alemán de bomberos FwDV 1 exige al menos tres para una lanza B, o dos con un codo de apoyo. Esta pieza curva entre manguera y lanza lleva la fuerza al suelo a través de la manguera."
+      },
+      "model": {
+        "intro": "En la manguera el agua va despacio; en el chorro, deprisa. Para acelerarla, la lanza tiene que empujarla hacia delante. Con la misma fuerza empuja el agua la lanza hacia atrás.",
+        "push": "El retroceso es el impulso que el chorro se lleva cada segundo. El impulso es masa por velocidad. Vale para una manguera que está en curva y se desliza por el suelo sin rozamiento.",
+        "push_numbers": "En la lanza B a 5 bar son 724 litros por minuto, es decir, 12,1 kg por segundo, a 31,7 m/s o 114 km/h. Eso da 383 N.",
+        "speed_intro": "La velocidad viene de la presión.",
+        "speed": "Lo que el agua pierde en presión de la manguera al chorro lo gana en energía de movimiento (Bernoulli). La segunda ecuación dice que en la manguera ancha la misma agua fluye más despacio.",
+        "twice": "Ambas juntas dan el retroceso a partir de la presión. Si la manguera es mucho más ancha que la abertura, el denominador es casi 1: el retroceso es entonces el doble de presión por abertura.",
+        "twice_numbers": "Presión por abertura son aquí 190 N; el retroceso, 383 N. Una mitad aparece porque en la abertura falta la pared contra la que el agua podría apretar. La otra, porque el agua ya se acelera antes de la abertura y allí aprieta menos la pared. El doble de presión da el doble de retroceso.",
+        "hose_intro": "La propia manguera también tiene que soportar algo: el agua intenta estirarla.",
+        "tension": "Así de fuerte es la tracción en la pared de la manguera, por mucho o poco que esté curvada.",
+        "shut": "Con la lanza cerrada queda en la pared una tracción de 2209 N. Equilibra exactamente la presión del agua, y las manos no notan nada. Abierta son 2242 N, y solo entonces aparece el retroceso.",
+        "real": "En la realidad las manos suelen notar menos: una manguera llena es rígida y roza el suelo, así que el suelo soporta una parte. En seis lanzas medidas, las fórmulas dieron bastante más que la medición. Según el estudio del que proceden las fórmulas, aún no hay mediciones realmente buenas.",
+        "to_rocket": "El mismo retroceso eleva una botella por los aires:",
+        "to_hose": "Y esto hace una manguera que nadie sujeta:"
+      },
+      "computed": {
+        "order": "La página calcula por orden: de la presión y los anchos, la velocidad del chorro; de ella, el agua y el retroceso. Todo son fórmulas cerradas, nada se calcula paso a paso. El retroceso se reparte por igual, y cada persona se inclina hasta que su peso lo resiste.",
+        "lean": "Calculado respecto al pie trasero: el retroceso intenta volcar a la persona hacia atrás; su peso, hacia delante. En x ambos se equilibran.",
+        "assumed": "Se suponen 80 kg por persona y 1 m de altura. Con la lanza B, una persona sola tiene que llevar entonces su peso 49 cm por delante del pie trasero; entre dos, 24 cm; entre tres, 16 cm. Los 334 N que una persona puede sujetar sola los cita el estudio de un manual, y señala que no se sabe cómo se obtuvieron.",
+        "left_out": "No están en el modelo: la rigidez de la manguera y su rozamiento con el suelo, las pérdidas en lanza y manguera, el tirón al abrir y una lanza que apunta hacia arriba o hacia abajo. La página no calcula hasta dónde llega el chorro."
+      },
+      "symbols": {
+        "R": "retroceso",
+        "rho": "densidad del agua, 1000 kg/m³",
+        "Q": "agua por segundo",
+        "A2": "área de la abertura",
+        "A1": "área interior de la manguera",
+        "p": "sobrepresión donde la manguera se une a la lanza",
+        "T": "tracción en la pared de la manguera",
+        "x": "distancia del peso de la persona por delante del pie trasero",
+        "n": "número de personas",
+        "h": "altura de la lanza sobre el suelo, 1 m",
+        "m": "masa de una persona, 80 kg",
+        "g": "aceleración de la gravedad, 9,81 m/s²",
+        "v": "velocidad del chorro",
+        "v1": "velocidad del agua en la manguera"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "firehose_R": "retroceso",
+        "firehose_rho": "densidad del agua, 1000 kg/m³",
+        "firehose_Q": "agua por segundo",
+        "firehose_A2": "área de la abertura",
+        "firehose_A1": "área interior de la manguera",
+        "firehose_p": "sobrepresión donde la manguera se une a la lanza",
+        "firehose_T": "tracción en la pared de la manguera",
+        "firehose_x": "distancia del peso de la persona por delante del pie trasero",
+        "firehose_n": "número de personas",
+        "firehose_h": "altura de la lanza sobre el suelo, 1 m",
+        "firehose_m": "masa de una persona, 80 kg",
+        "firehose_g": "aceleración de la gravedad, 9,81 m/s²",
+        "firehose_Rwide": "retroceso por la abertura más ancha",
+        "firehose_d": "ancho de la abertura, 22 mm",
+        "firehose_dwide": "ancho de la abertura más ancha, 30 mm"
+      },
+      "cases": {
+        "firehose": {
+          "push": {
+            "title": "Retroceso a 3,45 bar: 285 N",
+            "setting": "Una abertura de 22 mm en una manguera de 44 mm, 3,45 bar.",
+            "reads": "El retroceso.",
+            "why": "Comprueba el retroceso con la tabla del estudio. A mano son 280 N: el estudio da los anchos redondeados a milímetros enteros, de ahí la diferencia. También los 285 N están calculados, no medidos."
+          },
+          "tension": {
+            "title": "Tracción en la manguera: 618 N",
+            "setting": "Una abertura de 24 mm en una manguera de 44 mm, 3,45 bar.",
+            "reads": "La tracción en la pared de la manguera, justo antes de la lanza.",
+            "why": "Comprueba la tracción con la tabla del estudio. Este toma los 681 L/min medidos; la lanza de la página no tiene pérdidas y deja pasar 747 L/min. Por eso aquí son 626 N."
+          },
+          "alone": {
+            "title": "Lo que puede sujetar una persona: 334 N",
+            "setting": "750 L/min por una abertura de 24,4 mm. En la manguera de 75 mm hacen falta 3,53 bar.",
+            "reads": "El retroceso.",
+            "why": "Comprueba el retroceso a partir del caudal. El estudio dice que una persona sola solo puede con 750 L/min si la abertura supera los 24,4 mm."
+          },
+          "flow": {
+            "title": "Lanza B con boquilla: 400 L/min",
+            "setting": "Una abertura de 16 mm en la manguera de 75 mm, 5 bar.",
+            "reads": "El caudal.",
+            "why": "Comprueba la velocidad del chorro a través del caudal. A mano son 382 L/min; 400 es una regla práctica redondeada, la norma da de 335 a 395."
+          },
+          "wider": {
+            "title": "La misma agua por 30 mm: 206 N",
+            "setting": "La lanza B, 22 mm en la manguera de 75 mm, 5 bar.",
+            "reads": "La barra de 30 mm en el dibujo del truco.",
+            "why": "Comprueba el truco: la misma agua, una abertura más ancha, menos retroceso.",
+            "step": "Con la misma agua solo se divide entre otra área, que crece con el cuadrado del ancho: 383 · (22/30)² = 206 N."
+          },
+          "lean": {
+            "title": "Entre tres: inclinarse 16 cm",
+            "setting": "La lanza B a 5 bar, sujetada por tres personas.",
+            "reads": "Cuánto tiene que estar el peso por delante del pie trasero.",
+            "why": "Comprueba el equilibrio de una persona en la lanza. Los 80 kg y el 1 m son supuestos.",
+            "step": "Un tercio de 383 N son 128 N, a 1 m del suelo. El peso de 80 kg, 785 N, lo contrarresta: 128 · 1/785 = 0,16 m."
+          }
+        }
+      }
+    }
+  }
+}

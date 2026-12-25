@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "asteroid": {
+      "at": {
+        "rock": "Un asteroide inventado viene directo hacia la Tierra. Años antes, una sonda choca contra él y le da un empujoncito. ¿Basta con eso?",
+        "play": "Usted elige cuántos años antes choca la sonda, cuánto pesa y qué tamaño tiene el asteroide. Después, déjelo llegar a la Tierra.",
+        "real": "Se ha ensayado una vez: el 26 de septiembre de 2022, la sonda DART de la NASA chocó a propósito contra Dimorfo. Mide unos 150 m y gira alrededor de un asteroide mayor, Dídimo. Según la NASA, los dos no eran un peligro para la Tierra ni antes ni después. La página empieza con la masa y la velocidad de DART."
+      },
+      "late": {
+        "s": "{{n}} s",
+        "min": "{{n}} min",
+        "h": "{{n}} h",
+        "d": "{{n}} días"
+      },
+      "view": {
+        "late": "{{late}} de retraso",
+        "before": "sin empujón",
+        "earth": "Tierra",
+        "radius": "1 radio terrestre",
+        "radii": "{{n}} radios terrestres"
+      },
+      "view_scene": "El camino del asteroide, visto desde la Tierra",
+      "view_chart": "Atraso del asteroide según los años de antelación",
+      "view_lead": "Ventaja tras un empujón hacia delante, según los días",
+      "chart": {
+        "up": "Atraso en radios terrestres",
+        "along": "Años antes",
+        "caption": "Atraso en el encuentro según cuántos años antes choca la sonda. Línea discontinua: lo que hace falta. Punto: su elección."
+      },
+      "lead": {
+        "up": "Ventaja en km",
+        "along": "Días después del empujón",
+        "ahead": "por delante",
+        "behind": "por detrás",
+        "caption": "Los primeros 120 días tras un empujón de 2,7 mm/s hacia delante. Línea discontinua: dónde estaría el asteroide sin él."
+      },
+      "play": {
+        "title": "Empujar el asteroide",
+        "hint": "Ajuste con cuánta antelación choca la sonda y cuánto pesa.",
+        "arrive": "Dejar que llegue",
+        "skip": "Ir al final",
+        "like": "Empezar con",
+        "likes": {
+          "late": "DART, 10 años antes",
+          "early": "DART, 32 años antes",
+          "heavy": "1900 kg, 10 años antes"
+        },
+        "years": "Años antes",
+        "years_unit": "años",
+        "years_hint": "Cuánto tiempo antes del encuentro con la Tierra choca la sonda. La página cuenta años enteros.",
+        "probe": "Masa de la sonda",
+        "probe_hint": "La marca es DART, con 579 kg. La velocidad es siempre la de DART, 6,1 km/s.",
+        "size": "Tamaño del asteroide",
+        "size_hint": "Su diámetro. El doble de tamaño es ocho veces la masa. La marca es una roca como Dimorfo.",
+        "beta": "Refuerzo β",
+        "beta_hint": "Cuántas veces más empuja el choque que la sonda sola, porque salta roca. Con 1 no salta nada. La marca es el valor medido para DART.",
+        "caption": "Visto desde la Tierra. Línea discontinua: el camino sin empujón. Línea de puntos: a qué distancia debe apuntar el asteroide, pues la Tierra lo atrae. La Tierra y las distancias están a escala; el asteroide está dibujado demasiado grande. La película no va al ritmo real.",
+        "push": "Empujón",
+        "yearly": "Atraso por año",
+        "behind": "Atraso en el encuentro",
+        "enough_years": "A tiempo desde",
+        "enough_kg": "Masa suficiente desde",
+        "enough_kg_note": "con los mismos años",
+        "energy": "Energía por kilogramo",
+        "status": {
+          "hits": "Impacto: el asteroide llega con solo {{late}} de retraso y harían falta {{enough}}. Este empujón tendría que darse al menos {{years}} años antes.",
+          "misses": "Pasa de largo: el asteroide llega con {{late}} de retraso y pasa a {{above}} km sobre el suelo.",
+          "shatters": "Pero un choque tan fuerte ({{energy}} J/kg) probablemente lo rompería, y entonces el cálculo no vale."
+        }
+      },
+      "sweet": {
+        "trick": "El empujón es minúsculo: a 2,7 mm/s se avanzan 10 m en una hora. Pero sigue actuando durante años. Y el asteroide no tiene que alejarse mucho de su órbita. Basta con que llegue unos minutos tarde al lugar donde daría con la Tierra: ella tarda solo unos 7 minutos en recorrer su propia anchura.",
+        "odd": "Lo curioso es que, empujado hacia delante, llega tarde. Al principio sí se adelanta, como mucho 6,6 km a los 42 días. Pero el empujón lo sube a una órbita más amplia, y allí una vuelta dura más. A los 74 días la ventaja ha desaparecido, y el atraso crece año tras año.",
+        "lead": "La ventaja en una órbita circular. La parte del seno solo oscila. La parte −3t crece sin parar y produce el atraso.",
+        "dimorphos": "DART mostró lo mismo al revés: la sonda frenó a Dimorfo, que giraba alrededor de Dídimo a 18 cm/s. Por eso ahora da la vuelta antes, en 11 h 22 min en lugar de 11 h 55 min. Se midieron 33 ± 1 minutos menos; con el empujón medido, la regla del 3 da {{minutes}} minutos.",
+        "orbit": "Por qué algo se mantiene arriba en una órbita más amplia:"
+      },
+      "model": {
+        "intro": "El cálculo tiene tres pasos: el empujón, los años siguientes y el encuentro con la Tierra.",
+        "push": "El empujón: la sonda cede su cantidad de movimiento, es decir, masa por velocidad. Además, el choque lanza roca hacia atrás, y eso empuja aún más el asteroide. β dice cuántas veces más fuerte es el empujón entero que la cantidad de movimiento de la sonda sola.",
+        "beta": "Para DART se dio primero β = 3,6, pero con una densidad supuesta de 2400 kg/m³. Una medición de 2026 da para Dimorfo 1540 ± 220 kg/m³ y β = 2,1 ± 0,3. El empujón mismo se conoce de forma más directa: 2,70 ± 0,10 mm/s. La página toma los valores nuevos y obtiene también 2,7 mm/s. En otro asteroide β puede ser distinto; se espera de 1 a 6, más o menos.",
+        "years": "Los años: en una órbita circular, un empujón hacia delante alarga un poco cada vuelta. Al cabo del tiempo t, el asteroide va atrasado tres veces el empujón por el tiempo. El doble de antelación da el doble.",
+        "years_numbers": "Así, 2,7 mm/s se convierten en 260 km en un año y en 2600 km en diez. Es exacto tras vueltas enteras; por eso la página cuenta años enteros.",
+        "oblong": "Los asteroides reales siguen órbitas alargadas. En una como la de Dídimo, con el encuentro en el punto más cercano al Sol, el 3 pasa a 6,7 si la sonda también choca allí. Si choca en el punto más lejano del Sol, se queda en 3.",
+        "meet": "El encuentro: mientras el asteroide se retrasa, la Tierra sigue volando. Visto desde ella, el asteroide apunta entonces a un lado. Que los caminos se crucen a 30° y que ambos vayan igual de rápido es elección nuestra. El asteroide se acerca así a 15,4 km/s.",
+        "needed": "A esta distancia del centro de la Tierra tiene que apuntar. Un radio terrestre no basta, pues la Tierra lo atrae y curva su camino.",
+        "needed_numbers": "En el modelo son 7900 km, un 24 % más que el radio terrestre. Para ello debe llegar 274 s tarde, o sea, 4,6 minutos.",
+        "shatter": "El choque no debe ser demasiado fuerte. Con unos 100 J por cada kilogramo del asteroide, este probablemente se rompería; es solo un orden de magnitud. Para DART la página da 4 J/kg.",
+        "sun": "DART cambió también la órbita de la pareja alrededor del Sol: su velocidad en 11,7 ± 1,3 µm/s y su vuelta de 2,1 años en 0,15 s. Según los autores de la medición, es la primera vez que el ser humano cambia de forma medible la órbita de un cuerpo celeste alrededor del Sol.",
+        "crater": "Lo que causa una roca que sí choca:"
+      },
+      "computed": {
+        "closed": "La página usa fórmulas acabadas, sin pasos de tiempo. La película solo muestra el camino.",
+        "nearest": "El camino curvado es una hipérbola. La fórmula da cuánto se acerca el asteroide al centro de la Tierra. Si es menos que el radio terrestre, choca.",
+        "others": "Otros cálculos dan cifras parecidas. Según una regla aproximada, 1 cm/s diez años antes desplaza un asteroide cerca de un radio terrestre; aquí es uno y medio. En un trabajo que elige el mejor empujón posible bastan 3,5 mm/s diez años antes; aquí hacen falta 8,6 mm/s.",
+        "left_out": "Se omiten las órbitas alargadas, la atracción de los demás planetas, el tamaño del asteroide al pasar, la atmósfera y los choques descentrados. En realidad β depende de la roca, la velocidad y el tamaño. Tampoco cuenta que una órbita solo se conoce de forma aproximada con años de antelación."
+      },
+      "symbols": {
+        "M": "masa del asteroide",
+        "dv": "empujón: cambio de velocidad",
+        "beta": "refuerzo por la roca lanzada",
+        "m": "masa de la sonda",
+        "U": "velocidad de la sonda respecto al asteroide",
+        "ds": "atraso a lo largo de la órbita",
+        "t": "tiempo desde el empujón",
+        "b": "distancia al centro de la Tierra a la que apunta el asteroide",
+        "phi": "ángulo entre los dos caminos, 30°",
+        "vinf": "velocidad respecto a la Tierra antes de que esta lo atraiga",
+        "v": "velocidad de la Tierra y del asteroide alrededor del Sol",
+        "bmin": "distancia necesaria al apuntar",
+        "R": "radio de la Tierra, 6371 km",
+        "ve": "velocidad de escape de la Tierra, 11,186 km/s",
+        "q": "energía por cada kilogramo del asteroide",
+        "r": "distancia mínima al centro de la Tierra",
+        "k": "longitud que dice cuánto curva la Tierra el camino",
+        "x": "ventaja; negativa significa atraso",
+        "n": "velocidad angular, 2π en un año"
+      }
+    },
+    "checks": {
+      "cases": {
+        "asteroid": {
+          "push": {
+            "title": "El empujón de DART: 2,70 mm/s",
+            "setting": "DART con 579,4 kg y 6,14 km/s, Dimorfo como una bola de 150 m con 1540 kg/m³, β = 2,1.",
+            "reads": "Cheng y otros 2023: Dimorfo se volvió 2,70 ± 0,10 mm/s más lento.",
+            "why": "Comprueba el balance de la cantidad de movimiento. Se admite el error de la medición, 3,7 %. La densidad y β salen del propio choque de DART, pero de la órbita alrededor del Sol."
+          },
+          "lap": {
+            "title": "Dimorfo da la vuelta 33 minutos antes",
+            "setting": "Un empujón de 2,70 mm/s contra la marcha, a 1,206 km de distancia y con una vuelta de 11,92 h.",
+            "reads": "Thomas y otros 2023: la vuelta se acortó 33,0 ± 1,0 minutos.",
+            "why": "Comprueba la regla del 3 en una órbita real. Se admite el error de la medición, 3 %. El empujón se dedujo de esta vuelta, con un modelo más fino que este."
+          },
+          "aim": {
+            "title": "A qué distancia hay que apuntar",
+            "setting": "Un cuerpo se acerca a la Tierra a 12,5 km/s.",
+            "reads": "Wikipedia: tiene que apuntar al menos a 8600 km, un 34 % más que el radio terrestre.",
+            "why": "Comprueba cómo curva la Tierra el camino. Se admite el 1 %, pues la fuente toma 6400 km para la Tierra y redondea."
+          },
+          "minutes": {
+            "title": "Siete minutos para la anchura de la Tierra",
+            "setting": "Radio de la Tierra 6371 km, velocidad alrededor del Sol 29,78 km/s.",
+            "reads": "Wikipedia: la Tierra recorre su diámetro en unos 425 s.",
+            "why": "Comprueba cómo los kilómetros se vuelven minutos. Se admite el 1 %, pues la fuente redondea."
+          },
+          "kepler": {
+            "title": "Diez años según las leyes de Kepler",
+            "setting": "El empujón de DART sobre 150 m, diez años antes.",
+            "reads": "Rathke e Izzo 2006: solo la parte que crece con el tiempo cambia la órbita de forma duradera.",
+            "why": "Comprueba la regla 3·Δv·t frente a un cálculo sin ella. Se admite una millonésima.",
+            "step": "De la nueva velocidad sale, por la energía, la nueva amplitud de la órbita w; de la tercera ley de Kepler, la nueva vuelta, w^(3/2) veces la antigua. La diferencia en diez vueltas, por la velocidad, es el atraso."
+          },
+          "enough": {
+            "title": "El empujón que basta en diez años",
+            "setting": "Diez años antes, caminos cruzados a 30°.",
+            "reads": "Park y Mazanek: la distancia necesaria, R·√(1 + v_e²/v_∞²). Rathke e Izzo: el atraso que crece con el tiempo.",
+            "why": "Comprueba la respuesta de la página, el empujón necesario. Se admite una millonésima.",
+            "step": "v_∞ = 2 · 29,78 · sen 15° = 15,4 km/s da 7871 km. Dividido por cos 15° y por tres veces diez años, son 8,6 mm/s."
+          }
+        }
+      },
+      "symbols": {
+        "asteroid_dv": "empujón: cambio de velocidad",
+        "asteroid_beta": "refuerzo por la roca lanzada",
+        "asteroid_m": "masa de la sonda",
+        "asteroid_U": "velocidad de la sonda respecto al asteroide",
+        "asteroid_M": "masa del asteroide",
+        "asteroid_bmin": "distancia necesaria al apuntar",
+        "asteroid_R": "radio de la Tierra, 6371 km",
+        "asteroid_ve": "velocidad de escape de la Tierra, 11,186 km/s",
+        "asteroid_vinf": "velocidad respecto a la Tierra antes de que esta lo atraiga",
+        "asteroid_v": "velocidad de la Tierra y del asteroide alrededor del Sol",
+        "asteroid_ds": "atraso a lo largo de la órbita",
+        "asteroid_t": "tiempo desde el empujón",
+        "asteroid_phi": "ángulo entre los dos caminos, 30°",
+        "asteroid_dP": "acortamiento de la vuelta",
+        "asteroid_vpair": "velocidad de Dimorfo alrededor de Dídimo, 177 mm/s",
+        "asteroid_P": "duración de la vuelta antes, 715 min",
+        "asteroid_T": "tiempo para su propia anchura",
+        "asteroid_w": "amplitud de la nueva órbita entre la antigua"
+      }
+    }
+  }
+}

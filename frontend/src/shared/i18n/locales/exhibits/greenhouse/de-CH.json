@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "greenhouse": {
+      "at": {
+        "board": "Auf einem Bildschirm steht ein Stück Erde im Schnitt: Von oben fällt Sonnenlicht ein, ein Teil wird zurückgeworfen, der Rest wärmt den Boden. Der Boden strahlt die Wärme als unsichtbares Infrarot ab, und ein Thermometer zeigt, wie warm er im Mittel ist.",
+        "air": "Schieber stellen ein, wie hell die Sonne scheint, wie viel Licht die Erde zurückwirft und wie viel Wärmestrahlung die Luft schluckt. Schluckt sie nichts, zeigt das Thermometer −18.6 °C; schluckt sie 78 %, wie die echte Luft im einfachsten Modell, 14.9 °C.",
+        "co2": "Mehr CO₂ lässt die Luft etwas mehr schlucken, und die Erde wird wärmer, aber nicht sofort: Das Meer braucht Jahre, bis es nachkommt."
+      },
+      "view_scene": "Die Strahlung durch einen Quadratmeter Erde und daneben die Temperatur des Bodens über die Jahre",
+      "view_trick": "Die Temperatur des Bodens im Gleichgewicht über dem Anteil, den die Luft schluckt",
+      "scene": {
+        "space": "Weltall",
+        "air": "Luftschicht {{t}} °C",
+        "ground": "Boden und Meer"
+      },
+      "chart": {
+        "axis_years": "Jahre",
+        "axis_temp": "°C"
+      },
+      "trick": {
+        "caption": "Wie warm der Boden im Gleichgewicht wird, über dem Anteil seiner Wärmestrahlung, den die Luft schluckt, bei Ihrer Sonne und Albedo. Punkte bei 0 (keine schluckende Luft), 0.78 (die Erde im Modell) und 1 (die Luft schluckt alles); der Ring zeigt Ihre Luft jetzt.",
+        "axis_share": "Anteil, den die Luft schluckt (ε)",
+        "axis_temp": "°C"
+      },
+      "play": {
+        "title": "Sonne, Luft und Meer",
+        "hint": "Zu Beginn ist der Boden so kalt, als schluckte die Luft nichts. «Starten» lässt die Jahre laufen, und er wärmt sich auf sein Gleichgewicht. Stellen Sie die Sonne, die Albedo, die Luft und das CO₂ ein: Der Boden geht dann von seiner Temperatur aus auf das neue Gleichgewicht zu.",
+        "sun": "Sonne",
+        "sun_hint": "So viel Strahlung trifft einen Quadratmeter, der zur Sonne zeigt. Die Marken: 1361 W/m² heute und 953 W/m², 70 % davon, wie die junge Sonne früh in der Erdgeschichte: Mit der Luft von heute wäre die Erde dann −9.6 °C kalt.",
+        "albedo": "Albedo",
+        "albedo_hint": "Der Anteil des Sonnenlichts, den Wolken, Eis und Boden gleich zurückwerfen. Die Marke: 0.30 wie die Erde. Bei 0 wäre sie 41.8 °C warm, bei 0.6 −22.7 °C kalt.",
+        "absorbed": "Luft schluckt (ε)",
+        "absorbed_hint": "Welcher Anteil der Wärmestrahlung des Bodens in der Luftschicht bleibt, bei 278 ppm CO₂. Die Marke: 0.78, die Erde im Modell. Bei 1 schluckt die Luft alles, und der Boden wird 29.6 °C warm.",
+        "co2": "CO₂",
+        "co2_hint": "Die Marken: 278 ppm wie 1750 und doppelt so viel, 556 ppm. Jede Verdoppelung treibt gleich stark an: 3.71 W/m².",
+        "vapour": "Wasserdampf",
+        "vapour_off": "bleibt gleich",
+        "vapour_on": "verstärkt",
+        "caption": "Links die Strahlung durch einen Quadratmeter, jeder Pfeil so breit wie seine W/m²: gelb das Sonnenlicht, ein Teil zurück; rot die Wärmestrahlung des Bodens, von der nur ein Teil die Luftschicht durchquert; orange die Strahlung der Luftschicht, nach oben und nach unten. Rechts die Temperatur des Bodens seit der letzten Änderung, gestrichelt ihr Gleichgewicht, unten τ.",
+        "capped": "Die Luftschicht ist am Anschlag: Sie schluckt alles oder nichts, und mehr oder weniger CO₂ ändert in diesem Modell nichts mehr. Die echte Luft kennt diese Grenze nicht: Mit mehr CO₂ strahlt sie aus grösserer, kälterer Höhe ins All.",
+        "years": "Jahre",
+        "absorbed_tile": "Sonne behalten",
+        "bare_tile": "Ohne Luft",
+        "surface_tile": "Gleichgewicht",
+        "greenhouse_tile": "Wärmer durch die Luft",
+        "share_tile": "Luft schluckt",
+        "forcing_tile": "Antrieb des CO₂",
+        "warming_tile": "Wärmer durch das CO₂",
+        "tau_tile": "Zeitkonstante",
+        "speeds": {
+          "1": "1 Jahr pro Sekunde",
+          "2": "2 Jahre pro Sekunde",
+          "5": "5 Jahre pro Sekunde"
+        },
+        "status": {
+          "balance": "Im Gleichgewicht: {{t}} °C. Die Erde strahlt so viel ins All, wie sie vom Sonnenlicht behält.",
+          "ready": "Der Boden hat {{t}} °C, sein Gleichgewicht liegt bei {{target}} °C. Starten Sie die Zeit.",
+          "warming": "Jahr {{year}}: {{t}} °C. Der Boden wärmt sich auf {{target}} °C zu.",
+          "cooling": "Jahr {{year}}: {{t}} °C. Der Boden kühlt auf {{target}} °C ab."
+        }
+      },
+      "model": {
+        "intro": "Das Modell ist das einfachste, das den Treibhauseffekt zeigt, wie es Wikipedia als «idealisiertes Treibhausmodell» beschreibt: eine Erde mit einer einzigen Temperatur, gemittelt über Tag und Nacht, Pole und Äquator, und darüber eine Schicht Luft.",
+        "sun": "Die Sonne beleuchtet die Scheibe der Erde, ihr Licht verteilt sich aber über die ganze Kugel, viermal so viel Fläche. Den Anteil α, die Albedo, werfen Wolken, Eis und Boden gleich zurück; den Rest Q behält die Erde.",
+        "sun_numbers": "Mit 1361 W/m², dem Nennwert der Internationalen Astronomischen Union, trifft im Mittel ein Viertel, 340.25 W/m², jeden Quadratmeter; mit α = 0.30 behält er 238.2 W/m².",
+        "bare": "Ohne schluckende Luft strahlt der Boden als schwarzer Körper nach Stefan und Boltzmann ab, σT⁴; im Gleichgewicht so viel, wie er behält.",
+        "bare_numbers": "Das gibt 254.6 K, −18.6 °C. Wikipedia nennt 255 K, −18 °C, gerechnet mit 1366 W/m². So kalt wäre die Erde ohne Treibhauseffekt, und mit dieser Temperatur strahlt sie, vom All aus gesehen, auch mit ihrer Luft.",
+        "air": "Die Luft lässt das Sonnenlicht fast ungehindert durch, Wärmestrahlung aber schluckt sie zum Teil: Wasserdampf, CO₂ und andere Gase. Das Modell fasst das in eine Schicht, die den Anteil ε der Wärmestrahlung des Bodens schluckt. Was sie schluckt, strahlt sie nach Kirchhoff wieder ab, zur Hälfte nach oben und zur Hälfte nach unten.",
+        "layer": "Die Luftschicht ist im Gleichgewicht, wenn sie nach oben und unten zusammen so viel abstrahlt, wie sie vom Boden schluckt; darum ist sie um den Faktor 2^(1/4) kälter als der Boden, gleich wie viel sie schluckt.",
+        "ground": "Der Boden bekommt das Sonnenlicht und die Strahlung der Luftschicht nach unten und muss beides abstrahlen; darum ist er wärmer als ohne Luft, umso mehr, je mehr die Luft schluckt.",
+        "ground_numbers": "Wikipedia nimmt ε = 0.78: Der Boden wird 288.1 K warm, 14.9 °C, 33.5 K mehr als ohne Luft; die Luftschicht hat 242.2 K, −30.9 °C. Schluckt die Luft alles, ε = 1, wird der Boden 302.7 K warm, 29.6 °C.",
+        "co2": "Mehr CO₂ schluckt etwas mehr Wärmestrahlung: Der Antrieb ΔF wächst mit dem Logarithmus des CO₂ (Myhre und Kollegen, 1998), und Wikipedia rechnet ihn in einen grösseren Anteil ε um, so viel grösser, dass bei den alten Temperaturen ΔF weniger ins All geht.",
+        "co2_numbers": "Doppelt so viel CO₂ wie 1750, 556 statt 278 ppm, treibt mit 3.71 W/m² an; die Luftschicht schluckt 0.019 mehr, und der Boden wird 1.13 K wärmer, 16.0 °C. Wärmere Luft hält mehr Wasserdampf, der ebenfalls schluckt; Wikipedia zählt dafür den Schritt des CO₂ ein zweites Mal: dann 2.29 K, 17.2 °C. Die Hälfte des CO₂ kühlt um 1.11 K, und viermal so viel wärmt so stark wie doppelt so viel mit dem Wasserdampf.",
+        "effect": "Der Treibhauseffekt in Watt: die Wärmestrahlung, die vom Boden ausgeht, aber das All nicht erreicht; im Modell ist ihr Anteil die Hälfte dessen, was die Luft schluckt.",
+        "effect_numbers": "Der Boden dieser Seite strahlt 390.5 W/m² ab, ins All gehen 238.2 W/m²: 152.3 W/m², ein Anteil von 0.39. Der IPCC nennt aus Messungen 398 und 239 W/m², also 159 W/m² und 0.40.",
+        "earth": "Wo die Erde mehr ist als das Modell: Die echte Luft ist keine Schicht mit einer Temperatur; sie wird nach oben kälter und strahlt ins All aus einer Höhe, die mit mehr CO₂ steigt. Darum hat sie keine Grenze wie die Schicht, die irgendwann alles schluckt. Wolken werfen Licht zurück und halten zugleich Wärme; Eis und Schnee schmelzen, wenn es wärmer wird, und die Erde wirft weniger Licht zurück; Wasser verdunstet und trägt Wärme nach oben. Das alles lässt das Modell weg, und die echte Erde ist nicht überall gleich warm."
+      },
+      "computed": {
+        "system": "Wie schnell die Erde ihrem Gleichgewicht folgt, bestimmt vor allem das Meer. Die Seite nimmt seine durchmischte obere Schicht, 70 m tief über 70 % der Erde (Kleeman): 2.10·10⁸ J für jedes Kelvin und jeden Quadratmeter. Die Luft folgt dem Boden sofort; ihre ganze Wärme fasst so viel wie die obersten 2.5 m des Meeres.",
+        "equations": "Der Boden wird wärmer um das, was er von Sonne und Luft bekommt, weniger dem, was er abstrahlt; nahe am Gleichgewicht nähert er sich ihm mit der Zeitkonstante τ, wie bei jeder Gleichung erster Ordnung.",
+        "solved": "Weil die Abstrahlung mit der vierten Potenz der Temperatur wächst, ist die Gleichung nichtlinear, und die Seite rechnet in Schritten: mit dem klassischen Runge-Kutta-Verfahren alle 0.05 Jahre, eine Probe jedes Zehntel Jahr, fünf Zeitkonstanten lang. Für die Erde dieser Seite ist τ = 2.0 Jahre; nach einer Verdoppelung des CO₂ hat der Boden nach 2 Jahren 63 % des Weges hinter sich. Dieselben Schritte rechnet der Browser.",
+        "left_out": "Weggelassen: dass die Luft nach oben kälter wird und mit mehr CO₂ aus grösserer Höhe abstrahlt; die verschiedenen Wellenlängen der Wärmestrahlung, ein ε für alle; Wolken; Eis und Schnee, deren Albedo von der Temperatur abhängt; Verdunstung und Konvektion; der tiefe Ozean, der Jahrhunderte braucht; Tag und Nacht, Jahreszeiten und Breiten; andere Gase und Staub. Der Wasserdampf ist ein Ersatz, keine Rückkopplung auf die Temperatur."
+      },
+      "sweet": {
+        "trick": "Die Luft lässt das Sonnenlicht durch, die Wärmestrahlung des Bodens aber hält sie zum Teil auf und strahlt die Hälfte davon wieder nach unten. So bekommt der Boden mehr als nur das Sonnenlicht und muss wärmer sein, um alles wieder abzustrahlen. Ins All geht am Ende genau so viel, wie die Erde von der Sonne behält: nur kommt es zum Teil aus der kalten Luftschicht und zum Teil durch das Fenster, das sie offen lässt.",
+        "numbers": "Auf der Erde dieser Seite bekommt der Boden 238.2 W/m² von der Sonne und 152.3 W/m² von der Luft, zusammen 390.5 W/m². Um so viel abzustrahlen, muss er 14.9 °C warm sein statt −18.6 °C. Ins All gehen 85.9 W/m² durch das Fenster und 152.3 W/m² von der Luftschicht, zusammen wieder 238.2 W/m²."
+      },
+      "symbols": {
+        "Q": "Sonnenlicht, das ein Quadratmeter Erde im Mittel behält",
+        "S": "Strahlung der Sonne auf einen Quadratmeter, der zu ihr zeigt",
+        "alpha": "Albedo: der Anteil, der gleich zurückgeworfen wird",
+        "sigma": "Stefan-Boltzmann-Konstante",
+        "Te": "Temperatur des Bodens ohne schluckende Luft",
+        "eps": "Anteil der Wärmestrahlung, den die Luftschicht schluckt",
+        "Ta": "Temperatur der Luftschicht",
+        "Ts": "Temperatur des Bodens",
+        "back": "Strahlung der Luftschicht nach unten",
+        "dF": "Antrieb des CO₂: so viel weniger geht ins All",
+        "C": "CO₂ in der Luft",
+        "C0": "CO₂ von 1750, 278 ppm",
+        "deps": "so viel mehr schluckt die Luftschicht",
+        "G": "Treibhauswirkung: Wärmestrahlung, die das All nicht erreicht",
+        "cap": "Wärmekapazität eines Quadratmeters Erde",
+        "t": "Zeit",
+        "tau": "Zeitkonstante",
+        "f": "Anteil der Erde, den das Meer bedeckt",
+        "rho": "Dichte des Meerwassers",
+        "c": "spezifische Wärmekapazität des Wassers",
+        "h": "Tiefe der durchmischten Schicht"
+      }
+    },
+    "checks": {
+      "cases": {
+        "greenhouse": {
+          "bare": {
+            "title": "Ohne schluckende Luft 254.8 K",
+            "setting": "Wikipedias Sonne, 1366 W/m², die Albedo 0.30, die Luft schluckt nichts (ε = 0).",
+            "reads": "Wikipedia rechnet das Modell mit S₀ = 1366 W/m² und α = 0.30; ohne Atmosphäre ist T_s gleich T_e = [S₀(1 − α)/(4σ)]^(1/4), 255 K, −18 °C, in seiner Tabelle 254.8 K. Penn State: mit A = 0.3 und S = 1370 W/m² 255 K, «Too cold!».",
+            "why": "Prüft, wie warm die Seite den Boden ohne schluckende Luft macht: Wikipedias Formel von Hand mit 1366 W/m² gibt 254.81 K, −18.3 °C; mit den 1361 W/m² dieser Seite sind es 254.6 K."
+          },
+          "earth": {
+            "title": "Unter der Luftschicht 288.3 K",
+            "setting": "Wikipedias Sonne, 1366 W/m², die Albedo 0.30 und seine Luft, ε = 0.78, bei 278 ppm CO₂.",
+            "reads": "Wikipedia: Die Schicht strahlt nach oben und unten, 2εσT_a⁴ = εσT_s⁴; mit ε = 0.78 ist T_s = 288.3 K und T_a = 242.5 K, nahe an den gemessenen 287.2 K. Wikipedias «Energiebilanz der Erde»: 288 K und 242 K, nahe an beobachteten Mittelwerten. Penn State: mit ε = 0.77 288 K, «Just right!».",
+            "why": "Prüft den Boden unter der Luftschicht: Wikipedias Formel von Hand gibt 288.33 K und für die Schicht 242.45 K, wie Wikipedia auf die Zehntel."
+          },
+          "window": {
+            "title": "Doppelt so viel CO₂: die Schicht schluckt 0.019 mehr",
+            "setting": "Wikipedias Sonne, 1366 W/m², die Albedo 0.30 und seine Luft, ε = 0.78, mit 556 ppm CO₂, doppelt so viel wie 1750.",
+            "reads": "Wikipedia: Verdoppeltes CO₂ treibt mit 3.71 W/m² an; ΔF↑ = Δε(σT_a⁴ − σT_s⁴) gibt mit den Temperaturen bei ε = 0.78 Δε = .019. Wikipedias «Strahlungsantrieb» nach Myhre und Kollegen: ΔF = 5.35 · ln(C/C₀) W/m², C₀ = 278 ppm (1750). Myhre und Kollegen: Ihr Antrieb des CO₂ liegt 15 % unter dem früheren des IPCC.",
+            "why": "Prüft, wie die Seite das CO₂ in die Luftschicht rechnet: 5.35 · ln 2 = 3.71 W/m² geteilt durch σT_s⁴ − σT_a⁴ bei 288.33 und 242.45 K gibt von Hand Δε = 0.01893, Wikipedias .019."
+          },
+          "vapour": {
+            "title": "Mit dem Wasserdampf 2.28 K wärmer",
+            "setting": "Wikipedias Sonne, 1366 W/m², die Albedo 0.30 und seine Luft, ε = 0.78, mit 556 ppm CO₂; der Wasserdampf verstärkt.",
+            "reads": "Wikipedia: Ein einfacher Ersatz für die Rückkopplung des Wasserdampfs ist ein weiteres Δε = .02, zusammen .04; dann sagt das Modell 2.4 K für doppelt so viel CO₂ voraus. Wikipedias «Klimarückkopplungen»: Der Wasserdampf verdoppelt etwa die Erwärmung durch das CO₂ allein.",
+            "why": "Prüft den Wasserdampf der Seite: Er zählt den Schritt des CO₂ zweimal, 0.0379, und der Boden wird 2.28 K wärmer, 5.0 % weniger als Wikipedias 2.4 K. Erlaubt sind 6 %: Wikipedia rundet .019 zweimal auf .02, sein .04 ist 5.7 % mehr."
+          },
+          "effect": {
+            "title": "Treibhauswirkung 152.3 W/m²",
+            "setting": "Die Erde dieser Seite: 1361 W/m², die Albedo 0.30, ε = 0.78, 278 ppm CO₂.",
+            "reads": "Wikipedia nach dem IPCC: Vom Boden gehen im Mittel 398 W/m² Wärmestrahlung aus, nur 239 W/m² erreichen das All; der Treibhauseffekt ist 159 W/m², ein Anteil von 0.40. Wikipedias «Energiebilanz der Erde»: Das Modell einer Schicht gibt Temperaturen nahe an beobachteten Mittelwerten.",
+            "why": "Prüft die Treibhauswirkung der Seite an der gemessenen: σT_s⁴ − Q = 390.5 − 238.2 = 152.3 W/m², 4.2 % weniger als 159 W/m². Erlaubt ist ein Zwanzigstel: Die Seite hat für den ganzen Boden eine Temperatur, der echte ist hier wärmer, dort kälter und strahlt darum mehr ab als bei seiner mittleren Temperatur."
+          },
+          "course": {
+            "title": "Nach 2 Jahren 288.77 K",
+            "setting": "Die Erde dieser Seite mit 556 ppm CO₂; der Boden beginnt in seinem Gleichgewicht bei 278 ppm.",
+            "reads": "Kleeman: Die Wärmekapazität eines Quadratmeters Erde aus 0.7 Meer, 1025 kg/m³, 4186 J/(kg·K) und 70 m durchmischter Schicht; δT = (P_gain − P_loss)δt/C_E; es kann viele Jahre dauern, bis die Temperatur ihr neues Gleichgewicht erreicht. Wikipedia: das Gleichgewicht der Schicht. Myhre und Kollegen über Wikipedia: 5.35 · ln(C/C₀).",
+            "why": "Prüft die Zeitschritte der Seite: Die Gleichung lässt sich geschlossen lösen; von Hand nach der Temperatur aufgelöst, gibt sie nach 2 Jahren 288.77 K, 63 % des Weges; die Seite mit Runge-Kutta alle 0.05 Jahre dasselbe auf mehr als zehn Stellen.",
+            "step": "Keine Quelle schreibt die Gleichung so. Ein Quadratmeter Meer mit der Wärmekapazität C bekommt Q von der Sonne und εσT_a⁴ von der Luft und strahlt σT_s⁴ ab; mit T_a⁴ = T_s⁴/2 bleibt C·dT_s/dt = Q − (1 − ε/2)σT_s⁴. Zerlegt man 1/(T∞⁴ − T⁴) in zwei Brüche, lässt sie sich integrieren."
+          }
+        }
+      },
+      "symbols": {
+        "greenhouse_Te": "Temperatur des Bodens ohne schluckende Luft",
+        "greenhouse_S": "Strahlung der Sonne, 1366 W/m² bei Wikipedia",
+        "greenhouse_alpha": "Albedo, 0.30",
+        "greenhouse_sigma": "Stefan-Boltzmann-Konstante",
+        "greenhouse_Ts": "Temperatur des Bodens",
+        "greenhouse_Ta": "Temperatur der Luftschicht",
+        "greenhouse_eps": "Anteil, den die Luftschicht schluckt, 0.78",
+        "greenhouse_dF": "Antrieb: so viel weniger geht ins All",
+        "greenhouse_C": "CO₂ und das von 1750, 278 ppm",
+        "greenhouse_deps": "so viel mehr schluckt die Luftschicht",
+        "greenhouse_dTs": "Erwärmung des Bodens",
+        "greenhouse_G": "Treibhauswirkung",
+        "greenhouse_SLR": "Wärmestrahlung des Bodens",
+        "greenhouse_OLR": "Wärmestrahlung ins All",
+        "greenhouse_cap": "Wärmekapazität eines Quadratmeters Erde",
+        "greenhouse_b": "(1 − ε/2)·σ",
+        "greenhouse_T": "Temperatur des Bodens zur Zeit t, zu Beginn T₀",
+        "greenhouse_Tinf": "Gleichgewicht des Bodens",
+        "greenhouse_t": "Zeit"
+      }
+    }
+  }
+}

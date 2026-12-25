@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/metamer";
 import { ExhibitFrame } from "./exhibit-frame";
 import { MetamerComputed, MetamerModel, MetamerTrick } from "./metamer-sections";
 import { ConesView, SceneView, SpectraView } from "./metamer-views";
@@ -66,6 +67,7 @@ export function MetamerPage() {
   return (
     <ExhibitFrame
       exhibit="metamer"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.metamer.at.lemon")}</p>

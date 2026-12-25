@@ -10,6 +10,7 @@ import { BanditComputed, BanditModel, BanditTrick } from "./bandit-sections";
 import { BillChart } from "./bandit-views";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/bandit";
 import { ExhibitFrame } from "./exhibit-frame";
 import { PreviewPending, type PreviewProps } from "./preview-mode";
 import { bill, FEWEST_COINS, figures, MOST_COINS, PLAYERS, type BanditFigures, type Setup } from "./simulate/bandit";
@@ -40,6 +41,7 @@ export function BanditPage() {
   return (
     <ExhibitFrame
       exhibit="bandit"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.bandit.at.machines")}</p>

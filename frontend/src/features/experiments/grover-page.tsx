@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/grover";
 import { ExhibitFrame } from "./exhibit-frame";
 import { GroverComputed, GroverModel, GroverTrick } from "./grover-sections";
 import { percent, percentDigits, useRounds } from "./grover-state";
@@ -48,6 +49,7 @@ export function GroverPage() {
   return (
     <ExhibitFrame
       exhibit="grover"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.grover.at.boxes")}</p>

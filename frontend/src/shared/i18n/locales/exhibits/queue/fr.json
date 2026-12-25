@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "queue": {
+      "at": {
+        "shop": "Un magasin avec une caisse. Payer prend une minute en moyenne, et il vient en moyenne 54 personnes par heure. Le compte est bon : il reste à la caisse six minutes par heure. Pourtant, une file se forme bientôt.",
+        "play": "Vous choisissez combien de personnes viennent, combien de caisses sont ouvertes, et s’il y a une seule file pour toutes ou une file par caisse. Et vous pouvez supprimer le hasard : tout le monde arrive alors à l’heure dite, et chaque personne prend exactement une minute.",
+        "real": "Le magasin est un modèle. Les gens arrivent un par un, avec la même probabilité à chaque minute, et personne ne fait demi-tour en voyant la file. Un vrai magasin a ses heures de pointe, et l’on y cherche la file la plus courte."
+      },
+      "view_shop": "Les caisses du magasin et tous ceux qui y attendent ou y sont servis",
+      "view_day": "Combien de personnes se trouvent aux caisses au fil de la journée",
+      "view_trick": "Personnes à une caisse en moyenne, selon son taux d’occupation",
+      "play": {
+        "title": "Une journée à la caisse",
+        "hint": "Le magasin est ouvert dix heures. Supprimez le hasard, puis remettez-le.",
+        "another": "Autre journée",
+        "close": "À la fermeture",
+        "chance": "Quand on arrive et combien de temps on prend",
+        "by_chance": "Au hasard",
+        "by_clock": "À l’heure dite",
+        "lines": "Faire la queue",
+        "one_line": "Une seule file",
+        "each_line": "Une file par caisse",
+        "speeds": {
+          "2": "2 min par seconde",
+          "10": "10 min par seconde"
+        },
+        "arrivals": "Personnes par heure",
+        "arrivals_hint": "À toutes les caisses ensemble. Une caisse en sert 60 en moyenne ; au repère, chaque caisse est occupée 90 % du temps.",
+        "tills": "Caisses ouvertes",
+        "tills_hint": "À partir de deux caisses, vous choisissez comment on fait la queue.",
+        "caption": "Ceux qui attendent sont dessinés d’une couleur, ceux qui paient de l’autre. Une longue file se replie ; ceux qui n’y tiennent plus figurent en nombre à son bout.",
+        "busy_tile": "Caisse occupée",
+        "people_tile": "Personnes, à la longue",
+        "wait_tile": "Attente, à la longue",
+        "must_tile": "Doivent attendre",
+        "other_each_tile": "Personnes avec une file par caisse",
+        "other_one_tile": "Personnes avec une seule file",
+        "today_tile": "Personnes, ce jour jusqu’ici",
+        "today_wait_tile": "Attente, ce jour jusqu’ici",
+        "came_tile": "Venues ce jour",
+        "endless": "croît sans fin",
+        "status": {
+          "spare": "À la longue, chaque caisse n’a rien à faire pendant {{spare}} min par heure. Pourtant, {{must}} personnes sur 100 doivent attendre.",
+          "easy": "À la longue, chaque caisse n’a rien à faire pendant {{spare}} min par heure, et presque personne ne doit attendre.",
+          "closed": "Fermeture. Ce jour, il y avait en moyenne {{today}} personnes aux caisses ; à la longue, ce serait {{people}}. Chaque journée se passe autrement.",
+          "clock": "Tout va à l’heure dite : personne n’attend, même si chaque caisse est occupée {{busy}} % du temps.",
+          "full": "Il vient en moyenne autant de personnes que les caisses peuvent en servir. C’est déjà trop : en moyenne, la file s’allonge sans cesse.",
+          "over": "Il vient plus de personnes que les caisses ne peuvent en servir. La file grandit tant que le magasin est ouvert."
+        }
+      },
+      "scene": {
+        "clock": "Ouvert depuis {{clock}} h",
+        "count": "Aux caisses : {{n}}, en attente : {{waiting}}",
+        "idle": "libre"
+      },
+      "chart": {
+        "axis_hours": "heures depuis l’ouverture",
+        "axis_people": "personnes aux caisses",
+        "this_day": "cette journée",
+        "all_days": "moyenne de toutes les journées",
+        "long_run": "à la longue",
+        "caption": "Une seule journée s’écarte beaucoup de la moyenne. Le matin, le magasin est vide ; plus les caisses sont occupées, plus la moyenne de toutes les journées met de temps à atteindre sa valeur à la longue.",
+        "caption_clock": "À l’heure dite, toutes les journées se passent de la même façon. Là où le nombre monte et descend vite, la ligne devient une bande."
+      },
+      "trick": {
+        "axis_busy": "temps d’occupation, en %",
+        "axis_people": "personnes à la caisse, en moyenne",
+        "chance": "tout au hasard",
+        "even": "tous prennent autant de temps",
+        "clock": "tout à l’heure dite",
+        "caption": "Une caisse. La ligne pointillée est le taux d’occupation que vous avez réglé plus haut."
+      },
+      "sweet": {
+        "lost": "Une minute libre ne se met pas de côté. Si personne ne vient à ce moment-là, elle est perdue. Si cinq personnes arrivent ensuite d’un coup, la caisse doit les servir l’une après l’autre, et la minute libre d’avant n’aide personne. Le hasard entasse les arrivées et les longs achats ; l’horloge les répartirait également.",
+        "climb": "Moins une caisse a de marge, plus elle met de temps à résorber un tel tas. Occupée la moitié du temps, elle a en moyenne une personne ; à 80 %, il y en a 4, à 90 % 9 et à 95 % 19. Entre 90 et 95 %, il ne lui reste que trois minutes de moins par heure, et il y a plus de deux fois plus de monde.",
+        "help": "Trois moyens raccourcissent la file. Si tous prennent le même temps, deux fois moins de personnes attendent. Si le magasin ouvre une deuxième caisse pour ses 54 personnes par heure, il y a en moyenne 1,1 personne au lieu de 9. Et si 108 personnes par heure forment une seule file devant deux caisses, elles attendent 4,3 minutes au lieu de 9 : aucune caisse n’est libre tant que quelqu’un attend."
+      },
+      "model": {
+        "intro": "Le modèle porte le nom de M/M/c : arrivées et durées de service sont purement aléatoires, c caisses sont ouvertes. Une arrivée est également probable à chaque instant, quel que soit le moment de la dernière. Les durées de service suivent une loi exponentielle : beaucoup de courtes, peu de longues.",
+        "busy": "Le taux d’occupation : le travail qui arrive par minute, divisé par le nombre de caisses. Au-dessous de 1, les caisses suivent à la longue.",
+        "balance": "Une caisse. À la longue, le nombre de personnes passe aussi souvent de n − 1 à n que de n à n − 1. On en déduit combien de fois n personnes sont là. Le magasin est vide pendant la part 1 − ϱ du temps.",
+        "mean": "Le nombre moyen de personnes, celle qui paie comprise. Quand ϱ s’approche de 1, il dépasse toute limite.",
+        "numbers": "Pour ϱ = 0,9, ce sont 9 personnes : 0,9 qui paie, 8,1 qui attendent. Neuf arrivants sur dix trouvent la caisse occupée.",
+        "little": "La loi de Little : à la longue, il y a autant de personnes qu’il en arrive pendant le temps que l’une d’elles reste. Elle vaut pour toute sorte de hasard et tout ordre dans la file.",
+        "little_numbers": "Avec 0,9 arrivée par minute et 9 personnes, chacune reste en moyenne 10 minutes : 9 minutes d’attente pour une minute de paiement.",
+        "erlang": "Plusieurs caisses, une seule file. C est la probabilité que toutes les caisses soient occupées (formule C d’Erlang). On en déduit l’attente moyenne.",
+        "together": "Deux caisses, toutes deux occupées 90 % du temps : avec une seule file, il y a en moyenne 9,5 personnes, qui attendent 4,3 minutes. Avec une file par caisse, ce sont deux magasins séparés, 18 personnes en tout, et chacune attend 9 minutes. L’écart est aussi grand parce que, dans le modèle, chacun choisit une file à l’aveugle et y reste. Ceux qui regardent et changent de file le réduisent.",
+        "even": "Une caisse, des arrivées au hasard, des durées de service de dispersion quelconque (formule de Pollaczek et Khintchine). Pour des durées de loi exponentielle, l’écart type σ est aussi grand que la moyenne s. Si tous prennent le même temps, σ = 0 et exactement deux fois moins de personnes attendent.",
+        "history": "Le premier travail sur les files d’attente a été publié par Agner Krarup Erlang à Copenhague en 1909. Il portait sur le téléphone : une opératrice relie des appels qui arrivent au hasard et ne peut pas être aidée par ses voisines. Pour un taux d’occupation de 0,9, sa table donne le nombre 0,100 : un appel sur dix seulement est pris aussitôt."
+      },
+      "computed": {
+        "system": "La page calcule deux choses : une seule journée, personne par personne, et la moyenne de toutes les journées possibles.",
+        "day": "Une seule journée. Un nombre aléatoire u devient le temps z jusqu’à la prochaine arrivée, et de même chaque durée de service, avec s au lieu de 1/λ. À une caisse, le service commence à l’arrivée ou quand la personne précédente a fini. Avec une seule file, on va à la caisse libre la première.",
+        "course": "La moyenne de toutes les journées. Pour chaque nombre n de personnes, une équation différentielle du premier ordre dit comment change sa probabilité, ici pour une caisse et n à partir de 1 ; pour n = 0, les termes en p₋₁ et en −p₀/s disparaissent.",
+        "solved": "Ces équations se résolvent avec un battement aléatoire : à chaque battement, quelqu’un arrive, quelqu’un part ou rien ne se passe. Le navigateur calcule les probabilités battement par battement, puis fait la moyenne selon le nombre de battements tombés jusqu’à un moment donné. Le matin, le magasin est vide. Avec une caisse occupée 90 % du temps, la moyenne de toutes les journées est de 8,8 personnes après dix heures au lieu de 9 ; ce n’est qu’après une quatorzaine d’heures qu’il ne manque plus que 1 % (Abate et Whitt, 1987). Une seule journée s’écarte bien plus : environ une fois sur cinq, la moyenne du jour est inférieure à 4,5 personnes, environ une fois sur quatre supérieure à 9.",
+        "left_out": "Sont laissés de côté les heures de pointe ; les groupes ; ceux qui font demi-tour, cherchent la file la plus courte ou en changent ; les caisses qui se dépêchent quand beaucoup attendent. Que le service prenne une minute en moyenne est une hypothèse, et les vraies durées sont réparties autrement."
+      },
+      "symbols": {
+        "rho": "taux d’occupation : part du temps où une caisse est occupée",
+        "lambda": "personnes qui arrivent par minute en moyenne",
+        "s": "durée moyenne de service, ici 1 minute",
+        "c": "nombre de caisses ouvertes",
+        "pn": "part du temps où n personnes sont là",
+        "L": "nombre moyen de personnes à la caisse",
+        "W": "temps moyen qu’une personne passe à la caisse",
+        "C": "probabilité que toutes les caisses soient occupées",
+        "a": "λ·s, le travail mesuré en caisses",
+        "Wq": "attente moyenne jusqu’au service",
+        "Lq": "nombre moyen de personnes en attente",
+        "sigma": "dispersion (écart type) de la durée de service",
+        "z": "temps jusqu’à la prochaine arrivée",
+        "u": "nombre aléatoire de 0 à 1",
+        "ak": "arrivée de la k-ième personne",
+        "bk": "début de son service",
+        "sk": "sa durée de service",
+        "pnt": "probabilité que n personnes soient là au temps t",
+        "t": "temps depuis l’ouverture"
+      }
+    },
+    "checks": {
+      "cases": {
+        "queue": {
+          "nine": {
+            "title": "Occupée neuf dixièmes du temps : 9 personnes",
+            "setting": "Une caisse, 54 personnes par heure.",
+            "reads": "Pour ϱ = 0,9, il y a en moyenne 0,9 divisé par 0,1 personnes.",
+            "why": "Vérifie le nombre principal de la page, les personnes à une caisse à la longue."
+          },
+          "telephone": {
+            "title": "La table d’Erlang de 1909",
+            "setting": "Une caisse, 54 personnes par heure.",
+            "reads": "Erlang donne la probabilité d’attendre au plus un temps z. Pour z = 0 et un taux de 0,9, il écrit 0,100 ; 90 % attendent donc.",
+            "why": "Vérifie combien doivent attendre. Chez Erlang, chaque appel durait autant ; cela ne change rien à ce nombre."
+          },
+          "together": {
+            "title": "Deux caisses, une file",
+            "setting": "Deux caisses, 108 personnes par heure, une seule file.",
+            "reads": "Pour deux caisses et ϱ = 0,9, Adan et Resing donnent une attente de 4,26, en durées moyennes de service.",
+            "why": "Vérifie la formule C d’Erlang et l’attente qui en découle."
+          },
+          "spare": {
+            "title": "Deux caisses avec aussi peu de marge",
+            "setting": "Deux caisses, 114 personnes par heure, une seule file.",
+            "reads": "Deux caisses à 95 % ont ensemble autant de marge qu’une à 90 % : un dixième de caisse. Adan et Resing donnent 9,26 minutes.",
+            "why": "Vérifie la formule plus près de la limite, où les petites erreurs deviennent grandes."
+          },
+          "even": {
+            "title": "Tous prennent autant de temps",
+            "setting": "Une caisse, 40 personnes par heure ; le nombre appartient à la courbe du milieu de l’astuce.",
+            "reads": "Pour ϱ = 2/3 et des services de même durée, 0,6667 personne attend en moyenne.",
+            "why": "Vérifie la courbe des services de même durée ; au hasard, ce serait le double."
+          },
+          "morning": {
+            "title": "Après 3 heures 20 minutes",
+            "setting": "Une caisse, 54 personnes par heure, le magasin ouvre vide.",
+            "reads": "Après 200 durées de service, selon la table d’Abate et Whitt, il manque encore 15,0 % aux 9 personnes.",
+            "why": "Vérifie la moyenne de toutes les journées dans le graphique tant qu’elle monte encore."
+          }
+        }
+      },
+      "symbols": {
+        "queue_L": "nombre moyen de personnes à la caisse",
+        "queue_rho": "taux d’occupation d’une caisse",
+        "queue_P": "probabilité de devoir attendre",
+        "queue_f": "probabilité de ne pas attendre, d’après Erlang",
+        "queue_Wq": "attente moyenne",
+        "queue_C": "probabilité que toutes les caisses soient occupées",
+        "queue_c": "nombre de caisses",
+        "queue_s": "durée moyenne de service",
+        "queue_Lq": "nombre moyen de personnes en attente",
+        "queue_Lt": "nombre moyen de personnes au temps t après l’ouverture"
+      }
+    }
+  }
+}

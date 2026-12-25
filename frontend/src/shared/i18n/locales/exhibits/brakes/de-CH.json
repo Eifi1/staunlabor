@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "brakes": {
+      "at": {
+        "cars": "Zwei gleiche Autos fahren nebeneinander, eines mit 50, das andere mit 60 km/h. Beide Fahrer sehen im gleichen Moment und am gleichen Ort einen Ball auf der Strasse, und beide bremsen, so stark die Strasse es zulässt. Der Ball liegt dort, wo das langsamere Auto gerade noch zum Stehen kommt.",
+        "reaction": "Bis ein Fahrer bremst, rollt das Auto ungebremst weiter. Die Beratungsstelle für Unfallverhütung (BFU) rechnet mit einer normalen Reaktionszeit von rund 2 Sekunden; damit beginnt auch diese Seite.",
+        "wheels": "Ein gebremstes Rad dreht langsamer, als das Auto fährt. Bei zu starkem Bremsen bleibt es ganz stehen und rutscht nur noch. Ein Antiblockiersystem (ABS) verhindert das, und das Auto bleibt lenkbar."
+      },
+      "view_scene": "Zwei Autos auf der Strasse mit ihrem Reaktionsweg und ihrem Bremsweg",
+      "view_speed": "Das Tempo beider Autos über dem Weg",
+      "view_grip": "Die Haftung über dem Schlupf auf vier Strassen",
+      "view_trick": "Die Quadrate der Geschwindigkeiten 50 und 60 und was dazwischen übrig bleibt",
+      "play": {
+        "title": "Beide bremsen im gleichen Moment",
+        "hint": "Lassen Sie beide Autos fahren und ändern Sie Tempo, Reaktionszeit und Strasse. Jede Änderung stellt sie an den Anfang zurück.",
+        "caption": "Jede Zeile nennt das Tempo am Anfang und Reaktionsweg + Bremsweg = Weg bis jetzt. Die gestrichelte Linie zeigt, wo das langsamere Auto steht. Die Wege stimmen im Massstab, die Autos sind grösser gezeichnet.",
+        "now": "jetzt {{v}} km/h",
+        "here": "hier noch {{v}} km/h",
+        "reaction_way": "Reaktionsweg",
+        "braking_way": "Bremsweg",
+        "slow": "Tempo des ersten Autos",
+        "slow_hint": "Das langsamere der beiden.",
+        "more": "Das zweite fährt mehr",
+        "more_hint": "So viel ist das zweite Auto schneller.",
+        "reaction": "Reaktionszeit",
+        "reaction_hint": "Vom Sehen bis zum Bremsen, für beide Fahrer gleich. Die BFU rechnet mit rund 2 s.",
+        "road": "Strasse",
+        "roads": {
+          "dry": "trocken",
+          "wet": "nass",
+          "snow": "Schnee",
+          "ice": "Eis"
+        },
+        "brakes": "Räder",
+        "kinds": {
+          "abs": "mit ABS",
+          "locked": "blockiert",
+          "abs_note": "Das ABS hält in diesem Modell immer den besten Schlupf. Ein echtes schwankt um ihn herum.",
+          "locked_note": "Die Räder stehen vom ersten Moment an still und rutschen. So lässt sich das Auto auch nicht lenken."
+        },
+        "status": {
+          "drive": "Beide Fahrer sehen den Ball im gleichen Moment und am gleichen Ort.",
+          "rest": "Wo das Auto aus {{slow}} km/h steht, nach {{way}} m, fährt das zweite noch {{rest}} km/h.",
+          "unbraked": "Wo das Auto aus {{slow}} km/h steht, nach {{way}} m, hat der zweite Fahrer noch nicht gebremst. Sein Auto fährt {{rest}} km/h."
+        },
+        "rest_tile": "Das zweite Auto, wo das erste steht",
+        "floor_tile": "Dasselbe ohne Reaktionszeit",
+        "further_tile": "So viel weiter fährt das zweite",
+        "ratio_tile": "Bremsweg des zweiten, verglichen mit dem ersten",
+        "slows_tile": "Verzögerung",
+        "slip_tile": "Schlupf der Räder"
+      },
+      "chart": {
+        "way": "Weg in m",
+        "speed": "Tempo in km/h",
+        "from": "aus {{v}} km/h",
+        "speed_caption": "Das Tempo über dem Weg. Zuerst bleibt es gleich, solange der Fahrer reagiert. Dann fällt es, erst flach und auf den letzten Metern steil. Der Ring zeigt, wie schnell das zweite Auto ist, wo das erste steht.",
+        "slip": "Schlupf in %",
+        "grip": "Haftung",
+        "grip_caption": "Wie stark ein Reifen haftet, je nachdem, wie sehr er rutscht: links rollt das Rad frei, rechts ist es blockiert. Die gestrichelte Linie zeigt den besten Schlupf. Der volle Punkt zeigt, bei welchem Schlupf die Räder jetzt bremsen."
+      },
+      "sweet": {
+        "trick": "Eine Bremse nimmt einem Auto auf jedem Meter gleich viel Energie weg, nicht gleich viel Tempo. Die Energie wächst mit dem Quadrat der Geschwindigkeit: 50 × 50 sind 2500, 60 × 60 sind 3600. Der Bremsweg des ersten Autos braucht 2500 auf. Auf der gleichen Bremsstrecke verliert auch das zweite 2500, und ihm bleiben 1100. Das ist das Quadrat von 33: Es fährt noch 33 km/h, nicht 10.",
+        "caption": "Links das Quadrat von 60, darin das von 50. Der Rand, der übrig bleibt, ist so gross wie das Quadrat rechts mit der Seite 33.",
+        "reaction": "Dazu kommt die Reaktionszeit. In 2 s rollt das zweite Auto 5.6 m weiter als das erste, bevor es bremst, und diese Meter fehlen ihm am Ende. So werden aus 33 km/h 50. Bei 1 s Reaktionszeit wären es 42.",
+        "double": "Daher der Titel dieser Seite: doppelt so schnell, viermal so weit. Aus 100 km/h ist der Bremsweg auf trockener Strasse 39.3 m, aus 50 km/h 9.8 m. Der Reaktionsweg wächst nur aufs Doppelte. Der ganze Anhalteweg wird deshalb mit 2 s Reaktionszeit zweieinhalbmal so lang, 94.9 statt 37.6 m."
+      },
+      "model": {
+        "intro": "Der Anhalteweg hat zwei Teile. Im ersten merkt das Auto noch nichts: Der Fahrer sieht, entscheidet und tritt auf die Bremse.",
+        "reaction": "Der Reaktionsweg ist Geschwindigkeit mal Reaktionszeit. Bei 2 s sind das aus 50 km/h 27.8 m, aus 60 km/h 33.3 m.",
+        "energy_intro": "Im zweiten Teil steckt das Auto Bewegungsenergie in Bremsen und Reifen. Die Strasse hält es dabei höchstens mit der Haftung μ mal seinem Gewicht zurück.",
+        "energy": "Die Bewegungsenergie ist gleich Bremskraft mal Bremsweg. Die Masse kürzt sich weg, und der Bremsweg wächst mit dem Quadrat der Geschwindigkeit.",
+        "energy_numbers": "Auf trockener Strasse rechnet die BFU für ein Auto mit einer Haftung von 1.0, wie diese Seite. Das ergibt aus 50 km/h 9.8 m Bremsweg und 37.6 m Anhalteweg, aus 60 km/h 14.2 m und 47.5 m. 1.44-mal so viel Bremsweg kommt aus 1.2-mal so viel Tempo.",
+        "rest_intro": "Wie schnell ist nun das zweite Auto dort, wo das erste steht? Man zieht von seiner Energie ab, was die Bremse bis dorthin genommen hat.",
+        "rest": "Das Quadrat der verbleibenden Geschwindigkeit ist der Unterschied der beiden Quadrate und dazu ein Teil für die Reaktionszeit. Die Formel gilt, sobald das zweite Auto dort schon bremst; sonst fährt es noch mit vollem Tempo.",
+        "rest_numbers": "Ohne Reaktionszeit fällt die Strasse aus der Rechnung: Auf Asphalt wie auf Eis bleiben von 60 km/h noch 33, nur liegt der Ort auf Eis viel weiter weg. Aus 50 km/h ist der Bremsweg auf nasser Strasse 12.0 m, auf Schnee 32.8 m, auf Eis 98.4 m. Und wo ein Auto aus 30 km/h steht, nach 20.2 m, hat ein Fahrer mit 50 km/h bei 2 s Reaktionszeit noch gar nicht gebremst.",
+        "slip_intro": "Woher kommt die Haftung? Ein Reifen bremst nur, wenn er ein wenig rutscht. Wie sehr, sagt der Schlupf.",
+        "slip": "Der Schlupf vergleicht, wie schnell das Rad abrollt, mit dem Tempo des Autos. Bei 0 rollt das Rad frei, bei 1, also 100 %, steht es still.",
+        "grip": "Die «Magic Formula» von Hans B. Pacejka beschreibt gemessene Reifen mit vier Zahlen. Ihre Form hat keinen besonderen physikalischen Grund, sie passt einfach gut.",
+        "grip_numbers": "Mit den hier verwendeten Zahlen haftet der Reifen am besten bei 18 % Schlupf auf trockener und bei 9 % auf nasser Strasse; eine andere Quelle nennt für den besten Schlupf etwa 8 bis 25 %. Auf Schnee und Eis liegt das flache Maximum dieser Kurven höher, bei 31 und 39 %. Blockierte Räder brauchen in diesem Modell auf trockener Strasse 9 % mehr Bremsweg, auf nasser 29 %.",
+        "antilock": "Ein ABS löst die Bremse eines Rades, das zu blockieren droht, und zieht sie wieder an, bei manchen Systemen 15-mal in der Sekunde. Sein wichtigster Gewinn ist, dass das Auto lenkbar bleibt: Ein blockierter Reifen überträgt keine Seitenkraft. Den Bremsweg verkürzt ein echtes ABS nicht immer. Auf trockener Strasse kann er auch länger werden, auf losem Kies oder Schnee sogar deutlich. In diesem Modell kommt das nicht vor."
+      },
+      "computed": {
+        "system": "Für jeden Moment rechnet die Seite aus, wie weit jedes Auto gekommen ist. Solange der Fahrer reagiert, ist das Geschwindigkeit mal Zeit, danach nimmt das Tempo gleichmässig ab. Es sind geschlossene Formeln; nichts wird schrittweise angenähert.",
+        "way": "Der Weg während des Bremsens, bis das Auto steht.",
+        "best": "Der beste Schlupf. Der Sinus ist dort am grössten, wo sein Winkel π/2 erreicht. Daraus folgt φ, und der passende Schlupf wird durch Halbieren gesucht.",
+        "left_out": "Weggelassen sind: die kurze Zeit, bis die Bremse voll greift; das Schwanken eines echten ABS; dass die Haftung mit Tempo, Last, Temperatur und Abnützung ändert; Aquaplaning; Luftwiderstand und Gefälle. Was bei einem Zusammenstoss geschieht, rechnet die Seite nicht.",
+        "cautious": "Andere rechnen vorsichtiger. Die BFU setzt auf nasser Strasse 0.75 ein statt der 0.82 dieser Seite und kommt aus 50 km/h auf 13.1 m Bremsweg. Bei Unfallgutachten ist 0.7 ein üblicher Grundwert; damit sind es 14 m statt 9.8."
+      },
+      "symbols": {
+        "sr": "Reaktionsweg",
+        "sb": "Bremsweg",
+        "v": "Geschwindigkeit am Anfang",
+        "t": "Reaktionszeit",
+        "m": "Masse des Autos",
+        "mu": "Haftung zwischen Reifen und Strasse",
+        "g": "Fallbeschleunigung",
+        "vr": "Geschwindigkeit des zweiten Autos, wo das erste steht",
+        "v1": "Geschwindigkeit des ersten Autos",
+        "v2": "Geschwindigkeit des zweiten Autos",
+        "kappa": "Schlupf, von 0 bis 1",
+        "omega": "Drehgeschwindigkeit des Rades",
+        "R": "Radius des Rades",
+        "phi": "Zwischengrösse, die mit dem Schlupf wächst",
+        "B": "wie steil die Kurve beginnt",
+        "C": "Form der Kurve",
+        "D": "höchste Haftung",
+        "E": "Krümmung beim Maximum",
+        "x": "Weg seit dem Moment, in dem der Fahrer den Ball sieht",
+        "tau": "Zeit seit diesem Moment",
+        "best": "bester Schlupf"
+      }
+    },
+    "checks": {
+      "cases": {
+        "brakes": {
+          "fifty": {
+            "title": "Aus 50 km/h: 37.6 m bis zum Stillstand",
+            "setting": "Trockene Strasse, 2 s Reaktionszeit, das erste Auto mit 50 km/h.",
+            "reads": "Die BFU gibt in ihrer Tabelle für 50 km/h 27.8 m Reaktionsweg, 9.8 m Bremsweg und 37.6 m Anhalteweg an. Angenommen sind eine Reibungszahl von 1.0 und 2 Sekunden Reaktionszeit.",
+            "why": "Prüft den ganzen Anhalteweg an der Tabelle der Schweizer Fachstelle. Die Seite kommt auf 37.613 m; die Tabelle ist auf 0.1 m gerundet."
+          },
+          "sixty": {
+            "title": "Aus 60 km/h: 14.2 m Bremsweg",
+            "setting": "Trockene Strasse, das zweite Auto mit 60 km/h.",
+            "reads": "Bremsweg eines Personenwagens bei trockener Fahrbahn aus 60 km/h: 14.2 m.",
+            "why": "Prüft den Bremsweg des schnelleren Autos. Die Seite kommt auf 14.163 m; die Tabelle ist auf 0.1 m gerundet."
+          },
+          "hundred": {
+            "title": "Doppelt so schnell: 39.3 m",
+            "setting": "50 gegen 100 km/h auf trockener Strasse.",
+            "reads": "Die Tabelle der BFU nennt für 100 km/h einen Bremsweg von 39.3 m, für 50 km/h 9.8 m.",
+            "why": "Prüft, dass doppeltes Tempo den vierfachen Bremsweg ergibt. Die Seite kommt auf 39.341 m."
+          },
+          "thirty": {
+            "title": "30 gegen 50: noch gar nicht gebremst",
+            "setting": "Das erste Auto mit 30, das zweite mit 50 km/h, 2 s Reaktionszeit.",
+            "reads": "Wo ein Auto aus 30 km/h nach einer Vollbremsung zum Stillstand kommt, befindet sich das Auto mit 50 km/h noch in der Reaktionsphase.",
+            "why": "Prüft, dass vom Tempo des zweiten Autos dort nichts fehlt. Das erste steht nach 20.2 m, das zweite bremst erst nach 27.8 m."
+          },
+          "ice": {
+            "title": "Ohne Reaktionszeit, auf Eis: 33 km/h",
+            "setting": "50 gegen 60 km/h auf Eis, Reaktionszeit 0.",
+            "reads": "Bremsweg gleich Geschwindigkeit im Quadrat, geteilt durch zweimal Fallbeschleunigung mal Reibungszahl.",
+            "why": "Prüft, dass die Strasse ohne Reaktionszeit herausfällt. Von Hand: √(60² − 50²) = √1100 = 33.166 km/h.",
+            "step": "Keine Quelle schreibt die Formel so. Das zweite Auto bremst auf dem Bremsweg des ersten, v₁²/(2μg). Dabei verliert sein Geschwindigkeitsquadrat 2μg mal diesen Weg, also genau v₁². Übrig bleibt v₂² − v₁²."
+          },
+          "locked": {
+            "title": "Blockiert auf nasser Strasse: 0.64",
+            "setting": "Nasse Strasse, blockierte Räder: 100 % Schlupf.",
+            "reads": "Die Magic Formula, mit den Zahlen für nassen Asphalt: B = 12, C = 2.3, D = 0.82, E = 1.",
+            "why": "Prüft die Haftung am Ende der Kurve. Von Hand: 0.82 · sin(2.3 · arctan(arctan 12)) = 0.6372."
+          }
+        }
+      },
+      "symbols": {
+        "brakes_s": "Anhalteweg",
+        "brakes_sb": "Bremsweg",
+        "brakes_v": "Geschwindigkeit am Anfang",
+        "brakes_t": "Reaktionszeit",
+        "brakes_mu": "Haftung zwischen Reifen und Strasse",
+        "brakes_g": "Fallbeschleunigung",
+        "brakes_s1": "Anhalteweg des ersten Autos",
+        "brakes_v1": "Geschwindigkeit des ersten Autos",
+        "brakes_v2": "Geschwindigkeit des zweiten Autos",
+        "brakes_vr": "Geschwindigkeit des zweiten Autos, wo das erste steht",
+        "brakes_B": "wie steil die Kurve beginnt",
+        "brakes_C": "Form der Kurve",
+        "brakes_D": "höchste Haftung"
+      }
+    }
+  }
+}

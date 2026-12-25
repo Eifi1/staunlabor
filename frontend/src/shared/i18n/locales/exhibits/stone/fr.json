@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "stone": {
+      "at": {
+        "column": "Une colonne ronde en granit, lourde de huit tonnes et haute de près de quatre mètres, se dresse sur un socle. Sous elle, une pompe pousse de l’eau dans une cuvette peu profonde, et tout autour l’eau sourd de sous la pierre.",
+        "push": "Posez la main sur le bord et poussez : la colonne se met à tourner, à peine d’abord, puis nettement. Lâchez-la, elle continue de tourner, pendant des minutes.",
+        "dry": "Quand la pompe s’arrête, la pierre repose sur la pierre. Alors même beaucoup de mains ne font pas bouger la colonne."
+      },
+      "view_scene": "La colonne vue d’en haut et en coupe sur son socle, avec le film d’eau et la pression en dessous",
+      "view_chart": "La vitesse de rotation de la colonne au fil du temps",
+      "view_trick": "La force au bord qui retient la colonne, selon la vitesse du bord",
+      "scene": {
+        "above": "vue d’en haut",
+        "rpm": "{{n}} tr/min",
+        "film": "film {{mm}} mm, agrandi",
+        "dry": "pierre sur pierre"
+      },
+      "chart": {
+        "axis_t": "minutes depuis la dernière poussée",
+        "axis_rpm": "tr/min"
+      },
+      "trick": {
+        "caption": "La force au bord qui retient la colonne, selon la vitesse de son bord, en puissances de dix : en haut pierre sur pierre, la même à toute vitesse ; en tirets, votre main ; en bas sur l’eau, croissant depuis zéro avec la vitesse. Le point : la colonne après la poussée.",
+        "axis_v": "vitesse au bord (m/s)",
+        "axis_f": "force au bord (N)",
+        "dry": "pierre sur pierre : {{kn}} kN",
+        "hand": "votre main : {{n}} N",
+        "water": "sur l’eau : {{n}} N"
+      },
+      "play": {
+        "title": "Pousser et regarder",
+        "hint": "« Pousser » pousse le long du bord avec votre force pendant cinq secondes, et le temps défile aussi vite que vous le choisissez. « Couper la pompe » pose la colonne sur son socle. Réglez la colonne, la cuvette, la pompe et votre force.",
+        "push": "Pousser",
+        "pump_off": "Couper la pompe",
+        "pump_on": "Lancer la pompe",
+        "mass": "Masse de la colonne",
+        "mass_hint": "Le poids de la colonne de granit ; sa hauteur découle de la masse et du pied. Le repère : 8 t, comme sur cette page.",
+        "radius": "Rayon du pied",
+        "radius_hint": "La largeur sur laquelle la colonne repose sur le socle. Le repère : 0,5 m, un mètre de diamètre.",
+        "pocket": "Cuvette",
+        "pocket_hint": "Jusqu’où s’étend la cuvette du socle, en pour cent du rayon. À 53 %, la pompe demande le moins de puissance pour un film d’épaisseur donnée (Hamrock).",
+        "flow": "Pompe",
+        "flow_hint": "La quantité d’eau que la pompe pousse sous la colonne. Plus d’eau épaissit le film, mais seulement selon la racine cubique : huit fois plus pour le double. Le repère : 20 L/min, comme sur cette page.",
+        "force": "Votre force au bord",
+        "force_hint": "La force avec laquelle votre main pousse le long du bord, pendant cinq secondes. Le repère : 100 N, à peu près le poids de 10 kg.",
+        "caption": "À gauche, la colonne vue d’en haut, la cuvette dessous en tirets, avec un repère qui tourne avec elle et la flèche de votre main pendant qu’elle pousse. À droite, la colonne sur son socle en coupe : en bleu le film d’eau, dessiné bien plus épais qu’il n’est, et dessous la pression sur le pied, plate au-dessus de la cuvette et décroissant vers le bord.",
+        "chart_caption": "La vitesse de rotation de la colonne, au fil des minutes depuis la dernière poussée : poussée, puis lâchée et ralentissant. En tirets tant que vous n’avez pas poussé : ce que ferait une poussée maintenant.",
+        "film_tile": "Film d’eau",
+        "carry_tile": "Pression dans la cuvette",
+        "lift_tile": "Pression pour la soulever",
+        "pump_tile": "Puissance de la pompe",
+        "pushed_tile": "Après la poussée",
+        "rpm_unit": "tr/min",
+        "tau_tile": "Constante de temps",
+        "turns_tile": "Tours ensuite",
+        "dry_tile": "Nécessaire sans eau",
+        "speeds": {
+          "1": "Temps réel",
+          "10": "Dix fois",
+          "60": "1 min par seconde"
+        },
+        "status": {
+          "dry": "Sans eau, la pierre repose sur la pierre. Vos {{force}} N au bord contre {{dry}} kN de frottement : la colonne ne bouge pas.",
+          "braking": "La pompe s’est arrêtée, et la pierre frotte sur la pierre : la colonne s’arrête aussitôt.",
+          "floating": "La colonne flotte sur {{film}} mm d’eau ; {{bar}} bar dans la cuvette la portent. Poussez-la.",
+          "pushing": "Votre main pousse avec {{force}} N : {{rpm}} tr/min, et ça augmente.",
+          "running": "Elle continue de tourner : {{rpm}} tr/min. Il lui faut {{tenth}} min pour tomber au dixième."
+        }
+      },
+      "model": {
+        "intro": "La colonne repose sur un palier hydrostatique : une pompe pousse de l’eau dans la cuvette du socle, et l’eau s’écoule vers l’extérieur entre le pied plat de la colonne et le rebord du socle. Les formules sont celles d’un tel palier à cuvette circulaire, telles que Hamrock (NASA, 1991) les tire de l’équation de Reynolds pour les films minces. Les fontaines où une boule de granit tourne sur l’eau reposent sur le même palier (Snoeijer et van der Weele, 2014).",
+        "profile": "Dans la cuvette, profonde au regard du film, la pression est partout la même. Sur le rebord, elle décroît vers l’extérieur, de façon logarithmique, jusqu’à égaler celle de l’air au bord.",
+        "load": "Additionnée sur tout le pied, cette pression porte le poids. Il en découle la pression dans la cuvette, quels que soient le débit et la viscosité de l’eau.",
+        "load_numbers": "La colonne de cette page pèse 8 t, 78,5 kN, sur un pied de 0,5 m de rayon ; en granit (2750 kg/m³), elle mesure 3,70 m de haut. La cuvette demande 1,76 bar au-dessus de l’air, 1,0 bar en moyenne sur le pied.",
+        "lift": "Avant que l’eau ne coule, le pied repose sur le rebord du socle et seule la cuvette pousse : pour soulever la colonne, sa pression seule doit porter le poids.",
+        "lift_numbers": "Ici, cela fait 3,56 bar, un bon double de ce qui la porte ensuite.",
+        "film": "L’épaisseur du film, c’est la pompe qui la fixe : à travers une fente mince, l’eau s’écoule selon le cube de son épaisseur. Le film s’établit là où sort juste l’eau pompée tout en gardant la pression qui porte la colonne.",
+        "film_numbers": "20 L/min maintiennent un film de 0,132 mm. Une colonne deux fois plus lourde sur la même pompe s’enfonce, à 0,105 mm, et demande 3,53 bar : le palier se règle de lui-même. Trois fois plus d’eau ne porte le film qu’à 0,190 mm.",
+        "pump": "La puissance de la pompe est la pression de la cuvette fois le débit. Pour un film d’épaisseur donnée, elle est la plus faible quand la cuvette occupe 53 % du rayon (Hamrock) ; c’est le cas ici.",
+        "pump_numbers": "Pour la colonne de cette page, cela fait 58,8 W ; avec trois fois plus d’eau, 176 W.",
+        "drag": "Quand la colonne tourne, son pied entraîne l’eau : dans le film, la vitesse de l’eau croît régulièrement de zéro au socle jusqu’à ω·r au pied. Sa viscosité freine avec un couple qui croît avec la rotation et s’annule au repos (Hamrock ; la cuvette profonde n’ajoute presque rien).",
+        "drag_numbers": "Ici c = 0,686 N·m par rad/s. Après la poussée, la colonne tourne à 0,250 rad/s, son bord avance à 12,5 cm/s, et l’eau la retient au bord avec 0,34 N.",
+        "dry": "Sans eau, le pied repose sur le rebord du socle, pressé uniformément, et la pierre frotte sur la pierre. Le frottement la retient comme une butée à collet (Mechanics Map), avec f ≈ 0,6 pour le granit sur le granit (Snoeijer et van der Weele), qu’elle tourne ou non.",
+        "dry_numbers": "Cela fait 18,6 kN·m : au bord, il faudrait pousser avec 37,1 kN, plus de cent mille fois plus fort que contre l’eau. Si la colonne tourne quand la pompe s’arrête, elle s’immobilise en moins d’un cinquantième de seconde."
+      },
+      "computed": {
+        "system": "La rotation est une équation différentielle du premier ordre : le moment d’inertie de la colonne, celui d’un cylindre plein, fois son accélération angulaire est le couple de votre main moins celui du film. Snoeijer et van der Weele écrivent la même équation pour une roue de granit sur un film d’eau, sans la main.",
+        "motion": "Tant que la main pousse, la rotation tend vers ω∞ ; ensuite, vers zéro. Les deux de façon exponentielle, avec la même constante de temps τ, le moment d’inertie divisé par c.",
+        "numbers": "Ici I = 1000 kg·m² et τ = 24,3 min. 100 N pendant 5 s portent la colonne à 0,250 rad/s, 2,38 tours par minute, un tour en 25,2 s. Dix minutes après l’avoir lâchée, elle tourne encore à 0,165 rad/s, après 56 min au dixième, et en tout elle fait encore 57,9 tours.",
+        "solved": "L’équation se résout exactement : la page ne fait pas de pas de temps, elle met le temps dans la solution, et le navigateur calcule les mêmes formules. Sans eau, le frottement freine avec un couple fixe, et la rotation décroît régulièrement jusqu’à zéro.",
+        "left_out": "Laissé de côté : l’inertie de l’eau, qui ralentit dans le film et aspire ainsi un peu la colonne (avec la correction d’Armengol et collègues que donnent Snoeijer et van der Weele, elle prendrait ici 0,64 % du poids, avec trois fois plus d’eau 2,7 %) ; l’eau qui part au bord en emportant une part de la rotation ; l’air, un pied pas tout à fait plan, un pivot au milieu et la vidange du film quand la pompe s’arrête. Sur une boule de granit d’un mètre sur 0,3 mm d’eau, Snoeijer et van der Weele ont estimé la constante de temps à quelque 400 s et mesuré 220 s : le freinage réel est plus fort que celui du film seul, à peu près le double."
+      },
+      "sweet": {
+        "trick": "L’eau porte la colonne par la pression, pas par le contact. Ce qui freine encore, c’est seulement l’eau du film qui se cisaille, et elle freine d’autant plus que la colonne tourne vite ; au repos, elle ne freine pas du tout. C’est pourquoi la moindre force la met en mouvement, et pourquoi elle tourne si longtemps. Pierre sur pierre, au contraire, le frottement la retient de toute sa force avant que rien ne bouge.",
+        "numbers": "Sur l’image, pierre sur pierre, il faudrait 37,1 kN au bord, les mêmes à toute vitesse. Votre main pousse avec 100 N. Sur l’eau, le film retient la colonne, aux 12,5 cm/s après la poussée, avec 0,34 N : plus de cent mille fois moins."
+      },
+      "symbols": {
+        "p": "pression de l’eau sous le pied, au-dessus de celle de l’air",
+        "pr": "pression dans la cuvette, au-dessus de celle de l’air",
+        "r": "distance au centre",
+        "ri": "rayon de la cuvette",
+        "R": "rayon du pied",
+        "W": "poids de la colonne",
+        "M": "masse de la colonne",
+        "g": "accélération de la pesanteur",
+        "plift": "pression qui soulève d’abord la colonne",
+        "Q": "débit de la pompe",
+        "h": "épaisseur du film d’eau",
+        "eta": "viscosité de l’eau, 1,00 mPa·s",
+        "P": "puissance de la pompe",
+        "T": "couple de freinage du film",
+        "omega": "vitesse angulaire de la colonne",
+        "c": "couple du film par unité de vitesse angulaire",
+        "Mf": "couple du frottement, pierre sur pierre",
+        "f": "coefficient de frottement du granit sur le granit, 0,6",
+        "I": "moment d’inertie de la colonne",
+        "F": "force de votre main au bord",
+        "t": "temps",
+        "omegas": "vitesse angulaire au départ et celle vers laquelle elle tend",
+        "tau": "constante de temps"
+      }
+    },
+    "checks": {
+      "cases": {
+        "stone": {
+          "weight": {
+            "title": "La pression porte 78 453 N",
+            "setting": "La colonne de la page : 8 t sur un pied de 0,5 m de rayon, la cuvette à 53 % de celui-ci, 20 L/min.",
+            "reads": "Hamrock : dans la cuvette, la pression est partout p_r si elle est plus de dix fois plus profonde que le film ; sur le rebord p = p_r·ln(r/r_o)/ln(r_i/r_o). Toute la pression porte la charge : w_z = π·r_i²·p_r + ∫p·2πr·dr = π·p_r·(r_o² − r_i²)/(2·ln(r_o/r_i)).",
+            "why": "Vérifie la pression que la page dessine sous le pied : additionnée anneau par anneau par la règle de Simpson, elle donne 8000 kg · 9,80665 m/s² = 78 453 N. Tolérance : 10⁻⁹."
+          },
+          "lift": {
+            "title": "Pour la soulever : 3,56 bar",
+            "setting": "La colonne de la page, la pompe tout juste démarrée.",
+            "reads": "Hamrock : la pression dans la cuvette monte jusqu’à ce que, sur l’aire de la cuvette, elle soulève juste la charge, la pression de soulèvement ; le décollage a lieu quand (pression de soulèvement)·π·r_i² = w_z.",
+            "why": "Vérifie la pression de soulèvement que montre la page : 78 453 N sur les 0,2206 m² de la cuvette, 355 606 Pa, un bon double des 1,76 bar qui portent ensuite la colonne."
+          },
+          "film": {
+            "title": "Le film : 0,1318 mm",
+            "setting": "La colonne de la page avec la pompe à 20 L/min.",
+            "reads": "Hamrock : le débit vaut q = π·h_o³·p_r/(6·η₀·ln(r_o/r_i)) ; à débit constant, le palier porte d’autant plus que le film s’amincit : il s’autorégule. Snoeijer et van der Weele : la viscosité de l’eau est 1,00 · 10⁻³ Pa·s.",
+            "why": "Vérifie l’épaisseur du film que montre la page contre l’équation résolue pour h, avec la pression tirée de la charge : (6 · 0,001 · 0,000333 · 0,6349 / (π · 176 381))^(1/3) = 0,1318 mm."
+          },
+          "pocket": {
+            "title": "La cuvette : 53 % du rayon",
+            "setting": "La colonne de la page, la cuvette à 53 % du rayon.",
+            "reads": "Hamrock : la puissance de pompage dérivée par rapport au rayon de la cuvette et égalée à zéro donne ln(r_o/r_i) = ¼·(r_o²/r_i² − 1), donc r_i/r_o = 0,53 : la puissance de pompage la plus faible.",
+            "why": "Vérifie la cuvette que le moteur de calcul trouve pour la puissance la plus faible à film donné, par dichotomie jusqu’au dernier chiffre : 0,5335. Hamrock donne deux chiffres, 0,53 ; 1 % est toléré, l’écart est de 0,7 %."
+          },
+          "spin_down": {
+            "title": "Dix minutes après la poussée : 0,1654 rad/s",
+            "setting": "La colonne de la page, poussée au bord avec 100 N pendant 5 s, puis lâchée.",
+            "reads": "Hamrock : si la vitesse de l’eau croît régulièrement à travers le film et que la cuvette ne compte pas, le film freine avec t_q = π·η₀·ω·(r_o⁴ − r_i⁴)/(2·h_o). Snoeijer et van der Weele : ce couple freine la rotation selon T = I·dω/dt avec I = ½·M·R², et la rotation décroît exponentiellement.",
+            "why": "Vérifie la rotation que montre la page dix minutes après l’avoir lâchée contre l’équation résolue à la main par la méthode de Runge-Kutta, par pas de 0,01 s pendant la poussée et de 1 s ensuite : 0,1654 rad/s. Tolérance : 10⁻⁹.",
+            "step": "Aucune source ne prévoit la main qui pousse. Son couple F·R s’ajoute à celui du film, I·dω/dt = F·R − c·ω, tant qu’elle pousse ; ensuite vaut l’équation des sources."
+          },
+          "dry": {
+            "title": "Sans eau : 37 143 N au bord",
+            "setting": "La colonne de la page, la pompe arrêtée : pierre sur pierre.",
+            "reads": "Mechanics Map : à pression uniforme et coefficient de frottement uniforme, une butée annulaire à collet retient avec M = (2/3)·μ_k·F·(R_o³ − R_i³)/(R_o² − R_i²). Snoeijer et van der Weele : sans lubrifiant, le rapport serait f ≈ 0,6 pour le granit sur le granit.",
+            "why": "Vérifie la force au bord que la page indique sans eau : (2/3) · 0,6 · 78 453 N · 0,5918 m / 0,5 m = 37 143 N, plus de cent mille fois les 0,34 N avec lesquels l’eau freine."
+          }
+        }
+      },
+      "symbols": {
+        "stone_M": "masse de la colonne",
+        "stone_pr": "pression dans la cuvette",
+        "stone_r": "distance au centre",
+        "stone_ri": "rayon de la cuvette",
+        "stone_R": "rayon du pied",
+        "stone_plift": "pression de soulèvement",
+        "stone_h": "épaisseur du film",
+        "stone_Q": "débit de la pompe",
+        "stone_eta": "viscosité de l’eau",
+        "stone_riR": "rayons de la cuvette et du pied",
+        "stone_I": "moment d’inertie de la colonne",
+        "stone_omega": "vitesse angulaire",
+        "stone_t": "temps",
+        "stone_F": "force de la main au bord",
+        "stone_Ff": "force au bord contre le frottement",
+        "stone_Mf": "couple du frottement",
+        "stone_f": "coefficient de frottement du granit sur le granit"
+      }
+    }
+  }
+}

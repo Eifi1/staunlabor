@@ -8,7 +8,7 @@ The task's references were written from memory. Felix Hess's article (Scientific
 (2026), who use it. Hunt's page states every formula of the simplest model; the terms for a disc that also
 moves across itself are derived, and the last case holds them.
 
-The page draws the browser port (``simulate/boomerang.ts``), held to this engine by ``engine-cases.json``;
+The page draws the browser port (``simulate/boomerang.ts``), held to this engine by ``simulate/cases``;
 what is measured here is the engine's :func:`figures` and :func:`flight`.
 """
 

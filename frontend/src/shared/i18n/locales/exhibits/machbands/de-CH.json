@@ -1,0 +1,149 @@
+{
+  "experiments": {
+    "machbands": {
+      "at": {
+        "picture": "Links ein gleichmässiges dunkles Grau, rechts ein gleichmässiges helles, dazwischen ein Übergang. Wo er beginnt, sieht man meist eine dunkle Linie, wo er endet, eine helle. Gezeichnet ist keine von beiden.",
+        "try": "Fahren Sie mit dem Messpunkt darüber: Links und rechts vom Übergang bleibt das Licht überall gleich. Decken Sie den Übergang ab, oder machen Sie ihn schmaler, bis nur noch eine harte Kante bleibt. Ihre Augen messen dabei selbst; die Seite speichert und sendet nichts.",
+        "history": "Der Physiker Ernst Mach beschrieb die Streifen 1865. Er vermutete, dass sich benachbarte Zellen der Netzhaut gegenseitig hemmen. 1956 massen Hartline, Wagner und Ratliff eine solche Hemmung am Auge des Pfeilschwanzkrebses: Licht auf den Nachbarn dämpft die Antwort eines Einzelauges, und je näher der Nachbar, desto stärker."
+      },
+      "view": "Links dunkles, rechts helles Grau, dazwischen ein Übergang; darunter die Kurve des Lichts mit dem Messpunkt",
+      "view_covered": "Ein graues Blatt deckt den Übergang ab, links und rechts bleiben zwei gleichmässige Flächen; darunter die Kurve des Lichts",
+      "chart": {
+        "subtraction": "ein Abzug",
+        "evened": "neun Filter",
+        "band": "Höhe der hellen Linie, % des Unterschieds",
+        "ramp": "Breite des Übergangs, % des Bildes",
+        "caption": "Wie hoch die beiden Rechnungen die helle Linie zeichnen, mit den Startwerten. Ganz links steht die harte Kante."
+      },
+      "play": {
+        "title": "Auge gegen Messgerät",
+        "hint": "Sehen Sie zuerst nur hin. Dann decken Sie den Übergang ab, machen ihn zur harten Kante und schalten die Rechnungen dazu.",
+        "cover": "Abdecken",
+        "uncover": "Aufdecken",
+        "harden": "Harte Kante",
+        "soften": "Übergang",
+        "curve": "Kurve unter dem Bild",
+        "curve_light": "nur Licht",
+        "curve_subtraction": "ein Abzug",
+        "curve_evened": "neun Filter",
+        "caption_light": "Oben das Bild, darunter das Licht entlang des Bildes, in Prozent von Weiss. Die Kurve hat keine Spitze: Links und rechts ist sie flach.",
+        "caption_subtraction": "Dazu in Farbe, was von einem Ort übrig bleibt, wenn ein Teil des Lichts ringsum abgezogen wird. An den Enden des Übergangs schiesst die Kurve über, solange etwas abgezogen wird.",
+        "caption_evened": "Dazu in Farbe die Antwort von neun Filtern verschiedener Breite, einander angeglichen. An den Enden eines Übergangs stehen Spitzen, an der harten Kante fast keine.",
+        "ramp": "Breite des Übergangs",
+        "ramp_hint": "In Prozent der Bildbreite. 0 ist eine harte Kante.",
+        "meter": "Ort des Messpunkts",
+        "meter_hint": "Von links nach rechts, in Prozent der Bildbreite. Gemessen wird das Licht des Bildes, auch unter dem Blatt.",
+        "share": "Abzug",
+        "share_hint": "Welcher Teil des mittleren Lichts ringsum abgezogen wird. Der Startwert 30 % ist angenommen, nicht gemessen.",
+        "reach": "Reichweite des Abzugs",
+        "reach_hint": "Wie weit ringsum gemittelt wird: die Standardabweichung einer Glockenkurve, in Prozent der Bildbreite. Auch der Startwert 3 % ist angenommen.",
+        "light_tile": "Licht am Messpunkt",
+        "level": "Grauwert {{n}} von 255",
+        "subtraction_tile": "Helle Linie, ein Abzug",
+        "evened_tile": "Helle Linie, neun Filter",
+        "reads": "in % des Unterschieds zwischen Hell und Dunkel; am Messpunkt ergibt die Rechnung {{v}} %",
+        "status": {
+          "covered": "Der Übergang ist abgedeckt. Übrig sind zwei gleichmässige Flächen, links 10 % vom Licht von Weiss, rechts 70 %.",
+          "edge": "Eine harte Kante: In Versuchen wurden hier keine solchen Linien gesehen.",
+          "edge_subtraction": "Der einfache Abzug erwartet gerade hier die stärksten, die neun Filter fast keine.",
+          "edge_nothing": "Der Abzug steht auf null und erwartet nirgends Linien, die neun Filter hier fast keine.",
+          "narrow": "Ein schmaler Übergang: Auch die Linien werden schmal. An der harten Kante sind sie nach den Versuchen weg.",
+          "ramp": "Sehen Sie eine dunkle Linie am unteren Ende des Übergangs und eine helle am oberen? Im Bild ist keine von beiden."
+        }
+      },
+      "model": {
+        "intro": "Das Auge ist kein Belichtungsmesser. Schon in der Netzhaut antworten Zellen auf Unterschiede: Licht an ihrem Ort regt sie an, Licht daneben hemmt sie. Die Seite rechnet das auf zwei Arten nach, längs einer einzigen Linie durch das Bild.",
+        "reading": "Der einfache Abzug: das Licht am Ort, weniger einen Teil des mittleren Lichts ringsum. Der Nenner sorgt dafür, dass eine gleichmässige Fläche ihr eigenes Licht ergibt. Kurz vor dem oberen Ende des Übergangs und dahinter ist es auf einer Seite noch dunkler, es wird also weniger abgezogen, und der Ort wirkt heller. Am unteren Ende ist es umgekehrt.",
+        "overshoot": "So weit schiesst die Kurve über, als Teil des Unterschieds zwischen Hell und Dunkel: I an der harten Kante, II am Ende eines Übergangs, der mindestens dreimal so breit ist wie die Reichweite. Mit den Startwerten sind es 21.4 % und 2.6 %.",
+        "fails": "Damit entstehen Linien am richtigen Ort. Doch an der harten Kante müssten sie am stärksten sein, und gerade dort wurden in den Versuchen keine gesehen. Der einfache Abzug allein genügt also nicht. Frederick Kingdom hat 2014 eine Rechnung vorgeschlagen, die beides trifft.",
+        "filter": "Er nimmt neun Filter, jeder doppelt so breit wie der vorige. Jeder antwortet vor allem dort, wo das Licht seinen Anstieg ändert: hell am oberen Ende, dunkel am unteren. So lautet die Antwort eines Filters auf ein Bild, das um 1 ansteigt. An der harten Kante antworten alle neun gleich stark, am Übergang die schmalen schwächer als die breiten.",
+        "evening": "Dann gleicht er die Filter einander an: Wer stark antwortet, wird mehr gedämpft. Am Übergang kommen die schmalen Filter dadurch besser weg, und die Enden treten hervor. An der harten Kante sind alle gleich stark, also verschiebt sich nichts.",
+        "result": "In diesem Modell steht am Übergang der Startwerte eine Linie von 5.9 %, an der harten Kante bleiben 1.3 %. Dieser Rest ist ein breites, flaches Absinken, keine Linie. Laut Kingdom sieht man an einer harten Kante auch wirklich eine schwache, breite Aufhellung und Verdunkelung, die nicht zu Machs Linien zählt. Im Modell entsteht sie, weil noch breitere Filter fehlen.",
+        "others": "Entschieden ist die Sache damit nicht. Andere Modelle lassen das Gehirn das Bild in Kanten und Striche zerlegen, wieder andere erklären die Linien aus Gewohnheit, weil gewölbte Flächen oft wirklich solche Lichter tragen. Kingdom schreibt selbst, dass seine Rechnung noch an neuen Messungen geprüft werden muss. Und eine Treppe aus gleichmässigen Grautönen, die oft mit Machs Streifen verwechselt wird, ist eine andere Täuschung: 14 von 23 Personen sahen ihre Stufen ungleichmässig, vor einem gegenläufigen Verlauf niemand mehr, obwohl die Treppe dieselbe blieb.",
+        "hermann_link": "Auch dort hilft der Abzug nur halb:",
+        "samegrey_link": "Der gleiche Vergleich mit der Umgebung, für ganze Flächen:"
+      },
+      "symbols": {
+        "R": "was die Zelle meldet, als Licht",
+        "L": "Licht am Ort, Anteil von Weiss",
+        "w": "Teil, der abgezogen wird, 0 bis 0.5",
+        "M": "mittleres Licht ringsum, nach einer Glockenkurve gewichtet",
+        "B": "Höhe der hellen Linie, Teil des Unterschieds zwischen Hell und Dunkel",
+        "s": "Reichweite des Abzugs, Standardabweichung",
+        "widths": "Bildbreiten",
+        "W": "Breite des Übergangs",
+        "A": "Antwort des Filters",
+        "sigma": "Breite des Filters, 0.007 bis 1.79",
+        "uv": "Abstand vom oberen und vom unteren Ende des Übergangs",
+        "g": "Verstärkung des Filters",
+        "a": "seine stärkste Antwort auf dieses Bild",
+        "mean": "Mittel der neun stärksten Antworten",
+        "k": "Stärke des Angleichens, 0.5",
+        "L0": "Licht der dunklen Fläche und Unterschied zur hellen",
+        "x": "Ort, von der Mitte des Übergangs aus",
+        "J": "Mittelwert eines Anstiegs, der bei null beginnt",
+        "phi": "Glockenkurve und die Fläche links davon"
+      },
+      "computed": {
+        "system": "Hier bewegt sich nichts, es gibt also keine Gleichung über die Zeit. Das Licht steigt im Übergang geradlinig an; der Bildschirm erhält dafür Grauwerte nach der sRGB-Kurve, 89 links und 218 rechts.",
+        "mean": "Der Mittelwert ringsum hat an einem geradlinigen Übergang eine geschlossene Formel, von uns hergeleitet. An der harten Kante bleibt von ihr die Fläche unter der Glockenkurve.",
+        "nine": "Auch die neun Filter kommen ohne Summe über das Bild aus. Nur ihre stärkste Antwort sucht der Rechner durch wiederholtes Halbieren. Kingdoms Angaben passen nicht ganz zusammen: Neun Filter von 0.007 bis 0.43 Bildbreiten können sich nicht jeweils verdoppeln. Die Seite behält Zahl und Verdoppelung, der breiteste misst dann 1.79. Als stärkste Antwort nimmt sie den Spitzenwert. Die Höhe einer Linie ist auf der Seite der höchste Wert ab dem Ende des Übergangs, weniger den Wert ein Zehntel des Bildes weiter.",
+        "left_out": "Weggelassen: die Unschärfe des Auges, der Abstand zum Bildschirm, die zweite Richtung im Bild, und dass die Antwort des Auges nicht im gleichen Mass wächst wie das Licht. Der Bildschirm zeichnet den Übergang in höchstens 129 Stufen; ist er breit, können feine Stufen sichtbar werden. Gleiche Zahlen sind nur auf einem Bildschirm, der überall gleich hell ist, gleiches Licht."
+      },
+      "sweet": {
+        "trick": "Der Trick: Das Auge meldet vor allem, wo sich etwas ändert. In der gleichmässigen Fläche ist ein Ort wie sein Nachbar, am Ende des Übergangs nicht mehr. Dort biegt die Kurve des Lichts ab, und das Auge macht aus dem Knick eine Linie. So treten Umrisse hervor, auch wenn der Unterschied schwach ist.",
+        "edge": "Ein Knick genügt, ein Sprung nicht: An der harten Kante verschwinden die Linien. Daran scheiden sich die beiden Rechnungen. Beim einfachen Abzug wächst die Linie immer weiter, je schmaler der Übergang wird. Bei den neun Filtern ist sie bei 14 % der Bildbreite am höchsten und fällt dann ab."
+      }
+    },
+    "checks": {
+      "cases": {
+        "machbands": {
+          "grey": {
+            "title": "70 % Licht: Grauwert 218",
+            "setting": "Startwerte.",
+            "reads": "Die sRGB-Kurve für 70 % vom Licht von Weiss gibt 217.8.",
+            "why": "Prüft, dass die helle Fläche auf dem Bildschirm wirklich das Licht hat, das die Kurve zeigt. Grauwerte sind ganze Zahlen."
+          },
+          "two_spreads": {
+            "title": "Übergang von zwei Reichweiten: 8.4 %",
+            "setting": "Übergang 5 %, Reichweite 2.5 %, Abzug 30 %.",
+            "reads": "Innerhalb von zwei Standardabweichungen liegen 95.45 % einer Glockenkurve; ihre Höhe ist bekannt.",
+            "why": "Prüft den einfachen Abzug am oberen Ende eines Übergangs gegen bekannte Werte der Glockenkurve.",
+            "step": "Hinter zwei Standardabweichungen liegt die ganze dunkle Fläche, (1 − 0.9545)/2. Dazu kommt der Anstieg selbst, (φ(0) − φ(2))/2. Zusammen fehlen dem Umfeld 19.5 % des Unterschieds; mal 0.3/0.7 ergibt 8.4 %."
+          },
+          "hard": {
+            "title": "Harte Kante, halber Abzug: 50 %",
+            "setting": "Harte Kante, Abzug 50 %, Reichweite 2 %.",
+            "reads": "Laut Kingdom sagt ein einzelner Filter die stärksten Streifen an der harten Kante voraus, wo keine auftreten.",
+            "why": "Prüft die Vorhersage, an der der einfache Abzug scheitert.",
+            "step": "Unmittelbar an der Kante ist das Umfeld zur Hälfte dunkel. Es fehlt also der halbe Unterschied, mal w/(1 − w) = 1 ergibt 50 %."
+          },
+          "filter": {
+            "title": "Ein Filter am Übergang: 0.28",
+            "setting": "Startwerte; der vierte Filter, 5.6 % der Bildbreite, am oberen Ende des Übergangs.",
+            "reads": "Kingdoms Gleichung 1 gibt die Form des Filters an.",
+            "why": "Prüft die geschlossene Formel der Seite gegen die Summe über das Bild.",
+            "step": "Der Filter nach Gleichung 1 wird in 40 000 Streifen über den Übergang gelegt und mit dem Licht dort malgenommen; die Summe ist die Antwort."
+          },
+          "alike": {
+            "title": "Harte Kante: Angleichen ändert nichts",
+            "setting": "Harte Kante, sonst Startwerte.",
+            "reads": "Alle Filter antworten auf eine harte Kante gleich stark, darum verschiebt das Angleichen nichts zwischen ihnen.",
+            "why": "Prüft, warum die neun Filter an der harten Kante keine Linien zeichnen: Der schmalste und der breiteste werden gleich verstärkt."
+          }
+        }
+      },
+      "symbols": {
+        "machbands_n": "Grauwert, 0 bis 255",
+        "machbands_B": "Höhe der hellen Linie, Teil des Unterschieds",
+        "machbands_w": "Teil, der abgezogen wird",
+        "machbands_phi": "Höhe der Glockenkurve",
+        "machbands_A": "Antwort des Filters",
+        "machbands_F": "Filter nach Kingdoms Gleichung 1",
+        "machbands_S": "Bild, das von 0 auf 1 ansteigt",
+        "machbands_y": "Ort im Filter",
+        "machbands_g": "Verstärkung des schmalsten und des breitesten Filters"
+      }
+    }
+  }
+}

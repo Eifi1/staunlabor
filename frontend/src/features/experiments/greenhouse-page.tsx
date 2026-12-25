@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/greenhouse";
 import { ExhibitFrame } from "./exhibit-frame";
 import { GreenhouseComputed, GreenhouseModel, GreenhouseTrick } from "./greenhouse-sections";
 import { SceneView, nowOf } from "./greenhouse-views";
@@ -72,6 +73,7 @@ export function GreenhousePage() {
   return (
     <ExhibitFrame
       exhibit="greenhouse"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.greenhouse.at.board")}</p>

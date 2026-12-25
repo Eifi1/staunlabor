@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "rollers": {
+      "at": {
+        "board": "Una tavola poggia su due rulli che non sono rotondi: la loro sezione è un triangolo dai lati bombati. Lei spinge la tavola, i rulli girano sotto – e la tavola scivola piana e tranquilla, come se sotto ci fossero rulli rotondi.",
+        "axle": "Come ruota su un asse, però, la stessa forma non va. Guardi il centro di un rullo: sale e scende mentre rotola."
+      },
+      "view": "La tavola su due rulli, vista di lato",
+      "play": {
+        "title": "La tavola sui rulli",
+        "hint": "Spinga la tavola con il mouse o con il dito, oppure la lasci scivolare. Scelga la forma dei rulli e attivi le tracce.",
+        "roller": "Rulli",
+        "shapes": {
+          "circle": "Cerchio",
+          "triangle": "Triangolo di Reuleaux",
+          "pentagon": "Pentagono di Reuleaux",
+          "oval": "Ovale"
+        },
+        "trace": "Tracce",
+        "trace_hint": "Disegna il percorso del centro del rullo anteriore e l’altezza della tavola alla sua estremità anteriore; tratteggiata, la larghezza dei rulli.",
+        "caption": "Entrambi i rulli rotolano senza strisciare, sul pavimento e sotto la tavola. La linea tratteggiata unisce i due punti in cui un rullo tocca il pavimento e la tavola.",
+        "turned": "Il rullo posteriore è ruotato diversamente da quello anteriore – alla tavola non importa.",
+        "in_step": "I due ovali sono ruotati allo stesso modo: posati ruotati l’uno rispetto all’altro, inclinerebbero la tavola, e il modello non conosce l’inclinazione.",
+        "level": "La tavola resta a {{board}} cm, esattamente la larghezza dei rulli – eppure il centro di ogni rullo sale e scende di {{bob}} cm.",
+        "round": "La tavola resta a {{board}} cm e il centro del rullo a {{centre}} cm: con il cerchio, entrambi restano fermi.",
+        "heaves": "La tavola sale e scende di {{bob}} cm: l’ovale non è ugualmente largo in tutte le direzioni.",
+        "push": "Tavola spinta",
+        "board": "Altezza della tavola",
+        "centre": "Altezza del centro del rullo anteriore",
+        "turn": "Rotazione del rullo anteriore",
+        "bob": "Salita e discesa dei centri dei rulli",
+        "heave": "Salita e discesa della tavola su di essi"
+      },
+      "change": {
+        "title": "Cambiare i rulli",
+        "hint": "Renda i rulli più spessi o più sottili. Su rulli a larghezza costante la tavola sta sempre tanto in alto quanto essi sono larghi.",
+        "width": "Larghezza dei rulli",
+        "width_hint": "La distanza tra due rette parallele che toccano un rullo dai due lati, w; per l’ovale, la sua larghezza media."
+      },
+      "figures": {
+        "perimeter": "Perimetro",
+        "area": "Area della sezione",
+        "corner": "Dal centro a un vertice",
+        "centre_bob": "Salita e discesa del centro",
+        "board_bob": "Salita e discesa della tavola",
+        "per_turn": "Avanzamento della tavola per giro"
+      },
+      "model": {
+        "intro": "Sotto la tavola, ogni rullo tiene separate due rette parallele: il pavimento sotto e la tavola sopra. Entrambe toccano il rullo senza tagliarlo. La loro distanza è la larghezza del rullo in quella direzione – e per la tavola conta solo quella.",
+        "width": "La larghezza in una direzione è la somma di due distanze: dal centro alla retta che tocca da un lato e a quella dall’altro lato. Larghezza costante significa che questa somma è la stessa in tutte le direzioni, w. Allora la tavola sta sempre a w sopra il pavimento, comunque giri il rullo.",
+        "reuleaux": "Un poligono di Reuleaux si ottiene da un poligono regolare con un numero dispari n di vertici: due vertici vicini sono uniti da un arco di raggio w centrato nel vertice opposto. I suoi vertici distano R dal centro, w/√3 nel triangolo.",
+        "centre": "Il centro sta tanto in alto sopra il pavimento quanto il rullo arriva proprio sotto di esso. Con un vertice rivolto verso il basso sono R; con il centro di un arco sul pavimento solo w − R, perché l’arco ha il suo centro nel vertice opposto, a w sopra il pavimento e a R sopra il centro del rullo. Il centro sale e scende quindi di 2R − w: nel triangolo del 15,5 % della larghezza, nel pentagono del 5,1 %.",
+        "barbier": "Il teorema di Barbier: ogni curva di larghezza w è lunga π·w, qualunque sia la sua forma. Il triangolo di Reuleaux è fatto di tre archi di raggio w di 60° ciascuno, insieme mezzo cerchio di raggio w.",
+        "area": "L’area, invece, è diversa: il triangolo di Reuleaux ha la più piccola che una forma di larghezza w possa avere (teorema di Blaschke-Lebesgue), il cerchio, con πw²/4, la più grande.",
+        "roll": "Senza strisciare, il rullo ruota in ogni istante attorno al punto in cui tocca il pavimento. A larghezza costante, il punto in cui tocca la tavola sta proprio sopra, w più in alto; si muove w volte tanto veloce quanto ruota il rullo, e la tavola con lui. Se il rullo ruota di ψ, la tavola avanza di w·ψ: dopo un giro di 2π·w, il doppio del rullo, che intanto srotola il suo perimetro π·w sul pavimento.",
+        "oval": "Per confronto, un ovale che non è a larghezza costante: la sua distanza dal centro alla retta che lo tocca varia con cos 2θ, così che i lati opposti non si compensano. Con d = 0,075·w è largo 0,85·w disteso e 1,15·w in piedi, e la tavola sopra sale e scende di 4d."
+      },
+      "symbols": {
+        "b": "larghezza del rullo nella direzione θ: distanza tra le due rette parallele che lo toccano",
+        "h": "distanza dal centro del rullo alla retta che lo tocca nella direzione θ",
+        "theta": "direzione in cui si trova la retta che tocca, vista dal centro",
+        "w": "larghezza del rullo (per l’ovale: la sua larghezza media)",
+        "R": "distanza dal centro a un vertice",
+        "n": "numero di vertici, dispari: 3 nel triangolo, 5 nel pentagono",
+        "yM": "altezza del centro del rullo sopra il pavimento",
+        "dyM": "di quanto il centro sale e scende rotolando",
+        "U": "perimetro del rullo",
+        "A3": "area della sezione del triangolo di Reuleaux",
+        "X": "di quanto è stata spinta la tavola",
+        "psi": "di quanto ha ruotato il rullo",
+        "d": "di quanto varia, nell’ovale, la distanza dal centro alla retta che lo tocca"
+      },
+      "sweet": {
+        "width": "La tavola poggia sopra i rulli, il pavimento li sostiene sotto: due rette parallele che toccano ogni rullo. La loro distanza è la larghezza del rullo in quella direzione – e per il Suo rullo è la stessa in tutte le direzioni, {{width}} cm. Comunque giri il rullo, la tavola resta a quell’altezza.",
+        "width_oval": "La tavola poggia sopra i rulli, il pavimento li sostiene sotto: due rette parallele che toccano ogni rullo. La loro distanza è la larghezza del rullo in quella direzione – e per l’ovale varia, tra {{low}} cm disteso e {{high}} cm in piedi. Così la tavola sale e scende mentre rotola.",
+        "centre": "Il centro del rullo, però, non sta a metà tra pavimento e tavola. Con un vertice in basso sta a {{high}} cm di altezza; con un arco sul pavimento solo a {{low}} cm. Sale e scende di {{bob}} cm, il {{share}} % della larghezza. Un asse per questo centro salterebbe altrettanto: come ruota, la forma non va.",
+        "centre_circle": "Solo nel cerchio anche il centro resta fermo, a {{centre}} cm sopra il pavimento, esattamente a metà tra pavimento e tavola: per questo fa da ruota su un asse.",
+        "centre_oval": "Il suo centro resta sempre a metà tra pavimento e tavola e sale e scende con la tavola, tra {{low}} e {{high}} cm.",
+        "barbier": "Larghezza costante significa anche stessa lunghezza tutt’attorno: ogni curva larga {{width}} cm misura π volte tanto, {{perimeter}} cm (teorema di Barbier), che sia un cerchio, un triangolo di Reuleaux o un pentagono di Reuleaux. Tanto srotola un rullo sul pavimento in un giro, e altrettanto sotto la tavola: la tavola avanza di {{board}} cm, il doppio del rullo.",
+        "area": "Le aree, invece, differiscono: il triangolo di Reuleaux {{triangle}} cm², il minimo che una forma a larghezza costante possa avere; il pentagono di Reuleaux {{pentagon}} cm²; il cerchio {{circle}} cm², il massimo che possa avere.",
+        "oval": "Anche l’ovale misura {{perimeter}} cm tutt’attorno, π volte la sua larghezza media – eppure non è a larghezza costante. Il teorema di Barbier non si può invertire: il perimetro da solo non tiene piana nessuna tavola."
+      },
+      "chart": {
+        "hint": "Il Suo rullo lungo un giro intero: l’altezza della tavola e quella del suo centro, in funzione dell’avanzamento della tavola. Tratteggiato: il centro di un rullo rotondo della stessa larghezza.",
+        "board": "Tavola",
+        "centre": "Centro del rullo",
+        "round": "Centro di un rullo rotondo",
+        "height": "Altezza sopra il pavimento",
+        "push": "Avanzamento della tavola"
+      },
+      "computed": {
+        "system": "Qui non c’è nessuna equazione differenziale da risolvere: è tutta geometria, in formule chiuse. Per ogni punto in cui Lei spinge la tavola, la pagina calcola di quanto ha ruotato ogni rullo (a larghezza costante, l’avanzamento della tavola diviso per w; per l’ovale, con il metodo di Newton), quale punto del suo contorno sta in basso, quanto del contorno si è già srotolato sul pavimento e quindi dove sta il suo centro. Che la tavola resti alla stessa altezza è un risultato, non un’ipotesi: l’altezza viene dalle due rette che toccano, e solo a larghezza costante la loro distanza è ovunque la stessa.",
+        "drawing": "Il disegno mette ogni rullo separatamente sotto la tavola, ciascuno al suo posto, e vi appoggia la tavola. Quando la tavola scivola, avanza in modo uniforme, come se una mano spingesse in modo uniforme, e alla fine ricomincia.",
+        "check": "I test della pagina verificano, per il cerchio, il triangolo di Reuleaux e il pentagono di Reuleaux in tre grandezze e cinque posizioni di partenza, che la tavola resti alla larghezza con una precisione di 10⁻¹⁴; che il rullo rotoli senza strisciare, sul pavimento come sotto la tavola; che un giro srotoli π·w sul pavimento; e che il contorno disegnato sia lungo π·w e abbia l’area data dalla formula. Il calcolo avviene nel Suo browser, con le stesse formule del motore di calcolo del sito.",
+        "left_out": "Tralasciato: tutto tranne la geometria. I rulli non strisciano mai, rulli, tavola e pavimento non cedono, e il ritmo è una spinta uniforme, non un calcolo di forze. I rulli sono paralleli; quelli a larghezza costante possono essere ruotati in qualunque modo, i due ovali la pagina li posa uguali, perché uno ruotato inclinerebbe la tavola, e il modello non conosce l’inclinazione."
+      }
+    },
+    "checks": {
+      "cases": {
+        "rollers": {
+          "perimeter": {
+            "title": "Il perimetro: π volte la larghezza",
+            "setting": "Il triangolo di Reuleaux della pagina, largo 20 cm.",
+            "reads": "Il teorema di Barbier: ogni curva a larghezza costante ha perimetro pari a π volte la sua larghezza, qualunque sia la sua forma precisa. Un triangolo di Reuleaux di larghezza w è formato da tre archi di circonferenza di raggio w, ciascuno con angolo al centro π/3; il suo perimetro è quindi metà di quello di un cerchio di raggio w, πw. Un’analisi simile di altri poligoni di Reuleaux dà la stessa risposta.",
+            "why": "Verifica il contorno che la pagina disegna: la sua lunghezza è misurata come somma di 30 000 corde corte, senza formula per gli archi, solo dai punti. È π · 20 cm = 62,83 cm, con una precisione di 10⁻⁹; ogni corda è un po’ più corta del suo arco."
+          },
+          "area": {
+            "title": "L’area più piccola",
+            "setting": "Il triangolo di Reuleaux della pagina, largo 20 cm.",
+            "reads": "Per il teorema di Blaschke-Lebesgue, il triangolo di Reuleaux ha la più piccola area possibile tra tutte le curve di una data larghezza costante; vale ½(π − √3)s² ≈ 0,705s², s la larghezza. Si compone del triangolo equilatero centrale e di tre segmenti circolari di angolo π/3: A = 3A_s + A_t = ½(π − √3)r², r il raggio degli archi.",
+            "why": "Verifica l’area del contorno disegnato, calcolata con la formula dell’area di Gauss da 30 000 punti: (π − √3)/2 · (20 cm)² = 281,91 cm², con una precisione di 10⁻⁸; tra ogni corda e il suo arco manca una striscia sottile."
+          },
+          "level": {
+            "title": "La tavola resta alla larghezza",
+            "setting": "Il triangolo di Reuleaux della pagina, largo 20 cm, sotto la tavola.",
+            "reads": "Il triangolo di Reuleaux ha larghezza costante: ogni coppia di rette d’appoggio parallele, che lo toccano senza attraversarlo, ha la stessa distanza, qualunque sia il loro orientamento. Ogni cilindro con una tale curva come sezione può fare da rullo, che sostiene un piano orizzontale e lo tiene piano mentre rotola; il centro del rullo, però, sale e scende, così che la forma non andrebbe come ruota su un asse fisso.",
+            "why": "Verifica l’altezza della tavola lungo un giro intero del rullo, in 6001 punti, così come la pagina mette il rullo sotto la tavola: anche il punto che più si discosta è a 20 cm, con una precisione di 10⁻¹². Pavimento e tavola sono le due rette d’appoggio parallele."
+          },
+          "turn": {
+            "title": "Un giro srotola π·w sul pavimento",
+            "setting": "Il pentagono di Reuleaux, largo 20 cm, sotto la tavola.",
+            "reads": "Ogni curva a larghezza costante ha perimetro pari a π volte la sua larghezza; l’analisi dei poligoni di Reuleaux dà la stessa risposta. Quando una ruota rotola senza strisciare, le lunghezze d’arco della ruota e della strada tra punti di contatto corrispondenti sono uguali.",
+            "why": "Verifica come la pagina fa rotolare il pentagono: la tavola è spinta di 2π · 20 cm, il rullo fa un giro e il suo centro avanza di π · 20 cm = 62,83 cm, con una precisione di 10⁻¹². Per questo il rotolare deve tornare su tutti e cinque i vertici e i cinque archi.",
+            "step": "Senza strisciare, il rullo posa in un giro tutto il suo perimetro sul pavimento, ogni arco con la sua lunghezza, i vertici con nessuna. Poi è di nuovo come all’inizio, e il suo centro è avanzato quanto il punto di contatto: del perimetro, π·w."
+          },
+          "centre": {
+            "title": "Il centro sale e scende",
+            "setting": "Il triangolo di Reuleaux della pagina, largo 20 cm, sotto la tavola.",
+            "reads": "Per un poligono di Reuleaux con un numero dispari n di vertici sul cerchio unitario, il raggio degli archi è w = 2cos(π/(2n)), la corda più lunga tra i vertici. In coordinate polari il suo bordo sta a r(θ) = √(w² − sin²δ) − cos δ, con δ l’angolo dalla direzione del vertice opposto più vicino. Il centro di un rullo a larghezza costante sale e scende mentre rotola.",
+            "why": "Verifica di quanto sale e scende il centro del triangolo, misurato lungo un giro intero in 6001 punti: 3,09 cm, (2/√3 − 1) · 20 cm, con una precisione di 10⁻¹². A mano non si fa rotolare nulla; si percorre solo il bordo, in 60 000 direzioni.",
+            "step": "Rotolando, il centro sta tanto in alto quanto il bordo arriva proprio sotto di esso, e in un giro ogni direzione punta una volta verso il basso. Il centro sale e scende quindi della distanza r più grande del bordo meno la più piccola: nel triangolo, w = √3, da 1 a un vertice a √3 − 1 al centro di un arco, cioè 2 − √3. Riportato alla larghezza di 20 cm: 20 cm · (2 − √3)/√3 = 3,09 cm."
+          },
+          "pentagon": {
+            "title": "Meno nel pentagono",
+            "setting": "Il pentagono di Reuleaux, largo 20 cm, sotto la tavola.",
+            "reads": "Per un poligono di Reuleaux con un numero dispari n di vertici sul cerchio unitario, il raggio degli archi è w = 2cos(π/(2n)), la corda più lunga tra i vertici. In coordinate polari il suo bordo sta a r(θ) = √(w² − sin²δ) − cos δ, con δ l’angolo dalla direzione del vertice opposto più vicino. Il centro di un rullo a larghezza costante sale e scende mentre rotola.",
+            "why": "Verifica lo stesso per il pentagono: il suo centro sale e scende solo di 1,03 cm, (1/cos 18° − 1) · 20 cm, con una precisione di 10⁻¹².",
+            "step": "Con w = 2cos 18° il bordo sta tra 1 a un vertice e w − 1 al centro di un arco; il centro sale e scende di 2 − w. Riportato alla larghezza di 20 cm: 20 cm · (2 − w)/w = 20 cm · (1/cos 18° − 1) = 1,03 cm."
+          }
+        }
+      },
+      "symbols": {
+        "rollers_U": "perimetro del rullo",
+        "rollers_w": "larghezza del rullo",
+        "rollers_A": "area della sezione del triangolo di Reuleaux",
+        "rollers_b": "distanza tra pavimento e tavola, le due rette parallele che toccano il rullo",
+        "rollers_h": "distanza dal centro alla retta che tocca il rullo nella direzione θ",
+        "rollers_theta": "direzione in cui si trova la retta che tocca",
+        "rollers_xM": "posizione del centro del rullo lungo il pavimento",
+        "rollers_X": "di quanto è stata spinta la tavola",
+        "rollers_bob": "di quanto il centro sale e scende rotolando",
+        "rollers_r": "distanza del bordo dal centro, in unità del raggio circoscritto",
+        "rollers_delta": "angolo dalla direzione del vertice opposto più vicino",
+        "rollers_w1": "raggio degli archi con i vertici sul cerchio unitario",
+        "rollers_n": "numero di vertici"
+      }
+    }
+  }
+}

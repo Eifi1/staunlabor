@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "cruising": {
+      "at": {
+        "car": "Ein Elektroauto fährt mit gleichbleibendem Tempo über eine ebene Strasse. Luft strömt ihm entgegen, auch wenn kein Wind geht: der Fahrtwind.",
+        "forces": "Zwei Kräfte halten es auf. Die Reifen werden unter der Last ständig geknetet, und die Luft muss zur Seite gedrückt werden. Der Motor gleicht beides aus; nur darum bleibt das Tempo gleich.",
+        "bar": "Sie wählen das Tempo. Der Balken darunter zeigt, wohin der Strom für 100 km geht: in die Reifen, in die Luft, als Verlust in den Antrieb und in alles, was nebenher läuft."
+      },
+      "play": {
+        "title": "Fahren und zusehen, wer den Strom nimmt",
+        "hint": "Fahren Sie zuerst 50, dann 120. «Gleichstand» stellt das Tempo ein, bei dem Luft und Reifen gleich viel nehmen, «Wenigster Strom» das sparsamste für den Weg.",
+        "caption": "Strasse und Luft ziehen so schnell vorbei, wie das Auto ihnen begegnet. Bei mehr Luftwiderstandsfläche ist das Auto höher gezeichnet.",
+        "equal": "Gleichstand",
+        "best": "Wenigster Strom",
+        "speed": "Tempo",
+        "speed_hint": "Gleichbleibend, auf ebener Strasse.",
+        "wind": "Wind von vorn",
+        "wind_hint": "Unter null: Der Wind kommt von hinten.",
+        "drag": "Luftwiderstandsfläche",
+        "drag_hint": "Stirnfläche mal Luftwiderstandsbeiwert. 0.65 m² sind für einen Personenwagen üblich; höher und kantiger heisst mehr.",
+        "mass": "Masse mit Fahrer",
+        "mass_hint": "Sie drückt auf die Reifen. Der Luft ist sie gleich.",
+        "aux": "Leistung nebenher",
+        "aux_hint": "Licht, Rechner, Heizung, Kühlung. 0.5 kW sind angenommen; an einem kalten Tag heizt das Auto mit mehr.",
+        "status": {
+          "pushes": "Der Wind ist schneller als das Auto und schiebt. Nur die Reifen halten es auf.",
+          "still": "Der Wind zieht mit {{speed}} km/h mit: Um das Auto steht die Luft still, und nur die Reifen halten es auf.",
+          "tyres": "Bei {{speed}} km/h nehmen die Reifen {{tyres}} % der Arbeit an den Rädern, die Luft {{air}} %.",
+          "equal": "Bei {{speed}} km/h nehmen Luft und Reifen gleich viel. Schneller überwiegt die Luft.",
+          "air": "Bei {{speed}} km/h nimmt die Luft {{air}} % der Arbeit an den Rädern, die Reifen {{tyres}} %."
+        },
+        "total_tile": "Strom für 100 km",
+        "minutes_tile": "Zeit für 100 km",
+        "wheels_tile": "Leistung an den Rädern",
+        "wind_tile": "Davon durch den Wind",
+        "equal_tile": "Luft und Reifen gleich bei",
+        "best_tile": "Wenigster Strom bei",
+        "best_none": "Je langsamer, desto weniger",
+        "bar": "Strom für 100 km:",
+        "car": "Auto",
+        "air_ahead": "Luft von vorn",
+        "air_behind": "Luft von hinten",
+        "part": {
+          "tyres": "Reifen",
+          "air": "Luft",
+          "drive": "Verlust im Antrieb",
+          "aux": "Nebenher"
+        }
+      },
+      "chart": {
+        "caption": "Strom für 100 km bei jedem Tempo, von unten: Reifen, Luft, Verlust im Antrieb, nebenher. Der Strich steht bei Ihrem Tempo.",
+        "speed": "Tempo in km/h",
+        "energy": "kWh für 100 km"
+      },
+      "trick": {
+        "caption": "Die beiden Kräfte am Auto vom Anfang, ohne Wind. Der Kreis zeigt den Gleichstand.",
+        "force": "Kraft in N",
+        "tyres": "Reifen: bei jedem Tempo gleich",
+        "air": "Luft: doppeltes Tempo, vierfache Kraft"
+      },
+      "view_scene": "Ein Auto von der Seite, über das die Luft hinwegstreicht, und ein Balken: wohin der Strom für 100 km geht",
+      "view_chart": "Diagramm: der Strom für 100 km über dem Tempo, in vier gestapelten Anteilen",
+      "view_trick": "Diagramm: die Kraft der Reifen und die der Luft über dem Tempo",
+      "model": {
+        "intro": "Arbeit ist Kraft mal Weg. Über 100 km kostet jede Kraft von 36 N eine Kilowattstunde an den Rädern. Es genügt also, die Kräfte zu kennen.",
+        "tyres": "Die Kraft der Reifen ist ein fester Teil des Gewichts, hier ein Hundertstel. Das Tempo kommt nicht vor.",
+        "air": "Die Kraft der Luft wächst mit dem Quadrat ihres Tempos gegen das Auto. Kommt Wind von vorn, zählt er zum eigenen Tempo hinzu.",
+        "air_numbers": "Doppelt so schnell trifft das Auto auf jedem Meter gleich viel Luft, muss ihr aber das doppelte Tempo geben, und das ist die vierfache Arbeit. Das Auto vom Anfang braucht für die Luft auf 100 km bei 50 km/h 2.1 kWh und bei 100 km/h 8.4, für die Reifen beide Male 4.9.",
+        "way": "Der Strom für einen Meter Weg: beide Kräfte, geteilt durch den Anteil, der vom Strom an den Rädern ankommt, und dazu, was nebenher läuft. Dieses kostet nach der Zeit, also je langsamer, desto mehr.",
+        "way_numbers": "In diesem Modell braucht das Auto vom Anfang bei 50 km/h 9.5 kWh für 100 km, bei 120 km/h 21.0 und bei 130 km/h 23.5. Die Fahrt dauert dann 120, 50 und 46 Minuten.",
+        "power": "Leistung ist Kraft mal Tempo. Darum braucht die Luft beim doppelten Tempo achtmal so viel Leistung: viermal so viel Arbeit in der halben Zeit.",
+        "wind": "Mit 100 km/h gegen 30 km/h Wind ist die Kraft der Luft dieselbe wie mit 130 km/h bei Windstille. Der Wind kostet das Auto vom Anfang dann 7.0 kWh mehr auf 100 km. Von hinten spart derselbe Wind nur 5.2: Hin und zurück gleicht er sich nicht aus."
+      },
+      "computed": {
+        "intro": "Bei gleichbleibendem Tempo gibt es nichts Schritt für Schritt zu verfolgen: Alles steht in Formeln. Zwei Tempi folgen daraus.",
+        "equal": "Der Gleichstand: Hier sind beide Kräfte gleich gross. Ein schweres Auto erreicht ihn später, ein hohes und kantiges früher.",
+        "best": "Das Tempo mit dem wenigsten Strom für den Weg: Schneller kostet die Luft mehr dazu, als das Nebenher an Zeit spart. Gesucht wird es unter den ganzen km/h und dann durch Halbieren.",
+        "best_numbers": "Mit 0.5 kW nebenher liegt es bei 29 km/h, mit 3 kW bei 53. Läuft gar nichts nebenher, gibt es keines: Dann gilt, je langsamer, desto weniger. Dass es an echten Autos vorkommt, wurde gemessen: Ein Renault ZOE brauchte bei 5 °C auf ebener Strecke im Sparmodus bei 37 km/h am wenigsten, im normalen bei 50 (Mamala und andere, 2023).",
+        "measured": "Hersteller lassen Autos ausrollen und melden der US-Umweltbehörde EPA, welche Kräfte sie bremsen. Für einen Toyota Corolla aus der Liste von 2025 ergibt das Modell bei 100 km/h 2.9 % weniger als gemeldet, für den mittleren Personenwagen der Liste 6 %. Auf den mittleren Wagen kommt der Gleichstand dort bei 80 km/h, beim Auto vom Anfang bei 76.",
+        "assumed": "Angenommen sind das Auto vom Anfang (1800 kg, 0.65 m², Reifen mit einem Hundertstel des Gewichts, 0.5 kW nebenher) und dass immer 82.5 % des Stroms an den Rädern ankommen. Das ist die Mitte dessen, was das US-Energieministerium für Elektroantriebe angibt: 15 bis 20 % Verlust.",
+        "left_out": "Nicht dabei sind Anfahren und Bremsen samt dem Strom, der dabei zurückkommt, Hügel, Kurven, Regen, Seitenwind und der Verlust beim Laden. Auch nehmen echte Reifen bei höherem Tempo etwas mehr: Bei der Flotte von 2019 wuchs der Teil, der nicht von der Luft kommt (Reifen, dazu etwas Reibung der Bremsen), von 24 auf 105 km/h um rund 30 %. Und ein Benzinmotor passt nicht in dieses Modell, denn sein Verlust hängt stark von der Last ab."
+      },
+      "sweet": {
+        "trick": "Schnelles Fahren braucht so viel, weil die Luft mit dem Tempo teurer wird und die Reifen kaum. Bei langsamer Fahrt sind die Reifen der grosse Posten, und mehr Tempo fällt kaum auf. Oberhalb des Gleichstands zahlt man vor allem für Luft.",
+        "numbers": "Beim Auto vom Anfang ziehen die Reifen immer mit 177 N. Die Luft drückt bei 50 km/h mit 75 N, bei 100 mit 302 N, und bei 76 km/h sind beide gleich. Bei 120 km/h gehen 71 % der Arbeit an den Rädern in die Luft, also nicht alles.",
+        "wind": "Für die Luft zählt nicht, was der Tacho zeigt, sondern wie schnell sie auf das Auto trifft. Stellen Sie 30 km/h Wind von hinten ein und fahren Sie 30: Die Streifen bleiben stehen.",
+        "real": "Wer das Auto schwerer macht, zahlt bei jedem Tempo gleich viel mehr: 500 kg kosten 1.7 kWh auf 100 km. Wer es höher macht, merkt es in der Stadt wenig und auf der Autobahn stark: 1 m² statt 0.65 kostet bei 50 km/h 1.4 kWh mehr, bei 120 km/h 7.9."
+      },
+      "symbols": {
+        "FR": "Kraft der Reifen gegen die Fahrt",
+        "cR": "Rollwiderstandsbeiwert, hier 0.010",
+        "m": "Masse des Autos mit Fahrer",
+        "g": "Fallbeschleunigung, 9.81 m/s²",
+        "FL": "Kraft der Luft gegen die Fahrt",
+        "rho": "Dichte der Luft, 1.2041 kg/m³ bei 20 °C",
+        "cwA": "Luftwiderstandsfläche: Beiwert mal Stirnfläche",
+        "v": "Tempo des Autos",
+        "w": "Wind von vorn, von hinten negativ",
+        "E": "Strom aus der Batterie, als Energie",
+        "s": "Weg",
+        "eta": "Anteil des Stroms, der an den Rädern ankommt, 0.825",
+        "PN": "Leistung, die nebenher läuft",
+        "PL": "Leistung gegen die Luft",
+        "vequal": "Tempo, bei dem Luft und Reifen gleich viel kosten",
+        "vbest": "Tempo mit dem wenigsten Strom für den Weg"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cruising": {
+          "tonne": {
+            "title": "Eine Tonne auf Rädern: 98.1 N",
+            "setting": "Ein Auto von 1000 kg.",
+            "reads": "Ein Hundertstel des Gewichts bremst als Kraft der Reifen.",
+            "why": "Prüft die Kraft der Reifen. Von Hand: 1000 kg · 9.81 m/s² · 0.01 = 98.1 N."
+          },
+          "eightfold": {
+            "title": "Doppeltes Tempo, achtfache Leistung",
+            "setting": "160 km/h gegen 80 km/h, ohne Wind.",
+            "reads": "Die Leistung gegen die Luft wächst mit der dritten Potenz des Tempos.",
+            "why": "Prüft die dritte Potenz. Die Quelle nennt 10 und 80 Pferdestärken, also das Achtfache."
+          },
+          "headwind": {
+            "title": "Hundert gegen den Wind: 14.2 kW",
+            "setting": "100 km/h gegen 30 km/h Wind.",
+            "reads": "Für die Kraft zählt die Summe der beiden Tempi, für die Leistung dazu das Tempo des Autos allein.",
+            "why": "Prüft, wie der Wind eingeht. Von Hand nach der Formel der Quelle: 14.175 kW."
+          },
+          "equal": {
+            "title": "Luft und Reifen gleich: 76 km/h",
+            "setting": "Das Auto vom Anfang.",
+            "reads": "Beide Kräfte gleichgesetzt und nach dem Tempo aufgelöst.",
+            "why": "Prüft den Gleichstand. Von Hand: 176.58 N der Reifen geben 21.24 m/s, also 76.5 km/h.",
+            "step": "Beide Formeln stehen in den Quellen. Gleichgesetzt, ½·ρ·c_w·A·v² = c_r·m·g, und nach v aufgelöst geben sie das Tempo."
+          },
+          "thrifty": {
+            "title": "Wenigster Strom mit Heizung: 53 km/h",
+            "setting": "Das Auto vom Anfang mit 3 kW nebenher, ohne Wind.",
+            "reads": "Ohne Wind ist das Tempo mit dem wenigsten Strom für den Weg eine Kubikwurzel.",
+            "why": "Prüft die Suche der Seite, die ohne diese Formel auskommt. Von Hand: 52.84 km/h.",
+            "step": "Der Verbrauch je Weg ist Rollen + Luft + Heizung/v. Am kleinsten ist er, wo die Ableitung null ist: ρ·c_w·A·v/η = P/v², also v³ = η·P/(ρ·c_w·A) mit η = 0.825."
+          },
+          "coasting": {
+            "title": "Ein Auto beim Ausrollen: 478.5 N",
+            "setting": "Ein Toyota Corolla von 1531 kg bei 100 km/h.",
+            "reads": "Der Hersteller meldet drei Beiwerte: einen festen, einen mal Tempo und einen mal Tempo im Quadrat.",
+            "why": "Prüft beide Kräfte zusammen an einem gemessenen Auto. Die Seite rechnet 464.7 N, 2.9 % weniger, denn ihr fehlt der mittlere Teil; erlaubt sind 5 %. Die Luftwiderstandsfläche von 0.677 m² stammt aus derselben Zeile der Liste."
+          }
+        }
+      },
+      "symbols": {
+        "cruising_FR": "Kraft der Reifen gegen die Fahrt",
+        "cruising_cR": "Rollwiderstandsbeiwert",
+        "cruising_m": "Masse des Autos mit Fahrer",
+        "cruising_g": "Fallbeschleunigung",
+        "cruising_PL": "Leistung gegen die Luft",
+        "cruising_rho": "Dichte der Luft",
+        "cruising_cwA": "Luftwiderstandsfläche",
+        "cruising_v": "Tempo des Autos",
+        "cruising_w": "Wind von vorn",
+        "cruising_vequal": "Tempo im Gleichstand",
+        "cruising_vbest": "Tempo mit dem wenigsten Strom",
+        "cruising_eta": "Anteil des Stroms, der an den Rädern ankommt",
+        "cruising_PN": "Leistung, die nebenher läuft",
+        "cruising_F": "Kraft, die das rollende Auto bremst",
+        "cruising_A": "fester Beiwert der Liste",
+        "cruising_B": "Beiwert mal Tempo",
+        "cruising_C": "Beiwert mal Tempo im Quadrat"
+      }
+    }
+  }
+}

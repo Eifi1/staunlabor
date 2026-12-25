@@ -1,0 +1,141 @@
+{
+  "experiments": {
+    "theremin": {
+      "notes": "C,Cisz,D,Disz,E,F,Fisz,G,Gisz,A,Aisz,H",
+      "at": {
+        "antenna": "Ön előtt egy doboz áll, belőle függőleges fémrúd emelkedik, az antenna. Közelítse felé a kezét, de ne érintse meg: a hangszóró hangot ad, mély morgást, ha a kéz messze van, magas fütyülést, ha közel.",
+        "question": "A dobozban semmi sem mozog. Két rezgőkör rezeg benne másodpercenként mintegy 284 000-szer, és az Ön keze kicsit megváltoztatja az egyiket. Hogyan lesz ebből hallható hang?"
+      },
+      "view_side": "A theremin oldalról, méretarányosan: a doboz, a belőle emelkedő antenna, a kéz {{cm}} cm-re az antennától",
+      "play": {
+        "title": "Játsszon a thereminen",
+        "hint": "Húzza a kezet az antenna felé vagy el tőle, vagy állítsa be a távolságát lent. Az Ön keze lelassítja a változó oszcillátort: emelkedik a hang vagy süllyed?",
+        "caption": "Oldalról és méretarányosan: a doboz a két oszcillátorral, a belőle emelkedő antenna, a kéz gömbként az alkaron, szaggatottan a tér kéz és antenna között. A vonalzón a kéz közelebbi oldala; fölötte, ahol az A hangok szólnak: az oktávok az antenna felé sűrűsödnek.",
+        "antenna": "Antenna",
+        "distance": "A kéz távolsága az antennától",
+        "distance_hint": "Az antennától a kéz közelebbi oldaláig, 5 mm-től 80 cm-ig, logaritmikus skálán: az utolsó centiméterek változtatják a legjobban a hangot.",
+        "sound_hint": "A hangot tiszta szinuszként játssza, a kezet követve, {{low}} és {{high}} Hz között. Egy valódi theremin hangja felhangokat is tartalmaz.",
+        "volume": "Hangerő",
+        "hand": "A kéz kapacitása",
+        "fixed": "Rögzített oszcillátor",
+        "variable": "Változó oszcillátor",
+        "tone": "Hang",
+        "status": "{{hz}} Hz: {{note}}, {{cents}} cent",
+        "verdict": "Magasabb. Az Ön keze lelassítja a változó oszcillátort, legfeljebb 1,4 %-kal; a rögzített tartja az ütemét. Amit hall, a kettő különbsége: minél lassabb a változó, annál nagyobb a különbség, és annál magasabb a hang.",
+        "fall": "Változó oszcillátor, ennyivel lassabb"
+      },
+      "chart": {
+        "tone": "Hang",
+        "distance": "A kéz távolsága",
+        "here": "Kéz",
+        "caption": "A hang a kéz antennától mért távolságának függvényében, a hang logaritmikus tengelyen. Messze lassan változik, az antenna közelében meredeken: az A2–A3 oktáv 39 cm-t vesz el a kéz útjából, az A5–A6 kevesebb mint 5-öt."
+      },
+      "change": {
+        "title": "A hangszer módosítása",
+        "hint": "Mindkét rezgőkör tekercse és kondenzátora, az antenna saját kapacitása és a kéz mérete.",
+        "coil": "Tekercs",
+        "coil_hint": "Mindkét kör tekercse. Az oldal 1,35 mH-t vesz; kevesebb mindkét oszcillátort és a hangot is emeli.",
+        "tank": "Kondenzátor",
+        "tank_hint": "Minden kör saját kondenzátora, az oldalon 220 pF. Minél kisebb, annál többet számít a kéz néhány pikofaradja: fele akkora több mint kétszer olyan magasan szól.",
+        "antenna": "Az antenna saját kapacitása",
+        "antenna_hint": "A földhöz képest, kéz nélkül a közelben: 10–15 pF egy játékra épített thereminnél (jelölve), 12 az oldalon.",
+        "hand": "A kéz gömbként: átmérő",
+        "hand_hint": "10 cm az oldalon, egy ököl. Nagyobb kéz ugyanakkora távolságban több kapacitást ad hozzá.",
+        "fixed": "Rögzített oszcillátor",
+        "far": "Hang 80 cm-en",
+        "near": "Hang 5 mm-en",
+        "octaves": "Oktávok a kettő között"
+      },
+      "model": {
+        "oscillators": "A dobozban két rezgőkör rezeg, mindegyik egy tekercsből és egy kondenzátorból áll. Az egyik rögzített. A másikhoz az antenna is csatlakozik, és vele a kéz: az Ön teste a földdel van összekötve, így a keze egy kis kondenzátor földelt fegyverzete, amelynek másik fegyverzete az antenna. Minél közelebb a kéz, annál több kapacitást ad hozzá, és annál lassabban rezeg az a kör.",
+        "lc": "Minden kör ezen a frekvencián rezeg. Az oldalon mindkettőnek 1,35 mH-s tekercse és saját 232 pF-ja van, 220 pF a kondenzátorban és 12 pF az antennában: a rögzített 284,4 kHz-en rezeg, a változó a közeli kézzel valamivel lassabban.",
+        "mixer": "Mindkettő messze a hallható fölött van. Egy keverő összeszorozza a két rezgést, és két hullám szorzata két másik összege: az egyik a frekvenciák különbségén, a másik az összegükön. Egy szűrő csak a különbséget engedi a hangszóróhoz.",
+        "product": "A szorzat a keverőben: fél hullám a két frekvencia különbségén, fél hullám az összegükön.",
+        "tone": "A hang, amit hall: a különbség. Messzi kézzel a két oszcillátor egyezik, és semmi sem szól; közeli kézzel a változó lemarad. Kis kapacitásnál a hang csaknem vele arányosan nő: legfeljebb 2,1 %-kal a pontos különbség fölött, 5 mm-re lévő kézzel.",
+        "hand": "Mennyi kapacitást ad hozzá a kéz? Az oldal a kezet 10 cm átmérőjű gömbnek veszi, egy ökölnek, az antennát pedig, ilyen kis kézből ilyen közelről nézve, sík vezetőnek, falnak. Fal előtti gömbre Maxwell a kapacitást tükörképek összegeként kapta: a gömb töltése tükrözve a falban, ez a kép visszatükrözve a gömbben, és így tovább.",
+        "series": "Amit a kéz hozzáad: Maxwell összege az első tagja nélkül, amely a gömb saját kapacitása, és amely mindentől távol is megvan. 0,17 pF 80 cm-en, 0,43 pF 30 cm-en, 1,12 pF 10 cm-en, 4,81 pF 1 cm-en, 6,43 pF 5 mm-en: 12 cm-től kifelé egy pikofarad alatt.",
+        "far": "Messze csak az első tükörkép számít: kétszer olyan messze a kéz közepétől, fele annyi kapacitás, és a hang egy oktávval mélyebb. 80 cm-en ez 3 %-kal marad el a teljes összegtől.",
+        "numbers": "Így a kéz 80 cm-en 103,3 Hz-et játszik, 30 cm-en az egyvonalas C-t (262,0 Hz), 10 cm-en 683 Hz-et, 1 cm-en 2,9 kHz-et és 5 mm-en 3,86 kHz-et: 5,2 oktáv. Az A hangok 75, 36, 17, 7 és 2,6 cm-re vannak az antennától (A2-től A6-ig): minél közelebb, annál sűrűbben. Egy játékra épített theremin a gyártója szerint mintegy öt oktávot fog át nagyjából két lábnyi úton."
+      },
+      "symbols": {
+        "f1": "a rögzített oszcillátor frekvenciája",
+        "f2": "a változó oszcillátor frekvenciája",
+        "L": "a tekercs induktivitása",
+        "C": "minden kör saját kapacitása: kondenzátor és antenna",
+        "C_h": "a kéz által hozzáadott kapacitás",
+        "t": "idő",
+        "f": "a hang frekvenciája",
+        "eps0": "a vákuum permittivitása, 8,854 · 10⁻¹² F/m",
+        "b": "a kéz sugara, gömbnek véve",
+        "s": "a kéz távolsága az antennától, a közelebbi oldaláig",
+        "u": "a távolság egy mértéke: cosh u a kéz középpontjának távolsága sugárban mérve",
+        "n": "a tükörkép sorszáma az összegben",
+        "q": "a hang sorszáma félhangokban, C0-tól számolva; az A4 a 69",
+        "c": "mennyire tér el a legközelebbi hangtól"
+      },
+      "computed": {
+        "system": "Az oldalnak nincs szüksége időbeli ciklusra: a frekvenciák, a kapacitás és a hang zárt képletek, amelyeket a böngészője számol ugyanazokkal a képletekkel, mint az oldal számítómagja. Maxwell összegét tagonként adja össze, amíg egy tag már nem változtat rajta: 5 mm-re lévő kéznél mintegy 80 tag, távolabb kevesebb. A hangot olyan alakban számolja, amely nem von ki egymásból két 284 kHz-es számot; az jegyekbe kerülne.",
+        "note": "Egy hang neve: q a félhangokat számolja C0-tól; a 440 Hz-es A4 a 69. A legközelebbi egész adja a hangot, a maradék századokban a centet. A 262,0 Hz C4 és 3 centtel magasabb.",
+        "sound": "A hang: egy szinusz a hang frekvenciáján, amely csúszik, ahogy a kéz mozog. A hangszóró 20 és 4000 Hz között játssza; az oldal keze ezen belül marad, egy módosított hangszer kiléphet belőle, és akkor elnémul.",
+        "left_out": "Kimaradt: az antenna valódi alakja, egy rúd, amely kevésbé messze hat, mint egy fal, így messze a valódi hang gyorsabban süllyed; a kar és a test; a hangerőantenna, így az oldal egyetlen hangerővel szól; a tekercs, amelyet a klasszikus hangszerek az antenna és a kör közé tesznek, hogy kiegyenlítsék a hangmagasság-teret, és amellyel a kéz néhány tized pikofaradja is elég; a valódi oszcillátorok sodródása és egymásra húzása; a hang hullámalakja és felhangjai; a levegő, amelynek permittivitása 0,06 %-kal a vákuumé fölött van."
+      },
+      "sweet": {
+        "trick": "A trükk: két nagy szám különbsége. A kéz a változó oszcillátort legfeljebb 1,4 %-kal változtatja meg, 3,9 kHz-cel a 284,4 kHz-ből. Önmagában ezt senki sem hallaná. De a rögzített oszcillátorból kivonva ez a néhány kilohertz marad meg, és az a hallható tartományba esik.",
+        "numbers": "Az Ön keze lelassítja a változó oszcillátort, 80 cm-en 284,28 kHz-ről 5 mm-en 280,53 kHz-re – és a hang emelkedik, 103 Hz-ről 3,86 kHz-re. Ott lassabb, itt magasabb.",
+        "sources": "Két magas frekvencia keverése, hogy a különbségüket halljuk, a rádióból származik: Reginald Fessenden 1908-ban „hallható frekvenciájú lebegésekként” írta le. Leon Theremin 1920 körül erre építette hangszerét. Egy játékra épített theremin gyártói útmutatója az oszcillátorait kb. 285, illetve 282–285 kHz-re, az antennáját 10–15 pF-ra teszi; a Physics Today a kéz kapacitását néhány pikofaradra becsüli."
+      },
+      "trick": {
+        "fixed": "Rögzített oszcillátor",
+        "variable": "Változó oszcillátor",
+        "frequency": "Frekvencia",
+        "caption": "Mindkét oszcillátor a kéz távolságának függvényében: a rögzített marad, a változó süllyed, ahogy a kéz közeledik. A két vonal közti rés a hang."
+      }
+    },
+    "checks": {
+      "cases": {
+        "theremin": {
+          "fixed": {
+            "title": "A rögzített oszcillátor: 284,39 kHz",
+            "setting": "Az oldal hangszere: 1,35 mH-s tekercs, 220 pF-os kondenzátor és 12 pF-os antenna; a kéz 80 cm-re, amit a rögzített oszcillátor nem érez.",
+            "reads": "Egy LC-kör rezonanciafrekvenciája ω₀ = 1/√(LC), hertzben f₀ = 1/(2π√(LC)), L henryben, C faradban. Egy theremin antennájának rögzített kapacitása van a földhöz képest, jellemzően 10–15 pikofarad.",
+            "why": "Kézzel ellenőrzi az oszcillátor képletét: 1/(2π·√(1,35 mH · 232 pF)) = 284,39 kHz, közel egy játékra épített theremin 285 kHz-éhez."
+          },
+          "etherwave": {
+            "title": "Egy theremin játékra: 285 mínusz 282 kHz",
+            "setting": "A tekercs 1,344 mH-re állítva, hogy a rögzített oszcillátor 285 kHz-en rezegjen, mint annál a hangszernél; a kéz 9,4 mm-re az antennától.",
+            "reads": "Annak a hangszernek két nagyfrekvenciás oszcillátora és egy detektora van, amely kiválasztja a különbségi frekvenciát. A rögzített kb. 285 kHz-en jár, a változó kb. 282 és 285 kHz között; a különbség nullától kb. 3 kHz-ig terjed. Egy theremin keverője a két oszcillátor frekvenciájának hallható különbségét állítja elő; két hullám keverése egyet ad az összegükön és egyet a különbségükön.",
+            "why": "A hangot különbségként ellenőrzi: a kéz 4,96 pF-ot ad hozzá, a változó oszcillátor 282 kHz-re esik, és a számítómag hangjának 285 − 282 = 3 kHz-nek kell lennie, noha úgy számolja, hogy a kettőt nem vonja ki egymásból."
+          },
+          "hand": {
+            "title": "A kéz 10 cm-en: 1,119 pF",
+            "setting": "Az oldal keze, egy 10 cm átmérőjű gömb, 10 cm-re az antennától.",
+            "reads": "Egy a sugarú gömb egy fal előtt, középpontja d távolságban, D = d/a: C = 4πεa Σ sinh(ln(D + √(D² − 1)))/sinh(n ln(D + √(D² − 1))). Egy gömb egymagában: C = 4πεa. A kéz okozta kapacitásváltozás jellemzően csak néhány pikofarad.",
+            "why": "Maxwell összegét ellenőrzi úgy, ahogy a forrás írja, itt 2000 tagig összegezve a saját logaritmusával, a számítómagé ellen, amely az area koszinusz hiperbolikuszt veszi, és ott áll meg, ahol egy tag már nem számít: 1,119 pF."
+          },
+          "far": {
+            "title": "Messze: 0,169 pF 80 cm-en",
+            "setting": "Az oldal keze, 80 cm-re az antennától, ameddig az oldal engedi.",
+            "reads": "Két egyenlő sugarú gömbre a forrás ugyanezt az összeget írja fel, és sorba fejti: 1 + 1/(2D) + 1/(4D²) + 1/(8D³) + 1/(8D⁴) + 3/(32D⁵) + O(1/D⁶).",
+            "why": "Az összeget ott ellenőrzi, ahol a kéz messze van: első tagja nélkül a sorfejtés 0,169 pF-ot ad, mint a számítómag összege, az elhagyott tagig.",
+            "step": "A fal előtti gömb összege és a két egyenlő gömbé ugyanaz a D-függvény; a forrás a két gömbre fejti sorba. A falra átvéve, D = 17-tel 80 cm-en, az első elhagyott tag, 1/D⁶ nagyságrendű, nagyjából milliomodrésze annak, amit a kéz hozzáad."
+          }
+        }
+      },
+      "symbols": {
+        "theremin_f1": "a rögzített oszcillátor frekvenciája",
+        "theremin_f2": "a változó oszcillátor frekvenciája",
+        "theremin_f": "a hang frekvenciája, a kettő különbsége",
+        "theremin_L": "a tekercs induktivitása",
+        "theremin_C": "minden kör saját kapacitása: kondenzátor és antenna",
+        "theremin_Ct": "a kör kondenzátora",
+        "theremin_Ca": "az antenna saját kapacitása",
+        "theremin_Ch": "a kéz által hozzáadott kapacitás",
+        "theremin_eps0": "a vákuum permittivitása",
+        "theremin_a": "a kéz sugara, gömbnek véve",
+        "theremin_d": "a kéz középpontjának távolsága az antennától",
+        "theremin_D": "ez a távolság sugárban mérve, d/a",
+        "theremin_n": "a tag sorszáma"
+      }
+    }
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "maglev": {
+      "at": {
+        "track": "Unter einem Eisenbahnwagen sitzen starke Magnete. Das Gleis besteht aus geschlossenen Drahtspulen, dicht an dicht und ohne jeden Stromanschluss. Steht der Wagen, geschieht nichts, und er ruht auf seinen Rädern. Fährt er, wecken die Magnete Strom in den Spulen, und dieser Strom stösst die Magnete ab.",
+        "play": "Lassen Sie den Wagen anfahren, oder stellen Sie sein Tempo ein. Ab wann tragen ihn die Spulen? Und was geschieht, wenn er schwerer wird?"
+      },
+      "view_scene": "Der Boden des Wagens von der Seite: Räder, Magnete und darunter die Spulen des Gleises mit ihrem Strom",
+      "view_chart": "Tragkraft und Bremskraft der Magnete und der Luftwiderstand über dem Tempo, im Vergleich zum Gewicht",
+      "view_trick": "Eine Welle der Magnete bei drei Tempi: wo der Strom am stärksten ist und wie er trägt und bremst",
+      "scene": {
+        "speed": "{{speed}} km/h →",
+        "gap": "Magnete bis Drähte: {{gap}} cm",
+        "lifts": "trägt",
+        "brakes": "bremst",
+        "track": "Gleis: Spulen ohne Stromanschluss"
+      },
+      "chart": {
+        "up": "Kraft, im Vergleich zum Gewicht",
+        "along": "Tempo in km/h",
+        "lift": "Magnete tragen",
+        "drag": "Magnete bremsen",
+        "air": "Luft bremst",
+        "weight": "Gewicht",
+        "caption": "Erreicht die Tragkraft das Gewicht, hebt der Wagen ab. Danach bremsen die Magnete immer schwächer. Von einem Strich zum nächsten wird das Tempo zehnmal so gross."
+      },
+      "trick": {
+        "speed": "{{speed}} km/h",
+        "lifts": "trägt {{n}} %",
+        "brakes": "bremst {{n}} %",
+        "caption": "Punkt: Der Strom fliesst auf Sie zu, Kreuz: von Ihnen weg. Je kräftiger die Farbe, desto stärker. Die Prozente beziehen sich auf die grösste Tragkraft in dieser Höhe."
+      },
+      "play": {
+        "title": "Abheben",
+        "hint": "Lassen Sie den Wagen anfahren und achten Sie auf das Schritttempo. Danach stellen Sie das Tempo selbst ein und machen den Wagen schwerer.",
+        "caption": "Ein Stück Wagenboden, gut ein Meter lang, die Magnete flacher als in Wirklichkeit. Die Pfeile in den Magneten zeigen, wohin ihr Nordpol weist. Die feinen Linien sind das Feld der Magnete allein. Ab 1.8 km/h läuft das Gleis im Bild langsamer als in Wirklichkeit.",
+        "speed": "Tempo",
+        "speed_hint": "Vom Stand bis 500 km/h. Die Marke: Hier hebt der Wagen ab.",
+        "mass": "Masse des Wagens",
+        "mass_hint": "Die Marke: 40 t, wie im Beispiel von Post und Ryutov.",
+        "decay": "Der Strom klingt nach",
+        "decay_hint": "So lange dauert es, bis ein Strom in einer Spule ohne Antrieb auf 37 % gefallen ist. Dickerer Draht verlängert die Zeit.",
+        "wave": "Welle der Magnete",
+        "wave_hint": "Nach dieser Strecke wiederholt sich das Muster der Magnete. Je länger sie ist, desto weiter reicht das Feld nach unten.",
+        "carried_tile": "Magnete tragen vom Gewicht",
+        "gap_tile": "Magnete bis Drahtmitte",
+        "drag_tile": "Magnete bremsen mit",
+        "air_tile": "Luft bremst mit",
+        "liftoff_tile": "Hebt ab bei",
+        "too_heavy": "zu schwer",
+        "hump_tile": "Stärkste Bremse der Magnete",
+        "hump_note": "bei {{speed}} km/h",
+        "power_tile": "Leistung gegen diese Bremse",
+        "bounce_tile": "Wippt pro Sekunde",
+        "on_wheels": "erst, wenn er schwebt",
+        "status": {
+          "still": "Der Wagen steht auf seinen Rädern. In den Spulen fliesst kein Strom.",
+          "rolls": "Der Wagen rollt. Die Räder tragen noch {{wheels}} % des Gewichts. Bei {{liftoff}} km/h hebt er ab.",
+          "never": "Dieser Wagen bleibt auf den Rädern: Die Magnete tragen auch bei hohem Tempo höchstens {{most}} t, er wiegt {{mass}} t.",
+          "floats": "Der Wagen schwebt, seine Magnete {{gap}} cm über der Mitte der Drähte. Sie bremsen ihn mit {{drag}} kN."
+        }
+      },
+      "model": {
+        "intro": "Das Modell folgt dem Inductrack, den Richard Post und Dmitri Ryutov am Lawrence Livermore National Laboratory beschrieben haben. Unser Wagen wiegt 40 t. Er trägt 2 m² Magnete, diese Fläche haben wir gewählt. Steht er auf den Rädern, sind die Magnete 3 cm von der Mitte der Drähte entfernt.",
+        "lift": "Je schneller der Wagen fährt, desto mehr tragen die Spulen, bis zu einer Grenze. Beim Tempo v_t ist es die Hälfte davon, beim Doppelten schon 80 %. Klingt der Strom in der Spule lange nach, ist v_t klein.",
+        "lift_numbers": "Fällt der Strom in 80 ms auf 37 %, ist v_t 3.6 km/h, also Schritttempo. Unser Wagen hebt bei 3.8 km/h ab.",
+        "drag": "Derselbe Strom bremst auch. Auf den Rädern ist die Bremskraft bei v_t am grössten. Schwebt der Wagen, ist F gleich seinem Gewicht. Von da an sinkt die Bremskraft, je schneller er fährt.",
+        "drag_numbers": "Bei 3.6 km/h bremsen die Magnete mit 374 kN, so stark, wie 38 t wiegen. Bei 500 km/h sind es noch 2.8 kN, während die Luft mit 58 kN bremst. Gegen die Bremse der Magnete braucht der schwebende Wagen bei jedem Tempo gleich viel Leistung, 390 kW. Wo solche Ströme nur bremsen:",
+        "hump": "Diese starke Bremse vor dem Abheben ist im Modell die schwierigste Stelle. Man könnte sie umgehen: Hielten die Räder die Magnete beim Anfahren 10 cm über den Drähten, bremsten sie höchstens mit 64 kN. Senkte man den Wagen erst bei 36 km/h, wären es schwebend 39 kN. Laut Wikipedia war diese Bremse ein Grund, weshalb man in Japan vom reinen Abstossen wieder abkam.",
+        "limit": "So viel trügen die Magnete in der Höhe y bei sehr hohem Tempo. B₀ ist das Feld direkt unter ihnen. Nach unten wird es rasch schwächer, umso rascher, je kürzer ihre Welle λ ist.",
+        "limit_numbers": "Mit 1 Tesla, 2 m² und 3 cm sind es 76 t. Wäre die Welle 20 cm lang statt 50, blieben 25 t, und der Wagen käme nie von den Rädern.",
+        "height": "Tragen die Spulen mehr als das Gewicht, steigt der Wagen. Dabei wird das Feld an den Drähten schwächer, bis beide Kräfte gleich sind.",
+        "height_numbers": "Bei 10 km/h sind es 5.1 cm, bei 500 km/h 5.6 cm. Schneller heisst dann kaum noch höher.",
+        "bounce": "Drückt man den schwebenden Wagen hinunter, stossen ihn die Spulen stärker ab. Hebt man ihn, stossen sie schwächer. Er kehrt also von selbst zurück und wippt dabei so oft in der Sekunde.",
+        "bounce_numbers": "Hier sind es 2.5 Schwingungen in der Sekunde, gleich wie schwer der Wagen ist. Was sie zur Ruhe bringt, enthält das Modell nicht.",
+        "pulling": "Andere Bahnen ziehen, statt zu stossen. Beim Transrapid sitzen Elektromagnete unter einer Stahlschiene und ziehen den Zug zu ihr hinauf. Das geht auch im Stand. Kommt ein Magnet der Schiene aber etwas näher, zieht er stärker und will noch näher. Darum muss eine Regelung den Strom ständig anpassen.",
+        "japan": "Der japanische SCMaglev schwebt wie unser Wagen auf Strömen, die er selbst weckt. Seine Magnete sind supraleitend. Laut Wikipedia rollt er auf Rädern, bis er bei 150 km/h 10 cm hoch abhebt. Ganz ohne Tempo schwebt:",
+        "motor": "Vorwärts bringen den Zug oft weitere Spulen im Gleis, diesmal mit Stromanschluss. Ihr Magnetfeld läuft das Gleis entlang und nimmt die Magnete des Zugs mit. Dasselbe im Kreis herum:"
+      },
+      "computed": {
+        "system": "Alles folgt aus dem Strom in einer Spule, über die die Magnete hinwegfahren.",
+        "circuit": "Rechts steht der Antrieb: Das Feld in der Spule wechselt im Takt der vorbeifahrenden Magnete. Links steht, was der Strom überwinden muss: Die Spule sträubt sich gegen jede Änderung (L), und der Draht hat einen Widerstand (R). L geteilt durch R ist die Zeit τ.",
+        "solution": "So verteilt sich der Strom entlang der Magnete, verglichen mit dem stärksten bei sehr hohem Tempo. Der Teil mit dem Sinus trägt, der Teil mit dem Kosinus bremst. Minus heisst: von Ihnen weg.",
+        "solved": "Daraus folgen Kräfte und Höhe direkt, ohne Zeitschritte. Die Seite zeigt bei jedem Tempo, was sich bei gleichmässiger Fahrt einstellt. Beim Anfahren verdoppelt sich das Tempo alle 1.2 s, damit das Schritttempo gut zu sehen ist. So fährt kein echter Zug an.",
+        "left_out": "Der Motor ist hier so stark, wie er sein muss, und die Räder rollen ohne Reibung. Der Wagen wippt nicht und weicht nicht zur Seite aus. Die Reihe der Magnete hat keine Enden. Die Drähte sind dünn, und ihr Widerstand steigt bei raschem Wechsel nicht. Für die Luft schätzen Post und Ryutov 8 MW bei 500 km/h; wir lassen die Kraft mit dem Quadrat des Tempos wachsen. In voller Grösse war ein solcher Zug laut ihrer Arbeit aus dem Jahr 2000 nicht gebaut, nur ein kleines Modell auf 20 m Gleis."
+      },
+      "sweet": {
+        "late": "Der Strom kommt zu spät, und genau das hebt den Zug. Fährt der Wagen langsam, ist der Strom unter den senkrechten Magneten am stärksten. Dort geht das Feld senkrecht durch den Draht, und die Kraft wirkt nur längs des Gleises: Sie bremst. Fährt er schnell, kommen die trägen Spulen nicht nach. Der Strom ist erst eine Viertelwelle später am stärksten, unter den waagrechten Magneten. Dort läuft das Feld längs des Gleises, und die Kraft zeigt nach oben.",
+        "numbers": "Bei 3.6 km/h erreichen die Spulen die Hälfte ihrer grössten Tragkraft und bremsen ebenso stark, je 50 %. Bei einem Drittel dieses Tempos tragen sie 10 % und bremsen mit 30 %. Beim Achtfachen sind es 98 % und 12 %.",
+        "halbach": "Auch die Magnete sind geschickt angeordnet. Jeder ist gegen seinen Nachbarn um 90° gedreht. So verstärken sich ihre Felder unten, wo die Spulen liegen, und heben sich oben fast auf. Das heisst Halbach-Anordnung."
+      },
+      "symbols": {
+        "F": "Tragkraft der Spulen",
+        "Finf": "Grenze der Tragkraft bei sehr hohem Tempo",
+        "v": "Tempo des Wagens",
+        "vt": "Tempo, bei dem die Hälfte der Grenze erreicht ist",
+        "tau": "Zeit, in der ein Strom ohne Antrieb auf 37 % fällt",
+        "lambda": "Welle der Magnete: Strecke, nach der sich ihr Muster wiederholt",
+        "k": "2π geteilt durch die Welle",
+        "D": "Bremskraft der Magnete",
+        "A": "Fläche der Magnete",
+        "B0": "Feld direkt unter den Magneten",
+        "mu0": "magnetische Feldkonstante",
+        "y": "Abstand von den Magneten zur Mitte der Drähte",
+        "m": "Masse des Wagens",
+        "g": "Fallbeschleunigung",
+        "f": "Schwingungen pro Sekunde",
+        "I": "Strom in der Spule",
+        "L": "Induktivität der Spule: wie sehr sie sich gegen Änderungen sträubt",
+        "R": "Widerstand der Spule",
+        "Phi0": "grösster Magnetfluss durch die Spule",
+        "omega": "Takt, in dem das Feld wechselt, als Winkel pro Sekunde",
+        "t": "Zeit",
+        "x": "Ort entlang der Magnete in Fahrtrichtung, 0 unter einem, der nach unten zeigt",
+        "Iinf": "stärkster Strom bei sehr hohem Tempo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "maglev": {
+          "power": {
+            "title": "Schweben bei 500 km/h",
+            "setting": "40 t, Welle 50 cm, der Strom klingt in 115 ms ab, 500 km/h.",
+            "reads": "Post und Ryutov: Ist die Tragkraft 200-mal die Bremskraft, braucht ein Wagen von 40 000 kg bei 500 km/h weniger als 300 kW, um zu schweben.",
+            "why": "Prüft die Bremskraft im Schweben: Gewicht durch 200 mal Tempo gibt 272 kW. Die Zeit von 115 ms ist so gewählt, dass das Verhältnis nach ihrer Gleichung 12 genau 200 ist."
+          },
+          "walk": {
+            "title": "Schritttempo genügt",
+            "setting": "40 t, Welle 50 cm, der Strom klingt in 80 ms ab, 3.6 km/h.",
+            "reads": "Post und Ryutov: Bei 1 Newton Tragkraft pro Watt, einem typischen Wert, ist das Übergangstempo 1 m/s oder 3.6 km/h.",
+            "why": "Prüft das Tempo, bei dem die Spulen die Hälfte ihrer Grenze tragen. Genau gerechnet klingt der Strom dafür in 79.6 ms ab."
+          },
+          "eighty": {
+            "title": "Doppelt so schnell: 80 %",
+            "setting": "100 t, Welle 50 cm, der Strom klingt in 80 ms ab, 7.2 km/h.",
+            "reads": "Post und Ryutov: Schon beim doppelten Übergangstempo erreicht die Tragkraft 80 % ihrer Grenze.",
+            "why": "Prüft, wie die Tragkraft mit dem Tempo wächst. Der Wagen ist mit 100 t absichtlich zu schwer, damit er auf den Rädern bleibt und der Abstand gleich."
+          },
+          "most": {
+            "title": "So viel tragen 2 m² Magnete",
+            "setting": "40 t, Welle 50 cm, im Stand.",
+            "reads": "Post und Ryutov, Gleichung 16: Tragkraft pro Fläche aus Feld, Welle und Abstand. Bei 1 Tesla entspricht B₀²/μ₀ dem Gewicht von 80 t auf jeden Quadratmeter.",
+            "why": "Prüft die Grenze der Tragkraft in der Höhe der Räder: 76.4 t."
+          },
+          "takeoff": {
+            "title": "Abheben bei 3.8 km/h",
+            "setting": "40 t, Welle 50 cm, der Strom klingt in 80 ms ab, 3.8 km/h.",
+            "reads": "Post und Ryutov, Gleichungen 10 und 16: Tragkraft aus Tempo, Feld und Abstand. Zum Vergleich: Der japanische SCMaglev hebt laut Wikipedia bei 150 km/h ab.",
+            "why": "Prüft die Höhe, welche die Seite zeigt: Durch Halbieren wird das kleinste Tempo gesucht, bei dem sie über 3 cm steigt, 3.756 km/h.",
+            "step": "Abheben heisst: Tragkraft gleich Gewicht. Aus F∞/(1 + (v_t/v)²) = m g folgt (v_t/v)² = F∞/(m g) − 1. F∞ entspricht 76.36 t, der Wagen wiegt 40 t; das gibt 0.909. Also ist v = 3.581 km/h geteilt durch √0.909."
+          },
+          "height": {
+            "title": "So hoch schwebt er",
+            "setting": "40 t, Welle 50 cm, der Strom klingt in 80 ms ab, 500 km/h.",
+            "reads": "Post und Ryutov, Gleichung 16: Die Tragkraft pro Fläche bei hohem Tempo fällt mit dem Abstand wie e^(−2ky).",
+            "why": "Prüft die Höhe bei voller Fahrt: 5.57 cm. Die Formel von Hand gilt für unendlich hohes Tempo; bei 500 km/h fehlen noch 0.004 %. Erlaubt sind 0.01 %.",
+            "step": "Schwebend ist die Tragkraft gleich dem Gewicht: A B₀²/μ₀ · e^(−2ky) = m g. Nach y aufgelöst: y = ln(A B₀²/(μ₀ m g))/(2k). Im Logarithmus steht 162.3 t durch 40 t, also 4.06, und 2k ist 25.13 pro Meter."
+          }
+        }
+      },
+      "symbols": {
+        "maglev_P": "Leistung gegen die Bremse der Magnete",
+        "maglev_m": "Masse des Wagens",
+        "maglev_g": "Fallbeschleunigung",
+        "maglev_v": "Tempo des Wagens",
+        "maglev_q": "Tragkraft geteilt durch Bremskraft",
+        "maglev_vt": "Tempo, bei dem die Hälfte der Grenze erreicht ist",
+        "maglev_K": "Tragkraft pro Watt: 1 N/W",
+        "maglev_F": "Tragkraft der Spulen",
+        "maglev_Finf": "Grenze der Tragkraft bei sehr hohem Tempo",
+        "maglev_A": "Fläche der Magnete: 2 m²",
+        "maglev_B0": "Feld direkt unter den Magneten: 1 T",
+        "maglev_mu0": "magnetische Feldkonstante",
+        "maglev_k": "2π geteilt durch die Welle der Magnete",
+        "maglev_y": "Abstand von den Magneten zur Mitte der Drähte"
+      }
+    }
+  }
+}

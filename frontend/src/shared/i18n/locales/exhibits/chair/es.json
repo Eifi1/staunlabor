@@ -1,0 +1,108 @@
+{
+  "experiments": {
+    "chair": {
+      "kinds": {
+        "chair": "La silla",
+        "skewed": "La silla deformada",
+        "scattered": "Las varillas"
+      },
+      "at": {
+        "boxes": "Sobre una mesa hay una caja alargada, con tres mirillas una al lado de otra en el frente. Por cualquiera de ellas se ve una silla.",
+        "round": "Luego mire dentro de la caja desde un lado: detrás del primer agujero hay una silla; detrás del segundo, una silla deformada — patas de distinta longitud, un asiento que no es cuadrado; detrás del tercero, varillas que cuelgan en el aire y no se tocan en ningún punto."
+      },
+      "model": {
+        "directions": "Un ojo en un agujero ve direcciones, no distancias. Cada punto P puede deslizarse por su línea de visión desde el ojo E, más cerca o más lejos, sin que cambie la imagen:",
+        "skewed": "La silla deformada desliza cada punto por un factor que varía suavemente a lo largo de la silla. Esa transformación conserva cada recta que pasa por el ojo, así que las varillas rectas siguen rectas y las uniones siguen unidas — es una silla, solo que no la que usted cree:",
+        "scattered": "Las varillas se deslizan cada una por un factor propio. Cada una sigue siendo una varilla con la misma dirección, pero dos varillas que se unían en una junta ahora solo se encuentran en la línea de visión, a dos profundidades distintas.",
+        "cave": "Platón habló de prisioneros en una cueva que solo ven sombras en la pared y las toman por las cosas mismas. La mirilla es esa pared: una imagen e infinitos objetos que podrían proyectarla. La vista alrededor de la caja es salir de la cueva."
+      },
+      "sweet": {
+        "question": "¿Qué precisión necesita el agujero? Si el ojo se desplaza de lado una distancia δ, dos puntos que estaban alineados a las distancias d₁ y d₂ se separan aproximadamente",
+        "tolerance": "En estas cajas, una unión de las varillas se abre hasta un minuto de arco — lo que distingue un ojo agudo — tras solo {{tolerance}} mm. Un segundo ojo, {{baseline}} mm al lado, ve los huecos de {{binocular}}° de ancho: por eso un agujero y un ojo.",
+        "brain": "Que las varillas sigan pareciendo una silla a través de un agujero mayor es obra del cerebro: la pupila difumina un poco cada punto, y un hueco difuminado a la profundidad equivocada se lee como silla, porque las sillas existen. La silla deformada nunca se deshace — al mover el ojo solo se dobla su forma."
+      },
+      "figures": {
+        "tolerance": "El ojo puede moverse",
+        "binocular": "Hueco, segundo ojo",
+        "acuity": "El ojo distingue",
+        "joints": "Uniones"
+      },
+      "equations": {
+        "slide": "Adónde puede ir un punto sin que cambie la imagen: a cualquier lugar de la recta que va del ojo a través de él, más cerca o más lejos.",
+        "skew": "Una sola regla para toda la silla: cada punto se desliza por un factor que depende de dónde está, así que las varillas rectas siguen rectas.",
+        "gap": "Cuánto se separan a la vista dos puntos que estaban alineados, una vez que el ojo se ha movido: cuanto más difieren sus distancias, más deprisa se separan."
+      },
+      "symbols": {
+        "p": "un punto de la silla",
+        "p_moved": "adónde se desplaza ese punto",
+        "eye": "el ojo, en el agujero",
+        "lambda": "cuánto avanza por su línea de visión: por encima de 1, más lejos; por debajo de 1, más cerca",
+        "w": "una dirección fija que determina cómo varía el factor a lo largo de la silla",
+        "dot": "el producto escalar: cuánto avanza el punto en esa dirección",
+        "gap": "el ángulo entre los dos puntos, tal como los ve el ojo",
+        "delta": "cuánto se ha desplazado el ojo de lado",
+        "distances": "las distancias de los dos puntos al ojo"
+      },
+      "auto": "Automático: una vuelta",
+      "auto_hint": "La vista se detiene dos segundos en los agujeros, luego da una vuelta alrededor de la cámara y regresa. Toque un control deslizante para tomar el mando.",
+      "views": {
+        "title": "Dentro de la cámara",
+        "hint": "Gire e incline la vista: los tres se mueven a la vez. Con 0° y 0° usted mira desde el punto exacto de los agujeros — y los tres se convierten en una sola silla.",
+        "view": "{{name}}, vista desde el punto de observación girado",
+        "align": "Mirar por los agujeros",
+        "aligned": "Por los agujeros: una silla, tres veces",
+        "apart": "Desde aquí: tres cosas distintas",
+        "turn": "Girar",
+        "tilt": "Inclinar",
+        "eye": "Ojo desplazado de lado",
+        "eye_hint": "A 65 mm mira el otro ojo."
+      }
+    },
+    "checks": {
+      "cases": {
+        "chair": {
+          "one_picture": {
+            "title": "Por el agujero: una imagen",
+            "setting": "Mirando exactamente por la mirilla, sin giro ni inclinación.",
+            "reads": "Un punto (X, Y, Z) cae en la imagen en (f·X/Z, f·Y/Z); todos los puntos de una misma línea de visión caen en el mismo lugar.",
+            "why": "Comprueba que la silla deformada y las varillas dispersas dan, esquina por esquina, la imagen de la silla: las imágenes distan 10⁻¹⁶, es decir, nada."
+          },
+          "straight_rods": {
+            "title": "Deformada, pero recta",
+            "setting": "La silla deformada: un punto a ¼, ½ y ¾ de cada varilla.",
+            "reads": "Una transformación proyectiva conserva las rectas: la silla deformada tiene varillas rectas que se juntan en las esquinas.",
+            "why": "Comprueba la deformación de la página: los puntos quedan a 10⁻¹⁶ m de la varilla, es decir, sobre ella."
+          },
+          "parallax": {
+            "title": "Cuánto puede moverse el ojo",
+            "setting": "Las varillas dispersas; el ojo desplazado de lado o hacia arriba hasta que la primera esquina se abre un minuto de arco.",
+            "reads": "Dos puntos de una misma línea de visión, a d₁ y d₂, se separan δ·sin φ·|1/d₁ − 1/d₂| cuando el ojo se desplaza δ.",
+            "why": "Comprueba los 0,16 mm que indica la página: menos que la mirilla. La página los busca por bisección, aquí está la fórmula; ambos coinciden con una precisión de 4 · 10⁻⁵.",
+            "step": "La fuente da lo rápido que se mueve un punto transversalmente a la línea de visión, V·sin φ/d. Para dos puntos, la diferencia; para un desplazamiento pequeño, δ en lugar de V·t."
+          },
+          "second_eye": {
+            "title": "Lo que ve el segundo ojo",
+            "setting": "Las varillas dispersas, el segundo ojo 65 mm al lado del primero.",
+            "reads": "Para ángulos pequeños, las esquinas se separan b·sin φ·|1/d₁ − 1/d₂|.",
+            "why": "Comprueba los 6,6° de la página, la razón de la única mirilla. La fórmula da un 1,7 % de más, porque 65 mm no son un paso pequeño para varillas a medio metro; la página calcula el ángulo exactamente.",
+            "step": "La fuente da la disparidad para ángulos pequeños; los 65 mm son la distancia entre los ojos de un adulto, según la segunda (en promedio, unos 63 mm)."
+          }
+        }
+      },
+      "symbols": {
+        "xy": "posición en la imagen",
+        "XYZ": "la posición del punto vista desde el ojo, Z hacia delante",
+        "focal": "la distancia de la pantalla al ojo",
+        "P": "un punto de la silla",
+        "eye": "el ojo en la mirilla",
+        "w": "la deformación",
+        "delta": "el desplazamiento del ojo",
+        "alpha": "agudeza visual, un minuto de arco",
+        "phi": "ángulo entre el desplazamiento y la línea de visión",
+        "d12": "las distancias de los dos extremos al ojo",
+        "eta": "ángulo entre los dos extremos",
+        "b": "distancia entre los ojos"
+      }
+    }
+  }
+}

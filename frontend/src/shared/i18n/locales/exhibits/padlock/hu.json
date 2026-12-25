@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "padlock": {
+      "at": {
+        "lock": "Anna nyitott lakatokat osztogat. Aki küldeni szeretne neki valamit, dobozba teszi, és rákattintja Anna lakatját. Ehhez senkinek sem kell kulcs, és aki bezárta, maga sem tudja többé kinyitni. A kulcs csak Annánál van.",
+        "play": "Itt a lakat egy számítás, a tartalma pedig egy szám. A számítást mindenki ismeri. Zárja be a lakatot, aztán próbálja ki a titkos és a nyilvános kulccsal. Lejjebb egy betörő próbálja számolással kinyitni a lakatot.",
+        "small": "Az ilyen igazi lakatokban több száz jegyű számok és további óvintézkedések vannak. Az itteni számok elég kicsik ahhoz, hogy követni lehessen a számolást: bemutató, nem valódi titkokhoz való."
+      },
+      "view_lock": "Lakat, benne egy szám; balra, amit mindenki lát, jobbra, amit csak Anna tud",
+      "view_burglar": "A betörő az n számot egyik számmal a másik után osztja, n gyökéig",
+      "view_round": "A 2 hatványai modulo 143: összevisszaság, amely 60 lépés után elölről kezdődik",
+      "scene": {
+        "everyone": "mindenki látja",
+        "owner": "csak Anna tudja",
+        "rest": "n ÷ {{divisor}}: maradék {{rest}}",
+        "exponent": "k kitevő, 2ᵏ mod 143"
+      },
+      "play": {
+        "title": "Bezárás és kinyitás",
+        "hint": "Válasszon egy számot, zárja be a lakatot, majd fordítsa el a választott kulcsot. Két másik prímszámból másik lakat lesz.",
+        "shut": "Bezárás",
+        "turn": "Kinyitás",
+        "key": "Kulcs",
+        "keys": {
+          "secret": "titkos: d",
+          "public": "nyilvános: e"
+        },
+        "caption": "A lakatban lévő szám: először m, bezárás után c. Balra áll, amit mindenki láthat, jobbra, amit csak Anna tud.",
+        "steps_shut": "Bezárás lépésről lépésre: hatványozás, a kitevő {{e}}, mindig csak a maradék marad, az osztó {{n}}",
+        "steps_open": "Kinyitás: hatványozás, a kitevő {{d}}, megint csak a maradék marad, az osztó {{n}}",
+        "m": "A lakatban lévő szám, m",
+        "m_hint": "Amit elzárunk: egész szám, kisebb, mint n. A szövegből is előbb számok lesznek.",
+        "p": "p prímszám",
+        "q": "q prímszám",
+        "prime_hint": "Titkos. A csúszka prímszámról prímszámra ugrik; a kettőnek különböznie kell.",
+        "status": {
+          "open": "A lakat nyitva van, benne ez a szám: {{m}}.",
+          "locked": "Bezárva: {{m}} helyett most {{c}} áll itt. {{c}}: ezt a számot bárki láthatja.",
+          "same": "Bezárva, és mégis újra ez áll itt: {{m}}. Néhány számot ez a lakat úgy hagy, ahogy van.",
+          "opened": "Anna kulcsa ({{d}}) a lakatban lévő számból ({{c}}) újra ezt csinálja: {{result}}. A lakat nyitva van.",
+          "wrong": "A nyilvános kulcs ({{e}}) a lakatban lévő számból ({{c}}) ezt csinálja: {{result}}, nem ezt: {{m}}. Ami bezár, az nem nyit.",
+          "lucky": "Véletlen: ennél a számnál ({{m}}) itt a nyilvános kulcs ({{e}}) is visszavezet a kezdethez. A legtöbb számnál nem.",
+          "alike": "Rosszul választott prímszámok: itt a titkos kulcs {{d}}, vagyis éppen a nyilvános. Ezt a lakatot bárki kinyithatja."
+        },
+        "n_tile": "n, nyilvános",
+        "c_tile": "c, az elzárt szám",
+        "period_tile": "λ, titkos",
+        "d_tile": "d, a titkos kulcs"
+      },
+      "race": {
+        "title": "A betörő oszt",
+        "hint": "Csak n értékét ismeri, és p-t meg q-t keresi. Oszt 2-vel, 3-mal, 5-tel és így tovább, amíg maradék nélkül ki nem jön. Hagyja dolgozni, aztán adjon a lakatnak több számjegyet.",
+        "caption": "Az út n gyökéig tart: a kisebbik prímnek addig meg kell jönnie. Itt a kettő majdnem egyforma, ezért csak a legvégén jön meg.",
+        "digits": "n számjegyei",
+        "digits_hint": "Két számjeggyel több, és az osztás körülbelül tízszer annyi ideig tart.",
+        "ready": "A lakat számjegyei: {{digits}}. A betörő még nem kezdte el.",
+        "busy": "{{divisions}} osztás, és még egyik sem jött ki maradék nélkül.",
+        "found": "{{divisions}} osztás után, ami másodpercenként egymillióval {{seconds}} s, megvan neki {{p}} és {{q}}. Ezekből Annához hasonlóan kiszámítja a kulcsot: {{d}}. Annának ezzel {{steps}} lépés elég.",
+        "divisions": "Osztások eddig",
+        "steps": "Anna lépései"
+      },
+      "long": {
+        "title": "És több száz számjeggyel?",
+        "hint": "Ilyen hosszú lakatokat itt már nem lehet számolással kinyitni, csak becsülni. Hosszabbítsa meg az n számot, és hasonlítsa össze Anna munkáját a betörőével.",
+        "caption": "Minden följebb lévő osztás sok-sok további nullát jelent. Anna vonala szinte a földön marad; az osztásé minden számjeggyel emelkedik.",
+        "length": "n hossza számjegyekben",
+        "length_hint": "Egy 2048 bites számnak, ami szokásos hosszúság, 617 számjegye van.",
+        "by_dividing": "betörő, osztással",
+        "by_1978": "betörő, 1978 legjobb módszere",
+        "by_owner": "Anna, legfeljebb",
+        "axis_steps": "számítási lépések",
+        "axis_digits": "n számjegyei",
+        "status": "A legjobb módszerrel, amelyet a feltalálók 1978-ban ismertek, a betörőnek ennyi idő kellene: {{time}}, ha egy lépés egy mikroszekundum.",
+        "years": "{{value}} év",
+        "days": "{{value}} nap",
+        "hours": "{{value}} óra",
+        "broken": "Másként alakult: a nyilvános verseny egyik {{digits}} jegyű számát felbontották, jobb módszerekkel és sok számítógéppel. Az év: {{year}}.",
+        "whole": "A nyilvános verseny ilyen hosszú számait 2026 decemberéig senki sem bontotta fel.",
+        "owner_most": "Anna lépései, legfeljebb",
+        "paper_steps": "Lépések, 1978 módszere",
+        "divisions": "Osztások"
+      },
+      "model": {
+        "intro": "Ezt a lakatot Ronald Rivest, Adi Shamir és Leonard Adleman mutatta be 1977-ben; róluk kapta az RSA nevet. A brit titkosszolgálatnál, a GCHQ-nál Clifford Cocks 1973-ban leírt valami hasonlót, de ez csak 1997-ben derült ki. Maradékokkal számolunk: minden lépés után csak az számít, ami az n-nel való osztás után megmarad.",
+        "lock": "Anna választ két prímszámot, p-t és q-t, és mindenkinek csak a szorzatukat, n-et, és az e számot árulja el, ami itt mindig 17. Bezárni azt jelenti: m-et az e-edik hatványra emelni, és venni az n-nel való osztás maradékát. Ha 61 · 53 = 3233, a 65-ből így 2790 lesz.",
+        "key": "Aki ismeri p-t és q-t, ismeri λ-t is, p − 1 és q − 1 legkisebb közös többszörösét. Anna azt a d-t keresi, amelyre e · d eggyel több, mint λ egy többszöröse. 61 és 53 esetén λ = 780 és d = 413, mert 17 · 413 = 7021 = 9 · 780 + 1.",
+        "open": "Euler és Fermat tétele szerint λ lépésenként a hatványok maradékai újra ugyanazok. Az e-edik, majd a d-edik hatvány együtt az e · d-edik hatvány, és ez egy lépéssel több, mint egész körök: m jön ki.",
+        "safe": "Az n-et mindenki ismeri, és benne van p és q. Aki felbontja n-et, azé a kulcs. Hogy a nagy számok felbontása nehéz, azt senki sem bizonyította be; csak éppen nem tettek közzé gyors utat a szokásos számítógépekre. Az is nyitott kérdés, hogy van-e olyan út, amely megkerüli a felbontást.",
+        "quantum": "Egy elég nagy és megbízható kvantumszámítógép gyorsan felbonthatná n-et Peter Shor 1994-es módszerével; 2026-ig ez csak kis számokkal sikerült.",
+        "to_caesar": "Lakat, amelyet ugyanaz a kulcs zár és nyit:",
+        "to_keys": "Hogyan állapodik meg két ember ugyanabban a kulcsban, miközben mindenki hallgatózik:",
+        "to_primes": "Honnan jönnek a prímszámok:"
+      },
+      "computed": {
+        "steps": "Egy szám 413. hatványához nem kell 412 szorzás. Elég újra meg újra négyzetre emelni, és néhol még egyszer szorozni: a kitevő minden kettes számrendszerbeli jegyére legfeljebb két lépés jut. A 3233-as lakatnál a bezárás 5, a kinyitás 13 lépés.",
+        "squares": "A 17 kettes számrendszerben 10001: négyszer négyzetre emelünk, aztán egyszer szorzunk m-mel. Minden lépés után osztunk n-nel, és csak a maradékot tartjuk meg, ezért a számok sosem lesznek hosszúak. A d kulcsot Euklidész algoritmusa találja meg.",
+        "divide": "Ennyi osztás kell az oldal betörőjének: 2-vel, aztán minden páratlan számmal p-ig. Ha p és q majdnem egyforma, ez körülbelül n gyökének a fele. 12 számjegynél 499 990, 15 számjegynél 15,8 millió.",
+        "paper": "Ennyi lépést becsült Rivest, Shamir és Adleman 1978-ban az általuk ismert legjobb módszerre, Richard Schroeppelére. 100 számjegyre 74 évet adtak meg, 200 számjegyre 3,8 milliárd évet. 2005-ben felbontottak egy 200 jegyű számot, 2026-ban egy 270 jegyűt: jobbak lettek a módszerek és a számítógépek. Ezért lesznek a lakatok egyre hosszabbak.",
+        "bad": "A kis lakatoknak vannak gyengéi. A 3233-as lakatnál a 3233 számból 25 a bezáráskor ugyanaz marad, például a 0 és az 1. Az oldal 210 prímpárjából pedig 15-nél, például 13 és 37 esetén, a titkos kulcs is 17. Két majdnem egyforma prím csak a puszta próbaosztásnak áll ellen a legtovább: egy másik régi eljárás, Fermat módszere, azonnal megtalálja őket. Az igazi lakatoknál ezért p és q nem lehet túl közel egymáshoz.",
+        "left_out": "Ami kimaradt: az üzenet kitöltése véletlennel, ami nélkül a puszta számítás nem biztonságos; az aláírások, amelyekhez Anna először a saját kulcsát használja; hogyan találnak nagy prímszámokat; és a felbontás jobb módszerei. A lakat csak kép, a számítás az eredeti."
+      },
+      "sweet": {
+        "easy": "A trükk egy olyan számítás, amely az egyik irányban könnyű, visszafelé nehéz. Két prímszámot összeszorozni gyors. Az eredményből újra megtalálni a kettőt sokáig tart, ha nagyok.",
+        "round": "De miért illik bele a kulcs? Ha egy számot újra meg újra megszorzunk önmagával, és csak a maradékot tartjuk meg, a maradékok látszólag összevissza ugrálnak. Mégis, meghatározott számú lépés után minden elölről kezdődik. A kis lakatnál, ahol 11 · 13 = 143, ez 60 lépés.",
+        "rest": "A bezárás 17 lépést tesz, és az összevisszaság közepén áll meg, a 84-nél. Anna kulcsa 53, mert 17 · 53 = 901 = 15 · 60 + 1: tizenöt egész kör és egy lépés, és ez a kezdeti 2.",
+        "secret": "Aki d-t ki akarja számítani, annak tudnia kell, milyen hosszú egy kör. Ezt p és q rögtön elárulja, n magában csak akkor, ha valaki felbontja. Ezért n, e és az elzárt szám ott állhat a táblán."
+      },
+      "trick": {
+        "caption": "2ᵏ maradéka 143-mal osztva. Bekarikázva, szaggatott vonallal: a 2, ahol k = 1, 61 és 121. Bekarikázva, ahol k = 17: az elzárt szám, a 84."
+      },
+      "symbols": {
+        "pq": "két különböző prímszám, titkos",
+        "n": "a szorzatuk, nyilvános",
+        "m": "a szám, amelyet elzárunk, kisebb, mint n",
+        "e": "a nyilvános kitevő, itt 17",
+        "c": "az elzárt szám, nyilvános",
+        "mod": "a mögötte álló számmal való osztás maradéka",
+        "lambda": "ennyi lépés után a hatványok maradékai elölről kezdődnek, titkos",
+        "lcm": "legkisebb közös többszörös",
+        "d": "a titkos kulcs",
+        "k": "egész szám: a teljes körök",
+        "T": "osztások, amíg az egyik kijön maradék nélkül",
+        "p_small": "a két prímszám közül a kisebbik",
+        "S": "számítási lépések",
+        "ln": "természetes logaritmus"
+      }
+    },
+    "checks": {
+      "cases": {
+        "padlock": {
+          "locked": {
+            "title": "A 65-ből 2790 lesz",
+            "setting": "p = 61, q = 53, a lakatban a 65.",
+            "reads": "Az elzárt szám az angol Wikipédia példájában.",
+            "why": "A bezárást ellenőrzi: 65 a 17. hatványon, a 3233-mal való osztás maradéka."
+          },
+          "secret": {
+            "title": "A titkos kulcs: 413",
+            "setting": "p = 61, q = 53, a lakatban a 65.",
+            "reads": "Ugyanennek a példának a d kulcsa.",
+            "why": "A λ = 780 értéket és Euklidész algoritmusát ellenőrzi. 17 · 413 maradéka 780-nal osztva 1."
+          },
+          "greek": {
+            "title": "Az 1978-as példa: 948",
+            "setting": "p = 47, q = 59, a lakatban a 920.",
+            "reads": "Az „ITS ALL GREEK TO ME” első blokkja Rivest, Shamir és Adleman cikkében.",
+            "why": "A lakatot a feltalálók saját példájához méri. A 09 az I betű, a 20 a T."
+          },
+          "burglar": {
+            "title": "499 990 osztás",
+            "setting": "A betörő egy 12 jegyű lakat előtt.",
+            "reads": "Hányszor oszt, amíg ki nem jön maradék nélkül.",
+            "why": "Az oldal képletét ellenőrzi úgy, hogy minden osztást valóban elvégez és megszámol.",
+            "step": "Az n = 999 962 000 357 számot 2-vel osztjuk, aztán 3-mal, 5-tel, 7-tel és minden további páratlan számmal. 999 979-nél jön ki maradék nélkül. Ez 1 + (999 979 − 1)/2 = 499 990 osztás."
+          },
+          "owner": {
+            "title": "Anna munkája: legfeljebb 1328 lépés",
+            "setting": "Egy 200 jegyű lakat.",
+            "reads": "Legfeljebb hány lépés kell Annának a kinyitáshoz.",
+            "why": "Az 1978-as cikk korlátját ellenőrzi: a kitevő kettes alapú logaritmusának kétszeresét.",
+            "step": "A d kulcs kisebb, mint n, tehát kisebb, mint 10²⁰⁰. Ennek kettes alapú logaritmusa 200 · 3,3219 = 664,4, a kétszerese 1328,8; egész lépésből legfeljebb 1328."
+          },
+          "table": {
+            "title": "74 év 100 számjegyre",
+            "setting": "Egy 100 jegyű lakat.",
+            "reads": "Az 1978-as cikk táblázatának ideje, ha egy lépés egy mikroszekundum.",
+            "why": "Az akkori legjobb módszer képletét ellenőrzi. A táblázat két jegyre kerekített; a képlet 74,2 évet ad."
+          }
+        }
+      },
+      "symbols": {
+        "padlock_c": "az elzárt szám",
+        "padlock_d": "a titkos kulcs",
+        "padlock_T": "osztások, amíg az egyik kijön maradék nélkül",
+        "padlock_p": "a két prímszám közül a kisebbik",
+        "padlock_N": "Anna lépései, legfeljebb",
+        "padlock_t": "idő években",
+        "padlock_n": "a lakat, itt 10¹⁰⁰",
+        "padlock_a": "mikroszekundumok egy évben: 3,156 · 10¹³"
+      }
+    }
+  }
+}

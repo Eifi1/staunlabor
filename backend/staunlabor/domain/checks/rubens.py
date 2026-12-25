@@ -7,7 +7,7 @@ flame's height where the sound swings twice the gas pressure against the
 average of the root, summed by hand.
 
 The page draws the browser port (``simulate/rubens.ts``), held to this engine
-by ``engine-cases.json``. What is measured here is the engine the port copies.
+by ``simulate/cases``. What is measured here is the engine the port copies.
 """
 
 from __future__ import annotations

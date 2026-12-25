@@ -1,0 +1,199 @@
+{
+  "experiments": {
+    "fluorescence": {
+      "at": {
+        "room": "In a dark room hangs a white shirt; beside it stand a glass of tonic water and a printed note. Above them hangs a black light: its light is ultraviolet, and no eye sees it. Still the shirt, the drink and the print glow.",
+        "play": "Change the colour of the lamp and watch what lights up and what stays dark. Each thing has a colour of its own, whichever lamp makes it glow.",
+        "dyes": "The shirt holds an optical brightener, the tonic water quinine. The note is invented; it is printed with two dyes that may be found in yellow and pink highlighters."
+      },
+      "view_scene": "A dark room with a lamp, under it a shirt, a glass of tonic water and a note with yellow and pink print",
+      "view_spectrum": "Two curves over the wavelength: which light the dye swallows and which it sends out, and the lamp",
+      "view_levels": "The energy of one of the lamp's quanta as an arrow up, the steps of warmth, and the light sent out as an arrow down",
+      "view_shirt": "How much light the shirt gives back by day, over the wavelength, without brightener, with a little and with more",
+      "scene": {
+        "lamp": "Lamp: {{nm}} nm",
+        "unseen": "ultraviolet, invisible",
+        "shirt": "Shirt",
+        "tonic": "Tonic water",
+        "yellow": "Yellow",
+        "pink": "Pink"
+      },
+      "chart": {
+        "lamp": "Lamp",
+        "axis": "Wavelength in nm",
+        "takes": "swallows this light",
+        "sends": "sends out this light",
+        "caption": "Two measurements of the same dye, each scaled to the same height. Where the lamp meets the grey area, the dye glows. Its own colour lies to the right, further to the red. The grey in the strip below is ultraviolet."
+      },
+      "levels": {
+        "axis": "Energy in eV",
+        "lamp": "lamp",
+        "own": "own light",
+        "warmth": "warmth {{ev}}",
+        "passes": "is hardly swallowed",
+        "caption": "One quantum's way: up with the lamp's energy, down a little in small steps, which become warmth, and out as light with the rest. The steps are only hinted at; some of them really belong at the lower end."
+      },
+      "play": {
+        "title": "One lamp, four dyes",
+        "hint": "Choose a thing and a lamp, pull the slider, or let the lamp run through all colours. Can green light make the shirt glow?",
+        "thing": "Looked at",
+        "things": {
+          "shirt": "Shirt",
+          "tonic": "Tonic water",
+          "yellow": "The note's yellow",
+          "pink": "The note's pink"
+        },
+        "lamp": "Lamp",
+        "lamps": {
+          "nm365": "Black light",
+          "nm450": "Blue",
+          "nm532": "Green",
+          "nm630": "Red"
+        },
+        "wavelength": "Wavelength of the lamp",
+        "wavelength_hint": "Below about 380 nm the eye sees next to nothing. The marks are the four lamps above.",
+        "caption": "Drawn as if through a filter that holds back the lamp's light: only what glows by itself is bright. How bright follows the calculation; the colours are only as near as a screen comes. What you chose is underlined.",
+        "taken": "Swallowed of the lamp's light",
+        "back": "Of 100 quanta come back",
+        "lamp_quantum": "One quantum of the lamp",
+        "own_quantum": "One quantum of its own light, on average",
+        "peak": "Its glow is strongest at",
+        "heat": "Of the energy swallowed turns to warmth",
+        "dark_note": "does not glow here",
+        "colours": {
+          "shirt": "blue",
+          "tonic": "blue",
+          "yellow": "yellow-green",
+          "pink": "yellow"
+        },
+        "status": {
+          "dark": "{{name}}: light of {{nm}} nm is hardly swallowed, only {{taken}} % of it. It stays dark.",
+          "glows": "{{name}}: of 100 quanta from the lamp, {{back}} come back as {{colour}} light.",
+          "poorer": "On average each has {{loss}} eV less energy than one of the lamp's; the rest warms the dye.",
+          "even": "On average they have almost as much energy as the lamp's.",
+          "bluer": "{{share}} in 100 of those sent out are bluer than the lamp: what they lacked, the dye's warmth has added."
+        }
+      },
+      "model": {
+        "intro": "Light comes in single portions, the quanta. How much energy a portion has depends on the colour alone. Such small energies are counted in electronvolts (eV): what an electron gains when it passes through one volt.",
+        "quantum": "The shorter the wavelength, the more energy a quantum has. A blue one has more than a red one, an ultraviolet one more still.",
+        "way": "When a molecule of the dye swallows a quantum, the energy lifts an electron. The molecule is left trembling, and at once passes this trembling on to its surroundings as warmth. Only then does the electron fall back, and what is left goes out as a new quantum of light. This is called fluorescence, and the distance between the two colours the Stokes shift.",
+        "loss": "On the left, what one quantum loses on average. On the right, the share of the swallowed energy that stays as warmth: this also counts the swallowed quanta for which none comes back.",
+        "numbers": "The tonic water under the black light of 365 nm: one quantum of the lamp has 3.40 eV, one of the blue glow 2.66 eV on average. Between them lie 0.73 eV. As moreover only 55 of 100 swallowed quanta come back, 57 % of the energy turns to warmth.",
+        "taken": "How much light is swallowed follows the law of Beer and Lambert. For each quantum swallowed at most one comes back: 0.546 with the tonic water, 0.97 with the yellow.",
+        "same": "Mostly the light comes only once the molecule has arrived at the lowest excited step. How it got there no longer matters then: the lamp decides whether a thing glows, and how brightly, but not in which colour. This is the rule of Michael Kasha, from 1950. It has exceptions, azulene for one.",
+        "bluer": "The light is redder only on average. A molecule that was trembling before can add that warmth. Where the lamp meets the edge of what a dye swallows, this shows: under 575 nm the note's pink sends out, in this model, 53 of 100 quanta bluer than the lamp, and on average the two are almost equal. Special pigments even turn invisible infrared into visible light; they are not calculated here.",
+        "lasts": "When the lamp goes out, the glow is over at once. Usual dyes take 0.5 to 20 billionths of a second; in that time light gets 15 cm to 6 m far. The glowing stars on a bedroom ceiling, though, go on for minutes or hours: there the energy gets caught in flaws of a crystal. This is called phosphorescence.",
+        "banknote": "Real banknotes make use of glowing and of staying dark. Their paper holds no brightener and stays dark under black light, while ordinary paper often lights up blue. In many countries, signs are printed on them that appear only under black light.",
+        "history": "In 1852 George Gabriel Stokes described how fluorspar and many other substances turn invisible light into visible light. After the fluorspar he called it fluorescence.",
+        "photoeffect": "That the colour counts and not the strength of the light is shown by this exhibit too:",
+        "quantumdot": "Here it is not the substance that decides the colour of the glow, but the size of its grains:",
+        "glowstick": "And here the energy comes not from a lamp but from chemistry:"
+      },
+      "computed": {
+        "spectra": "What each dye swallows and sends out is measured, not calculated: the spectra come from the collection PhotochemCAD, were taken in 1995 and are averaged here over 5 nm each. The shirt stands for coumarin 1, which is used as a brightener for textiles and detergents, the tonic water for quinine sulphate in dilute sulphuric acid, the yellow for fluorescein and the pink for rhodamine B, both in alcohol.",
+        "mean": "The average energy of a quantum sent out: the mean over all colours of the glow, each counted as often as it occurs.",
+        "day": "For the shirt by day the page takes the standard light D65 of the International Commission on Illumination (CIE), from 300 to 700 nm.",
+        "shirt": "On the left the light that the cloth throws back, as far as the brightener does not swallow it. On the right its own glow: all the swallowed quanta together, shared out by the colours of the glow and compared with the daylight that arrives there.",
+        "assumed": "Two values are chosen. In the dark room each thing holds so much dye that at its best colour only a thousandth of the light gets through. And “glows” means that at least 5 % of the lamp's light is swallowed.",
+        "left_out": "Not calculated: that a dye swallows some of its own light again and so glows a little redder still, that in cloth, in ink or in a drink it glows a little differently from these solutions, and that it bleaches with time. With the shirt, moreover, none of the glow is lost in the cloth: its value is on the high side."
+      },
+      "sweet": {
+        "trick": "Some things glow under black light because a dye in them swallows the invisible light and gives part of the energy back as visible light. Part of it stays behind as warmth, so the new light is on average redder: ultraviolet turns to blue, blue to green, green to yellow. With these dyes it does not work the other way: green light makes neither the shirt nor the tonic water glow.",
+        "shirt": "There is ultraviolet in daylight too. In the model, a white shirt without brightener throws back 89 % of the light, at every colour. If the brightener swallows half of the light at its best colour, 101 % already come back in the blue at 435 nm, and with nine tenths 115 %: more blue than falls on the shirt there.",
+        "caption": "How many quanta leave the shirt, measured by those that fall on it at the same wavelength, in this model. “Little” swallows half of the light at its best colour, “more” nine tenths. On the left the violet is missing that the brightener swallows.",
+        "real": "A study of 2026 also measured more than 100 % between about 400 and 450 nm, on bleached cotton with two other brighteners. The extra blue makes up for the yellowish tinge that washed cloth has otherwise.",
+        "limits": "This is not light out of nothing. With the ultraviolet counted, fewer quanta leave the shirt than fall on it. And it is brighter than white in the blue alone: the brightness that the eye perceives over all colours rises in the model only from 89 to 91 %."
+      },
+      "symbols": {
+        "E": "energy of one quantum of light",
+        "h": "Planck's constant, 6.626·10⁻³⁴ J·s",
+        "c": "speed of light, 299,792,458 m/s",
+        "lambda": "wavelength of the light",
+        "dE": "energy that a quantum loses on average",
+        "EL": "energy of one of the lamp's quanta",
+        "Ebar": "average energy of a quantum sent out",
+        "W": "share of the swallowed energy that turns to warmth",
+        "Phi": "quantum yield: quanta sent out per quantum swallowed",
+        "S": "share of the light that is swallowed",
+        "A": "absorbance: how strongly the dye swallows this colour",
+        "n": "quanta sent out per quantum of the lamp",
+        "ek": "how often colour number k occurs in its own light",
+        "lambdak": "wavelength of colour number k",
+        "Fk": "light leaving the shirt at colour k, measured by the light falling on it",
+        "R": "share that white cloth throws back, 0.888",
+        "Sk": "share that the brightener swallows at colour k",
+        "Nk": "quanta of daylight at colour k"
+      },
+      "shirt": {
+        "up": "Light coming back in %",
+        "along": "Wavelength in nm",
+        "falls": "as much as falls on it",
+        "none": "none: {{peak}} %",
+        "some": "little: {{peak}} %",
+        "more": "more: {{peak}} %"
+      }
+    },
+    "checks": {
+      "cases": {
+        "fluorescence": {
+          "black_light": {
+            "title": "One quantum of black light: 3.397 eV",
+            "setting": "The tonic water under 365 nm.",
+            "reads": "Wikipedia: the peak commonly cited for black light lamps is 365 nm.",
+            "why": "Checks the energy from which the page reckons. Exact but for rounding.",
+            "step": "6.62607·10⁻³⁴ J·s · 299,792,458 m/s / 365·10⁻⁹ m = 5.442·10⁻¹⁹ J, divided by 1.602177·10⁻¹⁹ J per eV."
+          },
+          "tonic_blue": {
+            "title": "Tonic water glows blue, around 460 nm",
+            "setting": "The tonic water under 350 nm.",
+            "reads": "Wikipedia: quinine swallows most around 350 nm and glows most strongly around 460 nm.",
+            "why": "Checks the colour against another source than the page's spectrum. That one peaks at 450 nm, 2 % lower; 3 % are allowed, since “around 460” is rounded."
+          },
+          "shirt_blue": {
+            "title": "Brighteners glow between 420 and 470 nm",
+            "setting": "The shirt under 355 nm.",
+            "reads": "Wikipedia: optical brighteners usually swallow light of 340 to 370 nm and typically send out light of 420 to 470 nm.",
+            "why": "Checks whether the dye in the shirt is a typical brightener. It is compared with the middle of the range, 445 nm; half its width is allowed."
+          },
+          "pink_quantum": {
+            "title": "The pink's average quantum: 2.136 eV",
+            "setting": "The note's pink under 532 nm.",
+            "reads": "PhotochemCAD: the glow of rhodamine B in alcohol, 561 readings from 520 to 800 nm.",
+            "why": "Checks whether averaging over 5 nm distorts anything. The page gets 2.139 eV; 0.5 % are allowed, since it leaves out the furthest red.",
+            "step": "Each of the 561 readings times h·c/λ at its wavelength, all added up and divided by the sum of the readings: 2.1357 eV."
+          },
+          "yellow_best": {
+            "title": "Yellow at its best colour: 97 in 100",
+            "setting": "The note's yellow under 500 nm.",
+            "reads": "PhotochemCAD: fluorescein swallows most strongly at 500 nm, and 0.97 come back for one quantum swallowed. Wikipedia: the absorbance is the negative logarithm of the share that is not swallowed.",
+            "why": "Checks how the page ties swallowing and glowing together. Exact but for rounding.",
+            "step": "At the best colour the page takes an absorbance of 3: 1 − 10⁻³ = 0.999, times 0.97 gives 0.969."
+          },
+          "cotton": {
+            "title": "More blue than falls on it: 400 to 450 nm",
+            "setting": "The shirt; what is checked is the curve with more brightener in the part “The trick”.",
+            "reads": "A study in Scientific Reports of 2026: cotton with two brighteners gave back more than 100 % between about 400 and 450 nm.",
+            "why": "Checks where the shirt gives back most: on the page at 435 nm. It is compared with the middle of the measured range, 425 nm; half its width is allowed."
+          }
+        }
+      },
+      "symbols": {
+        "fluorescence_E": "energy of one quantum of light",
+        "fluorescence_h": "Planck's constant, 6.626·10⁻³⁴ J·s",
+        "fluorescence_c": "speed of light, 299,792,458 m/s",
+        "fluorescence_lambda": "wavelength of the light",
+        "fluorescence_top": "wavelength at which the glow is strongest",
+        "fluorescence_e": "how many quanta are sent out at the wavelength λ",
+        "fluorescence_Ebar": "average energy of a quantum sent out",
+        "fluorescence_Nk": "reading number k: quanta counted",
+        "fluorescence_lambdak": "wavelength of reading number k",
+        "fluorescence_n": "quanta sent out per quantum of the lamp",
+        "fluorescence_Phi": "quantum yield: quanta sent out per quantum swallowed",
+        "fluorescence_A": "absorbance: how strongly the dye swallows this colour",
+        "fluorescence_topF": "wavelength at which the shirt gives back most",
+        "fluorescence_F": "light leaving the shirt, measured by the light falling on it"
+      }
+    }
+  }
+}

@@ -11,6 +11,7 @@ import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
 import { HIGHEST_PLAYED_HZ, LOWEST_PLAYED_HZ, useGlidingTones } from "./doppler-sound";
+import { CHECKS } from "./checks/theremin";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import { SoundSwitch } from "./play-controls";
@@ -66,6 +67,7 @@ export function ThereminPage() {
   return (
     <ExhibitFrame
       exhibit="theremin"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.theremin.at.antenna")}</p>

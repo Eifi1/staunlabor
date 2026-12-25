@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/forearm";
 import { ExhibitFrame } from "./exhibit-frame";
 import { ForearmComputed, ForearmModel, ForearmTrick } from "./forearm-sections";
 import { ArmView, TrickView } from "./forearm-views";
@@ -61,6 +62,7 @@ export function ForearmPage() {
   return (
     <ExhibitFrame
       exhibit="forearm"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.forearm.at.bag")}</p>

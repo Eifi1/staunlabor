@@ -1,0 +1,118 @@
+{
+  "experiments": {
+    "coupled": {
+      "at": {
+        "pair": "Zwei gleiche Pendel hängen nebeneinander, unterhalb der Aufhängung durch eine weiche Feder verbunden. Man lenkt eines aus und lässt es los; das andere hängt still.",
+        "wanders": "Bald beginnt das zweite zu schwingen, während das erste zur Ruhe kommt – dann umgekehrt, immer wieder. Beim Standard-Paar wandert die Schwingung in 23 s einmal hinüber und zurück."
+      },
+      "refused": "Die Feder muss an beiden Pendeln zwischen Aufhängung und Kugel sitzen: Das rechte ist zu kurz für diese Höhe der Feder.",
+      "view": "Die beiden Pendel von vorn, die Feder zwischen ihnen",
+      "play": {
+        "title": "Die Pendel anstossen",
+        "hint": "Wählen Sie, wie die Pendel losgelassen werden. Die Balken zeigen, wie viel der Energie gerade in jedem steckt.",
+        "let_go": "Loslassen:",
+        "starts": {
+          "one": "Nur das linke",
+          "together": "Beide gleich",
+          "against": "Gegeneinander"
+        },
+        "energy": "Energie der beiden Pendel",
+        "left": "Linkes Pendel",
+        "right": "Rechtes Pendel"
+      },
+      "figures": {
+        "together": "Periode im Gleichtakt",
+        "against": "Periode gegeneinander",
+        "beat": "Hinüber und zurück",
+        "share": "Davon kommt hinüber"
+      },
+      "change": {
+        "title": "Das Exponat verändern",
+        "hint": "Eine steifere Feder oder eine tiefer sitzende koppelt stärker: Die Schwingung wandert schneller. Ungleiche Längen lassen sie nur zum Teil hinüber.",
+        "spring": "Federkonstante",
+        "spring_hint": "Wie stark die Feder zieht, wenn sie um einen Meter gedehnt wird.",
+        "spring_at": "Höhe der Feder",
+        "spring_at_hint": "Wie weit unter der Aufhängung die Feder sitzt.",
+        "right_length": "Länge des rechten Pendels",
+        "right_length_hint": "Das linke ist 50 cm lang.",
+        "mass": "Masse jeder Kugel",
+        "damping": "Dämpfung"
+      },
+      "model": {
+        "intro": "Jedes Pendel schwingt unter der Schwerkraft, und die Feder zieht es zum anderen hin, so stark, wie sich die beiden in ihrer Höhe gegeneinander verschoben haben.",
+        "equation": "Die Gleichung des linken Pendels; die des rechten ist gleich gebaut, mit der Feder in der Gegenrichtung.",
+        "modes": "Zwei Bewegungen, bei denen beide im selben Takt schwingen: im Gleichtakt, die Feder ruht, so schnell wie ein Pendel allein; und gegeneinander, die Feder arbeitet mit, schneller. Jede andere Bewegung ist eine Summe dieser beiden.",
+        "beat": "Wird nur ein Pendel angestossen, ist das je zur Hälfte Gleichtakt und Gegentakt. Die beiden laufen langsam auseinander und wieder zusammen: Die Schwingung wandert in dieser Zeit einmal hinüber und zurück."
+      },
+      "symbols": {
+        "theta": "die Ausschläge der beiden Pendel",
+        "length": "die Länge eines Pendels",
+        "g": "Fallbeschleunigung, 9.81 m/s²",
+        "kappa": "die Stärke der Kopplung",
+        "k": "die Federkonstante",
+        "a": "wie weit unter der Aufhängung die Feder sitzt",
+        "m": "die Masse einer Kugel",
+        "omega": "die Kreisfrequenzen im Gleichtakt und gegeneinander",
+        "beat": "die Zeit, in der die Schwingung einmal hinüber und zurück wandert",
+        "kappa_i": "die Kopplung, wie jedes der beiden Pendel sie spürt"
+      },
+      "sweet": {
+        "modes": "Was die Natur hier schwingen lässt, ist nicht ein Pendel und dann das andere, sondern die beiden gemeinsamen Takte. Die wandernde Schwingung ist ihre Summe – darum wandert sie bei «Beide gleich» und «Gegeneinander» nicht.",
+        "beat": "Hier wandert die Schwingung in {{beat}} s einmal hinüber und zurück, und etwa {{share}} % davon kommen beim anderen Pendel an.",
+        "unequal": "Sind die Pendel ungleich, kommt nie alles hinüber: nur dieser Anteil, umso mehr, je ähnlicher die Pendel und je stärker die Feder."
+      },
+      "chart": {
+        "energy": "Anteil der Energie",
+        "time": "Zeit"
+      },
+      "computed": {
+        "system": "Vier Gleichungen erster Ordnung, die Ausschläge und ihre Geschwindigkeiten, mit dem vollen Sinus und der Feder dazwischen. Der Rechenkern löst sie zusammen mit dem Runge-Kutta-Verfahren in Schritten von einer Millisekunde; die Seite tut es mit denselben Schritten, einige Dutzend pro Bild."
+      }
+    },
+    "checks": {
+      "cases": {
+        "coupled": {
+          "together": {
+            "title": "Im Gleichtakt ruht die Feder",
+            "setting": "Die Pendel der Seite, je 50 cm und 200 g, eine Feder von 1 N/m 25 cm unter der Aufhängung, ohne Dämpfung; «Beide gleich», 10° ausgelenkt.",
+            "reads": "Schwingen beide gleich, bleibt die Feder so lang, wie sie ist: Jedes Pendel schwingt wie allein, mit der genauen Periode 4K(sin(θ₀/2))·√(L/g).",
+            "why": "Prüft die Zeitschleife der Seite und dass die Feder im Gleichtakt nichts tut: 1.421451 s bei 10°. Die Kachel «Periode im Gleichtakt» nennt die Periode kleiner Ausschläge; 10° schwingen etwas langsamer.",
+            "step": "Die erste Quelle gibt ω = √(g/L), die zweite die Pendelgleichung in der Zeit ω·t und ihre Periode 4K, die dritte K."
+          },
+          "against": {
+            "title": "Gegeneinander arbeitet die Feder",
+            "setting": "Dieselben Pendel, «Gegeneinander»: beide 10° ausgelenkt, nach entgegengesetzten Seiten.",
+            "reads": "Gegeneinander bleibt die Mitte der Feder in Ruhe, und jedes Pendel schwingt in V(θ) = −(g/L)·cos θ + κ·sin²θ, mit κ = k·a²/(m·L²). Die Periode folgt aus der Energie; für kleine Ausschläge ist es die Kreisfrequenz √(g/L + 2κ) der Quelle.",
+            "why": "Prüft die Kraft der Feder, ihren Hebel a·cos θ und dass sie auf beide Pendel wirkt: 1.339555 s bei 10°, aus der Energie summiert. Die Abweichung von 2 · 10⁻¹⁰ ist die der Zeitschleife.",
+            "step": "Die erste Quelle gibt die Lageenergie der Kugel und der Feder. Die Feder ist um a·(sin θ₂ − sin θ₁) = 2a·sin θ gedehnt; pro Pendel und m·L² ist die Energie ½θ̇² + V(θ), und aus der Ruhe bei θ₀ dauert eine Periode 4∫dθ/√(2(V(θ₀) − V(θ))). Die zweite gibt den Grenzfall kleiner Ausschläge, mit I = m·L² für eine Kugel an einem leichten Stab."
+          },
+          "beat": {
+            "title": "Hinüber und zurück",
+            "setting": "Dieselben Pendel, «Nur das linke»; die Kachel «Hinüber und zurück».",
+            "reads": "Ein Stoss an ein Pendel ist je zur Hälfte beide Schwingungsformen. Sie laufen mit ω₋ = √(g/L) und ω₊ = √(g/L + 2κ) auseinander, und die Schwingung wandert in 2π/(ω₊ − ω₋) hinüber und zurück.",
+            "why": "Prüft die Formel der Seite für die beiden Raten, die auch für ungleiche Pendel die Wurzeln eines 2×2-Systems sucht: 22.94913 s für kleine Ausschläge.",
+            "step": "Die Quelle gibt die beiden Kreisfrequenzen mit dem Trägheitsmoment I um die Aufhängung; für eine Kugel an einem leichten Stab ist I = m·L², und k·l²/I wird κ. Zwischen zwei Knoten der Schwebung liegt 1/(f₁ − f₂)."
+          },
+          "energy": {
+            "title": "Die Energie bleibt erhalten",
+            "setting": "Dieselben Pendel, «Nur das linke» 10° ausgelenkt; nach 30 s, 30 000 Schritten.",
+            "reads": "Ohne Dämpfung bleibt die Summe aus Bewegung und Höhe beider Kugeln und der Dehnung der Feder gleich. Am Anfang sind es die Höhe der linken Kugel, L(1 − cos 10°), und die Feder, um a·sin 10° gedehnt.",
+            "why": "Prüft die Zeitschleife und dass die Kraft der Feder zu ihrer Energie passt: 15.84081 mJ am Anfang und nach 30 s, auf 10⁻¹⁰ gleich."
+          }
+        }
+      },
+      "symbols": {
+        "V_pot": "Lageenergie eines Pendels, pro m·L²",
+        "kappa": "Kopplung durch die Feder",
+        "k_spring": "Federkonstante",
+        "a_spring": "Höhe der Feder unter der Aufhängung",
+        "T_beat": "Zeit für hinüber und zurück",
+        "omega_minus": "Kreisfrequenz im Gleichtakt",
+        "omega_plus": "Kreisfrequenz gegeneinander",
+        "E_pair": "Energie beider Pendel und der Feder",
+        "thetadot_i": "Winkelgeschwindigkeit des i-ten Pendels",
+        "coupled_theta_i": "Auslenkung des i-ten Pendels"
+      }
+    }
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "experiments": {
+    "countersteer": {
+      "at": {
+        "ride": "Une moto roule tout droit et doit prendre un virage à droite. Pour cela, elle doit pencher à droite ; si elle restait verticale, elle basculerait vers l’extérieur du virage. Mais qu’est-ce qui la fait pencher ? La route ne la touche que par les pneus.",
+        "play": "Ici, vous poussez le guidon, à gauche ou à droite, et vous regardez ce que font l’inclinaison et le guidon. Essayez aussi la voie directe et forcez aussitôt le guidon vers le virage. C’est un modèle de calcul, pas une leçon de conduite."
+      },
+      "view_scene": "La machine vue de derrière avec son inclinaison et, à côté, vue d’en haut avec l’angle du guidon et la poussée des mains",
+      "view_chart": "Inclinaison, angle du guidon et poussée des mains pendant les dernières secondes",
+      "view_aside": "De combien les roues et le centre de masse se déplacent de côté après une poussée à gauche",
+      "scene": {
+        "lean": "Inclinaison",
+        "bars": "Guidon",
+        "hands": "Mains",
+        "right": "à droite",
+        "left": "à gauche",
+        "behind": "de derrière",
+        "above": "d’en haut, angle × {{times}}"
+      },
+      "chart": {
+        "lean": "Inclinaison jusqu’à ±{{most}}°, la droite est en haut",
+        "bars": "Guidon jusqu’à ±{{most}}°, mains en tirets, la droite est en haut",
+        "caption": "Huit secondes du trajet. Après une poussée à gauche, le guidon part d’abord à gauche. Puis il tourne à droite, alors que les mains poussent encore à gauche."
+      },
+      "aside": {
+        "weight": "Centre de masse",
+        "wheels": "Roues",
+        "up": "cm à côté de l’ancienne ligne, la droite est au-dessus de zéro",
+        "along": "secondes depuis le début de la poussée",
+        "caption": "Moto à 72 km/h, poussée à gauche de 12,7 N·m. Les roues partent de 2,3 cm à gauche. Le centre de masse ne suit pas et va vers la droite."
+      },
+      "play": {
+        "title": "Pousser le guidon",
+        "hint": "Poussez le guidon vers la gauche. Une poussée dure une seconde et demie ; ensuite, les mains ne font plus qu’amortir. Une poussée de l’autre côté redresse la machine. Si elle est trop forte, la machine penche de l’autre côté.",
+        "caption": "À gauche, de derrière, avec la vraie inclinaison ; le point est le centre de masse commun de la machine et du conducteur. À droite, d’en haut : l’angle du guidon est agrandi, sinon on ne le verrait pas. Le guidon dessiné s’arrête à 65° ; le chiffre au-dessus reste juste. Les flèches sont la poussée des mains.",
+        "push_left": "À gauche",
+        "push_right": "À droite",
+        "upright": "Redresser",
+        "machine": "Machine",
+        "machines": {
+          "motorbike": "Moto",
+          "bicycle": "Vélo"
+        },
+        "force": "Braquer aussitôt à droite",
+        "push": "Poussée sur le guidon",
+        "push_hint": "La force avec laquelle les mains tournent le guidon, comme couple. Avec des poignées distantes d’un demi-mètre, 12,7 N·m veut dire 25 N sur chaque poignée. Pousser à gauche veut dire ici : la poignée droite va vers l’avant, la gauche vers l’arrière. Le repère : la poussée de la source.",
+        "speed": "Vitesse",
+        "speed_hint": "{{kmh}} km/h. Le repère : la vitesse de la source.",
+        "status": {
+          "ready": "La machine roule à la verticale ou presque. Poussez le guidon d’un côté.",
+          "pushed_left": "Les mains poussent le guidon à gauche.",
+          "pushed_right": "Les mains poussent le guidon à droite.",
+          "leans_right": "La machine penche à droite ; le guidon est à gauche ou presque droit.",
+          "leans_left": "La machine penche à gauche ; le guidon est à droite ou presque droit.",
+          "bend_right": "Virage à droite : l’inclinaison et le guidon sont à droite, le rayon est d’environ {{m}} m.",
+          "bend_left": "Virage à gauche : l’inclinaison et le guidon sont à gauche, le rayon est d’environ {{m}} m.",
+          "falling": "Le guidon est bloqué à droite. Les roues partent à droite et la machine bascule à gauche.",
+          "fallen": "Après {{s}} s, la machine a basculé de 30° à gauche. Ainsi, elle n’entre pas dans le virage à droite. Le modèle s’arrête ici.",
+          "limit": "30° d’inclinaison : le modèle ne va pas plus loin. Une nouvelle poussée repart d’une machine droite."
+        }
+      },
+      "figures": {
+        "first": "Guidon : d’abord, côté poussée",
+        "back": "Guidon de nouveau droit après",
+        "aside": "Les roues s’écartent de",
+        "most": "Plus grande inclinaison, autre côté",
+        "past": "plus de 30°",
+        "bend_lean": "Inclinaison pour {{m}} m de rayon",
+        "bend_bars": "Guidon pour {{m}} m de rayon",
+        "hold": "Poussée qui tient {{m}} m",
+        "fall": "Braqué aussitôt : 30° après",
+        "spin": "Forces gyroscopiques, de la centrifuge"
+      },
+      "model": {
+        "intro": "Qui prend le virage sent la force centrifuge : elle tire vers l’extérieur. Pour ne pas basculer, la machine doit pencher vers l’intérieur jusqu’à ce que son poids s’y oppose.",
+        "bend": "La tangente de l’inclinaison est le carré de la vitesse, divisé par l’accélération de la pesanteur fois le rayon du virage. La masse et la hauteur n’interviennent pas.",
+        "bend_numbers": "À 20 m/s, soit 72 km/h, et pour 200 m de rayon, cela donne 11,5°. Le modèle de cette page arrive à 12,0° : il compte les forces gyroscopiques des roues et calcule avec de petits angles. Des pneus larges demandent un peu plus d’inclinaison ; ils manquent ici.",
+        "lean": "Trois choses font basculer la machine. Dès qu’elle penche, son poids l’entraîne plus bas. Si le guidon est à droite, les roues lui échappent par-dessous vers la droite et elle bascule à gauche. Et la rotation du guidon, à elle seule, lui donne un coup du côté opposé. Un point sur une lettre dit à quelle vitesse elle change ; deux points, à quelle vitesse cela change.",
+        "lean_numbers": "Vers la droite compte en positif, vers la gauche en négatif. Tant que la machine roule droite et que le guidon est droit, les trois parties sont nulles : rien ne commence tout seul. Ici, c’est le guidon qui commence et, à cause des signes moins, seul un guidon à gauche fait basculer la machine à droite.",
+        "bars_intro": "Les mains ne sont pas seules à tourner le guidon :",
+        "bars": "Les mains poussent avec T. Quand la machine bascule, la force gyroscopique de la roue avant et la chasse tournent le guidon du même côté. La chasse, c’est que le pneu touche la route un peu en arrière de l’axe de direction. Cette même chasse redresse aussi une roue braquée, et les bras amortissent.",
+        "course": "Une poussée à gauche de 12,7 N·m se passe ainsi : le guidon ne va que de 0,05° à gauche. Après 0,5 s il est de nouveau droit, bien que les mains poussent encore à gauche, et il tourne à droite. Après 1,8 s l’inclinaison est la plus grande, 11,3° à droite, et la moto prend un virage à droite.",
+        "hold": "Pour rester dans le virage de 200 m de rayon, les mains doivent, dans le modèle, continuer à pousser doucement à gauche, avec 1,0 N·m. Si les mains ne poussent plus et restent seulement posées sur le guidon, qu’elles amortissent, la moto se redresse lentement : 10 s après le début de la poussée, il reste 5,8°.",
+        "spin": "Les roues font-elles pencher la moto parce qu’elles sont des gyroscopes ? H est le moment cinétique d’une roue. Si l’on divise la force gyroscopique par la force centrifuge, la vitesse disparaît.",
+        "spin_numbers": "Pour la moto, c’est 3 %, pour le vélo 0,5 %. Les gyroscopes contribuent donc peu à l’inclinaison. Mais ils aident à ramener le guidon.",
+        "selfsteer": "Même si personne ne le dirige, le guidon d’un vélo tourne du côté où il bascule. Quand il se rattrape ainsi :"
+      },
+      "computed": {
+        "system": "Les deux équations avancent par pas d’un millième de seconde, avec la méthode de Runge et Kutta. La poussée des mains monte pendant une demi-seconde, se maintient une demi-seconde et retombe en une demi-seconde.",
+        "path": "Le guidon tourne le cap, et le cap emmène la roue arrière de côté. On en tire où passent les roues sous le centre de masse et où se trouve le centre de masse lui-même.",
+        "source": "Les équations et les nombres sont de J. Fajans (université de Californie à Berkeley, 2000). Sa moto est une Harley-Davidson, de 300 kg avec son conducteur. Il en a déduit les valeurs de fiches techniques, d’images et de conversations avec des concessionnaires. Pour le virage de 200 m de rayon, il trace une inclinaison de 12°, autant qu’ici.",
+        "left_out": "On laisse de côté le coup de hanche, qui amène aussi une machine dans le virage. Manquent la largeur des pneus et leur glissement, la souplesse du cadre et la résistance de l’air. Les équations valent pour de petits angles, chaque trajet s’arrête donc à 30°. Et personne ici ne regarde la route ni ne corrige, comme un être humain le fait sans cesse."
+      },
+      "sweet": {
+        "trick": "Pour que la moto bascule à droite, son centre de masse doit se trouver à droite des roues. On ne peut guère y pousser le centre de masse, mais les roues, si : on les fait filer sous lui, vers la gauche. Le poids fait le reste. La moto bascule à droite, le guidon tourne à sa suite, et la bascule devient un virage.",
+        "numbers": "Il n’en faut pas beaucoup. Avec les poussées de la source, 12,7 et 0,44 N·m, c’est dans le modèle 2,3 cm pour la moto à 20 m/s, 5,8 cm pour le vélo à 7 m/s, qui penche ensuite de 11,2°. Dans les exemples de Fajans aussi, c’est moins de 6 cm. La plupart des cyclistes le font, écrit-il, sans s’en rendre compte.",
+        "direct": "Et la voie directe ? Pour 200 m de rayon, le guidon ne doit être tourné que de 0,44° à droite. Si on l’y force aussitôt, la moto du modèle a basculé de 30° à gauche après 0,47 s."
+      },
+      "symbols": {
+        "phi": "inclinaison, positive à droite",
+        "v": "vitesse",
+        "g": "accélération de la pesanteur",
+        "rho": "rayon du virage",
+        "I": "moment d’inertie de la machine quand elle penche",
+        "h": "hauteur du centre de masse",
+        "M": "masse avec conducteur",
+        "delta": "angle du guidon, positif à droite",
+        "L": "distance entre les deux roues au sol",
+        "b": "avance du centre de masse sur la roue arrière",
+        "H": "moment cinétique d’une roue",
+        "Is": "moment d’inertie du guidon et de la roue avant quand on braque",
+        "T": "couple des mains sur le guidon",
+        "Delta": "chasse",
+        "Gamma": "amortissement par les bras",
+        "I0": "moment d’inertie d’une roue autour de son axe",
+        "r": "rayon d’une roue",
+        "psi": "cap, tourné par rapport à l’ancien",
+        "y": "roue arrière : distance à l’ancienne ligne",
+        "yW": "roues sous le centre de masse : distance à l’ancienne ligne",
+        "yS": "centre de masse : distance à l’ancienne ligne"
+      }
+    },
+    "checks": {
+      "cases": {
+        "countersteer": {
+          "spin_motorbike": {
+            "title": "Moto : les gyroscopes font 3 %",
+            "setting": "Moto, 20 m/s, poussée à gauche.",
+            "reads": "Fajans, équation 4 : deux fois la masse de la roue fois son rayon, divisé par la masse totale fois la hauteur du centre de masse, 0,029.",
+            "why": "Vérifie la part des forces gyroscopiques : 0,0295 contre 0,029. La source arrondit la masse de la roue à 9,0 kg ; son moment d’inertie donne 9,16 kg."
+          },
+          "spin_bicycle": {
+            "title": "Vélo : un demi pour cent",
+            "setting": "Vélo, 7 m/s, poussée à gauche.",
+            "reads": "Fajans, équation 4, avec une masse de roue de 0,87 kg : 0,0046.",
+            "why": "Vérifie la même part pour le vélo : 0,00461 contre 0,00459. Ici aussi, la masse de la roue est arrondie."
+          },
+          "lean": {
+            "title": "L’inclinaison pour 200 m de rayon",
+            "setting": "Moto, 20 m/s, poussée à gauche.",
+            "reads": "Wikipédia, « Bicycle and motorcycle dynamics » : l’inclinaison est l’arc tangente de v²/(gr), ici 11,5°.",
+            "why": "Vérifie l’inclinaison où le modèle est en équilibre : 12,0°. C’est 4,4 % de plus, car la formule omet les forces gyroscopiques et le modèle suppose de petits angles."
+          },
+          "bars": {
+            "title": "Un guidon à peine tourné",
+            "setting": "Moto, 20 m/s, poussée à gauche.",
+            "reads": "Wikipédia, le même article : pour de petits angles, le rayon est l’empattement divisé par l’angle du guidon.",
+            "why": "Vérifie l’angle du guidon dans le virage : 1,54 m sur 200 m font 0,44°."
+          },
+          "forced": {
+            "title": "Aussitôt à droite : 30° en 0,47 s",
+            "setting": "Moto, 20 m/s, guidon aussitôt et fermement à droite.",
+            "reads": "Fajans : braquer vers le virage sans pencher d’abord, et la force centrifuge jette la machine sur le côté. Son équation 3 nomme les parties.",
+            "why": "Vérifie les pas de l’ordinateur sur un trajet que l’on peut aussi résoudre à la main.",
+            "step": "Guidon bloqué, il ne reste que l’équation de l’inclinaison. Sa solution se compose d’un cosinus et d’un sinus hyperboliques ; le temps jusqu’à 30° s’obtient par dichotomie."
+          },
+          "hold": {
+            "title": "La main qui pousse à l’opposé du virage",
+            "setting": "Moto, 20 m/s, poussée à gauche.",
+            "reads": "Fajans, à propos de son exemple à vélo : jusqu’à la fin du virage, on ne pousse jamais le guidon vers lui. À moto, écrit-il, cela se passe de façon semblable.",
+            "why": "Vérifie la grandeur et le sens de la poussée qui tient le virage : 1,04 N·m, à gauche dans un virage à droite.",
+            "step": "À l’équilibre, plus rien ne change. Mettez l’inclinaison de l’équation 3 dans l’équation 1, et les deux parties de la chasse s’annulent presque ; il reste ce qu’apportent les forces gyroscopiques."
+          }
+        }
+      },
+      "symbols": {
+        "countersteer_m": "masse d’une roue, ramenée à sa jante",
+        "countersteer_r": "rayon d’une roue",
+        "countersteer_M": "masse avec conducteur",
+        "countersteer_h": "hauteur du centre de masse",
+        "countersteer_phi": "inclinaison",
+        "countersteer_v": "vitesse",
+        "countersteer_g": "accélération de la pesanteur",
+        "countersteer_rho": "rayon du virage",
+        "countersteer_delta": "angle du guidon",
+        "countersteer_L": "distance entre les deux roues au sol",
+        "countersteer_t": "temps depuis le braquage",
+        "countersteer_A": "ce que l’angle du guidon fait basculer, par radian",
+        "countersteer_B": "ce que la rotation du guidon fait basculer",
+        "countersteer_G": "ce que le poids fait basculer, par radian d’inclinaison",
+        "countersteer_I": "moment d’inertie quand la machine penche",
+        "countersteer_T": "poussée des mains",
+        "countersteer_I0": "moment d’inertie d’une roue autour de son axe",
+        "countersteer_b": "avance du centre de masse sur la roue arrière",
+        "countersteer_Delta": "chasse",
+        "countersteer_k": "à quelle vitesse l’inclinaison croît"
+      }
+    }
+  }
+}

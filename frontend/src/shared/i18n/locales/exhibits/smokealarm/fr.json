@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "smokealarm": {
+      "at": {
+        "two": "Un détecteur de fumée est fixé au plafond. À l’intérieur se cache l’une de deux idées. Dans le détecteur ionique, une faible source radioactive, le plus souvent de l’américium 241, rend l’air conducteur, et un courant à peine mesurable passe entre deux plaques. Dans le détecteur optique, un faisceau de lumière passe à côté d’un œil qui ne le voit pas.",
+        "you": "Ici, les deux sont dans la même fumée. Vous choisissez la taille de ses gouttelettes et la laissez s’épaissir. Lequel se déclenche en premier ?"
+      },
+      "view_scene": "À gauche la chambre du détecteur ionique avec des ions en mouvement, à droite celle du détecteur optique avec son faisceau et son œil, toutes deux dans la même fumée",
+      "view_chart": "La quantité de fumée qu’il faut à chaque détecteur selon la taille des gouttelettes",
+      "names": {
+        "ion": "Détecteur ionique",
+        "light": "Détecteur optique"
+      },
+      "scene": {
+        "alarm": "Alarme",
+        "current": "Courant : {{share}} %",
+        "light": "Lumière : {{share}} %"
+      },
+      "chart": {
+        "up": "mg de fumée par m³",
+        "along": "taille des gouttelettes en µm",
+        "flames": "Flammes",
+        "embers": "Braises",
+        "caption": "Les deux axes vont par puissances de dix. Le point est votre fumée : s’il est au-dessus d’une ligne, ce détecteur se déclenche. En gris : où se trouvait la masse de la fumée dans des essais avec des flammes et avec des feux couvants."
+      },
+      "share": {
+        "view": "Une gouttelette de 1 µm et à côté la même masse en 125 gouttelettes de 0,2 µm",
+        "coarse": "Une gouttelette de 1 µm",
+        "fine": "125 de 0,2 µm",
+        "ions": "Ions captés : ×{{times}}",
+        "light": "Lumière dans l’œil : ×{{times}}",
+        "caption": "Autant de fumée à gauche qu’à droite, calculé pour une fumée peu dense. La plus petite valeur est chaque fois 1."
+      },
+      "play": {
+        "title": "Laisser entrer la fumée",
+        "hint": "Choisissez flammes ou braises et laissez courir le temps : la fumée devient dix fois plus dense toutes les 3 secondes. Notez quel détecteur se déclenche en premier, puis prenez l’autre fumée.",
+        "caption": "Sous chaque chambre figure ce que mesure le détecteur ; le trait montre où il se déclenche. La barre du courant doit descendre sous le trait, celle de la lumière le dépasser ; elle s’arrête au double. Gouttelettes et ions sont très agrandis, leur nombre n’est qu’indicatif. Le faisceau est en réalité infrarouge, donc invisible.",
+        "size": "Taille des gouttelettes",
+        "size_hint": "Leur diamètre. 1 µm est un millième de millimètre. Les flammes donnent plutôt une fumée fine, les braises une fumée grossière.",
+        "mass": "Fumée dans l’air",
+        "mass_hint": "Masse de toutes les gouttelettes dans un mètre cube d’air.",
+        "drop": "Ionique : alarme à une baisse de",
+        "drop_hint": "La baisse du courant qu’il faut pour que ce détecteur se déclenche. Plus la valeur est petite, plus il est sensible.",
+        "ion_alarm": "Il faut à l’ionique",
+        "light_alarm": "Il faut à l’optique",
+        "even": "Les deux à égalité à",
+        "number": "Gouttelettes par cm³",
+        "millions": "millions",
+        "lost": "Lumière perdue sur 1 m",
+        "preset": {
+          "flames": "Flammes",
+          "embers": "Braises"
+        },
+        "status": {
+          "none": "Tout est encore calme : il reste {{left}} % du courant, et l’œil reçoit {{share}} % de la lumière qu’il faut pour une alarme.",
+          "ion_only": "Le détecteur ionique se déclenche : il reste {{left}} % du courant. Le détecteur optique se tait jusqu’à {{light}} mg/m³.",
+          "light_only": "Le détecteur optique se déclenche. Le détecteur ionique se tait jusqu’à {{ion}} mg/m³ : il reste {{left}} % du courant.",
+          "both_ion": "Les deux se déclenchent. {{ion}} mg/m³ ont suffi au détecteur ionique, il en a fallu {{light}} au détecteur optique.",
+          "both_light": "Les deux se déclenchent. {{light}} mg/m³ ont suffi au détecteur optique, il en a fallu {{ion}} au détecteur ionique.",
+          "both_even": "Les deux se déclenchent, presque pour la même fumée : l’ionique dès {{ion}} mg/m³, l’optique dès {{light}}."
+        }
+      },
+      "model": {
+        "intro": "La fumée est faite de minuscules gouttelettes et de particules de suie. Le modèle prend des gouttelettes toutes de la même taille, d’un liquide huileux avec lequel de tels détecteurs ont été mesurés en 1980. Autant de fumée veut dire ici : autant de milligrammes dans un mètre cube d’air.",
+        "number": "Voilà combien de gouttelettes contient un centimètre cube. Une gouttelette deux fois plus petite pèse un huitième ; à masse égale, elles sont huit fois plus nombreuses.",
+        "balance": "Dans le détecteur ionique, des particules alpha arrachent des électrons aux molécules de l’air. Il se forme donc sans cesse des paires d’ions positifs et négatifs. Ils disparaissent de deux façons : deux se rencontrent et s’annulent, ou l’un reste collé à une gouttelette. À l’équilibre, il en disparaît autant qu’il s’en forme. η résume la chambre en un nombre.",
+        "current": "Si l’on en tire le nombre d’ions et que l’on prend un courant proportionnel à ce nombre, on obtient la formule de Hosemann. La source n’imprime que cette formule et η ; nous avons écrit le bilan de façon à retrouver les deux, d’où le tiers à côté de C. Ce qui compte, c’est le nombre de gouttelettes fois leur diamètre. Une gouttelette qui a capté un ion n’aide guère le courant : elle est bien trop lente pour le faible champ électrique.",
+        "current_numbers": "Le courant est de l’ordre du picoampère. Un picoampère, ce sont environ 6 millions de charges élémentaires par seconde. La source ne donne pas de valeur pour η ; cette page choisit 50 par cm². Alors 2,5 millions de gouttelettes de 0,2 µm dans chaque cm³ ôtent 38 % au courant.",
+        "to_geiger": "Le compteur Geiger profite lui aussi de ce que le rayonnement rend un gaz conducteur :",
+        "light": "Dans le détecteur optique, l’œil reste dans le noir quand l’air est propre. Les gouttelettes dévient de la lumière, en partie vers l’œil. Si elles sont bien plus petites que la longueur d’onde, cela va avec la puissance six de leur diamètre : deux fois plus petites, 64 fois moins de lumière chacune.",
+        "light_numbers": "À masse égale, elles sont certes huit fois plus nombreuses, mais il ne reste qu’un huitième de la lumière. Le faisceau a ici une longueur d’onde de 0,94 µm, et la règle vaut jusque vers 0,1 µm. Pour des gouttelettes plus grosses, la page calcule plus exactement, voir plus bas.",
+        "to_sky": "La même diffusion par de très petites particules colore le ciel :",
+        "measured": "En 1980, Mulholland et Liu ont mesuré trois détecteurs de chaque sorte dans un tel brouillard. Pour les deux détecteurs ioniques qu’ils ont pu exploiter, le signal croissait avec la puissance 1,1 et 0,81 du diamètre ; le modèle dit 1. Les détecteurs optiques ne remarquaient rien des gouttelettes jusqu’à 0,1 µm. Au-delà, leur signal montait jusqu’à 0,5 µm avec la puissance quatre à cinq, dans le modèle avec un peu plus de six. L’écart est donc ici plus grand que l’écart mesuré : à 0,58 µm, il fallait à un détecteur ionique quatre fois plus de gouttelettes qu’à un optique, dans le modèle 31 fois plus.",
+        "fires": "Le même travail cite des essais avec du douglas, du PVC et de la mousse rigide : en brûlant avec des flammes, la masse de la fumée se trouvait surtout dans des particules de 0,1 à 0,3 µm ; en couvant, de 0,5 à 1,5 µm. Dans des essais d’incendie de l’institut américain NIST dans des logements, les détecteurs optiques ont réagi aux feux couvants en moyenne 30 minutes avant les ioniques ; avec des flammes, les ioniques étaient un peu plus rapides."
+      },
+      "computed": {
+        "closed": "Aucun mouvement n’est calculé : pour chaque densité de la fumée, la page recalcule le courant et la lumière. La vitesse à laquelle la fumée s’épaissit est notre choix.",
+        "mie": "Si une gouttelette est à peu près aussi grande que la longueur d’onde, des ondes venues de toutes ses parties se superposent. Gustav Mie l’a écrit comme une somme pour une sphère ; la page additionne des termes jusqu’à ce que les suivants ne comptent plus. Les grosses gouttelettes diffusent surtout vers l’avant. C’est pourquoi l’œil regarde en biais vers le faisceau, à 21° de sa direction, comme dans l’un des détecteurs de 1980.",
+        "chosen": "Trois choses sont choisies. D’abord η. Ensuite la fumée à laquelle le détecteur optique se déclenche : des gouttelettes de 0,3 µm qui affaiblissent un faisceau de lumière de 6,5 % sur un mètre. L’affaiblissement est l’étalon de la source, 2 % par pied ; la taille est la nôtre. Enfin, le courant baisse de 23 % jusqu’à l’alarme ; cela, vous pouvez le changer. Ainsi, les deux sont à égalité à 0,30 µm, à peu près là où la source a elle aussi trouvé les deux sortes aussi fortes. À 5 %, ce serait à 0,41 µm, à 50 %, à 0,25 µm.",
+        "left_out": "Sont laissés de côté : la fumée faite de particules de tailles différentes ; les flocons de suie, qui avalent la lumière au lieu de la diffuser ; les particules qui se heurtent et grossissent ; le chemin de la fumée jusque dans le boîtier ; et la seconde chambre, sans fumée, avec laquelle certains détecteurs ioniques compensent le temps qu’il fait."
+      },
+      "sweet": {
+        "trick": "Les deux détecteurs attendent des particules, pas de la chaleur. Dans l’un, du courant manque soudain, parce que des ions restent collés aux gouttelettes. Dans l’autre, il y a soudain de la lumière là où il ne devrait pas y en avoir. Mais ils ne voient pas aussi bien la même fumée : si l’on divise une gouttelette de 1 µm en 125 petites, celles-ci captent ensemble, dans le modèle, 25 fois plus d’ions et envoient 79 fois moins de lumière dans l’œil.",
+        "which": "C’est pourquoi, dans le modèle, le détecteur ionique se déclenche le premier dans une fumée fine comme celle des flammes : à 0,2 µm, 5,5 mg/m³ lui suffisent, il en faut 47 à l’optique. Dans la fumée grossière des braises, c’est l’inverse : à 1 µm, 0,6 mg/m³ suffit à l’optique, il en faut 137 à l’ionique.",
+        "swiss": "En Suisse, selon l’Office fédéral de la santé publique, des détecteurs ioniques ont été montés dans des installations de détection d’incendie jusqu’au début de 2000. Hors d’usage, ils sont considérés comme des déchets radioactifs. Seuls des spécialistes de l’entreprise qui a posé l’installation, ou des entreprises qu’elle en charge, peuvent les démonter et les éliminer.",
+        "to_shielding": "Pourquoi les particules alpha restent dans le détecteur :"
+      },
+      "symbols": {
+        "N": "gouttelettes par centimètre cube",
+        "m": "masse de la fumée dans l’air",
+        "rho": "masse volumique des gouttelettes, 0,99 g/cm³",
+        "D": "diamètre des gouttelettes",
+        "q": "paires d’ions formées par centimètre cube et par seconde",
+        "alpha": "facilité avec laquelle deux ions s’annulent",
+        "n": "ions d’une sorte par centimètre cube",
+        "C": "facilité avec laquelle un ion se colle à une gouttelette, 0,3 cm²/s",
+        "eta": "constante de la chambre, ici 50 par cm²",
+        "I": "courant dans la fumée",
+        "I0": "courant dans l’air propre",
+        "S": "lumière qui arrive à l’œil",
+        "lambda": "longueur d’onde du faisceau, 0,94 µm",
+        "S12": "amplitudes de diffusion pour les deux directions de vibration de la lumière",
+        "ab": "parts de chaque onde sphérique, d’après la taille et l’indice de réfraction",
+        "pitau": "comment chaque onde sphérique dépend de l’angle",
+        "order": "numéro de l’onde sphérique, 1, 2, 3 …"
+      }
+    },
+    "checks": {
+      "cases": {
+        "smokealarm": {
+          "current": {
+            "title": "Le courant selon Hosemann : 38,2 % de moins",
+            "setting": "0,2 µm, 10,37 mg/m³ : le nombre fois le diamètre est aussi grand que la constante η de la chambre.",
+            "reads": "Mulholland et Liu impriment la formule de Hosemann pour la perte de courant, avec N·D et η.",
+            "why": "Vérifie le courant de la page. À la main : ½ + 1 − √(¼ + 1) = 0,382."
+          },
+          "size": {
+            "title": "Le courant et la taille : à peu près proportionnels",
+            "setting": "1,3 µm, 11,4 mg/m³, soit 10 000 gouttelettes par cm³. Comparé à autant de gouttelettes de 0,05 µm.",
+            "reads": "Mesuré sur deux détecteurs ioniques : le signal croît avec la puissance 1,1 et 0,81 du diamètre, à ±20 % près du 1 de Hosemann.",
+            "why": "Vérifie le modèle avec une mesure. La moyenne des deux est 0,955, la page donne 0,998 ; les 20 % de la source sont admis."
+          },
+          "sample": {
+            "title": "Lumière diffusée par une sphère : l’exemple de Bohren et Huffman",
+            "setting": "Une sphère d’indice de réfraction 1,55 dont le tour mesure 5,213 longueurs d’onde, à 18°. On règle une gouttelette de taille semblable, 1,3 µm.",
+            "reads": "Le manuel du programme miepython reproduit l’exemple du livre de Bohren et Huffman : 0,35688492 de la lumière tout droit.",
+            "why": "Vérifie la somme de Mie à sept chiffres près avec le programme d’un autre."
+          },
+          "blind": {
+            "title": "Des gouttelettes que le détecteur optique ne voit pas",
+            "setting": "0,1 µm, 1,56 mg/m³, soit 3 millions de gouttelettes par cm³.",
+            "reads": "Les détecteurs optiques de l’essai n’ont pas réagi à des gouttelettes de 0,1 µm et moins, jusqu’à 3 millions par cm³.",
+            "why": "Vérifie que le détecteur optique est ici presque aveugle : il reçoit 0,4 % de la lumière qu’il lui faut pour l’alarme ; jusqu’à 1 % compte pour rien."
+          },
+          "sixth": {
+            "title": "Deux fois plus petit, huit fois plus de fumée",
+            "setting": "0,1 µm, 433 mg/m³ : ici, le détecteur optique se déclenche tout juste. Comparé à 0,05 µm.",
+            "reads": "La formule de Rayleigh : la lumière diffusée croît avec la puissance six du diamètre tant que celui-ci reste sous un dixième de la longueur d’onde.",
+            "why": "Vérifie le détecteur optique dans la fumée fine : 8,33 contre 8. À 0,1 µm, la règle ne vaut plus tout à fait ; 5 % sont admis.",
+            "step": "Des gouttelettes deux fois plus petites diffusent chacune 2⁶ = 64 fois moins et, à masse égale, elles sont 2³ = 8 fois plus nombreuses. Pour autant de lumière, il faut 64/8 = 8 fois plus de masse."
+          },
+          "foot": {
+            "title": "L’étalon de l’alarme : 2 % par pied",
+            "setting": "0,3 µm, 12,3 mg/m³ : la fumée à laquelle le détecteur optique se déclenche.",
+            "reads": "Mulholland et Liu : l’alarme correspond à une fumée de densité optique 0,029 par mètre, soit un affaiblissement de 2 % par pied.",
+            "why": "Vérifie le nombre de gouttelettes et leur ombre. Calculé exactement, cela fait 2,01 % ; la source arrondit."
+          }
+        }
+      },
+      "symbols": {
+        "smokealarm_N": "gouttelettes par centimètre cube",
+        "smokealarm_D": "diamètre des gouttelettes",
+        "smokealarm_I": "courant dans la fumée",
+        "smokealarm_I0": "courant dans l’air propre",
+        "smokealarm_eta": "constante de la chambre",
+        "smokealarm_R": "signal du détecteur divisé par le nombre de gouttelettes",
+        "smokealarm_k": "puissances mesurées des deux détecteurs ioniques",
+        "smokealarm_S11": "lumière diffusée sous un angle",
+        "smokealarm_n": "indice de réfraction de la sphère",
+        "smokealarm_lambda": "longueur d’onde de la lumière",
+        "smokealarm_S": "lumière qui arrive à l’œil",
+        "smokealarm_SA": "lumière à laquelle le détecteur se déclenche",
+        "smokealarm_m": "masse de la fumée dans l’air",
+        "smokealarm_L": "un pied"
+      }
+    }
+  }
+}

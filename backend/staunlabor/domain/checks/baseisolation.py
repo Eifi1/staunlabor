@@ -6,7 +6,7 @@ The task's references were Wikipedia's "Seismic base isolation" and "Response sp
 check. J. M. Kelly's course notes, a review of ground spectra and Wikipedia's "Duhamel's integral" do. The quake is the
 page's own: no source measured one, so what it does to the houses is checked by formulas, not by a record.
 
-There is no route: the page asks the port (``simulate/baseisolation.ts``), held to this engine by ``engine-cases.json``.
+There is no route: the page asks the port (``simulate/baseisolation.ts``), held to this engine by ``simulate/cases``.
 """
 
 from __future__ import annotations

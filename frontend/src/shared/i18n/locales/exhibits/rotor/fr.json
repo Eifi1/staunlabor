@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "rotor": {
+      "at": {
+        "motor": "Les pompes, les ventilateurs et les machines-outils contiennent souvent un moteur sans contacts glissants. En son centre se trouve une roue de barres métalliques reliées entre elles aux deux bouts. Elle ne touche que ses paliers : aucun fil n’y entre.",
+        "coils": "Autour de la roue se trouvent des bobines, solidement fixées. Un courant alternatif passe dans chacune, dans chacune un peu plus tard que dans la précédente.",
+        "you": "Ici, vous voyez le champ qui en résulte. Vous chargez la roue, permutez deux fils et retirez des bobines."
+      },
+      "view_scene": "À gauche, le moteur vu de face : des bobines sur un anneau, au centre une flèche pour le champ et la roue avec une barre colorée ; à droite, les courants des bobines et les vitesses",
+      "view_torque": "Le couple du moteur à chaque vitesse, la charge et le point actuel",
+      "view_kinds": "Le couple avec trois, deux et une bobine : avec une seule, il est nul à l’arrêt",
+      "scene": {
+        "currents": "Courants des bobines",
+        "field": "Champ : {{n}}/min",
+        "swings": "Champ : va-et-vient",
+        "wheel": "Roue : {{n}}/min",
+        "pulls": "Moteur : {{n}} Nm",
+        "brakes": "Charge : {{n}} Nm",
+        "slowed": "ralenti 25 fois"
+      },
+      "chart": {
+        "axis_speed": "Vitesse de la roue, tours/min",
+        "load": "tirets : charge",
+        "torque_caption": "Avec quelle force le moteur tire à chaque vitesse, à gauche en arrière, à droite en avant. Le point est la roue en ce moment. Il se stabilise là où la courbe tombe raide et croise la charge.",
+        "kind_3": "3 bobines",
+        "kind_2": "2 bobines",
+        "kind_1": "1 bobine",
+        "kinds_caption": "Les mêmes bobines avec des courants aussi forts : les trois, deux à angle droit, puis une seule. Avec une seule, le couple à l’arrêt est nul."
+      },
+      "play": {
+        "title": "Bobines, champ et roue",
+        "hint": "Comparez la flèche du champ avec la barre colorée de la roue. Augmentez ensuite la charge, permutez deux fils ou ne gardez qu’une bobine.",
+        "push": "Pousser",
+        "coils": "Bobines alimentées",
+        "three": "Trois",
+        "two": "Deux",
+        "one": "Une",
+        "wires": "Fils",
+        "wires_right": "Dans l’ordre",
+        "wires_swapped": "Deux permutés",
+        "caption": "En fin, le champ de chaque bobine ; en épais, leur somme ; la ligne en tirets est le chemin de la pointe. Le gros point coloré est une barre de la roue : il prend du retard sur la flèche, plus vite sous charge.",
+        "load": "Charge",
+        "load_hint": "Un frein qui retient toujours aussi fort. Le repère de droite, 65,9 Nm, est la charge nominale : ce que le moteur de notre exercice doit tirer en permanence.",
+        "most": "Force du moteur : couple de décrochage",
+        "most_hint": "Le plus grand couple qu’il peut fournir avec trois bobines. Avec moins de bobines il est plus petit, car le champ est plus faible.",
+        "slip": "Retard à la traction maximale : glissement critique",
+        "slip_hint": "Voilà le retard de la roue quand le moteur tire le plus fort. Si les barres conduisent moins bien, la valeur est plus grande : le moteur démarre plus fort, mais prend plus de retard sous charge.",
+        "field": "Le champ tourne",
+        "field_swings": "oscille seulement",
+        "wheel": "Roue en marche",
+        "too_heavy": "charge trop forte",
+        "lag": "Retard (glissement)",
+        "start": "Traction à l’arrêt",
+        "strongest": "Traction maximale",
+        "run_up": "Le démarrage dure",
+        "run_up_note": "de l’arrêt à 95 % de la vitesse finale, sans ralenti",
+        "run_up_none": "ne démarre pas seul",
+        "status": {
+          "against": "Le champ tourne maintenant contre la roue et la freine.",
+          "hums": "Le champ ne fait qu’aller et venir, la roue est à l’arrêt. Poussez-la, plusieurs fois si elle est chargée.",
+          "one_heavy": "Une seule bobine ne dépasse pas {{most}} Nm. Avec cette charge, pousser n’aide pas non plus.",
+          "starts": "À l’arrêt, le moteur tire plus fort que la charge ne freine : la roue démarre.",
+          "stays": "La roue est à l’arrêt : au départ, le moteur ne tire qu’avec {{start}} Nm, et la charge retient plus fort. Une fois lancé, il la porterait.",
+          "heavy": "La roue est à l’arrêt. Ce moteur ne dépasse {{most}} Nm à aucune vitesse.",
+          "free": "Sans charge, la roue rattrape entièrement le champ dans ce calcul. Une vraie roue a toujours un peu de frottement et reste légèrement en retard.",
+          "run": "La roue fait {{n}} tours par minute, {{less}} de moins que le champ. Avec ce retard, le moteur tire exactement autant que la charge freine.",
+          "run_only": "La roue fait {{n}} tours par minute, {{less}} sous les 3000 du réseau, et porte la charge. À l’arrêt, elle ne démarrerait pas ainsi.",
+          "faster": "Le moteur tire plus fort que la charge ne freine : la roue accélère.",
+          "slower": "La charge freine plus fort que le moteur ne tire : la roue ralentit."
+        }
+      },
+      "model": {
+        "sum_intro": "Le champ d’une bobine est toujours dirigé selon son axe. Avec le courant alternatif, il croît, décroît et s’inverse, mais il ne tourne pas. Si trois bobines sont décalées d’un tiers de cercle et que chaque courant arrive un tiers de période plus tard, la somme est quelque chose de nouveau.",
+        "sum": "Chaque bobine apporte son champ selon son propre axe, chacune en son temps. La somme est aussi forte à chaque instant, une fois et demie celle d’une seule bobine, et fait un tour par période.",
+        "sum_numbers": "À 50 périodes par seconde, cela fait 3000 tours par minute. Si l’on permute deux fils, les courants arrivent dans l’ordre inverse et le champ tourne dans l’autre sens. Deux bobines à angle droit suffisent aussi si le second courant arrive un quart de période plus tard ; leur champ est aussi fort que celui d’une seule bobine.",
+        "halves_intro": "Une bobine seule ne crée pas de champ tournant. Mais son va-et-vient peut tout aussi bien s’écrire comme deux champs qui tournent en sens contraires.",
+        "halves": "Deux flèches de moitié plus courtes tournent aussi vite en sens contraires. En travers de la bobine, elles s’annulent ; selon son axe, il reste exactement son va-et-vient. Sur une roue à l’arrêt, les deux agissent autant, dans les deux sens : elle reste immobile.",
+        "slip_intro": "Quand le champ passe devant la roue, il fait circuler un courant dans ses barres, comme dans un générateur. Sur un courant dans un champ magnétique s’exerce une force, qui tire la roue à la suite du champ. Si la roue allait aussi vite, plus rien ne passerait devant elle : ni courant, ni force. C’est pourquoi elle doit rester en retard.",
+        "slip": "Le glissement dit quelle part de la vitesse du champ manque à la roue : 0 signifie aussi vite, 1 signifie à l’arrêt. Plus de paires de pôles, donc plus de jeux de bobines sur le pourtour, rendent le champ plus lent.",
+        "slip_numbers": "Avec une, deux et trois paires de pôles, le champ fait à 50 Hz 3000, 1500 et 1000 tours par minute. Sous la charge nominale, la roue fait ici 2900 tours, soit un glissement de 3,3 %. Pour les vrais moteurs, selon la Wikipédia allemande, c’est le plus souvent 1 à 8 %.",
+        "kloss": "La formule de Max Kloss. D’abord le couple croît avec le retard, il est maximal au glissement critique, puis il retombe : le courant dans les barres devient encore plus fort, mais arrive de plus en plus tard.",
+        "kloss_numbers": "Avec les valeurs du départ, le moteur tire au plus avec 132 Nm, et à l’arrêt avec 32 Nm seulement. Une charge entre les deux, il la porte s’il tourne déjà, mais ne peut pas la démarrer. Si la charge dépasse le couple de décrochage, la roue s’arrête. Avec un glissement critique de 40 %, il tirerait à l’arrêt avec 91 Nm, mais aurait sous la charge nominale 11 % de glissement au lieu de 3,3 %.",
+        "real": "Les vrais moteurs à cage démarrent plus fort que cette formule. Dans le modèle, c’est à l’arrêt environ la moitié de la charge nominale ; pour un type américain courant, Wikipédia donne 75 à 275 %. Leurs barres sont formées de telle sorte que le courant alternatif rapide du démarrage n’utilise que le bord et y trouve plus de résistance.",
+        "homopolar": "La force sur un courant dans un champ magnétique, sans aucun champ tournant, se voit dans",
+        "coins": "Là aussi, un champ magnétique en mouvement entraîne du métal qu’il ne touche pas :"
+      },
+      "computed": {
+        "steps": "Les courants et le champ sont calculés directement pour chaque instant. La vitesse de la roue suit pas à pas de son élan, par pas d’au plus un demi-millième de seconde.",
+        "motion": "Ce que le moteur tire de plus que la charge ne freine accélère la roue. Plus la roue a d’inertie, plus cela se fait lentement. Une roue à l’arrêt est retenue par la charge tant que le moteur n’est pas plus fort.",
+        "chosen": "Le couple de décrochage et le glissement critique viennent d’un exercice résolu de l’Université de Rostock. Son moteur a deux paires de pôles et fait 1450 tours par minute ; ici il n’en a qu’une, pour que le champ et le dessin aillent au même pas. Le moment d’inertie de 0,05 kg·m² est notre choix : c’est de lui que dépendent les 0,33 s du démarrage, jusqu’à 95 % de la vitesse finale, avec les réglages initiaux.",
+        "left_out": "Laissés de côté : le fer qui ne s’aimante que jusqu’à un certain point ; les pertes dans les bobines ; les à-coups de courant à l’enclenchement ; et la vibration d’un moteur à une seule bobine. Chez lui, en réalité, les courants de la roue lancée affaiblissent le demi-champ qui tourne à rebours ; ici, il reste aussi fort."
+      },
+      "sweet": {
+        "trick": "Rien dans le moteur ne pousse la roue. Seul le champ magnétique tourne : les bobines sont fortes l’une après l’autre, et le maximum fait ainsi le tour, comme une ola parcourt un stade alors que chacun reste à sa place. Le champ éveille un courant dans la roue elle-même et la tire par là. Cela ne marche que tant que la roue est plus lente que le champ : elle doit toujours rester un peu en retard, et davantage sous charge.",
+        "wires": "Trois bobines ont un autre avantage : à chaque instant, la somme de leurs courants est nulle. Ce qui entre par un fil revient par les autres. Trois fils suffisent donc, sans quatrième pour le retour.",
+        "one": "Avec une seule bobine, tout s’annule à l’arrêt. Mais si la roue tourne déjà, le demi-champ qui l’accompagne tire plus fort que l’autre : elle accélère encore, quel que soit le sens où on l’a poussée. C’est pourquoi les moteurs de ce type, branchés sur une prise ordinaire, ont besoin d’une aide au démarrage, souvent un second enroulement avec un condensateur.",
+        "history": "Galileo Ferraris présenta en 1885 un modèle à deux bobines à angle droit et le publia en 1888. Indépendamment de lui, Nikola Tesla avait un tel moteur en 1887 et obtint des brevets en 1888. La roue de barres reliées, le rotor à cage, fut inventée en 1889 par Mikhaïl Dolivo-Dobrovolski."
+      },
+      "symbols": {
+        "B": "champ de toutes les bobines ensemble",
+        "Bhat": "champ maximal d’une seule bobine",
+        "t": "temps",
+        "s": "glissement : part dont la roue est plus lente que le champ",
+        "sk": "glissement critique : celui de la traction maximale",
+        "Mk": "couple de décrochage : le plus grand couple",
+        "M": "couple du moteur",
+        "J": "moment d’inertie de la roue, 0,05",
+        "f": "fréquence du courant alternatif, 50 Hz",
+        "k": "numéro de la bobine : 0, 1, 2",
+        "ek": "flèche de longueur 1 selon l’axe de la bobine k",
+        "phi": "angle parcouru par le courant depuis son maximum, 2πft",
+        "ephi": "flèche de longueur 1, tournée de l’angle φ par rapport à l’axe de la bobine",
+        "n0": "vitesse du champ",
+        "n": "vitesse de la roue",
+        "p": "nombre de paires de pôles, ici 1",
+        "omega": "vitesse angulaire de la roue",
+        "ML": "couple de la charge"
+      }
+    },
+    "checks": {
+      "cases": {
+        "rotor": {
+          "field": {
+            "title": "Trois bobines : un champ de 1,5",
+            "setting": "Trois bobines, les fils dans l’ordre, 10 Nm de charge, le moteur du départ ; calculé un dixième de période après le maximum de la première bobine.",
+            "reads": "Ensemble, le champ est une fois et demie aussi fort que le maximum d’une seule bobine.",
+            "why": "Vérifie que les trois champs sont bien additionnés. La valeur est la même à chaque instant."
+          },
+          "rated": {
+            "title": "Sous la charge nominale, il manque 3,3 %",
+            "setting": "Trois bobines, 65,9 Nm de charge, couple de décrochage 131,8 Nm, glissement critique 12,4 %, la roue déjà lancée.",
+            "reads": "Pour le moteur à 1450 tours par minute, l’exercice de Rostock donne 3,3 % de glissement nominal et 12,4 % de glissement critique.",
+            "why": "Vérifie où la roue se stabilise sous charge. À la main : 0,124 · (2 − √3) = 3,32 %. L’exercice arrondit à une décimale."
+          },
+          "start": {
+            "title": "À l’arrêt : 32,29 Nm",
+            "setting": "Trois bobines, 33 Nm de charge, couple de décrochage 131,8 Nm, glissement critique 12,4 %, depuis l’arrêt. Cette charge est tout juste trop forte : la roue reste immobile.",
+            "reads": "À l’arrêt, le glissement vaut 1. L’exercice de Rostock donne alors un couple de démarrage de 32,29 Nm.",
+            "why": "Vérifie la courbe à son début. À la main 32,19 Nm, car le glissement critique est ici arrondi à 12,4 %."
+          },
+          "curve": {
+            "title": "Un point de la courbe : 146,4 Nm",
+            "setting": "Trois bobines, couple de décrochage 182,6 Nm, glissement critique 10 % ; calculé à 20 % de glissement, 2400 tours par minute. Le bouton règle le moteur et 60 Nm de charge.",
+            "reads": "La solution de Darmstadt donne un tableau de la courbe de ce moteur ; à 20 % de glissement, on y lit 146,4 Nm.",
+            "why": "Vérifie la courbe au-delà de son sommet. À la main 2 · 182,6/2,5 = 146,1 Nm ; la solution a pris 183 Nm, arrondi."
+          },
+          "one": {
+            "title": "Une bobine seule : au plus 12,7 Nm",
+            "setting": "Une bobine, 12 Nm de charge, couple de décrochage à trois bobines 131,8 Nm, glissement critique 12,4 %, la roue déjà lancée.",
+            "reads": "Des deux demi-champs, l’un entraîne et l’autre freine. Il reste la différence.",
+            "why": "Vérifie le calcul avec deux champs contraires. À la main 14,64 · (1 − 0,132) = 12,72 Nm.",
+            "step": "Chaque demi-champ a le tiers de la force qu’atteignent trois bobines ensemble, et le couple croît comme le carré du champ : un neuvième. Si la roue a le glissement s par rapport à l’un, elle a 2 − s par rapport à l’autre."
+          },
+          "run_up": {
+            "title": "Le démarrage sans charge : 0,262 s",
+            "setting": "Trois bobines, sans charge, couple de décrochage 131,8 Nm, glissement critique 12,4 %, de l’arrêt jusqu’à 5 % de glissement.",
+            "reads": "Sans charge, tout le couple accélère la roue. Le temps jusqu’à 95 % de la vitesse du champ se calcule alors à la main.",
+            "why": "Vérifie le calcul pas à pas sur tout le démarrage. Avec notre moment d’inertie, cela fait 0,262 s.",
+            "step": "Sans charge, J·ω₀ fois la baisse du glissement par seconde égale le couple. En divisant par la formule de Kloss et en additionnant du glissement 1 à 0,05, une partie donne un carré, l’autre un logarithme."
+          }
+        }
+      },
+      "symbols": {
+        "rotor_B": "champ de toutes les bobines ensemble",
+        "rotor_Bhat": "champ maximal d’une seule bobine",
+        "rotor_s": "glissement : part dont la roue est plus lente que le champ",
+        "rotor_sk": "glissement critique : celui de la traction maximale",
+        "rotor_Mk": "couple de décrochage : le plus grand couple",
+        "rotor_M": "couple du moteur",
+        "rotor_J": "moment d’inertie de la roue, 0,05",
+        "rotor_MN": "charge nominale en couple, moitié du couple de décrochage",
+        "rotor_MA": "couple à l’arrêt",
+        "rotor_t": "durée du démarrage",
+        "rotor_omega0": "vitesse angulaire du champ",
+        "rotor_s1": "glissement à la fin du démarrage, 0,05"
+      }
+    }
+  }
+}

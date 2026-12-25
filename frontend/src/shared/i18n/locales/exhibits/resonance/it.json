@@ -1,0 +1,130 @@
+{
+  "experiments": {
+    "resonance": {
+      "at": {
+        "rods": "Sei aste d'acciaio di lunghezze diverse sono fissate in un tavolo che un motore scuote un poco di lato.",
+        "one": "A un certo ritmo una sola asta oscilla ampiamente mentre le altre restano quasi ferme. Un po' più veloce, e ne subentra un'altra."
+      },
+      "view": "Le aste viste di fronte sul loro tavolo, ognuna con la sua frequenza propria sotto",
+      "play": {
+        "title": "Cercare il ritmo",
+        "hint": "Scuota il tavolo e sposti lentamente il ritmo. «Scorrere» lo aumenta da sé e registra quanto oscilla intanto ogni asta.",
+        "shake": "Scuotere",
+        "stop": "Fermare",
+        "sweep": "Scorrere",
+        "calm": "A riposo",
+        "beat": "Ritmo del tavolo",
+        "beat_hint": "Quante volte al secondo il tavolo va avanti e indietro.",
+        "sweeping": "Il ritmo sale di 0,05 Hz al secondo; sposti il cursore per fermarlo.",
+        "damping": "Smorzamento",
+        "damping_hint": "Quanto in fretta un'asta torna da sola a riposo: la frazione dello smorzamento a cui non oscillerebbe più.",
+        "sound_hint": "Ogni asta suona alla sua frequenza propria, sette ottave più in alto, tanto forte quanto oscilla.",
+        "widest": "Oscillazione massima",
+        "table": "Il tavolo, avanti e indietro",
+        "rod": "Asta {{n}} ({{hz}} Hz)"
+      },
+      "chart": {
+        "swing": "Oscillazione della punta",
+        "beat": "Ritmo del tavolo",
+        "swept": "Asta {{n}}, scorrendo",
+        "caption": "Quanto oscilla ogni asta quando il tavolo tiene abbastanza a lungo lo stesso ritmo; tratteggiato, quanto ne arriva scorrendo"
+      },
+      "model": {
+        "intro": "Ogni asta è fissata in basso e libera in alto. Dei suoi modi di vibrare qui conta solo il primo: tutta l'asta si piega da un lato.",
+        "frequency": "La sua frequenza propria: più l'asta è lunga, più è bassa – quasi con il quadrato della lunghezza. In piedi, il suo stesso peso la comprime per il lungo e la abbassa ancora un po': di un decimo per l'asta di un metro.",
+        "motion": "Il tavolo scuote, e la sua accelerazione spinge ogni asta, pesata con Γ = 1,566 per la forma del primo modo. Lo smorzamento le toglie slancio.",
+        "steady": "Scossa abbastanza a lungo allo stesso ritmo, la punta oscilla di tanto. Al passo (r = 1) è Γ·Y/(2ζ)."
+      },
+      "symbols": {
+        "beta": "la prima soluzione di cosh β · cos β = −1: 1,8751",
+        "lambda": "quanto il peso proprio dell'asta ammorbidisce il suo primo modo: 1,571",
+        "g": "accelerazione di gravità, 9,81 m/s²",
+        "l": "la lunghezza dell'asta",
+        "e": "il modulo di Young dell'acciaio",
+        "i": "il momento d'inerzia della sezione di un'asta tonda di diametro d",
+        "rho": "la densità dell'acciaio",
+        "a": "la sezione",
+        "q": "di quanto la punta si sposta rispetto al tavolo",
+        "omega": "la frequenza propria, come pulsazione",
+        "zeta": "lo smorzamento, come frazione di quello a cui l'asta non oscillerebbe più",
+        "gamma": "quanto forte lo scuotimento spinge la forma del primo modo",
+        "yb": "dove si trova il tavolo",
+        "r": "il ritmo del tavolo diviso per la frequenza propria",
+        "y": "di quanto il tavolo va avanti e indietro"
+      },
+      "sweet": {
+        "step": "Una piccola spinta al ritmo giusto muove più di una grande al ritmo sbagliato. Il tavolo va avanti e indietro di solo 1 mm; al passo con l'asta di 80 cm, a 2,09 Hz, la sua punta oscilla di 78 mm, le vicine al massimo di 4 mm. Al tre per cento dal ritmo, solo 26 mm.",
+        "patience": "La risonanza vuole pazienza: a 2,09 Hz l'oscillazione cresce in 7,6 s solo fino a poco meno di due terzi. Chi scorre più in fretta la perde: a 0,05 Hz al secondo la stessa asta oscilla al massimo di 38 mm, la metà, e solo a 2,3 Hz.",
+        "everywhere": "Lo stesso andare al passo fa scoppiare un bicchiere alla nota giusta, fa oscillare un ponte sotto passi di marcia e lascia che una corda raccolga la nota di uno strumento."
+      },
+      "computed": {
+        "system": "Ogni asta è calcolata come una sola vibrazione: il suo primo modo alla sua frequenza propria, spinto dallo scuotimento del tavolo, con Runge–Kutta a passi di un millisecondo. Scorrendo, il ritmo sale tra un passo e l'altro. Il test confronta le costanti del primo modo con i valori di ogni tabella (β₁² = 3,516, Γ = 1,566) e il calcolo passo a passo con la formula chiusa.",
+        "sound": "Il suono nasce nel browser ed è spento finché non lo accende; nulla viene salvato o inviato.",
+        "left_out": "Tralasciati: i modi superiori (il secondo è 6,27 volte più alto), l'irrigidimento dell'asta nelle oscillazioni ampie, la cedevolezza del tavolo."
+      }
+    },
+    "checks": {
+      "cases": {
+        "resonance": {
+          "tone": {
+            "title": "Il tono dell'asta più corta",
+            "setting": "L'asta da 50 cm, acciaio da 2 mm; il tavolo esattamente al suo ritmo.",
+            "reads": "Un'asta fissata in basso oscilla con ω₀ = (β₁L)²/L²·√(EI/μ), β₁L = 0,596864π. Il suo peso la comprime e la ammorbidisce: tra peso nullo e il carico critico di Greenhill, ω² qui scende lungo una retta.",
+            "why": "Verifica radice, rigidezza e peso nel tono che la pagina scrive sotto ogni asta: 5,58 Hz; il peso toglie il 2,5 % di ω². La pagina, secondo Rayleigh, abbassa ω² con una pendenza dello 0,4 % maggiore della retta verso il carico critico esatto di Greenhill, da cui lo scarto di 5 · 10⁻⁵.",
+            "step": "La prima fonte dà il tono senza peso, la seconda la lunghezza alla quale l'asta si inflette sotto il proprio peso e il suo tono scende a zero. Nel mezzo, ω² è assunto come una retta in funzione del carico, un'approssimazione; la tolleranza la copre."
+          },
+          "buckling": {
+            "title": "Troppo lunga per il suo peso",
+            "setting": "Una singola asta dello stesso acciaio da 2 mm, sempre più lunga, finché il calcolo non la accetta più perché si inflette sotto il proprio peso.",
+            "reads": "Una colonna libera si inflette sotto il proprio peso appena è più alta di (9B²/4·EI/(ρgA))^(1/3), con B il primo zero della funzione di Bessel J₋₁/₃.",
+            "why": "Verifica ciò che il peso toglie al tono, là dove lo toglie del tutto: 1,720 m secondo la fonte, 1,723 m secondo la pagina. La pagina calcola con la forma dell'oscillazione invece che con quella dell'inflessione; ciò alza il carico critico dello 0,4 % e la lunghezza di un terzo di questo."
+          },
+          "in_step": {
+            "title": "Al passo: l'asta oscilla ampiamente",
+            "setting": "Il tavolo esattamente al ritmo dell'asta da 80 cm, 2,09 Hz, 1 mm per lato, smorzamento 0,01; due minuti a partire dalla quiete.",
+            "reads": "Il tavolo spinge l'oscillazione dell'asta con Γ·Ω²·Y, Γ = ∫φ/∫φ²; al passo la punta oscilla in modo stazionario con ampiezza Γ·Y/(2ζ).",
+            "why": "Verifica il ciclo dei passi temporali, la spinta e lo smorzamento: 78,3 mm da 1 mm di tavolo. Γ = 1,566 è qui sommato dalla forma della fonte, non preso dal motore di calcolo.",
+            "step": "La prima fonte dà l'oscillatore forzato, la seconda la forma dell'oscillazione, la terza il fattore di partecipazione per una forma di massa unitaria; per una forma che vale 1 in punta diventa ∫φ/∫φ²."
+          },
+          "neighbour": {
+            "title": "Accanto: la vicina si muove appena",
+            "setting": "Come sopra; letto sull'asta da 90 cm, il cui ritmo proprio è 1,61 Hz.",
+            "reads": "La stessa formula fuori ritmo: Γ·r²·Y/√((1 − r²)² + (2ζr)²), r = Ω/ω.",
+            "why": "Verifica che il tavolo spinga con la sua accelerazione, Ω²·Y, e non con una forza fissa: 3,86 mm; con la forza ω²·Y sarebbero 2,30 mm. Dopo due minuti resta 6 · 10⁻⁶ dell'avvio.",
+            "step": "Come sopra: l'oscillatore forzato della prima fonte, con la forma e il fattore di partecipazione delle altre due."
+          },
+          "growth": {
+            "title": "Dalla quiete: quanto in fretta cresce l'oscillazione",
+            "setting": "Il tavolo esattamente al ritmo dell'asta da 80 cm, a partire dalla quiete; contato finché l'oscillazione raggiunge 1 − 1/e di quella stazionaria.",
+            "reads": "Dalla quiete il moto è l'oscillazione stazionaria più una che si smorza con e^(−ζωt); approssimativamente cresce come 1 − e^(−ζωt), quindi raggiunge 1 − 1/e dopo circa 1/(2πζ) = 15,9 oscillazioni.",
+            "why": "Verifica come il ciclo dei passi temporali unisce smorzamento e avvio: calcolato esattamente, 15,842 oscillazioni, 7,57 s a 2,09 Hz. La regola semplice sta lo 0,5 % sopra, perché l'avvio stesso ha termini dell'ordine di ζ.",
+            "step": "La fonte dà la soluzione come oscillazione stazionaria più una che si smorza, con ω₁ = ω√(1 − ζ²) e il tasso ζω; le sue due costanti sono scelte qui in modo che posizione e velocità partano da zero."
+          }
+        }
+      },
+      "symbols": {
+        "rod_beta": "prima radice di cosh x·cos x = −1",
+        "rod_L": "lunghezza dell'asta",
+        "rod_EI": "rigidezza flessionale dell'asta, E·πd⁴/64",
+        "rod_mu": "massa dell'asta per metro",
+        "rod_load": "peso rispetto alla rigidezza, μgL³/(EI)",
+        "rod_qc": "carico al quale l'asta si inflette, 7,837",
+        "rod_B": "primo zero della funzione di Bessel J₋₁/₃, 1,86635",
+        "rod_hc": "lunghezza oltre la quale l'asta si inflette sotto il proprio peso",
+        "rod_rho": "densità dell'acciaio, 7850",
+        "rod_A": "sezione dell'asta",
+        "rod_w": "ampiezza della punta rispetto al tavolo",
+        "rod_Gamma": "fattore di partecipazione della prima oscillazione, 1,566",
+        "rod_Omega": "pulsazione del tavolo",
+        "rod_Y": "corsa del tavolo per lato, 1 mm",
+        "rod_omega": "pulsazione dell'asta",
+        "rod_zeta": "rapporto di smorzamento, 0,01",
+        "rod_phi": "forma della prima oscillazione, 1 in punta",
+        "rod_xi": "posizione lungo l'asta, x/L",
+        "rod_tip": "spostamento della punta",
+        "rod_X": "ampiezza stazionaria al passo",
+        "rod_omega1": "pulsazione dell'oscillazione che si smorza"
+      }
+    }
+  }
+}

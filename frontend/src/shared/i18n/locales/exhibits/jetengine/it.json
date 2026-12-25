@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "jetengine": {
+      "at": {
+        "engine": "Davanti a Lei è appeso un motore, tagliato per il lungo. L’aria entra a sinistra ed esce a destra. Una parte attraversa il nucleo caldo, dove brucia il carburante. Il resto, molto più grande, è soffiato attorno al nucleo dalla ventola, la ruota a pale davanti.",
+        "play": "Tolga la ventola e la rimetta, sempre con lo stesso carburante. Lasci l’aereo fermo, poi lo faccia volare. Quando spinge di più il motore?"
+      },
+      "view_scene": "Un motore tagliato: l’aria entra a sinistra ed esce più veloce a destra, la spinta va a sinistra",
+      "view_power": "Una barra: quale parte della potenza spinge l’aereo e quale resta nell’aria",
+      "view_thrust": "La spinta secondo la velocità di volo, per tre rapporti di diluizione",
+      "view_fuel": "Il carburante per spinta secondo il rapporto di diluizione: la linea del modello e 21 motori",
+      "scene": {
+        "in": "entra: {{speed}} m/s",
+        "out": "esce: {{speed}} m/s",
+        "push": "Spinta: {{push}} kN"
+      },
+      "power": {
+        "all": "Potenza data all’aria: {{mw}} MW",
+        "push": "spinge l’aereo: {{mw}} MW",
+        "wake": "resta indietro come vento: {{mw}} MW",
+        "caption": "Ad aereo fermo la spinta preme ma non muove nulla: tutta la potenza va nel vento dietro."
+      },
+      "thrust": {
+        "up": "Spinta in kN",
+        "along": "Velocità di volo in km/h",
+        "fan": "diluizione {{ratio}} : 1",
+        "bare": "senza ventola",
+        "caption": "Sempre 1,04 kg di carburante al secondo. La ventola aiuta di più quando l’aereo è lento: al decollo."
+      },
+      "fuel": {
+        "up": "Carburante per spinta al decollo, g/(kN·s)",
+        "along": "Rapporto di diluizione",
+        "model": "modello",
+        "page": "motore di questa pagina (adattato)",
+        "others": "altri 20 motori",
+        "caption": "La linea è adattata a un solo motore e coglie gli altri 20 entro l’11 %. Dati dall’elenco dei motori del libro «Civil Jet Aircraft Design»."
+      },
+      "play": {
+        "title": "Gettare aria all’indietro",
+        "hint": "Il carburante resta uguale finché non tocca il suo cursore. Cambi la ventola e confronti la spinta, a terra e in crociera.",
+        "caption": "I punti sono aria, cento volte più lenta che nella realtà; come cresce la sua velocità all’interno è semplificato. Vista dal motore, entra alla velocità di volo.",
+        "ground": "A terra",
+        "cruise": "Crociera",
+        "fans": {
+          "bare": "senza ventola",
+          "page": "ventola, 6 : 1",
+          "wide": "ventola grande, 11 : 1"
+        },
+        "bypass": "Rapporto di diluizione",
+        "bypass_hint": "Quante volte più aria passa attorno al nucleo che attraverso. Il segno: 6, il motore dei primi Airbus A320.",
+        "speed": "Velocità di volo",
+        "speed_hint": "A questa velocità l’aria va incontro al motore. Il segno: 854 km/h, Mach 0,8 a 10,7 km di quota.",
+        "fuel": "Carburante",
+        "fuel_hint": "Quanto cherosene brucia nel nucleo. Il segno: 1,04 kg al secondo, piena spinta al decollo.",
+        "push_tile": "Spinta",
+        "air_tile": "Aria attraverso il motore",
+        "gain_tile": "Esce più veloce di",
+        "share_tile": "Quota che spinge l’aereo",
+        "sfc_tile": "Carburante per spinta",
+        "bare_tile": "Spinta senza ventola",
+        "status": {
+          "ground_fan": "Ogni secondo il motore getta all’indietro {{air}} kg d’aria, da ferma a {{out}} m/s: {{push}} kN di spinta. Senza ventola lo stesso carburante darebbe nel modello {{bare}} kN.",
+          "ground_bare": "Senza ventola il motore getta all’indietro solo {{air}} kg d’aria al secondo, ma a {{out}} m/s. Ne risultano {{push}} kN di spinta.",
+          "flight_fan": "Ogni secondo {{air}} kg d’aria entrano a {{in}} m/s ed escono a {{out}} m/s: {{push}} kN di spinta. Spinge l’aereo il {{share}} % della potenza.",
+          "flight_bare": "Senza ventola: {{air}} kg d’aria al secondo, entra a {{in}} m/s, esce a {{out}} m/s. Ne risultano {{push}} kN di spinta, e solo il {{share}} % della potenza spinge l’aereo."
+        }
+      },
+      "model": {
+        "intro": "Per spingersi in avanti bisogna spingere qualcos’altro all’indietro. Il motore usa l’aria che lo attraversa. La preme all’indietro, e l’aria preme altrettanto forte in avanti, sulle pale e sulle pareti interne. Il getto non si appoggia all’aria dietro l’aereo.",
+        "push": "La spinta è l’aria che passa ogni secondo per la velocità che guadagna. A terra sono 386 kg, da 0 a 288 m/s: 111 kN, quanto il peso di 11,3 tonnellate.",
+        "power": "L’aria più veloce costa potenza, che cresce col quadrato della velocità. Qui un chilogrammo di cherosene dà all’aria 15,4 MJ di energia di moto, il 36 % del suo calore. Con 1,04 kg al secondo sono 16,0 MW.",
+        "bypass": "Attraverso il nucleo passano sempre 55 kg d’aria al secondo. La ventola ne soffia B volte tanto all’esterno; B si chiama rapporto di diluizione e qui vale 6. Nel modello tutta l’aria esce alla stessa velocità.",
+        "speed": "Più l’aereo è veloce, più l’aria arriva già veloce, e meno velocità guadagna. Di 111 kN, a 854 km/h nel modello ne restano 52, con lo stesso carburante. Se uscisse veloce come entra, la spinta sarebbe nulla.",
+        "rocket": "Un razzo può volare anche senz’aria, perché porta con sé tutto ciò che getta all’indietro. Qui è acqua:"
+      },
+      "computed": {
+        "out": "All’energia di moto dell’aria in arrivo si aggiunge la potenza del carburante. Ne segue la velocità con cui l’aria esce, e da questa la spinta. Sono formule chiuse; la pagina le ricalcola a ogni modifica.",
+        "share": "Solo una parte della potenza spinge l’aereo, il resto rimane indietro come vento. A 854 km/h nel modello spinge il 78 % con la ventola e il 46 % senza. Questa quota si chiama rendimento propulsivo.",
+        "sources": "Si calcola con il CFM56-5A1 dei primi Airbus A320. Un solo numero è adattato, l’energia di moto per chilogrammo di carburante, a questo motore da fermo. Al decollo il modello coglie il carburante di altri 20 motori entro l’11 %. Altri due, l’RB211-524H e l’RB211-535E4, sono tralasciati: per il decollo la lista sembra dare quasi il loro valore di crociera, e il modello starebbe il 33 e il 38 % sotto. In crociera calcola il 17 % di troppo.",
+        "left_out": "Manca soprattutto la quota: lassù l’aria è più rada, ne passa meno e il motore richiede meno carburante. La corsa comprime già l’aria davanti, ed è fredda; entrambe le cose aiutano il nucleo. Mancano anche le perdite nella ventola e la massa del carburante nel getto, al massimo il 2,2 % dell’aria."
+      },
+      "sweet": {
+        "trick": "Un aereo a reazione spinge contro l’aria che esso stesso getta all’indietro. Per la spinta conta la massa per la velocità, ma si paga la massa per la velocità al quadrato. Perciò è più parco accelerare un poco molta aria che accelerare moltissimo poca aria.",
+        "slow": "Lo stesso in una riga: più lentamente esce l’aria, più spinta dà la stessa potenza.",
+        "numbers": "Nel modello, da fermo, lo stesso carburante muove con la ventola sette volte più aria. Esce a 288 invece che a 761 m/s, e la spinta è 2,6 volte maggiore: 111 invece di 42 kN. A 854 km/h è ancora 1,7 volte maggiore.",
+        "limit": "Perché allora non ancora più grande? Con 11 : 1 invece di 6 : 1 la spinta nel modello cresce del 31 % a terra, ma solo del 9 % a 854 km/h. E una ventola grande pesa e frena essa stessa nell’aria, cosa che la pagina non calcola.",
+        "rotor": "Per l’elicottero vale lo stesso: il suo grande rotore spinge lentamente molta aria verso il basso."
+      },
+      "symbols": {
+        "T": "spinta",
+        "air": "tutta l’aria attraverso il motore, ogni secondo",
+        "in": "velocità dell’aria in arrivo, pari a quella di volo",
+        "out": "velocità dell’aria dietro il motore, vista da esso",
+        "P": "potenza data all’aria",
+        "fuel": "carburante al secondo",
+        "core": "aria attraverso il nucleo, 55 kg/s",
+        "B": "rapporto di diluizione: aria all’esterno per ogni parte nel nucleo",
+        "eta": "rendimento propulsivo: quota della potenza che spinge l’aereo",
+        "e": "energia di moto dell’aria per chilogrammo di carburante, 15,4 MJ/kg"
+      }
+    },
+    "checks": {
+      "cases": {
+        "jetengine": {
+          "small_fan": {
+            "title": "Ventola piccola: 14,7 g per kN e secondo",
+            "setting": "Rapporto di diluizione 1,77, a terra, pieno carburante.",
+            "reads": "L’elenco dei motori: il JT8D-219 di Pratt & Whitney al decollo consuma 0,519 libbre di carburante all’ora per libbra di spinta, cioè 14,70 g/(kN·s).",
+            "why": "Verifica quanto costa una ventola più piccola, su un motore a cui nulla è adattato: 14,86. È ammesso il 5 %. Il modello non è così vicino a tutti: altri motori della lista se ne scostano fino all’11 %."
+          },
+          "middle_fan": {
+            "title": "Ventola media: 12,7 g per kN e secondo",
+            "setting": "Rapporto di diluizione 3,07, a terra, pieno carburante.",
+            "reads": "Lo stesso elenco: per il Tay 651 di Rolls-Royce sono 0,450 libbre all’ora per libbra di spinta, 12,75 g/(kN·s).",
+            "why": "Verifica un punto fra gli altri due: 12,26, il 4 % in meno. È ammesso il 5 %; altri motori della lista si scostano fino all’11 %."
+          },
+          "cruise": {
+            "title": "In crociera: 16,9 g per kN e secondo",
+            "setting": "Rapporto di diluizione 6, 854 km/h, pieno carburante.",
+            "reads": "Lo stesso elenco, il motore di questa pagina: a Mach 0,80 e 35 000 piedi 0,596 libbre all’ora per libbra di spinta, 16,88 g/(kN·s).",
+            "why": "Mostra dove il modello è troppo semplice: 19,82, il 17 % di troppo. In quota l’aria è fredda e già compressa dalla corsa, e il nucleo ricava di più dal carburante. È ammesso il 20 %."
+          },
+          "efficiency": {
+            "title": "Il 78 % della potenza spinge",
+            "setting": "Rapporto di diluizione 6, 854 km/h, pieno carburante.",
+            "reads": "Wikipedia, «Propulsive efficiency»: per i motori che aspirano aria il rendimento propulsivo è 2/(1 + v₉/v₀), con la velocità v₉ del getto e quella di volo v₀.",
+            "why": "Verifica la ripartizione della potenza: la pagina divide spinta per velocità per la potenza e trova lo stesso 0,78."
+          },
+          "no_fan": {
+            "title": "Senza ventola: 42,0 kN",
+            "setting": "Senza ventola, a terra, pieno carburante.",
+            "reads": "NASA Glenn: la spinta dipende dalla quantità d’aria e dalla differenza delle sue velocità. E l’elenco dei motori: 25 000 libbre di spinta con un rapporto di diluizione di 6.",
+            "why": "Verifica che cosa dà la ventola da fermo: √7 volte la spinta dallo stesso carburante.",
+            "step": "Da fermo la potenza è ½·ṁ·v² e la spinta ṁ·v, quindi la spinta al quadrato è 2·P·ṁ. Un settimo dell’aria a pari potenza divide la spinta per √7: 111,2 kN diviso 2,646."
+          },
+          "wake": {
+            "title": "3,56 MW restano indietro come vento",
+            "setting": "Rapporto di diluizione 6, 854 km/h, pieno carburante.",
+            "reads": "Wikipedia, «Propulsive efficiency»: ogni propulsione di questo tipo lascia dietro di sé un getto, la cui energia è la potenza del motore meno quella che spinge in avanti.",
+            "why": "Verifica che nessuna potenza vada persa: la pagina calcola il vento dalla velocità dell’aria rispetto al suolo e trova gli stessi 3,56 MW.",
+            "step": "La potenza è 16,00 MW, come da fermo. La spinta, 52,4 kN, per 237,2 m/s fa 12,44 MW. Il resto rimane nell’aria."
+          }
+        }
+      },
+      "symbols": {
+        "jetengine_T": "spinta",
+        "jetengine_air": "tutta l’aria attraverso il motore, ogni secondo",
+        "jetengine_in": "velocità dell’aria in arrivo, pari a quella di volo",
+        "jetengine_out": "velocità dell’aria dietro il motore, vista da esso",
+        "jetengine_P": "potenza data all’aria",
+        "jetengine_fuel": "carburante al secondo",
+        "jetengine_core": "aria attraverso il nucleo, 55 kg/s",
+        "jetengine_B": "rapporto di diluizione: aria all’esterno per ogni parte nel nucleo",
+        "jetengine_eta": "rendimento propulsivo: quota della potenza che spinge l’aereo",
+        "jetengine_T0": "spinta senza ventola"
+      }
+    }
+  }
+}

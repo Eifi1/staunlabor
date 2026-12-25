@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "shipgyro": {
+      "at": {
+        "yacht": "Uno yacht è all’ancora. Le onde arrivano di lato e sono alte appena fino al ginocchio, ma arrivano proprio al ritmo con cui lo yacht rolla da solo. Perciò rolla forte. Sottocoperta gira una pesante ruota d’acciaio, molte volte al secondo.",
+        "lock": "All’inizio un freno tiene fermo il telaio della ruota. La ruota gira e non serve a niente. Allenti il freno: la ruota può inclinarsi verso prua e verso poppa, e il rollio diventa piccolo.",
+        "real": "Apparecchi così si comprano per gli yacht. Già il transatlantico Conte di Savoia, che navigò per la prima volta nel 1932, aveva tre grandi giroscopi contro il rollio. Il nostro yacht è inventato; la ruota ha i valori di un apparecchio in vendita."
+      },
+      "view_scene": "A sinistra lo yacht visto da poppa sulle onde, inclinato, accanto a una linea verticale. A destra la sua ruota vista di lato nel telaio, con un arresto per parte",
+      "view_trace": "Due curve degli ultimi 40 secondi: sopra il rollio dello yacht, sotto l’inclinazione della ruota con i suoi arresti",
+      "view_trick": "Due ruote con una freccia lungo l’asse. In quella dritta niente della freccia sta lungo lo yacht, in quella inclinata più della metà",
+      "scene": {
+        "behind": "lo yacht da poppa",
+        "side": "la ruota, prua a destra",
+        "roll": "rollio: {{deg}}°",
+        "tip": "inclinazione: {{deg}}°",
+        "locked": "frenata: non si inclina",
+        "free": "può inclinarsi"
+      },
+      "trace": {
+        "roll": "rollio dello yacht",
+        "tip": "inclinazione della ruota, arresti tratteggiati",
+        "axis_time": "secondi",
+        "caption": "Sopra lo yacht, sotto la sua ruota. Entrambi oscillano al ritmo delle onde."
+      },
+      "trick": {
+        "upright": "dritta",
+        "tipped": "inclinata di {{deg}}°",
+        "along": "per lungo: {{n}} kN·m·s",
+        "axis": "A destra c’è la prua. A colori: la parte lungo lo yacht",
+        "caption": "La freccia rappresenta il momento angolare della ruota: sta sull’asse e resta lunga uguale. Se la ruota si inclina, una parte sta lungo lo yacht."
+      },
+      "play": {
+        "title": "Lasci inclinare la ruota",
+        "hint": "Guardi prima come rolla lo yacht con la ruota bloccata. Poi la lasci inclinare. E infine: che cosa succede con onde più alte?",
+        "caption": "Yacht e onde sono nella stessa scala. La ruota è disegnata più grande e qui gira molto più piano che nella realtà; il tempo è reale. Appena liberata batte qualche volta contro gli arresti.",
+        "let_go": "Lasciar inclinare",
+        "lock": "Bloccare la ruota",
+        "height": "Altezza delle onde",
+        "height_hint": "Dal cavo alla cresta.",
+        "period": "Periodo delle onde",
+        "period_hint": "Il tempo da cresta a cresta. Lo yacht da solo va e torna in 3,85 s.",
+        "brake": "Freno del telaio",
+        "brake_hint": "Quanto il freno rallenta l’inclinarsi finché il telaio è libero. Non frena la rotazione della ruota.",
+        "spin": "Velocità della ruota",
+        "spin_hint": "L’apparecchio preso a modello fa al massimo 7600 giri al minuto.",
+        "rpm": "giri/min",
+        "locked_tile": "Rollio con la ruota bloccata",
+        "free_tile": "Rollio con la ruota libera",
+        "tip_tile": "Inclinazione della ruota libera",
+        "needed_tile": "Inclinazione che terrebbe lo yacht del tutto fermo",
+        "needed_none": "nessun angolo basta",
+        "most_tile": "Onda più alta che la ruota potrebbe compensare del tutto",
+        "wave_tile": "Momento dell’onda",
+        "rated_tile": "Momento della ruota a 150° al secondo",
+        "length_tile": "Lunghezza d’onda",
+        "status": {
+          "flat": "Senza onde lo yacht si ferma.",
+          "still": "La ruota è ferma e inclinarsi non serve: il rollio si assesta a {{deg}}° per lato.",
+          "locked": "Il telaio è frenato. La ruota gira, eppure il rollio si assesta a {{deg}}° per lato.",
+          "helps": "Con la ruota libera il rollio si assesta a {{deg}}° invece che a {{before}}°.",
+          "same": "La ruota libera qui non cambia quasi niente: il rollio si assesta a {{deg}}°.",
+          "worse": "La ruota libera qui peggiora le cose: il rollio si assesta a {{deg}}° invece che a {{before}}°.",
+          "tips": "La ruota si inclina fino a {{deg}}° verso prua e verso poppa.",
+          "stops": "La ruota batte contro gli arresti. Finché poggia su uno di essi, non aiuta."
+        }
+      },
+      "sweet": {
+        "trick": "Non basta che la ruota sia pesante e giri. Tiene fermo lo yacht solo se può anche cedere. Una ruota che gira risponde ad angolo retto: se lo yacht si inclina di lato, l’asse si inclina verso prua o verso poppa.",
+        "back": "Questo inclinarsi fa ruotare di nuovo l’asse, e di nuovo la ruota risponde ad angolo retto. Questa volta spinge contro il rollio. Più in fretta si inclina, più forte spinge. Se si blocca il telaio, tutto questo sparisce e lo yacht rolla come senza ruota.",
+        "numbers": "Con i valori dell’inizio lo yacht rolla di 15,6° per lato con la ruota bloccata e di 2,1° con la ruota libera. Per questo la ruota si inclina di 28° verso prua e verso poppa. Per tenere lo yacht del tutto fermo dovrebbe inclinarsi di 34°. Allora assorbirebbe esattamente la spinta di ogni mezza onda, 15,7 kN·m·s.",
+        "limit": "La ruota non può inclinarsi oltre 60°, perché lì ci sono gli arresti. A questo ritmo ciò basta per onde di 31 cm al massimo. Con 40 cm lo yacht torna a rollare di più, 5,3°, ma con la ruota bloccata sarebbero 31°."
+      },
+      "model": {
+        "intro": "Un’onda di lato inclina l’acqua, e lo yacht tende a mettersi perpendicolare all’acqua. Ne nasce un momento che cambia lato al ritmo delle onde.",
+        "wave": "Il momento massimo dell’onda è quello con cui lo yacht si raddrizzerebbe da un’inclinazione β, e β è la pendenza massima dell’onda. In acqua profonda la lunghezza d’onda λ dipende solo dal periodo.",
+        "wave_numbers": "Onde di 20 cm con un periodo di 3,85 s sono lunghe 23 m e ripide al massimo 1,6°. Girano lo yacht con un momento fino a 12,8 kN·m. Poiché colgono il ritmo proprio dello yacht, il rollio diventa dieci volte la pendenza: 15,6°.",
+        "hold_intro": "Quanto può opporre la ruota? Se il suo asse si inclina dell’angolo α, la parte K·sin α del suo momento angolare K sta lungo lo yacht. Quando questa parte cambia, un momento agisce sul rollio.",
+        "hold": "Di tanto dovrebbe inclinarsi la ruota perché lo yacht stesse del tutto fermo: la parte lungo lo yacht assorbe allora tutto ciò che l’onda vi porta. Più a lungo l’onda gira in un verso, più è.",
+        "hold_numbers": "A piena velocità la ruota ha 14 kN·m·s. Inclinata di 34°, ne ha 7,8 kN·m·s lungo lo yacht. Da 34° verso poppa a 34° verso prua questa parte cambia di 15,7 kN·m·s, quanto la spinta di mezza onda. A metà velocità la ruota compensa solo onde alte la metà.",
+        "brake": "È il freno a decidere quanto bene funziona. Allentato (100 N·m·s) lascia solo 0,35° di rollio nelle onde dell’inizio, e la ruota si inclina di 33°. Stretto (5000 N·m·s) restano 6,7° e la ruota si inclina solo di 19°. Del tutto stretto vuol dire: niente inclinazione, niente aiuto.",
+        "energy": "Dove va il rollio? Nel freno. Con i valori dell’inizio assorbe l’86 % dell’energia che le onde danno allo yacht, e si scalda. Il resto lo prende l’acqua.",
+        "stops": "Neanche troppo allentato va bene. In onde di 30 cm e 5 s lo yacht rolla di 3,3° con la ruota bloccata. Se la si libera in pieno rollio con il freno a 100 N·m·s, la ruota di questo modello batte di continuo contro gli arresti, e il rollio cresce fino a 7,4°. Con 1000 N·m·s restano 2,1°. Per questo gli apparecchi veri regolano il freno a ogni oscillazione.",
+        "ship": "Perché una nave si raddrizza lo mostra",
+        "gyroscope": "Come una ruota che gira cede di lato invece di cadere si vede in",
+        "damper": "Un grattacielo si calma in un altro modo, con una sfera pesante:"
+      },
+      "computed": {
+        "pair": "Sopra, il rollio φ dello yacht: inerzia, smorzamento nell’acqua, raddrizzamento, e contro di essi l’onda e la ruota. Sotto, l’inclinazione α della ruota, mossa dal rollio. Il momento con cui la ruota agisce sul rollio cresce con la rapidità dell’inclinarsi e diminuisce quanto più la ruota è già inclinata.",
+        "source": "Le due equazioni stanno così in un lavoro sui giroscopi delle piccole navi (Sathit e altri, 2021). Lì l’onda ha altre due parti, più piccole, e i coefficienti cambiano con l’inclinazione. Qui sono fissi.",
+        "locked": "Con la ruota bloccata resta solo la prima equazione, e il rollio si calcola direttamente. Se l’onda coglie il ritmo proprio dello yacht, la prima parentesi è zero e solo lo smorzamento limita il rollio.",
+        "steps": "Con la ruota libera la pagina calcola a passi di 5 ms con il metodo di Runge-Kutta. I valori «con la ruota libera» valgono per le ultime tre onde di 100 s, dopo che la ruota è stata liberata in pieno rollio. All’arresto il telaio resta fermo finché la ruota non lo respinge.",
+        "assumed": "Dal costruttore dell’apparecchio preso a modello (Seakeeper 14) vengono il momento angolare, la velocità, i 797 kg dell’intero apparecchio e gli arresti a 60°. Sono ipotesi lo yacht (40 t, altezza metacentrica di 1,2 m, raggio d’inerzia di 2,1 m, 5 % dello smorzamento critico) e l’inerzia, il richiamo e il freno del telaio. Le cifre di questa pagina valgono per questo modello. Non dicono quanto stia fermo uno yacht vero.",
+        "left_out": "Sono tralasciati la regolazione del freno, le onde di altezze e lunghezze diverse insieme, il momento della ruota su beccheggio e imbardata e il raddrizzamento più debole alle grandi inclinazioni. Subito dopo essere stata liberata, la ruota qui si inclina più in fretta di quanto permetterebbe un apparecchio vero."
+      },
+      "symbols": {
+        "tau0": "momento massimo dell’onda sullo yacht",
+        "m": "massa dello yacht",
+        "g": "accelerazione di gravità",
+        "GM": "altezza metacentrica: con quanta forza lo yacht si raddrizza",
+        "beta": "pendenza massima dell’onda",
+        "H": "altezza dell’onda",
+        "lambda": "lunghezza d’onda",
+        "T": "periodo delle onde",
+        "K": "momento angolare della ruota",
+        "alpha0": "inclinazione massima della ruota",
+        "omega": "pulsazione dell’onda, 2π/T",
+        "phi": "inclinazione dello yacht",
+        "alpha": "inclinazione della ruota",
+        "I": "momento d’inerzia dello yacht con l’acqua che oscilla insieme",
+        "B": "smorzamento del rollio nell’acqua",
+        "C": "momento raddrizzante per radiante, m·g·GM",
+        "J": "momento d’inerzia di ruota e telaio attorno all’asse di inclinazione",
+        "b": "freno del telaio",
+        "c": "richiamo del telaio dovuto al suo peso",
+        "t": "tempo",
+        "phi0": "inclinazione massima con la ruota bloccata"
+      }
+    },
+    "checks": {
+      "cases": {
+        "shipgyro": {
+          "own_roll": {
+            "title": "Lo yacht va e torna in 3,85 s",
+            "setting": "Lo yacht della pagina: altezza metacentrica di 1,2 m, raggio d’inerzia di 2,1 m con l’acqua.",
+            "reads": "La formula del periodo di rollio di una nave.",
+            "why": "Verifica il ritmo proprio dello yacht, che le onde colgono all’inizio."
+          },
+          "no_wheel": {
+            "title": "Senza ruota che gira: 15,57°",
+            "setting": "Onde di 20 cm e 3,85 s; la ruota è ferma.",
+            "reads": "La funzione di trasferimento dal momento dell’onda al rollio, senza giroscopio.",
+            "why": "Verifica con la formula chiusa il rollio che la pagina calcola passo per passo."
+          },
+          "small_roll": {
+            "title": "Onde minuscole: restano 0,100°",
+            "setting": "Onde di 1 cm e 3,85 s, piena velocità, freno a 1000 N·m·s.",
+            "reads": "La funzione di trasferimento dal momento dell’onda al rollio, con giroscopio.",
+            "why": "Verifica yacht e ruota insieme. La formula vale per angoli piccoli, da cui l’onda minuscola. Senza ruota sarebbero 0,78°."
+          },
+          "small_tip": {
+            "title": "Onde minuscole: la ruota si inclina di 0,942°",
+            "setting": "Onde di 1 cm e 5 s, piena velocità, freno a 1000 N·m·s.",
+            "reads": "La funzione di trasferimento dal momento dell’onda all’inclinazione della ruota.",
+            "why": "Verifica l’inclinazione, e a un ritmo diverso da quello dello yacht."
+          },
+          "torque": {
+            "title": "Circa 37 kN·m a 150° al secondo",
+            "setting": "Piena velocità, la ruota dritta.",
+            "reads": "Un apparecchio più piccolo dello stesso costruttore ha 4500 N·m·s e un momento di 11 780 N·m.",
+            "why": "Verifica come il momento risulta dal momento angolare e dalla rapidità dell’inclinarsi. La pagina prende 150° al secondo tondi.",
+            "step": "Il momento diviso per il momento angolare dà la rapidità dell’inclinarsi: 11 780/4500 = 2,618 al secondo, cioè 150°. Per 14 000 N·m·s fa 36 649 N·m."
+          },
+          "part_speed": {
+            "title": "Tre quarti della velocità: 10 500 N·m·s",
+            "setting": "La ruota fa 5700 giri al minuto.",
+            "reads": "Il costruttore indica 14 000 N·m·s a 7600 giri e fa lavorare l’apparecchio da 5700.",
+            "why": "Verifica come il momento angolare cresce con la velocità.",
+            "step": "Il momento angolare cresce in proporzione alla velocità: 14 000 · 5700/7600 = 10 500."
+          }
+        }
+      },
+      "symbols": {
+        "shipgyro_tau0": "momento massimo dell’onda",
+        "shipgyro_omega": "pulsazione dell’onda",
+        "shipgyro_I": "momento d’inerzia dello yacht con l’acqua",
+        "shipgyro_B": "smorzamento del rollio",
+        "shipgyro_C": "momento raddrizzante per radiante",
+        "shipgyro_K": "momento angolare della ruota",
+        "shipgyro_J": "momento d’inerzia attorno all’asse di inclinazione",
+        "shipgyro_b": "freno del telaio",
+        "shipgyro_c": "richiamo del telaio",
+        "shipgyro_T": "periodo di rollio dello yacht",
+        "shipgyro_k": "raggio d’inerzia con l’acqua che oscilla insieme",
+        "shipgyro_g": "accelerazione di gravità",
+        "shipgyro_GM": "altezza metacentrica",
+        "shipgyro_phi0": "inclinazione massima dello yacht",
+        "shipgyro_alpha0": "inclinazione massima della ruota",
+        "shipgyro_tau": "momento della ruota",
+        "shipgyro_tau_small": "momento dell’apparecchio più piccolo",
+        "shipgyro_K_small": "momento angolare dell’apparecchio più piccolo",
+        "shipgyro_K1": "momento angolare a piena velocità",
+        "shipgyro_n": "velocità di rotazione",
+        "shipgyro_n1": "piena velocità"
+      }
+    }
+  }
+}

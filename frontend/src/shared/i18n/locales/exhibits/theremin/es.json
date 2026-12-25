@@ -1,0 +1,141 @@
+{
+  "experiments": {
+    "theremin": {
+      "notes": "do,do♯,re,re♯,mi,fa,fa♯,sol,sol♯,la,la♯,si",
+      "at": {
+        "antenna": "Delante de usted hay una caja con una varilla metálica vertical, la antena. Acerque la mano sin tocarla: el altavoz da un tono, un gruñido grave con la mano lejos, un silbido agudo con la mano cerca.",
+        "question": "Dentro de la caja nada se mueve. Dos circuitos oscilantes oscilan allí unas 284 000 veces por segundo, y su mano cambia un poco uno de ellos. ¿Cómo se convierte eso en un tono que se oye?"
+      },
+      "view_side": "El theremín de lado, a escala: la caja, la antena que sale de ella, la mano a {{cm}} cm de la antena",
+      "play": {
+        "title": "Tocar el theremín",
+        "hint": "Arrastre la mano hacia la antena o alejándola, o ajuste su distancia abajo. Su mano hace más lento el oscilador variable: ¿sube el tono o baja?",
+        "caption": "De lado y a escala: la caja con los dos osciladores, la antena que sale de ella, la mano como una bola en el antebrazo, en trazos el campo entre mano y antena. En la regla, el lado de la mano más cercano; encima, dónde suenan los la: las octavas se apiñan hacia la antena.",
+        "antenna": "Antena",
+        "distance": "Distancia de la mano a la antena",
+        "distance_hint": "De la antena al lado más cercano de la mano, de 5 mm a 80 cm, en una escala logarítmica: los últimos centímetros cambian más el tono.",
+        "sound_hint": "Toca el tono como un seno puro, siguiendo a la mano, de {{low}} a {{high}} Hz. El tono de un theremín real tiene armónicos.",
+        "volume": "Volumen",
+        "hand": "Capacidad de la mano",
+        "fixed": "Oscilador fijo",
+        "variable": "Oscilador variable",
+        "tone": "Tono",
+        "status": "{{hz}} Hz: {{note}}, {{cents}} cents",
+        "verdict": "Más agudo. Su mano hace más lento el oscilador variable, como mucho un 1,4 %; el fijo mantiene su ritmo. Lo que usted oye es la diferencia de los dos: cuanto más lento el variable, mayor la diferencia y más agudo el tono.",
+        "fall": "Oscilador variable, más lento en"
+      },
+      "chart": {
+        "tone": "Tono",
+        "distance": "Distancia de la mano",
+        "here": "Mano",
+        "caption": "El tono frente a la distancia de la mano a la antena, el tono en un eje logarítmico. Lejos cambia despacio, cerca de la antena con fuerza: la octava de la2 a la3 ocupa 39 cm del recorrido de la mano, la de la5 a la6 menos de 5."
+      },
+      "change": {
+        "title": "Cambiar el instrumento",
+        "hint": "La bobina y el condensador de ambos circuitos oscilantes, la capacidad propia de la antena y el tamaño de la mano.",
+        "coil": "Bobina",
+        "coil_hint": "La bobina de ambos circuitos. La página toma 1,35 mH; menos sube ambos osciladores y el tono.",
+        "tank": "Condensador",
+        "tank_hint": "El condensador propio de cada circuito, 220 pF en la página. Cuanto más pequeño, más cuentan los pocos picofaradios de la mano: la mitad de grande toca más del doble de agudo.",
+        "antenna": "Capacidad propia de la antena",
+        "antenna_hint": "Respecto a tierra, sin mano cerca: de 10 a 15 pF en un theremín construido para tocar (marcado), 12 en la página.",
+        "hand": "Mano como bola: diámetro",
+        "hand_hint": "10 cm en la página, un puño. Una mano más grande añade más capacidad a la misma distancia.",
+        "fixed": "Oscilador fijo",
+        "far": "Tono a 80 cm",
+        "near": "Tono a 5 mm",
+        "octaves": "Octavas entre ambos"
+      },
+      "model": {
+        "oscillators": "Dentro de la caja oscilan dos circuitos, cada uno una bobina y un condensador. Uno es fijo. Del otro cuelga también la antena y con ella la mano: su cuerpo está unido a tierra, así que su mano es la placa a tierra de un pequeño condensador cuya otra placa es la antena. Cuanto más cerca la mano, más capacidad añade y más despacio oscila ese circuito.",
+        "lc": "Cada circuito oscila a esta frecuencia. En la página ambos tienen una bobina de 1,35 mH y 232 pF propios, 220 pF en el condensador y 12 pF en la antena: el fijo oscila a 284,4 kHz, el variable, con la mano cerca, algo más despacio.",
+        "mixer": "Ambos quedan muy por encima de lo audible. Un mezclador multiplica las dos oscilaciones, y el producto de dos ondas es la suma de otras dos: una en la diferencia de las frecuencias, otra en su suma. Un filtro deja pasar al altavoz solo la diferencia.",
+        "product": "El producto en el mezclador: media onda en la diferencia de las dos frecuencias, media onda en su suma.",
+        "tone": "El tono que usted oye: la diferencia. Con la mano lejos los dos osciladores coinciden y no suena nada; con la mano cerca el variable se queda atrás. Para una capacidad pequeña el tono crece casi en proporción a ella: como mucho un 2,1 % por encima de la diferencia exacta, con la mano a 5 mm.",
+        "hand": "¿Cuánta capacidad añade la mano? La página toma la mano como una bola de 10 cm de diámetro, un puño, y la antena, vista desde una mano tan pequeña y tan cerca, como un conductor plano, una pared. Para una bola delante de una pared, Maxwell halló la capacidad como una suma de imágenes: la carga de la bola reflejada en la pared, esa imagen reflejada de vuelta en la bola, y así sucesivamente.",
+        "series": "Lo que añade la mano: la suma de Maxwell sin su primer término, la capacidad de la bola sola, que tiene incluso lejos de todo. 0,17 pF a 80 cm, 0,43 pF a 30 cm, 1,12 pF a 10 cm, 4,81 pF a 1 cm, 6,43 pF a 5 mm: menos de un picofaradio desde 12 cm.",
+        "far": "Lejos solo cuenta la primera imagen: el doble de lejos del centro de la mano, la mitad de capacidad, y el tono una octava más grave. A 80 cm esto queda un 3 % por debajo de la suma entera.",
+        "numbers": "Así la mano toca 103,3 Hz a 80 cm, el do central a 30 cm (262,0 Hz), 683 Hz a 10 cm, 2,9 kHz a 1 cm y 3,86 kHz a 5 mm: 5,2 octavas. Los la quedan a 75, 36, 17, 7 y 2,6 cm de la antena (la2 a la6): cuanto más cerca, más juntos. Un theremín construido para tocar abarca unas cinco octavas en unos dos pies, según su fabricante."
+      },
+      "symbols": {
+        "f1": "frecuencia del oscilador fijo",
+        "f2": "frecuencia del oscilador variable",
+        "L": "inductancia de la bobina",
+        "C": "capacidad propia de cada circuito: condensador y antena",
+        "C_h": "capacidad que añade la mano",
+        "t": "tiempo",
+        "f": "frecuencia del tono",
+        "eps0": "permitividad del vacío, 8,854 · 10⁻¹² F/m",
+        "b": "radio de la mano, tomada como bola",
+        "s": "distancia de la mano a la antena, hasta su lado más cercano",
+        "u": "una medida de la distancia: cosh u es la distancia del centro de la mano en radios",
+        "n": "número de la imagen en la suma",
+        "q": "número del tono en semitonos, contados desde do0; la4 es 69",
+        "c": "cuánto dista de la nota más cercana"
+      },
+      "computed": {
+        "system": "La página no necesita un bucle temporal: frecuencias, capacidad y tono son fórmulas cerradas, calculadas en su navegador con las mismas fórmulas que en el motor de cálculo de la página. La suma de Maxwell se suma término a término hasta que un término ya no la cambia: unos 80 términos con la mano a 5 mm, menos más lejos. El tono se calcula en una forma que no resta dos números de 284 kHz, lo que costaría cifras.",
+        "note": "El nombre de un tono: q cuenta los semitonos desde do0, siendo la4 con 440 Hz el 69. El entero más cercano da la nota, el resto en centésimas los cents. 262,0 Hz es do4 y 3 cents más alto.",
+        "sound": "El sonido: un seno a la frecuencia del tono, que se desliza cuando la mano se mueve. El altavoz lo toca de 20 a 4000 Hz; la mano de la página se queda dentro, un instrumento cambiado puede salir de ese margen y entonces calla.",
+        "left_out": "Se omite: la forma real de la antena, una varilla, que alcanza menos lejos que una pared, de modo que lejos el tono real baja más deprisa; el brazo y el cuerpo; la antena del volumen, así que la página toca con un solo volumen; la bobina que los instrumentos clásicos ponen entre antena y circuito para igualar el campo de tono, con la que bastan unas décimas de picofaradio de la mano; cómo los osciladores reales derivan y se arrastran entre sí; la forma de onda del tono y sus armónicos; el aire, cuya permitividad está un 0,06 % por encima de la del vacío."
+      },
+      "sweet": {
+        "trick": "El truco: una diferencia de dos números grandes. La mano cambia el oscilador variable como mucho un 1,4 %, 3,9 kHz de 284,4 kHz. Por sí solo nadie lo oiría. Pero restado del oscilador fijo, esos pocos kilohercios son todo lo que queda, y están en lo audible.",
+        "numbers": "Su mano hace más lento el oscilador variable, de 284,28 kHz a 80 cm a 280,53 kHz a 5 mm, y el tono sube, de 103 Hz a 3,86 kHz. Más lento allí significa más agudo aquí.",
+        "sources": "Mezclar dos frecuencias altas para oír su diferencia viene de la radio: Reginald Fessenden lo describió en 1908 como «pulsaciones de frecuencia audible». Leon Theremin construyó su instrumento sobre ello hacia 1920. La guía del fabricante de un theremín para tocar da sus osciladores a unos 285 y de 282 a 285 kHz y su antena de 10 a 15 pF; Physics Today cifra la capacidad de la mano en unos pocos picofaradios."
+      },
+      "trick": {
+        "fixed": "Oscilador fijo",
+        "variable": "Oscilador variable",
+        "frequency": "Frecuencia",
+        "caption": "Ambos osciladores frente a la distancia de la mano: el fijo se queda, el variable baja a medida que la mano se acerca. El espacio entre las dos líneas es el tono."
+      }
+    },
+    "checks": {
+      "cases": {
+        "theremin": {
+          "fixed": {
+            "title": "El oscilador fijo: 284,39 kHz",
+            "setting": "El instrumento de la página: una bobina de 1,35 mH, un condensador de 220 pF y una antena de 12 pF; la mano a 80 cm, que el oscilador fijo no nota.",
+            "reads": "La frecuencia de resonancia de un circuito LC es ω₀ = 1/√(LC), en hercios f₀ = 1/(2π√(LC)), L en henrios, C en faradios. La antena de un theremín tiene una capacidad fija respecto a tierra, típicamente de 10 a 15 picofaradios.",
+            "why": "Comprueba a mano la fórmula del oscilador: 1/(2π·√(1,35 mH · 232 pF)) = 284,39 kHz, cerca de los 285 kHz de un theremín construido para tocar."
+          },
+          "etherwave": {
+            "title": "Un theremín para tocar: 285 menos 282 kHz",
+            "setting": "La bobina puesta en 1,344 mH, para que el oscilador fijo oscile a 285 kHz como el de aquel instrumento; la mano a 9,4 mm de la antena.",
+            "reads": "Aquel instrumento tiene dos osciladores de alta frecuencia y un detector que extrae la frecuencia diferencia. El fijo funciona a unos 285 kHz, el variable entre unos 282 y 285 kHz; la diferencia va de cero a unos 3 kHz. El mezclador de un theremín produce la diferencia audible entre las frecuencias de ambos osciladores; mezclar dos ondas da una en su suma y otra en su diferencia.",
+            "why": "Comprueba el tono como diferencia: la mano añade 4,96 pF, el oscilador variable baja a 282 kHz, y el tono del motor de cálculo debe ser 285 − 282 = 3 kHz, aunque lo calcula sin restar uno del otro."
+          },
+          "hand": {
+            "title": "La mano a 10 cm: 1,119 pF",
+            "setting": "La mano de la página, una bola de 10 cm de diámetro, a 10 cm de la antena.",
+            "reads": "Una esfera de radio a delante de una pared, su centro a la distancia d, D = d/a: C = 4πεa Σ sinh(ln(D + √(D² − 1)))/sinh(n ln(D + √(D² − 1))). Una esfera sola: C = 4πεa. El cambio de capacidad que produce la mano es típicamente de solo unos pocos picofaradios.",
+            "why": "Comprueba la suma de Maxwell tal como la escribe la fuente, sumada aquí hasta 2000 términos con su propio logaritmo, frente a la del motor de cálculo, que toma el arcocoseno hiperbólico y se detiene donde un término ya no cuenta: 1,119 pF."
+          },
+          "far": {
+            "title": "Lejos: 0,169 pF a 80 cm",
+            "setting": "La mano de la página, a 80 cm de la antena, tan lejos como la página la deja ir.",
+            "reads": "Para dos esferas de igual radio la fuente escribe la misma suma y la desarrolla: 1 + 1/(2D) + 1/(4D²) + 1/(8D³) + 1/(8D⁴) + 3/(32D⁵) + O(1/D⁶).",
+            "why": "Comprueba la suma donde la mano está lejos: sin su primer término, el desarrollo da 0,169 pF, como la suma del motor de cálculo, salvo el término que omite.",
+            "step": "La suma para una esfera delante de una pared y la de dos esferas iguales son la misma función de D; la fuente la desarrolla para las dos esferas. Aplicada a la pared, con D = 17 a 80 cm, el primer término omitido, del orden de 1/D⁶, es una millonésima de lo que añade la mano."
+          }
+        }
+      },
+      "symbols": {
+        "theremin_f1": "frecuencia del oscilador fijo",
+        "theremin_f2": "frecuencia del oscilador variable",
+        "theremin_f": "frecuencia del tono, su diferencia",
+        "theremin_L": "inductancia de la bobina",
+        "theremin_C": "capacidad propia de cada circuito: condensador y antena",
+        "theremin_Ct": "condensador del circuito",
+        "theremin_Ca": "capacidad propia de la antena",
+        "theremin_Ch": "capacidad que añade la mano",
+        "theremin_eps0": "permitividad del vacío",
+        "theremin_a": "radio de la mano, tomada como bola",
+        "theremin_d": "distancia del centro de la mano a la antena",
+        "theremin_D": "esa distancia en radios, d/a",
+        "theremin_n": "número del término"
+      }
+    }
+  }
+}

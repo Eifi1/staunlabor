@@ -7,6 +7,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { sameBuild, settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/leonardo";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import { LeonardoComputed, LeonardoModel, LeonardoTrick } from "./leonardo-sections";
@@ -90,6 +91,7 @@ export function LeonardoPage() {
   return (
     <ExhibitFrame
       exhibit="leonardo"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.leonardo.at.bridge")}</p>

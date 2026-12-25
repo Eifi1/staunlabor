@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "scale": {
+      "at": {
+        "hang": "Eine Kette hängt an einem Halter über einer Waage, ihr unteres Ende berührt gerade die Waagschale. Die Waage zeigt null, denn der Halter trägt die ganze Kette.",
+        "fall": "Der Halter lässt los. Die Kette fällt in sich zusammen und häuft sich auf der Schale; die Anzeige steigt, bis das letzte Glied landet, und springt dann auf das Gewicht der Kette zurück.",
+        "question": "Lassen Sie die Kette fallen, wenn Sie wollen in Zeitlupe: Wie viel zeigt die Waage, gemessen an dem, was schon daliegt? Und fällt das obere Ende so schnell wie die Kugel, die mit ihm losgelassen wird?"
+      },
+      "view_scene": "Die Kette über der Waage mit ihrem Haufen, einer Kugel und der Anzeige, daneben die Anzeige über die Zeit",
+      "view_trick": "Die Anzeige, aufgeteilt in das Gewicht des Haufens und das Bremsen der ankommenden Glieder, über den Anteil der Kette auf der Schale",
+      "scene": {
+        "ball": "Kugel"
+      },
+      "chart": {
+        "axis_t": "Zeit (s)",
+        "axis_w": "Kettengewichte",
+        "reading": "Anzeige",
+        "three": "3 × Haufen",
+        "pile": "Haufen",
+        "beyond": "bis {{n}}-fach"
+      },
+      "trick": {
+        "axis_x": "Anteil der Kette auf der Schale",
+        "axis_w": "Kettengewichte",
+        "pile": "Gewicht des Haufens",
+        "push": "Bremsen",
+        "three": "3 × Haufen",
+        "caption": "Was die Waage zeigt, in Gewichten der ganzen Kette, über den Anteil der Kette, der schon auf der Schale liegt: unten das Gewicht des Haufens, darüber der Stoss, der die ankommenden Glieder anhält; punktiert dreimal der Haufen. Bei der idealen Kette ist der Stoss genau doppelt so gross wie der Haufen."
+      },
+      "play": {
+        "title": "Loslassen",
+        "hint": "Lassen Sie die Kette fallen, am besten in Zeitlupe. Jede Änderung hängt die Kette wieder auf.",
+        "length": "Länge der Kette",
+        "length_hint": "Vom Halter bis zur Waagschale. Eine längere Kette fällt länger, die Anzeige bleibt beim Dreifachen dessen, was daliegt. Die Marken: 1 m und die 1.898 m von Hamm und Géminard.",
+        "mass": "Masse der Kette",
+        "mass_hint": "Sie ändert die Gramm, nicht das Verhältnis: 100 g zeigen am Ende 300 g. Die Marken: 100 g und die 29.6 g von Hamm und Géminard.",
+        "chain": "Kette",
+        "ideal": "ideal",
+        "ball": "Kugelkette",
+        "caption": "Links die Kette am Halter über der Waagschale, ihr Haufen auf der Schale, eine Kugel, die mit dem oberen Ende losgelassen wird, und die Anzeige der Waage in Gramm. Rechts die Anzeige in Gewichten der ganzen Kette über die Zeit, gestrichelt der Haufen, punktiert dreimal der Haufen.",
+        "fall_tile": "Letztes Glied nach",
+        "early_tile": "Früher als die Kugel",
+        "end_tile": "Anzeige beim letzten Glied",
+        "weights_tile": "In Kettengewichten",
+        "speed_tile": "Tempo des letzten Glieds",
+        "half_tile": "Halb gelandet: Anzeige durch Haufen",
+        "rest_tile": "Danach",
+        "status": {
+          "ready": "Bereit: {{length}} m Kette mit {{mass}} g; ihr Fuss berührt die Waagschale, die Waage zeigt 0 g.",
+          "falling": "Auf der Schale liegen {{pile}} g, die Waage zeigt {{reading}} g: das {{ratio}}-Fache.",
+          "landed": "Das letzte Glied ist gelandet: Die Waage zeigte {{end}} g und steht jetzt bei {{rest}} g, dem Gewicht der Kette."
+        }
+      },
+      "model": {
+        "intro": "Zuerst die ideale Kette, wie sie im Lehrbuch steht: unendlich biegsam, nicht dehnbar, mit μ Kilogramm pro Meter. Dann eine wirkliche Kette, wie Hamm und Géminard (2010) sie gemessen haben.",
+        "free": "Der hängende Teil fällt frei: Ist sein oberes Ende x tief gefallen, hat die ganze hängende Kette das Tempo v, und x Kette liegt auf der Schale.",
+        "push": "In der Zeit Δt kommt ein Stück μ·v·Δt mit dem Tempo v an und bleibt liegen. Die Schale nimmt ihm seinen Impuls μ·v·Δt·v und muss dafür mit f = μ·v² drücken, zusätzlich zum Gewicht des Haufens.",
+        "three": "Zusammen zeigt die Waage W, das Gewicht des Haufens und den Stoss (Hamm und Géminard, Gleichungen 1 und 2). Weil v² = 2·g·x, ist der Stoss genau das Doppelte des Haufens und W das Dreifache, in jedem Augenblick. Das letzte Glied landet nach T mit W = 3·M·g; dann springt die Anzeige auf M·g.",
+        "three_numbers": "Für die Kette dieser Seite, 1 m und 100 g: Nach 0.226 s, der halben Fallzeit, liegen 25 g auf der Schale, und die Waage zeigt 75 g. Das letzte Glied landet nach 0.452 s mit 4.43 m/s; die Waage zeigt 300 g und fällt dann auf 100 g.",
+        "real": "Eine wirkliche Kette lässt sich nicht beliebig scharf biegen. Auf der Schale rollt sie sich ein, und dieser Bogen zieht am hängenden Teil: Hamm und Géminard sahen ihre Kugelkette schneller fallen als eine Stahlkugel, die sie mit ihr losliessen.",
+        "curl": "Vom Stoss μ·ẏ², der die Glieder anhält, gibt die Schale nur den Anteil γ; den Rest gibt der Bogen als Zug Γ am hängenden Teil (Gleichung 11) und beschleunigt ihn über g hinaus (Gleichung 5). y ist, was noch hängt; γ = 1 ist die ideale Kette.",
+        "reading": "Die Waage zeigt das Gewicht des Haufens und den Anteil γ des Stosses (Gleichung 7).",
+        "ball_numbers": "Für ihre Kugelkette, 1.898 m und 29.6 g mit Gliedern von 4.46 mm, fanden sie γ = 0.83. Sie landet nach 0.585 s, 37.1 ms vor der Kugel (gemessen: 38 ms); die Kugel ist dann noch 21.9 cm über der Schale, 11.6 % der Kette (gemessen: 12 %).",
+        "ball_reading": "Die Anzeige beginnt beim 2.66-Fachen des Haufens, ist halb gelandet beim 2.90-Fachen und übersteigt das Dreifache, sobald 60.5 % auf der Schale liegen. Das 5.5-fache Kettengewicht, das Hamm und Géminard höchstens massen, erreicht das Modell 3.5 ms vor dem letzten Glied, 4.0 cm über der Schale; beim letzten Glied selbst gibt es 14.8 m/s und das 12.7-Fache, so fein hat niemand gemessen.",
+        "bound": "Die Kette kann nicht stossen, also γ ≤ 1. Und sie kann beim Fallen keine Energie gewinnen: Ihre Energie E ändert sich mit (γ − ½)·μ·ẏ³ (Gleichung 13), also γ ≥ ½.",
+        "bound_numbers": "Bei γ = ½ bliebe die Energie erhalten, und das letzte Glied landete schon nach dem 0.847-Fachen der Fallzeit T. Diese Grenze bietet die Seite nicht an: Die ganze Energie ginge in die letzten Glieder."
+      },
+      "symbols": {
+        "v": "Tempo der hängenden Kette, abwärts",
+        "g": "Erdbeschleunigung",
+        "x": "wie tief das obere Ende gefallen ist; so viel Kette liegt auf der Schale",
+        "f": "Stoss der Schale, der die ankommenden Glieder anhält",
+        "mu": "Masse der Kette pro Meter",
+        "dt": "eine kurze Zeit",
+        "M": "Masse der Kette",
+        "L": "Länge der Kette",
+        "W": "Anzeige der Waage, als Kraft",
+        "T": "Fallzeit der idealen Kette, die einer Kugel",
+        "Gamma": "Zug des Bogens am hängenden Teil",
+        "gamma": "Anteil des Stosses, den die Schale gibt",
+        "y": "Länge, die noch hängt",
+        "ydot": "Tempo und Beschleunigung des oberen Endes, aufwärts gezählt",
+        "E": "Energie der Kette",
+        "ell": "Länge eines Glieds, über die der Zug des Bogens zuletzt verschwindet",
+        "a": "Hochzahl, 2·(1 − γ)",
+        "t": "Zeit vom Loslassen, bis noch y hängt"
+      },
+      "computed": {
+        "system": "Das ganze Modell ist eine Gleichung zweiter Ordnung für das, was noch hängt, y. Am oberen Ende ist der Zug null, und auch am Bogen verschwindet er, wenn darüber kaum mehr Kette ist als ein Glied (Pantaleone 2019); die Seite lässt ihn über ein Glied ℓ ausklingen, in der Form, die Pantaleone für eine Kette aus Stäbchen herleitet (hergeleitet).",
+        "equation": "Nimmt man y als Veränderliche, ist die Gleichung linear in ẏ², eine lineare Gleichung erster Ordnung, und ihre Lösung ist geschlossen: die Kette von Hamm und Géminard, um ℓ länger, angehalten, wenn ihr oberes Ende ℓ über der Schale ist. Beim letzten Glied ist der Zug null, und die Schale hält es allein an.",
+        "time": "Die Zeit folgt aus dem Tempo als Integral.",
+        "solved": "Das Integral rechnet die Seite mit der Simpsonregel auf zwei Stücken zu je 128 Streifen: von oben in einer Veränderlichen, die die Wurzel am Start glättet, unten in einer, die die Spitze an der Schale glättet. Die Höhe zu einem Augenblick findet sie durch Halbieren. Für die ideale Kette ist alles geschlossen, y = L − g·t²/2. Ohne das Ausklingen landete die Kugelkette nach dem 0.9397-Fachen der Fallzeit, 37.5 ms früher (Pantaleones geschlossene Form).",
+        "left_out": "Weggelassen: die einzelnen Glieder (die Schale spürt einen Hagel von Schlägen; Hamm und Géminard dämpften ihn mit Watte); Form und Höhe des Haufens; der Impuls des Bogens selbst; Feder und Trägheit der Waage, die eine Küchenwaage glätten; die Luft; die Dehnung der Kette vor dem Loslassen; die Verzögerung, bevor der Bogen zieht (Corbin und Kollegen); eine Kette, die aus einer Höhe fällt."
+      },
+      "sweet": {
+        "trick": "Die Waage trägt nicht nur, sie bremst. Jedes Glied kommt mit dem Tempo an, das es im freien Fall gewonnen hat, v² = 2·g·x, und bleibt auf der Schale liegen. In jeder Sekunde kommen μ·v Kilogramm an, jedes mit dem Tempo v: Das ist der Stoss μ·v² = 2·μ·g·x, genau das Doppelte des Gewichts, das schon daliegt. Haufen und Stoss zusammen: dreimal der Haufen.",
+        "numbers": "Die Kette dieser Seite: halb gelandet 25 g auf der Schale und 50 g Stoss, zusammen 75 g; am Ende 100 g und 200 g, zusammen 300 g. Die Kugelkette von Hamm und Géminard fällt schneller, und ihr Stoss wächst gegen Ende über das Doppelte hinaus."
+      }
+    },
+    "checks": {
+      "cases": {
+        "scale": {
+          "three_times": {
+            "title": "Halb gefallen: dreimal der Haufen, 0.7355 N",
+            "setting": "Die ideale Kette dieser Seite, 1 m und 100 g, nach der halben Fallzeit, 0.2258 s.",
+            "reads": "Hamm und Géminard: Die Waage zeigt das Gewicht des abgelegten Teils und den Stoss, der die ankommenden Glieder anhält, W = μ·g·x + μ·v²; im freien Fall ist x = g·t²/2 und v = g·t, also W = 3/2·μ·g²·t² = 3·w(t), in jedem Augenblick dreimal das Gewicht dessen, was schon auf der Schale liegt.",
+            "why": "Prüft die Anzeige, die die Seite zu diesem Augenblick zeigt, gegen 3/2·μ·g²·t² von Hand: 0.7355 N, 75 g für die 25 g auf der Schale."
+          },
+          "last_link": {
+            "title": "Das letzte Glied: 3·M·g, 88.8 g",
+            "setting": "Die Kette von Hamm und Géminard, 1.898 m und 29.6 g, als ideale Kette.",
+            "reads": "Hamm und Géminard: Nach T = √(2L/g) berührt das letzte Glied die Schale, die Anzeige erreicht 3·M·g und fällt dann sofort auf M·g. Eine Vorführung der Wesleyan University: Trifft das Ende der Kette die Waage, zeigt sie das Dreifache der ruhenden Kette.",
+            "why": "Prüft die Anzeige, die die Seite beim letzten Glied zeigt, gegen 3·M·g von Hand: 0.8708 N, 88.8 g für 29.6 g Kette."
+          },
+          "ball_time": {
+            "title": "Ihre Kugelkette: das 0.940-Fache der Fallzeit",
+            "setting": "Die Kugelkette von Hamm und Géminard: 1.898 m, 29.6 g, Glieder von 4.46 mm, γ = 0.83.",
+            "reads": "Hamm und Géminard: ÿ = −g + (γ − 1)·ẏ²/y; mit γ = 0.83 dauert der Fall τ ≈ 0.94 der freien Fallzeit, 36 ms weniger. Pantaleone gibt diese Zeit geschlossen (seine Gleichung 9, mit α = 1 − γ): das 0.93973-Fache.",
+            "why": "Prüft die Fallzeit der Seite gegen Pantaleones Formel von Hand: 0.94042 gegen 0.93973, 0.07 % daneben. Erlaubt ist ein halbes Prozent, die zwei Stellen von Hamm und Géminard; die Seite lässt den Zug über das letzte Glied ausklingen, Gleichung 9 nicht."
+          },
+          "measured_early": {
+            "title": "Gemessen: 38 ms vor der Kugel",
+            "setting": "Die Kugelkette von Hamm und Géminard, wie zuvor.",
+            "reads": "Hamm und Géminard: Wie auch immer der Boden war, das freie Ende fiel schneller als erwartet, etwa 38 ms, 12 % der Länge der Kette. Ihr Kraftsensor löst etwa 2 ms auf.",
+            "why": "Prüft, wie viel früher die Kugelkette der Seite landet als die Kugel, gegen die Messung: 37.1 ms gegen 38 ms, 2.4 % daneben; erlaubt sind 5.3 %, die 2 ms des Sensors."
+          },
+          "momentum": {
+            "title": "Newton für die ganze Kette: 0.6160 N nach 0.5 s",
+            "setting": "Die Kugelkette von Hamm und Géminard, 0.5 s nach dem Loslassen.",
+            "reads": "Hamm und Géminard: Der Impuls μ·y·ẏ des fallenden Teils ändert sich durch sein Gewicht und die Kraft am Bogen, d/dt(μ·y·ẏ) = −μ·y·g + f; Schale und Bogen zusammen halten die ankommenden Glieder mit μ·ẏ² an. Pantaleone: Der Zug am freien Ende ist immer null und verschwindet, wenn über dem Drehpunkt kaum mehr Kette ist als eine Kugel.",
+            "why": "Prüft die Anzeige der Seite gegen das zweite Newtonsche Gesetz für die ganze Kette: Der hängende Teil wird mit ÿ = −g − (1 − γ)·ẏ²/(y + ℓ) nach Runge-Kutta in Schritten von 10 µs gerechnet; nach 0.5 s hängen noch 0.601 m mit 5.68 m/s, und M·g + μ·(ẏ² + y·ÿ) = 0.6160 N, das 2.12-fache Kettengewicht. Hergeleitet: Das Ausklingen über ein Glied ist die Annahme der Seite.",
+            "step": "Keine Quelle lässt den Zug über das letzte Glied ausklingen. Pantaleone sagt, dass er am freien Ende verschwindet, und gibt für eine Kette aus Stäbchen die Form F = α·λ·V²/(1 + γ′·m/M) mit m/M = s/z; mit einem Glied ℓ für s wird daraus Γ = (1 − γ)·μ·ẏ²·y/(y + ℓ), in Gleichung 3 von Hamm und Géminard eingesetzt ÿ = −g − (1 − γ)·ẏ²/(y + ℓ)."
+          }
+        }
+      },
+      "symbols": {
+        "scale_W": "Anzeige der Waage, als Kraft",
+        "scale_mu": "Masse der Kette pro Meter",
+        "scale_x": "Kette auf der Schale",
+        "scale_v": "Tempo der hängenden Kette",
+        "scale_t": "Zeit seit dem Loslassen",
+        "scale_w": "Gewicht der Kette auf der Schale",
+        "scale_T": "freie Fallzeit über die Länge der Kette",
+        "scale_L": "Länge der Kette",
+        "scale_M": "Masse der Kette",
+        "scale_tf": "Zeit, bis das letzte Glied landet",
+        "scale_alpha": "Anteil des Stosses, den der Bogen als Zug gibt",
+        "scale_gamma": "Anteil des Stosses, den die Schale gibt",
+        "scale_gammafn": "Gammafunktion",
+        "scale_dt": "wie viel früher das letzte Glied landet als eine Kugel",
+        "scale_y": "Länge, die noch hängt",
+        "scale_ydot": "Tempo und Beschleunigung des oberen Endes, aufwärts gezählt",
+        "scale_ell": "Länge eines Glieds, 4.46 mm"
+      }
+    }
+  }
+}

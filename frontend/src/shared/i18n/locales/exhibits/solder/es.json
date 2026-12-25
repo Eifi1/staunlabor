@@ -1,0 +1,187 @@
+{
+  "experiments": {
+    "solder": {
+      "at": {
+        "crucible": "En el crisol hay 100 gramos de plomo y estaño fundidos, a 350 °C. Se enfrían. El plomo solo empieza a solidificarse a 327 °C; el estaño solo, a 232 °C.",
+        "halt": "Si se mezclan en la proporción justa, ocurre más tarde: con un 62 % de estaño, en este modelo todo sigue líquido hasta 182 °C. Las tablas suelen dar 183 °C. Allí el termómetro se detiene hasta que se solidifica el último resto.",
+        "computed": "El crisol está calculado. Las temperaturas se siguen de las energías de los dos metales. La rapidez con que se enfría es un supuesto."
+      },
+      "view_scene": "Un crisol con cien gramos de masa fundida y cristales, y al lado el diagrama de fases del plomo y el estaño",
+      "view_curve": "La temperatura en el crisol a lo largo del tiempo",
+      "view_ideal": "Dónde empieza la solidificación según la proporción de estaño: calculado y con la estimación más simple",
+      "view_melting": "Cuatro puntos de fusión comparados",
+      "scene": {
+        "melt": "Líquido",
+        "lead": "Cristales de plomo",
+        "tin": "Cristales de estaño",
+        "fine": "Mezcla fina"
+      },
+      "chart": {
+        "melt": "líquido",
+        "paste": "pasta",
+        "solid": "sólido",
+        "lead": "solo plomo",
+        "tin": "solo estaño"
+      },
+      "curve": {
+        "axis": "minutos desde el vertido",
+        "halt": "parada: {{n}} min",
+        "caption": "El enfriamiento de 350 a 100 °C. En trazo grueso, la parada mientras se solidifica el resto. El punto es el momento en el crisol."
+      },
+      "ideal_view": {
+        "axis": "estaño, % en peso",
+        "computed": "cálculo de la página",
+        "estimate": "estimación más simple",
+        "caption": "Dónde empieza a solidificarse el líquido. A trazos: la estimación que solo conoce los puntos y los calores de fusión de los metales."
+      },
+      "melting_view": {
+        "lead": "Plomo",
+        "tin": "Estaño",
+        "lead_free": "Estaño con algo de plata y cobre",
+        "both": "Estaño y plomo, 62 % de estaño",
+        "caption": "Dónde termina de solidificarse el líquido. Plomo, estaño y ambos juntos, según el modelo; la soldadura sin plomo, medida por el instituto de normas estadounidense NIST."
+      },
+      "play": {
+        "title": "El crisol se enfría",
+        "hint": "Elija la proporción de estaño e inicie el enfriamiento. ¿Cuándo aparecen cristales y dónde se detiene el termómetro?",
+        "tin": "Estaño en la aleación",
+        "tin_hint": "Proporción en peso; el resto es plomo.",
+        "minutes": "Tiempo desde el vertido",
+        "minutes_hint": "La animación la muestra 30 veces más rápido.",
+        "caption": "A la izquierda el crisol, un cuadro por cada gramo; los cristales reales no se colocan así. A la derecha el diagrama de fases: a trazos la proporción de estaño, el punto grande la temperatura. En la pasta, la barra gruesa va de la mezcla de los cristales a la del líquido.",
+        "begins_tile": "Empieza a solidificarse",
+        "ends_tile": "Todo sólido desde",
+        "melt_tile": "Aún líquido",
+        "halt_tile": "Duración de la parada",
+        "melt_tin_tile": "Estaño en el líquido",
+        "crystal_tin_tile": "Estaño en los cristales",
+        "preset": {
+          "lead": "Plomo",
+          "forty": "40 % estaño",
+          "lowest": "62,1 % estaño",
+          "tin": "Estaño"
+        },
+        "status": {
+          "melt": "{{t}} °C: todo está líquido. La solidificación empieza a {{begins}} °C.",
+          "paste_lead": "{{t}} °C: una pasta de {{crystals}} g de cristales ricos en plomo y {{melt}} g de líquido.",
+          "paste_tin": "{{t}} °C: una pasta de {{crystals}} g de cristales ricos en estaño y {{melt}} g de líquido.",
+          "halt": "{{t}} °C, y el termómetro no se mueve hasta que todo esté sólido. Quedan {{melt}} g líquidos.",
+          "solid": "{{t}} °C: todo está sólido. El último resto se solidificó a {{ends}} °C."
+        }
+      },
+      "model": {
+        "intro": "Al enfriarse el líquido, al principio solo se solidifica una parte. Si contiene mucho plomo, se forman cristales sobre todo de plomo. El líquido se queda con el estaño y se enriquece en él; por eso tiene que enfriarse cada vez más para que aparezcan más cristales. Si contiene mucho estaño, ocurre lo mismo con los papeles cambiados. Así se forma una pasta. Al final, todo resto tiene la misma mezcla, con un 62 % de estaño: el eutéctico. Se solidifica a 182 °C, a una sola temperatura. Aquí eso vale del 19 al 96,5 % de estaño; más cerca de los metales puros todo es sólido antes.",
+        "lever": "La regla de la palanca: todo el estaño está en el líquido o en los cristales. De ahí se sigue qué parte del peso sigue líquida. Cuanto más cerca está la aleación de la mezcla del líquido, mayor es.",
+        "lever_numbers": "Con un 40 % de estaño, la solidificación empieza a 235 °C. Cuando la pasta llega a 182 °C, el líquido tiene un 62,1 % de estaño y los cristales un 18,9 %. De 100 g, 48,8 g siguen entonces líquidos.",
+        "halt": "Esto dura la parada: al solidificarse, el resto cede calor, justo tanto como el crisol pierde hacia la sala. Por eso la temperatura no cambia.",
+        "halt_numbers": "En el modelo, el resto eutéctico cede 44,2 J por gramo. Suponemos que el crisol pierde 0,1 W por cada grado que está más caliente que la sala. Entonces el termómetro se detiene 4,7 minutos con un 62,1 % de estaño, y solo 2,3 con un 40 %. A la inversa, la duración de la parada revela cuánto líquido quedaba; así se leen también las curvas de enfriamiento medidas.",
+        "ideal": "La estimación más simple muestra por qué un añadido baja el punto de fusión. x es la proporción de átomos del líquido que pertenecen al metal que se solidifica. Si es menor que 1, T es menor que el punto de fusión.",
+        "ideal_numbers": "Calculadas para el plomo y para el estaño, las dos líneas se cruzan en un 35 % de estaño y 80 °C. La aleación no baja tanto. La estimación hace que ambos metales se solidifiquen puros y se mezclen en el líquido sin preferencias. Según los datos con que calcula esta página, en cambio, los cristales de plomo admiten hasta un 19 % de estaño, y en el líquido los dos se mezclan de mala gana. La estimación muestra, pues, por qué baja el punto de fusión, no cuánto."
+      },
+      "computed": {
+        "system": "El diagrama no está copiado, sino calculado. El líquido, los cristales ricos en plomo y los ricos en estaño tienen cada uno una energía que depende de la temperatura y de la mezcla. Sus números están en la base de datos de soldaduras del instituto de normas estadounidense NIST.",
+        "balance": "El líquido y los cristales coexisten cuando ningún átomo gana nada cambiando de lado. Eso debe valer para el plomo y para el estaño.",
+        "gibbs": "La energía de una mezcla: la de los dos metales, la ganancia por el desorden y lo que uno le cuesta al otro.",
+        "solved": "Para cada temperatura, el método de Newton halla las dos mezclas que coexisten. El punto donde se encuentran las líneas de ambos lados lo busca el ordenador dividiendo por la mitad. Halla 182,2 °C con un 62,13 % de estaño en el líquido y un 18,91 % y un 96,59 % en los cristales, los mismos cuatro números que el NIST.",
+        "cooling": "El enfriamiento: el crisol pierde calor tanto más rápido cuanto más caliente está que la sala.",
+        "steps": "El calor H del líquido y los cristales se sigue de las mismas energías. El ordenador baja grado a grado y pregunta cuánto tarda el crisol en perder la diferencia. K = 0,1 W/K y una sala a 25 °C son supuestos: de ellos dependen todos los minutos de esta página, no las temperaturas ni los gramos en la parada.",
+        "left_out": "Se deja fuera: un líquido real suele enfriarse un poco por debajo de su punto de solidificación antes de que aparezcan cristales. Aquí los cristales mantienen siempre su mezcla en equilibrio con el líquido; para eso los átomos tendrían que desplazarse por el sólido, y al colar no hay tiempo. Por eso, en realidad, al final suele quedar más resto eutéctico. Tampoco está lo que aún cambia en el metal sólido."
+      },
+      "sweet": {
+        "trick": "Porque cada uno de los dos metales diluye al otro. En el estaño puro, a 232 °C, dejan los cristales tantos átomos como vuelven a fijarse. Si hay plomo en el líquido, llegan menos átomos de estaño a los cristales de estaño, pero se van los mismos: los cristales se funden. Solo cuando hace más frío vuelven a mantenerse. Para los cristales de plomo es el estaño el que estorba.",
+        "both": "Así, más plomo baja el punto en que aparecen los cristales de estaño, y más estaño, el de los de plomo. Con un 62 % de estaño las dos líneas se encuentran, en el modelo a 182 °C. Con estos dos metales no se baja más. Y solo aquí la aleación se solidifica a una única temperatura, como un metal puro.",
+        "paste": "Cualquier otra mezcla se vuelve pasta entre medias: con un 60 % de estaño solo entre 188 y 182 °C, con un 40 % entre 235 y 182 °C. En electrónica eso molesta: si la unión se mueve mientras es pasta, quizá conduzca mal después. Al unir tuberías se buscaba: la pasta se podía moldear alrededor de la junta.",
+        "lead_free": "En la UE, el plomo está restringido en la mayoría de los aparatos electrónicos de consumo nuevos desde julio de 2006. A menudo lo ha sustituido el estaño con algo de plata y cobre. También ahí el añadido baja el punto de fusión, pero solo hasta 217 °C: 15 grados por debajo del estaño puro, 35 por encima de la soldadura con plomo.",
+        "salt": "Lo mismo hace la sal con el hielo:"
+      },
+      "symbols": {
+        "s": "parte del peso que es líquida",
+        "c": "estaño en la aleación",
+        "cS": "estaño en el líquido",
+        "cK": "estaño en los cristales",
+        "x": "proporción de átomos de un metal; en la energía G, la del estaño",
+        "dH": "calor de fusión del metal puro: plomo 4774, estaño 7029",
+        "R": "constante de los gases, 8,314",
+        "T": "temperatura",
+        "Tm": "punto de fusión del metal puro: plomo 600,6, estaño 505,1",
+        "dt": "duración de la parada",
+        "m": "peso de la aleación, 100 g",
+        "h": "calor que cede un gramo del resto al solidificarse",
+        "K": "calor perdido por grado sobre la sala, supuesto 0,1",
+        "TE": "temperatura de la parada, 182,2",
+        "TR": "temperatura de la sala, 25",
+        "mu": "potencial químico: energía por mol de i en el líquido (S) y en los cristales (K)",
+        "i": "el metal: plomo (Pb) o estaño (Sn)",
+        "G": "energía de Gibbs por mol de la mezcla",
+        "Gi": "la misma para los metales puros en la misma forma",
+        "L": "lo que cuesta mezclar, según la temperatura",
+        "H": "calor en el crisol",
+        "t": "tiempo desde el vertido"
+      }
+    },
+    "checks": {
+      "cases": {
+        "solder": {
+          "lowest": {
+            "title": "El punto de fusión más bajo",
+            "setting": "62,1 % de estaño, el momento en que el termómetro se detiene.",
+            "reads": "Wikipedia: 63/37, la soldadura eutéctica, tiene el punto de fusión más bajo de todas las aleaciones de estaño y plomo, 183 °C.",
+            "why": "Comprueba la temperatura calculada con la habitual. La página halla 182,2 °C, como el cálculo del NIST; son 0,8 grados menos."
+          },
+          "crystals": {
+            "title": "Estaño en los cristales de plomo",
+            "setting": "40 % de estaño, el momento en que empieza la parada.",
+            "reads": "NIST, sistema Pb-Sn: a 182,2 °C los cristales ricos en plomo contienen un 18,91 % de estaño.",
+            "why": "Comprueba si la página resuelve bien los equilibrios. Ambos calculan con la misma descripción de los metales."
+          },
+          "sixty": {
+            "title": "Soldadura con un 60 % de estaño",
+            "setting": "60 % de estaño, justo después del vertido.",
+            "reads": "Wikipedia: la soldadura 60/40 se funde a 188 °C.",
+            "why": "Comprueba la línea en que empieza la solidificación, junto al punto más bajo. Por debajo, la soldadura aún es una pasta, hasta 182 °C."
+          },
+          "lever": {
+            "title": "Cuánto sigue líquido en la parada",
+            "setting": "40 % de estaño, el momento en que empieza la parada.",
+            "reads": "Wikipedia: la regla de la palanca. NIST: 62,13 % de estaño en el líquido, 18,91 % en los cristales.",
+            "why": "Comprueba a mano los gramos del crisol.",
+            "step": "De los cristales a la aleación hay 40 − 18,91 = 21,09 puntos porcentuales; de los cristales al líquido, 62,13 − 18,91 = 43,22. La parte líquida es 21,09/43,22; de 100 g son 48,8 g."
+          },
+          "halt": {
+            "title": "La parada del estaño puro",
+            "setting": "Estaño puro, el momento en que empieza la parada.",
+            "reads": "Wikipedia: el estaño se funde a 231,93 °C y necesita para ello 7,03 kJ/mol; un cuerpo pierde calor en proporción a la diferencia de temperatura; en el cambio de fase la temperatura no varía.",
+            "why": "Comprueba el tiempo del termómetro, para los 0,1 W por grado supuestos.",
+            "step": "7030 J/mol entre 118,71 g/mol son 59,2 J/g, es decir, 5922 J para 100 g. El crisol está 206,93 grados más caliente que la sala y pierde 20,7 W. 5922 J entre 20,7 W dan 286 s."
+          },
+          "ideal": {
+            "title": "Dónde se cruzan las estimaciones",
+            "setting": "35,3 % de estaño, justo después del vertido. La estimación está en la figura bajo el experimento, no en el crisol.",
+            "reads": "Wikipedia: la fórmula de la disolución ideal; estaño 505,08 K y 7,03 kJ/mol, plomo 600,61 K y 4,77 kJ/mol.",
+            "why": "Comprueba la estimación más simple con los calores de fusión de otra fuente. La aleación misma solo sigue líquida hasta 182 °C, no hasta 80.",
+            "step": "En el cruce, ambos metales se solidifican a partir del mismo líquido. Entonces sus proporciones de átomos deben sumar 1. A 353,4 K son 0,487 para el estaño y 0,513 para el plomo; eso es 80 °C."
+          }
+        }
+      },
+      "symbols": {
+        "solder_TE": "punto de fusión más bajo",
+        "solder_cK": "estaño en los cristales",
+        "solder_cS": "estaño en el líquido",
+        "solder_c": "estaño en la aleación",
+        "solder_dt": "duración de la parada",
+        "solder_m": "peso de la aleación, 100 g",
+        "solder_h": "calor que cede un gramo del resto al solidificarse",
+        "solder_K": "calor perdido por grado sobre la sala, supuesto 0,1",
+        "solder_TR": "temperatura de la sala, 25",
+        "solder_T": "temperatura",
+        "solder_R": "constante de los gases, 8,314",
+        "solder_TS": "donde empieza la solidificación",
+        "solder_mS": "líquido en el crisol",
+        "solder_Tm": "punto de fusión del estaño",
+        "solder_xi": "proporción del metal i en los átomos del líquido",
+        "solder_dHi": "calor de fusión del metal i",
+        "solder_Ti": "punto de fusión del metal i"
+      }
+    }
+  }
+}

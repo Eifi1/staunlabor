@@ -7,6 +7,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/polarizer";
 import { ExhibitFrame } from "./exhibit-frame";
 import { PolarizerBuild, PolarizerComputed, PolarizerModel, PolarizerTrick, percent } from "./polarizer-sections";
 import { StackView, type Station, halfTurn } from "./polarizer-views";
@@ -34,6 +35,7 @@ export function PolarizerPage() {
   return (
     <ExhibitFrame
       exhibit="polarizer"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.polarizer.at.lamp")}</p>

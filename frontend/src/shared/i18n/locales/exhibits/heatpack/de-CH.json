@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "heatpack": {
+      "at": {
+        "pad": "Ein Kunststoffkissen voll klarer Flüssigkeit, so kühl wie das Zimmer. Darin schwimmt ein kleines, gewölbtes Metallplättchen.",
+        "click": "Biegen Sie das Plättchen, bis es knackt: Von ihm aus wird das Kissen in Sekunden milchig weiss, steif und heiss. Lange bleibt es gleich warm, dann kühlt es langsam ab.",
+        "recharge": "Ins kochende Wasser gelegt, wird es wieder ganz flüssig. Herausgenommen kühlt es ab, unter 58 °C und bis auf Zimmertemperatur, und bleibt doch flüssig bis zum nächsten Knacken."
+      },
+      "view_scene": "Das Kissen von oben und daneben seine Temperatur über die Zeit",
+      "view_trick": "Die Wärme in einem Kilogramm Salz über seiner Temperatur",
+      "scene": {
+        "solid": "{{n}} % fest",
+        "disc": "Plättchen"
+      },
+      "chart": {
+        "axis_t": "Zeit ({{unit}})",
+        "axis_temp": "°C"
+      },
+      "trick": {
+        "caption": "Die Wärme in einem Kilogramm Salz über seiner Temperatur, gezählt vom festen Salz bei 58 °C: unten die Kristalle, oben die Flüssigkeit, gestrichelt die unterkühlte. Dazwischen steht bei 58 °C die Stufe der Schmelzwärme. Das Knacken behält die Wärme: Von 20 °C geht es waagrecht hinüber zur Stufe und landet dort, wo 40 % fest sind.",
+        "axis_t": "Temperatur (°C)",
+        "axis_h": "kJ/kg",
+        "solid": "fest",
+        "supercooled": "flüssig, unter 58 °C unterkühlt",
+        "landed": "{{n}} % fest"
+      },
+      "play": {
+        "title": "Knacken und warten",
+        "hint": "«Knacken» biegt das Plättchen: Das Kissen kristallisiert, und die Zeit läuft im Zeitraffer. «Aufladen» legt es ins kochende Wasser; knacken Sie es danach, wann Sie wollen. Stellen Sie die Füllung, die Luft und die Wollhülle ein.",
+        "click": "Knacken",
+        "recharge": "Aufladen",
+        "mass": "Füllung",
+        "mass_hint": "Wie viel Salz im Kissen ist; seine Grösse bleibt 10 × 15 cm. Doppelt so viel bleibt doppelt so lange warm. Die Marke: 150 g wie auf dieser Seite.",
+        "air": "Luft um das Kissen",
+        "air_hint": "So warm ist die Luft, und so warm ist das Kissen, wenn es lange genug darin lag. Je kälter, desto mehr wird beim Knacken auf einmal fest. Die Marken: 0 °C und 20 °C wie auf dieser Seite.",
+        "wrap": "Wollfilz um das Kissen",
+        "wrap_hint": "Eine Hülle aus Wollfilz hält die Wärme zurück: 5 mm senken den Wärmeverlust von 0.30 auf 0.166 W/K. Die Marke: 5 mm.",
+        "caption": "Links das Kissen von oben mit seinem Plättchen: je wärmer, desto oranger, die Kristalle weiss. Rechts die Temperatur über die Zeit: die Flüssigkeit aus dem kochenden Wasser, das Kissen nach dem Knacken (gestrichelt, solange es nicht geknackt ist) und sein fester Anteil auf der Skala rechts; gestrichelt 58 °C und 40 °C.",
+        "share_tile": "Beim Knacken fest",
+        "plateau_tile": "Bei 58 °C",
+        "warm_tile": "Über 40 °C",
+        "loss_tile": "Wärmeverlust UA",
+        "click_tile": "Beim Knacken frei",
+        "out_tile": "Abgegeben",
+        "recharge_tile": "Zum Aufladen",
+        "speeds": {
+          "60": "1 min pro Sekunde",
+          "300": "5 min pro Sekunde",
+          "900": "15 min pro Sekunde"
+        },
+        "status": {
+          "dud": "Das Plättchen knackt, aber nichts geschieht: Bei {{t}} °C, über dem Schmelzpunkt, schmelzen die Kristallkeime gleich wieder.",
+          "hot": "Flüssig und {{t}} °C heiss, frisch aus dem kochenden Wasser. Über 58 °C kann nichts kristallisieren.",
+          "supercooled": "Flüssig bei {{t}} °C, {{under}} K unter dem Schmelzpunkt: unterkühlt. Ein Knacken jetzt macht {{share}} % auf einmal fest.",
+          "plateau": "Beim Knacken wurden {{share}} % fest, und ihre Wärme hob das Kissen auf 58 °C. Dort bleibt es, solange Flüssigkeit übrig ist: {{plateau}} min, während es Wärme an die Luft abgibt.",
+          "cooling": "Ganz fest. Jetzt kühlt es ab wie jeder warme Körper: {{t}} °C.",
+          "settled": "Fest und wieder so warm wie die Luft. Zum Aufladen ins kochende Wasser."
+        }
+      },
+      "model": {
+        "intro": "Im Kissen ist Natriumacetat-Trihydrat, ein Salz mit Kristallwasser. Bei 58 °C schmilzt es in seinem eigenen Wasser, und kühlt die Schmelze ab, bleibt sie flüssig: Ohne einen Keim finden die Teilchen nicht in den Kristall. Das Plättchen hat feine Risse, in denen winzige Kristalle das Aufladen überstehen; biegt man es, kommen sie frei (Rogerson und Cardoso, 2003), und von ihnen aus kristallisiert das Kissen fast augenblicklich.",
+        "salt": "Die Zahlen des Salzes sind die von Kong und Kollegen (2016): die Schmelzwärme 264 kJ/kg bei 58 °C, die Wärmekapazität der Flüssigkeit 2.8 kJ/(kg·K), die der Kristalle 1.9 kJ/(kg·K); die unterkühlte Flüssigkeit gilt als Flüssigkeit. Wikipedia nennt für die Schmelzwärme 264 bis 289 kJ/kg.",
+        "share": "Die Wärme, die beim Knacken frei wird, bleibt im Kissen und wärmt es, Kristalle und Flüssigkeit zusammen. Bei 58 °C ist Schluss: Wärmer würden die Kristalle wieder schmelzen. Es wird also genau so viel fest, wie es braucht, um das ganze Kissen von T₀ auf den Schmelzpunkt zu bringen.",
+        "share_numbers": "Von 20 °C aus werden auf einmal 40 % fest; ihre 16.0 kJ wärmen die 150 g dieser Seite auf 58 °C. Von −15 °C aus wären es 77 %, nie alles. Darum wird das Kissen nie heisser als 58 °C.",
+        "plateau": "Von jetzt an verliert das Kissen Wärme an die Luft, umso mehr, je wärmer es ist als sie (Kong und Kollegen, Gleichung 1). Jedes verlorene Joule ersetzen neue Kristalle, solange Flüssigkeit da ist: Die Temperatur bleibt beim Schmelzpunkt, und der feste Anteil s wächst gleichmässig.",
+        "plateau_numbers": "Das Kissen dieser Seite verliert bei 58 °C 11.4 W und hält die Temperatur 34.6 min, bis auch die übrigen 60 % fest sind. Doppelt so viel Füllung bleibt doppelt so lange warm.",
+        "newton": "Danach kühlt das feste Kissen ab wie eine Tasse Kaffee: Der Abstand zur Lufttemperatur schrumpft in gleichen Zeiten um denselben Anteil (Newtons Abkühlungsgesetz). Die Zeitkonstante τ wächst mit der Masse und der Wärmekapazität und sinkt mit dem Wärmeverlust.",
+        "newton_numbers": "Hier ist τ = 15.8 min: Über 40 °C bleibt das Kissen 44.7 min nach dem Knacken, und nach anderthalb Stunden ist es wieder so warm wie die Luft.",
+        "loss": "Wie viel Wärme das Kissen je Kelvin über der Luft verliert: seine beiden Seiten von 10 × 15 cm an ruhiger Luft mit h = 10 W/(m²·K) für Konvektion und Strahlung zusammen, angenommen am unteren Ende dessen, was Wikipedia für Luft nennt; eine Hülle aus Wollfilz der Dicke d liegt davor wie eine Wand.",
+        "loss_numbers": "Ohne Hülle ist UA = 0.30 W/K. 5 mm Wollfilz, 0.0623 W/(m·K), bringen es auf 0.166 W/K: Dann hält das Kissen 62.3 min bei 58 °C und bleibt 80.6 min über 40 °C.",
+        "content": "Was das Kissen vom Knacken bis zurück zur Lufttemperatur abgibt, je Kilogramm (Kong und Kollegen, Gleichung 7), ist weniger als die Schmelzwärme: Die Flüssigkeit hat beim Abkühlen mehr Wärme verloren, als die Kristalle beim gleichen Abkühlen verloren hätten, und dieser Unterschied fehlt.",
+        "content_numbers": "Bei 20 °C sind das 230 kJ/kg, für das Kissen dieser Seite 34.5 kJ. Wer es nach dem Aufladen schon bei 40 °C knackt, bekommt 42.9 kJ: Dann werden 19 % auf einmal fest, und es hält 46.8 min bei 58 °C.",
+        "recharge": "Im kochenden Wasser wird das feste Kissen wieder flüssig. Dafür braucht es die Wärme, um die Kristalle auf 58 °C zu bringen, die Schmelzwärme und die Wärme, um die Flüssigkeit auf die Temperatur des Wassers zu bringen.",
+        "recharge_numbers": "Für die 150 g dieser Seite von 20 °C bis 100 °C sind das 68.1 kJ. Herausgenommen kühlt die Flüssigkeit mit τ = 23.3 min ab, ist nach 17.4 min unter 58 °C und bleibt doch flüssig. Was das Wasser hineinsteckt, gibt das Kissen zurück: beim Abkühlen als Flüssigkeit und nach dem Knacken."
+      },
+      "computed": {
+        "system": "Das ganze Modell ist eine Differentialgleichung erster Ordnung für die Wärme H in einem Kilogramm, gezählt vom festen Salz bei 58 °C. Sie ändert sich um den Wärmeverlust an die Luft. Die Temperatur folgt aus H: Solange Flüssigkeit da ist (H > 0), ist sie der Schmelzpunkt; danach sinkt sie mit H.",
+        "enthalpy": "Beim Knacken springt die Temperatur, die Wärme nicht: H ist zuerst die Wärme der unterkühlten Flüssigkeit. Solange H > 0 ist, bleibt die rechte Seite gleich, und H fällt gerade; danach ist die Gleichung linear, und H fällt exponentiell.",
+        "solved": "Beide Stücke sind exakt lösbar: eine Gerade bis zum Ende der Stufe, dann die Exponentialfunktion mit τ = m·c_s/UA. Die Seite rechnet keine Zeitschritte, sondern setzt die Zeit in diese Lösungen ein; dieselben Formeln rechnet der Browser.",
+        "left_out": "Weggelassen: dass das Kissen innen wärmer ist als an der Oberfläche (eine Wärmebildkamera mass an einem Natriumacetat-Kissen höchstens 56.2 °C); die Sekunden, in denen die Kristalle durch das Kissen wachsen; zusätzliches Wasser im Salz, das die Wärme auf Temperaturen unter 58 °C verteilt (Dannemand und Furbo, 2014); das Absetzen des Salzes nach vielen Zyklen; die Hülle aus Kunststoff und die Hand; und dass der Wärmeverlust stärker als im Verhältnis zur Temperatur wächst. Unter −17 °C löst das Plättchen das Kissen von selbst aus (Rogerson und Cardoso); die Regler gehen nur bis −15 °C."
+      },
+      "sweet": {
+        "trick": "Das Knacken erzeugt keine Wärme, es lässt sie heraus: Die unterkühlte Flüssigkeit trägt noch fast die ganze Schmelzwärme in sich. Auf einen Schlag wird ein Teil fest, und seine Wärme bleibt im Kissen. Mehr als bis zum Schmelzpunkt kann sie es nicht wärmen, denn wärmer würden die Kristalle schmelzen. Darum steht das Kissen bei 58 °C, bis seine Wärme nach und nach an die Luft gegangen ist.",
+        "numbers": "Im Bild liegt die Flüssigkeit bei 20 °C auf der gestrichelten Linie. Das Knacken führt waagrecht, bei gleicher Wärme, hinüber zur Stufe bei 58 °C und trifft sie dort, wo 40 % fest sind. Über die Stufe hinaus geht es nicht: Das wäre heisser als 58 °C."
+      },
+      "symbols": {
+        "f": "Anteil, der beim Knacken auf einmal fest wird",
+        "L": "Schmelzwärme",
+        "cl": "Wärmekapazität der Flüssigkeit, auch der unterkühlten",
+        "Tm": "Schmelzpunkt, 58 °C",
+        "T0": "Temperatur der Flüssigkeit beim Knacken",
+        "m": "Masse der Füllung",
+        "s": "fester Anteil",
+        "t": "Zeit seit dem Knacken",
+        "UA": "Wärmeverlust je Kelvin über der Luft",
+        "Ta": "Temperatur der Luft",
+        "tp": "Dauer der Stufe bei 58 °C",
+        "T": "Temperatur des Kissens",
+        "cs": "Wärmekapazität der Kristalle",
+        "tau": "Zeitkonstante des Abkühlens",
+        "A": "Fläche der beiden Seiten",
+        "h": "Wärmeübergangszahl an ruhiger Luft",
+        "d": "Dicke der Wollfilzhülle",
+        "k": "Wärmeleitfähigkeit von Wollfilz",
+        "E": "abgegebene Wärme je Kilogramm",
+        "Q": "Wärme zum Aufladen",
+        "Tb": "Temperatur des kochenden Wassers, 100 °C",
+        "H": "Wärme in einem Kilogramm, gezählt vom festen Salz bei 58 °C",
+        "TH": "Temperatur, die zur Wärme H gehört"
+      }
+    },
+    "checks": {
+      "cases": {
+        "heatpack": {
+          "melting": {
+            "title": "Nie heisser als 58 °C",
+            "setting": "Das Kissen der Seite: 150 g, flüssig bei 20 °C, ohne Hülle an der Luft, geknackt.",
+            "reads": "Wikipedia: Natriumacetat-Trihydrat wird bei 58 °C flüssig. Beim Knacken erwärmt sich das Kissen nur bis höchstens auf die Schmelztemperatur; bleibt dann Flüssigkeit übrig, kann sie erst weiter kristallisieren, wenn Wärme abgeführt wird. Die englische Wikipedia: Die Kristalle schmelzen bei 58 bis 58.4 °C.",
+            "why": "Prüft die höchste Temperatur, die die Seite nach dem Knacken zeigt, jede Sekunde bis zurück zur Lufttemperatur: genau 58 °C, nie mehr."
+          },
+          "share": {
+            "title": "Beim Knacken fest: 40.3 %",
+            "setting": "Das Kissen der Seite, geknackt bei 20 °C.",
+            "reads": "Wikipedia: Ein Teil der Kristallisationswärme erwärmt die noch unterkühlte Flüssigkeit. Kong und Kollegen: Die unterkühlte Flüssigkeit hat dieselbe Wärmekapazität wie die Flüssigkeit, 2.8 kJ/(kg·K); die Schmelzwärme ist 264 kJ/kg bei 58 °C.",
+            "why": "Prüft den festen Anteil, den die Seite im Augenblick des Knackens zeigt: 2800 J/(kg·K) · 38 K / 264 000 J/kg = 0.4030.",
+            "step": "Keine Quelle nennt den Anteil. Die Wärme der Kristalle, f·L, bleibt im Kissen und wärmt das ganze Kissen von T₀ auf T_m, wofür c_l·(T_m − T₀) nötig ist; beides gleichgesetzt ergibt f."
+          },
+          "plateau": {
+            "title": "34.6 min bei 58 °C",
+            "setting": "Das Kissen der Seite, 150 g, ohne Hülle, bei 20 °C geknackt: UA = 0.3 W/K.",
+            "reads": "Kong und Kollegen: Der Wärmeverlust folgt m·c·dT/dt = −UA·(T − T_a); die Schmelzwärme ist 264 kJ/kg bei 58 °C.",
+            "why": "Prüft, wann die Seite das Kissen den Schmelzpunkt verlassen lässt: 0.597 · 0.15 kg · 264 000 J/kg / (0.3 W/K · 38 K) = 2073.7 s, 34.6 min.",
+            "step": "Keine Quelle nennt die Dauer der Stufe. Solange Flüssigkeit da ist, bleibt T = T_m, und den Verlust UA·(T_m − T_a) decken neue Kristalle: m·L·ds/dt = UA·(T_m − T_a). Für die übrigen (1 − f) braucht das die Zeit t_p."
+          },
+          "newton": {
+            "title": "In Wolle, 20 min danach: 38.86 °C",
+            "setting": "Das Kissen der Seite in 5 mm Wollfilz, UA = 0.166 W/K; 20 min nach dem Ende der Stufe.",
+            "reads": "Kong und Kollegen, Gleichung 1: m·c·dT/dt = −UA·(T − T_a). Wikipedia: Für Schichten hintereinander gilt 1/U = 1/h₁ + d/k + 1/h₂. Wollfilz leitet 0.0623 W/(m·K) bei 313.2 K.",
+            "why": "Prüft die Temperatur, die die Seite zeigt, gegen Gleichung 1 der Quelle, von Hand mit dem Runge-Kutta-Verfahren in Schritten von 1 s gelöst: 38.86 °C. Erlaubt sind 10⁻⁹."
+          },
+          "content": {
+            "title": "Abgegebene Wärme: 229.8 kJ/kg",
+            "setting": "Das Kissen der Seite bei 20 °C, geknackt, bis es wieder so warm ist wie die Luft.",
+            "reads": "Kong und Kollegen: Die abgegebene Wärme ist E = ∫UA·(T_s − T_a)·dt/m, Gleichung 3; für unterkühltes Salz, das bei der Endtemperatur geknackt wird, E = L − (T_m − T_end)·(c_l − c_s), Gleichung 7, bei 20 °C 230 kJ/kg.",
+            "why": "Prüft den ganzen Verlauf der Seite: Ihr Wärmeverlust, mit der Simpson-Regel über die Stufe und vierzig Zeitkonstanten danach aufsummiert, gegen Gleichung 7: 264 − 38 · (2.8 − 1.9) = 229.8 kJ/kg."
+          },
+          "surface": {
+            "title": "Gemessen an der Oberfläche: 56.2 °C",
+            "setting": "Das Kissen der Seite, geknackt.",
+            "reads": "Mydske und Kollegen (2025) massen die Oberfläche von Wärmekissen alle 30 s mit einer Wärmebildkamera; das Natriumacetat-Kissen erreichte im Mittel höchstens 50.4 °C und an der heissesten Stelle 56.2 °C.",
+            "why": "Hält die 58 °C der Seite gegen die heisseste gemessene Stelle: 3.2 % darüber, erlaubt sind 5 %. Die Seite rechnet das Kissen mit einer Temperatur, dem Schmelzpunkt; die Oberfläche ist kühler als das Innere, und zusätzliches Wasser im Salz verteilt die Wärme auf Temperaturen unter 58 °C (Dannemand und Furbo, 2014)."
+          }
+        }
+      },
+      "symbols": {
+        "heatpack_Tmax": "höchste Temperatur des Kissens",
+        "heatpack_Tm": "Schmelzpunkt",
+        "heatpack_f": "Anteil, der beim Knacken fest wird",
+        "heatpack_L": "Schmelzwärme",
+        "heatpack_cl": "Wärmekapazität der Flüssigkeit",
+        "heatpack_T0": "Temperatur beim Knacken",
+        "heatpack_tp": "Dauer der Stufe",
+        "heatpack_s": "fester Anteil",
+        "heatpack_m": "Masse der Füllung",
+        "heatpack_UA": "Wärmeverlust je Kelvin",
+        "heatpack_Tma": "Schmelzpunkt und Lufttemperatur",
+        "heatpack_cs": "Wärmekapazität der Kristalle",
+        "heatpack_Tta": "Temperatur des Kissens und der Luft",
+        "heatpack_t": "Zeit",
+        "heatpack_U": "Wärmedurchgangskoeffizient",
+        "heatpack_A": "Fläche",
+        "heatpack_h": "Wärmeübergangszahl an der Luft",
+        "heatpack_d": "Dicke der Wollfilzhülle",
+        "heatpack_k": "Wärmeleitfähigkeit von Wollfilz",
+        "heatpack_E": "abgegebene Wärme je Kilogramm",
+        "heatpack_Ts": "Temperatur des Salzes",
+        "heatpack_Tend": "Lufttemperatur, zugleich Endtemperatur",
+        "heatpack_cls": "Wärmekapazität der Flüssigkeit und der Kristalle",
+        "heatpack_Tsurf": "höchste gemessene Oberflächentemperatur"
+      }
+    }
+  }
+}

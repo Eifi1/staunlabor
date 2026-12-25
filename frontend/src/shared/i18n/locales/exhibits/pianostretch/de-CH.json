@@ -1,0 +1,145 @@
+{
+  "experiments": {
+    "pianostretch": {
+      "at": {
+        "octave": "Zwei Tasten mit demselben Namen, eine Oktave auseinander: Die obere Saite soll genau doppelt so schnell schwingen wie die untere. Stellt man sie genau so ein, klingt die Oktave auf einem Klavier unruhig. Sie schwebt, das heisst, der Klang wird abwechselnd lauter und leiser.",
+        "tune": "Stimmen Sie die obere Saite einmal nach Zahlen und einmal wie nach Gehör, und schalten Sie den Ton ein. Was wird ruhiger, und was nicht?"
+      },
+      "view_octave": "Fünf Paare von Teiltönen zweier Saiten: links ihr Abstand, rechts zwei Sekunden ihrer Schwebung",
+      "view_keyboard": "Drei Kurven über der Tastatur: wie weit jedes A nach dem Stimmen über oder unter seinem Platz nach Zahlen liegt",
+      "view_partials": "Wie weit die ersten zehn Teiltöne der Saiten A0 und A4 über den ganzen Vielfachen liegen",
+      "play": {
+        "title": "Eine Oktave stimmen",
+        "hint": "Wählen Sie, wonach gestimmt wird, oder ziehen Sie die Oktave selbst auseinander. Achten Sie auf die Bänder.",
+        "tune": "Stimmen",
+        "untune": "Zurück zu 2 : 1",
+        "strings": "Saiten",
+        "strings_grand": "Flügel",
+        "strings_upright": "Klavier",
+        "strings_ideal": "ohne Steifigkeit",
+        "rule": "Oktave gestimmt",
+        "rule_numbers": "nach Zahlen",
+        "rule_first": "2:1 still",
+        "rule_second": "4:2 still",
+        "rule_tuner": "nach Gehör",
+        "key": "Untere Taste",
+        "key_hint": "Von links gezählt. A4 ist Taste 49 mit 440 Hz; die obere Saite gehört zur Taste zwölf Plätze weiter rechts. Die Notennamen sind die internationalen: B ist hier das deutsche H.",
+        "stretch": "Oktave weiter als 2 : 1 um",
+        "stretch_hint": "In Cent (ct), Hundertsteln eines Halbtons. Die untere Saite bleibt, wo sie nach Zahlen hingehört; die obere wird höher gestimmt.",
+        "sound_hint": "Beide Saiten als Dauerton, ihre Teiltöne nach oben hin leiser: der n-te ein n-tel so stark wie der erste, eine Annahme. Achten Sie auf das An- und Abschwellen.",
+        "upper": "Grundton der oberen Saite",
+        "double": "Das Doppelte der unteren",
+        "second_partial": "Zweiter Teilton der unteren",
+        "tuner_width": "Weiter wie nach Gehör",
+        "caption": "Jede Zeile ist ein Paar von Teiltönen, die sich fast treffen: 4:2 ist der vierte der unteren Saite und der zweite der oberen. Links ihr Abstand, dunkel der untere, farbig der obere. Rechts zwei Sekunden: Wo das Band schmal wird, ist das Paar leise. Farbiges Band: still, weniger als eine Schwebung in 20 Sekunden. Grauer Balken: mehr als 20 in der Sekunde. Blasse Zeile: über 20 000 Hz, nicht zu hören.",
+        "keyboard_caption": "Wie viele Cent jedes A über oder unter seinem Platz nach Zahlen liegt, wenn man von A4 aus Oktave um Oktave stimmt. Grau: die Oktave, die oben eingestellt ist.",
+        "status": {
+          "all": "Alle hörbaren Paare sind still: Diese Oktave ist ganz ruhig.",
+          "some": "Still: {{quiet}}. Am schnellsten schwebt {{fast}}, {{quickly}}-mal in der Sekunde.",
+          "none": "Kein Paar ist still. Am langsamsten schwebt {{slow}}, {{slowly}}-mal in der Sekunde, am schnellsten {{fast}}, {{quickly}}-mal."
+        }
+      },
+      "legend": {
+        "tuner": "wie nach Gehör, im Modell",
+        "second": "immer Paar 4:2 still",
+        "first": "immer Paar 2:1 still"
+      },
+      "sweet": {
+        "answer": "Weil Klaviersaiten steif sind. Stahldraht wehrt sich gegen das Biegen, und das lässt vor allem die hohen Teiltöne schneller schwingen. Sie liegen darum etwas über dem Doppelten, Dreifachen, Vierfachen des Grundtons. Im Modell hat der zweite Teilton von A4 880.9 statt 880 Hz. Ein A5 mit genau 880 Hz schwebt damit 0.9-mal in der Sekunde. Ruhig wird dieses Paar erst, wenn man A5 höher stimmt.",
+        "caption": "So viele Cent liegen die ersten zehn Teiltöne zweier Flügelsaiten über den ganzen Vielfachen, im Modell. Ein Halbton hat 100 Cent.",
+        "compromise": "Ganz ruhig wird die Oktave trotzdem nicht. Jedes Paar verlangt eine eigene Weite: bei A4 das erste 1.8 Cent, das zweite 3.6, das fünfte 15. Wer nach Gehör stimmt, sucht darum einen Kompromiss. In diesem Modell liegt er bei A4 zwischen den ersten beiden Paaren, im Bass bei höheren.",
+        "sum": "Und die Weiten summieren sich, denn jede Oktave wird an der vorigen gestimmt. Beim Flügel des Modells liegt das tiefste A am Ende 13 Cent zu tief und das höchste 25 Cent zu hoch, beim Klavier 31 und 28. Typisch sind an echten Instrumenten bis etwa 30 Cent nach beiden Seiten. Die Linie heisst Railsback-Kurve, nach dem Physiklehrer, der sie in den 1930er-Jahren als Erster mass."
+      },
+      "model": {
+        "intro": "Das Modell kennt nur zwei Saiten und ihre Teiltöne. Es fragt, welche Teiltöne sich fast treffen und wie oft sie dann schweben.",
+        "partials": "Teilton n einer steifen Saite. Mit B = 0 wären es genaue Vielfache. Weil n im Quadrat steht, rücken die hohen Teiltöne am weitesten ab: Der zehnte von A4 liegt 59 Cent zu hoch, mehr als einen halben Halbton.",
+        "stiffness": "Woher B kommt: Ein dicker, kurzer, schwach gespannter Draht ist steif. Die Formel gilt für blanken Draht. Basssaiten müssen schwer sein und werden darum mit Kupfer umwickelt, statt den Draht nur dicker zu machen. Die Seite rechnet nicht mit dieser Formel, sondern nimmt B aus Messungen.",
+        "beats": "Teilton 2ρ der unteren Saite liegt neben Teilton ρ der oberen: der zweite neben dem ersten, der vierte neben dem zweiten. So viele Hertz sie auseinanderliegen, so oft schwebt das Paar in der Sekunde.",
+        "width": "Um so viele Cent muss die Oktave weiter sein als 2 : 1, damit dieses Paar still ist. 1200 Cent sind eine Oktave. Für jedes höhere Paar kommt mehr heraus, also schweigen nie alle zugleich, solange die Saiten steif sind.",
+        "bass": "Das erste Paar allein erklärt die Höhen, nicht den Bass: Damit läge das höchste A des Flügels 24 Cent zu hoch, das tiefste aber nur 1.3 Cent zu tief. Bei tiefen Tönen sind viele Teiltöne stark, und beim Stimmen zählen auch höhere Paare.",
+        "ear": "Auch das Gehör trägt bei. In einem Versuch (Jaatinen und Pätynen, 2022) stimmten Fachleute künstliche Klavierklänge, deren Teiltöne genaue Vielfache waren. Erklangen die Töne zusammen, wurden die Oktaven kaum gespreizt. Erklangen sie nacheinander, wurden sie trotzdem weiter als 2 : 1. Das Modell weiss davon nichts.",
+        "links": "Wie Schwebungen entstehen, und warum auch die Quinten eines Klaviers nicht rein sind:"
+      },
+      "computed": {
+        "intro": "Nichts läuft hier in der Zeit ab, jede Zahl folgt sofort aus einer Formel. Die Kurven für Saiten und Gehör stammen aus einer Doktorarbeit (François Rigaud, 2013), die sie an Aufnahmen einzelner Klaviertöne anpasste.",
+        "strings": "B längs der Tastatur; m ist die Tastennummer plus 20, also 69 für A4. Ein Teil wächst zu den Höhen hin, der andere zum Bass. Der Bassteil hat beim Flügel die Steigung −0.1239 und den Anfang −6.486, beim Klavier −0.0864 und −6.336.",
+        "tuner": "Auf welches Paar man beim Stimmen hört: im Bass auf ein hohes, ganz oben auf das erste; Werte dazwischen sind ein Kompromiss. κ, m₀ und α sind beim Flügel 3.470, 58.03 und 15.93, beim Klavier 3.715, 56.59 und 25.15. Das ist eine geglättete Kurve; die einzelnen Oktaven streuen deutlich um sie.",
+        "sum": "So weit liegt eine Taste über ihrem Platz nach Zahlen: eine Oktave höher um die Weite dieser Oktave mehr. Man beginnt bei A4 und rechnet nach unten ebenso.",
+        "pianos": "Der Flügel ist einer von dreien, die in der Arbeit als gut gestimmt galten, mit seiner eigenen Kurve. Das Klavier war verstimmt; für dieses nimmt die Arbeit die gemittelte Kurve der drei Flügel und schlägt damit eine Stimmung vor. Saiten ohne Steifigkeit gibt es nicht; mit ihnen hätten die Zahlen recht.",
+        "left_out": "Weggelassen ist, dass die Saiten ihren Steg mitbewegen, dass zu den meisten Tasten mehrere Saiten gehören, wie laut jeder Teilton ist und wie er verklingt. Und beim Stimmen achtet man auch auf andere Intervalle als die Oktave. Jede wirkliche Stimmung ist darum etwas anders."
+      },
+      "symbols": {
+        "fn": "Frequenz von Teilton n",
+        "n": "Nummer des Teiltons",
+        "F0": "Grundton derselben Saite ohne Steifigkeit",
+        "B": "Steifigkeitszahl der Saite",
+        "E": "Elastizitätsmodul des Drahts",
+        "diameter": "Durchmesser des Drahts",
+        "T": "Spannkraft der Saite",
+        "L": "schwingende Länge",
+        "b": "Schwebungen des Paars in der Sekunde",
+        "f2r": "Teilton 2ρ der unteren Saite",
+        "fr": "Teilton ρ der oberen Saite",
+        "rho": "Nummer des Paars, 1 = 2:1, 2 = 4:2",
+        "s": "Weite über 2 : 1, die das Paar still macht",
+        "Blow": "Steifigkeitszahl der unteren Saite",
+        "Bup": "Steifigkeitszahl der oberen Saite",
+        "m": "Tastennummer plus 20",
+        "bassline": "Steigung und Anfang der Bassgeraden",
+        "trebleline": "Steigung und Anfang der Diskantgeraden",
+        "kappa": "wie viel höher das Paar im tiefen Bass liegt",
+        "m0": "Mitte des Übergangs",
+        "alpha": "Breite des Übergangs",
+        "erf": "Fehlerfunktion, ein glatter Übergang von −1 zu 1",
+        "d": "Abweichung vom Platz nach Zahlen",
+        "stuner": "Weite dieser Oktave über 2 : 1"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "pianostretch_B": "Steifigkeitszahl der unteren Saite",
+        "pianostretch_B2": "Steifigkeitszahl der oberen Saite",
+        "pianostretch_s": "Weite über 2 : 1, die das Paar still macht",
+        "pianostretch_b": "Schwebungen des Paars in der Sekunde",
+        "pianostretch_d": "Abweichung vom Platz nach Zahlen",
+        "pianostretch_f1": "Frequenz von A4"
+      },
+      "cases": {
+        "pianostretch": {
+          "textbook": {
+            "title": "Das Lehrbuchbeispiel: 1.3 Cent",
+            "setting": "Flügel, Taste 45 (F4), Paar 2:1 still.",
+            "reads": "So viel weiter wird die Oktave, wenn die obere Saite den zweiten Teilton der unteren trifft.",
+            "why": "Prüft die Weite des ersten Paars. Die Saite hat im Modell B = 0.00049 statt der runden 0.0005 der Quelle, und diese rundet auch das Ergebnis."
+          },
+          "fork": {
+            "title": "220 und 442 Hz: zwei Schwebungen",
+            "setting": "Saiten ohne Steifigkeit, Taste 37 (A3), Oktave um 7.85 Cent weiter.",
+            "reads": "Der zweite Teilton der unteren Saite hat 440 Hz, die obere 442.",
+            "why": "Prüft die Schwebungen am einfachsten Fall, ohne Steifigkeit."
+          },
+          "bass": {
+            "title": "Das tiefste A: rund 30 Cent zu tief",
+            "setting": "Klavier, wie nach Gehör von A4 bis A0 gestimmt.",
+            "reads": "Vier Oktaven, jede etwas zu weit, addieren sich.",
+            "why": "Prüft die ganze Kette nach unten, das linke Ende der Kurve. Die Quelle nennt einen runden, typischen Wert; das Modell sagt 30.7 Cent, beim Flügel nur 13."
+          },
+          "numbers": {
+            "title": "A4 und A5 nach Zahlen: 0.94 Schwebungen",
+            "setting": "Flügel, Taste 49 (A4), nach Zahlen.",
+            "reads": "Um so viel liegt der zweite Teilton von A4 über 880 Hz, der Frequenz von A5.",
+            "why": "Prüft, dass eine genau verdoppelte Oktave auf steifen Saiten schwebt.",
+            "step": "Die Quelle gibt fₙ = n·F₀·√(1 + B·n²). Der zweite Teilton geteilt durch den ersten ist also 2·√((1 + 4B)/(1 + B)). Mit B = 0.00071 aus ihrer Kurve für die hohen Saiten und 440 Hz für den ersten bleiben 0.94 Hz über 880."
+          },
+          "four_two": {
+            "title": "Paar 4:2 still: 3.6 Cent",
+            "setting": "Flügel, Taste 49 (A4), Paar 4:2 still.",
+            "reads": "So viel weiter muss die Oktave sein, damit der vierte Teilton unten den zweiten oben trifft.",
+            "why": "Prüft, dass das zweite Paar etwa doppelt so viel verlangt wie das erste mit 1.8 Cent.",
+            "step": "Gleichung 4.2 der Quelle mit ρ = 2 gibt das Verhältnis der Grundtöne ohne Steifigkeit. Der wirkliche erste Teilton jeder Saite liegt um den Faktor √(1 + B) höher; damit wird daraus das Verhältnis der ersten Teiltöne, in Cent gerechnet."
+          }
+        }
+      }
+    }
+  }
+}

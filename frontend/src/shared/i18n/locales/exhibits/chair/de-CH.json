@@ -1,0 +1,108 @@
+{
+  "experiments": {
+    "chair": {
+      "kinds": {
+        "chair": "Der Stuhl",
+        "skewed": "Der verzogene Stuhl",
+        "scattered": "Die Stäbe"
+      },
+      "at": {
+        "boxes": "Ein langer Kasten steht auf einem Tisch, mit drei Gucklöchern nebeneinander in der Front. Durch jedes sieht man einen Stuhl.",
+        "round": "Dann schaut man von der Seite in den Kasten: Hinter dem ersten Loch steht ein Stuhl; hinter dem zweiten ein verzogener Stuhl – Beine verschieden lang, eine Sitzfläche, die kein Quadrat ist; hinter dem dritten hängen Stäbe in der Luft, die sich nirgends berühren."
+      },
+      "model": {
+        "directions": "Ein Auge an einem Loch sieht Richtungen, keine Entfernungen. Jeder Punkt P kann auf seiner Sichtlinie vom Auge E aus näher oder weiter rücken, ohne dass sich das Bild ändert:",
+        "skewed": "Der verzogene Stuhl rückt jeden Punkt um einen Faktor, der sich über den Stuhl hinweg stetig ändert. Diese Abbildung erhält jede Gerade durch das Auge, also bleiben gerade Stäbe gerade und Gelenke verbunden – es ist ein Stuhl, nur nicht der, den Sie meinen:",
+        "scattered": "Die Stäbe rücken jeder um einen eigenen Faktor. Jeder bleibt ein Stab in derselben Richtung, aber zwei Stäbe, die sich in einem Gelenk trafen, treffen sich nur noch auf der Sichtlinie – in zwei verschiedenen Tiefen.",
+        "cave": "Platon erzählt von Gefangenen in einer Höhle, die nur Schatten an der Wand sehen und sie für die Dinge selbst halten. Das Guckloch ist diese Wand: ein Bild und unzählige Gegenstände, die es werfen könnten. Der Blick um den Kasten herum ist der Schritt aus der Höhle."
+      },
+      "sweet": {
+        "question": "Wie genau muss das Loch sein? Rückt das Auge um δ zur Seite, so laufen zwei Punkte, die in den Abständen d₁ und d₂ hintereinander lagen, um etwa so viel auseinander:",
+        "tolerance": "Bei diesen Kästen öffnet sich ein Gelenk der Stäbe auf eine Bogenminute – was ein scharfes Auge unterscheidet – schon nach {{tolerance}} mm. Ein zweites Auge, {{baseline}} mm daneben, sieht die Lücken {{binocular}}° breit: darum ein Loch und ein Auge.",
+        "brain": "Dass die Stäbe durch ein grösseres Loch trotzdem als Stuhl erscheinen, ist das Werk des Gehirns: Die Pupille verwischt jeden Punkt ein wenig, und eine verwischte Lücke in falscher Tiefe wird als Stuhl gelesen – weil es Stühle eben gibt. Der verzogene Stuhl fällt nie auseinander; bewegt sich das Auge, verbiegt sich nur seine Form."
+      },
+      "figures": {
+        "tolerance": "Auge darf rücken",
+        "binocular": "Lücke, zweites Auge",
+        "acuity": "Auge löst auf",
+        "joints": "Gelenke"
+      },
+      "equations": {
+        "slide": "Wohin ein Punkt rücken darf, ohne dass sich das Bild ändert: überallhin auf der Linie vom Auge durch ihn hindurch, näher oder weiter weg.",
+        "skew": "Eine Regel für den ganzen Stuhl: Jeder Punkt rückt um einen Faktor, der davon abhängt, wo er liegt – so bleiben gerade Stäbe gerade.",
+        "gap": "Wie weit zwei Punkte, die hintereinander lagen, auseinanderliegen, wenn das Auge sich bewegt hat: Je verschiedener ihre Abstände, desto schneller trennen sie sich."
+      },
+      "symbols": {
+        "p": "ein Punkt des Stuhls",
+        "p_moved": "wohin dieser Punkt rückt",
+        "eye": "das Auge, am Loch",
+        "lambda": "wie weit auf seiner Sichtlinie: über 1 weiter weg, unter 1 näher",
+        "w": "eine feste Richtung, die bestimmt, wie sich der Faktor über den Stuhl ändert",
+        "dot": "das Skalarprodukt: wie weit der Punkt in dieser Richtung liegt",
+        "gap": "der Winkel zwischen den beiden Punkten, wie das Auge sie sieht",
+        "delta": "wie weit sich das Auge seitwärts bewegt hat",
+        "distances": "die Abstände der beiden Punkte vom Auge"
+      },
+      "auto": "Automatisch: einmal herum",
+      "auto_hint": "Die Ansicht ruht zwei Sekunden bei den Löchern, geht dann einmal um die Kammer herum und zurück. Berühren Sie einen Regler, um zu übernehmen.",
+      "views": {
+        "title": "In der Kammer",
+        "hint": "Drehen und kippen Sie die Ansicht: Alle drei bewegen sich zusammen. Bei 0° und 0° schauen Sie genau von der Stelle der Löcher – und die drei werden ein Stuhl.",
+        "view": "{{name}}, vom gedrehten Blickpunkt aus gesehen",
+        "align": "Durch die Löcher schauen",
+        "aligned": "Durch die Löcher: ein Stuhl, dreimal",
+        "apart": "Von hier aus: drei verschiedene Dinge",
+        "turn": "Drehen",
+        "tilt": "Kippen",
+        "eye": "Auge seitwärts verschoben",
+        "eye_hint": "Bei 65 mm sieht das andere Auge hin."
+      }
+    },
+    "checks": {
+      "cases": {
+        "chair": {
+          "one_picture": {
+            "title": "Durch das Loch: ein Bild",
+            "setting": "Blick genau durch das Guckloch, ohne Drehung und ohne Neigung.",
+            "reads": "Ein Punkt (X, Y, Z) landet im Bild bei (f·X/Z, f·Y/Z); alle Punkte auf einer Sehlinie landen am selben Ort.",
+            "why": "Prüft, dass verzogener Stuhl und verstreute Stäbe Ecke für Ecke dasselbe Bild geben wie der Stuhl: Die Bilder liegen 10⁻¹⁶ auseinander, also gar nicht."
+          },
+          "straight_rods": {
+            "title": "Verzogen, aber gerade",
+            "setting": "Der verzogene Stuhl: je ein Punkt bei ¼, ½ und ¾ jedes Stabs.",
+            "reads": "Eine projektive Abbildung erhält gerade Linien: Der verzogene Stuhl hat gerade Stäbe, die sich an den Ecken treffen.",
+            "why": "Prüft die Verzerrung der Seite: Die Punkte liegen 10⁻¹⁶ m neben dem Stab, also auf ihm."
+          },
+          "parallax": {
+            "title": "Wie weit das Auge wandern darf",
+            "setting": "Die verstreuten Stäbe; das Auge seitwärts oder nach oben geschoben, bis die erste Ecke eine Bogenminute aufgeht.",
+            "reads": "Zwei Punkte auf einer Sehlinie in d₁ und d₂ gehen um δ·sin φ·|1/d₁ − 1/d₂| auseinander, wenn das Auge um δ wandert.",
+            "why": "Prüft die 0.16 mm, die die Seite nennt: weniger als das Guckloch. Die Seite sucht sie durch Halbieren, hier steht die Formel; beide treffen sich auf 4 · 10⁻⁵.",
+            "step": "Die Quelle gibt, wie schnell ein Punkt quer zur Sehlinie wandert, V·sin φ/d. Für zwei Punkte die Differenz, für einen kleinen Weg δ statt V·t."
+          },
+          "second_eye": {
+            "title": "Was das zweite Auge sieht",
+            "setting": "Die verstreuten Stäbe, das zweite Auge 65 mm neben dem ersten.",
+            "reads": "Für kleine Winkel gehen die Ecken um b·sin φ·|1/d₁ − 1/d₂| auseinander.",
+            "why": "Prüft die 6.6° der Seite, der Grund für das einzelne Guckloch. Die Formel liegt 1.7 % zu hoch, weil 65 mm bei Stäben einen halben Meter weit kein kleiner Schritt mehr sind; die Seite rechnet den Winkel genau.",
+            "step": "Die Quelle gibt die Disparität für kleine Winkel; die 65 mm sind der Augenabstand Erwachsener aus der zweiten (im Mittel um 63 mm)."
+          }
+        }
+      },
+      "symbols": {
+        "xy": "Ort im Bild",
+        "XYZ": "Ort des Punkts vom Auge aus, Z nach vorn",
+        "focal": "Abstand des Bildschirms vom Auge",
+        "P": "ein Punkt des Stuhls",
+        "eye": "das Auge im Guckloch",
+        "w": "die Verzerrung",
+        "delta": "Weg des Auges",
+        "alpha": "Sehschärfe, eine Bogenminute",
+        "phi": "Winkel zwischen Bewegung und Sehlinie",
+        "d12": "Abstände der beiden Enden vom Auge",
+        "eta": "Winkel zwischen den beiden Enden",
+        "b": "Augenabstand"
+      }
+    }
+  }
+}

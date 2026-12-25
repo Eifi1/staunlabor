@@ -1,0 +1,138 @@
+[
+ {
+  "key": "blah",
+  "unit": "",
+  "expected": 18.0,
+  "measured": 18.0,
+  "deviation": 0.0,
+  "tolerance": 0.0,
+  "derived": false,
+  "setting": {
+   "source": "blah",
+   "back": 1000.0
+  },
+  "sources": [
+   {
+    "cite": "A. Feldspar, “An Explanation of the Deflate Algorithm” (1997), §LZ77 compression",
+    "url": "https://www.zlib.net/feldspar.html",
+    "quote": "It turns out that the 18 characters that start at the second character are identical to the 18 characters that start at the seventh character. … It turns out our highly compressible data can be compressed down to just this: Blah b[D=5, L=18]!"
+   },
+   {
+    "cite": "P. Deutsch, “DEFLATE Compressed Data Format Specification version 1.3”, RFC 1951 (1996), §3.2.3",
+    "url": "https://www.rfc-editor.org/rfc/rfc1951.txt",
+    "quote": "Note also that the referenced string may overlap the current position; for example, if the last 2 bytes decoded have values X and Y, a string reference with <length = 5, distance = 2> adds X,Y,X,Y,X to the output stream."
+   }
+  ]
+ },
+ {
+  "key": "file",
+  "unit": "bit",
+  "expected": 80.0,
+  "measured": 80.0,
+  "deviation": 0.0,
+  "tolerance": 0.0,
+  "derived": true,
+  "setting": {
+   "source": "blah",
+   "back": 1000.0
+  },
+  "sources": [
+   {
+    "cite": "P. Deutsch, “DEFLATE Compressed Data Format Specification version 1.3”, RFC 1951 (1996), §3.2.3",
+    "url": "https://www.rfc-editor.org/rfc/rfc1951.txt",
+    "quote": "Each block of compressed data begins with 3 header bits containing the following data: first bit BFINAL, next 2 bits BTYPE"
+   },
+   {
+    "cite": "P. Deutsch, “DEFLATE Compressed Data Format Specification version 1.3”, RFC 1951 (1996), §3.2.5, the tables of the length and the distance codes",
+    "url": "https://www.rfc-editor.org/rfc/rfc1951.txt",
+    "quote": "268 1 17,18 … 273 3 35-42 … 285 0 258 … 0 0 1 … 4 1 5,6"
+   },
+   {
+    "cite": "P. Deutsch, “DEFLATE Compressed Data Format Specification version 1.3”, RFC 1951 (1996), §3.2.6",
+    "url": "https://www.rfc-editor.org/rfc/rfc1951.txt",
+    "quote": "Lit Value Bits … 0 - 143 8 … 144 - 255 9 … 256 - 279 7 … 280 - 287 8 … Distance codes 0-31 are represented by (fixed-length) 5-bit codes, with possible additional bits as shown in the table"
+   }
+  ]
+ },
+ {
+  "key": "run",
+  "unit": "bit",
+  "expected": 46.0,
+  "measured": 46.0,
+  "deviation": 0.0,
+  "tolerance": 0.0,
+  "derived": true,
+  "setting": {
+   "source": "run",
+   "back": 1000.0
+  },
+  "sources": [
+   {
+    "cite": "P. Deutsch, “DEFLATE Compressed Data Format Specification version 1.3”, RFC 1951 (1996), §3.2.3",
+    "url": "https://www.rfc-editor.org/rfc/rfc1951.txt",
+    "quote": "Each block of compressed data begins with 3 header bits containing the following data: first bit BFINAL, next 2 bits BTYPE"
+   },
+   {
+    "cite": "P. Deutsch, “DEFLATE Compressed Data Format Specification version 1.3”, RFC 1951 (1996), §3.2.5, the tables of the length and the distance codes",
+    "url": "https://www.rfc-editor.org/rfc/rfc1951.txt",
+    "quote": "268 1 17,18 … 273 3 35-42 … 285 0 258 … 0 0 1 … 4 1 5,6"
+   },
+   {
+    "cite": "P. Deutsch, “DEFLATE Compressed Data Format Specification version 1.3”, RFC 1951 (1996), §3.2.6",
+    "url": "https://www.rfc-editor.org/rfc/rfc1951.txt",
+    "quote": "Lit Value Bits … 0 - 143 8 … 144 - 255 9 … 256 - 279 7 … 280 - 287 8 … Distance codes 0-31 are represented by (fixed-length) 5-bit codes, with possible additional bits as shown in the table"
+   }
+  ]
+ },
+ {
+  "key": "longer",
+  "unit": "bit",
+  "expected": 34.0,
+  "measured": 34.0,
+  "deviation": 0.0,
+  "tolerance": 0.0,
+  "derived": true,
+  "setting": {
+   "source": "text",
+   "text": "xyz",
+   "back": 1000.0
+  },
+  "sources": [
+   {
+    "cite": "P. Deutsch, “DEFLATE Compressed Data Format Specification version 1.3”, RFC 1951 (1996), §3.2.6",
+    "url": "https://www.rfc-editor.org/rfc/rfc1951.txt",
+    "quote": "Lit Value Bits … 0 - 143 8 … 144 - 255 9 … 256 - 279 7 … 280 - 287 8 … Distance codes 0-31 are represented by (fixed-length) 5-bit codes, with possible additional bits as shown in the table"
+   },
+   {
+    "cite": "P. Deutsch, “DEFLATE Compressed Data Format Specification version 1.3”, RFC 1951 (1996), §1.1",
+    "url": "https://www.rfc-editor.org/rfc/rfc1951.txt",
+    "quote": "A simple counting argument shows that no lossless compression algorithm can compress every possible input data set. For the format defined here, the worst case expansion is 5 bytes per 32K-byte block, i.e., a size increase of 0.015% for large data sets."
+   }
+  ]
+ },
+ {
+  "key": "rarity",
+  "unit": "",
+  "expected": 36.1218996948,
+  "measured": 36.1218996948,
+  "deviation": 0.0,
+  "tolerance": 1e-09,
+  "derived": true,
+  "setting": {
+   "source": "blah",
+   "back": 1000.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Lossless compression”, §Limitations",
+    "url": "https://en.wikipedia.org/wiki/Lossless_compression",
+    "quote": "Lossless data compression algorithms cannot guarantee compression for all input data sets. In other words, for any lossless data compression algorithm, there will be an input data set that does not get smaller when processed by the algorithm … This is easily proven by use of the pigeonhole principle"
+   },
+   {
+    "cite": "P. Deutsch, “DEFLATE Compressed Data Format Specification version 1.3”, RFC 1951 (1996), §1.1",
+    "url": "https://www.rfc-editor.org/rfc/rfc1951.txt",
+    "quote": "A simple counting argument shows that no lossless compression algorithm can compress every possible input data set. For the format defined here, the worst case expansion is 5 bytes per 32K-byte block, i.e., a size increase of 0.015% for large data sets."
+   }
+  ]
+ }
+]

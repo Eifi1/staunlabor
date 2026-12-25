@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "tiles": {
+      "at": {
+        "wall": "A falon fekete és fehér négyzetek váltakoznak, sor sor után, minden sor fél csempével eltolva az alatta lévőhöz képest, köztük keskeny szürke fugák. A fugák egyenesek és párhuzamosak – mégis ferdének látszanak: az egyik emelkedik, a következő süllyed, mint hosszú ékek.",
+        "change": "A sorok eltolhatók, amíg a csempék csíkokat vagy sakktáblát nem alkotnak, és a fugák világosabbá vagy sötétebbé tehetők. Csíkokkal és sakktáblával a vonalak egyenesek, fehér vagy fekete fugákkal majdnem azok.",
+        "ruler": "Tegyen vonalzót egy fugához: egyenes. Ha elveszi, újra megbillen."
+      },
+      "view_wall": "A fal a csempéivel és fugáival",
+      "view_close": "A bekeretezett fuga közelről, négyszer magasabbra rajzolva, mint szélesre",
+      "view_filtered": "A bekeretezett fuga közelről, szűrve, ahogy a szem első sejtjei látják",
+      "play": {
+        "title": "A fal",
+        "hint": "Tolja el az alsó sort, tegye világosabbá vagy sötétebbé a fugákat, és tegye fel a vonalzót. A második kép a bekeretezett fugát mutatja közelről: ahogy van, vagy szűrve, ahogy a szem első sejtjei továbbadják.",
+        "caption_wall": "A fal; bekeretezve a fuga, amelyet a második kép nagyítva mutat",
+        "caption_close": "A fuga közelről, négyszer magasabb, mint széles",
+        "caption_filtered": "Szűrve: világos, ahol a kép világosabb a környezeténél, sötét, ahol sötétebb; a vonal a modell dőlését mutatja, négyszer meredekebben",
+        "filtered": "Szűrt kép",
+        "filtered_hint": "A fugát úgy mutatja, ahogy a szem első sejtjei továbbadják: két Gauss-harang különbségeként.",
+        "ruler": "Vonalzó felhelyezése",
+        "ruler_hint": "Egyenes vonalzó egy fuga mentén; húzza át egy másikhoz.",
+        "offset": "Az alsó sor eltolása",
+        "offset_hint": "Mennyivel van a bekeretezett fuga alatti sor jobbra tolva a fölötte lévőhöz képest: 0 csíkokat ad, 1 sakktáblát.",
+        "tile_unit": "csempe",
+        "grey": "A fugák világossága",
+        "grey_hint": "Mennyi fényt vernek vissza a fugák a fehér csempékhez képest: 0 % fekete, 100 % fehér."
+      },
+      "status": {
+        "rises": "A modellben a bekeretezett fuga jobbra {{tilt}}°-ot emelkedik; a fölötte és alatta lévő fugák ugyanennyit süllyednek: ékek.",
+        "falls": "A modellben a bekeretezett fuga jobbra {{tilt}}°-ot süllyed; a fölötte és alatta lévő fugák ugyanennyit emelkednek: ékek.",
+        "straight": "A modellben a fugák egyenesek."
+      },
+      "figures": {
+        "tilt": "A bekeretezett fuga dőlése",
+        "wedge": "Ék két fuga között",
+        "arcmin": "Fugaszélesség Gregory és Heard falán"
+      },
+      "chart": {
+        "hint": "A modell dőlése a fugák minden világosságánál, feketétől fehérig, az Ön eltolásával és fugaszélességével.",
+        "tilt": "Dőlés",
+        "grey": "A fugák világossága",
+        "now": "Ön"
+      },
+      "change": {
+        "title": "A fugák megváltoztatása",
+        "hint": "Milyen szélesek a fugák egy csempe magasságához képest. A széles fugák megfordítják a modell dőlését.",
+        "mortar": "Fugaszélesség",
+        "mortar_hint": "A fugák szélessége a csempemagasság százalékában. Gregory és Heard csempéi 7,5 cm magasak voltak, 2 m-ről nézve.",
+        "chart_hint": "A modell dőlése minden fugaszélességnél, az Ön eltolásával és világosságával. Ahol a görbe nulla alá esik, ott a bekeretezett fuga a modellben a másik irányba dől.",
+        "width": "Fugaszélesség"
+      },
+      "model": {
+        "intro": "A szem első sejtjei nem egy hely fényét jelentik, hanem azt, mennyivel világosabb vagy sötétebb a környezeténél. A modell (Morgan és Moulden, 1986) így szűri a fal képét, és megnézi, mi lesz a szürke fugából.",
+        "dog": "Minden sejt egy kis foltot pozitívan, körülötte egy nagyobb udvart negatívan számol: két Gauss-harang különbsége, amelyek együtt semmit sem adnak. Egy egyenletes felület ezért nullát ad.",
+        "blur": "A fal téglalapokból áll, csempékből és fugákból. Egy Gauss-harang egy téglalapot két hibafüggvény szorzatára oszt el, egyre keresztben, egyre függőlegesen; így a szűrt kép minden helyen pontos.",
+        "middle": "Két fekete csempe közötti fuga közepén, minden fehértől messze: a belső harangnak a fugára eső része, mínusz a külsőé, szorozva a fuga világosságával.",
+        "pieces": "Szűrve egy szürke fuga rövid világos és sötét darabokra esik szét: világosra, ahol két fekete csempe között fut, sötétre két fehér között. Ahol egy fekete és egy fehér csempe eltolva találkozik, a darabok ferdén állnak, fent jobbrább, mint lent: „csavart zsinór”, ahogy Fraser 1908-ban rajzolta. A modell azt méri, mennyire ferdék.",
+        "lean": "Minden világos darab +1-et, minden sötét −1-et ér, a területével a súlypontjában. D megmondja, hol vannak a darabok a fuga mentén, C pedig, hogyan tolódik el ez a hely a fuga alsó szélétől a felsőig. θ a dőlés; pozitív értéknél a fuga jobbra emelkedik.",
+        "numbers": "Ennek az oldalnak a falán (fél csempével eltolva, a fugák fele olyan világosak, mint a fehér csempék, egy csempe 4 %-ának megfelelő szélességűek) a bekeretezett fuga a modellben 1,09°-ot emelkedik, a következő ugyanennyit süllyed: 2,19°-os ékek. A két fekete csempe közötti fuga közepén a szűrő 0,107-et ad. Fekete vagy fehér fugákkal 0,008° marad, ennek egy százada sem; csíkokkal és sakktáblával semmi. Egy csempe 5,7 %-ánál szélesebb fugáknál, Gregory és Heard falán 7,3′-nél, a modell dőlése megfordul."
+      },
+      "symbols": {
+        "K": "súly, amellyel egy sejt az r távolságban lévő fényt számolja, csempemagasság négyzetére vetítve",
+        "r": "távolság a sejt közepétől, csempemagasságban",
+        "sigma_c": "a belső harang szélessége: egy csempemagasság 2 %-a",
+        "sigma_s": "a külső harang szélessége: 1,6-szer akkora",
+        "F": "szűrt kép: pozitív, ha világosabb a környezeténél, negatív, ha sötétebb",
+        "L": "egy téglalap, csempe vagy fuga világossága: 0 fekete, 1 fehér",
+        "B": "egy x körüli Gauss-harang a-tól b-ig terjedő szakaszra eső része",
+        "xy": "hely a falon, keresztben és függőlegesen, csempemagasságban",
+        "ab": "egy téglalap végei, keresztben vagy függőlegesen, csempemagasságban",
+        "F_middle": "szűrt kép két fekete csempe közötti fuga közepén",
+        "g": "a fuga világossága: 0 fekete, 1 fehér",
+        "L_d": "a fekete csempék világossága: 0",
+        "w": "a fuga szélessége, csempemagasságban",
+        "theta": "a fuga dőlése a modellben, pozitív, ha jobbra emelkedik",
+        "DC": "összegek a darabokra: hol vannak, és ez hogyan tolódik el a fuga szélességén",
+        "s_k": "+1 világos darabra, −1 sötétre",
+        "A_k": "egy darabrész területe, csempemagasság négyzetében",
+        "xy_k": "a darabrész súlypontja: a fuga mentén és a közepe fölött, csempemagasságban",
+        "kappa": "π csempemagasságonként: egy fordulat két csempén, feketén és fehéren",
+        "x_erf": "a hely, ahol a hibafüggvényt számoljuk",
+        "n": "a sor tagjának sorszáma",
+        "dx": "mennyit tolódnak jobbra az egyenletesen ferde darabok a fuga alsó szélétől a felsőig, csempemagasságban"
+      },
+      "sweet": {
+        "cords": "A csalódás nem a falban van, hanem a látás első lépésében: a sejtek a környezettől való különbségeket jelentik, és így egy egyenes szürke fugából ferde világos és sötét darabok lánca lesz. A látás egy vonallá illeszti őket, amely ugyanúgy ferde, mint ők.",
+        "grey": "Ehhez szürke fugák kellenek: csak ezek lesznek világosak fekete csempék között és sötétek fehérek között. Egy fehér fuga szinte mindenhol világosabb a környezeténél, egy fekete szinte mindenhol sötétebb; a csempék sarkainál lévő foltokon kívül nincsenek darabok, amelyek ferdén állhatnának, és a vonal szinte egyenes.",
+        "offset": "És kell az eltolás: a csíkok és a sakktábla önmaguk tükörképei, ahol egy jobbra dőlés mellett egy ugyanakkora balra dőlés állna. A kettő között, ennek az oldalnak a falán, a bekeretezett fuga mindig ugyanarra dől, legjobban valamivel több mint fél csempénél – ahogy Gregory és Heard is látta: nincs hirtelen váltás, amikor a sorokat a közepen át tolják.",
+        "chart_hint": "A modell dőlése minden eltolásnál, a csíkoktól (0) a sakktábláig (1), az Ön fugáival.",
+        "offset_axis": "Eltolás (csempe)"
+      },
+      "computed": {
+        "system": "Nincs időlépés és nincs differenciálegyenlet: a szűrt kép zárt kifejezések összege, a dőlés egy összeg rajta. Az oldal maga számolja a hibafüggvényt, csupa pozitív tagból álló sorral, a böngészőben ugyanúgy, mint a Python-modellben; x = 6-tól 1-et ad, 2·10⁻¹⁷ pontossággal.",
+        "series": "A hibafüggvény pozitív tagokból álló sorként: semmi sem esik ki, és minden tag az előzőből egy szorzással és egy osztással következik.",
+        "grid": "A bekeretezett fugát egy rácson olvassuk le: egy periódus, két csempe hosszú, 200 cellában, a szélessége 16-ban. Minden cellát a közepe körül négy háromszögre osztunk, a szűrt képet rajtuk lineárisnak vesszük, és minden háromszöget ott vágunk el, ahol előjelet vált (Marr és Hildreth nullátmenetei); ami egy milliárdodnál kevésbé tér el a nullától, se világosnak, se sötétnek nem számít. Tükrözve a rács ugyanaz, ezért a csíkok és a sakktábla pontosan nullát adnak.",
+        "even": "Mit jelent θ: egyenletesen ferde, a fuga alsó szélétől a felsőig Δx-szel eltolt darabokra θ egy csempe hosszú darab hossztengelyének dőlése.",
+        "left_out": "Kihagyva, és kimondva: milyen erősen látják az emberek a dőlést – a modell az irányt adja meg, és hogy hol tűnik el; a szöge a darabok ferdesége, nem mért csalódás. A lépés a darabokból a látott vonalig, amelyet a látás sok darabon át tesz meg; Kitaoka és munkatársai azt találták, hogy egy kerek szűrő az ő ábráikon nem adott megbízhatóan csavart zsinórokat. A szem optikája, egyszerre működő sokféle szűrőmérete és a távolság: a szűrőnek itt egyetlen mérete van a csempékhez képest. És az enyhe dőlés, amelyet az emberek vékony fekete fugáknál még látnak (Münsterberg ábrája): ezt a modell elveszíti."
+      }
+    },
+    "checks": {
+      "cases": {
+        "tiles": {
+          "uniform": {
+            "title": "Egyenletes fekete: a szűrő nullát ad",
+            "setting": "Fekete fugák; két fekete csempe közötti fuga közepén leolvasva, negyed csempényire a legközelebbi fehértől.",
+            "reads": "Két Gauss-harang különbségének összege nulla; egyenletes felületre nem ad választ.",
+            "why": "Azt ellenőrzi, hogy a belső és a külső harang ugyanannyit nyom: ha az egyik nehezebb volna, egy egyenletesen fekete hely maradékot hagyna, és minden fuga hamis alapra kerülne.",
+            "step": "Fekete fuga fekete csempék között: ameddig a szűrő elér, minden fekete. A fehér csempék negyed csempényire vannak, a belső harang 12,5 szélességére; amennyi a külsőből még odaér, 10⁻¹⁴ alatt van."
+          },
+          "filter": {
+            "title": "Egy szürke fuga közepe fekete között: 0,107",
+            "setting": "Az oldal fala: fél csempével eltolva, a fugák fele olyan világosak, mint a fehér, egy csempe 4 %-ának megfelelő szélességűek; a két fekete csempe közötti fuga közepén leolvasva.",
+            "reads": "Annak valószínűsége, hogy egy normális eloszlású mennyiség L_a és L_b közé esik, ½(erf((L_b − μ)/(√2σ)) − erf((L_a − μ)/(√2σ))); két Gauss-harang különbsége az egyik mínusz a másik, és Marr és Hildreth szerint szélességük aránya 1,6.",
+            "why": "Magát a szűrt képet ellenőrzi, a standard könyvtár hibafüggvényével az oldal sora helyett: egy rossz √2-szorzó, felcserélt harangok vagy hibás szélesség elmozdítaná az értéket.",
+            "step": "A fuga mentén minden rá esik, keresztben minden harangból az erf(w/(2√2σ)) rész; a mellette lévő csempék feketék, 0. w = 0,04, σ_c = 0,02 és σ_s = 0,032 mellett: 0,5·(erf 0,7071 − erf 0,4419) = 0,5·(0,6827 − 0,4680) = 0,107."
+          },
+          "grey": {
+            "title": "Fekete vagy fehér fugák: szinte semmi dőlés",
+            "setting": "Az oldal fala fekete fugákkal; fehérekkel és szürkékkel összevetve.",
+            "reads": "Gregory és Heard: a torzulás csak akkor jelenik meg, ha a fugák fénysűrűsége a sötét és a világos csempéké közé esik, vagy nem sokkal sötétebb vagy világosabb. Nematzadeh és Powers szűrőmodelljükben fekete és fehér fugákra csak igen kis dőléseket találtak.",
+            "why": "A csalódás lényegét ellenőrzi: egy fekete fuga szinte mindenhol sötétebb a környezeténél, egy fehér világosabb, és nincsenek ferde darabok. Ha a modell puszta kerekítési maradékokat is darabnak számolna, maradna dőlés.",
+            "step": "A két dőlés közül a nagyobbat mérjük, elosztva a szürke fugáknál mért dőléssel: 0,008° a 1,09°-hoz képest, 0,0075. Egy század engedhető meg; a maradék a fehér csempék sarkainál lévő foltokból ered."
+          },
+          "stripes": {
+            "title": "Csíkok és sakktábla: nincs dőlés",
+            "setting": "Az oldal fala eltolás nélkül (csíkok); egy csempényi eltolással (sakktábla) összevetve.",
+            "reads": "A sötét és világos téglalapok eltolt sorai közötti vonalak ferdének látszanak; az ékek megfordulnak, ha minden második sort fél periódussal eltolnak.",
+            "why": "Magát a mérést ellenőrzi: a csíkok és a sakktábla önmaguk tükörképei. Ha a modell olyan dőlést mérne, amely nem a darabokból ered, például a rácsából, az itt megmaradna.",
+            "step": "Tükrözve (x → −x) egy θ dőlésből −θ lesz. A csíkok egy csempe közepére, a sakktábla két csempe határára tükörszimmetrikusak; tehát θ = −θ = 0. Az oldal rácsa ugyanarra a helyre tükrözve ugyanaz."
+          },
+          "wide": {
+            "title": "Széles fugák: a dőlés megfordul, 7,3′-nél",
+            "setting": "Az oldal fala egy csempe 6 %-ának megfelelő széles fugákkal.",
+            "reads": "Gregory és Heard: a torzulás csak keskeny fugáknál van meg, legfeljebb körülbelül 10 ívperc szélesnél, különben elvész; csempéik 7,5 cm magasak voltak, 2 m-ről nézve. Morgan és Moulden szűrőjéből Earle és Maskell megjósolta, hogy elég széles fugáknál a dőlés megfordul, és meg is mutatták.",
+            "why": "A szűrő méretét ellenőrzi a falhoz képest: ha sokkal nagyobb vagy kisebb volna, a dőlés egészen más szélességeknél érne véget. Egy harmad engedhető meg: „körülbelül”, és a modellnek csak egy szűrőmérete van.",
+            "step": "Azt a fugaszélességet keressük, amelynél a modell dőlése átmegy a nullán, felezéssel egy csempe 5 %-a és 6 %-a között: 5,68 %. Egy 7,5 cm-es csempén ez 4,26 mm, 2 m-ről nézve 7,3′."
+          }
+        }
+      },
+      "symbols": {
+        "tiles_F": "szűrt kép",
+        "tiles_K": "a két Gauss-harang különbsége",
+        "tiles_L": "világosság, mindenhol ugyanaz",
+        "tiles_g": "a fuga világossága: 0,5",
+        "tiles_Ld": "a fekete csempék világossága: 0",
+        "tiles_w": "a fuga szélessége, csempemagasságban",
+        "tiles_sigma": "a belső és a külső harang szélessége: 0,02 és 0,032 csempemagasság",
+        "tiles_theta": "a fuga dőlése a modellben g világosságnál vagy s eltolásnál",
+        "tiles_grey": "a fuga világossága: 0 fekete, ½ szürke, 1 fehér",
+        "tiles_s": "az alsó sor eltolása, csempében",
+        "tiles_wstar": "az a fugaszélesség, amelynél a modell dőlése átmegy a nullán, csempemagasságban",
+        "tiles_hd": "egy csempe magassága és a szem távolsága: 7,5 cm és 2 m"
+      }
+    }
+  }
+}

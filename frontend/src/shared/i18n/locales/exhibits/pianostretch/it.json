@@ -1,0 +1,145 @@
+{
+  "experiments": {
+    "pianostretch": {
+      "at": {
+        "octave": "Due tasti con lo stesso nome, a un’ottava di distanza: la corda superiore dovrebbe vibrare esattamente al doppio della velocità di quella inferiore. Regolata esattamente così, l’ottava su un pianoforte suona inquieta. Batte, cioè il suono diventa a turno più forte e più debole.",
+        "tune": "Accordi la corda superiore una volta secondo i numeri e una volta come a orecchio, e accenda il suono. Che cosa si calma, e che cosa no?"
+      },
+      "view_octave": "Cinque coppie di parziali di due corde: a sinistra la loro distanza, a destra due secondi dei loro battimenti",
+      "view_keyboard": "Tre curve lungo la tastiera: di quanto ogni La (A), una volta accordato, sta sopra o sotto il suo posto secondo i numeri",
+      "view_partials": "Di quanto i primi dieci parziali delle corde A0 e A4 superano i multipli interi",
+      "play": {
+        "title": "Accordi un’ottava",
+        "hint": "Scelga secondo che cosa si accorda, o allarghi Lei l’ottava. Osservi le bande.",
+        "tune": "Accordare",
+        "untune": "Torna a 2 : 1",
+        "strings": "Corde",
+        "strings_grand": "pianoforte a coda",
+        "strings_upright": "verticale",
+        "strings_ideal": "senza rigidità",
+        "rule": "Ottava accordata",
+        "rule_numbers": "secondo i numeri, 2 : 1",
+        "rule_first": "coppia 2:1 ferma",
+        "rule_second": "coppia 4:2 ferma",
+        "rule_tuner": "come a orecchio",
+        "key": "Tasto inferiore",
+        "key_hint": "Contato da sinistra. A4 è il tasto 49, a 440 Hz; la corda superiore è quella del tasto dodici posti più a destra. I nomi sono quelli internazionali: A è la, B è si, C è do.",
+        "stretch": "Ottava più larga di 2 : 1 di",
+        "stretch_hint": "In cent (ct), centesimi di semitono. La corda inferiore resta dove la mettono i numeri; quella superiore si accorda più alta.",
+        "sound_hint": "Entrambe le corde come suono continuo, i parziali più deboli verso l’alto: l’n-esimo forte un n-esimo del primo, un’ipotesi. Ascolti il suono crescere e calare.",
+        "upper": "Fondamentale della corda superiore",
+        "double": "Il doppio di quella inferiore",
+        "second_partial": "Secondo parziale di quella inferiore",
+        "tuner_width": "Più larga, come a orecchio",
+        "caption": "Ogni riga è una coppia di parziali che quasi si incontrano: 4:2 è il quarto della corda inferiore e il secondo di quella superiore. A sinistra la loro distanza, scuro quello inferiore, colorato quello superiore. A destra due secondi: dove la banda si stringe, la coppia è debole. Banda colorata: ferma, meno di un battimento in 20 secondi. Barra grigia: più di 20 al secondo. Riga pallida: oltre 20 000 Hz, non si sente.",
+        "keyboard_caption": "Di quanti cent ogni A (la) sta sopra o sotto il suo posto secondo i numeri, accordando ottava per ottava da A4. In grigio: l’ottava impostata sopra.",
+        "status": {
+          "all": "Tutte le coppie udibili sono ferme: questa ottava è del tutto calma.",
+          "some": "Ferme: {{quiet}}. La coppia che batte più in fretta è {{fast}}, {{quickly}} volte al secondo.",
+          "none": "Nessuna coppia è ferma. La più lenta è {{slow}}, con {{slowly}} battimenti al secondo, la più veloce {{fast}}, con {{quickly}}."
+        }
+      },
+      "legend": {
+        "tuner": "come a orecchio, nel modello",
+        "second": "sempre la coppia 4:2 ferma",
+        "first": "sempre la coppia 2:1 ferma"
+      },
+      "sweet": {
+        "answer": "Perché le corde di un pianoforte sono rigide. Il filo d’acciaio si oppone alla flessione, e questo fa vibrare più in fretta soprattutto i parziali alti. Perciò stanno un po’ sopra il doppio, il triplo, il quadruplo del fondamentale. Nel modello il secondo parziale di A4 ha 880,9 Hz invece di 880. Un A5 di esattamente 880 Hz batte con esso 0,9 volte al secondo. Questa coppia si ferma solo se si accorda A5 più in alto.",
+        "caption": "Di quanti cent i primi dieci parziali di due corde del pianoforte a coda superano i multipli interi, nel modello. Un semitono ha 100 cent.",
+        "compromise": "Eppure l’ottava non diventa del tutto calma. Ogni coppia chiede una larghezza propria: in A4 la prima 1,8 cent, la seconda 3,6, la quinta 15. Chi accorda a orecchio cerca perciò un compromesso. In questo modello in A4 sta tra le prime due coppie, nei bassi su coppie più alte.",
+        "sum": "E le larghezze si sommano, perché ogni ottava si accorda sulla precedente. Nel pianoforte a coda del modello l’A più grave finisce 13 cent troppo in basso e il più acuto 25 cent troppo in alto, nel verticale 31 e 28. Negli strumenti veri sono tipici fino a circa 30 cent da entrambe le parti. La linea si chiama curva di Railsback, dall’insegnante di fisica che la misurò per primo negli anni 1930."
+      },
+      "model": {
+        "intro": "Il modello conosce solo due corde e i loro parziali. Chiede quali parziali quasi si incontrano e quante volte allora battono.",
+        "partials": "Parziale n di una corda rigida. Con B = 0 sarebbero multipli esatti. Poiché n è al quadrato, i parziali alti si spostano di più: il decimo di A4 sta 59 cent troppo in alto, più di mezzo semitono.",
+        "stiffness": "Da dove viene B: un filo spesso, corto e poco teso è rigido. La formula vale per il filo nudo. Le corde gravi devono essere pesanti, perciò si avvolgono di rame invece di ingrossare soltanto il filo. La pagina non calcola con questa formula, ma prende B da misure.",
+        "beats": "Il parziale 2ρ della corda inferiore sta accanto al parziale ρ di quella superiore: il secondo accanto al primo, il quarto accanto al secondo. Tanti hertz li separano, tante volte al secondo batte la coppia.",
+        "width": "Di tanti cent l’ottava deve essere più larga di 2 : 1 perché questa coppia sia ferma. 1200 cent sono un’ottava. Ogni coppia più alta chiede di più, quindi non tacciono mai tutte insieme finché le corde sono rigide.",
+        "bass": "La prima coppia da sola spiega gli acuti, non i bassi: con essa l’A più acuto del pianoforte a coda starebbe 24 cent troppo in alto, ma il più grave solo 1,3 cent troppo in basso. Nelle note gravi molti parziali sono forti, e nell’accordare contano anche coppie più alte.",
+        "ear": "Contribuisce anche l’udito. In un esperimento (Jaatinen e Pätynen, 2022) dei professionisti accordarono suoni di pianoforte artificiali i cui parziali erano multipli esatti. Quando i suoni risuonavano insieme, le ottave furono allargate appena. Quando risuonavano uno dopo l’altro, risultarono comunque più larghe di 2 : 1. Il modello non ne sa nulla.",
+        "links": "Come nascono i battimenti, e perché neppure le quinte di un pianoforte sono pure:"
+      },
+      "computed": {
+        "intro": "Qui nulla scorre nel tempo; ogni numero segue subito da una formula. Le curve per le corde e per l’orecchio vengono da una tesi di dottorato (François Rigaud, 2013), che le adattò a registrazioni di singole note di pianoforte.",
+        "strings": "B lungo la tastiera; m è il numero del tasto più 20, quindi 69 per A4. Una parte cresce verso gli acuti, l’altra verso i bassi. Per il pianoforte a coda la parte bassa ha la pendenza −0,1239 e l’inizio −6,486, per il verticale −0,0864 e −6,336.",
+        "tuner": "Quale coppia si ascolta accordando: nei bassi una alta, in cima la prima; i valori intermedi sono un compromesso. κ, m₀ e α sono 3,470, 58,03 e 15,93 per il pianoforte a coda, 3,715, 56,59 e 25,15 per il verticale. È una curva smussata; le singole ottave si disperdono chiaramente intorno a essa.",
+        "sum": "Di quanto un tasto sta sopra il suo posto secondo i numeri: un’ottava più in alto, della larghezza di quell’ottava in più. Si comincia da A4 e verso il basso si calcola allo stesso modo.",
+        "pianos": "Il pianoforte a coda è uno dei tre che la tesi considerava ben accordati, con una curva propria. Il verticale era scordato; per esso la tesi prende la curva media dei tre a coda e con quella propone un’accordatura. Corde senza rigidità non esistono; con esse i numeri avrebbero ragione.",
+        "left_out": "Si tralascia che le corde muovono il loro ponticello, che la maggior parte dei tasti ha più corde, quanto è forte ogni parziale e come si spegne. E accordando si ascoltano anche intervalli diversi dall’ottava. Perciò ogni accordatura reale è un po’ diversa."
+      },
+      "symbols": {
+        "fn": "frequenza del parziale n",
+        "n": "numero del parziale",
+        "F0": "fondamentale della stessa corda senza rigidità",
+        "B": "indice di rigidità della corda",
+        "E": "modulo di elasticità del filo",
+        "diameter": "diametro del filo",
+        "T": "tensione della corda",
+        "L": "lunghezza vibrante",
+        "b": "battimenti della coppia al secondo",
+        "f2r": "parziale 2ρ della corda inferiore",
+        "fr": "parziale ρ della corda superiore",
+        "rho": "numero della coppia, 1 = 2:1, 2 = 4:2",
+        "s": "larghezza oltre 2 : 1 che ferma la coppia",
+        "Blow": "indice di rigidità della corda inferiore",
+        "Bup": "indice di rigidità della corda superiore",
+        "m": "numero del tasto più 20",
+        "bassline": "pendenza e inizio della retta dei bassi",
+        "trebleline": "pendenza e inizio della retta degli acuti",
+        "kappa": "di quanto la coppia è più alta nei bassi estremi",
+        "m0": "centro della transizione",
+        "alpha": "ampiezza della transizione",
+        "erf": "funzione degli errori, un passaggio graduale da −1 a 1",
+        "d": "scarto dal posto secondo i numeri",
+        "stuner": "larghezza di questa ottava oltre 2 : 1"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "pianostretch_B": "indice di rigidità della corda inferiore",
+        "pianostretch_B2": "indice di rigidità della corda superiore",
+        "pianostretch_s": "larghezza oltre 2 : 1 che ferma la coppia",
+        "pianostretch_b": "battimenti della coppia al secondo",
+        "pianostretch_d": "scarto dal posto secondo i numeri",
+        "pianostretch_f1": "frequenza di A4"
+      },
+      "cases": {
+        "pianostretch": {
+          "textbook": {
+            "title": "L’esempio da manuale: 1,3 cent",
+            "setting": "Pianoforte a coda, tasto 45 (F4), coppia 2:1 ferma.",
+            "reads": "Di quanto si allarga l’ottava quando la corda superiore incontra il secondo parziale di quella inferiore.",
+            "why": "Verifica la larghezza della prima coppia. Nel modello la corda ha B = 0,00049 invece dello 0,0005 tondo della fonte, che arrotonda anche il risultato."
+          },
+          "fork": {
+            "title": "220 e 442 Hz: due battimenti",
+            "setting": "Corde senza rigidità, tasto 37 (A3), ottava più larga di 7,85 cent.",
+            "reads": "Il secondo parziale della corda inferiore ha 440 Hz, quella superiore 442.",
+            "why": "Verifica i battimenti nel caso più semplice, senza rigidità."
+          },
+          "bass": {
+            "title": "L’A più grave: circa 30 cent troppo basso",
+            "setting": "Pianoforte verticale, accordato come a orecchio da A4 ad A0.",
+            "reads": "Quattro ottave, ognuna un po’ troppo larga, si sommano.",
+            "why": "Verifica tutta la catena verso il basso, l’estremo sinistro della curva. La fonte dà un valore tondo e tipico; il modello dice 30,7 cent, per il pianoforte a coda solo 13."
+          },
+          "numbers": {
+            "title": "A4 e A5 secondo i numeri: 0,94 battimenti",
+            "setting": "Pianoforte a coda, tasto 49 (A4), secondo i numeri.",
+            "reads": "Di tanto il secondo parziale di A4 supera gli 880 Hz, la frequenza di A5.",
+            "why": "Verifica che un’ottava raddoppiata esattamente batta su corde rigide.",
+            "step": "La fonte dà fₙ = n·F₀·√(1 + B·n²). Il secondo parziale diviso per il primo è quindi 2·√((1 + 4B)/(1 + B)). Con B = 0,00071 dalla sua curva per le corde acute e 440 Hz per il primo, restano 0,94 Hz sopra 880."
+          },
+          "four_two": {
+            "title": "Coppia 4:2 ferma: 3,6 cent",
+            "setting": "Pianoforte a coda, tasto 49 (A4), coppia 4:2 ferma.",
+            "reads": "Di quanto l’ottava deve essere più larga perché il quarto parziale in basso incontri il secondo in alto.",
+            "why": "Verifica che la seconda coppia chieda circa il doppio della prima, con i suoi 1,8 cent.",
+            "step": "L’equazione 4.2 della fonte con ρ = 2 dà il rapporto dei fondamentali senza rigidità. Il vero primo parziale di ogni corda è più alto del fattore √(1 + B); così diventa il rapporto dei primi parziali, espresso in cent."
+          }
+        }
+      }
+    }
+  }
+}

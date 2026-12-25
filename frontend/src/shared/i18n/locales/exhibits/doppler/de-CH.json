@@ -1,0 +1,149 @@
+{
+  "experiments": {
+    "doppler": {
+      "at": {
+        "road": "Sie stehen am Rand einer geraden Strasse. Ein Auto fährt mit 100 km/h vorbei und hupt die ganze Zeit. Solange es herankommt, klingt die Hupe höher, als sie ist; sobald es vorbei ist, tiefer – und je näher Sie an der Strasse stehen, desto plötzlicher fällt der Ton.",
+        "faster": "Machen Sie das Auto schneller als den Schall: Dann überholt es seine eigenen Schallwellen. Sie hören nichts, bis ein Kegel aus zusammengedrängten Wellen über Sie hinwegstreicht – der Überschallknall."
+      },
+      "view": "Die Strasse von oben, massstäblich: das Auto, Sie am Strassenrand und die Wellen der Hupe als Kreise",
+      "pitch_view": "Die Tonhöhe, die Sie hören, über die Zeit der Vorbeifahrt",
+      "play": {
+        "title": "Das Auto vorbeifahren lassen",
+        "hint": "Stellen Sie das Tempo ein und sehen – oder hören – Sie, wie sich der Ton beim Vorbeifahren ändert. Ziehen Sie sich selbst näher an die Strasse oder weiter weg.",
+        "speed": "Tempo des Autos",
+        "speed_hint": "Bis anderthalbmal so schnell wie der Schall, der {{sound}} km/h schnell ist.",
+        "tone": "Ton der Hupe",
+        "tone_hint": "Wie die Hupe klingt, wenn das Auto steht.",
+        "sound_hint": "Spielt den Ton, den Sie am Strassenrand hören, als reinen Sinuston; rückwärts klingt er gleich wie vorwärts. Über 4000 Hz bleibt er bei 4000 Hz.",
+        "volume": "Lautstärke",
+        "caption": "Oben die Strasse von oben, massstäblich; die Kreise sind die Wellen der Hupe, alle 0.04 s eine. Unten die Tonhöhe, die Sie hören: gestrichelt die Hupe selbst, der Strich ist jetzt. Über Schallgeschwindigkeit hören Sie zwei Töne; der farbig gestrichelte kommt vom Herankommen, rückwärts.",
+        "you": "Sie",
+        "passes": "vorbei",
+        "silent": "Noch hören Sie nichts: Das Auto ist schneller als sein Schall.",
+        "nothing": "Sie stehen genau beim Auto; dort hat der Ton im Modell keine Höhe.",
+        "boom": "Jetzt streicht der Kegel über Sie hinweg: der Knall.",
+        "two": "Sie hören zwei Töne zugleich: {{going}} Hz vom Wegfahren und {{coming}} Hz, rückwärts, vom Herankommen.",
+        "same": "Sie hören {{hz}} Hz – den Ton der Hupe selbst.",
+        "higher": "Sie hören {{hz}} Hz – höher als die Hupe mit {{tone}} Hz.",
+        "lower": "Sie hören {{hz}} Hz – tiefer als die Hupe mit {{tone}} Hz."
+      },
+      "figures": {
+        "mach": "Mach-Zahl",
+        "heard": "Sie hören",
+        "car": "Ort des Autos",
+        "passing": "Ton, wenn das Auto vor Ihnen ist",
+        "own": "Die Hupe selbst hören Sie nach",
+        "approach": "Ton beim Herankommen",
+        "approach_reversed": "Ton vom Herankommen, rückwärts",
+        "recede": "Ton beim Wegfahren",
+        "cents": "Abstand der Töne",
+        "own_m": "So weit ist das Auto dann",
+        "cone": "Halber Öffnungswinkel des Kegels",
+        "boom": "Knall nach dem Vorbeifahren"
+      },
+      "change": {
+        "title": "Sich an die Strasse stellen",
+        "hint": "Stellen Sie sich näher an die Strasse oder weiter weg.",
+        "distance": "Ihr Abstand von der Strasse",
+        "distance_hint": "Bei 0 m stehen Sie auf der Fahrbahn: Der Ton bleibt hoch, bis das Auto da ist, und springt dann tief."
+      },
+      "chart": {
+        "hint": "Die Tonhöhe über die Zeit für das Auto mit 100 km/h, gehört 5, 20 und 80 m neben der Strasse; bei 0 s fährt es vorbei.",
+        "pitch": "Tonhöhe",
+        "time": "Zeit"
+      },
+      "model": {
+        "intro": "Die Hupe sendet ihren Ton in jedem Augenblick von dort aus, wo das Auto gerade ist. Jedes Stück davon breitet sich als Kreis mit Schallgeschwindigkeit aus, was immer das Auto danach tut.",
+        "pitch": "Kommt das Auto auf Sie zu, sendet es jeden Wellenberg ein Stück näher bei Ihnen aus als den vorigen: Die Wellenberge kommen dichter an, der Ton ist höher. Fährt es weg, ist es umgekehrt. Es zählt nur der Teil des Tempos, der auf Sie zu zeigt, v·cos θ.",
+        "far": "Weit vor dem Auto zeigt sein ganzes Tempo auf Sie zu (θ = 0°), weit dahinter ganz von Ihnen weg (θ = 180°): die höchste und die tiefste Tonhöhe.",
+        "arrival": "Was Sie zur Zeit t hören, hat die Hupe zur früheren Zeit τ verlassen, als das Auto noch weiter weg war. Die Seite löst diese Gleichung nach τ auf – eine quadratische Gleichung – und setzt den Winkel von damals in die erste ein.",
+        "cone": "Schneller als der Schall überholt das Auto seine Wellen. Alle Kreise berühren dann einen Kegel mit dem Auto an der Spitze; je schneller, desto spitzer. Bevor sein Rand bei Ihnen ist, hören Sie nichts."
+      },
+      "symbols": {
+        "f": "Ton der Hupe, wenn das Auto steht",
+        "f_heard": "Tonhöhe, die Sie hören",
+        "c": "Schallgeschwindigkeit, 343 m/s",
+        "v": "Tempo des Autos",
+        "theta": "Winkel zwischen der Fahrtrichtung und der Linie vom Auto zu Ihnen, als der Ton das Auto verliess",
+        "f_coming": "Tonhöhe weit vor dem Auto",
+        "f_going": "Tonhöhe weit hinter dem Auto",
+        "t": "Zeit, zu der Sie den Ton hören; bei 0 fährt das Auto an Ihnen vorbei",
+        "tau": "Zeit, zu der dieser Ton die Hupe verliess",
+        "d": "Ihr Abstand von der Strasse",
+        "alpha": "halber Öffnungswinkel des Kegels",
+        "M": "Mach-Zahl: das Tempo in Schallgeschwindigkeiten, v/c"
+      },
+      "sweet": {
+        "later": "Der Trick: Der Ton fällt nicht, wenn das Auto an Ihnen vorbeifährt, sondern wenn sein Schall vom Vorbeifahren bei Ihnen ankommt. Ist das Auto mit 100 km/h genau vor Ihnen, 20 m entfernt, hören Sie noch 442.9 Hz; die 440 Hz der Hupe selbst erst 0.058 s später, wenn es schon 1.6 m weiter ist. Bei sieben Zehnteln der Schallgeschwindigkeit hören Sie in diesem Augenblick fast das Doppelte: 1.96-mal den Ton der Hupe.",
+        "near": "Je näher Sie an der Strasse stehen, desto plötzlicher fällt der Ton: Die mittlere Hälfte seines Falls dauert 5 m neben der Strasse 0.21 s, 80 m daneben 3.3 s – sechzehnmal so lang bei sechzehnmal so viel Abstand. Von 478.8 Hz beim Herankommen fällt er auf 407.0 Hz beim Wegfahren, um 281 Cent.",
+        "cone": "Schneller als der Schall dreht sich alles um: Bei anderthalbfacher Schallgeschwindigkeit hören Sie nichts, bis 0.043 s nach dem Vorbeifahren der Kegel mit 41.8° halbem Öffnungswinkel über Sie streicht. Danach hören Sie zwei Töne zugleich, den vom Herankommen rückwärts."
+      },
+      "computed": {
+        "system": "Hier gibt es keine Differentialgleichung: Die Seite rechnet jeden Augenblick in geschlossener Form – wo das Auto ist, welche Wellen in der Luft sind, wann das, was Sie gerade hören, die Hupe verlassen hat, und mit welcher Tonhöhe. Angenommen sind 343 m/s, trockene Luft bei 20 °C, eine Hupe mit 440 Hz und Sie 20 m neben der Strasse; gezeichnet ist alle 0.04 s eine Welle.",
+        "check": "Die Tests der Seite suchen die Zeit des Aussendens auch ohne die quadratische Gleichung, durch Abtasten der Ankunftszeit, und prüfen, dass die Tonhöhe der Abstand ist, in dem zwei Wellenberge bei Ihnen ankommen. Über Schallgeschwindigkeit berührt jede gezeichnete Welle den Kegel, darunter umschliesst jede das Auto. Gerechnet wird in Ihrem Browser, mit denselben Formeln wie im Rechenkern der Seite.",
+        "left_out": "Weggelassen: Wind, und dass Sie sich bewegen; dass ein herankommendes Auto auch lauter wird, nicht nur höher (hier wird der Ton nur mit der Entfernung leiser, ab 10 m wie 1/r); dass die Luft hohe Töne schluckt; das Echo der Strasse; die Grösse des Autos. Der Knall hier ist das Zusammentreffen der Wellen der Hupe. Ein echter Überschallknall ist der Drucksprung der Stosswelle, die der Körper des Fahrzeugs vor sich herschiebt; das kann eine punktförmige Schallquelle nicht."
+      }
+    },
+    "checks": {
+      "cases": {
+        "doppler": {
+          "approach": {
+            "title": "Gerade auf Sie zu",
+            "setting": "Sie stehen auf der Fahrbahn; das Auto kommt mit sieben Zehnteln der Schallgeschwindigkeit (240.1 m/s) gerade auf Sie zu, eine halbe Sekunde vor der Ankunft.",
+            "reads": "Die Quelle bewegt sich auf den ruhenden Empfänger zu: Ihr Tempo wird im Nenner von der Schallgeschwindigkeit abgezogen. Bei 0.7-facher Schallgeschwindigkeit gibt das 3.33-mal den Ton der Quelle.",
+            "why": "Prüft die Ankunftszeit und den Winkel, mit denen die Seite die Tonhöhe rechnet, wo das Auto ganz auf Sie zukommt: 1466.7 Hz für eine Hupe mit 440 Hz. So bleibt der Ton, bis das Auto da ist."
+          },
+          "recede": {
+            "title": "Gerade von Ihnen weg",
+            "setting": "Wie oben, eine halbe Sekunde nachdem das Auto bei Ihnen war.",
+            "reads": "Die Quelle bewegt sich vom Empfänger weg: Ihr Tempo wird zur Schallgeschwindigkeit addiert. Bei 0.7-facher Schallgeschwindigkeit gibt das 0.59-mal den Ton der Quelle.",
+            "why": "Prüft die andere Seite: 258.8 Hz. Auf der Fahrbahn springt der Ton im Augenblick, in dem das Auto bei Ihnen ist, von 1466.7 Hz auf 258.8 Hz."
+          },
+          "ratio": {
+            "title": "Kommen gegen Gehen",
+            "setting": "Das Auto mit 100 km/h, Sie 20 m neben der Strasse, wie die Seite beginnt.",
+            "reads": "Weit vor dem Auto hört man f₀·c/(c − v), weit dahinter f₀·c/(c + v). Ihr Verhältnis hängt nur vom Tempo ab, nicht vom Ton der Hupe.",
+            "why": "Prüft die Zahlen, die die Seite für das Herankommen und das Wegfahren nennt: das Verhältnis 1.176, 281 Cent.",
+            "step": "Die Quelle gibt die Tonhöhe beim Herankommen (vₛ abgezogen) und beim Wegfahren (vₛ addiert), beide mit ruhendem Empfänger. Teilt man die eine durch die andere, kürzen sich f₀ und c."
+          },
+          "perpendicular": {
+            "title": "Der Ton vom nächsten Punkt",
+            "setting": "Das Auto mit 100 km/h, Sie 20 m neben der Strasse; die Uhr steht d/c = 0.058 s nach dem Vorbeifahren.",
+            "reads": "Fährt das Auto quer zur Linie zu Ihnen, ist der Teil seines Tempos auf Sie zu null: Sie hören den Ton der Hupe selbst.",
+            "why": "Prüft, dass die Seite zur richtigen Zeit den richtigen Ton hört: Der Ton vom nächsten Punkt kommt d/c nach dem Vorbeifahren an, mit genau 440 Hz – das Auto ist dann schon 1.6 m weiter.",
+            "step": "Die erste Quelle sagt, dass man den Ton der Quelle hört, wenn er quer zur Bewegung kommt, ausgesandt am nächsten Punkt. Die zweite gibt das Tempo auf den Empfänger zu als vₛ·cos θ, bei 90° null; in der Formel des Doppler-Effekts bleibt f = f₀. Vom nächsten Punkt, d entfernt, braucht der Schall d/c."
+          },
+          "cone": {
+            "title": "Der Kegel aus den Wellen",
+            "setting": "Das Auto mit anderthalbfacher Schallgeschwindigkeit (514.5 m/s), Sie 20 m neben der Strasse; die Uhr steht 0.25 s nach dem Vorbeifahren.",
+            "reads": "Der Sinus des halben Öffnungswinkels ist 1/M: bei M = 1.5 sind das 41.8°.",
+            "why": "Prüft die Wellen, die die Seite zeichnet: Der Radius der ältesten geteilt durch den Abstand ihrer Mitte hinter dem Auto ist der Sinus des Winkels, unter dem die Linie von der Spitze sie berührt."
+          },
+          "boom": {
+            "title": "Wann der Knall kommt",
+            "setting": "Das Auto mit anderthalbfacher Schallgeschwindigkeit, Sie 20 m neben der Strasse; die Uhr steht beim Knall.",
+            "reads": "Der Rand des Kegels läuft unter dem Winkel α hinter dem Auto her. Er erreicht Sie, wenn das Auto d/tan α hinter Ihnen ist, also nach d/(v·tan α).",
+            "why": "Prüft die Ankunftszeit, die die Seite rechnet: Vor 0.043 s hat Sie noch kein Ton erreicht, danach zwei. Durch Halbieren gesucht, wann zum ersten Mal ein Ton ankommt, verglichen mit dem Kegel.",
+            "step": "Die Quellen geben den Kegel, sin α = c/v, und dass man nichts hört, bis sein Rand vorbeistreicht. Der Rand ist eine Gerade durch die Spitze, unter α zur Strasse; sie geht durch Ihren Ort, wenn das Auto d/tan α weiter ist."
+          }
+        }
+      },
+      "symbols": {
+        "doppler_f": "Tonhöhe, die der Empfänger hört",
+        "doppler_f0": "Ton der Quelle, der Hupe",
+        "doppler_vm": "Schallgeschwindigkeit in der Luft",
+        "doppler_vs": "Tempo der Quelle, des Autos",
+        "doppler_c": "Schallgeschwindigkeit, 343 m/s",
+        "doppler_v": "Tempo des Autos",
+        "doppler_v_radial": "Teil des Tempos auf den Empfänger zu",
+        "doppler_theta": "Winkel zwischen der Fahrtrichtung und der Linie zum Empfänger",
+        "doppler_alpha": "halber Öffnungswinkel des Kegels",
+        "doppler_M": "Mach-Zahl v/c",
+        "doppler_d": "Abstand des Zuhörers von der Strasse",
+        "doppler_t": "Zeit nach dem Vorbeifahren",
+        "doppler_f_coming": "Tonhöhe weit vor dem Auto",
+        "doppler_f_going": "Tonhöhe weit hinter dem Auto"
+      }
+    }
+  }
+}

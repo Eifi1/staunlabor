@@ -1,0 +1,198 @@
+{
+  "experiments": {
+    "ram": {
+      "at": {
+        "pipe": "From a basin, water runs down a long steel pipe and out of a valve at its foot. It runs faster and faster until it drags the valve with it: the valve slams shut.",
+        "hammer": "There is a knock, and the blow pushes water through a second valve into a vessel full of air and from there up a thin pipe to a tank more than ten times as high as the basin stands above the valve. Then the first valve drops open again, and it all begins anew.",
+        "no_motor": "No motor, no power: a little less than one and a half times a second, the falling water lifts a small part of itself, day and night."
+      },
+      "view_scene": "The ram from the side: the source, the drive pipe, the two valves, the air vessel, the pipe to the tank and the pressure at the ram",
+      "view_chart": "The speed of the water at the ram during one beat",
+      "view_trick": "The share of the water that reaches the top, over the height of the tank",
+      "scene": {
+        "source": "Source",
+        "tank": "Tank",
+        "vessel": "Air vessel",
+        "waste": "Waste valve",
+        "head": "Head {{m}} m",
+        "speed": "{{v}} m/s",
+        "lifted": "{{l}} L lifted",
+        "beats": "Beats: {{n}}"
+      },
+      "chart": {
+        "axis_t": "Seconds since the waste valve opened",
+        "axis_v": "m/s at the ram",
+        "closing": "shuts at {{v}} m/s"
+      },
+      "trick": {
+        "caption": "What share of the water from the source reaches the top, over the height of the tank, in powers of ten: dashed, the bound of energy, fall over lift; solid, the ram, just below it; the dashed upright, the bound of the hammer, above which nothing arrives. The dot: your tank.",
+        "axis_h": "Lift (m)",
+        "axis_share": "Share lifted (%)",
+        "energy": "Energy: fall/lift",
+        "ceiling": "Bound of the hammer: {{m}} m",
+        "here": "{{p}} %"
+      },
+      "play": {
+        "title": "Beat by beat",
+        "hint": "Once started, the ram goes on beating by itself. In slow motion you see each pressure wave brake the water by one step while it is lifted. Set the fall, the lift, the drive pipe and the valve.",
+        "supply": "Fall",
+        "supply_hint": "How high the source's surface stands above the waste valve. The mark: 3 m, as in the test rig at Delft.",
+        "delivery": "Lift",
+        "delivery_hint": "How high the tank stands above the waste valve. The higher, the less arrives, and above the bound of the hammer nothing at all. The mark: 35 m.",
+        "length": "Length of the drive pipe",
+        "length_hint": "The steel pipe from the source down to the ram. A long pipe gets going more slowly and rubs more. The mark: 11.9 m.",
+        "diameter": "Width of the drive pipe",
+        "diameter_hint": "Its inner diameter; the wall is 3.5 mm thick. A wider pipe lifts more and takes more water. The mark: 38 mm.",
+        "closing": "Waste valve shuts at",
+        "closing_hint": "How fast the water must run before it slams the waste valve shut; a heavier valve shuts later. The mark: 1.2 m/s.",
+        "caption": "The ram from the side, not to scale. The water runs from the source down the drive pipe, the white dashes moving with it. While the waste valve is open it spurts out there; when the valve slams, the pressure opens the delivery valve under the air vessel, and water rises to the tank. On the right, the pressure at the ram as a column of water, the lift dashed.",
+        "chart_caption": "How fast the water runs at the ram during one beat: with the waste valve open it speeds up until it slams the valve at the dashed speed. Then each pressure wave takes a step off it while it flows into the vessel (shaded), and it runs back briefly before the waste valve opens again. The dot: now.",
+        "beats_tile": "Beats",
+        "per_minute_unit": "per min",
+        "lifted_tile": "Lifted per beat",
+        "day_tile": "Lifted per day",
+        "share_tile": "Share lifted",
+        "efficiency_tile": "Efficiency",
+        "hammer_tile": "Hammer",
+        "ceiling_tile": "Highest lift",
+        "drawn_tile": "From the source",
+        "status": {
+          "rest": "The water in the drive pipe stands still. Start the ram.",
+          "open": "The waste valve is open, and the water speeds up: {{v}} m/s. At {{vc}} m/s it slams shut.",
+          "lift": "Shut! The blow pushes water into the vessel, against {{hd}} m. At the ram it still runs at {{v}} m/s.",
+          "shut": "Both valves are shut until the pressure wave has run to the source and back.",
+          "weak": "The blow raises the head by only {{hammer}} m, too little for {{hd}} m: nothing arrives at the top.",
+          "run": "The water gets no faster than {{top}} m/s, and the valve shuts only at {{vc}} m/s: it stays open, and everything runs away below."
+        }
+      },
+      "model": {
+        "intro": "The model is Verspuy and Tijsseling's (Delft, 1993): the ram is two valves at the foot of an elastic drive pipe that open and shut instantly. They compared it with Tacke's measurements on a test rig, whose dimensions are this page's. All heights are counted from the waste valve.",
+        "rise": "With the waste valve open, the fall drives the water in the whole pipe like a rigid column; friction brakes it with the square of its speed. While the water still runs back, friction helps it turn round.",
+        "top": "This fast the water would get if friction ate up the whole fall. A valve set to shut only at this speed never shuts.",
+        "rise_numbers": "The friction factor f = 0.04 is the one with which Verspuy and Tijsseling match the measurement; it stands for all losses. With it the water in this page's pipe would get no faster than 2.17 m/s. The waste valve shuts at 1.2 m/s, 0.62 s after it opened.",
+        "wave": "How fast a pressure surge runs through the water depends on how much the water can be squeezed and the pipe stretched.",
+        "wave_numbers": "In this page's steel pipe, 38 mm wide with a 3.5 mm wall, that is 1352 m/s: a wave runs the 11.9 m to the source and back in 17.6 ms.",
+        "hammer": "When the waste valve slams, the water there stops, and by Joukowsky its pressure jumps by the wave's speed times the water's, here as the height of a column of water. The blow reaches a tank only up to that height above the source.",
+        "hammer_numbers": "At 1.2 m/s that is 165 m, over 16 bar. The tank stands only 35 m high: the delivery valve opens at once. Higher than 168.5 m the ram would never get with this valve.",
+        "steps": "While the delivery valve is open, the ram holds the tank's head. Each time a pressure wave is thrown back at an end of the pipe, it takes a step of speed off the water in the pipe.",
+        "steps_numbers": "Here a step is 0.232 m/s: at the ram the water flows into the vessel at 0.968, 0.504 and 0.040 m/s, for 17.6 ms each. The next step would turn it round: after three waves, 52.8 ms, the delivery valve shuts, and the water runs back at 0.192 m/s until the waste valve opens again. Measured: three waves in about 0.05 s.",
+        "lifted": "What a beat brings into the vessel is the sum of the steps. With many small steps it becomes the rule Montgolfier gave as early as 1803: length times speed, divided by g times height, is how long the delivery valve stays open.",
+        "lifted_numbers": "A beat lifts 30.2 mL here; with very many small steps it would be 31.0 mL. It lasts 0.677 s, 88.6 beats a minute: 3850 L a day.",
+        "efficiency": "The water lifted gains height above the source; the water spilt loses its fall. Rankine's efficiency puts the two in proportion (de Jong). At 100 %, exactly the share fall over lift would arrive at the top.",
+        "efficiency_numbers": "Here 7.25 % of the water from the source arrives at the top, 36.9 L a minute flowing through; the efficiency is 83 %. Real rams reach typically 60 %, at most about 80 % (Wikipedia): the model does not know the valves' losses. Up to a lift of 100 m its efficiency stays between 82 and 84 %, falling only towards the bound of the hammer, to 62 % at 150 m; in real rams it sinks earlier as the lift grows (de Jong)."
+      },
+      "computed": {
+        "system": "A beat is a chain of three pieces. The rise with the waste valve open is one first-order equation, solved in closed form: with the tangent while the water still runs back, then with the hyperbolic tangent. Its inverse gives the time until the valve shuts.",
+        "motion": "From rest the speed grows like the hyperbolic tangent towards its top speed; from the back flow it takes the time T_a to the valve's speed.",
+        "numbers": "The lifting: the steps are counted while the water at the ram still runs forwards; then the whole column stands at u = V_c − 2k·ΔV. If u is positive, both valves stay shut for 2L/c, and the returning wave turns the column round to −u. Every later beat thus starts at −|u|, here −0.192 m/s; only the first starts from rest, and the waste valve shuts for the first time after 0.547 s.",
+        "solved": "No time step: the browser computes every moment of a beat from these formulas, and the same formulas in Python are the calculation it is checked against.",
+        "left_out": "Left out are the valves' mass, travel and losses (f stands for them all), the friction while the waves brake the water, the weak waves during the rise, the air vessel's give, the air a snifter valve sucks in, and the pressure spike before the delivery valve opens. Real valves take a few milliseconds to shut; that is why the drive pipe should be 4 to 7 times as long as the fall (de Jong)."
+      },
+      "sweet": {
+        "trick": "The trick is the momentum of a long column of water. It gets going slowly, but it can only be stopped by an enormous pressure: for a short while it pushes against a height far above its own, shoving water up as it does.",
+        "numbers": "Two bounds hold it in. Energy: what falls 3 m can lift at most the share 3/35 = 8.57 % to 35 m; here 7.25 % arrives. The hammer: above 168.5 m the delivery valve never opens, as the water at 1.2 m/s cannot build up that much pressure."
+      },
+      "symbols": {
+        "L": "length of the drive pipe",
+        "V": "speed of the water in the drive pipe",
+        "t": "time",
+        "g": "gravity, 9.80665 m/s²",
+        "Hs": "fall: the source's surface above the waste valve",
+        "f": "friction factor of the drive pipe, 0.04",
+        "D": "inner diameter of the drive pipe",
+        "Vinf": "top speed with the waste valve open",
+        "c": "speed of the pressure wave",
+        "rho": "density of water, 1000 kg/m³",
+        "K": "bulk modulus of water, 2.02 GPa",
+        "e": "wall thickness of the pipe, 3.5 mm",
+        "E": "Young's modulus of steel, 210 GPa",
+        "dh": "rise of pressure as the height of a column of water",
+        "Vc": "speed at which the waste valve shuts",
+        "Hmax": "highest lift",
+        "dV": "step of speed per pressure wave",
+        "Hd": "lift: the tank's surface above the waste valve",
+        "Vj": "speed at the ram during wave j",
+        "j": "number of the wave, from 0",
+        "q": "water lifted per beat",
+        "A": "cross-section of the drive pipe",
+        "k": "number of waves that lift",
+        "eta": "Rankine's efficiency",
+        "Q": "water spilt per beat",
+        "Ta": "time from the waste valve opening to its shutting",
+        "u": "speed of the column when the delivery valve shuts"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ram": {
+          "hammer": {
+            "title": "The hammer: 165.5 m",
+            "setting": "The page's ram: Tacke's test rig, the steel pipe 38 mm wide with a 3.5 mm wall, the waste valve shutting at 1.2 m/s.",
+            "reads": "Verspuy and Tijsseling: the pressure wave runs at c = 1/√(ρ/K + Dρ/(eE)); with K = 2.02 GPa that is 1352 m/s. The waste valve shuts when the water reaches V_c, and by Joukowsky the pressure head rises by (c/g)·V_c = 165 m. Wikipedia: ΔP = ρ·a₀·Δv.",
+            "why": "Checks the hammer the page shows against the two formulas by hand with the source's data: 1352.4 m/s · 1.2 m/s / 9.80665 m/s² = 165.5 m."
+          },
+          "waves": {
+            "title": "A beat lifts 30.17 mL",
+            "setting": "The page's ram.",
+            "reads": "Verspuy and Tijsseling: when the ram switches to position 2, severe pressure waves retard the column of water, by ΔV₂ every time they reflect at an end of the pipe; without friction ΔV₂ = (g/c)·(H_s − H_d). With their waterhammer equations, H = H_s at the source and H = H_d at the ram.",
+            "why": "Checks what the page lifts per beat against the pipe cut into 40 pieces, stepped by hand along the characteristics until the water at the ram would turn back: 30.17 mL. Allowed: 10⁻⁹.",
+            "step": "No source counts the water lifted this way. Without friction each characteristic carries its value unchanged; so the sum of the flows into the vessel, step by step, gives exactly the page's steps."
+          },
+          "rise": {
+            "title": "Until the waste valve shuts: 0.6243 s",
+            "setting": "The page's ram, beating steadily.",
+            "reads": "Verspuy and Tijsseling: the acceleration phase can be well described by rigid column theory; the friction factor f often stands for all dissipative mechanisms. Their momentum equation ∂V/∂t + g·∂H/∂x = −(f/2D)·V|V|, with H = 0 at the open valve.",
+            "why": "Checks the time from opening to shutting that the page computes against the equation, solved by hand with the Runge–Kutta method: steps of 0.1 ms from the back flow of 0.192 m/s give 0.6243 s. Allowed: 10⁻⁹.",
+            "step": "No source writes the equation for one speed along the whole pipe. Summed over the pipe, with H = H_s at the source and H = 0 at the open valve, their momentum equation becomes L·dV/dt = g·H_s − f·L·V|V|/(2D)."
+          },
+          "period": {
+            "title": "Tacke's measured beat: 0.70 s",
+            "setting": "The page's ram: a fall of 3 m, a lift of 35 m, 11.9 m of pipe.",
+            "reads": "Verspuy and Tijsseling: the cycle lasts about 0.70 s, the acceleration about 0.64 s, the retardation about 0.05 s; three surges run up and down the pipe meanwhile, one in 17.6 ms, so at 1352 m/s.",
+            "why": "Checks the page's beat against the measurement: 0.677 s against about 0.70 s. The measurement is read off a recording, and the model's rise is 2 % shorter than the measured 0.64 s: a tenth is allowed, the deviation is 3.3 %."
+          },
+          "montgolfier": {
+            "title": "Montgolfier's ram: 6¾ lines a beat",
+            "setting": "Montgolfier's ram of 1802: a fall of 5 feet, 20 feet of pipe 4 inches wide, a lift of 100 feet, the valve shutting at 3¾ feet a second; the page's steel and water.",
+            "reads": "Montgolfier: after half a second the water runs at 3¾ feet a second, and the waste valve shuts. The length of the columns times the speed, divided by 30 times the height, is how long the delivery valve stays open: 0.025 s. At half the speed on average, a cylinder of water 6¾ lines long enters the air vessel. A foot is 4500/13 853 m, an inch a twelfth of it, a line a twelfth of an inch.",
+            "why": "Checks what the page lifts per beat for his ram, as a length of his pipe: 15.32 mm, 6.79 lines, against his 6¾, 15.23 mm. He reckons with g = 30 feet/s² and lets the column push against the whole 100 feet rather than the 95 above the source: 5 % is allowed, the deviation is 0.6 %."
+          },
+          "wikipedia": {
+            "title": "From 2 m to 10 m: 14 % of the water",
+            "setting": "The page's ram, 2 m below the source, the tank 10 m above it.",
+            "reads": "Wikipedia: a typical efficiency is 60 %, up to 80 % is possible. With the source 2 m above the ram and the water lifted 10 m, only 20 % of the water can arrive at 100 %; at 70 % it is 70 % of that, 14 %.",
+            "why": "Checks the share the page lets arrive at the top: 15.7 %. Wikipedia's own range, 60 to 80 %, is 12 to 16 % here: a seventh is allowed, the deviation is 12 %."
+          }
+        }
+      },
+      "symbols": {
+        "ram_c": "speed of the pressure wave",
+        "ram_rho": "density of water",
+        "ram_K": "bulk modulus of water",
+        "ram_D": "inner diameter of the drive pipe",
+        "ram_e": "wall thickness of the pipe",
+        "ram_E": "Young's modulus of steel",
+        "ram_dh": "rise of pressure as the height of a column of water",
+        "ram_Vc": "speed at which the waste valve shuts",
+        "ram_H": "head at a point of the pipe and at its neighbours a step before",
+        "ram_V": "speed at a point of the pipe and at its neighbours a step before",
+        "ram_Hsd": "fall and lift above the waste valve",
+        "ram_L": "length of the drive pipe",
+        "ram_q": "water lifted per beat",
+        "ram_A": "cross-section of the drive pipe",
+        "ram_dt": "time step, L/(40·c)",
+        "ram_t": "time",
+        "ram_f": "friction factor, 0.04",
+        "ram_u": "speed of the column when the delivery valve shuts",
+        "ram_k": "number of waves that lift",
+        "ram_T": "length of a beat",
+        "ram_Tar": "length of the acceleration and of the retardation",
+        "ram_topen": "time the delivery valve stays open",
+        "ram_h": "lift",
+        "ram_ell": "length of the cylinder of water entering the air vessel",
+        "ram_Q": "water spilt per beat",
+        "ram_eta": "efficiency"
+      }
+    }
+  }
+}

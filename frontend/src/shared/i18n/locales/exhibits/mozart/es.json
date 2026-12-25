@@ -1,0 +1,149 @@
+{
+  "experiments": {
+    "mozart": {
+      "at": {
+        "game": "Dos dados, una tabla de números y una hoja con 176 compases numerados. Usted tira dieciséis veces: en cada columna de la tabla, la suma de los dados indica el compás que se toca. Uno tras otro, los dieciséis compases forman un vals.",
+        "print": "N. Simrock imprimió el juego en Bonn en la década de 1790 con el nombre de Mozart; que sea obra de Mozart nunca se ha demostrado.",
+        "seven": "Un 7 sale seis veces más a menudo que un 2 o un 12. Y aun así, casi cada vals que usted tira no ha sonado nunca."
+      },
+      "view": "Los dos dados de la última tirada y la tabla de números, con los compases elegidos hasta ahora resaltados",
+      "roll": "Su vals como rollo de notas, {{bars}} de sus 16 compases tirados",
+      "first_part": "1.ª parte",
+      "second_part": "2.ª parte",
+      "play": {
+        "title": "Tirar",
+        "hint": "Tire los dos dados una vez o las dieciséis de golpe. Cada tirada resalta en la columna siguiente el compás que elige su suma; con las dieciséis tiradas, escuche su vals. «Nuevo vals» tira el siguiente con otros números aleatorios, «+10 valses» diez de una vez para el recuento de abajo. El mismo vals sale siempre igual.",
+        "one": "Tirar",
+        "all": "Las dieciséis",
+        "new": "Nuevo vals",
+        "batch": "+{{n}} valses",
+        "batch_label": "Tirar {{n}} valses",
+        "caption": "Vals {{waltz}}: los dados de la última tirada sobre la tabla, resaltado el compás que eligió cada tirada, con más fuerza el último; marcada la letra de la columna siguiente. Esquemático.",
+        "waiting": "Tire para la columna A de la primera parte.",
+        "status_first": "Tirada {{throw}}: {{a}} + {{b}} = {{sum}}. Columna {{letter}} de la primera parte: compás {{bar}}.",
+        "status_second": "Tirada {{throw}}: {{a}} + {{b}} = {{sum}}. Columna {{letter}} de la segunda parte: compás {{bar}}.",
+        "roll": "Su vals como rollo de notas: una fila por tecla, la voz aguda sobre el bajo, en puntos el do central y sobre cada compás su número. En el octavo compás, relleno el bajo antes de la repetición, solo contorneado el que lleva a la segunda parte. Mientras suena, una línea muestra por dónde va.",
+        "chance": "Dieciséis tiradas dan exactamente este vals con la probabilidad {{chance}}.",
+        "listen": "Escuchar",
+        "stop": "Parar",
+        "sound_hint": "Cada nota, un tono suave; el vals con su repetición dura {{seconds}} s.",
+        "volume": "Volumen",
+        "answer": "{{count}} valses distintos, no 11¹⁶ = {{naive}}: en dos columnas los dados casi no tienen nada que elegir. El truco, más abajo, muestra por qué."
+      },
+      "figures": {
+        "throws": "Tiradas",
+        "waltzes": "Valses tirados",
+        "sevens": "Sietes (%)",
+        "seven": "Esperado para el 7 (%)",
+        "different": "Valses distintos"
+      },
+      "chart": {
+        "hint": "Cuántas veces salió cada suma en todas sus tiradas. En cuanto se muestra la respuesta, a trazos: cuántas veces sale en promedio, 1 : 2 : 3 : 4 : 5 : 6 : 5 : 4 : 3 : 2 : 1.",
+        "thrown": "Tiradas",
+        "expected": "Esperado",
+        "count": "Tiradas",
+        "sum": "Suma de los dos dados"
+      },
+      "model": {
+        "intro": "Cada cara de un dado queda arriba tan a menudo como cualquier otra, y los dos dados caen con independencia: cada uno de los 6 · 6 = 36 pares de caras es igual de probable. Una suma S sale de tantos pares como la dan: el 7 de seis (1 + 6, 2 + 5, … 6 + 1), el 2 y el 12 de uno cada uno.",
+        "sum": "La probabilidad de una suma es el número de sus pares entre 36: un 7 sale seis veces más a menudo que un 2 o un 12.",
+        "columns": "La tabla nombra 176 compases, cada uno una vez: dieciséis columnas de once. Once números en cada una de dieciséis columnas parecen 11¹⁶ = 4,59 · 10¹⁶ valses. Pero no cada número es otro compás. En la columna H de la primera parte los once nombran la misma música, un acorde de sol mayor antes de la repetición. En la columna H de la segunda parte diez de los once nombran el mismo compás final; solo el 11 elige otro, el compás 78.",
+        "count": "Los valses distintos son el producto de los compases distintos de cada columna: once en catorce columnas, uno y dos en la última columna de cada parte. Unas 60 veces menos que 11¹⁶, y aun así 759 billones.",
+        "likely": "Los dados no los eligen todos por igual. El vals más probable toma en cada columna el compás con más pares, el del 7: dieciséis sietes. En la columna H de la primera parte cualquier suma da ese compás, en la columna H de la segunda parte cualquiera menos el 11.",
+        "likeliest": "Incluso el vals más probable sale solo con esta probabilidad, {{chance}}: una vez en unos 83 000 millones de valses.",
+        "same": "Dos personas tiran un vals cada una. Obtienen el mismo si en cada columna ambas eligieron el mismo compás: en una columna de once compases distintos, con 146/1296, cerca del 11 %. En las dieciséis eso da {{chance}}, una vez en {{one_in}} pares de valses.",
+        "unheard": "Por eso un vals que usted tira muy probablemente no ha sonado nunca: los dados hacen nueva la pieza, los compases son los de la edición."
+      },
+      "symbols": {
+        "p": "probabilidad de la suma S con dos dados justos",
+        "s": "suma de los dos dados, de 2 a 12",
+        "n": "número de valses distintos",
+        "nk": "compases distintos en la columna k: once, o uno y dos en la última columna de cada parte",
+        "pmax": "probabilidad del vals más probable",
+        "psame": "probabilidad de que dos series de dieciséis tiradas den el mismo vals",
+        "pkg": "probabilidad de que la tirada para la columna k elija el g-ésimo de sus compases distintos"
+      },
+      "computed": {
+        "system": "Aquí nada se mueve según una ecuación diferencial: la página cuenta. Los pares de caras, en números enteros; los compases distintos de una columna, comparando sus notas, voz aguda y bajo; los valses, como producto sobre las columnas.",
+        "random": "Las tiradas salen de un generador aleatorio con semilla (Mulberry32, sobre enteros de 32 bits). La tirada i de un vals toma los números 2i y 2i + 1, el primero para un dado, el segundo para el otro; cada vals nuevo toma la semilla siguiente. La misma semilla da los mismos valses en su navegador, en el motor de la página y en sus pruebas.",
+        "face": "Del número u sale la cara que queda arriba: ⌊6u⌋ + 1, de uno a seis.",
+        "a": "cara que queda arriba",
+        "u": "número del generador aleatorio, de 0 a menos de 1",
+        "notes": "Cada compás está escrito como lo trae la edición: voz aguda y bajo, cada nota una tecla y una duración en semicorcheas, seis en un compás de 3/8. La primera parte se toca dos veces, la primera terminando en su columna H tal como está impresa, la segunda con el segundo final; luego la segunda parte una vez: 24 compases.",
+        "pitch": "Una tecla k suena con esta frecuencia: temperamento igual, el la central (k = 69) a 440 Hz, el do central (k = 60) a 261,6 Hz.",
+        "f": "frecuencia de la nota",
+        "k": "tecla de la nota, 60 para el do central, una más por semitono",
+        "sound": "Cada nota es un tono breve propio, que sube en pocos milisegundos y se apaga como una cuerda pulsada, entregado al reloj de audio de su navegador con algo de antelación, para que el compás se mantenga cuando la página está ocupada. La edición no indica tempo; la página toca un compás en 0,75 s y el vals en 18 s.",
+        "source": "Las notas de los 176 compases vienen de una transcripción cedida al dominio público (Tim Mendoza, 2016), comparada compás a compás con una segunda, independiente (Aswin van Woudenberg, 2023). Donde ambas diferían, decidió el escaneo de la edición de Simrock.",
+        "check": "Las pruebas de la página enumeran uno a uno los 36 pares de caras, hallan los compases distintos de cada columna por un segundo camino, a partir del texto de la partitura, y calculan cada probabilidad en fracciones exactas. Comprueban las tiradas con el generador del que salen y cuentan mil valses: 2680 sietes en 16 000 tiradas, a menos de un error estándar de un sexto. Se calcula en su navegador, con las mismas fórmulas que en el motor de la página.",
+        "left_out": "Se omite: los adornos de la edición, entre ellos trinos, y sus ligaduras: las notas suenan lisas. La afinación de la década de 1790: la página toca la de hoy, temperamento igual con la = 440 Hz. Si la segunda parte se repite: las instrucciones ponen el signo de repetición solo tras la primera parte. Y dados que no caen de forma justa."
+      },
+      "sweet": {
+        "columns": "El truco: la tabla parece dar 11¹⁶ valses, pero dos de sus dieciséis columnas casi no tienen nada que elegir. La columna H de la primera parte tiene el mismo compás bajo las once sumas, la columna H de la segunda parte dos distintos. Los dados eligen solo en catorce columnas: 2 · 11¹⁴ valses, aun así 759 billones.",
+        "strip_hint": "Las dieciséis columnas, de la A a la H de la primera parte y de la segunda, cada una con el número de sus compases distintos; en color, las dos con menos de once.",
+        "strip": "Las dieciséis columnas de la tabla, cada una con cuántos compases distintos contiene",
+        "dice": "Y los dados prefieren el centro: los compases de los sietes salen seis veces más a menudo que los de los doses y los doces. Aun así, incluso el vals más probable, todo sietes, sale solo con la probabilidad {{likeliest}}, y dos personas tiran el mismo vals con la probabilidad {{same}}. Dieciséis tiradas dan casi seguro un vals que nadie ha oído."
+      }
+    },
+    "checks": {
+      "cases": {
+        "mozart": {
+          "seven": {
+            "title": "Un 7 con dos dados",
+            "setting": "Mil valses desde la primera semilla de la página: el recuento muestra cuántas veces salió cada suma.",
+            "reads": "De los 36 pares de caras, seis suman 7: 1 + 6, 2 + 5, 3 + 4, 4 + 3, 5 + 2, 6 + 1. P(7) = 6/36 = 1/6, seis veces P(2) = 1/36.",
+            "why": "Comprueba la probabilidad en que se basa cada tirada: la página cuenta los pares como min(S − 1, 13 − S); aquí se enumeran uno a uno."
+          },
+          "table_size": {
+            "title": "176 compases",
+            "setting": "Nada que ajustar: la tabla tal como está impresa.",
+            "reads": "Once sumas, de 2 a 12, en dieciséis columnas: 11 · 16 = 176 números, cada uno para otro compás de la partitura.",
+            "why": "Comprueba que tabla y partitura encajan: un número que falte o esté dos veces, o un compás que falte, se notaría aquí. La fuente cuenta 176 fragmentos de un compás en el manuscrito de Mozart."
+          },
+          "different_waltzes": {
+            "title": "2 · 11¹⁴ valses distintos",
+            "setting": "Nada que ajustar: la tabla y la partitura tal como están impresas.",
+            "reads": "Once compases distintos en catorce columnas, uno en la columna 8 y dos en la columna 16: 11¹⁴ · 1 · 2 = 759 499 667 166 482.",
+            "why": "Comprueba el recuento de la página, que compara columna a columna las notas de los compases: si tomara cada número por otro compás, daría 11¹⁶; si leyera mal un compás, una columna tendría uno de más o de menos."
+          },
+          "likeliest": {
+            "title": "El vals más probable",
+            "setting": "Nada que ajustar: dieciséis sietes.",
+            "reads": "En cada una de las catorce columnas de once compases, el compás del 7 sale con 6/36; la columna 8 da siempre el mismo compás; en la columna 16 toda suma salvo el 11 da el mismo, 34/36. (6/36)¹⁴ · 1 · 34/36 = 1,2 · 10⁻¹¹.",
+            "why": "Comprueba cómo suma la página las probabilidades de sumas que eligen el mismo compás: tomadas por separado, la columna 16 daría 6/36 en vez de 34/36, un vals casi seis veces más raro.",
+            "step": "Las fuentes dan la probabilidad de cada suma, min(S − 1, 13 − S)/36, y la estructura de la tabla: once compases distintos en todas las columnas salvo la 8 y la 16, uno en la 8, dos en la 16. Qué suma elige el otro compás de la columna 16 se lee en la tabla: el 11, compás 78. El vals más probable toma el compás más probable de cada columna, y como las tiradas son independientes, sus probabilidades se multiplican."
+          },
+          "same_waltz": {
+            "title": "Dos veces el mismo vals",
+            "setting": "Nada que ajustar: dos series de dieciséis tiradas.",
+            "reads": "En una columna de once compases distintos dos valses coinciden con ΣP(S)² = (1 + 4 + 9 + 16 + 25 + 36 + 25 + 16 + 9 + 4 + 1)/1296 = 146/1296; en la columna 8 siempre; en la columna 16 con (34/36)² + (2/36)². Multiplicado: 4,7 · 10⁻¹⁴.",
+            "why": "Comprueba la probabilidad detrás del «casi seguro nunca oído» de la página: una vez en unos 21 billones de pares de valses.",
+            "step": "Dos series independientes de tiradas coinciden en una columna cuando ambas eligen el mismo de sus compases distintos: la suma de las probabilidades de esos compases al cuadrado. Las columnas son independientes, así que estas sumas se multiplican. Las fuentes dan la probabilidad de cada suma y la estructura de la tabla; el resto es este único paso."
+          },
+          "seeded_tally": {
+            "title": "Mil valses",
+            "setting": "Mil valses desde la primera semilla de la página, 1787: 16 000 tiradas.",
+            "reads": "Una tirada es un 7 con p = 1/6. La proporción de sietes en N tiradas se dispersa en torno a p con el error estándar √(p·(1 − p)/N), 0,29 puntos porcentuales en 16 000 tiradas.",
+            "why": "Comprueba las tiradas que hace la página: 2680 sietes en 16 000, el 16,75 %, un 0,50 % por encima de 1/6. Se permiten tres errores estándar, el 5,30 % de 1/6. Un generador que favoreciera una cara fallaría aquí.",
+            "step": "Las fuentes dan la media n·p y la varianza n·p·(1 − p) de la distribución binomial y el error estándar σ/√N de una media de N valores. Una tirada cuenta 1 si es un 7 y 0 si no: media p, dispersión σ = √(p·(1 − p)). La proporción de sietes es la media de N valores así. Se aleja más de tres errores estándar solo unas tres veces en mil series; esa es la desviación permitida, 3 · √(5/36)/√16 000 entre 1/6 = 5,30 %."
+          }
+        }
+      },
+      "symbols": {
+        "mozart_p": "probabilidad de la suma S con dos dados justos",
+        "mozart_s": "suma de los dos dados, de 2 a 12",
+        "mozart_rows": "filas de la tabla, las sumas de 2 a 12",
+        "mozart_columns": "columnas de la tabla, los compases del vals",
+        "mozart_n": "número de valses distintos",
+        "mozart_nk": "compases distintos en la columna k",
+        "mozart_pmax": "probabilidad del vals más probable",
+        "mozart_psame": "probabilidad de que dos series de dieciséis tiradas den el mismo vals",
+        "mozart_share": "proporción de sietes en N tiradas",
+        "mozart_sevens": "sietes tirados",
+        "mozart_throws": "tiradas, dieciséis por vals",
+        "mozart_p7": "probabilidad de un 7",
+        "mozart_error": "error estándar de la proporción"
+      }
+    }
+  }
+}

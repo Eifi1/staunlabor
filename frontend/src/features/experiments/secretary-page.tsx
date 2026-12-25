@@ -9,6 +9,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/secretary";
 import { ExhibitFrame } from "./exhibit-frame";
 import { startsRunning, useRunning } from "./play";
 import { IconAction, RestartButton, RunPauseButton } from "./play-controls";
@@ -123,6 +124,7 @@ export function SecretaryPage() {
   return (
     <ExhibitFrame
       exhibit="secretary"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.secretary.at.queue")}</p>

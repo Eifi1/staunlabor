@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "radon": {
+      "at": {
+        "stone": "Im Gestein steckt überall etwas Uran. Es zerfällt, aber nicht auf einen Schlag: In vierzehn Schritten wird Blei daraus. Manche dauern Jahrtausende, andere Minuten. Alle Stationen auf diesem Weg bleiben im Stein, bis auf eine: Radon ist ein Gas.",
+        "cellar": "Das Gas kriecht durch Ritzen im Boden in den Keller und zerfällt dort weiter. Sie stellen ein, wie viel nachkommt und wie viel Luft wechselt, öffnen das Fenster und lassen die Tage laufen.",
+        "official": "Das Bundesamt für Gesundheit (BAG) schreibt: «Radon verursacht in der Schweiz 200 bis 300 Todesfälle pro Jahr und ist nach dem Rauchen die wichtigste Ursache für Lungenkrebs.» Diese Seite zeigt ein Modell und misst kein Haus. Radonkarte, Messstellen und Beratung:"
+      },
+      "view_scene": "Ein Haus im Schnitt: im Boden die Stationen vom Uran zum Radium, Radon steigt durch einen Riss in den Keller; links, wie oft jede Station in der Kellerluft zerfällt",
+      "view_course": "Das Radon im Keller über die letzten zehn Tage",
+      "view_trick": "Der Endwert des Radons über dem Luftwechsel, beide Achsen in Zehnerschritten",
+      "scene": {
+        "level": "Radon im Keller",
+        "ground": "im Gestein",
+        "gas": "Rn-222, ein Gas",
+        "bars": "Zerfälle pro Sekunde in 1 m³ Luft",
+        "stone": {
+          "0": "4.5 Mrd. Jahre",
+          "1": "24 Tage",
+          "2": "1.2 Minuten",
+          "3": "246 000 Jahre",
+          "4": "75 000 Jahre",
+          "5": "1600 Jahre"
+        },
+        "air": {
+          "0": "3.8 Tage",
+          "1": "3.1 Minuten",
+          "2": "27 Minuten",
+          "3": "20 Minuten",
+          "4": "0.16 ms"
+        }
+      },
+      "chart": {
+        "axis": "Tage",
+        "reference": "Referenzwert der Schweiz, ein Jahresmittel",
+        "caption": "Das Radon der letzten zehn Tage, in Bq/m³. Gepunktet: der Wert, auf den es zuläuft."
+      },
+      "trick": {
+        "level": "Endwert, Bq/m³",
+        "axis": "Luftwechsel pro Stunde",
+        "even": "Lüften nimmt so viel wie der Zerfall",
+        "sealed": "← dicht",
+        "caption": "Wo das Radon im Keller dieser Seite stehen bleibt, je nach Luftwechsel; beide Achsen in Zehnerschritten. Gepunktet: wenn Radon nicht zerfiele. Waagrecht: der Referenzwert, 300 Bq/m³ im Jahresmittel."
+      },
+      "play": {
+        "title": "Ein Keller im Schnitt",
+        "hint": "Lassen Sie die Tage laufen: Radon sammelt sich, bis so viel verschwindet, wie dazukommt. Lüften Sie eine Stunde. Oder tauschen Sie gar keine Luft, und warten Sie einen Monat.",
+        "month": "+30 Tage",
+        "open": "1 h lüften",
+        "inflow": "Radon aus Boden und Wänden",
+        "inflow_hint": "Ein Becquerel (Bq) ist ein Zerfall pro Sekunde. Der Regler sagt, um wie viele Bq/m³ es in einer Stunde steigt. 46 hat ein Rechenhaus der UNSCEAR, des Strahlenausschusses der Vereinten Nationen, 87 ein gemauertes Haus in Finnland. In beiden steckt auch das wenige Radon aus dem Leitungswasser.",
+        "air": "Luftwechsel",
+        "air_unit": "pro Stunde",
+        "air_hint": "Wie oft in einer Stunde die ganze Kellerluft gegen Aussenluft tauscht, auch durch Ritzen. Ganz links gar nicht. Die 0.1 am Anfang ist unsere Wahl für einen dichten Keller. Beim Lüften rechnet die Seite mit 10.",
+        "caption": "Unten die Stationen vom Uran bis zum Radium und wie lange es dauert, bis die Hälfte zerfallen ist. Ein Punkt im Keller steht für 10 Bq/m³ Radon; mehr als 300 Punkte zeichnet die Seite nicht. Links, was in der Kellerluft zerfällt.",
+        "radon_tile": "Radon jetzt",
+        "final_tile": "Endwert bei diesem Luftwechsel",
+        "decays_tile": "Zerfälle pro Sekunde und m³, alle fünf",
+        "atoms_tile": "Radonatome in 1 m³",
+        "million": "Mio.",
+        "here_tile": "Zerfällt im Keller, statt zu entweichen",
+        "half_tile": "Halber Weg zum Endwert",
+        "status": {
+          "rising": "Nach {{days}} Tagen: {{radon}} Bq/m³ Radon. Es steigt noch, gegen {{final}}.",
+          "falling": "Nach {{days}} Tagen: {{radon}} Bq/m³ Radon. Es sinkt noch, gegen {{final}}.",
+          "settled": "Nach {{days}} Tagen: {{radon}} Bq/m³ Radon, und dabei bleibt es. Es kommt so viel dazu, wie verschwindet.",
+          "only_decay": "Nach {{days}} Tagen: {{radon}} Bq/m³ Radon. Nichts kommt dazu, nichts geht hinaus. Es zerfällt nur noch, alle 3.8 Tage die Hälfte.",
+          "open": "Das Fenster steht eine Stunde lang weit offen: {{radon}} Bq/m³ Radon."
+        }
+      },
+      "model": {
+        "intro": "Die Zahl hinter dem Namen zählt die Teilchen im Atomkern. Uran-238 stösst ein Paket von vier Teilchen aus, einen Alpha-Kern, und ist danach Thorium-234. So geht es weiter; manchmal fliegt nur ein Elektron weg, dann bleibt die Zahl gleich. Am Ende steht Blei-206. Wann ein einzelnes Atom zerfällt, sagt das Modell nicht voraus. Wie aus vielen Zufällen eine glatte Kurve wird, zeigt «Zerfall mit Würfeln».",
+        "activity": "Die Aktivität sagt, wie oft es in einer Menge von N Atomen zerfällt. Ein Becquerel (Bq) ist ein Zerfall pro Sekunde. T ist die Halbwertszeit: Nach ihr ist noch die Hälfte da.",
+        "activity_numbers": "300 Bq/m³ heisst: In jedem Kubikmeter Luft zerfallen 300 Radonatome pro Sekunde, in einem Liter etwa eines in drei Sekunden. Dafür genügen 143 Millionen Atome im Kubikmeter. Auf jedes davon kommen über 10¹⁷ Luftmoleküle.",
+        "balance": "In altem Gestein, das nichts verliert, zerfällt jede Station gleich oft: Sie bekommt so viele Atome, wie sie weitergibt. Von den langlebigen ist darum viel da, von den kurzlebigen wenig.",
+        "balance_numbers": "Auf ein Radonatom kommen dort 427 Milliarden Uranatome. Im Boden unter dem Rechenhaus der UNSCEAR zerfallen in jedem Kilogramm 50 Radiumatome pro Sekunde. Ein Fünftel des Radons kommt aus den Körnern frei: zehn Atome pro Sekunde.",
+        "cellar": "Die Kellerluft gilt hier als gut gemischt. S kommt aus Boden und Wänden dazu, v·C_out mit der Aussenluft. Weg geht es auf zwei Arten: mit der Luft (v) und durch den Zerfall (λ).",
+        "end": "Hier bleibt das Radon stehen: was in einer Stunde dazukommt, geteilt durch den Anteil, der in einer Stunde verschwindet.",
+        "end_numbers": "Für Radon ist λ = 0.0076 pro Stunde. Mit S = 46 und v = 0.1 endet der Keller bei 437 Bq/m³. Von hundert Radonatomen zerfallen dann 7 im Haus, die anderen entweichen. Bei v = 0.5 sind es 100 Bq/m³, und nur 1.5 von hundert zerfallen hier.",
+        "children": "Aus Radon wird Polonium-218, daraus Blei-214, daraus Wismut-214. Jedes entsteht aus dem vorigen, zerfällt und geht mit der Luft hinaus.",
+        "children_numbers": "Nach dem Wismut kommt Polonium-214. Es hält 0.16 Millisekunden und zerfällt darum gleich oft. In einem Keller ohne Luftwechsel holen alle das Radon ein, und auf jeden Zerfall eines Radonatoms kommen vier weitere. Nach drei Stunden ist Wismut erst bei 93 Bq/m³, Radon bei 146. Bei einem Luftwechsel pro Stunde entweicht ein Teil vorher, und Wismut kommt nur auf 38 % des Radons. Zurück bleibt Blei-210, ein Staub mit 22 Jahren Halbwertszeit.",
+        "reference": "In der Schweiz gilt seit 2018 ein Referenzwert von 300 Bq/m³. Gemeint ist das Radon im Mittel über ein Jahr, in Räumen, «in denen sich Personen regelmässig während mehreren Stunden pro Tag aufhalten» (BAG). Ein einzelner Stand in diesem Modell sagt darüber nichts."
+      },
+      "computed": {
+        "system": "Das Modell hat vier Gleichungen erster Ordnung: eine für das Radon und drei für seine Folgeprodukte. Jede hängt nur von der vorigen ab.",
+        "solution": "Der Abstand zum Endwert schwindet mit der Rate λ + v. Ohne Luftwechsel halbiert er sich alle 3.82 Tage, bei v = 0.1 alle 6.4 Stunden.",
+        "chain": "Für eine ganze Kette fand Harry Bateman 1910 die Lösung. Jede Station bringt einen eigenen Teil mit, der abklingt, hier mit der Rate λ_i + v; das sind die Eigenwerte des Systems. So wird jeder Zeitpunkt direkt berechnet, ohne Zeitschritte. Ändern Sie etwas, beginnt die Rechnung neu mit der Luft, die gerade da ist.",
+        "houses": "Zum Vergleich: Für zwei Arten Häuser in Finnland nennt die UNSCEAR 180 und 140 Bq/m³. Mit ihren Zuflüssen kommt das Modell auf 181 und 142. In einem Keller in Kasachstan sank das Radon mit einem Ventilator in etwa zehn Stunden von rund 3750 auf rund 330 Bq/m³. Das Modell endet dort bei 381, 16 % höher.",
+        "left_out": "Weggelassen ist, dass der Zufluss mit Wetter und Heizung schwankt und dass ein Ventilator auch mehr Bodenluft ansaugen kann. Die Folgeprodukte setzen sich an Wänden und Möbeln fest. In Wohnräumen stehen sie darum typischerweise bei 0.4 ihres Gleichgewichts (UNSCEAR), hier bei einem Luftwechsel pro Stunde bei 0.53. Weggelassen sind auch das Radon der Thoriumreihe, seltene Nebenwege unter 0.03 % und der Weg des Radons durch den Boden: S ist vorgegeben."
+      },
+      "sweet": {
+        "gas": "Darum ist Kellerluft radioaktiv: Eine Station auf dem Weg vom Uran zum Blei ist ein Gas, und die Hälfte davon hält länger als 3.8 Tage. Das reicht, um aus dem Boden ins Haus zu kommen. Das Radon der Thoriumreihe hat nur etwa eine Minute; aus der Tiefe kommt davon wenig oben an.",
+        "airing": "Im Keller verschwindet Radon auf zwei Wegen: Es zerfällt, oder es geht mit der Luft hinaus. Der Zerfall ist der langsame. In diesem Modell nimmt schon ein Luftwechsel in fünfeinhalb Tagen gleich viel mit. Ganz dicht stiege der Keller dieser Seite in Wochen auf 6089 Bq/m³. Wechselt die Luft einmal in zehn Stunden, endet er bei 437, einmal pro Stunde bei 56.",
+        "hour": "Eine Stunde Lüften, gerechnet mit zehn Luftwechseln, bringt ihn von 437 auf 14.6 Bq/m³. Aber aus dem Boden kommt weiter Radon: Gut zehn Stunden später sind es wieder 300. Auf Dauer zählt, wie viel Luft ständig wechselt."
+      },
+      "symbols": {
+        "A": "Aktivität: Zerfälle pro Sekunde",
+        "N": "Zahl der Atome",
+        "lambda": "Zerfallskonstante: der Anteil, der pro Zeit zerfällt",
+        "T": "Halbwertszeit",
+        "Ni": "Atome jeder Station der Kette",
+        "lambdai": "Zerfallskonstante jeder Station",
+        "C": "Radon in der Kellerluft",
+        "t": "Zeit",
+        "S": "Radon aus Boden und Wänden",
+        "v": "Luftwechsel pro Stunde",
+        "Ca": "Radon der Aussenluft, 10 Bq/m³ (UNSCEAR)",
+        "lambdah": "Zerfallskonstante des Radons, 0.0076 pro Stunde",
+        "Cend": "Endwert",
+        "C0": "Radon am Anfang",
+        "Ai": "Aktivität einer Station in der Kellerluft",
+        "Aii": "Aktivität der Station davor; am Anfang der Kette C",
+        "li": "Zerfallskonstante der Station"
+      }
+    },
+    "checks": {
+      "cases": {
+        "radon": {
+          "house": {
+            "title": "Das Rechenhaus der UNSCEAR",
+            "setting": "46 Bq/m³ pro Stunde aus Boden und Wänden, ein Luftwechsel pro Stunde, nach 30 Tagen.",
+            "reads": "UNSCEAR: Mit der Aussenluft kommen 56 Bq/m³ pro Stunde dazu, 10 davon von draussen. Bei einem Luftwechsel pro Stunde stehen 56 Bq/m³ in der Luft.",
+            "why": "Prüft den Endwert bei gutem Luftwechsel. Der Bericht lässt den Zerfall des Radons weg; das macht 0.75 % aus."
+          },
+          "finland": {
+            "title": "Ein gemauertes Haus in Finnland",
+            "setting": "87 Bq/m³ pro Stunde aus Boden und Wänden, ein halber Luftwechsel pro Stunde, nach 30 Tagen.",
+            "reads": "UNSCEAR: Alles zusammen bringt 90 Bq/m³ pro Stunde, 3 davon die Aussenluft. Bei einem halben Luftwechsel sind es 180 Bq/m³.",
+            "why": "Prüft den Endwert bei weniger Luftwechsel. Die Aussenluft der Seite bringt etwas mehr, der Zerfall nimmt etwas weg."
+          },
+          "basement": {
+            "title": "Ein gelüfteter Keller in Kasachstan",
+            "setting": "300 Bq/m³ pro Stunde, 0.8 Luftwechsel pro Stunde, nach 12 Stunden.",
+            "reads": "Spotar und andere massen in einem Kellerraum, während ein Ventilator lief. Ihre letzten drei Punkte, zwischen 9 und 15 Stunden, liegen um 330 Bq/m³, von Auge aus der Abbildung gelesen.",
+            "why": "Prüft das Modell an einem wirklichen Raum. Die 300 haben die Autoren aus derselben Messreihe geschätzt. Der Keller der Seite beginnt mit Aussenluft; nach 12 Stunden macht das nichts mehr aus."
+          },
+          "half_life": {
+            "title": "Nichts kommt, nichts geht",
+            "setting": "Kein Zufluss, kein Luftwechsel, 3.8232 Tage lang. Am Anfang Aussenluft mit 10 Bq/m³.",
+            "reads": "LNHB: Die Halbwertszeit von Radon-222 ist 3.8232 Tage. Danach ist die Hälfte da, 5 Bq/m³.",
+            "why": "Prüft den Zerfall allein, ohne alles andere."
+          },
+          "month": {
+            "title": "Nach einem Monat ist er voll",
+            "setting": "46 Bq/m³ pro Stunde, kein Luftwechsel, 30 Tage lang.",
+            "reads": "Wikipedia: Batemans Formel für ein Paar, hier Radium-226 und Radon-222. Das Radium macht so viel Radon, wie der Zufluss bringt.",
+            "why": "Prüft den langsamen Anstieg: Nach 30 Tagen sind 99.6 % des Endwerts da. Das Radium selbst nimmt in dieser Zeit kaum ab.",
+            "step": "Radium mit der Aktivität S/λ macht pro Stunde S neues Radon. Dazu kommt, was von den 10 Bq/m³ der Aussenluft nach 30 Tagen übrig ist."
+          },
+          "chain": {
+            "title": "Wismut kommt hinterher",
+            "setting": "46 Bq/m³ pro Stunde, kein Luftwechsel, 3 Stunden lang; verglichen wird Wismut-214.",
+            "reads": "Wikipedia: Batemans Formel für eine Kette beliebiger Länge, hier mit fünf Stationen: Radium-226, Radon-222, Polonium-218, Blei-214, Wismut-214.",
+            "why": "Prüft die ganze Kette mitten im Anstieg: Radon steht bei 146 Bq/m³, Wismut erst bei 93.",
+            "step": "Zweimal dieselbe Formel: einmal für das Radon, das neu dazukommt, mit Radium als erster Station, einmal für das der Aussenluft, mit Radon als erster. Beides zusammen gibt die Aktivität von Wismut."
+          }
+        }
+      },
+      "symbols": {
+        "radon_C": "Radon in der Luft",
+        "radon_S": "was pro Stunde dazukommt, die Aussenluft eingerechnet",
+        "radon_v": "Luftwechsel pro Stunde",
+        "radon_Cm": "gemessenes Radon, 9 bis 15 Stunden nach dem Einschalten",
+        "radon_C0": "Radon der Aussenluft am Anfang, 10 Bq/m³",
+        "radon_t": "Zeit",
+        "radon_T": "Halbwertszeit von Radon-222, 3.8232 Tage",
+        "radon_Si": "Zufluss, 46 Bq/m³ pro Stunde",
+        "radon_l": "Zerfallskonstante von Radon-222, 0.00755 pro Stunde",
+        "radon_lRa": "Zerfallskonstante von Radium-226",
+        "radon_A5": "Aktivität von Wismut-214",
+        "radon_li": "Zerfallskonstanten der fünf Stationen, vom Radium bis zum Wismut"
+      }
+    }
+  }
+}

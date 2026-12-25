@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "needle": {
+      "at": {
+        "floor": "Ein Boden mit parallelen Linien, alle gleich weit auseinander, daneben eine Schachtel Nadeln, genau so lang wie dieser Abstand. Sie werfen eine Handvoll Nadeln und zählen, wie viele quer über einer Linie liegen.",
+        "pi": "Teilen Sie die doppelte Zahl der Nadeln durch die Zahl derer, die über einer Linie liegen: Heraus kommt ungefähr 3.14, die Kreiszahl π – obwohl nirgends ein Kreis ist. Je mehr Nadeln, desto näher, aber nur langsam.",
+        "buffon": "Die Frage stammt von Buffon. 1733 fragte er die Pariser Akademie der Wissenschaften, wie wahrscheinlich eine Nadel, auf einen Boden aus Brettern geworfen, quer über einer Fuge zwischen zwei Brettern landet."
+      },
+      "view": "Der Boden von oben: parallele Linien und die geworfenen Nadeln, farbig jene, die über einer Linie liegen",
+      "play": {
+        "title": "Nadeln werfen",
+        "hint": "Werfen Sie eine Nadel nach der anderen, oder zehn, hundert, tausend auf einmal: Jede landet zufällig, Ort und Richtung aus dem Startwert des Wurfs gezogen. Farbig: die Nadeln über einer Linie. «Aufsammeln» räumt den Boden für einen neuen Wurf.",
+        "drop_one": "Eine Nadel werfen",
+        "drop_other": "{{batch}} Nadeln werfen",
+        "pick_up": "Aufsammeln",
+        "caption": "Wurf {{run}}, von oben gesehen, schematisch. Farbig: die Nadeln über einer Linie.",
+        "drawn": "Gezeichnet sind die letzten {{drawn}}.",
+        "waiting": "Der Boden ist leer. Werfen Sie Nadeln.",
+        "none_one": "{{needles}} Nadel, noch keine über einer Linie.",
+        "none_other": "{{needles}} Nadeln, noch keine über einer Linie.",
+        "status_one": "Aus {{needles}} Nadel: π ≈ {{estimate}}.",
+        "status_other": "Aus {{needles}} Nadeln: π ≈ {{estimate}}.",
+        "expected": "Gestrichelt im Diagramm: π und darüber und darunter die erwartete Streuung."
+      },
+      "figures": {
+        "needles": "Nadeln N",
+        "crossings": "Kreuzungen C",
+        "share": "Über einer Linie (%)",
+        "estimate": "Schätzung von π",
+        "expected_share": "Erwartet über einer Linie P (%)",
+        "expected_spread": "Erwartete Streuung ±σ"
+      },
+      "chart": {
+        "hint": "Die Schätzung von π nach jeder Nadel, ab zehn Nadeln, über der Zahl der Nadeln (logarithmisch). Sobald die Antwort da ist: π gestrichelt und beidseits die erwartete Streuung, die mit der Wurzel der Nadeln schmaler wird.",
+        "estimate": "Schätzung",
+        "pi": "π",
+        "upper": "π + σ",
+        "lower": "π − σ",
+        "needles": "Nadeln N",
+        "value": "Schätzung von π",
+        "trick_hint": "Je hundert Nadeln, über der Länge der Nadel in Linienabständen: die Nadeln über mindestens einer Linie und alle Kreuzungen gezählt. Bis zu einem Abstand sind beide gleich; darüber nähern sich die Nadeln über einer Linie den hundert, und die Kreuzungen wachsen weiter mit der Länge.",
+        "share": "Nadeln über einer Linie",
+        "mean": "Kreuzungen",
+        "per_needle": "Je 100 Nadeln",
+        "ratio": "Nadellänge l/d"
+      },
+      "change": {
+        "title": "Die Nadeln ändern",
+        "hint": "Kürzere oder längere Nadeln. Die Nadeln bleiben, wo sie gefallen sind, und wachsen oder schrumpfen um ihre Mitte: derselbe Wurf mit anderen Nadeln.",
+        "ratio": "Nadellänge l/d",
+        "ratio_hint": "Die Länge der Nadel in Linienabständen: Bei 1 ist sie so lang, wie die Linien auseinanderliegen; eine längere Nadel kann mehrere Linien kreuzen.",
+        "short": "Die Nadel ist {{ratio}}-mal so lang, wie die Linien auseinanderliegen: Sie kreuzt höchstens eine Linie.",
+        "long": "Die Nadel ist {{ratio}}-mal so lang, wie die Linien auseinanderliegen: Sie kann bis zu {{most}} Linien kreuzen, und jede Kreuzung zählt."
+      },
+      "model": {
+        "intro": "Eine Nadel liegt über einer Linie, wenn ihre Mitte nahe genug an einer liegt: näher als die halbe Länge mal den Sinus ihres Winkels zu den Linien. Die Mitte landet irgendwo zwischen zwei Linien, und die Nadel zeigt in irgendeine Richtung, jede so wahrscheinlich wie jede andere.",
+        "buffon": "Gemittelt über jeden Ort und jede Richtung ist das die Wahrscheinlichkeit, dass eine Nadel, die nicht länger ist als der Abstand, über einer Linie liegt: für eine Nadel so lang wie der Abstand 2/π, 63.7 %, fast zwei von drei.",
+        "estimate": "Umgekehrt: N Nadeln mit C Kreuzungen ergeben π. Mit Nadeln so lang wie der Abstand ist es die doppelte Zahl der Nadeln durch die Kreuzungen.",
+        "long": "Eine Nadel, die länger ist als der Abstand, kann mehrere Linien kreuzen. Dann ist das die Wahrscheinlichkeit, dass sie mindestens eine kreuzt (Buffons lange Nadel): 83.7 % für eine Nadel doppelt so lang wie der Abstand.",
+        "mean": "Kreuzung um Kreuzung gezählt, kreuzt eine Nadel jeder Länge im Mittel so viele Linien: 1.27 beim doppelten Abstand. Darum zählt die Seite jede Kreuzung, und darum gilt die Schätzung auch für lange Nadeln (Barbier, 1860).",
+        "spread": "Die Kreuzungen streuen wie die Würfe einer Münze, und so auch die Schätzung: bei Nadeln so lang wie der Abstand um 2.37/√N, 0.24 nach hundert Nadeln, 0.075 nach tausend. Das ist die Streuung in erster Ordnung; mit wenigen Nadeln streut die Schätzung breiter und liegt im Mittel über π."
+      },
+      "symbols": {
+        "P": "Wahrscheinlichkeit, dass eine Nadel über einer Linie liegt",
+        "l": "Länge der Nadel",
+        "d": "Abstand der Linien",
+        "N": "Zahl der geworfenen Nadeln",
+        "C": "gezählte Kreuzungen: jede Linie, über der eine Nadel liegt",
+        "arccos": "Arkuskosinus: der Winkel, dessen Kosinus d/l ist",
+        "k_mean": "Kreuzungen je Nadel, im Mittel",
+        "sigma": "erwartete Streuung der Schätzung nach N Nadeln, eine Standardabweichung"
+      },
+      "computed": {
+        "system": "Hier bewegt sich nichts nach einer Differentialgleichung: Der Zufall entscheidet, und die Seite zählt. Jede Nadel bekommt ihre Mitte und ihre Richtung von einem Zufallsgenerator mit Startwert (Mulberry32, aus ganzen Zahlen mit 32 Bit): Derselbe Startwert gibt in Ihrem Browser, im Rechenkern der Seite und in ihren Tests dieselben Nadeln; «Aufsammeln» nimmt den nächsten.",
+        "direction": "Die Richtung braucht kein π: Die Seite zieht einen Punkt im Quadrat von −1 bis 1, bis er im Kreis mit Radius eins liegt, und die Nadel zeigt dorthin, wo der Punkt liegt. So kommt π aus dem Zählen, ohne in den Wurf gesteckt worden zu sein.",
+        "ab": "zufällig gezogener Punkt im Quadrat von −1 bis 1, behalten, sobald er im Einheitskreis liegt",
+        "theta": "Winkel der Nadel zu den Linien",
+        "count": "Eine Nadel kreuzt so viele Linien, wie es ganze Zahlen zwischen den Höhen ihrer beiden Enden gibt, gemessen in Linienabständen: keine, eine oder bei einer langen Nadel mehrere.",
+        "k": "Linien, die die Nadel kreuzt",
+        "y": "Höhe der Nadelmitte, in Linienabständen",
+        "h": "halbe Ausdehnung der Nadel quer zu den Linien, in Linienabständen",
+        "band": "Das Band: Die Kreuzungen einer Nadel streuen um s; bei einer kurzen Nadel ist s² = P(1 − P), bei einer langen rechnet die Seite es Winkelbereich um Winkelbereich aus. Die Schätzung aus N Nadeln streut dann um so viel, in erster Ordnung.",
+        "s": "Streuung der Kreuzungen einer Nadel, eine Standardabweichung",
+        "check": "Die Tests der Seite vergleichen s der langen Nadel mit einer Summe über zweihunderttausend Winkel und mit hunderttausend Nadeln, und die Nadeln eines Wurfs Nadel um Nadel mit denen des Rechenkerns. Gerechnet wird in Ihrem Browser, mit denselben Formeln wie im Rechenkern der Seite.",
+        "left_out": "Weggelassen: Nadeln, die springen, rollen oder aufeinander landen; Linien mit eigener Breite; eine Hand, die nicht zufällig wirft. Die Zeichnung schneidet die Nadeln am Rand des Bodens ab, die Zählung nicht."
+      },
+      "sweet": {
+        "ring": "Der Trick: Biegen Sie eine Nadel zu einem Ring, so breit, wie die Linien auseinanderliegen. Wo immer er landet, kreuzt er genau zweimal eine Linie, und seine Länge ist π·d. Eine gerade Nadel zählt ihre Kreuzungen Stück für Stück, jedes Stück kreuzt so wahrscheinlich wie jedes andere, also wachsen die Kreuzungen mit der Länge: zwei bei π·d, 2l/(πd) bei einer Nadel der Länge l. Daher kommt das π.",
+        "slow": "Und darum geht es so langsam: Die Kreuzungen streuen um die Wurzel ihrer Zahl, die Streuung schrumpft also nur mit der Wurzel der Nadeln. Jede weitere Stelle von π kostet hundertmal so viele Nadeln: Die Streuung ist 0.24 nach hundert Nadeln, 0.024 nach zehntausend.",
+        "lazzarini": "1901 berichtete Mario Lazzarini von 3408 Nadeln, 5/6 des Abstands lang, und 1808 Kreuzungen: π ≈ 355/113 = 3.1415929, falsch erst in der siebten Nachkommastelle. Ehrliche Nadeln dieser Art streuen bei 3408 um 0.051; seine landeten 190 000-mal näher. 3408 ist 213 × 16, eine Zahl, bei der 355/113 überhaupt herauskommen kann; vermutlich hörte er auf, als es so weit war – wenn er überhaupt warf. So nahe käme man ehrlich erst mit rund 120 Billionen Nadeln.",
+        "guess": "Lazzarinis 355/113",
+        "spread": "Streuung bei 3408 Nadeln ±σ",
+        "miss": "Sein Abstand von π"
+      }
+    },
+    "checks": {
+      "cases": {
+        "needle": {
+          "buffon": {
+            "title": "Nadeln so lang wie der Abstand",
+            "setting": "Die Nadeln der Ausstellung, so lang, wie die Linien auseinanderliegen: 100 000 Stück, vom Startwert 1777.",
+            "reads": "Eine Nadel, die nicht länger ist als der Abstand d (t in der Quelle), liegt mit der Wahrscheinlichkeit p = (2/π)·(l/d) über einer Linie; für l = d sind das 2/π = 0.63662.",
+            "why": "Prüft die Nadeln, die die Seite wirft, ihre Mitten, Richtungen und Kreuzungen auf einmal: 63 691 der 100 000 liegen über einer Linie, ein Anteil von 0.63691, 0.05 % über 2/π. Ein Zufallsgenerator, der eine Richtung bevorzugt, oder eine falsch gezählte Kreuzung fiele hier durch.",
+            "step": "Die Quelle gibt die Wahrscheinlichkeit p. Wie viele von N Nadeln über einer Linie liegen, ist binomialverteilt mit der Varianz N·p·(1 − p); der Anteil streut also um √(p(1 − p)/N) = 0.0015 um p. Erlaubt sind drei davon, 0.72 % von p: Weiter daneben landet ein Wurf nur etwa dreimal in tausend."
+          },
+          "long": {
+            "title": "Doppelt so lange Nadeln",
+            "setting": "Nadeln doppelt so lang wie der Abstand, dieselben 100 000 vom Startwert 1777.",
+            "reads": "Eine Nadel, die länger ist als der Abstand, liegt mit der Wahrscheinlichkeit P = (2/π)·arccos(d/l) + (2/π)·(l/d)·(1 − √(1 − (d/l)²)) über mindestens einer Linie; für l = 2d sind das 2/3 + (4/π)·(1 − √3/2) = 0.83725.",
+            "why": "Prüft die langen Nadeln, die zwei Linien kreuzen können: 83 730 der 100 000 liegen über mindestens einer, 0.006 % daneben. Die Zahl der Seite nimmt die erste Form der Quelle, mit dem Arkussinus; die Prüfung rechnet die zweite, mit dem Arkuskosinus.",
+            "step": "Wie bei den Nadeln so lang wie der Abstand: Ob eine Nadel über mindestens einer Linie liegt, ist ein Ja oder Nein mit der Wahrscheinlichkeit P; der Anteil von N Nadeln streut also um √(P(1 − P)/N). Erlaubt sind drei davon, 0.42 % von P."
+          },
+          "noodle": {
+            "title": "Jede Kreuzung gezählt",
+            "setting": "Nadeln doppelt so lang wie der Abstand, dieselben 100 000 vom Startwert 1777; jede Linie, die eine Nadel kreuzt, zählt.",
+            "reads": "Kreuzung um Kreuzung gezählt, kreuzt eine Nadel der Länge ℓ, gerade oder gebogen (eine Nudel), im Mittel 2ℓ/(πD) Linien, bei jeder Länge; für ℓ = 2D sind das 4/π = 1.27324.",
+            "why": "Das erlaubt der Seite, π auch aus langen Nadeln zu schätzen: 127 350 Kreuzungen aus 100 000 Nadeln, 1.2735 je Nadel, 0.02 % daneben.",
+            "step": "Eine Nadel, doppelt so lang wie der Abstand, reicht quer zu den Linien höchstens über zwei Abstände; sie kreuzt also keine, eine oder zwei Linien (drei nur auf einer Menge ohne Grösse). Das Quadrat ihrer Zahl ist dann höchstens das Doppelte der Zahl und deren Varianz höchstens 2μ − μ² = 0.925, mit μ = 4/π. Das Mittel von N Nadeln streut um σ/√N; erlaubt sind drei davon, 0.72 % von μ."
+          },
+          "lazzarini": {
+            "title": "Lazzarinis 355/113",
+            "setting": "Nadeln 5/6 des Abstands lang, 3408 Stück, wie Lazzarini 1901 berichtete.",
+            "reads": "Mit Nadeln von 5/6 des Abstands geben n Nadeln und x Kreuzungen π ≈ (5/3)·n/x. Um 355/113 zu melden, brauchte er x = 113·n/213 Kreuzungen: bei n = 3408 = 213 × 16 sind das x = 1808.",
+            "why": "Prüft die Schätzung der Seite, 2lN/(dC), an der der Quelle: 2 · (5/6) · 3408/1808 = 355/113 = 3.1415929, bis zur letzten Stelle. «Einstellen» wirft 3408 Nadeln dieser Länge vom Startwert der Seite; sie landen nicht auf 1808."
+          },
+          "spread": {
+            "title": "Wie breit Lazzarinis Nadeln streuen",
+            "setting": "Nadeln 5/6 des Abstands lang, 3408 Stück.",
+            "reads": "Die Schätzung von 1/π aus n Nadeln der Länge L < 1 auf Brettern der Breite 1, N_n/(2Ln), hat den mittleren quadratischen Fehler (π − 2L)/(2Lnπ²); die Schätzung von π ist ihr Kehrwert.",
+            "why": "Prüft das Band, das die Seite zeichnet: eine Streuung beidseits von π, 0.0506 bei Lazzarinis 3408 Nadeln, aus der Varianz der Kreuzungen einer Nadel auf der Seite gleich wie aus der Quelle, bis aufs Runden. Sein 355/113 liegt 2.7·10⁻⁷ neben π, 190 000-mal näher.",
+            "step": "Der Kehrwert: Für f = a·A^b ist die Streuung σ_f ≈ |f·b·σ_A/A|; mit b = −1, f = π und A = 1/π ist σ_f = π²·σ_A = π·√((π − 2L)/(2Ln)) = 0.0506. Das gilt in erster Ordnung: Bei hundert Nadeln streut die Schätzung 3 % breiter, bei tausend 0.3 %; bei 3408 ist das Band nahe genug."
+          },
+          "scatter": {
+            "title": "Läufe von zehn Nadeln",
+            "setting": "Die 100 000 Nadeln der Ausstellung vom Startwert 1777, geschnitten in 10 000 Läufe zu zehn.",
+            "reads": "Wie viele von n Nadeln über einer Linie liegen, ist binomialverteilt: Die Varianz ist n·p·(1 − p), für zehn Nadeln so lang wie der Abstand 2.3134.",
+            "why": "Prüft, dass die Nadeln unabhängig voneinander fallen, worauf das Band steht: Nadeln, die sich häufen oder abwechseln, streuten von Lauf zu Lauf anders. Die Varianz der Läufe ist 2.3541, 1.8 % darüber.",
+            "step": "Eine Varianz, aus M Läufen gemessen, streut selbst: Var[S²] = (σ⁴/M)·(κ − 1 + 2/(M − 1)), mit der Wölbung der Binomialverteilung κ = 3 + (1 − 6pq)/(npq) = 2.83 für zehn Nadeln. Erlaubt sind drei ihrer Standardabweichungen, 4.06 % von σ²."
+          }
+        }
+      },
+      "symbols": {
+        "needle_p": "Wahrscheinlichkeit, dass eine Nadel über einer Linie liegt",
+        "needle_l": "Länge der Nadel",
+        "needle_d": "Abstand der Linien (t in der Quelle)",
+        "needle_N": "Zahl der Nadeln",
+        "needle_sigma_p": "Streuung des Anteils über einer Linie, ein Standardfehler",
+        "needle_P": "Wahrscheinlichkeit, dass eine lange Nadel über mindestens einer Linie liegt",
+        "needle_mu": "Kreuzungen je Nadel, im Mittel",
+        "needle_sigma_mu": "Streuung der mittleren Kreuzungen, ein Standardfehler",
+        "needle_n": "geworfene Nadeln",
+        "needle_x": "Kreuzungen darunter",
+        "needle_Nn": "Kreuzungen unter n Nadeln",
+        "needle_L": "Länge der Nadel, in Brettbreiten",
+        "needle_sigma_pi": "Streuung der Schätzung von π",
+        "needle_sigma_inv": "Streuung der Schätzung von 1/π",
+        "needle_sigma2": "Varianz der Nadeln über einer Linie, in einem Lauf",
+        "needle_run": "Nadeln in einem Lauf",
+        "needle_q": "Wahrscheinlichkeit, dass eine Nadel keine Linie kreuzt, 1 − p",
+        "needle_S2": "aus den Läufen gemessene Varianz",
+        "needle_M": "Zahl der Läufe",
+        "needle_kappa": "Wölbung (Kurtosis) der Binomialverteilung"
+      }
+    }
+  }
+}

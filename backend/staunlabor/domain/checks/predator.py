@@ -16,7 +16,7 @@ Carpenter's Stan case study traces to Purves et al.'s textbook.
 
 There is no time loop on the page that is not the engine's: the page draws the
 browser port (``simulate/predator.ts``), held to this engine by
-``engine-cases.json``; what is measured here is the engine's
+``simulate/cases``; what is measured here is the engine's
 :func:`~staunlabor.domain.experiments.predator_prey.figures` and
 :func:`~staunlabor.domain.experiments.predator_prey.run`. The expected values
 are the sources' formulas worked by hand.

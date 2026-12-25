@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "radio": {
+      "at": {
+        "waves": "El aire está lleno de ondas de radio. Cada emisora envía la suya, y todas llegan a la antena a la vez. En el hilo, las cargas oscilan con todas ellas mezcladas.",
+        "circuit": "La radio más sencilla se llama radio de galena. Tiene una bobina, un condensador que se ajusta con un mando, un diodo y un auricular. No necesita pila: la propia onda trae la energía para el sonido.",
+        "page": "Aquí llegan cinco emisoras inventadas con la misma fuerza. Gire el mando y escuche cuál queda. Dos están muy juntas: ¿consigue separarlas?"
+      },
+      "view_scene": "Arriba, la radio: antena, bobina, condensador con una placa móvil, diodo y auricular entre dos hilos. Abajo, el dial con cinco emisoras, una aguja y la curva que muestra cuánto oscila el circuito.",
+      "view_near": "El dial alrededor de la aguja: la curva del circuito con su ancho de banda y las emisoras cercanas.",
+      "view_envelope": "La oscilación de la emisora más fuerte como una banda en el tiempo. La mitad superior es oscura, la inferior pálida, y el borde superior es el sonido.",
+      "view_trick": "Tres curvas de un circuito en 972 kHz, para los factores de calidad 30, 100 y 300. Cuanto mayor es la calidad, más estrecha es la curva. Al lado, la emisora de 981 kHz.",
+      "scene": {
+        "aerial": "Antena",
+        "coil": "Bobina",
+        "capacitor": "Condensador",
+        "diode": "Diodo",
+        "earphone": "Auricular"
+      },
+      "play": {
+        "title": "Gire el mando",
+        "hint": "Deje girar el mando solo o gírelo usted. Después aumente la calidad y fíjese en los agudos.",
+        "next": "Siguiente emisora",
+        "caption": "Arriba la radio, abajo el dial. Líneas pálidas: la fuerza con que llegan las emisoras. Líneas intensas: cuánto oscila el circuito con ellas.",
+        "sound_hint": "Cada emisora toca una nota propia y otra brillante tres octavas más arriba. Cuanto más oscila el circuito, más fuerte suena.",
+        "dial": "Frecuencia del circuito",
+        "dial_hint": "El mando ajusta el condensador y con él el ritmo propio del circuito. Las marcas son las cinco emisoras.",
+        "quality": "Factor de calidad Q",
+        "quality_hint": "Una calidad alta significa que el circuito pierde poca energía y sigue oscilando mucho tiempo. El intervalo es supuesto.",
+        "first_tile": "Emisora más fuerte",
+        "beside_tile": "Segunda más fuerte",
+        "beside_note": "de la más fuerte",
+        "treble_tile": "Agudos a 4,5 kHz",
+        "treble_note": "de la emisora más fuerte",
+        "width_tile": "Ancho de banda",
+        "capacitor_tile": "Condensador",
+        "losses_tile": "Resistencia de pérdidas",
+        "ring_tile": "Extinción",
+        "swings_tile": "Oscilaciones entretanto",
+        "status": {
+          "none": "En {{dial}} kHz no destaca ninguna emisora. Con la que más oscila el circuito es la de {{first}} kHz: {{share}} % de la oscilación completa.",
+          "one": "Una emisora destaca: {{first}} kHz, con el {{share}} % de la oscilación completa. La siguiente, {{second}} kHz, llega al {{other}} %.",
+          "two": "Dos emisoras a la vez: {{first}} kHz con el {{share}} % y {{second}} kHz con el {{other}} % de la oscilación completa."
+        }
+      },
+      "near": {
+        "caption": "El dial de cerca: cuánto oscila el circuito a cada frecuencia. Sombreado, el espacio que ocupa el sonido de una emisora. La línea discontinua es el ancho de banda."
+      },
+      "envelope": {
+        "caption": "La emisora más fuerte en el diodo, durante cinco milésimas de segundo. La oscilación es tan rápida que parece una superficie. El diodo deja pasar la mitad oscura; su borde es el sonido. Discontinuo: el borde tal como lo envía la emisora."
+      },
+      "trick": {
+        "caption": "Un circuito en 972 kHz con tres factores de calidad. Sombreado, el espacio que ocupa el sonido de cada emisora: 4,5 kHz a cada lado."
+      },
+      "model": {
+        "intro": "La bobina y el condensador se pasan una carga de un lado a otro. Sus tamaños fijan la rapidez. El circuito tiene, pues, un ritmo propio, como un columpio.",
+        "beat": "La frecuencia propia del circuito. Con cuatro veces más capacidad es la mitad de rápido.",
+        "beat_numbers": "La bobina tiene aquí 200 µH, un valor supuesto. En Europa, África y Asia la onda media va de 531 a 1602 kHz: 120 canales, separados 9 kHz. Para ello el condensador debe ir de 449 a 49 pF.",
+        "swing": "Cuánto oscila el circuito con una onda de frecuencia f, comparado con otra igual de fuerte en su propio ritmo. Deducido de la bobina, el condensador y las pérdidas en paralelo.",
+        "swing_numbers": "En 972 kHz y con Q = 100, de la emisora de 765 kHz queda un 2 %, pero de la vecina de 981 kHz un 48 %.",
+        "width": "En este intervalo el circuito oscila con al menos el 71 % de la oscilación completa, es decir, la mitad de la potencia. Todo lo que cuesta energía está en la resistencia R. Está en paralelo: cuanto mayor es, menores son las pérdidas. En 972 kHz y con Q = 100 son 122 kΩ y un ancho de banda de 9,7 kHz.",
+        "sound_intro": "El sonido está en la fuerza de la onda: la emisora la hace más fuerte y más débil al ritmo del sonido. Se llama modulación de amplitud, AM.",
+        "sidebands": "Desarrollado, son tres ondas: la portadora en la frecuencia de la emisora y una onda lateral por encima y otra por debajo. Cuanto más agudo es el tono, más lejos están.",
+        "diode": "Sin el diodo, el auricular callaría: las dos mitades de la oscilación rápida se anulan en promedio. El diodo solo deja pasar una. El auricular sigue entonces su borde, la llamada envolvente.",
+        "kept": "Esto es lo que queda de un tono de frecuencia F. Con el circuito sintonizado en la emisora, debilita las ondas laterales más que la portadora. Por eso faltan primero los agudos. Deducido; es exacto para una modulación débil.",
+        "history": "Pronto se vio que un solo circuito no separa bastante las emisoras cercanas. Por eso los investigadores usaron dos acoplados, tanto en el emisor como en el receptor. Más tarde, casi todas las radios llevaban primero la emisora elegida a una frecuencia fija y solo allí la separaban bien de sus vecinas.",
+        "links": "Exhibiciones relacionadas:"
+      },
+      "computed": {
+        "system": "La corriente de la antena empuja el circuito. La tensión en el condensador cumple la ecuación de una oscilación amortiguada y forzada.",
+        "equation": "A la izquierda, el circuito por sí solo; a la derecha, el impulso. Sin impulso, la oscilación cae a 1/e, es decir, al 37 %, en el tiempo τ.",
+        "solved": "La página calcula sin pasos de tiempo. Para cada onda toma la solución ya establecida. La envolvente es la suma de la portadora y cuatro ondas laterales, dos por cada uno de los dos tonos de una emisora.",
+        "left_out": "Se omiten la antena con su propia capacidad, el umbral del diodo y la corriente que consume. En un circuito real la calidad cambia a lo largo del dial. Y aquí cada emisora se calcula por separado. En un diodo real dos vecinas se mezclan: se añade un silbido de 9 kHz, la distancia entre sus portadoras."
+      },
+      "sweet": {
+        "step": "Una radio sencilla como esta no busca. Todas las ondas empujan el circuito a la vez, como muchas manos un columpio. Solo los empujones a su propio ritmo llegan siempre bien y se suman. Los demás llegan unas veces pronto y otras tarde, y se anulan. El mando fija el ritmo.",
+        "sharp": "Una calidad mayor aleja mejor a la vecina. En 972 kHz, de la emisora de 981 kHz queda un 88 % con Q = 30, un 48 % con 100 y un 18 % con 300. Pero la propia emisora también pierde: de sus tonos más agudos, a 4,5 kHz, quedan el 96, el 73 y el 34 %. Suena apagada.",
+        "slow": "Ambas cosas tienen la misma causa: un circuito de calidad alta sigue oscilando mucho tiempo y por eso responde despacio. Con Q = 300 cae al 37 % en 98 millonésimas de segundo. Un tono de 4,5 kHz quiere pasar del momento fuerte al débil en 111. Y como la vecina solo está el doble de lejos que los agudos propios, en este modelo nunca queda de ellos más del doble que de ella."
+      },
+      "symbols": {
+        "f0": "frecuencia propia del circuito",
+        "L": "inductancia de la bobina",
+        "C": "capacidad del condensador",
+        "H": "oscilación del circuito, respecto a la completa",
+        "Q": "factor de calidad: lo poco que el circuito pierde energía",
+        "f": "frecuencia de la onda",
+        "df": "ancho de banda",
+        "R": "resistencia que representa todas las pérdidas",
+        "m": "profundidad de modulación",
+        "F": "frecuencia del tono",
+        "t": "tiempo",
+        "aF": "lo que queda de un tono, 1 significa todo",
+        "Hf": "oscilación con la portadora y las ondas laterales, como número complejo",
+        "star": "conjugado complejo",
+        "u": "tensión en el condensador",
+        "i": "corriente de la antena",
+        "w0": "frecuencia angular propia del circuito",
+        "tau": "tiempo en que la oscilación cae a 1/e"
+      }
+    },
+    "checks": {
+      "cases": {
+        "radio": {
+          "capacitor": {
+            "title": "Emisora más baja: 449 pF",
+            "setting": "El circuito en 531 kHz, calidad 100.",
+            "reads": "Para la radio de galena, Wikipedia da la frecuencia a partir de la bobina y el condensador. En Europa la onda media empieza en 531 kHz.",
+            "why": "Comprueba cómo el mando fija el ritmo. La bobina tiene 200 µH."
+          },
+          "bandwidth": {
+            "title": "Calidad 108: justo un canal",
+            "setting": "El circuito en 972 kHz, calidad 108.",
+            "reads": "Wikipedia: el ancho de banda es la frecuencia dividida entre la calidad. 972 entre 108 son 9 kHz.",
+            "why": "Comprueba el ancho de la curva. La página halla los dos bordes donde queda la mitad de la potencia y toma su distancia."
+          },
+          "losses": {
+            "title": "Calidad 100: 122 kΩ en paralelo",
+            "setting": "El circuito en 972 kHz, calidad 100.",
+            "reads": "Wikipedia: con las tres partes en paralelo, la calidad es la resistencia dividida entre ω₀L.",
+            "why": "Comprueba la resistencia que reúne todas las pérdidas."
+          },
+          "dying": {
+            "title": "Extinción: 33 millonésimas de segundo",
+            "setting": "El circuito en 972 kHz, calidad 100.",
+            "reads": "Wikipedia: el ancho de banda, como frecuencia angular, es el doble de la atenuación α con que decae la oscilación.",
+            "why": "Comprueba que estrecho y lento son lo mismo: de un ancho de banda de 9,72 kHz salen 32,7 µs."
+          },
+          "neighbour": {
+            "title": "La vecina a 9 kHz: 48 %",
+            "setting": "El circuito en 972 kHz, calidad 100.",
+            "reads": "Wikipedia: las admitancias de la bobina, el condensador y la resistencia se suman, las dos primeras con signo opuesto.",
+            "why": "Comprueba lo bien que el circuito frena a la vecina de 981 kHz.",
+            "step": "A 981 kHz la bobina tiene 811,2 µS y el condensador 826,3 µS. Quedan 15,1 µS. La resistencia tiene 8,19 µS. 8,19 entre √(8,19² + 15,1²) es el 47,7 %."
+          },
+          "treble": {
+            "title": "Circuito agudo: 34 % de los agudos",
+            "setting": "El circuito en 972 kHz, calidad 300.",
+            "reads": "Wikipedia: un tono está en dos ondas laterales junto a la portadora. En un canal de 9 kHz caben tonos de hasta 4,5 kHz.",
+            "why": "Comprueba lo que un circuito muy selectivo le quita a su propia emisora.",
+            "step": "Las ondas laterales están en 967,5 y 976,5 kHz. De las tres admitancias resulta que con cada una el circuito aún oscila un 34 %. Una se adelanta tanto como la otra se retrasa, así que del tono queda su media: 33,9 %."
+          }
+        }
+      },
+      "symbols": {
+        "radio_f0": "frecuencia propia del circuito",
+        "radio_L": "inductancia de la bobina",
+        "radio_C": "capacidad del condensador",
+        "radio_Q": "factor de calidad del circuito",
+        "radio_df": "ancho de banda",
+        "radio_R": "resistencia de las pérdidas",
+        "radio_tau": "tiempo de caída a 1/e",
+        "radio_H": "oscilación, respecto a la completa",
+        "radio_w": "frecuencia angular de la onda",
+        "radio_a": "lo que queda del tono",
+        "radio_Hpm": "oscilación con la onda lateral superior y la inferior",
+        "radio_star": "conjugado complejo"
+      }
+    }
+  }
+}

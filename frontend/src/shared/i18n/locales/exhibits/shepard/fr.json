@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "shepard": {
+      "notes": "do,do♯,ré,ré♯,mi,fa,fa♯,sol,sol♯,la,la♯,si",
+      "at": {
+        "keys": "Devant vous, douze touches, une octave comme sur un piano. Appuyez-les l’une après l’autre, de gauche à droite : chaque son est un demi-ton plus haut que le précédent.",
+        "round": "Après la dernière touche, vous recommencez à gauche – et ce son-là aussi est plus haut. Parcourez la rangée deux ou trois fois. Quelle touche joue le son le plus aigu ?"
+      },
+      "view_keys": "Les douze touches, une octave de do à si",
+      "view_spectrum": "Les partiels du son en barres sur un axe de fréquence logarithmique, l’enveloppe fixe en tirets, un triangle à son centre",
+      "view_circle": "Les douze notes en cercle, {{note}} mise en évidence",
+      "view_pole": "Chaque partiel sur 24 pas : des lignes qui montent, apparaissent en bas et disparaissent en haut, et le centre, qui reste",
+      "play": {
+        "title": "Jouer les touches",
+        "hint": "Appuyez sur les touches, montez ou descendez pas à pas, ou laissez glisser le son. Combien de fois pouvez-vous monter ?",
+        "key": "Touche {{note}}",
+        "steps": "Un demi-ton plus loin",
+        "down": "Plus grave",
+        "up": "Plus aigu",
+        "glide": "Glisser",
+        "glide_off": "Non",
+        "glide_up": "Vers le haut",
+        "glide_down": "Vers le bas",
+        "glide_hint": "Sans marches, une octave en {{seconds}} secondes, comme le glissando de Risset.",
+        "sound_hint": "Joue les partiels en sons sinusoïdaux purs, chacun aussi fort que sa barre. Le haut-parleur les joue de {{low}} à {{high}} Hz.",
+        "volume": "Volume",
+        "caption": "En haut les douze touches. En dessous les partiels du son, chacun une barre aussi haute que son intensité, sur un axe de fréquence qui dessine chaque octave de même largeur ; en tirets l’enveloppe, qui ne bouge pas, le triangle son centre. À côté les douze notes en cercle, l’aiguille sur celle qui sonne.",
+        "status": {
+          "start": "Appuyez sur une touche.",
+          "up": "{{note}}, plus aigu que le son d’avant : vers le haut, le chemin sur le cercle est plus court.",
+          "down": "{{note}}, plus grave que le son d’avant : vers le bas, le chemin sur le cercle est plus court.",
+          "either": "{{note}}, à une demi-octave : les auditeurs de Shepard ont entendu ce pas, en moyenne, aussi souvent plus aigu que plus grave.",
+          "same": "{{note}}, le même son qu’avant.",
+          "gliding_up": "Le son glisse vers le haut, sans fin.",
+          "gliding_down": "Le son glisse vers le bas, sans fin."
+        },
+        "climbed": "Monté, en demi-tons",
+        "centre": "Centre du spectre",
+        "loudest": "Partiel le plus fort",
+        "verdict": "Aucune touche ne joue le son le plus aigu. Après douze pas vers le haut, chaque partiel se trouve là où se trouvait avant le suivant plus aigu : le spectre est de nouveau exactement le premier, et pourtant chaque pas sonnait plus haut. Pendant ce temps, le centre du spectre ne s’écarte jamais de plus de {{wobble}} cents de {{peak}} Hz.",
+        "climbed_up": "Vous êtes monté de {{steps}} demi-tons, et la touche {{note}} a le même spectre que la première fois.",
+        "climbed_down": "Vous êtes descendu de {{steps}} demi-tons, et la touche {{note}} a le même spectre que la première fois.",
+        "wobble": "Plus grand écart du centre",
+        "loudness": "Somme des intensités"
+      },
+      "spectrum": {
+        "axis": "Fréquence (Hz), logarithmique"
+      },
+      "change": {
+        "title": "Changer l’enveloppe",
+        "hint": "Où l’enveloppe a son sommet et quelle est sa largeur.",
+        "peak": "Sommet de l’enveloppe",
+        "peak_hint": "La page prend do5 à 523 Hz. Déplacer l’enveloppe change la hauteur des sons, pas leur note.",
+        "octaves": "Largeur de l’enveloppe, en octaves",
+        "octaves_hint": "Autant de partiels joue chaque touche : six sur cette page, dix chez Shepard.",
+        "bottom": "Bord inférieur",
+        "top": "Bord supérieur",
+        "wobble": "Plus grand écart du centre",
+        "loudness": "Somme des intensités"
+      },
+      "model": {
+        "intro": "Chaque touche ne joue pas un seul son sinusoïdal, mais six, à une octave l’un de l’autre : la touche do six do de 65 Hz à 2093 Hz, la touche la six la de 110 Hz à 3520 Hz. Ce sont toutes les octaves de la même note entre 65 Hz et 4186 Hz, de do2 à do8.",
+        "partials": "Les partiels de la touche s : chaque octave de sa note qui se trouve entre le bord inférieur et le bord supérieur de l’enveloppe. On compte à partir de do0 à 16,35 Hz, accordé sur la4 à 440 Hz.",
+        "bell": "La force de chaque partiel est fixée par une enveloppe qui ne change jamais : la plus forte au milieu, à do5 avec 523 Hz, plus faible des deux côtés et nulle aux bords. Shepard a pris un cosinus ; presque toute cloche lisse qui descend sous le seuil d’audition des deux côtés aurait aussi bien fait l’affaire, écrivait-il.",
+        "envelope": "L’intensité d’un partiel en part de l’intensité au sommet : un cosinus surélevé de sa distance d au sommet, en octaves. Avec w = 6 octaves, la touche do a les intensités 0, ¼, ¾, 1, ¾ et ¼.",
+        "step": "Un pas vers le haut monte chaque partiel d’un demi-ton, du facteur 1,0595, la racine douzième de 2. L’enveloppe reste où elle est : en haut les partiels faiblissent, en bas un nouveau grandit. Après douze pas, chaque partiel se trouve exactement là où était avant le suivant plus aigu – le spectre est de nouveau le premier.",
+        "sum": "Les intensités de tous les partiels ensemble : les mêmes à chaque touche et aussi entre elles, la moitié de leur nombre, 3 pour six partiels. Aucun son n’est plus fort qu’un autre.",
+        "ear": "Et l’oreille ? Shepard a fait comparer à des auditeurs des paires de tels sons. Quand les deux étaient proches sur le cercle des douze notes, ils entendaient le chemin le plus court : de do à ré plus aigu, de do à la plus grave. Plus ils étaient éloignés, moins ils étaient sûrs ; à une demi-octave, ils entendaient en moyenne aussi souvent plus aigu que plus grave (Deutsch 2010, d’après Shepard 1964)."
+      },
+      "symbols": {
+        "f": "fréquence d’un partiel",
+        "f_c0": "la note do0, 16,35 Hz",
+        "s": "pas : demi-tons depuis do, 0 à 11 pour les douze touches, n’importe quel nombre en glissant",
+        "n": "nombre entier : l’octave",
+        "f_u": "bord inférieur de l’enveloppe, w/2 octaves sous le sommet",
+        "f_o": "bord supérieur de l’enveloppe, w/2 octaves au-dessus du sommet",
+        "w_f": "intensité du partiel à f, en part de l’intensité au sommet",
+        "d": "distance au sommet",
+        "f_p": "sommet de l’enveloppe, do5 à 523 Hz",
+        "w": "largeur de l’enveloppe",
+        "octaves_unit": "octaves",
+        "w_k": "intensité du k-ième partiel",
+        "f_bar": "centre du spectre",
+        "f_k": "fréquence du k-ième partiel",
+        "delta": "distance sur le cercle des douze notes, comptée vers l’avant",
+        "s12": "les pas du premier et du second son",
+        "arrows": "entendu plus aigu, plus grave, les deux aussi souvent"
+      },
+      "computed": {
+        "system": "La page n’a besoin d’aucune boucle temporelle : chaque son est une formule fermée, calculée dans votre navigateur avec les mêmes formules que le moteur de calcul de la page. En glissant, seul le pas s croît avec le temps, une octave en 16 secondes.",
+        "centre": "Le centre du spectre : la moyenne des partiels sur l’axe logarithmique, chacun compté avec son intensité. Avec six octaves, il ne s’écarte jamais de plus de 10,8 cents du sommet, tandis que chaque partiel monte de 1200 cents en un tour, une octave. Aux touches do et fa♯, il est exactement au sommet.",
+        "ear": "Le constat de Shepard en règle, tel que la page l’affiche : un à cinq demi-tons vers l’avant sur le cercle comptent comme plus aigu, sept à onze comme plus grave, six comme les deux. Avec quelle sûreté une oreille l’entend, la page ne le calcule pas.",
+        "sound": "Le son : un sinus pour chaque partiel, d’amplitude √W, car l’intensité croît comme le carré de l’amplitude. Le haut-parleur joue les partiels de 20 à 4000 Hz ; ce qui est au-dessus est dessiné, mais pas joué.",
+        "left_out": "Laissé de côté : la force avec laquelle l’oreille entend un partiel – elle ne dépend pas que de son intensité, l’oreille entend plus faiblement les sons graves et très aigus ; que dans le paradoxe du triton chacun entend différemment selon la note (Deutsch 1986) ; la salle ; le timbre d’un instrument – les partiels sont des sons sinusoïdaux purs."
+      },
+      "sweet": {
+        "trick": "L’astuce : la hauteur d’un son a deux faces – la note, qui continue de tourner sur le cercle des douze notes, et le registre, aigu ou grave. L’oreille suit chaque partiel d’un demi-ton vers le haut et entend : plus aigu. Mais le registre tient à l’enveloppe, et celle-ci reste immobile. Les sons de Shepard ont une note, mais pas de registre.",
+        "numbers": "En un tour de douze pas, chaque partiel monte de 1200 cents ; le centre du spectre se déplace pendant ce temps d’au plus 10,8 cents et finit exactement là où il a commencé. Avec une enveloppe de deux octaves, il se déplace jusqu’à 126 cents, avec dix seulement de 3,8 cents.",
+        "sources": "Roger Shepard a construit ces sons par ordinateur en 1964 aux Bell Telephone Laboratories, chacun de dix partiels sous une cloche fixe. Jean-Claude Risset en a fait un glissement qui monte sans fin."
+      },
+      "pole": {
+        "steps": "Pas",
+        "caption": "Chaque partiel sur 24 pas, deux tours : il monte, faiblit en haut et disparaît, tandis qu’en bas un nouveau apparaît. En tirets le centre du spectre, qui reste. À la verticale la fréquence, logarithmique, de 65 Hz à 4186 Hz."
+      }
+    },
+    "checks": {
+      "cases": {
+        "shepard": {
+          "octaves": {
+            "title": "À une octave",
+            "setting": "La touche la, l’enveloppe de la page : six octaves autour de do5.",
+            "reads": "Un son de Shepard est une superposition d’ondes sinusoïdales séparées par des octaves ; ceux de Shepard avaient dix tels partiels sous une enveloppe fixe en forme de cloche.",
+            "why": "Vérifie comment la page construit un son : la touche la joue 110, 220, 440, 880, 1760 et 3520 Hz, chaque partiel exactement le double de celui du dessous."
+          },
+          "semitone": {
+            "title": "Un demi-ton par pas",
+            "setting": "De la touche do à la touche do♯, l’enveloppe de la page.",
+            "reads": "Les fréquences des partiels sont décalées vers le haut par pas d’un demi-ton, environ 6 % ; l’enveloppe reste où elle est.",
+            "why": "Vérifie le pas : chaque partiel monte du facteur 1,0595, la racine douzième de 2, ni plus ni moins."
+          },
+          "cycle": {
+            "title": "Après douze pas, de nouveau le premier son",
+            "setting": "Douze pas au-dessus de la touche do, une octave plus haut, l’enveloppe de la page.",
+            "reads": "Le treizième son est de nouveau le même que le premier, et le cycle peut continuer sans fin.",
+            "why": "Vérifie le cœur de l’illusion : après douze pas, le spectre a les mêmes partiels avec les mêmes intensités que le premier, sans aucune différence."
+          },
+          "weights": {
+            "title": "L’intensité d’un partiel",
+            "setting": "La touche do, l’enveloppe de la page : sommet à do5, 36 demi-tons de chaque côté.",
+            "reads": "L’intensité de chaque partiel est par exemple un cosinus surélevé de sa distance en demi-tons à une fréquence de sommet. Shepard a écrit que presque toute distribution lisse qui descend sous le seuil d’audition des deux côtés aurait aussi bien fait l’affaire que son cosinus.",
+            "why": "Vérifie les barres : do4 est 12 demi-tons sous le sommet, un tiers de la demi-largeur ; son intensité vaut ½ · (1 + cos 60°) = ¾."
+          },
+          "middle": {
+            "title": "Aussi forts au milieu",
+            "setting": "La touche fa♯, une enveloppe de deux octaves seulement autour de do5, comme dans l’exemple de la source.",
+            "reads": "Dans l’exemple de la source, chaque son a deux partiels : le premier son est un do4 presque inaudible et un do5 fort, et au milieu de l’octave fa♯4 et fa♯5 sont aussi forts l’un que l’autre.",
+            "why": "Vérifie la symétrie de l’enveloppe : fa♯4 et fa♯5 sont une demi-octave sous et au-dessus du sommet et ont tous deux l’intensité ½. La source nomme comme sommet B4 (si4) ; mais fa♯4 et fa♯5 ne sont aussi forts qu’avec un sommet exactement entre eux, à do5."
+          },
+          "half_octave": {
+            "title": "Une demi-octave : ni plus aigu ni plus grave",
+            "setting": "Les touches do et fa♯, l’enveloppe de la page.",
+            "reads": "Les auditeurs de Shepard entendaient les paires proches dans le sens du chemin le plus court sur le cercle ; à une demi-octave, ils les entendaient en moyenne monter aussi souvent que descendre. Shepard y voyait une figure bistable, comme le cube de Necker.",
+            "why": "Vérifie pourquoi : à do et à fa♯, le centre du spectre est exactement au sommet. Aucun des deux sons n’est plus haut.",
+            "step": "L’enveloppe est symétrique autour de son sommet. Les partiels de fa♯ sont exactement entre ceux de do, en miroir autour de do5, et pour chaque partiel il y en a un aussi fort à la même distance de l’autre côté du sommet : la moyenne pondérée par l’intensité est le sommet lui-même, à do comme à fa♯. La source donne les jugements des auditeurs, pas les centres."
+          }
+        }
+      },
+      "symbols": {
+        "shepard_fk": "fréquence du k-ième partiel, compté depuis le plus grave",
+        "shepard_fk1": "fréquence du partiel suivant vers le haut",
+        "shepard_f_c": "fréquence d’un partiel de la touche do",
+        "shepard_f_cs": "fréquence du même partiel un pas plus haut, à do♯",
+        "shepard_wk": "intensité du k-ième partiel, en part de l’intensité au sommet",
+        "shepard_s": "pas, en demi-tons depuis do",
+        "shepard_W": "intensité du partiel, en part de l’intensité au sommet",
+        "shepard_d": "distance au sommet, en demi-tons",
+        "shepard_D": "demi-largeur de l’enveloppe, en demi-tons",
+        "shepard_W_fs4": "intensité de fa♯4",
+        "shepard_W_fs5": "intensité de fa♯5",
+        "shepard_fbar": "centre du spectre",
+        "shepard_fp": "sommet de l’enveloppe, do5"
+      }
+    }
+  }
+}

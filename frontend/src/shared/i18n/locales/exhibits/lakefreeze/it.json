@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "lakefreeze": {
+      "at": {
+        "lake": "Un lago sta sotto l’aria fredda e si raffredda giorno dopo giorno. Lo vede in sezione, con la temperatura in alto e sul fondo e con il suo ghiaccio.",
+        "play": "Poi cambi l’acqua: una volta con una che diventa più pesante a ogni grado di freddo, una volta con una il cui ghiaccio affonda."
+      },
+      "view": {
+        "lake": "Un lago in sezione con le sue temperature, il ghiaccio e tre pesci",
+        "air": "Aria {{temp}}",
+        "ice": "Ghiaccio {{m}} m",
+        "deep": "{{m}} m di fondo"
+      },
+      "chart": {
+        "view": "Lo spessore del ghiaccio nei giorni dell’inverno, se il ghiaccio galleggia e se affonda",
+        "floats": "Il ghiaccio galleggia",
+        "sinks": "Il ghiaccio affonda",
+        "up": "Spessore del ghiaccio, m",
+        "along": "Giorni dall’inizio del freddo",
+        "caption": "Il ghiaccio che galleggia si frena da solo: più è spesso, più cresce lentamente. Il ghiaccio che affonda continua a crescere in modo uniforme finché il lago è pieno."
+      },
+      "density": {
+        "view": "La densità dell’acqua tra 0 e 10 °C, con il massimo a quasi 4 °C",
+        "up": "Densità dell’acqua, kg/m³",
+        "along": "Temperatura, °C",
+        "stays": "La fredda resta su",
+        "goes_down": "La più fredda affonda",
+        "caption": "Le differenze sono minime; l’asse non comincia da zero. Il ghiaccio starebbe molto sotto l’immagine, a 916 kg/m³."
+      },
+      "play": {
+        "title": "Lasci gelare il lago",
+        "hint": "Lasci scorrere i giorni. Poi cambi l’acqua e confronti lo stesso giorno.",
+        "world": "Acqua del lago",
+        "worlds": {
+          "real": "Acqua vera",
+          "plain": "Senza il massimo a 4 °C",
+          "sinks": "Ghiaccio che affonda"
+        },
+        "speeds": {
+          "1": "1 giorno/s",
+          "5": "5 giorni/s"
+        },
+        "day": "Giorno",
+        "day_unit": "d",
+        "air": "Aria",
+        "depth": "Profondità del lago",
+        "stir": "Fin dove rimescola il vento",
+        "stir_hint": "Sotto i 4 °C continua a raffreddarsi solo lo strato che il vento rimescola. Se rimescola fino al fondo, si raffredda tutto il lago.",
+        "caption": "Più l’acqua è scura, più è calda. Gli anelli mostrano dove si mescola. Pesci e pezzi di ghiaccio non sono in scala e sono disegnati solo dove resta abbastanza acqua libera.",
+        "first_tile": "Primo ghiaccio, giorno",
+        "solid_tile": "Gelato del tutto, giorno",
+        "deep_tile": "Acqua sul fondo",
+        "frozen_tile": "Parte del lago gelata",
+        "status": {
+          "mixing": "Tutto il lago si mescola e si raffredda: {{top}} °C ovunque.",
+          "skin": "In alto l’acqua è a {{top}} °C e più leggera. In basso resta a {{deep}} °C.",
+          "stirred": "Il vento rimescola fino al fondo e tutto il lago continua a raffreddarsi: {{top}} °C.",
+          "ice": "In alto ci sono {{ice}} cm di ghiaccio; sul fondo ci sono {{deep}} °C.",
+          "ice_cold": "In alto ci sono {{ice}} cm di ghiaccio; sotto, tutta l’acqua è a 0 °C.",
+          "chilling": "Il ghiaccio affonda, si scioglie in basso e così raffredda l’acqua profonda: ancora {{deep}} °C.",
+          "filling": "Il lago si riempie di ghiaccio dal fondo: è gelato il {{share}} %.",
+          "solid": "Il lago è gelato del tutto, per {{depth}} m."
+        }
+      },
+      "sweet": {
+        "peak": "Due stranezze dell’acqua agiscono insieme. La prima: è più pesante a quasi 4 °C. Finché il lago è più caldo, l’acqua raffreddata affonda e tutto si mescola. Al di sotto, l’acqua più fredda è più leggera e resta in alto. Solo questo strato sottile deve ancora arrivare a 0 °C, e perciò il ghiaccio comincia lì.",
+        "floats": "La seconda: il ghiaccio galleggia. Un metro cubo di ghiaccio pesa 84 kg meno di un metro cubo d’acqua. Il ghiaccio copre il lago come un coperchio, e il calore deve uscire attraverso di esso. Nel modello, il lago con cui comincia la pagina perde al giorno 100 solo un decimo di quanto perderebbe l’acqua libera.",
+        "both": "Si dice spesso che senza il massimo a 4 °C un lago gelerebbe dal fondo. Nel modello questo non basta: il ghiaccio arriva allora più tardi, al giorno 8,4 invece di 5,1, e l’acqua sotto è a 0 invece che a 4 °C, ma il coperchio tiene. Solo se il ghiaccio affonda il lago gela dal basso, e dopo 105,5 giorni è gelato del tutto. Con il coperchio il ghiaccio è allora spesso solo un metro circa."
+      },
+      "model": {
+        "intro": "Per il modello basta un metro quadrato di lago, dall’alto al fondo. Le cifre valgono per il lago con cui comincia la pagina: profondo 5 m, a 10 °C, aria a −10 °C e vento che rimescola il primo metro.",
+        "density": "Ecco quanto pesa l’acqua a ogni temperatura tra 0 e 40 °C. È più pesante a 3,98 °C. A 0 °C un metro cubo pesa 132 g in meno, e questo basta per galleggiare.",
+        "cooling": "Più grande è la differenza con l’aria, più in fretta il lago si raffredda. Un lago più profondo ci mette di più, nella stessa proporzione.",
+        "mixing": "Fino a quasi 4 °C affonda tutta l’acqua che si raffredda in alto. Perciò il lago si raffredda tutto insieme, e ci vogliono 4,3 giorni.",
+        "skin": "Il primo ghiaccio. La prima parte è il tempo di tutto il lago fino al massimo, la seconda quello del solo strato rimescolato. Questo dura solo 0,8 giorni.",
+        "plain": "Se l’acqua più fredda fosse sempre più pesante, tutto il lago dovrebbe arrivare a 0 °C prima che il ghiaccio resti. Ci vogliono 8,4 giorni.",
+        "ice": "Ecco quanto diventa spesso il ghiaccio che galleggia. Il calore deve uscire attraverso il ghiaccio, che perciò cresce sempre più lentamente. Al giorno 100 sono 99 cm.",
+        "ice_link": "Come cresce giorno per giorno il ghiaccio su un lago, anche sotto la neve:",
+        "sinks": "Se il ghiaccio affondasse, l’acqua in alto resterebbe libera e perderebbe ogni giorno lo stesso calore. Dapprima il ghiaccio si scioglierebbe in basso e porterebbe l’acqua profonda a 0 °C, in 3,9 giorni. Poi resterebbe lì finché il lago è pieno.",
+        "real": "In un lago vero il confine tra l’acqua fredda e quella profonda non è netto. Con vento forte o in un lago basso tutta l’acqua può raffreddarsi fin quasi a 0 °C prima che arrivi il ghiaccio. Il vento lo regola Lei con il cursore.",
+        "cellar_link": "Anche il suolo tiene il gelo lontano dal profondo:"
+      },
+      "computed": {
+        "closed": "Ogni parte dell’inverno ha una formula chiusa. Non servono passi di tempo, solo i giorni in cui una parte passa alla successiva.",
+        "newton": "L’equazione del raffreddamento: il calore che il lago perde manca alla sua temperatura. Per lo strato rimescolato, d sta al posto di D.",
+        "chosen": "La perdita di calore, 20 W per metro quadrato e grado, è una stima per laghi del sud della Finlandia. Il modello la prende uguale per l’acqua e per il ghiaccio. Sono supposti anche i 10 °C dell’inizio, l’aria costante e che il ghiaccio che affonda raffreddi in modo uniforme l’acqua profonda e si depositi senza vuoti.",
+        "left_out": "Sono tralasciati il sole, la neve, gli affluenti, il calore del letto del lago e quello che l’acqua profonda cede al ghiaccio. Dove il ghiaccio cresce in acqua a 4 °C, bisogna perdere il 5 % di calore in più. Il modello non dice se il ghiaccio regge."
+      },
+      "symbols": {
+        "T": "temperatura dell’acqua",
+        "T0": "temperatura all’inizio, 10 °C",
+        "Ta": "temperatura dell’aria",
+        "Tm": "temperatura a cui l’acqua è più pesante, 3,98 °C",
+        "t": "tempo",
+        "tau": "costante di tempo: dopo questo tempo resta il 37 % della differenza con l’aria",
+        "tice": "tempo fino al primo ghiaccio",
+        "tcold": "tempo finché tutto il lago è a 0 °C",
+        "tsolid": "tempo finché il lago è gelato del tutto",
+        "rho": "densità dell’acqua",
+        "rhom": "densità massima, 999,975",
+        "rhow": "densità dell’acqua per il calcolo del calore, 1000",
+        "rhoi": "densità del ghiaccio, 916,2",
+        "a": "numeri della formula: 301,797, 522528,9 e 69,34881",
+        "c": "capacità termica dell’acqua, 4184",
+        "D": "profondità del lago",
+        "d": "profondità fino a cui il vento rimescola",
+        "gamma": "perdita di calore per metro quadrato e grado, 20",
+        "theta": "somma di gelo: gradi sotto zero per tempo",
+        "h": "spessore del ghiaccio",
+        "k": "conducibilità termica del ghiaccio, 2,22",
+        "L": "calore di fusione, 333 550"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lakefreeze": {
+          "light": {
+            "title": "Acqua a 0 °C: 999,843 kg/m³",
+            "setting": "Acqua vera, giorno 30, l’acqua subito sotto il ghiaccio.",
+            "reads": "Wikipedia dà la densità dell’acqua a 0 °C con otto cifre.",
+            "why": "Verifica che la formula della pagina renda più leggera l’acqua fredda. A 3,98 °C sono 999,975 kg/m³."
+          },
+          "peak": {
+            "title": "Tutto il lago fino a 3,98 °C: 4,33 giorni",
+            "setting": "Il lago con cui comincia la pagina: profondo 5 m, a 10 °C, aria a −10 °C.",
+            "reads": "La legge di raffreddamento di Newton, con la perdita di calore che Leppäranta stima per laghi del sud della Finlandia.",
+            "why": "Verifica il raffreddamento finché tutto si mescola. A mano: 12,11 · ln(20/13,98) = 4,33 giorni."
+          },
+          "plain": {
+            "title": "Senza il massimo: ghiaccio solo dopo 8,39 giorni",
+            "setting": "Lo stesso lago con acqua che diventa più pesante a ogni grado di freddo.",
+            "reads": "Se l’acqua fosse più pesante al punto di congelamento, il lago si mescolerebbe fino ad allora. La legge di Newton dà il tempo fino a 0 °C. La fonte aggiunge che il lago gelerebbe allora dal fondo; questo modello non lo dà finché il ghiaccio galleggia.",
+            "why": "Verifica il lago senza il massimo a 4 °C. A mano: 12,11 · ln 2 = 8,39 giorni."
+          },
+          "first": {
+            "title": "Il primo ghiaccio: dopo 5,14 giorni",
+            "setting": "Acqua vera, il vento rimescola il primo metro.",
+            "reads": "Con poco vento, quando arriva il ghiaccio, sopra l’acqua a 4 °C c’è solo uno strato freddo sottile.",
+            "why": "Verifica quando comincia il ghiaccio. A mano: 4,33 + 2,42 · ln(13,98/10) = 5,14 giorni.",
+            "step": "La fonte non dà alcun tempo. Qui si raffredda prima tutto il lago fino a 3,98 °C, poi solo il primo metro, entrambi secondo la legge di Newton."
+          },
+          "floating": {
+            "title": "Ghiaccio galleggiante al giorno 100: 98,6 cm",
+            "setting": "Acqua vera, giorno 100.",
+            "reads": "Il ghiaccio sull’acqua cresce con la radice della somma di gelo, frenato dal passaggio all’aria.",
+            "why": "Verifica il ghiaccio della pagina con l’equazione di una rassegna. A mano: √(0,111² + 1,191) − 0,111 = 0,986 m.",
+            "step": "La fonte conta dal primo ghiaccio. Perciò qui il gelo conta solo dal giorno 5,14. Il passaggio all’aria ha gli stessi 20 W che sull’acqua."
+          },
+          "solid": {
+            "title": "Se il ghiaccio affonda: tutto gelato dopo 105,5 giorni",
+            "setting": "Lo stesso lago, il cui ghiaccio affonda.",
+            "reads": "Un chilogrammo di ghiaccio si forma quando sono stati sottratti 333,55 kJ di calore. Per raffreddare di un grado un chilogrammo d’acqua sono 4,184 kJ.",
+            "why": "Verifica il giorno in cui il lago è pieno di ghiaccio. A mano: 5,14 + 3,86 + 96,51 = 105,5 giorni.",
+            "step": "Nessuna fonte calcola questo lago. Qui il calore dell’acqua profonda e quello del congelamento sono divisi per quanto l’acqua libera a 0 °C perde in un giorno."
+          }
+        }
+      },
+      "symbols": {
+        "lakefreeze_T0": "temperatura all’inizio, 10 °C",
+        "lakefreeze_Tm": "temperatura a cui l’acqua è più pesante, 3,98 °C",
+        "lakefreeze_Ta": "temperatura dell’aria",
+        "lakefreeze_rhow": "densità dell’acqua per il calcolo del calore, 1000",
+        "lakefreeze_c": "capacità termica dell’acqua, 4184",
+        "lakefreeze_D": "profondità del lago",
+        "lakefreeze_d": "profondità fino a cui il vento rimescola",
+        "lakefreeze_gamma": "perdita di calore per metro quadrato e grado, 20",
+        "lakefreeze_tau": "costante di tempo: dopo questo tempo resta il 37 % della differenza con l’aria",
+        "lakefreeze_t1": "tempo fino al primo ghiaccio",
+        "lakefreeze_L": "calore di fusione, 333 550",
+        "lakefreeze_rho": "densità dell’acqua",
+        "lakefreeze_t": "tempo",
+        "lakefreeze_h": "spessore del ghiaccio",
+        "lakefreeze_k": "conducibilità termica del ghiaccio, 2,22",
+        "lakefreeze_theta": "somma di gelo: gradi sotto zero per tempo",
+        "lakefreeze_rhoi": "densità del ghiaccio, 916,2",
+        "lakefreeze_t3": "tempo finché il lago è gelato del tutto"
+      }
+    }
+  }
+}

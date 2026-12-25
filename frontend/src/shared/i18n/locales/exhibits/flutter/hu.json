@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "flutter": {
+      "at": {
+        "deck": "A régi Tacoma Narrows híd pályatestét látja keresztmetszetben: 11,9 m széles, és függesztőrudakon lóg. Balról egyenletes szél fúj. A pályatest kapott egy kis lökést, és a közepe körül ide-oda csavarodik.",
+        "wind": "Gyenge szélben megnyugszik. Egy bizonyos erősség fölött minden lengés egy kicsit nagyobb az előzőnél, pedig a szél nem lökésekben és nem is ütemre fúj.",
+        "real": "1940. november 7-én az USA Washington államában álló híd 68 km/h-s szélben mintegy egy órán át csavarodott ide-oda, majd kiszakadt a közepe. Mindössze négy hónapos volt. Ember nem halt meg, csak egy kutya, amely egy autóban a hídon maradt."
+      },
+      "view_scene": "A híd pályateste keresztmetszetben két függesztőrúd között, oldalra dőlve; balról a szél nyilakkal, a pályatesten örvények",
+      "view_trace": "A pályatest dőlése az utolsó négy percben, az oldal 40°-os határaival mindkét irányban",
+      "view_trick": "Amit a levegő a csavarodáshoz ad, a szél függvényében: előbb nulla alatt, aztán emelkedik; a régi híd görbéje 30 km/h-nál metszi a csillapítást, a négyszer olyan merev pályatesté 60 km/h-nál",
+      "scene": {
+        "wind": "Szél {{kmh}} km/h",
+        "twist": "Kilengés {{deg}}°"
+      },
+      "trace": {
+        "axis_time": "perc",
+        "caption": "A pályatest dőlése. Szaggatottan: 40°-nál az oldal megállítja a növekedést."
+      },
+      "trick": {
+        "axis_share": "a kritikus csillapítás százaléka",
+        "axis_wind": "szél (km/h)",
+        "kmh": "{{n}} km/h",
+        "old": "a levegő ad: régi híd",
+        "stiff": "a levegő ad: négyszer olyan merev",
+        "own": "a pályatest elvesz: a csillapítása",
+        "caption": "A pontozott vonal fölött a levegő többet ad, mint amennyit a pályatest elvesz, és a csavarodás nő. Szaggatottan: a mérésen túl, az utolsó értékkel folytatva."
+      },
+      "play": {
+        "title": "Szél a híd pályatestén",
+        "hint": "Kezdetben annak a reggelnek a szele fúj. Vegye vissza, amíg a pályatest megnyugszik. Hol a határ? És mit változtat egy merevebb pályatest?",
+        "caption": "A pályatest és a dőlése méretarányos, az idő ötször olyan gyorsan telik. Az örvények csak vázlatok, a számítás nem használja őket. 40°-nál az oldal megállítja a növekedést, és fél fok alá sosem engedi a kilengést.",
+        "ahead": "+1 perc",
+        "to_critical": "Szél a határon",
+        "to_start": "1940. november 7.",
+        "wind": "Szél",
+        "wind_hint": "Egyenletes, a hídra merőleges. Jelek: a régi híd határa és az 1940. november 7-i szél.",
+        "stiffness": "Csavarási merevség",
+        "stiffness_hint": "A régi hídhoz képest. A négyszer olyan merev pályatest kétszer olyan gyorsan leng.",
+        "damping": "Saját csillapítás",
+        "damping_hint": "Annak a csillapításnak a százalékában, amelynél a pályatest már egyáltalán nem lengene ide-oda. A régi hídnál 0,5 % a valószínű; nem mérték meg.",
+        "critical_tile": "Határ: innen nő a csavarodás",
+        "fed_tile": "Csillapítás, amelyet a levegő elvesz (nulla alatt: hozzáad)",
+        "net_tile": "Megmaradó csillapítás",
+        "reach_tile": "2°-ról 40°-ra ennyi idő alatt",
+        "reach_none": "nem nő",
+        "beat_tile": "A csavarodás üteme",
+        "shed_tile": "Az örvények üteme a nyugvó pályatest mögött",
+        "in_time_tile": "Szél, amelyben a két ütem egyezne",
+        "status": {
+          "seconds": "{{n}} s",
+          "minutes": "{{n}} perc",
+          "steady": "Pontosan a határon: a levegő annyit ad, amennyit a pályatest elvesz. A kilengés marad, amekkora.",
+          "grows": "A levegő többet ad, mint amennyit a pályatest elvesz: a kilengés megkétszereződik ennyi idő alatt: {{time}}.",
+          "full": "Elérte a 40°-ot, nagyjából ennyire csavarodott el a valódi híd. Itt az oldal megállítja a növekedést; az egyenlet nem ismer véget.",
+          "dies": "A pályatest többet vesz el, mint amennyit a levegő ad: a kilengés megfeleződik ennyi idő alatt: {{time}}.",
+          "brakes": "A levegő semmit sem ad, sőt segít fékezni: a kilengés megfeleződik ennyi idő alatt: {{time}}.",
+          "calm": "A csavarodás elhalt, csak az a fél fok maradt, amelyet az oldal meghagy.",
+          "beyond": "Ilyen erős szélre már nincs mérés; az oldal az utolsó mért értékkel számol."
+        }
+      },
+      "sweet": {
+        "trick": "Miért omlott hát le? Mert a szél már nem fékezte, hanem hajtotta a csavarodást. Minden pályatest elvesz valamennyit a lengéseiből a súrlódás révén, és a gyenge szél segít neki. A határ fölött ez megfordul: a levegő a mozgással egy irányba nyom, és mivel maga a csavarodás szabja meg, mikor nyom, a pillanat mindig jó. Minden lengés nagyobb lesz, és legközelebb még többet kap. Ezt hívják belebegésnek, angolul flutternek.",
+        "swirls": "Hogyan csinálja ezt a levegő? A. Larsen kutató képe szerint az elülső élen mindig örvény keletkezik, amikor a pályatest áthalad a vízszintesen: felül, ha az él emelkedik, alul, ha süllyed. Az örvény szív. Arra húzza tehát az élt, amerre az amúgy is megy, aztán végigvándorol a pályatesten. Ha egy lengésnél rövidebb idő alatt átér, többet ad a csavarodásnak, mint amennyit elvesz tőle.",
+        "myth": "Gyakran mondják, hogy a szél a híd saját ütemében lökte, rezonanciában. De a nyugvó pályatest mögött leváló örvények azon a reggelen másodpercenként körülbelül 0,85-ször jöttek volna, nagyjából négyszer olyan sűrűn, mint a csavarodás. 16 km/h-nál lettek volna ütemben, és abban a szélben a mért görbe szerint a levegő még fékezi is egy kicsit a csavarodást.",
+        "cure": "Mi segít? A merevebb pályatest gyorsabban leng, és vele emelkedik a határ: négyszer olyan mereven 30 helyett 60 km/h. Annak a reggelnek a szeléhez ebben a modellben valamivel több mint ötszörös merevség kellene. A kétszeres csillapítás csak 37 km/h-t ad. Az 1950-es utód a 2,4 m magas zárt tartók helyett 10 m magas nyitott rácsos tartót kapott, az útpályába pedig rácssávokat, amelyek átengedik a levegőt. Néhány újabb hídnak ezért rés van a közepén.",
+        "open": "Miért kezdődött a csavarodás ilyen hirtelen? Körülbelül 10 óráig a híd csak fel-le lengett, és a szél azután alig változott. A vizsgálati jelentés a tartókábel egyik megcsúszott bilincsét nevezi meg. Ez a modell erről nem mond semmit."
+      },
+      "model": {
+        "intro": "Az oldal K. Yusuf Billah és Robert Scanlan munkáját követi, akik 1991-ben megmutatták, mit magyaráz rosszul sok tankönyv ezen az omláson. A pályatest csak a közepe körül csavarodhat. Egyetlen erő sem függ az órától: a levegő második csillapításként hat, és ez előjelet válthat.",
+        "growth": "Ekkora a kilengés a t idő elteltével. Ha a pályatest többet vesz el, mint amennyit a levegő ad, a kitevő negatív, és a csavarodás elhal. Ha ζ_L nagyobb, mint ζ, akkor nő, minden külső ütem nélkül.",
+        "growth_numbers": "A régi híd 5 s alatt csavarodott oda és vissza. 68 km/h-nál a levegő ebben a modellben 2,0 %-ot ad, nagyjából négyszer annyit, mint amennyit a feltételezett 0,5 %-os csillapítás elvesz; ez a görbe utolsó mért értékével van számolva. Minden lengés 10 %-kal nagyobb az előzőnél, a kilengés 37 s alatt megkétszereződik, és 2,6 perc alatt jut 2°-ról 40°-ra. Az élek ekkor 3,8 m-t mennek fel és le.",
+        "air": "Az, hogy a levegő mennyit ad, attól függ, hány pályaszélességnyit tesz meg a szél egy lengés alatt; ez a v. Az A₂* görbét szélcsatornában mérték, a régi pályatest egy szakaszán. Nulla alatt a levegő fékez, fölötte hajt.",
+        "curve": "v = 2,1-ig a levegő fékez, azután a görbe meredeken emelkedik. v = 5,75-nél ér véget, a régi hídnál ez 49 km/h. Erősebb szélre az oldal megtartja az utolsó értéket. Ez feltevés; egy régebbi mérés tovább emelkedik.",
+        "critical": "A határon a levegő pontosan annyit ad, amennyit a csillapítás elvesz. Az ehhez tartozó v_c-t a csillapítás szabja meg. A merevebb pályatest, vagyis a nagyobb κ, gyorsabban leng, és erősebb szél kell ahhoz, hogy egy lengés alatt ugyanolyan messzire jusson.",
+        "critical_numbers": "A régi hídra ez 30 km/h-t ad. Az egész híd modellje a szélcsatornában átszámítva 26 km/h-nál kezdett belebegni, Larsen képe pedig 31–34 km/h-t ad.",
+        "vortex_intro": "És az örvények, amelyeket gyakran hibáztatnak? A nyugvó pályatest mögött felváltva válnak le felül és alul, ilyen sűrűn:",
+        "vortex": "Ütemük a széllel nő, és a pályatest magasságától függ, nem a csavarodásától. Erre a hídra S = 0,11 és D = 2,4 m.",
+        "vortex_numbers": "68 km/h-nál ez másodpercenként 0,85 volna, 16 km/h-nál éppen 0,2, olyan sűrűn, mint a csavarodás. Ilyen örvények valóban mozgatták a hidat, de gyengébb szélben és csak fel-le, és ezek a hullámok maguktól abbahagyták a növekedést. Tőlük kapta a „Galloping Gertie”, vágtázó Gertie becenevet.",
+        "street": "Hogyan válnak le az örvények egy akadály mögött, azt ez mutatja:",
+        "footbridge": "Egy gyaloghídon is hajtássá vált a csillapítás, ott a szél helyett az emberek miatt:"
+      },
+      "computed": {
+        "motion": "Bal oldalon a pályatest tehetetlensége, csillapítása és visszatérítése, jobb oldalon a levegő nyomatéka, mind a híd egy méterére. A jobb oldalon csak az áll, milyen gyorsan fordul a pályatest: ha nyugszik, a levegő nem indítja el. Ezért a jobb oldal a csillapításhoz számítható, és a megoldás a kilengés képlete, közbenső lépések nélkül.",
+        "source": "A tehetetlenség, a szélesség, az ütem, a levegő sűrűsége és a görbe Billah és Scanlan munkájából való. A görbe öt pontja ott táblázatban áll; a v = 3,2 alatti öt egy rajzról van leolvasva, körülbelül 0,005 pontossággal. Közöttük az oldal egyeneseket húz. Egy második együtthatót, amely csak az ütemet tolja el egy kicsit, elhagy.",
+        "kept": "A merevség csúszkája változatlanul hagyja a pályatest tehetetlenségét, csillapítási arányát és alakját. Egy valóban merevebb pályatestnek más volna az alakja, és így a görbéje is.",
+        "limits": "Az egyenletben a csavarodás vég nélkül nő. Az oldal 40°-nál megáll, mert a valódi híd nagyjából eddig csavarodott el. Az egész híd modelljén körülbelül 26 és 56 km/h között a csavarodás csak egy rögzített nagyságig nőtt, a széltől függően. Ezt ez a számítás nem mutatja. Fél fokot az oldal mindig meghagy, hogy egy későbbi erősebb szélnek legyen mire hatnia.",
+        "left_out": "Kimaradt a pályatest fel-le mozgása, a kábelek, a függesztőrudak és a pilonok, a széllökések és az, ami végül eltört. A csúszkák egy mai hídról semmit sem mondanak."
+      },
+      "symbols": {
+        "size": "kilengés mindkét irányban",
+        "size0": "kilengés kezdetben",
+        "zeta": "a pályatest csillapítása a kritikus arányában",
+        "zetaL": "amit a levegő ad, a kritikus csillapítás arányában",
+        "omega": "a csavarodás körfrekvenciája, 2π·n",
+        "t": "idő",
+        "rho": "a levegő sűrűsége",
+        "B": "a pályatest szélessége",
+        "I": "a pályatest tehetetlenségi nyomatéka a híd egy méterére",
+        "A2": "a levegő mért együtthatója a csillapításra",
+        "v": "pályaszélességek, amelyeket a szél egy lengés alatt megtesz",
+        "U": "szélsebesség",
+        "n": "a csavarodás frekvenciája",
+        "Uc": "szél a határon",
+        "vc": "v értéke a határon",
+        "kappa": "a pályatest csavarási merevsége a híd egy méterére",
+        "fs": "az örvények frekvenciája a nyugvó pályatest mögött",
+        "S": "a pályatest Strouhal-száma",
+        "D": "a pályatest magassága",
+        "alpha": "a pályatest dőlése"
+      }
+    },
+    "checks": {
+      "cases": {
+        "flutter": {
+          "critical": {
+            "title": "A régi híd 29,9 km/h-tól belebeg",
+            "setting": "Csillapítás 0,5 %, a régi híd merevsége.",
+            "reads": "A 0,5 %-hoz a dolgozat táblázatában 18,6 mérföld/órás kritikus szél áll.",
+            "why": "A csillapítástól a mért görbén át a határig vezető utat ellenőrzi. A táblázat három számjegyre kerekít, ezért megengedett 0,4 %."
+          },
+          "damped": {
+            "title": "Négyszer annyi csillapítás: 49,2 km/h",
+            "setting": "Csillapítás 2 %, a régi híd merevsége.",
+            "reads": "A dolgozat táblázatában ehhez 30,6 mérföld/óra áll.",
+            "why": "A mért görbe felső végét ellenőrzi. A kerekítés miatt itt is 0,4 % megengedett."
+          },
+          "tunnel": {
+            "title": "A szélcsatornában a modell 25,6 km/h-tól belebegett",
+            "setting": "Csillapítás 0,5 %, ahogyan a régi hídnál valószínűnek tartják.",
+            "reads": "Az egész híd 1:50 méretarányú modellje 3,3 láb/másodpercnél kezdett belebegni. A hídra átszámítva ez 15,91 mérföld/óra.",
+            "why": "Független méréshez hasonlítja az oldalt. 17 %-kal van fölötte; 20 % megengedett, mert a csillapítás csak becslés, és a másik modell az egész hídé volt."
+          },
+          "vortices": {
+            "title": "Az örvények körülbelül másodpercenként egyszer jönnének",
+            "setting": "68 km/h-s szél, nyugvó pályatest.",
+            "reads": "42 mérföld/órás szélben az örvények üteme körülbelül 1 Hz, messze a híd 0,2 Hz-étől.",
+            "why": "Azt ellenőrzi, hogy az örvények nem a csavarodás ütemében jönnek. A forrás kerekít, az oldal 0,85 Hz-et kap; 20 % megengedett."
+          },
+          "grown": {
+            "title": "100 másodperc után a pályatest 13,26°-on áll",
+            "setting": "68 km/h-s szél, régi híd, kezdetben 2° kilengés.",
+            "reads": "A dolgozat mozgásegyenlete, kis lépésekben kiszámolva.",
+            "why": "Azt a képletet ellenőrzi, amellyel az oldal az időt lépteti, egy más kéztől való számítással szemben.",
+            "step": "Az egyenletet a dolgozat számaival és A₂* = 0,290-nel 20 000 darab 5 ms-os lépésben futtatjuk. 100 s, húsz lengés után a 2° a 6,6-szeresére nőtt: 13,26°."
+          },
+          "stiffer": {
+            "title": "Négyszer olyan merev: 60,0 km/h",
+            "setting": "Csillapítás 0,5 %, négyszeres merevség.",
+            "reads": "A csavarólengés frekvenciája a merevség gyökével nő; a belebegés feltétele a szél és a frekvencia arányától függ.",
+            "why": "Azt ellenőrzi, hogyan emelkedik a határ a merevséggel.",
+            "step": "Négyszeres merevség kétszeres frekvenciát ad, 0,4 Hz-et. Az A₂* = 2Iζ/(ρB⁴) = 0,0723 feltétel a táblázat két sora között v = 3,503-hoz vezet. Így U = 3,503 · 0,4 · 11,89 m = 16,66 m/s, vagyis 60,0 km/h."
+          }
+        }
+      },
+      "symbols": {
+        "flutter_Um": "szél a szélcsatornában",
+        "flutter_Uc": "szél a határon",
+        "flutter_v": "pályaszélességek, amelyeket a szél egy lengés alatt megtesz",
+        "flutter_n": "a csavarodás frekvenciája",
+        "flutter_B": "a pályatest szélessége",
+        "flutter_A2": "a levegő mért együtthatója a csillapításra",
+        "flutter_I": "a pályatest tehetetlenségi nyomatéka a híd egy méterére",
+        "flutter_zeta": "a pályatest csillapítása a kritikus arányában",
+        "flutter_rho": "a levegő sűrűsége",
+        "flutter_fs": "az örvények frekvenciája a nyugvó pályatest mögött",
+        "flutter_S": "a pályatest Strouhal-száma",
+        "flutter_U": "szélsebesség",
+        "flutter_D": "a pályatest magassága",
+        "flutter_alpha": "a pályatest dőlése",
+        "flutter_omega": "a csavarodás körfrekvenciája, 2π·n",
+        "flutter_kappa": "a pályatest csavarási merevsége a híd egy méterére"
+      }
+    }
+  }
+}

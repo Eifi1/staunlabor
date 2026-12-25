@@ -12,7 +12,7 @@ budget is for a higher orbit than Apollo's. The burn out of the orbit has no air
 and little gravity against it, so it is the better test: 2 %.
 
 The page draws the browser port (``simulate/staging.ts``), held to this engine
-by ``engine-cases.json``.
+by ``simulate/cases``.
 """
 
 from __future__ import annotations

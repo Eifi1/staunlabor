@@ -1,0 +1,194 @@
+{
+  "experiments": {
+    "fuelcell": {
+      "at": {
+        "cell": "Balról hidrogén áramlik be, jobbról levegő. Közöttük vékony műanyag hártya van, mindkét oldalán egy kevés platinával. Kívül egy drót vezet az egyik oldalról a másikra, rajta egy lámpával. A lámpa világít, jobb oldalt pedig víz csöpög ki. Láng nincs.",
+        "play": "Állítsa be, mennyi áramot adjon a cella, és nézze meg, mi lesz a hidrogén energiájából. A számítás egy 25 cm²-es cellára vonatkozik, amelyet 2012-ben Ankarában mértek meg. Mekkora áramnál adja a legnagyobb teljesítményt, és mennyi lesz akkor hővé?"
+      },
+      "view_scene": "Tüzelőanyag-cella metszetben: balra hidrogén, jobbra levegő, közöttük a hártya; fölötte a drót a lámpával",
+      "view_chart": "Egy cella feszültsége és teljesítménye az áram függvényében, és egy oszlop, amely felosztja a hidrogén energiáját",
+      "view_split": "Ugyanaz a hidrogén lángban, veszteség nélküli cellában és ebben a cellában: villamos energia és hő",
+      "view_ways": "Mi marad az erőmű áramából az egyes lépések után a kerékig, hidrogénnel és akkuval",
+      "scene": {
+        "hydrogen": "Hidrogén",
+        "air": "Levegő",
+        "skin": "Hártya",
+        "water": "Víz",
+        "stack": "{{cells}} cellából 1"
+      },
+      "chart": {
+        "lamp": "feszültség: a lámpára jut",
+        "reaction": "reakció a platinán: hő",
+        "skin": "út a hártyán át: hő",
+        "supply": "a gázok utánpótlása: hő",
+        "always": "hő, a legjobb esetben is",
+        "power": "teljesítmény (saját lépték)",
+        "measured": "mért érték, laborban",
+        "up": "egy cella feszültsége, V",
+        "along": "áram, A",
+        "ideal": "legfeljebb {{v}} V",
+        "whole": "a teljes energia: {{v}} V",
+        "caption": "Egy cella. Az oszlop a beállított áramnál áll, és felosztja a hidrogén teljes energiáját. A karikák a valódi cellán mért értékek; addig illenek ide, amíg a platina, a hártya és az utánpótlás a mért állapotban van."
+      },
+      "split": {
+        "flame": "Lángban",
+        "best": "Veszteség nélküli cella",
+        "cell": "Ez a cella 6 A-nél",
+        "parts": "{{work}} kJ villamos energia, {{heat}} kJ hő",
+        "work": "villamos energia",
+        "heat": "hő",
+        "caption": "Egy mól hidrogén, azaz 2 g, mindig 286 kJ-t ad le. Az út dönti el, mennyi lesz belőle villamos energia."
+      },
+      "ways": {
+        "by_hydrogen": "Hidrogénnel",
+        "by_battery": "Akkuval",
+        "start": "az erőmű árama",
+        "electrolysis": "vízbontás",
+        "transport": "sűrítés, szállítás",
+        "cell": "tüzelőanyag-cella",
+        "inverter": "inverter",
+        "motor": "motor",
+        "grid": "villamos hálózat",
+        "charger": "töltő",
+        "battery": "akku",
+        "caption": "Mi marad az erőmű áramából az egyes lépések után. A lépések arányait a Transport & Environment szervezet 2020-ban feltételezte a 2030-as évre."
+      },
+      "play": {
+        "title": "Áramot venni",
+        "hint": "Vegyen ki több áramot, és a feszültség csökken. Keresse meg a legnagyobb teljesítményhez tartozó áramot, és nézze meg, a hidrogén mekkora része lesz ott hővé. Aztán változtassa a platinát, a hártyát vagy az utánpótlást.",
+        "caption": "A hidrogénmagok átmennek a hártyán, az elektronok kívül, a lámpán át kerülnek. Jobb oldalt mindkettő oxigénnel vízzé egyesül. A tempó nem a valódi.",
+        "to_peak": "Max. teljesítmény",
+        "to_measured": "Mint mérve",
+        "catalyst": "Platina: milyen könnyen megy a reakció?",
+        "catalysts": {
+          "poorer": "100-szor rosszabb",
+          "measured": "mint mérve",
+          "better": "100-szor jobb"
+        },
+        "current": "Áram",
+        "current_hint": "Ennyi töltés folyik át másodpercenként a lámpán. A jel a legnagyobb teljesítménynél áll, a csúszka vége pedig a legnagyobb áram, amelyet a cella adni tud.",
+        "skin": "A hártya ellenállása",
+        "skin_hint": "Ilyen nehezen jutnak át a hidrogénmagok. Ha a hártya kiszárad, az ellenállás nő. A jel: 19,8 mΩ, a mérésekből számolva.",
+        "supply": "Az utánpótlás elég eddig",
+        "supply_hint": "A platinához érkező gázok ennél több áramot nem adnak. A jel: 18 A, a mérésekből számolva.",
+        "cells": "Sorba kötött cellák",
+        "cells_hint": "Mindegyiken ugyanaz az áram folyik, a feszültségük összeadódik. A jel: 20 cella, 6 A-nél valamivel több mint 12 V.",
+        "power_tile": "Teljesítmény a lámpán",
+        "heat_tile": "Hő",
+        "share_tile": "A hidrogénből villamos energia lesz",
+        "volts_tile": "Feszültség cellánként",
+        "hydrogen_tile": "Hidrogén",
+        "water_tile": "Víz",
+        "kilogram_tile": "Áram 1 kg hidrogénből",
+        "most_tile": "Legnagyobb teljesítmény",
+        "status": {
+          "short": "{{a}} A-nél nem marad feszültség a lámpának: a hidrogén teljes energiája hővé lesz a cellában.",
+          "runs": "{{a}} A, cellánként {{v}} V: a lámpa {{w}} W-ot kap, ez a hidrogén energiájának {{share}} %-a.",
+          "peak": "Ennél nagyobb teljesítményt ez a cella nem ad.",
+          "under": "Több áram nagyobb teljesítményt adna, {{peak}} A-ig, de minden gramm hidrogénből kevesebb energiát.",
+          "over": "Ez túl sok: {{peak}} A-nél nagyobb lenne a teljesítmény, és minden gramm hidrogén több villamos energiát adna."
+        }
+      },
+      "model": {
+        "intro": "A lángban a hidrogén és az oxigén közvetlenül találkozik, és minden hővé lesz. A tüzelőanyag-cella ugyanazokból az anyagokból ugyanazt a vizet készíti, de két félre osztja a reakciót.",
+        "halves": "Bal oldalt a platinán a hidrogén leadja az elektronjait (felső sor). Jobb oldalt az oxigén felveszi őket, és a hidrogénmagokkal vízzé lesz (alsó sor). A hártya a magokat átengedi, az elektronokat nem. Ezeknek kívül kell kerülniük, és ez az áram.",
+        "ideal": "Egy mól hidrogén 286 kJ-t ad le, ha folyékony víz keletkezik. Ebből 25 °C-on legfeljebb 237 kJ lehet villamos energia, 83 %. Molekulánként két elektronra elosztva ez 1,23 V. 60 °C-on, a megmért cella hőmérsékletén, 1,20 V marad.",
+        "backwards": "Ugyanez a reakció visszafelé megy, amikor az áram bontja a vizet. Ott 1,23 V a legkevesebb, itt a legtöbb:",
+        "losses": "Mihelyt áram folyik, hiányzik valamennyi feszültség, három okból: a platinán a reakciót hajtani kell, a hártyának ellenállása van, és nagy áramnál a gázok már nem érkeznek elég gyorsan.",
+        "curve": "A legnagyobb feszültségből három veszteség vonódik le. Az első az áram logaritmusával nő: már kis áramnál is nagy, aztán csak lassan emelkedik. A második egyenletesen nő. A harmadik kicsi marad, amíg az áram majdnem felemészti az utánpótlást.",
+        "numbers": "A cella négy száma, α, I₀, Rₛ és az az áram, amelyre az utánpótlás elég, az ankarai METU egyik mesterdolgozatából (2012) való, egy valódi cellához illesztve. A görbe a tizenkét, árammal mért értéket 24 mV-on belül eltalálja. 6 A-nél a modell 0,46 V-ot veszít a reakcióra, 0,12 V-ot a hártyára és 0,01 V-ot az utánpótlásra. Áram nélkül a képlet nem érvényes: ott 0,97 V-ot mértek, nem 1,20 V-ot.",
+        "share": "A feszültség elárulja, az energia mekkora része lesz villamos energia. 1,48 V lenne az egész. 6 A-nél 0,61 V marad, tehát 41 %; 1 A-nél 53 %, de csak 0,8 W.",
+        "stack": "Egy cella egy voltnál kevesebbet ad. Ha több kell, sokat kötnek sorba: 20 cella 6 A-nél 12,3 V-ot és 74 W-ot ad.",
+        "round_trip": "A hidrogén itt tároló, nem forrás: a tiszta hidrogént előbb elő kell állítani. Ha ehhez 1,9 V-tal vizet bontanak, egy kilogramm 50,5 kWh-ba kerül. Ez a cella 6 A-nél 16,3 kWh-t ad vissza belőle, 32 %-ot.",
+        "ways": "És egy autó? Minden lépés után marad egy rész, és az arányok összeszorzódnak. Az erőmű 100 kWh-jából hidrogénnel 36, akkuval 78 jut el a kerékig, 2,2-szer annyi.",
+        "ways_real": "Ezek 2030-ra szóló feltevések, és az ő tüzelőanyag-cellájuk 56 %-kal jobb a mi kis cellánknál. A Paul Scherrer Intézet 2025-ben hasonló különbséget talált: egy hidrogénes autónak két és félszer annyi áram kell, mint egy akkusnak. A súlyról, a tankolás idejéről és az árról ez a számítás semmit sem mond.",
+        "battery": "Hogyan tárolja az akku az áramát:"
+      },
+      "computed": {
+        "system": "Itt nem telik az idő: minden áramhoz tartozik egy feszültség, és a képlet közvetlenül megadja. Csak két áramot kell keresni, a legnagyobb teljesítményhez tartozót és a lehető legnagyobbat.",
+        "peak": "A teljesítmény a feszültség és az áram szorzata. Ott a legnagyobb, ahol egy kicsivel több áram épp annyi feszültségbe kerül, hogy a kettő kiegyenlíti egymást.",
+        "solved": "Ebből az áramot nem lehet képlettel kifejezni. Ezért a számítógép hatvanszor megfelez egy tartományt, amelyben a megoldás van. A megmért cellára ez 5,7 W, 14,7 A és 0,39 V; ekkor a hidrogén energiájának csak 26 %-a lesz villamos energia.",
+        "left_out": "Kimaradt, ami idővel változik: hogyan melegszik fel a cella, hogyan marad nedves vagy szárad ki a hártya, hogyan öregszik a platina. Hiányzik a szivattyúk és ventilátorok árama is, és az a hidrogén, amely átszökik a hártyán vagy kihasználatlanul távozik. Egy valódi berendezés ezért kevesebbet ad. Ha a platinát, a hártyát vagy az utánpótlást változtatja, a modell tovább számol; megmérve csak ez az egy cella van."
+      },
+      "sweet": {
+        "trick": "Nem engedjük, hogy a hidrogén és az oxigén találkozzon. Vízzé lehetnek, de csak ha az elektronok kerülőt tesznek, és a kerülőútra akasztjuk a lámpát. Ami a lángban csak melegít, itt részben áramot hajt.",
+        "numbers": "Veszteség nélkül a 286 kJ-ból 237 lenne villamos energia, és 49 akkor is hő maradna. A mi cellánk 6 A-nél 118 kJ villamos energiát és 168 kJ hőt ad. Egy óra alatt 0,23 g hidrogént használ el, és 2,0 g vizet készít belőle, nagyjából kilencszer annyit, mert az oxigén is nyom valamennyit.",
+        "lemons": "A citromelem is kívül küldi körbe az elektronokat. Ott egy cinkszög oldódik fel; itt a tüzelőanyag egyszerűen tovább áramlik:"
+      },
+      "symbols": {
+        "H2": "hidrogén, molekulánként két atom",
+        "O2": "oxigén, molekulánként két atom",
+        "Hplus": "hidrogénmag, pozitív töltésű",
+        "e": "elektron",
+        "H2O": "víz",
+        "E": "legnagyobb feszültség, veszteség nélkül",
+        "dG": "energia, amely legfeljebb villamos energia lehet, egy mól hidrogénre",
+        "dH": "teljes energia egy mól hidrogénre",
+        "F": "Faraday-állandó, egy mól elektron töltése",
+        "U": "egy cella feszültsége",
+        "I": "áram",
+        "alpha": "mennyire hajtja a többletfeszültség a reakciót, 0,778",
+        "I0": "csereáram: ilyen élénk a platina hajtás nélkül, 0,022 mA",
+        "Rs": "a hártya és az érintkezők ellenállása",
+        "IL": "áram, amelyre az utánpótlás épp elég",
+        "R": "gázállandó",
+        "T": "hőmérséklet, az abszolút nulla foktól számolva",
+        "eta": "az energia villamos energiává váló része",
+        "etaH": "a kerékre jutó rész hidrogénnel",
+        "etaB": "a kerékre jutó rész akkuval",
+        "P": "teljesítmény"
+      }
+    },
+    "checks": {
+      "cases": {
+        "fuelcell": {
+          "ideal": {
+            "title": "Legfeljebb 83 % lesz villamos energia",
+            "setting": "6 A, mint mérve; az arány nem függ tőle.",
+            "reads": "Az USA energiaügyi minisztériuma, Fuel Cell Handbook (2004): a mólonkénti 285,8 kJ-ból 25 °C-on 237,1 kJ használható munkára, 0,83.",
+            "why": "Az oldal határát ellenőrzi: 0,8300 a 0,8296-tal szemben. Az oldal más táblázati értékekkel számol."
+          },
+          "rule": {
+            "title": "Az ökölszabály: 0,675-szor a feszültség",
+            "setting": "6 A, mint mérve.",
+            "reads": "Fuel Cell Handbook: egy cella hatásfoka a feszültségének 0,675-szöröse. Magát a feszültséget a dolgozat számaiból újra kiszámítjuk.",
+            "why": "Az oldalon megadott arányt ellenőrzi: mindkét úton 0,414."
+          },
+          "six_tenths": {
+            "title": "0,60 V-nál mérve: 6,04 A",
+            "setting": "6,04 A, mint mérve.",
+            "reads": "B. Özsan mesterdolgozata (METU, Ankara 2012), A.1 táblázat: 0,60 V-nál 6,04 A folyt.",
+            "why": "A görbét ellenőrzi a valódi cellán: 0,612 V. A négy számot ugyanehhez a cellához illesztették, ezért ez az illesztést ellenőrzi, nem egy előrejelzést. 4 % a megengedett."
+          },
+          "four_tenths": {
+            "title": "0,40 V-nál mérve: 14,78 A",
+            "setting": "14,78 A, mint mérve.",
+            "reads": "Ugyanez a táblázat: 0,40 V-nál 14,78 A folyt.",
+            "why": "A görbe másik végét ellenőrzi, a legnagyobb teljesítmény közelében: 0,387 V. 6 % a megengedett."
+          },
+          "peak": {
+            "title": "A legnagyobb teljesítmény: 0,23 W/cm²",
+            "setting": "14,67 A, mint mérve.",
+            "reads": "Ugyanez a dolgozat: a legnagyobb teljesítmény 0,23 W volt cm²-enként, 25 cm²-en tehát 5,75 W.",
+            "why": "A számítógép által keresett csúcsot ellenőrzi: 5,73 W. A forrás két számjegyet ad, ezért 2,2 % a megengedett."
+          },
+          "wheel": {
+            "title": "Két és félszer annyi áram",
+            "setting": "6 A, mint mérve; a kerékig vezető lánc nem függ tőle.",
+            "reads": "Paul Scherrer Intézet (2025): egy hidrogénes autónak két és félszer annyi áram kell, mint egy akkusnak. A lépések arányai: Transport & Environment (2020), 2030-ra.",
+            "why": "A két út összehasonlítását ellenőrzi: 2,2. Két forrás, saját feltevésekkel, ezért 15 % a megengedett."
+          }
+        }
+      },
+      "symbols": {
+        "fuelcell_dG": "energia, amely legfeljebb villamos energia lehet",
+        "fuelcell_dH": "a hidrogén teljes energiája",
+        "fuelcell_eta": "az energia villamos energiává váló része",
+        "fuelcell_U": "egy cella feszültsége",
+        "fuelcell_P": "a cella legnagyobb teljesítménye",
+        "fuelcell_etaB": "a kerékre jutó rész akkuval",
+        "fuelcell_etaH": "a kerékre jutó rész hidrogénnel"
+      }
+    }
+  }
+}

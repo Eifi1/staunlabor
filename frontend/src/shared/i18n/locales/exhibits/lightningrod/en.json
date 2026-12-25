@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "lightningrod": {
+      "at": {
+        "storm": "Many roofs carry metal rods that are connected to the earth. They do not keep lightning away. They catch it and lead its current past the house into the ground. But how far does their protection reach?",
+        "page": "Here you roll a ball over a house. Its middle is the tip of the lightning just before it strikes. Put up rods and see where the ball still touches the roof."
+      },
+      "view_scene": "A house with a flat roof from the side, rods on it; the lightning comes down, round its tip a ball that touches something",
+      "view_chart": "What share of the flashes strikes the roof, by striking distance",
+      "play": {
+        "title": "The ball rolls over the house",
+        "hint": "Let the ball roll and watch the red: there lightning strikes the roof. Then try it with two rods, and after that with a weak flash.",
+        "pair": "Two rods at the edges",
+        "weak": "Weak flash",
+        "radius": "Striking distance",
+        "radius_hint": "This is how far the last jump reaches, and it is the radius of the ball. The stronger the flash, the farther. Marked are the standard's four levels: 20, 30, 45 and 60 m.",
+        "rods": "Rods on the roof",
+        "rods_hint": "One stands in the middle. Two or more are spread evenly from one edge to the other.",
+        "rod": "Height of the rods",
+        "house": "Height of the house",
+        "leader": "Where the lightning comes down",
+        "leader_hint": "Measured from the middle of the house. The roof reaches from −15 to 15 m.",
+        "caption": "Section through a house with a flat roof 30 m wide. Dashed, the ball round the tip of the lightning; thick, its last jump. Blue is what the ball never reaches, red the roof it touches. The zigzag above is only made up.",
+        "current_tile": "Current of the flash",
+        "needed_tile": "Rod height needed",
+        "needed_note": "so that the ball does not touch the roof",
+        "needed_none": "no rod put up",
+        "needed_never": "No height is enough: the middle is too far from the edge",
+        "share_tile": "Strike the roof",
+        "catch_tile": "Width of the catch",
+        "catch_note": "from this strip flashes come to the house or its rods",
+        "status": {
+          "rod": "This flash strikes a rod.",
+          "edge": "This flash strikes the edge of the roof.",
+          "roof": "This flash strikes the flat roof.",
+          "ground": "This flash strikes the ground beside the house.",
+          "safe": "In this model no flash as strong as this or stronger comes to the roof itself.",
+          "open": "Of the flashes this strong that come to the house or its rods, about {{share}} % strike the roof itself in this model.",
+          "few": "Of the flashes this strong that come to the house or its rods, less than 1 % strike the roof itself in this model.",
+          "bare": "Without a rod every flash that comes to the house strikes the roof."
+        }
+      },
+      "scene": {
+        "radius": "Striking distance {{r}} m"
+      },
+      "chart": {
+        "axis": "% of flashes to house and rods that strike the roof",
+        "across": "striking distance in m",
+        "caption": "This many strike the roof if equally many flashes of one strength come down everywhere, with the rods you have chosen. The weak flashes are on the left, the strong ones on the right. I to IV are the standard's levels."
+      },
+      "sweet": {
+        "trick": "The trick: a strong flash is easier to catch than a weak one. The strong one jumps far, its ball is large and stays lying on top of the rods. The weak one has to come closer. Its ball is small and sinks between the rods.",
+        "numbers": "In numbers: two rods of 3 m at the edges of the roof stand 30 m apart. A ball of 45 m sinks 2.6 m between them and does not touch the roof. One of 20 m would sink 6.8 m. It comes to lie on the roof, and about 13 % of these weak flashes strike it in the model. With a third rod in the middle it is only 1.5 m, and the roof is clear.",
+        "study": "More detailed calculations say it too: the edge counts. For a building of 40 m by 40 m and 10 m high, a study at the TU Ilmenau in 2022 came to 61 % of flashes caught with one rod in the middle, and to over 99 % with wires all along the edge of the roof."
+      },
+      "model": {
+        "leader": "Lightning mostly comes down from the cloud as a faintly glowing leader, in steps of about 50 m. Only at the very end is it decided what it strikes: once its tip is near enough to an object, it jumps the rest at once. How far this last jump reaches is called the striking distance.",
+        "ball": "Everything the lightning can now reach lies in a ball round its tip. The model assumes that it comes straight down and strikes the first thing this ball touches. So experts roll it over a building in their minds, and call this the rolling sphere method. Where the ball cannot go is the protected space.",
+        "current": "The stronger the current of the flash, the farther it jumps. The formula is an approximation from observations. By it 20 m belong to a current of 2.9 kA. An average negative flash of 30 kA would come to 91 m, more than the slider here allows.",
+        "sag": "Between two rods the ball sinks in. If the rods are higher than this depth, it does not touch the roof between them.",
+        "sag_numbers": "That is why one more rod often helps more than a taller one: half the distance means only about a quarter of the depth.",
+        "reach": "This is how far from the foot of a tip the ball touches the surface it stands on again. So far reaches its shadow. The formula holds as long as the tip is lower than the radius of the ball.",
+        "attract": "Does the rod attract lightning? In this model only because it makes the house taller: two rods of 3 m at the edges widen the strip from which level III flashes come from 87 to 93 m, by 8 %.",
+        "after": "Catching is only the beginning. The current has to go through wires into the earth, and there it spreads out. According to the US National Weather Service this ground current causes the most lightning deaths and injuries; it is the more dangerous the farther apart the places are where a body touches the ground. MeteoSwiss therefore recommends, in open country during lightning, to crouch with the feet together and as little contact with the ground as possible, and not to lie down.",
+        "car": "The Swiss authorities advise seeking shelter in a building or a car during a thunderstorm. Why a shell of metal keeps the lightning outside is shown by the cage:",
+        "thunder": "And why the lightning is over at once, but not the thunder:"
+      },
+      "levels": {
+        "caption": "The four levels of the standard IEC 62305-1. Level I is the strictest: its ball is the smallest.",
+        "level": "Level",
+        "radius": "Radius of the ball",
+        "current": "Least current",
+        "share": "Flashes that are stronger"
+      },
+      "computed": {
+        "section": "The calculation is done in one section through the rods. The flat roof is 30 m wide. Nothing is simulated step by step, everything follows from circles and triangles.",
+        "rest": "This is where the tip stops if it comes down at x. For every point of rods, roof and ground closer than r it is worked out at what height the ball touches it. The highest value wins: that is what is struck.",
+        "share": "The roof's share: the width from which flashes come to the roof itself, divided by the width from which they come to the house or its rods. It is assumed that equally many come down everywhere, all equally strong.",
+        "left_out": "Much is left out: the third dimension, since beside a row of rods the ball sinks deeper; flashes that branch or come from the side and strike walls too; and everything after the strike, that is wires, earthing and sparks inside the house.",
+        "real": "The ball itself is only a model too. Experts report marks of strikes about a metre beside the places it touches. And it says where lightning can strike, not how likely that is. So this page is no plan for a house."
+      },
+      "symbols": {
+        "r": "striking distance, radius of the ball",
+        "I": "greatest current of the flash, in thousands of amperes",
+        "p": "how deep the ball sinks between the rods",
+        "d": "distance between the two rods",
+        "a": "reach of the shadow",
+        "t": "height of the tip above the surface",
+        "y": "height of the lightning's tip above the ground when the ball touches",
+        "x": "place where the lightning comes down",
+        "ti": "place and height of a point of rod, roof or ground",
+        "s": "share of the flashes that strike the roof itself",
+        "broof": "width from which flashes come to the roof itself",
+        "b": "width of the catch: from which flashes come to the house or its rods"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lightningrod": {
+          "sag": {
+            "title": "Between two rods: 2.57 m deep",
+            "setting": "A ball of 45 m, two rods of 3 m, 30 m apart.",
+            "reads": "The table of a maker of lightning protection gives, for 30 m apart and a radius of 45 m, a sag of 2.57 m.",
+            "why": "Checks how deep the ball hangs between two rods, and so whether rods of 3 m are enough."
+          },
+          "dense": {
+            "title": "Three rods against weak flashes: 1.46 m",
+            "setting": "A ball of 20 m, three rods of 3 m, 15 m from one to the next.",
+            "reads": "The same table gives, for 15 m apart and a radius of 20 m, a sag of 1.46 m.",
+            "why": "Checks how the rods are spread and the smallest ball at once: the third rod keeps even level I flashes off the roof."
+          },
+          "single": {
+            "title": "A single rod: its tip at 16.3 m",
+            "setting": "A ball of 60 m, a house of 6 m, one rod of 10.4 m in the middle.",
+            "reads": "The table of the German electrical engineers' association (VDE) gives, for an object 6 m high whose edge is 15 m from the rod, at level IV a tip 16.3 m above the ground.",
+            "why": "Checks how the edge of the roof is protected: the ball lies on the ground beside the house and leans on edge and rod at once."
+          },
+          "current": {
+            "title": "Striking distance 60 m: 16 kA",
+            "setting": "A ball of 60 m, two rods of 3 m.",
+            "reads": "The standard gives level IV a radius of 60 m and a least current of 16 kA.",
+            "why": "Checks the formula between current and striking distance. It gives 15.7 kA; the standard rounds to whole numbers."
+          },
+          "catch": {
+            "title": "A house without a rod: a catch 86.6 m wide",
+            "setting": "A ball of 45 m, a house of 10 m, no rod.",
+            "reads": "The VDE's formula says how far from a tall object the ball touches the ground.",
+            "why": "Checks how much ground the house shades beside it. All percentages rest on this value.",
+            "step": "With a height of 10 m and a radius of 45 m the formula gives 28.3 m. On both sides of the roof 30 m wide that makes 86.6 m."
+          },
+          "slip": {
+            "title": "Slipping between the rods: 4.8 %",
+            "setting": "A ball of 30 m, two rods of 3 m on a house of 10 m.",
+            "reads": "The same formula says how far a rod's shadow reaches on the roof, and how far that of house and rod on the ground.",
+            "why": "Checks the share of flashes that strike the roof itself: at level II it is still a narrow strip in the middle.",
+            "step": "Each rod shades 13.08 m of roof. Of 30 m, 3.85 m stay open. House and rod together are 13 m high and shade the ground for 24.72 m; with the roof the catch is 79.44 m wide. 3.85 divided by 79.44 is 4.8 %."
+          }
+        }
+      },
+      "symbols": {
+        "lightningrod_p": "sag of the ball",
+        "lightningrod_r": "radius of the ball",
+        "lightningrod_d": "distance between the rods",
+        "lightningrod_H": "height the tip needs above the ground",
+        "lightningrod_A": "distance of the roof's edge from the rod",
+        "lightningrod_h": "height of the house",
+        "lightningrod_I": "greatest current of the flash",
+        "lightningrod_b": "width of the catch",
+        "lightningrod_B": "width of the roof",
+        "lightningrod_a": "shadow of a tip this high",
+        "lightningrod_t": "height of a rod above the roof",
+        "lightningrod_T": "height of house and rod together",
+        "lightningrod_s": "share of the flashes that strike the roof"
+      }
+    }
+  }
+}

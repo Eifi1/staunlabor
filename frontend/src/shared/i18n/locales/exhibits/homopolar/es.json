@@ -1,0 +1,187 @@
+{
+  "experiments": {
+    "homopolar": {
+      "at": {
+        "setup": "Una pila está de pie sobre un imán de disco de neodimio. Un alambre de cobre desnudo, doblado en forma de marco, descansa sobre su polo positivo; sus dos patas bajan y tocan el imán por el costado.",
+        "spin": "En cuanto el alambre une los dos polos, circulan unos cuantos amperios y el marco empieza a girar alrededor de la pila, cada vez más rápido, hasta que solo se ve un velo.",
+        "faraday": "Así mostró Michael Faraday en 1821 el primer motor eléctrico: un alambre que da vueltas alrededor de un imán. La pila y el alambre se calientan mientras gira."
+      },
+      "view_scene": "La pila sobre el imán vista de lado, con el marco de alambre girando; al lado, la velocidad de giro en el tiempo",
+      "view_trick": "El empuje en reposo y el rozamiento según la pared de un anillo de cobre alrededor del imán",
+      "scene": {
+        "cell": "1,5 V",
+        "speed": "{{n}} rpm"
+      },
+      "chart": {
+        "axis_t": "Tiempo desde el cierre (s)",
+        "axis_n": "Velocidad de giro (rpm)",
+        "steady": "constante {{n}} rpm",
+        "stands": "parado"
+      },
+      "trick": {
+        "caption": "El empuje del imán sobre el alambre en reposo (línea continua) y el rozamiento que debe vencer (a trazos), según la pared de un anillo de cobre alrededor del imán, en cuyo exterior rozan las patas; el punto es su ajuste. Donde el empuje cae por debajo del rozamiento, el alambre ya no arranca.",
+        "axis_ring": "Pared del anillo (mm)",
+        "axis_tau": "Par (µN·m)",
+        "friction": "Rozamiento",
+        "push": "Empuje en reposo"
+      },
+      "play": {
+        "title": "Cerrar el circuito y dejarlo girar",
+        "hint": "El alambre arranca desde el reposo en cuanto se cierra el circuito. Ajuste el imán, un anillo a su alrededor, la presión de las patas y la pila; cada cambio vuelve a arrancar el alambre.",
+        "diameter": "Imán: diámetro",
+        "diameter_hint": "La marca: 15 mm, algo más ancho que la pila.",
+        "thickness": "Imán: espesor",
+        "thickness_hint": "Un imán más grueso, o varios apilados, tiene dentro un campo más fuerte. La marca: 6 mm.",
+        "ring": "Anillo de cobre alrededor del imán",
+        "ring_hint": "Las patas rozan su exterior, más lejos del eje. Las marcas: 1 mm y 5 mm, como en el experimento de Härtel.",
+        "press": "Presión de cada pata",
+        "press_hint": "Con qué fuerza aprieta cada pata contra el costado del imán; de ahí viene el rozamiento. La marca: 5 mN, un roce ligero (supuesto).",
+        "cell": "Resistencia interna de la pila",
+        "cell_hint": "Una pila alcalina AA nueva tiene unos 0,15 Ω (la marca); una gastada, más.",
+        "caption": "A la izquierda, la pila sobre el imán vista de lado, el alambre girando a su alrededor; a trazos, el círculo por el que corren sus patas. A la derecha, la velocidad de giro desde que se cerró el circuito; a trazos, la constante.",
+        "current_tile": "Corriente al arrancar",
+        "push_tile": "Empuje en reposo",
+        "friction_tile": "Rozamiento",
+        "steady_tile": "Velocidad constante",
+        "per_minute": "rpm",
+        "rise_tile": "90 % alcanzado tras",
+        "emf_tile": "Contratensión",
+        "cell_tile": "Potencia de la pila",
+        "work_tile": "Potencia del empuje",
+        "status": {
+          "spins": "El alambre gira a {{rpm}} rpm. Gira de forma constante a {{steady}} rpm y alcanza el 90 % de eso tras {{rise}} s.",
+          "stands": "El alambre está parado: el empuje de {{push}} µN·m no vence el rozamiento de {{friction}} µN·m."
+        }
+      },
+      "model": {
+        "intro": "La corriente va del polo positivo de la pila hacia abajo por el alambre, entra en el imán por el costado y lo atraviesa hasta el polo negativo. Donde cruza el campo del imán, la fuerza de Lorentz empuja el alambre de lado, alrededor del eje, igual en cada posición: por eso este motor no necesita conmutador.",
+        "push": "Sobre cada trozo de alambre actúa la fuerza I·dl × B. Sumado a lo largo de todo el alambre, su par respecto al eje es la corriente por el flujo magnético a través del círculo en el que el alambre toca el imán, dividido entre 2π (deducido: el alambre barre una superficie cuyo borde es ese círculo, y entre medias no se pierde flujo). La forma del alambre no importa, solo dónde toca. Para un campo B uniforme sobre un disco de radio r es la T = iBr²/2 de Stewart.",
+        "push_numbers": "Con la pila de esta página circulan 3,33 A al arrancar; el empuje es entonces de 62,8 µN·m.",
+        "flux": "El imán está imanado de manera uniforme a lo largo de su eje, con la remanencia del neodimio, B_r = 1,3 T. Su campo es el de una capa de corriente alrededor de su costado, un solenoide corto; Wikipedia da su potencial vector A_φ en forma cerrada con integrales elípticas completas, y el flujo a través de un círculo alrededor del eje es 2πρ·A_φ. En el centro, sobre el eje, da el campo B₀ de Do y Nguyen.",
+        "flux_numbers": "El imán de esta página, de 15 mm de ancho y 6 mm de espesor, tiene 0,483 T en su centro. Por su borde pasan 118,5 µWb, un 39 % más de lo que daría un B₀ uniforme: hacia el costado el campo interior se hace más fuerte. Si el alambre toca el imán en su arista superior, le llega el 69 % de eso; al doble de distancia, solo el 42 %: allí el campo del imán ya está volviendo.",
+        "circuit": "La pila es una tensión V detrás de su resistencia interna. Al girar, el alambre barre el flujo Φ una vez por vuelta y produce una contratensión ε = Φω/2π (en Stewart, ½Br²ω). La corriente es lo que queda dividido entre toda la resistencia: la pila, el camino por el imán con sus contactos y los dos brazos del alambre en paralelo.",
+        "circuit_numbers": "Una pila AA nueva tiene 1,5 V y 0,15 Ω; el imán con sus contactos, 0,3 Ω, como lo midió Stewart; el alambre, 0,7 mΩ. Es casi un cortocircuito: al arrancar, los bornes de la pila caen a 1,00 V.",
+        "drag": "Dos cosas frenan el alambre. El rozamiento, donde las patas rozan el imán y donde el marco descansa sobre el polo positivo, con μ = 0,36 (cobre sobre acero). Y el aire: cada trozo de alambre que se mueve de lado a ωr encuentra ½ρ_L(ωr)²C_d·d por metro, con C_d = 1,2 para alambres; sumado sobre el marco, crece con el cuadrado de la velocidad.",
+        "drag_numbers": "El marco de esta página, de cobre de 1 mm, pesa 0,94 g; sus patas están a 10,5 mm del eje y cada una aprieta con 5 mN (supuesto): 28,7 µN·m de rozamiento. Gira de forma constante a 5620 rpm, y el aire se lleva entonces 33,6 µN·m. La contratensión es entonces de solo 11,1 mV, el 0,74 % de la pila, y la corriente baja solo a 3,30 A; solo hacia 760 000 rpm la anularía del todo."
+      },
+      "computed": {
+        "system": "Todo el modelo es una ecuación de primer orden para la velocidad angular ω: el empuje, algo menor por la contratensión, contra el rozamiento y el aire, dividido entre el momento de inercia J del marco.",
+        "equation": "El segundo miembro es cuadrático en ω con coeficientes constantes, una ecuación de Riccati. Resuelta desde el reposo, ω sube hasta la velocidad constante ω∞, la raíz positiva del segundo miembro; λ y q se obtienen de los coeficientes.",
+        "solved": "La solución es cerrada, y también el ángulo, su integral: la página calcula ambos en cada imagen, sin pasos. Sin el aire sería la exponencial de Stewart. Donde el empuje en reposo no supera el rozamiento, el alambre se queda parado. El flujo lo da el algoritmo de Bulirsch para las integrales elípticas, iterado hasta la última cifra. Para el motor de esta página: el 90 % de las 5620 rpm tras 2,34 s; un segundo después del cierre, 3138 rpm y ya 27,8 vueltas.",
+        "left_out": "Se deja fuera: que la resistencia de los contactos cambie con la presión, y las chispas; que la pila se caliente y se agote; por dónde exactamente va la corriente en el imán (solo cuenta dónde entra y sale); el bamboleo del alambre y que sus patas se abran al girar; un rozamiento estático mayor que el dinámico; un C_d que cambie con la velocidad; la disputa de Härtel sobre dónde actúa la reacción."
+      },
+      "sweet": {
+        "trick": "Solo importa dónde toca el alambre el imán: el empuje es la corriente por el flujo a través del círculo por el que corren las patas. En el borde del imán ese círculo encierra todo su campo interior. Más afuera, el campo vuelve y le quita otra vez parte del empuje. Ya Faraday vio su alambre girar más despacio cuanto más lo alejaba del imán.",
+        "numbers": "En el motor de esta página el imán empuja sin anillo con 62,8 µN·m. Con un anillo de 1 mm el alambre aún gira a 3870 rpm; a partir de 3,1 mm ya no arranca. Con los 5 mm de Härtel quedan 32,6 µN·m frente a 46,8 µN·m de rozamiento: el alambre se queda parado, como el imán de Härtel con su anillo."
+      },
+      "symbols": {
+        "F": "fuerza sobre un trozo de alambre",
+        "I": "corriente",
+        "dl": "trozo de alambre en el sentido de la corriente",
+        "B": "campo del imán",
+        "tau": "par respecto al eje",
+        "Phi": "flujo a través del círculo en el que toca el alambre",
+        "rho_z": "distancia al eje y altura sobre el centro del imán",
+        "A": "potencial vector de la capa de corriente",
+        "Br": "remanencia del imán, 1,3 T",
+        "B0": "campo en el centro del imán",
+        "l_r": "espesor y radio del imán",
+        "V": "tensión de la pila, 1,5 V",
+        "emf": "contratensión",
+        "omega": "velocidad angular",
+        "R": "resistencia total",
+        "Rparts": "pila, camino por el imán, alambre",
+        "taufl": "rozamiento y resistencia del aire como pares",
+        "mu": "coeficiente de rozamiento, 0,36",
+        "N": "presión de una pata",
+        "rc_rp": "radio del contacto y del apoyo de arriba",
+        "mg": "peso del marco",
+        "rhoL": "densidad del aire",
+        "Cd": "coeficiente de arrastre de un alambre, 1,2",
+        "d": "grosor del alambre",
+        "r_s": "distancia de un trozo de alambre al eje, recorrido a lo largo del alambre",
+        "c": "resistencia del aire por cuadrado de la velocidad angular",
+        "J": "momento de inercia del marco",
+        "t": "tiempo desde el cierre",
+        "omega_inf": "velocidad angular constante",
+        "lambda": "ritmo del arranque",
+        "q": "forma del arranque, a partir del empuje, la contratensión y el aire"
+      }
+    },
+    "checks": {
+      "cases": {
+        "homopolar": {
+          "axis": {
+            "title": "Campo en el centro del imán: 0,4828 T",
+            "setting": "El imán de la página, de 15 mm de ancho y 6 mm de espesor; un círculo de una milésima de su radio alrededor del eje, en su centro.",
+            "reads": "Do y Nguyen: un imán cilíndrico de radio r y longitud l, imanado de manera uniforme, tiene dentro el campo B₀ = μ₀M·l/(2√((l/2)² + r²)). Wikipedia: los imanes de neodimio tienen típicamente una remanencia de 1,3 T.",
+            "why": "Comprueba el flujo de la página cerca del eje: a través de un círculo pequeño, dividido entre su área, da el campo allí, 0,4828 T, con 3·10⁻⁷ de diferencia, permitido 10⁻⁵; a lo ancho del círculo pequeño el campo cambia más o menos eso."
+          },
+          "current": {
+            "title": "Corriente al arrancar: 3,328 A",
+            "setting": "El motor de la página, parado.",
+            "reads": "Wikipedia: una pila puede modelarse como una fuente de tensión en serie con una resistencia; una pila Energizer E91 nueva tiene unos 0,15 Ω a temperatura ambiente. Stewart: la corriente es la tensión dividida entre la resistencia total; entre el centro y el borde de su imán midió unos 0,3 Ω, V = 1,5 V. El cobre tiene 1,68·10⁻⁸ Ω·m, una pila AA mide 50,5 mm de largo.",
+            "why": "Comprueba a mano el circuito de la página: 1,5 V entre 0,15 Ω, 0,3 Ω y los dos brazos de alambre de 67 mm cada uno en paralelo, 0,7 mΩ: 3,328 A."
+          },
+          "long_magnet": {
+            "title": "Un imán largo y delgado: T = iBr²/2",
+            "setting": "Un imán de 5 mm de diámetro y 40 mm de largo bajo la pila; lo demás, como en la página.",
+            "reads": "Stewart: si el campo sobre el disco del imán es uniforme, el par es T = iBr²/2. Wikipedia: en un solenoide, lejos de sus extremos, el campo se hace uniforme, B = μ₀NI/l; para el imán es su remanencia de 1,3 T.",
+            "why": "Comprueba el empuje de la página donde vale la fórmula de Stewart: 3,326 A · 1,3 T · (2,5 mm)²/2 = 13,51 µN·m; la página da 13,41 µN·m, un 0,76 % menos, permitido un 1 %. Con ocho radios de largo, el campo en el centro aún no es del todo el uniforme."
+          },
+          "flux": {
+            "title": "Flujo por el borde: 1,1849·10⁻⁴ Wb",
+            "setting": "El imán de la página; el círculo por el que corren las patas, en su borde y a media altura.",
+            "reads": "Derby y Olbert dan el campo B_z de una capa cilíndrica de corriente con una única integral elíptica completa generalizada C (ec. 4), y el flujo a través de un círculo como la integral de B_z sobre su área (ec. 19).",
+            "why": "Comprueba el potencial vector de la página frente al campo sumado sobre el disco, con la regla del punto medio sobre 2000 radios y el algoritmo de Derby y Olbert para C: 1,1849·10⁻⁴ Wb, con 1,1·10⁻⁷ de diferencia, permitido 10⁻⁶."
+          },
+          "air": {
+            "title": "Resistencia del aire a 5000 rpm: 26,6 µN·m",
+            "setting": "El marco de la página, girando a 5000 rpm.",
+            "reads": "Wikipedia: la fuerza de arrastre es F = ½ρu²c_dA; para alambres y cables c_d vale de 1,0 a 1,3; el aire seco a 20 °C tiene 1,2041 kg/m³.",
+            "why": "Comprueba la resistencia del aire de la página: las patas, a 10,5 mm del eje, se mueven a 5,50 m/s; sumado trozo a trozo a lo largo de los brazos con la regla de Simpson da 26,6 µN·m.",
+            "step": "Ninguna fuente calcula un marco de alambre que gira. Sobre cada trozo de alambre a la distancia r actúa la fuerza de arrastre con u = ωr y el área d por metro, con el brazo de palanca r: el brazo superior desde el eje hacia fuera, la pata entera a la distancia a, el pie desde el imán hacia fuera."
+          },
+          "spin_up": {
+            "title": "Un segundo después del cierre: 328,6 rad/s",
+            "setting": "El motor de la página, un segundo después de cerrar el circuito.",
+            "reads": "Stewart: la contratensión de un disco que gira es |ε| = ½Br²ω, y su rodillo toma velocidad desde el reposo como v(t) = v_t(1 − e^{−t/τ}). Wikipedia: el método clásico de Runge-Kutta.",
+            "why": "Comprueba la solución cerrada de la página frente a 20 000 pasos de Runge-Kutta: 328,6 rad/s, 3138 rpm; ambas coinciden hasta 10⁻¹³.",
+            "step": "La ecuación de Stewart no tiene aire; con él, el segundo miembro es cuadrático en ω. Los pasos resuelven la misma ecuación con los números de la página para J, Φ/2π, R, el rozamiento y c, sin conocer la solución cerrada."
+          }
+        }
+      },
+      "symbols": {
+        "homopolar_B0": "campo en el centro del imán",
+        "homopolar_Br": "imanación como remanencia, 1,3 T",
+        "homopolar_lr": "longitud y radio del imán",
+        "homopolar_I": "corriente",
+        "homopolar_V": "tensión de la pila, 1,5 V",
+        "homopolar_R": "resistencia interna, camino por el imán, alambre",
+        "homopolar_rhoe": "resistividad del cobre",
+        "homopolar_ell": "longitud de un brazo de alambre",
+        "homopolar_A": "sección del alambre",
+        "homopolar_T": "par",
+        "homopolar_B": "campo en el imán, su remanencia",
+        "homopolar_r": "radio del imán",
+        "homopolar_Phi": "flujo a través del círculo",
+        "homopolar_Bz": "campo a lo largo del eje",
+        "homopolar_rho": "distancia al eje",
+        "homopolar_tau": "par del aire",
+        "homopolar_f": "fuerza de arrastre por metro de alambre",
+        "homopolar_radii": "distancia al eje, de la pata y del contacto",
+        "homopolar_h": "longitud de una pata",
+        "homopolar_rhoL": "densidad del aire",
+        "homopolar_omega": "velocidad angular",
+        "homopolar_Cd": "coeficiente de arrastre, 1,2",
+        "homopolar_d": "grosor del alambre",
+        "homopolar_J": "momento de inercia del marco",
+        "homopolar_t": "tiempo",
+        "homopolar_k": "empuje por amperio, Φ/2π",
+        "homopolar_Rsum": "resistencia total",
+        "homopolar_tauf": "rozamiento",
+        "homopolar_c": "resistencia del aire por cuadrado de la velocidad angular"
+      }
+    }
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "twopoint": {
+      "at": {
+        "points": "Deux pointes émoussées touchent la peau en même temps. Éloignées l’une de l’autre, on sent deux points. Quand on les rapproche, elles finissent par se fondre en un seul, bien qu’il y en ait toujours deux.",
+        "page": "Ici, vous choisissez un endroit du corps et l’écart des pointes. La page dessine les fibres nerveuses de la peau et dit si cet écart a suffi, en moyenne, à seize adultes mesurés.",
+        "home": "À deux, on peut aussi se passer d’écran, avec un trombone plié en U et une règle : l’un ferme les yeux, l’autre pose tantôt une pointe, tantôt les deux, doucement, sans appuyer et jamais sur le visage. La page elle-même ne mesure et n’enregistre rien."
+      },
+      "view_skin": "La peau vue de dessus avec ses fibres nerveuses et deux pointes",
+      "view_places": "Écart nécessaire à onze endroits du corps",
+      "view_body": "Deux corps faits de disques, selon la peau et selon les fibres du toucher",
+      "places": {
+        "fingertip": "Bout du doigt",
+        "palm": "Paume",
+        "forehead": "Front",
+        "sole": "Plante du pied",
+        "hand_back": "Dos de la main",
+        "foot_back": "Dessus du pied",
+        "forearm": "Avant-bras",
+        "lower_back": "Bas du dos",
+        "thigh": "Cuisse",
+        "shoulder": "Épaule",
+        "calf": "Mollet"
+      },
+      "scene": {
+        "gap": "Écart {{gap}} mm",
+        "one": "Règle, ici : un point",
+        "two": "Règle, ici : deux points",
+        "caption": "La peau vue de dessus ; les points sont des fibres nerveuses pour les détails fins. En couleur : la fibre la plus proche de chaque pointe. Cerclées : les fibres intermédiaires restées au calme. L’échelle change avec l’endroit et l’écart."
+      },
+      "chart": {
+        "axis": "écart des pointes en mm",
+        "caption": "Barres : l’écart nécessaire mesuré, en couleur là où le vôtre (en tirets) suffit. Trait vertical : à partir d’ici, la règle dit toujours deux."
+      },
+      "body": {
+        "hands": "Paumes",
+        "face": "Visage",
+        "by_skin": "selon la peau",
+        "by_fibres": "selon les fibres",
+        "caption": "Deux corps faits de disques. À gauche, chaque disque est aussi grand que la peau de cette partie, à droite aussi grand que le nombre de ses fibres du toucher. Les mains ne sont que les paumes, les pieds que les plantes."
+      },
+      "play": {
+        "title": "Posez les deux pointes",
+        "hint": "Rapprochez les pointes jusqu’à ce qu’elles se fondent en un point. Choisissez ensuite un autre endroit avec le même écart.",
+        "elsewhere": "Toucher à côté",
+        "place": "Endroit",
+        "gap": "Écart des pointes",
+        "gap_hint": "Des pas égaux sur le curseur sont des multiples égaux.",
+        "measured": "Mesuré : écart nécessaire",
+        "sure": "Règle : toujours deux dès",
+        "spacing": "Distance entre fibres",
+        "density": "Fibres par cm²",
+        "needed": "Nécessaire, en distances entre fibres",
+        "places": "Suffit à tant des 11 endroits",
+        "status": {
+          "enough": "{{place}}, {{gap}} mm : en moyenne, cela a suffi aux personnes mesurées pour sentir deux points.",
+          "too_close": "{{place}}, {{gap}} mm : en moyenne, c’était trop près pour que les personnes mesurées sentent deux points ; il leur fallait {{needed}} mm.",
+          "always": "La règle du modèle dit ici toujours deux.",
+          "never": "La règle du modèle ne dit ici jamais deux.",
+          "some": "La règle du modèle dit ici deux dans {{share}} % des touchers."
+        }
+      },
+      "model": {
+        "intro": "Les détails fins sont signalés surtout par l’une des quatre sortes de fibres du toucher, celles à adaptation lente de type I. Chacune signale seulement que quelque chose appuie sur sa petite tache de peau. Au bout du doigt, ces taches sont en moyenne à 1,2 mm l’une de l’autre, dans le bas du dos à 7,5 mm.",
+        "density": "Combien de ces fibres se terminent sur un centimètre carré si elles forment un quadrillage. Au bout du doigt, il y en a 69, dans le bas du dos 1,8.",
+        "rule": "Les manuels disent : on sent deux points comme deux quand un endroit calme se trouve entre les endroits excités. Dans ce modèle, chaque pointe n’excite que la fibre la plus proche. Si les pointes sont plus serrées que les fibres, aucune fibre calme ne tient entre elles. Si elles sont deux fois plus écartées que les fibres, il y en a toujours une.",
+        "chance": "La part des touchers qui, selon la règle, donnent deux points quand les pointes tombent n’importe où. À une fois et demie la distance entre fibres, c’est la moitié.",
+        "sure": "À partir de cet écart, la règle dit toujours deux : 2,4 mm au bout du doigt, 7,1 mm dans la paume.",
+        "compare": "On a mesuré 2,5 mm au bout du doigt et 7,5 mm dans la paume, tout près de la règle. Mais les valeurs ne sont pas si exactes ; une part peut être due au hasard. Partout ailleurs, il faut plus que ne demande la règle : au front 11,5 au lieu de 4,7 mm, au mollet 37,5 au lieu de 14,5 mm, soit 2,6 fois plus.",
+        "more": "Quand les deux pointes touchaient en même temps, il a donc fallu partout au moins ce que demande la règle. Quand elles touchaient la peau l’une après l’autre, environ 4,5 mm ont suffi dans la paume, dans la même étude ; la règle ne vaut pas pour ce cas. Le modèle n’explique pas pourquoi le bras, la jambe et le front demandent davantage."
+      },
+      "computed": {
+        "grid": "Les fibres forment un quadrillage et les pointes tombent sur l’une de ses rangées. La fibre k se trouve à (k + u)·s, compté depuis le milieu entre les pointes. Le décalage u est, après chaque nouveau toucher, un nombre au hasard entre 0 et 1.",
+        "nearest": "Le numéro de la fibre la plus proche de la pointe gauche (moins) et de la pointe droite (plus) ; les crochets arrondissent vers le bas. Si les numéros diffèrent de deux ou plus, une fibre reste calme entre les deux.",
+        "sources": "Les écarts nécessaires sont des moyennes de seize adultes, de 23 ans en moyenne (Mancini et autres, 2014), lues sur un diagramme en barres au demi-millimètre près. Les distances entre fibres sont des estimations (Corniani et Saal, 2020), lues elles aussi sur une figure. Pour le dos de la main, nous prenons la valeur du bras, pour le dessus du pied celle de la jambe. Pour la paume, le texte du même travail donne 10 fibres par cm², ici 7,9 ; avec 10, la règle demanderait 6,3 au lieu de 7,1 mm.",
+        "disputed": "Le test lui-même est contesté. Dans une étude de 2013, les gens distinguaient deux pointes d’une seule mieux qu’au hasard même quand les deux pointes se touchaient. Deux pointes excitent sans doute la peau plus ou moins fort qu’une seule, et cela se remarque sans que l’on sente deux endroits.",
+        "left_out": "Ce qui manque : les fibres se ramifient, se chevauchent et sont réparties irrégulièrement ; puis la pression, l’âge, l’exercice et les trois autres sortes de fibres du toucher. D’autres mesures donnent d’autres valeurs : l’une, de 1968, a environ 43 mm dans le dos, là où figurent ici 24,5 mm."
+      },
+      "sweet": {
+        "answer": "Avec quelle finesse la peau sent-elle ? Cela varie beaucoup : lors de cette mesure, 2,5 mm ont suffi au bout du doigt, tandis que le mollet demandait 37,5 mm, quinze fois plus. En général, le toucher est fin là où les fibres sont serrées ; le front fait exception.",
+        "body": "Le corps répartit inégalement ses fibres du toucher. Les deux paumes font 2,5 % de la peau, mais selon une estimation 14 % de toutes les fibres du toucher s’y terminent. Le visage en a 20 % sur 4,5 % de la peau. Le tronc a 30 % de la peau et seulement 18 % des fibres.",
+        "brain": "Un humain déformé de la même façon est célèbre, l’homoncule : la carte du corps dans le cortex cérébral. Là aussi, les mains et le visage sont immenses, plus encore que leurs fibres seules ne l’expliquent. La recherche récente dessine cette carte moins simplement que l’image connue.",
+        "weber": "On connaît le test des deux pointes depuis le livre d’Ernst Heinrich Weber sur le toucher, de 1834. La loi derrière cette expérience porte aussi son nom :",
+        "feel": "Ce que les bouts des doigts sentent encore :"
+      },
+      "symbols": {
+        "n": "fibres pour les détails fins sur une surface",
+        "s": "distance d’une fibre à la suivante",
+        "P": "part des touchers qui donnent deux points",
+        "d": "écart des deux pointes",
+        "d2": "écart à partir duquel la règle dit toujours deux",
+        "k": "numéro de la fibre la plus proche, à gauche et à droite",
+        "u": "décalage du quadrillage sous les pointes, en distances entre fibres"
+      }
+    },
+    "checks": {
+      "cases": {
+        "twopoint": {
+          "tip_density": {
+            "title": "Bout du doigt : environ 70 fibres par cm²",
+            "setting": "Bout du doigt, pointes à 3 mm.",
+            "reads": "Combien de fibres pour les détails fins se terminent sur un centimètre carré.",
+            "why": "Vérifie la distance entre fibres au bout du doigt. Elle a été lue sur une figure ; la densité est dans le texte du même article."
+          },
+          "palm_spacing": {
+            "title": "Paume : une fibre tous les 3,53 mm",
+            "setting": "Paume, pointes à 3 mm.",
+            "reads": "La distance d’une fibre à la suivante.",
+            "why": "Vérifie à l’aide d’un autre article la valeur de 3,55 mm lue sur une figure."
+          },
+          "tip_gap": {
+            "title": "Bout du doigt : il faut 2,5 mm",
+            "setting": "Bout du doigt, pointes à 2,4 mm.",
+            "reads": "L’écart à partir duquel la règle dit toujours deux.",
+            "why": "Vérifie la règle là où les fibres sont le plus serrées. Presque partout ailleurs, elle est bien au-dessous de la mesure, comme le montrent les barres."
+          },
+          "forearm_chance": {
+            "title": "Avant-bras, 10 mm : 57 touchers sur 100",
+            "setting": "Avant-bras, pointes à 10 mm.",
+            "reads": "La part des touchers qui, selon la règle, donnent deux points.",
+            "why": "Vérifie en comptant la formule de cette part.",
+            "step": "La source donne la règle en mots : deux points seulement s’il y a deux endroits excités séparés. On place les fibres sous les pointes dans 20 000 positions, on cherche chaque fois les deux plus proches, et l’on compte le toucher quand une autre se trouve entre elles."
+          },
+          "palms": {
+            "title": "Paumes : 15 % des fibres du toucher",
+            "setting": "Les nombres se trouvent sous le dessin des deux corps.",
+            "reads": "La part des fibres du toucher qui se terminent dans les deux paumes.",
+            "why": "Vérifie la somme de toutes les parties du corps. La source arrondit ; son propre tableau donne 14,4 %."
+          },
+          "six_times": {
+            "title": "Paumes : six fois plus dense",
+            "setting": "Les nombres se trouvent sous le dessin des deux corps.",
+            "reads": "Combien de fois plus de fibres du toucher ont les paumes que ne le voudrait leur peau.",
+            "why": "Vérifie à la fois la peau et les fibres.",
+            "step": "Le tableau de la source a 90 fibres par cm² dans la paume et 15 en moyenne pour toute la peau ; 90 divisé par 15 font 6."
+          }
+        }
+      },
+      "symbols": {
+        "twopoint_n": "fibres pour les détails fins sur une surface",
+        "twopoint_s": "distance d’une fibre à la suivante",
+        "twopoint_d": "écart des deux pointes",
+        "twopoint_P": "part des touchers qui donnent deux points",
+        "twopoint_d2": "écart à partir duquel la règle dit toujours deux",
+        "twopoint_f": "part des paumes dans toutes les fibres du toucher",
+        "twopoint_q": "densité de fibres de la paume rapportée à celle de toute la peau"
+      }
+    }
+  }
+}

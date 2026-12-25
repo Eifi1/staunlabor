@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "dominoes": {
+      "at": {
+        "row": "Tredici tessere del domino stanno in piedi in fila. La prima è piccola come un’unghia, ognuna delle altre è 1,5 volte più grande in tutte le direzioni. L’ultima è alta 1,04 m e, calcolata in legno, pesa 49 kg.",
+        "you": "Dia un colpetto alla più piccola. Poi cerchi il limite: di quanto può essere più grande la tessera seguente prima che una resti in piedi?",
+        "history": "Lorne Whitehead descrisse una fila così nel 1983. La sua prima tessera era alta meno di 10 mm, e la spinse con un po’ di cotone. La tredicesima era 64 volte più alta. Da 0,024 milionesimi di joule ne uscirono 51 joule. L’Università di Toronto mostra a lezione una fila come quella di questa pagina, da 8 mm a 1,07 m."
+      },
+      "view_row": "La fila di tessere vista di lato e, sopra, una lente sulla prima tessera che cade",
+      "view_energy": "Per ogni tessera l’energia che serve per ribaltarla e quella che cede cadendo",
+      "view_limit": "Il massimo fattore da tessera a tessera con cui una fila lunga continua a cadere, secondo la distanza",
+      "scene": {
+        "time": "Tempo: {{t}} s di {{total}} s",
+        "front": "Davanti: tessera {{n}}, alta {{height}}",
+        "lens": "Lente: ingrandisce {{times}} volte",
+        "last": "Ultima tessera: {{height}}, {{mass}}"
+      },
+      "play": {
+        "title": "Dare un colpetto alla più piccola",
+        "hint": "Avvii la fila. Una caduta di meno di 3 s scorre qui più lenta che nel modello, una di più di 8 s più veloce. Cambiare un’impostazione rimette in piedi le tessere.",
+        "step": "La fila della pagina con un fattore di {{times}}",
+        "caption": "Tutte le tessere nella stessa scala. La lente segue la tessera che cade davanti e la mostra sempre della stessa grandezza.",
+        "factor": "Fattore da tessera a tessera",
+        "factor_hint": "Di quanto ogni tessera è più alta, larga e spessa della precedente. Con 1 sono tutte uguali.",
+        "gap": "Distanza",
+        "gap_hint": "Lo spazio libero tra due tessere, in percentuale dell’altezza della più grande.",
+        "thickness": "Spessore",
+        "thickness_hint": "In percentuale dell’altezza. Più una tessera è sottile, più facilmente si ribalta.",
+        "first": "Altezza della prima tessera",
+        "first_hint": "Cambia la durata e le energie, ma non se la fila cade fino in fondo.",
+        "stones": "Numero di tessere",
+        "stones_hint": "Con un fattore di 1,5 e 8 mm all’inizio, la 25ª tessera è alta 135 m.",
+        "knock": "Forza del colpetto",
+        "knock_hint": "Come multiplo dell’energia che serve a ribaltare la prima tessera. Sotto 1 torna indietro se non raggiunge la seconda.",
+        "last_tile": "Altezza dell’ultima tessera",
+        "mass_tile": "La sua massa, in legno",
+        "knock_tile": "Energia del colpetto",
+        "energy_tile": "Energia dell’ultima tessera",
+        "pays_tile": "La caduta rende, ribaltare costa 1",
+        "limit_tile": "Massimo fattore",
+        "limit_note": "fila lunga, questa distanza, questo spessore",
+        "kept_tile": "Energia di movimento dopo l’ultimo urto",
+        "no_hit": "nessun urto",
+        "speed_tile": "Velocità all’ultima tessera",
+        "no_speed": "non cadono tutte",
+        "status": {
+          "stands": "{{n}} tessere sono in piedi.",
+          "falls": "La fila cade.",
+          "all": "Tutte le {{n}} tessere sono a terra. L’ultima era alta {{height}} e ha ceduto {{times}} volte l’energia del colpetto.",
+          "short": "La prima tessera cade senza toccare la seconda: la distanza è maggiore della sua altezza.",
+          "weak": "Il colpetto era troppo debole: la prima tessera non si ribalta oltre lo spigolo e torna indietro.",
+          "stops": "La tessera {{n}} non si ribalta oltre lo spigolo e torna indietro. La fila finisce qui. Con questa distanza e questo spessore una fila lunga regge al massimo un fattore di {{limit}}.",
+          "feeble": "La tessera {{n}} non si ribalta oltre lo spigolo e torna indietro: questo colpetto non mette in moto la fila. Una fila lunga già in moto regge qui un fattore di {{limit}}."
+        }
+      },
+      "chart": {
+        "caption": "La scala va per potenze di dieci. Nella fila della pagina ogni tessera cede cadendo molto più di quanto serve per ribaltare la seguente.",
+        "gives": "ciò che la tessera cede cadendo",
+        "needs": "ciò che serve per ribaltarla",
+        "knock": "il colpetto",
+        "axis_stone": "tessera",
+        "axis_energy": "energia in J"
+      },
+      "limit": {
+        "goes_on": "la fila cade",
+        "stops": "una tessera resta in piedi",
+        "axis_factor": "fattore da tessera a tessera",
+        "axis_gap": "distanza in % dell’altezza della tessera più grande"
+      },
+      "sweet": {
+        "trick": "Non è il colpetto ad abbattere la torre. È l’energia che ogni tessera ha ricevuto quando qualcuno l’ha messa in piedi. Basta portarla oltre il suo spigolo, qui di 7 gradi; poi cade da sola e cede 112 volte l’energia che costa ribaltarla. La tessera seguente richiede per ribaltarsi 5,06 volte tanto. L’offerta è quindi 22 volte più grande della richiesta, e questo da tessera a tessera.",
+        "hit": "La maggior parte va persa. Nella fila della pagina l’urto lascia solo il 12 % dell’energia di movimento, meno della metà di quanto servirebbe alla tessera colpita per ribaltarsi da sola. Si ribalta lo stesso, perché le tessere cadute si appoggiano a lei e continuano a spingere. Per l’intera fila l’ostacolo è alto solo il 3 % di quello che è per lei sola.",
+        "caption": "Sotto la curva, nel modello, una fila lunga già in moto continua a cadere senza fine; un colpetto debole può non metterla in moto. Sopra, una tessera resta in piedi. A destra la curva scende perché le tessere raggiungono a stento la seguente. L’anello è la Sua fila.",
+        "limit": "Per questo esiste un fattore massimo. Con la distanza della pagina è 1,67. Le sue tessere stanno al meglio a poco più di mezza altezza l’una dall’altra: allora è 1,89. Tessere più sottili riescono a fare di più: 2,4 se lo spessore è un ventesimo dell’altezza, ma solo 1,5 con un quarto. Fin qui il modello, in cui le tessere scivolano l’una sull’altra senza attrito; quelle vere perdono energia anche lì.",
+        "tower": "E la torre? Con un fattore di 1,5 la 25ª tessera è alta 135 m, più della torre del Duomo di Utrecht con i suoi 112 m. Di quella torre chiese nel 2012 un quiz scientifico olandese. Nel modello basta anche per questo lo stesso colpetto su 8 mm. Se una tessera così starebbe in piedi senza rompersi, il modello non lo calcola."
+      },
+      "model": {
+        "intro": "Il modello è del fisico J. M. J. van Leeuwen. Una tessera può solo ribaltarsi sul suo spigolo inferiore, non scivolare. Quando colpisce la seguente non rimbalza: da quel momento si appoggia a lei e le scivola giù senza attrito.",
+        "energy": "Per ribaltarsi, il centro della tessera deve salire oltre lo spigolo; questo costa E_tip. Se poi cade piatta, cede E_fall.",
+        "energy_numbers": "Il loro rapporto dipende solo dallo spessore. Se la tessera è spessa un ottavo della sua altezza, cede 112 volte ciò che le serve; con un quarto solo 24 volte.",
+        "growth": "Se ogni tessera è r volte più grande della precedente, la sua massa cresce con la terza potenza e la sua energia con la quarta, perché è anche più alta.",
+        "growth_numbers": "Con un fattore di 1,5 sono 5,06 volte da tessera a tessera. Dopo dodici passi l’ultima è 130 volte più alta della prima. Il colpetto della pagina è 1,5 volte più forte del necessario e ha 0,01 microjoule, l’ultima tessera cede 218 J: circa 21 miliardi di volte tanto.",
+        "lean_intro": "Poiché ogni tessera si appoggia alla seguente, l’intera fila si muove insieme. Chi conosce l’inclinazione della prima le conosce tutte.",
+        "lean": "L’inclinazione di una tessera segue da quella della tessera davanti: il suo spigolo superiore poggia sul dorso di questa.",
+        "reach": "All’urto la tessera di testa è inclinata di θ_c, nella fila della pagina di 32 gradi. Se r·s fosse maggiore di 1, sarebbe troppo corta e cadrebbe nel vuoto.",
+        "hit_intro": "L’urto è del tutto anelastico: dopo, le due tessere si muovono insieme, e il contraccolpo corre all’indietro attraverso tutte quelle ancora appoggiate.",
+        "hit": "Dell’energia di movimento K della fila resta la parte (J − 1)/J. J è l’inerzia dell’intera fila, misurata su quella della tessera colpita. Più questa è grande al confronto, meno ne resta.",
+        "hit_numbers": "Nella fila della pagina resta il 12 %. È il 45 % dell’energia che servirebbe alla tessera colpita per ribaltarsi da sola. Ma poiché le tessere dietro di lei continuano a cadere e forniscono energia, l’ostacolo per l’intera fila è solo il 3 % di questa. Se il fattore è troppo grande, anche un colpetto forte aiuta poco: con 1,8 la seconda tessera resta in piedi anche se la prima viene spinta venti volte più del necessario.",
+        "speed": "Con tessere uguali l’onda corre presto in modo uniforme. Ron Larham l’ha misurata su tessere alte 5 cm: 1,37 volte √(g·h) con una distanza del 62 % dell’altezza. Il modello dà 1,63, un quinto in più. Gli manca l’attrito."
+      },
+      "computed": {
+        "system": "La fila ha una sola incognita, l’inclinazione θ della tessera di testa. Tra due urti l’energia si conserva, e da questo segue quanto velocemente gira.",
+        "energy": "H è l’altezza dei centri di tutte le tessere, J la loro inerzia, entrambe misurate sulla tessera di testa. Ciò che si perde in altezza diventa movimento. Il tempo τ dice con quanta calma cade una tessera della sua grandezza: quattro volte più alta vuol dire il doppio del tempo.",
+        "solved": "Il tempo fino all’urto seguente è la somma di dθ/ω su 200 piccoli passi. Poi viene la perdita, la tessera seguente diventa quella di testa, e si ricomincia. Se la fila non supera il suo punto più alto, torna indietro e il calcolo è finito.",
+        "limit": "In una fila lunga ogni passo è come il precedente, solo più grande. Continua a cadere se il movimento dopo l’urto la porta oltre il punto più alto di H. Il massimo fattore r per cui questo vale ancora si cerca per bisezione.",
+        "fuel": "In un punto la pagina si scosta da van Leeuwen. Lui prende come spinta di un passo l’intera caduta di una tessera. È giusto per tessere uguali. Se crescono, quelle dietro cedono meno; la pagina le conta una per una. Così, per le tessere di lui, arriva al massimo a 1,81; dal suo disegno si legge 1,85.",
+        "left_out": "Tralasciati: l’attrito tra le tessere, lo scivolamento sul pavimento, soprattutto quando una tessera è colpita molto in basso, il rimbalzo, l’aria e la rottura delle tessere grandi. La densità di 700 kg/m³ e la larghezza di mezza altezza sono supposte; nella caduta non cambiano nulla."
+      },
+      "symbols": {
+        "Etip": "energia per ribaltare una tessera oltre lo spigolo",
+        "Efall": "energia che cede da quando è in piedi a quando è distesa",
+        "m": "massa della tessera",
+        "g": "accelerazione di caduta libera",
+        "h": "altezza della tessera",
+        "d": "spessore di una tessera diviso per la sua altezza",
+        "hn": "altezza della tessera n",
+        "mn": "massa della tessera n",
+        "En": "ciascuna delle due energie della tessera n",
+        "r": "fattore da tessera a tessera",
+        "n": "numero della tessera; la prima è la 1",
+        "thetai": "inclinazione della i-esima tessera dietro quella di testa",
+        "i": "conta all’indietro dalla tessera di testa (0)",
+        "s": "distanza divisa per l’altezza della tessera più grande",
+        "thetac": "inclinazione all’urto",
+        "K": "energia di movimento della fila prima dell’urto",
+        "Kp": "energia di movimento dopo",
+        "J": "inerzia della fila divisa per quella della tessera di testa",
+        "w": "quanto velocemente gira la tessera i rispetto a quella di testa",
+        "theta0": "inclinazione della tessera di testa",
+        "omega": "la sua velocità di rotazione",
+        "H": "energia potenziale della fila divisa per m·g·h/2 della tessera di testa",
+        "tau": "tempo proprio della tessera di testa",
+        "omega0": "velocità di rotazione subito dopo l’urto"
+      }
+    },
+    "checks": {
+      "cases": {
+        "dominoes": {
+          "equal": {
+            "title": "Tessere uguali: 1,679 volte √(g·h)",
+            "setting": "25 tessere uguali, spesse il 17,9 % dell’altezza, a mezza altezza l’una dall’altra.",
+            "reads": "La tabella di van Leeuwen per tessere che scivolano l’una sull’altra senza attrito: a una distanza di 0,5 l’onda corre a 1,67865 volte √(g·h).",
+            "why": "Verifica l’intero calcolo, urto e caduta, con la tabella dell’autore stesso del modello. Là la fila è infinita, qui ha 25 tessere."
+          },
+          "measured": {
+            "title": "Misurato: 1,37 volte √(g·h)",
+            "setting": "Tessere come quelle di Larham, spesse 7,9 mm e alte 51,6 mm, distanti il 62 % dell’altezza.",
+            "reads": "Misurata più volte, la distanza di 0,62 ha dato in media 1,37 volte √(g·h), con una dispersione di circa 0,07.",
+            "why": "Verifica il modello con tessere vere. Arriva a 1,63 ed è di un quinto troppo veloce, perché gli manca l’attrito."
+          },
+          "whitehead": {
+            "title": "Whitehead: due miliardi da un colpetto",
+            "setting": "Tredici tessere, l’ultima 64 volte più alta della prima, quindi un fattore di 1,41, e un colpetto che basta appena.",
+            "reads": "La prima tessera era alta meno di 10 mm, la tredicesima 64 volte tanto. Da 0,024 microjoule ne uscirono 51 joule, circa due miliardi di volte tanto.",
+            "why": "Verifica come si moltiplica l’energia. A mano: 51 J / 0,024 µJ = 2,1 miliardi; la pagina arriva a 1,9. Il resoconto non dice quanto fossero spesse le tessere di Whitehead; si suppone un ottavo dell’altezza."
+          },
+          "toronto": {
+            "title": "Toronto: da 0,32 a 42 pollici",
+            "setting": "Tredici tessere con un fattore di 1,5, la prima alta 8,1 mm.",
+            "reads": "Ogni tessera è 1,5 volte più larga, alta e spessa della precedente. La più grande è alta 42 pollici, la più piccola 0,32 pollici.",
+            "why": "Verifica la crescita della fila. A mano: 0,32 pollici · 1,5¹² = 1,055 m contro 42 pollici = 1,067 m. I dati della fonte sono arrotondati."
+          },
+          "reach": {
+            "title": "Troppo lontano: al massimo 1/s",
+            "setting": "Una distanza del 70 % dell’altezza della tessera più grande.",
+            "reads": "A grandi distanze la curva scende come r = 1/s: per ribaltarsi, la tessera di testa deve essere colpita dalla precedente.",
+            "why": "Verifica il fianco destro della curva. A mano: 1/0,7 = 1,429."
+          },
+          "best": {
+            "title": "La distanza migliore: fattore 1,85",
+            "setting": "Tessere come quelle di van Leeuwen, spesse il 14,6 % dell’altezza, distanti il 53,5 % dell’altezza.",
+            "reads": "Il risultato del calcolo è un disegno: il massimo fattore secondo la distanza, per tessere piene e cave.",
+            "why": "Verifica il punto più alto della curva. L’1,85 è letto dal disegno per tessere piene. La pagina arriva a 1,81, perché conta una per una la spinta delle tessere dietro."
+          }
+        }
+      },
+      "symbols": {
+        "dominoes_v": "velocità dell’onda",
+        "dominoes_g": "accelerazione di caduta libera",
+        "dominoes_h": "altezza di una tessera",
+        "dominoes_d": "spessore di una tessera diviso per la sua altezza",
+        "dominoes_s": "distanza divisa per l’altezza della tessera più grande",
+        "dominoes_E13": "energia che cede la tredicesima tessera",
+        "dominoes_E0": "energia del colpetto",
+        "dominoes_h1": "altezza della prima tessera",
+        "dominoes_h13": "altezza della tredicesima tessera",
+        "dominoes_r": "fattore da tessera a tessera",
+        "dominoes_rmax": "massimo fattore con cui la fila continua a cadere"
+      }
+    }
+  }
+}

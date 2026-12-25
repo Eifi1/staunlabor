@@ -1,0 +1,138 @@
+[
+ {
+  "key": "clamped_free",
+  "unit": "N",
+  "expected": 5.8486544599,
+  "measured": 5.84862438707,
+  "deviation": 5.14183742786e-06,
+  "tolerance": 1e-05,
+  "derived": false,
+  "setting": {
+   "ends": "clamped_free",
+   "pieces": 200.0,
+   "load_n": 0.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Buckling”, §Columns",
+    "url": "https://en.wikipedia.org/wiki/Buckling",
+    "quote": "The formula derived by Euler for long slender columns is F_c = π²EI/(KL)² … K, column effective length factor, whose value depends on the conditions of end support of the column, as follows. … For one end fixed and the other end free to move laterally, K = 2.0."
+   }
+  ]
+ },
+ {
+  "key": "pinned_pinned",
+  "unit": "N",
+  "expected": 23.3946178396,
+  "measured": 23.3941368147,
+  "deviation": 2.05613517967e-05,
+  "tolerance": 3e-05,
+  "derived": false,
+  "setting": {
+   "ends": "pinned_pinned",
+   "pieces": 200.0,
+   "load_n": 0.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Buckling”, §Columns",
+    "url": "https://en.wikipedia.org/wiki/Buckling",
+    "quote": "The formula derived by Euler for long slender columns is F_c = π²EI/(KL)² … K, column effective length factor, whose value depends on the conditions of end support of the column, as follows. For both ends pinned (hinged, free to rotate), K = 1.0."
+   }
+  ]
+ },
+ {
+  "key": "clamped_clamped",
+  "unit": "N",
+  "expected": 93.5784713585,
+  "measured": 93.5707750944,
+  "deviation": 8.22439601498e-05,
+  "tolerance": 0.0001,
+  "derived": false,
+  "setting": {
+   "ends": "clamped_clamped",
+   "pieces": 200.0,
+   "load_n": 0.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Buckling”, §Columns",
+    "url": "https://en.wikipedia.org/wiki/Buckling",
+    "quote": "The formula derived by Euler for long slender columns is F_c = π²EI/(KL)² … K, column effective length factor, whose value depends on the conditions of end support of the column, as follows. … For both ends fixed, K = 0.50."
+   }
+  ]
+ },
+ {
+  "key": "grid",
+  "unit": "N",
+  "expected": 23.2028367193,
+  "measured": 23.2028367193,
+  "deviation": 4.08818354287e-14,
+  "tolerance": 1e-12,
+  "derived": true,
+  "setting": {
+   "ends": "pinned_pinned",
+   "pieces": 10.0,
+   "load_n": 0.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Eigenvalues and eigenvectors of the second derivative”, §The discrete case, Pure Dirichlet boundary conditions",
+    "url": "https://en.wikipedia.org/wiki/Eigenvalues_and_eigenvectors_of_the_second_derivative",
+    "quote": "In the discrete case, the standard central difference approximation of the second derivative is used on a uniform grid. … Both i and j go from 1 to n, where the matrix is size n x n. … Pure Dirichlet boundary conditions λ_j = −(4/h²) sin²(πj/(2(n + 1)))"
+   },
+   {
+    "cite": "Wikipedia, “Euler’s critical load”, §Mathematical derivation, General approach",
+    "url": "https://en.wikipedia.org/wiki/Euler%27s_critical_load",
+    "quote": "For a column with axial load only, the lateral load q(x) vanishes and substituting λ² = P/EI, we get: d⁴w/dx⁴ + λ² d²w/dx² = 0 … Pinned end: w = 0 and M = 0 → d²w/dx² = 0 … Free end: M = 0 → d²w/dx² = 0 and V = 0 → d³w/dx³ + λ² dw/dx = 0 … For each combination of these boundary conditions, an eigenvalue problem is obtained."
+   }
+  ]
+ },
+ {
+  "key": "second_mode",
+  "unit": "",
+  "expected": 9.0,
+  "measured": 8.99962991057,
+  "deviation": 4.11210477604e-05,
+  "tolerance": 0.0001,
+  "derived": true,
+  "setting": {
+   "ends": "clamped_free",
+   "pieces": 200.0,
+   "load_n": 0.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Eigenvalues and eigenvectors of the second derivative”, §The continuous case, Mixed Neumann-Dirichlet boundary conditions",
+    "url": "https://en.wikipedia.org/wiki/Eigenvalues_and_eigenvectors_of_the_second_derivative",
+    "quote": "The index j represents the jth eigenvalue or eigenvector and runs from 1 to ∞. … Mixed Neumann-Dirichlet boundary conditions λ_j = −(2j − 1)²π²/(4L²) v_j(x) = √(2/L) cos((2j − 1)πx/(2L))"
+   },
+   {
+    "cite": "Wikipedia, “Euler’s critical load”, §Mathematical derivation, General approach",
+    "url": "https://en.wikipedia.org/wiki/Euler%27s_critical_load",
+    "quote": "For a column with axial load only, the lateral load q(x) vanishes and substituting λ² = P/EI, we get: d⁴w/dx⁴ + λ² d²w/dx² = 0 … Pinned end: w = 0 and M = 0 → d²w/dx² = 0 … Free end: M = 0 → d²w/dx² = 0 and V = 0 → d³w/dx³ + λ² dw/dx = 0 … For each combination of these boundary conditions, an eigenvalue problem is obtained."
+   }
+  ]
+ },
+ {
+  "key": "elastica",
+  "unit": "cm",
+  "expected": 22.8827929051,
+  "measured": 22.8827929051,
+  "deviation": 1.55256995662e-16,
+  "tolerance": 1e-09,
+  "derived": true,
+  "setting": {
+   "ends": "clamped_free",
+   "pieces": 20.0,
+   "load_n": 8.148368376913034
+  },
+  "sources": [
+   {
+    "cite": "R. Levien, “The elastica: a mathematical history”, Technical Report UCB/EECS-2008-103 (University of California, Berkeley, 2008), §13.1 Inflectional solutions, eqs. (28), (29), (31)",
+    "url": "https://www2.eecs.berkeley.edu/Pubs/TechRpts/2008/EECS-2008-103.pdf",
+    "quote": "The intrinsic form, curvature as a function of arclength, is fairly simple: dθ/ds = κ = 2√m cn(s, m), Expressing the curve in the form of angle as a function of arclength is also straightforward: sin ½θ = √m sn(s, m) … x(s) = s − 2E(am(s, m), m) y(s) = −2√m cn(s, m)"
+   }
+  ]
+ }
+]

@@ -6,6 +6,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/sinking";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
@@ -70,6 +71,7 @@ export function SinkingPage() {
   return (
     <ExhibitFrame
       exhibit="sinking"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.sinking.at.stand")}</p>

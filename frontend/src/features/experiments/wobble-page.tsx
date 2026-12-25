@@ -9,6 +9,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/wobble";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { IconAction, RestartButton, RunPauseButton } from "./play-controls";
@@ -111,6 +112,7 @@ export function WobblePage() {
   return (
     <ExhibitFrame
       exhibit="wobble"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.wobble.at.dance")}</p>

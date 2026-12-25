@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "quantumdice": {
+      "at": {
+        "sources": "Nace una fila de ceros y unos, bit a bit. Usted elige de dónde sale: de una regla de cálculo en un ordenador, de fotones sueltos en un espejo semitransparente o de las cifras de π.",
+        "machine": "Antes de cada bit, una máquina apuesta por lo que vendrá. Conoce la regla y sabe cuántas semillas hay, nada más. Después de cada bit tacha todas las semillas que no encajan. La semilla secreta la pone usted.",
+        "stand_in": "Dentro de un ordenador no vuela ningún fotón. Los fotones de esta página los imita un segundo generador calculado, con las probabilidades de la teoría cuántica. La página muestra, pues, lo que dice la teoría, y no lo demuestra."
+      },
+      "view_scene": "De dónde salen los bits, las semillas que aún encajan, los últimos bits y las apuestas de la máquina",
+      "view_bets": "Proporción de apuestas ganadas según el número de bits",
+      "view_pairs": "Bits en parejas y lo que queda de cada pareja",
+      "view_times": "Cuánto se tarda en probar todas las semillas",
+      "scene": {
+        "fitting": "Semillas que encajan",
+        "only": "semilla {{seed}}",
+        "none": "ninguna encaja",
+        "fell": "Salió",
+        "bit": "Bit {{n}}",
+        "bet": "Apuesta de la máquina",
+        "caption_computer": "El ordenador calcula cada número a partir del anterior y da 1 si cae en la mitad superior. Relleno: apuesta ganada. A trazos: perdida. La barra se acorta lo mismo cada vez que se reducen a la mitad.",
+        "caption_photon": "Cada fotón atraviesa el espejo (1) o rebota (0). Relleno: apuesta ganada. A trazos: perdida. La barra se acorta lo mismo cada vez que se reducen a la mitad.",
+        "caption_pi": "Las cifras de π en base dos, una tras otra. Relleno: apuesta ganada. A trazos: perdida. La barra se acorta lo mismo cada vez que se reducen a la mitad."
+      },
+      "bets": {
+        "axis": "Bits",
+        "caption": "Proporción de apuestas ganadas desde el primer bit. Adivinar sin más da a la larga un 50 %."
+      },
+      "times": {
+        "bits": "{{n}} bits",
+        "years": "{{years}} años"
+      },
+      "bent": {
+        "title": "El espejo desigual",
+        "hint": "{{n}} fotones en un espejo que no deja pasar exactamente la mitad. El truco de John von Neumann convierte sus bits desiguales en equilibrados.",
+        "caption": "Las primeras 16 parejas. 01 y 10 salen igual de a menudo: queda su primer bit. 00 y 11 se descartan.",
+        "through": "El espejo deja pasar",
+        "raw": "Unos antes",
+        "clean": "Unos después",
+        "kept": "Bits que quedan",
+        "passed": "Prueba de igual cantidad: superada (P desde {{level}})",
+        "failed": "Prueba de igual cantidad: no superada (P menor que {{level}})"
+      },
+      "play": {
+        "title": "Apostar por el siguiente bit",
+        "hint": "Deje que salgan los bits y mire cómo apuesta la máquina. Luego cambie el ordenador por el fotón.",
+        "source": "De dónde salen los bits",
+        "sources": {
+          "computer": "Ordenador",
+          "photon": "Fotón",
+          "pi": "π"
+        },
+        "other_photons": "Otros fotones",
+        "seed": "Su semilla secreta",
+        "seed_hint": "El ordenador empieza a calcular con este número. La misma semilla da siempre la misma fila.",
+        "seed_bits": "Longitud de la semilla",
+        "seed_bits_hint": "Con k bits hay 2ᵏ semillas: 65 536 con 16 bits. La máquina las prueba todas. La marca en 15: tantas claves como dejó un error en Debian.",
+        "bits": "Bits hasta ahora",
+        "one": "Un bit más",
+        "status": {
+          "start": "La máquina empieza con {{seeds}} semillas posibles.",
+          "many": "Tras el bit {{n}} aún encajan {{left}} semillas.",
+          "one": "Tras el bit {{n}} solo encaja la semilla {{seed}}. La máquina apuesta por ella.",
+          "none": "Tras el bit {{n}} no encaja ninguna semilla. A la máquina solo le queda adivinar.",
+          "won": "Desde el bit {{from}} ganó {{won}} de {{counted}} apuestas."
+        }
+      },
+      "figures": {
+        "won": "Apuestas ganadas",
+        "usual": "Bits hasta que queda una semilla, con el ordenador, de media",
+        "ones": "Unos",
+        "frequency": "Valor P: ¿igual cantidad?",
+        "runs": "Valor P: ¿bastantes cambios?",
+        "too_short": "solo desde {{n}} bits",
+        "failed": "no superada, menor que {{level}}",
+        "passed": "superada, desde {{level}}",
+        "from": "se cuenta desde el bit {{n}}"
+      },
+      "model": {
+        "answer": "¿Existe el azar verdadero? Según la lectura habitual de la teoría cuántica, sí. Qué camino toma un fotón suelto en un espejo semitransparente no está decidido antes, según ella, en ninguna parte. Ninguna fila de números puede demostrarlo. El azar corriente de un ordenador, en cambio, está calculado: quien conoce la regla y la semilla conoce cada bit de antemano.",
+        "generator": "La regla de Park y Miller (1988): cada número es el anterior por 16 807, y de ahí el resto al dividir entre m. El bit es 1 si el número cae en la mitad superior. X₀ es la semilla; el primer bit sale de X₂, porque X₁ es siempre pequeño con semillas pequeñas.",
+        "left": "Una semilla equivocada sobrevive a cada bit con una probabilidad de ½, más o menos. Tantas semillas encajan de media tras n bits. Con la semilla 1905 son 273 tras 8 bits, y tras 18 solo la correcta.",
+        "usual": "Tantos bits hacen falta de media hasta que la correcta queda sola: 17,3 con una longitud de 16 bits. Tras 33 bits como mucho, cada una de las 65 536 semillas está encontrada, y la máquina gana todas las apuestas siguientes.",
+        "photon": "En el espejo semitransparente no hay semilla que encontrar. Con los primeros fotones de esta página aún encaja una por casualidad tras el bit 18, y ninguna tras el bit 21. Desde el bit 34 la máquina gana 80 de 167 apuestas, más o menos la mitad. El fotón suelto no se puede predecir; el dibujo de muchos, sí:",
+        "independent": "Lo que dice la teoría cuántica de un espejo que deja pasar justo la mitad: toda fila de n bits es igual de probable. Lo que salió antes no dice nada del siguiente bit. Por eso no ayuda ninguna forma de apostar.",
+        "bell": "La interpretación no está decidida. En la de de Broglie y Bohm todo está fijado, y aun así salen las mismas frecuencias; tampoco allí se puede predecir el fotón, porque su lugar de partida exacto sigue siendo desconocido. Que las partículas lleven sin más sus respuestas ya hechas es algo contra lo que hablan los experimentos con parejas entrelazadas:",
+        "tests": "Si una fila parece aleatoria lo examinan las pruebas. La página calcula dos de las quince pruebas del NIST, un organismo estadounidense. Un valor P menor que 0,01 significa no superada. También le pasa a una fila del todo aleatoria, más o menos una vez de cada cien.",
+        "frequency": "La primera prueba: ¿hay más o menos tantos unos como ceros? P₁ es la probabilidad de que una fila aleatoria salga al menos igual de desigual.",
+        "runs": "La segunda prueba: ¿cambia la fila más o menos tan a menudo como debe? 0101… cambia demasiado, 0000…1111 demasiado poco.",
+        "pi": "Las primeras cien cifras de π superan ambas pruebas, aunque todas están fijadas. Tras doscientas cifras π no supera la primera: solo hay 80 unos. Superar una prueba no demuestra, pues, el azar, y no superarla no lo refuta. Las filas que inventa la gente se delatan más fácilmente:"
+      },
+      "computed": {
+        "machine": "La máquina calcula con todas las semillas a la vez, compara cada bit y conserva las que encajan. Apuesta lo que dice la mayoría; si ya no encaja ninguna, apuesta otra vez por el último bit. Se cuenta desde el bit 34.",
+        "photons": "Los fotones los imita el generador Mulberry32. También él tiene una semilla. La máquina no la encuentra solo porque busca con otra regla.",
+        "pairs": "En el espejo desigual, 01 y 10 son igual de probables mientras los fotones sean independientes. Por eso el primer bit de esas parejas está equilibrado. Con un 70 % quedan de media 42 de cada 100 parejas, y otros tantos bits. Con el mejor espejo, al 50 %, es la mitad de las parejas, un cuarto de los bits.",
+        "left_out": "Fuera del modelo: fotones perdidos, clics sin fotón y la pausa de un detector tras cada clic. Hacen que los bits de los aparatos reales sean desiguales o dependan unos de otros. También los generadores con que los ordenadores protegen secretos son mucho más fuertes que el de aquí."
+      },
+      "sweet": {
+        "trick": "El azar calculado no se delata por su aspecto. Solo hay tantas filas como semillas, y cada bit tacha más o menos la mitad. Por eso el doble de semillas le cuesta a la máquina un solo bit más. Lo que de verdad la frena es el tiempo de probarlas.",
+        "caption": "Todas las semillas probadas una vez, suponiendo mil millones por segundo. La barra es la longitud de la semilla; al lado está el tiempo. Solo vale si el generador no permite ningún atajo.",
+        "debian": "Demasiado pocas semillas las hubo de verdad: un cambio en el programa OpenSSL de Debian Linux dejó solo 32 768 claves privadas distintas, tantas como dan 15 bits. Estaba en la versión de septiembre de 2006."
+      },
+      "symbols": {
+        "X": "número i del generador; X₀ es la semilla",
+        "b": "bit número i, 0 o 1",
+        "m": "número entre el que se divide, 2 147 483 647",
+        "R": "semillas que encajan tras n bits, de media",
+        "k": "longitud de la semilla en bits",
+        "n": "número de bits",
+        "N": "bits hasta que solo encaja la semilla correcta, de media",
+        "P": "probabilidad de justo esta fila",
+        "PF": "valor P de la primera prueba",
+        "PV": "valor P de la segunda prueba",
+        "S": "unos menos ceros",
+        "V": "tramos de bits iguales",
+        "h": "proporción de unos",
+        "erfc": "área bajo las dos colas de la campana (función error complementaria)",
+        "p": "proporción que deja pasar el espejo",
+        "q": "proporción de parejas que dan un bit"
+      }
+    },
+    "checks": {
+      "cases": {
+        "quantumdice": {
+          "minstd": {
+            "title": "El número diez mil",
+            "setting": "Semilla 1, diez mil pasos de la regla.",
+            "reads": "El estándar de C++ exige a este generador el número 1 043 618 065.",
+            "why": "Comprueba paso a paso la regla del ordenador."
+          },
+          "frequency": {
+            "title": "Unos y ceros en π",
+            "setting": "Las primeras 100 cifras binarias de π, como en el ejemplo del NIST.",
+            "reads": "NIST: 42 unos, S = −16, valor P 0,109599.",
+            "why": "Comprueba la primera prueba con el ejemplo resuelto del organismo que la describe."
+          },
+          "runs": {
+            "title": "Cambios en las cifras de π",
+            "setting": "Las mismas 100 cifras binarias de π.",
+            "reads": "NIST: 52 tramos, valor P 0,500798.",
+            "why": "Comprueba la segunda prueba con el ejemplo resuelto del organismo."
+          },
+          "alone": {
+            "title": "Cuándo se encuentra la semilla",
+            "setting": "Semillas de 12 bits; de las 4096, una de cada dieciséis como secreto.",
+            "reads": "La suma da 13,33 bits de media.",
+            "why": "Comprueba que cada bit tacha más o menos la mitad de las semillas.",
+            "step": "Cada una de las 4095 semillas equivocadas sobrevive a un bit con probabilidad ½. Así, tras n bits no queda ninguna con probabilidad (1 − 2⁻ⁿ) elevado a 4095. Las probabilidades contrarias para n = 0, 1, 2 … sumadas dan el número medio de bits."
+          },
+          "kept": {
+            "title": "Lo que deja el truco",
+            "setting": "Un espejo que deja pasar el 70 %, cien veces 1000 parejas.",
+            "reads": "Wikipedia: se descarta la proporción p² + (1 − p)² de las parejas, aquí 0,58. Queda 0,42.",
+            "why": "Comprueba el rendimiento del truco de John von Neumann."
+          },
+          "half": {
+            "title": "Apuestas por el fotón",
+            "setting": "Espejo semitransparente, cien filas de 200 fotones.",
+            "reads": "Se gana la mitad de las apuestas.",
+            "why": "Comprueba que tachar semillas no sirve de nada con el fotón.",
+            "step": "Cada fotón elige con probabilidad ½, sin depender de nada anterior. Una apuesta por el 1 gana, pues, con ½, y una por el 0 también, se apueste cuanto se apueste por cada uno."
+          }
+        }
+      },
+      "symbols": {
+        "quantumdice_X": "número i del generador; X₀ es la semilla",
+        "quantumdice_P1": "valor P de la primera prueba",
+        "quantumdice_P2": "valor P de la segunda prueba",
+        "quantumdice_n": "número de bits",
+        "quantumdice_S": "unos menos ceros",
+        "quantumdice_erfc": "área bajo las dos colas de la campana (función error complementaria)",
+        "quantumdice_V": "tramos de bits iguales",
+        "quantumdice_h": "proporción de unos",
+        "quantumdice_N": "bits hasta que solo encaja la semilla correcta, de media",
+        "quantumdice_p": "proporción que deja pasar el espejo",
+        "quantumdice_q": "proporción de parejas que dan un bit",
+        "quantumdice_w": "proporción de apuestas ganadas",
+        "quantumdice_g": "proporción de apuestas por el 1"
+      }
+    }
+  }
+}

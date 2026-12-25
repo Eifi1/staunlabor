@@ -1,0 +1,204 @@
+{
+  "experiments": {
+    "turing": {
+      "at": {
+        "tape": "A paper tape runs through a small machine. It is divided into squares, and each says 0 or 1. The machine only ever sees one square. It can write over it, and then move one square to the left or right.",
+        "cards": "What it does is written on cards. A card has two lines, one for the 0 and one for the 1. Each line says three things: what to write, which way to go, and which card comes next. Two cards, so four rules, already make a machine.",
+        "real": "Alan Turing thought it up in 1936 to settle what computing means at all. As far as anyone knows, such a machine with enough cards, tape and time can compute whatever a computer can. A real computer is just much faster and handier, and its memory is finite."
+      },
+      "view_tape": "A tape of squares saying 0 and 1, the head over one square, under it the card in the machine",
+      "view_way": "The tape step after step, one row under the other, the ones strong, the head in another colour",
+      "view_map": "Map of all 20,736 machines of two cards, coloured by how many steps they take",
+      "view_laps": "Fifteen columns, taller and taller: the ones at the start of each lap, under them the remainder after dividing by 3",
+      "tape": {
+        "halt": "Halt",
+        "square": "Square {{at}}: {{symbol}}"
+      },
+      "play": {
+        "title": "Cards, tape and head",
+        "hint": "Let the machine run, or go step by step. Before the start, a click on a square turns 0 into 1 and back.",
+        "step": "One step on",
+        "caption": "The head reads the framed square. The card under it says what it writes, which way it moves and which card follows; the line in force is lit.",
+        "way_caption": "The whole way so far: the tape row after row, time running down. The ones are strong, the head has another colour.",
+        "status": {
+          "start": "Ready: card A reads {{symbol}}.",
+          "running": "Step {{step}}: card {{card}} reads {{symbol}}.",
+          "stopped": "Stopped. Steps: {{step}}, ones on the tape: {{ones}}.",
+          "off": "Step {{step}}: this page’s tape ends here. That does not say whether the machine would ever stop."
+        },
+        "machine": "Machine",
+        "machines": {
+          "two": "Record with 2 cards",
+          "three": "Record with 3 cards",
+          "four": "Record with 4 cards",
+          "five": "Record with 5 cards",
+          "next": "Counting one on",
+          "sum": "Adding up",
+          "copy": "Copying",
+          "trail": "Endless trail",
+          "antihydra": "Antihydra",
+          "own": "Your own machine"
+        },
+        "about": {
+          "two": "Four rules and an empty tape. No machine of two cards runs longer, unless it never stops.",
+          "three": "21 steps are the most with three cards. Five ones are left; others reach six but finish sooner.",
+          "four": "107 steps and 13 ones: no machine of four cards that stops does more.",
+          "five": "Ten rules. This machine needs the highest speed.",
+          "next": "A single card. The tape says 1011, which is 11 in binary. At the end it says 1100, which is 12.",
+          "sum": "Two strokes, a gap, three strokes. At the end five stand side by side.",
+          "copy": "Three strokes. The machine writes them out again on the right, with a gap in between.",
+          "trail": "Just one card, and on an empty tape its second line never comes into play.",
+          "antihydra": "Six cards. Nobody knows whether this machine ever stops.",
+          "own": "Your own machine. Will it ever stop?"
+        },
+        "rate": "Steps per second",
+        "rate_most": "10 million",
+        "ask": "Does it ever stop?",
+        "steps": "Steps",
+        "ones": "Ones",
+        "squares": "Squares",
+        "squares_note": "that the head has read"
+      },
+      "verdict": {
+        "stops": "Yes. Steps until it stops: {{steps}}.",
+        "no_stop": "No, never. No card it can get to says H.",
+        "round": "No, never. After step {{from}} everything comes back exactly as it was, every {{period}} steps.",
+        "right": "No, never. After step {{from}} its way repeats, further to the right each time. Steps: {{period}}, squares: {{shift}}.",
+        "left": "No, never. After step {{from}} its way repeats, further to the left each time. Steps: {{period}}, squares: {{shift}}.",
+        "unknown": "The page cannot say. In {{look}} steps the machine did not stop, and its way did not repeat."
+      },
+      "cards": {
+        "title": "The cards",
+        "how": "Before the colon, what the head reads; after it, what it writes, which way it moves and which card follows. H means halt.",
+        "rule": "Card {{card}}, reading {{symbol}}: {{rule}}",
+        "change": "Change the rule: card {{card}}, reading {{symbol}}",
+        "write": "Writes",
+        "move": "Moves",
+        "left": "← left",
+        "right": "right →",
+        "next": "Next card",
+        "count": "Number of cards"
+      },
+      "map": {
+        "title": "All machines of two cards",
+        "hint": "Each dot is one of 20,736 machines, started on an empty tape. Click one, or choose by the number of steps.",
+        "caption": "Across, the 144 possibilities for card A; down, those for card B. The stronger the colour, the longer the machine runs. Empty means that it never stops.",
+        "kinds": "Steps until it stops: number of machines",
+        "never": "never",
+        "stops": "This one stops. Steps: {{steps}}.",
+        "runs_on": "This one never stops.",
+        "take": "Put it in above"
+      },
+      "records": {
+        "cards": "Cards",
+        "machines": "Machines",
+        "steps": "Steps",
+        "ones": "Ones",
+        "caption": "The proved records from an empty tape. The most steps and the most ones are not always the same machine’s."
+      },
+      "model": {
+        "intro": "Each line of a card settles three things: 0 or 1, left or right, and one of the n cards or H for halt. That gives the number of machines there are:",
+        "count": "Each of the 2n rules has 2 · 2 · (n + 1) possibilities, and all rules can be combined freely.",
+        "count_numbers": "That makes 64 machines with one card, 20,736 with two and over 63 trillion with five. If the rules that lead to a halt are counted only once, since the rest of them no longer matters, there are still 16,679,880,978,201 with five cards.",
+        "longest": "Among all machines of n cards that ever stop on an empty tape, one runs the longest. S(n) is the number of its steps. A machine that runs longer never stops.",
+        "records": "For two cards this page works it out itself: 9784 machines stop, none after more than six steps, and for the other 10,952 it is proved that they never do. For four cards the proof came in 1983, for five only in 2024. An open group on the internet, bbchallenge, went through 181,385,789 machines for it and had its proof checked by a program. Nobody knows S(6). A tower of 65,536 twos, each the exponent of the one before, is still small beside it.",
+        "repeats": "A machine certainly never stops if its way comes back: the same card, and the same symbols on all squares the head has seen in between, perhaps moved along by d squares. If the tape beyond is empty both times, the same happens over and over.",
+        "repeats_numbers": "The “endless trail” repeats after a single step, one square further to the right. Other machines never stop and yet never repeat exactly. They need other proofs.",
+        "laps_intro": "How do ten rules last for 47 million steps? The head goes to and fro over a block that grows as it does. When card A arrives on the empty square to its left, a new lap begins:",
+        "laps": "Divide the number of ones by 3. If 0 or 1 is left over, the block grows longer by about two thirds. If 2 is left over, the machine stops.",
+        "laps_caption": "The laps of the record machine with five cards. Above the columns the number of ones (logarithmic scale), below them the remainder after dividing by 3.",
+        "laps_numbers": "Fourteen times it goes on, then there are 12,284 ones, and 2 is left over. The lap before that alone takes 30,196,527 steps. Together it is 47,176,870, and 4098 ones stay on the tape. Heiner Marxen and Jürgen Buntrock found this machine in 1989.",
+        "hydra": "“Antihydra” with six cards works in a similar way. Here a number is multiplied by 3/2 and rounded down again and again, starting at 8. The machine stops exactly if at some point more than twice as many of them were odd as even.",
+        "hydra_numbers": "Of the first 1000 of these numbers 501 are odd and 499 even. Presumably it stays about like that, and the machine never stops. Nobody has been able to prove it yet (as of March 2026).",
+        "history": "Turing proved in 1936 that no machine can say of every other whether it goes on giving digits for ever. He did not write about stopping; it was Martin Davis who put the question as the “halting problem” in the 1950s. Tibor Radó made a game of it in 1962, the “busy beaver”: who gets the most ones onto the tape with n cards before the machine stops? The word card is his too. Others speak of states."
+      },
+      "computed": {
+        "system": "Only three things ever change: the card in the machine, the place of the head and the writing on the tape. A step looks up the card and changes all three:",
+        "step": "δ stands for the cards: to each card and each symbol read belongs what is written, which way it goes and which card follows. These are all whole numbers; nothing is rounded.",
+        "fast": "At the highest speed the page takes up to ten million steps a second, really one after the other. The record machine with five cards gets to its end that way in about five seconds on a fast device. The picture keeps 200 rows at the most and leaves out every other one when there are more. The tape reaches 16,384 squares to either side. For “Does it ever stop?” the page looks at 2000 steps.",
+        "left_out": "Left out: Turing’s own machines with more symbols; his universal machine, which imitates any other whose cards are written on its tape; the proofs for the difficult machines with five cards; and everything else a real computer needs."
+      },
+      "sweet": {
+        "suppose": "Suppose there were an examiner, a machine that says of every machine, correctly, whether it stops. The other’s cards are written on its tape, and after a finite time it answers.",
+        "contrary": "Then a contrary machine can be built from it. It too is given cards on its tape. It asks the examiner whether the machine with these cards stops when it reads its own cards, and then does the opposite. What happens if the contrary machine is given its own cards?",
+        "stops": {
+          "says": "The examiner says: “It stops.”",
+          "does": "The contrary machine runs on for ever."
+        },
+        "runs": {
+          "says": "The examiner says: “It never stops.”",
+          "does": "The contrary machine stops."
+        },
+        "wrong": "Wrong answer",
+        "caption": "The contrary machine reads its own cards. Whatever the examiner says, it is not true.",
+        "so": "Both answers are wrong, so there can be no examiner. Slow computers are not to blame: no program can say of every program whether it will ever stop.",
+        "still": "For single machines it can still be done. If the tape starts empty, this page knows for all those with two cards, and for all those with five it has been known since 2024. There is just no method that always helps, and with six cards the answer is already open for some."
+      },
+      "symbols": {
+        "N": "number of machines with n cards",
+        "n": "number of cards",
+        "S": "steps of the machine that runs the longest and still stops",
+        "sM": "steps of the machine M until it stops",
+        "E": "all machines with n cards that stop on an empty tape",
+        "q": "card in the machine after t steps",
+        "x": "square on which the head stands after t steps",
+        "b": "symbol on square x after t steps, 0 or 1",
+        "pd": "after this many steps everything comes back, moved along by this many squares (0 as well)",
+        "C": "card A reads the empty square to the left of a block of m ones; the rest of the tape is empty",
+        "k": "whole number, 0, 1, 2 …",
+        "H": "halt",
+        "m": "the number before the calculation; m₀ is the first",
+        "floor": "rounded down to a whole number",
+        "delta": "the cards as a table",
+        "wd": "symbol written, and direction: −1 left, 1 right"
+      }
+    },
+    "checks": {
+      "cases": {
+        "turing": {
+          "two": {
+            "title": "Two cards: 6 steps at the most",
+            "setting": "Record with 2 cards.",
+            "reads": "Of the machines with two cards that stop on an empty tape, none runs longer than 6 steps (bbchallenge, after Radó 1962).",
+            "why": "Checks the map of all machines: the page runs all 20,736 and takes the longest that stops."
+          },
+          "three": {
+            "title": "Three cards: 21 steps",
+            "setting": "Record with 3 cards.",
+            "reads": "Lin and Radó proved in 1965 that 21 steps are the most with three cards.",
+            "why": "Checks a short run, step by step until it stops."
+          },
+          "four": {
+            "title": "Four cards: 107 steps",
+            "setting": "Record with 4 cards.",
+            "reads": "Allen Brady proved in 1983 that with four cards it is 107 steps at the most.",
+            "why": "Checks a longer run, in which the head turns back often."
+          },
+          "five": {
+            "title": "Five cards: 47,176,870 steps",
+            "setting": "Record with 5 cards.",
+            "reads": "The group bbchallenge proved in 2024 that no machine with five cards that stops takes more than 47,176,870 steps.",
+            "why": "Checks the laps from the background: added up they must give the record. On the page the machine really runs, step by step."
+          },
+          "copy": {
+            "title": "Copying two strokes",
+            "setting": "Copying, with two strokes on the tape.",
+            "reads": "Wikipedia lists the run: 16 rows from the start to the halt. Between them lie 15 steps.",
+            "why": "Checks a machine that does something useful, starting from a tape with ones on it."
+          },
+          "count": {
+            "title": "16.7 trillion machines",
+            "setting": "Five cards.",
+            "reads": "If each rule that leads to a halt is counted only once, there are 16,679,880,978,201 machines with five cards (bbchallenge).",
+            "why": "Checks the formula for the number of machines in the second way of counting."
+          }
+        }
+      },
+      "symbols": {
+        "turing_S": "steps of the longest-running machine with n cards that stops",
+        "turing_sM": "steps of the machine M until it stops",
+        "turing_n": "number of cards"
+      }
+    }
+  }
+}

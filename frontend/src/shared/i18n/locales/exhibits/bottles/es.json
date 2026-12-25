@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "bottles": {
+      "view_organ": "Ocho botellas una junto a otra, cada una con su agua, y su nota debajo",
+      "view_chart": "La nota según el llenado: la de la página, la fórmula de Helmholtz y el cuello como tubo",
+      "view_trick": "Masa y muelle en la botella vacía y en la botella llena en tres cuartos",
+      "at": {
+        "row": "Ocho botellas iguales están en fila, cada una con algo de agua. Si se sopla de través sobre la boca, la botella da un tono grave y redondo.",
+        "water": "Cuanta más agua tiene una botella, más agudo suena. Con las alturas justas, las ocho botellas tocan una escala, y se puede soplar una melodía en ellas.",
+        "question": "¿Cuánta agua necesita la octava botella para sonar una octava por encima de la vacía? ¿Medio llena? ¿Más?"
+      },
+      "play": {
+        "title": "Llenar, soplar, tocar",
+        "hint": "Toque una botella para soplar en ella; el control «Agua» llena la elegida. «Afinar» llena las ocho según la escala sobre la vacía, y la reproducción sopla la melodía elegida.",
+        "tune": "Afinar",
+        "blow": "Soplar la botella {{n}}",
+        "bottle": "Botella",
+        "bottles": {
+          "wine": "Vino",
+          "tea": "Té",
+          "soda": "2 litros"
+        },
+        "melody": "Melodía",
+        "melodies": {
+          "scale": "Escala",
+          "twinkle": "Estrellita",
+          "joy": "Alegría"
+        },
+        "water": "Agua en la botella {{n}}",
+        "water_hint": "Hasta dónde llena el agua el cuerpo, del fondo al cuello. La marca: 75 %, donde la fórmula pone la octava.",
+        "status": "Botella {{n}}: llena al {{share}} %, {{hz}} Hz, {{note}} {{cents}} cents, {{over}} cents sobre la vacía.",
+        "caption": "Las ocho botellas a escala, el cuerpo un cilindro hasta el cuello, el hombro solo dibujado; el agua en color, la botella elegida con el contorno en color. Debajo de cada una, su nota y cuán llena está.",
+        "tone_tile": "Nota",
+        "formula_tile": "Según la fórmula",
+        "excess_tile": "Fórmula alta en",
+        "water_tile": "Agua",
+        "octave_tile": "Octava a",
+        "formula_octave_tile": "Según la fórmula a",
+        "fails_tile": "Fórmula 5 % alta desde",
+        "neck_tile": "Cuello como tubo",
+        "effective_tile": "Longitud efectiva del cuello",
+        "sound_tile": "Velocidad del sonido",
+        "volume": "Aire en el cuerpo, vacía",
+        "volume_hint": "El volumen hasta el cuello. Las marcas: la botella de té 0,435 L, la de vino 0,75 L, la de 2 litros.",
+        "neck_l": "Longitud del cuello",
+        "neck_l_hint": "Del cuerpo a la boca. Las marcas: la botella de 2 litros 3,05 cm, la de té 7 cm, la de vino 9 cm.",
+        "neck_d": "Anchura del cuello",
+        "neck_d_hint": "El diámetro interior. Las marcas: la botella de vino 1,85 cm, la de 2 litros 2,22 cm, la de té 2,9 cm.",
+        "air": "Aire",
+        "air_hint": "La temperatura del aire en la botella: el aire más caliente lleva el sonido más rápido, y todas las notas suben; las alturas de la escala se mantienen. La marca: 20 °C.",
+        "sound_hint": "Un tono senoidal en la nota de la botella que suena, mientras suena."
+      },
+      "chart": {
+        "caption": "La nota según el llenado, en escala logarítmica: la de la página (continua), la fórmula de Helmholtz (a trazos), que se va al infinito cuando la botella está llena hasta el cuello, y el cuello solo como tubo cerrado por el agua (punteada). La línea vertical: desde ahí la fórmula queda 5 % alta. Los puntos: las ocho botellas, la elegida como anillo.",
+        "axis_share": "% llena",
+        "axis_hz": "Hz",
+        "neck_line": "cuello como tubo",
+        "fails_line": "fórmula +5 %",
+        "formula_line": "fórmula",
+        "tone_line": "página"
+      },
+      "trick": {
+        "caption": "La botella vacía y la misma llena en tres cuartos, a escala: el aire del cuello es la masa, el aire del cuerpo el muelle. Cuatro veces más corto, el muelle es cuatro veces más rígido, y la nota según la fórmula el doble de alta.",
+        "empty": "vacía: {{hz}} Hz",
+        "quarter": "¾ llena: {{hz}} Hz",
+        "mass": "masa en el cuello, muelle en el cuerpo"
+      },
+      "model": {
+        "intro": "Al soplar sobre la boca, el chorro de aire arrastra el aire del cuello, que oscila de un lado a otro. Comprime y estira el aire del cuerpo, que lo empuja de vuelta. El agua le quita sitio al aire del cuerpo.",
+        "formula": "La fórmula de Helmholtz (Wikipedia, «Helmholtz resonance»): A es la sección del cuello, V el aire del cuerpo, L′ la longitud del cuello junto con el aire que oscila con él en sus dos extremos. Para un cuello cuyo extremo exterior está libre, eso es L + 1,5·r (Monteiro et al. 2018; Irvine 2004).",
+        "spring": "Por qué: el aire del cuello es una masa m, el aire del cuerpo un muelle K, más rígido cuanto menos aire queda. Masa y muelle oscilan con √(K/m); la densidad ρ se cancela.",
+        "speed": "La velocidad del sonido en aire seco (Wikipedia, «Speed of sound»): 343,2 m/s a 20 °C.",
+        "formula_numbers": "La botella de vino de la página: 750 cm³ en un cuerpo de 7 cm de ancho y 19,5 cm de alto, el cuello de 18,5 mm de ancho y 9 cm de largo, 10,4 cm con sus extremos. Vacía, la fórmula da 101,5 Hz.",
+        "scale": "La nota va como 1/√V: un cuarto del aire da la nota doble, la octava. Para s semitonos del temperamento igual, cada uno en la razón 2^(1/12) (Wikipedia, «Equal temperament»), el aire debe bajar a 2^(−s/6); w_s es la parte del cuerpo que entonces llena el agua, la misma para toda botella.",
+        "scale_numbers": "La escala mayor sobre la botella vacía según la fórmula: llena al 0; 20,6; 37,0; 43,9; 55,5; 64,6; 71,9 y 75,0 %. Llena en tres cuartos es la octava.",
+        "neck_intro": "Pero la fórmula solo vale mientras la longitud de onda sea mucho mayor que la botella (Rayleigh, «The Theory of Sound» §303; Monteiro et al.). Cuanto más aguda la nota, más corta la onda, y el cuello pronto deja de ser corto frente a ella: su aire ya no es solo una masa, también corre una onda en él.",
+        "neck": "La nota de la página: el cuello como tubo de longitud L′, abierto arriba, cerrado abajo por el aire del cuerpo como muelle (derivado). Mientras x es pequeño, es la fórmula; la nota queda debajo por el factor 1/√(1 + A·L′/(3V)).",
+        "full": "Llena hasta el cuello, la fórmula ya no tiene nota, crece sin límite. El cuello solo suena entonces como un tubo cerrado abajo por el agua: un cuarto de onda, c/(4L′).",
+        "neck_numbers": "Vacía, la botella de vino suena a 100,8 Hz, un sol2 y 49 cents; la fórmula queda 0,6 % por encima. En tres cuartos, donde la fórmula promete la octava, suena 198,0 Hz, 32 cents baja: la octava pide 75,9 % de agua, 570 mL en vez de 562,5 mL. Desde 87,7 %, la fórmula queda 5 % alta, y el cuello mide entonces un doceavo de la longitud de onda (x = 0,52); al 95 %, 12 % alta. Llena hasta el cuello: 826 Hz."
+      },
+      "computed": {
+        "system": "El aire del cuello es un tapón de masa ρAL′. Empujado ξ hacia dentro, comprime el aire del cuerpo en A·ξ, y la presión lo devuelve: una oscilación de segundo orden sin amortiguamiento.",
+        "motion": "Masa por aceleración igual a la fuerza del muelle: la solución es una oscilación coseno pura a la frecuencia de Helmholtz.",
+        "solved": "Sin bucle de tiempo: la nota de Helmholtz es una fórmula cerrada, la nota de la página la raíz de x·tan x = A·L′/V entre 0 y π/2, hallada por bisección hasta el último bit. La altura del agua para una nota la busca la página igual, por bisección sobre la parte del cuerpo; así para las ocho botellas de la escala.",
+        "left_out": "Se deja fuera: la onda propia del cuerpo, cuyo aire es un solo muelle (una botella alta suena algo más grave); el hombro, pues el cuerpo es un cilindro hasta el cuello; cómo cambian las correcciones de extremo cuando el agua se acerca al cuello; el soplo, cuyo labio y chorro alargan la boca y que está más caliente que la sala; el vidrio, las pérdidas, los armónicos."
+      },
+      "sweet": {
+        "trick": "El muelle es el aire del cuerpo. Si el agua llena tres cuartos, queda un cuarto del aire; cada empuje del tapón lo comprime cuatro veces más, el muelle es cuatro veces más rígido. La masa del cuello sigue igual, y √4 = 2: la nota se duplica, una octava.",
+        "numbers": "Según la fórmula, toda botella pide por eso tres cuartos de agua para la octava, la de vino 562,5 mL. Como en el propio cuello corre una onda, necesita algo más: 75,9 %. La botella de té, con su cuello ancho y largo, 78,6 %; la de 2 litros, con su cuello corto, 75,2 %."
+      },
+      "symbols": {
+        "fH": "nota según la fórmula de Helmholtz",
+        "c": "velocidad del sonido en el aire",
+        "A": "sección del cuello",
+        "V": "aire en el cuerpo",
+        "Leff": "longitud efectiva del cuello, con sus dos extremos",
+        "L": "longitud del cuello",
+        "r": "radio del cuello",
+        "m": "masa del aire del cuello",
+        "rho": "densidad del aire",
+        "K": "constante elástica del aire del cuerpo",
+        "theta": "temperatura del aire",
+        "s": "semitonos sobre la botella vacía",
+        "fs": "nota de la botella vacía y s semitonos por encima",
+        "Vs": "aire en la botella vacía y para s semitonos",
+        "ws": "parte del cuerpo que llena el agua",
+        "x": "2π·f·L′/c, el cuello en radianes de la onda",
+        "f": "nota de la página",
+        "full": "sin aire en el cuerpo",
+        "xi": "cuánto entra el tapón en la botella",
+        "t": "tiempo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bottles": {
+          "inta": {
+            "title": "El resonador de Ra Inta según Wolfe: 89,82 Hz",
+            "setting": "Un cuerpo de 2,92 L, tan ancho como la esfera, 17,7 cm, el cuello de 8 cm de largo y 3,25 cm de ancho (8,3 cm²), a 20 °C.",
+            "reads": "Ra Inta tomó un resonador de Helmholtz esférico de 0,00292 m³ con un cuello cilíndrico de 0,080 m de largo y 0,00083 m² de sección. El cuello se alarga con una corrección de extremo con brida y otra sin ella, hasta una longitud efectiva de 0,105 m; con una velocidad del sonido de 343 m/s, la expresión da 90 Hz. La frecuencia de resonancia es f_H = (v/2π)·√(A/(V₀·L_eq)). La longitud del cuello está en el denominador porque la inercia del aire del cuello es proporcional a ella; el volumen, porque la constante elástica del aire de la cavidad es inversamente proporcional a él. Para un extremo exterior sin brida, L′ = L + 1,5·a.",
+            "why": "Comprueba la fórmula de la página en un ejemplo con todos los números. A mano: 343/(2π)·√(0,00083/(0,00292·0,105)) = 89,82 Hz. La página toma sus propios extremos, 1,5 radios, es decir 104,4 mm, y 343,2 m/s, y obtiene 90,14 Hz, 0,4 % más; se permite 1 %, lo que su longitud efectiva y su velocidad del sonido redondeada se apartan de las de la página."
+          },
+          "tea": {
+            "title": "La botella de té de Monteiro et al.: 223,4 Hz",
+            "setting": "Su botella vacía: 435 cm³ hasta el cuello, el cuello de 29 mm de ancho y 70 mm de largo, a 22,3 °C.",
+            "reads": "La botella se llena de agua hasta el cuello (7,0 cm bajo la boca), y la balanza marca 435 g: el volumen de la cavidad es V = 435 cm³. Su cuello: d = 29,0 mm, L = 70 mm. L′ es la longitud equivalente del cuello con la corrección de extremo; para un extremo exterior sin brida, L′ = L + 1,5·a. Las expresiones valen mientras las dimensiones sean menores que la longitud de onda (L ≪ λ, a ≪ λ, h ≪ λ). En su experimento la velocidad del sonido obtenida es c = 345(5) m/s, con una incertidumbre menor del 2 %; a 22,3 °C concuerda bien con el valor de referencia, 344 m/s. Para aire seco, c ≈ 331,32 m/s·√(1 + θ/273,15).",
+            "why": "Comprueba la fórmula y la velocidad del sonido de la página frente a una medición. A mano: 345/(2π)·√(6,61 cm²/(435 cm³·91,75 mm)) = 223,4 Hz; la página usa 344,6 m/s a 22,3 °C y obtiene 223,1 Hz, 0,13 % menos. Se permite lo que la medición deja abierto: ±5 m/s, 1,45 %."
+          },
+          "sprite": {
+            "title": "La botella de 2 litros de Irvine, soplada: 106 Hz",
+            "setting": "2 L hasta el cuello, el cuello de 0,875 pulgadas (22,2 mm) de ancho y 1,2 pulgadas (30,5 mm) de largo, a 20 °C.",
+            "reads": "Le = L + 1,5·r. Cada boca tenía un diámetro interior de 0,875 pulgadas, un área de 0,60 pulgadas². En cada caso la frecuencia medida fue algo menor que la calculada. Sprite, 2 litros: calculada 110 Hz, medida 106 Hz, 3,8 %; Arrowhead, 0,5 litros: 236 y 209 Hz, 12,9 %. La frecuencia de resonancia es f_H = (v/2π)·√(A/(V₀·L_eq)).",
+            "why": "Comprueba la nota de la página frente a una botella soplada. La página da 110,6 Hz, 4,4 % sobre los 106 Hz medidos. Se permite lo que las cuatro botellas de Irvine quedaron bajo su propia fórmula, 12,9 %: sus volúmenes son los contenidos de las etiquetas, no el aire hasta el cuello."
+          },
+          "octave": {
+            "title": "Un cuarto del aire, una octava: 2",
+            "setting": "La botella de vino, la octava llena en tres cuartos, frente a la vacía.",
+            "reads": "La frecuencia de resonancia es f_H = (v/2π)·√(A/(V₀·L_eq)). El volumen de la cavidad está en el denominador porque la constante elástica del aire de la cavidad es inversamente proporcional a él. La escala cromática de doce notas tiene como semitono la razón de la raíz duodécima de 2 (¹²√2 ≈ 1,05946).",
+            "why": "Comprueba que según la fórmula un cuarto del aire da la octava. A mano: √(V/(V/4)) = √4 = 2, y doce semitonos son (¹²√2)¹² = 2.",
+            "step": "Ninguna fuente lo dice para una botella con agua. La fórmula va como 1/√V; el agua solo reduce el aire del cuerpo, el cuello y la velocidad del sonido se mantienen, así que V/4 da la nota doble."
+          },
+          "end": {
+            "title": "Las correcciones de extremo: 1,4333 radios",
+            "setting": "La botella de vino, su cuello de 18,5 mm de ancho.",
+            "reads": "Monteiro et al. e Irvine toman L′ = L + 1,5·r para un cuello con el extremo exterior sin brida. Levine y Schwinger calcularon la corrección de extremo de un tubo cilíndrico ideal: 0,6133·r. Rayleigh: α es la corrección de un extremo; para un tubo infinitamente largo, α no puede llegar a 0,82422 R, y el valor real probablemente no está lejos de 0,82 R. Wolfe: a la longitud geométrica del cuello se suman típicamente (y muy aproximadamente) 0,6 radios en el extremo exterior y un radio en el interior.",
+            "why": "Comprueba las correcciones de extremo de la página, 1,5 radios, frente a la suma de los dos cálculos: 0,6133 fuera sin brida y 0,82 dentro, donde el cuello desemboca en el cuerpo como en una pared, son 1,4333 radios; la página queda 4,7 % por encima. Se permite lo que los 1,6 radios «muy aproximados» de Wolfe quedan por encima, 11,6 %."
+          },
+          "series": {
+            "title": "El cuello como tubo, en tres cuartos: 198,09 Hz",
+            "setting": "La botella de vino, la octava llena en tres cuartos.",
+            "reads": "La masa inerte del aire del cuello es m = ρ₀·L·S₀, la constante elástica K = ρ₀·S₀²·c²/V₀, y ω₀ = √(K/m) = c·√(S₀/(V₀·L)). Un tubo cerrado por un extremo tiene resonancias en f = n·v/(4L), n impar. Rayleigh: las suposiciones no son estrictamente correctas para resonadores reales, pero sí bastante cercanas; solo se vuelven rigurosas en el límite en que la longitud de onda es infinitamente grande frente a las dimensiones del recipiente. Para aire seco, c ≈ 331,32 m/s·√(1 + θ/273,15).",
+            "why": "Comprueba la raíz de x·tan x = q, que la página halla por bisección, frente a su serie. A mano: q = A·L′/V = 0,149; la fórmula da 202,94 Hz, divididos entre √(1 + q/3) = 1,0245 son 198,09 Hz; la página halla 198,03 Hz. Se permite 10⁻³: los siguientes términos de la serie, desde q²/90 de la nota, suman 2,9·10⁻⁴.",
+            "step": "Ninguna fuente da la nota de una botella cuyo cuello no es corto frente a la onda. El aire del cuello como tubo de longitud L′, abierto arriba y cerrado abajo por el muelle K = ρc²A²/V, tiene su nota más grave donde x·tan x = A·L′/V con x = 2πfL′/c; la serie x·tan x = x² + x⁴/3 + … da x² ≈ q/(1 + q/3), y para x pequeño la fórmula de Helmholtz."
+          }
+        }
+      },
+      "symbols": {
+        "bottles_fH": "nota según la fórmula de Helmholtz",
+        "bottles_v": "velocidad del sonido",
+        "bottles_c": "velocidad del sonido",
+        "bottles_A": "sección del cuello",
+        "bottles_V": "aire en el cuerpo",
+        "bottles_Leq": "longitud efectiva del cuello, con las correcciones de extremo",
+        "bottles_L": "longitud del cuello",
+        "bottles_a": "radio del cuello",
+        "bottles_x": "x = 2πfL′/c",
+        "bottles_f": "nota de la página",
+        "bottles_fm": "nota medida",
+        "bottles_end": "las dos correcciones de extremo juntas",
+        "bottles_ends": "corrección de extremo fuera y dentro",
+        "bottles_q": "q = A·L′/V"
+      }
+    }
+  }
+}

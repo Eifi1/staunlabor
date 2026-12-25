@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "quicksand": {
+      "at": {
+        "beach": "Una playa con marea baja. La arena parece firme, pero desde abajo el agua empuja entre los granos. Si empuja con bastante fuerza, el suelo ya no sostiene: son arenas movedizas, y quien está encima se hunde.",
+        "page": "Aquí hay una figura encima. Usted ajusta con qué fuerza empuja el agua, cuánta arena contiene y cuánto carga la figura. ¿Hasta dónde se hunde?",
+        "danger": "Esto es un modelo, no una guía. Aun así, las arenas movedizas son peligrosas: uno queda atrapado en ellas, y junto al mar la marea vuelve."
+      },
+      "view_beach": "La playa en corte: granos en el agua, flechas para el empuje desde abajo, una figura con los brazos extendidos y una escala de cuánto se ha hundido; a la izquierda, su peso y la fuerza que la sostiene, en forma de flechas",
+      "view_forces": "Dos fuerzas según la profundidad de las plantas de los pies: el empuje en las arenas movedizas sube deprisa y alcanza el peso a medio camino; el empuje en el agua, solo en la coronilla",
+      "scene": {
+        "weight": "Peso",
+        "lift": "Empuje",
+        "ground": "Suelo",
+        "quick": "arenas movedizas",
+        "firm": "arena firme",
+        "water": "agua",
+        "thin": "muy poca arena"
+      },
+      "chart": {
+        "sand": "en arenas movedizas",
+        "water": "en agua pura",
+        "depth": "profundidad de los pies",
+        "force": "fuerza (N)",
+        "caption": "El hombre sin carga: donde se cruzan el empuje y el peso, deja de hundirse."
+      },
+      "play": {
+        "title": "Deje que la figura se hunda",
+        "hint": "Con la flecha en círculo el hundimiento empieza de nuevo. Si el agua empuja con poca fuerza, el suelo sostiene y la figura queda arriba.",
+        "caption": "La figura y la profundidad están a escala; los granos y la carga, no. El ritmo del hundimiento está elegido, no calculado.",
+        "who": "¿Quién está ahí?",
+        "people": {
+          "man": "Hombre",
+          "woman": "Mujer"
+        },
+        "firm": "Arena firme",
+        "quick": "Arenas movedizas",
+        "water": "Solo agua",
+        "gradient": "Presión del agua desde abajo",
+        "gradient_hint": "Cuántos centímetros de columna de agua baja la presión por cada centímetro hacia arriba, más allá del agua en reposo. 0 significa que el agua está quieta.",
+        "load": "Carga de la figura",
+        "load_hint": "Por ejemplo, una mochila. Aquí va sobre la cabeza, para que quede por encima de la arena.",
+        "solids": "Proporción de granos",
+        "solids_hint": "El resto es agua. Unos pocos granos se irían pronto al fondo en la realidad; con 0 queda agua pura.",
+        "grain": "Densidad de los granos",
+        "grain_hint": "Cuarzo, del que está hecha mucha arena: 2650 kg/m³.",
+        "body": "Densidad de la figura",
+        "body_hint": "Una persona tiene más o menos la densidad del agua, 1000 kg/m³: algo menos con los pulmones llenos, algo más tras espirar.",
+        "depth_tile": "Cuánto se hunde",
+        "share_tile": "Parte del cuerpo hundida",
+        "density_tile": "Densidad de la mezcla",
+        "most_tile": "Carga con la que se hunde del todo en arenas movedizas",
+        "need_tile": "Con qué fuerza debe empujar el agua",
+        "contact_tile": "Con qué fuerza se aprietan aún los granos",
+        "status": {
+          "firm": "El suelo sostiene. Cede cuando la presión del agua baja, por cada centímetro hacia arriba, {{need}} cm de columna de agua más que en agua en reposo. Los granos aún descansan unos sobre otros con el {{left}} % de su peso bajo el agua.",
+          "floats": "La figura se hunde {{depth}} m y ahí se detiene: el {{share}} % de su cuerpo está abajo.",
+          "at": {
+            "feet": "La superficie está a la altura de los pies.",
+            "shanks": "La superficie está a la altura de las pantorrillas.",
+            "thighs": "La superficie está a la altura de los muslos.",
+            "lower_trunk": "La superficie está entre la cadera y el ombligo.",
+            "middle_trunk": "La superficie está entre el ombligo y el esternón.",
+            "chest": "La superficie está a la altura del pecho.",
+            "head": "La superficie está a la altura de la cabeza."
+          },
+          "under": "Con su carga, la figura pesa al menos tanto como la mezcla que puede desplazar: se hunde del todo.",
+          "under_water": "En agua sin arena, aquí no queda nada de la figura por encima.",
+          "thin": "Tan pocos granos no descansan en realidad unos sobre otros y no sostienen a nadie. El modelo lo supone de todos modos; por eso la figura queda aquí arriba."
+        },
+        "need_note": "cm de columna de agua por cm de altura"
+      },
+      "sweet": {
+        "heavy": "Las arenas movedizas pesan mucho: un litro pesa casi dos kilogramos, un litro de persona más o menos uno. Cuanto más se hunde la figura, más arena movediza desplaza y con más fuerza la sostiene. Con la mitad del cuerpo abajo, lo desplazado pesa tanto como ella. No se hunde más.",
+        "water": "En agua pura el hundimiento solo se detiene cuando casi todo el cuerpo está abajo. En arenas movedizas, en este modelo, haría falta una carga de 72 kg para hundir del todo al hombre. Un estudio de Ámsterdam y París halló lo mismo en pequeño en 2005: bolitas tan densas como una persona se hundieron solo hasta la mitad.",
+        "stuck": "Entonces, ¿por qué cuesta tanto salir? Quien se mueve separa las arenas movedizas en agua y arena muy compacta, y esta sujeta la pierna. Los investigadores estimaron que sacar un pie a 1 cm por segundo requiere más o menos la fuerza necesaria para levantar un coche mediano. Esta página no lo calcula.",
+        "tide": "Según este modelo y el estudio, pues, de pie uno no se hunde del todo. Aun así puede ahogarse: en el mar, cuando sube la marea y está atrapado. La guardia costera británica aconseja: echarse hacia atrás hasta sentarse para repartir el peso, impedir que otros intenten ayudar, porque también pueden quedar atrapados, y llamar enseguida al número de emergencias."
+      },
+      "model": {
+        "intro": "En la arena firme los granos descansan unos sobre otros y sostienen. En las arenas movedizas los sostiene el agua. Dos preguntas deciden: ¿cuándo pierde el suelo su firmeza y cuánto pesa entonces la mezcla?",
+        "density": "La mezcla pesa tanto como sus granos y su agua juntos; no contiene aire.",
+        "density_numbers": "Tres quintos de cuarzo y dos quintos de agua: son 1,59 kg y 0,40 kg por litro, en total 1990 kg/m³, más o menos el doble que una persona.",
+        "critical": "El agua que fluye hacia arriba sostiene parte de los granos. Cuando su empuje i alcanza el valor i_c, los sostiene todos. Hasta entonces los granos aún se aprietan entre sí con la proporción k.",
+        "critical_numbers": "Aquí el límite es 0,99. Con cerca de la mitad de ese empuje, 0,5, queda el 49 %. En este modelo el suelo sostiene mientras quede algo. La arena real se ablanda poco a poco y cede antes bajo un pie. También una sacudida puede licuarla, por ejemplo un terremoto.",
+        "share": "Arquímedes: la figura se hunde hasta que la mezcla desplazada pesa tanto como ella con su carga. La proporción f de su cuerpo está entonces abajo.",
+        "share_numbers": "Sin carga solo cuenta la relación entre las densidades, 1000 a 1990: 50 %. La masa desaparece. Una persona pesada se hunde en la misma proporción que una ligera.",
+        "most": "Tanta carga sostiene la mezcla por encima de la figura antes de que esta se hunda del todo.",
+        "most_numbers": "Para el hombre de 73 kg son 72 kg, casi otra vez él mismo. Con 20 kg se hunde 1,21 m, hasta por encima del ombligo.",
+        "diver": "En el agua, basta una pequeña burbuja de aire para decidir si algo se hunde o sube:",
+        "iceberg": "También aquí la relación entre las densidades dice cuánto queda abajo:"
+      },
+      "computed": {
+        "parts": "Hasta dónde llega la mitad de un cuerpo se deduce de una tabla de Paolo de Leva (1996): las masas y longitudes medias de las partes del cuerpo de hombres y mujeres jóvenes. La página apila las partes desde las plantas de los pies: pies, piernas, muslos, el tramo de la cadera al ombligo, etcétera.",
+        "depth": "Las partes que están del todo abajo cuentan con toda su altura; la siguiente, solo con el tramo que aún falta.",
+        "numbers": "Las piernas del hombre son el 40 % de su cuerpo. Así que la mitad termina más arriba: a 1,03 m de las plantas, con una estatura de 1,74 m. Es justo debajo del ombligo. En la mujer es 1,00 m.",
+        "left_out": "No se calcula con qué rapidez se hunde uno, porque las arenas movedizas se vuelven más fluidas o más firmes con cada movimiento. Faltan la arcilla y la sal que pueden contener las reales. El cuerpo se toma como igual de denso en todas partes, aunque los pulmones aligeran el pecho. Los brazos cuentan con el pecho. La carga solo aprieta; que también ella desplazaría arena se deja de lado."
+      },
+      "symbols": {
+        "rho": "densidad de la mezcla",
+        "c": "proporción del volumen que son granos",
+        "rhos": "densidad de los granos",
+        "rhow": "densidad del agua, 1000",
+        "ic": "empuje del agua que sostiene todos los granos",
+        "i": "empuje del agua desde abajo: caída en metros de columna de agua por metro de altura, más allá del agua en reposo",
+        "k": "proporción con la que los granos aún se aprietan",
+        "f": "proporción del cuerpo bajo la superficie",
+        "m": "masa de la figura",
+        "ml": "masa de la carga",
+        "V": "volumen del cuerpo",
+        "rhob": "densidad del cuerpo",
+        "mmax": "carga con la que la figura se hunde del todo",
+        "t": "profundidad de las plantas de los pies",
+        "l": "altura de la parte j del cuerpo, contada desde las plantas",
+        "a": "proporción de la parte j en todo el cuerpo",
+        "n": "parte del cuerpo en la superficie"
+      }
+    },
+    "checks": {
+      "cases": {
+        "quicksand": {
+          "density": {
+            "title": "Arenas movedizas de cuarzo: 1990 kg/m³",
+            "setting": "60 % de granos de cuarzo, 40 % de agua.",
+            "reads": "La densidad de la mezcla.",
+            "why": "Comprueba el peso de la mezcla con la fórmula de la mecánica de suelos. Wikipedia da unos 2 g/cm³ para las arenas movedizas."
+          },
+          "critical": {
+            "title": "Cuándo cede el suelo: con 0,624",
+            "setting": "39 % de granos de 2600 kg/m³, como en el artículo de la fuente.",
+            "reads": "El empuje del agua que sostiene todos los granos.",
+            "why": "Comprueba el límite con un valor que un artículo de investigación da para su propia arena."
+          },
+          "half": {
+            "title": "Dos veces más densa: medio hundido",
+            "setting": "Una mezcla de 2000 kg/m³, una figura de 1000 kg/m³ sin carga.",
+            "reads": "La proporción del cuerpo bajo la superficie.",
+            "why": "Comprueba el empuje con lo que dice el estudio de 2005: las personas se hunden solo hasta la mitad."
+          },
+          "water": {
+            "title": "En agua: el 99 % está abajo",
+            "setting": "Sin arena; una figura de 990 kg/m³.",
+            "reads": "La proporción del cuerpo bajo la superficie.",
+            "why": "Comprueba el mismo empuje sin arena, con el ejemplo de un boletín de natación: 99 kg que pueden desplazar 100 kg de agua."
+          },
+          "waist": {
+            "title": "Justo debajo del ombligo: 1,032 m",
+            "setting": "El hombre sin carga en arenas movedizas de 1990 kg/m³.",
+            "reads": "La profundidad de las plantas de los pies.",
+            "why": "Comprueba en qué punto del cuerpo termina la mitad.",
+            "step": "La fuente da las masas y longitudes de las partes del cuerpo. Los pies y las piernas son el 39,7 % del cuerpo y miden 0,895 m. Hasta el 50,25 % falta el 10,5 %; el tramo de la cadera al ombligo tiene el 11,2 % en 0,146 m, así que se añaden 0,137 m."
+          },
+          "load": {
+            "title": "Del todo abajo solo con 72,27 kg",
+            "setting": "El hombre con una carga de 72,27 kg en arenas movedizas de 1990 kg/m³.",
+            "reads": "Lo que las arenas movedizas sostienen a esa profundidad además del hombre.",
+            "why": "Comprueba el empuje sobre todo el cuerpo: de la carga a la profundidad y de vuelta a la carga.",
+            "step": "Un cuerpo desplaza como mucho su propio volumen, aquí 73 litros. Esa cantidad de arenas movedizas pesa 145,27 kg. Se restan los 73 kg del hombre."
+          }
+        }
+      },
+      "symbols": {
+        "quicksand_rho": "densidad de la mezcla",
+        "quicksand_c": "proporción del volumen que son granos",
+        "quicksand_rhos": "densidad de los granos",
+        "quicksand_rhow": "densidad del agua, 1000",
+        "quicksand_ic": "empuje del agua que sostiene todos los granos",
+        "quicksand_f": "proporción del cuerpo bajo la superficie",
+        "quicksand_rhob": "densidad del cuerpo",
+        "quicksand_t": "profundidad de las plantas de los pies",
+        "quicksand_mmax": "carga con la que la figura se hunde del todo",
+        "quicksand_V": "volumen del cuerpo",
+        "quicksand_m": "masa de la figura",
+        "quicksand_G": "densidad de los granos dividida por la del agua",
+        "quicksand_e": "volumen del agua dividido por el de los granos",
+        "quicksand_l": "alturas de los pies, la pierna, el muslo y el tramo de la cadera al ombligo",
+        "quicksand_a": "sus proporciones en todo el cuerpo, ambas piernas juntas"
+      }
+    }
+  }
+}

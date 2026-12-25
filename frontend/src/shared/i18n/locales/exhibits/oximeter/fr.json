@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "oximeter": {
+      "at": {
+        "clip": "Une pince tient le bout du doigt. En haut brillent deux petites lampes, l’une rouge, l’autre infrarouge ; l’œil ne voit que la rouge. En bas, un capteur mesure la lumière qui traverse le doigt, et bientôt s’affiche : 98 %. C’est la part du pigment rouge du sang qui porte de l’oxygène.",
+        "problem": "Pourtant, presque toute la lumière reste dans le doigt : dans la peau, l’os, le muscle et les veines. Chaque doigt a son épaisseur et sa couleur, et personne ne l’a mesuré avant. Comment la pince sait-elle quelle part revient au sang des artères ?",
+        "you": "Ici, vous regardez dans un doigt calculé. Réglez la quantité d’oxygène que porte son sang, puis essayez de tromper la pince. Rien n’est mesuré sur vous."
+      },
+      "view_clip": "La pince au doigt, vue de côté : deux lampes en haut, le capteur de lumière en bas, à côté l’affichage",
+      "view_trace": "L’éclat de la lumière rouge et infrarouge à l’arrivée pendant trois battements",
+      "view_reading": "La valeur affichée selon le rapport R, avec étalonnage et d’après la loi seule",
+      "view_spectrum": "Combien le pigment du sang absorbe de lumière avec et sans oxygène, selon la longueur d’onde",
+      "scene": {
+        "red": "Rouge 660 nm",
+        "infrared": "Infrarouge 940 nm",
+        "artery": "Artère",
+        "vein": "Veine",
+        "shows": "La pince affiche",
+        "arteries": "dans les artères",
+        "beating": "le sang qui bat"
+      },
+      "trace": {
+        "axis": "battements du cœur",
+        "caption": "La lumière qui arrive en bas, chaque couleur rapportée à son moment le plus clair. À chaque battement, les artères gonflent et il fait un peu plus sombre. Attention à l’échelle de gauche : elle s’adapte."
+      },
+      "reading": {
+        "axis": "rapport R : creux rouge sur creux infrarouge",
+        "arteries": "artères",
+        "calibration": "avec étalonnage",
+        "law": "la loi seule",
+        "caption": "Comment le rapport devient un nombre. Le point est votre doigt sur la ligne choisie ; en pointillé, le sang des artères. Si le point est sur le pointillé, l’affichage est juste."
+      },
+      "spectrum": {
+        "axis": "longueur d’onde (nm)",
+        "empty": "sans oxygène",
+        "loaded": "avec oxygène"
+      },
+      "play": {
+        "title": "Trompez la pince",
+        "hint": "Ne laissez d’abord presque plus passer de lumière rouge, puis affaiblissez le pouls. L’affichage tient-il ? Essayez ensuite avec une main qui bouge.",
+        "caption": "Les chiffres sous la pince disent combien de lumière passe entre deux battements ; la peau et l’os du modèle sont supposés. L’artère et la veine sont dessinées bien trop épaisses. Ce qu’il y a dans les artères, seule cette page le sait, pas la pince.",
+        "reads": "La pince calcule",
+        "reads_calibration": "avec étalonnage",
+        "reads_law": "avec la loi seule",
+        "dim": "Presque pas de rouge",
+        "weak": "Pouls faible",
+        "moved": "Main qui bouge",
+        "back": "Comme au début",
+        "saturation": "Oxygène dans les artères",
+        "saturation_hint": "C’est la part du pigment du sang artériel qui porte de l’oxygène. Moins il y en a, plus le sang est rouge sombre. Les repères : 98, le départ, et 85,5, où les deux couleurs baissent autant.",
+        "red_through": "Rouge qui passe",
+        "red_through_hint": "C’est la part de lumière rouge qui arrive en bas entre deux battements. Doigt épais, filtre sombre : dans le modèle, les deux ne font qu’affaiblir la lumière.",
+        "layer": "Force du pouls",
+        "layer_hint": "Au plus fort du battement, la lumière rouge doit traverser cette épaisseur de sang de plus qu’entre deux battements.",
+        "veins": "Part des veines dans le pouls",
+        "veins_hint": "Dans une main qui bouge, le sang des veines ballotte aussi. Il a déjà cédé de l’oxygène, ici supposé 25 points de pourcentage.",
+        "red_tile": "Creux du rouge",
+        "infrared_tile": "Creux de l’infrarouge",
+        "ratio_tile": "Rapport R",
+        "calibrated_tile": "Affichage avec étalonnage",
+        "law_tile": "D’après la loi seule",
+        "status": {
+          "fits": "La pince affiche {{read}} % ; dans les artères, c’est {{arteries}} %.",
+          "dim": "Presque plus de rouge ne passe, mais l’affichage n’en est pas changé : {{read}} % pour {{arteries}} % dans les artères.",
+          "veins": "Les veines battent aussi, et la pince prend tout ce qui bat pour du sang artériel : elle affiche {{read}} % ; dans les artères, c’est {{arteries}} %.",
+          "law": "Sans étalonnage, la pince calcule comme si la lumière allait tout droit : elle affiche {{read}} % ; dans les artères, c’est {{arteries}} %.",
+          "low": "Si bas, la droite de l’étalonnage convient moins bien dans le modèle : {{read}} % au lieu de {{arteries}} %."
+        }
+      },
+      "model": {
+        "intro": "Le pigment du sang s’appelle l’hémoglobine. Avec de l’oxygène il est rouge vif, sans lui rouge sombre : sans oxygène il absorbe dix fois plus de lumière rouge. Pour l’infrarouge, c’est l’inverse : sans oxygène il n’en absorbe qu’un peu plus de la moitié.",
+        "beer": "Chaque couche de sang de plus laisse passer la même part de lumière. C’est la loi de Beer et Lambert : ce qui passe diminue par puissances de dix avec l’épaisseur de la couche.",
+        "colour": "La force avec laquelle le sang absorbe dépend de la part de son pigment qui porte de l’oxygène. Elle se situe entre le pigment chargé et le pigment vide, mélangés dans la même proportion.",
+        "ratio": "Pour chaque couleur, la pince compare la lumière la plus claire et la plus sombre du même battement. La peau et l’os disparaissent, car ils ne changent pas. En divisant le rouge par l’infrarouge, l’épaisseur de la couche de sang s’en va aussi.",
+        "ratio_numbers": "Au départ, le creux rouge est de 2,0 % et l’infrarouge de 4,2 %, mesurés par ln(I₀/I). Cela donne R = 0,48. Dans le modèle, les deux creux sont égaux à 85,5 % d’oxygène, et à 70 % R vaut 1,73. Blaney, Sassaroli et Fantini y donnent environ 1,4 : si bas, le modèle est imprécis.",
+        "calibration": "Une droite mène de R à l’affichage. Celle-ci figure dans un modèle de conception de Texas Instruments et est courante dans la littérature spécialisée. Elle ne vient pas de la loi, mais de mesures sur des personnes.",
+        "volunteers": "Pourquoi étalonner ? La lumière ne traverse pas le doigt tout droit : elle est diffusée en tous sens dans le tissu, et la rouge parcourt dans le sang qui bat un chemin plus long que l’infrarouge. La loi seule, avec des chemins égaux, affiche dans le modèle 91,6 au lieu de 98 %. On mesure donc R sur des volontaires sains, en même temps que l’oxygène d’échantillons de leur sang, et l’on trace une ligne, à refaire pour chaque type de capteur.",
+        "skin": "Dans le modèle, peu importe combien de lumière la peau absorbe. En réalité, pas tout à fait : l’agence américaine FDA énumère ce qui peut influer sur l’exactitude, comme une mauvaise circulation, la pigmentation, l’épaisseur et la température de la peau, le tabac et le vernis à ongles. Selon elle, les données actuelles suggèrent certaines différences d’exactitude entre peaux claires et foncées.",
+        "monoxide": "Deux couleurs ne distinguent que deux sortes de pigment, avec et sans oxygène. S’il porte du monoxyde de carbone, le compte n’y est plus. L’agence de santé américaine CDC écrit que l’oxymètre de pouls classique à deux longueurs d’onde n’est alors pas exact."
+      },
+      "computed": {
+        "law": "On peut résoudre la loi pour la part d’oxygène S. Avec ℓ = 0,65, elle redonne exactement le sang qui bat dans le modèle ; avec ℓ = 1, c’est la loi seule.",
+        "solved": "Le calcul est direct, sans pas de temps : de la couche de sang, la lumière au moment le plus clair et au plus sombre ; de là, les deux creux, le rapport et l’affichage. Les valeurs du pigment viennent de la table de Scott Prahl, 150 grammes par litre de sang. Que l’infrarouge ne parcoure dans le sang qui bat que 0,65 fois le chemin du rouge est la valeur de Blaney, Sassaroli et Fantini (2024), avec laquelle loi et droite concordent entre 90 et 100 %.",
+        "left_out": "Hors du modèle : ce détour change avec le sang et d’un doigt à l’autre ; ici il reste fixe. Manquent aussi le bruit et la lumière parasite, qui rendent peu fiable un signal faible, et le fait que les lampes n’émettent pas une seule couleur. La forme du pouls est supposée."
+      },
+      "sweet": {
+        "beat": "L’astuce : la pince ne regarde que ce qui change au rythme du cœur. La peau, l’os et le sang calme des veines sont les mêmes à chaque battement, mais le sang des artères augmente à chacun. Presque toute la lumière peut donc se perdre : avec 200 fois moins de rouge, l’affichage du modèle reste exactement le même.",
+        "colours": "Il faut pour cela deux couleurs. Une seule verrait seulement que plus de sang est arrivé, pas lequel. Le sang pauvre en oxygène assombrit surtout le rouge, le sang riche surtout l’infrarouge.",
+        "caption": "La force avec laquelle le pigment absorbe, en l/(mol·cm) ; chaque pas vers le haut est un multiple. En ombré, les deux lampes : à 660 nm, les lignes sont très écartées ; à 940 nm, dans l’ordre inverse. Juste avant 800 nm, elles se croisent.",
+        "aoyagi": "C’est l’ingénieur Takuo Aoyagi qui l’a trouvé au Japon en 1972. Il voulait suivre un colorant dans le sang avec de la lumière à travers l’oreille, et le pouls perturbait sa courbe. De la perturbation, il fit l’instrument."
+      },
+      "symbols": {
+        "I": "lumière qui arrive en bas au plus fort du battement",
+        "I0": "la même lumière entre deux battements",
+        "eps": "la force avec laquelle le pigment absorbe la lumière",
+        "c": "pigment dans le sang, 150 g/l ou 0,0023 mol/l",
+        "d": "épaisseur de la couche de sang supplémentaire",
+        "S": "part du pigment qui porte de l’oxygène",
+        "epsO2": "absorption du pigment avec oxygène",
+        "eps0": "absorption du pigment sans oxygène",
+        "eps2": "absorption du sang à 660 et à 940 nm",
+        "R": "creux rouge sur creux infrarouge",
+        "l": "chemin de l’infrarouge sur celui du rouge, 0,65",
+        "Sp": "part d’oxygène qu’affiche la pince"
+      }
+    },
+    "checks": {
+      "cases": {
+        "oximeter": {
+          "swing": {
+            "title": "Une couche de sang dans la lumière rouge",
+            "setting": "Sang à 100 % d’oxygène, force du pouls 0,10 mm.",
+            "reads": "2,303 · 319,6 · 150 / 64500 · 0,01 cm = 1,71 %.",
+            "why": "Vérifie combien de lumière rouge le sang absorbe, avec la règle de Prahl et sa table."
+          },
+          "full": {
+            "title": "Sang plein : petit rapport",
+            "setting": "Sang à 100 % d’oxygène.",
+            "reads": "L’article donne environ 0,4 ; le modèle dit 0,405.",
+            "why": "Vérifie le rapport des deux creux à la limite supérieure. 2 % sont admis, car la source ne donne qu’un chiffre."
+          },
+          "even": {
+            "title": "Les deux creux égaux",
+            "setting": "85,5 % d’oxygène ; on calcule quel sang correspond à R = 1.",
+            "reads": "1,08 − 0,23 · 1 = 85 % ; le modèle dit 85,5.",
+            "why": "Vérifie la loi avec le détour de la lumière contre l’approximation de Blaney, Sassaroli et Fantini. 1 % est admis, car leurs chiffres sont arrondis."
+          },
+          "dark": {
+            "title": "Presque pas de rouge, même affichage",
+            "setting": "98 % d’oxygène, seul 0,01 % de la lumière rouge passe.",
+            "reads": "R = 377,7 / (0,65 · 1203,6) = 0,4828; 110 − 25 · 0,4828 = 97,93 %.",
+            "why": "Vérifie que le rouge manquant disparaît du calcul : le R fait à la main l’ignore."
+          },
+          "law": {
+            "title": "La loi seule",
+            "setting": "98 % d’oxygène, la pince calcule sans étalonnage.",
+            "reads": "R = 0,4828; (3226,6 − 0,4828 · 693,4) / (2907,0 + 0,4828 · 520,6) = 91,6 %.",
+            "why": "Vérifie de combien l’affichage se trompe sans étalonnage. Déduit : le R avec détour est mis dans la formule sans détour.",
+            "step": "D’abord, R naît avec le trajet plus long de la lumière rouge ; puis ce R est porté dans la formule de la source, qui prend les deux trajets pour égaux. Le résultat est ce que la pince affiche sans étalonnage."
+          },
+          "veins": {
+            "title": "Les veines battent aussi",
+            "setting": "98 % dans les artères, 73 % dans les veines, part des veines 40 %.",
+            "reads": "0,98 − 0,25 · 0,4 = 0,88; R = 0,893; 110 − 25 · 0,893 = 87,7 %.",
+            "why": "Vérifie ce qu’affiche la pince quand les artères ne sont pas seules à battre. Déduit : si deux sortes de sang battent, leurs parts se mélangent.",
+            "step": "Quand deux sortes de sang battent, c’est leur mélange qui compte pour la lumière : 0,6 · 98 % + 0,4 · 73 % = 88 %. On en tire R et, avec la droite d’étalonnage de la source, l’affichage."
+          }
+        }
+      },
+      "symbols": {
+        "oximeter_eps": "la force avec laquelle le pigment absorbe la lumière",
+        "oximeter_c": "pigment dans le sang, 150 g/l ou 0,0023 mol/l",
+        "oximeter_d": "épaisseur de la couche de sang supplémentaire",
+        "oximeter_S": "part du pigment qui porte de l’oxygène",
+        "oximeter_epsO2": "absorption du pigment avec oxygène",
+        "oximeter_eps0": "absorption du pigment sans oxygène",
+        "oximeter_R": "creux rouge sur creux infrarouge",
+        "oximeter_Sp": "part d’oxygène qu’affiche la pince",
+        "oximeter_Sb": "part d’oxygène du sang qui bat",
+        "oximeter_v": "part des veines dans le pouls",
+        "oximeter_dip": "creux de la lumière rouge"
+      }
+    }
+  }
+}

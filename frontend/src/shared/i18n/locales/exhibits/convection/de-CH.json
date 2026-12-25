@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "convection": {
+      "at": {
+        "dish": "In einer flachen Glasschale liegen fünf Millimeter Silikonöl auf einer Heizplatte, darüber ein Glasdeckel. Glitzernde Flocken im Öl zeigen, wie es sich bewegt. Drehen Sie die Heizung langsam auf.",
+        "cells": "Lange geschieht nichts: Die Wärme kriecht still durch das Öl nach oben. Dann zeichnen die Flocken Streifen: Das Öl dreht sich in Walzen, entlang der einen Linie steigt es auf, entlang der nächsten sinkt es ab. Kommt das nach und nach oder auf einmal?"
+      },
+      "view_side": "Die Ölschicht von der Seite, zwei Walzenpaare breit, mit den Bahnen des Öls",
+      "view_top": "Die Schale von oben, mit den Streifen der Walzen",
+      "play": {
+        "title": "Die Schicht heizen",
+        "hint": "Drehen Sie die Heizung auf und schauen Sie zu. Wann beginnt sich das Öl zu drehen, und wie schnell?",
+        "heating": "Heizung",
+        "heating_hint": "Wie viel wärmer der Boden ist als die Oberseite, logarithmisch. Die Marke ist die Schwelle, an der die Schicht kippt.",
+        "threshold": "Schwelle",
+        "meter": "Rayleigh-Zahl gegen die Schwelle",
+        "meter_value": "Ra = {{ra}}, Schwelle {{critical}}",
+        "out_of_reach": "Für dieses Öl in dieser Tiefe liegt die Schwelle bei {{onset}} K, mehr als die {{most}} K der Platte: Die Schicht bleibt still.",
+        "far": "Das {{times}}-Fache der Schwelle. Das Modell ist das Gesetz der Walzen nahe an der Schwelle; so weit darüber wackeln echte Walzen, zerfallen und werden turbulent. Das rechnet die Seite nicht.",
+        "minute": "Minute pro Sekunde",
+        "still": "Wieder still",
+        "rayleigh": "Rayleigh-Zahl",
+        "onset": "Schwelle bei",
+        "amplitude": "Amplitude A",
+        "time": "Zeit im Öl",
+        "caption": "Links ein Ausschnitt der Schicht von der Seite, massstäblich: unten die Heizplatte, oben der Deckel, das Öl unten warm und oben kühl. Sobald sich die Walzen drehen, zeigen gestrichelte Linien die Bahnen des Öls und Farben die warmen Fahnen, die aufsteigen, und die kühlen, die absinken, umso deutlicher, je stärker die Walzen sind. Rechts die ganze Schale von oben mit den Streifen der Walzen.",
+        "verdict": "Nicht nach und nach: Bis zur Schwelle, Ra = {{critical}}, hier {{onset}} K, bleibt das Öl still, und jede Störung stirbt. Erst darüber drehen sich Walzen, und sie wachsen, bis sie bei √ε zur Ruhe kommen."
+      },
+      "chart": {
+        "final": "Amplitude, eingependelt",
+        "ra": "Rayleigh-Zahl",
+        "here": "Jetzt",
+        "caption": "Wo sich die Walzen einpendeln, über der Rayleigh-Zahl: null bis zur Schwelle, darüber √ε. Der Punkt ist die Schicht jetzt; solange die Walzen wachsen, hinkt er der Kurve nach."
+      },
+      "change": {
+        "title": "Die Schale ändern",
+        "hint": "Eine andere Tiefe, ein anderes Öl, mit oder ohne Deckel. Eine geänderte Schale beginnt still.",
+        "depth": "Tiefe des Öls",
+        "depth_hint": "Die Rayleigh-Zahl wächst mit der dritten Potenz der Tiefe: doppelt so tief, achtmal so viel.",
+        "oil": "Öl",
+        "oils": {
+          "thin": "Dünn, 10 mm²/s",
+          "medium": "Mittel, 100 mm²/s",
+          "thick": "Dick, 1000 mm²/s"
+        },
+        "lid": "Deckel",
+        "lid_hint": "Ohne Deckel ist das Öl oben frei und gleitet: Es kippt schon bei Ra = 1100.65 statt 1707.76, mit breiteren Walzen.",
+        "open": "Offen zieht auch die Oberfläche: Wärmeres Öl hat eine kleinere Oberflächenspannung, und die kühlere Oberfläche ringsum zieht es weg (Bénard-Marangoni-Konvektion). In einer dünnen offenen Schicht kann das der stärkere Antrieb sein; Bénards eigene Zellen von 1900 waren solche. Das Modell lässt es weg.",
+        "onset": "Schwelle bei",
+        "pair": "Walzenpaar",
+        "settle": "Zeitmass τ₀",
+        "prandtl": "Prandtl-Zahl"
+      },
+      "model": {
+        "intro": "Unten ist das Öl wärmer und darum leichter als oben: Es möchte aufsteigen. Seine Zähigkeit hält es zurück, und ein warmer Fleck, der steigt, verliert seine Wärme an die Nachbarn. Die Rayleigh-Zahl wägt den Auftrieb gegen beides ab.",
+        "rayleigh": "Die Rayleigh-Zahl: Auftrieb gegen Zähigkeit und Wärmeleitung. Für die 5 mm des mittleren Öls der Seite ist sie 107.1 je Kelvin Heizung, bei 10 K also 1071.",
+        "threshold": "Eine kleine Störung der ruhigen Schicht, Walzen einer bestimmten Breite, wächst oder stirbt. Auf der Grenze dazwischen bleibt sie gerade stehen, und ihre Steiggeschwindigkeit W(z) löst eine Eigenwertaufgabe.",
+        "neutral": "Zu jeder Wellenzahl a gehört genau eine Rayleigh-Zahl, bei der Walzen dieser Breite weder wachsen noch sterben: die neutrale Kurve. Zwischen Boden und Deckel liegt ihr tiefster Punkt bei Ra_c = 1707.76 und a_c = 3.116; ein Walzenpaar ist 2π/a_c = 2.016 Schichtdicken breit, im Öl der Seite 10.08 mm. Ohne Deckel ist die Oberfläche frei: 1100.65 bei a_c = 2.682, ein Paar 2.342 Dicken breit.",
+        "growth": "Über der Schwelle wächst die Störung, aber nicht ohne Ende: Die Walzen tragen Wärme nach oben, das schwächt ihren Antrieb, und sie pendeln sich ein.",
+        "amplitude": "Die Amplitudengleichung, ohne ihren räumlichen Teil: Unter der Schwelle, ε < 0, stirbt A; darüber wächst es und kommt bei √ε zur Ruhe. A ist in der Stärke der Walzen bei doppelter Schwelle gezählt, ε = 1.",
+        "time": "Das Zeitmass τ₀ kommt aus der Wärmeleitung durch die Schicht, d²/κ: in der Schicht der Seite 11.96 s, doppelt so tief viermal so lang. Mit der Schwelle steigt die Heizung, die es braucht: 15.94 K unter dem Deckel, 10.27 K offen.",
+        "left_out": "Weggelassen: wo die Walzen liegen und wie sie sich biegen; die Walzen des Modells sind gerade und endlos, in einer runden Schale biegen sie sich zur Wand hin. Der räumliche Teil der Amplitudengleichung, darum kommen die Walzen überall zugleich. Was weit über der Schwelle geschieht, wo die Walzen wackeln, zerfallen und turbulent werden. Bei offener Schale der Zug der Oberfläche (Marangoni) und die Wärme, die sie an die Luft abgibt. Dass das Öl beim Erwärmen dünner wird: Das Modell nimmt seine Werte bei einer Temperatur und lässt die Dichte nur im Auftrieb zählen (Boussinesq). Wie schnell die Platte warm wird."
+      },
+      "symbols": {
+        "ra": "Rayleigh-Zahl",
+        "g": "Fallbeschleunigung",
+        "alpha": "Wärmeausdehnung des Öls, je Volumen",
+        "dt": "Wie viel wärmer der Boden ist als die Oberseite",
+        "d": "Tiefe des Öls",
+        "nu": "Kinematische Zähigkeit",
+        "kappa": "Temperaturleitfähigkeit, k/(ρ·c_p)",
+        "w": "Steiggeschwindigkeit der Walzen über der Höhe, ihre Form",
+        "dz": "Ableitung nach der Höhe",
+        "z": "Höhe in der Schicht, in Schichtdicken",
+        "a": "Wellenzahl der Walzen, in 1/d",
+        "k": "2π durch die Breite eines Walzenpaars",
+        "amp": "Amplitude der Walzen, gezählt in ihrer Stärke bei ε = 1",
+        "t": "Zeit",
+        "tau": "Zeitmass der Amplitudengleichung",
+        "eps": "Wie weit über der Schwelle (darunter negativ)",
+        "ra_c": "Rayleigh-Zahl an der Schwelle",
+        "q": "Wurzeln von (q² − a²)³ = −a²·Ra",
+        "b": "Komplexe Zahl, so dass W an der Wand null ist und nicht steigt",
+        "lambda": "Hilfsgrösse: Ra = λ³a⁴",
+        "theta": "Wärme der Walzen über der Höhe, ihre Form",
+        "mean": "Mittel über die Höhe der Schicht",
+        "pr": "Prandtl-Zahl: Zähigkeit gegen Temperaturleitfähigkeit",
+        "frame": "Zeit im Öl je Bild"
+      },
+      "computed": {
+        "system": "Die Seite rechnet in Ihrem Browser, mit denselben Formeln wie im Rechenkern der Seite. Zuerst die Schwelle: Die Lösung der Eigenwertaufgabe ist eine Summe aus Kosinus und Kosinus hyperbolicus, offen aus Sinus und Sinus hyperbolicus.",
+        "modes": "Die Wände verlangen W = W′ = 0 und keine Störung der Wärme. Das lässt eine Gleichung in λ, die die Seite für jede Wellenzahl durch Halbieren löst; den tiefsten Punkt der Kurve sucht sie mit dem goldenen Schnitt und zwei Parabeln. Offen nimmt sie die obere Hälfte einer doppelt so tiefen Schicht mit zwei Reihen Walzen, wie in Ghorais Vorlesungsnotizen.",
+        "time": "Aus der Form der Walzen an der Schwelle folgt ihr Zeitmass. Zwischen Boden und Deckel ergibt das 1/19.649 und 0.5116: die Zahlen, die Cross 1980 fand, 19.65 und 0.5117.",
+        "step": "Die allgemeine Lösung der Amplitudengleichung, der Stuart-Landau-Gleichung. Die Seite setzt sie Bild für Bild ein, genau, wie lang das Bild auch ist: Kein Schritt macht einen Fehler. Eine kleine Störung ist immer da: A fällt nie unter ein Tausendstel, und daraus wachsen die Walzen.",
+        "drawing": "Die Walzen sind aus ihrer Form an der Schwelle gezeichnet, umso deutlicher, je grösser A ist. Wie schnell die Striche entlang der Bahnen laufen, ist gezeichnet, nicht gerechnet."
+      },
+      "sweet": {
+        "trick": "Der Trick: Die ruhige Schicht kippt. Jede Breite von Walzen hat ihre eigene Schwelle, die neutrale Kurve; schmale Walzen reiben zu sehr, breite tragen ihre Wärme zu weit zur Seite. Der tiefste Punkt entscheidet: Darunter stirbt jede Störung, darüber wächst zuerst die Breite am tiefsten Punkt, ein Walzenpaar von gut zwei Schichtdicken.",
+        "numbers": "Darüber kommt die Bewegung nicht allmählich, sondern wie √ε: 10 % über der Schwelle drehen die Walzen schon mit 0.32 ihrer Stärke bei doppelter Schwelle, 1 % darüber mit 0.1. Nur kommen sie dort langsam: In der Schicht der Seite brauchen sie 10 % über der Schwelle 12.9 Minuten, 1 % darüber 106 Minuten. Die Störung wächst mit ε/τ₀, dem Eigenwert, und der geht an der Schwelle gegen null.",
+        "sources": "Die Schwellen sind die von Chandrasekhar (1961) und Reid und Harris, das Zeitmass und die Krümmung der Kurve die von M. C. Cross (1980). Henri Bénard sah solche Zellen 1900; Lord Rayleigh rechnete 1916 aus, wann eine geheizte Schicht kippt. Die Öle sind Silikonöle nach der Tabelle von Gelest."
+      },
+      "trick": {
+        "lid": "Mit Deckel",
+        "open": "Offen",
+        "ra": "Rayleigh-Zahl",
+        "width": "Breite eines Walzenpaars, in Schichtdicken",
+        "caption": "Die neutrale Kurve: die Rayleigh-Zahl, bei der Walzen einer Breite weder wachsen noch sterben, mit Deckel und offen. Die Punkte sind ihre tiefsten, die Schwellen."
+      }
+    },
+    "checks": {
+      "cases": {
+        "convection": {
+          "onset": {
+            "title": "Die Schwelle unter dem Deckel",
+            "setting": "Die Schicht der Seite mit Deckel, an der Schwelle geheizt: 15.94 K.",
+            "reads": "Reid und Harris lösten die Eigenwertaufgabe für eine Schicht zwischen zwei festen Wänden: a_c = 3.117 und R_c = 1707.762. Wikipedia rundet auf 1708.",
+            "why": "Prüft den Löser der Eigenwertaufgabe, mit dem die Seite die Schwelle findet: 1707.7618, 1.3·10⁻⁷ neben dem Wert der Quelle."
+          },
+          "width": {
+            "title": "Ein Walzenpaar, zwei Schichtdicken",
+            "setting": "Die Schicht der Seite, 5 mm, mit Deckel, 20 % über der Schwelle geheizt.",
+            "reads": "Die Walzen kommen mit der kritischen Wellenzahl q_c = 3.117 und der Wellenlänge λ_c = 2π/q_c = 2.016, beides in der Schichtdicke d gemessen (Chandrasekhar 1961).",
+            "why": "Prüft die Breite der Walzen, die die Seite zeichnet: 10.081 mm für ein Paar in 5 mm Öl, gegen 2.016 × 5 mm = 10.08 mm."
+          },
+          "open": {
+            "title": "Offen: eine tiefere Schwelle",
+            "setting": "Die Schicht der Seite ohne Deckel, an ihrer Schwelle geheizt: 10.27 K.",
+            "reads": "Fester Boden, freie Oberfläche, wie ein Topf ohne Deckel: Ra = 1100.65. Das ist die ungerade Lösung einer doppelt so tiefen Schicht zwischen zwei Wänden: 17610.39/2⁴ bei a_c = 5.365/2 ≈ 2.682.",
+            "why": "Prüft die offene Schale: 1100.6496, mit derselben Rechnung wie unter dem Deckel, die Schicht als obere Hälfte."
+          },
+          "settle": {
+            "title": "Das Zeitmass der Walzen",
+            "setting": "Die Schicht der Seite: 5 mm Silikonöl mit 100 mm²/s unter dem Deckel.",
+            "reads": "Cross leitete die Amplitudengleichung für feste Wände her: τ₀⁻¹ = 19.65·Pr/(Pr + 0.5117), in κ/d². Nach Gelests Tabelle, 0.966 g/cm³, 3.7·10⁻⁴ cal/(cm·s·°C) und 0.36 cal/(g·°C), ist κ = k/(ρ·c_p) = 1.064·10⁻⁷ m²/s und Pr = 940.",
+            "why": "Prüft, wie schnell die Walzen auf der Seite wachsen: τ₀ = 11.965 s aus der Form der Walzen, gegen 11.964 s nach Cross. Ein Fehler in der Form der Walzen oder in der Bedingung, aus der τ₀ folgt, fiele hier auf."
+          },
+          "curve": {
+            "title": "Die Krümmung der Kurve",
+            "setting": "Die Schicht der Seite mit Deckel, 5 % über der Schwelle.",
+            "reads": "Die Amplitudengleichung τ₀ ∂A/∂t = εA + ξ₀² ∂²A/∂x² − g|A|²A; für feste Wände ist ξ₀² = 0.148 (Cross 1980).",
+            "why": "Prüft die neutrale Kurve um ihren tiefsten Punkt, die die Seite im Trick zeichnet: 0.1480 aus ihrer zweiten Ableitung.",
+            "step": "Walzen, die um k − k_c breiter oder schmaler sind, stehen in der Gleichung als A ∝ e^{i(k − k_c)x}: Sie wachsen mit (ε − ξ₀²(k − k_c)²)/τ₀ und stehen still, wo ε = ξ₀²(k − k_c)². Die neutrale Kurve ist also Ra(k)/Ra_c − 1 = ξ₀²(k − k_c)², k in 1/d, und ξ₀² ihre halbe zweite Ableitung durch Ra_c."
+          },
+          "root": {
+            "title": "Die Walzen wachsen wie √ε",
+            "setting": "Die Schicht der Seite mit Deckel, 40 % über der Schwelle: 22.31 K.",
+            "reads": "Die Landau-Gleichung d|A|/dt = σ|A| − (l/2)|A|³ kommt bei |A| = (2σ/l)^½ zur Ruhe; ist σ proportional zum Abstand von der Schwelle, wächst die Amplitude wie dessen Wurzel.",
+            "why": "Prüft den Schritt der Seite, Bild für Bild mit einer Sekunde Öl-Zeit, 6000 s lang, einmal 10 % und einmal 40 % über der Schwelle: Die Walzen kommen im Verhältnis √0.4/√0.1 = 2 zur Ruhe, auf 10⁻¹⁴ genau."
+          }
+        }
+      },
+      "symbols": {
+        "convection_W": "Steiggeschwindigkeit der Walzen über der Höhe, ihre Form",
+        "convection_D": "Ableitung nach der Höhe z",
+        "convection_a": "Wellenzahl der Walzen, in 1/d",
+        "convection_Ra": "Rayleigh-Zahl",
+        "convection_z": "Höhe, in Schichtdicken, die Mitte bei 0",
+        "convection_Rc": "Rayleigh-Zahl an der Schwelle",
+        "convection_lambda": "Breite eines Walzenpaars, in Schichtdicken",
+        "convection_qc": "Kritische Wellenzahl, in 1/d",
+        "convection_d": "Tiefe des Öls",
+        "convection_pair": "Breite eines Walzenpaars",
+        "convection_tau0": "Zeitmass der Amplitudengleichung",
+        "convection_Pr": "Prandtl-Zahl",
+        "convection_kappa": "Temperaturleitfähigkeit",
+        "convection_k": "Wärmeleitfähigkeit",
+        "convection_rho": "Dichte",
+        "convection_cp": "Spezifische Wärmekapazität",
+        "convection_nu": "Kinematische Zähigkeit",
+        "convection_A": "Amplitude der Walzen",
+        "convection_eps": "Wie weit über der Schwelle, Ra/Ra_c − 1",
+        "convection_xi": "Kohärenzlänge der Amplitudengleichung, im Quadrat, in d²",
+        "convection_g": "Landau-Koeffizient",
+        "convection_kk": "Wellenzahl der Walzen, in 1/d, an der Schwelle k_c",
+        "convection_x": "Ort quer zu den Walzen, in d",
+        "convection_sigma": "Wachstumsrate der kleinen Störung",
+        "convection_l": "Landau-Konstante"
+      }
+    }
+  }
+}

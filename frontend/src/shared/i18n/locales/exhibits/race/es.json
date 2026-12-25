@@ -1,0 +1,142 @@
+{
+  "experiments": {
+    "race": {
+      "at": {
+        "tracks": "Varias pistas bajan desde la misma salida hasta la misma meta, cada una siguiendo una curva distinta. En lo alto de cada una hay una bola; una sola palanca las suelta todas en el mismo instante.",
+        "which": "La recta es la más corta — y no la primera. La más rápida baja por debajo de la meta y al final sube hasta ella. En otra pista, un valle curvo, las bolas soltadas desde alturas distintas llegan todas al fondo al mismo tiempo."
+      },
+      "curves": {
+        "line": "Línea recta",
+        "cycloid": "Cicloide",
+        "circle": "Arco de circunferencia",
+        "parabola": "Parábola",
+        "hyperbola": "Salida empinada",
+        "hump": "Joroba en el camino"
+      },
+      "balls": {
+        "solid": "Bola maciza",
+        "hollow": "Bola hueca",
+        "sliding": "Bloque deslizante"
+      },
+      "play": {
+        "title": "Suéltelas",
+        "hint": "Inicie la carrera y observe dónde está cada bola. En cuanto llega una bola, aparecen su puesto y su tiempo, el del motor de cálculo. En la bandera termina cada pista, y la bola sigue volando hasta un foso acolchado, donde acaban juntas las seis.",
+        "start": "Iniciar",
+        "view": "Seis pistas de una misma salida a una misma meta, con una bola en cada una",
+        "auto": "Automático: carrera tras carrera",
+        "auto_hint": "La carrera vuelve a empezar un momento después de que llegue la última bola."
+      },
+      "motion": {
+        "hint": "La velocidad y la aceleración de cada bola, como flechas desde un mismo punto y como números: x hacia la derecha, y hacia arriba. En su pista, la gravedad acelera la bola a lo largo de ella y la pista la hace girar; en el aire, todas las bolas caen solo con g, todas las flechas iguales; en el foso, cada choque contra el acolchado o contra otra bola es una sacudida muy por encima de la escala: la media en 5 ms, dibujada a trazos, con su valor en la tabla.",
+        "velocity": "Velocidad",
+        "acceleration": "Aceleración",
+        "velocity_label": "La velocidad de cada bola como una flecha desde un mismo punto",
+        "acceleration_label": "La aceleración de cada bola como una flecha desde un mismo punto",
+        "table": "El tiempo, la rapidez y la aceleración de cada bola",
+        "track": "Pista",
+        "time": "Tiempo"
+      },
+      "change": {
+        "title": "Modifique la exposición",
+        "hint": "El tamaño real de la exposición no está publicado; se supone una pista de sobremesa. Cada cambio vuelve a empezar la carrera.",
+        "drop": "Desnivel hasta la meta",
+        "run": "Distancia horizontal hasta la meta",
+        "run_hint": "A partir de π/2 veces el desnivel, la cicloide baja por debajo de la meta. Con menos de 1.1 veces el desnivel, la joroba lanzaría la bola desde su cresta y el arco de circunferencia se curvaría hacia atrás sobre su propia salida; por eso la distancia termina ahí.",
+        "ball": "Qué baja por la pista"
+      },
+      "valley": {
+        "title": "El valle en el que todas llegan a la vez",
+        "hint": "Cuatro bolas soltadas a la vez desde alturas distintas, en un valle cicloidal y, a su lado, en un cuenco circular con la misma curvatura en el fondo.",
+        "let_go": "Soltar",
+        "cycloid": "Valle cicloidal",
+        "circle": "Cuenco circular",
+        "to_bottom": "Hasta el fondo, desde cualquier altura",
+        "bowl_from": "Cuenco, desde {{height}} cm"
+      },
+      "model": {
+        "intro": "Nada más que la gravedad impulsa las bolas, y la pista solo las guía. Por eso la velocidad en cada punto se deduce únicamente de la altura.",
+        "speed": "Lo rápido que va la bola a una altura h por debajo de la salida: haga lo que haga la pista por el camino. Una bola que rueda solo siente g′ de la gravedad a lo largo de la pista — el resto se va en su giro.",
+        "time": "El tiempo de una pista: su longitud, tramo a tramo, dividida por la velocidad en cada tramo. La pista más rápida no es la más corta, sino la que coge velocidad pronto.",
+        "cycloid": "La cicloide, la curva que dibuja un punto del borde de una rueda que rueda: pasando por la salida y la meta, es la pista más rápida de todas (Bernoulli, 1696), y su tiempo tiene una forma cerrada.",
+        "line": "La recta, como comparación: la pista más corta, y una pista lenta.",
+        "valley": "En un valle cicloidal cada bola llega al fondo al cabo del mismo tiempo, sea cual sea la altura desde la que sale (Huygens, 1659: la tautócrona). En un cuenco circular, una bola que sale más arriba llega más tarde — un péndulo oscila más despacio cuanto más amplia es su oscilación."
+      },
+      "symbols": {
+        "v": "la velocidad de la bola",
+        "h": "cuánto está por debajo de la salida",
+        "g_share": "la gravedad que siente una bola que rueda a lo largo de la pista",
+        "k": "cuánta masa de la bola está lejos de su centro: 2/5 maciza, 2/3 hueca, 0 deslizando",
+        "time": "el tiempo de la pista, de la salida a la meta",
+        "ds": "un tramo corto de la pista",
+        "r": "el radio de la rueda que dibuja la cicloide",
+        "theta": "cuánto ha girado esa rueda",
+        "theta_b": "cuánto ha girado en la meta",
+        "run": "a qué distancia horizontal está la meta",
+        "drop": "cuánto está la meta por debajo de la salida",
+        "bowl": "el radio del cuenco",
+        "phi0": "el ángulo desde el que sale una bola en el cuenco",
+        "elliptic": "la integral elíptica completa de primera especie"
+      },
+      "computed": {
+        "system": "Aquí no se avanza en el tiempo paso a paso: la velocidad a cada altura es conocida, así que el tiempo de cada pista es una sola integral a lo largo de ella. En la salida la velocidad es cero y el integrando se dispara; el cambio de variable p = u² lo evita, y la regla del trapecio con 1440 pasos lo suma con una precisión de una parte en diez millones. La misma suma, guardada sobre la marcha, es el horario de cada bola para la animación.",
+        "p": "cuánto se ha avanzado por la pista, de 0 en la salida a 1 en la meta",
+        "r": "el punto de la pista en p",
+        "u": "la raíz cuadrada de p, que suaviza la salida"
+      },
+      "sweet": {
+        "shortest": "La recta es la pista más corta y tarda {{line}} s; la cicloide, más larga, tarda {{cycloid}} s. Lo que gana es la velocidad temprana: en una pista que al principio baja empinada, la bola va deprisa durante la mayor parte del recorrido.",
+        "dips": "Para esta meta, la pista más rápida baja {{below}} cm por debajo de la meta y sube el último tramo: la velocidad que gana al bajar más compensa la subida.",
+        "no_dip": "Para esta meta, la cicloide no necesita bajar por debajo de la meta; haga la distancia horizontal mayor que π/2 veces el desnivel y lo hará.",
+        "galileo": "Galileo pensaba en 1638 que el círculo era el más rápido; se acerca, con {{circle}} s, pero la cicloide lo vence.",
+        "same_speed": "Todas las bolas cruzan la meta igual de rápido, a {{speed}} m/s: su velocidad depende solo de la altura que han descendido, nunca de la pista. La carrera la decide solo el tiempo.",
+        "throw_up": "Pasada la bandera, cada bola sigue volando hacia donde apunta su pista al final: la de la cicloide hacia arriba —sube hasta la meta desde abajo y en su punto más bajo iba aún más rápido—, la de la recta hacia abajo. En el foso rebotan, ruedan y chocan entre sí hasta que las seis quedan juntas en el fondo.",
+        "throw_down": "Pasada la bandera, cada bola sigue volando hacia donde apunta su pista al final; para esta meta, incluso la de la cicloide hacia abajo, porque no baja por debajo de la meta. En el foso rebotan, ruedan y chocan entre sí hasta que las seis quedan juntas en el fondo.",
+        "rolling": "Una bola que rueda es más lenta en todas las pistas por el mismo factor, {{factor}}, que un bloque que se desliza sin rozamiento — así que el orden nunca cambia, y la cicloide es la más rápida para cualquier bola."
+      }
+    },
+    "checks": {
+      "cases": {
+        "race": {
+          "line": {
+            "title": "La recta: el plano inclinado",
+            "setting": "Una bola maciza; hasta la meta, 50 cm de desnivel y 120 cm de distancia horizontal.",
+            "reads": "En la recta, la bola rueda con una aceleración fija g′·H/L, partiendo del reposo: L = ½·a·T².",
+            "why": "Comprueba la suma de ds/v con la que la página calcula cada pista, en el caso más sencillo: 0,982374 s. Tras el cambio de variable de la página, aquí el sumando es constante; por eso la suma es exacta salvo por el redondeo.",
+            "step": "La primera fuente da la aceleración de una bola que rueda por un plano inclinado, g·sin θ/(1 + 2/5), con sin θ = H/L; la segunda, el recorrido desde el reposo, L = ½·a·T², con L² = D² + H²; la tercera, el momento de inercia de la bola maciza, 2/5·m·r²."
+          },
+          "cycloid": {
+            "title": "La cicloide: la pista más rápida",
+            "setting": "Como arriba: bola maciza, 50 cm de desnivel, 120 cm de distancia horizontal.",
+            "reads": "En la cicloide x = r(φ − sin φ), y = r(1 − cos φ), el ángulo del círculo que rueda avanza de manera uniforme con el tiempo: φ = t·√(g′/r). En la meta vale φ_B.",
+            "why": "Comprueba la pista más rápida y cómo la página hace pasar su cicloide por la meta: 0,747261 s. Cerca de la punta, en la salida, 1 − cos φ pierde cifras; de ahí el 3 · 10⁻¹¹.",
+            "step": "La primera fuente trata un cuerpo que se desliza sin rozamiento, bajo g. La bola que rueda solo siente g′ = g/(1 + 2/5) a lo largo de cualquier pista, según la segunda; así, ω = √(g′/r). φ_B es el ángulo en el que la distancia horizontal y el desnivel de la cicloide están en la proporción 120 a 50."
+          },
+          "tautochrone": {
+            "title": "El valle cicloidal: el mismo tiempo desde cualquier altura",
+            "setting": "El valle de la página, radio 30 cm, una bola maciza; leído en la más alta, soltada a 59 cm sobre el fondo.",
+            "reads": "En un valle cicloidal, una bola tarda π·√(r/g′) en llegar al fondo, la suelten donde la suelten.",
+            "why": "Comprueba la tabla de tiempos con la que la página mueve las bolas en el valle: 0,650151 s también desde 59 cm. La suma de la página con 1440 pasos se desvía 7 · 10⁻⁸, un error que disminuye con el cuadrado del paso.",
+            "step": "La primera fuente da el tiempo para un cuerpo que se desliza sin rozamiento, bajo g; la bola que rueda siente g′ = g/(1 + 2/5), según la segunda."
+          },
+          "bowl": {
+            "title": "El cuenco circular de al lado: cuanto más amplia, más lenta",
+            "setting": "El cuenco circular junto al valle, radio 1,2 m, cuatro veces el radio de la cicloide; la bola maciza desde 59 cm de altura.",
+            "reads": "En el cuenco, la bola oscila como un péndulo de longitud R bajo g′; hasta el fondo tarda un cuarto de su periodo, √(R/g′)·K(sin(φ₀/2)).",
+            "why": "Comprueba el cuenco con el que la página muestra que solo la cicloide hace llegar a todas a la vez: 0,696484 s desde 59 cm, más tarde que en el valle. Aquí K se suma como integral; la suma de la página se desvía 5 · 10⁻⁸.",
+            "step": "La primera fuente da el periodo del péndulo, 4K en unidades de √(R/g′); la segunda, K; la tercera, g′ = g/(1 + 2/5) para la bola que rueda. El cuenco tiene el radio 4r, la curvatura de la cicloide en su fondo, y la bola sale a la misma altura h que en el valle: cos φ₀ = 1 − h/R."
+          }
+        }
+      },
+      "symbols": {
+        "T_race": "tiempo de la salida a la meta",
+        "T_bottom": "tiempo hasta el fondo",
+        "D_run": "distancia horizontal hasta la meta",
+        "H_drop": "desnivel hasta la meta",
+        "phi_B": "el ángulo del círculo que rueda en la meta",
+        "r_cycloid": "radio del círculo que dibuja la cicloide",
+        "R_bowl": "radio del cuenco circular",
+        "phi0_bowl": "ángulo de salida en el cuenco, desde el fondo"
+      }
+    }
+  }
+}

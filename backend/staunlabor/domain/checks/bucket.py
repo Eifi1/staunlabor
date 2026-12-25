@@ -15,7 +15,7 @@ end are quoted from Aarts (2026), who gives the piston beside the pipe, and
 the monopole and the disc in free space from Soares & Debut (2023).
 
 There is no time loop: the page draws the browser port
-(``simulate/bucket.ts``), held to this engine by ``engine-cases.json``; what is
+(``simulate/bucket.ts``), held to this engine by ``simulate/cases``; what is
 measured here is the engine's :func:`figures`, the numbers the page shows.
 The expected values are the sources' formulas worked by hand, never the
 engine's own functions.

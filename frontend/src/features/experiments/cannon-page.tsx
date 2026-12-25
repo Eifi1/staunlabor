@@ -17,6 +17,7 @@ import {
   firstContacts,
 } from "./cannon-sections";
 import { CannonView } from "./cannon-view";
+import { CHECKS } from "./checks/cannon";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -76,6 +77,7 @@ export function CannonPage() {
   return (
     <ExhibitFrame
       exhibit="cannon"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.cannon.at.balls")}</p>

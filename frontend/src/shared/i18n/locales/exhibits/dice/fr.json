@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "dice": {
+      "at": {
+        "dice": "Quatre dés aux nombres étranges : A montre quatre fois le 4 et deux fois le 0, B le 3 sur toutes ses faces, C deux fois le 6 et quatre fois le 2, D trois fois le 5 et trois fois le 1. Chaque joueur choisit un dé, les deux lancent, le plus grand nombre gagne.",
+        "second": "Laissez votre adversaire choisir en premier, puis prenez le vôtre : vous gagnez deux parties sur trois, quel que soit le dé qu’il a pris.",
+        "circle": "Il n’y a pas de meilleur dé. A bat B, B bat C, C bat D – et D bat A."
+      },
+      "view": "Les deux dés de la dernière partie avec le nombre du dessus, leurs six faces en dessous, et les dernières parties sous forme de points",
+      "view_you": "Vous : {{die}}",
+      "view_them": "Adversaire : {{die}}",
+      "play": {
+        "title": "Lancer",
+        "hint": "Choisissez votre dé ; votre adversaire choisit après vous. Jouez une partie, dix ou cent : les deux lancent une fois, le plus grand nombre gagne. « Nouvelles parties » recommence avec d’autres nombres aléatoires ; les mêmes parties tombent chaque fois de la même façon.",
+        "yours": "Votre dé",
+        "theirs": "Dé de votre adversaire",
+        "counter": "Votre adversaire prend {{against}}, le dé qui bat {{die}} le plus souvent.",
+        "chosen": "Vous avez donné {{against}} à votre adversaire. Lui-même aurait pris {{best}}, le dé qui bat {{die}} le plus souvent.",
+        "roll_one": "Jouer {{batch}} partie",
+        "roll_other": "Jouer {{batch}} parties",
+        "new": "Nouvelles parties",
+        "caption": "Série {{run}} : la dernière partie, sous chaque dé ses six faces. Les points : les {{strip}} dernières parties, pleins là où votre adversaire a gagné. Schématique.",
+        "waiting": "Votre dé {{die}} contre le {{against}} de votre adversaire. Lancez.",
+        "status": "Partie {{game}} : vous {{mine}}, votre adversaire {{theirs}}. Gagnées jusqu’ici : vous {{you}}, votre adversaire {{them}}.",
+        "expected": "En tirets dans le graphique : la probabilité p que votre adversaire gagne une partie, et une erreur type au-dessus et en dessous."
+      },
+      "figures": {
+        "games": "Parties N",
+        "you": "Gagnées par vous",
+        "them": "Gagnées par l’adversaire",
+        "share": "Part de l’adversaire (%)",
+        "expected": "Attendu p (%)",
+        "error": "Erreur type (points)"
+      },
+      "chart": {
+        "hint": "La part des parties gagnées par votre adversaire, après chaque partie, en fonction du nombre de parties (logarithmique). Une fois la réponse dévoilée : la probabilité p, en tirets, et une erreur type de chaque côté, qui se resserre avec la racine du nombre de parties.",
+        "share": "Part de l’adversaire",
+        "chance": "p",
+        "upper": "p + σ",
+        "lower": "p − σ",
+        "games": "Parties N",
+        "value": "Gagnées par l’adversaire (%)"
+      },
+      "pairs": {
+        "title": "Toutes les paires",
+        "hint": "À quelle fréquence le dé de gauche bat celui du haut, compté sur toutes les paires de faces. En gras : là où il gagne plus souvent qu’il ne perd ; grisé : la paire que vous jouez.",
+        "each": "Dés par joueur",
+        "one": "Un",
+        "two": "Deux, additionnés",
+        "corner": "↓ bat →",
+        "table": "Probabilité que le dé de la ligne batte le dé de la colonne",
+        "level_one": "Aucun dé ne partage un nombre avec un autre : aucune partie ne finit à égalité.",
+        "level_two": "Égalité là où les deux sommes sont égales : A contre C dans {{ac}} des paires, B contre D dans {{bd}}."
+      },
+      "model": {
+        "intro": "Une partie : les deux lancent une fois, le plus grand nombre gagne. Chacune des six faces d’un dé sort aussi souvent, et les deux dés tombent indépendamment l’un de l’autre. Ainsi chacune des 6 · 6 = 36 paires de faces est également probable, et la probabilité qu’un dé gagne est la part des paires qu’il gagne.",
+        "count": "On compte les paires où X montre plus que Y, et on divise par 36.",
+        "circle": "Tout autour du cercle : A gagne chaque fois qu’il montre son 4 ; B, chaque fois que C montre un 2 ; C toujours avec son 6, et avec son 2 contre le 1 ; D toujours avec son 5, et avec son 1 contre le 0. Chaque fois 24 des 36 paires, deux tiers.",
+        "across": "En travers du cercle : C bat A dans 20 des 36 paires, 5/9 ; B et D gagnent chacun la moitié.",
+        "level": "Aucun dé ne partage un nombre avec un autre, donc aucune partie ne finit à égalité : ce que l’un ne gagne pas, l’autre le gagne.",
+        "tally": "Après N parties, la part gagnée par votre adversaire se disperse autour de p avec l’erreur type σ de la loi binomiale : de 4,7 points de pourcentage après 100 parties, de 1,5 après 1000. Une partie ne dit rien ; cent en disent beaucoup."
+      },
+      "symbols": {
+        "chance": "probabilité que le dé X montre plus que le dé Y en une partie",
+        "x": "nombre de la face i de X",
+        "y": "nombre de la face j de Y",
+        "bracket": "1 là où la condition est vraie, sinon 0",
+        "dice": "les quatre dés, avec les nombres ci-dessus",
+        "share": "part des N parties gagnées par votre adversaire",
+        "wins": "parties gagnées par votre adversaire",
+        "games": "parties jouées",
+        "p": "probabilité que votre adversaire gagne une partie",
+        "sigma": "erreur type de cette part"
+      },
+      "computed": {
+        "system": "Rien ne bouge ici selon une équation différentielle : la page compte les paires de faces, en nombres entiers ; avec deux dés par joueur, les 6⁴ = 1296 paires de sommes. Chaque probabilité est ainsi une fraction exacte.",
+        "random": "Les parties viennent d’un générateur aléatoire à graine (Mulberry32, sur des entiers de 32 bits). La partie i prend les nombres 2i et 2i + 1, le premier pour votre dé, le second pour celui de votre adversaire. La même graine donne les mêmes parties dans votre navigateur, dans le moteur de calcul de la page et dans ses tests ; « Nouvelles parties » prend la suivante.",
+        "face": "Le nombre u devient la face du dessus : celle à la place ⌊6u⌋ + 1 des six.",
+        "a": "nombre du dessus",
+        "u": "nombre du générateur aléatoire, de 0 à moins de 1",
+        "x": "nombre de la face k du dé",
+        "check": "Les tests de la page recomptent chaque paire de faces une à une, en fractions exactes, avec un et avec deux dés par joueur. Sur mille parties de chaque dé contre celui qui le bat, à partir de dix graines, ils vérifient que la part reste à moins de trois erreurs types de deux tiers. Le calcul se fait dans votre navigateur, avec les mêmes formules que dans le moteur de calcul de la page.",
+        "left_out": "Laissé de côté : des dés qui ne tombent pas équitablement, et une main qui lance inégalement. Et quel dé prendre quand les deux choisissent en même temps plutôt que l’un après l’autre : c’est un jeu de stratégie à part."
+      },
+      "sweet": {
+        "circle": "L’astuce : « bat » tourne en rond, comme à pierre-feuille-ciseaux. A bat B, B bat C, C bat D, D bat A, chaque fois deux fois sur trois. Il n’y a donc pas de meilleur dé : quel que soit celui que prend votre adversaire, celui qui le précède dans le cercle le bat. Qui choisit en second gagne.",
+        "grid_hint": "Les 36 paires de faces : en haut votre dé, à gauche celui de votre adversaire, chaque paire également probable. Pleines : les paires que gagne votre adversaire.",
+        "grid": "Les 36 paires de faces de {{die}} et {{against}}, pleines là où {{against}} gagne",
+        "grid_count": "{{against}} gagne {{wins}} des 36 paires contre {{die}}, {{die}} en gagne {{losses}}.",
+        "average": "Moyenne de {{die}}",
+        "averages": "Ce n’est pas la moyenne qui décide : A montre 2,67 en moyenne, le moins, et bat pourtant B et son 3 deux fois sur trois. C montre le plus en moyenne, 3,33, et perd contre B. Ce qui compte n’est pas combien un dé montre, mais combien de fois il montre plus que l’autre.",
+        "two": "Si les deux lancent deux dés et les additionnent, le cercle disparaît. B et D battent maintenant A, 5/9 chacun ; C bat B et D, 5/9 chacun, et A dans 11/27 des paires, contre 16/81 pour A ; les 32/81 restants sont des égalités, comme la moitié des parties de B contre D. C bat désormais tous les autres dés, et A perd contre tous. Réglez le tableau ci-dessus sur deux dés."
+      }
+    },
+    "checks": {
+      "cases": {
+        "dice": {
+          "a_beats_b": {
+            "title": "A contre B",
+            "setting": "Vous prenez B, votre adversaire A.",
+            "reads": "B montre le 3 sur toutes ses faces. A gagne donc chaque fois qu’il montre son 4 : sur quatre faces sur six, P = 4/6 = 2/3.",
+            "why": "Vérifie la flèche la plus simple du cercle. La page compte les 36 paires de faces, A en gagne 24 ; les sources donnent 2/3, une cote de 2 contre 1."
+          },
+          "d_beats_a": {
+            "title": "D contre A ferme le cercle",
+            "setting": "Vous prenez A, votre adversaire D : le dé par lequel la page commence et celui qui le bat.",
+            "reads": "Le 5 de D bat toutes les faces de A, son 1 seulement le 0 : 3/6 + 3/6 · 2/6 = 2/3.",
+            "why": "Vérifie la flèche qui ferme le cercle, en deux parties : les 18 paires du 5 et les 6 paires du 1 contre le 0, ensemble 24 des 36."
+          },
+          "c_beats_a": {
+            "title": "En travers du cercle : C contre A",
+            "setting": "Vous prenez A, votre adversaire C.",
+            "reads": "Le 6 de C bat toutes les faces de A, son 2 seulement le 0 : 2/6 + 4/6 · 2/6 = 5/9. A gagne donc 4/9.",
+            "why": "Vérifie une paire hors du cercle : C bat A, mais moins nettement que dans le cercle, dans 20 au lieu de 24 des 36 paires."
+          },
+          "b_against_d": {
+            "title": "B et D sont de même force",
+            "setting": "Vous prenez D, votre adversaire B.",
+            "reads": "Le 3 de B bat le 1 de D et perd contre son 5. B gagne donc quand D montre le 1 : sur trois faces sur six, 1/2.",
+            "why": "Vérifie la deuxième paire en travers du cercle : aucun ne gagne plus souvent, chacun 18 des 36 paires."
+          },
+          "two_dice": {
+            "title": "Deux dés par joueur : B bat A",
+            "setting": "Vous prenez A, votre adversaire B ; le tableau avec deux dés par joueur, additionnés.",
+            "reads": "Deux B font toujours 6. Deux A font 0, 4 ou 8, et seul le 8 bat le 6 : quand les deux A montrent leur 4, 4/6 · 4/6 = 4/9. B gagne donc 5/9.",
+            "why": "Vérifie comment la page additionne deux dés : avec un dé par joueur A bat B, avec deux B bat A ; la flèche s’inverse. La même note de la source dit que deux A ne battent jamais deux C ; comptés, ils le font dans 256 des 1296 paires, 16/81, quand les deux A montrent leur 4 et les deux C leur 2."
+          },
+          "seeded_run": {
+            "title": "Mille parties",
+            "setting": "Vous prenez A, votre adversaire D, mille parties, graine 1970.",
+            "reads": "Votre adversaire gagne chaque partie avec p = 2/3. La part de N parties se disperse donc autour de p avec l’erreur type √(p·(1 − p)/N), 1,49 point de pourcentage pour mille parties.",
+            "why": "Vérifie les parties que joue la page : votre adversaire en gagne 637 sur mille, 63,7 %, 2,0 erreurs types sous 2/3. Trois sont permises, 6,71 % de 2/3. Un générateur aléatoire qui favoriserait une face des dés échouerait ici.",
+            "step": "Les sources donnent la moyenne n·p et la variance n·p·(1 − p) de la loi binomiale, et l’erreur type σ/√N d’une moyenne de N valeurs. Une partie compte 1 si votre adversaire gagne, sinon 0 : moyenne p, dispersion σ = √(p·(1 − p)). La part des parties gagnées est la moyenne de N telles valeurs. Elle s’écarte de plus de trois erreurs types dans environ trois séries sur mille seulement ; c’est l’écart permis, 3·√(2/9)/√1000 divisé par 2/3 = 6,71 %."
+          }
+        }
+      },
+      "symbols": {
+        "dice_chance": "probabilité que le dé X montre plus que le dé Y en une partie",
+        "dice_face": "part des faces de X qui montrent le nombre x",
+        "dice_two_b": "somme des nombres de deux dés B",
+        "dice_two_a": "somme des nombres de deux dés A",
+        "dice_share": "part des N parties gagnées par l’adversaire",
+        "dice_wins": "parties gagnées par l’adversaire",
+        "dice_games": "parties jouées",
+        "dice_p": "probabilité que l’adversaire gagne une partie",
+        "dice_error": "erreur type de la part"
+      }
+    }
+  }
+}

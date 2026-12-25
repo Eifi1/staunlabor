@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "piston": {
+      "view_scene": "A tűzdugattyú oldalról: cső, dugattyú és a tapló a hegyén",
+      "view_chart": "A levegő hőmérséklete a lökés alatt és utána",
+      "view_trick": "A levegő legmagasabb hőmérséklete a sűrítés függvényében, négy különböző gyorsaságú lökésre",
+      "at": {
+        "tube": "Egy szűk, egyik végén zárt üveg- vagy fémcső, és egy dugattyú, amely szorosan illeszkedik bele. A dugattyú hegyén egy kis mélyedésben egy pamacs vatta vagy elszenesített szövet ül.",
+        "push": "Ha a dugattyút erősen és gyorsan benyomják, a levegőt térfogata kis részére sűríti, és az üvegben felvillan valami: a vatta meggyulladt, pusztán a levegőtől. Ha lassan tolják be, semmi sem történik.",
+        "question": "Nincs láng és nincs szikra. Honnan jön a hő, és mennyire és milyen gyorsan kell összenyomni a levegőt?"
+      },
+      "play": {
+        "title": "Lökés és figyelés",
+        "hint": "Válassza ki a taplót, hogy mennyire és milyen gyorsan nyomja be a dugattyút, majd lökje be. A rajz lassítva vagy gyorsítva mutatja a lökést, a grafikon a levegő hőmérsékletét a tapló gyulladási hőmérsékletéhez képest.",
+        "push": "Lökés",
+        "enough": "Épp elég",
+        "tinder": "Tapló",
+        "tinders": {
+          "cotton": "Vatta",
+          "paper": "Papír",
+          "charcloth": "Szénszövet"
+        },
+        "wall": "Fal",
+        "wall_cools": "hőt vesz fel",
+        "wall_insulates": "szigetel (ideális)",
+        "ratio": "Sűrítés V₀/V",
+        "ratio_hint": "Mennyire sűríti a lökés a levegőt: a 3 azt jelenti, hogy térfogata harmadára. A jelek: 15, mint a UC Santa Barbara tűzfecskendőjében, 25, ahogyan a tűzdugattyúkat építik (Wikipédia).",
+        "stroke": "A lökés ideje",
+        "stroke_hint": "Meddig tart a lökés, egyenletes sebességgel. Minél gyorsabb, annál kevesebb hőt vehet fel a fal a végéig. A jel: egy tized másodperc, mint ezen az oldalon.",
+        "bore": "Furat",
+        "bore_hint": "A cső belső szélessége. A szélesebb furat tovább tartja a levegő hőjét, de ugyanaz a nyomás akkor nagyobb dugattyúra nyom. A jelek: 6,5 mm, a Wikipédia által a kis tűzdugattyúkra megadott 6–7 mm közepe, és 14 mm a nagyokra.",
+        "room": "Szobahőmérséklet",
+        "room_hint": "A levegőé az elején és a falé. A jelek: 20 °C, mint ezen az oldalon, 27 °C (300 K), mint a Wikipédia példájában.",
+        "caption": "A tűzdugattyú oldalról: balra a zárt cső, jobbról a dugattyú, a hegyén a tapló. A levegő annál erősebben színezett, minél forróbb; a cső alatti jel mutatja, meddig megy a lökés. A cső hosszában méretarányos, szélességben szélesebbre rajzolva. A lökés lassítva vagy gyorsítva látható; az óra a saját idejét mutatja.",
+        "air_short": "Levegő",
+        "flash": "Villanás!",
+        "glow": "Parázs",
+        "status": {
+          "lights": "1/{{ratio}} részére sűrítve {{time}} alatt a levegő {{peak}} °C-ra melegszik. A taplónak ({{tinder}}) {{ignition}} °C kell, és meggyullad.",
+          "cold": "1/{{ratio}} részére sűrítve {{time}} alatt a levegő csak {{peak}} °C-ra melegszik. A taplónak ({{tinder}}) {{ignition}} °C kell: semmi sem ég."
+        },
+        "peak": "A levegő legmelegebben",
+        "ideal": "Veszteség nélkül",
+        "pressure": "Nyomás a végén",
+        "force": "Erő a végén",
+        "work": "A kéz munkája",
+        "lost": "ebből a falba",
+        "least": "Szükséges sűrítés ennél a lökésnél",
+        "least_never": "még 40 sem",
+        "slowest": "A leglassabb gyújtó lökés",
+        "slowest_never": "a leggyorsabb sem",
+        "slowest_always": "még 20 s is",
+        "tau": "Időállandó az elején"
+      },
+      "chart": {
+        "caption": "A levegő hőmérséklete a lökés alatt és még ugyanannyi ideig utána, a dugattyút tartva: hőt felvevő fallal (folytonos) és veszteség nélkül (szaggatott). A vonal a tapló gyulladási hőmérséklete; a pont követi a lökést.",
+        "axis": "°C",
+        "end": "a lökés vége"
+      },
+      "trick": {
+        "caption": "Mennyire melegszik ennek az oldalnak a levegője a sűrítés függvényében, 10 ms-os, 0,1 s-os, 1 s-os és 10 s-os lökésnél, és veszteség nélkül (szaggatott). A vonal a vatta 235 °C-a.",
+        "axis_ratio": "sűrítés"
+      },
+      "model": {
+        "intro": "Aki egy gázt összenyom, munkát végez rajta. Ha a hő nem tud távozni, ez az egész munka hőként a levegőben marad: felmelegszik, és nyomása gyorsabban nő, mint ahogy térfogata csökken. A dízelmotor is így gyújtja meg az üzemanyagát, szikra nélkül. A fordítottja a magdeburgi félgömbök oldalán van: a hirtelen táguló levegő lehűl. A Stirling-motor felváltva nyomja össze és tágítja a levegőt.",
+        "adiabatic": "Az az ideális gáz, amelyet úgy nyomnak össze, hogy falán nem halad át hő, megtartja a T·V^(γ−1) értékét. Térfogata 1/r részére sűrítve hőmérséklete r^(γ−1)-szeresére, nyomása r^γ-szorosára nő; γ értéke 7/5 a levegőre, amelynek molekulái két atomból állnak.",
+        "adiabatic_numbers": "20 °C-ról harmadára sűrítve a levegő 181,8 °C-ra jutna; huszonötödére, ahogyan a tűzdugattyúkat építik (Wikipédia: „about 25 to 1”), 789,2 °C-ra és 91,8 barra. A Wikipédia motorhengere 300 K-ről 10:1 arányban sűrítve 753,6 K-t ér el.",
+        "work": "A munka, amelyet a kéz a levegőn végez: veszteség nélkül és összehasonlításként szobahőmérsékleten, amikor a fal mindet elviszi.",
+        "work_numbers": "Ennek az oldalnak a levegőjét, 3,32 cm³-t, huszonötödére sűríteni veszteség nélkül 2,21 J, szobahőmérsékleten csak 1,08 J: a különbség a levegőben maradó hő.",
+        "wall_intro": "A fal azonban szobahőmérsékletű, és a levegő hőt ad át neki, miközben összenyomják. Milyen gyorsan? Az oldal azt a leglassabb mintázatot veszi, amellyel a hő egy zárt hengerből az összes falán át távozik, és a levegő teljes hőjét ebben az ütemben engedi elfolyni (levezetett: egyetlen forrás sem adja meg összenyomott gázra). A levegő hővezetése nem függ a sűrűségétől, csak a hőmérsékletétől (a TPRC táblázata a levegőre 100 és 1500 K között).",
+        "cooling": "Az első főtétel a levegőre: az összenyomás (γ − 1)·T-szer a másodpercenként elvesztett térfogathányaddal melegíti; a fal a τ időállandóval hűti a szobahőmérséklet felé.",
+        "tau": "Az időállandó: a levegő hője köbméterenként, p/((γ−1)·T), osztva azzal, amit a fal elvisz, a hővezetés szorozva a leglassabb mintázat ütemével egy R sugarú hengerben, amelynek hossza a levegőoszlop ℓ hossza a dugattyúig.",
+        "tau_numbers": "Ennek az oldalnak a 6,5 mm-es furatú és 10 cm hosszú dugattyújában a levegő az elején τ = 62 ms-mal veszíti a hőjét; egy tized másodperc alatt huszonötödére sűrítve a végén 0,30 s-mal. Az összenyomott levegő tovább tartja a hőt: minden köbcentimétere 25-ször annyi hőt tartalmaz, és nem adja le gyorsabban.",
+        "tinder_intro": "Mikor gyullad meg a tapló? Az oldal azt mondja: amint a levegő olyan forró volt, mint a gyulladási hőmérséklete. A pamutszálak 455 °F-on, 235 °C-on gyulladnak (Wikipédia, „Fire piston”); a papír 506 K-en, 233 °C-on (az Oberlin College bemutatójegyzetei); az elszenesített szövet, mint a faszén, 349 °C-on, a faszén tartományának alsó végén (Wikipédia, „Char cloth”). A szénszövetnek több hő kell, mint a vattának, de tovább izzik; a vatta felvillan, és vége.",
+        "least": "Veszteség nélkül a legkisebb sűrítés, amely a levegőt T₀-ról a tapló T_z gyulladási hőmérsékletére viszi: T·V^(γ−1) állandó, V₀/V-re megoldva.",
+        "tinder_numbers": "20 °C-ról veszteség nélkül a vattának 3,96-os sűrítés kell, a papírnak 3,91-es, a szénszövetnek 6,56-os.",
+        "race_numbers": "Ha a fal hőt vesz fel, a vattának 10 ms-os lökésnél 4,1-es sűrítés kell, egy tized másodperc alatt 5,7-es, egy másodperc alatt 15,7-es, háromban 29,4-es; tíz másodperc alatt még 40 sem elég. Huszonötödére sűrítve ennek az oldalnak a levegője legfeljebb 2,3 s-os lökésnél gyújtja meg a vattát."
+      },
+      "computed": {
+        "system": "A modell két elsőrendű egyenlet a levegő hőmérsékletére és a rajta végzett munkára, miközben a térfogat egyenletesen csökken; a lökés után a dugattyút még ugyanannyi ideig tartják, és csak a fal hat.",
+        "equations": "A levegő hőmérséklete és a kéz munkája, együtt lépésenként számolva. A térfogat a lökés t_s ideje alatt egyenes mentén csökken; a nyomás az ideális gáztörvényből adódik.",
+        "solved": "A klasszikus Runge–Kutta-módszerrel megoldva, egyenlő lépésekben, a lökés alatt legalább 480-nal, és egyik sem hosszabb a lökés által elérhető legrövidebb időállandó negyedénél; ugyanannyival a tartásra. A legkisebb sűrítést és a leglassabb lökést felezéssel találja meg, negyvenszer: a legmagasabb hőmérséklet a sűrítéssel nő, a lökés idejével csökken. A böngésző ugyanazokat a sorokat számolja, mint a szerver.",
+        "left_out": "Kihagyva: a mozgó dugattyú által felkavart levegő, amely gyorsabban viszi a hőt a falhoz, mint ahogy a nyugvó levegő vezeti, és az első pillanatok, amikor a fal melletti levegő a többinél előbb hűl le. Mindkettő nagyobbá teszi a valódi veszteséget; az oldal által megadott leglassabb lökés ezért felső korlát. Magának a taplónak a felmelegedése: a vattának hőt kell felvennie, mielőtt izzani kezd, és a levegő csak egy pillanatig ilyen forró; ezért sűrítenek a valódi tűzdugattyúk mintegy 25-szörösre 4-szeres helyett. A szivárgó tömítés, a nyomás növekedésével lassuló dugattyú, a melegedő üveg, a magas hőmérsékleten csökkenő γ és maga az égés."
+      },
+      "sweet": {
+        "trick": "Az összenyomás melegíti a levegőt, a fal hűti: verseny. A gyors lökés megnyeri, mert a hőnek nincs ideje távozni, és a levegő majdnem olyan forró lesz, mint veszteség nélkül. A lassú elveszíti: a fal elviszi a hőt, ahogy keletkezik, a levegő a szobahőmérséklet közelében marad, ahogy a Boyle-törvény mondja, és semmi sem ég. Hogy mennyire kell összenyomni a levegőt, az attól függ, milyen gyorsan.",
+        "numbers": "Egy tized másodperc alatt huszonötödére sűrítve ennek az oldalnak a levegője 789,2 °C helyett 634,1 °C-ot ér el; a kéz által belevitt 1,95 J-ból a végéig 0,19 J ment a falba. A 14 mm-es furat jobban tartja a hőt, és a vattának akkor egy tized másodperc alatt csak 4,4-es sűrítés kell, de minden sűrítés 4,6-szor annyi erőbe kerül: 25-nél már a szűk dugattyúnak is 257 N kell a végén."
+      },
+      "symbols": {
+        "T": "a levegő hőmérséklete",
+        "T0": "szobahőmérséklet: a levegőé az elején és a falé",
+        "V": "a levegő térfogata",
+        "V0": "a levegő térfogata a lökés előtt",
+        "r": "sűrítés, V₀/V",
+        "p": "a levegő nyomása",
+        "p0": "a szoba légnyomása, 101 325 Pa",
+        "gamma": "a levegő hőkapacitásainak aránya",
+        "W": "a kéz munkája veszteség nélkül",
+        "Wiso": "a munka szobahőmérsékleten",
+        "t": "a lökés kezdete óta eltelt idő",
+        "tau": "időállandó, amellyel a fal elviszi a levegő hőjét",
+        "k": "a levegő hővezetési tényezője T-n (TPRC)",
+        "j01": "a J₀ Bessel-függvény első zérushelye",
+        "R": "a furat sugara",
+        "ell": "a levegőoszlop hossza a dugattyúig",
+        "L": "a levegőoszlop hossza a lökés előtt",
+        "rstar": "szükséges sűrítés veszteség nélkül",
+        "Tz": "a tapló gyulladási hőmérséklete",
+        "Vdot": "milyen gyorsan változik a térfogat",
+        "ts": "a lökés ideje"
+      }
+    },
+    "checks": {
+      "cases": {
+        "piston": {
+          "engine": {
+            "title": "A Wikipédia motorja: 753,6 K",
+            "setting": "Ennek az oldalnak a dugattyúja veszteség nélkül, 10-szeresére sűrítve 300 K-ről (26,85 °C).",
+            "reads": "Egy benzinmotor hengere: 1 L-t 0,1 L-re nyomnak össze, a levegő kétatomos molekulákból álló gáz, γ = 7/5, kb. 300 K-ről és 1 barról: 753 K, azaz 479 °C végső hőmérséklet. Az ideális gáz hőcsere nélkül összenyomva állandóan tartja a T·V^(γ−1) értéket.",
+            "why": "Az oldal lépéseit ellenőrzi a zárt képlettel szemben. Kézzel: 300 K · 10^0,4 = 753,6 K, amit a forrás 753 K-re kerekít."
+          },
+          "ucsb": {
+            "title": "A UC Santa Barbara tűzfecskendője: 44,31 atm",
+            "setting": "Veszteség nélkül, 15-szörösére sűrítve 295 K-ről.",
+            "reads": "A levegőre γ = 1,40, és p₂ = p₁(V₁/V₂)^γ. 15-ös sűrítési aránynál a nyomás a löket alján (1 atm)(15)^1,40 = 44,3 atm, a hőmérséklet (295 K)(15)^0,40 = 870 K.",
+            "why": "A lökés végén mért nyomást ellenőrzi a forrás értékével szemben. Kézzel: 15^1,4 = 44,31 atmoszféra."
+          },
+          "cotton": {
+            "title": "Vatta veszteség nélkül: 3,956",
+            "setting": "Veszteség nélkül, 20 °C-ról, vattával.",
+            "reads": "A pamutszálak 455 °F-on (235 °C) gyulladnak, és fényesen felvillannak, de nem tartják meg a parazsat. Az ideális gáz hőcsere nélkül összenyomva állandóan tartja a T·V^(γ−1) értéket.",
+            "why": "Az oldal által felezéssel talált legkisebb sűrítést ellenőrzi. Kézzel: (508,15 K/293,15 K)^(5/2) = 3,956.",
+            "step": "Egyetlen forrás sem adja meg a sűrítést. A T·V^(γ−1) értéket a T₀ szobahőmérséklettől a T_z gyulladási hőmérsékletig állandónak véve V₀/V = (T_z/T₀)^(1/(γ−1)); 455 °F 508,15 K."
+          },
+          "work": {
+            "title": "25-szörösre sűrítve: 2,206 J",
+            "setting": "Ennek az oldalnak a dugattyúja, 6,5 mm és 10 cm, veszteség nélkül, 25-szörösre sűrítve.",
+            "reads": "A gáz munkája W = ∫P dV, és W = −α·P₁V₁·((V₂/V₁)^(1−γ) − 1), ahol α a szabadsági fokok száma osztva 2-vel. A tűzdugattyúk nagyjából 25:1 arányban sűrítenek; a kicsik furata 6–7 mm.",
+            "why": "Az oldal által lépésenként összegzett munkát ellenőrzi a zárt képlettel szemben. Kézzel: 5/2 · 101 325 Pa · 3,318 cm³ · (25^0,4 − 1) = 2,206 J, a levegőn végzett munka."
+          },
+          "slow": {
+            "title": "Lassú lökés: Boyle 202 650 Pa-ja",
+            "setting": "20 s alatt felére összenyomva, a fal hőt vesz fel.",
+            "reads": "Lassan nyomva a munka által keltett hő a gázból a cső falába áramlik, és a hőmérséklet nagyjából állandó marad; túl lassan összenyomva a hő a környezetbe távozik. A Boyle-törvény: állandó hőmérsékleten a nyomás és a térfogat szorzata nem változik, P₁V₁ = P₂V₂.",
+            "why": "Azt ellenőrzi, hogy a fal időállandója miatt egy lassú lökés a Boyle-törvényt követi. Kézzel: 2 · 101 325 Pa = 202 650 Pa; az oldal 0,24 %-kal fölötte végez, a levegő 0,7 K-nel melegebb a szobánál; egy század megengedett."
+          }
+        }
+      },
+      "symbols": {
+        "piston_T2": "a levegő hőmérséklete a sűrítés után",
+        "piston_T1": "a levegő hőmérséklete előtte",
+        "piston_V12": "sűrítés: a térfogat előtte osztva az utánival",
+        "piston_gamma": "a levegő hőkapacitásainak aránya",
+        "piston_p2": "nyomás a sűrítés után",
+        "piston_p1": "nyomás előtte",
+        "piston_r": "legkisebb sűrítés a taplóhoz",
+        "piston_Tz": "a vatta gyulladási hőmérséklete",
+        "piston_T0": "szobahőmérséklet",
+        "piston_W": "a gáz munkája (sűrítéskor negatív)",
+        "piston_alpha": "a szabadsági fokok száma osztva 2-vel",
+        "piston_P1": "nyomás a sűrítés előtt",
+        "piston_V1": "térfogat a sűrítés előtt",
+        "piston_p2_pa": "nyomás a lassú sűrítés után",
+        "piston_p1_pa": "a szoba légnyomása"
+      }
+    }
+  }
+}

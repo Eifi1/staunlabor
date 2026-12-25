@@ -7,6 +7,7 @@ import { formatNumber } from "@/shared/lib/format";
 import type { CurveKind, RaceAnalysis, RaceBall, RaceRequest } from "@/shared/types";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
+import { CHECKS } from "./checks/race";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -64,6 +65,7 @@ export function RacePage() {
   return (
     <ExhibitFrame
       exhibit="race"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.race.at.tracks")}</p>

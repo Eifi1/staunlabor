@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "sweetspot": {
+      "at": {
+        "rod": "Delante de usted hay una vara suelta, de 72 cm de largo y 328 g, más o menos como una raqueta de tenis. El mango está a la izquierda. Un golpe breve da en la vara desde abajo.",
+        "blow": "Golpee cerca de la punta y el mango salta hacia el golpe. Golpee en el centro y toda la vara cede, con el mango. Entre ambos hay un sitio con el que el mango se queda donde está. La vara, sin embargo, aún vibra; solo deja de vibrar con un golpe un poco más hacia fuera, pero entonces el mango vuelve a saltar.",
+        "weight": "Ponga un peso en la vara y los dos sitios se desplazan. También una mano es un peso así."
+      },
+      "view_scene": "La vara suelta tras el golpe, con el punto de agarre, el centro de percusión y el nodo",
+      "view_chart": "Sacudida y vibración en el punto de agarre para cada lugar del golpe",
+      "view_trick": "El golpe descompuesto: la vara se desplaza, gira y hace ambas cosas a la vez",
+      "scene": {
+        "after": "{{ms}} ms después del golpe",
+        "blow": "golpe",
+        "hand": "mano",
+        "percussion": "centro de percusión",
+        "node": "nodo"
+      },
+      "play": {
+        "title": "Golpear y sentir",
+        "hint": "Elija dónde cae el golpe y fíjese en el punto del mango.",
+        "caption": "200 veces más lento que en la realidad; la flexión está dibujada cuatro veces mayor. A trazos: dónde estaba la vara. El punto del mango es donde la mano siente el golpe.",
+        "to_percussion": "Sin sacudida",
+        "to_node": "Sin vibración",
+        "hit": "Lugar del golpe",
+        "hit_hint": "Medido desde el extremo del mango, como todos los lugares de esta página. La punta está a 72 cm.",
+        "grip": "Punto de agarre",
+        "grip_hint": "El punto en el que la mano siente el golpe. No tiene masa propia ni sujeta la vara.",
+        "weight": "Peso en la vara",
+        "weight_hint": "Un pequeño bloque fijado a la vara.",
+        "weight_at": "Lugar del peso",
+        "weight_at_hint": "Desde el extremo del mango.",
+        "hand_on": "Añadir la masa de una mano",
+        "hand_off": "Quitar el peso",
+        "status": {
+          "with": "El mango se va con el golpe, a {{v}} m/s.",
+          "against": "El mango salta hacia el golpe, a {{v}} m/s.",
+          "still": "Sin sacudida: el mango se queda al principio donde está.",
+          "buzzes": "Además vibra, al principio a hasta {{v}} m/s.",
+          "quiet": "En el mango no vibra nada."
+        },
+        "percussion_tile": "Centro de percusión",
+        "off_rod": "no está en la vara",
+        "node_tile": "Nodo",
+        "jolt_tile": "Sacudida en el mango",
+        "with_note": "con el golpe",
+        "against_note": "hacia el golpe",
+        "still_note": "sin sacudida",
+        "buzz_tile": "Vibración en el mango",
+        "pitch_tile": "Frecuencia de la vibración",
+        "axle_tile": "Impulso sobre un eje fijo",
+        "swing_tile": "Como péndulo, ida y vuelta",
+        "no_swing": "el centro de masas no está más allá del punto de agarre"
+      },
+      "chart": {
+        "caption": "A qué velocidad un golpe arrastra el punto de agarre y a qué velocidad lo hace vibrar, según dónde caiga. Cada una de las dos curvas baja a cero en un sitio propio. Vertical a trazos: su golpe.",
+        "axis_speed": "velocidad en el punto de agarre (m/s)",
+        "axis_hit": "lugar del golpe, cm desde el mango",
+        "jolt": "sacudida",
+        "buzz": "vibración"
+      },
+      "trick": {
+        "caption": "Un golpe en el centro de percusión, descompuesto en dos movimientos. Los números: la velocidad en el punto de agarre.",
+        "push": "desplazar",
+        "turn": "girar",
+        "both": "ambos"
+      },
+      "sweet": {
+        "trick": "El golpe hace dos cosas a la vez: empuja toda la vara y, como cae al lado del centro de masas, también la gira. En el mango ambas se oponen: el empuje se lo lleva, el giro lo lanza hacia atrás. Si el golpe da en el centro de percusión, allí se anulan justo.",
+        "two": "Pero una vara no es rígida. Se dobla con el golpe y sigue vibrando como la lámina de un xilófono. Dos sitios, los nodos, no participan, y quien golpea un nodo no provoca esa vibración. En este modelo el centro de percusión está a 48,7 cm del extremo del mango y el nodo exterior a 55,9 cm: un mismo golpe no evita a la vez la sacudida y la vibración.",
+        "real": "¿Dónde hay que golpear, entonces? El físico Rod Cross golpeó una vara así con una pelota de tenis, primero colgada suelta y luego sujeta en la mano. Suelta, los dos sitios estaban donde el cálculo los espera. En la mano, el centro de percusión se desdibujó, y el golpe que mejor se sentía era el del nodo, a algo más de un quinto de la longitud desde la punta. En una raqueta de tenis, según Cross, el nodo suele estar cerca del centro de las cuerdas, y ahí es donde mejor se siente el golpe; en raquetas muy rígidas el mejor sitio está más cerca del mango. En un bate de béisbol suelto, el nodo y el centro de percusión distan solo 1 cm, más o menos; en las manos, también allí el centro de percusión se desplaza hacia el mango.",
+        "home": "El centro de percusión de un palo se encuentra también sin golpes: cuélguelo por el punto de agarre de modo que oscile libremente y, al lado, un objeto pequeño y pesado de un hilo. Cuando ambos oscilan igual de rápido, el hilo mide lo que dista el centro de percusión del punto de agarre."
+      },
+      "model": {
+        "intro": "La vara está suelta y solo actúa sobre ella el golpe, tan breve que mientras tanto nada se mueve. Primero se la considera rígida.",
+        "jolt": "A qué velocidad se mueve el punto de agarre tras el golpe: el empuje da el primer término, el giro el segundo, que al otro lado del centro de masas cuenta como negativo.",
+        "jolt_numbers": "Con un golpe de 1 N·s en el centro, el punto de agarre a 2 cm del extremo se va con él a 3,05 m/s; con un golpe a 66 cm del extremo del mango salta hacia atrás a 4,15 m/s. El golpe de 1 N·s es un supuesto: es el impulso que lleva una pelota de tenis de 57 g a 17,5 m/s.",
+        "percussion": "El paréntesis se anula: a esa distancia más allá del centro de masas está el centro de percusión.",
+        "percussion_numbers": "Si una vara uniforme se sujeta justo por el extremo, son dos tercios de su longitud desde el agarre, aquí 48 cm. Para el punto de agarre a 2 cm son 48,7 cm. A cada punto de agarre le corresponde un sitio distinto.",
+        "buzz_intro": "Ahora la vara puede doblarse. Oscila con una forma fija: el centro sube cuando los extremos bajan. Entre medias están los dos nodos, que quedan quietos, en la vara sola a un 22,4 % de la longitud desde cada extremo.",
+        "buzz": "A qué velocidad vibra como máximo el punto de agarre al principio. Depende de cuánto oscila la forma en el lugar del golpe y cuánto en el punto de agarre. Si uno de los dos es cero, allí no vibra nada.",
+        "buzz_numbers": "En este modelo, un golpe en el centro de percusión aún hace vibrar el punto de agarre a 3,64 m/s, y un golpe en el nodo lo lanza hacia atrás a 1,72 m/s. La vibración es aquí la más fuerte posible: una pelota blanda se queda más tiempo en la vara y la excita menos.",
+        "hand": "Una mano tiene masa. Si se cuenta como Cross, 0,5 kg a 7 cm del extremo, el centro de percusión pasa, para el mismo punto de agarre, de 48,7 a 41,1 cm, y el nodo solo de 55,9 a 54,9 cm. Los dos sitios distan ahora 14 cm."
+      },
+      "computed": {
+        "intro": "La sacudida y el centro de percusión son fórmulas cerradas. Para la vibración hace falta la forma en que oscila una vara libre por ambos extremos.",
+        "shape": "La ecuación de la viga para la forma, con el lugar medido en longitudes de la vara. Ambos extremos están libres de fuerza y de momento; en la vara sola eso solo es posible si se cumple la segunda ecuación. Su menor solución mayor que cero es λ = 4,730.",
+        "weight": "En el peso, la tercera derivada de la forma da un salto, porque hace falta una fuerza para que el peso oscile con la vara. La página lleva la forma desde el extremo del mango hasta la punta y va partiendo por la mitad un intervalo de λ hasta que allí también desaparecen fuerza y momento. Las vibraciones superiores se omiten.",
+        "pitch": "La frecuencia de la vibración. Cross midió la vara sola, 193 Hz; con la masa de la mano la página calcula 167 Hz. Sujeta en la mano midió 171 Hz.",
+        "axle": "Si un eje fijo sujeta el punto de agarre, debe aportar el impulso que lo mantiene quieto. Si el golpe da en el centro de percusión, es cero: por eso un tope a dos tercios del ancho de la puerta es el que menos sacude las bisagras.",
+        "swing": "Colgada del punto de agarre, la vara oscila como un péndulo de hilo que llega hasta el centro de percusión. Para el punto de agarre a 2 cm son 46,7 cm y 1,37 s ida y vuelta.",
+        "sources": "La vara, la frecuencia y la masa de la mano son de Rod Cross, «Center of percussion of hand-held implements», American Journal of Physics 72 (2004); allí están también las ecuaciones de la vara rígida, y las de la viga libre en Wikipedia. Con qué fuerza excita un golpe la vibración está deducido aquí.",
+        "left_out": "Se omite: cuánto tiempo permanece la pelota en la vara (en Cross unos 8 ms, más que una oscilación de la vara); que una mano es ancha y blanda, empuja y amortigua; las vibraciones superiores; las cuerdas y la forma de una raqueta real; y el movimiento de la raqueta antes del golpe."
+      },
+      "symbols": {
+        "v": "velocidad del punto de agarre justo tras el golpe, positiva en el sentido del golpe",
+        "J": "impulso del golpe",
+        "M": "masa de la vara y el peso",
+        "p": "distancia del punto de agarre al centro de masas",
+        "b": "distancia del centro de masas al lugar del golpe, al otro lado",
+        "I": "momento de inercia respecto al centro de masas",
+        "A": "mayor velocidad de la vibración en el punto de agarre",
+        "MS": "masa de la vara sola",
+        "phi": "forma de la vibración, 2 en los extremos de la vara sola",
+        "x": "lugar del golpe",
+        "grip": "punto de agarre",
+        "lambda": "número propio de la forma; cuanto mayor, más alta la frecuencia",
+        "f": "frecuencia de la vibración",
+        "f0": "frecuencia de la vara sola, 193 Hz",
+        "lambda0": "λ de la vara sola, 4,730",
+        "S": "impulso del eje sobre la vara",
+        "T": "duración de una oscilación, ida y vuelta",
+        "g0": "aceleración de la gravedad"
+      }
+    },
+    "checks": {
+      "cases": {
+        "sweetspot": {
+          "two_thirds": {
+            "title": "Sujeta por el extremo: 48 cm",
+            "setting": "La vara sola de 72 cm, con el punto de agarre justo en el extremo.",
+            "reads": "En una vara uniforme el centro de percusión está a dos tercios de la longitud desde el extremo sujeto.",
+            "why": "Comprueba la fórmula del centro de percusión. A mano: 2/3 · 72 cm = 48 cm."
+          },
+          "two_cm": {
+            "title": "A dos centímetros del extremo: 48,7 cm",
+            "setting": "La misma vara, con el punto de agarre a 2 cm del extremo, donde Cross había pegado un sensor.",
+            "reads": "La fuente da 23,3 cm desde el otro extremo.",
+            "why": "Comprueba que el punto de agarre se cuenta bien. A mano: 72 − 23,3 = 48,7 cm. En la medición, Cross halló el sitio cerca de los 22 cm desde el otro extremo."
+          },
+          "thrown": {
+            "title": "Golpe en la punta: 5,59 m/s hacia atrás",
+            "setting": "La vara sola de 328 g, un golpe de 1 N·s justo en la punta, el punto de agarre a 2 cm del extremo.",
+            "reads": "La velocidad de un punto al otro lado del centro de masas, por empuje y giro.",
+            "why": "Comprueba el tamaño y el sentido de la sacudida. A mano: I = 0,328 · 0,72²/12 = 0,01417 kg·m², así que 1/0,328 − 0,34 · 0,36/0,01417 = −5,59 m/s."
+          },
+          "node": {
+            "title": "El nodo medido: 15,8 cm",
+            "setting": "La vara sola, golpeada en el nodo exterior.",
+            "reads": "Cross midió los nodos de su vara a 15,8 cm de cada extremo.",
+            "why": "Comprueba la forma de la vibración con una medición. La página calcula 16,1 cm, un 2,1 % más."
+          },
+          "hand": {
+            "title": "Con la masa de una mano: 33 cm desde la punta",
+            "setting": "0,5 kg a 7 cm del extremo del mango, con el punto de agarre justo en el extremo.",
+            "reads": "Cross calcula con una mano de 0,5 kg: el centro de percusión pasa de 24 a 33 cm, contados desde la punta.",
+            "why": "Comprueba el centro de masas y el momento de inercia con un peso. La página calcula 33,4 cm; la fuente redondea por el camino."
+          },
+          "held_pitch": {
+            "title": "Medido en la mano: 171 Hz",
+            "setting": "0,5 kg a 7 cm del extremo del mango, en lugar de la mano.",
+            "reads": "Sujeta en la mano, la vara vibraba a 171 en vez de 193 Hz.",
+            "why": "Comprueba cómo cambia un peso la vibración. La página calcula 167 Hz, un 2,5 % menos; una mano es ancha y blanda, y el peso aquí es un punto."
+          }
+        }
+      },
+      "symbols": {
+        "sweetspot_ell": "lugar del centro de percusión, desde el extremo del mango",
+        "sweetspot_g": "punto de agarre, desde el extremo del mango",
+        "sweetspot_p": "distancia del punto de agarre al centro de masas",
+        "sweetspot_I": "momento de inercia respecto al centro de masas",
+        "sweetspot_M": "masa de la vara y el peso",
+        "sweetspot_L": "longitud de la vara",
+        "sweetspot_v": "velocidad del punto de agarre",
+        "sweetspot_J": "impulso del golpe",
+        "sweetspot_b": "distancia del centro de masas al lugar del golpe",
+        "sweetspot_d": "distancia del nodo al extremo más cercano",
+        "sweetspot_f": "frecuencia de la vibración",
+        "sweetspot_f0": "frecuencia de la vara sola",
+        "sweetspot_lambda": "λ con el peso",
+        "sweetspot_lambda0": "λ de la vara sola"
+      }
+    }
+  }
+}

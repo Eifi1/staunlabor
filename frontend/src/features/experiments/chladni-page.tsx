@@ -8,6 +8,7 @@ import { useTones } from "@/shared/lib/use-tones";
 import type { ChladniModes } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
+import { CHECKS } from "./checks/chladni";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
@@ -90,6 +91,7 @@ export function ChladniPage() {
   return (
     <ExhibitFrame
       exhibit="chladni"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.chladni.at.plate")}</p>

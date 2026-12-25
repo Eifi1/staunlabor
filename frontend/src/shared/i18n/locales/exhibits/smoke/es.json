@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "smoke": {
+      "view": "El tambor de humo en sección transversal, con la membrana hundida por el aro que rodea el agujero, y el anillo de humo que sale volando de él hacia arriba",
+      "at": {
+        "drum": "Un tambor ancho y plano, de casi dos metros de diámetro y lleno de humo, está a la altura de la cadera. Su parte superior es una membrana tensada con un agujero de 30 cm en el centro, rodeado por un aro que se presiona hacia abajo.",
+        "press": "Presione el aro y un anillo de humo sale volando del agujero y sube a través de la sala. Si presiona demasiado fuerte, el humo solo se arremolina y se dispersa; si presiona demasiado suave, no ocurre nada en absoluto. Lo mejor es aproximadamente medio segundo."
+      },
+      "play": {
+        "title": "En el tambor",
+        "hint": "Arrastre el aro hacia abajo y suéltelo, rápido o despacio, o pulse el botón: la rapidez decide si vuela un anillo.",
+        "hint_auto": "Tres pulsaciones seguidas: un golpe seco, medio segundo y un empuje lento. Observe qué saca cada una por el agujero.",
+        "press": "Presionar",
+        "auto": "Automático: tres pulsaciones",
+        "auto_hint": "Un golpe seco de {{fast}} s, una pulsación de {{best}} s y un empuje lento de {{slow}} s, uno tras otro.",
+        "duration": "Duración de la pulsación",
+        "depth": "Cuánto se hunde",
+        "drag": "O arrastre el aro hacia abajo en el dibujo y suéltelo.",
+        "last": "Última pulsación",
+        "jet": "Aire que sale del agujero",
+        "reynolds": "Número de Reynolds del anillo",
+        "speed": "Velocidad del anillo",
+        "force": "Fuerza sobre la mano",
+        "verdict": {
+          "ring": "Vuela un anillo",
+          "too_fast": "Demasiado fuerte: el humo se arremolina y se dispersa",
+          "too_slow": "Demasiado suave: el humo se aleja a la deriva",
+          "none": "Presione el aro"
+        }
+      },
+      "change": {
+        "title": "Modifique la exposición",
+        "hint": "Los valores reales de la exposición no están publicados; estos son los que ve un visitante: un tambor de unos 1.9 m y 30 cm de profundidad, un agujero de 30 cm y una membrana que se hunde 8 cm como máximo.",
+        "diameter": "Diámetro del tambor",
+        "hole": "Agujero",
+        "ring": "Aro alrededor del agujero",
+        "stroke": "Pulsación más profunda",
+        "tension": "Tensión de la membrana",
+        "tension_hint": "Valor supuesto: cuánto se tensa la membrana. Solo cambia la fuerza sobre la mano, no el anillo.",
+        "draught": "Corriente de aire en la sala (modelo)",
+        "draught_hint": "Un anillo más lento que el aire de la sala es arrastrado antes de formarse. Ajustado para que una pulsación más lenta que aproximadamente 1.3 s no produzca nada.",
+        "turbulent": "Turbulento a partir de (modelo)",
+        "turbulent_hint": "Por encima de este número de Reynolds, el anillo es turbulento y difumina su humo. Ajustado para que una pulsación más rápida que aproximadamente 0.2 s no produzca ningún anillo visible."
+      },
+      "model": {
+        "intro": "La pulsación expulsa aire del tambor; el aire que sale del agujero se enrolla en un anillo; lo rápido y lo fuerte que sea el anillo decide si vuela.",
+        "area": "El aro empuja la membrana hacia abajo, y la membrana entre el aro y el borde adopta la forma de una membrana tensada. El tambor pierde este volumen por cada centímetro de pulsación.",
+        "jet": "Ese volumen sale por el agujero, que es once veces más pequeño y baja con el anillo: el aire sale de él doce veces más rápido de lo que baja la mano.",
+        "circulation": "El aire expulsado se enrolla en un anillo de vórtice; su circulación, la fuerza con que gira, es la mitad de la integral del cuadrado de la velocidad del aire, menos el cuadrado de la velocidad con que baja el borde del agujero.",
+        "formation": "Un anillo no admite más que una columna de aire de cuatro diámetros del agujero de largo; una más larga deja tras de sí un chorro. Aquí, una pulsación completa da 3,3.",
+        "speed": "Un anillo vuela a una velocidad que fijan su circulación y su tamaño, tanto más rápido cuanto más fuerte gira.",
+        "reynolds": "Su número de Reynolds dice lo turbulento que es: por encima de un umbral, el anillo suelta su humo en su estela.",
+        "hand": "La mano nota la elasticidad de la membrana y la contrapresión del aire, que crece con el cuadrado de la rapidez."
+      },
+      "symbols": {
+        "v": "el volumen expulsado",
+        "x": "cuánto se hunde el aro",
+        "aeff": "el área efectiva del tambor",
+        "rbig": "el radio del tambor",
+        "a": "el radio del aro alrededor del agujero",
+        "rh": "el radio del agujero",
+        "u": "la velocidad del aire que sale del agujero",
+        "ah": "el área del agujero",
+        "gamma": "la circulación del anillo",
+        "t": "el tiempo",
+        "l": "la longitud de la columna de aire expulsada",
+        "d": "el diámetro del agujero",
+        "uring": "la velocidad del anillo",
+        "rring": "el radio del anillo",
+        "core": "el radio del núcleo del anillo",
+        "re": "el número de Reynolds del anillo",
+        "nu": "la viscosidad cinemática del aire",
+        "f": "la fuerza sobre la mano",
+        "k": "la rigidez de la membrana",
+        "tension": "la tensión de la membrana",
+        "rho": "la densidad del aire",
+        "z": "la altura del anillo sobre el agujero",
+        "alpha": "lo rápido que se ensancha un anillo turbulento"
+      },
+      "computed": {
+        "system": "La pulsación en sí no necesita avanzar en el tiempo paso a paso: la circulación del anillo es una suma sobre la pulsación tal como se muestrea, también la que usted hace arrastrando el aro. El vuelo son dos ecuaciones diferenciales, altura y radio, resueltas con el método de Runge–Kutta de cuarto orden cada 10 ms: un anillo laminar conserva su tamaño y solo se frena porque la viscosidad engrosa su núcleo; uno turbulento se ensancha al volar, conservando su impulso, y se frena con el cubo de su tamaño.",
+        "a0": "el radio del núcleo cuando se forma el anillo"
+      },
+      "sweet": {
+        "window": "La rapidez lo es todo: una pulsación completa produce un anillo entre {{fastest}} s y {{slowest}} s, y el mejor hacia {{best}} s.",
+        "fast": "Más rápido, el anillo gira con tanta fuerza que se vuelve turbulento y reparte su humo por el aire.",
+        "slow": "Más lento, se mueve menos deprisa que el propio aire de la sala, que se lleva la bocanada antes de que se haya formado.",
+        "both": "Ambas cosas crecen juntas con la rapidez — la intensidad del anillo y su velocidad —, por eso la ventana tiene dos extremos.",
+        "force": "Y la mano paga por una pulsación rápida: la contrapresión del aire crece con el cuadrado de la rapidez, {{fast}} N en un golpe seco frente a {{slow}} N en un empuje lento, en el que solo cuenta la membrana.",
+        "assumed": "Lo que se supone: los dos umbrales, ajustados a la exposición (un anillo sale mejor con aproximadamente medio segundo), el tamaño del anillo y de su núcleo, como los tienen los anillos medidos, y la tensión de la membrana. Se dejan fuera la oscilación propia de la membrana y la succión al soltar.",
+        "none": "Con estos ajustes ninguna pulsación produce un anillo: la ventana se ha cerrado.",
+        "open_slow": "Con tan poca corriente, una presión completa forma un anillo a cualquier ritmo más lento que {{fastest}} s: ninguno es demasiado lento para el aire de la sala; solo un golpe más rápido se vuelve turbulento.",
+        "open_fast": "Con un umbral tan alto, una presión completa forma un anillo a cualquier ritmo más rápido que {{slowest}} s: ningún golpe se vuelve turbulento; solo a una presión más lenta se la lleva el aire.",
+        "open_both": "Con estos ajustes, toda presión completa forma un anillo, por rápida o lenta que sea."
+      },
+      "chart": {
+        "duration": "Duración de la pulsación",
+        "reynolds": "Número de Reynolds",
+        "threshold": "Turbulento a partir de",
+        "speed": "Velocidad del anillo",
+        "draught": "Corriente de aire en la sala",
+        "force": "Fuerza sobre la mano"
+      },
+      "figures": {
+        "fastest": "Pulsación más rápida",
+        "slowest": "Pulsación más lenta",
+        "best": "Mejor pulsación",
+        "ratio": "Salida de aire por velocidad de la mano",
+        "stroke": "Columna de aire, en diámetros del agujero"
+      }
+    },
+    "checks": {
+      "cases": {
+        "smoke": {
+          "membrane_area": {
+            "title": "Cuánto aire expulsa una pulsación",
+            "setting": "El tambor de la página: 1,9 m de ancho, un agujero de 30 cm en un aro de 40 cm.",
+            "reads": "El aro hunde la membrana consigo; entre el aro y el borde, la membrana tensada adopta la forma w(r) = x·ln(R/r)/ln(R/a). Sumado anillo a anillo, el tambor pierde 0,80 m² por metro de pulsación, 11,3 veces el área del agujero.",
+            "why": "Comprueba la cifra «Salida de aire por velocidad de la mano» de la página: 11,30. Aquí la membrana se suma en 4000 anillos; la página calcula la integral en forma cerrada.",
+            "step": "Con la membrana en reposo, el lado izquierdo de la ecuación de la fuente desaparece: u″ + u′/r = 0, es decir, (r·u′)′ = 0 y u = A + B·ln r. En el borde u = 0; en el aro, tanto como se hunde con la pulsación."
+          },
+          "slug_length": {
+            "title": "La columna de aire de una pulsación completa",
+            "setting": "Como arriba; una pulsación completa de 8 cm en medio segundo.",
+            "reads": "Lo que pierde el tambor tiene que salir por el agujero: 11,3 veces más rápido que la mano. Como el agujero baja con la mano, el aire sale de él a 12,3 veces la velocidad de la mano; a lo largo de toda la pulsación, la columna llega a ser 12,3 veces más larga que el recorrido de la mano.",
+            "why": "Comprueba la cifra «Columna de aire, en diámetros del agujero» de la página: 98 cm de aire, 3,28 diámetros del agujero.",
+            "step": "La primera fuente da la continuidad, A₁v₁ = A₂v₂; la segunda, que la velocidad respecto al agujero es la velocidad en la sala más la del agujero. El área A_eff es la del caso anterior, con la forma de la membrana tomada de la tercera fuente."
+          },
+          "ring_speed": {
+            "title": "La velocidad del anillo",
+            "setting": "Como arriba; el anillo de una pulsación completa de medio segundo.",
+            "reads": "Un anillo de vórtice de núcleo delgado vuela a U = Γ/(4πR)·(ln(8R/a) − ¼): la fórmula de Kelvin. La página toma el anillo de 0,6 diámetros del agujero de ancho y su núcleo, de 0,35 veces esa medida.",
+            "why": "Comprueba la fórmula con la que la página determina el vuelo y el «demasiado lento»: 1,511 m/s a partir de la circulación que la página halla para esta pulsación. La circulación misma no la comprueba este caso."
+          }
+        }
+      },
+      "symbols": {
+        "a_eff": "volumen que pierde el tambor por metro de pulsación",
+        "a_hole": "área del agujero",
+        "ring_radius": "radio del aro que se presiona",
+        "hole_radius": "radio del agujero",
+        "drum_radius": "radio del tambor",
+        "r_skin": "distancia al centro del tambor",
+        "u_skin": "cuánto se hunde allí la membrana",
+        "AB_const": "dos constantes, fijadas por el borde y el aro",
+        "slug": "longitud de la columna de aire",
+        "hole_d": "diámetro del agujero",
+        "press_depth": "cuánto se hunde el aro",
+        "ring_u": "velocidad del anillo de humo",
+        "circulation": "circulación del anillo",
+        "ring_r": "radio del anillo de humo",
+        "core_a": "radio de su núcleo"
+      }
+    }
+  }
+}

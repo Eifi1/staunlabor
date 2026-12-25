@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "capstan": {
+      "at": {
+        "post": "A steel bollard stands on the quay. A boat pulls at its line, the line lies round the bollard, and you hold its other end in your hand.",
+        "turns": "Without a turn you would have to pull as hard as the boat. Lay turn after turn round the bollard: with each you need the same share less, and after three turns your hand holds what pulls more than a hundred times harder.",
+        "ease": "Ease off a little and the rope slips, and then the same pull no longer stops it again. Hauling the boat in round the fixed bollard, on the other hand, you can hardly do."
+      },
+      "view_scene": "The bollard from above with the rope, the boat and the hand",
+      "view_along": "The tension along the rope",
+      "view_trick": "The share of the boat's pull the hand needs, over the turns",
+      "play": {
+        "title": "Wind, hold, ease off",
+        "hint": "Wind the rope round the bollard a quarter turn at a time (−¼ and +¼), choose the rope and the bollard, and set how hard the boat pulls and your hand holds. “Just enough” lays as many quarter turns as it takes to hold; once the rope slips, it takes more. “Start again” lays the rope on again with one turn.",
+        "less": "A quarter turn less",
+        "more": "A quarter turn more",
+        "enough": "Just enough",
+        "pair": "Rope and bollard",
+        "pairs": {
+          "euler": "Euler's μ = 1/3",
+          "climbing": "Climbing rope on steel",
+          "wire": "Wire rope on a steel bollard",
+          "hmpe": "HMPE mooring line on steel",
+          "custom": "Own coefficient"
+        },
+        "turns": "Turns",
+        "turns_hint": "How often the rope lies round the bollard. At half a turn it comes back towards the boat. The marks: one turn as at the start, and three.",
+        "mu": "Static friction coefficient μ",
+        "mu_hint": "How firmly the rope grips the bollard. Moving this slider chooses your own coefficient; the sliding coefficient is then 93 % of it. The marks: 0.10 the mooring line, 0.15 the wire rope, 0.25 the climbing rope on steel.",
+        "load": "Boat's pull",
+        "load_hint": "How hard the boat pulls at its line. The mark: 20 kN as on this page, as much as the weight of 2 tonnes.",
+        "hand": "Your hand's pull",
+        "hand_hint": "How hard your hand holds the rope's end. The mark: 200 N as on this page, as much as the weight of 20 kg.",
+        "radius": "Bollard's radius",
+        "radius_hint": "How thick the bollard is. It changes nothing about the hold, only how hard the rope presses on it. The mark: 15 cm as on this page.",
+        "caption": "From above: on the left the water with the boat, on the right the quay with the bollard. Each turn is drawn a little further out so that you can count them; the rope is as thick and as dark as it is tense. When the rope runs, dashes run along it.",
+        "moving": {
+          "rest": "holds",
+          "out": "slips",
+          "in": "comes in"
+        },
+        "boat_short": "Boat",
+        "hand_short": "Hand",
+        "turns_short": "Turns: {{n}}",
+        "status": {
+          "holds": "The rope holds: with {{turns}} turns {{hold}} would do, your hand gives {{hand}}. The rest, {{friction}}, is taken by the friction on the bollard.",
+          "holds_alone": "The rope holds: your hand pulls as hard as the boat or harder. It could haul it in only with {{haul}}.",
+          "out": "The rope slips towards the boat: your hand stops it only with {{catch}}, or with {{turns}} turns.",
+          "out_never": "The rope slips towards the boat: your hand stops it only with {{catch}}; ten turns are not enough for that.",
+          "in": "Your hand hauls the boat in: with {{hand}} it pulls harder than the boat and the friction together hold."
+        },
+        "per_turn": "Per turn",
+        "factor": "Gain",
+        "hold": "Holding takes",
+        "catch": "Stopping takes",
+        "haul": "Hauling in takes",
+        "turns_hold": "Turns to hold",
+        "friction": "Friction on the bollard",
+        "press": "Press on the bollard"
+      },
+      "chart": {
+        "caption": "The tension along the rope, on a log scale: on the left where it leaves towards the boat, on the right where it leaves towards the hand, in turns. Where friction works it is a straight line, where the rope lies idle, flat. Dashed: the lowest the tension could fall. The line: your hand.",
+        "axis_turns": "turns",
+        "axis_tension": "tension",
+        "hand_line": "hand"
+      },
+      "trick": {
+        "caption": "What share of the boat's pull is left for the hand, over the turns, on a log scale: a straight line for each rope, since every turn divides by the same factor. The dots: the half and whole turns of Euler's table. Thick: the rope chosen.",
+        "axis_share": "share for the hand"
+      },
+      "sweet": {
+        "trick": "Each turn divides the pull the hand needs by the same factor. So it does not fall by the same amount turn after turn, but by the same times: what one turn makes 4.81 times lighter, three turns make 111 times lighter.",
+        "numbers": "With the climbing rope on steel, after three turns 200 N hold the boat's 20 kN. With Euler's 1/3 one turn divides by 8.12 and three by 535; with the wire rope on the steel bollard by 2.57 and 16.9, with the slippery mooring line by 1.87 and 6.6."
+      },
+      "model": {
+        "intro": "Where the rope lies round the bollard it presses on it: a short piece, bent through the small angle dθ, is pressed against the bollard with T·dθ by the tensions at its two ends. Along the rope, friction can hold at most μ times as much.",
+        "piece": "From piece to piece the tension therefore changes by at most the share μ·dθ (Euler 1769, §§ 7–9): a first-order equation whose solution is an exponential.",
+        "capstan": "The capstan equation, after Euler and Eytelwein: over the whole angle φ, 2π a turn, the tension grows by the factor e^(μφ). The bollard's radius does not appear in it.",
+        "capstan_numbers": "Per turn that is e^(2πμ): with the climbing rope on steel (μ = 0.25) 4.81, with Euler's 1/3 8.12, with the wire rope on the steel bollard (0.15) 2.57, with the HMPE mooring line (0.10) 1.87. Three turns make that 111, 535, 16.9 and 6.6.",
+        "range_intro": "As long as the rope rests, friction can act either way. The hand holds the boat as long as its pull lies between two limits:",
+        "range": "Below, the boat pulls the rope round the bollard towards itself; above, the hand hauls the boat in; in between, the bollard holds whatever it takes (Euler, § 9).",
+        "range_numbers": "For half a turn with his 1/3, Euler reckoned 0.35092 and 2.84965 times the load: holding takes a good third, raising nearly three times as much. On this page one turn of climbing rope needs 4158 N to hold the boat's 20 kN and 96.2 kN to haul it in.",
+        "turns": "How many turns it takes for the hand's T_H to hold the load T_L: the logarithm of their ratio, divided by what one turn brings.",
+        "turns_numbers": "For 20 kN with 200 N, a ratio of 100, the climbing rope takes 2.93 turns. At three turns 180 N already do.",
+        "sliding_intro": "Once the rope runs it slides, and the sliding coefficient μ_k is smaller than the static one μ_s: Kane (2007) measured twelve climbing ropes on steel rings at 0.23 to 0.29 static and 0.22 to 0.27 sliding; on average sliding friction was 93 % of static friction.",
+        "sliding": "To stop a running rope the hand therefore needs more than it took to hold it, and the difference grows with the angle.",
+        "sliding_numbers": "Three turns of climbing rope (0.25 static, 0.23 sliding) hold the 20 kN with 180 N. Once the rope slips it stops only at 262 N, 46 % more; with 200 N it then takes 3.25 turns.",
+        "press": "How hard the rope presses on a metre of bollard: the tension divided by the radius. A thick bollard does not hold better; it only spreads the same press over more rope.",
+        "press_numbers": "Where the boat's 20 kN arrive, the rope presses on a bollard of 15 cm radius with 1333 N per centimetre, on one of 30 cm with 667 N."
+      },
+      "computed": {
+        "system": "Along the rope it is a single first-order equation, dT/dθ = −μ·T from the boat's end, where T = T_L. Cut the rope into K equal pieces and let each piece take away the share μ·Δθ of the tension at its start, and that is Euler's method:",
+        "steps": "The more pieces, the closer the product comes to the exponential, the exact solution.",
+        "steps_numbers": "Three turns of climbing rope: in 12 pieces, a quarter turn each, 0.25 % of the boat's pull would be left for the hand, in 100 pieces 0.80 %, in 1000 pieces 0.888 %; exactly it is 0.898 %.",
+        "solved": "The page computes with the exact solution, without steps. Whether the rope holds, slips or comes in depends on what it did before: a rope at rest starts to slip only below the holding pull, a running one comes to rest again only above the stopping pull. The browser computes the same as the server.",
+        "left_out": "Left out: the rope's weight (Euler shows in §§ 15–24 that a heavy rope holds the load by itself after enough turns); its stretch and its stiffness, which change the ratio for a stiff rope on a thin bollard (Grandgeorge, Sano and Reis, 2022); turns riding over each other; a coefficient that changes with load and speed; how fast a slipping rope runs."
+      },
+      "symbols": {
+        "T": "tension in the rope",
+        "theta": "angle along the rope; dθ a short piece of it",
+        "N": "force with which a piece of rope presses on the bollard",
+        "mu": "static friction coefficient of rope on bollard",
+        "TL": "pull at the boat's end",
+        "TH": "pull at the hand's end",
+        "phi": "whole angle the rope lies round the bollard",
+        "n": "number of turns",
+        "TLH": "pull at the boat and at the hand",
+        "TS": "pull that stops a running rope",
+        "mus": "static friction coefficient",
+        "muk": "sliding friction coefficient",
+        "q": "press of the rope on the bollard per metre",
+        "r": "bollard's radius",
+        "Tk": "tension after the k-th piece",
+        "dtheta": "angle of one piece",
+        "K": "number of pieces"
+      }
+    },
+    "checks": {
+      "cases": {
+        "capstan": {
+          "euler_table": {
+            "title": "Euler's table, 4½ turns: 80.7 N hold 1000 kN",
+            "setting": "Euler's assumption μ = 1/3, four and a half turns; the boat pulls with 1000 kN, the hand with a twelve-thousandth of it, 83.3 N.",
+            "reads": "The tension at the other end is P·e^(−λγ), γ the whole angle; a larger force holds the weight P at rest until it exceeds P·e^(λγ). Euler supposes, as usually happens, λ = 1/3, and reckons a table: at four and a half turns 0.000081 P suffices. If P weighed 1000 livres, 81/1000 of a livre, a twelfth of a livre, would keep it from descending.",
+            "why": "Checks the page's holding pull against Euler's formula and table. By hand: 1,000,000 N · e^(−9π/3) = 80.7 N; Euler: 0.000081 · 1,000,000 N = 81 N."
+          },
+          "euler_half": {
+            "title": "Half a turn: raising takes 2.84965 times the load",
+            "setting": "Euler's μ = 1/3, half a turn, 1000 N on the rope; the hand pulls with 2850 N and just hauls it in.",
+            "reads": "For half a turn and λ = 1/3, with π = 3.14159, the two limits of the counterweight Q are 0.35092 P and 2.84965 P: if Q is lighter, P descends; if heavier, P is raised.",
+            "why": "Checks the upper limit, the pull to haul in. By hand: 1000 N · e^(π/3) = 2849.65 N, Euler's 2.84965 P."
+          },
+          "bollard": {
+            "title": "Wire rope on a steel bollard, three turns: 5.9 %",
+            "setting": "A wire rope on a steel bollard (μ = 0.15), three turns; the boat pulls with 20 kN, the hand with 1200 N.",
+            "reads": "A steel rope laid over a ship's bollard also of steel (μ_H ≈ 0.15) needs at best only about 5.9 % of the force F_z to hold at three full wraps (α = 6π = 1080°); static friction does the rest.",
+            "why": "Checks the share the hand has to hold. By hand: e^(−0.15 · 6π) = 0.0592, the source's 5.9 %."
+          },
+          "samson": {
+            "title": "Mooring line, eighth wrap: 100 t down to 0.66 t",
+            "setting": "An HMPE mooring line on steel (μ = 0.10), eight turns; the load is the weight of 100 t, the hand at the end pulls with 6500 N.",
+            "reads": "Samson's ropes on a steel drum: AmSteel-Blue has μ = 0.10; on the eighth wrap T1 = 100 tons becomes T2 = 0.7 tons. A rope with a higher coefficient takes more load off over the same number of wraps.",
+            "why": "Checks the holding pull for a heavy load. By hand: 980,665 N · e^(−0.10 · 16π) = 6435 N, the weight of 0.656 t, rounded the source's 0.7 tons."
+          },
+          "nimitz": {
+            "title": "Five turns at μ = 0.6: a factor of 153,552,935",
+            "setting": "Your own coefficient μ = 0.6, five turns; the load is the weight of two aircraft carriers of 97,000 t each, the hand pulls with the weight of 1.3 kg.",
+            "reads": "The factor of 153,552,935 from five turns round a capstan with a friction coefficient of 0.6 means, in theory, that a small child could hold (but not move) the weight of two Nimitz supercarriers, 97,000 tons each; for the child it would be only a little more than 1 kg.",
+            "why": "Checks the factor e^(μφ) at large numbers. By hand: e^(0.6 · 10π) = 153,552,935; 194,000,000 kg divided by it is 1.26 kg."
+          },
+          "catch": {
+            "title": "Static and sliding, three turns: 1.458 times more",
+            "setting": "The climbing rope on steel (0.25 static, 0.23 sliding), three turns; the boat pulls with 20 kN, the hand with 200 N.",
+            "reads": "The capstan equation holds with the static or the sliding coefficient; when the ratio of the tensions lies outside e^(−μφ) to e^(μφ), the rope slips. Kane measured climbing ropes on steel rings at about 0.25 static and 0.23 sliding; on average sliding friction was 93 % of static friction, similar to the 90 % reported for wire ropes.",
+            "why": "Checks how much more it takes to stop a running rope than to hold a resting one. By hand: e^((0.25 − 0.23) · 6π) = 1.458; 180 N hold, 262 N stop.",
+            "step": "No source gives the ratio. Holding takes T_L·e^(−μ_s·φ) (static friction), stopping T_L·e^(−μ_k·φ) (sliding friction); divided, e^((μ_s − μ_k)·φ) remains."
+          }
+        }
+      },
+      "symbols": {
+        "capstan_Q": "force at the rope's other end (Euler's counterweight)",
+        "capstan_P": "weight of the load",
+        "capstan_lambda": "friction coefficient (Euler's λ)",
+        "capstan_gamma": "whole angle of the rope round the post",
+        "capstan_Qmax": "largest force that does not yet raise the load",
+        "capstan_Fhz": "holding and pulling force",
+        "capstan_muH": "static friction coefficient",
+        "capstan_alpha": "angle of wrap",
+        "capstan_T12": "tension before and after the wraps",
+        "capstan_mu": "friction coefficient",
+        "capstan_theta": "angle of the wraps",
+        "capstan_Tlh": "pull at which the rope slips, and the holding pull",
+        "capstan_phi": "whole angle of the rope",
+        "capstan_musk": "static and sliding friction coefficients"
+      }
+    }
+  }
+}

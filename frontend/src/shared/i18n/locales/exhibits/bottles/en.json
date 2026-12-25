@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "bottles": {
+      "view_organ": "Eight bottles side by side, each with its water, its tone below it",
+      "view_chart": "The tone against the filling: the page's, Helmholtz's formula and the neck as a pipe",
+      "view_trick": "Mass and spring in the empty bottle and in the bottle three quarters full",
+      "at": {
+        "row": "Eight equal bottles stand in a row, each with some water in it. Blow across the mouth and the bottle hums a deep, round tone.",
+        "water": "The more water a bottle holds, the higher it sounds. With the right levels the eight bottles play a scale, and a tune can be blown on them.",
+        "question": "How much water does the eighth bottle need to sound an octave above the empty one? Half full? More?"
+      },
+      "play": {
+        "title": "Fill, blow, play",
+        "hint": "Tap a bottle to blow into it; the “Water” slider fills the chosen one. “Tune” fills all eight to the scale over the empty one, and playing blows the chosen tune.",
+        "tune": "Tune",
+        "blow": "Blow bottle {{n}}",
+        "bottle": "Bottle",
+        "bottles": {
+          "wine": "Wine",
+          "tea": "Tea",
+          "soda": "2 litres"
+        },
+        "melody": "Melody",
+        "melodies": {
+          "scale": "Scale",
+          "twinkle": "Twinkle",
+          "joy": "Joy"
+        },
+        "water": "Water in bottle {{n}}",
+        "water_hint": "How far the water fills the body, from the bottom to the neck. The mark: 75 %, where the formula puts the octave.",
+        "status": "Bottle {{n}}: {{share}} % full, {{hz}} Hz, {{note}} {{cents}} cents, {{over}} cents above the empty one.",
+        "caption": "The eight bottles to scale, the body a cylinder up to the neck, the shoulder only drawn; the water in colour, the chosen bottle outlined in colour. Under each its tone and how full it is.",
+        "tone_tile": "Tone",
+        "formula_tile": "By the formula",
+        "excess_tile": "Formula high by",
+        "water_tile": "Water",
+        "octave_tile": "Octave at",
+        "formula_octave_tile": "By the formula at",
+        "fails_tile": "Formula 5 % high from",
+        "neck_tile": "Neck as a pipe",
+        "effective_tile": "Effective neck length",
+        "sound_tile": "Speed of sound",
+        "volume": "Air in the body, empty",
+        "volume_hint": "The volume up to the neck. The marks: the tea bottle 0.435 L, the wine bottle 0.75 L, the 2-litre bottle.",
+        "neck_l": "Neck length",
+        "neck_l_hint": "From the body to the mouth. The marks: the 2-litre bottle 3.05 cm, the tea bottle 7 cm, the wine bottle 9 cm.",
+        "neck_d": "Neck width",
+        "neck_d_hint": "The inner diameter. The marks: the wine bottle 1.85 cm, the 2-litre bottle 2.22 cm, the tea bottle 2.9 cm.",
+        "air": "Air",
+        "air_hint": "The temperature of the air in the bottle: warmer air carries sound faster, and every tone rises; the scale's levels stay. The mark: 20 °C.",
+        "sound_hint": "A sine tone at the tone of the bottle sounding now, for as long as it sounds."
+      },
+      "chart": {
+        "caption": "The tone against the filling, logarithmic: the page's (solid), Helmholtz's formula (dashed), which runs off to infinity when full to the neck, and the neck alone as a pipe closed by the water (dotted). The vertical line: from here on the formula is 5 % high. The dots: the eight bottles, the chosen one as a ring.",
+        "axis_share": "% full",
+        "axis_hz": "Hz",
+        "neck_line": "neck as a pipe",
+        "fails_line": "formula +5 %",
+        "formula_line": "formula",
+        "tone_line": "page"
+      },
+      "trick": {
+        "caption": "The empty bottle and the same three quarters full, to scale: the air in the neck is the mass, the air in the body the spring. Four times shorter, the spring is four times as stiff, and the formula's tone twice as high.",
+        "empty": "empty: {{hz}} Hz",
+        "quarter": "¾ full: {{hz}} Hz",
+        "mass": "mass in the neck, spring in the body"
+      },
+      "model": {
+        "intro": "Blown across the mouth, the jet of air drags the air in the neck with it, and it swings to and fro. The air in the body is squeezed and stretched by it and pushes it back. The water takes the air's place in the body.",
+        "formula": "Helmholtz's formula (Wikipedia, “Helmholtz resonance”): A is the neck's cross-section, V the air in the body, L′ the neck's length together with the air that swings along at either end. For a neck whose outer end stands free that is L + 1.5·r (Monteiro et al. 2018; Irvine 2004).",
+        "spring": "Why: the air in the neck is a mass m, the air in the body a spring K, the stiffer the less air it has. Mass and spring swing with √(K/m); the density ρ cancels.",
+        "speed": "The speed of sound in dry air (Wikipedia, “Speed of sound”): 343.2 m/s at 20 °C.",
+        "formula_numbers": "The page's wine bottle: 750 cm³ in a body 7 cm across and 19.5 cm tall, the neck 18.5 mm across and 9 cm long, 10.4 cm with its ends. Empty, the formula gives 101.5 Hz.",
+        "scale": "The tone goes as 1/√V: a quarter of the air gives twice the tone, the octave. For s semitones of equal temperament, each a ratio of 2^(1/12) (Wikipedia, “Equal temperament”), the air must fall to 2^(−s/6); w_s is the share of the body the water then fills, the same for every bottle.",
+        "scale_numbers": "The major scale over the empty bottle by the formula: 0, 20.6, 37.0, 43.9, 55.5, 64.6, 71.9 and 75.0 % full. Three quarters full is the octave.",
+        "neck_intro": "But the formula holds only while the wavelength is much longer than the bottle (Rayleigh, “The Theory of Sound” §303; Monteiro et al.). The higher the tone, the shorter the wave, and the neck is soon no longer short against it: its air is then not just a mass, a wave runs in it too.",
+        "neck": "The page's tone: the neck as a pipe of length L′, open at the top, closed below by the air in the body as a spring (derived). While x is small this is the formula; the tone lies below it by the factor 1/√(1 + A·L′/(3V)).",
+        "full": "Full to the neck, the formula has no tone left; it grows without bound. The neck alone then sounds as a pipe closed below by the water: a quarter wave, c/(4L′).",
+        "neck_numbers": "Empty, the wine bottle sounds at 100.8 Hz, a G2 and 49 cents; the formula is 0.6 % above. Three quarters full, where the formula promises the octave, it sounds 198.0 Hz, 32 cents flat: the octave takes 75.9 % water, 570 mL instead of 562.5 mL. From 87.7 % the formula is 5 % high, the neck then a twelfth of the wavelength long (x = 0.52); at 95 % 12 % high. Full to the neck: 826 Hz."
+      },
+      "computed": {
+        "system": "The air in the neck is a plug of mass ρAL′. Pushed ξ into the bottle, it squeezes the air in the body by A·ξ, and its pressure pushes it back: an oscillation of second order without damping.",
+        "motion": "Mass times acceleration equals the spring's force: the solution is a pure cosine swing at Helmholtz's frequency.",
+        "solved": "No time loop: Helmholtz's tone is a closed formula, the page's tone the root of x·tan x = A·L′/V between 0 and π/2, found by halving to the last bit. The level for a tone the page finds the same way, by halving over the share of the body; so for all eight bottles of the scale.",
+        "left_out": "Left out: the body's own wave, its air a single spring (a tall bottle sounds a little lower); the shoulder, since the body is a cylinder up to the neck; how the end corrections change as the water nears the neck; the breath, whose lip and jet lengthen the mouth and which is warmer than the room; the glass, the losses, the overtones."
+      },
+      "sweet": {
+        "trick": "The spring is the air in the body. If water fills three quarters of it, a quarter of the air is left; each push of the plug squeezes it four times as hard, the spring is four times as stiff. The mass in the neck stays the same, and √4 = 2: the tone doubles, an octave.",
+        "numbers": "By the formula every bottle therefore needs three quarters water for the octave, the wine bottle 562.5 mL. Because a wave runs in the neck itself, it needs a little more: 75.9 %. The tea bottle with its wide, long neck 78.6 %, the 2-litre bottle with its short one 75.2 %."
+      },
+      "symbols": {
+        "fH": "tone by Helmholtz's formula",
+        "c": "speed of sound in the air",
+        "A": "neck's cross-section",
+        "V": "air in the body",
+        "Leff": "effective length of the neck, with both ends",
+        "L": "neck's length",
+        "r": "neck's radius",
+        "m": "mass of the air in the neck",
+        "rho": "density of the air",
+        "K": "spring constant of the air in the body",
+        "theta": "temperature of the air",
+        "s": "semitones above the empty bottle",
+        "fs": "tone of the empty bottle and s semitones above it",
+        "Vs": "air in the empty bottle and for s semitones",
+        "ws": "share of the body the water fills",
+        "x": "2π·f·L′/c, the neck in radians of the wave",
+        "f": "the page's tone",
+        "full": "no air left in the body",
+        "xi": "how far the plug moves into the bottle",
+        "t": "time"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bottles": {
+          "inta": {
+            "title": "Ra Inta's resonator after Wolfe: 89.82 Hz",
+            "setting": "A body of 2.92 L, as wide as the sphere, 17.7 cm, the neck 8 cm long and 3.25 cm across (8.3 cm²), at 20 °C.",
+            "reads": "Ra Inta took a spherical Helmholtz resonator with a volume of 0.00292 m³ and a cylindrical neck with length 0.080 m and cross-sectional area 0.00083 m². The length of the neck is increased by one baffled and one unbaffled end effect, giving it an effective length of 0.105 m; with a speed of sound of 343 m/s the expression gives 90 Hz. The resonant frequency is f_H = (v/2π)·√(A/(V₀·L_eq)). The length of the neck appears in the denominator because the inertia of the air in the neck is proportional to it; the volume, because the spring constant of the air in the cavity is inversely proportional to it. For an unflanged outer end, L′ = L + 1.5·a.",
+            "why": "Checks the page's formula on an example with every number given. By hand: 343/(2π)·√(0.00083/(0.00292·0.105)) = 89.82 Hz. The page takes its own ends, 1.5 radii, so 104.4 mm, and 343.2 m/s, and gets 90.14 Hz, 0.4 % above; allowed is 1 %, as far as his effective length and his rounded speed of sound differ from the page's."
+          },
+          "tea": {
+            "title": "The tea bottle of Monteiro et al.: 223.4 Hz",
+            "setting": "Their bottle empty: 435 cm³ up to the neck, the neck 29 mm across and 70 mm long, at 22.3 °C.",
+            "reads": "The bottle is filled with water up to the neck (7.0 cm below the opening), and the scale reads 435 g: the cavity volume is V = 435 cm³. Its neck: d = 29.0 mm, L = 70 mm. L′ is the equivalent length of the neck accounting for the end correction, which for an unflanged outer end is L′ = L + 1.5·a. The expressions are valid provided that the linear dimensions are smaller than the wavelength (L ≪ λ, a ≪ λ, h ≪ λ). In their experiment the sound speed obtained is c = 345(5) m/s, an uncertainty of less than 2 %; at 22.3 °C this agrees well with the reference value, 344 m/s. For dry air, c ≈ 331.32 m/s·√(1 + θ/273.15).",
+            "why": "Checks the page's formula and speed of sound against a measurement. By hand: 345/(2π)·√(6.61 cm²/(435 cm³·91.75 mm)) = 223.4 Hz; the page takes 344.6 m/s at 22.3 °C and gets 223.1 Hz, 0.13 % below. Allowed is what the measurement leaves open: ±5 m/s, 1.45 %."
+          },
+          "sprite": {
+            "title": "Irvine's 2-litre bottle, blown: 106 Hz",
+            "setting": "2 L up to the neck, the neck 0.875 in (22.2 mm) across and 1.2 in (30.5 mm) long, at 20 °C.",
+            "reads": "Le = L + 1.5·r. Each bottle opening had an inside diameter of 0.875 inch, with an area of 0.60 inch². In each case the measured frequency was slightly lower than the calculated frequency. Sprite, 2 litres: calculated 110 Hz, measured 106 Hz, 3.8 %; Arrowhead, 0.5 litre: 236 and 209 Hz, 12.9 %. The resonant frequency is f_H = (v/2π)·√(A/(V₀·L_eq)).",
+            "why": "Checks the page's tone against a blown bottle. The page gives 110.6 Hz, 4.4 % above the measured 106 Hz. Allowed is as far as Irvine's own four bottles lay below his formula, 12.9 %: his volumes are the labels' contents, not the air up to the neck."
+          },
+          "octave": {
+            "title": "A quarter of the air, an octave: 2",
+            "setting": "The wine bottle, the eighth three quarters full, against the empty one.",
+            "reads": "The resonant frequency is f_H = (v/2π)·√(A/(V₀·L_eq)). The volume of the cavity appears in the denominator because the spring constant of the air in the cavity is inversely proportional to its volume. The 12-note chromatic scale employs a semitone ratio equal to the 12th root of 2 (¹²√2 ≈ 1.05946).",
+            "why": "Checks that by the formula a quarter of the air gives the octave. By hand: √(V/(V/4)) = √4 = 2, and twelve semitones are (¹²√2)¹² = 2.",
+            "step": "No source says this for a bottle with water. The formula goes as 1/√V; the water only shrinks the air in the body, neck and speed of sound stay, so V/4 gives twice the tone."
+          },
+          "end": {
+            "title": "The end corrections: 1.4333 radii",
+            "setting": "The wine bottle, its neck 18.5 mm across.",
+            "reads": "Monteiro et al. and Irvine take L′ = L + 1.5·r for a neck with an unflanged outer end. Levine and Schwinger calculated the end correction of ideal cylindrical tubes to be 0.6133·r. Rayleigh: α denotes the correction for one end; for an infinitely long tube α cannot be so great as ·82422 R, and the real value is probably not far from ·82 R. Wolfe: the extra length added to the neck's geometrical length is typically (and very approximately) 0.6 times the radius at the outside end and one radius at the inside end.",
+            "why": "Checks the page's end corrections, 1.5 radii, against the sum of the two calculations: 0.6133 outside without a flange and 0.82 inside, where the neck opens into the body as into a wall, are 1.4333 radii; the page is 4.7 % above. Allowed is as far as Wolfe's “very approximate” 1.6 radii lie above, 11.6 %."
+          },
+          "series": {
+            "title": "The neck as a pipe, three quarters full: 198.09 Hz",
+            "setting": "The wine bottle, the eighth three quarters full.",
+            "reads": "The inertial mass of the air in the neck is m = ρ₀·L·S₀, the spring constant K = ρ₀·S₀²·c²/V₀, and ω₀ = √(K/m) = c·√(S₀/(V₀·L)). A tube closed at one end has resonances at f = n·v/(4L), n odd. Rayleigh: the suppositions are not strictly correct for actual resonators, but near enough to the mark; they become rigorous only in the limit when the wavelength is indefinitely great in comparison with the dimensions of the vessel. For dry air, c ≈ 331.32 m/s·√(1 + θ/273.15).",
+            "why": "Checks the root of x·tan x = q, which the page finds by halving, against its series. By hand: q = A·L′/V = 0.149; the formula gives 202.94 Hz, divided by √(1 + q/3) = 1.0245 that is 198.09 Hz; the page finds 198.03 Hz. Allowed is 10⁻³: the series' next terms, from q²/90 of the tone on, make 2.9·10⁻⁴.",
+            "step": "No source gives the tone of a bottle whose neck is not short against the wave. The air in the neck as a pipe of length L′, open at the top and closed below by the spring K = ρc²A²/V, has its lowest tone where x·tan x = A·L′/V with x = 2πfL′/c; the series x·tan x = x² + x⁴/3 + … gives x² ≈ q/(1 + q/3), and for small x Helmholtz's formula."
+          }
+        }
+      },
+      "symbols": {
+        "bottles_fH": "tone by Helmholtz's formula",
+        "bottles_v": "speed of sound",
+        "bottles_c": "speed of sound",
+        "bottles_A": "neck's cross-section",
+        "bottles_V": "air in the body",
+        "bottles_Leq": "effective length of the neck, with the end corrections",
+        "bottles_L": "neck's length",
+        "bottles_a": "neck's radius",
+        "bottles_x": "x = 2πfL′/c",
+        "bottles_f": "the page's tone",
+        "bottles_fm": "measured tone",
+        "bottles_end": "both end corrections together",
+        "bottles_ends": "end correction outside and inside",
+        "bottles_q": "q = A·L′/V"
+      }
+    }
+  }
+}

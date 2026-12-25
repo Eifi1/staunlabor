@@ -10,6 +10,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
 import { CrystalgrowComputed, CrystalgrowModel, CrystalgrowTrick } from "./crystalgrow-sections";
 import { GrainView, HillChart } from "./crystalgrow-views";
+import { CHECKS } from "./checks/crystalgrow";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton } from "./play-controls";
@@ -53,6 +54,7 @@ export function CrystalgrowPage() {
   return (
     <ExhibitFrame
       exhibit="crystalgrow"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.crystalgrow.at.brine")}</p>

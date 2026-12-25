@@ -9,6 +9,7 @@ import { useChartHue } from "@/shared/state/palette-store";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { ConeFrontView, ConeSideView } from "./cone-views";
+import { CHECKS } from "./checks/cone";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { sameBuild, settingNumber, useCheckSetting, useTakeCheckRequest, type CheckSetting } from "./check-setting";
@@ -89,6 +90,7 @@ export function ConePage() {
   return (
     <ExhibitFrame
       exhibit="cone"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.cone.at.rails")}</p>

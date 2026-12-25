@@ -1,0 +1,203 @@
+{
+  "experiments": {
+    "egg": {
+      "at": {
+        "kitchen": "Un classico della cucina: una pentola d’acqua che bolle a gran bollore, un uovo dal frigorifero e un orologio. Quanti minuti finché l’albume è rappreso e il tuorlo ancora liquido?",
+        "question": "Un uovo piccolo è pronto prima di uno grande, uno dal tavolo della cucina prima di uno dal frigorifero. E in montagna lo stesso uovo ci mette di più, anche se l’acqua bolle con la stessa forza: lassù bolle più fredda."
+      },
+      "places": {
+        "zurich": "Zurigo",
+        "st_moritz": "St. Moritz",
+        "jungfraujoch": "Jungfraujoch",
+        "free": "Altra quota"
+      },
+      "play": {
+        "title": "L’uovo nella pentola",
+        "hint": "Scegliete l’uovo, il luogo e come lo volete, e lasciate correre l’orologio. A sinistra l’uovo tagliato a metà come immagine termica, a destra come appare.",
+        "size": "Taglia",
+        "size_of": "{{size}} ({{mass}} g)",
+        "start": "L’uovo viene",
+        "starts": {
+          "fridge": "dal frigorifero (4 °C)",
+          "room": "dal tavolo della cucina (20 °C)"
+        },
+        "place": "Dove sta la pentola",
+        "wish": "Come lo volete?",
+        "wishes": {
+          "soft": "alla coque",
+          "medium": "bazzotto",
+          "hard": "sodo"
+        },
+        "speeds": {
+          "30": "½ min al secondo",
+          "60": "1 min al secondo",
+          "120": "2 min al secondo"
+        },
+        "ready": "L’uovo è nell’acqua bollente. Avviate l’orologio.",
+        "running": "L’uovo bolle da {{time}} min.",
+        "done_soft": "Dopo {{time}} min il vostro uovo è alla coque: il bordo del tuorlo è a 63 °C, il suo centro a {{centre}} °C.",
+        "done_medium": "Dopo {{time}} min il vostro uovo è bazzotto: il bordo del tuorlo è rappreso a 70 °C, il suo centro è a {{centre}} °C.",
+        "done_hard": "Dopo {{time}} min il vostro uovo è sodo: anche il centro del tuorlo è a 70 °C.",
+        "restart": "Nuovo uovo",
+        "heat": "Immagine termica",
+        "look": "Tagliato a metà",
+        "water_at": "Acqua: {{water}} °C",
+        "view": "L’uovo tagliato a metà dopo {{time}} min: {{centre}} °C al centro, {{edge}} °C al bordo del tuorlo, in acqua a {{water}} °C",
+        "caption": "Un uovo di {{mass}} g, calcolato come una sfera di {{diameter}} cm, in acqua a {{water}} °C. A sinistra la temperatura nel taglio, il bordo del tuorlo tratteggiato. A destra ciò che si è rappreso: l’albume diventa bianco tra 60 e 85 °C, il tuorlo si rapprende tra 65 e 70 °C."
+      },
+      "figures": {
+        "time": "Tempo di cottura",
+        "centre": "Centro del tuorlo",
+        "edge": "Bordo del tuorlo",
+        "water": "L’acqua bolle a",
+        "wish_soft": "Alla coque dopo",
+        "wish_medium": "Bazzotto dopo",
+        "wish_hard": "Sodo dopo"
+      },
+      "chart": {
+        "temperature": "Temperatura",
+        "time": "Tempo",
+        "centre": "Centro del tuorlo",
+        "edge": "Bordo del tuorlo",
+        "water": "Acqua",
+        "minutes": "Tempo di cottura",
+        "altitude": "Quota sul livello del mare"
+      },
+      "change": {
+        "title": "L’uovo e la pentola, con precisione",
+        "hint": "Scegliete liberamente il peso, la temperatura di partenza e la quota.",
+        "mass": "Peso dell’uovo",
+        "mass_hint": "Le taglie dell’UE: S sotto i 53 g, M da 53 a 63 g, L da 63 a 73 g, XL da 73 g in su.",
+        "start": "Temperatura quando lo si immerge",
+        "start_hint": "Frigorifero 4 °C, cucina 20 °C.",
+        "altitude": "Quota sul livello del mare",
+        "altitude_hint": "Fino a 5000 m; più in alto, più fredda bolle l’acqua.",
+        "diameter": "Diametro della sfera",
+        "pressure": "Pressione dell’aria",
+        "water": "Punto di ebollizione dell’acqua",
+        "tau": "Costante di tempo R²/(π²α)",
+        "times": "Tempo di cottura secondo la serie intera",
+        "formula": "Formula dell’uovo di Williams, alla coque"
+      },
+      "model": {
+        "intro": "L’uovo è calcolato come una sfera di un solo materiale, l’albume: pesante quanto l’uovo e denso quanto l’albume, 1,038 g/cm³. Un uovo di taglia M da 58 g diventa così una sfera di 4,74 cm di diametro, un uovo S da 48 g una di 4,45 cm, un uovo XL da 78 g una di 5,24 cm.",
+        "ball": "Il raggio della sfera pesante quanto l’uovo: la massa divisa per la densità dà il suo volume.",
+        "heat": "Nell’acqua bollente, la sua superficie ha fin dal primo istante la temperatura dell’acqua. Da lì il calore procede verso l’interno tanto in fretta quanto lo consente la diffusività termica α: 1,41·10⁻⁷ m²/s per l’albume.",
+        "series": "Per una sfera che parte ovunque alla stessa temperatura, questa equazione ha una soluzione esatta, una serie. I suoi termini diventano piccoli tanto più in fretta quanto più a lungo bolle l’uovo; al centro rimane della differenza con l’acqua 2·Σ(−1)ⁿ⁺¹·e^(−n²π²αt/R²).",
+        "done": "L’uovo è pronto quando un punto è abbastanza caldo. Il tuorlo è un terzo dell’uovo, quindi il suo bordo si trova a 0,691 del raggio. Alla coque significa qui: il bordo del tuorlo a 63 °C, come per Williams. Bazzotto: il bordo a 70 °C, dove il tuorlo si rapprende, il centro ancora morbido. Sodo: anche il centro a 70 °C.",
+        "formula": "Tenendo solo il primo termine della serie, il tempo si calcola direttamente: è la formula dell’uovo del fisico Charles Williams. Per un uovo di 57 g dal frigorifero in acqua a 100 °C dà 4,5 min, la serie intera 4,9 min. Williams stesso ne indica il limite: il solo primo termine basta dopo 0,1·R²/α; l’uovo alla coque è pronto già a 0,075·R²/α.",
+        "air": "L’acqua bolle non appena la pressione del suo vapore raggiunge quella dell’aria. Come la pressione dell’aria cala con la quota lo dice la formula barometrica per lo strato più basso dell’atmosfera standard statunitense, in cui l’aria si raffredda di 6,5 °C per chilometro.",
+        "boil": "A quale temperatura la pressione di vapore dell’acqua raggiunge quella pressione lo dice l’equazione di Antoine. A Zurigo (408 m) l’acqua bolle a 98,6 °C, a St. Moritz (1822 m) a 94,0 °C, alla stazione dello Jungfraujoch (3454 m) a 88,5 °C."
+      },
+      "symbols": {
+        "R": "raggio della sfera",
+        "M": "massa dell’uovo",
+        "rho": "densità dell’albume",
+        "T": "temperatura nell’uovo",
+        "t": "tempo da quando l’uovo è nell’acqua",
+        "r": "distanza dal centro",
+        "alpha": "diffusività termica dell’albume",
+        "kappa": "conducibilità termica dell’albume",
+        "c": "capacità termica specifica dell’albume",
+        "TW": "temperatura dell’acqua bollente",
+        "T0": "temperatura dell’uovo quando lo si immerge",
+        "n": "numero del termine",
+        "TD": "temperatura che deve raggiungere il bordo del tuorlo: 63 °C per alla coque",
+        "p": "pressione dell’aria a quella quota",
+        "p0": "pressione dell’aria al livello del mare, 101 325 Pa",
+        "Theta0": "temperatura dell’aria al livello del mare, 288,15 K",
+        "L": "variazione della temperatura dell’aria per metro di quota, −0,0065 K/m",
+        "h": "quota sul livello del mare",
+        "g": "gravità",
+        "ML": "massa molare dell’aria",
+        "Rstar": "costante dei gas",
+        "p_mmhg": "pressione dell’aria in millimetri di mercurio",
+        "ABC": "costanti di Antoine per l’acqua: 8,07131, 1730,63, 233,426"
+      },
+      "sweet": {
+        "water": "Il trucco: l’uovo non è pronto dopo un tempo fisso, ma quando il bordo del tuorlo raggiunge i 63 °C. Ciò che conta è di quanto l’acqua è più calda di quei 63 °C: 35,6 °C a Zurigo, solo 25,5 °C allo Jungfraujoch. Più piccolo è lo scarto, più dura l’ultimo tratto. Un uovo M dal frigorifero è alla coque dopo 5,1 min a Zurigo, dopo 6,5 min allo Jungfraujoch, un buon quarto più tardi.",
+        "size": "Conta anche la taglia: il tempo cresce con il quadrato del diametro. A Zurigo un uovo XL da 78 g richiede 6,2 min, un uovo S da 48 g 4,5 min.",
+        "start": "E preso dal tavolo della cucina invece che dal frigorifero, lo stesso uovo M a Zurigo è alla coque già dopo 4,1 min.",
+        "chart_hint": "I minuti di cottura – alla coque, bazzotto, sodo – in funzione della quota, per il vostro uovo. I tre luoghi sono segnati."
+      },
+      "computed": {
+        "system": "Qui nulla è calcolato passo dopo passo nel tempo. Ogni temperatura è la serie, sommata finché i suoi termini scendono sotto 10⁻¹⁸; ogni tempo di cottura la pagina lo trova dimezzando 64 volte un intervallo di tempo.",
+        "data": "Le proprietà dell’albume – c = 3,7 J/(g·K), κ = 5,4·10⁻³ W/(cm·K), ρ = 1,038 g/cm³ – vengono dalla tabella di Williams secondo Polley, Snyder e Kotnour (1980). L’atmosfera standard statunitense, le costanti di Antoine per l’acqua e le temperature a cui albume e tuorlo si rapprendono vengono da Wikipedia. S, M, L e XL sono le classi di peso dell’UE, calcolate con 48, 58, 68 e 78 g.",
+        "check": "I test della pagina calcolano una seconda volta, passo dopo passo a volumi finiti, il calore che entra nell’uovo e lo confrontano con la serie. Il calcolo avviene nel vostro browser, con le stesse formule del motore del sito.",
+        "left_out": "Lasciato fuori: il guscio; la forma dell’uovo – il calcolo usa una sfera dello stesso peso; che il tuorlo conduce il calore un po’ più lentamente dell’albume; che l’acqua si raffredda quando vi si immerge l’uovo; il calore che richiede la coagulazione; che albume e tuorlo non si rapprendono a una sola temperatura ma in un intervallo e con il tempo – Williams vede qui il motivo per cui la sua formula dà tempi troppo brevi in montagna; e il tempo meteorologico, che sposta la pressione dell’aria e con essa il punto di ebollizione."
+      }
+    },
+    "checks": {
+      "cases": {
+        "egg": {
+          "formula": {
+            "title": "La formula dell’uovo di Williams",
+            "setting": "Un uovo di 57 g dal frigorifero (4 °C) in acqua a 100 °C, alla coque: il bordo del tuorlo a 63 °C.",
+            "reads": "Williams: t = β·M^(2/3)·ln(0,76·(T_egg − T_water)/(T_yolk − T_water)) con β = c·ρ^(1/3)/(κ·π²·(4π/3)^(2/3)); per l’albume c = 3,7 J/(g·K), κ = 5,4·10⁻³ W/(cm·K), ρ = 1,038 g/cm³.",
+            "why": "Verifica il primo termine della serie al bordo del tuorlo, che la pagina mostra come formula dell’uovo: 272,0 s, poco più di quattro minuti e mezzo, come scrive Williams. Lui arrotonda il fattore a 0,76; per un tuorlo del 33 % dell’uovo vale 0,760."
+          },
+          "centre": {
+            "title": "Il centro dopo dieci minuti",
+            "setting": "Lo stesso uovo, 600 s in acqua a 100 °C.",
+            "reads": "La serie di Williams: T(r,t) = T_water + (T_egg − T_water)·(2a/(πr))·Σ (−1)^(N−1)/N·sin(Nπr/a)·exp(−N²π²t/τ₀), con τ₀ = c·ρ·a²/κ e a il raggio della sfera di 57 g.",
+            "why": "Verifica la temperatura al centro che mostra l’immagine termica della pagina: 57,53 °C. Con il solo primo termine sarebbero 57,05 °C."
+          },
+          "scale": {
+            "title": "La scala dei tempi di Williams",
+            "setting": "Un uovo di 57 g; si misura R²/(π²α) diviso per la massa elevata a due terzi.",
+            "reads": "La tabella di Williams (da Polley, Snyder e Kotnour, 1980) dà per l’albume β = 27 s·g^(−2/3), da c = 3,7 J/(g·K), κ = 5,4·10⁻³ W/(cm·K) e ρ = 1,038 g/cm³.",
+            "why": "Verifica raggio e diffusività con le loro unità: 27,05 s·g^(−2/3). Con il raggio in metri e α in cm²/s il tempo sarebbe sbagliato di un fattore diecimila."
+          },
+          "jungfraujoch": {
+            "title": "Il punto di ebollizione allo Jungfraujoch",
+            "setting": "La pentola alla stazione dello Jungfraujoch, a 3454 m sul livello del mare.",
+            "reads": "La formula barometrica dell’atmosfera standard statunitense: P = P_b·(T_b/(T_b + L_b·(H − H_b)))^(g₀M₀/(R*·L_b)), con 101 325 Pa, 288,15 K e −6,5 K/km al livello del mare; l’equazione di Antoine per l’acqua: log₁₀ p = 8,07131 − 1730,63/(233,426 + T), p in mmHg.",
+            "why": "Verifica la temperatura dell’acqua che la pagina prende per lo Jungfraujoch: 88,51 °C a 661,5 hPa.",
+            "step": "Un passo dalle fonti: l’acqua bolle dove la sua pressione di vapore secondo Antoine raggiunge la pressione dell’aria secondo la formula barometrica. Si risolve quindi l’equazione di Antoine per T, T = B/(A − log₁₀ p) − C, e vi si inserisce la pressione dell’aria in mmHg (760 mmHg = 101 325 Pa)."
+          },
+          "noaa": {
+            "title": "Il punto di ebollizione a 3048 m",
+            "setting": "La pentola a 10 000 piedi, 3048 m sul livello del mare.",
+            "reads": "La tabella della NOAA in Wikipedia: a 10 000 ft (3048 m) l’acqua pura bolle a 193,6 °F (89,8 °C).",
+            "why": "Verifica la formula barometrica e l’equazione di Antoine con una tabella che non viene da esse: la pagina dice 89,87 °C, 0,07 °C sopra la tabella."
+          },
+          "hard": {
+            "title": "L’uovo sodo",
+            "setting": "L’uovo di 57 g dal frigorifero in acqua a 100 °C, sodo: il centro a 70 °C.",
+            "reads": "Williams: per t > 0,1·τ₀ basta il primo termine, T(r,t) ≈ T_water + (T_egg − T_water)·(2a/(πr))·sin(πr/a)·exp(−π²t/τ₀). Il tuorlo si rapprende a 70 °C (Wikipedia).",
+            "why": "Verifica il tempo che la pagina dà per un uovo sodo, secondo la serie intera: 742,2 s, 12,4 min. Il solo primo termine dice 743,7 s; l’uovo sodo è pronto solo a 0,19·τ₀, dove gli altri termini quasi non contano più.",
+            "step": "Un passo dalle fonti: al centro (a/(πr))·sin(πr/a) tende a 1, e l’equazione si risolve per il tempo: t = (τ₀/π²)·ln(2·(T_egg − T_water)/(70 °C − T_water))."
+          }
+        }
+      },
+      "symbols": {
+        "egg_t": "tempo di cottura",
+        "egg_beta": "scala dei tempi di Williams",
+        "egg_M": "massa dell’uovo",
+        "egg_Tegg": "temperatura dell’uovo quando lo si immerge",
+        "egg_Twater": "temperatura dell’acqua",
+        "egg_Tyolk": "temperatura al bordo del tuorlo, 63 °C",
+        "egg_c": "capacità termica specifica dell’albume",
+        "egg_rho": "densità dell’albume",
+        "egg_kappa": "conducibilità termica dell’albume",
+        "egg_T": "temperatura nell’uovo",
+        "egg_r": "distanza dal centro",
+        "egg_a": "raggio della sfera",
+        "egg_N": "numero del termine",
+        "egg_tau0": "tempo di Williams c·ρ·a²/κ",
+        "egg_props": "capacità termica, densità e conducibilità termica dell’albume",
+        "egg_alpha": "diffusività termica dell’albume",
+        "egg_P": "pressione dell’aria a quella quota",
+        "egg_Pb": "pressione dell’aria al livello del mare, 101 325 Pa",
+        "egg_Tb": "temperatura dell’aria al livello del mare, 288,15 K",
+        "egg_Lb": "variazione della temperatura dell’aria per metro di quota, −0,0065 K/m",
+        "egg_H": "quota sul livello del mare",
+        "egg_g0M0R": "gravità, massa molare dell’aria e costante dei gas",
+        "egg_Tboil": "punto di ebollizione dell’acqua",
+        "egg_p": "pressione dell’aria in millimetri di mercurio",
+        "egg_ABC": "costanti di Antoine per l’acqua: 8,07131, 1730,63, 233,426",
+        "egg_Tset": "temperatura a cui il tuorlo si rapprende, 70 °C"
+      }
+    }
+  }
+}

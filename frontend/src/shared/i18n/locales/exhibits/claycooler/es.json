@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "claycooler": {
+      "at": {
+        "pots": "Una vasija pequeña de barro está dentro de una grande, con arena mojada entre las dos. En la pequeña hay verdura, y un paño mojado cubre ambas. No hay enchufe.",
+        "play": "Eche agua en la arena y espere. ¿Cuánto se enfría la verdura? ¿Y qué pasa cuando el aire es húmedo?"
+      },
+      "view_scene": "Dos vasijas de barro, una dentro de otra, en corte, con arena mojada entre ellas y verdura dentro; de la pared y del paño sube vapor",
+      "view_chart": "Temperatura del aire, de la vasija y de la verdura durante 48 horas con una sola carga de agua",
+      "view_trick": "Temperatura de la vasija mojada desde el aire seco hasta el húmedo, con viento flojo y fuerte",
+      "scene": {
+        "hour": "tras {{h}} h",
+        "air": "Aire",
+        "humidity": "Humedad",
+        "wind": "Viento",
+        "pot": "Vasija",
+        "food": "Verdura",
+        "water": "Agua en la arena"
+      },
+      "chart": {
+        "up": "°C",
+        "hours": "horas",
+        "humidity": "humedad en %",
+        "air": "aire",
+        "pot": "vasija",
+        "food": "verdura",
+        "wet": "termómetro mojado",
+        "calm": "vasija, viento de 0,2 m/s",
+        "windy": "vasija, viento de 5 m/s",
+        "caption": "Una carga de agua, 48 horas. Mientras la arena está mojada, la vasija sigue fresca. Después vuelve a calentarse hasta la temperatura del aire."
+      },
+      "play": {
+        "title": "La vasija en la vasija",
+        "hint": "Deje pasar los dos días. Compare luego el desierto con el calor húmedo.",
+        "caption": "Las vasijas en corte. Cuanto más oscura la arena, más agua contiene. Las líneas onduladas son agua que se evapora: cuantas más hay, más agua se va.",
+        "desert": "Desierto",
+        "damp": "Calor húmedo",
+        "mild": "Día de verano",
+        "hour": "Tiempo desde el riego",
+        "hour_hint": "Al principio, la vasija y la verdura están tan calientes como el aire.",
+        "air": "Temperatura del aire",
+        "air_hint": "La vasija está a la sombra, y las paredes de alrededor están tan calientes como el aire. En el modelo no hay día ni noche.",
+        "humidity": "Humedad del aire",
+        "humidity_hint": "Cuánto vapor de agua contiene el aire, comparado con lo máximo que admite a esta temperatura.",
+        "wind": "Viento",
+        "wind_hint": "A qué velocidad pasa el aire junto a la vasija. En interiores suele ser menos de 1 m/s; 5 m/s es fuera una brisa débil (fuerza 3).",
+        "water": "Agua en la arena",
+        "water_hint": "Se echa una sola vez, al principio.",
+        "status": {
+          "dry": "El agua se agotó en la hora {{dry}}. La vasija vuelve a calentarse hasta la temperatura del aire; la verdura está ahora a {{food}} °C.",
+          "damp": "El aire es demasiado húmedo: se evapora poco, y la vasija queda como mucho {{drop}} °C más fría que él.",
+          "cooling": "El agua se evapora y la vasija se enfría. La verdura está ahora a {{food}} °C y va hacia {{pot}} °C mientras la arena esté mojada.",
+          "cold": "Fresca: la verdura está a {{food}} °C, {{less}} °C menos que el aire. Así sigue mientras la arena esté mojada."
+        },
+        "pot_tile": "La vasija mojada llega a",
+        "drop_tile": "Más fría que el aire en",
+        "wet_tile": "Termómetro mojado",
+        "litres_tile": "Agua en un día",
+        "dry_tile": "La arena se seca tras",
+        "lasts": "El agua dura más de 48 horas",
+        "coldest_tile": "Verdura más fresca",
+        "from_air_tile": "Calor del aire",
+        "from_walls_tile": "Calor que irradia el entorno"
+      },
+      "model": {
+        "intro": "Para evaporarse, el agua necesita calor. El barro mojado se lo da y se enfría. Pero cuanto más frío está, más calor entra de fuera y menos se evapora. A cierta temperatura ambas cosas son iguales. Ahí se queda la vasija.",
+        "balance": "A la izquierda está el calor que se lleva el agua al evaporarse. A la derecha, lo que llega de fuera: el calor del aire que pasa y la radiación del entorno.",
+        "balance_numbers": "En el desierto de la página, a 38 °C, 15 % de humedad y 0,5 m/s de viento, son 27 W del aire y 31 W de radiación. Juntos evaporan 2,1 L de agua al día. La vasija se queda a 23,1 °C.",
+        "loss": "Cuánto se evapora depende del vapor: justo sobre el barro mojado el aire está lleno de él; más lejos contiene menos. Cuanto mayor es la diferencia, más rápido se va el agua. En aire húmedo es pequeña.",
+        "loss_numbers": "A 30 °C y 85 % la vasija queda solo 1,8 °C más fría que el aire; a 30 °C y 40 % son 8,0 °C.",
+        "analogy": "El mismo aire lleva calor a la vasija y se lleva vapor de ella. Por eso lo uno se deduce de lo otro: el doble de calor significa también el doble de vapor.",
+        "wet": "En el modelo, la vasija no baja de lo que marca un termómetro mojado. En el desierto de la página son 19,0 °C. El mismo límite vale para una persona que suda:",
+        "measured": "Las vasijas reales enfrían menos que este modelo. En Malí, unos investigadores midieron en 2017 en tales vasijas dobles 6,7 °C menos que en el aire de media diaria, con menos del 40 % de humedad y medias diarias de 29 a 37 °C. El modelo daría 11,2 °C a 33 °C y 25 %. Algunas vasijas estaban al sol o en un rincón sin corriente. Además, el modelo está mojado por todas partes y no conoce techos calientes.",
+        "cloth": "El paño importa: en el cálculo más detallado del mismo grupo de investigación, con el paño seco se pierde el 72 % del enfriamiento.",
+        "milk": "No es un frigorífico. El MIT D-Lab escribe que estos enfriadores no sirven para lo que debe estar siempre por debajo de 20 °C, como medicamentos, carne y lácteos. Los tomates, las berenjenas y las verduras de hoja duran más en ellos, también porque dentro hay humedad.",
+        "history": "Los cántaros porosos que enfrían su agua son muy antiguos. La vasija en la vasija con arena mojada la dio a conocer en los años noventa Mohamed Bah Abba en el norte de Nigeria. En 2001 recibió por ello un premio Rolex."
+      },
+      "computed": {
+        "system": "Para el paso del tiempo, el navegador calcula con dos cuerpos: la vasija con su arena y su paño, y la verdura de dentro. Cada uno tiene la misma temperatura en todas partes.",
+        "pot": "La vasija se calienta con lo que llega de fuera y de la verdura, y se enfría con lo que se lleva el agua. Para enfriarla 1 °C tienen que salir 86,5 kJ. Cuando ya no hay agua, la última parte desaparece.",
+        "food": "La verdura, 3 kg tratados como agua, solo intercambia calor con la vasija. Con qué facilidad es una suposición: 8 W por metro cuadrado y grado. Por eso la verdura va con retraso: en el desierto de la página está a 28,1 °C tras 6 horas y a 24,2 °C tras 12.",
+        "share": "Así se valora un enfriador de este tipo: ¿qué parte del camino del aire al termómetro mojado consigue? En el desierto de la página es el 78 %. Los investigadores calcularon para sus vasijas a 1 m/s cerca del 64 %; este modelo más sencillo, el 85 %.",
+        "solved": "El navegador halla el estado de reposo dividiendo 60 veces por la mitad el intervalo en que se encuentra. El paso del tiempo lo calcula en pasos de un minuto. Tras 19,1 horas se han agotado los 2 L.",
+        "left_out": "No está en el modelo: el día y la noche, el sol, la arena que suelta más despacio su última agua, las zonas secas, la apertura de la tapa y el aire que sube o baja junto a la vasija aun sin viento. Por eso el cálculo es menos seguro con viento flojo."
+      },
+      "sweet": {
+        "trick": "El viento caliente enfría la vasija, no la calienta. Trae más calor, sí, pero se lleva más vapor en la misma medida. Si solo hubiera aire y no radiación, el viento no importaría nada: su fuerza está en ambos lados y se cancela.",
+        "equation": "Sin radiación solo queda esto. A la izquierda, cuánto más fría está la vasija; a la derecha, cuánto vapor le falta aún al aire. El viento ya no aparece.",
+        "numbers": "Pero la radiación del entorno caliente no crece con el viento. Cuanto más sopla, menos cuenta ella. En el desierto de la página, la vasija llega a 25,1 °C con 0,2 m/s y a 19,7 °C con 5 m/s. Eso cuesta agua: 6,1 en vez de 1,5 L al día.",
+        "caption": "Aire a 38 °C, seco a la izquierda, húmedo a la derecha. En aire seco la vasija está muy por debajo del aire; en aire húmedo la diferencia se cierra. El punto es el desierto de la página.",
+        "chill": "También a la piel seca le quita calor el viento; en invierno se nota:"
+      },
+      "symbols": {
+        "mdot": "agua que se evapora en un segundo",
+        "L": "calor que necesita un kilogramo de agua para evaporarse",
+        "h": "calor que el viento lleva a un metro cuadrado por cada grado",
+        "A": "superficie mojada, 0,43 m²",
+        "T": "temperatura del aire; en kelvin en la radiación",
+        "Tp": "temperatura de la vasija; en kelvin en la radiación",
+        "eps": "cómo de bien irradia el barro, 0,775 de 1 como máximo",
+        "sigma": "constante de radiación, 5,67 · 10⁻⁸",
+        "hm": "a qué velocidad se lleva el aire el vapor",
+        "rhos": "vapor en un metro cúbico de aire saturado, según la temperatura",
+        "phi": "humedad del aire como fracción",
+        "rho": "densidad del aire, 1,2",
+        "cp": "calor que calienta un kilogramo de aire 1 °C, 1007",
+        "Le": "número de Lewis: cuánto más rápido se difunde en el aire el calor que el vapor, 0,82",
+        "C": "calor que calienta las vasijas y la arena 1 °C",
+        "Cf": "calor que calienta la verdura 1 °C, 12,6 kJ",
+        "Tf": "temperatura de la verdura",
+        "t": "tiempo",
+        "Q": "calor que llega de fuera",
+        "G": "calor entre la verdura y la vasija por cada grado, 1,4",
+        "eta": "parte recorrida del camino",
+        "Tw": "temperatura del termómetro mojado"
+      }
+    },
+    "checks": {
+      "cases": {
+        "claycooler": {
+          "wet": {
+            "title": "Lo más que puede enfriarse el barro mojado",
+            "setting": "Aire a 32 °C con 15 % de humedad.",
+            "reads": "Wikipedia: por evaporación, ese aire puede enfriarse hasta casi 16 °C.",
+            "why": "Comprueba el termómetro mojado, el límite de la vasija: 15,5 °C. La fuente redondea; se admite un 3,5 %."
+          },
+          "kharkiv": {
+            "title": "Una vasija medida",
+            "setting": "Aire a 18 °C con 55 % de humedad, viento de 1 m/s, 0,8 L de agua.",
+            "reads": "Luniachek y colegas (Járkov, 2017): tras cinco horas su vasija estaba a 13,5 °C, 4,5 °C menos que la habitación, y seguía enfriándose despacio. Su vasija era más estrecha y alta que la de la página, y añadían agua cada media hora.",
+            "why": "Comprueba el estado de reposo con una medición: 4,5 °C. La cercanía es en parte suerte: no midieron la corriente de aire, la estimaron en 1 ± 0,7 m/s. En ese intervalo el modelo da de 3,8 a 4,8 °C; por eso se admite un 16 %."
+          },
+          "water": {
+            "title": "Agua para un día",
+            "setting": "Aire a 31 °C con 30 % de humedad, viento de 1 m/s.",
+            "reads": "Rehman y colegas (2020): según su cálculo contrastado, una vasija doble en Malí gasta 1,96 L al día.",
+            "why": "Comprueba cuánto se evapora: 1,77 L. El aire es el centro del intervalo que la fuente da para una de sus vasijas; no indica el viento, y 1 m/s es una suposición. Se admite un 12 %."
+          },
+          "pot": {
+            "title": "La vasija en el desierto",
+            "setting": "Aire a 38 °C con 15 % de humedad, viento de 0,5 m/s.",
+            "reads": "Rehman y colegas (2020), ecuaciones 4 y 5 y tabla 1: cuánto se evapora y cómo es la vasija. Churchill y Bernstein: cuánto calor lleva el viento a un cilindro.",
+            "why": "Comprueba la respuesta de la página: 23,1 °C.",
+            "step": "Se busca la temperatura a la que el calor del agua que se evapora iguala al del aire y la radiación. Por metro cuadrado son 137 W en ambos lados a 23,1 °C."
+          },
+          "litres": {
+            "title": "Agua en el desierto",
+            "setting": "Aire a 38 °C con 15 % de humedad, viento de 0,5 m/s.",
+            "reads": "Rehman y colegas (2020), ecuaciones 4 y 5: cuánto se evapora. Tabla 1: el tamaño de la vasija.",
+            "why": "Comprueba el paso de la temperatura al agua: 2,06 L al día.",
+            "step": "A 23,1 °C se evaporan 0,0559 g por segundo en un metro cuadrado. Por 0,426 m² y 86 400 segundos son 2,06 kg, es decir, 2,06 L."
+          },
+          "store": {
+            "title": "Lo que almacenan el barro y la arena",
+            "setting": "La vasija de la página, sin verdura.",
+            "reads": "Rehman y colegas (2020), tabla 1: radio, altura, densidad y capacidad calorífica de cada capa.",
+            "why": "Comprueba lo lenta que es la vasija: 86,5 kJ por 1 °C. De eso depende cuánto tarda en enfriarse.",
+            "step": "Cada capa es un cilindro sin el siguiente hacia dentro. Vasija interior 6,2 kJ, arena 41,4 kJ, vasija exterior 39,0 kJ, en total 86,5 kJ."
+          }
+        }
+      },
+      "symbols": {
+        "claycooler_mdot": "agua que se evapora en un segundo",
+        "claycooler_L": "calor que necesita un kilogramo de agua para evaporarse",
+        "claycooler_h": "calor que el viento lleva a un metro cuadrado por cada grado",
+        "claycooler_A": "superficie mojada, 0,43 m²",
+        "claycooler_T": "temperatura del aire; en kelvin en la radiación",
+        "claycooler_Tp": "temperatura de la vasija; en kelvin en la radiación",
+        "claycooler_eps": "cómo de bien irradia el barro, 0,775 de 1 como máximo",
+        "claycooler_sigma": "constante de radiación, 5,67 · 10⁻⁸",
+        "claycooler_hm": "a qué velocidad se lleva el aire el vapor",
+        "claycooler_rhos": "vapor en un metro cúbico de aire saturado, según la temperatura",
+        "claycooler_phi": "humedad del aire como fracción",
+        "claycooler_Tw": "temperatura del termómetro mojado",
+        "claycooler_C": "calor que calienta las vasijas y la arena 1 °C",
+        "claycooler_r": "vapor por kilogramo de aire seco",
+        "claycooler_psat": "presión máxima que puede tener el vapor a una temperatura",
+        "claycooler_beta": "tanto vapor aumenta r cuando el aire se enfría 1 °C: 0,402",
+        "claycooler_rhoi": "densidad de una capa",
+        "claycooler_ci": "calor que calienta un kilogramo de la capa 1 °C",
+        "claycooler_Vi": "volumen de la capa"
+      }
+    }
+  }
+}

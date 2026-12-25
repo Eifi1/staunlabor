@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "kelvin": {
+      "at": {
+        "build": "D’un réservoir d’eau tombent deux jets fins côte à côte. Chacun se brise en gouttes dans un anneau de métal, et les gouttes tombent dans une boîte en métal posée sur un pied isolant. Les fils se croisent : de l’anneau de gauche à la boîte de droite, de l’anneau de droite à celle de gauche.",
+        "sparks": "Entre les boîtes, deux boules de métal se font face à quelques millimètres. Rien n’est allumé, il n’y a pas de pile. Au bout de quelques secondes, une étincelle claque dans l’intervalle, puis une autre, toutes les quelques secondes, tant que l’eau coule.",
+        "origin": "Lord Kelvin a décrit l’appareil en 1867 et l’a appelé son « condensateur à gouttes d’eau ». On le connaît aussi sous le nom d’orage de Kelvin."
+      },
+      "view": "Deux jets d’eau gouttent à travers deux anneaux dans deux boîtes, les fils croisés ; entre les boîtes, l’éclateur",
+      "play": {
+        "title": "Laisser couler l’eau",
+        "hint": "L’eau coule. Les gouttes sont colorées selon leur charge, d’autant plus vivement qu’elles en portent plus. Changez le nombre de gouttes et l’écart des boules, aussi pendant que l’eau coule.",
+        "restart": "Décharger les boîtes",
+        "positive": "chargées positivement",
+        "negative": "chargées négativement",
+        "caption": "Les gouttes, les anneaux et les boîtes sont colorés selon leur charge. En dessous, la tension entre les boîtes pendant les {{seconds}} dernières secondes ; en tirets, la tension de claquage.",
+        "trace": "La tension entre les boîtes pendant les {{seconds}} dernières secondes ; à {{kv}} kV l’étincelle jaillit",
+        "waiting": "Pas encore d’étincelle. Au départ, une boîte a {{start}} V de plus ; à partir de là, la tension croît.",
+        "rate": "Gouttes par seconde, par jet",
+        "rate_hint": "Au module, 50. Deux fois plus de gouttes apportent deux fois plus de charge : tout va deux fois plus vite.",
+        "gap": "Écart des boules",
+        "gap_hint": "Au module, 5 mm. L’air tient environ 3 kV par millimètre, puis l’étincelle passe.",
+        "time": "Temps",
+        "between": "Tension entre les boîtes",
+        "sparks": "Étincelles",
+        "next": "Prochaine étincelle dans",
+        "charge": "Charge d’une goutte"
+      },
+      "figures": {
+        "title": "Ce que donne le montage",
+        "hint": "Pour le nombre de gouttes et l’écart réglés plus haut.",
+        "growth": "Taux de croissance α",
+        "breakdown": "Tension de claquage",
+        "first": "Première étincelle après",
+        "interval": "Temps entre deux étincelles",
+        "spark": "Énergie d’une étincelle",
+        "drop": "Charge d’une goutte à l’étincelle",
+        "share": "Part de l’énergie de chute pour le champ"
+      },
+      "model": {
+        "intro": "Un anneau de métal sous tension attire dans le jet d’eau qui le traverse de la charge de signe opposé. Une goutte qui s’en détache l’emporte et l’amène dans sa boîte. Comme chaque anneau est relié à l’autre boîte, les deux boîtes se poussent mutuellement.",
+        "drop": "La charge qu’une goutte emporte dans l’anneau : d’autant plus que la tension de l’anneau est élevée, avec le signe opposé.",
+        "cans": "Chaque boîte recueille la charge de ses gouttes, n par seconde ; les gouttes la reçoivent de l’anneau relié à l’autre boîte.",
+        "grows": "La différence entre les deux boîtes, la tension entre elles, croît, et d’autant plus vite qu’elle est déjà grande. Leur part commune s’éteint : à la fin, les boîtes sont aussi haut l’une que l’autre, de signes opposés.",
+        "exponential": "C’est pourquoi la tension croît chaque seconde du même facteur : exponentiellement, à partir de la petite différence qui existe toujours.",
+        "breakdown": "L’étincelle jaillit quand la tension perce l’air entre les boules : à environ 3 kV par millimètre d’écart.",
+        "interval": "Après une étincelle, il reste un petit résidu. De là, la tension remonte jusqu’à la tension de claquage, et cela prend chaque fois le même temps.",
+        "energy": "Ce que les boîtes gagnent en énergie, les gouttes qui tombent le paient : chacune porte sa charge dans une boîte qui la repousse."
+      },
+      "symbols": {
+        "q": "la charge qu’emporte une goutte",
+        "c": "la charge qu’emporte une goutte par volt sur l’anneau (le couplage)",
+        "ring": "la tension de l’anneau, c’est-à-dire celle de l’autre boîte",
+        "C": "la capacité d’une boîte avec son anneau et son fil",
+        "v": "les tensions de la boîte de gauche et de celle de droite par rapport à l’entourage",
+        "n": "les gouttes par seconde de chaque jet",
+        "t": "le temps",
+        "U": "la tension entre les boîtes",
+        "S": "la somme des deux tensions",
+        "alpha": "le taux de croissance",
+        "U0": "la différence au départ",
+        "Vb": "la tension de claquage",
+        "Eb": "le champ de claquage de l’air, environ 3 MV/m",
+        "d": "l’écart des boules",
+        "T": "le temps entre deux étincelles",
+        "Vr": "ce que laisse une étincelle",
+        "E": "l’énergie dans les deux boîtes",
+        "qLR": "la charge d’une goutte à gauche et à droite",
+        "m": "la masse d’une goutte",
+        "g": "l’accélération de la pesanteur",
+        "h": "la hauteur de chute d’une goutte"
+      },
+      "computed": {
+        "system": "Les deux équations se résolvent exactement, la somme et la différence des boîtes séparément. La page calcule ainsi image par image, environ 60 fois par seconde, et place une étincelle exactement là où la différence atteint la tension de claquage. Si vous changez le nombre de gouttes ou l’écart, le pas suivant en tient déjà compte.",
+        "exact": "Sur un pas, la différence croît de e^(αΔt), la somme diminue de e^(−αΔt). Si la différence atteint avant la tension de claquage, une étincelle jaillit après le temps τ ; elle laisse le reste, et le pas continue à partir de là.",
+        "dt": "la durée d’un pas, une image",
+        "tau": "le temps jusqu’à l’étincelle",
+        "check": "Les tests de la page confrontent cette solution aux deux équations des boîtes, calculées pas à pas (Runge-Kutta), et au bilan d’énergie : ce que gagnent les boîtes est exactement le travail des gouttes. Le calcul se fait dans votre navigateur, avec les mêmes formules que le moteur de calcul du site.",
+        "drops": "Les équations traitent la charge comme un courant régulier. En réalité, chaque paire de gouttes ajoute d’un coup 2 % (c/C). Calculée goutte à goutte, la première étincelle jaillit environ 1 % plus tard.",
+        "left_out": "Laissé de côté : que les gouttes chargées se repoussent, que les jets s’évasent, que des gouttes sont attirées par les anneaux ou repoussées par les boîtes ; que la charge fuit par l’air et par les pieds ; que sur quelques millimètres l’air tient un peu plus de 3 kV par millimètre, et que cela dépend de l’humidité et de la forme des boules. Ce que laisse une étincelle est supposé : 100 V. Dix fois moins allongerait l’attente de ln 10/α, 2,3 s au module. Les valeurs sont un exemple : un couplage de 0,2 pF, des boîtes de 10 pF, des gouttes de 0,05 g qui tombent de 30 cm et 1 V de différence au départ."
+      },
+      "sweet": {
+        "cross": "L’astuce, c’est le croisement. Une boîte un peu positive charge par son fil l’anneau de l’autre côté. Cet anneau attire de la charge négative dans les gouttes de là-bas, qui rendent l’autre boîte négative, et l’anneau de celle-ci envoie de la charge positive dans la première boîte. Chaque boîte fait de l’autre son contraire, et inversement.",
+        "numbers": "Comme chaque goutte apporte d’autant plus de charge que la tension est déjà élevée, celle-ci croît chaque seconde du même facteur, e ≈ 2,7 au module. De 1 V à 15 kV, il faut 9,6 s ; les boîtes sont alors à +7,5 kV et −7,5 kV. Après l’étincelle, à partir de 100 V, il reste 5,0 s jusqu’à la suivante.",
+        "gap": "C’est pourquoi, avec un écart double, on n’attend guère plus : deux fois plus loin, c’est deux fois plus de tension, mais chaque doublement ne prend à la tension que ln 2/α = 0,69 s. L’étincelle porte en revanche quatre fois plus d’énergie. À 1 mm, une étincelle jaillit toutes les 3,4 s à 3 kV ; à 10 mm, une toutes les 5,7 s à 30 kV. Deux fois plus de gouttes divisent chaque attente par deux.",
+        "energy": "L’énergie vient de l’eau qui tombe. Chaque goutte tombe dans une boîte de même charge qu’elle ; la boîte la repousse et la freine. Ce qui lui manque de son énergie de chute se retrouve alors dans les boîtes. À l’étincelle, le champ prend à chaque goutte 7,6 % de son énergie de chute (0,05 g de 30 cm) ; une étincelle libère 0,56 mJ. À 54 kV entre les boîtes, ce serait 100 % : les gouttes n’arriveraient plus.",
+        "share": "La part de son énergie de chute que le champ prend à une goutte à l’étincelle : sa charge fois la tension de sa boîte, divisée par son énergie de chute."
+      },
+      "chart": {
+        "hint": "La tension entre les boîtes depuis le départ, sur une échelle logarithmique : chaque montée est une droite de même pente α, chaque étincelle un saut en arrière. Pour le montage réglé plus haut.",
+        "between": "Tension entre les boîtes",
+        "axis": "Tension (V, logarithmique)",
+        "breakdown": "Claquage",
+        "remainder": "Reste après l’étincelle",
+        "time": "Temps depuis le départ"
+      }
+    },
+    "checks": {
+      "cases": {
+        "kelvin": {
+          "growth": {
+            "title": "La tension croît exponentiellement",
+            "setting": "Le module : 50 gouttes par seconde, 5 mm d’écart ; à partir de 1 V de différence, pendant cinq secondes.",
+            "reads": "Les deux boîtes obéissent à deux équations linéaires couplées ; leur différence croît avec la valeur propre positive b = n·C_ind/C_L, donc comme U₀·e^(bt).",
+            "why": "Vérifie que la page charge image par image exactement à ce rythme : 148,41 V après 5 s. Si la charge d’une goutte avait le mauvais signe, la tension s’éteindrait au lieu de croître.",
+            "step": "La source écrit les équations avec deux résistances, R_L et R_g. Dans le montage classique, R_L = 0 et R_g est infinie : alors m = 1 et a = 0, et les valeurs propres sont −b et +b."
+          },
+          "fades": {
+            "title": "La part commune s’éteint",
+            "setting": "Comme ci-dessus ; après trois secondes, la somme des deux boîtes.",
+            "reads": "La solution de la source a deux parties : la différence croît comme e^(bt), la somme s’éteint comme e^(−bt). À la fin, les boîtes sont aussi haut l’une que l’autre, de signes opposés.",
+            "why": "Vérifie la seconde partie, qu’aucune étincelle ne touche : 1 V de somme devient 49,79 mV après 3 s. Si la page ne calculait qu’avec la différence, les boîtes prises seules seraient fausses.",
+            "step": "Avec a = 0 comme dans le premier cas, c₁·e^((−a−b)t) devient c₁·e^(−bt) ; au départ, c₁ = ½·(1 V + 0 V)."
+          },
+          "breakdown": {
+            "title": "L’étincelle jaillit à 3 kV par millimètre",
+            "setting": "50 gouttes par seconde, 8 mm d’écart ; la première étincelle.",
+            "reads": "L’air claque à environ 3 MV/m, 3 kV par millimètre ; une étincelle franchit alors tout l’intervalle.",
+            "why": "Vérifie la tension à laquelle jaillit la première étincelle de la page : 24 kV à 8 mm. Une erreur d’unités, des millimètres pour des mètres, se verrait ici d’un facteur mille."
+          },
+          "interval": {
+            "title": "Le temps entre deux étincelles",
+            "setting": "80 gouttes par seconde, 2 mm d’écart ; les quatre premières étincelles.",
+            "reads": "Après une étincelle reste V_r ; la tension croît comme e^(bt) jusqu’à atteindre V_b : T = ln(V_b/V_r)/b.",
+            "why": "Vérifie la cadence des étincelles, moyennée sur trois intervalles : 2,559 s avec b = 1,6/s et 6 kV. Une étincelle au mauvais endroit ou un reste du mauvais signe la décalerait.",
+            "step": "La première source donne la croissance exponentielle, la seconde la tension de claquage. Ce que laisse une étincelle, V_r = 100 V, est une hypothèse du modèle ; en résolvant pour le temps, on obtient la formule."
+          },
+          "energy": {
+            "title": "L’énergie vient de l’eau qui tombe",
+            "setting": "Le module, du départ à 9 s, peu avant la première étincelle.",
+            "reads": "Les gouttes qui tombent travaillent contre le champ de la boîte où elles tombent ; un condensateur stocke le travail V·dq qui y amène sa charge sous la forme ½CV².",
+            "why": "Vérifie le bilan d’énergie de la page : le travail des gouttes, leur charge fois la tension de leur boîte sommée dans le temps, vaut 164,1 µJ, exactement ce que gagnent les boîtes. Si les gouttes de la page avaient le mauvais signe, le travail serait négatif.",
+            "step": "La troisième source (2.4) donne les tensions des boîtes, la deuxième l’énergie dans chaque boîte ; la première dit d’où elle vient. Chaque goutte porte sa charge q dans une boîte à la tension V, soit le travail q·V, n gouttes par seconde de chaque jet."
+          }
+        }
+      },
+      "symbols": {
+        "kelvin_between": "tension entre les boîtes",
+        "kelvin_start": "différence au départ",
+        "kelvin_b": "taux de croissance",
+        "kelvin_n": "gouttes par seconde de chaque jet",
+        "kelvin_cind": "charge par goutte et par volt sur l’anneau",
+        "kelvin_cl": "capacité d’une boîte",
+        "kelvin_resistors": "résistances d’un montage de la source, aucune ici",
+        "kelvin_t": "temps depuis le départ",
+        "kelvin_cans": "tensions des deux boîtes",
+        "kelvin_x0": "tensions des deux boîtes au départ",
+        "kelvin_vb": "tension de claquage",
+        "kelvin_eb": "champ de claquage de l’air",
+        "kelvin_gap": "écart des boules",
+        "kelvin_interval": "temps entre deux étincelles",
+        "kelvin_vr": "ce que laisse une étincelle",
+        "kelvin_q": "charge d’une goutte de chaque jet"
+      }
+    }
+  }
+}

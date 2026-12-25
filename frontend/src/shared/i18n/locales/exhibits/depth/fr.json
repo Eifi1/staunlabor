@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "depth": {
+      "at": {
+        "mirrors": "En plein air se dresse une longue barre avec un grand miroir à chaque bout et deux petits devant vos yeux. Chaque œil voit le paysage tel qu’il paraît depuis le grand miroir de son côté : vos yeux sont maintenant à près de trois mètres l’un de l’autre au lieu de 65 mm.",
+        "model": "À travers les miroirs, la profondeur ressort comme jamais : les arbres se détachent les uns des autres, les maisons se tiennent les unes derrière les autres. Et tout paraît petit – le paysage comme une maquette, les maisons comme des jouets.",
+        "far": "Même au loin, là où le monde est d’ordinaire plat comme un décor, collines et tours paraissent encore en relief."
+      },
+      "view_plan": "La scène vue d’en haut, les distances sur une échelle logarithmique : les choses, en pointillé là où le cerveau les place, les deux lignes de visée et, en bas, les miroirs et les yeux",
+      "view_seen": "La scène de côté telle que le cerveau la construit : chaque chose là où elle semble être et aussi grande qu’elle le semble, et vous-même à gauche",
+      "plan": {
+        "base": "b = {{base}} m",
+        "reach_eyes": "Yeux : profondeur jusqu’à {{distance}}",
+        "reach_mirrors": "Miroirs : jusqu’à {{distance}}"
+      },
+      "seen": {
+        "label": "{{thing}} : à {{distance}}, {{height}} de haut",
+        "far": "{{thing}} {{distance}} →"
+      },
+      "kinds": {
+        "post": "Piquet",
+        "tree": "Arbre",
+        "house": "Maison",
+        "tower": "Clocher",
+        "mountain": "Montagne"
+      },
+      "the": {
+        "post": "le piquet",
+        "tree": "l’arbre",
+        "house": "la maison",
+        "tower": "le clocher",
+        "mountain": "la montagne"
+      },
+      "play": {
+        "title": "Regarder à travers les miroirs",
+        "hint": "Regardez à travers les miroirs ou écartez-les, et choisissez une chose de la scène : dans le dessin ou avec les boutons.",
+        "caption_plan": "D’en haut : les choses là où elles se trouvent ; en pointillé, là où le cerveau les place. Les distances sont logarithmiques, les miroirs en bas ne sont pas à l’échelle.",
+        "caption_seen": "De côté, tel que le cerveau construit le monde, tout à la même échelle : vous-même à gauche, à votre vraie taille.",
+        "mirrors_on": "Regarder à travers les miroirs",
+        "mirrors_off": "Retirer les miroirs",
+        "base": "Distance entre les grands miroirs",
+        "base_hint": "De 65 mm, la distance entre vos yeux, à 3 m. C’est l’écart avec lequel vos deux yeux voient la scène.",
+        "thing": "Regardé",
+        "distance": "Distance : {{thing}}",
+        "distance_hint": "À quelle distance de vous se trouve la chose regardée.",
+        "acuity": "Acuité stéréoscopique",
+        "acuity_hint": "La plus petite différence d’angles que vous voyez encore comme profondeur. Au moins 80 % des gens atteignent 30″."
+      },
+      "status": {
+        "alone": "Sans miroirs, vous voyez le monde tel qu’il est : {{thing}} se trouve à {{distance}} et mesure {{height}} de haut.",
+        "model": "À travers les miroirs, {{thing}} semble n’être qu’à {{seen_distance}} et mesurer {{seen_height}} de haut – le monde comme une maquette à l’échelle 1 : {{scale}}."
+      },
+      "depth": {
+        "alone_yes": "En relief devant l’horizon : oui.",
+        "alone_no": "En relief devant l’horizon : non – trop loin pour vos yeux, plat comme un décor.",
+        "both": "En relief devant l’horizon : à l’œil nu aussi.",
+        "mirrors": "En relief devant l’horizon : seulement à travers les miroirs.",
+        "neither": "En relief devant l’horizon : pas même à travers les miroirs – trop loin."
+      },
+      "figures": {
+        "scale": "Échelle 1 :",
+        "seen_distance": "Distance apparente",
+        "seen_height": "Hauteur apparente",
+        "angle": "Angle des lignes de visée, miroirs",
+        "eyes_angle": "Angle, yeux seuls",
+        "step": "Plus petite profondeur, miroirs",
+        "eyes_step": "Plus petite profondeur, yeux",
+        "from_base": "En relief dès un écart des miroirs de",
+        "reach": "Profondeur jusqu’à, miroirs",
+        "eyes_reach": "Profondeur jusqu’à, yeux"
+      },
+      "chart": {
+        "hint": "L’angle entre les deux lignes de visée en fonction de la distance, les deux axes logarithmiques : à travers les miroirs et à l’œil nu. C’est aussi la différence avec l’horizon lointain. Sous l’acuité stéréoscopique, on ne voit plus de profondeur.",
+        "mirrors": "À travers les miroirs",
+        "eyes": "Yeux seuls",
+        "acuity": "Acuité stéréoscopique",
+        "angle": "Angle des lignes de visée",
+        "distance": "Distance"
+      },
+      "model": {
+        "intro": "Deux yeux voient une chose sous deux directions. De l’angle entre les deux lignes de visée, le cerveau lit à quelle distance elle se trouve ; des différences de ces angles, ce qui se tient devant quoi. La page le calcule en six étapes.",
+        "angle": "Les lignes de visée de deux points de vue distants de b se rencontrent sur la chose sous l’angle γ : l’angle sous lequel on voit de là le segment b. Pour des choses lointaines, il vaut b/D.",
+        "disparity": "La différence de ces angles entre deux choses est leur disparité : le cerveau en lit la profondeur. Elle croît avec b : les miroirs rendent chaque disparité b/e fois plus grande.",
+        "seen": "Le cerveau ne connaît que la distance e entre ses propres yeux. Il place la chose là où des lignes de visée distantes de e se rencontreraient sous l’angle γ : à D·e/b.",
+        "size": "Une chose garde sa taille angulaire. À la distance D_s où le cerveau la place, elle ne mesure donc que h·e/b. Tout ensemble : les deux images sont exactement celles que vos yeux recevraient d’une maquette du monde à l’échelle e/b.",
+        "reach": "Deux angles qui diffèrent de moins que l’acuité stéréoscopique η ne se distinguent plus. Une chose plus lointaine que D_max ne se détache plus en relief de l’horizon.",
+        "step": "De combien une seconde chose doit être plus proche pour paraître devant : là où son angle est plus grand de η. La plus petite profondeur visible croît avec le carré de la distance et diminue avec b.",
+        "numbers": "Avec l’appareil, large de 3 m, l’échelle est de 1 : 46. La maison, à 200 m et haute de 12 m, semble à 4,3 m et haute de 26 cm ; le clocher, à 800 m et haut de 60 m, à 17 m et haut de 1,3 m. Avec une acuité stéréoscopique de 30″, la profondeur porte jusqu’à 447 m à l’œil nu et jusqu’à 20,6 km à travers les miroirs."
+      },
+      "symbols": {
+        "gamma": "Angle entre les deux lignes de visée",
+        "b": "Distance entre les points de vue : les grands miroirs, ou sans eux les yeux",
+        "D": "Distance de la chose",
+        "delta": "Disparité de deux choses",
+        "D12": "Distances des deux choses",
+        "D_s": "Distance à laquelle le cerveau place la chose",
+        "e": "Distance entre vos yeux, 65 mm",
+        "h_s": "Hauteur que la chose semble avoir",
+        "h": "Hauteur réelle de la chose",
+        "D_max": "Plus grande distance à laquelle on voit encore de la profondeur",
+        "eta": "Acuité stéréoscopique, la plus petite différence d’angles visible",
+        "dz": "Plus petite profondeur visible à la distance D"
+      },
+      "sweet": {
+        "ruler": "L’astuce : le cerveau mesure les distances avec une règle dont il ignore la longueur – il prend toujours la distance entre ses propres yeux. Les miroirs l’échangent contre une règle de 3 m, 46 fois plus longue. Chaque angle devient aussi grand que dans un monde 46 fois plus petit.",
+        "model": "C’est pourquoi le cerveau voit une maquette : la maison à 200 m se voit sous les mêmes angles qu’une maison jouet haute de 26 cm, à 4,3 m de vous – et c’est exactement ce que le cerveau en fait. Hermann von Helmholtz construisit en 1857 un tel appareil, le télestéréoscope, et écrivit qu’à travers lui le paysage paraît « comme une maquette réduite ».",
+        "far": "Et la profondeur porte plus loin : à l’œil nu, rien au-delà de 447 m ne se détache de l’horizon, et le clocher à 800 m est plat. Dès 11,6 cm entre les miroirs, il ressort ; la montagne à 10 km dès 1,45 m. Avec 3 m, la profondeur porte jusqu’à 20,6 km.",
+        "chart_hint": "Jusqu’où porte la profondeur en fonction de la distance entre les miroirs, les deux axes logarithmiques, pour votre acuité stéréoscopique. À l’horizontale : les choses de votre scène que vos yeux seuls ne séparent pas de l’horizon ; à la verticale : l’écart de vos miroirs.",
+        "reach": "Profondeur jusqu’à",
+        "base": "Distance entre les miroirs",
+        "now": "maintenant"
+      },
+      "computed": {
+        "system": "Aucune équation du mouvement : rien ne bouge. Pour chaque chose de la scène, la page calcule sous forme fermée l’angle des lignes de visée, la distance et la taille qu’en tire le cerveau, la plus petite profondeur visible et jusqu’où porte la profondeur.",
+        "drawing": "D’en haut, les distances sont dessinées sur une échelle logarithmique, sinon 15 m et 10 km ne tiendraient pas dans une image ; les miroirs et les yeux en bas ne sont pas à l’échelle. De côté, tout est dessiné à une seule échelle, assez large pour la chose regardée.",
+        "left_out": "Laissé de côté : que les miroirs reculent aussi un peu chaque point de vue, du chemin de la lumière du grand miroir jusqu’à l’œil ; la page mesure les distances depuis les points de vue. Les autres indices de distance et de taille que le cerveau pèse aussi – la brume sur les choses lointaines, la taille qu’on sait qu’a une maison, la mise au point des yeux – tirent contre l’image de la maquette ; à quel point quelqu’un voit le monde rétréci, le modèle ne le dit pas. L’acuité stéréoscopique dépend de la personne, de la lumière, du contraste et de l’entraînement ; ici, c’est un seul nombre. Et les choses se trouvent droit devant ; sur les côtés, les angles diffèrent un peu."
+      }
+    },
+    "checks": {
+      "cases": {
+        "depth": {
+          "vergence": {
+            "title": "La maison à travers les miroirs : 3094″",
+            "setting": "Les miroirs à 3 m l’un de l’autre, la maison à 200 m.",
+            "reads": "Le diamètre angulaire d’un cercle à la distance D vaut δ = 2 arctan(d/(2D)). L’instrument agrandit artificiellement la distance entre les yeux de l’observateur jusqu’à celle des grands miroirs.",
+            "why": "Vérifie l’angle sur lequel repose tout le reste : l’angle des lignes de visée vers la maison, 3094″ ou 0,859°.",
+            "step": "L’angle sous lequel les deux lignes de visée se rencontrent sur la chose est l’angle sous lequel on voit, depuis la chose, le segment entre les points de vue : le diamètre angulaire, avec b = 3 m pour d et D = 200 m."
+          },
+          "step": {
+            "title": "Yeux seuls, 6 m : 8 cm",
+            "setting": "Sans miroirs, acuité stéréoscopique de 30″, le piquet à 6 m.",
+            "reads": "Pour la distance moyenne de 6,5 cm entre les yeux, une distance de 6 m et une acuité stéréoscopique typique d’une demi-minute d’arc, la profondeur tout juste visible est de 8 cm.",
+            "why": "Vérifie la plus petite profondeur visible avec l’exemple chiffré de la source : 7,95 cm selon sa formule ; la page calcule avec les angles exacts."
+          },
+          "farthest": {
+            "title": "Profondeur à l’œil nu : jusqu’à 447 m",
+            "setting": "Sans miroirs, acuité stéréoscopique de 30″, le clocher à 800 m.",
+            "reads": "Au moins 80 % des gens voient de la profondeur pour une disparité de 30 secondes d’arc. Les yeux sont à environ 6,5 cm l’un de l’autre. Pour des choses lointaines, l’angle vaut δ ≈ d/D.",
+            "why": "Vérifie jusqu’où porte la vision stéréoscopique sans miroirs : 446,9 m. Au-delà, la différence entre les deux images disparaît.",
+            "step": "Une chose se détache de l’horizon tant que son angle b/D vaut au moins l’acuité stéréoscopique η : D_max = b/η = 0,065 m / (30 · π/648 000) = 446,9 m."
+          },
+          "reach": {
+            "title": "Profondeur à travers les miroirs : jusqu’à 20,6 km",
+            "setting": "Les miroirs à 3 m l’un de l’autre, acuité stéréoscopique de 30″, la montagne à 10 km.",
+            "reads": "Plus la distance entre les deux grands miroirs est grande, plus loin l’instrument montre les formes en relief des choses.",
+            "why": "Vérifie la portée avec l’appareil : 20 626 m, 46 fois plus loin qu’à l’œil nu.",
+            "step": "La même étape avec b = 3 m : D_max = b/η = 3 m / (30 · π/648 000) = 20 626 m."
+          },
+          "house": {
+            "title": "La maison comme un jouet : 26 cm",
+            "setting": "Les miroirs à 3 m l’un de l’autre, la maison à 200 m, haute de 12 m.",
+            "reads": "Le spectateur croit voir une maquette réduite du paysage, dont les dimensions sont à celles du paysage comme la distance entre les yeux de l’observateur à la distance entre les deux points de prise de vue. À travers le télestéréoscope, le paysage paraît comme une maquette réduite.",
+            "why": "Vérifie la taille que le cerveau donne à la maison : 12 m · 65 mm / 3 m = 0,26 m. La page la calcule à partir de l’angle, de la distance où le cerveau place la maison et de sa taille angulaire."
+          },
+          "disparity": {
+            "title": "46 fois plus de disparité",
+            "setting": "Les miroirs à 3 m l’un de l’autre, la maison à 200 m et le clocher à 800 m.",
+            "reads": "Avec deux caméras à niveau, le décalage d’un même point entre les deux images vaut d = k/z, où k est la distance entre les caméras fois la distance de l’objectif à l’image. Disparité et distance sont inversement liées.",
+            "why": "Vérifie que les miroirs agrandissent la disparité entre la maison et le clocher de b/e = 46,15 ; la page calcule avec les angles exacts, 46,15 à quatre chiffres.",
+            "step": "Le décalage est proportionnel à la distance entre les caméras, et donc aussi la différence des décalages de deux points. Avec 3 m au lieu de 65 mm, il devient 3/0,065 = 46,15 fois plus grand."
+          }
+        }
+      },
+      "symbols": {
+        "depth_gamma": "angle entre les deux lignes de visée",
+        "depth_b": "distance entre les points de vue",
+        "depth_D": "distance de la chose",
+        "depth_dgamma": "acuité stéréoscopique, en minutes d’arc",
+        "depth_c": "minutes d’arc dans un radian, 3437,75",
+        "depth_a": "distance entre les yeux, 6,5 cm",
+        "depth_z": "distance de la tige fixe ou de la chose",
+        "depth_dz": "profondeur tout juste visible",
+        "depth_Dmax": "plus grande distance à laquelle on voit de la profondeur",
+        "depth_eta": "acuité stéréoscopique, 30″",
+        "depth_hs": "hauteur que la chose semble avoir",
+        "depth_h": "hauteur réelle de la chose",
+        "depth_e": "distance entre les yeux, 65 mm",
+        "depth_delta": "disparité entre deux choses à travers les miroirs et avec les yeux seuls",
+        "depth_d": "décalage d’un point entre les deux images",
+        "depth_k": "distance entre les caméras fois la distance de l’objectif à l’image"
+      }
+    }
+  }
+}

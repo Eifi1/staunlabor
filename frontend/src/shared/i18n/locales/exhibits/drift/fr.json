@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "drift": {
+      "at": {
+        "flies": "En 1956, Peter Buri publia une expérience avec 107 flacons de mouches du vinaigre. Chacun en abritait 16, huit femelles et huit mâles, et chaque mouche portait deux copies différentes d’un gène de la couleur des yeux : l’une pour le blanc, l’autre pour le rouge. Avoir l’une ou l’autre n’aide pas la mouche et ne lui nuit pas.",
+        "play": "Parmi les jeunes de chaque flacon, il en prenait 16, comme ils venaient, puis 16 parmi leurs jeunes, pendant 19 générations. Ici, vous faites défiler les générations et regardez ce que devient la copie rouge. Vous choisissez combien de mouches vivent dans un flacon et la fréquence de la copie au départ.",
+        "end": "Après 19 générations, la copie rouge avait disparu de 30 des flacons de Buri, et dans 28 autres il ne restait qu’elle. Personne n’avait rien choisi."
+      },
+      "view_shelf": "L’étagère des 107 flacons, chacun rempli selon la fréquence de la copie rouge",
+      "view_flies": "Les mouches du flacon 1 avec leurs yeux",
+      "view_paths": "La part de la copie rouge dans chaque flacon au fil des générations",
+      "view_both": "Les flacons qui ont encore les deux copies au fil des générations, avec le compte de Buri",
+      "view_trick": "La part moyenne et le mélange sur vingt générations",
+      "shelf": {
+        "generation": "Génération {{g}}",
+        "lost": "sans rouge : {{n}}",
+        "both": "les deux : {{n}}",
+        "taken": "que rouge : {{n}}"
+      },
+      "flies": {
+        "copies": "Flacon 1 : {{k}} copies sur {{m}} sont rouges"
+      },
+      "paths": {
+        "axis_generation": "génération",
+        "axis_share": "copies rouges (%)",
+        "bottles": "flacons"
+      },
+      "both": {
+        "axis_bottles": "flacons avec les deux copies"
+      },
+      "trick": {
+        "axis": "pour cent",
+        "mean": "part moyenne de la copie rouge",
+        "size": "mélange, {{n}} mouches",
+        "caption": "Calculé à partir de la moitié : la part moyenne (rouge) reste, le mélange (bleu) baisse, d’autant plus vite qu’il y a peu de mouches. Mélange veut dire : combien de fois deux copies tirées d’un flacon sont-elles différentes ? Les points sont les 107 flacons de Buri à 16 mouches, en rouge leur part moyenne, en gris leur mélange.",
+        "flies": "{{n}} mouches"
+      },
+      "play": {
+        "title": "Génération après génération",
+        "hint": "« Lancer » fait défiler les générations, « Relancer les dés » prend d’autres dés, « À la fin » continue jusqu’à ce que chaque flacon soit décidé. « Comme Buri » met 16 mouches et la moitié. Cherchez le nombre de mouches pour lequel la ligne tiretée passe par les points de Buri.",
+        "again": "Relancer les dés",
+        "as_buri": "Comme Buri",
+        "to_end": "À la fin",
+        "speed": "Générations par seconde",
+        "animals": "Mouches par flacon",
+        "animals_hint": "Autant de mouches entrent dans un flacon à chaque génération. Chacune porte deux copies du gène. Les repères : 16, comme Buri, et 9.",
+        "share": "Copie rouge au départ",
+        "share_hint": "Sa part dans chaque flacon au départ, arrondie à des copies entières, au moins une. Le repère : la moitié, comme Buri. Essayez aussi 1 %.",
+        "caption_shelf": "Les 107 flacons : chacun est rempli selon la part de la copie rouge. Vide : elle a disparu. Plein : il n’y a plus qu’elle. En haut à gauche, en gras : le flacon 1.",
+        "caption_flies": "Le flacon 1 de près. Yeux rouges : deux copies rouges. Rouge clair : une. Blancs : aucune.",
+        "caption_paths": "La part de la copie rouge, une ligne par flacon, le flacon 1 en gras. Bleu : elle a disparu. Rouge : il n’y a plus qu’elle. À droite : combien de flacons se trouvent maintenant à quelle hauteur.",
+        "caption_both": "Combien de flacons ont encore les deux copies. La ligne : vos flacons. En tirets : ce que le modèle attend en moyenne. Les points : le compte de Buri, visible quand la copie rouge fait la moitié, comme chez lui.",
+        "generations": "gén.",
+        "takes_over_tile": "Chance de tout occuper",
+        "decided_tile": "Décidé en moyenne après",
+        "decided_taken_tile": "… si elle occupe tout",
+        "decided_lost_tile": "… si elle disparaît",
+        "both_tile": "Attendu : flacons avec les deux",
+        "mixed_tile": "Mélange actuel",
+        "kept_tile": "Mélange perdu par génération",
+        "status": {
+          "start": "Dans chaque flacon, {{k}} copies sur {{m}} sont rouges. Rien n’est encore décidé.",
+          "running": "Génération {{g}} : la copie rouge a disparu de {{lost}} flacons, elle est seule dans {{taken}}, et {{both}} ont les deux.",
+          "done": "Après {{g}} générations, chaque flacon est décidé : {{lost}} sans la copie rouge, {{taken}} avec elle seule. Désormais, le hasard ne change plus rien.",
+          "capped": "Après {{g}} générations, le calcul s’arrête : {{lost}} flacons sans la copie rouge, {{taken}} avec elle seule, {{both}} avec les deux."
+        }
+      },
+      "model": {
+        "intro": "Le modèle porte les noms de Sewall Wright et de Ronald Fisher. Un flacon de N mouches a 2N copies du gène, car chaque mouche en porte deux. Chaque copie de la génération suivante est tirée parmi toutes celles de la précédente, avec la même chance pour chacune, puis remise. Une copie parentale peut donc sortir plusieurs fois et une autre jamais. Il n’y a rien de plus, et surtout aucun avantage pour l’une des couleurs.",
+        "draw": "Si k des 2N copies sont rouges aujourd’hui, voici la probabilité qu’il y en ait j à la génération suivante : autant de tirages avec la chance x de réussir. À x = 0 et x = 1, il n’y a plus rien à tirer au sort.",
+        "draw_numbers": "Avec 16 mouches et la moitié au départ, un flacon sur sept seulement, 14 %, retrouve exactement 16 sur 32 à la génération suivante.",
+        "throw": "En moyenne, la part reste ce qu’elle est. Mais un flacon pris seul s’en écarte chaque fois d’environ s, vers le haut ou vers le bas : moins il y a de mouches, plus il s’écarte. Et il ne revient pas : la fois suivante, il tire à partir de la nouvelle part.",
+        "throw_numbers": "À partir de la moitié, cela fait 8,8 points de pourcentage avec 16 mouches, 3,5 avec 100.",
+        "hardy": "Dans une population immense, s devient négligeable. Alors x reste le même de génération en génération, et les mouches se répartissent selon la règle de Hardy et Weinberg : avec deux copies rouges, avec une de chaque sorte, avec deux blanches. À x = ½, cela fait un quart, la moitié et un quart.",
+        "mixed": "H est le mélange : la chance que deux copies tirées d’un flacon soient différentes, en moyenne sur tous les flacons, H = 2x(1 − x). À chaque génération, la part 1/2N s’en perd. C’est la chance que deux nouvelles copies viennent de la même copie parentale.",
+        "mixed_numbers": "Avec 16 mouches, c’est 3,1 % par génération, avec 9 mouches 5,6 %. Cela paraît peu, mais cela ne s’arrête pas.",
+        "takes_over": "Un jour, toutes les copies d’un flacon descendent d’une seule copie du départ. Chacune avait pour cela la même chance. La chance que la copie rouge occupe tout est donc exactement sa part au départ.",
+        "newcomer": "Une copie nouvelle, née d’une mutation, est seule au départ. Parmi 16 mouches, elle occupe tout dans 3,1 % des cas et y met en moyenne 61 générations. Dans les autres, elle a disparu en moyenne après 6,5. Le curseur à 1 % le montre aussi.",
+        "time": "Voilà combien de générations il faut en moyenne pour que la copie rouge occupe tout, quand elle y parvient. Le temps croît avec le nombre de mouches. Pour une seule copie nouvelle dans une grande population, il devient 4N.",
+        "time_numbers": "À partir de la moitié, cela fait 44,4 générations avec 16 mouches, 277,3 avec 100. Le hasard agit aussi dans les grandes populations, mais lentement.",
+        "effective": "Les flacons de Buri allaient plus vite que le modèle. Avec 16 mouches, il attend qu’après 19 générations 82 des 107 flacons aient encore les deux copies ; il y en avait 49. Avec 9 mouches, il en attend 50. Dans un vrai flacon, certaines mouches ont beaucoup de jeunes et d’autres aucun. Buri estima que sur 32 copies, 17,86 seulement étaient efficaces, soit 56 %. Les biologistes parlent de taille efficace de la population.",
+        "wild": "Dans la nature, il y a plus : la sélection, de nouvelles mutations, des immigrants. Le hasard se voit surtout là où une population a été petite. Tous les bisons d’Europe actuels descendent de 12 animaux, et ils se ressemblent beaucoup génétiquement. Dans le modèle, une seule génération de 12 animaux ne coûte que 4 % du mélange. Mais s’ils restent 12 pendant 50 générations, 88 % ont disparu."
+      },
+      "computed": {
+        "dice": "C’est votre navigateur qui lance les dés. Pour chaque copie de chaque flacon, il tire un nombre entre 0 et 1 ; s’il est plus petit que x, la nouvelle copie est rouge. Avec 16 mouches, cela fait jusqu’à 3424 lancers par génération. Les nombres viennent d’un générateur au départ fixe : « Recommencer » montre une nouvelle fois le même cours, « Relancer les dés » un autre.",
+        "handed_on": "La ligne en tirets se passe de dés. w est la part des flacons qui a k copies rouges. Chaque génération la répartit sur tous les j avec les probabilités P ; ce qui arrive à 0 ou à 2N y reste.",
+        "times": "Les temps moyens : une génération passe, puis il faut encore autant que depuis l’endroit où l’on est arrivé. Cela donne une équation pour chaque k, toutes résolues ensemble par élimination.",
+        "times_numbers": "La formule de l’arrière-plan compte comme si le temps coulait sans marches. Les tirages eux-mêmes sont un peu plus rapides : 42,7 générations au lieu de 44,4 avec 16 mouches, 275,0 au lieu de 277,3 avec 100.",
+        "source": "L’article de Buri a été lu pour cette page. Les points se trouvent dans ses tableaux 7 et 13 ; le mélange est recalculé à partir du tableau 13. Il avait aussi une seconde série de 105 flacons plus grands. Là, c’était plus lent : après 19 générations, 43 étaient décidés, 13 sans la copie rouge et 30 avec elle seule. Avec 11 mouches, le modèle en attend 44.",
+        "left_out": "Laissés de côté : la sélection (Buri n’en trouva pas de nette), les mutations nouvelles, les mouches venues d’ailleurs, les flacons dont le nombre de mouches varie, les deux sexes, et le fait que les deux copies d’une mouche viennent de deux parents."
+      },
+      "sweet": {
+        "trick": "Le hasard ne favorise aucune couleur. En moyenne sur tous les flacons, la part reste donc où elle était. Mais dans un flacon pris seul, rien ne la ramène une fois qu’elle s’est écartée, et aux deux bouts il n’y a pas de retour : ce qui n’est plus là, personne ne peut plus le transmettre. Chaque flacon finit donc à l’un des deux bouts, d’autant plus tôt qu’il a peu de mouches.",
+        "numbers": "Les flacons de Buri montrent les deux. Leur part moyenne est restée entre 46,9 et 50,6 % pendant les 19 générations. Le mélange, lui, est tombé de 50 à 16,2 %. Le modèle arrive à 16,9 % avec 9 mouches, à 27,4 % avec 16, à 45,5 % avec 100."
+      },
+      "symbols": {
+        "N": "mouches dans un flacon",
+        "k": "copies rouges aujourd’hui",
+        "j": "copies rouges à la génération suivante",
+        "x": "part des copies rouges",
+        "Pkj": "probabilité que k copies rouges deviennent j",
+        "xnext": "part à la génération suivante, en moyenne",
+        "s": "de combien un flacon s’écarte d’ordinaire (écart type)",
+        "xx": "part des mouches à deux copies rouges",
+        "xy": "avec une de chaque sorte",
+        "yy": "avec deux blanches",
+        "Hg": "mélange après g générations",
+        "H0": "mélange au départ",
+        "g": "nombre de générations",
+        "Pall": "chance que la copie rouge occupe tout",
+        "x0": "part des copies rouges au départ",
+        "T": "nombre moyen de générations jusqu’à ce qu’elle occupe tout",
+        "w": "part des flacons à k copies rouges à la génération g",
+        "Tk": "nombre moyen de générations jusqu’à ce que le flacon soit décidé, à partir de k copies rouges"
+      }
+    },
+    "checks": {
+      "cases": {
+        "drift": {
+          "four": {
+            "title": "Quatre copies, seize possibilités",
+            "setting": "2 mouches par flacon, la moitié des copies rouges ; après 1 génération.",
+            "reads": "Wikipédia, à propos de quatre bactéries survivantes d’une grande colonie : chacune porte la variante avec une chance de ½, et chacune des 16 combinaisons possibles est également probable, 1/16.",
+            "why": "Vérifie un seul tirage. Deux des 16 combinaisons sont d’une seule couleur, quatre rouges ou quatre blanches. Dans 14 sur 16, soit 87,5 %, les deux copies sont encore là."
+          },
+          "spread": {
+            "title": "De combien les flacons s’écartent",
+            "setting": "9 mouches par flacon, la moitié des copies rouges ; après 19 générations.",
+            "reads": "Pour la variance de la part entre tous les flacons, Buri donne q₀(1 − q₀)[1 − (1 − 1/2Ne)ⁿ], d’après Wright. Avec 2Ne = 18, son tableau 17 indique 0,166 pour la génération 19 ; il a mesuré 0,170.",
+            "why": "Vérifie que la distribution est bien transmise pendant 19 générations. La page calcule sans cette formule et arrive à 0,1656. La variance découle du mélange H par ¼ − H/2. On admet une demi-unité du dernier chiffre du tableau."
+          },
+          "buri": {
+            "title": "49 flacons avec les deux copies",
+            "setting": "9 mouches par flacon, la moitié des copies rouges ; après 19 générations.",
+            "reads": "Buri, tableau 13 : après 19 générations, 30 de ses 107 flacons n’avaient plus que la copie blanche, 28 plus que la rouge ; chacun avait commencé avec 16 mouches et la moitié. Sur 32 gènes, il en estime 17,86 efficaces.",
+            "why": "Vérifie le modèle sur l’expérience elle-même. Avec 9 mouches, donc 18 copies, il attend 50,2 flacons avec les deux. Le hasard seul disperse un tel nombre de 5,2 ; on admet le double, 21 %. Avec 16 mouches, ce serait 82, bien loin."
+          },
+          "fifth": {
+            "title": "Un cinquième gagne une fois sur cinq",
+            "setting": "10 mouches par flacon, 20 % des copies rouges, 4 sur 20 ; au départ.",
+            "reads": "Wikipédia : sans sélection, la probabilité qu’une variante finisse par tout occuper est simplement sa fréquence du moment. Exemple : avec A à 20 % et a à 80 %, a l’emporte avec 80 % de chance.",
+            "why": "Vérifie la chance donnée par la page, qui ne la prend pas dans la part mais la calcule à partir des tirages : 19 équations, une pour chaque nombre de copies rouges non encore décidé."
+          },
+          "newcomer": {
+            "title": "Une copie nouvelle a besoin de 200 générations",
+            "setting": "50 mouches par flacon, 1 % des copies rouges, une sur 100 ; au départ.",
+            "reads": "Wikipédia, d’après Kimura et Ohta (1969) : une mutation nouvelle qui finit par l’emporter y met en moyenne 4Ne générations.",
+            "why": "Vérifie le temps moyen dans le cas le plus rare. 4 · 50 = 200 ; les tirages eux-mêmes prennent 196,7. La règle vaut pour des copies infiniment rares et un temps sans marches ; cela fait ici 1,6 %, on admet 2 %."
+          },
+          "half": {
+            "title": "De la moitié à tout rouge",
+            "setting": "16 mouches par flacon, la moitié des copies rouges ; au départ.",
+            "reads": "Wikipédia : il faut en moyenne environ T = −4Ne(1 − p)·ln(1 − p)/p générations pour qu’une variante neutre de fréquence p occupe tout.",
+            "why": "Vérifie le temps moyen dans le cas de Buri. 64 · ln 2 = 44,4 ; les tirages eux-mêmes prennent 42,7. L’approximation fait couler le temps sans marches, soit un peu moins de deux générations ; dans une si petite population, cela fait 3,7 %, on admet 5 %."
+          }
+        }
+      },
+      "symbols": {
+        "drift_b1": "part des flacons qui ont encore les deux copies après une génération",
+        "drift_sigma2": "variance de la part rouge entre tous les flacons",
+        "drift_x0": "part des copies rouges au départ",
+        "drift_N": "mouches dans un flacon",
+        "drift_g": "nombre de générations",
+        "drift_B19": "flacons qui ont encore les deux copies après 19 générations",
+        "drift_b19": "la même chose en part, selon le modèle",
+        "drift_P": "chance que la copie rouge occupe tout",
+        "drift_T": "nombre moyen de générations jusqu’à ce qu’elle occupe tout"
+      }
+    }
+  }
+}

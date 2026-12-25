@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/mars";
 import { ExhibitFrame } from "./exhibit-frame";
 import { MarsComputed, MarsModel, MarsTrick } from "./mars-sections";
 import { GapChart, SceneView } from "./mars-views";
@@ -53,6 +54,7 @@ export function MarsPage() {
   return (
     <ExhibitFrame
       exhibit="mars"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.mars.at.sun")}</p>

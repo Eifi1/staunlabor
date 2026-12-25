@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "popcorn": {
+      "at": {
+        "kernel": "Ein einzelnes Korn Popcornmais liegt in heisser Luft, aufgeschnitten gezeichnet. In seiner Stärke steckt etwas Wasser, und rundum sitzt eine harte, dichte Hülle. Links steht, wie heiss das Korn ist, rechts, welcher Druck in ihm herrscht.",
+        "play": "Heizen Sie das Korn, bis die Hülle nachgibt. Nehmen Sie dann ein trockeneres Korn, kühlere Luft oder eine Hülle mit einem Riss."
+      },
+      "view_kernel": "Das Korn in heisser Luft, mit seiner Temperatur und dem Druck im Innern; nach dem Knall die Flocke",
+      "view_pressure": "Der Druck des Dampfs über der Temperatur, mit der Grenze der Hülle",
+      "view_growth": "Wie viele Körner der vorhandene Dampf, die Flocke und alles Wasser als Dampf füllen",
+      "view_moisture": "Bei welcher Temperatur ein Korn platzt, je nach seinem Wasser, mit fünf Messwerten",
+      "view": {
+        "hull": "Hülle",
+        "kernel": "Korn",
+        "inside": "Druck innen"
+      },
+      "play": {
+        "title": "Bis die Hülle nachgibt",
+        "hint": "Eine Sekunde hier zeigt zehn Sekunden Heizen. Jede Änderung am Korn oder an der Luft beginnt mit einem kalten Korn.",
+        "skip": "Bis zum Knall",
+        "hull": "Hülle",
+        "whole": "ganz",
+        "cracked": "mit Riss",
+        "seconds": "Zeit in der Hitze",
+        "moisture": "Wasser im Korn",
+        "moisture_hint": "Gramm Wasser in 100 g Körnern. In den Messungen hier sind die Flocken bei etwa 12 % am grössten.",
+        "air": "Heisse Luft",
+        "holds": "Die Hülle hält",
+        "holds_hint": "So viel mehr als der Luftdruck draussen. Die 8.8 bar folgen in diesem Modell aus gemessenen Körnern. Die gezeichnete Flocke ändert sich mit diesem Regler nicht.",
+        "inside_tile": "Druck im Korn",
+        "free_tile": "Dampf über freiem Wasser",
+        "pops_tile": "Platzt bei",
+        "when_tile": "Platzt nach",
+        "never": "nicht in fünf Minuten",
+        "water_tile": "Wasser im Korn vor dem Platzen",
+        "bound_tile": "Dampfdruck gegenüber freiem Wasser",
+        "caption": "Blau das Wasser und sein Druck. Der Strich an der Säule rechts zeigt, wo die Hülle nachgibt. Korn und Flocke sind im selben Massstab gezeichnet; wie gross die Flocke wird, stammt aus Messungen bei fünf Feuchten, dazwischen gerade verbunden.",
+        "status": {
+          "cold": "Der Dampf im Korn drückt noch nicht stärker als die Luft draussen.",
+          "holds": "Heisser als kochendes Wasser im offenen Topf, und doch kocht es nicht: Die Hülle lässt den Dampf nicht hinaus, und der Druck steigt.",
+          "popped": "Geplatzt, bei {{temp}} °C nach {{seconds}} s. Der Druck fällt, das Wasser kocht auf einmal und bläst die weiche Stärke auf. Nach den Messungen ist die Flocke rund {{times}}-mal so gross wie das Korn.",
+          "popped_dry": "Geplatzt, bei {{temp}} °C nach {{seconds}} s. So trockene Körner kommen in den Messungen nicht vor; gezeichnet ist die Flocke des trockensten gemessenen Korns, rund {{times}}-mal so gross.",
+          "shut": "Fünf Minuten in Luft von {{air}} °C, und das Korn ist noch zu: Der Dampf drückt zu wenig für diese Hülle.",
+          "cracked": "Die Hülle hat einen Riss. Innen kann sich kein Druck aufbauen.",
+          "leaks": "Der Dampf entweicht durch den Riss. Innen drückt es nicht stärker als draussen, und in diesem Modell platzt das Korn nie."
+        }
+      },
+      "chart": {
+        "along": "Temperatur in °C",
+        "up": "Druck in bar",
+        "hull": "Hier gibt die Hülle nach",
+        "caption": "Je heisser, desto steiler steigt der Druck. Blau: in diesem Korn. Gestrichelt: über freiem Wasser in einem dichten Topf. Der Punkt ist das Korn jetzt; beim Platzen fällt er auf den Druck der Luft."
+      },
+      "growth": {
+        "one": "Das Korn",
+        "steam": "Dampf, der schon da war (höchstens)",
+        "flake": "Die Flocke, nach Messungen",
+        "water": "Alles Wasser des Korns als Dampf",
+        "caption": "Wie viele Körner jedes füllen würde, bei 13.5 % Wasser. Der vorhandene Dampf reicht nie für die Flocke, das Wasser zwölfmal."
+      },
+      "moisture": {
+        "along": "Wasser in 100 g Körnern, g",
+        "up": "Platzt bei °C",
+        "air": "Luft von 200 °C",
+        "caption": "Blau: das Modell mit einer Hülle für 8.8 bar. Punkte: Mittelwerte gemessener Körner, die Striche ihre Streuung (Wu und Schwartzberg 1992). Wo die Kurve über der gestrichelten Linie liegt, bleibt das Korn in Luft von 200 °C zu."
+      },
+      "model": {
+        "intro": "Wasser kocht, wenn sein Dampf so stark drückt wie das, was auf ihm lastet. Im offenen Topf ist das die Luft, und es geschieht bei 100 °C. Im Korn hält die Hülle den Dampf zurück. Er drückt auf das Wasser, aus dem er kommt, und so kocht es auch weit über 100 °C nicht.",
+        "free": "So stark drückt Dampf über freiem Wasser der Temperatur T: eine Formel von Wagner und Pruss, an Messungen angepasst.",
+        "free_numbers": "Bei 100 °C ist es 1.0 bar, bei 150 °C 4.8 bar und bei 180 °C schon 10.0 bar, zehnmal der Druck der Luft.",
+        "bound": "Im Korn haftet das Wasser an der Stärke und drückt etwas weniger. Der Anteil a hängt davon ab, wie viel Wasser m auf 100 g trockene Stärke kommt.",
+        "bound_numbers": "Die beiden Zahlen sind hier an fünf Werte für 180 °C angepasst, alle mit höchstens 6.5 g Wasser. Darüber und bei anderen Temperaturen ist die Formel eine Annahme. Von seinem Wasser verliert ein Korn schon vor dem Platzen etwas, gemessen im Mittel 19 %; das Modell zieht sie von Anfang an ab. Das Korn mit 13.5 % Wasser kommt so auf 91 % des Drucks über freiem Wasser.",
+        "pop": "Die Hülle gibt nach, sobald der Dampf um Δp stärker drückt als die Luft draussen. Aus dieser Bedingung folgt die Temperatur, bei der das Korn platzt.",
+        "pop_numbers": "Die 8.8 bar sind nicht gemessen. Sie sind der Mittelwert dessen, was das Modell für fünf Proben verschieden feuchter Körner ergibt, deren Platztemperatur Wu und Schwartzberg gemessen haben. Diese eine Zahl gibt alle fünf Temperaturen auf ein Drittel ihrer Streuung genau wieder. Die beiden selbst rechnen mit weniger, 6.6 bis 7.2 bar, weil sie den Anteil a kleiner ansetzen.",
+        "growth_intro": "Und woher kommt der Schaum? Oben: So weit dehnt sich Dampf, der schon da war, bis er nur noch so stark drückt wie die Luft, wenn er dabei keine Wärme aufnimmt. Unten: So viel Platz bräuchte alles Wasser des Korns als Dampf von 100 °C.",
+        "growth": "Beides verglichen mit dem Volumen V₀ des Korns. Die obere Formel nehmen Quinn, Hong und Both für die ganze Flocke; hier zeigt sie, dass Dampf allein nicht reicht.",
+        "growth_numbers": "Wäre das ganze Korn voll Dampf, würde es 5.7-mal so gross. Das Wasser reicht für 286 Körner, und eine Flocke füllt nach den Messungen rund 23. Wer alles dem vorhandenen Dampf zuschreibt, kommt für eine sechzigmal grössere Flocke auf 200-mal den Druck der Luft, viel mehr als bei 180 °C möglich ist.",
+        "open": "Aufgeblasen wird die Flocke also von Wasser, das erst nach dem Knall zu Dampf wird. Das meiste davon entweicht. Beim Kochen kühlt es die Stärke, die erstarrt; nach Wu und Schwartzberg gibt sie dabei fast so viel Wärme ab, wie das Wasser braucht, und das Korn kühlt nur um etwa 6 °C ab.",
+        "geyser": "Wo sonst Wasser über 100 °C nicht kocht, bis der Druck nachlässt:"
+      },
+      "computed": {
+        "system": "Das Korn hat überall dieselbe Temperatur und nähert sich der Luft umso langsamer, je kleiner der Unterschied noch ist.",
+        "heating": "Newtons Gesetz der Erwärmung und seine Lösung. Die Zeitkonstante von 44 s ist so gewählt, dass ein Korn in Luft von 200 °C nach 104 s auf 183.5 °C kommt, wie im Mittel von 125 gemessenen Körnern.",
+        "solved": "Die Temperatur des Platzens steht in der Druckformel im Exponenten und lässt sich nicht einfach ausrechnen. Die Seite halbiert dafür den Bereich zwischen 100 und 370 °C sechzigmal. Für das Korn mit 13.5 % Wasser kommt 183 °C heraus, in Luft von 200 °C nach 103 s.",
+        "left_out": "Weggelassen: dass die Stärke zuerst weich werden muss und sehr feuchte Hüllen schwächer sind; dass bei langsamem Heizen Dampf an der Spitze des Korns entweicht; die Luft im Korn; dass jedes Korn etwas anders ist. Ein Riss lässt hier allen Druck hinaus. In Wirklichkeit platzte von angeschnittenen Körnern noch mehr als die Hälfte, aber zu viel kleineren Flocken. Wie die Flocke ihre Form bekommt, wie sie springt und woher der Knall kommt, sagt das Modell nicht."
+      },
+      "sweet": {
+        "trick": "Das Korn platzt, weil sein Wasser nicht kochen kann, solange die Hülle dicht ist. Bei gut 180 °C hält sie den Druck nicht mehr aus. Dann lastet auf dem Wasser nur noch die Luft, und es kocht überall in der weichen Stärke zugleich. Nicht der Dampf, der schon da war, macht die Flocke so gross, sondern der, der jetzt erst entsteht.",
+        "dry": "Ein trockenes Korn muss heisser werden, denn sein weniges Wasser haftet fester an der Stärke und drückt schwächer. In Luft von 200 °C bleibt in diesem Modell zu, was weniger als etwa 6.7 % Wasser hat. Mit 5 % bräuchte es 211 °C."
+      },
+      "symbols": {
+        "ps": "Druck des Dampfs über freiem Wasser",
+        "p0": "Druck der Luft draussen, 101 325",
+        "dp": "was die Hülle über den Luftdruck hinaus hält",
+        "m": "Wasser im Korn vor dem Platzen, auf 100 g trockene Stärke",
+        "T": "Temperatur",
+        "p": "Druck des Dampfs im Korn",
+        "a": "Anteil am Druck über freiem Wasser (Wasseraktivität)",
+        "V": "Volumen des Dampfs nach dem Ausdehnen",
+        "V0": "Volumen des Korns",
+        "VW": "Volumen allen Wassers als Dampf",
+        "gamma": "Verhältnis der Wärmekapazitäten von Dampf, 1.3",
+        "R": "Gaskonstante, 8.314",
+        "M": "molare Masse von Wasser, 0.018",
+        "v0": "Volumen des Korns je Masse trockener Stärke, 0.000752",
+        "pc": "Druck am kritischen Punkt des Wassers, 22 064 000",
+        "Tc": "Temperatur am kritischen Punkt, 647.096",
+        "ai": "sechs angepasste Zahlen und ihre Exponenten",
+        "Tk": "Temperatur des Korns",
+        "TL": "Temperatur der Luft",
+        "T0": "Temperatur am Anfang, 25",
+        "t": "Zeit in der Hitze",
+        "tau": "Zeitkonstante, 44"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "popcorn_ps": "Druck des Dampfs über freiem Wasser",
+        "popcorn_p0": "Druck der Luft draussen, 101 325",
+        "popcorn_dp": "was die Hülle über den Luftdruck hinaus hält",
+        "popcorn_m": "Wasser im Korn vor dem Platzen, auf 100 g trockene Stärke",
+        "popcorn_T": "Temperatur",
+        "popcorn_p": "Druck des Dampfs im Korn",
+        "popcorn_a": "Anteil am Druck über freiem Wasser (Wasseraktivität)",
+        "popcorn_V": "Volumen des Dampfs nach dem Ausdehnen",
+        "popcorn_V0": "Volumen des Korns",
+        "popcorn_VW": "Volumen allen Wassers als Dampf",
+        "popcorn_gamma": "Verhältnis der Wärmekapazitäten von Dampf, 1.3",
+        "popcorn_R": "Gaskonstante, 8.314",
+        "popcorn_M": "molare Masse von Wasser, 0.018",
+        "popcorn_v0": "Volumen des Korns je Masse trockener Stärke, 0.000752"
+      },
+      "cases": {
+        "popcorn": {
+          "free": {
+            "title": "Dampf bei 180 °C: 10 bar",
+            "setting": "Luft von 180 °C, nach fünf Minuten.",
+            "reads": "Wu und Schwartzberg 1992: Der Dampfdruck von Wasser bei 180 °C ist 1.0021 MPa.",
+            "why": "Prüft den Druck über freiem Wasser. Nach fünf Minuten fehlen dem Korn noch 0.17 °C; darum steht hier 9.99 statt 10.02 bar."
+          },
+          "bound": {
+            "title": "Gebundenes Wasser: 3.6 bar statt 10",
+            "setting": "3.4 % Wasser, Luft von 180 °C, nach fünf Minuten.",
+            "reads": "Wu und Schwartzberg, Tabelle VI: Mit 2.83 g Wasser auf 100 g trockene Stärke ist die Wasseraktivität 0.36 und der Druck 0.3608 MPa.",
+            "why": "Prüft, dass wenig Wasser schwächer drückt. Der Wert ist einer der fünf, an die die Formel angepasst ist; geprüft wird die Anpassung, nicht die Messung."
+          },
+          "middle": {
+            "title": "Mässig feuchtes Korn: 184 °C",
+            "setting": "12.9 % Wasser, das sind 14.8 g auf 100 g trocken.",
+            "reads": "Wu und Schwartzberg, Tabelle I: Solche Körner platzten in Luft von 200 °C bei 184.3 ± 7.9 °C.",
+            "why": "Prüft die Temperatur des Platzens gegen eine Messung. Das Modell kommt auf 183.8 °C. Die Stärke der Hülle ist aber aus fünf solchen Messungen gemittelt, und diese ist eine davon."
+          },
+          "dry": {
+            "title": "Trockeneres Korn: 189 °C",
+            "setting": "10.2 % Wasser, das sind 11.4 g auf 100 g trocken.",
+            "reads": "Wu und Schwartzberg, Tabelle I: Die trockensten der gemessenen Körner platzten bei 188.8 ± 4.5 °C.",
+            "why": "Prüft, dass ein trockeneres Korn heisser werden muss, bei derselben Hülle. Das Modell kommt auf 188.0 °C."
+          },
+          "steam": {
+            "title": "Dampf allein: 5.7-mal so gross",
+            "setting": "Eine Hülle für 8.8 bar; geprüft wird der Balken beim Trick.",
+            "reads": "Quinn, Hong und Both, Gleichung 3: Das Volumen wächst um das Druckverhältnis hoch 1/γ, mit γ = 1.3 für Wasserdampf.",
+            "why": "Prüft, wie weit der vorhandene Dampf höchstens reicht. 9.685 hoch 1/1.3 ist 5.74; gemessene Flocken sind 10 bis 25-mal so gross wie das Korn."
+          },
+          "water": {
+            "title": "Alles Wasser als Dampf: 287 Körner voll",
+            "setting": "13.5 % Wasser; geprüft wird der unterste Balken beim Trick.",
+            "reads": "Das Gasgesetz p · V = (m/M) · R · T aus Wikipedia, «Ideal gas law»; Wasser und Volumen des Korns aus Tabelle VI von Wu und Schwartzberg.",
+            "why": "Prüft, dass das Wasser mehr als genug Dampf liefern kann. Die Seite rechnet mit gerundeten Mittelwerten und kommt auf 286.",
+            "step": "Auf 1 g trockene Stärke kommen 0.156 g Wasser, vor dem Platzen noch 0.127 g. Ein Gramm Dampf füllt bei 100 °C 1.70 L, das Korn je Gramm trocken 0.752 mL. Das ergibt rund 287."
+          }
+        }
+      }
+    }
+  }
+}

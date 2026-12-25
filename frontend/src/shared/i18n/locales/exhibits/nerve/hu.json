@@ -1,0 +1,187 @@
+{
+  "experiments": {
+    "nerve": {
+      "at": {
+        "touch": "Egy érintés az ujjbegyen: mielőtt megérezné, a hírnek nagyjából egy métert kell megtennie, a karon és a gerincvelőn át az agyig. Elektromos impulzusként utazik az idegrostok mentén, amelyek egyes idegsejtek hosszú nyúlványai. Hogy milyen gyorsan, az a rosttól függ.",
+        "play": "Itt fekszik egy ilyen rost egy darabja. Ingerelje a végét egy rövid feszültséglökéssel, és nézze, hogyan fut végig rajta az impulzus; egy elektróda rögzíti, hogyan emelkedik és süllyed a feszültség a helyén. Válassza ki, milyen vastag a rost, és burkolja-e mielin, és ingerelje másodszor is röviddel az első után.",
+        "life": "Az impulzus nem áram, amely úgy folyik át a roston, mint egy dróton: a rost fala egy pillanatra csatornákat nyit a nátrium és a kálium előtt, és ez darabról darabra megújítja. Itt minden rostot a tintahal membránjával számolunk, amelyet Hodgkin és Huxley 1952-ben mért ki; egy emberi rost melegebb, és más csatornái vannak."
+      },
+      "view_fibre": "A rost oldalról, a feszültséggel a rost mentén",
+      "view_trace": "A feszültség az elektródán az idő függvényében",
+      "view_trick": "A sebesség az átmérő függvényében, mielinnel és anélkül",
+      "play": {
+        "title": "Ingerelni és futni hagyni",
+        "hint": "Hagyja futni az időt, ezerszeresen lelassítva: a küszöb alatt a feszültség visszasüllyed, felette mindig ugyanaz az impulzus fut. Fent három rost közül választhat.",
+        "fibre": "Rost",
+        "fibres": {
+          "squid": "Tintahal",
+          "pain": "Fájdalomrost",
+          "touch": "Tapintórost"
+        },
+        "myelin": "Mielin",
+        "myelin_off": "nélkül",
+        "myelin_on": "vele",
+        "diameter": "Átmérő",
+        "diameter_hint": "Az egész rost, mielinnel a hüvelyt is beleértve: mielin nélkül 0,2 µm-től 1 mm-ig, mielinnel 1-től 20 µm-ig. A jelek a fájdalomrost és a tintahal, mielinnel a tapintórost.",
+        "strength": "Inger",
+        "strength_hint": "Ennyivel emelkedik meg egyszerre a rost ingerelt vége, az első fél térbeli egysége. A jel a küszöb.",
+        "second": "Második inger",
+        "second_off": "nincs",
+        "second_on": "ugyanolyan erős",
+        "delay": "Után",
+        "delay_hint": "Ennyivel az első után jön a második, ugyanolyan erős inger.",
+        "speeds": {
+          "slow": "4000-szer lassabban",
+          "medium": "1000-szer lassabban",
+          "fast": "250-szer lassabban"
+        },
+        "caption": "A rost oldalról: fent a feszültség a rost mentén most; lent maga a rost, színezve, ahol ingerületben van; balra az ingerelt vég, a pont az elektróda.",
+        "speed_tile": "Sebesség",
+        "path_tile": "1 m-hez",
+        "threshold_tile": "Küszöb",
+        "spike_tile": "Impulzus az elektródán",
+        "node_tile": "Befűződéstől befűződésig",
+        "space_tile": "Térbeli egység ℓ",
+        "length_tile": "Mutatott darab",
+        "status": {
+          "start": "Kész: {{s}} mV-os inger; a küszöb {{thr}} mV-nál van.",
+          "below": "A {{s}} mV-os inger a {{thr}} mV-os küszöb alatt marad: a feszültség visszasüllyed, és nem fut impulzus.",
+          "running": "{{t}} ms: az impulzus az elektróda felé fut.",
+          "arrived": "{{t}} ms után az impulzus az elektródánál van. {{v}} m/s-mal fut; egy métert, az ujjtól az agyig, {{path}} ms alatt tesz meg.",
+          "second": "A második inger {{d}} ms után második impulzust indít.",
+          "refractory": "A második inger {{d}} ms után túl korán jön: a rost még az első impulzusból áll helyre, és nem fut második."
+        }
+      },
+      "fibre": {
+        "axis_mv": "mV a nyugalom felett",
+        "stimulus": "Inger",
+        "electrode": "Elektróda",
+        "length": "{{mm}} mm rost"
+      },
+      "trace": {
+        "caption": "A feszültség az elektródán az idő függvényében; a háromszögek az ingerek.",
+        "axis_ms": "ms"
+      },
+      "trick": {
+        "axis_um": "Átmérő µm-ben",
+        "axis_speed": "m/s",
+        "c_fibres": "C-rostok",
+        "bare": "mielin nélkül",
+        "sheathed": "mielinnel",
+        "squid": "Tintahal, mért",
+        "caption": "A sebesség az átmérő függvényében, mindkét tengely logaritmikus: mielin nélkül a gyökkel nő, mielinnel arányosan. Szaggatottan az 5,6 m/s µm-enként, amelyet Boyd és Kalu a macska bőridegeiben mért; a téglalap a C-rostok, a gyűrű a tintahal 21,2 m/s-a, a pont az Ön rostja."
+      },
+      "model": {
+        "intro": "Az idegrost fala vékony hártya, amely szétválasztja a töltéseket. Nátrium- és káliumcsatornák ülnek benne, amelyek a feszültségtől függően nyílnak és záródnak. Hodgkin és Huxley 1952-ben mérte ki őket a tintahal óriásaxonján, és négy egyenletbe foglalta. Itt u azt adja meg, mennyivel van a feszültség a nyugalmi értéke felett.",
+        "membrane": "A fal kondenzátorként, C_M-ként viselkedik, és három áram tölti át: a nátriumcsatornákon, a káliumcsatornákon át és egy kis szivárgás. Mindegyik a saját E egyensúlya felé hajtja u-t, annál erősebben, minél több csatorna van nyitva. A nátriumcsatornákból az m³h hányad van nyitva, a káliumcsatornákból n⁴.",
+        "membrane_numbers": "Hodgkin és Huxley: C_M = 1 µF/cm², ḡ_Na = 120, ḡ_K = 36 és ḡ_l = 0,3 mS/cm², E_Na = 115, E_K = −12 és E_l = 10,613 mV a nyugalom felett. Nyugalomban m = 0,053, h = 0,596 és n = 0,318, és nem folyik áram.",
+        "gates": "Minden kapu, m, h és n, u-tól függő α és β ütemben nyílik és záródik: m ingerületkor gyorsan nyílik és beengedi a nátriumot, ami tovább emeli u-t; h lassabban záródik és véget vet ennek; n lassan nyílik, kiengedi a káliumot és visszahozza u-t. A meleg minden ütemet gyorsít, 10 °C-onként háromszorosára.",
+        "gates_numbers": "Hodgkin és Huxley ütemei 6,3 °C-on érvényesek. Az oldal 18,5 °C-on számol, ahogy ők maguk is a futó impulzust számolták: φ = 3,82.",
+        "cable": "Mielin nélkül az impulzusba befolyó áram egy része a rost belsejében előre folyik, és feltölti az előtte levő falat, amíg az maga is be nem gyullad. Ez Hodgkin és Huxley kábelegyenlete: az, hogy az áram mennyire könnyen jut előre, a rost sugarától, a-tól, és belsejének R₂ ellenállásától függ.",
+        "cable_numbers": "Ha a hosszt az ℓ = √(a/(2R₂C_M)·1 ms) térbeli egységben mérjük, az egyenlet minden vastagságra ugyanaz: a vastagság csak a hosszt nyújtja. Hodgkin és Huxley rostjára, a = 238 µm és R₂ = 35,4 Ω·cm mellett ℓ = 5,80 mm, egy 1 µm-es rostra 0,266 mm.",
+        "speed": "Ezért az impulzus minden rostban ugyanannyi térbeli egységet tesz meg milliszekundumonként, és a sebesség a vastagság gyökével nő: négyszer olyan vastag rost kétszer olyan gyors. A K szám csak a membrántól függ.",
+        "speed_numbers": "Az oldal lánca K = 10,30-at ad ms-onként és 18,61 m/s-ot Hodgkin és Huxley rostjára; ők 10,47-et találtak és 18,8 m/s-ot számoltak, a rostban pedig 21,2 m/s-ot mértek. Egy 1 µm-es rost 0,853 m/s-mal vezet, olyan gyorsan, mint a fájdalmat és meleget jelző C-rostok.",
+        "myelin": "Mielinnel a rost szinte mindenhol vastagon be van burkolva, és csatornák csak a keskeny résekben, a Ranvier-befűződésekben vannak. Az oldal a hüvelyt tökéletes szigetelőnek veszi: az áram belül folyik befűződéstől befűződésig, és csak azok kis falát tölti fel. A befűződések nagyjából 100 rostátmérőnyire vannak egymástól (Ford és munkatársai Rushton nyomán), az axon Rushton szerint ennek 0,6-szerese, és egy befűződés nagyjából 1 µm széles.",
+        "myelin_numbers": "Ekkor κ = 424 ms-onként, minden vastagságra ugyanannyi: befűződéstől befűződésig az impulzus mindig 15,1 µs-ot tölt, és kétszer olyan vastag rostban a befűződések kétszer olyan messze vannak. Egy 10 µm-es tapintórost 66,2 m/s-mal vezet, egy 20 µm-es kétszer olyan gyorsan."
+      },
+      "computed": {
+        "system": "A rost 100 szakaszból álló lánc, mindegyik egy darab membrán u-val, m-mel, h-val és n-nel; a végek zártak. Mielin nélkül egy szakasz a térbeli egység tizede, mielinnel egy befűződés. Együtt 400 elsőrendű differenciálegyenlet.",
+        "step": "Egy lépés két részben: előbb a kapuk mozdulnak, mintha u állna; ez pontos, egy lecsengő exponenciális. Aztán u, visszafelé Euler-módszerrel, az új kapuk vezetőképességével.",
+        "solved": "Visszafelé Euler-módszerrel minden új u a szomszédaitól függ: egy háromsávos egyenlet, amelyet Thomas módszere egyetlen menetben megold. Ez stabil marad, bármilyen szorosan kapcsolódnak is a befűződések, 5 µs-os lépésekkel. Egy inger egyszerre emeli meg az első fél térbeli egységet: 5 szakaszt vagy 10 befűződést. A böngésző ugyanezeket a lépéseket számolja.",
+        "measure": "A sebesség: mikor lépi át az impulzus a magassága felét, 50 mV-ot, a 30. és a 70. szakasznál, két lépés közé egyenessel illesztve.",
+        "threshold": "A küszöb a leggyengébb inger, amely után egy impulzus eléri a 70. szakaszt, 0 és 40 mV között tizenegyszer felezve: mielin nélkül 18,0 mV, mielinnel 18,4 mV. Felette mindig ugyanaz az impulzus jön, akár épp felette, akár 100 mV-nál. Ellenőrzésként: fele olyan hosszú szakaszokkal és lépésekkel az impulzus 18,69 m/s-mal fut, közelebb Hodgkin és Huxley 18,8-ához.",
+        "left_out": "Kimaradt: maga a hüvely kis töltése és szivárgása; az axon darabja a hüvely szélei alatt; a külső folyadék ellenállása; a pumpák, amelyek percek alatt visszaviszik az ionokat. És itt minden rostnak a tintahal 18,5 °C-os membránja van.",
+        "living": "Ahol egy élő rost több a modellnél: az ember melegebb, befűződéseinek sokkal sűrűbb és más csatornái vannak, és a vékony mielinhüvelyes rostok lassabbak, mint ahogy a modell számol: Rushton úgy találta, hogy a mielin csak egy bizonyos vastagságtól éri meg; a modellben mindig megéri. Hogy a tapintórost 18 %-kal gyorsabb Boyd és Kalu mérésénél, az tehát nem finomhangolni való, hanem amit két egyszerűsítő feltevés együtt ad."
+      },
+      "sweet": {
+        "trick": "Mielin nélkül az impulzusnak az egész előtte levő falat fel kell töltenie. A vastagabb rost jobban vezeti az áramot, de több fala is van: a sebesség csak az átmérő gyökével nő. Mielinnel az impulzus csak a befűződéseket tölti fel. Az ugrás az egyiktől a következőig minden rostban ugyanannyi ideig tart, és a vastagabban messzebb vannak egymástól: a sebesség magával az átmérővel nő.",
+        "numbers": "10 µm-nél a mielines rost 66,2 m/s-mal vezet, mielin nélkül csak 2,70 m/s-mal, 24,5-ször lassabban. Az ujjtól az agyig tartó egy méterhez a tapintórostnak 15,1 ms kell, az 1 µm-es mielin nélküli fájdalomrostnak 1,17 s. Boyd és Kalu a macska bőridegeiben 5,6 m/s-ot mért µm-enként; a modell 18 %-kal felette van."
+      },
+      "symbols": {
+        "u": "feszültség a nyugalom felett",
+        "C": "a fal kapacitása felületegységenként",
+        "g": "a csatornák vezetőképessége, mind nyitva, felületegységenként",
+        "E": "a nátrium, a kálium és a szivárgás egyensúlya a nyugalom felett",
+        "gates": "kapuk, mindegyik 0 és 1 között: nátrium nyitása, nátrium zárása, kálium nyitása",
+        "t": "idő",
+        "rates": "ütemek, amelyekkel a kapu nyílik és záródik, 6,3 °C-on",
+        "phi": "a hőmérséklet tényezője",
+        "T": "hőmérséklet",
+        "a": "a rost sugara",
+        "R2": "a rost belsejének fajlagos ellenállása",
+        "x": "hely a rost mentén",
+        "I": "áram a csatornákon át felületegységenként",
+        "theta": "az impulzus sebessége",
+        "K": "a membrán száma a futó impulzusra",
+        "d": "az axon átmérője",
+        "uk": "feszültség a k-adik befűződésnél",
+        "kappa": "két szomszéd csatolása",
+        "D": "az egész rost átmérője a hüvellyel együtt",
+        "L": "két befűződés távolsága",
+        "w": "egy befűződés szélessége",
+        "m_inf": "az érték, amely felé a kapu rögzített u mellett tart",
+        "dt": "lépés",
+        "sk": "a szomszédok száma: a végeken 1, egyébként 2",
+        "G": "a vezetőképességek összege az új kapuk szerint",
+        "J": "a vezetőképességek és egyensúlyaik szorzatainak összege",
+        "u_new": "feszültség a lépés után",
+        "dx": "egy szakasz hossza",
+        "t_marks": "az idők, amikor az impulzus a 30. és a 70. szakaszon áthalad"
+      }
+    },
+    "checks": {
+      "cases": {
+        "nerve": {
+          "velocity": {
+            "title": "Az ő rostjuk: 18,61 a 18,8 m/s helyett",
+            "setting": "Hodgkin és Huxley rostja: 476 µm vastag, mielin nélkül, 40 mV-os inger.",
+            "reads": "Hodgkin és Huxley 1952: a futó impulzushoz K = 10,47 kell ms-onként; ebből θ = √(K·a/(2R₂C_M)). Rostjukban a = 238 µm és R₂ = 35,4 Ω·cm volt, tehát 18,8 m/s.",
+            "why": "Az oldal által mutatott sebességet veti össze az ő számításukkal: (10470 · 0,0238/(2 · 35,4 · 10⁻⁶))^½ cm/s = 18,76 m/s. A tized ℓ hosszú szakaszok és az 5 µs-os lépések kissé lassabban futtatják az impulzust: 0,8 % eltérés. Megengedett: 2 %."
+          },
+          "measured": {
+            "title": "Mért: 21,2 m/s",
+            "setting": "Hodgkin és Huxley rostja: 476 µm vastag, mielin nélkül, 40 mV-os inger.",
+            "reads": "Hodgkin és Huxley 1952: az ebben a rostban kísérletileg talált sebesség 21,2 m/s volt.",
+            "why": "A modellt veti össze a méréssel: 18,61 a 21,2 m/s-mal szemben, 12 %-kal túl lassú. Saját számításuk, 18,8 m/s, 11 %-kal alatta volt; megengedett: 15 %."
+          },
+          "spike": {
+            "title": "90,3 mV-os impulzus",
+            "setting": "Hodgkin és Huxley rostja: 476 µm vastag, mielin nélkül, 40 mV-os inger.",
+            "reads": "Hodgkin és Huxley 1952, 4. táblázat: a 18,5 °C-on számolt futó impulzus 90,5 mV magas.",
+            "why": "Az impulzus magasságát veti össze az elektródán: 90,29 a 90,5 mV-tal szemben, 0,2 % eltérés. Az 5 µs-os lépések kissé lecsípik a csúcsot; megengedett: 2 %."
+          },
+          "rise": {
+            "title": "Legmeredekebben 421 V/s",
+            "setting": "Hodgkin és Huxley rostja: 476 µm vastag, mielin nélkül, 40 mV-os inger.",
+            "reads": "Hodgkin és Huxley 1952, 4. táblázat: a számolt futó impulzus legfeljebb 431 V/s-mal emelkedik.",
+            "why": "A legmeredekebb emelkedést veti össze az elektródán: 420,7 a 431 V/s-mal szemben, 2,4 %-kal alatta. Egy 5 µs-os lépésre átlagolva a legmeredekebb rész laposabbnak adódik; megengedett: 5 %."
+          },
+          "myelin": {
+            "title": "Tapintórost: 66 az 56 m/s helyett",
+            "setting": "Egy 10 µm-es mielines tapintórost, 40 mV-os inger.",
+            "reads": "Boyd és Kalu 1979: a macska bőridegeiben a m/s-ban mért sebesség és a µm-ben mért teljes átmérő aránya a nagy rostokra (Aβ) 5,6. Rushton 1951: mielinnel a sebesség D-vel arányosan nő, az axon közel 0,6 D. Ford és munkatársai 2015: L/D nagyjából 100. Wikipédia: egy Ranvier-befűződés nagyjából egy mikrométer hosszú.",
+            "why": "A befűződések láncát veti össze a méréssel: 66,2 az 5,6 · 10 = 56 m/s-mal szemben, 18 %-kal túl gyors. A modell a tintahal 18,5 °C-os membránját teszi egy macska befűződéseibe, és a mielint tökéletes szigetelőnek veszi; megengedett: egy negyed."
+          },
+          "pain": {
+            "title": "Fájdalomrost: 0,85 m/s",
+            "setting": "Egy 1 µm-es mielin nélküli fájdalomrost, 40 mV-os inger.",
+            "reads": "Angol Wikipédia: a C-rostok, 0,2–1,5 µm vastagok, mielin nélkül, 0,5–2,0 m/s-mal vezetnek. Rushton 1951: mielin nélkül a sebesség √D-vel nő.",
+            "why": "Az 1 µm-es rostot veti össze a C-rostok tartományával: 0,853 m/s, 32 %-kal a tartomány közepe, 1,25 m/s alatt. Az egész tartomány megengedett, 60 % a közép körül."
+          }
+        }
+      },
+      "symbols": {
+        "nerve_theta": "az impulzus sebessége",
+        "nerve_K": "a membrán száma a futó impulzusra",
+        "nerve_a": "a rost sugara",
+        "nerve_R2": "a rost belsejének fajlagos ellenállása",
+        "nerve_C": "a fal kapacitása felületegységenként",
+        "nerve_theta_m": "a rostban mért sebesség",
+        "nerve_umax": "az impulzus magassága a nyugalom felett",
+        "nerve_rise": "az impulzus legmeredekebb emelkedése",
+        "nerve_D": "az egész rost átmérője",
+        "nerve_theta_C": "egy C-rost sebessége"
+      }
+    }
+  }
+}

@@ -1,0 +1,160 @@
+[
+ {
+  "key": "energy",
+  "unit": "keV",
+  "expected": 510.99895069,
+  "measured": 510.998950692,
+  "deviation": 3.43074653817e-12,
+  "tolerance": 1e-08,
+  "derived": false,
+  "setting": {
+   "scene": "spot",
+   "seed": 1,
+   "way": "lines",
+   "clock_ps": 179.0,
+   "pairs": 1
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Electron–positron annihilation”, §Low-energy case",
+    "url": "https://en.wikipedia.org/wiki/Electron%E2%80%93positron_annihilation",
+    "quote": "In the most common case, two gamma photons are created, each with energy equal to the rest energy of the electron or positron (0.511 MeV). … after collision, the gamma photons are emitted in opposite directions."
+   },
+   {
+    "cite": "NIST, CODATA value: electron mass energy equivalent in MeV",
+    "url": "https://physics.nist.gov/cgi-bin/cuu/Value?mec2mev",
+    "quote": "Numerical value 0.510 998 950 69 MeV"
+   }
+  ]
+ },
+ {
+  "key": "bent",
+  "unit": "mm",
+  "expected": 1.7,
+  "measured": 1.74532925199,
+  "deviation": 0.026664265879,
+  "tolerance": 0.04,
+  "derived": false,
+  "setting": {
+   "scene": "spot",
+   "seed": 1,
+   "way": "lines",
+   "clock_ps": 179.0,
+   "pairs": 1
+  },
+  "sources": [
+   {
+    "cite": "Z. Zhu et al., “High-resolution PET detectors with dual-ended readout …”, EJNMMI Physics 13, 88 (2026)",
+    "url": "https://doi.org/10.1186/s40658-026-00908-x",
+    "quote": "The contribution of the photon acollinearity effect to the spatial resolution of a PET scanner with a detector diameter of D is 0.0022D mm [14]. In the widely used whole-body PET scanners with an approximately 800 mm detector ring diameter, the impact of photon acollinearity on spatial resolution is about 1.7 mm."
+   },
+   {
+    "cite": "M. Toussaint et al., “On the implementation of acollinearity in PET Monte Carlo simulations”, Physics in Medicine & Biology 69 (2024), §1",
+    "url": "https://doi.org/10.1088/1361-6560/ad70f1",
+    "quote": "They have shown that APA follows a Gaussian distribution with a FWHM of ≈0.50° in water at 20 °C–30 °C."
+   }
+  ]
+ },
+ {
+  "key": "direct",
+  "unit": "mm",
+  "expected": 4.0,
+  "measured": 3.897301954,
+  "deviation": 0.0256745115,
+  "tolerance": 0.03,
+  "derived": false,
+  "setting": {
+   "scene": "spot",
+   "seed": 1,
+   "way": "timed",
+   "clock_ps": 26.0,
+   "pairs": 20000
+  },
+  "sources": [
+   {
+    "cite": "G. Konstantinou, P. Lecoq, “Time-of-flight: The last frontier in positron emission tomography instrumentation”, Zeitschrift für Medizinische Physik (2026)",
+    "url": "https://doi.org/10.1016/j.zemedi.2026.03.003",
+    "quote": "The resulting CTR of 26 ps leads to a 4 mm reconstruction-less ToF spatial resolution (Fig. 12)."
+   },
+   {
+    "cite": "G. Konstantinou, P. Lecoq, “Time-of-flight: The last frontier in positron emission tomography instrumentation”, Zeitschrift für Medizinische Physik (2026), eq. (1)",
+    "url": "https://doi.org/10.1016/j.zemedi.2026.03.003",
+    "quote": "… were Δx is the event location, Δt is the corresponding ToF difference due to gammas traveling with the speed of light (c) …: (1) Δx = cΔt/2 … the Siemens Biograph Vision X has a demonstrated time resolution of 179 ps"
+   }
+  ]
+ },
+ {
+  "key": "spread",
+  "unit": "mm",
+  "expected": 26.831424991,
+  "measured": 26.811221334,
+  "deviation": 0.000752984868468,
+  "tolerance": 0.015,
+  "derived": false,
+  "setting": {
+   "scene": "spot",
+   "seed": 1,
+   "way": "timed",
+   "clock_ps": 179.0,
+   "pairs": 20000
+  },
+  "sources": [
+   {
+    "cite": "G. Konstantinou, P. Lecoq, “Time-of-flight: The last frontier in positron emission tomography instrumentation”, Zeitschrift für Medizinische Physik (2026), eq. (1)",
+    "url": "https://doi.org/10.1016/j.zemedi.2026.03.003",
+    "quote": "… were Δx is the event location, Δt is the corresponding ToF difference due to gammas traveling with the speed of light (c) …: (1) Δx = cΔt/2 … the Siemens Biograph Vision X has a demonstrated time resolution of 179 ps"
+   }
+  ]
+ },
+ {
+  "key": "hill",
+  "unit": "",
+  "expected": 2.0,
+  "measured": 2.02520161189,
+  "deviation": 0.0126008059431,
+  "tolerance": 0.02,
+  "derived": true,
+  "setting": {
+   "scene": "spot",
+   "seed": 1,
+   "way": "lines",
+   "clock_ps": 179.0,
+   "pairs": 20000
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Radon transform”, §Dual transform",
+    "url": "https://en.wikipedia.org/wiki/Radon_transform",
+    "quote": "In the context of image processing, the dual transform is commonly called back-projection as it takes a function defined on each line in the plane and 'smears' or projects it back over the line to produce an image."
+   }
+  ]
+ },
+ {
+  "key": "ring",
+  "unit": "1/mm²",
+  "expected": 103.616499409,
+  "measured": 103.59078339,
+  "deviation": 0.000248184590089,
+  "tolerance": 0.01,
+  "derived": true,
+  "setting": {
+   "scene": "ring",
+   "seed": 1,
+   "way": "sharp",
+   "clock_ps": 179.0,
+   "pairs": 20000
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Radon transform”, §Radon inversion formula",
+    "url": "https://en.wikipedia.org/wiki/Radon_transform",
+    "quote": "f(x) = ∫₀^π (ℛf(·,θ) ∗ h)(⟨x, n_θ⟩) dθ where h is such that ĥ(k) = |k| and n_θ = (cos θ, sin θ). The convolution kernel h is referred to as Ramp filter in some literature."
+   },
+   {
+    "cite": "A. C. Kak, M. Slaney, “Principles of Computerized Tomographic Imaging”, IEEE Press (1988), eq. (61)",
+    "url": "https://engineering.purdue.edu/~malcolm/pct/CTI_Ch03.pdf",
+    "quote": "The samples, h(nτ), of h(t) are given by h(nτ) = 1/4τ², n = 0; 0, n even; −1/(n²π²τ²), n odd."
+   }
+  ]
+ }
+]

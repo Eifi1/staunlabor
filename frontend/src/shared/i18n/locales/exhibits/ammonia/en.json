@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "ammonia": {
+      "at": {
+        "air": "Air is mostly nitrogen, and plants need nitrogen to grow. But most of them cannot take it straight from the air. First it has to join with hydrogen: into ammonia, the raw material of nitrogen fertiliser.",
+        "play": "Here a mixture of the two gases flows over hot iron. Set the temperature, the pressure and the time, and look for the temperature that leaves the most ammonia at the end.",
+        "real": "Fritz Haber showed in 1909 that it works. From 1913 a plant at Oppau in Germany made ammonia this way on a large scale. The process is still in use, at about 400 to 500 °C."
+      },
+      "view_gas": "32 portions of gas over the iron, some of them already ammonia; below, how fast it is made and falls apart",
+      "view_warmth": "The share of ammonia over the temperature: the most there can be and after the iron",
+      "view_times": "The share of ammonia over the temperature at 200 atm, after three different times",
+      "view_measured": "The most ammonia there can be over the pressure at four temperatures, computed and measured",
+      "scene": {
+        "time": "{{s}} of {{all}} s over the iron",
+        "share": "ammonia: {{share}} %",
+        "made": "is made",
+        "apart": "falls apart"
+      },
+      "chart": {
+        "axis_share": "ammonia (%)",
+        "axis_warmth": "temperature (°C)",
+        "axis_pressure": "pressure (atm)",
+        "most": "the most possible",
+        "after": "after {{s}} s",
+        "hill": "{{s}} s: best {{c}} °C",
+        "caption": "At your pressure and your time. Dashed: the most ammonia there can be. In colour: what is there after the iron. The dot is your temperature."
+      },
+      "play": {
+        "title": "Hot, squeezed and over iron",
+        "hint": "Change the temperature and watch how much ammonia there is at the end. In the picture every pass takes eight seconds, however long it really is.",
+        "best": "Best temperature",
+        "celsius": "Temperature T",
+        "celsius_hint": "Of the iron and the gas. Heat makes everything faster: the making and the falling apart.",
+        "atm": "Pressure P",
+        "atm_hint": "1 atm is the pressure of the air at sea level. The second mark: 200 atm, about what plants worked at in 1920, says Haber.",
+        "contact": "Time over the iron τ",
+        "contact_hint": "At 1 s every litre of iron gets one litre of gas a second, measured at 0 °C and 1 atm. Twice as much iron gives twice the time.",
+        "caption": "Each field is 1/32 of the gas: one N₂ and three H₂, or on colour two NH₃. How many fields are ammonia, the model computes; which ones, and how often they change, the picture chooses. Bars: so much falls apart while the full length is made.",
+        "share_tile": "Ammonia at the end",
+        "most_tile": "The most possible",
+        "turned_tile": "Of the gas turned",
+        "rounds_tile": "Rounds",
+        "rounds_note": "until 98 % is turned",
+        "status": {
+          "cold": "Too cold: the time is enough for only {{share}} % of ammonia, where {{most}} % would be possible. Hotter, there would be more at the end.",
+          "best": "Hardly to be bettered: {{share}} % of ammonia, out of {{most}} % at most. At this pressure and this time no other temperature gives more, or only a little.",
+          "hot": "Too hot: there cannot be more than {{most}} % of ammonia here, and {{share}} % is there. Cooler, there would be more at the end."
+        }
+      },
+      "model": {
+        "intro": "In the model one part of nitrogen and three parts of hydrogen flow over hot iron. Two things happen at once: ammonia is made, and ammonia falls apart.",
+        "scheme": "One nitrogen and three hydrogens become two ammonias, and two ammonias become the four molecules of the start again.",
+        "balance": "At some point as much falls apart as is made: that is the equilibrium. There the three partial pressures stand in a fixed ratio K. For a mixture of one to three the share z of ammonia follows from it.",
+        "pressure": "The pressure P stands on the right: the higher it is, the more ammonia. For four molecules become two, and two need less room. At 450 °C the model has at most 2.1 % at 10 atm, 16.4 % at 100 atm and 69.7 % at 1000 atm.",
+        "heat": "This is van ’t Hoff’s equation. When ammonia is made, heat is set free; ΔH is therefore negative, and K falls as it gets hotter. That is the price of the heat.",
+        "heat_numbers": "At 450 °C the model sets free 52 kJ a mole of ammonia, which is 17 g. At 200 atm there can be at most 66.7 % of ammonia at 300 °C, 18.8 % at 500 °C and 4.4 % at 700 °C.",
+        "rate": "This is how fast it goes, after Temkin and Pyzhev (1939). The first part is the making, the second the falling apart; both grow with the heat. The more ammonia there is already, the slower it goes on.",
+        "iron": "The iron speeds up both. It changes how soon the equilibrium is reached, not where it lies.",
+        "rounds": "Gas that has not reacted yet goes over the iron again. If every pass turns the share X, then (1 − X)ⁿ is left after n rounds. The page counts until it is 2 % at most.",
+        "rounds_numbers": "At 493 °C, 200 atm and 0.2 s a pass turns 29 % of the gas, which makes 12 rounds. For real plants the chemistry teacher Jim Clark gives about 15 % a pass and 98 % overall. By this formula that would be 25 rounds."
+      },
+      "computed": {
+        "constant": "This is how the page computes K: with the equation of Gillespie and Beattie (1930), as Månsson and Andresen print it. The last part grows with the pressure, for strongly squeezed gases no longer behave like ideal ones.",
+        "measured_caption": "Dots: measurements by Larson and Dodge, published in 1923 and 1924. Lines: computed. For the pressure, every equal step to the right is the same number of times more.",
+        "measured": "The 20 measurements in the picture lie 0.2 percentage points off the lines on average (root mean square), 0.5 at most. The comparison is not quite independent: the equation comes from a paper on just such measurements. At 427 °C and 1 atm it gives 0.285 % of ammonia; from the present tables of the NIST 0.306 % follows.",
+        "haber": "In his Nobel lecture of 1920 Fritz Haber gave 36.3 % for 400 °C and 200 atm; the page gives 38.8 %. The numbers of his table follow a single K for all pressures at each temperature, as for ideal gases.",
+        "time": "The time τ until the share X is turned: every small step takes the longer, the slower it goes there. The page adds up the steps and then reads off how far the gas is after your time.",
+        "iron": "What is uncertain is above all the speed, for every iron is different. The page takes the first of three sets of constants that Månsson and Andresen print; with the other two the best temperature at 200 atm and 0.2 s would be not 493 °C but 476 or 459 °C. A book of 1928 gives about 25 % of ammonia after 0.36 s and 10 % after 0.036 s at 475 °C and 300 atm. The page gives 26 and 13 %. Månsson and Andresen say the equation was tested from 100 to 1000 atm; below that the page carries it on untested.",
+        "left_out": "Left out: the heat set free (in the model the gas stays equally hot everywhere); other gases such as argon and methane; ammonia that stays in the gas as it goes round; and that iron wears out with time. Nor does the page compute without iron: according to Jim Clark practically nothing happens then."
+      },
+      "sweet": {
+        "trick": "Heat helps and harms at once. It speeds up the making, but the falling apart even more. If it is too cold, the time is not enough. If it is too hot, most of it falls apart again at once. The best temperature lies in between.",
+        "numbers": "An example in the model, at 200 atm and 0.2 seconds. At 350 °C 52.5 % of ammonia would be possible, but it gets to only 6.3 %. At 600 °C all that is possible is there, yet that is only 8.8 %. It is most at 493 °C: 17.1 %; where exactly the best temperature lies depends on the iron. More pressure, by contrast, gives more ammonia at every temperature. That is why one squeezes and heats the gas.",
+        "caption": "All at 200 atm. Dashed: the most possible. In colour: after 1, 0.2 and 0.05 seconds over the iron; the dot is the best temperature.",
+        "iron": "The iron helps as well. Five times as much of it gives the gas five times the time: then 454 °C is enough, and it is 23.5 %. An iron that works five times as fast would do the same. Afterwards the ammonia is taken out, and the rest of the gas goes over the iron again, round after round.",
+        "world": "Haber said in 1920 that the farmer, in the good earth, changes stones into bread, and that the chemical industry comes to his aid. Today nitrogen fertiliser feeds about half of humanity, by an uncertain estimate at Our World in Data. The process takes 1 to 2 % of the world’s energy, says Wikipedia. The same Fritz Haber made chlorine into a weapon in the First World War."
+      },
+      "symbols": {
+        "N2": "a molecule of nitrogen",
+        "H2": "a molecule of hydrogen",
+        "NH3": "a molecule of ammonia",
+        "K": "equilibrium constant; it depends on the temperature, and at high pressure a little on the pressure too",
+        "p": "partial pressures of nitrogen, hydrogen and ammonia: their share of the whole pressure",
+        "z": "share of ammonia among all molecules",
+        "P": "pressure of the gas",
+        "T": "temperature above absolute zero",
+        "dH": "heat of reaction a mole of ammonia, negative because it is set free",
+        "R": "gas constant, 8.314",
+        "r": "speed of the reaction: nitrogen turned a second and a cubic metre of iron",
+        "k": "how easily ammonia is made and falls apart; both grow with the temperature",
+        "alpha": "a fixed exponent, here 0.75",
+        "X": "share of the nitrogen and hydrogen that is turned",
+        "n": "number of rounds",
+        "abc": "five fixed numbers from the paper of 1930",
+        "g": "correction for strongly squeezed gases; it depends on the temperature and the mixture",
+        "tau": "time over the iron: volume of iron over volume of gas a second, measured at 0 °C and 1 atm",
+        "n0": "molecules in a cubic metre of the gas at 0 °C and 1 atm: 44.6 mol"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ammonia": {
+          "haber": {
+            "title": "Haber’s table of 1920: 17.6 % at 500 °C and 200 atm",
+            "setting": "500 °C and 200 atm; compared is the most ammonia there can be.",
+            "reads": "Haber, Nobel lecture, table of the equilibria: at 500 °C 0.129, 3.62, 10.4 and 17.6 % of ammonia at 1, 30, 100 and 200 atm. Plants worked at around 200 atm in 1920.",
+            "why": "Checks pressure and heat together, where the first plants worked. The page gives 18.8 %, 7 % more than Haber: his columns follow one K for all pressures, as for ideal gases. 8 % is allowed."
+          },
+          "hundred": {
+            "title": "Measured: 16.36 % at 450 °C and 100 atm",
+            "setting": "450 °C and 100 atm; compared is the most ammonia there can be.",
+            "reads": "Glasstone’s textbook prints Larson and Dodge’s measurements: 16.36 % of ammonia at equilibrium at 723 K and 100 atm.",
+            "why": "Checks the equation for K against a measurement. The page gives 16.40 %. All 20 measurements of the picture on this page lie within 2 %, which is allowed here too."
+          },
+          "thousand": {
+            "title": "Measured: 69.4 % at 1000 atm",
+            "setting": "450 °C and 1000 atm; compared is the most ammonia there can be.",
+            "reads": "The same table in Glasstone: 69.4 % of ammonia at equilibrium at 723 K and 1000 atm.",
+            "why": "Checks that pressure helps, also with strongly squeezed gases that are no longer ideal. The page gives 69.7 %. 2 % is allowed."
+          },
+          "tables": {
+            "title": "At the air’s pressure almost nothing: 0.306 %",
+            "setting": "427 °C (700 K) and 1 atm; compared is the most ammonia there can be.",
+            "reads": "NIST-JANAF, table for ammonia: log K = −2.029 at 700 K, for pressures in bar. For an ideal gas of one to three the share z follows from it.",
+            "why": "Checks the equation of 1930 against independent tables of today. The page gives 0.285 %, 7 % less. 8 % is allowed."
+          },
+          "heat": {
+            "title": "52.6 kJ set free as it is made",
+            "setting": "427 °C (700 K) and 1 atm; compared is the heat a mole of ammonia.",
+            "reads": "NIST-JANAF, table for ammonia: heat of formation −52.618 kJ a mole at 700 K. The minus means it is set free.",
+            "why": "Checks how steeply K falls with the heat: by van ’t Hoff the heat of reaction follows from this slope. The page gives 52.1 kJ. 2 % is allowed."
+          },
+          "flow": {
+            "title": "Iron of 1928: about 25 % after 0.36 seconds",
+            "setting": "475 °C, 300 atm and 0.36 seconds over the iron; compared is the ammonia at the end.",
+            "reads": "Ernst, “Fixation of Atmospheric Nitrogen”: at 300 atm and 10,000 litres of gas an hour for each litre of catalyst, the gas afterwards held about 25 % of ammonia.",
+            "why": "Checks the speed. The page gives 26.4 %; 10 % is allowed, for the source says “about”. With a flow ten times as fast it has 10 %, and the page gives 13.0 %: there the model is 30 % too high."
+          }
+        }
+      },
+      "symbols": {
+        "ammonia_z": "share of ammonia at equilibrium",
+        "ammonia_K": "equilibrium constant for one mole of ammonia",
+        "ammonia_P": "pressure",
+        "ammonia_q": "auxiliary quantity: K times the pressure, with the factor of the mixture",
+        "ammonia_dH": "heat a mole of ammonia",
+        "ammonia_T": "temperature, 700 K",
+        "ammonia_R": "gas constant, 8.314",
+        "ammonia_tau": "time over the iron"
+      }
+    }
+  }
+}

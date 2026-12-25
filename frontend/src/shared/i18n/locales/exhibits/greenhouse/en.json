@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "greenhouse": {
+      "at": {
+        "board": "On a screen stands a piece of the earth in section: sunlight falls in from above, part of it is sent back, the rest warms the ground. The ground radiates the heat as invisible infrared, and a thermometer shows how warm it is on average.",
+        "air": "Sliders set how bright the sun shines, how much light the earth sends back and how much heat radiation the air absorbs. If it absorbs none, the thermometer shows −18.6 °C; if it absorbs 78 %, as the real air does in the simplest model, 14.9 °C.",
+        "co2": "More CO₂ makes the air absorb a little more, and the earth grows warmer, but not at once: the sea takes years to follow."
+      },
+      "view_scene": "The radiation through a square metre of the earth and beside it the ground's temperature over the years",
+      "view_trick": "The ground's temperature in balance over the share the air absorbs",
+      "scene": {
+        "space": "Space",
+        "air": "Layer of air {{t}} °C",
+        "ground": "Ground and sea"
+      },
+      "chart": {
+        "axis_years": "years",
+        "axis_temp": "°C"
+      },
+      "trick": {
+        "caption": "How warm the ground gets in balance, over the share of its heat radiation the air absorbs, with your sun and albedo. Dots at 0 (no absorbing air), 0.78 (the earth in the model) and 1 (the air absorbs everything); the ring is your air now.",
+        "axis_share": "share the air absorbs (ε)",
+        "axis_temp": "°C"
+      },
+      "play": {
+        "title": "Sun, air and sea",
+        "hint": "At first the ground is as cold as if the air absorbed nothing. «Start» lets the years run, and it warms to its balance. Set the sun, the albedo, the air and the CO₂: the ground then goes from its temperature towards the new balance.",
+        "sun": "Sun",
+        "sun_hint": "The radiation on a square metre facing the sun. The marks: 1361 W/m² today and 953 W/m², 70 % of it, like the young sun early in the earth's history: with today's air the earth would then be −9.6 °C cold.",
+        "albedo": "Albedo",
+        "albedo_hint": "The share of the sunlight that clouds, ice and ground send straight back. The mark: 0.30, like the earth. At 0 it would be 41.8 °C warm, at 0.6 −22.7 °C cold.",
+        "absorbed": "Air absorbs (ε)",
+        "absorbed_hint": "The share of the ground's heat radiation that stays in the layer of air, at 278 ppm of CO₂. The mark: 0.78, the earth in the model. At 1 the air absorbs everything, and the ground gets 29.6 °C warm.",
+        "co2": "CO₂",
+        "co2_hint": "The marks: 278 ppm as in 1750 and twice that, 556 ppm. Every doubling pushes as hard: 3.71 W/m².",
+        "vapour": "Water vapour",
+        "vapour_off": "stays the same",
+        "vapour_on": "amplifies",
+        "caption": "Left, the radiation through a square metre, each arrow as wide as its W/m²: yellow the sunlight, part of it sent back; red the ground's heat radiation, of which only part crosses the layer of air; orange the layer's own radiation, up and down. Right, the ground's temperature since the last change, its balance dashed, τ below.",
+        "capped": "The layer of air is at its limit: it absorbs everything or nothing, and more or less CO₂ changes nothing in this model. The real air has no such limit: with more CO₂ it radiates to space from higher and colder up.",
+        "years": "years",
+        "absorbed_tile": "Sunlight kept",
+        "bare_tile": "Without air",
+        "surface_tile": "Balance",
+        "greenhouse_tile": "Warmer for the air",
+        "share_tile": "Air absorbs",
+        "forcing_tile": "CO₂ forcing",
+        "warming_tile": "Warmer for the CO₂",
+        "tau_tile": "Time constant",
+        "speeds": {
+          "1": "1 year a second",
+          "2": "2 years a second",
+          "5": "5 years a second"
+        },
+        "status": {
+          "balance": "In balance: {{t}} °C. The earth radiates to space as much as it keeps of the sunlight.",
+          "ready": "The ground is at {{t}} °C, its balance at {{target}} °C. Start the clock.",
+          "warming": "Year {{year}}: {{t}} °C. The ground warms towards {{target}} °C.",
+          "cooling": "Year {{year}}: {{t}} °C. The ground cools towards {{target}} °C."
+        }
+      },
+      "model": {
+        "intro": "The model is the simplest that shows the greenhouse effect, as Wikipedia describes it as the «idealized greenhouse model»: an earth of one temperature, averaged over day and night, poles and equator, with one layer of air above it.",
+        "sun": "The sun lights the earth's disc, but its light spreads over the whole sphere, four times the area. The share α, the albedo, is sent straight back by clouds, ice and ground; the rest, Q, the earth keeps.",
+        "sun_numbers": "With 1361 W/m², the International Astronomical Union's nominal value, a quarter, 340.25 W/m², reaches each square metre on average; with α = 0.30 it keeps 238.2 W/m².",
+        "bare": "Without absorbing air the ground radiates as a black body by Stefan and Boltzmann, σT⁴; in balance as much as it keeps.",
+        "bare_numbers": "That gives 254.6 K, −18.6 °C. Wikipedia gives 255 K, −18 °C, worked with 1366 W/m². So cold would the earth be without the greenhouse effect, and at this temperature it radiates, seen from space, even with its air.",
+        "air": "The air lets the sunlight through almost freely, but it absorbs part of the heat radiation: water vapour, CO₂ and other gases. The model puts that into one layer that absorbs the share ε of the ground's heat radiation. What it absorbs it radiates again, by Kirchhoff, half up and half down.",
+        "layer": "The layer of air is in balance when it radiates up and down together as much as it absorbs from the ground; so it is colder than the ground by the factor 2^(1/4), however much it absorbs.",
+        "ground": "The ground receives the sunlight and the layer's radiation downwards and must radiate both; so it is warmer than without air, the more so the more the air absorbs.",
+        "ground_numbers": "Wikipedia takes ε = 0.78: the ground gets 288.1 K warm, 14.9 °C, 33.5 K more than without air; the layer is at 242.2 K, −30.9 °C. If the air absorbs everything, ε = 1, the ground gets 302.7 K warm, 29.6 °C.",
+        "co2": "More CO₂ absorbs a little more heat radiation: the forcing ΔF grows with the logarithm of the CO₂ (Myhre and colleagues, 1998), and Wikipedia turns it into a larger share ε, larger by as much as makes ΔF less go to space at the old temperatures.",
+        "co2_numbers": "Twice the CO₂ of 1750, 556 instead of 278 ppm, pushes with 3.71 W/m²; the layer absorbs 0.019 more, and the ground gets 1.13 K warmer, 16.0 °C. Warmer air holds more water vapour, which absorbs as well; Wikipedia counts the CO₂'s step a second time for it: then 2.29 K, 17.2 °C. Half the CO₂ cools by 1.11 K, and four times as much warms as much as twice as much with the water vapour.",
+        "effect": "The greenhouse effect in watts: the heat radiation that leaves the ground but does not reach space; in the model its share is half of what the air absorbs.",
+        "effect_numbers": "The ground of this page radiates 390.5 W/m², 238.2 W/m² go to space: 152.3 W/m², a share of 0.39. The IPCC gives 398 and 239 W/m² from measurements, so 159 W/m² and 0.40.",
+        "earth": "Where the earth is more than the model: the real air is no layer of one temperature; it grows colder upwards and radiates to space from a height that rises with more CO₂. So it has no limit like the layer's, which at some point absorbs everything. Clouds send light back and hold heat at the same time; ice and snow melt as it gets warmer, and the earth sends less light back; water evaporates and carries heat up. The model leaves all this out, and the real earth is not equally warm everywhere."
+      },
+      "computed": {
+        "system": "How fast the earth follows its balance is set mostly by the sea. The page takes its mixed upper layer, 70 m deep over 70 % of the earth (Kleeman): 2.10·10⁸ J for every kelvin and every square metre. The air follows the ground at once; all its heat holds as much as the top 2.5 m of the sea.",
+        "equations": "The ground warms by what it receives from the sun and the air, less what it radiates; near its balance it approaches it with the time constant τ, as with every first-order equation.",
+        "solved": "Since the radiation grows with the temperature's fourth power, the equation is nonlinear, and the page works in steps: by the classical Runge–Kutta method every 0.05 years, a sample every tenth of a year, for five time constants. For this page's earth τ = 2.0 years; after the CO₂ doubles, the ground has gone 63 % of the way after 2 years. The browser takes the same steps.",
+        "left_out": "Left out: that the air grows colder upwards and with more CO₂ radiates from higher up; the different wavelengths of the heat radiation, one ε for all; clouds; ice and snow, whose albedo depends on the temperature; evaporation and convection; the deep ocean, which takes centuries; day and night, seasons and latitudes; other gases and dust. The water vapour is a stand-in, not a feedback on the temperature."
+      },
+      "sweet": {
+        "trick": "The air lets the sunlight through, but it stops part of the ground's heat radiation and sends half of it back down. So the ground receives more than the sunlight alone and must be warmer to radiate everything again. In the end exactly as much goes to space as the earth keeps from the sun: only part of it comes from the cold layer of air and part through the window it leaves open.",
+        "numbers": "On this page's earth the ground receives 238.2 W/m² from the sun and 152.3 W/m² from the air, 390.5 W/m² in all. To radiate that much it must be 14.9 °C warm instead of −18.6 °C. To space go 85.9 W/m² through the window and 152.3 W/m² from the layer of air, 238.2 W/m² again."
+      },
+      "symbols": {
+        "Q": "sunlight a square metre of the earth keeps on average",
+        "S": "the sun's radiation on a square metre facing it",
+        "alpha": "albedo: the share sent straight back",
+        "sigma": "Stefan–Boltzmann constant",
+        "Te": "the ground's temperature without absorbing air",
+        "eps": "share of the heat radiation the layer of air absorbs",
+        "Ta": "the layer of air's temperature",
+        "Ts": "the ground's temperature",
+        "back": "the layer's radiation downwards",
+        "dF": "the CO₂'s forcing: so much less goes to space",
+        "C": "CO₂ in the air",
+        "C0": "CO₂ of 1750, 278 ppm",
+        "deps": "so much more the layer absorbs",
+        "G": "greenhouse effect: heat radiation that does not reach space",
+        "cap": "heat capacity of a square metre of the earth",
+        "t": "time",
+        "tau": "time constant",
+        "f": "share of the earth the sea covers",
+        "rho": "density of sea water",
+        "c": "specific heat capacity of water",
+        "h": "depth of the mixed layer"
+      }
+    },
+    "checks": {
+      "cases": {
+        "greenhouse": {
+          "bare": {
+            "title": "Without absorbing air 254.8 K",
+            "setting": "Wikipedia's sun, 1366 W/m², the albedo 0.30, the air absorbing nothing (ε = 0).",
+            "reads": "Wikipedia works the model with S₀ = 1366 W/m² and α = 0.30; without an atmosphere T_s equals T_e = [S₀(1 − α)/(4σ)]^(1/4), 255 K, −18 °C, in its table 254.8 K. Penn State: with A = 0.3 and S = 1370 W/m² 255 K, «Too cold!».",
+            "why": "Checks how warm the page makes the ground without absorbing air: Wikipedia's formula by hand with 1366 W/m² gives 254.81 K, −18.3 °C; with this page's 1361 W/m² it is 254.6 K."
+          },
+          "earth": {
+            "title": "Under the layer of air 288.3 K",
+            "setting": "Wikipedia's sun, 1366 W/m², the albedo 0.30 and its air, ε = 0.78, at 278 ppm of CO₂.",
+            "reads": "Wikipedia: the layer radiates up and down, 2εσT_a⁴ = εσT_s⁴; with ε = 0.78, T_s = 288.3 K and T_a = 242.5 K, close to the measured 287.2 K. Wikipedia's «Earth's energy budget»: 288 K and 242 K, close to observed averages. Penn State: with ε = 0.77 288 K, «Just right!».",
+            "why": "Checks the ground under the layer of air: Wikipedia's formula by hand gives 288.33 K and for the layer 242.45 K, as Wikipedia has them to the tenth."
+          },
+          "window": {
+            "title": "Twice the CO₂: the layer absorbs 0.019 more",
+            "setting": "Wikipedia's sun, 1366 W/m², the albedo 0.30 and its air, ε = 0.78, with 556 ppm of CO₂, twice that of 1750.",
+            "reads": "Wikipedia: doubled CO₂ pushes with 3.71 W/m²; ΔF↑ = Δε(σT_a⁴ − σT_s⁴) with the temperatures at ε = 0.78 gives Δε = .019. Wikipedia's «Radiative forcing» after Myhre and colleagues: ΔF = 5.35 · ln(C/C₀) W/m², C₀ = 278 ppm (1750). Myhre and colleagues: their CO₂ forcing is 15 % lower than the IPCC's earlier one.",
+            "why": "Checks how the page puts the CO₂ into the layer of air: 5.35 · ln 2 = 3.71 W/m² over σT_s⁴ − σT_a⁴ at 288.33 and 242.45 K gives by hand Δε = 0.01893, Wikipedia's .019."
+          },
+          "vapour": {
+            "title": "With the water vapour 2.28 K warmer",
+            "setting": "Wikipedia's sun, 1366 W/m², the albedo 0.30 and its air, ε = 0.78, with 556 ppm of CO₂; the water vapour amplifies.",
+            "reads": "Wikipedia: a simple stand-in for the water vapour's feedback is a further Δε = .02, .04 in all; then the model predicts 2.4 K for twice the CO₂. Wikipedia's «Climate change feedbacks»: the water vapour about doubles the warming from the CO₂ alone.",
+            "why": "Checks the page's water vapour: it counts the CO₂'s step twice, 0.0379, and the ground gets 2.28 K warmer, 5.0 % less than Wikipedia's 2.4 K. 6 % is allowed: Wikipedia rounds .019 up to .02 twice, its .04 is 5.7 % more."
+          },
+          "effect": {
+            "title": "Greenhouse effect 152.3 W/m²",
+            "setting": "This page's earth: 1361 W/m², the albedo 0.30, ε = 0.78, 278 ppm of CO₂.",
+            "reads": "Wikipedia after the IPCC: on average 398 W/m² of heat radiation leave the surface, only 239 W/m² reach space; the greenhouse effect is 159 W/m², a share of 0.40. Wikipedia's «Earth's energy budget»: the one-layer model gives temperatures close to observed averages.",
+            "why": "Checks the page's greenhouse effect against the measured one: σT_s⁴ − Q = 390.5 − 238.2 = 152.3 W/m², 4.2 % less than 159 W/m². A twentieth is allowed: the page has one temperature for the whole ground, the real one is warmer here, colder there, and so radiates more than at its mean temperature."
+          },
+          "course": {
+            "title": "After 2 years 288.77 K",
+            "setting": "This page's earth with 556 ppm of CO₂; the ground starts in its balance at 278 ppm.",
+            "reads": "Kleeman: the heat capacity of a square metre of the earth from 0.7 sea, 1025 kg/m³, 4186 J/(kg·K) and a 70 m mixed layer; δT = (P_gain − P_loss)δt/C_E; it may take many years for the temperature to reach its new balance. Wikipedia: the layer's balance. Myhre and colleagues through Wikipedia: 5.35 · ln(C/C₀).",
+            "why": "Checks the page's time steps: the equation can be solved in closed form; solved for the temperature by hand, it gives 288.77 K after 2 years, 63 % of the way; the page with Runge–Kutta every 0.05 years the same to more than ten digits.",
+            "step": "No source writes the equation so. A square metre of sea of heat capacity C receives Q from the sun and εσT_a⁴ from the air and radiates σT_s⁴; with T_a⁴ = T_s⁴/2 this leaves C·dT_s/dt = Q − (1 − ε/2)σT_s⁴. Split 1/(T∞⁴ − T⁴) into two fractions, and it can be integrated."
+          }
+        }
+      },
+      "symbols": {
+        "greenhouse_Te": "the ground's temperature without absorbing air",
+        "greenhouse_S": "the sun's radiation, 1366 W/m² in Wikipedia",
+        "greenhouse_alpha": "albedo, 0.30",
+        "greenhouse_sigma": "Stefan–Boltzmann constant",
+        "greenhouse_Ts": "the ground's temperature",
+        "greenhouse_Ta": "the layer of air's temperature",
+        "greenhouse_eps": "share the layer of air absorbs, 0.78",
+        "greenhouse_dF": "forcing: so much less goes to space",
+        "greenhouse_C": "CO₂, and that of 1750, 278 ppm",
+        "greenhouse_deps": "so much more the layer absorbs",
+        "greenhouse_dTs": "the ground's warming",
+        "greenhouse_G": "greenhouse effect",
+        "greenhouse_SLR": "the ground's heat radiation",
+        "greenhouse_OLR": "heat radiation to space",
+        "greenhouse_cap": "heat capacity of a square metre of the earth",
+        "greenhouse_b": "(1 − ε/2)·σ",
+        "greenhouse_T": "the ground's temperature at time t, at first T₀",
+        "greenhouse_Tinf": "the ground's balance",
+        "greenhouse_t": "time"
+      }
+    }
+  }
+}

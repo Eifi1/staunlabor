@@ -1,0 +1,152 @@
+{
+  "experiments": {
+    "suspension": {
+      "at": {
+        "rope": "Két egyforma magas oszlop között kötél lóg. Eleinte csak önmagát tartja, mint egy nyaklánc két ujj között.",
+        "road": "Ön vízszintes utat akaszt rá, először könnyűt, aztán nehezet. A kötél görbéje megváltozik. Két szaggatott vonal mutatja, melyik két görbe között mozog."
+      },
+      "view_scene": "Kötél két oszlop között, rajta út, szaggatottan a láncgörbe és a parabola",
+      "view_gap": "A kötél és a parabola távolsága, erősen felnagyítva",
+      "view_chart": "A két görbe legnagyobb távolsága a belógás függvényében",
+      "play": {
+        "title": "Akassza fel az utat",
+        "hint": "Tolja az első csúszkát 0-ról 100%-ra, és figyelje a gyűrűt a kötélen. Utána feszítse laposabbra a kötelet.",
+        "chain": "Lánc",
+        "gate": "Golden Gate",
+        "caption": "Méretarányos, az út és a kötél vastagsága kivételével. A gyűrű félúton van a közép és az oszlop között. Mindhárom görbe fesztávja és belógása azonos.",
+        "gap_caption": "Itt a parabolát kiegyenesítettük, és csak a tőle mért függőleges távolság van felnagyítva. Középen és az oszlopoknál nulla.",
+        "road": "Az út része a súlyban",
+        "road_hint": "Méterenként, középen mérve. 0%: puszta kötél. 100%: saját súly nélküli kötél. Golden Gate: 77%.",
+        "sag": "Belógás, a fesztáv arányában",
+        "sag_hint": "Mennyivel lóg a közepe az oszlopok csúcsa alatt. Ehhez a kötél hosszabb vagy rövidebb lesz.",
+        "span": "Fesztáv",
+        "span_hint": "Az oszlopok távolsága. A méretet változtatja, az alakot nem.",
+        "load": "Súly méterenként",
+        "load_hint": "Kötél és út együtt, középen. 0,01 kN/m nagyjából egy kilogramm méterenként. A húzóerőt változtatja, az alakot nem.",
+        "halfway": "Magasság a gyűrűnél, a belógás arányában",
+        "gap": "Legnagyobb távolság a parabolától",
+        "middle": "Húzóerő középen",
+        "tower": "Húzóerő az oszlopnál",
+        "weight": "A köztük lógó súly",
+        "times": "Húzóerő az oszlopnál / súly",
+        "length": "A kötél hossza",
+        "status": {
+          "tiny": "0,1 mm-nél kevesebb",
+          "chain": "A puszta kötél a láncgörbében lóg. Magassága a gyűrűnél a belógás {{half}}%-a a legmélyebb pont felett; a parabolánál ez {{quarter}}% volna.",
+          "parabola": "Maga a kötél semmit sem nyom, csak az út: a kötél a parabolában lóg, magassága a gyűrűnél pontosan a belógás {{half}}%-a. Puszta kötél legfeljebb ennyivel lógna lejjebb: {{chain}}.",
+          "between": "A kötélnek és az útnak is van súlya: a kötél a két görbe között lóg, magassága a gyűrűnél a belógás {{half}}%-a. Legnagyobb távolsága a parabola alatt {{gap}}, a puszta kötélé {{chain}}.",
+          "flat": "Ilyen laposra feszítve a két görbe szinte azonos, úttal és út nélkül is. A puszta kötél legnagyobb távolsága a parabola alatt: {{chain}}. A húzóerő viszont nagy."
+        }
+      },
+      "scene": {
+        "sizes": "fesztáv {{span}}, belógás {{sag}}",
+        "chain": "Láncgörbe",
+        "parabola": "Parabola",
+        "magnified": "Távolság a parabolától, nagyítás: {{times}}×",
+        "under": "Puszta kötél: {{chain}} · ez a kötél: {{rope}}"
+      },
+      "chart": {
+        "gap": "távolság a belógás %-ában",
+        "sag": "belógás a fesztáv %-ában",
+        "caption": "Legfeljebb mennyivel lóg a kötél a parabola alatt: szaggatottan a puszta kötél, széles vonallal a fenti kötél az útjával, a pont az Ön beállítása. A függőleges vonal a Golden Gate híd belógását jelöli."
+      },
+      "model": {
+        "intro": "A kötél csak hosszában tud húzni. Középen vízszintesen húz, és ez a vízszintes H húzóerő a kötélben mindenhol ugyanakkora. Kifelé haladva egyre több súlyt kell megtartani. Ezért lesz a kötél kifelé egyre meredekebb.",
+        "slope": "A kötél meredeksége egy pontban a pont és a közép között lógó súly osztva a vízszintes húzóerővel.",
+        "chain_intro": "A puszta kötél csak önmagát tartja. Súlya a kötél mentén oszlik el egyenletesen. Ahol meredek, ott egy méter szélességre több kötél és így több súly jut. Ebből adódik a láncgörbe:",
+        "chain": "A legmélyebb pont feletti magasság a koszinusz hiperbolikuszt követi. Az a hosszúság megmutatja, mennyire feszes a kötél: egy ilyen hosszú kötéldarab súlya akkora, mint a középső húzóerő.",
+        "road_intro": "A vízszintes út minden méter szélességen ugyanannyit nyom, bármilyen meredek felette a kötél. Ha csak az út súlya számít, a meredekség egyenletesen nő, és parabola keletkezik:",
+        "parabola": "A magasság a középtől mért távolság négyzetével nő. Félúton az oszlopig ezért a belógás negyede.",
+        "history": "Galilei 1638-ban azt írta, hogy a függő zsinór csak közelítőleg parabola, és annál inkább, minél laposabban lóg. Joachim Jungius bebizonyította, hogy nem az; ez 1669-ben, halála után jelent meg. Az egyenletet Leibniz, Huygens és Johann Bernoulli találta meg 1691-ben.",
+        "arch": "Fejjel lefelé fordítva a láncgörbe megmutatja a kőív helyes alakját:"
+      },
+      "computed": {
+        "both": "Kötél és út együtt: egy méter szélességre az út súlya jut, és annyi kötélé, amennyi ott ferdén fekszik. A kettő együtt, osztva a vízszintes húzóerővel, adja a meredekség növekedését.",
+        "solved": "Ezt a sort az erők egyensúlyából vezettük le; a forrás csak annyit mond, hogy a görbe a láncgörbe és a parabola között van. Az oldal a szélességet, a magasságot és a kötélhosszt a legmélyebb ponttól kifelé haladó összegként számolja, és felezéssel keresi az oszlopnál azt a meredekséget, amelynél a fesztáv és a belógás egyezik. Időlépés nincs: a kötél nyugalomban van.",
+        "bridge": "A Golden Gate híd adatai egy tankönyvi fejezetből valók, amelyet a híd üzemeltetője tesz közzé: 1280 m fesztáv, 144 m belógás, méterenként 330 kN út két kábelre elosztva, és méterenként 48,7 kN kábel. Az oldal az utolsó számot a két kábel egyikének súlyaként érti; az üzemeltető által a kettőre a függesztőkkel és tartozékokkal együtt megadott 22 200 tonna majdnem ugyanezt adja.",
+        "left_out": "Kimaradt: a kötél nyúlása és merevsége, a függesztők súlya, az út merevsége, a szél és a különböző magasságú oszlopok. Ezen az oldalon a belógás nem változik, amikor az út rákerül. Egy rögzített hosszúságú lánc engedne: ebben a modellben a kezdeti lánc 1,60 m-ről 1,64 m-re süllyedne, ha csak az út számítana."
+      },
+      "sweet": {
+        "answer": "Attól függ, hol van a súly. Ha a kötél mentén oszlik el egyenletesen, a kötél a láncgörbében lóg. Ha az út mentén oszlik el egyenletesen, a parabolában. Ha mindkettőnek van súlya, a görbe a kettő között van.",
+        "halfway": "Egy vonalzóval megkülönböztethetők. Mérje meg a magasságot félúton a közép és az oszlop között: a parabola ott mindig pontosan a belógás negyedénél van, a lánc lejjebb. A kezdeti láncnál ez 19%. Ha laposan lóg, a különbség kicsi lesz: ha 45 fokban indul az oszloptól, ebben a modellben legfeljebb a belógás 1,6%-ával tér el a parabolától.",
+        "gate": "A Golden Gate hídon az út bő háromszor annyit nyom, mint a kábelek. Ebben a modellben ezért egy kábel legfeljebb 13 cm-rel lóg a parabola alatt, 1280 m fesztávon; puszta kábelnél ez 58 cm volna. Az igazi híd sokkal jobban mozog: a közepe 3,3 m-t süllyedhet, ha teljesen megterhelt és meleg.",
+        "straight": "Egy kötél sosem lesz egészen egyenes, bármilyen erősen húzzák is. Súlyát csak a végek ferdesége tartja; egy egyenes kötélnek ilyen nem volna. Ha a belógás a fesztáv 1%-a, a húzóerő már a teljes súly 12,5-szerese, feleakkora belógásnál pedig újra megduplázódik. Csak az útra:",
+        "pull": "A középső húzóerő a fesztáv négyzetével nő, és fordítottan arányos a belógással. Ezért olyan magasak egy hosszú függőhíd tornyai: helyet hagynak a kábel belógásának.",
+        "capstan": "Itt is a kötélben ébredő húzóerőről van szó, de súrlódással:"
+      },
+      "symbols": {
+        "slope": "a kötél meredeksége",
+        "hanging": "a közép és az x hely között lógó súly",
+        "H": "a vízszintes húzóerő, egyben a középső húzóerő",
+        "y": "a legmélyebb pont feletti magasság",
+        "x": "a középtől mért vízszintes távolság",
+        "cosh": "a koszinusz hiperbolikusz: e^u és e^(−u) átlaga",
+        "a": "az a kötélhossz, amelynek súlya a középső húzóerővel egyenlő",
+        "rope": "a kötél súlya, a kötél egy méterére",
+        "p": "az út súlya, egy méter szélességre",
+        "f": "a belógás",
+        "L": "a fesztáv",
+        "bend": "a meredekség növekedése egy méter szélességen"
+      }
+    },
+    "checks": {
+      "cases": {
+        "suspension": {
+          "length": {
+            "title": "Lánc, a = 1 m: 2,35 m hosszú",
+            "setting": "Az oszlopok 2 m-re, a belógás 0,543 m, út nélkül.",
+            "reads": "A lánc hossza az oszlopok között.",
+            "why": "A láncgörbét ellenőrzi: az oldal csak a fesztávot és a belógást ismeri, és ugyanazt a hosszt kell megkapnia, mint a forrás képletének."
+          },
+          "hook": {
+            "title": "A húzóerő a lánc kampójánál: 18,8 N",
+            "setting": "Az oszlopok 2 m-re, a belógás 1,38 m, 10 N méterenként, út nélkül.",
+            "reads": "A lánc húzóereje az oszlopnál.",
+            "why": "A húzóerőt a legmeredekebb helyen ellenőrzi, ahol a legnagyobb."
+          },
+          "halfway": {
+            "title": "Golden Gate, félúton a toronyig: egy negyed",
+            "setting": "1280 m fesztáv, 143 m belógás a forrás táblázata szerint, csak az út súlya.",
+            "reads": "A kábel magassága 320 m-re a középtől, a belógás arányában: 35,8 a 143 m-ből.",
+            "why": "Azt a negyedet ellenőrzi, amelyről a parabola felismerhető. A táblázat magasságai 0,1 m-re kerekítettek; ezért a tűrés."
+          },
+          "gate": {
+            "title": "Golden Gate, húzóerő középen: 237 MN",
+            "setting": "1280 m fesztáv, 144 m belógás, méterenként és kábelenként 165 kN út, a kábel súlytalan.",
+            "reads": "A vízszintes húzóerő egy kábel közepén.",
+            "why": "A húzóerőt egy valódi hídon ellenőrzi. A forrás 160 m-es egyenes darabokkal számol, nem sima kábellel; ezért az oldal értéke 0,8%-kal kisebb."
+          },
+          "heavy": {
+            "title": "Golden Gate a kábel súlyával: 305 MN",
+            "setting": "Mint az előbb, plusz méterenként 48,7 kN kábel: 77% út, összesen 213,7 kN méterenként.",
+            "reads": "A húzóerő egy kábel közepén, ha a kábelnek is van súlya.",
+            "why": "A láncgörbe és a parabola közötti görbét, amelyre nincs egyszerű képlet, egy második úton ellenőrzi.",
+            "step": "A forrás csak annyit mond, hogy a görbe a kettő között van. A kézi számítás középről 400 lépésben halad kifelé. Minden lépésben a meredekség a kötél és az út súlyának és a húzóerőnek a hányadosával nő. A húzóerőt felezéssel szűkítjük, amíg a kábel 640 m után pontosan 144 m-rel magasabbra ér."
+          },
+          "flat": {
+            "title": "Majdnem egyenesre feszítve: a súly 12,5-szerese",
+            "setting": "Az oszlopok 2 m-re, a belógás 2 cm, csak az út súlya.",
+            "reads": "Az oszlopnál mért húzóerő osztva a teljes súllyal.",
+            "why": "Azt ellenőrzi, miért nem lesz egy kötél sosem egyenes: minél kevésbé lóg be, annál erősebben kell húznia.",
+            "step": "A forrás parabolájából adódik a középső húzóerő: a súly szorozva L/(8f)-fel, itt 2 m osztva 16 cm-rel, azaz 12,5. Az oszlopnál ehhez függőlegesen a súly fele járul. A kettő együtt Pitagorasz szerint 12,51."
+          }
+        }
+      },
+      "symbols": {
+        "suspension_a": "az a kötélhossz, amelynek súlya a középső húzóerővel egyenlő",
+        "suspension_L": "a fesztáv",
+        "suspension_f": "a belógás",
+        "suspension_H": "a vízszintes húzóerő, egyben a középső húzóerő",
+        "suspension_p": "az út súlya, egy méter szélességre",
+        "suspension_slope": "a kötél meredeksége",
+        "suspension_bend": "a meredekség növekedése egy méter szélességen",
+        "suspension_rope": "a kötél súlya, a kötél egy méterére",
+        "suspension_s": "a kötél hossza",
+        "suspension_T": "a húzóerő az oszlopnál",
+        "suspension_q_rope": "a kötél súlya méterenként, 10 N/m",
+        "suspension_y_half": "a magasság félúton a toronyig, a legmélyebb pont felett",
+        "suspension_W": "a teljes súly az oszlopok között"
+      }
+    }
+  }
+}

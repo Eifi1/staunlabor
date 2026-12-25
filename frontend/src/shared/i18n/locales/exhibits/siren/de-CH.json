@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "siren": {
+      "notes": "C,Cis,D,Dis,E,F,Fis,G,Gis,A,Ais,H",
+      "at": {
+        "disc": "Vor Ihnen dreht sich eine Scheibe mit Ringen aus Löchern. Halten Sie die Düse an einen Ring: Ein Luftstrahl bläst durch die Löcher, die vorbeiziehen, und die Scheibe pfeift. Dreht sie schneller, steigt der Ton.",
+        "chord": "Vier Ringe haben 24, 30, 36 und 48 Löcher. Blasen Sie alle vier zugleich an, hören Sie einen Dur-Akkord. Bleibt es ein Dur-Akkord, wenn die Scheibe doppelt so schnell dreht?"
+      },
+      "view_disc": "Die Scheibe von vorn mit ihren Ringen aus Löchern; angeblasen: {{holes}} Löcher",
+      "view_spectrum": "Oben, wie weit die Düse über der Zeit offen ist; darunter die Linien des Tons über der Frequenz",
+      "view_trick": "Die Töne der vier Ringe über der Drehzahl, beide Achsen logarithmisch: vier parallele Geraden",
+      "play": {
+        "title": "Die Sirene anblasen",
+        "hint": "Wählen Sie einen Ring oder ziehen Sie die Düse von Ring zu Ring, und drehen Sie die Scheibe schneller oder langsamer. Was wird aus dem Akkord?",
+        "caption": "Die Scheibe von vorn, {{slow}}-mal langsamer gezeichnet, als sie dreht. Oben die Düse auf ihrem Ring; sie leuchtet, so weit ein Loch sie öffnet. Innen Seebecks Ring mit ungleichen Lücken.",
+        "blow": "Düse auf",
+        "ring": "{{holes}} Löcher",
+        "seebeck_ring": "{{holes}} (Seebeck)",
+        "chord": "Akkord: alle vier",
+        "speed": "Drehzahl",
+        "speed_hint": "Umdrehungen pro Minute. Seebecks Scheiben drehten 6- bis 12-mal in der Sekunde, 360 bis 720 pro Minute; die Seite beginnt bei 660.",
+        "sound_hint": "Spielt die Linien der angeblasenen Ringe als reine Sinustöne, jede so stark wie ihr Anteil an der stärksten, von {{low}} bis {{high}} Hz.",
+        "volume": "Lautstärke",
+        "tone": "Ton",
+        "turns": "Umdrehungen pro Sekunde",
+        "lower": "Linie des tieferen Tons, Anteil an der des höheren",
+        "status": {
+          "one": "{{hz}} Hz: {{note}}, {{cents}} Cent",
+          "seebeck": "{{hz}} Hz ({{note}}) und eine Oktave tiefer die Wiederholung des Musters, {{low}} Hz ({{below}})",
+          "chord": "{{notes}}: {{low}} bis {{high}} Hz"
+        },
+        "verdict": "Ein Dur-Akkord bei jeder Drehzahl. Jeder Ring pfeift Löcher mal Umdrehungen, und die vier stehen immer im Verhältnis 24 : 30 : 36 : 48, also 4 : 5 : 6 : 8. Dreht die Scheibe schneller, steigen alle vier Töne um denselben Faktor; doppelt so schnell ist jeder eine Oktave höher.",
+        "third": "Grosse Terz, 30 : 24",
+        "fifth": "Quinte, 36 : 24",
+        "ratio": "Oktave, 48 : 24"
+      },
+      "spectrum": {
+        "time": "Oben die Luftstösse über {{ms}} ms",
+        "axis": "Frequenz (Hz)",
+        "caption": "Oben, wie weit die Düse offen ist, über zwei Wiederholungen des Musters; darunter die Linien des Tons, jede so hoch wie ihr Anteil an der stärksten, in der Farbe ihres Rings. Gestrichelt das Spektrum eines einzelnen Stosses: Unter ihm stehen die Linien."
+      },
+      "change": {
+        "title": "Die Scheibe ändern",
+        "hint": "Wie breit Loch und Düse sind und wie ungleich die Lücken auf Seebecks Ring.",
+        "hole": "Lochbreite, Anteil am Abstand",
+        "hole_hint": "Die Seite nimmt ein Fünftel, wie Seebecks Löcher von etwa 2° alle 10°. Bei der Hälfte sind Loch und Steg gleich breit.",
+        "nozzle": "Düsenbreite, Anteil am Abstand",
+        "nozzle_hint": "Ein Zehntel auf der Seite. Bei 0 ist jeder Stoss ein Rechteck; sind Loch und Düse je halb so breit wie der Abstand, ein Dreieck.",
+        "shift": "Seebecks Ring: jede zweite Lücke kürzer um",
+        "shift_hint": "Als Anteil am Abstand. Bei Seebeck: 9½° und 10½° sind 5 %, 9° und 11° sind 10 %, 5° und 7° ein Sechstel.",
+        "open": "Stoss, Anteil an der Zeit",
+        "lower": "Seebecks Ring: Linie des tieferen Tons"
+      },
+      "model": {
+        "intro": "Jedes Loch, das an der Düse vorbeizieht, lässt einen kurzen Luftstoss durch. Ein Ring mit N Löchern auf einer Scheibe, die sich n-mal in der Sekunde dreht, lässt N · n Stösse in der Sekunde durch: Das ist die Frequenz des Tons. Der Ring mit 24 Löchern gibt bei 11 Umdrehungen in der Sekunde 264 Stösse, einen Ton von 264 Hz.",
+        "tone": "Die Frequenz des Tons: Löcher mal Umdrehungen pro Sekunde. Die Sirene E 57 mit 9 Öffnungen heult bei 2800 Umdrehungen in der Minute mit 420 Hz, ebenso der Ring mit 36 Löchern bei 700.",
+        "rings": "Die Ringe liegen so, dass ihre Radien im Verhältnis ihrer Löcher stehen: Auf jedem Ring stehen die Löcher gleich weit auseinander. Bei 11 Umdrehungen in der Sekunde geben die vier Ringe 264, 330, 396 und 528 Hz.",
+        "chord": "Zwei Ringe zusammen klingen im Verhältnis ihrer Löcher, bei jeder Drehzahl. 4 : 5 : 6 ist ein Dur-Dreiklang in reiner Stimmung, dazu die Oktave: C, E, G und das nächste C. Die reine grosse Terz 5 : 4 misst 386.3 Cent, die reine Quinte 3 : 2 702.0 Cent; auf dem Klavier sind es 400 und 700.",
+        "puff": "Wie ein Luftstoss aussieht, bestimmen Loch und Düse. Die Seite nimmt beide als Schlitze mit geraden Kanten: Das Loch ist a des Abstands zweier Löcher breit, die Düse b. Gleitet das Loch über die Düse, öffnet sie sich gleichmässig, bleibt offen und schliesst sich wieder. Auf der Scheibe der Seite ist das Loch ein Fünftel des Abstands breit, die Düse ein Zehntel, wie bei Seebeck: seine Löcher etwa 2° weit alle 10°, sein Glasröhrchen «etwas enger als die Löcher».",
+        "lines": "Die Stösse wiederholen sich mit jedem Loch, darum enthält der Ton nur Vielfache von f, die Obertöne. Wie stark der k-te ist, sagt die Form eines Stosses: auf der Scheibe der Seite 0.37, 0.28, 0.17 und 0.07 für die ersten vier, und der fünfte fehlt ganz, weil genau fünf Lochbreiten auf einen Abstand passen. Ist die Düse beliebig schmal, wird jeder Stoss ein Rechteck; sind Loch und Düse je halb so breit wie der Abstand, ein Dreieck mit nur ungeraden Obertönen.",
+        "seebeck": "Der innerste Ring ist Seebecks: 18 Löcher, aber jede zweite Lücke 10 % kürzer und die nächste 10 % länger, wie bei seinem Ring mit Lücken von 9° und 11°. Das Muster wiederholt sich erst nach zwei Löchern: Bei 11 Umdrehungen stehen neben den Linien bei 198 Hz und ihren Vielfachen nun Linien bei 99 Hz und deren ungeraden Vielfachen.",
+        "pairs": "Die Linien von Seebecks Ring, bei Vielfachen der halben Frequenz. Mit Loch und Düse der Seite hat die Linie bei 99 Hz nur 17.5 % der Stärke der Linie bei 198 Hz; bei 5 % ungleichen Lücken (Seebecks 9½° und 10½°) sind es 8.5 %, bei einem Sechstel (5° und 7°) 31.8 %.",
+        "ear": "Was hörte Seebeck? Auf den Ringen mit ungleichen Lücken beide Töne zugleich, eine Oktave auseinander: bei 9½° und 10½° den höheren stärker, bei 9° und 11° den tieferen etwas stärker, bei 5° und 7° den tieferen sehr viel stärker – obwohl dessen Linie viel schwächer ist als die des höheren. Die Wiederholung steckt auch in den ungeraden Linien darüber: Die bei 297 Hz ist mehr als doppelt so stark wie die bei 99 Hz. Ohm hielt dagegen, ein Ton sei nur zu hören, wo eine Linie steht. Was das Ohr aus den Linien macht, rechnet die Seite nicht."
+      },
+      "symbols": {
+        "f": "Frequenz des Tons, Luftstösse pro Sekunde",
+        "N": "Zahl der Löcher im Ring",
+        "n": "Umdrehungen der Scheibe pro Sekunde",
+        "f_N": "Ton des Rings mit N Löchern",
+        "A_k": "Stärke der k-ten Linie, als Anteil am voll offenen Stoss",
+        "k": "Nummer der Linie: 1 der Grundton, 2 der erste Oberton …",
+        "a": "Lochbreite, als Anteil am Abstand zweier Löcher",
+        "b": "Düsenbreite, ebenso",
+        "f_k": "Frequenz der k-ten Linie",
+        "A_m": "Stärke der m-ten Linie von Seebecks Ring",
+        "m": "Nummer der Linie, in halben Frequenzen",
+        "G": "Spektrum eines einzelnen Stosses: max(a, b) · sinc(πνa) · sinc(πνb), ν in Schwingungen pro Abstand",
+        "eps": "jede zweite Lücke um diesen Anteil des Abstands kürzer, die nächste länger",
+        "f_m": "Frequenz der m-ten Linie",
+        "q": "Nummer des Tons in Halbtönen, von C0 an gezählt; A4 ist 69",
+        "c": "Abweichung von der nächsten Note",
+        "rpm_unit": "U/min"
+      },
+      "computed": {
+        "system": "Die Seite braucht keine Zeitschleife: Ton, Linien und Namen sind geschlossene Formeln, gerechnet in Ihrem Browser mit denselben Formeln wie im Rechenkern der Seite. Die Linien sind die Fourier-Reihe dessen, wie weit die Düse offen ist: für jedes Loch ein Trapez.",
+        "note": "Der Name eines Tons: q zählt die Halbtöne von C0 an, A4 mit 440 Hz ist 69. Die nächste ganze Zahl gibt die Note, der Rest in Hundertsteln die Cent. 264 Hz ist C4 und 15.6 Cent höher, 330 Hz E4 und 2.0 Cent höher.",
+        "sound": "Der Ton: für jede Linie ein Sinus, so stark wie ihr Anteil an der stärksten, bei einem Ring die ersten acht Linien, bei Seebecks Ring sechzehn. Der Lautsprecher spielt sie von 20 bis 4000 Hz.",
+        "drawing": "Die Zeichnung dreht sich 40-mal langsamer als die Scheibe: In jedem Bild zögen sonst mehrere Löcher an der Düse vorbei, und das Auge sähe nur einen Schleier. Die Düse leuchtet so stark, wie sie gerade offen ist.",
+        "left_out": "Weggelassen: die runde Form von Loch und Düse, die sich sanfter öffnen und schliessen als gerade Kanten; wie aus einem Luftstoss Schall im Raum wird, der Raum selbst und wie laut das Ohr jede Linie hört; wie viel Luft ein Stoss trägt; das Anlaufen und Auslaufen der Scheibe."
+      },
+      "sweet": {
+        "trick": "Der Trick: Ein Ton ist hier eine Zählung, Stösse pro Sekunde. Dreht die Scheibe schneller, wachsen alle vier Zählungen um denselben Faktor, und ihre Verhältnisse bleiben 24 : 30 : 36 : 48. Das Ohr hört Verhältnisse als Intervalle: Der Akkord bleibt ein Dur-Akkord, nur höher.",
+        "numbers": "Bei 5 Umdrehungen in der Sekunde klingt der Akkord mit 120, 150, 180 und 240 Hz, bei 22 mit 528, 660, 792 und 1056 Hz, eine Oktave über dem Akkord bei 11: jedes Mal 4 : 5 : 6 : 8.",
+        "sources": "August Seebeck in Dresden setzte 1841 auf Scheiben aus Pappe 12 bis 120 Löcher, drehte sie 6- bis 12-mal in der Sekunde und blies mit einem Glasröhrchen darauf. Ihren Namen hatte die Sirene 1819 von Charles Cagniard de la Tour erhalten, der eine verbesserte baute."
+      },
+      "trick": {
+        "turns": "Umdrehungen pro Sekunde, logarithmisch",
+        "caption": "Die Töne der vier Ringe über der Drehzahl, beide Achsen logarithmisch: vier parallele Geraden. Ihr Abstand ist das Intervall, bei jeder Drehzahl derselbe."
+      }
+    },
+    "checks": {
+      "cases": {
+        "siren": {
+          "ports": {
+            "title": "Die E 57: 420 Hz",
+            "setting": "Der Ring mit 36 Löchern bei 700 Umdrehungen in der Minute: viermal so viele Löcher wie die E 57 Öffnungen hat, ein Viertel ihrer Drehzahl.",
+            "reads": "Die Tonhöhe einer Sirene in Hertz ist die Zahl der Umdrehungen pro Sekunde mal die Zahl ihrer Öffnungen. Die Sirene E 57 mit 9 Öffnungen heult mit 420 Hz bei 2800 Umdrehungen in der Minute.",
+            "why": "Prüft die Grundformel an einer echten Sirene: 9 × 2800/60 = 420 Hz. Der Ring der Seite mit 36 Löchern trifft bei 700 Umdrehungen in der Minute denselben Ton – es zählen nur die Stösse pro Sekunde."
+          },
+          "tone": {
+            "title": "Der Ton der Seite: 264 Hz",
+            "setting": "Der Ring mit 24 Löchern bei 11 Umdrehungen pro Sekunde, der Start der Seite.",
+            "reads": "Die Tonhöhe einer Sirene ist die Frequenz der Luftstösse durch die Löcher einer drehenden Scheibe. Seebecks Scheiben drehten gewöhnlich 6- bis 12-mal in der Sekunde, angeblasen mit einem Glasröhrchen, etwas enger als die Löcher.",
+            "why": "Von Hand: 24 Löcher mal 11 Umdrehungen sind 264 Stösse pro Sekunde, ein Ton von 264 Hz."
+          },
+          "chord": {
+            "title": "Die grosse Terz: 5 : 4",
+            "setting": "Alle vier Ringe zugleich, bei 22 Umdrehungen pro Sekunde, doppelt so schnell wie am Start.",
+            "reads": "In reiner Stimmung steht ein Dur-Akkord im Verhältnis 4 : 5 : 6. Eine Sirenenscheibe mit Ringen aus 24, 27, 30, 32, 36, 40, 45 und 48 Löchern spielt eine Durtonleiter: durch 24 geteilt 1, 9/8, 5/4, 4/3, 3/2, 5/3, 15/8, 2.",
+            "why": "Prüft, dass das Intervall nicht von der Drehzahl abhängt: Der Ring mit 30 Löchern klingt auch bei 22 Umdrehungen genau 5/4-mal so hoch wie der mit 24, 660 Hz gegen 528 Hz."
+          },
+          "pulse": {
+            "title": "Eine schmale Düse: Rechteckstösse",
+            "setting": "Der Ring mit 24 Löchern, die Löcher ein Fünftel des Abstands breit, die Düse beliebig schmal.",
+            "reads": "Eine Rechteckwelle mit dem Tastgrad d und der Höhe A hat die Fourier-Reihe A·d + (2A/π) · Σ (1/n) · sin(πnd) · cos(nωt).",
+            "why": "Prüft die Linien: Ist die Düse beliebig schmal, ist jeder Stoss ein Rechteck mit d = 0.2, und die dritte Linie hat (2/π) · sin(0.6π)/3 = 0.2018."
+          },
+          "triangle": {
+            "title": "Halb so breit: Dreieckstösse",
+            "setting": "Der Ring mit 24 Löchern, Loch und Düse je halb so breit wie der Abstand.",
+            "reads": "Der Klang einer mechanischen Sirene ist eine Dreieckwelle: Die Öffnungen gehen gleichmässig auf und zu, und der Klang hat Obertöne bei den ungeraden Vielfachen des Grundtons. Eine Dreieckwelle hat nur ungerade Obertöne; ihre Amplituden fallen mit dem Quadrat ihrer Nummer.",
+            "why": "Prüft die Form des Stosses: Loch und Düse je halb so breit öffnen die Düse in Dreiecken ohne Pause. Die zweite Linie fehlt, die dritte hat 1/9 der Stärke der ersten."
+          },
+          "seebeck": {
+            "title": "Seebecks Ring: Die Linie des tieferen Tons ist schwach",
+            "setting": "Seebecks Ring mit 18 Löchern, jede zweite Lücke 10 % kürzer und die nächste 10 % länger, wie seine 9° und 11°; Loch und Düse der Seite.",
+            "reads": "Seebeck setzte auf eine Scheibe vier Ringe: 18 Löcher alle 20°, 36 alle 10°, 36 abwechselnd 9½° und 10½° und 36 abwechselnd 9° und 11° auseinander. Die beiden letzten gaben beide Töne zugleich, eine Oktave auseinander. Bei 9° und 11° hielt er den tieferen für etwas stärker als den höheren; seine Löcher waren etwa 2° weit.",
+            "why": "Prüft die Linien eines Musters, das sich erst nach zwei Löchern wiederholt: Die Linie des tieferen Tons hat nur 17.5 % der Stärke der Linie des höheren – und doch hörte Seebeck den tieferen etwas stärker.",
+            "step": "Die Seite rechnet die Linien aus dem Spektrum eines einzelnen Stosses und dem Faktor |cos(πm(1 − ε)/2)| für die zwei Löcher eines Musters. Der Fall rechnet sie unabhängig davon: Er legt die Stösse als Trapeze auf die zwei Abstände des Musters und summiert ihre Fourier-Koeffizienten mit 100 000 Punkten. Seebeck nennt, was er hörte, nicht die Linien."
+          }
+        }
+      },
+      "symbols": {
+        "siren_f": "Frequenz des Tons, Luftstösse pro Sekunde",
+        "siren_N": "Zahl der Löcher im Ring, bei der E 57 ihrer Öffnungen",
+        "siren_n": "Umdrehungen pro Sekunde",
+        "siren_f30": "Ton des Rings mit 30 Löchern",
+        "siren_f24": "Ton des Rings mit 24 Löchern",
+        "siren_An": "Stärke der n-ten Linie, als Anteil am voll offenen Stoss",
+        "siren_line": "Nummer der Linie: 1 der Grundton, 2 der erste Oberton …",
+        "siren_d": "Tastgrad: Anteil eines Stosses an der Zeit, hier die Lochbreite",
+        "siren_Am": "Stärke der m-ten Linie von Seebecks Ring",
+        "siren_m": "Nummer der Linie, in halben Frequenzen des höheren Tons",
+        "siren_g": "offener Anteil der Düse, x Abstände nach dem ersten Loch des Musters",
+        "siren_x": "Weg der Scheibe an der Düse, in Abständen zweier Löcher"
+      }
+    }
+  }
+}

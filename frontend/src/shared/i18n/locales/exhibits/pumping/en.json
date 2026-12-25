@@ -1,0 +1,189 @@
+{
+  "experiments": {
+    "pumping": {
+      "at": {
+        "rope": "A heavy weight hangs on a rope. The rope runs up over a pulley and down the other side to a handle.",
+        "pull": "You may not touch the weight. You may only pull the handle and give the rope back: then the weight hangs a little higher or lower.",
+        "question": "The weight is already swinging a little. Pulled in the right rhythm it swings out further and further; in the wrong one it comes to rest. When in the course of a swing do you pull, and when do you give?"
+      },
+      "view_scene": "The pendulum on its rope, the pulley and the handle",
+      "view_chart": "The pendulum's angle over time, and under it the rope, given out or pulled in",
+      "view_tension": "The rope's pull over one swing",
+      "view_timing": "What a pull brings, by its timing",
+      "play": {
+        "title": "Pull the rope",
+        "hint": "«Pull» takes the rope in by the pull set, «Give» lets it out again. Try it yourself, or let the automatic hand pull: the timing says how far after the lowest point it pulls; it gives a quarter swing later.",
+        "pull": "Pull",
+        "give": "Give",
+        "hand": "Who pulls",
+        "hand_own": "Your hand",
+        "hand_auto": "Automatic",
+        "friction": "Friction",
+        "friction_on": "On",
+        "friction_off": "Off",
+        "timing": "Timing of the pull",
+        "timing_hint": "Where in the swing the automatic hand pulls: 0° at the lowest point, 90° at the turning points, negative before, positive after. It gives 90° later each time. For the automatic hand only.",
+        "share": "Pull",
+        "share_hint": "How much of the rope a pull takes in, as a percentage of its length: now {{cm}} cm. The marks: the threshold below which the swing does not grow with friction, and 5 % as on this page.",
+        "length": "Rope length",
+        "length_hint": "From the pulley to the middle of the weight, with the rope given out. The marks: 2 m as on this page and 20.6 m as at the Botafumeiro.",
+        "start": "Let go at",
+        "start_hint": "How far out the weight is when it starts again. The marks: 0°, where it hangs still and no pulling helps, and 10° as on this page.",
+        "amplitude": "Amplitude",
+        "rope_tile": "Rope now",
+        "tension": "Rope's pull",
+        "weights": "weights",
+        "pulls": "Pulls",
+        "work": "Hand's work",
+        "spin": "Spin per pull",
+        "gain": "1 − cos A per pull",
+        "period": "Period",
+        "threshold": "Threshold",
+        "no_threshold": "none without friction",
+        "caption": "Left, the pendulum, its rope over the pulley and the handle, which sinks as it is pulled; dashed, the last amplitude; faint, the weight's path over the last second. Right, the angle over time and under it the rope: up given out, down pulled in.",
+        "rope_in": "pulled in",
+        "rope_out": "given out",
+        "slack_short": "Rope slack",
+        "status": {
+          "start": "The pendulum swings out {{deg}}°. Pull the rope and give it back.",
+          "rest": "The weight hangs still. Pulling only lifts it and lets it sink again: a pendulum at rest does not start swinging this way.",
+          "growing": "The amplitude grows: from {{from}}° to {{to}}° in the last half swing.",
+          "shrinking": "The amplitude shrinks: from {{from}}° to {{to}}° in the last half swing.",
+          "steady": "The amplitude stays at {{deg}}°.",
+          "slack": "At {{deg}}° the rope goes slack: here the weight would fall. Start again."
+        },
+        "timing_gain": "Per pull at δ",
+        "timing_note": "small swing, no friction; approximation {{rule}}"
+      },
+      "chart": {
+        "axis_t": "Time (s)",
+        "axis_angle": "Angle (°)",
+        "long": "given out",
+        "short": "pulled in"
+      },
+      "trick": {
+        "pull": "pull",
+        "give": "give",
+        "axis_swing": "one swing:",
+        "axis_tension": "Rope's pull (weights)",
+        "axis_timing": "Timing δ",
+        "axis_gain": "Factor on 1 − cos A",
+        "caption": "Left, the rope's pull over a swing of 45° on this page's rope, in weights, the angle faint: twice the rope pulls hardest, at the lowest point, twice least, at the turning points. Right, what one pull and one give make of a small swing without friction, by the timing δ; dashed, the approximation. Above 1 the swing grows."
+      },
+      "sweet": {
+        "trick": "The rope does not always pull equally hard. At the lowest point it carries the whole weight and also holds it on its circle; at the turning points the weight stands still and the rope carries only part of it. Taking the rope in while it pulls hard and giving it back while it pulls little puts the difference into the pendulum. The weight passes the lowest point twice in every swing and turns twice: that is why one pulls twice.",
+        "numbers": "At 45° the rope pulls with 1.59 weights at the lowest point and with 0.71 at the turning points. With this page's pull of 5 %, a pull at the lowest point makes 1 − cos A 1.166 times larger; 45° off it stays almost the same (1.006); pulled at the turning points it shrinks to 0.857 times. So the automatic hand pumps the pendulum, with friction, from 10° past 45° in 35 s; after 51 s, at 94°, the rope goes slack."
+      },
+      "model": {
+        "intro": "The weight is a point at the end of the rope, whose length L the hand sets. As long as it does not move, it is an ordinary pendulum slowed by a little friction.",
+        "motion": "Gravity pulls the weight back to the middle, friction slows it in proportion to its angular velocity. With friction, c on this page is chosen so that the quality factor is Q = 100 (assumed).",
+        "momentum_intro": "When the hand pulls quickly, the length changes before the angle does. The rope pulls straight towards the pulley and so does not turn the weight: its angular momentum about the pulley is kept (Butikov).",
+        "momentum": "Pulled shorter, the weight turns faster, by the square of the ratio of the lengths; given out, slower by the same.",
+        "momentum_numbers": "On this page a pull takes in 5 % of the rope, from 2 m to 1.9 m: the angular velocity jumps to 1.108 times.",
+        "cubed_intro": "Pulled at the lowest point, the weight rises higher with its greater speed on the shorter rope; at the turning points it stands still, and giving the rope out takes no speed from it. The energy theorem for both halves gives Butikov's result:",
+        "cubed": "Every pull at the lowest point makes 1 − cos A at the next turning point larger by the cube of the ratio of the lengths.",
+        "cubed_numbers": "On this page that is 1.166 times per pull and 1.360 times per swing with its two pulls. For a small amplitude the amplitude itself grows by 8.0 % with every pull.",
+        "small": "For a small pull the energy grows per pull by about six times the depth of modulation m (Butikov). On this page m = 0.026: 6m = 0.154, exactly it is 0.166.",
+        "tension_intro": "Why just then? The rope carries the weight along its own direction and also holds it on its circle:",
+        "tension": "The rope's pull: largest at the lowest point, where the weight is fastest, smallest at the turning points, where it stands still.",
+        "work": "If the hand takes in ΔL while the rope pulls with T and gives it back at T′, the pendulum keeps the difference (McMillan, Blasing and Whitney); the other way round the hand takes it away.",
+        "timing_intro": "The automatic hand measures its timing as the phase of the swing: 0° at the lowest point, 90° at the turning point. It pulls at δ and gives at δ + 90°, both twice per swing.",
+        "timing": "What one pull and one give make of 1 − cos A of a small swing, from the rope's pull at δ and at δ + 90° (derived, for a small pull): most at δ = 0, nothing at ±45°, braking most at ±90°.",
+        "timing_numbers": "On this page the computation gives 1.166 at the lowest point (the approximation 1.150), 1.085 at 30° off (1.075), 1.006 at 45° off (1.000) and 0.857 at the turning points (0.850).",
+        "damping_intro": "With friction the pendulum loses a fixed share of its energy in every swing; a pull brings a fixed share too. If the pull is too small, friction wins, however large the amplitude. Butikov gives the threshold:",
+        "damping": "The smallest depth of modulation with which the swing grows despite friction; the quality factor Q says how weakly a pendulum is damped.",
+        "damping_numbers": "With Q = 100 the amplitude halves without pulling after 22 swings, in 63 s. The threshold is m = 0.0052, a pull of 1.04 % of the rope, 2.1 cm of 2 m. Pulling the wrong way, at the turning points, the hand brakes the pendulum from 60° to 10° in 29 s; on its own it takes 160 s.",
+        "rest": "A pendulum at rest stays at rest: pulling and giving only raise and lower the weight, since without an angular velocity a pull has nothing to enlarge. It takes a first push.",
+        "censer": "The Botafumeiro, the great censer of the cathedral of Santiago de Compostela, hangs on a rope of 20.6 m. Eight men pull it up 2.9 m at every pass and let it down again at the turning points. From 13° the model without friction passes 82° at the 8th pull, after 36 s; the real one needs about 17 cycles and 80 s (Sanmartín): the air's drag and pulls that take time are missing from the model."
+      },
+      "computed": {
+        "system": "The model as a first-order system: the angle and the angular velocity, and the length, which only jumps. Between two jumps it is a damped pendulum, non-linear because of sin θ and without a closed-form solution.",
+        "equations": "Between pulls the equation of motion as two first-order equations; at a pull the length jumps, the angle stays, and the angular velocity grows with the square of the ratio of the lengths.",
+        "solved": "Solved by the classical Runge–Kutta method every 2 ms. Where the automatic hand pulls, the computation finds the moment within the time step by halving it 40 times and lets the rope jump exactly there; it finds the turning points where the angular velocity changes sign. If the rope's pull turns negative, it stops: there the rope would go slack. The browser computes the same lines as the server.",
+        "left_out": "Left out: the rope's mass and stretch and the pulleys' friction; a pull that takes time (here the length jumps); the size of the weight and an air drag that grows with the square of the speed (here the friction is linear); everything after the rope goes slack."
+      },
+      "symbols": {
+        "theta": "angle of the rope from the vertical",
+        "L": "length of the rope from the pulley to the middle of the weight",
+        "g": "gravitational acceleration",
+        "c": "damping",
+        "L12": "rope given out and pulled in",
+        "omega12": "angular velocity before and after the pull",
+        "M": "mass of the weight",
+        "A": "amplitude at the turning points, before and after a pull",
+        "E": "energy of the swing",
+        "m": "depth of modulation",
+        "T": "rope's pull",
+        "W": "work of the hand for one pull and one give",
+        "T12": "rope's pull while taking in and while giving",
+        "dL": "length taken in",
+        "G": "factor on 1 − cos A for one pull and one give",
+        "delta": "timing of the pull, phase after the lowest point",
+        "L1": "rope given out",
+        "mmin": "smallest depth of modulation with which the swing grows",
+        "Q": "quality factor of the pendulum",
+        "omega0": "angular frequency of small swings",
+        "gamma": "decay rate of the amplitude",
+        "omega": "angular velocity"
+      }
+    },
+    "checks": {
+      "cases": {
+        "pumping": {
+          "spin_up": {
+            "title": "Pull at the lowest point: 1.2346 times as fast",
+            "setting": "The 2 m rope, let go at 10°, no friction; pulled in by 10 % to 1.8 m at the lowest point.",
+            "reads": "Butikov: during abrupt displacements of the bob along the pendulum rod the angular momentum M·l²·φ̇ is conserved; the angular velocity changes from φ̇₁ to (1 + m)²/(1 − m)²·φ̇₁. Likewise the Cornell slides after Wirkus, Rand and Ruina: L² before · x′ before = L² after · x′ after.",
+            "why": "Checks the jump the page makes on a pull against the kept angular momentum: (2 m / 1.8 m)² = 1.2346."
+          },
+          "cubed": {
+            "title": "One pull: from 10° to 11.72°",
+            "setting": "The 2 m rope, a pull of 10 %, let go at 10°, no friction; the automatic hand pulls at the lowest point and gives at the turning points.",
+            "reads": "Butikov: if the length changes between l₁ = l₀(1 + m) and l₂ = l₀(1 − m), shortened at the pass and lengthened at the turning points, the energy theorem gives E₂ = E₁·((1 + m)/(1 − m))³; this is the most effective way to pump. The men at the Botafumeiro pull the same way.",
+            "why": "Checks the first turning point after the first pull: 1 − cos 10° = 0.015192, times (2/1.8)³ = 1.3717, gives 0.020840, so 11.72°."
+          },
+          "brake": {
+            "title": "Pulled the wrong way: 30° becomes 15.81° after four pulls",
+            "setting": "The same rope, let go at 30°; the hand pulls at the turning points and gives at the lowest point (timing 90°).",
+            "reads": "Butikov: the most rapid damping comes from reversing the phase, lengthening the pendulum at the pass and shortening it at the turning points. Sanmartín: with the cycle inverted the Botafumeiro could be brought to rest swiftly.",
+            "why": "Checks the fifth turning point: every give at the lowest point divides 1 − cos A by (2/1.8)³; after four it is 0.9¹² = 0.2824 of 1 − cos 30°, so 15.81°."
+          },
+          "threshold": {
+            "title": "At the threshold: 5° stays 5°",
+            "setting": "The 2 m rope with friction, Q = 100, let go at 5°; a pull of 1.04 %, Butikov's threshold.",
+            "reads": "Butikov: the smallest depth of modulation that excites the principal resonance despite friction is m_min = π/(6Q), with the quality factor Q = ω₀/(2γ); at it the pendulum swings with a constant amplitude, parametric regeneration.",
+            "why": "Checks the amplitude after 20 swings against the start: m = π/600 = 0.0052, a pull of 2m/(1 + m) = 1.04 % of the rope. Butikov's threshold is a first-order estimate; 10 % more pull grows the swing by 7 % in that time, 10 % less shrinks it by 6 %; 1 % is allowed."
+          },
+          "timing": {
+            "title": "Pulled 45° after the lowest point: almost nothing",
+            "setting": "The 2 m rope, a pull of 5 %, no friction; the automatic hand pulls 45° after the lowest point and gives 45° after the turning point.",
+            "reads": "McMillan, Blasing and Whitney: if the hand takes in Δℓ while the rope pulls with F_t and lets it out later at F_t′, the pendulum's energy changes by (F_t − F_t′)·Δℓ; the rope pulls hardest at the bottom and least at the peaks of the swing.",
+            "why": "Checks the factor the page shows for a small swing against the first-order rule: 1 + 3 · 0.05 · cos 90° = 1. The page gives 1.006; the next order, 6s² = 1.5 %, is allowed.",
+            "step": "For a small swing θ = A·sin χ the rope's pull is T/(Mg) = 1 − θ²/2 + Lθ′²/g; at χ = δ less at χ = δ + 90° this gives (3/2)·A²·cos 2δ. Times ΔL, over the energy ½·g·L·A²: 1 + 3·(ΔL/L)·cos 2δ."
+          },
+          "botafumeiro": {
+            "title": "Botafumeiro: past 82° at the 8th pull",
+            "setting": "The Botafumeiro's rope, 20.6 m, taken in by 2.9 m at every pass, let go at 13°, no friction.",
+            "reads": "Fernández González after Sanmartín: a rope of 20.6 m, pulled up 2.9 m at every pass, about 13° after the first push. Butikov: 1 − cos A grows by ((1 + m)/(1 − m))³ per pull. Sanmartín: observed about 82° after about 17 cycles and 80 s.",
+            "why": "Checks at which pull the model passes 82°: (1 − cos 82°)/(1 − cos 13°) = 33.6 and ln 33.6/(3·ln(20.6/17.7)) = 7.7, so at the 8th. The real Botafumeiro needs about twice as many: the air's drag and pulls that take time are missing from the model.",
+            "step": "Butikov's factor per pull applied n times: 1 − cos Aₙ = (L₁/L₂)³ⁿ·(1 − cos A₀); the smallest whole n with Aₙ ≥ 82°."
+          }
+        }
+      },
+      "symbols": {
+        "pumping_L12": "rope given out and pulled in",
+        "pumping_w12": "angular velocity before and after the pull",
+        "pumping_A0": "amplitude when let go",
+        "pumping_A1": "amplitude at the first turning point after the pull",
+        "pumping_A4": "amplitude after four pulls",
+        "pumping_m": "depth of modulation (L₁ − L₂)/(L₁ + L₂) and its threshold",
+        "pumping_Q": "quality factor of the pendulum",
+        "pumping_w0g": "angular frequency of small swings and decay rate",
+        "pumping_n": "pulls to pass 82°",
+        "pumping_G": "factor on 1 − cos A for one pull and one give",
+        "pumping_delta": "timing of the pull after the lowest point",
+        "pumping_s": "share of the rope taken in"
+      }
+    }
+  }
+}

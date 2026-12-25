@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "lung": {
+      "at": {
+        "tube": "La tráquea se divide en dos ramas, cada rama en otras dos, 23 veces por término medio. Al final el aire está en cientos de millones de alvéolos, y detrás de su pared corre la sangre. Ewald Weibel cifró esa pared en 130 m²: media pista de tenis, contando los pasillos de dobles.",
+        "play": "Aquí divide el tubo usted. Al lado hay una pista de tenis, y sobre ella, en color, está extendida la pared que toca el aire de los extremos. ¿Cuántas divisiones hacen falta para que se vea mucho? ¿Y por qué, aun así, no falta sitio en el pecho?"
+      },
+      "view_scene": "Un tubo que se divide una y otra vez, y una pista de tenis con la pared de sus extremos extendida encima",
+      "view_chart": "La velocidad del aire en cada división, en el modelo y en la tabla de Weibel",
+      "view_trick": "La pared y el contenido de todos los tubos tras cada división, comparados con la tráquea",
+      "scene": {
+        "measured": "medido",
+        "divisions": "Divisiones: {{depth}}",
+        "drawn": "dibujadas: {{drawn}} de {{depth}} divisiones"
+      },
+      "chart": {
+        "axis_speed": "Velocidad del aire (mm/s)",
+        "axis_z": "División (0: tráquea)",
+        "caption": "La velocidad del aire en cada división. Línea: su árbol; puntos: la tabla de Weibel; sombreado: donde el oxígeno de su árbol avanza más deprisa por sí solo que con el aire."
+      },
+      "trick": {
+        "axis": "veces lo de la tráquea",
+        "caption": "La pared (línea continua) y el contenido (discontinua) de todos los tubos juntos, comparados con la tráquea sola, con su relación de anchuras. Con 0,794 cada división añade el mismo contenido, pero cada vez más pared; con 0,85 también el contenido crece cada vez más deprisa."
+      },
+      "play": {
+        "title": "Dividir y dividir",
+        "hint": "Divida el tubo paso a paso o 23 veces de golpe. Corte después los extremos en alvéolos y ajuste con qué rapidez se estrechan los tubos.",
+        "divide": "Dividir una vez",
+        "all": "Hasta 23",
+        "ends": "Extremos",
+        "ends_smooth": "una esfera",
+        "ends_alveoli": "57 alvéolos",
+        "shrink": "Anchura frente al tubo anterior",
+        "shrink_hint": "La anchura de un tubo comparada con la de aquel del que sale. Las marcas: 0,794, la relación más barata, y 0,85, la que dio un análisis posterior de los datos de Weibel.",
+        "flow": "Aire por la tráquea",
+        "flow_hint": "La marca: 250 mL/s, medio litro en dos segundos, una inspiración en reposo.",
+        "caption": "A la izquierda el tubo, dibujado hasta la novena división, con la tráquea acortada; en los extremos, como esferas, los dos litros de aire de los alvéolos, que son demasiado pequeños para dibujarlos. A la derecha una pista de tenis y, en color, la pared de todos los extremos. La superficie medida llega hasta la red.",
+        "surface": "Pared en los extremos",
+        "piece": "Anchura de una esfera",
+        "last": "Anchura del último tubo",
+        "tubes": "Aire en todos los tubos",
+        "walls": "Pared de todos los tubos",
+        "cost": "Coste extra por división",
+        "cost_note": "frente a la relación más barata",
+        "speed": "Aire en el último tubo",
+        "speed_note": "en la tabla de Weibel, {{table}} mm/s",
+        "peclet": "Número de Péclet allí",
+        "peclet_note": "por debajo de 1, el oxígeno es más rápido por sí solo",
+        "status": {
+          "smooth": "Divisiones: {{depth}}, extremos: {{ends}}. El aire toca allí {{area}} m² de pared, el {{share}} % de una pista de tenis.",
+          "alveoli": "Divisiones: {{depth}}, extremos: {{ends}}, con {{each}} alvéolos en cada uno. El aire que contienen toca {{area}} m² de pared, el {{share}} % de una pista de tenis.",
+          "too_wide": "Unos tubos tan anchos contienen ellos solos {{tubes}} L. Con los {{sacs}} L de los alvéolos es más que los {{lung}} L de un pulmón lleno al 60 %.",
+          "spreads": "Desde la división {{turn}}, en este modelo el oxígeno avanza más deprisa por sí solo que con el aire.",
+          "carried": "Hasta los últimos tubos, el oxígeno avanza más deprisa con el aire que por sí solo."
+        }
+      },
+      "model": {
+        "intro": "El oxígeno pasa a la sangre donde el aire toca una pared con sangre detrás. Lo que cuenta, pues, es la superficie, y se gana superficie cortando el mismo espacio en trozos más pequeños. El modelo toma cada trozo como una esfera.",
+        "balls": "La pared de N esferas iguales que juntas contienen el volumen V. Con el mismo volumen crece con la raíz cúbica de su número: ocho veces más esferas, el doble de pared.",
+        "balls_numbers": "Ochs y otros contaron en 2004, en seis pulmones, 480 millones de alvéolos por término medio (de 274 a 790 millones), cada uno de 4,2 millones de micrómetros cúbicos de media: 2,0 L en total. En una sola esfera, ese aire tendría 0,077 m² de pared. En 8,4 millones de esferas, una en cada extremo, son 15,7 m²; en 480 millones, 57 en cada extremo, 60,4 m². Cada una mide entonces 0,2 mm.",
+        "measured": "Weibel da 130 ± 12 m², más del doble; Wikipedia, de 70 a 80. El modelo queda por debajo. Calcula con esferas lisas y cerradas; los alvéolos reales son huecos abiertos hacia el conducto. De dónde viene la diferencia, el modelo no lo dice.",
+        "tubes_intro": "El árbol lleva hasta los extremos. La tráquea mide 1,8 cm de ancho y 12 cm de largo. El modelo toma todos los demás tubos tres veces más largos que anchos, como ocurre aproximadamente en los bronquios intermedios.",
+        "tubes": "Número, anchura y longitud de los tubos tras z divisiones; cada uno es h veces tan ancho como el anterior. Igual de regular es el modelo de Weibel de 1963. Los pulmones reales se dividen de forma desigual, en una rama más ancha y otra más estrecha.",
+        "cost_intro": "¿Con qué rapidez deben estrecharse los tubos? Un tubo estrecho cuesta esfuerzo al respirar. Uno ancho cuesta espacio, y el aire que hay en él no llega hasta la sangre. Hess y Murray buscaron en 1914 y 1926, para los vasos sanguíneos, la anchura con la que ambas cosas juntas cuestan menos.",
+        "cost": "Lo que cuesta un metro de tubo: a la izquierda, empujar el aire (ley de Hagen-Poiseuille); a la derecha, mantener tanto espacio. Es mínimo cuando el caudal Q crece con el cubo del radio.",
+        "half": "Si un tubo así se divide en dos iguales, cada uno lleva la mitad del caudal. Los cubos de los dos radios nuevos suman el del antiguo.",
+        "cost_numbers": "Weibel y Gomez encontraron en 1962, en un molde de los bronquios, justo esta relación como media: 0,79. Un análisis posterior de los mismos datos dio cerca de 0,85: los tubos finos son algo más anchos que los más baratos. En el modelo eso cuesta solo un 1,8 % más por división. Weibel menciona una interpretación: un margen de seguridad por si los tubos finos se estrechan. Pero 23 veces seguidas, en el modelo, no sale: con 0,85 el árbol contiene 8,3 L, más que un pulmón lleno del todo.",
+        "speed_intro": "¿Y cómo llega el oxígeno? Por todos los tubos de una división pasa en conjunto el mismo aire. Donde la suma de sus secciones es mayor, el aire va más despacio. Además, el oxígeno se extiende en el aire también por sí solo, por difusión.",
+        "speed": "La velocidad del aire en la división z y el número de Péclet: el tiempo que tarda el oxígeno por sí solo en recorrer un tubo, dividido por el tiempo en que lo recorre el aire. Por debajo de 1, por sí solo es más rápido.",
+        "speed_numbers": "En reposo entran unos 250 mL/s, medio litro en dos segundos. En la tráquea son 98 cm/s; al final del árbol más barato, 4,8 mm/s. Según la tabla de Weibel son allí solo 0,2 mm/s: desde la división 16 los tubos reales apenas se estrechan ya, 0,6 y al final 0,4 mm, y sus secciones suman al final 1,2 m², frente a los 2,5 cm² de la tráquea. En ambos, el oxígeno es más rápido por sí solo desde la división 17. Que dos árboles tan distintos den el mismo número es casualidad: con 0,85 sería la división 15."
+      },
+      "computed": {
+        "system": "Aquí no corre ninguna ecuación diferencial. El modelo recorre 24 niveles, la tráquea y 23 divisiones, y suma sus paredes y su contenido. Desde la primera división bastan para ello dos relaciones:",
+        "ratio": "De una división a la siguiente, la pared de todos los tubos se multiplica por 2h² y su contenido por 2h³. Si h es la raíz cúbica de ½, lo segundo es exactamente 1: cada división contiene el mismo aire, 13,7 mL, pero tiene 1,26 veces la pared de la anterior.",
+        "table": "Los puntos de la imagen de la velocidad son la tabla de Weibel de 1963, calculada con el mismo caudal. En ella hay 298 millones de alvéolos en las últimas siete divisiones; Weibel llegó entonces a unos 300 millones, y los recuentos posteriores a más.",
+        "sources": "El libro de Weibel de 1963 y los trabajos de Murray y Hess no se han leído para esta página: la tabla procede de dos trabajos más recientes que la reproducen; la ley, de la mirada atrás de Weibel de 2009 y de Wikipedia.",
+        "left_out": "Se ha dejado fuera: que las ramas reales se dividen de forma desigual; que los alvéolos no cuelgan como uvas del último extremo, sino que revisten las paredes de las últimas ocho o nueve divisiones; que las primeras ramas son más cortas que aquí, de modo que la tráquea y las primeras 14 divisiones contienen 223 mL en el modelo y 121 en la tabla de Weibel; la inspiración y la espiración; la película que mantiene abiertos los alvéolos; la sangre. La página no es un consejo médico."
+      },
+      "sweet": {
+        "trick": "Quien divide más finamente el mismo espacio gana pared sin necesitar más sitio. Cada tres divisiones hay ocho veces más extremos y el doble de pared, y el aire que contienen sigue siendo el mismo. También el árbol que lleva hasta ellos se queda pequeño si cada tubo es algo menos de 0,8 veces tan ancho como el anterior: entonces cada división contiene solo tanto aire como la última, pero tiene más pared.",
+        "numbers": "Tras 23 divisiones, todos los tubos del árbol más barato contienen juntos 0,35 L, 11 veces lo de la tráquea sola. Su pared es 442 veces mayor, 3,0 m². La mayor parte la ponen los alvéolos: 2,0 L de aire en 480 millones de esferas tocan 60,4 m² de pared, 783 veces lo de una sola esfera. 783 es la raíz cúbica de 480 millones."
+      },
+      "symbols": {
+        "S": "pared de todas las esferas juntas",
+        "N": "número de esferas",
+        "d": "diámetro de una esfera",
+        "V": "aire en todas las esferas juntas",
+        "z": "cuántas veces se ha dividido el tubo",
+        "nz": "número de tubos tras z divisiones",
+        "dz": "anchura de un tubo; d₀ es la de la tráquea, 1,8 cm",
+        "h": "anchura de un tubo frente al anterior",
+        "lz": "longitud de un tubo",
+        "P": "lo que cuesta un metro de tubo, como potencia",
+        "Q": "aire que pasa por segundo",
+        "r": "radio del tubo",
+        "a": "viscosidad del aire, por 8/π",
+        "b": "coste del espacio, por π",
+        "uz": "velocidad del aire",
+        "Pe": "número de Péclet",
+        "D": "coeficiente de difusión del oxígeno en el aire, 0,21",
+        "Sz": "pared de todos los tubos de la división z",
+        "Vz": "contenido de todos los tubos de la división z"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lung": {
+          "cheapest": {
+            "title": "Lo más barato es 0,794",
+            "setting": "El árbol con la relación 0,794, 23 divisiones, una esfera en cada extremo.",
+            "reads": "Weibel, 2009: de división en división los tubos se estrechaban en un factor más o menos constante, por término medio la raíz cúbica de ½, 0,79. Wikipedia, ley de Murray: se necesita la menor energía cuando el caudal crece con el cubo del radio.",
+            "why": "Comprueba dónde desaparece el coste extra. A mano: la raíz cúbica de ½ es 0,7937. La página busca el mínimo probando y encuentra lo mismo; mueva la relación y el 0 % aumenta."
+          },
+          "ends": {
+            "title": "Ocho millones de extremos",
+            "setting": "23 divisiones, una esfera en cada extremo.",
+            "reads": "Weibel, 2009: el árbol humano tiene por término medio 23 divisiones en dos ramas. Su tabla recoge en la última 8 388 608 tubos.",
+            "why": "Comprueba la cuenta: 23 duplicaciones, 2 elevado a 23 = 8 388 608. Exacto."
+          },
+          "speed": {
+            "title": "El aire se vuelve lento: 8 mm/s",
+            "setting": "17 divisiones, 250 mL/s por la tráquea; el valor está en «Aire en el último tubo», en la tabla de Weibel.",
+            "reads": "Schmidt y otros, 2022: en la tabla de Weibel la división 17 tiene 131 072 tubos de 0,0543 cm de ancho; con 250 mL/s en la tráquea, el aire corre allí a 0,80 cm/s.",
+            "why": "Comprueba la sección de todos los tubos juntos y la tabla de la página, que da 8,24 mm/s, un 3,0 % más. La columna de la fuente está redondeada a una cifra, así que se admite media unidad de ella."
+          },
+          "balls": {
+            "title": "480 millones de esferas: 60 m²",
+            "setting": "23 divisiones, 57 alvéolos en cada extremo.",
+            "reads": "Ochs y otros, 2004: 480 millones de alvéolos por término medio, cada uno de 4,2 millones de µm³ de media. Weibel, 2009: la superficie es de 130 ± 12 m².",
+            "why": "Comprueba la superficie de la página con la hecha a mano: una esfera de 4,2 millones de µm³ mide 200 µm, y 480 millones de ellas tienen 60,4 m². Lo medido es más del doble. Exacto salvo redondeo.",
+            "step": "Ninguna fuente calcula con esferas. Del volumen v sale el diámetro d = (6v/π)^(1/3), y la pared de una esfera es π·d². Los alvéolos reales están abiertos; para ellos la suma no es un límite inferior ni superior."
+          },
+          "wide": {
+            "title": "Con 0,85 el árbol no cabe",
+            "setting": "Relación de anchuras 0,85, 23 divisiones, una esfera en cada extremo.",
+            "reads": "Sapoval y Filoche, 2013: el volumen de un árbol es la suma sobre todas las divisiones, 2^p por los cubos de los factores; los bronquios intermedios son unas tres veces más largos que anchos. Florens y otros, 2011: la tráquea mide 1,8 cm de ancho y 12 cm de largo. Weibel, 2009: el pulmón contenía al medirlo 4,34 L, el 60 % de su capacidad.",
+            "why": "Comprueba la suma de todos los tubos: 8,32 L, casi el doble que el pulmón al medirlo. Exacto salvo redondeo.",
+            "step": "La fuente toma todos los tubos de la misma forma. Aquí la tráquea es más larga que tres veces su anchura; por eso va sola delante de la suma, y W es el volumen de un tubo de 1,8 cm de ancho y 5,4 cm de largo."
+          },
+          "spreading": {
+            "title": "Desde aquí el oxígeno es más rápido",
+            "setting": "El árbol con 0,794 tras 17 divisiones, 250 mL/s por la tráquea.",
+            "reads": "Haut y otros, 2023: Pe = l·u/D compara la corriente con la difusión; de una división a la siguiente se divide por 2h. Wikipedia: el oxígeno en el aire a 25 °C tiene el coeficiente de difusión 0,21 cm²/s.",
+            "why": "Comprueba juntos la velocidad, la longitud y el paso de una a otra: calculado desde las dos primeras ramas, Pe tras 17 divisiones es 0,98, justo por debajo de 1. Exacto salvo redondeo."
+          }
+        }
+      },
+      "symbols": {
+        "lung_h": "anchura de un tubo frente al anterior",
+        "lung_n": "número de tubos",
+        "lung_u": "velocidad del aire",
+        "lung_Q": "aire por todos los tubos juntos",
+        "lung_d": "anchura de un tubo",
+        "lung_S": "pared de todos los alvéolos, tomados como esferas",
+        "lung_N": "número de alvéolos",
+        "lung_v": "tamaño de un alvéolo",
+        "lung_V": "contenido de todos los tubos",
+        "lung_V0": "contenido de la tráquea",
+        "lung_W": "contenido de un tubo de 1,8 cm de ancho y 5,4 cm de largo",
+        "lung_z": "división",
+        "lung_Pe": "número de Péclet tras tantas divisiones",
+        "lung_l": "longitud de una de las dos primeras ramas",
+        "lung_D": "coeficiente de difusión del oxígeno en el aire"
+      }
+    }
+  }
+}

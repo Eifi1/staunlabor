@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "xraytube": {
+      "at": {
+        "tube": "Un tube sans air. À gauche, un fil incandescent libère des électrons. Une tension de plusieurs milliers de volts les attire vers la droite, jusqu’à ce qu’ils heurtent une pièce de métal, l’anode.",
+        "picture": "Là où ils arrivent, le métal s’échauffe. Une petite part de l’énergie repart sous forme de rayons X. Vers le bas, ils rencontrent une tôle d’aluminium, puis une partie du corps avec un os, et enfin un film.",
+        "you": "Vous réglez la tension et choisissez le métal. Regardez quels rayons naissent et comment l’os se détache de la chair."
+      },
+      "view_scene": "Un tube à rayons X vu de côté : des électrons volent du fil incandescent vers l’anode inclinée, des rayons traversent le filtre et le corps jusqu’au film. À côté, l’image vue de dessus",
+      "view_chart": "Spectre : énergie des rayons selon l’énergie de chaque rayon, tels qu’ils naissent dans le métal et derrière le filtre",
+      "view_trick": "Spectres du tungstène à 60, 100 et 140 kV. La fin se déplace avec la tension, les raies restent en place et manquent à 60 kV",
+      "view": {
+        "wire": "Fil incandescent",
+        "anode": "Anode : {{metal}}",
+        "heat": "Chaleur : {{heat}} J sur 1000 J",
+        "rays": "Rayons : {{rays}} J",
+        "filter": "{{mm}} mm d’aluminium",
+        "limb": "Corps : {{cm}} cm",
+        "film": "Film",
+        "picture": "L’image",
+        "contrast": "Os : {{share}} % de moins"
+      },
+      "chart": {
+        "caption": "Contour : ce qui naît dans le métal. Rempli : ce que le filtre laisse passer. Chaque marche a 1 keV de large, sa hauteur est l’énergie qu’elle contient. Les pics qui touchent le haut sont coupés.",
+        "end": "Fin à {{kev}} keV",
+        "line": "Raie {{kev}} keV",
+        "axis": "Énergie d’un rayon, keV"
+      },
+      "play": {
+        "title": "Produisez des rayons X",
+        "hint": "Montez la tension de 60 à 100 kV. Qu’est-ce qui se déplace dans le spectre, et qu’est-ce qui apparaît ?",
+        "caption": "Pas à l’échelle, et bien plus de rayons par électron qu’en réalité. Combien finissent dans le filtre, dans le corps ou sur le film résulte du calcul. L’image est toujours exposée de sorte que la chair soit aussi sombre.",
+        "metal": "Métal de l’anode",
+        "voltage": "Tension",
+        "voltage_hint": "Chaque électron a autant de kiloélectronvolts (keV) au moment du choc. Pour les images médicales, on prend environ 20 à 150 kV.",
+        "filter": "Aluminium dans le faisceau",
+        "filter_hint": "La tôle retient surtout les rayons mous, ceux de faible énergie.",
+        "limb": "Épaisseur de la partie du corps",
+        "limb_hint": "Dont 1 cm d’os. 5 et 20 cm sont marqués.",
+        "of_1000": "sur 1000 J",
+        "metals": {
+          "tungsten": "Tungstène",
+          "molybdenum": "Molybdène",
+          "copper": "Cuivre"
+        },
+        "status": {
+          "none": "{{metal}} : aucun rayon au-dessus de {{end}} keV, et aucune raie de la couche la plus interne. Pour cela, les électrons devraient apporter plus de {{edge}} keV.",
+          "barely": "{{metal}} : aucun rayon au-dessus de {{end}} keV, et presque pas de raies. Les électrons n’apportent qu’un peu plus que les {{edge}} keV nécessaires.",
+          "lines": "{{metal}} : aucun rayon au-dessus de {{end}} keV. S’y ajoutent des raies, la plus forte à {{line}} keV, car les électrons apportent plus de {{edge}} keV.",
+          "rough": "{{metal}} : aucun rayon au-dessus de {{end}} keV. S’y ajoutent des raies, la plus forte à {{line}} keV. Si loin du seuil de {{edge}} keV, leur intensité n’est qu’une estimation."
+        },
+        "tiles": {
+          "heat": "Chaleur",
+          "brake": "Rayons de freinage",
+          "line": "Rayons des raies",
+          "line_rays": "Rayons des raies par million d’électrons",
+          "shortest": "Onde la plus courte",
+          "mean": "Énergie moyenne d’un rayon derrière le filtre",
+          "filter": "Arrive au corps",
+          "flesh": "Dont à travers la chair",
+          "contrast": "De moins derrière l’os"
+        }
+      },
+      "model": {
+        "intro": "Dans le métal, les électrons sont déviés et freinés, surtout tout près des noyaux des atomes. Ce qu’un électron y perd peut partir sous forme de rayon : c’est le rayonnement de freinage.",
+        "end": "Un électron ne peut pas céder plus d’énergie qu’il n’en apporte. La tension fixe donc une fin nette. Plus un rayon a d’énergie, plus son onde est courte.",
+        "end_numbers": "À 100 kV, chaque électron a 100 keV, et aucune onde n’est plus courte que 12,4 picomètres. Un picomètre est un millième de milliardième de mètre.",
+        "kramers": "Loi de Kramers : l’énergie des rayons de freinage descend en ligne droite jusqu’à la fin. Additionnée, c’est une part qui croît avec la tension et avec le nombre de protons du noyau.",
+        "kramers_numbers": "Avec du tungstène à 100 kV, sur 1000 J, 7,4 J deviennent dans ce modèle des rayons de freinage et 0,16 J des raies. Un peu plus de 992 J sont de la chaleur. Le k de la règle, un millionième par kilovolt, n’est connu qu’approximativement : une série de mesures à Los Alamos a trouvé 0,22 à 0,74 millionième pour le tungstène.",
+        "knock": "Un électron rapide peut aussi en chasser un autre de la couche la plus interne d’un atome. Quand un électron venu de plus loin prend sa place, la différence part sous forme de rayon. Elle diffère d’un métal à l’autre et reste toujours la même : c’est une raie.",
+        "moseley": "Loi de Moseley pour la raie la plus forte, appelée Kα : son énergie croît avec le carré du numéro atomique diminué de un.",
+        "moseley_numbers": "Pour le cuivre, cela donne 8,00 keV, et on mesure 8,05. Pour le molybdène, c’est 17,15 au lieu de 17,48 keV, pour le tungstène 54,4 au lieu de 59,3. Pour les atomes lourds, la formule est trop simple, la page dessine donc avec les valeurs mesurées.",
+        "lines": "Voilà combien de rayons un électron donne en moyenne pour les raies. Sous le seuil U_K, il n’y en a pas.",
+        "lines_numbers": "Pour le tungstène, le seuil est à 69,5 kV. À 100 kV, un million d’électrons donnent 259 de ces rayons. Pour le tungstène, la formule concorde avec le calcul de Storm de 1972 jusqu’au triple du seuil. Que N₀ = 0,00103 vaille aussi pour les deux autres métaux est une hypothèse.",
+        "through": "Chaque centimètre retire la même part aux rayons d’une énergie donnée. Les rayons mous perdent bien plus que les durs.",
+        "filter_numbers": "À 100 kV, avec 2,5 mm d’aluminium, 42 % de l’énergie des rayons arrive encore au corps. La part de l’énergie que portent les rayons au-dessous de 30 keV tombe de 45 à 11 %. Presque tous ces rayons mous resteraient sinon dans le corps et n’apporteraient presque rien à l’image.",
+        "contrast_numbers": "L’os contient beaucoup de calcium et absorbe plus que la chair, surtout avec des rayons mous. Avec 5 cm et 50 kV, il arrive 72 % de moins derrière l’os, à 100 kV encore 40 %. En échange, il en passe plus : avec 20 cm et 100 kV, plus de six fois ce qui passe du faisceau à 50 kV. Qui prend une image pèse les deux.",
+        "real": "En réalité, l’image est moins contrastée qu’ici. Une partie des rayons est seulement déviée dans le corps et atteint quand même le film, au mauvais endroit. La page n’en tient pas compte, et elle ne calcule pas non plus de dose.",
+        "photoeffect": "L’inverse existe aussi : une particule de lumière cède son énergie à un électron.",
+        "bragg": "La raie du cuivre rend les cristaux lisibles.",
+        "shielding": "Une autre page montre ce qui arrête les rayonnements."
+      },
+      "computed": {
+        "system": "Une équation différentielle suffit : sur chaque bout de chemin disparaît la même part. Pour chaque énergie, sa solution est une fonction exponentielle.",
+        "sum": "Les rayons sont triés selon leur énergie dans des cases de 1 keV. Chaque case traverse pour elle-même l’aluminium, la chair et l’os, puis tout est additionné.",
+        "table": "L’affaiblissement dans chaque matière figure dans les tables de l’institut américain NIST. Entre deux énergies, la page lit sur des échelles logarithmiques. Elle compte à partir de 5 keV. Les rayons plus mous sont considérés comme restés dans le tube.",
+        "left_out": "Sont laissés de côté les rayons que le métal absorbe lui-même, les raies plus molles de la deuxième couche, l’ondulation de la tension et la direction des rayons. Le film compte ici simplement l’énergie."
+      },
+      "sweet": {
+        "trick": "Deux choses naissent à la fois. La tension décide où le spectre s’arrête. Le métal décide où se trouvent les raies.",
+        "sixty": "À 60 kV, les rayons de freinage du tungstène vont jusqu’à 60 keV, au-delà de la raie à 59,3 keV. Pourtant, elle manque. Il faut d’abord qu’un électron sorte tout à fait de la couche la plus interne, et cela coûte 69,5 keV."
+      },
+      "trick": {
+        "caption": "Tungstène sans filtre à trois tensions, toutes à la même échelle, pour le même nombre d’électrons. En tirets : la fin."
+      },
+      "symbols": {
+        "E": "énergie d’un rayon",
+        "e": "charge d’un électron",
+        "U": "tension du tube",
+        "lambda": "onde la plus courte",
+        "h": "constante de Planck",
+        "c": "vitesse de la lumière",
+        "w": "énergie des rayons de freinage par électron, dans chaque keV du spectre",
+        "k": "valeur d’expérience, 0,000001 par kilovolt",
+        "Z": "nombre de protons dans le noyau du métal",
+        "eta": "part de l’énergie des électrons qui devient des rayons de freinage",
+        "EK": "énergie de la raie la plus forte",
+        "ER": "énergie qui lie l’électron dans l’hydrogène, 0,0136 keV",
+        "N": "rayons des raies par électron",
+        "N0": "rayons par électron au double du seuil",
+        "UK": "seuil : tension à partir de laquelle un électron quitte la couche la plus interne",
+        "I": "ce qui reste des rayons",
+        "I0": "ce qu’il y a au départ",
+        "mu": "affaiblissement par centimètre, selon la matière et l’énergie",
+        "x": "chemin dans la matière",
+        "W": "énergie qui arrive derrière la chair et derrière l’os",
+        "Wi": "énergie dans la case i, telle qu’elle naît dans le métal",
+        "mus": "affaiblissement dans l’aluminium, la chair et l’os",
+        "a": "épaisseur de l’aluminium",
+        "d": "épaisseur de la partie du corps",
+        "b": "épaisseur de l’os, 1 cm",
+        "C": "ce qui arrive en moins derrière l’os"
+      }
+    },
+    "checks": {
+      "cases": {
+        "xraytube": {
+          "end": {
+            "title": "À 60 kV : aucune onde sous 21 pm",
+            "setting": "Tungstène à 60 kV.",
+            "reads": "La loi de Duane et Hunt : l’onde la plus courte dépend de la seule tension.",
+            "why": "Vérifie la fin nette du spectre. La source arrondit à 21 pm, sa formule donne 20,66."
+          },
+          "share": {
+            "title": "Sur 1000 J, 7,4 J deviennent des rayons de freinage",
+            "setting": "Tungstène à 100 kV.",
+            "reads": "Tension fois nombre de protons fois un millionième.",
+            "why": "Vérifie combien peu devient des rayons. La source dit elle-même que la règle est approximative."
+          },
+          "nicholas": {
+            "title": "Mesuré à 40 kV : 3,9 J sur 1000 J",
+            "setting": "Tungstène à 40 kV.",
+            "reads": "La part que Nicholas a tirée en 1930 de mesures de Rump.",
+            "why": "Vérifie la règle empirique avec une mesure. Elle donne 2,96 J, environ un quart de moins. Les chiffres des sources pour son facteur sont très dispersés."
+          },
+          "moseley": {
+            "title": "La raie du cuivre selon Moseley : 8,00 keV",
+            "setting": "Cuivre à 40 kV, sans filtre.",
+            "reads": "Loi de Moseley avec Z = 29 et l’énergie de liaison de l’hydrogène.",
+            "why": "Vérifie la formule qui a permis de classer les éléments d’après leurs raies. On mesure 8,05 keV."
+          },
+          "lines": {
+            "title": "259 rayons des raies par million d’électrons",
+            "setting": "Tungstène à 100 kV.",
+            "reads": "La formule de Storm, additionnée dans toutes les directions et divisée par le nombre d’électrons.",
+            "why": "Vérifie l’intensité des raies au-dessus du seuil.",
+            "step": "La source compte les rayons par seconde, milliampère et angle solide. La sphère en a 4π, et un milliampère, ce sont 6,2415 · 10¹⁵ électrons par seconde. Donc 5,1 · 10¹¹ · 4π · (100/69,525 − 1)^1,67 / 6,2415 · 10¹⁵ = 0,000259 par électron."
+          },
+          "shadow": {
+            "title": "L’os sur l’image : 62,5 % de moins",
+            "setting": "Tungstène à 60 kV, 2,5 mm d’aluminium, 5 cm de corps.",
+            "reads": "La droite de Kramers, affaiblie dans l’aluminium, la chair et l’os, additionnée sur toutes les énergies.",
+            "why": "Vérifie l’image sur le film. À la main, les pas sont cent fois plus fins que sur la page.",
+            "step": "Aucune source ne donne cette valeur. Elle résulte de la droite de Kramers et des tables du NIST : derrière l’aluminium, chaque énergie traverse une fois 5 cm de chair, une fois 4 cm de chair et 1 cm d’os. La somme par pas de 0,01 keV donne 62,48 % de moins."
+          }
+        }
+      },
+      "symbols": {
+        "xraytube_U": "tension du tube",
+        "xraytube_Z": "nombre de protons dans le noyau du métal",
+        "xraytube_W": "énergie des rayons de freinage",
+        "xraytube_eta": "part de l’énergie des électrons qui devient des rayons de freinage",
+        "xraytube_lambda": "onde la plus courte",
+        "xraytube_E": "énergie de la raie la plus forte",
+        "xraytube_N": "rayons des raies par million d’électrons",
+        "xraytube_C": "constante de Storm, 5,1 · 10¹¹ rayons par seconde, milliampère et angle solide",
+        "xraytube_n": "électrons qu’un milliampère apporte par seconde",
+        "xraytube_UK": "seuil : tension à partir de laquelle un électron quitte la couche la plus interne",
+        "xraytube_contrast": "ce qui arrive en moins derrière l’os",
+        "xraytube_s": "spectre derrière l’aluminium",
+        "xraytube_ray": "énergie d’un rayon",
+        "xraytube_mu": "affaiblissement par centimètre dans l’aluminium, la chair et l’os"
+      }
+    }
+  }
+}

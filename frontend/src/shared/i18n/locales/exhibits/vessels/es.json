@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "vessels": {
+      "at": {
+        "fork": "Un vaso sanguíneo llega por la izquierda y se divide en dos ramas. Usted decide qué anchura tiene cada uno de los tres.",
+        "costs": "Por un vaso estrecho, el corazón tiene que empujar la sangre con mucha presión. Un vaso ancho contiene mucha sangre, y mantenerla cuesta energía al cuerpo. En algún punto intermedio el vaso sale más barato. ¿Lo encuentra?",
+        "model": "Cecil D. Murray describió la idea en 1926. La página muestra un modelo para vasos de alrededor de 1 mm de anchura. No dice nada sobre un vaso concreto de una persona."
+      },
+      "view_fork": "Un vaso sanguíneo que se divide en dos ramas, con la sangre que lo recorre",
+      "view_cost": "Lo que cuesta el vaso elegido, según su anchura",
+      "view_drag": "Cuánto roza la sangre en la pared, según la anchura, para dos vasos",
+      "scene": {
+        "label": "{{width}} mm, roce {{drag}} Pa"
+      },
+      "chart": {
+        "up": "Coste en µW por 1 cm",
+        "along": "Anchura del vaso en mm",
+        "push": "Bombeo",
+        "keep": "Mantenimiento",
+        "sum": "Juntos",
+        "caption": "Lo que cuesta 1 cm del vaso elegido con la sangre que lleva. El punto es su anchura. Si cuesta más de lo que cabe en la imagen, queda en el borde superior."
+      },
+      "drag": {
+        "up": "Roce en la pared en Pa",
+        "along": "Anchura del vaso en mm",
+        "narrow": "estrecho: ensanchar",
+        "wide": "ancho: estrechar",
+        "caption": "Línea intensa: un vaso con 2,5 mL por minuto. Línea pálida: una rama con la mitad. Cada uno sale más barato donde cruza la línea discontinua."
+      },
+      "play": {
+        "title": "Buscar la anchura más barata",
+        "hint": "Elija un vaso y cambie su anchura hasta que la pared se ponga verde. Luego, el siguiente. Los botones de debajo ajustan los tres a la vez.",
+        "vessel": "¿Qué vaso?",
+        "parts": {
+          "trunk": "Tronco",
+          "upper": "Rama superior",
+          "lower": "Rama inferior"
+        },
+        "rules_label": "Ajustar las tres anchuras según una regla",
+        "rules": {
+          "cubes": "Más barata (3)",
+          "coronary": "Como en el corazón (2,39)",
+          "squares": "Misma sección (2)"
+        },
+        "half": "A la mitad",
+        "width": "Anchura",
+        "width_hint": "El diámetro interior del vaso elegido.",
+        "flow": "Sangre en el tronco",
+        "flow_hint": "Esta cantidad pasa sea cual sea la anchura de los vasos. El modelo mantiene fijo el flujo.",
+        "share": "De ella, a la rama superior",
+        "share_hint": "El resto pasa por la rama inferior.",
+        "caption": "Pared ocre: demasiado estrecho. Pared azul: demasiado ancho. Pared verde: la anchura más barata. Los puntos van 40 veces más lentos que la sangre, y los muy rápidos aún más lentos.",
+        "fork_title": "La bifurcación",
+        "push_tile": "Bombeo",
+        "keep_tile": "Mantenimiento de la sangre",
+        "drag_tile": "Roce en la pared",
+        "speed_tile": "Velocidad de la sangre",
+        "drop_tile": "Pérdida de presión",
+        "drop_note": "{{times}} veces la de la anchura más barata",
+        "trunk_cube_tile": "Anchura del tronco al cubo",
+        "branch_cubes_tile": "Anchuras de las ramas al cubo, sumadas",
+        "exponent_tile": "Exponente de la bifurcación",
+        "no_exponent": "ninguno: una rama es tan ancha como el tronco o más",
+        "status": {
+          "narrow": "{{name}}: anchura insuficiente. El bombeo sale demasiado caro y cada centímetro cuesta un {{more}} % más de lo necesario. La sangre roza en la pared con {{drag}} Pa.",
+          "wide": "{{name}}: anchura excesiva. El mantenimiento sale demasiado caro y cada centímetro cuesta un {{more}} % más de lo necesario. La sangre roza en la pared con {{drag}} Pa.",
+          "best": "{{name}}: la anchura más barata. La sangre roza en la pared con {{drag}} Pa.",
+          "fork": "Toda la bifurcación cuesta un {{more}} % más de lo necesario.",
+          "fork_best": "Las tres están bien: los cubos de las anchuras de las ramas suman aproximadamente el cubo de la del tronco."
+        }
+      },
+      "sweet": {
+        "feel": "Ningún vaso conoce el plano de toda la red. En el modelo tampoco lo necesita. Con la anchura más barata, la sangre roza igual en todas las paredes, aquí con 1,5 Pa, pase mucha o poca. Basta, pues, una regla: si roza más, ensánchate. Si roza menos, estréchate.",
+        "answer": "También en las arterias reales el roce influye mucho en su anchura, al momento y a la larga. Los experimentos lo han demostrado bien. Pero allí no es igual en todas partes. En personas se midieron de media de 1,1 a 1,3 Pa en la carótida, de 0,3 a 0,5 Pa en las arterias del brazo y del muslo; en animales, de 1 a 5 Pa, aproximadamente, en las arterias más pequeñas.",
+        "nearly": "Un vaso no tiene que acertar la anchura exacta, porque la curva es plana alrededor del punto más barato. Un análisis de 18 estudios halló para las arterias del corazón el exponente 2,39 en vez de 3. Si la sangre se reparte en dos mitades, una rama es entonces 0,75 veces tan ancha como el tronco en vez de 0,79. En este modelo, una bifurcación así cuesta solo un 0,8 % más que la más barata."
+      },
+      "model": {
+        "intro": "Cada tramo de vaso cuesta dos veces: la sangre tiene que pasar, y la sangre que contiene hay que mantenerla. Lo primero habla a favor de los vasos anchos; lo segundo, de los estrechos.",
+        "cost": "A la izquierda, la potencia para bombear, según la ley de Hagen y Poiseuille; a la derecha, la de mantener la sangre. El bombeo se abarata con la cuarta potencia de la anchura, el mantenimiento se encarece con la segunda.",
+        "prices": "La sangre se toma con 3,5 mPa·s. Lo que cuesta mantenerla es aquí una suposición: λ está elegida para que el roce más barato sea de 1,5 Pa, el valor que Reneman y Hoeks citan como el de la teoría. Resultan 643 W/m³. Las proporciones entre las anchuras no dependen de ello.",
+        "best": "El vaso sale más barato donde el mantenimiento cuesta exactamente el doble que el bombeo. Entonces el flujo crece con el cubo de la anchura: ocho veces más sangre solo necesita un vaso el doble de ancho.",
+        "flat": "Para 2,5 mL por minuto son 1,00 mm; para la mitad, 0,79 mm. Un quinto más estrecho cuesta un 24 % más; un quinto más ancho, un 12 % más.",
+        "cubes": "Lo que llega por el tronco sigue por las ramas. Si los tres tienen su anchura más barata, los cubos de las anchuras de las ramas suman el cubo de la del tronco. Es la ley de Murray.",
+        "drag": "Con esta fuerza roza la sangre en cada metro cuadrado de pared. Con la anchura más barata, el flujo desaparece de la fórmula: el roce es igual en todos los vasos.",
+        "measured": "La ley no vale para todo el cuerpo. Reneman y Hoeks concluyen de las mediciones que el exponente cambia, posiblemente de 2 en las arterias grandes a cerca de 3 en las más pequeñas. Con el exponente 2, la sección se mantiene y con ella la velocidad.",
+        "plants": "También las plantas conducen agua por tubos. Katherine McCulloh y sus coautores hallaron en hojas compuestas y en plantas trepadoras una concordancia general con la ley. En la madera de las coníferas no la hallaron: allí los tubos también sostienen el árbol.",
+        "half": "La mitad de ancho con el mismo flujo significa perder 16 veces más presión en cada centímetro. Ese vaso cuesta entonces 5,5 veces lo que el más barato. En un cuerpo, el flujo no tiene por qué mantenerse igual.",
+        "heart": "Por qué la sangre fluye también entre dos latidos:",
+        "lung": "Tubos que se bifurcan una y otra vez, con aire en vez de sangre:",
+        "tree": "Cómo sube el agua por los tubos de la madera:"
+      },
+      "computed": {
+        "closed": "Para cada vaso bastan fórmulas cerradas, sin pasos de tiempo. Se calcula 1 cm del tronco y de cada rama.",
+        "exponent": "Para tres anchuras, la página busca, dividiendo el intervalo por la mitad una y otra vez, el exponente x con el que cuadra la suma. A la inversa, un exponente fija la anchura de una rama según su parte de la sangre. Así ajustan las ramas los tres botones.",
+        "assumed": "Con los tres botones, el tronco recibe su anchura más barata. Aquí cuenta como la más barata la que se desvía como mucho un 1,5 %; eso cuesta menos de un 0,1 % más.",
+        "left_out": "Quedan fuera el pulso, las paredes elásticas, la sangre que se vuelve más fluida en vasos estrechos y con flujo rápido, las pérdidas en la propia bifurcación, los remolinos y el ángulo de las ramas."
+      },
+      "symbols": {
+        "P": "Potencia que cuesta un tramo de vaso",
+        "Q": "Flujo, la sangre por segundo",
+        "r": "Radio del vaso, la mitad de la anchura",
+        "r_best": "Radio más barato del vaso",
+        "l": "Longitud del tramo",
+        "mu": "Viscosidad de la sangre",
+        "lambda": "Potencia para mantener un metro cúbico de sangre",
+        "Q0": "Flujo en el tronco",
+        "Q12": "Flujos en las ramas",
+        "d0": "Anchura del tronco",
+        "d12": "Anchuras de las ramas",
+        "tau": "Roce en la pared (tensión de corte)",
+        "x": "Exponente de la bifurcación"
+      }
+    },
+    "checks": {
+      "cases": {
+        "vessels": {
+          "cost": {
+            "title": "Lo que cuesta un tronco de 1,4 mm",
+            "setting": "2,5 mL por minuto, el tronco de 1,4 mm de anchura.",
+            "reads": "La suma tal como la escribe Wikipedia según Murray: 0,64 µW para bombear y 9,90 µW para mantener, juntos 10,54 µW por centímetro.",
+            "why": "Comprueba los dos costes de un vaso."
+          },
+          "drag": {
+            "title": "El mismo roce en todas partes",
+            "setting": "2,5 mL por minuto, los tres vasos con su anchura más barata.",
+            "reads": "Alarcón, Byrne y Maini: el roce es la raíz del mantenimiento por la viscosidad. Con 643 W/m³ y 3,5 mPa·s son 1,5 Pa.",
+            "why": "Comprueba el roce en la rama superior, que lleva solo la mitad de la sangre."
+          },
+          "young": {
+            "title": "Dos ramas iguales: 1,26",
+            "setting": "2,5 mL por minuto, la mitad en cada rama.",
+            "reads": "La regla de Thomas Young, de principios del siglo XIX: a dos ramas iguales les corresponde un tronco más ancho en la raíz cúbica de 2, es decir, 1,26 veces.",
+            "why": "Comprueba la proporción entre las anchuras más baratas."
+          },
+          "half": {
+            "title": "La mitad de ancho: 16 veces la presión",
+            "setting": "2,5 mL por minuto, el tronco con 0,498 mm, la mitad de la anchura más barata.",
+            "reads": "La resistencia disminuye con la cuarta potencia del radio. Con la mitad de anchura es 16 veces mayor.",
+            "why": "Comprueba la pérdida de presión.",
+            "step": "Con el mismo flujo, la pérdida de presión crece tantas veces como la resistencia. 1 dividido por ½ elevado a 4 es 16."
+          },
+          "least": {
+            "title": "El punto más bajo, hallado probando",
+            "setting": "2,5 mL por minuto, el tronco con su anchura más barata de 0,997 mm.",
+            "reads": "A mano se prueban anchuras y se estrecha el intervalo una y otra vez. No hay nada por debajo de 7,52 µW por centímetro.",
+            "why": "Comprueba que la anchura más barata lo es de verdad y que allí el bombeo cuesta un tercio.",
+            "step": "La página toma tres veces el coste del bombeo con su anchura más barata. Eso solo puede ser el punto más bajo si el mantenimiento cuesta allí exactamente el doble."
+          },
+          "coronary": {
+            "title": "Una bifurcación como en el corazón",
+            "setting": "2,5 mL por minuto, a partes iguales, el tronco de 0,997 mm y las ramas de 0,746 mm.",
+            "reads": "Un análisis de 18 estudios halló el exponente 2,39 para las arterias del corazón. En este modelo, una bifurcación así cuesta un 0,81 % más que la más barata.",
+            "why": "Comprueba el sobrecoste de toda la bifurcación.",
+            "step": "Las ramas son 2 elevado a −1/2,39 veces tan anchas como el tronco, es decir, 0,748 veces. La fórmula del coste da una suma para ellas y otra para la bifurcación más barata; se comparan las dos."
+          }
+        }
+      },
+      "symbols": {
+        "vessels_P": "Potencia que cuesta un tramo de vaso",
+        "vessels_Pmin": "Potencia mínima",
+        "vessels_l": "Longitud del tramo",
+        "vessels_Q": "Flujo, la sangre por segundo",
+        "vessels_r": "Radio del vaso",
+        "vessels_mu": "Viscosidad de la sangre",
+        "vessels_lambda": "Potencia para mantener un metro cúbico de sangre",
+        "vessels_tau": "Roce en la pared (tensión de corte)",
+        "vessels_d0": "Anchura del tronco",
+        "vessels_d1": "Anchura de una rama",
+        "vessels_p": "Pérdida de presión con la anchura más barata",
+        "vessels_ph": "Pérdida de presión con la mitad de anchura",
+        "vessels_k": "Sobrecoste de la bifurcación"
+      }
+    }
+  }
+}

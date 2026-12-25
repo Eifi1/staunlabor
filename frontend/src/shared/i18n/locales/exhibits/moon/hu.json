@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "moon": {
+      "at": {
+        "harness": "Ön beszáll egy kötélen függő hámba. Ez testsúlya öthatodát tartja: lábainak csak annyit kell hordaniuk, amennyit a Holdon hordanának.",
+        "walk": "Próbáljon úgy járni, mint otthon: nem igazán sikerül. Minden lépés felemeli a földről, és hamarosan ugrál. Ha elrugaszkodik egy ugráshoz, sokkal magasabbra jut, mint otthon, és lassan ereszkedik vissza.",
+        "here": "Ez az oldal hám nélkül számol: egy gyalogos a Földön, a Marson vagy a Holdon, vagy egy tetszés szerinti gravitációban."
+      },
+      "view": "A gyalogos oldalról, mögötte a csípője útja",
+      "view_world": "{{world}}: g = {{g}} m/s²",
+      "view_jump": "+{{height}} cm",
+      "worlds": {
+        "earth": "Föld",
+        "moon": "Hold",
+        "mars": "Mars",
+        "own": "Saját"
+      },
+      "play": {
+        "title": "A gyalogos",
+        "hint": "Válasszon egy világot és egy sebességet. A váltás alatt a gyalogos jár, kinyújtott lába fölött átbillenve; fölötte fut, és a Holdon a repülései ugrásokká válnak. A színes vonal a csípője útja.",
+        "caption": "Méretarányosan; a láb {{leg}} m",
+        "world": "Világ",
+        "gravity": "Gravitáció g",
+        "gravity_hint": "Föld 9,81, Mars 3,73, Hold 1,62 m/s² (NASA). Ha elmozdítja, a világ a sajátja lesz.",
+        "speed": "Sebesség",
+        "speed_hint": "A csípő sebessége az ív tetején. Szokásos gyalogtempó a Földön: 1,1–1,65 m/s.",
+        "jump": "Ugrás"
+      },
+      "status": {
+        "walk": "Jár: Fr = {{fr}} kisebb, mint {{change}}, ahol ezen a világon futásra váltanak az emberek.",
+        "run": "Itt egy ember futna: Fr = {{fr}} nagyobb, mint {{change}}. Járni még Fr = 1-ig lehetne.",
+        "beyond": "Járni lehetetlen: Fr = {{fr}} nagyobb 1-nél. A gravitáció nem tudja a csípőt az ívén tartani; a gyalogos fut vagy ugrál."
+      },
+      "figures": {
+        "froude": "Froude-szám Fr",
+        "change_froude": "Váltás Fr* értéknél",
+        "change": "Futásra vált",
+        "limit": "A járás vége",
+        "jump_height": "Ugrásmagasság",
+        "jump_time": "Levegőben töltött idő",
+        "step_length": "Lépéshossz",
+        "step_time": "Egy lépés ideje",
+        "mean_speed": "Átlagos tempó járáskor",
+        "swap": "Lépésenként cserélt energia"
+      },
+      "change": {
+        "title": "Alakítsa át a gyalogost",
+        "hint": "Hosszabb lábbal gyorsabban lehet járni, mielőtt futni kell; erősebb elrugaszkodással magasabbra lehet ugrani.",
+        "leg": "Láb, csípőtől a talajig",
+        "leg_hint": "Felnőttnél kb. 0,9 m, kisgyereknél nagyjából a fele.",
+        "jump": "Elrugaszkodás",
+        "jump_hint": "A függőleges sebesség, amellyel a lábak elhagyják a talajt.",
+        "energy_hint": "Egy lépés ezzel a sebességgel, testtömeg-kilogrammonként: a mozgási energia csökken, amíg a csípő a tetőpontra emelkedik, a helyzeti energia ugyanennyivel nő; összegük állandó.",
+        "beyond_note": "Ezzel a sebességgel a csípő nem maradhat az ívén: nincs megmutatható lépés."
+      },
+      "chart": {
+        "kinetic": "Mozgási",
+        "potential": "Helyzeti",
+        "total": "Összeg",
+        "energy": "Energia kilogrammonként",
+        "angle": "Láb a függőlegestől",
+        "change_hint": "Az a sebesség, amelynél az emberek futásra váltanak, és az, amelynél a járás véget ér, a gravitáció függvényében, ehhez a lábhoz. A pontok a Földet, a Marsot és a Holdat jelölik; a szaggatott vonal a gyalogos sebessége.",
+        "change": "Váltás futásra",
+        "limit": "A járás vége",
+        "gravity": "Gravitáció g",
+        "speed": "Sebesség",
+        "you": "a gyalogos"
+      },
+      "model": {
+        "intro": "Járni annyi, mint átbillenni: a test átbillen a talajon álló kinyújtott láb fölött, és a csípő ívben halad át a lábfej fölött, mint egy fejjel lefelé fordított inga. Ezen az íven a lábfej felé kell húzni. A láb tolni tud, húzni nem: húzni csak a gravitáció tud.",
+        "froude": "A Froude-szám összeveti a húzást, amelyre az ívnek a tetején szüksége van, azzal, amit a gravitáció ad.",
+        "limit": "A gravitáció legfeljebb g-t ad. A járás tehát ott ér véget, ahol az ív többet kíván: Fr = 1-nél.",
+        "change": "Az emberek jóval előbb futásra váltanak: a Földön kb. 2 m/s-nál. Egy hámban, amely testsúlyuk egy részét tartotta, annál lassabban váltottak, minél kisebb volt a gravitáció, de nagyobb Froude-számnál, a földi gravitáció tizedénél egészen 1,1-ig; magát a Holdat nem próbálták ki. A mérésekre illesztett görbe adja Fr*-ot; az oldal sosem engedi 1 fölé.",
+        "numbers": "0,9 m-es lábra: a Földön 1,93 m/s-nál váltanak futásra (Fr* = 0,42), és a járás 2,97 m/s-nál érne véget. A Marson a váltás 1,45 m/s-nál jön (0,63), a járás 1,83 m/s-nál ér véget. A Holdon a váltás 1,14 m/s-nál jön (0,89), a járás 1,21 m/s-nál ér véget: lassabban, mint egy szokásos földi séta 1,4 m/s-mal.",
+        "energy": "Az íven az energia megmarad, két formája úgy cserélődik, mint egy ingánál: a csípő fent a leglassabb, ahol a legmagasabban van.",
+        "energy_numbers": "Egy 0,62 m-es lépésben, a láb a függőlegestől mindkét oldalra 20°-ra, a csípő 5,4 cm-t emelkedik és süllyed. A Földön minden lépésben kilogrammonként 0,53 J cserélődik oda-vissza, a Holdon csak 0,088.",
+        "jump": "A függőleges ugrás egy hajítás: felfelé, amíg a lendület el nem fogy, és ugyanannyi ideig vissza.",
+        "jump_numbers": "Ugyanaz az 1,5 m/s-os elrugaszkodás a Földön 11 cm-re, a Marson 30 cm-re, a Holdon 69 cm-re emeli, 6,05-ször olyan magasra, mint a Földön; 0,31, 0,80 és 1,85 s-ot tölt a levegőben.",
+        "suit": "Az Apollo-űrhajósok a Holdon gyakran ugrálva haladtak. Túlnyomásos szkafanderükben, amely a saját súlyát hordta, már Fr ≈ 0,36-nál futásra váltottak, ennél a lábnál 0,72 m/s-nál. Az oldal szkafander nélkül számol."
+      },
+      "symbols": {
+        "Fr": "Froude-szám",
+        "v": "a csípő sebessége az ív tetején",
+        "g": "gravitáció, a nehézségi gyorsulás",
+        "L": "láb, a csípőtől a talajig",
+        "vmax": "a leggyorsabb járás",
+        "Frstar": "Froude-szám, amelynél futásra váltanak",
+        "C": "az illesztés tényezője, 0,42",
+        "k": "az illesztés kitevője, −0,42",
+        "g0": "a Föld szabványos nehézségi gyorsulása, 9,81 m/s²",
+        "vstar": "sebesség, amelynél futásra váltanak",
+        "theta": "a láb szöge a függőlegestől",
+        "vtheta": "a csípő sebessége ott",
+        "h": "milyen magasra emeli a testet egy ugrás",
+        "t": "levegőben töltött idő",
+        "w": "elrugaszkodás: függőleges sebesség az elugráskor",
+        "T": "egy lépés ideje",
+        "s": "lépéshossz",
+        "theta0": "a láb kitérése oldalanként, 20°"
+      },
+      "sweet": {
+        "pull": "A trükk egy húzás, amelyet senki sem érez: minden lépés tetején a gravitáció húzza a csípőt az ív mentén. Minél gyengébben húz, annál lassabban kell haladni, hogy az íven maradjunk.",
+        "root": "A határ g négyzetgyökével nő: a Holdon a gravitáció 6,05-ször gyengébb, és a járás 2,46-szor kisebb sebességnél ér véget.",
+        "moon": "A Holdon a járás 1,21 m/s-nál ér véget, lassabban, mint egy szokásos földi séta: 1,4 m/s-nál ott a Froude-szám 1,34. Aki ott úgy jár, mint otthon, annak futnia vagy ugrálnia kell.",
+        "jump": "És minden elrugaszkodás 6,05-ször magasabbra és hosszabban visz: a futólépések végén a repülés a Holdon 0,74 s, nem 0,12 s.",
+        "harness": "A hámban csak a test lesz könnyebb; a lábak még földi súlyukkal lengenek. A Holdon azok is könnyűek volnának. Ez az egyik oka, hogy a hámban végzett mérések nem egészen a Hold."
+      },
+      "computed": {
+        "system": "Egyetlen mozgásegyenletet sem oldunk meg lépésenként: az oldal számai a sebesség, a láb és a gravitáció zárt képletei. Csak egy lépés ideje összeg.",
+        "step": "Minden lépésben a láb a függőlegestől mindkét oldalra 20°-ot leng, és a csípő a saját sebességével halad át az íven: fent lassan, lefelé gyorsabban. Az oldal a lépés idejét Simpson-szabállyal, 512 szakaszon összegzi.",
+        "drawing": "A rajz ezen az íven vezeti a csípőt; átlagos tempója ezért valamivel nagyobb v-nél: a Földön 1,4 m/s-nál 1,48 m/s. A váltás után a gyalogos fut: minden futólépés egy rövid talajérintés és egy repülés egy könnyű, 0,6 m/s-os elrugaszkodás után, minden világon ugyanaz. A futás talajérintése rajzolt, nem számolt; a repülés számolt.",
+        "left_out": "Kimaradt: maguknak a lábaknak a súlya és lengése, térd, boka és a lábfej legördülése, és az a pillanat, amikor mindkét láb a talajon van. Ezekkel az emberek ott is tovább járnak, ahol egy merev lábnak a lépés végén már húznia kellene. Kimaradt még a levegő és a szkafander. Hogy a Holdon is Fr*-nál váltanak, az illesztés becslése: ott senkit sem mértek szkafander nélkül."
+      }
+    },
+    "checks": {
+      "cases": {
+        "moon": {
+          "earth": {
+            "title": "Föld: a váltás kb. 2 m/s-nál",
+            "setting": "Föld, 0,9 m-es láb, a gyalogos 1,9 m/s-mal, épp a váltás alatt.",
+            "reads": "Az emberek kb. 2,0 m/s-nál váltanak járásról futásra; a mérés módja ezt kissé módosítja.",
+            "why": "Ellenőrzi az illesztést, amelyet az oldal a váltásra használ, a Földön, ahol az emberek naponta járnak: egy illesztésnek, amely már a Földet elvéti, a gravitáció hatodánál nem hinnénk.",
+            "step": "Az illesztés földi gravitációnál, g/g₀ = 1: Fr* = 0,42. 0,9 m-es lábra v* = √(0,42 · 9,81 m/s² · 0,9 m) = 1,93 m/s. A forrás nem ad meg lábhosszt: 5% megengedett a „kb.” és a láb miatt."
+          },
+          "moon": {
+            "title": "A földi gravitáció hatoda: Fr* = 0,9",
+            "setting": "A gravitáció a földi hatoda, 1,63 m/s²; 0,9 m-es láb.",
+            "reads": "Szkafander nélkül a Froude-szám, amelynél váltanak, csökkenő gravitációnál nagyjából 0,5 marad, de kb. 0,4 g alatt meredeken nő, a földi gravitáció hatodánál 0,9-ig.",
+            "why": "Ellenőrzi, hogy az oldal a forrásához hasonlóan viszi tovább az illesztést a Holdig: ha megtartotta volna a Föld 0,5-ét, gyalogosa a Holdon jóval előbb futna, mint az emberek."
+          },
+          "mars": {
+            "title": "Mars: a váltás 1,45 m/s-nál",
+            "setting": "Mars, 3,73 m/s²; 0,9 m-es láb, a gyalogos 1,4 m/s-mal.",
+            "reads": "A Mars átlagos felszíni gravitációja 3,73 m/s². A váltás a mérésekre illesztett görbéből és a v²/(g·L) Froude-számból adódik.",
+            "why": "Ellenőrzi a Hold és a Föld közötti világot, amelyet az oldal kínál, kézzel számolva a NASA gravitációjából és az illesztésből: egy hibás gravitáció vagy egy tévedés az illesztésben itt kiderülne."
+          },
+          "limit": {
+            "title": "Hold: a járás 1,21 m/s-nál ér véget",
+            "setting": "Hold, 1,62 m/s²; 0,9 m-es láb, a gyalogos 1,2 m/s-mal, épp a határ alatt.",
+            "reads": "A lábfej fölötti íven mozgó tömegként a gyalogos legfeljebb Fr = 1-et ér el, ahol az ív által kívánt húzás egyenlő a gravitációval; fölötte a láb elhagyná a talajt.",
+            "why": "Magát a határt ellenőrzi, kézzel: a tetőn szükséges v²/L húzást a Hold gravitációjával egyenlővé téve. Fölötte az oldal gyalogosa nem járhat."
+          },
+          "jump_height": {
+            "title": "Ugrás a Holdon: 69 cm magasra",
+            "setting": "Hold, 1,62 m/s²; 1,5 m/s-os függőleges elrugaszkodás.",
+            "reads": "v₀ sebességgel függőlegesen feldobva egy test v₀²/(2g) magasra emelkedik.",
+            "why": "Az oldal által rajzolt ugrást egy levegő nélküli függőleges hajításon ellenőrzi; a Holdon nincs levegő."
+          },
+          "jump_time": {
+            "title": "… és 1,85 s a levegőben",
+            "setting": "Hold, 1,62 m/s²; 1,5 m/s-os függőleges elrugaszkodás.",
+            "reads": "A talajról v₀ sebességgel feldobva egy test 2v₀/g idő múlva ér újra földet; légellenállás nélkül.",
+            "why": "Azt az időt ellenőrzi, amíg a gyalogos lebeg, annak másik felét, amit a hámban érezni: 6,05-ször annyi ideig, mint a Földön."
+          }
+        }
+      },
+      "symbols": {
+        "moon_vstar": "sebesség, amelynél futásra váltanak",
+        "moon_frstar": "Froude-szám a váltásnál",
+        "moon_g": "gravitáció",
+        "moon_L": "láb, csípőtől a talajig, 0,9 m",
+        "moon_C": "az illesztés tényezője, 0,42",
+        "moon_G": "gravitáció földi egységben, g/g₀",
+        "moon_k": "az illesztés kitevője, −0,42",
+        "moon_vmax": "a leggyorsabb járás",
+        "moon_v": "a csípő sebessége a tetőn",
+        "moon_h": "milyen magasra emelkedik a test",
+        "moon_w": "függőleges elrugaszkodás, 1,5 m/s",
+        "moon_t": "levegőben töltött idő"
+      }
+    }
+  }
+}

@@ -17,7 +17,7 @@ readers; they were left alone.
 What is measured is the engine's :func:`~staunlabor.domain.experiments.oxygen_binding.figures`
 and :func:`~staunlabor.domain.experiments.oxygen_binding.shifted_p50`, the numbers
 the page shows through its port (``simulate/oxygen.ts``, held to the engine by
-``engine-cases.json``). The expected values are the sources' formulas worked by hand.
+``simulate/cases``). The expected values are the sources' formulas worked by hand.
 """
 
 from __future__ import annotations

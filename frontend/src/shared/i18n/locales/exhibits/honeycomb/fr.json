@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "honeycomb": {
+      "at": {
+        "comb": "Un rayon de cire vu de face : alvéole contre alvéole, toutes de même taille. Les abeilles les font hexagonales. Ici, elles peuvent aussi être triangulaires, carrées ou rondes. La page compte la paroi que demande chaque forme.",
+        "build": "Déplacez les parois jusqu’à ce qu’il en reste le moins possible. Ou commencez par des carrés et laissez céder les coins."
+      },
+      "view_comb": "Une partie du rayon vue de face ; une alvéole est mise en évidence, avec les parois qui lui reviennent",
+      "view_bottom": "Le bout d’une alvéole hexagonale, le fond vers le haut : trois losanges",
+      "view_bars": "Barres : la paroi pour cent alvéoles, selon la forme",
+      "view_trick": "Ce qu’un pli fait aux parois : la verticale raccourcit, les obliques s’allongent",
+      "play": {
+        "title": "Bâtir des parois et économiser la cire",
+        "hint": "Tirez la poignée ronde à la pointe de l’alvéole mise en évidence, ou déplacez les curseurs. Chaque alvéole garde ses 25 mm².",
+        "give": "Laisser céder les coins",
+        "kind": "Forme des alvéoles",
+        "kind_triangle": "triangles",
+        "kind_square": "carrés",
+        "kind_round": "rondes",
+        "kind_hexagon": "hexagones",
+        "kind_own": "à vous",
+        "kind_yours": "votre rayon",
+        "caption": "À l’échelle. Les traits épais sont les parois qui reviennent à une alvéole : de chaque paroi commune, on lui compte la moitié.",
+        "caption_bottom": "Le fond d’une alvéole hexagonale, tourné vers le haut. En tirets : le fond plat avec lequel elle contiendrait autant.",
+        "caption_bars": "Paroi pour cent alvéoles de 25 mm², toutes les parois supposées de même épaisseur.",
+        "one_cell": "une alvéole : {{mm}} mm",
+        "all_cells": "100 alvéoles : {{m}} m",
+        "tip_short": "angle des losanges : {{deg}}°",
+        "bottom_short": "fond : {{mm2}} mm²",
+        "rise": "Pli r",
+        "rise_hint": "De combien le toit et le plancher de l’alvéole dépassent au milieu. À 0, les alvéoles sont posées comme des briques dans un mur. Le repère montre le meilleur pli pour cette largeur.",
+        "width": "Largeur w",
+        "width_hint": "D’une paroi verticale à l’autre. La hauteur suit, pour que l’alvéole garde sa taille. Le repère montre la largeur de l’hexagone régulier.",
+        "raise": "Fond bombé x",
+        "raise_hint": "De combien le milieu du fond est poussé vers l’extérieur ; un coin sur deux rentre d’autant. L’alvéole contient toujours autant. Le repère montre où le fond demande le moins de cire.",
+        "wall": "Paroi par alvéole",
+        "more": "De plus que l’hexagone",
+        "honey": "Miel en plus",
+        "honey_note": "par kg de cire en hexagones ; au moins {{low}} kg",
+        "peak": "Angle à la pointe",
+        "side": "Autres angles",
+        "bottom": "Paroi au fond",
+        "saved": "Économisé au fond",
+        "tip": "Angle des losanges",
+        "status": {
+          "triangle": "Triangles : {{m}} m de paroi pour cent alvéoles, {{more}} % de plus qu’avec des hexagones.",
+          "square": "Carrés : {{m}} m de paroi pour cent alvéoles, {{more}} % de plus qu’avec des hexagones.",
+          "round": "Les alvéoles rondes ne partagent aucune paroi et laissent des trous : {{m}} m, {{more}} % de plus qu’avec des hexagones.",
+          "hexagon": "Hexagones réguliers : {{m}} m. Avec des alvéoles de même taille, on ne peut pas faire avec moins de paroi.",
+          "bricks": "Décalées comme des briques, encore sans pli : {{m}} m, {{more}} % de plus qu’avec des hexagones.",
+          "close": "Presque l’hexagone régulier : {{m}} m, à peine plus que le minimum.",
+          "point": "Les parois verticales ont disparu, les alvéoles sont sur la pointe : {{m}} m, {{more}} % de plus qu’avec des hexagones.",
+          "own": "Parois pliées : {{m}} m, {{more}} % de plus qu’avec des hexagones réguliers."
+        },
+        "bottom_note": "pour deux alvéoles ensemble"
+      },
+      "trick": {
+        "longer": "obliques : plus",
+        "together": "ensemble",
+        "saved": "verticale : moins",
+        "best": "1,44 mm : 120°",
+        "axis_bend": "pli r en mm",
+        "axis_wall": "paroi en plus ou en moins, mm",
+        "caption": "On plie une alvéole en brique de 5 mm de large. La paroi verticale raccourcit dès le premier dixième de millimètre ; les obliques ne grandissent presque pas au début."
+      },
+      "sweet": {
+        "share": "Dans un rayon, chaque paroi appartient à deux alvéoles. Ce n’est donc pas la forme au contour le plus court, le cercle, qui gagne, mais la meilleure forme qui se range sans trous à côté de ses semblables.",
+        "bend": "Pourquoi six coins et non quatre ? Décalez les rangées de carrés d’une demi-alvéole : cela ne coûte rien. Pliez maintenant les parois horizontales. Au premier dixième de millimètre, la paroi verticale raccourcit de 0,1 mm, mais les deux obliques ensemble ne s’allongent que de 0,004 mm.",
+        "end": "Cela continue jusqu’à ce que le gain et le coût s’équilibrent : à 120° dans chaque coin. D’ici là, 6,7 % de la paroi sont économisés. Si les alvéoles s’élargissent encore un peu, 5,4 au lieu de 5 mm, ce sont des hexagones réguliers, et encore 0,3 % de moins."
+      },
+      "model": {
+        "intro": "On calcule avec un rayon qui ne finit nulle part. Toutes les alvéoles ont la même taille, toutes les parois la même épaisseur. La quantité de cire est alors proportionnelle à la longueur des parois vues de face, et une alvéole paie la moitié de son contour. Parmi les polygones réguliers, seuls le triangle, le carré et l’hexagone remplissent le plan à eux seuls.",
+        "polygon": "La paroi par alvéole : la moitié du contour d’un polygone régulier à N coins et d’aire A. Plus il y a de coins, plus le contour est court.",
+        "polygon_numbers": "Cent alvéoles de 25 mm² demandent 1,140 m de paroi en triangles, 1,000 m en carrés et 0,931 m en hexagones. Les carrés en demandent donc 7,5 % de plus que les hexagones, les triangles 22,5 %.",
+        "round": "C’est le cercle qui a le contour le plus court. Mais des alvéoles rondes ne se touchent qu’en un point. Chacune a besoin de toute sa paroi pour elle : 1,772 m pour cent, et il reste des trous entre elles. Pourquoi des objets ronds se rangent d’eux-mêmes à six autour d’un, c’est ce que montre :",
+        "family_intro": "Du carré à l’hexagone mène un chemin sans saut. L’alvéole de cette page a deux parois verticales à la distance w, et son toit et son plancher sont pliés de r. De telles alvéoles s’emboîtent toujours sans trous.",
+        "family": "La paroi par alvéole : une verticale de longueur h et deux obliques. La hauteur h vient de ce que l’aire A = w·(h + r) ne change pas.",
+        "corner": "Pour chaque largeur jusqu’à 9 mm, la paroi est la plus courte là où la pente est nulle. Trois parois se rencontrent alors à 120° dans chaque coin, comme trois films de savon.",
+        "proof": "On n’a trouvé ainsi que le meilleur au sein de cette seule famille. Qu’aucun découpage du plan en alvéoles de même taille ne se contente de moins de paroi, même avec des parois courbes ou des formes mélangées, Thomas Hales l’a démontré en 1999. La conjecture est ancienne : sa première trace est de Marcus Terentius Varro, en 36 av. J.-C.",
+        "bound": "La borne de Hales, calculée pour une alvéole. L’hexagone régulier l’atteint exactement.",
+        "bottom_intro": "Un rayon porte des alvéoles des deux côtés, qui partagent leur fond. Il n’est pas plat, mais fait de trois losanges. Cela aussi économise : si l’on pousse le milieu d’un fond plat de x vers l’extérieur et un coin sur deux de x vers l’intérieur, l’alvéole contient autant. Le fond s’agrandit, mais les parois latérales raccourcissent.",
+        "bottom": "Ce que coûte le fond, pour les deux alvéoles qui le partagent (une devant, une derrière) ensemble : l’aire des trois losanges, moins ce que perdent les parois latérales de l’alvéole. s est le côté de l’hexagone.",
+        "bottom_numbers": "Ici, s = 3,1 mm. Le fond demande le moins de cire à x = 1,1 mm : 20,4 au lieu de 25 mm², soit 18 % de moins. L’angle obtus des losanges est alors de 109,47°. Ce n’est pas encore tout à fait le mieux : László Fejes Tóth a décrit en 1964 un fond de deux hexagones et deux losanges qui économise encore un tout petit peu.",
+        "honey": "Les abeilles font la cire avec du miel. Dans une expérience de Whitcomb, en 1946, il leur a fallu 6,66 à 8,80 kg de miel pour un kilogramme ; la quantité n’est pas déterminée avec précision. À ce compte, des carrés au lieu d’hexagones coûtent 0,5 à 0,7 kg de miel de plus pour chaque kilogramme de cire contenu dans les parois des hexagones, des triangles 1,5 à 2,0 kg.",
+        "how": "Comment les abeilles s’y prennent, on en débat. Pirk et d’autres (2004) et Karihaloo et d’autres (2013) ont décrit des alvéoles rondes dont la cire chaude coule aux coins jusqu’à ce que les parois soient droites. Bauer et Bienefeld (2013) ont filmé la construction avec une caméra thermique : la cire était trop froide pour cela, et les abeilles façonnaient les hexagones avec leurs antennes, leurs mandibules et leurs pattes. Gallo et Chittka (2018) trouvent eux aussi l’écoulement seul trop simple. Que les hexagones économisent la cire ne dit donc pas encore comment ils naissent.",
+        "square_test": "Que se passe-t-il si l’on propose des carrés aux abeilles ? Dans une expérience rapportée en 2026, une colonie a reçu un support imprimé à grille carrée. D’abord, la plupart des alvéoles reconnaissables avaient quatre côtés, plus tard six."
+      },
+      "computed": {
+        "closed": "Longueurs, aires et angles sont des formules ; la page ne fait qu’y mettre les nombres. Le rayon ne bouge de lui-même que lorsque les coins cèdent.",
+        "downhill": "Quand les coins cèdent, la largeur et le pli changent toujours dans la direction où la paroi raccourcit le plus vite, et d’autant plus vite que la descente est raide.",
+        "solved": "La page le calcule en 240 pas par seconde, avec k = 4 mm/s. De chaque départ dans cette famille, le chemin finit à l’hexagone régulier. Le rythme est choisi librement. Ce n’est pas un modèle de la façon dont la cire coule ni dont les abeilles bâtissent.",
+        "left_out": "Laissé de côté : les vraies parois sont épaissies à leur bord supérieur et arrondies dans les coins, les alvéoles sont un peu inclinées, et au bord du rayon elles sont différentes. La page ne calcule pas si une forme est plus solide qu’une autre."
+      },
+      "symbols": {
+        "LN": "paroi par alvéole pour le polygone régulier",
+        "N": "nombre de coins",
+        "A": "aire d’une alvéole, ici 25 mm²",
+        "L": "paroi par alvéole",
+        "Lany": "paroi par alvéole, en moyenne, pour un découpage quelconque",
+        "w": "largeur de l’alvéole",
+        "r": "pli : de combien le toit et le plancher dépassent",
+        "h": "longueur de la paroi verticale",
+        "B": "surface de cire que coûte le fond, pour deux alvéoles ensemble",
+        "s": "côté de l’hexagone",
+        "x": "de combien le milieu du fond est poussé vers l’extérieur",
+        "wr": "largeur et pli de l’alvéole",
+        "k": "rythme auquel les coins cèdent",
+        "t": "temps"
+      }
+    },
+    "checks": {
+      "cases": {
+        "honeycomb": {
+          "hexagons": {
+            "title": "Hexagones : 0,931 m pour cent alvéoles",
+            "setting": "Cent hexagones réguliers de 25 mm².",
+            "reads": "Cent fois la borne de Hales pour une alvéole.",
+            "why": "Vérifie la paroi de l’hexagone, à laquelle toutes les autres sont comparées."
+          },
+          "triangles": {
+            "title": "Triangles : 1,140 m",
+            "setting": "Cent triangles équilatéraux de 25 mm².",
+            "reads": "Cent fois la moitié du contour d’un triangle, d’après la formule des polygones réguliers.",
+            "why": "Vérifie les polygones, et que deux alvéoles partagent une paroi."
+          },
+          "corner": {
+            "title": "Le meilleur pli : 120°",
+            "setting": "Alvéoles en brique de 5 mm de large, pliées de 1,44 mm.",
+            "reads": "L’angle sous lequel se rencontrent trois films de savon.",
+            "why": "Vérifie que la paroi la plus courte a les angles que prennent aussi les films de savon."
+          },
+          "honey": {
+            "title": "Carrés : 0,66 kg de miel de plus",
+            "setting": "Des carrés au lieu d’hexagones, 8,80 kg de miel par kilogramme de cire.",
+            "reads": "Ce que les carrés demandent de plus, fois le miel par kilogramme de cire.",
+            "why": "Vérifie la conversion de la paroi en miel.",
+            "step": "La source ne donne que le miel pour un kilogramme de cire. Que les carrés en demandent 7,46 % de plus découle de la formule des polygones : 0,0746 · 8,80 kg = 0,66 kg."
+          },
+          "tip": {
+            "title": "L’angle des losanges : 109,47°",
+            "setting": "Un fond hexagonal dont le milieu est poussé de s/√8 = 1,10 mm vers l’extérieur.",
+            "reads": "L’angle du tétraèdre.",
+            "why": "Vérifie le fond : là où il coûte le moins, les losanges ont l’angle de la source."
+          },
+          "bottom": {
+            "title": "Le meilleur fond : 20,4 mm²",
+            "setting": "Le même fond, comparé à un dodécaèdre rhombique.",
+            "reads": "Trois des douze faces du dodécaèdre rhombique, moins les triangles qui manquent aux parois latérales.",
+            "why": "Vérifie la formule du fond par un second chemin.",
+            "step": "La source donne la surface du corps entier, 8√2·a². Trois de ses douze losanges font 2√2·a² = 30,6 mm². Les six parois latérales perdent chacune un triangle, ensemble s·a = 10,2 mm². Il reste 20,4 mm²."
+          }
+        }
+      },
+      "symbols": {
+        "honeycomb_A": "aire d’une alvéole",
+        "honeycomb_L": "paroi pour 100 alvéoles",
+        "honeycomb_theta": "angle au coin",
+        "honeycomb_honey": "miel que les carrés coûtent de plus, par kilogramme de cire en hexagones",
+        "honeycomb_alpha": "angle obtus des losanges",
+        "honeycomb_B": "surface de cire que coûte le fond, pour deux alvéoles ensemble",
+        "honeycomb_a": "arête du losange, 3s/√8",
+        "honeycomb_s": "côté de l’hexagone"
+      }
+    }
+  }
+}

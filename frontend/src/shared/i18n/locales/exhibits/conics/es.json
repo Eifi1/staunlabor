@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "conics": {
+      "at": {
+        "laser": "Un láser envía su rayo una y otra vez en círculo mediante un espejo giratorio: el rayo recorre la superficie de un cono, aquí a 30° de su eje. Gira tan deprisa que el ojo ve en la pantalla una línea entera.",
+        "screen": "La pantalla gira sobre un eje vertical que cruza el cono de luz a 1 m del láser. Atravesada al rayo muestra un círculo; algo girada, una elipse.",
+        "cut": "Gírela más, hasta que la pantalla quede tan plana respecto al eje como el propio rayo: entonces la línea ya no se cierra. Lo que muestra la pantalla es siempre un corte del cono de luz: una sección cónica."
+      },
+      "view_screen": "La pantalla de frente, con la traza del rayo",
+      "view_plan": "El láser, su cono de luz y la pantalla vistos desde arriba, con las esferas de Dandelin",
+      "view_trick": "Excentricidad frente al ángulo de la pantalla",
+      "plan": {
+        "laser": "Láser",
+        "screen": "Pantalla"
+      },
+      "play": {
+        "title": "Girar la pantalla",
+        "hint": "El rayo gira; la línea en la pantalla es su traza. Gire la pantalla con el primer control, desplácela con el tercero o detenga el rayo con el último.",
+        "across": "Atravesada",
+        "parallel": "Paralela al rayo",
+        "show": "Desde la mancha",
+        "shows": {
+          "foci": "A los focos",
+          "directrix": "A la directriz"
+        },
+        "tilt": "Ángulo de la pantalla con el eje",
+        "tilt_hint": "A 90° la pantalla está atravesada al rayo. La marca es el ángulo del propio rayo.",
+        "half_angle": "Ángulo del rayo con el eje",
+        "half_angle_hint": "La mitad del ángulo de apertura del cono de luz.",
+        "distance": "Distancia de la pantalla",
+        "distance_hint": "Desde el láser, a lo largo del eje, hasta el eje de giro de la pantalla.",
+        "turn": "Giro del rayo",
+        "turn_hint": "0° apunta al extremo lejano de la pantalla. Moverlo detiene el rayo.",
+        "caption": "La pantalla de frente: la traza, los focos (puntos), las directrices (discontinuas) y el eje de giro (punteado). Desde arriba: el láser, su cono, la pantalla y las esferas de Dandelin, que tocan el cono en un anillo (discontinuo) y la pantalla en un foco.",
+        "eccentricity": "Excentricidad ε",
+        "semi_latus": "Semilado recto p",
+        "semi_major": "Semieje mayor a",
+        "semi_minor": "Semieje menor b",
+        "share": "Vuelta sobre el plano",
+        "kinds": {
+          "circle": "Círculo",
+          "ellipse": "Elipse",
+          "parabola": "Parábola",
+          "hyperbola": "Hipérbola"
+        },
+        "status": {
+          "circle": "Un círculo: la pantalla está atravesada al eje, ε = 0. Radio {{r}} m.",
+          "ellipse": "Una elipse: la pantalla está más empinada respecto al eje ({{beta}}°) que el rayo ({{alpha}}°), ε = {{e}}.",
+          "parabola": "Una parábola: la pantalla está tan plana respecto al eje como el rayo, {{alpha}}°, ε = 1. Un rayo corre paralelo a la pantalla y nunca la alcanza.",
+          "hyperbola": "Una rama de hipérbola: la pantalla está más plana respecto al eje ({{beta}}°) que el rayo ({{alpha}}°), ε = {{e}}. El rayo alcanza el plano de la pantalla solo durante el {{share}} % de su vuelta."
+        },
+        "spot": {
+          "sum": "En la mancha: |PF₁| = {{d1}} m, |PF₂| = {{d2}} m, juntas {{focal}} m.",
+          "difference": "En la mancha: |PF₁| = {{d1}} m, |PF₂| = {{d2}} m, diferencia {{focal}} m.",
+          "one": "En la mancha: |PF| = {{d1}} m; una parábola tiene un solo foco.",
+          "directrix": "En la mancha: |PF₁| = {{d1}} m, a la directriz {{dl}} m, razón {{ratio}}.",
+          "circle": "En la mancha: |PF| = {{d1}} m, el radio; la directriz de un círculo está infinitamente lejos.",
+          "away": "El rayo apunta ahora en dirección contraria a la pantalla.",
+          "off": "La mancha cae ahora fuera de la pantalla."
+        }
+      },
+      "trick": {
+        "caption": "La excentricidad ε = cos β/cos α frente al ángulo β de la pantalla, para el rayo a {{alpha}}°. Por debajo de 1 una elipse, en 1 la parábola, por encima de 1 una hipérbola; el punto es su pantalla.",
+        "axis_e": "ε",
+        "axis_beta": "ángulo de la pantalla β"
+      },
+      "model": {
+        "intro": "El láser está en el vértice del cono. Su rayo forma el ángulo α con el eje y está girado φ alrededor de él, φ = 0 hacia el extremo lejano de la pantalla. La pantalla gira sobre un eje que cruza el eje del cono a la distancia D del láser y forma con él el ángulo β; sobre la pantalla, u va desde ese eje de giro alejándose del láser, v hacia arriba.",
+        "beam": "Dónde alcanza el rayo el plano de la pantalla: la luz va en línea recta y solo hacia delante, así que solo donde s, el camino a lo largo del rayo, sale positivo.",
+        "quarter": "Tras un cuarto de vuelta el rayo apunta hacia arriba y alcanza siempre la pantalla justo encima de su eje de giro, a D·tan α de altura: 0,577 m con 30° y 1 m.",
+        "vertex_intro": "La Wikipedia en alemán deduce la curva directamente del cono. Con s_z = D·sin β, la distancia del láser al plano de la pantalla, y x′ contado a lo largo de u desde el vértice más cercano al láser:",
+        "vertex": "La ecuación del vértice: su excentricidad ε decide la forma, 0 un círculo, por debajo de 1 una elipse, 1 una parábola, por encima de 1 una hipérbola.",
+        "vertices": "Los vértices: donde cae el rayo más cercano al láser (φ = 180°) y donde cae el más lejano (φ = 0), contados desde el eje de giro. En una hipérbola el segundo está en la otra mitad del cono, detrás del láser; una parábola no lo tiene.",
+        "kinds": "Así pues, un círculo con β = 90°, una elipse con β > α, una parábola con β = α y una hipérbola con β < α. Al comienzo de la página, con α = 30°, β = 60° y D = 1 m: ε = 0,577 y p = 0,50 m; la elipse empieza 0,50 m antes del eje de giro y termina 1,00 m detrás, sus semiejes miden 0,75 m y 0,61 m.",
+        "dandelin_intro": "Las esferas de Dandelin están dentro del cono; cada una lo toca alrededor en un círculo y toca la pantalla en un punto. Sus centros están en el eje:",
+        "dandelin": "Dónde están las esferas, qué tamaño tienen, dónde tocan la pantalla y dónde corta la pantalla el plano de su círculo de contacto.",
+        "spheres": "Al comienzo de la página las esferas tienen radios de 0,32 m y 1,18 m; tocan la pantalla 0,18 m antes y 0,68 m detrás del eje de giro. Una parábola tiene solo una; en una hipérbola la segunda está en la otra mitad del cono doble, detrás del láser.",
+        "focal": "Dos segmentos desde un punto que tocan la misma esfera son igual de largos. Por eso |PF₁| mide lo mismo que el trozo de la generatriz por P hasta el primer círculo de contacto, y |PF₂| lo mismo que el trozo hasta el segundo: sumados (elipse) o restados (hipérbola), siempre la distancia entre los dos círculos, 2a. Y |PF₁| es ε veces la distancia a la directriz.",
+        "focal_numbers": "Al comienzo de la página: 1,5 m juntas, esté donde esté la mancha; a 20° (hipérbola) la diferencia es de 2,227 m."
+      },
+      "computed": {
+        "system": "La página no necesita ningún bucle temporal: para cada giro φ del rayo calcula la mancha en forma cerrada, y también las esferas, los focos y las directrices, en su navegador con los mismos pasos de cálculo que el núcleo de la página. El rayo gira despacio para que el ojo pueda seguir la mancha.",
+        "eigen_intro": "Qué curva resulta lo muestran también los valores propios. En los ejes de la pantalla la parte cuadrática de la ecuación no tiene término mixto:",
+        "eigen": "La matriz de la forma cuadrática tiene los valores propios λ₁ a lo largo de u y λ₂ a lo largo de v. Con el mismo signo la curva se cierra; si uno es cero sale una parábola; con signos distintos, una hipérbola. Decide su producto, el determinante.",
+        "eigen_numbers": "Al comienzo: λ₁ = 0,5 y λ₂ = 0,75, así que una elipse, y ε² = 1 − λ₁/λ₂ = 1/3.",
+        "share": "Qué parte de su vuelta alcanza el rayo el plano de la pantalla: en una hipérbola pasa de largo mientras tan α·cos φ ≥ tan β.",
+        "left_out": "Se omite: la anchura del rayo y el tamaño de la mancha; cómo gira el rayo el módulo y a qué velocidad (la página supone un espejo giratorio); la luz dispersada por el camino; una pantalla que pase por el propio láser, donde la curva degenera en un punto, una recta o un par de rectas. La pantalla mide 2,4 m de lado; lo que la sobrepasa no la alcanza."
+      },
+      "sweet": {
+        "trick": "La pantalla muestra una parábola cuando está paralela a un rayo: ese único rayo nunca la alcanza, y la línea se abre hasta el infinito. Ocurre cuando el ángulo de la pantalla con el eje es igual al del rayo, β = α, aquí 30°.",
+        "numbers": "Más empinada, cada rayo corre hacia la pantalla y la línea se cierra en una elipse: a 60° con ε = 0,577 y 1,5 m de largo. Más plana, dos rayos corren paralelos a la pantalla y todo un arco de la vuelta la pierde: a 20° el rayo alcanza el plano de la pantalla solo durante el 71,7 % de su vuelta y pasa de largo hasta 50,9° a cada lado del extremo lejano. La otra rama de la hipérbola estaría en el segundo cono, detrás del láser, adonde no llega luz."
+      },
+      "symbols": {
+        "s": "camino a lo largo del rayo hasta el plano de la pantalla",
+        "D": "desde el láser, a lo largo del eje, hasta el eje de giro de la pantalla",
+        "alpha": "ángulo del rayo con el eje del cono",
+        "beta": "ángulo de la pantalla con el eje",
+        "phi": "giro del rayo alrededor del eje, 0 hacia el extremo lejano de la pantalla",
+        "u": "a lo ancho de la pantalla desde el eje de giro, alejándose del láser",
+        "v": "pantalla arriba",
+        "x": "a lo largo de u desde el vértice más cercano al láser",
+        "y": "pantalla arriba (v)",
+        "eps": "excentricidad",
+        "p": "semilado recto: la mitad de la anchura de la curva por el foco",
+        "sz": "distancia del láser al plano de la pantalla",
+        "u1": "vértice más cercano al láser, desde el eje de giro",
+        "u2": "el otro vértice, desde el eje de giro",
+        "z": "centro de una esfera sobre el eje, desde el láser (detrás: negativo)",
+        "r": "radio de una esfera",
+        "uF": "donde la esfera toca la pantalla: un foco",
+        "ul": "la directriz: donde el plano del círculo de contacto corta la pantalla",
+        "P": "un punto de la curva: la mancha",
+        "F": "los focos",
+        "l": "la directriz de la primera esfera",
+        "a": "semieje mayor",
+        "lambda": "valores propios de la parte cuadrática a lo largo de u y v",
+        "xy": "coordenadas sobre la pantalla, desde el vértice",
+        "q": "parte de la vuelta en que el rayo alcanza el plano de la pantalla"
+      }
+    },
+    "checks": {
+      "cases": {
+        "conics": {
+          "circle": {
+            "title": "Atravesada: un círculo de 0,57735 m",
+            "setting": "La pantalla atravesada al eje (90°), el rayo a 30° de él, el eje de giro a 1 m del láser; el rayo detenido en 120°.",
+            "reads": "Con un ángulo de corte β = 90° la elipse es un círculo. En la ecuación del vértice p = s_z·tan α, con s_z la distancia del vértice del cono al plano; en el círculo el radio es p. Donde una esfera de Dandelin toca el plano hay un foco.",
+            "why": "Comprueba la distancia de la mancha al foco cuando la pantalla está atravesada. A mano: s_z = 1 m · sin 90° = 1 m, p = tan 30° = 0,57735 m. Un foco fuera del centro se notaría enseguida."
+          },
+          "eccentricity": {
+            "title": "Elipse: |PF|/|Pl| = cos 60°/cos 30° = 0,57735",
+            "setting": "El comienzo de la página: la pantalla a 60°, el rayo a 30°, el eje de giro a 1 m; el rayo detenido tras un cuarto de vuelta, la mancha justo encima del eje de giro.",
+            "reads": "Una cónica es el conjunto de puntos cuya distancia a un foco es e veces su distancia a una directriz, e la excentricidad. Si la superficie del cono forma el ángulo β con su eje y el plano de corte el ángulo α, e = cos α/cos β (la Wikipedia en alemán los nombra al revés, como la página). Las directrices son las intersecciones de los planos de los círculos de contacto con el plano de la cónica.",
+            "why": "Comprueba el foco y la directriz que la página toma de la primera esfera de Dandelin frente a la excentricidad de la fuente. A mano: cos 60°/cos 30° = 0,5/0,86603 = 0,57735."
+          },
+          "focal_sum": {
+            "title": "Elipse: |PF₁| + |PF₂| = 2a = 1,5 m",
+            "setting": "El comienzo de la página, el rayo detenido en 120°.",
+            "reads": "Para un punto P de la elipse, PF1 = PP1 y PF2 = PP2 a lo largo de la generatriz por P, así que PF1 + PF2 = P1P2, la distancia entre los dos círculos, para todo P. Esa constante es 2a, a el semieje mayor, los vértices a a del centro. La Wikipedia en alemán da los vértices principales como x₁,₂ = s_z(cos β sin β ± cos α sin α)/(cos²α − cos²β).",
+            "why": "Comprueba los focos y la mancha de la página frente al eje mayor según los vértices de la fuente. A mano: s_z = sin 60° = 0,86603 m; 2a = x₁ − x₂ = 2 · 0,86603 · 0,86603 · 0,5/(0,75 − 0,25) = 1,5 m."
+          },
+          "parabola_vertex": {
+            "title": "Parábola: el vértice 0,57735 m antes del eje de giro",
+            "setting": "La pantalla paralela al rayo, ambos a 30° del eje; el eje de giro a 1 m del láser.",
+            "reads": "Con β = α el corte es una parábola, y la ecuación de su vértice es lineal, x_S = s_z/tan 2α. La fuente cuenta x desde el pie de la perpendicular trazada desde el vértice del cono al plano, hacia donde el eje corta el plano.",
+            "why": "Comprueba dónde cae el rayo más cercano al láser. A mano: s_z = sin 30° = 0,5 m, x_S = 0,5/tan 60° = 0,28868 m; el eje corta el plano D·cos β = 0,86603 m más allá, así que el vértice está a 0,28868 − 0,86603 = −0,57735 m del eje de giro."
+          },
+          "parabola_focus": {
+            "title": "Parábola: el foco p/2 = 0,14434 m detrás del vértice",
+            "setting": "La pantalla paralela al rayo a 30°, como en el caso anterior.",
+            "reads": "Desde el vértice, el foco de una parábola está en p/2, con p = s_z·tan α. Donde la esfera de Dandelin toca el plano está el foco.",
+            "why": "Comprueba la única esfera de la página frente al foco de la fuente. A mano: p = 0,5 · tan 30° = 0,28868 m, p/2 = 0,14434 m."
+          },
+          "hyperbola": {
+            "title": "Hipérbola: ||PF₁| − |PF₂|| = 2a = 2,22668 m",
+            "setting": "La pantalla a 20° del eje, más plana que el rayo a 30°; el eje de giro a 1 m; el rayo detenido en 120°.",
+            "reads": "En una hipérbola las esferas de Dandelin están a ambos lados del vértice del cono doble, y |PF₁ − PF₂| = |PP₁ − PP₂| = P₁P₂ es constante. Esa constante es 2a, los vértices a a del centro; la Wikipedia en alemán los da como x₁,₂ = s_z(cos β sin β ± cos α sin α)/(cos²α − cos²β).",
+            "why": "Comprueba la segunda esfera de la página, detrás del láser en la otra mitad del cono, y la mancha. A mano: s_z = sin 20° = 0,34202 m; 2a = 2 · 0,34202 · 0,86603 · 0,5/|0,75 − 0,88302| = 2,22668 m."
+          }
+        }
+      },
+      "symbols": {
+        "conics_r": "radio del círculo",
+        "conics_p": "semilado recto",
+        "conics_sz": "distancia del láser al plano de la pantalla",
+        "conics_D": "desde el láser hasta el eje de giro de la pantalla",
+        "conics_alpha": "ángulo del rayo con el eje",
+        "conics_beta": "ángulo de la pantalla con el eje",
+        "conics_eps": "excentricidad",
+        "conics_PF": "de la mancha a un foco",
+        "conics_Pl": "de la mancha a la directriz",
+        "conics_a": "semieje mayor",
+        "conics_x12": "los vértices principales, desde el pie de la perpendicular",
+        "conics_xS": "vértice de la parábola, desde el pie de la perpendicular",
+        "conics_uS": "vértice de la parábola, desde el eje de giro",
+        "conics_uF": "el foco, desde el eje de giro"
+      }
+    }
+  }
+}

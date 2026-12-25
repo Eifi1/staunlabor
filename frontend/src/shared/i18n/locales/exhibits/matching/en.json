@@ -1,0 +1,152 @@
+{
+  "experiments": {
+    "matching": {
+      "at": {
+        "table": "A table full of wish lists. Apprentices are looking for a place, and each firm has exactly one. Everybody has ranked the other side, from first wish to last. Hand out the places so that nowhere two would rather have each other than what they got.",
+        "page": "Here you hand out the places yourself, or the page lets them ask. In each round, everybody without a place asks the next firm on their list. The firm keeps the best name but only says “maybe”. It turns all the others down. This goes on until nobody is turned down any more.",
+        "history": "David Gale and Lloyd Shapley described the method in 1962, for college places and marriages. In 1984 Alvin Roth showed that hospitals in the USA had been filling their posts for new doctors in practically the same way since the 1950s. Shapley and Roth received the Nobel Prize in economics in 2012."
+      },
+      "view_people": "Apprentices above, firms below, each with a list of wishes",
+      "view_placings": "Dots for all arrangements: how well the apprentices and how well the firms come off",
+      "view_crowd": "Bars: on which place of their own list those who ask and those who are asked find their partner, for five to a hundred on each side",
+      "person": {
+        "apprentices_free": "{{name}}, looking for a place, no firm yet. Wishes: {{list}}",
+        "apprentices_placed": "{{name}}, has the place at firm {{other}}. Wishes: {{list}}",
+        "firms_free": "Firm {{name}}, place still free. Wishes: {{list}}",
+        "firms_placed": "Firm {{name}}, place given to {{other}}. Wishes: {{list}}"
+      },
+      "axis_apprentices": "Apprentices: place on the list, on average",
+      "axis_firms": "Firms: place, on average",
+      "play": {
+        "title": "The places",
+        "hint": "Tap someone, then someone on the other side: the two get each other. “Let them ask” goes on round by round.",
+        "run": "Let them ask",
+        "clear": "Free all places",
+        "redraw": "New wishes",
+        "round": "One round",
+        "ask": "Who asks",
+        "sides": {
+          "apprentices": "Apprentices",
+          "firms": "Firms"
+        },
+        "people_caption": "Everybody’s best wish stands on top. Thick line: the two have each other. Dashed: a question. Red dots: two who would rather have each other. Crossed out: turned down.",
+        "placings_caption": "Each dot stands for one arrangement or for several equally good ones, the large dots for stable ones. Further left is better for the apprentices, further down better for the firms. The ring marks the arrangement in the picture, in red if two would rather have each other.",
+        "choose": "Would you like to change a list? Tap the person or the firm in the picture.",
+        "chosen_apprentices": "{{name}} is chosen. Tap a firm in the picture to give the place, or one here to move it to the top of the list.",
+        "chosen_firms": "Firm {{name}} is chosen. Tap a person in the picture to give them the place, or one here to move them to the top of the list.",
+        "first_apprentices": "Put {{name}} first",
+        "first_firms": "Put firm {{name}} first",
+        "size": "Apprentices, and as many firms",
+        "place_apprentices": "Apprentices: place on the list",
+        "place_firms": "Firms: place on the list",
+        "place_note": "average, 1 = first wish",
+        "rounds": "Rounds",
+        "asked": "Questions asked",
+        "placed": "Places given",
+        "placed_note": "of {{n}}",
+        "rather": "Would rather have each other",
+        "rather_note": "pairs among those with a place",
+        "count": "For {{n}} apprentices and {{n}} firms there are {{all}} ways to place everybody. Stable ones among them: {{stable}}.",
+        "status": {
+          "start": "Nobody has a place yet.",
+          "rather": "{{apprentice}} and firm {{firm}} would rather have each other.",
+          "rathers": "Pairs who would rather have each other: {{pairs}}.",
+          "going": "So far no two would rather have each other. Still without a place: {{missing}}.",
+          "solved": "Done! Everybody is placed, and no two would rather have each other.",
+          "asking": "Round {{round}}. Asking now: {{who}}.",
+          "answered": "Round {{round}}, the answers are in. Have to ask again: {{who}}.",
+          "done": "Finished. Rounds: {{rounds}}, questions: {{asked}}. No two would rather have each other."
+        }
+      },
+      "crowd": {
+        "askers": "Those who ask",
+        "asked": "Those who are asked",
+        "axis": "So many on each side"
+      },
+      "sweet": {
+        "no": "Yes, it always works, whatever the lists. Suppose that in the end A would rather have firm 2 than their own. Then A has already asked there, because asking goes from the top of the list down. Firm 2 turned A down because it had someone it liked better. Since then it can only have done better still. So it does not want A back. The no stays right because the yes was only a “maybe”.",
+        "asker": "It is not equally good for everybody. Those who ask get the best they could have in any stable arrangement. Those who are asked get the worst. With a hundred on each side and random lists, those who ask end up with about their fifth wish on average, those who are asked with their twentieth.",
+        "crowd_caption": "Place on one’s own list, averaged over sixty draws with random lists. Lower is better.",
+        "real": "Often there is only one stable arrangement, and then it does not matter who asks. With five on each side and random lists that happens about every other time. In the USA it was long the hospitals that asked. In 1997, after criticism, the method was rebuilt, and since then those looking for a post do the asking. Calculations showed that there was little room for differences there, partly because everybody has interviews at only a few hospitals."
+      },
+      "model": {
+        "intro": "In the model there are as many firms as apprentices, and each firm has one place. Everybody ranks the whole other side, without ties. An arrangement is called stable if no two in it would rather have each other.",
+        "rather": "Two would rather have each other if both hold: f stands higher on a’s list than the firm a has, and a stands higher on f’s list than the person f has. A small number means a good place.",
+        "all": "This many ways there are to place everybody: 120 for five on each side, 720 for six.",
+        "ends": "The asking is sure to stop. Whoever has been asked once has somebody from then on. Once everybody has been asked, everybody has somebody, and it is over.",
+        "asks": "At least one of those asked is asked only in the last round, and only once. The n − 1 others on that side are asked at most once by each. There are never more questions than this.",
+        "rounds": "In the first round all n ask, in every later one at least one does. With four on each side there are thus at most ten rounds, with five at most 17.",
+        "limits": "What matters is that there are two separate sides. If four people from one single group are to share two double rooms, there is sometimes no stable solution at all. It is no longer certain either if couples look for two posts close to each other."
+      },
+      "computed": {
+        "page": "The page runs the rounds exactly as described above. Beside that it tries all arrangements and keeps the stable ones. Two ways to the same end: the asking always finishes at one of them.",
+        "mean": "Whoever ends up with their third wish has asked three times. The average place of those who ask is therefore the number of questions divided by n. With the lists at the start the five apprentices ask eight questions, which gives 1.6.",
+        "bound": "If the lists of those who ask are random, their place, averaged over all possible lists, is at most this. Wilson proved it in 1972. For a hundred on each side the formula gives 5.19; the sixty draws of this page give 4.96.",
+        "left_out": "In reality there are firms with several places, sides of unequal size and lists with gaps. The method copes with these, the page just does not show it. Wages, ties and dishonest lists are missing here as well."
+      },
+      "symbols": {
+        "af": "an apprentice and a firm who do not have each other",
+        "fa": "the firm a has got",
+        "af_has": "the person f has got",
+        "pa": "place of f on a’s list, 1 is the best",
+        "pf": "place of a on f’s list, 1 is the best",
+        "Z": "number of ways to place everybody",
+        "n": "number of apprentices, and likewise of firms",
+        "A": "number of questions until everybody has somebody",
+        "R": "number of rounds",
+        "p": "average place on their own list on which those who ask find their partner",
+        "p_many": "the same place, averaged over all possible lists of those who ask"
+      }
+    },
+    "checks": {
+      "cases": {
+        "matching": {
+          "three": {
+            "title": "Three stable arrangements out of six",
+            "setting": "Three on each side, Gale and Shapley’s first example, the apprentices ask.",
+            "reads": "Of the six possible arrangements three are stable: all apprentices with their first wish, all with their second, all with their third (Gale and Shapley 1962).",
+            "why": "Checks whether the page, trying them all, finds every stable arrangement and no wrong one."
+          },
+          "turned": {
+            "title": "The firms ask, the apprentices lose",
+            "setting": "The same lists, the firms ask.",
+            "reads": "If all firms get their first wish, all apprentices are left with their last, the third (Gale and Shapley 1962).",
+            "why": "Checks that it matters who asks: those who are asked get the worst of the stable arrangements."
+          },
+          "four": {
+            "title": "Nobody gets a first wish",
+            "setting": "Four on each side, Gale and Shapley’s second example, the apprentices ask.",
+            "reads": "In the only stable arrangement the four apprentices get their third, second, second and second wish. That makes nine questions in all (Gale and Shapley 1962).",
+            "why": "Checks lists with only one stable arrangement, which asks something of everybody.",
+            "step": "The source gives the places. The step from there: whoever ends up with the third wish has asked three times, so the sum of the places is the number of questions."
+          },
+          "doctors": {
+            "title": "Three doctors, two rounds",
+            "setting": "Three on each side, the apprentices stand for the doctors.",
+            "reads": "First all three ask the same hospital, which keeps only one. In the second round the other two ask once more each: 3 + 2 = 5 (Royal Swedish Academy of Sciences 2012).",
+            "why": "Checks a round in which everybody wants the same."
+          },
+          "ten": {
+            "title": "Ten rounds for four",
+            "setting": "Four on each side, Gale and Shapley’s last example, the apprentices ask.",
+            "reads": "More than n² − 2n + 2 rounds are never needed, so 10 for four. For this example the paper gives exactly ten (Gale and Shapley 1962).",
+            "why": "Checks the counting of rounds on a case that reaches the limit."
+          },
+          "slowest": {
+            "title": "21 questions for five",
+            "setting": "Five on each side, the most awkward lists, the apprentices ask.",
+            "reads": "There are never more than n(n − 1) + 1 questions, so 21 for five. These lists need them all (Wayne, slides to Kleinberg and Tardos).",
+            "why": "Checks the counting of questions in the worst case."
+          }
+        }
+      },
+      "symbols": {
+        "matching_S": "number of stable arrangements",
+        "matching_p": "average place on the apprentices’ lists",
+        "matching_A": "number of questions",
+        "matching_R": "number of rounds",
+        "matching_n": "number of apprentices, and likewise of firms"
+      }
+    }
+  }
+}

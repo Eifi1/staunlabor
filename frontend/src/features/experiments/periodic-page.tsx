@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/periodic";
 import { ExhibitFrame } from "./exhibit-frame";
 import { PeriodicComputed, PeriodicModel, PeriodicTrick } from "./periodic-sections";
 import { EnergyChart, seatingOf, SeatsView, TableView } from "./periodic-views";
@@ -48,6 +49,7 @@ export function PeriodicPage() {
   return (
     <ExhibitFrame
       exhibit="periodic"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.periodic.at.seats")}</p>

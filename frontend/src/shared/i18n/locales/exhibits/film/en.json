@@ -1,0 +1,122 @@
+{
+  "experiments": {
+    "film": {
+      "at": {
+        "rings": "Two wire rings are dipped together into soap solution and slowly drawn apart. A soap film stretches between them, drawn in at the middle like a waist.",
+        "waist": "The further apart the rings, the narrower the waist. At about two thirds of a ring’s diameter the film suddenly gives way: a flat disc is left in each ring."
+      },
+      "view": "Two rings from the side with the soap film between them; the right ring can be dragged or moved with the arrow keys",
+      "play": {
+        "title": "Draw them apart",
+        "hint": "Drag the right ring right or left, or pick it with the Tab key and move it with the arrow keys, a centimetre at a time with Shift. Dashed across the film: its waist.",
+        "dip": "Dip again",
+        "ring": "Right ring",
+        "distance": "Distance between the rings",
+        "distance_hint": "From one ring’s centre to the other’s.",
+        "radius": "Radius of the rings",
+        "radius_hint": "Both rings are the same size.",
+        "thin": "Show the thin shape",
+        "thin_hint": "Every distance also fits a second, thinner film. It is unstable: the soap film never takes it.",
+        "caption": "From the side, to scale: rings {{diameter}} cm across. “Dip again” sets the rings close together again.",
+        "least": "The film has the least area there can be: {{area}} cm²; two flat discs would have {{discs}} cm².",
+        "held": "Two flat discs would now have less area, {{discs}} cm² instead of {{area}} cm². The film stays all the same – for now.",
+        "torn": "Torn: a flat disc is left in each ring. Pushed together they stay discs; dip the rings again."
+      },
+      "figures": {
+        "neck": "Waist (radius)",
+        "area": "Area of the film",
+        "discs": "Two discs",
+        "tear": "Tears at"
+      },
+      "model": {
+        "intro": "A soap film pulls itself to the least area its edge allows: its energy is the surface tension times its area. Between two equal rings on one axis that is a catenoid, a catenary turned about the axis – the same curve as the hanging chain’s at the arch.",
+        "catenoid": "The film’s radius at a distance z from its waist; c is the waist’s radius.",
+        "rings": "The film must reach both rings: that fixes the waist c – if there is one.",
+        "ratio": "With t = h/(2c) an equation for t alone is left. Its right-hand side first rises and then falls again.",
+        "peak": "It is highest where t·tanh t = 1, at t ≈ 1.1997: there h/R ≈ 1.3255. Below that two films fit between the rings, a wide one and a thin one; above it, none.",
+        "area": "The film’s area, and that of the two discs a torn film leaves behind.",
+        "two": "The wide film is stable, the thin one is not: nudged, it falls back to the wide one or tears. At the tearing distance the two meet; the waist has then shrunk to 55 % of the rings’ radius."
+      },
+      "symbols": {
+        "r": "radius of the film",
+        "z": "distance from the waist, along the axis",
+        "c": "radius of the waist",
+        "R": "radius of the rings",
+        "h": "distance between the rings",
+        "t": "half the rings’ distance, in radii of the waist",
+        "hmax": "the largest distance at which a film with a waist reaches the rings",
+        "A": "area of the film",
+        "discs": "area of the two discs"
+      },
+      "sweet": {
+        "least": "The trick: the film always pulls itself to the least area it can reach. From 1.055 ring radii on, from 5.28 cm with rings of 5 cm, two flat discs would have less area. But to get there the film would first have to grow: so it stays.",
+        "tear": "From 1.3255 ring radii on, from 6.63 cm with rings of 5 cm, no film with a waist reaches both rings any more. The waist pinches shut, and the film snaps into the two discs. Just before, it has a fifth more area than the two.",
+        "equal_tile": "Discs smaller from h/R",
+        "tear_tile": "Tears from h/R",
+        "t_tile": "t with t·tanh t = 1",
+        "seen": "So it is with real soap films: Ito and Sato (2010) filmed how the jump to the discs fails to come where they would have less area. The film holds until just short of the tearing distance and then pinches shut in an instant."
+      },
+      "chart": {
+        "hint": "The film’s area against the two discs’, by the distance between the rings: the wide, stable film, the thin, unstable one, and the discs. Where the two films meet, the curves end: there the film tears.",
+        "wide": "wide film (stable)",
+        "thin": "thin film (unstable)",
+        "discs": "two discs",
+        "area": "area / two discs",
+        "distance": "distance / ring radius"
+      },
+      "computed": {
+        "system": "For each distance the page finds t by halving an interval again and again, once left and once right of the peak at t·tanh t = 1, and from it the waist and the area. Nothing here runs in time: the hand sets the distance. It is computed in your browser, with the same formulas as the site’s engine.",
+        "left_out": "Left out: gravity, which sags a real film a little; the film’s thickness, its draining, and its bursting before its time; the rings’ wire, here a line; and how the waist pinches shut once it has nothing to hold on to."
+      }
+    },
+    "checks": {
+      "cases": {
+        "film": {
+          "tear": {
+            "title": "The tearing distance",
+            "setting": "Rings of 5 cm radius, 6.5 cm apart: draw the right ring further.",
+            "reads": "The largest distance at which y₀ = a·cosh(x₀/a) still has a solution lies at u = coth u; there h/R = 2x₀/y₀ = 2·csch u.",
+            "why": "Checks where the page lets the film tear: at 1.32549 radii, at 6.6274 cm with rings of 5 cm – halved on the page’s own answer, not read off its constant."
+          },
+          "critical_area": {
+            "title": "The area just before it tears",
+            "setting": "Rings of 5 cm radius, 6.6 cm apart, close to the tearing distance.",
+            "reads": "At the tearing distance the waist lies at a = R/cosh u; Ito and Sato’s area formula gives the area there, against the two discs’ 2πR².",
+            "why": "Checks the area the page gives the film where it matters most: 1.19968 times the two discs, the number u itself."
+          },
+          "flat": {
+            "title": "A radius apart: the wide film",
+            "setting": "Rings of 5 cm radius, 5 cm apart.",
+            "reads": "At x₀ = ½ and y₀ = 1, 1 = a·cosh(1/(2a)) has two solutions. The flat one, a = 0.8483…, has the area A = 5.9917…; with rings of 5 cm every area is 25 cm² times as large.",
+            "why": "Checks the film’s area the page shows: 149.795 cm², worked out on MathWorld’s example."
+          },
+          "deep": {
+            "title": "A radius apart: the thin film",
+            "setting": "Rings of 5 cm radius, 5 cm apart; switch on the thin shape.",
+            "reads": "The deep solution, a = 0.2350…, is the thin film with the larger area, A = 6.8456…: no minimum.",
+            "why": "Checks the page’s dashed thin shape: its waist of 1.1755 cm with rings of 5 cm."
+          },
+          "equal": {
+            "title": "From where two discs would have less area",
+            "setting": "Rings of 5 cm radius, 5.4 cm apart, just past it.",
+            "reads": "The film’s area equal to two discs’: u·√(u² − 1) + cosh⁻¹u − u² = 0 with u = y₀/a; then h/R = 2·cosh⁻¹(u)/u.",
+            "why": "Checks where the page turns from “the least area there can be” to “Two flat discs would now have less area”: at 1.05539 radii, at 5.2770 cm with rings of 5 cm."
+          }
+        }
+      },
+      "symbols": {
+        "film_u_tear": "u = x₀/a at the largest distance",
+        "film_u_equal": "u = y₀/a, the rings’ radius in radii of the waist",
+        "film_x0": "half the distance between the rings",
+        "film_y0": "radius of the rings",
+        "film_R": "radius of the rings",
+        "film_hmax": "the largest distance with a film",
+        "film_h0": "distance at which film and discs have the same area",
+        "film_a": "radius of the waist",
+        "film_A": "area of the film",
+        "film_S": "area of the film",
+        "film_Abar": "the film’s area over the two discs’"
+      }
+    }
+  }
+}

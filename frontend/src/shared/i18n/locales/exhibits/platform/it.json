@@ -1,0 +1,135 @@
+{
+  "experiments": {
+    "platform": {
+      "view": "La piattaforma dall'alto, con il visitatore in piedi sopra",
+      "at": {
+        "stand": "Una piattaforma rotonda gira su un cuscinetto a livello del pavimento, con una barra di appoggio fissata di traverso al centro. Un visitatore ci sale sopra, con entrambe le mani sulla barra, e riceve una spinta. I piedi restano dove sono.",
+        "pull": "Inclinato all'indietro con tutto il corpo, le braccia tese, gira lentamente; stando dritto, sempre più in fretta. Se si sporge di nuovo in fuori, la rotazione rallenta. Nessuno spinge più forte — la velocità viene da dove si trova il corpo."
+      },
+      "play": {
+        "title": "Sulla piattaforma",
+        "hint": "Spinga per avviare la rotazione, poi si sporga in fuori o si raddrizzi. La piattaforma gira tanto più in fretta quanto più Lei sta dritto.",
+        "hint_auto": "Il visitatore si sporge in fuori, si raddrizza, tiene la posizione e si sporge di nuovo, più e più volte — osservi come la velocità lo segue.",
+        "push": "Spingi",
+        "auto": "Automatico: sporgersi e raddrizzarsi",
+        "auto_hint": "Tre secondi inclinato in fuori, due e mezzo dritto, e di nuovo inclinato — con una spinta se la piattaforma è ferma.",
+        "lean": "Inclinazione verso l'esterno",
+        "rate": "Giri",
+        "rate_unit": "al s",
+        "inertia": "Momento d'inerzia",
+        "momentum": "Momento angolare",
+        "energy": "Energia della rotazione",
+        "pull": "Trazione verso l'interno sulla barra",
+        "times": "Più veloce che inclinato in fuori",
+        "reading": "Ogni spinta dà {{push}} kg·m²/s di momento angolare. Tra una spinta e l'altra solo il cuscinetto ne toglie un po' — comunque Lei si inclini, il momento angolare resta.",
+        "lean_hint": "Quanto il tronco si inclina all'indietro, lontano dall'asse, con le mani sulla barra e i piedi dove sono."
+      },
+      "change": {
+        "title": "Modifichi l'exhibit",
+        "hint": "I valori reali dell'exhibit non sono pubblicati; si assumono una piattaforma leggera e un visitatore di 70 kg. Ogni modifica fa ricominciare da capo.",
+        "mass": "Massa del visitatore",
+        "platform_mass": "Massa della piattaforma",
+        "diameter": "Diametro della piattaforma",
+        "friction": "Attrito del cuscinetto",
+        "friction_hint": "Una coppia costante contro la rotazione: toglie momento angolare a ritmo costante finché la piattaforma non si ferma."
+      },
+      "model": {
+        "intro": "A parte il cuscinetto, nulla di esterno al visitatore agisce sulla sua rotazione. Perciò a decidere la velocità è il modo in cui la sua massa è distribuita attorno all'asse.",
+        "momentum": "Il momento angolare: il momento d'inerzia per la velocità angolare. Senza spinte lo cambia solo l'attrito del cuscinetto, lentamente e in modo costante.",
+        "rate": "La velocità angolare è quindi il momento angolare ripartito sul momento d'inerzia: metà inerzia, doppia velocità.",
+        "sum": "Il momento d'inerzia somma ogni pezzo di massa, ciascuno contato con il quadrato della sua distanza dall'asse: la massa lontana dall'asse conta molto, quella vicina all'asse quasi nulla.",
+        "disc": "La piattaforma stessa, un disco.",
+        "arm": "Un braccio, un'asta dalla mano sulla barra fino alla spalla: a corpo dritto giace lungo la barra; a corpo inclinato in fuori, si allontana con la spalla e conta di più.",
+        "lean": "Sporgersi in fuori allontana il tronco dall'asse: la sua parte propria più la sua massa per la distanza al quadrato (il teorema di Huygens-Steiner). Le gambe restano sull'asse."
+      },
+      "symbols": {
+        "momentum": "momento angolare",
+        "inertia": "momento d'inerzia",
+        "omega": "velocità angolare (2π volte i giri al secondo)",
+        "friction": "la coppia d'attrito del cuscinetto",
+        "piece": "un pezzo di massa",
+        "r": "la sua distanza dall'asse",
+        "platform_mass": "la massa della piattaforma",
+        "platform_radius": "il raggio della piattaforma",
+        "arm_mass": "la massa di un braccio",
+        "shoulder": "la distanza laterale di ciascuna mano e spalla dall'asse",
+        "lean": "quanto il tronco si sporge in fuori",
+        "own": "il momento d'inerzia proprio della parte",
+        "energy": "l'energia della rotazione",
+        "pull": "la trazione verso l'interno che le mani danno attraverso la barra per tenere il corpo inclinato sul suo cerchio; reggerlo contro il suo peso si aggiunge",
+        "trunk_mass": "la massa del tronco, testa compresa"
+      },
+      "sweet": {
+        "faster": "Dritto, il visitatore gira {{ratio}} volte più veloce che inclinato in fuori — con lo stesso momento angolare.",
+        "energy": "L'energia della rotazione, a parità di momento angolare: meno inerzia, più energia. Raccogliersi rende la rotazione più ricca di energia, non solo più veloce.",
+        "pull": "Quell'energia deve venire da qualche parte: dalle braccia. Inclinato in fuori, il corpo ha bisogno di questa trazione verso l'interno per restare sul suo cerchio, e le mani la danno attraverso la barra — cresce con il quadrato della velocità angolare, e il visitatore la sente come se la barra gli tirasse le mani. In più le braccia reggono il corpo inclinato contro il suo stesso peso; questa parte non cresce con la rotazione.",
+        "paid": "Raddrizzandosi dalla posizione inclinata in fuori, le braccia compiono {{work}} J di lavoro contro quella trazione, e l'energia della rotazione cresce esattamente di tanto, da {{from}} J a {{to}} J. Il motore di calcolo lo verifica sommando la trazione lungo il percorso verso l'interno.",
+        "replay": "Ecco la modalità automatica su sedici secondi, dopo una spinta di {{push}} kg·m²/s: la velocità balza ogni volta che il visitatore si raddrizza e cala quando si sporge in fuori, mentre il momento angolare diminuisce soltanto, lentamente e in modo uniforme, per il cuscinetto."
+      },
+      "chart": {
+        "rate": "Giri",
+        "lean": "Inclinazione verso l'esterno",
+        "time": "Tempo"
+      },
+      "figures": {
+        "work": "Lavoro per raddrizzarsi",
+        "stops": "Si ferma dopo",
+        "leaning": "Inclinato in fuori",
+        "upright": "Dritto",
+        "pull_leaning": "Trazione, inclinato in fuori"
+      },
+      "computed": {
+        "system": "Qui c'è una sola equazione differenziale, e ha una soluzione esatta: il momento angolare cala in linea retta fino a raggiungere lo zero — il cuscinetto non fa mai girare la piattaforma all'indietro. Perciò non serve procedere passo per passo: la velocità angolare è L/I in ogni istante, semplice algebra. È l'equazione del primo ordine più semplice che esista.",
+        "l0": "il momento angolare subito dopo l'ultima spinta",
+        "t": "il tempo trascorso da allora"
+      }
+    },
+    "checks": {
+      "cases": {
+        "platform": {
+          "leaning_inertia": {
+            "title": "Il momento d'inerzia, pezzo per pezzo",
+            "setting": "Il visitatore della pagina, 70 kg, inclinato in fuori di 30 cm, le mani sulla barra; la piattaforma 15 kg, 60 cm.",
+            "reads": "Ogni pezzo secondo la sua forma: la piattaforma ½MR², le gambe sull'asse, il tronco spostato di d in fuori, ogni braccio un'asta dalla barra alla spalla, d²/12 attorno al suo centro e spostata fin lì.",
+            "why": "Verifica il momento d'inerzia che mostra la pagina: 5,34 kg·m² inclinato in fuori. Qui le braccia sono calcolate con il teorema di Huygens-Steiner, non come s² + d²/3 come nel motore di calcolo.",
+            "step": "La prima fonte dà il teorema di Huygens-Steiner e l'asta attorno al suo centro, mL²/12, la seconda il disco e il fatto che i pezzi si sommano nel tutto."
+          },
+          "faster_upright": {
+            "title": "Dritto gira più veloce",
+            "setting": "Senza attrito nel cuscinetto: una spinta, inclinato in fuori, dopo 2 s raddrizzato in 1,5 s.",
+            "reads": "Senza coppia esterna il momento angolare I·ω resta lo stesso: la velocità di rotazione sale nella stessa misura in cui scende il momento d'inerzia.",
+            "why": "Verifica l'andamento della pagina rispetto alla conservazione del momento angolare: 3,21 volte più veloce, con il momento d'inerzia sceso da 5,34 a 1,67 kg·m²."
+          },
+          "pull": {
+            "title": "Ciò che reggono le mani sulla barra",
+            "setting": "Inclinato in fuori, mezzo giro al secondo.",
+            "reads": "Ciò che percorre un cerchio ha bisogno della forza m·r·ω² verso il centro; per tronco e braccia, nella posizione dei loro baricentri: il tronco d in fuori, ogni braccio d/2.",
+            "why": "Verifica la trazione sulla barra che la pagina indica per mezzo giro al secondo: 124,4 N.",
+            "step": "La fonte dà la forza per una massa su un cerchio. Sommando su un corpo conta la distanza del suo baricentro; un braccio va dalla barra alla spalla, quindi il suo baricentro sta d/2 in fuori."
+          },
+          "bearing_stops": {
+            "title": "Il cuscinetto la frena",
+            "setting": "Una spinta, 17 kg·m²/s, inclinato in fuori, con 0,2 N·m di attrito nel cuscinetto.",
+            "reads": "Una coppia costante toglie al momento angolare la stessa quantità ogni secondo: si esaurisce dopo L/τ.",
+            "why": "Verifica il cuscinetto della pagina: dopo 85 s la piattaforma si ferma."
+          }
+        }
+      },
+      "symbols": {
+        "spin_M": "la massa della piattaforma",
+        "spin_R": "il raggio della piattaforma",
+        "spin_ml": "la massa delle gambe",
+        "spin_kl": "il raggio d'inerzia delle gambe",
+        "spin_mt": "la massa di tronco e testa",
+        "spin_kt": "il raggio d'inerzia del tronco",
+        "spin_d": "quanto il tronco si sporge in fuori",
+        "spin_ma": "la massa di un braccio",
+        "spin_s": "la distanza di ciascuna mano dall'asse",
+        "spin_omega": "velocità angolare",
+        "spin_F": "la trazione delle mani sulla barra",
+        "spin_L": "momento angolare",
+        "spin_tau": "l'attrito del cuscinetto, come coppia"
+      }
+    }
+  }
+}

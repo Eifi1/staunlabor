@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "positron": {
+      "at": {
+        "pair": "Ein Positron ist das Gegenteil eines Elektrons: gleich schwer, aber positiv geladen. Treffen sich die beiden, verschwinden sie, und zwei Blitze aus Gammalicht fliegen in fast genau entgegengesetzte Richtungen davon. Die Medizin nutzt das: Eine radioaktive Substanz sendet im Körper Positronen aus, und ein Ring aus Detektoren fängt die Blitze auf. Das Verfahren heisst Positronen-Emissions-Tomografie, kurz PET.",
+        "page": "Hier sehen Sie den Ring von vorn. Lassen Sie Blitzpaare kommen, und machen Sie aus ihren Linien ein Bild. Oder würfeln Sie eine versteckte Quelle, und finden Sie sie."
+      },
+      "view_scene": "Links der Ring aus Detektoren mit den Linien der Blitzpaare, rechts das Bild, das aus ihnen entsteht",
+      "view_cut": "Helligkeit entlang einer waagrechten Linie durch die hellste Stelle des Bildes",
+      "view_trick": "Ein Ring aus 1, 4, 12 und 90 Richtungen: oben mit heller Mitte, unten mit dunkler",
+      "play": {
+        "title": "Die Quelle finden",
+        "hint": "Ein Paar ist schon da. Lassen Sie weitere kommen: zuerst einzeln, dann immer schneller. Der Würfel versteckt eine neue Quelle.",
+        "dice": "Neue Quelle verstecken",
+        "reveal": "Quelle zeigen",
+        "conceal": "Verbergen",
+        "scene": "Quelle",
+        "scenes": {
+          "spot": "Ein Fleck",
+          "three": "Drei Flecken",
+          "ring": "Ein Ring"
+        },
+        "way": "Bild aus",
+        "ways": {
+          "lines": "Linien",
+          "sharp": "Geschärften Linien",
+          "timed": "Linienstücken"
+        },
+        "pairs": "Blitzpaare",
+        "pairs_hint": "Von einem Paar bis 20 000. Ab 10 Paaren sucht die Seite die hellste Stelle im Bild.",
+        "clock": "Fehler der Uhr",
+        "clock_hint": "Zählt nur beim Bild aus Linienstücken. In Billionstelsekunden (ps). Markiert: 179, das schnellste Gerät für Patienten in einer Übersicht von 2026, und 26, ein Aufbau im Labor.",
+        "caption": "Links der Ring, gezeichnet sind die ersten {{n}} Paare. Die Blitze fliegen in Wirklichkeit in gut einer Milliardstelsekunde bis zum Ring. Rechts vergrössert, was der gestrichelte Kreis umschliesst: das Bild aus allen Paaren, je heller, desto mehr. Blau ist, was beim Schärfen unter null gerät.",
+        "energy_tile": "Energie eines Blitzes",
+        "late_tile": "Letztes Paar: Unterschied der Ankunft",
+        "off_tile": "Letztes Paar: Abstand von der Linienmitte",
+        "piece_tile": "Linienstück, das die Uhr lässt",
+        "piece_note": "in diesem Bild nicht genutzt",
+        "inside_tile": "Licht im Bild, das in der Quelle liegt",
+        "hole_tile": "Helligkeit der leeren Mitte gegenüber dem Ring",
+        "miss_tile": "Hellste Stelle bis Quellenmitte",
+        "status": {
+          "none": "Noch kein Blitzpaar: Das Bild ist leer.",
+          "one": "Ein Paar, eine Linie: Irgendwo darauf ist es entstanden. Wo, sagt sie nicht.",
+          "one_timed": "Ein Paar, und die Uhr: Es entstand wohl auf einem Stück der Linie von etwa {{mm}} mm.",
+          "few": "{{n}} Paare: Wo sich das Licht häuft, liegt wohl eine Quelle. Noch kann es Zufall sein.",
+          "found": "{{n}} Paare: Die hellste Stelle liegt {{mm}} mm von der Mitte der nächsten Quelle.",
+          "ring": "{{n}} Paare: Die leere Mitte des Rings ist im Bild {{share}} % so hell wie der Ring selbst."
+        }
+      },
+      "scene": {
+        "ring": "Ring aus Detektoren, 80 cm",
+        "picture": "Bild, Paare: {{n}}"
+      },
+      "chart": {
+        "up": "Helligkeit",
+        "along": "Abstand von der Mitte des Rings in mm",
+        "wait": "Ab 10 Paaren",
+        "caption": "Schnitt durch das Bild, waagrecht durch seine hellste Stelle. Die roten Balken unten sind die Quellen auf dieser Linie, solange sie gezeigt werden."
+      },
+      "sweet": {
+        "trick": "Der Trick: Eine Linie weiss nicht, wo die Quelle liegt, aber viele Linien aus allen Richtungen kreuzen sich dort. Der Computer verschmiert darum jede Linie über das ganze Bild und zählt zusammen. So findet man einen Fleck, doch er bekommt einen breiten Hof. Der zweite Kniff nimmt ihn weg: Vor dem Verschmieren zieht man neben jeder Linie etwas ab. Von allen Seiten zusammen hebt sich der Hof dann auf.",
+        "numbers": "In Zahlen, für den Ring, den diese Seite zuerst zeigt, mit 20 000 Paaren im Modell: Aus einfachen Linien ist seine leere Mitte noch 81 % so hell wie der Ring selbst. Aus geschärften Linien sind es 6 %, und man sieht das Loch."
+      },
+      "trick": {
+        "smeared": "Linien verschmiert",
+        "sharpened": "Zuerst geschärft, dann verschmiert",
+        "caption": "Derselbe Ring aus 1, 4, 12 und 90 Richtungen, ohne jeden Zufall gerechnet. Oben füllt sich die Mitte, unten bleibt sie dunkel. Blau ist, was neben den Linien abgezogen wurde."
+      },
+      "model": {
+        "intro": "Die Seite rechnet in einer Ebene: ein Ring aus Detektoren von 80 cm Durchmesser und darin eine Quelle, die Blitzpaare in zufällige Richtungen schickt. Sehen zwei Detektoren fast gleichzeitig je einen Blitz, gehören die beiden zusammen, und das Paar entstand auf der Linie dazwischen.",
+        "energy": "Aus der Masse der beiden Teilchen wird Licht. Jeder Blitz trägt die Ruheenergie eines Elektrons. Ein einziger Blitz ginge nicht, das verbietet der Impuls: Er war vorher fast null und muss es bleiben. Meist sind es zwei, und sie fliegen auseinander.",
+        "binding": "Dieselbe Formel lässt die Sonne scheinen:",
+        "clock": "Entsteht das Paar nicht in der Mitte seiner Linie, hat der eine Blitz einen kürzeren Weg und kommt früher an. Der Unterschied verrät den Ort auf der Linie, so genau, wie die Uhr ist.",
+        "clock_numbers": "Entsteht das Paar 100 mm neben der Mitte, kommt der eine Blitz 667 Billionstelsekunden früher an. Eine Uhr mit 179 Billionstelsekunden Fehler lässt ein Stück von 27 mm übrig, zu lang für ein scharfes Bild. Mit 26 wären es 4 mm, und das Bild entsteht fast ohne Rechnen.",
+        "shadow": "Ohne eine so gute Uhr zählt man: Wie viele Linien laufen in einer Richtung, und wie weit an der Mitte des Rings vorbei? Das ist der Schatten der Quelle aus dieser Richtung. Hier sind es 90 Richtungen.",
+        "smear": "Verschmiert man jeden Schatten entlang seiner Linien zurück über das Bild und mittelt über alle Richtungen, bleibt um eine kleine Quelle ein Hof, der nur mit eins durch den Abstand abnimmt. Mehr Paare machen ihn glatter, nicht schmaler.",
+        "sharpen": "Darum schärft man jeden Schatten zuerst. Der Filter verstärkt feine Einzelheiten umso mehr, je feiner sie sind, genau so viel, wie das Verschmieren sie schwächt. So kommt heraus, wie viele Paare auf jedem Quadratmillimeter entstanden sind.",
+        "ring_numbers": "Beim einzelnen Fleck, mit dem die Seite beginnt, liegen aus einfachen Linien 5 % des Lichts im Bild dort, wo die Quelle ist, nach 100 Paaren wie nach 20 000. Geschärft sind es nach 20 000 Paaren 51 %. Der Rest ist Rauschen und der leicht verwischte Rand.",
+        "real": "In Wirklichkeit ist es schwieriger. Viele Blitze werden im Körper verschluckt oder abgelenkt, und manche Detektoren paaren zwei Blitze, die nicht zusammengehören. Das Positron fliegt zuerst ein Stück, bei Fluor-18 im Mittel 0.7 mm. Und weil sich das Paar vorher noch etwas bewegt, sind die Richtungen nicht ganz entgegengesetzt: Bei einem Ring von 80 cm verwischt das den Ort um etwa 1.7 mm. Die Bildpunkte dieser Seite sind 4 mm gross. Heutige Geräte verbessern das Bild meist Schritt für Schritt, statt nur zu filtern.",
+        "mri": "Ein anderer Weg zu einem Bild aus dem Innern:"
+      },
+      "computed": {
+        "run": "Der Computer würfelt für jedes Paar: wo in der Quelle es entsteht, in welche Richtung es fliegt und um wie viel sich die Uhr irrt. Dieselbe Quelle gibt immer dieselbe Folge. Dann zählt er die Linien in Streifen von 4 mm und schärft jeden Schatten mit einer Summe:",
+        "filter": "Jeder Streifen behält seinen Wert und zieht allen Streifen in ungeradem Abstand etwas ab, den nächsten am meisten. Danach wird mit einem Viertel der beiden Nachbarn geglättet, damit das Rauschen nicht überhandnimmt.",
+        "picture": "Zuletzt holt sich jeder der 81 × 81 Bildpunkte aus allen 90 Schatten den Wert der Linie, die durch ihn geht, und zählt zusammen. Aus Linienstücken geht es ohne Filter: Jedes Paar wird als Glockenkurve auf seine Linie gelegt, so lang, wie die Uhr ungenau ist.",
+        "bent": "Nicht im Modell: Weil die beiden Richtungen nicht ganz entgegengesetzt sind, geht die Linie zwischen den Detektoren etwas am Ort vorbei, umso mehr, je grösser der Ring ist. Gemessen sind in Wasser etwa 0.5 Grad.",
+        "left_out": "Weggelassen sind auch verschluckte und abgelenkte Blitze, falsche Paare, die Grösse der Detektoren und die dritte Dimension."
+      },
+      "symbols": {
+        "positron": "Positron",
+        "electron": "Elektron",
+        "gamma": "ein Blitz: ein Photon aus Gammalicht",
+        "E": "Energie eines Blitzes",
+        "m": "Masse eines Elektrons",
+        "c": "Lichtgeschwindigkeit",
+        "dt": "Unterschied der Ankunft, oder Fehler der Uhr darin",
+        "x": "Abstand des Paars von der Mitte seiner Linie",
+        "dx": "Länge des Linienstücks, das übrig bleibt",
+        "b": "Helligkeit des verschmierten Bildes",
+        "place": "Ort im Bild",
+        "p": "Schatten aus der Richtung θ: Paare auf jeden Millimeter",
+        "s": "Abstand der Linie von der Mitte des Rings",
+        "theta": "Richtung der Linie",
+        "N": "Zahl der Paare",
+        "r": "Abstand von einer kleinen Quelle",
+        "f": "Paare auf jedem Quadratmillimeter",
+        "h": "Filter, der schärft",
+        "star": "Faltung: gleitende Summe mit den Gewichten des Filters",
+        "hhat": "Verstärkung einer Welle mit k",
+        "k": "Wellen auf jeden Millimeter, feine Einzelheiten haben grosses k",
+        "pj": "Schatten im Streifen j",
+        "qi": "geschärfter Schatten im Streifen i",
+        "hn": "Gewicht des Streifens im Abstand n",
+        "n": "Abstand in Streifen",
+        "tau": "Breite eines Streifens, 4 mm",
+        "delta": "Breite der Unschärfe in der Ringmitte, auf halber Höhe",
+        "D": "Durchmesser des Rings",
+        "alpha": "Abweichung von entgegengesetzt, 0.5 Grad auf halber Höhe"
+      }
+    },
+    "checks": {
+      "cases": {
+        "positron": {
+          "energy": {
+            "title": "Ein Blitz: 511 keV",
+            "setting": "Ein Fleck und ein einziges Blitzpaar.",
+            "reads": "Jeder der beiden Blitze trägt die Ruheenergie eines Elektrons, Masse mal Lichtgeschwindigkeit im Quadrat.",
+            "why": "Prüft Masse, Lichtgeschwindigkeit und Umrechnung an der Zahl des amerikanischen Messinstituts NIST, 510.999 keV."
+          },
+          "bent": {
+            "title": "Nicht ganz entgegengesetzt: 1.7 mm",
+            "setting": "Ein Fleck und ein einziges Blitzpaar.",
+            "reads": "In einem Ring von 800 mm verwischt es den Ort um etwa 1.7 mm, dass die beiden Blitze nicht genau entgegengesetzt fliegen.",
+            "why": "Prüft, ob die Seite das weglassen darf: Es ist weniger als ein Bildpunkt von 4 mm. Aus dem gemessenen Winkel von 0.5 Grad kommt sie auf 1.75 mm."
+          },
+          "direct": {
+            "title": "Eine Uhr auf 26 ps genau: 4 mm",
+            "setting": "Ein Fleck, 20 000 Paare, Bild aus Linienstücken, Fehler der Uhr 26 ps.",
+            "reads": "Ein Aufbau im Labor kam mit 26 ps auf 4 mm und brauchte keine Rekonstruktion aus Linien mehr.",
+            "why": "Prüft die Formel c·Δt/2 an einem wirklichen Gerät. Die Seite kommt auf 3.9 mm; die Quelle rundet."
+          },
+          "spread": {
+            "title": "179 ps: Stücke von 26.8 mm",
+            "setting": "Ein Fleck, 20 000 Paare, Bild aus Linienstücken, Fehler der Uhr 179 ps.",
+            "reads": "Ein Fehler von 179 ps wird auf der Linie zu 179 ps mal Lichtgeschwindigkeit, durch zwei.",
+            "why": "Prüft die gewürfelten Fehler: Gemessen ist, wie weit sie die 20 000 Paare auf ihren Linien streuen."
+          },
+          "hill": {
+            "title": "Doppelt so weit, halb so hell",
+            "setting": "Ein Fleck, 20 000 Paare, Bild aus einfachen Linien.",
+            "reads": "Alle Linien gehen durch die Quelle. Auf einem doppelt so grossen Kreis um sie liegen sie halb so dicht.",
+            "why": "Prüft das Verschmieren, ohne Zufall gerechnet, 64 und 128 mm neben der Quelle. Es ist der Hof, den das Schärfen wegnehmen muss.",
+            "step": "N Linien gehen durch den Fleck. Jede schneidet einen Kreis vom Radius r zweimal, und sein Umfang ist 2πr. Auf jeden Millimeter kommen also N/(πr) Linien: bei 64 mm doppelt so viele wie bei 128 mm."
+          },
+          "ring": {
+            "title": "Geschärft: so viele Paare, wie es sind",
+            "setting": "Ein Ring, 20 000 Paare, Bild aus geschärften Linien.",
+            "reads": "Das geschärfte Bild gibt die Dichte der Paare selbst: eine Million Paare, verteilt auf die Fläche des Rings, sind 103.6 auf jedem Quadratmillimeter.",
+            "why": "Prüft Filter und Verschmieren zusammen, ohne Zufall gerechnet. Der Schritt aus den Quellen: Wer die Schatten so filtert, erhält die Quelle zurück, auch in ihrer Höhe.",
+            "step": "Die Fläche des Rings zwischen 32 und 64 mm ist π · (64² − 32²) = 9651 mm². Eine Million geteilt durch 9651 gibt 103.6."
+          }
+        }
+      },
+      "symbols": {
+        "positron_E": "Energie eines Blitzes",
+        "positron_m": "Masse eines Elektrons",
+        "positron_c": "Lichtgeschwindigkeit",
+        "positron_delta": "Breite der Unschärfe in der Ringmitte, auf halber Höhe",
+        "positron_D": "Durchmesser des Rings",
+        "positron_alpha": "Abweichung von entgegengesetzt, 0.5 Grad auf halber Höhe",
+        "positron_dx": "Länge des Linienstücks, das übrig bleibt",
+        "positron_dt": "Unterschied der Ankunft, oder Fehler der Uhr darin",
+        "positron_b": "Helligkeit des verschmierten Bildes",
+        "positron_N": "Zahl der Paare",
+        "positron_r": "Abstand von einer kleinen Quelle",
+        "positron_f": "Paare auf jedem Quadratmillimeter",
+        "positron_r12": "innerer und äusserer Radius der Ringquelle"
+      }
+    }
+  }
+}

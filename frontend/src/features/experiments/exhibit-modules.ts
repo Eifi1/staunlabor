@@ -297,11 +297,11 @@ import {
   Worm,
   Zap,
 } from "lucide-react";
-import { exhibitModule, type ExhibitModule } from "./exhibit-module";
+import { exhibitModule, exhibitModules } from "./exhibit-module";
 import { LATEST_MODULES } from "./exhibit-modules-latest";
-import type { Exhibit } from "./exhibits";
+import { TWENTIETH_MODULES } from "./exhibit-modules-twentieth";
 
-export const EXHIBIT_MODULES: Record<Exhibit, ExhibitModule> = {
+export const EXHIBIT_MODULES = exhibitModules({
   chair: exhibitModule(() => import("./chair-page"), "Chair", Armchair),
   coil: exhibitModule(() => import("./coil-page"), "Coil", Magnet),
   sphere: exhibitModule(() => import("./sphere-page"), "Sphere", Orbit),
@@ -583,4 +583,5 @@ export const EXHIBIT_MODULES: Record<Exhibit, ExhibitModule> = {
   matching: exhibitModule(() => import("./matching-page"), "Matching", BriefcaseBusiness),
   seats: exhibitModule(() => import("./seats-page"), "Seats", Vote),
   ...LATEST_MODULES,
-};
+  ...TWENTIETH_MODULES,
+});

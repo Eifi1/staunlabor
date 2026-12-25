@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "hammer": {
+      "at": {
+        "heads": "Két egyforma nehéz fejű kalapács egyforma gyorsan csap egy üllőre. Az egyik fej végig tömör. A másik üreges, és az üregben laza sörét van: apró acélgolyók.",
+        "you": "Üssön, és figyelje meg, mi történik a becsapódás után. Aztán változtassa meg, mennyi sörét van a fejben, mekkora utat kell megtennie, és miből van az ütőfelület."
+      },
+      "view_scene": "Két kalapácsfej egy üllő fölött, balra tömör, jobbra laza söréttel",
+      "view_force": "Az üllőre ható erő az idő függvényében, mindkét fejre",
+      "view_share": "A visszapattanás sebessége a sörét arányának függvényében",
+      "scene": {
+        "solid": "tömör fej",
+        "shot": "{{n}}% sörét",
+        "up": "{{n}} m/s felfelé",
+        "down": "{{n}} m/s lefelé",
+        "still": "áll",
+        "clock": "{{n}} ms"
+      },
+      "chart": {
+        "axis_force": "Erő, kN",
+        "axis_time": "Az érintkezés óta eltelt idő, ms",
+        "force_caption": "Mekkora erővel nyomják a felületek az üllőt. Háromszög: itt ér oda a sörét. Függőleges vonal: a fenti kép pillanata.",
+        "solid": "tömör fej",
+        "shot": "sörétes fej",
+        "axis_rebound": "Visszapattanás, m/s",
+        "axis_share": "A sörét aránya, %",
+        "late": "Acélfelület, 10 mm út: a sörét későn ér oda",
+        "early": "Gumifelület, 2 mm út: a sörét túl korán ér oda"
+      },
+      "play": {
+        "title": "Ütés",
+        "hint": "Mindkét fej 1 kg-os, és 5 m/s sebességgel érkezik. A kép 250-szer lassabb, mint az ütés.",
+        "strike": "Ütés",
+        "face": "Ütőfelület",
+        "face_steel": "Acél",
+        "face_plastic": "Műanyag",
+        "face_rubber": "Gumi",
+        "caption": "Balra a tömör fej, jobbra a sörétes, amelynek látni az üregét. A kép 16 ms-mal a becsapódás után ér véget.",
+        "share": "A sörét aránya",
+        "share_hint": "Az egész fej mindig 1 kg. Több sörét könnyebb héjat jelent.",
+        "gap": "A sörét szabad útja",
+        "gap_hint": "Ennyit repül a sörét az üregben, amíg elöl fel nem ütközik.",
+        "back": "Az ütés rugalmassága",
+        "back_hint": "A sebességnek ekkora részét adja vissza az ütés: 100% a tökéletesen rugalmas ütközés volna.",
+        "beside": "tömör: {{value}}",
+        "rebound": "Visszapattanás",
+        "jump": "Ilyen magasra ugrana",
+        "peak": "Legnagyobb erő",
+        "push": "A felület ennyi ideig nyom",
+        "impulse": "Erőlökés",
+        "landed": "A sörét odaér ennyi idő után",
+        "in_shot": "A sörétben elvész",
+        "struck": "A felületben és az üllőben",
+        "quiet": "Nyugton marad ennyi söréttel",
+        "quiet_note": "ha elég későn ér oda",
+        "status": {
+          "solid": "Sörét nélkül ez a fej is visszapattan, sebessége {{speed}} m/s.",
+          "early": "A sörét akkor ér oda, amikor a felület még nyom. A fej {{speed}} m/s sebességgel pattan vissza, a tömör {{solid}} m/s sebességgel.",
+          "still": "A tömör fej {{solid}} m/s sebességgel pattan vissza. A sörétes szinte a helyén marad.",
+          "second": "Túl sok a sörét: {{ms}} ms után másodszor is az üllőnek löki a fejet. Utána a fej {{speed}} m/s sebességgel pattan vissza.",
+          "kick": "A sörét fékezi a visszapattanást, de nem elég hozzá: {{speed}} m/s marad a tömör fej {{solid}} m/s sebessége helyett."
+        }
+      },
+      "model": {
+        "intro": "Becsapódáskor az ütőfelület összenyomódik, mint egy merev rugó. Addig nyom vissza, amíg a fej meg nem áll, aztán újra feldobja. Az energia egy részét megtartja.",
+        "bounce": "Ezért a tömör fej lassabban pattan vissza, mint ahogy érkezett. Az e arány neve ütközési szám.",
+        "bounce_numbers": "A kezdő értékekkel a tömör fej 5 m/s sebességgel jön és 3 m/s sebességgel megy. Ez 46 cm magas ugrásra volna elég. Edwin Morrison és Robert Petry kalapácsokat lengetett egy acélgolyónak. Átlagban 0,95 ütközési számot mértek egy jó gépészkalapácsnál és 0,70-et egy olcsó öntöttvas kalapácsnál.",
+        "landing": "Az üreges fejben csak a héj pattan vissza. A sörét még semmihez sem ért hozzá, és teljes sebességgel repül tovább lefelé. Amikor elöl odaér, a két lendület összeadódik: a héjé felfelé, a sörété lefelé.",
+        "quiet": "Ennél az aránynál pontosan kioltják egymást, és a fej a helyén marad. Minél rugalmasabb az ütés, annál több sörét kell, de sohasem több a felénél.",
+        "quiet_numbers": "Ha e = 0,6, ez 37,5%, a gépészkalapács ütközési számánál 49%, az öntöttvasénál 41%. Egy ilyen kalapácsokra adott szabadalom szerint a fej súlyának 25–70%-a kell, leginkább 30–60%-a.",
+        "second": "Még több söréttel a lefelé mutató lendület győz, és a fej másodszor is lecsap. 70%-nál ez a modellben 2,7 ms után történik.",
+        "impulse": "Az erőlökés az idő mentén összeadott erő. Ez változtatja meg a fej lendületét. A visszapattanó fej tehát nagyobbat lökött, mint az, amelyik a helyén marad.",
+        "impulse_numbers": "A modellben a tömör fej 8,0 N·s erőlökést ad az üllőnek, a sörétes 5,0 N·s-ot. A legnagyobb erő is kisebb, 35 kN helyett 28 kN, mert először csak a héj csapódik be. Az erők a felület feltételezett merevségétől függnek.",
+        "measured": "Felipe Pacheco-Vázquez és Stéphane Dorbolo golyócskákat tartalmazó csöveket ejtett le. Ahhoz, hogy az első pattanás elmaradjon, az üres cső tömegének nagyjából 1,5-szer e-szerese kellett. Itt a héj tömegének e-szerese elég. Ott viszont a golyócskák a csővel együtt csapódtak be, nem utána.",
+        "space": "Ugyanez segített egy műszeren, amelyet a Mars Observer űrszondához építettek. Egy kis korong benne visszapattant az ütközőjéről. A hátoldalán egy zseb, amelyet 85%-ig 0,76 mm-es acélgolyók töltöttek meg, lecsillapította.",
+        "ball": "Mit tesz az ütközési szám sok pattanással:",
+        "grip": "Mit okoz egy ütés a nyél másik végén:"
+      },
+      "computed": {
+        "face": "A felület olyan rugó, amely kevesebbet ad vissza, mint amennyit kap. Így számolnak az ömlesztett anyagok programjai is, Otis Walton és Robert Braun nyomán.",
+        "spring": "Az első benyomódáskor (1) érvényes. Visszarugózáskor (2): az erő gyorsabban csökken, és horpadás marad. Ha a sörét újra benyomja a felületet, először (2) érvényes, aztán megint (1). A második ütés elölről kezdődik.",
+        "stiffness": "A merevségek feltevések, csak a nagyságrendjük számít: 50 000 kN/m az acélé, 2000 a műanyagé, 300 a gumié. Ezekkel egy tömör fej 0,4, 1,8 vagy 4,6 ms-ig ér az üllőhöz.",
+        "swing": "Amíg a felület nyom, a héj egy szinuszgörbe darabján mozog, a levegőben egyenesen. Mindkettő felírható időlépések nélkül. A képlet az első benyomódásra érvényes.",
+        "landing": "A sörét akkor ér oda, amikor a szabad útjával megelőzte a héjat. Ezt a pillanatot a számítógép felezéssel keresi meg.",
+        "left_out": "Kimaradt: a súly és a kéz, amelyek az első századmásodpercekben keveset számítanak, a nyél és az üllő engedése. A sörét egyetlen tömb, amely nem rugózik. A valóságban a golyók egymás után érkeznek, közben ütköznek és súrlódnak, és ez elnyújtja az ütést. Itt a kezdő értékekkel a tömb csak az érintkezés után ér oda, és a felület 0,28 ms-ig nyom, a tömör fejnél 0,36 ms-ig. Itt minden felületnek akkora a rugalmassága, amekkorát Ön beállít."
+      },
+      "sweet": {
+        "late": "A trükk a késés. A sörét a fej hátuljában van, és a becsapódásból először semmit sem vesz észre. Csak akkor üti meg belülről a héjat, amikor az már visszafelé tart.",
+        "cancel": "Ekkor két lendület feszül egymásnak. Egy könnyű héj, amely lassan felfelé indulna, és kevés sörét, amely gyorsan lefelé: együtt szinte semmi sem marad.",
+        "caption": "Folytonos vonal: a visszapattanás nullára csökken, aztán második ütés következik. Szaggatott: ugyanannyi sörét, de túl korán ért oda. Pont: a nyugalmat adó arány.",
+        "early": "Ha a sörét túl korán ér oda, a felület még nyom. Ilyenkor csak mélyebbre préseli, és a felület mindent együtt dob vissza. Gumifelülettel és 2 mm úttal a modell feje 2,85 m/s sebességgel pattan vissza, majdnem mint egy tömör. 20 mm úttal szinte a helyén marad.",
+        "price": "Ennek ára van. Az ütés 12,5 J energiájából a modellben 7,5 J a sörétben marad, súrlódásként és hőként. Ez a kalapács tehát nem üt nagyobbat a tömörnél, hanem szelídebben, és lent marad."
+      },
+      "symbols": {
+        "e": "ütközési szám: a sebesség része, amelyet az ütés visszaad",
+        "v": "sebesség a becsapódáskor, 5 m/s",
+        "vs": "a tömör fej sebessége az ütés után, felfelé",
+        "r": "a sörét aránya a fej tömegében",
+        "u": "a fej sebessége, miután a sörét odaért, felfelé pozitív",
+        "r0": "a sörét aránya, amelynél a fej a helyén marad",
+        "J": "az üllőre ható erőlökés",
+        "M": "az egész fej tömege, 1 kg",
+        "F": "a felület ereje",
+        "k": "a felület merevsége",
+        "x": "a felület benyomódása",
+        "xr": "a megmaradó horpadás",
+        "omega": "a héj körfrekvenciája a felületen",
+        "t": "az érintkezés óta eltelt idő",
+        "s": "a sörét szabad útja"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hammer": {
+          "claw": {
+            "title": "Szeghúzós kalapács acélon",
+            "setting": "Sörét nélkül, rugalmasság 89,63%, acél.",
+            "reads": "Edwin Morrison és Robert Petry 0,8981-et és 0,8945-öt mért a szeghúzós kalapácsuknál. Az átlag 5 m/s-mal szorozva 4,48 m/s.",
+            "why": "A tömör fej visszapattanását ellenőrzi."
+          },
+          "quiet": {
+            "title": "Mennyi sörét kell",
+            "setting": "48% sörét, 10 mm út, rugalmasság 94,72%, acél.",
+            "reads": "A szabadalom a fej súlyának 30–60%-át ajánlja, középen tehát 45%-ot. A gépészkalapács ütközési számához a modell 48,6%-ot kér.",
+            "why": "Azt ellenőrzi, hogy a nyugalmat adó arány a valódi kalapácsok tartományában van-e. A megengedett eltérés ennek a tartománynak a szélessége."
+          },
+          "late": {
+            "title": "Túl kevés sörét",
+            "setting": "20% sörét, 10 mm út, rugalmasság 60%, acél.",
+            "reads": "0,8 kg héj megy felfelé 3 m/s sebességgel, 0,2 kg sörét lefelé 5 m/s sebességgel. Marad 1,4 m/s felfelé.",
+            "why": "A sörét megérkezését ellenőrzi.",
+            "step": "A szabadalom csak szavakkal írja le a folyamatot. A lendület megmarad: 0,8 · 3 − 0,2 · 5 = 1,4 kg·m/s, 1 kg-ra elosztva."
+          },
+          "impulse": {
+            "title": "Az összeadott erő",
+            "setting": "20% sörét, 10 mm út, rugalmasság 60%, acél.",
+            "reads": "Az erőlökés a lendület változása: 5 m/s lefelé, majd 1,4 m/s felfelé, 1 kg-mal, tehát 6,4 N·s.",
+            "why": "Az erőt ellenőrzi az egész ütés alatt. Az oldal az idő mentén adja össze."
+          },
+          "contact": {
+            "title": "Meddig nyom a felület",
+            "setting": "Sörét nélkül, rugalmasság 60%, műanyag.",
+            "reads": "Egy negyed lengés befelé és egy rövidebb kifelé együtt 1,78 ms.",
+            "why": "Az érintkezés idejét ellenőrzi.",
+            "step": "Befelé a fej egy k merevségű rugón leng, kifelé egy k/e² merevségűn. A második negyed ezért e-szer annyi ideig tart, mint az első."
+          },
+          "peak": {
+            "title": "Először csak a héj csapódik be",
+            "setting": "36% sörét, 10 mm út, rugalmasság 60%, acél.",
+            "reads": "0,64 kg-os héjjal a legnagyobb erő 0,8-szerese a tömör fejének: 28,3 kN.",
+            "why": "A legnagyobb erőt ellenőrzi.",
+            "step": "A felület a héj egész mozgási energiáját felveszi: ½(1 − r)M v² = ½k x². Az F = k x összefüggéssel adódik a fenti képlet."
+          }
+        }
+      },
+      "symbols": {
+        "hammer_vs": "a tömör fej sebessége az ütés után, felfelé",
+        "hammer_e": "ütközési szám: a sebesség része, amelyet az ütés visszaad",
+        "hammer_v": "sebesség a becsapódáskor, 5 m/s",
+        "hammer_r0": "a sörét aránya, amelynél a fej a helyén marad",
+        "hammer_u": "a fej sebessége, miután a sörét odaért, felfelé pozitív",
+        "hammer_r": "a sörét aránya a fej tömegében",
+        "hammer_J": "az üllőre ható erőlökés",
+        "hammer_M": "az egész fej tömege, 1 kg",
+        "hammer_T": "az idő, amíg a felület nyom",
+        "hammer_k": "a felület merevsége",
+        "hammer_F": "a felület legnagyobb ereje"
+      }
+    }
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "quartz": {
+      "at": {
+        "watch": "A kvarcórában egy parányi, kvarcból készült hangvilla van, alig több mint három milliméter hosszú. Itt nyitva látható, nagyban megrajzolva. Másodpercenként 32 768-szor rezeg: a szemnek túl gyors, a fülnek túl magas.",
+        "push": "A kvarc meghajlik, ha elektromos feszültséget kapcsolnak rá. Fordítva is igaz: feszültséget ad, ha meghajlik. Így egy kis áramkör meg tudja lökni a villát, és közben hallgatja is.",
+        "look": "A villától kapcsolók lánca vezet a mutatóhoz. Kövesse az ütemet balról jobbra, és lassítsa az időt, amíg meg nem látja."
+      },
+      "view_scene": "Kvarcvilla, számozott, lámpás kapcsolók lánca és egy számlap két másodpercmutatóval",
+      "view_chart": "Hány másodpercébe kerül az órának a hőmérséklet 30 nap alatt, a csúcs 25 °C-nál",
+      "view_trick": "Kvarc és acél összehasonlítva: a kvarc szinte vízszintes marad, az acél meredeken esik",
+      "play": {
+        "title": "Az óra nyitva",
+        "hint": "Lassítsa az időt, és nézze, ahogy a lánc számol. Melegítse vagy hűtse a villát, változtassa a méreteit vagy a felezések számát. Minden változtatás után mindkét mutató újra felülről indul.",
+        "caption": "A vastag mutató az óráé, a vékony a valódi másodpercet mutatja. A szemnek túl gyors lámpák és ágak halványak. A villa nagyított, a kitérése erősen eltúlzott.",
+        "speeds": {
+          "1": "Valós idő",
+          "1024": "1024× lassabb",
+          "32768": "32 768× lassabb"
+        },
+        "trim": "A villa hangolása",
+        "temperature": "Hőmérséklet",
+        "temperature_hint": "A villa hőmérséklete. A csuklón közel van a bőre hőmérsékletéhez.",
+        "length": "Az ágak hossza",
+        "length_hint": "A hosszabb ágak lassabban rezegnek. Már egy ezredmilliméter is számít.",
+        "thickness": "Az ágak vastagsága",
+        "thickness_hint": "A rezgés irányában mérve. A vastagabb ágak merevebbek, és gyorsabban rezegnek.",
+        "stages": "Felezések",
+        "stages_hint": "Ennyi kapcsoló van a láncban. Mindegyik megfelezi az ütemet.",
+        "status": {
+          "right": "Ebben a modellben az óra pontosan jár: {{n}} felezés {{hz}} rezgésből egyetlen lépést csinál.",
+          "fast": "A mutató másodpercenként {{steps}} lépést tesz. Az óra túlságosan gyorsan jár.",
+          "slow": "A mutató másodpercenként csak {{steps}} lépést tesz. Az óra túlságosan lassan jár.",
+          "gains_day": "Az óra naponta {{s}} s-ot siet.",
+          "loses_day": "Az óra naponta {{s}} s-ot késik.",
+          "gains_month": "Az óra 30 nap alatt {{s}} s-ot siet.",
+          "loses_month": "Az óra 30 nap alatt {{s}} s-ot késik."
+        },
+        "hz_tile": "A villa rezgése",
+        "steps_tile": "A mutató lépései",
+        "day_tile": "Sietés egy nap alatt",
+        "gain_note": "Mínusz: az óra késik.",
+        "month_tile": "Sietés 30 nap alatt",
+        "shift_tile": "A hőmérséklet miatt",
+        "ppm_note": "ppm: milliomod",
+        "trimmed_tile": "A helyes hossz",
+        "nm_tile": "Hossz egy milliomodhoz"
+      },
+      "chart": {
+        "month": "másodperc 30 nap alatt",
+        "day": "másodperc naponta",
+        "temperature": "hőmérséklet, °C",
+        "steel": "acél",
+        "quartz": "kvarc",
+        "caption": "Csak a hőmérséklet hatása, 25 °C-on pontos villára. Akár melegebb van, akár hidegebb, az óra mindig késik."
+      },
+      "sweet": {
+        "answer": "A másodperceket egy kapcsolólánc számolja, és valójában rezgéseket számol. Az első kapcsoló minden rezgésnél átbillen, a második minden másodiknál, a harmadik minden negyediknél. Tizenöt kapcsoló után 32 768 rezgés telt el, és a mutató kap egy lökést. Ezért hangolják a villát éppen erre a számra: ez tizenöt kettes szorzata.",
+        "top": "Számolni nem elég, az ütemnek is egyformának kell maradnia. A trükk a vágásban van: a villát úgy vágják ki a kristályból, hogy 25 °C körül rezegjen a leggyorsabban. A csúcs körül lapos a terep, és egy fok eltérés szinte semmit sem változtat. Az acélvillának itt nincs csúcsa. Minden fok ugyanannyival lassítja.",
+        "caption": "25 °C-on mindkét villa pontos. A kvarc is veszít, de olyan keveset, hogy itt alig látszik.",
+        "numbers": "Egy fokkal melegebben a kvarcvilla naponta 0,003 s-ot veszít, egy szokásos acélvilla 7,4 s-ot. Tíz fokkal melegebben ez 0,29 s és 74 s. A kvarcnál tízszer akkora távolság a csúcstól százszor annyiba kerül, és mindkét oldalon egyformán: hidegben is késik az óra."
+      },
+      "model": {
+        "intro": "Mindkét ág egy rúd, amely alul rögzített, felül szabad. Ha meghajlítják, visszarugózik, és a saját tömege túlviszi a középen.",
+        "fork": "Hogy milyen gyorsan rezeg egy ilyen rúd, azt a méretei és az anyaga szabják meg. A vastagabb gyorsabb, a hosszabb lassabb. Hogy milyen széles, az nem számít.",
+        "fork_numbers": "0,402 mm vastag kvarccal ehhez a modellhez 3,284 mm hossz kell a 32 768 Hz-hez. Egy rezgés ekkor 30,5 milliomod másodpercig tart.",
+        "length": "A hossz kétszeresen számít: ha az ág egy milliomoddal túl hosszú, a villa két milliomoddal lassabban rezeg.",
+        "length_numbers": "Egy ezredmilliméterrel több, és az óra naponta 52,6 s-ot késik. Egy milliomodnyi pontossághoz a hossznak 1,64 nm-re kellene stimmelnie. Ilyen pontos vágás helyett az igazi villákat utólag igazítják be, például lézerrel.",
+        "chain_intro": "A lánc minden kapcsolójának két állása van. Akkor billen át, amikor az előtte lévő visszabillen, vagyis feleannyiszor.",
+        "chain": "Minden felezés kettővel osztja az ütemet. n kapcsoló után 2 n-edik hatványával van elosztva.",
+        "chain_numbers": "A 32 768-ból 16 384 lesz, aztán 8192, és így tovább 2-ig és 1-ig. Eggyel kevesebb kapcsolóval a mutató kétszer olyan gyorsan járna, eggyel többel feleolyan gyorsan.",
+        "temperature": "A csúcstól távolodva a villa lassul, mindkét oldalon egyformán. A veszteség a távolság négyzetével nő.",
+        "temperature_numbers": "5 °C-on 13,6 milliomod hiányzik, ez 30 nap alatt 35,3 s. 45 °C-on ugyanennyi. A β szám egy gyártó adatlapjáról való; darabonként kicsit eltér.",
+        "beside_fork": "Egy nagy acélvilla, amelyet hallani is lehet:",
+        "beside_clock": "Egy óra, amelynek inga adja az ütemét:"
+      },
+      "computed": {
+        "system": "Az oldal zárt képletekkel dolgozik, és egész rezgéseket számol. A lámpák ezt a számot mutatják, kapcsolóról kapcsolóra.",
+        "count": "A mutató annyi lépést tett, ahányszor 2 n-edik hatványa egészben megvan a rezgések számában. Amennyivel az ütem eltér a másodpercenkénti egy lépéstől, az a nap folyamán összeadódik.",
+        "real": "A hosszt ehhez a modellhez hangoltuk, nem egy igazi órához. Kutatók lemértek egy igazi villát: 3,12 mm hosszú, 0,402 mm vastag. A képlet erre 36 293 Hz-et ad, 11 %-kal többet, mint az a 32 768 Hz, amelyre készült. Valószínű okként a rápárologtatott elektródák súlyát, a kristálybeli irányt és az alak kis eltéréseit nevezik meg.",
+        "factory": "Villa és villa között is van különbség. Egy adatlap 25 °C-on 20 milliomod eltérést enged meg fel és le, ez 30 nap alatt 52 s lenne. Sok olcsó óra ezért szándékosan kicsit túl gyorsan hagyja rezegni a villát, és szabályos időközönként kihagy néhány rezgést.",
+        "left_out": "Kimaradt: a villát rezgésben tartó áramkör és hatása az ütemre, az elektródák, a kristályok közti szórás, az öregedés és a mutató kis motorja. Az áramkör nélkül a villa hamar megállna."
+      },
+      "symbols": {
+        "f0": "a villa frekvenciája 25 °C-on",
+        "alpha": "a cos α · cosh α = −1 első megoldása, egyik végén rögzített rúdra",
+        "a": "az ág vastagsága a rezgés irányában",
+        "l": "az ág hossza",
+        "E": "a kvarc Young-modulusa: milyen merev",
+        "rho": "a kvarc sűrűsége",
+        "df": "a frekvencia eltérése",
+        "dl": "amennyivel az ág túl hosszú",
+        "fn": "a mutató lépései másodpercenként",
+        "f": "a villa frekvenciája",
+        "n": "a felezések száma",
+        "beta": "mennyire görbült a csúcs",
+        "T": "a villa hőmérséklete",
+        "T0": "a csúcs hőmérséklete, 25 °C",
+        "N": "a mutató eddigi lépései",
+        "t": "idő",
+        "G": "amennyit az óra egy nap alatt siet",
+        "D": "a nap hossza, 86 400 s"
+      }
+    },
+    "checks": {
+      "cases": {
+        "quartz": {
+          "chain": {
+            "title": "Tizenötször megfelezve: egy lépés",
+            "setting": "A hangolt villa 25 °C-on, 15 kapcsoló.",
+            "reads": "Az ütemet tizenötször osztjuk kettővel.",
+            "why": "Azt ellenőrzi, hogy a lánc 32 768 rezgésből pontosan egy lépést csinál-e másodpercenként."
+          },
+          "real_fork": {
+            "title": "Egy lemért villa",
+            "setting": "3,12 mm hosszú és 0,402 mm vastag ágak 25 °C-on.",
+            "reads": "A frekvencia a hosszból, a vastagságból, a merevségből és a sűrűségből következik.",
+            "why": "A képletet egy kutatási cikk számításán ellenőrzi: 36 293 Hz. A villa 32 768 Hz-re készült; a 11 % eltérést az oldal a „Hogyan számoljuk ki” részben magyarázza."
+          },
+          "example": {
+            "title": "Az adatlap példája",
+            "setting": "A hangolt villa 45 °C-on, 20 fokkal a csúcs felett.",
+            "reads": "A veszteség β szorozva a csúcstól mért távolság négyzetével.",
+            "why": "A hőmérsékleti görbét ellenőrzi. A gyártó −13,6 milliomodot számol ki."
+          },
+          "year": {
+            "title": "Tíz fok eltérés egy évig",
+            "setting": "A hangolt villa 35 °C-on.",
+            "reads": "A veszteség milliomodban, szorozva egy év másodperceivel.",
+            "why": "A milliomodokról másodpercre váltást ellenőrzi. A Wikipédia évi 110 s-ot ad, és β-t −0,035-nek veszi; az oldal az adatlap −0,034 értékét veszi, és 107 s-ra jut."
+          },
+          "cold_month": {
+            "title": "Egy hideg hónap",
+            "setting": "A hangolt villa 5 °C-on, 30 napig.",
+            "reads": "A veszteség milliomodban, szorozva 30 nap másodperceivel.",
+            "why": "A görbe hideg oldalát ellenőrzi. Kézzel −35,25 s.",
+            "step": "A görbe a forrásban áll, a szám a miénk: −0,034 milliomod szorozva 20-szal, még egyszer 20-szal, majd 30, egyenként 86 400 s-os nappal."
+          },
+          "micron": {
+            "title": "Egy ezredmilliméterrel túl hosszú",
+            "setting": "A hangoltnál 0,001 mm-rel hosszabb ágak, 25 °C-on.",
+            "reads": "A frekvencia a hossz négyzetével csökken.",
+            "why": "Azt ellenőrzi, milyen érzékeny a villa. Kézzel naponta −52,6 s.",
+            "step": "A képlet a forrásban áll, a szám a miénk. A helyes hosszt elosztjuk a túl nagyobbal, négyzetre emeljük, és megnézzük, mennyi hiányzik az 1-hez. 86 400 s-mal szorozva ez az egynapi veszteség."
+          }
+        }
+      },
+      "symbols": {
+        "quartz_fn": "a mutató lépései másodpercenként",
+        "quartz_f": "a villa frekvenciája",
+        "quartz_n": "a felezések száma",
+        "quartz_a": "az ág vastagsága a rezgés irányában",
+        "quartz_l": "az ág hossza",
+        "quartz_E": "a kvarc Young-modulusa",
+        "quartz_rho": "a kvarc sűrűsége",
+        "quartz_rel": "a frekvencia eltérése, arányként",
+        "quartz_beta": "mennyire görbült a csúcs",
+        "quartz_T": "a villa hőmérséklete",
+        "quartz_T0": "a csúcs hőmérséklete, 25 °C",
+        "quartz_G": "amennyit az óra siet",
+        "quartz_D": "az időszak másodpercei",
+        "quartz_l0": "hangolt hossz"
+      }
+    }
+  }
+}

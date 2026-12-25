@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "wander": {
+      "at": {
+        "walker": "Un promeneur se tient devant sa porte. À chaque carrefour, il choisit une direction au hasard, chacune aussi probable que les autres, et parcourt un pâté de maisons. Il ne se souvient pas d’où il est déjà passé.",
+        "three": "Trois promeneurs de ce genre : l’un dans une longue rue, en avant ou en arrière ; l’autre dans le réseau de rues d’une ville, dans quatre directions ; et un oiseau dans un réseau dans l’espace, dans six directions, vers le haut et vers le bas aussi.",
+        "home": "Rentrent-ils chez eux ? Laissez-les marcher, ou envoyez-en mille d’un coup."
+      },
+      "view": {
+        "line": "Le promeneur dans la rue : en haut la rue avec la maison au milieu et lui dessus ; en dessous son chemin, pas à pas vers le bas, un point partout où il était de nouveau chez lui",
+        "grid": "Le promeneur en ville, vu d’en haut : les rues, la maison au milieu, son chemin jusqu’ici et l’endroit où il se trouve",
+        "space": "L’oiseau dans l’espace : un cube du réseau en perspective autour du nid en son centre, son chemin jusqu’ici et l’endroit où il vole"
+      },
+      "play": {
+        "title": "Trois promeneurs",
+        "hint": "Les trois font autant de pas, avec les mêmes nombres aléatoires, chacun les lisant à sa façon : comme l’une de 2, 4 ou 6 directions. « Nouveau chemin » prend la graine suivante ; les {{walkers}} promeneurs partent de cette graine et des suivantes. La même graine donne chaque fois le même chemin. Schématique.",
+        "walk": "Partir",
+        "end": "Jusqu’au bout",
+        "new": "Nouveau chemin",
+        "crowd": "{{walkers}} promeneurs",
+        "steps": "Pas",
+        "line": "Dans la rue",
+        "grid": "En ville",
+        "space": "Dans l’espace",
+        "home": "À {{distance}} pâtés de maisons de chez lui ; de retour pour la première fois après {{first}} pas.",
+        "out": "À {{distance}} pâtés de maisons de chez lui ; pas encore revenu."
+      },
+      "figures": {
+        "title": "Après {{steps}} pas",
+        "step": "Pas affiché",
+        "now_line": "Chez lui au pas N, rue (%)",
+        "now_grid": "Chez lui au pas N, ville (%)",
+        "now_space": "Chez lui au pas N, espace (%)",
+        "typical": "Distance quadratique moyenne √N (pâtés de maisons)"
+      },
+      "crowd": {
+        "title": "{{walkers}} promeneurs : qui est revenu chez lui, et à quelle distance ils finissent (racine du carré moyen)",
+        "home_line": "Revenus, rue (%)",
+        "home_grid": "Revenus, ville (%)",
+        "home_space": "Revenus, espace (%)",
+        "rms_line": "Distance, rue (pâtés de maisons)",
+        "rms_grid": "Distance, ville (pâtés de maisons)",
+        "rms_space": "Distance, espace (pâtés de maisons)"
+      },
+      "chance": {
+        "title": "Qui rentre chez lui ?",
+        "hint": "La probabilité d’être revenu chez soi au moins une fois jusqu’au pas N, calculée exactement pour les trois promeneurs ; en tirets, la part des {{walkers}} dès qu’ils ont marché. Les lignes horizontales : vers où tendent les courbes à la longue. Verticale en tirets : les pas réglés.",
+        "value": "Revenus (%)",
+        "steps": "Pas N",
+        "certain": "certain",
+        "crowd_line": "Rue, les promeneurs",
+        "crowd_grid": "Ville, les promeneurs",
+        "crowd_space": "Espace, les promeneurs",
+        "sum": "Jusqu’au pas {{steps}}, {{line}} % des promeneurs de la rue sont revenus chez eux, {{grid}} % en ville et {{space}} % dans l’espace. À la longue, tous dans la rue et en ville, dans l’espace seulement {{limit}} %."
+      },
+      "model": {
+        "intro": "Chaque pas parcourt un pâté de maisons dans l’une de 2d directions, chacune avec la probabilité 1/(2d) : deux dans la rue, quatre en ville, six dans l’espace. Pour être chez lui après n pas, le promeneur doit avoir reculé le long de chaque axe d’autant de pâtés qu’il a avancé ; n est donc pair.",
+        "line": "Dans la rue, il est chez lui après 2n pas quand n d’entre eux allaient en avant et n en arrière.",
+        "line_reads": "La probabilité d’être chez soi après 2n pas dans la rue : C(2n, n) des 4ⁿ chemins. Après 2 pas la moitié, après 10 pas 252 sur 1024, 24,6 % ; pour beaucoup de pas, proche de 1/√(πn).",
+        "grid": "En ville, vue tournée de 45°, chaque pas le déplace à la fois d’un pâté le long de deux axes obliques : deux chemins indépendants sur des droites, et il est chez lui quand les deux le sont.",
+        "grid_reads": "Le carré de la probabilité dans la rue : après 10 pas 6,06 % ; pour beaucoup de pas, proche de 1/(πn).",
+        "space": "Dans l’espace, les 2n pas se répartissent entre les trois axes : j en avant et j en arrière le long du premier, k et k le long du deuxième, le reste le long du troisième (Durrett).",
+        "space_reads": "Les chemins du retour, chacun compté une fois, sur tous les 6²ⁿ chemins : après 10 pas 1,94 %.",
+        "renewal": "Qui est chez lui au pas n est revenu pour la première fois à un pas k et s’est retrouvé chez lui n − k pas plus tard. Ainsi la probabilité d’être chez soi se décompose selon le premier retour (la décomposition des boucles de Novak), et les premiers retours se déduisent l’un après l’autre.",
+        "renewal_reads": "f(k), la probabilité de revenir chez soi pour la première fois au pas k ; F(N), leur somme, la probabilité d’être revenu jusqu’au pas N. Après 2 pas, elle vaut la moitié dans la rue, un quart en ville, un sixième dans l’espace : le pas qui défait le premier.",
+        "visits": "Chaque retour est un nouveau départ : qui revient chez lui revient encore avec la même probabilité p. Les visites à la maison se comptent donc comme des lancers de pièce jusqu’au premier échec, et leur moyenne, la somme de toutes les probabilités d’être chez soi, fixe p (Durrett).",
+        "visits_reads": "U, combien de fois le promeneur est chez lui en moyenne, le départ compté. Si U est infini, p = 1 : il revient à coup sûr.",
+        "polya": "Dans la rue et en ville, U est infini : le promeneur revient à coup sûr (Pólya, 1921). Dans l’espace, U est fini, 1,516 : l’oiseau revient avec la probabilité 1 − 1/1,516 = 34,05 % et se perd pour de bon avec 65,95 %.",
+        "distance": "Et jusqu’où va-t-il ? Chaque pas est un pâté de maisons dans une direction qui n’a rien à voir avec les précédentes ; les carrés des distances s’additionnent donc : après N pas, le carré moyen vaut N, quelle que soit la dimension.",
+        "distance_reads": "La racine de la distance quadratique moyenne après N pas : après 1000 pas 31,6 pâtés de maisons, après 4000 deux fois plus loin.",
+        "history": "Pólya, dit-on, tomba sur la question dans un parc près de Zurich, où, au fil de ses promenades, il croisait sans cesse le même jeune couple. Kakutani fit de la réponse une plaisanterie : « Un homme ivre finit par retrouver sa maison, mais un oiseau ivre peut se perdre pour toujours. » (L’un et l’autre d’après le manuel de Durrett.)"
+      },
+      "symbols": {
+        "n": "la moitié des pas : 2n pas en tout",
+        "q1": "probabilité d’être chez soi après 2n pas dans la rue",
+        "q2": "probabilité d’être chez soi après 2n pas en ville",
+        "q3": "probabilité d’être chez soi après 2n pas dans l’espace",
+        "jk": "pas en avant (et autant en arrière) le long du premier et du deuxième axe",
+        "q": "probabilité d’être chez soi après n pas",
+        "f": "probabilité de revenir chez soi pour la première fois au pas k",
+        "F": "probabilité d’être revenu chez soi au moins une fois jusqu’au pas N",
+        "N": "pas",
+        "U": "combien de fois le promeneur est chez lui en moyenne, le départ compté",
+        "p": "probabilité de revenir un jour chez soi",
+        "X": "la position du promeneur après N pas, vue depuis la maison",
+        "blocks": "pâtés de maisons",
+        "qd": "probabilité d’être chez soi après 2n pas en d dimensions"
+      },
+      "computed": {
+        "system": "Rien ici ne bouge selon une équation différentielle. Les promeneurs sont tirés par un générateur aléatoire à graine ; les probabilités sont comptées exactement.",
+        "draw_reads": "Le pas i prend le i-ième nombre du générateur et le lit comme l’une des 2d directions : le long de l’axe ⌊k/2⌋, en avant pour un k pair, en arrière pour un k impair. Les trois promeneurs lisent les mêmes nombres, chacun à sa façon.",
+        "ui": "i-ième nombre du générateur aléatoire, de 0 à moins de 1",
+        "d": "dimensions : 1 dans la rue, 2 en ville, 3 dans l’espace",
+        "k": "la direction tirée, de 0 à 2d − 1",
+        "exact": "Les probabilités d’être chez soi sont calculées pour chaque pas jusqu’à 4000 sans grands nombres : dans la rue chacune à partir de la précédente, multipliée par (2n − 1)/(2n) ; en ville comme son carré ; dans l’espace avec les nombres a(n) des façons dont les pas se répartissent entre les axes :",
+        "recursion_reads": "a(n) = Σ C(n, j)²·C(2j, j), 1, 3, 15, 93, …, par une récurrence qui avance sans perdre de chiffres ; la page garde a(n)/9ⁿ.",
+        "a": "façons dont les 2n pas d’un chemin du retour dans l’espace se répartissent entre les axes, divisées par C(2n, n)",
+        "n": "la moitié des pas",
+        "first": "Les premiers retours se déduisent de la décomposition pas à pas, et la probabilité d’être revenu jusqu’au pas N est leur somme. Seulement des additions, des soustractions, des multiplications et des divisions, dans votre navigateur dans le même ordre que dans le moteur de la page, si bien que les deux donnent les mêmes nombres jusqu’au dernier chiffre.",
+        "tail": "La probabilité de revenir un jour dans l’espace : U sommé exactement sur les 100 000 premiers pas, le reste par son terme principal, puis 1 − 1/U. Elle concorde avec la valeur de Watson sur huit chiffres.",
+        "random": "Les promeneurs viennent d’un générateur aléatoire à graine (Mulberry32, sur des entiers de 32 bits) ; le promeneur j du groupe, de la graine plus j, si bien que le promeneur montré est le premier du groupe. La même graine donne le même chemin dans votre navigateur, dans le moteur de la page et dans ses tests.",
+        "check": "Les tests de la page comptent les chemins du retour en nombres entiers, résolvent aussi la décomposition en entiers et confrontent les probabilités exactes à ce décompte ; ils confrontent les promeneurs au générateur. Le calcul se fait dans votre navigateur, avec les mêmes formules que dans le moteur de la page.",
+        "left_out": "Laissé de côté : un promeneur qui se souvient d’où il est passé, préfère une direction ou s’arrête ; des rues qui s’arrêtent ou ne sont pas à angle droit ; le temps que prend un pas. Un chemin est suivi au plus 4000 pas : en ville, plus d’un quart ne sont pas encore revenus alors, bien que tous finissent par rentrer."
+      },
+      "sweet": {
+        "places": "L’astuce : après n pas, le promeneur est typiquement à √n pâtés de maisons de chez lui, quelle que soit la dimension. Dans la rue, cela le laisse parmi quelque √n endroits, en ville parmi quelque n, dans l’espace parmi quelque n^(3/2). La probabilité d’être exactement chez soi baisse donc comme 1/√n, 1/n et 1/n^(3/2).",
+        "local_reads": "Pour beaucoup de pas, la probabilité d’être chez soi après 2n pas en d dimensions ; pour d = 1 et 2, elle vaut 1/√(πn) et 1/(πn). Après 4000 pas, les trois concordent avec elle au millième près.",
+        "sum": "En additionnant ces probabilités, on obtient combien de fois il est chez lui en moyenne. Dans la rue, la somme croît sans fin, comme √N : 25 fois en 1000 pas, 50 en 4000. En ville, elle croît aussi, mais seulement comme le logarithme : 3,0 et 3,5 fois. Dans l’espace, elle s’arrête : 1,516 fois, le départ compté, si longtemps que vole l’oiseau.",
+        "chart_hint": "Combien de fois chez soi en moyenne, le départ compté, en fonction des pas, les deux axes logarithmiques. En tirets : le 1,516 de l’oiseau.",
+        "visits": "Fois chez soi",
+        "fresh": "Et chaque retour est un nouveau départ. Qui est en moyenne une infinité de fois chez lui revient à coup sûr. L’oiseau revient en moyenne 0,516 fois, le départ non compté ; ce n’est possible que s’il ne revient, tout court, qu’avec la probabilité 34 %, car 1/(1 − 0,3405) = 1,516. Deux oiseaux sur trois ne reviennent jamais."
+      }
+    },
+    "checks": {
+      "cases": {
+        "wander": {
+          "line": {
+            "title": "Chez soi après dix pas dans la rue",
+            "setting": "Dix pas dans la rue.",
+            "reads": "Des 2ⁿ chemins de n pas, ceux qui finissent à k pâtés de maisons de chez soi sont aussi nombreux que les façons de choisir leurs (n + k)/2 pas en avant : chez soi, k = 0, après dix pas 252 sur 1024.",
+            "why": "Vérifie la probabilité d’être chez soi dans la rue : 24,609375 %, à la main et sur la page jusqu’au dernier chiffre. Un chemin qui pourrait aussi rester sur place serait plus souvent chez lui.",
+            "step": "Cinq pas en avant et cinq en arrière, dans n’importe quel ordre : C(10, 5) = 252 façons sur 2¹⁰ = 1024."
+          },
+          "grid": {
+            "title": "Chez soi après dix pas en ville",
+            "setting": "Dix pas en ville.",
+            "reads": "Durrett compte les chemins du retour de 2n pas en ville : m vers le haut et m vers le bas, n − m à gauche et n − m à droite, sommés sur m ; la somme est le carré de la probabilité dans la rue.",
+            "why": "Vérifie la ville contre la rue : 6,0562 % après dix pas, 63 504 sur 1 048 576 chemins, la même chose sur la page jusqu’au dernier chiffre. La page prend le carré ; la vérification compte les façons une à une.",
+            "step": "Avec n = 5 : la somme sur m de 10!/(m!·m!·(5 − m)!·(5 − m)!) vaut 63 504 ; sur 4¹⁰ = 1 048 576 chemins."
+          },
+          "space": {
+            "title": "La probabilité de revenir un jour dans l’espace",
+            "setting": "L’oiseau dans l’espace, volant pour toujours.",
+            "reads": "La constante de Pólya pour trois dimensions : p(3) = 1 − 1/u(3) = 0,3405373295…, avec u(3) = 1,5163860592… tiré de l’intégrale de Watson, écrite comme produit de quatre fonctions gamma.",
+            "why": "Vérifie la limite de la page, tirée de la somme exacte sur 100 000 pas et du reste par son terme principal : 0,34053733, à 7 milliardièmes près. Admis : 10⁻⁷, ce que le terme principal peut manquer.",
+            "step": "u(3) est le nombre moyen de fois où l’oiseau est chez lui, le départ compté (EV = 1/(1 − P(τ₁ < ∞)) chez Durrett). La page somme exactement les probabilités d’être chez soi sur 100 000 pas et ajoute le reste comme 2·(3/(4π))^(3/2)·2/√(M + ½), la somme du terme principal à partir de n = M + 1."
+          },
+          "town": {
+            "title": "Revenu jusqu’au millième pas en ville",
+            "setting": "1000 pas en ville.",
+            "reads": "Novak découpe chaque chemin du retour en son premier retour et un chemin du retour qui suit : ℓₙ = Σ rₖ·ℓₙ₋ₖ, divisé par tous les (2d)ⁿ chemins. Les chemins du retour sont ceux de Durrett.",
+            "why": "Vérifie les premiers retours et leur somme : 67,82 % des promeneurs en ville sont revenus chez eux jusqu’au pas 1000, la même chose à la main en entiers sur neuf chiffres. Un chemin du retour compté deux fois la pousserait bien au-dessus.",
+            "step": "La vérification compte en entiers les chemins du retour de chaque longueur paire jusqu’à 1000, résout aussi en entiers le découpage en premiers retours rₙ et ne divise par 4ⁿ qu’à la fin. La page calcule en virgule flottante, pas à pas."
+          },
+          "walkers": {
+            "title": "Mille oiseaux dans l’espace",
+            "setting": "1000 oiseaux, 1000 pas chacun, avec les graines 1921 à 2920.",
+            "reads": "Chaque oiseau revient en 1000 pas ou non, avec la probabilité exacte F = 33,15 % ; la part de W oiseaux se disperse autour d’elle avec l’erreur type √(F(1 − F)/W).",
+            "why": "Vérifie ensemble le générateur, les six directions et les premiers retours : 370 des 1000 oiseaux reviennent, 11,6 % au-dessus des 33,15 % exacts. Admis : trois erreurs types, 13,5 %.",
+            "step": "La probabilité exacte : les chemins du retour dans l’espace comptés comme les mélanges de Novak d’un chemin du retour dans la rue et d’un autre en ville, les premiers retours séparés en entiers. Une part de W = 1000 a l’erreur type √(F(1 − F)/W) = 1,5 point."
+          },
+          "distance": {
+            "title": "Jusqu’où après mille pas en ville",
+            "setting": "1000 promeneurs en ville, 1000 pas chacun, avec les graines 1921 à 2920.",
+            "reads": "Le carré moyen de la distance croît de un à chaque pas : E(Sₙ²) = n, et la racine du carré moyen vaut √n, ici √1000 = 31,62 pâtés de maisons.",
+            "why": "Vérifie que les pas sont indépendants et longs d’un pâté : les 1000 promeneurs finissent à une distance quadratique moyenne de 31,94 pâtés de maisons, 0,99 % au-dessus de √1000. Admis : trois erreurs types, 4,7 %.",
+            "step": "En d dimensions, la distance au carré après N pas se disperse de √((2/d)·N·(N − 1)) autour de sa moyenne N ; la moyenne de W promeneurs de cela divisé par √W, et sa racine de la moitié de cette part : 1,6 % pour W = 1000."
+          }
+        }
+      },
+      "symbols": {
+        "wander_S": "position dans la rue après n pas, en pâtés de maisons depuis chez soi",
+        "wander_n": "pas",
+        "wander_k": "pâtés de maisons depuis chez soi",
+        "wander_q1": "probabilité d’être chez soi dans la rue",
+        "wander_rho": "probabilité d’être chez soi après 2n pas en ville et dans la rue",
+        "wander_m": "pas vers le haut, et autant vers le bas",
+        "wander_p3": "probabilité de revenir un jour chez soi dans l’espace",
+        "wander_u3": "combien de fois chez soi en moyenne dans l’espace, le départ compté",
+        "wander_gamma": "fonction gamma",
+        "wander_loops": "chemins de n pas qui finissent chez soi",
+        "wander_first_loops": "chemins de k pas qui finissent chez soi pour la première fois",
+        "wander_F": "probabilité d’être revenu chez soi jusqu’au pas N",
+        "wander_N": "pas",
+        "wander_d": "dimensions",
+        "wander_share": "part des promeneurs revenus chez eux jusqu’au pas N",
+        "wander_home": "promeneurs revenus chez eux jusqu’au pas N",
+        "wander_walkers": "promeneurs",
+        "wander_error": "erreur type de la part",
+        "wander_X": "position après N pas, vue depuis chez soi, en pâtés de maisons",
+        "wander_scatter": "dispersion de la distance au carré après N pas"
+      }
+    }
+  }
+}

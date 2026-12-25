@@ -10,6 +10,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
 import { DamperComputed, DamperModel, DamperTrick } from "./damper-sections";
 import { ResponseChart, SceneView, TRACE_S, TraceChart, WIND, type Moment } from "./damper-views";
+import { CHECKS } from "./checks/damper";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
@@ -106,6 +107,7 @@ export function DamperPage() {
   return (
     <ExhibitFrame
       exhibit="damper"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.damper.at.tower")}</p>

@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "cruising": {
+      "at": {
+        "car": "Egy villanyautó állandó sebességgel halad sík úton. A levegő akkor is szembe áramlik vele, ha nem fúj szél: ez a menetszél.",
+        "forces": "Két erő tartja vissza. A gumikat a teher szüntelenül gyúrja, a levegőt pedig félre kell tolni. A motor mindkettőt kiegyenlíti; csak ezért marad a sebesség ugyanaz.",
+        "bar": "Ön választja a sebességet. Az alatta lévő sáv megmutatja, hová megy az áram 100 km-en: a gumikba, a levegőbe, a hajtás veszteségébe és mindenbe, ami mellette működik."
+      },
+      "play": {
+        "title": "Vezetni, és nézni, ki viszi az áramot",
+        "hint": "Menjen előbb 50-nel, aztán 120-szal. Az «Egyenlő» azt a sebességet állítja be, amelynél a levegő és a gumik ugyanannyit visznek, a «Legkevesebb áram» az útra a legtakarékosabbat.",
+        "caption": "Az út és a levegő olyan gyorsan vonul el, ahogyan az autó találkozik velük. Nagyobb légellenállási felületnél az autó magasabbra van rajzolva.",
+        "equal": "Egyenlő",
+        "best": "Legkevesebb áram",
+        "speed": "Sebesség",
+        "speed_hint": "Állandó, sík úton.",
+        "wind": "Szembeszél",
+        "wind_hint": "Nulla alatt a szél hátulról fúj.",
+        "drag": "Légellenállási felület",
+        "drag_hint": "Homlokfelület szorozva a légellenállási tényezővel. Személyautónál 0,65 m² szokásos; magasabb és szögletesebb többet jelent.",
+        "mass": "Tömeg a vezetővel",
+        "mass_hint": "A gumikat nyomja. A levegőnek mindegy.",
+        "aux": "Teljesítmény mellette",
+        "aux_hint": "Világítás, számítógépek, fűtés, hűtés. 0,5 kW feltevés; hideg napon az autó többel fűt.",
+        "status": {
+          "pushes": "A szél gyorsabb az autónál, és tolja. Csak a gumik tartják vissza.",
+          "still": "A szél {{speed}} km/h-val vele tart: az autó körül áll a levegő, és csak a gumik tartják vissza.",
+          "tyres": "{{speed}} km/h-nál a gumik viszik a kerekeknél végzett munka {{tyres}} %-át, a levegő {{air}} %-át.",
+          "equal": "{{speed}} km/h-nál a levegő és a gumik ugyanannyit visznek. Ennél gyorsabban a levegő visz többet.",
+          "air": "{{speed}} km/h-nál a levegő viszi a kerekeknél végzett munka {{air}} %-át, a gumik {{tyres}} %-át."
+        },
+        "total_tile": "Áram 100 km-re",
+        "minutes_tile": "Idő 100 km-re",
+        "wheels_tile": "Teljesítmény a kerekeknél",
+        "wind_tile": "Ebből a szél miatt",
+        "equal_tile": "Levegő és gumik egyenlők",
+        "best_tile": "Legkevesebb áram",
+        "best_none": "Minél lassabban, annál kevesebb",
+        "bar": "Áram 100 km-re:",
+        "car": "Autó",
+        "air_ahead": "Levegő szemből",
+        "air_behind": "Levegő hátulról",
+        "part": {
+          "tyres": "Gumik",
+          "air": "Levegő",
+          "drive": "Veszteség a hajtásban",
+          "aux": "Mellette"
+        }
+      },
+      "chart": {
+        "caption": "Áram 100 km-re minden sebességnél, alulról: gumik, levegő, veszteség a hajtásban, mellette. A vonal az Ön sebességénél áll.",
+        "speed": "sebesség, km/h",
+        "energy": "kWh 100 km-re"
+      },
+      "trick": {
+        "caption": "A két erő a kezdeti autón, szél nélkül. A kör az egyenlőséget jelöli.",
+        "force": "erő, N",
+        "tyres": "Gumik: minden sebességnél ugyanannyi",
+        "air": "Levegő: kétszeres sebesség, négyszeres erő"
+      },
+      "view_scene": "Autó oldalról, fölötte elsuhan a levegő, és egy sáv: hová megy az áram 100 km-en",
+      "view_chart": "Diagram: a 100 km-re jutó áram a sebesség függvényében, négy egymásra rakott részben",
+      "view_trick": "Diagram: a gumik és a levegő ereje a sebesség függvényében",
+      "model": {
+        "intro": "A munka erő szorozva úttal. 100 km-en minden 36 N erő egy kilowattórába kerül a kerekeknél. Elég tehát az erőket ismerni.",
+        "tyres": "A gumik ereje a súly állandó része, itt egy századrésze. A sebesség nem szerepel benne.",
+        "air": "A levegő ereje az autóhoz mért sebességének négyzetével nő. A szembeszél hozzáadódik a saját sebességhez.",
+        "air_numbers": "Kétszer olyan gyorsan az autó méterenként ugyanannyi levegővel találkozik, de kétszeres sebességet kell adnia neki, és ez négyszeres munka. A levegőre a kezdeti autónak 100 km-en 50 km/h-nál 2,1 kWh kell, 100 km/h-nál 8,4; a gumikra mindkétszer 4,9.",
+        "way": "Egy méter út árama: a két erő osztva az áram kerekekhez jutó hányadával, és hozzá az, ami mellette működik. Ez utóbbi az idővel kerül többe: minél lassabban, annál több.",
+        "way_numbers": "Ebben a modellben a kezdeti autónak 100 km-re 50 km/h-nál 9,5 kWh kell, 120 km/h-nál 21,0, 130 km/h-nál 23,5. Az út ekkor 120, 50 és 46 percig tart.",
+        "power": "A teljesítmény erő szorozva sebességgel. Ezért a levegőhöz kétszeres sebességnél nyolcszoros teljesítmény kell: négyszeres munka feleannyi idő alatt.",
+        "wind": "100 km/h-val 30 km/h szélnek szemben a levegő ereje ugyanakkora, mint 130 km/h-nál szélcsendben. A szél ekkor a kezdeti autónak 100 km-en 7,0 kWh-val kerül többe. Hátulról ugyanez a szél csak 5,2-t takarít meg: oda-vissza nem egyenlítődik ki."
+      },
+      "computed": {
+        "intro": "Állandó sebességnél nincs mit lépésről lépésre követni: minden képletben áll. Két sebesség következik belőlük.",
+        "equal": "Az egyenlőség: itt a két erő egyforma. Nehéz autó később éri el, magas és szögletes hamarabb.",
+        "best": "Az a sebesség, amellyel az út a legkevesebb áramba kerül: ennél gyorsabban a levegő többet kér, mint amennyit a mellette működőkön nyerünk. Előbb az egész km/h-k között keressük, majd felezéssel.",
+        "best_numbers": "0,5 kW-tal mellette 29 km/h-nál van, 3 kW-tal 53-nál. Ha semmi sem működik mellette, nincs ilyen: minél lassabban, annál kevesebb. Hogy valódi autóknál előfordul, azt megmérték: 5 °C-on, sík úton egy Renault ZOE takarékos módban 37 km/h-nál, rendes módban 50-nél fogyasztott a legkevesebbet (Mamala és mások, 2023).",
+        "measured": "A gyártók kigurulni hagyják az autókat, és jelentik az amerikai környezetvédelmi hivatalnak, az EPA-nak, mekkora erők fékezik őket. A 2025-ös lista egyik Toyota Corollájára a modell 100 km/h-nál 2,9 %-kal kevesebbet ad a jelentettnél, a lista középső személyautójára 6 %-kal. Ennél a középső autónál az egyenlőség 80 km/h-nál van, a kezdeti autónál 76-nál.",
+        "assumed": "Feltevés a kezdeti autó (1800 kg, 0,65 m², a súly századrészével fékező gumik, 0,5 kW mellette), és az, hogy mindig az áram 82,5 %-a jut a kerekekhez. Ez a közepe annak, amit az amerikai energiaügyi minisztérium a villanyhajtásra megad: 15–20 % veszteség.",
+        "left_out": "Kimaradt a gyorsítás és a fékezés a közben visszatérő árammal, a dombok, a kanyarok, az eső, az oldalszél és a töltés vesztesége. A valódi gumik nagyobb sebességnél valamivel többet is kérnek: a 2019-es autóknál a nem a levegőtől eredő rész (a gumik, meg a fékek némi súrlódása) 24-ről 105 km/h-ra mintegy 30 %-kal nőtt. A benzinmotor pedig nem illik ebbe a modellbe, mert vesztesége erősen függ a terheléstől."
+      },
+      "sweet": {
+        "trick": "A gyors autózás azért fogyaszt olyan sokat, mert a levegő a sebességgel drágul, a gumik alig. Lassan haladva a gumik a nagy tétel, és a több sebesség alig látszik. Az egyenlőség fölött főleg a levegőért fizetünk.",
+        "numbers": "A kezdeti autón a gumik mindig 177 N-nal húznak vissza. A levegő 50 km/h-nál 75 N-nal nyom, 100-nál 302 N-nal, és 76 km/h-nál a kettő egyenlő. 120 km/h-nál a kerekeknél végzett munka 71 %-a megy a levegőbe, tehát nem mind.",
+        "wind": "A levegőnél nem az számít, mit mutat a sebességmérő, hanem milyen gyorsan találkozik az autóval. Állítson be 30 km/h hátszelet, és menjen 30-cal: a csíkok megállnak.",
+        "real": "A nehezebb autó minden sebességnél ugyanannyival kerül többe: 500 kg ára 1,7 kWh 100 km-en. A magasabb a városban alig, az autópályán nagyon érezhető: 0,65 helyett 1 m² 50 km/h-nál 1,4 kWh-val, 120 km/h-nál 7,9-cel több."
+      },
+      "symbols": {
+        "FR": "a gumik ereje a haladással szemben",
+        "cR": "gördülési ellenállási tényező, itt 0,010",
+        "m": "az autó tömege a vezetővel",
+        "g": "nehézségi gyorsulás, 9,81 m/s²",
+        "FL": "a levegő ereje a haladással szemben",
+        "rho": "a levegő sűrűsége, 1,2041 kg/m³ 20 °C-on",
+        "cwA": "légellenállási felület: tényező szorozva homlokfelülettel",
+        "v": "az autó sebessége",
+        "w": "szembeszél, hátulról negatív",
+        "E": "áram az akkumulátorból, energiaként",
+        "s": "út",
+        "eta": "az áram kerekekhez jutó hányada, 0,825",
+        "PN": "a mellette működők teljesítménye",
+        "PL": "teljesítmény a levegővel szemben",
+        "vequal": "az a sebesség, ahol a levegő és a gumik ugyanannyiba kerülnek",
+        "vbest": "az úthoz a legkevesebb áramot kérő sebesség"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cruising": {
+          "tonne": {
+            "title": "Egy tonna kerekeken: 98,1 N",
+            "setting": "1000 kg-os autó.",
+            "reads": "A súly századrésze a gumik erejeként tartja vissza az autót.",
+            "why": "A gumik erejét ellenőrzi. Kézzel: 1000 kg · 9,81 m/s² · 0,01 = 98,1 N."
+          },
+          "eightfold": {
+            "title": "Kétszeres sebesség, nyolcszoros teljesítmény",
+            "setting": "160 km/h a 80 km/h-val szemben, szél nélkül.",
+            "reads": "A levegővel szembeni teljesítmény a sebesség köbével nő.",
+            "why": "A köböt ellenőrzi. A forrás 10 és 80 lóerőt ad meg, nyolcszor annyit."
+          },
+          "headwind": {
+            "title": "Százzal a szél ellen: 14,2 kW",
+            "setting": "100 km/h 30 km/h széllel szemben.",
+            "reads": "Az erőnél a két sebesség összege számít, a teljesítménynél ezen felül csak az autóé.",
+            "why": "Azt ellenőrzi, hogyan számít a szél. Kézzel, a forrás képletével: 14,175 kW."
+          },
+          "equal": {
+            "title": "Levegő és gumik egyenlők: 76 km/h",
+            "setting": "A kezdeti autó.",
+            "reads": "A két erő egyenlővé téve és a sebességre megoldva.",
+            "why": "Az egyenlőséget ellenőrzi. Kézzel: a gumik 176,58 N-ja 21,24 m/s-ot ad, vagyis 76,5 km/h-t.",
+            "step": "Mindkét képlet a forrásokban áll. Egyenlővé téve, ½·ρ·c_w·A·v² = c_r·m·g, és v-re megoldva megadják a sebességet."
+          },
+          "thrifty": {
+            "title": "Legkevesebb áram fűtéssel: 53 km/h",
+            "setting": "A kezdeti autó 3 kW-tal mellette, szél nélkül.",
+            "reads": "Szél nélkül az úthoz a legkevesebb áramot kérő sebesség egy köbgyök.",
+            "why": "Az oldal keresését ellenőrzi, amely nem használja ezt a képletet. Kézzel: 52,84 km/h.",
+            "step": "Az útra jutó fogyasztás gördülés + levegő + fűtés/v. Ott a legkisebb, ahol a deriváltja nulla: ρ·c_w·A·v/η = P/v², tehát v³ = η·P/(ρ·c_w·A), ahol η = 0,825."
+          },
+          "coasting": {
+            "title": "Kiguruló autó: 478,5 N",
+            "setting": "1531 kg-os Toyota Corolla 100 km/h-nál.",
+            "reads": "A gyártó három tényezőt jelent: egy állandót, egyet a sebességgel és egyet a sebesség négyzetével szorozva.",
+            "why": "A két erőt együtt ellenőrzi egy megmért autón. Az oldal 464,7 N-t ad, 2,9 %-kal kevesebbet, mert a középső rész hiányzik belőle; 5 % megengedett. A 0,677 m² légellenállási felület a lista ugyanazon sorából való."
+          }
+        }
+      },
+      "symbols": {
+        "cruising_FR": "a gumik ereje a haladással szemben",
+        "cruising_cR": "gördülési ellenállási tényező",
+        "cruising_m": "az autó tömege a vezetővel",
+        "cruising_g": "nehézségi gyorsulás",
+        "cruising_PL": "teljesítmény a levegővel szemben",
+        "cruising_rho": "a levegő sűrűsége",
+        "cruising_cwA": "légellenállási felület",
+        "cruising_v": "az autó sebessége",
+        "cruising_w": "szembeszél",
+        "cruising_vequal": "sebesség az egyenlőségnél",
+        "cruising_vbest": "a legkevesebb áramot kérő sebesség",
+        "cruising_eta": "az áram kerekekhez jutó hányada",
+        "cruising_PN": "a mellette működők teljesítménye",
+        "cruising_F": "a kiguruló autót fékező erő",
+        "cruising_A": "a lista állandó tényezője",
+        "cruising_B": "tényező szorozva a sebességgel",
+        "cruising_C": "tényező szorozva a sebesség négyzetével"
+      }
+    }
+  }
+}

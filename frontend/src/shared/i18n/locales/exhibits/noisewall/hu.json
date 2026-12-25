@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "noisewall": {
+      "view_scene": "Út, fal és fül oldalról: egy hang hullámai átfutnak a fal peremén, és mögötte lefelé hajlanak.",
+      "view_bands": "Oszlopok nyolc oktávra: mennyit bocsát ki a jármű, és ebből mennyi jut át a falon.",
+      "view_detour": "Görbék a fényre és három hangra: mennyit vesz el a perem a kerülő hosszától függően.",
+      "at": {
+        "wall": "Egy út, egy fal, mögötte egy kert. Onnan a teherautót már nem látni, de hallani igen: a hang átjön a fal peremén, és mögötte lefelé hajlik. A fény is ezt teszi, csak olyan kevéssé, hogy nem vesszük észre.",
+        "page": "Itt Ön építi a falat, mögé állítja a fület, és kiválasztja a kirajzolt hangot. Az oszlopok mutatják, mennyit vesz el a fal az egyes hangmagasságokból."
+      },
+      "play": {
+        "title": "Egy fal az út mellett",
+        "hint": "Válasszon egy mély és egy magas hangot, és hasonlítsa össze, mennyi jut a fal mögé. Aztán emelje a fület, amíg át nem lát a falon.",
+        "caption": "Méretarányos, a hullámok erősen lassítva: a választott hang minden hullámhegye, a fal mögött annál halványabb, minél gyengébb. Vastag vonal: az út a peremen át; szaggatott: az egyenes út.",
+        "caption_some": "Méretarányos, a hullámok erősen lassítva; ennél a hangnál {{step}} hullámhegyből csak egy látszik, a fal mögött annál halványabb, minél gyengébb. Vastag vonal: az út a peremen át; szaggatott: az egyenes út.",
+        "vehicle": "Mi hajt el",
+        "vehicles": {
+          "lorry": "Teherautó",
+          "car": "Személyautó"
+        },
+        "tone": "Kirajzolt hang (Hz)",
+        "wall": "A fal magassága",
+        "wall_hint": "A talajtól a peremig. A modellben a fal vékony, tömör és végtelen hosszú.",
+        "ear": "A fül magassága",
+        "ear_hint": "1,6 m: valaki a kertben áll. 2 m fölött: egy ház ablakánál.",
+        "behind": "A fül a fal mögött",
+        "behind_hint": "Milyen messze van a fül a faltól.",
+        "road": "Az út a fal előtt",
+        "road_hint": "Milyen messze van a jármű a faltól. Minél közelebb, annál hosszabb a kerülő.",
+        "speed": "Sebesség",
+        "speed_hint": "A sebességgel a gumik zaja gyorsabban nő, mint a motoré.",
+        "tiles": "Ennyit vesz el a fal",
+        "whole": "a teljes zajból",
+        "from_engine": "csak a motorból",
+        "from_tyres": "csak a gumikból",
+        "from_road": "egy egész útból",
+        "light": "ilyen mélyen jutna fény az árnyékba",
+        "sound_hint": "Zaj, amelyben minden oktáv olyan erős, mint a számítás szerint. A kis hangszórók a két legmélyebbet alig adják vissza; fejhallgatóval a legjobb.",
+        "place": "Hallható",
+        "places": {
+          "behind": "fallal",
+          "open": "fal nélkül"
+        },
+        "status": {
+          "shadow": "A peremen át az út {{detour}} hosszabb az egyenesnél. {{hz}} Hz-en a fal {{loss}} dB-t vesz el; a teljesítmény {{share}} %-a érkezik meg.",
+          "most": "A peremen át az út {{detour}} hosszabb az egyenesnél. {{hz}} Hz-en a fal {{loss}} dB-t vesz el: ennél többet a modell egy peremtől nem vár.",
+          "seen": "A fül átlát a falon az útra. A perem {{hz}} Hz-en így is elvesz {{loss}} dB-t.",
+          "nothing": "A fül átlát a falon az útra. {{hz}} Hz-en a fal semmit sem vesz el."
+        }
+      },
+      "chart": {
+        "level": "hangteljesítmény, dB",
+        "octave": "oktáv … Hz körül",
+        "caption": "Körvonal: amit a jármű kibocsát. Kitöltve: ami ebből átjut a falon, a levegőben megtett út nélkül, amely minden hangot egyformán gyengít. Fölötte a különbség dB-ben.",
+        "loss": "amit a perem elvesz, dB",
+        "detour": "kerülő a peremen át",
+        "light": "fény",
+        "detour_caption": "Ugyanaz a görbe négyszer: a fényre, valamint 8000, 1000 és 63 Hz-re; jobbra tízes hatványokban. Szaggatva: a kerülő az Ön falánál, ha az útban áll."
+      },
+      "model": {
+        "intro": "Ahol a fal elzárja az egyenes utat, a hangnak a peremen át vezető út marad. Csak az számít, mennyivel hosszabb: a kerülő.",
+        "detour": "A kerülő a járműtől a peremig és onnan a fülig vezető szakasz, levonva belőle az egyenes szakaszt. Ha a fül átlát a falon, negatívnak számít.",
+        "fresnel": "Hogy egy kerülő hosszú-e, azt a hullámhossz dönti el. A japán Maekawa 1968-ban megmérte, mennyi hang vész el egy ernyő mögött, és a Fresnel-szám, vagyis a fél hullámhosszakban mért kerülő szerint ábrázolta. Ez a képlet elég jól követi az ábráját:",
+        "loss": "Minél hosszabb a kerülő és minél rövidebb a hullám, annál több vész el. Ha a perem épp érinti a látóvonalat, 4,8 dB. A modell egyetlen peremnek legfeljebb 20 dB-t enged, ahogy az ISO 9613-2 szabvány is; nulla alatt nullának veszi.",
+        "numbers": "Az oldal megnyitásakor a fal 3 m magas, az út 8 m-re előtte, a fül 20 m-re mögötte van: a kerülő 53 cm. A legmélyebb, 63 Hz körüli oktávból ez 8,4 dB-t vesz el, a teljesítmény hetede marad; 2000 Hz-től 20 dB-t, századrésze marad. A fal előtt a teherautó legerősebb oktávja az 1000 Hz körüli, mögötte a 63 Hz körüli.",
+        "real": "A valódi falak kevesebbet tudnak. Az USA közúti hivatala 5 dB-lel számol, amint a fal eltakarja a kilátást, és minden további méterre nagyjából 1,5 dB-lel: erre a falra ez 8,8 dB lenne. A modell szemközti járműre 17,4 dB(A)-t, egész útra 13,8 dB(A)-t ad. Az (A) azt jelenti, hogy minden hangmagasság nagyjából úgy számít, ahogy a fül hallja.",
+        "left_out": "A modell kihagyja: a talajt, amely visszaveri és elnyeli a hangot; a fal végeit és azt, ami átmegy rajta; a hangot visszaverő házakat; és a levegőt. A szél és az eltérő hőmérsékletű légrétegek elgörbítik a hang útját.",
+        "decibel": "Mi az a decibel, és miért nem lehet a decibeleket egyszerűen összeadni:"
+      },
+      "computed": {
+        "source": "A kiinduló zaj a zajtérképek európai módszeréből, a CNOSSOS-EU-ból származik. Ez oktávonként megadja, milyen erősek a gumik és a motor, és hogyan nő ez a sebességgel; a számok 70 km/h-ra vannak felírva. Mindkettő az út fölött 5 cm-rel lévő pontból jön, és teljesítményük összeadódik.",
+        "weighting": "Ezután a számítás minden oktávból levonja, amit a fal elvesz, a fül szerint súlyozza, és összeadja a teljesítményeket.",
+        "road": "Egy egész út: járművek a fültől minden irányban. A távoliaknál a falon át vezető út alig hosszabb az egyenesnél, és a fal kevesebbet vesz el tőlük. A megmaradó részt egyenlő szögekre átlagoljuk; ezt a képletet itt vezetjük le.",
+        "closed": "Mind zárt képlet, időbeli lépések nélkül. A képen a hullámok körök a jármű körül, a fal mögött pedig ívek a perem körül; hogy egy ív mennyire halvány, azt ugyanez a képlet adja."
+      },
+      "sweet": {
+        "answer": "A trükk: minden hullám elhajlik egy peremnél, de a kerülőt a saját hosszához méri. Amíg ebben a modellben csak a századrésze marad, a kerülő 2,4 hullámhossz lehet. Egy 63 Hz-es hangnál ez 13 m, 1000 Hz-nél 83 cm, 8000 Hz-nél 10 cm. A fénynél a milliméter ezredrésze.",
+        "light": "Ezért nem látunk a sarkon túlra. Egy 63 Hz-es hullám 5,4 m hosszú, a zöld fényé tízmilliószor rövidebb. Ugyanezzel a képlettel a kezdeti falnál a fény csak 14 mm-re jutna az árnyékba, 20 m-rel a fal mögött mérve, amíg századrésze marad. A hang előtt az egész kert nyitva áll.",
+        "weighted": "Hogy a fal mögött „a moraj marad, a sziszegés eltűnik”, az a hangmagasságokra igaz, nem a motorra és a gumikra. A gumik is 1000 Hz körül a legerősebbek. dB(A)-ban a kezdeti fal a motorból 17,2-t, a gumikból 17,5-öt vesz el: majdnem ugyanannyit. A fül súlyozása nélkül 11 és 16 dB, mert a motor sok mély hangot ad.",
+        "slits": "Hogy a fény is elhajlik a peremeknél, az akkor látszik, ha a nyílás elég keskeny:",
+        "whisper": "Fordítva: a rövid hullámok engedelmeskednek a tükörnek, a hosszúak elfutnak mellette:"
+      },
+      "symbols": {
+        "delta": "kerülő a peremen át",
+        "a": "az út távolsága a faltól",
+        "b": "a fül távolsága a faltól",
+        "H": "a fal magassága",
+        "h": "a fül magassága",
+        "s": "a hangforrás magassága az út fölött, 0,05 m",
+        "loss": "amit a fal a hangból elvesz",
+        "lambda": "hullámhossz: 343 m/s osztva a frekvenciával",
+        "LR": "a gumik hangteljesítménye egy oktávban",
+        "LM": "a motor hangteljesítménye egy oktávban",
+        "tyres": "a táblázat számai a gumikra",
+        "engine": "a táblázat számai a motorra",
+        "v": "sebesség",
+        "v0": "a sebesség, amelyre a táblázat szól: 70 km/h",
+        "loss_road": "amit a fal egy egész útból egy oktávban elvesz",
+        "loss_k": "amit a k irányban lévő járműből vesz el",
+        "n": "az egyenlő szögek száma, 90"
+      }
+    },
+    "checks": {
+      "cases": {
+        "noisewall": {
+          "touch": {
+            "title": "A perem érinti a látóvonalat: 5 dB",
+            "setting": "1 m-es fal, a fül 3,375 m magasan, 20 m-rel mögötte; az út 8 m-re előtte.",
+            "reads": "Mennyit vesz el egy fal, amely épp eltakarja a kilátást.",
+            "why": "A görbe kezdetét ellenőrzi a közúti hivatal ökölszabályán. A képlet 4,77 dB-t ad, a szabály 5-re kerekít; ezért a tűrés."
+          },
+          "chart": {
+            "title": "Maekawa görbéje, másképp közelítve: 14,9 dB",
+            "setting": "A kezdeti fal: 3 m magas, 8 m út, 20 m kert; az 500 Hz körüli oktáv.",
+            "reads": "Mennyit vesz el a fal ebből az oktávból Yamamoto és Takagi képlete szerint.",
+            "why": "Az oldal képletét ugyanannak a mért görbének egy második, pontosabb közelítésén ellenőrzi. A kettő 0,4 dB-lel tér el."
+          },
+          "tanh": {
+            "title": "Egy harmadik képlet: 12,1 dB",
+            "setting": "Ugyanaz a fal; a 250 Hz körüli oktáv.",
+            "reads": "Mennyit vesz el a fal ebből az oktávból egy mérnökiroda képlete szerint.",
+            "why": "Az oldal képletét egy más felépítésűn ellenőrzi. 0,6 dB-lel térnek el: ennyire pontos az egész."
+          },
+          "lorry": {
+            "title": "A teherautó 70 km/h-nál: 108 dB",
+            "setting": "Teherautó 70 km/h-val; az 1000 Hz körüli oktáv.",
+            "reads": "A gumik és a motor együttes hangteljesítménye.",
+            "why": "A számítás kiinduló zaját ellenőrzi a táblázaton. 70 km/h-nál a sebesség mindkét képletből kiesik."
+          },
+          "rule": {
+            "title": "Mennyit tudnak a valódi falak: 8,8 dB",
+            "setting": "A kezdeti fal; az egész utat hasonlítjuk össze, nem az egyetlen járművet.",
+            "reads": "5 dB a látóvonalnál és 1,5 dB minden e fölötti méterre.",
+            "why": "Megmutatja, mennyivel van a modell a tapasztalat fölött: 13,8 dB(A)-t ad, több mint másfélszer annyit. Hiányzik belőle a talaj, a fal vége és a szél; ezért a tág tűrés."
+          },
+          "light": {
+            "title": "Fény ugyanazon fal mögött: 14 mm",
+            "setting": "A kezdeti fal, 20 m-rel mögötte mérve; 550 nm-es zöld fény.",
+            "reads": "Milyen mélyen az árnyékban érkezik még meg a fény századrésze.",
+            "why": "Az oldal kérdésére adott választ ellenőrzi: ugyanaz a képlet, csak a fény hullámhosszával.",
+            "step": "A képlet akkor éri el a 20 dB-t, ha a kerülő 40-szerese osztva a hullámhosszal 97: ez 1,33 ezred milliméter. Pitagorasz szerint az út 13,7 mm-rel az árnyék határa alatt lesz ennyivel hosszabb; ezt felezéssel keressük, az oldal közelítése nélkül."
+          }
+        }
+      },
+      "symbols": {
+        "noisewall_loss": "amit a fal elvesz",
+        "noisewall_delta": "kerülő a peremen át",
+        "noisewall_lambda": "hullámhossz",
+        "noisewall_N": "Fresnel-szám: a kerülő fél hullámhosszakban",
+        "noisewall_L": "együttes hangteljesítmény",
+        "noisewall_AR": "gumik, a táblázatból: 105,3 dB",
+        "noisewall_AM": "motor, a táblázatból: 104,6 dB",
+        "noisewall_H": "a fal magassága, 3 m",
+        "noisewall_H0": "a magasság, ahol a látóvonal a falat éri, 0,49 m",
+        "noisewall_y": "mélység az árnyékban, ahol századrész marad",
+        "noisewall_a": "az úttól a falig, 8 m",
+        "noisewall_b": "a faltól a fülig, 20 m"
+      }
+    }
+  }
+}

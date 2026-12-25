@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "flock": {
+      "at": {
+        "roost": "Al atardecer, los estorninos dan vueltas sobre su dormidero, a veces por decenas de miles, y toda la bandada gira como un solo animal. ¿Quién marca la dirección?",
+        "play": "Aquí vuelan 400 aves, al principio cada una en una dirección al azar. Cada una conoce una sola regla: vuela como vuelan en promedio tus vecinas. Al hacerlo, cada una se equivoca un poco. Usted decide cuánto se equivocan, a qué distancia están y en quién se fijan. «Asustar» revuelve todas las direcciones.",
+        "real": "En quién se fijan los estorninos de verdad lo dedujeron unos investigadores en Roma a partir de fotografías: en diez bandadas de hasta 2600 aves eran en promedio de seis a siete vecinas, sin importar a qué distancia volaran (Ballerini y otros, 2008)."
+      },
+      "view_flock": "La bandada desde arriba y, al lado, la dirección media",
+      "view_order": "El orden de la bandada en los últimos 400 pasos",
+      "view_trick": "El orden a la larga, según cuánto se equivocan las aves",
+      "play": {
+        "title": "Una bandada, una regla",
+        "hint": "Deje volar a las aves hasta que se pongan de acuerdo. Luego asústelas y fíjese en la nueva dirección común.",
+        "startle": "Asustar",
+        "sight": "Cada ave se fija en",
+        "sight_seven": "las siete más cercanas",
+        "sight_distance": "todas en un círculo",
+        "speed_usual": "Normal",
+        "speed_fast": "Rápido",
+        "error": "Error, como máximo ±",
+        "error_hint": "Es lo máximo que un ave se desvía de la dirección media, a la izquierda o a la derecha. Con 180° solo cuenta el azar.",
+        "spacing": "Distancia entre las aves",
+        "spacing_unit": "radios",
+        "spacing_hint": "La distancia media, medida con el radio del círculo en el que un ave se fija en las demás. La imagen se aleja a la vez: si separa la bandada, el círculo se hace más pequeño. Si cada una se fija en las siete más cercanas, la distancia no cambia nada.",
+        "caption": "El ave grande y las aves en las que se fija en este momento tienen colores propios. La que sale por un borde vuelve a entrar por el opuesto. Cuanto más larga es la flecha de la derecha, más de acuerdo está la bandada.",
+        "order_tile": "Orden, ahora mismo",
+        "long_tile": "Orden, a la larga",
+        "ceiling_tile": "Con este error, como máximo",
+        "watched_tile": "El ave grande se fija en",
+        "seen_tile": "En el círculo, repartidas al azar",
+        "status": {
+          "still": "Ninguna se equivoca. Una vez que todas vuelan igual, así se queda. La dirección no la ha decidido nadie.",
+          "one": "A la larga, {{order}} % de orden: una bandada con una dirección común, sin que nadie la guíe.",
+          "loose": "A la larga, {{order}} % de orden: hay una dirección común, pero oscila, y muchas vuelan de otra manera.",
+          "groups": "A la larga, {{order}} % de orden: las aves solo se ponen de acuerdo a ratos y en grupos.",
+          "none": "A la larga, {{order}} % de orden: ya no es una bandada. El error puede más que la regla. El puro azar daría {{chance}} %.",
+          "apart": "Demasiado separadas: repartidas al azar, en el círculo solo habría en promedio {{seen}} más. A la larga, {{order}} % de orden. Con una distancia de {{spacing}} radios sería del {{close}} %."
+        }
+      },
+      "scene": {
+        "heading": "dirección media",
+        "order": "Orden",
+        "percent": "{{order}} %",
+        "step": "Paso {{step}}"
+      },
+      "chart": {
+        "axis_order": "Orden en %",
+        "axis_steps": "Pasos",
+        "now": "orden de las aves",
+        "long": "media a la larga",
+        "caption": "Hasta qué punto las aves están de acuerdo. 100 % significa que todas vuelan exactamente igual. Si cada una vuela a cualquier parte, queda en promedio un 4 %."
+      },
+      "trick": {
+        "axis_error": "Error, como máximo ± °",
+        "axis_order": "Orden a la larga en %",
+        "seven": "las siete más cercanas, a cualquier distancia",
+        "distance": "todas en el círculo, distancia {{spacing}}",
+        "others": "otras distancias",
+        "ceiling": "si todas buscan la misma dirección",
+        "caption": "El punto es su ajuste. Cuanto más separadas están las aves, más a la izquierda cae la línea del círculo. La línea de las siete más cercanas se queda donde está."
+      },
+      "sweet": {
+        "nobody": "Nadie dirige. Cada ave solo se adapta a las que mira, y estas a otras. Si en algún lugar vuelan por azar unas pocas más en la misma dirección, eso se extiende de vecina a vecina hasta que casi todas se suman. Qué dirección se impone lo decide el azar.",
+        "error": "Esto solo funciona mientras la regla pueda más que el error. Si cada una se fija en las siete más cercanas, a la larga queda un 91 % de orden con ±20°, un 45 % con ±60° y solo un 13 % con ±100°. Que funcione se debe al promedio: los errores de las vecinas van a la izquierda y a la derecha y en parte se anulan.",
+        "apart": "Igual de importante es en quién se fija cada una. Si cuentan todas las de un círculo fijo, una bandada densa aguanta incluso más error, porque en el círculo hay más de siete. Pero si se separa, las aves se pierden de vista: con ±40°, el orden baja del 89 % al 33 %. Con las siete más cercanas se queda en el 75 %, por muy separadas que estén las aves.",
+        "real": "Ballerini y otros sospechan que por eso los estorninos se fijan en un número fijo de vecinas: su bandada se vuelve continuamente más densa y más suelta, por ejemplo cuando ataca un halcón, y aun así no debe deshacerse. ¿Y quién empieza un giro? Si nada externo lo provoca, entre los estorninos de verdad son unas pocas aves del borde; desde ellas recorre toda la bandada (Attanasi y otros, 2014)."
+      },
+      "model": {
+        "intro": "Tamás Vicsek y otros publicaron el modelo en 1995 para muchas cosas que se mueven juntas: bandadas de aves, bancos de peces, rebaños y bacterias. En cada paso, todas las aves hacen lo mismo a la vez.",
+        "rule": "Primero: sumar como flechas la dirección propia y las de las aves observadas y tomar la dirección de la suma. Segundo: desviarse un ángulo al azar. Tercero: volar un tramo en línea recta, todas a la misma velocidad.",
+        "whom": "En el modelo de Vicsek cuentan todas las de un círculo fijo. Ballerini y otros hicieron que, en el mismo modelo, cada ave se fijara en un número fijo de vecinas. En los estorninos habían encontrado 6,5 ± 0,9; aquí son siete.",
+        "order": "El orden es la longitud de la flecha de dirección media. Si todas vuelan igual es 1, es decir, 100 %. Si las direcciones se anulan, es cero.",
+        "ceiling": "Aunque todas las aves busquen exactamente la misma dirección, el error las hace distintas. En promedio no hay más orden que ese. Con ±60° es del 83 %.",
+        "seen": "Son las demás aves que hay en promedio en el círculo si todas están repartidas al azar. Con una distancia de medio radio son 12,5; con dos radios, solo 0,8. Cuando las aves siguen su regla se apiñan, y son más."
+      },
+      "computed": {
+        "system": "Aquí no hay ninguna ecuación diferencial. El navegador aplica la regla a las 400 aves paso a paso. Un paso dura hasta que cada una ha volado la quinta parte de la distancia media.",
+        "chance": "Si cada una vuela a cualquier parte, las flechas no se anulan del todo. Con 400 aves queda en promedio un 4 % de orden.",
+        "long": "Los valores a la larga están calculados de antemano, cada uno como media de 8000 pasos. Esos recorridos empiezan con todas las direcciones iguales, y los primeros 400 pasos no cuentan. Si la bandada empieza revuelta, como arriba, puede tardar unos cientos de pasos en ponerse de acuerdo.",
+        "figure": "Hemos comparado con una figura de 1995, también con 400 aves y un círculo fijo. Con ±30° coincide bien: 94 % de orden aquí, 91 % allí. Con ±60°, nuestra bandada, con un 77 %, es más ordenada que la de entonces, con un 69 %. Un segundo programa, escrito de forma independiente, da lo mismo que el nuestro; de dónde viene la diferencia no lo sabemos.",
+        "left_out": "Se ha omitido que las aves quieren guardar distancia y permanecer juntas; aquí las mantiene juntas el campo cerrado. También la altura, el viento, las distintas velocidades y el halcón. Y si con muchísimas aves el orden desaparece poco a poco o de golpe fue largo tiempo objeto de discusión entre especialistas; con 400 aves no se puede ver."
+      },
+      "symbols": {
+        "s": "dirección de la i-ésima ave, como flecha de longitud 1",
+        "U": "las aves en las que se fija, y ella misma",
+        "R": "giro del ángulo ξ",
+        "xi": "error, sorteado de nuevo en cada paso",
+        "a": "mayor error posible",
+        "x": "lugar de la i-ésima ave, en distancias medias",
+        "v": "camino en un paso, 0,2 distancias medias",
+        "phi": "orden, de 0 a 1",
+        "phimax": "orden si todas buscan la misma dirección",
+        "phi0": "orden medio si cada una vuela a cualquier parte",
+        "N": "número de aves, 400",
+        "n": "otras aves en el círculo, en promedio",
+        "d": "distancia media, medida con el radio del círculo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "flock": {
+          "ceiling": {
+            "title": "Mismo objetivo, pero impreciso",
+            "setting": "Error ±60°; al principio todas vuelan igual, luego un solo paso.",
+            "reads": "La media del coseno sobre todos los ángulos de −60° a +60°.",
+            "why": "Comprueba cuánto orden cuesta el error por sí solo. 400 aves se equivocan al azar, por eso el valor puede desviarse un 3 %.",
+            "step": "Todos los ángulos entre −a y +a son igual de probables. De través al objetivo común las flechas se anulan; a lo largo queda de cada una el coseno de su error. Su media es sen a dividido entre a."
+          },
+          "chance": {
+            "title": "Solo azar",
+            "setting": "Error ±180°, las siete más cercanas.",
+            "reads": "La longitud media de la suma de 400 flechas en direcciones al azar, dividida entre 400.",
+            "why": "Comprueba que con el mayor error ya no se trasluce ninguna regla. El recorrido es aleatorio; por eso el valor puede desviarse un 2 %."
+          },
+          "calm": {
+            "title": "La figura de 1995, error pequeño",
+            "setting": "Error ±30°, todas en el círculo, distancia 0,5.",
+            "reads": "Vicsek y otros indican la anchura total del error, es decir, 2a. Allí se lee alrededor de 0,91.",
+            "why": "Compara el orden a la larga con el de Vicsek y otros. También calcularon con 400 aves y un campo de diez radios de ancho. Leído de la figura, el valor es solo aproximado; por eso puede desviarse un 5 %."
+          },
+          "loud": {
+            "title": "La figura de 1995, error grande",
+            "setting": "Error ±60°, todas en el círculo, distancia 0,5.",
+            "reads": "De la misma figura, con el doble de error: alrededor de 0,69.",
+            "why": "Muestra dónde esta página se aparta de la figura. Nuestra bandada es más ordenada que la de 1995, y también la de un segundo programa escrito de forma independiente; por eso aquí se admite un 15 %."
+          },
+          "seen": {
+            "title": "Cuántas hay en el círculo",
+            "setting": "Distancia 0,5, todas en el círculo, antes del primer paso.",
+            "reads": "399 aves más, por la parte del campo que ocupa el círculo.",
+            "why": "Comprueba en quién se fija un ave dentro del círculo, también más allá del borde del campo. Los lugares se sortean, por eso el valor puede desviarse un 5 %.",
+            "step": "Todos los lugares del campo son igual de probables. La probabilidad de que cada una de las otras 399 aves esté en el círculo es, pues, la parte del campo que este ocupa."
+          },
+          "apart": {
+            "title": "Separada, y nada cambia",
+            "setting": "Error ±20°, las siete más cercanas, distancia 2.",
+            "reads": "El orden con distancia 2, dividido entre el de distancia 0,5, ambos tras 60 pasos.",
+            "why": "Comprueba que con las siete más cercanas el círculo no influye. Sin él ya no queda ninguna longitud con la que la bandada pudiera notar cuánto se ha separado."
+          }
+        }
+      },
+      "symbols": {
+        "flock_phi": "orden, de 0 a 1",
+        "flock_a": "mayor error posible",
+        "flock_N": "número de aves",
+        "flock_eta": "anchura total del error",
+        "flock_va": "orden, tal como lo llaman Vicsek y otros",
+        "flock_n": "otras aves en el círculo, en promedio",
+        "flock_r": "radio del círculo, en distancias medias",
+        "flock_L": "lado del campo, en distancias medias",
+        "flock_d": "distancia media, medida con el radio del círculo"
+      }
+    }
+  }
+}

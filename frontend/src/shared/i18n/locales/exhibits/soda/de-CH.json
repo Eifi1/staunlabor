@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "soda": {
+      "at": {
+        "shut": "Eine Flasche Sprudel steht da, fest verschlossen. Keine Blase ist zu sehen.",
+        "open": "Eine Drehung am Deckel: Es zischt, und überall steigen Blasen auf. In einem Liter mit 7 g Kohlendioxid stecken 3.8 Liter Gas.",
+        "try": "Drehen Sie den Deckel auf und wieder zu, wärmen Sie die Flasche, trinken Sie sie halb leer oder geben Sie ein Minzbonbon hinein. Alles ist gerechnet, für Wasser mit Kohlendioxid. Wie schnell das Gas entweicht, ist an Messungen angepasst oder angenommen."
+      },
+      "view_scene": "Eine Flasche mit Druckanzeige, darin Kohlendioxid als Punkte; daneben eine Mulde in der Wand, stark vergrössert, aus der eine Blase wachsen kann",
+      "view_course": "Das gelöste Kohlendioxid über der Zeit nach dem Öffnen",
+      "view_trick": "Was Wasser an Kohlendioxid hält, über dem Druck, bei 5, 20 und 40 °C",
+      "scene": {
+        "gauge": "Druck innen",
+        "closed": "verschlossen",
+        "after_h": "nach {{t}} Stunden",
+        "after_min": "nach {{t}} Minuten",
+        "zoom_scratch": "Kratzer im Glas, vergrössert",
+        "zoom_mint": "Mulde im Bonbon, vergrössert",
+        "zoom_still": "glattes Glas, vergrössert",
+        "critical": "Blasen wachsen ab {{r}} µm",
+        "shut": "der Druck hält sie klein",
+        "none": "keine Mulde, keine Blase",
+        "grows": "die Blase wächst",
+        "small": "zu klein: keine Blase"
+      },
+      "chart": {
+        "axis_h": "Stunden",
+        "axis_min": "Minuten",
+        "stops": "ab hier keine Blasen mehr",
+        "taste": "ab hier schal",
+        "caption": "Wie viel Kohlendioxid in einem Liter gelöst ist, nach dem Öffnen. Punktiert die Voraussage, durchgezogen, was schon vorbei ist."
+      },
+      "trick": {
+        "axis": "Druck des Kohlendioxids in bar",
+        "outside": "eine Atmosphäre",
+        "caption": "Was Wasser bei 5, 20 und 40 °C hält. Quer die 7 g eines Getränks, unten der Druck, den sie brauchen. Unter einer Atmosphäre bleiben 2.7, 1.7 und 1.1 g."
+      },
+      "play": {
+        "title": "Eine Drehung am Deckel",
+        "hint": "Der Knopf dreht den Deckel auf und zu. Ein ganzer Lauf dauert zwölf Sekunden: je nach Mulden sind das fünf Minuten, eine Stunde oder zwölf Stunden.",
+        "open": "Aufdrehen",
+        "shut": "Zudrehen",
+        "germs": "Mulden, aus denen Blasen wachsen",
+        "kinds": {
+          "scratch": "Feine Kratzer",
+          "mint": "Minzbonbon",
+          "still": "Keine"
+        },
+        "caption": "Links die Flasche: Die Punkte sind Kohlendioxid, so dicht, wie es gerechnet ist, im Getränk und darüber. Rechts die Wand, stark vergrössert, mit gefangenem Gas; gestrichelt die kleinste Blase, die wachsen kann.",
+        "celsius": "Temperatur",
+        "celsius_hint": "Mit 7 g drückt eine neue Flasche bei 5 °C mit 2.6 bar, bei 45 °C mit 6.8.",
+        "grams": "Kohlendioxid in einem Liter",
+        "grams_hint": "Cola hat rund 7 bis 8 g. Nach jeder Drehung am Deckel steht der Regler auf dem, was dann gelöst war.",
+        "litres": "Getränk in der Flasche",
+        "litres_hint": "Neu ist es ein Liter, und darüber sind 40 mL Gas. Zum Trinken wird die Flasche geöffnet und gleich wieder verschlossen.",
+        "gauge_tile": "Druck in der Flasche",
+        "left_tile": "Gelöst",
+        "holds_tile": "Unter einer Atmosphäre des Gases hält Wasser",
+        "gas_tile": "Kohlendioxid in der Flasche, als Gas",
+        "critical_tile": "Blasen wachsen aus Mulden ab",
+        "no_critical": "keine wächst",
+        "neck_tile": "Vom Gas sitzt über dem Getränk",
+        "stops_tile": "Die Blasen enden nach",
+        "no_bubbles": "keine Blasen",
+        "still_shut": "noch zu",
+        "status": {
+          "shut": "Das Gas im Hals drückt mit {{bar}} bar und hält {{left}} g Kohlendioxid in jedem Liter. Keine Blase kann wachsen.",
+          "again": "Wieder zu. Im Gleichgewicht sitzen {{neck}} % des übrigen Gases über dem Getränk, {{left}} g/L sind gelöst, und innen sind es {{bar}} bar. Sobald sich dieser Druck aufgebaut hat, wächst keine Blase mehr.",
+          "bubbles": "Um {{left}} g in jedem Liter zu halten, bräuchte es {{needs}} bar, und draussen ist 1 bar. Aus Mulden ab {{critical}} µm wachsen Blasen, und die hier haben {{size}} µm.",
+          "silent": "Noch sind {{left}} g/L gelöst, aber keine Blase wächst: Mulden von {{size}} µm sind jetzt zu klein. Gas entweicht nur an der Oberfläche.",
+          "still": "Ohne Mulden wächst keine Blase. Noch sind {{left}} g/L gelöst, und Gas entweicht nur an der Oberfläche.",
+          "flat": "Schal: Nur noch {{left}} g/L sind gelöst. Bei Schaumwein braucht es 1.2 g/L, damit man ein Prickeln spürt."
+        }
+      },
+      "model": {
+        "intro": "Ständig wechseln Moleküle vom Gas ins Wasser und andere zurück. Ist die Flasche lange genug zu, sind es gleich viele. Dann gehören der Druck im Hals und die gelöste Menge zusammen.",
+        "henry": "Wasser hält umso mehr von einem Gas, je stärker dieses Gas darauf drückt, und umso weniger, je wärmer es ist. Das ist das Gesetz von William Henry.",
+        "henry_numbers": "Bei 25 °C nimmt ein Liter Wasser 0.0336 mol je bar auf, bei 0 °C gut doppelt so viel. Eine neue Flasche mit 7 g in jedem Liter drückt darum bei 20 °C mit 4.0 bar. Gemessen haben Tom Kuntzleman und Andrea Sturgis in Limonadeflaschen meist 2.7 bis 4.7 bar.",
+        "germ": "Die Haut einer Blase zieht sie zusammen, umso stärker, je kleiner sie ist. Das Gas im Getränk muss gegen diese Haut und gegen die Luft draussen ankommen. Nur Blasen über dem Radius r_k wachsen, kleinere verschwinden. In die Formel gehört der Druck in Pascal: 1 bar sind 100 000 Pa.",
+        "germ_numbers": "Gleich nach dem Öffnen sind das 0.5 µm, ein halber Tausendstelmillimeter. Mitten im Wasser entsteht eine so grosse Blase kaum je von selbst. Darum wachsen Blasen dort, wo schon Gas gefangen ist: in feinen Kratzern, in Staub und Fasern oder in den Mulden eines Minzbonbons.",
+        "stop": "Umgestellt sagt dieselbe Formel, wie viel Gas noch gelöst ist, wenn aus Mulden vom Radius r keine Blasen mehr kommen.",
+        "stop_numbers": "Kratzer von 5 µm lassen bei 20 °C noch 2.2 g/L zurück, ein Drittel. In diesem Modell ist es nach 36 Minuten so weit, mit einem Tempo, das an Champagner angepasst ist. Das Bonbon ist in 4 Minuten fertig, hört mit Mulden von 1.8 µm aber schon bei 3.0 g/L auf. Der Rest entweicht nur an der Oberfläche. Wird das Getränk wärmer, kommen wieder Blasen.",
+        "nyos": "Auch ein See kann so viel Gas halten. In der Tiefe des Nyos-Sees in Kamerun löst sich Kohlendioxid aus dem Untergrund, und der Druck des Wassers hält es dort. Am 21. August 1986 kam es plötzlich heraus und erstickte viele Menschen und Tiere in den Dörfern der Umgebung. Heute lassen Rohre das Gas nach und nach ab."
+      },
+      "computed": {
+        "shut": "Die verschlossene Flasche ist hier immer im Gleichgewicht: Ihr Gas verteilt sich auf das Getränk und den Raum darüber.",
+        "sealed": "Was im Getränk ist, folgt Henrys Gesetz, was darüber ist, dem Gasgesetz, und zusammen sind es n Mol. In einer wieder verschlossenen Flasche kommt zu p noch eine Atmosphäre Luft.",
+        "half": "Darum wird die halb leere Flasche schal. Öffnen Sie eine mit 7 g, trinken Sie die Hälfte und verschliessen Sie sie sofort: Dann sitzen 54 % des übrigen Gases über dem Getränk, und statt 6.7 bleiben 3.1 g/L gelöst. In der vollen Flasche wären es 6.4.",
+        "way_out": "Das erste Glied sind die Blasen; es fällt weg, sobald c unter c* liegt. Das zweite ist die Oberfläche; sie gibt Gas ab, bis fast nichts mehr übrig ist.",
+        "pace": "Beide Glieder klingen ab wie ein Zerfall, und die Lösung ist eine Formel ohne kleine Schritte. Das Tempo der Kratzer ist an Champagner in einem hohen Glas angepasst, der in 15 Minuten von 7.4 auf 3 g/L fiel. Diese Messung prüft also nichts. Das Tempo des Bonbons ist gemessen, an einem Stück in einem halben Liter und nahe der Grenze; ein starkes Getränk schäumt schneller. Für eine ruhige Flasche haben wir keine Messung gefunden. Angenommen ist, dass sie in vier Stunden die Hälfte verliert. Dann ist sie nach zehn Stunden schal.",
+        "left_out": "Weggelassen sind Zucker, Säure und Alkohol, die k verschieben, der Schaum und das Wachsen der Blasen im Steigen. Wärme ändert auch das Tempo. Eine verschlossene Flasche, die man nicht schüttelt, braucht lange bis zum Gleichgewicht, und durch Kunststoff geht in Monaten Gas verloren. Ein kleiner Teil des Gases wird zu Kohlensäure."
+      },
+      "sweet": {
+        "where": "Das Gas war im Getränk selbst. Seine Moleküle schwimmen einzeln zwischen den Wassermolekülen, und einzelne Moleküle sieht man nicht. Im Hals der neuen Flasche sitzen nur 4 %, aber dieses bisschen Gas hält mit seinem Druck alles andere fest.",
+        "pressure": "Damit bei 20 °C 7 g in einem Liter gelöst bleiben, braucht es 4.2 bar Kohlendioxid. Nach dem Aufdrehen drückt nur noch die Luft mit einer Atmosphäre. In einer Blase hält das Gas unter diesem Druck nur 1.7 g im Liter. Alles darüber will in Blasen hinaus.",
+        "germ": "Auf einmal geht das nicht. Eine Blase braucht eine Mulde, in der schon Gas gefangen ist, und davon gibt es wenige. Deshalb prickelt der Sprudel in diesem Modell noch nach einer halben Stunde, und deshalb schäumt er mit einem Minzbonbon sofort: Auf seiner rauen Oberfläche sind Hunderttausende solcher Mulden."
+      },
+      "symbols": {
+        "c": "gelöstes Kohlendioxid",
+        "M": "Masse eines Mols Kohlendioxid, 44.01",
+        "k": "wie gut Wasser das Gas löst, bei 25 °C 0.0336",
+        "T": "Temperatur vom absoluten Nullpunkt aus",
+        "p": "Druck des Kohlendioxids über dem Getränk",
+        "rk": "kleinster Radius, bei dem eine Blase wächst",
+        "gamma": "Oberflächenspannung des Wassers, 0.072",
+        "p0": "Luftdruck draussen, 101 325",
+        "cs": "gelöstes Kohlendioxid, bei dem die Blasen aufhören",
+        "r": "Radius der Mulde",
+        "n": "Kohlendioxid in der ganzen Flasche",
+        "V": "Getränk in der Flasche",
+        "VH": "Raum über dem Getränk, bei der neuen Flasche 0.04",
+        "R": "Gaskonstante, 0.08314",
+        "t": "Zeit seit dem Öffnen",
+        "kb": "Tempo der Blasen",
+        "ks": "Tempo der Oberfläche",
+        "ca": "was die Luft im Wasser hält, unter 0.001"
+      }
+    },
+    "checks": {
+      "cases": {
+        "soda": {
+          "held": {
+            "title": "4 bar halten rund 6 g",
+            "setting": "Eine neue Flasche bei 25 °C, in der 4 bar herrschen.",
+            "reads": "Kuntzleman und Kuntzleman: 0.0336 mol je Kilogramm und bar, mal 4 bar, mal 44.01 g/mol. Sie runden auf 6 g.",
+            "why": "Prüft Henrys Gesetz an der Zahl, mit der auch die Seite rechnet. Geprüft ist also die Rechnung, nicht die Konstante."
+          },
+          "cold": {
+            "title": "Kaltes Wasser hält mehr",
+            "setting": "Eine neue Flasche bei 5 °C; verglichen wird, was ein Liter je bar hält.",
+            "reads": "Rolf Sanders Sammlung: 0.034 mol je Liter und bar bei 25 °C, mit 2400 K für die Temperatur.",
+            "why": "Prüft die Konstante und ihre Temperatur an einer anderen Sammlung. Die Seite liegt 1.5 % tiefer."
+          },
+          "table": {
+            "title": "Die Tabelle der Abfüller: 3.72 atm",
+            "setting": "Eine neue Flasche bei 10 °C, in der 8.57 g/L gelöst sind.",
+            "reads": "Tabelle der Universität von Florida: 3.72 atm lösen bei 10 °C 4.37 Volumen Gas, je 1.96 g/L.",
+            "why": "Prüft den Druck in der Flasche an der Tabelle, nach der man Getränke mit Gas versetzt. Die Seite liegt 1.4 % höher."
+          },
+          "germ": {
+            "title": "Die kleinste Mulde: ein halber Mikrometer",
+            "setting": "Eben geöffnet, 6 g/L gelöst, 25 °C.",
+            "reads": "Kuntzleman und Kuntzleman schätzen für dieselben Werte 0.5 µm.",
+            "why": "Prüft den kleinsten Radius, bei dem eine Blase wächst. Die Seite rechnet 0.47 µm, die Quelle rundet."
+          },
+          "candy": {
+            "title": "Wo das Bonbon aufhört",
+            "setting": "Ein Minzbonbon in einem halben Liter Wasser mit 4.8 g/L bei 20 °C, nach einer Minute.",
+            "reads": "Gemessen in fünf Versuchen: Unter 3.2 ± 0.4 g/L kommen kaum noch Blasen. Die Mulden sind demnach 1.8 ± 0.7 µm gross.",
+            "why": "Prüft die Grenze an einer Messung. Die Grösse der Mulden haben die Forscher aus dieser Grenze berechnet; geprüft ist also, ob Formel und Konstanten zusammenpassen. Die Seite rechnet 3.05."
+          },
+          "half": {
+            "title": "Halb leer und wieder zu",
+            "setting": "Ein halber Liter mit 6.7 g/L, verschlossen bei 20 °C; darüber 0.54 Liter.",
+            "reads": "Liger-Belair und Cilindre: In der verschlossenen Flasche bleibt die Gasmenge gleich und teilt sich auf Getränk und Raum darüber auf. Dazu kommt eine Atmosphäre Luft.",
+            "why": "Prüft den Druck in der wieder verschlossenen Flasche. Die Quelle nennt das Gleichungssystem, die Zahl ist hier ausgerechnet.",
+            "step": "Je Liter Getränk sind 6.7/44.01 mol da. Auf ein bar Druck nimmt das Getränk 0.0382 mol auf und der Raum darüber 0.54/(0.5·24.37) mol. Teilen gibt den Druck des Gases."
+          }
+        }
+      },
+      "symbols": {
+        "soda_c": "gelöstes Kohlendioxid",
+        "soda_k": "was ein Liter je bar aufnimmt, bei 5 °C",
+        "soda_p": "Druck des Kohlendioxids",
+        "soda_rk": "kleinster Radius, bei dem eine Blase wächst",
+        "soda_cs": "gelöstes Kohlendioxid, bei dem die Blasen aufhören",
+        "soda_pi": "Druck in der Flasche, mit der Luft"
+      }
+    }
+  }
+}

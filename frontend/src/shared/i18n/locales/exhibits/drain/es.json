@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "drain": {
+      "at": {
+        "vessel": "Un recipiente de vidrio de 30 cm de ancho está lleno de agua; en el centro de su fondo hay un desagüe. Una bomba devuelve el agua por el borde: el nivel se mantiene y el agua gira despacio en el recipiente.",
+        "funnel": "Sobre el desagüe la superficie se hunde en un embudo estrecho en el que el agua gira a toda velocidad. De lado parece una manguera de aire colgada en el agua.",
+        "valve": "Con una válvula usted ajusta cuánta agua sale. ¿El embudo se hace más hondo o menos cuando sale más?"
+      },
+      "view_scene": "El recipiente de lado, con el embudo sobre el desagüe",
+      "view_chart": "A qué velocidad gira el agua a cada distancia del eje",
+      "view_trick": "Las velocidades con la mitad, el mismo y el doble de caudal",
+      "play": {
+        "title": "Abrir el desagüe",
+        "hint": "Ajuste el caudal y el giro. «×2» duplica el caudal, «÷2» lo reduce a la mitad, «Hasta el fondo» lo ajusta para que el embudo llegue justo al fondo. Los puntos de la superficie muestran a qué velocidad gira allí el agua.",
+        "half": "Reducir el caudal a la mitad",
+        "double": "Duplicar el caudal",
+        "to_floor": "Hasta el fondo",
+        "outflow": "Caudal",
+        "outflow_hint": "Cuánta agua sale por el desagüe en un minuto. Más caudal estira más el remolino. Las marcas: 4 L/min como en esta página y el caudal con el que el embudo llega al fondo. No puede salir más de lo que deja pasar el desagüe en caída libre.",
+        "swirl": "Giro en el borde",
+        "swirl_hint": "A qué velocidad gira el agua en el borde, a 15 cm del eje. Sin giro no hay embudo. Las marcas: 5 cm/s como en esta página y 11,8 cm/s, el giro en el tanque de Clemens y Duinmeijer.",
+        "drain": "Diámetro del desagüe",
+        "drain_hint": "Un desagüe más estrecho deja pasar la misma agua más deprisa y estira más el remolino. Las marcas: 2 cm como en esta página y 4,4 cm como en Clemens y Duinmeijer.",
+        "depth": "Profundidad del agua",
+        "depth_hint": "Qué profundidad tiene el agua lejos del eje. Las marcas: 50 cm como en esta página y 90 cm como en el tanque de Clemens y Duinmeijer.",
+        "caption": "El recipiente de lado, cortado por el eje y a escala: la superficie con el embudo sobre el desagüe, a trazos el nivel lejos del eje. Los puntos de la superficie giran tan deprisa como el agua allí, a cámara lenta si se elige. Debajo, el desagüe con su caudal.",
+        "level": "{{cm}} cm de agua",
+        "air": "¡Aire!",
+        "funnel": "Profundidad del embudo",
+        "core": "Radio del núcleo",
+        "fastest": "Agua más rápida",
+        "spin": "Vueltas del núcleo",
+        "critical": "Embudo en el fondo desde",
+        "never": "nunca, sin giro",
+        "pull": "Estiramiento a",
+        "through": "En el desagüe",
+        "bucket": "Girando como un todo: centro más bajo",
+        "status": {
+          "funnel": "El embudo llega a {{s}} cm de hondo. Cerca del eje el agua gira a {{v}} m/s, el núcleo {{turns}} veces por segundo.",
+          "reaches": "El embudo llega hasta el desagüe: se arrastra aire hacia abajo. Ocurre a partir de {{q}} L/min.",
+          "still": "Sin giro no hay embudo: el agua sale en línea recta y la superficie queda plana."
+        }
+      },
+      "chart": {
+        "caption": "A qué velocidad gira el agua a cada distancia del eje, la distancia en escala logarítmica. A trazos el vórtice lineal sin núcleo; fina, el agua si girara como un todo, como en el cubo giratorio, con la misma velocidad en el borde. Punteado el radio del núcleo, el punto el agua más rápida.",
+        "axis_r": "Distancia al eje",
+        "axis_v": "m/s",
+        "core": "núcleo",
+        "bucket": "cubo"
+      },
+      "trick": {
+        "caption": "El mismo giro, tres caudales: la mitad que en esta página, el mismo, el doble. Más caudal estira el núcleo más delgado, el agua más rápida va más deprisa, el embudo es más hondo.",
+        "curve": "{{q}} L/min: {{s}} cm"
+      },
+      "model": {
+        "intro": "El modelo es el vórtice de Burgers, una solución exacta de las ecuaciones de Navier-Stokes, tal como Odgaard (1986) lo aplicó a un desagüe: el giro viene del borde, el desagüe adelgaza el núcleo y la superficie sigue a la presión.",
+        "swirl": "Cuando el agua fluye hacia el eje conserva su momento angular: distancia por velocidad sigue igual. A la mitad de distancia del eje gira el doble de rápido, como en un vórtice lineal. La circulación Γ resume el giro en el borde.",
+        "swirl_numbers": "Con 5 cm/s en el borde, a 15 cm del eje, Γ = 0,047 m²/s; a 1 cm del eje serían ya 0,75 m/s.",
+        "burgers": "El vórtice de Burgers: en el núcleo, dentro del radio c, el agua gira como un cuerpo rígido, fuera como el vórtice lineal. Además fluye hacia el eje a −a·r y hacia abajo a 2a·z; ese estiramiento mantiene estrecho el núcleo frente a la fricción.",
+        "burgers_numbers": "El agua es más rápida a 1,121 radios del núcleo del eje.",
+        "pull": "La hipótesis de Odgaard para un desagüe: el agua se acelera de manera uniforme hacia abajo, desde cero en la superficie hasta la velocidad media del desagüe en el fondo. De ahí sale el estiramiento a.",
+        "pull_numbers": "Con 4 litros por minuto por un desagüe de 2 cm bajo 50 cm de agua, pasa por el desagüe a 0,21 m/s, y a vale 0,21 por segundo.",
+        "eddy": "Cerca del núcleo el flujo se vuelve inquieto y pequeños remolinos añaden su fricción. Odgaard supone esta viscosidad turbulenta proporcional a la circulación.",
+        "eddy_numbers": "En esta página ν_t = 3,8·10⁻⁶ m²/s, casi cuatro veces la viscosidad del agua sola. El radio del núcleo es así 6,0 mm; el agua gira más deprisa a 6,7 mm del eje, a 0,80 m/s, y el núcleo da 33 vueltas por segundo.",
+        "slope": "Donde el agua gira, la presión baja hacia el eje. La superficie está en todas partes bajo la misma presión del aire y por eso baja con ella: su pendiente es v²/(g·r).",
+        "depth": "Sumado desde el eje hasta muy lejos, da la profundidad del embudo. Como c² cae con 1/Q, crece con el caudal Q: el doble de caudal, el doble de hondo.",
+        "depth_numbers": "En esta página son 11,0 cm, con 8 litros por minuto 22,0 cm, con 2 litros 5,5 cm. Con 18,2 litros por minuto el embudo llega al fondo y entra aire en el desagüe; más de 59 litros por minuto no los admite el desagüe ni en caída libre. El doble de giro hace el embudo 2,3 veces más hondo, no cuatro: con el giro crece también la viscosidad turbulenta.",
+        "bucket": "Para comparar, el cubo giratorio: si el agua gira como un todo, con la misma velocidad en el borde, su superficie sube hacia el borde como un paraboloide.",
+        "bucket_numbers": "Su centro queda solo 0,13 mm por debajo del borde. El embudo del remolino es más de 800 veces más hondo: solo el momento angular que el agua lleva hacia el eje convierte un poco de giro en una rotación rápida.",
+        "measured": "Medidos, los embudos son menos hondos. Andersen y sus colegas (2003) encontraron que la mayor parte del agua no baja desde la superficie: fluye en una capa delgada por el fondo hacia el centro y vuelve a subir alrededor de un estrecho «tubo de desagüe» de agua que cae. Cerca de la superficie el remolino se estira por eso menos de lo que dice la hipótesis de Odgaard. Clemens y Duinmeijer (2016) encontraron que el modelo sobrestima mucho la profundidad: en su tanque, de 90 cm de hondo, da ya 36,5 cm con 2,5 m³/h y más que toda la profundidad con 4,3 m³/h. Pero sus embudos sí se hicieron más hondos con el caudal, y mucho más claramente que con el giro."
+      },
+      "computed": {
+        "system": "La superficie sigue una ecuación diferencial ordinaria de primer orden cuyo lado derecho depende solo de la distancia r: se integra desde r hasta muy lejos, sin pasos de tiempo.",
+        "surface": "La superficie a la distancia r en forma cerrada: J sale de integrar por partes, E₁ es la integral exponencial. En el eje J = 2 ln 2, muy lejos 1/x, el vórtice lineal.",
+        "solved": "Se calculan estas formas cerradas, E₁ hasta 1 con su serie y más allá con su fracción continua; el navegador calcula las mismas líneas que el servidor. Los puntos de la superficie avanzan v(r)/r imagen a imagen, en tiempo real o a cámara lenta.",
+        "left_out": "Se deja fuera: cómo llega de verdad el agua al desagüe, por la capa límite del fondo (Andersen y sus colegas); la tensión superficial en la punta del embudo y las burbujas que se desprenden allí; las ondas en el embudo; el agua que el embudo desplaza y que sube el nivel; que el agua no es igual de rápida en todo el desagüe; cómo se crea el giro y cómo se pierde en las paredes."
+      },
+      "sweet": {
+        "trick": "El agua se lleva su momento angular cuando fluye hacia el eje: a la mitad de distancia gira el doble de rápido, como una patinadora que recoge los brazos. En el centro la fricción la frena, y allí gira un núcleo como un cuerpo rígido. Qué grosor tiene ese núcleo lo decide el desagüe: tira del agua hacia abajo y estira el remolino, el núcleo se adelgaza y gira más deprisa, y la superficie baja con el cuadrado de la velocidad.",
+        "numbers": "En esta página el doble de caudal, 8 en vez de 4 litros por minuto, hace el núcleo √2 veces más delgado, 4,2 en vez de 6,0 mm, y el agua más rápida √2 veces más veloz, 1,13 en vez de 0,80 m/s: el embudo es el doble de hondo, 22,0 en vez de 11,0 cm. Sin giro la superficie queda plana, por mucho que salga."
+      },
+      "symbols": {
+        "v": "velocidad a la que el agua gira alrededor del eje",
+        "r": "distancia al eje",
+        "Gamma": "circulación: el giro en el borde",
+        "R": "radio del recipiente",
+        "vR": "velocidad del agua en el borde",
+        "c": "radio del núcleo",
+        "nut": "viscosidad con la viscosidad turbulenta",
+        "a": "estiramiento: cuánto se acelera el agua hacia abajo",
+        "vrvz": "velocidad hacia el eje y hacia abajo",
+        "z": "profundidad bajo la superficie",
+        "Q": "caudal",
+        "D": "diámetro del desagüe",
+        "H": "profundidad del agua lejos del eje",
+        "nu": "viscosidad del agua",
+        "k": "factor de Odgaard",
+        "h": "altura de la superficie",
+        "g": "aceleración de la gravedad",
+        "s": "profundidad del embudo",
+        "dh": "cuánto más bajo queda el centro que el borde",
+        "omega": "velocidad angular del cubo",
+        "J": "forma de la superficie, sin unidad",
+        "x": "distancia al cuadrado, en radios del núcleo",
+        "E1": "integral exponencial",
+        "t": "variable de integración"
+      }
+    },
+    "checks": {
+      "cases": {
+        "drain": {
+          "lautrup": {
+            "title": "El ejemplo de Lautrup: 2,8 cm",
+            "setting": "El vórtice del ejemplo de Lautrup: radio del núcleo 1 cm, velocidad angular del núcleo 63 por segundo; en esta página 4,2 cm/s en el borde y 1,27 L/min de caudal.",
+            "reads": "Lautrup: integrando la pendiente de la superficie del vórtice interpolante desde el eje hasta el infinito, la depresión central tiene k·Ω²c²/g₀ de hondo, con k = 0,693147 por integración numérica. Ejemplo: radio del núcleo 1 cm, diez vueltas por segundo, Ω = 63 s⁻¹: la depresión llega a 2,8 cm.",
+            "why": "Comprueba la profundidad del embudo con la fórmula de Lautrup: 0,693147 · (63 s⁻¹)² · (0,01 m)² / 9,80665 m/s² = 2,805 cm; la página calcula con ln 2."
+          },
+          "surface": {
+            "title": "La superficie a 1 cm del eje: 2,79 cm más baja",
+            "setting": "El recipiente de esta página: 4 L/min, 5 cm/s en el borde, desagüe de 2 cm, 50 cm de agua.",
+            "reads": "Lautrup: con presión constante en la superficie libre, dh/dr = v²/(g₀·r). Clemens y Duinmeijer: la velocidad de Burgers con a = 2Q/(πD²H) y ν_t = ν + kΓ, k ≈ 6·10⁻⁵. Agua a 20 °C: 1,0016 mPa·s y 0,9982071 g/cm³.",
+            "why": "Comprueba la forma cerrada de la superficie, con E₁, frente a la pendiente de Lautrup sumada a mano desde 1 cm hasta muy lejos: 2,79 cm por debajo del nivel lejano."
+          },
+          "odgaard": {
+            "title": "El tanque de Clemens y Duinmeijer: 36,5 cm",
+            "setting": "Su tanque: 0,90 m de agua, salida de 0,044 m, 2,5 m³/h, Γ = 0,111 m²/s; en esta página 41,7 L/min y 11,8 cm/s en el borde.",
+            "reads": "Clemens y Duinmeijer: la profundidad del núcleo de aire es (1/g)·(Γ/2π)²·∫(1 − exp(−ar²/(2ν_t)))² r⁻³ dr. Según Odgaard, a = 2Q/(πD²H), porque Vz = 2az en z = H es la velocidad media en la salida, y ν_t = ν + kΓ con k ≈ 6·10⁻⁵.",
+            "why": "Comprueba la profundidad de la página con la integral de la fuente sumada a mano: a = 0,2537 por segundo, ν_t = 7,66·10⁻⁶ m²/s, 36,52 cm. Su núcleo de aire medido era menos hondo: el modelo sobrestima mucho la profundidad, escriben."
+          },
+          "core": {
+            "title": "El agua más rápida: a 6,72 mm del eje",
+            "setting": "El recipiente de esta página.",
+            "reads": "Clemens y Duinmeijer escriben la velocidad de Burgers como Γ/(2πr)·[1 − exp(−1,25 r²/r_c²)] = Γ/(2πr)·[1 − exp(−ar²/(2ν_t))]; el agua es más rápida en r = r_c, como muestran muchas mediciones.",
+            "why": "Comprueba dónde encuentra la página el agua más rápida: √(2,5 · ν_t/a) = 6,72 mm según la fuente, 6,74 mm en la página. El 1,25 de la fuente es el exacto 1,2564 con dos decimales: un 0,26 % en el radio; se permite un 0,5 %."
+          },
+          "burgers": {
+            "title": "El vórtice de Burgers a 1 cm del eje: 0,703 m/s",
+            "setting": "El recipiente de esta página.",
+            "reads": "Wikipedia: el vórtice de Burgers tiene v_r = −αr, v_z = 2αz y v_θ = Γ/(2πr)·(1 − exp(−αr²/(2ν))), con la tasa de deformación α y la circulación Γ. Clemens y Duinmeijer: α = 2Q/(πD²H), y en lugar de ν va ν_t = ν + kΓ.",
+            "why": "Comprueba la velocidad que dibuja la página: los 0,75 m/s del vórtice lineal, frenados por el núcleo a 0,703 m/s."
+          },
+          "bucket": {
+            "title": "El cubo giratorio: 0,127 mm",
+            "setting": "El recipiente de esta página, girando como un todo con 5 cm/s en el borde.",
+            "reads": "Menker y Herczyński: la superficie de un líquido en rotación es el paraboloide z(r) = αr² + d con α = ω²/(2g).",
+            "why": "Comprueba la comparación de la página: ω = 0,05/0,15 por segundo, el borde α·R² = 0,127 mm por encima del centro. El embudo es más de 800 veces más hondo."
+          }
+        }
+      },
+      "symbols": {
+        "drain_depth": "profundidad de la depresión",
+        "drain_k": "coeficiente de Lautrup",
+        "drain_Omega": "velocidad angular del núcleo",
+        "drain_c": "radio del núcleo",
+        "drain_h": "altura de la superficie",
+        "drain_L": "nivel lejos del eje",
+        "drain_v": "velocidad alrededor del eje",
+        "drain_Gamma": "circulación",
+        "drain_a": "estiramiento",
+        "drain_nut": "viscosidad con la viscosidad turbulenta",
+        "drain_r": "distancia al eje",
+        "drain_HD": "profundidad del núcleo de aire",
+        "drain_Q": "caudal",
+        "drain_D": "diámetro de la salida",
+        "drain_H": "profundidad del agua",
+        "drain_nu": "viscosidad del agua",
+        "drain_kO": "factor de Odgaard",
+        "drain_rc": "radio del agua más rápida",
+        "drain_alpha": "tasa de deformación",
+        "drain_z": "altura de la superficie",
+        "drain_alphaP": "inclinación del paraboloide",
+        "drain_d": "altura del centro",
+        "drain_omega": "velocidad angular",
+        "drain_R": "radio del recipiente",
+        "drain_vR": "velocidad en el borde"
+      }
+    }
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "maglev": {
+      "at": {
+        "track": "Sotto una carrozza ci sono magneti potenti. Il binario è fatto di bobine di filo chiuse, una accanto all’altra e senza alcun collegamento alla rete. Da ferma non succede nulla, e la carrozza poggia sulle ruote. Quando corre, i magneti destano una corrente nelle bobine, e questa corrente respinge i magneti.",
+        "play": "Faccia partire la carrozza, oppure ne scelga Lei la velocità. Da quando la reggono le bobine? E che cosa succede se diventa più pesante?"
+      },
+      "view_scene": "Il fondo della carrozza visto di lato: ruote, magneti e, sotto, le bobine del binario con la loro corrente",
+      "view_chart": "La portanza e la frenata dei magneti e la resistenza dell’aria secondo la velocità, confrontate con il peso",
+      "view_trick": "Un’onda dei magneti a tre velocità: dove la corrente è più forte e come regge e frena",
+      "scene": {
+        "speed": "{{speed}} km/h →",
+        "gap": "dai magneti ai fili: {{gap}} cm",
+        "lifts": "regge",
+        "brakes": "frena",
+        "track": "Binario: bobine non collegate alla rete"
+      },
+      "chart": {
+        "up": "Forza, confrontata con il peso",
+        "along": "velocità in km/h",
+        "lift": "magneti: reggono",
+        "drag": "magneti: frenano",
+        "air": "aria: frena",
+        "weight": "peso",
+        "caption": "Dove la portanza raggiunge il peso, la carrozza si stacca. Poi i magneti frenano sempre meno. Da una tacca alla successiva la velocità è dieci volte più grande."
+      },
+      "trick": {
+        "speed": "{{speed}} km/h",
+        "lifts": "regge {{n}} %",
+        "brakes": "frena {{n}} %",
+        "caption": "Punto: la corrente viene verso di Lei; croce: si allontana. Più il colore è intenso, più è forte. Le percentuali si riferiscono alla massima portanza a questa altezza."
+      },
+      "play": {
+        "title": "Staccarsi",
+        "hint": "Faccia partire la carrozza e osservi che cosa accade a passo d’uomo. Poi scelga Lei la velocità e renda la carrozza più pesante.",
+        "caption": "Un pezzo del fondo della carrozza, lungo poco più di un metro, con i magneti più piatti del vero. Le frecce nei magneti indicano dove punta il loro polo nord. Le linee sottili sono il campo dei soli magneti. Da 1,8 km/h in su, nel disegno il binario scorre più lento che nella realtà.",
+        "speed": "Velocità",
+        "speed_hint": "Da fermo a 500 km/h. Il segno: qui la carrozza si stacca.",
+        "mass": "Massa della carrozza",
+        "mass_hint": "Il segno: 40 t, come nell’esempio di Post e Ryutov.",
+        "decay": "La corrente persiste",
+        "decay_hint": "Quanto impiega la corrente di una bobina a scendere al 37 % se nulla la sostiene. Un filo più grosso allunga questo tempo.",
+        "wave": "Onda dei magneti",
+        "wave_hint": "Il disegno dei magneti si ripete dopo questa distanza. Più è lunga, più in basso arriva il loro campo.",
+        "carried_tile": "Parte del peso retta dai magneti",
+        "gap_tile": "Dai magneti al centro dei fili",
+        "drag_tile": "I magneti frenano con",
+        "air_tile": "L’aria frena con",
+        "liftoff_tile": "Si stacca a",
+        "too_heavy": "troppo pesante",
+        "hump_tile": "Frenata massima dei magneti",
+        "hump_note": "a {{speed}} km/h",
+        "power_tile": "Potenza contro questa frenata",
+        "bounce_tile": "Oscillazioni al secondo",
+        "on_wheels": "solo quando galleggia",
+        "status": {
+          "still": "La carrozza è ferma sulle ruote. Nelle bobine non scorre corrente.",
+          "rolls": "La carrozza corre sulle ruote, che reggono ancora il {{wheels}} % del peso. Si stacca a {{liftoff}} km/h.",
+          "never": "Questa carrozza resta sulle ruote: anche ad alta velocità i magneti reggono al massimo {{most}} t, e lei pesa {{mass}} t.",
+          "floats": "La carrozza galleggia, con i magneti a {{gap}} cm sopra il centro dei fili. I magneti la frenano con {{drag}} kN."
+        }
+      },
+      "model": {
+        "intro": "Il modello segue l’Inductrack, che Richard Post e Dmitri Ryutov hanno descritto al Lawrence Livermore National Laboratory. La nostra carrozza pesa 40 t. Porta 2 m² di magneti, una superficie scelta da noi. Quando poggia sulle ruote, i magneti distano 3 cm dal centro dei fili.",
+        "lift": "Più la carrozza è veloce, più le bobine reggono, fino a un limite. Alla velocità v_t è la metà di quel limite, al doppio già l’80 %. Se la corrente persiste a lungo nella bobina, v_t è piccola.",
+        "lift_numbers": "Se la corrente scende al 37 % in 80 ms, v_t è 3,6 km/h, il passo d’uomo. La nostra carrozza si stacca a 3,8 km/h.",
+        "drag": "La stessa corrente frena anche. Sulle ruote la frenata è massima a v_t. Quando la carrozza galleggia, F è uguale al suo peso. Da lì in poi la frenata diminuisce quanto più corre.",
+        "drag_numbers": "A 3,6 km/h i magneti frenano con 374 kN, quanto pesano 38 t. A 500 km/h restano 2,8 kN, mentre l’aria frena con 58 kN. Contro la frenata dei magneti la carrozza che galleggia richiede la stessa potenza a ogni velocità, 390 kW. Dove queste correnti frenano soltanto:",
+        "hump": "Questa forte frenata prima del distacco è, nel modello, il punto più difficile. Si potrebbe aggirare: se alla partenza le ruote tenessero i magneti a 10 cm dai fili, frenerebbero al massimo con 64 kN. Se si abbassasse la carrozza solo a 36 km/h, sarebbero 39 kN, galleggiando. Secondo Wikipedia questa frenata fu uno dei motivi per cui in Giappone si abbandonò la pura repulsione.",
+        "limit": "Ecco quanto reggerebbero i magneti all’altezza y a velocità molto alta. B₀ è il campo appena sotto di loro. Verso il basso si indebolisce in fretta, tanto più in fretta quanto più corta è la loro onda λ.",
+        "limit_numbers": "Con 1 tesla, 2 m² e 3 cm sono 76 t. Se l’onda fosse lunga 20 cm invece di 50, resterebbero 25 t, e la carrozza non lascerebbe mai le ruote.",
+        "height": "Se le bobine reggono più del peso, la carrozza sale. Allora il campo presso i fili si indebolisce, finché le due forze sono uguali.",
+        "height_numbers": "A 10 km/h sono 5,1 cm, a 500 km/h 5,6 cm. A quel punto correre di più non la alza quasi più.",
+        "bounce": "Se si spinge in giù la carrozza che galleggia, le bobine la respingono con più forza. Se la si solleva, con meno. Così torna da sola al suo posto e oscilla tante volte al secondo.",
+        "bounce_numbers": "Qui sono 2,5 oscillazioni al secondo, qualunque sia il peso della carrozza. Che cosa le smorzi, il modello non lo contiene.",
+        "pulling": "Altri treni sono attirati invece che respinti. Nel Transrapid degli elettromagneti stanno sotto una rotaia d’acciaio e tirano il treno verso di essa. Funziona anche da fermo. Ma se un magnete si avvicina un po’ alla rotaia, tira più forte e tende ad avvicinarsi ancora. Perciò una regolazione deve adattare di continuo la corrente.",
+        "japan": "Come la nostra carrozza, lo SCMaglev giapponese galleggia su correnti che desta da sé. I suoi magneti sono superconduttori. Secondo Wikipedia corre su ruote finché, a 150 km/h, si solleva di 10 cm. Questo galleggia senza alcuna velocità:",
+        "motor": "A far avanzare il treno sono spesso altre bobine nel binario, questa volta alimentate. Il loro campo magnetico corre lungo il binario e trascina con sé i magneti del treno. La stessa cosa in tondo:"
+      },
+      "computed": {
+        "system": "Tutto deriva dalla corrente in una bobina sulla quale passano i magneti.",
+        "circuit": "A destra c’è ciò che spinge la corrente: il campo nella bobina cambia al ritmo dei magneti che passano. A sinistra ciò che la corrente deve vincere: la bobina si oppone a ogni cambiamento (L), e il filo ha una resistenza (R). L diviso R è il tempo τ.",
+        "solution": "Così si distribuisce la corrente lungo i magneti, confrontata con la più forte a velocità molto alta. La parte con il seno regge, quella con il coseno frena. Meno significa: si allontana da Lei.",
+        "solved": "Da qui seguono direttamente le forze e l’altezza, senza passi di tempo. A ogni velocità la pagina mostra ciò che si stabilisce in marcia uniforme. Alla partenza la velocità raddoppia ogni 1,2 s, perché il passo d’uomo si veda bene. Nessun treno vero parte così.",
+        "left_out": "Il motore è qui forte quanto serve, e le ruote girano senza attrito. La carrozza non oscilla e non si sposta di lato. La fila dei magneti non ha estremità. I fili sono sottili, e la loro resistenza non aumenta quando il campo cambia in fretta. Per l’aria Post e Ryutov stimano 8 MW a 500 km/h; noi facciamo crescere la forza con il quadrato della velocità. Secondo il loro lavoro del 2000 nessun treno simile era stato costruito a grandezza naturale, solo un piccolo modello su 20 m di binario."
+      },
+      "sweet": {
+        "late": "La corrente arriva tardi, ed è proprio questo a sollevare il treno. Se la carrozza va piano, la corrente è più forte sotto i magneti verticali. Lì il campo attraversa il filo in verticale, e la forza agisce solo lungo il binario: frena. Se va veloce, le bobine, pigre, non tengono il passo. La corrente è massima solo un quarto d’onda più tardi, sotto i magneti orizzontali. Lì il campo corre lungo il binario, e la forza punta verso l’alto.",
+        "numbers": "A 3,6 km/h le bobine raggiungono la metà della loro massima portanza e frenano con la stessa forza, il 50 % ciascuna. A un terzo di questa velocità reggono il 10 % e frenano con il 30 %. A otto volte questa velocità sono il 98 % e il 12 %.",
+        "halbach": "Anche i magneti sono disposti con astuzia. Ognuno è girato di 90° rispetto al vicino. Così i loro campi si rafforzano in basso, dove stanno le bobine, e quasi si annullano in alto. Si chiama schiera di Halbach."
+      },
+      "symbols": {
+        "F": "portanza delle bobine",
+        "Finf": "limite della portanza a velocità molto alta",
+        "v": "velocità della carrozza",
+        "vt": "velocità alla quale si raggiunge metà del limite",
+        "tau": "tempo in cui una corrente non sostenuta scende al 37 %",
+        "lambda": "onda dei magneti: distanza dopo la quale il loro disegno si ripete",
+        "k": "2π diviso per l’onda",
+        "D": "frenata dei magneti",
+        "A": "superficie dei magneti",
+        "B0": "campo appena sotto i magneti",
+        "mu0": "costante magnetica",
+        "y": "distanza dai magneti al centro dei fili",
+        "m": "massa della carrozza",
+        "g": "accelerazione di caduta libera",
+        "f": "oscillazioni al secondo",
+        "I": "corrente nella bobina",
+        "L": "induttanza della bobina: quanto si oppone ai cambiamenti",
+        "R": "resistenza della bobina",
+        "Phi0": "massimo flusso magnetico attraverso la bobina",
+        "omega": "ritmo con cui cambia il campo, come angolo al secondo",
+        "t": "tempo",
+        "x": "posto lungo i magneti nel senso di marcia, 0 sotto uno che punta in giù",
+        "Iinf": "corrente più forte a velocità molto alta"
+      }
+    },
+    "checks": {
+      "cases": {
+        "maglev": {
+          "power": {
+            "title": "Galleggiare a 500 km/h",
+            "setting": "40 t, onda di 50 cm, la corrente cala in 115 ms, 500 km/h.",
+            "reads": "Post e Ryutov: se la portanza è 200 volte la frenata, una carrozza di 40 000 kg richiede meno di 300 kW per galleggiare a 500 km/h.",
+            "why": "Verifica la frenata mentre galleggia: il peso diviso 200, per la velocità, dà 272 kW. Il tempo di 115 ms è scelto perché il rapporto sia esattamente 200 secondo la loro equazione 12."
+          },
+          "walk": {
+            "title": "Basta il passo d’uomo",
+            "setting": "40 t, onda di 50 cm, la corrente cala in 80 ms, 3,6 km/h.",
+            "reads": "Post e Ryutov: con 1 newton di portanza per watt, un valore tipico, la velocità di transizione è 1 m/s o 3,6 km/h.",
+            "why": "Verifica la velocità alla quale le bobine reggono metà del loro limite. Per questo la corrente cala esattamente in 79,6 ms."
+          },
+          "eighty": {
+            "title": "Il doppio della velocità: 80 %",
+            "setting": "100 t, onda di 50 cm, la corrente cala in 80 ms, 7,2 km/h.",
+            "reads": "Post e Ryutov: già al doppio della velocità di transizione la portanza raggiunge l’80 % del suo limite.",
+            "why": "Verifica come la portanza cresce con la velocità. Con 100 t la carrozza è troppo pesante di proposito, perché resti sulle ruote e la distanza non cambi."
+          },
+          "most": {
+            "title": "Quanto reggono 2 m² di magneti",
+            "setting": "40 t, onda di 50 cm, da ferma.",
+            "reads": "Post e Ryutov, equazione 16: la portanza per superficie dal campo, dall’onda e dalla distanza. A 1 tesla, B₀²/μ₀ equivale al peso di 80 t su ogni metro quadrato.",
+            "why": "Verifica il limite della portanza all’altezza delle ruote: 76,4 t."
+          },
+          "takeoff": {
+            "title": "Distacco a 3,8 km/h",
+            "setting": "40 t, onda di 50 cm, la corrente cala in 80 ms, 3,8 km/h.",
+            "reads": "Post e Ryutov, equazioni 10 e 16: la portanza dalla velocità, dal campo e dalla distanza. Per confronto: secondo Wikipedia lo SCMaglev giapponese si stacca a 150 km/h.",
+            "why": "Verifica l’altezza che la pagina mostra: per dimezzamenti si cerca la velocità più bassa alla quale supera 3 cm, 3,756 km/h.",
+            "step": "Staccarsi significa: portanza uguale al peso. Da F∞/(1 + (v_t/v)²) = m g segue (v_t/v)² = F∞/(m g) − 1. F∞ equivale a 76,36 t, la carrozza pesa 40 t; ne risulta 0,909. Quindi v è 3,581 km/h diviso √0,909."
+          },
+          "height": {
+            "title": "A che altezza galleggia",
+            "setting": "40 t, onda di 50 cm, la corrente cala in 80 ms, 500 km/h.",
+            "reads": "Post e Ryutov, equazione 16: ad alta velocità la portanza per superficie cala con la distanza come e^(−2ky).",
+            "why": "Verifica l’altezza a piena velocità: 5,57 cm. La formula a mano vale per una velocità infinita; a 500 km/h manca ancora lo 0,004 %. È ammesso lo 0,01 %.",
+            "step": "Galleggiando, la portanza è uguale al peso: A B₀²/μ₀ · e^(−2ky) = m g. Risolto per y: y = ln(A B₀²/(μ₀ m g))/(2k). Nel logaritmo c’è 162,3 t diviso 40 t, cioè 4,06, e 2k è 25,13 al metro."
+          }
+        }
+      },
+      "symbols": {
+        "maglev_P": "potenza contro la frenata dei magneti",
+        "maglev_m": "massa della carrozza",
+        "maglev_g": "accelerazione di caduta libera",
+        "maglev_v": "velocità della carrozza",
+        "maglev_q": "portanza divisa per frenata",
+        "maglev_vt": "velocità alla quale si raggiunge metà del limite",
+        "maglev_K": "portanza per watt: 1 N/W",
+        "maglev_F": "portanza delle bobine",
+        "maglev_Finf": "limite della portanza a velocità molto alta",
+        "maglev_A": "superficie dei magneti: 2 m²",
+        "maglev_B0": "campo appena sotto i magneti: 1 T",
+        "maglev_mu0": "costante magnetica",
+        "maglev_k": "2π diviso per l’onda dei magneti",
+        "maglev_y": "distanza dai magneti al centro dei fili"
+      }
+    }
+  }
+}

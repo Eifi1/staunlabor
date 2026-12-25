@@ -2,7 +2,7 @@
  * Mozart's dice game against a mocked engine whose answer is the real engine's
  * (`src/test/experiments.ts`): waiting for the first throw, the count of
  * different waltzes held back, every equation explained; the throws as the
- * engine throws them from the same seed (`engine-cases.json`), a whole waltz
+ * engine throws them from the same seed (`simulate/cases`), a whole waltz
  * letting the answer out and its chance said, a new waltz and ten more taking
  * the next seeds, and the sound off until asked, where the browser has none.
  */
@@ -11,7 +11,7 @@ import { fireEvent, screen } from "@testing-library/react";
 import { E, legends, mockExperiments, showAnswer } from "@/test/experiments";
 import { renderWithProviders } from "@/test/render";
 import { MozartPage } from "./mozart-page";
-import cases from "./simulate/engine-cases.json";
+import cases from "./simulate/cases/mozart.json";
 import { useTried } from "./tried";
 
 beforeEach(() => {
@@ -27,7 +27,7 @@ const batch = fill(P.batch_label, { n: 10 });
 
 /** The engine's first waltz from the page's seed, 1787. */
 const firstWaltz = () => {
-  const run = cases.mozart.runs.find((r) => r.seed === 1787 && r.count === 16);
+  const run = cases.runs.find((r) => r.seed === 1787 && r.count === 16);
   expect(run).toBeDefined();
   return run!;
 };

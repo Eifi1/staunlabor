@@ -1,0 +1,148 @@
+{
+  "experiments": {
+    "snowflake": {
+      "at": {
+        "flake": "Eine Schneeflocke auf dem dunklen Ärmel: manchmal ein Stern mit sechs Armen, manchmal ein Plättchen, meistens etwas Unregelmässiges. Gewachsen ist sie im Fallen, aus dem Wasserdampf der Luft.",
+        "play": "Hier wächst eine aus einem einzigen Eiskorn, Zelle um Zelle. Ändern Sie unterwegs das Wetter, und schauen Sie, wo man es ihr nachher ansieht."
+      },
+      "view_flake": "Eine Schneeflocke aus sechseckigen Zellen in feuchter Luft, von oben",
+      "view_reach": "Wie weit Arme und Lücken der Flocke von der Mitte reichen, Schritt um Schritt",
+      "view_corner": "Ein sechseckiges Eisplättchen und wie viel Dampf jede Zelle an einer Seite bekommt",
+      "chart": {
+        "axis_reach": "Zellen von der Mitte",
+        "axis_steps": "Schritte",
+        "tips": "Armspitzen",
+        "between": "zwischen Armen",
+        "hexagon": "Seite im Sechseck",
+        "caption": "Wie weit das Eis reicht: im längsten Arm und dort, wo es zwischen zwei Armen am weitesten kommt. Gestrichelt: So weit stünden die Seiten, wenn die Flocke ein volles Sechseck wäre."
+      },
+      "trick": {
+        "corner": "Ecke",
+        "middle": "Mitte der Seite",
+        "caption": "Links das Plättchen, darum die Zellen an seinem Rand; je grösser der Punkt, desto mehr Dampf. Rechts die farbige Seite von Ecke zu Ecke. Die Mitte ist 1."
+      },
+      "play": {
+        "title": "Eine Flocke wachsen lassen",
+        "hint": "Ändern Sie, wie viel von oben und unten kommt, während die Flocke wächst: Alle sechs Arme antworten gleich. Machen Sie dann die Luft ungleich.",
+        "given": "Wasser von oben und unten",
+        "little": "wenig",
+        "some": "mittel",
+        "much": "viel",
+        "given_hint": "Bekommt jede Zelle am Eis in jedem Schritt dazu. Wirkt sofort; ist die Flocke fertig, wächst eine neue.",
+        "vapour": "Dampf in der Luft",
+        "vapour_hint": "Wasser in jeder Luftzelle; eine Zelle mit 1 ist Eis. Eine Änderung beginnt eine neue Flocke.",
+        "uneven": "Ungleiche Luft",
+        "uneven_hint": "Um bis zu so viel weicht jede Luftzelle am Anfang vom Mittel ab, ausgelost. Eine Änderung beginnt eine neue Flocke.",
+        "finish": "Bis zum Rand",
+        "other_air": "Andere Luft",
+        "steps": "Schritte",
+        "ice": "Eiszellen",
+        "longest": "Längster Arm",
+        "shortest": "Kürzester Arm",
+        "cells": "Zellen",
+        "share": "Eis, das sechsmal vorkommt",
+        "share_note": "um 60° gedreht wieder Eis, auf allen sechs Seiten",
+        "caption": "Weiss: Eis. Orange: eben gefroren. Blau: Dampf, je heller, desto mehr. Schwarz: Zellen am Eis, die Wasser sammeln.",
+        "status": {
+          "growing": "Die Flocke wächst.",
+          "grain": "Ein einziges Eiskorn, ringsum feuchte Luft.",
+          "counted": "Eiszellen: {{ice}}, Schritte: {{steps}}.",
+          "hexagon": "Ein volles Sechseck, die Ecken {{arm}} Zellen von der Mitte.",
+          "alike": "Alle sechs Arme sind gleich und reichen {{arm}} Zellen weit.",
+          "unlike": "Die Arme reichen {{low}} bis {{high}} Zellen weit; {{share}} % des Eises kommt auf allen sechs Seiten gleich vor.",
+          "unlike_same": "Die Arme reichen alle {{arm}} Zellen weit, sind aber nicht gleich: {{share}} % des Eises kommt auf allen sechs Seiten vor.",
+          "done": "Sie ist am Rand des Modells angekommen."
+        }
+      },
+      "model": {
+        "six": "Sechs Arme hat die Flocke, weil sich Wassermoleküle im Eis zu einem Gitter aus Sechsecken ordnen. Sie beginnt als winziges sechseckiges Prisma. Dessen Ecken ragen in die feuchte Luft, fangen mehr Dampf als die Seiten und laufen voraus: sechs Ecken, sechs Arme.",
+        "cells": "Das Modell nach Clifford Reiter (2005) rechnet das mit sechseckigen Zellen nach. Die Sechs steckt also schon in seinem Gitter; dass daraus Arme werden, kommt aus der Rechnung. Jede Zelle hält etwas Wasser, und in jedem Schritt geschieht zweierlei. Erstens verteilt sich der Dampf.",
+        "spread": "Eine Luftzelle behält die Hälfte ihres Dampfes und bekommt von jeder der sechs Nachbarinnen ein Zwölftel. Eis und die Zellen am Eis geben nichts ab.",
+        "keep": "Zweitens sammelt jede Zelle am Eis, was bei ihr ankommt, und dazu einen festen Betrag von ober- und unterhalb der Ebene. Hat sie 1 erreicht, ist sie Eis.",
+        "forms": "Kommt wenig von oben und unten, entscheidet der Dampf aus der Luft, und es wachsen Farne: 1831 Eiszellen nach 1011 Schritten bei 0.4 Dampf. Kommt viel, holen die Seiten auf, und der Stern wird breit. In ganz trockener Luft bleibt es ein volles Sechseck.",
+        "alike": "Warum gleichen sich die Arme? Kein Arm weiss vom anderen. Alle sechs erleben zur selben Zeit dasselbe Wetter, und jede Änderung hinterlässt an allen dieselbe Spur. Weil jede Flocke auf einem eigenen Weg durch die Wolke fällt, sehen zwei grosse, verzweigte Flocken so gut wie nie genau gleich aus.",
+        "uneven": "Im Modell genügt wenig, um das zu stören. Weicht jede Luftzelle am Anfang um höchstens 1 % ab, kommen in der ausgelosten Luft dieser Seite nur noch 72 % des Eises auf allen sechs Seiten gleich vor. Die Arme sind trotzdem fast gleich lang, 47 bis 48 Zellen; verschieden sind ihre Seitenarme.",
+        "real": "Echter Schnee ist mehr als dieses Modell. Weniger als 0.1 % der Flocken haben die ideale sechszählige Form. Ukichiro Nakaya züchtete 1936 den ersten künstlichen Schneekristall und zeigte, wie die Form von Temperatur und Feuchte abhängt: Plättchen, Säulen, Nadeln, Sterne. Farnartige Sterne entstehen nur um −15 °C in sehr feuchter Luft; selten messen sie über 10 mm. Das Modell kennt keine Temperatur und keine dritte Dimension.",
+        "others": "Sechsecke aus einem ganz anderen Grund:"
+      },
+      "symbols": {
+        "u": "Dampf in einer Zelle, als Anteil einer Zelle Eis",
+        "u_after": "Dampf in ihr nach dem Schritt",
+        "u_six": "Dampf in den sechs Nachbarzellen; null, wo Eis ist oder eine Zelle am Eis",
+        "w": "gesammeltes Wasser einer Zelle am Eis; ab 1 ist sie Eis",
+        "w_after": "ihr Wasser nach dem Schritt",
+        "u_rim": "Dampf, der in diesem Schritt bei ihr ankommt",
+        "gamma": "Wasser von oben und unten je Schritt: 0.0005, 0.01 oder 0.05",
+        "t": "Zeit, in Schritten",
+        "D": "Diffusionszahl, in Zellenbreiten im Quadrat je Schritt",
+        "laplace": "wie stark der Dampf ringsum den Dampf hier übertrifft (Laplace-Operator)"
+      },
+      "sweet": {
+        "corner": "Eine Ecke hat mehr Luft um sich als eine Seite. Um ein Plättchen, dessen Ecken acht Zellen von der Mitte stehen, bekommt im Modell eine Zelle an der Ecke 2.3-mal so viel Dampf wie eine in der Mitte der Seite. Bei vier Zellen ist es das 2.0-Fache, bei sechzehn das 2.7-Fache: Je grösser das Plättchen, desto grösser der Vorteil.",
+        "arms": "Was vorausläuft, ragt noch weiter in frische Luft und bekommt noch mehr. So werden aus Ecken Arme, und an den Armen auf dieselbe Weise Seitenarme. Bremsen kann das im Modell nur Wasser, das alle Zellen am Eis gleich bekommen: von oben und unten."
+      },
+      "computed": {
+        "grid": "Gerechnet wird auf einer runden Fläche mit 60 Zellen Radius. An ihrem Rand hält die Luft immer den eingestellten Dampf. Fertig ist die Flocke bei 48 Zellen, damit der Rand sie nicht zu stark speist.",
+        "diffusion": "Die Regel mit der Hälfte und den Zwölfteln ist die Diffusionsgleichung, in Zellen und Schritte zerlegt.",
+        "whole": "Wasser wird in ganzen Einheiten von 2⁻⁴⁰ einer Eiszelle gezählt. Mit gerundeten Kommazahlen kann eine Summe davon abhängen, in welcher Reihenfolge man die Nachbarinnen addiert. Dass die sechs Arme bis auf die letzte Zelle gleich werden, wäre dann nicht garantiert; in ganzen Zahlen ist es das.",
+        "rest": "Für die Ecken des Plättchens ist der Dampf in Ruhe gerechnet: Er ändert sich nicht mehr, wenn jede Zelle das Mittel ihrer Nachbarinnen hält.",
+        "sources": "Das Modell stammt aus Reiters Arbeit, hier im Vorabdruck gelesen; die ungleiche Luft und die ganzen Zahlen sind von dieser Seite. Li und Schaposnik (2015) beschreiben es noch einmal. Was über echten Schnee gesagt ist, stammt aus Kenneth Libbrechts Buch «Snow Crystals» und aus Wikipedia, der Anteil der idealen Flocken nach John Bohannon. Libbrecht schreibt auch, die Regel, nach der hier Dampf zu Eis wird, habe wenig mit der Physik des Erstarrens zu tun.",
+        "left_out": "Weggelassen: Temperatur, Dicke der Flocke, Wind und Fall, Schmelzen und Verdunsten, zusammengeklebte Flocken. Wie gross eine Zelle und wie lang ein Schritt ist, sagt das Modell nicht."
+      }
+    },
+    "checks": {
+      "cases": {
+        "snowflake": {
+          "first": {
+            "title": "Der erste Schritt: 0.5005",
+            "setting": "Dampf 0.4, wenig von oben und unten, ein Schritt.",
+            "reads": "Reiter, 2005: Die Zelle selbst zählt mit 1/2, jede der sechs Nachbarinnen mit 1/12; Zellen am Eis behalten ihr Wasser und bekommen einen festen Betrag dazu.",
+            "why": "Prüft beide Regeln an einer Zelle neben dem Korn. Von Hand: Drei ihrer Nachbarinnen sind freie Luft, also 0.4 + 3 · 0.4/12 + 0.0005 = 0.5005. Exakt bis auf die kleinste gezählte Menge Wasser."
+          },
+          "plate": {
+            "title": "Trockene Luft: ein Sechseck aus 331 Zellen",
+            "setting": "Kein Dampf, viel von oben und unten, 200 Schritte.",
+            "reads": "Reiter, 2005: Ohne Dampf in der Luft, aber mit Wasser von ausserhalb der Ebene entstehen Plättchen, umso schneller, je mehr es ist.",
+            "why": "Prüft das Gitter und das Gefrieren. Von Hand: Bei 0.05 je Schritt ist nach 20 Schritten ein Ring voll, nach 200 sind es zehn, also 1 + 3 · 10 · 11 = 331 Zellen. Exakt."
+          },
+          "water": {
+            "title": "Kein Wasser geht verloren",
+            "setting": "Dampf 0.4, wenig von oben und unten, 60 Schritte.",
+            "reads": "Li und Schaposnik, 2015: Jede Zelle gibt einen Teil gleichmässig an ihre sechs Nachbarinnen ab und bekommt von jeder ebenso; insgesamt bleibt der Dampf erhalten.",
+            "why": "Prüft das Verteilen: Was Eis und Randzellen halten, muss der Luft fehlen oder von oben und unten gekommen sein. Beide Seiten geben 55.0 Zellen Eis; erlaubt ist ein Millionstel, weil jede Zelle abrundet.",
+            "step": "Die Bilanz ist hier aufgestellt: das erste Korn ohne die Luft, deren Platz es nimmt, dazu der fehlende Dampf und γ für jede Randzelle in jedem Schritt. Nach 60 Schritten hat sich am Rand der Luft noch nichts Messbares geändert."
+          },
+          "corner": {
+            "title": "Eine Ecke bekommt 2.27-mal so viel",
+            "setting": "Ein Plättchen, dessen Ecken acht Zellen von der Mitte stehen; sein Dampf steht unter «Der Trick».",
+            "reads": "Libbrecht, 2019: Die sechs Ecken eines dünnen Plättchens ragen in die feuchte Luft, Dampf schlägt sich dort bevorzugt nieder, und sie ragen noch weiter hinaus. Die Gewichte sind Reiters.",
+            "why": "Prüft den ruhenden Dampf um das Plättchen gegen eine zweite Rechnung, die nur ein Zwölftel der Fläche löst. Bis auf Rundungsfehler gleich.",
+            "step": "Die Quelle nennt keine Zahl. Hier ist jede Zelle das Mittel ihrer Nachbarinnen, null am Plättchen und voll in 40 Zellen Entfernung; verglichen werden Ecke und Mitte der Seite."
+          },
+          "alike": {
+            "title": "Sechsmal dasselbe Eis",
+            "setting": "Dampf 0.8, wenig von oben und unten, 95 Schritte.",
+            "reads": "Li und Schaposnik, 2015: Wegen der sechszähligen Symmetrie betrachten sie nur ein Zwölftel der Zellen.",
+            "why": "Prüft, dass die Rechnung keine Richtung bevorzugt: Um 60° gedreht liegt jede Eiszelle wieder auf Eis. Exakt, weil in ganzen Zahlen gezählt wird."
+          }
+        }
+      },
+      "symbols": {
+        "snowflake_w1": "Wasser einer Zelle neben dem Korn nach einem Schritt",
+        "snowflake_beta": "Dampf in jeder Luftzelle am Anfang",
+        "snowflake_gamma": "Wasser von oben und unten je Schritt",
+        "snowflake_N": "Zahl der Eiszellen",
+        "snowflake_n": "Zahl der vollen Ringe um das Korn",
+        "snowflake_t": "Zahl der Schritte",
+        "snowflake_w": "Wasser einer Zelle, die Eis ist oder am Eis liegt",
+        "snowflake_u": "Dampf in einer Zelle jetzt",
+        "snowflake_Z": "Randzellen, über alle Schritte zusammengezählt",
+        "snowflake_ac": "Dampf, den die Zelle an der Ecke je Schritt bekommt",
+        "snowflake_am": "Dampf, den die Zelle in der Mitte der Seite bekommt",
+        "snowflake_ui": "ruhender Dampf in den sechs Nachbarzellen",
+        "snowflake_g": "Anteil des Eises, das sechsmal vorkommt",
+        "snowflake_N6": "Eiszellen, die um 60° gedreht jedes Mal wieder auf Eis liegen"
+      }
+    }
+  }
+}

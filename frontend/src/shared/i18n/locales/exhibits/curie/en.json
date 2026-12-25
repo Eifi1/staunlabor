@@ -1,0 +1,193 @@
+{
+  "experiments": {
+    "curie": {
+      "at": {
+        "wheel": "A light wheel with a rim of nickel or gadolinium turns freely on its axle. Beside the lowest bit of the rim sits a magnet; it pulls on the rim, equally from both sides, and the wheel stands still.",
+        "heat": "Now a flame warms the rim just past the magnet; for gadolinium warm water will do. After a moment the wheel starts to turn, by itself and always the same way: cold rim comes to the magnet, the warm rim moves on and cools on its way round.",
+        "metals": "Nickel loses its magnetism at 354 °C, gadolinium as early as 20 °C. So the one needs a flame and the other only a pot of warm water."
+      },
+      "view_scene": "The wheel from the side with the magnet and the heat, beside it the rim's magnetisation over its temperature",
+      "view_trick": "The magnet's torque over the speed, and the bearing's drag",
+      "scene": {
+        "magnet": "magnet",
+        "flame": "flame",
+        "water": "water",
+        "speed": "{{n}} rpm"
+      },
+      "chart": {
+        "curie": "Curie point",
+        "axis_t": "temperature (°C)",
+        "axis_m": "M in the field (kA/m)",
+        "mark_in": "● back at the magnet",
+        "mark_out": "● out of the heat"
+      },
+      "trick": {
+        "caption": "The magnet's torque over the speed, both scales logarithmic: above, the gadolinium ring in water at 40 °C, below it the nickel ring in a flame of 700 °C, both at 0.22 T. Dashed, the drag, growing with the speed. Where a curve meets it, the wheel turns steadily.",
+        "axis_w": "angular speed (rad/s)",
+        "axis_tau": "torque (µN·m)",
+        "drag": "drag b·ω",
+        "gadolinium": "gadolinium, water 40 °C: {{n}} rpm",
+        "nickel": "nickel, flame 700 °C: {{n}} rpm"
+      },
+      "play": {
+        "title": "Warm it and let it turn",
+        "hint": "The wheel turns as fast as it runs steadily after a while. Choose the metal and set the heat, the magnet and the room.",
+        "metal": "Rim of",
+        "metal_gadolinium": "gadolinium",
+        "metal_nickel": "nickel",
+        "water": "Warm water",
+        "water_hint": "How warm the water is that the rim dips into beside the magnet. The mark: 40 °C, as Kishore and colleagues used.",
+        "flame": "Flame",
+        "flame_hint": "How hot a standing rim gets in the flame. Below about 600 °C the nickel ring only creeps. The marks: 600 °C and 700 °C.",
+        "field": "Magnet",
+        "field_hint": "The magnet's strongest field at the rim. The mark: 0.22 T, the most Kishore and colleagues found on their ring.",
+        "room": "Room",
+        "room_hint": "How warm the air is that cools the rim. Gadolinium loses its magnetism at 20 °C: in a cooler room its rim comes back to the magnet more magnetic. The mark: 20 °C.",
+        "caption": "Left, the wheel from the side, the rim blue where it is coolest to red where it is warmest; the colours stand still while the rim runs through them. The arrows show the magnet's pull on the rim. Right, the rim's magnetisation in the magnet's full field over its temperature, the Curie point dashed; blue where the rim comes back to the magnet, red where it leaves the heat.",
+        "speed_tile": "Speed",
+        "per_minute": "rpm",
+        "rest_tile": "Torque at rest",
+        "in_tile": "Rim back at the magnet",
+        "out_tile": "Rim out of the heat",
+        "power_tile": "Power against the drag",
+        "heat_tile": "Heat into the rim",
+        "eta_tile": "Efficiency",
+        "carnot_tile": "Carnot's limit",
+        "status": {
+          "still": "The wheel stands: with no difference in temperature the magnet pulls on the rim equally from both sides.",
+          "creeps": "The wheel creeps, a turn in {{min}} min: the flame brings the rim beside the magnet only to {{out}} °C, barely warm enough for the magnet to pull it less.",
+          "gadolinium": "The wheel turns at {{rpm}} rpm. The rim comes to the magnet at {{in}} °C and leaves the water at {{out}} °C: that small difference is enough.",
+          "nickel": "The wheel turns at {{rpm}} rpm. The rim comes to the magnet at {{in}} °C and leaves the flame at {{out}} °C: that small difference is enough."
+        }
+      },
+      "model": {
+        "intro": "In nickel and gadolinium the atoms' magnetic moments line each other up. Heat disturbs them, and at the Curie point their mutual order no longer holds: above it only an outside field magnetises the metal, and weakly. Pierre Weiss described this in 1907 with a mean field: each moment sits in the magnet's field and in a field as strong as the magnetisation itself.",
+        "mean_field": "The share m of the full magnetisation follows from the Brillouin function B_J of what the moment μ gains in energy against the heat k_B·T: from the field B and from the mean field, which grows with m. m stands on both sides; the page finds it by Newton's method.",
+        "mean_field_numbers": "Nickel (J = 1/2, 0.61 Bohr magnetons an atom, 517 kA/m in full) loses its own magnetisation at 627 K, 354 °C; cold it has 97 % of it. Gadolinium (J = 7/2, 7.55 Bohr magnetons, 2118 kA/m in full) loses it at 293.2 K, 20 °C: at room temperature it has hardly any of its own, and only the magnet's field magnetises it.",
+        "soft": "A soft metal in a field is not magnetised in full: its domains turn only so far that no field is left inside, B − μ₀·N·M = 0. Only when heat pushes its own magnetisation below that does the mean field set M. The rim counts as a long bar across the field, N = 1/2.",
+        "soft_numbers": "Cold nickel takes 350 kA/m in a field of 0.22 T, just what the field asks for; at 200 °C it is still the same. Only hotter does the heat push its magnetisation below it. The gadolinium rim has 227 kA/m at 20 °C, in the water at 40 °C still 44 kA/m.",
+        "pull": "The magnet draws a magnetised piece to where its field is stronger, with the force M·dB/ds per cubic metre along the rim (Thompson and colleagues). Summed over the whole rim that gives the torque. If the rim is at one temperature everywhere, the sides cancel. If it is more magnetised where the field rises than where it falls, a torque is left: the area of the loop the rim runs through in the picture of field and magnetisation. The magnet's field is assumed here, a bell curve of σ = 5 mm.",
+        "pull_numbers": "On this page's ring, the thin gadolinium ring of Kishore and colleagues (4.5 mm² in section, 23.75 mm from the axle), the magnet pulls 2.56 mN·m at rest: the cold rim into the field, while the rim in the water hardly holds back.",
+        "heat": "The rim is thin and at one temperature across its section. In the heat it nears the heat's temperature, in the air the room's, both times by Newton's law. The time constant grows with the heat the metal stores per cubic metre and with its thickness, and falls with the heat transfer coefficient h: 10 in air, 100 in a flame, 500 W/(m²·K) in water, assumed.",
+        "heat_numbers": "The gadolinium rim takes the water's temperature with τ_h = 1.86 s and gives its heat to the air with τ_a = 93 s; the nickel rim in the flame with 19.8 s and in the air with 198 s.",
+        "speed": "A drag that grows with the speed (assumed, b = 1.5 µN·m·s, bearing and air together) slows the wheel. It turns steadily where the magnet's torque equals it. As a heat engine it gives the drag τ·ω; the heat gives the rim what it takes up between entering and leaving. No engine between these two temperatures can do more than Carnot's limit.",
+        "speed_numbers": "This page's wheel turns at 29.5 rpm, 3.09 rad/s. Its rim comes to the magnet at 35.5 °C and leaves the water at 35.8 °C: it is warmed through and swings by only a third of a degree, and that is enough. It gives the drag 14.3 µW of the 0.196 W the water gives it: 0.0073 %, where Carnot allows 6.4 %."
+      },
+      "computed": {
+        "system": "Turning steadily, the rim has the same temperature at each place all the time. As a piece moves on by v·dt in a time dt, Newton's law becomes a first-order differential equation along the rim: towards T_h in the heat, towards T_a in the air.",
+        "loop": "On each stretch the solution is an exponential; e_h and e_a are the factors by which the distance to T_h shrinks over the heat and to T_a in the air. As the rim must have the same temperature after a turn, the loop closes, and the temperature leaving the heat is T_out.",
+        "solved": "The torque is the integral of M·dB/ds over the rim, by Simpson's rule on the stretches before the heat, over it and after it. The page finds the speed by halving down from fast until the torque beats the drag, then halving in between: so settles a wheel that is started cold and slows as its rim warms through. The browser computes the same formulas.",
+        "left_out": "Left out: heat flowing along the rim, and that at high speed only its surface warms and cools; the heat the field itself makes in gadolinium; hysteresis; a heat loss growing with the speed; the field's exact shape, the spokes and the axle. The page shows the wheel in steady running: stepped piece by piece, this model's rim keeps its warm patches longer than a turn, they come back to the magnet on the cold side and pull against it, and the wheel never settles. On a real rim, heat flowing along it evens that out."
+      },
+      "sweet": {
+        "trick": "The magnet pulls only on metal that is magnetised. The heat takes the magnetism from the rim beside the magnet, the cold rim on the other side keeps it: it is drawn into the field, the warm rim does not hold against it, and the wheel turns. In doing so it brings up cold rim itself and carries the warm rim away. The wheel is a heat engine with the rim as its working substance: magnetised as it comes cold into the field, demagnetised as it leaves warm.",
+        "numbers": "The faster it turns, the shorter each piece stays in the heat, the smaller its difference, the weaker the pull: from 2.56 mN·m at rest the torque falls until it equals the drag. So the gadolinium ring turns at 29.5 rpm, the nickel ring in a flame of 700 °C at 45.4 rpm. At 600 °C the nickel ring turns at 11.4 rpm, at 580 °C it only creeps: only a flame that brings the rim well past 250 °C takes enough of its magnetisation."
+      },
+      "symbols": {
+        "m": "share of the full magnetisation",
+        "BJ": "Brillouin function",
+        "J": "the moment's angular momentum quantum number",
+        "mu": "an atom's full magnetic moment",
+        "B": "the magnet's field",
+        "kB": "Boltzmann's constant",
+        "T": "temperature and Curie point",
+        "M": "the rim's magnetisation",
+        "M0": "full magnetisation, every moment lined up",
+        "N": "demagnetizing factor, 1/2",
+        "mu0": "magnetic constant",
+        "tau": "torque",
+        "A": "the rim's cross-section",
+        "R": "radius to the middle of the rim",
+        "s": "distance along the rim from the magnet's centre",
+        "V": "the rim's volume",
+        "B0": "strongest field at the rim",
+        "sigma": "the field's width",
+        "Tha": "temperature of the heat and of the room",
+        "tauha": "time constants in the heat and in the air",
+        "rhoc": "heat the metal takes per cubic metre and kelvin",
+        "VS": "metal under each square metre of surface",
+        "h": "heat transfer coefficient",
+        "t": "time",
+        "omega": "angular speed",
+        "b": "drag per angular speed",
+        "v": "the rim's speed",
+        "Tinout": "the rim's temperature entering the heat and leaving it",
+        "eta": "efficiency and Carnot's limit",
+        "L": "length of rim in the heat, 10 mm",
+        "e": "factors exp(−L/(v·τ_h)) and exp(−(2πR − L)/(v·τ_a))"
+      }
+    },
+    "checks": {
+      "cases": {
+        "curie": {
+          "exponent": {
+            "title": "Nickel at its Curie point: exponent 0.51",
+            "setting": "The page's nickel ring; read with no field, 0.1 % and 0.01 % below 627 K.",
+            "reads": "Wikipedia: near the Curie temperature the spontaneous magnetisation falls as (T_C − T)^β; measured, the exponent is 0.34 for iron and 0.51 for nickel. In the mean-field model β = 1/2.",
+            "why": "Holds the page's mean field against the measurement on nickel: 0.4998 against 0.51, 2.0 % off, 5 % allowed. The mean field leaves out the neighbours' fluctuations; for nickel that makes little difference."
+          },
+          "paramagnet": {
+            "title": "Gadolinium above its Curie point: 7.98 Bohr magnetons",
+            "setting": "The page's gadolinium at 600 K in 0.01 T, without demagnetization.",
+            "reads": "Nigh, Legvold and Spedding (1963) measured on single crystals a full moment of 7.55 Bohr magnetons an atom and in the paramagnetic region an effective one of 7.98. Kishore and colleagues: J = 7/2.",
+            "why": "Tests the page where only the field magnetises gadolinium: the mean field makes 7.55 and J = 7/2 an effective moment of 8.56, 7.3 % above the measurement, 10 % allowed. So on the page the magnet pulls warm gadolinium rather a little too hard."
+          },
+          "work": {
+            "title": "Work a turn between 22 and 40 °C: 3.5 J/kg",
+            "setting": "The gadolinium ring in water at 40 °C, 0.22 T, room 22 °C.",
+            "reads": "Kishore and colleagues (2019) integrated measured curves of gadolinium round the cycle between 0 and 0.22 T and 22 and 40 °C: about 3.5 J/kg. Tantillo and colleagues: the work is the area between the two isotherms, W = μ₀∮M dH.",
+            "why": "Holds the page's metal against measured gadolinium: 3.73 J/kg, 6.5 % above, 10 % allowed. Just above 22 °C the mean field makes gadolinium a little more magnetic than measured."
+          },
+          "carnot": {
+            "title": "Carnot between 22 and 40 °C: 5.8 %",
+            "setting": "The gadolinium ring in water at 40 °C, 0.22 T, room 22 °C.",
+            "reads": "Kishore and colleagues: the Carnot efficiency of a heat engine between 22 °C and 40 °C is 5.8 %. Tantillo and colleagues: η_Carnot = 1 − T_cold/T_hot.",
+            "why": "Tests that the page reckons in kelvin: 1 − 295.15/313.15 = 5.75 %, to two digits 5.8 %; 0.9 % off, 1 % allowed."
+          },
+          "torque": {
+            "title": "Torque at rest: 2.56 mN·m",
+            "setting": "The page's wheel standing: gadolinium, water 40 °C, 0.22 T, room 20 °C.",
+            "reads": "Thompson and colleagues: the force density on a magnetised piece is (M·∇)B, the torque its integral; inside, the field left is H − N·M. Wikipedia: across a long cylinder N = 1/2.",
+            "why": "Tests the page's sum along the rim against a sum over the field: at rest each stretch of rim is ∫M dB, and together A·R·∫(M cold − M warm) dB from B(L) to B₀ is left.",
+            "step": "No source reckons such a wheel. Along the rim the magnetisation points along the field, and where no current flows (M·∇)B along the rim is M·dB/ds; with the lever R and the section A it gives the torque."
+          },
+          "cooling": {
+            "title": "Back at the magnet: 35.48 °C",
+            "setting": "The page's wheel turning steadily at 29.5 rpm.",
+            "reads": "Wikipedia: by Newton's law of cooling the temperature changes as dT/dt = −(T − T_env)/τ, τ = m·c/(h·A); the heat transfer coefficient is 10 to 100 in air, 500 to 10,000 W/(m²·K) in water.",
+            "why": "Tests the page's closed solution against Runge–Kutta steps, lap after lap round the rim, until nothing changes.",
+            "step": "No source reckons the rim. Each piece follows Newton's law, towards 40 °C in the water with τ_h, towards 20 °C in the air with τ_a; running steadily it has the same temperature again after a turn."
+          }
+        }
+      },
+      "symbols": {
+        "curie_M": "magnetisation",
+        "curie_T": "temperature and Curie point",
+        "curie_beta": "critical exponent",
+        "curie_m": "share of the full magnetisation at ε₁ and ε₂",
+        "curie_eps": "distance below the Curie point, as a share",
+        "curie_chi": "susceptibility μ₀M/B",
+        "curie_n": "atoms per cubic metre",
+        "curie_mu": "an atom's effective and full moment",
+        "curie_constants": "magnetic constant, Bohr magneton, Boltzmann's constant",
+        "curie_J": "angular momentum quantum number, 7/2",
+        "curie_W": "work per kilogram and turn",
+        "curie_B": "the magnet's field and its strongest",
+        "curie_Tah": "room temperature and the heat's temperature",
+        "curie_rho": "density",
+        "curie_etaC": "Carnot efficiency",
+        "curie_Tah_k": "room and heat in kelvin",
+        "curie_tau": "torque",
+        "curie_A": "the rim's cross-section",
+        "curie_R": "radius to the middle of the rim",
+        "curie_s": "distance along the rim",
+        "curie_L": "length of rim in the water",
+        "curie_Trim": "temperature of a piece of rim",
+        "curie_tauh": "time constants in the water and in the air",
+        "curie_rhoc": "heat per cubic metre and kelvin",
+        "curie_VS": "metal under each square metre of surface",
+        "curie_h": "heat transfer coefficient"
+      }
+    }
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "thermos": {
+      "at": {
+        "flask": "Une bouteille de verre dans une bouteille de verre, soudées au col. Dedans, du thé versé à 95 °C ; au départ, l’horloge marque six heures de plus. Dehors, la pièce.",
+        "gap": "Entre les verres, il y a un espace de 5 mm. Vous pouvez y faire le vide, et vous pouvez en argenter les parois.",
+        "you": "L’un des deux suffit-il ? Essayez-les séparément, puis ensemble. Versez ensuite de l’eau froide."
+      },
+      "view_scene": "La bouteille en coupe avec les trois chemins de la chaleur, à côté la température de la boisson sur un jour",
+      "view_trick": "La température du thé après six heures selon la pression de l’air dans l’espace, pour le verre nu et argenté",
+      "scene": {
+        "radiation": "Rayonnement : {{n}} W",
+        "gas": "Air de l’espace : {{n}} W",
+        "neck": "Col et bouchon : {{n}} W",
+        "total": "Ensemble : {{n}} W"
+      },
+      "chart": {
+        "axis_t": "Heures après le remplissage",
+        "bare": "Air et verre nu",
+        "empty": "seulement le vide",
+        "silver": "seulement argenté",
+        "both": "vide et argenté",
+        "yours": "votre bouteille"
+      },
+      "trick": {
+        "axis_temp": "Thé après 6 heures (°C)",
+        "axis_p": "Pression de l’air dans l’espace (Pa), plus vide à droite",
+        "silver": "argenté",
+        "glass": "verre nu",
+        "caption": "À gauche, l’espace est plein d’air ; tout à droite, il en reste un cent-millionième. D’une graduation à l’autre, 99 % du reste s’en va."
+      },
+      "play": {
+        "title": "Fermer trois chemins",
+        "hint": "Laissez entrer l’air dans l’espace ou enlevez l’argent. La courbe montre toujours le jour entier depuis le remplissage, le point l’heure.",
+        "caption": "Les flèches montrent où va la chaleur ; plus elles sont larges, plus il y en a. Les points dans l’espace sont de l’air, la couche grise est de l’argent. À droite, le même contenu dans quatre bouteilles ; la ligne horizontale pâle est la pièce.",
+        "empty": "Vide dans l’espace",
+        "silvered": "Parois argentées",
+        "pour_cold": "Eau froide",
+        "pour_hot": "Thé chaud",
+        "drink": "Boisson au remplissage",
+        "drink_hint": "Les repères : 4 °C du réfrigérateur et 95 °C, juste après l’ébullition.",
+        "room": "Pièce",
+        "pressure": "Pression de l’air dans l’espace",
+        "pressure_hint": "À droite, la pression de l’air qui nous entoure ; tout à gauche, un cent-millionième.",
+        "neck": "Col et bouchon",
+        "neck_hint": "La chaleur qui contourne l’espace par degré d’écart. Le repère, 35 mW/K, correspond à une bonne bouteille du commerce.",
+        "six": "Après 6 heures",
+        "day": "Après 24 heures",
+        "flow": "Flux de chaleur au remplissage",
+        "wall": "Paroi extérieure au remplissage",
+        "status": {
+          "same": "La boisson et la pièce sont à la même température : aucune chaleur ne passe.",
+          "out": {
+            "radiation": "C’est par rayonnement, à travers l’espace, que sort le plus de chaleur : {{share}} %.",
+            "gas": "C’est l’air de l’espace qui emporte le plus de chaleur : {{share}} %.",
+            "neck": "C’est en contournant l’espace, par le col et le bouchon, que sort le plus de chaleur : {{share}} %."
+          },
+          "in": {
+            "radiation": "C’est par rayonnement, à travers l’espace, qu’entre le plus de chaleur : {{share}} %.",
+            "gas": "C’est l’air de l’espace qui apporte le plus de chaleur : {{share}} %.",
+            "neck": "C’est en contournant l’espace, par le col et le bouchon, qu’entre le plus de chaleur : {{share}} %."
+          }
+        }
+      },
+      "model": {
+        "intro": "La chaleur va du chaud vers le froid. Pour sortir de cette bouteille, elle a trois chemins : par l’air de l’espace, par rayonnement à travers l’espace, et en le contournant par le col et le bouchon.",
+        "gas": "L’air conduit la chaleur d’une paroi à l’autre. Le dénominateur tient compte de sa raréfaction : il ne devient grand que lorsqu’il ne reste presque plus d’air. C’est une formule approchée de Lasance.",
+        "gas_numbers": "Moins de molécules portent moins de chaleur, mais elles volent plus loin avant de se heurter. Les deux se compensent. Avec 99 % de l’air en moins, le reste conduit encore à plus de 99 %. Ce n’est que lorsqu’une molécule atteint l’autre paroi sans choc que chaque absente compte. À un cent-millième de l’air, 1 Pa, elle vole 6,5 mm en moyenne, plus que l’espace : l’air conduit alors encore à 18 %.",
+        "convection": "L’air ne peut guère circuler dans cet espace, trop étroit pour cela. Nous calculons sans courants.",
+        "radiation": "Toute paroi rayonne de la chaleur, même à travers le vide. Deux parois semblables en échangent d’autant moins que leur émissivité ε est petite.",
+        "radiation_numbers": "Le verre rayonne presque autant qu’il est possible : ε = 0,91. L’argent poli a 0,02. À températures égales, des parois argentées laissent passer 83 fois moins.",
+        "camera": "On voit aussi ici combien le métal poli rayonne peu :",
+        "neck": "Le troisième chemin contourne l’espace. Ici, un seul nombre G suffit pour le col et le bouchon.",
+        "neck_numbers": "Tout juste remplie, la bouteille complète perd 2,9 W. Sur ce total, 2,6 W passent par le col et le bouchon, neuf dixièmes. Avec un G double, le thé est à 69 °C après six heures au lieu de 80. Si rien ne sortait par là, il serait à 93 °C.",
+        "cold": "La bouteille ne sait pas si elle doit garder au chaud ou au froid. Elle ne fait que freiner la chaleur, dans les deux sens. De l’eau à 4 °C est à 7 °C après six heures et à 13 °C après un jour. Le thé et l’eau ont alors parcouru presque la même part du chemin vers la température de la pièce : 59 et 58 %.",
+        "dewar": "Le chimiste et physicien James Dewar a construit de tels récipients pour l’oxygène liquide. En 1893, il rapportait : dans un vide poussé, il ne s’évapore qu’un cinquième de ce qui s’évapore dans l’air. Avec de l’argent sur le verre, il s’en évapore encore nettement moins.",
+        "mug": "Et voici comment le café refroidit dans une tasse ouverte :"
+      },
+      "symbols": {
+        "PL": "flux de chaleur par l’air de l’espace",
+        "A": "aire de la paroi intérieure : 0,0500 m²",
+        "k0": "conductivité thermique de l’air dense : 0,0262",
+        "d": "largeur de l’espace : 5 mm",
+        "T": "température de la boisson, absolue",
+        "Tw": "température de la paroi extérieure, absolue",
+        "C": "constante de l’approximation : 7,6 · 10⁻⁵",
+        "TL": "température de l’air, prise à 300 K",
+        "p": "pression de l’air dans l’espace",
+        "PS": "flux de chaleur par rayonnement",
+        "sigma": "constante de Stefan-Boltzmann : 5,67 · 10⁻⁸",
+        "eps": "émissivité des deux parois : 1 rayonne autant que possible",
+        "PH": "flux de chaleur par le col et le bouchon",
+        "G": "ce que laissent passer le col et le bouchon : 0,035",
+        "Ta": "température de la pièce, absolue",
+        "m": "masse de la boisson : 0,9 kg",
+        "c": "capacité thermique de l’eau : 4184",
+        "t": "temps depuis le remplissage",
+        "h": "passage de la paroi extérieure à l’air de la pièce : 10, supposé"
+      },
+      "computed": {
+        "wall": "Ce qui traverse l’espace, la paroi extérieure doit le céder à la pièce. Elle s’échauffe juste assez pour que les deux soient égaux. Sans vide ni argent, c’est 63 °C au début ; avec les deux, 21 °C.",
+        "cooling": "Les trois flux ensemble refroidissent la boisson, ou la réchauffent. Nous le calculons par pas de cinq minutes avec la méthode de Runge et Kutta.",
+        "fitted": "Le nombre G du col et du bouchon n’est pas calculé, mais ajusté. Le fabricant Thermos promet pour une bouteille en acier de 0,9 l : de l’eau à 95 °C est encore à 80 °C au moins après six heures dans une pièce à 20 °C. Avec 35 mW/K, notre bouteille y arrive tout juste. Ce nombre contient donc tout ce que cette bouteille perd par ailleurs. Pour de l’eau à 4 °C, il promet 9 °C au plus ; avec le même nombre, nous obtenons 7 °C.",
+        "left_out": "Sont laissés de côté l’épaisseur et la chaleur des parois, la courbure de l’espace, les couches dans la boisson, l’ouverture et le service, et la vapeur. Le thé est compté comme de l’eau."
+      },
+      "sweet": {
+        "answer": "Dans ce modèle, avec un espace de 5 mm, le vide seul fait passer le thé, après six heures, de 33 à 40 °C, l’argent seul à 43 °C. Les deux ensemble : 80 °C, et encore 51 °C après un jour. Lequel aide le plus à lui seul dépend de l’espace : à 3 mm, l’argent seul n’arriverait qu’à 36 °C, le vide seul resterait à 40 °C. Les chemins sont côte à côte. Si l’on n’en ferme qu’un, la chaleur passe par l’autre, et plus qu’avant. Quand les deux sont fermés, il ne reste presque plus que le col.",
+        "pump": "Et à moitié vide ne suffit pas. Si l’on retire 99 % de l’air de la bouteille argentée, on en reste à 43 °C. L’espace doit être si vide que les molécules ne se rencontrent presque plus, seulement les parois. À un cent-millième de l’air, c’est 67 °C, à un millionième 78 °C."
+      }
+    },
+    "checks": {
+      "cases": {
+        "thermos": {
+          "silver": {
+            "title": "Entre parois argentées : 0,31 W",
+            "setting": "95 °C dans une pièce à 20 °C, espace vidé et argenté : le début de la page.",
+            "reads": "Deux grandes parois face à face échangent du rayonnement. Plus ε est petit, moins il y en a.",
+            "why": "Vérifie l’argent. À la main, 0,313 W au remplissage, avec les 20,6 °C de la paroi extérieure que calcule la page."
+          },
+          "glass": {
+            "title": "Entre parois de verre nu : 16,6 W",
+            "setting": "Vidé, mais sans argent ; le reste comme au début.",
+            "reads": "La même formule avec l’émissivité du verre, 0,91.",
+            "why": "Vérifie que le vide seul n’arrête pas le rayonnement. À la main, 16,6 W au remplissage, avec les 53,2 °C de la paroi extérieure que calcule la page."
+          },
+          "thin": {
+            "title": "L’air raréfié conduit encore à 31 %",
+            "setting": "2 Pa d’air dans l’espace argenté.",
+            "reads": "Seul compte le produit de la pression et de la largeur. La liste donne 0,00800 au lieu de 0,0260 W/(m·K) pour 1 mm à 10,1 Pa ; cela revient à 5 mm à 2,03 Pa.",
+            "why": "La liste a été calculée avec la même formule approchée : on vérifie que la page l’applique bien, pas l’air lui-même. À la main : 0,00800/0,0260 = 30,8 %."
+          },
+          "promise": {
+            "title": "Encore 80 °C après six heures",
+            "setting": "95 °C dans une pièce à 20 °C, espace vidé et argenté : le début de la page.",
+            "reads": "Le fabricant promet au moins 80 °C pour une bouteille en acier de 0,9 l.",
+            "why": "Ce n’est pas une épreuve indépendante : la valeur du col et du bouchon a été choisie pour donner ce résultat. Arrondie à 35 mW/K, elle donne 79,9 °C."
+          },
+          "cold": {
+            "title": "Eau froide : 7 °C après six heures",
+            "setting": "De l’eau à 4 °C, le reste comme au début.",
+            "reads": "La loi de refroidissement de Newton, ici pour un réchauffement. Le fabricant promet 9 °C au plus.",
+            "why": "Vérifie l’autre sens avec le même nombre pour le col et le bouchon. À la main, 7,1 °C.",
+            "step": "Aucune source ne donne cette valeur. Pour de petits écarts, le rayonnement croît lui aussi avec l’écart : 4·σ·T³ par degré. Un seul taux K suffit donc."
+          },
+          "day": {
+            "title": "Encore 51 °C après un jour",
+            "setting": "95 °C dans une pièce à 20 °C, espace vidé et argenté : le début de la page.",
+            "reads": "Le même calcul avec un seul taux, sur 24 heures.",
+            "why": "Vérifie le jour entier par pas de cinq minutes. À la main 50,9 °C, sur la page 50,8 °C.",
+            "step": "T̄ est le milieu entre la pièce et le thé vers la moitié du temps, 68 °C. Le rayonnement compte ici si peu que cela n’importe guère."
+          }
+        }
+      },
+      "symbols": {
+        "thermos_PS": "flux de chaleur par rayonnement",
+        "thermos_A": "aire de la paroi intérieure : 0,0500 m²",
+        "thermos_sigma": "constante de Stefan-Boltzmann : 5,67 · 10⁻⁸",
+        "thermos_T": "température de la boisson, absolue",
+        "thermos_Tw": "température de la paroi extérieure, absolue",
+        "thermos_eps": "émissivité des deux parois : 1 rayonne autant que possible",
+        "thermos_k0": "conductivité thermique de l’air dense : 0,0262",
+        "thermos_C": "constante de l’approximation : 7,6 · 10⁻⁵",
+        "thermos_TL": "température de l’air, prise à 300 K",
+        "thermos_p": "pression de l’air dans l’espace",
+        "thermos_d": "largeur de l’espace : 5 mm",
+        "thermos_m": "masse de la boisson : 0,9 kg",
+        "thermos_c": "capacité thermique de l’eau : 4184",
+        "thermos_t": "temps depuis le remplissage",
+        "thermos_PL": "flux de chaleur par l’air de l’espace",
+        "thermos_PH": "flux de chaleur par le col et le bouchon",
+        "thermos_Ta": "température de la pièce, absolue",
+        "thermos_G": "ce que laissent passer le col et le bouchon : 0,035",
+        "thermos_k": "conductivité thermique de l’air raréfié",
+        "thermos_T0": "température au remplissage, absolue",
+        "thermos_K": "ce que laissent passer tous les chemins ensemble",
+        "thermos_Tm": "température moyenne de la boisson et de la pièce, absolue"
+      }
+    }
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "airbag": {
+      "at": {
+        "crash": "Ein Auto fährt gegen eine starre Wand, wie im Crashtest. Darin sitzt eine Testpuppe. Sie sehen den Aufprall dreissigmal verlangsamt: Der Vorderwagen faltet sich zusammen, die Kabine dahinter bleibt ganz.",
+        "hold": "Sie bestimmen, wie viel vom Vorderwagen knautscht, wie locker der Gurt liegt und was die Puppe hält: ein Gurt, ein Gurt mit Airbag oder gar nichts.",
+        "g": "Wie hart gebremst wird, steht in g. 1 g heisst: Das Tempo ändert so schnell wie im freien Fall. Bei 16 g drückt der Gurt mit dem 16-Fachen des Körpergewichts."
+      },
+      "view_scene": "Ein Auto mit einer Testpuppe trifft auf eine Wand",
+      "view_speed": "Das Tempo des Autos und der Puppe über der Zeit",
+      "view_g": "Die Bremsung des Autos und der Puppe über der Zeit",
+      "view_trick": "Die Bremsung der Puppe über dem Knautschweg, mit Gurt, mit Airbag und ohne beides",
+      "play": {
+        "title": "Gegen die Wand, dreissigmal verlangsamt",
+        "hint": "Lassen Sie das Auto auftreffen und ändern Sie Knautschweg, Gurt und Tempo. Jede Änderung stellt es an den Anfang zurück.",
+        "caption": "Auto, Wege und Puppe sind im gleichen Massstab gezeichnet, das Heck ist weggelassen. Die beiden Striche unten zeigen, wie weit das Auto und die Puppe seit der Berührung gekommen sind.",
+        "car": "Auto",
+        "person": "Puppe",
+        "clock": "{{ms}} ms",
+        "kmh": "Tempo",
+        "kmh_hint": "Mit so viel Tempo trifft das Auto auf die Wand.",
+        "crumple": "Knautschweg",
+        "crumple_hint": "So viel kürzer wird der Vorderwagen. Ein Auto von 2025 wurde in einem Test aus 57 km/h um rund 45 cm kürzer.",
+        "slack": "Lockerer Gurt",
+        "slack_hint": "So weit rutscht die Puppe nach vorn, bevor der Gurt hält. Ohne Gurt zählt der Regler nicht.",
+        "hold": "Was die Puppe hält",
+        "holds": {
+          "belt": "Gurt",
+          "bag": "Gurt und Airbag",
+          "none": "nichts",
+          "belt_note": "Der Gurt gibt 15 cm nach und bremst dabei gleichmässig.",
+          "bag_note": "Der Airbag fängt die Puppe mit auf, deshalb darf der Gurt mehr nachgeben. Zusammen nützen sie 25 cm der Kabine.",
+          "none_note": "Die Puppe fliegt 30.5 cm weit zum Lenkrad und wird dort auf 6 cm gebremst."
+        },
+        "status": {
+          "start": "Das Auto trifft auf die Wand und wird langsamer. Die Puppe wird erst gebremst, wenn etwas sie hält.",
+          "held": "Die Puppe steht. Sie wurde mit {{g}} g gebremst, so hart wie bei einem Halt aus vollem Tempo auf {{way}} cm.",
+          "none": "Die Puppe traf mit {{u}} km/h auf das Lenkrad und wurde mit {{g}} g gebremst, so hart wie bei einem Halt aus vollem Tempo auf {{way}} cm."
+        },
+        "person_tile": "Bremsung der Puppe",
+        "car_tile": "Bremsung der Kabine",
+        "way_tile": "Gleich harter Halt auf",
+        "caught_tile": "Tempo gegen das Auto, wenn etwas hält",
+        "stop_tile": "Die Puppe steht nach",
+        "fall_tile": "Gleich schnell nach einem Sturz aus"
+      },
+      "chart": {
+        "time": "Zeit in ms",
+        "speed": "Tempo in km/h",
+        "g": "Bremsung in g",
+        "crumple": "Knautschweg in cm",
+        "speed_caption": "Je flacher die Linie fällt, desto sanfter der Halt. Wo die Puppe schneller ist als das Auto, rückt sie in der Kabine nach vorn.",
+        "g_caption": "Dieselbe Bewegung als Bremsung: Ein niedriger, langer Balken nimmt gleich viel Tempo weg wie ein hoher, kurzer."
+      },
+      "sweet": {
+        "trick": "Die Puppe hat bis zum Stillstand zwei Wege hintereinander: den Knautschweg des Autos und den Weg, den ihr der Gurt in der Kabine lässt. Zusammen sind es am Anfang dieser Seite 45 + 15 = 60 cm. Je länger der Weg, desto sanfter der Halt. Aber richtig nützt die Knautschzone nur dem, der mit dem Auto verbunden ist.",
+        "caption": "Wie hart die Puppe gebremst wird, je nachdem, wie weit das Auto knautscht. Der Punkt zeigt Ihre Einstellung.",
+        "slack": "Ein lockerer Gurt verschenkt Weg. Bei nur 5 cm Spiel fliegt die Puppe 30 cm ungebremst weiter, denn solange der Gurt nicht hält, bremst das Auto ohne sie. Vom Weg bleiben 35 statt 60 cm, und aus 16 g werden 28.",
+        "none": "Ohne Gurt fliegt die Puppe fast so lange, wie das Auto bremst. Sie erreicht das Lenkrad nach 53 ms, das Auto steht nach 65. Der Knautschweg ist dann beinahe vertan: 131 g sind es mit 45 cm, 161 g wären es mit 5 cm.",
+        "bag": "Der Airbag muss also in rund 50 ms bereit sein. Er zündet etwa 15 ms nach dem Aufprall und ist nach 50 ms voll. Er ergänzt den Gurt und ersetzt ihn nicht: Nach einer Schätzung der US-Verkehrsbehörde NHTSA sinkt das Risiko, bei einem Frontalunfall zu sterben, mit Gurt und Airbag um 61 %, mit dem Gurt allein um 50 % und mit dem Airbag allein um 34 %."
+      },
+      "model": {
+        "intro": "Zuerst das Auto. Es muss sein ganzes Tempo verlieren, und das auf dem Weg, um den sein Vorderwagen kürzer wird.",
+        "car": "Die Bremsung ist das Quadrat des Tempos, geteilt durch den doppelten Weg. Doppelt so viel Knautschweg halbiert sie.",
+        "car_numbers": "Aus 50 km/h und auf 45 cm sind das 21.9 g. Bei einem Vorderwagen, der nur 5 cm nachgibt, wären es 197 g. Der Aufprall entspricht einem Sturz aus 9.8 m Höhe.",
+        "momentum": "Dasselbe lässt sich mit der Zeit sagen. Kraft mal Zeit ist der Schwung, der weg muss. Wer die Zeit verlängert, braucht weniger Kraft. Das Auto steht nach 65 ms, die Puppe am Gurt nach 86 ms, mit Airbag nach 101 ms.",
+        "impulse": "Die mittlere Kraft mal die Dauer ist gleich Masse mal Tempo.",
+        "slack_intro": "Nun die Puppe. Bis der Gurt hält oder das Lenkrad kommt, bremst sie nichts. Das Auto bleibt dabei hinter ihr zurück.",
+        "slack": "So lange fliegt sie frei, und so schnell ist sie dann gegen das Auto. Das gilt, solange der freie Weg kürzer ist als der Knautschweg. Sonst steht das Auto schon, und sie trifft mit vollem Tempo auf.",
+        "slack_numbers": "Ohne Gurt sind es 30.5 cm bis zum Lenkrad. Die Puppe trifft mit 41 km/h darauf, obwohl das Auto zu diesem Zeitpunkt schon stark gebremst ist.",
+        "person": "Über dem Boden legt die Puppe bis zum Stillstand den Weg s + d + p zurück. Davon fliegt sie 2√(ds) ungebremst. Auf dem Rest muss sie ihr ganzes Tempo verlieren.",
+        "person_numbers": "Am straffen Gurt sind das 60 cm und 16.4 g, mit Airbag 70 cm und 14.1 g. Bei 10 cm Spiel nützen beide die gleichen 25 cm der Kabine, und es sind 35.7 g.",
+        "early": "Ist der Weg p so kurz, dass die Puppe schon vor dem Stillstand so langsam ist wie das Auto, fährt sie den Rest mit ihm mit. Dann gilt diese Formel. So ist es ohne Gurt: d ist fünfmal so lang wie p, und die Puppe wird sechsmal so hart gebremst wie das Auto."
+      },
+      "computed": {
+        "system": "Alles sind geschlossene Formeln; nichts wird schrittweise angenähert. Für jeden Moment rechnet die Seite aus, wie weit Auto und Puppe sind. Hier der Weg der Puppe, während sie gebremst wird.",
+        "way": "Erst freier Flug bis zur Zeit t₁, dann gleichmässige Bremsung bis zum Stillstand.",
+        "test": "Das Modell rechnet zu sanft. In einem Test der NHTSA prallte 2025 ein Nissan Murano mit 56.66 km/h gegen eine Wand. Sein Vorderwagen wurde um 44.7 cm kürzer, an den Türen massen die Prüfer danach höchstens 3 mm Unterschied. Die Brust der Fahrerpuppe, mit Gurt und Airbag, wurde höchstens mit 46.5 g gebremst. Das Modell ergibt 18.1 g. Es bremst von Anfang bis Ende gleich stark, und so gleichmässig verläuft kein wirklicher Aufprall.",
+        "assumed": "Der Weg zum Lenkrad, 30.5 cm, ist an dieser Testpuppe gemessen. Die 15 cm, die ein Gurt nachgibt, und die 6 cm am Lenkrad folgen einem Rechenbeispiel der Georgia State University. Die 25 cm mit Airbag sind eine Annahme.",
+        "left_out": "Weggelassen sind: das Zurückfedern des Autos, der Gurtstraffer, der den Gurt in den ersten Millisekunden anzieht, der Kopf, der sich eigens bewegt, und dass der Airbag den Druck auf eine grosse Fläche verteilt. Was ein Mensch aushält, sagt diese Seite nicht."
+      },
+      "symbols": {
+        "a": "Bremsung des Autos",
+        "v": "Tempo beim Aufprall",
+        "s": "Knautschweg",
+        "F": "mittlere Kraft auf die Puppe",
+        "T": "Dauer, bis sie steht",
+        "m": "Masse der Puppe",
+        "t1": "Zeit, bis etwas die Puppe hält",
+        "u": "Tempo der Puppe gegen das Auto in diesem Moment",
+        "d": "freier Weg in der Kabine",
+        "ap": "Bremsung der Puppe",
+        "p": "Weg in der Kabine, auf dem die Puppe gebremst wird",
+        "x": "Weg der Puppe seit der Berührung",
+        "t": "Zeit seit der Berührung"
+      }
+    },
+    "checks": {
+      "cases": {
+        "airbag": {
+          "foot": {
+            "title": "Auf einem Fuss anhalten: 30 g",
+            "setting": "48.3 km/h (30 Meilen pro Stunde), Knautschweg 30.5 cm (ein Fuss), straffer Gurt.",
+            "reads": "Im Rechenbeispiel der Georgia State University hält ein Auto aus 30 Meilen pro Stunde auf einem Fuss an; die Bremsung ist etwa 30 g.",
+            "why": "Prüft die Bremsung des Autos. Die Seite kommt auf 30.09 g; die Quelle rundet."
+          },
+          "stretch": {
+            "title": "Ein halber Fuss Gurt dazu: 20 g",
+            "setting": "Dasselbe Auto; der Gurt gibt 15 cm nach.",
+            "reads": "Dehnt sich der Gurt um einen halben Fuss, sinkt die Bremsung des Fahrers auf 20 g.",
+            "why": "Prüft, dass sich Knautschweg und Gurtweg addieren. Die Seite kommt auf 20.16 g: Ein halber Fuss sind 15.24 cm, sie rechnet mit 15."
+          },
+          "unbelted": {
+            "title": "Ohne Gurt: das Fünffache",
+            "setting": "Dasselbe Auto, nichts hält die Puppe.",
+            "reads": "Ohne Gurt ist der Halteweg etwa ein Fünftel so lang wie mit einem Gurt, der sich nicht dehnt, und die mittlere Kraft etwa fünfmal so gross. Fünfmal 30 g sind 150 g.",
+            "why": "Prüft den Aufprall am Lenkrad, wenn das Auto schon steht. Die Seite kommt auf 150.3 g."
+          },
+          "fall": {
+            "title": "50 km/h: wie ein Sturz aus 10 m",
+            "setting": "50 km/h.",
+            "reads": "Bei einem Sturz aus 10 m Höhe erreicht man in etwa eine Geschwindigkeit von 50 km/h.",
+            "why": "Prüft die Sturzhöhe. Die Seite kommt auf 9.84 m; die Quelle sagt «in etwa»."
+          },
+          "slack": {
+            "title": "5 cm Spiel: 35 cm bleiben",
+            "setting": "50 km/h, 45 cm Knautschweg, der Gurt 5 cm locker.",
+            "reads": "Der ganze Weg der Puppe über dem Boden, weniger dem Stück, das sie ungebremst fliegt.",
+            "why": "Prüft, was der lockere Gurt kostet. Von Hand: 45 + 5 + 15 − 2 · √(45 · 5) = 65 − 30 = 35 cm.",
+            "step": "Keine Quelle schreibt die Formel so. Solange nichts hält, bleibt das Auto um ½at² zurück. Nach 2√(ds)/v ist das der freie Weg d. In dieser Zeit fliegt die Puppe 2√(ds) weit. Für die Bremsung bleibt der Rest von s + d + p."
+          },
+          "early": {
+            "title": "Ohne Gurt bei 45 cm Knautschweg: 131 g",
+            "setting": "50 km/h, 45 cm Knautschweg, nichts hält die Puppe.",
+            "reads": "Beim Aufprall am Lenkrad verliert die Puppe ihr Tempo gegen das Auto, und das Auto bremst weiter.",
+            "why": "Prüft den Fall, in dem die Puppe schon vor dem Stillstand des Autos auf dessen Tempo gebremst ist. Von Hand: gegen das Auto 41.16 km/h, auf 6.1 cm 109.3 g; dazu die 21.9 g des Autos.",
+            "step": "Keine Quelle schreibt die Formel so. Vom Auto aus gesehen hält die Puppe aus u auf dem Weg p an, das braucht u²/(2p). Das Auto selbst wird mit a gebremst. Beides zusammen ist a · (1 + d/p)."
+          }
+        }
+      },
+      "symbols": {
+        "airbag_a": "Bremsung des Autos",
+        "airbag_v": "Tempo beim Aufprall",
+        "airbag_s": "Knautschweg",
+        "airbag_p": "Weg, den der Gurt oder das Lenkrad nachgibt",
+        "airbag_ap": "Bremsung der Puppe",
+        "airbag_h": "Sturzhöhe",
+        "airbag_g": "Fallbeschleunigung",
+        "airbag_w": "Weg, auf dem die Puppe gebremst wird",
+        "airbag_d": "freier Weg in der Kabine",
+        "airbag_u": "Tempo der Puppe gegen das Auto"
+      }
+    }
+  }
+}

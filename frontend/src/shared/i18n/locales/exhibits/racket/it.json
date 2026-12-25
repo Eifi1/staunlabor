@@ -1,0 +1,199 @@
+{
+  "experiments": {
+    "racket": {
+      "at": {
+        "throw": "Una racchetta da tennis, un telefono o un libro viene lanciato in aria facendolo ruotare e poi ripreso. Ruotando lungo la sua lunghezza o piatto come un piatto, scende così com’è salito.",
+        "over": "Ma se ruota di punta, attorno all’asse che attraversa la sua faccia in larghezza, lo si riprende quasi sempre con l’altra faccia in alto, anche se la mano non l’ha girato così.",
+        "space": "In assenza di peso, dove nessuno lo riprende, si capovolge ancora e ancora: nel 1985 il cosmonauta Vladimir Džanibekov lo vide in un dado a farfalla, nella missione che salvò la stazione spaziale Saljut 7."
+      },
+      "view_body": "Il corpo lanciato, mentre ruota",
+      "view_chart": "Le tre velocità angolari nel tempo",
+      "view_trick": "I percorsi del momento angolare sulla sua sfera, visti dal corpo",
+      "drawing": {
+        "momentum": "L: momento angolare (tratteggiato)",
+        "omega": "ω: velocità angolare"
+      },
+      "play": {
+        "title": "Lanciare e guardare",
+        "hint": "Scegliete il corpo e l’asse attorno a cui ruota; ogni modifica lo lancia di nuovo. Il punto sta a un’estremità di quell’asse: finché il corpo ruota tranquillo resta dal lato verso cui punta il momento angolare; quando passa dall’altro lato, il corpo si è capovolto.",
+        "shape": "Corpo",
+        "shapes": {
+          "racket": "Racchetta",
+          "phone": "Telefono",
+          "book": "Libro",
+          "box": "Scatola"
+        },
+        "axis": "Asse di rotazione lungo",
+        "axes": {
+          "1": "Lunghezza",
+          "2": "Larghezza",
+          "3": "Spessore"
+        },
+        "spin": "Rotazione",
+        "spin_hint": "Quanti giri al secondo dà il lancio. Più veloce, tutto avviene più in fretta e nient’altro cambia. Il segno: 2 giri/s come in questa pagina.",
+        "turns_unit": "giri/s",
+        "wobble": "Oscillazione del lancio",
+        "wobble_hint": "Di quanto la velocità angolare si scosta dall’asse al lancio, inclinata verso la lunghezza (verso la larghezza per una rotazione lungo la lunghezza). I segni: 3° come in questa pagina e 0,001°, un lancio quasi perfetto.",
+        "length_m": "Lunghezza della scatola",
+        "length_m_hint": "Lo spigolo più lungo; la larghezza resta almeno 0,5 cm più corta. Il segno: 20 cm.",
+        "width_m": "Larghezza della scatola",
+        "width_m_hint": "Lo spigolo di mezzo, più corto della lunghezza e più lungo dello spessore. Il segno: 10 cm.",
+        "thickness_m": "Spessore della scatola",
+        "thickness_m_hint": "Lo spigolo più corto. Il segno: 4 cm.",
+        "caption": "Il corpo visto di fronte, di sbieco. Tratteggiato, il momento angolare, fisso nello spazio; a colori, la velocità angolare, che si sposta nel corpo; il punto all’estremità dell’asse del lancio ha il colore della sua linea nel grafico. Le due facce hanno colori diversi.",
+        "status": {
+          "steady": "Stabile: l’asse oscilla attorno al momento angolare, a {{tilt}}° da esso, ma non si ribalta mai.",
+          "waiting": "Ruota ancora tranquillo, ma l’oscillazione cresce: si capovolge dopo {{first}} s.",
+          "over": "Capovolgimenti finora: {{n}}, l’ultimo dopo {{last}} s. Il prossimo arriva ogni {{between}} s."
+        }
+      },
+      "figures": {
+        "i1": "I₁ lungo la lunghezza",
+        "i2": "I₂ lungo la larghezza",
+        "i3": "I₃ lungo lo spessore",
+        "growth": "L’oscillazione cresce di",
+        "swing": "L’oscillazione torna ogni",
+        "first": "Primo capovolgimento dopo",
+        "between": "Poi ogni",
+        "turns": "Giri in mezzo",
+        "catch": "Faccia dopo un giro",
+        "ideal": "Al meglio dopo un giro",
+        "tilt": "Momento angolare fuori asse",
+        "flips": "Capovolgimenti finora",
+        "none": "nessuno",
+        "middle_only": "solo lungo la larghezza",
+        "drift": "Energia, errore numerico"
+      },
+      "chart": {
+        "hint": "Le tre velocità angolari nel corpo, gli ultimi sei secondi. A ogni capovolgimento la rotazione attorno all’asse del lancio passa per zero e cambia segno.",
+        "w1": "ω₁ lungo la lunghezza",
+        "w2": "ω₂ lungo la larghezza",
+        "w3": "ω₃ lungo lo spessore",
+        "omega": "Velocità angolare",
+        "time": "Tempo"
+      },
+      "trick": {
+        "caption": "La sfera del momento angolare, vista dalla racchetta: sottili, i percorsi attorno agli assi 1 e 3; a colori, la separatrice per l’asse 2; in grassetto, il lancio di questa pagina con il suo punto di partenza; continuo davanti, tratteggiato dietro."
+      },
+      "model": {
+        "intro": "Un corpo rigido ha tre assi principali attorno ai quali può ruotare senza oscillare. Attorno a ciascuno ha un’inerzia diversa: la minima lungo la sua lunghezza, il manico per una racchetta (asse 1), la massima attorno all’asse che attraversa la sua faccia (asse 3), e una intermedia attorno all’asse che attraversa la faccia in larghezza (asse 2).",
+        "moments": "L’inerzia di una scatola attorno a un asse lungo uno spigolo è fissata dagli altri due spigoli. Il telefono è l’iPhone 8 Plus di Wheatland e colleghi, 202 g e 158,4 × 78,1 × 7,5 mm: 1,04, 4,23 e 5,25 · 10⁻⁴ kg·m², come nella loro tabella. Il libro, 24 × 17 × 3 cm, e la scatola pesano qui 1 kg; la massa non cambia nulla del moto. La racchetta è la Wilson T-2000 di Van Damme e colleghi: 0,121, 1,638 e 1,748 · 10⁻² kg·m².",
+        "euler": "Le equazioni di Eulero: nessun momento di forza agisce attorno al baricentro, eppure le velocità angolari attorno ai tre assi cambiano, ciascuna spinta dalle altre due.",
+        "kept": "Due grandezze si conservano: l’energia della rotazione e il modulo del momento angolare; il momento angolare stesso resta fisso nello spazio.",
+        "axes": "Se il corpo ruota quasi solo attorno a un asse, una piccola oscillazione attorno agli altri va avanti e indietro quando è l’asse minimo o il massimo. Attorno all’asse intermedio cresce.",
+        "linear": "Attorno all’asse intermedio: entrambe le parentesi sono positive, quindi l’oscillazione cresce in modo esponenziale, per quanto piccola sia all’inizio.",
+        "linear_numbers": "La racchetta di questa pagina, con a = 12,54 e b = 0,063 secondo Van Damme e colleghi, lanciata di punta a 2 giri al secondo: λ = 11,2 al secondo, l’oscillazione dieci volte più grande ogni 0,21 s.",
+        "elliptic": "Risolte del tutto, le velocità angolari sono le funzioni ellittiche di Jacobi; si ripetono dopo il periodo T. Così vale per un lancio dal lato del manico, L² < 2I₂E; dall’altro lato I₁ e I₃ si scambiano i ruoli.",
+        "elliptic_numbers": "Il lancio di questa pagina, a 3° dall’asse: k = 0,9985 e T = 1,54 s. Comincia dove ω₂ è massima; dopo T/4 = 0,38 s ω₂ passa per zero, la racchetta si capovolge, e poi di nuovo ogni 0,77 s.",
+        "turns": "Tra due capovolgimenti il manico gira dell’angolo Δφ attorno al momento angolare (Mardešić e colleghi). Più piccola l’oscillazione, più piccolo c, ma Δφ cresce solo come il logaritmo di 1/c.",
+        "turns_numbers": "Con il lancio di questa pagina ci sono 1,51 giri tra due capovolgimenti. Lanciata a soli 0,0001° dall’asse sono 5,2, e ogni oscillazione dieci volte più piccola aggiunge 0,83 giri: un lancio quasi perfetto ruota a lungo tranquillo e poi si capovolge di colpo, come il dado di Džanibekov. Il libro, lanciato allo stesso modo: 8,2 giri.",
+        "ideal": "Di quanto è girata la faccia quando il manico ha fatto un giro? Sulla separatrice, da ε₀ a π − ε₀, di π − 2ε₀ (Van Damme e colleghi); ε₀ segue dalla loro equazione ed è tanto più piccolo quanto più grande è a·b.",
+        "ideal_numbers": "Per la racchetta sono 166,8°, quasi mezzo giro, per il telefono 163,8°, per il libro 154,2°. Il lancio di questa pagina comincia diversamente: con esso la faccia è girata di 153° quando il manico ha fatto un giro."
+      },
+      "computed": {
+        "system": "Tutto il modello è un sistema di otto equazioni del primo ordine: le equazioni di Eulero, la rotazione del corpo nello spazio come quaternione q e l’angolo φ di cui il manico ha girato attorno al momento angolare.",
+        "system_reads": "ω cambia secondo Eulero, q ruota con ω, e φ cresce con la stessa rapidità con cui l’asse 1 gira attorno al momento angolare (l’asse 2 per una rotazione lungo la lunghezza).",
+        "solved": "Lo si risolve con il metodo classico di Runge-Kutta a passi di un millisecondo, nel browser come nel motore; dopo ogni passo q torna a lunghezza 1. Energia e momento angolare si conservano: dopo 10 s e 13 capovolgimenti l’energia si scosta meno di 10⁻¹⁰. Le equazioni linearizzate attorno a un asse sono un problema agli autovalori: i loro autovalori ±λ o ±iΩ decidono se un’oscillazione cresce o va avanti e indietro.",
+        "left_out": "Tralasciati: l’aria (Wheatland e colleghi hanno misurato che momento angolare ed energia di un telefono lanciato calano in volo di circa il 3 e il 7 %, soprattutto per l’aria), la traiettoria del baricentro, che non cambia nulla della rotazione, e ogni deformazione: un corpo flessibile perde energia finché ruota attorno al suo asse di massima inerzia, come il satellite Explorer 1."
+      },
+      "sweet": {
+        "trick": "Visto dal corpo, il momento angolare conserva la sua lunghezza, e con l’energia resta fissa una seconda grandezza. La sua punta corre quindi su una sfera, lungo un percorso su cui anche l’energia torna. Attorno agli assi 1 e 3 questi percorsi sono piccoli anelli: il corpo oscilla ma non si ribalta. Per l’asse 2 passa la separatrice, e ogni percorso che comincia vicino all’asse 2 gira attorno al corpo fino all’altro lato, dove l’asse 2 punta nel verso opposto. Questo è il capovolgimento.",
+        "numbers": "Il lancio di questa pagina (in grassetto) comincia a 0,22° dall’asse 2 e gira attorno alla sfera dal lato del manico; ogni 0,77 s è all’altro asse 2."
+      },
+      "symbols": {
+        "I": "momenti principali d’inerzia lungo la lunghezza, la larghezza e lo spessore",
+        "m": "massa",
+        "lwd": "lunghezza, larghezza e spessore della scatola",
+        "omega": "velocità angolari attorno ai tre assi, misurate nel corpo",
+        "omega_dot": "la loro variazione al secondo",
+        "E": "energia della rotazione",
+        "L": "modulo del momento angolare",
+        "lambda": "tasso di crescita dell’oscillazione",
+        "Omega": "velocità di rotazione del lancio, 2π per i giri al secondo",
+        "t": "tempo dal lancio",
+        "T": "periodo delle velocità angolari",
+        "K": "integrale ellittico completo di prima specie",
+        "k": "modulo ellittico, vicino a 1 quando l’oscillazione è piccola",
+        "a_rate": "frequenza della soluzione ellittica",
+        "phi": "angolo di cui l’asse 1 gira attorno al momento angolare",
+        "psi": "angolo di cui la faccia è girata attorno all’asse 1",
+        "ab": "numeri di forma secondo Van Damme e colleghi",
+        "c": "distanza dalla separatrice, piccola per un’oscillazione piccola",
+        "dpsi": "rotazione della faccia mentre il manico fa un giro",
+        "eps": "scarto dal mezzo giro esatto, all’inizio e alla fine",
+        "I_matrix": "matrice d’inerzia negli assi del corpo",
+        "q": "quaternione: la rotazione dal corpo allo spazio"
+      }
+    },
+    "checks": {
+      "cases": {
+        "racket": {
+          "moments": {
+            "title": "Telefono, momento d’inerzia intermedio: 4,23 · 10⁻⁴ kg·m²",
+            "setting": "Il telefono, un iPhone 8 Plus: 202 g, 158,4 × 78,1 × 7,5 mm, come una scatola.",
+            "reads": "Wheatland e colleghi: un telefono è all’incirca una scatola, attorno all’asse intermedio Ix = m·(h² + d²)/12; la loro tabella dà 4,23 · 10⁻⁴ kg·m² per l’iPhone 8 Plus.",
+            "why": "Verifica i momenti d’inerzia con cui la pagina calcola rispetto alla tabella della fonte. A mano: 0,202 kg · (0,1584² + 0,0075²) m² / 12 = 4,233 · 10⁻⁴ kg·m²; è ammessa metà dell’ultima cifra della tabella, 0,12 %."
+          },
+          "growth": {
+            "title": "L’oscillazione cresce: 11,16 al secondo",
+            "setting": "La racchetta, lanciata di punta a 2 giri al secondo, a soli 0,0001° dall’asse.",
+            "reads": "Wheatland e colleghi: attorno all’asse intermedio le piccole perturbazioni crescono come e^(λt), λ² = (Iz − Ix)(Ix − Iy)/(Iy·Iz)·ω₁², x l’asse intermedio, y il minimo e z il massimo.",
+            "why": "Verifica il ciclo temporale della pagina rispetto all’approssimazione lineare: il suo tasso da ω₁ dopo 0,4 e dopo 0,8 s, ln(ω₁(0,8 s)/ω₁(0,4 s))/0,4 s. A mano: 4π · √((1,748 − 1,638)(1,638 − 0,121)/(0,121 · 1,748)) = 11,16 al secondo. Il ciclo cresce come cosh λt e non proprio come e^(λt); insieme all’oscillazione stessa ciò fa 3 · 10⁻⁵, sono ammessi 10⁻⁴."
+          },
+          "swing": {
+            "title": "In piano: l’oscillazione torna ogni 0,506 s",
+            "setting": "Il telefono, che ruota in piano attorno all’asse che attraversa la sua faccia, 2 giri al secondo, a 0,0001°.",
+            "reads": "Wikipedia (Euler-Kreisel): se la trottola ruota soprattutto attorno al suo asse 3, una piccola oscillazione segue ω̈₁ + k·ω₁ = 0 con k = (Θ₁ − Θ₃)/Θ₂ · (Θ₂ − Θ₃)/Θ₁ · ω₃²; se k è positivo, i moti sono periodici.",
+            "why": "Verifica il periodo intero che la pagina mostra per il telefono che ruota in piano rispetto all’oscillazione linearizzata, 2π/√k = 0,506 s, ricavata in un passo. Con un’oscillazione così piccola i due differiscono di 2 · 10⁻¹².",
+            "step": "La fonte dà solo l’equazione ω̈₁ + k·ω₁ = 0. Le sue soluzioni sono cos(√k·t) e sin(√k·t); si ripetono quando √k·t è avanzato di 2π, cioè dopo T = 2π/√k."
+          },
+          "period": {
+            "title": "Periodo del lancio: 1,539 s",
+            "setting": "Il lancio di questa pagina: la racchetta di punta, 2 giri al secondo, a 3° dall’asse.",
+            "reads": "Wikipedia (Euler-Kreisel): con Θ₁ > Θ₂ > Θ₃ e L² < 2Θ₂E le velocità angolari sono funzioni ellittiche di Jacobi di frequenza a = √((Θ₂ − Θ₃)(2Θ₁E − L²)/(Θ₁Θ₂Θ₃)) e modulo k; sono periodiche con T = 4K/a, K l’integrale ellittico completo di prima specie.",
+            "why": "Verifica il ciclo temporale della pagina: tra il suo primo e il suo terzo capovolgimento c’è esattamente un periodo. A mano: a = 11,16 al secondo, k = 0,9985, K = 4,295 come somma, 4K/a = 1,539 s. I capovolgimenti del ciclo, collocati linearmente nei suoi passi di un millisecondo, se ne scostano di 1,5 · 10⁻⁹."
+          },
+          "turns": {
+            "title": "Lancio quasi perfetto: 8,17 giri",
+            "setting": "Il libro, lanciato di punta, 2 giri al secondo, a soli 0,0001° dall’asse.",
+            "reads": "Mardešić e colleghi: per il dado a farfalla, che si ribalta di colpo dopo moltissimi giri, con a = Iy/Iz − 1, b = 1 − Iy/Ix e c = 2Iy·H/J² − 1 l’angolo del manico tra due ribaltamenti è Δφ = ∫ (1 − b·cos²ψ)/√((a + b·cos²ψ)(c + b·cos²ψ)) dψ da −π/2 a π/2.",
+            "why": "Verifica i giri tra due capovolgimenti che la pagina mostra rispetto all’integrale della fonte, calcolato a mano con la regola di Simpson: c = 7,6 · 10⁻¹³, Δφ/2π = 8,17. L’approssimazione (1/√(ab))·[ln(4b/c) + 2 ln 2] della stessa fonte darebbe 8,42, perché per il libro a·b vale solo 0,31."
+          },
+          "ideal": {
+            "title": "Il miglior capovolgimento della racchetta: 166,8°",
+            "setting": "La racchetta di questa pagina, la Wilson T-2000.",
+            "reads": "Van Damme e colleghi: per la Wilson T-2000, 0,121, 1,638 e 1,748 · 10⁻² kg·m², la faccia gira sulla separatrice di π − 2ε₀ = π(1 − 0,0732) mentre il manico fa un giro; ε₀ segue senza approssimazioni dalla loro equazione 19.",
+            "why": "Verifica la miglior rotazione della faccia che la pagina mostra per la racchetta rispetto alla tabella della fonte: 180° · (1 − 0,0732) = 166,824°, la pagina 166,828°; è ammessa metà dell’ultima cifra della tabella, 5,4 · 10⁻⁵."
+          }
+        }
+      },
+      "symbols": {
+        "racket_Ix": "momento d’inerzia attorno all’asse intermedio",
+        "racket_m": "massa del telefono",
+        "racket_hd": "altezza e spessore del telefono",
+        "racket_lambda": "tasso di crescita dell’oscillazione",
+        "racket_Ixyz": "momenti d’inerzia: x l’asse intermedio, y il minimo, z il massimo",
+        "racket_omega1": "rotazione attorno all’asse intermedio",
+        "racket_epsy": "piccola oscillazione attorno a un altro asse",
+        "racket_t": "tempo",
+        "racket_k_linear": "quadrato della pulsazione dell’oscillazione",
+        "racket_theta_spun": "momenti d’inerzia, Θ₃ attorno all’asse di rotazione",
+        "racket_omega3": "rotazione attorno all’asse di rotazione",
+        "racket_T_swing": "periodo dell’oscillazione",
+        "racket_T": "periodo delle velocità angolari",
+        "racket_a_rate": "frequenza della soluzione ellittica",
+        "racket_kK": "modulo ellittico e integrale ellittico completo di prima specie",
+        "racket_theta": "momenti principali d’inerzia, dal massimo al minimo",
+        "racket_EL": "energia della rotazione (J) e modulo del momento angolare (kg·m²/s)",
+        "racket_dphi": "angolo del manico attorno al momento angolare tra due ribaltamenti",
+        "racket_psi": "angolo della faccia attorno al manico",
+        "racket_Izyx": "momenti d’inerzia: z attorno al manico, y di traverso alla faccia, x attraverso la faccia",
+        "racket_HJ": "energia della rotazione e modulo del momento angolare",
+        "racket_abc": "numeri di forma a, b e la distanza c dalla separatrice",
+        "racket_dpsi": "rotazione della faccia durante un giro del manico",
+        "racket_eps0": "scarto dal mezzo giro esatto",
+        "racket_ab": "numeri di forma: a = I₂/I₁ − 1, b = 1 − I₂/I₃"
+      }
+    }
+  }
+}

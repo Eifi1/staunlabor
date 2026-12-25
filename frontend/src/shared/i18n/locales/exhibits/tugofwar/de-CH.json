@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "tugofwar": {
+      "at": {
+        "ice": "Zwei Personen stehen sich auf dem Eis gegenüber und halten ein Seil. Eine holt es Hand über Hand ein, die andere hält sich nur daran fest. Wer rutscht?",
+        "page": "Hier wiegt die Person links 40 kg, die rechts 80 kg, und zwischen ihnen sind 9 m Seil. Sie bestimmen, wer zieht und wie stark, wie schwer die beiden sind und worauf sie stehen: auf Eis ganz ohne Reibung, auf Schlittschuhen, in Schuhen auf Eis oder auf Holz."
+      },
+      "view_ice": "Zwei Personen mit einem Seil zwischen sich, unter dem Boden der gleich starke Zug an beiden Enden, dazu ihr gemeinsamer Schwerpunkt und die gerutschten Wege",
+      "view_way": "Der Ort der beiden über der Zeit, bis sie sich treffen; gestrichelt der gemeinsame Schwerpunkt",
+      "view_spot": "Der Treffpunkt über der Stärke des Zugs: ohne Reibung immer bei 6 m, mit Reibung weiter vom Leichteren weg",
+      "scene": {
+        "center": "gemeinsamer Schwerpunkt",
+        "way": "gerutscht: {{way}}"
+      },
+      "floors": {
+        "smooth": "Eis ohne Reibung",
+        "skates": "Schlittschuhe auf Eis",
+        "shoes_ice": "Schuhe auf Eis",
+        "wood": "Schuhe auf Holz"
+      },
+      "chart": {
+        "axis_place": "Ort, m vom Platz links",
+        "axis_time": "Zeit bis {{s}} s",
+        "caption": "Wo die beiden sind, bis sie sich treffen; gestrichelt ihr gemeinsamer Schwerpunkt. Rutscht niemand, bleiben die Linien waagrecht."
+      },
+      "spot": {
+        "axis_place": "Treffpunkt, m vom Leichteren",
+        "axis_pull": "Zug bis {{n}} N",
+        "caption": "Wo sich 40 kg und 80 kg über 9 m Seil treffen. Ohne Reibung immer bei 6 m. Mit Reibung liegt der Ort weiter weg vom Leichteren und rückt bei starkem Zug gegen 6 m; bei schwachem Zug rutscht nur der Leichtere, die ganzen 9 m."
+      },
+      "play": {
+        "title": "Ziehen Sie die beiden zusammen",
+        "hint": "Links zieht, rechts hält sich nur fest. Raten Sie, wo sich die beiden treffen, und starten Sie. Lassen Sie dann rechts ziehen. Und stellen Sie zum Schluss beide auf Holz.",
+        "hauler": "Wer zieht das Seil ein?",
+        "haulers": {
+          "left": "Links",
+          "both": "Beide",
+          "right": "Rechts"
+        },
+        "pull": "Zug im Seil",
+        "pull_hint": "Wirkt an beiden Enden gleich stark. Auch wer nur festhält, muss so stark halten.",
+        "slip": "Ziehen, bis jemand rutscht",
+        "left_kg": "Masse links",
+        "right_kg": "Masse rechts",
+        "floor_left": "Unter den Füssen links",
+        "floor_right": "Unter den Füssen rechts",
+        "gap": "Seil zwischen den beiden",
+        "caption": "Die Pfeile unter dem Boden sind der Zug auf jede Person: immer gleich lang. Wer Seil einholt, hat es als Rolle hinter sich.",
+        "status": {
+          "ready_left": "Links zieht mit {{pull}} N, rechts hält sich nur fest. Wo treffen sie sich?",
+          "ready_both": "Beide holen Seil ein, der Zug im Seil ist {{pull}} N. Wo treffen sie sich?",
+          "ready_right": "Rechts zieht mit {{pull}} N, links hält sich nur fest. Wo treffen sie sich?",
+          "slide_both": "Beide rutschen aufeinander zu.",
+          "slide_left": "Nur links rutscht, rechts halten die Füsse.",
+          "slide_right": "Nur rechts rutscht, links halten die Füsse.",
+          "met_smooth": "Links ist {{left}} m gerutscht, rechts {{right}} m. Sie treffen sich im gemeinsamen Schwerpunkt, und der hat sich nicht bewegt.",
+          "met_ground": "Links ist {{left}} m gerutscht, rechts {{right}} m. Beim Start lag der gemeinsame Schwerpunkt {{center}} m vom Platz links.",
+          "met_left": "Links ist die ganzen {{gap}} m gerutscht, rechts haben die Füsse gehalten.",
+          "met_right": "Rechts ist die ganzen {{gap}} m gerutscht, links haben die Füsse gehalten.",
+          "stuck": "Bei {{pull}} N rutscht niemand: Links halten die Füsse bis {{hold_left}} N, rechts bis {{hold_right}} N."
+        },
+        "tiles": {
+          "time": "Zeit bis zum Treffen",
+          "center": "Schwerpunkt beim Start, von links",
+          "speed_left": "Tempo links beim Treffen",
+          "speed_right": "Tempo rechts beim Treffen",
+          "energy_left": "Bewegungsenergie links",
+          "energy_right": "Bewegungsenergie rechts",
+          "work_left": "Arbeit der Hände links",
+          "work_right": "Arbeit der Hände rechts",
+          "heat": "Durch Reibung zu Wärme",
+          "hold_left": "Füsse links halten bis",
+          "hold_right": "Füsse rechts halten bis"
+        }
+      },
+      "model": {
+        "intro": "Ein leichtes Seil zieht an beiden Enden gleich stark, egal, wer es einholt. Wer sich nur festhält, muss es ebenso fest halten, wie die andere Person zieht.",
+        "force": "Auf beide wirkt dieselbe Kraft. Wer halb so schwer ist, wird deshalb doppelt so rasch schneller.",
+        "meet": "Die Wege verhalten sich umgekehrt wie die Massen. Der Treffpunkt ist der gemeinsame Schwerpunkt; die Kraft kommt in der Formel nicht vor.",
+        "meet_numbers": "Bei 40 kg und 80 kg und 9 m Seil sind das 6 m für die leichtere und 3 m für die schwerere Person. Mit 40 N dauert es 3.5 s, am Ende sind sie 3.46 und 1.73 m/s schnell. Viermal so starker Zug halbiert die Zeit auf 1.7 s; der Ort bleibt.",
+        "rocket_link": "Kräfte zwischen den Teilen verschieben den gemeinsamen Schwerpunkt nicht. Wie man trotzdem vom Fleck kommt, indem man etwas nach hinten wirft, zeigt",
+        "energy": "Kraft mal eingeholtes Seil ist die Arbeit der Hände. Auf Eis ohne Reibung wird sie ganz zu Bewegung, und die leichtere Person bekommt den grösseren Teil.",
+        "energy_numbers": "40 N mal 9 m sind 360 J: 240 J für die 40 kg, 120 J für die 80 kg. Hier zählt, wer zieht: Holt nur eine Person das Seil ein, leisten ihre Hände die ganzen 360 J, auch für die Bewegung der anderen.",
+        "cannon_link": "Auch bei einem Stoss kann das Leichte viel Energie mitnehmen, wie zu sehen ist bei",
+        "hold": "So stark darf der Zug höchstens sein, damit die Füsse halten. Je schwerer jemand ist und je griffiger der Boden, desto mehr halten sie aus.",
+        "hold_numbers": "Auf Holz halten die Füsse von 40 kg bis 353 N, die von 80 kg bis 706 N. Bis 353 N geschieht nichts. Zieht es ein wenig stärker, rutscht die leichtere Person, und die schwerere bleibt stehen.",
+        "slide": "Wer einmal rutscht, wird vom Boden noch gebremst, doch schwächer.",
+        "slide_numbers": "Auf Schlittschuhen und mit 40 N treffen sich die beiden bei 6.5 statt bei 6 m, denn der Boden bremst die schwerere Person stärker. Mit 400 N sind es noch 6.04 m. Zwischen 16 und 31 N rutscht nur die leichtere, darunter niemand.",
+        "table": "Die Reibungszahlen sind ungefähre Werte aus der Tabelle eines Lehrbuchs (OpenStax), zuerst haftend, dann gleitend: Stahl auf Eis 0.04 und 0.02, Schuhe auf Eis 0.1 und 0.05, Schuhe auf Holz 0.9 und 0.7. Eis ganz ohne Reibung gibt es nur im Modell."
+      },
+      "symbols": {
+        "m": "Massen der beiden",
+        "m1": "Masse einer Person",
+        "a": "wie rasch die beiden schneller werden",
+        "a1": "wie rasch die Person schneller wird",
+        "F": "Zug im Seil",
+        "s1": "Weg der ersten Person bis zum Treffen",
+        "D": "Seil zwischen den beiden beim Start",
+        "E": "Bewegungsenergien beim Treffen",
+        "mus": "Haftreibungszahl: wie fest der Boden hält",
+        "muk": "Gleitreibungszahl: wie sehr der Boden beim Rutschen bremst",
+        "g": "Fallbeschleunigung",
+        "T": "Zeit bis zum Treffen"
+      },
+      "computed": {
+        "closed": "Der Zug bleibt von Anfang bis Ende gleich, also werden beide gleichmässig schneller. Dafür braucht es keine Zeitschritte: Ort und Tempo folgen für jeden Augenblick direkt aus den Formeln. Das Bild läuft so schnell wie in Wirklichkeit.",
+        "time": "Zusammen haben die beiden das ganze Seil zurückzulegen; daraus folgt die Zeit und aus ihr der Weg jeder Person.",
+        "left_out": "Weggelassen sind das Gewicht des Seils und seine Dehnung, die Luft, ruckweises und schräges Ziehen und dass man umfallen kann. Jede Person ist ein Punkt dort, wo ihre Hände das Seil halten.",
+        "real": "Echtes Tauziehen ist mehr: Die Mannschaften stemmen sich schräg in den Boden, und wer gewinnt, geht rückwärts. In einem Unterrichtsversuch von 2020 sank der Zug im Seil meist, sobald eine Seite die Oberhand gewann. Wer die anderen aus dem Gleichgewicht bringt, nimmt ihnen die Kraft."
+      },
+      "sweet": {
+        "trick": "Gezogen werden beide. Das Seil zieht links und rechts gleich stark, und auf glattem Eis hält niemanden etwas zurück. Wer den anderen zieht, zieht also immer auch sich selbst.",
+        "spot": "Darum ist auch der Treffpunkt immer derselbe: der gemeinsame Schwerpunkt, dort, wo eine Wippe mit den beiden im Gleichgewicht wäre. Nur eine Kraft von aussen könnte ihn verschieben. Stärkerer Zug bringt die beiden schneller zusammen, aber nicht anderswo.",
+        "ground": "Auf dem Boden gibt es diese Kraft von aussen: Er hält die Füsse. Deshalb entscheidet beim Tauziehen in diesem Modell nicht, wer stärker am Seil zieht, sondern wessen Füsse besser halten. 40 kg auf Holz ziehen so 80 kg in Schuhen auf Eis zu sich her, mit 100 N in 4.9 s."
+      }
+    },
+    "checks": {
+      "cases": {
+        "tugofwar": {
+          "meet": {
+            "title": "Treffpunkt von 58 kg und 78 kg: 4.6 m",
+            "setting": "58 kg und 78 kg, 8 m Seil, Eis ohne Reibung.",
+            "reads": "Der Weg der Person links bis zum Treffen.",
+            "why": "Prüft den Treffpunkt an einer Übungsaufgabe aus dem Physikunterricht. Dort ist auf einen Zehntelmeter gerundet, das ist die Toleranz."
+          },
+          "waist": {
+            "title": "Nur eine Person zieht: trotzdem in der Mitte",
+            "setting": "Zweimal 60 kg, 6 m Seil, nur links zieht.",
+            "reads": "Der Weg der Person links bis zum Treffen.",
+            "why": "Prüft, dass es auf den Treffpunkt keinen Einfluss hat, wer zieht. Die Aufgabe stellt genau diese Frage.",
+            "step": "Ziehen beide, rutscht laut der Aufgabe jede Person 3 m. Zieht nur eine, wirkt das Seil auf die andere nach dem dritten Newtonschen Gesetz genauso stark. An den Kräften ändert sich nichts, also auch nicht an den Wegen: 6 m / 2 = 3 m."
+          },
+          "speeds": {
+            "title": "90 kg sind zwei Drittel so schnell wie 60 kg",
+            "setting": "60 kg und 90 kg, 20 m Seil, Eis ohne Reibung.",
+            "reads": "Das Tempo rechts geteilt durch das Tempo links beim Treffen.",
+            "why": "Prüft, dass sich die Geschwindigkeiten umgekehrt wie die Massen verhalten.",
+            "step": "Beide starten aus der Ruhe, und Masse mal Tempo wächst bei beiden gleich: 60 kg · v₁ = 90 kg · v₂. Daraus folgt v₂/v₁ = 60/90 = 0.667."
+          },
+          "energies": {
+            "title": "Doppelte Masse, halbe Energie",
+            "setting": "40 kg und 80 kg, Eis ohne Reibung.",
+            "reads": "Die Bewegungsenergie rechts geteilt durch jene links.",
+            "why": "Prüft die Aufteilung der Energie an dem, was für den Rückstoss einer Waffe gilt. Auch dort bekommen beide Teile gleich viel Impuls."
+          },
+          "grip": {
+            "title": "Schuhe auf Holz halten 80 kg bis 706 N",
+            "setting": "40 kg und 80 kg in Schuhen auf Holz, Zug 600 N.",
+            "reads": "Wie starkem Zug die Füsse rechts höchstens standhalten.",
+            "why": "Prüft, wie viel der Boden hält, mit der Haftreibungszahl eines Lehrbuchs.",
+            "step": "Haftreibungszahl mal Gewichtskraft: 0.9 · 80 kg · 9.80665 m/s² = 706 N."
+          },
+          "shoes": {
+            "title": "40 kg auf Holz ziehen 80 kg auf Eis heran: 4.9 s",
+            "setting": "Links 40 kg auf Holz, rechts 80 kg in Schuhen auf Eis, 9 m Seil, Zug 100 N.",
+            "reads": "Die Zeit, bis die Person rechts bei der linken ankommt.",
+            "why": "Prüft, dass der Boden entscheidet: Die leichtere Person bleibt stehen, die schwerere rutscht.",
+            "step": "Links hält der Boden bis 353 N, rechts nur bis 78 N. Von den 100 N gehen beim Rutschen 0.05 · 80 kg · 9.80665 m/s² = 39.2 N an die Reibung. Der Rest macht 80 kg um 0.76 m/s² schneller, und für 9 m braucht das √(2 · 9 m / 0.76 m/s²) = 4.87 s."
+          }
+        }
+      },
+      "symbols": {
+        "tugofwar_s1": "Weg der ersten Person bis zum Treffen",
+        "tugofwar_D": "Seil zwischen den beiden beim Start",
+        "tugofwar_m": "Massen der beiden",
+        "tugofwar_F": "Zug im Seil",
+        "tugofwar_g": "Fallbeschleunigung",
+        "tugofwar_T": "Zeit bis zum Treffen",
+        "tugofwar_mus": "Haftreibungszahl: wie fest der Boden hält",
+        "tugofwar_muk": "Gleitreibungszahl: wie sehr der Boden beim Rutschen bremst",
+        "tugofwar_v": "Geschwindigkeiten der beiden beim Treffen",
+        "tugofwar_E": "Bewegungsenergien beim Treffen",
+        "tugofwar_Fmax": "stärkster Zug, dem die Füsse standhalten",
+        "tugofwar_a2": "wie rasch die Person rechts schneller wird"
+      }
+    }
+  }
+}

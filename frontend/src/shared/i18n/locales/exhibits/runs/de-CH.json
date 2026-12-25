@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "runs": {
+      "view_rows": "Ihre Reihe und eine geworfene, Feld für Feld: Kopf und Zahl in zwei Farben, die längste Serie jeder Reihe gerahmt, sobald die Antwort da ist",
+      "face": {
+        "heads": "K",
+        "tails": "Z"
+      },
+      "at": {
+        "rows": "Auf einer Tafel stehen zwei Reihen aus je hundert Münzwürfen, K für Kopf und Z für Zahl. Die eine ist mit einer Münze geworfen, die andere hat sich jemand ausgedacht, der eine geworfene nachahmen wollte.",
+        "guess": "Welche ist geworfen? Wer eine Reihe zufällig nennen soll, wählt meist die, die öfter wechselt. Dabei genügt ein Blick an die richtige Stelle.",
+        "class": "Der Versuch stammt aus dem Schulzimmer: Der Lehrer T. Varga liess die eine Hälfte einer Klasse 200-mal eine Münze werfen und die andere sich 200 Würfe ausdenken, und er sortierte die Zettel danach meist richtig wieder auseinander, wie Pál Révész 1978 erzählt."
+      },
+      "play": {
+        "title": "Zwei Reihen",
+        "hint": "Schreiben Sie mit Kopf und Zahl eine Reihe, wie sie beim Werfen herauskommen könnte. Die Seite wirft daneben eine echte. Sie können den letzten Wurf zurücknehmen, Ihre Reihe löschen und die Seite neu werfen lassen.",
+        "heads": "Kopf",
+        "tails": "Zahl",
+        "undo": "Letzten Wurf zurück",
+        "clear": "Reihe löschen",
+        "new_throw": "Neu werfen",
+        "mine": "Ihre Reihe",
+        "thrown": "Geworfen",
+        "caption": "Oben Ihre Reihe, unten eine mit der Münze der Seite geworfene; das gestrichelte Feld ist Ihr nächster Wurf. Gerahmt die längste Serie jeder Reihe, sobald die Antwort da ist.",
+        "left": "Noch {{left}} von {{tosses}} Würfen.",
+        "full": "Ihre Reihe ist voll.",
+        "tosses": "Würfe je Reihe",
+        "tosses_hint": "Die Seite beginnt mit 100; Vargas Klasse warf 200-mal.",
+        "figures": {
+          "mine_longest": "Ihre längste Serie",
+          "mine_switches": "Ihre Wechsel",
+          "thrown_longest": "Geworfen: längste Serie",
+          "thrown_switches": "Geworfen: Wechsel",
+          "longer": "Geworfene mit längerer Serie",
+          "as_many": "Geworfene mit so vielen Wechseln"
+        },
+        "verdict": {
+          "empty": "Ihre Reihe ist noch leer.",
+          "mine_thrown": "Ihre längste Serie ist {{run}} Würfe lang: Vargas Regel, eine Serie von sechs oder mehr, hielte Ihre Reihe für geworfen.",
+          "mine_made": "Ihre längste Serie ist nur {{run}} Würfe lang: Vargas Regel, eine Serie von sechs oder mehr, hielte Ihre Reihe für ausgedacht.",
+          "thrown_thrown": "Die geworfene hat eine Serie von {{run}}: Die Regel erkennt sie.",
+          "thrown_made": "Die geworfene hat nur eine Serie von {{run}}: Hier irrt die Regel, wie bei {{chance}} % aller geworfenen Reihen aus {{tosses}} Würfen.",
+          "switches": "Ihre Reihe wechselt {{switches}}-mal in {{pairs}} Paaren, also zu {{share}} %. Geworfene wechseln zu etwa 50 %, wer sich Würfe ausdenkt, meist zu etwa {{person}} %."
+        }
+      },
+      "stand": {
+        "title": "Wo die Reihen stehen",
+        "hint": "Die Chancen geworfener Reihen dieser Länge, genau gerechnet: links die längste Serie, rechts die Wechsel. Lassen Sie die Seite tausend Reihen auf einmal werfen und zählen.",
+        "run": "1000 Reihen werfen",
+        "series_thrown": "Geworfen, genau",
+        "series_person": "Wer zu 60 % wechselt",
+        "series_rows": "Von der Seite geworfen",
+        "mark_mine": "Ihre",
+        "mark_thrown": "Geworfen",
+        "axis_share": "Anteil der Reihen (%)",
+        "axis_longest": "Längste Serie (Würfe)",
+        "axis_switches": "Wechsel",
+        "six": "Geworfen: Serie von 6 oder mehr",
+        "six_person": "Wer zu 60 % wechselt: Serie von 6 oder mehr",
+        "mean": "Längste Serie im Mittel",
+        "count": "Geworfene Reihen",
+        "six_rows": "Davon mit Serie von 6 oder mehr",
+        "mean_rows": "Deren längste Serie im Mittel"
+      },
+      "model": {
+        "intro": "Die längste Serie zählt Schilling (1990) nicht, indem er alle 2ⁿ Reihen durchgeht, sondern mit einer Zerlegung: Eine Reihe, in der nie mehr als x Köpfe aufeinander folgen, beginnt mit Z, KZ, KKZ … oder x Köpfen und einem Z, und danach folgt wieder eine solche Reihe, nur kürzer.",
+        "recursion": "A_n(x) zählt die Reihen aus n Würfen, in denen nie mehr als x Köpfe aufeinander folgen. Bis n = x sind es alle 2ⁿ, darüber die Summe über die möglichen Anfänge. Von den 256 Reihen aus acht Würfen bleiben 208 ohne Kopfserie über drei: 0.8125.",
+        "either": "Für Kopf oder Zahl zählt nur, ob zwei Nachbarn gleich sind oder verschieden: n Würfe ergeben n − 1 Paare, und eine Serie aus x Würfen sind x − 1 gleiche Paare hintereinander. Ob der erste Wurf Kopf oder Zahl ist, spielt keine Rolle.",
+        "shift": "Die längste Serie aus Kopf oder Zahl in n Würfen ist darum so verteilt wie die längste Kopfserie in einem Wurf weniger, um eins verschoben (Schillings Gleichung 2). In 100 Würfen ist sie im Mittel 6.98 lang, am häufigsten 6 (26.4 %); eine Serie von 6 oder mehr hat eine geworfene Reihe mit 80.7 %.",
+        "typical": "Die typische Länge wächst nur mit dem Logarithmus der Würfe, ihre Streuung σ hängt von n kaum ab. Für Kopf oder Zahl in 200 Würfen gibt Schillings Näherung 7.97, genau gerechnet sind es 7.98: «etwa acht», wie er schreibt.",
+        "switches": "Bei einer echten Münze ist jedes Paar mit einer Hälfte gleich und mit einer Hälfte verschieden, unabhängig von den anderen Paaren. Die Zahl der Wechsel ist darum binomial verteilt (hergeleitet aus Schillings Paaren).",
+        "binomial": "In 100 Würfen wechselt eine geworfene Reihe im Mittel 49.5-mal, mit einer Streuung von 4.97. Wer zu 60 % wechselt, kommt im Mittel auf 59.4.",
+        "alternation": "Falk und Konold (1997) messen eine Reihe an ihrem Anteil an Wechseln, P(A), aus der Zahl r ihrer Serien. Bei geworfenen Reihen liegt er um 0.5; wer eine zufällige Reihe aufschreiben soll, kommt in vielen Studien auf etwa 0.6, in ihrer Tabelle 1 auf 0.56 bis 0.61.",
+        "person": "Eine Person, die nur öfter wechselt und sonst zufällig schreibt, ist wie eine Münze, deren Paare mit a = 0.6 verschieden sind. Für sie gilt dieselbe Zerlegung, mit den Chancen gewichtet statt gezählt (hergeleitet).",
+        "weighted": "In 100 Würfen schreibt eine solche Person noch in 45.6 % der Reihen eine Serie von sechs oder mehr, ihre längste ist im Mittel 5.60 lang. Die Kinder in Vargas Klasse scheuten Serien über vier, Schillings Studierende schrieben kaum eine über fünf: Menschen meiden lange Serien noch stärker, als ihr häufiges Wechseln allein erklärt."
+      },
+      "computed": {
+        "system": "Die Seite rechnet die Chancen genau, nicht durch Würfeln: für jede Länge x der längsten Serie die Zerlegung, bis weniger als 10⁻¹⁵ übrig ist. Die Wechsel zählt sie binomial, von der häufigsten Zahl aus nach beiden Seiten.",
+        "recursion": "Zieht man von Schillings Summe p-mal dieselbe Summe ein Paar früher ab, bleibt ein einziges Glied (hergeleitet): ein Abzug je Paar statt x + 1 Summanden. Gegen Schillings ganze Zahlen weicht es um weniger als 10⁻¹³ ab.",
+        "draw": "Geworfen wird mit Mulberry32, einem Zufallsgenerator auf ganzen 32-Bit-Zahlen, der im Browser Bit für Bit dasselbe liefert wie in Python: Wurf i ist Kopf, wenn die Zahl u_i unter einer Hälfte liegt. Die erste Reihe der Seite kommt aus dem Startwert 1990, dem Jahr von Schillings Aufsatz; jedes neue Werfen nimmt den nächsten, und die tausend Reihen beginnen bei diesem Startwert.",
+        "left_out": "Nicht gerechnet: Eine echte Münze fällt nicht ganz genau zur Hälfte, und wer wirft, bringt eigene Gewohnheiten mit. Wer sich Würfe ausdenkt, hält auch Kopf und Zahl im Gleichgewicht und meidet Muster, nicht nur lange Serien. Was Sie schreiben, wird nicht gespeichert: Die Seite misst es dort, wo es steht."
+      },
+      "sweet": {
+        "trick": "Wer sich Zufall ausdenkt, wechselt zu oft und bricht Serien zu früh ab. Eine Münze hat kein Gedächtnis: Nach fünf Köpfen ist der sechste genau so wahrscheinlich wie jeder andere Wurf, und weil in hundert Würfen rund fünfzig Serien beginnen, wird leicht eine davon sechs lang.",
+        "numbers": "In 100 Würfen hat eine geworfene Reihe mit 80.7 % eine Serie von sechs oder mehr, in 200 mit 96.5 %: Darum genügte Varga bei 200 Würfen ein Blick. Wer nur zu 60 % statt zur Hälfte wechselt, kommt in 100 Würfen auf 45.6 %, in 200 auf 71.2 %."
+      },
+      "trick": {
+        "thrown": "Geworfen",
+        "person": "Wer zu 60 % wechselt",
+        "axis_chance": "Chance auf eine Serie von 6 oder mehr (%)",
+        "axis_tosses": "Würfe in der Reihe",
+        "caption": "Je länger die Reihe, desto sicherer steckt eine Serie von sechs darin: bei 100 Würfen in vier von fünf geworfenen Reihen, bei 200 in fast allen."
+      },
+      "symbols": {
+        "A": "Zahl der Reihen aus n Würfen ohne Kopfserie über x",
+        "F": "Chance, dass die längste Kopfserie in n Würfen höchstens x lang ist",
+        "n": "Würfe in der Reihe",
+        "x": "Länge einer Serie, in Würfen",
+        "j": "Köpfe vor dem ersten Z",
+        "Fprime": "Chance, dass die längste Serie aus Kopf oder Zahl höchstens x lang ist",
+        "L": "längste Serie aus Kopf oder Zahl in n Würfen",
+        "ER": "mittlere Länge der längsten Kopfserie in n Würfen",
+        "gamma": "Eulers Konstante, 0.5772",
+        "sigma": "Streuung der längsten Serie, in Würfen",
+        "S": "Zahl der Wechsel zwischen Kopf und Zahl",
+        "s": "eine bestimmte Zahl von Wechseln",
+        "a": "Chance, dass ein Wurf anders ausfällt als der vorige",
+        "Sbar": "mittlere Zahl der Wechsel",
+        "sigmaS": "Streuung der Wechsel",
+        "PA": "Anteil der Wechsel an den Paaren",
+        "r": "Zahl der Serien in der Reihe",
+        "Q": "Chance, dass m Paare nie mehr als x gleiche hintereinander haben",
+        "m": "Zahl der Paare",
+        "p": "Chance, dass ein Paar gleich ist",
+        "Qk": "dieselbe Chance für die ersten k Paare",
+        "k": "Paare bis hierher",
+        "w": "Wurf i: 1 für Kopf, 0 für Zahl",
+        "u": "Zahl i des Zufallsgenerators"
+      }
+    },
+    "checks": {
+      "cases": {
+        "runs": {
+          "eight": {
+            "title": "Acht Würfe: 208 von 256",
+            "setting": "Reihen aus neun Würfen: Die längste Serie aus Kopf oder Zahl in neun Würfen ist verteilt wie die längste Kopfserie in acht.",
+            "reads": "Schilling: Jede günstige Reihe beginnt mit Z, KZ, KKZ oder KKKZ und geht mit einer Reihe ohne mehr als drei Köpfe hintereinander weiter, also A_n(3) = A_{n−1}(3) + A_{n−2}(3) + A_{n−3}(3) + A_{n−4}(3). Für acht Würfe ist die Chance 208/2⁸ = 0.8125, dass die längste Kopfserie höchstens drei lang ist. Für Kopf oder Zahl gilt F′_n(x) = F_{n−1}(x − 1).",
+            "why": "Prüft die Rechnung der Seite an Schillings eigenem Beispiel, das sich von Hand nachzählen lässt: 1, 2, 4, 8, 15, 29, 56, 108, 208."
+          },
+          "no_six": {
+            "title": "100 Würfe ohne Serie von sechs: 19.3 %",
+            "setting": "Reihen aus 100 Würfen, die erste geworfene Reihe der Seite.",
+            "reads": "Schillings Rekursion (1) in ganzen Zahlen, A_99(4), geteilt durch 2⁹⁹, mit seiner Gleichung (2) für Kopf oder Zahl. Révész erzählt Vargas Regel: Die Zettel mit Serien länger als fünf stammen vom Werfen.",
+            "why": "Prüft die Chance, mit der Vargas Regel eine geworfene Reihe aus 100 Würfen für ausgedacht hielte: A_99(4)/2⁹⁹ = 0.193179, auf 15 Stellen gleich."
+          },
+          "typical": {
+            "title": "200 Würfe: die längste Serie im Mittel 7.98",
+            "setting": "Reihen aus 200 Würfen.",
+            "reads": "Schilling: E R_n = log₂(n/2) + γ/ln 2 − 1/2 + r₁(n) + ε₁(n), r₁ kleiner als 0.000016, ε₁ geht für grosse n gegen null. Für 200 Würfe ist die längste Kopfserie im Mittel etwa sieben lang, die aus Kopf oder Zahl nach (2) etwa acht.",
+            "why": "Prüft den Mittelwert der Seite gegen Schillings Näherung für 199 Würfe plus eins: 7.969 gegen genau 7.977. Die Näherung kennt ε₁(200) nicht; die Abweichung ist ein Tausendstel."
+          },
+          "schilling": {
+            "title": "Schillings geworfene Reihe: längste Serie 8",
+            "setting": "Schillings zwei Reihen aus 200 Würfen: oben die ausgedachte, unten die geworfene.",
+            "reads": "Schilling druckt zwei Reihen aus 200 Würfen, eine echt geworfen, eine ausgedacht. Die echte ist Nummer 1, ihre längste Serie sind acht Köpfe, zweimal; die längste in Nummer 2 sind nur fünf Köpfe.",
+            "why": "Prüft, wie die Seite eine Reihe misst, an der Reihe aus der Quelle: Ein falsch gelesener Wurf machte aus der Acht eine Sieben oder eine Neun. Die ausgedachte hat nur fünf."
+          },
+          "person": {
+            "title": "Wer zu 60 % wechselt: Serie von sechs in 45.6 %",
+            "setting": "Reihen aus 100 Würfen.",
+            "reads": "Falk und Konold: n − 1 Übergänge, r − 1 Wechsel, P(A) = (r − 1)/(n − 1); der bevorzugte Wert von etwa 0.6 ist über viele Studien stabil (Tabelle 1: Bakan 0.59, Rapoport und Budescu 0.59). Dazu Schillings Zerlegung, mit den Chancen gewichtet.",
+            "why": "Prüft die Kurve der Person in den Diagrammen: Wurf für Wurf über die laufende Serie in Brüchen gezählt, nicht mit der Zerlegung der Seite, ergibt sich 0.455621.",
+            "step": "Keine Quelle rechnet eine Person, die nur öfter wechselt. Der Schritt: Jedes Paar ist mit 3/5 verschieden, unabhängig von den anderen; die laufende Serie fällt bei jedem Wechsel auf eins zurück und wächst sonst um eins, und die Chance einer Serie von sechs ist, was nach 99 Paaren nicht mehr unter sechs liegt."
+          },
+          "thousand": {
+            "title": "1000 geworfene Reihen: 807 mit Serie von sechs",
+            "setting": "Reihen aus 100 Würfen, 1000 Reihen ab dem ersten Startwert der Seite.",
+            "reads": "Schillings Rekursion (1) und Gleichung (2): Die Chance einer Serie von sechs oder mehr in 100 Würfen ist 1 − A_99(4)/2⁹⁹ = 0.80682.",
+            "why": "Prüft den Zufallsgenerator der Seite: Von 1000 Reihen haben 807 eine Serie von sechs oder mehr. Der Anteil streut um 0.0125; drei Streuungen sind 4.6 %, erlaubt sind 5 %."
+          }
+        }
+      },
+      "symbols": {
+        "runs_Fprime": "Chance, dass die längste Serie aus Kopf oder Zahl in n Würfen höchstens x lang ist",
+        "runs_F": "Chance, dass die längste Kopfserie in n Würfen höchstens x lang ist",
+        "runs_A": "Zahl der Reihen aus n Würfen ohne Kopfserie über x",
+        "runs_L": "längste Serie aus Kopf oder Zahl in n Würfen",
+        "runs_EL": "mittlere längste Serie aus Kopf oder Zahl in n Würfen",
+        "runs_ER": "mittlere längste Kopfserie in n Würfen",
+        "runs_gamma": "Eulers Konstante, 0.5772",
+        "runs_L1": "längste Serie in Schillings Reihe Nr. 1, der geworfenen",
+        "runs_L2": "längste Serie in Schillings Reihe Nr. 2, der ausgedachten",
+        "runs_pi": "Chance, dass nach i Paaren eine Serie der Länge r läuft",
+        "runs_r": "Länge der laufenden Serie, in Würfen",
+        "runs_a": "Chance, dass ein Wurf anders ausfällt als der vorige",
+        "runs_Phat": "Anteil der geworfenen Reihen mit einer Serie von sechs oder mehr",
+        "runs_N6": "Zahl dieser Reihen unter 1000"
+      }
+    }
+  }
+}

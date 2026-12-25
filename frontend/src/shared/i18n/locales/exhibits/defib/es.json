@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "defib": {
+      "at": {
+        "box": "En muchas estaciones y polideportivos cuelga una caja pequeña con un corazón y un rayo: un desfibrilador. Está ahí para una emergencia en la que el corazón ya no bombea, sino que tiembla. Sus fibras musculares se contraen entonces en desorden, cada una por su cuenta.",
+        "page": "Aquí ve un trozo de tejido desde arriba. En rojo, lo que está excitado ahora; en azul, lo que aún se recupera. Al principio las ondas se persiguen. Dé una descarga y mire qué viene después.",
+        "model": "El tejido es un modelo de cálculo, no un corazón. Muestra una idea y no dice nada de cuánta corriente necesita una persona."
+      },
+      "view_tissue": "Un trozo de tejido desde arriba, rojo donde está excitado, azul donde se recupera",
+      "view_share": "La parte de células excitadas en las últimas 60 unidades de tiempo",
+      "view_pulse": "La corriente a través del tórax durante la descarga",
+      "view_trick": "La parte de células excitadas tras una descarga del 60 y una del 80 por ciento",
+      "scene": {
+        "rest": "listo",
+        "hot": "excitado",
+        "tired": "se recupera",
+        "caption": "La excitación salta a los vecinos listos, no a los azules. El marcapasos está en el borde izquierdo."
+      },
+      "chart": {
+        "share": "Células excitadas, en por ciento",
+        "ago": "hace {{t}} unidades de tiempo",
+        "now": "ahora",
+        "share_caption": "La línea discontinua es su descarga. En el caos siempre hay algo excitado en algún sitio. Con ritmo hay pausas en las que nada está excitado.",
+        "current": "Corriente a través del tórax, en amperios",
+        "ms": "milisegundos",
+        "pulse_caption": "La descarga de la caja. A los 6 milisegundos el aparato invierte el sentido, a los 12 corta."
+      },
+      "play": {
+        "title": "Detenga el caos",
+        "hint": "Dé una descarga del 80 %, luego una del 30 %. El botón de reinicio hace volver el caos. Pruebe también a apagar el marcapasos. Una unidad de tiempo dura aquí un quinto de segundo.",
+        "strike": "Descarga",
+        "pacemaker": "Marcapasos en el borde izquierdo",
+        "pacemaker_on": "funciona",
+        "pacemaker_off": "parado",
+        "strength": "Fuerza de la descarga en el tejido",
+        "strength_hint": "Hasta dónde eleva la descarga cada célula en su camino a la excitación plena. Los controles de abajo son de la caja: este modelo no sabe cuántos julios dan qué fuerza en el tejido.",
+        "energy": "Energía en el condensador",
+        "energy_hint": "Un condensador es un almacén de carga eléctrica. Los aparatos actuales usan energías distintas según el fabricante. Los 150 J de aquí son de un documento de Philips.",
+        "capacitance": "Tamaño del condensador",
+        "capacitance_hint": "Un condensador más pequeño necesita más tensión para la misma energía.",
+        "resistance": "Resistencia del tórax",
+        "resistance_hint": "Distinta en cada persona: según Philips, casi siempre de 25 a 180 Ω. Los 1000 Ω del final son los de un libro de texto.",
+        "share": "Excitado ahora",
+        "reach": "Sigue subiendo al principio con pausa de hasta",
+        "rest": "Umbral de una célula recuperada",
+        "voltage": "Tensión al principio",
+        "peak": "Corriente al principio",
+        "tau": "Tiempo hasta el 37 % de la tensión",
+        "given": "De ella, en el tórax",
+        "left_v": "Tensión al cortar",
+        "status": {
+          "whirl": "Caos: las ondas se persiguen. El marcapasos no logra imponerse.",
+          "jolt": "Descarga del {{s}} %: todas las células se elevaron en el mismo instante. ¿Queda alguna onda?",
+          "left": "Tras la descarga del {{s}} % aún corren ondas. Desde entonces el tejido nunca ha estado del todo en silencio.",
+          "silent": "Silencio: ninguna célula está excitada. La próxima onda vendrá del marcapasos.",
+          "flat": "Silencio, y así sigue: sin marcapasos no empieza ninguna onda nueva. Otra descarga no lo cambia.",
+          "beat": "Con ritmo: desde el borde izquierdo corre una onda tras otra por el tejido.",
+          "last": "El marcapasos está parado. Esta onda aún termina su recorrido.",
+          "whirl_off": "Caos: las ondas se persiguen. El marcapasos está parado."
+        }
+      },
+      "model": {
+        "intro": "Cada célula del modelo conoce dos números: cuán excitada está y cuánta pausa le queda. No hace falta más para que las ondas corran, se rompan y se enrosquen. El modelo es de Bär y Eiswirth (1993) y se hizo para medios excitables de todo tipo. Su tiempo y su longitud no son segundos ni centímetros.",
+        "voltage": "Si u está por encima del umbral del paréntesis, sube de golpe a 1; si no, vuelve a 0. La última parte pasa la excitación a las vecinas.",
+        "recovery": "Quien está excitada acumula pausa; quien descansa, la gasta. La acumulación empieza solo a un tercio de la excitación plena. Por eso las ondas se rompen una y otra vez.",
+        "jolt": "La descarga eleva todas las células en el mismo instante. Una célula del todo recuperada dispara ya con el 8,3 %. Con el 80 %, la excitación sigue subiendo en el primer instante incluso donde queda hasta el 60 % de la pausa; con el 50 %, solo hasta el 35 %. Luego el umbral se desplaza, porque la pausa sigue cambiando.",
+        "pacemaker": "Cada 20 unidades de tiempo el marcapasos excita una franja en el borde izquierdo. En el caos no se nota. Si hay silencio, cada vez nace de ella una sola onda. En el corazón marca el ritmo el nódulo sinusal.",
+        "box": "¿De dónde sale la descarga? De un condensador que el aparato carga antes. Los dos parches sobre el pecho cierran el circuito.",
+        "charge": "150 J en 100 µF están a 1732 voltios. Por 80 Ω pasan así al principio 21,7 amperios. Philips da 21,0 para su aparato.",
+        "discharge": "La tensión baja mientras fluye la corriente. A los 12 milisegundos el aparato corta. Con 80 Ω, el 95 % de la energía está entonces en el tórax, 142,5 de 150 J, y quedan 386 voltios. Con 160 Ω sería el 78 %. Los aparatos reales miden la resistencia y ajustan la descarga.",
+        "gap": "Entre las dos partes falta un puente. Con qué fuerza llega una descarga de 150 J a cada célula del corazón depende de la posición de los parches, del cuerpo y de la estructura del corazón. Esta página no lo calcula."
+      },
+      "computed": {
+        "grid": "El tejido tiene 64 por 48 células, es decir, 3072. En cada paso, cada célula mira a sus cuatro vecinas y avanza un poco sus dos números.",
+        "step": "La regla de Euler: valor anterior más paso de tiempo por cambio. Cuarenta de esos pasos son una unidad de tiempo.",
+        "start": "Al principio hay una sola onda, cortada por la mitad. Su extremo libre se enrosca y a las 40 unidades de tiempo se ha roto en muchas. Ahí empieza la página, con el 34 % de las células excitadas. En una superficie tan pequeña el caos también puede callar sin descarga: aquí, tras 817 unidades de tiempo.",
+        "left_out": "No están en el modelo: la forma del corazón, sus fibras y cavidades, la sangre. Aquí la descarga llega igual a cada célula. En el corazón es más fuerte cerca de los parches, y eleva unas células y baja otras. Por qué a veces no basta una descarga aún se investiga."
+      },
+      "sweet": {
+        "answer": "Un desfibrilador no pone en marcha el corazón. Lo detiene, por un momento. Si la descarga alcanza todas las células a la vez, ninguna onda encuentra ya vecinas listas y el caos calla. En ese silencio puede volver a latir el marcapasos propio del corazón.",
+        "rest": "Lo que cuenta es lo que queda. Si la descarga del 60 % cae sobre el caos con que empieza esta página, a las 4 unidades de tiempo solo sigue excitado el 1,2 % de las células. Pero de ese resto parten ondas nuevas y a las 15 unidades vuelve a estar excitada una quinta parte del tejido. Con el 80 % no queda nada. En otro momento también puede bastar el 60 %.",
+        "flat": "Por eso la descarga solo sirve contra el caos. Si el corazón está del todo quieto, la línea plana de las películas, un desfibrilador no puede volver a ponerlo en marcha. Apague el marcapasos y lo verá en el modelo: la descarga excita una vez todas las células y luego vuelve el silencio.",
+        "real": "En una persona es menos limpio que aquí. La descarga no llega igual a todas las células, el caos puede volver y la causa no queda resuelta.",
+        "help": "En un paro cardíaco vale lo que escribe la Fundación Suiza de Cardiología: pedir ayuda, llamar enseguida al 144 (en el extranjero, al número local) y seguir al teléfono, hacer traer un desfibrilador, empezar el masaje cardíaco, encender el desfibrilador y seguir sus instrucciones. La guía completa, en alemán:",
+        "help_link": "Verhalten im Notfall",
+        "nerve": "Cómo corre una sola excitación y por qué después hace una pausa:",
+        "heart": "Qué llega a las arterias cuando el corazón vuelve a bombear:",
+        "zebra": "Otro dibujo hecho por células que solo conocen a sus vecinas:"
+      },
+      "trick": {
+        "jolt": "descarga del {{s}} %",
+        "left": "descarga",
+        "right": "{{t}} unidades de tiempo después",
+        "caption": "Las dos descargas alcanzan el mismo caos. Al principio parecen iguales, luego decide el pequeño resto."
+      },
+      "symbols": {
+        "u": "excitación de una célula, 0 en reposo, 1 plena",
+        "v": "lo que le queda de pausa a una célula, 0 del todo recuperada",
+        "t": "tiempo",
+        "eps": "cuán lenta es la recuperación frente al disparo, 0,08",
+        "ab": "fijan el umbral, 0,84 y 0,07",
+        "lap": "cuánto más excitadas están de media las vecinas",
+        "f": "hacia dónde tiende la pausa, según la excitación",
+        "s": "fuerza de la descarga: parte del camino a la excitación plena",
+        "E": "energía en el condensador",
+        "C": "capacidad del condensador, su tamaño",
+        "V0": "tensión al principio",
+        "I0": "corriente al principio",
+        "R": "resistencia del tórax",
+        "V": "tensión del condensador tras el tiempo t",
+        "E1": "energía que recibe el tórax en la descarga",
+        "T": "duración de la descarga, 12 milisegundos",
+        "tau": "tiempo en que la tensión baja al 37 %",
+        "uk": "excitación de la célula k, con prima un paso después",
+        "dt": "paso de tiempo, 0,025 unidades",
+        "g": "el cambio por la propia célula, la primera parte de la primera ecuación",
+        "uN": "excitación de las cuatro vecinas",
+        "h": "distancia entre dos células, media unidad de longitud"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "defib_v": "lo que le queda de pausa a una célula, 0 del todo recuperada",
+        "defib_t": "tiempo",
+        "defib_eps": "cuán lenta es la recuperación frente al disparo, 0,08",
+        "defib_ab": "fijan el umbral, 0,84 y 0,07",
+        "defib_s": "fuerza de la descarga: parte del camino a la excitación plena",
+        "defib_E": "energía en el condensador",
+        "defib_C": "capacidad del condensador, su tamaño",
+        "defib_V0": "tensión al principio",
+        "defib_I0": "corriente al principio",
+        "defib_R": "resistencia del tórax",
+        "defib_V": "tensión del condensador tras el tiempo t",
+        "defib_E1": "energía que recibe el tórax en la descarga",
+        "defib_T": "duración de la descarga, 12 milisegundos",
+        "defib_lambda": "rapidez con que desaparece una pequeña perturbación, por unidad de tiempo"
+      },
+      "cases": {
+        "defib": {
+          "stored": {
+            "title": "400 J en 8 µF: 10 000 voltios",
+            "setting": "La caja de un libro de texto: 400 J, 8 µF, 1000 Ω.",
+            "reads": "La energía de un condensador, despejada la tensión.",
+            "why": "Comprueba la tensión inicial. La fuente calcula al revés, de la tensión a la capacidad."
+          },
+          "falls": {
+            "title": "A los 8 ms quedan 3680 voltios",
+            "setting": "La misma caja: 400 J, 8 µF, 1000 Ω.",
+            "reads": "Tras el tiempo resistencia por capacidad, la tensión ha bajado al 36,8 %.",
+            "why": "Comprueba lo rápido que decae la descarga. La página calcula 3679 voltios, la fuente redondea por el camino."
+          },
+          "current": {
+            "title": "150 J de 100 µF: 21 amperios",
+            "setting": "La caja del principio: 150 J, 100 µF, 80 Ω.",
+            "reads": "Tensión dividida entre resistencia, en el primer instante.",
+            "why": "Comprueba la corriente con un aparato real. La página llega a 21,65 amperios, porque en el propio aparato no se pierde nada."
+          },
+          "delivered": {
+            "title": "A los 12 ms se ha entregado el 95 % de la energía",
+            "setting": "La caja del principio: 150 J, 100 µF, 80 Ω.",
+            "reads": "La energía restante baja el doble de rápido que la tensión.",
+            "why": "Comprueba lo que queda en la caja al cortar.",
+            "step": "La energía va con el cuadrado de la tensión, E = ½CV². Si V baja como e^(−t/8 ms), E baja como e^(−2t/8 ms). A los 12 ms queda e^(−3), es decir, el 5 %."
+          },
+          "rest": {
+            "title": "El tejido en reposo absorbe pequeñas perturbaciones",
+            "setting": "El tejido del principio, calmado por la descarga del 80 %, sin marcapasos, 20 unidades de tiempo después.",
+            "reads": "Así de rápido vuelve a bajar una pequeña excitación si todas las células se elevan igual.",
+            "why": "Comprueba un paso del tejido con el cálculo de Sugimura y Kori. Sin esta calma no habría silencio tras la descarga."
+          },
+          "reach": {
+            "title": "Con el 80 % sube quien tiene un 60 % de pausa",
+            "setting": "Una descarga del 80 %.",
+            "reads": "El umbral de una célula, despejado según cuánta pausa puede quedarle.",
+            "why": "Comprueba en qué células la excitación sigue subiendo por sí sola justo tras la descarga. En las demás baja enseguida.",
+            "step": "Barkley llama umbral a (v + b)/a. La descarga eleva una célula con u = 0 a u = s. Su excitación sigue subiendo si s supera el umbral. De 0,8 = (v + 0,07)/0,84 sale v = 0,602."
+          }
+        }
+      }
+    }
+  }
+}

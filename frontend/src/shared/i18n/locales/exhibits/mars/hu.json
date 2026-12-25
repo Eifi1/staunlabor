@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "mars": {
+      "at": {
+        "sun": "Középen áll a Nap. Körülötte kering a Föld, és kijjebb, lassabban a Mars. A Földről szonda indul: egy rövid lökés, utána már csak a Nap vonzza.",
+        "miss": "Először az a nap van beállítva, amikor a Föld megelőzi a Marsot. Ebben a modellben sosem jön közelebb: 78 millió kilométerre van. A szonda mégis elvéti. Keresztezi a pályáját, a Mars pedig csak 85 nappal később ér oda.",
+        "you": "Tolja el az indulás napját, amíg a kettő találkozik. Aztán változtasson a lökésen: több erővel más napokon is oda lehet érni?"
+      },
+      "view_scene": "A Nap, a Föld és a Mars pályája és a szonda útja",
+      "view_chart": "A szonda és a Mars távolsága érkezéskor, az indulás napja szerint",
+      "view_trick": "Menetrend: három különböző erejű lökés és egy oda-vissza út",
+      "play": {
+        "title": "Indulás a Marsra",
+        "hint": "Állítsa be az indulás napját és a lökést. A „Következő busz” a következő olyan napra ugrik, amelyen a szonda eltalálja a Marsot.",
+        "bus": "Következő busz",
+        "nearest": "Legközelebb a Mars",
+        "sparing": "Legtakarékosabb lökés",
+        "day": "Indulás napja",
+        "day_unit": "nap",
+        "day_hint": "Attól a naptól számolva, amikor a Föld megelőzi a Marsot, és az a legközelebb van; előtte mínusszal. A jelek ezt a napot és a következő előzést mutatják, 780 nappal később.",
+        "push": "Lökés",
+        "push_hint": "Ennyivel gyorsabb a szonda a Földnél, miután elhagyta a vonzását, egyenesen a Föld haladási irányában. A jel a legkisebb lökés, amely elér a Mars pályájáig: 2,95 km/s.",
+        "caption": "A kép úgy van elforgatva, hogy a Föld mindig jobbról induljon. A pályák méretarányosak, a Nap, a bolygók és a szonda túl nagyok. Itt találatnak számít, ha a szonda legfeljebb egy napnyira ér a Mars mellé, ez mintegy kétmillió kilométer.",
+        "status_short": "Túl kicsi a lökés: a szonda a Naptól {{far}} millió kilométerre visszafordul. A Mars pályája 228,0 millió kilométerre van.",
+        "status_met": "Talált: {{days}} nap után a szonda keresztezi a Mars pályáját, és a Mars ott van. A következő busz csak {{next}} nap múlva indul.",
+        "status_late": "Elvétve: {{days}} nap után a szonda keresztezi a Mars pályáját, de a Mars csak {{gap}} nappal később ér oda. {{km}} millió km választja el őket. A következő busz {{next}} nap múlva indul.",
+        "status_early": "Elvétve: {{days}} nap után a szonda keresztezi a Mars pályáját, de a Mars már {{gap}} nappal előbb ott járt. {{km}} millió km választja el őket. A következő busz {{next}} nap múlva indul.",
+        "flight_tile": "Út a Mars pályájáig",
+        "ahead_tile": "A Mars előnye induláskor",
+        "ahead_note": "{{lead}}° kell hozzá.",
+        "window_tile": "Busztól buszig",
+        "orbit_tile": "Lökés 300 km magasból",
+        "differs_tile": "Eltérés a Marstól érkezéskor",
+        "wait_tile": "Várakozás a visszaútra",
+        "trip_tile": "Az egész út"
+      },
+      "scene": {
+        "earth": "Föld",
+        "mars": "Mars",
+        "probe": "Szonda",
+        "then": "Mars érkezéskor",
+        "day": "{{n}}. repülési nap",
+        "met": "Talált",
+        "apart": "{{km}} millió km-re"
+      },
+      "chart": {
+        "caption": "Milyen messze van egymástól a szonda és a Mars, amikor a szonda keresztezi a pályáját. A vonal csak a busz napjain megy le nullára; a pont az Ön indulási napja.",
+        "axis_gap": "Távolság, millió km",
+        "axis_day": "Indulás napja, az előzéstől számolva",
+        "bus": "Busz: {{day}}",
+        "none": "Ezzel a lökéssel nem indul busz."
+      },
+      "trick": {
+        "caption": "Menetrend három évre: nagyobb lökéssel rövidebb az út, de mind majdnem ugyanazon a napon indul. Alul egy oda-vissza út, a világos sáv a várakozás a Marson.",
+        "days": "{{n}} nap",
+        "nearest": "Mars legközelebb",
+        "both": "Oda-vissza",
+        "wait": "{{n}} nap várakozás"
+      },
+      "model": {
+        "intro": "A Földről induló szonda nem egyenesen repül. Már a Földdel együtt kering a Nap körül, mintegy 30 km/s-mal, és egy előre irányuló lökés a körből messzebbre nyúló ellipszist csinál. A legtakarékosabb út éppen csak érinti a Mars pályáját, pontosan a Nap túloldalán. Walter Hohmann írta le 1925-ben. A számítás egy síkban fekvő körpályákkal dolgozik.",
+        "flight": "A repülési idő az ellipszis fél keringése. A Föld keringési idejéből adódik Kepler harmadik törvényével: aki átlagosan távolabb van a Naptól, annak több idő kell.",
+        "flight_numbers": "150 és 228 millió kilométerrel ez 259 nap.",
+        "lead": "Induláskor ennyivel kell a Marsnak a Föld előtt járnia: a szonda fél köre, mínusz az az út, amelyet ezalatt ő maga megtesz.",
+        "lead_numbers": "259 nap alatt a Mars 136°-kal jut tovább, tehát 44° előny kell neki. A gyorsabb Föld ezt az előnyt 96 nap alatt hozza be: ennyivel az előzés előtt indul a busz.",
+        "window": "Az egyik előzéstől a következőig eltelt idő: a Föld naponta behoz egy keveset a Marson, míg le nem körözi.",
+        "window_numbers": "A Mars 687 nap alatt tesz meg egy kört. Így busztól buszig 780 nap telik el, 25,6 hónap. Kerekítve ez a címbeli 26 hónap.",
+        "push": "A legkisebb lökés, amellyel az ellipszis elér a Mars pályájáig: ennyivel kell a szondának gyorsabbnak lennie a Földnél.",
+        "orbit": "Ennyit kell ehhez egy rakétának alacsony pályáról hozzátennie. A sebességek négyzetei adódnak össze, mert energiákról van szó.",
+        "push_numbers": "Ez 2,95 km/s, a Föld sebességének tizede. 300 km magasból ehhez 3,6 km/s kell, csak 0,4 km/s-mal több, mint amennyivel egyáltalán el lehet hagyni a Földet.",
+        "wait": "Visszafelé is megy busz, az odaút tükörképe. Leszálláskor a Föld már elhagyta a Marsot; várni kell, amíg ugyanannyival mögötte jár. A képlet a legtakarékosabb útra érvényes.",
+        "wait_numbers": "Ez 454 nap. Oda, várakozás és vissza együtt 972 nap, 2,7 év. Aki nem akar várni, annak több üzemanyagot igénylő út kell.",
+        "real": "A valóságban a pályák kissé oválisak, és egymáshoz képest döntöttek. A Mars 207–249 millió kilométerre van a Naptól, és két előzés között 764–812 nap telik el. Ezért minden utat külön számolnak ki. A lökést és az irányt a naphoz igazítják, így egy valódi indítási időszak néhány hétig tart. Az InSight űrszonda 2018-ban 205 napig volt úton; itt a 3,15 km/s-os út tart ugyanennyi ideig.",
+        "cannon": "Egy másik kísérlet mutatja, miért kering egy test a Föld vagy a Nap körül, ahelyett hogy ráesne:",
+        "staging": "Honnan veszi a rakéta a lökését:",
+        "slingshot": "Hogyan lehet útközben üzemanyag nélkül gyorsulni:"
+      },
+      "computed": {
+        "system": "Minden zárt képletekben áll, semmit sem követünk apró lépésekben. A bolygók egyenletesen keringenek körökön, keringési idejük a távolságokból adódik. A lökésből megvan az ellipszis, abból pedig a hely, ahol a Mars pályáját keresztezi.",
+        "ellipse": "Minél erősebb a lökés, annál nyújtottabb az ellipszis. A második sor megmondja, milyen szögnél van olyan messze a Naptól, mint a Mars.",
+        "time": "Kepler egyenlete: az E segédszögön át az ellipszisen elfoglalt helyből az indulás óta eltelt idő lesz.",
+        "meeting": "Ezalatt a Mars továbbhalad a körén. A közte és a szonda közötti szög adja a távolságot és azt, hány nappal ér oda túl korán vagy túl későn.",
+        "left_out": "Kimaradnak az ovális és döntött pályák, a bolygók vonzása útközben, a nem egyenesen előre mutató lökések, az ellipszis legtávolabbi pontja utáni találkozások és a fékezés a Marsnál."
+      },
+      "sweet": {
+        "trick": "Nem a Marsra célzunk, hanem arra a helyre, ahol érkezéskor lesz. A legtakarékosabb útnál ez a hely induláskor pontosan a Nap mögött van. A menetrend tehát az égen van, nem a rakétán múlik: a Föld és a Mars csak 780 nap után áll újra ugyanúgy egymáshoz képest.",
+        "push": "A nagyobb erő keveset segít: 2,95 helyett 5 km/s-mal az út 129 nap, feleannyi. Az indulás napja viszont csak 11 nappal tolódik el. Minden, legfeljebb 6 km/s-os, egyenesen előre irányuló lökésnél ebben a modellben 98 és 82 nappal az előzés előtt van. És aki gyorsabban repül, annak a célnál erősebben kell fékeznie: a szonda ekkor 2,6 helyett 9,0 km/s-mal tér el a Marstól.",
+        "back": "Az egész út sem lesz sokkal rövidebb: 972 helyett 950 nap, ha a visszaút az odaút tükörképe. Amit útközben nyerünk, azt a Marson várjuk ki."
+      },
+      "symbols": {
+        "TE": "a Föld keringési ideje, 365,256 nap",
+        "TM": "a Mars keringési ideje",
+        "t": "repülési idő a Mars pályájáig",
+        "r1": "a Föld távolsága a Naptól",
+        "r2": "a Mars távolsága a Naptól",
+        "alpha": "a Mars előnye a Föld előtt induláskor",
+        "S": "idő az egyik előzéstől a következőig",
+        "dv": "lökés: ennyivel gyorsabb a szonda a Földnél",
+        "vE": "a Föld sebessége a Nap körül, 29,8 km/s",
+        "dv0": "lökés a 300 km magas pályáról",
+        "vf": "szökési sebesség 300 km magasan, 10,93 km/s",
+        "v0": "sebesség ezen a pályán, 7,73 km/s",
+        "w": "várakozás a Marson",
+        "theta": "szög a Nap körül az indulástól a Mars pályájáig",
+        "e": "excentricitás: mennyire nyújtott az ellipszis",
+        "E": "segédszög (excentrikus anomália)"
+      }
+    },
+    "checks": {
+      "cases": {
+        "mars": {
+          "flight": {
+            "title": "Fél kör a Marsig: 258,9 nap",
+            "setting": "A szonda a legtakarékosabb lökéssel, a busz napján indul.",
+            "reads": "A NASA években és földtávolságokban számol: az ellipszis átlagosan 1,261845 földtávolságra van a Naptól, egy kör 1,417454 év, az odaút ennek fele, 0,70873 év.",
+            "why": "A repülési időt ellenőrzi. Kézzel: 0,70873 · 365,25 = 258,86 nap; az oldalon 258,88. A forrás kevesebb mint egy tízezreddel kisebb Mars-távolsággal számol."
+          },
+          "lead": {
+            "title": "A Mars előnye: 44,35°",
+            "setting": "A szonda a legtakarékosabb lökéssel, a busz napján indul.",
+            "reads": "A két test közötti szög induláskor csak pályáik sugarának arányától függ.",
+            "why": "A szükséges előnyt ellenőrzi a NASA távolságaival: 149,598 és 227,956 millió km-ből 44,35° adódik."
+          },
+          "push": {
+            "title": "A legtakarékosabb lökés: 2,945 km/s",
+            "setting": "A szonda a legtakarékosabb lökéssel, a busz napján indul.",
+            "reads": "A Föld 29,785 km/s-mal kering; az ellipszis elején a szondának 32,730 km/s kell. Hiányzik tehát 2,945 km/s, a pályasebesség mintegy 10%-a. A Wikipédia kerekítve 2,9 km/s-ot ír.",
+            "why": "Azt a lökést ellenőrzi, amelynél az ellipszis éppen érinti a Mars pályáját."
+          },
+          "window": {
+            "title": "Busztól buszig: 779,9 nap",
+            "setting": "A szonda a második busszal megy, 780 nappal az első után.",
+            "reads": "A NASA adatlapja szerint a Mars szinodikus periódusa 779,94 nap: ennyi idő múlva áll a Földről nézve újra ugyanúgy.",
+            "why": "A buszok közötti időt ellenőrzi. Az oldalon 779,85 nap áll, mert a Mars keringési idejét a távolságokból számolja, nem a mért értéket veszi."
+          },
+          "wait": {
+            "title": "Várakozás a visszaútra: 454 nap",
+            "setting": "A szonda a legtakarékosabb lökéssel, a busz napján indul.",
+            "reads": "Érkezéskor a Föld 75,14°-kal jár a Mars előtt; a visszaúthoz 75,14°-kal mögötte kell lennie. Ehhez 209,72°-ot kell behoznia; 360°-hoz 2,13353 év kell. Ez 1,2429 év vagy 454 nap. Pontosabban számolva 459, írja a forrás.",
+            "why": "A várakozást ellenőrzi. Kézzel: 1,2429 · 365,25 = 453,97 nap; az oldalon 454,23, mindkettő körpályákkal."
+          },
+          "fast": {
+            "title": "4 km/s-mal: 154,97 nap",
+            "setting": "A szonda 4 km/s-mal indul, 90 nappal az előzés előtt.",
+            "reads": "Kepler második törvénye: a Naptól a testhez húzott vonal egyenlő idők alatt egyenlő területeket súrol.",
+            "why": "Olyan lökés repülési idejét ellenőrzi, amely ferdén keresztezi a Mars pályáját, Kepler egyenlete nélkül.",
+            "step": "A Nap és az út közötti területet 2000 sávban adjuk össze, az indulástól a Mars pályájának keresztezéséig. Induláskor az út merőleges a Naphoz húzott vonalra, amely ott naponta r₁ · v / 2 területet súrol. A terület osztva a napi területtel megadja a napokat."
+          }
+        }
+      },
+      "symbols": {
+        "mars_t": "repülési idő a Mars pályájáig",
+        "mars_alpha": "a Mars előnye a Föld előtt induláskor",
+        "mars_r1": "a Föld távolsága a Naptól",
+        "mars_r2": "a Mars távolsága a Naptól",
+        "mars_dv": "lökés: ennyivel gyorsabb a szonda a Földnél",
+        "mars_S": "idő az egyik előzéstől a következőig",
+        "mars_TE": "a Föld keringési ideje, 365,256 nap",
+        "mars_TM": "a Mars keringési ideje",
+        "mars_w": "várakozás a Marson",
+        "mars_theta": "szög a Nap körül az indulástól a Mars pályájáig",
+        "mars_e": "excentricitás: mennyire nyújtott az ellipszis",
+        "mars_a": "az ellipszis átlagos távolsága a Naptól, földtávolságban",
+        "mars_V1": "a szonda sebessége a lökés után",
+        "mars_V0": "a Föld sebessége a Nap körül",
+        "mars_beta": "a Föld előnye a Mars előtt érkezéskor",
+        "mars_r": "a szonda távolsága a Naptól",
+        "mars_phi": "szög a Nap körül, az indulástól számolva"
+      }
+    }
+  }
+}

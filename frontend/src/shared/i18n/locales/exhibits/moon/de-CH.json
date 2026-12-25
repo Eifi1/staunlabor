@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "moon": {
+      "at": {
+        "harness": "Sie steigen in einen Gurt an einem Seil. Er trägt fünf Sechstel Ihres Gewichts: Ihre Beine tragen nur noch, was sie auf dem Mond tragen würden.",
+        "walk": "Versuchen Sie, wie zu Hause zu gehen: Es will nicht recht gelingen. Jeder Schritt hebt Sie vom Boden, und bald hüpfen Sie. Stossen Sie sich zu einem Sprung ab, steigen Sie viel höher als zu Hause und sinken langsam zurück.",
+        "here": "Diese Seite rechnet ohne Gurt: ein Wanderer auf der Erde, dem Mars oder dem Mond, oder unter einer Schwerkraft nach Wahl."
+      },
+      "view": "Der Wanderer von der Seite, hinter ihm der Weg seiner Hüfte",
+      "view_world": "{{world}}: g = {{g}} m/s²",
+      "view_jump": "{{height}} cm höher",
+      "worlds": {
+        "earth": "Erde",
+        "moon": "Mond",
+        "mars": "Mars",
+        "own": "Eigene"
+      },
+      "play": {
+        "title": "Der Wanderer",
+        "hint": "Wählen Sie eine Welt und ein Tempo. Unter dem Wechsel geht der Wanderer und kippt über sein gestrecktes Bein; darüber rennt er, und auf dem Mond werden seine Flüge zu Hüpfern. Die farbige Linie ist der Weg seiner Hüfte.",
+        "caption": "Massstäblich, ein Bein von {{leg}} m",
+        "world": "Welt",
+        "gravity": "Schwerkraft g",
+        "gravity_hint": "Erde 9.81, Mars 3.73, Mond 1.62 m/s² (NASA). Verschoben, wird daraus Ihre eigene Welt.",
+        "speed": "Tempo",
+        "speed_hint": "Das Tempo der Hüfte oben auf dem Bogen. Gewohntes Gehtempo auf der Erde: 1.1 bis 1.65 m/s.",
+        "jump": "Springen"
+      },
+      "status": {
+        "walk": "Er geht: Fr = {{fr}} liegt unter {{change}}, wo Menschen auf dieser Welt ins Rennen wechseln.",
+        "run": "Hier würde ein Mensch rennen: Fr = {{fr}} liegt über {{change}}. Gehen ginge noch bis Fr = 1.",
+        "beyond": "Gehen ist unmöglich: Fr = {{fr}} liegt über 1. Die Schwerkraft hält die Hüfte nicht auf ihrem Bogen; der Wanderer rennt oder hüpft."
+      },
+      "figures": {
+        "froude": "Froude-Zahl Fr",
+        "change_froude": "Wechsel bei Fr*",
+        "change": "Wechsel ins Rennen bei",
+        "limit": "Gehen endet bei",
+        "jump_height": "Sprunghöhe",
+        "jump_time": "Zeit in der Luft",
+        "step_length": "Schrittlänge",
+        "step_time": "Dauer eines Schritts",
+        "mean_speed": "Mittleres Tempo beim Gehen",
+        "swap": "Getauschte Energie pro Schritt"
+      },
+      "change": {
+        "title": "Bauen Sie den Wanderer um",
+        "hint": "Ein längeres Bein geht schneller, bevor es rennen muss; ein stärkerer Absprung springt höher.",
+        "leg": "Bein, Hüfte bis Boden",
+        "leg_hint": "Bei Erwachsenen etwa 0.9 m, bei kleinen Kindern etwa die Hälfte.",
+        "jump": "Absprung",
+        "jump_hint": "Das Tempo senkrecht nach oben, mit dem die Füsse den Boden verlassen.",
+        "energy_hint": "Ein Schritt in diesem Tempo, pro Kilogramm Körper: Die Bewegungsenergie fällt, während die Hüfte über den Scheitel steigt, und die Lageenergie steigt um gleich viel; ihre Summe bleibt.",
+        "beyond_note": "In diesem Tempo bleibt die Hüfte nicht auf ihrem Bogen: Es gibt keinen Schritt zu zeigen."
+      },
+      "chart": {
+        "kinetic": "Bewegungsenergie",
+        "potential": "Lageenergie",
+        "total": "Summe",
+        "energy": "Energie pro Kilogramm",
+        "angle": "Bein aus der Senkrechten",
+        "change_hint": "Das Tempo, bei dem Menschen ins Rennen wechseln, und jenes, bei dem das Gehen endet, gegen die Schwerkraft, für dieses Bein. Die Punkte zeigen Erde, Mars und Mond; die gestrichelte Linie ist das Tempo des Wanderers.",
+        "change": "Wechsel ins Rennen",
+        "limit": "Ende des Gehens",
+        "gravity": "Schwerkraft g",
+        "speed": "Tempo",
+        "you": "der Wanderer"
+      },
+      "model": {
+        "intro": "Gehen ist Kippen: Der Körper kippt über das gestreckte Bein am Boden, und die Hüfte geht auf einem Bogen über den Fuss, wie ein Pendel, das auf dem Kopf steht. Auf diesem Bogen muss sie zum Fuss hin gezogen werden. Ein Bein kann stossen, aber nicht ziehen: Ziehen kann nur die Schwerkraft.",
+        "froude": "Die Froude-Zahl vergleicht den Zug, den der Bogen oben braucht, mit dem Zug, den die Schwerkraft gibt.",
+        "limit": "Die Schwerkraft gibt höchstens g. Das Gehen endet also, wo der Bogen mehr braucht: bei Fr = 1.",
+        "change": "Menschen wechseln lange vorher ins Rennen: auf der Erde bei etwa 2 m/s. In einem Gurt, der einen Teil ihres Gewichts trug, wechselten Versuchspersonen umso langsamer, je kleiner die Schwerkraft war, aber bei einer höheren Froude-Zahl, bis 1.1 bei einem Zehntel der Erdschwere; den Mond selbst hat niemand ausprobiert. Eine Anpassung an diese Messungen gibt Fr*; die Seite lässt sie nie über 1 steigen.",
+        "numbers": "Für ein Bein von 0.9 m: Auf der Erde wechseln Menschen bei 1.93 m/s (Fr* = 0.42), und das Gehen endete bei 2.97 m/s. Auf dem Mars wechseln sie bei 1.45 m/s (0.63), und das Gehen endet bei 1.83 m/s. Auf dem Mond wechseln sie bei 1.14 m/s (0.89), und das Gehen endet bei 1.21 m/s: langsamer als ein gewohnter Spaziergang auf der Erde mit 1.4 m/s.",
+        "energy": "Auf dem Bogen bleibt die Energie erhalten, und ihre beiden Formen tauschen sich wie bei einem Pendel: Die Hüfte ist oben am langsamsten, wo sie am höchsten ist.",
+        "energy_numbers": "In einem Schritt von 0.62 m, das Bein 20° zu beiden Seiten der Senkrechten, hebt und senkt sich die Hüfte um 5.4 cm. Auf der Erde tauschen sich in jedem Schritt 0.53 J pro Kilogramm hin und her, auf dem Mond nur 0.088.",
+        "jump": "Ein Sprung senkrecht nach oben ist ein Wurf: hinauf, bis der Schwung verbraucht ist, und gleich lange wieder hinunter.",
+        "jump_numbers": "Derselbe Absprung mit 1.5 m/s hebt Sie auf der Erde 11 cm, auf dem Mars 30 cm und auf dem Mond 69 cm, 6.05-mal so hoch wie auf der Erde; Sie bleiben 0.31, 0.80 und 1.85 s in der Luft.",
+        "suit": "Die Apollo-Astronauten bewegten sich auf dem Mond oft hüpfend. In ihren Druckanzügen, die ihr eigenes Gewicht trugen, wechselten sie schon bei Fr ≈ 0.36 ins Rennen, für dieses Bein bei 0.72 m/s. Die Seite rechnet ohne Anzug."
+      },
+      "symbols": {
+        "Fr": "Froude-Zahl",
+        "v": "Tempo der Hüfte oben auf dem Bogen",
+        "g": "Schwerkraft, die Fallbeschleunigung",
+        "L": "Bein, von der Hüfte bis zum Boden",
+        "vmax": "schnellstes Gehen",
+        "Frstar": "Froude-Zahl, bei der Menschen ins Rennen wechseln",
+        "C": "Faktor der Anpassung, 0.42",
+        "k": "Exponent der Anpassung, −0.42",
+        "g0": "Normfallbeschleunigung der Erde, 9.81 m/s²",
+        "vstar": "Tempo, bei dem Menschen ins Rennen wechseln",
+        "theta": "Winkel des Beins aus der Senkrechten",
+        "vtheta": "Tempo der Hüfte dort",
+        "h": "wie hoch ein Sprung den Körper hebt",
+        "t": "Zeit in der Luft",
+        "w": "Absprung: Tempo senkrecht nach oben beim Abheben",
+        "T": "Dauer eines Schritts",
+        "s": "Schrittlänge",
+        "theta0": "Ausschlag des Beins zu jeder Seite, 20°"
+      },
+      "sweet": {
+        "pull": "Der Trick ist ein Zug, den niemand spürt: Oben in jedem Schritt zieht die Schwerkraft die Hüfte um ihren Bogen. Je schwächer sie zieht, desto langsamer müssen Sie gehen, um auf dem Bogen zu bleiben.",
+        "root": "Die Grenze wächst mit der Wurzel aus g: Auf dem Mond ist die Schwerkraft 6.05-mal kleiner, und das Gehen endet bei einem 2.46-mal kleineren Tempo.",
+        "moon": "Auf dem Mond endet das Gehen bei 1.21 m/s, langsamer als ein gewohnter Spaziergang auf der Erde: Bei 1.4 m/s ist die Froude-Zahl dort 1.34. Wer dort geht wie zu Hause, muss rennen oder hüpfen.",
+        "jump": "Und jeder Abstoss trägt Sie um dieselben 6.05-mal höher und länger: Der Flug am Ende jedes Laufschritts dauert auf dem Mond 0.74 s statt 0.12 s.",
+        "harness": "Im Gurt wird nur der Körper leichter; die Beine schwingen noch mit ihrem Gewicht auf der Erde. Auf dem Mond wären auch sie leicht. Das ist ein Grund, warum Messungen im Gurt nicht ganz der Mond sind."
+      },
+      "computed": {
+        "system": "Keine Bewegungsgleichung wird schrittweise gelöst: Die Zahlen der Seite sind geschlossene Formeln aus Tempo, Bein und Schwerkraft. Nur die Dauer eines Schritts ist eine Summe.",
+        "step": "In jedem Schritt schwingt das Bein 20° zu beiden Seiten der Senkrechten, und die Hüfte überquert den Bogen mit ihrem eigenen Tempo: oben langsam, auf dem Weg hinunter schneller. Die Seite summiert die Dauer des Schritts nach der Simpsonregel über 512 Stücke.",
+        "drawing": "Die Zeichnung führt die Hüfte auf diesem Bogen; ihr mittleres Tempo ist darum etwas grösser als v: auf der Erde bei 1.4 m/s 1.48 m/s. Nach dem Wechsel rennt der Wanderer: jeder Laufschritt ein kurzer Bodenkontakt und ein Flug nach einem leichten Abstoss mit 0.6 m/s, auf jeder Welt gleich. Der Bodenkontakt beim Rennen ist gezeichnet, nicht gerechnet; der Flug ist gerechnet.",
+        "left_out": "Weggelassen: das Gewicht und das Schwingen der Beine selbst, Knie, Knöchel und das Abrollen des Fusses, und der Moment, in dem beide Füsse am Boden stehen. Mit ihnen gehen Menschen dort weiter, wo ein steifes Bein am Ende des Schritts schon ziehen müsste. Ebenfalls weggelassen: die Luft und der Raumanzug. Dass Menschen auch auf dem Mond bei Fr* wechseln, ist eine Schätzung der Anpassung: Ohne Anzug hat dort niemand gemessen."
+      }
+    },
+    "checks": {
+      "cases": {
+        "moon": {
+          "earth": {
+            "title": "Erde: der Wechsel bei etwa 2 m/s",
+            "setting": "Erde, ein Bein von 0.9 m, der Wanderer bei 1.9 m/s, knapp unter dem Wechsel.",
+            "reads": "Menschen wechseln bei etwa 2.0 m/s vom Gehen ins Rennen; wie gemessen wird, ändert das ein wenig.",
+            "why": "Prüft die Anpassung, die die Seite für den Wechsel nimmt, an der Erde, wo Menschen jeden Tag gehen: Einer Anpassung, die schon die Erde verfehlt, würde man bei einem Sechstel der Schwere nicht glauben.",
+            "step": "Die Anpassung bei Erdschwere, g/g₀ = 1: Fr* = 0.42. Für ein Bein von 0.9 m ist v* = √(0.42 · 9.81 m/s² · 0.9 m) = 1.93 m/s. Die Quelle nennt kein Bein: 5 % erlaubt für ihr «etwa» und für das Bein."
+          },
+          "moon": {
+            "title": "Ein Sechstel der Erdschwere: Fr* = 0.9",
+            "setting": "Schwerkraft ein Sechstel der Erdschwere, 1.63 m/s²; ein Bein von 0.9 m.",
+            "reads": "Ohne Anzug bleibt die Froude-Zahl, bei der Menschen wechseln, bei sinkender Schwerkraft etwa bei 0.5, steigt aber unter etwa 0.4 g steil an, bis 0.9 bei einem Sechstel der Erdschwere.",
+            "why": "Prüft, dass die Seite die Anpassung so bis zum Mond weiterführt wie ihre Quelle: Hätte sie die 0.5 der Erde behalten, würde ihr Wanderer auf dem Mond lange vor den Menschen rennen."
+          },
+          "mars": {
+            "title": "Mars: der Wechsel bei 1.45 m/s",
+            "setting": "Mars, 3.73 m/s²; ein Bein von 0.9 m, der Wanderer bei 1.4 m/s.",
+            "reads": "Die mittlere Schwerkraft an der Oberfläche des Mars ist 3.73 m/s². Der Wechsel folgt aus der Anpassung an die Messungen und der Froude-Zahl v²/(g·L).",
+            "why": "Prüft die Welt, die die Seite zwischen Mond und Erde anbietet, von Hand aus der Schwerkraft der NASA und der Anpassung: Eine falsche Schwerkraft oder ein Fehler in der Anpassung fiele hier auf."
+          },
+          "limit": {
+            "title": "Mond: Das Gehen endet bei 1.21 m/s",
+            "setting": "Mond, 1.62 m/s²; ein Bein von 0.9 m, der Wanderer bei 1.2 m/s, knapp unter der Grenze.",
+            "reads": "Als Masse auf einem Bogen über dem Fuss erreicht ein Gehender höchstens Fr = 1, wo der Zug, den der Bogen braucht, gleich der Schwerkraft ist; darüber verliesse der Fuss den Boden.",
+            "why": "Prüft die Grenze selbst, von Hand: der Zug v²/L oben gleich der Schwerkraft des Mondes gesetzt. Darüber darf der Wanderer der Seite nicht gehen."
+          },
+          "jump_height": {
+            "title": "Ein Sprung auf dem Mond: 69 cm hoch",
+            "setting": "Mond, 1.62 m/s²; ein Absprung mit 1.5 m/s senkrecht nach oben.",
+            "reads": "Senkrecht nach oben geworfen mit v₀, steigt ein Körper um v₀²/(2g).",
+            "why": "Prüft den Sprung, den die Seite zeichnet, an einem senkrechten Wurf ohne Luft; auf dem Mond gibt es keine."
+          },
+          "jump_time": {
+            "title": "… und 1.85 s in der Luft",
+            "setting": "Mond, 1.62 m/s²; ein Absprung mit 1.5 m/s senkrecht nach oben.",
+            "reads": "Vom Boden aus mit v₀ nach oben geworfen, landet ein Körper nach 2v₀/g wieder; ohne Luftwiderstand.",
+            "why": "Prüft die Zeit, die der Wanderer schwebt, die andere Hälfte dessen, was man im Gurt spürt: 6.05-mal so lange wie auf der Erde."
+          }
+        }
+      },
+      "symbols": {
+        "moon_vstar": "Tempo, bei dem Menschen ins Rennen wechseln",
+        "moon_frstar": "Froude-Zahl beim Wechsel",
+        "moon_g": "Schwerkraft",
+        "moon_L": "Bein, Hüfte bis Boden, 0.9 m",
+        "moon_C": "Faktor der Anpassung, 0.42",
+        "moon_G": "Schwerkraft in Erdschweren, g/g₀",
+        "moon_k": "Exponent der Anpassung, −0.42",
+        "moon_vmax": "schnellstes Gehen",
+        "moon_v": "Tempo der Hüfte oben",
+        "moon_h": "wie hoch der Körper steigt",
+        "moon_w": "Absprung senkrecht nach oben, 1.5 m/s",
+        "moon_t": "Zeit in der Luft"
+      }
+    }
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "flock": {
+      "at": {
+        "roost": "La sera gli storni volteggiano sopra il loro dormitorio, a volte a decine di migliaia, e l’intero stormo vira come un solo animale. Chi dà la direzione?",
+        "play": "Qui volano 400 uccelli, all’inizio ciascuno in una direzione a caso. Ciascuno conosce una sola regola: vola come volano in media i tuoi vicini. Nel farlo ciascuno sbaglia un po’. Lei decide quanto sbagliano gli uccelli, quanto sono distanti e a chi badano. «Spaventa» rimescola tutte le direzioni.",
+        "real": "A chi badano i veri storni lo hanno dedotto dei ricercatori a Roma da fotografie: in dieci stormi con fino a 2600 uccelli erano in media da sei a sette vicini, a qualunque distanza volassero (Ballerini e altri, 2008)."
+      },
+      "view_flock": "Lo stormo dall’alto e, accanto, la direzione media",
+      "view_order": "L’ordine dello stormo negli ultimi 400 passi",
+      "view_trick": "L’ordine a lungo andare, a seconda di quanto sbagliano gli uccelli",
+      "play": {
+        "title": "Uno stormo, una regola",
+        "hint": "Lasci volare gli uccelli finché non sono d’accordo. Poi li spaventi e osservi la nuova direzione comune.",
+        "startle": "Spaventa",
+        "sight": "Ogni uccello bada a",
+        "sight_seven": "i sette più vicini",
+        "sight_distance": "tutti in un cerchio",
+        "speed_usual": "Normale",
+        "speed_fast": "Veloce",
+        "error": "Errore, al massimo ±",
+        "error_hint": "È quanto al massimo un uccello si scosta dalla direzione media, a sinistra o a destra. A 180° conta solo il caso.",
+        "spacing": "Distanza tra gli uccelli",
+        "spacing_unit": "raggi",
+        "spacing_hint": "La distanza media, misurata con il raggio del cerchio entro cui un uccello bada agli altri. L’immagine si adatta: se allarga lo stormo, il cerchio diventa più piccolo. Se ciascuno bada ai sette più vicini, la distanza non cambia nulla.",
+        "caption": "L’uccello grande e quelli a cui bada in questo momento hanno colori propri. Chi esce da un bordo rientra da quello opposto. Più lunga è la freccia a destra, più lo stormo è d’accordo.",
+        "order_tile": "Ordine, in questo momento",
+        "long_tile": "Ordine, a lungo andare",
+        "ceiling_tile": "Con questo errore, al massimo",
+        "watched_tile": "L’uccello grande bada a",
+        "seen_tile": "Nel cerchio, sparsi a caso",
+        "status": {
+          "still": "Nessuno sbaglia. Una volta che tutti volano allo stesso modo, resta così. La direzione non l’ha decisa nessuno.",
+          "one": "A lungo andare {{order}} % di ordine: uno stormo con una direzione comune, senza che nessuno guidi.",
+          "loose": "A lungo andare {{order}} % di ordine: c’è una direzione comune, ma oscilla, e molti volano diversamente.",
+          "groups": "A lungo andare {{order}} % di ordine: gli uccelli sono d’accordo solo a tratti e a gruppi.",
+          "none": "A lungo andare {{order}} % di ordine: non è più uno stormo. L’errore è più forte della regola. Il puro caso darebbe {{chance}} %.",
+          "apart": "Troppo distanti: sparsi a caso, nel cerchio ce ne sarebbero in media solo altri {{seen}}. A lungo andare {{order}} % di ordine. Con una distanza di {{spacing}} raggi sarebbe il {{close}} %."
+        }
+      },
+      "scene": {
+        "heading": "direzione media",
+        "order": "Ordine",
+        "percent": "{{order}} %",
+        "step": "Passo {{step}}"
+      },
+      "chart": {
+        "axis_order": "Ordine in %",
+        "axis_steps": "Passi",
+        "now": "ordine degli uccelli",
+        "long": "media a lungo andare",
+        "caption": "Quanto gli uccelli sono d’accordo. 100 % significa che tutti volano esattamente allo stesso modo. Se ciascuno vola dove capita, resta in media il 4 %."
+      },
+      "trick": {
+        "axis_error": "Errore, al massimo ± °",
+        "axis_order": "Ordine a lungo andare in %",
+        "seven": "i sette più vicini, a ogni distanza",
+        "distance": "tutti nel cerchio, distanza {{spacing}}",
+        "others": "altre distanze",
+        "ceiling": "se tutti puntano alla stessa direzione",
+        "caption": "Il punto è la Sua impostazione. Più gli uccelli sono distanti, più a sinistra cade la linea del cerchio. La linea dei sette più vicini resta dov’è."
+      },
+      "sweet": {
+        "nobody": "Nessuno guida. Ogni uccello si adegua solo a quelli a cui bada, e questi ad altri ancora. Se in un punto per caso qualcuno in più vola nella stessa direzione, ciò si diffonde di vicino in vicino finché quasi tutti si uniscono. Quale direzione prevale lo decide il caso.",
+        "error": "Funziona solo finché la regola è più forte dell’errore. Se ciascuno bada ai sette più vicini, a lungo andare resta il 91 % di ordine a ±20°, ancora il 45 % a ±60° e solo il 13 % a ±100°. Se funziona è grazie alla media: gli errori dei vicini vanno a sinistra e a destra e in parte si annullano.",
+        "apart": "Altrettanto importante è a chi si bada. Se contano tutti quelli in un cerchio fisso, uno stormo fitto sopporta persino più errore, perché nel cerchio ce ne sono più di sette. Ma se lo si allarga, gli uccelli si perdono di vista: a ±40° l’ordine scende dall’89 % al 33 %. Con i sette più vicini resta al 75 %, per quanto distanti siano gli uccelli.",
+        "real": "Ballerini e altri sospettano che sia questo il motivo per cui gli storni badano a un numero fisso di vicini: il loro stormo diventa di continuo più fitto e più rado, per esempio quando attacca un falco, e non deve comunque disgregarsi. E chi comincia una virata? Se nulla la provoca dall’esterno, tra i veri storni sono pochi uccelli al margine; da loro attraversa l’intero stormo (Attanasi e altri, 2014)."
+      },
+      "model": {
+        "intro": "Tamás Vicsek e altri hanno pubblicato il modello nel 1995 per molte cose che si muovono insieme: stormi di uccelli, banchi di pesci, mandrie e batteri. A ogni passo tutti gli uccelli fanno la stessa cosa nello stesso momento.",
+        "rule": "Primo: sommare come frecce la propria direzione e quelle degli uccelli osservati e prendere la direzione della somma. Secondo: scostarsi di un angolo a caso. Terzo: volare un tratto in linea retta, tutti alla stessa velocità.",
+        "whom": "In Vicsek contano tutti quelli in un cerchio fisso. Nello stesso modello, Ballerini e altri hanno fatto badare ogni uccello a un numero fisso di vicini. Per gli storni avevano trovato 6,5 ± 0,9; qui sono sette.",
+        "order": "L’ordine è la lunghezza della freccia della direzione media. Se tutti volano allo stesso modo è 1, cioè 100 %. Se le direzioni si annullano, è zero.",
+        "ceiling": "Anche se tutti gli uccelli puntano esattamente alla stessa direzione, l’errore li rende diversi. In media non c’è più ordine di così. A ±60° è l’83 %.",
+        "seen": "Sono gli altri uccelli che si trovano in media nel cerchio se tutti sono sparsi a caso. Con una distanza di mezzo raggio sono 12,5, con due raggi solo 0,8. Quando gli uccelli seguono la loro regola si addensano, e diventano di più."
+      },
+      "computed": {
+        "system": "Qui non c’è alcuna equazione differenziale. Il browser applica la regola a tutti i 400 uccelli, passo dopo passo. Un passo dura finché ciascuno ha volato un quinto della distanza media.",
+        "chance": "Se ciascuno vola dove capita, le frecce non si annullano del tutto. Con 400 uccelli resta in media il 4 % di ordine.",
+        "long": "I valori a lungo andare sono calcolati in anticipo, ciascuno come media su 8000 passi. Queste prove cominciano con tutte le direzioni uguali, e i primi 400 passi non contano. Se lo stormo comincia in disordine, come sopra, può impiegare alcune centinaia di passi per accordarsi.",
+        "figure": "Abbiamo confrontato con una figura del 1995, anch’essa con 400 uccelli e un cerchio fisso. A ±30° l’accordo è buono: 94 % di ordine qui, 91 % là. A ±60° il nostro stormo, con il 77 %, è più ordinato di quello di allora, con il 69 %. Un secondo programma, scritto in modo indipendente, dà lo stesso risultato del nostro; da dove venga la differenza non lo sappiamo.",
+        "left_out": "Tralasciato: che gli uccelli vogliono mantenere le distanze e restare insieme; qui li tiene insieme il campo chiuso. Così pure l’altezza, il vento, le velocità diverse e il falco. E se con moltissimi uccelli l’ordine svanisca a poco a poco o di colpo, tra gli esperti se n’è discusso a lungo; con 400 uccelli non si può vedere."
+      },
+      "symbols": {
+        "s": "direzione dell’i-esimo uccello, come freccia di lunghezza 1",
+        "U": "gli uccelli a cui bada, e lui stesso",
+        "R": "rotazione dell’angolo ξ",
+        "xi": "errore, estratto di nuovo a ogni passo",
+        "a": "massimo errore possibile",
+        "x": "posizione dell’i-esimo uccello, in distanze medie",
+        "v": "tratto in un passo, 0,2 distanze medie",
+        "phi": "ordine, da 0 a 1",
+        "phimax": "ordine se tutti puntano alla stessa direzione",
+        "phi0": "ordine medio se ciascuno vola dove capita",
+        "N": "numero di uccelli, 400",
+        "n": "altri uccelli nel cerchio, in media",
+        "d": "distanza media, misurata con il raggio del cerchio"
+      }
+    },
+    "checks": {
+      "cases": {
+        "flock": {
+          "ceiling": {
+            "title": "Stessa meta, ma imprecisa",
+            "setting": "Errore ±60°; all’inizio tutti volano allo stesso modo, poi un solo passo.",
+            "reads": "La media del coseno su tutti gli angoli da −60° a +60°.",
+            "why": "Verifica quanto ordine costa l’errore da solo. 400 uccelli sbagliano a caso, perciò il valore può scostarsi del 3 %.",
+            "step": "Tutti gli angoli tra −a e +a sono ugualmente probabili. Di traverso rispetto alla meta comune le frecce si annullano; nel verso della meta resta di ciascuna il coseno del suo errore. La sua media è sen a diviso per a."
+          },
+          "chance": {
+            "title": "Solo il caso",
+            "setting": "Errore ±180°, i sette più vicini.",
+            "reads": "La lunghezza media della somma di 400 frecce in direzioni a caso, divisa per 400.",
+            "why": "Verifica che con l’errore massimo non traspaia più alcuna regola. La prova è casuale; perciò il valore può scostarsi del 2 %."
+          },
+          "calm": {
+            "title": "La figura del 1995, errore piccolo",
+            "setting": "Errore ±30°, tutti nel cerchio, distanza 0,5.",
+            "reads": "Vicsek e altri indicano l’intera ampiezza dell’errore, cioè 2a. Lì si legge circa 0,91.",
+            "why": "Confronta l’ordine a lungo andare con quello di Vicsek e altri. Anche loro hanno calcolato con 400 uccelli e un campo largo dieci raggi. Letto dalla figura, il valore è solo approssimativo; perciò può scostarsi del 5 %."
+          },
+          "loud": {
+            "title": "La figura del 1995, errore grande",
+            "setting": "Errore ±60°, tutti nel cerchio, distanza 0,5.",
+            "reads": "Dalla stessa figura, con un errore doppio: circa 0,69.",
+            "why": "Mostra dove questa pagina si scosta dalla figura. Il nostro stormo è più ordinato di quello del 1995, e lo è anche quello di un secondo programma, scritto in modo indipendente; perciò qui è ammesso il 15 %."
+          },
+          "seen": {
+            "title": "Quanti sono nel cerchio",
+            "setting": "Distanza 0,5, tutti nel cerchio, prima del primo passo.",
+            "reads": "Altri 399 uccelli, moltiplicati per la quota del campo occupata dal cerchio.",
+            "why": "Verifica a chi bada un uccello nel cerchio, anche oltre il bordo del campo. I posti sono estratti a sorte, perciò il valore può scostarsi del 5 %.",
+            "step": "Tutti i posti del campo sono ugualmente probabili. La probabilità che ciascuno degli altri 399 uccelli sia nel cerchio è quindi la quota del campo che questo occupa."
+          },
+          "apart": {
+            "title": "Allargato, e nulla cambia",
+            "setting": "Errore ±20°, i sette più vicini, distanza 2.",
+            "reads": "L’ordine a distanza 2, diviso per quello a distanza 0,5, entrambi dopo 60 passi.",
+            "why": "Verifica che con i sette più vicini il cerchio non conti. Senza di esso non resta alcuna lunghezza con cui lo stormo possa accorgersi di quanto è stato allargato."
+          }
+        }
+      },
+      "symbols": {
+        "flock_phi": "ordine, da 0 a 1",
+        "flock_a": "massimo errore possibile",
+        "flock_N": "numero di uccelli",
+        "flock_eta": "ampiezza totale dell’errore",
+        "flock_va": "ordine, come lo chiamano Vicsek e altri",
+        "flock_n": "altri uccelli nel cerchio, in media",
+        "flock_r": "raggio del cerchio, in distanze medie",
+        "flock_L": "lato del campo, in distanze medie",
+        "flock_d": "distanza media, misurata con il raggio del cerchio"
+      }
+    }
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "experiments": {
+    "cage": {
+      "at": {
+        "cage": "Une cage de barreaux de métal, assez grande pour une personne assise dedans sur une chaise. À côté se trouve un générateur haute tension.",
+        "sparks": "Le générateur lance de longues étincelles contre la cage. Elles frappent les barreaux avec un claquement – à l’intérieur, tout reste calme.",
+        "radio": "Une radio dans la cage se tait, bien qu’on voie dehors entre les barreaux."
+      },
+      "view": "Une coupe à travers la cage : l’intensité du champ électrique en couleur, les barreaux et la sonde",
+      "probe": "Sonde",
+      "play": {
+        "title": "La cage dans le champ",
+        "hint": "Choisissez le nombre de barreaux ou une enveloppe fermée, réglez le champ extérieur et faites glisser la sonde dans le champ.",
+        "shell": "Enveloppe fermée",
+        "shell_hint": "Au lieu de barreaux, une enveloppe de tôle sans trous.",
+        "bars": "Barreaux tout autour",
+        "bars_hint": "Plus de barreaux, ce sont des intervalles plus étroits. La grille du calcul admet ces nombres.",
+        "bars_value": "{{count}} barreaux",
+        "field": "Champ extérieur",
+        "field_hint": "Le champ du générateur autour de la cage, mesuré sans la cage.",
+        "relax": "Montrer la relaxation",
+        "outside_arrow": "Champ extérieur",
+        "key_outside": "E₀ (dehors)",
+        "key_twice": "2 E₀",
+        "caption": "Une coupe à travers la cage, le champ allant de gauche à droite : sombre, pas de champ ; clair, un champ fort. Les points sont les barreaux à leur épaisseur. Faites glisser la sonde ou touchez l’image.",
+        "status_shell": "Enveloppe fermée : à l’intérieur, aucun champ.",
+        "status_bars": "{{count}} barreaux : au milieu, il reste {{share}} % du champ extérieur.",
+        "probe_reads": "À la sonde : {{field}} kV/m, {{share}} % du champ extérieur.",
+        "sweeping": "Relaxation : passage {{done}} sur {{sweeps}}"
+      },
+      "figures": {
+        "centre": "Champ au milieu",
+        "surface": "À l’enveloppe, face au champ",
+        "spacing": "Espacement des barreaux",
+        "bar": "Épaisseur des barreaux",
+        "settled": "Au repos après passages"
+      },
+      "line": {
+        "title": "À travers la cage",
+        "hint": "L’intensité du champ le long d’une ligne passant par le milieu et par un intervalle entre deux barreaux, à côté de celle de l’enveloppe fermée ; 100 % est le champ extérieur.",
+        "shell": "Enveloppe fermée",
+        "field": "Intensité du champ",
+        "along": "Position sur la ligne"
+      },
+      "model": {
+        "intro": "Le générateur crée un champ électrique autour de la cage. Dans le métal, les charges se déplacent librement : le champ les pousse d’un côté de la cage jusqu’à ce que tout le métal soit à un même potentiel. Les charges déplacées créent leur propre champ, qui annule à l’intérieur le champ extérieur – entièrement pour une enveloppe fermée, en grande partie pour des barreaux.",
+        "laplace": "Entre les barreaux, le potentiel n’a ni collines ni creux : en chaque point, il est la moyenne de son voisinage. Le champ est sa pente.",
+        "shell": "Une enveloppe fermée, un long cylindre en travers du champ : dehors, le champ est le plus fort là où il rencontre l’enveloppe, deux fois le champ extérieur ; dedans, il est nul.",
+        "ripple": "Près d’une rangée de barreaux, le potentiel monte et descend d’un barreau à un intervalle. Cette ondulation tombe à un 535e à chaque espacement de barreaux dont on s’éloigne d’une rangée droite (e^2π, Feynman). Dans la cage, la rangée est courbée en anneau, et l’ondulation décroît vers l’intérieur comme une puissance de r/R.",
+        "cage": "Ce qui reste est un champ uniforme et faible dans tout l’intérieur. Chapman, Hewett et Trefethen (2015) le donnent pour de nombreux barreaux minces : il ne diminue qu’à peu près en proportion inverse du nombre de barreaux, et des barreaux plus minces en laissent entrer davantage."
+      },
+      "symbols": {
+        "phi": "potentiel électrique",
+        "xy": "position dans la coupe",
+        "e": "champ électrique",
+        "e0": "champ extérieur, sans la cage",
+        "r_cage": "rayon de la cage",
+        "r": "distance au milieu",
+        "theta": "angle avec la direction du champ",
+        "ripple": "ondulation du potentiel d’un barreau à un intervalle",
+        "z": "distance à la rangée de barreaux",
+        "a": "espacement des barreaux",
+        "e_inside": "champ à l’intérieur",
+        "n": "nombre de barreaux",
+        "r_bar": "rayon d’un barreau",
+        "phi_ij": "potentiel au point de grille i, j",
+        "omega": "surrelaxation, ici 1,92",
+        "u": "position d’un anneau dans la grille"
+      },
+      "sweet": {
+        "holes": "L’astuce : ce ne sont pas les trous qui laissent entrer le champ. Près des barreaux, le champ monte et descend d’un barreau à un intervalle, mais cette ondulation s’éteint vite vers l’intérieur. Seul un champ uniforme et faible pénètre – et une enveloppe fermée arrête même celui-là.",
+        "linear": "Avec 12 barreaux, il reste au milieu 26 % du champ extérieur, avec 24 barreaux 10,5 %, avec 60 barreaux 1,8 %. Deux fois plus de barreaux laissent 0,40 du champ, pas une infime fraction : la protection ne croît qu’à peu près aussi vite que le nombre de barreaux.",
+        "thick": "Cela tient à l’épaisseur des barreaux (Chapman, Hewett et Trefethen, 2015) : amener de la charge sur un barreau mince coûte du travail, si bien qu’il ne se déplace pas assez de charge pour annuler entièrement le champ. Leur formule et la grille de la page concordent à 1,2 % près jusqu’à 24 barreaux ; avec 60 barreaux, à un seul pas de grille l’un de l’autre, la grille donne 18 % de plus.",
+        "grid": "Grille de la page",
+        "formula": "Formule de Chapman, Hewett et Trefethen",
+        "middle": "Champ au milieu",
+        "bars": "Barreaux tout autour"
+      },
+      "computed": {
+        "grid": "La page calcule une coupe à travers une longue cage de 1 m de rayon : le potentiel sur une grille d’anneaux et de rayons, 120 points tout autour, les anneaux répartis régulièrement selon le logarithme de la distance, de 5 cm autour du milieu jusqu’à 54 m au-dehors. L’équation s’écrit alors sur la grille comme en x et y, et l’anneau de barreaux devient une rangée droite. Le champ étant symétrique, un quart du cercle suffit.",
+        "step": "Un passage de la relaxation : chaque point avance de 1,92 fois le chemin vers la moyenne de ses quatre voisins. Elle part du champ extérieur partout, dans la cage aussi, et fait 500 passages ; après 350 au plus, aucun point ne bouge de plus de 10⁻¹² de E₀·R.",
+        "bars": "Chaque barreau est un point de la grille maintenu au potentiel de la cage. Un tel point agit sur le champ comme un barreau rond d’un cinquième du pas de la grille : ici 2,1 cm d’épaisseur, espacés de 52,4 cm avec 12 barreaux. L’enveloppe fermée est un barreau en chacun des 120 points. À moins de 5 cm du milieu, le champ est pris comme uniforme. « Montrer la relaxation » recalcule la cage sous vos yeux, passage après passage.",
+        "check": "Les tests de la page vérifient : dans l’enveloppe fermée, il ne reste rien du champ avec lequel la relaxation commence ; dehors, le champ est celui d’un cylindre conducteur, deux fois le champ extérieur contre l’enveloppe. Dans la cage de barreaux, le champ au milieu est uniforme, faiblit avec plus de barreaux et concorde avec la formule de Chapman, Hewett et Trefethen ; l’ondulation près des barreaux décroît vers l’intérieur comme une puissance de r. Le calcul se fait dans votre navigateur, avec les mêmes pas que dans le moteur du site.",
+        "left_out": "Laissé de côté : la troisième dimension – on calcule une coupe d’une longue cage de barreaux, le champ en travers, alors qu’une vraie cage est un treillis qui la ferme de tous côtés ; l’épaisseur des barreaux, que fixe la grille ; les ondes comme celles de la radio et la lumière des étincelles, car le champ calculé est immobile ; les étincelles elles-mêmes et la charge qu’elles apportent sur la cage."
+      }
+    },
+    "checks": {
+      "cases": {
+        "cage": {
+          "shell_inside": {
+            "title": "Dans l’enveloppe fermée : aucun champ",
+            "setting": "L’enveloppe fermée, 1 m de rayon, dans un champ de 100 kV/m ; la relaxation part de ce champ à l’intérieur aussi. Le champ le plus fort qui reste à l’intérieur.",
+            "reads": "À l’intérieur d’une enveloppe fermée de métal, il n’y a pas de champ, si fort qu’il soit dehors.",
+            "why": "Vérifie que l’enveloppe est étanche et que la relaxation est allée jusqu’au bout : du champ de départ, il reste moins de 10⁻¹²."
+          },
+          "shell_surface": {
+            "title": "À l’enveloppe : deux fois plus fort",
+            "setting": "L’enveloppe fermée dans le champ ; le champ juste à l’extérieur de l’enveloppe, là où le champ la rencontre.",
+            "reads": "Un cylindre conducteur en travers d’un champ uniforme : là où le champ le rencontre, il est le plus fort à sa surface, deux fois le champ extérieur.",
+            "why": "Vérifie le moteur sur une solution connue à la main. La paroi à 54 m, où le champ est imposé, et le pas de la grille déplacent le résultat de 1,2 · 10⁻⁴."
+          },
+          "cage_centre": {
+            "title": "Douze barreaux laissent entrer un quart",
+            "setting": "La cage de 12 barreaux dans un champ de 100 kV/m ; le champ au milieu.",
+            "reads": "Chapman, Hewett et Trefethen donnent le champ au milieu d’un anneau de n barreaux minces de rayon r ; la formule vaut pour de nombreux barreaux minces.",
+            "why": "Vérifie combien de champ la cage laisse entrer : 25,9 % selon la grille, 25,8 % selon la formule, à 0,6 % l’un de l’autre.",
+            "step": "La source travaille avec une charge ponctuelle à une distance |zs| ; dans un champ extérieur uniforme, 1/|zs| devient le champ extérieur. Un point de grille maintenu agit comme un barreau de rayon e^(−γ)/√8 pas de grille (ainsi croît le potentiel autour d’un point de grille, selon la seconde source), avec 120 points autour 0,0104 rayon."
+          },
+          "doubling": {
+            "title": "Deux fois plus de barreaux : à peine plus de la moitié du champ",
+            "setting": "La cage de 24 barreaux face à celle de 12 : le champ au milieu, l’un divisé par l’autre.",
+            "reads": "À chaque doublement des barreaux, le champ dans la cage ne devient qu’environ deux fois plus faible – et non plus petit d’un facteur qui croîtrait exponentiellement à mesure que les intervalles se resserrent.",
+            "why": "Vérifie que la protection ne croît que lentement avec le nombre de barreaux : 0,405 selon la grille, 0,403 selon la formule.",
+            "step": "Comme plus haut : la formule pour 24 et pour 12 barreaux avec le rayon d’un point de grille, l’une divisée par l’autre."
+          },
+          "ripple": {
+            "title": "L’ondulation des barreaux s’éteint vers l’intérieur",
+            "setting": "La cage de 4 barreaux ; la part cos 3θ du potentiel sur deux anneaux, à 10 et 30 pas de grille à l’intérieur des barreaux, à 0,59 et 0,21 rayon du milieu.",
+            "reads": "Devant une rangée droite de barreaux, l’ondulation du potentiel décroît exponentiellement avec la distance à la rangée, en puissances de e^(−2πy/a) ; dans un anneau de N barreaux, en puissances de (r/R)^N.",
+            "why": "Vérifie à quelle vitesse les intervalles cessent de se faire sentir vers l’intérieur. Sur la grille, l’ondulation décroît 0,7 % plus lentement que selon la formule.",
+            "step": "Dans le champ extérieur, les barreaux portent des charges qui varient autour de l’anneau comme cos θ. Avec les N barreaux, cela donne les parts cos((N − 1)θ) et cos((N + 1)θ) ; la première décroît vers l’intérieur comme r^(N−1), avec 4 barreaux comme r³."
+          },
+          "settled": {
+            "title": "La relaxation est arrivée au but",
+            "setting": "L’enveloppe fermée dans un champ de 100 kV/m ; le potentiel à 1,98 m du milieu, dans la direction du champ.",
+            "reads": "La surrelaxation successive (SOR) converge pour tout ω entre 0 et 2 quand les équations sont symétriques et définies positives, comme celles de la grille.",
+            "why": "Vérifie que 500 passages suffisent : le potentiel à cet endroit, −147,04 kV, concorde à 10⁻¹² près avec la solution exacte des équations de la grille.",
+            "step": "Autour de l’enveloppe, (A·λ^k + B·λ^−k)·cos θ résout exactement les équations de la grille, avec cosh(ln λ) = 2 − cos h et h le pas de grille : chaque point est alors la moyenne de ses quatre voisins. Zéro sur l’enveloppe et le champ extérieur sur l’anneau le plus éloigné fixent A et B."
+          }
+        }
+      },
+      "symbols": {
+        "cage_E": "champ électrique",
+        "cage_E0": "champ extérieur",
+        "cage_R": "rayon de l’enveloppe",
+        "cage_share": "champ au milieu, en part du champ extérieur",
+        "cage_n": "nombre de barreaux",
+        "cage_r": "rayon d’un barreau, en rayons de la cage",
+        "cage_gamma": "constante d’Euler, 0,5772",
+        "cage_h": "pas de grille, 2π/120",
+        "cage_c": "part cos 3θ du potentiel",
+        "cage_r12": "distance des deux anneaux au milieu",
+        "cage_phi": "potentiel",
+        "cage_lambda": "facteur de la grille d’un anneau à l’autre",
+        "cage_k": "anneaux à l’extérieur de l’enveloppe"
+      }
+    }
+  }
+}

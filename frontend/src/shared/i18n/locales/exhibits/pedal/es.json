@@ -1,0 +1,224 @@
+{
+  "experiments": {
+    "pedal": {
+      "at": {
+        "bike": "Una bicicleta sobre un soporte; la rueda trasera mueve un generador. Con interruptores se le conecta un calentador de inmersión en una taza de agua, una bombilla o una lámpara LED.",
+        "heavy": "Sin nada encendido, los pedales giran casi en vacío. Al encender el calentador se vuelven pesados de golpe: solo la corriente en el generador frena.",
+        "question": "¿Cuánto hay que pedalear hasta que el agua hierva? ¿Y cuánto cuesta la misma energía del enchufe?"
+      },
+      "view_scene": "La bicicleta sobre su soporte con el ciclista, el generador, la taza y las lámparas",
+      "view_chart": "La potencia en los pedales frente a la cadencia, con la potencia de los tres ciclistas",
+      "view_trick": "Cuánto tarda la taza en hervir: tres ciclistas y un hervidor",
+      "play": {
+        "title": "Pedalear y hervir",
+        "hint": "Elija quién pedalea o ajuste usted mismo la cadencia, y encienda el calentador y las lámparas. Deje correr el tiempo acelerado y observe el agua.",
+        "riders": "Pedalear tan fuerte como",
+        "riders_hint": "Según Wikipedia («Human power»): un obrero aguanta 75 W durante un turno de ocho horas, una persona en forma de 50 a 150 W durante una hora, un ciclista de élite 440 W durante una hora.",
+        "rider": {
+          "labourer": "Obrero, 75 W",
+          "fit": "En forma, 100 W",
+          "cyclist": "Ciclista de élite, 440 W"
+        },
+        "minute": "Un minuto por segundo",
+        "new_cup": "Taza nueva",
+        "rated": "Lámparas a 12 V",
+        "heater": "Calentador en la taza",
+        "heater_hint": "1,2 Ω: lo que recibe calienta el agua.",
+        "bulb": "Bombilla, 60 W a 12 V",
+        "bulb_hint": "Un filamento, 2,4 Ω fijos.",
+        "led": "Lámpara LED, 9 W a 12 V",
+        "led_hint": "Más o menos tan clara como la bombilla; aquí 16 Ω fijos.",
+        "cadence": "Cadencia",
+        "cadence_hint": "Cuántas veces giran los pedales por minuto. El generador gira 30 veces más rápido.",
+        "rpm_unit": "rpm",
+        "water": "Agua en la taza",
+        "water_hint": "Desde 15 °C. La marca: 2,5 dl, una taza.",
+        "caption": "La bicicleta sobre su soporte, simplificada: la rueda trasera mueve el generador (G), cuya tensión llega a todo lo que está encendido. La flecha en el pedal es la fuerza media.",
+        "force": "Fuerza en un pedal",
+        "power": "Potencia en los pedales",
+        "volts": "Tensión",
+        "efficiency": "De ella, a los consumidores",
+        "water_now": "Agua ahora",
+        "clock": "Tiempo",
+        "boil": "Hierve tras",
+        "boil_never": "nunca",
+        "socket": "El mismo calor del enchufe",
+        "hour_kcal": "Alimento por hora",
+        "hour_rp": "Una hora de pedaleo vale",
+        "rappen": "cts.",
+        "status": {
+          "still": "Los pedales están quietos.",
+          "pace": "{{rpm}} rpm, {{force}} N en cada pedal: {{power}} W.",
+          "who": {
+            "labourer": "Eso lo aguanta un obrero durante un turno.",
+            "fit": "Eso lo aguanta una persona en forma durante una hora.",
+            "cyclist": "Eso solo lo aguanta un ciclista de élite durante una hora.",
+            "nobody": "Eso no lo aguanta nadie mucho tiempo."
+          },
+          "capped": "Así el generador no admite más: incluso a {{rpm}} rpm son solo {{power}} W.",
+          "free": "No hay nada encendido: sin corriente solo frena el rozamiento del generador.",
+          "boils": "El calentador recibe {{heat}} W: el agua hierve tras {{time}}, y las piernas queman {{kcal}} kcal para ello.",
+          "never": "El calentador recibe {{heat}} W, demasiado poco: el agua nunca pasa de {{hottest}} °C, donde pierde tanto calor como recibe.",
+          "boiled": "El agua hierve, tras {{time}}.",
+          "lamps": "Las lámparas reciben el {{share}} % de su potencia nominal."
+        },
+        "time": {
+          "s": "{{s}} s",
+          "ms": "{{min}} min {{s}} s",
+          "hm": "{{h}} h {{min}} min"
+        }
+      },
+      "chart": {
+        "caption": "La potencia que piden los pedales a cada cadencia: con lo que está encendido (curva) y sin nada (a trazos). En horizontal, los tres ciclistas; donde su línea corta la curva, pedalean. El punto es la cadencia actual.",
+        "axis_rpm": "Cadencia en rpm",
+        "axis_power": "Potencia en W"
+      },
+      "trick": {
+        "caption": "Cuánto tardan 2,5 dl de agua a 15 °C en hervir: con el calentador solo para los tres ciclistas, y con un hervidor de 2000 W del enchufe. El eje del tiempo es logarítmico.",
+        "kettle": "Hervidor, 2000 W"
+      },
+      "model": {
+        "intro": "De la pierna al agua, la potencia pasa por tres estaciones: los pedales, el generador y los consumidores. Lo que se pierde por el camino se vuelve calor en la transmisión, en el bobinado del generador y en sus cojinetes.",
+        "rider": "La potencia en los pedales es su par por su velocidad angular; la fuerza en un pedal es ese par dividido por la longitud de la biela, promediada en una vuelta.",
+        "rider_numbers": "Los ciclistas según Wikipedia («Human power»): un obrero aguanta 75 W durante un turno de ocho horas, una persona en forma de 50 a 150 W durante una hora (la página toma 100 W), un ciclista de élite 440 W durante una hora. Los músculos convierten alrededor de una cuarta parte del alimento en trabajo; el resto se vuelve calor. La biela mide 170 mm, la longitud más común.",
+        "generator_intro": "El generador es una máquina de corriente continua con imán permanente. La cadena y un rodillo lo hacen girar 30 veces más rápido que los pedales y transmiten el 95 % de la potencia (supuesto). Al girar produce una tensión proporcional a su velocidad; cuando circula una corriente, frena en proporción a la corriente. Sin corriente no hay freno, solo rozamiento.",
+        "generator": "La tensión del generador, la corriente por el bobinado y los consumidores, la tensión en los bornes y el par que necesita el eje. k es a la vez voltios por velocidad angular y newton-metros por amperio.",
+        "balance": "Lo que llega al eje va a los consumidores, al bobinado como calor y al rozamiento de los cojinetes.",
+        "loads": "Los consumidores están uno al lado del otro a la misma tensión, y cada uno toma V²/R. Una lámpara de 12 V tiene la resistencia con la que toma su potencia nominal a 12 V.",
+        "loads_numbers": "Supuestos: k = 0,06 V·s, un bobinado de 0,15 Ω, 0,02 N·m de rozamiento, un calentador de 1,2 Ω. Si una persona en forma pedalea 100 W, los pedales giran a 59 rpm con 95 N; el generador da 9,9 V y 8,2 A, el calentador recibe 81 W, el 81 % de la potencia. A 60 rpm hacen falta 3,7 N en el pedal sin consumidores, 97 N con el calentador. La bombilla a sus 12 V pide 72 W en los pedales, lo que un obrero aguanta durante un turno; la lámpara LED 14 W, de ellos 4 W solo para el rozamiento del generador.",
+        "cup_intro": "La taza: 2,5 dl de agua desde 15 °C. Para llegar a 100 °C necesita calor en proporción a su masa y a la subida de temperatura. Por el camino cede calor a la sala, tanto más cuanto más caliente está (ley de enfriamiento de Newton).",
+        "heat": "El calor que necesita el agua para hervir si no se pierde nada.",
+        "newton": "El calor del calentador, menos lo que la taza cede a la sala, calienta el agua. Es la ley de enfriamiento de Newton con un calefactor: la taza no tiende a la temperatura de la sala, sino a T_R + P_h/hA (deducido).",
+        "cup_numbers": "Son 88,9 kJ. La taza cede 0,5 W por kelvin sobre los 20 °C de la sala (supuesto); su constante de tiempo es de 34,9 minutos. Con 40 W o menos no hierve nunca. Con la persona en forma hierve tras 24,7 minutos, con el obrero tras 39,2, con el ciclista de élite tras 4,3.",
+        "money_intro": "Alimento y dinero: lo que rinden las piernas cuesta cuatro veces más alimento. Lo que cuesta la misma energía del enchufe lo dice el precio de la electricidad; la página toma la mediana de la ElCom para 2027, 26,5 céntimos por kilovatio hora para un hogar típico con 4500 kWh al año.",
+        "money": "El alimento para una potencia P durante un tiempo t, si los músculos convierten una cuarta parte en trabajo; y lo que cuesta una energía W del enchufe."
+      },
+      "computed": {
+        "system": "Aparte del reloj, nada se simula paso a paso: a cada cadencia, la tensión, la corriente y las potencias salen de fórmulas cerradas. Si se elige un ciclista, la potencia está dada y se busca la cadencia; la potencia en el eje es cuadrática en la velocidad de giro.",
+        "cadence": "La velocidad del generador a la que toma la potencia P_s en su eje: la raíz positiva de la ecuación cuadrática, escrita de modo que con poca potencia no se pierdan cifras.",
+        "cup": "La temperatura de la taza como solución de la ecuación de primer orden, y el tiempo hasta que hierve.",
+        "solved": "El reloj corre acelerado. Cada fotograma sigue con la solución cerrada desde la temperatura que tiene el agua en ese momento, también si la cadencia o los consumidores cambian por el camino.",
+        "left_out": "Se omite: el empuje desigual de la pedalada (la fuerza está promediada); el cansancio (cada ciclista mantiene su potencia sus horas, sea un minuto u ocho horas); el filamento frío, cuya resistencia es mucho menor; el controlador de una lámpara LED, que mantiene su potencia en un rango de tensiones; la evaporación, que enfría más deprisa una taza caliente; la ebullición misma (el agua se queda a 100 °C); las pérdidas del hervidor aparte de las de la taza; la inductancia del bobinado, las escobillas y el hierro."
+      },
+      "sweet": {
+        "trick": "La electricidad del enchufe es barata porque las piernas son débiles. Una persona en forma pedalea 100 W durante una hora, y 81 W llegan al calentador. Para un kilovatio hora tendría que pedalear 12,3 horas; del enchufe cuesta 26,5 céntimos. Una hora de pedaleo vale 2,2 céntimos.",
+        "numbers": "Un hervidor de 2000 W hace hervir la taza en 45 s; esa potencia la dan al calentador 25 personas en forma juntas. Un hogar suizo usa 4500 kWh al año, 513 W de media, día y noche: harían falta algo más de seis personas en forma pedaleando día y noche. Y cuanto más despacio, más calor pierde la taza por el camino: el obrero necesita 39 minutos y 168 kcal, el ciclista de élite 4,3 minutos y 108 kcal."
+      },
+      "symbols": {
+        "P": "potencia en los pedales",
+        "tau_c": "par en los pedales",
+        "omega_c": "velocidad angular de los pedales",
+        "n": "cadencia",
+        "F": "fuerza media en un pedal",
+        "L": "longitud de la biela",
+        "E": "tensión que produce el generador",
+        "k": "constante del generador",
+        "omega": "velocidad angular del generador",
+        "G": "multiplicación: vueltas del generador por vuelta de los pedales",
+        "I": "corriente",
+        "R": "resistencia del bobinado",
+        "RL": "resistencia de los consumidores juntos",
+        "V": "tensión en los bornes",
+        "tau": "par en el eje del generador",
+        "tau_f": "rozamiento del generador",
+        "eta_d": "rendimiento de la transmisión, 0,95",
+        "Ri": "resistencia de un consumidor",
+        "Pi": "potencia de un consumidor",
+        "PN": "potencia nominal de una lámpara a 12 V",
+        "Q": "calor hasta hervir",
+        "m": "masa del agua",
+        "c": "capacidad calorífica específica del agua, 4184 J/(kg·K)",
+        "Tb": "punto de ebullición, 100 °C",
+        "T0": "temperatura del agua al principio",
+        "T": "temperatura del agua",
+        "t": "tiempo",
+        "Ph": "potencia del calentador",
+        "hA": "pérdida de calor de la taza por kelvin sobre la sala",
+        "TR": "temperatura de la sala",
+        "Ef": "alimento",
+        "eta_m": "rendimiento de los músculos, una cuarta parte",
+        "K": "precio del enchufe",
+        "W": "energía",
+        "Ps": "potencia en el eje del generador",
+        "a": "factor del término cuadrático",
+        "Tinf": "temperatura a la que tiende la taza",
+        "tau_b": "constante de tiempo de la taza",
+        "tb": "tiempo hasta hervir"
+      }
+    },
+    "checks": {
+      "cases": {
+        "pedal": {
+          "cup_heat": {
+            "title": "La taza hasta hervir: 88,91 kJ",
+            "setting": "La taza de la página: 2,5 dl de agua desde 15 °C.",
+            "reads": "El agua tiene una capacidad calorífica específica muy alta: 4184 J/(kg·K) a 20 °C. La capacidad calorífica específica es el calor que hay que aportar a una unidad de masa para que su temperatura suba una unidad.",
+            "why": "Comprueba el calor con el que cuenta la página. A mano: 0,25 kg · 4184 J/(kg·K) · 85 K = 88 910 J."
+          },
+          "boil_time": {
+            "title": "A 60 rpm: hierve tras 1409,0 s",
+            "setting": "La taza de la página, solo el calentador, los pedales a 60 rpm: el calentador recibe 84,22 W.",
+            "reads": "Ley de enfriamiento de Newton para un cuerpo de una sola temperatura: dT/dt = −(hA/C)·(T − T_env), con la constante de tiempo τ = mc/(hA). Su solución es T(t) = T_env + (T(0) − T_env)·e^(−t/τ).",
+            "why": "Comprueba la fórmula cerrada de la página frente a la propia ecuación, resuelta a mano paso a paso: Runge-Kutta clásico cada 50 ms, el paso por 100 °C leído en el último paso sobre una recta. Ambos dan 1409,0 s, 23,5 minutos.",
+            "step": "Ninguna fuente cuenta con un calefactor. Este añade su potencia P_h: m·c·dT/dt = P_h − hA·(T − T_R). Es la ley de Newton con T_env = T_R + P_h/hA: la taza tiende a esa temperatura en lugar de a la de la sala."
+          },
+          "food": {
+            "title": "Una hora a 100 W: 344,17 kcal",
+            "setting": "Una persona en forma pedalea 100 W durante una hora.",
+            "reads": "Un adulto en buena forma suele dar de media entre 50 y 150 W de potencia mecánica durante una hora. El rendimiento de los músculos puede llegar al 56 % en los primeros 30 segundos y luego baja a una media del 25 % a lo largo de muchos minutos. Una kilocaloría son exactamente 4184 J.",
+            "why": "Comprueba el alimento que la página carga a las piernas. A mano: 100 W · 3600 s / 0,25 / 4184 J = 344,17 kcal."
+          },
+          "socket": {
+            "title": "El mismo calor del enchufe: 0,6545 céntimos",
+            "setting": "El calor para la taza de la página, 88 910 J, al precio de la electricidad de 2027.",
+            "reads": "Un hogar típico (4500 kWh al año, perfil de consumo H4) paga en 2027 una mediana de 26,5 céntimos por kilovatio hora. Un kilovatio hora son 3,6 MJ.",
+            "why": "Comprueba el precio que da la página. A mano: 88 910 J / 3 600 000 J/kWh · 26,5 cts./kWh = 0,6545 céntimos."
+          },
+          "generator": {
+            "title": "A 60 rpm con el calentador: 103,70 W",
+            "setting": "Solo el calentador, los pedales a 60 rpm.",
+            "reads": "Un motor en marcha genera una fuerza contraelectromotriz proporcional a su velocidad, K_e = V/ω. K_T es el par dividido por la corriente del inducido; en unidades SI ambas tienen la misma unidad, 1 N·m/A = 1 V·s. Efecto Joule: P = I·V = I²·R = V²/R. La potencia es par por velocidad angular, P = τ·ω. Las bicicletas de carreras modernas tienen más del 95 % de rendimiento mecánico.",
+            "why": "Comprueba la potencia en los pedales, de la que la página saca la fuerza y el ciclista. A mano: ω = 30 · 2π/s = 188,50 rad/s, E = 11,310 V, I = 8,378 A, τ = 0,5227 N·m, 98,52 W en el eje, entre 0,95 son 103,70 W en los pedales.",
+            "step": "Las fuentes dan las constantes y las leyes por separado. Juntas para un generador sobre una resistencia: I = k·ω/(R + R_h), en el eje τ = k·I + τ_f. Los valores de la máquina y la transmisión son supuestos de la página."
+          },
+          "pedal_force": {
+            "title": "100 W a 59 rpm: 95,37 N en un pedal",
+            "setting": "Una persona en forma pedalea 100 W, solo el calentador; los pedales giran a 58,898 rpm.",
+            "reads": "La potencia es par por velocidad angular, P = τ·ω; con la velocidad en revoluciones por minuto hay que multiplicar por 2π radianes por revolución. Las bielas miden casi siempre 170 mm.",
+            "why": "Comprueba la fuerza que muestra la página. A mano: 100 W / (2π · 58,898/60 s) / 0,17 m = 95,37 N, promediada en una vuelta."
+          }
+        }
+      },
+      "symbols": {
+        "pedal_Q": "calor hasta hervir",
+        "pedal_m": "masa del agua",
+        "pedal_c": "capacidad calorífica específica del agua",
+        "pedal_T0": "temperatura del agua al principio",
+        "pedal_Tb": "punto de ebullición",
+        "pedal_T": "temperatura del agua",
+        "pedal_t": "tiempo",
+        "pedal_Ph": "potencia del calentador",
+        "pedal_hA": "pérdida de calor de la taza por kelvin",
+        "pedal_TR": "temperatura de la sala",
+        "pedal_tb": "tiempo hasta hervir",
+        "pedal_food": "alimento",
+        "pedal_P": "potencia en los pedales",
+        "pedal_eta_m": "rendimiento de los músculos",
+        "pedal_K": "precio del enchufe",
+        "pedal_E": "tensión del generador",
+        "pedal_k": "constante del generador",
+        "pedal_omega": "velocidad angular del generador",
+        "pedal_I": "corriente",
+        "pedal_R": "resistencia del bobinado",
+        "pedal_Rh": "resistencia del calentador",
+        "pedal_torque": "par en el eje",
+        "pedal_tau_f": "rozamiento del generador",
+        "pedal_eta_d": "rendimiento de la transmisión",
+        "pedal_F": "fuerza media en un pedal",
+        "pedal_omega_c": "velocidad angular de los pedales",
+        "pedal_n": "cadencia",
+        "pedal_L": "longitud de la biela"
+      }
+    }
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "qrcode": {
+      "at": {
+        "code": "Devant vous, un code QR sur lequel quelqu’un a renversé du café. Le lecteur, un téléphone par exemple, le lit quand même et affiche tout le texte. S’il en manque trop, il n’affiche rien.",
+        "play": "Faites glisser la tache sur le code et agrandissez-la. Écrivez-y votre propre texte. Où la tache gêne-t-elle le moins, et où une petite suffit-elle ?"
+      },
+      "view_code": "Un code QR avec une tache, à côté ses 44 octets et dessous ce que lit le lecteur",
+      "view_line": "Six points d’une droite, certains perdus ou faux, et la droite que trouve le lecteur",
+      "view_levels": "Les quatre niveaux : combien des 44 octets portent le texte et combien contrôlent",
+      "view": {
+        "text": "{{n}} octets de texte",
+        "checks": "{{n}} octets de contrôle",
+        "reads": "Le lecteur lit :"
+      },
+      "play": {
+        "title": "Une tache sur le code",
+        "hint": "Faites glisser la tache ou touchez un endroit. Les niveaux L, M, Q et H ont de plus en plus de réserve.",
+        "caption": "À droite, les 44 octets, chacun fait de huit cases du code. Avec une croix : mal lu. Avec un bord brun : touché mais encore juste, car la tache n’y couvre que des cases sombres. Un cadre rouge dans le code marque un coin qu’on ne reconnaît plus.",
+        "restart": "Revenir au début",
+        "level": "Niveau de correction d’erreurs",
+        "radius": "Rayon de la tache",
+        "radius_hint": "En cases du code. Le code entier fait 25 cases de large.",
+        "largest": "Aussi grande que possible ici",
+        "x": "Tache en largeur",
+        "x_hint": "Où se trouve le milieu de la tache, en cases depuis le bord gauche du code.",
+        "y": "Tache en hauteur",
+        "y_hint": "Où se trouve le milieu de la tache, en cases depuis le bord supérieur du code.",
+        "known": "Le lecteur sait où se trouve la tache",
+        "known_hint": "Alors chaque octet touché compte comme perdu, et non comme peut-être faux.",
+        "text": "Texte dans le code",
+        "text_hint": "Au plus {{most}} caractères, sans accents. Il en tient autant même au niveau H.",
+        "share_tile": "Couvert",
+        "share_note": "{{n}} cases sur {{all}}",
+        "hit_tile": "Octets touchés",
+        "wrong_tile": "Octets faux",
+        "limit_tile": "Faux qu’il répare",
+        "limit_known_tile": "Perdus qu’il remplace",
+        "status": {
+          "read": "Lu. Octets faux : {{n}}. Ici, le lecteur peut en réparer jusqu’à {{limit}}.",
+          "read_known": "Lu. Octets perdus : {{n}}. Ici, le lecteur peut en remplacer jusqu’à {{limit}}.",
+          "empty": "Lu, mais le code ne contient pas de texte.",
+          "refused": "Illisible désormais. Octets faux : {{n}}. Ici, le lecteur pourrait en réparer au plus {{limit}}.",
+          "refused_known": "Illisible désormais. Octets perdus : {{n}}. Ici, le lecteur pourrait en remplacer au plus {{limit}}.",
+          "corner": "Illisible : les trois coins ne sont plus tous reconnaissables. Sans eux, le lecteur ne trouve même pas le code.",
+          "format": "Illisible : le code indique deux fois son niveau, et les deux endroits sont abîmés.",
+          "misread": "Mal lu : tant d’octets sont faux que le lecteur obtient un autre texte."
+        }
+      },
+      "line": {
+        "title": "La même chose avec deux nombres",
+        "hint": "Deux nombres a et b voyagent sous forme de six points d’une droite. Touchez un point : il est perdu, puis faux, puis de nouveau juste.",
+        "caption": "Le lecteur cherche la droite qui passe par le plus de points. Un anneau montre où cette droite place un point perdu ou faux.",
+        "restart": "Tous les points de nouveau justes",
+        "point": "Point {{x}} : {{state}}",
+        "marks": {
+          "right": "juste",
+          "gone": "perdu",
+          "wrong": "faux"
+        },
+        "a": "Premier nombre a",
+        "a_hint": "À quelle hauteur commence la droite, un pas avant le premier point.",
+        "b": "Second nombre b",
+        "b_hint": "De combien la droite monte d’un point à l’autre.",
+        "status": {
+          "read": "Le lecteur trouve a = {{a}} et b = {{b}}. C’est juste.",
+          "refused": "Aucune droite ne convient assez bien. Le lecteur abandonne.",
+          "misread": "Le lecteur trouve a = {{a}} et b = {{b}}. C’est faux, et il ne le remarque pas."
+        },
+        "gone_tile": "Points perdus",
+        "off_tile": "Points faux",
+        "used_tile": "Consommé",
+        "used_note": "sur {{n}} ; un point faux compte double"
+      },
+      "levels": {
+        "row": "{{text}} + {{checks}} octets : répare {{wrong}} faux ou {{lost}} perdus",
+        "caption": "Les quatre niveaux d’un code de cette taille. Devant, les octets du texte, derrière, ceux de contrôle. Perdu signifie que le lecteur sait quels octets manquent. Le cercle marque le niveau choisi plus haut."
+      },
+      "sweet": {
+        "answer": "On ne le lit pas, on le calcule. Au niveau H, seuls 16 des 44 octets portent le texte. Les 28 autres en sont calculés, de telle sorte que 16 octets quelconques fixent tous les autres. C’est comme avec deux points : qui les connaît connaît toute la droite.",
+        "twice": "Mais le lecteur ne sait pas où se trouve la tache. Il ne voit que du clair ou du sombre, et un octet faux ressemble à un octet juste. Chaque octet faux coûte donc deux octets de contrôle : un pour l’endroit, un pour la valeur. Ainsi, le niveau H répare 14 octets faux sur 44, un peu moins d’un tiers. S’il connaissait l’endroit, ce serait 25 ; la norme garde alors trois octets de contrôle en réserve, par sécurité.",
+        "third": "Un tiers des octets n’est pas un tiers de l’image. À sa place de départ, la tache ronde peut couvrir 15 % de l’image dans ce modèle, et 26 % au meilleur endroit que nous ayons trouvé. Au milieu de l’un des trois coins, un peu plus de 3 % suffisent, sur son bord même moins de 1 %, et plus rien ne va. Il n’y a pas de texte à cet endroit, mais sans les coins le lecteur ne trouve pas le code.",
+        "hamming": "Comment trouver un seul bit faux parmi sept, c’est ce que montre :",
+        "barcode": "Un code-barres remarque seulement que quelque chose est faux, il ne répare rien :"
+      },
+      "model": {
+        "intro": "Ce code QR a 25 cases sur 25. Les trois coins, les lignes de repère et l’indication du niveau en prennent une partie. Il reste {{modules}} cases pour le message, soit 44 octets de huit cases. Un octet est un nombre de 0 à 255. Ici, la tache compte comme sombre. Un octet devient donc faux dès qu’elle couvre une de ses cases claires.",
+        "line": "Voici l’idée avec deux nombres. Ils deviennent une droite, dont on envoie six points. Deux suffisent pour retrouver la droite. Les quatre autres sont en réserve.",
+        "rule": "Voilà ce qui peut manquer. Un octet perdu à un endroit connu coûte un octet de contrôle. Un octet faux dont personne ne sait rien en coûte deux. Pour la droite, d = 4 et p = 0.",
+        "rule_numbers": "Au niveau H, d = 28 et p = 0. Cela fait 14 octets faux, 31,8 % des 44. Au niveau L, d = 10 et p = 2, donc 4. Si les endroits sont connus et que plus de la moitié des octets de contrôle y passent, la norme demande p = 3. Il peut alors manquer 25 octets au niveau H.",
+        "field": "Le code QR calcule avec des octets, et chaque résultat doit être à nouveau un octet. Il a donc ses propres règles. On additionne bit par bit : égaux, cela donne 0, différents, 1. Soustraire revient au même. Quand on multiplie, ce qui dépasse huit bits est replié par la seconde règle. La division tombe toujours juste, sauf par zéro.",
+        "word": "Voici comment naissent les octets de contrôle. Les octets du texte sont les coefficients d’un polynôme m. On laisse derrière eux la place pour d autres octets, et l’on y met le reste de la division par g. Ainsi, le mot entier c se divise par g sans reste.",
+        "values": "À la lecture, on met les mêmes d nombres dans le mot lu. Si tout est juste, on trouve zéro à chaque fois. Sinon, les valeurs S ne dépendent que des erreurs, puisque le texte donne zéro. De d valeurs, on tire les endroits et les grandeurs des erreurs, deux inconnues par erreur.",
+        "elsewhere": "Irving Reed et Gustave Solomon ont décrit de tels codes en 1960. Avec le CD, ils sont entrés dans les foyers en 1982. L’entreprise Denso Wave a mis au point le code QR en 1994 pour des pièces automobiles."
+      },
+      "computed": {
+        "reader": "La page écrit un vrai code QR de taille 2 et le lit selon les règles de la norme : trouver les coins, lire le niveau, rassembler 44 octets, réparer les erreurs, rendre le texte. Le logiciel libre ZXing est allé presque jusqu’au même rayon à la place de départ ; à un autre endroit, il a abandonné plus tôt. Essayez aussi avec votre téléphone.",
+        "locator": "Ce polynôme s’annule exactement là où un octet est faux. La méthode de Berlekamp et Massey trouve le plus court qui s’accorde aux valeurs S. Ensuite, une formule de Forney dit ce qu’il faut changer à chaque endroit. À la fin, on vérifie qu’on trouve maintenant zéro partout.",
+        "corners": "Pour les coins, une règle de cette page s’applique : un coin est trouvé tant que son motif de 1, 1, 3, 1 et 1 cases subsiste dans une ligne et une colonne passant par son milieu. La norme cite le motif mais ne dit pas ce qui peut en manquer. De vrais logiciels de lecture peuvent en décider autrement.",
+        "left_out": "L’appareil photo est laissé de côté : l’image est plane, nette et éclairée uniformément. Pour éviter de grandes surfaces unies, tout code QR inverse une partie de ses cases selon un motif. La norme en essaie huit et garde le meilleur. Ici, c’est toujours le même, et le code reste lisible ainsi."
+      },
+      "symbols": {
+        "ab": "les deux nombres qui voyagent",
+        "x": "numéro du point",
+        "y": "hauteur du point, le nombre envoyé",
+        "e": "octets perdus dont on connaît l’endroit",
+        "t": "octets faux à un endroit inconnu",
+        "d": "nombre d’octets de contrôle",
+        "p": "octets de contrôle gardés pour signaler un cas désespéré",
+        "uv": "deux octets",
+        "xor": "soit l’un, soit l’autre, pas les deux",
+        "alpha": "l’octet 2 ; ses puissances parcourent tous les octets sauf 0",
+        "g": "le polynôme par lequel on divise, le même pour tout code d’un niveau",
+        "c": "le mot entier, 44 octets",
+        "m": "les octets du texte sous forme de polynôme",
+        "z": "la variable ; son exposant numérote les octets",
+        "mod": "reste de la division",
+        "S": "valeur du mot lu en α puissance i",
+        "r": "le mot lu sous forme de polynôme",
+        "ej": "erreur de l’octet j, zéro là où il est juste",
+        "j": "numéro d’un octet faux, compté depuis la fin",
+        "Lambda": "polynôme qui nomme les endroits des erreurs"
+      }
+    },
+    "checks": {
+      "cases": {
+        "qrcode": {
+          "low": {
+            "title": "Quatre octets faux au niveau L",
+            "setting": "Niveau L, tache de rayon 2,5.",
+            "reads": "La norme calcule ce cas : 10 octets de contrôle, dont 2 gardés, en laissent 8 pour 4 erreurs.",
+            "why": "Vérifie la règle avec les octets de contrôle gardés. Sans eux, ce serait 5."
+          },
+          "quarter": {
+            "title": "Un quart au niveau Q",
+            "setting": "Niveau Q, la tache comme au début.",
+            "reads": "Denso Wave : sur 200 octets, on peut en réparer 50, soit 25 %. Cela correspond au niveau Q.",
+            "why": "Vérifie que les 44 octets d’ici supportent aussi un quart d’erreurs : 11."
+          },
+          "modules": {
+            "title": "Cases pour le message",
+            "setting": "Le code sans tache.",
+            "reads": "Tableau 1 de la norme : des 25 cases sur 25, 235 vont aux motifs fixes et 31 à l’indication du niveau.",
+            "why": "Compte les cases qui restent dans le code dessiné : 359, soit 44 octets et 7 cases de reste."
+          },
+          "thirty": {
+            "title": "Environ 30 % au niveau H",
+            "setting": "Niveau H, tache de rayon 5,7 à sa place de départ.",
+            "reads": "Tableau 8 de la norme : le niveau H répare environ 30 %.",
+            "why": "Laisse vraiment la tache abîmer 14 des 44 octets et lit quand même le texte : 31,8 %. La norme arrondit."
+          },
+          "told": {
+            "title": "Quand l’endroit est connu",
+            "setting": "Niveau H, tache de rayon 7,9, et le lecteur sait où elle se trouve.",
+            "reads": "La norme : e + 2t ≤ d − p, avec p = 3 dès que plus de la moitié des octets de contrôle passe en octets perdus.",
+            "why": "Laisse perdre 25 des 44 octets et lit quand même le texte. C’est presque deux fois plus que sans l’indication.",
+            "step": "Sans erreur inconnue, t = 0. Avec d = 28 et p = 3, il reste e ≤ 25 ; divisé par 44, cela fait 56,8 %."
+          },
+          "two_points": {
+            "title": "Deux points suffisent",
+            "setting": "Les nombres 4 et 4, seuls les points 2 et 5 arrivent.",
+            "reads": "Reed et Solomon (d’après Wikipédia) : le lecteur forme le polynôme à partir de k des n valeurs. Ici, k = 2.",
+            "why": "Vérifie que deux points sur six rendent les deux nombres. On montre b.",
+            "step": "Le point 2 est à la hauteur 12, le point 5 à la hauteur 24. En trois pas, la droite monte de 12, donc de 4 par pas. Alors a = 12 − 2 · 4 = 4."
+          }
+        }
+      },
+      "symbols": {
+        "qrcode_t": "octets faux à un endroit inconnu",
+        "qrcode_d": "nombre d’octets de contrôle",
+        "qrcode_p": "octets de contrôle gardés pour signaler un cas désespéré",
+        "qrcode_e": "octets perdus dont on connaît l’endroit",
+        "qrcode_n": "tous les octets du code",
+        "qrcode_A": "cases par côté",
+        "qrcode_B": "cases des motifs fixes",
+        "qrcode_C": "cases pour l’indication du niveau",
+        "qrcode_D": "cases pour le message",
+        "qrcode_b": "montée de la droite d’un point à l’autre",
+        "qrcode_yx": "hauteur du point x"
+      }
+    }
+  }
+}

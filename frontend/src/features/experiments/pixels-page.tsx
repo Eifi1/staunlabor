@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/pixels";
 import { ExhibitFrame } from "./exhibit-frame";
 import { PixelsComputed, PixelsModel, PixelsTrick } from "./pixels-sections";
 import { leftOf, PictureView, WavesView } from "./pixels-views";
@@ -47,6 +48,7 @@ export function PixelsPage() {
   return (
     <ExhibitFrame
       exhibit="pixels"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.pixels.at.file")}</p>

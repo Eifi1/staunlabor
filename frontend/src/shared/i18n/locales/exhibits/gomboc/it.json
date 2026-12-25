@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "gomboc": {
+      "at": {
+        "body": "Sul tavolo c’è un corpo, quasi una palla, tutto dello stesso materiale. Comunque Lei lo appoggi, comincia a rotolare e si ferma sempre sullo stesso punto.",
+        "toy": "Un misirizzi ci riesce anche lui, ma ha un peso in basso. Qui non ce n’è, e il corpo non ha nemmeno conche. Lo appoggi come vuole e ne cambi la forma.",
+        "found": "Nel 1995 il matematico Vladimir Arnold suppose che un corpo simile esista. Nel 2006 Gábor Domokos e Péter Várkonyi dimostrarono che è così e ne costruirono uno: il gömböc, dall’ungherese «gömb», sfera. Il corpo qui ha un’altra forma, ma la stessa proprietà."
+      },
+      "view_body": "Il corpo sul tavolo, con il baricentro, la verticale e il punto di contatto",
+      "view_slice": "La lastra di taglio sul tavolo, con il baricentro, la verticale e il punto di contatto",
+      "view_map": "La superficie del corpo srotolata e colorata secondo la distanza dal baricentro",
+      "view_rim": "La distanza dal baricentro, un giro attorno alla lastra",
+      "view_trick": "Gli spostamenti di tutti gli strati messi in fila, per tre rotazioni",
+      "play": {
+        "title": "Appoggiarlo e lasciarlo rotolare",
+        "hint": "Lo appoggi a caso, lo metta a testa in giù o tocchi nella seconda immagine il punto su cui deve poggiare.",
+        "anyhow": "Appoggiarlo a caso",
+        "head": "A testa in giù",
+        "figure": "Che cosa c’è sul tavolo?",
+        "figure_body": "Il corpo",
+        "figure_slice": "Una lastra piatta",
+        "caption_body": "Il corpo, in scala, in due colori: uno mostra dove la superficie è più vicina al baricentro che nella palla, l’altro dove è più lontana. Finché il punto di contatto (punto) sta accanto alla verticale per il baricentro (croce), rotola.",
+        "caption_slice": "La lastra sta di taglio e può rotolare solo a sinistra o a destra. La croce è il suo baricentro, il tratteggio la verticale, il puntino il luogo in cui tocca il tavolo.",
+        "oval": "Ovale",
+        "oval_hint": "Quanto la lastra sporge da due lati e manca dagli altri due, in percentuale del raggio.",
+        "egg": "Triangolare",
+        "egg_hint": "Un’onda con tre creste lungo il bordo. Insieme alla forma ovale dà un uovo.",
+        "weight": "Peso sul bordo",
+        "weight_hint": "La sua parte della massa totale. Con abbastanza peso la lastra diventa un misirizzi.",
+        "turn": "Giri dello spostamento",
+        "turn_hint": "Il corpo è una palla a strati sottili, ognuno spostato un po’ di lato. Tante volte la direzione gira dal basso all’alto.",
+        "depth": "Entità dello spostamento",
+        "depth_hint": "In percentuale del limite spiegato più sotto. Il cursore finisce prima che si formi una conca.",
+        "lows": "Punti di riposo",
+        "highs": "Punti di ribaltamento",
+        "saddles": "Selle",
+        "height": "Baricentro sopra il tavolo",
+        "lowest": "Posizione più bassa",
+        "highest": "Posizione più alta",
+        "off": "Baricentro fuori dal centro",
+        "push": "Spostamento di uno strato",
+        "status": {
+          "anywhere": "Una lastra rotonda senza peso resta ferma su qualsiasi punto.",
+          "body_one": "Un solo punto di riposo, senza alcun peso all’interno.",
+          "body_many": "{{lows}} punti di riposo: così non si rialza sempre allo stesso modo.",
+          "slice_one": "Un solo punto di riposo.",
+          "slice_many": "{{lows}} punti di riposo. Senza peso nessuna lastra ne ha meno di due.",
+          "slice_weighted_one": "Un solo punto di riposo, grazie al peso: un misirizzi.",
+          "slice_weighted_many": "{{lows}} punti di riposo: il peso non basta ancora.",
+          "rolling": "Il punto di contatto è accanto alla verticale: non c’è ancora riposo.",
+          "lying": "Ora il baricentro è esattamente sopra il punto di contatto, più basso che in tutti i dintorni.",
+          "balanced": "In equilibrio, ma in bilico: basta la minima spinta."
+        }
+      },
+      "chart": {
+        "round": "un giro lungo il bordo",
+        "caption_body": "Tutta la superficie, srotolata come un planisfero, negli stessi colori: attorno al punto di riposo è vicina al baricentro, attorno al punto di ribaltamento lontana. Triangolo in giù: punto di riposo; in su: punto di ribaltamento; croce: sella; linea: il cammino del punto di contatto. Tocchi un punto qualsiasi per appoggiarvi il corpo.",
+        "caption_slice": "La distanza dal baricentro al bordo. Triangolo in giù: punto di riposo; in su: punto di ribaltamento; punto: dove la lastra poggia ora. Tocchi un punto qualsiasi per appoggiarvela."
+      },
+      "trick": {
+        "caption": "Ogni freccia piccola è lo spostamento di alcuni strati, messi in fila dal basso all’alto. La freccia grande è ciò che avanza: lì va il baricentro.",
+        "turn_0": "Nessun giro",
+        "turn_1": "Mezzo giro",
+        "turn_2": "Un giro intero",
+        "left_0": "avanza tutto",
+        "left_1": "avanza il 64 %",
+        "left_2": "non avanza nulla"
+      },
+      "model": {
+        "intro": "Un corpo sta fermo su un tavolo quando il suo baricentro è esattamente sopra il punto di contatto. Accade dove la distanza dal baricentro alla superficie non cresce né cala tutt’intorno: un minimo di questa distanza è un punto di riposo, un massimo un punto di ribaltamento. Prima la lastra piatta, di spessore uniforme e messa di taglio.",
+        "rim": "Il bordo della lastra: un cerchio con due onde, una a due creste e una a tre. L’integrale dice che il baricentro resta nel centro, da cui si misura R.",
+        "plane": "Se R avesse in tutto il giro un solo minimo e un solo massimo, ci sarebbe una retta per il baricentro con il bordo ovunque più vicino da un lato che dall’altro. Quella metà sarebbe ovunque la più sottile, e il baricentro starebbe dall’altra parte, non sulla retta. Perciò ogni lastra uniforme e ovunque convessa ha almeno due punti di riposo e due di ribaltamento.",
+        "weight": "Un peso sul bordo annulla la dimostrazione: tira il baricentro fuori dal centro. Con la lastra di questa pagina, da circa un terzo della massa totale in poi resta un solo punto di riposo.",
+        "solid_intro": "Nello spazio c’è una direzione in più. Il corpo di questa pagina è stato indicato da M. L. Sloan nel 2023: una palla a sottili strati orizzontali, ognuno spostato di lato dello stesso piccolo tratto, con la direzione che gira da strato a strato.",
+        "solid": "La superficie del corpo. Per ε piccolo è la palla a strati; P è la direzione in cui è spostato lo strato all’altezza z.",
+        "centre": "Il baricentro, dal centro della palla: ciò che resta di tutti gli spostamenti sommati secondo il volume degli strati. La pagina usa il volume esatto; questa formula vale per ε piccolo.",
+        "centre_numbers": "Dopo mezzo giro, con una palla di 50 mm di raggio, avanzano 2,7 mm; dopo uno intero, nulla. Allora il baricentro sta nel centro, e la distanza da esso ha un solo minimo e un solo massimo. Bastano 0,2 mm di scarto, a 0,9 giri, per avere un secondo punto di riposo; solo da circa 0,96 giri ne resta uno.",
+        "count": "Punti di riposo, di ribaltamento e selle si sommano così per ogni corpo ovunque convesso (teorema di Poincaré e Hopf). A 0,9 giri sono 2 + 2 − 2, a un giro intero 1 + 1 − 0.",
+        "hollow": "Quando lo spostamento raggiunge questo limite, il punto di riposo diventa concavo dall’alto in basso. Il corpo poggerebbe allora sui bordi di una conca.",
+        "hollow_numbers": "Con un giro intero ε_max = 0,0368, cioè 1,84 mm per un raggio di 50 mm. In direzione obliqua la conca comincia prima, qui a circa il 97 % di questo valore; perciò la pagina arriva solo al 90 %. La nota di Sloan dice che 0,17 o meno dovrebbe bastare. Rifacendo i conti con la sua equazione non è così: con 0,17 il corpo è concavo nel suo punto di riposo.",
+        "real": "Il primo corpo di questo tipo indicato da Domokos e Várkonyi si scostava da una sfera meno di 0,00005 del suo raggio: con un metro di diametro, al massimo 0,025 mm. Il gömböc costruito ha spigoli e tutt’altra forma. Il corpo di questa pagina è calcolato; non sappiamo se qualcuno l’abbia costruito. Nei gusci molto bombati delle tartarughe terrestri i due ricercatori hanno trovato una forma vicina alla migliore possibile per rialzarsi.",
+        "others": "Anche questa si rialza, ma solo perché gira:"
+      },
+      "computed": {
+        "rests": "I punti di riposo: per la lastra la pagina cerca lungo il bordo i luoghi in cui la distanza comincia a crescere o a calare. Per il corpo ogni altezza z ha un punto più lontano e uno più vicino; la pagina li segue di altezza in altezza e trova così ogni minimo, ogni massimo e ogni sella.",
+        "rolling": "Il rotolamento: n è la direzione del corpo che in quel momento punta in basso, h l’altezza del baricentro sopra il tavolo. Il corpo gira sempre in modo che il baricentro scenda per la via più ripida.",
+        "solved": "La pagina risolve l’equazione nel browser con 1200 passi al secondo (Runge-Kutta). Quale via prenda il corpo segue dalla sua forma. Quanto in fretta la percorra è scelto perché si possa guardare.",
+        "left_out": "Un corpo vero ha slancio: rotola oltre il punto di riposo e dondola prima di fermarsi. Qui è frenato come se fosse nel miele. È tralasciata anche la resistenza al rotolamento: dove corpo e tavolo cedono un poco, un corpo vero può fermarsi appena accanto al suo punto di riposo."
+      },
+      "sweet": {
+        "plane": "Una lastra piatta non ci riesce mai. Per avere un solo punto di riposo, una metà dovrebbe essere ovunque più sottile dell’altra. Ma allora il baricentro starebbe nella metà spessa, e i conti non tornerebbero.",
+        "space": "Il trucco nello spazio: spesso e sottile si avvolgono l’uno attorno all’altro. Ogni strato della palla è spostato un po’ di lato, e la direzione fa un giro completo dal basso all’alto. Ogni singolo strato è fuori centro; tutti insieme no.",
+        "numbers": "Se il corpo ha 50 mm di raggio, il baricentro sta a 48,3 mm dal tavolo nel punto di riposo e a 51,6 mm a testa in giù. Questi 3,3 mm bastano: da ogni parte si va in discesa, e il cammino finisce in un solo punto."
+      },
+      "symbols": {
+        "R": "distanza dal baricentro al bordo, in raggi",
+        "phi": "angolo attorno",
+        "a": "altezza dell’onda a due creste (ovale)",
+        "b": "altezza dell’onda a tre creste (triangolare)",
+        "r": "distanza della superficie dal centro, in raggi della palla",
+        "theta": "angolo dall’alto",
+        "eps": "spostamento di ogni strato, in raggi",
+        "P": "direzione dello spostamento all’altezza z",
+        "tau": "giri dello spostamento dal basso all’alto",
+        "z": "altezza nella palla, da −1 a 1",
+        "c": "baricentro fuori dal centro, in raggi",
+        "S": "numero dei punti di riposo",
+        "U": "numero dei punti di ribaltamento",
+        "D": "numero delle selle: minimo in una direzione, massimo nell’altra",
+        "epsmax": "spostamento a cui il punto di riposo diventa concavo dall’alto in basso",
+        "k": "quanto in fretta P gira con z a metà della palla",
+        "n": "direzione del corpo che punta in basso",
+        "h": "altezza del baricentro sopra il tavolo, in raggi",
+        "grad": "pendenza dell’altezza h quando n gira",
+        "drop": "altezza tra la posizione più alta e la più bassa",
+        "v": "massima velocità di rotazione, qui 0,8",
+        "q": "quanta pendenza serve perché rotoli svelto, qui 0,06"
+      }
+    },
+    "checks": {
+      "cases": {
+        "gomboc": {
+          "plane": {
+            "title": "Una lastra senza peso: 4 equilibri",
+            "setting": "Una lastra ovale senza peso, di taglio.",
+            "reads": "Punti di riposo e di ribaltamento sommati: due e due.",
+            "why": "Controlla come conta la pagina. Per il teorema di Domokos, Papadopulos e Ruina nessuna lastra uniforme ne ha meno di quattro."
+          },
+          "toy": {
+            "title": "Il misirizzi: 35 mm di altezza",
+            "setting": "Una lastra rotonda con il 30 % della massa come peso sul bordo.",
+            "reads": "Il baricentro si avvicina al bordo della quota del peso.",
+            "why": "Controlla il baricentro con un peso sulla sua leva: 0,3 di 50 mm sono 15 mm, ne restano 35.",
+            "step": "La fonte dà il baricentro di due masse, non l’altezza: la lastra (quota 1 − w) lo ha nel centro, il peso (quota w) alla distanza r₀. Insieme sta a w·r₀ dal centro; a riposo il peso è in basso, quindi l’altezza è r₀·(1 − w)."
+          },
+          "two": {
+            "title": "Il corpo: 2 equilibri",
+            "setting": "Il corpo con un giro intero, come la pagina lo mostra all’inizio.",
+            "reads": "Tutti gli equilibri: un punto di riposo, uno di ribaltamento, nessuna sella.",
+            "why": "Controlla la ricerca su tutta la superficie con l’equazione 17 di Sloan: esattamente un luogo per tipo."
+          },
+          "low": {
+            "title": "Il punto di riposo: 48,26 mm",
+            "setting": "Il corpo con un giro intero e il 90 % dello spostamento massimo.",
+            "reads": "L’equazione di Sloan nel luogo in cui indica la posizione stabile.",
+            "why": "Controlla a mano l’altezza del baricentro a riposo."
+          },
+          "half_turn": {
+            "title": "Mezzo giro: 2,73 mm di scarto",
+            "setting": "Il corpo con mezzo giro.",
+            "reads": "Il baricentro come somma su tutto il volume, in 180 per 180 direzioni.",
+            "why": "Controlla la formula breve per ciò che resta degli spostamenti.",
+            "step": "La fonte calcola solo il giro intero. Qui la direzione dello spostamento è moltiplicata per τ = ½ e il baricentro sommato direttamente: ∫r⁴/4 diviso ∫r³/3, ogni direzione pesata con il suo angolo solido."
+          },
+          "hollow": {
+            "title": "Concavo dall’alto in basso da 0,0368",
+            "setting": "Il corpo con un giro intero.",
+            "reads": "Con questo spostamento la superficie nel punto di riposo è dritta dall’alto in basso; oltre diventa concava.",
+            "why": "Controlla il limite di cui la pagina prende al massimo il 90 %, a piccoli passi sull’equazione di Sloan. Sloan stesso indicava 0,17 o meno.",
+            "step": "La fonte indica la condizione, non questo limite. In ogni taglio piano per il centro la curva è dritta dove r² + 2r′² − r·r″ = 0. Nel punto di riposo, lungo il taglio φ = π, le derivate sono ricavate dall’equazione di Sloan a piccoli passi; si cerca l’ε per cui l’espressione si annulla."
+          }
+        }
+      },
+      "symbols": {
+        "gomboc_S": "numero dei punti di riposo",
+        "gomboc_U": "numero dei punti di ribaltamento",
+        "gomboc_D": "numero delle selle: minimo in una direzione, massimo nell’altra",
+        "gomboc_R": "distanza dal baricentro al bordo, in raggi",
+        "gomboc_phi": "angolo attorno",
+        "gomboc_r": "distanza della superficie dal centro, in raggi della palla",
+        "gomboc_eps": "spostamento di ogni strato, in raggi",
+        "gomboc_epsmax": "spostamento a cui il punto di riposo diventa concavo",
+        "gomboc_h": "altezza del baricentro sopra il tavolo",
+        "gomboc_r0": "raggio della lastra o della palla",
+        "gomboc_w": "quota del peso nella massa totale",
+        "gomboc_c": "baricentro fuori dal centro",
+        "gomboc_angles": "angoli dall’alto e attorno",
+        "gomboc_slopes": "derivata prima e seconda di r rispetto a θ"
+      }
+    }
+  }
+}

@@ -14,7 +14,7 @@ the wires' thickness "metres" where the numbers are centimetres: only so do his 
 temperatures and watts follow.
 
 The page draws the browser port (``simulate/inrush.ts``), held to this engine by
-``engine-cases.json``. The expected values are the sources' numbers or worked by hand.
+``simulate/cases``. The expected values are the sources' numbers or worked by hand.
 """
 
 from __future__ import annotations

@@ -1,0 +1,187 @@
+{
+  "experiments": {
+    "cat": {
+      "at": {
+        "cat": "Se sostiene a un gato boca arriba, con la barriga hacia arriba, y se le suelta. Al principio no gira, y en el aire no tiene nada contra lo que empujar. Aun así cae de pie, ya desde unos 51 cm de altura.",
+        "model": "Aquí son dos cilindros iguales, la mitad delantera y la trasera, unidos en el medio: la articulación se dobla, pero no se tuerce. El gato se dobla y hace que el doblez dé una vuelta alrededor de su cuerpo, de la barriga por el costado a la espalda y de vuelta a la barriga.",
+        "question": "Elija cuánto se dobla, lo esbeltas que son sus mitades, lo rápido que gira el doblez y desde qué altura cae, y suéltelo: ¿cae de pie? ¿Y qué es lo que gira, si en total nada puede girar?"
+      },
+      "view_scene": "El gato que cae, de lado y de frente, con el momento angular de sus dos mitades",
+      "view_trick": "El giro de una vuelta frente al doblez",
+      "scene": {
+        "side": "de lado",
+        "front": "de frente, a lo largo de su línea",
+        "weightless": "ingravidez",
+        "height": "altura en cm",
+        "front_half": "delante",
+        "back_half": "detrás",
+        "sum": "momento angular total: 0",
+        "turn": "girado {{turn}}°"
+      },
+      "trick": {
+        "axis_b": "doblez en °",
+        "axis_t": "giro de una vuelta en °",
+        "cat": "gato, 2 : 1",
+        "astronaut": "astronauta, 3 : 1",
+        "sphere": "α = 1",
+        "half": "media vuelta",
+        "now": "ahora {{turn}}°",
+        "caption": "Cuánto gira el cuerpo una vuelta del doblez, frente al doblez: para mitades el doble de largas que de gruesas (el gato), el triple (el astronauta) y con α = 1, cuyo giro es el ángulo sólido de su cono. A trazos, media vuelta; el punto, el ajuste actual."
+      },
+      "play": {
+        "title": "Dejarlo caer",
+        "hint": "Suelte al gato, mejor a cámara lenta. El doblez también puede cambiarlo durante la vuelta; cualquier otro cambio devuelve al gato al principio.",
+        "body": "Quién gira",
+        "body_cat": "Gato",
+        "body_astronaut": "Astronauta",
+        "flip": "Doblez para 180°",
+        "bend": "Doblez",
+        "bend_hint": "Cuánto se dobla el gato por el medio; 0° es recto. En el gato, una vuelta con 60° lo gira 157,8°, con 67,3° exactamente media vuelta, con 90° ya 237,8°. La marca: 60°.",
+        "slender": "Esbeltez de las mitades",
+        "slender_hint": "Cuántas veces más larga que gruesa es cada mitad. Una mitad esbelta gira fácilmente sobre su propio eje, y una vuelta gira más el cuerpo: el gato (2 : 1) necesita un doblez de 67,3° para media vuelta, el astronauta (3 : 1) solo 46,0°. Las marcas: 2 y 3.",
+        "round": "Duración de una vuelta",
+        "round_hint": "Cuánto tarda el doblez en dar una vuelta alrededor del cuerpo. No cambia cuánto gira el gato, solo cuánto tarda y cuánto cae mientras tanto: 0,3 s necesitan 44,1 cm, 0,5 s ya 1,23 m. La marca: 0,3 s.",
+        "drop": "Altura de caída",
+        "drop_hint": "De la mano al suelo. Gerathewohl y Stallings dejaron caer sus gatos desde unas 20 pulgadas, 50,8 cm: llegan al suelo tras 0,322 s, y los mayores se giraron sobre sus patas cada vez. La marca: 50,8 cm.",
+        "caption": "A la izquierda, el gato de lado mientras cae, con su altura sobre el suelo en centímetros; delante la cabeza, detrás la cola. A la derecha, de frente, a lo largo de su línea: las patas muestran hacia dónde mira la barriga, el arco cuánto ha girado desde que se le soltó, y las dos flechas el momento angular de la mitad delantera y de la trasera, iguales y opuestos.",
+        "turn_tile": "Giro de una vuelta",
+        "flip_tile": "Doblez para 180°",
+        "space_tile": "Doblez en el espacio",
+        "landed_tile": "Girado al aterrizar",
+        "round_tile": "Girado tras la vuelta",
+        "land_tile": "Aterriza tras",
+        "drop_tile": "Caída durante una vuelta",
+        "rounds_tile": "Vueltas para 180°",
+        "alpha_tile": "α de las mitades",
+        "momentum_tile": "Mayor momento angular de una mitad",
+        "status": {
+          "ready": "Boca arriba, la barriga hacia arriba, a {{height}} cm del suelo y doblado {{bend}}°. Suéltelo.",
+          "ready_float": "En ingravidez, la barriga hacia arriba y doblado {{bend}}°. Haga girar el doblez.",
+          "turning": "El doblez da la vuelta al cuerpo, {{round}}° de 360°: girado {{turn}}°, y el momento angular sigue siendo cero.",
+          "falling": "La vuelta ha terminado, girado {{turn}}°; quedan {{height}} cm hasta el suelo.",
+          "feet": "Aterrizó tras {{time}} s, girado {{turn}}°: de pie.",
+          "short": "Aterrizó tras {{time}} s, girado solo {{turn}}°: no de pie. Más doblez, o una vuelta más rápida.",
+          "over": "Aterrizó tras {{time}} s, girado {{turn}}°, demasiado: no de pie. Menos doblez.",
+          "floated": "La vuelta ha terminado: girado {{turn}}° en total. Inicie otra vuelta y seguirá girando."
+        }
+      },
+      "model": {
+        "intro": "El gato de Kane y Scher (1969), tal como lo calcula Montgomery: dos cilindros iguales unidos donde se encuentran sus ejes. La articulación se dobla un ángulo δ, en una dirección que puede dar la vuelta al cuerpo, pero no se tuerce. El momento angular es cero y lo sigue siendo.",
+        "halves": "Cada mitad es un cilindro macizo con la mitad de la masa y la mitad de la longitud. Gira mucho más fácilmente sobre su propio eje que en sentido transversal; la razón α solo depende de cuántas veces es más larga que gruesa.",
+        "halves_numbers": "El gato de la página: 4 kg y 46 cm de la cabeza a la base de la cola, cada mitad 2 kg, 23 cm de largo y 11,5 cm de grosor. Así α = 6/19 = 0,316, como en los cilindros de Iwai: A = 0,00331 kg·m² y C = 0,0105 kg·m².",
+        "twist": "Sin torsión: cada mitad gira sobre su propio eje tan rápido como la otra, en sentido contrario visto desde su propio extremo, como dos latas que ruedan una sobre otra por sus tapas.",
+        "connection": "Los centros de ambas mitades se quedan en la línea del gato, y solo la articulación gira alrededor de ella; por eso el gato solo puede girar sobre esa línea. Mientras el doblez avanza dρ alrededor del cuerpo, retrocede Γ·dρ en el espacio, y el cuerpo gira el resto, (1 − Γ)·dρ. Recto, Γ = 1 y nada gira; cuanto más se dobla, menor es Γ. Una vuelta entera gira el cuerpo Δ.",
+        "connection_numbers": "Con 60°, Γ = 0,562: mientras el doblez da una vuelta al cuerpo, en el espacio gira 202,2° en un sentido, y el gato gira 157,8° en el otro. Con 10° son 7,2°, con 30° 56,3°, con 90° ya 237,8°.",
+        "flip": "Media vuelta con una sola vuelta exige Γ = ½. Montgomery da el doblez para ello en forma cerrada; la página lo encuentra por bisección.",
+        "flip_numbers": "Para el gato, ψ₀ = 112,7°, el ángulo entre los ejes, es decir, un doblez de 67,3°; con 60° necesita 1,14 vueltas. El astronauta, con mitades tres veces más largas que gruesas (α = 0,154), necesita solo 46,0° y con 60° ya gira 228,7°; con 20° gira 55,9° por vuelta y necesita 3,2 vueltas.",
+        "spheres": "Si las mitades son 0,866 veces tan largas como gruesas, α = 1, y una vuelta gira el cuerpo exactamente el ángulo sólido Ω del cono que cada mitad describe alrededor de la línea: una fase geométrica. Con 60° son 48,2°, y media vuelta requiere 120°.",
+        "momentum": "Cada mitad recorre un cono alrededor de la línea y a la vez gira sobre su propio eje. A lo largo de la línea, estas dos partes se anulan en cada mitad; lo que queda apunta en la dirección del doblez, el de la mitad delantera hacia él, el de la trasera en sentido contrario.",
+        "momentum_numbers": "Para el gato de la página, en una vuelta de 0,3 s, como mucho 0,142 kg·m²/s por mitad, a mitad de la vuelta; juntos, cero en todo momento.",
+        "fall": "Desde el reposo, el gato cae la altura H en el tiempo t_H; durante una vuelta cae H_T. La vuelta empieza al soltarlo; si no ha terminado al aterrizar, el gato aterriza a medio girar.",
+        "fall_numbers": "Desde 50,8 cm aterriza tras 0,322 s. Una vuelta de 0,3 s necesita 44,1 cm y termina a tiempo: girado 157,8°, a 22,2° de media vuelta, de pie (la página admite 30°). Una vuelta de 0,5 s solo ha llegado a 121,3° al aterrizar; entera necesitaría 1,23 m. Desde 1 m quedan 0,452 s."
+      },
+      "symbols": {
+        "A": "momento de inercia de una mitad sobre su propio eje",
+        "C": "momento de inercia de una mitad en sentido transversal, por su centro",
+        "m": "masa de una mitad",
+        "r": "radio de una mitad",
+        "h": "longitud de una mitad",
+        "alpha": "razón de los dos momentos",
+        "lambda": "cuántas veces es una mitad más larga que gruesa",
+        "omega3": "giro de la mitad delantera y de la trasera sobre su propio eje, contado cada uno desde la articulación hacia fuera",
+        "delta": "doblez en el medio, 0° recto",
+        "rho": "cuánto ha avanzado el doblez alrededor del cuerpo",
+        "beta": "dónde está el doblez en el espacio, alrededor de la línea",
+        "chi": "cuánto ha girado el cuerpo",
+        "Gamma": "fracción que el doblez retrocede en el espacio (según Montgomery)",
+        "Delta": "giro del cuerpo tras una vuelta entera",
+        "delta180": "doblez con el que una vuelta da exactamente media vuelta",
+        "Omega": "ángulo sólido del cono que describe una mitad",
+        "L": "momento angular de la mitad delantera y de la trasera, cada uno respecto a su centro",
+        "rhodot": "lo rápido que avanza el doblez alrededor del cuerpo",
+        "n": "dirección del doblez, transversal a la línea",
+        "tH": "tiempo hasta el aterrizaje",
+        "H": "altura de caída",
+        "g": "aceleración de la caída libre, 9,80665 m/s²",
+        "HT": "cuánto cae el gato durante una vuelta",
+        "T": "duración de una vuelta",
+        "u": "qué parte de la vuelta ha pasado, de 0 a 1"
+      },
+      "computed": {
+        "system": "Todo el modelo es una ecuación de primer orden para el giro χ, impulsada por la forma: cuánto está doblado el gato, δ, y cuánto ha avanzado el doblez alrededor del cuerpo, ρ, los fija la página; el giro se deduce de ellos.",
+        "equation": "La página hace que el doblez dé una vuelta en T segundos, de reposo a reposo. La rapidez no cambia cuánto gira el gato: el tiempo se simplifica.",
+        "solved": "Se resuelve con el método de Runge-Kutta en pasos de 1 ms; donde termina la vuelta, el paso se divide. Si cambia el doblez a mitad de la vuelta, cada paso usa el doblez de su instante, y el giro sigue el camino que ha recorrido la forma. El navegador da los mismos pasos.",
+        "left_out": "Se omiten: las patas, la cabeza y la cola. Los gatos de verdad recogen las patas delanteras y estiran las traseras, giran primero la mitad delantera y luego la trasera, y tuercen la columna al hacerlo (Marey 1894; Essén y Nordmark calculan este «patas dentro, patas fuera»). Aquí las mitades son iguales, rígidas y no se pueden torcer. Se omiten también el aire y cómo los músculos hacen girar el doblez."
+      },
+      "sweet": {
+        "trick": "Lo que gira cuando nada puede girar: cada mitad recorre un cono alrededor de la línea, como un aro de hula hoop alrededor de la cadera, y eso solo daría un momento angular sobre la línea. Para que siga siendo cero, cada mitad gira a la vez sobre su propio eje en sentido contrario, y sobre ese eje una mitad esbelta gira con facilidad, y por eso mucho. Las patas giran con ella. Tras una vuelta el gato tiene de nuevo su forma, pero está orientado de otro modo.",
+        "numbers": "Cuanto más esbeltas las mitades, menos doblez necesita la media vuelta: el gato 67,3°, el astronauta 46,0°, las mitades con α = 1 hasta 120°."
+      }
+    },
+    "checks": {
+      "cases": {
+        "cat": {
+          "alpha": {
+            "title": "Los cilindros de Iwai: α = 6/19",
+            "setting": "Las mitades del gato de la página, el doble de largas que de gruesas, como los cilindros de Iwai de radio 1 y longitud 4.",
+            "reads": "Iwai: dos cilindros iguales con simetría axial, I₃ = α·I₁, y elige I₁ = 19/12 y α = 6/19. Wikipedia: un cilindro macizo tiene I_z = ½·m·r² e I_x = (1/12)·m·(3r² + h²).",
+            "why": "Comprueba el α con el que calcula la página frente a los dos momentos a mano: ½ entre 19/12 = 1,5833 da 0,3158."
+          },
+          "flip": {
+            "title": "Una vuelta, media vuelta: 67,29°",
+            "setting": "El gato de la página, doblado tanto que una vuelta lo gira exactamente 180°.",
+            "reads": "Montgomery: a lo largo de los meridianos ψ = constante, el gato gira χ = 2π·α·s/(c² + α·s²); para χ = π, ψ₀ = 2·sin⁻¹((α ± √(1 − α + α²))/(α − 1)).",
+            "why": "Comprueba el doblez que la página encuentra por bisección frente a la fórmula cerrada de Montgomery: ψ₀ = 112,71°, es decir, un doblez de 67,29°."
+          },
+          "round": {
+            "title": "El doblez en el espacio: 202,23°",
+            "setting": "El gato de la página, doblado 60°, una vuelta en 0,3 s.",
+            "reads": "Montgomery: mientras el doblez da una vuelta al cuerpo, el giro es χ = 2π·α·s/(c² + α·s²), con s = sin(ψ/2), c = cos(ψ/2) y ψ el ángulo entre los ejes.",
+            "why": "Comprueba cuánto ha girado el doblez en el espacio en la ejecución de la página, Runge-Kutta en pasos de 1 ms, frente al meridiano de Montgomery a mano: 202,23°; el gato mismo gira los 157,77° que faltan en sentido contrario."
+          },
+          "spheres": {
+            "title": "α = 1: el ángulo sólido, 48,23°",
+            "setting": "Mitades 0,866 veces tan largas como gruesas, es decir α = 1, dobladas 60°.",
+            "reads": "Montgomery: para α = 1, Γ = sin(ψ/2)·dθ, la conexión de Levi-Civita sobre la esfera.",
+            "why": "Comprueba el giro que muestra la ejecución de la página tras una vuelta frente a 360°·(1 − cos 30°) = 48,23°, el ángulo sólido del cono de semiapertura 30°.",
+            "step": "Montgomery cuenta el giro en sentido contrario, como 2π·sin(ψ/2) = 311,77°; es la misma posición, una vuelta entera menos. Con sin(ψ/2) = cos(δ/2) queda 2π·(1 − cos(δ/2)), el ángulo sólido de un cono de semiapertura δ/2."
+          },
+          "zero": {
+            "title": "Las dos mitades juntas: sin momento angular",
+            "setting": "El gato de la página durante su vuelta, en cinco instantes.",
+            "reads": "Montgomery: el momento angular total es constante si el cuerpo cae libremente y el aire no cuenta, y se toma como cero. Guyou (1894): la suma de las áreas sigue siendo nula en todo momento, aunque la suma algebraica de los giros sea positiva.",
+            "why": "Comprueba el movimiento que dibuja la página: calculado a partir de él, mitad por mitad con los momentos del cilindro y las velocidades angulares por diferencias de 1 µs, el momento angular de ambas mitades juntas es cero, con menos de una diezmillonésima del de una mitad."
+          },
+          "drop": {
+            "title": "Desde 20 pulgadas: 0,3219 s",
+            "setting": "El gato de la página, soltado desde 20 pulgadas (50,8 cm).",
+            "reads": "Gerathewohl y Stallings dejaron caer sus gatos boca arriba desde unas 20 pulgadas; los mayores se enderezaron enseguida, sin excepción. Wikipedia: el tiempo de caída a lo largo de una distancia d es √(2d/g).",
+            "why": "Comprueba el tiempo de caída que muestra la página frente a √(2d/g) a mano: 0,3219 s; la vuelta de la página de 0,3 s termina 22 ms antes."
+          }
+        }
+      },
+      "symbols": {
+        "cat_alpha": "razón de los momentos de inercia de una mitad, sobre su propio eje y en sentido transversal",
+        "cat_Iz": "momento de inercia sobre el eje del cilindro",
+        "cat_Ix": "momento de inercia transversal al eje, por el centro",
+        "cat_m": "masa del cilindro",
+        "cat_r": "radio del cilindro",
+        "cat_h": "longitud del cilindro",
+        "cat_delta": "doblez en el medio, 0° recto",
+        "cat_psi0": "ángulo entre los ejes para media vuelta",
+        "cat_chi": "giro tras una vuelta, contado como lo cuenta Montgomery",
+        "cat_psi": "ángulo entre los dos ejes, cada uno desde la articulación hacia fuera",
+        "cat_turn": "giro del gato tras una vuelta",
+        "cat_L": "momento angular de ambas mitades respecto al centro de masas",
+        "cat_R": "orientación de la mitad i, como matriz de rotación",
+        "cat_I": "momentos de inercia de la mitad i en sus propios ejes",
+        "cat_omega": "velocidad angular de la mitad i",
+        "cat_mi": "masa de la mitad i",
+        "cat_ri": "posición del centro de la mitad i",
+        "cat_vi": "velocidad del centro de la mitad i",
+        "cat_t": "tiempo de caída",
+        "cat_d": "altura de caída"
+      }
+    }
+  }
+}

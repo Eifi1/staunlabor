@@ -1,0 +1,136 @@
+{
+  "experiments": {
+    "maxwell": {
+      "at": {
+        "wheel": "Egy nehéz kerék vékony tengelyen ül, a tengely köré két, felülről lelógó szalag van tekerve. A kereket feltekerik, amíg a szalagok fel nem csavarodnak, majd elengedik.",
+        "climbs": "A kerék lassan legördül, lent egy rándulással megfordul, és visszatekeredik felfelé, majdnem addig, ahonnan elengedték. Az alapkerék 3,3 s alatt esik le, és minden alkalommal az előző magasság 94 %-áig emelkedik."
+      },
+      "refused": "A tengely legyen vékonyabb a keréknél.",
+      "view": "A Maxwell-kerék elölről, két szalagján",
+      "play": {
+        "title": "A kerék elengedése",
+        "hint": "A leglassabb lassításban látszik a rándulás lent: a szalagok néhány millimétert nyúlnak, és visszadobják a kereket.",
+        "let_go": "Elengedés",
+        "phases": {
+          "down": "Legördül.",
+          "jerk": "Lent: a szalagok megnyúlnak és visszadobják.",
+          "up": "Visszatekeredik felfelé."
+        },
+        "tension": "A szalagok húzása",
+        "weight_times": "A súly hányszorosa",
+        "speed_now": "A tengely sebessége",
+        "energy": "A mozgás energiája",
+        "translation": "Az esésben és emelkedésben",
+        "rotation": "A forgásban",
+        "spin_unit": "ford./s"
+      },
+      "change": {
+        "title": "A kiállítási tárgy módosítása",
+        "hint": "A vékonyabb tengely vagy a peremén nehezebb kerék lassabban esik – és lágyabbá teszi a rándulást lent.",
+        "shape": "Kerék",
+        "shapes": {
+          "disc": "Tömör tárcsa",
+          "ring": "Küllős kerék (tömeg a peremben)"
+        },
+        "axle": "A tengely sugara",
+        "axle_hint": "Ahová a szalagok fel vannak tekerve.",
+        "wheel": "A kerék sugara",
+        "mass": "A kerék tömege",
+        "drop": "A szalagok hossza",
+        "loss": "A szalagok súrlódása",
+        "loss_hint": "A szalagok a tengely körül hajlanak és súrlódnak: húzásuk ekkora része fékező nyomatékként.",
+        "stiffness": "A szalagok merevsége",
+        "stiffness_hint": "Mekkora erővel húzna a két szalag együtt, ha egy méterrel megnyúlnának. Merevebb: rövidebb, keményebb rándulás."
+      },
+      "model": {
+        "intro": "A szalagok csúszás nélkül tekeredik le a tengelyről: minden centiméter esésnél a kerék a tengely kerületének egy centiméterével fordul tovább. Mivel a tengely vékony, ez kevés esésre sok forgást jelent.",
+        "roll": "A kerék egyenletesen gyorsulva esik, de a nehézségi gyorsulásnak csak kis részével: k megmondja, mennyivel nehezebb a kereket forgásba hozni, mint mozgásba. A zsinórok súrlódása a tengelyen, húzásuk c része, fékezi a forgást, és még kissé lassabbá teszi.",
+        "tension": "Ezért legördüléskor a szalagok majdnem az egész súlyt tartják.",
+        "share": "A mozgási energia ekkora része van a forgásban – az alapkeréknél 98,8 %."
+      },
+      "symbols": {
+        "a": "a kerék gyorsulása legördüléskor",
+        "g": "nehézségi gyorsulás, 9,81 m/s²",
+        "i": "a kerék tehetetlenségi nyomatéka: tárcsánál ½·M·R², gyűrűnél M·R²",
+        "m": "a kerék tömege",
+        "r": "a tengely sugara",
+        "c": "a zsinórok súrlódása: húzásuknak ez a része fékezi a forgást",
+        "t": "a két szalag húzása",
+        "s": "a két szalag együttes merevsége",
+        "v": "a kerék sebessége, amikor a szalagok letekeredtek"
+      },
+      "sweet": {
+        "spin": "Szinte az összes energia a forgásban van – itt {{share}} % –, ezért esik a kerék ilyen lassan: amit a magasság ad, az a forgásba megy, nem az esésbe.",
+        "jerk": "Lent a szalagok nyúlása fogja fel az esést. {{ms}} ms-ig a húzásuk {{peak}} N-ra nő, a súly {{times}}-szorosára. A forgás a rándulás alatt is folytatódik, és a másik oldalról visszatekeri a szalagokat.",
+        "climbs": "A kerék minden alkalommal az előző magasság {{share}} %-áig emelkedik: a szalagok súrlódása a tengelyen le- és feltekeredéskor elvesz belőle valamennyit."
+      },
+      "chart": {
+        "height": "Magasság",
+        "tension": "A szalagok húzása",
+        "time": "Idő"
+      },
+      "figures": {
+        "fall": "Esési idő",
+        "spin": "Fordulatszám lent",
+        "peak": "Legnagyobb húzás",
+        "stretch": "A szalagok nyúlása"
+      },
+      "computed": {
+        "system": "Itt minden zárt alakban megoldható, semmit sem kell lépésenként számolni: az esés és az emelkedés egyenletesen gyorsuló, a rándulásban pedig a kerék fél rugólengést végez a megnyúlt szalagokon. Az oldal minden képkockánál megkérdezi, hol van éppen a kerék.",
+        "z": "mennyire nyúlnak meg a szalagok a rándulásban"
+      }
+    },
+    "checks": {
+      "cases": {
+        "maxwell": {
+          "fall_time": {
+            "title": "A lassú esés",
+            "setting": "Az oldal kereke: tömör tárcsa, 0,5 kg, sugár 6,5 cm, tengely 5 mm, 60 cm hosszú szalagok, a szalagok súrlódása nélkül; az idő, amíg a szalagok letekerednek.",
+            "reads": "A szalagok arra kényszerítik a kereket, hogy forogjon, miközben esik. Mivel a tengely ilyen vékony, szinte az egész helyzeti energia a forgásba megy, és a kerék mintha lassítva esne.",
+            "why": "A vékony tengelyről való legördülést és a tárcsa tehetetlenségi nyomatékát ellenőrzi: 3,2345 s 60 cm-re, 10⁻¹⁴ pontossággal ugyanannyi, mint az oldalon."
+          },
+          "pull": {
+            "title": "A szalagok majdnem az egész súlyt tartják",
+            "setting": "Mint fent, 1 s esés után leolvasva.",
+            "reads": "Mivel a kerék ilyen lassan esik, a szalagok majdnem a teljes súlyával húznak; ami hiányzik, az gyorsítja az esést.",
+            "why": "A szalagok húzását ellenőrzi, amelyet az oldal mutat: 4,846 N."
+          },
+          "back_up": {
+            "title": "Súrlódás nélkül vissza egészen fel",
+            "setting": "Mint fent; a legmagasabb ponton, az első rándulás után leolvasva.",
+            "reads": "Lefelé a helyzeti energia eséssé és forgássá alakul, a rándulás változatlanul visszaadja a sebességet, felfelé pedig minden ismét helyzeti energiává válik.",
+            "why": "Azt ellenőrzi, hogy az esés, a rándulás és az emelkedés összeillik: a kerék pontosan 60 cm-re tér vissza.",
+            "step": "Az első forrás megadja az esés energiáját: MgL = ½Mv² + ½Iω². A rándulás egy rugólengés, amelynek energiája a második szerint változatlan: a kerék ugyanolyan gyorsan hagyja el, ahogy érkezett. Felfelé az első forrás számítása visszafelé érvényes."
+          },
+          "jerk_time": {
+            "title": "A rándulás: fél lengés",
+            "setting": "Mint fent, a két szalag együtt 10 kN/m; a szalagok végétől addig, amíg a kerék újra emelkedni kezd.",
+            "reads": "Lent már nem a legördülés fékezi a kereket, hanem a szalagok, amelyek megnyúlnak: a kerék fél lengést végez rajtuk, mint egy rugón, és visszafordul.",
+            "why": "A rándulást ellenőrzi, azt az időt, amíg a szalagok a legerősebben húznak: 22,2 ms. A szalagok közben a lefelé irányuló gyorsulás maradékát is felfogják, ezért 1,4 · 10⁻³-del tovább tart a fél lengésnél.",
+            "step": "A forrás megadja egy rugón lógó tömeg periódusát. A rándulás ennek a fele, amíg a kerék olyan gyorsan érkezik, hogy kis lefelé irányuló gyorsulása emellett nem számít."
+          },
+          "peak": {
+            "title": "A legnagyobb húzás a rándulásban",
+            "setting": "Mint fent, a két szalag együtt 10 kN/m; a legnagyobb húzás a rándulás alatt.",
+            "reads": "A szalagokba csak az esés energiája, ½Mv² kerül, a forgásé nem: az a ránduláson át tovább folytatódik. A legalsó ponton a szalagok a súllyal és még s·A-val húznak.",
+            "why": "Azt a húzást ellenőrzi, amelyet az oldal a rándulásban mutat: 31,14 N, a 4,90 N-os súly több mint hatszorosa.",
+            "step": "Az első forrás megadja a lenti v sebességet. A rándulásban a kerék a szalagokon annak a helyzetnek a két oldalán leng, amelyben a szalagok a súlyát tartják; a második szerint a legalsó ponton a ½Mv² energia teljes egészében az e helyzeten túli A nyúlásban van: ½sA² = ½Mv²."
+          }
+        }
+      },
+      "symbols": {
+        "r_axle": "a tengely sugara",
+        "R_wheel": "a kerék sugara",
+        "L_band": "a szalagok hossza",
+        "T_pull": "a két szalag együttes húzása",
+        "omega_spin": "a kerék forgási sebessége",
+        "h_top": "a legmagasabb pont a rándulás után, az alsó vég fölött",
+        "dt_jerk": "a rándulás időtartama",
+        "s_band": "a két szalag együttes merevsége",
+        "v_bottom": "a kerék sebessége, amikor a szalagok letekeredtek",
+        "F_band": "a szalagok legnagyobb húzása",
+        "A_stretch": "nyúlás azon a helyzeten túl, amelyben a szalagok a súlyt tartják"
+      }
+    }
+  }
+}

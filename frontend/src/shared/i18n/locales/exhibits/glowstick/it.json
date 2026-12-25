@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "glowstick": {
+      "at": {
+        "stick": "Un bastoncino luminoso è un tubo di plastica con due liquidi. Piegandolo finché scricchiola, si mescolano e comincia una reazione chimica. La sua energia passa a un colorante, che si illumina. Più veloce è la reazione, più forte è la luce.",
+        "play": "Qui due bastoncini uguali vengono attivati nello stesso momento. Uno sta nell’acqua ghiacciata, l’altro nell’acqua calda. Regolate le due temperature e guardate quale bastoncino è più luminoso e quale brilla più a lungo.",
+        "milk": "Ciò che mostra il bastoncino vale per molte reazioni: il freddo non le ferma, ma le frena molto. Anche in frigorifero il latte inacidisce, solo molto più tardi."
+      },
+      "view_sticks": "Due bastoncini luminosi in due bicchieri d’acqua; sotto, temperatura, luminosità e luce emessa finora",
+      "view_time": "La luminosità dei due bastoncini nel tempo, da un minuto a cento ore",
+      "view_tail": "La quota di molecole con almeno tanta energia, in funzione dell’energia, a 0 e a 60 °C",
+      "view_measured": "La luce misurata di bastoncini veri nel tempo e la linea del modello",
+      "time": {
+        "min": "{{n}} min",
+        "h": "{{n}} h",
+        "d": "{{n}} giorni"
+      },
+      "scene": {
+        "time": "{{time}} dopo l’attivazione",
+        "light": "luminosità ora: {{light}} %",
+        "half": "metà luce in {{time}}",
+        "given": "luce emessa: {{given}} %"
+      },
+      "chart": {
+        "axis_time": "tempo dopo l’attivazione",
+        "axis_light": "luminosità (%)",
+        "left": "a sinistra, {{c}} °C",
+        "right": "a destra, {{c}} °C",
+        "caption": "Verso l’alto ogni passo è dieci volte tanto; verso destra i tempi lunghi si avvicinano. 100 % è un bastoncino appena attivato a 22 °C. Tratteggiato: 1 %, sotto il quale un bastoncino qui conta come quasi spento.",
+        "axis_energy": "energia (kJ/mol)",
+        "axis_share": "quota con almeno tanta energia",
+        "needed": "necessaria: {{kj}}",
+        "one_in": "{{c}} °C: 1 su {{n}} miliardi",
+        "axis_minutes": "minuti dopo l’attivazione",
+        "axis_lamberts": "luminosità (foot-lambert)"
+      },
+      "play": {
+        "title": "Due bastoncini, due temperature",
+        "hint": "Cambiate una temperatura e lasciate scorrere il tempo. Nell’immagine cento ore passano in venti secondi, prima piano, poi sempre più in fretta.",
+        "level": "Pari luce",
+        "left_c": "Bastoncino a sinistra T₁",
+        "left_c_hint": "Temperatura dell’acqua e del bastoncino. Nel modello il bastoncino è subito caldo come l’acqua.",
+        "right_c": "Bastoncino a destra T₂",
+        "right_c_hint": "Al massimo 70 °C: oltre, il tubo fonde, avverte l’Università della California a San Diego.",
+        "minutes": "Tempo dopo l’attivazione t",
+        "minutes_hint": "I segni sono a un’ora e a un giorno.",
+        "energy_kj": "Energia necessaria E",
+        "energy_kj_hint": "L’energia che serve alla reazione per partire. I segni: 56,4 kJ/mol per i bastoncini luminosi, 66,7 per il latte che inacidisce, in un esperimento.",
+        "caption": "I due bastoncini contengono lo stesso. 100 % è un bastoncino appena attivato a 22 °C. L’immagine comprime la luminosità: passi uguali sono rapporti uguali. La barra mostra quanta di tutta la sua luce un bastoncino ha già emesso.",
+        "fresh_tile": "Appena attivati",
+        "fresh_note": "volte più luminoso è il più caldo",
+        "level_tile": "Pari luce dopo",
+        "left_tile": "Sinistra quasi spento dopo",
+        "right_tile": "Destra quasi spento dopo",
+        "faint_note": "meno dell’1 % di uno nuovo a 22 °C",
+        "unit": {
+          "min": "min",
+          "h": "h",
+          "d": "giorni"
+        },
+        "status": {
+          "same": "I due bastoncini hanno la stessa temperatura e quindi la stessa luminosità: {{light}} %.",
+          "warm": "Il bastoncino più caldo ora è {{times}} volte più luminoso del più freddo.",
+          "level": "I due bastoncini ora sono luminosi più o meno uguale.",
+          "cool": "Ora è più luminoso il bastoncino più freddo: {{times}} volte il più caldo.",
+          "burnt": "Il bastoncino più caldo è quasi spento. Il più freddo brilla ancora al {{light}} %.",
+          "dark": "I due bastoncini sono quasi spenti: meno dell’1 %."
+        }
+      },
+      "model": {
+        "intro": "Le molecole si urtano di continuo, ma per lo più rimbalzano soltanto. Una reazione riesce solo quando si riunisce abbastanza energia. Questa soglia si chiama energia di attivazione E.",
+        "arrhenius": "È l’equazione di Arrhenius per il ritmo k di una reazione. Il fattore con e è la quota di molecole che hanno almeno l’energia E. Più fa caldo, più è grande.",
+        "rule": "Una nota regola pratica dice: dieci gradi in più e una reazione va da due a tre volte più in fretta. Non è una legge di natura. Da 25 a 35 °C vale solo se E sta fra circa 53 e 84 kJ/mol.",
+        "fading": "In ogni minuto si consuma la stessa quota della riserva c. La luce I è tanto forte quanto è veloce la reazione, quindi cala allo stesso modo.",
+        "half": "È il tempo che serve perché la luce si dimezzi. Se la reazione va due volte più in fretta, ne serve la metà.",
+        "total": "Tutta la luce sommata: un bastoncino veloce parte con un I₀ più grande, ma il suo k è più grande nella stessa misura. Il risultato è lo stesso a ogni temperatura."
+      },
+      "computed": {
+        "ratio": "Così calcola la pagina: confronta ogni bastoncino con lo stesso bastoncino a 22 °C. Il fattore A sparisce. A 22 °C la luce del modello si dimezza ogni 100 minuti.",
+        "energy": "I 56,4 kJ/mol sono di Bassam Shakhashiri, misurati su bastoncini in bagni da −5 a 50 °C; oltre, la pagina prolunga l’equazione senza verifica. Altri, con altri bastoncini e metodi, hanno trovato da 49 a 105 kJ/mol. Conta molto: con 105, il bastoncino a 60 °C sarebbe non 88 ma 4100 volte più luminoso di quello a 0 °C.",
+        "level": "In questo momento i due bastoncini sono ugualmente luminosi. Prima lo è di più il caldo, dopo il freddo.",
+        "measured_caption": "Punti: la luce di 14 bastoncini veri in media, letta da una figura. Linea: metà ogni 100 minuti, tracciata per il punto a 30 minuti.",
+        "measured": "I 100 minuti vengono da bastoncini veri. Nel 1998 Lee Task, di un laboratorio dell’aeronautica statunitense, riferì di 14 bastoncini venduti per 12 ore. Dal 30° al 210° minuto i suoi valori si scostano dalla linea al massimo del 9 %. Non dice quanto fosse calda la stanza; la pagina suppone 22 °C.",
+        "real": "Nei primi minuti il modello non va bene: dopo 3 minuti un bastoncino vero è del 41 % più luminoso di quanto dica la linea, e poi cala molto più in fretta. Anche la temperatura agisce diversamente dal calcolo. Dopo un’ora i bastoncini di Task a 10 °C davano circa un quinto della luce di quelli a 21 °C; nel modello è la metà. E a 27 °C non erano più luminosi che a 21 °C.",
+        "left_out": "Tralasciati: il colorante, che può brillare diversamente secondo la temperatura; il liquido, più denso al freddo; e il tempo che serve a un bastoncino per diventare caldo come l’acqua."
+      },
+      "sweet": {
+        "trick": "Da 0 a 60 °C la temperatura, contata dallo zero assoluto, sale solo del 22 %. Eppure la luce del modello diventa 88 volte più forte. Il motivo: non conta la molecola media, ma solo le poche con moltissima energia. Il caldo le moltiplica.",
+        "numbers": "Nel modello, a 0 °C una molecola su 61 miliardi ha l’energia necessaria, a 60 °C una su 0,7 miliardi. Dove le linee cominciano, a bassa energia, le due temperature sono vicine. Molto a destra si separano.",
+        "caption": "Quota di molecole che hanno almeno tanta energia, nel modello più semplice. Ogni passo segnato verso il basso è diecimila volte meno. I punti stanno all’energia che serve al bastoncino luminoso.",
+        "same": "La luce forte non è gratis. Nel modello il bastoncino caldo è quasi spento dopo poco più di un’ora, quello freddo solo dopo quasi due giorni. Sommando tutto, danno la stessa quantità di luce.",
+        "milk": "Per questo il latte dura di più in frigorifero: al freddo va più piano ciò che lo fa inacidire. Eric Xu e Laisheng Sun hanno calcolato da un esperimento che a 25 °C il latte dopo 53 ore è allo stesso punto che a 4 °C dopo 17 giorni. Ma dietro ci sono batteri che si moltiplicano, e il freddo spesso li frena ancora di più. In uno studio del 2018 il latte è durato 30 giorni a 5 °C, ma solo 24 ore a 19 °C. È 30 volte tanto; con i 66,7 kJ/mol del primo esperimento sarebbe 4 volte.",
+        "safe": "Il freddo frena, non ferma. E se un alimento sia ancora sicuro, questa pagina non lo dice. L’Ufficio federale svizzero della sicurezza alimentare e di veterinaria consiglia di conservare al fresco i cibi deperibili e gli avanzi."
+      },
+      "symbols": {
+        "k": "ritmo della reazione: la quota della riserva consumata al minuto",
+        "A": "quanto spesso le molecole si urtano nel modo giusto; dipende poco dalla temperatura",
+        "E": "energia di attivazione; 56 400 J/mol per il bastoncino luminoso",
+        "R": "costante dei gas, 8,314",
+        "T": "temperatura sopra lo zero assoluto: °C più 273,15",
+        "c": "ciò che resta della riserva",
+        "t": "tempo dopo l’attivazione",
+        "I": "luminosità ora e all’inizio",
+        "half": "tempo in cui la luce si dimezza",
+        "k22": "ritmo alla temperatura T e a 22 °C",
+        "T22": "temperatura del bastoncino e quella di 22 °C, 295,15 K",
+        "level": "tempo fino alla pari luce",
+        "k12": "ritmo nel bastoncino più freddo e nel più caldo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "glowstick": {
+          "share": {
+            "title": "1,21 molecole su un miliardo",
+            "setting": "A sinistra 20 °C, a destra 30 °C, energia necessaria 50 kJ/mol; si confronta la quota di molecole con abbastanza energia a 20 °C.",
+            "reads": "Jim Clark lo calcola su chemguide: a 293 K e 50 kJ/mol la quota è 1,21 · 10⁻⁹.",
+            "why": "Verifica il fattore su cui poggia tutto. La pagina dà 1,23, il 2 % in più, perché Clark arrotonda R e la temperatura. È ammesso il 3 %."
+          },
+          "double": {
+            "title": "Dieci gradi in più: quasi due volte più in fretta",
+            "setting": "A sinistra 20 °C, a destra 30 °C, energia necessaria 50 kJ/mol; si confronta quante volte più in fretta va la reazione a destra.",
+            "reads": "Nell’esempio di Clark la quota sale da 1,21 a 2,38 · 10⁻⁹. Dice che è il valore della regola pratica, e la limita: solo con circa 50 kJ/mol e vicino alla temperatura ambiente.",
+            "why": "Verifica quanto cresce il ritmo con la temperatura. La pagina dà 1,97. È ammesso l’1 %."
+          },
+          "cooler": {
+            "title": "Dieci gradi in meno: il doppio del tempo",
+            "setting": "A sinistra 14 °C, a destra 24 °C, 56,4 kJ/mol; si confronta quante volte più tempo impiega la luce a sinistra per dimezzarsi.",
+            "reads": "Un rivenditore di bastoncini Cyalume scrive: lo stesso bastoncino a 14 °C è luminoso la metà che a 24 °C, ma brilla il doppio del tempo.",
+            "why": "Verifica la durata con la regola pratica per bastoncini veri. La pagina dà 2,21, l’11 % in più. È ammesso il 12 %, perché la regola è arrotondata."
+          },
+          "warmer": {
+            "title": "Dieci gradi in più: il doppio della luce",
+            "setting": "A sinistra 24 °C, a destra 34 °C, 56,4 kJ/mol; si confronta quante volte è più luminoso il bastoncino nuovo a destra.",
+            "reads": "Lo stesso rivenditore: a 34 °C il bastoncino è due volte più luminoso che a 24 °C, ma brilla la metà del tempo.",
+            "why": "Verifica la luminosità con la stessa regola. La pagina dà 2,10, il 5 % in più. È ammesso il 12 %."
+          },
+          "milk": {
+            "title": "Latte: 17 giorni a 4 °C, 53 ore a 25 °C",
+            "setting": "A sinistra 4 °C, a destra 25 °C, 66,7 kJ/mol; si confronta quante volte più tempo serve a sinistra.",
+            "reads": "Xu e Sun hanno lasciato inacidire latte a quattro temperature, un campione ciascuna, e hanno trovato 66,7 kJ/mol. Secondo il loro calcolo 53 ore a 25 °C costano 404 ore a 4 °C.",
+            "why": "Verifica che l’equazione non valga solo per i bastoncini luminosi. La pagina dà 7,68 invece di 7,62. È ammesso il 2 %. Confronta due calcoli con la stessa energia misurata; non è una nuova misura."
+          },
+          "school": {
+            "title": "Una classe misura 58,6 kJ/mol",
+            "setting": "A sinistra 35 °C, a destra 65 °C, 56,4 kJ/mol; si confronta l’energia che risulta dalle due luminosità.",
+            "reads": "Smith e Kraft hanno lasciato raffreddare bastoncini da circa 65 a 35 °C. I loro gruppi hanno trovato da 53,0 a 74,0 kJ/mol, 58,6 in media.",
+            "why": "Verifica il valore del bastoncino luminoso con una seconda misura. La pagina restituisce i suoi 56,4, il 4 % in meno. È ammesso il 5 %."
+          }
+        }
+      },
+      "symbols": {
+        "glowstick_E": "energia di attivazione",
+        "glowstick_R": "costante dei gas, 8,31",
+        "glowstick_T": "temperatura, 293 K",
+        "glowstick_k": "ritmo della reazione",
+        "glowstick_half": "tempo in cui la luce si dimezza",
+        "glowstick_I": "luminosità di un bastoncino nuovo",
+        "glowstick_t": "tempo finché il latte è allo stesso punto",
+        "glowstick_I12": "luminosità del bastoncino più freddo e del più caldo",
+        "glowstick_T12": "le due temperature"
+      }
+    }
+  }
+}

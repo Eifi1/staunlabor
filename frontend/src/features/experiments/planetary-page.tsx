@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/planetary";
 import { ExhibitFrame } from "./exhibit-frame";
 import { PlanetaryComputed, PlanetaryModel, PlanetaryTrick } from "./planetary-sections";
 import { GearView, WaysChart } from "./planetary-views";
@@ -88,6 +89,7 @@ export function PlanetaryPage() {
   return (
     <ExhibitFrame
       exhibit="planetary"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.planetary.at.parts")}</p>

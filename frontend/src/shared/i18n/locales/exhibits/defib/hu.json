@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "defib": {
+      "at": {
+        "box": "Sok pályaudvaron és sportcsarnokban lóg egy kis doboz, rajta szív és villám: egy defibrillátor. Arra a vészhelyzetre való, amikor a szív már nem pumpál, csak remeg. Izomrostjai ilyenkor összevissza rándulnak, mindegyik a maga módján.",
+        "page": "Itt egy darab szövetet lát felülről. Piros, ami éppen ingerült állapotban van, kék, ami még pihen. Eleinte a hullámok kergetik egymást. Adjon egy ütést, és nézze meg, mi jön utána.",
+        "model": "A szövet számított modell, nem szív. Egy gondolatot mutat meg, és semmit sem mond arról, mennyi áram kell egy embernek."
+      },
+      "view_tissue": "Egy darab szövet felülről, piros, ahol ingerült, kék, ahol pihen",
+      "view_share": "Az ingerült sejtek aránya az utolsó 60 időegységben",
+      "view_pulse": "A mellkason átfolyó áram az ütés alatt",
+      "view_trick": "Az ingerült sejtek aránya egy 60 és egy 80 százalékos ütés után",
+      "scene": {
+        "rest": "kész",
+        "hot": "ingerült",
+        "tired": "pihen",
+        "caption": "Az ingerület a kész szomszédokra ugrik át, a kékekre nem. Az ütemadó a bal szélen van."
+      },
+      "chart": {
+        "share": "Ingerült sejtek, százalékban",
+        "ago": "{{t}} időegységgel ezelőtt",
+        "now": "most",
+        "share_caption": "A szaggatott vonal az Ön ütése. A káoszban valahol mindig van ingerület. Ütemben vannak szünetek, amikor semmi sem ingerült.",
+        "current": "Áram a mellkason át, amperben",
+        "ms": "ezredmásodperc",
+        "pulse_caption": "A dobozból jövő ütés. 6 ezredmásodperc után a készülék megfordítja az irányt, 12 után kikapcsol."
+      },
+      "play": {
+        "title": "Állítsa meg a káoszt",
+        "hint": "Adjon egy 80%-os ütést, aztán egy 30%-osat. Az újrakezdés gombja visszahozza a káoszt. Próbálja ki az ütemadó kikapcsolását is. Egy időegység itt ötöd másodpercig tart.",
+        "strike": "Ütés",
+        "pacemaker": "Ütemadó a bal szélen",
+        "pacemaker_on": "működik",
+        "pacemaker_off": "áll",
+        "strength": "Az ütés ereje a szövetben",
+        "strength_hint": "Ennyire emeli az ütés az egyes sejteket a teljes ingerület felé. Az alsó csúszkák a dobozhoz tartoznak: ez a modell nem tudja, hány joule mekkora erőt ad a szövetben.",
+        "energy": "Energia a kondenzátorban",
+        "energy_hint": "A kondenzátor elektromos töltést tárol. A mai készülékek gyártónként más energiával dolgoznak. Az itteni 150 J a Philips egyik írásából való.",
+        "capacitance": "A kondenzátor nagysága",
+        "capacitance_hint": "A kisebb kondenzátornak ugyanannyi energiához nagyobb feszültség kell.",
+        "resistance": "A mellkas ellenállása",
+        "resistance_hint": "Emberenként más: a Philips szerint többnyire 25–180 Ω. A csúszka végén álló 1000 Ω egy tankönyvé.",
+        "share": "Most ingerült",
+        "reach": "Eleinte tovább nő eddig a hátralévő pihenésig",
+        "rest": "Egy kipihent sejt küszöbe",
+        "voltage": "Feszültség az elején",
+        "peak": "Áram az elején",
+        "tau": "Idő a feszültség 37%-áig",
+        "given": "Ebből a mellkasban",
+        "left_v": "Feszültség kikapcsoláskor",
+        "status": {
+          "whirl": "Káosz: a hullámok kergetik egymást. Az ütemadó nem jut szóhoz.",
+          "jolt": "{{s}}%-os ütés: minden sejt ugyanabban a pillanatban emelkedett meg. Maradt valahol hullám?",
+          "left": "A {{s}}%-os ütés után még futnak hullámok. A szövet azóta egyszer sem volt egészen csendes.",
+          "silent": "Csend: egyetlen sejt sem ingerült. A következő hullám az ütemadótól jön.",
+          "flat": "Csend, és az is marad: ütemadó nélkül nem indul új hullám. Egy újabb ütés sem változtat ezen.",
+          "beat": "Ütemben: a bal szélről egyik hullám a másik után fut át a szöveten.",
+          "last": "Az ütemadó áll. Ez a hullám még végigfut.",
+          "whirl_off": "Káosz: a hullámok kergetik egymást. Az ütemadó áll."
+        }
+      },
+      "model": {
+        "intro": "A modell minden sejtje két számot ismer: mennyire ingerült, és mennyi van még hátra a pihenéséből. Ennél több nem kell ahhoz, hogy hullámok fussanak, megtörjenek és felcsavarodjanak. A modell Bär és Eiswirth munkája (1993), mindenféle ingerelhető közegre készült. Ideje és hossza nem másodperc és nem centiméter.",
+        "voltage": "Ha u a zárójelben álló küszöb fölött van, felugrik 1-re, különben visszasüllyed 0-ra. Az utolsó tag adja tovább az ingerületet a szomszédoknak.",
+        "recovery": "Az ingerült sejt pihenést halmoz fel, a nyugvó ledolgozza. A felhalmozás csak a teljes ingerület harmadánál kezdődik. Ezért törnek meg a hullámok újra meg újra.",
+        "jolt": "Az ütés minden sejtet ugyanabban a pillanatban emel meg. A teljesen kipihent sejt már 8,3%-nál gyújt. 80%-nál az első pillanatban ott is tovább nő az ingerület, ahol a pihenésből legfeljebb 60% van hátra, 50%-nál csak 35%-ig. Utána a küszöb elmozdul, hiszen a pihenés tovább változik.",
+        "pacemaker": "Az ütemadó 20 időegységenként ingerel egy sávot a bal szélen. A káoszban ez fel sem tűnik. Csendben minden alkalommal egyetlen hullám lesz belőle. A szívben a szinuszcsomó adja az ütemet.",
+        "box": "Honnan jön az ütés? Egy kondenzátorból, amelyet a készülék előre feltölt. A mellkasra ragasztott két elektróda zárja az áramkört.",
+        "charge": "100 µF-ban 150 J 1732 voltot jelent. 80 Ω-on át ez az elején 21,7 amper. A Philips a készülékére 21,0-t ad meg.",
+        "discharge": "A feszültség csökken, miközben az áram folyik. 12 ezredmásodperc után a készülék kikapcsol. 80 Ω-nál ekkor az energia 95%-a a mellkasban van, 150-ből 142,5 J, és 386 volt marad. 160 Ω-nál 78% lenne. A valódi készülékek megmérik az ellenállást, és ahhoz igazítják az ütést.",
+        "gap": "A két rész között hiányzik a híd. Hogy egy 150 J-os ütés mekkora erővel ér egy-egy szívsejtet, az elektródák helyétől, a testtől és a szív felépítésétől függ. Ezt az oldal nem számolja ki."
+      },
+      "computed": {
+        "grid": "A szövet 64-szer 48, azaz 3072 sejtből áll. Minden lépésben minden sejt megnézi négy szomszédját, és egy kicsit tovább számolja a két számát.",
+        "step": "Euler szabálya: régi érték plusz időlépés szorozva a változással. Negyven ilyen lépés egy időegység.",
+        "start": "Az elején egyetlen hullám van, középen elvágva. Szabad vége felcsavarodik, és 40 időegység után sok darabra tört. Innen indul az oldal, a sejtek 34%-a ingerült. Ilyen kis felületen a káosz ütés nélkül is elhallgathat egyszer: itt 817 időegység után.",
+        "left_out": "Nincs a modellben: a szív alakja, rostjai és üregei, a vér. Itt az ütés minden sejtet egyformán ér. A szívben az elektródák közelében erősebb, és egyes sejteket megemel, másokat lesüllyeszt. Hogy egy ütés miért nem elég néha, azt ma is kutatják."
+      },
+      "sweet": {
+        "answer": "A defibrillátor nem indítja be a szívet. Megállítja, egy pillanatra. Ha az ütés minden sejtet egyszerre ér el, egyetlen hullám sem talál többé kész szomszédot, és a káosz elhallgat. Ebben a csendben a szív saját ütemadója újra verhet.",
+        "rest": "A maradék számít. Ha a 60%-os ütés az oldal kezdeti káoszát éri, 4 időegységgel később már csak a sejtek 1,2%-a ingerült. De ebből a maradékból új hullámok indulnak, és 15 időegység után a szövet ötöde megint ingerült. 80%-nál nem marad semmi. Egy másik pillanatban 60% is elég lehet.",
+        "flat": "Ezért is csak a káosz ellen segít az ütés. Ha a szív egészen áll, ez a filmek egyenes vonala, a defibrillátor nem tudja újraindítani. Kapcsolja ki az ütemadót, és a modellen is látja: az ütés egyszer ingerli az összes sejtet, aztán megint csend van.",
+        "real": "Emberben ez nem ilyen tiszta. Az ütés nem ér minden sejtet egyformán, a káosz visszatérhet, és az oka ezzel nem szűnt meg.",
+        "help": "Szívmegálláskor az érvényes, amit a Svájci Szívalapítvány ír: segítséget kérni, azonnal hívni a 144-et (külföldön a helyi segélyhívót) és vonalban maradni, defibrillátort hozatni, elkezdeni a mellkaskompressziót, bekapcsolni a defibrillátort, és követni az utasításait. A teljes útmutató németül:",
+        "help_link": "Verhalten im Notfall",
+        "nerve": "Hogyan fut egyetlen ingerület, és miért pihen utána:",
+        "heart": "Mi érkezik az erekbe, amikor a szív újra pumpál:",
+        "zebra": "Egy másik minta olyan sejtekből, amelyek csak szomszédaikat ismerik:"
+      },
+      "trick": {
+        "jolt": "{{s}}%-os ütés",
+        "left": "ütés",
+        "right": "{{t}} időegységgel később",
+        "caption": "Mindkét ütés ugyanazt a káoszt éri. Először egyformának látszik, aztán a kis maradék dönt."
+      },
+      "symbols": {
+        "u": "egy sejt ingerülete, 0 nyugalomban, 1 teljes",
+        "v": "ami egy sejt pihenéséből hátravan, 0 teljesen kipihent",
+        "t": "idő",
+        "eps": "milyen lassú a pihenés a gyújtáshoz képest, 0,08",
+        "ab": "a küszöböt adják meg, 0,84 és 0,07",
+        "lap": "mennyivel ingerültebbek átlagosan a szomszédok",
+        "f": "hová tart a pihenés az ingerülettől függően",
+        "s": "az ütés ereje: a teljes ingerületig vezető út hányada",
+        "E": "energia a kondenzátorban",
+        "C": "a kondenzátor kapacitása, a nagysága",
+        "V0": "feszültség az elején",
+        "I0": "áram az elején",
+        "R": "a mellkas ellenállása",
+        "V": "a kondenzátor feszültsége t idő után",
+        "E1": "energia, amelyet a mellkas az ütésben kap",
+        "T": "az ütés hossza, 12 ezredmásodperc",
+        "tau": "idő, amíg a feszültség 37%-ra esik",
+        "uk": "a k-adik sejt ingerülete, vesszővel egy lépéssel később",
+        "dt": "időlépés, 0,025 időegység",
+        "g": "a sejt saját változása, az első egyenlet első része",
+        "uN": "a négy szomszéd ingerülete",
+        "h": "két sejt távolsága, fél hosszegység"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "defib_v": "ami egy sejt pihenéséből hátravan, 0 teljesen kipihent",
+        "defib_t": "idő",
+        "defib_eps": "milyen lassú a pihenés a gyújtáshoz képest, 0,08",
+        "defib_ab": "a küszöböt adják meg, 0,84 és 0,07",
+        "defib_s": "az ütés ereje: a teljes ingerületig vezető út hányada",
+        "defib_E": "energia a kondenzátorban",
+        "defib_C": "a kondenzátor kapacitása, a nagysága",
+        "defib_V0": "feszültség az elején",
+        "defib_I0": "áram az elején",
+        "defib_R": "a mellkas ellenállása",
+        "defib_V": "a kondenzátor feszültsége t idő után",
+        "defib_E1": "energia, amelyet a mellkas az ütésben kap",
+        "defib_T": "az ütés hossza, 12 ezredmásodperc",
+        "defib_lambda": "milyen gyorsan tűnik el egy kis zavar, időegységenként"
+      },
+      "cases": {
+        "defib": {
+          "stored": {
+            "title": "400 J 8 µF-ban: 10 000 volt",
+            "setting": "Egy tankönyv doboza: 400 J, 8 µF, 1000 Ω.",
+            "reads": "A kondenzátor energiája, a feszültségre megoldva.",
+            "why": "A kezdeti feszültséget ellenőrzi. A forrás fordítva számol, a feszültségből a kapacitásra."
+          },
+          "falls": {
+            "title": "8 ms után még 3680 volt",
+            "setting": "Ugyanaz a doboz: 400 J, 8 µF, 1000 Ω.",
+            "reads": "Ellenállás szorozva kapacitással: ennyi idő után a feszültség 36,8%-ra esett.",
+            "why": "Azt ellenőrzi, milyen gyorsan cseng le az ütés. Az oldal 3679 voltot számol, a forrás útközben kerekít."
+          },
+          "current": {
+            "title": "150 J 100 µF-ból: 21 amper",
+            "setting": "A kezdeti doboz: 150 J, 100 µF, 80 Ω.",
+            "reads": "Feszültség osztva az ellenállással, az első pillanatban.",
+            "why": "Az áramot egy valódi készüléken ellenőrzi. Az oldal 21,65 ampert kap, mert magában a készülékben semmi sem vész el."
+          },
+          "delivered": {
+            "title": "12 ms után az energia 95%-a átadva",
+            "setting": "A kezdeti doboz: 150 J, 100 µF, 80 Ω.",
+            "reads": "A maradék energia kétszer olyan gyorsan csökken, mint a feszültség.",
+            "why": "Azt ellenőrzi, mi marad a dobozban kikapcsoláskor.",
+            "step": "Az energia a feszültség négyzetével megy, E = ½CV². Ha V úgy csökken, mint e^(−t/8 ms), akkor E úgy, mint e^(−2t/8 ms). 12 ms után e^(−3) marad, ez 5%."
+          },
+          "rest": {
+            "title": "A nyugvó szövet elnyeli a kis zavarokat",
+            "setting": "A kezdeti szövet, amelyet a 80%-os ütés elcsendesített, ütemadó nélkül, 20 időegységgel később.",
+            "reads": "Ilyen gyorsan süllyed vissza egy kis ingerület, ha minden sejt egyformán emelkedett meg.",
+            "why": "A szövet egy lépését ellenőrzi Sugimura és Kori számításával. E nyugalom nélkül nem lenne csend az ütés után."
+          },
+          "reach": {
+            "title": "80%-nál az is emelkedik, akinek 60% pihenése van hátra",
+            "setting": "Egy 80%-os ütés.",
+            "reads": "Egy sejt küszöbe, arra megoldva, mennyi pihenése lehet még hátra.",
+            "why": "Azt ellenőrzi, mely sejtekben nő tovább magától az ingerület közvetlenül az ütés után. A többiben azonnal süllyed.",
+            "step": "Barkley a (v + b)/a értéket nevezi küszöbnek. Az ütés az u = 0 sejtet u = s-re emeli. Ingerülete tovább nő, ha s a küszöb fölött van. 0,8 = (v + 0,07)/0,84-ből v = 0,602."
+          }
+        }
+      }
+    }
+  }
+}

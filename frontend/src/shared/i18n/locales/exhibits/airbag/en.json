@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "airbag": {
+      "at": {
+        "crash": "A car drives into a rigid wall, as in a crash test. A test dummy sits in it. You see the impact slowed down thirty times: the front folds up, the cabin behind it stays whole.",
+        "hold": "You decide how much of the front crumples, how loosely the belt lies and what holds the dummy: a belt, a belt with an airbag, or nothing at all.",
+        "g": "How hard something is slowed is given in g. 1 g means: the speed changes as fast as in free fall. At 16 g the belt presses with 16 times the body's weight."
+      },
+      "view_scene": "A car with a test dummy hits a wall",
+      "view_speed": "The speed of the car and of the dummy over time",
+      "view_g": "The deceleration of the car and of the dummy over time",
+      "view_trick": "The dummy's deceleration over the crumple length, with a belt, with an airbag and with neither",
+      "play": {
+        "title": "Into the wall, slowed down thirty times",
+        "hint": "Let the car hit the wall and change the crumple length, the belt and the speed. Every change sends it back to the start.",
+        "caption": "Car, distances and dummy are drawn to one scale; the rear is left out. The two bars at the foot show how far the car and the dummy have come since the car touched the wall.",
+        "car": "Car",
+        "person": "Dummy",
+        "clock": "{{ms}} ms",
+        "kmh": "Speed",
+        "kmh_hint": "How fast the car hits the wall.",
+        "crumple": "Crumple length",
+        "crumple_hint": "By how much the front gets shorter. In a test at 57 km/h a car of 2025 became about 45 cm shorter.",
+        "slack": "Loose belt",
+        "slack_hint": "How far the dummy slides forward before the belt holds. Without a belt the slider does not count.",
+        "hold": "What holds the dummy",
+        "holds": {
+          "belt": "belt",
+          "bag": "belt and airbag",
+          "none": "nothing",
+          "belt_note": "The belt gives by 15 cm and slows evenly as it does.",
+          "bag_note": "The airbag helps to catch the dummy, so the belt may give more. Together they use 25 cm of the cabin.",
+          "none_note": "The dummy flies 30.5 cm to the steering wheel and is stopped there within 6 cm."
+        },
+        "status": {
+          "start": "The car hits the wall and slows down. The dummy is slowed only once something holds it.",
+          "held": "The dummy is at rest. It was slowed at {{g}} g, as hard as in a stop from full speed within {{way}} cm.",
+          "none": "The dummy hit the steering wheel at {{u}} km/h and was slowed at {{g}} g, as hard as in a stop from full speed within {{way}} cm."
+        },
+        "person_tile": "Deceleration of the dummy",
+        "car_tile": "Deceleration of the cabin",
+        "way_tile": "Equally hard stop within",
+        "caught_tile": "Speed against the car when something holds",
+        "stop_tile": "The dummy is at rest after",
+        "fall_tile": "Equally fast after a fall from"
+      },
+      "chart": {
+        "time": "time in ms",
+        "speed": "speed in km/h",
+        "g": "deceleration in g",
+        "crumple": "crumple length in cm",
+        "speed_caption": "The more gently the line falls, the gentler the stop. Where the dummy is faster than the car, it moves forward in the cabin.",
+        "g_caption": "The same motion as deceleration: a low, long bar takes away as much speed as a high, short one."
+      },
+      "sweet": {
+        "trick": "The dummy has two distances one after the other to stop in: the car's crumple length and the distance the belt gives it in the cabin. At the start of this page they are 45 + 15 = 60 cm together. The longer the distance, the gentler the stop. But the crumple zone is of full use only to those who are tied to the car.",
+        "caption": "How hard the dummy is slowed, depending on how far the car crumples. The dot shows your setting.",
+        "slack": "A loose belt gives distance away. With only 5 cm of slack the dummy flies on for 30 cm unbraked, because as long as the belt does not hold, the car brakes without it. Of the distance, 35 cm are left instead of 60, and 16 g become 28.",
+        "none": "Without a belt the dummy flies on for almost as long as the car brakes. It reaches the steering wheel after 53 ms; the car is at rest after 65. The crumple length is then almost wasted: it is 131 g with 45 cm, and it would be 161 g with 5 cm.",
+        "bag": "So the airbag has to be ready in about 50 ms. It is lit some 15 ms after the impact and is full after 50 ms. It adds to the belt and does not replace it: by an estimate of the US road safety agency NHTSA, the risk of dying in a frontal crash falls by 61% with belt and airbag, by 50% with the belt alone and by 34% with the airbag alone."
+      },
+      "model": {
+        "intro": "First the car. It has to lose all its speed, over the distance by which its front gets shorter.",
+        "car": "The deceleration is the square of the speed divided by twice the distance. Twice the crumple length halves it.",
+        "car_numbers": "From 50 km/h and over 45 cm that is 21.9 g. With a front that gives by only 5 cm it would be 197 g. The impact is like a fall from a height of 9.8 m.",
+        "momentum": "The same can be said with time. Force times time is the momentum that has to go. Whoever makes the time longer needs less force. The car is at rest after 65 ms, the dummy in its belt after 86 ms, with an airbag after 101 ms.",
+        "impulse": "The mean force times the duration equals mass times speed.",
+        "slack_intro": "Now the dummy. Until the belt holds or the steering wheel comes, nothing slows it. Meanwhile the car falls behind it.",
+        "slack": "For this long it flies free, and this is then its speed against the car. That holds as long as the free distance is shorter than the crumple length. Otherwise the car is already at rest and the dummy hits at full speed.",
+        "slack_numbers": "Without a belt it is 30.5 cm to the steering wheel. The dummy hits it at 41 km/h, because the car has already been slowed a good deal by then.",
+        "person": "Over the ground the dummy covers the distance s + d + p until it is at rest. It flies 2√(ds) of that unbraked. On the rest it has to lose all its speed.",
+        "person_numbers": "In a tight belt that is 60 cm and 16.4 g, with an airbag 70 cm and 14.1 g. With 10 cm of slack both use the same 25 cm of the cabin, and it is 35.7 g.",
+        "early": "If the distance p is so short that the dummy is as slow as the car before the car is at rest, it rides on with it. Then this formula holds. That is the case without a belt: d is five times as long as p, and the dummy is slowed six times as hard as the car."
+      },
+      "computed": {
+        "system": "All of these are closed formulas; nothing is approximated step by step. For every moment the page works out how far the car and the dummy have come. Here is the dummy's distance while it is being slowed.",
+        "way": "First free flight up to the time t₁, then even braking until it is at rest.",
+        "test": "The model is too gentle. In a test of the NHTSA in 2025 a Nissan Murano hit a wall at 56.66 km/h. Its front became 44.7 cm shorter; at the doors the testers afterwards measured a difference of 3 mm at most. The chest of the driver dummy, with belt and airbag, was slowed at 46.5 g at most. The model gives 18.1 g. It brakes equally hard from beginning to end, and no real impact runs that evenly.",
+        "assumed": "The distance to the steering wheel, 30.5 cm, was measured on that test dummy. The 15 cm a belt gives and the 6 cm at the steering wheel follow a worked example by Georgia State University. The 25 cm with an airbag are an assumption.",
+        "left_out": "Left out are: the car's rebound, the pretensioner that tightens the belt in the first milliseconds, the head, which moves on its own, and that the airbag spreads the pressure over a large area. What a person can withstand, this page does not say."
+      },
+      "symbols": {
+        "a": "deceleration of the car",
+        "v": "speed at the impact",
+        "s": "crumple length",
+        "F": "mean force on the dummy",
+        "T": "time until it is at rest",
+        "m": "mass of the dummy",
+        "t1": "time until something holds the dummy",
+        "u": "speed of the dummy against the car at that moment",
+        "d": "free distance in the cabin",
+        "ap": "deceleration of the dummy",
+        "p": "distance in the cabin over which the dummy is slowed",
+        "x": "distance of the dummy since the touch",
+        "t": "time since the touch"
+      }
+    },
+    "checks": {
+      "cases": {
+        "airbag": {
+          "foot": {
+            "title": "Stopping within a foot: 30 g",
+            "setting": "48.3 km/h (30 miles per hour), crumple length 30.5 cm (one foot), a tight belt.",
+            "reads": "In a worked example by Georgia State University a car stops from 30 miles per hour within one foot; the deceleration is about 30 g.",
+            "why": "Checks the car's deceleration. The page gives 30.09 g; the source rounds."
+          },
+          "stretch": {
+            "title": "Half a foot of belt more: 20 g",
+            "setting": "The same car; the belt gives by 15 cm.",
+            "reads": "If the belt stretches by half a foot, the driver's deceleration falls to 20 g.",
+            "why": "Checks that crumple length and belt distance add up. The page gives 20.16 g: half a foot is 15.24 cm, the page takes 15."
+          },
+          "unbelted": {
+            "title": "Without a belt: five times as much",
+            "setting": "The same car, nothing holds the dummy.",
+            "reads": "Without a belt the stopping distance is about one fifth of that with a belt that does not stretch, and the mean force about five times as great. Five times 30 g is 150 g.",
+            "why": "Checks the impact on the steering wheel when the car is already at rest. The page gives 150.3 g."
+          },
+          "fall": {
+            "title": "50 km/h: like a fall from 10 m",
+            "setting": "50 km/h.",
+            "reads": "In a fall from a height of 10 m one reaches a speed of roughly 50 km/h.",
+            "why": "Checks the height of the fall. The page gives 9.84 m; the source says “roughly”."
+          },
+          "slack": {
+            "title": "5 cm of slack: 35 cm are left",
+            "setting": "50 km/h, 45 cm crumple length, the belt loose by 5 cm.",
+            "reads": "The dummy's whole distance over the ground, less the part it flies unbraked.",
+            "why": "Checks what the loose belt costs. By hand: 45 + 5 + 15 − 2 · √(45 · 5) = 65 − 30 = 35 cm.",
+            "step": "No source writes the formula this way. As long as nothing holds, the car falls behind by ½at². After 2√(ds)/v that is the free distance d. In this time the dummy flies 2√(ds). For the braking the rest of s + d + p remains."
+          },
+          "early": {
+            "title": "Without a belt at 45 cm of crumpling: 131 g",
+            "setting": "50 km/h, 45 cm crumple length, nothing holds the dummy.",
+            "reads": "On hitting the steering wheel the dummy loses its speed against the car, and the car goes on braking.",
+            "why": "Checks the case in which the dummy is down to the car's speed before the car is at rest. By hand: against the car 41.16 km/h, over 6.1 cm 109.3 g; plus the car's 21.9 g.",
+            "step": "No source writes the formula this way. Seen from the car the dummy stops from u over the distance p, which takes u²/(2p). The car itself is slowed at a. Together that is a · (1 + d/p)."
+          }
+        }
+      },
+      "symbols": {
+        "airbag_a": "deceleration of the car",
+        "airbag_v": "speed at the impact",
+        "airbag_s": "crumple length",
+        "airbag_p": "distance the belt or the steering wheel gives",
+        "airbag_ap": "deceleration of the dummy",
+        "airbag_h": "height of the fall",
+        "airbag_g": "acceleration of free fall",
+        "airbag_w": "distance over which the dummy is slowed",
+        "airbag_d": "free distance in the cabin",
+        "airbag_u": "speed of the dummy against the car"
+      }
+    }
+  }
+}

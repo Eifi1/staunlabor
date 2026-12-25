@@ -10,6 +10,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
 import { CloakComputed, CloakModel, CloakTrick } from "./cloak-sections";
 import { RaysView, TankView } from "./cloak-views";
+import { CHECKS } from "./checks/cloak";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
@@ -97,6 +98,7 @@ export function CloakPage() {
   return (
     <ExhibitFrame
       exhibit="cloak"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.cloak.at.tank")}</p>

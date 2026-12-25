@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "polymer": {
+      "at": {
+        "hands": "In un becher nuotano 1200 molecole, rosse e blu. Ognuna ha una mano a ogni estremità, e una mano rossa prende solo una blu. Nel nylon 6,6 è così: le une portano due gruppi acidi, le altre due gruppi amminici.",
+        "rod": "Sopra pende una bacchetta di vetro. Wallace Carothers descrive il gesto nel suo brevetto del nylon: si tocca la massa fusa con una bacchetta e la si allontana. Se segue un filo, le catene sono abbastanza lunghe.",
+        "play": "Scelga quante mani sono occupate, se mancano rosse e se alcune molecole hanno tre mani. Il becher è calcolato: in uno vero le molecole sono in numero inimmaginabile."
+      },
+      "view_scene": "Un becher pieno di molecole rosse e blu che si concatenano, sopra una bacchetta di vetro",
+      "view_lengths": "Quale parte delle piccole molecole sta in catene di quale lunghezza",
+      "view_trick": "La lunghezza media delle catene secondo la parte di mani rosse occupate, dal 90 al 100 %",
+      "scene": {
+        "short": "nessun filo",
+        "thread": "un filo",
+        "net": "una rete",
+        "longest": "la più grande: {{n}}"
+      },
+      "chart": {
+        "axis": "anelli nella molecola",
+        "counted": "contato",
+        "flory": "secondo Flory",
+        "caption": "In molecole di quale lunghezza stanno le piccole. Barre: contate nel becher. Punti: il calcolo di Flory, solo per molecole con due mani."
+      },
+      "trick": {
+        "axis": "mani rosse occupate",
+        "length": "anelli in media",
+        "even": "tante quante",
+        "one": "ne manca 1 su 100",
+        "five": "ne mancano 5 su 100",
+        "mark": "soglia per un filo: 88",
+        "caption": "La lunghezza media nell’ultimo dieci per cento. Più a sinistra tutto resta sotto i dieci anelli."
+      },
+      "play": {
+        "title": "Mano nella mano",
+        "hint": "Faccia scorrere il film o sposti il primo cursore. Osservi gli ultimi punti percentuali.",
+        "again": "Mescola di nuovo",
+        "even": "Esattamente tante",
+        "few": "Ne manca una su 100",
+        "three": "Con tre mani",
+        "mix": "Miscela",
+        "progress": "Mani rosse occupate",
+        "progress_hint": "Fino al 90 % succede poco. La soglia per un filo è al 98,9 %, se la miscela è giusta.",
+        "balance": "Mani rosse ogni 100 blu",
+        "balance_hint": "Se mancano rosse, alla fine restano libere mani blu e le catene non crescono più.",
+        "branched": "Mani rosse su molecole a tre mani",
+        "branched_hint": "Una molecola con tre mani ramifica la catena.",
+        "caption": "Ogni tratto è una molecola, quelle con tre mani sono stelle di tre tratti. La struttura più grande è disegnata marcata, i punti sono mani libere. Ciò che pende dalla bacchetta segue dalla lunghezza media calcolata.",
+        "left_tile": "Molecole rimaste",
+        "left_note": "su {{start}}",
+        "mean_tile": "Anelli in media",
+        "largest_tile": "Anelli nella più grande",
+        "mass_tile": "Massa molecolare, se fosse nylon 6,6",
+        "mass_note": "soglia: 10 000",
+        "most_tile": "Al massimo in media",
+        "most_note": "nessun limite",
+        "net_tile": "Rete dal",
+        "net_note": "mai",
+        "alone_tile": "Ancora sole",
+        "status": {
+          "none": "Nessuna molecola ne tiene ancora un’altra.",
+          "short": "Di {{start}} molecole ne restano {{left}}, lunghe in media {{mean}} anelli: troppo corte per un filo secondo la soglia di Carothers.",
+          "stuck": "Mancano mani rosse: anche se sono tutte occupate, le strutture avranno in media al massimo {{most}} anelli, troppo pochi per un filo secondo la soglia di Carothers. Ora sono {{mean}}.",
+          "thread": "Di {{start}} molecole ne restano {{left}}, lunghe in media {{mean}} anelli: abbastanza lunghe per un filo secondo la soglia di Carothers.",
+          "net": "Dal {{gel}} % cresce una rete, e la massa non scorre più. La struttura più grande tiene insieme il {{share}} % delle piccole molecole.",
+          "one": "Tutte le {{start}} molecole stanno in un’unica catena: abbastanza lunga per un filo secondo la soglia di Carothers."
+        }
+      },
+      "model": {
+        "intro": "Una lunga molecola fatta di molte piccole si chiama polimero. Nel nylon cresce anello per anello: un gruppo acido e un gruppo amminico si legano e si libera una molecola d’acqua. La nuova molecola ha di nuovo due estremità libere, e ogni pezzo può legarsi a ogni altro, anche i lunghi con i lunghi.",
+        "count": "Ogni legame fa di due molecole una sola. Per la lunghezza media non serve altro. È l’equazione di Wallace Carothers, per tante mani rosse quante blu.",
+        "count_numbers": "Al 50 % sono 2 anelli, al 90 % 10, al 99 % 100, al 99,5 % 200.",
+        "spread": "Non tutte le catene sono lunghe uguali. Paul Flory suppose che ogni mano sia occupata con la stessa probabilità, per quanto lunga sia già la sua catena. Una catena ha allora n anelli se n − 1 mani di seguito sono occupate e la successiva è libera.",
+        "spread_numbers": "Per questo le molecole singole restano sempre le più frequenti. Al 90 % una molecola su dieci nel becher è ancora sola. Ma in esse sta solo un centesimo delle piccole molecole.",
+        "excess": "Se mancano mani rosse, le catene finiscono con mani blu a entrambe le estremità. Allora non si va più avanti.",
+        "excess_numbers": "Se ne manca una su 100, la media è al massimo di 199 anelli; se ne mancano cinque, di 39. In pratica aiuta scaldare: in due esempi Carothers mise il 5 % in più di un tipo e ottenne comunque un polimero filabile. Una parte dell’eccesso può evaporare, finché alla fine la miscela è quasi esatta.",
+        "net_intro": "Una molecola con tre mani ramifica la catena. Da ogni ramificazione partono due nuove vie. Se in media più di una porta a un’altra ramificazione, la molecola non finisce più.",
+        "net": "Da questa parte in poi nel modello c’è una rete senza fine. All’inizio è minuscola e cresce in fretta. Lo calcolarono Paul Flory e Walter Stockmayer.",
+        "net_numbers": "Se tutte le molecole rosse hanno tre mani, il punto è al 70,7 %. Lì la lunghezza media è solo 6,6, perché restano tante piccole molecole. All’80 % la rete tiene già l’81 % del becher. Se solo una mano rossa su dieci sta su una molecola a tre mani, comincia al 95,3 %. La bachelite è una rete così.",
+        "net_measured": "Un rapporto del 1971 per la NASA lo verificò in laboratorio. Dove comincia la rete, la massa diventa così viscosa che non scorre più; da questo la si riconosce. Nelle miscele semplici con il tipo a due mani in eccesso, la rete comparve dove dice l’equazione di Flory. Con un’altra molecola a tre mani arrivò più tardi. Gli autori suppongono che lì le parti si ostacolassero."
+      },
+      "computed": {
+        "draw": "Il becher viene contato. Tutte le mani rosse sono messe in un ordine a caso, tutte le blu in un altro; poi la prima rossa prende la prima blu, e così via. «Mescola di nuovo» estrae un nuovo ordine. Qui le catene a due mani non si chiudono ad anello, come suppose Flory: una mano rossa che lo farebbe prende la blu successiva.",
+        "share": "Quanto tiene la rete segue da una domanda a ogni mano rossa: la via che passa da lei finisce da qualche parte? La risposta sta ai due lati di un’equazione, da cui la si ricava.",
+        "share_numbers": "Una piccola molecola non è nella rete se tutte le vie che ne escono finiscono.",
+        "mark": "La soglia per un filo è un numero preso da un brevetto, non un limite misurato. In realtà la massa diventa a poco a poco più tenace e più facile da filare.",
+        "film": "Il film non è un orologio. Le mani rosse libere vi diventano dieci volte meno ogni quattro secondi. Con un catalizzatore la lunghezza media cresce in modo uniforme nel tempo: passare da 10 a 100 anelli richiede allora dieci volte il tempo da 1 a 10.",
+        "left_out": "Sono tralasciati gli anelli chiusi, che le catene vere formano anch’esse, e l’acqua, che scioglie di nuovo i legami se non la si toglie. È tralasciato anche come le catene si aggrovigliano; è questo che tiene insieme un filo vero."
+      },
+      "sweet": {
+        "count": "Ogni stretta di mano fa di due molecole una sola. Con 90 mani rosse su 100 occupate, di dieci molecole ne resta una: le catene hanno in media dieci anelli. Con 99 su 100 ne hanno cento, con 99,5 duecento. Quasi tutta la lunghezza nasce alla fine.",
+        "thread": "Da quando è un filo? In un brevetto del 1937 Carothers rivendicò sostanze con una massa molecolare da 10 000 in su. Riportato al nylon 6,6 sono 88 anelli, e deve essere occupato il 98,9 % delle mani. Non è un limite netto.",
+        "wax": "Quanto siano vicini la cera e il filo lo mostra un estere dello stesso brevetto. Con una massa molecolare di circa 3000 era una cera fragile, secondo l’equazione di Carothers già finita al 97,6 %. Sette giorni di calore e alto vuoto portarono via ciò che era ancora volatile, come l’acqua. Dopo si lasciava tirare in fibre robuste.",
+        "factory": "Il nylon 6,6 in commercio aveva nel 1966 una massa molecolare da 15 000 a 18 000. Sono in media da 133 a 159 anelli, cioè dal 99,2 al 99,4 % delle mani occupate."
+      },
+      "symbols": {
+        "X": "lunghezza media delle catene, in anelli",
+        "p": "parte di mani rosse occupate",
+        "N0": "molecole all’inizio",
+        "N": "molecole ora",
+        "n": "lunghezza di una catena, in anelli",
+        "Pn": "parte delle catene con n anelli fra tutte le catene",
+        "r": "mani rosse per ogni blu, al massimo 1",
+        "rho": "parte delle mani rosse che sta su molecole a tre mani",
+        "pc": "parte di mani rosse occupate a cui comincia la rete",
+        "a": "probabilità che la via per una mano rossa finisca da qualche parte",
+        "q": "probabilità che la via per una mano rossa porti alla molecola rossa successiva"
+      }
+    },
+    "checks": {
+      "cases": {
+        "polymer": {
+          "hundred": {
+            "title": "99 % occupate: 100 anelli",
+            "setting": "Tante mani rosse quante blu, 99 % occupate.",
+            "reads": "Wikipedia: una lunghezza media di 100 richiede p = 99 %.",
+            "why": "Verifica che il becher contato segua l’equazione di Carothers: di 1200 molecole, 1188 legami ne lasciano 12."
+          },
+          "excess": {
+            "title": "Ne manca una su 100: 199 al massimo",
+            "setting": "99 mani rosse ogni 100 blu, 99,9 % occupate.",
+            "reads": "Wikipedia: con un eccesso dell’1 %, r = 0,99, la lunghezza media è al massimo 199.",
+            "why": "Verifica il limite posto da una miscela inesatta. Si confronta la casella «Al massimo in media»."
+          },
+          "alone": {
+            "title": "Al 90 % una su dieci è ancora sola",
+            "setting": "Tante mani rosse quante blu, 90 % occupate.",
+            "reads": "Wikipedia: la parte delle catene con x anelli è (1 − p)·p^(x−1). Per x = 1 e p = 0,9 fa 0,1.",
+            "why": "Verifica l’inizio della distribuzione di Flory. Si confronta il calcolo della pagina; in questa estrazione sono sole 10 su 120."
+          },
+          "ten_thousand": {
+            "title": "Massa molecolare 10 000: 98,9 % occupate",
+            "setting": "Tante mani rosse quante blu, 98,9 % occupate.",
+            "reads": "Una coppia nel nylon 6,6, C₁₂H₂₂N₂O₂, pesa 226,32 g/mol, un anello quindi 113,16. La soglia di Carothers di 10 000 sono 88,4 anelli.",
+            "why": "Verifica dove la pagina fa cominciare il filo. La soglia viene dal brevetto di Carothers, la conversione al nylon 6,6 è nostra.",
+            "step": "Da X = 1/(1 − p) segue p = 1 − 1/X, con X = 10 000/113,16."
+          },
+          "net": {
+            "title": "Tutte le rosse con tre mani: rete dal 70,7 %",
+            "setting": "Tante mani dell’uno quante dell’altro tipo, tutte le molecole rosse con tre mani, 70 % occupate: appena prima.",
+            "reads": "Wikipedia: il punto è a 1/√(r·(1 + ρ·(f − 2))). Con r = 1, ρ = 1 e f = 3 mani fa 1/√2.",
+            "why": "Verifica dove comincia la rete."
+          },
+          "edge": {
+            "title": "Misurato: dove la rete non arriva",
+            "setting": "Metà delle mani rosse su molecole a tre mani, due rosse ogni tre blu, 99,9 % occupate.",
+            "reads": "Rapporto per la NASA, 1971: la rete cominciava dove ci sono 1 + P mani in eccesso per ognuna delle altre. P è la parte su molecole a tre mani. Con P = 0,5 sono tre blu ogni due rosse, e solo l’ultimissima mano rossa porta la rete.",
+            "why": "Verifica l’inizio della rete su misure invece che sulla formula. Per uno dei tipi studiati la ramificazione misurata era fino allo 0,6 % lontana dalla teoria. La pagina calcola solo fino al 99,9 %, perciò il becher è appena prima."
+          }
+        }
+      },
+      "symbols": {
+        "polymer_X": "lunghezza media delle catene, in anelli",
+        "polymer_p": "parte di mani rosse occupate",
+        "polymer_r": "mani rosse per ogni blu",
+        "polymer_P1": "parte delle molecole singole",
+        "polymer_M": "massa molecolare, soglia per un filo",
+        "polymer_m": "massa di un anello",
+        "polymer_pc": "parte di mani rosse occupate a cui comincia la rete",
+        "polymer_rho": "parte delle mani rosse su molecole a tre mani"
+      }
+    }
+  }
+}

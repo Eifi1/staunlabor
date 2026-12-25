@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "hermann": {
+      "at": {
+        "grid": "Una gran rejilla de cuadrados negros con líneas blancas entre ellos. Deje que la mirada la recorra: en los cruces aparecen manchas grises, salvo en el cruce que usted está mirando.",
+        "discs": "En un segundo panel las líneas son grises y sobre cada cruce hay un disco blanco. Con cada salto de la mirada, en los discos destellan puntos negros que vuelven a desaparecer.",
+        "wavy": "Si las líneas son un poco onduladas, las manchas y el centelleo no aparecen, aunque en cada cruce siguen juntándose cuatro brazos blancos."
+      },
+      "view_grid": "La rejilla: cuadrados negros con líneas blancas entre ellos",
+      "view_filtered": "La rejilla, filtrada como por células con centro y periferia",
+      "play": {
+        "title": "La rejilla",
+        "hint": "Deje que la mirada recorra la primera imagen. La segunda muestra la misma rejilla tal como la transmiten células que cuentan la luz en un centro y restan la de la periferia, con el campo que tienen a la distancia elegida del punto de fijación.",
+        "caption_grid": "La rejilla, de 12° de ancho; las medidas en grados, como las ve el ojo",
+        "caption_filtered": "Filtrada: clara donde la imagen es más clara que su entorno, oscura donde es más oscura, gris donde es igual",
+        "square": "Lado de los cuadrados",
+        "square_hint": "Qué ancho parece al ojo un cuadrado negro, en grados de ángulo visual.",
+        "line": "Ancho de las líneas",
+        "line_hint": "Qué ancha parece al ojo una línea, en grados de ángulo visual; como mucho tan ancha como un cuadrado.",
+        "eccentricity": "Distancia al punto de fijación",
+        "eccentricity_hint": "A qué distancia del lugar que usted mira están las células cuya imagen se muestra y se calcula. Su campo crece hacia fuera: según Spillmann su centro mide 4,5′ en el punto de fijación y 1,7° a 15° de él.",
+        "discs": "Discos sobre los cruces",
+        "discs_hint": "Discos blancos sobre líneas grises, 1,6 veces más anchos que una línea: la rejilla centelleante.",
+        "wavy": "Líneas onduladas",
+        "wavy_hint": "Cada línea oscila como un seno de cruce a cruce, un 8 % del periodo hacia el lado; los cruces se quedan donde están.",
+        "wavy_note": "Con líneas onduladas ya no se ven manchas (Geier y colaboradores, 2008). El filtro las conserva: aquí falla el modelo.",
+        "discs_note": "Los puntos negros en los discos solo destellan cuando la mirada salta (Schrauf y colaboradores, 1997). Un filtro en reposo no conoce saltos ni destellos."
+      },
+      "status": {
+        "darker": "En el modelo el cruce es {{darkening}} más oscuro que la línea: una mancha gris.",
+        "brighter": "En el modelo el cruce es {{darkening}} más claro que la línea: ninguna mancha gris.",
+        "discs": "En el modelo el disco es {{darkening}} más claro que la línea gris: ningún punto oscuro.",
+        "even": "En el modelo el cruce y la línea son casi igual de claros: ninguna mancha."
+      },
+      "figures": {
+        "centre": "Centro del campo",
+        "line": "Filtro en la línea",
+        "crossing": "Filtro en el cruce",
+        "disc": "Filtro en el disco",
+        "darkening": "Cruce más oscuro en"
+      },
+      "chart": {
+        "hint": "Lo que da el filtro a lo largo de una línea a través de tres cruces, para su rejilla y su distancia al punto de fijación; con líneas onduladas el corte sigue la línea.",
+        "place": "Lugar a lo largo de la línea",
+        "response": "Filtro",
+        "crossing": "Cruce"
+      },
+      "model": {
+        "intro": "Hermann describió las manchas grises en 1870. La explicación habitual se remonta a Baumgartner: una célula ganglionar de la retina cuenta la luz en un pequeño centro y le resta la luz de la periferia que lo rodea. En un cruce el blanco cae en cuatro brazos de la periferia, en una línea solo en dos: la célula se inhibe más y el cruce parece más oscuro.",
+        "dog": "El campo como diferencia de dos campanas de Gauss del mismo peso, la periferia cuatro veces más ancha que el centro: una superficie uniforme da cero.",
+        "field": "El campo crece con la distancia al punto de fijación. Spillmann halló centros de 4–5′ en el punto de fijación, 1,7° a 15° y 3,4° a 60°; el modelo toma 4,5′ y líneas rectas entre ellos. La periferia es cuatro veces más ancha que el centro, como el campo entero de Spillmann, 18′, frente a su centro de 4,5′.",
+        "size": "Hasta 15° el centro crece de manera uniforme. Su ancho es el círculo en el que la diferencia de las campanas cambia de signo: dentro cuenta en positivo, fuera en negativo.",
+        "lines": "La parte de una campana en torno a x que cae sobre las líneas de una dirección: para cada línea la diferencia de dos funciones de error.",
+        "closed": "El negro son los lugares que quedan junto a las líneas tanto a lo ancho como a lo alto. Una campana de Gauss es el producto de una campana a lo ancho y otra a lo alto, así que su parte sobre el negro es el producto de sus partes junto a las líneas. La imagen filtrada es la parte de la periferia sobre el negro menos la del centro, exacta en cada lugar.",
+        "lone": "Un cruce aislado, las líneas siguientes fuera de alcance: en la línea cuenta cuánto de cada campana cae a lo ancho sobre el blanco; en el cruce cada campana queda junto al blanco a lo ancho y a lo alto. El cruce es más oscuro mientras b_c + b_s sea mayor que 1: el centro casi entero sobre blanco, la periferia en buena parte.",
+        "numbers": "En la página (cuadrados de 1,5°, líneas de 0,3°, a 2° del punto de fijación) el centro mide 17,5′. El filtro da 0,518 en la línea y 0,283 en el cruce: es 0,236 más oscuro. En el punto de fijación, con un centro de 4,5′, quedan 0,015; lo más fuerte es a 1,5° de él, 0,245. Un cruce aislado es más oscuro cuando la línea es 1,2 veces más ancha que el centro: la regla de Spillmann de que la línea debe corresponder al tamaño del centro. A partir de 4,25°, donde el centro mide 0,54°, 1,8 anchos de línea, el modelo hace los cruces más claros que las líneas.",
+        "fails": "Dónde falla: con líneas onduladas el filtro da 0,237 en vez de 0,236; conserva sus manchas, y las personas no ven ninguna (Geier y colaboradores, 2008). Con discos blancos sobre líneas grises lee el disco con 0,524 y la línea con 0,127: el disco es claro, y del destello de puntos negros, que solo llega con saltos de la mirada (Schrauf y colaboradores, 1997), no sabe nada. El modelo explica una parte: las manchas, el punto de fijación libre, el ancho de línea con el que son más fuertes. Por qué hacen falta líneas rectas, no lo explica."
+      },
+      "symbols": {
+        "K": "peso con el que una célula cuenta la luz a la distancia r",
+        "r": "distancia al centro del campo",
+        "sigma_c": "ancho de la campana interior, el centro",
+        "sigma_s": "ancho de la campana exterior, la periferia",
+        "D_c": "diámetro del centro",
+        "E": "distancia al punto de fijación, hasta 15°",
+        "k": "periferia sobre centro: 18′ sobre 4,5′",
+        "b": "parte de una campana de ancho σ en torno a x que cae sobre las líneas de una dirección",
+        "x": "lugar a lo ancho de las líneas, desde un cruce",
+        "i": "número de la línea",
+        "p": "periodo: cuadrado y línea",
+        "w": "ancho de una línea",
+        "sigma": "ancho de una campana, σ_c o σ_s",
+        "F": "imagen filtrada: positiva más clara que el entorno, negativa más oscura",
+        "xy": "lugar en la rejilla, a lo ancho y a lo alto, desde un cruce",
+        "b_cs": "partes del centro y de la periferia sobre las líneas",
+        "F_LX": "filtro en la línea, a medio camino entre dos cruces, y en el cruce",
+        "x_erf": "lugar en el que se calcula la función de error",
+        "n": "número del término de la serie",
+        "c": "parte de una celda del ráster dentro de un borde",
+        "d": "cuánto queda el centro de la celda fuera del borde, negativo dentro",
+        "h_n": "extensión de la celda a través del borde",
+        "ell": "parte de la celda sobre las líneas, verticales u horizontales",
+        "c_lines": "partes de la celda sobre la línea vertical y sobre la horizontal",
+        "c_d": "parte de la celda sobre el disco",
+        "L": "claridad de la celda sin discos: 0 negro, 1 blanco",
+        "L_disc": "claridad de la celda con discos: las líneas grises, una cuarta parte del blanco"
+      },
+      "sweet": {
+        "arms": "Cuatro brazos en lugar de dos: en un cruce el blanco ocupa cuatro brazos de la periferia, en una línea dos; en el centro apenas cae más. La célula se inhibe más y el cruce parece más oscuro.",
+        "gaze": "¿Y por qué no donde usted mira? En el punto de fijación los campos son diminutos, su centro mide 4,5′. Un campo así en medio de un cruce ve casi solo blanco, y el cruce apenas es más oscuro que la línea. Solo más afuera, donde el centro es más o menos tan ancho como una línea, la mancha se hace clara.",
+        "limits": "Si el centro se vuelve mucho más ancho que las líneas, en el modelo esto se invierte: en el cruce el centro abarca dos líneas en vez de una, y el cruce se vuelve más claro que la línea. Las fuentes leídas aquí no dicen nada de ello; el modelo tiene un solo tamaño de campo en cada lugar.",
+        "chart_hint": "Cuánto más oscuro que la línea es el cruce en el modelo, para cada distancia al punto de fijación y para su rejilla.",
+        "eccentricity_axis": "Distancia al punto de fijación",
+        "darkening": "Cruce más oscuro en",
+        "now": "Usted"
+      },
+      "computed": {
+        "system": "Ningún paso de tiempo ni ecuación diferencial: para líneas rectas la imagen filtrada es una fórmula cerrada de funciones de error. La página calcula la función de error por sí misma, con una serie de términos positivos, igual en el navegador que en el modelo de Python; a partir de x = 6 vale 1 salvo 2·10⁻¹⁷.",
+        "series": "La función de error como serie de términos positivos: nada se cancela, y cada término sale del anterior con una multiplicación y una división.",
+        "raster": "Los discos y las líneas onduladas ya no son franjas; para ellos no hay tal fórmula. La página coloca un periodo de la rejilla en un ráster de 128 por 128 celdas y lo filtra con exactitud, celda por celda, con las campanas enrolladas alrededor del periodo, ya que la rejilla se repite. En líneas rectas el ráster coincide con la fórmula hasta una milésima.",
+        "cell": "Cada celda toma su claridad de la distancia de su centro a cada borde: la mitad en el borde, entera dentro, nada fuera. Donde se cruzan una línea vertical y una horizontal, cada lugar cuenta una vez; con discos las líneas son grises, una cuarta parte del blanco.",
+        "left_out": "Omitido, y dicho: la rectitud de las líneas, que según Geier y colaboradores es lo que importa; los saltos de la mirada, sin los que nada centellea; las células de la corteza que responden a líneas y bordes; que centro, periferia y su peso varían de célula a célula y que en cada lugar trabajan a la vez muchos tamaños de campo. Las cifras son las de un filtro, no una claridad medida."
+      }
+    },
+    "checks": {
+      "cases": {
+        "hermann": {
+          "gaze": {
+            "title": "Donde usted mira: ninguna mancha",
+            "setting": "Cuadrados de 1,5°, líneas de 1° de ancho; leído en el punto de fijación, con un centro de 4,5′.",
+            "reads": "La diferencia de dos campanas de Gauss suma cero y no responde a una superficie uniforme. Las manchas grises desaparecen al mirar directamente un cruce; según Spillmann, los campos pequeños del punto de fijación explican por qué la ilusión suele faltar allí.",
+            "why": "Comprueba que centro y periferia tienen el mismo peso: si uno pesara demasiado, un lugar totalmente blanco dejaría un resto, y cada línea tendría una base falsa.",
+            "step": "En el punto de fijación la periferia mide 0,062°; el negro queda a 0,5° del centro del cruce, 8,1 anchos de la periferia. Hasta donde alcanza el filtro todo es blanco: cero en la línea y en el cruce, salvo redondeos de 10⁻¹⁵."
+          },
+          "line": {
+            "title": "En una línea: 0,519",
+            "setting": "Cuadrados de 4°, líneas de 0,3°, a 2° del punto de fijación: las líneas siguientes quedan fuera del alcance del filtro.",
+            "reads": "La probabilidad de que una magnitud con distribución normal esté entre L_a y L_b es ½(erf((L_b − μ)/(√2σ)) − erf((L_a − μ)/(√2σ))); se filtra con la diferencia de dos campanas de Gauss; los campos de Spillmann: centros de 4–5′ en el punto de fijación y de 1,7° a 15°, el campo entero 18′.",
+            "why": "Comprueba la propia imagen filtrada, con la función de error de la biblioteca estándar en lugar de la serie de la página y con los campos calculados a mano a partir de las cifras de Spillmann: un factor √2 erróneo, las campanas intercambiadas o un tamaño de campo erróneo moverían el valor.",
+            "step": "A 2° del punto de fijación el centro mide 4,5′ + (1,7° − 4,5′)·2/15 = 17,5′, σ_c = 0,06°, σ_s = 0,24°. A lo largo de la línea cada campana cae entera sobre blanco, a lo ancho su parte erf(w/(2√2σ)): erf 1,7689 − erf 0,4422 = 0,9876 − 0,4683 = 0,519."
+          },
+          "crossing": {
+            "title": "En el cruce: 0,237 más oscuro",
+            "setting": "Cuadrados de 4°, líneas de 0,3°, a 2° del punto de fijación; leído en la línea y en el cruce.",
+            "reads": "En el centro de un campo los receptores excitan la célula ganglionar cuando hay más luz, en la periferia la inhiben; un cruce está rodeado de más claridad que el centro de una línea y parece más oscuro por la mayor inhibición. Geier y colaboradores: es la hipótesis de Baumgartner, la explicación aceptada en general.",
+            "why": "Comprueba cómo cuenta el modelo los cuatro brazos: si contara dos veces el centro del cruce u olvidara la periferia, el oscurecimiento no cuadraría.",
+            "step": "La parte de una campana sobre el negro es (1 − b)² en el cruce y 1 − b en la línea; se filtra la parte de la periferia sobre el negro menos la del centro. Línea menos cruce: (b_c − b_s)(b_c + b_s − 1) = 0,519 · 0,456 = 0,237."
+          },
+          "fovea": {
+            "title": "En el punto de fijación, lo más oscuro con líneas de 5,4′",
+            "setting": "Cuadrados de 4°, leído en el punto de fijación; se busca el ancho de línea con el que el cruce es más oscuro.",
+            "reads": "Spillmann: para que la ilusión sea fuerte, el ancho de las líneas debe corresponder al tamaño medio de los centros; así se hallaron centros de 4–5′ en el punto de fijación, el campo entero 18′, y 1,7° a 15°.",
+            "why": "Comprueba la forma del filtro frente a la regla con la que Spillmann midió los campos: si la periferia fuera mucho más ancha o estrecha, o el ancho del centro se tomara de otro modo, la mejor línea quedaría lejos de 4,5′.",
+            "step": "Buscado con la sección áurea entre 0,05° y 0,3°: lo más oscuro con 5,42′, 1,2 veces el centro de 4,5′. Se admite una cuarta parte: «corresponder» y «4–5′» no son cifras exactas."
+          },
+          "wavy": {
+            "title": "Líneas onduladas: el filtro conserva sus manchas",
+            "setting": "La rejilla de la página con líneas onduladas; comparada con líneas rectas.",
+            "reads": "Geier y colaboradores hicieron desaparecer la ilusión por completo con simples distorsiones de las líneas, mientras se mantienen todas las condiciones de la hipótesis de Baumgartner: los estímulos para los campos son equivalentes por pares; si la hipótesis fuera cierta, la rejilla ondulada también mostraría manchas, pero no las muestra.",
+            "why": "Comprueba dónde falla el modelo, y que falla con honradez: un filtro que perdiera sus manchas en la rejilla ondulada contradiría a Geier y colaboradores y habría calculado algo que no está en él.",
+            "step": "Oscurecimiento con líneas onduladas, en el ráster: 0,237; con rectas, de la fórmula: 0,236; la razón 1,006. Se admite una décima, por el ráster frente a la fórmula y la inclinación de las líneas en los cruces."
+          }
+        }
+      },
+      "symbols": {
+        "hermann_F": "imagen filtrada",
+        "hermann_K": "diferencia de las dos campanas de Gauss",
+        "hermann_L": "claridad, igual en todas partes: blanco",
+        "hermann_FL": "filtro en la línea, a medio camino entre dos cruces",
+        "hermann_FX": "filtro en el cruce",
+        "hermann_w": "ancho de la línea: 0,3°",
+        "hermann_sigma": "anchos del centro y de la periferia a 2° del punto de fijación: 0,06° y 0,24°",
+        "hermann_b": "partes del centro y de la periferia sobre la línea: erf(w/(2√2σ))",
+        "hermann_wstar": "ancho de línea con el que el cruce en el punto de fijación es más oscuro",
+        "hermann_Dc": "diámetro del centro en el punto de fijación según Spillmann: 4–5′",
+        "hermann_ratio": "oscurecimiento con líneas onduladas sobre el de líneas rectas"
+      }
+    }
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "muscle": {
+      "at": {
+        "muscle": "A muscle pulls on a string and so lifts a weight. A light one flies up, a heavy one creeps, and one that is too heavy stays where it is.",
+        "puzzle": "Power is force times speed. With no weight at all the muscle needs no force, and the heaviest weight has no speed. Both times the power is zero. Where in between is it greatest?",
+        "you": "Here a frog's muscle does the lifting, one that the physiologist A. V. Hill described in 1938. Choose a weight and lift it. The wheel with its two rims works like the gears on a bicycle."
+      },
+      "view_scene": "On the left a muscle pulls a string down over a wheel, on the right the weight rises on a second string",
+      "view_curves": "Above, the muscle's speed falls with the pull; below, the power climbs to a top and falls back to zero",
+      "view_gears": "The power over the weight for five gears: five equal hills side by side",
+      "scene": {
+        "time": "Time",
+        "pull": "Pull on the muscle",
+        "shortens": "Muscle's speed",
+        "weight": "Weight",
+        "rises": "rises at",
+        "power": "Power"
+      },
+      "chart": {
+        "axis_speed": "speed of the muscle in cm/s",
+        "axis_power": "power in mW",
+        "axis_pull": "pull on the muscle in g",
+        "axis_share": "share of the greatest power in %",
+        "axis_weight": "weight in g",
+        "curves_caption": "Dots: the weight you have set. Circles: Hill's measurements, shown at his curvature. Shaded: at least nine tenths of the greatest power."
+      },
+      "play": {
+        "title": "Lifting",
+        "lift": "Lift",
+        "hint": "Press “Lift” and compare a light weight with a heavy one.",
+        "caption": "The time is real, the muscle is much enlarged, the weight not to scale. The bar is full when this muscle delivers its greatest power.",
+        "take_weight": "Best weight",
+        "take_gear": "Best gear",
+        "weight": "Weight",
+        "weight_hint": "The mass that hangs on the string on the right.",
+        "gear": "Gear",
+        "gear_hint": "The weight's way divided by the muscle's. Below 1 the weight pulls less on the muscle and rises more slowly than the muscle shortens; above 1 it is the other way round.",
+        "ratio": "Curvature a/F₀",
+        "ratio_hint": "The smaller the value, the more Hill's curve sags. His table runs from 0.15 to 0.35.",
+        "power": "Power",
+        "share": "Share of the greatest",
+        "share_note": "that this muscle can deliver",
+        "time": "Duration",
+        "never": "does not move",
+        "rise": "Weight rises by",
+        "work": "Work per lift",
+        "best_weight": "Best weight",
+        "best_gear": "Best gear",
+        "status": {
+          "stuck": "From {{hold}} g on the muscle lifts nothing any more, and here {{pull}} g pull on it. The weight does not move.",
+          "best": "Just right: up in {{time}} s, with {{share}}% of the greatest power.",
+          "light": "Too light for the top: up in {{time}} s, with {{share}}% of the greatest power.",
+          "heavy": "Too heavy for the top: up only after {{time}} s, with {{share}}% of the greatest power."
+        }
+      },
+      "model": {
+        "intro": "The model is the curve that Hill published in 1938. He stimulated frog muscles electrically and measured how fast they shorten under different weights. Forces are given in grams here, as in his paper: 1 g is the force with which one gram pulls downwards.",
+        "hill": "The stronger the pull, the more slowly the muscle shortens. The curve is a hyperbola.",
+        "hill_numbers": "The muscle here is 38 mm long and lay in salt solution at 0 °C. By Hill's equation it holds 70.7 g at most and shortens at 5.1 cm/s without a weight. His seven measured points, read off the printed figure, lie at most 0.15 cm/s from the curve. At the heaviest weight, 66 g, the muscle was almost at a standstill already; 70.7 g is where the curve ends.",
+        "power": "The power is the pull times the speed.",
+        "power_numbers": "5 g are up in 0.16 s, yet the muscle reaches only 57% of its greatest power. 60 g take 3.8 s, and only 29% is left. The work in one lift is still larger for 60 g than for 5 g. It just takes much longer.",
+        "best": "At this pull the power is greatest. It depends only on how much the muscle can hold and how strongly its curve bends.",
+        "best_numbers": "Here that is 20.6 g and 3.0 mW. For frog muscles Hill gives a/F₀ = 0.25 as the usual value; the best then lies at 31% of F₀. The straighter the curve, the closer it moves to one half.",
+        "gear": "The two strings run over two rims of the same wheel. If the weight's rim is half as big, only half the weight pulls on the muscle, and it rises half as fast as the muscle shortens.",
+        "gear_numbers": "The power stays the same, because in this model the wheel turns without friction.",
+        "real": "A real muscle follows the hyperbola only roughly; at very small and very large pulls it departs from it. If more than F₀ pulls on it, it is stretched, which this model does not show. In the body there are levers, tendons and tiredness as well."
+      },
+      "symbols": {
+        "F": "pull on the muscle",
+        "v": "speed at which the muscle shortens",
+        "F0": "greatest pull the muscle can hold",
+        "a": "constant of the muscle, a force",
+        "b": "constant of the muscle, a speed",
+        "P": "power (1 g times 1 cm/s is 0.098 mW)",
+        "best": "pull with the greatest power",
+        "i": "gear: the weight's way over the muscle's",
+        "W": "weight",
+        "u": "speed at which the weight rises",
+        "t": "duration of the lift",
+        "s": "length by which the muscle shortens"
+      },
+      "computed": {
+        "closed": "In the model the weight rises at the same speed from beginning to end. So formulas are enough, and no step-by-step calculation is needed.",
+        "speed": "Hill's equation solved for the speed. The duration is the muscle's way divided by its speed.",
+        "fit": "The numbers come from Hill's figure 12: a = 14.35 g, b = 1.03 cm/s and a way of 5.6 mm. His equation gives a/F₀ = 0.20; what is printed there is 0.22, without an explanation. The slider changes only the curvature. F₀ and the speed without a weight stay the same.",
+        "left_out": "Left out are the weight's inertia, the stretching of the tendon, tiredness, and that a muscle pulls more or less strongly depending on its length."
+      },
+      "sweet": {
+        "thirds": "This muscle delivers the most power at 29% of the greatest pull it can hold. It then shortens at 29% of its greatest speed; with Hill's curve the two shares are always equal. There is no need to hit the best exactly: between 12 and 32 g it is at least nine tenths of it.",
+        "gears": "And if the weight does not suit? Then a gear helps. This muscle alone cannot lift 150 g at all. With a gear of about 0.14 only 20.6 g of it still pull on the muscle, and it delivers its greatest power again. In return the weight rises only 0.8 mm while the muscle shortens by 5.6 mm.",
+        "caption": "Five gears, each half the one before. The hill stays the same and only moves to heavier weights. From 10 to 165 g there is always one with which the muscle delivers at least 95% of its greatest power (dashed line).",
+        "bicycle": "That is what the gears on a bicycle are for too: they turn hills and wind into a pull at which the legs deliver a lot of power. A leg is not a single muscle, though. In measured sprints the force on the pedal falls almost in a straight line with the speed, and the power is highest at about half the greatest force. How to ride for long without tiring, this model does not say.",
+        "near": "See also:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "muscle": {
+          "usual": {
+            "title": "Hill's usual muscle: 0.31",
+            "setting": "Curvature 0.25, gear 1, best weight.",
+            "reads": "The best weight as a share of the greatest pull the muscle can hold.",
+            "why": "Checks the best against Hill's own number. He rounds to two digits, the page gets 0.309."
+          },
+          "table": {
+            "title": "The least curved in Hill's table: 0.34",
+            "setting": "Curvature 0.35, gear 1, best weight.",
+            "reads": "The best weight as a share of the greatest pull the muscle can hold.",
+            "why": "Checks the end of the table in which Hill gives the best for five curvatures. The page gets 0.337."
+          },
+          "forty": {
+            "title": "40 g by the printed equation: 0.58 cm/s",
+            "setting": "Weight 40 g, gear 1, Hill's muscle.",
+            "reads": "Hill's equation solved for the speed.",
+            "why": "Checks the speed with the numbers in the figure's legend. By hand: 87.6/(40 + 14.35) − 1.03 = 0.58 cm/s."
+          },
+          "circle": {
+            "title": "A measured point: 1.82 cm/s at 16.1 g",
+            "setting": "Weight 16.1 g, gear 1, Hill's muscle.",
+            "reads": "Hill's equation solved for the speed.",
+            "why": "Checks the curve against a measurement. The point is read off Hill's printed figure, hence the leeway of 5%. The page gets 1.85 cm/s."
+          },
+          "review": {
+            "title": "A review of 2013: about 0.3",
+            "setting": "Hill's muscle, gear 1, best weight.",
+            "reads": "The best weight as a share of the greatest pull the muscle can hold.",
+            "why": "Checks this muscle's best against the rule of thumb in a review article on Hill's equation. The page gets 0.291; the rule has one digit only, hence the leeway of 5%."
+          },
+          "gear": {
+            "title": "150 g in the best gear: 2.98 mW",
+            "setting": "Weight 150 g, best gear, Hill's muscle.",
+            "reads": "The greatest power in one formula, without knowing the best weight.",
+            "why": "Checks that a gear lifts a weight that is too heavy with full power. The formula is derived from Hill's equation.",
+            "step": "The source gives the load with the greatest power. Put into Hill's equation, the power itself becomes b·(√(P₀ + a) − √a)². The best gear brings every weight to this load."
+          }
+        }
+      },
+      "symbols": {
+        "muscle_best": "pull with the greatest power",
+        "muscle_F0": "greatest pull the muscle can hold",
+        "muscle_a": "constant of the muscle, a force",
+        "muscle_b": "constant of the muscle, a speed",
+        "muscle_v": "speed at which the muscle shortens",
+        "muscle_F": "pull on the muscle",
+        "muscle_top": "greatest power (1 g times 1 cm/s is 0.098 mW)"
+      }
+    }
+  }
+}

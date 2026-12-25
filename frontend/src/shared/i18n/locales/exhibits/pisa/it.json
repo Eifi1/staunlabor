@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "pisa": {
+      "at": {
+        "tower": "La torre di Pisa sorge su un terreno molle ed è alta 58 m dal piano delle fondazioni. Nel 1990 le fondazioni pendevano di 5,5° verso sud. In cima la torre si spostava ogni anno di altri 1,5 mm circa.",
+        "you": "Lei costruisce la torre più alta o più bassa, rende il terreno più molle o più rigido e vede con quale pendenza si ferma. O se cade."
+      },
+      "view_scene": "La torre di lato su terreno molle, con la sua pendenza, il baricentro e la spinta del terreno sotto le fondazioni",
+      "view_chart": "La pendenza della torre secondo la sua altezza: a lungo piccola, poi in rapida salita fino all’altezza critica",
+      "view_history": "La pendenza delle fondazioni dal 1173 al 2001, con i tre periodi di costruzione",
+      "scene": {
+        "centre": "baricentro",
+        "lean": "Pendenza {{deg}}°",
+        "offset": "Baricentro a {{m}} m dal mezzo",
+        "room": "Dal mezzo al bordo {{m}} m",
+        "falls": "Si ribalta",
+        "north": "Nord",
+        "south": "Sud"
+      },
+      "chart": {
+        "lean": "Pendenza",
+        "height": "Altezza della torre in m",
+        "critical": "altezza critica {{m}} m",
+        "caption": "La curva in basso mostra quanto penderebbe la torre su questo terreno, quella in alto da quando il baricentro supererebbe il bordo. Il punto è la Sua torre; se cade, il punto manca. Dopo lo scavo sta sotto la curva."
+      },
+      "history": {
+        "lean": "Pendenza delle fondazioni verso sud",
+        "year": "Anno",
+        "caption": "Prima del 1817 la pendenza è dedotta dalle correzioni dei costruttori, non misurata. Fra i punti ci sono solo linee rette. Le strisce sono i tre periodi di costruzione."
+      },
+      "play": {
+        "title": "Costruisca la torre",
+        "hint": "Alzi la torre metro dopo metro. Quanto sopporta ancora il terreno?",
+        "caption": "In scala, di lato. La linea sotto il baricentro mostra dove il peso tira verso il basso. Le frecce mostrano solo come si distribuisce la spinta del terreno; se il bordo nord si sollevasse, mancano. Una torre che cade è disegnata quando il baricentro sta proprio sopra il bordo. Il tubo obliquo rappresenta lo scavo.",
+        "year_1990": "Pisa 1990",
+        "year_2001": "Pisa 2001",
+        "higher": "5 m più alta",
+        "stiffer": "Terreno rigido il doppio",
+        "height": "Altezza della torre",
+        "height_hint": "Dal piano delle fondazioni. Il peso e l’altezza del baricentro crescono nella stessa proporzione.",
+        "ground": "Rigidezza del terreno",
+        "ground_hint": "Quanto poco cede il terreno sotto pressione, non quanto regge. Gli ingegneri hanno usato 2,85 MPa per Pisa.",
+        "width": "Larghezza delle fondazioni",
+        "width_hint": "Il diametro. Il peso della torre resta uguale. Con larghezza doppia il terreno la tratterrebbe otto volte di più.",
+        "flaw": "Dislivello da terreno disuguale",
+        "flaw_hint": "La pendenza di una torre quasi senza peso. 0,58° è scelto in modo che la torre di Pisa arrivi a 5,5°.",
+        "eased": "Raddrizzata con lo scavo",
+        "eased_hint": "In secondi d’arco; 3600 fanno un grado. A Pisa furono circa 1800 fino al 2001. Il modello li sottrae soltanto dalla pendenza.",
+        "safety": "Tenuta contro ribaltamento",
+        "safety_more": "sopra 1: il terreno vince sul peso",
+        "safety_less": "al massimo 1: vince il peso",
+        "critical": "Altezza critica",
+        "offset": "Baricentro fuori dal mezzo",
+        "offset_note": "il bordo è a {{m}} m",
+        "edge": "Sopra il bordo solo a",
+        "moment": "Momento ribaltante",
+        "moment_note": "peso {{mn}} MN",
+        "north": "Pressione al bordo nord",
+        "south": "Pressione al bordo sud",
+        "lifts": "il bordo si solleverebbe",
+        "status": {
+          "leaning": "Sta in piedi, inclinata di {{deg}}°: il terreno la trattiene e il baricentro è sopra le fondazioni.",
+          "upright": "È diritta, e il terreno la mantiene così.",
+          "lifted": "A {{deg}}° in questo modello si fermerebbe ancora. Ma il bordo nord si solleverebbe, e per questo il calcolo non vale più.",
+          "ground": "Si ribalta: con la pendenza il ribaltamento cresce almeno tanto in fretta quanto la tenuta del terreno. Il baricentro sarebbe sopra il bordo solo a {{edge}}°.",
+          "edge": "Si ribalta: prima che il terreno la fermi, il baricentro è sopra il bordo, a {{edge}}°."
+        }
+      },
+      "sweet": {
+        "holds": "Due cose la trattengono. Primo, il baricentro è ancora sopra le fondazioni: nel modello del 1990 è a 2,2 m dal mezzo, e il bordo è a 9,8 m. Secondo, il terreno si oppone. Quando la torre pende, comprime di più il terreno sul lato basso, e lì il terreno spinge indietro più forte.",
+        "nearly": "Eppure per poco non cadde. Con la pendenza cresce non solo la tenuta, ma anche il ribaltamento. In questo modello la tenuta cresce solo 1,12 volte più in fretta. Quando crescono alla pari, niente tiene più, anche se il baricentro sarebbe sopra il bordo solo a 23,4°. Qui basterebbero 3,3 m di torre in più.",
+        "saved": "L’ha salvata una piccola rotazione all’indietro. Dal 1999 al 2001 gli ingegneri tolsero terra da sotto il lato nord, quello alto. Lì la torre si assestò e si raddrizzò di circa 1800 secondi d’arco, mezzo grado. Ora sta più o meno come all’inizio del XIX secolo. Se ricominciasse a pendere, gli ingegneri stimano almeno 200 anni fino alla pendenza del 1993."
+      },
+      "model": {
+        "intro": "Il modello considera la torre un corpo rigido su un terreno elastico. Due rotazioni si oppongono: il peso la ribalta, il terreno la raddrizza.",
+        "over": "Il peso agisce nel baricentro, a Pisa 22,6 m sopra il piano delle fondazioni. Più la torre pende, più questo punto si allontana dal mezzo e più il peso la ribalta.",
+        "back": "Il terreno si oppone tanto più quanto più la torre pende oltre α₀. Di tanto penderebbe solo perché il terreno è un po’ più molle da un lato. La formula vale per una piastra rotonda e rigida su terreno elastico.",
+        "safety": "Le due rotazioni a confronto, grado per grado e per angoli piccoli. Se FS è maggiore di 1, la torre può fermarsi. Altrimenti si ribalta. Conta quanto è rigido il terreno, non quanto è resistente.",
+        "nearly": "Con i numeri degli ingegneri FS = 1,12. Se invece prendono il terreno come un letto di molle separate, risulta 0,36, e la torre sarebbe caduta. Questa seconda immagine è meno adatta. Entrambe sono grossolane; la loro conclusione: la torre era quasi esattamente fra lo stare e il cadere.",
+        "edge": "L’altro limite: a questo angolo il baricentro è sopra il bordo delle fondazioni. Allora la torre si ribalta anche sulla roccia. Per Pisa sono 23,4°.",
+        "push": "La pressione sotto i bordi sud e nord, come se si distribuisse in linea retta. Per il 1990 dà 886 kPa a sud e 54 kPa a nord. Da 6,2° in poi il terreno dovrebbe trattenere il bordo nord, e non può. Un calcolo più preciso degli ingegneri trovò circa 1000 kPa a sud e quasi niente a nord.",
+        "built": "Se la torre fu finita, lo deve a due lunghe pause. Si costruì dal 1173 al 1178, dal 1272 al 1278 e circa dal 1360 al 1370. Nel frattempo il terreno divenne più resistente sotto il carico. Se nel 1278 si fosse continuato, la torre sarebbe caduta, a giudizio degli ingegneri. Questo modello non conosce il tempo e perciò non riproduce il cantiere: con il peso del 1278, cioè alta 55,5 m, la torre penderebbe già di 3,1°. In realtà erano circa 0,6°.",
+        "digging": "Il modello non calcola lo scavo: sottrae soltanto quanto fu misurato. Il terreno reale cede molto meno quando si torna indietro. Quando nel 1993 e nel 1994 si posero 6,9 MN di piombo sul bordo nord, la torre tornò indietro di soli 48 secondi d’arco. Il terreno era allora circa 53 volte più rigido di quanto supponga questo modello. Anche una piccola rotazione all’indietro la rende quindi molto più sicura.",
+        "to_buckling": "Anche un righello compresso cede di colpo, senza che nulla si rompa:",
+        "to_crane": "Su terreno duro conta solo il bordo:"
+      },
+      "computed": {
+        "rest": "La torre è in quiete dove le due rotazioni sono uguali. Il programma cerca questo angolo fra α₀ e il bordo dimezzando, in 60 passi. Se non ne trova prima del bordo, la torre si ribalta. Se FS è al massimo 1, non cerca nemmeno.",
+        "critical": "Una torre costruita solo in parte ha qui quella parte del peso, e il baricentro è più basso nella stessa proporzione. Perciò FS cala con il quadrato dell’altezza. All’altezza critica FS = 1. Per Pisa sono 61,7 m nel modello.",
+        "chosen": "α₀ = 0,58° è scelto, non misurato: così la torre arriva a 5,5°. La torre vera è inoltre un po’ curva, perché i costruttori correggevano la pendenza salendo. Il suo asse pende quindi meno delle fondazioni. Oggi si indicano 3,97°.",
+        "left_out": "Fuori dal modello: il tempo, cioè lo scorrimento lento, l’indurirsi dell’argilla e le oscillazioni della falda; un terreno che sotto grande carico cede sempre più facilmente; la curvatura della torre, la resistenza dei muri, il vento e i terremoti."
+      },
+      "symbols": {
+        "Mo": "rotazione del peso, il momento ribaltante",
+        "Ms": "rotazione contraria del terreno, il momento di tenuta",
+        "W": "peso della torre",
+        "h": "altezza del baricentro sopra il piano delle fondazioni",
+        "alpha": "pendenza",
+        "alpha0": "pendenza dovuta al solo terreno disuguale",
+        "E": "rigidezza del terreno, E/(1 − ν²)",
+        "D": "diametro delle fondazioni",
+        "FS": "tenuta contro ribaltamento, il fattore di sicurezza",
+        "alphaK": "pendenza con il baricentro sopra il bordo",
+        "pS": "pressione al bordo sud",
+        "pN": "pressione al bordo nord",
+        "e": "distanza orizzontale del baricentro dal mezzo",
+        "H": "altezza della torre",
+        "Hc": "altezza critica"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "pisa_FS": "tenuta contro ribaltamento, il fattore di sicurezza",
+        "pisa_E": "rigidezza del terreno, E/(1 − ν²)",
+        "pisa_D": "diametro delle fondazioni",
+        "pisa_W": "peso della torre",
+        "pisa_h": "altezza del baricentro sopra il piano delle fondazioni",
+        "pisa_alpha": "pendenza",
+        "pisa_alpha0": "pendenza dovuta al solo terreno disuguale",
+        "pisa_alphaK": "pendenza con il baricentro sopra il bordo",
+        "pisa_pS": "pressione al bordo sud",
+        "pisa_H": "altezza della torre",
+        "pisa_Hc": "altezza critica",
+        "pisa_M": "momento ribaltante"
+      },
+      "cases": {
+        "pisa": {
+          "safety": {
+            "title": "Tenuta contro ribaltamento: 1,12",
+            "setting": "La torre di Pisa sul suo terreno, 1990.",
+            "reads": "Quanto più in fretta cresce la tenuta rispetto al ribaltamento.",
+            "why": "Confronta con la cifra degli ingegneri che salvarono la torre. Arrotondano ai centesimi."
+          },
+          "moment": {
+            "title": "Momento ribaltante: 327 MNm",
+            "setting": "La torre di Pisa sul suo terreno, 1990.",
+            "reads": "Quanto forte il peso ribalta la torre.",
+            "why": "Confronta con il dato degli ingegneri per il 1993. Il loro valore corrisponde a un baricentro a 2,3 m dal mezzo. La torre dritta del modello arriva a 2,2 m, perciò manca il 6 %."
+          },
+          "south": {
+            "title": "Pressione al bordo sud: circa 1000 kPa",
+            "setting": "La torre di Pisa sul suo terreno, 1990.",
+            "reads": "La pressione del terreno sotto il bordo più basso.",
+            "why": "Confronta con un calcolo al computer che prende il terreno strato per strato. Il modello distribuisce la pressione in linea retta e resta sotto dell’11 %."
+          },
+          "edge": {
+            "title": "Sopra il bordo a 23,4°",
+            "setting": "La torre di Pisa sul suo terreno, 1990.",
+            "reads": "La pendenza alla quale il baricentro sarebbe sopra il bordo.",
+            "why": "Verifica il limite a cui si pensa per primo. È ben oltre 5,5°.",
+            "step": "Il bordo è a 19,6 m / 2 = 9,8 m dal mezzo, il baricentro 22,6 m più in alto. La torre deve pendere finché la linea dal baricentro al bordo è verticale: tan α = 9,8 / 22,6."
+          },
+          "critical": {
+            "title": "Altezza critica: 61,7 m",
+            "setting": "La torre di Pisa sul suo terreno, 1990.",
+            "reads": "L’altezza da cui il terreno non trattiene più la torre.",
+            "why": "Verifica come FS cala con l’altezza. La fonte descrive l’altezza critica, ma non dà cifre.",
+            "step": "Il peso e l’altezza del baricentro crescono entrambi con l’altezza, quindi W·h con il suo quadrato. FS = 1,116 a 58,36 m diventa 1 quando l’altezza è √1,116 volte maggiore."
+          },
+          "rest": {
+            "title": "Una torre più bassa su un terreno più disuguale",
+            "setting": "Alta 50 m, su un terreno che da solo la inclina di 1°.",
+            "reads": "La pendenza alla quale la torre si ferma.",
+            "why": "Verifica la ricerca per dimezzamento con un altro metodo.",
+            "step": "Si parte da α = 1°. Il peso spinge la torre oltre di sin α / FS, lì spinge un po’ più forte, e così via. Con FS = 1,52 i passi diventano sempre più piccoli e finiscono a 2,9°."
+          }
+        }
+      }
+    }
+  }
+}

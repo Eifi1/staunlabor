@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "teacup": {
+      "at": {
+        "cylinder": "Egy vízzel teli üveghenger, az alján színes lemezkék, kicsit nehezebbek a víznél. A vizet forgásba lehet hozni, miközben a henger áll, vagy magát a hengert lehet megforgatni és újra megállítani.",
+        "stir": "Ha a víz az álló fenék fölött forog, mint a tea keverés után, a lemezkék a fenék közepére vándorolnak, nem a szélére, ahová a forgás látszólag kirepíti őket. Ha a henger forog, és a víz csak utána jön, kifelé vándorolnak, a falhoz.",
+        "einstein": "Albert Einstein 1926-ban a teáscsészével magyarázta meg, miért kanyarognak a folyók, és miért mossák alá a partot kanyarulataik külső oldalán."
+      },
+      "view": {
+        "top": "A henger felülről: a fenék a lemezkékkel, jelek a peremen, amelyek a hengerrel forognak, pontok a vízen, amelyek a vízzel forognak, és nyilak a fenéken folyó áramlásra",
+        "side": "A henger oldalról, metszetben: a víz, a fenék vastagabbra rajzolt határrétege, nyilak a benne és fölötte folyó áramlásra, és a lemezkék a fenéken"
+      },
+      "play": {
+        "title": "Keverés és forgatás",
+        "hint": "A „Keverés” forgásba hozza a vizet, a henger áll: mint a tea a kanál után. A „Henger forgatása” megforgatja, és a víz csak utána jön; a „Henger megállítása” megállítja, és a víz tovább forog. Az „Újra szétszórás” újra kiteríti a lemezkéket. A lemezkék nagyobbra vannak rajzolva, mint amilyenek.",
+        "stir": "Keverés",
+        "turn": "Henger forgatása",
+        "brake": "Henger megállítása",
+        "scatter": "Újra szétszórás",
+        "top": "Felülről. Nyilak: merre tolja a fenéken a víz a lemezkéket.",
+        "side": "Metszetben. A fenék határrétege {{times}}-szor vastagabbra van rajzolva; szaggatottan a fal menti lefelé vezető út, amelyet a modell nem számol.",
+        "speed": "Fordulatszám keveréskor és a hengeré",
+        "speed_hint": "A következő „Keverés”-re érvényes; a forgó henger azonnal ilyen gyorsan forog.",
+        "rpm_unit": "ford./perc",
+        "depth": "Vízmélység",
+        "depth_hint": "Minél mélyebb a víz, annál tovább forog: a fenéken a súrlódásnak több vizet kell lefékeznie.",
+        "status": {
+          "still": "A víz és a henger áll. Keverje meg, vagy forgassa meg a hengert.",
+          "stirred": "A víz gyorsabban forog, mint a fenék: a fenéken befelé áramlik, és ahol erősebben húz, mint ahogy a súrlódás tart, a lemezkék a közepére vándorolnak.",
+          "spun": "A henger gyorsabban forog, mint a víz: a fenéken kifelé áramlik, és ahol erősebben húz, mint ahogy a súrlódás tart, a lemezkék a falhoz vándorolnak.",
+          "together": "A víz és a henger egyformán forog: a fenéken már semmi sem áramlik, és a lemezkék ott maradnak, ahol vannak."
+        }
+      },
+      "figures": {
+        "water": "A víz fordulatszáma",
+        "cup": "A henger fordulatszáma",
+        "layer": "A határréteg vastagsága δ",
+        "spin": "Lecsengési idő τ a beállított fordulatszámnál",
+        "inflow": "Áramlás a fenéken a perem közelében, befelé",
+        "upflow": "Feláramlás a határrétegből",
+        "since": "Az utolsó gombnyomás óta"
+      },
+      "chart": {
+        "rotation_hint": "Milyen gyorsan forog a víz és a henger az utolsó gombnyomás óta, a zárt képletekből; függőlegesen: most és a τ lecsengési idő.",
+        "water": "Víz",
+        "cup": "Henger",
+        "rate": "Fordulatszám",
+        "time": "Idő a gombnyomás óta",
+        "now": "most",
+        "along": "a forgással",
+        "inward": "befelé",
+        "share": "A fenék fölötti víz sebességének hányada",
+        "height": "Magasság a fenék fölött, határréteg-vastagságban z/δ",
+        "hint": "A határrétegbeli áramlás a fenékhez képest, a fölötte lévő víz sebességének hányadaként: a forgással (a fenéktől nő, és túllő az 1-en) és befelé (π/4-nél a leggyorsabb, π-nél nulla)."
+      },
+      "model": {
+        "intro": "A forgó víznek a középpont felé ható lökésre van szüksége, hogy a körein maradjon. Ezt a nyomás adja: kifelé nő, annál meredekebben, minél gyorsabban forog a víz.",
+        "pressure": "A nyomás a tengelytől való távolsággal nő, éppen olyan meredeken, hogy a vizet a körein tartsa.",
+        "floor": "A fenéken a víz megtapad. A fölötte lévő vékony rétegben, a határrétegben lassabban forog; a felülről jövő nyomás azonban ugyanolyan erősen nyom. Így a lassabb vizet befelé tolja (Einstein 1926). A lineáris modellben (Ekman nyomán, ahogy Greenspan és Davidson & Pothérat veszi) a réteg vastagsága csak a viszkozitástól és a forgástól függ:",
+        "thickness": "A határréteg vastagsága: percenként 30 fordulatnál 0,57 mm. Ω az a forgás, amely a vonatkoztatási rendszert adja: a hengeré, amíg forog, egyébként a vízé.",
+        "spiral": "A határrétegbeli áramlás a fenékhez képest. A fenéken 45°-kal befelé tér el a víz forgásától; befelé π/4·δ magasságban a leggyorsabb, a fenék fölötti víz sebességének 0,32-szeresével; π·δ magasságban ismét párhuzamos a fölötte lévő vízzel. Ha a fenék gyorsabban forog, mint a víz, Δ negatív, és minden fordítva megy: kifelé.",
+        "upflow": "Ami befelé áramlik, felemelkedik: a határrétegből w sebességgel áramlik víz a fölötte lévő vízbe (percenként 30 fordulatnál 1,78 mm/s), fent ismét kifelé, és a fal mentén lefelé. Bödewadt pontos határrétege mintegy 35 %-kal többet küld felfelé (1 helyett 1,349); ez a modell ezt elhagyja.",
+        "slows": "A felszálló víz belülről kifelé visz vizet; ez megtartja perdületét, és ott lassabban forog: így fékezi a határréteg az egész vizet. Álló hengernél a réteg annál vastagabb, minél lassabban forog a víz, és a fékezés enyhül (Davidson & Pothérat):",
+        "spin_down": "Megkevert víz álló hengerben: percenként 30 fordulatnál és 10 cm víznél τ = 56 s; 47 s után fele olyan gyorsan forog, 56 s után 4/9-ével (13,3 ford./perc), egy perc után 12,8 ford./perccel.",
+        "spin_up": "Ha a henger forog, a víz utoléri, Greenspan és Howard idejével a henger forgásánál; τ után a víz behozta lemaradásának 63 %-át. A H mélység az ő két korong közötti edényük fél magasságának helyére lép: a szabad felszín szimmetriasíkként hat.",
+        "flakes": "A lemezkék a fenék határrétegében fekszenek (feltevés: közepük 0,1 mm-rel a fenék fölött). Egy lemezke a saját magasságában lévő vízzel együtt halad, annyival lassabban, amennyit a fenéken fellépő súrlódás elvesz (feltevés: 2 mm/s); ahol ott a víz lassabb, nyugalomban marad. Ez egyszerűsített modell, nem mért.",
+        "flake": "Egy lemezke sebessége a fenék fölött: a saját magasságában lévő víz irányában, u_s-sel lassabban. Keverés után így 10 s elteltével minden lemezke 5 mm-nél közelebb van a középhez; egy 9 cm-re kint lévő lemezke 5,9 s után még 1 cm-re van a középtől. A megforgatott hengerben 20 s után mind a falnál fekszik.",
+        "left_out": "Amit a modell elhagy: a fal határrétegét, amelyben a víz lefelé áramlik, és amely szűk hengerben szintén fékez; egy valódi keverés örvényeit; a felszín hullámait és mélyedését, amelyet síknak vesz; Bödewadt pontos profilját, amely vastagabb, és erősebb feláramlást ad, mint a lineáris; hogyan éri utol valójában a nyugalomból megforgatott henger vize, a faltól befelé (Wedemeyer 1964), ahol a lineáris törvény mindenhol egyszerre hozza be; a lemezkék súlyát a súrlódásukon túl, tehetetlenségüket, és hogy középen hogyan kerülnek egymásra."
+      },
+      "symbols": {
+        "p": "nyomás",
+        "r": "távolság a tengelytől",
+        "rho": "a víz sűrűsége",
+        "omega": "a határréteg fölötti víz forgása",
+        "delta": "a határréteg vastagsága",
+        "nu": "a víz kinematikai viszkozitása, 20 °C-on 1,00 mm²/s",
+        "Omega": "a vonatkoztatási rendszert adó forgás: a hengeré, amíg forog, egyébként a vízé",
+        "ur": "áramlás a határrétegben kifelé, befelé negatív",
+        "utheta": "áramlás a határrétegben a forgással, a fenékhez képest",
+        "Delta": "mennyivel gyorsabban forog a víz, mint a fenék",
+        "z": "magasság a fenék fölött",
+        "Omegac": "a henger forgása",
+        "w": "feláramlás a határrétegből",
+        "omega0": "a víz forgása a gombnyomáskor",
+        "t": "idő a gombnyomás óta",
+        "tau": "lecsengési idő",
+        "H": "vízmélység",
+        "vf": "egy lemezke sebessége a fenék fölött",
+        "uzf": "áramlás a fenékhez képest a lemezke közepének magasságában",
+        "zf": "egy lemezke közepének magassága, 0,1 mm",
+        "us": "amit a súrlódás elvesz a sebességből, 2 mm/s",
+        "rf": "egy lemezke távolsága a tengelytől",
+        "theta": "egy lemezke szöge a tengely körül",
+        "vfparts": "egy lemezke sebessége kifelé és a forgással"
+      },
+      "computed": {
+        "system": "A határréteg fölötti víz egészként forog; amit a réteg felfelé küld, fékezi vagy hajtja. Egy elsőrendű differenciálegyenlet a forgására:",
+        "water": "Álló hengernél Ω = ω, és az egyenlet dω/dt = −ω·√(νω)/H; szétválasztható, és ω₀/(1 + t/2τ)²-et ad. Forgó hengernél lineáris, és exponenciális függvényt ad.",
+        "closed": "Egyiket sem lépésenként számoljuk; mindkettő zárt képlet: a víz forgása, a határréteg és a fölötte lévő áramlás minden pillanatban. Lépésenként csak a lemezkéket számoljuk:",
+        "flakes": "Minden lemezke kifelé és a tengely körül mozog; a fenéken való csúszásához hozzáadódik a henger forgása.",
+        "steps": "Az oldal a lemezkéket a klasszikus Runge–Kutta-módszerrel számolja, legfeljebb 1/60 s-os lépésekben, gyors tempóban is, pontosan úgy, mint a szerver; a falat elérő lemezke ott marad.",
+        "check": "Az oldal számait a böngésző a szerverkód átültetésével számolja, amelyet a tesztek számról számra összevetnek vele."
+      },
+      "sweet": {
+        "intro": "A trükk: a forgás nem repíti ki a leveleket; a vizet köreiken tartja, és ehhez a nyomás kifelé nő. A fenéken a víz lassabb, és kisebb lökésre van szüksége, de a teljeset kapja: befelé tolódik, és magával viszi a leveleket.",
+        "now": "Percenként {{rpm}} fordulatnál a határréteg {{delta}} mm vastag. Befelé {{peak}} mm-rel a fenék fölött a leggyorsabb az áramlás, a peremnél kezdetben {{inflow}} cm/s; {{parallel}} mm magasságtól a víz ismét párhuzamosan halad a fölötte lévő vízzel.",
+        "spin": "Ha a fenék gyorsabban forog, mint a víz, fordítva történik: a fenéken lévő vizet magával ragadja, az gyorsabban forog, mint a fölötte lévő víz, és kifelé repül. Ezért vándorolnak a lemezkék a falhoz, amikor a hengert megforgatjuk, és vissza a közepére, amikor megállítjuk.",
+        "rivers": "Egy folyókanyarban ugyanez történik: a mederfenéken a víz a kanyar belső oldala felé áramlik, fent a külső felé. Ott a gyors víz alámossa a partot, belül homok rakódik le, és a kanyar egyre erősebb lesz: így keletkeznek a meanderek (Einstein 1926)."
+      }
+    },
+    "checks": {
+      "cases": {
+        "teacup": {
+          "floor": {
+            "title": "A fenéken 45°-kal befelé",
+            "setting": "Megkeverve 30 ford./perccel, 10 cm víz; az áramlás egy milliomod rétegvastagsággal a fenék fölött, félúton a peremig.",
+            "reads": "Az Ekman-spirál a fenéken: a fenék közelében az áramlás 45 fokkal tér el a fölötte lévő áramlástól, az alacsonyabb nyomás felé (Wikipedia, „Ekman transport”; Davidson & Pothérat, (19) egyenlet). Einstein: a tealevelkék a csésze közepe felé sodródnak.",
+            "why": "Azt ellenőrzi, merre halad az áramlás a fenéken: 45°-kal befelé a víz forgásához képest, 6·10⁻⁷ pontossággal. Hibás előjel kifelé küldené a lemezkéket."
+          },
+          "parallel": {
+            "title": "Ismét párhuzamos: 1,78 mm-rel a fenék fölött",
+            "setting": "Megkeverve 30 ford./perccel; félúton a peremig.",
+            "reads": "z/d = π-nél az áramlás ismét a fölötte lévő áramlás irányába halad (Wikipedia, „Ekman transport”), ahol d = δ_Ω = (ν/Ω)^½ (Davidson & Pothérat).",
+            "why": "A határréteg vastagságát az alakján keresztül ellenőrzi: az a magasság, ahol az oldal már nem mutat sem befelé, sem kifelé áramlást, felezéssel megkeresve π·δ = 1,78 mm. Egy hibás √2-es tényező δ-ban 40 %-kal tolná el."
+          },
+          "catch_up": {
+            "title": "A megforgatott henger: 56,32 s",
+            "setting": "A henger 30 ford./perccel megforgatva, a víz nyugalomban, 10 cm mély.",
+            "reads": "Greenspan és Howard ideje, T = (L²/νΩ)^½: az idő, amíg a víz 1/e-ig megközelíti az új forgást; L az ő két korong közötti edényük fél magassága.",
+            "why": "Azt ellenőrzi, mikor marad le az oldal vize még 1/e-vel a henger forgásától: 56,32 s után, 10⁻¹²-ig egyezően.",
+            "step": "Greenspan és Howard két, egymástól 2L távolságra lévő korongot vesz, mindkettőn egy Ekman-réteggel. A hengernek csak feneke van; szabad felszíne szimmetriasíkként hat (így veszi Davidson & Pothérat is). Így a H vízmélység áll L helyén."
+          },
+          "spin_down": {
+            "title": "Megkeverve, egy perccel később: 12,77 ford./perc",
+            "setting": "Megkeverve 30 ford./perccel, 10 cm víz, 60 s múlva.",
+            "reads": "Davidson & Pothérat: Ω/Ω₀ = (1 + t/t_E)⁻², ahol 1/t_E = ½·ε₀·Ω₀ és ε₀ = (ν/Ω₀W²)^½, W egy szabad felszínű medence mélysége.",
+            "why": "Azt ellenőrzi, hogyan lassul az oldal vize: 60 s után 30 helyett 12,77 ford./perc, 10⁻¹²-ig egyezően. Exponenciális lecsengés 10,3 ford./percet adna."
+          },
+          "bodewadt": {
+            "title": "A feláramlás: 2,40 helyett 1,78 mm/s",
+            "setting": "Megkeverve 30 ford./perccel, a keverés pillanatában.",
+            "reads": "Bödewadt pontos határrétege H∞ = 1,349-szer √(νΩ)-t küld felfelé; a lineáris (Ekman-)közelítés mintegy 35 %-kal alábecsüli H∞-t (Davidson & Pothérat).",
+            "why": "Megmutatja, hol egyszerűsít az oldal modellje: 1,78 mm/s-ot küld fel a határrétegből, Bödewadt rétege 2,40 mm/s-ot, 26 %-kal kevesebbet. 30 % megengedett: ennyire tér el a lineáris közelítés Davidson & Pothérat szerint."
+          },
+          "arrival": {
+            "title": "Egy 9 cm-re kint lévő lemezke: 5,86 s 1 cm-ig",
+            "setting": "Megkeverve 30 ford./perccel, 10 cm víz; egy lemezke 9 cm-re a középtől.",
+            "reads": "A víz forgása Davidson & Pothérat szerint, az áramlás a lemezke magasságában az Ekman-spirál szerint, 2 mm/s súrlódással csökkentve: dr/dt = −e^(−ζ)·sin ζ·(ωr − u_s/m(ζ)).",
+            "why": "Az oldal lépéseit ellenőrzi: lemezkéje, képkockáról képkockára számolva, 5,86 s után éri el az 1 cm-t, ahogy a tizenhatszor kisebb lépésekkel végzett kézi számítás is, 10⁻⁵-ig egyezően.",
+            "step": "Egyik forrás sem számol lemezkét. A kézi számítás összerakja a forrásokat: ω(t) Davidson & Pothérat szerint, ζ = z_f·√(ω/ν), ahol δ = (ν/ω)^½, a befelé áramlás e^(−ζ)·sin ζ és nagysága m(ζ) = |1 − e^(−(1+i)ζ)| az Ekman-spirál szerint, és a nagyságból levonja az u_s súrlódást. A dr/dt-t Runge–Kutta-módszerrel, 1/960 s-os lépésekben számolja."
+          }
+        }
+      },
+      "symbols": {
+        "teacup_uv": "áramlás a határrétegben a fenékhez képest, keresztben és hosszában",
+        "teacup_uvbar": "áramlás a határréteg fölött",
+        "teacup_z": "magasság a fenék fölött",
+        "teacup_d": "az Ekman-réteg vastagsága",
+        "teacup_nuE": "viszkozitás, itt a vízé",
+        "teacup_f": "Coriolis-paraméter, Ω-val forgó tartályban 2Ω",
+        "teacup_nu": "a víz kinematikai viszkozitása",
+        "teacup_Omega": "forgás, itt a megkevert vízé",
+        "teacup_T": "felpörgési idő",
+        "teacup_L": "az edény fél magassága a két korong között",
+        "teacup_H": "vízmélység",
+        "teacup_Omega_t": "a víz forgása t időpontban",
+        "teacup_Omega0": "a víz forgása a keveréskor",
+        "teacup_t": "idő a keverés óta",
+        "teacup_tE": "egy lineáris Ekman-réteg súrlódási ideje",
+        "teacup_eps0": "az Ekman-szám gyöke kezdetben",
+        "teacup_W": "a medence mélysége",
+        "teacup_winf": "feláramlás a határrétegből",
+        "teacup_Hinf": "feláramlás osztva √(νΩ)-val",
+        "teacup_r": "a lemezke távolsága a tengelytől",
+        "teacup_omega": "a víz forgása",
+        "teacup_zeta": "a lemezke közepének magassága osztva a réteg vastagságával",
+        "teacup_zf": "a lemezke közepének magassága a fenék fölött, 0,1 mm",
+        "teacup_us": "amit a súrlódás elvesz a lemezke sebességéből",
+        "teacup_m": "a rétegbeli áramlás nagysága osztva a fölötte lévő víz sebességével"
+      }
+    }
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "hermann": {
+      "at": {
+        "grid": "A large grid of black squares with white lines between them. Let your eyes wander over it: grey spots sit at the crossings – except at the crossing you are looking at.",
+        "discs": "On a second panel the lines are grey and a white disc lies on every crossing. With every jump of the eyes, black dots flash in the discs and vanish again.",
+        "wavy": "Make the lines a little wavy and the spots and the sparkling stay away, although four white arms still meet at every crossing."
+      },
+      "view_grid": "The grid: black squares, white lines between them",
+      "view_filtered": "The grid, filtered as by cells with a centre and a surround",
+      "play": {
+        "title": "The grid",
+        "hint": "Let your eyes wander over the first picture. The second shows the same grid as cells pass it on that count the light in a centre and subtract the light in the surround – with the field they have at the chosen distance from your gaze.",
+        "caption_grid": "The grid, 12° wide; the sizes in degrees, as the eye sees them",
+        "caption_filtered": "Filtered: bright where the picture is lighter than its surroundings, dark where darker, grey where even",
+        "square": "Squares' side",
+        "square_hint": "How wide a black square appears to the eye, in degrees of visual angle.",
+        "line": "Lines' width",
+        "line_hint": "How wide a line appears to the eye, in degrees of visual angle; no wider than a square.",
+        "eccentricity": "Distance from the gaze",
+        "eccentricity_hint": "How far from the place you look at the cells lie whose picture is shown and computed. Their field grows outwards: after Spillmann its centre is 4.5′ across at the gaze, 1.7° at 15° out.",
+        "discs": "Discs on the crossings",
+        "discs_hint": "White discs on grey lines, 1.6 times as wide as a line: the scintillating grid.",
+        "wavy": "Wavy lines",
+        "wavy_hint": "Each line swings as a sine from crossing to crossing, by 8 % of the period to the side; the crossings stay where they are.",
+        "wavy_note": "With wavy lines people no longer see spots (Geier and colleagues, 2008). The filter keeps them: here the model fails.",
+        "discs_note": "The black dots in the discs flash only when the eyes jump (Schrauf and colleagues, 1997). A filter at rest knows no jumps and no flashing."
+      },
+      "status": {
+        "darker": "In the model the crossing is {{darkening}} darker than the line: a grey spot.",
+        "brighter": "In the model the crossing is {{darkening}} brighter than the line: no grey spot.",
+        "discs": "In the model the disc is {{darkening}} brighter than the grey line: no dark dot.",
+        "even": "In the model crossing and line are almost equally bright: no spot."
+      },
+      "figures": {
+        "centre": "Field's centre",
+        "line": "Filter on the line",
+        "crossing": "Filter at the crossing",
+        "disc": "Filter in the disc",
+        "darkening": "Crossing darker by"
+      },
+      "chart": {
+        "hint": "What the filter gives along a line across three crossings, for your grid and your distance from the gaze; with wavy lines the cut follows the line.",
+        "place": "Place along the line",
+        "response": "Filter",
+        "crossing": "Crossing"
+      },
+      "model": {
+        "intro": "Hermann described the grey spots in 1870. The usual explanation goes back to Baumgartner: a ganglion cell of the retina counts the light in a small centre and subtracts the light in the surround about it. On a crossing, white falls into four arms of the surround, on a line into only two: the cell is held back more, and the crossing looks darker.",
+        "dog": "The field as the difference of two Gaussian bells of equal weight, the surround four times as wide as the centre: an even surface gives naught.",
+        "field": "The field grows with the distance from the gaze. Spillmann found the centres 4–5′ across at the gaze, 1.7° at 15° out and 3.4° at 60°; the model takes 4.5′ and straight lines between. The surround is four times as wide as the centre, as Spillmann's whole field of 18′ against its centre of 4.5′.",
+        "size": "Up to 15° out the centre grows evenly. Its width is the circle on which the difference of the bells changes sign: inside it counts positively, outside negatively.",
+        "lines": "The share of a bell about x that falls on the lines of one direction: for each line the difference of two error functions.",
+        "closed": "The black is the places that lie beside the lines both across and up. A Gaussian bell is the product of a bell across and one up, so its share on the black is the product of its shares beside the lines. The filtered picture is the surround's share on the black less the centre's, exact at every place.",
+        "lone": "A single crossing, the next lines out of reach: on the line what counts is how much of each bell falls on the white across; at the crossing each bell lies beside the white both across and up. The crossing is darker as long as b_c + b_s is greater than 1: the centre almost wholly on white, the surround a good part.",
+        "numbers": "On the page (squares 1.5°, lines 0.3°, 2° from the gaze) the centre is 17.5′ across. The filter gives 0.518 on the line and 0.283 at the crossing: it is 0.236 darker. At the gaze, with a centre of 4.5′, 0.015 remains; it is strongest 1.5° out, 0.245. A single crossing is darkest when the line is 1.2 times as wide as the centre – Spillmann's rule that the line must match the centre's size. From 4.25° out, where the centre measures 0.54°, 1.8 line widths, the model makes the crossings brighter than the lines.",
+        "fails": "Where it fails: with wavy lines the filter gives 0.237 instead of 0.236; it keeps its spots, people see none (Geier and colleagues, 2008). With white discs on grey lines it reads the disc at 0.524 and the line at 0.127: the disc is bright, and of black dots flashing, which come only with jumps of the eyes (Schrauf and colleagues, 1997), it knows nothing. The model explains part of it: the spots, the clear crossing at the gaze, the line width at which they are strongest. Why the lines must be straight, it does not explain."
+      },
+      "symbols": {
+        "K": "weight with which a cell counts the light at distance r",
+        "r": "distance from the field's middle",
+        "sigma_c": "width of the inner bell, the centre",
+        "sigma_s": "width of the outer bell, the surround",
+        "D_c": "diameter of the centre",
+        "E": "distance from the gaze, up to 15°",
+        "k": "surround over centre: 18′ over 4.5′",
+        "b": "share of a bell of width σ about x that falls on the lines of one direction",
+        "x": "place across the lines, from a crossing",
+        "i": "number of the line",
+        "p": "period: square and line",
+        "w": "width of a line",
+        "sigma": "width of a bell, σ_c or σ_s",
+        "F": "filtered picture: positive lighter than the surroundings, negative darker",
+        "xy": "place in the grid, across and up, from a crossing",
+        "b_cs": "shares of centre and surround on the lines",
+        "F_LX": "filter on the line, halfway between two crossings, and at the crossing",
+        "x_erf": "place at which the error function is computed",
+        "n": "number of the series' term",
+        "c": "share of a raster cell inside an edge",
+        "d": "how far the cell's middle lies outside the edge, negative inside",
+        "h_n": "the cell's extent across the edge",
+        "ell": "the cell's share on the lines, up or across",
+        "c_lines": "the cell's shares on the up line and on the across line",
+        "c_d": "the cell's share on the disc",
+        "L": "the cell's lightness without discs: 0 black, 1 white",
+        "L_disc": "the cell's lightness with discs: the lines grey, a quarter of white"
+      },
+      "sweet": {
+        "arms": "Four arms instead of two: on a crossing, white lies in four arms of the surround, on a line in two; hardly more falls into the centre. The cell is held back more, and the crossing looks darker.",
+        "gaze": "And why not where you look? At the gaze the fields are tiny, their centre 4.5′. A field like that in the middle of a crossing sees almost nothing but white, and the crossing is hardly darker than the line. Only further out, where the centre is about as wide as a line, does the spot become clear.",
+        "limits": "If the centre becomes much wider than the lines, the model turns this round: at the crossing the centre takes in two lines instead of one, and the crossing becomes brighter than the line. The sources read here say nothing of that; the model has only one field size at each place.",
+        "chart_hint": "How much darker than the line the crossing is in the model, for every distance from the gaze and for your grid.",
+        "eccentricity_axis": "Distance from the gaze",
+        "darkening": "Crossing darker by",
+        "now": "You"
+      },
+      "computed": {
+        "system": "No time step and no differential equation: for straight lines the filtered picture is a closed formula of error functions. The page computes the error function itself, by a series of positive terms, the same in the browser as in the Python model; from x = 6 on it is 1 to within 2·10⁻¹⁷.",
+        "series": "The error function as a series of positive terms: nothing cancels, and each term follows from the one before by one multiplication and one division.",
+        "raster": "Discs and wavy lines are no longer stripes; for them there is no such formula. The page lays one period of the grid on a raster of 128 by 128 cells and filters it exactly, cell by cell, the bells wrapped round the period, since the grid repeats. On straight lines the raster meets the formula to a thousandth.",
+        "cell": "Each cell takes its lightness from how far its middle lies from each edge: half at the edge, all inside, none outside. Where an up line and an across line cross, each place counts once; with discs the lines are grey, a quarter of white.",
+        "left_out": "Left out, and said: the straightness of the lines, which according to Geier and colleagues is what matters; the jumps of the eyes, without which nothing sparkles; the cells of the cortex that answer to lines and edges; that centre, surround and their weight differ from cell to cell and that many field sizes work at each place at once. The numbers are a filter's, not a measured lightness."
+      }
+    },
+    "checks": {
+      "cases": {
+        "hermann": {
+          "gaze": {
+            "title": "Where you look: no spot",
+            "setting": "Squares 1.5°, lines 1° wide; read at the gaze, with a centre of 4.5′.",
+            "reads": "The difference of two Gaussian bells has a total null sum and gives no response to an even surface. The grey spots disappear when one looks directly at a crossing; after Spillmann the small fields at the gaze explain why the illusion tends to be absent there.",
+            "why": "Checks that centre and surround have the same weight: were one too heavy, an all-white place would leave a remainder, and every line would get a false base.",
+            "step": "At the gaze the surround is 0.062° wide; the black lies 0.5° from the crossing's middle, 8.1 widths of the surround. As far as the filter reaches, all is white: naught on the line and at the crossing, but for roundings of 10⁻¹⁵."
+          },
+          "line": {
+            "title": "On a line: 0.519",
+            "setting": "Squares 4°, lines 0.3°, 2° from the gaze: the next lines lie beyond the filter's reach.",
+            "reads": "The probability that a normally distributed quantity lies between L_a and L_b is ½(erf((L_b − μ)/(√2σ)) − erf((L_a − μ)/(√2σ))); the filter is the difference of two Gaussian bells; Spillmann's fields: centres of 4–5′ at the gaze and 1.7° at 15°, the whole field 18′.",
+            "why": "Checks the filtered picture itself, with the standard library's error function instead of the page's series and with the fields worked by hand from Spillmann's numbers: a wrong factor √2, the bells swapped or a wrong field size would move the value.",
+            "step": "2° from the gaze the centre is 4.5′ + (1.7° − 4.5′)·2/15 = 17.5′ across, σ_c = 0.06°, σ_s = 0.24°. Along the line each bell falls wholly on white, across it its share erf(w/(2√2σ)): erf 1.7689 − erf 0.4422 = 0.9876 − 0.4683 = 0.519."
+          },
+          "crossing": {
+            "title": "At the crossing: 0.237 darker",
+            "setting": "Squares 4°, lines 0.3°, 2° from the gaze; read on the line and at the crossing.",
+            "reads": "In a field's centre the receptors excite the ganglion cell when there is more light, in the surround they inhibit it; a crossing is surrounded by more brightness than the middle of a line and looks darker through the stronger inhibition. Geier and colleagues: this is Baumgartner's hypothesis, the generally accepted explanation.",
+            "why": "Checks how the model counts the four arms: if it counted the crossing's middle twice or forgot the surround, the darkening would not match.",
+            "step": "A bell's share on the black is (1 − b)² at the crossing, 1 − b on the line; the filter is the surround's share on the black less the centre's. Line less crossing: (b_c − b_s)(b_c + b_s − 1) = 0.519 · 0.456 = 0.237."
+          },
+          "fovea": {
+            "title": "At the gaze darkest for lines of 5.4′",
+            "setting": "Squares 4°, read at the gaze; sought is the line width at which the crossing is darkest.",
+            "reads": "Spillmann: for a strong illusion the lines' width must match the mean size of the centres; so the centres at the gaze were found to be 4–5′ across, the whole field 18′, and 1.7° at 15° out.",
+            "why": "Checks the filter's shape against the rule by which Spillmann measured the fields: were the surround much wider or narrower, or the centre's width taken otherwise, the best line would lie far from 4.5′.",
+            "step": "Sought by the golden section between 0.05° and 0.3°: darkest at 5.42′, 1.2 times the centre of 4.5′. A quarter is allowed: 'match' and '4–5′' are no exact numbers."
+          },
+          "wavy": {
+            "title": "Wavy lines: the filter keeps its spots",
+            "setting": "The page's grid with wavy lines; compared with straight ones.",
+            "reads": "Geier and colleagues made the illusion disappear totally with simple distortions of the lines, while all preconditions of Baumgartner's hypothesis remain: the stimuli to the fields are pairwise equivalent; were the hypothesis right, the wavy grid would show spots too – but it does not.",
+            "why": "Checks where the model fails, and that it fails honestly: a filter that lost its spots in the wavy grid would contradict Geier and colleagues and would have computed something that is not in it.",
+            "step": "Darkening with wavy lines, on the raster: 0.237; with straight ones, from the formula: 0.236; the ratio 1.006. A tenth is allowed, for the raster against the formula and the lines' slant at the crossings."
+          }
+        }
+      },
+      "symbols": {
+        "hermann_F": "filtered picture",
+        "hermann_K": "difference of the two Gaussian bells",
+        "hermann_L": "lightness, the same everywhere: white",
+        "hermann_FL": "filter on the line, halfway between two crossings",
+        "hermann_FX": "filter at the crossing",
+        "hermann_w": "width of the line: 0.3°",
+        "hermann_sigma": "widths of centre and surround 2° from the gaze: 0.06° and 0.24°",
+        "hermann_b": "shares of centre and surround on the line: erf(w/(2√2σ))",
+        "hermann_wstar": "line width at which the crossing at the gaze is darkest",
+        "hermann_Dc": "diameter of the centre at the gaze after Spillmann: 4–5′",
+        "hermann_ratio": "darkening with wavy lines over that with straight ones"
+      }
+    }
+  }
+}

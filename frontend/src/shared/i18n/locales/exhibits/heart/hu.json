@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "heart": {
+      "at": {
+        "beat": "A szív nem egyenletesen pumpál, hanem lökésekben: minden verésnél valamivel kevesebb mint egyharmad másodperc alatt mintegy 70 ml vért lök az aortába, aztán bezárul a billentyű, és a következő verésig semmi sem érkezik. A vérnyomás mégsem esik közben nullára; csak nagyjából 120 és 80 mmHg között ingadozik.",
+        "here": "Itt egy szív ver az aortájába, amely mögött a test finom erei vannak. Az aorta minden verésnél kitágul, és a vér a verések között is tovább áramlik. Állítsa be, milyen gyorsan ver a szív, mennyit lök ki, mennyire tágulékony az aorta és mennyire szűkek az erek.",
+        "try": "Hagyjon ki egy verést, tegye merevvé az artériákat, mint idős korban, vagy ürítse ki az aortát, és nézze, hogyan telik meg újra verésről verésre. Az oldal egy modellt mutat; egy mért vérnyomásról semmit sem mond."
+      },
+      "view_heart": "A szív, a nyomással táguló aorta és a finom erek, amelyeken át a vér továbbfolyik",
+      "view_pressure": "Az aortában uralkodó nyomás az utolsó négy másodpercben",
+      "view_trick": "Egy verés alatt: amit a szív az aortába pumpál, és ami továbbfolyik a testbe",
+      "scene": {
+        "pressure": "{{p}} mmHg",
+        "open": "billentyű nyitva",
+        "shut": "billentyű zárva",
+        "heart": "szív",
+        "aorta": "aorta",
+        "vessels": "{{q}} ml/s folyik tovább"
+      },
+      "chart": {
+        "axis_s": "másodperc, most = 0",
+        "axis_mmhg": "mmHg",
+        "systolic": "szisztolés {{p}}",
+        "diastolic": "diasztolés {{p}}",
+        "mean": "átlag {{p}}",
+        "caption": "Az aortában uralkodó nyomás az utolsó négy másodpercben, a jelen jobbra. Szaggatottan a beállt verés legnagyobb és legkisebb nyomása, pontozva az átlaga."
+      },
+      "trick": {
+        "caption": "Egy beállt verés alatt: pirossal, amit a szív az aortába pumpál, kékkel, ami a finom erekbe továbbfolyik. A piros területet az aorta felveszi, amíg a billentyű nyitva van, a kéket visszaadja, amikor zárva van: ugyanannyit.",
+        "axis_s": "másodperc",
+        "axis_flow": "ml/s",
+        "in": "a szívből",
+        "up": "felvesz {{ml}} ml-t",
+        "shut": "billentyű zárva",
+        "on": "a testbe",
+        "back": "visszaad {{ml}} ml-t"
+      },
+      "play": {
+        "title": "Szív és aorta",
+        "hint": "A szív magától ver. Az „Aorta kiürítése” üres aortába vereti, a „Verés kihagyása” elhagyja a következő verést. Állítsa be a pulzust, a verővolument, a tágulékonyságot és az ellenállást, vagy válasszon fiatal vagy merev artériákat.",
+        "empty": "Aorta kiürítése",
+        "skip": "Verés kihagyása",
+        "model": "Modell",
+        "two": "Két elem (Frank)",
+        "three": "Három elem",
+        "young": "Fiatal artériák",
+        "stiff": "Merev artériák",
+        "rate": "Pulzus",
+        "rate_unit": "/perc",
+        "rate_hint": "Percenként ennyiszer ver a szív. A kilökés mindig 0,3 s; minél gyorsabban ver, annál kevesebb idő marad a következő verésig. A jel: percenként 75.",
+        "stroke": "Verővolumen",
+        "stroke_hint": "Ennyit lök ki a szív minden verésnél. A jel: 70 ml, nyugalomban.",
+        "compliance": "Tágulékonyság C",
+        "compliance_hint": "Ennyi millilitert vesznek fel a nagy artériák, ha a nyomás 1 mmHg-val nő. A jelek: 1,1 ml/mmHg fiatal artériáknak, a fele merevnek.",
+        "resistance": "Ellenállás R",
+        "resistance_hint": "Ennyi mmHg kell ahhoz, hogy másodpercenként 1 ml folyjon át a finom ereken. A jelek: 1,08 fiatal artériáknak, 15 %-kal több merevnek.",
+        "caption": "A szív az aortába lök; a falát olyan vastagnak rajzoljuk, amilyen nagy benne a nyomás. A finom erekben a pontok olyan gyorsan haladnak, ahogy a vér elfolyik, zárt billentyűnél is.",
+        "systolic_tile": "Szisztolés",
+        "diastolic_tile": "Diasztolés",
+        "mean_tile": "Középnyomás",
+        "tau_tile": "Időállandó τ",
+        "stored_tile": "Zárás után folyik el",
+        "output_tile": "Perctérfogat",
+        "rigid_tile": "Merev cső: csúcs",
+        "status": {
+          "skipped": "Kimarad egy verés: a billentyű zárva marad, az aorta tovább ürül, és a nyomás a következő verésig {{low}} mmHg-ra esik, nem nullára.",
+          "settling": "Még nem állt be: ez a verés {{p}} mmHg-ról indul, a beállt verés {{target}} mmHg-ról. Minden veréssel közelebb kerül a nyomás.",
+          "steady": "Beállt: minden verésnél {{sys}} mmHg-ra emelkedik a nyomás, és a következőig csak {{dia}} mmHg-ra esik, sosem nullára."
+        }
+      },
+      "model": {
+        "intro": "Az aorta és a nagy artériák rugalmas tároló, a mögöttük lévő finom erek ellenállás. Otto Frank 1899-ben ehhez írta fel a Windkessel egyenletét, amely a régi tűzoltófecskendők légkamrájáról kapta a nevét: az a lökésekből egyenletes sugarat csinált; Stephen Hales már 1733-ban hozzá hasonlította az artériákat. Amit a szív élőlényként tesz, a modellben csak három szám: milyen gyakran ver, mennyit lök ki és mennyi ideig.",
+        "windkessel": "Amit a szív bepumpál, vagy továbbfolyik a finom ereken, P/R, vagy kitágítja az artériákat: hogy a nyomás dP-vel nőjön, C·dP-vel több vér kell nekik. A vénák nyomását nullának vesszük.",
+        "windkessel_numbers": "Az oldalon R = 1,08 mmHg·s/ml, az angol Wikipédia számpéldájának 18 Wood-egysége, és C = 1,1 ml/mmHg, úgy választva, hogy a pulzusnyomás a Wikipédia szerint egészséges 40 mmHg körül legyen. Shi és munkatársai Liu és munkatársai nyomán 0,47–1,86 ml/mmHg-et adnak meg, az Asklepios-vizsgálat átlagosan 1,4-et (Bikia és munkatársai).",
+        "inflow": "A szív, mint az angol Wikipédia példájában: egy T_s hosszú félszinuszhullám, aztán semmi a következő verésig. A görbe alatti terület a verővolumen.",
+        "inflow_numbers": "Percenként 75 verésnél egy verés 0,8 s: 0,3 s-ig lök ki a szív, 0,5 s-ig zárva a billentyű (angol Wikipédia). 70 ml-hez a kilökés közepén 366,5 ml/s áramlik; összesen 5,25 l/perc.",
+        "decay": "Zárt billentyűnél semmi sem folyik be, és a nyomás exponenciálisan csökken a τ = RC időállandóval, Westerhof és munkatársai „jellemző lecsengési idejével”.",
+        "decay_numbers": "Itt τ = 1,19 s: a nyomás 0,82 s alatt feleződik, ez több, mint a következő verésig hátralévő 0,5 s. Ezért csak 116-ról 75 mmHg-ra esik.",
+        "mean": "Átlagosan az folyik át a finom ereken, amit a szív pumpál: a középnyomás a perctérfogat szorozva az ellenállással (Klabunde). A tágulékonyság nem változtat rajta, csak azon, mennyire ingadozik körülötte a nyomás.",
+        "mean_numbers": "87,5 ml/s szorozva 1,08 mmHg·s/ml-rel 94,5 mmHg. Ez a legkisebb és a legnagyobb nyomás közötti út 48 %-ánál van. Valódi pulzusnál nagyjából egyharmadnál, 120/80-nál 93 mmHg (Klabunde): a modell pulzusa kerekebb.",
+        "stored": "Amennyivel több van az artériákban a billentyű zárásakor, mint a verés elején, az csak utána folyik tovább.",
+        "stored_numbers": "Egy verés 70 ml-éből 26,7 ml folyik tovább, amíg a billentyű nyitva van, és 43,3 ml, 62 %, csak utána. Közvetlenül a következő verés előtt még 69,7 ml/s folyik, az átlag 80 %-a. Egy merev csőnek mindent azonnal tovább kellene tolnia: a nyomása minden verésnél 396 mmHg-ra ugrana, közben pedig nullára esne.",
+        "three": "Westerhof és munkatársai: a kételemes modell megmagyarázza, hogyan esik a nyomás zárt billentyűnél, a kilökést viszont nem. Egy harmadik elem, a Z_c karakterisztikus impedancia az aorta bejáratánál, minden emlősnél a finom erek ellenállásának mintegy 5–7 %-a, azonnal megemeli a nyomást, amint a vér áramlani kezd.",
+        "three_numbers": "6 %-kal és ugyanakkora teljes ellenállással Z_c = 0,061 mmHg·s/ml. A nyomás ekkor 123 és 70 mmHg között ingadozik, a pulzusnyomás 41,3 helyett 53,3 mmHg, az átlag 94,5 mmHg marad.",
+        "age": "Idős korban, írják Westerhof és munkatársai, az ellenállás 10–20 %-kal nőhet, a tágulékonyság a felére vagy negyedére csökkenhet. A „Merev artériák” 15 %-kal nagyobb ellenállást és fele tágulékonyságot vesz: a nyomás 152 és 71 mmHg között ingadozik, három elemmel 159 és 66 között. Az átlag csak 15 %-kal nő, a pulzusnyomás majdnem megduplázódik, 81,5 mmHg-ra. Az artériák majdnem ugyanannyit vesznek fel, 42,5 ml-t, de a nyomásnak ehhez kétszer akkorát kell emelkednie."
+      },
+      "computed": {
+        "system": "Az egész modell egyetlen lineáris, elsőrendű differenciálegyenlet az artériákban lévő nyomásra, amelyet a szív hajt. A félszinuszhullámmal zárt alakú megoldása van, verésről verésre; az oldal ezt számolja ki ahelyett, hogy kis lépésekben haladna.",
+        "closed": "A kilökés alatt: a lecsengő kezdeti nyomás és a szinuszhullámra adott válasz. Utána a nyomás exponenciálisan csökken a billentyű zárásakori értékéről.",
+        "map": "Minden verés lineárisan képezi le a kezdeténél lévő nyomást a következő verés kezdeténél lévőre. A beállt verés ennek a leképezésnek a fixpontja.",
+        "map_numbers": "Üres aortából az első verés után 36,9 mmHg a nyomás, és minden további verés a = e^(−T/τ) = 0,51 részt hagy meg abból, ami még hiányzik: 7 verés után kevesebb mint 1 % hiányzik. Ha kimarad egy verés, a következőig 38,4 mmHg-ra esik a nyomás.",
+        "solved": "A legnagyobb és a legkisebb nyomást ott találja meg az oldal, ahol dP/dt előjelet vált: a kilökés alatt 600 lépésen keresve és 60-szor felezve. Az átlagot Simpson-szabállyal 2000 szakaszon összegzi, nem a perctérfogat és az ellenállás szorzatából; így az átlag Klabunde képletét ellenőrzi. Próbaként a klasszikus Runge–Kutta-módszer 0,1 ms-os lépésekkel kilenc jegyre eltalálja a nyomást egy verés végén. A böngésző ugyanezeket a képleteket számolja.",
+        "left_out": "Kimaradt: a pulzus mint hullám, amely végigfut az artériákon, és az elágazásokon visszaverődik; a vér tehetetlensége (a négyelemes modell); a nagy nyomásnál csökkenő tágulékonyság; a vénák néhány mmHg-je; a kilökés, amely korán éri el a legnagyobb áramlást, és gyors pulzusnál rövidebb.",
+        "living": "Ahol a test több a modellnél: a hullám és visszaverődései formálják a valódi pulzust, például a billentyű zárása utáni bemélyedést; ezért írja az angol Wikipédia, hogy a hullámmodellek nagyrészt felváltották a Windkesselt. A szív és az erek pedig folyamatosan szabályozzák a pulzust, a verővolument és az ellenállást, amit itt a csúszkák tesznek. Az oldal egy modellt mutat; egy mért vérnyomásról semmit sem mond."
+      },
+      "sweet": {
+        "trick": "Az aorta egy Windkessel, egy rugalmas tároló. Amíg a billentyű nyitva van, a szív sokkal többet pumpál be, mint amennyi a finom ereken elfolyhat; az aorta kitágul, és felveszi a maradékot. Ha a billentyű zárva van, a megfeszült fala továbbnyomja a vért: az elfolyás sosem áll le, és vele együtt megmarad a nyomás.",
+        "numbers": "Minden verés 70 ml-éből 43,3 ml csak akkor folyik tovább, amikor a billentyű már zárva van. A τ = 1,19 s időállandó több mint kétszerese a következő verésig hátralévő 0,5 s-nak. Egy merev csőben a nyomás minden verésnél 396 mmHg-ra ugrana, közben pedig nullára esne."
+      },
+      "symbols": {
+        "Q": "a szívből az aortába folyó vér",
+        "P": "nyomás az aortában",
+        "R": "a finom erek ellenállása",
+        "C": "a nagy artériák tágulékonysága (compliance)",
+        "t": "idő",
+        "Q0": "legnagyobb áramlás, a kilökés közepén",
+        "Ts": "kilökési idő, 0,3 s",
+        "Vs": "verővolumen",
+        "td": "a billentyű zárásának pillanata",
+        "tau": "időállandó, RC",
+        "Pmean": "középnyomás",
+        "CO": "perctérfogat",
+        "f": "szívverés másodpercenként",
+        "dV": "vér, amely csak a billentyű zárása után folyik tovább",
+        "Pc": "nyomás a Windkesselben, az aorta bejárata mögött",
+        "Zc": "karakterisztikus impedancia az aorta bejáratánál",
+        "Rp": "a finom erek ellenállása",
+        "P0": "nyomás a Windkesselben a verés elején",
+        "omega": "π/T_s",
+        "Pn": "nyomás az n-edik verés elején",
+        "T": "egy verés hossza, 60 s osztva a pulzussal",
+        "ab": "ami a kezdeti nyomásból megmarad, és amit a verés hozzáad",
+        "Pstar": "nyomás a beállt verés elején"
+      }
+    },
+    "checks": {
+      "cases": {
+        "heart": {
+          "mean": {
+            "title": "Középnyomás 94,5 mmHg = perctérfogat × ellenállás",
+            "setting": "Az oldal szíve: percenként 75 verés, 70 ml, R = 1,08 mmHg·s/ml, C = 1,1 ml/mmHg, két elem.",
+            "reads": "Klabunde: az artériás középnyomás a perctérfogat szorozva a szisztémás érellenállással, plusz a centrális vénás nyomás; mivel ez többnyire nulla közelében van, MAP ≈ CO × SVR. Adott verővolumennél a tágulékonyság a pulzusnyomást határozza meg, nem a középnyomást. Angol Wikipédia: 120/80 mmHg és 5 l/perc 18 Wood-egységet ad.",
+            "why": "Az oldal által a verésen Simpson-szabállyal összegzett középnyomást veti össze a képlettel: 75/60 · 70 ml = 87,5 ml/s, szorozva 1,08-dal 94,5 mmHg. Megengedett: 10⁻⁹."
+          },
+          "decay": {
+            "title": "Kimarad egy verés: a nyomás harmada marad",
+            "setting": "Az oldal szíve; egy beállt verés után a következő kimarad.",
+            "reads": "Angol Wikipédia: zárt aortabillentyűnél semmi sem folyik be, és P(t) = P(t_d)·e^(−(t − t_d)/(RC)). Westerhof és munkatársai: a nyomás exponenciálisan cseng le, RC jellemző lecsengési idővel.",
+            "why": "Azt ellenőrzi, mennyi marad a billentyű zárásakori nyomásból, amikor a kimaradt verés utáni verés elkezdődik: 0,5 s és egy teljes, 0,8 s-os verés, összesen 1,3 s, e^(−1,3/1,188) = 0,3348. Megengedett: 10⁻¹⁰."
+          },
+          "tau": {
+            "title": "Az időállandó a pulzusból: 1,19 helyett 1,17 s",
+            "setting": "Az oldal szíve: percenként 75 verés, 70 ml, R = 1,08 mmHg·s/ml, C = 1,1 ml/mmHg, két elem.",
+            "reads": "Bikia és munkatársai: a kételemes modellben a diasztolés nyomásesés időállandója R szorozva C-vel; mérésekből τ = k′·T·MBP/cPP alakban becsülik. Az Asklepios-vizsgálat 2263 résztvevőjére k′ = 0,64 illik, átlagosan 5,5 % eltéréssel.",
+            "why": "Az oldal időállandóját, 1,08 · 1,1 = 1,188 s, veti össze a közép- és pulzusnyomásából adódó becsléssel: 0,64 · 0,8 s · 94,5/41,31 = 1,171 s, 1,4 % eltérés. Megengedett: a vizsgálat 5,5 %-a."
+          },
+          "stored": {
+            "title": "Nagyjából 35 ml helyett 43,3 ml tárolva",
+            "setting": "Az oldal szíve: percenként 75 verés, 70 ml, R = 1,08 mmHg·s/ml, C = 1,1 ml/mmHg, két elem.",
+            "reads": "Német Wikipédia: egy fiatal felnőttnél nagyjából 35 ml, a normális verővolumen mintegy fele tárolódik átmenetileg.",
+            "why": "Azt ellenőrzi, mennyi vért enged az oldal csak a billentyű zárása után továbbfolyni: a 70 ml-ből 43,3 ml-t, 24 %-kal többet 35 ml-nél. A „nagyjából” és a „mintegy” nem pontos számok, és a modell kilökése az egyenletes félszinuszhullám; megengedett: 30 %."
+          },
+          "sv_pp": {
+            "title": "Verővolumen per pulzusnyomás: 54 %-kal túl sok",
+            "setting": "Az oldal szíve: percenként 75 verés, 70 ml, R = 1,08 mmHg·s/ml, C = 1,1 ml/mmHg, két elem.",
+            "reads": "Westerhof és munkatársai: a verővolumen egy része már a finom ereken át elhagyja az artériákat; ezért a verővolumen és a pulzusnyomás hányadosa túlbecsli a tágulékonyságot, akár 60 %-kal.",
+            "why": "Az oldal verővolumen per pulzusnyomás értékét, 70/41,31 = 1,694 ml/mmHg, veti össze az 1,1-es tágulékonysággal: 1,54-szerese, 3,7 %-kal a forrás legnagyobb, 1,6-szoros értéke alatt. Megengedett: 10 %."
+          }
+        }
+      },
+      "symbols": {
+        "heart_Pmean": "középnyomás",
+        "heart_CO": "perctérfogat",
+        "heart_R": "a finom erek ellenállása",
+        "heart_f": "szívverés másodpercenként, 75/60",
+        "heart_Vs": "verővolumen, 70 ml",
+        "heart_Ptd": "nyomás a billentyű zárásakor",
+        "heart_since": "a billentyű zárása óta eltelt idő",
+        "heart_C": "a nagy artériák tágulékonysága (compliance)",
+        "heart_T": "egy verés hossza, 0,8 s",
+        "heart_Ts": "kilökési idő, 0,3 s",
+        "heart_tau": "időállandó",
+        "heart_k": "az Asklepios-vizsgálathoz illesztett tényező",
+        "heart_PP": "pulzusnyomás: a legnagyobb mínusz a legkisebb nyomás",
+        "heart_dV": "vér, amely csak a billentyű zárása után folyik tovább",
+        "heart_Pends": "nyomás a billentyű zárásakor és a verés elején"
+      }
+    }
+  }
+}

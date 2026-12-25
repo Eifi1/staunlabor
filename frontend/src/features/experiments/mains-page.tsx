@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/mains";
 import { ExhibitFrame } from "./exhibit-frame";
 import { MainsComputed, MainsModel, MainsTrick } from "./mains-sections";
 import { FrequencyChart, SceneView, SharesChart } from "./mains-views";
@@ -83,6 +84,7 @@ export function MainsPage() {
   return (
     <ExhibitFrame
       exhibit="mains"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.mains.at.wheels")}</p>

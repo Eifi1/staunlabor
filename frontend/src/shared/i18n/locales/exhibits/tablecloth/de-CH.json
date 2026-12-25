@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "tablecloth": {
+      "at": {
+        "setup": "Auf einem gedeckten Tisch steht ein Teller, 40 cm vom hinteren Rand des Tuchs und 40 cm von der Tischkante, über die das Tuch hängt. Statt des Tellers kann ein Glas Wasser oder eine volle Flasche dastehen.",
+        "pull": "Fassen Sie das hängende Ende und reissen Sie: Das Tuch schiesst unter dem Teller hervor, und der Teller bewegt sich kaum. Ziehen Sie dagegen langsam, kommt er mit dem Tuch mit, über die Kante und auf den Boden.",
+        "classic": "Ein Klassiker der Zauberkünstler und der Physikvorlesungen. Oft wird er allein mit der Trägheit erklärt; den Ausschlag gibt die Reibung zwischen Teller und Tuch."
+      },
+      "view_scene": "Der Tisch von der Seite: das Tuch, das Geschirr, die ziehende Hand",
+      "view_chart": "Das Tempo des Geschirrs und das des Tuchs über der Zeit",
+      "view_trick": "Wie weit das Geschirr rutscht, je nachdem, wie schnell das Tuch gezogen wird",
+      "play": {
+        "title": "Das Tuch wegziehen",
+        "hint": "Stellen Sie das Tempo ein und drücken Sie «Ziehen», oder wischen Sie in der Zeichnung am Ende des Tuchs: Das Tempo Ihres Wischens ist das des Zugs. Der Zug wird verlangsamt gezeigt.",
+        "pull": "Ziehen",
+        "just": "Gerade schnell genug",
+        "dish": "Geschirr",
+        "dish_plate": "Teller",
+        "dish_glass": "Wasserglas",
+        "dish_bottle": "Flasche",
+        "slow": "Zeitlupe",
+        "speed": "Zug",
+        "speed_hint": "Wie schnell die Hand das Tuch wegzieht, vom ersten Augenblick an (der Ruck selbst gilt als plötzlich). Die Marke: gerade schnell genug für weniger als 2 cm.",
+        "cloth": "Reibung auf dem Tuch μ_D",
+        "cloth_hint": "Gleitreibung zwischen Geschirr und Tuch: 0.16 hat die UCSB für einen Teller auf einem Tischtuch gemessen, 0.2 nimmt die Olympiade-Aufgabe. Seide ist glatter, Leinen und Wolle sind rauer.",
+        "table": "Reibung auf dem Tisch μ_T",
+        "table_hint": "Gleitreibung zwischen Geschirr und blankem Tisch (angenommen: 0.4, wie in der Olympiade-Aufgabe). Sie bremst das Geschirr, sobald das Tuch weg ist.",
+        "behind": "Tuch hinter dem Geschirr L",
+        "behind_hint": "Wie weit das Tuch hinter das Geschirr reicht: So viel Tuch muss unter ihm durchrutschen.",
+        "edge": "Geschirr bis zur Tischkante D",
+        "edge_hint": "Wie weit das Geschirr von der Kante steht, über die das Tuch gezogen wird; darüber hinaus fällt es.",
+        "caption": "Der Tisch von der Seite, der Fall zum Boden verkürzt gezeichnet. Gestrichelt: wo das Geschirr stand; der Strich: 2 cm weiter.",
+        "two_cm": "2 cm",
+        "swipe": "am Tuchende wischen",
+        "slip": "Unter dem Tuch",
+        "off": "Tempo beim Verlassen",
+        "impulse": "Kraftstoss der Reibung",
+        "moved": "Gerutscht",
+        "rides_note": "fährt mit",
+        "falls_note": "fällt herunter",
+        "leave": "Verlässt das Tuch ab",
+        "stay": "Bleibt auf dem Tisch ab",
+        "target": "Unter 2 cm ab",
+        "lift": "Kante hebt sich ab μ",
+        "status": {
+          "ready": "Gedeckt. Die Hand zieht mit {{v}} m/s.",
+          "pulling": "Das Tuch wird gezogen …",
+          "stays": "{{dish}}: verlässt das Tuch nach {{t}} s mit {{u}} m/s und bleibt {{moved}} cm weiter stehen – {{cloth}} cm auf dem Tuch, {{table}} cm auf dem Tisch.",
+          "under": "Weniger als 2 cm: Der Trick ist gelungen.",
+          "falls": "{{dish}}: verlässt das Tuch nach {{t}} s mit {{u}} m/s, rutscht aber über die Tischkante und fällt.",
+          "rides": "{{dish}}: zu langsam – nach {{t}} s so schnell wie das Tuch, fährt mit und fällt vom Tisch.",
+          "edge_on_cloth": "{{dish}}: noch auf dem Tuch an der Tischkante – fällt.",
+          "lifts_cloth": "Auf dem Tuch hebt sich die hintere Kante: {{mu}} · {{h}} cm ist mehr als {{r}} cm – Kippgefahr.",
+          "lifts_table": "Beim Bremsen auf dem Tisch hebt sich die vordere Kante: {{mu}} · {{h}} cm ist mehr als {{r}} cm – Kippgefahr."
+        }
+      },
+      "chart": {
+        "caption": "Das Tempo des Geschirrs (die Fläche darunter ist sein Weg) und das des Tuchs; der Punkt: wo es das Tuch verlässt.",
+        "cloth": "Tuch",
+        "axis_time": "Zeit in s, bis",
+        "axis_speed": "Tempo in m/s"
+      },
+      "trick": {
+        "caption": "Wie weit das Geschirr bei jedem Zug rutscht, auf logarithmischen Achsen; gestrichelt: die Grenze des schnellen Zugs, ein Viertel bei jeder Verdoppelung. Schattiert: so langsam, dass es mitfährt.",
+        "rides": "fährt mit",
+        "edge": "Tischkante",
+        "two_cm": "2 cm",
+        "axis_speed": "Zug in m/s",
+        "axis_slide": "Rutschweg in cm"
+      },
+      "model": {
+        "intro": "Solange das Tuch unter dem Geschirr durchrutscht, zieht die Gleitreibung es mit; sobald der hintere Rand des Tuchs durch ist, bremst der blanke Tisch. Beide Kräfte sind bei jedem Tempo gleich (das Reibungsgesetz von Coulomb), und das Modell nimmt den Zug der Hand als plötzlich und danach gleichmässig, wie es die Aufgabe «Zaubertrick» der deutschen Auswahl zur Internationalen Physik-Olympiade 2024 tut.",
+        "friction": "Das Tuch zieht das Geschirr mit seinem Gewicht mal der Reibungszahl; durch seine Masse geteilt, ergibt das seine Beschleunigung: für jedes Geschirr dieselbe, ob schwer oder leicht.",
+        "leave_intro": "Das Tuch läuft mit v weiter, das Geschirr beschleunigt aus der Ruhe. Der hintere Rand des Tuchs, L hinter dem Geschirr, ist unter ihm durch, wenn das Tuch L weiter gekommen ist als das Geschirr.",
+        "leave": "Die Zeit, in der das Tuch unter dem Geschirr durchrutscht: die kleinere Lösung der quadratischen Gleichung. Unter dem Tempo √(2μ_D·g·L) gibt es keine: Das Geschirr wird zuerst so schnell wie das Tuch und fährt mit.",
+        "leave_numbers": "Beim Start der Seite, 1.5 m/s mit den 0.16 der UCSB und 40 cm Tuch hinter dem Teller, rutscht das Tuch 0.32 s lang unter ihm durch. Unter 1.12 m/s fährt der Teller mit und fällt vom Tisch.",
+        "impulse": "Der Kraftstoss der Reibung ist ihre Kraft mal die Zeit, in der sie wirkt; er ist der Impuls, mit dem das Geschirr das Tuch verlässt.",
+        "impulse_numbers": "Am 0.6 kg schweren Teller zieht die Reibung 0.32 s lang mit 0.94 N: 0.30 N·s, so verlässt er das Tuch mit 0.50 m/s. Ein schnellerer Zug verkleinert nicht die Kraft, nur die Zeit.",
+        "slide": "Wie weit das Geschirr kommt: beschleunigt auf dem Tuch, dann gebremst auf dem Tisch, beides mit dem Tempo u, mit dem es das Tuch verlässt.",
+        "slide_numbers": "Der Teller rutscht 8.1 cm auf dem Tuch und 3.2 cm auf dem Tisch: 11.3 cm insgesamt. Glas und Flasche rutschen genauso weit – die Masse kürzt sich heraus; nur ihr Kraftstoss wächst mit ihr, 0.23 und 0.63 N·s.",
+        "least": "Der langsamste Zug, der das Geschirr höchstens s von seinem Platz lässt: die Formel des Rutschwegs umgekehrt, t* die Zeit, die das Tuch dafür unter ihm durchrutschen darf.",
+        "least_numbers": "Für weniger als 2 cm braucht es 3.07 m/s; um überhaupt auf dem Tisch zu bleiben, 1.14 m/s. Auf dem Tisch der Olympiade-Aufgabe, eine Vase in der Mitte eines runden Tischs von 30 cm Radius, mit 0.2 und 0.4, sind es 1.1 m/s, und die Vase bleibt dann genau an der Kante stehen.",
+        "fast": "Schnell gezogen, ist der Rand des Tuchs nach etwa L/v durch, und der Rutschweg fällt mit dem Quadrat des Tempos.",
+        "fast_numbers": "Doppelt 3.07, also 6.14 m/s, lässt den Teller 4.7 mm rutschen: etwa ein Viertel. Bei 10 m/s sind es 1.8 mm.",
+        "tip_intro": "Hohes Geschirr kann kippen: Die Reibung zieht an seinem Fuss, seine Trägheit wirkt in seinem Schwerpunkt, h darüber. Der Druck unter dem Fuss verschiebt sich um μ·h, um es aufrecht zu halten, und über den Rand r des Fusses hinaus kann er es nicht.",
+        "tip": "Das Geschirr beginnt zu kippen, wenn die Reibungszahl mal die Höhe seines Schwerpunkts grösser ist als der halbe Fuss – auf dem Tuch nach hinten, beim Bremsen auf dem Tisch nach vorn. Hergeleitet (Mechanics Map, «Slipping vs. Tipping»); ob es dann umfällt, rechnet die Seite nicht.",
+        "tip_numbers": "Die volle Flasche, ihr Schwerpunkt 11 cm hoch auf einem Fuss von 3.7 cm Radius, hebt beim Bremsen auf dem Tisch die vordere Kante: 0.4 · 11 cm = 4.4 cm. Das Wasserglas erst ab 0.64, der Teller nie (7.5)."
+      },
+      "computed": {
+        "system": "Das ganze Modell ist eine Bewegungsgleichung des Geschirrs, deren rechte Seite zwischen drei Konstanten wechselt: solange das Tuch unter ihm durchrutscht, solange es mitfährt, und auf dem blanken Tisch; über die Tischkante fällt es frei zum Boden, 0.75 m tiefer.",
+        "phases": "Die Beschleunigung des Geschirrs, Phase um Phase: die der Reibung, μ_D·g, solange das Tuch noch unter ihm und schneller ist, keine, solange es mit dem Tempo des Tuchs mitfährt, die des Tischs, −μ_T·g, sobald das Tuch weg ist, bis es steht.",
+        "solved": "Jede Phase ist eine Bewegung mit konstanter Beschleunigung, exakt gelöst; jeder Wechsel – der Rand des Tuchs durch, gleiches Tempo, die Tischkante, der Halt, der Boden – ist die Lösung einer quadratischen Gleichung. Keine Zeitschritte: Der Browser rechnet aus diesen geschlossenen Formen Bild für Bild, wo das Geschirr gerade ist (an der Engine geprüft).",
+        "left_out": "Weggelassen: wie die Hand das Tuch auf Tempo bringt (ein echter Ruck dauert Millisekunden, in denen die Reibung länger wirkt); die Haftreibung, die der plötzliche Ruck sofort bricht (die UCSB hat 0.19 gemessen); Masse, Dehnung und Falten des Tuchs – eine Falte drückt gegen die Seite des Geschirrs; der Winkel des Zugs über die Kante; umfallendes Geschirr; schwappendes Wasser; Rollen, Hüpfen und die Luft."
+      },
+      "sweet": {
+        "trick": "Der Trick ist nicht, dass das Geschirr zu schwer wäre: Die Reibung zieht jedes Geschirr mit demselben Anteil seines Gewichts, bei jedem Tempo. Es ist die Zeit. Schnell gezogen, ist das Tuch weg, bevor die Reibung dem Geschirr viel Tempo gegeben hat – und der Rutschweg wächst mit dem Quadrat dieses Tempos.",
+        "numbers": "Bei 1.5 m/s rutscht das Tuch 0.32 s lang unter dem Teller durch, bei 3.07 m/s 0.135 s, bei 6.14 m/s 0.066 s; der Teller rutscht 11.3 cm, 2 cm und 4.7 mm."
+      },
+      "symbols": {
+        "F": "Kraft der Reibung auf das Geschirr",
+        "muD": "Gleitreibungszahl zwischen Geschirr und Tuch",
+        "m": "Masse des Geschirrs",
+        "g": "Erdbeschleunigung, 9.80665 m/s²",
+        "a": "Beschleunigung des Geschirrs auf dem Tuch",
+        "v": "Tempo des Tuchs",
+        "t1": "Zeit, in der das Tuch unter dem Geschirr durchrutscht",
+        "L": "wie weit das Tuch hinter das Geschirr reicht",
+        "J": "Kraftstoss der Reibung",
+        "u": "Tempo des Geschirrs beim Verlassen des Tuchs",
+        "s": "Rutschweg des Geschirrs insgesamt",
+        "muT": "Gleitreibungszahl zwischen Geschirr und Tisch",
+        "vs": "langsamster Zug für einen Rutschweg von höchstens s",
+        "tstar": "Zeit, die das Tuch dafür unter dem Geschirr durchrutschen darf",
+        "mu": "Reibungszahl unter dem Fuss des Geschirrs",
+        "h": "Höhe des Schwerpunkts des Geschirrs",
+        "r": "von der Mitte des Fusses bis zu seinem Rand",
+        "x": "Ort des Geschirrs, von seinem Platz aus",
+        "t": "Zeit seit Beginn des Zugs",
+        "mus": "Reibungszahlen auf dem Tuch und auf dem Tisch"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tablecloth": {
+          "least_speed": {
+            "title": "Der Tisch der Olympiade-Aufgabe: 1.1072 m/s",
+            "setting": "Eine Vase in der Mitte eines runden Tischs von 30 cm Radius, so gross wie sein Tuch, μ_D = 0.2, μ_T = 0.4: der langsamste Zug, bei dem sie auf dem Tisch bleibt.",
+            "reads": "Das Tuch wird mit gleichbleibendem Tempo gezogen; die Reibungskräfte auf Tuch und Tisch hängen nicht vom Tempo des Rutschens ab, F_D = μ_D·m·g und F_T = −μ_T·m·g. Das kleinste Tempo ist v_min = (√(1 + μ_D/μ_T) + 1/√(1 + μ_D/μ_T))·√(R·μ_D·g/2) = 1.1 m/s für R = 30 cm, μ_D = 0.2, μ_T = 0.4.",
+            "why": "Prüft den langsamsten Zug, bei dem das Geschirr auf dem Tisch bleibt, an der geschlossenen Formel der Quelle. Von Hand: (√1.5 + 1/√1.5)·√(0.3 · 0.2 · 9.80665/2) = 2.04124 · 0.54240 = 1.1072 m/s; die Quelle rundet mit g = 9.81 auf 1.1."
+          },
+          "at_edge": {
+            "title": "Bei diesem Tempo hält sie an der Kante: 30 cm",
+            "setting": "Der Tisch der Olympiade-Aufgabe, gezogen mit seinem kleinsten Tempo, 1.1072 m/s.",
+            "reads": "Der ganze Rutschweg der Vase ist d = v²_Vase/(2g)·(1/μ_D + 1/μ_T); beim kleinsten Tempo ergibt sich d = R: Die Vase bleibt genau an der Tischkante stehen.",
+            "why": "Prüft den Weg des Geschirrs auf der Seite, Phase um Phase – auf dem Tuch, dann gebremst auf dem Tisch –, an der Aussage der Quelle, dass die Vase beim kleinsten Tempo an der Kante hält."
+          },
+          "off_speed": {
+            "title": "Vom Tuch bei 2 m/s: 0.3198 m/s",
+            "setting": "Der Tisch der Olympiade-Aufgabe, das Tuch mit 2 m/s gezogen.",
+            "reads": "Das grösste Tempo der Vase ist ihr Tempo in dem Moment, in dem sie vom Tuch rutscht: v_Vase = μ_D·g·t = v·(1 − √(1 − 2μ_D·g·R/v²)). Das Tuch ist dabei (1 + x)·R weit mit v gezogen worden, die Vase x·R weit mit der Beschleunigung μ_D·g gerutscht.",
+            "why": "Prüft, wann der Rand des Tuchs auf der Seite unter dem Geschirr durch ist und wie schnell es dann ist. Von Hand: 2 · (1 − √(1 − 2 · 0.2 · 9.80665 · 0.3/4)) = 0.3198 m/s, nach 0.163 s."
+          },
+          "slide": {
+            "title": "Der Start der Seite: 11.27 cm",
+            "setting": "Der Teller der Seite, 40 cm vom hinteren Rand des Tuchs und von der Tischkante, μ_D = 0.16 (gemessen von der UCSB), μ_T = 0.4, mit 1.5 m/s gezogen.",
+            "reads": "Der ganze Rutschweg ist d = v²_Vase/(2g)·(1/μ_D + 1/μ_T), mit v_Vase = v·(1 − √(1 − 2μ_D·g·R/v²)). Die UCSB hat einen Teller auf ihrem Tischtuch gemessen: μ_s = 0.19, μ_k = 0.16 (11.85 N, um ihn unter 73.2 N rutschen zu lassen); Glas und Besteck wohl kaum anders.",
+            "why": "Prüft den Start der Seite an der Formel der Quelle, mit dem Tuch hinter dem Teller und dem Platz bis zur Kante beide 40 cm. Von Hand: u = 0.5026 m/s, d = 0.5026²/(2 · 9.80665) · (1/0.16 + 1/0.4) = 11.27 cm."
+          },
+          "leave_speed": {
+            "title": "Langsamer als 1.0848 m/s, fährt sie mit",
+            "setting": "Der Tisch der Olympiade-Aufgabe mit 1.09 m/s gezogen, knapp darüber: Die Vase verlässt das Tuch, ist aber zu schnell, um auf dem Tisch zu halten.",
+            "reads": "κ ist das Tempo des Tuchs geteilt durch das Tempo, das die Vase mit μ_D·g über den ganzen Radius erreichen würde, √(2μ_D·g·R). Eine Zeit für das Verlassen des Tuchs gibt es nur für κ ≥ 1; darunter wird die Vase so schnell wie das Tuch und mit ihm vom Tisch gezogen.",
+            "why": "Prüft den langsamsten Zug, bei dem das Geschirr das Tuch verlässt, an κ = 1 der Quelle. Von Hand: √(2 · 0.2 · 9.80665 · 0.3) = 1.0848 m/s."
+          },
+          "impulse": {
+            "title": "Der Kraftstoss der Reibung beim Start: 0.3016 N·s",
+            "setting": "Der Start der Seite: der Teller von 0.6 kg, μ_D = 0.16, der Rand des Tuchs 40 cm hinter ihm, mit 1.5 m/s gezogen.",
+            "reads": "Die Reibungskraft beim Gleiten ist μ_k mal die Normalkraft, und die Gleitreibung hängt nicht vom Tempo ab. Ein Kraftstoss ist die Änderung des Impulses, J = ∫F dt = m·v₂ − m·v₁. Das Tuch kommt v·t weit, der mit μ_D·g beschleunigte Teller ½·μ_D·g·t².",
+            "why": "Prüft den Kraftstoss auf der Seite und den Impuls des Tellers. Von Hand: t aus 1.5·t − ½ · 0.16 · 9.80665 · t² = 0.4 mit der Lösungsformel, 0.3203 s; J = 0.16 · 0.6 kg · 9.80665 m/s² · 0.3203 s = 0.9414 N · 0.3203 s = 0.3016 N·s.",
+            "step": "Keine Quelle nennt den Kraftstoss der Reibung des Tuchs. Die Reibung μ_D·m·g ist konstant, solange das Tuch rutscht, also ist ihr Kraftstoss ∫F dt die Kraft mal die Zeit t, die das Tuch zum Durchrutschen braucht, und das ist der Impuls m·u, mit dem der Teller das Tuch verlässt."
+          }
+        }
+      },
+      "symbols": {
+        "tablecloth_vmin": "langsamster Zug, bei dem die Vase auf dem Tisch bleibt",
+        "tablecloth_muD": "Gleitreibung zwischen Vase und Tuch",
+        "tablecloth_muT": "Gleitreibung zwischen Vase und Tisch",
+        "tablecloth_R": "Radius des Tischs: Tuch hinter der Vase und Platz bis zur Kante",
+        "tablecloth_d": "Rutschweg der Vase insgesamt",
+        "tablecloth_vV": "Tempo der Vase, wenn sie vom Tuch rutscht",
+        "tablecloth_v": "Tempo des Tuchs",
+        "tablecloth_kappa": "Tempo des Tuchs durch das Tempo, das die Vase über den Radius erreichen würde",
+        "tablecloth_v1": "langsamster Zug, bei dem die Vase das Tuch verlässt",
+        "tablecloth_J": "Kraftstoss der Reibung",
+        "tablecloth_m": "Masse des Tellers",
+        "tablecloth_t": "Zeit, in der das Tuch unter dem Teller durchrutscht"
+      }
+    }
+  }
+}

@@ -7,6 +7,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/keys";
 import { ExhibitFrame } from "./exhibit-frame";
 import { DuelCard } from "./keys-duel";
 import { KeysComputed, KeysModel, KeysTrick } from "./keys-sections";
@@ -99,6 +100,7 @@ export function KeysPage() {
   return (
     <ExhibitFrame
       exhibit="keys"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.keys.at.room")}</p>

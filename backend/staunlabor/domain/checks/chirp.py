@@ -8,7 +8,7 @@ quadrupole formula in LIGO's own paper (derived: the source gives the general
 formula, the page's stands for two points on a circle).
 
 There is no time loop: the page draws the browser port (``simulate/chirp.ts``),
-held to this engine by ``engine-cases.json``; what is measured here is the
+held to this engine by ``simulate/cases``; what is measured here is the
 engine's :func:`figures`, the numbers the page shows.
 """
 

@@ -6,6 +6,7 @@ import type { SalesmanRequest } from "@/shared/types/experiments";
 import { WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/salesman";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { IconAction, RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
@@ -87,6 +88,7 @@ export function SalesmanPage() {
   return (
     <ExhibitFrame
       exhibit="salesman"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.salesman.at.board")}</p>

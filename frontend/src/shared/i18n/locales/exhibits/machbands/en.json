@@ -1,0 +1,149 @@
+{
+  "experiments": {
+    "machbands": {
+      "at": {
+        "picture": "An even dark grey on the left, an even light one on the right, a transition between them. Where it begins, one usually sees a dark line; where it ends, a bright one. Neither has been drawn.",
+        "try": "Run the meter over it: to the left and right of the transition the light stays the same everywhere. Cover the transition, or make it narrower until only a hard edge is left. Your own eyes do the measuring; the page stores and sends nothing.",
+        "history": "The physicist Ernst Mach described the stripes in 1865. He suspected that neighbouring cells of the retina inhibit one another. In 1956 Hartline, Wagner and Ratliff measured such an inhibition in the eye of the horseshoe crab: light on a neighbour damps the answer of a single facet of the eye, the more so the closer the neighbour."
+      },
+      "view": "Dark grey on the left, light grey on the right, a transition between them; below, the curve of the light with the meter",
+      "view_covered": "A grey sheet covers the transition, two even areas are left on either side; below, the curve of the light",
+      "chart": {
+        "subtraction": "one subtraction",
+        "evened": "nine filters",
+        "band": "height of the bright line, % of the difference",
+        "ramp": "width of the transition, % of the picture",
+        "caption": "How high the two calculations draw the bright line, with the starting values. At the far left stands the hard edge."
+      },
+      "play": {
+        "title": "The eye against the meter",
+        "hint": "Just look at first. Then cover the transition, turn it into a hard edge and add the calculations.",
+        "cover": "Cover",
+        "uncover": "Uncover",
+        "harden": "Hard edge",
+        "soften": "Transition",
+        "curve": "Curve below the picture",
+        "curve_light": "light only",
+        "curve_subtraction": "one subtraction",
+        "curve_evened": "nine filters",
+        "caption_light": "Above, the picture; below, the light along it, in per cent of white. The curve has no peak: on the left and right it is flat.",
+        "caption_subtraction": "Added in colour: what is left of a place when part of the light around it is taken off. At the ends of the transition the curve overshoots, as long as anything is taken off.",
+        "caption_evened": "Added in colour: the answer of nine filters of different widths, evened out against one another. Peaks stand at the ends of a transition, hardly any at the hard edge.",
+        "ramp": "Width of the transition",
+        "ramp_hint": "In per cent of the picture’s width. 0 is a hard edge.",
+        "meter": "Place of the meter",
+        "meter_hint": "From left to right, in per cent of the picture’s width. It measures the light of the picture, under the sheet too.",
+        "share": "Share taken off",
+        "share_hint": "Which part of the mean light around a place is taken off. The starting value of 30 % is assumed, not measured.",
+        "reach": "Reach of the subtraction",
+        "reach_hint": "How far around the mean is taken: the standard deviation of a bell curve, in per cent of the picture’s width. The starting value of 3 % is assumed too.",
+        "light_tile": "Light at the meter",
+        "level": "grey value {{n}} of 255",
+        "subtraction_tile": "Bright line, one subtraction",
+        "evened_tile": "Bright line, nine filters",
+        "reads": "in % of the difference between light and dark; at the meter the calculation gives {{v}} %",
+        "status": {
+          "covered": "The transition is covered. Two even areas are left: 10 % of the light of white on the left, 70 % on the right.",
+          "edge": "A hard edge: in experiments no such lines were seen here.",
+          "edge_subtraction": "This is just where the simple subtraction expects the strongest, the nine filters hardly any.",
+          "edge_nothing": "Nothing is taken off, so the subtraction expects no lines anywhere, the nine filters hardly any here.",
+          "narrow": "A narrow transition: the lines become narrow as well. At the hard edge, according to the experiments, they are gone.",
+          "ramp": "Do you see a dark line at the lower end of the transition and a bright one at the upper end? Neither is in the picture."
+        }
+      },
+      "model": {
+        "intro": "The eye is no light meter. In the retina already, cells answer to differences: light at their own place excites them, light beside it inhibits them. The page works this out in two ways, along a single line through the picture.",
+        "reading": "The simple subtraction: the light at the place, less a part of the mean light around it. The denominator makes an even area give its own light. Around the upper end of the transition it is still darker on one side, so less is taken off and the place looks brighter. At the lower end it is the other way round.",
+        "overshoot": "This is how far the curve overshoots, as a part of the difference between light and dark: I at the hard edge, II at the end of a transition at least three times as wide as the reach. With the starting values that is 21.4 % and 2.6 %.",
+        "fails": "This puts lines in the right place. But they should be strongest at the hard edge, and that is just where none were seen in the experiments. So the simple subtraction is not enough by itself. In 2014 Frederick Kingdom proposed a calculation that gets both right.",
+        "filter": "He takes nine filters, each twice as wide as the one before. Each answers mainly where the light changes its slope: bright at the upper end, dark at the lower. This is one filter’s answer to a picture that rises by 1. At a hard edge all nine answer equally strongly, at a transition the narrow ones more weakly than the wide ones.",
+        "evening": "Then he evens the filters out: whichever answers strongly is damped more. At a transition the narrow filters come off better, and the ends stand out. At a hard edge all are equally strong, so nothing is shifted.",
+        "result": "In this model a line of 5.9 % stands at the transition of the starting values, and 1.3 % is left at the hard edge. That rest is a broad, shallow sag, not a line. According to Kingdom one does see a slight, broad brightening and darkening at a hard edge, which does not count among Mach’s lines. In the model it arises because still wider filters are missing.",
+        "others": "This does not settle the matter. Other models let the brain take the picture apart into edges and bars, and others again explain the lines by habit, because curved surfaces often really carry such highlights. Kingdom himself writes that his calculation still has to be tested against new measurements. And a staircase of even greys, often mistaken for Mach’s stripes, is another illusion: 14 of 23 people saw its steps as uneven, and in front of a gradient running the other way nobody did, although the staircase was the same.",
+        "hermann_link": "There, too, the subtraction helps only halfway:",
+        "samegrey_link": "The same comparison with the surroundings, for whole areas:"
+      },
+      "symbols": {
+        "R": "what the cell reports, as light",
+        "L": "light at the place, share of white",
+        "w": "part taken off, 0 to 0.5",
+        "M": "mean light around, weighted by a bell curve",
+        "B": "height of the bright line, part of the difference between light and dark",
+        "s": "reach of the subtraction, standard deviation",
+        "widths": "picture widths",
+        "W": "width of the transition",
+        "A": "answer of the filter",
+        "sigma": "width of the filter, 0.007 to 1.79",
+        "uv": "distance from the upper and from the lower end of the transition",
+        "g": "gain of the filter",
+        "a": "its strongest answer to this picture",
+        "mean": "mean of the nine strongest answers",
+        "k": "strength of the evening-out, 0.5",
+        "L0": "light of the dark area and difference to the light one",
+        "x": "place, from the middle of the transition",
+        "J": "mean of a slope that begins at zero",
+        "phi": "bell curve and the area to the left under it"
+      },
+      "computed": {
+        "system": "Nothing moves here, so there is no equation over time. In the transition the light rises in a straight line; the screen gets grey values for it by the sRGB curve, 89 on the left and 218 on the right.",
+        "mean": "At a straight transition the mean around a place has a closed formula, derived here. At the hard edge the area under the bell curve is what remains of it.",
+        "nine": "The nine filters need no sum over the picture either. Only their strongest answer is found by repeated halving. Kingdom’s figures do not quite fit together: nine filters from 0.007 to 0.43 picture widths cannot each be twice the last. The page keeps the number and the doubling, and the widest is then 1.79. For the strongest answer it takes the peak. The height of a line, on this page, is the highest value from the end of the transition on, less the value a tenth of the picture further.",
+        "left_out": "Left out: the blur of the eye, the distance to the screen, the second direction in the picture, and that the eye’s answer does not grow in step with the light. The screen draws the transition in at most 129 steps; when it is wide, fine steps may show. Equal numbers are equal light only on a screen that is equally bright everywhere."
+      },
+      "sweet": {
+        "trick": "The trick: the eye mainly reports where something changes. Within an even area one place is like its neighbour, at the end of the transition no longer. There the curve of the light bends, and the eye turns the bend into a line. Outlines stand out this way, even when the difference is faint.",
+        "edge": "A bend is enough, a jump is not: at the hard edge the lines disappear. That is where the two calculations part. With the simple subtraction the line keeps growing as the transition narrows. With the nine filters it is highest at 14 % of the picture’s width and then falls."
+      }
+    },
+    "checks": {
+      "cases": {
+        "machbands": {
+          "grey": {
+            "title": "70 % light: grey value 218",
+            "setting": "Starting values.",
+            "reads": "For 70 % of the light of white the sRGB curve gives 217.8.",
+            "why": "Checks that the light area on the screen really has the light the curve shows. Grey values are whole numbers."
+          },
+          "two_spreads": {
+            "title": "A transition of two reaches: 8.4 %",
+            "setting": "Transition 5 %, reach 2.5 %, 30 % taken off.",
+            "reads": "Within two standard deviations lie 95.45 % of a bell curve; its height is known.",
+            "why": "Checks the simple subtraction at the upper end of a transition against known values of the bell curve.",
+            "step": "Beyond two standard deviations lies the whole dark area, (1 − 0.9545)/2. The slope itself adds (φ(0) − φ(2))/2. Together the surroundings lack 19.5 % of the difference; times 0.3/0.7 that is 8.4 %."
+          },
+          "hard": {
+            "title": "Hard edge, half taken off: 50 %",
+            "setting": "Hard edge, 50 % taken off, reach 2 %.",
+            "reads": "According to Kingdom a single filter predicts the strongest bands at step edges, where none occur.",
+            "why": "Checks the prediction on which the simple subtraction fails.",
+            "step": "Right at the edge half of the surroundings is dark. So half of the difference is lacking; times w/(1 − w) = 1 that is 50 %."
+          },
+          "filter": {
+            "title": "One filter at the transition: 0.28",
+            "setting": "Starting values; the fourth filter, 5.6 % of the picture’s width, at the upper end of the transition.",
+            "reads": "Kingdom’s equation 1 gives the shape of the filter.",
+            "why": "Checks the page’s closed formula against the sum over the picture.",
+            "step": "The filter of equation 1 is laid over the transition in 40,000 strips and multiplied by the light there; the sum is the answer."
+          },
+          "alike": {
+            "title": "Hard edge: evening out changes nothing",
+            "setting": "Hard edge, otherwise the starting values.",
+            "reads": "All filters answer a hard edge equally strongly, so evening out shifts nothing between them.",
+            "why": "Checks why the nine filters draw no lines at the hard edge: the narrowest and the widest get the same gain."
+          }
+        }
+      },
+      "symbols": {
+        "machbands_n": "grey value, 0 to 255",
+        "machbands_B": "height of the bright line, part of the difference",
+        "machbands_w": "part taken off",
+        "machbands_phi": "height of the bell curve",
+        "machbands_A": "answer of the filter",
+        "machbands_F": "filter of Kingdom’s equation 1",
+        "machbands_S": "picture that rises from 0 to 1",
+        "machbands_y": "place within the filter",
+        "machbands_g": "gain of the narrowest and of the widest filter"
+      }
+    }
+  }
+}

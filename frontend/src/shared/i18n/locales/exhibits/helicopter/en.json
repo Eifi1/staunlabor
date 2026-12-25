@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "helicopter": {
+      "at": {
+        "hover": "A small helicopter stands in the air, and you look down on it. Its engine turns the big rotor to the left. At the end of a long boom sits a second, little rotor, which pushes the tail sideways.",
+        "play": "Stop the little rotor and watch what the cabin does. Let it run again, load the helicopter, and find the push at which the nose stays put. What happens when the engine fails?"
+      },
+      "view_scene": "A helicopter from above: the big rotor, the cabin and the little rotor at the end of the boom",
+      "view_balance": "Two bars: the torques on the cabin and the power of the two rotors",
+      "view_chart": "The push needed at the tail over the helicopter’s mass, with four readings",
+      "view_ways": "Three helicopters from above: with a tail rotor, with two rotors on one mast, with two rotors in a row",
+      "scene": {
+        "engine": "Engine drives",
+        "no_engine": "Engine off",
+        "still": "Cabin at rest",
+        "right": "to the right: {{rate}} °/s",
+        "left": "to the left: {{rate}} °/s",
+        "push": "Push at the tail: {{push}} N",
+        "turns": "{{turns}} turns"
+      },
+      "balance": {
+        "torque": "Torque on the cabin",
+        "power": "Power from the engine",
+        "back": "tail, left: {{nm}} N·m",
+        "turns": "rotor, right: {{nm}} N·m",
+        "lift": "rotor on top: {{kw}} kW",
+        "tail": "tail rotor: {{kw}} kW",
+        "caption": "When the upper bars are equally long, the cabin stays put. If the tail rotor runs without the engine, it takes its power from the big rotor’s momentum."
+      },
+      "chart": {
+        "up": "Push at the tail in N",
+        "along": "Mass in kg",
+        "read": "read in hover",
+        "caption": "The push that holds the cabin. The line is worked out; the rings were read by the maker on the real helicopter, 2 m above the ground (published in 1973)."
+      },
+      "ways": {
+        "tail": "tail rotor",
+        "mast": "two on one mast",
+        "tandem": "two in a row",
+        "caption": "Three ways to be rid of the torque: push against it at the back, or let two rotors turn against each other."
+      },
+      "play": {
+        "title": "Hold the cabin still",
+        "hint": "Stop the tail rotor, and the cabin turns against the rotor. Let it run again and hold the nose with the push, as the pilot does with the pedals.",
+        "caption": "The outer arrow shows how the cabin turns; it turns in real time. The big rotor really makes eight turns a second; here it is 16 times slower.",
+        "hold": "Hold against it",
+        "layout": "What holds the cabin?",
+        "layouts": {
+          "tail": "tail rotor runs",
+          "stopped": "tail rotor stopped",
+          "pair": "two rotors on top"
+        },
+        "engine": "Engine drives the rotor",
+        "engine_hint": "If the engine fails, the helicopter sinks, and the air from below keeps the rotor turning. The sinking is not drawn here.",
+        "push": "Push at the tail",
+        "push_hint": "How hard the little rotor pushes the tail sideways. The pilot sets it with the pedals.",
+        "mass": "Mass of the helicopter",
+        "mass_hint": "More load needs more power on top, and so more push at the back. The mark: 1089 kg.",
+        "arm": "Lever arm",
+        "arm_hint": "How far behind the mast the little rotor sits. The mark: 4.62 m, as built.",
+        "torque_tile": "Torque from the rotor",
+        "hold_tile": "Push needed at the tail",
+        "rate_tile": "Turn to the right",
+        "main_tile": "Rotor on top",
+        "tail_tile": "Tail rotor",
+        "share_tile": "Tail rotor’s share",
+        "status": {
+          "held": "The push at the back cancels the torque: the cabin stays put.",
+          "braking": "The push is right now. The cabin is still turning, and the running tail rotor slows it.",
+          "right": "Too little push at the back: the nose turns to the right, in the end at {{rate}} °/s. It would take {{hold}} N.",
+          "left": "Too much push at the back: the nose turns to the left, in the end at {{rate}} °/s. {{hold}} N would do.",
+          "stopped": "The tail rotor stands still, and nothing holds the cabin. From rest it has gone round once after {{first}} s, and it gets faster and faster.",
+          "pair": "Two rotors turn against each other, and their torques cancel: the cabin stays put without any tail rotor.",
+          "off": "No engine, no torque: the air drives the rotor, and the cabin stays put even without a push at the tail.",
+          "off_push": "No engine, no torque: the push at the tail is now too much and turns the nose to the left. Take it away.",
+          "off_turning": "Without the engine no torque drives the cabin any more. It only turns on by its own momentum.",
+          "over": "After three turns the picture stops."
+        }
+      },
+      "model": {
+        "intro": "Whoever turns something is turned the opposite way himself. The engine sits in the cabin and turns the rotor to the left; just as strongly, the rotor turns the cabin to the right. On the ground the skids hold it; in the air nothing does.",
+        "torque": "How hard the rotor turns the cabin follows from its power and its rate. At 142 kW and 483 turns a minute it is about 2810 N·m.",
+        "power": "This power has two parts. The first holds the helicopter up, as the rotor throws air down. The second drags the blades through the air.",
+        "numbers": "At 1089 kg a perfect rotor would need 99 kW; this one needs 142 kW in the model. The factors come from a NASA report of 1979 on another, larger helicopter; nothing is fitted.",
+        "hold": "The little rotor pushes against it on a long lever. At 4.62 m behind the mast 608 N are enough, as much as the weight of 62 kg. That takes 14 kW, 9% of the two rotors’ power.",
+        "arm": "A longer boom saves power: at 7 m 401 N and 5.7% of the power are enough, at 4 m it would be 702 N and 10.6%. That a long boom is itself heavier and harder to turn is not counted here.",
+        "no_engine": "If the engine fails, the air drives the rotor while the helicopter sinks. Then nothing in the cabin turns the rotor any more, and the torque is gone. The handbook of the US aviation authority FAA says that virtually none is produced.",
+        "blade": "Every rotor blade is a wing that flies in a circle. What carries a wing:"
+      },
+      "computed": {
+        "turn": "What is left of the rotor’s torque after the push at the tail speeds the cabin up. A running tail rotor also slows any turn: when the tail swings, the air meets it differently. If it stands still, the last term drops out.",
+        "step": "For every picture the page works out the next turn from the last. As long as nothing is changed the step is exact, however long it is. With a tenth of the push missing, the turn ends at 19 °/s.",
+        "sources": "The figures are for the Hughes OH-6A, a light helicopter of the US Army, because its data are public. Its moment of inertia and the brake are in a NASA report of 1979; the brake is the maker’s estimate and holds for small turns. The model meets the push that was read within 6% and the engine’s power within 7%. The tail rotor’s power comes out 8 to 13% too small.",
+        "left_out": "Left out are the big rotor’s wind on the cabin and tail, the ground, the losses in the gears and the drag of the air on the turning cabin. A real helicopter would therefore not turn faster without end."
+      },
+      "sweet": {
+        "trick": "In the air there is no ground to brace against. So the helicopter needs something else to turn the cabin back: the little rotor braces against the air, on a long lever. Without it, in the model, the cabin would have gone round once after 2.1 s.",
+        "pair": "It can be done without: two rotors that turn against each other cancel their torques, and all the power goes into lift. In the model the same engine would lift 88 kg more. That two rotors one above the other disturb each other is not counted, and the mechanics become more complex.",
+        "chair": "A related experiment is done on a swivel chair: whoever turns a spinning wheel upside down there is turned himself:"
+      },
+      "symbols": {
+        "Q": "torque of the rotor on the cabin",
+        "P": "power of the rotor",
+        "Omega": "rate of the rotor, 50.6 rad/s",
+        "T": "force with which the rotor lifts or pushes",
+        "rho": "density of the air, 1.225 kg/m³",
+        "A": "area the rotor sweeps",
+        "kappa": "how many times more a real rotor needs: 1.15 on top, 1.4 at the back",
+        "sigma": "share of the area that is blade: 0.054 on top, 0.118 at the back",
+        "c": "drag coefficient of the blades: 0.008 on top, 0.0107 at the back",
+        "u": "speed of the blade tips, 203 m/s on top, 211 m/s at the back",
+        "F": "push of the tail rotor",
+        "l": "lever arm, from the mast to the tail rotor",
+        "omega": "turn of the cabin, positive to the right",
+        "I": "moment of inertia of the cabin, 960 kg·m²",
+        "b": "brake from the running tail rotor, 0.8645 a second",
+        "omega_end": "turn at which it settles",
+        "dt": "time to the next picture"
+      }
+    },
+    "checks": {
+      "cases": {
+        "helicopter": {
+          "hold": {
+            "title": "The push in hover: 130 pounds",
+            "setting": "1089 kg, lever arm 4.62 m, the push just holds.",
+            "reads": "Hughes Helicopters for NASA (1973): hovering freely at 2400 pounds (1089 kg), the OH-6A’s tail rotor pushed with 130 pounds, that is 578 N.",
+            "why": "Tests the torque and the lever against the real thing: 608 N. The model knows nothing of the ground 2 m below, which helped to carry. 6% is allowed."
+          },
+          "light": {
+            "title": "With a lighter load: 93 pounds",
+            "setting": "771 kg, lever arm 4.62 m, the push just holds.",
+            "reads": "The same table: at 1700 pounds (771 kg) it was 93 pounds, 414 N.",
+            "why": "Tests how the push grows with the load: 411 N."
+          },
+          "share": {
+            "title": "Nearly a tenth for the little rotor",
+            "setting": "1089 kg, lever arm 4.62 m, the push just holds.",
+            "reads": "The same table: of the engine’s 215 hp the tail rotor took 20.9 hp, that is 0.097.",
+            "why": "Tests the tail rotor’s share: 0.090. Its factor is a mean for another helicopter, so 10% is allowed."
+          },
+          "momentum": {
+            "title": "What a perfect rotor needs: 99.1 kW",
+            "setting": "1089 kg; the big rotor’s radius is 4.013 m.",
+            "reads": "Wikipedia, “Momentum theory”: to hold a thrust T a hovering rotor needs at least the square root of T³/(2ρA).",
+            "why": "Tests the largest part of the power: 99.1 kW both ways."
+          },
+          "first_turn": {
+            "title": "Once round in 2.12 s",
+            "setting": "1089 kg, the tail rotor stands still, the cabin starts from rest.",
+            "reads": "The sources give the push that was read, the lever arm and the moment of inertia at two loadings.",
+            "why": "Tests how fast the cabin sets off without the tail rotor: 2.07 s. By hand it is the torque from the push that was read, on the page the one worked out, 5% larger. 3% is allowed.",
+            "step": "130 pounds are 578 N; times 4.62 m that is 2673 N·m. The moment of inertia at 1089 kg lies between 934 and 979: 960 kg·m². So the cabin gains 2.79 rad/s every second. One turn, 2π, is half of that times the time squared."
+          },
+          "settled": {
+            "title": "A tenth too little push: 19.4 °/s",
+            "setting": "1089 kg, 547 N instead of 608 N at the tail.",
+            "reads": "NASA CR-3144 (1979): in hover the OH-6A slows a turn about its upright axis by 0.8645 a second; also its mass, blades and moment of inertia.",
+            "why": "Tests the page’s run after a minute against the sum by hand: 19.4 °/s both ways.",
+            "step": "A tenth of 2810 N·m is left over, 281 N·m. The turn grows until the brake is just as strong: 281 divided by 960 and by 0.8645 is 0.339 rad/s."
+          }
+        }
+      },
+      "symbols": {
+        "helicopter_Q": "torque of the rotor on the cabin",
+        "helicopter_P": "power of the rotor",
+        "helicopter_F": "push of the tail rotor",
+        "helicopter_I": "moment of inertia of the cabin, 960 kg·m²",
+        "helicopter_arm": "lever arm, from the mast to the tail rotor",
+        "helicopter_Omega": "rate of the rotor, 50.6 rad/s",
+        "helicopter_b": "brake from the running tail rotor, 0.8645 a second",
+        "helicopter_omega_end": "turn at which it settles",
+        "helicopter_rho": "density of the air, 1.225 kg/m³",
+        "helicopter_A": "area the rotor sweeps",
+        "helicopter_T": "force with which the rotor lifts",
+        "helicopter_Pt": "power of the tail rotor",
+        "helicopter_eta": "the tail rotor’s share",
+        "helicopter_time": "time for the first turn",
+        "helicopter_Fh": "push that holds the cabin"
+      }
+    }
+  }
+}

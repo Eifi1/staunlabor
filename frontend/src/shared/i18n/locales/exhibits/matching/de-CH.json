@@ -1,0 +1,152 @@
+{
+  "experiments": {
+    "matching": {
+      "at": {
+        "table": "Ein Tisch voller Wunschlisten. Lernende suchen eine Lehrstelle, und jeder Betrieb hat genau eine. Alle haben die andere Seite geordnet, vom ersten bis zum letzten Wunsch. Verteilen Sie die Stellen so, dass nirgends zwei lieber einander hätten als das, was sie bekommen.",
+        "page": "Hier vergeben Sie die Stellen selbst, oder die Seite lässt fragen. In jeder Runde fragen alle ohne Stelle den nächsten Betrieb auf ihrer Liste. Der Betrieb behält den besten Namen, sagt aber nur «vielleicht». Allen anderen sagt er ab. Das geht so lange, bis niemand mehr eine Absage bekommt.",
+        "history": "David Gale und Lloyd Shapley beschrieben das Verfahren 1962 für Studienplätze und Ehen. Alvin Roth zeigte 1984, dass Spitäler in den USA ihre Assistenzstellen seit den 1950er-Jahren praktisch auf demselben Weg vergaben. Shapley und Roth erhielten 2012 den Nobelpreis für Wirtschaftswissenschaften."
+      },
+      "view_people": "Lernende oben, Betriebe unten, alle mit ihrer Wunschliste",
+      "view_placings": "Punkte für alle Verteilungen: wie gut die Lernenden und wie gut die Betriebe dabei wegkommen",
+      "view_crowd": "Balken: auf welchem Platz der eigenen Liste Fragende und Gefragte ihr Gegenüber finden, für fünf bis hundert auf jeder Seite",
+      "person": {
+        "apprentices_free": "{{name}}, sucht eine Lehrstelle, noch ohne Betrieb. Wünsche: {{list}}",
+        "apprentices_placed": "{{name}}, hat die Stelle bei Betrieb {{other}}. Wünsche: {{list}}",
+        "firms_free": "Betrieb {{name}}, Stelle noch frei. Wünsche: {{list}}",
+        "firms_placed": "Betrieb {{name}}, Stelle an {{other}} vergeben. Wünsche: {{list}}"
+      },
+      "axis_apprentices": "Lernende: Platz auf der Liste, im Durchschnitt",
+      "axis_firms": "Betriebe: Platz, im Durchschnitt",
+      "play": {
+        "title": "Die Stellen",
+        "hint": "Tippen Sie jemanden an und dann jemanden von der anderen Seite: So bekommen die beiden einander. «Fragen lassen» geht Runde um Runde vor.",
+        "run": "Fragen lassen",
+        "clear": "Alle Stellen wieder frei",
+        "redraw": "Neue Wünsche",
+        "round": "Eine Runde",
+        "ask": "Wer fragt",
+        "sides": {
+          "apprentices": "Lernende",
+          "firms": "Betriebe"
+        },
+        "people_caption": "Bei allen steht der beste Wunsch zuoberst. Dicke Linie: Die beiden haben einander. Gestrichelt: eine Anfrage. Rot gepunktet: zwei, die lieber einander hätten. Durchgestrichen: abgesagt.",
+        "placings_caption": "Jeder Punkt steht für eine Verteilung oder für mehrere gleich gute, die grossen für stabile. Weiter links ist besser für die Lernenden, weiter unten besser für die Betriebe. Der Ring zeigt die Verteilung im Bild, rot, wenn zwei lieber einander hätten.",
+        "choose": "Möchten Sie eine Wunschliste ändern? Tippen Sie im Bild auf die Person oder den Betrieb.",
+        "chosen_apprentices": "{{name}} ist gewählt. Tippen Sie im Bild auf einen Betrieb, um die Stelle zu vergeben, oder hier auf einen, der auf der Liste nach ganz oben soll.",
+        "chosen_firms": "Betrieb {{name}} ist gewählt. Tippen Sie im Bild auf eine Person, um ihr die Stelle zu geben, oder hier auf eine, die auf der Liste nach ganz oben soll.",
+        "first_apprentices": "{{name}} auf den ersten Platz",
+        "first_firms": "Betrieb {{name}} auf den ersten Platz",
+        "size": "Lernende und ebenso viele Betriebe",
+        "place_apprentices": "Lernende: Platz auf der Liste",
+        "place_firms": "Betriebe: Platz auf der Liste",
+        "place_note": "Durchschnitt, 1 = erster Wunsch",
+        "rounds": "Runden",
+        "asked": "Anfragen",
+        "placed": "Vergebene Stellen",
+        "placed_note": "von {{n}}",
+        "rather": "Hätten lieber einander",
+        "rather_note": "Paare unter denen mit Stelle",
+        "count": "Zu {{n}} Lernenden und {{n}} Betrieben gibt es {{all}} Arten, alle unterzubringen. Stabil sind davon: {{stable}}.",
+        "status": {
+          "start": "Noch hat niemand eine Stelle.",
+          "rather": "{{apprentice}} und Betrieb {{firm}} hätten lieber einander.",
+          "rathers": "Paare, die lieber einander hätten: {{pairs}}.",
+          "going": "Bisher hätten keine zwei lieber einander. Noch ohne Stelle: {{missing}}.",
+          "solved": "Geschafft! Alle sind untergebracht, und keine zwei hätten lieber einander.",
+          "asking": "Runde {{round}}. Es fragen: {{who}}.",
+          "answered": "Runde {{round}}, die Antworten sind da. Weiter fragen müssen: {{who}}.",
+          "done": "Fertig. Runden: {{rounds}}, Anfragen: {{asked}}. Keine zwei hätten lieber einander."
+        }
+      },
+      "crowd": {
+        "askers": "Wer fragt",
+        "asked": "Wer gefragt wird",
+        "axis": "So viele auf jeder Seite"
+      },
+      "sweet": {
+        "no": "Ja, das geht immer, welche Listen man auch hat. Angenommen, A hätte am Ende lieber Betrieb 2 als den eigenen. Dann hat A dort schon gefragt, denn gefragt wird von oben nach unten. Betrieb 2 hat A abgesagt, weil jemand da war, der ihm lieber ist. Seither hat er höchstens noch Besseres bekommen. Also will er A nicht zurück. Das Nein bleibt richtig, weil das Ja nur ein «Vielleicht» war.",
+        "asker": "Gleich gut für alle ist das nicht. Wer fragt, bekommt das Beste, was in irgendeiner stabilen Verteilung möglich ist. Wer gefragt wird, bekommt das Schlechteste. Bei hundert auf jeder Seite und zufälligen Listen landen die Fragenden im Durchschnitt etwa beim fünften Wunsch, die Gefragten beim zwanzigsten.",
+        "crowd_caption": "Platz auf der eigenen Liste, im Durchschnitt über sechzig Ziehungen mit zufälligen Listen. Niedriger ist besser.",
+        "real": "Oft gibt es nur eine stabile Verteilung, dann ist es gleich, wer fragt. Bei fünf auf jeder Seite kommt das mit zufälligen Listen etwa jedes zweite Mal vor. In den USA fragten lange die Spitäler. 1997 wurde das Verfahren nach Kritik umgebaut, seither fragen jene, die eine Stelle suchen. Beim Nachrechnen erwies sich der Spielraum dort als klein, auch weil sich alle nur bei wenigen Spitälern vorstellen."
+      },
+      "model": {
+        "intro": "Im Modell gibt es gleich viele Lernende und Betriebe, und jeder Betrieb hat eine Stelle. Alle ordnen die ganze andere Seite, ohne Gleichstand. Eine Verteilung heisst stabil, wenn es darin keine zwei gibt, die lieber einander hätten.",
+        "rather": "Zwei hätten lieber einander, wenn beides stimmt: f steht auf der Liste von a weiter vorn als der Betrieb, den a hat, und a steht auf der Liste von f weiter vorn als die Person, die f hat. Eine kleine Zahl bedeutet einen guten Platz.",
+        "all": "So viele Arten gibt es, alle unterzubringen: bei fünf auf jeder Seite 120, bei sechs 720.",
+        "ends": "Das Fragen hört sicher auf. Wer einmal gefragt worden ist, hat von da an immer jemanden. Sind alle gefragt worden, haben alle jemanden, und es ist vorbei.",
+        "asks": "Mindestens jemand wird erst in der letzten Runde gefragt, und das nur einmal. Die n − 1 anderen auf dieser Seite werden von jedem höchstens einmal gefragt. Mehr Anfragen gibt es nie.",
+        "rounds": "In der ersten Runde fragen alle n, in jeder weiteren fragt mindestens jemand. Bei vier auf jeder Seite sind es also höchstens zehn Runden, bei fünf höchstens 17.",
+        "limits": "Wichtig ist, dass es zwei getrennte Seiten sind. Sollen vier Leute aus einer einzigen Gruppe zwei Zweierzimmer teilen, gibt es manchmal gar keine stabile Lösung. Auch wenn Paare zwei Stellen nahe beieinander suchen, ist sie nicht mehr sicher."
+      },
+      "computed": {
+        "page": "Die Seite führt die Runden genau so aus, wie sie oben beschrieben sind. Daneben probiert sie alle Verteilungen durch und behält die stabilen. Zwei Wege zum selben Ziel: Das Fragen endet immer bei einer davon.",
+        "mean": "Wer beim dritten Wunsch landet, hat dreimal gefragt. Der durchschnittliche Platz der Fragenden ist deshalb die Zahl der Anfragen, geteilt durch n. Mit den Listen vom Anfang stellen die fünf Lernenden acht Anfragen, das ergibt 1.6.",
+        "bound": "Sind die Listen der Fragenden zufällig, ist ihr Platz im Mittel über alle möglichen Listen höchstens so gross. Das bewies Wilson 1972. Bei hundert auf jeder Seite ergibt die Formel 5.19, die sechzig Ziehungen dieser Seite ergeben 4.96.",
+        "left_out": "In Wirklichkeit gibt es Betriebe mit mehreren Stellen, ungleich grosse Seiten und Listen mit Lücken. Damit kommt das Verfahren zurecht, die Seite zeigt es nur nicht. Auch Löhne, Gleichstände und unehrliche Listen fehlen hier."
+      },
+      "symbols": {
+        "af": "eine lernende Person und ein Betrieb, die einander nicht haben",
+        "fa": "der Betrieb, den a bekommen hat",
+        "af_has": "die Person, die f bekommen hat",
+        "pa": "Platz von f auf der Liste von a, 1 ist der beste",
+        "pf": "Platz von a auf der Liste von f, 1 ist der beste",
+        "Z": "Zahl der Arten, alle unterzubringen",
+        "n": "Zahl der Lernenden und ebenso der Betriebe",
+        "A": "Zahl der Anfragen, bis alle jemanden haben",
+        "R": "Zahl der Runden",
+        "p": "durchschnittlicher Platz auf der eigenen Liste, auf dem die Fragenden ihr Gegenüber finden",
+        "p_many": "derselbe Platz, im Mittel über alle möglichen Listen der Fragenden"
+      }
+    },
+    "checks": {
+      "cases": {
+        "matching": {
+          "three": {
+            "title": "Drei stabile Verteilungen von sechs",
+            "setting": "Drei auf jeder Seite, das erste Beispiel von Gale und Shapley, die Lernenden fragen.",
+            "reads": "Von den sechs möglichen Verteilungen sind drei stabil: alle Lernenden beim ersten Wunsch, alle beim zweiten, alle beim dritten (Gale und Shapley 1962).",
+            "why": "Prüft, ob die Seite beim Durchprobieren alle stabilen Verteilungen findet und keine falsche."
+          },
+          "turned": {
+            "title": "Die Betriebe fragen, die Lernenden verlieren",
+            "setting": "Dieselben Listen, die Betriebe fragen.",
+            "reads": "Bekommen alle Betriebe ihren ersten Wunsch, bleibt allen Lernenden ihr letzter, der dritte (Gale und Shapley 1962).",
+            "why": "Prüft, dass es etwas ausmacht, wer fragt: Die Gefragten bekommen das Schlechteste unter den stabilen Verteilungen."
+          },
+          "four": {
+            "title": "Niemand bekommt den ersten Wunsch",
+            "setting": "Vier auf jeder Seite, das zweite Beispiel von Gale und Shapley, die Lernenden fragen.",
+            "reads": "In der einzigen stabilen Verteilung bekommen die vier Lernenden ihren dritten, zweiten, zweiten und zweiten Wunsch. Das sind zusammen neun Anfragen (Gale und Shapley 1962).",
+            "why": "Prüft Listen, bei denen es nur eine stabile Verteilung gibt und sie allen etwas abverlangt.",
+            "step": "Die Quelle nennt die Plätze. Der Schritt von dort: Wer beim dritten Wunsch landet, hat dreimal gefragt, also ist die Summe der Plätze die Zahl der Anfragen."
+          },
+          "doctors": {
+            "title": "Drei Ärztinnen und Ärzte, zwei Runden",
+            "setting": "Drei auf jeder Seite, die Lernenden stehen für die Ärztinnen und Ärzte.",
+            "reads": "Zuerst fragen alle drei dasselbe Spital, das nur eine Person behält. In der zweiten Runde fragen die beiden anderen noch je einmal: 3 + 2 = 5 (Königlich Schwedische Akademie der Wissenschaften 2012).",
+            "why": "Prüft eine Runde, in der alle dasselbe wollen."
+          },
+          "ten": {
+            "title": "Zehn Runden für vier",
+            "setting": "Vier auf jeder Seite, das letzte Beispiel von Gale und Shapley, die Lernenden fragen.",
+            "reads": "Mehr als n² − 2n + 2 Runden sind nie nötig, bei vier also 10. Für dieses Beispiel nennt der Aufsatz genau zehn (Gale und Shapley 1962).",
+            "why": "Prüft das Zählen der Runden an einem Fall, der die Grenze erreicht."
+          },
+          "slowest": {
+            "title": "21 Anfragen für fünf",
+            "setting": "Fünf auf jeder Seite, die ungünstigsten Listen, die Lernenden fragen.",
+            "reads": "Mehr als n(n − 1) + 1 Anfragen gibt es nie, bei fünf also 21. Diese Listen brauchen sie alle (Wayne, Folien zu Kleinberg und Tardos).",
+            "why": "Prüft das Zählen der Anfragen im ungünstigsten Fall."
+          }
+        }
+      },
+      "symbols": {
+        "matching_S": "Zahl der stabilen Verteilungen",
+        "matching_p": "durchschnittlicher Platz auf den Listen der Lernenden",
+        "matching_A": "Zahl der Anfragen",
+        "matching_R": "Zahl der Runden",
+        "matching_n": "Zahl der Lernenden und ebenso der Betriebe"
+      }
+    }
+  }
+}

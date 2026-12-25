@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "gps": {
+      "at": {
+        "listen": "Satellites with atomic clocks on board circle above us. Each keeps reporting where it is and what time it is. The phone sends them nothing, it only listens. A message arrives late, and the delay gives away the distance: radio travels 300 km in a thousandth of a second.",
+        "clock": "For that the phone would have to know the time exactly. But its clock is no atomic clock. If it is fast by a single thousandth of a second, every satellite seems 300 km too far away.",
+        "you": "Here the phone's clock is wrong, and you put it right: first with two satellites, then with three. The page draws everything in a plane, where three are enough; in space it takes four. The page does not ask for your own location."
+      },
+      "view_sky": "The Earth with the phone, the satellites on their orbit above it, a ring round each; on the right a lens on the phone",
+      "view_fixes": "200 places found, as a cloud of dots round the phone",
+      "view_miss": "By how much ring 3 misses the crossing of the others, over the correction of the clock: a falling line that passes naught only once",
+      "scene": {
+        "lens": "Lens: {{km}} km wide"
+      },
+      "fixes": {
+        "caption": "Found 200 times in a row, with the clock put right. The cross is the phone. Up is up; the scale is at the bottom left and follows the cloud."
+      },
+      "miss": {
+        "axis": "taken off the phone's clock, ms"
+      },
+      "play": {
+        "title": "Set the phone's clock",
+        "hint": "Listen to two satellites first, then to all three, and take off the phone's clock until the three rings meet in one point. The satellites can be dragged.",
+        "caption": "On the left the Earth and the orbit to scale, on the right the region round the phone enlarged. Each ring is where the phone would be by the clock as it now stands. The dot: where rings 1 and 2 cross; outside the lens it stands hollow at the rim.",
+        "taken": "Take off the phone's clock",
+        "taken_hint": "Every millisecond makes all rings {{km}} km smaller. Below naught, time is added.",
+        "satellite": "Satellite {{number}}",
+        "satellite_hint": "The angle at the Earth's centre from the vertical above the phone, positive to the right. At 60° the satellite still stands 17° above the horizon.",
+        "jitter": "Blur of one reading",
+        "jitter_hint": "How far a measured travel time scatters, in billionths of a second (one standard deviation). Here that makes {{metres}} m in every distance.",
+        "off": "Crossing off the phone",
+        "across": "Blur sideways",
+        "up": "Blur in height",
+        "blur": "Blur, both together",
+        "heard": "The phone hears",
+        "heard_two": "two satellites",
+        "heard_three": "three satellites",
+        "reckon": "Let the phone reckon",
+        "random": "Another phone",
+        "status": {
+          "apart": "Rings 1 and 2 are too small and no longer touch: too much has been taken off.",
+          "two": "The two rings cross, but {{off}} km from the phone. The phone notices nothing: two rings do not give away that the clock is wrong.",
+          "two_right": "The two rings cross exactly at the phone. It cannot know that: with a wrong clock they crossed too, only elsewhere.",
+          "open": "Rings 1 and 2 cross {{off}} km from the phone, and ring 3 misses that point by {{miss}} km. So the clock is still wrong.",
+          "met_fast": "All three rings meet at the phone. That settles both: the place, and that the clock was {{ms}} ms fast.",
+          "met_slow": "All three rings meet at the phone. That settles both: the place, and that the clock was {{ms}} ms slow."
+        }
+      },
+      "sweet": {
+        "trick": "This is how a phone knows where it is: it hears one satellite more than it would need for the place. In the plane two rings cross even when the clock is wrong. Only the third ring objects. Since the error is the same in every distance, there is only one correction at which all three meet.",
+        "caption": "The sky from the start of the page, the clock 3 ms fast: by how many kilometres ring 3 misses the crossing of rings 1 and 2. Below naught the crossing lies inside ring 3. Only at 3 ms (dot) do all of them meet.",
+        "clock": "In passing the phone gets the exact time as well. It borrows the atomic clocks in the sky instead of carrying one itself."
+      },
+      "model": {
+        "intro": "Every satellite reports its place and its time. The phone compares the time with its own. The difference times the speed of light is the distance, and the phone must lie somewhere on the ring with this radius round the satellite. An error of the phone's clock is in every distance alike.",
+        "ring": "There is one such equation for every satellite: on the left the distance, on the right the travel time by the phone's clock, corrected by the clock's error. Unknown are the place x, y and the error b, three numbers; that takes three equations.",
+        "ring_numbers": "Here a signal is under way for 67 to 80 thousandths of a second. With the clock 3 ms fast every ring is 900 km too large, and at the start of the page rings 1 and 2 cross as far as 1470 km from the phone, below the ground.",
+        "space": "In space the rings become spheres, and the place has one number more. That is why it takes four satellites there. For its GPS, the USA is committed to keeping at least 24 ready 95% of the time, four on each of six orbital planes, spread so that almost everywhere on Earth four stand above the horizon.",
+        "blur": "How far the place found scatters when each travel time scatters by τ on its own. D tells how much worse the place is than a single distance. It depends only on how the satellites stand.",
+        "blur_numbers": "10 billionths of a second make 3 m in every distance. At the start of the page D = 3.2, so the place is blurred to 9.5 m, almost all of it in height. With two satellites at 60° left and right and the third overhead it is 5.6 m; with the two moved in to 10° it is 141 m, 25 times as much. In space one satellite overhead and three around it at a height of 30° give D = 2.7, with the three at 60° D = 8.9. According to GPS.gov a smartphone under open sky is typically accurate to 4.9 m.",
+        "orbit": "Kepler's third law for a circular orbit: the time for one round gives the distance from the Earth's centre.",
+        "orbit_numbers": "A GPS satellite circles the Earth twice a day, strictly in half a sidereal day. That gives a height of about 20,200 km.",
+        "gain": "According to Einstein a clock in the satellite runs faster than one at sea level by this share. The first term stands for the Earth's pull and turning at sea level, the second for the pull and the speed in orbit.",
+        "gain_numbers": "That is 38.6 millionths of a second a day: 45.8 more because the clock is pulled less up there, and 7.2 less because it flies so fast. So the clocks are set to run a little slower before launch, or their rate is broadcast and allowed for.",
+        "gain_sober": "Times the speed of light that is 11.6 km a day, and it is often said that the place would otherwise be wrong by as much. In this model that is not so: if all satellite clocks were ahead alike, the phone would take it for an error of its own clock and find the place all the same. Wrong would be its time and, by some 15 cm for each day, the places of the satellites, which fly on meanwhile. It gets bad when the clocks are wrong by different amounts."
+      },
+      "computed": {
+        "closed": "A formula tells where two rings cross. The phone in the model does not know its place and so looks for it in steps, after Newton: it starts at the Earth's centre with a clock it believes to be right.",
+        "newton": "One step: round the place so far, the rings are replaced by straight lines. The three equations then tell how far to shift the place and the clock.",
+        "newton_numbers": "With the sky from the start of the page the phone is still 1583 km off after the first step, 86 km after the second, 261 m after the third and some 2 mm after the fourth.",
+        "dilution": "The same straight lines tell how small errors of measurement pass on to the place. Of Q only the two entries for the place count towards D; the third belongs to the clock.",
+        "cloud": "For every fix the cloud draws three errors of measurement from the bell curve, with a seeded random generator (Mulberry32). It is assumed that all satellites are measured equally well and independently of each other.",
+        "left_out": "Left out are the air, which slows the signal, echoes from walls, the satellites' own errors, and that satellites and Earth move on while the signal is under way. Nor does the page show how the phone reads the faint signals out of the noise. So a real fix is more than this model."
+      },
+      "symbols": {
+        "c": "speed of light, 299,792,458 m/s",
+        "GM": "the Earth's pull: gravitational constant times mass, 3.986·10¹⁴",
+        "T": "time for one round, half a sidereal day, 43,082 s",
+        "a": "distance of the satellite from the Earth's centre, 26,562 km",
+        "g": "share by which the satellite's clock runs faster",
+        "Phi": "the Earth's pull and turning at sea level, as energy per kilogram",
+        "D": "how many times more blurred the place is than a distance",
+        "b": "error of the phone's clock, positive when it is fast",
+        "xy": "place of the phone",
+        "xyj": "place of satellite number j",
+        "tj": "travel time of its signal, by the phone's clock",
+        "sigma": "blur of the place",
+        "tau": "blur of one travel time",
+        "uv": "direction from satellite j to the place so far, as an arrow of length one",
+        "dxy": "shift of the place in this step",
+        "db": "change of the clock's error in this step",
+        "pj": "measured distance, c times the travel time by the phone's clock",
+        "rj": "distance from satellite j to the place so far",
+        "b_so_far": "clock error assumed so far",
+        "Q": "table with the squared scatter of place and clock",
+        "G": "table with a row (u, v, 1) for each satellite, T: mirrored"
+      }
+    },
+    "checks": {
+      "cases": {
+        "gps": {
+          "nanosecond": {
+            "title": "A billionth of a second is 30 cm",
+            "setting": "Blur of one reading 1 ns.",
+            "reads": "A timing error of 1 ns makes an error of the order of 30 cm.",
+            "why": "Checks the measure for all distances. By hand: 299,792,458 · 10⁻⁹ = 0.2998 m. 1 % is allowed because the source rounds."
+          },
+          "orbit": {
+            "title": "Twice a day round the Earth: 20,200 km up",
+            "setting": "The sky from the start of the page, with three satellites.",
+            "reads": "The satellites fly about 20,200 km up and circle the Earth twice a day.",
+            "why": "Checks the orbit on which the satellites are drawn. By hand with 43,082 s: 26,562 km from the Earth's centre, so 20,191 km above the ground. 0.1 % is allowed because the source rounds."
+          },
+          "rate": {
+            "title": "The clocks in the satellite gain",
+            "setting": "The sky from the start of the page, with three satellites.",
+            "reads": "2.5046·10⁻¹⁰ − 6.9693·10⁻¹⁰ = −4.4647·10⁻¹⁰; the minus means that the clock in orbit runs too fast.",
+            "why": "Checks Einstein's formula from the background. Times 86,400 s it is 38.6 millionths of a second a day. The page gives the share without the minus."
+          },
+          "clock": {
+            "title": "The wrong clock, found by hand",
+            "setting": "Satellites 1 and 2 at 40° left and right, satellite 3 straight overhead. The phone's clock is 3 ms fast.",
+            "reads": "Measured are 22,964.27 km to satellites 1 and 2 and 21,090.38 km to satellite 3. So K = 28,435.89 km, y = 6371 km and b = 3.000 ms.",
+            "why": "Checks the search in steps against a solution in one go. Derived: straight above the phone p₃ = a − y + c·b. Put c·b from this into the equation for satellite 1, and y² drops out.",
+            "step": "The source gives the equations, not their solution. Straight above the phone p₃ = a − y + c·b holds; with c·b from this put into the equation for satellite 1, y² drops out, and y and b can be worked out directly."
+          },
+          "plane": {
+            "title": "Three satellites: the place 2.6 times as blurred",
+            "setting": "Satellites 1 and 2 left and right at a height of 30° (48° at the Earth's centre), satellite 3 straight overhead.",
+            "reads": "Sideways it is 1/(2·0.75) = 0.667, in height 1.5/0.25 = 6; D = √6.667 = 2.58.",
+            "why": "Checks how errors of measurement pass on to the place. Derived: the difference between the errors of satellites 1 and 2 shifts the place sideways, their mean against the error of satellite 3 shifts it up or down.",
+            "step": "The source's matrix, here with three unknowns: sideways, height and clock. Sideways 1/(2·cos² 30°) is left, in height 1.5/(1 − sin 30°)²; D is the root of their sum."
+          },
+          "space": {
+            "title": "Four satellites in space",
+            "setting": "One satellite straight overhead, three around at a height of 30°, 120° apart. Drawn is the plane case with two at a height of 30°.",
+            "reads": "Sideways, both directions together, (4/3)/0.75 = 1.78, in height (4/3)/0.25 = 5.33; D = √7.11 = 2.67.",
+            "why": "Checks the step from the plane into space, with four unknowns instead of three. Derived as in the plane case.",
+            "step": "The same matrix of the source with four unknowns. Three satellites around give (4/3)/cos² 30° sideways, their mean against the one overhead (4/3)/(1 − sin 30°)²; D is the root of their sum."
+          }
+        }
+      },
+      "symbols": {
+        "gps_c": "speed of light, 299,792,458 m/s",
+        "gps_GM": "the Earth's pull: gravitational constant times mass, 3.986·10¹⁴",
+        "gps_T": "time for one round, half a sidereal day, 43,082 s",
+        "gps_a": "distance of the satellite from the Earth's centre, 26,562 km",
+        "gps_g": "share by which the satellite's clock runs faster",
+        "gps_Phi": "the Earth's pull and turning at sea level, as energy per kilogram",
+        "gps_D": "how many times more blurred the place is than a distance",
+        "gps_b": "error of the phone's clock, positive when it is fast",
+        "gps_s": "way of the light",
+        "gps_t": "time",
+        "gps_h": "height above the ground",
+        "gps_R": "radius of the Earth, 6371 km",
+        "gps_p1": "measured distance to satellite 1 and to satellite 2",
+        "gps_p3": "measured distance to satellite 3",
+        "gps_y": "distance of the phone from the Earth's centre",
+        "gps_theta": "angle at the Earth's centre to satellites 1 and 2, 40°",
+        "gps_K": "shorthand in which the clock's error cancels",
+        "gps_e": "height of the satellites at the sides above the horizon, 30°"
+      }
+    }
+  }
+}

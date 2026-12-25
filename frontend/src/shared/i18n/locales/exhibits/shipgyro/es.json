@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "shipgyro": {
+      "at": {
+        "yacht": "Un yate está fondeado. Las olas llegan de lado y apenas alcanzan la rodilla, pero llegan justo al ritmo con que el yate se balancea por sí solo. Por eso se balancea mucho. Bajo la cubierta gira una pesada rueda de acero, muchas veces por segundo.",
+        "lock": "Al principio un freno sujeta el marco de la rueda. La rueda gira y no sirve de nada. Suelte el freno: la rueda puede inclinarse hacia proa y popa, y el balanceo se hace pequeño.",
+        "real": "Estos aparatos se venden para yates. Ya el transatlántico Conte di Savoia, que navegó por primera vez en 1932, tenía tres grandes giróscopos contra el balanceo. Nuestro yate es inventado; la rueda tiene los valores de un aparato a la venta."
+      },
+      "view_scene": "A la izquierda el yate visto desde popa sobre las olas, inclinado, junto a una línea vertical. A la derecha su rueda vista de lado en su marco, con un tope a cada lado",
+      "view_trace": "Dos curvas de los últimos 40 segundos: arriba el balanceo del yate, abajo la inclinación de la rueda con sus topes",
+      "view_trick": "Dos ruedas con una flecha a lo largo del eje. En la vertical nada de la flecha queda a lo largo del yate; en la inclinada, más de la mitad",
+      "scene": {
+        "behind": "el yate desde popa",
+        "side": "la rueda, proa a la derecha",
+        "roll": "balanceo: {{deg}}°",
+        "tip": "inclinación: {{deg}}°",
+        "locked": "frenada: no se inclina",
+        "free": "puede inclinarse"
+      },
+      "trace": {
+        "roll": "balanceo del yate",
+        "tip": "inclinación de la rueda, topes a trazos",
+        "axis_time": "segundos",
+        "caption": "Arriba el yate, abajo su rueda. Ambos oscilan al ritmo de las olas."
+      },
+      "trick": {
+        "upright": "vertical",
+        "tipped": "inclinada {{deg}}°",
+        "along": "a lo largo: {{n}} kN·m·s",
+        "axis": "La derecha es proa. En color: la parte a lo largo del yate",
+        "caption": "La flecha representa el momento angular de la rueda: está sobre el eje y no cambia de longitud. Si la rueda se inclina, una parte queda a lo largo del yate."
+      },
+      "play": {
+        "title": "Deje que la rueda se incline",
+        "hint": "Mire primero cómo se balancea el yate con la rueda sujeta. Después deje que se incline. Y luego: ¿qué ocurre con olas más altas?",
+        "caption": "El yate y las olas están a la misma escala. La rueda está dibujada más grande y gira aquí mucho más despacio que en la realidad; el tiempo es real. Justo después de soltarla golpea unas cuantas veces sus topes.",
+        "let_go": "Dejar que se incline",
+        "lock": "Sujetar la rueda",
+        "height": "Altura de las olas",
+        "height_hint": "Del valle a la cresta.",
+        "period": "Periodo de las olas",
+        "period_hint": "El tiempo de cresta a cresta. El yate mismo va y vuelve en 3,85 s.",
+        "brake": "Freno del marco",
+        "brake_hint": "Cuánto frena la inclinación mientras el marco está suelto. No frena el giro de la rueda.",
+        "spin": "Velocidad de la rueda",
+        "spin_hint": "El aparato de referencia gira como máximo a 7600 revoluciones por minuto.",
+        "rpm": "rpm",
+        "locked_tile": "Balanceo con la rueda sujeta",
+        "free_tile": "Balanceo con la rueda suelta",
+        "tip_tile": "Inclinación de la rueda suelta",
+        "needed_tile": "Inclinación que dejaría el yate del todo quieto",
+        "needed_none": "ningún ángulo basta",
+        "most_tile": "Ola más alta que la rueda podría compensar del todo",
+        "wave_tile": "Momento de la ola",
+        "rated_tile": "Momento de la rueda a 150° por segundo",
+        "length_tile": "Longitud de onda",
+        "status": {
+          "flat": "Sin olas el yate queda en reposo.",
+          "still": "La rueda está parada e inclinarse no sirve de nada: el balanceo se estabiliza en {{deg}}° a cada lado.",
+          "locked": "El marco está frenado. La rueda gira y, aun así, el balanceo se estabiliza en {{deg}}° a cada lado.",
+          "helps": "Con la rueda suelta el balanceo se estabiliza en {{deg}}° en vez de {{before}}°.",
+          "same": "La rueda suelta no cambia aquí casi nada: el balanceo se estabiliza en {{deg}}°.",
+          "worse": "La rueda suelta lo empeora aquí: el balanceo se estabiliza en {{deg}}° en vez de {{before}}°.",
+          "tips": "La rueda se inclina hasta {{deg}}° hacia proa y popa.",
+          "stops": "La rueda golpea sus topes. Mientras está apoyada en uno, no ayuda."
+        }
+      },
+      "sweet": {
+        "trick": "No basta con que la rueda pese mucho y gire. Solo sujeta el yate si además puede ceder. Una rueda que gira responde en ángulo recto: si el yate se inclina de lado, el eje se inclina hacia proa o popa.",
+        "back": "Esa inclinación vuelve a girar el eje, y la rueda vuelve a responder en ángulo recto. Esta vez empuja contra el balanceo. Cuanto más rápido se inclina, más fuerte empuja. Si se sujeta el marco, todo eso desaparece y el yate se balancea como si no hubiera rueda.",
+        "numbers": "Con los valores del principio, el yate se balancea 15,6° a cada lado con la rueda sujeta y 2,1° con la rueda suelta. Para ello la rueda se inclina 28° hacia proa y popa. Para dejar el yate del todo quieto tendría que inclinarse 34°. Entonces absorbería exactamente el empuje de cada media ola, 15,7 kN·m·s.",
+        "limit": "La rueda no puede inclinarse más de 60°, porque ahí hay topes. A este ritmo eso basta para olas de 31 cm como máximo. Con 40 cm el yate vuelve a balancearse más, 5,3°, aunque con la rueda sujeta serían 31°."
+      },
+      "model": {
+        "intro": "Una ola de lado inclina el agua, y el yate tiende a ponerse perpendicular al agua. Así nace un momento que cambia de lado al ritmo de las olas.",
+        "wave": "El mayor momento de la ola es el que enderezaría el yate desde una inclinación β, y β es la mayor pendiente de la ola. En aguas profundas la longitud de onda λ depende solo del periodo.",
+        "wave_numbers": "Las olas de 20 cm con un periodo de 3,85 s miden 23 m de largo y tienen como máximo 1,6° de pendiente. Giran el yate con hasta 12,8 kN·m. Como coinciden con el ritmo propio del yate, el balanceo llega a ser diez veces la pendiente: 15,6°.",
+        "hold_intro": "¿Cuánto puede oponer la rueda? Si su eje se inclina el ángulo α, la parte K·sin α de su momento angular K queda a lo largo del yate. Cuando esa parte cambia, un momento actúa sobre el balanceo.",
+        "hold": "Esto tendría que inclinarse la rueda para que el yate quedara del todo quieto: la parte a lo largo del yate absorbe entonces todo lo que la ola le transmite. Cuanto más tiempo gira la ola hacia un lado, más es.",
+        "hold_numbers": "A plena velocidad la rueda tiene 14 kN·m·s. Inclinada 34°, 7,8 kN·m·s quedan a lo largo del yate. De 34° hacia popa a 34° hacia proa esa parte cambia en 15,7 kN·m·s, tanto como el empuje de media ola. A la mitad de velocidad, la rueda solo compensa olas de la mitad de altura.",
+        "brake": "El freno decide lo bien que funciona. Flojo (100 N·m·s) deja solo 0,35° de balanceo en las olas del principio, y la rueda se inclina 33°. Apretado (5000 N·m·s) quedan 6,7° y la rueda se inclina solo 19°. Del todo apretado significa: ni inclinación ni ayuda.",
+        "energy": "¿Adónde va el balanceo? Al freno. Con los valores del principio absorbe el 86 % de la energía que las olas dan al yate, y se calienta. El resto se lo lleva el agua.",
+        "stops": "Demasiado flojo tampoco es bueno. Con olas de 30 cm y 5 s el yate se balancea 3,3° con la rueda sujeta. Si se suelta en pleno balanceo con el freno en 100 N·m·s, la rueda de este modelo golpea sus topes una y otra vez, y el balanceo crece hasta 7,4°. Con 1000 N·m·s quedan 2,1°. Por eso los aparatos reales reajustan el freno en cada oscilación.",
+        "ship": "Por qué se endereza un barco lo muestra",
+        "gyroscope": "Cómo una rueda que gira cede de lado en vez de caer se ve en",
+        "damper": "Un edificio alto se calma de otra manera, con una bola pesada:"
+      },
+      "computed": {
+        "pair": "Arriba, el balanceo φ del yate: inercia, amortiguación en el agua y enderezamiento; enfrente, la ola y la rueda. Abajo, la inclinación α de la rueda, movida por el balanceo. El momento con que la rueda actúa sobre el balanceo crece con la rapidez de la inclinación y disminuye cuanto más inclinada está ya la rueda.",
+        "source": "Las dos ecuaciones figuran así en un trabajo sobre giróscopos en barcos pequeños (Sathit y otros, 2021). Allí la ola tiene otras dos partes menores, y los coeficientes cambian con la inclinación. Aquí son fijos.",
+        "locked": "Con la rueda sujeta solo queda la primera ecuación, y el balanceo se calcula directamente. Si la ola coincide con el ritmo propio del yate, el primer paréntesis es cero y solo la amortiguación limita el balanceo.",
+        "steps": "Con la rueda suelta la página calcula en pasos de 5 ms con el método de Runge-Kutta. Los valores «con la rueda suelta» valen para las tres últimas olas de 100 s, después de soltar la rueda en pleno balanceo. En un tope el marco se queda quieto hasta que la rueda lo empuja de vuelta.",
+        "assumed": "Del fabricante del aparato de referencia (Seakeeper 14) proceden el momento angular, la velocidad, los 797 kg del aparato entero y los topes a 60°. Se suponen el yate (40 t, altura metacéntrica de 1,2 m, radio de giro de 2,1 m, 5 % del amortiguamiento crítico) y la inercia, la recuperación y el freno del marco. Las cifras de esta página valen para este modelo. No dicen lo quieto que está un yate real.",
+        "left_out": "Se omiten la regulación del freno, las olas de varias alturas y longitudes a la vez, el momento de la rueda sobre el cabeceo y la guiñada, y el enderezamiento más débil a grandes inclinaciones. Justo después de soltarla, la rueda se inclina aquí más rápido de lo que permitiría un aparato real."
+      },
+      "symbols": {
+        "tau0": "mayor momento de la ola sobre el yate",
+        "m": "masa del yate",
+        "g": "aceleración de la gravedad",
+        "GM": "altura metacéntrica: con qué fuerza se endereza el yate",
+        "beta": "mayor pendiente de la ola",
+        "H": "altura de la ola",
+        "lambda": "longitud de onda",
+        "T": "periodo de las olas",
+        "K": "momento angular de la rueda",
+        "alpha0": "mayor inclinación de la rueda",
+        "omega": "frecuencia angular de la ola, 2π/T",
+        "phi": "inclinación del yate",
+        "alpha": "inclinación de la rueda",
+        "I": "momento de inercia del yate con el agua que oscila con él",
+        "B": "amortiguación del balanceo en el agua",
+        "C": "momento de enderezamiento por radián, m·g·GM",
+        "J": "momento de inercia de rueda y marco respecto al eje de inclinación",
+        "b": "freno del marco",
+        "c": "recuperación del marco por su peso",
+        "t": "tiempo",
+        "phi0": "mayor inclinación con la rueda sujeta"
+      }
+    },
+    "checks": {
+      "cases": {
+        "shipgyro": {
+          "own_roll": {
+            "title": "El yate va y vuelve en 3,85 s",
+            "setting": "El yate de la página: altura metacéntrica de 1,2 m, radio de giro de 2,1 m con el agua.",
+            "reads": "La fórmula del periodo de balanceo de un barco.",
+            "why": "Comprueba el ritmo propio del yate, con el que coinciden las olas al principio."
+          },
+          "no_wheel": {
+            "title": "Sin rueda que gire: 15,57°",
+            "setting": "Olas de 20 cm y 3,85 s; la rueda está parada.",
+            "reads": "La función de transferencia del momento de la ola al balanceo, sin giróscopo.",
+            "why": "Comprueba con la fórmula cerrada el balanceo que la página calcula paso a paso."
+          },
+          "small_roll": {
+            "title": "Olas diminutas: quedan 0,100°",
+            "setting": "Olas de 1 cm y 3,85 s, plena velocidad, freno a 1000 N·m·s.",
+            "reads": "La función de transferencia del momento de la ola al balanceo, con giróscopo.",
+            "why": "Comprueba el yate y la rueda juntos. La fórmula vale para ángulos pequeños, de ahí la ola diminuta. Sin rueda serían 0,78°."
+          },
+          "small_tip": {
+            "title": "Olas diminutas: la rueda se inclina 0,942°",
+            "setting": "Olas de 1 cm y 5 s, plena velocidad, freno a 1000 N·m·s.",
+            "reads": "La función de transferencia del momento de la ola a la inclinación de la rueda.",
+            "why": "Comprueba la inclinación, y a otro ritmo que el propio del yate."
+          },
+          "torque": {
+            "title": "Unos 37 kN·m a 150° por segundo",
+            "setting": "Plena velocidad, la rueda vertical.",
+            "reads": "Un aparato menor del mismo fabricante tiene 4500 N·m·s y un momento de 11 780 N·m.",
+            "why": "Comprueba cómo resulta el momento del momento angular y de la rapidez de inclinación. La página toma 150° por segundo redondos.",
+            "step": "El momento dividido por el momento angular da la rapidez de inclinación: 11 780/4500 = 2,618 por segundo, es decir, 150°. Por 14 000 N·m·s da 36 649 N·m."
+          },
+          "part_speed": {
+            "title": "Tres cuartos de la velocidad: 10 500 N·m·s",
+            "setting": "La rueda gira a 5700 revoluciones por minuto.",
+            "reads": "El fabricante indica 14 000 N·m·s a 7600 revoluciones y hace trabajar el aparato desde 5700.",
+            "why": "Comprueba cómo crece el momento angular con la velocidad.",
+            "step": "El momento angular crece en proporción a la velocidad: 14 000 · 5700/7600 = 10 500."
+          }
+        }
+      },
+      "symbols": {
+        "shipgyro_tau0": "mayor momento de la ola",
+        "shipgyro_omega": "frecuencia angular de la ola",
+        "shipgyro_I": "momento de inercia del yate con agua",
+        "shipgyro_B": "amortiguación del balanceo",
+        "shipgyro_C": "momento de enderezamiento por radián",
+        "shipgyro_K": "momento angular de la rueda",
+        "shipgyro_J": "momento de inercia respecto al eje de inclinación",
+        "shipgyro_b": "freno del marco",
+        "shipgyro_c": "recuperación del marco",
+        "shipgyro_T": "periodo de balanceo del yate",
+        "shipgyro_k": "radio de giro con el agua que oscila",
+        "shipgyro_g": "aceleración de la gravedad",
+        "shipgyro_GM": "altura metacéntrica",
+        "shipgyro_phi0": "mayor inclinación del yate",
+        "shipgyro_alpha0": "mayor inclinación de la rueda",
+        "shipgyro_tau": "momento de la rueda",
+        "shipgyro_tau_small": "momento del aparato menor",
+        "shipgyro_K_small": "momento angular del aparato menor",
+        "shipgyro_K1": "momento angular a plena velocidad",
+        "shipgyro_n": "velocidad de giro",
+        "shipgyro_n1": "plena velocidad"
+      }
+    }
+  }
+}

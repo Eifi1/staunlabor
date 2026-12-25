@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "scale": {
+      "at": {
+        "hang": "Egy lánc egy tartón lóg egy mérleg fölött, az alsó vége épp csak érinti a serpenyőt. A mérleg nullát mutat, mert a tartó viseli az egész láncot.",
+        "fall": "A tartó elengedi. A lánc önmagába roskad, és kupacba gyűlik a serpenyőn; a kijelzés addig nő, amíg az utolsó szem is leér, aztán egyszerre visszaesik a lánc súlyára.",
+        "question": "Ejtse le a láncot, ha kívánja, lassítva: mennyit mutat a mérleg ahhoz képest, ami már rajta fekszik? És olyan gyorsan esik-e a lánc felső vége, mint a vele együtt elengedett golyó?"
+      },
+      "view_scene": "A lánc a mérleg fölött a kupacával, egy golyóval és a kijelzővel, mellette a kijelzés az idő függvényében",
+      "view_trick": "A kijelzés felosztva a kupac súlyára és a beérkező szemek fékezésére, a serpenyőn levő láncrész függvényében",
+      "scene": {
+        "ball": "Golyó"
+      },
+      "chart": {
+        "axis_t": "Idő (s)",
+        "axis_w": "Láncsúly",
+        "reading": "Kijelzés",
+        "three": "3 × kupac",
+        "pile": "Kupac",
+        "beyond": "egészen {{n}}-szeresig"
+      },
+      "trick": {
+        "axis_x": "A lánc serpenyőn levő része",
+        "axis_w": "Láncsúly",
+        "pile": "A kupac súlya",
+        "push": "Fékezés",
+        "three": "3 × kupac",
+        "caption": "Amit a mérleg mutat, az egész lánc súlyában, annak függvényében, hogy a láncból mennyi van már a serpenyőn: alul a kupac súlya, fölötte a lökés, amely megállítja a beérkező szemeket; pontozva a kupac háromszorosa. Az ideális láncnál a lökés pontosan a kupac kétszerese."
+      },
+      "play": {
+        "title": "Elengedés",
+        "hint": "Ejtse le a láncot, legjobb lassítva. Minden változtatás újra felakasztja a láncot.",
+        "length": "A lánc hossza",
+        "length_hint": "A tartótól a serpenyőig. A hosszabb lánc tovább esik, a kijelzés pedig a rajta fekvő rész háromszorosa marad. A jelek: 1 m és Hamm és Géminard 1,898 m-e.",
+        "mass": "A lánc tömege",
+        "mass_hint": "A grammokat változtatja, az arányt nem: 100 g a végén 300 g-ot mutat. A jelek: 100 g és Hamm és Géminard 29,6 g-ja.",
+        "chain": "Lánc",
+        "ideal": "ideális",
+        "ball": "Golyós lánc",
+        "caption": "Balra a lánc a tartóján a serpenyő fölött, a kupaca a serpenyőn, egy golyó, amelyet a lánc felső végével együtt engednek el, és a mérleg kijelzője grammban. Jobbra a kijelzés az egész lánc súlyában az idő függvényében, szaggatottan a kupac, pontozva a kupac háromszorosa.",
+        "fall_tile": "Az utolsó szem ennyi után",
+        "early_tile": "A golyó előtt",
+        "end_tile": "Kijelzés az utolsó szemnél",
+        "weights_tile": "Láncsúlyban",
+        "speed_tile": "Az utolsó szem sebessége",
+        "half_tile": "Félig leérve: kijelzés per kupac",
+        "rest_tile": "Utána",
+        "status": {
+          "ready": "Kész: {{length}} m lánc, {{mass}} g; az alja érinti a serpenyőt, a mérleg 0 g-ot mutat.",
+          "falling": "A serpenyőn {{pile}} g fekszik, a mérleg {{reading}} g-ot mutat, ennek ennyiszeresét: {{ratio}}.",
+          "landed": "Leért az utolsó szem: a mérleg {{end}} g-ot mutatott, most pedig {{rest}} g-ot, a lánc súlyát."
+        }
+      },
+      "model": {
+        "intro": "Előbb az ideális lánc, ahogy a tankönyvek leírják: tökéletesen hajlékony, nyújthatatlan, méterenként μ kilogramm. Aztán egy valódi lánc, ahogy Hamm és Géminard (2010) megmérte.",
+        "free": "A lógó rész szabadon esik: ha a felső vége x-et esett, az egész lógó lánc v sebességgel halad, és x lánc fekszik a serpenyőn.",
+        "push": "Egy Δt idő alatt egy μ·v·Δt darab érkezik v sebességgel, és ott marad. A serpenyő elveszi a μ·v·Δt·v lendületét, és ehhez f = μ·v² erővel kell nyomnia, a kupac súlyán felül.",
+        "three": "Összesen a mérleg W-t mutat, a kupac súlyát és a lökést (Hamm és Géminard, 1. és 2. egyenlet). Mivel v² = 2·g·x, a lökés pontosan a kupac kétszerese, W pedig a háromszorosa, minden pillanatban. Az utolsó szem T után ér le W = 3·M·g mellett; aztán a kijelzés M·g-re esik.",
+        "three_numbers": "Ennek az oldalnak a láncára, 1 m és 100 g: 0,226 s után, az esési idő felénél 25 g fekszik a serpenyőn, és a mérleg 75 g-ot mutat. Az utolsó szem 0,452 s után ér le 4,43 m/s-mal; a mérleg 300 g-ot mutat, aztán 100 g-ra esik.",
+        "real": "Egy valódi lánc nem hajlítható tetszőlegesen élesen. A serpenyőn felcsavarodik, és ez az ív húzza a lógó részt: Hamm és Géminard azt látta, hogy golyós láncuk gyorsabban esik, mint a vele együtt elengedett acélgolyó.",
+        "curl": "A szemeket megállító μ·ẏ² lökésből a serpenyő csak a γ részt adja; a többit az ív adja Γ húzásként a lógó részre (11. egyenlet), és g-n túl gyorsítja (5. egyenlet). y az, ami még lóg; γ = 1 az ideális lánc.",
+        "reading": "A mérleg a kupac súlyát és a lökés γ részét mutatja (7. egyenlet).",
+        "ball_numbers": "Golyós láncukra, 1,898 m és 29,6 g, 4,46 mm-es szemekkel, γ = 0,83-at kaptak. 0,585 s után ér le, 37,1 ms-mal a golyó előtt (mérve: 38 ms); a golyó ekkor még 21,9 cm-rel a serpenyő fölött van, a lánc 11,6 %-ánál (mérve: 12 %).",
+        "ball_reading": "A kijelzés a kupac 2,66-szorosáról indul, félig leérve 2,90-szeres, és meghaladja a háromszorost, amint 60,5 % a serpenyőn van. A Hamm és Géminard által legfeljebb mért 5,5-szörös láncsúlyt a modell 3,5 ms-mal az utolsó szem előtt éri el, 4,0 cm-rel a serpenyő fölött; az utolsó szemnél 14,8 m/s-ot és 12,7-szerest ad, finomabban, mint ahogy bárki mért.",
+        "bound": "A lánc nem tud tolni, tehát γ ≤ 1. Esés közben energiát sem nyerhet: E energiája (γ − ½)·μ·ẏ³ szerint változik (13. egyenlet), tehát γ ≥ ½.",
+        "bound_numbers": "γ = ½ mellett megmaradna az energia, és az utolsó szem már a T esési idő 0,847-szerese után leérne. Ezt a határt az oldal nem kínálja: az egész energia az utolsó szemekbe menne."
+      },
+      "symbols": {
+        "v": "a lógó lánc sebessége, lefelé",
+        "g": "nehézségi gyorsulás",
+        "x": "mennyit esett a felső vég; ennyi lánc fekszik a serpenyőn",
+        "f": "a serpenyő lökése, amely megállítja a beérkező szemeket",
+        "mu": "a lánc tömege méterenként",
+        "dt": "egy rövid idő",
+        "M": "a lánc tömege",
+        "L": "a lánc hossza",
+        "W": "a mérleg kijelzése, erőként",
+        "T": "az ideális lánc esési ideje, egy golyóé",
+        "Gamma": "az ív húzása a lógó részen",
+        "gamma": "a lökés serpenyő adta része",
+        "y": "a még lógó hossz",
+        "ydot": "a felső vég sebessége és gyorsulása, felfelé számolva",
+        "E": "a lánc energiája",
+        "ell": "egy szem hossza, amely mentén az ív húzása végül elhal",
+        "a": "kitevő, 2·(1 − γ)",
+        "t": "az elengedéstől addig eltelt idő, amíg már csak y lóg"
+      },
+      "computed": {
+        "system": "Az egész modell egyetlen másodrendű egyenlet arra, ami még lóg, y-ra. A felső végen a húzás nulla, és az ívnél is eltűnik, ha fölötte alig marad több egy szemnél (Pantaleone 2019); az oldal egy ℓ szem mentén hagyja elhalni, abban a formában, amelyet Pantaleone pálcikákból álló láncra vezet le (levezetve).",
+        "equation": "Ha y a változó, az egyenlet ẏ²-ben lineáris, elsőrendű lineáris egyenlet, és megoldása zárt alakú: Hamm és Géminard lánca ℓ-lel hosszabban, megállítva, amikor a felső vége ℓ-re van a serpenyő fölött. Az utolsó szemnél a húzás nulla, és a serpenyő egyedül állítja meg.",
+        "time": "Az idő a sebességből integrálként adódik.",
+        "solved": "Az integrált az oldal Simpson-szabállyal összegzi két, egyenként 128 sávos darabon: felülről egy olyan változóban, amely kisimítja az indulás gyökét, alul egy olyanban, amely kisimítja a csúcsot a serpenyőnél. Egy pillanathoz tartozó magasságot felezéssel keresi meg. Az ideális láncnál minden zárt alakú, y = L − g·t²/2. Az elhalás nélkül a golyós lánc az esési idő 0,9397-szerese után érne le, 37,5 ms-mal korábban (Pantaleone zárt alakja).",
+        "left_out": "Kimarad: a szemek egyenként (a serpenyő ütések záporát érzi; Hamm és Géminard vattával tompította); a kupac alakja és magassága; magának az ívnek a lendülete; a mérleg rugója és tehetetlensége, amelyek egy konyhai mérleget simává tesznek; a levegő; a lánc nyúlása elengedés előtt; a késés, mielőtt az ív húzni kezd (Corbin és munkatársai); egy magasból ejtett lánc."
+      },
+      "sweet": {
+        "trick": "A mérleg nemcsak tart, fékez is. Minden szem azzal a sebességgel érkezik, amelyet szabadesésben nyert, v² = 2·g·x, és a serpenyőn marad. Másodpercenként μ·v kilogramm érkezik, mindegyik v sebességgel: ez a μ·v² = 2·μ·g·x lökés, pontosan a már ott fekvő súly kétszerese. Kupac és lökés együtt: a kupac háromszorosa.",
+        "numbers": "Ennek az oldalnak a lánca: félig leérve 25 g a serpenyőn és 50 g lökés, együtt 75 g; a végén 100 g és 200 g, együtt 300 g. Hamm és Géminard golyós lánca gyorsabban esik, és a vége felé a lökése a kétszeresen is túlnő."
+      }
+    },
+    "checks": {
+      "cases": {
+        "scale": {
+          "three_times": {
+            "title": "Félúton: a kupac háromszorosa, 0,7355 N",
+            "setting": "Ennek az oldalnak az ideális lánca, 1 m és 100 g, esési idejének felénél, 0,2258 s-nál.",
+            "reads": "Hamm és Géminard: a mérleg a lerakott rész súlyát és a beérkező szemeket megállító lökést mutatja, W = μ·g·x + μ·v²; szabadesésben x = g·t²/2 és v = g·t, így W = 3/2·μ·g²·t² = 3·w(t), minden pillanatban a serpenyőn már fekvő rész súlyának háromszorosa.",
+            "why": "Az oldal által ebben a pillanatban mutatott kijelzést veti össze a kézzel számolt 3/2·μ·g²·t²-tel: 0,7355 N, 75 g a serpenyőn levő 25 g-ra."
+          },
+          "last_link": {
+            "title": "Az utolsó szem: 3·M·g, 88,8 g",
+            "setting": "Hamm és Géminard lánca, 1,898 m és 29,6 g, ideális láncként.",
+            "reads": "Hamm és Géminard: T = √(2L/g) után az utolsó szem érinti a serpenyőt, a kijelzés eléri a 3·M·g-t, majd azonnal M·g-re esik. A Wesleyan University egyik bemutatója: amikor a lánc vége a mérlegre csapódik, az a nyugvó lánc háromszorosát mutatja.",
+            "why": "Az oldal által az utolsó szemnél mutatott kijelzést veti össze a kézzel számolt 3·M·g-vel: 0,8708 N, 88,8 g a 29,6 g-os láncra."
+          },
+          "ball_time": {
+            "title": "Golyós láncuk: az esési idő 0,940-szerese",
+            "setting": "Hamm és Géminard golyós lánca: 1,898 m, 29,6 g, 4,46 mm-es szemek, γ = 0,83.",
+            "reads": "Hamm és Géminard: ÿ = −g + (γ − 1)·ẏ²/y; γ = 0,83 mellett az esés a szabadesés idejének τ ≈ 0,94-szerese, 36 ms-mal kevesebb. Pantaleone ezt az időt zárt alakban adja meg (9. egyenlete, α = 1 − γ mellett): 0,93973.",
+            "why": "Az oldal esési idejét veti össze Pantaleone kézzel számolt képletével: 0,94042 a 0,93973-mal szemben, 0,07 % eltérés. Fél százalék megengedett, Hamm és Géminard két számjegye; az oldal az utolsó szem mentén elhalni hagyja a húzást, a 9. egyenlet nem."
+          },
+          "measured_early": {
+            "title": "Mérve: 38 ms-mal a golyó előtt",
+            "setting": "Hamm és Géminard golyós lánca, mint előbb.",
+            "reads": "Hamm és Géminard: bármilyen volt is az alj, a szabad vég gyorsabban esett a vártnál, körülbelül 38 ms-mal, a lánc hosszának 12 %-ával. Erőmérőjük felbontása körülbelül 2 ms.",
+            "why": "Azt veti össze a méréssel, mennyivel korábban ér le az oldal golyós lánca a golyónál: 37,1 ms a 38 ms-mal szemben, 2,4 % eltérés; megengedett 5,3 %, az érzékelő 2 ms-a."
+          },
+          "momentum": {
+            "title": "Newton az egész láncra: 0,6160 N 0,5 s után",
+            "setting": "Hamm és Géminard golyós lánca, 0,5 s-mal az elengedés után.",
+            "reads": "Hamm és Géminard: az eső rész μ·y·ẏ lendülete a súlya és az ívnél ható erő révén változik, d/dt(μ·y·ẏ) = −μ·y·g + f; a serpenyő és az ív együtt μ·ẏ²-tel állítja meg a beérkező szemeket. Pantaleone: a szabad végen a feszítőerő mindig nulla, és eltűnik, ha a forgáspont fölött alig van több lánc egy golyónál.",
+            "why": "Az oldal kijelzését veti össze Newton második törvényével az egész láncra: a lógó részt ÿ = −g − (1 − γ)·ẏ²/(y + ℓ) szerint, Runge–Kutta-módszerrel, 10 µs-os lépésekben számolja; 0,5 s után még 0,601 m lóg 5,68 m/s-mal, és M·g + μ·(ẏ² + y·ÿ) = 0,6160 N, a láncsúly 2,12-szerese. Levezetve: az egy szem menti elhalás az oldal feltevése.",
+            "step": "Egyik forrás sem hagyja elhalni a húzást az utolsó szem mentén. Pantaleone szerint a szabad végen eltűnik, és pálcikákból álló láncra az F = α·λ·V²/(1 + γ′·m/M) alakot adja, m/M = s/z mellett; s helyére egy ℓ szemet írva ebből Γ = (1 − γ)·μ·ẏ²·y/(y + ℓ) lesz, Hamm és Géminard 3. egyenletébe téve pedig ÿ = −g − (1 − γ)·ẏ²/(y + ℓ)."
+          }
+        }
+      },
+      "symbols": {
+        "scale_W": "a mérleg kijelzése, erőként",
+        "scale_mu": "a lánc tömege méterenként",
+        "scale_x": "lánc a serpenyőn",
+        "scale_v": "a lógó lánc sebessége",
+        "scale_t": "az elengedés óta eltelt idő",
+        "scale_w": "a serpenyőn levő lánc súlya",
+        "scale_T": "a szabadesés ideje a lánc hosszán",
+        "scale_L": "a lánc hossza",
+        "scale_M": "a lánc tömege",
+        "scale_tf": "idő, amíg az utolsó szem leér",
+        "scale_alpha": "a lökés ív adta része, húzásként",
+        "scale_gamma": "a lökés serpenyő adta része",
+        "scale_gammafn": "gammafüggvény",
+        "scale_dt": "mennyivel korábban ér le az utolsó szem egy golyónál",
+        "scale_y": "a még lógó hossz",
+        "scale_ydot": "a felső vég sebessége és gyorsulása, felfelé számolva",
+        "scale_ell": "egy szem hossza, 4,46 mm"
+      }
+    }
+  }
+}

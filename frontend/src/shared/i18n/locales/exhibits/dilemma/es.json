@@ -1,0 +1,207 @@
+{
+  "experiments": {
+    "dilemma": {
+      "at": {
+        "game": "Dos jugadores deciden a la vez y sin hablarse: cooperar o traicionar. Si ambos cooperan, cada uno recibe 3 puntos; si ambos traicionan, 1 cada uno. Quien traiciona mientras el otro coopera recibe 5 puntos, el otro ninguno.",
+        "dilemma": "Haga lo que haga el otro, traicionar da más en esta ronda. Pero si ambos traicionan, los dos quedan peor que si hubieran cooperado. Ese es el dilema.",
+        "repeated": "Aquí no se juega una vez, sino ronda tras ronda, y cada lado ve lo que el otro hizo la última vez. Juegue usted contra una estrategia y luego haga competir a siete estrategias, como en los torneos por ordenador de Robert Axelrod hacia 1980."
+      },
+      "view_game": "Las rondas de la partida: arriba sus jugadas, abajo las del oponente",
+      "view_table": "El torneo: los puntos por ronda de cada estrategia contra cada una",
+      "view_wins": "Partidas ganadas y puntos por ronda de cada estrategia",
+      "view_duel": "Dos «{{name}}» tras un único error",
+      "strategy": {
+        "allc": "Cooperar siempre",
+        "alld": "Traicionar siempre",
+        "tft": "Ojo por ojo",
+        "gtft": "Ojo por ojo generoso",
+        "wsls": "Pávlov",
+        "grim": "Rencoroso",
+        "random": "Azar"
+      },
+      "code": {
+        "allc": "ALLC",
+        "alld": "ALLD",
+        "tft": "TFT",
+        "gtft": "GTFT",
+        "wsls": "WSLS",
+        "grim": "GRIM",
+        "random": "RAND"
+      },
+      "about": {
+        "allc": "Coopera siempre, pase lo que pase.",
+        "alld": "Traiciona siempre, pase lo que pase.",
+        "tft": "Coopera primero y luego hace lo que el otro hizo en la ronda anterior.",
+        "gtft": "Como «Ojo por ojo», pero tras una traición aún coopera en el {{g}} % de los casos.",
+        "wsls": "Ganar y quedarse, perder y cambiar: tras una buena ronda (tentación o recompensa) repite su jugada, tras una mala (castigo o pago del ingenuo) cambia.",
+        "grim": "Solo coopera tras una ronda en la que ambos cooperaron: en cuanto alguien traiciona, traiciona desde entonces, sin errores para siempre.",
+        "random": "Lanza una moneda cada ronda."
+      },
+      "short": {
+        "C": "C",
+        "D": "T"
+      },
+      "play": {
+        "title": "Juegue contra una estrategia",
+        "hint": "Elija a su oponente y luego, ronda tras ronda, «Cooperar» o «Traicionar». Tras cada ronda la partida sigue con la probabilidad ajustada; cuándo termina, no lo sabe.",
+        "cooperate": "Cooperar",
+        "defect": "Traicionar",
+        "new": "Nueva partida",
+        "opponent": "Oponente",
+        "you": "Usted",
+        "empty": "Aún no se ha jugado ninguna ronda",
+        "caption": "Las últimas rondas: arriba sus jugadas, abajo las del oponente, verde C para cooperar, rojo T para traicionar; un anillo marca una jugada que salió mal. Bajo cada jugada, sus puntos.",
+        "mistake": "Errores por jugada",
+        "mistake_hint": "Con qué frecuencia sale mal una jugada: se quería cooperar y se traiciona, o al revés, en usted como en el oponente. Las marcas: 1 y 5 %, los errores de los ejemplos.",
+        "rounds": "Rondas en promedio",
+        "rounds_hint": "Tras cada ronda la partida sigue con la probabilidad w, así que dura en promedio 1/(1 − w) rondas. Las marcas: 3 rondas, a partir de las cuales «Ojo por ojo» resiste a cualquier intruso, y el segundo torneo de Axelrod, w = 0,99654, 289 rondas en promedio.",
+        "mine_tile": "Sus puntos",
+        "theirs_tile": "Puntos del oponente",
+        "rounds_tile": "Rondas",
+        "my_mean": "Sus puntos por ronda",
+        "their_mean": "Oponente por ronda",
+        "status": {
+          "start": "Haga la primera jugada.",
+          "played": "Ronda {{n}}, marcador: usted {{you}}, el oponente {{them}}.",
+          "over": "La partida terminó con la ronda {{n}}. Marcador: usted {{you}}, el oponente {{them}}.",
+          "slip_mine": "Su última jugada salió mal.",
+          "slip_theirs": "La última jugada del oponente salió mal."
+        }
+      },
+      "tour": {
+        "title": "Torneo y población",
+        "hint": "Cada estrategia juega contra cada una, también contra sí misma, con los errores y la duración de arriba, y recibe en promedio tantos puntos por ronda. Luego cada una crece en una población en proporción a sus puntos, generación tras generación.",
+        "taking_part": "Participan",
+        "temptation": "Tentación T",
+        "temptation_hint": "Lo que rinde traicionar a quien coopera; la recompensa 3, el castigo 1 y el pago del ingenuo 0 se mantienen. Las marcas: el 5 de Axelrod, y 4,5, con la que «Pávlov» se mantiene incluso con errores.",
+        "generations": "Generaciones",
+        "mean": "Media",
+        "place": "Puesto",
+        "rank": "{{rank}}.º",
+        "table_caption": "Lo que la estrategia de la fila recibe por ronda contra la de la columna, más oscuro cuanto más; un triángulo donde recibió más que su oponente, es decir, ganó la partida. A la derecha su media sobre todas y su puesto en el torneo. ALLC cooperar siempre, ALLD traicionar siempre, TFT ojo por ojo, GTFT ojo por ojo generoso, WSLS Pávlov, GRIM rencoroso, RAND azar.",
+        "status_first": "Primer puesto: «{{name}}» con {{score}} puntos por ronda.",
+        "status_alld": "«Traicionar siempre» no pierde ni una partida y queda en el puesto {{place}} de {{of}}.",
+        "share_axis": "Proporción en %",
+        "generation_axis": "Generación",
+        "chart_caption": "Las proporciones de las estrategias en la población, desde proporciones iguales, generación tras generación.",
+        "status_leader": "Generación {{g}}: lidera «{{name}}» con el {{share}} %.",
+        "status_gone": "«Traicionar siempre» se ha extinguido desde la generación {{g}} (por debajo de una milésima).",
+        "status_kept": "«Traicionar siempre» mantiene el {{share}} %."
+      },
+      "trick": {
+        "never_behind": "Quien siempre traiciona recibe en cada partida al menos tantos puntos como su oponente: nunca el pago del ingenuo, y el oponente nunca la tentación. «Ojo por ojo», en cambio, nunca recibe más que su oponente. Y sin embargo en el torneo de la página queda segundo, y «Traicionar siempre» sexto de 7.",
+        "why": "Los puntos no se dan por victorias. Quien devuelve el golpe solo le deja al traidor el castigo tras la primera ronda, 1 punto por ronda; entre sí, los amables reciben 3, ronda tras ronda. Contra «Ojo por ojo» el traidor recibe 1,01 puntos por ronda, «Ojo por ojo» contra sí mismo 3,00.",
+        "wins_caption": "Cada estrategia en el torneo de la página, sin errores y de 289 rondas en promedio: hacia la derecha las partidas que ganó (más puntos que su oponente), hacia arriba sus puntos por ronda.",
+        "wins_axis": "partidas ganadas",
+        "score_axis": "puntos por ronda",
+        "mistakes": "Con errores, el cuadro cambia. Un solo error hace que dos «Ojo por ojo» se devuelvan el golpe por turnos hasta el siguiente error; dos «Pávlov» traicionan ambos durante una ronda y luego vuelven a cooperar. Con un error de cada cien jugadas «Traicionar siempre» incluso gana el torneo, con 2,35 puntos por ronda, pero se extingue en la población desde la generación 56; tras 200 generaciones «Pávlov» tiene el 99,7 %.",
+        "duels_caption": "Dos estrategias iguales, 16 rondas sin azar; en la cuarta ronda una jugada sale mal (anillo)."
+      },
+      "model": {
+        "intro": "Cada ronda es la misma tablita: la recompensa R si ambos cooperan, el castigo P si ambos traicionan; quien traiciona solo recibe la tentación T, el otro el pago del ingenuo S. Axelrod y Hamilton dieron en 1981 las condiciones y los números con que se jugaron sus torneos.",
+        "rules": "Traicionar compensa en cada ronda (T > R y P > S), la traición mutua es peor que la cooperación mutua (R > P), y aprovecharse por turnos rinde menos que cooperar (2R > T + S).",
+        "strategies": "Cada una de las siete estrategias es una primera jugada y cuatro probabilidades de cooperar: tras cada una de las cuatro últimas rondas posibles, primero la jugada propia. «Ojo por ojo» es (1, 0, 1, 0), «Pávlov» (1, 0, 0, 1), «Rencoroso» (1, 0, 0, 0), «Azar» ½ en todo.",
+        "generous": "Con qué frecuencia «Ojo por ojo generoso» aún coopera tras una traición: tan a menudo como sea posible sin que un traidor reciba contra ella más que contra «Ojo por ojo» (Molander 1985, Nowak y Sigmund). Con los números de Axelrod, un tercio.",
+        "trembling": "Un error invierte una jugada con probabilidad ε: la probabilidad x de cooperar se convierte en x′.",
+        "long_intro": "Tras cada ronda la partida sigue con probabilidad w; la n-ésima ronda tiene lugar con probabilidad wⁿ⁻¹. Sumado, da:",
+        "long": "A la izquierda, «Ojo por ojo» contra sí mismo recibe R en cada ronda; a la derecha, el traidor contra «Ojo por ojo» recibe T una vez y después siempre P.",
+        "stable": "«Ojo por ojo» resiste a cualquier intruso si ni el traidor ni alternar traición y cooperación reciben contra él más que él contra sí mismo (Axelrod y Hamilton 1981, su ecuación 1).",
+        "stable_numbers": "Con los números de Axelrod eso significa w ≥ 2/3: la partida debe durar en promedio al menos 3 rondas. Con w = ½ el traidor recibe contra «Ojo por ojo» exactamente 3 puntos por ronda, tanto como «Ojo por ojo» contra sí mismo. Contra «Pávlov» recibe (T + P)/2 = 3 por ronda, exactamente la recompensa que «Pávlov» recibe contra sí mismo.",
+        "ecology_intro": "La población: cada estrategia crece en proporción a sus puntos contra toda la población. Por encima de la media aumenta, por debajo disminuye.",
+        "ecology": "La nueva proporción de una estrategia: la anterior por sus puntos contra la población, dividida por la media de todas (el análisis ecológico de Axelrod, la dinámica del replicador).",
+        "mistakes_numbers": "Sin errores, «Traicionar siempre» se extingue desde la generación 20, «Azar» desde la 18; las cinco amables se reparten el resto. Con un error de cada cien jugadas, devolver el golpe le cuesta caro a «Ojo por ojo»: «Pávlov» lo desplaza y tras 200 generaciones tiene el 99,7 %. Pero como el traidor recibe contra «Pávlov» exactamente R, con errores incluso más, después se impone «Rencoroso», que tras un error se vuelve traidor: tras 1000 generaciones, el 99,99 %. Con una tentación de 4,5 «Pávlov» se mantiene."
+      },
+      "symbols": {
+        "T": "tentación: traicionar solo",
+        "R": "recompensa: ambos cooperan",
+        "P": "castigo: ambos traicionan",
+        "S": "pago del ingenuo: cooperar solo",
+        "g": "probabilidad de cooperar tras una traición",
+        "x": "probabilidad de cooperar, según la intención",
+        "xp": "la misma, según lo jugado",
+        "eps": "probabilidad de que una jugada salga mal",
+        "w": "probabilidad de otra ronda",
+        "p": "proporción de la estrategia i",
+        "pstar": "su proporción en la siguiente generación",
+        "V": "sus puntos por ronda contra la población",
+        "Vbar": "media de todos los puntos de la población",
+        "a": "puntos por ronda de la estrategia i contra j",
+        "ubar": "puntos por ronda, en promedio sobre la partida",
+        "pi0": "probabilidades de los cuatro estados en la primera ronda",
+        "M": "matriz de transición de una ronda a la siguiente",
+        "I": "matriz identidad",
+        "u": "puntos en los cuatro estados",
+        "xi": "proporción de la estrategia i",
+        "fi": "sus puntos contra la población",
+        "phi": "media de todos los puntos"
+      },
+      "computed": {
+        "system": "Una partida de dos estrategias es una cadena de Márkov sobre cuatro estados, las jugadas de la última ronda: ambos cooperan, solo yo, solo el otro, ambos traicionan. Del inicio y la matriz de transición se obtienen exactamente los puntos esperados de toda la partida:",
+        "chain": "La suma sobre todas las rondas, ponderada por w elevado a la ronda, es una serie geométrica de matrices; su valor es una inversa, es decir, cuatro ecuaciones lineales.",
+        "solved": "La página las resuelve por eliminación de Gauss sin intercambiar filas (la matriz es diagonalmente dominante): 28 parejas para todo el torneo. Cada generación es entonces un paso de la regla de arriba, y ese es un paso de Euler de la ecuación del replicador:",
+        "euler": "Un paso de Euler de longitud 1/φ de la ecuación del replicador es exactamente la regla de las generaciones.",
+        "seeded": "Su partida y los duelos toman sus números aleatorios de un generador con semilla (Mulberry32), como las tres puertas y los dados: la ronda i toma los cuatro números desde 4i, la elección del oponente, su error, su propio error y si la partida sigue. Así la misma partida da el mismo azar en el navegador y en el servidor. Nada de ello se guarda.",
+        "left_out": "Se omiten: estrategias con más memoria, que aprenden o cuentan las rondas (con una última ronda conocida solo «Traicionar siempre» es estable); errores al ver en lugar de al hacer; mutaciones que devuelven una estrategia extinguida; una población finita con su azar."
+      }
+    },
+    "checks": {
+      "cases": {
+        "dilemma": {
+          "invade": {
+            "title": "El traidor contra «Ojo por ojo», w = ½: 3 puntos por ronda",
+            "setting": "Sin errores, otra ronda con ½ tras cada una, 2 rondas en promedio; números de Axelrod.",
+            "reads": "Cuando «Ojo por ojo» juega contra otro «Ojo por ojo», recibe R en cada jugada, en total R/(1 − w). Siempre traicionar contra «Ojo por ojo» recibe T en la primera jugada y P después, así que no puede invadir si R/(1 − w) ≥ T + wP/(1 − w). Ninguna estrategia puede invadir «Ojo por ojo» si y solo si w ≥ (T − R)/(T − P) y w ≥ (T − R)/(R − S).",
+            "why": "Comprueba la partida completa de la página en el límite de la primera condición, w = (5 − 3)/(5 − 1) = ½. A mano: (1 − ½)·(5 + ½·1/(1 − ½)) = 2,5 + 0,5 = 3 puntos por ronda, exactamente R, tanto como «Ojo por ojo» contra sí mismo."
+          },
+          "echo": {
+            "title": "Dos «Ojo por ojo» con errores: 2,25 puntos por ronda",
+            "setting": "Un error de cada 20 jugadas, 10 000 rondas en promedio.",
+            "reads": "Si juegan dos «Ojo por ojo» y uno traiciona por error, el otro responde, y sigue una alternancia de cooperación y traición. Con ruido, en un juego repetido infinitamente, «Ojo por ojo» contra sí mismo recibe solo (R + S + T + P)/4 por ronda.",
+            "why": "Comprueba la solución exacta de la página con errores frente a la media de los cuatro estados: (3 + 0 + 5 + 1)/4 = 2,25. La fuente se refiere a un juego infinito; con 10 000 rondas en promedio el inicio aún se nota, un 0,035 % por encima."
+          },
+          "repair": {
+            "title": "Dos «Pávlov» con un error de cada cien: 2,95",
+            "setting": "Un error de cada 100 jugadas, 10 000 rondas en promedio.",
+            "reads": "Un error de uno de dos «Pávlov» provoca una sola ronda de castigo y luego ambos vuelven a cooperar. Con errores de probabilidad ε, «Pávlov» contra sí mismo recibe R + ε(T + 2P + S − 4R) por ronda, despreciados los términos de orden ε².",
+            "why": "Comprueba la solución exacta frente al primer orden de la fuente: 3 + 0,01·(5 + 2 + 0 − 12) = 2,95. El segundo orden supone aquí un 0,04 %."
+          },
+          "exploited": {
+            "title": "El traidor contra «Pávlov»: 3 puntos por ronda",
+            "setting": "Sin errores, 10 000 rondas en promedio.",
+            "reads": "Siempre traicionar explota a «Pávlov» una ronda de cada dos, a «Ojo por ojo» no. Siempre traicionar recibe contra él (P + T)/2 por ronda; si (P + T)/2 es mayor que R, desplaza a «Pávlov».",
+            "why": "Comprueba la página frente a la fórmula de la fuente: (1 + 5)/2 = 3, exactamente R. Con los números de Axelrod, el traidor contra «Pávlov» está justo en el límite. La partida empieza con T; con 10 000 rondas en promedio queda 3,3·10⁻⁵ por encima."
+          },
+          "generous": {
+            "title": "«Ojo por ojo generoso» perdona un tercio",
+            "setting": "Los números de Axelrod 5, 3, 1, 0.",
+            "reads": "Molander calculó que si, tras una traición, se coopera con probabilidad g(R, P, T, S) = min{1 − (T − R)/(R − S), (R − P)/(T − P)}, las estrategias generosas obtienen entre sí la puntuación más alta posible sin que las tacañas consigan contra ellas más que «Ojo por ojo». Según Nowak y Sigmund se llama GTFT.",
+            "why": "Comprueba la estrategia de la página frente a la fórmula: min{1 − 2/3, 2/4} = 1/3. Para 5, 3, 1, 0 la fuente dice «25 %»; de su propia fórmula sale un tercio."
+          },
+          "one_shot": {
+            "title": "Una sola ronda: «Traicionar siempre» crece hasta el 21,6 %",
+            "setting": "Sin errores, una sola ronda (w = 0), las siete a partes iguales, una generación.",
+            "reads": "La proporción p* de cada estrategia en la población siguiente es p·V/V̄, con V su puntuación y V̄ la media de todas; quien está por encima de la media aumenta. En el dilema del prisionero jugado una sola vez, traicionar siempre es evolutivamente estable.",
+            "why": "Comprueba a mano las generaciones de la página: cinco de las siete empiezan cooperando. El traidor recibe (5·5 + 1 + 3)/7 = 29/7, las cinco (5·3 + 0 + 1,5)/7 = 16,5/7 cada una, «Azar» 22,75/7; la media es 134,25/49. Un séptimo pasa a ser 29/134,25 = 21,6 %."
+          }
+        }
+      },
+      "symbols": {
+        "dilemma_u": "puntos por ronda del traidor contra «Ojo por ojo»",
+        "dilemma_u_tft": "puntos por ronda de «Ojo por ojo» contra sí mismo",
+        "dilemma_u_wsls": "puntos por ronda de «Pávlov» contra sí mismo",
+        "dilemma_u_alld": "puntos por ronda del traidor contra «Pávlov»",
+        "dilemma_w": "probabilidad de otra ronda",
+        "dilemma_T": "tentación",
+        "dilemma_R": "recompensa",
+        "dilemma_P": "castigo",
+        "dilemma_S": "pago del ingenuo",
+        "dilemma_eps": "probabilidad de que una jugada salga mal",
+        "dilemma_g": "probabilidad de cooperar tras una traición",
+        "dilemma_pstar": "proporción del traidor tras una generación",
+        "dilemma_p": "su proporción antes",
+        "dilemma_V": "sus puntos contra la población",
+        "dilemma_Vbar": "media de todos los puntos"
+      }
+    }
+  }
+}

@@ -35,7 +35,8 @@ const set = (label: string, value: number) => {
   act(() => fireEvent.change(input!, { target: { value: String(value) } }));
   act(() => fireEvent.blur(input!));
 };
-const votes = (...all: number[]) => all.forEach((v, k) => set(fill(P.votes, { list: Object.values(X.lists)[k] }), v));
+const votes = (...all: number[]) =>
+  all.forEach((v, k) => set(fill(P.votes, { list: Object.values<string>(X.lists)[k] }), v));
 /** A list's row in the table: its share, then its seats by the three rules. */
 const row = (list: string) =>
   within(screen.getByRole("rowheader", { name: list }).closest("tr")!)

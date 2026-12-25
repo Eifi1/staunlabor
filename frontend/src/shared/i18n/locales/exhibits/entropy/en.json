@@ -1,0 +1,204 @@
+{
+  "experiments": {
+    "entropy": {
+      "at": {
+        "cards": "A sentence lies on the table in cards, one character on each, like ones in a stack. The stack of e is tall; for some letters there is just a single card.",
+        "mobile": "Now tie the two lightest stacks together with two threads, put the pair back as a new stack and start again, until everything hangs from one point like a mobile. The way down to a character is its code word: 0 to the left, 1 to the right. What comes often hangs near the top.",
+        "history": "In 1948 Claude Shannon worked out how many bits a message needs at the least. The best code of whole words was found in 1951 by a student, David Huffman, for a term paper that spared him the exam."
+      },
+      "view_tree": "Huffman's tree: every character as many steps down as its code word has bits",
+      "view_bits": "The text three times, every character as wide as its bits: words of one length, Huffman, and information",
+      "view_trick": "The length of every code word against its character's share",
+      "view_context": "Shannon's figures for English: bits a letter against how many letters are already known",
+      "view_blocks": "Bits a toss against the tosses that share a code word",
+      "view_coin": "The entropy of a toss against the chance of heads",
+      "tree": {
+        "bits": "bits",
+        "caption": "Huffman's tree. Every step down is a bit, 0 to the left, 1 to the right; along the left edge the bits down to that step. The stronger a box, the commoner its character; “␣” is the space. Picked out: the way to the chosen character."
+      },
+      "words": {
+        "label": "The characters and their code words, the commonest first",
+        "picked": "“{{a}}”: share {{share}} %, carries {{ideal}} bits, length of its code word {{bits}} bits."
+      },
+      "bits": {
+        "even": "words of one length: {{bits}} bits",
+        "huffman": "Huffman's words: {{bits}} bits",
+        "least": "entropy, the lower limit: {{bits}} bits",
+        "caption": "The text three times to the same scale, every character as wide as its bits: in words of one length, in Huffman's words, and by what it carries, log₂(1/p).",
+        "stream": "The text in Huffman's words, no gaps:",
+        "back": "Read back from the left, character by character:"
+      },
+      "play": {
+        "title": "A text, as short as it gets",
+        "hint": "Write a text, or choose a table of letters, the coin or the die. The tree gives every character its code word. Run builds it pair by pair, “+1” takes one step.",
+        "apart": "Take apart",
+        "step": "Join one pair",
+        "source": "What is coded",
+        "text": "Text",
+        "sample": "The three geese see the green trees, and the deer sleeps near the lake.",
+        "sample_hint": "The sample sentence was written for this page. At most {{most}} characters; what you write stays in your browser.",
+        "text_hint": "At most {{most}} characters. What you write stays in your browser, neither stored nor sent.",
+        "status": {
+          "empty": "Write a text to have it coded.",
+          "single": "Only “{{a}}”: there is nothing to tell apart, the code word is empty. All that is left to say is how often the character comes.",
+          "apart": "Nothing hangs together yet, different characters: {{k}}. It is always the two lightest that are joined.",
+          "joined": "Step {{i}} of {{all}}: “{{a}}” and “{{b}}” are the lightest. Joined, they weigh {{share}} %.",
+          "text": "Characters: {{n}}, different ones: {{k}}. In UTF-8 the text takes {{utf8}} bits, with Huffman {{huffman}}. No code that gives every character a word of its own gets below {{least}} bits.",
+          "table": "Different characters: {{k}}. Words of one length take {{even}} bits a character, Huffman's {{mean}} on average; the entropy, the lower limit, is {{h}} bits."
+        },
+        "entropy_tile": "Entropy a character",
+        "mean_tile": "Huffman a character",
+        "even_tile": "Words of one length",
+        "kinds_tile": "Different characters",
+        "huffman_tile": "Text with Huffman",
+        "table_note": "and {{table}} bits for the tree",
+        "utf8_tile": "Text in UTF-8",
+        "even_note": "words of one length: {{even}} bits"
+      },
+      "sources": {
+        "text": "Your own text",
+        "german": "German letters",
+        "english": "English letters",
+        "shannon": "Shannon's four letters",
+        "huffman": "Huffman's thirteen messages",
+        "coin": "A coin",
+        "die": "A die"
+      },
+      "credits": {
+        "german": "The shares after Beutelspacher, “Kryptologie” (2005), as German Wikipedia lists them: ä, ö, ü counted as ae, oe, ue, the ß left out.",
+        "english": "The shares after MacKay, “Information Theory, Inference, and Learning Algorithms” (2003), table 2.9: 26 letters and the space.",
+        "shannon": "The example in Shannon's paper of 1948: A half of the time, B a quarter, C and D an eighth each.",
+        "huffman": "The example in Huffman's paper of 1952, table I: thirteen messages, the commonest with 20 %, the rarest with 1 %.",
+        "coin": "A fair coin: two sides, each half of the time.",
+        "die": "A fair die: six faces, each a sixth of the time."
+      },
+      "coin": {
+        "title": "Below one bit: tosses in blocks",
+        "hint": "A bent coin mostly falls heads, so a toss says little. Yet a code word has at least one bit. Give several tosses one word together.",
+        "caption_blocks": "Dots: the bits a toss when 1 to 8 tosses share a word, the block you set ringed. Line: the entropy. Dashed: the limit H + 1/n that every dot stays below.",
+        "caption_curve": "What a toss carries, against the chance of heads: a whole bit for the fair coin, nothing for one that always falls the same.",
+        "axis_bits": "bits a toss",
+        "axis_block": "tosses a code word",
+        "axis_entropy": "entropy in bits",
+        "axis_share": "chance of heads",
+        "share": "Chance of heads",
+        "share_hint": "50 % is a fair coin. MacKay takes 90 %.",
+        "block": "Tosses a code word",
+        "block_hint": "Eight tosses have 256 outcomes, each with a word of its own.",
+        "status_one": "A word for each toss takes 1 bit, though the toss carries only {{h}} bits.",
+        "status": "{{n}} tosses share a word, words in the code: {{words}}. That makes {{mean}} bits a toss on average; the entropy is {{h}} bits.",
+        "entropy_tile": "Entropy a toss",
+        "mean_tile": "Code a toss",
+        "shortest_tile": "Shortest word",
+        "longest_tile": "Longest word"
+      },
+      "trick": {
+        "axis_bits": "bits of the code word",
+        "axis_share": "the character's share",
+        "caption": "Every dot is a character of the code above: along the axis its share, halved from mark to mark, upwards the bits of its word. The dashed line is log₂(1/p): one bit more for every halving."
+      },
+      "context": {
+        "axis_bits": "bits a letter",
+        "axis_known": "letters known before it",
+        "caption": "English after Shannon (1951). Band: between his lower and his upper bound from the guessing experiments, at the far right with 100 letters known. Squares: from tables of single letters, pairs and triples."
+      },
+      "sweet": {
+        "trick": "The trick: a character carries as many bits as it takes halvings to come down from the whole to its share. If it comes half of the time, one bit will do; a quarter, two; an eighth, three. Give every character a word of about that length, and the common ones save more than the rare ones cost.",
+        "numbers": "Shannon's four letters meet the line exactly: A is 0, B 10, C 110, D 111, 1.75 bits on average instead of 2. German letters fall in between: e with 17.40 % carries 2.52 bits and gets 3, q with 0.02 % carries 12.29 and gets 11. Rounding to whole bits costs a mere 0.04 bits a letter on average."
+      },
+      "model": {
+        "intro": "A bit is the answer to a yes-or-no question when both are equally likely. How many such answers a character holds depends on how surprising it is. What the message means plays no part in it.",
+        "information": "A character that comes with the chance p carries as many bits as 1 has to be halved to reach p. Rare characters carry much, common ones little.",
+        "information_numbers": "A side of the fair coin carries 1 bit, a face of the die log₂ 6 = 2.58 bits.",
+        "entropy": "The entropy is the average of that, each character counted as often as it comes. It is greatest when all characters are equally common, and naught when there is only one.",
+        "entropy_numbers": "If the 26 letters were equally common, each would carry 4.70 bits. With German's shares it is 4.06, in English with the space 4.11.",
+        "huffman": "Huffman's code starts with the rarest: the two lightest characters get the longest words, which differ only in their last bit, and count as one from then on. So it goes until one is left. No word is the beginning of another, so the words need no gaps between them.",
+        "mean": "The mean length L counts every code word as often as its character comes. No code of whole words, one a character, gets below the entropy, and Huffman's always lies less than one bit above it.",
+        "mean_numbers": "German: 4.10 bits a letter, 18 % less than with words of 5 bits. Huffman's own thirteen messages: 3.42 bits at an entropy of 3.35. The die: 2.67 bits at 2.58.",
+        "kraft": "Short words are scarce. Every word uses up a part of a fixed budget, a word of one bit half of it, one of two bits a quarter; more than the whole cannot be handed out.",
+        "kraft_numbers": "Huffman's code spends the budget exactly: for Shannon's words ½ + ¼ + ⅛ + ⅛ = 1. To shorten one word, another has to grow.",
+        "blocks": "When n tosses share a word, the bit that rounding can cost at the most is spread over all n: the length a toss closes in on the entropy. That is Shannon's source coding theorem in small.",
+        "blocks_numbers": "At 90 % heads a toss carries 0.469 bits. Coded singly it takes 1 bit, in twos 0.645, in threes 0.533, in sixes 0.470. It does not go down at every step: in eights it is 0.476.",
+        "context_intro": "The letters of a language do not fall like dice. After a q there almost surely comes a u. Knowing the letters before, one is less surprised by the next:",
+        "context": "The entropy of the next letter j when the N − 1 before it, b, are known: how surprising it still is, averaged over all beginnings.",
+        "context_numbers": "In 1951 Shannon worked it out for the 26 letters of English from tables: 4.14 bits knowing nothing, 3.56 with one letter before, 3.3 with two. For longer beginnings he had someone guess, the space now included: with 100 letters known, between 0.6 and 1.3 bits were left. Written English thus carries about one bit a letter; the rest, roughly 75 %, is settled by the language already. That is why programs that recognise whole words and phrases get below the entropy of single letters."
+      },
+      "computed": {
+        "system": "Nothing is integrated here, only counted, sorted and added. The page counts your text's characters and joins the two lightest, k − 1 times. Of equal weights, characters come before nodes, the commoner first; the mean length does not depend on it.",
+        "sum": "The mean length is the sum of all the nodes' weights over the weight of the whole: every joining adds one bit to all that hangs below it.",
+        "text": "UTF-8 writes the letters a to z in 8 bits, ä or é in 16, 四 in 24. Whoever is to read the Huffman text needs the tree as well: a bit for each node and each character, and the characters in UTF-8. With a short sentence that eats up a good part of what the code saves, sometimes all of it.",
+        "left_out": "Left out are codes that learn as they read or use the characters before (Lempel–Ziv, arithmetic coding), which get below the entropy of single characters; so are leaving things out on purpose, as for pictures and sound, and what the message means."
+      },
+      "symbols": {
+        "h": "what character i carries (its information content)",
+        "p": "chance or share of character i",
+        "H": "entropy: bits a character on average",
+        "L": "mean length of the code words",
+        "l": "length of character i's code word",
+        "n": "how many tosses share a word",
+        "Ln": "mean length of the words for n tosses",
+        "H_toss": "entropy of one toss",
+        "FN": "entropy of the next letter when N − 1 are known",
+        "b": "the N − 1 letters before",
+        "j": "the next letter",
+        "pbj": "share of b followed by j",
+        "pj": "chance of j after b",
+        "wj": "weight of the node made in step j",
+        "W": "weight of all characters together",
+        "k": "number of different characters"
+      }
+    },
+    "checks": {
+      "cases": {
+        "entropy": {
+          "four_letters": {
+            "title": "Shannon's four letters: 7/4 bits",
+            "setting": "Shannon's four letters: A ½, B ¼, C and D ⅛ each.",
+            "reads": "Shannon gives the four letters the words 0, 10, 110 and 111 and so meets the entropy exactly: 7/4 binary digits a letter on average.",
+            "why": "Checks the page's Huffman code on Shannon's own example. By hand: ½ · 1 + ¼ · 2 + ⅛ · 3 + ⅛ · 3 = 1.75."
+          },
+          "huffman_1952": {
+            "title": "Huffman's thirteen messages: 3.42 bits",
+            "setting": "Huffman's thirteen messages of table I.",
+            "reads": "In table I Huffman joins thirteen messages of 20 % down to 1 % in twelve steps; table II gives the mean length 3.42.",
+            "why": "Checks the page's tree on Huffman's own table. Some of his words have other lengths, since equal weights leave a choice; the mean stays the same."
+          },
+          "sentence": {
+            "title": "Wikipedia's sentence: 135 bits",
+            "setting": "The text “this is an example of a huffman tree”.",
+            "reads": "The sentence has 36 characters; in its Huffman code it takes 135 bits instead of 288 at 8 bits a character, the tree not counted (Wikipedia).",
+            "why": "Checks the counting, the tree and the bits on a whole text, spaces included."
+          },
+          "german": {
+            "title": "German letters: 4.0629 bits",
+            "setting": "German letters, 26 without the ß.",
+            "reads": "From the letters' frequencies German Wikipedia works out an entropy of 4.0629 bits a character; at most it would be log₂ 26 = 4.7004.",
+            "why": "Checks the page's entropy on Beutelspacher's shares: the sum of all 26 shares times log₂(1/share)."
+          },
+          "english": {
+            "title": "MacKay's code for English: 4.15 bits",
+            "setting": "English letters with the space.",
+            "reads": "MacKay's Huffman code for the 26 letters and the space has a mean length of 4.15 bits; the entropy is 4.11 bits.",
+            "why": "Checks the tree on 27 uneven shares from an English text. MacKay rounds to two places."
+          },
+          "three_tosses": {
+            "title": "Three tosses a word: 1.598 bits",
+            "setting": "A coin with 90 % heads, three tosses a code word.",
+            "reads": "MacKay codes three tosses at a time of a coin that falls the same way 90 % of the time, in words of 1, 3, 3, 3 and four times 5 bits: 1.598 bits on average, at an entropy of 1.4069.",
+            "why": "Checks the second card's blocks. By hand: 0.729 · 1 + 3 · 0.081 · 3 + 3 · 0.009 · 5 + 0.001 · 5 = 1.598 bits for three tosses, 0.533 a toss."
+          }
+        }
+      },
+      "symbols": {
+        "entropy_L": "mean length of the code words",
+        "entropy_H": "entropy",
+        "entropy_p": "share of character i",
+        "entropy_l": "length of character i's code word",
+        "entropy_n": "how often character i stands in the text",
+        "entropy_B": "bits of the whole text",
+        "entropy_L3": "mean length of the words for three tosses",
+        "entropy_q": "chance of heads"
+      }
+    }
+  }
+}

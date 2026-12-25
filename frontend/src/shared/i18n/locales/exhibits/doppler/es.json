@@ -1,0 +1,149 @@
+{
+  "experiments": {
+    "doppler": {
+      "at": {
+        "road": "Usted está al borde de una carretera recta. Un coche pasa a 100 km/h tocando la bocina todo el tiempo. Mientras se acerca, la bocina suena más aguda de lo que es; en cuanto ha pasado, más grave, y cuanto más cerca de la carretera está usted, más de repente baja la nota.",
+        "faster": "Haga el coche más rápido que el sonido: entonces adelanta a sus propias ondas sonoras. No oye nada hasta que un cono de ondas apiñadas pasa sobre usted: el estampido sónico."
+      },
+      "view": "La carretera vista desde arriba, a escala: el coche, usted al borde y las ondas de la bocina como círculos",
+      "pitch_view": "La altura del sonido que oye, a lo largo del paso del coche",
+      "play": {
+        "title": "Dejar pasar el coche",
+        "hint": "Ajuste la velocidad y vea, u oiga, cómo cambia la nota al pasar el coche. Arrástrese más cerca de la carretera o más lejos.",
+        "speed": "Velocidad del coche",
+        "speed_hint": "Hasta una vez y media la velocidad del sonido, que va a {{sound}} km/h.",
+        "tone": "Nota de la bocina",
+        "tone_hint": "Cómo suena la bocina con el coche parado.",
+        "sound_hint": "Reproduce la nota que oye al borde de la carretera como un tono senoidal puro; al revés suena igual que al derecho. Por encima de 4000 Hz se queda en 4000 Hz.",
+        "volume": "Volumen",
+        "caption": "Arriba, la carretera vista desde arriba, a escala; los círculos son las ondas de la bocina, una cada 0,04 s. Abajo, la altura que oye: a trazos la propia bocina, la raya es ahora. Más rápido que el sonido oye dos notas; la de trazos de color viene del acercamiento, al revés.",
+        "you": "Usted",
+        "passes": "pasa",
+        "silent": "Todavía no oye nada: el coche es más rápido que su sonido.",
+        "nothing": "Está justo junto al coche; ahí el modelo no da altura al sonido.",
+        "boom": "Ahora el cono pasa sobre usted: el estampido.",
+        "two": "Oye dos notas a la vez: {{going}} Hz del alejamiento y {{coming}} Hz, al revés, del acercamiento.",
+        "same": "Oye {{hz}} Hz: la nota de la propia bocina.",
+        "higher": "Oye {{hz}} Hz: más aguda que la bocina, de {{tone}} Hz.",
+        "lower": "Oye {{hz}} Hz: más grave que la bocina, de {{tone}} Hz."
+      },
+      "figures": {
+        "mach": "Número de Mach",
+        "heard": "Usted oye",
+        "car": "Posición del coche",
+        "passing": "Nota con el coche delante de usted",
+        "own": "La nota de la bocina la oye tras",
+        "approach": "Nota al acercarse",
+        "approach_reversed": "Nota del acercamiento, al revés",
+        "recede": "Nota al alejarse",
+        "cents": "Intervalo entre las notas",
+        "own_m": "Cuánto ha avanzado el coche entonces",
+        "cone": "Semiángulo del cono",
+        "boom": "Estampido tras el paso"
+      },
+      "change": {
+        "title": "Ponerse junto a la carretera",
+        "hint": "Póngase más cerca de la carretera o más lejos.",
+        "distance": "Su distancia a la carretera",
+        "distance_hint": "A 0 m está sobre la calzada: la nota sigue aguda hasta que llega el coche y luego salta a grave."
+      },
+      "chart": {
+        "hint": "La altura a lo largo del tiempo para el coche a 100 km/h, oída a 5, 20 y 80 m de la carretera; en 0 s pasa.",
+        "pitch": "Altura",
+        "time": "Tiempo"
+      },
+      "model": {
+        "intro": "En cada instante la bocina emite su sonido desde donde está el coche en ese momento. Cada trozo se propaga como un círculo a la velocidad del sonido, haga lo que haga el coche después.",
+        "pitch": "Cuando el coche viene hacia usted, emite cada cresta un poco más cerca de usted que la anterior: las crestas llegan más juntas y la nota es más aguda. Cuando se aleja, al revés. Solo cuenta la parte de la velocidad que apunta hacia usted, v·cos θ.",
+        "far": "Muy por delante del coche toda su velocidad apunta hacia usted (θ = 0°), muy por detrás toda se aleja de usted (θ = 180°): la altura máxima y la mínima.",
+        "arrival": "Lo que oye en el instante t salió de la bocina en el instante anterior τ, cuando el coche estaba más lejos. La página resuelve esta ecuación para τ (una ecuación de segundo grado) y lleva el ángulo de entonces a la primera.",
+        "cone": "Más rápido que el sonido, el coche adelanta a sus ondas. Todos los círculos tocan entonces un cono con el coche en la punta; cuanto más rápido, más puntiagudo. Hasta que su borde le alcanza, no oye nada."
+      },
+      "symbols": {
+        "f": "nota de la bocina con el coche parado",
+        "f_heard": "altura que usted oye",
+        "c": "velocidad del sonido, 343 m/s",
+        "v": "velocidad del coche",
+        "theta": "ángulo entre la dirección del coche y la línea del coche a usted, cuando el sonido salió del coche",
+        "f_coming": "altura muy por delante del coche",
+        "f_going": "altura muy por detrás del coche",
+        "t": "instante en que oye el sonido; en 0 el coche pasa junto a usted",
+        "tau": "instante en que ese sonido salió de la bocina",
+        "d": "su distancia a la carretera",
+        "alpha": "semiángulo del cono",
+        "M": "número de Mach: la velocidad en velocidades del sonido, v/c"
+      },
+      "sweet": {
+        "later": "El truco: la nota no baja cuando el coche pasa junto a usted, sino cuando le llega su sonido del momento de pasar. Cuando el coche a 100 km/h está justo delante de usted, a 20 m, todavía oye 442,9 Hz; los 440 Hz de la propia bocina, solo 0,058 s después, cuando ya está 1,6 m más allá. A siete décimas de la velocidad del sonido, en ese instante oye casi el doble: 1,96 veces la nota de la bocina.",
+        "near": "Cuanto más cerca de la carretera está usted, más de repente baja la nota: la mitad central de su caída dura 0,21 s a 5 m de la carretera y 3,3 s a 80 m, dieciséis veces más con dieciséis veces la distancia. De 478,8 Hz al acercarse cae a 407,0 Hz al alejarse, 281 cents.",
+        "cone": "Más rápido que el sonido, todo se invierte: a una vez y media la velocidad del sonido no oye nada hasta que, 0,043 s después del paso, el cono de 41,8° de semiángulo pasa sobre usted. Después oye dos notas a la vez, la del acercamiento al revés."
+      },
+      "computed": {
+        "system": "Aquí no hay ecuación diferencial: la página calcula cada instante en forma cerrada: dónde está el coche, qué ondas hay en el aire, cuándo salió de la bocina lo que está oyendo y con qué altura. Se supone 343 m/s, aire seco a 20 °C, una bocina de 440 Hz y usted a 20 m de la carretera; se dibuja una onda cada 0,04 s.",
+        "check": "Las pruebas de la página buscan el instante de emisión también sin la ecuación de segundo grado, recorriendo el instante de llegada, y comprueban que la altura es el intervalo con que le llegan dos crestas. Más rápido que el sonido, cada onda dibujada toca el cono; más lento, cada una encierra el coche. El cálculo se hace en su navegador, con las mismas fórmulas que el motor de cálculo del sitio.",
+        "left_out": "Se deja fuera: el viento, y que usted se mueva; que un coche que se acerca también suena más fuerte, no solo más agudo (aquí el sonido solo se debilita con la distancia, como 1/r a partir de 10 m); que el aire absorbe las notas agudas; el eco de la carretera; el tamaño del coche. El estampido aquí es el apiñamiento de las ondas de la bocina. Un estampido sónico real es el salto de presión de la onda de choque que el cuerpo del vehículo empuja ante sí; eso no lo puede producir una fuente sonora puntual."
+      }
+    },
+    "checks": {
+      "cases": {
+        "doppler": {
+          "approach": {
+            "title": "Directo hacia usted",
+            "setting": "Usted está sobre la calzada; el coche viene directo hacia usted a siete décimas de la velocidad del sonido (240,1 m/s), medio segundo antes de llegar.",
+            "reads": "La fuente se mueve hacia el receptor en reposo: su velocidad se resta de la del sonido en el denominador. A 0,7 veces la velocidad del sonido da 3,33 veces la nota de la fuente.",
+            "why": "Comprueba el instante de llegada y el ángulo con que la página calcula la altura, donde el coche viene de frente: 1466,7 Hz para una bocina de 440 Hz. Así sigue la nota hasta que llega el coche."
+          },
+          "recede": {
+            "title": "Directo alejándose de usted",
+            "setting": "Como arriba, medio segundo después de que el coche estuviera en usted.",
+            "reads": "La fuente se aleja del receptor: su velocidad se suma a la del sonido. A 0,7 veces la velocidad del sonido da 0,59 veces la nota de la fuente.",
+            "why": "Comprueba el otro lado: 258,8 Hz. Sobre la calzada, la nota salta de 1466,7 Hz a 258,8 Hz en el instante en que el coche está en usted."
+          },
+          "ratio": {
+            "title": "Venir frente a irse",
+            "setting": "El coche a 100 km/h, usted a 20 m de la carretera, como empieza la página.",
+            "reads": "Muy por delante del coche se oye f₀·c/(c − v), muy por detrás f₀·c/(c + v). Su cociente depende solo de la velocidad, no de la nota de la bocina.",
+            "why": "Comprueba las cifras que la página da para el acercamiento y el alejamiento: el cociente 1,176, 281 cents.",
+            "step": "La fuente da la altura al acercarse (vₛ restada) y al alejarse (vₛ sumada), ambas con el receptor en reposo. Al dividir una por otra, f₀ y c se cancelan."
+          },
+          "perpendicular": {
+            "title": "La nota del punto más cercano",
+            "setting": "El coche a 100 km/h, usted a 20 m de la carretera; el reloj parado d/c = 0,058 s después del paso.",
+            "reads": "Cuando el coche se mueve de través respecto a la línea hacia usted, la parte de su velocidad hacia usted es cero: oye la nota de la propia bocina.",
+            "why": "Comprueba que la página oye la nota correcta en el momento correcto: la nota del punto más cercano llega d/c después del paso, con exactamente 440 Hz; el coche ya está entonces 1,6 m más allá.",
+            "step": "La primera fuente dice que se oye la nota de la fuente cuando llega de través al movimiento, emitida en el punto más cercano. La segunda da la velocidad hacia el receptor como vₛ·cos θ, cero a 90°; en la fórmula del efecto Doppler queda f = f₀. Desde el punto más cercano, a d, el sonido tarda d/c."
+          },
+          "cone": {
+            "title": "El cono de las ondas",
+            "setting": "El coche a una vez y media la velocidad del sonido (514,5 m/s), usted a 20 m de la carretera; el reloj parado 0,25 s después del paso.",
+            "reads": "El seno del semiángulo del cono es 1/M: con M = 1,5 son 41,8°.",
+            "why": "Comprueba las ondas que dibuja la página: el radio de la más antigua dividido por la distancia de su centro detrás del coche es el seno del ángulo con que la línea desde la punta la toca."
+          },
+          "boom": {
+            "title": "Cuándo llega el estampido",
+            "setting": "El coche a una vez y media la velocidad del sonido, usted a 20 m de la carretera; el reloj parado en el estampido.",
+            "reads": "El borde del cono sigue al coche con el ángulo α. Le alcanza cuando el coche está d/tan α más allá de usted, es decir, tras d/(v·tan α).",
+            "why": "Comprueba el instante de llegada que calcula la página: antes de 0,043 s no le ha llegado ningún sonido, después dos. Buscado por bisección cuándo llega el primer sonido y comparado con el cono.",
+            "step": "Las fuentes dan el cono, sin α = c/v, y que no se oye nada hasta que pasa su borde. El borde es una recta por la punta con ángulo α respecto a la carretera; pasa por donde está usted cuando el coche ha avanzado d/tan α."
+          }
+        }
+      },
+      "symbols": {
+        "doppler_f": "altura que oye el receptor",
+        "doppler_f0": "nota de la fuente, la bocina",
+        "doppler_vm": "velocidad del sonido en el aire",
+        "doppler_vs": "velocidad de la fuente, el coche",
+        "doppler_c": "velocidad del sonido, 343 m/s",
+        "doppler_v": "velocidad del coche",
+        "doppler_v_radial": "parte de la velocidad hacia el receptor",
+        "doppler_theta": "ángulo entre la dirección del coche y la línea al receptor",
+        "doppler_alpha": "semiángulo del cono",
+        "doppler_M": "número de Mach v/c",
+        "doppler_d": "distancia del oyente a la carretera",
+        "doppler_t": "tiempo tras el paso del coche",
+        "doppler_f_coming": "altura muy por delante del coche",
+        "doppler_f_going": "altura muy por detrás del coche"
+      }
+    }
+  }
+}

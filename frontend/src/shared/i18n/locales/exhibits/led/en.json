@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "led": {
+      "at": {
+        "board": "Five light-emitting diodes (LEDs) stand in a row, each behind a resistor, all on the same power supply. Four have a fixed colour: infrared, red, green and blue. The fifth one's crystal is yours. Below, you look into the crystal of the diode you choose.",
+        "play": "Turn the voltage up slowly. Which lights first, which last? And can you read a constant of nature off four colours and four voltages?"
+      },
+      "view_board": "Five light-emitting diodes in a row; below them the crystal of the chosen one, with electrons, holes and the hill between them",
+      "view_line": "The voltage at which each of the four diodes starts to light, over the frequency of its light, with a straight line through the dots",
+      "view_warmth": "A bar for each of the four real diodes: what the battery gives to one quantum of light, and what warmth does",
+      "names": {
+        "infrared": "Infrared",
+        "red": "Red",
+        "green": "Green",
+        "blue": "Blue",
+        "own": "Yours"
+      },
+      "scene": {
+        "gap": "Band gap {{ev}} eV",
+        "hill": "Hill: {{ev}} eV left",
+        "electrons": "Electrons",
+        "holes": "Holes"
+      },
+      "chart": {
+        "up": "Voltage in V at which the diode starts to light",
+        "along": "Frequency of the light in THz",
+        "slope": "Slope: h = {{h}} · 10⁻³⁴ J·s",
+        "dots": "infrared, red, green and blue",
+        "line": "straight line through the four dots",
+        "whole": "what a whole quantum of light is worth in volts",
+        "caption": "Every dot lies below the dashed line, yet the straight line climbs almost as steeply. In the model h comes out exactly because it was put in; choose “measured” to see real diodes."
+      },
+      "warmth": {
+        "parts": "{{name}}: {{whole}} eV = {{battery}} + {{warmth}}",
+        "battery": "from the battery",
+        "warmth": "from warmth",
+        "caption": "One quantum of light from each of the four measured diodes, just as it begins to glow."
+      },
+      "play": {
+        "title": "Turn up the voltage",
+        "hint": "Turn up the voltage and watch the hill in the crystal shrink. Choose other diodes, or give the fifth a band gap of your own. Then switch the straight line to the measured voltages.",
+        "caption": "Above, the diodes; a dashed ring marks light the eye does not see. Below, the crystal of the chosen one: an electron that gets over the hill falls into a hole and gives off light. How many run and how fast is not to scale.",
+        "supply": "Voltage of the supply",
+        "supply_hint": "Diode and resistor share this voltage. The marks stand where the five diodes start to light.",
+        "gap": "Band gap of your own diode",
+        "gap_hint": "The least energy an electron gives off when it falls in the crystal. From 1.3 eV, infrared, to 3.1 eV, violet.",
+        "glow": "Counts as lit from",
+        "glow_hint": "The smallest current at which you call the diode lit. A tenth of the current means 60 mV less for every colour. The mark: 0.01 mA, as in a laboratory course of the University of Connecticut.",
+        "diode": "Which diode to look at?",
+        "readings": "A line through which voltages?",
+        "reading": {
+          "model": "model",
+          "diode": "measured",
+          "circuit": "measured, with resistor"
+        },
+        "next": "Next diode",
+        "reset": "Back to the start",
+        "photon_tile": "Energy of one light quantum",
+        "start_tile": "Lights from, across the diode",
+        "across_tile": "Voltage across the diode",
+        "current_tile": "Current",
+        "width_tile": "Width of the colour",
+        "alone_tile": "h from this diode alone",
+        "mean_tile": "h, mean of the four",
+        "line_tile": "h from the line",
+        "no_reading": "Nobody has measured your own diode.",
+        "status": {
+          "dark": "At {{v}} V none is lit yet. The first comes from {{at}} V: {{next}}.",
+          "some": "Lit at {{v}} V: {{names}}. Next comes, from {{at}} V: {{next}}.",
+          "all": "At {{v}} V all five are lit.",
+          "unseen": "The eye does not see this light, though some cameras do."
+        }
+      },
+      "model": {
+        "intro": "In a crystal like this, electrons can only have certain energies. There is an upper band, a lower one, and between them a gap where no electron has a place. In the lower band a few electrons are missing; these empty places are called holes. When an electron falls from above into a hole, it gives the energy off as one quantum of light.",
+        "colour": "The energy of a light quantum sets its colour. It is as large as the gap, plus a little motion from warmth. A large gap gives blue light, a small one red or infrared. For the red diode here it is 1.88 eV, for the blue one 2.65 eV. An electronvolt (eV) is the energy an electron gains from one volt.",
+        "width": "Because some electrons are warmer than others, the colour is not quite pure. At 27 °C the model gives the red diode a width of 16 nm, the blue one 8 nm. Real diodes made of mixed crystals mostly shine more broadly.",
+        "dots": "The gap can also be changed without a new material, just by the size of the grains:",
+        "hill": "The diode has two halves: many electrons on the left, many holes on the right. At the border the electrons face a hill, about as high as the gap when there is no voltage. The voltage takes it down. That is why blue needs more volts than red: its gap is larger, and so is the hill.",
+        "current": "Warmth helps over what is left of the hill. In the model every 60 mV more across the diode lets ten times the current flow. So there is no sharp beginning; here the diode counts as lit from 0.01 mA. Further up, the resistor holds the current back.",
+        "start": "That is why every diode starts to light before the voltage is worth a whole quantum of light. In the model all of them lack the same, 0.33 V: red starts at 1.55 V, green at 1.85 V, blue at 2.32 V. The 0.33 V are not predicted; they are the mean of four measured diodes.",
+        "planck": "From colour and voltage one can read Planck’s constant h, the number that turns frequency into energy. It is 6.626 · 10⁻³⁴ J·s.",
+        "alone": "With one diode only, the missing volts are ignored and h comes out too small. A straight line through several diodes does not mind them: if all lack the same, it slides down and stays just as steep.",
+        "board": "At the University of California, Santa Barbara, four diodes began to glow at 1.06, 1.50, 1.78 and 2.36 V. Taken singly they give an h that is 17% too small on average; the line is only 3% low. It is not always that close: the four lack between 0.26 and 0.40 V, so not the same. If the resistor is measured too, the line is 12% low. The method is disputed: a critic objects that the voltage read off the current curve is smaller than the band gap, and that the maker's wavelength is not the diode's longest. And when a diode begins to glow also depends on the eye and on the current.",
+        "backwards": "It works the other way round, too: light hands its energy to electrons, and a voltage brakes them:",
+        "white": "White is not the colour of any single gap. Most white LEDs are blue ones under a yellow phosphor: part of the blue light passes, the rest turns yellow, and together they look white. For the bright blue diode Isamu Akasaki, Hiroshi Amano and Shuji Nakamura received the Nobel Prize in 2014.",
+        "lumen": "According to the Royal Swedish Academy of Sciences, which awards the prize, the best white diode of 2014 gave just over {{diode}} lumens of light per watt, a light bulb {{bulb}}, a fluorescent lamp close to {{tube}}. That is about {{times}} times as much as the light bulb and was a record, not an ordinary lamp.",
+        "bulb": "The light bulb shines because it is hot, and most of what it gives off is not seen:"
+      },
+      "computed": {
+        "system": "The supply’s voltage is shared: the diode takes a part, the 100 Ω resistor the rest. Both carry the same current, and that depends on the voltage across the diode.",
+        "lambert": "So the current stands on both sides of the equation, once in the exponent. Lambert’s W solves it in one step: W(x) is the number w for which w times e to the w equals x.",
+        "solved": "The page works this out anew for every position of the sliders, without time steps. The straight line is the one with the least squared errors through the four dots. At 3.6 V, 19 mA flow through the red diode and 11 mA through the blue one.",
+        "left_out": "Left out: how many electrons fall without giving light and how much light stays stuck in the crystal (so the page does not say how bright a diode is), the diodes’ own resistance and their differences, and that warming makes the gap smaller."
+      },
+      "sweet": {
+        "trick": "An LED lights before its voltage should allow it. The battery gives each electron less energy than the light quantum carries off afterwards. The electron takes the rest from the crystal’s warmth: only one that happens to have enough swing gets over the hill.",
+        "numbers": "With the measured blue diode the battery gave 2.36 eV and the light took 2.65 eV; 0.29 eV came from warmth. As a rule this does not cool the diode, since many electrons fall without giving light and heat it. But in 2012 a heated diode on a tiny voltage was measured to give off more power as light than went in as electricity.",
+        "switch": "A transistor, too, switches when a voltage makes such a hill smaller:"
+      },
+      "symbols": {
+        "h": "Planck’s constant",
+        "f": "frequency of the light",
+        "c": "speed of light",
+        "lambda": "wavelength of the light",
+        "Eg": "band gap of the crystal",
+        "k": "Boltzmann’s constant",
+        "T": "temperature of the crystal, here 300 K",
+        "dlambda": "width of the colour at half height",
+        "I": "current through the diode",
+        "B": "current that would flow with no hill at all",
+        "e": "elementary charge (as the base of the power: the number 2.718)",
+        "U": "voltage across the diode",
+        "U0": "voltage at which it starts to light",
+        "Uf": "missing voltage, 0.33 V in the model",
+        "h1": "h from a single diode",
+        "UN": "voltage of the supply",
+        "R": "resistor before the diode, 100 Ω",
+        "W": "Lambert’s W function",
+        "I0": "current from which it counts as lit"
+      }
+    },
+    "checks": {
+      "cases": {
+        "led": {
+          "line": {
+            "title": "The line through four diodes",
+            "setting": "Measured voltages, across the diode.",
+            "reads": "University of California, Santa Barbara, demonstration 88.10: 1.06, 1.50, 1.78 and 2.36 V at 940, 660, 568 and 468 nm give a slope of 6.410 · 10⁻³⁴ J·s.",
+            "why": "Checks the page’s line: 6.42 against 6.41. There the energies were first rounded to three digits."
+          },
+          "circuit": {
+            "title": "Measured with the resistor",
+            "setting": "Measured voltages, across diode and resistor together.",
+            "reads": "The same demonstration: measured across the whole circuit, 1.19, 1.50, 1.80 and 2.36 V, the slope is 5.79 · 10⁻³⁴ J·s, about 12% low.",
+            "why": "Checks what a resistor measured along with the diode does: 5.81 against 5.79, again but for the rounding."
+          },
+          "green": {
+            "title": "The green diode alone",
+            "setting": "Green, measured voltages.",
+            "reads": "The same demonstration: 568 nm and 2.85 · 10⁻¹⁹ J, which is 1.78 V, give 5.40 · 10⁻³⁴ J·s.",
+            "why": "Checks h from a single diode: 5.40, 18% too small."
+          },
+          "mean": {
+            "title": "The mean of the four",
+            "setting": "Measured voltages, across the diode.",
+            "reads": "The same demonstration: the average of the four single values is 5.48 · 10⁻³⁴ J·s, about 17% low.",
+            "why": "Checks the page’s mean: 5.48. More diodes do not help here when all of them lack something."
+          },
+          "width": {
+            "title": "The width of the colour",
+            "setting": "Your own diode with 1.41 eV: light of 870 nm.",
+            "reads": "NPTEL, lecture on light-emitting diodes: the width is 1.8 kT; for 870 nm and 300 K that is 28.4 nm.",
+            "why": "Checks how pure the colour is in the model: 28.3 nm. The page uses 1.795 instead of 1.8."
+          },
+          "red": {
+            "title": "Red at an ordinary current",
+            "setting": "Red at 3.6 V of the supply: 19 mA.",
+            "reads": "Wikipedia, table of materials: red LEDs take between 1.63 and 2.03 V, so 1.83 V in the middle.",
+            "why": "Checks the model far above the first glow: 1.74 V. Half the range is allowed, 0.20 V or 11%."
+          }
+        }
+      },
+      "symbols": {
+        "led_h": "Planck’s constant",
+        "led_e": "elementary charge",
+        "led_f": "frequency of one diode’s light",
+        "led_U": "voltage at which it begins to glow",
+        "led_bar": "mean of the four frequencies and of the four voltages",
+        "led_h1": "h from a single diode",
+        "led_lambda": "wavelength of the light",
+        "led_c": "speed of light",
+        "led_dlambda": "width of the colour at half height",
+        "led_k": "Boltzmann’s constant",
+        "led_T": "temperature of the crystal",
+        "led_Ur": "voltage across a red diode"
+      }
+    }
+  }
+}

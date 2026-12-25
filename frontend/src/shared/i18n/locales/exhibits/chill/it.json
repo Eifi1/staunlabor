@@ -1,0 +1,189 @@
+{
+  "experiments": {
+    "chill": {
+      "at": {
+        "report": "Un bollettino meteo d’inverno: −5 °C, vento a 30 km/h, percepiti −13 °C. Quel numero compare in ogni app meteo appena fa freddo e tira vento – e nel vento il freddo morde davvero il viso più forte che con l’aria ferma.",
+        "question": "Che cosa significa quel numero? Il vento fa diventare l’aria più fredda? Appenda un termometro accanto al viso, nello stesso vento: che cosa segna?"
+      },
+      "play": {
+        "title": "Il viso nel vento",
+        "hint": "Regoli la temperatura dell’aria e il vento. Le frecce mostrano quanto calore cede la pelle, il colore del viso quanto è calda la pelle.",
+        "air": "Temperatura dell’aria",
+        "air_hint": "Come la misura la stazione meteo, all’ombra. La formula vale fino a 10 °C.",
+        "wind": "Vento",
+        "wind_hint": "A 10 m di altezza, come lo misura la stazione meteo; le tacche sotto la pista sono i gradi della scala Beaufort. La formula vale da 4,8 km/h.",
+        "face_view": "Un viso di profilo nel vento a {{air}} °C e {{wind}} km/h; la pelle è a {{skin}} °C e perde {{loss}} W per metro quadrato. Accanto pende un termometro nello stesso vento.",
+        "path_view": "La via del calore: da 38 °C all’interno, attraverso i tessuti, alla pelle a {{skin}} °C e, attraverso lo strato d’aria, all’aria a {{air}} °C; tratteggiata, la stessa pelle camminando nell’aria ferma a {{felt}} °C.",
+        "air_at": "Aria {{air}} °C",
+        "wind_at": "Vento {{wind}} km/h · forza {{force}}",
+        "skin_at": "Pelle {{skin}} °C",
+        "still_at": "aria ferma {{felt}} °C",
+        "tissue": "Tessuti",
+        "air_layer": "Strato d’aria",
+        "caption_face": "L’aria scorre attorno alla testa; le linee dietro di essa passano ai lati. Le frecce sono lunghe quanto la perdita di calore della pelle nel modello.",
+        "caption_path": "All’interno 38 °C; i tessuti frenano il calore, l’aria davanti alla pelle lo porta via. Nel vento (linea continua) lo strato d’aria calda è sottile; tratteggiata, la stessa pelle camminando in un’aria ferma che prende altrettanto calore: la temperatura percepita di questo modello.",
+        "status": "A {{air}} °C e {{wind}} km/h ({{force}}) il viso perde tanto calore quanto camminando nell’aria ferma a {{felt}} °C.",
+        "risk": {
+          "none": "Nessun rischio di congelamento: l’aria è sopra 0 °C, e la pelle può congelare solo sotto.",
+          "low": "Rischio basso: un po’ più di disagio.",
+          "moderate": "Rischio moderato: chi resta a lungo fuori senza protezione rischia ipotermia e congelamenti.",
+          "high": "Rischio alto:",
+          "very_high": "Rischio molto alto:",
+          "severe": "Rischio grave:",
+          "extreme": "Rischio estremo:"
+        },
+        "freeze": "La pelle esposta può congelare in {{low}}–{{high}} minuti.",
+        "freeze_under": "La pelle esposta può congelare in meno di {{high}} minuti.",
+        "gusts": "Con vento sostenuto oltre i 50 km/h può succedere più in fretta.",
+        "thermometer": "Il termometro segna {{air}} °C, la temperatura dell’aria – nel vento come nell’aria ferma. Non ha calore proprio che il vento possa portare via; il vento lo porta solo più in fretta alla temperatura dell’aria."
+      },
+      "beaufort": {
+        "1": "bava di vento",
+        "2": "brezza leggera",
+        "3": "brezza tesa",
+        "4": "vento moderato",
+        "5": "vento teso",
+        "6": "vento fresco",
+        "7": "vento forte",
+        "8": "burrasca moderata",
+        "9": "burrasca forte",
+        "10": "tempesta"
+      },
+      "figures": {
+        "felt": "Temperatura percepita",
+        "force": "Forza (Beaufort)",
+        "skin": "Pelle (modello)",
+        "loss": "Perdita di calore (modello)",
+        "thermometer": "Termometro nel vento"
+      },
+      "chart": {
+        "title": "Temperatura percepita e vento",
+        "hint": "La temperatura percepita secondo la formula in funzione del vento, per aria da 10 a −50 °C. Le linee rosse segnano dove iniziano le fasce di Environment Canada: da lì, la pelle esposta può congelare in altrettanti minuti.",
+        "felt": "Temperatura percepita",
+        "wind": "Vento",
+        "air": "Aria {{t}} °C",
+        "here": "Qui ({{air}} °C)",
+        "zone": {
+          "high": "−28: 10–30 min",
+          "very_high": "−40: 5–10 min",
+          "severe": "−48: 2–5 min",
+          "extreme": "−55: < 2 min"
+        }
+      },
+      "model": {
+        "intro": "Un termometro nel vento segna, dopo un po’, esattamente la temperatura dell’aria. Un viso no: dentro è caldo e cede calore di continuo. Davanti alla pelle c’è un sottile strato d’aria riscaldata; il vento lo porta via, la pelle si raffredda e il viso perde più calore.",
+        "index": "I servizi meteorologici di Canada, Stati Uniti e Regno Unito calcolano con questa formula dal novembre 2001, T in °C, V in km/h a 10 m di altezza. Vale a 10 °C o meno e da 4,8 km/h. A −5 °C e 30 km/h dà −13,0 °C; a −20 °C e 30 km/h −32,6 °C, comunicati come −33: i servizi meteo arrotondano al grado intero. A 30 km/h ogni grado d’aria vale 1,30 gradi percepiti.",
+        "path": "Dietro la formula c’è un modello di viso (Bluestein e Osczevski): il lato sopravvento di un cilindro di 18 cm di diametro. Il calore fluisce dall’interno, a 38 °C, attraverso i tessuti fino alla pelle, e da lì all’aria per convezione e per irraggiamento, affiancati. I tessuti lo frenano con R = 0,091 m²·K/W, il 95° percentile di una prova con dodici volontari, adatto alle persone meno allenate.",
+        "convection": "Al viso soffiano due terzi del vento della stazione, più il proprio passo di 1,34 m/s contro il vento. Quanto calore l’aria porta via lo dice la correlazione di Churchill e Bernstein per un cilindro investito dal vento, con l’aria a 0 °C (Pr = 0,711): camminando soltanto h_c = 10,1 W/(m²·K), a 30 km/h 27,6.",
+        "radiation": "Inoltre la pelle (ε = 0,98) irraggia verso un ambiente freddo quanto l’aria, senza sole: a −5 °C e 30 km/h h_r = 4,6 W/(m²·K).",
+        "felt": "La temperatura percepita T_f è la temperatura dell’aria ferma – solo il passo di chi cammina – in cui la stessa pelle perde altrettanto calore. A −5 °C e 30 km/h la pelle del modello è a 6,0 °C e perde 352 W per metro quadrato; tanto perderebbe camminando nell’aria ferma a −18,7 °C. Senza vento il modello percepisce esattamente la temperatura dell’aria.",
+        "differ": "Questo modello è quindi 5,7 °C più freddo della formula. Bluestein e Osczevski calcolarono la convezione sulla guancia, a 50° dalla direzione del vento, dove vale all’incirca la media sui 160° anteriori del cilindro. La correlazione qui fa la media su tutto il cilindro e cresce più in fretta con il vento. Perciò coincide la forma, non la grandezza: entrambe si raffreddano con il vento, prima rapidamente, poi meno; a 5 km/h il modello sta 1,8 °C sotto la formula, a 30 km/h 5,7 °C."
+      },
+      "symbols": {
+        "t_wc": "temperatura percepita (indice di raffreddamento da vento)",
+        "t": "temperatura dell’aria",
+        "v": "vento a 10 m di altezza",
+        "q": "perdita di calore della pelle per unità di superficie",
+        "t_i": "temperatura interna, 38 °C",
+        "r": "resistenza termica dei tessuti, 0,091 m²·K/W",
+        "h_c": "coefficiente di scambio termico per convezione",
+        "h_r": "coefficiente di scambio termico per irraggiamento",
+        "t_s": "temperatura della pelle",
+        "nu": "numero di Nusselt: lo scambio termico senza unità",
+        "re": "numero di Reynolds",
+        "pr": "numero di Prandtl dell’aria, 0,711",
+        "k": "conducibilità termica dell’aria",
+        "d": "diametro del cilindro, 0,18 m",
+        "v_face": "aria al viso",
+        "nu_air": "viscosità cinematica dell’aria",
+        "epsilon": "emissività della pelle, 0,98",
+        "sigma": "costante di Stefan-Boltzmann",
+        "t_kelvin": "pelle e aria in kelvin",
+        "h_0": "coefficienti di scambio termico camminando nell’aria ferma",
+        "t_f": "temperatura percepita del modello"
+      },
+      "sweet": {
+        "thermometer": "Il trucco: la temperatura percepita non è la temperatura di niente. È una perdita di calore espressa in gradi. Un termometro nel vento si raffredda fino alla temperatura dell’aria, non oltre, solo più in fretta; un viso è a 38 °C all’interno, e la sua pelle resta sempre più calda dell’aria. Per questo la pelle può congelare solo se l’aria stessa è sotto 0 °C.",
+        "limit": "E più vento raffredda sempre meno in più: a −5 °C passare da 5 a 10 km/h fa 2,0 °C, passare da 30 a 60 km/h solo 2,7 °C. I tessuti sotto la pelle frenano: anche nel vento più forte il viso a −5 °C perde al massimo (38 − T)/R = 473 W per metro quadrato.",
+        "chart_hint": "La temperatura percepita a {{air}} °C in funzione del vento, secondo la formula e secondo il modello del viso. Senza vento il modello percepisce l’aria; la formula comincia da 4,8 km/h. Entrambe scendono prima rapidamente, poi meno, il modello più in basso. Tratteggiato: il limite del modello con un vento senza fine, {{limit}} °C."
+      },
+      "trick": {
+        "index": "Formula dei servizi meteo",
+        "model": "Modello del viso",
+        "limit": "vento senza fine",
+        "here": "Qui",
+        "felt": "Temperatura percepita",
+        "wind": "Vento"
+      },
+      "computed": {
+        "system": "Qui niente viene calcolato passo dopo passo nel tempo. La temperatura percepita è la formula dei servizi meteo, una formula chiusa. Il modello del viso cerca due equilibri: la pelle alla quale arriva attraverso i tessuti tanto calore quanto ne portano via l’aria e l’irraggiamento, e l’aria ferma in cui la stessa pelle ne perde altrettanto. La pagina li trova come Bluestein e Osczevski: reinserisce l’ultima risposta, 40 volte, finché nulla cambia più.",
+        "data": "I numeri del viso sono di Bluestein e Osczevski: 18 cm, 38 °C all’interno, 0,091 m²·K/W, 1,34 m/s e due terzi del vento. L’aria ha i suoi valori a 0 °C e 1 bar dalla Engineering ToolBox (ν = 13,49 mm²/s, k = 24,35 mW/(m·K), Pr = 0,711), la pelle ε = 0,98 dalla tabella di Wikipedia (da 0,97 a 0,999). Le fasce di rischio e i minuti fino al congelamento sono quelli di Environment Canada, le forze del vento quelle della scala Beaufort.",
+        "check": "I test confrontano la formula con le tabelle di Bluestein e Osczevski e di Environment Canada e con la formula del servizio meteo statunitense in °F e miglia orarie; in tutto l’intervallo della pagina le due differiscono al massimo di 0,11 °F. La tabella di Environment Canada si discosta in un punto: a −30 °C e 30 km/h indica −45, dove la formula dà −45,6, arrotondato −46. I test risolvono una seconda volta gli equilibri del viso per bisezione e verificano che senza vento il modello percepisca l’aria. Il calcolo avviene nel suo browser, con le stesse formule del motore del sito.",
+        "left_out": "Tralasciati: il sole – la formula presuppone un cielo notturno sereno, e secondo il servizio meteo statunitense un sole splendente può alzare la temperatura percepita di 10–18 °F (5,6–10 K); quanto in fretta la pelle si raffredda verso l’equilibrio, che stabilisce i minuti fino al congelamento – qui vengono dalle fasce di Environment Canada, non da un calcolo, e secondo Bluestein e Osczevski il congelamento minaccia prima con vento forte e freddo moderato che con vento debole e gran freddo a pari temperatura percepita; la pelle bagnata; il fatto che l’aria cambi con la sua temperatura; il riparo di case, alberi, un cappuccio o altre persone."
+      }
+    },
+    "checks": {
+      "cases": {
+        "chill": {
+          "chart": {
+            "title": "La tabella a −5 °C e 30 km/h",
+            "setting": "Aria a −5 °C, vento a 30 km/h a 10 m.",
+            "reads": "Bluestein e Osczevski, tabella 2: WCT = 13,12 + 0,6215T − 11,37V^0,16 + 0,3965TV^0,16; a 30 km/h e −5 °C, −13,0. La tabella di Environment Canada indica −13.",
+            "why": "Verifica la formula della pagina alla sua situazione meteo, come la tabella la stampa: −12,997 °C contro −13,0."
+          },
+          "edge": {
+            "title": "Il bordo caldo e calmo della tabella",
+            "setting": "Aria a 10 °C, vento a 10 km/h.",
+            "reads": "Tabella 2 di Bluestein e Osczevski: a 10 km/h e 10 °C, 8,6. Wikipedia: la temperatura percepita è definita solo a 10 °C o meno e con vento oltre 4,8 km/h.",
+            "why": "Verifica la formula al bordo caldo del suo intervallo: 8,632 °C contro 8,6, appena più freddo dell’aria."
+          },
+          "canada": {
+            "title": "Un esempio di Environment Canada",
+            "setting": "Aria a −20 °C, vento a 30 km/h.",
+            "reads": "Environment Canada: −20 °C e 30 km/h danno −33; da −28 a −39 la pelle esposta può congelare in 10–30 minuti. Wikipedia riporta lo stesso esempio.",
+            "why": "Verifica la temperatura percepita con cui la pagina indica il rischio di congelamento: −32,57 °C, comunicati come −33, nella fascia «rischio alto»."
+          },
+          "nws": {
+            "title": "La stessa formula in Fahrenheit",
+            "setting": "0 °F (−17,8 °C) e 15 mph (24,1 km/h).",
+            "reads": "Servizio meteo statunitense: temperatura percepita (°F) = 35,74 + 0,6215T − 35,75V^0,16 + 0,4275TV^0,16, T in °F, V in mph; 0 °F e 15 mph danno −19 °F, e la pelle esposta può congelare in 30 minuti.",
+            "why": "Verifica la formula metrica contro quella statunitense, che riproduce lo stesso modello con numeri arrotondati propri: −19,45 °F contro −19,40 °F. In tutto l’intervallo della pagina le due differiscono al massimo di 0,11 °F."
+          },
+          "cylinder": {
+            "title": "La correlazione per il cilindro",
+            "setting": "Vento a 30 km/h: 6,90 m/s al viso, Re = 92 010.",
+            "reads": "Churchill e Bernstein: Nu = 0,3 + 0,62·Re^(1/2)·Pr^(1/3)/[1 + (0,4/Pr)^(2/3)]^(1/4)·[1 + (Re/282 000)^(5/8)]^(4/5), per Re·Pr ≥ 0,2, precisa al 20 % circa. Bluestein e Osczevski: un cilindro di 18 cm, un passo di 1,34 m/s, al viso due terzi del vento a 10 m. L’aria a 0 °C: ν = 13,49 mm²/s, μ = 17,22 µPa·s, c_p = 1,006 kJ/(kg·K), k = 24,35 mW/(m·K).",
+            "why": "Verifica il numero di Nusselt da cui la pagina calcola la convezione: Nu = 203,9, h_c = 27,6 W/(m²·K)."
+          },
+          "face": {
+            "title": "Il viso a −5 °C e 30 km/h",
+            "setting": "Aria a −5 °C, vento a 30 km/h.",
+            "reads": "Bluestein e Osczevski: Q = (38 − T_a)·[0,091 + (h_c + h_r)⁻¹]⁻¹ e Q = (38 − T_s)/0,091 per la pelle nel vento; poi Q = (h_c + h_r)·(T_s − WCT) nell’aria ferma, 1,34 m/s, con i coefficienti ricalcolati. Pelle: ε = da 0,97 a 0,999 (Wikipedia), qui 0,98.",
+            "why": "Verifica la temperatura percepita del modello: −18,67 °C, 5,7 °C più fredda della formula, perché la correlazione fa la media su tutto il cilindro invece di calcolare sulla guancia.",
+            "step": "La pelle alla quale arriva attraverso i tessuti tanto calore quanto ne portano via convezione e irraggiamento si trova dimezzando 60 volte un intervallo; poi, allo stesso modo, l’aria ferma in cui la stessa pelle ne perde altrettanto. La convezione secondo Churchill e Bernstein, l’irraggiamento εσ(T_s⁴ − T⁴) diviso per T_s − T."
+          }
+        }
+      },
+      "symbols": {
+        "chill_Twc": "temperatura percepita (indice di raffreddamento da vento)",
+        "chill_T": "temperatura dell’aria",
+        "chill_V": "vento a 10 m",
+        "chill_TwcF": "temperatura percepita in gradi Fahrenheit",
+        "chill_TF": "temperatura dell’aria in gradi Fahrenheit",
+        "chill_Vm": "vento in miglia orarie",
+        "chill_Nu": "numero di Nusselt, mediato sul cilindro",
+        "chill_Re": "numero di Reynolds del cilindro",
+        "chill_Pr": "numero di Prandtl dell’aria",
+        "chill_vface": "aria al viso",
+        "chill_D": "diametro del cilindro, 0,18 m",
+        "chill_nu": "viscosità cinematica dell’aria",
+        "chill_air": "viscosità dinamica, capacità termica e conducibilità termica dell’aria",
+        "chill_Q": "perdita di calore della pelle per unità di superficie",
+        "chill_Ts": "temperatura della pelle",
+        "chill_h": "coefficienti di scambio termico per convezione e irraggiamento nel vento",
+        "chill_h0": "gli stessi camminando nell’aria ferma",
+        "chill_Tf": "temperatura percepita del modello"
+      }
+    }
+  }
+}

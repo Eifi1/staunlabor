@@ -1,0 +1,207 @@
+{
+  "experiments": {
+    "transistor": {
+      "at": {
+        "cut": "Hier ist ein Transistor aufgeschnitten. Unten liegt Silizium, darauf eine dünne Schicht, die nicht leitet, und darauf eine Platte, das Gate. Die Elektronen kommen links aus der Source und sollen rechts zum Drain.",
+        "tap": "Legen Sie Spannung an das Gate, und sehen Sie zu, wie darunter ein Kanal entsteht. Im Stromkreis des Drains hängt eine Lampe. Gerechnet wird mit den Daten des 2N7000, eines verbreiteten einzelnen Transistors.",
+        "pair": "Wechseln Sie dann zum Paar: zwei Transistoren an einem Eingang. Aus solchen Paaren sind Computerchips gebaut."
+      },
+      "view_scene": "Ein Transistor im Schnitt: Gate, Isolierschicht, der Kanal mit seinen Elektronen und die Lampe",
+      "view_pair": "Zwei Transistoren übereinander an einem Eingang, dazwischen der Ausgang",
+      "view_chart": "Der Strom über der Spannung am Transistor, mit der Linie der Lampe und dem Punkt, an dem beide übereinstimmen",
+      "view_curve": "Die Spannung am Ausgang des Paars über der Spannung am Eingang",
+      "view_trick": "Was unterhalb der Schwelle vom Strom übrig bleibt, in Zehnerschritten",
+      "scene": {
+        "gate": "Gate",
+        "source": "Source",
+        "drain": "Drain",
+        "silicon": "Silizium",
+        "input": "Eingang",
+        "output": "Ausgang",
+        "open": "offen",
+        "part": "halb offen",
+        "shut": "zu"
+      },
+      "chart": {
+        "axis_i": "Strom in mA",
+        "axis_v": "Spannung am Transistor in V",
+        "caption": "Kräftige Kurve: was der Transistor beim eingestellten Gate durchlässt, schwach bei vier anderen. Gerade: was die Lampe durchlässt. Der Punkt liegt auf beiden."
+      },
+      "curve": {
+        "axis_out": "Ausgang in V",
+        "axis_in": "Eingang in V",
+        "through": "quer durch, bis {{ma}} mA",
+        "caption": "Dick: der Ausgang. Er kippt bei der halben Speisespannung. Dünn, mit eigenem Massstab: der Strom, der dabei quer durch beide fliesst."
+      },
+      "trick": {
+        "axis_y": "übrig, in Zehnerschritten",
+        "axis_x": "unter der Schwelle, in mV",
+        "typical": "üblich: 70 mV je Zehntel",
+        "ideal": "bestenfalls: 60 mV",
+        "caption": "Jede Linie ist ein Zehntel der darüber. Gestrichelt: 200 mV unter der Schwelle."
+      },
+      "play": {
+        "title": "Den Hahn öffnen",
+        "hint": "Ziehen Sie die Spannung am Gate langsam über 2.1 V, und schauen Sie auf den Kanal und die Lampe.",
+        "kind": "Aufbau",
+        "kinds": {
+          "one": "Einer mit Lampe",
+          "pair": "Ein Paar"
+        },
+        "shut": "0 V anlegen",
+        "full": "5 V anlegen",
+        "gate": "Spannung am Gate",
+        "gate_hint": "Die Marke bei 2.1 V ist die Schwelle: Darüber entsteht der Kanal.",
+        "input": "Spannung am Eingang",
+        "input_hint": "Die Marken: Ab 2.1 V öffnet der untere, bei 2.5 V kippt der Ausgang, ab 2.9 V ist der obere zu.",
+        "supply": "Speisespannung",
+        "supply_hint": "Die Spannung über Lampe und Transistor zusammen.",
+        "load": "Widerstand der Lampe",
+        "load_hint": "Gerechnet als fester Widerstand. Eine echte Glühlampe hat kalt viel weniger als heiss.",
+        "caption_one": "Farbig unter dem Gate: die Isolierschicht, darunter der Kanal, dort am tiefsten, wo das Gate am stärksten zieht. Die Punkte stehen für Elektronen. Ihre Zahl, ihr Tempo und die Tiefe des Kanals sind nur angedeutet.",
+        "caption_pair": "Zwei Transistoren zwischen Plus und Erde. Der untere öffnet bei hoher Spannung am Eingang, der obere bei niedriger. Rechts die Spannung am Ausgang.",
+        "current": "Strom",
+        "drain": "Spannung am Transistor",
+        "tap_heat": "Wärme im Transistor",
+        "lamp_heat": "Leistung der Lampe",
+        "gain": "Verstärkung",
+        "gain_note": "Änderung am Drain je Änderung am Gate",
+        "left": "Rest unter der Schwelle",
+        "left_note": "bestenfalls, vom Strom an der Schwelle",
+        "left_open": "über der Schwelle",
+        "out": "Ausgang",
+        "through": "Quer durch beide",
+        "energy": "Einmal auf und ab",
+        "energy_note": "für die zwei Gates eines nächsten Paars",
+        "status": {
+          "off": "Zu: {{gate}} V am Gate liegen nicht über der Schwelle von 2.1 V. In diesem Modell fliesst kein Strom.",
+          "saturated": "Halb offen: {{ma}} mA. Der Kanal endet vor dem Drain, und das Gate bestimmt den Strom. Am Transistor bleiben {{v}} V.",
+          "linear": "Offen: {{ma}} mA. Der Kanal reicht bis zum Drain. Am Transistor bleiben {{v}} V, den Rest bekommt die Lampe.",
+          "high": "Bei {{gate}} V am Eingang ist nur der obere offen. Der Ausgang hat {{v}} V, und es fliesst kein Strom.",
+          "low": "Bei {{gate}} V am Eingang ist nur der untere offen. Der Ausgang hat {{v}} V, und es fliesst kein Strom.",
+          "both": "Bei {{gate}} V sind beide ein Stück offen: {{ma}} mA fliessen quer durch. Der Ausgang hat {{v}} V.",
+          "half": "Genau bei der halben Speisespannung kippt der Ausgang, gezeigt ist die Mitte, {{v}} V. Quer durch fliessen {{ma}} mA, so viel wie nirgends sonst.",
+          "under": "unter {{ma}}"
+        }
+      },
+      "model": {
+        "intro": "Das Gate zieht umso mehr Elektronen an, je weiter seine Spannung über der Schwelle liegt. Zum Drain hin wird der Kanal dünner, denn dort zieht der Drain selbst, und dem Gate bleibt weniger.",
+        "piece": "Durch jedes Stück des Kanals fliesst derselbe Strom: Ladung mal Tempo. Wo wenig Ladung ist, muss sie schneller sein.",
+        "law": "Alle Stücke zusammengezählt. Unter der Schwelle fliesst nichts. Darüber wächst der Strom zuerst mit der Spannung am Drain und bleibt dann stehen, sobald der Kanal vor dem Drain endet.",
+        "part": "Schwelle und K stammen aus den typischen Werten des Datenblatts. Einzelne Stücke dürfen schon bei 0.8 V oder erst bei 3 V öffnen. Bei starkem Strom verspricht das Gesetz zu viel: bei 5 V am Gate 1.08 A, die Kurve des Datenblatts zeigt rund 0.8 A. Diese Seite bleibt unter 200 mA.",
+        "lamp": "Durch Lampe und Transistor fliesst derselbe Strom. Was die Lampe durchlässt, hängt davon ab, wie viel Spannung ihr bleibt.",
+        "lamp_numbers": "Bei 5 V Speisung und 50 Ω fliessen mit 2.6 V am Gate 32 mA, mit 3 V 89 mA und mit 5 V 97 mA. Mehr als 100 mA lässt die Lampe nicht durch.",
+        "heat": "Halb offen wird der Transistor am wärmsten: bis 125 mW, so viel, wie die Lampe dann bekommt. Mit 5 V am Gate sind es 13 mW, und die Lampe bekommt 474 mW. Zum Schalten öffnet man darum ganz oder gar nicht. Halb offen verstärkt er dafür: Um 2.6 V am Gate ändert sich die Spannung am Drain gut sechsmal so stark wie die am Gate, in umgekehrter Richtung.",
+        "pair_intro": "Im Paar ist der obere Transistor von der anderen Sorte: Er öffnet, wenn der Eingang weit unter der Speisung von 5 V liegt. Hier ist er das genaue Spiegelbild des unteren.",
+        "pair": "Beide lassen denselben Strom durch; daraus folgt der Ausgang. Die Formel gilt ab der Schwelle bis zur halben Speisespannung, darüber gilt ihr Spiegelbild.",
+        "pair_numbers": "Zwischen 2.4 und 2.6 V am Eingang fällt der Ausgang von 4.9 auf 0.1 V. Dabei fliessen bis zu 20 mA quer durch. Unter 2.1 V und über 2.9 V ist immer einer der beiden zu: In Ruhe fliesst in diesem Modell kein Strom.",
+        "energy": "Was es kostet, eine Leitung einmal auf die Speisespannung zu laden und wieder zu entladen. Alles davon wird zu Wärme.",
+        "energy_numbers": "Zwei Gates des 2N7000 haben zusammen 40 pF. Bei 5 V kostet einmal auf und ab 1 nJ. Eine Milliarde Mal pro Sekunde wäre das 1 W. In einem Chip sind die Gates viel kleiner.",
+        "nand": "Vier Transistoren ergeben ein Gatter, dessen Ausgang nur dann tief liegt, wenn beide Eingänge hoch sind. Was sich aus Gattern bauen lässt:"
+      },
+      "computed": {
+        "system": "Hier läuft keine Zeit. Für jede Einstellung wird der Punkt gesucht, an dem Transistor und Lampe denselben Strom durchlassen. Das ist eine quadratische Gleichung.",
+        "depth": "Wie stark das Gate an jeder Stelle noch zieht. Damit ist gezeichnet, wie tief der Kanal ist und wie dicht die Elektronen stehen.",
+        "solved": "Beim Paar steht der Ausgang in jedem Abschnitt als Formel da. Nur genau bei der halben Speisespannung lässt das Modell ihn offen; gezeigt wird die Mitte.",
+        "left_out": "Weggelassen sind der Widerstand der Zuleitungen, die Erwärmung, die Diode zwischen Source und Drain und die Zeit, die das Schalten braucht. Bei echten Transistoren steigt der Strom auch bei abgeschnürtem Kanal noch etwas. In den winzigen Transistoren heutiger Chips sind die Elektronen oft schon am schnellsten, und das Quadrat stimmt nicht mehr."
+      },
+      "sweet": {
+        "trick": "Das Gate berührt das Silizium nicht. Dazwischen liegt eine Schicht, die nicht leitet. Aber das elektrische Feld reicht hindurch: Die positive Ladung auf dem Gate zieht Elektronen unter sich zusammen, und wo genug davon sind, leitet das Silizium. Nimmt man die Spannung weg, verschwindet der Kanal. Bewegt haben sich nur Elektronen.",
+        "numbers": "Darum braucht das Gate fast keinen Strom. Das Datenblatt lässt höchstens 10 nA zu, bei 15 V. Durch die Lampe fliessen mit 5 V am Gate 97 mA, fast zehn Millionen Mal so viel.",
+        "seep_intro": "Ganz dicht ist der Hahn allerdings nicht. Auch unter der Schwelle schaffen es einige Elektronen hinüber, weil sie sich in der Wärme verschieden stark bewegen.",
+        "seep": "Für ein Zehntel des Stroms braucht es bei Raumtemperatur mindestens 60 mV weniger am Gate. Das legt die Temperatur fest.",
+        "seep_numbers": "In Chips liegt die Schwelle oft tief, etwa bei 0.2 V. Mit 0 V am Gate bleibt dann bestenfalls 1/2300 des Stroms an der Schwelle, bei den üblichen 70 mV je Zehntel 1/720. Das ist wenig, aber bei Milliarden Transistoren summiert es sich: ein Grund, warum ein Chip auch dann Strom braucht, wenn er nichts tut.",
+        "history": "Julius Lilienfeld meldete die Idee 1925 zum Patent an, bauen konnte er sie nicht. 1947 führten John Bardeen und Walter Brattain in den Bell Labs einen Transistor anderer Bauart vor, 1960 lief dort der erste mit einem Gate auf Oxid. Der erste Mikroprozessor, der Intel 4004 von 1971, hatte rund 2300 Transistoren, der Chip eines Telefons von 2023 hat 19 Milliarden."
+      },
+      "symbols": {
+        "I": "Strom vom Drain zur Source",
+        "K": "Stärke des Transistors, hier 0.256",
+        "VGS": "Spannung am Gate gegen die Source",
+        "VT": "Schwelle, hier 2.1 V",
+        "VDS": "Spannung am Drain gegen die Source",
+        "V": "Spannung im Kanal an der Stelle y",
+        "y": "Ort im Kanal, von der Source aus",
+        "L": "Länge des Kanals",
+        "U": "Speisespannung",
+        "R": "Widerstand der Lampe",
+        "Vin": "Spannung am Eingang",
+        "Vout": "Spannung am Ausgang",
+        "a": "wie weit der untere über der Schwelle ist",
+        "b": "wie weit der obere über der Schwelle ist",
+        "E": "Energie für einmal auf und ab",
+        "C": "Kapazität der angeschlossenen Gates",
+        "IT": "Strom an der Schwelle",
+        "S": "Spannung für einen Faktor 10",
+        "k": "Boltzmann-Konstante",
+        "T": "Temperatur, 300 K",
+        "q": "Ladung des Elektrons"
+      }
+    },
+    "checks": {
+      "cases": {
+        "transistor": {
+          "open": {
+            "title": "Offen: 0.14 V gehen verloren",
+            "setting": "4.5 V am Gate, 3.9 V Speisung und 50 Ω: So fliessen 75 mA.",
+            "reads": "Das Datenblatt des 2N7000 nennt als typische Spannung 0.14 V bei 4.5 V am Gate und 75 mA.",
+            "why": "Prüft das Gesetz an einem echten Bauteil. Es ergibt 0.126 V, 10 % weniger, denn der Widerstand der Zuleitungen fehlt. Für K wurde dieser Wert nicht verwendet."
+          },
+          "pinched": {
+            "title": "Halb offen: 20.5 mA",
+            "setting": "2.5 V am Gate, 5 V Speisung, 50 Ω.",
+            "reads": "Das Quadrat von 0.4 V, mal die Hälfte von 0.256.",
+            "why": "Prüft den Strom, wenn der Kanal vor dem Drain endet. Die Quelle kennt noch einen kleinen Zuschlag mit der Spannung am Drain; hier ist er null."
+          },
+          "lamp": {
+            "title": "Transistor und Lampe einig: 97.3 mA",
+            "setting": "5 V am Gate, 5 V Speisung, 50 Ω.",
+            "reads": "Der Kanal in 200 Stücken zusammengezählt, und die Spannung so lange halbiert, bis beide denselben Strom durchlassen.",
+            "why": "Prüft den Punkt, an dem sich Kurve und Gerade treffen.",
+            "step": "Die Quelle gibt die Gleichung für ein Stück des Kanals. Der Strom der Lampe ist (U − V)/R; beide werden gleichgesetzt."
+          },
+          "pair": {
+            "title": "Das Paar bei 2.3 V: 4.97 V am Ausgang",
+            "setting": "Das Paar mit 2.3 V am Eingang.",
+            "reads": "Der untere Transistor lässt 5.1 mA durch. Der obere verliert dabei so viel, dass auch er 5.1 mA durchlässt.",
+            "why": "Prüft den Ausgang, solange er noch hoch liegt, bevor er kippt.",
+            "step": "Die Quelle sagt, welcher der beiden in welchem Abschnitt abgeschnürt ist. Die beiden Ströme gleichgesetzt ergeben den Ausgang."
+          },
+          "seep": {
+            "title": "0.2 V unter der Schwelle: 0.044 % bleiben",
+            "setting": "1.9 V am Gate.",
+            "reads": "Bei 300 K fällt der Strom bestenfalls auf ein Zehntel je 60 mV, genauer 59.5 mV.",
+            "why": "Prüft den Rest unter der Schwelle. 0.2 V sind gut drei solche Schritte."
+          },
+          "energy": {
+            "title": "Einmal auf und ab: 1 nJ",
+            "setting": "Das Paar mit 0 V am Eingang.",
+            "reads": "Die Kapazität mal das Quadrat der Spannung: 40 pF mal 25 V².",
+            "why": "Prüft die Energie fürs Schalten. Das Datenblatt nennt 20 pF für ein Gate, gemessen bei 0 V am Gate und 25 V am Drain."
+          }
+        }
+      },
+      "symbols": {
+        "transistor_VDS": "Spannung am Transistor",
+        "transistor_VGS": "Spannung am Gate",
+        "transistor_VT": "Schwelle, 2.1",
+        "transistor_K": "Stärke des Transistors, 0.256",
+        "transistor_U": "Speisespannung",
+        "transistor_R": "Widerstand der Lampe, 50",
+        "transistor_I": "Strom",
+        "transistor_V": "Spannung im Kanal",
+        "transistor_a": "unterer Transistor über der Schwelle",
+        "transistor_b": "oberer Transistor über der Schwelle",
+        "transistor_v": "Spannung am oberen Transistor",
+        "transistor_Vout": "Ausgang",
+        "transistor_Vin": "Eingang",
+        "transistor_IT": "Strom an der Schwelle",
+        "transistor_S": "Spannung für einen Faktor 10",
+        "transistor_kB": "Boltzmann-Konstante",
+        "transistor_T": "Temperatur, 300",
+        "transistor_q": "Ladung des Elektrons",
+        "transistor_E": "Energie",
+        "transistor_C": "Kapazität zweier Gates, 40 pF"
+      }
+    }
+  }
+}

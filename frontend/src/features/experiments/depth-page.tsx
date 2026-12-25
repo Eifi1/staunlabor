@@ -10,6 +10,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
 import { DepthComputed, DepthModel, DepthTrick } from "./depth-sections";
 import { type Build, DisparityChart, PlanView, SeenView, distanceText } from "./depth-views";
+import { CHECKS } from "./checks/depth";
 import { ExhibitFrame } from "./exhibit-frame";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import {
@@ -80,6 +81,7 @@ export function DepthPage() {
   return (
     <ExhibitFrame
       exhibit="depth"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.depth.at.mirrors")}</p>

@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "shockabsorber": {
+      "at": {
+        "car": "Un coche pasa por un badén. Usted ve una cuarta parte: una rueda, el muelle que lleva encima y el trozo de carrocería que sostiene. Al principio falta el amortiguador que va al lado.",
+        "you": "Mire cuánto tiempo sigue oscilando la carrocería. Ponga después un amortiguador: uno gastado, uno bueno, uno muy duro. La barra de la derecha indica con qué fuerza aprieta el neumático la calzada.",
+        "real": "Nuestro coche es calculado. Su masa, sus muelles y sus amortiguadores son valores típicos de una berlina grande, tomados de unos apuntes universitarios. Las cifras no dicen nada sobre el estado de un coche real."
+      },
+      "view_scene": "Una rueda sobre la calzada, encima el muelle y el amortiguador y un trozo de carrocería, que pasa por un badén. A la derecha, una barra para la carga del neumático",
+      "view_body": "Cuánto está la carrocería por encima y por debajo de su reposo, durante diez segundos",
+      "view_load": "Con qué fuerza aprieta el neumático la calzada, el primer segundo y medio",
+      "view_trick": "Dos curvas según el grado de amortiguamiento: la sacudida y la variación de la carga del neumático, con sus mínimos en lugares distintos",
+      "scene": {
+        "body": "carrocería, 300 kg",
+        "time": "tiempo: {{s}} s",
+        "height": "carrocería: {{cm}} cm",
+        "load": "carga del neumático",
+        "air": "en el aire",
+        "ground": "en el suelo"
+      },
+      "chart": {
+        "this": "con este amortiguador",
+        "without": "sin amortiguador",
+        "axis_time": "segundos desde el pie del badén",
+        "body_caption": "La carrocería en centímetros por encima (+) y por debajo (−) de su reposo.",
+        "load_caption": "La carga del neumático; 100 % es la carga en reposo. Con 0 % la rueda está en el aire."
+      },
+      "trick": {
+        "shake": "sacudida, mínima en {{z}}",
+        "load": "variación de carga, mínima en {{z}}",
+        "usual": "gris: lo habitual, 0,2 a 0,4",
+        "axis": "grado de amortiguamiento",
+        "caption": "Calzada áspera, el coche del principio: cada curva como múltiplo de su propio mínimo. Lo que queda más alto que la imagen está cortado arriba."
+      },
+      "play": {
+        "title": "Pase por el badén",
+        "hint": "Mire primero sin amortiguador y luego con uno bueno. Después: ¿qué empeora cuando el amortiguador es muy duro?",
+        "caption": "Rueda, calzada y movimientos a la misma escala; muelle y amortiguador son un esquema. A trazos, el reposo de la carrocería. La barra acaba en 400 %, el número de debajo sigue.",
+        "damper_choice": "Amortiguador",
+        "dampers": {
+          "none": "ninguno",
+          "worn": "gastado",
+          "good": "bueno",
+          "hard": "muy duro"
+        },
+        "damper": "Amortiguador",
+        "damper_hint": "Fuerza con un metro por segundo entre rueda y carrocería. La marca, 1500, es el valor de los apuntes. «Gastado» significa aquí una cuarta parte, suposición nuestra.",
+        "spring": "Muelle",
+        "spring_hint": "Fuerza por metro de compresión. 20 kN/m es el valor de los apuntes.",
+        "height": "Altura del badén",
+        "height_hint": "El badén mide siempre 1 m de largo y es redondeado.",
+        "speed": "Velocidad del coche",
+        "calm_tile": "En calma tras (menos de un décimo de la altura del badén)",
+        "calm_none": "no en 9 s",
+        "push_tile": "Sacudida más fuerte de la carrocería",
+        "least_tile": "Carga mínima del neumático",
+        "heat_tile": "Convertido en calor en el amortiguador",
+        "ratio_tile": "Grado de amortiguamiento",
+        "body_tile": "Ritmo de la carrocería",
+        "wheel_tile": "Ritmo de la rueda",
+        "shake_tile": "Calzada áspera: sacudida por encima del mínimo posible",
+        "load_tile": "Calzada áspera: variación de carga por encima del mínimo posible",
+        "endless": "sin amortiguador crece sin fin",
+        "status": {
+          "none": "Sin amortiguador, la carrocería sigue oscilando arriba y abajo después de 10 segundos.",
+          "weak": "Con tan poco amortiguamiento, la carrocería necesita más de 9 segundos para calmarse.",
+          "calm": "Tras {{s}} s la carrocería está en calma.",
+          "air": "En estos 10 segundos la rueda está en el aire {{s}} s en total.",
+          "ground": "La rueda no deja la calzada."
+        }
+      },
+      "sweet": {
+        "trick": "Un amortiguador no amortigua el golpe, sino la oscilación que viene después. El golpe lo recibe el muelle: cede, y la carrocería sigue despacio. Pero el muelle solo guarda la energía y la devuelve. El amortiguador hace pasar aceite por aberturas estrechas y la convierte en calor.",
+        "jolt": "En el badén del principio, el amortiguador hace la sacudida suelta incluso más dura, porque une la rueda y la carrocería: en este modelo son 4,5 m/s² sin amortiguador, 9,1 con el bueno y 12,8 con el muy duro. A cambio, la carrocería está en calma tras 0,7 s con el bueno, tras 3,1 s con el gastado y nunca sin amortiguador. No siempre es así: a 10 km/h y con el muelle más rígido, la sacudida es más suave con el bueno, 7,0 en vez de 8,2 m/s².",
+        "compromise": "¿Qué fuerza debe tener entonces? En una calzada áspera hay dos respuestas. Para que sacuda poco, el amortiguador ha de ser flojo. Para que el neumático apriete la calzada por igual y agarre bien, ha de ser más fuerte.",
+        "numbers": "En este coche la sacudida mínima está en un grado de amortiguamiento de 0,20, y la carga más pareja del neumático en 0,42. El amortiguador bueno queda en medio, con 0,32: 6 % más de sacudida y 2 % más de variación de carga de lo necesario. Con el gastado son 19 y 63 %, con el muy duro 69 y 22 %.",
+        "limit": "Los apuntes dan para los coches grados de amortiguamiento de 0,2 a 0,4. Que nuestros dos valores caigan casi justo ahí depende también de este coche concreto y de la calzada supuesta. Con un muelle más blando o más duro se desplazan."
+      },
+      "model": {
+        "intro": "Dos masas una encima de otra, con muelles entre ellas: la carrocería descansa en el muelle de la suspensión, la rueda en su neumático, que también es un muelle, mucho más rígido.",
+        "beats": "El ritmo de la carrocería y el de la rueda. Para la carrocería, muelle y neumático uno tras otro actúan como un solo muelle algo más blando. La rueda oscila entre los dos. Las fórmulas suponen que la otra masa no hace nada mientras tanto.",
+        "beat_numbers": "Con los valores del principio, la carrocería oscila 1,2 veces por segundo, una vez en 0,8 s, y la rueda 12,3 veces. Un muelle el doble de rígido no ayuda: la carrocería oscila entonces 1,6 veces por segundo y tras 10 segundos todavía 3,3 cm, con el más blando 3,0 cm.",
+        "ratio": "El grado de amortiguamiento compara el amortiguador con aquel con el que la carrocería justo dejaría de oscilar. Cero significa sin amortiguador. Uno significa que ya no oscila.",
+        "ratio_numbers": "El amortiguador bueno tiene 0,32, el gastado 0,08, el muy duro 1,08.",
+        "energy": "¿Adónde va el movimiento? En el badén del principio, 245 J se convierten en calor en el amortiguador bueno. Sin amortiguador es cero: la energía va y viene entre muelles y masas. En este modelo la rueda sigue entonces saltando sin parar y está en el aire 4,3 de 10 segundos. Un neumático real amortigua un poco por sí mismo, y su rueda se calmaría antes.",
+        "rough_intro": "Una calzada áspera no es un golpe suelto, sino un temblor continuo de ondas largas y cortas. Si se supone que su pendiente cambia del todo al azar, la sacudida media y la variación media de la carga se calculan directamente.",
+        "rough": "J₁ es la aceleración media de la carrocería, J₂ la variación media de la carga del neumático. En ambas aparece c una vez abajo y otra arriba: con poco amortiguamiento todo sigue oscilando, con demasiado se transmite cada desigualdad. La aspereza y la velocidad están en el factor omitido.",
+        "best": "El amortiguador con la sacudida mínima. Crece con la rigidez del muelle: a un muelle más duro le corresponde un amortiguador más fuerte.",
+        "best_numbers": "Para el coche del principio son 908 N·s/m. La carga más pareja del neumático pide 1924 N·s/m, algo más del doble. Con un amortiguador fijo no se pueden tener las dos cosas.",
+        "damper": "Una torre entera se calma de otra manera, con una bola pesada:",
+        "washboard": "Por qué algunas calzadas se vuelven ásperas por sí solas lo muestra"
+      },
+      "computed": {
+        "pair": "Arriba la carrocería, en el centro la rueda, abajo la fuerza S del muelle y el amortiguador entre ambas. Empuja una hacia arriba y la otra hacia abajo con igual fuerza. Sobre la rueda actúa además el neumático, que aprieta contra la calzada. Todas las distancias se cuentan desde el reposo.",
+        "air": "Se añade una condición: el neumático puede apretar la calzada, pero no tirar de ella. Donde su carga llegaría a cero, la rueda se despega.",
+        "steps": "La página calcula 10 segundos en pasos de 1 ms con el método de Runge-Kutta, de nuevo en cada cambio. «En calma» significa que la carrocería se queda más cerca de su reposo que un décimo de la altura del badén.",
+        "assumed": "De los apuntes proceden 300 kg de carrocería, 30 kg de rueda, 20 kN/m para el muelle, 160 kN/m para el neumático y 1500 N·s/m para el amortiguador. Supuestos son la forma del badén y que un amortiguador gastado conserva una cuarta parte de la fuerza.",
+        "left_out": "Se omiten las otras tres ruedas, es decir, el cabeceo y el balanceo, el rozamiento, el amortiguamiento del neumático, los topes del muelle y el asiento. Los amortiguadores reales suelen frenar más al estirarse que al comprimirse. Los valores para la calzada áspera solo valen mientras la rueda no se despegue."
+      },
+      "symbols": {
+        "fs": "ritmo de la carrocería",
+        "fu": "ritmo de la rueda",
+        "K": "muelle y neumático uno tras otro",
+        "k": "rigidez del muelle",
+        "kt": "rigidez del neumático",
+        "ms": "masa de la carrocería sobre esta rueda",
+        "mu": "masa de la rueda",
+        "zeta": "grado de amortiguamiento, sin unidad",
+        "c": "fuerza del amortiguador",
+        "J1": "aceleración media de la carrocería",
+        "J2": "variación media de la carga del neumático",
+        "M": "masa de carrocería y rueda",
+        "A": "abreviatura, no depende del amortiguador",
+        "c1": "amortiguador con la sacudida mínima",
+        "xs": "altura de la carrocería sobre su reposo",
+        "xu": "altura de la rueda sobre su reposo",
+        "y": "altura de la calzada bajo la rueda",
+        "S": "fuerza del muelle y del amortiguador"
+      }
+    },
+    "checks": {
+      "cases": {
+        "shockabsorber": {
+          "body": {
+            "title": "La carrocería oscila a 1,225 Hz",
+            "setting": "El coche del principio con el amortiguador bueno.",
+            "reads": "La fórmula de los apuntes con muelle y neumático en serie; allí 7,70 rad/s.",
+            "why": "Comprueba el ritmo con que la carrocería sigue oscilando."
+          },
+          "ratio": {
+            "title": "El amortiguador bueno: grado 0,325",
+            "setting": "Amortiguador 1500 N·s/m, muelle 20 kN/m.",
+            "reads": "La fórmula de los apuntes; allí redondeado a 0,32.",
+            "why": "Comprueba el grado de amortiguamiento en que se basa la comparación."
+          },
+          "wheel": {
+            "title": "La rueda oscila a 12,33 Hz",
+            "setting": "El coche del principio con el amortiguador bueno.",
+            "reads": "La fórmula de los apuntes con muelle y neumático en paralelo; esperan de 11 a 13 Hz.",
+            "why": "Comprueba el ritmo de la rueda. Los apuntes escriben 6000 rad/s como resultado; eso es el cuadrado, la raíz es 77,5."
+          },
+          "comfort": {
+            "title": "Sacudida mínima con 908 N·s/m",
+            "setting": "Muelle 20 kN/m, calzada áspera; el control está en 900.",
+            "reads": "La fórmula de una tesis de máster para el amortiguador con la aceleración mínima.",
+            "why": "Comprueba una mitad del compromiso."
+          },
+          "grip": {
+            "title": "La carga más pareja con 1924 N·s/m",
+            "setting": "Muelle 20 kN/m, calzada áspera; el control está en 1925.",
+            "reads": "La fórmula de la misma tesis para la variación de la carga del neumático.",
+            "why": "Comprueba la otra mitad del compromiso.",
+            "step": "La tesis da J₂ para cada amortiguador. J₂² tiene la forma a/c + b·c, que es mínima donde c² = a/b."
+          },
+          "after": {
+            "title": "Medio segundo después del pie del badén: 9,19 mm",
+            "setting": "Amortiguador bueno, badén de 5 cm, 10 km/h; la carrocería 0,5 s después del pie del badén.",
+            "reads": "La función de transferencia de la tesis, de la calzada a la carrocería.",
+            "why": "Comprueba el recorrido, que la página calcula paso a paso, con la solución cerrada. La rueda no deja la calzada.",
+            "step": "Tras el badén se apagan cuatro partes de la oscilación, una por cada cero p del denominador. El tamaño de cada una lo da la integral del badén con e^(−pt); su suma es la altura de la carrocería."
+          }
+        }
+      },
+      "symbols": {
+        "shockabsorber_fs": "ritmo de la carrocería",
+        "shockabsorber_K": "muelle y neumático uno tras otro",
+        "shockabsorber_ms": "masa de la carrocería sobre esta rueda",
+        "shockabsorber_k": "rigidez del muelle",
+        "shockabsorber_kt": "rigidez del neumático",
+        "shockabsorber_zeta": "grado de amortiguamiento, sin unidad",
+        "shockabsorber_c": "fuerza del amortiguador",
+        "shockabsorber_fu": "ritmo de la rueda",
+        "shockabsorber_mu": "masa de la rueda",
+        "shockabsorber_c1": "amortiguador con la sacudida mínima",
+        "shockabsorber_c2": "amortiguador con la carga más pareja del neumático",
+        "shockabsorber_M": "masa de carrocería y rueda",
+        "shockabsorber_A": "abreviatura, no depende del amortiguador",
+        "shockabsorber_xs": "altura de la carrocería sobre su reposo",
+        "shockabsorber_t": "tiempo desde el pie del badén",
+        "shockabsorber_p": "soluciones de D(p) = 0, dos para la carrocería y dos para la rueda",
+        "shockabsorber_D": "denominador de la función de transferencia, D′ su derivada",
+        "shockabsorber_R": "parte del badén: integral de y·e^(−pt)"
+      }
+    }
+  }
+}

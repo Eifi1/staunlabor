@@ -4,26 +4,24 @@ again, and how few files can be shortened; the refusals; the checks."""
 
 from __future__ import annotations
 
-import json
 import random
 import zlib
 from itertools import accumulate, pairwise
-from pathlib import Path
 
 import pytest
 
 from staunlabor.domain.checks import results
 from staunlabor.domain.experiments import deflate as e
+from tests.unit.written_files import words_of
 
 BLAH = e.SAMPLES["blah"].encode()
 RUN = e.SAMPLES["run"].encode()
 LETTERS = e.SAMPLES["letters"].encode()
-_LOCALES = Path(__file__).resolve().parents[3] / "frontend/src/shared/i18n/locales"
 LANGUAGES = ("de-CH", "en", "es", "fr", "it", "hu", "zh")
 
 
 def sample(language: str) -> bytes:
-    words = json.loads((_LOCALES / f"{language}.json").read_text(encoding="utf-8"))
+    words = words_of(language)
     return words["experiments"]["zip"]["play"]["sample"].encode()
 
 

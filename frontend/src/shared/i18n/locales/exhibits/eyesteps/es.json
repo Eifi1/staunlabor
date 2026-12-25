@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "eyesteps": {
+      "at": {
+        "strips": "Ante usted hay dos tiras planas de células sensibles a la luz. Notan si hay claridad, pero no de dónde viene la luz. Ambas cambian a ciegas y en pasos pequeños: la abertura se estrecha o se ensancha un uno por ciento, una lente en ella se vuelve una centésima más fuerte o más débil.",
+        "rule": "A la izquierda, un cambio se queda solo si el ojo distingue después rayas más finas. A la derecha se quedan todos. Ambas viven el mismo azar. Póngalo en marcha y mire qué resulta."
+      },
+      "view_pair": "Dos ojos en corte y lo que ven de unas rayas",
+      "view_climb": "Lo fino que ven ambos ojos, intento a intento",
+      "view_stations": "Cinco ojos en el camino más corto",
+      "pair": {
+        "better": "Solo queda lo mejor",
+        "any": "Queda todo",
+        "finest": "rayas más finas: {{deg}}"
+      },
+      "climb": {
+        "up": "Rayas más finas (arriba: más finas)",
+        "along": "Intentos",
+        "caption": "Línea de color: solo queda lo mejor. Discontinua: queda todo. Cada nivel hacia arriba son rayas unas tres veces más finas."
+      },
+      "stations": {
+        "step": "Paso {{n}}"
+      },
+      "play": {
+        "title": "Dos ojos, el mismo azar",
+        "hint": "En marcha, ambos ojos cambian unas 60 veces por segundo. El izquierdo se detiene cuando ningún paso lo mejora.",
+        "shuffle": "Nuevo azar",
+        "changes": "Qué puede cambiar",
+        "change": {
+          "lens": "Abertura y lente",
+          "opening": "Solo la abertura"
+        },
+        "light": "Luz",
+        "photons": "fotones",
+        "light_hint": "Partículas de luz por mirada, para el cuadrado de la longitud de la tira y un ángulo sólido de 1 sr. Un valor nuevo empieza con dos tiras planas.",
+        "intensity": "Rigor de la selección",
+        "intensity_hint": "Cuánto superan los progenitores la media, en tanto por ciento de la dispersión habitual. Nilsson y Pelger tomaron 1 %. Solo cambia el número de generaciones.",
+        "finest_better": "Rayas más finas, izquierda",
+        "finest_any": "Rayas más finas, derecha",
+        "angle": "Campo de visión de una célula, izquierda",
+        "kept": "Pasos conservados, izquierda",
+        "took": "Generaciones para ello",
+        "response": "Cambio por generación",
+        "paper": "Generaciones para 1829 pasos",
+        "caption": "Dos ojos en corte: en color las células, detrás pigmento oscuro, en la abertura la lente. La luz de un punto lejano da en la mancha clara del fondo. Debajo, rayas como le llegan al ojo; el número es el ángulo que ocupan juntas una oscura y una clara. Gris significa que no ve rayas.",
+        "status": {
+          "flat": "Ambas tiras son planas. A cada célula le llega luz de todas partes, y hasta las rayas más anchas de abajo se funden en gris.",
+          "set": "El ojo izquierdo está ajustado y distingue rayas de {{better}}. Póngalo en marcha y seguirá cambiando desde aquí.",
+          "set_done": "El ojo izquierdo está ajustado y distingue rayas de {{better}}. Ningún paso lo mejoraría ya.",
+          "climbing": "Intento {{tries}}: a la izquierda han quedado {{kept}} cambios y el ojo distingue rayas de {{better}}. A la derecha han quedado todos: {{any}}.",
+          "done": "Tras {{tries}} intentos y {{kept}} pasos conservados, ningún paso mejora ya el ojo izquierdo. Distingue rayas de {{better}}; el derecho, con el mismo azar, {{any}}.",
+          "helped": "Una lente lo ayudaría ahora a seguir: permítala.",
+          "spent": "La serie termina tras {{tries}} intentos. A la izquierda han quedado {{kept}} cambios y el ojo distingue rayas de {{better}}; el derecho, {{any}}."
+        }
+      },
+      "sweet": {
+        "answer": "El azar solo propone, la selección escoge. Ningún paso tiene que saber adónde lleva: basta con que cada uno mejore un poco el ojo. En el camino más corto del modelo, la tira plana se vuelve primero una copa, luego la abertura se estrecha y después crece la lente. En la serie de arriba, donde el azar decide el orden, la copa y la lente crecen a la vez.",
+        "caption": "El camino más corto en el modelo: cada paso, el mejor de cuatro posibles. Debajo, las rayas más finas que distingue el ojo.",
+        "odds": "Si estos {{steps}} pasos tuvieran que salir por pura suerte exactamente en este orden, con cuatro posibilidades cada vez, la probabilidad sería menor que una entre un 1 con {{zeros}} ceros; en cualquier orden, pero sin ningún fallo, menor que una entre un 1 con 70 ceros. Con la selección bastan en el modelo unos 500 intentos: un fallo cuesta solo un intento, no lo ya logrado.",
+        "living": "Las etapas intermedias viven aún hoy: las planarias tienen ojos en copa, el nautilo tiene un agujero estrecho sin lente. Los ojos que ven imágenes surgieron varias veces de forma independiente.",
+        "peak": "La selección solo ve hasta el paso siguiente. Permita primero solo la abertura: con la luz del comienzo, el ojo acaba en 11°, pues más estrecha dejaría entrar muy poca luz. Si la lente se añade solo ahora, en el modelo acaba en unos 5° en vez de 1,4°. El camino hacia el ojo mejor iría primero cuesta abajo.",
+        "moth": "Cómo se contó la selección en la naturaleza lo muestra una polilla:"
+      },
+      "model": {
+        "intro": "El ojo de aquí es nuestro y está muy simplificado: una tira de células de longitud fija que se curva en un arco. Sus dos extremos son el borde de la abertura. Todas las longitudes se cuentan en longitudes de tira. La idea de los pasos pequeños es de Dan-Eric Nilsson y Susanne Pelger (1994).",
+        "cup": "Cuanto más se curva la tira, más se estrecha la abertura a. La profundidad d es la distancia de la abertura al fondo. Tras unos 45 pasos es media esfera.",
+        "spot": "Sin lente, la mancha de luz de un punto lejano es tan ancha como la abertura. Una lente la concentra; demasiado fuerte, la volvería a ensanchar. Las lentes de los peces reúnen la luz a 2,55 radios de su centro, es decir, a 1,275 aberturas. La mancha y la anchura de la célula dan el ángulo del que una célula recibe luz.",
+        "photons": "La luz llega en fotones sueltos. Una abertura estrecha y un campo de visión estrecho dejan entrar pocos. Por eso el ojo no puede estrecharse sin fin.",
+        "finest": "Cuanto más amplio es el campo de visión de una célula, más pálidas se vuelven las rayas. El número de N fotones varía al azar en √N. Las rayas más finas son aquellas cuyo contraste iguala justo ese ruido. Por eso se guía aquí la selección.",
+        "rule": "El modelo supone que cada pequeño cambio se hereda y que ver más fino es siempre una ventaja. Más luz en el control da al final un ojo más fino; menos, uno más basto.",
+        "eye": "Cómo enfoca un ojo acabado de cerca y de lejos:"
+      },
+      "symbols": {
+        "a": "anchura de la abertura, en longitudes de tira",
+        "d": "profundidad del ojo, en longitudes de tira",
+        "phi": "mitad del ángulo del arco: 0 plano, π/2 media esfera",
+        "w": "anchura de la mancha de luz, en longitudes de tira",
+        "s": "fuerza de la lente, de 0 a 1: 1 como en los peces",
+        "c": "anchura de una célula: 0,005 longitudes de tira, por ejemplo 5 µm en 1 mm",
+        "Delta": "ángulo del que una célula recibe luz",
+        "N": "número de fotones que cuenta una célula por mirada",
+        "I": "luz del entorno: fotones por mirada, por cuadrado de la longitud de la tira y ángulo sólido",
+        "K": "contraste que queda de las rayas, de 0 a 1",
+        "p": "ángulo que ocupan juntas una raya oscura y una clara",
+        "R": "proporción en que cambia un rasgo por generación",
+        "h2": "heredabilidad: parte hereditaria de las diferencias, aquí 0,5",
+        "i": "rigor de la selección: ventaja de los progenitores, en dispersiones",
+        "V": "dispersión del rasgo respecto a la media, aquí 0,01",
+        "n": "número de generaciones",
+        "k": "número de pasos conservados"
+      },
+      "computed": {
+        "tries": "Una serie de números al azar elige cada intento: abertura más estrecha o más ancha, lente más fuerte o más débil, todo igual de probable. Ambos ojos reciben la misma serie. Para el izquierdo, la página calcula las rayas más finas antes y después y conserva lo mejor. Donde una fórmula no se puede despejar, divide el intervalo por la mitad sesenta veces.",
+        "end": "Con la luz del comienzo, el ojo izquierdo necesita casi siempre unos 500 intentos. En 40 series distinguió al final, cada vez, rayas de unos 1,4°. El derecho seguía entonces casi siempre por encima de 80°.",
+        "response": "Esto es lo que cambia un rasgo por generación, según la fórmula que usan también los criadores. Nilsson y Pelger pusieron valores deliberadamente bajos para i y V, 0,01 cada uno. Eso da 0,005 % por generación.",
+        "generations": "Un paso del uno por ciento requiere así 199 generaciones. Una centésima de la lente la contamos igual. Los intentos del juego no son generaciones.",
+        "paper": "Nilsson y Pelger contaron 1829 pasos para su ojo. Eso da 363 992 generaciones; en animales pequeños con una generación al año, menos de 364 000 años. Nuestro ojo, más sencillo, necesita 227 pasos, con la misma fórmula unas 45 200 generaciones. Su artículo no es de acceso libre; lo conocemos por su resumen y por reseñas.",
+        "left_out": "Se omite: de dónde vienen los cambios y qué genes los llevan; si tras muchas generaciones quedan aún bastantes diferencias; lo que cuesta un ojo; el cerebro que tiene que ver con él; la difracción de la luz; y cómo surgieron las células sensibles a la luz y el tejido transparente."
+      }
+    },
+    "checks": {
+      "cases": {
+        "eyesteps": {
+          "generations": {
+            "title": "1829 pasos: 364 000 generaciones",
+            "setting": "Rigor de la selección 1 %; la casilla de 1829 pasos.",
+            "reads": "Universidad de Stanford y National Geographic sobre Nilsson y Pelger: 1829 pasos de un uno por ciento como máximo, 0,005 % por generación, 364 000 años con una generación al año.",
+            "why": "Comprueba cómo los pasos se vuelven generaciones. Las fuentes redondean a millares."
+          },
+          "response": {
+            "title": "Una generación: 0,005 %",
+            "setting": "Dos tiras planas, rigor de la selección 1 %.",
+            "reads": "Nilsson y Pelger 1994, citados por un crítico: h² = 0,50, i = 0,01 y V = 0,01 dan 0,005 % por generación.",
+            "why": "Comprueba la fórmula del cambio por generación. Exacto salvo el redondeo."
+          },
+          "cup": {
+            "title": "De la mancha plana a la copa: 42 veces menos luz",
+            "setting": "Un ojo sin lente, 186 pasos más estrecho: una célula recibe luz de unos 25°.",
+            "reads": "Nilsson 2009: al pasar de un campo de 180° a uno de 25° llegan 42 veces menos fotones.",
+            "why": "Comprueba cuánta luz cuesta un campo de visión estrecho. La fuente redondea a un número entero."
+          },
+          "fish": {
+            "title": "La profundidad del ojo acabado: 2,55 radios de lente",
+            "setting": "El ojo acabado: 127 pasos más estrecho, la lente completa.",
+            "reads": "Nilsson y otros 2014: en los ojos de animales acuáticos la distancia focal es típicamente de 2,55 radios de la lente.",
+            "why": "Comprueba si la selección lleva el fondo del ojo adonde la lente dibuja nítido. La distancia focal está puesta en el modelo, la profundidad no. Se admite un paso del uno por ciento."
+          },
+          "climb": {
+            "title": "Al final: rayas de 1,44°",
+            "setting": "El ojo acabado: 127 pasos más estrecho, la lente completa.",
+            "reads": "Wikipedia: sin lente, la mancha de luz es más o menos tan grande como la abertura; una lente la reduce. Nilsson y otros 2014: 2,55 radios de lente.",
+            "why": "Comprueba adónde llega una serie de 1000 intentos al azar, frente a un cálculo a mano. Exacto salvo el redondeo.",
+            "step": "La abertura es 1,01⁻¹²⁷ = 0,283, la profundidad 0,362. La mancha de luz mide 0,283 − 0,362/1,275, apenas más que cero, así que limita la célula: Δ = 0,82°. Una célula cuenta 10 fotones. Eso da p = 1,44°."
+          },
+          "odds": {
+            "title": "227 pasos por pura suerte: 136 ceros",
+            "setting": "El ojo acabado: 127 pasos más estrecho, la lente completa.",
+            "reads": "Nilsson y Pelger 1994, resumen: la selección constante convierte poco a poco una mancha sensible a la luz en un ojo con lente mediante muchas mejoras pequeñas.",
+            "why": "Comprueba el número de ceros del texto y, con ello, lo que ahorra la selección. Exacto salvo el redondeo.",
+            "step": "Cuatro posibilidades por jugada, 227 jugadas seguidas: 4²²⁷ casos, y solo uno es el camino más corto en su orden. El logaritmo es 227 · 0,60206 = 136,67."
+          }
+        }
+      },
+      "symbols": {
+        "eyesteps_n": "número de generaciones",
+        "eyesteps_R": "proporción en que cambia un rasgo por generación",
+        "eyesteps_h2": "heredabilidad: parte hereditaria de las diferencias, aquí 0,5",
+        "eyesteps_i": "rigor de la selección: ventaja de los progenitores, en dispersiones",
+        "eyesteps_V": "dispersión del rasgo respecto a la media, aquí 0,01",
+        "eyesteps_d": "profundidad del ojo, en longitudes de tira",
+        "eyesteps_a": "anchura de la abertura, en longitudes de tira",
+        "eyesteps_Delta": "ángulo del que una célula recibe luz",
+        "eyesteps_N": "número de fotones que cuenta una célula por mirada",
+        "eyesteps_p": "ángulo que ocupan juntas una raya oscura y una clara",
+        "eyesteps_Omega": "ángulo sólido del que una célula recibe luz",
+        "eyesteps_z": "logaritmo decimal del número de todos los casos"
+      }
+    }
+  }
+}

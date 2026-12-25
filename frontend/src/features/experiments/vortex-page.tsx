@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/vortex";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import { useRunning } from "./play";
@@ -72,6 +73,7 @@ export function VortexPage() {
   return (
     <ExhibitFrame
       exhibit="vortex"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.vortex.at.tank")}</p>

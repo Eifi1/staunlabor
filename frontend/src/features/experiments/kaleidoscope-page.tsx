@@ -7,6 +7,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/kaleidoscope";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import { KaleidoscopeComputed, KaleidoscopeModel, KaleidoscopeTrick } from "./kaleidoscope-sections";
@@ -49,6 +50,7 @@ export function KaleidoscopePage() {
   return (
     <ExhibitFrame
       exhibit="kaleidoscope"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.kaleidoscope.at.mirrors")}</p>

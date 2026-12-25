@@ -1,0 +1,133 @@
+{
+  "experiments": {
+    "metronomes": {
+      "at": {
+        "board": "Cinq métronomes se tiennent sur une planche légère, tous réglés sur le même tempo. La planche repose sur deux canettes vides et peut rouler sur le côté. On lance les métronomes l’un après l’autre, à n’importe quel moment.",
+        "agree": "D’abord, ils battent en désordre. En moins d’une minute, tous oscillent en mesure, et la planche se balance avec eux. Posée sur la table, la planche ne les accorde jamais."
+      },
+      "view": "La planche sur deux canettes vue de face, avec les métronomes",
+      "play": {
+        "title": "Lancer les métronomes",
+        "hint": "Touchez un métronome pour le lancer ou l’arrêter. Le mouvement de la planche est dessiné {{times}} fois plus grand. Le cercle montre où chaque métronome en est de son oscillation ; la flèche est leur moyenne.",
+        "random": "Tout lancer au hasard",
+        "stop_all": "Tout arrêter",
+        "each": "Les métronomes un par un",
+        "start_one": "Lancer le métronome {{n}}",
+        "stop_one": "Arrêter le métronome {{n}}",
+        "board": "La planche",
+        "free": "Sur les canettes",
+        "held": "Sur la table",
+        "dial": "Où chaque métronome en est de son oscillation, et leur moyenne en flèche",
+        "trace": "À quel point ils se sont accordés pendant la dernière minute",
+        "answer": "Les voilà d’accord : R dépasse 0,99. Sur la table, ils ne s’accordent jamais d’eux-mêmes."
+      },
+      "figures": {
+        "order": "Accord R",
+        "time": "Temps",
+        "coupling": "Couplage β"
+      },
+      "change": {
+        "title": "Modifier l’exposition",
+        "hint": "Une planche plus légère couple plus fort. Si les tempos sont trop éloignés, les métronomes ne s’accordent plus.",
+        "count": "Nombre de métronomes",
+        "board": "Masse de la planche",
+        "board_hint": "Sans les métronomes. Une planche plus lourde bouge moins, et le couplage s’affaiblit.",
+        "spread": "Écart de tempo",
+        "spread_hint": "De combien le métronome le plus rapide va plus vite que le plus lent ; les autres se situent entre les deux."
+      },
+      "model": {
+        "intro": "James Pantaleone a fait cette expérience en 2002 avec deux et avec sept métronomes, et en a établi un modèle simple. Chaque métronome est un pendule ; l’échappement qui l’entraîne est un terme qui entretient les petites oscillations et freine les grandes.",
+        "equation": "L’équation du métronome i, le temps compté en oscillations : le poids, l’entraînement qui maintient l’oscillation à environ 45° (θ₀ = 0,39 rad, μ = 0,010), et la force d’inertie de la planche qui bouge sous le métronome.",
+        "board": "Rien ne pousse de l’extérieur : le centre de masse de la planche et des métronomes reste où il est. Quand les pendules vont vers la droite, la planche roule vers la gauche. β dit avec quelle force chaque métronome le ressent ; pour les deux de Pantaleone sur sa planche, x₀ = 0,088 cm et β = 0,011.",
+        "order": "Leur accord se mesure par la moyenne de leurs aiguilles : R = 1 quand tous oscillent en mesure, près de 0 quand ils sont dispersés.",
+        "lock": "Pour deux métronomes, Pantaleone en tire une seule équation pour leur déphasage ψ. Il s’immobilise si Δ est assez petit : le plus rapide a alors une avance de ψ* = arcsin(μΔ/(β(3γ + β))). Pour ses deux, écartés d’un demi pour cent, cela fait 3,1° ; le moteur trouve 3,3°."
+      },
+      "symbols": {
+        "theta": "l’écart du pendule i",
+        "tau": "le temps, compté en radians de l’oscillation",
+        "omega": "la pulsation des métronomes, 10,9 1/s (208 battements par minute)",
+        "delta": "de combien le métronome i est réglé plus vite ou plus lentement",
+        "mu": "la force de l’entraînement",
+        "theta0": "l’angle où l’entraînement se met à freiner : la moitié de l’écart",
+        "beta": "le couplage par la planche",
+        "x": "la position de la planche",
+        "mr": "la masse d’un pendule fois la distance de son centre de masse à l’axe",
+        "M": "tout ce qui roule sur les canettes : planche et métronomes",
+        "g": "accélération de la pesanteur, 9,81 m/s²",
+        "R": "leur degré d’accord, de 0 à 1",
+        "phi": "où le métronome j en est de son oscillation",
+        "N": "le nombre de métronomes en marche",
+        "psi": "le déphasage des deux",
+        "gamma": "à quel point la grande amplitude ralentit le pendule",
+        "F": "ce que le poids et l’entraînement seuls accélèrent",
+        "S": "la dérivée seconde de Σ sin θⱼ : ce qui fait bouger la planche"
+      },
+      "sweet": {
+        "push": "Chaque battement pousse un peu la planche – en mesure, d’environ 1,4 mm d’un côté et de l’autre –, et le mouvement de la planche pousse chaque métronome vers la même phase.",
+        "in_step": "Depuis la position de départ de l’exposition, ils sont en mesure sur les canettes après {{seconds}} s (R au-dessus de 0,99). Sur la table, R atteint au plus {{most}} pendant les mêmes deux minutes.",
+        "never": "Sur les canettes, ils ne s’accordent pas en deux minutes : leurs tempos sont trop éloignés pour ce couplage. Sur la table, R atteint au plus {{most}}.",
+        "why": "Sur la table, c’est justement cela qui manque : la planche reste immobile, aucun ne sent les autres, et chacun garde son propre tempo. Leurs écarts dérivent lentement, au rythme de la différence de leurs tempos."
+      },
+      "chart": {
+        "order": "Accord R",
+        "time": "Temps"
+      },
+      "computed": {
+        "solve": "La planche dépend des accélérations de tous les pendules, et chaque pendule de celle de la planche. Comme tous partagent la même planche, cela se résout d’un coup : d’abord S par une somme, puis chaque accélération.",
+        "system": "Les 2N équations du premier ordre, écarts et vitesses, deviennent ainsi explicites. Le moteur les résout par la méthode de Runge-Kutta par pas de 4 ms, 144 par oscillation ; la page fait de même avec les mêmes pas, quelques-uns par image."
+      }
+    },
+    "checks": {
+      "cases": {
+        "metronomes": {
+          "lone": {
+            "title": "Un métronome seul oscille à 2θ₀",
+            "setting": "Un métronome, la planche sur la table, lâché à 10° ; après deux minutes, le plus grand écart des cinq dernières secondes.",
+            "reads": "L’entraînement entretient les petites oscillations et freine les grandes. Un métronome seul se stabilise à un écart d’environ 2θ₀, soit 44,69° avec le θ₀ = 0,39 rad de Pantaleone.",
+            "why": "Vérifie l’entraînement, le signe de son terme et son angle θ₀ : le moteur oscille à 44,84°. Les 2θ₀ valent au premier ordre en μ ; le sinus complet du pendule élargit l’oscillation de 0,3 %."
+          },
+          "drift": {
+            "title": "Sur la table, deux se décalent",
+            "setting": "Deux métronomes écartés d’un demi pour cent (Δ = 0,005), la planche sur la table, lâchés ensemble ; leurs périodes sur 200 s.",
+            "reads": "Sans couplage, le déphasage croît régulièrement, à la différence des fréquences Δ : le plus rapide gagne une oscillation entière en 2π/(ωΔ(1 − 3γ/2)).",
+            "why": "Vérifie que la planche sur la table ne couple rien et que Δ figure là où Pantaleone le met : 119,95 s à la main, 119,96 s dans le moteur.",
+            "step": "La première source donne la dérive à Δ, la deuxième qu’un écart de 2θ₀ ralentit chaque pulsation du facteur 1 − 3γ/2, et donc aussi leur différence ; la troisième θ₀. Le plus rapide gagne une oscillation entière en 2π divisé par la différence des pulsations."
+          },
+          "lag": {
+            "title": "Sur les canettes, le plus rapide prend de l’avance",
+            "setting": "Deux métronomes sur la planche de Pantaleone (58 g), écartés d’un demi pour cent, sur les canettes, lâchés ensemble ; après 200 s.",
+            "reads": "Les deux s’accrochent, le plus rapide en avance de ψ* = arcsin(μΔ/(β(3γ + β))), avec β = x₀ω²/g tiré du x₀ = 0,088 cm de Pantaleone.",
+            "why": "Vérifie le couplage par la planche, sa force et son signe : 3,11° selon la formule, 3,27° dans le moteur. La formule est du premier ordre et prend, dans la poussée de la planche, le sinus et le cosinus de l’écart de 45° comme pour un petit ; cela fait les 5,4 %."
+          },
+          "inphase": {
+            "title": "Lancés presque en opposition, deux oscillent bientôt pareil",
+            "setting": "Deux métronomes identiques sur les canettes, lâchés à 170° d’écart ; leur déphasage après 200 s.",
+            "reads": "Osciller en opposition est instable sur la planche libre : les deux passent en phase, une demi-oscillation plus loin, comme le montre la fig. 2 de Pantaleone.",
+            "why": "Vérifie que la planche libre rend stable l’oscillation en phase, et non l’opposition : après 200 s, les deux sont à 0,0006° l’un de l’autre."
+          },
+          "five": {
+            "title": "Cinq identiques n’en font plus qu’un",
+            "setting": "Cinq métronomes identiques sur la planche de Pantaleone, sur les canettes, dans la position de départ dispersée de l’exposition (R = 0,015) ; R après deux minutes.",
+            "reads": "Le paramètre d’ordre R est la moyenne des aiguilles de toutes les phases : 1 quand tous oscillent en mesure. Pantaleone a vu sept métronomes se mettre en phase à chaque fois.",
+            "why": "Vérifie la planche avec plus de deux métronomes et le paramètre d’ordre de la page : après deux minutes, il manque encore 5 · 10⁻⁶ à R pour atteindre 1."
+          }
+        }
+      },
+      "symbols": {
+        "metronomes_amplitude": "l’écart auquel un métronome seul se stabilise",
+        "metronomes_theta0": "l’angle où l’entraînement se met à freiner",
+        "metronomes_T_drift": "le temps en lequel le plus rapide gagne une oscillation",
+        "metronomes_omega": "la pulsation des métronomes",
+        "metronomes_delta": "la différence des deux pulsations, en unités de ω",
+        "metronomes_gamma": "à quel point la grande amplitude ralentit le pendule",
+        "metronomes_psi": "l’avance du plus rapide",
+        "metronomes_mu": "la force de l’entraînement",
+        "metronomes_beta": "le couplage par la planche",
+        "metronomes_x0": "de combien la planche bouge par unité de Σ sin θⱼ",
+        "metronomes_R": "le paramètre d’ordre : leur degré d’accord",
+        "metronomes_phi": "la phase du métronome j",
+        "metronomes_N": "le nombre de métronomes"
+      }
+    }
+  }
+}

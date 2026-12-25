@@ -11,6 +11,7 @@ import { BaseisolationComputed, BaseisolationModel, BaseisolationTrick } from ".
 import { HousesView, SpectrumView, TracesView } from "./baseisolation-views";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/baseisolation";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton } from "./play-controls";
@@ -53,6 +54,7 @@ export function BaseisolationPage() {
   return (
     <ExhibitFrame
       exhibit="baseisolation"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.baseisolation.at.houses")}</p>

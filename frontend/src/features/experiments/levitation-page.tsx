@@ -6,6 +6,7 @@ import { useChartHue } from "@/shared/state/palette-store";
 import { SeriesChart } from "@/shared/charts/series-chart";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
+import { CHECKS } from "./checks/levitation";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -45,6 +46,7 @@ export function LevitationPage() {
   return (
     <ExhibitFrame
       exhibit="levitation"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.levitation.at.top")}</p>

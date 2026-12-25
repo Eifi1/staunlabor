@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "sorting": {
+      "at": {
+        "deck": "Húsz lap 1-től 20-ig számozva, megkeverve fekszik egy sorban. Négy módszer rendezi egymás mellett ugyanazt a paklit, és mindegyik csak egyet tehet: összehasonlít két lapot, és megtudja, melyik a nagyobb. Ezeket az összehasonlításokat számoljuk.",
+        "methods": "A buborékrendezés mindig két szomszédot hasonlít össze, és megcseréli őket, ha rossz a sorrendjük. A beszúrásos rendezés minden lapot balra tol, amíg a helyére nem ér, mint a lapokat a kézben. Az összefésülő rendezés kettévágja a paklit, rendezi a két felét, és összefésüli őket. A gyorsrendezés az utolsó lapot választja vágólapnak, és elé teszi a kisebbeket.",
+        "guess": "Tippeljen indulás előtt: melyik módszer végez elsőként, és hány összehasonlítás kell a leglassabbnak?"
+      },
+      "view_race": "Négy mező ugyanazokkal a lapokkal oszlopként, módszerenként egy",
+      "view_trick": "Mennyit árul el átlagosan egy összehasonlítás, a lapok számának függvényében",
+      "methods": {
+        "bubble": "Buborékrendezés",
+        "insertion": "Beszúrásos rendezés",
+        "merge": "Összefésülő rendezés",
+        "quick": "Gyorsrendezés"
+      },
+      "play": {
+        "title": "Négy módszer, egy pakli",
+        "hint": "Minden lépés egy összehasonlítás, egyszerre mind a négy mezőben; színesen a két épp összehasonlított lap. A „+1” egyetlen lépést tesz.",
+        "caption": "Minden lap egy oszlop, olyan magas, mint a száma: fent a buborékrendezés és a beszúrásos rendezés, lent az összefésülő rendezés és a gyorsrendezés. A jobb oldali szám az összehasonlításokat számolja, a ✓ azt jelenti, kész; színesen a két utoljára összehasonlított lap, teljesen színesen egy rendezett mező.",
+        "order": "Pakli",
+        "orders": {
+          "shuffled": "kevert",
+          "sorted": "rendezett",
+          "reversed": "fordított"
+        },
+        "pace": "Tempó",
+        "paces": {
+          "40": "Lassú",
+          "15": "Közepes",
+          "5": "Gyors"
+        },
+        "cards": "Lapok a pakliban",
+        "cards_hint": "2-től 100-ig. Más szám ugyanolyan fajta új paklit ad.",
+        "again": "Újra",
+        "new": "Keverés",
+        "step": "+1",
+        "bits": "Bitek a sorrendben",
+        "orders_note": "{{orders}} lehetséges sorrend",
+        "bound": "Legalább ennyi kell a legrosszabb paklihoz",
+        "wrong": "Rossz sorrendű párok",
+        "mean": "{{method}} átlagosan",
+        "worst": "legfeljebb {{most}}",
+        "status": {
+          "ready": "{{n}} lap, {{wrong}} rossz sorrendű pár. Kész az indulásra.",
+          "none": "{{k}} összehasonlítás után még egyik módszer sem végzett.",
+          "some": "{{k}} összehasonlítás után kész: {{done}}.",
+          "over": "Mind kész. A leggyorsabb: {{first}}, {{fewest}} összehasonlítással; a leglassabb: {{last}}, {{most}} összehasonlítással."
+        }
+      },
+      "many": {
+        "title": "Sok lap",
+        "hint": "Az átlagok az összes sorrendre, egymilliárd lapig, és hogy mennyi ideig tartanak adott sebességgel.",
+        "cards": "Lapok",
+        "cards_hint": "2-től egymilliárdig; jelölés 20-nál és egymilliónál.",
+        "speed": "Összehasonlítás",
+        "per_second": "/s",
+        "speed_hint": "Kézzel nagyjából egy másodpercenként, egy számítógép mintegy százmillió (mindkettő feltételezés).",
+        "status": "{{n}} lap, másodpercenként {{v}} összehasonlítás: a buborékrendezésnek {{slow}} kell, az összefésülő rendezésnek {{fast}}.",
+        "note": "{{q}} összehasonlítás, egyenként {{b}} bit",
+        "bound": "Alsó korlát átlagosan",
+        "bound_note": "log₂ n! = {{q}} összehasonlítás"
+      },
+      "units": {
+        "us": "µs",
+        "ms": "ms",
+        "s": "s",
+        "min": "perc",
+        "h": "óra",
+        "d": "nap",
+        "y": "év"
+      },
+      "trick": {
+        "axis_cards": "lapok",
+        "axis_bits": "bit összehasonlításonként",
+        "caption": "Mennyit árul el átlagosan egy összehasonlítás: log₂ n! osztva az összehasonlítások átlagos számával, 2 laptól egymilliárdig; szaggatottan egy egész bit."
+      },
+      "sweet": {
+        "trick": "Minden összehasonlítás igen-nem kérdés, és legfeljebb egy bitet árul el. Húsz lap 20! = 2,43·10¹⁸ sorrendben feküdhet; megkülönböztetésükhöz log₂ 20! = 61,1 bit kell, tehát átlagosan legalább 61,1 összehasonlítás, a legrosszabb paklinál 62. Az gyors, aki olyat kérdez, aminek nyitott a válasza.",
+        "numbers": "Az összefésülő rendezés két rendezett fél első lapjait hasonlítja össze, és a válasz szinte mindig nyitott: 0,96 bit összehasonlításonként 20 lapnál, 0,99 egymilliónál. A buborékrendezés újra meg újra olyan szomszédokat hasonlít össze, amelyek már jó sorrendben vannak, és minden csere csak egyet javít ki az átlagosan 95 rossz pár közül: 0,34 bit 20 lapnál, 0,000037 egymilliónál. A beszúrásos rendezés 0,55-öt árul el, és szintén nullához tart; a gyorsrendezés nagyon sok lapnál 1/(2 ln 2) = 0,72-höz tart."
+      },
+      "model": {
+        "intro": "Csak két lap összehasonlítását számoljuk; a csere és a tologatás itt semmibe sem kerül. Minden módszer úgy van megírva, ahogy az angol Wikipédia pszeudokódban megadja.",
+        "bound": "n különböző lapból álló pakli n! sorrendben feküdhet, és minden összehasonlításnak csak két válasza van: C összehasonlítás után legfeljebb 2^C esetet lehet megkülönböztetni. Így a legrosszabb paklinak legalább ⌈log₂ n!⌉ összehasonlítás kell, a paklik átlagában legalább log₂ n! (angol Wikipédia, „Comparison sort”).",
+        "bound_numbers": "Húsz lap: 20! = 2,43·10¹⁸ sorrend, 61,1 bit, tehát a legrosszabb paklinál 62 összehasonlítás. Egy-egy pakli szerencsés lehet: az oldal első pakliját az összefésülő rendezés 61-gyel rendezi.",
+        "stirling": "Sok lapnál Stirling képlete számolja a biteket: nagyjából n·log₂ n, mínusz n·log₂ e.",
+        "stirling_numbers": "Egymillió lapnál legalább 18 488 885 összehasonlítás, ahogy az angol Wikipédia táblázatában. 1000 lapig az oldal összeadja a logaritmusokat, azon túl Stirling sorát veszi.",
+        "bubble": "Buborékrendezés: fordított paklin minden párt összehasonlít és megcserél, n(n − 1)/2-szer, és egyik utasítás sem fut többször (német Wikipédia, „Bubblesort”). Minden csere pontosan egy rossz sorrendű párt javít ki; átlagosan n(n − 1)/4 ilyen pár van.",
+        "bubble_mean": "Minden menet minden lap bal oldaláról elvesz egy nagyobbat. Annyi menet kell tehát, ahány nagyobb lap a legtöbb egy lap bal oldalán, és még egy csere nélkül; n(n − 1)/2-höz képest a buborékrendezés csak az utolsó D(D − 1)/2 összehasonlítást spórolja meg. A lapoktól balra lévő számlálók függetlenek és egyenletesek, ezekből következik D (levezetett).",
+        "bubble_numbers": "Húsz lap: legfeljebb 190, átlagosan 181,0 összehasonlítás és 95 csere. Az oldal első paklijának mind a 190 kell: a 2-es leghátul fekszik, 18 nagyobb lappal a bal oldalán, és menetenként csak egy hellyel jön előre.",
+        "insertion": "Beszúrásos rendezés: minden rossz sorrendű pár egy cserébe kerül, összesen I, és minden lap eggyel többet kérdez, kivéve ha egészen az elejéig vándorol, mert ő az eddigi legkisebb (L lap). Átlagosan n(n − 1)/4 + n − H_n összehasonlítás (levezetett; az átlagos cserék a német Wikipédiából).",
+        "insertion_numbers": "Húsz lap: átlagosan 111,4 összehasonlítás, legfeljebb 190. Az első pakli: 88 rossz pár, 19 beszúrandó lap, csak az 1-es vándorol az elejére, tehát 88 + 19 − 1 = 106.",
+        "merge": "Összefésülő rendezés: két rendezett felet úgy fésülünk össze, hogy összehasonlítjuk az első lapjaikat, és a kisebbet vesszük; ha az egyik fél elfogyott, a maradék kérdés nélkül következik. Legfeljebb n·l − 2^l + 1 összehasonlítás (német Wikipédia, „Mergesort”); átlagosan a és b lap összefésülése a + b, mínusz a végén megmaradó lapok (levezetett).",
+        "merge_numbers": "Húsz lap: legfeljebb 69, átlagosan 63,5. Tizenhat: átlagosan 45,689, ahogy a német Wikipédia táblázatában.",
+        "quick": "Gyorsrendezés: minden felosztás egy szakasz összes lapját összehasonlítja az utolsóval, n − 1 összehasonlítás, és a vágólap véletlen helyre kerül. Ebből adódik az angol Wikipédia rekurziója; megoldva 2(n + 1)·H_n − 4n, nagyon sok lapnál nagyjából 2n·ln n = 1,39·n·log₂ n.",
+        "quick_numbers": "Húsz lap: átlagosan 71,1. Már rendezett paklin a vágólap mindig a legnagyobb: 19 + 18 + … + 1 = 190 összehasonlítás. Rendezve a buborékrendezésnek és a beszúrásos rendezésnek 19-19 kell, az összefésülő rendezésnek 40."
+      },
+      "computed": {
+        "system": "A négy módszer lépésről lépésre fut az oldal pakliján: minden összehasonlítás, minden csere és minden áttett lap. A verseny egyszerre mutatja őket, mezőnként és lépésenként egy összehasonlítással; az összes sorrendre vett átlagok képletek és összegek.",
+        "time": "Mennyi ideig tart: az összehasonlítások átlagos száma osztva a másodpercenkénti összehasonlításokkal.",
+        "bits": "Mennyit árul el átlagosan egy összehasonlítás: a sorrend bitjei osztva az összehasonlítások átlagos számával.",
+        "solved": "Nincsenek időlépések és nincs differenciálegyenlet, csak lépések és összegek. Egymillió lap másodpercenként százmillió összehasonlítással: buborékrendezés 83,3 perc, beszúrásos rendezés 41,7, összefésülő rendezés 0,187 másodperc, gyorsrendezés 0,248. Kézzel, másodpercenként egy összehasonlítással: húsz lap buborékrendezéssel 3,0 perc, összefésülő rendezéssel 64 másodperc; egymillió buborékrendezéssel 15 844 év, összefésülő rendezéssel 216 nap.",
+        "deck": "A paklit Fisher és Yates szerint keverjük, a véletlen számok a Mulberry32-ből és egy kezdőértékből jönnek. Az oldal első paklija 1945-ből jön, abból az évből, amikor Neumann János feltalálta az összefésülő rendezést (angol Wikipédia, „Merge sort”); a „Keverés” a következő kezdőértéket veszi.",
+        "left_out": "Kimaradt: az összehasonlítás nélküli rendezés, például a lapok rekeszekbe rakása a számuk szerint, amit a korlát nem köt; amibe a csere, a memória és egy számítógép gyorsítótárai kerülnek; egyenlő lapok; más vágólapok és Hoare felosztása; a ma használt vegyes módszerek (Timsort, introsort)."
+      },
+      "symbols": {
+        "n": "a lapok száma",
+        "C": "az összehasonlítások száma",
+        "Cbar": "az összehasonlítások átlagos száma az összes sorrendre",
+        "Cmax": "összehasonlítások a legrosszabb paklinál",
+        "e": "Euler-féle szám",
+        "S": "a cserék átlagos száma",
+        "D": "a buborékrendezés által megspórolt menetek",
+        "d": "a megspórolt menetek indexe",
+        "P": "valószínűség az összes sorrendre",
+        "I": "rossz sorrendű párok",
+        "L": "az elejéig vándorló lapok",
+        "H": "harmonikus szám, 1 + 1/2 + … + 1/n",
+        "l": "a felezés szintjei, ⌈log₂ n⌉",
+        "M": "egy összefésülés átlagos összehasonlításai",
+        "ab": "a két fél lapjai",
+        "i": "a vágólaptól balra lévő lapok",
+        "t": "időtartam",
+        "v": "összehasonlítás másodpercenként",
+        "b": "bit összehasonlításonként"
+      }
+    },
+    "checks": {
+      "cases": {
+        "sorting": {
+          "reversed": {
+            "title": "Húsz fordítva: buborékrendezés 190",
+            "setting": "Húsz lap fordított sorrendben, buborékrendezéssel.",
+            "reads": "Német Wikipédia: a fordítva rendezett listán a buborékrendezés n·(n − 1)/2 cserét végez, és mivel csak olyan párokat cserél, amelyeket előbb összehasonlított, legalább ugyanennyi összehasonlítást; egyik utasítás sem futhat ½(n² − n)-nél többször.",
+            "why": "Az oldal megszámolt összehasonlításait veti össze a képlettel: 20·19/2 = 190; minden menet mindent megcserél, amit összehasonlít."
+          },
+          "sorted": {
+            "title": "Húsz rendezve: gyorsrendezés 190",
+            "setting": "Húsz már rendezett lap, gyorsrendezéssel.",
+            "reads": "Angol Wikipédia: Lomuto felosztása az utolsó elemet veszi vágóelemnek, és már rendezett listán a felosztás a lehető legrosszabb lesz, O(n²). n elem felosztása n − 1 összehasonlítás; a legkiegyensúlyozatlanabb esetben 0 és n − 1 elemű részek maradnak.",
+            "why": "Az oldal gyorsrendezését ellenőrzi a legrosszabb paklin: 19 + 18 + … + 1 = 190, annyi, mint a buborékrendezésé a fordított paklin.",
+            "step": "Egyik forrás sem adja meg a számot. Rendezett paklin minden szakasz utolsó lapja a legnagyobb: a felosztás az összes többit összehasonlítja vele, n − 1 összehasonlítás, és egy n − 1 lapos szakaszt hagy. Összesen (n − 1) + (n − 2) + … + 1 = n(n − 1)/2."
+          },
+          "merge_mean": {
+            "title": "Tizenhat lap: összefésülő rendezés átlagosan 45,689",
+            "setting": "Tizenhat lap, összefésülő rendezés átlagosan az összes sorrendre.",
+            "reads": "Német Wikipédia: két egyforma, l₀ hosszú rendezett sorozat összefésülése átlagosan 2·l₀²/(l₀ + 1) összehasonlítás; táblázata egy 16 elemes teljes összefésülő rendezésre átlagosan 45,689-et, legfeljebb 49-et ad.",
+            "why": "Az oldal átlagát, amelyet szintről szintre az összes összefésülésből összegez, a forrás képletével veti össze törtekben: 2·(2·(2·1 + 8/3) + 32/5) + 128/9 = 45,68889, a táblázat 45,689-e."
+          },
+          "quick_mean": {
+            "title": "Húsz lap: gyorsrendezés átlagosan 71,105066",
+            "setting": "Húsz lap, gyorsrendezés átlagosan az összes sorrendre.",
+            "reads": "Angol Wikipédia: a felosztás n − 1 összehasonlítás, a vágóelem véletlen helyre kerül, így C(n) = n − 1 + (2/n)·Σ C(i), i 0-tól n − 1-ig; megoldva C(n) ≈ 2n ln n ≈ 1,39·n·log₂ n.",
+            "why": "Az oldal zárt képletét, 2(n + 1)·H_n − 4n, veti össze a forrás rekurziójával, húsz lépés törtekben: 71,105066."
+          },
+          "twenty": {
+            "title": "Húsz lap: legalább 62",
+            "setting": "Az oldal húsz lapja.",
+            "reads": "Angol Wikipédia: egy módszer, amely mindig legfeljebb f(n) lépés után végez, legfeljebb 2^f(n) esetet tud megkülönböztetni, tehát 2^f(n) ≥ n!, azaz f(n) ≥ log₂(n!); táblázata 20 elemre ⌈log₂(n!)⌉ = 62-t ad.",
+            "why": "Az oldal alsó korlátját egész számokban ellenőrzi: 20! = 2 432 902 008 176 640 000 2⁶¹ és 2⁶² közé esik, tehát 62."
+          },
+          "million": {
+            "title": "Egymillió lap: legalább 18 488 885",
+            "setting": "Sok lap: egymillió.",
+            "reads": "Angol Wikipédia, ugyanaz a táblázat: n = 1 000 000-ra ⌈log₂(n!)⌉ = 18 488 885, jól közelíti n·log₂ n − n/ln 2.",
+            "why": "Stirling sorát, amelyet az oldal 1001 laptól használ, veti össze a táblázattal: ugyanaz az egész szám."
+          }
+        }
+      },
+      "symbols": {
+        "sorting_n": "a lapok száma",
+        "sorting_Cmax": "összehasonlítások a legrosszabb paklinál",
+        "sorting_C": "az összehasonlítások száma",
+        "sorting_V": "két sorozat összefésülésének átlagos összehasonlításai",
+        "sorting_l0": "a két sorozat mindegyikének hossza",
+        "sorting_S": "egy teljes összefésülő rendezés átlagos összehasonlításai",
+        "sorting_Cn": "a gyorsrendezés átlagos összehasonlításai n lapra",
+        "sorting_i": "a vágólaptól balra lévő lapok",
+        "sorting_f": "összehasonlítások, amelyek után egy módszer biztosan végez"
+      }
+    }
+  }
+}

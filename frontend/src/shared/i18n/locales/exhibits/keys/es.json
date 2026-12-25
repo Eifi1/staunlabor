@@ -1,0 +1,228 @@
+{
+  "experiments": {
+    "keys": {
+      "at": {
+        "room": "Anna y Ben están en una sala llena de gente y necesitan un número secreto que solo conozcan ellos dos. Nunca se han visto antes. Se gritan cuatro números, y todos en la sala oyen los cuatro. Después cada uno calcula por su cuenta, y ambos tienen el mismo número.",
+        "listener": "En medio hay una espía que lo apunta todo. Usted puede ocupar su lugar y buscar la clave. O poner allí a una falsificadora, que no solo escucha, sino que transmite números propios.",
+        "small": "Así se acuerdan las claves en internet, solo que con números mucho mayores. Los de aquí son lo bastante pequeños para seguir la cuenta: una demostración, no para secretos de verdad."
+      },
+      "view_room": {
+        "listens": "La sala: a la izquierda Anna, a la derecha Ben con sus números secretos, entre ambos los números gritados y la espía con sus notas",
+        "you": "La sala: a la izquierda Anna, a la derecha Ben, con sus números secretos tapados, y usted en medio con sus notas",
+        "forges": "La sala: a la izquierda Anna, a la derecha Ben, en medio la falsificadora, que entrega a ambos su propio número"
+      },
+      "view_clock": "El reloj con {{p}} números y en él los intentos de la espía como saltos",
+      "view_paint": "El intercambio con pinturas: dos caminos por los mismos tres colores hasta el mismo marrón",
+      "view_jumps": "Las potencias de la base una tras otra, como puntos que saltan",
+      "room": {
+        "public": "público",
+        "anna": "Anna",
+        "ben": "Ben",
+        "listener": "Notas de la espía",
+        "you": "Sus notas",
+        "forger": "La falsificadora, m = {{m}}",
+        "both_keys": "con Anna {{a}}, con Ben {{b}}"
+      },
+      "play": {
+        "title": "Cuatro números por la sala",
+        "hint": "Ponga en marcha el intercambio; después la espía prueba un exponente tras otro. O elija usted quién está en medio.",
+        "step": "Un intento más",
+        "redraw": "Nuevos secretos",
+        "middle": "En medio está",
+        "middles": {
+          "listens": "una espía",
+          "you": "yo",
+          "forges": "una falsificadora"
+        },
+        "captions": {
+          "listens": "Con línea discontinua, lo que solo ve su dueño. Por la sala pasan p, g, A y B; la clave K no pasa nunca.",
+          "you": "Usted oye p, g, A y B. Encuentre el exponente que da A y tendrá también la clave.",
+          "forges": "La falsificadora intercepta A y B y entrega a ambos su propio M. Cada uno calcula bien, pero con ella."
+        },
+        "clock_caption": "El reloj de los restos, con el 0 arriba: cada intento multiplica una vez más por g y salta adelante, empezando en el 1. A los puntos llenos llega g tarde o temprano, a los vacíos nunca. Con anillo, A y B, y K en cuanto se encuentra.",
+        "p": "Número primo p",
+        "p_hint": "Público. El reloj tiene esa cantidad de números; el control salta de primo en primo.",
+        "g": "Base g",
+        "g_hint": "Pública. Por ella se multiplica. Algunas bases llegan a todos los números, otras solo a unos pocos.",
+        "a": "Secreto a de Anna",
+        "a_hint": "El exponente de Anna. No sale de su cabeza; solo se grita A = gᵃ mod p.",
+        "b": "Secreto b de Ben",
+        "b_hint": "El exponente de Ben. Solo se grita B = gᵇ mod p.",
+        "m": "Secreto m de la falsificadora",
+        "m_hint": "Su propio exponente: entrega a ambos M = gᵐ mod p.",
+        "your_try": "Su exponente",
+        "tried": "Exponente de la espía",
+        "tried_hint": "El exponente que se está probando. Si da A, vale tanto como el verdadero.",
+        "moments": {
+          "open": "Anna y Ben acuerdan p y g en voz alta; ambos están en la pizarra para todos.",
+          "secrets": "Cada uno piensa un número secreto y no se lo dice a nadie.",
+          "calls_a": "Anna grita A por la sala.",
+          "calls_b": "Ben responde con B.",
+          "keys": "Ambos calculan con el número del otro y su propio secreto."
+        },
+        "status": {
+          "not": "Anna y Ben tienen ambos {{key}}. La espía prueba {{tried}}: {{power}} = {{value}}, se busca {{call}}.",
+          "found": "El exponente {{tried}} da {{power}} = {{call}}. Así también la espía tiene la clave: {{sum}} = {{key}}.",
+          "you_not": "Usted prueba {{tried}}: {{power}} = {{value}}, se busca {{call}}. Siga.",
+          "you_found": "Encontrado: {{power}} = {{call}}. La clave es {{sum}} = {{key}}.",
+          "forged": "Anna toma {{a}} por la clave común, Ben {{b}}. Ambos la comparten con la falsificadora, no entre sí, y no lo notan.",
+          "forged_same": "Anna y Ben toman ambos {{a}} por la clave común. Esta vez da la casualidad de que es el mismo número, pero la falsificadora también lo conoce, y ninguno lo nota."
+        },
+        "clock_caption_forges": "El reloj de los restos, con el 0 arriba: desde el 1, la falsificadora salta m veces, multiplicando cada vez por g, hasta su M. Con anillo, A, B y M."
+      },
+      "figures": {
+        "call_a": "Anna grita A",
+        "call_b": "Ben grita B",
+        "key": "Clave K",
+        "no_key": "ninguna común",
+        "order": "Números a los que llega g",
+        "order_full": "todos; aquí lo logran {{roots}} bases",
+        "order_weak": "de {{most}}: base débil",
+        "steps": "Multiplicaciones de Anna",
+        "steps_note": "para A",
+        "tries": "Intentos hasta acertar",
+        "tries_note": "con tabla: {{table}} entradas, saltos: {{leaps}}",
+        "same_key": "igual por casualidad; la falsificadora la conoce",
+        "order_some": "de {{most}}: no todos"
+      },
+      "duel": {
+        "title": "Lo mismo con números mayores",
+        "hint": "Alargue el número primo y compare lo que tiene que calcular Anna con lo que tiene que calcular la espía. Hasta 26 bits se calcula de verdad, más allá se estima.",
+        "again": "Nuevos secretos",
+        "bits": "Longitud de p",
+        "bits_hint": "En cifras binarias (bits). Hasta 26 bits la página toma el mayor primo seguro de esa longitud.",
+        "status_real": "p = {{p}}, g = {{g}}: Anna grita {{a}}, Ben {{b}}, la clave es {{key}}. La espía tiene que contar hasta {{secret}}.",
+        "status_years": "Por el camino corto, a mil millones de pasos por segundo, la espía necesitaría {{years}} años.",
+        "status_short": "Por el camino corto, a mil millones de pasos por segundo, la espía termina en menos de un año.",
+        "steps": "Multiplicaciones de Anna",
+        "tries": "Intentos de la espía",
+        "leaps": "Pasos con tabla",
+        "leaps_note": "{{table}} entradas, saltos: {{leaps}}",
+        "most_steps": "Multiplicaciones de Anna, como mucho",
+        "most_tries": "Intentos, como mucho",
+        "most_leaps": "Pasos con tabla, unos"
+      },
+      "chart": {
+        "tries": "Espía, probando cada exponente",
+        "leaps": "Espía, con tabla",
+        "steps": "Anna, como mucho",
+        "axis_work": "Pasos de cálculo",
+        "axis_bits": "Longitud de p (bits)",
+        "year": "un año a mil millones por segundo",
+        "caption": "Pasos de cálculo en potencias de diez según la longitud del primo: la línea de Anna se queda en el suelo, las de la espía suben sin fin. En vertical, la longitud elegida."
+      },
+      "paint": {
+        "common": "para todos: amarillo",
+        "anna": "color de Anna",
+        "ben": "color de Ben",
+        "first": "mezcla de Anna",
+        "second": "mezcla de Ben",
+        "open": "cambio a la vista",
+        "key": "la clave",
+        "again": "se añade el propio",
+        "caption": "Arriba, amarillo para todos y dos colores secretos; en medio, las mezclas, que se cambian a la vista; abajo, cada uno añade otra vez su propio color. Los dos botes contienen los mismos tres colores."
+      },
+      "jumps": {
+        "axis": "exponente k",
+        "caption": "El resto de {{g}}ᵏ al dividir entre {{p}}, para cada exponente k (base y primo como arriba). La altura de un punto no delata su exponente."
+      },
+      "model": {
+        "intro": "Se calcula con restos, como en un reloj: después de p − 1 viene otra vez 0. Son públicos un número primo p y una base g. Anna piensa un exponente secreto a, Ben un exponente b, y ambos gritan lo que da la base con él:",
+        "call": "Con p = 23, g = 5 y a = 6, 5⁶ = 15 625 = 679 · 23 + 8: Anna grita 8. Ben, con b = 15, grita 19.",
+        "key": "Cada uno eleva el número oído a su propio secreto. Como el orden de los exponentes no importa, ambos tienen lo mismo: 19⁶ y 8¹⁵ dejan los dos el resto 2 al dividir entre 23.",
+        "listener": "Quien encuentre un exponente que dé A tiene la clave, aunque no sea el de Anna. Con p = 23 son 22 intentos como mucho. No se conoce un camino rápido de vuelta; nadie ha demostrado que no lo haya.",
+        "order": "Las potencias de una base siempre vuelven al 1, y el número de pasos divide a p − 1. Módulo 23, el 5 llega a los 22 números, el 2 solo a 11 y el 22 solo a 2. Con p = 31 y g = 5 solo aparecen 5, 25 y 1: hay solo tres claves posibles. La página llama débil a una base que llega como mucho a una cuarta parte de los números. Si p es muy grande, basta con la mitad, como con la base 2 del RFC 3526. Las bases que llegan a todo se llaman raíces primitivas; 23 tiene 10.",
+        "middle": "El intercambio no dice con quién se habla. Quien pueda sustituir los números por el camino entrega a ambos su propio M y tiene después una clave con cada uno. Ayuda, por ejemplo, que los números vayan firmados o que ambos comparen la clave por otra vía.",
+        "real": "Se usan primos a partir de 2048 bits, es decir, 617 cifras decimales (RFC 3526 y RFC 7919). Anna necesita allí 4096 multiplicaciones como mucho. Para primos tan grandes tampoco la tabla es el mejor ataque, sino la criba del cuerpo de números: con ella se encontró en 2019 un exponente para un primo de 795 bits (240 cifras), con unos 3200 años-núcleo de cálculo (Boudot y otros). Hasta diciembre de 2026 no hemos encontrado un cálculo mayor de este tipo.",
+        "quantum": "Un ordenador cuántico bastante grande hallaría el exponente enseguida con el método de Shor de 1994. Por eso se añaden hoy métodos que se basan en otros problemas.",
+        "history": "Whitfield Diffie y Martin Hellman publicaron el método en 1976, con una idea de Ralph Merkle. En 1997 se supo que James Ellis, Clifford Cocks y Malcolm Williamson, del servicio de inteligencia británico GCHQ, habían dado antes con métodos de este tipo."
+      },
+      "computed": {
+        "system": "Aquí no se integra nada; todo son números enteros. La página no calcula una potencia con a − 1 multiplicaciones, sino siguiendo las cifras binarias del exponente: elevar al cuadrado por cada cifra más, multiplicar una vez por g por cada 1 y quedarse solo con el resto tras cada paso.",
+        "power": "El ejemplo de Diffie y Hellman: para g¹⁸ se eleva al cuadrado cuatro veces y se multiplica una, cinco pasos en vez de 17. El exponente 18 es 10010 en binario, con dos unos.",
+        "leaps": "El camino corto de la espía (Shanks): hace una tabla de las primeras s potencias y salta hacia atrás desde A de s en s exponentes hasta caer en la tabla. Para 11ˣ mod 29 = 3 bastan 6 entradas y 2 saltos: x = 17.",
+        "duel": "Con 26 bits son 8192 entradas y como mucho otros tantos saltos, en vez de hasta 67 millones de intentos. Allí la página toma el mayor primo seguro de la longitud elegida (también (p − 1)/2 es primo) y su menor raíz primitiva; indica los intentos sin hacerlos, pues entonces son iguales al secreto de Anna. Más de 26 bits no caben en los enteros del navegador al multiplicar. Los secretos salen de un generador aleatorio sencillo, que no serviría para claves de verdad.",
+        "left_out": "Se dejan fuera: la criba del cuerpo de números, el ataque por los divisores de p − 1 (Pohlig y Hellman), las curvas elípticas, las firmas y lo que después se cifra con la clave. Para primos muy grandes, la curva «con tabla» pone por eso demasiado alto el trabajo de la espía."
+      },
+      "sweet": {
+        "paint": "Con pinturas se ve enseguida. Ambos empiezan con el mismo amarillo, añaden un color secreto y se cambian las mezclas. Cuando cada uno añade otra vez su color, los dos botes contienen los mismos tres. Mezclar es rápido y el orden da igual; la espía no puede desmezclar.",
+        "jumps": "Con números, de mezclar se encarga el resto. Sin él sería fácil: 5⁷ es mayor que 5⁶, así que se podría acorralar el exponente. Pero módulo 23, a 5⁶, 5⁷ y 5⁸ les corresponden los restos 8, 17 y 16. A un intento no se le nota si se quedó cerca.",
+        "numbers": "Por eso la ida es corta y la vuelta larga. Cada cifra binaria más de p le cuesta a Anna dos multiplicaciones más como mucho; a la espía le duplica los intentos. Con 200 bits son como mucho 400 para Anna y, para la espía, unos 10³⁰ incluso con tabla: así lo calcularon Diffie y Hellman en 1976."
+      },
+      "symbols": {
+        "p": "el número primo, que oyen todos",
+        "g": "la base, que oyen todos",
+        "ab": "los exponentes secretos de Anna y Ben, enteros de 1 a p − 1",
+        "AB": "los números que gritan Anna y Ben",
+        "mod": "el resto de la división",
+        "K": "la clave común",
+        "x": "un exponente que encuentra la espía",
+        "ord": "orden de la base: tras esos pasos sus potencias vuelven al 1",
+        "m": "el exponente secreto de la falsificadora",
+        "M": "el número que ella entrega a ambos",
+        "KAKB": "las claves que Anna y Ben comparten con ella",
+        "S": "cuadrados y multiplicaciones para la potencia de exponente a",
+        "z": "número de unos de a escrito en binario",
+        "s": "longitud de la tabla",
+        "i": "número de saltos",
+        "j": "lugar en la tabla, desde 0"
+      }
+    },
+    "checks": {
+      "cases": {
+        "keys": {
+          "textbook": {
+            "title": "El ejemplo de manual: clave 18",
+            "setting": "p = 23, g = 5, a = 4, b = 3.",
+            "reads": "Anna grita 5⁴ mod 23 = 4, Ben 5³ mod 23 = 10. Ambos llegan a 18 (Wikipedia).",
+            "why": "Comprueba todo el intercambio, número por número. Que el secreto de Anna y el número que grita sean aquí ambos 4 es casualidad."
+          },
+          "eighteen": {
+            "title": "Elevar a 18 en cinco pasos",
+            "setting": "p = 23, g = 5, a = 18.",
+            "reads": "Diffie y Hellman calculan la potencia 18 con cuatro cuadrados y una multiplicación.",
+            "why": "Comprueba cómo cuenta la página el trabajo de Anna, con el ejemplo del artículo de 1976."
+          },
+          "comes_round": {
+            "title": "El 4 módulo 7: de vuelta tras tres pasos",
+            "setting": "p = 7, g = 4.",
+            "reads": "4, 16 y 64 dejan los restos 4, 2 y 1 al dividir entre 7. Después vuelve a empezar: el orden es 3 (Wikipedia).",
+            "why": "Comprueba a cuántos números llega una base. Con esta base hay solo tres claves posibles."
+          },
+          "ten_roots": {
+            "title": "Diez buenas bases módulo 23",
+            "setting": "p = 23, g = 7.",
+            "reads": "La tabla de Wikipedia da para 23 las raíces primitivas 5, 7, 10, 11, 14, 15, 17, 19, 20 y 21; son φ(22) = 10.",
+            "why": "Comprueba el orden de todas las bases a la vez: la página cuenta las que llegan a los 22 números."
+          },
+          "leaps": {
+            "title": "El camino corto: 11 elevado a 17 módulo 29",
+            "setting": "p = 29, g = 11, a = 17.",
+            "reads": "Se busca x con 11ˣ mod 29 = 3. Con una tabla de 6 potencias bastan 2 saltos, lugar 5: x = 17 (Wikipedia en alemán).",
+            "why": "Comprueba el camino de la espía con tabla: la tabla, los saltos y lo encontrado."
+          },
+          "two_hundred": {
+            "title": "200 bits: 10³⁰ pasos",
+            "setting": "Longitud de p: 200 bits.",
+            "reads": "Diffie y Hellman estiman el trabajo de la espía en √p, es decir, 2¹⁰⁰ o unos 10³⁰, frente a 400 multiplicaciones como mucho para Anna.",
+            "why": "Comprueba la estimación tras la curva. Se comparan las potencias de diez, 30,10 frente a 30; el artículo redondea."
+          }
+        }
+      },
+      "symbols": {
+        "keys_K": "la clave común",
+        "keys_AB": "los números que gritan Anna y Ben",
+        "keys_ab": "sus exponentes secretos",
+        "keys_p": "el número primo",
+        "keys_g": "la base",
+        "keys_ord": "orden de la base g módulo p: tras esos pasos sale 1",
+        "keys_phi": "función de Euler: cuántos números de 1 a n no comparten divisor con n",
+        "keys_x": "el exponente buscado",
+        "keys_s": "longitud de la tabla",
+        "keys_i": "número de saltos",
+        "keys_j": "lugar en la tabla, desde 0",
+        "keys_n": "longitud de p en cifras binarias"
+      }
+    }
+  }
+}

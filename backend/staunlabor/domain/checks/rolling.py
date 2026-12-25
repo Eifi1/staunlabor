@@ -7,7 +7,7 @@ did not capsize. France and others' paper was read as presented to SNAME in 2001
 Technology 40, 1) was not.
 
 There is no time loop in the cases: the page draws the browser port (``simulate/rolling.ts``), held to this engine by
-``engine-cases.json``. The expected values are the sources' numbers, or worked by hand from their formulas, never the
+``simulate/cases``. The expected values are the sources' numbers, or worked by hand from their formulas, never the
 engine's functions.
 """
 

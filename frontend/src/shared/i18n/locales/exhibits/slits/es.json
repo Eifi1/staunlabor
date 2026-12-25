@@ -1,0 +1,137 @@
+{
+  "experiments": {
+    "slits": {
+      "at": {
+        "laser": "Un láser ilumina una placa con dos rendijas estrechas, de solo fracciones de milímetro de anchura y de separación.",
+        "stripes": "En la pared de detrás aparece una fila de franjas claras y oscuras, no dos rayas brillantes.",
+        "cover": "Si se tapa una rendija, las franjas desaparecen: queda una mancha clara y ancha, incluso donde hace un momento estaba oscuro."
+      },
+      "setup_view": "El láser, la placa con las dos rendijas y la pared",
+      "wall_view": "La pared detrás de las rendijas con su patrón",
+      "play": {
+        "title": "Luz a través de dos rendijas",
+        "hint": "Elija láser o luz blanca, cambie el color del láser y tape una rendija.",
+        "light": "Luz",
+        "lights": {
+          "laser": "Láser",
+          "white": "Luz blanca"
+        },
+        "wavelength": "Longitud de onda del láser",
+        "wavelength_hint": "Del violeta (400 nm) al rojo (700 nm).",
+        "cover": "Tapar una rendija",
+        "cover_hint": "Solo una rendija deja pasar la luz.",
+        "caption": "Arriba, el montaje; debajo, la pared tal como usted la ve: toda la banda central de una rendija y algo más allá. Los colores en la pantalla son solo aproximados.",
+        "plate": "Rendijas",
+        "wall": "Pared",
+        "status_both": "Dos rendijas: franjas separadas {{spacing}} mm.",
+        "status_one": "Una rendija: una mancha clara y ancha, sin franjas, y en el centro solo una cuarta parte de clara.",
+        "near": "La pared está más cerca de lo que permite la fórmula: con rendijas tan anchas solo acierta al uno por ciento desde {{near}} m."
+      },
+      "figures": {
+        "spacing": "Separación de las franjas",
+        "first_dark": "Primera franja oscura a",
+        "stripes": "Franjas claras en la banda central",
+        "one_slit_there": "Una sola rendija en la primera franja oscura"
+      },
+      "change": {
+        "title": "Cambiar las rendijas",
+        "hint": "Acerque las rendijas, ensánchelas o aleje la pared.",
+        "spacing": "Separación de las rendijas",
+        "spacing_hint": "Del centro de una al centro de la otra.",
+        "width": "Anchura de una rendija",
+        "width_hint": "Cuanto más estrecha, más ancha la banda central.",
+        "distance": "Distancia a la pared",
+        "distance_hint": "A qué distancia detrás de las rendijas está la pared."
+      },
+      "chart": {
+        "hint": "La claridad en la pared a {{nm}} nm, con dos rendijas y con una; 1 es el centro con dos rendijas.",
+        "both": "Dos rendijas",
+        "one": "Una rendija",
+        "light": "Claridad",
+        "along": "Lugar en la pared"
+      },
+      "model": {
+        "intro": "La luz es una onda. De cada rendija sale una onda hacia cada punto de la pared; allí las dos se suman.",
+        "path": "La diferencia de camino de las dos ondas. Si es un número entero de longitudes de onda, llegan en fase: claro. Si es media longitud de onda más, se anulan: oscuro.",
+        "intensity": "La claridad en la pared (Fraunhofer): cada rendija sola da la ancha banda central (sin β/β)², las dos juntas las franjas dentro de ella (cos² α).",
+        "stripes": "La separación de las franjas en la pared: cuanto mayor la longitud de onda y más lejos la pared, mayor; cuanto más separadas las rendijas, menor."
+      },
+      "symbols": {
+        "ds": "Diferencia de camino",
+        "d": "Separación de las rendijas",
+        "theta": "Ángulo respecto a la dirección recta",
+        "i": "Claridad",
+        "i0": "Claridad en el centro, con dos rendijas",
+        "a": "Anchura de una rendija",
+        "lambda": "Longitud de onda",
+        "dy": "Separación de las franjas en la pared",
+        "l": "Distancia a la pared"
+      },
+      "sweet": {
+        "dark": "El truco: en la primera franja oscura, una sola rendija da el 97 % de la claridad de su centro. Si se abre la segunda rendija llega más luz, y justo ahí se hace oscuro. Las dos ondas llegan desfasadas media longitud de onda y se anulan. Luz más luz da oscuridad.",
+        "colours": "Con luz blanca cada color tiene sus propias franjas, las rojas más separadas que las azules. Solo el centro es claro para todos: sigue blanco, y a los lados las franjas se colorean. Donde el rojo se anula, el azul aún brilla.",
+        "one_label": "Una rendija abierta",
+        "two_label": "Dos rendijas abiertas, dibujadas con la misma claridad"
+      },
+      "computed": {
+        "system": "La página calcula la claridad en cada punto de la pared con la fórmula para una pared lejana (Fraunhofer). El láser es rojo, 650 nm; las rendijas están separadas 0,25 mm y miden 0,05 mm de ancho cada una; la pared está a 2 m detrás. Entonces las franjas quedan a 5,2 mm unas de otras, la primera oscura a 2,6 mm del centro, y 9 franjas claras caben en la banda central de una rendija, que llega a 26 mm a cada lado del centro.",
+        "colours": "El color del láser es el de su longitud de onda, tan saturado como la pantalla pueda mostrarlo y tan claro como sea la luz allí. Luz blanca: para 81 longitudes de onda, cada una con su propio patrón, ponderadas con la sensibilidad del ojo al color (CIE 1931) y convertidas a los colores de la pantalla (sRGB).",
+        "check": "Las pruebas de la página dividen cada rendija en 400 franjas estrechas, suman las ondas de todas ellas en cada punto de la pared (Huygens) y comparan el resultado con la fórmula. Comprueban que las franjas oscuras son exactamente oscuras donde una sola rendija da luz, y que la luz blanca es azul donde el rojo se anula. Se calcula en su navegador, con las mismas fórmulas que el motor de cálculo de la página.",
+        "left_out": "Se omite: que la pared no está infinitamente lejos (la fórmula acierta al uno por ciento en cuanto está a más de treinta y cinco veces a²/λ, a la anchura de una rendija: aquí 13 cm; si está más cerca, la página lo dice); la anchura y la apertura del haz láser, que hacen que las franjas se desvanezcan hacia arriba y hacia abajo; los bordes y el grosor de las rendijas; la polarización de la luz."
+      }
+    },
+    "checks": {
+      "cases": {
+        "slits": {
+          "spacing": {
+            "title": "La separación de las franjas",
+            "setting": "La exposición: láser rojo, 650 nm, rendijas separadas 0,25 mm y de 0,05 mm de ancho, la pared 2 m detrás; de la primera franja oscura a la segunda.",
+            "reads": "Está oscuro donde los caminos desde las dos rendijas difieren en media longitud de onda, una y media, dos y media… Para ángulos pequeños, las franjas quedan separadas λ·D/d.",
+            "why": "Comprueba la separación de las rendijas en el patrón: 5,2 mm, medidos sobre el patrón que dibuja la página. La fórmula supone ángulos pequeños; por eso el patrón queda 1,1 · 10⁻⁵ más ancho.",
+            "step": "La fuente da las franjas oscuras en d·sin θ = (m + ½)λ y, para ángulos pequeños, las claras en y = mλD/d. Las oscuras quedan a mitad de camino entre las claras, así que están igual de separadas."
+          },
+          "one_slit_dark": {
+            "title": "Una rendija sola: la primera oscuridad",
+            "setting": "Como arriba, con una rendija tapada; la primera oscuridad junto al centro.",
+            "reads": "Una rendija sola está oscura donde los caminos desde sus dos bordes difieren en una longitud de onda entera: cada tira de la rendija tiene entonces otra que la anula.",
+            "why": "Comprueba la anchura de la rendija en el patrón: 26,002 mm junto al centro, tal como lo dibuja la página."
+          },
+          "quarter": {
+            "title": "Una rendija da un cuarto, no la mitad",
+            "setting": "Como arriba, con una rendija tapada; la claridad en el centro.",
+            "reads": "En el centro, las dos ondas llegan en fase: sus amplitudes se suman al doble, y la claridad es su cuadrado, cuatro veces la de una rendija.",
+            "why": "Comprueba que la página suma las ondas y solo después eleva al cuadrado, en lugar de sumar las claridades: una rendija da 0,25 del centro con dos.",
+            "step": "La primera fuente da que las amplitudes de ondas iguales en fase se suman; la segunda, que la claridad es su cuadrado: E² frente a (2E)²."
+          },
+          "first_bright": {
+            "title": "La primera franja clara es más débil",
+            "setting": "Como arriba, con las dos rendijas abiertas; la claridad de la primera franja clara junto al centro.",
+            "reads": "Cada rendija sola se vuelve más oscura hacia los lados. La primera franja clara del par está en d·sin θ = λ, y allí cada rendija da solo (sin β/β)² de su centro.",
+            "why": "Comprueba cómo la anchura de las rendijas atenúa las franjas: 0,8751 del centro con rendijas cuya separación es cinco veces su anchura."
+          },
+          "missing": {
+            "title": "Falta la quinta franja",
+            "setting": "Como arriba, con las dos rendijas abiertas; la claridad donde estaría la quinta franja clara.",
+            "reads": "La separación de las rendijas es cinco veces su anchura. Donde las dos se refuerzan por quinta vez, cada una sola está oscura, y no queda nada que reforzar.",
+            "why": "Comprueba que las franjas y la atenuación se calculan con el mismo ángulo: allí 10⁻³³, es decir, oscuro.",
+            "step": "La primera fuente da las franjas claras en d·sin θ = mλ; la segunda, la oscuridad de una rendija en a·sin θ = λ. Con d = 5a, la quinta franja clara y la primera oscuridad coinciden; la tercera lo llama un orden ausente."
+          }
+        }
+      },
+      "symbols": {
+        "D_wall": "distancia de la pared a las rendijas",
+        "d_slits": "separación entre los centros de las rendijas",
+        "a_slit": "anchura de una rendija",
+        "theta_beam": "ángulo respecto a la dirección del haz",
+        "m_order": "orden: el número de la franja",
+        "dy_stripes": "separación de las franjas en la pared",
+        "y_wall": "posición en la pared, desde el centro",
+        "I_one": "claridad en el centro con una rendija",
+        "I_two": "claridad en el centro con las dos",
+        "E_amp": "amplitud de la onda de una rendija",
+        "I_rel": "claridad, respecto al centro",
+        "beta_slit": "media diferencia de camino a lo largo de una rendija, como ángulo"
+      }
+    }
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "experiments": {
+    "escapement": {
+      "at": {
+        "movement": "Egy állóóra szerkezete, elölről nyitva: a másodpercinga, valamivel rövidebb egy méternél; fölötte a horgony két paletta-karjával a 30 fogú gátkerék fölött, amelynek tengelyén a másodpercmutató ül. Mellette egy 12 fontos súly lóg a zsinórján.",
+        "push": "Kézzel meglökve az inga leng. Minden lengésnél a horgony fél foggal továbbengedi a kereket, és a fog közben kis lökést ad az ingának. Súly nélkül a lengés elhal; vele az óra nyolc napig jár.",
+        "question": "A lökés a súlytól jön, mégsem szabad elállítania az ütemet. Hol kell jönnie a lengésben?"
+      },
+      "view_scene": "A szerkezet elölről: inga, horgony, gátkerék a másodpercmutatóval, és a súly",
+      "view_chart": "Az inga kitérése az idő függvényében",
+      "view_phase": "A lengés mint pont egy körön, és három lökés",
+      "view_places": "Mit változtat a gátszerkezet a járáson, aszerint hogy hol jön a lökés",
+      "scene": {
+        "unhooked": "leakasztva",
+        "beats": "ütések: {{n}}"
+      },
+      "chart": {
+        "axis_h": "óra",
+        "axis_min": "perc",
+        "axis_swing": "kitérés (°)"
+      },
+      "trick": {
+        "before": "előtte: korábban",
+        "middle": "középen: csak tágabb",
+        "after": "utána: később",
+        "round": "az óramutató járásával egyezően fut",
+        "anchor": "horgony",
+        "axis_place": "a lökés helye (°, − a közép előtt)",
+        "axis_rate": "s naponta",
+        "caption": "Balra a lengés mint körön futó pont: vízszintesen a szög, függőlegesen a sebesség. A lökés csak a sebességet emeli. Középen egyenesen kifelé mutat: a kör nő, a pont ott marad, ahol volt. A közép előtt előrébb ér, utána hátrébb. Jobbra, mit tesz ki a gátszerkezet egy nap alatt a lökés helye szerint, a fenti súllyal és Q-val: a pontok lépésenként számolva, szaggatottan Hoyng átlagolása, pontozva a horgony."
+      },
+      "play": {
+        "title": "Meglökni és hagyni járni",
+        "hint": "Az inga kézzel indul 5°-ról. A «Graham» ütésenként egyszer löki meg a beállított helyen, a «horgony» az egész lengésen át tolja. Akassza le a súlyt, és nézze, ahogy a lengés elhal. A tempóval egy vagy tíz perc telik el egy másodperc alatt.",
+        "caption": "Balra a szerkezet: az inga a kerék mögött lóg a horgony forgáspontjáról, valódi szögben rajzolva, szaggatottan az utolsó kitérés; a kerék ütésenként fél fogat lép, és tengelyén a mutató a másodpercmutató. Jobbra a kitérés az időben, szaggatottan Hoyng átlagolása az utolsó változtatástól, vízszintesen a beállt kitérés.",
+        "kind": "Gátszerkezet",
+        "kind_deadbeat": "Graham",
+        "kind_anchor": "Horgony",
+        "hook": "Súly",
+        "hooked": "felakasztva",
+        "unhooked": "leakasztva",
+        "speeds": {
+          "1": "Valós idő",
+          "60": "1 perc másodpercenként",
+          "600": "10 perc másodpercenként"
+        },
+        "weight": "Súly a zsinóron",
+        "weight_hint": "Nyolc nap alatt 1,52 m-t süllyed. Munkájának negyede jut el az ingához, a többi a kerekekben és a gátszerkezetben vész el. A jel: 12 font, 5,44 kg.",
+        "place": "A lökés helye",
+        "place_hint": "Ahol Graham gátszerkezete meglöki az ingát, a haladási irányában mérve: negatív a közép előtt, pozitív utána. A horgony az egész lengésen át tol; rá a csúszka nem vonatkozik.",
+        "q": "Az inga jósági tényezője, Q",
+        "q_hint": "Milyen keveset veszít az inga a levegőben és a felfüggesztésben: Q/π lengés, amíg a kitérés 1/e-re csökken. Egy jó házi órának nagyjából 10 000 van. A jelek: Hoyng példája, 2000, és a vákuumban lengő Shortt-óra, 110 000.",
+        "status": {
+          "free": "Súly nélkül: a lengés elhal, 1/e-re {{h}} óra alatt.",
+          "stops": "Túl gyenge: a lökés csak ennyi kitérést tartana: {{deg}}°, és már nem éri el a lökés helyét. Az óra megáll.",
+          "stops_anchor": "Túl gyenge: a horgony csak ennyi kitérést tartana: {{deg}}°, kevesebbet az 1,72°-nál, ahol a palettái váltanak. Az óra megáll.",
+          "settling": "Beáll: most {{now}}°, beállva {{steady}}°.",
+          "steady_gains": "Beállt kitérés: {{deg}}°. Az óra naponta ennyit siet: {{s}} s.",
+          "steady_loses": "Beállt kitérés: {{deg}}°. Az óra naponta ennyit késik: {{s}} s."
+        },
+        "amplitude_tile": "Beállt kitérés",
+        "gain_tile": "Járás naponta",
+        "gain_note": "egy kis, szabad ingához képest; + siet, − késik",
+        "circular_tile": "ebből körhiba",
+        "escapement_tile": "ebből gátszerkezet",
+        "escapement_note": "Hoyng átlagolása: {{s}} s",
+        "heavier_tile": "10 %-kal több súly",
+        "power_tile": "A súly teljesítménye",
+        "beat_tile": "Lökés ütésenként",
+        "decay_tile": "Súly nélkül 1/e-ig",
+        "decay_note": "{{n}} lengés",
+        "settle_tile": "Beáll ennyi idő után"
+      },
+      "model": {
+        "intro": "Ennek az oldalnak az ingája másodpercinga: egy kis lengés oda-vissza 2 s, minden ütés egy másodperc. A lencse egy 15 fontos pont egy tömeg nélküli rúd végén. A számítás azt a mozgásegyenletet követi, amelyből Hoyng (2014) az óraingákról szóló vizsgálatában kiindul.",
+        "motion": "A szöggyorsulás: a nehézségi erő a közép felé, a súrlódás a mozgás ellen, és a gátszerkezet τ forgatónyomatéka.",
+        "motion_numbers": "2 s-hoz L = 0,994 m. A lencse 6,80 kg; tehetetlenségi nyomatéka I = M·L² = 6,72 kg·m².",
+        "q_intro": "A súrlódást egyetlen szám foglalja össze, a Q jósági tényező. A Wikipedia szerint ez 2π-szer a tárolt energia osztva egy lengés veszteségével, és úgy mérik, hogy megszámolják a lengéseket, amíg a kitérés 1/e-re csökken, majd megszorozzák π-vel.",
+        "q": "A jósági tényező: 2π-szer az energia osztva a lengésenkénti veszteséggel, vagy π-szer a lengések száma 1/e-ig.",
+        "q_numbers": "Egy jó házi óra Q-ja nagyjából 10 000: súly nélkül kitérése 3183 lengés, 1 óra 46 perc alatt csökken 1/e-re. Q = 1000-nél az oldal számítása megszámolja a lengéseket, és π · 318,2 = 999,6-ot kap.",
+        "power_intro": "A munka a súlytól jön. Az Antiquarian Horological Society szerint egy nyolcnapos állóóra jellemzően 12 fonttal jár, amely nyolc nap alatt nagyjából 5 lábat süllyed: körülbelül 1/8500 W.",
+        "power": "A süllyedő súly teljesítménye, és az ütésenként az ingához jutó munka: az η része annak, amennyit a súly az N_b ütés egyikében süllyed.",
+        "power_numbers": "Ez 117,7 µW. A kerekek minden ütésnél ugyanannyit engednek süllyedni a súlyon, 2,2 µm-t, és az 118 µJ-t ad le. Ennek negyede jut el az ingához, 29,4 µJ; a többit a kerekek súrlódása és a gátszerkezet ejtései viszik el (feltevés; Headrick szerint a szokásos gátszerkezetek magukban a felénél kevesebbet adnak át). A Wikipedia 3°-ához Q 10 000 és 15 fontos lencse mellett 24 % kellene.",
+        "balance_intro": "Az óra akkor tartja az ütemet, ha minden ütés pótolja, amit az inga közben veszít. Kis kitérésnél ez Hoyng beállt kitérése, λ = (e/2πε)^½, itt az oldal mennyiségeivel.",
+        "balance": "Lengésenként két lökés pótolja a 2πE/Q veszteséget; egy kis lengés energiájával ebből adódik a beállt kitérés.",
+        "balance_numbers": "12 fonttal és Q = 10 000-rel ez 3,05°, és az inga 93,6 mJ-t hordoz: minden lökés ennek 3,1 tízezredét pótolja. Kézzel 5°-ra meglökve 3,9 óra után egy századon belül beáll. Több súly nagyobb kitérést ad, gyökösen: kétszer nehezebb, 1,41-szer tágabb.",
+        "circular_intro": "Az ütem azonban nem egészen ugyanaz: a nagyobb kitérés egy kicsit tovább tart, ez a körhiba. A Wikipedia megadja a sorát.",
+        "circular": "A lengésidő λ kitérésnél, a kis lengés T₀ lengésidejének többszöröseként.",
+        "circular_numbers": "Egy állóóra Wikipedia szerinti 3°-ánál így naponta 14,80 s-ot késik, „nagyjából 15-öt”. Az oldal ingája 3,05°-nál 15,26 s-ot késik, és 10 %-kal több súly további 1,53 s-ba kerül. Ezért lengenek kicsit az ingaórák: 0,4 radiánnál, 23°-nál egy teljes százalék volna, naponta 14 perc.",
+        "airy_intro": "Hogy maga a lökés mit változtat az ütemen, Airy mutatta meg 1826-ban: a legmélyebb pontban adott lökés érintetlenül hagyja a lengésidőt; előtte rövidíti, utána hosszabbítja. Hoyng az a helyen adott lökésre írja fel.",
+        "airy": "Mennyivel hosszabb a lengés a lökések miatt: a súrlódás fele, ε, szorozva annak a ψ₁ fázisnak a tangensével, amelyben a lökés jön.",
+        "airy_numbers": "Középen ψ₁ = 0, és a lökés semmit sem változtat: az óra pontosan a körhibáját veszíti, és a lépésenkénti számítás a gátszerkezetre napi egy ezred másodpercnél kevesebbet talál. Egy fokkal a közép előtt naponta 1,50 s-ot siet, minden ütés 17 µs-mal korábban jön; egy fokkal utána 1,50 s-ot késik. Q = 2000-nél a súrlódás ötször nagyobb, a kitérés csak 1,36°: ott egy fok a közép előtt napi 23,4 s-ot hoz.",
+        "anchor_intro": "A horgony az egész lengésen át tolja az ingát. Hoyng állandó nagyságú forgatónyomatékként kezeli, amely előjelet vált ott, ahol az inga kifelé haladva átlépi a ϕ₀ = 0,03 radiánt: ezután az inga visszatolja a kereket, amíg vissza nem fordul, majd a fog átnyomja a közepen. Airy szerint az első rész semmit sem tart mozgásban, csak rövidíti a lengést.",
+        "anchor": "Ennyivel rövidíti a horgony a lengést: a súrlódás fele szorozva egy gyökkel, amely a kitéréssel nő. Forgatónyomatéka ütésenként ugyanannyi munkát ad, mint Graham lökése.",
+        "anchor_numbers": "Az oldal súlyával és Q-jával a horgony naponta 6,32 s sietést okoz, az óra összesen 8,94 s-ot késik. 2 kg-mal 1,85°-ot leng, és 10 %-kal több súly a horgony járását csak napi 0,01 s-mal változtatja, Grahamét 0,56 s-mal: a horgony majdnem kiegyenlíti a körhibát, ahogy a Wikipedia Rawlings nyomán írja. Q = 2000-nél már nem éri el az 1,72°-ot, és megáll."
+      },
+      "computed": {
+        "system": "Az egész modell elsőrendű rendszer: a szög és a szögsebesség. Közben a gátszerkezet avatkozik be: Graham lökése ugrasztja a sebességet, a horgony forgatónyomatéka előjelet vált.",
+        "equations": "A mozgásegyenlet két elsőrendű egyenletként; ahol az inga átlépi a lökés helyét, a szögsebesség úgy ugrik, hogy az energia E_b-vel nő.",
+        "events": "A klasszikus Runge–Kutta-módszerrel megoldva 5 ms-onként, lengésenként 400 lépéssel. Ahol az inga egy lépésen belül átlépi a lökés vagy az előjelváltás helyét, a számítás 40-szeri felezéssel megkeresi a pillanatot, és pontosan ott cselekszik; ugyanígy találja meg a fordulópontokat. Egy ütés így az egyik lökés utáni sebességtől a következő utániig vezet: B(ω).",
+        "secant": "Az óra akkor állt be, ha egy ütés visszaadja azt a sebességet, amellyel kezdődött. Ezt a fixpontot a szelőmódszer keresi meg, Hoyng átlagolt kitéréséből indulva.",
+        "solved": "Az ütés hosszából adódik a járás, 86 400·(T₀/T − 1) s naponta; a körhiba az ennél a kitérésnél érvényes pontos lengésidőből (a számtani-mértani közép révén), a gátszerkezeté a maradék. A beállás görbéje Hoyng átlagolt görbéje: λ² e^(−ω₀t/Q) szerint közelít a beállt értékhez. A böngésző ugyanazokat a sorokat számolja, mint a szerver.",
+        "left_out": "Kimaradt: a lencse mérete és a rúd tömege; a sebesség négyzetével növő légellenállás és a felfüggesztő rugó; a paletták valódi alakja (egy valódi horgony domború felületeivel szinte rögzíti a kitérést, ha a súly változik; itt a súly gyökével nő); a nyugvófelületek súrlódása és a fogak ejtése; a kerék tehetetlensége; a hőmérséklet és a légnyomás."
+      },
+      "sweet": {
+        "trick": "A lökés csak az inga sebességét változtatja, a helyét nem. A legmélyebb pontban a sebesség amúgy is a legnagyobb: ott a lökés csak tágabbá teszi a lengést, és az inga a tágabb ívet gyorsabban, ugyanannyi idő alatt futja be. A közép előtt korábban viszi oda, utána az inga később tér vissza. Ezért lök Graham gátszerkezete középen: hogy mennyire húz a súly, az ekkor csak a kitérést változtatja. Az inga pedig kicsit leng, hogy egy másik kitérés alig változtasson az ütemen.",
+        "numbers": "Az oldal súlyával és Q-jával: középen semmi, egy fokkal korábban napi 1,50 s sietés, egy fokkal később 1,50 s késés, a horgony 6,32 s sietés. Ami marad, az a körhiba: 10 %-kal több súly tágítja a lengést, és napi 1,53 s-ba kerül."
+      },
+      "symbols": {
+        "theta": "az inga szöge",
+        "omega0": "a kis lengések körfrekvenciája",
+        "Q": "az inga jósági tényezője",
+        "tau": "a gátszerkezet forgatónyomatéka",
+        "I": "tehetetlenségi nyomaték, M·L²",
+        "g": "nehézségi gyorsulás",
+        "L": "az inga hossza",
+        "E": "az inga energiája",
+        "dE": "veszteség egy lengés alatt",
+        "N": "lengések, amíg a kitérés 1/e-re csökken",
+        "P": "a súly teljesítménye",
+        "m": "a súly tömege",
+        "h": "süllyedése nyolc nap alatt",
+        "t": "járásidő, nyolc nap",
+        "Eb": "munka ütésenként az ingánál",
+        "eta": "az ingához jutó rész",
+        "Nb": "ütések nyolc nap alatt",
+        "lambda": "kitérés",
+        "M": "a lencse tömege",
+        "T": "lengésidő",
+        "T0": "egy kis lengés ideje",
+        "dT": "a lengésidő változása a gátszerkezet miatt",
+        "eps": "a súrlódás fele, 1/(2Q)",
+        "psi1": "a fázis, amelyben a lökés jön",
+        "a": "a lökés helye, a haladási irányban",
+        "phi0": "a szög, ahol a horgony forgatónyomatéka előjelet vált",
+        "omega": "szögsebesség",
+        "omegak": "sebesség a lökés után, k-adik becslés",
+        "B": "egy ütés: az egyik lökés utáni sebességtől a következő utániig",
+        "F": "amennyit egy ütés a sebességen változtat"
+      }
+    },
+    "checks": {
+      "cases": {
+        "escapement": {
+          "power": {
+            "title": "A súly teljesítménye: 117,7 µW",
+            "setting": "Az oldal órája: 12 font, amely nyolc nap alatt 5 lábat süllyed.",
+            "reads": "Antiquarian Horological Society: egy 17. századi nyolcnapos állóóra jellemzően 12 fontos (5,44 kg) súllyal jár, amely a nyolc nap alatt körülbelül 5 lábat süllyed; egy ilyen óra körülbelül 1/8500 wattot használ.",
+            "why": "A súlynak az oldal által tulajdonított teljesítményét a forrás számával ellenőrzi: 5,443 kg · 9,807 m/s² · 1,524 m / 691 200 s = 117,7 µW, szemben az 1/8500 W = 117,6 µW-tal. A forrás „körülbelül”-t mond."
+          },
+          "decay": {
+            "title": "Súly nélkül, Q = 1000: π · 318,2 lengés = 999,6",
+            "setting": "Egy Q = 1000-es inga, a súly leakasztva, kézzel 5°-ra meglökve.",
+            "reads": "Wikipedia: egy inga Q-ját úgy mérik, hogy megszámolják a lengéseket, amíg a kitérés 1/e = 36,8 %-ra csökken, és megszorozzák π-vel. Hoyng: ϕ̈ + 2εϕ̇ + sin ϕ = m(ϕ), az időt úgy skálázva, hogy egy kis lengés 2π legyen.",
+            "why": "Az oldal súrlódását ellenőrzi: megszámolja a lépésenként számolt inga fordulópontjait, amíg a kitérés 5°/e alá esik, 318,2 lengés, π-vel szorozva 999,6. Az 5°-os kitérés nem egészen kicsi, innen a 4·10⁻⁴."
+          },
+          "circular": {
+            "title": "Körhiba 3°-nál: naponta −14,80 s",
+            "setting": "Egy óra, amelynek ingája beállva 3°-ot leng: 5,28 kg, Q = 10 000.",
+            "reads": "Wikipedia: T = 2π√(L/g)·(1 + θ₀²/16 + 11θ₀⁴/3072 + …). Egy tipikus állóóránál, amelynek ingája 6°-ot, azaz 3° kitéréssel leng, az eltérés a kis lengések idejétől naponta körülbelül 15 másodperc.",
+            "why": "Az oldal pontos lengésidőből számolt körhibáját a forrás sorával ellenőrzi: 3° = 0,05236 rad, T/T₀ = 1 + 1,7135·10⁻⁴ + …; az óra naponta 86 400·(1 − T₀/T) = 14,80 s-ot késik."
+          },
+          "airy": {
+            "title": "Lökés középen: csak a körhiba, naponta −15,26 s",
+            "setting": "Az oldal órája: 12 font, Graham, a lökés középen, Q = 10 000.",
+            "reads": "Airy: ha az impulzust akkor adják, amikor az inga a legmélyebb pontjában van, c = 0, és a rezgésidő nem változik; a legmélyebb pont előtt ható erő rövidíti az időt, utána hosszabbítja. Wikipedia: a legmélyebb pontra szimmetrikus impulzus a hajtóerőtől függetlenné teszi a lengésidőt. Hoyng: beállt állapotban λ = (e/2πε)^½.",
+            "why": "Azt ellenőrzi, hogy a gátszerkezet középen semmit sem ad hozzá: az oldal lépésenként számolt járása a puszta körhibával szemben Hoyng 3,045°-os kitérésénél, a Wikipedia sora szerint napi 15,26 s. Az átlagolt kitérés 7·10⁻⁵-nel kisebb a lépésenként számoltnál, innen az 1,6·10⁻⁴."
+          },
+          "before": {
+            "title": "Egy fokkal a közép előtt, Q = 2000: naponta +20,3 s",
+            "setting": "12 font, Graham, a lökés 1°-kal a közép előtt, Q = 2000.",
+            "reads": "Hoyng, C függelék: olyan gátszerkezet, amely periódusonként egyetlen impulzust ad egy rögzített ϕ₁ szögnél; beállva λ = (e/2πε)^½ és a járás ψ̇ − 1 = −e/(32πε) − ε·tan ψ₁. Az utolsó tag a gátszerkezeti hiba: a nullátmenet előtti impulzusnál gyorsítja, az utánanál lassítja az órát. Airy és a Wikipedia: a legmélyebb pont előtti lökés rövidíti a lengésidőt.",
+            "why": "Az oldal lépésenként számolt járását Hoyng átlagolásával ellenőrzi: λ = 1,362°, sin ψ₁ = −1°/1,362°, ε = 1/4000; −3,05 s + 23,4 s = napi +20,3 s. Az egy lengésre vett átlagolás kihagyja az ε² rendű tagokat, itt 1,3·10⁻⁴."
+          },
+          "anchor": {
+            "title": "A horgony Hoyng munkapontján: naponta +9,79 s",
+            "setting": "A horgony 14,72 kg-mal és Q = 2000-rel, így ε = 2,5·10⁻⁴ és μ = 2·10⁻⁵, mint Hoyngnál.",
+            "reads": "Hoyng: egy állandó μ forgatónyomaték, amely fél periódus után −μ-re vált egy rögzített ϕ₀ ingaszögnél; beállva λ = ϕ₀·(2μ/(πεϕ₀))^½ és ψ̇ − 1 = −μϕ₀/(8πε) + ε·(2μ/(πεϕ₀) − 1)^½, erre a modell-gátszerkezetre és a hasonlókra, például a visszalökő gátszerkezetre. ε = 2,5·10⁻⁴, ϕ₀ = 0,03 és μ = 2·10⁻⁵ mellett az inga körülbelül 1,1·10⁻⁴-et, nagyjából napi 10 s-ot siet. Airy: a visszalökő gátszerkezetben az erőnek az a része, amely fékezi az emelkedést és gyorsítja az ereszkedést, mindig csökkenti az időt.",
+            "why": "Az oldal horgonyát Hoyng képletével ellenőrzi, a saját példáján: −8,25 s + 18,04 s = napi +9,79 s, 1,13·10⁻⁴. A súlyt úgy választottuk, hogy a horgony forgatónyomatéka Hoyng μ = 2·10⁻⁵-je legyen M·g·L egységben."
+          }
+        }
+      },
+      "symbols": {
+        "escapement_P": "a súly teljesítménye",
+        "escapement_m": "a súly tömege",
+        "escapement_h": "süllyedése a járásidő alatt",
+        "escapement_t": "járásidő, nyolc nap",
+        "escapement_Q": "az inga jósági tényezője",
+        "escapement_N": "lengések, amíg a kitérés 1/e-re csökken",
+        "escapement_D": "az óra napi járása (+ siet, − késik)",
+        "escapement_T": "lengésidő, kis kitérésnél T₀",
+        "escapement_lambda": "kitérés",
+        "escapement_e": "a lökések munkája periódusonként, M·g·L egységben",
+        "escapement_eps": "súrlódási együttható, 1/(2Q)",
+        "escapement_rate": "az inga járása, kis szabad lengésnél 1",
+        "escapement_psi1": "a lökés fázisa",
+        "escapement_phi1": "a lökés szöge",
+        "escapement_mu": "a horgony forgatónyomatéka, M·g·L egységben",
+        "escapement_phi0": "a szög, ahol a forgatónyomaték előjelet vált"
+      }
+    }
+  }
+}

@@ -11,6 +11,7 @@ import { useBowSound } from "./bowedstring-sound";
 import { LimitsChart, SpeedChart, StringView } from "./bowedstring-views";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/bowedstring";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RunPauseButton, SoundSwitch } from "./play-controls";
@@ -67,6 +68,7 @@ export function BowedstringPage() {
   return (
     <ExhibitFrame
       exhibit="bowedstring"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.bowedstring.at.lens")}</p>

@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "leonardo": {
+      "side_view": "El puente de lado: un palo tendido en cada orilla, los palos largos en dos colores, los travesaños como círculos, un punto para la fuerza en cada contacto y la persona que se puede arrastrar por el puente",
+      "top_view": "El puente desde arriba: los travesaños de través, los palos largos por parejas por fuera y por dentro, alternando por encima y por debajo de los travesaños",
+      "at": {
+        "bridge": "Un arco hecho solo de palos de madera iguales cruza una zanja. Nada está clavado, atado ni encolado: cada pareja de palos largos se apoya con sus extremos en dos travesaños y sostiene un tercero en su centro.",
+        "build": "Se construye pieza a pieza desde una orilla: una pareja de palos largos, un travesaño sobre su centro, otro bajo sus extremos y debajo la pareja siguiente. Con cada pareja el arco sube un poco más. Una vez terminado, se puede cruzar.",
+        "drawn": "Leonardo da Vinci dibujó un puente así en el Codex Atlanticus, la colección de sus bocetos que hoy se guarda en Milán."
+      },
+      "play": {
+        "title": "El puente",
+        "hint": "Arrastre a la persona por el puente, añada o quite palos, hágalos más largos o más gruesos. Los puntos muestran con qué fuerza se aprietan los palos y si basta el rozamiento.",
+        "caption": "De lado, la persona no está a escala. Cada punto es un contacto: cuanto mayor, más fuerte se aprietan ahí los palos; verde aguanta incluso sobre madera seca lisa, amarillo solo sobre madera seca rugosa, rojo resbala. Las flechas en las orillas muestran con qué fuerza aprieta el puente hacia abajo ahí.",
+        "top_caption": "Desde arriba, de través no a escala: cada travesaño descansa sobre el centro de una pareja y bajo los extremos de las dos parejas vecinas.",
+        "sticks": "Número de palos",
+        "sticks_hint": "De tres en tres: una pareja de palos largos y un travesaño. La página no admite más de los necesarios para llegar al semicírculo.",
+        "length": "Longitud de un palo",
+        "length_hint": "Todos los palos miden lo mismo; los travesaños son tan largos como ancho es el puente.",
+        "thickness": "Grosor de un palo",
+        "thickness_hint": "Cuanto más gruesos los palos respecto a su longitud, más se quiebra el puente en cada travesaño.",
+        "walker": "Masa de la persona",
+        "walker_hint": "Está de pie sobre los travesaños; su peso se reparte entre los dos entre los que se encuentra.",
+        "walker_place": "Dónde está la persona",
+        "walker_value": "a {{m}} m del centro",
+        "weight": "Los palos",
+        "weights": {
+          "with": "con su peso",
+          "without": "sin peso"
+        },
+        "smooth": "El puente aguanta, incluso sobre madera seca lisa: ningún contacto necesita un coeficiente de rozamiento mayor que {{grip}}.",
+        "rough": "El puente aguanta sobre madera seca rugosa: un contacto necesita un coeficiente de rozamiento de {{grip}}, más que el {{low}} de la madera lisa.",
+        "slips": "El puente resbala: en los puntos rojos necesitaría un coeficiente de rozamiento de {{grip}}, y la madera seca da como mucho {{high}}.",
+        "apart": "El puente se desarma: en un contacto un palo tendría que tirar de otro.",
+        "limit": "Con estos palos el puente aguanta sobre madera seca rugosa hasta {{sticks}} palos, con la persona en el centro: {{span}} m de luz. Hasta el semicírculo cabrían {{most}} palos y {{widest}} m, pero para eso no basta el rozamiento de la madera.",
+        "limit_all": "Con estos palos el puente aguanta hasta el semicírculo: {{sticks}} palos, {{span}} m de luz. Más palos no lo alargarían, sino que lo curvarían bajo sus propios pies.",
+        "limit_none": "Con estos palos resbala ya el puente más pequeño, de seis palos: la madera seca da como mucho un coeficiente de rozamiento de {{high}}."
+      },
+      "figures": {
+        "span": "Luz",
+        "height": "Altura",
+        "kink": "Quiebro en cada travesaño",
+        "wood": "Madera en total",
+        "grip": "Rozamiento necesario",
+        "grip_note": "más de lo que da la madera seca",
+        "push": "Presión sobre una orilla",
+        "strongest": "Contacto más cargado"
+      },
+      "chart": {
+        "hint": "La luz y el rozamiento necesario frente al número de palos, para estos palos y la persona en el centro; las líneas horizontales son lo máximo que dan la madera seca y la mojada, el punto es el puente ahora.",
+        "span": "Luz",
+        "grip": "Rozamiento necesario",
+        "sticks": "Número de palos",
+        "dry": "madera seca",
+        "wet": "madera mojada",
+        "now": "ahora"
+      },
+      "model": {
+        "intro": "Visto de lado, cada travesaño es un círculo y cada pareja de palos largos una franja, todos del mismo grosor. Una pareja queda bajo su propio travesaño y sobre los dos de sus extremos, así que sus extremos quedan dos grosores más altos que su centro. Por eso la fila de parejas se quiebra el mismo ángulo en cada travesaño, y los travesaños quedan sobre un círculo.",
+        "shape": "El quiebro en cada travesaño: cuanto más gruesos los palos respecto a la distancia entre los dos puntos en que se apoya una pareja, mayor. Cada palo sobresale un grosor más allá del travesaño en que se apoya. Sin grosor, el puente quedaría plano.",
+        "circle": "El círculo en que están los travesaños y la luz entre los palos de las dos orillas: n travesaños y los dos de las orillas abarcan el ángulo (n + 1)·θ.",
+        "numbers": "Con palos de {{length}} m de largo y {{thickness}} cm de grosor, una pareja se apoya en dos puntos separados {{reach}} m, y el puente se quiebra {{kink}}° en cada travesaño. {{sticks}} palos salvan {{span}} m, sobre un círculo de {{radius}} m de radio.",
+        "lever": "Una pareja es una viga sobre tres contactos: el travesaño de su centro la empuja hacia abajo, los dos bajo sus extremos la sostienen. Mientras el puente está plano, cada extremo lleva la mitad.",
+        "chain": "Así cada pareja pasa la carga a sus vecinas, y las fuerzas crecen hacia el centro. Con la carga F sobre el travesaño central, este aprieta con C cada palo de debajo; con un número par, F se reparte entre los dos centrales y cada uno aprieta con B. Aummonier y coautores lo dedujeron en 2025 para el puente plano.",
+        "friction": "Donde el arco se inclina, los palos ya no se aprietan perpendicularmente, y el rozamiento tiene que llevar el resto. Un palo no resbala mientras la fuerza a lo largo de él sea como mucho μ veces la presión sobre él: para madera seca sobre madera de {{low}} a {{high}}, para mojada {{wet}}.",
+        "left_out": "Se omite: el ancho del puente (se calcula de lado, cada pareja como un palo), su vuelco y torsión laterales, la flexión de los palos y el aplastamiento de la madera, que cedan los palos de las orillas y lo que pasa cuando un palo resbala: la página solo dice dónde no basta el rozamiento. Los travesaños no ruedan; uno redondo podría, y los puentes construidos los llevan planos o con muescas."
+      },
+      "symbols": {
+        "theta": "el quiebro en cada travesaño",
+        "d": "el grosor de un palo",
+        "ell": "la distancia entre los dos puntos en que se apoya una pareja",
+        "L": "la longitud de un palo",
+        "R": "el radio del círculo de los travesaños",
+        "S": "la luz entre los palos de las orillas",
+        "n": "el número de travesaños",
+        "N_end": "la presión en un extremo de una pareja",
+        "N_middle": "la presión del travesaño sobre su centro",
+        "C": "la presión del travesaño central (C), o de uno de los dos centrales (B), sobre un palo de debajo",
+        "F": "la carga sobre el puente",
+        "Ft": "la fuerza a lo largo del palo que lleva el rozamiento",
+        "N": "la presión perpendicular al palo",
+        "mu": "el coeficiente de rozamiento estático",
+        "x": "lo buscado: presión y rozamiento en cada contacto, y dónde actúa la presión bajo cada travesaño",
+        "A": "las condiciones de equilibrio: a lo largo, de través y en el giro, para cada pareja y cada travesaño",
+        "b": "los pesos de los palos y de la persona",
+        "W": "toma de x las fuerzas de rozamiento",
+        "lambda": "los multiplicadores de Lagrange, uno por ecuación"
+      },
+      "sweet": {
+        "thick": "Que el puente sea un arco se debe solo al grosor de los palos: aquí se quiebra {{kink}}° en cada travesaño, con palos la mitad de gruesos solo {{half}}°.",
+        "more": "Cada pareja más quiebra el puente un poco más. Se alarga, pero cada vez menos, y pasado un semicírculo se curvaría bajo sus propios pies. Antes ya se vuelve demasiado empinado: los palos de las orillas se inclinan tanto que el rozamiento de la madera ya no los sostiene.",
+        "banks": "Lo que las orillas llevan hacia abajo lo fija la estática sola, se reparta como se reparta el rozamiento: aquí {{left}} N a la izquierda y {{right}} N a la derecha, juntos el peso de los palos y de la persona. Cuánto empuja el puente las orillas de lado no lo fija: depende de cómo se reparte el rozamiento entre los contactos, y con ello también si hacia dentro o hacia fuera. Por eso la página muestra solo el empuje hacia abajo."
+      },
+      "computed": {
+        "system": "Cada palo es rígido. En cada contacto hay dos fuerzas desconocidas, la presión perpendicular al palo largo y el rozamiento a lo largo, y bajo cada travesaño, que descansa plano sobre su pareja, el punto donde actúa su presión: 7n incógnitas para n travesaños. Cada pareja y cada travesaño deben estar en equilibrio, a lo largo, de través y en el giro: 6n ecuaciones. Quedan más incógnitas que ecuaciones; la estática sola no fija las fuerzas.",
+        "solve": "De todas las soluciones, la página toma la que necesita menos rozamiento: la menor suma de los cuadrados de las fuerzas de rozamiento. Es un único sistema de ecuaciones lineales, resuelto por eliminación de Gauss.",
+        "choice": "Es una elección, la natural: así se reparten las fuerzas si los contactos son rígidos de través y ceden un poco a lo largo (principio del trabajo mínimo de Menabrea). Un puente plano no necesita así ningún rozamiento, y da exactamente la cadena de palancas de Aummonier y coautores.",
+        "check": "El mismo cálculo está escrito en Python (en el motor) y en el navegador; ambos deben dar los mismos números."
+      }
+    },
+    "checks": {
+      "cases": {
+        "leonardo": {
+          "odd": {
+            "title": "La carga sobre el travesaño central",
+            "setting": "Un puente casi plano de tres travesaños y palos de 4 m de largo y 5 mm de grosor, sin peso; 100 kg sobre el travesaño central.",
+            "reads": "En el puente plano con un número impar N de travesaños, el travesaño central aprieta con C_N = F·(N + 1)/4 cada palo de la pareja de debajo: con tres travesaños, con toda la carga.",
+            "why": "Comprueba la cadena de palancas a través de todo el puente: la fuerza bajo el travesaño central es tan grande como la carga, 981 N. Este puente se quiebra 0,57° en cada travesaño, lo que cambia la fuerza menos de una diezmilésima."
+          },
+          "even": {
+            "title": "Dos travesaños centrales",
+            "setting": "El mismo puente con cuatro travesaños; la carga está entre los dos centrales.",
+            "reads": "Con un número par, la carga F se reparte entre los dos travesaños centrales, y cada uno aprieta con B_N = F·N/4 la pareja de debajo: con cuatro travesaños, con toda la carga.",
+            "why": "Comprueba la cadena también para un número par: de nuevo 981 N, con una precisión de una diezmilésima."
+          },
+          "lever": {
+            "title": "Lo que lleva la orilla lejana",
+            "setting": "El puente de la página, sin peso; la persona, 70 kg, a medio camino entre el centro y la orilla derecha.",
+            "reads": "Todo el puente es una palanca alrededor del punto en que se apoya a la izquierda: la orilla derecha lleva la fracción a/b del peso de la persona, su distancia al apoyo izquierdo entre la distancia de los dos apoyos.",
+            "why": "Comprueba que las fuerzas de todos los contactos juntas mantienen en equilibrio todo el puente: 513 N en la orilla derecha."
+          },
+          "kit_span": {
+            "title": "La luz de un kit",
+            "setting": "Un kit escolar: diez listones largos de 24 cm, cinco travesaños; los listones de 10 mm, los travesaños de 5 mm de grosor. Calculado con palos redondos de 7,5 mm cuyos centros quedan igual de cerca al tocarse.",
+            "reads": "Cinco travesaños y los dos de las orillas abarcan seis quiebros θ sobre el círculo de radio R.",
+            "why": "Comprueba la forma frente a un puente construido: las instrucciones dicen unos 60 cm, el modelo 61 cm.",
+            "step": "Las instrucciones dan los listones y la luz, no la forma. El único paso: listones planos como palos redondos con la misma distancia entre centros, el travesaño bajo un extremo un grosor antes de ese extremo. De ahí el 5 % de margen, además del «unos» de las instrucciones."
+          },
+          "kit_height": {
+            "title": "La altura del kit",
+            "setting": "El mismo kit, calculado igual.",
+            "reads": "El puente se alza tanto como el arco de los travesaños sobre las orillas, más unos dos grosores por los palos que descansan sobre el travesaño central.",
+            "why": "Comprueba la altura frente al mismo puente: las instrucciones dicen unos 15 cm, el modelo 14,5 cm.",
+            "step": "Como en la luz: listones planos como palos redondos con la misma distancia entre centros. De ahí el 5 % de margen, además del «unos» de las instrucciones."
+          }
+        }
+      },
+      "symbols": {
+        "leonardo_C": "la presión del travesaño central sobre un palo de la pareja de debajo",
+        "leonardo_B": "la presión de uno de los dos travesaños centrales sobre un palo de la pareja de debajo",
+        "leonardo_F": "la carga sobre el puente",
+        "leonardo_N": "el número de travesaños",
+        "leonardo_FB": "lo que lleva la orilla derecha del peso de la persona",
+        "leonardo_FA": "el peso de la persona",
+        "leonardo_a": "la distancia de la persona al apoyo izquierdo",
+        "leonardo_b": "la distancia entre los dos apoyos",
+        "leonardo_S": "la luz entre los palos de las orillas",
+        "leonardo_R": "el radio del círculo de los travesaños",
+        "leonardo_theta": "el quiebro en cada travesaño",
+        "leonardo_ell": "la distancia entre los dos puntos en que se apoya una pareja",
+        "leonardo_d": "el grosor de un palo",
+        "leonardo_h": "la altura del puente sobre las orillas"
+      }
+    }
+  }
+}

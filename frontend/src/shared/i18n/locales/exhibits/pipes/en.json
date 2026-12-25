@@ -1,0 +1,189 @@
+{
+  "experiments": {
+    "pipes": {
+      "notes": "C,C♯,D,D♯,E,F,F♯,G,G♯,A,A♯,B",
+      "at": {
+        "pipes": "A bellows sends wind into five pipes: four short ones of tin, each with a tone of its own, and one of wood that can be made longer and shorter. The longer the wooden pipe, the lower it sounds.",
+        "blow": "Press the bellows gently at first, then harder: all at once the pipe sounds much higher. In the twin below you can also put a cap on top of the pipe. Does it then sound higher or lower?"
+      },
+      "view_pipe": "The pipe from the side, {{state}}; above it the standing wave of its air, below it a ruler",
+      "state_open": "open at the top",
+      "state_stopped": "capped at the top",
+      "view_ladder": "The pipe's tone over the wind pressure, both axes logarithmic: a staircase that jumps up with more wind",
+      "view_trick": "Wavelengths of the disturbance on the cut-up over the wind pressure, for the first four resonances, with the band from a quarter to three quarters",
+      "play": {
+        "title": "Blow the pipe",
+        "hint": "Pick a pipe, make the wooden pipe longer, cap it, and press the bellows harder. When does the tone jump?",
+        "caption": "The pipe from the side, stretched to the drawing's width and drawn thicker than it is; on the left the foot the wind comes through, and the mouth. Above it the standing wave, slowed down as a strobe lamp would show it: one swing in {{seconds}} seconds. Dashed, its part beyond the ends: the end corrections, M at the mouth and Δ at the top.",
+        "pipe": "Pipe",
+        "wood": "Wood",
+        "tin": "Tin {{note}}",
+        "length": "Length",
+        "length_hint": "From the mouth to the top end. The wooden pipe starts at 50 cm; the four tin pipes are 12.8 to 26.8 cm long.",
+        "cap": "Cap on top",
+        "cap_hint": "Capped, the pipe is closed at the top: a stopped pipe.",
+        "pressure": "Wind pressure",
+        "pressure_hint": "How hard the bellows presses, above the room's pressure; logarithmic. The tick marks where the pipe's lowest tone jumps up.",
+        "show": "Above the pipe",
+        "show_pressure": "Pressure",
+        "show_motion": "Air motion",
+        "sound_hint": "Plays the tone the pipe is sounding as a pure sine.",
+        "volume": "Volume",
+        "tone": "Tone",
+        "partial": "Harmonic",
+        "jet": "Air jet",
+        "water": "Wind pressure in water column",
+        "status": {
+          "lowest": "{{hz}} Hz: {{note}}, {{cents}} cents – the fundamental",
+          "over": "{{hz}} Hz: {{note}}, {{cents}} cents – overblown, harmonic {{partial}}",
+          "little": "Silent: too little wind. The fundamental starts only at {{from}} Pa.",
+          "much": "Silent: too much wind for the first {{modes}} resonances."
+        },
+        "verdict": "Lower, by almost an octave. Open, the pipe holds half a wave; capped, only a quarter: the wave is almost twice as long, the tone almost half as high. It falls short of a full octave because the capped pipe has no end correction at the top.",
+        "open_tone": "Fundamental, open",
+        "stopped_tone": "Fundamental, capped",
+        "interval": "Apart"
+      },
+      "ladder": {
+        "pressure": "Wind pressure (Pa)",
+        "caption": "The tone over the wind pressure. Pale, the resonances' windows: the range of pressure in which each one suits the air jet. Thick, what the pipe sounds: the lowest resonance whose window holds the pressure. The dot is your bellows."
+      },
+      "change": {
+        "title": "Change the pipe",
+        "hint": "How wide the pipe is, how high its mouth is cut up, and how warm the air is.",
+        "diameter": "Diameter",
+        "diameter_hint": "Measured inside. The wooden pipe has 6 cm. A pipe here is at least four times as long as it is wide; made shorter, it gets narrower too.",
+        "cut_up": "Cut-up, share of the mouth's width",
+        "cut_up_hint": "The height of the mouth, from the slit to the upper lip. A quarter of the mouth's width is usual, and the mouth is a quarter of the circumference wide. Cut up higher, the pipe needs more wind.",
+        "air": "Air temperature",
+        "air_hint": "In warmer air sound travels faster, and the pipe sounds higher.",
+        "mouth_end": "End correction at the mouth, M",
+        "open_end": "End correction at the top, Δ",
+        "sound": "Speed of sound",
+        "from": "Fundamental from",
+        "to": "Fundamental up to"
+      },
+      "model": {
+        "intro": "The wind from the bellows leaves a narrow slit as a flat sheet and blows across the pipe's mouth at a sharp edge, the upper lip. The sheet swings to and fro, into the pipe and past it. That stirs the air in the pipe – but the air vibrates only in certain tones: those whose wave fits the pipe.",
+        "open": "An open pipe is open at both ends; the mouth is an opening too. There the pressure cannot swing, and between them fit half a wave and its multiples. The page's wooden pipe, 50 cm long and 6 cm wide, sounds 281.3 Hz open.",
+        "open_eq": "The resonances of an open pipe: every whole multiple of the lowest, with the length the sound feels.",
+        "stopped": "Capped, the pipe is closed at the top, and there the pressure swings most. A quarter wave and its odd multiples fit the pipe: it has only odd harmonics, and the lowest lies almost an octave lower, at 145.0 Hz. It falls 53 cents short of a full octave.",
+        "stopped_eq": "The resonances of a capped pipe: only the odd multiples of the lowest. The top has no end correction.",
+        "ends": "The wave does not end exactly at the openings but a little outside them, as if the pipe were longer. For the wooden pipe that is 1.8 cm at the top and 9.2 cm at the mouth, 1.53 times the diameter.",
+        "ends_eq": "The end corrections: at the open top after Levine and Schwinger, at the mouth after Ingerslev and Frobenius, for a mouth cut up about a quarter as high as it is wide.",
+        "jet": "The bellows pushes the air through the slit, and by Bernoulli it gets as fast as the pressure allows. At 80 Pa that is 11.5 m/s.",
+        "jet_eq": "The speed of the air jet: all of the overpressure turns into motion.",
+        "window": "A small disturbance of the sheet travels from the slit to the upper lip at about half the sheet's speed. The pipe sounds in a resonance only while a quarter to three quarters of a wavelength of this disturbance fit on the cut-up: then the sheet meets the lip in step. At 80 Pa, for the wooden pipe's fundamental, it is 0.57.",
+        "window_eq": "How many wavelengths of the disturbance lie on the cut-up: its wavelength is its speed U/2 divided by the frequency.",
+        "jump": "Every resonance has such a window of pressures, its top nine times its bottom. For the open wooden pipe the fundamental's window runs from 47 to 423 Pa. Above it the sheet is too fast for the fundamental, and the pipe jumps an octave up, to 562.6 Hz. Capped, the window ends at 112 Pa already, and the tone jumps a twelfth, to 435.1 Hz.",
+        "jump_eq": "Where the n-th resonance's window begins and ends: at three quarters and at a quarter of a wavelength on the cut-up."
+      },
+      "symbols": {
+        "f_n": "frequency of the n-th resonance",
+        "n": "number of the resonance: 1, 2, 3 …",
+        "c": "speed of sound in the air",
+        "L_prime": "length the sound feels",
+        "l": "length of the pipe, from the mouth to the top",
+        "M": "end correction at the mouth",
+        "Delta": "end correction at the open top",
+        "r": "radius of the pipe, inside",
+        "d": "diameter of the pipe, inside",
+        "w": "width of the mouth",
+        "h": "cut-up: the mouth's height, from the slit to the upper lip",
+        "U": "speed of the air jet",
+        "p": "wind pressure, above the room's pressure",
+        "rho": "density of the air",
+        "N": "wavelengths of the disturbance on the cut-up",
+        "p_from": "wind pressure from which the n-th resonance can sound",
+        "p_to": "wind pressure up to which it can sound",
+        "theta": "air temperature",
+        "p0": "air pressure in the room, 101,325 Pa",
+        "R": "gas constant of dry air, 287.05 J/(kg·K)",
+        "q": "number of the tone in semitones, counted from C0; A4 is 69",
+        "f": "frequency of the tone",
+        "cents": "deviation from the nearest note"
+      },
+      "computed": {
+        "system": "The page needs no time loop: resonances, windows and the jet are closed forms, computed in your browser with the same formulas as in the page's engine.",
+        "air": "The speed of sound and the density of dry air follow from its temperature; at 20 °C they are 343.2 m/s and 1.204 kg/m³.",
+        "rule": "Which resonance sounds? The windows of neighbouring resonances overlap. The page lets the lowest sound whose window holds the pressure: the one a pipe reaches when the bellows presses ever harder from nothing. A real pipe, blown more gently again, holds on to the higher tone for a while; this hysteresis the page does not compute.",
+        "note": "A tone's name: q counts the semitones from C0, A4 at 440 Hz being 69. The nearest whole number gives the note, the rest in hundredths the cents.",
+        "sound": "The sound: a sine at the frequency the pipe is sounding. The timbre of a real pipe, the strength of its harmonics, the page does not compute.",
+        "drawing": "The drawing stretches the pipe to its width; the ruler under it gives the length. The standing wave swings once in {{seconds}} seconds, and the air's parcels in the pipe swing with it: where they crowd, the pressure is high.",
+        "left_out": "Left out: the hysteresis; what a pipe does below its lowest window, and how loud it sounds; the further phases of the drive, which decide where in its window a pipe sounds best; that the end correction at the mouth shrinks for high tones, so a real pipe's higher resonances lie a little sharp; that the wind itself shifts the tone a little; walls, ears and beard at the mouth; humid air. The page follows the first {{modes}} resonances."
+      },
+      "sweet": {
+        "trick": "The trick: the air sheet keeps the beat, and its beat depends on the wind. A disturbance takes a while to travel across the cut-up. If that travel time suits the swing in the pipe, the sheet pushes air in at the right moment. With more wind the travel time gets shorter, and soon it suits only a faster resonance: the tone jumps.",
+        "numbers": "A quarter to three quarters of a wavelength is a factor of 3 in the sheet's speed and, since that grows as the square root of the pressure, a factor of 9 in the pressure. For the open wooden pipe: 47 to 423 Pa.",
+        "sources": "The end correction at an open end was computed by Harold Levine and Julian Schwinger in 1948, the one at the mouth estimated by Ingerslev and Frobenius in 1947. How the air sheet drives an organ pipe was described for organ builders by the physicist Neville Fletcher in 1998."
+      },
+      "trick": {
+        "pressure": "Wind pressure (Pa), logarithmic",
+        "caption": "Wavelengths of the disturbance on the cut-up over the wind pressure, for the first four resonances, both axes logarithmic; the numbers name their harmonics. Grey, the band from a quarter to three quarters: only in it can a resonance sound. With more wind every line falls; thick where a resonance sounds."
+      }
+    },
+    "checks": {
+      "cases": {
+        "pipes": {
+          "tone": {
+            "title": "The wooden pipe's fundamental: 281.3 Hz",
+            "setting": "The page's wooden pipe, 50 cm long and 6 cm wide, open, at 20 °C.",
+            "reads": "An open tube resonates at f = nv/2L, with v ≈ 343 m/s at 20 °C, more precisely 343.2 m/s. A tube's end correction is 0.6133 r (Levine and Schwinger). At the mouth M = 0.6 d²/√(wh) is added (Ingerslev and Frobenius, after Fletcher), and for an open pipe the sounding length is L = l + M + 0.3 d.",
+            "why": "Checks the length the sound feels: by hand 281.28 Hz with 343.2 m/s, the engine 281.29 Hz with its 343.21 m/s. Without the end corrections it would be 343 Hz."
+          },
+          "stopped": {
+            "title": "Capped: 145.0 Hz",
+            "setting": "The same pipe, capped at the top.",
+            "reads": "A tube closed at one end resonates at f = nv/4L with n odd; it has only odd harmonics, and its fundamental lies an octave below an open one's. A stopped pipe sounds an octave lower than an open pipe of the same length. Its sounding length is L = l + M (Fletcher).",
+            "why": "Checks the capped pipe: by hand 145.01 Hz, the engine 145.02 Hz. Since the top has no end correction, it lies 1147 cents below the open pipe instead of a full octave of 1200."
+          },
+          "twelfth": {
+            "title": "Overblown: a twelfth",
+            "setting": "The capped wooden pipe at 200 Pa instead of 80 Pa.",
+            "reads": "In an organ a tube closed at one end is called a stopped pipe. Overblown, it gives a note about a twelfth above its fundamental, a fifth above the octave. A stopped pipe sounds with odd-numbered harmonics only.",
+            "why": "Checks the jump: above 112 Pa the fundamental no longer suits the air jet, and the pipe jumps to its next resonance. Having only odd ones, that is the third harmonic, three times as high."
+          },
+          "jet": {
+            "title": "The air jet at 10 cm of water: 40.4 m/s",
+            "setting": "The bellows at 10 cm of water, 980.7 Pa, the wind pressure of a typical diapason pipe after Fletcher.",
+            "reads": "Bernoulli: v²/2 + gz + p/ρ stays the same along a flow whose density does not change. Dry air at 20 °C and 101.325 kPa has a density of 1.2041 kg/m³. Fletcher gives the speed of the air in the jet as 13√p metres per second, p in centimetres of water.",
+            "why": "By hand: √(2 · 980.665 Pa / 1.2041 kg/m³) = 40.36 m/s. Fletcher's rounded 13 · √10 gives 41.1 m/s; his 13 is 12.76 rounded."
+          },
+          "jump": {
+            "title": "Where the tone jumps: 423 Pa",
+            "setting": "The open wooden pipe at 430 Pa, just past the jump: it sounds the octave.",
+            "reads": "The disturbances travel at about half the speed of the air in the jet; the pipe sounds when a quarter to three quarters of their wavelength lie between the slit and the lip. An open tube, overblown, gives the octave.",
+            "why": "Checks the fundamental's window at its top: the engine finds the pressure at which the pipe jumps from the fundamental to the octave by halving again and again; by hand it follows from a quarter wavelength on the cut-up. Both give 423.1 Pa.",
+            "step": "Fletcher gives the window, not the jump. The step: at the window's top a quarter wavelength of the disturbance lies on the cut-up h, h = (U/2)/(4f₁); so U = 8hf₁ and p = ρU²/2. The cut-up is a quarter of the mouth's width, the mouth a quarter of the circumference; f₁ is the fundamental by hand, ρ the density from the table."
+          },
+          "range": {
+            "title": "The fundamental's window: 9 to 1",
+            "setting": "The open wooden pipe at 48 Pa, just past where its fundamental starts.",
+            "reads": "In the correct relation, about a quarter to three quarters of a wavelength of the disturbance lie between the slit and the lip. That corresponds to a pressure range of nearly 10 to 1; outside it the pipe does not sound in this mode.",
+            "why": "Checks how the window depends on the pressure: the engine finds both ends by halving again and again, 47 and 423 Pa; their ratio is 9.",
+            "step": "A quarter to three quarters is a factor of 3 in the wavelength, and so in the sheet's speed. By Bernoulli that grows as the square root of the pressure, which makes it 3² = 9 in the pressure: Fletcher's “nearly 10 to 1”."
+          }
+        }
+      },
+      "symbols": {
+        "pipes_f": "frequency of the fundamental",
+        "pipes_v": "speed of sound at 20 °C",
+        "pipes_L": "length the sound feels",
+        "pipes_l": "length of the pipe, from the mouth to the top",
+        "pipes_M": "end correction at the mouth",
+        "pipes_r": "radius of the pipe",
+        "pipes_d": "diameter of the pipe",
+        "pipes_w": "width of the mouth, a quarter of the circumference",
+        "pipes_h": "cut-up, a quarter of the mouth's width",
+        "pipes_n": "number of the harmonic, odd",
+        "pipes_fn": "frequency of the n-th harmonic",
+        "pipes_U": "speed of the air jet",
+        "pipes_p": "wind pressure",
+        "pipes_rho": "density of dry air at 20 °C",
+        "pipes_pcm": "wind pressure in centimetres of water",
+        "pipes_f1": "frequency of the fundamental",
+        "pipes_ratio": "the window's top over its bottom"
+      }
+    }
+  }
+}

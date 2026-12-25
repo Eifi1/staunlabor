@@ -9,6 +9,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/jam";
 import { ExhibitFrame } from "./exhibit-frame";
 import { advance, begin, standingOf, type Run } from "./jam-run";
 import { JamComputed, JamModel, JamTrick } from "./jam-sections";
@@ -58,6 +59,7 @@ export function JamPage() {
   return (
     <ExhibitFrame
       exhibit="jam"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.jam.at.ring")}</p>

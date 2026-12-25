@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "epidemic": {
+      "at": {
+        "school": "Un internat en Angleterre, en janvier 1978 : 763 garçons, et l’un d’eux apporte la grippe. Après cinq jours, 225 sont au lit, le sixième 298, puis moins, et après deux semaines c’est fini. 512 ont été malades.",
+        "board": "Ici l’école est un tableau de 763 points, un par garçon. Lancez les jours : devient rouge qui est malade, gris qui l’a eue. Réglez la contagiosité de la grippe, combien de temps un malade la transmet et combien sont vaccinés.",
+        "end": "À la fin, comptez les points bleus : certains ne l’ont jamais attrapée, bien que la grippe ait traversé toute l’école."
+      },
+      "view_school": "L’école en 763 points que la grippe colore",
+      "view_course": "Réceptifs, malades et immunisés au fil des jours, avec les garçons au lit de 1978",
+      "view_trick": "La part qui a été malade selon R₀, à côté du seuil d’immunité collective",
+      "school": {
+        "day": "Jour {{day}}"
+      },
+      "course": {
+        "axis_days": "jours",
+        "axis_boys": "garçons",
+        "turn": "N/R₀ = {{n}}",
+        "caption": "Au fil des jours : en bleu qui peut encore l’attraper, en rouge les malades, en gris les immunisés. Les points sont les garçons au lit du 22 janvier au 4 février 1978. Sous la ligne pointillée N/R₀, les malades diminuent."
+      },
+      "trick": {
+        "caption": "En rouge, combien ont été malades à la fin, selon R₀ ; en pointillé, le seuil d’immunité collective 1 − 1/R₀, où la vague tourne. La vague dépasse le seuil, mais jamais jusqu’à 100 %. Les points : votre R₀.",
+        "axis_r0": "R₀",
+        "caught": "ont été malades",
+        "herd": "immunité collective 1 − 1/R₀",
+        "marked": "{{n}} %"
+      },
+      "play": {
+        "title": "S’infecter et guérir",
+        "hint": "« Lancer » fait défiler les jours. « Comme en 1978 » règle la grippe telle qu’elle a traversé l’école ; « À la fin » saute à la fin de la vague. Réglez sa contagiosité, combien de temps un malade la transmet et combien sont vaccinés.",
+        "school": "Comme en 1978",
+        "to_end": "À la fin",
+        "r0": "Contagion R₀",
+        "r0_hint": "Combien un malade en infecte en moyenne tant que tous peuvent l’attraper. Pour la grippe, le plus souvent 2 à 3. Les repères : 1, en dessous il n’y a pas de vague, et 3,77 comme l’école.",
+        "days": "Contagieux",
+        "days_unit": "jours",
+        "days_hint": "Combien de jours un malade transmet la grippe, en moyenne. Cela change la vitesse de la vague, pas combien elle en atteint. Le repère : 2,26 jours comme l’école.",
+        "vaccinated": "Vaccinés",
+        "vaccinated_hint": "Cette part des 762 autres garçons est immunisée dès le début ; le vaccin est supposé pleinement efficace. Avec R₀ = 3,77, il n’y a plus de vague à partir de 73,4 %. Le repère : la moitié.",
+        "caption": "L’école, un point par garçon : bleu qui peut l’attraper, rouge qui est malade, gris qui l’a eue, cerclé de vert qui est vacciné. Combien ils sont, le modèle le calcule ; qui ils sont, le dessin le tire au hasard.",
+        "peak_tile": "Au plus malades",
+        "peak_day_tile": "Le jour",
+        "caught_tile": "Ont été malades",
+        "never_tile": "Jamais malades",
+        "counted_tile": "Malades comptés en 1978",
+        "herd_tile": "Immunité collective dès",
+        "beds_tile": "À côté des lits",
+        "speeds": {
+          "1": "1 jour par seconde",
+          "3": "3 jours par seconde",
+          "10": "10 jours par seconde"
+        },
+        "status": {
+          "none": "Le premier malade n’en infecte en moyenne que {{r}} : il n’y a pas de vague ; quelques-uns l’attrapent, puis c’est fini. Avec ce R₀, {{herd}} % de vaccinés suffisent.",
+          "year": "Pas fini après un an : {{i}} malades, et la vague grandit encore.",
+          "over": "Fini après {{over}} jours : {{caught}} ont été malades, {{never}} jamais, bien que la grippe ait traversé toute l’école.",
+          "start": "Un garçon est malade, {{s}} peuvent l’attraper. Il en infecte {{r}} en moyenne : une vague arrive.",
+          "growing": "Jour {{day}} : {{i}} malades, {{s}} encore réceptifs. Chaque malade en infecte {{r}} en moyenne : la vague grandit.",
+          "falling": "Jour {{day}} : {{i}} malades, plus que {{s}} réceptifs, moins que N/R₀ = {{rho}}. Chaque malade n’en infecte plus que {{r}} en moyenne : la vague reflue."
+        }
+      },
+      "model": {
+        "intro": "Le modèle partage l’école en trois groupes : S, qui peut l’attraper ; I, qui est malade et la transmet ; R, qui est immunisé, guéri ou vacciné. Chacun rencontre chacun aussi souvent, et chaque rencontre d’un malade avec un réceptif transmet la maladie avec la même probabilité. Il remonte à Kermack et McKendrick (1927). Comment un être vivant s’infecte et guérit n’y figure que par deux nombres : à quel point c’est contagieux, et combien de temps.",
+        "sir": "Chaque jour, β·S·I/N l’attrapent : un malade rencontre β personnes, et la part S/N d’entre elles peut l’attraper. Chaque jour, la part γ des malades guérit. Les trois ensemble restent N.",
+        "sir_numbers": "Pour l’école, N = 763 ; au début, un est malade et 762 peuvent l’attraper. Avec R₀ = 3,77 et D = 2,26 jours, β = 1,668 et γ = 0,442 par jour.",
+        "r0": "Le nombre de reproduction de base R₀ dit combien un malade en infecte tant que tous peuvent l’attraper : β par jour, pendant D jours.",
+        "r0_numbers": "Pour la grippe, la Wikipédia allemande donne le plus souvent 2 à 3. À l’école, 3,77 convient le mieux : dans un internat, les garçons se rencontrent plus souvent que les gens dans une ville (Avilov et collègues).",
+        "grow": "Les malades augmentent tant que R₀·S/N dépasse 1 : chacun en infecte alors plus d’un avant de guérir. Au début, presque tous peuvent l’attraper, et leur nombre croît exponentiellement ; il double tous les t_d.",
+        "grow_numbers": "À l’école, le premier malade en infecte 3,77 en moyenne, et après 0,567 jour, environ 14 heures, ils sont deux.",
+        "herd": "La vague tourne quand seuls ρ = N/R₀ peuvent encore l’attraper. La part p_c est alors immunisée : le seuil d’immunité collective. Vacciner autant de monde à l’avance empêche entièrement la vague.",
+        "herd_numbers": "Avec R₀ = 3,77, la vague tourne quand 202 garçons sont encore réceptifs et 73,5 % immunisés. Avec R₀ = 2, la moitié suffit ; avec R₀ = 10, il en faut 90 %. Des 762 bien portants, 73,4 % devraient être vaccinés : avec 74 %, le premier malade en infecte moins d’un, et il n’y a pas de vague.",
+        "peak": "En divisant l’équation de I par celle de S, on peut l’intégrer (Wikipédia allemande) : I + S − ρ·ln S reste le même pendant toute la vague. Au sommet, S = ρ, et il en découle combien sont malades en même temps au plus.",
+        "peak_numbers": "À l’école, ce sont 292, au jour 6,35. Au jour 6, le 27 janvier, le modèle a 287 malades ; ce jour-là, 298 ont été comptés au lit, le maximum des deux semaines.",
+        "final": "À la fin, plus personne n’est malade. La part s∞ qui ne l’a jamais attrapée découle de la part s₀ réceptive au début et de la part r₀ déjà immunisée (Wikipédia anglaise). Elle n’est jamais nulle : la vague s’arrête avant que tous aient été malades.",
+        "final_numbers": "À l’école, 744 l’attrapent, 97,5 %, et 19 jamais. Si la moitié des 762 autres est vaccinée, seuls 292 tombent malades, et 90 non vaccinés restent en bonne santé.",
+        "school": "Les points du dessin sont les garçons au lit, jour après jour du 22 janvier au 4 février 1978. La note « Influenza in a boarding school » du British Medical Journal du 4 mars 1978 les montre dans une figure ; les nombres d’ici sont ceux qu’en a relevés le paquet R « outbreaks »."
+      },
+      "computed": {
+        "system": "Tout le modèle tient en deux équations différentielles du premier ordre, pour S et I ; R est le reste de N. Elles sont liées par le produit S·I et n’ont pas de solution explicite ; la page calcule donc à petits pas.",
+        "step": "La méthode classique de Runge-Kutta : quatre pentes à l’intérieur d’un pas h donnent l’état suivant.",
+        "solved": "Des pas d’un centième de jour, depuis le seul malade jusqu’à moins d’un millionième de garçon malade, au moins deux semaines et au plus un an. Une parabole passant par les trois pas autour du sommet le situe. En guise de contrôle : avec des pas dix fois plus petits, rien ne change en dix jours avant le huitième chiffre, et I + S − ρ·ln S reste le même sur neuf chiffres. Le navigateur calcule les mêmes pas.",
+        "fit": "Ajusté à l’école : R₀ et D choisis pour que les carrés des écarts entre I et les garçons comptés au lit soient ensemble les plus petits.",
+        "fit_numbers": "Avec un malade le 21 janvier, comme le comptent Grinsztajn et collègues, et R₀ et D au centième, cela donne R₀ = 3,77 et D = 2,26 jours ; en moyenne, le modèle s’écarte de 17,2 garçons des lits. Leur propre ajustement avec un autre modèle d’erreur a trouvé R₀ = 3,23, entre 2,75 et 3,84 ; avec leurs moyennes, le modèle s’écarte de 31,8.",
+        "left_out": "Laissé de côté : qui rencontre qui (dans le modèle, chacun rencontre chacun aussi souvent, alors que l’école était divisée en maisons) ; les jours avant qu’un infecté devienne lui-même contagieux ; que les malades au lit étaient tenus à l’écart de la vie de l’école ; les garçons déjà immunisés ou malades sans devoir s’aliter ; et le hasard : le premier malade peut guérir avant d’infecter qui que ce soit.",
+        "living": "Là où l’école est plus que le modèle : ajusté aux lits, il fait tomber malades 744 des 763 ; l’école en a compté 512, deux tiers. Aucun modèle qui reproduit les lits n’a aussi reproduit ce nombre, écrivait M. Y. Li en 2023, une « énigme épidémique ». Avilov et collègues (2024) reproduisent les deux avec six stades au lieu de trois et beaucoup de garçons hors du jeu dès le début : déjà immunisés, ou protégés dans leur maison."
+      },
+      "sweet": {
+        "trick": "Une épidémie ne s’arrête pas parce qu’il ne reste personne, mais parce que les malades trouvent trop peu de gens qu’ils peuvent encore infecter. Dès que moins de N/R₀ peuvent l’attraper, chaque malade en infecte en moyenne moins d’un : les malades diminuent et guérissent avant d’avoir trouvé les derniers. La Wikipédia allemande : « Il s’avère qu’à la fin d’une épidémie, ce sont moins les réceptifs que les infectés qui manquent. »",
+        "numbers": "La vague dépasse le seuil d’immunité collective, car beaucoup sont encore malades quand elle tourne. Avec R₀ = 3,77, elle tourne à 73,5 % d’immunisés, et à la fin 97,5 % ont été malades. Avec R₀ = 2, c’est 50 % et 80 % : un cinquième ne l’attrape jamais."
+      },
+      "symbols": {
+        "S": "réceptifs : qui peut encore l’attraper",
+        "I": "malades et contagieux",
+        "R": "immunisés : guéris ou vaccinés",
+        "N": "tous les garçons de l’école, 763",
+        "beta": "infections qu’un malade transmettrait par jour si tous pouvaient l’attraper",
+        "gamma": "part des malades qui guérit par jour, 1/D",
+        "t": "temps",
+        "R0": "nombre de reproduction de base",
+        "D": "jours pendant lesquels un malade est contagieux, en moyenne",
+        "S0": "réceptifs au début",
+        "td": "temps de doublement au début",
+        "rho": "réceptifs auxquels la vague tourne",
+        "pc": "part immunisée pour l’immunité collective",
+        "Imax": "le plus de malades en même temps",
+        "I0": "malades au début : un",
+        "sr_inf": "parts à la fin : jamais infectés, immunisés",
+        "sr_0": "parts au début : réceptifs, immunisés (vaccinés)",
+        "y": "l’état après n pas : S et I",
+        "k": "les quatre pentes d’un pas",
+        "h": "pas",
+        "B": "garçons au lit le jour k",
+        "day": "jours après le 21 janvier 1978"
+      }
+    },
+    "checks": {
+      "cases": {
+        "epidemic": {
+          "peak": {
+            "title": "292 malades à la fois",
+            "setting": "La grippe de l’école : R₀ = 3,77, contagieuse 2,26 jours, personne de vacciné.",
+            "reads": "Wikipédia allemande : I + S − ρ·ln S reste le même ; le plus de malades est atteint à S = ρ, et avec R(0) = 0, I_max = N − ρ + ρ·ln(ρ/S₀). Wikipédia anglaise : le système d’équations et R₀ = β/γ.",
+            "why": "Vérifie le sommet de la vague que montre la page avec la formule de la source : ρ = 763/3,77 = 202,39, I_max = 292,3. Tolérance : 10⁻⁷."
+          },
+          "threshold": {
+            "title": "La vague tourne à 73,5 % d’immunisés",
+            "setting": "La grippe de l’école : R₀ = 3,77, contagieuse 2,26 jours, personne de vacciné.",
+            "reads": "Wikipédia allemande : les malades diminuent dès que S tombe sous ρ = N/R₀. Wikipédia anglaise : l’immunité collective demande la part p_c = 1 − 1/R₀ d’immunisés.",
+            "why": "Vérifie combien sont immunisés sur la page quand la vague est au plus haut : 1 − 1/3,77 = 0,7347. Le sommet tombe entre des pas d’un centième de jour ; tolérance : 10⁻⁵."
+          },
+          "final": {
+            "title": "Moitié vaccinée : 11,8 % jamais malades",
+            "setting": "La grippe de l’école, la moitié des 762 autres garçons vaccinée.",
+            "reads": "Wikipédia anglaise : s∞ = s₀·e^(−R₀·(r∞ − r₀)), résolue par la fonction W de Lambert. Une épidémie ne finit en général pas faute de personnes à infecter.",
+            "why": "Vérifie combien la page montre à la fin comme jamais malades avec la fonction W à la main : 11,8 % de l’école, 90 garçons. Tolérance : 10⁻⁶."
+          },
+          "doubling": {
+            "title": "Deux malades après 0,567 jour",
+            "setting": "La grippe de l’école : R₀ = 3,77, contagieuse 2,26 jours, personne de vacciné.",
+            "reads": "Wikipédia allemande : au début, les malades croissent exponentiellement au taux A = α·γ, et A = ln 2/t_d avec le temps de doublement t_d ; sans malade au début, α = S₀/ρ − 1.",
+            "why": "Vérifie quand la page montre deux malades : ln 2/((762/202,39 − 1)/2,26) = 0,567 jour. Le premier garçon infecte déjà pendant qu’ils deviennent deux, et les réceptifs diminuent un peu entre-temps ; la page s’écarte donc de 0,1 %. Tolérance : 1 %."
+          },
+          "school": {
+            "title": "27 janvier : 287 au lieu de 298 au lit",
+            "setting": "La grippe de l’école, au jour 6, le 27 janvier 1978.",
+            "reads": "Grinsztajn et collègues : 763 élèves, 512 sont tombés malades, du 22 janvier au 4 février ; un garçon infecté a lancé l’épidémie. Le 27 janvier, 298 étaient au lit. Ils comptent avec un malade dès la veille.",
+            "why": "Vérifie les malades que montre la page le 27 janvier avec ceux comptés : 286,9 contre 298, 3,7 % d’écart. Tolérance : 6 %, l’écart moyen de l’ajustement sur les 14 jours, 17,2 sur 298."
+          },
+          "textbook": {
+            "title": "744 malades, comme dans les manuels",
+            "setting": "La grippe de l’école : R₀ = 3,77, contagieuse 2,26 jours, personne de vacciné.",
+            "reads": "M. Y. Li : les modèles ajustés des manuels prédisent près de 730 malades, 96 % ; le BMJ en donne 512, 67 %. Avilov et collègues : les modèles SIR sans immunisés au début arrivent à près de 100 %.",
+            "why": "Vérifie combien la page montre à la fin comme ayant été malades : 744, 1,9 % au-dessus de « près de 730 ». Tolérance : 3 % ; « près de » n’est pas un chiffre, et les manuels ajustent d’autres copies des relevés. Les 512 de l’école, le modèle ne les atteint pas."
+          }
+        }
+      },
+      "symbols": {
+        "epidemic_Imax": "le plus de malades en même temps",
+        "epidemic_N": "tous les garçons de l’école, 763",
+        "epidemic_rho": "réceptifs auxquels la vague tourne",
+        "epidemic_S0": "réceptifs au début, 762",
+        "epidemic_R0": "nombre de reproduction de base",
+        "epidemic_Stop": "réceptifs quand il y a le plus de malades",
+        "epidemic_pc": "part immunisée pour l’immunité collective",
+        "epidemic_sinf": "parts à la fin : jamais infectés, immunisés",
+        "epidemic_s0r0": "parts au début : réceptifs, immunisés (vaccinés)",
+        "epidemic_W": "fonction W de Lambert, sa branche principale",
+        "epidemic_td": "temps de doublement au début",
+        "epidemic_A": "taux de croissance au début",
+        "epidemic_alpha": "S₀/ρ − 1",
+        "epidemic_gamma": "taux de guérison, 1/D",
+        "epidemic_D": "jours pendant lesquels un malade est contagieux, en moyenne",
+        "epidemic_I6": "malades du modèle au jour 6, le 27 janvier",
+        "epidemic_B6": "garçons au lit le 27 janvier 1978",
+        "epidemic_Sinf": "jamais infectés à la fin"
+      }
+    }
+  }
+}

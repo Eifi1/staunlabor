@@ -1,0 +1,194 @@
+{
+  "experiments": {
+    "rfid": {
+      "at": {
+        "card": "Links steht ein Lesegerät: eine Drahtschleife, durch die ein Strom fliesst, der sehr schnell hin und her wechselt. Von rechts kommt eine Karte mit einem Chip und einer Spule. Eine Batterie hat sie nicht. Und doch geht ihr Chip an, sobald sie nahe genug ist.",
+        "play": "Schieben Sie die Karte heran und kippen Sie sie. Nehmen Sie ihr den Kondensator weg, oder geben Sie dem Lesegerät mehr Strom. Wie weit reicht es dann?"
+      },
+      "view_scene": "Die Schleife des Lesegeräts, das Feld auf ihrer Achse und die Karte davor, oben rechts die Karte von vorn",
+      "view_chart": "Das Feld über dem Abstand, mit der Stärke, die diese Karte braucht",
+      "view_answer": "Vier Bits der Antwort: was die Karte schaltet und was das Lesegerät davon merkt",
+      "view_trick": "Wie viel Strom mal Windungen es bis zu einem Meter braucht, mit derselben Schleife und mit der jeweils besten",
+      "scene": {
+        "reader": "Lesegerät",
+        "reach": "läuft bis {{cm}} cm"
+      },
+      "chart": {
+        "up": "Feld in A/m",
+        "along": "Abstand in cm",
+        "need": "diese Karte braucht {{field}} A/m",
+        "caption": "Das Feld auf der Achse der Schleife. Schattiert: Hier reicht es für den Chip. Der Punkt ist die Karte."
+      },
+      "answer": {
+        "switch": "Die Karte schaltet einen Widerstand zu und wieder ab",
+        "voltage": "Spannung an der Schleife, Änderung {{n}}-fach vergrössert",
+        "silent": "Die Karte schweigt",
+        "steady": "Spannung an der Schleife: immer gleich hoch",
+        "caption": "Vier Bits, durch Striche getrennt. Vier Pulse füllen entweder die erste oder die zweite Hälfte eines Bits. Die Änderung ist als Änderung der Höhe gezeichnet."
+      },
+      "trick": {
+        "same": "dieselbe Schleife, Radius 5 cm",
+        "best": "für jeden Abstand die beste Schleife",
+        "now": "das Lesegerät hier: {{n}} A",
+        "up": "Strom mal Windungen in A",
+        "caption": "So viel Strom mal Windungen weckt die Karte in diesem Abstand. Jeder Teilstrich links bedeutet das Hundertfache."
+      },
+      "play": {
+        "title": "Karte hinhalten",
+        "hint": "Die Karte gleitet zum Lesegerät und zurück. Schieben Sie sie selbst, so bleibt sie stehen. Achten Sie darauf, wann der Chip angeht.",
+        "caption": "Die Pfeile zeigen, wie stark das Feld auf der Achse ist; ab 4 A/m werden sie nicht mehr länger. Es wechselt 13.56 Millionen Mal in der Sekunde hin und her. In der schattierten Zone läuft diese Karte.",
+        "circuit": "Die Karte",
+        "circuits": {
+          "tuned": "mit Kondensator",
+          "bare": "ohne Kondensator"
+        },
+        "distance": "Abstand",
+        "distance_hint": "Von der Mitte der Schleife zur Mitte der Karte. Die Marke: So weit läuft der Chip.",
+        "tilt": "Kippung",
+        "tilt_hint": "Bei 0° schaut die Karte flach zur Schleife, bei 90° steht sie quer dazu.",
+        "amp_turns": "Strom mal Windungen",
+        "amp_turns_hint": "Strom in der Schleife, mal die Zahl ihrer Windungen. Die Marken: der Start und das Achtfache davon.",
+        "loop": "Radius der Schleife",
+        "loop_hint": "Der halbe Durchmesser der Schleife im Lesegerät. Eine grössere ist in ihrer Mitte schwächer, ihr Feld fällt dafür langsamer ab. Mit genug Strom trägt sie weiter.",
+        "tuned": "Abstimmung der Karte",
+        "tuned_hint": "In diesem Takt schwingt die Karte von selbst. Die Marken: 13.56 MHz, der Takt des Lesegeräts, und 15 MHz, wie es ein Hersteller für Karten vorschlägt.",
+        "field_tile": "Feld bei der Karte",
+        "need_tile": "Feld, das sie braucht",
+        "induced_tile": "Spannung in der Spule",
+        "gain_tile": "Gewinn ohne Regler",
+        "chip_tile": "Spannung am Chip",
+        "power_tile": "Leistung am Chip",
+        "reach_tile": "Reichweite",
+        "answer_tile": "Antwort im Lesegerät",
+        "over": "Die Norm erlaubt höchstens 7.5 A/m",
+        "no_field": "steht quer",
+        "nowhere": "läuft nirgends",
+        "silent_note": "der Chip ist aus",
+        "status": {
+          "edge": "Die Karte steht quer. Das Feld geht an ihr vorbei, und in ihrer Spule entsteht keine Spannung.",
+          "never": "Zu schwach: Selbst mitten in der Schleife startet der Chip so nicht.",
+          "awake": "Der Chip läuft mit der Energie aus dem Feld und antwortet. So gehalten, geht das bis {{reach}} cm.",
+          "silent": "Hier ist das Feld zu schwach, der Chip bleibt aus. Er startet erst, wenn die Karte auf {{reach}} cm herankommt."
+        }
+      },
+      "model": {
+        "intro": "Das Lesegerät schickt Strom durch eine Drahtschleife. Er wechselt 13.56 Millionen Mal in der Sekunde hin und her, und mit ihm wechselt das Magnetfeld um die Schleife. Dieses Feld gibt der Karte ihre Energie.",
+        "field": "So stark ist das Feld auf der Achse der Schleife. Nahe an der Schleife ändert es sich wenig. Weit draussen zählt fast nur noch der Abstand: Doppelt so weit weg bleibt ein Achtel.",
+        "field_numbers": "Das Lesegerät hier hat eine Schleife von 5 cm Radius und 0.4 A mal Windungen. In ihrer Mitte sind das 4 A/m, in 4 cm Abstand noch 1.9 und in 20 cm nur 0.06. Die Norm für solche Karten verlangt Felder zwischen 1.5 und 7.5 A/m.",
+        "induced": "Ein Feld, das sich ändert, erzeugt in einer Spule eine Spannung. Sie wächst mit der Frequenz, der Zahl der Windungen und der Fläche. Kippt man die Karte, geht weniger Feld durch sie hindurch. Das Feld ist hier als Effektivwert angegeben; die Wurzel aus 2 macht daraus den Scheitelwert der Spannung.",
+        "induced_numbers": "In der Mitte der Schleife entstehen in den vier Windungen dieser Karte 8.3 V im Scheitel, in 15 cm Abstand 0.26 V. Der Chip braucht hier 3 V. Um 60° gekippt läuft die Karte nur bis 6.0 cm. Wie Energie ohne Draht von Spule zu Spule kommt, zeigt auch:",
+        "tuned": "So viel von der Spannung der Spule kommt am Chip an. Spule und Kondensator schwingen gern in einem eigenen Takt, wie eine Schaukel. Liegt er nahe am Takt des Lesegeräts, schaukelt sich die Spannung auf, und der Chip bekommt mehr, als in der Spule entsteht.",
+        "tuned_numbers": "Mit 32 pF ist die Karte auf 15 MHz abgestimmt. Der Chip bekommt dann das 2.8-Fache und läuft bis 8.5 cm, ohne Kondensator nur bis 4.8 cm. Genau auf 13.56 MHz wären es das 3.2-Fache und 9.1 cm. So findet auch ein Radio seinen Sender:",
+        "answer_intro": "Die Karte sendet kein eigenes Signal. Sie schaltet stattdessen einen Widerstand zu ihrem Chip und wieder weg. Damit belastet sie das Feld einmal mehr und einmal weniger, und das spürt das Lesegerät in seiner eigenen Schleife.",
+        "answer": "Um diesen Anteil verschiebt sich die Spannung an der Schleife. M sagt, wie eng die beiden Spulen verbunden sind. Weit weg fällt M wie das Feld mit der dritten Potenz des Abstands. Die Antwort braucht den Weg zweimal, darum fällt sie mit der sechsten: Doppelt so weit weg bleibt ein Vierundsechzigstel.",
+        "answer_numbers": "In 4 cm Abstand sind es 0.18 Prozent, am Rand der Reichweite 0.09, rund ein Tausendstel. Das Lesegerät erkennt es am schnellen Muster: acht Pulse wären ein ganzes Bit, 106 000 Bits kommen in der Sekunde. Auch hier verrät eine kleine Änderung im Feld, was davor ist:",
+        "near": "Das alles spielt sich nahe an der Schleife ab. Eine Radiowelle dieser Frequenz ist 22 m lang, und erst ab etwa 3.5 m überwiegt, was als Welle davonläuft. Funketiketten, die man über Meter liest, arbeiten mit höheren Frequenzen und mit solchen Wellen."
+      },
+      "computed": {
+        "system": "Die Seite rechnet mit den Formeln oben. Schritte in der Zeit gibt es keine. Die Reichweite folgt aus der ersten Formel, nach dem Abstand aufgelöst.",
+        "regulator": "Nahe am Lesegerät bekäme der Chip zu viel. Ein Regler lässt dann mehr Strom durch, bis genau 3 V bleiben. Diese Gleichung sagt, welchen Leitwert G er dafür einstellt. Den Überschuss macht er zu Wärme: 41 mW mitten in der Schleife statt 4.5 mW am Rand der Reichweite.",
+        "chosen": "Für diese Seite gewählt sind die Schleife und ihr Strom, die Spule der Karte (vier Windungen, 76 mal 45 mm) und ein Chip von 1000 Ω, der ab 3 V läuft. Echte Chips sind sehr verschieden, und mit ihnen die Reichweite. Finkenzeller nennt für ein verbreitetes Lesegerät etwa 7 cm; die Norm ist für höchstens 10 cm gedacht.",
+        "left_out": "Das Modell nimmt über die ganze Karte das Feld der Achse an. Genau gerechnet weicht es bis zu einem Viertel ab, und die Reichweite wäre 8.1 statt 8.5 cm. Der Strom im Lesegerät bleibt im Modell gleich, auch wenn die Karte ihm Energie nimmt. Metall, eine Hand oder eine zweite Karte fehlen. Was Karte und Lesegerät einander sagen und wie sie es schützen, zeigt die Seite nicht."
+      },
+      "sweet": {
+        "trick": "Warum reicht es nicht durch das ganze Zimmer? Weil mehr Strom so wenig hilft. Der achtfache Strom bringt die Karte hier von 8.5 auf 19.1 cm, und mitten in der Schleife wären es 32 A/m, weit mehr als die Norm erlaubt.",
+        "best": "Besser hilft eine grössere Schleife. Für jeden Abstand gibt es eine, die mit dem wenigsten Strom auskommt: Ihr Radius ist das 1.4-Fache des Abstands. Damit wächst der nötige Strom nur noch so schnell wie der Abstand selbst.",
+        "numbers": "In 10 cm Abstand sind 0.27 statt 0.58 A mal Windungen nötig, in einem Meter 2.7 statt 417. Mit der kleinen Schleife bräuchte das eine Million Mal so viel Leistung wie hier. Die grosse Schleife aber wäre 2.8 m breit, und die Antwort der Karte wäre in ihr über 2000-mal schwächer als hier am Rand der Reichweite. Finkenzeller hat gemessen, wie viel an der Antwort hängt: Mit einer kleinen Batterie, die der Karte ein eigenes Signal erlaubt, las dasselbe Lesegerät statt 7 cm volle 50."
+      },
+      "symbols": {
+        "H": "Feld auf der Achse der Schleife, Effektivwert",
+        "NI": "Strom in der Schleife mal Zahl ihrer Windungen, Effektivwert",
+        "a": "Radius der Schleife",
+        "x": "Abstand der Karte von der Mitte der Schleife",
+        "u": "Spannung, die in der Spule der Karte entsteht, Scheitelwert",
+        "f": "Frequenz: 13.56 MHz",
+        "N2": "Zahl der Windungen der Karte: 4",
+        "S": "Fläche der Spule in der Karte",
+        "mu0": "magnetische Feldkonstante, 4π · 10⁻⁷",
+        "alpha": "Winkel, um den die Karte gekippt ist",
+        "U": "Spannung am Chip, Scheitelwert",
+        "R2": "Widerstand der Spule in der Karte",
+        "L2": "Induktivität der Spule in der Karte: wie sehr sie sich gegen Änderungen des Stroms sträubt",
+        "R": "Widerstand des Chips",
+        "C": "Kapazität des Kondensators",
+        "j": "imaginäre Einheit: rechnet mit ein, dass Strom und Spannung nicht im gleichen Moment am grössten sind",
+        "f0": "Frequenz, auf die die Karte abgestimmt ist",
+        "q": "Antwort: Änderung der Spannung an der Schleife, als Anteil davon",
+        "M": "Gegeninduktivität: wie eng Schleife und Karte verbunden sind, für eine Windung im Lesegerät",
+        "L1": "Induktivität der Schleife im Lesegerät, für eine Windung",
+        "Z2": "Widerstand der ganzen Karte für den Wechselstrom, ohne und mit zugeschaltetem Widerstand",
+        "G": "Leitwert, den der Regler einstellt: 1 durch den Widerstand",
+        "omega": "Kreisfrequenz des Lesegeräts"
+      }
+    },
+    "checks": {
+      "cases": {
+        "rfid": {
+          "field": {
+            "title": "38 cm vor einer Schleife",
+            "setting": "Schleife von 10 cm Radius, 0.43 A mal Windungen, Karte in 38 cm Abstand.",
+            "reads": "Lee (Microchip, 2003) rechnet vor: Für 44.9 nT in 38 cm braucht es 0.43 A mal Windungen.",
+            "why": "Prüft die Formel für das Feld: 44.5 nT. Die Quelle rundet auf 0.43; ein Hundertstel ist erlaubt."
+          },
+          "best_loop": {
+            "title": "Die beste Schleife",
+            "setting": "Karte in 8 cm Abstand, Schleife von 11.3 cm Radius.",
+            "reads": "Lee (Microchip, 2003): Der beste Radius ist √2 mal der gewünschte Abstand.",
+            "why": "Sucht unter allen Schleifen die, die am wenigsten Strom braucht, und trifft 11.3 cm."
+          },
+          "induced": {
+            "title": "Die Spannung in der Karte",
+            "setting": "Karte mitten in der Schleife, flach zu ihr, 4 A/m.",
+            "reads": "Lee (Microchip, 2003): Die Spannung ist 2π mal Frequenz, Windungen, Fläche und Feld.",
+            "why": "Prüft, was in der Spule entsteht: 8.29 V im Scheitel. Den Gewinn durch die Abstimmung rechnet die Seite getrennt."
+          },
+          "capacitor": {
+            "title": "Ein Kondensator für 15 MHz",
+            "setting": "Die Karte der Seite, auf 15 MHz abgestimmt.",
+            "reads": "Infineon (2026): die Frequenz aus Induktivität und Kapazität. Eine Karte soll im Bereich von 15 MHz liegen.",
+            "why": "Prüft die Abstimmung: Zu 3.5 µH gehören 32.2 pF."
+          },
+          "limits": {
+            "title": "Vom stärksten zum schwächsten Feld der Norm",
+            "setting": "0.75 A mal Windungen in der Schleife von 5 cm Radius, Karte in 6.94 cm Abstand.",
+            "reads": "Rohde & Schwarz: Das Feld liegt zwischen 1.5 und 7.5 A/m. Dazu die Formel der Schleife von Lee.",
+            "why": "Mitten in der Schleife herrscht das stärkste erlaubte Feld. Der Fall prüft, wo es auf das schwächste gefallen ist.",
+            "step": "Auf ein Fünftel fällt das Feld, wo (1 + x²/a²)^(3/2) = 5 ist. Das gibt x = 1.387 · a, bei 5 cm Radius also 6.94 cm."
+          },
+          "answer": {
+            "title": "Die Antwort in 4 cm Abstand",
+            "setting": "Die Karte der Seite in 4 cm Abstand.",
+            "reads": "Atmel (2005): Schaltet die Karte einen Widerstand zu, ändert sich die Last am Lesegerät. Dazu die Formeln von Lee und die Induktivität einer Schleife nach Wikipedia.",
+            "why": "Prüft die Antwort auf einem zweiten Weg: 1793 Millionstel der Spannung.",
+            "step": "Beide Kreise werden als zwei Gleichungen gelöst, mit festem Strom im Lesegerät. Halbieren findet zuerst den Leitwert, bei dem der Chip 3 V hat. Dann kommen 400 Ω dazu, und die beiden Spannungen an der Schleife werden voneinander abgezogen."
+          }
+        }
+      },
+      "symbols": {
+        "rfid_B": "magnetische Flussdichte bei der Karte",
+        "rfid_C": "Kapazität des Kondensators",
+        "rfid_G": "Leitwert, den der Regler einstellt: 1 durch den Widerstand",
+        "rfid_H": "Feld auf der Achse der Schleife, Effektivwert",
+        "rfid_I1": "Strom in der Schleife des Lesegeräts",
+        "rfid_L1": "Induktivität der Schleife im Lesegerät, für eine Windung",
+        "rfid_L2": "Induktivität der Spule in der Karte: wie sehr sie sich gegen Änderungen des Stroms sträubt",
+        "rfid_M": "Gegeninduktivität: wie eng Schleife und Karte verbunden sind, für eine Windung im Lesegerät",
+        "rfid_N2": "Zahl der Windungen der Karte: 4",
+        "rfid_NI": "Strom in der Schleife mal Zahl ihrer Windungen",
+        "rfid_R2": "Widerstand der Spule in der Karte",
+        "rfid_S": "Fläche der Spule in der Karte",
+        "rfid_U": "Spannung am Chip",
+        "rfid_V1": "Spannung an der Schleife im Lesegerät, ohne und mit zugeschaltetem Widerstand",
+        "rfid_a": "Radius der Schleife",
+        "rfid_f": "Frequenz: 13.56 MHz",
+        "rfid_f0": "Frequenz, auf die die Karte abgestimmt ist",
+        "rfid_i2": "Strom in der Spule der Karte",
+        "rfid_mu0": "magnetische Feldkonstante, 4π · 10⁻⁷",
+        "rfid_omega": "Kreisfrequenz des Lesegeräts",
+        "rfid_q": "Antwort: Änderung der Spannung an der Schleife, als Anteil davon",
+        "rfid_u": "Spannung, die in der Spule der Karte entsteht, Scheitelwert",
+        "rfid_x": "Abstand der Karte von der Mitte der Schleife"
+      }
+    }
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "experiments": {
+    "entropy": {
+      "at": {
+        "cards": "Egy mondat fekszik az asztalon kártyákon, mindegyiken egy karakter, az egyformák egy halomban. Az e betűk halma magas; némelyik betűből csak egyetlen kártya van.",
+        "mobile": "Most a két legkönnyebb halmot két fonállal összekötjük, a párt új halomként visszatesszük, és kezdjük elölről, amíg minden egyetlen pontról nem lóg, mint egy függődísz. A felülről egy karakterig vezető út a kódszava: balra 0, jobbra 1. Ami gyakran fordul elő, az közel a tetejéhez lóg.",
+        "history": "Claude Shannon 1948-ban kiszámította, hány bit kell legalább egy üzenethez. A legjobb egész szavas kódot 1951-ben egy diák, David Huffman találta meg, egy félévi dolgozathoz, amely megkímélte a vizsgától."
+      },
+      "view_tree": "Huffman fája: minden karakter annyi fokkal lejjebb, ahány bites a kódszava",
+      "view_bits": "A szöveg háromszor, minden karakter olyan széles, ahány bites: egyforma hosszú szavak, Huffman és információ",
+      "view_trick": "Minden kódszó hossza a karaktere arányához képest",
+      "view_context": "Shannon számai az angolra: bit betűnként a már ismert betűk számához képest",
+      "view_blocks": "Bit dobásonként az egy kódszóra jutó dobások számához képest",
+      "view_coin": "Egy dobás entrópiája a fej esélyéhez képest",
+      "tree": {
+        "bits": "bit",
+        "caption": "Huffman fája. Minden lépés lefelé egy bit, balra 0, jobbra 1; a bal szélen az addig a fokig vezető bitek száma. Minél erősebb egy mező színe, annál gyakoribb a karakter; a „␣” a szóköz. Kiemelve: az út a kiválasztott karakterhez."
+      },
+      "words": {
+        "label": "A karakterek és kódszavaik, elöl a leggyakoribb",
+        "picked": "„{{a}}”: arány {{share}} %, tartalom {{ideal}} bit, a kódszó hossza {{bits}} bit."
+      },
+      "bits": {
+        "even": "egyforma hosszú szavak: {{bits}} bit",
+        "huffman": "Huffman szavai: {{bits}} bit",
+        "least": "entrópia, az alsó határ: {{bits}} bit",
+        "caption": "A szöveg háromszor, azonos léptékben, minden karakter olyan széles, ahány bites: egyforma hosszú szavakkal, Huffman szavaival és azzal, amit hordoz, log₂(1/p).",
+        "stream": "A szöveg Huffman szavaival, hézag nélkül:",
+        "back": "Balról visszaolvasva, karakterről karakterre:"
+      },
+      "play": {
+        "title": "Egy szöveg, a lehető legrövidebben",
+        "hint": "Írjon egy szöveget, vagy válasszon betűtáblázatot, az érmét vagy a kockát. A fa minden karakternek megadja a kódszavát. Elindítva párról párra épül fel, a „+1” egy lépést tesz.",
+        "apart": "Szétszedés",
+        "step": "Egy pár összekötése",
+        "source": "Mit kódolunk",
+        "text": "Szöveg",
+        "sample": "A macska alszik a padlón, a kutya ugat, a madár dalol.",
+        "sample_hint": "A példamondat ehhez az oldalhoz készült. Legfeljebb {{most}} karakter; amit ír, az Ön böngészőjében marad.",
+        "text_hint": "Legfeljebb {{most}} karakter. Amit ír, az Ön böngészőjében marad: nem tároljuk és nem küldjük el.",
+        "status": {
+          "empty": "Írjon egy szöveget, hogy kódolja.",
+          "single": "Csak „{{a}}”: nincs mit megkülönböztetni, a kódszó üres. Csupán azt kellene közölni, hányszor fordul elő a karakter.",
+          "apart": "Még semmi sincs összekötve, különböző karakterek: {{k}}. Mindig a két legkönnyebbet kötjük össze.",
+          "joined": "Lépés: {{i}} / {{all}}. A legkönnyebbek: „{{a}}” és „{{b}}”. Összekötve a súlyuk {{share}} %.",
+          "text": "Karakterek: {{n}}, különbözők: {{k}}. A szöveg UTF-8-ban {{utf8}} bit, Huffman-kóddal {{huffman}}. Olyan kód, amely minden karakternek saját szót ad, nem mehet {{least}} bit alá.",
+          "table": "Különböző karakterek: {{k}}. Az egyforma hosszú szavak karakterenként {{even}} bitesek, Huffman szavai átlagosan {{mean}} bitesek; az entrópia, az alsó határ {{h}} bit."
+        },
+        "entropy_tile": "Entrópia karakterenként",
+        "mean_tile": "Huffman karakterenként",
+        "even_tile": "Egyforma hosszú szavak",
+        "kinds_tile": "Különböző karakterek",
+        "huffman_tile": "Szöveg Huffman-kóddal",
+        "table_note": "ehhez a fa: {{table}} bit",
+        "utf8_tile": "Szöveg UTF-8-ban",
+        "even_note": "egyforma hosszú szavak: {{even}} bit"
+      },
+      "sources": {
+        "text": "Saját szöveg",
+        "german": "Német betűk",
+        "english": "Angol betűk",
+        "shannon": "Shannon négy betűje",
+        "huffman": "Huffman tizenhárom üzenete",
+        "coin": "Érme",
+        "die": "Kocka"
+      },
+      "credits": {
+        "german": "Az arányok Beutelspacher „Kryptologie” című könyvéből (2005), ahogy a német Wikipédia közli: az ä, ö, ü ae-ként, oe-ként, ue-ként számolva, a ß kihagyva.",
+        "english": "Az arányok MacKay „Information Theory, Inference, and Learning Algorithms” című könyvéből (2003), 2.9. táblázat: 26 betű és a szóköz.",
+        "shannon": "Shannon 1948-as cikkének példája: az A az esetek felében, a B negyedében, a C és a D nyolcadában-nyolcadában.",
+        "huffman": "Huffman 1952-es cikkének példája, I. táblázat: tizenhárom üzenet, a leggyakoribb 20 %, a legritkább 1 %.",
+        "coin": "Szabályos érme: két oldal, mindegyik az esetek felében.",
+        "die": "Szabályos kocka: hat szám, mindegyik az esetek hatodában."
+      },
+      "coin": {
+        "title": "Egy bit alatt: dobások blokkokban",
+        "hint": "Egy meghajlított érme többnyire fejre esik, egy dobás tehát keveset mond. Egy kódszó viszont legalább egy bites. Adjon több dobásnak közös szót.",
+        "caption_blocks": "Pontok: bit dobásonként, ha 1–8 dobás osztozik egy szón, a beállított blokk bekarikázva. Vonal: az entrópia. Szaggatott: a H + 1/n határ, amely alatt minden pont marad.",
+        "caption_curve": "Amit egy dobás hordoz a fej esélyéhez képest: a szabályos érme egy egész bitet, a mindig egyformán eső semmit.",
+        "axis_bits": "bit dobásonként",
+        "axis_block": "dobás kódszavanként",
+        "axis_entropy": "entrópia bitben",
+        "axis_share": "a fej esélye",
+        "share": "A fej esélye",
+        "share_hint": "Az 50 % a szabályos érme. MacKay 90 %-kal számol.",
+        "block": "Dobások kódszavanként",
+        "block_hint": "Nyolc dobásnak 256 kimenetele van, mindegyiknek saját szava.",
+        "status_one": "Dobásonként egy szó 1 bitet kér, pedig a dobás csak {{h}} bitet hordoz.",
+        "status": "Dobások szavanként: {{n}}, szavak a kódban: {{words}}. Ez dobásonként átlagosan {{mean}} bit; az entrópia {{h}} bit.",
+        "entropy_tile": "Entrópia dobásonként",
+        "mean_tile": "Kód dobásonként",
+        "shortest_tile": "Legrövidebb szó",
+        "longest_tile": "Leghosszabb szó"
+      },
+      "trick": {
+        "axis_bits": "a kódszó bitjei",
+        "axis_share": "a karakter aránya",
+        "caption": "Minden pont a fenti kód egy karaktere: vízszintesen az aránya, jelről jelre feleződve, függőlegesen a szavának bitjei. A szaggatott vonal a log₂(1/p): felezésenként egy bittel több."
+      },
+      "context": {
+        "axis_bits": "bit betűnként",
+        "axis_known": "előtte ismert betűk",
+        "caption": "Az angol Shannon szerint (1951). Sáv: a találgatási kísérletekből kapott alsó és felső határa között, a jobb szélen 100 ismert betűvel. Négyzetek: egyes betűk, párok és hármasok táblázataiból."
+      },
+      "sweet": {
+        "trick": "A trükk: egy karakter annyi bitet hordoz, ahányszor az egészet felezni kell, hogy az arányához érjünk. Ha az esetek felében fordul elő, elég egy bit; ha negyedében, kettő; ha nyolcadában, három. Aki minden karakternek nagyjából ilyen hosszú szót ad, a gyakoriakon többet nyer, mint amennyit a ritkákon veszít.",
+        "numbers": "Shannon négy betűje pontosan a vonalra esik: A 0, B 10, C 110, D 111, átlagosan 2 helyett 1,75 bit. A német betűk közé esnek: az e 17,40 %-kal 2,52 bitet hordoz és 3-at kap, a q 0,02 %-kal 12,29-et hordoz és 11-et kap. Az egész bitekre kerekítés átlagosan csak 0,04 bitbe kerül betűnként."
+      },
+      "model": {
+        "intro": "Egy bit a válasz egy eldöntendő kérdésre, ha az igen és a nem egyformán valószínű. Hogy hány ilyen válasz rejlik egy karakterben, az attól függ, mennyire meglepő. Az üzenet jelentése nem számít.",
+        "information": "Egy karakter, amely p eséllyel fordul elő, annyi bitet hordoz, ahányszor az 1-et felezni kell, hogy p-hez érjünk. A ritka karakterek sokat hordoznak, a gyakoriak keveset.",
+        "information_numbers": "A szabályos érme egyik oldala 1 bitet hordoz, a kocka egyik száma log₂ 6 = 2,58 bitet.",
+        "entropy": "Az entrópia ennek az átlaga, minden karaktert annyiszor számolva, ahányszor előfordul. Akkor a legnagyobb, ha minden karakter egyformán gyakori, és nulla, ha csak egyféle van.",
+        "entropy_numbers": "Ha a 26 betű egyformán gyakori volna, mindegyik 4,70 bitet hordozna. A német arányaival ez 4,06, az angolban a szóközzel 4,11.",
+        "huffman": "Huffman kódja a legritkábbaknál kezdi: a két legkönnyebb karakter kapja a leghosszabb szavakat, amelyek csak az utolsó bitben térnek el, és ettől fogva egynek számítanak. Így megy tovább, amíg egy marad. Egyik szó sem kezdete egy másiknak, ezért a szavak közé nem kell hézag.",
+        "mean": "Az L átlagos hossz minden kódszót annyiszor számol, ahányszor a karaktere előfordul. Egész szavakból álló, karakterenként egyszavas kód nem mehet az entrópia alá, Huffmané pedig mindig kevesebb mint egy bittel van fölötte.",
+        "mean_numbers": "Német: 4,10 bit betűnként, 18 %-kal kevesebb, mint 5 bites szavakkal. Huffman saját tizenhárom üzenete: 3,42 bit 3,35-ös entrópia mellett. A kocka: 2,67 bit 2,58 mellett.",
+        "kraft": "A rövid szavakból kevés van. Minden szó egy rögzített készlet egy részét használja fel, egy egybites szó a felét, egy kétbites a negyedét; az egésznél többet nem lehet kiosztani.",
+        "kraft_numbers": "Huffman kódja pontosan kimeríti a készletet: Shannon szavaira ½ + ¼ + ⅛ + ⅛ = 1. Aki egy szót rövidít, egy másikat meg kell hosszabbítania.",
+        "blocks": "Ha n dobás osztozik egy szón, a kerekítés legfeljebb egybites vesztesége mind az n dobásra eloszlik: a dobásonkénti hossz az entrópiához közelít. Ez kicsiben Shannon forráskódolási tétele.",
+        "blocks_numbers": "90 % fejnél egy dobás 0,469 bitet hordoz. Egyenként kódolva 1 bitet kér, kettesével 0,645-öt, hármasával 0,533-at, hatosával 0,470-et. Nem csökken minden lépésnél: nyolcasával 0,476.",
+        "context_intro": "Egy nyelv betűi nem úgy esnek, mint a kocka. Egy q után szinte biztosan u jön. Aki ismeri az előző betűket, azt a következő kevésbé lepi meg:",
+        "context": "A következő j betű entrópiája, ha az előtte álló N − 1 betű, b, ismert: mennyire meglepő még, minden kezdetre átlagolva.",
+        "context_numbers": "Shannon 1951-ben táblázatokból számolta ki az angol 26 betűjére: 4,14 bit előismeret nélkül, 3,56 egy előző betűvel, 3,3 kettővel. Hosszabb kezdetekhez találgattatott, most már a szóközzel: 100 ismert betűvel 0,6 és 1,3 bit között maradt. Az írott angol tehát betűnként körülbelül egy bitet hordoz; a többi, nagyjából 75 %, a nyelvből már következik. Ezért jutnak az egész szavakat és fordulatokat felismerő programok az egyes betűk entrópiája alá."
+      },
+      "computed": {
+        "system": "Itt semmit sem integrálunk, csak számolunk, rendezünk és összeadunk. Az oldal megszámolja a szöveg karaktereit, és k − 1-szer összeköti a két legkönnyebbet. Egyenlő súlynál a karakterek megelőzik a csomópontokat, elöl a gyakoribbakkal; az átlagos hossz ettől nem függ.",
+        "sum": "Az átlagos hossz az összes csomópont súlyának összege, osztva az egész súlyával: minden összekötés egy bitet ad mindenhez, ami alatta lóg.",
+        "text": "Az UTF-8 az a–z betűket 8 biten írja, az ä vagy é betűt 16-on, a 四 jelet 24-en. Aki a Huffman-szöveget olvassa, annak a fa is kell: csomópontonként és karakterenként egy bit, meg a karakterek UTF-8-ban. Egy rövid mondatnál ez felemészti annak jó részét, amit a kód megtakarít, néha az egészet.",
+        "left_out": "Kimaradtak az olvasás közben tanuló vagy az előző karaktereket használó kódok (Lempel–Ziv, aritmetikai kódolás), amelyek az egyes karakterek entrópiája alá jutnak; a szándékos elhagyás, mint a képnél és a hangnál; és az üzenet jelentése."
+      },
+      "symbols": {
+        "h": "amit az i. karakter hordoz (információtartalma)",
+        "p": "az i. karakter esélye vagy aránya",
+        "H": "entrópia: bit karakterenként átlagosan",
+        "L": "a kódszavak átlagos hossza",
+        "l": "az i. karakter kódszavának hossza",
+        "n": "hány dobás osztozik egy szón",
+        "Ln": "az n dobáshoz tartozó szavak átlagos hossza",
+        "H_toss": "egy dobás entrópiája",
+        "FN": "a következő betű entrópiája, ha N − 1 ismert",
+        "b": "az előtte álló N − 1 betű",
+        "j": "a következő betű",
+        "pbj": "a b, majd j sorozat aránya",
+        "pj": "j esélye b után",
+        "wj": "a j. lépésben keletkezett csomópont súlya",
+        "W": "az összes karakter együttes súlya",
+        "k": "a különböző karakterek száma"
+      }
+    },
+    "checks": {
+      "cases": {
+        "entropy": {
+          "four_letters": {
+            "title": "Shannon négy betűje: 7/4 bit",
+            "setting": "Shannon négy betűje: A ½, B ¼, C és D ⅛–⅛.",
+            "reads": "Shannon a négy betűnek a 0, 10, 110 és 111 szavakat adja, és ezzel pontosan eléri az entrópiát: átlagosan 7/4 bináris számjegy betűnként.",
+            "why": "Az oldal Huffman-kódját Shannon saját példáján ellenőrzi. Kézzel: ½ · 1 + ¼ · 2 + ⅛ · 3 + ⅛ · 3 = 1,75."
+          },
+          "huffman_1952": {
+            "title": "Huffman tizenhárom üzenete: 3,42 bit",
+            "setting": "Huffman tizenhárom üzenete az I. táblázatból.",
+            "reads": "Huffman az I. táblázatban tizenkét lépésben köt össze tizenhárom üzenetet, 20 %-tól 1 %-ig; a II. táblázat szerint az átlagos hossz 3,42.",
+            "why": "Az oldal fáját Huffman saját táblázatán ellenőrzi. Néhány szava más hosszú, mert egyenlő súlyoknál választani lehet; az átlag ugyanaz marad."
+          },
+          "sentence": {
+            "title": "A Wikipédia mondata: 135 bit",
+            "setting": "A „this is an example of a huffman tree” szöveg.",
+            "reads": "A mondat 36 karakteres; a Huffman-kódjával 135 bit, karakterenként 8 bittel 288 volna, a fa nélkül számolva (Wikipédia).",
+            "why": "A számlálást, a fát és a biteket egy egész szövegen ellenőrzi, szóközökkel együtt."
+          },
+          "german": {
+            "title": "Német betűk: 4,0629 bit",
+            "setting": "Német betűk, 26 a ß nélkül.",
+            "reads": "A német Wikipédia a betűk gyakoriságából karakterenként 4,0629 bites entrópiát számol; legfeljebb log₂ 26 = 4,7004 volna.",
+            "why": "Az oldal entrópiáját Beutelspacher arányain ellenőrzi: mind a 26 arány szorozva log₂(1/arány)-nyal, összeadva."
+          },
+          "english": {
+            "title": "MacKay kódja az angolra: 4,15 bit",
+            "setting": "Angol betűk a szóközzel.",
+            "reads": "MacKay Huffman-kódjának átlagos hossza a 26 betűre és a szóközre 4,15 bit; az entrópia 4,11 bit.",
+            "why": "A fát egy angol szöveg 27 egyenlőtlen arányán ellenőrzi. MacKay két tizedesre kerekít."
+          },
+          "three_tosses": {
+            "title": "Három dobás szavanként: 1,598 bit",
+            "setting": "Érme 90 % fejjel, három dobás kódszavanként.",
+            "reads": "MacKay egy 90 %-ban egyformán eső érme dobásait hármasával kódolja, 1, 3, 3, 3 és négyszer 5 bites szavakkal: átlagosan 1,598 bit, 1,4069-es entrópia mellett.",
+            "why": "A második kártya blokkjait ellenőrzi. Kézzel: 0,729 · 1 + 3 · 0,081 · 3 + 3 · 0,009 · 5 + 0,001 · 5 = 1,598 bit három dobásra, dobásonként 0,533."
+          }
+        }
+      },
+      "symbols": {
+        "entropy_L": "a kódszavak átlagos hossza",
+        "entropy_H": "entrópia",
+        "entropy_p": "az i. karakter aránya",
+        "entropy_l": "az i. karakter kódszavának hossza",
+        "entropy_n": "hányszor áll az i. karakter a szövegben",
+        "entropy_B": "az egész szöveg bitjei",
+        "entropy_L3": "a három dobáshoz tartozó szavak átlagos hossza",
+        "entropy_q": "a fej esélye"
+      }
+    }
+  }
+}

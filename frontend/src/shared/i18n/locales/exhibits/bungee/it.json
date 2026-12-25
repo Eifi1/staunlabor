@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "bungee": {
+      "at": {
+        "bridge": "Un ponte sopra un fiume. Una corda di fili di gomma è legata al parapetto e ai piedi di chi salta; finché non è caduto quanto è lunga, pende ad ansa accanto a lui.",
+        "jump": "Si lascia cadere. Prima cade libero, poi la corda si tende, si allunga, lo frena e lo rilancia in alto, ogni volta meno, finché resta appeso fermo.",
+        "question": "Scegliete chi salta, la lunghezza della corda, i suoi fili e l’altezza del ponte, e lasciatelo saltare: fin dove scende, basta il ponte, quanto forte tira la corda? E all’inizio cade davvero solo veloce quanto un sasso?"
+      },
+      "view_scene": "Il ponte di lato con la corda e chi salta, accanto la velocità e la trazione della corda nel tempo",
+      "view_fall": "L’accelerazione di chi salta finché la corda è lenta, secondo la profondità",
+      "view_trick": "La trazione nel punto più basso secondo la lunghezza a cui la corda è allungata",
+      "scene": {
+        "rope": "lunghezza della corda",
+        "lowest": "punto più basso",
+        "stone": "sasso",
+        "depth": "profondità sotto il ponte (m)"
+      },
+      "chart": {
+        "axis_t": "tempo (s)",
+        "speed": "velocità (m/s), verso il basso",
+        "pull": "trazione (pesi)"
+      },
+      "fall": {
+        "axis_y": "profondità, frazione della lunghezza della corda",
+        "axis_a": "accelerazione (g)",
+        "end": "{{g}} g alla fine della corda",
+        "heavy": "corda pesante quanto chi salta",
+        "caption": "L’accelerazione di chi salta in g finché la corda è lenta, secondo la sua profondità fino alla lunghezza della corda (Heck e colleghi, equazioni 7 e 10): continua questo salto, tratteggiata gli stessi fili tagliati così lunghi che la corda pesa quanto chi salta. Senza la massa della corda sarebbe ovunque 1 g, la caduta libera di un sasso."
+      },
+      "trick": {
+        "axis_s": "corda nel punto più basso, frazione della sua lunghezza",
+        "axis_n": "trazione in pesi corporei",
+        "mit": "MIT, 200 lb: {{n}}",
+        "riffi": "corda record: {{n}}",
+        "now": "questo salto: {{n}}",
+        "caption": "La trazione della corda nel punto più basso, in pesi corporei, secondo la lunghezza a cui è allungata: 2·(L + x)/x per una corda senza massa propria. Con la massa della sua corda questo salto sta un po’ sopra. Con loro l’esempio del MIT, 200 lb su quattro fili, e la corda record di Wikipedia, 249,9 m allungati a 610 m."
+      },
+      "play": {
+        "title": "Saltare",
+        "hint": "Avviate il salto, se volete al rallentatore. Ogni modifica rimette chi salta sul ponte.",
+        "jumper": "Chi salta",
+        "jumper_hint": "La sua massa. Chi pesa di più cade più in basso, ma meno che in proporzione, e sente uno strattone più dolce: 100 kg arrivano a 43,2 m e sentono 3,79 volte il loro peso. Il segno: 75 kg.",
+        "rope": "Lunghezza della corda",
+        "rope_hint": "A riposo. Gli stessi fili, tagliati più lunghi, scendono più in basso ma tirano quasi altrettanto forte: 10 m con 4,15 volte il peso, 40 m con 4,27. Il segno: 20 m.",
+        "cords": "Fili di gomma",
+        "cords_hint": "Fili secondo la norma militare statunitense, ciascuno 800 N per la sua lunghezza e 0,208 kg al metro: più fili, più rigida e più pesante. Un solo filo regge 75 kg con 2,79 volte il peso, ma solo a 71,3 m. Il segno: 4.",
+        "height": "Altezza del ponte",
+        "height_hint": "Sopra l’acqua; la corda deve essere molto più corta. Il segno: 50 m, come nell’esempio del MIT.",
+        "mass": "Massa della corda",
+        "mass_on": "contata",
+        "mass_off": "trascurata",
+        "caption": "A sinistra il ponte di lato con la profondità in metri, l’acqua sotto, la corda ad ansa finché è lenta e dritta appena tira, tratteggiate la sua lunghezza e il punto più basso; finché la corda è lenta, un sasso cade accanto. A destra la velocità (positiva verso il basso) e la trazione della corda in pesi corporei nei primi 30 s.",
+        "lowest_tile": "Punto più basso",
+        "clear_tile": "Resta fino all’acqua",
+        "pull_tile": "Trazione massima",
+        "weights_tile": "In pesi corporei",
+        "end_tile": "Alla fine della corda",
+        "earlier_tile": "Prima di un sasso",
+        "mass_tile": "Massa della corda",
+        "rebound_tile": "Primo rimbalzo fino a",
+        "hang_tile": "Infine appeso a",
+        "status": {
+          "water": "Troppo lunga: chi salta scenderebbe fino a {{lowest}} m e finirebbe {{depth}} m sott’acqua. Accorciate la corda o prendete più fili.",
+          "ready": "Pronto: {{kg}} kg su {{cords}} fili da {{rope}} m ({{mass}} kg di corda), a {{height}} m sopra l’acqua.",
+          "falling": "La corda pende ancora lenta, e chi salta cade con {{g}} g: più veloce di un sasso, perché la corda che cade lo trascina.",
+          "free": "La corda pende ancora lenta. Senza la sua massa chi salta cade libero come un sasso, con 1 g.",
+          "stretching": "La corda è tesa e si allunga: tira con {{n}} volte il peso.",
+          "bouncing": "Lo rilancia indietro. Il punto più basso era a {{lowest}} m, la trazione lì {{pull}} volte il peso; ogni rimbalzo è più basso.",
+          "hanging": "Resta appeso fermo a {{hang}} m."
+        }
+      },
+      "model": {
+        "intro": "Il modello segue chi salta in tre tratti: cade finché la corda è lenta; la corda tesa si allunga come una molla che tira soltanto; e lo rilancia, e la gomma perde ogni volta un po’ di energia.",
+        "cords": "La corda è intrecciata da n fili di corda elastica militare statunitense (MIL-C-5651D). La costante elastica di un filo per la sua lunghezza, kL, va da 800 a 1500 N (l’esempio del MIT prende 800 N), e pesa 14 lb ogni 100 ft. Così la corda tira come una molla k e pesa m: una più lunga degli stessi fili è più morbida e più pesante.",
+        "cords_numbers": "Quattro fili da 20 m: k = 160 N/m, 3,2 kN allungano la corda al doppio della sua lunghezza, e pesa 16,7 kg, μ = 0,222 per chi salta con 75 kg.",
+        "fall": "Finché la corda è lenta, pende ad ansa: un lato pende fermo dal ponte fino alla curva, l’altro cade con chi salta, e i suoi elementi si fermano nella curva, che scende a metà velocità. Così calcolano Heck, Uylings e Kędzierska (2010): chi salta accelera più di g, tanto più quanto più pesante è la corda e quanto più è già caduto.",
+        "speed": "Risolto, dà la sua velocità a ogni profondità. Alla fine della corda ha anche l’energia che la corda ha perso cadendo, m·g·L/4, e cade con a(L).",
+        "speed_numbers": "Per il salto di questa pagina 1,117 g alla fine della corda: ci arriva dopo 2,002 s, 17,5 ms prima di un sasso, a 20,3 m/s invece di 19,8. Con una corda pesante quanto chi salta sono 1,625 g; il blocco di legno degli studenti, su una catena 5,44 volte più pesante, cadeva alla fine con 7,42 g.",
+        "energy": "Una volta tesa, la corda si allunga di x finché chi salta si ferma. Senza aria e senza perdite nella discesa, tutta l’altezza della caduta sta allora nell’allungamento della corda: quella di chi salta, L + x, e quella della corda stessa.",
+        "energy_numbers": "Per il salto di questa pagina x = 19,3 m: il punto più basso è 39,3 m sotto il ponte, la corda allungata al 196 % della sua lunghezza, e restano 10,7 m fino all’acqua. Senza la massa della corda sarebbero 38,9 m. Chi pesa 100 kg arriva a 43,2 m: un terzo più pesante, ma solo 1,21 volte l’allungamento.",
+        "pull": "Lì la corda tira con k·x. Diviso per M·g, resta solo quanto è allungata: quanto è forte lo strattone lo mostra l’allungamento da solo.",
+        "pull_numbers": "Qui 3,08 kN, 4,19 volte il peso di chi salta. Si è misurato meno: all’anca di dieci saltatori 2,7 g in media, 3,0 g al massimo (Fehren, Stallkamp e Nicol, 1998), su corde sconosciute; il modello non perde nulla nella discesa.",
+        "hang": "Alla fine chi salta resta appeso dove la corda porta il suo peso, e le piccole oscillazioni lì durano T_p.",
+        "hang_numbers": "Qui 24,6 m sotto il ponte, una piccola oscillazione 4,30 s. Il primo rimbalzo lo rilancia fino a 7,4 m sotto il ponte, ben sopra la fine della corda."
+      },
+      "symbols": {
+        "k": "costante elastica della corda",
+        "n": "numero di fili",
+        "kL": "costante elastica di un filo per la sua lunghezza",
+        "L": "lunghezza della corda a riposo",
+        "m": "massa della corda",
+        "lambda": "massa di un filo al metro",
+        "a": "accelerazione di chi salta, verso il basso",
+        "g": "accelerazione di gravità",
+        "mu": "massa della corda su quella di chi salta",
+        "v": "velocità di chi salta, verso il basso",
+        "y": "profondità sotto il ponte",
+        "M": "massa di chi salta",
+        "aL": "accelerazione alla fine della corda",
+        "x": "allungamento della corda nel punto più basso",
+        "T": "trazione della corda",
+        "xh": "allungamento quando chi salta è appeso fermo",
+        "Tp": "periodo di una piccola oscillazione",
+        "ydot": "velocità e accelerazione, verso il basso",
+        "tL": "istante in cui la corda è tesa per la prima volta",
+        "c": "smorzamento della corda quando si accorcia",
+        "zeta": "rapporto di smorzamento, ipotizzato 0,1"
+      },
+      "computed": {
+        "system": "Tutto il modello è un’equazione del secondo ordine per la profondità y: finché la corda non è tesa per la prima volta, l’equazione di Heck e colleghi; poi la corda tira finché è più lunga di L, e altrimenti chi salta cade libero.",
+        "equation": "La gomma restituisce meno di quanto ha ricevuto: accorciandosi, la corda tira c·|v| di meno, con ζ = 0,1 (ipotizzato), e allungandosi con tutta la forza. Così la prima caduta non perde nulla, e ogni rimbalzo è più basso.",
+        "solved": "Si risolve con il metodo di Runge-Kutta a passi di 1 ms. L’istante in cui la corda si tende per la prima volta e ogni punto di inversione si trovano dentro il loro passo dimezzandolo; lì l’accelerazione salta. Il browser calcola gli stessi passi.",
+        "left_out": "Trascurati: la resistenza dell’aria, che a 20 m/s frena già in modo sensibile; la massa della corda una volta tesa, e la sua ansa dopo la prima caduta; la vera curva della gomma, che non è dritta e dipende da velocità e temperatura; lo slancio del salto, la statura di chi salta, il suo oscillare e l’imbracatura."
+      },
+      "sweet": {
+        "trick": "Quanto forte tira la corda in fondo lo dice soltanto quanto è allungata. L’altezza della caduta, L + x, sta nell’allungamento, ½·k·x², e da lì la trazione è k·x = 2·M·g·(L + x)/x. Allungata al doppio della sua lunghezza una corda tira con 4 volte il peso, al triplo con 3. Gli stessi fili, tagliati più lunghi, si allungano nella stessa proporzione: scendono più in basso ma non strattonano più forte. Solo più fili o chi pesa meno rendono lo strattone più duro.",
+        "numbers": "L’esempio del MIT, 200 lb su quattro fili da 20 m: 41,48 m di profondità, il 207 % della lunghezza, 3436 N, 3,86 volte il peso. La corda record di Wikipedia, 249,9 m allungati a 610 m, al 244 %: 3,39 volte, se se ne trascura la massa."
+      }
+    },
+    "checks": {
+      "cases": {
+        "bungee": {
+          "mit": {
+            "title": "200 lb su quattro fili: 41,48 m",
+            "setting": "Chi salta con 200 lb (90,7 kg) su quattro fili da 20 m, kL insieme 3200 N, massa della corda trascurata; il ponte a 50 m.",
+            "reads": "L’esempio del MIT: le corde elastiche secondo la norma militare statunitense hanno un kL di circa 800–1500 N, chi salta ne intreccia da tre a cinque, e ci si deve aspettare che la corda si allunghi fino a circa il 210 % della sua lunghezza; senza resistenza dell’aria, perdite e massa della corda. TU Delft: tesa, all’energia potenziale si aggiunge ½·k·(r − l)²; lenta, la corda non regge nulla.",
+            "why": "Verifica il punto più basso che trova la simulazione della pagina, Runge-Kutta a passi di 1 ms, contro l’energia a mano: x = 21,48 m, 41,48 m sotto il ponte, il 207 % della lunghezza, 8,5 m sopra l’acqua."
+          },
+          "same": {
+            "title": "150 lb su tre fili: altrettanto in basso",
+            "setting": "Chi salta con 150 lb (68,0 kg) su tre fili da 20 m, per il resto come nell’esempio del MIT.",
+            "reads": "L’esempio del MIT chiede se la forma della soluzione mostra che 150 lb su tre fili e 250 lb su cinque arrivano in basso quanto 200 lb su quattro.",
+            "why": "Verifica la simulazione della pagina per 150 lb su tre fili contro il punto più basso di 200 lb su quattro, a mano: su ogni filo vengono 50 lb, kL/(m·g) è lo stesso e quindi anche l’allungamento, 41,48 m."
+          },
+          "pull": {
+            "title": "La trazione massima: 3436 N",
+            "setting": "Come nell’esempio del MIT: 200 lb su quattro fili da 20 m, massa della corda trascurata.",
+            "reads": "L’esempio del MIT, parte B: qual è la forza massima sulla persona di 200 lb su quattro fili? TU Delft: la corda è una molla di costante k che lavora solo a trazione. Misurato su dieci saltatori: 2,7 g in media, 3,0 g al massimo (Fehren e colleghi).",
+            "why": "Verifica la trazione della corda che la simulazione della pagina trova nel punto più basso contro (kL/L)·x a mano: 160 N/m · 21,48 m = 3436 N, 3,86 volte il peso. La forza netta che sente la persona è minore del suo peso; le misure stanno sotto, perché il modello non perde nulla nella discesa."
+          },
+          "heavy": {
+            "title": "Una corda pesante quanto chi salta: 1,625 g",
+            "setting": "Chi salta con 50 kg su quattro fili da 60 m che pesano insieme 50,0 kg, massa contata; il ponte a 220 m.",
+            "reads": "Heck e colleghi: l’accelerazione nell’istante in cui il blocco è caduto quanto è lungo l’elastico è a = g·(1 + μ·(4 + μ)/8), μ il rapporto fra le masse dell’elastico e del blocco. Una corda elastica militare pesa 14 lb ogni 100 ft.",
+            "why": "Verifica l’accelerazione che la simulazione della pagina trova nell’istante in cui la corda si tende contro l’equazione 1 a mano: μ = 1,00005, 1 + 5/8 = 1,625 g."
+          },
+          "earlier": {
+            "title": "Alla fine della corda dopo 2,0021 s, 17,5 ms prima di un sasso",
+            "setting": "Il salto della pagina: 75 kg su quattro fili da 20 m, 16,7 kg di corda.",
+            "reads": "Heck e colleghi: l’equazione 10 dà v² secondo la profondità y. Per il tempo di caduta danno solo i limiti: √(2L/g) senza la massa della corda, 0,847·√(2L/g) per la sola catena.",
+            "why": "Verifica il tempo dopo il quale la simulazione della pagina trova la corda tesa contro l’equazione 10 integrata a mano (regola del punto medio, 20 000 passi): 2,0021 s, 17,5 ms prima dei 2,0196 s di un sasso.",
+            "step": "Nessuna fonte dà il tempo stesso. Con v dall’equazione 10, dt = dy/v; dopo y = L·u², dy = 2L·u·du, l’integranda è liscia."
+          }
+        }
+      },
+      "symbols": {
+        "bungee_x": "allungamento nel punto più basso",
+        "bungee_kL": "costante elastica per lunghezza a riposo",
+        "bungee_L": "lunghezza della corda a riposo",
+        "bungee_m": "massa di chi salta",
+        "bungee_T": "trazione della corda",
+        "bungee_aL": "accelerazione alla fine della corda",
+        "bungee_mu": "massa della corda su quella di chi salta",
+        "bungee_n": "numero di fili",
+        "bungee_lambda": "massa di un filo al metro",
+        "bungee_M": "massa di chi salta",
+        "bungee_tL": "tempo fino alla fine della corda",
+        "bungee_y": "profondità sotto il ponte",
+        "bungee_v": "velocità di chi salta"
+      }
+    }
+  }
+}

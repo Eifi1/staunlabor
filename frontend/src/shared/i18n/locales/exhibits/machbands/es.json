@@ -1,0 +1,149 @@
+{
+  "experiments": {
+    "machbands": {
+      "at": {
+        "picture": "A la izquierda un gris oscuro uniforme, a la derecha uno claro uniforme, y en medio una transición. Donde empieza suele verse una línea oscura; donde termina, una clara. Ninguna de las dos está dibujada.",
+        "try": "Pase el medidor por encima: a la izquierda y a la derecha de la transición la luz es la misma en todas partes. Tape la transición, o hágala más estrecha hasta que solo quede un borde duro. Quien mide son sus propios ojos; la página no guarda ni envía nada.",
+        "history": "El físico Ernst Mach describió las franjas en 1865. Sospechaba que las células vecinas de la retina se inhiben unas a otras. En 1956 Hartline, Wagner y Ratliff midieron una inhibición así en el ojo del cangrejo herradura: la luz sobre un vecino atenúa la respuesta de una faceta del ojo, y tanto más cuanto más cerca está."
+      },
+      "view": "Gris oscuro a la izquierda, gris claro a la derecha, en medio una transición; debajo, la curva de la luz con el medidor",
+      "view_covered": "Una hoja gris tapa la transición y quedan dos superficies uniformes; debajo, la curva de la luz",
+      "chart": {
+        "subtraction": "una resta",
+        "evened": "nueve filtros",
+        "band": "altura de la línea clara, % de la diferencia",
+        "ramp": "anchura de la transición, % de la imagen",
+        "caption": "A qué altura dibujan los dos cálculos la línea clara, con los valores iniciales. En el extremo izquierdo está el borde duro."
+      },
+      "play": {
+        "title": "El ojo contra el medidor",
+        "hint": "Primero solo mire. Después tape la transición, conviértala en un borde duro y añada los cálculos.",
+        "cover": "Tapar",
+        "uncover": "Destapar",
+        "harden": "Borde duro",
+        "soften": "Transición",
+        "curve": "Curva bajo la imagen",
+        "curve_light": "solo la luz",
+        "curve_subtraction": "una resta",
+        "curve_evened": "nueve filtros",
+        "caption_light": "Arriba, la imagen; debajo, la luz a lo largo de ella, en tanto por ciento del blanco. La curva no tiene ningún pico: a la izquierda y a la derecha es plana.",
+        "caption_subtraction": "En color, lo que queda de un lugar cuando se resta una parte de la luz que lo rodea. En los extremos de la transición la curva se pasa, mientras se reste algo.",
+        "caption_evened": "En color, la respuesta de nueve filtros de distinta anchura, igualados entre sí. En los extremos de una transición hay picos; en el borde duro, casi ninguno.",
+        "ramp": "Anchura de la transición",
+        "ramp_hint": "En tanto por ciento de la anchura de la imagen. 0 es un borde duro.",
+        "meter": "Lugar del medidor",
+        "meter_hint": "De izquierda a derecha, en tanto por ciento de la anchura de la imagen. Mide la luz de la imagen, también debajo de la hoja.",
+        "share": "Parte que se resta",
+        "share_hint": "Qué parte de la luz media de alrededor se resta. El valor inicial del 30 % es supuesto, no medido.",
+        "reach": "Alcance de la resta",
+        "reach_hint": "Hasta dónde se promedia alrededor: la desviación estándar de una campana de Gauss, en tanto por ciento de la anchura de la imagen. El valor inicial del 3 % también es supuesto.",
+        "light_tile": "Luz en el medidor",
+        "level": "valor de gris {{n}} de 255",
+        "subtraction_tile": "Línea clara, una resta",
+        "evened_tile": "Línea clara, nueve filtros",
+        "reads": "en % de la diferencia entre claro y oscuro; en el medidor el cálculo da {{v}} %",
+        "status": {
+          "covered": "La transición está tapada. Quedan dos superficies uniformes: a la izquierda el 10 % de la luz del blanco, a la derecha el 70 %.",
+          "edge": "Un borde duro: en los experimentos no se vieron aquí tales líneas.",
+          "edge_subtraction": "La resta sencilla espera justo aquí las más fuertes; los nueve filtros, casi ninguna.",
+          "edge_nothing": "No se resta nada, así que la resta no espera líneas en ninguna parte; los nueve filtros, aquí casi ninguna.",
+          "narrow": "Una transición estrecha: las líneas también se estrechan. En el borde duro, según los experimentos, desaparecen.",
+          "ramp": "¿Ve una línea oscura en el extremo inferior de la transición y una clara en el superior? Ninguna de las dos está en la imagen."
+        }
+      },
+      "model": {
+        "intro": "El ojo no es un fotómetro. Ya en la retina hay células que responden a diferencias: la luz en su lugar las excita, la luz de al lado las inhibe. La página lo calcula de dos maneras, a lo largo de una sola línea de la imagen.",
+        "reading": "La resta sencilla: la luz del lugar menos una parte de la luz media de alrededor. El denominador hace que una superficie uniforme dé su propia luz. Junto al extremo superior de la transición, un lado es aún más oscuro; se resta menos y el lugar parece más claro. En el extremo inferior ocurre lo contrario.",
+        "overshoot": "Esto es lo que se pasa la curva, como parte de la diferencia entre claro y oscuro: I en el borde duro, II en el extremo de una transición al menos tres veces más ancha que el alcance. Con los valores iniciales son el 21,4 % y el 2,6 %.",
+        "fails": "Así salen líneas en el lugar correcto. Pero en el borde duro deberían ser las más fuertes, y justo ahí no se vio ninguna en los experimentos. La resta sencilla, por sí sola, no basta. En 2014 Frederick Kingdom propuso un cálculo que acierta en ambos casos.",
+        "filter": "Toma nueve filtros, cada uno el doble de ancho que el anterior. Cada uno responde sobre todo donde la luz cambia de pendiente: claro en el extremo superior, oscuro en el inferior. Esta es la respuesta de un filtro a una imagen que sube 1. En un borde duro los nueve responden con la misma fuerza; en una transición, los estrechos menos que los anchos.",
+        "evening": "Después iguala los filtros entre sí: al que responde fuerte se le atenúa más. En una transición los filtros estrechos salen así mejor parados y los extremos destacan. En un borde duro todos son igual de fuertes, así que nada se desplaza.",
+        "result": "En este modelo, en la transición de los valores iniciales hay una línea del 5,9 %, y en el borde duro queda un 1,3 %. Ese resto es un descenso ancho y suave, no una línea. Según Kingdom, en un borde duro sí se ve un aclaramiento y un oscurecimiento leves y anchos, que no cuentan entre las líneas de Mach. En el modelo surgen porque faltan filtros aún más anchos.",
+        "others": "Con esto la cuestión no está decidida. Otros modelos hacen que el cerebro descomponga la imagen en bordes y barras, y otros explican las líneas por la costumbre, porque las superficies curvas llevan a menudo de verdad tales reflejos. El propio Kingdom escribe que su cálculo aún debe ponerse a prueba con nuevas mediciones. Y una escalera de grises uniformes, que a menudo se confunde con las franjas de Mach, es otra ilusión: 14 de 23 personas vieron desiguales sus escalones, y ante un degradado en sentido contrario ya nadie, aunque la escalera era la misma.",
+        "hermann_link": "También allí la resta ayuda solo a medias:",
+        "samegrey_link": "La misma comparación con el entorno, para superficies enteras:"
+      },
+      "symbols": {
+        "R": "lo que comunica la célula, como luz",
+        "L": "luz en el lugar, parte del blanco",
+        "w": "parte que se resta, de 0 a 0,5",
+        "M": "luz media de alrededor, ponderada con una campana de Gauss",
+        "B": "altura de la línea clara, parte de la diferencia entre claro y oscuro",
+        "s": "alcance de la resta, desviación estándar",
+        "widths": "anchuras de imagen",
+        "W": "anchura de la transición",
+        "A": "respuesta del filtro",
+        "sigma": "anchura del filtro, de 0,007 a 1,79",
+        "uv": "distancia al extremo superior y al inferior de la transición",
+        "g": "ganancia del filtro",
+        "a": "su respuesta más fuerte a esta imagen",
+        "mean": "media de las nueve respuestas más fuertes",
+        "k": "fuerza de la igualación, 0,5",
+        "L0": "luz de la superficie oscura y diferencia con la clara",
+        "x": "lugar, desde el centro de la transición",
+        "J": "media de una pendiente que empieza en cero",
+        "phi": "campana de Gauss y el área a su izquierda"
+      },
+      "computed": {
+        "system": "Aquí nada se mueve, así que no hay ecuación en el tiempo. En la transición la luz sube en línea recta; la pantalla recibe para ello valores de gris según la curva sRGB, 89 a la izquierda y 218 a la derecha.",
+        "mean": "En una transición recta la media de alrededor tiene una fórmula cerrada, deducida aquí. En el borde duro queda de ella el área bajo la campana.",
+        "nine": "Tampoco los nueve filtros necesitan una suma sobre la imagen. Solo su respuesta más fuerte se busca dividiendo por la mitad una y otra vez. Los datos de Kingdom no encajan del todo: nueve filtros de 0,007 a 0,43 anchuras de imagen no pueden duplicarse cada vez. La página conserva el número y la duplicación, y el más ancho mide entonces 1,79. Como respuesta más fuerte toma el valor máximo. La altura de una línea es aquí el valor más alto a partir del extremo de la transición, menos el valor una décima parte de la imagen más allá.",
+        "left_out": "Se omite: la borrosidad del ojo, la distancia a la pantalla, la segunda dirección de la imagen y que la respuesta del ojo no crece en proporción a la luz. La pantalla dibuja la transición en 129 pasos como mucho; si es ancha, pueden verse pasos finos. Números iguales son luz igual solo en una pantalla que brille lo mismo en todas partes."
+      },
+      "sweet": {
+        "trick": "El truco: el ojo comunica sobre todo dónde cambia algo. En una superficie uniforme un lugar es como su vecino; en el extremo de la transición, ya no. Allí la curva de la luz se dobla, y el ojo hace de ese quiebro una línea. Así destacan los contornos, aunque la diferencia sea débil.",
+        "edge": "Basta un quiebro; un salto, no: en el borde duro las líneas desaparecen. Ahí se separan los dos cálculos. Con la resta sencilla la línea crece sin cesar cuanto más se estrecha la transición. Con los nueve filtros es más alta en el 14 % de la anchura de la imagen y luego baja."
+      }
+    },
+    "checks": {
+      "cases": {
+        "machbands": {
+          "grey": {
+            "title": "70 % de luz: valor de gris 218",
+            "setting": "Valores iniciales.",
+            "reads": "Para el 70 % de la luz del blanco la curva sRGB da 217,8.",
+            "why": "Comprueba que la superficie clara tiene de verdad en la pantalla la luz que muestra la curva. Los valores de gris son números enteros."
+          },
+          "two_spreads": {
+            "title": "Transición de dos alcances: 8,4 %",
+            "setting": "Transición 5 %, alcance 2,5 %, se resta el 30 %.",
+            "reads": "Dentro de dos desviaciones estándar está el 95,45 % de una campana de Gauss; su altura es conocida.",
+            "why": "Comprueba la resta sencilla en el extremo superior de una transición con valores conocidos de la campana.",
+            "step": "Más allá de dos desviaciones estándar está toda la superficie oscura, (1 − 0,9545)/2. La propia pendiente añade (φ(0) − φ(2))/2. En total al entorno le falta el 19,5 % de la diferencia; por 0,3/0,7 da el 8,4 %."
+          },
+          "hard": {
+            "title": "Borde duro, se resta la mitad: 50 %",
+            "setting": "Borde duro, se resta el 50 %, alcance 2 %.",
+            "reads": "Según Kingdom, un solo filtro predice las franjas más fuertes en los bordes duros, donde no aparece ninguna.",
+            "why": "Comprueba la predicción en la que fracasa la resta sencilla.",
+            "step": "Justo en el borde, la mitad del entorno es oscura. Falta, pues, la mitad de la diferencia; por w/(1 − w) = 1 da el 50 %."
+          },
+          "filter": {
+            "title": "Un filtro en la transición: 0,28",
+            "setting": "Valores iniciales; el cuarto filtro, el 5,6 % de la anchura de la imagen, en el extremo superior de la transición.",
+            "reads": "La ecuación 1 de Kingdom da la forma del filtro.",
+            "why": "Comprueba la fórmula cerrada de la página con la suma sobre la imagen.",
+            "step": "El filtro de la ecuación 1 se coloca sobre la transición en 40 000 tiras y se multiplica por la luz de cada una; la suma es la respuesta."
+          },
+          "alike": {
+            "title": "Borde duro: igualar no cambia nada",
+            "setting": "Borde duro; lo demás, valores iniciales.",
+            "reads": "Todos los filtros responden a un borde duro con la misma fuerza, así que igualarlos no desplaza nada entre ellos.",
+            "why": "Comprueba por qué los nueve filtros no dibujan líneas en el borde duro: el más estrecho y el más ancho reciben la misma ganancia."
+          }
+        }
+      },
+      "symbols": {
+        "machbands_n": "valor de gris, de 0 a 255",
+        "machbands_B": "altura de la línea clara, parte de la diferencia",
+        "machbands_w": "parte que se resta",
+        "machbands_phi": "altura de la campana de Gauss",
+        "machbands_A": "respuesta del filtro",
+        "machbands_F": "filtro según la ecuación 1 de Kingdom",
+        "machbands_S": "imagen que sube de 0 a 1",
+        "machbands_y": "lugar dentro del filtro",
+        "machbands_g": "ganancia del filtro más estrecho y del más ancho"
+      }
+    }
+  }
+}

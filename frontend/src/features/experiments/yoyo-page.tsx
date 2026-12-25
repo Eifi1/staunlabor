@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/yoyo";
 import { ExhibitFrame } from "./exhibit-frame";
 import { startsRunning, useRunning } from "./play";
 import { RestartButton, RunPauseButton } from "./play-controls";
@@ -54,6 +55,7 @@ export function YoyoPage() {
   return (
     <ExhibitFrame
       exhibit="yoyo"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.yoyo.at.reel")}</p>

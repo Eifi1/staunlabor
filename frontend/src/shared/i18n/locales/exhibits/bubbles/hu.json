@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "bubbles": {
+      "at": {
+        "column": "Egy magas üvegoszlop tiszta, nagyon sűrű szilikonolajjal van tele. Alul, az alján egy fúvóka légbuborékokat enged az olajba.",
+        "slow": "A buborékok olyan lassan emelkednek, hogy szemmel követhetők, és közben szinte tökéletesen gömbölyűek maradnak.",
+        "second": "Küldjön egy második buborékot az első után. Ha a második nagyobb, utoléri az elsőt, és a kettőből egyetlen buborék lesz. Miért gyorsabb a nagyobb?"
+      },
+      "view_scene": "Az olajoszlop a két buborékkal, mellette a magasságuk az idő függvényében",
+      "view_trick": "Milyen gyorsan emelkedik egy buborék az átmérője függvényében",
+      "play": {
+        "title": "Két buborék felengedése",
+        "hint": "Állítsa be az olajat és a két buborékot; a buborékok maguktól emelkednek. Az „Egyforma” a második buborékot akkorára teszi, mint az első, a „Második kétszer akkora” kétszer akkorára. A tempó gyorsabban futtatja az időt.",
+        "equal": "Egyforma",
+        "double": "Második kétszer akkora",
+        "surface": "A buborékok felszíne",
+        "surface_clean": "Tiszta",
+        "surface_rigid": "Merev",
+        "viscosity": "Az olaj sűrűsége",
+        "viscosity_hint": "A szilikonolaj kinematikai viszkozitása; 1 mm²/s egyenlő 1 cSt-vel, a címkén szereplő egységgel. Tízszer sűrűbb olaj, tízszer lassabb buborékok. A jelek: 1000 mm²/s, mint ezen az oldalon, és 10 000 mm²/s.",
+        "first": "Első buborék, átmérő",
+        "first_hint": "Mekkora az elsőként emelkedő buborék. A jel: 4 mm, mint ezen az oldalon.",
+        "second": "Második buborék, átmérő",
+        "second_hint": "Mekkora az utána emelkedő buborék. A jelek: 4 mm, akkora, mint az első, és 6 mm, mint ezen az oldalon.",
+        "delay": "Második buborék ennyivel később",
+        "delay_hint": "Hány másodperccel az első után hagyja el a második buborék a fúvókát. A jel: 10 s, mint ezen az oldalon.",
+        "caption": "Balra az oszlop, a fúvókától a felszínig 1 m, a magasságok cm-ben; a buborékok nagyítva látszanak (nagyítás: {{times}}×). A második szaggatottan vár a fúvókánál, amíg el nem indul. Jobbra minden buborék magassága az idő függvényében; a ponttól kezdve a kettő egy buborékként emelkedik tovább.",
+        "first_tile": "Első buborék",
+        "second_tile": "Második buborék",
+        "ratio": "Második gyorsabb",
+        "catch_tile": "Utolérés ennyi idő után",
+        "height_tile": "Utolérés magassága",
+        "never": "nem az oszlopban",
+        "re": "A nagyobb Reynolds-száma",
+        "flat": "Szélesebb, mint magas",
+        "slower": "Tehetetlenséggel lassabb",
+        "clean_only": "csak tiszta buborékokra",
+        "tau": "Felgyorsulási idő τ",
+        "status": {
+          "caught": "A második buborék gyorsabban emelkedik (sebességarány: {{ratio}}), és {{t}} s után utoléri az elsőt, {{h}} cm-rel a fúvóka fölött. Együtt egyetlen {{d}} mm-es buborékként emelkednek tovább, {{v}} mm/s sebességgel.",
+          "at_once": "A második buborék már a fúvókánál megérinti az elsőt: a kettőből azonnal egyetlen {{d}} mm-es buborék lesz, amely {{v}} mm/s sebességgel emelkedik.",
+          "too_late": "A második buborék gyorsabban emelkedik (sebességarány: {{ratio}}), de az első eléri a felszínt, mielőtt utolérné: ekkor még {{gap}} cm van köztük.",
+          "equal": "Az egyforma buborékok egyformán gyorsak, mindkettő {{v}} mm/s: a távolság köztük {{gap}} cm marad, amíg az első fel nem ér.",
+          "behind": "A második buborék kisebb és lassabb (sebességarány: {{ratio}}): lemarad, és amikor az első felér, {{gap}} cm van köztük."
+        }
+      },
+      "chart": {
+        "axis_t": "idő ({{unit}})",
+        "axis_h": "magasság (cm)",
+        "caught": "utolérve"
+      },
+      "trick": {
+        "caption": "Milyen gyorsan emelkedik egy buborék az oldal olajában az átmérője függvényében: tisztán (folytonos) és merev felszínnel (szaggatott). Mindkettő parabola: kétszeres átmérő, négyszeres sebesség. A pontok a két buborék.",
+        "axis_d": "átmérő (mm)",
+        "axis_v": "mm/s",
+        "rigid": "merev",
+        "clean": "tiszta",
+        "dot": "{{n}}: {{v}} mm/s"
+      },
+      "model": {
+        "intro": "A buborék azért emelkedik, mert a kiszorított olaj nehezebb a benne lévő levegőnél. Az olaj annál jobban fékezi, minél gyorsabban emelkedik. Egy pillanat múlva a felhajtóerő és a súrlódás egyensúlyba kerül, és a buborék egyenletesen emelkedik.",
+        "balance": "Felhajtóerő egyenlő súrlódás: a felhajtóerő a buborék térfogatával, R³-nel nő, a súrlódás a sűrű olajban csak a sugarával, R-rel és a sebességével, u-val. Merev felszínű gömbre k = 6 (Stokes), tiszta buborékra k = 4.",
+        "hadamard": "Hadamard és Rybczynski (1911): ilyen gyorsan emelkedik egy gáz- vagy folyadékgömb egy másik folyadékban. Mivel a levegő viszkozitása több mint ötvenezerszer kisebb az olajénál, gyakorlatilag g·R²/(3ν) marad: a sebesség a méret négyzetével nő.",
+        "hadamard_numbers": "Az oldal olajában, 1000 mm²/s és 970 kg/m³ mellett egy 4 mm-es buborék 13,1 mm/s, egy 6 mm-es 29,4 mm/s sebességgel emelkedik: másfélszer akkora, 2,25-ször olyan gyors. A buborékban lévő levegő, 1,18 kg/m³, csak 0,12 %-ot vesz el a felhajtóerőből.",
+        "surface": "Milyen felszín? Egy tiszta buborék bőrén az olaj elcsúszik, a benne lévő levegő vele együtt kering, és a súrlódás kisebb. Vízben már szappan- vagy szennyeződésnyomok is összegyűlnek a kis buborékokon, és merevvé teszik a bőrüket; ekkor szilárd gömbként emelkednek. A szilikonolaj apoláris: Takemura, Magnaudet és Dimitrakopoulos (2009) szilikonolajos kísérleteikben semmi szennyeződést nem találtak, és a súrlódás tiszta buborékoknak felelt meg. Ezért az oldal buborékai tiszták.",
+        "stokes": "Stokes (1851): egy merev felszínű gömb csak ennek a sebességnek a kétharmadával emelkedik.",
+        "stokes_numbers": "Merev felszínnel a 4 mm-es buborék 13,1 mm/s helyett 8,7 mm/s sebességgel emelkedne.",
+        "catch_intro": "Mindkét buborék ugyanabból a fúvókából indul, a második Δt-vel később, és mindegyik a saját sebességével emelkedik. A második akkor érinti meg az elsőt, amikor a középpontjaik távolsága a sugaraik összegére csökkent; ekkor egyetlen, mindkettő térfogatával bíró buborékká válnak.",
+        "catch": "A magasságok egyenesek az időben; ahol a második a sugarakig megközelíti az elsőt, ott utolérte. Az új buborék térfogata a kettőé, ezért d³ = d₁³ + d₂³.",
+        "catch_numbers": "Ezen az oldalon az első buborék 130,6 mm magasan van, amikor a második elindul; felszíneik között 125,6 mm van. A második 16,3 mm/s-mal gyorsabb, és 7,7 s múlva éri el az elsőt, 17,7 s-mal az első indulása után, 22,7 cm-rel a fúvóka fölött. Az új, 6,5 mm-es buborék 34,9 mm/s sebességgel emelkedik tovább, és 39,8 s után ér fel; az első egyedül 76,6 s alatt ért volna fel.",
+        "equal": "Az egyforma buborékok egyformán gyorsak, és sosem érik utol egymást. Kúszó áramlásban ez akkor is igaz, ha figyelembe vesszük, hogy minden buborék magával húz olajat, amely a másikat is viszi: két egyforma gömb megtartja a távolságát (Stimson és Jeffery, 1926). Tehát a méret az, ami miatt a második buborék behozza az elsőt. Némi tehetetlenséggel ez már nem egészen igaz: Steinberger, Pruppacher és Neiburger (1968) két egyforma gömböt ejtett egymás után, 0,06 és 0,22 közötti Reynolds-számoknál, és a hátsó gyorsabban esett. Az oldal 6 mm-es buboréka 0,18-as értékével ebbe a tartományba esik: így az egyforma buborékok is lassan egymásra találhatnak az oszlopban. Ezt az oldal elhagyja.",
+        "inertia_intro": "Tehetetlenség nélkül egy emelkedő buborék gömb marad, akármekkora is (Taylor és Acrivos, 1964). Némi tehetetlenséggel, 1 alatti Reynolds- és Weber-számnál kissé ellapul és kicsit lassul.",
+        "inertia": "A Reynolds-szám a tehetetlenséget a súrlódással, a Weber-szám a tehetetlenséget a felületi feszültséggel veti össze. Taylor és Acrivos szerint a buborék χ-szer olyan széles, mint amilyen magas, és a közegellenállási tényezője, C_D, Re/8 + We/12-vel nő.",
+        "inertia_numbers": "Az oldal 6 mm-es buborékára Re = 0,18, és az olaj 21 mN/m-es felületi feszültségével We = 0,24: 3,7 %-kal szélesebb, mint magas, és 3,8 %-kal lassabban emelkedik, 29,4 mm/s helyett 28,3 mm/s sebességgel. Az oldal csúszkáival Re 0,2 alatt marad; Re = 1-ig Stokes 10 %-on belül pontos. Az oldal a buborékokat a tehetetlenség nélküli sebességgel emelteti; ezek a számok mutatják, mennyire jól illik ez."
+      },
+      "computed": {
+        "system": "Minden buborék egy elsőrendű differenciálegyenletet követ: u sebessége annál gyorsabban közelít az u∞ végsebességhez, minél messzebb van még tőle. Közben főleg a buborék körüli olaj gyorsul, annyi olaj, amennyi a buborék térfogatának felébe fér (a járulékos tömeg, Legendre és Zenit).",
+        "relax": "Az egyenlet lineáris, a megoldása exponenciális: τ idő után a buborék elérte végsebessége 63 %-át, 3τ után a 95 %-át. Tiszta buborékra τ = d²/(24ν), ha a levegő tömegét elhagyjuk.",
+        "relax_numbers": "A 4 mm-es buborékra az oldal olajában τ = 0,67 ms, a 6 mm-esre 1,5 ms: 2,0 ms után a kisebb elérte sebessége 95 %-át. Ezért az oldal minden buborékot azonnal a végsebességével indít.",
+        "solved": "Így minden buborék magassága egy egyenes, z = u·(t − t₀), és az időpont, amikor a második megérinti az elsőt, egy lineáris egyenlet megoldása: zárt képletek, időlépések nélkül. A böngésző ugyanazokat a sorokat számolja, mint a szerver.",
+        "left_out": "Elhagyva: a húzóerő, amelyet minden buborék a magával vitt olajon át a másikra kifejt (kúszó áramlásban csak a távolsággal csökken, és egyforma buborékoknál semmit sem változtat); a nyomban fellépő tolóerő némi tehetetlenségnél (Steinberger és munkatársai); a két egymást érintő buborék közti olajhártya, amelynek kifolyása eltart egy ideig, mielőtt összeolvadnak; az oszlop fala, amely lassítja a közeli buborékot; hogy a buborékok emelkedés közben kicsit nőnek, mert kevesebb olaj nehezedik rájuk; az olaj hőmérséklete (a gyártó viszkozitásai 25 °C-ra vonatkoznak); a felgyorsulás és az előzményerő."
+      },
+      "sweet": {
+        "trick": "A buborék felhajtóereje a térfogatával nő, vagyis az átmérője köbével. A súrlódás a sűrű olajban csak magával az átmérővel nő. Ezért a nagyobb buborék gyorsabban emelkedik, az átmérője négyzetével: kétszer akkora, négyszer olyan gyors. Ha az oszlop elég magas, a nagyobb mindig utoléri a kisebbet.",
+        "numbers": "Ezen az oldalon a második buborék másfélszer akkora, mint az első, 4 helyett 6 mm, és 2,25-ször olyan gyorsan emelkedik. Az egyforma buborékok egyformán gyorsak, és megtartják a távolságukat. Tízszer sűrűbb olajban minden tízszer lassabban emelkedik, az arány marad; egy 1 mm-es buboréknak 100 000 mm²/s-os olajban 34 óra kell a méterhez."
+      },
+      "symbols": {
+        "rho": "az olaj sűrűsége",
+        "rhob": "a buborékban lévő levegő sűrűsége",
+        "g": "nehézségi gyorsulás",
+        "R": "a buborék sugara",
+        "k": "súrlódási tényező: tiszta buborékra 4, merev gömbre 6",
+        "mu": "az olaj viszkozitása",
+        "u": "a buborék sebessége",
+        "mub": "a levegő viszkozitása",
+        "nu": "az olaj kinematikai viszkozitása",
+        "us": "merev felszínű gömb sebessége",
+        "z": "a középpontok magassága a fúvóka fölött",
+        "u12": "a két buborék sebessége",
+        "t": "az első buborék indulása óta eltelt idő",
+        "dt": "mennyivel később indul a második buborék",
+        "d12": "a két buborék átmérője",
+        "tc": "az időpont, amikor a második megérinti az elsőt",
+        "d": "az egyesült buborék átmérője",
+        "Re": "Reynolds-szám",
+        "We": "Weber-szám",
+        "sigma": "az olaj felületi feszültsége",
+        "chi": "a buborék szélessége osztva a magasságával",
+        "CD": "közegellenállási tényező",
+        "uinf": "végsebesség",
+        "tau": "felgyorsulási idő",
+        "V": "a buborék térfogata",
+        "trel": "a buborék elengedése óta eltelt idő"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bubbles": {
+          "hadamard": {
+            "title": "Hadamard–Rybczynski, 4 mm: 13,06 mm/s",
+            "setting": "Az oldal első buboréka, 4 mm, tiszta, KF-96-1,000cs szilikonolajban: 1000 mm²/s és 970 kg/m³ 25 °C-on.",
+            "reads": "Wikipédia: a Hadamard–Rybczynski-egyenlet egy folyadékban lassan mozgó gömb alakú buborék végsebességét adja meg, W_b = (2/3)·R²g(ρ_b − ρ₀)/μ₀·(μ₀ + μ_b)/(2μ₀ + 3μ_b); a felületi feszültséget és a tehetetlenséget elhanyagolja. Takemura és munkatársai a KF-96 szilikonolajban nem találtak szennyeződést; a súrlódás tiszta buborékoknak felelt meg. A levegő: ρ = pM/(RT) és μ = 2,791·10⁻⁷·T^0,7355.",
+            "why": "Az oldal első buborékának emelkedési sebességét ellenőrzi a forrás egyenletével, a gyártó adataival és 25 °C-os levegővel. Kézzel: (2/3) · (2 mm)² · 9,80665 m/s² · (970 − 1,18) kg/m³ / 0,97 Pa·s · (0,97 + 1,84·10⁻⁵)/(1,94 + 5,5·10⁻⁵) = 13,06 mm/s."
+          },
+          "stokes": {
+            "title": "Merev felszín, 4 mm: 8,71 mm/s",
+            "setting": "Ugyanaz a buborék merev felszínnel, mint egy szennyezett buborék.",
+            "reads": "Wikipédia: egy viszkózus folyadékban lévő részecske, amelyre csak a súlya, a felhajtóerő és a súrlódás hat, a v = (2/9)·(ρ_p − ρ_f)/μ·g·R² végsebességet éri el; ha ρ_p < ρ_f, felfelé. Legendre és Zenit: szennyezett buborékokra a szilárd gömb görbéje érvényes.",
+            "why": "A merev felszínt Stokes törvényével ellenőrzi: (2/9) · (970 − 1,18) kg/m³ / 0,97 Pa·s · 9,80665 m/s² · (2 mm)² = 8,71 mm/s, a tiszta buborékénak kétharmada."
+          },
+          "relaxation": {
+            "title": "Felgyorsulási idő, 4 mm: 0,667 ms",
+            "setting": "Az oldal első buboréka, 4 mm, tiszta, nyugalomból elengedve.",
+            "reads": "Legendre és Zenit: C_M = 1/2 járulékos tömeggel a buborék a du/dt + u/τ = −2g egyenletet követi, τ = d²/(24νK(Re)), kis Reynolds-számnál K = 1; u = u∞(1 − exp(−t/τ)), körülbelül 3τ után 95 %. A buborék saját tömegét elhanyagolják.",
+            "why": "Az oldal felgyorsulási idejét a forrás képletével ellenőrzi: (4 mm)² / (24 · 1000 mm²/s) = 0,667 ms. Az oldal a levegő tömegét hozzáadja az olaj járulékos tömegéhez; ez 0,24 %-kal több, a megengedett 0,5 %."
+          },
+          "acrivos": {
+            "title": "Tehetetlenséggel, 6 mm: 28,26 mm/s",
+            "setting": "Az oldal második buboréka, 6 mm, tiszta, az oldal olajában.",
+            "reads": "Legendre és Zenit: Re ≪ 1 esetén Taylor és Acrivos (1964) szerint χ = 1 + (5/32)·We és C_D = (16/Re)·[1 + Re/8 + We/12], ahol Re = ρdu/μ és We = du²ρ/σ; tehetetlenség nélkül C_D = 16/Re, a súrlódás 4πμRu. A KF-96 felületi feszültsége 20 és 21 mN/m között van.",
+            "why": "Az oldal által mutatott, tehetetlenséggel számolt sebességet ellenőrzi Taylor és Acrivos ellenállásával, kézzel, felezéssel megoldva: tehetetlenség nélküli 29,38 mm/s helyett 28,26 mm/s, Re = 0,17 és We = 0,22 mellett. Az oldal a levegő viszkozitását is számolja; ez 1·10⁻⁵ eltérés, a megengedett 10⁻⁴."
+          },
+          "catch": {
+            "title": "Utolérés 17,69 s után",
+            "setting": "Az oldal két buboréka: 4 mm, majd 10 s-mal később 6 mm.",
+            "reads": "Wikipédia: az eredő erő R³-nel, a Stokes-féle ellenállás R-rel nő, így a végsebesség R²-tel nő, és erősen függ a mérettől. Minden buborék sebessége Hadamard és Rybczynski szerint.",
+            "why": "Azt az időpontot ellenőrzi, amikor az oldal egyesíti a buborékokat: az első 130,6 mm magasan van, amikor a második elindul, felszíneik között 125,6 mm; a második 16,32 mm/s-mal gyorsabb, 7,69 s kell neki, és 17,69 s-mal az első indulása után érinti meg.",
+            "step": "Egyik forrás sem adja meg az utolérést. Mindkét buborék a saját sebességével emelkedik a fúvókától, a második Δt-vel később: z₁ = u₁t, z₂ = u₂(t − Δt). Akkor érnek össze, amikor z₁ − z₂ a sugarak összege, (d₁ + d₂)/2."
+          },
+          "equal": {
+            "title": "Egyforma buborékok: 126,6 mm távolság",
+            "setting": "Két 4 mm-es buborék, 10 s különbséggel.",
+            "reads": "Datt és Elfring Stimson és Jeffery (1926) eredményéről: két egyforma gömb, amely egy newtoni folyadékban egymás mögött ülepedik, egyforma sebességgel halad, és megtartja kezdeti távolságát. Steinberger, Pruppacher és Neiburger (1968): 0,060 és 0,216 közötti Reynolds-számoknál két egyforma gömb közül a felső gyorsabban esett, mint az alsó, ellentétben Stimson és Jeffery elméletével.",
+            "why": "Azt ellenőrzi, hogy az oldal nem hozza össze az egyforma buborékokat: középpontjaik között 130,6 mm, felszíneik között 126,6 mm, amikor a második elindul, és ugyanannyi, amikor az első felér. Az oldal elhagyja a buborékok közti húzóerőt; a forrás szerint kúszó áramlásban ez a távolságon semmit sem változtat."
+          }
+        }
+      },
+      "symbols": {
+        "bubbles_W": "a buborék végsebessége",
+        "bubbles_R": "a buborék sugara",
+        "bubbles_rho": "az olaj és a levegő sűrűsége",
+        "bubbles_mu": "az olaj és a levegő viszkozitása",
+        "bubbles_muo": "az olaj viszkozitása",
+        "bubbles_air": "légnyomás, a levegő moláris tömege, gázállandó, hőmérséklet",
+        "bubbles_v": "végsebesség, felfelé",
+        "bubbles_rhopf": "a részecske (a levegő) és a folyadék (az olaj) sűrűsége",
+        "bubbles_tau": "felgyorsulási idő",
+        "bubbles_d": "a buborék átmérője",
+        "bubbles_nu": "az olaj kinematikai viszkozitása",
+        "bubbles_ub": "a buborék sebessége és végsebessége",
+        "bubbles_u": "a buborék sebessége",
+        "bubbles_t": "az elengedés óta eltelt idő",
+        "bubbles_CD": "közegellenállási tényező",
+        "bubbles_Re": "Reynolds-szám",
+        "bubbles_We": "Weber-szám",
+        "bubbles_Rd": "a buborék sugara és átmérője",
+        "bubbles_sigma": "az olaj felületi feszültsége",
+        "bubbles_tc": "az érintés időpontja az első buborék indulásától",
+        "bubbles_u12": "a két buborék sebessége",
+        "bubbles_dt": "mennyivel később indul a második buborék",
+        "bubbles_d12": "a két buborék átmérője",
+        "bubbles_z": "a középpontok magassága a fúvóka fölött"
+      }
+    }
+  }
+}

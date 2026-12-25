@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "governor": {
+      "at": {
+        "engine": "Una máquina de vapor mueve una fábrica. Si se añade un telar, se frena; si se quita uno, se dispara. Alguien tendría que estar siempre junto a la llave del vapor.",
+        "balls": "Dos bolas se encargan de ese trabajo. Cuelgan de unos brazos y giran con la máquina. Cuanto más rápido va, más se abren. Al hacerlo levantan un manguito que, mediante una palanca, cierra la mariposa del tubo de vapor.",
+        "you": "Aquí da usted más o menos carga a la máquina y ve cómo se recupera. Después hace el regulador más enérgico, hasta que él mismo causa la inquietud."
+      },
+      "view_scene": "A la izquierda el tubo de vapor con la mariposa, en el centro el eje con las dos bolas que giran y el manguito, a la derecha el volante",
+      "view_trace": "La velocidad en el último medio minuto",
+      "view_funnel": "La velocidad a la que se estabiliza la máquina: cuanto más enérgico el regulador, menos depende de la carga; sombreado, donde la máquina oscila",
+      "view_runs": "Dos curvas de la velocidad tras el mismo cambio de carga: una se calma, la otra sigue oscilando",
+      "scene": {
+        "steam": "Vapor {{n}} %",
+        "speed": "{{n}} rpm",
+        "load": "Carga {{n}} %"
+      },
+      "chart": {
+        "target": "a trazos: destino",
+        "ago": "hace {{s}} s",
+        "now": "ahora",
+        "at_load": "{{n}} % de carga",
+        "hunting": "sombreado: oscila",
+        "axis_gain": "la mariposa se cierra por cm … %",
+        "axis_time": "segundos tras el cambio de carga",
+        "gentle": "tranquilo: 3 % por cm",
+        "eager": "enérgico: 12 % por cm",
+        "trace_caption": "La velocidad en vueltas por minuto. A trazos: la velocidad a la que vapor y carga se equilibrarían.",
+        "funnel_caption": "Dónde se estabiliza la máquina, con 10 %, con 90 % y (en color) con su carga. A la derecha la velocidad es más exacta, pero allí está la zona sombreada, en la que con su carga no se calma."
+      },
+      "play": {
+        "title": "Mantener la velocidad",
+        "hint": "Dé más carga a la máquina y espere a que marche tranquila. Después suba el afán del 3 al 12 % y cambie otra vez la carga.",
+        "more": "Carga +20 %",
+        "less": "Carga −20 %",
+        "governor": "Regulador",
+        "governor_on": "Mueve la mariposa",
+        "governor_off": "Desenganchado",
+        "caption": "Si las bolas suben, el manguito se levanta y la mariposa del tubo se cierra. Las bolas y el volante giran igual de rápido, en tiempo real. La palanca está simplificada.",
+        "load": "Carga",
+        "load_hint": "En porcentaje de lo que da la máquina con la mariposa del todo abierta: tantos telares mueve.",
+        "gain": "Afán: mariposa por cm",
+        "gain_hint": "Cuánto se cierra la mariposa cuando el manguito sube 1 cm. Las marcas, 3 y 12 %, son el regulador tranquilo y el enérgico de la imagen de más abajo.",
+        "brake": "Freno en los brazos",
+        "brake_hint": "Rozamiento, por ejemplo de un pistón en aceite. Con 2 por segundo, un brazo que se moviera libremente perdería en medio segundo casi dos tercios de su velocidad.",
+        "wheel": "Volante: tiempo de arranque",
+        "wheel_hint": "Lo que tarda el vapor pleno, sin carga, desde parado hasta 50 vueltas por minuto. Un volante más pesado tarda más.",
+        "now": "Velocidad ahora",
+        "angle": "Ángulo de los brazos",
+        "light": "Destino con 10 % de carga",
+        "heavy": "Destino con 90 % de carga",
+        "edge": "Oscila desde un afán de",
+        "edge_never": "aquí nunca, hasta el 20 %",
+        "edge_always": "aquí ya desde el 2 %",
+        "fade": "Una perturbación se apaga en",
+        "fade_never": "crece",
+        "status": {
+          "calm": "Con {{load}} % de carga, la máquina se estabiliza en {{rpm}} vueltas por minuto.",
+          "hunts": "Demasiado afán para este freno y este volante: con {{load}} % de carga, la máquina oscila en torno a {{rpm}} vueltas por minuto.",
+          "free_even": "Sin regulador: vapor y carga son ahora iguales y la velocidad queda como está. Cambie la carga.",
+          "free_up": "Sin regulador: {{valve}} % de vapor para {{load}} % de carga. La máquina se dispara; a 100 vueltas por minuto la página la retiene.",
+          "free_down": "Sin regulador: solo {{valve}} % de vapor para {{load}} % de carga. La máquina se frena hasta pararse."
+        },
+        "fade_note": "hasta un tercio largo"
+      },
+      "model": {
+        "intro": "El cálculo da la vuelta a un círculo: la velocidad coloca las bolas, las bolas regulan el vapor y el vapor cambia la velocidad. Aquí los brazos miden 0,5 m y el eje gira tan rápido como la máquina. Estas medidas las hemos elegido nosotros.",
+        "angle": "Si las bolas giran con calma, a cada velocidad le corresponde un solo ángulo: el tirón de los brazos debe sostener el peso y a la vez mantener las bolas en su círculo.",
+        "angle_numbers": "A 50 vueltas por minuto los brazos se abren 44°. Lo que pesen las bolas no influye en ello. Por debajo de 42,3 vueltas por minuto simplemente cuelgan.",
+        "valve": "Si el manguito sube h, la mariposa se cierra k por h. A 50 vueltas por minuto está medio abierta. No pasa de abierta del todo ni de cerrada del todo.",
+        "engine": "Más vapor que carga acelera el volante; menos lo frena.",
+        "engine_numbers": "Sin regulador nada la detiene: si la carga baja del 50 al 30 % y la mariposa no se mueve, con 4 s de arranque gana cada segundo 2,5 vueltas por minuto. A los 20 s va el doble de rápido. Con el regulador del inicio se estabiliza en 52,5.",
+        "offset_intro": "Más carga necesita más vapor. Para eso la mariposa tiene que quedar más abierta y el manguito más bajo, y las bolas solo lo hacen si giran más despacio. Así que queda para siempre una pequeña desviación.",
+        "offset": "Así de fuerte depende la velocidad de la carga. Un regulador más enérgico, es decir, una k mayor, reduce la desviación.",
+        "offset_numbers": "Con 3 % por centímetro, la máquina va con 80 % de carga a 46,8 en vez de 50 vueltas por minuto. Entre 10 y 90 % de carga son 55,4 y 45,9. Con 12 % por centímetro serían 49,1, y 51,2 y 48,9, si es que se calmara.",
+        "calm": "Solo así se apaga una pequeña perturbación: freno por volante por desviación debe ser mayor que uno. Sin rozamiento no funciona nunca, y sin desviación tampoco. La condición se remonta a Iván Vyshnegradski.",
+        "calm_numbers": "Al inicio el producto es 1,86. Con 12 % por centímetro sería 0,47, y la máquina oscila. Con 50 % de carga el límite está en 5,6 % por centímetro; el doble de freno o el doble de volante lo lleva a 11,2 %.",
+        "history": "Los pesos giratorios ya regulaban molinos de viento en el siglo XVII; James Watt los puso en la máquina de vapor desde 1788. En 1868 funcionaban, solo en Inglaterra, unos 75 000 según una estimación. Ese mismo año James Clerk Maxwell describió un regulador que se ajustó cada vez más fino hasta que empezó a bailar. Calculó cuándo ocurre, para otros tipos distintos del de aquí. En 1876 Vyshnegradski resolvió el caso de las bolas de Watt.",
+        "today": "Los reguladores de hoy suman además la desviación a lo largo del tiempo y siguen ajustando hasta que desaparece. En las centrales eléctricas, en cambio, se deja a propósito: así muchos generadores de una red se reparten la carga."
+      },
+      "symbols": {
+        "phi": "ángulo de los brazos con el eje",
+        "g": "aceleración de caída libre",
+        "l": "longitud de los brazos",
+        "omega": "velocidad de giro de la máquina",
+        "u": "apertura de la mariposa, de 0 a 1",
+        "k": "afán: parte de la mariposa por metro de subida",
+        "h": "subida del manguito sobre su posición a 50 vueltas por minuto",
+        "phin": "ángulo a 50 vueltas por minuto",
+        "omegan": "velocidad de giro a 50 vueltas por minuto",
+        "S": "tiempo de arranque del volante",
+        "L": "carga, como parte de la fuerza plena de la máquina",
+        "delta": "desviación permanente de la velocidad, referida a la carga plena",
+        "c": "rozamiento en los brazos dividido por la masa de las bolas",
+        "lambda": "crecimiento de una pequeña perturbación, un número complejo",
+        "p": "con qué fuerza vuelven los brazos a su sitio",
+        "q": "con qué fuerza actúa de vuelta el circuito de vapor y volante"
+      },
+      "computed": {
+        "system": "Tres magnitudes describen la máquina: el ángulo de los brazos, lo rápido que cambia y la velocidad. Les corresponden tres ecuaciones de primer orden.",
+        "motion": "A la izquierda los brazos: el giro los empuja hacia fuera, el peso los trae hacia dentro, el rozamiento frena. A la derecha el volante, que suma vapor y resta carga.",
+        "small": "Si la máquina se calma lo deciden las pequeñas perturbaciones. Para ellas las ecuaciones se vuelven lineales, y sus valores propios λ resuelven una ecuación de tercer grado.",
+        "cubic": "Todas las perturbaciones se apagan justamente cuando c·p es mayor que q. Al simplificar queda la condición de freno, volante y desviación.",
+        "solved": "La página calcula la máquina en marcha con el método clásico de Runge-Kutta, en pasos de 0,005 s como mucho. Cada cambio da a los brazos un empujón mínimo; si no, incluso un regulador demasiado enérgico quedaría mucho tiempo en equilibrio. El estado, los destinos y el límite salen de las fórmulas.",
+        "left_out": "Se han dejado fuera los golpes sueltos del pistón, el vapor que espera entre la mariposa y el cilindro, el peso del manguito y las varillas, y la adherencia de las articulaciones. Además, una máquina real tira menos cuanto más rápido va, y eso la calma. Aquí unos topes mantienen los brazos entre 10° y 75°."
+      },
+      "sweet": {
+        "trick": "La máquina mide su propia velocidad y se cierra o abre ella misma el vapor. Nadie les dice a las bolas cuántos telares funcionan: solo reaccionan a la desviación. Por eso no necesitan saber nada de antemano, y por eso siempre queda un pequeño resto de ella.",
+        "late": "Entonces, ¿por qué no hacerlas simplemente más enérgicas? Porque las bolas son lentas y llegan tarde. Cuando la velocidad por fin es la correcta, la mariposa sigue demasiado abierta. La máquina se pasa, las bolas cierran, otra vez tarde. Tras el mismo salto de la carga del 50 al 80 %, la máquina tranquila se calma en 46,8 vueltas por minuto. La enérgica acaba oscilando entre 46,7 y 49,8, una vez cada 2,0 s, y cada vez la mariposa se abre del todo.",
+        "runs_caption": "Dos veces la misma máquina, dos veces el mismo salto de la carga del 50 al 80 %, en vueltas por minuto. El regulador enérgico solo mantiene la velocidad con más exactitud sobre el papel.",
+        "price": "Así que la exactitud cuesta calma. Quien quiera reducir la desviación a la mitad necesita, en este modelo, el doble de freno en los brazos o un volante con el doble de tiempo de arranque. El rozamiento, enemigo de toda máquina, es lo que hace útil a esta."
+      }
+    },
+    "checks": {
+      "cases": {
+        "governor": {
+          "angle": {
+            "title": "A 50 vueltas por minuto: 44,3°",
+            "setting": "50 % de carga, el regulador del inicio, una vuelta en 1,2 s.",
+            "reads": "Una bola que gira en un brazo es un péndulo cónico. Del tiempo de una vuelta sale el ángulo.",
+            "why": "Comprueba dónde giran las bolas. A mano: cos φ = 0,7154, o sea 44,32°."
+          },
+          "slower": {
+            "title": "Más carga, menos velocidad: 46,8 en vez de 50",
+            "setting": "80 % de carga, la mariposa se cierra 3 % por centímetro.",
+            "reads": "En equilibrio, el vapor es igual a la carga. Eso fija el ángulo de los brazos, y el ángulo la velocidad.",
+            "why": "Comprueba la desviación permanente. A mano: cos φ = 0,8154, o sea 46,83 vueltas por minuto.",
+            "step": "En la fuente el vapor crece con cos φ. Aquí también, solo que más deprisa: 2lk por unidad, partiendo de la mitad a 50 vueltas. De vapor igual a carga sale cos φ, y de g/(l·ω²) = cos φ, la velocidad."
+          },
+          "droop": {
+            "title": "De ligera a pesada: 17,2 % más lenta",
+            "setting": "90 % de carga frente a 10 %; la mariposa se cierra 3 % por centímetro.",
+            "reads": "La diferencia de las dos velocidades dividida por la mayor. En las centrales eléctricas esta medida se llama estatismo.",
+            "why": "Comprueba los dos destinos que se muestran junto a los controles. A mano: (55,43 − 45,90)/55,43 = 17,2 %."
+          },
+          "edge": {
+            "title": "El freno que hace falta: 1,79 por segundo",
+            "setting": "50 % de carga, 5 % por centímetro, 4 s de arranque, el freno justo en el límite.",
+            "reads": "Rozamiento por inercia por desviación, dividido por la masa, debe ser mayor que uno. Con el vapor de esta página queda esta fórmula corta.",
+            "why": "Comprueba cuándo empieza a oscilar la máquina. A mano: 5 · 0,7154/2 = 1,789. Con algo más de freno se calma, con algo menos no."
+          },
+          "beat": {
+            "title": "En el límite: un vaivén en 1,717 s",
+            "setting": "Como antes: 5 % por centímetro, el freno justo en el límite.",
+            "reads": "Justo en el límite, una pequeña oscilación ni se apaga ni crece. Su tiempo es el de una vuelta dividido por el seno del ángulo.",
+            "why": "Comprueba la máquina en marcha: se cronometran diez oscilaciones tras un pequeño empujón. A mano: 1,2 s/sen 44,32° = 1,717 s.",
+            "step": "El polinomio de la fuente es λ³ + cλ² + pλ + q. En el límite q = c·p, y se descompone en (λ + c)(λ² + p). Queda una oscilación con la frecuencia angular √p = ω·sen φ."
+          },
+          "runaway": {
+            "title": "Sin regulador: 65 ya a los 4 s",
+            "setting": "Regulador desenganchado, mariposa al 80 %, carga 50 %.",
+            "reads": "El exceso de vapor acelera el volante cada segundo en la misma cantidad.",
+            "why": "Comprueba el volante de la máquina en marcha. A mano: 50 + 0,3 · 50 · 4/4 = 65 vueltas por minuto a los 4 s."
+          }
+        }
+      },
+      "symbols": {
+        "governor_phi": "ángulo de los brazos con el eje",
+        "governor_g": "aceleración de caída libre",
+        "governor_l": "longitud de los brazos",
+        "governor_omega": "velocidad de giro de la máquina",
+        "governor_k": "afán: parte de la mariposa por metro de subida",
+        "governor_c": "rozamiento en los brazos dividido por la masa de las bolas",
+        "governor_S": "tiempo de arranque del volante",
+        "governor_u": "apertura de la mariposa, de 0 a 1",
+        "governor_L": "carga, como parte de la fuerza plena de la máquina",
+        "governor_t": "tiempo de una vuelta",
+        "governor_d": "caída de la velocidad",
+        "governor_n": "velocidad con 10 y con 90 % de carga",
+        "governor_T": "tiempo de un vaivén",
+        "governor_n0": "velocidad después y antes",
+        "governor_time": "tiempo transcurrido"
+      }
+    }
+  }
+}

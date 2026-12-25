@@ -15,7 +15,7 @@ at Europe PMC; of Atchison and others 2004 and Anderson and others 2008 the abst
 What is measured is the engine's :func:`~staunlabor.domain.experiments.eye_accommodation.figures`
 and :func:`~staunlabor.domain.experiments.eye_accommodation.at_glass_d`, the numbers
 the page shows through its port (``simulate/eye.ts``, held to the engine by
-``engine-cases.json``). The expected values are the sources' own.
+``simulate/cases``). The expected values are the sources' own.
 """
 
 from __future__ import annotations

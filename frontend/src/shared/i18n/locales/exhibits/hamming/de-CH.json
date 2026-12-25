@@ -1,0 +1,214 @@
+{
+  "experiments": {
+    "hamming": {
+      "at": {
+        "circles": "Auf einer Tafel stehen drei Kreise, die sich überschneiden, und darin sieben Kärtchen mit 0 oder 1. Vier davon sind die Nachricht, die drei übrigen Prüfbits: Jedes sorgt dafür, dass in seinem Kreis eine gerade Zahl von Einsen liegt.",
+        "flip": "Jemand dreht ein Kärtchen um, während Sie wegschauen, so wie eine Leitung ein Bit kippt. Die Kreise, die nun ungerade sind, zeigen auf das Kärtchen, und es wird zurückgedreht. Sind zwei Kärtchen umgedreht, führen die Kreise in die Irre.",
+        "history": "Richard Hamming ärgerte sich an den Bell Labs über Relaisrechner, die nachts und am Wochenende bei jedem erkannten Fehler ihre Arbeit abbrachen. 1950 veröffentlichte er einen Code, der den Fehler selbst findet."
+      },
+      "view_venn": "Die sieben Bits in den drei Prüfkreisen",
+      "view_word": "Das Wort, gesendet, empfangen und geflickt",
+      "view_trick": "Welche Stelle in welchem Kreis liegt, als Tabelle",
+      "view_line": "Der Text, gesendet, ohne Schutz und mit Hamming empfangen",
+      "view_chart": "Die Chance, dass vier Bits richtig ankommen, über dem Rauschen",
+      "bit": "Bit an Stelle {{position}} ({{role}}): {{bit}}",
+      "venn": {
+        "even": "Kreis {{check}}: gerade",
+        "odd": "Kreis {{check}}: ungerade",
+        "extra": "alle acht: {{parity}}",
+        "even_short": "gerade",
+        "odd_short": "ungerade"
+      },
+      "word": {
+        "sent": "gesendet",
+        "received": "empfangen",
+        "mended": "geflickt",
+        "names": "Prüfzahl {{binary}} → Stelle {{position}}",
+        "none": "Prüfzahl 000: keine Stelle",
+        "refused": "Prüfzahl {{binary}}, alle acht gerade: verworfen",
+        "message": "Nachricht {{bits}} {{mark}}",
+        "no_message": "keine Nachricht",
+        "caption": "Das Wort als Reihe, über jeder Spalte ihre Stelle, dezimal und binär: wie gesendet, wie empfangen (gekippt: rot umrandet) und wie geflickt (der Ring: die zurückgekippte Stelle). Unten die Prüfzahl und die Nachricht aus den Stellen 3, 5, 6 und 7."
+      },
+      "play": {
+        "title": "Senden, kippen, flicken",
+        "hint": "Tippen Sie auf ein Bit, und es kippt, als hätte die Leitung es verfälscht. Die Kreise, die ungerade werden, nennen die Stelle, und der Empfänger kippt sie zurück. Versuchen Sie es mit zwei.",
+        "unflip": "Alles zurück",
+        "caption": "Die drei Prüfkreise mit den sieben Stellen: die Prüfbits 1, 2 und 4 (getönt) je allein in ihrem Kreis, die Nachricht d₁ bis d₄ an den Stellen 3, 5, 6 und 7, wo sich Kreise überschneiden. Rot umrandet: ein gekipptes Bit; gestrichelt: ein ungerader Kreis; der Ring: die Stelle, die der Empfänger zurückkippt.",
+        "message": "Nachricht (d₁ d₂ d₃ d₄)",
+        "message_bit": "Nachrichtenbit d{{i}}: {{bit}}",
+        "message_hint": "Tippen Sie auf ein Bit der Nachricht, um es zu ändern. Wikipedia rechnet mit 1011, Hamming mit 1100.",
+        "extra": "Achtes Bit mitsenden",
+        "extra_hint": "Es macht alle acht gerade. Zwei gekippte Bits werden dann erkannt, aber nicht geflickt.",
+        "status": {
+          "clean": "Alle Kreise gerade: Die Nachricht kommt an, wie sie gesendet wurde. Tippen Sie auf ein Bit, um es zu kippen.",
+          "mended": "Die ungeraden Kreise ergeben {{binary}}, also Stelle {{position}}: Der Empfänger kippt sie zurück, und die Nachricht stimmt wieder.",
+          "mended_extra": "Alle Kreise gerade, aber alle acht zusammen ungerade: Gekippt ist das achte Bit selbst. Die Nachricht stimmt.",
+          "unseen": "Gekippt: {{flips}}. Doch alle Kreise sind gerade: Der Fehler bleibt unbemerkt, und die Nachricht kommt falsch an.",
+          "wrong": "Gekippt: {{flips}}. Die Kreise ergeben {{binary}}, also Stelle {{position}}: Der Empfänger kippt diese, danach sind {{wrong}} Bits falsch.",
+          "refused": "Gekippt: {{flips}}. Die Kreise ergeben {{binary}}, doch alle acht zusammen sind gerade: eine gerade Zahl von Fehlern, mindestens zwei. Der Empfänger flickt nichts und verwirft den Block."
+        },
+        "flips_tile": "Gekippte Bits",
+        "syndrome_tile": "Prüfzahl",
+        "syndrome_note": "binär {{binary}}",
+        "wrong_tile": "Falsch nach dem Flicken",
+        "rate_tile": "Anteil Nachricht"
+      },
+      "line": {
+        "title": "Ein Text durch eine verrauschte Leitung",
+        "hint": "Schreiben Sie einen Text. Er geht zweimal über dieselbe Leitung: ohne Schutz und in Hamming-Blöcken. Mehr Rauschen kippt mehr Bits; «Neues Rauschen» zieht die Zufallszahlen neu.",
+        "again": "Neues Rauschen",
+        "sample": "Grüezi! Ein Fehler, der sich selbst verrät.",
+        "text": "Text",
+        "text_hint": "Gesendet als UTF-8, jedes Byte als zwei Blöcke zu vier Bits; höchstens {{most}} Bytes.",
+        "noise": "Rauschen: gekippte Bits",
+        "noise_hint": "Wie oft die Leitung ein Bit kippt, jedes für sich. MacKay rechnet mit 10 %.",
+        "rows": {
+          "sent": "gesendet",
+          "bare": "ohne Schutz",
+          "coded": "mit Hamming"
+        },
+        "caption": "Der Text, ein Zeichen je Feld: wie gesendet, wie er ohne Schutz ankommt und wie mit Hamming (7, 4), geflickt. Rot hinterlegt: ein Zeichen mit falschen Bytes; «�»: Bytes, die kein Zeichen ergeben; «·»: ein Steuerzeichen.",
+        "status": "Ohne Schutz kommen {{bare}} von {{n}} Zeichen falsch an, mit Hamming {{coded}}; der Empfänger hat {{mended}} Blöcke geflickt.",
+        "status_empty": "Schreiben Sie einen Text, um ihn zu senden.",
+        "bare_flips_tile": "Gekippt ohne Schutz",
+        "coded_flips_tile": "Gekippt mit Hamming",
+        "of_bits": "von {{bits}} Bits",
+        "bare_block_tile": "4 Bits richtig",
+        "coded_block_tile": "Block (7, 4) richtig"
+      },
+      "chart": {
+        "caption": "Die Chance, dass die vier Bits eines Blocks der Nachricht richtig ankommen, über dem Rauschen bis 20 %: ohne Schutz, in Hamming-Blöcken zu sieben Bits und mit dem achten Bit richtig oder wenigstens als falsch erkannt (gestrichelt). Die senkrechte Linie: das eingestellte Rauschen.",
+        "bare": "ohne Schutz",
+        "coded": "Hamming (7, 4)",
+        "extra": "(8, 4): richtig oder erkannt",
+        "axis_noise": "Rauschen in %",
+        "axis_right": "richtig in %"
+      },
+      "trick": {
+        "check": "Kreis {{check}}",
+        "odd": "Kreis {{check}}: ungerade",
+        "named": "Stelle {{position}} = {{binary}}: genau ihre Kreise werden ungerade",
+        "none": "Kippen Sie oben ein Bit: Seine Spalte zeigt, welche Kreise ungerade werden.",
+        "caption": "Für jede Stelle eine Spalte, für jeden Kreis eine Zeile, Kreis 4 oben: 1, wo der Kreis die Stelle enthält. Von oben gelesen ist jede Spalte ihre Stellennummer in Binär; keine zwei sind gleich, keine ist 000. Eingerahmt: die Stelle, die die Prüfzahl oben nennt."
+      },
+      "sweet": {
+        "trick": "Der Trick: Jede Stelle liegt in einer anderen Auswahl von Kreisen, genau in denen der Einsen ihrer Nummer in Binär. Kippt ein Bit, werden genau seine Kreise ungerade, und von Kreis 4 bis Kreis 1 gelesen schreiben sie seine Nummer. Sieben Stellen und «nichts gekippt» sind acht Antworten, und drei Prüfungen mit Ja oder Nein geben genau acht.",
+        "numbers": "Stelle 5 ist 101: Die Kreise 4 und 1 werden ungerade, Kreis 2 bleibt gerade. Stelle 7 = 111 liegt in allen dreien, Stelle 2 = 010 nur in Kreis 2."
+      },
+      "model": {
+        "intro": "Ein Bit ist 0 oder 1. Eine Leitung, eine Festplatte oder ein Speicherchip kippt ab und zu eines. Um das zu bemerken, hängt der Sender Bits an, die nur wiederholen, was in den anderen steht.",
+        "parity": "Ein einzelnes Prüfbit, die Parität, macht die Zahl der Einsen gerade. Ein gekipptes Bit macht sie ungerade und fällt auf; welches es war, sagt sie nicht. Zwei gekippte Bits heben sich auf und bleiben unbemerkt.",
+        "checks_intro": "Hamming legte drei solche Prüfungen über Gruppen, die sich überschneiden, so dass jede der sieben Stellen in einer anderen Auswahl davon liegt:",
+        "checks": "An den Stellen 1, 2 und 4 stehen die Prüfbits, an 3, 5, 6 und 7 die Nachricht. Die Prüfung an Stelle c macht jede Stelle gerade, deren Nummer in Binär das Bit von c hat: 1 nimmt 1, 3, 5, 7; 2 nimmt 2, 3, 6, 7; 4 nimmt 4, 5, 6, 7.",
+        "checks_numbers": "Die Nachricht 1011 reist so als 0110011, Hammings Symbol 12, 1100, als 0111100. Vier Bits tragen 16 Nachrichten; von den 2⁷ = 128 Wörtern zu sieben Bits werden 16 gesendet, 112 bedeuten nichts.",
+        "syndrome": "Der Empfänger zählt jeden Kreis nach: Seine Prüfung ergibt 1, wo er ungerade ist. Von rechts nach links geschrieben sind die drei eine Binärzahl, die Prüfzahl: die Stelle des gekippten Bits, null, wenn keines kippte.",
+        "syndrome_numbers": "Hammings eigenes Beispiel: Symbol 12, 0111100, mit der 1 an Stelle 5 zu 0 geändert. Die Kreise 1 und 4 werden ungerade, Kreis 2 bleibt gerade: 101, fünf. Jede Stelle liegt in den Kreisen der Einsen ihrer Nummer, so dass ein einzelnes gekipptes Bit genau diese ungerade macht.",
+        "bound": "k Prüfungen geben 2ᵏ Antworten; sie müssen jede der m + k Stellen nennen können und «keine». Vier Bits Nachricht brauchen daher drei Prüfbits (8 ≥ 8), und sieben Bits tragen vier: vier Siebtel der Leitung, 57.1 %, sind Nachricht.",
+        "bound_numbers": "Elf Bits Nachricht brauchen vier Prüfbits, der Code (15, 11), 26 Bits fünf, der Code (31, 26): Je länger der Block, desto kleiner der Aufwand, aber desto eher kippen zwei Bits darin.",
+        "two": "Kippen zwei Bits, an den Stellen i und j, so ist die Prüfzahl i ⊕ j (bitweise, ohne Übertrag), eine dritte Stelle, die der Empfänger nun kippt: Das Wort kommt mit drei falschen Bits an, und so bei allen 21 Paaren. Von den 35 Arten, drei Bits zu kippen, lassen 7 alle Kreise gerade und bleiben unbemerkt; von allen 127 Mustern mit einem bis sieben gekippten Bits sind es 15.",
+        "extra": "Hammings achtes Bit macht alle acht gerade. Ein gekipptes Bit macht das Ganze ungerade, und die Prüfzahl nennt es (null: das achte selbst). Zwei gekippte Bits lassen das Ganze gerade, die Prüfzahl aber nicht null: Der Empfänger weiss, dass Bits falsch sind, und flickt keines.",
+        "extra_numbers": "Alle 28 Paare unter den acht Bits werden so erkannt, keines geflickt. Dafür brauchen vier Bits nun acht, die halbe Leitung.",
+        "chance": "Auf einer Leitung, die jedes Bit mit der Chance p kippt, unabhängig von den anderen, kommt ein Block zu sieben Bits richtig an, wenn keines oder eines kippt; vier Bits ohne Schutz nur, wenn keines kippt.",
+        "chance_numbers": "Bei 2 % wie auf der Seite kommen vier Bits ohne Schutz in 92.2 von hundert Fällen richtig an, Hammings sieben in 99.2. Bei MacKays 10 % sind es 65.6 gegen 85.0, und 6.69 % der Bits der Nachricht kommen falsch an (MacKay: «about 7%»). Bei jedem Rauschen unter einer Hälfte schneiden die sieben besser ab als die vier.",
+        "cousins_intro": "Zahlen, die Menschen abtippen, tragen eine Prüfung derselben Art, die einen Fehler findet, aber nicht, wo er sitzt, wie ein einzelnes Paritätsbit.",
+        "isbn": "Die dreizehn Ziffern einer ISBN-13, abwechselnd mit 1 und 3 gewichtet, ergeben zusammen ein Vielfaches von zehn.",
+        "isbn_numbers": "Bei 978-0-306-40615-? ist die gewichtete Summe {{sum}}, die Prüfziffer {{digit}}. Jede einzelne falsche Ziffer fällt auf, das Vertauschen der 6 und der 1 aber nicht: 978-0-306-40165 hat ebenfalls die Prüfziffer {{swapped}}.",
+        "iban": "Eine IBAN, die ersten vier Zeichen ans Ende gestellt und jeder Buchstabe als 10 bis 35 geschrieben (A = 10), ist eine lange Zahl, die durch 97 geteilt 1 übrig lässt.",
+        "iban_numbers": "Wikipedias GB82 WEST 1234 5698 7654 32 lässt {{iban}} übrig, mit den letzten zwei Ziffern vertauscht {{swapped}}: bemerkt. Wo der Fehler sitzt, sagt die Prüfung nicht."
+      },
+      "computed": {
+        "system": "Hier wird nichts integriert: Die Seite hält Bits und zählt sie. Der Empfänger zählt jeden Kreis mit ganzen Zahlen; die Chancen gehen jedes der 2⁷ = 128 Muster gekippter Bits durch (2⁸ = 256 mit dem achten), jedes mit seiner Chance:",
+        "sum": "Die Chance eines Ausgangs (richtig, verworfen oder falsch) ist die Summe über die Muster, nach denen der Empfänger ihn liefert. Der Code ist linear: Was der Empfänger aus einem Muster macht, hängt nicht von der Nachricht ab.",
+        "line": "Die Leitung: Mulberry32 zieht für jedes gesendete Bit eine Zahl zwischen 0 und 1, und das Bit kippt, wo sie kleiner als p ist. Beide Sendungen nehmen ihre Bits aus denselben Zügen; der Text geht als UTF-8, jedes Byte als zwei Blöcke zu vier Bits.",
+        "left_out": "Weggelassen sind Fehler, die gehäuft auftreten, Bits, die verloren gehen, statt zu kippen, Codes, die zwei oder mehr Fehler flicken, und ein Empfänger, der den Block noch einmal verlangt."
+      },
+      "symbols": {
+        "c": "Prüfbit (Parität)",
+        "di": "Bit i der Nachricht",
+        "xor": "exklusives Oder: 1 ⊕ 1 = 0",
+        "pc": "Prüfbit an Stelle c = 1, 2, 4",
+        "d14": "die vier Bits der Nachricht, an den Stellen 3, 5, 6, 7",
+        "ri": "empfangenes Bit an Stelle i",
+        "zc": "Prüfung c: 1, wo ihr Kreis ungerade ist",
+        "s": "Prüfzahl: die Stelle des gekippten Bits",
+        "and": "bitweises Und",
+        "k": "Zahl der Prüfbits",
+        "m": "Zahl der Bits der Nachricht",
+        "p8": "achtes Bit: die Parität aller sieben",
+        "p": "Chance, dass die Leitung ein Bit kippt",
+        "P": "Chance, dass ein Block zu sieben Bits richtig ankommt",
+        "P0": "Chance, dass vier Bits ohne Schutz richtig ankommen",
+        "r": "Zahl der gekippten Bits im Block",
+        "binom": "Arten, r von 7 Bits zu wählen",
+        "xi": "Ziffer i der ISBN",
+        "mod": "Rest der Division",
+        "N": "die umgestellte IBAN als Zahl",
+        "A": "die Muster, nach denen ein Ausgang eintritt",
+        "e": "ein Muster gekippter Bits",
+        "w": "Zahl der gekippten Bits im Muster",
+        "n": "Bits je Block: 7 oder 8"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hamming": {
+          "hamming_1950": {
+            "title": "Hammings Beispiel: Stelle 5",
+            "setting": "Nachricht 1100 (Hammings Symbol 12), Stelle 5 gekippt.",
+            "reads": "Hamming nimmt das Symbol 0 1 1 1 1 0 0 zum Dezimalwert 12 und ändert die 1 an fünfter Stelle zu 0. Seine drei Prüfungen über 1, 3, 5, 7; 2, 3, 6, 7 und 4, 5, 6, 7 ergeben, von rechts nach links geschrieben, 101, die Zahl 5: Der Fehler sitzt an fünfter Stelle.",
+            "why": "Prüft, wie die Seite die Prüfzahl bildet. Von Hand: Prüfung 1 schlägt fehl, Prüfung 2 hält, Prüfung 3 schlägt fehl: 101 = 5."
+          },
+          "tables": {
+            "title": "Hammings Tabellen: 16 von 16 Symbolen",
+            "setting": "Nachricht 1011, mit dem achten Bit.",
+            "reads": "Hammings Tabelle III schreibt alle sechzehn Symbole zu sieben Stellen aus, Tabelle IV die achte Spalte, die alle acht gerade macht. Wikipedia sendet 1011 als 0110011.",
+            "why": "Prüft, wie die Seite eine Nachricht verpackt: Jedes der 16 Symbole hat alle acht Bits wie in Hammings Tabellen."
+          },
+          "two_flips": {
+            "title": "Zwei Fehler: drei falsche Bits",
+            "setting": "Nachricht 1011, Stellen 4 und 5 gekippt.",
+            "reads": "Mit dem besten Dekodierer führt jedes Muster aus zwei gekippten Bits zu einem Wort mit drei Fehlern (MacKay). Wikipedia kippt die Bits 4 und 5: Nur ein Kreis wird ungerade, und die Fehler lassen sich nicht beheben.",
+            "why": "Prüft, was der Empfänger der Seite aus zwei Fehlern macht: Bei allen 21 Paaren der sieben Stellen kommt das Wort mit drei falschen Bits an."
+          },
+          "eighth_bit": {
+            "title": "Mit dem achten Bit: 28 von 28 Paaren erkannt",
+            "setting": "Nachricht 1011 mit dem achten Bit, Stellen 4 und 5 gekippt.",
+            "reads": "Hamming fügt eine Stelle an, die alle vorigen gerade macht. Bei zwei Fehlern hält diese letzte Prüfung, und die Prüfzahl zeigt irgendeinen Fehler an. Wikipedia: Ein einzelner Fehler wird erkannt und behoben, ein doppelter nur erkannt.",
+            "why": "Prüft, dass der Empfänger der Seite jedes der 28 Paare unter den acht Stellen erkennt und keines flickt."
+          },
+          "block_error": {
+            "title": "MacKays Blockfehler bei 10 %: 0.150",
+            "setting": "Rauschen 10 %.",
+            "reads": "Ein Blockfehler tritt ein, sobald das Rauschen mehr als ein Bit eines Siebnerblocks kippt; seine Chance ist die Summe der Chancen von 2, 3, 4, 5, 6 oder 7 Fehlern im Block (MacKay).",
+            "why": "Prüft die Chancen der Seite. Von Hand: 1 − 0.9⁷ − 7 · 0.1 · 0.9⁶ = 0.1497; die Seite zählt dafür alle 128 Muster einzeln aus."
+          },
+          "seven_percent": {
+            "title": "MacKays «about 7%»: 6.69 %",
+            "setting": "Rauschen 10 %.",
+            "reads": "MacKay sendet 10 000 Bits mit Hamming (7, 4) über eine Leitung, die 10 % der Bits kippt: Etwa 7 % der dekodierten Bits sind falsch.",
+            "why": "Prüft den Anteil falscher Bits der Nachricht, den die Seite aus allen Mustern ausrechnet: 6.69 %. MacKays Zahl ist an einem Bild gemessen und gerundet; erlaubt ist ein halber Prozentpunkt."
+          }
+        }
+      },
+      "symbols": {
+        "hamming_zc": "Prüfung c: 1, wo ihr Kreis ungerade ist",
+        "hamming_ri": "empfangenes Bit an Stelle i",
+        "hamming_s": "Prüfzahl",
+        "hamming_x": "das gesendete Wort, Stelle 1 bis 8",
+        "hamming_pc": "Prüfbit an Stelle c",
+        "hamming_di": "Bit i der Nachricht",
+        "hamming_p8": "achtes Bit: die Parität aller sieben",
+        "hamming_ij": "die zwei gekippten Stellen",
+        "hamming_xhat": "das Wort nach dem Flicken",
+        "hamming_ei": "das Wort mit einer einzigen 1, an Stelle i",
+        "hamming_pB": "Chance eines Blockfehlers",
+        "hamming_f": "Chance, dass die Leitung ein Bit kippt",
+        "hamming_r": "Zahl der gekippten Bits im Block",
+        "hamming_pb": "Chance, dass ein Bit der Nachricht falsch ankommt",
+        "hamming_e": "ein Muster gekippter Bits",
+        "hamming_wd": "falsche Bits der Nachricht nach dem Flicken von e"
+      }
+    }
+  }
+}

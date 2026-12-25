@@ -1,0 +1,113 @@
+{
+  "experiments": {
+    "coriolis": {
+      "at": {
+        "seats": "Egy kerek platform lassan forog; a szélén ketten ülnek egymással szemben, és labdát gurítanak egymásnak.",
+        "misses": "A labda elkanyarodik és elkerüli a másikat, pedig senki sem lökte meg. Percenként 6 fordulatnál egy csúszó korong, 3 m/s-mal egyenesen dobva, 86°-kal kerüli el a másik ülést; aki 50°-kal előre céloz, eltalálja. Egy gurított labdának 43° kell."
+      },
+      "view": "A körhinta felülről: a két ülés, szaggatottan a dobás iránya és a labda pályája",
+      "play": {
+        "title": "Célzás és dobás",
+        "hint": "Dobjon egyszer egyenesen a másik ülés felé, aztán váltson a „Kívülről” nézetre: ott a korong egyenesen halad.",
+        "sling_hint": "Vagy húzza hátra egérrel vagy ujjal a saját ülésétől, mint egy csúzlit: az irány és a hossz adja a célzást és a sebességet, elengedéskor dob. A peremét megfogva és meglökve a körhinta forog.",
+        "throw": "Dobás",
+        "aim_lead": "Előre célzás",
+        "frame": "Nézet",
+        "frames": {
+          "riding": "Együtt forogva",
+          "outside": "Kívülről"
+        },
+        "body": "Mit dobnak",
+        "bodies": {
+          "puck": "Csúszó korong",
+          "ball": "Guruló labda"
+        },
+        "aim": "Célzás",
+        "aim_hint": "Mennyivel céloznak a másik ülés mellé, az óramutatóval ellentétesen pozitív.",
+        "speed": "A dobás sebessége",
+        "rpm": "A körhinta fordulatszáma",
+        "rpm_unit": "ford./perc",
+        "rpm_hint": "Pozitív: az óramutatóval ellentétes, felülről nézve.",
+        "miss": "Eltérés",
+        "flight": "Úton",
+        "no_lead": "Ezzel a sebességgel egyetlen dobás sem éri el a másik ülést: az túl gyorsan fordul el."
+      },
+      "model": {
+        "intro": "Kívülről nézve semmilyen erő nem tolja oldalra a korongot. Elengedéskor kétféle sebessége van: a dobás, és az a sebesség, amellyel a dobó maga is körbe megy a peremen.",
+        "puck": "Ezért kívülről nézve egyenesen halad – csak nem oda, ahová a dobó célzott.",
+        "riding": "Aki együtt forog, ugyanazt a pályát görbének látja, és két tehetetlenségi erővel magyarázza, amelyek csak a forgó rendszerben lépnek fel: a mozgásra merőleges Coriolis-erővel és a kifelé ható centrifugális erővel. Kívülről nézve egyik sem létezik. Centripetális erő sem húzza befelé a korongot: egyenesen halad.",
+        "ball": "A guruló labda még különösebb: a platform tovább forog alatta, és a súrlódás, amely gurulni hagyja, folyamatosan elforgatja a sebességét – a körhinta forgásának 2/7-ével. Kívülről nézve kört ír le."
+      },
+      "symbols": {
+        "r0": "ahol a labdát elengedik",
+        "u": "a dobás, a körhintán mérve",
+        "omega": "a körhinta forgása",
+        "primed": "gyorsulás, sebesség és hely, ahogyan az együtt forgó méri",
+        "k": "mennyire nehéz a labdát forgásba hozni: tömör golyónál 2/5"
+      },
+      "sweet": {
+        "nobody": "Senki sem löki oldalra a labdát. A görbe abból adódik, hogy az ember maga is forog: amíg a labda úton van, a másik ülés továbbhalad. Ugyanez az „erő” a forgó Földön eltéríti az alacsony nyomású terület felé áramló szeleket, és körülötte forgatja őket.",
+        "ball": "A gurított labda pedig kívülről nézve sem egyenes: a forgó platformon gurulva kört ír le a körhinta forgásának 2/7-ével."
+      },
+      "computed": {
+        "system": "Mindkét pálya zárt alakban megoldható: a korong egyenesen, a labda körön, mindkettő kívülről nézve, és az együtt forgó számára visszaforgatva. Hogy a labda hol éri el újra a peremet, és hová kell célozni a találathoz, azt az oldal felezéssel keresi meg. A teszt a korong visszaforgatott pályáját egy Coriolis- és centrifugális erővel lépésenként számolt megoldással veti össze."
+      },
+      "target": "Cél"
+    },
+    "checks": {
+      "cases": {
+        "coriolis": {
+          "at_rest": {
+            "title": "Forgás nélkül: a dobás mint húr",
+            "setting": "A körhinta áll (0 ford./perc); a korong 3 m/s-mal, 30°-kal a másik ülés mellé célozva.",
+            "reads": "A korong egyenesen halad, a dobó saját üléséből egy húr mentén a peremig. A peremen a húr és az átmérő közti szög fele az ugyanazon ív fölötti középponti szögnek: a korong 2 · 30° = 60°-kal a másik ülés mellett érkezik.",
+            "why": "Azt ellenőrzi, merre fordít a célzás, és hol találja meg az oldal a peremet: forgás nélkül csak geometria marad. Az oldal a repülési idő hatvanszori felezésével találja meg a peremet; a kettő 10⁻⁹ pontossággal egyezik.",
+            "step": "Erő nélkül a korong egyenesen halad (első forrás). Az útja és a másik ülés felé mutató egyenes egyaránt a dobó saját üléséből indul a peremen; Eukleidész szerint a középponti szög a másik ülés és az út vége között kétszer akkora (második forrás)."
+          },
+          "straight_puck": {
+            "title": "Az egyenes dobás 86°-kal téved",
+            "setting": "6 ford./perc, sugár 2 m; a korong 3 m/s-mal, pontosan a másik ülésre célozva.",
+            "reads": "Kívülről nézve a korong egyenesen halad, az u dobással és rá merőlegesen azzal az ΩR sebességgel, amellyel a dobó körbe megy. A húrja δ szöggel hajlik az átmérőhöz, és 2δ-val a másik ülés előtt ér véget; az közben Ωt-vel továbbhaladt.",
+            "why": "Mindkét dolgot ellenőrzi, ami eltéríti a dobást: a dobó saját együttforgását, δ = 22,7°, és a továbbfordulást a repülés 1,13 s-a alatt. Együtt 86,3° az óramutató járásával megegyezően, ahogyan az együtt forgók látják.",
+            "step": "Az első forrás a kívülről nézett sebességet adja meg, v₀ = v + Ω × r: a dobást és rá merőlegesen ΩR-t, tehát tan δ = ΩR/u. Eukleidész szerint a húr 2δ-val a másik ülés előtt ér véget, és 2R·cos δ hosszú, mert a félkörbe írt szög derékszög; √(u² + Ω²R²) sebességgel a repülés t ideig tart. Az együtt forgó mindent −Ωt-vel visszaforgat (negyedik forrás)."
+          },
+          "coriolis_push": {
+            "title": "A Coriolis-erő elengedéskor",
+            "setting": "6 ford./perc, sugár 2 m; a korong 3 m/s-mal egyenesen a másik ülés felé, a dobás pillanatában leolvasva, együtt forogva.",
+            "reads": "Aki együtt forog, a korongot a dobásra merőlegesen gyorsulni látja, 2Ωu-val: ez a Coriolis-erő kilogrammonként. A centrifugális erő a dobáskor a dobás vonala mentén kifelé mutat, és merőlegesen nem ad hozzá semmit.",
+            "why": "Az együtt forgók nézetébe való visszaforgatást ellenőrzi: 3,77 m/s² jobbra, ahogyan az óramutatóval ellentétes forgás megkívánja. Az oldal pályáján második deriváltként leolvasva, három 1 ms-os lépésen át; a módszer 7 · 10⁻⁷-nel tér el.",
+            "step": "A forrás az egyenletesen forgó rendszerbeli mozgásegyenletet adja meg; erő nélkül U = 0. A dobás pillanatában v′ maga a dobás, Ω-ra merőlegesen, r′ pedig az ülés, a dobás vonalán: arra merőlegesen egyedül 2Ωu marad."
+          },
+          "ball_turn": {
+            "title": "A gurított labda 2/7-del fordul",
+            "setting": "6 ford./perc, sugár 2 m; a guruló labda 3 m/s-mal egyenesen a másik ülés felé, kívülről nézve.",
+            "reads": "Gurulás közben a labdának lépést kell tartania az alatta lévő platformmal. A súrlódás eközben folyamatosan elforgatja a sebességét, Ω/(1 + m r²/I) szögsebességgel, tömör golyónál a forgás 2/7-ével: kívülről nézve kört ír le.",
+            "why": "A gurulás tényezőjét ellenőrzi: másodpercenként 10,29° a körhinta 36°-a helyett. A megrajzolt pálya első és utolsó darabjának irányáról leolvasva; körön minden húr pontosan abba az irányba mutat, amerre a labda az íve közepén halad."
+          },
+          "spiral": {
+            "title": "A spirál: egy dobás, amely kioltja a saját sebességét",
+            "setting": "Percenként 20 fordulat, 2 m sugár; a korong 4.2 m/s-mal, 83°-kal a másik ülés elé célozva, együtt forogva nézve.",
+            "reads": "A dobás szinte a dobó mozgásával szemben mutat: keresztben u·sin α majdnem kioltja az ΩR sebességet, marad u·cos α, amellyel a korong kívülről nézve lassan átkúszik a közepén. Húrja 2R·u·cos α/|v₀| hosszú, és |v₀| sebességgel a repülés t ideig tart.",
+            "why": "A repülés idejét ellenőrzi, amikor a dobás majdnem kioltja a saját ülés sebességét: 7.8 s, amely alatt a körhinta 2.6-szor fordul körbe. Aki együtt forog, spirált lát, amely hatszor metszi az ülések közötti vonalat.",
+            "step": "Kívülről nézve a korong egyenesen halad (második forrás) v₀ = u + Ω × r sebességgel (első forrás). A közép felé u·cos α-val halad; húrja β szöggel dől az átmérőhöz, cos β = u·cos α/|v₀|, és Eukleidész szerint 2R·cos β hosszú, mert a félkörben a kerületi szög derékszög. |v₀|-lal osztva ez adja a t repülési időt."
+          }
+        }
+      },
+      "symbols": {
+        "miss": "mennyivel a másik ülés mellé érkezik a dobás, az óramutatóval ellentétesen pozitív",
+        "aim": "mennyivel céloznak a másik ülés mellé",
+        "lean": "a pálya hajlása az átmérőhöz képest, kívülről nézve",
+        "platform_rate": "a körhinta forgása",
+        "platform_radius": "a körhinta sugara",
+        "throw": "a dobás sebessége, a körhintán mérve",
+        "flight": "repülési idő a peremig",
+        "primed": "gyorsulás, sebesség és hely, ahogyan az együtt forgó méri",
+        "a_across": "a dobásra merőleges gyorsulás, ahogyan az együtt forgó méri",
+        "n_up": "a platform normálisa, felfelé",
+        "heading_rate": "milyen gyorsan fordul a labda iránya, kívülről nézve",
+        "speed_outside": "a korong sebessége kívülről nézve",
+        "platform_turns": "a körhinta fordulatai a repülés alatt"
+      }
+    }
+  }
+}

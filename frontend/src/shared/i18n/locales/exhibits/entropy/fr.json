@@ -1,0 +1,204 @@
+{
+  "experiments": {
+    "entropy": {
+      "at": {
+        "cards": "Une phrase est posée sur la table en petites cartes, un caractère sur chacune, empilées par caractère. La pile des e est haute ; pour certaines lettres, il n’y a qu’une seule carte.",
+        "mobile": "On attache alors les deux piles les plus légères avec deux fils, on repose la paire comme une nouvelle pile et l’on recommence, jusqu’à ce que tout pende d’un seul point comme un mobile. Le chemin du haut jusqu’à un caractère est son mot de code : 0 à gauche, 1 à droite. Ce qui revient souvent pend près du haut.",
+        "history": "En 1948, Claude Shannon a calculé combien de bits il faut au minimum à un message. Le meilleur code en mots entiers, c’est un étudiant, David Huffman, qui l’a trouvé en 1951, pour un travail écrit qui le dispensait de l’examen."
+      },
+      "view_tree": "L’arbre de Huffman : chaque caractère descend d’autant de marches que son mot de code a de bits",
+      "view_bits": "Le texte trois fois, chaque caractère aussi large que ses bits : mots de même longueur, Huffman et information",
+      "view_trick": "La longueur de chaque mot de code en fonction de la part de son caractère",
+      "view_context": "Les chiffres de Shannon pour l’anglais : bits par lettre en fonction du nombre de lettres déjà connues",
+      "view_blocks": "Bits par lancer en fonction du nombre de lancers par mot de code",
+      "view_coin": "L’entropie d’un lancer en fonction de la chance de pile",
+      "tree": {
+        "bits": "bits",
+        "caption": "L’arbre de Huffman. Chaque pas vers le bas est un bit, 0 à gauche, 1 à droite ; au bord gauche, les bits jusqu’à cette marche. Plus une case est soutenue, plus le caractère est fréquent ; « ␣ » est l’espace. En évidence : le chemin vers le caractère choisi."
+      },
+      "words": {
+        "label": "Les caractères et leurs mots de code, le plus fréquent d’abord",
+        "picked": "« {{a}} » : part {{share}} %, porte {{ideal}} bits, longueur de son mot de code : {{bits}} bits."
+      },
+      "bits": {
+        "even": "mots de même longueur : {{bits}} bits",
+        "huffman": "mots de Huffman : {{bits}} bits",
+        "least": "entropie, la limite inférieure : {{bits}} bits",
+        "caption": "Le texte trois fois à la même échelle, chaque caractère aussi large que ses bits : en mots de même longueur, en mots de Huffman et selon ce qu’il porte, log₂(1/p).",
+        "stream": "Le texte en mots de Huffman, sans intervalle :",
+        "back": "Relu depuis la gauche, caractère par caractère :"
+      },
+      "play": {
+        "title": "Un texte, aussi court que possible",
+        "hint": "Écrivez un texte, ou choisissez un tableau de lettres, la pièce ou le dé. L’arbre donne à chaque caractère son mot de code. Lancé, il se construit paire par paire ; « +1 » fait un pas.",
+        "apart": "Démonter",
+        "step": "Attacher une paire",
+        "source": "Ce qui est codé",
+        "text": "Texte",
+        "sample": "Le merle se perche et les fées se lèvent en été, près de l’eau.",
+        "sample_hint": "La phrase d’exemple a été écrite pour cette page. {{most}} caractères au plus ; ce que vous écrivez reste dans votre navigateur.",
+        "text_hint": "{{most}} caractères au plus. Ce que vous écrivez reste dans votre navigateur, ni enregistré ni envoyé.",
+        "status": {
+          "empty": "Écrivez un texte pour le coder.",
+          "single": "Rien que « {{a}} » : il n’y a rien à distinguer, le mot de code est vide. Il resterait seulement à dire combien de fois le caractère vient.",
+          "apart": "Rien ne tient encore ensemble, caractères différents : {{k}}. On attache toujours les deux plus légers.",
+          "joined": "Pas {{i}} sur {{all}} : « {{a}} » et « {{b}} » sont les plus légers. Attachés, ils pèsent {{share}} %.",
+          "text": "Caractères : {{n}}, dont différents : {{k}}. En UTF-8, le texte prend {{utf8}} bits ; avec Huffman, {{huffman}}. Aucun code qui donne à chaque caractère son propre mot ne descend sous {{least}} bits.",
+          "table": "Caractères différents : {{k}}. Des mots de même longueur prennent {{even}} bits par caractère, ceux de Huffman {{mean}} en moyenne ; l’entropie, la limite inférieure, est de {{h}} bits."
+        },
+        "entropy_tile": "Entropie par caractère",
+        "mean_tile": "Huffman par caractère",
+        "even_tile": "Mots de même longueur",
+        "kinds_tile": "Caractères différents",
+        "huffman_tile": "Texte avec Huffman",
+        "table_note": "plus {{table}} bits pour l’arbre",
+        "utf8_tile": "Texte en UTF-8",
+        "even_note": "mots de même longueur : {{even}} bits"
+      },
+      "sources": {
+        "text": "Votre texte",
+        "german": "Lettres de l’allemand",
+        "english": "Lettres de l’anglais",
+        "shannon": "Les quatre lettres de Shannon",
+        "huffman": "Les treize messages de Huffman",
+        "coin": "Une pièce",
+        "die": "Un dé"
+      },
+      "credits": {
+        "german": "Les parts d’après Beutelspacher, « Kryptologie » (2005), telles que les donne la Wikipédia allemande : ä, ö, ü comptés comme ae, oe, ue, le ß laissé de côté.",
+        "english": "Les parts d’après MacKay, « Information Theory, Inference, and Learning Algorithms » (2003), tableau 2.9 : 26 lettres et l’espace.",
+        "shannon": "L’exemple de l’article de Shannon de 1948 : A une fois sur deux, B une fois sur quatre, C et D une fois sur huit chacun.",
+        "huffman": "L’exemple de l’article de Huffman de 1952, tableau I : treize messages, le plus fréquent à 20 %, le plus rare à 1 %.",
+        "coin": "Une pièce équilibrée : deux faces, chacune une fois sur deux.",
+        "die": "Un dé équilibré : six faces, chacune une fois sur six."
+      },
+      "coin": {
+        "title": "Sous un bit : des lancers en blocs",
+        "hint": "Une pièce tordue tombe le plus souvent sur pile, un lancer dit donc peu. Mais un mot de code a au moins un bit. Donnez à plusieurs lancers un mot commun.",
+        "caption_blocks": "Points : les bits par lancer quand 1 à 8 lancers partagent un mot, le bloc réglé cerclé. Ligne : l’entropie. En tirets : la limite H + 1/n, sous laquelle reste chaque point.",
+        "caption_curve": "Ce que porte un lancer en fonction de la chance de pile : un bit entier pour la pièce équilibrée, rien pour celle qui tombe toujours pareil.",
+        "axis_bits": "bits par lancer",
+        "axis_block": "lancers par mot de code",
+        "axis_entropy": "entropie en bits",
+        "axis_share": "chance de pile",
+        "share": "Chance de pile",
+        "share_hint": "50 %, c’est une pièce équilibrée. MacKay calcule avec 90 %.",
+        "block": "Lancers par mot de code",
+        "block_hint": "Huit lancers ont 256 issues, chacune avec son propre mot.",
+        "status_one": "Un mot par lancer prend 1 bit, alors que le lancer ne porte que {{h}} bits.",
+        "status": "Lancers par mot : {{n}} ; mots du code : {{words}}. Cela fait {{mean}} bits par lancer en moyenne ; l’entropie est de {{h}} bits.",
+        "entropy_tile": "Entropie par lancer",
+        "mean_tile": "Code par lancer",
+        "shortest_tile": "Mot le plus court",
+        "longest_tile": "Mot le plus long"
+      },
+      "trick": {
+        "axis_bits": "bits du mot de code",
+        "axis_share": "part du caractère",
+        "caption": "Chaque point est un caractère du code ci-dessus : à l’horizontale sa part, divisée par deux à chaque repère ; à la verticale les bits de son mot. La ligne en tirets est log₂(1/p) : un bit de plus à chaque division par deux."
+      },
+      "context": {
+        "axis_bits": "bits par lettre",
+        "axis_known": "lettres connues avant",
+        "caption": "L’anglais d’après Shannon (1951). Bande : entre sa limite inférieure et sa limite supérieure, tirées des essais de devinette ; tout à droite, avec 100 lettres connues. Carrés : d’après des tableaux de lettres seules, de paires et de triplets."
+      },
+      "sweet": {
+        "trick": "L’astuce : un caractère porte autant de bits qu’il faut de divisions par deux pour descendre du tout à sa part. S’il vient une fois sur deux, un bit suffit ; une fois sur quatre, deux ; une fois sur huit, trois. Donner à chaque caractère un mot d’à peu près cette longueur fait gagner sur les fréquents plus que l’on ne perd sur les rares.",
+        "numbers": "Les quatre lettres de Shannon tombent exactement sur la ligne : A est 0, B 10, C 110, D 111, soit 1,75 bit en moyenne au lieu de 2. Les lettres allemandes sont entre deux : le e, avec 17,40 %, porte 2,52 bits et en reçoit 3 ; le q, avec 0,02 %, en porte 12,29 et en reçoit 11. Arrondir à des bits entiers ne coûte en moyenne que 0,04 bit par lettre."
+      },
+      "model": {
+        "intro": "Un bit est la réponse à une question par oui ou par non quand les deux sont aussi probables. Combien de telles réponses un caractère contient dépend de la surprise qu’il fait. Ce que le message veut dire n’y joue aucun rôle.",
+        "information": "Un caractère qui vient avec la chance p porte autant de bits qu’il faut diviser 1 par deux pour arriver à p. Les caractères rares portent beaucoup, les fréquents peu.",
+        "information_numbers": "Une face de la pièce équilibrée porte 1 bit, une face du dé log₂ 6 = 2,58 bits.",
+        "entropy": "L’entropie en est la moyenne, chaque caractère compté aussi souvent qu’il vient. Elle est la plus grande quand tous les caractères sont aussi fréquents, et nulle quand il n’y en a qu’un.",
+        "entropy_numbers": "Si les 26 lettres étaient aussi fréquentes, chacune porterait 4,70 bits. Avec les parts de l’allemand, c’est 4,06 ; en anglais, avec l’espace, 4,11.",
+        "huffman": "Le code de Huffman commence par les plus rares : les deux caractères les plus légers reçoivent les mots les plus longs, qui ne diffèrent que par leur dernier bit, et comptent dès lors pour un seul. On continue ainsi jusqu’à ce qu’il n’en reste qu’un. Aucun mot n’est le début d’un autre, il ne faut donc pas d’intervalle entre les mots.",
+        "mean": "La longueur moyenne L compte chaque mot de code aussi souvent que vient son caractère. Aucun code en mots entiers, un par caractère, ne descend sous l’entropie, et celui de Huffman est toujours à moins d’un bit au-dessus.",
+        "mean_numbers": "Allemand : 4,10 bits par lettre, 18 % de moins qu’avec des mots de 5 bits. Les treize messages de Huffman lui-même : 3,42 bits pour une entropie de 3,35. Le dé : 2,67 bits pour 2,58.",
+        "kraft": "Les mots courts sont rares. Chaque mot use une part d’un budget fixe : un mot d’un bit la moitié, un mot de deux bits le quart ; on ne peut pas distribuer plus que le tout.",
+        "kraft_numbers": "Le code de Huffman épuise exactement le budget : pour les mots de Shannon, ½ + ¼ + ⅛ + ⅛ = 1. Pour raccourcir un mot, il faut en allonger un autre.",
+        "blocks": "Quand n lancers partagent un mot, le bit que l’arrondi coûte au plus se répartit sur les n : la longueur par lancer se rapproche de l’entropie. C’est, en petit, le théorème du codage de source de Shannon.",
+        "blocks_numbers": "À 90 % de pile, un lancer porte 0,469 bit. Codé seul, il prend 1 bit ; par deux, 0,645 ; par trois, 0,533 ; par six, 0,470. Cela ne descend pas à chaque pas : par huit, c’est 0,476.",
+        "context_intro": "Les lettres d’une langue ne tombent pas comme des dés. Après un q vient presque sûrement un u. Qui connaît les lettres d’avant est moins surpris par la suivante :",
+        "context": "L’entropie de la lettre suivante j quand les N − 1 d’avant, b, sont connues : la surprise qu’elle fait encore, en moyenne sur tous les débuts.",
+        "context_numbers": "En 1951, Shannon l’a calculée d’après des tableaux pour les 26 lettres de l’anglais : 4,14 bits sans rien savoir, 3,56 avec une lettre avant, 3,3 avec deux. Pour des débuts plus longs, il a fait deviner, l’espace compris désormais : avec 100 lettres connues, il restait entre 0,6 et 1,3 bit. L’anglais écrit porte donc environ un bit par lettre ; le reste, à peu près 75 %, est déjà fixé par la langue. C’est pourquoi les programmes qui reconnaissent des mots et des tournures entières descendent sous l’entropie des lettres seules."
+      },
+      "computed": {
+        "system": "Ici, rien n’est intégré ; on compte, on trie, on additionne. La page compte les caractères de votre texte et attache k − 1 fois les deux plus légers. À poids égal, les caractères passent avant les nœuds, les plus fréquents d’abord ; la longueur moyenne n’en dépend pas.",
+        "sum": "La longueur moyenne est la somme des poids de tous les nœuds, divisée par le poids du tout : chaque attache ajoute un bit à tout ce qui pend en dessous.",
+        "text": "UTF-8 écrit les lettres de a à z en 8 bits, ä ou é en 16, 四 en 24. Qui doit lire le texte de Huffman a aussi besoin de l’arbre : un bit par nœud et par caractère, plus les caractères en UTF-8. Pour une phrase courte, cela mange une bonne part de ce que le code épargne, parfois tout.",
+        "left_out": "Laissés de côté : les codes qui apprennent en lisant ou se servent des caractères d’avant (Lempel-Ziv, codage arithmétique), qui descendent sous l’entropie des caractères seuls ; ce que l’on omet exprès, comme pour l’image et le son ; et le sens du message."
+      },
+      "symbols": {
+        "h": "ce que porte le caractère i (son information)",
+        "p": "chance ou part du caractère i",
+        "H": "entropie : bits par caractère en moyenne",
+        "L": "longueur moyenne des mots de code",
+        "l": "longueur du mot de code du caractère i",
+        "n": "nombre de lancers qui partagent un mot",
+        "Ln": "longueur moyenne des mots pour n lancers",
+        "H_toss": "entropie d’un lancer",
+        "FN": "entropie de la lettre suivante quand N − 1 sont connues",
+        "b": "les N − 1 lettres d’avant",
+        "j": "la lettre suivante",
+        "pbj": "part de b suivi de j",
+        "pj": "chance de j après b",
+        "wj": "poids du nœud fait au pas j",
+        "W": "poids de tous les caractères ensemble",
+        "k": "nombre de caractères différents"
+      }
+    },
+    "checks": {
+      "cases": {
+        "entropy": {
+          "four_letters": {
+            "title": "Les quatre lettres de Shannon : 7/4 de bit",
+            "setting": "Les quatre lettres de Shannon : A ½, B ¼, C et D ⅛ chacun.",
+            "reads": "Shannon donne aux quatre lettres les mots 0, 10, 110 et 111 et atteint ainsi exactement l’entropie : 7/4 de chiffre binaire par lettre en moyenne.",
+            "why": "Vérifie le code de Huffman de la page sur l’exemple de Shannon. À la main : ½ · 1 + ¼ · 2 + ⅛ · 3 + ⅛ · 3 = 1,75."
+          },
+          "huffman_1952": {
+            "title": "Les treize messages de Huffman : 3,42 bits",
+            "setting": "Les treize messages de Huffman du tableau I.",
+            "reads": "Dans le tableau I, Huffman réunit en douze pas treize messages, de 20 % à 1 % ; le tableau II donne la longueur moyenne 3,42.",
+            "why": "Vérifie l’arbre de la page sur le tableau de Huffman lui-même. Certains de ses mots ont une autre longueur, car à poids égal on a le choix ; la moyenne reste la même."
+          },
+          "sentence": {
+            "title": "La phrase de Wikipédia : 135 bits",
+            "setting": "Le texte « this is an example of a huffman tree ».",
+            "reads": "La phrase a 36 caractères ; avec son code de Huffman, elle prend 135 bits au lieu de 288 à 8 bits par caractère, l’arbre non compté (Wikipédia).",
+            "why": "Vérifie le comptage, l’arbre et les bits sur un texte entier, espaces compris."
+          },
+          "german": {
+            "title": "Lettres de l’allemand : 4,0629 bits",
+            "setting": "Lettres de l’allemand, 26 sans le ß.",
+            "reads": "D’après la fréquence des lettres, la Wikipédia allemande calcule une entropie de 4,0629 bits par caractère ; au plus, ce serait log₂ 26 = 4,7004.",
+            "why": "Vérifie l’entropie de la page sur les parts de Beutelspacher : la somme des 26 parts fois log₂(1/part)."
+          },
+          "english": {
+            "title": "Le code de MacKay pour l’anglais : 4,15 bits",
+            "setting": "Lettres de l’anglais avec l’espace.",
+            "reads": "Le code de Huffman de MacKay pour les 26 lettres et l’espace a une longueur moyenne de 4,15 bits ; l’entropie est de 4,11 bits.",
+            "why": "Vérifie l’arbre sur 27 parts inégales tirées d’un texte anglais. MacKay arrondit à deux décimales."
+          },
+          "three_tosses": {
+            "title": "Trois lancers par mot : 1,598 bit",
+            "setting": "Pièce à 90 % de pile, trois lancers par mot de code.",
+            "reads": "MacKay code trois par trois les lancers d’une pièce qui tombe pareil 90 % du temps, en mots de 1, 3, 3, 3 et quatre fois 5 bits : 1,598 bit en moyenne, pour une entropie de 1,4069.",
+            "why": "Vérifie les blocs de la deuxième carte. À la main : 0,729 · 1 + 3 · 0,081 · 3 + 3 · 0,009 · 5 + 0,001 · 5 = 1,598 bit pour trois lancers, 0,533 par lancer."
+          }
+        }
+      },
+      "symbols": {
+        "entropy_L": "longueur moyenne des mots de code",
+        "entropy_H": "entropie",
+        "entropy_p": "part du caractère i",
+        "entropy_l": "longueur du mot de code du caractère i",
+        "entropy_n": "combien de fois le caractère i est dans le texte",
+        "entropy_B": "bits du texte entier",
+        "entropy_L3": "longueur moyenne des mots pour trois lancers",
+        "entropy_q": "chance de pile"
+      }
+    }
+  }
+}

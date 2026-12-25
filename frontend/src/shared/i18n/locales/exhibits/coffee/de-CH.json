@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "coffee": {
+      "at": {
+        "mugs": "Zwei Becher, frisch eingeschenkt, je 200 g Kaffee mit 90 °C, in jedem ein Thermometer. Daneben ein Krug Milch aus dem Kühlschrank, 5 °C. Getrunken wird in zehn Minuten.",
+        "question": "In den linken Becher kommt die Milch sofort, in den rechten erst kurz vor dem Trinken. Welcher ist dann wärmer – und hilft es, die Milch schon auf den Tisch zu stellen?"
+      },
+      "play": {
+        "title": "Zwei Becher",
+        "hint": "Stellen Sie ein, wann die Milch in den rechten Becher kommt und wo sie bis dahin wartet, und starten Sie die Uhr.",
+        "pour": "Milch in den rechten Becher nach",
+        "pour_hint": "Ganz rechts: kurz vor dem Trinken. In den linken Becher kommt die Milch immer sofort.",
+        "milk": "Die Milch wartet",
+        "milks": {
+          "fridge": "im Kühlschrank",
+          "table": "auf dem Tisch",
+          "room": "schon zimmerwarm"
+        },
+        "minute_a_second": "Minute pro Sekunde",
+        "restart": "Neu einschenken",
+        "ready": "Eingeschenkt. Starten Sie die Uhr.",
+        "running": "Seit dem Einschenken: {{time}} min.",
+        "done": "{{wait}} Minuten sind um: Zeit zum Trinken.",
+        "caption": "In jedem Becher {{coffee}} g Kaffee mit {{hot}} °C, dazu {{milk}} g Milch, aus dem Kühlschrank mit {{fridge}} °C; der Raum hat {{room}} °C. Getrunken wird nach {{wait}} Minuten.",
+        "left": "Milch sofort",
+        "right": "Milch nach {{pour}} min",
+        "right_end": "Milch am Ende",
+        "jug": {
+          "fridge": "Kühlschrank",
+          "table": "Tisch",
+          "room": "zimmerwarm"
+        },
+        "verdict_now": "Nach {{wait}} Minuten: links {{left}} °C, rechts {{right}} °C. Die Milch sofort hält den Kaffee {{gap}} °C wärmer.",
+        "verdict_later": "Nach {{wait}} Minuten: links {{left}} °C, rechts {{right}} °C. Diesmal ist der rechte Becher {{gap}} °C wärmer: Seine Milch hat auf dem Tisch Wärme aufgenommen.",
+        "verdict_same": "Nach {{wait}} Minuten: beide Becher {{left}} °C, gleich warm.",
+        "view": "Links {{left}} °C, rechts {{right}} °C, {{time}} Minuten nach dem Einschenken"
+      },
+      "figures": {
+        "time": "Zeit",
+        "left": "Linker Becher",
+        "right": "Rechter Becher",
+        "black": "Rechts, der Kaffee vor der Milch",
+        "milk": "Milch für rechts"
+      },
+      "chart": {
+        "temperature": "Temperatur",
+        "time": "Zeit",
+        "left": "Links: Milch sofort",
+        "right": "Rechts: Milch später",
+        "later": "Rechts: Milch am Ende",
+        "pour": "Milch rechts",
+        "heat": "Abgegebene Wärme"
+      },
+      "change": {
+        "title": "Kaffee, Milch und Raum ändern",
+        "hint": "Mehr oder weniger Kaffee und Milch, ein wärmerer oder kühlerer Raum, länger oder kürzer warten – und wie schnell sich Milch auf dem Tisch aufwärmt.",
+        "coffee": "Kaffee in jedem Becher",
+        "coffee_hint": "Mehr Kaffee im selben Becher kühlt langsamer ab.",
+        "milk": "Milch",
+        "milk_hint": "Die Seite beginnt mit 50 g, einem kräftigen Schuss.",
+        "room": "Temperatur des Raums",
+        "room_hint": "Der Kühlschrank bleibt bei 5 °C, der Kaffee beginnt bei 90 °C.",
+        "wait": "Getrunken wird nach",
+        "wait_hint": "Die Seite beginnt mit zehn Minuten.",
+        "half": "Milch auf dem Tisch: halb aufgewärmt nach",
+        "half_hint": "Wie schnell, hängt am Krug. Die Seite beginnt mit 20 Minuten, etwa so lange, wie der schwarze Kaffee braucht, um halb abzukühlen (19.3 min). Es zählt nur, wenn die Milch auf dem Tisch wartet.",
+        "after": "Nach {{wait}} Minuten, Milch {{milk}}",
+        "now": "Milch sofort",
+        "later": "Milch kurz vor dem Trinken",
+        "warmer": "Vorsprung der Milch sofort",
+        "mass": "Davon allein die Masse",
+        "turning": "Milch vom Tisch dreht die Antwort, wenn sie sich in weniger als {{half}} Minuten halb an den Raum angleicht; der schwarze Kaffee braucht {{black}} Minuten, um halb abzukühlen.",
+        "no_turning": "Hier dreht keine Milch vom Tisch die Antwort: Selbst Milch, die schon zimmerwarm ist, lässt den Becher, in den sie kurz vor dem Trinken kommt, {{mass}} °C kühler."
+      },
+      "model": {
+        "intro": "Ein Becher Kaffee gibt Wärme an den Raum ab, umso mehr, je wärmer er ist als der Raum. Das ist Newtons Abkühlungsgesetz: Der Abstand zur Raumtemperatur schrumpft in gleichen Zeiten um denselben Anteil.",
+        "newton": "Wie schnell, sagt k: hA ist die Wärme, die der Becher je Grad Unterschied abgibt, m·c die Wärme, die sein Inhalt für ein Grad braucht. Mehr Flüssigkeit im selben Becher heisst ein kleineres k: Schwarz kühlen 200 g Kaffee mit 0.036 je Minute ab, mit 50 g Milch dazu mit 0.029.",
+        "solution": "Die Lösung: Der Abstand zum Raum fällt exponentiell. Der schwarze Kaffee halbiert ihn in 19.3 Minuten, mit der Milch dauert es 23.7 Minuten. Nach zehn Minuten hat der schwarze Kaffee noch 68.9 °C.",
+        "mix": "Kommt die Milch hinein, treffen sich Kaffee und Milch bei der Mischtemperatur: ihre Temperaturen, gewogen mit Masse mal spezifischer Wärmekapazität (Richmanns Regel). 50 g Milch mit 5 °C in 200 g Kaffee mit 90 °C geben 74.4 °C.",
+        "budget": "Am Ende zählt nur die Wärme: was Kaffee und Milch zu Beginn mitbringen, weniger die Wärme Q, die der Becher an den Raum abgegeben hat. Mit der Milch von Anfang an gibt er in zehn Minuten 14.1 kJ ab, schwarz 17.6 kJ, weil er die ganze Zeit wärmer ist. Beim Trinken hat der Becher mit der Milch von Anfang an 60.6 °C, der mit der Milch kurz vor dem Trinken 57.2 °C.",
+        "table": "Wartet die Milch auf dem Tisch, wärmt sie sich nach demselben Gesetz zum Raum hin auf, halb in der Zeit t½. Dabei nimmt sie Wärme aus dem Raum auf, die später mit in den Becher kommt. Ist sie in 20 Minuten halb aufgewärmt, hat sie nach zehn Minuten 9.4 °C."
+      },
+      "symbols": {
+        "T": "Temperatur des Kaffees",
+        "t": "Zeit seit dem Einschenken",
+        "TR": "Temperatur des Raums",
+        "k": "Abkühlrate",
+        "hA": "Wärme, die der Becher je Grad Unterschied abgibt (Wärmeübergangskoeffizient mal Fläche)",
+        "m": "Masse des Inhalts",
+        "c": "spezifische Wärmekapazität",
+        "T0": "Temperatur zu Beginn",
+        "Tmix": "Mischtemperatur",
+        "coffee": "Masse, spezifische Wärmekapazität und Temperatur des Kaffees",
+        "milk": "Masse, spezifische Wärmekapazität und Temperatur der Milch",
+        "C": "Wärmekapazitäten von Kaffee und Milch, m·c",
+        "TE": "Temperatur beim Trinken",
+        "Q": "Wärme, die der Becher an den Raum abgegeben hat",
+        "tE": "Zeit bis zum Trinken",
+        "TF": "Temperatur im Kühlschrank",
+        "half": "Zeit, in der sich die Milch halb an den Raum angleicht"
+      },
+      "sweet": {
+        "heat": "Der Trick: Beide Becher geben Wärme ab im Verhältnis dazu, wie viel wärmer sie sind als der Raum. Der schwarze Kaffee ist die ganzen zehn Minuten der wärmere, also gibt er mehr ab: 17.6 kJ statt 14.1 kJ. Die Milch bringt dieselbe Kälte mit, ob früh oder spät – was der schwarze Kaffee zu viel abgegeben hat, fehlt am Ende: 3.5 kJ, 3.4 °C.",
+        "mass": "Rund vier Fünftel davon macht die Masse: Mit der Milch hat derselbe Becher mehr Wärme zu verlieren und kühlt langsamer ab. Darum gewinnt Milch sofort sogar mit Milch, die schon zimmerwarm ist, um 2.7 °C – wo das Lehrbuch mit einem k für beide ein Unentschieden findet. Den Rest, 0.7 °C, macht die Kälte der Milch: Sofort hineingegossen, hat der Raum zehn Minuten Zeit, sie auszugleichen.",
+        "table": "Nur Milch, die auf dem Tisch wartet und sich aufwärmt, kann es drehen: Sie nimmt Wärme aus dem Raum auf, solange sie wartet. Beim Exponat reicht das nicht. Bei fünf Minuten Wartezeit aber gewinnt Milch später, wenn sie sich in weniger als 2.75 Minuten halb an den Raum angleicht – etwa siebenmal so schnell, wie der schwarze Kaffee abkühlt.",
+        "chart_hint": "Die Wärme, die jeder Becher seit dem Einschenken an den Raum abgegeben hat, in kJ: links mit der Milch von Anfang an, rechts schwarz bis zur Milch kurz vor dem Trinken."
+      },
+      "computed": {
+        "system": "Hier wird nichts Schritt für Schritt gerechnet: Jede Temperatur ist eine geschlossene Formel. Bis die Milch kommt, kühlt der schwarze Kaffee nach Newton ab; beim Giessen gilt Richmanns Regel; danach kühlt die Mischung mit ihrem eigenen, kleineren k weiter. Die Seite setzt die Zeit ein, die die Uhr zeigt.",
+        "data": "Der Kaffee zählt als Wasser, 4184 J/(kg·K), die Milch als Vollmilch, 3770 J/(kg·K) (Engineering ToolBox). Der Becher gibt 0.5 W je Grad Unterschied ab, mit und ohne Milch gleich viel: Damit kühlen 200 g schwarzer Kaffee mit 0.036 je Minute ab, der Rate, die Kurzweg (University of Florida) an einer Tasse schwarzem Kaffee gemessen hat.",
+        "check": "Die Tests der Seite rechnen Becher und Milch ein zweites Mal Schritt für Schritt mit Runge-Kutta und prüfen die Wärme: Beim Trinken hat jeder Becher, was Kaffee und Milch mitbrachten, weniger was er abgab, plus was die Milch auf dem Tisch aufnahm. Gerechnet wird in Ihrem Browser, mit denselben Formeln wie im Rechenkern der Seite.",
+        "left_out": "Weggelassen: das Verdunsten und die Wärmestrahlung, durch die heisser Kaffee mehr verliert, als seinem Abstand vom Raum entspricht; bei heissem Kaffee trägt das Verdunsten sogar am meisten fort. Die Antwort drehen sie nicht: Israel, Saltzman und Wagon haben bewiesen, dass Milch sofort wärmer bleibt, wann immer der Verlust je Grad mit der Temperatur wächst, wenn Kaffee und Mischung demselben Gesetz folgen. Weggelassen auch: dass die Milch den Pegel hebt und mehr Becherwand benetzt, was hA etwas vergrössert; der Becher selbst, der dem Kaffee anfangs Wärme entzieht, beiden gleich; das Umrühren, hier sofort."
+      }
+    },
+    "checks": {
+      "cases": {
+        "coffee": {
+          "black": {
+            "title": "Zehn Minuten schwarz",
+            "setting": "200 g Kaffee mit 90 °C im Becher (hA = 0.5 W/K), der Raum bei 20 °C, nach 600 s, bevor die Milch kommt.",
+            "reads": "Newtons Abkühlungsgesetz hat die Lösung T(t) = T_env + (T(0) − T_env)·e^(−rt), mit r = hA/C und C = m·c; Wasser hat 4184 J/(kg·K).",
+            "why": "Prüft den schwarzen Kaffee, den der rechte Becher zeigt, bis die Milch kommt: 68.91 °C. Mit +rt statt −rt im Exponenten stiege der Kaffee über 90 °C, statt zum Raum hin zu fallen."
+          },
+          "mix": {
+            "title": "Die Milch sofort",
+            "setting": "50 g Milch mit 5 °C in 200 g Kaffee mit 90 °C, im Augenblick des Giessens.",
+            "reads": "Richmanns Mischungsregel: T_m = (m₁·c₁·T₁ + m₂·c₂·T₂)/(m₁·c₁ + m₂·c₂); Wasser hat 4184 J/(kg·K), Vollmilch 3.77 kJ/(kg·K).",
+            "why": "Prüft die Mischtemperatur, mit der der linke Becher beginnt: 74.37 °C. Wer nur die Massen mittelte, ohne die Wärmekapazitäten, käme auf 73.0 °C."
+          },
+          "now": {
+            "title": "Milch sofort, nach zehn Minuten",
+            "setting": "Wie oben gemischt, dann 600 s im selben Becher.",
+            "reads": "Für Milch, die sofort hineinkommt, gibt George T(t) = T_R + ((V_c·T_c + V_m·T_m)/(V_c + V_m) − T_R)·e^(−kt), mit einem k für Kaffee und Mischung.",
+            "why": "Prüft den linken Becher beim Trinken: 60.58 °C. Mit dem k des schwarzen Kaffees auch für die Mischung, wie im Lehrbuch, wären es nur 57.99 °C.",
+            "step": "Zwei Schritte von den Quellen: Gemischt wird mit den Wärmekapazitäten (Richmann) statt mit den Volumen, und die Mischung kühlt mit ihrem eigenen k = hA/(m_K·c_K + m_M·c_M) ab, aus τ = mc/(hA) für ihre Masse und Wärmekapazität."
+          },
+          "later": {
+            "title": "Milch kurz vor dem Trinken",
+            "setting": "Der Kaffee 600 s schwarz im Becher, dann 50 g Milch mit 5 °C dazu.",
+            "reads": "Für Milch, die später hineinkommt, gibt George T(t₁⁻) = T_R + (T_C − T_R)·e^(−kt₁) und T(t₁⁺) = (V_c·T(t₁⁻) + V_m·T_m)/(V_c + V_m).",
+            "why": "Prüft den rechten Becher beim Trinken: 57.16 °C, 3.42 °C unter dem linken.",
+            "step": "Der schwarze Kaffee kühlt mit k = hA/(m_K·c_K) ab, aus τ = mc/(hA) für den Kaffee allein; gemischt wird mit den Wärmekapazitäten (Richmann) statt mit den Volumen."
+          },
+          "room": {
+            "title": "Zimmerwarme Milch",
+            "setting": "Die Milch mit 20 °C, so warm wie der Raum, einmal sofort hinein, einmal nach 600 s.",
+            "reads": "Mit einem k für Kaffee und Mischung ist es bei zimmerwarmer Milch gleich, wann sie hineinkommt (George). Israel, Saltzman und Wagon merken an, dass die Milch die Masse ändert und damit die Zeit für ein Grad.",
+            "why": "Prüft, was die Masse allein ausmacht: 2.72 °C Vorsprung für die Milch sofort, wo ein k für beide 0 gäbe.",
+            "step": "Mit T_M = T_R bleibt vom Unterschied der Becher ΔT = m_K·c_K·(T_K − T_R)/(m_K·c_K + m_M·c_M)·(e^(−r_KM·t) − e^(−r_K·t)), mit r_K = hA/(m_K·c_K) und r_KM = hA/(m_K·c_K + m_M·c_M) aus τ = mc/(hA). Null ist er nur, wenn beide r gleich sind."
+          },
+          "turn": {
+            "title": "Wann Milch vom Tisch gewinnt",
+            "setting": "Fünf Minuten bis zum Trinken, die Milch wartet auf dem Tisch und kommt nach 300 s in den rechten Becher; sie wärmt sich gerade so schnell auf, dass beide Becher gleich warm enden.",
+            "reads": "George: Ist die Milch kälter als der Raum, kühlt spätes Giessen den Kaffee stärker ab. Israel, Saltzman und Wagon: Stünde die Milch einfach daneben, gäbe es keinen Unterschied; kalt gehalten nimmt sie keine Wärme auf, während der Kaffee abkühlt.",
+            "why": "Prüft die Grenze, die die Seite unter «Ändern» nennt: 165 s, 2.75 Minuten bis zur Hälfte. Wärmt sich die Milch schneller auf, gewinnt Milch später; langsamer, Milch sofort.",
+            "step": "Die Milch wärmt sich nach Newtons Lösung zum Raum hin auf, mit r_M = ln 2/t½. Die Seite findet das t½, bei dem beide Becher nach fünf Minuten gleich warm sind, als geschlossene Formel; die Prüfung halbiert dafür 200-mal ein Intervall von einer Sekunde bis zu einer Stunde."
+          }
+        }
+      },
+      "symbols": {
+        "coffee_T": "Temperatur zur Zeit t",
+        "coffee_Tenv": "Temperatur der Umgebung",
+        "coffee_T0": "Temperatur zu Beginn",
+        "coffee_r": "Abkühlrate",
+        "coffee_t": "Zeit",
+        "coffee_hA": "Wärme, die der Becher je Grad Unterschied abgibt",
+        "coffee_m": "Masse",
+        "coffee_c": "spezifische Wärmekapazität",
+        "coffee_Tm": "Mischtemperatur",
+        "coffee_m12": "Massen der beiden Flüssigkeiten",
+        "coffee_c12": "ihre spezifischen Wärmekapazitäten",
+        "coffee_T12": "ihre Temperaturen vor dem Mischen",
+        "coffee_TR": "Temperatur des Raums",
+        "coffee_mKM": "Massen von Kaffee und Milch",
+        "coffee_cKM": "spezifische Wärmekapazitäten von Kaffee und Milch",
+        "coffee_t1": "Zeitpunkt, zu dem die Milch hineinkommt",
+        "coffee_TK": "Temperatur des Kaffees zu Beginn",
+        "coffee_TM": "Temperatur der Milch",
+        "coffee_rK": "Abkühlrate des schwarzen Kaffees",
+        "coffee_rKM": "Abkühlrate der Mischung",
+        "coffee_dT": "Vorsprung der Milch sofort vor der Milch später",
+        "coffee_half": "Zeit, in der sich die Milch halb an den Raum angleicht"
+      }
+    }
+  }
+}

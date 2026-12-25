@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "couette": {
+      "at": {
+        "cylinders": "Deux cylindres sont placés l’un dans l’autre, l’intérieur de 8 cm de diamètre, l’extérieur, en verre, de 10 cm. Dans la fente de 1 cm entre eux se trouvent 30 cm d’eau avec de fines paillettes qui montrent comment elle s’écoule.",
+        "turn": "Faites tourner lentement le cylindre intérieur : l’eau tourne en douceur. À partir d’une certaine vitesse, elle se brise en anneaux empilés les uns sur les autres, chacun à peu près aussi haut que la fente est large, tournant tour à tour vers l’intérieur et vers l’extérieur.",
+        "outer": "Si le cylindre extérieur tourne aussi dans le même sens, au moins 0,64 fois aussi vite que l’intérieur, les anneaux ne viennent pas. De même si l’intérieur est immobile et que seul l’extérieur tourne."
+      },
+      "view_front": "Les cylindres vus de face",
+      "view_gap": "La fente, coupée le long de l’axe",
+      "view_plane": "Le seuil dans le plan des deux nombres de Reynolds",
+      "view_trick": "Le moment cinétique de l’eau à travers la fente",
+      "play": {
+        "title": "Les cylindres et la fente",
+        "hint": "Faites tourner le cylindre intérieur plus vite jusqu’à ce que des anneaux apparaissent, ou faites tourner l’extérieur avec lui ou en sens inverse. « Au seuil » règle l’intérieur exactement sur la vitesse à laquelle les anneaux apparaissent.",
+        "to_onset": "Au seuil",
+        "along": "Extérieur avec",
+        "inner": "Cylindre intérieur",
+        "inner_hint": "La page commence à 1,5 tour par minute, sous le seuil. Le repère montre le seuil pour le cylindre extérieur tel qu’il est réglé.",
+        "outer": "Cylindre extérieur",
+        "outer_hint": "Négatif : en sens inverse de l’intérieur. Le repère à droite de zéro est la limite de Rayleigh, η² fois la vitesse de l’intérieur : au-delà, l’eau reste stable même sans viscosité.",
+        "radius": "Rayon du cylindre intérieur",
+        "radius_hint": "L’extérieur mesure 5 cm de rayon. Une fente étroite demande plus de tours : à 4,95 cm, 160 par minute ; à 2,5 cm, seulement 1,05.",
+        "rpm_unit": "tr/min",
+        "re_inner": "Re intérieur",
+        "re_outer": "Re extérieur",
+        "onset_rpm": "Seuil intérieur",
+        "ring": "Hauteur d’anneau",
+        "count": "Anneaux",
+        "eta": "Rapport des rayons η",
+        "caption": "À gauche, les cylindres de face, les anneaux à travers l’eau ; à droite, la fente coupée le long de l’axe : en haut, la vitesse de l’eau à travers la fente ; dessous, une paire d’anneaux, les flèches dans leur sens de rotation. Sous le seuil, en tirets, là où les anneaux seraient. La page dessine les anneaux tout de suite et à pleine force ; leur intensité, le modèle linéaire ne la donne pas.",
+        "status": {
+          "inner_still": "Le cylindre intérieur est immobile : pas d’anneaux, quelle que soit la vitesse de l’extérieur.",
+          "rayleigh": "Intérieur {{inner}} tr/min, l’extérieur tourne avec lui au moins {{line}} fois aussi vite : stable selon Rayleigh, pas d’anneaux.",
+          "below": "Intérieur {{inner}} tr/min, sous le seuil de {{onset}} tr/min : l’eau tourne en douceur.",
+          "rings": "Intérieur {{inner}} tr/min, au-dessus du seuil de {{onset}} tr/min : {{count}} anneaux, chacun de {{ring}} mm de haut."
+        }
+      },
+      "plane": {
+        "caption": "Vers la droite, le nombre de Reynolds du cylindre extérieur ; vers le haut, celui de l’intérieur. Au-dessus de la ligne, des anneaux ; en tirets, la ligne de Rayleigh Re₁ = Re₂/η, à droite de laquelle l’eau serait stable même sans viscosité. Le point est votre réglage, plein s’il y a des anneaux ; le cercle, le seuil avec l’extérieur immobile.",
+        "rayleigh": "Rayleigh",
+        "rings": "anneaux",
+        "axis_outer": "Re₂ (extérieur) →",
+        "axis_inner": "↑ Re₁ (intérieur)"
+      },
+      "trick": {
+        "caption": "Le moment cinétique par unité de masse, r·v, à travers la fente, en multiples de sa valeur au cylindre intérieur : l’extérieur immobile, il diminue vers l’extérieur ; sur la ligne de Rayleigh (l’extérieur à 0,64 fois la vitesse de l’intérieur), il reste le même ; à la même vitesse, il augmente.",
+        "axis_l": "r·v / valeur intérieure",
+        "axis_r": "intérieur → extérieur",
+        "still": "extérieur immobile",
+        "line": "0,64 fois",
+        "along": "aussi vite"
+      },
+      "model": {
+        "intro": "Les cylindres de la page mesurent 8 et 10 cm de diamètre, l’eau monte à 30 cm et a à 20 °C une viscosité cinématique de 1,00 mm²/s ; les dimensions sont supposées, le musée n’en donne aucune. Tournée lentement, l’eau tourne autour de l’axe, et la viscosité répartit la vitesse à travers la fente ainsi :",
+        "profile": "L’écoulement de Couette : il adhère aux deux parois et résout les équations de Navier-Stokes pour un écoulement de rotation stationnaire. À mi-fente, l’intérieur à 3 et l’extérieur à 1,5 tour par minute, l’eau s’écoule à 1,00 cm/s.",
+        "reynolds_intro": "Que des anneaux apparaissent ne dépend pas de la vitesse et de la viscosité séparément, mais de nombres sans unité :",
+        "reynolds": "Les nombres de Reynolds des deux parois : la vitesse de la paroi fois la largeur de la fente divisée par la viscosité. À l’exposé, η = 0,8 et la fente mesure 1 cm.",
+        "rayleigh_intro": "Le raisonnement de Rayleigh, sans viscosité : si deux anneaux d’eau échangent leur place, chacun garde son moment cinétique. Si le moment cinétique diminue vers l’extérieur, l’échange libère de l’énergie, et l’écoulement bascule.",
+        "rayleigh": "Le critère de Rayleigh : stable exactement quand le carré du moment cinétique par unité de masse croît partout vers l’extérieur. L’extérieur immobile, il décroît partout. Si l’extérieur tourne dans le même sens au moins η² = 0,64 fois aussi vite que l’intérieur, il ne décroît nulle part. En sens inverse, seule l’eau à l’intérieur du rayon où elle est immobile viole la règle : à rotations opposées égales, à moins de 4,42 cm.",
+        "viscosity": "Avec la viscosité, cela ne suffit pas : un anneau qui s’éloigne cède du moment cinétique à ses voisins. De petits anneaux, u(r)·cos(kz) en travers et v̂(r)·cos(kz) autour de l’axe, ne croissent que lorsque le moment cinétique décroissant les pousse plus fort que la viscosité ne les freine. Exactement au seuil, ils restent immobiles ; alors, longueurs en largeurs de fente et vitesses en ν/d (sous la forme de Chandrasekhar) :",
+        "linear": "Les équations linéarisées des anneaux au seuil ; D* = d/dx + 1/x. L’eau adhère aux deux parois. Pour chaque nombre d’onde k, elles n’ont de solution que pour certains nombres de Reynolds du cylindre intérieur.",
+        "onset": "Le seuil : le plus petit de ces nombres de Reynolds sur tous les nombres d’onde, au nombre de Reynolds de l’extérieur. Chaque anneau mesure une demi-longueur d’onde ; N d’entre eux tiennent dans l’eau.",
+        "numbers": "À l’exposé, l’extérieur immobile : Re₁ = 94,73 pour k_c·d = 3,133, soit 2,27 tours par minute ; chaque anneau de 1,00 cm, 30 les uns sur les autres. Si l’extérieur tourne avec lui à 2 tours par minute, ils n’apparaissent qu’à 3,91 ; s’il tourne en sens inverse à 2, à 3,17, et les anneaux mesurent 0,87 cm, poussés vers le cylindre intérieur. Une fente large (η = 0,5) ne demande que Re₁ = 68,19 ; une étroite (η = 0,99), 412,0.",
+        "thin_intro": "Quand la fente est étroite devant le rayon, Taylor (1923) a résumé le seuil en un nombre :",
+        "thin": "Le nombre de Taylor de la fente étroite. Pour des rotations dans le même sens, son seuil est à 1708 ; dans la fente de η = 0,99, l’extérieur à 365 tours par minute (μ = 0,900 au seuil), la page trouve 1708,3."
+      },
+      "computed": {
+        "system": "Le calcul se fait dans votre navigateur, avec les mêmes étapes que dans le moteur de calcul du site. Les équations du sixième ordre deviennent six équations du premier ordre. Trois solutions partent de la paroi intérieure avec u = u' = v̂ = 0 et l’une des autres valeurs égale à un ; la méthode classique de Runge-Kutta les mène à travers la fente en 80 pas.",
+        "shooting": "Un mélange des trois solutions n’adhère aussi à la paroi extérieure que là où ce déterminant est nul. C’est un problème aux valeurs propres : le seuil en est la plus petite valeur propre.",
+        "search": "Pour chaque nombre d’onde, la page cherche le plus petit nombre de Reynolds au-dessus de la limite de Rayleigh où le déterminant change de signe : par pas qui croissent chaque fois de moitié, puis par la regula falsi (variante d’Illinois). Sur le nombre d’onde, la méthode de Brent trouve le minimum. Deux fois plus de pas changent le seuil de moins d’un millionième.",
+        "drawing": "Les lignes de courant de la coupe sont des courbes de niveau de la fonction de courant x·u(x)·sin(kz) de la solution trouvée. La page dessine les anneaux à pleine force dès le seuil ; leur intensité réelle et le temps qu’ils mettent, le calcul linéaire ne les donne pas.",
+        "left_out": "Laissé de côté : les extrémités des cylindres, où se forment les premiers anneaux et qui décalent un peu les autres ; les anneaux qui ne sont pas identiques tout autour : anneaux ondulés à plus grande vitesse et spirales, qui viennent en premier quand les cylindres tournent fortement en sens inverse, un peu avant les anneaux (Esser et Grossmann) ; les paillettes elles-mêmes."
+      },
+      "sweet": {
+        "trick": "L’astuce : c’est le moment cinétique de l’eau qui décide. Il doit croître vers l’extérieur ; sinon des anneaux d’eau rapides à l’intérieur et lents à l’extérieur échangent leur place : il se forme des anneaux qui s’écoulent tour à tour vers l’extérieur et vers l’intérieur. L’extérieur immobile, le moment cinétique diminue vers l’extérieur jusqu’à zéro ; sans viscosité, n’importe quelle vitesse donnerait des anneaux. La viscosité les retient jusqu’à Re₁ = 94,73.",
+        "numbers": "Si le cylindre extérieur tourne avec lui au moins 0,64 fois aussi vite (η² pour η = 0,8), le moment cinétique ne diminue nulle part : les anneaux ne viennent pas tant qu’il tourne avec lui. Esser et Grossmann résument le seuil avec l’extérieur immobile en une formule ; pour η = 0,5, elle donne 70,25, la page calcule 68,19."
+      },
+      "symbols": {
+        "v": "vitesse de l’eau autour de l’axe",
+        "r": "distance à l’axe",
+        "Omega12": "vitesse angulaire du cylindre intérieur, de l’extérieur",
+        "R12": "rayon du cylindre intérieur, de l’extérieur",
+        "A": "premier coefficient de Couette",
+        "B": "second coefficient de Couette",
+        "Re12": "nombre de Reynolds du cylindre intérieur, de l’extérieur",
+        "d": "largeur de la fente",
+        "nu": "viscosité cinématique de l’eau",
+        "eta": "rapport des rayons",
+        "mu": "rapport des vitesses angulaires",
+        "Phi": "discriminant de Rayleigh",
+        "Omega": "vitesse angulaire de l’eau à la distance r",
+        "uv": "vitesse des anneaux en travers et autour de l’axe, en ν/d",
+        "x": "distance à l’axe en largeurs de fente",
+        "D": "dérivée par rapport à x ; D* = d/dx + 1/x",
+        "k": "nombre d’onde le long de l’axe, en 1/d",
+        "x12": "les parois en largeurs de fente : η/(1 − η) et 1/(1 − η)",
+        "Rec": "nombre de Reynolds du cylindre intérieur au seuil",
+        "kc": "nombre d’onde au seuil, en 1/d",
+        "h": "hauteur d’un anneau",
+        "H": "hauteur de l’eau",
+        "N": "nombre d’anneaux",
+        "Ta": "nombre de Taylor de la fente étroite, sa valeur au seuil",
+        "y": "les six valeurs d’une solution",
+        "g": "grandeur auxiliaire (DD* − k²)u",
+        "F": "second membre des six équations",
+        "j": "numéro de la solution, de 1 à 3"
+      }
+    },
+    "checks": {
+      "cases": {
+        "couette": {
+          "profile": {
+            "title": "L’écoulement de Couette : 1,0016 cm/s à mi-fente",
+            "setting": "Intérieur 3, extérieur 1,5 tour par minute, le cylindre intérieur de 4 cm de rayon.",
+            "reads": "Si le cylindre intérieur tourne à Ω₁ et l’extérieur à Ω₂, la vitesse autour de l’axe est v_θ = A·r + B/r avec A = Ω₁(μ − η²)/(1 − η²), B = Ω₁R₁²(1 − μ)/(1 − η²), μ = Ω₂/Ω₁, η = R₁/R₂.",
+            "why": "Vérifie le profil de vitesse de la page par la formule de la source. À la main en r = 4,5 cm : A = −0,12217 1/s, B = 6,9813·10⁻⁴ m²/s, v = 0,010016 m/s."
+          },
+          "rayleigh": {
+            "title": "La ligne de Rayleigh : l’extérieur à 0,64 fois l’intérieur",
+            "setting": "Le cylindre intérieur de 4 cm de rayon à 3, l’extérieur à 1,92 tour par minute.",
+            "reads": "Sans viscosité, un écoulement de rotation est stable exactement quand Φ = (1/r³)·d(r·v_θ)²/dr est nul ou positif partout. Pour l’écoulement de Couette : stable pour μ > η² ; le cylindre extérieur doit tourner dans le même sens plus de η² fois aussi vite que l’intérieur.",
+            "why": "Vérifie la limite de Rayleigh de la page : pour η = 0,8, l’extérieur à 1,92 tour par minute maintient l’intérieur stable jusqu’à 1,92/0,64 = 3 tours par minute."
+          },
+          "counter": {
+            "title": "En sens inverse : seulement à moins de 4,4173 cm",
+            "setting": "Intérieur 3, extérieur −3 tours par minute (en sens inverse, μ = −1).",
+            "reads": "Si les cylindres tournent en sens inverse (μ < 0), le critère de Rayleigh n’est violé qu’à l’intérieur : Φ < 0 pour η < r/R₂ < η₀, η₀ = η·√((1 + |μ|)/(η² + |μ|)).",
+            "why": "Vérifie le rayon où l’eau est immobile. À la main : η₀ = 0,8·√(2/1,64) = 0,88345, fois 5 cm : 4,4173 cm.",
+            "step": "La page calcule le rayon où Ω(r) = A + B/r² s’annule : r = √(−B/A). Comme Φ = 4A·Ω(r) et que A est négatif en sens inverse, Φ est négatif exactement là où Ω est positif : à l’intérieur de ce rayon. La source donne sa position comme η₀."
+          },
+          "wide_gap": {
+            "title": "Fente large : Esser et Grossmann 70,25, la page 68,19",
+            "setting": "Le cylindre intérieur de 2,5 cm de rayon (η = 0,5), l’extérieur immobile, l’intérieur au seuil.",
+            "reads": "Les nombres de Reynolds sont Rᵢ = ωᵢ·rᵢ·d/ν. Le nombre de Reynolds critique avec le cylindre extérieur au repos vaut approximativement R₁,c(η) = (1/α²)·(1 + η)²/(2η·√((1 − η)(3 + η))) avec α = 0,1556. Pour η → 0, ils trouvent η·R₁,c = 11,9 ; la théorie linéaire de la stabilité, environ 11.",
+            "why": "Vérifie le seuil de la page par une approximation indépendante. À la main : 41,303 · 2,25/√1,75 = 70,25 ; la page calcule 68,19, soit 2,9 % de moins. La formule n’est pas un ajustement à la théorie linéaire : une seule constante est ajustée à la fente étroite. Écart permis : 8,2 %, ce qu’elle s’écarte elle-même pour η → 0 (11,9 contre 11)."
+          },
+          "narrow_gap": {
+            "title": "Fente étroite : le 1708 de Taylor",
+            "setting": "Le cylindre intérieur de 4,95 cm de rayon (η = 0,99), l’extérieur à 365 tours par minute, l’intérieur au seuil (μ = 0,900).",
+            "reads": "Si la fente est petite devant le rayon moyen, le nombre de Taylor est Ta = −(2AΩ₁R₂⁴/ν²)(1 − η)⁴(1 + μ). Pour des rotations dans le même sens, le seuil est Ta_c = 1708 ; pour μ → 1, plus précisément 1707,76·[1 − 0,00761·((1 − μ)/(1 + μ))²]. Bian et ses collègues : le minimum Ta_c ≈ 1708 se trouve aux nombres d’onde ±3,117.",
+            "why": "Vérifie le seuil de la page, calculé pour toute fente, à la limite de la fente étroite. À la main pour μ = 0,900 : 1707,76 · (1 − 0,00761·(0,1/1,9)²) = 1707,72 ; la page trouve 1708,3.",
+            "step": "La formule vaut pour une fente infiniment étroite ; celle de la page fait 1 % du rayon. La page introduit son seuil dans le nombre de Taylor ; ce que la fente étroite néglige est de l’ordre de 1 − η, d’où l’écart permis de 1 %."
+          },
+          "ring_height": {
+            "title": "Chaque anneau aussi haut que la fente : 0,504 mm",
+            "setting": "Comme ci-dessus : η = 0,99, la fente de 0,5 mm, l’extérieur à 365 tours par minute, l’intérieur au seuil.",
+            "reads": "À la limite de la fente étroite et de vitesses presque égales, le minimum Ta_c ≈ 1708 est atteint en exactement deux nombres d’onde, α = ±α_c ≈ ±3,117, en accord avec les résultats classiques.",
+            "why": "Vérifie la hauteur des anneaux. À la main : π · 0,5 mm/3,117 = 0,5039 mm ; la page trouve 0,5040 mm.",
+            "step": "Un anneau mesure une demi-longueur d’onde : h = λ/2 = π·d/α_c. La source ne donne que le nombre d’onde ; comme pour le nombre de Taylor, 1 % est permis."
+          }
+        }
+      },
+      "symbols": {
+        "couette_v": "vitesse autour de l’axe",
+        "couette_r": "distance à l’axe",
+        "couette_A": "premier coefficient de Couette",
+        "couette_B": "second coefficient de Couette",
+        "couette_Omega12": "vitesse angulaire du cylindre intérieur, de l’extérieur",
+        "couette_R12": "rayon du cylindre intérieur, de l’extérieur",
+        "couette_mu": "rapport Ω₂/Ω₁",
+        "couette_eta": "rapport des rayons R₁/R₂",
+        "couette_Phi": "discriminant de Rayleigh",
+        "couette_n12": "tours par minute du cylindre intérieur, de l’extérieur",
+        "couette_rn": "rayon où l’eau est immobile",
+        "couette_eta0": "ce rayon divisé par R₂",
+        "couette_Omega": "vitesse angulaire de l’eau en r",
+        "couette_Rec": "nombre de Reynolds critique, l’extérieur immobile",
+        "couette_alpha": "constante, ajustée à la fente étroite",
+        "couette_Re1": "nombre de Reynolds du cylindre intérieur",
+        "couette_d": "largeur de la fente",
+        "couette_nu": "viscosité cinématique",
+        "couette_Ta": "nombre de Taylor de la fente étroite",
+        "couette_Tac": "sa valeur au seuil",
+        "couette_h": "hauteur d’un anneau",
+        "couette_lambda": "longueur d’onde le long de l’axe : une paire d’anneaux",
+        "couette_alphac": "nombre d’onde critique, en 1/d"
+      }
+    }
+  }
+}

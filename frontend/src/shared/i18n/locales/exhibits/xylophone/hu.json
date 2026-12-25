@@ -1,0 +1,196 @@
+{
+  "experiments": {
+    "xylophone": {
+      "at": {
+        "run": "Egy lejtős pálya, keresztben fapálcák rajta. Ha fent elenged egy golyót, az végiggurul a pálcákon, és egymás után megüti őket.",
+        "bars": "Minden pálca a maga hangján szól: minél rövidebb és vastagabb, annál magasabban. Felhangjai nem a hangja kétszeresénél és háromszorosánál vannak, mint egy húrnál – hacsak nincs alul kivájva, mint a xilofon és a marimba lapjai.",
+        "question": "Aki jól rendezi a pálcákat, dallamot hall. De mennyivel kell egy pálcának rövidebbnek lennie, hogy egy oktávval magasabban szóljon?"
+      },
+      "view_bar": "A pálca oldalról, minden rezgésmód hajlásával",
+      "view_run": "A pálya felülről és oldalról",
+      "view_spectrum": "A pálca három hangja",
+      "view_trick": "Hogyan tolja el a kivágás a felhangokat",
+      "play": {
+        "title": "A zengő pálcák a pályán",
+        "hint": "Koppintson a pálcára, hogy ott megüsse, és a pálya egy pálcájára, hogy egy fokkal feljebb állítsa. Aztán engedje el a golyót.",
+        "strike": "Megütés",
+        "roll": "A golyó elengedése",
+        "caption": "Balra a pálca oldalról, hosszában méretarányosan, vastagsága 2,5-szörösen rajzolva: alul a kivágás; felül minden rezgésmód hajlása, akkora, amekkora most a kitérése, erősen nagyítva (az alaphang vastagon); a háromszögek: a zsinórok az alaphang csomópontjainál. Jobbra a pálya felülről, nyolc pálcája ugyanabban a léptékben, a skálán elfoglalt fokuk szerint számozva és világosan, amíg szólnak; alatta a pálya oldalról.",
+        "length": "A pálca hossza",
+        "length_hint": "Az oldal 40 cm-rel indul: 595,3 Hz. A második jel, 28,28 cm, egy oktávval magasabban szól. A pálya ebből a pálcából készíti a nyolcat, magasabb hanghoz rövidebbet.",
+        "thickness": "A pálca vastagsága",
+        "thickness_hint": "Az oldal 2 cm-rel indul. Kétszer olyan vastagon egy oktávval magasabban szól. Legfeljebb annyira vastag, hogy a pálya legrövidebb pálcája még ötször olyan hosszú legyen, mint vastag.",
+        "depth": "A kivágás mélysége",
+        "depth_hint": "A vastagság mekkora része hiányzik középen; a 0 kivágás nélkülit jelent.",
+        "width": "A kivágás szélessége",
+        "width_hint": "A hossz mekkora részét fogja át a kivágás, egy parabola keresztben a közepén.",
+        "tune_xylophone": "Mint egy xilofon: 1 : 3 : 6",
+        "tune_marimba": "Mint egy marimba: 1 : 4 : 9",
+        "uncut": "Kivágás nélkül",
+        "octave": "Egy oktávval feljebb",
+        "at": "Hol ütik meg, a hossz arányában",
+        "at_hint": "Az oldal középről indul, ahol a golyó is üt. A 22,4 %-nál lévő jel az alaphang egyik csomópontja: ott megütve az alaphang hiányzik.",
+        "tunes": {
+          "scale": "Skála",
+          "jacques": "Jákob testvér"
+        },
+        "slope": "A pálya lejtése",
+        "slope_hint": "Az oldal 3°-kal indul. Minél meredekebb, annál gyorsabban gurul a golyó, és annál sebesebb a dallam.",
+        "fundamental": "Alaphang",
+        "second": "Második hang",
+        "third": "Harmadik hang",
+        "times": "arány az alaphanghoz: {{ratio}}",
+        "octave_length": "Hossz egy oktávval feljebb",
+        "node": "Az alaphang csomópontja",
+        "decay": "Lecsengési idő, alaphang",
+        "tune_length": "Utolsó pálca ennyi idő után",
+        "speed": "Golyó az utolsó pálcánál",
+        "sound_hint": "Lejátssza az utoljára megütött pálca és az előtte lévő három hangját, olyan hangosan, amekkora most a kitérésük; a 4 kHz feletti hang néma marad.",
+        "status": {
+          "rolling": "A golyó az első pálca felé gurul.",
+          "struck": "A golyó a(z) {{k}}. pálcát üti meg (fok: {{step}}), eltelt idő: {{t}} s, sebesség: {{v}} m/s.",
+          "middle": "Középen megütve: alaphang {{hz}} Hz, a felhangok aránya {{second}} és {{third}}. A második hallgat: középen csomópontja van.",
+          "bar": "A hossz {{at}} %-ánál megütve: alaphang {{hz}} Hz, a felhangok aránya {{second}} és {{third}}."
+        }
+      },
+      "spectrum": {
+        "axis": "× alaphang",
+        "caption": "A pálca három hangja az alaphangja fölött, mindegyik olyan magas, amekkora most a kitérése; szaggatottan az egész többszörösök, amelyeken egy húr felhangjai vannak."
+      },
+      "trick": {
+        "axis_depth": "A kivágás mélysége",
+        "axis_ratio": "× alaphang",
+        "caption": "A második és a harmadik hang az alaphang fölött, ahogy a hossz 60 %-án átívelő kivágás mélyül; szaggatottan a 3, 4, 6, 9 és 10 egész többszörösök, amelyekre a xilofonokat és marimbákat hangolják."
+      },
+      "model": {
+        "intro": "Az oldal pálcája hondurasi paliszanderből van (22 GPa, 1025 kg/m³), 40 cm hosszú és 2 cm vastag. Két zsinóron fekszik, és mindkét végén szabad: egy hajló rúd.",
+        "beam": "Euler és Bernoulli rúdegyenlete: az E·I hajlítási merevség visszahúzza a pálcát, méterenkénti μ tömege mozgásban tartja. Ahol alul ki van vájva, mindkettő kisebb. A két szabad végen sem hajlítónyomaték, sem nyíróerő nem hat.",
+        "tones": "Kivágás nélkül csak bizonyos λ_n értékek teljesítik mind a négy feltételt, mindegyik a maga frekvenciájával. Egy t vastagságú téglalap keresztmetszetű pálcára I/A = t²/12.",
+        "roots": "Az első megoldások λ₁ = 4,7300, λ₂ = 7,8532 és λ₃ = 10,9956. A felhangok tehát az alaphang 2,7565- és 5,4039-szeresénél vannak, nem a kétszeresénél és háromszorosánál, mint egy húrnál. Az oldal pálcáján ez 595,3, 1640,9 és 3216,8 Hz. A hang a vastagsággal emelkedik, a hossz négyzetével csökken.",
+        "octave": "A hossz egy oktávval feljebb és egy skála hosszai: s félhanggal feljebb 2^(s/12)-szeres frekvenciát jelent, tehát 2^(−s/24)-szeres hosszt.",
+        "nodes": "Egy oktávval feljebb tehát nem fele akkora hossz kell, mint egy húrnál, hanem L/√2: 40 helyett 28,28 cm, 29,3 %-kal rövidebb. A kétszeres vastagság is elvégzi: 1190,6 Hz. A pálya nyolc pálcája így 40,00 és 28,28 cm között van. Az alaphang mindkét végtől 22,4 %-ra áll, az oldal pálcáján 8,97 cm-re; ott fekszik a pálca a zsinórjain. A második hang csomópontjai 13,2, 50 és 86,8 %-nál, a harmadiké 9,4, 35,6, 64,4 és 90,6 %-nál vannak.",
+        "cut": "A kivágás: egy parabola keresztben a közepén, középen a vastagság d részének megfelelő mélységű és a hossz c részének megfelelő szélességű, ahogy Orduña-Bustamante (1991) veszi.",
+        "tuning": "A kivágás középen vesz el merevséget, ahol az alaphang a legjobban hajlik: az alaphang jobban csökken, mint a felhangok. Jól kivágva a második hang az alaphang 3-szorosánál, a harmadik a 6-szorosánál áll, mint a xilofonon; vagy a második a 4-szeresénél, két oktávval feljebb, mint a marimbán. Az oldal megkeresi a mélységet és a szélességet: 16,1 % és 53,8 % az 1 : 3 : 6-hoz, 52,8 % és 47,5 % az 1 : 4 : 9-hez; az oldal pálcája ekkor 506,9, illetve 299,5 Hz-en szól. A 10, amelyre a marimbakészítők a harmadik hangot hangolják, egy parabolával elérhetetlen: 1 : 4-re hangolva a harmadik legfeljebb 9,40-szeresnél áll, 70 % körüli szélességnél.",
+        "blow": "Egy rövid ütés a ξ₀ helyen minden rezgésmódnak annyi energiát ad, amekkora ott a saját kitérése, négyzetesen. Ezután minden kitérés periódusonként a δ logaritmikus dekrementummal csökken. Egy paliszanderpálca alaphangjára Murata, Matsumoto és Nakamura (2023) kb. 0,008-at mutat (az ábrájukról leolvasva); hogy minden rezgésmódnak ugyanaz a δ-ja, feltételezés – a harmadik módjuk periódusonként mintegy kilencszer annyit vesztett.",
+        "blow_numbers": "Középen megütve a második hang semmit sem kap: balra felfelé, jobbra lefelé hajlik, és középen csomópontja van. A harmadik ott még nagyobbat is lendül, mint az alaphang, 1 a 0,85-höz. A végén megütve mindhárom ugyanannyit kap; az alaphang csomópontján megütve az alaphang hiányzik. A kitérések 0,210, 0,076 és 0,039 s alatt esnek 1/e-re; 1,45 s után az alaphang 60 dB-lel halkabb.",
+        "run": "A golyó csúszás nélkül gurul: helyzeti energiájának egy része a forgásába megy, és csak 5/7 annyira gyorsul, mint csúszva tenné (a tömör golyó tehetetlenségi nyomatéka 2/5·m·r²).",
+        "numbers": "Az oldal pályáján, 3°-os lejtésnél, a pálcák 6 cm-re egymástól és az első 6 cm-rel a rajt alatt, ez 0,367 m/s². A golyó 0,57 és 1,62 s között üti meg a pálcákat, eleinte 0,24 s, a végén 0,10 s különbséggel: a dallam gyorsul. Az utolsó pálcánál, 2,51 cm-rel lejjebb, 0,59 m/s-mal gurul."
+      },
+      "computed": {
+        "system": "A pálca minden rezgésmódja a szabad végű rúdegyenlet egy megoldása, és csak bizonyos ω-kra létezik: sajátérték-feladat. Az oldal azonos keresztmetszetű darabokra bontja a pálcát: a két kivágatlan végre és a kivágás 100 szeletére, mindegyiket h és h³ rá vett átlagával.",
+        "krylov": "Egy állandó E·I-jű és μ-jű darabban a megoldás cosh, sinh, cos és sin összege: a Krilov-függvények pontosan átviszik a darabon a kitérést, a hajlásszöget, a hajlítónyomatékot és a nyíróerőt.",
+        "solved": "Az első végen a pálca szabad (M = V = 0); az oldal két kezdetet visz át minden darabon, (w₀, w₀′) = (1, 0) és (0, 1). A második vég is szabad ott, ahol M-jük és V-jük determinánsa nulla: az oldal negyedenként keresi ezeket a λ-kat, és addig felezi az intervallumot, amíg már nem felezhető. Minden rezgésmód alakja ugyanabból az átvitelből jön, úgy skálázva, hogy a tömeggel súlyozott négyzetének átlaga 1 legyen. Az 1 : 3 : 6 és 1 : 4 : 9 kivágásait a Newton-módszer találja meg mélységben és szélességben.",
+        "drawing": "A böngésző ugyanezt a számítást futtatja (simulate/xylophone.ts), a szerver eseteivel ellenőrizve. A guruló golyó és a lecsengés zárt képletek; nincs időbeli ciklus.",
+        "left_out": "Kimarad: a nyírás és a forgási tehetetlenség, amelyek egy vastag pálca felhangjait lejjebb viszik (Murata és kollégái téglalap alakú paliszanderpálcájuk harmadik hangját az alaphang 4,8-szeresénél mérték); a pálca szélessége és csavarási rezgései; a zsinórok és az alatta lévő rezonátorcső; hogy az egyes rezgésmódok mennyire jól adják át hangjukat a levegőnek; az ütés hossza és a golyó visszapattanása; a lökések, amelyeket a golyó a pálcákon kap, és gördülési ellenállása."
+      },
+      "sweet": {
+        "trick": "Egy pálca nem húr. A húrt a feszítése húzza vissza, és minden rezgésmódjába egész félhullámok férnek: a felhangok a hangja kétszeresénél, háromszorosánál vannak. A pálcát a saját hajlítási merevsége húzza vissza, és ez annál erősebben hat, minél rövidebb a hullám: a frekvencia a hullámszám négyzetével nő. Ezért elég az oktávhoz L/√2, és ezért vannak a felhangok a 2,76- és 5,40-szeresnél.",
+        "numbers": "Aki alul kivájja, ott teszi puhává a pálcát, ahol az alaphang a legjobban hajlik: az alaphang csökken, a felhangok kevésbé. Ahogy a kivágás mélyül, átlépik az egész számokat – először a második hang éri el a 3-at, aztán a 4-et. Az ábra a hossz 60 %-án átívelő kivágásra mutatja."
+      },
+      "symbols": {
+        "E": "A fa Young-modulusa",
+        "I": "A keresztmetszet másodrendű nyomatéka",
+        "w": "A pálca kitérése",
+        "x": "Hely a pálca mentén",
+        "omega": "A rezgésmód körfrekvenciája",
+        "mu": "A pálca méterenkénti tömege",
+        "L": "A pálca hossza",
+        "lambda": "Az n-edik rezgésmód sajátértéke, β_n·L",
+        "fn": "Az n-edik rezgésmód frekvenciája",
+        "t": "A pálca vastagsága, ahol nincs kivágva",
+        "rho": "A fa sűrűsége",
+        "Loct": "Az egy oktávval magasabban szóló hossz",
+        "s": "Félhangok a legmélyebb hang fölött",
+        "Ls": "Hossz s félhanggal magasabbra",
+        "fs": "Frekvencia s félhanggal magasabban",
+        "h": "A pálca vastagsága x-nél",
+        "d": "A kivágás mélysége középen, a vastagság arányában",
+        "u": "Hely a kivágásban, −1-től 1-ig",
+        "c": "A kivágás szélessége, a hossz arányában",
+        "En": "Az n-edik rezgésmód energiája az ütés után",
+        "phi": "Az n-edik rezgésmód alakja",
+        "xi0": "Az ütés helye, a hossz arányában",
+        "an": "Az n-edik rezgésmód kitérése",
+        "delta": "Logaritmikus dekrementum, periódusonként",
+        "a": "A golyó gyorsulása a pálya mentén",
+        "g": "Nehézségi gyorsulás",
+        "alpha": "A pálya lejtése",
+        "tk": "Az időpont, amikor a golyó a k-adik pálcát megüti",
+        "sk": "A golyó útja a rajttól a k-adik pálcáig",
+        "v": "A golyó sebessége a k-adik pálcánál",
+        "drop": "A magasság, amennyit a golyó a k-adik pálcáig süllyed",
+        "w0": "Kitérés és hajlásszög egy darab elején",
+        "M": "Hajlítónyomaték egy darab elején",
+        "V": "Nyíróerő egy darab elején",
+        "S": "β·x Krilov-függvényei",
+        "beta": "A hajlás hullámszáma a darabban"
+      }
+    },
+    "checks": {
+      "cases": {
+        "xylophone": {
+          "fundamental": {
+            "title": "A pálca alaphangja: 595,277 Hz",
+            "setting": "Az oldal pálcája: paliszander, 40 cm hosszú, 2 cm vastag, kivágás nélkül, középen megütve.",
+            "reads": "Egy alátámasztás nélküli rúdnak ott vannak szabad–szabad rezgésmódjai, ahol cosh(β_nL)·cos(β_nL) − 1 = 0; az első gyökök β₁L = 1,50562π, β₂L = 2,49975π, β₃L = 3,50001π. Az első körfrekvencia ω₁ = (22,3733/L²)·√(EI/μ). Egy b alapú és h magasságú téglalapra I = b·h³/12. Hondurasi paliszander: 1025 kg/m³, rugalmassági modulus 22 GPa.",
+            "why": "Az oldal alaphangját ellenőrzi a forrás képletével, a fa értékeivel. Kézzel: 22,3733/(2π · 0,4²) · 0,02 · √(22·10⁹/(12 · 1025)) = 595,277 Hz."
+          },
+          "second": {
+            "title": "A második hang: 2,75653-szoros",
+            "setting": "Az oldal pálcája a végén megütve, ahol a második hang kitérése a legnagyobb.",
+            "reads": "A gyökök β₁L = 1,50562π és β₂L = 2,49975π; a frekvencia β²-tel nő.",
+            "why": "Azt ellenőrzi, hogy az oldal megtalálja a gyököket: a második hang nem az alaphang kétszeresénél van, mint egy húrnál. Kézzel: (2,49975/1,50562)² = 2,75653."
+          },
+          "third": {
+            "title": "A harmadik hang: 5,40391-szeres",
+            "setting": "Az oldal pálcája középen megütve, ahol a harmadik hang kitérése a legnagyobb.",
+            "reads": "A gyökök β₁L = 1,50562π és β₃L = 3,50001π.",
+            "why": "Az a felhang, amelyet hallunk, amikor a golyó középen üti meg a pálcát. Kézzel: (3,50001/1,50562)² = 5,40391, nem 3, mint egy húrnál."
+          },
+          "node": {
+            "title": "Az alaphang csomópontja: a végtől 22,4 %-ra",
+            "setting": "Az oldal pálcája az alaphang csomópontján megütve: az alaphang hiányzik.",
+            "reads": "Egy vibrafonlap zsinórjának furatai nagyjából a csomópontoknál vannak; egyenletes pálcánál mindkét végtől 22,4 %-ra. Murata és kollégái 300 mm-es pálcáikat a végtől 67 mm-re függesztették fel, a hajlítási rezgés csomópontjában.",
+            "why": "Az alaphang alakját ellenőrzi: az oldal pálcája hossza 0,22416-szorosánál áll, 0,07 %-kal a forrás 22,4 %-a mellett; a forrás három jegyre kerekítése megengedett."
+          },
+          "cut": {
+            "title": "Kivájva nagyjából egy oktávval mélyebben: 0,493 a mért 0,521-gyel szemben",
+            "setting": "Murata és kollégái pálcái, 30 cm hosszúak és 2 cm vastagok, középen 10 mm mélyen kivájva; az oldalon egy ugyanolyan mély és ugyanakkora fesztávú parabola: 50 % mély, 66,33 % széles.",
+            "reads": "300 × 40 × 20 mm-es pálcák, a xilofon típusnál a közép ívesen 10 mm-ig kivájva, görbületi sugár 500 mm. Mérve: a téglalap alakú paliszanderpálca 925,2 Hz, a kivájt 481,6 Hz. Orduña-Bustamante a kivágást mélységgel és szélességgel adott parabolának veszi.",
+            "why": "Egy mérésen ellenőrzi, mennyire viszi le a kivágás az alaphangot. Az oldal 0,493-at ad, a mért érték 481,6/925,2 = 0,521: 5,3 %-kal alatta. 10 % megengedett, mert az oldal a vastag pálcát vékony rúdként számolja; a szerzők saját végeselem-modellje 453,3/906,6 = 0,500-at adott.",
+            "step": "Az 500 mm sugarú és 10 mm mély ív 2·√(2 · 500 · 10 − 10²) = 199 mm-t fog át, a hossz 0,6633-ét; az oldal a helyére egy ugyanolyan mély és fesztávú parabolát tesz. Egyetlen forrás sem így számolja ezt a pálcát."
+          },
+          "rolling": {
+            "title": "A golyó az utolsó pálcánál: 0,59324 m/s",
+            "setting": "Az oldal pályája: 3°-os lejtés, a nyolc pálca közül az utolsó 48 cm-rel a rajt alatt.",
+            "reads": "Egy lejtőn csúszás nélkül leguruló test gyorsulása a = g·sin θ/(1 + (r_g/r)²). A tömör golyóra I = (2/5)·m·r².",
+            "why": "A guruló golyót ellenőrzi: (r_g/r)² = 2/5 mellett a = 9,80665 · sin 3°/1,4 = 0,36660 m/s², és nyugalomból 0,48 m után v = √(2 · 0,36660 · 0,48) = 0,59324 m/s.",
+            "step": "Nyugalomból induló egyenletes gyorsulásból v = √(2·a·s) következik; a források a-t adják, nem v-t."
+          }
+        }
+      },
+      "symbols": {
+        "xylophone_f1": "A pálca alaphangja",
+        "xylophone_L": "A pálca hossza",
+        "xylophone_E": "A fa Young-modulusa",
+        "xylophone_I": "A keresztmetszet másodrendű nyomatéka",
+        "xylophone_mu": "A pálca méterenkénti tömege",
+        "xylophone_b": "A pálca szélessége",
+        "xylophone_t": "A pálca vastagsága",
+        "xylophone_fn": "Az n-edik rezgésmód frekvenciája",
+        "xylophone_betaL": "A cosh βL · cos βL − 1 = 0 egyenlet gyöke",
+        "xylophone_x1": "Az alaphang első csomópontja a végtől",
+        "xylophone_farch": "A kivájt pálca alaphangja, mérve",
+        "xylophone_frect": "A téglalap alakú pálca alaphangja, mérve",
+        "xylophone_c": "A parabola szélessége, a hossz arányában",
+        "xylophone_R": "Az ív görbületi sugara",
+        "xylophone_dd": "Az ív mélysége",
+        "xylophone_v": "A golyó sebessége",
+        "xylophone_a": "A golyó gyorsulása a pálya mentén",
+        "xylophone_s": "A nyugalomból megtett út",
+        "xylophone_theta": "A pálya lejtése",
+        "xylophone_rg": "A golyó tehetetlenségi sugara a sugarához képest"
+      }
+    }
+  }
+}

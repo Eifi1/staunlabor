@@ -1,0 +1,202 @@
+{
+  "experiments": {
+    "mountain": {
+      "at": {
+        "board": "On a screen stands a mountain in section, a valley on either side. Wind drives a parcel of air from the valley up the slope, over the summit and down the other side; a thermometer travels with it.",
+        "climb": "As the air rises it cools: from Zürich with its yearly mean of 9.8 °C it reaches the Säntis at −3.8 °C. From 1058 m it is saturated, a cloud forms, it rains, and the air cools more slowly.",
+        "foehn": "On the other side it sinks dry and warms faster than it cooled: in the valley it is 15.3 °C, 5.5 K warmer than before, and drier. That is the Föhn."
+      },
+      "view_scene": "A mountain in section: the parcel of air on its way over the summit, the cloud and the rain on the windward side; beside it its temperature over height.",
+      "view_trick": "How fast saturated air cools as it rises, over its temperature.",
+      "scene": {
+        "wind": "Wind →",
+        "lee": "Lee",
+        "base": "Cloud base {{z}} m"
+      },
+      "chart": {
+        "axis_temp": "Temperature (°C)",
+        "axis_height": "Height"
+      },
+      "trick": {
+        "caption": "How fast saturated air cools as it rises, over its temperature: at the valley's pressure (first colour) and at the summit's (second); dashed clear air, dotted the standard atmosphere; the ring at this page's cloud base.",
+        "axis_temp": "Temperature (°C)",
+        "axis_rate": "Cooling (K/km)",
+        "dry": "clear {{rate}}",
+        "standard": "standard atmosphere {{rate}}"
+      },
+      "play": {
+        "title": "Air over the mountain",
+        "hint": "At first the parcel of air stands in the valley. Start sends it up the slope, over the summit and down the other side. Set the valley's air and the mountain: the parcel works out its way anew.",
+        "temp": "Temperature in the valley",
+        "temp_hint": "The mark: 9.8 °C, the yearly mean at Zürich-Fluntern, 1991–2020.",
+        "humidity": "Humidity in the valley",
+        "humidity_hint": "How much water vapour the air carries, against the most it can carry at its temperature. The mark: 76 %, Zürich's yearly mean. At 100 % the cloud begins in the valley.",
+        "crest": "Summit",
+        "crest_hint": "The mark: the Säntis, 2502 m.",
+        "valley": "Valley",
+        "valley_hint": "The valley on both sides of the mountain. The mark: Zürich-Fluntern, 556 m.",
+        "caption": "Left, the parcel of air on its way, its thermometer above it; grey the cloud, blue the rain, dashed the cloud base. Right, at the same height, its temperature: up in the first colour, down in the second, dotted the dew point up to the cloud, dashed the standard atmosphere's 6.5 °C a kilometre.",
+        "clear": "The air would saturate only at {{z}} m, above the summit: no cloud forms, and it comes back as warm as it rose.",
+        "base_tile": "Cloud base",
+        "crest_tile": "At the summit",
+        "standard_tile": "Standard atmosphere at the summit",
+        "climb_tile": "Cooling uphill",
+        "lee_tile": "Back in the valley",
+        "foehn_tile": "Warmer than before",
+        "rain_tile": "Rained out",
+        "lee_rh_tile": "Humidity after",
+        "pressure_tile": "Pressure at the summit",
+        "status": {
+          "ready": "The parcel of air stands in the valley: {{t}} °C, {{rh}} % humidity. Start it over the mountain.",
+          "rising": "At {{z}} m: {{t}} °C. The air rises, expands and cools by {{rate}} K a kilometre.",
+          "cloud": "At {{z}} m: {{t}} °C, in the cloud. Water rains out, and the air cools by only {{rate}} K a kilometre.",
+          "sinking": "At {{z}} m: {{t}} °C, {{rh}} % humidity. The air sinks, is compressed and warms by {{rate}} K a kilometre.",
+          "foehn": "Back in the valley: {{t}} °C, {{warmer}} K warmer than before and only {{rh}} % humidity. That is the Föhn.",
+          "same": "Back in the valley: {{t}} °C, as warm as before, {{rh}} % humidity. Without a cloud the air has gained no heat."
+        }
+      },
+      "model": {
+        "intro": "The model follows a parcel of air, as meteorology does: it exchanges no heat with the air around it, since air conducts heat poorly and the parcel is large. It always has the pressure of the air at its height.",
+        "dry": "As the parcel rises it comes into thinner air, expands and does work on the air around it. It takes the energy for that from its own heat: it cools, evenly with height. As it sinks it is compressed and warms as fast.",
+        "dry_numbers": "With standard gravity and dry air's 1003.5 J/(kg·K) that is 9.77 K a kilometre; Wikipedia gives 9.8 °C a kilometre, German Wikipedia 1.0 °C per 100 m.",
+        "pressure": "The pressure is the standard atmosphere's: its temperature falls by 6.5 K a kilometre, and with height the weight of the air above falls ever more slowly.",
+        "pressure_numbers": "At sea level 1013.25 hPa, a kilometre higher 11.3 % less, at the 2501 m of the Säntis weather station 746.7 hPa.",
+        "cloud": "Air carries water vapour, but only as much as its temperature allows; cold air less than warm. As the parcel rises it keeps its vapour, and its temperature falls until it is saturated: there the cloud begins.",
+        "vapour": "The saturation vapour pressure grows almost exponentially with temperature (the formula of August, Roche and Magnus, as fitted by Alduchov and Eskridge); the relative humidity says what share of it is in the air, and the mixing ratio how many kilograms of vapour come to a kilogram of dry air.",
+        "base": "The cloud base lies where the vapour the parcel brings from the valley is all it can hold. Espy's rule of thumb: 125 m for each kelvin between the temperature and the dew point in the valley.",
+        "base_numbers": "In Zürich's yearly mean, 9.8 °C and 76 %, the dew point is 5.8 °C, 4.0 K lower. The page finds the cloud base 502 m above the valley, at 1058 m; Espy's rule gives 504 m.",
+        "moist": "In the cloud the vapour the colder air can no longer hold condenses and gives its heat of vaporization to the air. So saturated air cools more slowly, the more slowly the warmer it is, since warm air loses more water with every degree.",
+        "moist_numbers": "Saturated air at 20 °C at sea level cools by 4.2 K a kilometre, at 0 °C and 1000 hPa by 6.5 K, at −40 °C and 500 hPa by 9.3 K, almost as fast as dry air. Wikipedia gives around 5 °C a kilometre as a typical value, German Wikipedia about 0.6 °C per 100 m.",
+        "foehn": "All the water that condenses rains out at once. On the other side the air sinks dry and warms by 9.8 K a kilometre all the way to the valley. It is then warmer than before by the heat of the water it rained out: that is the Föhn.",
+        "foehn_numbers": "Over the Säntis 2.21 g of water rain out of each kilogram of air. Below, the air is 15.3 °C, 5.5 K warmer than in Zürich, at 34 % humidity; MeteoSwiss gives mostly 30 to 40 % for the classic Föhn.",
+        "earth": "Where the earth is more than the model: the air around the mountain is not the standard atmosphere. Between Zürich-Fluntern (9.8 °C) and the Säntis (−0.7 °C) it is 5.4 K a kilometre on the yearly mean, in the Alps generally 5.4 to 5.8 K (Rolland). The lifted parcel is colder at the Säntis than the air there: the atmosphere is stable, and lifted air sinks back unless wind drives it over the mountain. Most Föhn in the Alps comes without rain as well: air from aloft is drawn down into the valley and compressed on the way (Steinacker). The page shows only the rain's share."
+      },
+      "computed": {
+        "system": "The parcel's temperature over height is one first-order equation. Below the cloud base the rate is fixed and the solution a straight line; in the cloud the rate depends on the temperature and the pressure.",
+        "equations": "On the way up (↑, windward) the parcel cools dry to the cloud base, saturated above it to the summit; on the way down (↓, lee) it warms dry.",
+        "solved": "The page finds the cloud base by 60 halvings between the valley and 11 km. Above it, it steps by the classical Runge–Kutta method in equal steps of at most 10 m to the summit; steps ten times finer change the summit's temperature by less than a billionth of a kelvin. The browser takes the same steps.",
+        "left_out": "Left out: that the pressure depends on the air's temperature (the page always takes the standard atmosphere's, while the rates assume a parcel as warm as the air around it; with this page's air its energy is kept to 1 % for it); that the parcel mixes with the air around it; ice, which gives off more heat as it freezes; water that stays in the air as cloud instead of raining out; valleys of different heights; wind, sun, day and night."
+      },
+      "sweet": {
+        "trick": "A parcel of air that rises has to expand and pays for the work with its heat. If it cools below its dew point, the condensing water gives heat back, and it cools more slowly. As it sinks again it warms equally fast all the way, and the difference stays: as much heat as the water brought and left behind as rain.",
+        "numbers": "On its way from Zürich up to the Säntis the parcel cools by 9.8 K a kilometre up to the cloud, by only 5.6 K at the cloud base and 6.4 K at the summit: 7.0 K a kilometre on average, −3.8 °C at the summit. Going down it warms by 9.8 K a kilometre all the way and arrives at 15.3 °C."
+      },
+      "symbols": {
+        "Gd": "dry adiabatic lapse rate: how fast clear air cools as it rises",
+        "T": "temperature of the parcel of air",
+        "z": "height above the sea",
+        "g": "gravitational acceleration",
+        "cpd": "heat capacity of dry air at constant pressure",
+        "p": "air pressure",
+        "p0": "air pressure at sea level, 101,325 Pa",
+        "L": "the standard atmosphere's lapse rate, 0.0065 K/m",
+        "T0": "temperature at sea level, 288.15 K",
+        "M": "molar mass of air",
+        "Rstar": "universal gas constant",
+        "es": "saturation vapour pressure: the most vapour pressure the air holds",
+        "theta": "temperature in degrees Celsius",
+        "abc": "the formula's constants: 610.94 Pa, 17.625 and 243.04 °C",
+        "e": "vapour pressure in the air",
+        "phi": "relative humidity",
+        "r": "mixing ratio: kilograms of water vapour per kilogram of dry air",
+        "eps": "ratio of the gas constants of dry air and water vapour, 0.622",
+        "zB": "cloud base",
+        "z0": "height of the valley",
+        "rs": "mixing ratio of saturated air",
+        "Td": "dew point in the valley",
+        "Gw": "saturated adiabatic lapse rate: how fast saturated air cools as it rises",
+        "Lv": "heat of vaporization of water, 2501 kJ/kg",
+        "Rsd": "gas constant of dry air, 287 J/(kg·K)",
+        "Rsw": "gas constant of water vapour, 461.5 J/(kg·K)",
+        "dT": "how much warmer the air arrives in the valley",
+        "dr": "water rained out per kilogram of dry air",
+        "zK": "height of the summit"
+      }
+    },
+    "checks": {
+      "cases": {
+        "mountain": {
+          "dry": {
+            "title": "Clear air: 9.77 K a kilometre",
+            "setting": "20 °C and 30 % at sea level, a mountain of 1000 m: the air would saturate only at 2237 m.",
+            "reads": "Wikipedia: from the adiabat and hydrostatic balance follows the dry adiabatic lapse rate Γd = g/cp = 9.8 °C/km, for air below 100 % humidity; g = 9.8067 m/s², cpd = 1003.5 J/(kg·K). German Wikipedia: dry adiabatic 1.0 °C per 100 m, moist adiabatic about 0.6 °C/100 m.",
+            "why": "Checks the dry way: by hand g/cpd gives 9.7725 K/km, the page 9.7724 K/km; the difference is only Wikipedia's g rounded to five digits."
+          },
+          "moist": {
+            "title": "Saturated at 20 °C: 4.25 K a kilometre",
+            "setting": "20 °C and 100 % at sea level: the cloud begins at the ground.",
+            "reads": "Wikipedia: the moist adiabatic rate varies strongly with temperature, around 5 °C/km being typical; its formula is Γw = g(1 + Hv r/(Rsd T))/(cpd + Hv² r/(Rsw T²)) with r = εe/(p − e). The saturation vapour pressure after August, Roche and Magnus: es = 6.1094 exp(17.625 T/(T + 243.04)) hPa, T in °C.",
+            "why": "Checks the rate in the cloud: by hand the formula gives 4.2465 K/km at 20 °C and 1013.25 hPa with r = 14.66 g/kg, the page 4.2464 K/km; again only the rounded g differs."
+          },
+          "cloud_base": {
+            "title": "Cloud base 502 m above Zürich",
+            "setting": "Zürich's yearly mean, 9.8 °C and 76 %, at 556 m, and the Säntis.",
+            "reads": "Wikipedia: dry air cools by about 9.8 K/km, its dew point falls by about 1.8 K/km; after Espy the cloud base lies at hLCL = 125 (T − Td) m, accurate to about 1 %. The dew point after Magnus: γ = ln(RH/100) + bT/(c + T), Td = cγ/(b − γ), b = 17.625, c = 243.04 °C.",
+            "why": "Checks the cloud base: the dew point is 5.770 °C, 4.030 K below the temperature, after Espy 503.8 m up; the page finds 501.7 m, 0.4 % lower. Allowed is the source's one per cent."
+          },
+          "foehn": {
+            "title": "Föhn: 5.455 K warmer, the rain's heat",
+            "setting": "Zürich's yearly mean over the Säntis: this page's way.",
+            "reads": "German Wikipedia: the sinking air warms dry adiabatically by 1 °C/100 m, faster than it cooled in the moist adiabatic phase; it lacks the water that rained out but keeps the enthalpy of condensation. Wikipedia: so the Föhn at a height is warmer than the same height on the windward side.",
+            "why": "Checks the whole way against the energy: if c_pd·T + g·z + L·r stays the same, the air arrives in the valley 5.483 K warmer, the heat of 2.20 g of rain per kilogram; the page finds 5.455 K, 0.5 % less. Allowed are 2 %: the rate's formula takes Clausius and Clapeyron's slope where the page takes Magnus's, and a parcel as warm as the air around it.",
+            "step": "No source writes the calculation so. Dry, c_pd·T + g·z stays the same, since Γd = g/c_pd; in the cloud each kilogram of vapour that condenses gives L to the air. So c_pd·T + g·z + L·r is the same in the valley and at the summit; at the summit the air is saturated, r = r_s(T, p), which halving turns into its temperature. Down dry: ΔT = L·Δr/c_pd."
+          },
+          "pressure": {
+            "title": "Säntis: 746.7 instead of 750.9 hPa",
+            "setting": "From Zürich-Fluntern (556 m) to the Säntis weather station, 2501 m.",
+            "reads": "WMO climate normals 1991–2020: Säntis, 2501 m, mean station-level pressure 750.9 hPa; Zürich/Fluntern, mean sea-level pressure 1017.7 hPa. Wikipedia: the barometric formula of the standard atmosphere, 101,325 Pa and 288.15 K at sea level, −6.5 K/km.",
+            "why": "Checks the page's pressure against a measurement: the standard atmosphere gives 746.7 hPa at 2501 m, 0.56 % less than measured. Allowed is a hundredth: at sea level already the air near Zürich is on average 0.44 % heavier than the standard."
+          },
+          "alps": {
+            "title": "Zürich–Säntis: 5.4 instead of 6.5 K a kilometre",
+            "setting": "From Zürich-Fluntern (556 m) to the Säntis weather station (2501 m), with Zürich's yearly mean.",
+            "reads": "WMO climate normals 1991–2020, the daily mean temperature over the year: Zürich/Fluntern 9.8 °C, Säntis −0.7 °C. Wikipedia: the ICAO's standard atmosphere takes 6.50 °C/km up to 11 km. Rolland: in the Alps over at least 30 years 0.54 to 0.58 °C per 100 m.",
+            "why": "Checks the air around the mountain against the real one: measured are 10.5 K over 1945 m, 5.40 K a kilometre; the standard atmosphere gives 12.64 K, 20 % more. Allowed is a quarter: the standard lies 12 to 20 % above Rolland's Alps, Zürich–Säntis at their low end."
+          }
+        }
+      },
+      "symbols": {
+        "mountain_Gd": "dry adiabatic lapse rate",
+        "mountain_T": "temperature of the air",
+        "mountain_z": "height",
+        "mountain_cpd": "heat capacity of dry air at constant pressure",
+        "mountain_Gw": "saturated adiabatic lapse rate",
+        "mountain_Hv": "heat of vaporization of water",
+        "mountain_r": "mixing ratio of saturated air",
+        "mountain_Rsd": "gas constant of dry air",
+        "mountain_Rsw": "gas constant of water vapour",
+        "mountain_eps": "ratio of the two gas constants, 0.622",
+        "mountain_es": "saturation vapour pressure",
+        "mountain_p": "air pressure",
+        "mountain_theta": "temperature in degrees Celsius",
+        "mountain_h": "height of the cloud base above the ground",
+        "mountain_Tg": "temperature at the ground",
+        "mountain_Td": "dew point at the ground",
+        "mountain_RH": "relative humidity",
+        "mountain_gamma": "the Magnus formula's auxiliary quantity",
+        "mountain_bc": "the Magnus formula's constants, 17.625 and 243.04 °C",
+        "mountain_T0": "temperature in the valley",
+        "mountain_z0": "height of the valley",
+        "mountain_r0": "mixing ratio in the valley",
+        "mountain_TK": "temperature at the summit",
+        "mountain_zK": "height of the summit",
+        "mountain_pK": "air pressure at the summit",
+        "mountain_rs": "mixing ratio of saturated air at the summit",
+        "mountain_dT": "how much warmer the air arrives in the valley",
+        "mountain_P": "air pressure at height H",
+        "mountain_Pb": "air pressure at sea level, 101,325 Pa",
+        "mountain_Tb": "temperature at sea level, 288.15 K",
+        "mountain_Lb": "lapse rate, −0.0065 K/m",
+        "mountain_H": "height above the sea",
+        "mountain_g0": "gravitational acceleration, 9.80665 m/s²",
+        "mountain_M0": "molar mass of air, 28.9644 kg/kmol",
+        "mountain_Rstar": "universal gas constant, 8314.32 J/(kmol·K)",
+        "mountain_dTm": "measured temperature difference between Zürich and the Säntis",
+        "mountain_Tz": "yearly mean at Zürich-Fluntern",
+        "mountain_Ts": "yearly mean at the Säntis",
+        "mountain_dTisa": "the standard atmosphere's temperature difference",
+        "mountain_dh": "the stations' difference in height, 1.945 km"
+      }
+    }
+  }
+}

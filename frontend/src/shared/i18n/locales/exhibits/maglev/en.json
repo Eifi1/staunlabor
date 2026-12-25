@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "maglev": {
+      "at": {
+        "track": "Strong magnets sit under a railway car. The track is made of closed coils of wire, one right beside the other, connected to no supply. While the car stands, nothing happens, and it rests on its wheels. When it runs, the magnets start a current in the coils, and this current pushes the magnets away.",
+        "play": "Let the car speed up, or set its speed yourself. From when on do the coils carry it? And what happens when it gets heavier?"
+      },
+      "view_scene": "The floor of the car from the side: wheels, magnets and below them the coils of the track with their current",
+      "view_chart": "The magnets' lift and drag and the drag of the air over the speed, compared with the weight",
+      "view_trick": "One wave of the magnets at three speeds: where the current is strongest, and how it lifts and brakes",
+      "scene": {
+        "speed": "{{speed}} km/h →",
+        "gap": "magnets to wires: {{gap}} cm",
+        "lifts": "lifts",
+        "brakes": "brakes",
+        "track": "Track: coils without a supply"
+      },
+      "chart": {
+        "up": "Force, compared with the weight",
+        "along": "speed in km/h",
+        "lift": "magnets lift",
+        "drag": "magnets brake",
+        "air": "air brakes",
+        "weight": "weight",
+        "caption": "Where the lift reaches the weight, the car leaves its wheels. After that the magnets brake less and less. From one tick to the next the speed is ten times as high."
+      },
+      "trick": {
+        "speed": "{{speed}} km/h",
+        "lifts": "lifts {{n}} %",
+        "brakes": "brakes {{n}} %",
+        "caption": "Dot: the current flows towards you; cross: away from you. The fuller the colour, the stronger it is. The percentages are of the greatest lift at this height."
+      },
+      "play": {
+        "title": "Lifting off",
+        "hint": "Let the car speed up and watch what happens at walking pace. Then set the speed yourself and make the car heavier.",
+        "caption": "A piece of the car's floor, a good metre long, its magnets flatter than they are. The arrows in the magnets show where their north pole points. The fine lines are the field of the magnets alone. From 1.8 km/h on the track runs more slowly in the picture than in reality.",
+        "speed": "Speed",
+        "speed_hint": "From standstill to 500 km/h. The mark: here the car lifts off.",
+        "mass": "Mass of the car",
+        "mass_hint": "The mark: 40 t, as in Post and Ryutov's example.",
+        "decay": "The current lingers",
+        "decay_hint": "How long a current in a coil takes to fall to 37 % when nothing drives it. Thicker wire makes the time longer.",
+        "wave": "Wave of the magnets",
+        "wave_hint": "The magnets' pattern repeats after this distance. The longer it is, the further down their field reaches.",
+        "carried_tile": "Share of the weight magnets carry",
+        "gap_tile": "Magnets to middle of wires",
+        "drag_tile": "Magnets brake with",
+        "air_tile": "Air brakes with",
+        "liftoff_tile": "Lifts off at",
+        "too_heavy": "too heavy",
+        "hump_tile": "Magnets' strongest braking",
+        "hump_note": "at {{speed}} km/h",
+        "power_tile": "Power against this braking",
+        "bounce_tile": "Bobs per second",
+        "on_wheels": "only once it floats",
+        "status": {
+          "still": "The car stands on its wheels. No current flows in the coils.",
+          "rolls": "The car is rolling. The wheels still carry {{wheels}} % of the weight. It lifts off at {{liftoff}} km/h.",
+          "never": "This car stays on its wheels: even at high speed the magnets carry {{most}} t at most, and it weighs {{mass}} t.",
+          "floats": "The car floats, its magnets {{gap}} cm above the middle of the wires. They brake it with {{drag}} kN."
+        }
+      },
+      "model": {
+        "intro": "The model follows the Inductrack, which Richard Post and Dmitri Ryutov described at the Lawrence Livermore National Laboratory. Our car weighs 40 t. It carries 2 m² of magnets, an area we chose. When it stands on its wheels, the magnets are 3 cm from the middle of the wires.",
+        "lift": "The faster the car runs, the more the coils carry, up to a limit. At the speed v_t it is half of that limit, at twice that speed already 80 %. If the current lingers long in the coil, v_t is small.",
+        "lift_numbers": "If the current falls to 37 % in 80 ms, v_t is 3.6 km/h, a walking pace. Our car lifts off at 3.8 km/h.",
+        "drag": "The same current also brakes. On the wheels the drag is greatest at v_t. Once the car floats, F equals its weight. From then on the drag falls the faster it runs.",
+        "drag_numbers": "At 3.6 km/h the magnets brake with 374 kN, as much as 38 t weigh. At 500 km/h it is only 2.8 kN, while the air brakes with 58 kN. Against the magnets' drag the floating car needs the same power at every speed, 390 kW. Where such currents only brake:",
+        "hump": "This strong braking before lift-off is the hardest part in the model. One could get round it: if the wheels held the magnets 10 cm above the wires at the start, they would brake with 64 kN at most. If the car were lowered only at 36 km/h, it would be 39 kN, floating. According to Wikipedia this drag was one reason why Japan gave up on pure repulsion.",
+        "limit": "This is what the magnets would carry at the height y at very high speed. B₀ is the field right below them. Further down it quickly gets weaker, the more quickly the shorter their wave λ is.",
+        "limit_numbers": "With 1 tesla, 2 m² and 3 cm it is 76 t. If the wave were 20 cm long instead of 50, 25 t would be left, and the car would never leave its wheels.",
+        "height": "If the coils carry more than the weight, the car rises. The field at the wires then gets weaker, until both forces are equal.",
+        "height_numbers": "At 10 km/h it is 5.1 cm, at 500 km/h 5.6 cm. By then faster hardly means higher any more.",
+        "bounce": "If the floating car is pushed down, the coils push it away more strongly. If it is lifted, they push less. So it comes back by itself and bobs this often a second.",
+        "bounce_numbers": "Here it is 2.5 swings a second, however heavy the car is. What brings them to rest is not in the model.",
+        "pulling": "Other trains are pulled instead of pushed. On the Transrapid, electromagnets sit below a steel rail and pull the train up to it. That works even at a standstill. But if a magnet gets a little closer to the rail, it pulls more strongly and tends to get closer still. So a control system has to adjust the current all the time.",
+        "japan": "Like our car, the Japanese SCMaglev floats on currents that it starts itself. Its magnets are superconducting. According to Wikipedia it rolls on wheels until, at 150 km/h, it lifts off to a height of 10 cm. This one floats without any speed:",
+        "motor": "What drives the train is often a further set of coils in the track, this time connected to a supply. Their magnetic field runs along the track and takes the train's magnets with it. The same thing in a circle:"
+      },
+      "computed": {
+        "system": "Everything follows from the current in one coil as the magnets pass over it.",
+        "circuit": "On the right is what drives the current: the field in the coil changes in step with the passing magnets. On the left is what the current has to overcome: the coil resists every change (L), and the wire has a resistance (R). L divided by R is the time τ.",
+        "solution": "This is how the current is spread along the magnets, compared with the strongest at very high speed. The part with the sine lifts, the part with the cosine brakes. Minus means: away from you.",
+        "solved": "Forces and height follow from it directly, without time steps. At every speed the page shows what a steady run settles to. While the car speeds up, its speed doubles every 1.2 s, so that the walking pace can be seen well. No real train starts like that.",
+        "left_out": "The motor here is as strong as it has to be, and the wheels roll without friction. The car does not bob and does not drift sideways. The row of magnets has no ends. The wires are thin, and their resistance does not rise when the field changes fast. For the air, Post and Ryutov estimate 8 MW at 500 km/h; we let the force grow with the square of the speed. According to their paper of 2000 no such train had been built at full size, only a small model on 20 m of track."
+      },
+      "sweet": {
+        "late": "The current comes too late, and that is just what lifts the train. When the car runs slowly, the current is strongest below the upright magnets. There the field goes straight down or up through the wire, and the force acts only along the track: it brakes. When the car runs fast, the sluggish coils cannot keep up. The current is strongest only a quarter of a wave later, below the level magnets. There the field runs along the track, and the force points up.",
+        "numbers": "At 3.6 km/h the coils reach half of their greatest lift and brake just as hard, 50 % each. At a third of this speed they carry 10 % and brake with 30 %. At eight times the speed it is 98 % and 12 %.",
+        "halbach": "The magnets, too, are cleverly arranged. Each is turned by 90° against its neighbour. So their fields add up below, where the coils are, and nearly cancel above. This is called a Halbach array."
+      },
+      "symbols": {
+        "F": "lift of the coils",
+        "Finf": "limit of the lift at very high speed",
+        "v": "speed of the car",
+        "vt": "speed at which half the limit is reached",
+        "tau": "time in which a current falls to 37 % when nothing drives it",
+        "lambda": "wave of the magnets: the distance after which their pattern repeats",
+        "k": "2π divided by the wave",
+        "D": "drag of the magnets",
+        "A": "area of the magnets",
+        "B0": "field right below the magnets",
+        "mu0": "magnetic constant",
+        "y": "distance from the magnets to the middle of the wires",
+        "m": "mass of the car",
+        "g": "acceleration of free fall",
+        "f": "swings per second",
+        "I": "current in the coil",
+        "L": "inductance of the coil: how much it resists changes",
+        "R": "resistance of the coil",
+        "Phi0": "greatest magnetic flux through the coil",
+        "omega": "pace at which the field changes, as an angle per second",
+        "t": "time",
+        "x": "place along the magnets in the direction of travel, 0 below one that points down",
+        "Iinf": "strongest current at very high speed"
+      }
+    },
+    "checks": {
+      "cases": {
+        "maglev": {
+          "power": {
+            "title": "Floating at 500 km/h",
+            "setting": "40 t, wave 50 cm, the current fades in 115 ms, 500 km/h.",
+            "reads": "Post and Ryutov: if the lift is 200 times the drag, a car of 40,000 kg needs less than 300 kW to float at 500 km/h.",
+            "why": "Checks the drag while floating: weight divided by 200, times the speed, gives 272 kW. The time of 115 ms is chosen so that the ratio is exactly 200 by their equation 12."
+          },
+          "walk": {
+            "title": "A walking pace is enough",
+            "setting": "40 t, wave 50 cm, the current fades in 80 ms, 3.6 km/h.",
+            "reads": "Post and Ryutov: with 1 newton of lift per watt, a typical value, the transition speed is 1 m/s or 3.6 km/h.",
+            "why": "Checks the speed at which the coils carry half their limit. To be exact, the current fades in 79.6 ms for this."
+          },
+          "eighty": {
+            "title": "Twice as fast: 80 %",
+            "setting": "100 t, wave 50 cm, the current fades in 80 ms, 7.2 km/h.",
+            "reads": "Post and Ryutov: at only twice the transition speed the lift has already reached 80 % of its limit.",
+            "why": "Checks how the lift grows with the speed. At 100 t the car is too heavy on purpose, so that it stays on its wheels and the distance stays the same."
+          },
+          "most": {
+            "title": "What 2 m² of magnets carry",
+            "setting": "40 t, wave 50 cm, at a standstill.",
+            "reads": "Post and Ryutov, equation 16: the lift per area from the field, the wave and the distance. At 1 tesla, B₀²/μ₀ equals the weight of 80 t on every square metre.",
+            "why": "Checks the limit of the lift at the height of the wheels: 76.4 t."
+          },
+          "takeoff": {
+            "title": "Lift-off at 3.8 km/h",
+            "setting": "40 t, wave 50 cm, the current fades in 80 ms, 3.8 km/h.",
+            "reads": "Post and Ryutov, equations 10 and 16: the lift from the speed, the field and the distance. For comparison: according to Wikipedia the Japanese SCMaglev lifts off at 150 km/h.",
+            "why": "Checks the height the page shows: the lowest speed at which it rises above 3 cm is found by halving, 3.756 km/h.",
+            "step": "Lift-off means: lift equals weight. From F∞/(1 + (v_t/v)²) = m g follows (v_t/v)² = F∞/(m g) − 1. F∞ equals 76.36 t, the car weighs 40 t; that gives 0.909. So v is 3.581 km/h divided by √0.909."
+          },
+          "height": {
+            "title": "How high it floats",
+            "setting": "40 t, wave 50 cm, the current fades in 80 ms, 500 km/h.",
+            "reads": "Post and Ryutov, equation 16: at high speed the lift per area falls with the distance as e^(−2ky).",
+            "why": "Checks the height at full speed: 5.57 cm. The formula by hand holds for an infinitely high speed; at 500 km/h 0.004 % is still missing. 0.01 % is allowed.",
+            "step": "Floating, the lift equals the weight: A B₀²/μ₀ · e^(−2ky) = m g. Solved for y: y = ln(A B₀²/(μ₀ m g))/(2k). In the logarithm stands 162.3 t divided by 40 t, which is 4.06, and 2k is 25.13 per metre."
+          }
+        }
+      },
+      "symbols": {
+        "maglev_P": "power against the magnets' drag",
+        "maglev_m": "mass of the car",
+        "maglev_g": "acceleration of free fall",
+        "maglev_v": "speed of the car",
+        "maglev_q": "lift divided by drag",
+        "maglev_vt": "speed at which half the limit is reached",
+        "maglev_K": "lift per watt: 1 N/W",
+        "maglev_F": "lift of the coils",
+        "maglev_Finf": "limit of the lift at very high speed",
+        "maglev_A": "area of the magnets: 2 m²",
+        "maglev_B0": "field right below the magnets: 1 T",
+        "maglev_mu0": "magnetic constant",
+        "maglev_k": "2π divided by the wave of the magnets",
+        "maglev_y": "distance from the magnets to the middle of the wires"
+      }
+    }
+  }
+}

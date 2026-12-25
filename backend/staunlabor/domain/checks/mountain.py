@@ -18,7 +18,7 @@ Rolland (*J. Climate* 16, 2003) was read as its abstract as BibBase reproduces
 it (the AMS's page answered 403).
 
 There is no time loop: the page draws the browser port (``simulate/mountain.ts``),
-held to this engine by ``engine-cases.json``; what is measured here is the
+held to this engine by ``simulate/cases``; what is measured here is the
 engine's :func:`~staunlabor.domain.experiments.lapse_rate.figures`, the numbers
 the page shows. The expected values are the sources' formulas worked by hand,
 with the sources' own constants (Wikipedia's ``g`` of 9.8067 m/s², where the

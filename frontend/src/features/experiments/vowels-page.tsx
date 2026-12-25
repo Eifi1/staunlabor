@@ -7,6 +7,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/vowels";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { SoundSwitch } from "./play-controls";
@@ -101,6 +102,7 @@ export function VowelsPage() {
   return (
     <ExhibitFrame
       exhibit="vowels"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.vowels.at.reed")}</p>

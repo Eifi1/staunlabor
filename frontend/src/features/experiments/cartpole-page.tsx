@@ -10,6 +10,7 @@ import { CartPoleFigures, LimitsMap, MotionChart, type MotionRow } from "./cartp
 import { CartPoleComputed, CartPoleModel, CartPoleTrick } from "./cartpole-sections";
 import { CartPoleView } from "./cartpole-views";
 import { settingNumber, useCheckSetting, useTakeCheckRequest, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/cartpole";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useHeld, type Held } from "./held";
 import { useRunning } from "./play";
@@ -145,6 +146,7 @@ export function CartPolePage() {
   return (
     <ExhibitFrame
       exhibit="cartpole"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.cartpole.at.cart")}</p>

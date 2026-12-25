@@ -15,7 +15,7 @@ not read, only what the ETH's notes print of its table; Glen's paper of 1952 and
 1953 on the tube were not reached either.
 
 There is no time loop: the page draws the browser port (``simulate/glacier.ts``), held to
-this engine by ``engine-cases.json``. The expected values are the sources' formulas and
+this engine by ``simulate/cases``. The expected values are the sources' formulas and
 numbers worked by hand, never the engine's functions.
 """
 

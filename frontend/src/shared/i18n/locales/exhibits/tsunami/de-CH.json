@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "tsunami": {
+      "at": {
+        "sea": "Auf hoher See ist von einem Tsunami nichts zu sehen. Das Wasser hebt sich um vielleicht einen halben Meter und braucht dafür fünf Minuten. Der nächste Wellenberg ist über 200 km weit weg. Auf den Schiffen bemerkt ihn niemand.",
+        "coast": "Dabei läuft die Welle mit rund 700 km/h über den Ozean, fast so schnell wie ein Verkehrsflugzeug. Vor der Küste wird sie langsamer, kürzer und um ein Mehrfaches höher. An Land kommt dann meist kein Brecher, sondern eine Flut, die minutenlang steigt.",
+        "page": "Hier läuft eine solche Welle von der Tiefsee bis vor die Küste. Sie wählen, wie der Meeresboden ansteigt, wie hoch die Welle auf See ist und wie tief das Wasser vor der Küste, und vergleichen, was das Schiff erlebt und was die Küste."
+      },
+      "view_sea": "Oben die Wasseroberfläche mit der Welle, einem Schiff und der Küste rechts, die Höhe stark vergrössert, dazu gestrichelt die Höhe nach dem Greenschen Gesetz. Unten der Schnitt durch das Meer mit dem Streifen, den die Welle gerade einnimmt.",
+      "view_level": "Der Wasserstand beim Schiff und vor der Küste über die Minuten einer Welle.",
+      "view_chart": "Wie viel höher eine Welle wird, je flacher das Wasser unter ihr ist: ein Tsunami und eine gewöhnliche Windwelle, von 4000 m bis 5 m Tiefe.",
+      "scene": {
+        "clock": "Nach {{minutes}} Minuten",
+        "section": "Schnitt durch das Meer",
+        "ship": "Beim Schiff",
+        "coast": "Vor der Küste",
+        "axis_minutes": "Minuten seit dem Beginn der Welle an diesem Ort"
+      },
+      "chart": {
+        "axis_height": "Höhe, verglichen mit der über 4000 m Wasser",
+        "axis_depth": "Tiefe des Wassers in m",
+        "tsunami": "Tsunami, 20 Minuten",
+        "wind": "Windwelle, 8 Sekunden",
+        "caption": "Wie hoch eine Welle wird, je nach der Tiefe des Wassers unter ihr. Die Punkte stehen bei 20 m, dem Ende des Weges oben. Unter 19 m Tiefe wird ein Tsunami von einem halben Meter für dieses Modell zu hoch; dort zeigt die Kurve nur noch, wohin es geht."
+      },
+      "play": {
+        "title": "Von der Tiefsee bis vor die Küste",
+        "hint": "Lassen Sie die Welle laufen und schauen Sie auf das Schiff und auf den rechten Rand.",
+        "caption": "Oben die Wasseroberfläche, ihre Höhe viele tausend Mal vergrössert; gestrichelt die Höhe nach dem Greenschen Gesetz. Unten der Schnitt durch das Meer, auch er in die Höhe gestreckt; dunkel der Streifen, den die Welle gerade einnimmt.",
+        "caption_level": "Der Wasserstand beim Schiff und vor der Küste. Die Welle dauert an beiden Orten gleich lang, aber vor der Küste ist sie viel höher.",
+        "first": "Was kommt zuerst?",
+        "first_crest": "Wellenberg",
+        "first_trough": "Wellental",
+        "minutes": "Minuten seit dem Start",
+        "minutes_hint": "Schieben Sie die Welle von Hand weiter.",
+        "coast_m": "Tiefe vor der Küste",
+        "coast_m_hint": "Hier endet die Zeichnung. Was auf den letzten Metern und an Land geschieht, zeigt dieses Modell nicht.",
+        "rise_km": "Der Boden steigt an über",
+        "rise_km_hint": "0 km ist eine Kante, wie eine Wand unter Wasser. Dort kehrt ein Teil der Welle um.",
+        "height_m": "Wellenberg auf See",
+        "height_m_hint": "Über dem stillen Wasser. In der Tiefsee sind Tsunamis selten höher als 1 m.",
+        "period_min": "Von Berg zu Berg",
+        "period_min_hint": "Die Zeit zwischen zwei Wellenbergen. Bei Tsunamis sind es fünf Minuten bis zwei Stunden.",
+        "sea_m": "Tiefe des offenen Meeres",
+        "sea_m_hint": "Der Pazifik ist im Mittel rund 4000 m tief. Je tiefer das Meer, desto schneller die Welle.",
+        "sea_speed_tile": "Tempo auf See",
+        "coast_speed_tile": "Tempo vor der Küste",
+        "sea_length_tile": "Länge auf See",
+        "coast_length_tile": "Länge vor der Küste",
+        "crest_tile": "Wellenberg vor der Küste",
+        "green_tile": "Nach dem Greenschen Gesetz",
+        "back_tile": "Läuft zurück aufs Meer",
+        "current_tile": "Strömung vor der Küste",
+        "water_tile": "Wasser je Meter Küste",
+        "warning_tile": "Vom Schiff bis zur Küste",
+        "hilo_tile": "Chile bis Hawaii bei dieser Tiefe",
+        "status": {
+          "start": "Das Meer ist ruhig. Die Welle kommt von links, über {{depth}} m Wasser.",
+          "sea": "Die Welle läuft mit {{kmh}} km/h. Sie hebt das Schiff um höchstens {{lift}} mm in der Sekunde. An Bord bemerkt das niemand.",
+          "rise": "Unter dem Wellenberg ist das Wasser noch {{depth}} m tief, und er läuft mit {{kmh}} km/h. Was dahinter kommt, ist noch schneller und rückt auf: Die Welle wird kürzer und höher.",
+          "strip": "Vor der Küste läuft die Welle mit {{kmh}} km/h. Sie ist {{length}} km lang, auf See waren es {{before}} km.",
+          "done": "Vor der Küste ist der Wellenberg {{crest}} m hoch, {{times}}-mal so hoch wie auf See. Er bringt {{water}} m³ Wasser auf jeden Meter Küste.",
+          "back": "Der Boden steigt steil an: Ein Teil der Welle, {{back}} m hoch, ist aufs Meer zurückgelaufen.",
+          "steep": "Der Wellenberg misst {{share}} % der Wassertiefe. So hoch gilt das Modell nicht mehr: In der Natur würde die Front nun steil und liefe auf das Land."
+        }
+      },
+      "model": {
+        "intro": "Das Modell: eine Welle auf einem Meer, dessen Boden erst eben ist, dann über 200 km ansteigt und vor der Küste wieder eben wird. Die Welle ist sehr viel länger, als das Wasser tief ist, und sehr viel niedriger. Dann bewegt sich das Wasser von der Oberfläche bis zum Grund gemeinsam, und zwei Gleichungen genügen.",
+        "speed": "Eine lange Welle läuft umso schneller, je tiefer das Wasser ist. Wie lang oder wie hoch sie ist, spielt keine Rolle.",
+        "speed_numbers": "Über 4000 m Wasser sind das 198 m/s oder 713 km/h, über 4600 m 765 km/h. Über 20 m Wasser bleiben 50 km/h, das Tempo eines Autos in der Stadt.",
+        "long": "Diese Formel gilt für jede Welle auf dem Wasser. Ist die Welle länger als etwa zwanzig Wassertiefen, wird aus ihr die kurze Formel oben.",
+        "long_numbers": "Mit 20 Minuten von Berg zu Berg ist ein Tsunami über 4000 m Wasser 238 km lang, weit mehr als zwanzig Wassertiefen, 80 km. Für ihn ist selbst die Tiefsee flach, und die beiden Formeln unterscheiden sich um 0.2 %. Eine Windwelle von 8 Sekunden ist 100 m lang. Über 4000 m Wasser spürt sie den Grund nicht und läuft mit 45 km/h.",
+        "green": "Die Energie der Welle fliesst unvermindert weiter. Wo die Welle langsamer läuft, steckt die gleiche Energie in einer kürzeren und darum höheren Welle. Das ist das Gesetz, das George Green 1838 veröffentlichte. Es gilt, wo der Boden sanft ansteigt.",
+        "green_numbers": "Über 20 m Wasser ist die Welle danach 3.76-mal so hoch wie über 4000 m: Aus 0.5 m werden 1.88 m. Damit sich die Höhe verdoppelt, muss die Tiefe auf ein Sechzehntel sinken. Von den 238 km Länge bleiben 17 km.",
+        "edge": "Steigt der Boden wie eine Stufe an, kann sich die Welle nicht anpassen. Sie teilt sich: Ein Teil läuft weiter, der andere zurück aufs Meer.",
+        "edge_numbers": "An einer Kante von 4000 auf 20 m werden aus 0.5 m nur 0.93 m, und 0.43 m laufen zurück. Steigt der Boden über 50 km an, wird der Wellenberg 1.53 m hoch, bei 200 km 1.78 m. George, Ketcheson und LeVeque haben 2019 gezeigt, dass wirkliche Tsunamis an den Kontinentalhängen zwischen beiden Gesetzen liegen können.",
+        "current": "Das Wasser selbst fliesst viel langsamer, als die Welle läuft: unter dem Berg vorwärts, unter dem Tal rückwärts.",
+        "current_numbers": "Auf See sind es 2.5 cm/s, vor der Küste 1.2 m/s, und zwar von der Oberfläche bis zum Grund. Der Wellenberg schiebt in zehn Minuten rund 9200 m³ Wasser auf jeden Meter Küste zu. Bei einer Windwelle von 8 Sekunden mit einem 1 m hohen Berg sind es am selben Ort 28 m³.",
+        "way": "Aus Weg und Tiefe folgt die Zeit, und umgekehrt aus der Zeit die mittlere Tiefe des Meeres.",
+        "way_numbers": "Am 22. Mai 1960 bebte in Chile die Erde, so stark wie nie seit Beginn der Messungen. Bis Hilo auf Hawaii sind es 10 690 km, über 4000 m Wasser also 15.0 Stunden. Der Tsunami kam nach 14.8 Stunden; das entspricht einem 4100 m tiefen Meer. In Hilo heulten die Sirenen über drei Stunden vorher. Trotzdem starben dort 61 Menschen. Viele waren nach den ersten, kleinen Wellen zurückgekehrt.",
+        "trough": "Kommt das Wellental zuerst, zieht sich das Meer zurück. Das ist eine Warnung: Wer es sieht, sollte sofort in die Höhe. Bei 20 Minuten von Berg zu Berg steht das Wasser schon nach zehn Minuten wieder so hoch wie vorher, und fünf Minuten später kommt der Wellenberg.",
+        "lakes": "Auch Seen kennen Tsunamis, meist nach Rutschungen. Im Jahr 563 löste ein Bergsturz im Rhonetal im Genfersee eine Welle aus, nach einer Computerrechnung bis zu 13 m hoch; sie überflutete Teile von Genf. 1601 brachte ein Erdbeben im Vierwaldstättersee Hänge ins Rutschen, und eine bis zu 4 m hohe Welle überschwemmte Teile von Luzern. So steht es in einem Handbuch, das die ETH Zürich und die Universität Bern für das Bundesamt für Umwelt verfasst haben.",
+        "more": "In der Natur kommt mehr dazu: Es sind mehrere Wellen, und die erste muss nicht die höchste sein. Buchten sammeln das Wasser, Küsten werfen es zurück. Und wie hoch es an Land aufläuft, sagt dieses Modell nicht: In Hilo waren es 1960 bis zu 10.7 m."
+      },
+      "computed": {
+        "system": "Gerechnet werden zwei Grössen an jedem Ort: wie hoch das Wasser über dem stillen Meer steht und wie schnell es fliesst.",
+        "equations": "Die erste Gleichung zählt das Wasser: Fliesst an einen Ort mehr hinein als heraus, steigt es dort. Die zweite ist Newtons Gesetz: Das Wasser wird vom höheren Stand zum tieferen getrieben.",
+        "grid": "Jede Zelle ist so breit, wie die Welle in einem Zeitschritt kommt. Bei 20 Minuten von Berg zu Berg dauert ein Schritt 20 Sekunden; eine Zelle ist auf See 4.0 km breit und vor der Küste 280 m. So rückt die Welle bei jedem Schritt um eine Zelle vor, und die Rechnung verschmiert sie nicht. Hergeleitet; über ebenem Boden ist sie exakt.",
+        "wind": "Für die Windwelle im Diagramm weiter oben fliesst die Energie mit ihrer eigenen Geschwindigkeit. Über tiefem Wasser hängt diese nicht von der Tiefe ab. Daraus folgt, wie viel höher die Welle wird.",
+        "left_out": "Weggelassen sind das Brechen und das Auflaufen an Land, die Reibung, die Reflexion an der Küste, die Ausbreitung über die Erdkugel und alles neben der einen Linie vom Meer zur Küste. Der Wellenberg muss niedrig bleiben; bis zu einem Zehntel der Wassertiefe lässt diese Seite gelten. Eine Welle von 0.5 m überschreitet das über 19 m Wasser."
+      },
+      "sweet": {
+        "trick": "Ein Tsunami bewegt das Wasser bis zum Grund, auch in der Tiefsee. Darum wird er langsamer, sobald der Boden ansteigt, und seine Energie drängt sich in immer weniger Wasser: Die Welle wird kürzer und höher. Eine Windwelle bewegt nur das Wasser nahe der Oberfläche. Sie spürt den Grund erst, wo das Wasser weniger als etwa 50 m tief ist, und wächst bis kurz vor dem Strand kaum.",
+        "numbers": "Von 4000 m auf 20 m Tiefe wächst der Tsunami auf das 3.8-Fache, die Windwelle schrumpft auf das 0.92-Fache. Nur die Zeit ändert sich nicht: Von Berg zu Berg vergehen weiter 20 Minuten. Darum bemerkt ihn auf See niemand, und darum steigt das Wasser an der Küste minutenlang und nicht nur für Sekunden."
+      },
+      "symbols": {
+        "c": "Tempo der Welle",
+        "g": "Fallbeschleunigung, 9.81",
+        "h": "Tiefe des Wassers",
+        "omega": "Kreisfrequenz der Welle",
+        "k": "Wellenzahl",
+        "T": "Zeit von Berg zu Berg",
+        "lambda": "Länge der Welle, von Berg zu Berg",
+        "a": "Höhe des Wellenbergs über dem stillen Wasser",
+        "a12": "Höhe des Wellenbergs auf See und vor der Küste",
+        "h12": "Tiefe des Wassers auf See und vor der Küste",
+        "u": "Geschwindigkeit des Wassers selbst",
+        "t_way": "Zeit für den Weg",
+        "D": "Weg der Welle",
+        "h_mean": "mittlere Tiefe des Meeres",
+        "eta": "Höhe des Wassers über dem stillen Meer",
+        "x": "Ort, vom Meer zur Küste",
+        "t": "Zeit",
+        "dx": "Breite einer Zelle",
+        "dt": "Dauer eines Zeitschritts",
+        "cg": "Geschwindigkeit, mit der die Energie läuft"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tsunami": {
+          "speed": {
+            "title": "4600 m Wasser: 765 km/h",
+            "setting": "Das offene Meer ist 4600 m tief.",
+            "reads": "Die amerikanische Ozean- und Wetterbehörde NOAA: Das Tempo eines Tsunamis ist die Wurzel aus Fallbeschleunigung mal Wassertiefe. Bei 4600 m Tiefe ergibt das 765 km/h.",
+            "why": "Prüft das Tempo auf See, an dem alles andere hängt."
+          },
+          "green": {
+            "title": "Von 3200 auf 200 m: doppelt so hoch",
+            "setting": "Das Meer ist 3200 m tief, vor der Küste 200 m, der Boden steigt über 400 km an. Der Wellenberg ist auf See 1 m hoch, von Berg zu Berg dauert es 10 Minuten.",
+            "reads": "George, Ketcheson und LeVeque: Bei einem Sechzehntel der Tiefe wird die Welle nach dem Greenschen Gesetz doppelt so hoch, wenn sie deutlich kürzer ist als der Anstieg.",
+            "why": "Prüft die ganze Rechnung über dem sanften Anstieg: Der Wellenberg ist aus dem Lauf abgelesen, nicht aus der Formel. Die 400 km sind keine vier Wellenlängen, darum fehlt ein halbes Prozent."
+          },
+          "edge": {
+            "title": "Eine Kante statt des Anstiegs: 1.6-mal so hoch",
+            "setting": "Dieselbe Welle, aber der Boden springt von 3200 auf 200 m.",
+            "reads": "George, Ketcheson und LeVeque: An einer Kante von 3200 auf 200 m läuft das 1.6-Fache der Welle weiter und das 0.6-Fache zurück.",
+            "why": "Prüft die Rechnung am anderen Ende, wo das Greensche Gesetz nicht gilt."
+          },
+          "long": {
+            "title": "Die Formel für jede Welle: 197.7 m/s",
+            "setting": "Der Anfang der Seite: 4000 m Wasser, 20 Minuten von Berg zu Berg.",
+            "reads": "Wikipedia: Für Wellen auf dem Wasser gilt ω² = g · k · tanh(k · h). Von Hand löst man das, indem man k immer wieder einsetzt, bis es sich nicht mehr ändert.",
+            "why": "Prüft, ob die kurze Formel für diese Welle erlaubt ist: Sie gibt 198.1 m/s."
+          },
+          "current": {
+            "title": "Die Strömung vor der Küste: 1.32 m/s",
+            "setting": "Von 4000 auf 20 m Tiefe über 400 km, der Wellenberg auf See 0.5 m hoch, von Berg zu Berg 10 Minuten.",
+            "reads": "George, Ketcheson und LeVeque: Unter einer Welle, die in eine Richtung läuft, fliesst das Wasser mit √(g/h) mal ihrer Höhe. Wikipedia: Bei einem Sechzehntel der Tiefe ist die Welle doppelt so hoch.",
+            "why": "Prüft Höhe und Strömung zusammen vor der Küste. Der Wellenberg des Laufs bleibt gut ein Prozent unter dem Greenschen Gesetz.",
+            "step": "Die Tiefe sinkt auf 1/200, die Höhe steigt also auf das 200^(1/4) = 3.76-Fache, auf 1.88 m. Mal √(9.81/20) = 0.700 je Sekunde sind das 1.32 m/s."
+          },
+          "hilo": {
+            "title": "Von Chile bis Hilo 1960: 14.8 Stunden",
+            "setting": "Der Anfang der Seite: ein 4000 m tiefes Meer.",
+            "reads": "University of Washington: Der Tsunami vom 22. Mai 1960 erreichte Hilo nach 14.8 Stunden. Wikipedia gibt die Orte des Bebens und der Stadt und als mittlere Tiefe des Pazifiks 4000 m.",
+            "why": "Prüft Weg und Tempo an einem wirklichen Tsunami.",
+            "step": "Der kürzeste Weg über die Erdkugel vom Epizentrum bis Hilo misst 10 686 km. Geteilt durch 713 km/h sind das 15.0 Stunden. Das wirkliche Meer ist nicht überall gleich tief, darum sind 3.5 % erlaubt."
+          }
+        }
+      },
+      "symbols": {
+        "tsunami_c": "Tempo der Welle",
+        "tsunami_g": "Fallbeschleunigung, 9.81",
+        "tsunami_h": "Tiefe des Wassers",
+        "tsunami_a12": "Höhe des Wellenbergs auf See und vor der Küste",
+        "tsunami_h12": "Tiefe des Wassers auf See und vor der Küste",
+        "tsunami_omega": "Kreisfrequenz der Welle",
+        "tsunami_k": "Wellenzahl",
+        "tsunami_u": "Geschwindigkeit des Wassers selbst",
+        "tsunami_a1": "Höhe des Wellenbergs auf See",
+        "tsunami_t": "Zeit für den Weg",
+        "tsunami_D": "Weg der Welle",
+        "tsunami_R": "Radius der Erde, 6371",
+        "tsunami_phi": "geografische Breite des Epizentrums und von Hilo",
+        "tsunami_dlambda": "Unterschied der geografischen Länge"
+      }
+    }
+  }
+}

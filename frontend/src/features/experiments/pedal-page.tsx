@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/pedal";
 import { ExhibitFrame } from "./exhibit-frame";
 import { PedalComputed, PedalModel, PedalTrick } from "./pedal-sections";
 import { durationText, PowerChart, SceneView } from "./pedal-views";
@@ -110,6 +111,7 @@ export function PedalPage() {
   return (
     <ExhibitFrame
       exhibit="pedal"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.pedal.at.bike")}</p>

@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "led": {
+      "at": {
+        "board": "Öt fénydióda (LED) áll egy sorban, mindegyik egy ellenállás mögött, mind ugyanazon a tápegységen. Négynek állandó a színe: infravörös, vörös, zöld és kék. Az ötödik kristálya az Öné. Alatta a kiválasztott dióda kristályába lehet belenézni.",
+        "play": "Növelje lassan a feszültséget. Melyik gyullad ki először, melyik utoljára? És le tud olvasni egy természeti állandót négy színből és négy feszültségből?"
+      },
+      "view_board": "Öt fénydióda egy sorban; alattuk a kiválasztott dióda kristálya elektronokkal, lyukakkal és a köztük lévő dombbal",
+      "view_line": "A feszültség, amelynél a négy dióda világítani kezd, a fényük frekvenciája szerint, a pontokon át húzott egyenessel",
+      "view_warmth": "Egy-egy sáv a négy valódi diódához: mennyit ad egy fénykvantumhoz az elem, és mennyit a hő",
+      "names": {
+        "infrared": "Infravörös",
+        "red": "Vörös",
+        "green": "Zöld",
+        "blue": "Kék",
+        "own": "Saját"
+      },
+      "scene": {
+        "gap": "Tiltott sáv {{ev}} eV",
+        "hill": "Domb: még {{ev}} eV",
+        "electrons": "Elektronok",
+        "holes": "Lyukak"
+      },
+      "chart": {
+        "up": "Feszültség V-ban, amelynél a dióda világítani kezd",
+        "along": "A fény frekvenciája THz-ben",
+        "slope": "Meredekség: h = {{h}} · 10⁻³⁴ J·s",
+        "dots": "infravörös, vörös, zöld és kék",
+        "line": "egyenes a négy ponton át",
+        "whole": "ennyi voltot ér egy egész fénykvantum",
+        "caption": "Minden pont a szaggatott vonal alatt van, az egyenes mégis majdnem ugyanolyan meredek. A modellben h pontosan kijön, mert beletettük; válassza a „mért” lehetőséget, hogy valódi diódákat lásson."
+      },
+      "warmth": {
+        "parts": "{{name}}: {{whole}} eV = {{battery}} + {{warmth}}",
+        "battery": "az elemből",
+        "warmth": "a hőből",
+        "caption": "A négy megmért dióda egy-egy fénykvantuma, éppen amikor pislákolni kezd."
+      },
+      "play": {
+        "title": "Növelni a feszültséget",
+        "hint": "Növelje a feszültséget, és nézze, hogyan zsugorodik a domb a kristályban. Válasszon más diódát, vagy adjon az ötödiknek saját tiltott sávot. Aztán kapcsolja át az egyenest a mért feszültségekre.",
+        "caption": "Fent a diódák; szaggatott gyűrű jelzi a fényt, amelyet a szem nem lát. Lent a kiválasztott dióda kristálya: amelyik elektron átjut a dombon, egy lyukba esik és fényt ad. Az elektronok száma és tempója nem a valódi.",
+        "supply": "A tápegység feszültsége",
+        "supply_hint": "A dióda és az ellenállás osztozik ezen a feszültségen. A jelek ott állnak, ahol az öt dióda világítani kezd.",
+        "gap": "A saját dióda tiltott sávja",
+        "gap_hint": "Legalább ennyi energiát ad le egy elektron, amikor a kristályban leesik. 1,3 eV-tól, ami infravörös, 3,1 eV-ig, ami ibolya.",
+        "glow": "Világítónak számít ettől",
+        "glow_hint": "A legkisebb áram, amelynél Ön világítónak mondja a diódát. Tizedannyi áram minden színnél 60 mV-tal kevesebbet jelent. A jel: 0,01 mA, mint a Connecticuti Egyetem egyik laborgyakorlatán.",
+        "diode": "Melyik diódát nézzük?",
+        "readings": "Egyenes mely feszültségeken át?",
+        "reading": {
+          "model": "modell",
+          "diode": "mért",
+          "circuit": "mért, ellenállással"
+        },
+        "next": "Következő dióda",
+        "reset": "Vissza az elejére",
+        "photon_tile": "Egy fénykvantum energiája",
+        "start_tile": "Ettől világít, a diódán",
+        "across_tile": "Feszültség a diódán",
+        "current_tile": "Áram",
+        "width_tile": "A szín szélessége",
+        "alone_tile": "h csak ebből a diódából",
+        "mean_tile": "h, a négy átlaga",
+        "line_tile": "h az egyenesből",
+        "no_reading": "A saját diódát senki sem mérte meg.",
+        "status": {
+          "dark": "{{v}} V-nál még egyik sem világít. Az első {{at}} V-tól jön: {{next}}.",
+          "some": "{{v}} V-nál világít: {{names}}. A következő {{at}} V-tól jön: {{next}}.",
+          "all": "{{v}} V-nál mind az öt világít.",
+          "unseen": "Ezt a fényt a szem nem látja, némelyik kamera igen."
+        }
+      },
+      "model": {
+        "intro": "Egy ilyen kristályban az elektronoknak csak bizonyos energiáik lehetnek. Van egy felső sáv, egy alsó, és köztük egy tiltott sáv, ahol egyetlen elektronnak sincs helye. Az alsó sávból hiányzik néhány elektron; ezeket az üres helyeket lyukaknak hívják. Ha egy elektron felülről egy lyukba esik, az energiát egy fénykvantumként adja le.",
+        "colour": "Egy fénykvantum energiája szabja meg a színét. Akkora, mint a tiltott sáv, meg egy kevés hőmozgás. A széles tiltott sáv kék fényt ad, a keskeny vöröset vagy infravöröset. Az itteni vörös diódánál ez 1,88 eV, a kéknél 2,65 eV. Egy elektronvolt (eV) az az energia, amelyet egy elektron egy volttól kap.",
+        "width": "Mivel egyes elektronok melegebbek a többinél, a szín nem egészen tiszta. 27 °C-on a modell a vörös diódának 16 nm, a kéknek 8 nm szélességet ad. A kevert kristályokból készült valódi diódák többnyire szélesebben világítanak.",
+        "dots": "A tiltott sávot új anyag nélkül is meg lehet változtatni, pusztán a szemcsék méretével:",
+        "hill": "A dióda két félből áll: balra sok elektron, jobbra sok lyuk. A határon az elektronok előtt egy domb áll, feszültség nélkül nagyjából olyan magas, mint a tiltott sáv. A feszültség lehordja. Ezért kell a kéknek több volt, mint a vörösnek: nagyobb a tiltott sávja, és vele a domb is.",
+        "current": "A domb maradékán a hő segít át. A modellben minden további 60 mV a diódán tízszer annyi áramot enged át. Éles kezdet tehát nincs; itt a dióda 0,01 mA-től számít világítónak. Feljebb az ellenállás fékez.",
+        "start": "Ezért kezd minden dióda világítani, mielőtt a feszültség egy egész fénykvantumot érne. A modellben mindegyiknek ugyanannyi hiányzik, 0,33 V: a vörös 1,55 V-nál kezd, a zöld 1,85 V-nál, a kék 2,32 V-nál. A 0,33 V nem jóslat, hanem négy megmért dióda átlaga.",
+        "planck": "A színből és a feszültségből leolvasható a Planck-állandó, a h: az a szám, amely a frekvenciát energiára váltja. Értéke 6,626 · 10⁻³⁴ J·s.",
+        "alone": "Aki csak egy diódát vesz, nem törődik a hiányzó voltokkal, és túl kicsi h-t kap. A több diódán át húzott egyenest ez nem zavarja: ha mindegyiknek ugyanannyi hiányzik, lejjebb csúszik, de ugyanolyan meredek marad.",
+        "board": "A Kaliforniai Egyetemen, Santa Barbarában négy dióda 1,06, 1,50, 1,78 és 2,36 V-nál kezdett pislákolni. Egyenként átlagosan 17%-kal túl kicsi h-t adnak, az egyenes csak 3%-kal marad alatta. Nem mindig ilyen pontos: a négynek 0,26 és 0,40 V közötti érték hiányzik, tehát nem ugyanannyi. Ha az ellenállást is hozzámérik, az egyenes 12%-kal ad kevesebbet. A módszer vitatott: egy kritikusa szerint az áramgörbéről leolvasott feszültség kisebb a tiltott sávnál, a gyártó megadta hullámhossz pedig nem a dióda leghosszabb hullámhossza. És hogy egy dióda mikor kezd világítani, az a szemtől és az áramtól is függ.",
+        "backwards": "Fordítva is működik: a fény átadja energiáját az elektronoknak, és egy feszültség fékezi őket:",
+        "white": "A fehér nem egyetlen tiltott sáv színe. A legtöbb fehér LED egy kék dióda sárga fénypor alatt: a kék fény egy része átjut, a másik sárgává válik, és együtt fehérnek látszanak. A fényes kék diódáért Isamu Akasaki, Hiroshi Amano és Shuji Nakamura 2014-ben Nobel-díjat kapott.",
+        "lumen": "A díjat odaítélő Svéd Királyi Tudományos Akadémia szerint 2014 legjobb fehér diódája valamivel több mint {{diode}} lumen fényt adott wattonként, az izzólámpa {{bulb}}, a fénycső közel {{tube}} lument. Ez az izzólámpának körülbelül {{times}}-szerese, és rekord volt, nem közönséges lámpa.",
+        "bulb": "Az izzólámpa azért világít, mert forró, és amit kibocsát, annak java nem látható:"
+      },
+      "computed": {
+        "system": "A tápegység feszültsége megoszlik: egy részét a dióda veszi el, a többit a 100 Ω-os ellenállás. Mindkettőn ugyanaz az áram folyik, és ez a dióda feszültségétől függ.",
+        "lambert": "Az áram így az egyenlet mindkét oldalán áll, egyszer a kitevőben. A Lambert-féle W egy lépésben megoldja: W(x) az a w szám, amelyre w szorozva e a w-ediken egyenlő x-szel.",
+        "solved": "Az oldal ezt a szabályzók minden állásában újraszámolja, időlépések nélkül. Az egyenes a négy ponton át a legkisebb négyzetek egyenese. 3,6 V-nál a vörös diódán 19 mA, a kéken 11 mA folyik.",
+        "left_out": "Kimaradt: hány elektron esik le fény nélkül, és mennyi fény reked a kristályban (ezért az oldal nem mondja meg, milyen fényes egy dióda), a diódák saját ellenállása és különbségeik, és hogy a melegedés szűkíti a tiltott sávot."
+      },
+      "sweet": {
+        "trick": "Egy LED hamarabb világít, mint ahogy a feszültsége szerint szabadna. Az elem minden elektronnak kevesebb energiát ad, mint amennyit utána a fénykvantum elvisz. A többit az elektron a kristály hőjéből veszi: csak az jut át a dombon, amelyiknek véletlenül elég lendülete van.",
+        "numbers": "A megmért kék diódánál az elem 2,36 eV-ot adott, a fény 2,65 eV-ot vitt el; 0,29 eV a hőből jött. Ettől a dióda általában nem hűl le, mert sok elektron fény nélkül esik le és fűti. De 2012-ben egy fűtött diódán, parányi feszültségnél, több fényteljesítményt mértek, mint amennyi elektromos teljesítmény bement.",
+        "switch": "A tranzisztor is úgy kapcsol, hogy egy feszültség kisebbé tesz egy ilyen dombot:"
+      },
+      "symbols": {
+        "h": "Planck-állandó",
+        "f": "a fény frekvenciája",
+        "c": "fénysebesség",
+        "lambda": "a fény hullámhossza",
+        "Eg": "a kristály tiltott sávja",
+        "k": "Boltzmann-állandó",
+        "T": "a kristály hőmérséklete, itt 300 K",
+        "dlambda": "a szín szélessége félmagasságban",
+        "I": "áram a diódán át",
+        "B": "az áram, amely domb nélkül folyna",
+        "e": "elemi töltés (a hatvány alapjaként: a 2,718-as szám)",
+        "U": "feszültség a diódán",
+        "U0": "feszültség, amelynél világítani kezd",
+        "Uf": "hiányzó feszültség, a modellben 0,33 V",
+        "h1": "h egyetlen diódából",
+        "UN": "a tápegység feszültsége",
+        "R": "ellenállás a dióda előtt, 100 Ω",
+        "W": "a Lambert-féle W függvény",
+        "I0": "áram, amelytől világítónak számít"
+      }
+    },
+    "checks": {
+      "cases": {
+        "led": {
+          "line": {
+            "title": "Az egyenes négy diódán át",
+            "setting": "Mért feszültségek, a diódán.",
+            "reads": "Kaliforniai Egyetem, Santa Barbara, 88.10-es bemutató: 1,06, 1,50, 1,78 és 2,36 V 940, 660, 568 és 468 nm mellett 6,410 · 10⁻³⁴ J·s meredekséget ad.",
+            "why": "Az oldal egyenesét ellenőrzi: 6,42 a 6,41 ellenében. Ott az energiákat előbb három jegyre kerekítették."
+          },
+          "circuit": {
+            "title": "Az ellenállással együtt mérve",
+            "setting": "Mért feszültségek, a diódán és az ellenálláson együtt.",
+            "reads": "Ugyanaz a bemutató: az egész körön mérve, 1,19, 1,50, 1,80 és 2,36 V, a meredekség 5,79 · 10⁻³⁴ J·s, körülbelül 12%-kal kisebb.",
+            "why": "Azt ellenőrzi, mit okoz a hozzámért ellenállás: 5,81 az 5,79 ellenében, megint csak a kerekítés a különbség."
+          },
+          "green": {
+            "title": "A zöld dióda egyedül",
+            "setting": "Zöld, mért feszültségek.",
+            "reads": "Ugyanaz a bemutató: 568 nm és 2,85 · 10⁻¹⁹ J, vagyis 1,78 V, 5,40 · 10⁻³⁴ J·s-t ad.",
+            "why": "Az egyetlen diódából kapott h-t ellenőrzi: 5,40, 18%-kal túl kicsi."
+          },
+          "mean": {
+            "title": "A négy átlaga",
+            "setting": "Mért feszültségek, a diódán.",
+            "reads": "Ugyanaz a bemutató: a négy egyedi érték átlaga 5,48 · 10⁻³⁴ J·s, körülbelül 17%-kal kisebb.",
+            "why": "Az oldal átlagát ellenőrzi: 5,48. Több dióda itt nem segít, ha mindegyiknek hiányzik valami."
+          },
+          "width": {
+            "title": "A szín szélessége",
+            "setting": "Saját dióda 1,41 eV-tal: 870 nm-es fény.",
+            "reads": "NPTEL, előadás a fénydiódákról: a szélesség 1,8 kT; 870 nm-re és 300 K-re ez 28,4 nm.",
+            "why": "Azt ellenőrzi, milyen tiszta a szín a modellben: 28,3 nm. Az oldal 1,8 helyett 1,795-tel számol."
+          },
+          "red": {
+            "title": "A vörös szokásos áramnál",
+            "setting": "Vörös, 3,6 V a tápegységen: 19 mA.",
+            "reads": "Wikipédia, az anyagok táblázata: a vörös LED-eken 1,63 és 2,03 V közötti feszültség van, középen tehát 1,83 V.",
+            "why": "A modellt jóval az első pislákolás fölött ellenőrzi: 1,74 V. A tartomány fele megengedett, 0,20 V vagy 11%."
+          }
+        }
+      },
+      "symbols": {
+        "led_h": "Planck-állandó",
+        "led_e": "elemi töltés",
+        "led_f": "egy dióda fényének frekvenciája",
+        "led_U": "feszültség, amelynél pislákolni kezd",
+        "led_bar": "a négy frekvencia és a négy feszültség átlaga",
+        "led_h1": "h egyetlen diódából",
+        "led_lambda": "a fény hullámhossza",
+        "led_c": "fénysebesség",
+        "led_dlambda": "a szín szélessége félmagasságban",
+        "led_k": "Boltzmann-állandó",
+        "led_T": "a kristály hőmérséklete",
+        "led_Ur": "feszültség egy vörös diódán"
+      }
+    }
+  }
+}

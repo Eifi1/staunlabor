@@ -1,6 +1,6 @@
 /**
  * The stars that are too fast, in the browser: the engine's rotation curve of NGC 3198
- * (`rotation_curve.py`), ported function for function and held to it by `engine-cases.json`
+ * (`rotation_curve.py`), ported function for function and held to it by `simulate/cases`
  * (`simulate.test.ts`). The page asks this file, not a route. What the model is, where the table comes
  * from and what is left out stands in the engine's docstring.
  */

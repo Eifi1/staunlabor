@@ -1,0 +1,198 @@
+{
+  "experiments": {
+    "ram": {
+      "at": {
+        "pipe": "D’un bassin, l’eau descend par un long tuyau d’acier et sort en bas par une soupape. Elle coule de plus en plus vite, jusqu’à entraîner la soupape : celle-ci se ferme d’un coup.",
+        "hammer": "On entend un choc, et le coup pousse de l’eau par une seconde soupape dans une cloche pleine d’air, puis par un tuyau mince jusqu’à un réservoir plus de dix fois plus haut que le bassin au-dessus de la soupape. Puis la première soupape retombe, et tout recommence.",
+        "no_motor": "Ni moteur ni courant : un peu moins d’une fois et demie par seconde, l’eau qui tombe hisse une petite partie d’elle-même, jour et nuit."
+      },
+      "view_scene": "Le bélier vu de côté : la source, le tuyau de batterie, les deux soupapes, la cloche à air, la conduite vers le réservoir et la pression au bélier",
+      "view_chart": "La vitesse de l’eau au bélier pendant un coup",
+      "view_trick": "La part de l’eau qui arrive en haut, selon la hauteur du réservoir",
+      "scene": {
+        "source": "Source",
+        "tank": "Réservoir",
+        "vessel": "Cloche à air",
+        "waste": "Soupape d’arrêt",
+        "head": "Pression {{m}} m",
+        "speed": "{{v}} m/s",
+        "lifted": "{{l}} L hissés",
+        "beats": "Coups : {{n}}"
+      },
+      "chart": {
+        "axis_t": "Secondes depuis l’ouverture de la soupape d’arrêt",
+        "axis_v": "m/s au bélier",
+        "closing": "se ferme à {{v}} m/s"
+      },
+      "trick": {
+        "caption": "Quelle part de l’eau de la source arrive en haut, selon la hauteur du réservoir, en puissances de dix : en tirets, la limite de l’énergie, chute sur hauteur de refoulement ; en trait plein, le bélier, juste en dessous ; la verticale en tirets, la limite du coup, au-delà de laquelle rien n’arrive. Le point : votre réservoir.",
+        "axis_h": "Hauteur de refoulement (m)",
+        "axis_share": "Part hissée (%)",
+        "energy": "Énergie : chute/refoulement",
+        "ceiling": "Limite du coup : {{m}} m",
+        "here": "{{p}} %"
+      },
+      "play": {
+        "title": "Coup après coup",
+        "hint": "Une fois lancé, le bélier continue de battre tout seul. Au ralenti, vous voyez chaque onde de pression freiner l’eau d’une marche pendant qu’elle est hissée. Réglez la chute, la hauteur de refoulement, le tuyau de batterie et la soupape.",
+        "supply": "Chute",
+        "supply_hint": "La hauteur du niveau de la source au-dessus de la soupape d’arrêt. Le repère : 3 m, comme sur le banc d’essai de Delft.",
+        "delivery": "Hauteur de refoulement",
+        "delivery_hint": "La hauteur du réservoir au-dessus de la soupape d’arrêt. Plus il est haut, moins il arrive d’eau, et au-delà de la limite du coup plus rien. Le repère : 35 m.",
+        "length": "Longueur du tuyau de batterie",
+        "length_hint": "Le tuyau d’acier qui descend de la source au bélier. Un long tuyau se met en marche plus lentement et frotte davantage. Le repère : 11,9 m.",
+        "diameter": "Diamètre du tuyau de batterie",
+        "diameter_hint": "Son diamètre intérieur ; la paroi fait 3,5 mm. Un tuyau plus large hisse plus et demande plus d’eau. Le repère : 38 mm.",
+        "closing": "Soupape d’arrêt fermée à",
+        "closing_hint": "La vitesse que l’eau doit atteindre pour fermer d’un coup la soupape d’arrêt ; une soupape plus lourde se ferme plus tard. Le repère : 1,2 m/s.",
+        "caption": "Le bélier vu de côté, sans échelle. L’eau descend de la source par le tuyau de batterie, les traits blancs avancent avec elle. Tant que la soupape d’arrêt est ouverte, l’eau y jaillit ; quand elle claque, la pression ouvre la soupape de refoulement sous la cloche à air, et l’eau monte au réservoir. À droite, la pression au bélier en colonne d’eau, la hauteur de refoulement en tirets.",
+        "chart_caption": "La vitesse de l’eau au bélier pendant un coup : soupape d’arrêt ouverte, elle accélère jusqu’à fermer la soupape à la vitesse en tirets. Puis chaque onde de pression lui retire une marche tant qu’elle entre dans la cloche (zone ombrée), et elle reflue brièvement avant que la soupape d’arrêt ne se rouvre. Le point : maintenant.",
+        "beats_tile": "Coups",
+        "per_minute_unit": "par min",
+        "lifted_tile": "Hissé par coup",
+        "day_tile": "Hissé par jour",
+        "share_tile": "Part hissée",
+        "efficiency_tile": "Rendement",
+        "hammer_tile": "Coup de bélier",
+        "ceiling_tile": "Hauteur maximale",
+        "drawn_tile": "Pris à la source",
+        "status": {
+          "rest": "L’eau du tuyau de batterie est immobile. Lancez le bélier.",
+          "open": "La soupape d’arrêt est ouverte, et l’eau accélère : {{v}} m/s. À {{vc}} m/s, elle claque.",
+          "lift": "Fermée ! Le coup pousse l’eau dans la cloche, contre {{hd}} m. Au bélier, elle coule encore à {{v}} m/s.",
+          "shut": "Les deux soupapes sont fermées, le temps que l’onde aille à la source et revienne.",
+          "weak": "Le coup n’élève la pression que de {{hammer}} m, trop peu pour {{hd}} m : rien n’arrive en haut.",
+          "run": "L’eau ne dépasse pas {{top}} m/s, et la soupape ne se ferme qu’à {{vc}} m/s : elle reste ouverte, et tout s’écoule en bas."
+        }
+      },
+      "model": {
+        "intro": "Le modèle est celui de Verspuy et Tijsseling (Delft, 1993) : le bélier, ce sont deux soupapes au pied d’un tuyau de batterie élastique, qui s’ouvrent et se ferment instantanément. Ils l’ont comparé aux mesures de Tacke sur un banc d’essai, dont cette page reprend les dimensions. Toutes les hauteurs se comptent depuis la soupape d’arrêt.",
+        "rise": "Soupape d’arrêt ouverte, la chute pousse l’eau de tout le tuyau comme une colonne rigide ; le frottement la freine avec le carré de sa vitesse. Tant que l’eau reflue encore, le frottement l’aide à faire demi-tour.",
+        "top": "La vitesse qu’atteindrait l’eau si le frottement consommait toute la chute. Une soupape réglée pour ne se fermer qu’à cette vitesse ne se ferme jamais.",
+        "rise_numbers": "Le coefficient de frottement f = 0,04 est celui avec lequel Verspuy et Tijsseling retrouvent la mesure ; il représente toutes les pertes. L’eau du tuyau de cette page n’irait donc pas plus vite que 2,17 m/s. La soupape d’arrêt se ferme à 1,2 m/s, 0,62 s après s’être ouverte.",
+        "wave": "La vitesse d’une onde de pression dans l’eau dépend de combien l’eau se laisse comprimer et le tuyau dilater.",
+        "wave_numbers": "Dans le tuyau d’acier de cette page, 38 mm de diamètre et 3,5 mm de paroi, c’est 1352 m/s : une onde parcourt les 11,9 m jusqu’à la source et retour en 17,6 ms.",
+        "hammer": "Quand la soupape d’arrêt claque, l’eau s’y arrête, et selon Joukowsky sa pression bondit de la vitesse de l’onde fois celle de l’eau, ici en hauteur de colonne d’eau. Le coup n’atteint un réservoir que jusqu’à cette hauteur au-dessus de la source.",
+        "hammer_numbers": "À 1,2 m/s, cela fait 165 m, plus de 16 bar. Le réservoir n’est qu’à 35 m : la soupape de refoulement s’ouvre aussitôt. Plus haut que 168,5 m, ce bélier n’irait jamais avec cette soupape.",
+        "steps": "Tant que la soupape de refoulement est ouverte, la pression au bélier est celle du réservoir. Chaque fois qu’une onde de pression est renvoyée à un bout du tuyau, elle retire une marche de vitesse à l’eau du tuyau.",
+        "steps_numbers": "Ici, une marche vaut 0,232 m/s : au bélier, l’eau entre dans la cloche à 0,968, 0,504 et 0,040 m/s, 17,6 ms chaque fois. La marche suivante la ferait refluer : après trois ondes, 52,8 ms, la soupape de refoulement se ferme, et l’eau reflue à 0,192 m/s jusqu’à ce que la soupape d’arrêt se rouvre. Mesuré : trois ondes en environ 0,05 s.",
+        "lifted": "Ce qu’un coup fait entrer dans la cloche, c’est la somme des marches. Avec beaucoup de petites marches, on retrouve la règle que Montgolfier donnait dès 1803 : la longueur fois la vitesse, divisée par g fois la hauteur, est le temps pendant lequel la soupape de refoulement reste ouverte.",
+        "lifted_numbers": "Un coup hisse ici 30,2 mL ; avec de très nombreuses petites marches, ce serait 31,0 mL. Il dure 0,677 s, 88,6 coups par minute : 3850 L par jour.",
+        "efficiency": "L’eau hissée gagne de la hauteur au-dessus de la source, l’eau rejetée perd sa chute. Le rendement de Rankine met les deux en rapport (de Jong). À 100 %, il arriverait en haut exactement la part chute sur hauteur de refoulement.",
+        "efficiency_numbers": "Ici, 7,25 % de l’eau de la source arrive en haut, 36,9 L par minute la traversent ; le rendement est de 83 %. Les vrais béliers atteignent typiquement 60 %, au plus environ 80 % (Wikipédia) : le modèle ignore les pertes des soupapes. Jusqu’à 100 m de refoulement, son rendement reste entre 82 et 84 % ; il ne baisse qu’à l’approche de la limite du coup, à 62 % à 150 m. Chez les vrais béliers, il baisse plus tôt avec la hauteur de refoulement (de Jong)."
+      },
+      "computed": {
+        "system": "Un coup est une chaîne de trois morceaux. La montée, soupape d’arrêt ouverte, est une équation du premier ordre résolue sous forme fermée : avec la tangente tant que l’eau reflue, puis avec la tangente hyperbolique. Son inverse donne le temps jusqu’à la fermeture.",
+        "motion": "Depuis le repos, la vitesse croît comme la tangente hyperbolique vers sa vitesse maximale ; depuis le reflux, il lui faut le temps T_a pour atteindre la vitesse de la soupape.",
+        "numbers": "Le refoulement : on compte les marches tant que l’eau au bélier avance encore ; toute la colonne est alors à u = V_c − 2k·ΔV. Si u est positif, les deux soupapes restent fermées 2L/c, et l’onde qui revient retourne la colonne à −u. Chaque coup suivant commence ainsi à −|u|, ici −0,192 m/s ; seul le premier part du repos, et la soupape d’arrêt se ferme pour la première fois après 0,547 s.",
+        "solved": "Aucun pas de temps : le navigateur calcule chaque instant d’un coup avec ces formules, et les mêmes formules en Python sont le calcul auquel il est comparé.",
+        "left_out": "Sont omis la masse, la course et les pertes des soupapes (f les représente toutes), le frottement pendant que les ondes freinent l’eau, les ondes faibles de la montée, la souplesse de la cloche à air, l’air qu’aspire un reniflard et la pointe de pression avant l’ouverture de la soupape de refoulement. Les vraies soupapes mettent quelques millisecondes à se fermer ; c’est pourquoi le tuyau de batterie doit être 4 à 7 fois plus long que la chute (de Jong)."
+      },
+      "sweet": {
+        "trick": "L’astuce, c’est l’élan d’une longue colonne d’eau. Elle se met lentement en marche, mais on ne l’arrête qu’avec une pression énorme : pendant un court instant, elle pousse contre une hauteur bien supérieure à la sienne et refoule de l’eau vers le haut.",
+        "numbers": "Deux limites la bornent. L’énergie : ce qui tombe de 3 m ne peut hisser à 35 m qu’au plus la part 3/35 = 8,57 % ; ici, 7,25 % arrive. Le coup : au-dessus de 168,5 m, la soupape de refoulement ne s’ouvre jamais, l’eau à 1,2 m/s ne pouvant créer autant de pression."
+      },
+      "symbols": {
+        "L": "longueur du tuyau de batterie",
+        "V": "vitesse de l’eau dans le tuyau de batterie",
+        "t": "temps",
+        "g": "accélération de la pesanteur, 9,80665 m/s²",
+        "Hs": "chute : niveau de la source au-dessus de la soupape d’arrêt",
+        "f": "coefficient de frottement du tuyau, 0,04",
+        "D": "diamètre intérieur du tuyau de batterie",
+        "Vinf": "vitesse maximale, soupape d’arrêt ouverte",
+        "c": "vitesse de l’onde de pression",
+        "rho": "masse volumique de l’eau, 1000 kg/m³",
+        "K": "module de compressibilité de l’eau, 2,02 GPa",
+        "e": "épaisseur de la paroi, 3,5 mm",
+        "E": "module d’Young de l’acier, 210 GPa",
+        "dh": "hausse de pression en hauteur de colonne d’eau",
+        "Vc": "vitesse à laquelle la soupape d’arrêt se ferme",
+        "Hmax": "hauteur de refoulement maximale",
+        "dV": "marche de vitesse par onde de pression",
+        "Hd": "hauteur de refoulement : niveau du réservoir au-dessus de la soupape d’arrêt",
+        "Vj": "vitesse au bélier pendant l’onde j",
+        "j": "numéro de l’onde, à partir de 0",
+        "q": "eau hissée par coup",
+        "A": "section du tuyau de batterie",
+        "k": "nombre d’ondes qui hissent",
+        "eta": "rendement de Rankine",
+        "Q": "eau rejetée par coup",
+        "Ta": "temps de l’ouverture à la fermeture de la soupape d’arrêt",
+        "u": "vitesse de la colonne quand la soupape de refoulement se ferme"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ram": {
+          "hammer": {
+            "title": "Le coup de bélier : 165,5 m",
+            "setting": "Le bélier de la page : le banc d’essai de Tacke, le tuyau d’acier de 38 mm à paroi de 3,5 mm, la soupape d’arrêt fermée à 1,2 m/s.",
+            "reads": "Verspuy et Tijsseling : l’onde de pression va à c = 1/√(ρ/K + Dρ/(eE)) ; avec K = 2,02 GPa, cela donne 1352 m/s. La soupape d’arrêt se ferme quand l’eau atteint V_c, et selon Joukowsky la hauteur de pression monte de (c/g)·V_c = 165 m. Wikipédia : ΔP = ρ·a₀·Δv.",
+            "why": "Vérifie le coup de bélier qu’affiche la page contre les deux formules à la main avec les données de la source : 1352,4 m/s · 1,2 m/s / 9,80665 m/s² = 165,5 m."
+          },
+          "waves": {
+            "title": "Un coup hisse 30,17 mL",
+            "setting": "Le bélier de la page.",
+            "reads": "Verspuy et Tijsseling : quand le bélier passe en position 2, de fortes ondes de pression freinent la colonne d’eau, de ΔV₂ chaque fois qu’elles se réfléchissent à un bout du tuyau ; sans frottement, ΔV₂ = (g/c)·(H_s − H_d). Avec leurs équations du coup de bélier, H = H_s à la source et H = H_d au bélier.",
+            "why": "Vérifie ce que la page hisse par coup contre le tuyau découpé en 40 tronçons, calculé à la main pas à pas le long des caractéristiques jusqu’à ce que l’eau au bélier reflue : 30,17 mL. Tolérance : 10⁻⁹.",
+            "step": "Aucune source ne compte l’eau hissée ainsi. Sans frottement, chaque caractéristique transporte sa valeur sans changement ; la somme des débits entrant dans la cloche, pas à pas, donne donc exactement les marches de la page."
+          },
+          "rise": {
+            "title": "Jusqu’à la fermeture de la soupape d’arrêt : 0,6243 s",
+            "setting": "Le bélier de la page, en régime régulier.",
+            "reads": "Verspuy et Tijsseling : la phase d’accélération se décrit bien par la théorie de la colonne rigide ; le coefficient de frottement f représente souvent tous les mécanismes dissipatifs. Leur équation de quantité de mouvement ∂V/∂t + g·∂H/∂x = −(f/2D)·V|V|, avec H = 0 à la soupape ouverte.",
+            "why": "Vérifie le temps de l’ouverture à la fermeture que calcule la page contre l’équation, résolue à la main par la méthode de Runge-Kutta : des pas de 0,1 ms depuis le reflux de 0,192 m/s donnent 0,6243 s. Tolérance : 10⁻⁹.",
+            "step": "Aucune source n’écrit l’équation pour une seule vitesse dans tout le tuyau. Sommée sur le tuyau, avec H = H_s à la source et H = 0 à la soupape ouverte, leur équation devient L·dV/dt = g·H_s − f·L·V|V|/(2D)."
+          },
+          "period": {
+            "title": "Le coup mesuré par Tacke : 0,70 s",
+            "setting": "Le bélier de la page : 3 m de chute, 35 m de refoulement, 11,9 m de tuyau.",
+            "reads": "Verspuy et Tijsseling : le cycle dure environ 0,70 s, l’accélération environ 0,64 s, le freinage environ 0,05 s ; trois ondes parcourent alors le tuyau, chacune en 17,6 ms, donc à 1352 m/s.",
+            "why": "Vérifie le coup de la page contre la mesure : 0,677 s contre environ 0,70 s. La mesure est lue sur un enregistrement, et la montée du modèle est 2 % plus courte que les 0,64 s mesurées : un dixième est toléré, l’écart est de 3,3 %."
+          },
+          "montgolfier": {
+            "title": "Le bélier de Montgolfier : 6 lignes ¾ par coup",
+            "setting": "Le bélier de Montgolfier de 1802 : 5 pieds de chute, 20 pieds de tuyau de 4 pouces, 100 pieds de refoulement, la soupape fermée à 3 pieds ¾ par seconde ; l’acier et l’eau de la page.",
+            "reads": "Montgolfier : après une demi-seconde, l’eau va à 3 pieds ¾ par seconde, et la soupape d’arrêt se ferme. La longueur des colonnes fois la vitesse, divisée par 30 fois la hauteur, donne le temps pendant lequel la soupape d’ascension reste ouverte : 0,025 s. À la moitié de la vitesse en moyenne, un cylindre d’eau de 6 lignes ¾ entre dans le réservoir d’air. Un pied vaut 4500/13 853 m, un pouce un douzième de pied, une ligne un douzième de pouce.",
+            "why": "Vérifie ce que la page hisse par coup pour son bélier, en longueur de son tuyau : 15,32 mm, 6,79 lignes, contre ses 6 ¾, 15,23 mm. Il compte g = 30 pieds/s² et fait pousser la colonne contre les 100 pieds entiers au lieu des 95 au-dessus de la source : 5 % sont tolérés, l’écart est de 0,6 %."
+          },
+          "wikipedia": {
+            "title": "De 2 m à 10 m : 14 % de l’eau",
+            "setting": "Le bélier de la page, 2 m sous la source, le réservoir 10 m au-dessus de lui.",
+            "reads": "Wikipédia : un rendement typique est de 60 %, jusqu’à 80 % est possible. Si la source est 2 m au-dessus du bélier et que l’eau est hissée à 10 m, seuls 20 % de l’eau peuvent arriver à 100 % ; à 70 %, c’est 70 % de cela, 14 %.",
+            "why": "Vérifie la part que la page fait arriver en haut : 15,7 %. La fourchette de Wikipédia elle-même, 60 à 80 %, donne ici 12 à 16 % : un septième est toléré, l’écart est de 12 %."
+          }
+        }
+      },
+      "symbols": {
+        "ram_c": "vitesse de l’onde de pression",
+        "ram_rho": "masse volumique de l’eau",
+        "ram_K": "module de compressibilité de l’eau",
+        "ram_D": "diamètre intérieur du tuyau de batterie",
+        "ram_e": "épaisseur de la paroi",
+        "ram_E": "module d’Young de l’acier",
+        "ram_dh": "hausse de pression en hauteur de colonne d’eau",
+        "ram_Vc": "vitesse à laquelle la soupape d’arrêt se ferme",
+        "ram_H": "hauteur de pression en un point du tuyau et chez ses voisins un pas plus tôt",
+        "ram_V": "vitesse en un point du tuyau et chez ses voisins un pas plus tôt",
+        "ram_Hsd": "chute et hauteur de refoulement au-dessus de la soupape d’arrêt",
+        "ram_L": "longueur du tuyau de batterie",
+        "ram_q": "eau hissée par coup",
+        "ram_A": "section du tuyau de batterie",
+        "ram_dt": "pas de temps, L/(40·c)",
+        "ram_t": "temps",
+        "ram_f": "coefficient de frottement, 0,04",
+        "ram_u": "vitesse de la colonne quand la soupape de refoulement se ferme",
+        "ram_k": "nombre d’ondes qui hissent",
+        "ram_T": "durée d’un coup",
+        "ram_Tar": "durée de l’accélération et du freinage",
+        "ram_topen": "temps pendant lequel la soupape de refoulement reste ouverte",
+        "ram_h": "hauteur de refoulement",
+        "ram_ell": "longueur du cylindre d’eau qui entre dans la cloche à air",
+        "ram_Q": "eau rejetée par coup",
+        "ram_eta": "rendement"
+      }
+    }
+  }
+}

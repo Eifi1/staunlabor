@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "hybrid": {
+      "at": {
+        "picture": "An der Wand hängt ein Bild. Von nahem ist es ein Fisch, mit Schuppen und Flossen. Gehen Sie ein paar Schritte zurück, und es schaut Sie eine Katze an. Am Bild hat sich nichts geändert.",
+        "page": "Hier gehen Sie mit dem Regler zurück oder mit den eigenen Füssen: Bleiben Sie am Anfang stehen, das linke Bild gross, und treten Sie vom Schirm weg. Links steht das Bild so klein, wie es von dort aussieht. Rechts steht, was im Auge davon ankommt, wieder vergrössert."
+      },
+      "view_scene": "Links das Bild, so klein wie aus der gewählten Entfernung, rechts vergrössert, was die Kurve des Auges davon übrig lässt; darunter der Weg vom Bild weg mit der Stelle, an der es kippt",
+      "view_eye": "Wie gut das Auge Streifen sieht, von breiten links bis zu feinen rechts, und was von den Flecken und den Linien aus dieser Entfernung durchkommt",
+      "view_recipe": "Drei Bilder: die breiten Flecken der Katze, die feinen Linien des Fisches und beides zusammen",
+      "scene": {
+        "small": "von dort aus gesehen",
+        "eye": "im Auge, wieder vergrössert"
+      },
+      "recipe": {
+        "far": "breite Flecken",
+        "near": "feine Linien",
+        "both": "zusammen",
+        "caption": "Von der Katze bleibt nur das Breite, vom Fisch nur das Feine. Zusammengezählt geben sie das Bild."
+      },
+      "chart": {
+        "eye": "wie gut das Auge Streifen sieht",
+        "far": "breite Flecken",
+        "near": "feine Linien",
+        "axis": "Wellen je Grad, rechts die feinen",
+        "caption": "Gestrichelt, was im Bild steckt; gefüllt, was das Auge davon hat. Beim Weggehen rückt beides nach rechts, zu feineren Streifen: Die Linien fallen aus der Kurve, die Flecken rücken unter ihren Gipfel."
+      },
+      "play": {
+        "title": "Gehen Sie vom Bild weg",
+        "hint": "Schauen Sie zuerst von nahem hin. Gehen Sie dann zurück, bis aus dem Fisch für Sie die Katze wird, und merken Sie sich die Stelle mit dem Knopf. Er setzt nur eine Marke auf dieser Seite; nichts wird gespeichert oder verschickt.",
+        "pair": "Welches Bild",
+        "pairs": {
+          "fish_cat": "Fisch und Katze",
+          "scowl_laugh": "Zwei Gesichter"
+        },
+        "show": "Was davon",
+        "shows": {
+          "both": "Beides",
+          "far": "Nur Flecken",
+          "near": "Nur Linien"
+        },
+        "distance": "Entfernung",
+        "width": "Breite des Bildes",
+        "width_hint": "Für Ihren eigenen Versuch: Messen Sie bei 0.5 m das linke Bild auf dem Schirm mit einem Lineal und stellen Sie seine Breite hier ein. Die Rechnung gilt dann für Sie, wenn Ihr Auge einen halben Meter vor dem Schirm ist.",
+        "low_cut": "Flecken bis (Wellen je Bild)",
+        "low_cut_hint": "Bei so vielen Wellen quer über das Bild ist vom fernen Bild noch die Hälfte da; feinere verschwinden rasch. Mehr macht die Flecken schärfer.",
+        "high_cut": "Linien ab (Wellen je Bild)",
+        "high_cut_hint": "Bei so vielen Wellen quer über das Bild ist vom nahen Bild die Hälfte da; breitere verschwinden rasch. Mehr lässt nur die feinsten Linien stehen, und das Bild kippt früher.",
+        "mine": "Hier kippt es",
+        "caption": "Der Ring auf dem Weg unten ist Ihr Platz. Bis zum Farbwechsel gewinnen im Modell die Linien, dahinter die Flecken. Ein Dreieck markiert, wo es für Sie kippt. Das rechte Bild ist immer gleich kräftig gezeichnet, auch wenn im Auge davon nur noch wenig Kontrast übrig ist.",
+        "status": {
+          "only_far": "Nur die breiten Flecken: Beim Weggehen bleibt das Bild lange, was es ist.",
+          "only_near": "Nur die feinen Linien: Beim Weggehen werden sie blass; rechts sind sie wieder verstärkt.",
+          "near_fish_cat": "Aus {{distance}} m gewinnt im Modell der Fisch. Von {{swap}} m an ist es die Katze.",
+          "far_fish_cat": "Aus {{distance}} m gewinnt im Modell die Katze. Näher als {{swap}} m ist es der Fisch.",
+          "near_scowl_laugh": "Aus {{distance}} m gewinnt im Modell das finstere Gesicht. Von {{swap}} m an lacht es.",
+          "far_scowl_laugh": "Aus {{distance}} m gewinnt im Modell das lachende Gesicht. Näher als {{swap}} m schaut es finster."
+        },
+        "tiles": {
+          "swap": "Kippt im Modell bei",
+          "mine": "Kippt für Sie bei",
+          "swap_angle": "Das Bild füllt dort",
+          "angle": "Es füllt jetzt",
+          "share": "Anteil der Linien am Kontrast",
+          "low": "Flecken: Wellen je Grad",
+          "high": "Linien: Wellen je Grad"
+        }
+      },
+      "model": {
+        "intro": "Jedes Bild lässt sich aus Wellen zusammensetzen, aus breiten und feinen Streifen von Hell und Dunkel. Breite Wellen geben die Flecken, feine die Linien und Kanten.",
+        "recipe": "Vom fernen Bild lässt ein Weichzeichner nur die breiten Wellen durch, vom nahen bleibt, was ein zweiter solcher Filter mit eigener Grenze wegnähme: die feinen. An der Grenze ist jeweils noch die Hälfte da. Beides wird addiert. So beschreiben es Oliva, Torralba und Schyns, die solche Bilder 2006 «Hybrid Images» nannten.",
+        "pixels_link": "Wie man ein Bild in Wellen zerlegt und wieder zusammensetzt, zeigt",
+        "angle": "Für das Auge zählt nicht, wie gross ein Bild ist, sondern welchen Winkel es füllt. Wer weggeht, bekommt dieselben Wellen auf kleinerem Winkel: Auf jedes Grad kommen mehr, sie werden feiner.",
+        "angle_numbers": "Ein Bild von 8 cm füllt aus 0.5 m einen Winkel von 9.1°. An der Grenze haben die Flecken dann 0.9 Wellen je Grad und die Linien 2.6. Aus 5 m füllt es noch 0.9°, und es sind 8.7 und 26.",
+        "eye": "So gut sieht das Auge Streifen, je nachdem, wie viele auf ein Grad kommen: 1 wäre am besten. Die Formel stammt von Mannos und Sakrison (1974), hier nach einer Dissertation der TU Wien. Ganz breite Streifen sieht das Auge schlecht, ganz feine gar nicht.",
+        "eye_numbers": "Am besten sieht dieses Auge bei knapp 8 Wellen je Grad. Aus 5 m liegen die Flecken fast genau dort: An ihrer Grenze sind es 98 % von 1, bei den Linien nur 28 %.",
+        "other_eyes": "Augen und Messungen gehen auseinander: Campbell und Robson fanden den Gipfel 1968 bei etwa 4 Wellen je Grad, andere nennen 2 bis 5. Läge er bei der Hälfte, kippte das Bild im Modell in der halben Entfernung, bei 1.1 statt 2.1 m.",
+        "hermann_link": "Dass das Auge breite Flächen schlecht meldet, liegt an Zellen, die Nachbarn miteinander vergleichen. Um solche Zellen geht es auch bei"
+      },
+      "symbols": {
+        "H": "das fertige Bild, Welle für Welle",
+        "I": "das ferne und das nahe Bild, Welle für Welle",
+        "G": "was der Weichzeichner von einer Welle übrig lässt, 0 bis 1",
+        "k": "Wellen quer über das Bild",
+        "ki": "die Grenzen: dort ist die Hälfte übrig",
+        "V": "Winkel, den das Bild füllt",
+        "S": "Breite des Bildes",
+        "D": "Entfernung",
+        "f": "Wellen je Grad",
+        "A": "Empfindlichkeit des Auges, höchstens etwa 1",
+        "C": "Kontrast der Flecken und der Linien, wie das Auge ihn hat",
+        "P": "wie viel Kontrast im Quadrat jede Zeichnung bei so vielen Wellen hat",
+        "Vs": "Winkel, bei dem das Bild kippt",
+        "Ds": "Entfernung, bei der es kippt"
+      },
+      "computed": {
+        "waves": "Jede Zeichnung hat 256 mal 256 Punkte. Eine Fourier-Transformation zerlegt sie in Wellen, die Formeln oben gewichten jede Welle, und die Umkehrung setzt das Bild wieder zusammen. Schräge Wellen zählen nach ihrer Länge, auf ganze Zahlen gerundet.",
+        "contrast": "Der Kontrast jeder Hälfte, wie das Auge ihn hat: Jede Welle zählt so viel, wie Filter und Auge von ihr übrig lassen.",
+        "swap": "Das Bild kippt, wo beide Hälften gleich viel Kontrast haben. Das hängt nur am Winkel; die Entfernung folgt aus der Breite. Gesucht wird durch Halbieren.",
+        "own": "Dass die Hälfte mit mehr Kontrast gewinnt, ist die Annahme dieser Seite, keine Messung. Die Erfinder der Bilder schreiben, der Wechsel folge aus der Bildgrösse und den Grenzen der Filter, und nennen für ihre Beispiele «a few meters», ein paar Meter.",
+        "screen": "Das linke Bild wird beim Verkleinern leicht weichgezeichnet, damit seine Punkte nicht flimmern. Darum und weil ein Schirm nur so viele Punkte hat, kann es für Sie früher kippen als im Modell. Zurückgehen vor dem grossen Bild ist der ehrlichere Versuch.",
+        "left_out": "Weggelassen ist, was das Gehirn aus Linien und Flecken macht: Es ordnet sie zu Dingen und hält den Rest für Störung. Auch Alter, Brille, Licht, Farbe und die Schwelle, unter der man nichts mehr sieht, fehlen."
+      },
+      "sweet": {
+        "trick": "Es sind zwei Bilder in einem, und das Auge kann nicht beide gleich gut sehen. Von nahem stechen die feinen Linien hervor; die Flecken dahinter sind für das Auge zu breit und wirken wie Schatten.",
+        "away": "Beim Weggehen schrumpft alles. Die Linien werden so fein, dass das Auge sie nicht mehr auflöst, und die Flecken schrumpfen auf die Grösse, die es am besten sieht. Darum wird aus dem Fisch eine Katze, ohne dass sich am Bild etwas ändert.",
+        "thumb": "Im Modell kippt der Fisch, sobald das Bild noch 2.2° füllt, etwa so viel wie ein Daumen am ausgestreckten Arm. Bei 8 cm Breite ist das aus 2.1 m, bei 16 cm aus 4.2 m, bei einem Plakat von 40 cm erst aus 10.5 m. Die zwei Gesichter kippen bei 8 cm aus 1.9 m."
+      }
+    },
+    "checks": {
+      "cases": {
+        "hybrid": {
+          "cut": {
+            "title": "An der Grenze bleibt die Hälfte",
+            "setting": "Nur die Flecken, Grenze bei 8 Wellen je Bild.",
+            "reads": "Was der Filter von einer Welle übrig lässt, die genau auf der Grenze liegt: die Höhe der gestrichelten Kurve dort.",
+            "why": "Prüft, dass die Grenzen so gemeint sind wie bei den Erfindern der Bilder. Sie nennen Grenze, wo der Filter die Hälfte durchlässt."
+          },
+          "peak": {
+            "title": "Bei 8 Wellen je Grad sieht das Auge am besten: 1",
+            "setting": "Bild von 8 cm aus 4.58 m, also 1° breit; Flecken bis 8 Wellen je Bild.",
+            "reads": "Die Empfindlichkeit des Auges an der Grenze der Flecken.",
+            "why": "Prüft die Kurve des Auges an ihrem Gipfel. Die Quelle nennt ihn ungefähr 1; ihre eigene Formel gibt 0.98, daher die Toleranz von 3 %."
+          },
+          "angle": {
+            "title": "Ein Zentimeter aus einem Meter: 0.57°",
+            "setting": "Bild von 4 cm aus 4 m, das gleiche Verhältnis.",
+            "reads": "Den Winkel, den das Bild füllt.",
+            "why": "Prüft den Winkel, aus dem alles Weitere folgt. Die Quelle rundet auf zwei Stellen, das ist die Toleranz."
+          },
+          "lines": {
+            "title": "Die Linien aus 2 m: 0.936 der besten Sicht",
+            "setting": "Bild von 8 cm aus 2 m, Linien ab 24 Wellen je Bild.",
+            "reads": "Die Empfindlichkeit des Auges an der Grenze der Linien.",
+            "why": "Prüft Winkel, Wellen je Grad und Kurve des Auges hintereinander.",
+            "step": "8 cm aus 2 m füllen 2 · arctan(0.04/2) = 2.29°. 24 Wellen darauf sind 10.5 je Grad, und dafür gibt die Formel 2.6 · (0.0192 + 0.114 · 10.5) · e^(−(0.114 · 10.5)^1.1) = 0.936."
+          },
+          "double": {
+            "title": "Doppelt so breit kippt doppelt so weit weg",
+            "setting": "Bild von 16 cm statt 8 cm.",
+            "reads": "Die Entfernung, bei der es kippt, geteilt durch jene bei 8 cm.",
+            "why": "Prüft, dass nur der Winkel zählt. Die Erfinder der Bilder schreiben, dass man bei grösseren Bildern weiter weggehen muss.",
+            "step": "Das Bild kippt bei einem festen Winkel. Der hängt nur von Breite durch Entfernung ab: Ist die Breite doppelt, muss es auch die Entfernung sein."
+          },
+          "points": {
+            "title": "Punkt für Punkt so viel Kontrast wie Welle für Welle",
+            "setting": "Nur die Linien, Bild von 8 cm aus 2 m.",
+            "reads": "Den Kontrast der Linien, wie das Auge ihn hat, aus der Summe über die Wellen.",
+            "why": "Prüft die Zerlegung in Wellen und das Zusammensetzen gegeneinander.",
+            "step": "Nach dem Satz von Parseval ist die Summe der Quadrate über die Punkte gleich der über die Wellen. Von Hand heisst hier: Das fertige rechte Bild, alle 65 536 Punkte ins Quadrat, gemittelt, Wurzel: 0.103."
+          }
+        }
+      },
+      "symbols": {
+        "hybrid_G": "was der Weichzeichner von einer Welle übrig lässt",
+        "hybrid_k1": "Grenze der Flecken, Wellen je Bild",
+        "hybrid_k2": "Grenze der Linien, Wellen je Bild",
+        "hybrid_A": "Empfindlichkeit des Auges, höchstens etwa 1",
+        "hybrid_f": "Wellen je Grad",
+        "hybrid_V": "Winkel, den das Bild füllt",
+        "hybrid_S": "Breite des Bildes",
+        "hybrid_D": "Entfernung",
+        "hybrid_Ds": "Entfernung, bei der das Bild kippt",
+        "hybrid_C2": "Kontrast der Linien, wie das Auge ihn hat",
+        "hybrid_N": "Zahl der Punkte, 256 · 256",
+        "hybrid_h": "Kontrast eines Punkts im rechten Bild"
+      }
+    }
+  }
+}

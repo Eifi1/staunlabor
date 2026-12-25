@@ -1,0 +1,202 @@
+{
+  "experiments": {
+    "mountain": {
+      "at": {
+        "board": "En una pantalla hay una montaña en corte, con un valle a cada lado. El viento empuja un paquete de aire desde el valle ladera arriba, por encima de la cumbre y de nuevo hacia abajo por el otro lado; un termómetro viaja con él.",
+        "climb": "Al subir, el aire se enfría: desde Zúrich, con su media anual de 9,8 °C, llega al Säntis a −3,8 °C. A partir de 1058 m está saturado, se forma una nube, llueve y el aire se enfría más despacio.",
+        "foehn": "Al otro lado baja seco y se calienta más deprisa de lo que se enfrió: en el valle tiene 15,3 °C, 5,5 K más que antes, y está más seco. Eso es el föhn."
+      },
+      "view_scene": "Una montaña en corte: el paquete de aire en su camino sobre la cumbre, la nube y la lluvia en el lado del viento; al lado, su temperatura según la altura.",
+      "view_trick": "Lo rápido que se enfría el aire saturado al subir, según su temperatura.",
+      "scene": {
+        "wind": "Viento →",
+        "lee": "Sotavento",
+        "base": "Base de la nube {{z}} m"
+      },
+      "chart": {
+        "axis_temp": "Temperatura (°C)",
+        "axis_height": "Altura"
+      },
+      "trick": {
+        "caption": "Lo rápido que se enfría el aire saturado al subir, según su temperatura: a la presión del valle (primer color) y a la de la cumbre (segundo); a trazos el aire seco, punteada la atmósfera estándar; el anillo en la base de la nube de esta página.",
+        "axis_temp": "Temperatura (°C)",
+        "axis_rate": "Enfriamiento (K/km)",
+        "dry": "seco {{rate}}",
+        "standard": "atmósfera estándar {{rate}}"
+      },
+      "play": {
+        "title": "Aire sobre la montaña",
+        "hint": "Al principio el paquete de aire está en el valle. «Empezar» lo envía ladera arriba, sobre la cumbre y hacia abajo por el otro lado. Ajuste el aire del valle y la montaña: el paquete calcula de nuevo su camino.",
+        "temp": "Temperatura en el valle",
+        "temp_hint": "La marca: 9,8 °C, la media anual en Zúrich-Fluntern, 1991–2020.",
+        "humidity": "Humedad en el valle",
+        "humidity_hint": "Cuánto vapor de agua lleva el aire, respecto a lo máximo que puede llevar a su temperatura. La marca: 76 %, la media anual de Zúrich. Al 100 % la nube empieza ya en el valle.",
+        "crest": "Cumbre",
+        "crest_hint": "La marca: el Säntis, 2502 m.",
+        "valley": "Valle",
+        "valley_hint": "El valle a ambos lados de la montaña. La marca: Zúrich-Fluntern, 556 m.",
+        "caption": "A la izquierda, el paquete de aire en su camino, con su termómetro encima; en gris la nube, en azul la lluvia, a trazos la base de la nube. A la derecha, a la misma altura, su temperatura: al subir en el primer color, al bajar en el segundo, punteado el punto de rocío hasta la nube, a trazos los 6,5 °C por kilómetro de la atmósfera estándar.",
+        "clear": "El aire solo se saturaría a {{z}} m, por encima de la cumbre: no se forma nube, y vuelve tan cálido como subió.",
+        "base_tile": "Base de la nube",
+        "crest_tile": "En la cumbre",
+        "standard_tile": "Atmósfera estándar en la cumbre",
+        "climb_tile": "Enfriamiento al subir",
+        "lee_tile": "De vuelta en el valle",
+        "foehn_tile": "Más cálido que antes",
+        "rain_tile": "Llovido",
+        "lee_rh_tile": "Humedad después",
+        "pressure_tile": "Presión en la cumbre",
+        "status": {
+          "ready": "El paquete de aire está en el valle: {{t}} °C, {{rh}} % de humedad. Envíelo sobre la montaña.",
+          "rising": "A {{z}} m: {{t}} °C. El aire sube, se expande y se enfría {{rate}} K por kilómetro.",
+          "cloud": "A {{z}} m: {{t}} °C, en la nube. El agua cae como lluvia, y el aire solo se enfría {{rate}} K por kilómetro.",
+          "sinking": "A {{z}} m: {{t}} °C, {{rh}} % de humedad. El aire baja, se comprime y se calienta {{rate}} K por kilómetro.",
+          "foehn": "De vuelta en el valle: {{t}} °C, {{warmer}} K más que antes y solo {{rh}} % de humedad. Eso es el föhn.",
+          "same": "De vuelta en el valle: {{t}} °C, tan cálido como antes, {{rh}} % de humedad. Sin nube, el aire no ha ganado calor."
+        }
+      },
+      "model": {
+        "intro": "El modelo sigue a un paquete de aire, como hace la meteorología: no intercambia calor con el aire que lo rodea, porque el aire conduce mal el calor y el paquete es grande. Siempre tiene la presión del aire a su altura.",
+        "dry": "Al subir, el paquete llega a aire más tenue, se expande y realiza trabajo sobre el aire que lo rodea. La energía para ello la toma de su propio calor: se enfría, de forma uniforme con la altura. Al bajar se comprime y se calienta igual de deprisa.",
+        "dry_numbers": "Con la gravedad estándar y 1003,5 J/(kg·K) del aire seco son 9,77 K por kilómetro; Wikipedia da 9,8 °C por kilómetro, la Wikipedia alemana 1,0 °C por cada 100 m.",
+        "pressure": "La presión es la de la atmósfera estándar: su temperatura baja 6,5 K por kilómetro, y con la altura el peso del aire de encima disminuye cada vez más despacio.",
+        "pressure_numbers": "Al nivel del mar 1013,25 hPa, un kilómetro más arriba un 11,3 % menos, en los 2501 m de la estación meteorológica del Säntis 746,7 hPa.",
+        "cloud": "El aire lleva vapor de agua, pero solo tanto como su temperatura permite; el aire frío menos que el cálido. Al subir, el paquete conserva su vapor y su temperatura baja hasta que está saturado: ahí empieza la nube.",
+        "vapour": "La presión de vapor de saturación crece casi exponencialmente con la temperatura (la fórmula de August, Roche y Magnus, en el ajuste de Alduchov y Eskridge); la humedad relativa dice qué parte de ella hay en el aire, y la razón de mezcla cuántos kilogramos de vapor corresponden a un kilogramo de aire seco.",
+        "base": "La base de la nube está donde el vapor que el paquete trae del valle es todo lo que puede contener. La regla práctica de Espy: 125 m por cada kelvin entre la temperatura y el punto de rocío en el valle.",
+        "base_numbers": "Con la media anual de Zúrich, 9,8 °C y 76 %, el punto de rocío está en 5,8 °C, 4,0 K más bajo. La página encuentra la base de la nube 502 m por encima del valle, a 1058 m; la regla de Espy da 504 m.",
+        "moist": "En la nube se condensa el vapor que el aire más frío ya no puede contener, y cede su calor de vaporización al aire. Por eso el aire saturado se enfría más despacio, tanto más despacio cuanto más cálido está, porque el aire cálido pierde más agua con cada grado.",
+        "moist_numbers": "El aire saturado a 20 °C al nivel del mar se enfría 4,2 K por kilómetro, a 0 °C y 1000 hPa 6,5 K, a −40 °C y 500 hPa 9,3 K, casi tan deprisa como el seco. Wikipedia da como valor típico unos 5 °C por kilómetro, la Wikipedia alemana unos 0,6 °C por cada 100 m.",
+        "foehn": "Toda el agua que se condensa cae enseguida como lluvia. Al otro lado el aire baja seco y se calienta 9,8 K por kilómetro hasta el valle. Entonces está más cálido que antes en el calor del agua que perdió como lluvia: eso es el föhn.",
+        "foehn_numbers": "Sobre el Säntis caen 2,21 g de agua por cada kilogramo de aire. Abajo el aire tiene 15,3 °C, 5,5 K más que en Zúrich, con un 34 % de humedad; MeteoSuiza da para el föhn clásico casi siempre del 30 al 40 %.",
+        "earth": "Donde la Tierra es más que el modelo: el aire alrededor de la montaña no es la atmósfera estándar. Entre Zúrich-Fluntern (9,8 °C) y el Säntis (−0,7 °C) hay, en la media anual, 5,4 K por kilómetro; en los Alpes en general de 5,4 a 5,8 K (Rolland). El paquete elevado está en el Säntis más frío que el aire de allí: la atmósfera es estable, y el aire elevado vuelve a bajar si el viento no lo empuja sobre la montaña. La mayor parte del föhn de los Alpes se da también sin lluvia: aire de las alturas es arrastrado al valle y se comprime por el camino (Steinacker). La página solo muestra la parte de la lluvia."
+      },
+      "computed": {
+        "system": "La temperatura del paquete según la altura es una ecuación de primer orden. Por debajo de la base de la nube el ritmo es fijo y la solución una recta; en la nube el ritmo depende de la temperatura y de la presión.",
+        "equations": "En la subida (↑, barlovento) el paquete se enfría en seco hasta la base de la nube, saturado por encima hasta la cumbre; en la bajada (↓, sotavento) se calienta en seco.",
+        "solved": "La página encuentra la base de la nube con 60 bisecciones entre el valle y 11 km. Por encima calcula con el método clásico de Runge-Kutta en pasos iguales de como máximo 10 m hasta la cumbre; pasos diez veces más finos cambian la temperatura de la cumbre en menos de una milmillonésima de kelvin. El navegador calcula los mismos pasos.",
+        "left_out": "Se deja fuera: que la presión depende de la temperatura del aire (la página toma siempre la de la atmósfera estándar, mientras que los ritmos suponen un paquete tan cálido como el aire que lo rodea; con el aire de esta página su energía se conserva así con un 1 %); que el paquete se mezcla con el aire que lo rodea; el hielo, que al congelarse cede más calor; el agua que queda en el aire como nube en lugar de caer como lluvia; valles de distinta altura; el viento, el sol, el día y la noche."
+      },
+      "sweet": {
+        "trick": "Un paquete de aire que sube tiene que expandirse y paga el trabajo con su calor. Si al hacerlo se enfría por debajo de su punto de rocío, el agua que se condensa le devuelve calor, y se enfría más despacio. Al volver a bajar se calienta igual de deprisa todo el camino, y la diferencia queda: tanto calor como el agua trajo y dejó como lluvia.",
+        "numbers": "En su camino de Zúrich al Säntis, el paquete se enfría 9,8 K por kilómetro hasta la nube, en la base de la nube solo 5,6 K y en la cumbre 6,4 K: de media 7,0 K por kilómetro, −3,8 °C en la cumbre. Al bajar se calienta 9,8 K por kilómetro todo el camino y llega con 15,3 °C."
+      },
+      "symbols": {
+        "Gd": "gradiente adiabático seco: lo rápido que se enfría el aire claro al subir",
+        "T": "temperatura del paquete de aire",
+        "z": "altura sobre el nivel del mar",
+        "g": "aceleración de la gravedad",
+        "cpd": "capacidad calorífica del aire seco a presión constante",
+        "p": "presión del aire",
+        "p0": "presión al nivel del mar, 101 325 Pa",
+        "L": "gradiente de temperatura de la atmósfera estándar, 0,0065 K/m",
+        "T0": "temperatura al nivel del mar, 288,15 K",
+        "M": "masa molar del aire",
+        "Rstar": "constante universal de los gases",
+        "es": "presión de vapor de saturación: la máxima presión de vapor que admite el aire",
+        "theta": "temperatura en grados Celsius",
+        "abc": "las constantes de la fórmula: 610,94 Pa, 17,625 y 243,04 °C",
+        "e": "presión del vapor en el aire",
+        "phi": "humedad relativa",
+        "r": "razón de mezcla: kilogramos de vapor de agua por kilogramo de aire seco",
+        "eps": "razón de las constantes de los gases del aire seco y del vapor de agua, 0,622",
+        "zB": "base de la nube",
+        "z0": "altura del valle",
+        "rs": "razón de mezcla del aire saturado",
+        "Td": "punto de rocío en el valle",
+        "Gw": "gradiente adiabático saturado: lo rápido que se enfría el aire saturado al subir",
+        "Lv": "calor de vaporización del agua, 2501 kJ/kg",
+        "Rsd": "constante de los gases del aire seco, 287 J/(kg·K)",
+        "Rsw": "constante de los gases del vapor de agua, 461,5 J/(kg·K)",
+        "dT": "cuánto más cálido llega el aire al valle",
+        "dr": "agua caída como lluvia por kilogramo de aire seco",
+        "zK": "altura de la cumbre"
+      }
+    },
+    "checks": {
+      "cases": {
+        "mountain": {
+          "dry": {
+            "title": "Aire claro: 9,77 K por kilómetro",
+            "setting": "20 °C y 30 % al nivel del mar, una montaña de 1000 m: el aire solo se saturaría a 2237 m.",
+            "reads": "Wikipedia: de la adiabática y del equilibrio hidrostático se sigue el gradiente adiabático seco Γd = g/cp = 9,8 °C/km, para aire por debajo del 100 % de humedad; g = 9,8067 m/s², cpd = 1003,5 J/(kg·K). Wikipedia alemana: adiabático seco 1,0 °C por cada 100 m, adiabático húmedo unos 0,6 °C/100 m.",
+            "why": "Comprueba el camino seco: a mano g/cpd da 9,7725 K/km, la página 9,7724 K/km; la diferencia es solo la g de Wikipedia redondeada a cinco cifras."
+          },
+          "moist": {
+            "title": "Saturado a 20 °C: 4,25 K por kilómetro",
+            "setting": "20 °C y 100 % al nivel del mar: la nube empieza en el suelo.",
+            "reads": "Wikipedia: el gradiente adiabático húmedo varía mucho con la temperatura, típicamente unos 5 °C/km; su fórmula es Γw = g(1 + Hv r/(Rsd T))/(cpd + Hv² r/(Rsw T²)) con r = εe/(p − e). La presión de vapor de saturación según August, Roche y Magnus: es = 6,1094 exp(17,625 T/(T + 243,04)) hPa, T en °C.",
+            "why": "Comprueba el ritmo en la nube: a mano la fórmula da a 20 °C y 1013,25 hPa, con r = 14,66 g/kg, 4,2465 K/km, la página 4,2464 K/km; de nuevo solo difiere la g redondeada."
+          },
+          "cloud_base": {
+            "title": "Base de la nube 502 m sobre Zúrich",
+            "setting": "La media anual de Zúrich, 9,8 °C y 76 %, a 556 m, y el Säntis.",
+            "reads": "Wikipedia: el aire seco se enfría unos 9,8 K/km, su punto de rocío baja unos 1,8 K/km; según Espy la base de la nube está en hLCL = 125 (T − Td) m, con una precisión de alrededor del 1 %. El punto de rocío según Magnus: γ = ln(RH/100) + bT/(c + T), Td = cγ/(b − γ), b = 17,625, c = 243,04 °C.",
+            "why": "Comprueba la base de la nube: el punto de rocío es 5,770 °C, 4,030 K por debajo de la temperatura, según Espy 503,8 m más arriba; la página encuentra 501,7 m, un 0,4 % más abajo. Se permite el uno por ciento de la fuente."
+          },
+          "foehn": {
+            "title": "Föhn: 5,455 K más, el calor de la lluvia",
+            "setting": "La media anual de Zúrich sobre el Säntis: el camino de esta página.",
+            "reads": "Wikipedia alemana: el aire que desciende se calienta de forma adiabática seca 1 °C/100 m, más deprisa de lo que se enfrió en la fase adiabática húmeda; le falta el agua que cayó como lluvia, pero conserva la entalpía de condensación. Wikipedia: por eso el föhn a una altura es más cálido que la misma altura en el lado del viento.",
+            "why": "Comprueba todo el camino con la energía: si c_pd·T + g·z + L·r se mantiene, el aire llega al valle 5,483 K más cálido, el calor de 2,20 g de lluvia por kilogramo; la página calcula 5,455 K, un 0,5 % menos. Se permite un 2 %: la fórmula del ritmo toma la pendiente de Clausius y Clapeyron en lugar de la de Magnus, y un paquete tan cálido como el aire que lo rodea.",
+            "step": "Ninguna fuente escribe el cálculo así. En seco c_pd·T + g·z se mantiene, porque Γd = g/c_pd; en la nube cada kilogramo de vapor que se condensa cede L al aire. Así c_pd·T + g·z + L·r es igual en el valle y en la cumbre; en la cumbre el aire está saturado, r = r_s(T, p), y la bisección da su temperatura. Bajada en seco: ΔT = L·Δr/c_pd."
+          },
+          "pressure": {
+            "title": "Säntis: 746,7 en lugar de 750,9 hPa",
+            "setting": "De Zúrich-Fluntern (556 m) a la estación meteorológica del Säntis, 2501 m.",
+            "reads": "Normales climáticas de la OMM 1991–2020: Säntis, 2501 m, presión media a la altura de la estación 750,9 hPa; Zúrich/Fluntern, presión media al nivel del mar 1017,7 hPa. Wikipedia: la fórmula barométrica de la atmósfera estándar, 101 325 Pa y 288,15 K al nivel del mar, −6,5 K/km.",
+            "why": "Comprueba la presión de la página con una medición: la atmósfera estándar da a 2501 m 746,7 hPa, un 0,56 % menos que lo medido. Se permite una centésima: ya al nivel del mar el aire cerca de Zúrich pesa de media un 0,44 % más que la norma."
+          },
+          "alps": {
+            "title": "Zúrich–Säntis: 5,4 en lugar de 6,5 K por kilómetro",
+            "setting": "De Zúrich-Fluntern (556 m) a la estación meteorológica del Säntis (2501 m), con la media anual de Zúrich.",
+            "reads": "Normales climáticas de la OMM 1991–2020, temperatura media diaria a lo largo del año: Zúrich/Fluntern 9,8 °C, Säntis −0,7 °C. Wikipedia: la atmósfera estándar de la OACI toma 6,50 °C/km hasta 11 km. Rolland: en los Alpes, durante al menos 30 años, de 0,54 a 0,58 °C por cada 100 m.",
+            "why": "Comprueba el aire alrededor de la montaña con el real: medidos son 10,5 K en 1945 m, 5,40 K por kilómetro; la atmósfera estándar da 12,64 K, un 20 % más. Se permite una cuarta parte: la norma está entre un 12 y un 20 % por encima de los Alpes de Rolland, Zúrich–Säntis en su extremo inferior."
+          }
+        }
+      },
+      "symbols": {
+        "mountain_Gd": "gradiente adiabático seco",
+        "mountain_T": "temperatura del aire",
+        "mountain_z": "altura",
+        "mountain_cpd": "capacidad calorífica del aire seco a presión constante",
+        "mountain_Gw": "gradiente adiabático saturado",
+        "mountain_Hv": "calor de vaporización del agua",
+        "mountain_r": "razón de mezcla del aire saturado",
+        "mountain_Rsd": "constante de los gases del aire seco",
+        "mountain_Rsw": "constante de los gases del vapor de agua",
+        "mountain_eps": "razón de las dos constantes, 0,622",
+        "mountain_es": "presión de vapor de saturación",
+        "mountain_p": "presión del aire",
+        "mountain_theta": "temperatura en grados Celsius",
+        "mountain_h": "altura de la base de la nube sobre el suelo",
+        "mountain_Tg": "temperatura en el suelo",
+        "mountain_Td": "punto de rocío en el suelo",
+        "mountain_RH": "humedad relativa",
+        "mountain_gamma": "magnitud auxiliar de la fórmula de Magnus",
+        "mountain_bc": "constantes de la fórmula de Magnus, 17,625 y 243,04 °C",
+        "mountain_T0": "temperatura en el valle",
+        "mountain_z0": "altura del valle",
+        "mountain_r0": "razón de mezcla en el valle",
+        "mountain_TK": "temperatura en la cumbre",
+        "mountain_zK": "altura de la cumbre",
+        "mountain_pK": "presión del aire en la cumbre",
+        "mountain_rs": "razón de mezcla del aire saturado en la cumbre",
+        "mountain_dT": "cuánto más cálido llega el aire al valle",
+        "mountain_P": "presión del aire a la altura H",
+        "mountain_Pb": "presión al nivel del mar, 101 325 Pa",
+        "mountain_Tb": "temperatura al nivel del mar, 288,15 K",
+        "mountain_Lb": "gradiente de temperatura, −0,0065 K/m",
+        "mountain_H": "altura sobre el nivel del mar",
+        "mountain_g0": "aceleración de la gravedad, 9,80665 m/s²",
+        "mountain_M0": "masa molar del aire, 28,9644 kg/kmol",
+        "mountain_Rstar": "constante universal de los gases, 8314,32 J/(kmol·K)",
+        "mountain_dTm": "diferencia de temperatura medida entre Zúrich y el Säntis",
+        "mountain_Tz": "media anual en Zúrich-Fluntern",
+        "mountain_Ts": "media anual en el Säntis",
+        "mountain_dTisa": "diferencia de temperatura de la atmósfera estándar",
+        "mountain_dh": "diferencia de altura de las estaciones, 1,945 km"
+      }
+    }
+  }
+}

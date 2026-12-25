@@ -3,7 +3,7 @@ their own calculation; the scatter of their counts against chance's; the part of
 the scatter of a minute's clicks against the textbook forms; the mean gap of a counter with a dead time; and the time for
 one per cent (derived).
 
-There is no route: the page asks the port (``simulate/geiger.ts``), held to this engine by ``engine-cases.json``. The
+There is no route: the page asks the port (``simulate/geiger.ts``), held to this engine by ``simulate/cases``. The
 expected values are the sources' numbers and formulas worked by hand.
 """
 

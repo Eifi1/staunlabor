@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/packing";
 import { ExhibitFrame } from "./exhibit-frame";
 import { PackingComputed, PackingModel, PackingTrick } from "./packing-sections";
 import { OrderView, TrayView, type Outcome } from "./packing-views";
@@ -121,6 +122,7 @@ export function PackingPage() {
   return (
     <ExhibitFrame
       exhibit="packing"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.packing.at.tray")}</p>

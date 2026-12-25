@@ -1,0 +1,138 @@
+{
+  "experiments": {
+    "spring": {
+      "at": {
+        "weight": "Un peso è appeso a una lunga molla elicoidale. Lo si tira un po' verso il basso e lo si lascia: va su e giù.",
+        "trade": "A poco a poco il su e giù si affievolisce e il peso comincia a ruotare avanti e indietro, finché ruota soltanto e non va più su e giù. Poi il su e giù ritorna, ancora e ancora. Con la molla di questa pagina, andata e ritorno dura 27,3 s.",
+        "nuts": "Quattro dadi su bracci ai lati del peso si possono avvitare verso l'interno o l'esterno. Solo in un punto il su e giù si trasforma interamente in rotazione."
+      },
+      "view": "Il peso sulla sua molla visto di fronte, con i quattro bracci e i loro dadi",
+      "play": {
+        "title": "Tirare e ruotare il peso",
+        "hint": "Tiri il peso verso il basso o verso l'alto e lo spinga di lato per ruotarlo; lasciato andare, oscilla. Oppure scelga una partenza. Le barre mostrano quanta energia c'è ora nel su e giù e nella rotazione.",
+        "let_go": "Lasciare:",
+        "starts": {
+          "down": "Tirato in basso",
+          "twisted": "Ruotato",
+          "fast": "Modo più veloce",
+          "slow": "Modo più lento"
+        },
+        "energy": "Energia nel su e giù e nella rotazione",
+        "bobbing": "Su e giù",
+        "twisting": "Rotazione"
+      },
+      "figures": {
+        "bobbing": "Periodo del su e giù da solo",
+        "twisting": "Periodo della rotazione da sola",
+        "tuned": "Accordato a",
+        "beat": "Andata e ritorno",
+        "share": "Quota che passa alla rotazione"
+      },
+      "change": {
+        "title": "Modificare l'exhibit",
+        "hint": "I dadi stabiliscono quanto pigramente ruota il peso: più in fuori ruota più lentamente, più in dentro più in fretta. Solo quando ruota alla stessa velocità con cui va su e giù, il su e giù passa interamente alla rotazione.",
+        "nuts": "Distanza dei dadi dall'asse",
+        "nuts_hint": "A 20,0 mm la molla è accordata.",
+        "damping": "Smorzamento"
+      },
+      "model": {
+        "intro": "La molla agisce due volte: allungata, richiama il peso; torta, lo fa ruotare indietro. Ma una molla elicoidale si torce anche un poco quando la si allunga, e viceversa: questo accoppiamento unisce le due oscillazioni.",
+        "equation": "Le due equazioni del moto come le scrivono Berg e Marshall: ciascuna oscillazione per sé e l'accoppiamento ε, con cui l'allungamento fa ruotare il peso e la torsione lo tira. Qui z conta verso il basso.",
+        "inertia": "Il momento d'inerzia del peso: quello del corpo e quello dei quattro dadi, ciascuno come un punto alla sua distanza dall'asse. È qui che si regola l'exhibit.",
+        "modes": "Due moti in cui su e giù e rotazione mantengono lo stesso ritmo: i modi normali. Le loro pulsazioni sono le radici di questa equazione; ogni altro moto è una somma dei due.",
+        "beat": "Tirato in basso, il peso sta circa per metà in ciascun modo normale. Lentamente si sfasano e tornano in fase; in questo tempo l'energia passa una volta alla rotazione e torna al su e giù."
+      },
+      "symbols": {
+        "z": "di quanto il peso sta sotto la sua posizione di riposo",
+        "theta": "di quanto è ruotato",
+        "m": "la massa del peso, con un terzo di quella della molla",
+        "I": "il suo momento d'inerzia rispetto all'asse verticale",
+        "k": "la costante della molla contro l'allungamento",
+        "delta": "la costante della molla contro la torsione",
+        "epsilon": "l'accoppiamento tra allungamento e torsione",
+        "I0": "il momento d'inerzia del corpo senza dadi",
+        "mn": "la massa di un dado, 10 g",
+        "r": "la distanza dei dadi dall'asse",
+        "omega": "le pulsazioni dei due modi normali, prima la più veloce",
+        "alone": "le pulsazioni del su e giù da solo e della rotazione da sola",
+        "beat": "il tempo in cui l'energia passa una volta alla rotazione e torna",
+        "c": "l'accoppiamento, riferito alla massa e al momento d'inerzia"
+      },
+      "sweet": {
+        "modes": "Accordato, il peso ruota da solo esattamente alla velocità con cui va su e giù da solo. Solo allora passa tutto: dopo mezzo battimento il peso non va più su e giù e ruota soltanto.",
+        "beat": "Con i dadi a {{r}} mm l'energia passa una volta alla rotazione e torna in {{beat}} s, e circa il {{share}} % arriva nella rotazione.",
+        "detuned": "Disaccordato, non passa mai tutto, solo questa quota: tanto meno quanto più i due ritmi sono lontani rispetto all'accoppiamento.",
+        "tuned": "Passa tutto con i dadi a {{tuned}} mm. A 35 mm arriva nella rotazione solo circa la metà, il 48 %, e il su e giù ritorna già dopo 19,9 s."
+      },
+      "chart": {
+        "energy": "Quota dell'energia",
+        "time": "Tempo",
+        "share": "Quota che passa alla rotazione",
+        "nuts": "Distanza dei dadi"
+      },
+      "computed": {
+        "system": "Quattro equazioni del primo ordine: lo spostamento, la torsione e le loro velocità, scritte qui senza lo smorzamento. Il motore di calcolo le risolve con il metodo di Runge-Kutta a passi di un millisecondo; la pagina fa lo stesso con gli stessi passi, qualche decina per fotogramma."
+      }
+    },
+    "checks": {
+      "cases": {
+        "spring": {
+          "fast_mode": {
+            "title": "Il modo più veloce",
+            "setting": "La molla della pagina, dadi a 20 mm, senza smorzamento; «Modo più veloce»: ruotato di 1 rad e tirato quanto chiede l'eq. (28).",
+            "reads": "In un modo normale il peso va su e giù e ruota con lo stesso ritmo, e nulla passa dall'uno all'altro. La sua pulsazione ω₁ è la radice maggiore dell'eq. (7), il suo periodo 2π/ω₁.",
+            "why": "Verifica il ciclo temporale della pagina, l'accoppiamento ε/2 in entrambe le equazioni e la partenza secondo l'eq. (28): 2,574328 s. Se l'accoppiamento fosse sbagliato, il modo si disferebbe e il periodo non tornerebbe.",
+            "step": "La prima fonte dà le equazioni del moto, la seconda ω₁ e ω₂, la terza il rapporto z₀/θ₀ di un modo normale. A una pulsazione ω corrisponde il periodo 2π/ω."
+          },
+          "slow_mode": {
+            "title": "Il modo più lento",
+            "setting": "La stessa molla, «Modo più lento»: ruotato di 1 rad e spinto in alto quanto chiede l'eq. (29).",
+            "reads": "Il secondo modo normale: su e giù e rotazione con lo stesso ritmo, accoppiati al contrario. La sua pulsazione ω₂ è la radice minore dell'eq. (7), il suo periodo 2π/ω₂.",
+            "why": "Verifica lo stesso sul modo più lento: 2,842581 s. Insieme al più veloce fissa entrambe le radici, e quindi anche il battimento.",
+            "step": "Come per il modo più veloce, con ω₂ e l'eq. (29)."
+          },
+          "beat": {
+            "title": "Andata e ritorno",
+            "setting": "La stessa molla, «Tirato in basso»; la casella «Andata e ritorno».",
+            "reads": "L'energia va e viene con il battimento dei due modi normali, ω_B = ω₁ − ω₂: una volta alla rotazione e ritorno in 2π/ω_B.",
+            "why": "Verifica la formula della pagina per le due pulsazioni contro l'eq. (7) così come è stampata, con ε²/mI sotto la radice: 27,27920 s.",
+            "step": "La prima fonte dà ω₁ e ω₂, la seconda ω_B = ω₁ − ω₂ come pulsazione di battimento; a essa corrisponde il tempo 2π/ω_B."
+          },
+          "measured": {
+            "title": "Veloce come misurato",
+            "setting": "La stessa molla: il pendolo di Berg e Marshall, m, k, δ e I come misurati, ε dalla loro misura; «Tirato in basso».",
+            "reads": "Berg e Marshall misurarono sul loro pendolo ω_B = 0,232 rad/s: l'energia passa alla rotazione e torna in 2π/ω_B = 27,08 s.",
+            "why": "Verifica il modello su un pendolo reale: 27,28 s calcolati, lo 0,7 % dalla misura. Il loro ε fu ricavato con ω = 2,31 rad/s misurato, mentre k/m dà 2,33 rad/s; entrambi stanno nei loro ±0,02 rad/s. È ammesso il 2 %."
+          },
+          "energy": {
+            "title": "L'energia si conserva",
+            "setting": "La stessa molla, «Tirato in basso», 2 cm; dopo 60 s, 60 000 passi.",
+            "reads": "Senza smorzamento l'energia resta la stessa, moto e tensione insieme. All'inizio è solo l'allungamento, ½k·z₀² = 0,56 mJ.",
+            "why": "Verifica il ciclo temporale e che l'accoppiamento in entrambe le equazioni corrisponda alla sua energia ½εzθ: 0,560000 mJ all'inizio e dopo 60 s, uguali fino a 10⁻¹⁰.",
+            "step": "La fonte dà la lagrangiana L = T − V con V = ½kz² + ½δθ² + ½εzθ; l'energia è T + V."
+          }
+        }
+      },
+      "symbols": {
+        "spring_T1": "periodo del modo più veloce",
+        "spring_T2": "periodo del modo più lento",
+        "spring_omega12": "pulsazioni dei due modi normali",
+        "spring_omega2": "pulsazione del modo più lento",
+        "spring_omega_z": "pulsazione del su e giù da solo, al quadrato",
+        "spring_omega_theta": "pulsazione della rotazione da sola, al quadrato",
+        "spring_epsilon": "accoppiamento tra allungamento e torsione",
+        "spring_z0": "spostamento alla partenza, verso il basso",
+        "spring_theta0": "torsione alla partenza",
+        "spring_T_beat": "tempo per passare una volta alla rotazione e tornare",
+        "spring_omega_B": "pulsazione di battimento",
+        "spring_omega_B_measured": "pulsazione di battimento misurata",
+        "spring_E": "energia del peso e della molla",
+        "spring_z": "spostamento verso il basso",
+        "spring_theta": "torsione",
+        "spring_k": "costante della molla contro l'allungamento",
+        "spring_delta": "costante della molla contro la torsione",
+        "spring_pull": "di quanto il peso è tirato in basso alla partenza"
+      }
+    }
+  }
+}

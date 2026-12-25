@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "reactor": {
+      "at": {
+        "core": "Cuando un neutrón alcanza un núcleo de uranio-235, este puede partirse. Se liberan calor y dos o tres neutrones nuevos. Si de media exactamente uno de ellos parte el núcleo siguiente, la cadena se mantiene sola y la lámpara arde tranquila.",
+        "play": "Las barras de control se tragan neutrones. Sáquelas un poco, de modo que a 1000 neutrones les sigan 1001, y observe la lámpara. Repítalo después sin los rezagados. Así llamamos aquí a los pocos neutrones que llegan tarde, de media 13 segundos después de la fisión.",
+        "oklo": "La naturaleza se nos adelantó: en Oklo, en Gabón, hubo reacciones en cadena en el mineral de uranio hace unos 1700 millones de años. Necesitaban agua subterránea, que frena los neutrones. Cuando hervía y se perdía, la reacción cesaba: media hora en marcha, dos horas y media de pausa, una y otra vez."
+      },
+      "scene": {
+        "power": "potencia",
+        "free": "neutrones libres",
+        "waiting": "núcleos en espera"
+      },
+      "chart": {
+        "axis_power": "Potencia, en múltiplos del inicio",
+        "ago": "hace {{s}} s",
+        "now": "ahora",
+        "caption": "Los dos últimos minutos en el reloj del modelo; en vertical, pasos de diez en diez veces. Línea continua: la potencia. Discontinua: los núcleos que aún soltarán un rezagado."
+      },
+      "times": {
+        "axis_time": "Segundos hasta que la potencia se duplica",
+        "axis_next": "Neutrones que siguen a 1000",
+        "late": "con rezagados: {{s}} s",
+        "bare": "sin ellos: {{s}} s",
+        "snap": "desde {{next}}"
+      },
+      "play": {
+        "title": "Barras, neutrones, potencia",
+        "hint": "El control mueve las barras y dice cuántos neutrones siguen a 1000. Compare la misma posición con y sin rezagados.",
+        "rods_in": "Hasta el fondo",
+        "rods_out": "Un poco fuera",
+        "mode": "La cadena funciona",
+        "modes": {
+          "late": "Con rezagados",
+          "none": "Sin rezagados",
+          "warm": "Con ellos, y el calor frena"
+        },
+        "rods": "A 1000 neutrones les siguen",
+        "rods_hint": "Cuanto más fuera están las barras, más son. Marcas: 1000, el equilibrio, y algo más de 1006,5. A partir de ahí bastan los neutrones inmediatos.",
+        "caption": "Corte del núcleo del reactor: barras de combustible en agua y, entre ellas, las barras de control, que cuelgan desde arriba. Un punto representa muchísimos neutrones o núcleos. Barras y trayectorias son solo una imagen, no a escala.",
+        "power_tile": "Potencia, veces el inicio",
+        "waiting_tile": "Núcleos en espera, veces el inicio",
+        "no_waiting": "ninguno",
+        "now_tile": "Siguen a 1000 de inmediato",
+        "late_tile": "Siguen a 1000 con retraso",
+        "doubles_late": "Con rezagados se duplica cada",
+        "doubles_none": "Sin ellos se duplica cada",
+        "halves_late": "Con rezagados se reduce a la mitad cada",
+        "halves_none": "Sin ellos se reduce a la mitad cada",
+        "never": "nunca",
+        "status": {
+          "late_even": "A 1000 neutrones les siguen 1000: la cadena se mantiene y, a la larga, la potencia no cambia.",
+          "late_up": "A 1000 neutrones les siguen {{next}}, pero de inmediato solo {{now}}. La cadena tiene que esperar a los rezagados: a la larga la potencia se duplica cada {{t}} s.",
+          "snapped": "A 1000 neutrones les siguen {{next}}, y {{now}} de ellos de inmediato. La cadena ya no espera: la potencia se duplica cada {{t}} s.",
+          "late_down": "A 1000 neutrones les siguen solo {{next}}. A cada movimiento de las barras la potencia responde con un salto rápido, luego los núcleos en espera marcan el ritmo: a la larga se reduce a la mitad cada {{t}} s.",
+          "none_even": "A 1000 neutrones les siguen 1000, todos de inmediato. La potencia no cambia mientras nadie toque las barras.",
+          "none_up": "A 1000 neutrones les siguen {{next}}, todos de inmediato. La potencia se duplica cada {{t}} s.",
+          "none_down": "A 1000 neutrones les siguen solo {{next}}, todos de inmediato. La potencia se reduce a la mitad cada {{t}} s.",
+          "warm": "El calor también frena: la potencia tiende a {{power}} veces el inicio y allí se queda.",
+          "cold": "Tan adentro, las barras se tragan demasiado: ni siquiera más fría se mantiene la cadena, y se apaga.",
+          "away": "Desbocada: {{t}} s después del último cambio, mil veces el inicio. Aquí se detiene el modelo.",
+          "out": "Apagada: {{t}} s después del último cambio, menos de una milésima del inicio. Aquí se detiene el modelo."
+        }
+      },
+      "model": {
+        "intro": "Contemos por generaciones: los neutrones parten núcleos, y los neutrones que salen son la generación siguiente. En el uranio-235, cada fisión libera 2,43 de media. La mayoría se pierde: escapan o algo se los traga, las barras por ejemplo. Cuántos siguen a uno, de media, se llama factor de multiplicación k.",
+        "chain": "Tras g generaciones, el número de neutrones se ha multiplicado g veces por k. En un reactor que primero frena sus neutrones, una generación dura alrededor de una diezmilésima de segundo. Si todos llegaran de inmediato, con k = 1,001 habría 148 veces más ya al cabo de medio segundo.",
+        "late": "No todos llegan de inmediato. El 0,65 % procede de fragmentos de la fisión que antes tienen que desintegrarse. En el lenguaje técnico se llaman neutrones retardados; aquí, rezagados. De media llegan 13 segundos tarde.",
+        "split": "Esta es la correa: los neutrones inmediatos solos, a la izquierda, deben ser menos de uno por cada uno. Entonces la cadena se extingue sin los rezagados y tiene que esperarlos. A partir de algo más de k = 1,0065 ya no espera. En funcionamiento normal nunca se deja que un reactor se acerque a este límite, escribe el manual del Departamento de Energía de Estados Unidos.",
+        "kinetics": "Arriba, la potencia: vive de los neutrones inmediatos y de lo que aportan los núcleos en espera. Abajo, los núcleos en espera, en seis grupos: el más rápido con un periodo de semidesintegración de 0,23 segundos, el más lento de casi 56. Todo se cuenta en múltiplos del inicio.",
+        "waiting": "En equilibrio, por cada neutrón libre esperan unos 850 de estos núcleos, si una generación dura una diezmilésima de segundo. Por eso, con las barras hasta el fondo, la potencia cae primero casi al instante a algo menos de un cuarto y después solo despacio.",
+        "brake": "La segunda correa, en la opción «el calor frena»: si un reactor está construido de modo que con más calor siguen menos neutrones, se frena a sí mismo. La potencia se detiene donde el calor quita lo que las barras han dado. Con nuestros valores supuestos a = 0,005 y τ = 5 s, con k = 1,001 eso ocurre a 1,2 veces el inicio.",
+        "real": "No todos los reactores se frenan así. Si uno tiene más agua o grafito del que necesita para frenar sus neutrones, el calor también puede impulsarlo."
+      },
+      "computed": {
+        "system": "Ocho magnitudes dependen unas de otras: potencia, calor y seis grupos de núcleos en espera. Su navegador las calcula en pasos de dos milésimas de segundo con el método de Runge y Kutta. Todo el núcleo del reactor es aquí un solo punto.",
+        "inhour": "A la larga la potencia crece o baja como e elevado a s·t. Para cada posición de las barras esta ecuación tiene siete soluciones, y se impone la mayor; el ordenador la busca por bisección. Nunca baja de −0,0124 por segundo: con rezagados, a la larga la potencia no se reduce a la mitad más deprisa que cada 56 segundos.",
+        "jump": "Antes la potencia da un salto, porque los neutrones inmediatos responden en centésimas de segundo y los núcleos en espera todavía no. Con k = 1,001 salta a 1,18 veces.",
+        "ends": "A mil veces el inicio el modelo se detiene, porque un núcleo real habría cambiado mucho antes. A una milésima también se detiene: tan abajo cuentan fuentes de neutrones que no conoce.",
+        "left_out": "No se calcula: en qué parte del núcleo ocurre algo; el azar, que manda cuando hay pocos neutrones; el plutonio, que tiene menos rezagados; ni el xenón, que se traga neutrones.",
+        "afterheat": "Falta también el calor residual. Cuando la cadena se ha apagado, los fragmentos siguen desintegrándose: justo después de la parada eso da todavía, según el mismo manual, entre un 5 y un 6 % de la potencia, y alrededor de un 1 % una hora más tarde. Por eso hay que seguir refrigerando un reactor."
+      },
+      "sweet": {
+        "trick": "Las barras se colocan de modo que los neutrones inmediatos no basten por sí solos. Si a 1000 les siguen 1001, de inmediato son solo 994,5. La cadena se extinguiría si no se sumaran los 6,5 rezagados. Tiene que esperarlos cada vez.",
+        "leash": "Así, a la larga la potencia se duplica cada 38 segundos en vez de cada 0,07. Es lo bastante lento para corregir las barras. Con 1005, sin embargo, quedan solo 0,9 segundos, y algo por encima de 1006,5 la correa se rompe del todo: desde ahí bastan los inmediatos.",
+        "caption": "Ambas líneas según el modelo; en vertical, pasos de diez en diez veces. Los puntos valen para 1001. Discontinua: desde aquí la cadena ya no necesita a los rezagados, y las líneas se acercan."
+      },
+      "symbols": {
+        "Ng": "neutrones tras g generaciones",
+        "N0": "neutrones al inicio",
+        "k": "neutrones que siguen a uno, de media",
+        "g": "número de generaciones",
+        "beta": "parte de rezagados entre todos los neutrones, 0,0065",
+        "betai": "parte del grupo i",
+        "lambdai": "constante de desintegración del grupo i",
+        "n": "potencia, en múltiplos del inicio",
+        "ci": "núcleos en espera del grupo i, en múltiplos del inicio",
+        "t": "tiempo",
+        "rho": "reactividad: lo lejos que está la cadena del equilibrio",
+        "Lambda": "duración de una generación, 0,0001 s",
+        "rho0": "reactividad que fijan las barras",
+        "w": "calor del núcleo, en múltiplos del inicio",
+        "a": "cuánta reactividad cuesta el calor del inicio, 0,005",
+        "tau": "cuánto tarda el núcleo en calentarse, 5 s",
+        "s": "lo deprisa que crece la potencia a la larga",
+        "T2": "tiempo para duplicarse o reducirse a la mitad",
+        "nplus": "potencia después del salto",
+        "nbefore": "potencia antes"
+      },
+      "view_scene": "El núcleo del reactor en corte: barras de combustible, barras de control, neutrones libres y núcleos en espera; al lado, una lámpara que brilla más con la potencia",
+      "view_chart": "Potencia y núcleos en espera en los dos últimos minutos",
+      "view_times": "Tiempo en que la potencia se duplica, con y sin rezagados, según los neutrones que siguen a 1000"
+    },
+    "checks": {
+      "cases": {
+        "reactor": {
+          "generations": {
+            "title": "5000 generaciones: 148 veces más",
+            "setting": "Sin rezagados, 1001 a 1000, tras medio segundo.",
+            "reads": "Manual del Departamento de Energía de Estados Unidos: el número de neutrones tras n generaciones es N₀·kⁿ. Wikipedia: en un reactor térmico, un neutrón inmediato vive unos 10⁻⁴ s.",
+            "why": "Comprueba la marcha sin rezagados. Se admite un medio por ciento: a mano se va de generación en generación, la página calcula de forma continua.",
+            "step": "En 0,5 s caben 5000 generaciones de 0,0001 s, es decir 1,001⁵⁰⁰⁰."
+          },
+          "period": {
+            "title": "14 segundos en vez de 0,45",
+            "setting": "No en la exposición: reactividad 0,0022, una generación de 0,001 s.",
+            "reads": "Wikipedia, según Glasstone y Sesonske: sin neutrones retardados el periodo sería de 0,45 s, con ellos es de 14 s.",
+            "why": "Comprueba lo deprisa que crece la potencia con rezagados a la larga. Se admite un 10 %: la fuente no dice qué grupos tomó."
+          },
+          "jump": {
+            "title": "El salto a 1,44 veces",
+            "setting": "Con rezagados, 1002,004 a 1000, es decir, una reactividad de 0,002.",
+            "reads": "Wikipedia: la potencia salta de P₀ a P₀·β/(β − ρ); con 200 pcm, a unas 1,44 veces.",
+            "why": "Comprueba el primer instante, antes de que respondan los núcleos en espera. Se admite una milésima: la página suma β a partir de seis grupos.",
+            "step": "Un pcm es una cienmilésima; 200 pcm son 0,002. A mano con β = 0,0065."
+          },
+          "delay": {
+            "title": "De media, 13 segundos tarde",
+            "setting": "Sin ajuste: los seis grupos del uranio-235.",
+            "reads": "Manual del Departamento de Energía de Estados Unidos: periodos y partes de los seis grupos, una segunda tabla junto a la que usa la página.",
+            "why": "Comprueba el retraso de los rezagados con otra fuente. Se admite un 1 %, pues las tablas están redondeadas de otro modo.",
+            "step": "Cada grupo llega tarde, de media, su periodo de semidesintegración dividido por ln 2, ponderado con su parte."
+          },
+          "shutdown": {
+            "title": "No más deprisa que 80 segundos",
+            "setting": "Con rezagados, barras hasta el fondo: 980 a 1000.",
+            "reads": "Wikipedia: muy por debajo del equilibrio, el grupo más lento marca el ritmo; el periodo tiende a −1/λ₁, unos −80 s en el uranio-235. En reactores con grafito o agua también se observa.",
+            "why": "Comprueba lo despacio que se apaga la cadena: el tiempo en que la potencia baja a 1/e a la larga. Se admite un 3 %, pues las barras del modelo no llegan indefinidamente hondo."
+          },
+          "brake": {
+            "title": "El calor mantiene la potencia en 1,2 veces",
+            "setting": "Con rezagados, el calor frena, 1001 a 1000, tras 40 s.",
+            "reads": "Manual del Departamento de Energía de Estados Unidos: más potencia calienta el núcleo, lo que baja la reactividad y frena la subida o la invierte. La fórmula se deduce de ahí.",
+            "why": "Comprueba dónde se detiene la cadena frenada. Se admite un 2 %: tras 40 s los grupos lentos siguen en camino.",
+            "step": "En reposo el calor es igual a la potencia y la reactividad es cero: 0,000999 = 0,005·(P/P₀ − 1)."
+          }
+        }
+      },
+      "symbols": {
+        "reactor_N": "neutrones tras g generaciones",
+        "reactor_N0": "neutrones al inicio",
+        "reactor_k": "neutrones que siguen a uno",
+        "reactor_g": "número de generaciones",
+        "reactor_rho": "reactividad",
+        "reactor_l": "vida de un neutrón",
+        "reactor_T": "periodo: tiempo en que la potencia se multiplica por e",
+        "reactor_betai": "parte del grupo i entre todos los neutrones",
+        "reactor_lambdai": "constante de desintegración del grupo i",
+        "reactor_P": "potencia después",
+        "reactor_P0": "potencia al inicio",
+        "reactor_beta": "parte de rezagados",
+        "reactor_delay": "retraso medio",
+        "reactor_half": "periodo de semidesintegración del grupo i",
+        "reactor_lambda1": "constante de desintegración del grupo más lento",
+        "reactor_Tdown": "tiempo en que la potencia baja a 1/e",
+        "reactor_a": "lo que el calor del inicio cuesta en reactividad"
+      }
+    }
+  }
+}

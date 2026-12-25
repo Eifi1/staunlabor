@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "yoyo": {
+      "at": {
+        "reel": "Une bobine est posée au sol. Son fil sort par le dessous du noyau, et vous en tenez le bout.",
+        "guess": "Tirez doucement. La bobine roule-t-elle vers vous ou s’éloigne-t-elle ? Devinez d’abord. Changez ensuite l’angle du fil."
+      },
+      "view": {
+        "angle": "Angle",
+        "away": "loin de vous",
+        "toward": "vers vous"
+      },
+      "view_reel": "Une bobine au sol, une main tire sur son fil",
+      "view_chart": "Accélération de la bobine selon l’angle du fil",
+      "view_line": "Trois bobines, la ligne du fil prolongée : elle touche le sol derrière, sous et devant la bobine",
+      "chart": {
+        "up": "Accélération en m/s²",
+        "along": "Angle du fil par rapport au sol",
+        "toward": "vient vers vous",
+        "away": "s’éloigne",
+        "caption": "Ligne : l’élan que prend la bobine à chaque angle, avec votre noyau, votre traction et votre sol. En tirets : l’angle limite. Point : votre angle, dès que vous tirez."
+      },
+      "line": {
+        "toward": "vient",
+        "still": "reste",
+        "away": "s’en va",
+        "caption": "Le même noyau, tiré doucement trois fois. En tirets : la ligne du fil jusqu’au sol. Triangle : ici, la bobine touche le sol."
+      },
+      "play": {
+        "title": "Tirer sur le fil",
+        "hint": "Devinez où roulera la bobine, puis laissez la main tirer. Ses bords ont 10 cm de rayon et elle pèse 1 kg.",
+        "pulls": {
+          "flat": "À plat, 20°",
+          "turning": "Angle limite",
+          "steep": "En pente, 80°"
+        },
+        "angle": "Angle du fil",
+        "angle_hint": "0° : le long du sol ; 90° : tout droit vers le haut.",
+        "hub": "Rayon du noyau",
+        "hub_hint": "Le fil est enroulé sur le noyau. Les bords restent à 10 cm.",
+        "pull": "Traction sur le fil",
+        "pull_hint": "1 N, c’est à peu près le poids d’une tablette de chocolat de 100 g. La bobine pèse 9,8 N.",
+        "grip": "Adhérence au sol",
+        "grip_hint": "Le coefficient de frottement : petit sur un sol lisse, grand sur un sol rugueux.",
+        "caption": "La flèche sur le fil est la traction, les points avancent avec le fil. En tirets : la ligne du fil ; l’anneau montre où elle touche le sol. Triangle : ici, la bobine touche le sol. La main suit et garde l’angle. Après 40 cm ou 8 s, l’image s’arrête.",
+        "turning_tile": "Angle limite",
+        "accel_tile": "Accélération",
+        "way_toward": "vers vous",
+        "way_away": "loin de vous",
+        "end_tile": "Vitesse après 40 cm",
+        "per_pull_tile": "Trajet de la bobine pour 10 cm tirés par la main",
+        "slip_tile": "Les bords glissent dès",
+        "none_still": "Elle reste sur place",
+        "none_slips": "Seulement sans glisser",
+        "status": {
+          "guess": "Le fil est tendu. À votre avis : va-t-elle venir ou partir ?",
+          "toward": "À {{angle}}°, la bobine vient vers vous. Il lui faut {{s}} s pour 40 cm.",
+          "away": "À {{angle}}°, la bobine s’éloigne de vous. Il lui faut {{s}} s pour 40 cm.",
+          "still": "À {{angle}}°, la bobine reste où elle est.",
+          "slips": "Ses bords glissent : la traction dépasse {{pull}} N."
+        }
+      },
+      "sweet": {
+        "foot": "Ne regardez pas l’axe, mais le pied : l’endroit où la bobine touche le sol. Quand elle roule, cet endroit est immobile un instant, et toute la bobine bascule autour de lui.",
+        "line": "Prolongez le fil en pensée jusqu’au sol. Tant que les bords ne glissent pas, la règle est la suivante : s’il le touche derrière le pied, la traction fait basculer la bobine vers vous. S’il le touche devant le pied, elle la fait basculer de l’autre côté. Si la ligne passe juste par le pied, la traction n’a pas de levier et la bobine ne roule pas.",
+        "faster": "Tirée à plat, la bobine va même plus vite que la main. Si le noyau est moitié moins grand que le bord, elle roule de 20 cm pendant que la main n’avance que de 10 cm. Les 10 autres centimètres de fil, elle les enroule."
+      },
+      "model": {
+        "intro": "Quatre forces agissent sur la bobine : son poids, le sol par en dessous, le frottement au sol et le fil. Les trois premières s’appliquent au pied ou passent par lui. Seul le fil peut faire tourner la bobine autour de son pied.",
+        "lever": "Le levier du fil par rapport au pied est R cos α − r. Tant que rien ne glisse, la bobine roule vers la main s’il est positif et s’éloigne s’il est négatif. Son inertie ne fixe que la rapidité. Pour cette bobine, un disque plein, c = ½.",
+        "turning": "À l’angle limite, le levier est nul. Il ne dépend que de la taille du noyau par rapport au bord. La masse, la traction et le sol n’y jouent aucun rôle tant que la bobine roule sans glisser.",
+        "numbers": "Avec un noyau de 5 cm et des bords de 10 cm, il vaut 60°. Un noyau mince de 2 cm le porte à 78,5°, un gros de 9 cm l’abaisse à 25,8°.",
+        "friction": "La bobine ne roule que tant que le sol retient ses bords. Plus la traction est forte, plus il faut de frottement. En même temps, une traction oblique allège un peu la bobine, et le sol peut moins la retenir.",
+        "slip": "Quand les bords glissent, l’avance et la rotation se séparent. Le modèle prend pour le glissement le même coefficient de frottement que pour l’adhérence. Les vrais sols retiennent en général un peu moins pendant le glissement.",
+        "slip_numbers": "C’est pourquoi, dans ce modèle, une bobine vient même avec un fil très en pente si l’on tire assez fort. À 70° et avec une adhérence de 0,4, elle glisse dès 4,8 N. Avec 4 N, elle s’éloigne en roulant ; avec 6 N, elle vient en glissant, ses bords tournant à l’envers.",
+        "real": "En 2010, le physicien Rhett Allain a filmé un yo-yo sur deux surfaces, l’une bien plus lisse que l’autre. Les deux fois, il a glissé sans rouler à environ 53°. Sur la surface lisse, il a seulement dû tirer moins fort.",
+        "maxwell": "La même forme, mais suspendue en l’air à ses rubans :",
+        "cone": "Encore un objet qui ne roule pas comme on le croit :"
+      },
+      "computed": {
+        "closed": "La traction et l’angle restent les mêmes, donc l’accélération aussi. Des formules toutes faites suffisent, sans pas de temps.",
+        "path": "Le trajet et la rotation croissent avec le carré du temps. Quand la bobine roule, les deux sont liés ; quand elle glisse, non.",
+        "hand": "C’est la longueur que la main tire pendant que la bobine, en roulant, parcourt x. Elle est toujours plus petite que le trajet de la bobine, car celle-ci enroule ou déroule une partie du fil. Quand elle s’éloigne, x et la parenthèse sont tous deux négatifs.",
+        "left_out": "Sont laissés de côté : la résistance au roulement, qui retient une vraie bobine près de l’angle limite, le poids et l’épaisseur du fil, un à-coup de la main et les écarts sur le côté. Le bord, la masse et la forme de la bobine sont supposés."
+      },
+      "symbols": {
+        "a": "accélération de la bobine, positive vers la main",
+        "T": "traction sur le fil",
+        "alpha": "angle du fil par rapport au sol",
+        "alpha0": "angle limite",
+        "r": "rayon du noyau",
+        "R": "rayon des bords",
+        "m": "masse de la bobine",
+        "c": "part de l’inertie : c · m · R² est le moment d’inertie, c = ½ pour un disque plein",
+        "mu": "adhérence au sol (coefficient de frottement)",
+        "g": "accélération de la pesanteur, 9,81",
+        "F": "frottement au sol, dirigé à l’opposé de la main",
+        "omega": "accélération angulaire, positive quand le fil se déroule",
+        "x": "trajet de la bobine, positif vers la main",
+        "phi": "angle dont la bobine a tourné",
+        "t": "temps depuis le début de la traction",
+        "l": "trajet de la main le long du fil"
+      }
+    },
+    "checks": {
+      "cases": {
+        "yoyo": {
+          "flat": {
+            "title": "Tirée à plat : elle vient",
+            "setting": "20°, noyau de 5 cm, traction de 2 N, adhérence 0,4.",
+            "reads": "La solution du guide d’étude du MIT pour un yo-yo de deux disques, ici d’un demi-kilogramme chacun : 0,586 m/s² vers la main.",
+            "why": "Vérifie l’accélération en roulant."
+          },
+          "steep": {
+            "title": "Tirée en pente : elle s’en va",
+            "setting": "80°, noyau de 5 cm, traction de 2 N, adhérence 0,4.",
+            "reads": "La solution de N. Alberding, Simon Fraser University : −0,435 m/s², donc à l’opposé de la main.",
+            "why": "Vérifie le signe au-delà de l’angle limite, avec une deuxième source."
+          },
+          "turning": {
+            "title": "Un yo-yo au noyau mince : 78,5°",
+            "setting": "Noyau de 2 cm pour un bord de 10 cm : la forme du yo-yo de la source, noyau de 0,5 cm et bord de 2,5 cm. Le fil est à l’angle limite.",
+            "reads": "Le même guide : si cos α = r/R, le yo-yo ne roule pas du tout. Cela donne 78,46°.",
+            "why": "Vérifie l’angle limite."
+          },
+          "slip": {
+            "title": "À partir de quelle traction elle glisse",
+            "setting": "20°, noyau de 5 cm, adhérence 0,4.",
+            "reads": "Le guide dit comment faire : remplacer l’accélération et égaler le frottement nécessaire au plus grand possible. Cela donne 5,01 N.",
+            "why": "Vérifie la limite entre rouler et glisser.",
+            "step": "À la main, on encadre la traction par moitiés jusqu’à ce que le frottement nécessaire, T cos α − 2M a, soit égal à μ (2M g − T sin α). La page a une formule toute faite."
+          },
+          "slick": {
+            "title": "53° sur un sol lisse",
+            "setting": "53°, le noyau correspondant de 6,02 cm, adhérence 0,2 (supposée).",
+            "reads": "Rhett Allain : son yo-yo a glissé à environ 53°, sur une surface rugueuse et sur une lisse. Selon ses trois équations, une traction de 2,58 N maintient ici la bobine en glissement sans rouler.",
+            "why": "Vérifie la traction à laquelle les bords glissent à l’angle limite.",
+            "step": "Sans accélération : T cos α = F, N + T sin α = m g et T r = F R. Avec F = μ N, en résolvant pour T, il reste la formule ci-dessus."
+          },
+          "work": {
+            "title": "La vitesse à partir du travail de la main",
+            "setting": "0°, noyau de 5 cm, traction de 1 N, adhérence 0,4, après 40 cm.",
+            "reads": "Le même guide donne le moment d’inertie de deux disques. Avec la conservation de l’énergie, on obtient 0,516 m/s.",
+            "why": "Vérifie la vitesse sans les forces, par l’énergie seule, et donc aussi la longueur que tire la main.",
+            "step": "La main ne tire que 20 cm, car la bobine enroule 20 cm. 1 N sur 20 cm, c’est 0,2 J. C’est ce que contiennent ensuite l’avance et la rotation, à la vitesse angulaire v/R."
+          }
+        }
+      },
+      "symbols": {
+        "yoyo_a": "accélération de la bobine, positive vers la main",
+        "yoyo_T": "traction sur le fil",
+        "yoyo_alpha": "angle du fil par rapport au sol",
+        "yoyo_alpha0": "angle limite",
+        "yoyo_r": "rayon du noyau",
+        "yoyo_R": "rayon des bords",
+        "yoyo_m": "masse de la bobine",
+        "yoyo_c": "part de l’inertie : c · m · R² est le moment d’inertie, c = ½ pour un disque plein",
+        "yoyo_mu": "adhérence au sol (coefficient de frottement)",
+        "yoyo_g": "accélération de la pesanteur, 9,81",
+        "yoyo_M": "masse d’un des deux disques qui forment la bobine",
+        "yoyo_x": "trajet de la bobine",
+        "yoyo_v": "vitesse de la bobine après le trajet x"
+      }
+    }
+  }
+}

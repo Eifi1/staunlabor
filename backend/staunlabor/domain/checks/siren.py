@@ -15,7 +15,7 @@ computed here, from the puffs drawn as the case's own trapezoids (``derived``:
 Seebeck gives what he heard, not the lines).
 
 There is no time loop: the page draws the browser port (``simulate/siren.ts``),
-held to this engine by ``engine-cases.json``, and what is measured here is the
+held to this engine by ``simulate/cases``, and what is measured here is the
 engine the port copies: :func:`tone_hz`, :func:`chord` and :func:`lines`.
 """
 

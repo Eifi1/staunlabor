@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "twoways": {
+      "at": {
+        "mirrors": "Ein Lichtteilchen, ein Photon, trifft auf einen halbdurchlässigen Spiegel. Dahinter gibt es zwei Wege: geradeaus weiter oder nach oben. Zwei gewöhnliche Spiegel führen beide Wege an einem zweiten halbdurchlässigen Spiegel wieder zusammen.",
+        "exits": "Dahinter liegen zwei Ausgänge mit je einem Melder. Sind beide Wege frei und genau gleich lang, klickt es immer an Ausgang 1. Ausgang 2 bleibt dunkel, obwohl die Photonen einzeln unterwegs sind.",
+        "you": "Stellen Sie etwas in einen der Wege: Nun klickt es auch am dunklen Ausgang. Oder nehmen Sie die verdeckte Kiste. Finden Sie heraus, ob etwas darin steht, ohne dass ein Photon es trifft?"
+      },
+      "view_scene": "Zwei Wege zwischen zwei halbdurchlässigen Spiegeln, mit zwei Ausgängen, ihren Meldern und der Zahl der Klicks",
+      "view_chart": "Anteil der Photonen an Ausgang 2 über der Verspätung von Weg 2: mit beiden Wegen frei auf und ab, mit einem versperrt immer gleich",
+      "view_trick": "Pfeile für das, was beide Wege zu jedem Ausgang bringen: am dunklen Ausgang heben sie sich auf, bis ein Weg versperrt ist",
+      "scene": {
+        "source": "Einzelne Photonen",
+        "way_one": "Weg 1",
+        "way_two": "Weg 2",
+        "exit_one": "Ausgang 1",
+        "exit_two": "Ausgang 2",
+        "hit": "Getroffen:"
+      },
+      "chart": {
+        "free": "beide Wege frei",
+        "blocked": "Weg 2 versperrt",
+        "axis": "Verspätung von Weg 2",
+        "caption": "Wie viele Photonen an Ausgang 2 ankommen, je nachdem, wie viel später Weg 2 ist. 360° sind eine ganze Lichtwelle. Gestrichelt: Ihre Einstellung."
+      },
+      "trick": {
+        "free": "beide Wege frei",
+        "blocked": "Weg 2 versperrt",
+        "caption": "Oben der Pfeil von Weg 1, darunter an seiner Spitze der von Weg 2. Das Quadrat dessen, was übrig bleibt, ist der Anteil der Photonen an diesem Ausgang."
+      },
+      "play": {
+        "title": "Etwas in den Weg stellen",
+        "hint": "Senden Sie Photonen, eines oder viele. Versperren Sie dann einen der Wege, oder prüfen Sie die verdeckte Kiste.",
+        "send_one": "{{photons}} Photon senden",
+        "send_many": "{{photons}} Photonen senden",
+        "caption": "Gestrichelte Schrägen sind halbdurchlässige Spiegel, dicke sind gewöhnliche. Die Flecken auf beiden Wegen sind die zwei Möglichkeiten der Rechnung, nicht zwei Photonen. Es klickt jedes Mal höchstens an einem Ort.",
+        "place": "Was steht im Weg?",
+        "places": {
+          "none": "nichts",
+          "two": "etwas in Weg 2",
+          "one": "etwas in Weg 1",
+          "box": "verdeckte Kiste"
+        },
+        "open": "Kiste aufdecken",
+        "through": "Erster Spiegel lässt durch",
+        "through_hint": "So viel der Wahrscheinlichkeit geht auf Weg 1. Der zweite Spiegel ist das Gegenstück und wirft ebenso viel zurück; so bleibt Ausgang 2 dunkel.",
+        "phase": "Weg 2 ist später um",
+        "phase_hint": "360° sind eine ganze Lichtwelle. Bei 180° tauschen die Ausgänge mit halbdurchlässigen Spiegeln ihre Rollen; bei 60° kommt an Ausgang 2 gleich viel an wie mit einem versperrten Weg.",
+        "theory": "Nach der Theorie",
+        "theory_box": "Nach der Theorie, falls etwas in der Kiste steht",
+        "exit_one": "An Ausgang 1",
+        "exit_two": "An Ausgang 2",
+        "hit": "Trifft, was im Weg steht",
+        "found": "Gefunden, ohne zu treffen",
+        "photons": "Photonen im Mittel, bis es klar ist",
+        "status": {
+          "none": "Noch kein Photon ist angekommen.",
+          "all_one": "Gesendet: {{sent}}, alle an Ausgang 1. Ausgang 2 bleibt dunkel.",
+          "free": "Gesendet: {{sent}}. Ausgang 1: {{one}}, Ausgang 2: {{two}}. Die Wege sind nicht mehr gleich lang, darum ist Ausgang 2 nicht mehr dunkel.",
+          "bright": "Gesendet: {{sent}}. Getroffen: {{hit}}, Ausgang 1: {{one}}, Ausgang 2: {{two}}. Bei dieser Verspätung käme auch ohne Hindernis etwas an Ausgang 2 an. Ein Klick dort beweist hier nichts.",
+          "blocked": "Gesendet: {{sent}}. Getroffen: {{hit}}, Ausgang 1: {{one}}. An Ausgang 2 hat es noch nicht geklickt.",
+          "found": "Gesendet: {{sent}}. Getroffen: {{hit}}, Ausgang 1: {{one}}, Ausgang 2: {{two}}. Jeder Klick an Ausgang 2 sagt: Etwas steht im Weg, und dieses Photon hat es nicht getroffen.",
+          "box_none": "In Weg 2 steht eine Kiste. Vielleicht ist sie leer, vielleicht steht etwas darin.",
+          "box_open": "Gesendet: {{sent}}, alle an Ausgang 1. Bei leerer Kiste ist das immer so; steht etwas darin, in einem Fall von {{odds}}.",
+          "box_found": "Gesendet: {{sent}}. Ein Klick an Ausgang 2: In der Kiste steht etwas, und kein Photon hat es getroffen!",
+          "box_hit": "Gesendet: {{sent}}. Diesmal klickt es an keinem Ausgang: In der Kiste steht etwas, und das letzte Photon hat es getroffen.",
+          "box_empty": "Aufgedeckt, gesendete Photonen: {{sent}}. Die Kiste ist leer.",
+          "box_full": "Aufgedeckt, gesendete Photonen: {{sent}}. In der Kiste steht etwas. Die Photonen hatten es nicht verraten."
+        }
+      },
+      "model": {
+        "intro": "In der Rechnung gehört zu jedem Weg eine Zahl, die Amplitude. Man kann sie sich als Pfeil mit Länge und Richtung denken. An jedem Ausgang setzt man die Pfeile beider Wege aneinander. Das Quadrat der Länge, die dabei herauskommt, ist die Wahrscheinlichkeit, dass es dort klickt.",
+        "amplitudes": "Was beide Wege zu Ausgang 1 und zu Ausgang 2 bringen. Der erste Spiegel lässt den Anteil T durch und wirft R zurück, der zweite umgekehrt. Jede Spiegelung dreht den Pfeil um einen Viertelkreis. Darum zeigen die Pfeile bei gleich langen Wegen an Ausgang 1 in dieselbe Richtung und an Ausgang 2 gegeneinander. Eine Drehung, die beiden Wegen gemeinsam ist, haben wir weggelassen.",
+        "free": "Beide Wege frei. Sind sie gleich lang, φ = 0, klickt es nie an Ausgang 2, was für Spiegel es auch sind. Lassen die Spiegel genau die Hälfte durch, kommt bei 180° jedes Photon dort an.",
+        "wave": "180° sind eine halbe Lichtwelle. Bei grünem Licht mit 500 nm Wellenlänge ist das ein Viertausendstel Millimeter. Auf so kleine Unterschiede der beiden Wege kommt es an.",
+        "blocked": "Steht etwas in Weg 2, fällt dessen Pfeil weg. Mit halbdurchlässigen Spiegeln treffen es 50 von 100 Photonen, und je 25 kommen an den beiden Ausgängen an. Wie lang die Wege sind, spielt dann keine Rolle mehr.",
+        "again": "Klickt es an Ausgang 1, weiss man noch nichts; dann schickt man das nächste Photon. Entweder klickt es irgendwann an Ausgang 2, oder das Hindernis wird getroffen.",
+        "found": "So oft gewinnt Ausgang 2, wenn etwas in Weg 2 steht und die Wege gleich lang sind. Mit halbdurchlässigen Spiegeln ist es ein Drittel. Lässt der erste Spiegel 95 % durch, sind es 49 von 100 Fällen, dafür braucht es im Mittel 10 Photonen. Die Hälfte wird mit dieser Anordnung nie erreicht.",
+        "history": "Die Anordnung heisst nach Ludwig Zehnder und Ludwig Mach, die sie 1891 und 1892 beschrieben. Philippe Grangier, Gérard Roger und Alain Aspect schickten 1986 einzelne Photonen hindurch und sahen beide Ausgänge im Wechsel hell und dunkel werden.",
+        "later": "Avshalom Elitzur und Lev Vaidman schlugen 1993 vor, so nach etwas zu suchen. Ihr Beispiel war eine gedachte Bombe, die schon ein einziges Photon auslöst. Der Versuch wurde seither mit einzelnen Photonen gemacht, ohne Bombe. Mit einem anderen Verfahren, das jedes Mal nur schwach fragt, kam die Gruppe um Paul Kwiat 1999 über die Hälfte hinaus, auf bis zu 73 %."
+      },
+      "computed": {
+        "draws": "Zeitschritte braucht es nicht. Für jedes Photon wird eine Zufallszahl gezogen; sie entscheidet nach den drei Wahrscheinlichkeiten, wo es endet. Eine weitere entscheidet, ob in der Kiste etwas steht. Der Zufallsgenerator hat einen Startwert (Mulberry32), darum lässt sich jedes Photon einzeln nachrechnen. Der erste Startwert ist so gewählt, dass von den ersten 100 Photonen mit versperrtem Weg 2 genau 50, 25 und 25 herauskommen; andere Hunderter streuen.",
+        "rounds": "So wahrscheinlich ist es, dass n Photonen nacheinander alle an Ausgang 1 klicken, obwohl etwas in Weg 2 steht, und so viele Photonen braucht es im Mittel, bis es klar ist. Beides gilt für gleich lange Wege. Mit halbdurchlässigen Spiegeln bleibt es nach fünf Photonen noch in einem Fall von 1024 offen, und im Mittel braucht es 4/3 Photonen.",
+        "spots": "Die Flecken in der Zeichnung wandern nur zur Anschauung. Die Rechnung kennt Wahrscheinlichkeiten für die drei Orte, an denen ein Photon enden kann, aber keine Bahn dazwischen.",
+        "left_out": "Hier kommt jedes Photon an, und jeder Melder hört es. Der dunkle Ausgang ist ganz dunkel, und das Hindernis verschluckt alles, was es trifft. Wirkliche Geräte sind nicht so gut. 1986 lag der Kontrast zwischen hell und dunkel über 98 %. Bei genau 98 % käme von 100 Photonen noch eines am dunklen Ausgang an, und ein einzelner Klick bewiese nicht mehr ganz so viel."
+      },
+      "sweet": {
+        "trick": "Mehr Wege bringen hier weniger. Am dunklen Ausgang heben sich zwei Möglichkeiten auf, ½ von Weg 1 und −½ von Weg 2. Wer Weg 2 versperrt, nimmt die eine weg, und die andere bleibt stehen: ½ im Quadrat ist ¼. Jedes vierte Photon klickt nun dort, wo sonst keines ankommt.",
+        "found": "Damit lässt sich etwas finden, ohne dass ein Photon es trifft, nur nicht mit Sicherheit. Klickt es an Ausgang 2, steht etwas im Weg. Es war nur ein Photon unterwegs, und dieses ist am Ausgang angekommen. Von 100 Photonen gelingt das im Mittel 25. Weitere 25 klicken an Ausgang 1 und verraten nichts, und 50 treffen doch.",
+        "laser": "Mit viel Licht auf einmal wäre daran nichts Rätselhaftes. Dann träfe die Hälfte das Hindernis, und zur gleichen Zeit käme ein Viertel an Ausgang 2 an. Ein einzelnes Photon klickt aber nur an einem Ort. Erst dadurch wird der Klick zu einem Fund ohne Treffer.",
+        "touch": "«Ohne zu berühren» heisst hier: Kein Photon wurde verschluckt oder abgelenkt. Es heisst nicht, dass Licht und Hindernis nichts miteinander zu tun hätten. Kwiat und seine Kollegen betonen, dass das Hindernis das Photon aufhalten können muss, sonst gäbe es nichts zu finden.",
+        "argued": "Gemessen sind die Klicks, und die Theorie sagt ihre Häufigkeit richtig voraus. Umstritten ist, was zwischen den Spiegeln geschieht. Manche sagen, die Frage nach dem Weg habe ohne Messung keinen Sinn. Nach de Broglie und Bohm nimmt jedes Teilchen einen Weg, gelenkt von einer Welle, die beide nimmt. In der Viele-Welten-Deutung wird das Hindernis auch getroffen, nur in einem anderen Zweig der Welt. Für die Zahl der Klicks sagen alle dasselbe voraus.",
+        "more": "Verwandte Exponate:"
+      },
+      "symbols": {
+        "A1": "Amplitude an Ausgang 1",
+        "A2": "Amplitude an Ausgang 2",
+        "T": "Anteil, den der erste Spiegel durchlässt",
+        "R": "Anteil, den er zurückwirft, 1 − T",
+        "phi": "Verspätung von Weg 2; 360° sind eine Lichtwelle",
+        "i": "imaginäre Einheit: eine Vierteldrehung des Pfeils",
+        "P1": "Wahrscheinlichkeit für Ausgang 1",
+        "P2": "Wahrscheinlichkeit für Ausgang 2",
+        "PH": "Wahrscheinlichkeit, das Hindernis zu treffen",
+        "G": "Wahrscheinlichkeit, es ohne Treffer zu finden",
+        "W": "Wahrscheinlichkeit, dass alle n an Ausgang 1 klicken",
+        "n": "Zahl der Photonen",
+        "m": "mittlere Zahl der Photonen, bis es klar ist"
+      }
+    },
+    "checks": {
+      "cases": {
+        "twoways": {
+          "dark": {
+            "title": "Beide Wege frei: Ausgang 2 bleibt dunkel",
+            "setting": "Halbdurchlässige Spiegel, gleich lange Wege, nichts im Weg.",
+            "reads": "Die Spiegel lassen sich so stellen, dass an einem der Melder kein Teilchen ankommt und am anderen alle.",
+            "why": "Prüft das Auslöschen an 40 000 gezogenen Photonen. Alle klicken an Ausgang 1, keines an Ausgang 2."
+          },
+          "quarter": {
+            "title": "Weg 2 versperrt: ein Viertel an Ausgang 2",
+            "setting": "Halbdurchlässige Spiegel, gleich lange Wege, etwas in Weg 2.",
+            "reads": "Mit der Wahrscheinlichkeit 1/4 klickt der dunkle Melder. Dann weiss man, dass etwas im Weg steht, ohne es «berührt» zu haben.",
+            "why": "Prüft die Photonen einzeln. Von 40 000 gezogenen klicken 24.8 % an Ausgang 2, im Rahmen des Zufalls ein Viertel."
+          },
+          "third": {
+            "title": "Senden, bis es klar ist: ein Drittel gefunden",
+            "setting": "Halbdurchlässige Spiegel, gleich lange Wege, etwas in Weg 1.",
+            "reads": "Schickt man nach jedem Klick an Ausgang 1 ein weiteres Photon, ist die Summe aller 1/4ⁿ die Aussicht, das Hindernis ohne Treffer zu finden: 1/3.",
+            "why": "Prüft die geschlossene Formel der Seite gegen die Summe von Hand: 1/4 + 1/16 + 1/64 + … = 1/3."
+          },
+          "almost": {
+            "title": "95 % durchgelassen: 95 Funde auf 100 Treffer",
+            "setting": "Der erste Spiegel lässt 95 % durch, etwas in Weg 2.",
+            "reads": "Klicks an Ausgang 2 verhalten sich zu Treffern wie der Anteil, den der erste Spiegel durchlässt. Ist er fast eins, findet man rund die Hälfte ohne Treffer.",
+            "why": "Prüft die ungleichen Spiegel. Von Hand: 0.95 · 0.05 an Ausgang 2, 0.05 Treffer, also 0.95."
+          },
+          "turn": {
+            "title": "Weg 2 um 60° später: auch ein Viertel",
+            "setting": "Halbdurchlässige Spiegel, nichts im Weg, Weg 2 um 60° später.",
+            "reads": "Die Wahrscheinlichkeiten an den beiden Ausgängen sind cos² und sin² der halben Verspätung.",
+            "why": "Prüft den Übergang von dunkel zu hell. Von Hand: sin² 30° = 0.25. Darum beweist ein Klick an Ausgang 2 nur etwas, wenn die Wege genau gleich lang sind."
+          },
+          "photons": {
+            "title": "Im Mittel 4/3 Photonen, bis es klar ist",
+            "setting": "Halbdurchlässige Spiegel, gleich lange Wege, etwas in Weg 2.",
+            "reads": "Jedes Photon entscheidet mit 1/4 + 1/2 = 3/4; mit 1/4 bleibt es offen, und das nächste hat dieselben Aussichten.",
+            "why": "Prüft die mittlere Zahl der Photonen, von Hand als Reihe: 1 · 3/4 + 2 · 3/16 + 3 · 3/64 + … = 4/3.",
+            "step": "Das Photon Nummer n entscheidet, wenn die n − 1 davor nichts verraten haben, (1/4)ⁿ⁻¹, und es selbst entscheidet, 3/4. Mit n gewichtet und summiert ergibt das den Mittelwert."
+          }
+        }
+      },
+      "symbols": {
+        "twoways_T": "Anteil, den der erste Spiegel durchlässt",
+        "twoways_R": "Anteil, den er zurückwirft, 1 − T",
+        "twoways_phi": "Verspätung von Weg 2; 360° sind eine Lichtwelle",
+        "twoways_P1": "Wahrscheinlichkeit für Ausgang 1",
+        "twoways_P2": "Wahrscheinlichkeit für Ausgang 2",
+        "twoways_PH": "Wahrscheinlichkeit, das Hindernis zu treffen",
+        "twoways_G": "Wahrscheinlichkeit, es ohne Treffer zu finden",
+        "twoways_n": "Zahl der Photonen",
+        "twoways_m": "mittlere Zahl der Photonen, bis es klar ist"
+      }
+    }
+  }
+}

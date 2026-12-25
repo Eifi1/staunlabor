@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "polymer": {
+      "at": {
+        "hands": "In einem Becher schwimmen 1200 Moleküle, rote und blaue. Jedes hat an beiden Enden eine Hand, und eine rote Hand nimmt nur eine blaue. Bei Nylon 6,6 ist es so: Die einen tragen zwei Säuregruppen, die anderen zwei Aminogruppen.",
+        "rod": "Darüber hängt ein Glasstab. Wallace Carothers beschreibt den Handgriff in seinem Nylonpatent: Man berührt die geschmolzene Masse mit einem Stab und zieht ihn weg. Folgt ein Faden, sind die Ketten lang genug.",
+        "play": "Bestimmen Sie, wie viele Hände vergeben sind, ob rote fehlen und ob einige Moleküle drei Hände haben. Der Becher ist gerechnet: In einem echten sind es unvorstellbar viele Moleküle."
+      },
+      "view_scene": "Ein Becher voller roter und blauer Moleküle, die sich verketten, darüber ein Glasstab",
+      "view_lengths": "Welcher Anteil der kleinen Moleküle in Ketten welcher Länge steckt",
+      "view_trick": "Die mittlere Kettenlänge über dem Anteil der vergebenen roten Hände, von 90 bis 100 %",
+      "scene": {
+        "short": "kein Faden",
+        "thread": "ein Faden",
+        "net": "ein Netz",
+        "longest": "grösstes: {{n}}"
+      },
+      "chart": {
+        "axis": "Glieder im Molekül",
+        "counted": "gezählt",
+        "flory": "nach Flory",
+        "caption": "In wie langen Molekülen die kleinen stecken. Balken: im Becher gezählt. Punkte: Florys Rechnung, nur für Moleküle mit zwei Händen."
+      },
+      "trick": {
+        "axis": "rote Hände vergeben",
+        "length": "Glieder im Mittel",
+        "even": "gleich viele",
+        "one": "1 von 100 fehlt",
+        "five": "5 von 100 fehlen",
+        "mark": "Marke für einen Faden: 88",
+        "caption": "Die mittlere Länge für die letzten zehn Prozent. Links davon liegt alles unter zehn Gliedern."
+      },
+      "play": {
+        "title": "Hand in Hand",
+        "hint": "Lassen Sie den Film laufen oder ziehen Sie am ersten Regler. Achten Sie auf die letzten Prozente.",
+        "again": "Neu mischen",
+        "even": "Genau gleich viele",
+        "few": "Eine von 100 fehlt",
+        "three": "Mit dreihändigen",
+        "mix": "Mischung",
+        "progress": "Rote Hände vergeben",
+        "progress_hint": "Bis 90 % geschieht wenig. Bei 98.9 % liegt die Marke für einen Faden, wenn die Mischung stimmt.",
+        "balance": "Rote Hände auf 100 blaue",
+        "balance_hint": "Fehlen rote, bleiben am Ende blaue Hände frei, und die Ketten wachsen nicht weiter.",
+        "branched": "Rote Hände an dreihändigen Molekülen",
+        "branched_hint": "Ein Molekül mit drei Händen verzweigt die Kette.",
+        "caption": "Jeder Strich ist ein Molekül, jedes mit drei Händen ein Stern aus drei Strichen. Das grösste Gebilde ist kräftig gezeichnet, die Punkte sind freie Hände. Was am Stab hängt, folgt aus der gerechneten mittleren Länge.",
+        "left_tile": "Moleküle übrig",
+        "left_note": "von {{start}}",
+        "mean_tile": "Glieder im Mittel",
+        "largest_tile": "Glieder im grössten",
+        "mass_tile": "Molekülmasse, wäre es Nylon 6,6",
+        "mass_note": "Marke: 10 000",
+        "most_tile": "Höchstens im Mittel",
+        "most_note": "keine Grenze",
+        "net_tile": "Netz ab",
+        "net_note": "nie",
+        "alone_tile": "Noch allein",
+        "status": {
+          "none": "Noch hält kein Molekül ein anderes.",
+          "short": "Von {{start}} Molekülen sind noch {{left}} übrig, im Mittel {{mean}} Glieder lang: nach Carothers’ Marke zu kurz für einen Faden.",
+          "stuck": "Es fehlen rote Hände: Auch wenn alle vergeben sind, werden die Gebilde im Mittel höchstens {{most}} Glieder lang, nach Carothers’ Marke zu kurz für einen Faden. Jetzt sind es {{mean}}.",
+          "thread": "Von {{start}} Molekülen sind noch {{left}} übrig, im Mittel {{mean}} Glieder lang: nach Carothers’ Marke lang genug für einen Faden.",
+          "net": "Seit {{gel}} % wächst ein Netz, und die Masse fliesst nicht mehr. Das grösste Gebilde hält {{share}} % der kleinen Moleküle zusammen.",
+          "one": "Alle {{start}} Moleküle hängen an einer einzigen Kette: nach Carothers’ Marke lang genug für einen Faden."
+        }
+      },
+      "model": {
+        "intro": "Ein langes Molekül aus vielen kleinen heisst Polymer. Beim Nylon entsteht es Glied um Glied: Eine Säuregruppe und eine Aminogruppe verbinden sich, und ein Wassermolekül wird frei. Danach hat das neue Molekül wieder zwei freie Enden, und jedes Stück kann sich mit jedem anderen verbinden, auch lange mit langen.",
+        "count": "Jede Verbindung macht aus zwei Molekülen eines. Mehr braucht es nicht für die mittlere Länge. Das ist die Gleichung von Wallace Carothers, für gleich viele rote und blaue Hände.",
+        "count_numbers": "Bei 50 % sind es 2 Glieder, bei 90 % 10, bei 99 % 100, bei 99.5 % 200.",
+        "spread": "Nicht alle Ketten sind gleich lang. Paul Flory nahm an, dass jede Hand mit der gleichen Wahrscheinlichkeit vergeben ist, gleich wie lang ihre Kette schon ist. Dann ist eine Kette n Glieder lang, wenn n − 1 Hände hintereinander vergeben sind und die nächste frei ist.",
+        "spread_numbers": "Einzelne Moleküle bleiben darum immer die häufigsten. Bei 90 % ist noch jedes zehnte Molekül im Becher allein. In ihnen steckt aber nur ein Hundertstel der kleinen Moleküle.",
+        "excess": "Fehlen rote Hände, tragen die Ketten am Ende an beiden Enden blaue. Dann geht es nicht weiter.",
+        "excess_numbers": "Fehlt eine von 100, sind es höchstens 199 Glieder im Mittel, fehlen fünf, höchstens 39. In der Praxis hilft das Heizen: Carothers gab in zwei Beispielen 5 % zu viel von einer Sorte dazu und bekam doch spinnbares Polymer. Ein Teil des Überschusses kann verdampfen, bis die Mischung am Ende fast genau stimmt.",
+        "net_intro": "Hat ein Molekül drei Hände, verzweigt sich die Kette. Von jeder Verzweigung gehen zwei neue Wege aus. Führt im Mittel mehr als einer davon zu einer weiteren Verzweigung, hört das Molekül nicht mehr auf.",
+        "net": "Von diesem Anteil an gibt es im Modell ein Netz ohne Ende. Es ist am Anfang winzig und wächst schnell. Das rechneten Paul Flory und Walter Stockmayer aus.",
+        "net_numbers": "Haben alle roten Moleküle drei Hände, liegt der Punkt bei 70.7 %. Die mittlere Länge ist dort erst 6.6, weil so viele kleine Moleküle übrig sind. Bei 80 % hält das Netz schon 81 % des Bechers. Sitzt nur jede zehnte rote Hand an einem dreihändigen Molekül, beginnt es bei 95.3 %. Bakelit ist ein solches Netz.",
+        "net_measured": "Ein Bericht für die NASA von 1971 prüfte das im Labor. Wo das Netz beginnt, wird die Masse so zäh, dass sie nicht mehr fliesst; daran erkennt man es. In den einfachen Mischungen, bei denen die zweihändige Sorte im Überschuss war, trat das Netz dort auf, wo Florys Gleichung es sagt. Mit einem anderen dreihändigen Molekül kam es später. Die Autoren vermuten, dass sich dort die Teile im Weg standen."
+      },
+      "computed": {
+        "draw": "Der Becher wird gezählt. Alle roten Hände kommen in eine zufällige Reihenfolge, alle blauen in eine andere; dann nimmt die erste rote die erste blaue und so weiter. «Neu mischen» zieht eine neue Reihenfolge. Zweihändige Ketten schliessen sich hier nicht zu Ringen, wie Flory es annahm: Eine rote Hand, die das täte, nimmt die nächste blaue.",
+        "share": "Wie viel das Netz hält, folgt aus einer Frage an jede rote Hand: Hört der Weg durch sie irgendwo auf? Die Antwort steht auf beiden Seiten einer Gleichung und lässt sich nach ihr auflösen.",
+        "share_numbers": "Ein kleines Molekül gehört nicht zum Netz, wenn alle Wege aus ihm heraus aufhören.",
+        "mark": "Die Marke für einen Faden ist eine Zahl aus einem Patent, keine gemessene Grenze. In Wirklichkeit wird die Masse nach und nach zäher und besser spinnbar.",
+        "film": "Der Film ist keine Uhr. In ihm werden die freien roten Hände alle vier Sekunden zehnmal weniger. Hilft ein Katalysator, wächst die mittlere Länge gleichmässig mit der Zeit: Von 10 auf 100 Glieder dauert es dann zehnmal so lange wie von 1 auf 10.",
+        "left_out": "Weggelassen sind Ringe, die echte Ketten auch bilden, und das Wasser, das Verbindungen wieder löst, wenn man es nicht entfernt. Weggelassen ist auch, wie sich die Ketten verschlingen; das hält einen echten Faden zusammen."
+      },
+      "sweet": {
+        "count": "Jeder Händedruck macht aus zwei Molekülen eines. Sind 90 von 100 roten Händen vergeben, ist von zehn Molekülen eines übrig: Die Ketten haben im Mittel zehn Glieder. Bei 99 von 100 haben sie hundert, bei 99.5 zweihundert. Fast die ganze Länge entsteht am Schluss.",
+        "thread": "Ab wann ist das ein Faden? Carothers beanspruchte in einem Patent von 1937 Stoffe mit einer Molekülmasse ab 10 000. Rechnet man das auf Nylon 6,6 um, sind es 88 Glieder, und 98.9 % der Hände müssen vergeben sein. Eine scharfe Grenze ist das nicht.",
+        "wax": "Wie nahe Wachs und Faden beieinander liegen, zeigt ein Ester aus demselben Patent. Mit einer Molekülmasse von etwa 3000 war er ein sprödes Wachs, nach Carothers’ Gleichung schon zu 97.6 % fertig. Sieben Tage Wärme und Hochvakuum holten heraus, was noch flüchtig war, etwa Wasser. Danach liess er sich zu starken Fasern ziehen.",
+        "factory": "Handelsübliches Nylon 6,6 hatte 1966 eine Molekülmasse von 15 000 bis 18 000. Das sind im Mittel 133 bis 159 Glieder, also 99.2 bis 99.4 % vergebene Hände."
+      },
+      "symbols": {
+        "X": "mittlere Länge der Ketten, in Gliedern",
+        "p": "Anteil der vergebenen roten Hände",
+        "N0": "Moleküle am Anfang",
+        "N": "Moleküle jetzt",
+        "n": "Länge einer Kette, in Gliedern",
+        "Pn": "Anteil der Ketten mit n Gliedern an allen Ketten",
+        "r": "rote Hände je blaue Hand, höchstens 1",
+        "rho": "Anteil der roten Hände, die an dreihändigen Molekülen sitzen",
+        "pc": "Anteil vergebener roter Hände, bei dem das Netz beginnt",
+        "a": "Wahrscheinlichkeit, dass der Weg durch eine rote Hand irgendwo aufhört",
+        "q": "Wahrscheinlichkeit, dass der Weg durch eine rote Hand bis zum nächsten roten Molekül führt"
+      }
+    },
+    "checks": {
+      "cases": {
+        "polymer": {
+          "hundred": {
+            "title": "99 % vergeben: 100 Glieder",
+            "setting": "Gleich viele rote und blaue Hände, 99 % vergeben.",
+            "reads": "Wikipedia: Für eine mittlere Länge von 100 braucht es p = 99 %.",
+            "why": "Prüft, dass der gezählte Becher Carothers’ Gleichung folgt: Von 1200 Molekülen lassen 1188 Verbindungen 12 übrig."
+          },
+          "excess": {
+            "title": "Eine von 100 fehlt: höchstens 199",
+            "setting": "99 rote Hände auf 100 blaue, 99.9 % vergeben.",
+            "reads": "Wikipedia: Bei 1 % Überschuss, r = 0.99, ist die mittlere Länge höchstens 199.",
+            "why": "Prüft die Grenze, die eine ungenaue Mischung setzt. Verglichen wird die Kachel «Höchstens im Mittel»."
+          },
+          "alone": {
+            "title": "Bei 90 % ist jedes zehnte noch allein",
+            "setting": "Gleich viele rote und blaue Hände, 90 % vergeben.",
+            "reads": "Wikipedia: Der Anteil der Ketten mit x Gliedern ist (1 − p)·p^(x−1). Für x = 1 und p = 0.9 ist das 0.1.",
+            "why": "Prüft Florys Verteilung an ihrem Anfang. Verglichen wird die Rechnung der Seite; in dieser einen Ziehung sind 10 von 120 allein."
+          },
+          "ten_thousand": {
+            "title": "Molekülmasse 10 000: 98.9 % vergeben",
+            "setting": "Gleich viele rote und blaue Hände, 98.9 % vergeben.",
+            "reads": "Ein Paar im Nylon 6,6, C₁₂H₂₂N₂O₂, wiegt 226.32 g/mol, ein Glied also 113.16. Carothers’ Marke von 10 000 sind 88.4 Glieder.",
+            "why": "Prüft, wo die Seite den Faden beginnen lässt. Die Marke stammt aus Carothers’ Patent, das Umrechnen auf Nylon 6,6 ist unseres.",
+            "step": "Aus X = 1/(1 − p) folgt p = 1 − 1/X, mit X = 10 000/113.16."
+          },
+          "net": {
+            "title": "Alle roten mit drei Händen: Netz ab 70.7 %",
+            "setting": "Gleich viele Hände, alle roten Moleküle mit drei Händen, 70 % vergeben: kurz davor.",
+            "reads": "Wikipedia: Der Punkt liegt bei 1/√(r·(1 + ρ·(f − 2))). Mit r = 1, ρ = 1 und f = 3 Händen ist das 1/√2.",
+            "why": "Prüft, wo das Netz beginnt."
+          },
+          "edge": {
+            "title": "Gemessen: wo das Netz ausbleibt",
+            "setting": "Die Hälfte der roten Hände an dreihändigen Molekülen, zwei rote auf drei blaue, 99.9 % vergeben.",
+            "reads": "Bericht für die NASA, 1971: Das Netz begann, wo die überzähligen Hände 1 + P auf eine der anderen kommen. P ist der Anteil an dreihändigen Molekülen. Mit P = 0.5 sind das drei blaue auf zwei rote, und genau die letzte rote Hand bringt das Netz.",
+            "why": "Prüft den Beginn des Netzes an Messungen statt an der Formel. Bei einer der untersuchten Sorten lag die gemessene Verzweigung bis 0.6 % neben der Theorie. Die Seite rechnet nur bis 99.9 %, darum steht der Becher knapp davor."
+          }
+        }
+      },
+      "symbols": {
+        "polymer_X": "mittlere Länge der Ketten, in Gliedern",
+        "polymer_p": "Anteil der vergebenen roten Hände",
+        "polymer_r": "rote Hände je blaue Hand",
+        "polymer_P1": "Anteil der einzelnen Moleküle",
+        "polymer_M": "Molekülmasse, Marke für einen Faden",
+        "polymer_m": "Masse eines Glieds",
+        "polymer_pc": "Anteil vergebener roter Hände, bei dem das Netz beginnt",
+        "polymer_rho": "Anteil der roten Hände an dreihändigen Molekülen"
+      }
+    }
+  }
+}

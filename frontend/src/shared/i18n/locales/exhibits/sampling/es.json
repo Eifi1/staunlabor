@@ -1,0 +1,148 @@
+{
+  "experiments": {
+    "sampling": {
+      "at": {
+        "numbers": "Un tono es una vibración del aire. Un ordenador solo puede guardarla en números: a intervalos iguales mide hasta dónde llega la vibración y anota cada valor. Eso se llama muestrear. Más tarde vuelve a hacer un tono con los números.",
+        "page": "Aquí elige usted el tono, cuántas veces se mide y con qué finura. Al principio se mide 8000 veces por segundo un silbido de 7000 hercios, es decir, 7000 oscilaciones por segundo. Lo que vuelve es un tono muy distinto."
+      },
+      "view_scene": "Arriba, el tono emitido con los instantes en que se mide; en medio, los números; abajo, el tono que sale de ellos",
+      "view_chart": "Qué tono vuelve para cada tono emitido",
+      "view_trick": "Tres tonos distintos que pasan por los mismos nueve puntos",
+      "play": {
+        "title": "Poner un tono en números",
+        "hint": "Haga subir el tono con ▶ y mire qué vuelve. Con el sonido activado oirá ambos.",
+        "hear_tone": "Original",
+        "hear_back": "De números",
+        "sound_hint": "«Original» toca el tono elegido; «De números», el que ha vuelto, con su error de redondeo. Mientras el tono sube, se oye el que vuelve, sin el error de redondeo. No se graba nada.",
+        "tone": "Tono",
+        "tone_hint": "Oscilaciones por segundo. Está marcada la mitad de la frecuencia de muestreo, si cae en la escala.",
+        "rate": "Frecuencia de muestreo",
+        "rate_hint": "Cuántas veces por segundo se mide el tono. Están marcadas 8000, como en el teléfono digital, y 44 100, como en el CD.",
+        "bits": "Precisión",
+        "bits_hint": "Cada valor se escribe con este número de ceros y unos. Un bit más duplica el número de escalones. Están marcados 8 bits.",
+        "filter": "Filtro antes de medir",
+        "filter_hint": "Quita todo lo que esté en la mitad de la frecuencia de muestreo o por encima. Aquí es ideal.",
+        "caption": "Dos milésimas de segundo. Arriba, el tono emitido; los puntos son las mediciones. Debajo, los primeros números y, abajo, el tono que sale de todos ellos. Con 4 bits o menos, los escalones se dibujan como líneas.",
+        "back": "Vuelve",
+        "limit": "Mitad de la frecuencia de muestreo",
+        "per_cycle": "Mediciones por oscilación",
+        "levels": "Escalones",
+        "error": "Error de redondeo más bajo en",
+        "bits_s": "Bits por segundo",
+        "status": {
+          "same": "{{tone}} Hz vuelven como {{back}} Hz: en cada oscilación hay más de dos mediciones.",
+          "edge": "Exactamente dos mediciones por oscilación: es el límite. Aquí caen en cresta y valle, y vuelven {{tone}} Hz. Medidos un cuarto de oscilación más tarde, todos los valores serían cero.",
+          "alias": "{{tone}} Hz se convierten en {{back}} Hz: en cada oscilación hay menos de dos mediciones, y a los mismos números les vale también el tono más grave.",
+          "still": "Cada medición cae en el mismo punto de la oscilación. Sale siempre el mismo número y no se oye nada.",
+          "removed": "El filtro quita los {{tone}} Hz antes de medir. No se oye nada, pero tampoco un tono falso.",
+          "rounding": "El error de redondeo queda {{db}} dB más abajo.",
+          "quarter": "Aquí las mediciones caen en cresta y valle. Medidos un cuarto de oscilación más tarde, todos los valores serían cero."
+        }
+      },
+      "scene": {
+        "played": "Emitido: {{hz}} Hz",
+        "filtered": "Quitado por el filtro: {{hz}} Hz",
+        "numbers": "Números: {{list}}",
+        "back": "Vuelve: {{hz}} Hz",
+        "silent": "Vuelve: nada audible",
+        "time": "{{ms}} milésimas de segundo"
+      },
+      "chart": {
+        "back": "tono que vuelve, kHz",
+        "played": "tono emitido, kHz",
+        "limit": "límite: {{khz}} kHz",
+        "caption": "A trazos: así sería si todo tono volviera bien. La línea gruesa muestra lo que sale. En la mitad de la frecuencia de muestreo se dobla hacia abajo y en cero otra vez hacia arriba, como una tira de papel plegada."
+      },
+      "sweet": {
+        "trick": "Los números solo dicen dónde estaba la vibración en los instantes de medir, nada del tiempo entre ellos. Por los mismos puntos pasan muchos tonos, y al volver a convertirlos en sonido gana el más grave. Medidos 8000 veces por segundo, 1000, 7000 y 9000 Hz dan exactamente los mismos números.",
+        "answer": "¿Cuántas veces, entonces? Más de dos por oscilación del tono más agudo que se quiera conservar. Entonces el tono correcto es también el más grave que encaja, y vuelve sin cambios, salvo el redondeo."
+      },
+      "trick": {
+        "caption": "Una milésima de segundo, medida 8000 veces por segundo. Los tres tonos pasan por los mismos puntos. El que vuelve es el de arriba."
+      },
+      "model": {
+        "intro": "Las mediciones están a intervalos iguales. De un tono puro, cada una guarda un solo valor de la curva.",
+        "same": "Si a la frecuencia se le restan múltiplos enteros de la frecuencia de muestreo, no cambia ni un solo valor medido: entre dos mediciones hay entonces solo oscilaciones enteras de más o de menos.",
+        "fold": "Vuelve el más grave de todos los tonos con esos valores: la distancia de la frecuencia al múltiplo más cercano de la frecuencia de muestreo. Si al restar sale un número negativo, solo cuenta su valor absoluto, pues un coseno tiene los mismos valores hacia delante y hacia atrás. Con 8000 mediciones, 7000 Hz se convierten en 1000 Hz, casi tres octavas más abajo.",
+        "limit": "No cambia un tono que esté por debajo de la mitad de la frecuencia de muestreo. Es el teorema de muestreo de Nyquist y Shannon para un tono puro.",
+        "music": "La música es muchos tonos puros a la vez. Si todos están por debajo del límite, todos vuelven bien. Un tono por encima aparece como un tono falso, y en los números ya no se ve que lo sea. Por eso el filtro va antes de medir y no después.",
+        "disc": "Las personas oyen aproximadamente de 20 a 20 000 Hz. Para eso hacen falta más de 40 000 mediciones por segundo. El CD usa 44 100, así que su límite está en 22 050 Hz. Los 2050 Hz intermedios los necesita el filtro, pues ningún filtro real corta de golpe. El teléfono digital de la norma G.711 mide 8000 veces y transmite de 300 a 3400 Hz.",
+        "bits": "Cada valor se redondea a uno de 2 elevado a Q escalones. Un bit más reduce el escalón a la mitad y baja el error de redondeo unos 6 dB. La regla vale para un tono que aprovecha toda la escala y cuyos errores se reparten por igual en el escalón.",
+        "rounding": "Un tono de 997 Hz, medido 44 100 veces por segundo, queda con 8 bits 50 dB por encima de su error de redondeo y con los 16 bits del CD, 98 dB. Si el tono encaja justo en la frecuencia de muestreo, como 1000 Hz en 8000, se repiten unos pocos números y el error se aparta de la regla.",
+        "links": "Experimentos relacionados:"
+      },
+      "computed": {
+        "intro": "Aquí no se resuelve ningún movimiento. Los valores medidos son puntos de una curva coseno, y la primera medición cae en una cresta. Eso solo importa si el tono está justo en la mitad de la frecuencia de muestreo o en un múltiplo de ella.",
+        "sinc": "En lugar de cada medición se pone una onda que allí tiene la altura del valor medido y en todas las demás mediciones, cero. Sumadas, forman una curva suave por todos los puntos.",
+        "solved": "Para un tono puro, esta suma es el tono más grave con esos valores. La página lo dibuja directamente. Solo se suma lo que añade el redondeo, con las 16 mediciones más cercanas a cada lado y un final suave. Para la distancia en decibelios suma los errores de todas las mediciones hasta que los números se repiten.",
+        "left_out": "Queda fuera todo lo que no sea un tono puro constante, y el ruido débil que en la técnica de sonido se añade antes de redondear para que el error no se oiga como distorsión. El filtro aquí es ideal. Y el teléfono usa escalones más finos para los sonidos débiles que para los fuertes; aquí todos son iguales."
+      },
+      "symbols": {
+        "f": "frecuencia del tono emitido",
+        "fs": "frecuencia de muestreo: mediciones por segundo",
+        "n": "número de la medición: 0, 1, 2 …",
+        "N": "un número entero",
+        "fr": "frecuencia del tono que vuelve",
+        "step": "altura de un escalón, si la vibración va de −1 a 1",
+        "Q": "bits por valor",
+        "L": "cuánto queda el error de redondeo por debajo del tono",
+        "x": "el tono que sale de los números",
+        "t": "tiempo desde la primera medición",
+        "xn": "el valor medido n"
+      }
+    },
+    "checks": {
+      "cases": {
+        "sampling": {
+          "fold": {
+            "title": "Seis décimas se vuelven cuatro",
+            "setting": "6000 Hz, 10 000 mediciones por segundo.",
+            "reads": "Un tono a 0,6 de la frecuencia de muestreo tiene los mismos valores que uno a 0,4: 4000 Hz.",
+            "why": "Comprueba el pliegue en la mitad de la frecuencia de muestreo. Un error de sentido daría 6000 Hz."
+          },
+          "whistle": {
+            "title": "El silbido del principio",
+            "setting": "7000 Hz, 8000 mediciones por segundo.",
+            "reads": "Todos los tonos |f + N · fₛ| tienen los mismos valores, y vuelve el menor: |7000 − 8000| = 1000 Hz.",
+            "why": "Comprueba el ajuste con el que empieza la página."
+          },
+          "disc": {
+            "title": "El límite del CD",
+            "setting": "44 100 mediciones por segundo.",
+            "reads": "Un CD puede guardar tonos de hasta 22 050 Hz, la mitad de su frecuencia de muestreo.",
+            "why": "Comprueba el límite por debajo del cual un tono vuelve bien."
+          },
+          "sixteen": {
+            "title": "16 bits: 98 decibelios",
+            "setting": "997 Hz, 44 100 mediciones por segundo, 16 bits.",
+            "reads": "Con un tono pleno, el error de redondeo queda, según la regla, 98,09 dB más abajo.",
+            "why": "Comprueba el redondeo con números reales: la página suma 44 100 errores y llega a 98,15 dB. A 997 Hz, ninguna medición de un segundo cae en el mismo punto de la oscilación que otra."
+          },
+          "phone": {
+            "title": "El teléfono en bits",
+            "setting": "3400 Hz, 8000 mediciones por segundo, 8 bits.",
+            "reads": "8000 mediciones de 8 bits son 64 000 bits por segundo.",
+            "why": "Comprueba cuántos bits necesita el tono. El teléfono reparte los escalones de sus 8 bits de otra manera que esta página; la cantidad es la misma."
+          },
+          "one_bit": {
+            "title": "Un solo bit",
+            "setting": "997 Hz, 44 100 mediciones por segundo, 1 bit.",
+            "reads": "Con pocos escalones el error ya no se reparte por igual y la regla deja de valer: daría 7,78 dB, y en realidad son 6,44 dB.",
+            "why": "Comprueba el redondeo donde falla la regla práctica.",
+            "step": "Cada valor se convierte en +½ o −½. El error al cuadrado es de media ½ − 2/π + ¼ = 0,1134; el tono al cuadrado, ½. La razón de 4,41 son 6,44 dB."
+          }
+        }
+      },
+      "symbols": {
+        "sampling_fr": "tono que vuelve",
+        "sampling_f": "tono emitido",
+        "sampling_fs": "frecuencia de muestreo",
+        "sampling_N": "un número entero",
+        "sampling_fg": "mitad de la frecuencia de muestreo",
+        "sampling_L": "cuánto queda el error de redondeo por debajo del tono",
+        "sampling_Q": "bits por valor",
+        "sampling_R": "bits por segundo"
+      }
+    }
+  }
+}

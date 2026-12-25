@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "flywheel": {
+      "at": {
+        "train": "Ein Zug fährt in die Haltestelle ein und bremst. In gewöhnlichen Bremsen wird seine ganze Energie zu Wärme. Eine halbe Minute später fährt er wieder an und braucht fast dieselbe Energie noch einmal.",
+        "wheel": "Hier bremst der Zug mit seinen Motoren. Sie liefern dabei Strom, und der Strom dreht neben dem Gleis einen Ring hoch. Der Ring läuft in einem luftleeren Gehäuse, damit ihn die Luft nicht bremst. Fährt der Zug ab, treibt der Ring einen Generator und speist die Motoren.",
+        "you": "Sie wählen, woraus der Ring ist, wie schwer und wie gross er ist, und welcher Zug kommt. Finden Sie ein Rad, das den ganzen Halt auffängt."
+      },
+      "view_scene": "Oben der Zug auf dem Gleis, darunter ein Balken, der zeigt, wo seine Energie gerade ist, rechts der Ring in seinem Gehäuse",
+      "view_limit": "Die Energie je Kilogramm Ring über dem Tempo seines Rands, mit dem jetzigen Stand, der erlaubten Grenze und der Stelle, an der er reisst",
+      "view_materials": "Eine einzige Kurve für vier Werkstoffe; auf ihr je ein Kreuz, wo ein Ring daraus reisst: Edelstahl zuerst, Kohlefaser zuletzt",
+      "scene": {
+        "energy": "Energie des Zugs: {{n}} MJ",
+        "moving": "in der Fahrt: {{n}} MJ",
+        "wheel": "im Rad: {{n}} MJ",
+        "brakes": "Wärme der Bremsen: {{n}} MJ",
+        "lost": "unterwegs verloren: {{n}} MJ",
+        "train": "{{v}} km/h, {{m}} t",
+        "turns": "{{n}} U/min"
+      },
+      "chart": {
+        "axis_rim": "Tempo des Rands in m/s",
+        "tears": "reisst bei {{v}} m/s",
+        "limit_caption": "Was ein Kilogramm Ring enthält, je nach Tempo seines Rands. Der Punkt ist jetzt, der Kreis die erlaubte Grenze, beim Kreuz reisst der Ring."
+      },
+      "play": {
+        "title": "Den Zug auffangen",
+        "hint": "Lassen Sie den Zug bremsen und sehen Sie, wann das Rad voll ist. Tauschen Sie dann den Edelstahl gegen gleich viel Kohlefaser.",
+        "fit": "Passend machen",
+        "material": "Der Ring ist aus",
+        "materials": {
+          "steel": "Edelstahl",
+          "aluminium": "Aluminium",
+          "maraging": "Höchstfester Stahl",
+          "carbon": "Kohlefaser"
+        },
+        "caption": "Der Zug bremst, hält kurz und fährt allein mit dem ab, was im Rad ist; danach kommt der nächste. Im Bild dreht das Rad 200-mal langsamer als gerechnet, und der Halt ist verkürzt.",
+        "ring": "Masse des Rings",
+        "ring_hint": "Doppelt so schwer fasst doppelt so viel.",
+        "radius": "Radius des Rings",
+        "radius_hint": "Bei gleicher Masse fasst ein grösserer Ring nicht mehr. Er dreht nur langsamer.",
+        "tension": "Erlaubte Spannung",
+        "tension_hint": "In Prozent der Festigkeit. Bei 100 % reisst der Ring; der Abstand davor ist die Reserve bis zum Reissen.",
+        "train": "Masse des Zugs",
+        "train_hint": "Mit allen Fahrgästen.",
+        "speed": "Tempo vor dem Bremsen",
+        "speed_hint": "Doppelt so schnell bringt der Zug viermal so viel Energie mit.",
+        "train_energy": "Energie des Zugs",
+        "stored": "Davon höchstens im Rad",
+        "rpm": "Drehzahl dann",
+        "burst": "Der Ring reisst bei",
+        "per_kg": "Je kg bis zum Reissen",
+        "needed": "Für den ganzen Halt nötig",
+        "length": "Länge des Rings",
+        "length_note": "längs der Achse, Wand 1/10 des Radius",
+        "status": {
+          "fits": "Das Rad fängt den ganzen Halt auf: Es dreht dann {{rpm}}-mal in der Minute und ist zu {{strain}} % seiner Festigkeit gespannt. Allein damit kommt der Zug wieder auf {{back}} km/h.",
+          "full": "Das Rad ist voll, nachdem es {{taken}} % des Halts aufgenommen hat. Den Rest verheizen die Bremsen. Allein aus dem Rad kommt der Zug nur auf {{back}} km/h.",
+          "edge": "Ohne Reserve: Voll steht der Ring gerade vor dem Reissen."
+        }
+      },
+      "model": {
+        "intro": "Gerechnet wird ein dünner Ring: Seine ganze Masse sitzt am Rand. Nabe und Speichen sind in diesem Modell masselos.",
+        "energy": "Ein drehender Ring enthält so viel Energie wie dieselbe Masse, die mit dem Tempo seines Rands geradeaus fliegt.",
+        "tension": "Jedes Stück des Rings will geradeaus weiter. Auf dem Kreis halten es nur seine beiden Nachbarn, und so steht der ganze Ring unter Zug. Diese Spannung wächst mit dem Quadrat des Tempos.",
+        "tension_numbers": "Der Radius kommt darin nicht vor. Ein dünner Ring aus Edelstahl reisst, wenn sein Rand 251 m/s erreicht, ob er klein ist oder gross. Der kleine dreht dafür nur öfter.",
+        "per_kg": "Setzt man beides zusammen, fällt das Tempo heraus. Je Kilogramm enthält der Ring die halbe Spannung, geteilt durch die Dichte. Ist die Spannung gleich der Festigkeit, ist er so voll, wie er sein kann.",
+        "per_kg_numbers": "Edelstahl hält 505 MPa aus und wiegt 8000 kg je Kubikmeter: Das ergibt 32 kJ je Kilogramm. Ein Verbund aus Kohlefaser und Harz hält 1240 MPa bei 1580 kg je Kubikmeter: 392 kJ. Er ist so fest nur längs der Fasern, und darum wickelt man sie rundherum.",
+        "shape": "Für andere Formen gilt dasselbe mit einer anderen Zahl davor.",
+        "shape_numbers": "Für den dünnen Ring ist K = 0.5, für eine Scheibe von gleicher Dicke 0.606. Eine Scheibe aus demselben Stahl fasst also je Kilogramm 21 % mehr. Über K = 1 kommt keine Form.",
+        "standing": "Auch ein Rad, das nur wartet, verliert Energie in seinen Lagern: in gleichen Zeiten immer den gleichen Anteil, so nehmen wir an.",
+        "standing_numbers": "Räder auf mechanischen Lagern können in zwei Stunden 20 bis 50 % verlieren. Bei 50 % fehlen nach der halben Minute eines Halts keine 0.3 %, nach acht Stunden aber sind nur noch 6 % da. Mit den besten Anlagen sind 5 % am Tag möglich. Solche Räder sind für Minuten gut, kaum für Wochen.",
+        "bus": "In der Schweiz fuhren von 1953 bis 1960 zwei Busse mit einem Schwungrad an Bord, von Yverdon nach Grandson. An Haltestellen drehte man es mit Strom wieder hoch. Eine Scheibe von 1.6 m Durchmesser hat bei 3000 Umdrehungen in der Minute einen Rand, der rund 900 km/h schnell ist. Ein dünner Ring aus dem Edelstahl dieser Seite stünde dabei gerade vor dem Reissen, eine Scheibe daraus wäre erst zu 41 % belastet.",
+        "lake": "Für den Strom einer ganzen Stadt nimmt man etwas anderes:"
+      },
+      "symbols": {
+        "E": "Energie im Ring",
+        "I": "Trägheitsmoment des Rings",
+        "omega": "Drehgeschwindigkeit",
+        "m": "Masse des Rings",
+        "r": "Radius des Rings",
+        "v": "Tempo des Rands",
+        "sigma": "Spannung im Ring, höchstens seine Festigkeit",
+        "rho": "Dichte des Werkstoffs",
+        "K": "Formzahl: 0.5 beim dünnen Ring",
+        "Et": "Energie nach der Zeit t",
+        "E0": "Energie am Anfang",
+        "q": "Anteil, der in der Zeit T verloren geht",
+        "T": "Zeit, für die q gilt",
+        "t": "Zeit des Wartens",
+        "ER": "Energie im Ring während des Bremsens",
+        "ERfull": "Energie im Ring beim Halt",
+        "eta": "Anteil, der auf einem Weg ankommt: 0.922",
+        "M": "Masse des Zugs",
+        "u0": "Tempo des Zugs vor dem Bremsen",
+        "u": "Tempo des Zugs jetzt",
+        "a": "erlaubter Anteil der Festigkeit",
+        "u1": "Tempo des Zugs, wenn das Rad leer ist"
+      },
+      "computed": {
+        "system": "Hier ist keine Differentialgleichung nötig, es ist eine Buchhaltung der Energie. Der Zug bremst gleichmässig mit 1 m/s² und fährt ebenso an. In jedem Augenblick steckt seine Energie in der Fahrt, im Rad, in den Bremsen oder ist unterwegs verloren.",
+        "in": "Beim Bremsen kommt der Anteil η dessen, was der Zug abgibt, im Ring an, bis die erlaubte Spannung erreicht ist.",
+        "out": "Beim Anfahren geht noch einmal derselbe Anteil verloren. Aus dem Rest folgt das Tempo.",
+        "numbers": "Hin und zurück rechnen wir mit 85 %, dem Wert, den Wikipedia für Räder mit Magnetlagern im Hochvakuum nennt. Dass beide Wege gleich viel kosten, ist unsere Annahme. Ein Zug von 200 t bringt aus 38 km/h 11.1 MJ mit. Ein Ring aus 100 kg Kohlefaser fasst den ganzen Halt, und der Zug kommt aus dem Rad wieder auf 35 km/h. Derselbe Ring aus Edelstahl, zur Hälfte belastet, ist nach 15 % voll; es brauchte 651 kg.",
+        "left_out": "Weggelassen sind Nabe, Speichen, Lager und Gehäuse, die Dicke der Ringwand, die Ermüdung nach vielen Halten, die Kreiselkräfte und der Fahrwiderstand des Zugs. Unser Rad beginnt im Stillstand und gibt alles ab. Bei halber Drehzahl ist noch ein Viertel der Energie darin, und dieser Rest wäre nur mit immer grösserem Drehmoment ebenso schnell herauszuholen. Gerechnet wird bis zum Reissen. Weicher Edelstahl dehnt sich aber schon ab 207 MPa bleibend, bei weniger als der halben Festigkeit; ein wirkliches Rad müsste darunter bleiben."
+      },
+      "sweet": {
+        "answer": "Je Kilogramm passt die halbe Festigkeit hinein, geteilt durch die Dichte. Mehr nicht, wie gross der Ring auch ist und wie schnell er dreht. Alle Ringe liegen auf derselben Kurve: Gleiches Tempo am Rand heisst gleich viel Energie im Kilogramm. Der Werkstoff entscheidet nur, wie weit man auf ihr hinaufkommt, bevor der Ring reisst.",
+        "caption": "Energie je Kilogramm in kJ über dem Tempo des Rands. Beim Kreuz reisst ein dünner Ring aus diesem Werkstoff.",
+        "light": "Schwer zu sein hilft dabei nicht. Ein gleich grosser Ring aus doppelt so dichtem Stoff enthält beim selben Tempo zwar doppelt so viel Energie, zerrt aber auch doppelt so stark an sich selbst. Aluminium ist hier kaum fester als der Edelstahl, doch es wiegt nur gut ein Drittel und fasst je Kilogramm gut dreimal so viel. Kohlefaser fasst zwölfmal so viel.",
+        "real": "Gebaute Anlagen bleiben weit darunter: Wikipedia nennt als Beispiel 40 kJ je Kilogramm, etwa ein Zehntel dessen, was unser Ring aus Kohlefaser höchstens fasst. Ihr Rad braucht Reserve bis zum Reissen, und Nabe, Motor und Gehäuse wiegen mit."
+      }
+    },
+    "checks": {
+      "cases": {
+        "flywheel": {
+          "train": {
+            "title": "Ein Zug von 200 t bringt 11 MJ mit",
+            "setting": "100 kg Edelstahl, 200 t aus 38 km/h: der Anfang der Seite.",
+            "reads": "Die Bewegungsenergie des Zugs. Die Quelle nennt sie umgekehrt: So viel speichert ein Rad neben dem Gleis, und es reicht für diesen Zug bis zu diesem Tempo.",
+            "why": "Prüft, was der Zug mitbringt. Von Hand: 11.14 MJ; die Quelle rundet auf 11 und schreibt «approximately»."
+          },
+          "steel": {
+            "title": "Edelstahl reisst bei 31.6 kJ je Kilogramm",
+            "setting": "100 kg Edelstahl, erlaubt bis 100 % der Festigkeit.",
+            "reads": "Formzahl mal Festigkeit durch Dichte: die Grenze eines dünnen Rings.",
+            "why": "Prüft, was höchstens hineinpasst. Von Hand: 0.5 · 505/8 = 31.56 kJ/kg."
+          },
+          "carbon": {
+            "title": "Kohlefaser reisst erst bei 392 kJ je Kilogramm",
+            "setting": "100 kg Kohlefaser, erlaubt bis 100 % der Festigkeit.",
+            "reads": "Dieselbe Formel mit den Werten für den Verbund aus Kohlefaser und Harz.",
+            "why": "Prüft, dass Festigkeit durch Dichte entscheidet. Von Hand: 0.5 · 1240/1.58 = 392.4 kJ/kg."
+          },
+          "bus": {
+            "title": "Das Rad des Busses: am Rand 900 km/h",
+            "setting": "Radius 0.8 m, Edelstahl bis 100 %: Voll dreht dieser Ring 2999-mal in der Minute, fast genau wie das Rad im Bus.",
+            "reads": "Der Rand legt in jeder Umdrehung den ganzen Umfang zurück.",
+            "why": "Prüft den Zusammenhang von Drehzahl und Tempo am Rand. Von Hand: 251.3 m/s, also 905 km/h; die Quelle schreibt «etwa 900»."
+          },
+          "whole": {
+            "title": "Edelstahl für den ganzen Halt: 651 kg",
+            "setting": "Ein Ring von 651 kg, erlaubt bis 50 %; der Zug vom Anfang.",
+            "reads": "Was im Ring ankommt, geteilt durch das, was ein Kilogramm bei der erlaubten Spannung fasst.",
+            "why": "Prüft den Knopf «Passend machen». Von Hand: 10.27 MJ/15.78 kJ/kg = 651 kg.",
+            "step": "Die Quellen nennen Formzahl, Festigkeit und 85 % für hin und zurück. Hier kostet jeder Weg gleich viel, also kommt auf dem Hinweg √0.85 an. Halbe Spannung heisst halbe Energie."
+          },
+          "back": {
+            "title": "Aus dem Rad zurück auf 35 km/h",
+            "setting": "100 kg Kohlefaser, sonst wie am Anfang: Der ganze Halt passt hinein.",
+            "reads": "85 % der Energie kommen zurück. Das Tempo wächst mit der Wurzel aus der Energie.",
+            "why": "Prüft den ganzen Lauf vom Bremsen bis zum Weiterrollen. Von Hand: 38 · 0.922 = 35.03 km/h.",
+            "step": "Die Quelle nennt nur den Anteil der Energie. Aus ½·M·u₁² = 0.85 · ½·M·u₀² kürzt sich die Masse heraus."
+          }
+        }
+      },
+      "symbols": {
+        "flywheel_E": "Bewegungsenergie des Zugs",
+        "flywheel_Em": "Energie je Kilogramm Ring",
+        "flywheel_sigma": "Festigkeit des Werkstoffs",
+        "flywheel_n": "Umdrehungen je Sekunde",
+        "flywheel_M": "Masse des Zugs",
+        "flywheel_u0": "Tempo des Zugs vor dem Bremsen",
+        "flywheel_K": "Formzahl: 0.5 beim dünnen Ring",
+        "flywheel_rho": "Dichte des Werkstoffs",
+        "flywheel_v": "Tempo des Rands",
+        "flywheel_r": "Radius des Rings",
+        "flywheel_m": "Masse des Rings",
+        "flywheel_eta": "Anteil, der auf einem Weg ankommt: 0.922",
+        "flywheel_a": "erlaubter Anteil der Festigkeit",
+        "flywheel_u1": "Tempo des Zugs, wenn das Rad leer ist"
+      }
+    }
+  }
+}

@@ -10,6 +10,7 @@ import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
 import { useGlidingTones, type Voice } from "./doppler-sound";
+import { CHECKS } from "./checks/ramp";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RunPauseButton, SoundSwitch } from "./play-controls";
@@ -114,6 +115,7 @@ export function RampPage() {
   return (
     <ExhibitFrame
       exhibit="ramp"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.ramp.at.track")}</p>

@@ -7,7 +7,7 @@ The coasting tests carry a part that grows evenly with the speed, which the page
 are allowed five per cent.
 
 There is no time loop to check: the page draws the browser port (``simulate/cruising.ts``),
-held to this engine by ``engine-cases.json``.
+held to this engine by ``simulate/cases``.
 """
 
 from __future__ import annotations

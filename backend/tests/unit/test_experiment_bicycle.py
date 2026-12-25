@@ -9,7 +9,6 @@ cases' words (`experiments.checks.cases.bicycle.*`) is asserted here.
 
 from __future__ import annotations
 
-import json
 import math
 from dataclasses import replace
 from pathlib import Path
@@ -19,6 +18,7 @@ import pytest
 from staunlabor.domain import checks
 from staunlabor.domain.experiments import bicycle as e
 from staunlabor.domain.experiments import bicycle_figures, bicycle_stable, run_bicycle
+from tests.unit.written_files import words_of
 
 pytestmark = pytest.mark.unit
 
@@ -309,7 +309,7 @@ def test_a_case_s_setting_is_what_the_page_can_set(results: dict[str, checks.Res
 
 def test_the_catalogue_has_every_case_in_every_language() -> None:
     for lang in ("de-CH", "en", "es", "fr", "hu", "it", "zh"):
-        catalogue = json.loads((ROOT / f"frontend/src/shared/i18n/locales/{lang}.json").read_text(encoding="utf-8"))
+        catalogue = words_of(lang)
         cases = catalogue["experiments"]["checks"]["cases"]["bicycle"]
         for case in checks.cases("bicycle"):
             words = cases[case.key]

@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "triangles": {
+      "at": {
+        "lamp": "Una lámpara con una bombilla pequeña está delante de una pared, aquí a 2 m. En la pared hay pintado un mosaico de triángulos equiláteros, aquí de 40 cm de lado cada uno.",
+        "hold": "Usted sostiene un triángulo de cartón en la luz: equilátero, rectángulo, largo y estrecho u obtuso. Su sombra cae sobre la pared, casi siempre torcida y deformada.",
+        "any": "Inclínelo, gírelo y desplácelo hasta que su sombra cubra exactamente uno de los triángulos de la pared. Funciona con los cuatro, también con el largo y estrecho."
+      },
+      "view_scene": "La lámpara, el triángulo y la pared de lado y desde arriba",
+      "view_wall": "La pared de frente, con la sombra",
+      "view_map": "Qué formas de triángulo puede proyectar como equiláteras la luz de esta lámpara",
+      "scene": {
+        "lamp": "Lámpara",
+        "wall": "Pared"
+      },
+      "map": {
+        "corner": "{{corner}} 180°"
+      },
+      "play": {
+        "title": "Sostener el triángulo en la luz",
+        "hint": "Incline y gire el plano en el que sostiene el triángulo, y desplácelo hacia la lámpara o hacia la pared. La página coloca el triángulo en ese plano donde mejor cubre el corte del plano con la luz.",
+        "find": "Buscar posición",
+        "flat": "Ponerlo plano",
+        "triangle": "Triángulo",
+        "triangles": {
+          "equilateral": "Equilátero",
+          "right": "Rectángulo",
+          "thin": "Estrecho",
+          "obtuse": "Obtuso"
+        },
+        "tilt": "Inclinar",
+        "tilt_hint": "Positivo inclina el borde superior hacia la pared. A 0° el plano es paralelo a la pared.",
+        "turn": "Girar",
+        "turn_hint": "Positivo gira el borde derecho hacia la lámpara.",
+        "distance": "Distancia del plano a la lámpara",
+        "distance_hint": "Donde el plano cruza la perpendicular de la lámpara a la pared.",
+        "lamp": "Distancia de la lámpara a la pared",
+        "lamp_hint": "Cuanto más cerca de la pared está la lámpara, más se abre el abanico de su luz.",
+        "miss": "Mayor desviación",
+        "spread": "Abanico θ de la luz",
+        "mid": "Punto medio de AB en la sombra",
+        "cross": "Razón doble en la sombra",
+        "caption": "A la izquierda, la lámpara, su luz hacia los vértices del triángulo de la pared (líneas), donde el plano corta esa luz (discontinuo), su triángulo y su sombra. A la derecha, la pared de frente: el triángulo delante de la lámpara contorneado, la sombra con sus vértices A, B, C y el camino (discontinuo) hasta los vértices que deben cubrir.",
+        "cut": {
+          "sides": "El plano corta de la luz un triángulo de {{cut}} cm; el suyo mide {{held}} cm.",
+          "none": "El plano no alcanza la luz hacia el vértice {{corner}} del triángulo de la pared."
+        },
+        "poses": {
+          "none": "Desde esta lámpara no hay ninguna posición en la que la sombra de este triángulo cubra.",
+          "one": "Desde esta lámpara hay una posición en la que su sombra cubre.",
+          "some": "Desde esta lámpara hay {{n}} posiciones en las que su sombra cubre.",
+          "at": "Posición {{k}} de {{n}}."
+        },
+        "status": {
+          "covers": "La sombra cubre el triángulo de la pared: ningún vértice se desvía 5 mm.",
+          "misses": "La sombra se desvía del triángulo de la pared hasta {{miss}} cm.",
+          "behind": "El triángulo llega detrás de la lámpara y no proyecta una sombra entera.",
+          "wall": "El triángulo atraviesa la pared."
+        }
+      },
+      "trick": {
+        "caption": "Cada punto es una forma de triángulo con ángulos múltiplos enteros de 5°: arriba es grande el ángulo en A, a la izquierda el de B, a la derecha el de C, en el centro el triángulo equilátero. Relleno donde la luz de la lámpara a {{lamp}} m de la pared puede cortarlo: {{possible}} de {{all}}. Discontinuo, un ángulo igual al abanico θ = {{theta}}°; punteado, un ángulo recto. Los anillos son los cuatro triángulos de cartón, relleno el que se sostiene."
+      },
+      "sweet": {
+        "trick": "La luz solo conserva las rectas. Cada vértice de su triángulo proyecta su sombra donde su rayo llega a la pared; si los tres vértices están sobre los tres rayos hacia los vértices de uno de los triángulos de la pared, la sombra cubre ese triángulo. Lo que está cerca de la lámpara se hace grande; lo que está cerca de la pared, apenas: sostenido inclinado, un triángulo se estira en una dirección y casi nada en la otra.",
+        "numbers": "El triángulo largo y estrecho, de 15 cm de ancho y 60 cm de largo, cubre cuando está casi a lo largo de la luz: inclinado 70,9°, con la punta a 1,32 m y el lado corto a 0,755 m de la lámpara, o inclinado 84,1° hacia el otro lado, con la punta a solo 15,9 cm de la lámpara. No toda forma funciona: desde 2 m la luz hacia dos vértices se abre en θ = 11,4°, y un vértice sostenido junto a la lámpara tiene exactamente ese ángulo. El mapa encuentra toda forma con como mucho un ángulo menor que θ, 583 de 595, y ninguna con dos. El triángulo obtuso de 120° y dos ángulos de 30° solo funciona si la lámpara está al menos a 0,74 m de la pared; desde 0,5 m solo el equilátero encuentra una posición."
+      },
+      "model": {
+        "intro": "La lámpara es un punto, a H de la pared. Un punto de su triángulo, a z delante de la lámpara (a lo largo de la perpendicular a la pared) y a (x, y) de lado, proyecta su sombra donde la recta de la lámpara que pasa por él llega a la pared. Por el teorema de Tales:",
+        "shadow": "Lo que está más cerca de la lámpara crece, en el factor H/z. Sostenida a medio camino de la pared, la sombra es el doble de grande: al comienzo de la página mide 30 cm de ancho y se desvía del triángulo de la pared hasta 56,3 cm.",
+        "lines": "Las rectas siguen siendo rectas, y un triángulo vuelve a ser un triángulo. Las longitudes, los ángulos e incluso las razones de longitudes cambian en cuanto el triángulo está inclinado. Solo se conserva la razón doble de cuatro puntos de una recta, en el lado AB por ejemplo la de A, B, su punto medio M y el punto a un cuarto Q:",
+        "cross": "La razón doble: 3 en el cartón y de nuevo 3 en la sombra, esté como esté el triángulo. Los segmentos cuentan con su signo, positivos en un sentido de la recta.",
+        "midpoint": "El punto medio, en cambio, no sigue siendo el punto medio. Su sombra divide la sombra del lado en la razón de las profundidades z de sus extremos, un paso a partir de la fórmula de la sombra. Con la punta del triángulo estrecho a 15,9 cm de la lámpara, la sombra del punto medio de AB está al 82,6 % del camino desde A; en la otra posición, al 36,4 %.",
+        "pose_intro": "¿Cuándo cubre la sombra? Exactamente cuando cada vértice está sobre el rayo hacia el vértice correspondiente de la pared, a s₁, s₂ y s₃ de la lámpara. Los lados del triángulo unen esos puntos, y el teorema del coseno da tres ecuaciones para las tres distancias:",
+        "pose": "El problema de los tres puntos en perspectiva (P3P): dados los lados a, b, c y los ángulos α, β, γ entre los rayos en la lámpara, se buscan las distancias. Grunert lo redujo en 1841 a una ecuación de cuarto grado; tiene como mucho cuatro soluciones reales, casi siempre dos.",
+        "grunert": "Por eso casi siempre hay dos posiciones: el triángulo estrecho, el rectángulo y el obtuso tienen dos cada uno desde 2 m. El equilátero tiene cuatro: plano sobre la pared, donde es su propia sombra, y tres inclinados 13,2°, en los que dos vértices quedan en la pared y el tercero está a 1,934 m de la lámpara. Con la lámpara delante del centro del triángulo, los tres rayos están igual de separados, por el ángulo θ:",
+        "spread": "El abanico de la luz, el ángulo entre los rayos hacia dos vértices, del teorema del coseno en el triángulo lámpara–vértice–vértice. Cuanto más cerca de la pared está la lámpara, más se abre la luz.",
+        "numbers": "Desde 2 m, θ = 11,4°; desde 1 m, 22,5°; desde 0,5 m, 42,6°; y desde 4 m, 5,7°."
+      },
+      "computed": {
+        "system": "La página no necesita un bucle temporal: lo calcula todo en su navegador, con los mismos pasos que el motor de cálculo de la página. Para las posiciones recorre la tercera ecuación. Con los vértices 1 y 2 sobre sus rayos, a distancia c, un ángulo φ describe todas las posibilidades; la segunda ecuación da para ello dos distancias del vértice 3, y de la primera queda un resto r(φ):",
+        "walk": "La página recorre φ en 2000 pasos, para ambos signos, y divide a la mitad cada intervalo en el que el resto cambia de signo hasta que ya no se puede dividir. Dos soluciones más cercanas que un paso se le escapan; eso solo ocurre en el borde de lo posible, donde dos posiciones se juntan.",
+        "fit_intro": "Para que usted solo tenga que sostener el plano, la página coloca ella misma el triángulo en él: donde mejor cubre el corte del plano con la luz, cualquier vértice sobre cualquiera, con la cara o el dorso hacia la luz.",
+        "fit": "El giro ϑ que hace mínima la suma de los cuadrados de las distancias entre los vértices, y esa suma E: el problema de Procrustes en el plano, resuelto de forma cerrada. De las seis asignaciones de vértices y las dos caras, la página toma la de menor E.",
+        "left_out": "Se omite: el tamaño de la lámpara (un punto, así que sombras nítidas); el grosor del cartón; la mano en la luz; las medidas de los triángulos del museo, que su descripción no da (la página toma 40 cm para los de la pared). Una posición solo cuenta si cada vértice está entre la lámpara y la pared y el plano está inclinado o girado como mucho 89°."
+      },
+      "symbols": {
+        "xy_wall": "la sombra del punto en la pared, desde el centro del triángulo allí",
+        "xy": "el punto, de lado respecto a la perpendicular de la lámpara a la pared",
+        "z": "el punto delante de la lámpara, a lo largo de la perpendicular",
+        "H": "de la lámpara a la pared",
+        "AB": "dos vértices de su triángulo",
+        "MQ": "el punto medio de AB y el punto a un cuarto desde A",
+        "signed": "segmentos sobre la recta, con su signo",
+        "t": "dónde está la sombra del punto medio sobre la sombra de AB, como fracción desde A",
+        "zAB": "las profundidades de A y B delante de la lámpara",
+        "s": "las distancias de los vértices a la lámpara, a lo largo de sus rayos",
+        "abc": "los lados del triángulo, a = |BC|, b = |CA|, c = |AB|",
+        "angles": "los ángulos en la lámpara entre los rayos hacia los vértices 2 y 3, 1 y 3, 1 y 2",
+        "theta": "el abanico, el ángulo entre los rayos hacia dos vértices",
+        "R": "del centro del triángulo de la pared a un vértice",
+        "side": "el lado de los triángulos de la pared, 40 cm",
+        "phi": "el ángulo en el vértice 1 del triángulo lámpara–vértice 1–vértice 2",
+        "r": "el resto de la primera ecuación",
+        "x_held": "los vértices de su triángulo, desde su centroide",
+        "y_cut": "los vértices del corte, desde su centroide",
+        "vartheta": "el giro de su triángulo en el plano",
+        "E": "la suma de los cuadrados de las distancias entre los vértices"
+      }
+    },
+    "checks": {
+      "cases": {
+        "triangles": {
+          "parallel": {
+            "title": "Paralelo a la pared: un corte de 0,20 m",
+            "setting": "El comienzo de la página: el triángulo estrecho plano, el plano a 1 m de la lámpara, la lámpara a 2 m de la pared.",
+            "reads": "Dos rayos desde un punto S, cortados por dos paralelas: los segmentos sobre las paralelas guardan la razón de las distancias a S, |AC|/|BD| = |SA|/|SB|; con más rayos vale para cada segmento de las paralelas. El plano de la imagen está a una distancia f delante del centro de perspectiva.",
+            "why": "Comprueba dónde corta el plano la luz. A mano: 0,40 m · 1 m/2 m = 0,20 m. Un corte a la distancia equivocada o del tamaño equivocado se notaría aquí."
+          },
+          "grunert": {
+            "title": "La punta a 0,15894 m de la lámpara, de la ecuación de Grunert",
+            "setting": "El triángulo estrecho, de 15, 60 y 60 cm, en su segunda posición, con la punta hacia la lámpara; la lámpara a 2 m de la pared.",
+            "reads": "Grunert (1841) sustituye s₂ = u·s₁ y s₃ = v·s₁ en los tres teoremas del coseno y obtiene una ecuación de cuarto grado en v con los coeficientes A₄ a A₀; para cada solución v, (8) da u y (5) da s₁. Haralick y sus coautores escriben los coeficientes.",
+            "why": "Comprueba las posiciones de la página con una ecuación distinta de la que ella recorre. A mano: cos α = cos β = cos γ = 0,98026; la ecuación tiene la solución v = 4,75, con u = 4,75 y s₁ = 0,15894 m."
+          },
+          "two_poses": {
+            "title": "El triángulo rectángulo: dos posiciones",
+            "setting": "El triángulo rectángulo, de 30, 40 y 50 cm, en su primera posición; la lámpara a 2 m de la pared.",
+            "reads": "La ecuación de cuarto grado puede tener hasta cuatro soluciones reales; casi siempre da dos.",
+            "why": "Comprueba que la página no pierde ninguna posición ni inventa ninguna. A mano: contadas las soluciones v > 0 de la ecuación cuyas tres distancias son positivas y terminan antes de la pared: dos."
+          },
+          "four_poses": {
+            "title": "El triángulo equilátero inclinado: un vértice a 1,93382 m de la lámpara",
+            "setting": "El triángulo equilátero, de 40 cm, en su tercera posición, inclinado 13,2°; la lámpara a 2 m de la pared.",
+            "reads": "Los tres teoremas del coseno del problema P3P, Y² + Z² − YZp = b′² y así sucesivamente, con p = 2 cos α. Hasta cuatro soluciones reales.",
+            "why": "Comprueba que la página encuentra las cuatro posiciones, no solo la plana sobre la pared. A mano: ℓ = 2,01329 m, cos θ = 0,98026, s₁ = 0,96053 · 2,01329 m = 1,93382 m.",
+            "step": "Con dos vértices en la pared, s₂ = s₃ = ℓ, el lado entre ellos al cuadrado es 2ℓ²(1 − cos θ), y el teorema del coseno para s₁ queda s₁² − 2ℓ·cos θ·s₁ − ℓ²(1 − 2cos θ) = 0: s₁ = ℓ (plano sobre la pared) o s₁ = (2cos θ − 1)·ℓ."
+          },
+          "cross_ratio": {
+            "title": "La razón doble se conserva: 3",
+            "setting": "El triángulo estrecho en su segunda posición, como en el segundo caso.",
+            "reads": "La razón doble (A, B; C, D) = (AC·BD)/(BC·AD) de cuatro puntos de una recta, con segmentos con signo, se conserva en una proyección central; las longitudes y sus razones no.",
+            "why": "Comprueba la sombra del lado AB con su punto medio M y su punto a un cuarto Q. A mano: (½ · (−¾))/((−½) · ¼) = 3, en el cartón igual que en la pared."
+          },
+          "midpoint": {
+            "title": "El punto medio no sigue siendo el medio: al 0,82609 del camino",
+            "setting": "El triángulo estrecho en su segunda posición, como en el segundo caso.",
+            "reads": "Una proyección central no conserva las razones; solo se conserva la razón doble. Un punto (x̄, ȳ, z̄) cae en el plano de la imagen en (x̄/(1 − z̄/d), ȳ/(1 − z̄/d)).",
+            "why": "Comprueba la sombra del punto medio de AB. A mano, con las distancias de Grunert del segundo caso: 0,75498/(0,15894 + 0,75498) = 0,82609.",
+            "step": "De la fórmula de la proyección: el punto A + t·(B − A) proyecta su sombra a t·z_B/((1 − t)·z_A + t·z_B) del camino de A' a B', el punto medio por tanto a z_B/(z_A + z_B). Las profundidades son z = s·H/ℓ, con el mismo factor para los tres rayos."
+          }
+        }
+      },
+      "symbols": {
+        "tri_cut": "el lado del corte del plano con la luz",
+        "tri_side": "el lado de los triángulos de la pared",
+        "tri_d": "de la lámpara al plano",
+        "tri_H": "de la lámpara a la pared",
+        "tri_uv": "las distancias de los vértices 2 y 3 divididas por la del vértice 1",
+        "tri_A": "los coeficientes de Grunert, a partir de los lados y los ángulos",
+        "tri_K": "(a² − c²)/b²",
+        "tri_s1": "la distancia del vértice 1 a la lámpara",
+        "tri_abc": "los lados del triángulo, a = |BC|, b = |CA|, c = |AB|",
+        "tri_angles": "los ángulos en la lámpara entre los rayos",
+        "tri_N": "el número de posiciones",
+        "tri_s": "las distancias de los vértices a la lámpara",
+        "tri_ell": "de la lámpara a un vértice del triángulo de la pared",
+        "tri_theta": "el ángulo entre los rayos hacia dos vértices",
+        "tri_AB": "dos vértices del triángulo",
+        "tri_MQ": "el punto medio de AB y su punto a un cuarto desde A",
+        "tri_primes": "sus sombras",
+        "tri_signed": "segmentos sobre la recta, con su signo",
+        "tri_t": "la sombra del punto medio, como fracción del camino de A' a B'",
+        "tri_z": "las profundidades de A y B delante de la lámpara",
+        "tri_sAB": "las distancias de A y B a la lámpara"
+      }
+    }
+  }
+}

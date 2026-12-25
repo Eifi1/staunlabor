@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "mapleseed": {
+      "at": {
+        "seed": "A maple seed has a heavy nut and a single thin wing. Let go, it first simply falls. After a moment it starts to turn, without any engine, and now sinks at about walking pace.",
+        "you": "Here two equal seeds fall from the tree side by side. One of them turns. The other is only imagined: it stays flat and does not turn. You choose weight, wing, tree and wind."
+      },
+      "view_scene": "Two seeds falling from a tree, one turning, the other lying flat; their ways to the ground",
+      "view_wing": "The seed from above: the circle of its wing tip and the wing, driven inside, held back outside",
+      "view_start": "The sink speed of both seeds in the first moments after letting go",
+      "view_trick": "The turning effect of the air along the wing: inside it drives, outside it holds back, both areas are equal",
+      "scene": {
+        "time": "{{t}} s, shown ×{{pace}}",
+        "spinning": "turning",
+        "flat": "flat"
+      },
+      "wing": {
+        "drives": "inside, the air drives the wing",
+        "holds": "outside, it holds it back",
+        "caption": "Seen from above. The circle is the way of the wing tip. It lies round the centre of mass, and that sits near the nut."
+      },
+      "chart": {
+        "speed": "sink speed, m/s",
+        "foot": "time since letting go, s",
+        "caption": "The start of the fall. At first both fall about alike. Then the turning takes hold, and the one seed slows down again."
+      },
+      "trick": {
+        "drives": "drives",
+        "holds": "holds back",
+        "up": "turning effect of the air",
+        "foot": "place on the wing, from the axis (0) to the tip (100 %)",
+        "caption": "The two areas are equal. That is why the turning gets neither faster nor slower."
+      },
+      "play": {
+        "title": "Let two seeds fall",
+        "hint": "Which seed gets further? Then make the tree very low: is the height still enough to get turning?",
+        "caption": "The seeds are drawn far too large, and height and distance each have their own scale. The turning is drawn evenly and ten times too slow.",
+        "natural": "Norway maple",
+        "printed": "3D-printed copy",
+        "time": "Time since letting go",
+        "time_hint": "Stops the fall and moves it by hand.",
+        "mass": "Weight of the seed",
+        "mass_hint": "In the model a heavier seed sinks clearly faster. Real seeds make up for part of that.",
+        "area": "Area of the seed",
+        "area_hint": "Nut and wing together, seen from above.",
+        "length": "Length of the seed",
+        "length_hint": "With the same area, the length in this model changes only how fast it turns, not how fast it sinks.",
+        "height": "Height above the ground",
+        "wind": "Wind",
+        "wind_hint": "The same at every height.",
+        "sink": "Sink speed, turning",
+        "flat": "Sink speed, flat",
+        "turns": "Turns a second",
+        "tip": "Speed of the wing tip",
+        "settled": "Way until it turns steadily",
+        "settled_note": "up to {{v}} m/s before",
+        "air": "Time in the air",
+        "drift": "Distance with the wind",
+        "flat_note": "flat: {{v}} {{unit}}",
+        "circle": "The seed's share of its circle",
+        "status": {
+          "starting": "After {{t}} s: {{v}} m/s and {{n}} turns a second. The seed has not settled yet.",
+          "steady": "The turning seed sinks at {{v}} m/s: at {{n}} turns a second the air carries its weight.",
+          "flat_down": "The flat seed reached the ground {{u}} s after the start. The turning one is still {{h}} m up.",
+          "first_down": "The turning seed is already down, the flat one not yet: from so low, the turning came too late.",
+          "landed": "The turning seed was in the air for {{t}} s and came {{m}} m far, the flat one {{u}} s and {{w}} m.",
+          "too_low": "Too little height: the seed did not get to a steady turning. It was in the air for {{t}} s, the flat one {{u}} s."
+        }
+      },
+      "sweet": {
+        "why": "The seed turns because its weight sits at one end. It turns about its centre of mass, and that lies near the nut. So nearly the whole wing sticks out to one side. As the seed falls, the air comes from below. It pushes the wing not only up but also a little forward, and that pulls it round in a circle.",
+        "balance": "Still, it does not turn faster and faster. In this model the air drives only the inner 72 % of the wing. Further out the wing is so fast that the air holds it back. Soon the two cancel, and the turning stays the same.",
+        "brake": "And the turning brakes the fall. The wing tip meets the air 2.7 times as fast as the seed sinks, and at the same angle the push would grow with the square of that. So in this model the outer half carries 78 % of the weight. A flat, still leaf would have to be 2.3 times as large to brake as well.",
+        "tree": "That helps the tree. In this model the turning seed is on its way for 17 seconds from 18 m up, the flat one for 11. In a wind of 3 m/s it lands 44 instead of 29 m away."
+      },
+      "model": {
+        "intro": "When the seed falls steadily, the air carries it: its push upwards is as large as the weight. How well it brakes is summed up in a single number, the descent factor.",
+        "steady": "The sink speed depends on the weight per area. Twice the weight here means 1.41 times as fast. The formula is by Lentink and others (2009). For Norway maple a descent factor of about 3 was found.",
+        "wing": "Where does the 3 come from? The model cuts the wing into narrow strips. Each meets the air from below, because the seed sinks, and from ahead, because it turns.",
+        "speed": "The further out the strip lies, the faster the air meets it.",
+        "forces": "Across the oncoming air acts the lift, along it the drag. The lift raises the strip and pulls it forward; the drag raises it too and holds it back.",
+        "zero": "If the turning stays the same, driving and holding back cancel over the whole wing. The place where the one changes into the other then lies 72 % of the way to the tip.",
+        "fitted": "The numbers for lift and drag, 0.88 and 0.49, are not measured. They are chosen so that two values from measurements come out right: the descent factor 3 and a wing tip about 2.5 times as fast as the fall. That number is rounded and stands for natural and printed seeds together; the Norway maple alone came to 2.9. The seed owes its high lift to a small vortex that lies steadily over the wing's leading edge. Lentink and others measured it on enlarged models and confirmed it on real seeds.",
+        "real": "Measured, the Norway maple sank at 1.10 ± 0.24 m/s and turned about 13 times a second. The model gives 1.07 m/s and 10.5 turns. It turns more slowly mainly because it takes 2.5 for the tip instead of 2.9. In one respect real seeds do better: loaded with wax, they turned faster and flatter. The rule that was found, one fit over four maple species, gives only 1.09 times the speed for twice the weight. Depending on the species, they still turned at up to 1.3 to 2.25 times their weight.",
+        "drift": "The wind carries the seed along as long as it is in the air. On average 87 % of the wind's speed was measured, with a wide scatter of ± 39 percentage points. For the flat seed the page assumes the same number.",
+        "to_windturbine": "A wind turbine too is turned by wings the air meets at a slant. How much it can take from the wind is shown by:",
+        "to_parachute": "The same balance of air and weight with a canopy:"
+      },
+      "computed": {
+        "steps": "The steady fall is given by closed formulas: the sums over all strips can be worked out exactly. Only the start needs small steps in time, by Runge and Kutta's rule. Sink speed and turning change together.",
+        "system": "What is left of the weight makes the seed faster; what is left of the drive speeds up its turning. The moment of inertia follows from where the centre of mass lies, 28.5 % of the length from the heavy end: the page thinks of the nut as a point at the end of an even wing.",
+        "start": "So in the model the seed first falls at up to 1.69 m/s. After 0.7 s and 0.86 m, speed and turning differ by at most 5 % from their steady values. A transition of about 1 m was observed. In the first moments, when the air meets the wing broadside, the model is rough.",
+        "flat": "The flat seed is a plate square to the air. Its drag coefficient is 1.28, from a table by NASA. A real seed that did not turn would not stay like that: it is heavy at one end and would tip over.",
+        "left_out": "Left out are the flat cone the wing draws as it turns, how its tilt sets itself, the seed's own downwash as a flow of its own, and gusts and eddies in the wind."
+      },
+      "symbols": {
+        "v": "sink speed",
+        "m": "mass of the seed",
+        "g": "acceleration of gravity, 9.81 m/s²",
+        "rho": "density of the air, 1.22 kg/m³",
+        "S": "area of the seed",
+        "f": "descent factor, about 3",
+        "Omega": "turning rate in radians",
+        "R": "distance of the tip from the axis",
+        "Cw": "share of the wind's speed, 0.87",
+        "w": "wind speed",
+        "d": "distance with the wind",
+        "r": "distance of the strip from the axis",
+        "u": "speed at which the air meets the strip",
+        "I": "moment of inertia of the seed",
+        "T": "push of the air upwards",
+        "Q": "torque of the air",
+        "t": "time",
+        "tf": "time in the air",
+        "c": "width of the model wing",
+        "CL": "lift coefficient, 0.88",
+        "CD": "drag coefficient, 0.49",
+        "r0": "place up to which the air drives"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "mapleseed_v": "sink speed",
+        "mapleseed_m": "mass of the seed",
+        "mapleseed_g": "acceleration of gravity, 9.81 m/s²",
+        "mapleseed_rho": "density of the air, 1.22 kg/m³",
+        "mapleseed_S": "area of the seed",
+        "mapleseed_f": "descent factor, about 3",
+        "mapleseed_Omega": "turning rate in radians",
+        "mapleseed_R": "distance of the tip from the axis",
+        "mapleseed_Cw": "share of the wind's speed, 0.87",
+        "mapleseed_w": "wind speed",
+        "mapleseed_d": "distance with the wind",
+        "mapleseed_h": "height above the ground",
+        "mapleseed_z": "distance fallen until it sinks steadily",
+        "mapleseed_n": "turns a second",
+        "mapleseed_s": "place on the wing: 0 at the axis, 1 at the tip",
+        "mapleseed_s0": "place up to which the air drives",
+        "mapleseed_Cp": "drag coefficient of the plate, 1.28",
+        "mapleseed_q": "weight per area"
+      },
+      "cases": {
+        "mapleseed": {
+          "sink": {
+            "title": "Norway maple: 1.07 m/s",
+            "setting": "102.4 mg, 4.81 cm², that is 2.09 N/m².",
+            "reads": "The sink speed by Lentink's formula, with the descent factor 3.",
+            "why": "Checks the steady fall. Measured were 1.10 ± 0.24 m/s."
+          },
+          "printed": {
+            "title": "The printed seed: 14.9 turns a second",
+            "setting": "183.6 mg, 5.66 cm², 5 cm long.",
+            "reads": "The turns from the speed of the tip; compared with the measurement, 93.7 ± 14.4 rad/s.",
+            "why": "Checks the turning on another, heavier seed. The measurement's own scatter, 15 %, is allowed."
+          },
+          "drift": {
+            "title": "From the tree: 44 m away",
+            "setting": "Norway maple from 18 m up, wind 3 m/s.",
+            "reads": "The distance as the time of the fall times 87 % of the wind.",
+            "why": "Checks time and distance. The formula has the seed sink steadily from the start, the model lets it begin from rest. So 1 % is allowed."
+          },
+          "start": {
+            "title": "Until it turns steadily: about 1 m",
+            "setting": "Norway maple from 18 m up, let go at rest.",
+            "reads": "The way after which speed and turning are steady within 5 %; compared with the observation.",
+            "why": "Checks the start of the fall. “About 1 m” is a rough statement, and the 5 % are our choice. So 25 % is allowed."
+          },
+          "balance": {
+            "title": "Driven up to 72 % of the wing",
+            "setting": "Norway maple, the tip 2.5 times as fast as the fall.",
+            "reads": "The place where driving changes into holding back, summed from 20,000 strips.",
+            "why": "Checks that the turning really keeps up: driving and holding back must cancel.",
+            "step": "Each strip turns with s · u · (C_L − C_D · 2.5 s), where u is the speed of the air there. The sum over all strips must be naught. That fixes the ratio of C_L to C_D and so the place s₀ where the bracket is naught."
+          },
+          "flat": {
+            "title": "Flat and without turning: 1.64 m/s",
+            "setting": "Norway maple, 102.4 mg, 4.8 cm².",
+            "reads": "The sink speed of a plate square to the air, as heavy and as large as the seed.",
+            "why": "Checks the comparison by which the page measures what the turning is worth.",
+            "step": "In the steady fall the push of the air on the plate, ½ · ρ · v² · S · 1.28, equals the weight m · g. Solved for v, that gives the formula."
+          }
+        }
+      }
+    }
+  }
+}

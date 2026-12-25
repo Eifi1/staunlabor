@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "iondrive": {
+      "at": {
+        "ships": "Zwei gleiche Raumschiffe starten im leeren Weltraum nebeneinander. Das eine hat ein chemisches Triebwerk, das Treibstoff verbrennt. Das andere hat ein Ionentriebwerk: Es lädt die Atome des Gases Xenon elektrisch auf und schleudert sie mit einer hohen Spannung nach hinten. Geladene Atome heissen Ionen.",
+        "page": "Masse, Tank und Ionentriebwerk sind die der Raumsonde Dawn, die 2007 zu den Himmelskörpern Vesta und Ceres startete. Das chemische Triebwerk bekommt gleich viel Treibstoff. Sie lassen das Rennen laufen und verändern Spannung, Leistung und Massen."
+      },
+      "view_scene": "Zwei Raumschiffe im Rennen, darunter der Schub des Ionentriebwerks als Papierblätter",
+      "view_chart": "Diagramm: Tempo beider Schiffe über den Tagen",
+      "view_trick": "Diagramm: Schub über dem Ausströmtempo bei gleicher Leistung",
+      "scene": {
+        "day": "Tag {{day}}",
+        "chemical": "Chemisch",
+        "ion": "Ionen",
+        "lane": "{{v}} km/s · {{s}} Mio. km",
+        "unit": "Mio. km",
+        "sheets": "Schub {{mn}} mN, so viel wie {{n}} Blatt Papier"
+      },
+      "play": {
+        "title": "Lassen Sie das Rennen laufen",
+        "hint": "An welchem Tag holt das Ionenschiff das andere ein? Danach verändern Sie die Spannung.",
+        "caption": "Der Massstab wächst mit dem Weg des vorderen Schiffs. Darum bleibt es am rechten Rand stehen. Die Farbe im Schiff zeigt, was noch im Tank ist. Ein Blatt ist A4-Büropapier von 80 g/m² und wiegt 5 g.",
+        "day": "Tag",
+        "day_hint": "Seit dem Start. Das Rennen geht mindestens so weit, bis der Xenontank leer ist.",
+        "voltage": "Spannung",
+        "voltage_hint": "Sie beschleunigt die Ionen. Dawns Triebwerk arbeitete bei vollem Schub mit 1100 V.",
+        "power": "Elektrische Leistung",
+        "power_hint": "Sie kommt aus Solarzellen. 2325 W waren bei Dawns Triebwerk die höchste Stufe.",
+        "xenon": "Treibstoff je Schiff",
+        "xenon_hint": "Xenon für das Ionentriebwerk, gleich viele Kilogramm Treibstoff für das chemische.",
+        "ship": "Schiff ohne Treibstoff",
+        "ship_hint": "Bei Dawn 793 kg: 1218 kg beim Start weniger 425 kg Xenon.",
+        "dawn": "Wie Dawn",
+        "slow": "Langsamer Strahl",
+        "fast": "Schneller Strahl",
+        "thrust_tile": "Schub",
+        "ion_tile": "Tempo eines Ions",
+        "exhaust_tile": "Ausströmtempo, im Mittel",
+        "beam_tile": "Strom im Strahl",
+        "flow_tile": "Xenon pro Tag",
+        "burn_tile": "Xenontank leer am Tag",
+        "level_tile": "Gleich schnell am Tag",
+        "end_tile": "Tempo mit leerem Tank",
+        "need_tile": "Chemisch nötig für dieses Tempo",
+        "status": {
+          "start": "Beide Schiffe stehen bereit. Das chemische Triebwerk schiebt mit {{chemical}} N, das ist {{times}}-mal so stark wie die {{mn}} mN des Ionentriebwerks.",
+          "behind": "Das chemische Triebwerk brannte nur {{min}} Minuten. Sein Schiff fliegt {{chemical}} km/s und liegt {{lead}} Mio. km vorn. Das Ionenschiff ist bei {{v}} km/s und wird immer schneller.",
+          "faster": "Das Ionenschiff ist jetzt schneller, {{v}} gegen {{chemical}} km/s. Es liegt aber noch {{lead}} Mio. km zurück. Um den Tag {{day}} holt es das andere ein.",
+          "faster_empty": "Der Xenontank ist leer. Das Ionenschiff fliegt mit {{v}} km/s weiter und ist schneller als das andere mit {{chemical}} km/s. Es liegt noch {{lead}} Mio. km zurück und holt es um den Tag {{day}} ein.",
+          "ahead": "Das Ionenschiff liegt {{lead}} Mio. km vorn, fliegt {{v}} km/s und schiebt noch immer. Es hat {{kg}} kg Xenon verbraucht.",
+          "over": "Der Xenontank ist leer. Mit {{v}} km/s ist das Ionenschiff {{times}}-mal so schnell wie das andere. Für dieses Tempo hätte das chemische Triebwerk {{need}} t Treibstoff gebraucht."
+        }
+      },
+      "chart": {
+        "axis_speed": "Tempo, km/s",
+        "axis_day": "Tage seit dem Start",
+        "caught": "eingeholt",
+        "chemical": "chemisch",
+        "ion": "Ionen",
+        "caption": "Das chemische Triebwerk gibt sein ganzes Tempo am ersten Tag. Das Ionentriebwerk legt jeden Tag ein wenig zu, und immer etwas mehr, weil das Schiff leichter wird. Erst lange nachdem es gleich schnell ist, holt es das andere ein."
+      },
+      "trick": {
+        "axis_thrust": "Schub, mN",
+        "axis_exhaust": "Ausströmtempo, km/s",
+        "caption": "Immer 2325 W, von 400 bis 2500 V, in diesem Modell: Je schneller der Strahl, desto schwächer der Schub."
+      },
+      "sweet": {
+        "fast": "Ein Raumschiff stösst sich an dem ab, was es nach hinten wirft. Je schneller es wirft, desto mehr Tempo gewinnt es aus jedem Kilogramm. Das chemische Triebwerk wirft mit rund 3 km/s, Dawns Ionentriebwerk im Mittel mit 31 km/s. Darum wird das Ionenschiff mit gleich viel Treibstoff zehnmal so schnell. Im leeren Weltraum zählt am Ende nicht, wie stark ein Triebwerk schiebt, sondern wie schnell es wirft.",
+        "weak": "Schwach ist der Schub aus demselben Grund. Ein schneller Strahl kostet viel Energie, und die kommt hier aus Solarzellen, nicht aus dem Treibstoff. Bei gleicher Leistung schiebt ein schnellerer Strahl darum schwächer: 114 mN bei 500 V, 68 mN bei 2500 V. Mit 500 V holt das Ionenschiff das andere schon am Tag 311 ein, erreicht aber nur 8.9 km/s. Mit 2500 V dauert es bis zum Tag 538, dafür sind es am Ende 19.8 km/s.",
+        "earth": "Von der Erde abheben kann ein Ionentriebwerk nicht: Sein Schub trägt keine 10 Gramm. Für die 489 N des chemischen Triebwerks brauchte ein solcher Ionenstrahl rund 12 Millionen Watt. Auch Dawn musste zuerst eine gewöhnliche Rakete ins All bringen."
+      },
+      "model": {
+        "intro": "Im Triebwerk verliert jedes Xenonatom ein Elektron und ist danach positiv geladen. Zwischen zwei feinen Gittern liegt eine Spannung, die das Ion nach hinten reisst. Ein zweiter Strahl gibt die Elektronen wieder dazu, sonst würde sich das Schiff aufladen und die Ionen zurückziehen.",
+        "ion": "So schnell ist ein Ion, das durch die Spannung gefallen ist: Die elektrische Energie wird ganz zu Bewegung. Bei 1100 V sind es 40.2 km/s.",
+        "thrust": "Der Schub ist die Masse der Ionen pro Sekunde mal ihr Tempo. Der Strom sagt, wie viele Ionen es sind, und wird von der Leistung begrenzt. Der Faktor γ zieht ab, was der Strahl verliert, weil er auseinanderläuft und einige Ionen doppelt geladen sind.",
+        "exhaust": "Etwa ein Fünftel des Xenons entweicht in diesem Modell, ohne je ein Ion gewesen zu sein. Darum zählt für das Schiff im Mittel nur ein Ausströmtempo von 30.7 km/s.",
+        "fitted": "Zwei Zahlen sind angepasst: ε = 221 V und η = 0.796. Damit stimmen Schub und Verbrauch von Dawns Triebwerk auf seiner höchsten Stufe, 92.7 mN und 3127 s in der Tabelle der NASA. Wir nehmen sie überall gleich an, auch dort, wo das Triebwerk nie lief.",
+        "jet": "Dasselbe, von der Energie her gesehen: Pₛ ist die nutzbare Leistung im Strahl, hier 1414 W. Strom mal Spannung wären 1936 W; der Rest nützt dem Schub nicht, weil der Strahl auseinanderläuft und etwas Xenon langsam entweicht. Bei gleicher nutzbarer Leistung heisst doppelt so schnell halb so stark.",
+        "rocket": "Die Raketengleichung sagt, wie viel Tempo das Schiff gewonnen hat, wenn seine Masse von m₀ auf m gesunken ist. Der Schub kommt darin nicht vor. Hier werden es 13.2 km/s, mit dem chemischen Triebwerk 1.31 km/s.",
+        "dawn": "Die echte Dawn hatte bis Juni 2018 rund 416 kg Xenon verbraucht und damit ihr Tempo zusammengezählt um fast 11.5 km/s verändert. Das Triebwerk lief dafür 51 250 Stunden, fast sechs Jahre. Unser Modell kommt mit gleich viel Xenon auf 12.8 km/s in 4.4 Jahren, weil es immer volle Leistung hat. Weit weg von der Sonne liefern Solarzellen weniger. Ein chemisches Triebwerk hätte für 11.5 km/s in diesem Modell rund 33 Tonnen Treibstoff gebraucht.",
+        "to_staging": "Was die Raketengleichung beim Start von der Erde verlangt, zeigt",
+        "to_lightsail": "Ganz ohne Treibstoff schiebt"
+      },
+      "computed": {
+        "way": "Der Verbrauch pro Sekunde bleibt gleich, die Masse sinkt also gleichmässig. Aus der Raketengleichung folgt dann der Weg in geschlossener Form, ohne kleine Zeitschritte. Ist der Tank leer, fliegt das Schiff mit gleichem Tempo weiter.",
+        "solved": "Den Tag, an dem beide gleich schnell sind, gibt die umgestellte Raketengleichung: Tag 196. Den Tag des Einholens sucht die Seite durch Halbieren: Tag 390. Beide Schiffe sind dann 44 Millionen Kilometer weit. Das chemische Triebwerk ist das R-4D, das in den Apollo-Raumschiffen die Lage regelte, mit 489 N und 312 s spezifischem Impuls, also 3.06 km/s.",
+        "left_out": "Weggelassen ist die Sonne. Dawn brauchte ihren Schub vor allem, um von ihr wegzusteigen und bei Vesta und Ceres abzubremsen. Auch die Solarzellen fehlen, die ein chemisches Schiff nicht mitschleppen müsste, ebenso der Treibstoff der kleinen Steuerdüsen (bei Dawn Hydrazin) und die Abnutzung der Gitter. Ob ein Triebwerk bei 400 V so viel Strom schafft oder 2500 V aushält, prüft das Modell nicht."
+      },
+      "symbols": {
+        "vi": "Tempo eines Ions",
+        "e": "Ladung eines Ions, eine Elementarladung",
+        "V": "Spannung zwischen den Gittern",
+        "M": "Masse eines Xenonatoms",
+        "T": "Schub",
+        "gamma": "Anteil, der vom Schub bleibt, 0.958",
+        "I": "Strom der Ionen im Strahl",
+        "P": "elektrische Leistung des Triebwerks",
+        "eps": "Aufwand, um die Ionen zu machen, 221 V",
+        "ve": "mittleres Ausströmtempo",
+        "eta": "Anteil des Xenons, der als Ionen austritt, 0.796",
+        "Ps": "nutzbare Leistung im Strahl, T·vₑ/2",
+        "v": "gewonnenes Tempo",
+        "m0": "Masse am Anfang, mit vollem Tank",
+        "m": "Masse im Moment",
+        "s": "Weg seit dem Start",
+        "t": "Zeit seit dem Start",
+        "mdot": "verbrauchte Masse pro Zeit"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "iondrive_vi": "Tempo eines Ions",
+        "iondrive_e": "Ladung eines Ions, eine Elementarladung",
+        "iondrive_V": "Spannung zwischen den Gittern",
+        "iondrive_M": "Masse eines Xenonatoms",
+        "iondrive_T": "Schub",
+        "iondrive_gamma": "Anteil, der vom Schub bleibt, 0.958",
+        "iondrive_I": "Strom der Ionen im Strahl",
+        "iondrive_P": "elektrische Leistung des Triebwerks",
+        "iondrive_eps": "Aufwand, um die Ionen zu machen, 221 V",
+        "iondrive_v": "gewonnenes Tempo",
+        "iondrive_ve": "mittleres Ausströmtempo",
+        "iondrive_m0": "Masse am Anfang, mit vollem Tank",
+        "iondrive_mdot": "verbrauchte Masse pro Zeit",
+        "iondrive_t": "Zeit seit dem Start",
+        "iondrive_vc": "Tempo des chemischen Schiffs nach dem Brennen",
+        "iondrive_Isp": "spezifischer Impuls des chemischen Triebwerks",
+        "iondrive_g0": "Normfallbeschleunigung, 9.80665 m/s²",
+        "iondrive_m1": "Masse mit leerem Tank"
+      },
+      "cases": {
+        "iondrive": {
+          "ion": {
+            "title": "Ein Ion bei 1100 V: 40.2 km/s",
+            "setting": "Das Triebwerk von Dawn mit 1100 V.",
+            "reads": "Das Tempo eines Xenon-Ions, das durch die Spannung gefallen ist.",
+            "why": "Daraus folgt, wie sparsam das Triebwerk ist. Das Lehrbuch schreibt dieselbe Formel mit gerundeten Konstanten, darum weichen die Werte um 0.04 % ab."
+          },
+          "nstar": {
+            "title": "Dawns Triebwerk: 92.7 mN",
+            "setting": "1100 V und 2325 W, die höchste Stufe.",
+            "reads": "Der Schub, verglichen mit der Tabelle des Triebwerks.",
+            "why": "Der Strom von 1.76 A ist angepasst, die Formel für den Schub nicht. Sie trifft den Wert auf 0.5 %."
+          },
+          "xips": {
+            "title": "Ein anderes Triebwerk: 165 mN",
+            "setting": "1200 V und 3 A im Strahl; dafür braucht das Modell 4263 W.",
+            "reads": "Der Schub, verglichen mit dem des Triebwerks XIPS von Fernmeldesatelliten.",
+            "why": "An dieses Triebwerk ist im Modell nichts angepasst. Trotzdem stimmt der Schub auf 0.5 %."
+          },
+          "leg": {
+            "title": "Dawns erste 270 Tage mit Schub: 1.81 km/s",
+            "setting": "Dawn mit 1218 kg am Start, 270 Tage voller Schub.",
+            "reads": "Das gewonnene Tempo, verglichen mit dem Flug. Das Triebwerk lief an 270 Tagen, 85 % der ersten Flugphase.",
+            "why": "Hier muss das Modell einen echten Flug treffen. Auch der Verbrauch passt: 70 kg im Modell, weniger als 72 kg bei Dawn."
+          },
+          "chemical": {
+            "title": "Dasselbe Schiff chemisch: 1.31 km/s",
+            "setting": "1218 kg, davon 425 kg Treibstoff, am ersten Tag.",
+            "reads": "Das Tempo des chemischen Schiffs nach dem Brennen.",
+            "why": "Es ist das Tempo, an dem sich das Ionenschiff misst. Es folgt aus der Raketengleichung und dem spezifischen Impuls des R-4D."
+          },
+          "level": {
+            "title": "Gleich schnell am Tag 196",
+            "setting": "Beide Schiffe wie Dawn, am Tag 196.",
+            "reads": "Der Tag, an dem das Ionenschiff so schnell ist wie das chemische.",
+            "why": "Von diesem Tag an holt das Ionenschiff auf. Keine Quelle nennt ihn, wir leiten ihn aus den beiden Triebwerken her.",
+            "step": "Die Raketengleichung nach der verbrauchten Masse aufgelöst: Für 1.31 km/s müssen 51 kg Xenon weg sein. Bei 0.26 kg pro Tag dauert das 196 Tage."
+          }
+        }
+      }
+    }
+  }
+}

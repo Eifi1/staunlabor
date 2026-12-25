@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "spinner": {
+      "at": {
+        "spinner": "Ein Fidget-Spinner ist ein Kugellager mit drei Gewichten darum herum. Man hält ihn in der Mitte zwischen Daumen und Finger, gibt ihm einen Schubs, und er läuft und läuft. Dreht man dabei die Hand um, drückt er plötzlich gegen die Finger.",
+        "page": "Hier stossen Sie ihn an und sehen zu, wie er ausläuft: in Luft, in dünner Luft oder ganz ohne. Sie bestimmen, wie schwer die Gewichte sind, wie weit aussen sie sitzen und wie schnell die Hand umdreht."
+      },
+      "view_scene": "Ein Spinner mit drei Gewichten zwischen Daumen und Finger, der Arm kommt von links; dreht die Hand um, zeigen zwei Pfeile, wohin er die Finger schiebt",
+      "view_chart": "Drehzahl über der Zeit: zuerst fällt sie steil, dann immer flacher bis zum Stillstand",
+      "view_trick": "Drei Läufe im Vergleich: Doppelt so schnell angestossen läuft der Spinner nur wenig länger, mit doppelt so schweren Gewichten viel länger",
+      "units": {
+        "seconds": "s",
+        "minutes": "min",
+        "hours": "h",
+        "rpm": "U/min"
+      },
+      "scene": {
+        "rpm": "{{n}} U/min",
+        "push": "Druck: {{g}} g auf 2 cm"
+      },
+      "chart": {
+        "axis": "Umdrehungen in der Minute",
+        "foot": "Zeit, Stillstand nach {{time}}",
+        "caption": "Der Punkt zeigt den jetzigen Moment. Offene Kreise: Messung von Somogyi und anderen (2021), aus ihrem Diagramm abgelesen. Sie stehen nur beim Spinner vom Anfang, in Luft und bei 17 kPa."
+      },
+      "trick": {
+        "start": "wie am Anfang: {{time}}",
+        "fast": "doppelt so schnell: {{time}}",
+        "heavy": "doppelt so schwere Gewichte: {{time}}",
+        "foot": "Zeit in Sekunden",
+        "caption": "Drei Läufe dieses Modells in Luft. Schwerere Gewichte bringen viel mehr als ein kräftigerer Schubs."
+      },
+      "play": {
+        "title": "Stossen Sie ihn an",
+        "hint": "Drehen Sie die Hand um, solange er schnell ist. Machen Sie dann die Gewichte schwerer: Um wie viel länger läuft er?",
+        "caption": "Blick von vorn und etwas von oben, der Arm kommt von links. Der Spinner ist 12-mal langsamer gezeichnet, als er dreht. Solange die Hand umdreht, läuft alles noch viermal langsamer. Je länger die Pfeile, desto stärker der Druck.",
+        "turn_over": "Hand umdrehen",
+        "air": "Luft",
+        "air_sea": "wie im Zimmer",
+        "air_thin": "dünn (17 kPa)",
+        "air_none": "keine",
+        "start_rpm": "Schubs",
+        "start_rpm_hint": "So schnell dreht er am Anfang. Jede Änderung stösst ihn neu an.",
+        "weight_g": "Masse eines Gewichts",
+        "weight_g_hint": "Er hat drei davon; der Körper wiegt dazu 15 g.",
+        "distance_mm": "Abstand der Gewichte",
+        "distance_mm_hint": "Von der Achse bis zur Mitte eines Gewichts. Weiter aussen bewahren sie mehr Schwung, bremsen aber auch stärker in der Luft.",
+        "bearing": "Reibung im Lager",
+        "bearing_hint": "1 ist das gemessene Lager, 0.5 bremst halb so stark.",
+        "turn_s": "Zeit zum Umdrehen",
+        "turn_s_hint": "So lange braucht die Hand für eine halbe Drehung.",
+        "stop": "Laufzeit",
+        "turns": "Umdrehungen bis zum Stillstand",
+        "energy": "Energie des Schubses",
+        "inertia": "Trägheitsmoment",
+        "bearing_share": "Davon nimmt das Lager",
+        "air_share": "Davon nimmt die Luft",
+        "ratio": "Luft gegen Lager am Anfang, Verhältnis der Bremsen",
+        "torque": "Drehmoment beim Umdrehen, am Anfang",
+        "status": {
+          "runs": "Nach {{time}} dreht er mit {{rpm}} U/min. Er läuft noch {{left}}.",
+          "stands": "Er steht, nach {{time}} und {{turns}} Umdrehungen.",
+          "push": "Die Hand dreht um, und er drückt so stark, als hingen {{g}} g an einem Hebel von 2 cm: Ein Finger wird nach vorn geschoben, der andere zurück.",
+          "no_push": "Die Hand dreht um, und nichts drückt: Der Spinner steht."
+        }
+      },
+      "sweet": {
+        "answer": "Warum dreht er so lange? Weil viel Schwung in ihm steckt und wenig daran zehrt. Die Gewichte sitzen weit aussen, wo jedes Gramm am meisten zählt. Und im Lager rollen Kugeln, statt dass Metall auf Metall schleift: Seine immer gleiche Bremse wirkt beim Spinner dieser Seite so schwach, als hinge ein einziges Gramm an einem Hebel von einem Millimeter.",
+        "flick": "Ein kräftigerer Schubs hilft wenig. Doppelt so schnell gestartet, trägt der Spinner viermal so viel Energie, läuft in diesem Modell aber nur 12 Sekunden länger, 111 statt 99. Das meiste holt sich die Luft, denn ihr Widerstand wächst mit dem Quadrat der Drehzahl. Doppelt so schwere Gewichte bringen dagegen 83 Sekunden, wenn das Lager sie gleich leicht trägt, wie hier angenommen ist."
+      },
+      "model": {
+        "intro": "Wie schwer sich etwas in Drehung versetzen und wieder anhalten lässt, sagt sein Trägheitsmoment I. Jedes Gramm zählt darin mit dem Quadrat seines Abstands von der Achse.",
+        "inertia": "Drei Gewichte und dazu der leichte Körper, hier eine gleichmässige Scheibe. Beim Spinner vom Anfang ergibt das 363 g cm². Mit den Gewichten bei 22 statt 28 mm steht er im Modell nach 73 s, bei 45 mm nach 162 s.",
+        "brakes": "Drei Bremsen: eine des Lagers, die immer gleich stark ist, eine des Lagers, die mit der Drehzahl wächst, und die der Luft, die mit dem Quadrat der Drehzahl wächst. Am Anfang bremst die Luft 1.9-mal so stark wie das Lager, bei einem Viertel der Drehzahl nicht einmal mehr ein Drittel so stark. Darum fällt die Kurve zuerst steil und dann flach.",
+        "measured": "Die drei Bremsen sind an eine Messung angepasst. Anikó Somogyi und drei Kollegen brachten einen Spinner mit einem Motor auf 110 rad/s, das sind 1050 U/min, und liessen ihn in einer Kammer auslaufen: fünfmal in Luft und fünfmal bei 17 kPa, einem Sechstel des Luftdrucks. In der dünnen Luft lief er etwa 40 s länger; im Modell sind es 30. Alle abgelesenen Punkte trifft das Modell auf 60 U/min genau. Doch in Luft stand der wirkliche Spinner schon nach etwa 80 s still, hier erst nach 99: Gegen Ende bremst ein echtes Lager stärker, als die drei Zahlen es können.",
+        "exponential": "Oft heisst es, die Drehzahl falle exponentiell. Das täte sie, wenn es nur die Bremse gäbe, die mit der Drehzahl wächst, und dann stünde er nie ganz still. Zum Stehen bringt ihn die Bremse, die immer gleich stark bleibt.",
+        "energy": "Die Energie des Schubses: 0.22 J, genug, um den 51 g schweren Spinner 44 cm hochzuheben. Im Modell nimmt das Lager 48 % davon, die Luft 52 %.",
+        "hand_intro": "Ein Kreisel wehrt sich nicht dagegen, bewegt zu werden, sondern dagegen, dass seine Achse kippt. Genau das geschieht, wenn die Hand umdreht.",
+        "hand": "So gross ist das Drehmoment, wenn die Hand gleichmässig in der Zeit T umdreht. Bei voller Drehzahl und einer halben Sekunde sind es 25 mN m, so viel wie 128 g an einem Hebel von 2 cm. Der ganze Spinner wiegt nicht halb so viel. Das Drehmoment steht quer zur Achse des Spinners und quer zum Arm. Darum spüren es die Finger als Druck längs des Arms: Einer wird nach vorn geschoben, der andere zurück. Dreht die Hand wieder zurück, ist es umgekehrt.",
+        "swivel": "Was derselbe Druck auf einem Drehstuhl bewirkt, zeigt:",
+        "flywheel": "Wie viel Energie in ein grosses Rad passt, zeigt:"
+      },
+      "computed": {
+        "system": "Durch I geteilt, bleibt eine Gleichung für die Winkelgeschwindigkeit allein, dω/dt = −(a + b ω + c ω²). Sie hat eine geschlossene Lösung, die Seite braucht dafür keine Zeitschritte.",
+        "speed": "Die Winkelgeschwindigkeit nach der Zeit t. Beim Spinner vom Anfang sind a = 0.28, b = 0.0128 und c = 0.00027. Ist D negativ, steht tan an der Stelle von tanh und |D| an der von D.",
+        "stop": "Der Moment, in dem ω null wird. Die Umdrehungen und die Anteile an der Energie summiert die Seite danach in 400 Schritten.",
+        "assumed": "Gewogen haben die Forscher ihren Spinner nicht. Diese Seite nimmt drei Gewichte von je 12 g an, 22 mm breit und 28 mm von der Achse, dazu einen Körper von 15 g, und lässt sie so auslaufen wie den gemessenen. Alle Angaben in g, J und N m hängen an dieser Wahl. Ändern Sie die Gewichte, bleiben die Drehmomente des Lagers gleich, auch wenn ein echtes Lager unter mehr Last etwas stärker bremst. Die Bremse der Luft wächst mit dem Druck und mit der dritten Potenz des Abstands.",
+        "left_out": "Weggelassen sind das Wackeln und das Geräusch, die Wärme im Lager, die Luft, die der Spinner mit sich zieht, und der Ruck, mit dem eine Hand ihre Drehung beginnt und beendet. Eine echte Hand gibt nach und dreht nicht ganz gleichmässig."
+      },
+      "symbols": {
+        "I": "Trägheitsmoment",
+        "m": "Masse eines Gewichts",
+        "r": "Radius eines Gewichts, 11 mm",
+        "d": "Abstand von der Achse zur Mitte eines Gewichts",
+        "mK": "Masse des Körpers, 15 g",
+        "omega": "Winkelgeschwindigkeit; 1 U/min sind 0.105 rad/s",
+        "t": "Zeit seit dem Schubs",
+        "M0": "Drehmoment des Lagers, das immer gleich bleibt",
+        "k1": "Bremse des Lagers, die mit ω wächst",
+        "k2": "Bremse der Luft, die mit ω² wächst",
+        "E": "Energie der Drehung",
+        "w0": "Winkelgeschwindigkeit am Anfang",
+        "M": "Drehmoment auf die Hand",
+        "L": "Drehimpuls, längs der Achse, so gross wie I ω",
+        "T": "Zeit, in der die Hand umdreht",
+        "a": "M₀ geteilt durch I",
+        "b": "k₁ geteilt durch I",
+        "c": "k₂ geteilt durch I",
+        "q": "gestauchte Zeit",
+        "D": "entscheidet zwischen tanh und tan",
+        "ts": "Laufzeit bis zum Stillstand",
+        "qs": "q im Moment des Stillstands"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spinner": {
+          "longer": {
+            "title": "In dünner Luft: etwa 40 s länger",
+            "setting": "Spinner vom Anfang, 1050 U/min, Luft von 17 kPa.",
+            "reads": "Wie viel länger er bei 17 kPa läuft als in Luft, gemessen.",
+            "why": "Hält das Modell an die Messung, an die es angepasst ist: Es kommt auf 30 s. Die Lücke entsteht am Ende des Laufs, wo das echte Lager stärker bremst."
+          },
+          "turned": {
+            "title": "Bis zum Stillstand: 485 Umdrehungen",
+            "setting": "Spinner vom Anfang, 1050 U/min, in Luft.",
+            "reads": "Der Winkel am Ende der fünf Läufe in Luft, etwa 3050 rad, aus dem Diagramm abgelesen.",
+            "why": "Prüft die Summe über den ganzen Lauf. Das Modell hat 474. Unabhängig ist das nicht, denn seine Bremsen stammen aus derselben Messung."
+          },
+          "inertia": {
+            "title": "Das Trägheitsmoment: 363 g cm²",
+            "setting": "Drei Gewichte von 12 g bei 28 mm, Körper 15 g.",
+            "reads": "Scheiben, mit dem Satz von Steiner auf die Achse umgerechnet.",
+            "why": "Alles andere hängt an dieser Zahl. Die Gewichte selbst sind gewählt, nicht gemessen."
+          },
+          "energy": {
+            "title": "Die Energie des Schubses: 0.22 J",
+            "setting": "Spinner vom Anfang, 1050 U/min.",
+            "reads": "Halbes Trägheitsmoment mal Quadrat der Winkelgeschwindigkeit, 110 rad/s.",
+            "why": "Das ist der Vorrat, den Lager und Luft unter sich aufteilen."
+          },
+          "hand": {
+            "title": "Die Hand dreht um: 25 mN m",
+            "setting": "Spinner vom Anfang, 1050 U/min, eine halbe Drehung in 0.5 s.",
+            "reads": "Drehimpuls mal Winkelgeschwindigkeit der Hand, die Achsen im rechten Winkel.",
+            "why": "Prüft den Druck auf die Finger: Es ist die Formel der Präzession, nach dem Drehmoment aufgelöst."
+          },
+          "bare": {
+            "title": "Ganz ohne Luft: 140 s",
+            "setting": "Spinner vom Anfang, 1050 U/min, keine Luft.",
+            "reads": "Wie lange er läuft, wenn nur das Lager bremst.",
+            "why": "Ohne Luft ist die Lösung ein Logarithmus. Die Formel der Seite muss dasselbe geben.",
+            "step": "Ohne Luft gilt dω/dt = −(a + b ω). Daraus folgt dt = −dω/(a + b ω), summiert von ω₀ bis 0: t = ln(1 + b ω₀/a)/b. Mit a = 0.28 rad/s², b = 0.0128 1/s und ω₀ = 109.96 rad/s sind das 140.3 s."
+          }
+        }
+      },
+      "symbols": {
+        "spinner_t17": "Laufzeit bei 17 kPa und bei 101 kPa",
+        "spinner_N": "Umdrehungen bis zum Stillstand",
+        "spinner_I": "Trägheitsmoment",
+        "spinner_m": "Masse eines Gewichts",
+        "spinner_r": "Radius eines Gewichts",
+        "spinner_d": "Abstand der Gewichte von der Achse",
+        "spinner_mK": "Masse des Körpers",
+        "spinner_E": "Energie der Drehung",
+        "spinner_w0": "Winkelgeschwindigkeit am Anfang",
+        "spinner_M": "Drehmoment auf die Hand",
+        "spinner_T": "Zeit, in der die Hand umdreht",
+        "spinner_ts": "Laufzeit bis zum Stillstand",
+        "spinner_a": "immer gleiche Bremse des Lagers, durch I geteilt",
+        "spinner_b": "mit ω wachsende Bremse des Lagers, durch I geteilt"
+      }
+    }
+  }
+}

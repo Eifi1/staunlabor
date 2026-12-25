@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "photonkey": {
+      "at": {
+        "photons": "Anna titkos kulcsot küld Bennek, nullák és egyesek véletlen sorát. Minden számjegy egyetlen fényrészecskében, egy fotonban ül: abban az irányban, amelyben rezeg.",
+        "crosses": "Annának ehhez két szűrőkeresztje van: a + a vízszintesnek és a függőlegesnek, a × a két ferde iránynak. Ben nem tudja, melyiket veszi Anna, és a sajátját találomra választja. Utána nyíltan megmondják egymásnak, melyik keresztjük volt, de azt nem, melyik számjegy. Ha ugyanaz volt, megtartják a számjegyet.",
+        "you": "Ön középen ül, és hallgatózik. Olvasson el egy fotont, és küldje tovább. A végén Anna és Ben hangosan összeveti a számjegyek egy részét, és akkor kiderül, hagyott-e Ön nyomot."
+      },
+      "view_scene": "Egy foton útja Annától a hallgatózón át Benig, a szűrőkkel és a számjegyekkel; alatta az összevetett bitek",
+      "view_table": "Az utolsó fotonok táblázata: Anna, a hallgatózó és Ben szűrője és bitje, és hogy mi lett belőlük",
+      "view_errors": "A hibás bitek aránya a hallgatózó szűrőjének szöge szerint: a +-nál nő, a ×-nél csökken, átlagban mindig 25%",
+      "view_left": "Ami a kulcsból marad, a hibás bitek aránya szerint: 100%-ról 11%-nál nullára csökken",
+      "scene": {
+        "anna": "Anna",
+        "listener": "Hallgatózó",
+        "ben": "Ben",
+        "bit": "Bit: {{bit}}",
+        "passes": "átengedi",
+        "dropped": "Különböző kereszt: a bit kiesik.",
+        "same": "Azonos kereszt, azonos bit.",
+        "wrong": "Azonos kereszt, és mégis különböző bit!"
+      },
+      "table": {
+        "anna_filter": "Anna: kereszt",
+        "anna_bit": "Anna: bit",
+        "listener_filter": "Hallgatózó: szűrő",
+        "listener_bit": "Hallgatózó: bit",
+        "ben_filter": "Ben: kereszt",
+        "ben_bit": "Ben: bit",
+        "result": "Összevetés",
+        "caption": "Az utolsó nyolc foton, a legújabb jobbra. Szürke alapon azok, amelyeknél Annának és Bennek ugyanaz a keresztje volt. ✓: azonos bit, ✗: különböző bit, pont: kiesik."
+      },
+      "errors": {
+        "upright": "bitek +-szal",
+        "slanted": "bitek ×-tel",
+        "mean": "mind együtt",
+        "axis": "A hallgatózó szűrőjének szöge a +-hoz képest",
+        "caption": "A megtartott bitek közül hány hibás, ha a hallgatózó minden fotont elolvas, a szűrője szöge szerint. 0° a +, 45° a ×."
+      },
+      "left": {
+        "axis": "Hibás bitek aránya",
+        "limit": "11%: vége",
+        "all": "mind lehallgatva",
+        "caption": "A bitek mekkora része marad titkos kulcsnak Shor és Preskill bizonyítása szerint. 5% hibánál még 43%, 11%-tól már semmi."
+      },
+      "play": {
+        "title": "Hallgatózás a vonalon",
+        "hint": "Olvassa el a következő fotont +-szal vagy ×-tel, vagy engedje át. Vagy küldjön sokat, és hagyja a hallgatózót az Ön beállításai szerint dolgozni.",
+        "burst": "Egyszerre {{photons}}",
+        "caption": "A kettős nyíl mutatja, hogyan rezeg a foton: vízszintesen vagy jobbra felfelé ferdén 0-t jelent, függőlegesen vagy balra felfelé ferdén 1-et. A négyzetek a hangosan összevetett bitek: pipa, ha azonosak, kereszt piros alapon, ha különböznek.",
+        "hand": "A következő foton",
+        "hands": {
+          "upright": "olvasás +-szal",
+          "slanted": "olvasás ×-tel",
+          "pass": "átengedés"
+        },
+        "filter": "A hallgatózó szűrője",
+        "filters": {
+          "coin": "+ vagy × érmével",
+          "fixed": "rögzített szög"
+        },
+        "filter_deg": "Szűrőjének szöge",
+        "filter_deg_hint": "0° a + kereszt, 45° a × kereszt. A jel, 22,5°, pontosan közöttük van.",
+        "read_pct": "Lehallgatott fotonok",
+        "read_pct_hint": "A fotonok mekkora részét olvassa el a hallgatózó. A többit érintetlenül hagyja.",
+        "compared": "Hangosan összevetett bitek",
+        "compared_hint": "A megtartott bitek közül ennyit mond meg egymásnak nyíltan Anna és Ben. Ezek utána már nem titkosak; a kulcs a többiből lesz.",
+        "noise_pct": "A vonal saját hibái",
+        "noise_pct_hint": "Száz bitből ennyit fordít meg maga a vonal. A jel, 11%, a titkos kulcs határa.",
+        "theory": "Az elmélet szerint",
+        "error": "Hibás a megtartott bitek között",
+        "once": "Minden összevetett bit azonos: egyszer ennyi esetből",
+        "tries": "eset",
+        "learned": "Amit egy megtartott bitről tud",
+        "bit": "bit",
+        "key_left": "Kulcsnak marad",
+        "status": {
+          "none": "Még egyetlen foton sincs úton.",
+          "waiting": "Elküldve: {{sent}}. Annának és Bennek még egyszer sem volt azonos keresztje.",
+          "clean": "Összevetve: {{compared}}, nincs különbség. Ha valaki minden fotont elolvas, ez {{odds}} esetből legfeljebb egyszer fordul elő.",
+          "caught": "Összevetve: {{compared}}, ebből különbözik: {{wrong}}. Ennek a vonalnak nincsenek saját hibái, tehát valaki hallgatózott. A kulcsot eldobják.",
+          "high": "Összevetve: {{compared}}, ebből különbözik: {{wrong}}, vagyis {{rate}}%. Ez több mint 11%: a kulcsot eldobják, akár a vonal a hibás, akár a hallgatózó.",
+          "low": "Összevetve: {{compared}}, ebből különbözik: {{wrong}}, vagyis {{rate}}%. Nem látszik, hogy a vonal volt-e vagy a hallgatózó. Anna és Ben a rosszabbat feltételezi, és megrövidíti a kulcsot."
+        }
+      },
+      "model": {
+        "intro": "A szűrő olyan kérdést tesz fel a fotonnak, amelyre két válasz lehetséges: hosszában vagy keresztben? Utána a foton úgy rezeg, ahogyan válaszolt; ami előtte volt, elveszett.",
+        "pass": "Annak a valószínűsége, hogy a foton a szűrő mentén lép ki. Ha a kereszt jól áll, a válasz biztos. Ha 45°-kal elfordult, olyan, mint egy pénzfeldobás.",
+        "sift": "Anna és Ben egymástól függetlenül választja a keresztjét, ezért átlagosan minden második fotonnál azonos. Hallgatózó és vonalhiba nélkül ezek a bitek mind megegyeznek.",
+        "quarter": "A hibásak aránya a megtartott bitek között, ha a hallgatózó minden fotont elolvas. Az első tag a +-szal küldött bitekre vonatkozik, a második a ×-tel küldöttekre; együtt minden szögnél ugyanannyit adnak (levezetve). Ha érme dönt a + és a × között, az is egynegyed.",
+        "unseen": "Annak a valószínűsége, hogy n összevetett bit mind megegyezik, bár minden fotont elolvastak.",
+        "unseen_numbers": "20 bitnél ez 1000 esetből 3, 72 bitnél már csak egymilliárdból egy. Teljesen kizárva sosincs.",
+        "noise": "Egy valódi vonal maga is hibázik, és egy hibás bitről senki sem látja, honnan ered. Anna és Ben a legrosszabbat feltételezi: minden hiba a hallgatózótól származik. Kijavítják a hibákat, és addig rövidítik a kulcsot, amíg ő már szinte semmit sem tud róla.",
+        "left": "A bitek ekkora része marad titkos kulcsnak Peter Shor és John Preskill bizonyítása (2000) szerint. 11% hibánál nulla.",
+        "fibre": "Az üvegben a legtöbb foton elvész. 2018-ban egy, a Genfi Egyetem köré szerveződő csoport számolt be ilyen kulcsról 421 km feltekercselt üvegszálon át, egy rokon eljárással. 71,9 decibel veszteségnél valamivel több mint 15 millió fotonból egy érkezik meg; körülbelül négy másodpercenként maradt egy titkos bit. Erősítő nem segít: egy ismeretlen fotont kellene lemásolnia, és ezt a kvantummechanika kizárja.",
+        "history": "Az eljárást Charles Bennett és Gilles Brassard javasolta 1984-ben; róluk kapta a BB84 nevet. A szakirodalomban Annát, Bent és a hallgatózót Alice-nek, Bobnak és Eve-nek hívják. 2007 októberében Genf kanton az ID Quantique cég készülékével védte azt a vonalat, amelyet a svájci szövetségi választások szavazatszámlálásánál használtak."
+      },
+      "computed": {
+        "draws": "Időlépésekre nincs szükség. Minden fotonhoz nyolc véletlen szám kell: Anna bitje, a keresztje, hogy olvas-e a hallgatózó, az érméje, a válasza, Ben keresztje, Ben válasza, és hogy a vonal megfordítja-e a bitet. A véletlengenerátor kezdőszámmal indul (Mulberry32), ezért minden foton külön is kiszámolható.",
+        "both": "A hallgatózó és a vonal együtt: egy bit akkor hibás, ha a kettő közül pontosan az egyik fordította meg.",
+        "first": "Itt az első megtartott biteket vetik össze. A valóságban akkor sorsolják ki őket, amikor már minden foton megérkezett, különben a hallgatózó éppen ezeket hagyná békén. Ráadásul 20 bitből a hibák aránya csak durván becsülhető; egy valódi kulcshoz sokkal hosszabb sorok kellenek.",
+        "left_out": "Kimaradt, hogy a valódi fényforrások néha két fotont küldenek egyszerre; ilyenkor a hallgatózó az egyiket megtarthatja. Az itteni ráadásul minden fotont azonnal megmér. Shor és Preskill bizonyítása mindent megenged neki, amit a kvantummechanika, de tökéletes forrást tételez fel. Hogy méréskor mi történik, azt a modell nem mondja meg, csak azt, melyik válasz milyen gyakran jön.",
+        "genuine": "Az utána következő beszélgetést bárki hallhatja, de senki sem hamisíthatja meg. Különben a hallgatózó mindkettőjüknél a másiknak adná ki magát, mint a csaló itt: „Titok, amelyben mindenki füle hallatára állapodnak meg”. Ott egy nehéz számítás védi a kulcsot, itt a mérés."
+      },
+      "sweet": {
+        "trick": "A hallgatózónak találgatnia kell. Egy fotonon nem látszik, hogy +-szal vagy ×-tel küldték-e, és elolvasni csak egyszer lehet. Minden másodiknál a rossz keresztet veszi; utána a foton az ő irányában rezeg, nem az Annáéban. Ha most Ben Anna keresztjével kérdez, az ilyen esetek felében hibás bitet kap. Ez összesen átlagosan egynegyed.",
+        "between": "És ha a szűrőt a kettő közé állítja? 22,5°-nál 100 bitből még 85-öt is helyesen olvas, az egyik kereszttel csak 75-öt. Nem megy vele semmire: Ben válasza az ő fotonjaira ugyanolyan bizonytalan, és megint egynegyed hibás. Ha a szűrőt a + felé fordítja, kíméli a +-os biteket, és annál többet ront el a ×-esekből.",
+        "price": "Az olvasásnak tehát ára van. Egy elolvasott foton átlagosan legfeljebb fél bitet árul el neki, és minden negyedik megtartott bitet hibássá tesz. Ha csak minden tizediket olvassa el, csupán minden negyvenedik hibás; 20 összevetett bitnél ez tíz esetből hatszor nem tűnik fel. Cserébe szinte semmit sem tud."
+      },
+      "symbols": {
+        "P": "annak valószínűsége, hogy a szűrő mentén lép ki",
+        "alpha": "az irány, amelyben a foton rezeg",
+        "beta": "a szűrő szöge",
+        "e": "a hibásak aránya a megtartott bitek között",
+        "phi": "szűrőjének szöge a +-hoz képest",
+        "U": "annak valószínűsége, hogy nem mutatkozik különbség",
+        "n": "az összevetett bitek száma",
+        "r": "a bitek kulcsnak megmaradó része",
+        "h": "entrópia: mennyire bizonytalan egy e arányban hibás bit",
+        "q": "a hallgatózó által megfordított arány",
+        "f": "a vonal által megfordított arány",
+        "p": "az általa elolvasott fotonok aránya"
+      }
+    },
+    "checks": {
+      "cases": {
+        "photonkey": {
+          "half": {
+            "title": "Azonos kereszt: minden második foton",
+            "setting": "Senki sem hallgatózik, hibátlan vonal.",
+            "reads": "Ben csak a fotonok feléből kap használható bitet, azokból, amelyeknél eltalálta a jó keresztet.",
+            "why": "A keresztek választását ellenőrzi kisorsolt fotonokon. 40 000-ből 50,0% marad meg."
+          },
+          "quarter": {
+            "title": "Minden foton +-szal olvasva: egynegyed hibás",
+            "setting": "A hallgatózó minden fotont elolvas, szűrője 0°-on rögzítve.",
+            "reads": "Ha valaki minden fotont ugyanazzal a kereszttel olvas el és pótol, akkor az Anna keresztjével olvasott bitek egynegyede hibás Bennél.",
+            "why": "A hallgatózást ellenőrzi fotonról fotonra. Mintegy 20 000 megtartott bitből 24,6% hibás, a véletlen játékán belül egynegyed."
+          },
+          "learned": {
+            "title": "Amit megtud: legfeljebb fél bit",
+            "setting": "A hallgatózó minden fotont elolvas, + vagy × érmével.",
+            "reads": "A kereszt kihirdetése előtt végzett mérés átlagosan sosem ad fél bitnél többet fotononként.",
+            "why": "Azt ellenőrzi, mit hoz a hallgatózás. Kézzel: a jó kereszttel egész bitet tud meg, a rosszal semmit; a kettő egyformán gyakori."
+          },
+          "seventytwo": {
+            "title": "72 bit: egymilliárdból egyszer",
+            "setting": "A hallgatózó minden fotont elolvas, 72 bitet vetnek össze.",
+            "reads": "Ahhoz, hogy egy hallgatózót 0,999999999 valószínűséggel leleplezzenek, 72 bitet kell összevetni.",
+            "why": "Az észrevétlenség esélyét ellenőrzi. Kézzel: (3/4)⁷² = 1,01·10⁻⁹. 2% megengedett, mert a forrás egész bitekre kerekít."
+          },
+          "limit": {
+            "title": "11% hibától nincs kulcs",
+            "setting": "Senki sem hallgatózik, a vonal a bitek 11%-át megfordítja.",
+            "reads": "Az eljárás addig működik, amíg a bitek kevesebb mint 11%-a hibás; ott 1 − 2h(e) eléri a nullát.",
+            "why": "A kulcs maradékának képletét ellenőrzi. Az oldal megkeresi a nullahelyét, és 0,1100-at talál."
+          },
+          "between": {
+            "title": "Szűrő pontosan középen: megint egynegyed",
+            "setting": "A hallgatózó minden fotont elolvas, szűrője 22,5°-on rögzítve.",
+            "reads": "Egyetlen foton cos²(α − β) valószínűséggel jut át egy szűrőn, különben elnyelődik.",
+            "why": "Azt ellenőrzi, hogy semmilyen szög nem menti meg. Kézzel: c = cos² 22,5° = 0,8536, tehát 1 − 0,7286 − 0,0214 = 0,25.",
+            "step": "22,5°-nál a szűrője mindkét kereszthez képest egyformán ferde. Ben bitje akkor helyes, ha mindkét szűrő jól válaszol, c², vagy mindkettő rosszul, (1 − c)². Ami marad, hibás."
+          }
+        }
+      },
+      "symbols": {
+        "photonkey_k": "a megtartott fotonok aránya",
+        "photonkey_e": "a hibásak aránya a megtartott bitek között",
+        "photonkey_I": "amit egy megtartott bitről megtud, bitben",
+        "photonkey_U": "annak valószínűsége, hogy nem mutatkozik különbség",
+        "photonkey_n": "az összevetett bitek száma",
+        "photonkey_h": "entrópia: mennyire bizonytalan egy e arányban hibás bit",
+        "photonkey_c": "annak valószínűsége, hogy egy szűrő jól válaszol",
+        "photonkey_phi": "a szűrő szöge a kereszthez képest"
+      }
+    }
+  }
+}

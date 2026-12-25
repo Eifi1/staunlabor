@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "flicker": {
+      "at": {
+        "lamp": "Un ancien tube fluorescent varie cent fois par seconde sur le réseau, et qui le regarde sans bouger les yeux ne le voit généralement pas. Un film de 24 images par seconde vacillerait si le projecteur ne montrait pas chaque image deux fois.",
+        "you": "Ici, vous réglez la vitesse, la luminosité et la force des variations d’une lampe, et vous voyez ce qu’il en reste dans l’œil. Rien ne vacille sur cette page : la lumière est dessinée comme une courbe."
+      },
+      "view_scene": "En haut, la lumière de la lampe en courbe au fil du temps ; en bas, la variation qui en reste dans l’œil, devant une bande grise pour tout ce qui est trop faible",
+      "view_chart": "La limite à partir de laquelle la lampe semble calme, selon sa luminosité, avec la lampe réglée comme point",
+      "view_gaze": "Une petite lampe dans le noir : un point quand le regard est au repos, une traînée d’images séparées quand il saute",
+      "view_trick": "La plus petite variation visible selon le nombre de variations par seconde, pour trois lampes de luminosité différente",
+      "scene": {
+        "lamp": "Lumière de la lampe",
+        "window": "{{ms}} ms",
+        "eye": "Ce qu’il en reste dans l’œil",
+        "band": "trop faible pour être vu"
+      },
+      "chart": {
+        "rate": "variations par seconde (Hz)",
+        "above": "votre lampe : {{n}} Hz ↑",
+        "flickers": "vacille",
+        "luminance": "luminosité, cd/m²",
+        "caption": "Sous la ligne, la lumière vacille ; au-dessus, elle semble calme. Le point est votre lampe. Au-delà de 80 Hz, il reste au bord supérieur."
+      },
+      "trick": {
+        "swing": "variation nécessaire",
+        "lamps": "lampes de 2, 20 et 200 cd/m²",
+        "rate": "variations par seconde (Hz)",
+        "caption": "Avec quelle force une lumière doit varier en douceur pour être tout juste vue. Là où une ligne arrive en haut, même tout allumer et tout éteindre ne suffit plus."
+      },
+      "gaze": {
+        "title": "Faites sauter le regard",
+        "hint": "La même lampe, petite et dans le noir. Réglez 100 Hz plus haut : trop rapide pour vaciller. Qu’en fait le regard qui saute ?",
+        "caption": "Voilà comment la lumière tombe sur la rétine. Que vous voyiez aussi les images séparées dépend de la lampe et de vous. Si elles sont très serrées, la traînée paraît continue sur le dessin aussi.",
+        "rest": "regard au repos",
+        "jumping": "regard qui saute",
+        "field": "10° du champ visuel",
+        "speed": "Vitesse du regard",
+        "speed_hint": "Lors de larges sauts du regard, on a mesuré des pointes d’environ 450 degrés par seconde en moyenne.",
+        "spacing": "Écart de deux images",
+        "spacing_note": "à {{rate}} Hz"
+      },
+      "play": {
+        "title": "Amenez la lumière au calme",
+        "hint": "Augmentez le nombre de variations jusqu’à ce que la lumière semble calme. Rendez ensuite la lampe dix fois plus faible.",
+        "caption": "Au ralenti. En bas, l’échelle s’adapte : plus la bande grise est mince, plus le vacillement se voit. Le retard dans l’œil n’est pas dessiné.",
+        "shape": "Variation",
+        "hard": "Allumé et éteint",
+        "soft": "Douce",
+        "film": "24 images de film",
+        "twice": "Chaque image deux fois",
+        "mains": "Lampe sur le réseau",
+        "to_limit": "À la limite",
+        "rate": "Variations par seconde",
+        "rate_hint": "Une fois clair et une fois sombre font une variation.",
+        "luminance": "Luminosité moyenne",
+        "luminance_hint": "200 cd/m² correspond à peu près à un écran. Les deux boutons de film règlent 20, car un écran de cinéma est bien plus sombre.",
+        "swing": "Force de la variation",
+        "swing_hint": "100 % signifie que la lampe s’éteint complètement chaque fois.",
+        "limit": "Calme dès",
+        "limit_note": "dans ce modèle",
+        "limit_never": "ne vacille visiblement à aucun rythme",
+        "needed": "Tout juste visible",
+        "needed_note": "variation douce à ce rythme",
+        "needed_over": "même une variation douce complète ne suffit pas",
+        "retina": "Lumière sur la rétine",
+        "status": {
+          "flickers": "La lumière vacille. À {{rate}} Hz, la variation dans l’œil vaut {{ripple}} fois celle que l’on voit tout juste. Elle semble calme dès {{limit}} Hz.",
+          "steady": "La lumière semble calme. À {{rate}} Hz, la variation dans l’œil ne vaut plus que {{ripple}} fois celle que l’on voit tout juste. La limite est à {{limit}} Hz.",
+          "edge": "Exactement à la limite : à {{rate}} Hz, la variation dans l’œil se voit tout juste.",
+          "never": "La lumière semble calme. Si faible et variant si peu, on ne la voit vaciller à aucun rythme."
+        }
+      },
+      "sweet": {
+        "stages": "L’œil est lent. On peut l’imaginer comme une chaîne d’étages dont chacun étale un peu la lumière. Les variations lentes traversent un tel étage presque entières. À 100 Hz, avec une lumière claire comme un écran, un des étages qui s’adaptent à la lumière n’en laisse passer qu’un sixième, et quatre à la suite moins de 1/1000. La lampe varie autant qu’avant, mais il n’en arrive presque rien dans l’œil.",
+        "light": "Une lumière vive rend ces étages plus rapides. C’est pourquoi une lampe claire vacille encore quand une lampe faible semble déjà calme : à 2 cd/m², la limite du modèle est de 28 Hz, à 20 elle est de 43 et à 200 de 59. Dix fois plus de lumière apporte chaque fois environ 15 Hz. Ensuite, elle monte plus lentement et s’arrête à 67 Hz.",
+        "jump": "La lumière elle-même ne s’est jamais calmée. Si le regard saute, chaque éclair tombe à un autre endroit de la rétine. Alors se retrouve côte à côte ce qui tombe d’habitude au même endroit. Dans une expérience avec une minuscule diode vive dans le noir, 21 personnes sur 27 voyaient encore ainsi 1000 éclairs par seconde."
+      },
+      "model": {
+        "intro": "Le modèle vient d’un article de 2019 qui résume 65 ans de mesures. Il calcule avec un œil moyen qui regarde directement une petite lumière.",
+        "stage": "Ce qu’un étage lent laisse passer d’une variation : presque tout si elle est lente, environ 71 % à la fréquence de coupure, de moins en moins au-delà.",
+        "corner": "Plus il y a de lumière, plus la fréquence de coupure est haute et plus l’étage est rapide. À 200 cd/m², elle est de 16,4 Hz ; elle ne dépasse jamais 18,5 Hz.",
+        "all": "Tous les étages ensemble : quatre qui accélèrent avec la lumière, deux de vitesse fixe et deux qui freinent les variations lentes. La première fraction est le gain, qui baisse quand la lumière est forte. S est l’inverse de la plus petite variation que l’on voit tout juste.",
+        "limit": "À la limite, la variation se voit tout juste. D’un passage brusque entre allumé et éteint, seule la fondamentale compte. Elle vaut 4/π fois la variation elle-même. Tout ce qui est plus rapide passe encore plus faiblement.",
+        "law": "La loi de Ferry et Porter : la limite monte avec le logarithme de la quantité de lumière. Dans le modèle, cela ne vaut qu’à peu près, et seulement jusqu’à ce que la lumière devienne très vive.",
+        "real": "Les personnes diffèrent, et les lumières grandes ou vues de côté vacillent jusqu’à des rythmes plus élevés. Dans une expérience avec dix personnes et un projecteur, le vacillement d’une surface uniforme disparaissait près de 65 Hz ; le modèle dit 60 pour ce cas. Avec un bord net dans l’image, la moitié d’entre elles le voyait encore jusqu’à environ 500 Hz ; les chercheurs supposent que de petits mouvements des yeux en sont la cause. À 35° de la direction du regard, on a mesuré environ 90 Hz en lumière très vive, et environ 100 avec une surface plus grande.",
+        "jump": "Quand le regard saute, deux éclairs sont séparés de l’angle dont le regard tourne entre les deux.",
+        "to_strobe": "Des éclairs qui arrêtent une roue qui tourne :",
+        "to_phi": "Deux lumières qui s’allument l’une après l’autre et deviennent un mouvement :"
+      },
+      "computed": {
+        "retina": "De la luminosité de la lampe on tire la lumière sur la rétine. La pupille est supposée large de 3 mm et le reste. Son bord compte moins que son centre ; c’est le rôle du crochet.",
+        "solved": "Aucune équation différentielle n’est nécessaire, car pour des variations régulières on connaît la solution de chaque étage. La limite est cherchée : d’abord le rythme auquel l’œil est le plus sensible, puis l’intervalle au-dessus est coupé en deux soixante fois.",
+        "left_out": "Pas dans le modèle : la taille de la lampe et sa place dans le champ visuel, les bâtonnets en lumière faible, une pupille qui s’adapte à la lumière, les différences entre personnes, et la question de savoir si l’on voit vraiment les images du saut. Le saut est dessiné à vitesse constante."
+      },
+      "symbols": {
+        "h": "part de la variation que laisse passer un étage",
+        "f": "variations par seconde",
+        "fc": "fréquence de coupure des étages qui accélèrent avec la lumière",
+        "I": "lumière sur la rétine, en trolands",
+        "S": "sensibilité de l’œil, inverse de la plus petite variation visible",
+        "fL": "fréquence de coupure des deux étages fixes, 30,9 Hz",
+        "fg": "limite à partir de laquelle la lumière semble calme",
+        "m": "force de la variation en part de la moyenne",
+        "m1": "force de la fondamentale",
+        "a": "limite à 1 troland, d’après la droite",
+        "b": "hausse de la limite pour dix fois plus de lumière",
+        "delta": "écart de deux images dans le champ visuel",
+        "v": "vitesse du regard",
+        "L": "luminosité moyenne de la lampe",
+        "d": "diamètre de la pupille"
+      }
+    },
+    "checks": {
+      "cases": {
+        "flicker": {
+          "slope": {
+            "title": "Dix fois plus clair : 15 Hz de plus",
+            "setting": "Une lampe qui varie en douceur et passe dans le modèle de 10 à 1000 trolands.",
+            "reads": "La pente de la droite qui passe au mieux par les limites.",
+            "why": "Vérifie que le modèle recalculé donne la loi de Ferry et Porter comme dans l’article. Celui-ci arrondit au hertz ; un demi-hertz est donc admis."
+          },
+          "retina": {
+            "title": "Écran clair : 10 puissance 4,5 trolands",
+            "setting": "Un écran de 5000 cd/m² et une pupille de 3 mm.",
+            "reads": "Le logarithme décimal de la lumière sur la rétine.",
+            "why": "Vérifie le passage de la luminosité d’une lampe à la lumière dans l’œil. L’article donne une décimale."
+          },
+          "projector": {
+            "title": "Dix personnes, un projecteur : 65 Hz",
+            "setting": "Un projecteur qui fait alterner un mur entre 2 et 470 cd/m², 236 en moyenne.",
+            "reads": "Le nombre de variations auquel les personnes ne voyaient plus de vacillement sur une surface uniforme.",
+            "why": "Compare le modèle à une mesure qui n’en fait pas partie. Avec 59,6 Hz, il est 8 % plus bas, 12 % sont admis : la source dit seulement « près de 65 Hz », et c’étaient d’autres personnes."
+          },
+          "hard": {
+            "title": "Brusque contre douce : 1,27 fois",
+            "setting": "La même lampe à 30 Hz, une fois allumée et éteinte, une fois douce.",
+            "reads": "Le rapport des deux variations dans l’œil.",
+            "why": "Vérifie que c’est la fondamentale qui compte dans un passage brusque.",
+            "step": "La source décompose l’onde carrée en ondes sinusoïdales. La première a la force 4/π. La sensibilité est la même pour les deux lampes et se simplifie."
+          },
+          "mains": {
+            "title": "Lampe sur le réseau : un dix-huitième",
+            "setting": "200 cd/m², 100 Hz, allumée et éteinte.",
+            "reads": "La variation dans l’œil divisée par celle que l’on voit tout juste.",
+            "why": "Vérifie toute la chaîne sur une lampe qui semble calme.",
+            "step": "Avec L = 200 cd/m², on a I = 1283 Td et f_c = 16,4 Hz. Mis dans les équations de l’article, étage par étage, cela donne 0,056."
+          },
+          "jump": {
+            "title": "Mille éclairs : 0,45° d’écart",
+            "setting": "Une lampe à 1000 Hz, un large saut du regard à 448,95 degrés par seconde.",
+            "reads": "L’écart de deux images sur la rétine.",
+            "why": "Vérifie le dessin du regard qui saute. Pour comparer : regard au repos, l’écart est nul.",
+            "step": "La vitesse est la moyenne mesurée des pointes. Entre deux éclairs passe un millième de seconde ; pendant ce temps le regard tourne de 448,95/1000 degrés."
+          }
+        }
+      },
+      "symbols": {
+        "flicker_ripple": "variation dans l’œil divisée par celle que l’on voit tout juste",
+        "flicker_b": "hausse de la limite pour dix fois plus de lumière",
+        "flicker_fg": "limite à partir de laquelle la lumière semble calme",
+        "flicker_a": "limite à 1 troland, d’après la droite",
+        "flicker_I": "lumière sur la rétine, en trolands",
+        "flicker_L": "luminosité moyenne de la lampe",
+        "flicker_m1": "force de la fondamentale",
+        "flicker_m": "force de la variation en part de la moyenne",
+        "flicker_f": "variations par seconde",
+        "flicker_fc": "fréquence de coupure des étages qui accélèrent avec la lumière",
+        "flicker_delta": "écart de deux images dans le champ visuel",
+        "flicker_v": "vitesse du regard"
+      }
+    }
+  }
+}

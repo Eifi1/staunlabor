@@ -11,6 +11,7 @@ import { BilliardsBuildCard, BilliardsComputed, BilliardsModel, BilliardsTrick }
 import { CUE_HUE, CUT_MAX, CueView, RUN_UP_M, TABLE, TARGET_HUE, TableView } from "./billiards-views";
 import { BuildPending } from "./build-pending";
 import { sameBuild, settingNumber, useCheckSetting, useTakeCheckRequest, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/billiards";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import { useRunning } from "./play";
@@ -88,6 +89,7 @@ export function BilliardsPage() {
   return (
     <ExhibitFrame
       exhibit="billiards"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.billiards.at.table")}</p>

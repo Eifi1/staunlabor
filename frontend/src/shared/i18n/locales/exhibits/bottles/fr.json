@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "bottles": {
+      "view_organ": "Huit bouteilles côte à côte, chacune avec son eau, et sa note en dessous",
+      "view_chart": "La note selon le remplissage : celle de la page, la formule de Helmholtz et le goulot comme tuyau",
+      "view_trick": "Masse et ressort dans la bouteille vide et dans la bouteille remplie aux trois quarts",
+      "at": {
+        "row": "Huit bouteilles identiques sont alignées, chacune avec un peu d’eau. Quand on souffle en travers de l’ouverture, la bouteille fait entendre un son grave et rond.",
+        "water": "Plus une bouteille contient d’eau, plus elle sonne haut. Avec les bonnes hauteurs d’eau, les huit bouteilles jouent une gamme, et l’on peut y souffler une mélodie.",
+        "question": "Combien d’eau faut-il dans la huitième bouteille pour qu’elle sonne une octave au-dessus de la vide ? À moitié pleine ? Davantage ?"
+      },
+      "play": {
+        "title": "Remplir, souffler, jouer",
+        "hint": "Touchez une bouteille pour souffler dedans ; le curseur « Eau » remplit celle qui est choisie. « Accorder » remplit les huit selon la gamme au-dessus de la vide, et la lecture souffle la mélodie choisie.",
+        "tune": "Accorder",
+        "blow": "Souffler dans la bouteille {{n}}",
+        "bottle": "Bouteille",
+        "bottles": {
+          "wine": "Vin",
+          "tea": "Thé",
+          "soda": "2 litres"
+        },
+        "melody": "Mélodie",
+        "melodies": {
+          "scale": "Gamme",
+          "twinkle": "Ah ! vous dirai-je",
+          "joy": "Joie"
+        },
+        "water": "Eau dans la bouteille {{n}}",
+        "water_hint": "Jusqu’où l’eau remplit la panse, du fond au goulot. Le repère : 75 %, où la formule place l’octave.",
+        "status": "Bouteille {{n}} : pleine à {{share}} %, {{hz}} Hz, {{note}} {{cents}} cents, {{over}} cents au-dessus de la vide.",
+        "caption": "Les huit bouteilles à l’échelle, la panse un cylindre jusqu’au goulot, l’épaule seulement dessinée ; l’eau en couleur, la bouteille choisie entourée de couleur. Sous chacune, sa note et son remplissage.",
+        "tone_tile": "Note",
+        "formula_tile": "Selon la formule",
+        "excess_tile": "Formule trop haute de",
+        "water_tile": "Eau",
+        "octave_tile": "Octave à",
+        "formula_octave_tile": "Selon la formule à",
+        "fails_tile": "Formule 5 % trop haute dès",
+        "neck_tile": "Goulot en tuyau",
+        "effective_tile": "Longueur efficace du goulot",
+        "sound_tile": "Vitesse du son",
+        "volume": "Air dans la panse, vide",
+        "volume_hint": "Le volume jusqu’au goulot. Les repères : la bouteille de thé 0,435 L, la bouteille de vin 0,75 L, la bouteille de 2 litres.",
+        "neck_l": "Longueur du goulot",
+        "neck_l_hint": "De la panse à l’ouverture. Les repères : la bouteille de 2 litres 3,05 cm, la bouteille de thé 7 cm, la bouteille de vin 9 cm.",
+        "neck_d": "Largeur du goulot",
+        "neck_d_hint": "Le diamètre intérieur. Les repères : la bouteille de vin 1,85 cm, la bouteille de 2 litres 2,22 cm, la bouteille de thé 2,9 cm.",
+        "air": "Air",
+        "air_hint": "La température de l’air dans la bouteille : un air plus chaud porte le son plus vite, et toutes les notes montent ; les hauteurs d’eau de la gamme restent. Le repère : 20 °C.",
+        "sound_hint": "Un son sinusoïdal à la note de la bouteille qui sonne, tant qu’elle sonne."
+      },
+      "chart": {
+        "caption": "La note selon le remplissage, en échelle logarithmique : celle de la page (trait plein), la formule de Helmholtz (tirets), qui part à l’infini quand la bouteille est pleine jusqu’au goulot, et le goulot seul comme tuyau fermé par l’eau (pointillé). La ligne verticale : dès là, la formule est 5 % trop haute. Les points : les huit bouteilles, la choisie en anneau.",
+        "axis_share": "% plein",
+        "axis_hz": "Hz",
+        "neck_line": "goulot en tuyau",
+        "fails_line": "formule +5 %",
+        "formula_line": "formule",
+        "tone_line": "page"
+      },
+      "trick": {
+        "caption": "La bouteille vide et la même remplie aux trois quarts, à l’échelle : l’air du goulot est la masse, l’air de la panse le ressort. Quatre fois plus court, le ressort est quatre fois plus raide, et la note selon la formule deux fois plus haute.",
+        "empty": "vide : {{hz}} Hz",
+        "quarter": "¾ pleine : {{hz}} Hz",
+        "mass": "masse dans le goulot, ressort dans la panse"
+      },
+      "model": {
+        "intro": "Quand on souffle sur l’ouverture, le jet d’air entraîne l’air du goulot, qui oscille d’avant en arrière. Il comprime et détend l’air de la panse, qui le repousse. L’eau prend la place de l’air dans la panse.",
+        "formula": "La formule de Helmholtz (Wikipédia, « Helmholtz resonance ») : A est la section du goulot, V l’air de la panse, L′ la longueur du goulot avec l’air qui oscille avec lui à ses deux bouts. Pour un goulot dont l’ouverture extérieure est libre, c’est L + 1,5·r (Monteiro et al. 2018 ; Irvine 2004).",
+        "spring": "Pourquoi : l’air du goulot est une masse m, l’air de la panse un ressort K, d’autant plus raide qu’il reste moins d’air. Masse et ressort oscillent avec √(K/m) ; la masse volumique ρ se simplifie.",
+        "speed": "La vitesse du son dans l’air sec (Wikipédia, « Speed of sound ») : 343,2 m/s à 20 °C.",
+        "formula_numbers": "La bouteille de vin de la page : 750 cm³ dans une panse de 7 cm de large et 19,5 cm de haut, le goulot de 18,5 mm de large et 9 cm de long, 10,4 cm avec ses bouts. Vide, la formule donne 101,5 Hz.",
+        "scale": "La note va comme 1/√V : un quart de l’air donne la note double, l’octave. Pour s demi-tons du tempérament égal, chacun dans le rapport 2^(1/12) (Wikipédia, « Equal temperament »), l’air doit tomber à 2^(−s/6) ; w_s est la part de la panse que l’eau remplit alors, la même pour toute bouteille.",
+        "scale_numbers": "La gamme majeure au-dessus de la bouteille vide selon la formule : pleine à 0 ; 20,6 ; 37,0 ; 43,9 ; 55,5 ; 64,6 ; 71,9 et 75,0 %. Pleine aux trois quarts, c’est l’octave.",
+        "neck_intro": "Mais la formule ne vaut que tant que la longueur d’onde est bien plus grande que la bouteille (Rayleigh, « The Theory of Sound » §303 ; Monteiro et al.). Plus la note est haute, plus l’onde est courte, et le goulot n’est bientôt plus court devant elle : son air n’est alors plus seulement une masse, une onde y court aussi.",
+        "neck": "La note de la page : le goulot comme tuyau de longueur L′, ouvert en haut, fermé en bas par l’air de la panse comme ressort (dérivé). Tant que x est petit, c’est la formule ; la note est en dessous d’un facteur 1/√(1 + A·L′/(3V)).",
+        "full": "Pleine jusqu’au goulot, la formule n’a plus de note, elle croît sans borne. Le goulot seul sonne alors comme un tuyau fermé en bas par l’eau : un quart d’onde, c/(4L′).",
+        "neck_numbers": "Vide, la bouteille de vin sonne à 100,8 Hz, un sol2 et 49 cents ; la formule est 0,6 % au-dessus. Aux trois quarts, où la formule promet l’octave, elle sonne 198,0 Hz, 32 cents trop bas : l’octave demande 75,9 % d’eau, 570 mL au lieu de 562,5 mL. Dès 87,7 %, la formule est 5 % trop haute, le goulot mesure alors un douzième de la longueur d’onde (x = 0,52) ; à 95 %, 12 % trop haute. Pleine jusqu’au goulot : 826 Hz."
+      },
+      "computed": {
+        "system": "L’air du goulot est un bouchon de masse ρAL′. Enfoncé de ξ dans la bouteille, il comprime l’air de la panse de A·ξ, et la pression le repousse : une oscillation du second ordre sans amortissement.",
+        "motion": "Masse fois accélération égale la force du ressort : la solution est une pure oscillation en cosinus à la fréquence de Helmholtz.",
+        "solved": "Pas de boucle de temps : la note de Helmholtz est une formule fermée, la note de la page la racine de x·tan x = A·L′/V entre 0 et π/2, trouvée par dichotomie jusqu’au dernier bit. La hauteur d’eau pour une note, la page la cherche de même, par dichotomie sur la part de la panse ; ainsi pour les huit bouteilles de la gamme.",
+        "left_out": "Laissé de côté : l’onde propre de la panse, dont l’air est un seul ressort (une bouteille haute sonne un peu plus bas) ; l’épaule, car la panse est un cylindre jusqu’au goulot ; le changement des corrections d’extrémité quand l’eau approche du goulot ; le souffle, dont la lèvre et le jet allongent l’ouverture et qui est plus chaud que la pièce ; le verre, les pertes, les harmoniques."
+      },
+      "sweet": {
+        "trick": "Le ressort, c’est l’air de la panse. Si l’eau en remplit les trois quarts, il reste un quart de l’air ; chaque poussée du bouchon le comprime quatre fois plus, le ressort est quatre fois plus raide. La masse du goulot reste la même, et √4 = 2 : la note double, une octave.",
+        "numbers": "Selon la formule, toute bouteille demande donc trois quarts d’eau pour l’octave, la bouteille de vin 562,5 mL. Comme une onde court dans le goulot lui-même, il en faut un peu plus : 75,9 %. La bouteille de thé, avec son goulot large et long, 78,6 % ; la bouteille de 2 litres, avec son goulot court, 75,2 %."
+      },
+      "symbols": {
+        "fH": "note selon la formule de Helmholtz",
+        "c": "vitesse du son dans l’air",
+        "A": "section du goulot",
+        "V": "air dans la panse",
+        "Leff": "longueur efficace du goulot, avec ses deux bouts",
+        "L": "longueur du goulot",
+        "r": "rayon du goulot",
+        "m": "masse de l’air du goulot",
+        "rho": "masse volumique de l’air",
+        "K": "raideur de l’air de la panse",
+        "theta": "température de l’air",
+        "s": "demi-tons au-dessus de la bouteille vide",
+        "fs": "note de la bouteille vide et s demi-tons au-dessus",
+        "Vs": "air dans la bouteille vide et pour s demi-tons",
+        "ws": "part de la panse que l’eau remplit",
+        "x": "2π·f·L′/c, le goulot en radians de l’onde",
+        "f": "note de la page",
+        "full": "plus d’air dans la panse",
+        "xi": "enfoncement du bouchon dans la bouteille",
+        "t": "temps"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bottles": {
+          "inta": {
+            "title": "Le résonateur de Ra Inta selon Wolfe : 89,82 Hz",
+            "setting": "Une panse de 2,92 L, aussi large que la sphère, 17,7 cm, le goulot long de 8 cm et large de 3,25 cm (8,3 cm²), à 20 °C.",
+            "reads": "Ra Inta a pris un résonateur de Helmholtz sphérique de 0,00292 m³ avec un goulot cylindrique de 0,080 m de long et de 0,00083 m² de section. Le goulot est allongé d’une correction d’extrémité avec bride et d’une sans, à une longueur efficace de 0,105 m ; avec une vitesse du son de 343 m/s, l’expression donne 90 Hz. La fréquence de résonance est f_H = (v/2π)·√(A/(V₀·L_eq)). La longueur du goulot est au dénominateur parce que l’inertie de l’air du goulot lui est proportionnelle ; le volume, parce que la raideur de l’air de la cavité lui est inversement proportionnelle. Pour une ouverture extérieure sans bride, L′ = L + 1,5·a.",
+            "why": "Vérifie la formule de la page sur un exemple dont tous les nombres sont donnés. À la main : 343/(2π)·√(0,00083/(0,00292·0,105)) = 89,82 Hz. La page prend ses propres bouts, 1,5 rayon, soit 104,4 mm, et 343,2 m/s, et obtient 90,14 Hz, 0,4 % au-dessus ; 1 % est permis, l’écart entre sa longueur efficace et sa vitesse du son arrondie et celles de la page."
+          },
+          "tea": {
+            "title": "La bouteille de thé de Monteiro et al. : 223,4 Hz",
+            "setting": "Leur bouteille vide : 435 cm³ jusqu’au goulot, le goulot large de 29 mm et long de 70 mm, à 22,3 °C.",
+            "reads": "La bouteille est remplie d’eau jusqu’au goulot (7,0 cm sous l’ouverture), et la balance indique 435 g : le volume de la cavité est V = 435 cm³. Son goulot : d = 29,0 mm, L = 70 mm. L′ est la longueur équivalente du goulot avec la correction d’extrémité ; pour une ouverture extérieure sans bride, L′ = L + 1,5·a. Les expressions valent tant que les dimensions sont plus petites que la longueur d’onde (L ≪ λ, a ≪ λ, h ≪ λ). Dans leur expérience, la vitesse du son obtenue est c = 345(5) m/s, à moins de 2 % ; à 22,3 °C, cela concorde bien avec la valeur de référence, 344 m/s. Pour l’air sec, c ≈ 331,32 m/s·√(1 + θ/273,15).",
+            "why": "Vérifie la formule et la vitesse du son de la page sur une mesure. À la main : 345/(2π)·√(6,61 cm²/(435 cm³·91,75 mm)) = 223,4 Hz ; la page prend 344,6 m/s à 22,3 °C et obtient 223,1 Hz, 0,13 % en dessous. Est permis ce que la mesure laisse ouvert : ±5 m/s, 1,45 %."
+          },
+          "sprite": {
+            "title": "La bouteille de 2 litres d’Irvine, soufflée : 106 Hz",
+            "setting": "2 L jusqu’au goulot, le goulot large de 0,875 pouce (22,2 mm) et long de 1,2 pouce (30,5 mm), à 20 °C.",
+            "reads": "Le = L + 1,5·r. Chaque ouverture avait un diamètre intérieur de 0,875 pouce, une surface de 0,60 pouce². Dans chaque cas, la fréquence mesurée était un peu inférieure à la fréquence calculée. Sprite, 2 litres : calculé 110 Hz, mesuré 106 Hz, 3,8 % ; Arrowhead, 0,5 litre : 236 et 209 Hz, 12,9 %. La fréquence de résonance est f_H = (v/2π)·√(A/(V₀·L_eq)).",
+            "why": "Vérifie la note de la page sur une bouteille soufflée. La page donne 110,6 Hz, 4,4 % au-dessus des 106 Hz mesurés. Est permis l’écart des quatre bouteilles d’Irvine sous sa propre formule, 12,9 % : ses volumes sont les contenances des étiquettes, pas l’air jusqu’au goulot."
+          },
+          "octave": {
+            "title": "Un quart de l’air, une octave : 2",
+            "setting": "La bouteille de vin, la huitième pleine aux trois quarts, contre la vide.",
+            "reads": "La fréquence de résonance est f_H = (v/2π)·√(A/(V₀·L_eq)). Le volume de la cavité est au dénominateur parce que la raideur de l’air de la cavité lui est inversement proportionnelle. La gamme chromatique de douze notes a pour demi-ton le rapport de la racine douzième de 2 (¹²√2 ≈ 1,05946).",
+            "why": "Vérifie que selon la formule un quart de l’air donne l’octave. À la main : √(V/(V/4)) = √4 = 2, et douze demi-tons font (¹²√2)¹² = 2.",
+            "step": "Aucune source ne le dit pour une bouteille avec de l’eau. La formule va comme 1/√V ; l’eau ne fait que réduire l’air de la panse, le goulot et la vitesse du son restent, donc V/4 donne la note double."
+          },
+          "end": {
+            "title": "Les corrections d’extrémité : 1,4333 rayon",
+            "setting": "La bouteille de vin, son goulot large de 18,5 mm.",
+            "reads": "Monteiro et al. et Irvine prennent L′ = L + 1,5·r pour un goulot dont l’ouverture extérieure est sans bride. Levine et Schwinger ont calculé la correction d’extrémité d’un tuyau cylindrique idéal : 0,6133·r. Rayleigh : α est la correction pour un bout ; pour un tuyau infiniment long, α ne peut pas atteindre 0,82422 R, et la vraie valeur n’est sans doute pas loin de 0,82 R. Wolfe : à la longueur géométrique du goulot s’ajoutent typiquement (et très approximativement) 0,6 rayon au bout extérieur et un rayon au bout intérieur.",
+            "why": "Vérifie les corrections d’extrémité de la page, 1,5 rayon, contre la somme des deux calculs : 0,6133 dehors sans bride et 0,82 dedans, où le goulot débouche dans la panse comme dans une paroi, font 1,4333 rayon ; la page est 4,7 % au-dessus. Est permis l’écart des 1,6 rayon « très approximatifs » de Wolfe, 11,6 %."
+          },
+          "series": {
+            "title": "Le goulot en tuyau, aux trois quarts : 198,09 Hz",
+            "setting": "La bouteille de vin, la huitième pleine aux trois quarts.",
+            "reads": "La masse inerte de l’air du goulot est m = ρ₀·L·S₀, la raideur K = ρ₀·S₀²·c²/V₀, et ω₀ = √(K/m) = c·√(S₀/(V₀·L)). Un tuyau fermé à un bout a des résonances à f = n·v/(4L), n impair. Rayleigh : les hypothèses ne sont pas rigoureusement justes pour les résonateurs réels, mais assez proches ; elles ne deviennent rigoureuses qu’à la limite où la longueur d’onde est infiniment grande devant les dimensions du récipient. Pour l’air sec, c ≈ 331,32 m/s·√(1 + θ/273,15).",
+            "why": "Vérifie la racine de x·tan x = q, que la page trouve par dichotomie, contre sa série. À la main : q = A·L′/V = 0,149 ; la formule donne 202,94 Hz, divisés par √(1 + q/3) = 1,0245, cela fait 198,09 Hz ; la page trouve 198,03 Hz. 10⁻³ est permis : les termes suivants de la série, à partir de q²/90 de la note, font 2,9·10⁻⁴.",
+            "step": "Aucune source ne donne la note d’une bouteille dont le goulot n’est pas court devant l’onde. L’air du goulot comme tuyau de longueur L′, ouvert en haut et fermé en bas par le ressort K = ρc²A²/V, a sa note la plus grave là où x·tan x = A·L′/V avec x = 2πfL′/c ; la série x·tan x = x² + x⁴/3 + … donne x² ≈ q/(1 + q/3), et pour x petit la formule de Helmholtz."
+          }
+        }
+      },
+      "symbols": {
+        "bottles_fH": "note selon la formule de Helmholtz",
+        "bottles_v": "vitesse du son",
+        "bottles_c": "vitesse du son",
+        "bottles_A": "section du goulot",
+        "bottles_V": "air dans la panse",
+        "bottles_Leq": "longueur efficace du goulot, avec les corrections d’extrémité",
+        "bottles_L": "longueur du goulot",
+        "bottles_a": "rayon du goulot",
+        "bottles_x": "x = 2πfL′/c",
+        "bottles_f": "note de la page",
+        "bottles_fm": "note mesurée",
+        "bottles_end": "les deux corrections d’extrémité ensemble",
+        "bottles_ends": "correction d’extrémité dehors et dedans",
+        "bottles_q": "q = A·L′/V"
+      }
+    }
+  }
+}

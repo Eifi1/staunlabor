@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "straingauge": {
+      "at": {
+        "step": "Molte bilance pesapersone poggiano su quattro piccole barre di metallo. Chi ci sale le piega, così poco che non si vede. Su ogni barra sono incollati degli estensimetri: sottili piste di metallo che vanno avanti e indietro come un lungo filo.",
+        "wire": "Quando la barra si piega, la sua faccia superiore si allunga e la pista con lei. Con 75 kg la sua resistenza elettrica sale in questo modello da 350 a 350,26 ohm. Questa minuscola differenza è ciò che la bilancia misura.",
+        "page": "Qui vedete una delle quattro barre e il circuito di quattro resistenze chiamato ponte. Non c’è ancora nessuno sopra, eppure la bilancia segna 25 kg. Portatela a zero e poi fateci salire qualcuno."
+      },
+      "view_bar": "Una barra della bilancia vista di lato con i suoi estensimetri, sopra il display",
+      "view_bridge": "Il ponte di quattro resistenze con il voltmetro nel mezzo",
+      "view_trick": "Le tensioni dei due punti medi su una scala da 0 a 5 volt, sotto la zona intorno a 2,5 volt",
+      "scene": {
+        "load": "¼ × {{mass}} kg",
+        "strain": "Deformazione {{strain}} · 10⁻⁶",
+        "stretched": "allungato",
+        "squeezed": "compresso",
+        "caption": "Una barra vista di lato, incastrata a sinistra. La flessione è molto esagerata. Gli estensimetri che in realtà stanno affiancati sono disegnati uno dietro l’altro."
+      },
+      "bridge": {
+        "caption": "Il ponte: a sinistra e a destra due resistenze sulla stessa batteria, in mezzo il voltmetro. Gli estensimetri sono colorati, la freccia su R₂ è la regolazione."
+      },
+      "play": {
+        "title": "Portate la bilancia a zero",
+        "hint": "Spostate la regolazione finché la bilancia vuota segna zero, poi caricatela. Scaldate il ponte una volta con un estensimetro e una volta con quattro.",
+        "step_on": "Metti 75 kg",
+        "step_off": "Scendi",
+        "zero": "Zero a vuoto",
+        "gauges": "Estensimetri nel ponte",
+        "mass": "Peso sulla bilancia",
+        "temp": "Temperatura",
+        "trim": "Regolazione di R₂",
+        "trim_hint": "Cambia R₂ di qualche millesimo.",
+        "thick": "Spessore della barra",
+        "thick_hint": "La bilancia conosce la sua barra e tiene conto dello spessore.",
+        "shown": "Display",
+        "strain": "Deformazione",
+        "change": "Variazione di R₃",
+        "bridge": "Tensione del ponte",
+        "per_kg": "Tensione per kg",
+        "noise": "Rumore del convertitore",
+        "status": {
+          "empty_zero": "Non c’è nessuno sopra e il ponte è in equilibrio: la bilancia segna zero.",
+          "empty_off": "Non c’è nessuno sopra, eppure la bilancia segna {{shown}} kg: il ponte non è in equilibrio.",
+          "right": "{{mass}} kg allungano la pista di {{strain}} milionesimi. Il ponte dà {{mv}} mV, la bilancia segna {{shown}} kg.",
+          "offset": "Sulla bilancia ci sono {{mass}} kg e segna {{shown}} kg. Anche vuota segnerebbe {{empty}} kg.",
+          "curve": "Sulla bilancia ci sono {{mass}} kg e segna {{shown}} kg. La tensione del ponte segue il carico quasi, ma non del tutto.",
+          "scale": "Sulla bilancia ci sono {{mass}} kg e segna {{shown}} kg. Vuota segna zero, ma la temperatura cambia un poco quanta tensione dà un chilogrammo."
+        }
+      },
+      "model": {
+        "intro": "In questo modello ognuna delle quattro barre porta un quarto del peso. È incastrata a un’estremità e il carico preme sull’altra. Così la faccia superiore si allunga e quella inferiore si comprime altrettanto.",
+        "strain": "Di quale quota si allunga la faccia superiore presso l’estensimetro. Con 75 kg premono 184 N su ogni barra, e ne vengono 376 milionesimi. Un filo lungo un metro si allungherebbe così di 0,38 mm. Per un millesimo intero servono 200 kg.",
+        "girder": "Come si piega un’asse intera:",
+        "wire": "Un filo teso diventa più lungo e più sottile, ed entrambe le cose aumentano la sua resistenza. Se il volume restasse uguale, la resistenza salirebbe il doppio della lunghezza. Per la costantana, la lega più usata negli estensimetri, anche il totale è circa il doppio.",
+        "gauge": "In proporzione, la resistenza cambia k volte quanto la lunghezza. Con 75 kg sono 0,26 su 350 Ω, cioè lo 0,075 %. Altri 100 g aggiungono ancora un milionesimo.",
+        "between": "Leggere differenze così piccole direttamente sulla resistenza è difficile. Il ponte misura quindi solo la differenza: due coppie di resistenze stanno sulla stessa batteria e si misura la tensione tra i loro punti medi.",
+        "bridge": "Ogni coppia divide i 5 V della batteria. Se i rapporti a sinistra e a destra sono uguali, la tensione fra i due è zero, per quanto grandi siano le resistenze.",
+        "count": "Vale per piccole deformazioni e un ponte in equilibrio. I quattro estensimetri sono messi in modo che due si allungano, due si comprimono e tutti agiscono nello stesso senso. Con 75 kg uno dà 0,94 mV, quattro danno 3,76 mV.",
+        "warm": "Se fa 10 gradi più caldo, la resistenza sale un po’, e la barra si dilata più dell’estensimetro che porta. Un solo estensimetro lo segnala come 24,6 kg, anche se sulla bilancia non c’è nessuno. Due estensimetri della stessa coppia si scaldano allo stesso modo: il loro rapporto resta, e la bilancia vuota segna ancora zero. Sotto 75 kg mancano solo 12 g.",
+        "real": "Gli estensimetri veri sono inoltre adattati al metallo su cui sono incollati. Questo annulla già nell’estensimetro la maggior parte dell’effetto e qui non è calcolato."
+      },
+      "computed": {
+        "start": "Tutto viene da formule, senza passi di tempo. Prima ci sono le quattro resistenze:",
+        "ohms": "Il più vale per gli estensimetri allungati (R₁ e R₃), il meno per quelli compressi (R₂ e R₄). La prima parentesi contiene anche di quanto la barra si dilata più dell’estensimetro, la seconda la resistenza del metallo più caldo. R₁ è inoltre troppo grande di un millesimo, e R₂ si può regolare. Le resistenze che non sono estensimetri restano uguali.",
+        "display": "Così il display ricava un peso dalla tensione: la divide per quanto dà un chilogrammo. Con quattro estensimetri sono 50 milionesimi di volt.",
+        "values": "Sono ipotesi la barra (larga 24 mm, spessa 9 mm, il carico a 45 mm dall’estensimetro) e il millesimo di troppo di R₁. La barra è scelta in modo che 50 kg su di essa allunghino l’estensimetro di un millesimo. Con due estensimetri ciò si accorda con la scheda tecnica di una cella di carico per pesapersone: 1,0 mV per volt della batteria.",
+        "noise": "L’HX711, un convertitore per bilance, ha secondo la scheda tecnica un rumore di 50 miliardesimi di volt. Con quattro estensimetri corrisponde a 1 g, con uno a 4 g. La cella di carico è meno stabile: secondo la sua scheda tecnica lo zero si sposta dell’1 % del campo ogni 10 gradi.",
+        "left_out": "Non sono nel modello: la barra che con il caldo diventa più cedevole e sotto un carico lungo cede un poco, i cavi, un carico fuori dal centro, e come una vera bilancia unisce le sue quattro barre in un solo ponte."
+      },
+      "sweet": {
+        "answer": "Come pesa una bilancia digitale? Misura quanto si piega un pezzo di metallo. La flessione allunga un estensimetro, e la sua resistenza cambia, con 75 kg di meno di uno per mille. Un ponte di quattro resistenze ne fa una tensione che è zero quando la bilancia è vuota.",
+        "difference": "Lo zero è il trucco. La tensione di un solo punto medio sale da 2,5000 a 2,5019 V. Chi la amplifica amplifica anche i 2,5 V. La differenza fra i due punti medi parte da zero, e così 3,76 mV si possono ingrandire molto.",
+        "zero": "Quattro estensimetri non sono mai del tutto uguali. Qui uno è troppo grande di un millesimo, e la bilancia vuota segna già 25 kg. Invece di regolare una resistenza, una bilancia può anche semplicemente sottrarre il valore che misura a vuoto.",
+        "history": "Samuel Hunter Christie pubblicò il circuito nel 1833. Charles Wheatstone lo fece conoscere nel 1843, e da lui si chiama ponte di Wheatstone. Edward Simmons e Arthur Ruge inventarono l’estensimetro indipendentemente l’uno dall’altro negli anni Trenta del Novecento.",
+        "scale": "Che cosa segna una bilancia mentre il carico sta ancora cadendo:"
+      },
+      "trick": {
+        "left": "sinistra",
+        "right": "destra",
+        "caption": "Sopra i 5 V interi: i due punti medi coincidono. Sotto la stessa zona ingrandita 500 volte, con 75 kg sulla bilancia e quattro estensimetri."
+      },
+      "symbols": {
+        "eps": "deformazione: di quale quota si allunga l’estensimetro",
+        "F": "forza su una barra",
+        "m": "peso sulla bilancia (massa)",
+        "g": "accelerazione di gravità, 9,81",
+        "L": "distanza della forza dall’estensimetro",
+        "E": "rigidezza del metallo (modulo di Young)",
+        "b": "larghezza della barra",
+        "h": "spessore della barra",
+        "dR": "variazione della resistenza",
+        "R0": "resistenza dell’estensimetro scarico",
+        "k": "fattore di taratura (gauge factor), circa 2",
+        "U": "tensione fra i due punti medi",
+        "U0": "tensione della batteria",
+        "R1": "resistenza in alto a sinistra",
+        "R2": "resistenza in basso a sinistra",
+        "R3": "resistenza in basso a destra",
+        "R4": "resistenza in alto a destra",
+        "n": "numero di estensimetri nel ponte",
+        "Ri": "resistenza di un estensimetro",
+        "betaA": "dilatazione termica della barra (alluminio)",
+        "betaK": "dilatazione termica dell’estensimetro (costantana)",
+        "alpha": "aumento della resistenza per grado",
+        "dT": "riscaldamento oltre i 20 °C",
+        "mshown": "peso indicato",
+        "eps1": "deformazione dovuta a 1 kg sulla bilancia"
+      }
+    },
+    "checks": {
+      "cases": {
+        "straingauge": {
+          "quarter": {
+            "title": "Un estensimetro: 1,13 mV",
+            "setting": "90,3 kg, un estensimetro, in equilibrio: una deformazione di 452 milionesimi.",
+            "reads": "La tensione del ponte.",
+            "why": "Verifica il ponte con l’esempio svolto di un corso universitario. La fonte usa una retta, il ponte stesso dà lo 0,05 % in meno."
+          },
+          "full": {
+            "title": "Quattro estensimetri: 10 mV",
+            "setting": "199,7 kg, quattro estensimetri, in equilibrio: una deformazione di un millesimo.",
+            "reads": "La tensione del ponte.",
+            "why": "Verifica che quattro estensimetri danno quattro volte uno solo. Per questo i segni devono essere giusti."
+          },
+          "balance": {
+            "title": "Equilibrio: R₂ a 350,44 Ω",
+            "setting": "Nessuno sulla bilancia, un estensimetro, 30 °C, R₂ aumentata di 1,25 millesimi.",
+            "reads": "La resistenza R₂ con cui il ponte vuoto dà zero.",
+            "why": "Verifica la regola dell’equilibrio. R₁ è troppo grande, 350,35 Ω, e il calore ha portato R₃ a 350,09 Ω.",
+            "step": "10 gradi cambiano l’estensimetro del fattore q = 1,000246, perciò R₃ = 350 Ω · q = 350,09 Ω. R₄ ha 350 Ω. Dalla regola segue R₂ = 350,35 Ω · 350,09 / 350 = 350,44 Ω."
+          },
+          "cell": {
+            "title": "Cella di una pesapersone: 1,0 mV/V",
+            "setting": "200 kg, quindi 50 kg su ogni barra, due estensimetri.",
+            "reads": "La tensione del ponte per volt della batteria.",
+            "why": "Verifica la barra ipotizzata con un pezzo vero. La scheda tecnica ammette 0,1 mV/V in più e in meno."
+          },
+          "bar": {
+            "title": "75 kg allungano di 376 milionesimi",
+            "setting": "75 kg sulla bilancia, barra spessa 9 mm.",
+            "reads": "La deformazione presso l’estensimetro.",
+            "why": "Verifica la formula della deformazione passando per lo sforzo nel metallo.",
+            "step": "183,9 N a 45 mm di distanza piegano con 8,27 N·m. Divisi per il modulo di resistenza di 0,324 cm³ sono 25,5 MPa, divisi per 68 GPa 376 milionesimi."
+          },
+          "warm": {
+            "title": "10 gradi in più: 24,6 kg",
+            "setting": "Nessuno sulla bilancia, un estensimetro, in equilibrio a 20 °C, ora 30 °C.",
+            "reads": "Che cosa segna la bilancia vuota.",
+            "why": "Verifica che cosa fa del calore un solo estensimetro.",
+            "step": "Per grado la resistenza sale di 8 milionesimi, e ancora di due volte gli 8,3 milionesimi di cui l’alluminio si dilata più della costantana. Con questo fattore q si calcola la tensione del ponte e la si divide per quanto dà 1 kg."
+          }
+        }
+      },
+      "symbols": {
+        "straingauge_eps": "deformazione: di quale quota si allunga l’estensimetro",
+        "straingauge_F": "forza su una barra",
+        "straingauge_L": "distanza della forza dall’estensimetro",
+        "straingauge_E": "rigidezza del metallo (modulo di Young)",
+        "straingauge_b": "larghezza della barra",
+        "straingauge_h": "spessore della barra",
+        "straingauge_k": "fattore di taratura (gauge factor), circa 2",
+        "straingauge_U": "tensione fra i due punti medi",
+        "straingauge_U0": "tensione della batteria",
+        "straingauge_R1": "resistenza in alto a sinistra",
+        "straingauge_R2": "resistenza in basso a sinistra",
+        "straingauge_R3": "resistenza in basso a destra",
+        "straingauge_R4": "resistenza in alto a destra",
+        "straingauge_betaA": "dilatazione termica della barra (alluminio)",
+        "straingauge_betaK": "dilatazione termica dell’estensimetro (costantana)",
+        "straingauge_alpha": "aumento della resistenza per grado",
+        "straingauge_dT": "riscaldamento oltre i 20 °C",
+        "straingauge_mshown": "peso indicato",
+        "straingauge_eps1": "deformazione dovuta a 1 kg sulla bilancia",
+        "straingauge_S": "modulo di resistenza della barra a flessione",
+        "straingauge_q": "fattore di cui sale la resistenza dell’estensimetro caldo"
+      }
+    }
+  }
+}

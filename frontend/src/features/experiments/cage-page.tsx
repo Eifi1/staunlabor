@@ -10,6 +10,7 @@ import type { CageRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { CageComputed, CageModel, CageTrick } from "./cage-sections";
+import { CHECKS } from "./checks/cage";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -99,6 +100,7 @@ export function CagePage() {
   return (
     <ExhibitFrame
       exhibit="cage"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.cage.at.cage")}</p>

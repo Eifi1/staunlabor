@@ -1,0 +1,224 @@
+{
+  "experiments": {
+    "salesman": {
+      "at": {
+        "board": "Dix épingles sont plantées sur une planche, chacune une ville de Suisse. Un fil doit passer par chaque ville exactement une fois et revenir à la première. On cherche le circuit qui demande le moins de fil.",
+        "play": "Tendez le fil à la main, épingle par épingle, et comparez : avec la règle « toujours à la ville la plus proche », avec le circuit le plus court, et avec un ordinateur qui essaie les 181 440 circuits l’un après l’autre."
+      },
+      "view_board": "La planche avec ses épingles et le fil",
+      "view_lengths": "Les longueurs des circuits en barres",
+      "view_tried": "Combien de circuits essayés ont quelle longueur",
+      "view_crossing": "Quatre épingles : à gauche le fil se croise, à droite non",
+      "view_growth": "Le nombre de circuits et d’étapes de calcul selon le nombre de villes",
+      "pin": "{{name}}",
+      "pin_stop": "{{name}}, arrêt {{k}}",
+      "towns": {
+        "zurich": "Zurich",
+        "geneva": "Genève",
+        "basel": "Bâle",
+        "bern": "Berne",
+        "lausanne": "Lausanne",
+        "lucerne": "Lucerne",
+        "st_gallen": "Saint-Gall",
+        "chur": "Coire",
+        "lugano": "Lugano",
+        "sion": "Sion",
+        "neuchatel": "Neuchâtel",
+        "schaffhausen": "Schaffhouse"
+      },
+      "play": {
+        "title": "Tendre le fil",
+        "hint": "Appuyez sur les épingles l’une après l’autre. Une épingle où le fil est déjà accroché défait tout ce qui a suivi. « Tout essayer » passe tous les circuits en revue et garde le meilleur.",
+        "try_all": "Tout essayer",
+        "clear": "Recommencer",
+        "untangle": "Démêler",
+        "again": "Autres épingles",
+        "board": "Planche",
+        "boards": {
+          "swiss": "Suisse",
+          "random": "Hasard",
+          "ring": "Cercle",
+          "burma": "Birmanie",
+          "hundred": "100 épingles"
+        },
+        "speed": "Circuits par seconde",
+        "speeds": {
+          "4": "4",
+          "1000": "1000",
+          "1000000": "1 million"
+        },
+        "pins": "Épingles",
+        "nearest": "Toujours la plus proche",
+        "shortest": "Circuit le plus court",
+        "caption_boards": {
+          "swiss": "Lignes droites entre des villes suisses, la frontière seulement esquissée. L’anneau marque la première ville ; là où le fil se croise se trouve un petit cercle.",
+          "random": "Épingles plantées au hasard dans un carré de 200 km de côté. L’anneau marque la première ; là où le fil se croise se trouve un petit cercle.",
+          "ring": "Épingles sur un cercle de 100 km de rayon. Ici, le circuit le plus court se voit tout de suite.",
+          "burma": "Quatorze villes de Birmanie tirées de la TSPLIB, une collection de problèmes d’essai. C’est démontré : moins de 3323 km, c’est impossible.",
+          "hundred": "Cent épingles dans un carré de 200 km de côté. Ici, cette page ne trouve pas le circuit le plus court, seulement une longueur sous laquelle aucun ne descend."
+        },
+        "caption_lengths": "La règle et le démêlage partent de votre première épingle, sinon du numéro 1 de la planche. En tirets : aucun circuit n’est plus court.",
+        "caption_tried": "Chaque circuit essayé compte dans la barre de sa longueur.",
+        "status": {
+          "empty": "Appuyez sur une épingle : le fil commence là.",
+          "laying": "{{k}} épingles sur {{n}}. Continuez vers la prochaine encore libre.",
+          "trying": "{{tried}} circuits essayés sur {{all}}. En couleur : le meilleur jusqu’ici.",
+          "all": "Les {{all}} sont essayés. Le plus court mesure {{km}} km.",
+          "shortest": "{{km}} km : c’est le circuit le plus court.",
+          "crossed": "{{km}} km, et le fil se croise ({{x}}×). Le démêler le raccourcit.",
+          "longer": "{{km}} km, {{over}} % de trop. Démêler aide encore.",
+          "stuck": "{{km}} km, {{over}} % de trop. Démêler n’aide plus ici.",
+          "bound": "{{km}} km, au plus {{over}} % de trop."
+        },
+        "count": "Par {{n}} épingles passent {{all}} circuits. À un million par seconde, les essayer prend {{time}}.",
+        "times": {
+          "none": "moins d’un dixième de seconde",
+          "seconds": "{{n}} s",
+          "minutes": "{{n}} min",
+          "hours": "{{n}} h",
+          "days": "{{n}} jours",
+          "years": "{{n}} ans"
+        }
+      },
+      "figures": {
+        "string": "Fil",
+        "over": "De trop",
+        "over_bound": "De trop, au plus",
+        "crossings": "Croisements",
+        "tried": "Essayés",
+        "best": "Le meilleur d’entre eux",
+        "steps": "Étapes jusqu’à la preuve",
+        "steps_none": "trop pour cette page"
+      },
+      "lengths": {
+        "yours": "Votre fil",
+        "nearest": "Toujours la ville la plus proche",
+        "untangled": "Puis démêlé",
+        "tried": "Le meilleur des essayés",
+        "shortest": "Circuit le plus court",
+        "bound": "Aucun circuit n’est plus court"
+      },
+      "tried": {
+        "least": "le plus court : {{km}} km",
+        "mean": "moyenne de tous : {{km}} km",
+        "axis": "longueur"
+      },
+      "crossing": {
+        "before": "croisé : plus long",
+        "after": "démêlé : plus court"
+      },
+      "growth": {
+        "second": "1 seconde",
+        "day": "1 jour",
+        "year": "1 an",
+        "universe": "l’âge de l’univers",
+        "axis": "villes",
+        "tours": "tous les circuits",
+        "steps": "calcul de Held et Karp"
+      },
+      "sweet": {
+        "growth": "Chaque ville de plus multiplie le travail : la onzième apporte dix fois plus de circuits que dix villes, la douzième encore onze fois plus. À un million par seconde, dix villes prennent 0,2 seconde, douze 20 secondes et quatorze 52 minutes. Pour vingt villes, il faut 1900 ans, pour vingt-cinq près de dix milliards.",
+        "caption_growth": "Vers le haut, chaque palier de 10¹⁰ signifie dix milliards de fois plus. En tirets : ce qu’un ordinateur fait dans ce temps à un million par seconde. Le trait vertical est votre planche.",
+        "faster": "Un ordinateur plus rapide ne fait que repousser la limite. Un milliard de fois plus rapide, il lui faudrait encore 140 millions d’années pour trente villes.",
+        "cross": "Un bon circuit se trouve pourtant vite. Si le fil se croise, il est à coup sûr trop long : enlevez les deux étapes croisées, reliez les quatre villes autrement, et il raccourcit. C’est ce que fait « Démêler », même là où deux étapes ne se croisent pas mais où l’échange en vaut la peine.",
+        "caption_cross": "Les chemins de A à B et de C à D sont ensemble plus courts que les deux croisés. En tirets, le reste du circuit, qui ne change pas.",
+        "clever": "Et pour prouver qu’il n’y a pas plus court, il n’est pas nécessaire de tout essayer. Le seul nombre des circuits ne rend pas encore la tâche difficile : sur le cercle il y en a autant, et la solution se voit tout de suite. Ce qui est difficile, c’est que personne ne connaît de raccourci valable sur toutes les cartes."
+      },
+      "model": {
+        "intro": "Le modèle ne connaît que des épingles et les longueurs entre elles. Entre les villes suisses, c’est la ligne droite ; montagnes, routes et horaires n’y figurent pas. Un vrai voyage en train a donc une autre allure.",
+        "length": "La longueur d’un circuit est la somme de ses étapes, la dernière ramenant à la première ville. Le plus court par les dix villes passe par Zurich, Lucerne, Bâle, Berne, Lausanne, Genève, Sion, Lugano, Coire et Saint-Gall et mesure 768 km.",
+        "count": "La première ville est choisie librement, car un circuit n’a pas de début. Ensuite, avec dix villes, il en reste neuf au choix, puis huit, et ainsi de suite. On divise par deux parce que chaque circuit est aussi long dans les deux sens.",
+        "mean": "C’est la longueur d’un circuit en moyenne sur tous, 1388 km pour les dix villes. Chaque étape figure dans autant de circuits que les autres. Les bons sont rares : seuls 13 des 181 440 dépassent le plus court de 10 % au plus.",
+        "nearest": "Qui va toujours à la ville la plus proche qui manque encore a vite fini, mais paie à la fin pour celles qu’il a laissées. Depuis Zurich, le circuit mesure 945 km, 23 % de trop, et se croise deux fois. Pour cent points au hasard, il est en moyenne environ 25 % au-dessus d’une borne sous laquelle aucun circuit ne descend (Johnson et McGeoch, 1997).",
+        "cross": "Les étapes croisées AC et BD se coupent en un point. Avec AB et CD, elles forment deux triangles, et dans chacun un côté est plus court que les deux autres ensemble. Le circuit le plus court ne se croise donc jamais.",
+        "two": "Défaire deux étapes et les relier autrement tant que cela raccourcit : la méthode s’appelle 2-opt et date de 1958. Depuis Zurich, elle trouve le circuit le plus court en trois pas. Elle peut aussi rester bloquée : avec douze villes et Lausanne pour commencer, elle finit 9 % trop long, et aucune paire d’étapes n’aide plus. Pour cent points, il reste en moyenne environ 5 % au-dessus de la même borne.",
+        "hard": "Personne ne connaît de méthode qui trouve à coup sûr le circuit le plus court sur toutes les cartes et dont le temps ne croît que comme une puissance fixe du nombre de villes. Personne n’a prouvé non plus qu’il n’y en a pas. Si quelqu’un en trouvait une, P serait égal à NP, et l’une des grandes questions ouvertes de l’informatique serait résolue ; la plupart s’attendent au contraire.",
+        "records": "Difficile ne veut pas dire insoluble. En 1954, Dantzig, Fulkerson et Johnson ont prouvé le circuit le plus court par 49 villes des États-Unis ; en 2006, on y est arrivé pour 85 900 points d’une puce électronique. Non pas en essayant, mais en excluant : on calcule une longueur sous laquelle aucun circuit ne descend, et on la relève jusqu’à ce qu’elle rejoigne le meilleur trouvé.",
+        "history": "Le mathématicien viennois Karl Menger a décrit la tâche vers 1930 comme le « problème du messager », puisque chaque facteur doit la résoudre. On la connaît comme le problème du voyageur de commerce. Elle se cache aussi dans le perçage des circuits imprimés et dans l’ordre où un télescope pointe ses cibles.",
+        "ants": "De bons circuits, sans certitude qu’ils soient les plus courts, sont aussi trouvés par une méthode apprise des fourmis : beaucoup de marcheuses marquent davantage les chemins courts. La page « Les fourmis trouvent le chemin le plus court » montre comment cela marche avec deux chemins."
+      },
+      "symbols": {
+        "L": "longueur du circuit, km",
+        "d": "étape de la première ville à la deuxième, km ; les autres de même",
+        "n": "nombre de villes",
+        "Z": "nombre de circuits ; 9! signifie 9 · 8 · 7 jusqu’à 1",
+        "mean": "moyenne de tous les circuits, km",
+        "dij": "étape entre les villes i et j, chaque paire une fois, km",
+        "ABCD": "quatre villes, les bouts des deux étapes croisées",
+        "AB": "étape de A à B, km ; les autres de même",
+        "W": "chemin le plus court de la première ville par toutes celles de l’ensemble M et finissant en k, km",
+        "M": "un choix de villes ; M sans k est le même sans la ville k",
+        "jk": "villes du choix ; j est l’avant-dernière, k la dernière",
+        "S": "nombre d’additions"
+      },
+      "computed": {
+        "search": "Ici, aucun temps ne s’écoule et rien n’oscille : on compte et on compare. « Tout essayer » garde la première ville et parcourt les ordres des autres comme les mots d’un dictionnaire, un seul sens pour chaque circuit.",
+        "table": "Le circuit le plus court vient d’un tableau (Bellman, ainsi que Held et Karp, 1962). Pour chaque choix de villes et chaque dernière ville, il ne garde que le chemin le plus court jusque-là. Qui arrive par les mêmes villes à la même ville a la même suite devant soi ; les chemins plus longs peuvent être oubliés.",
+        "steps": "Voilà combien d’additions demande le tableau : pour dix villes 9216 au lieu de 181 440 circuits, pour douze 56 320 au lieu de 20 millions. Cela aussi croît vite, d’un peu plus du double à chaque ville. Vingt villes feraient 45 millions d’additions, donc 45 secondes au lieu de 1900 ans, à un million par seconde.",
+        "bound": "Pour cent épingles, le tableau aussi est trop grand. La page calcule alors une longueur sous laquelle aucun circuit ne descend (Held et Karp, 1970) : le filet le plus court reliant toutes les épingles, avec des suppléments sur celles où pendent trop de fils. Pour un très grand nombre de points au hasard, elle n’est que de 0,6 % sous le circuit le plus court.",
+        "boards": "Les positions des douze villes viennent de leurs articles de Wikipédia, converties dans le quadrillage national suisse et arrondies à 0,1 km. Les villes de Birmanie et leurs distances suivent la règle de la TSPLIB, qui arrondit chaque étape au kilomètre supérieur. Les épingles au hasard viennent d’un générateur fixe ; elles sont donc les mêmes sur tous les appareils.",
+        "left_out": "Sont laissés de côté : routes, voies ferrées, sens uniques, temps de trajet et pauses. La page ne montre pas non plus comment on résout vraiment les grands problèmes ; il y faut bien plus de mathématiques et beaucoup d’ordinateurs."
+      }
+    },
+    "checks": {
+      "cases": {
+        "salesman": {
+          "burma": {
+            "title": "Quatorze villes de Birmanie : 3323 km",
+            "setting": "Planche Birmanie, le circuit le plus court.",
+            "reads": "La TSPLIB rassemble des problèmes d’essai aux solutions démontrées. Pour burma14, elle donne 3323 et prescrit comment calculer et arrondir les distances sur le globe.",
+            "why": "Vérifie le circuit le plus court sur la carte d’autrui, avec la solution d’autrui. On additionne des kilomètres entiers, il faut donc que ce soit exact."
+          },
+          "tours": {
+            "title": "Dix villes : 181 440 circuits",
+            "setting": "Suisse, 10 épingles, tous essayés.",
+            "reads": "Par n villes passent (n − 1)!/2 circuits ; ni le départ ni le sens ne comptent.",
+            "why": "Vérifie « Tout essayer » : on compte ce qui a vraiment eu son tour, jusqu’à ce qu’il ne reste rien."
+          },
+          "nearest": {
+            "title": "Toujours la plus proche : environ 25 % au-dessus de la borne",
+            "setting": "200 planches de 100 épingles au hasard ; c’est la première qui est mise en place.",
+            "reads": "Johnson et McGeoch ont mesuré, pour 100 points au hasard, 25,6 % au-dessus de la borne de Held et Karp, dont ils donnent la moyenne par une formule.",
+            "why": "Vérifie la règle et les épingles au hasard. La moyenne de 200 planches varie d’environ 0,6 point de pourcentage ; 8 % de la valeur sont admis, car la leur aussi est mesurée."
+          },
+          "steps": {
+            "title": "Douze villes : 56 320 additions",
+            "setting": "Suisse, 12 épingles, le circuit le plus court.",
+            "reads": "La méthode de Held et Karp demande (n − 1)(n − 2) · 2ⁿ⁻³ additions.",
+            "why": "Vérifie que le tableau n’oublie aucun choix et n’en calcule aucun deux fois : le compteur tourne dans la méthode."
+          },
+          "mean": {
+            "title": "Moyenne de tous les circuits par huit villes : 1077 km",
+            "setting": "Suisse, 8 épingles, les 2520 circuits essayés.",
+            "reads": "Il y a (n − 1)!/2 circuits ; chaque étape figure dans 2/(n − 1) d’entre eux.",
+            "why": "Vérifie toutes les longueurs essayées à la fois : une seule fausse parmi les 2520 déplacerait la moyenne.",
+            "step": "Chaque circuit a n étapes, et n(n − 1)/2 sont possibles. Aucune n’est favorisée, chacune figure donc dans une part de n divisé par n(n − 1)/2, soit 2/(n − 1)."
+          },
+          "ring": {
+            "title": "Douze épingles sur le cercle : 621 km",
+            "setting": "Cercle, 12 épingles, le circuit le plus court.",
+            "reads": "Le circuit le plus court ne se croise jamais. Sur un cercle, il ne reste alors que le chemin de voisine en voisine.",
+            "why": "Vérifie la méthode là où l’on connaît la réponse d’avance.",
+            "step": "Si le circuit saute une épingle du cercle, il doit aller la chercher plus tard et croiser l’étape qui l’a sautée. Restent n cordes égales, longues chacune de 2r · sin(π/n)."
+          }
+        }
+      },
+      "symbols": {
+        "salesman_L": "longueur du circuit",
+        "salesman_dk": "longueur de l’étape k, en kilomètres entiers",
+        "salesman_R": "rayon de la Terre de la TSPLIB, 6378,388 km",
+        "salesman_alpha": "angle entre les deux villes, vu du centre de la Terre",
+        "salesman_Z": "nombre de circuits",
+        "salesman_n": "nombre d’épingles",
+        "salesman_q": "de combien la règle est trop longue en moyenne",
+        "salesman_Lbar": "moyenne des circuits selon la règle",
+        "salesman_LHK": "longueur sous laquelle aucun circuit ne descend, en moyenne sur de telles planches",
+        "salesman_A": "aire du carré, 200 km sur 200 km",
+        "salesman_S": "nombre d’additions",
+        "salesman_mean": "moyenne de tous les circuits",
+        "salesman_dij": "étape entre les épingles i et j",
+        "salesman_r": "rayon du cercle, 100 km"
+      }
+    }
+  }
+}

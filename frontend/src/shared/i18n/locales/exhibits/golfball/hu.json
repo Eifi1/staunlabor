@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "golfball": {
+      "at": {
+        "ball": "Egy golflabdán 300–500 horpadás van, mindegyik nagyjából 0,25 mm mély. Úgy tűnik, ezeknek fékezniük kellene. Épp az ellenkezője igaz.",
+        "origin": "Játék közben jöttek rá: a golf skóciai hőskorában feltűnt, hogy a régi, ütött-kopott labdák messzebb szállnak, mint az új, simák. Hamarosan szándékosan bevagdosták az újakat. 1905 táján már horpadásokkal készültek a gyárban.",
+        "you": "Itt két labda indul ugyanazzal az ütéssel, egy sima és egy horpadásos. Ön választja a sebességet, a pörgést és a szöget. A számítás szél nélkül, az első földet érésig tart."
+      },
+      "view_flight": "A levegő a sima és a horpadásos labda körül, alattuk mindkét röppálya",
+      "view_drag": "Mindkét labda légellenállási tényezője a sebesség függvényében",
+      "play": {
+        "title": "Üssön!",
+        "hint": "Minden csúszka újraindítja az ütést. Vegye el a pörgést: mi marad a horpadások előnyéből?",
+        "men": "Férfi túra",
+        "women": "Női túra",
+        "no_spin": "Pörgés nélkül",
+        "smooth_lift": "A sima labda felhajtóereje",
+        "lift_none": "Nincs",
+        "lift_same": "Mint a horpadásosé",
+        "speed": "Sebesség az ütés után",
+        "speed_hint": "269 km/h az amerikai férfi túra kezdőütéseinek átlaga, 225 km/h a női túráé.",
+        "spin": "Pörgés",
+        "spin_hint": "Hátrafelé pörgés, fordulat percenként: a labda teteje hátrafelé fordul.",
+        "launch": "Indulási szög",
+        "launch_hint": "Milyen meredeken indul a labda a vízszinteshez képest.",
+        "dimpled_tile": "Repülés horpadásokkal",
+        "smooth_tile": "Repülés simán",
+        "share_tile": "A sima ehhez képest",
+        "share_note": "a horpadásos távolságából",
+        "drag_tile": "Ellenállási tényező horpadásokkal",
+        "smooth_drag_tile": "Ellenállási tényező simán",
+        "drag_note": "induláskor",
+        "top_tile": "Legmagasabb pont horpadásokkal",
+        "caption": "Alul a röppályák méretarányosan és valós időben. Felül a levegő vázlatosan: hogy hol válik le a labdáról, egy szimulációból származik, a többi szabad rajz. A számok a mutatott pillanatra érvényesek; földet érés után megállnak.",
+        "status": {
+          "none": "Horpadásokkal {{dimpled}} métert repül a labda, simán csak {{smooth}} métert. Ez {{share}} %.",
+          "same": "Ha a sima labda ugyanolyan jól kapna felhajtóerőt, {{smooth}} métert repülne: ez {{share}} % a horpadásos {{dimpled}} méteréhez képest. Ami még hiányzik, azt a nagyobb légellenállás viszi el.",
+          "still": "Pörgés nélkül a levegő egyiket sem tartja. Horpadásokkal {{dimpled}} m, simán {{smooth}} m, vagyis {{share}} %."
+        }
+      },
+      "scene": {
+        "smooth": "Sima",
+        "dimpled": "Horpadásos",
+        "drag": "Ellenállás: {{n}} × súly",
+        "lift": "Felhajtóerő: {{n}} × súly",
+        "no_lift": "Nincs felhajtóerő",
+        "time": "{{t}} s"
+      },
+      "chart": {
+        "caption": "Minél lejjebb van a vonal, annál kevésbé fékez a levegő azonos sebességnél. Mindkét labdánál leesik egyszer, de nagyon eltérő sebességnél. Szürkével: a horpadásos labda sebességei ezen a repülésen. Az esés lépcsőként van rajzolva; a valóságban elnyúlik.",
+        "axis": "Egy golflabda sebessége km/h-ban",
+        "smooth": "sima",
+        "dimpled": "horpadásos",
+        "falls": "{{v}} km/h-tól"
+      },
+      "sweet": {
+        "answer": "Mert a horpadások tovább tartják a levegőt a labdán. Egy labdát főleg a mögötte örvénylő levegő fékez. A sima felületen nyugodtan áramlik a levegő, és már a legszélesebb helyen leválik: az örvénylő sáv olyan széles, mint a labda. A horpadások felkavarják a felület menti vékony réteget. Az ilyen levegő hátrébb is követi a görbületet, és az örvénylő sáv keskenyebb lesz.",
+        "between": "A sima labdán is örvényleni kezd ez a réteg, de csak ha elég gyors: egy golflabdának ehhez nagyjából 456 km/h-val kellene repülnie. Horpadásokkal nagyjából 62 km/h is elég. Ennek az oldalnak az ütése 269 km/h-val indul, és sosem lassul 88 km/h alá. Végig abban a tartományban van tehát, ahol csak a horpadások segítenek.",
+        "lift": "Meglepő, hogy a kisebb ellenállás nem is a fő dolog. Pörgés nélkül a horpadásos labda ebben a modellben 124 métert repül, a sima 100-at. Csak pörgéssel lesz a 124 méterből 227. A pörgő labda lefelé tereli a levegőt, és ezért felemelkedik, az elején a súlya kétszeresével. A sima labda nem kap ilyen segítséget: egy szélcsatornában 1949-ben percenként 5000 fordulat alatt még lefelé is nyomta a levegő."
+      },
+      "model": {
+        "intro": "A repülő labdára a súlya és a levegő hat. A levegő fékezi, és ha pörög, emeli is.",
+        "forces": "Az ellenállás és a felhajtóerő is a sebesség négyzetével nő. Mindaz, amit a labda felülete tesz, a két tényezőben van.",
+        "reynolds": "Hogy a felület menti réteg nyugodt marad-e vagy örvénylik, azt a Reynolds-szám dönti el: sebesség szorozva az átmérővel, osztva a levegő viszkozitásával. Egy kritikus szám fölött az ellenállás leesik. Ebből minden labdára adódik egy kritikus sebesség.",
+        "crisis_numbers": "Sima gömböknél a kritikus szám nagyjából 370 000, horpadásos golflabdáknál nagyjából 50 000; egy másik horpadásminta nagyjából 80 000-et adott. Induláskor ennek az oldalnak a labdája 218 000-nél tart. Egy pörgés nélküli, hasonló Reynolds-számokkal végzett szimulációban a sima labdáról már a legelső pontjától 87°-ra leválik a levegő, a horpadásosról csak 105–110°-nál.",
+        "fit_intro": "A horpadásos labda tényezőit A. J. Smits és D. R. Smith határozta meg 1994-ben szélcsatornás mérésekből. Az oldal egy szabadalmi leírásból veszi át a képleteiket, amely közli őket.",
+        "drag_fit": "Az ellenállási tényező végig 0,3 közelében marad. A pörgéssel kissé nő: az S azt mondja meg, milyen gyorsan mozog a felület a repüléshez képest.",
+        "lift_fit": "A felhajtóerő-tényező nő a pörgéssel, de nem arányosan: kétszeres pörgés csak nagyjából egyharmaddal ad többet.",
+        "start_numbers": "A férfi kezdőütés indulásakor a tényező horpadásokkal 0,31, simán 0,50. A levegő az egyiket a súlya 3,4-szeresével fékezi, a másikat az 5,4-szeresével. A horpadásos labda felhajtóereje a súlyának 2,1-szerese. Ezért eleinte még meredekebben emelkedik.",
+        "smooth": "A sima labdánál a felhajtóerő feltevés. J. M. Davies 1949-ben percenként 5000 fordulat alatt lefelé mutatót mért. Az oldal nullával számol, ami inkább nagyvonalú. A kapcsolóval megkapja a másik labda tényezőjét: ekkor 155 métert repül, 68 %-ot 44 % helyett.",
+        "measured": "Mennyire talál ez? A mérések szerint az amerikai férfi túra kezdőütései átlagosan 251 métert repülnek, a modell 227-et ad. A nőknél 199 méter, a modellben 193. Hogy egy sima labda csak körülbelül feleannyira jutna, azt 2005-ben egy labdagyártó két szakembere is leírta."
+      },
+      "computed": {
+        "motion": "Három nyíl együtt gyorsítja a labdát: a súly lefelé, az ellenállás a repülés ellen, a felhajtóerő arra merőlegesen, felfelé.",
+        "spin": "A levegő a pörgést is fékezi, annál erősebben, minél gyorsabban repül a labda. Ennek az oldalnak a repülésében percenként 2686-ról 2145 fordulatra csökken.",
+        "solved": "A számítás Runge–Kutta-módszerrel, 10 ms-os lépésekben halad, amíg a labda földet ér. A labda 45,93 g és 42,67 mm, ezek a golfszabályok határértékei. A levegő tengerszinti, 15 °C-os.",
+        "range": "A képleteket 70 000 és 210 000 közötti Reynolds-számra és 0,08 és 0,2 közötti S-re javasolták. Ezen kívül az oldal a szinuszt a szélső értékén tartja, az S pedig fut tovább. Az oldal kezdő repülése szinte teljesen belül van: a Reynolds-szám 218 000-nél kezdődik, az S pedig 0,21-ig nő.",
+        "left_out": "Kimaradt: a szél, az oldalpörgés és a gurulás a földet érés után. A sima labda ellenállása is bizonytalan: az oldal egy gömb 0,5-es tényezőjét veszi. Davies a szélcsatornában 0,36 N-t mért ott, ahol ez 0,45 N-t ad. Az ő értékével a sima labda 111 méterre jutna, ez 49 %. Hogy a pörgés hogyan hajlítja oldalra a pályát, azt itt láthatja:"
+      },
+      "symbols": {
+        "D": "légellenállás, a repülés ellen",
+        "L": "felhajtóerő, a repülésre merőlegesen",
+        "rho": "a levegő sűrűsége, 1,225",
+        "CD": "ellenállási tényező",
+        "CL": "felhajtóerő-tényező",
+        "A": "a labda keresztmetszete",
+        "v": "a labda sebessége",
+        "d": "a labda átmérője, 0,04267",
+        "Re": "Reynolds-szám",
+        "nu": "a levegő viszkozitása a sűrűségével osztva, 1,46·10⁻⁵",
+        "Rek": "kritikus Reynolds-szám: simán 370 000, horpadásokkal 50 000",
+        "vk": "kritikus sebesség",
+        "S": "pörgési szám: a felület sebessége osztva a labdáéval",
+        "r": "a labda sugara",
+        "omega": "forgási sebesség, a pörgés; ponttal a változása",
+        "m": "a labda tömege, 0,04593",
+        "vec_v": "sebesség mint nyíl; ponttal a változása",
+        "g": "nehézségi gyorsulás, lefelé",
+        "vhat": "a repülés iránya, 1 hosszúságú nyíl",
+        "nhat": "a repülésre merőlegesen, felfelé, 1 hosszúságú nyíl"
+      }
+    },
+    "checks": {
+      "cases": {
+        "golfball": {
+          "men": {
+            "title": "A férfi kezdőütés: 251 m",
+            "setting": "167 mph (269 km/h), 10,9°, percenként 2686 fordulat, horpadásokkal.",
+            "reads": "A TrackMan radarral méri a labdákat, és az amerikai férfi túrára átlagosan 251 m repülést ad meg.",
+            "why": "Az egész modellt mérésekkel veti össze. 9 %-kal alatta marad: a képletek 1994-ből valók, a labdák maiak, és mindkettő átlag."
+          },
+          "women": {
+            "title": "A női kezdőütés: 199 m",
+            "setting": "140 mph (225 km/h), 13,2°, percenként 2611 fordulat, horpadásokkal.",
+            "reads": "A TrackMan az amerikai női túrára átlagosan 199 m repülést ad meg.",
+            "why": "Lassabb, meredekebb ütés: azt ellenőrzi, hogy a modell ott is helytálló-e. 193 métert ad, 3 %-kal kevesebbet."
+          },
+          "half": {
+            "title": "Simán körülbelül feleannyi",
+            "setting": "A férfi kezdőütés, a sima labda felhajtóerő nélkül.",
+            "reads": "Egy labdagyártó két szakembere a Scientific Americanben: egy sima labda csak körülbelül feleannyira repülne.",
+            "why": "Az oldal válaszát ellenőrzi. A modell 0,44-et ad; a „körülbelül” teret hagy, és a sima labda felhajtóereje feltevés."
+          },
+          "tunnel": {
+            "title": "A sima labda a szélcsatornában: 0,36 N",
+            "setting": "Sima labda másodpercenként 105 láb sebességű szélben (115 km/h). A csúszkák a férfi kezdőütést mutatják, mert itt egyik sem indul ilyen lassan.",
+            "reads": "Davies 1949-ben körülbelül 0,08 fontot mért, átszámítva 0,36 N-t.",
+            "why": "Itt az oldal láthatóan eltér: egy sima gömb 0,5-es tényezőjével 0,45 N adódik, negyedével több. Davies értékével a sima labda 49 %-ig jutna 44 % helyett."
+          },
+          "decay": {
+            "title": "Meddig tart a pörgés: 23,8 s",
+            "setting": "Egy labda állandó 100 mph (161 km/h) sebességgel. A csúszkák a férfi kezdőütést mutatják.",
+            "reads": "A szabadalmi leírás Smits és Smith méréseiből 23,8 s időállandót számol.",
+            "why": "A pörgés fékeződését ellenőrzi. Egy repülés csak 7 s, ezért a labda megtartja pörgése nagy részét."
+          },
+          "steps": {
+            "title": "Mindkét repülés, újraszámolva",
+            "setting": "A férfi kezdőütés. Az összevetés tárgya a két távolság összege.",
+            "reads": "Ugyanaz a repülés sebességgel és emelkedéssel két sebesség helyett, összesen 327,1 m.",
+            "why": "A számítást ellenőrzi, nem a természetet: az erők vagy az időlépés hibája itt kiderülne.",
+            "step": "Az erők a pálya mentén és arra merőlegesen felbontva, középponti szabállyal, 1 ms-os lépésekben."
+          }
+        }
+      },
+      "symbols": {
+        "golfball_D": "légellenállás, a repülés ellen",
+        "golfball_L": "felhajtóerő, a repülésre merőlegesen",
+        "golfball_rho": "a levegő sűrűsége, 1,225",
+        "golfball_CD": "ellenállási tényező",
+        "golfball_CL": "felhajtóerő-tényező",
+        "golfball_A": "a labda keresztmetszete",
+        "golfball_Re": "Reynolds-szám",
+        "golfball_S": "pörgési szám: a felület sebessége osztva a labdáéval",
+        "golfball_v": "a labda sebessége",
+        "golfball_r": "a labda sugara, 0,021335",
+        "golfball_m": "a labda tömege, 0,04593",
+        "golfball_g": "nehézségi gyorsulás, 9,80665",
+        "golfball_xs": "a sima labda repülési távolsága",
+        "golfball_xd": "a horpadásos labda repülési távolsága",
+        "golfball_tau": "idő, amely alatt a pörgés bő egyharmadára csökken",
+        "golfball_gamma": "a pálya emelkedése"
+      }
+    }
+  }
+}

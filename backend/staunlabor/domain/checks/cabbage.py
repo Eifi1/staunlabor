@@ -9,7 +9,7 @@ read: the archive HAL, where the work on cabbage's spectra stands, asks for a br
 and of Ahmadiani 2016 and Chigurupati 2002 only the abstracts are free, which have the figures used here.
 
 There is no time loop: the page draws the browser port (``simulate/cabbage.ts``), held to this engine by
-``engine-cases.json``. The widths of the four bells are the page's own, so the two measurements check them.
+``simulate/cases``. The widths of the four bells are the page's own, so the two measurements check them.
 """
 
 from __future__ import annotations

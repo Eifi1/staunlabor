@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "couette": {
+      "at": {
+        "cylinders": "Két henger áll egymásban, a belső 8 cm, a külső, üvegből, 10 cm átmérőjű. A köztük lévő 1 cm-es résben 30 cm magasan víz áll finom pikkelyekkel, amelyek mutatják, hogyan áramlik.",
+        "turn": "Forgassa lassan a belső hengert: a víz simán kering. Egy bizonyos fordulatszámtól gyűrűkre bomlik, egymásra rakva, mindegyik nagyjából olyan magas, amilyen széles a rés, felváltva befelé és kifelé forogva.",
+        "outer": "Ha a külső henger is ugyanabba az irányba forog, legalább 0,64-szer olyan gyorsan, mint a belső, a gyűrűk elmaradnak. Akkor is, ha a belső áll, és csak a külső forog."
+      },
+      "view_front": "A hengerek elölről",
+      "view_gap": "A rés, a tengely mentén elvágva",
+      "view_plane": "A küszöb a két Reynolds-szám síkjában",
+      "view_trick": "A víz perdülete a résen át",
+      "play": {
+        "title": "A hengerek és a rés",
+        "hint": "Forgassa gyorsabban a belső hengert, amíg gyűrűk jelennek meg, vagy forgassa vele vagy ellene a külsőt. A „Küszöbre” gomb a belsőt pontosan arra a fordulatszámra állítja, amelynél a gyűrűk megjelennek.",
+        "to_onset": "Küszöbre",
+        "along": "Külső vele",
+        "inner": "Belső henger",
+        "inner_hint": "Az oldal 1,5 fordulat/perccel indul, a küszöb alatt. A jel a küszöböt mutatja a beállított külső hengerhez.",
+        "outer": "Külső henger",
+        "outer_hint": "Negatív: a belsővel szemben. A nullától jobbra lévő jel Rayleigh határa, a belső fordulatszámának η²-szerese: fölötte a víz súrlódás nélkül is stabil marad.",
+        "radius": "A belső henger sugara",
+        "radius_hint": "A külső sugara 5 cm. A szűk rés több fordulatot kíván: 4,95 cm-nél percenként 160-at, 2,5 cm-nél csak 1,05-öt.",
+        "rpm_unit": "ford./perc",
+        "re_inner": "Re belső",
+        "re_outer": "Re külső",
+        "onset_rpm": "Küszöb belül",
+        "ring": "Gyűrűmagasság",
+        "count": "Gyűrűk",
+        "eta": "Sugárarány η",
+        "caption": "Balra a hengerek elölről, a gyűrűk keresztben a vízen; jobbra a rés a tengely mentén elvágva: fent a víz sebessége a résen át, alatta egy gyűrűpár, a nyilak a forgásirányukban. A küszöb alatt szaggatottan, ahol a gyűrűk állnának. Az oldal a gyűrűket azonnal és teljes erővel rajzolja; hogy mennyire erősödnek, a lineáris modell nem mondja meg.",
+        "status": {
+          "inner_still": "A belső henger áll: nincsenek gyűrűk, akármilyen gyorsan forog a külső.",
+          "rayleigh": "Belül {{inner}} ford./perc, a külső legalább {{line}}-szer olyan gyorsan forog vele: Rayleigh szerint stabil, nincsenek gyűrűk.",
+          "below": "Belül {{inner}} ford./perc, a {{onset}} ford./perces küszöb alatt: a víz simán kering.",
+          "rings": "Belül {{inner}} ford./perc, a {{onset}} ford./perces küszöb fölött: {{count}} gyűrű, mindegyik {{ring}} mm magas."
+        }
+      },
+      "plane": {
+        "caption": "Jobbra a külső henger Reynolds-száma, felfelé a belsőé. A vonal fölött gyűrűk állnak; szaggatottan Rayleigh vonala, Re₁ = Re₂/η, amelytől jobbra a víz súrlódás nélkül is stabil volna. A pont az Ön beállítása, kitöltve, ha vannak gyűrűk; a kör a küszöb álló külső hengernél.",
+        "rayleigh": "Rayleigh",
+        "rings": "gyűrűk",
+        "axis_outer": "Re₂ (külső) →",
+        "axis_inner": "↑ Re₁ (belső)"
+      },
+      "trick": {
+        "caption": "A tömegegységre jutó perdület, r·v, a résen át, a belső hengernél mért értékének többszöröseként: álló külső hengernél kifelé csökken; Rayleigh vonalán (a külső a belső fordulatszámának 0,64-szeresével) ugyanakkora marad; azonos fordulatszámnál nő.",
+        "axis_l": "r·v / belső érték",
+        "axis_r": "belső → külső",
+        "still": "külső áll",
+        "line": "0,64-szer",
+        "along": "ugyanolyan gyors"
+      },
+      "model": {
+        "intro": "Az oldal hengerei 8 és 10 cm átmérőjűek, a víz 30 cm magasan áll, és 20 °C-on a kinematikai viszkozitása 1,00 mm²/s; a méretek feltételezettek, a múzeum nem ad meg ilyet. Lassan forgatva a víz a tengely körül kering, és a viszkozitás így osztja el a sebességet a résen át:",
+        "profile": "Couette áramlása: mindkét falhoz tapad, és megoldja a Navier–Stokes-egyenleteket egy stacionárius forgó áramlásra. A rés közepén, belül 3, kívül 1,5 fordulat/percnél a víz 1,00 cm/s-mal áramlik.",
+        "reynolds_intro": "Hogy jönnek-e gyűrűk, nem külön a fordulatszámon és a viszkozitáson múlik, hanem mértékegység nélküli számokon:",
+        "reynolds": "A két fal Reynolds-száma: a fal sebessége szorozva a résszélességgel, osztva a viszkozitással. A kiállított tárgynál η = 0,8, a rés 1 cm széles.",
+        "rayleigh_intro": "Rayleigh gondolatmenete, viszkozitás nélkül: ha két vízgyűrű helyet cserél, mindegyik megtartja a perdületét. Ha a perdület kifelé csökken, a csere energiát szabadít fel, és az áramlás felborul.",
+        "rayleigh": "Rayleigh kritériuma: pontosan akkor stabil, ha a tömegegységre jutó perdület négyzete kifelé mindenütt nő. Álló külső hengernél mindenütt csökken. Ha a külső ugyanabba az irányba legalább η² = 0,64-szer olyan gyorsan forog, mint a belső, sehol sem csökken. Ellentétes forgásnál csak a víz sérti a szabályt azon a sugáron belül, ahol áll: egyforma gyors ellentétes forgásnál 4,42 cm-en belül.",
+        "viscosity": "Viszkozitással ez nem elég: egy kifelé vándorló gyűrű perdületet ad át a szomszédainak. Kis gyűrűk, keresztben u(r)·cos(kz), a tengely körül v̂(r)·cos(kz), csak akkor nőnek, ha a csökkenő perdület jobban hajtja őket, mint amennyire a viszkozitás fékezi. Pontosan a küszöbön állnak; ekkor, a hosszakat résszélességben, a sebességeket ν/d-ben mérve (Chandrasekhar alakjában):",
+        "linear": "A gyűrűk linearizált egyenletei a küszöbön; D* = d/dx + 1/x. A víz mindkét falhoz tapad. Minden k hullámszámnál csak a belső henger bizonyos Reynolds-számainál van megoldásuk.",
+        "onset": "A küszöb: ezek közül a Reynolds-számok közül a legkisebb az összes hullámszámon, a külső henger Reynolds-számánál. Minden gyűrű fél hullámhossz magas; N darab áll a vízben.",
+        "numbers": "A kiállított tárgynál, álló külső hengerrel: Re₁ = 94,73 k_c·d = 3,133 mellett, azaz 2,27 fordulat/perc; mindegyik gyűrű 1,00 cm magas, 30 egymás fölött. Ha a külső 2 fordulat/perccel vele forog, csak 3,91-nél jelennek meg; ha 2-vel ellene, 3,17-nél, és a gyűrűk 0,87 cm magasak, a belső hengerhez szorítva. Széles résnél (η = 0,5) elég Re₁ = 68,19, szűknél (η = 0,99) 412,0 kell.",
+        "thin_intro": "Ha a rés a sugárhoz képest szűk, Taylor (1923) egyetlen számba foglalta a küszöböt:",
+        "thin": "A szűk rés Taylor-száma. Azonos irányú forgásnál a küszöbe 1708; az η = 0,99-es résben, a külső 365 fordulat/perccel (a küszöbön μ = 0,900), az oldal 1708,3-at talál."
+      },
+      "computed": {
+        "system": "A számítás az Ön böngészőjében fut, ugyanazokkal a lépésekkel, mint az oldal számítómagjában. A hatodrendű egyenletekből hat elsőrendű lesz. Három megoldás indul a belső falról u = u' = v̂ = 0 értékkel és a többi érték egyikét egynek véve; a klasszikus Runge–Kutta-módszer 80 lépésben viszi át őket a résen.",
+        "shooting": "A három megoldás keveréke csak ott tapad a külső falhoz is, ahol ez a determináns nulla. Ez sajátérték-feladat: a küszöb a legkisebb sajátértéke.",
+        "search": "Minden hullámszámhoz az oldal megkeresi Rayleigh határa fölött a legkisebb Reynolds-számot, ahol a determináns előjelet vált: minden alkalommal felével növő lépésekben, majd a regula falsival (Illinois-változat). A hullámszám szerint Brent módszere találja meg a minimumot. Kétszer annyi lépés kevesebb mint egymilliomoddal változtatja a küszöböt.",
+        "drawing": "A metszet áramvonalai a megtalált megoldás x·u(x)·sin(kz) áramfüggvényének szintvonalai. Az oldal a küszöbtől teljes erővel rajzolja a gyűrűket; hogy valójában mennyire erősödnek és mennyi idő alatt, a lineáris számítás nem mondja meg.",
+        "left_out": "Kimarad: a hengerek vége, ahol az első gyűrűk keletkeznek, és amely a többit kissé eltolja; a körben nem egyforma gyűrűk: hullámos gyűrűk nagyobb fordulatszámnál és spirálok, amelyek erősen ellentétes forgásnál jönnek elsőként, kicsit a gyűrűk előtt (Esser és Grossmann); maguk a pikkelyek."
+      },
+      "sweet": {
+        "trick": "A trükk: a víz perdülete dönt. Kifelé nőnie kell, különben a belül gyors és kívül lassú vízgyűrűk helyet cserélnek: gyűrűk keletkeznek, amelyek felváltva kifelé és befelé áramlanak. Álló külső hengernél a perdület kifelé nulláig csökken; viszkozitás nélkül bármilyen fordulatszám gyűrűket hozna. A viszkozitás Re₁ = 94,73-ig visszatartja őket.",
+        "numbers": "Ha a külső henger legalább 0,64-szer olyan gyorsan forog vele (η² η = 0,8-nál), a perdület sehol sem csökken: a gyűrűk elmaradnak, amíg vele forog. Esser és Grossmann egy képletbe foglalják a küszöböt álló külső hengernél; η = 0,5-re 70,25-öt ad, az oldal 68,19-et számol."
+      },
+      "symbols": {
+        "v": "a víz sebessége a tengely körül",
+        "r": "távolság a tengelytől",
+        "Omega12": "a belső, a külső henger szögsebessége",
+        "R12": "a belső, a külső henger sugara",
+        "A": "Couette első együtthatója",
+        "B": "Couette második együtthatója",
+        "Re12": "a belső, a külső henger Reynolds-száma",
+        "d": "a rés szélessége",
+        "nu": "a víz kinematikai viszkozitása",
+        "eta": "sugárarány",
+        "mu": "a szögsebességek aránya",
+        "Phi": "Rayleigh diszkriminánsa",
+        "Omega": "a víz szögsebessége r távolságban",
+        "uv": "a gyűrűk sebessége keresztben és a tengely körül, ν/d-ben",
+        "x": "távolság a tengelytől résszélességben",
+        "D": "x szerinti derivált; D* = d/dx + 1/x",
+        "k": "hullámszám a tengely mentén, 1/d-ben",
+        "x12": "a falak résszélességben: η/(1 − η) és 1/(1 − η)",
+        "Rec": "a belső henger Reynolds-száma a küszöbön",
+        "kc": "hullámszám a küszöbön, 1/d-ben",
+        "h": "egy gyűrű magassága",
+        "H": "a víz magassága",
+        "N": "a gyűrűk száma",
+        "Ta": "a szűk rés Taylor-száma, értéke a küszöbön",
+        "y": "egy megoldás hat értéke",
+        "g": "segédmennyiség (DD* − k²)u",
+        "F": "a hat egyenlet jobb oldala",
+        "j": "a megoldás sorszáma, 1-től 3-ig"
+      }
+    },
+    "checks": {
+      "cases": {
+        "couette": {
+          "profile": {
+            "title": "Couette áramlása: 1,0016 cm/s a rés közepén",
+            "setting": "Belül 3, kívül 1,5 fordulat/perc, a belső henger sugara 4 cm.",
+            "reads": "Ha a belső henger Ω₁, a külső Ω₂ szögsebességgel forog, a tengely körüli sebesség v_θ = A·r + B/r, ahol A = Ω₁(μ − η²)/(1 − η²), B = Ω₁R₁²(1 − μ)/(1 − η²), μ = Ω₂/Ω₁, η = R₁/R₂.",
+            "why": "Az oldal sebességprofilját ellenőrzi a forrás képletével. Kézzel r = 4,5 cm-nél: A = −0,12217 1/s, B = 6,9813·10⁻⁴ m²/s, v = 0,010016 m/s."
+          },
+          "rayleigh": {
+            "title": "Rayleigh vonala: a külső a belső 0,64-szeresével",
+            "setting": "A 4 cm sugarú belső henger 3, a külső 1,92 fordulat/perccel.",
+            "reads": "Viszkozitás nélkül egy forgó áramlás pontosan akkor stabil, ha Φ = (1/r³)·d(r·v_θ)²/dr mindenütt nulla vagy pozitív. Couette áramlására: stabil, ha μ > η²; a külső hengernek ugyanabba az irányba a belső η²-szeresénél gyorsabban kell forognia.",
+            "why": "Az oldal Rayleigh-határát ellenőrzi: η = 0,8-nál az 1,92 fordulat/perccel forgó külső henger 1,92/0,64 = 3 fordulat/percig stabilan tartja a belsőt."
+          },
+          "counter": {
+            "title": "Ellentétes forgás: csak 4,4173 cm-en belül",
+            "setting": "Belül 3, kívül −3 fordulat/perc (ellentétesen, μ = −1).",
+            "reads": "Ha a hengerek ellentétesen forognak (μ < 0), Rayleigh kritériuma csak belül sérül: Φ < 0, ha η < r/R₂ < η₀, η₀ = η·√((1 + |μ|)/(η² + |μ|)).",
+            "why": "Azt a sugarat ellenőrzi, ahol a víz áll. Kézzel: η₀ = 0,8·√(2/1,64) = 0,88345, szorozva 5 cm-rel: 4,4173 cm.",
+            "step": "Az oldal azt a sugarat számolja, ahol Ω(r) = A + B/r² nulla: r = √(−B/A). Mivel Φ = 4A·Ω(r), és A ellentétes forgásnál negatív, Φ pontosan ott negatív, ahol Ω pozitív: ezen a sugáron belül. A forrás a helyét η₀-ként adja meg."
+          },
+          "wide_gap": {
+            "title": "Széles rés: Esser és Grossmann 70,25, az oldal 68,19",
+            "setting": "A belső henger sugara 2,5 cm (η = 0,5), a külső áll, a belső a küszöbön.",
+            "reads": "A Reynolds-számok Rᵢ = ωᵢ·rᵢ·d/ν. A kritikus Reynolds-szám nyugvó külső hengernél közelítőleg R₁,c(η) = (1/α²)·(1 + η)²/(2η·√((1 − η)(3 + η))), α = 0,1556. η → 0 esetén η·R₁,c = 11,9 adódik, a lineáris stabilitáselméletből körülbelül 11.",
+            "why": "Az oldal küszöbét ellenőrzi egy független közelítéssel. Kézzel: 41,303 · 2,25/√1,75 = 70,25; az oldal 68,19-et számol, 2,9 %-kal kevesebbet. A képlet nem a lineáris elmélethez illesztett: egyetlen állandója van a szűk réshez igazítva. Megengedett 8,2 %, amennyivel η → 0 esetén maga is eltér (11,9 a 11-gyel szemben)."
+          },
+          "narrow_gap": {
+            "title": "Szűk rés: Taylor 1708-a",
+            "setting": "A belső henger sugara 4,95 cm (η = 0,99), a külső 365 fordulat/perccel, a belső a küszöbön (μ = 0,900).",
+            "reads": "Ha a rés kicsi a közepes sugárhoz képest, a Taylor-szám Ta = −(2AΩ₁R₂⁴/ν²)(1 − η)⁴(1 + μ). Azonos irányú forgásnál a küszöb Ta_c = 1708; μ → 1 esetén pontosabban 1707,76·[1 − 0,00761·((1 − μ)/(1 + μ))²]. Bian és munkatársai: a Ta_c ≈ 1708 minimum a ±3,117 hullámszámoknál van.",
+            "why": "Az oldal bármely résre számoló küszöbét ellenőrzi a szűk rés határesetében. Kézzel μ = 0,900-nál: 1707,76 · (1 − 0,00761·(0,1/1,9)²) = 1707,72; az oldal 1708,3-at talál.",
+            "step": "A képlet végtelenül szűk résre érvényes; az oldal rése a sugár 1 %-a. Az oldal a küszöbét a Taylor-számba helyettesíti; amit a szűk rés elhanyagol, 1 − η nagyságrendű, ezért 1 % megengedett."
+          },
+          "ring_height": {
+            "title": "Minden gyűrű olyan magas, mint a rés: 0,504 mm",
+            "setting": "Mint fent: η = 0,99, a rés 0,5 mm, kívül 365 fordulat/perc, belül a küszöbön.",
+            "reads": "A szűk rés és közel azonos fordulatszámok határesetében a Ta_c ≈ 1708 minimumot pontosan két hullámszámnál éri el, α = ±α_c ≈ ±3,117, összhangban a klasszikus eredményekkel.",
+            "why": "A gyűrűk magasságát ellenőrzi. Kézzel: π · 0,5 mm/3,117 = 0,5039 mm; az oldal 0,5040 mm-t talál.",
+            "step": "Egy gyűrű fél hullámhossz magas: h = λ/2 = π·d/α_c. A forrás csak a hullámszámot adja meg; mint a Taylor-számnál, 1 % megengedett."
+          }
+        }
+      },
+      "symbols": {
+        "couette_v": "sebesség a tengely körül",
+        "couette_r": "távolság a tengelytől",
+        "couette_A": "Couette első együtthatója",
+        "couette_B": "Couette második együtthatója",
+        "couette_Omega12": "a belső, a külső henger szögsebessége",
+        "couette_R12": "a belső, a külső henger sugara",
+        "couette_mu": "az Ω₂/Ω₁ arány",
+        "couette_eta": "az R₁/R₂ sugárarány",
+        "couette_Phi": "Rayleigh diszkriminánsa",
+        "couette_n12": "a belső, a külső henger fordulatszáma",
+        "couette_rn": "sugár, ahol a víz áll",
+        "couette_eta0": "ez a sugár osztva R₂-vel",
+        "couette_Omega": "a víz szögsebessége r-nél",
+        "couette_Rec": "kritikus Reynolds-szám álló külső hengernél",
+        "couette_alpha": "állandó, a szűk réshez igazítva",
+        "couette_Re1": "a belső henger Reynolds-száma",
+        "couette_d": "a rés szélessége",
+        "couette_nu": "kinematikai viszkozitás",
+        "couette_Ta": "a szűk rés Taylor-száma",
+        "couette_Tac": "értéke a küszöbön",
+        "couette_h": "egy gyűrű magassága",
+        "couette_lambda": "hullámhossz a tengely mentén: egy gyűrűpár",
+        "couette_alphac": "kritikus hullámszám, 1/d-ben"
+      }
+    }
+  }
+}

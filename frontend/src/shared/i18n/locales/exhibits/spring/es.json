@@ -1,0 +1,138 @@
+{
+  "experiments": {
+    "spring": {
+      "at": {
+        "weight": "Un peso cuelga de un muelle helicoidal largo. Se tira de él un poco hacia abajo y se suelta: sube y baja.",
+        "trade": "Poco a poco el vaivén vertical se debilita y el peso empieza a girar de un lado a otro, hasta que solo gira y ya no sube ni baja. Luego vuelve el vaivén, una y otra vez. Con el muelle de esta página, ida y vuelta tarda 27,3 s.",
+        "nuts": "Cuatro tuercas en brazos a los lados del peso se pueden enroscar hacia dentro y hacia fuera. Solo en un lugar el vaivén se convierte por completo en giro."
+      },
+      "view": "El peso en su muelle visto de frente, con los cuatro brazos y sus tuercas",
+      "play": {
+        "title": "Tirar del peso y girarlo",
+        "hint": "Tire del peso hacia abajo o hacia arriba y empújelo de lado para girarlo; al soltarlo, oscila. O elija un inicio. Las barras muestran cuánta energía hay ahora en el vaivén y en el giro.",
+        "let_go": "Soltar:",
+        "starts": {
+          "down": "Tirado hacia abajo",
+          "twisted": "Girado",
+          "fast": "Modo más rápido",
+          "slow": "Modo más lento"
+        },
+        "energy": "Energía en el vaivén y en el giro",
+        "bobbing": "Vaivén",
+        "twisting": "Giro"
+      },
+      "figures": {
+        "bobbing": "Periodo del vaivén solo",
+        "twisting": "Periodo del giro solo",
+        "tuned": "Afinado en",
+        "beat": "Ida y vuelta",
+        "share": "De ello pasa al giro"
+      },
+      "change": {
+        "title": "Modificar el aparato",
+        "hint": "Las tuercas fijan cuán perezosamente gira el peso: más afuera gira más despacio, más adentro más rápido. Solo cuando gira tan rápido como sube y baja, el vaivén pasa por completo al giro.",
+        "nuts": "Distancia de las tuercas al eje",
+        "nuts_hint": "A 20,0 mm el muelle está afinado.",
+        "damping": "Amortiguación"
+      },
+      "model": {
+        "intro": "El muelle actúa dos veces: estirado, devuelve el peso; torcido, lo gira de vuelta. Pero un muelle helicoidal también se tuerce un poco al estirarlo, y al revés: este acoplamiento une las dos oscilaciones.",
+        "equation": "Las dos ecuaciones del movimiento tal como las escriben Berg y Marshall: cada oscilación por sí sola y el acoplamiento ε, con el que el estiramiento gira el peso y la torsión tira de él. Aquí z cuenta hacia abajo.",
+        "inertia": "El momento de inercia del peso: el del cuerpo y el de las cuatro tuercas, cada una como un punto a su distancia del eje. Aquí es donde se ajusta el aparato.",
+        "modes": "Dos movimientos en los que vaivén y giro mantienen un mismo ritmo: los modos normales. Sus frecuencias angulares son las raíces de esta ecuación; cualquier otro movimiento es una suma de los dos.",
+        "beat": "Tirado hacia abajo, el peso está más o menos a medias en cada modo normal. Se desfasan lentamente y vuelven a coincidir; en ese tiempo la energía pasa una vez al giro y vuelve al vaivén."
+      },
+      "symbols": {
+        "z": "cuánto está el peso por debajo de su posición de reposo",
+        "theta": "cuánto está girado",
+        "m": "la masa del peso, con un tercio de la del muelle",
+        "I": "su momento de inercia respecto al eje vertical",
+        "k": "la constante del muelle frente al estiramiento",
+        "delta": "la constante del muelle frente a la torsión",
+        "epsilon": "el acoplamiento entre estiramiento y torsión",
+        "I0": "el momento de inercia del cuerpo sin tuercas",
+        "mn": "la masa de una tuerca, 10 g",
+        "r": "la distancia de las tuercas al eje",
+        "omega": "las frecuencias angulares de los dos modos normales, primero la más rápida",
+        "alone": "las frecuencias angulares del vaivén solo y del giro solo",
+        "beat": "el tiempo en que la energía pasa una vez al giro y vuelve",
+        "c": "el acoplamiento, referido a la masa y al momento de inercia"
+      },
+      "sweet": {
+        "modes": "Afinado, el peso gira por sí solo exactamente tan rápido como sube y baja por sí solo. Solo entonces pasa todo: tras media pulsación el peso ya no sube ni baja y solo gira.",
+        "beat": "Con las tuercas a {{r}} mm la energía pasa una vez al giro y vuelve en {{beat}} s, y alrededor del {{share}} % llega al giro.",
+        "detuned": "Desafinado, nunca pasa todo, solo esta parte: tanto menos cuanto más se separan los dos ritmos en comparación con el acoplamiento.",
+        "tuned": "Todo pasa con las tuercas a {{tuned}} mm. A 35 mm solo llega al giro más o menos la mitad, el 48 %, y el vaivén vuelve ya a los 19,9 s."
+      },
+      "chart": {
+        "energy": "Parte de la energía",
+        "time": "Tiempo",
+        "share": "Parte que pasa al giro",
+        "nuts": "Distancia de las tuercas"
+      },
+      "computed": {
+        "system": "Cuatro ecuaciones de primer orden: el desplazamiento, la torsión y sus velocidades, escritas aquí sin la amortiguación. El motor las resuelve con el método de Runge-Kutta en pasos de un milisegundo; la página hace lo mismo con los mismos pasos, unas docenas por fotograma."
+      }
+    },
+    "checks": {
+      "cases": {
+        "spring": {
+          "fast_mode": {
+            "title": "El modo más rápido",
+            "setting": "El muelle de la página, tuercas a 20 mm, sin amortiguación; «Modo más rápido»: girado 1 rad y estirado tanto como pide la ec. (28).",
+            "reads": "En un modo normal el peso sube, baja y gira a un mismo ritmo, y nada pasa al otro lado. Su frecuencia angular ω₁ es la raíz mayor de la ec. (7), su periodo 2π/ω₁.",
+            "why": "Comprueba el bucle temporal de la página, el acoplamiento ε/2 en ambas ecuaciones y el inicio según la ec. (28): 2,574328 s. Si el acoplamiento estuviera mal, el modo se desharía y el periodo no cuadraría.",
+            "step": "La primera fuente da las ecuaciones del movimiento, la segunda ω₁ y ω₂, la tercera la razón z₀/θ₀ de un modo normal. A una frecuencia angular ω le corresponde el periodo 2π/ω."
+          },
+          "slow_mode": {
+            "title": "El modo más lento",
+            "setting": "El mismo muelle, «Modo más lento»: girado 1 rad y empujado hacia arriba tanto como pide la ec. (29).",
+            "reads": "El segundo modo normal: vaivén y giro a un mismo ritmo, acoplados al revés. Su frecuencia angular ω₂ es la raíz menor de la ec. (7), su periodo 2π/ω₂.",
+            "why": "Comprueba lo mismo en el modo más lento: 2,842581 s. Junto con el más rápido fija ambas raíces, y por tanto también la pulsación.",
+            "step": "Como en el modo más rápido, con ω₂ y la ec. (29)."
+          },
+          "beat": {
+            "title": "Ida y vuelta",
+            "setting": "El mismo muelle, «Tirado hacia abajo»; la ficha «Ida y vuelta».",
+            "reads": "La energía va y viene con la pulsación de los dos modos normales, ω_B = ω₁ − ω₂: una vez al giro y de vuelta en 2π/ω_B.",
+            "why": "Comprueba la fórmula de la página para las dos frecuencias frente a la ec. (7) tal como está impresa, con ε²/mI bajo la raíz: 27,27920 s.",
+            "step": "La primera fuente da ω₁ y ω₂, la segunda ω_B = ω₁ − ω₂ como frecuencia de pulsación; le corresponde el tiempo 2π/ω_B."
+          },
+          "measured": {
+            "title": "Tan rápido como se midió",
+            "setting": "El mismo muelle: el propio péndulo de Berg y Marshall, m, k, δ e I según sus medidas, ε a partir de su medida; «Tirado hacia abajo».",
+            "reads": "Berg y Marshall midieron en su péndulo ω_B = 0,232 rad/s: la energía pasa al giro y vuelve en 2π/ω_B = 27,08 s.",
+            "why": "Comprueba el modelo frente a un péndulo real: 27,28 s calculados, un 0,7 % de la medida. Su ε se obtuvo con ω = 2,31 rad/s de la medida, mientras que k/m da 2,33 rad/s; ambos están dentro de sus ±0,02 rad/s. Se permite un 2 %."
+          },
+          "energy": {
+            "title": "La energía se conserva",
+            "setting": "El mismo muelle, «Tirado hacia abajo», 2 cm; tras 60 s, 60 000 pasos.",
+            "reads": "Sin amortiguación la energía no cambia, movimiento y tensión juntos. Al principio es solo el estiramiento, ½k·z₀² = 0,56 mJ.",
+            "why": "Comprueba el bucle temporal y que el acoplamiento en ambas ecuaciones encaja con su energía ½εzθ: 0,560000 mJ al principio y tras 60 s, iguales hasta 10⁻¹⁰.",
+            "step": "La fuente da el lagrangiano L = T − V con V = ½kz² + ½δθ² + ½εzθ; la energía es T + V."
+          }
+        }
+      },
+      "symbols": {
+        "spring_T1": "periodo del modo más rápido",
+        "spring_T2": "periodo del modo más lento",
+        "spring_omega12": "frecuencias angulares de los dos modos normales",
+        "spring_omega2": "frecuencia angular del modo más lento",
+        "spring_omega_z": "frecuencia angular del vaivén solo, al cuadrado",
+        "spring_omega_theta": "frecuencia angular del giro solo, al cuadrado",
+        "spring_epsilon": "acoplamiento entre estiramiento y torsión",
+        "spring_z0": "desplazamiento al inicio, hacia abajo",
+        "spring_theta0": "torsión al inicio",
+        "spring_T_beat": "tiempo para pasar una vez al giro y volver",
+        "spring_omega_B": "frecuencia de pulsación",
+        "spring_omega_B_measured": "frecuencia de pulsación medida",
+        "spring_E": "energía del peso y del muelle",
+        "spring_z": "desplazamiento hacia abajo",
+        "spring_theta": "torsión",
+        "spring_k": "constante del muelle frente al estiramiento",
+        "spring_delta": "constante del muelle frente a la torsión",
+        "spring_pull": "cuánto se ha tirado del peso hacia abajo al inicio"
+      }
+    }
+  }
+}

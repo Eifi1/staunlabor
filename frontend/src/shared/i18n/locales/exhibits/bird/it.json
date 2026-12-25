@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "bird": {
+      "at": {
+        "toy": "Un uccello di vetro sta su un supporto davanti a un bicchiere d’acqua: sotto una sfera come corpo, sopra un lungo collo e una testa con feltro, becco e cappello. Nel corpo c’è un liquido rosso. Basta bagnargli il becco una volta, e parte.",
+        "dips": "Il liquido rosso sale piano nel collo, l’uccello si sporge in avanti, si inclina, immerge il becco nel bicchiere e si raddrizza. Poi tutto ricomincia, per ore, senza pila e senza molla."
+      },
+      "view_rising": "L’uccello bevitore si raddrizza; il liquido rosso è a {{column}} cm nel collo, a {{tip}} cm si inclina",
+      "view_dipping": "L’uccello bevitore si è inclinato in avanti e immerge il becco nell’acqua",
+      "view_still": "L’uccello bevitore sta fermo; il liquido rosso è a {{column}} cm, per inclinarsi gliene servirebbero {{tip}} cm",
+      "play": {
+        "title": "L’uccello nella stanza",
+        "hint": "Imposti la temperatura e l’umidità dell’aria. L’uccello annuisce al ritmo che gli dà l’acqua che evapora dalla sua testa.",
+        "air": "Temperatura dell’aria",
+        "air_hint": "Il corpo dell’uccello è caldo quanto l’aria.",
+        "humidity": "Umidità relativa",
+        "humidity_hint": "Più l’aria è secca, più in fretta evapora l’acqua dal feltro.",
+        "caption": "L’uccello misurato da Güémez e colleghi: un collo di 6,68 cm, una testa di 1,41 cm all’interno. La colonna è disegnata in scala; il segno rosso mostra dove fa inclinare l’uccello, {{tip}} cm sopra il livello nel corpo.",
+        "works": "L’uccello beve ogni {{interval}} s, {{dips}} volte al minuto.",
+        "still": "L’uccello sta fermo. In quest’aria la testa bagnata si raffredda al massimo a {{wet}} °C: questo solleva il liquido di {{column}} cm, e per inclinarsi gliene servono {{tip}} cm."
+      },
+      "figures": {
+        "head": "Testa",
+        "body": "Corpo",
+        "pressure": "Differenza di pressione",
+        "column": "Colonna nel collo",
+        "dips": "Inchini al minuto",
+        "still": "fermo",
+        "wet": "Temperatura di bulbo umido",
+        "carnot": "Limite di Carnot"
+      },
+      "chart": {
+        "dips": "Inchini al minuto",
+        "humidity": "Umidità relativa",
+        "model": "Calcolato a {{air}} °C",
+        "measured": "Misurato a {{air}} °C",
+        "here": "Lei è qui",
+        "dips_hint": "Quanto spesso l’uccello si inchina, in funzione dell’umidità, alla temperatura scelta. Tratteggiato, ciò che Güémez e colleghi hanno misurato nella loro stanza, da circa il 52 al 96 %: nell’aria umida il loro uccello si inchinava meno spesso di quanto dica il calcolo.",
+        "column": "Colonna",
+        "colder": "Testa più fredda del corpo",
+        "tips": "si inclina",
+        "needs": "necessario",
+        "column_hint": "La colonna che la differenza di pressione regge quando la testa è più fredda del corpo, fino alla temperatura di bulbo umido. La linea orizzontale è la colonna che fa inclinare l’uccello, quella verticale quanto più fredda deve essere la testa per questo."
+      },
+      "sweet": {
+        "intro": "Il trucco è il liquido nell’uccello. Il diclorometano bolle già a circa 40 °C, e vicino alla temperatura ambiente la sua pressione di vapore cambia molto: a {{air}} °C di {{slope}} kPa per grado. Basta che la testa sia appena più fredda del corpo, e il vapore più caldo in basso spinge il liquido su per il collo di alcuni centimetri.",
+        "now": "A {{air}} °C e {{humidity}} % l’evaporazione può raffreddare la testa fino a {{wet}} °C, {{depression}} °C sotto l’aria. Questo reggerebbe una colonna di {{most}} cm. Ma l’uccello si inclina già a {{tip}} cm, quando la sua testa è {{need}} °C più fredda del corpo.",
+        "now_still": "A {{air}} °C e {{humidity}} % l’evaporazione può raffreddare la testa solo fino a {{wet}} °C, {{depression}} °C sotto l’aria. Questo regge una colonna di {{most}} cm. Per inclinarsi a {{tip}} cm la testa dovrebbe essere {{need}} °C più fredda del corpo: l’uccello sta fermo.",
+        "carnot": "Come macchina termica tra l’aria e la testa bagnata, l’uccello potrebbe trasformare in lavoro al massimo il {{carnot}} % del calore che lo attraversa: il limite di Carnot. Ma sfrutta solo una differenza di {{need}} °C, e con questa sarebbe al massimo il {{working}} %."
+      },
+      "model": {
+        "intro": "L’uccello bevitore è una macchina termica. Nel suo vetro non c’è aria, solo diclorometano, un liquido che bolle a circa 40 °C, e il suo vapore. Il lato caldo della macchina è l’aria, che scalda il corpo; quello freddo è la testa bagnata, che l’acqua raffredda evaporando.",
+        "air": "Quanto può raffreddarsi la testa lo dice la temperatura di bulbo umido: la temperatura di un termometro bagnato in una corrente d’aria. Il calcolo segue il manuale di meteorologia di Stull. L’aria porta r grammi di vapore acqueo per chilogrammo di aria secca, secondo la pressione di vapore e della sua acqua; l’aria satura ne porta quanto permette la pressione di vapore saturo e_s.",
+        "air_reads": "La pressione di vapore saturo cresce ripida con la temperatura; l’umidità φ dice quale parte di essa c’è nell’aria, e da ciò segue quanta acqua essa porta.",
+        "wet_bulb": "Sul feltro bagnato l’aria prende acqua finché è satura, e così si raffredda: ogni grammo in più le costa 1/β gradi. Dove le due cose si bilanciano sta la temperatura di bulbo umido T_w. A 22,5 °C e 50 % è di 15,8 °C; nell’aria satura è la temperatura dell’aria stessa.",
+        "vapour": "Dentro l’uccello la pressione di vapore dipende solo dalla temperatura. L’equazione di Antoine con le costanti del NIST per il diclorometano dà 51,8 kPa a 22,5 °C e 57,3 kPa a 25 °C.",
+        "antoine": "Il logaritmo della pressione di vapore scende con l’inverso della temperatura: un po’ più freddo, molta meno pressione.",
+        "column": "Se la testa è più fredda del corpo, la pressione di vapore è più bassa in alto che in basso, e la differenza regge una colonna di liquido, z sopra il suo livello nel corpo. L’uccello misurato da Güémez e colleghi parte ogni volta con il collo mezzo pieno, z_0 = 3,34 cm, e si inclina quando il liquido ha riempito metà della testa, z_1 = 7,4 cm: servono 438 e 968 Pa, e la testa deve essere 0,21 e poi 0,47 °C più fredda del corpo.",
+        "evaporation": "L’acqua sul feltro evapora secondo la legge di Fick, in proporzione al vapore che manca all’aria per essere satura. La costante è misurata: Güémez e colleghi hanno pesato il loro uccello, che perdeva 0,0644 mg d’acqua al secondo, al 50 % e, così suppone il calcolo, ai 22,5 °C della loro stanza.",
+        "fick": "L’aria più secca e più calda prende acqua più in fretta: l’evaporazione cresce con la parte mancante 1 − φ e con la densità del vapore saturo.",
+        "cooling": "L’evaporazione raffredda la testa con tutta la sua forza finché è calda quanto l’aria, e per niente a T_w, dove l’aria scalda il feltro tanto in fretta quanto l’acqua lo raffredda; in mezzo il calcolo prende una retta. Così la testa si raffredda come un tè secondo la legge di raffreddamento di Newton, solo verso la temperatura di bulbo umido, con la costante di tempo τ: 220 s a 22,5 °C e 50 %.",
+        "interval": "L’uccello si inclina quando la testa raggiunge T_1, e resta nell’acqua circa un secondo prima di raddrizzarsi. A 22,5 °C e 50 % si inchina ogni 9,8 s, 6,1 volte al minuto; Güémez e colleghi hanno misurato 9 e 10 s.",
+        "heat": "Ogni inchino toglie alla testa il calore Q, 1,22 J a 22,5 °C e 50 %; esso se ne va con 0,54 mg di acqua evaporata. Nessuna macchina può trasformarne in lavoro più della parte η_C, il limite di Carnot tra l’aria e il bulbo umido: qui il 2,3 %.",
+        "left_out": "Ciò che il calcolo tralascia: inchinandosi, l’uccello si fa vento alla testa. Güémez e colleghi hanno trovato che la pausa cresce con l’umidità più ripida che secondo Fick, e lo attribuiscono a questa corrente d’aria: al 65 % il loro uccello si inchinava ogni 19,5 s, quello calcolato ogni 13,9 s, all’85 % ogni 76 contro 35 s. A 22,5 °C l’uccello calcolato sta fermo da poco più del 96 %. Mancano anche un ventilatore, il dondolio e l’attrito del perno, il vapore caldo che sale nella testa quando l’uccello si inclina, il raffreddamento del corpo, la pressione dell’aria (quella del livello del mare) e il bicchiere che un giorno si svuota."
+      },
+      "symbols": {
+        "es": "pressione di vapore saturo dell’acqua",
+        "T": "temperatura dell’aria e del corpo",
+        "bca": "costanti di Stull: b = 1,631 1/kPa, c = 17,67, α = 243,5 °C",
+        "r": "rapporto di mescolanza: grammi di vapore acqueo per chilogrammo di aria secca",
+        "epsilon": "rapporto tra le masse molari dell’acqua e dell’aria, 622 g/kg",
+        "e": "pressione di vapore dell’acqua nell’aria",
+        "P": "pressione dell’aria, 101,325 kPa al livello del mare",
+        "phi": "umidità relativa, come frazione",
+        "rs": "rapporto di mescolanza dell’aria satura a T_w",
+        "beta": "costante psicrometrica di Stull, 0,40224 g/(kg·K)",
+        "Tw": "temperatura di bulbo umido: il più freddo che diventa la testa bagnata",
+        "p": "pressione di vapore del diclorometano",
+        "ABC": "costanti di Antoine del NIST: A = 4,53691, B = 1327,016, C_A = −20,474",
+        "Th": "temperatura nella testa",
+        "rho": "densità del diclorometano, 1336 kg/m³",
+        "g": "accelerazione di gravità",
+        "z": "altezza della colonna sopra il livello nel corpo",
+        "z01": "colonna quando l’uccello si raddrizza e quando si inclina",
+        "L": "lunghezza del collo, 6,68 cm",
+        "d": "diametro interno della testa, 1,41 cm",
+        "mdot": "acqua che evapora al secondo",
+        "measured": "la misura di Güémez e colleghi: 0,0644 mg/s al 50 % e 22,5 °C",
+        "C": "capacità termica efficace della testa, 4,75 J/K",
+        "Lv": "calore di vaporizzazione dell’acqua come lo prendono Güémez e colleghi, 2257 J/g",
+        "t": "tempo da quando l’uccello si è raddrizzato",
+        "t1": "tempo dal raddrizzarsi all’inclinarsi",
+        "tau": "costante di tempo con cui si raffredda la testa",
+        "T01": "temperatura nella testa quando l’uccello si raddrizza e quando si inclina",
+        "T0": "temperatura nella testa quando l’uccello si raddrizza",
+        "interval": "tempo da un inchino al successivo",
+        "td": "tempo in cui l’uccello inclinato beve, circa 1 s",
+        "Q": "calore che la testa cede a ogni inchino",
+        "eta": "limite di Carnot: la parte massima del calore che può diventare lavoro",
+        "TK": "temperatura dell’aria in kelvin"
+      },
+      "computed": {
+        "system": "Tutto è calcolato in forma chiusa, senza passi di tempo. L’equazione del primo ordine per la temperatura nella testa ha una soluzione che scende esponenzialmente verso la temperatura di bulbo umido; da essa segue il tempo fino all’inclinazione.",
+        "solution": "La distanza della testa dalla temperatura di bulbo umido si riduce a poco più di un terzo in ogni costante di tempo τ.",
+        "halving": "Si cerca solo la temperatura di bulbo umido: il calcolo dimezza sessanta volte un intervallo di 40 °C sotto l’aria, finché l’equazione psicrometrica torna.",
+        "drawing": "In ogni istante la temperatura della testa dà, tramite l’equazione di Antoine, la differenza di pressione e con essa la colonna che il disegno mostra. Lo sporgersi, l’inclinarsi e il ritorno dell’uccello la pagina li disegna soltanto: il calcolo dice quando si inclina, non come dondola."
+      }
+    },
+    "checks": {
+      "cases": {
+        "bird": {
+          "wet_bulb": {
+            "title": "L’esempio di Stull: 13,7 °C a 20 °C e 50 %",
+            "setting": "L’aria a 20 °C e 50 % di umidità, al livello del mare.",
+            "reads": "L’approssimazione di Stull per la temperatura di bulbo umido dalla temperatura e dall’umidità dell’aria al livello del mare, trovata come adattamento; per 20 °C e 50 % Stull calcola 13,7 °C. Nel suo campo si scosta da −1 a +0,65 °C, in media meno di 0,3 °C.",
+            "why": "Verifica la temperatura di bulbo umido che la pagina cerca con l’equazione psicrometrica: 13,71 °C, lo 0,11 % sopra l’approssimazione di Stull. Una β sbagliata, kelvin invece di Celsius in e_s o la pressione di vapore invece del rapporto di mescolanza sarebbero sbagliati di gradi. Ammesso il 2,2 %, l’errore medio di Stull di 0,3 °C."
+          },
+          "vapour": {
+            "title": "Il vapore del diclorometano a 25 °C: 57,3 kPa",
+            "setting": "L’aria e il corpo dell’uccello a 25 °C.",
+            "reads": "log₁₀ P = A − B/(T + C), P in bar, T in kelvin, con le costanti del NIST per il diclorometano: A = 4,53691, B = 1327,016, C = −20,474, da 233 a 313 K. Wikipedia dà 57,3 kPa a 25 °C e il punto di ebollizione 39,6 °C.",
+            "why": "Verifica l’equazione di Antoine, su cui poggiano ogni colonna e ogni temperatura della testa: 57,27 kPa, lo 0,06 % sotto le tre cifre della fonte. Le stesse costanti pongono il punto di ebollizione a 40,2 °C; a 35 °C danno 83,95 kPa, il 5 % in più dei 79,99 kPa che Wikipedia riporta da un’altra fonte: all’estremo caldo dei cursori il vapore è un po’ troppo forte."
+          },
+          "column": {
+            "title": "La colonna che regge la testa più fredda: 96,3 cm",
+            "setting": "L’aria della stanza, 22,5 °C al 50 %.",
+            "reads": "La differenza di pressione tra testa e corpo è −ρ_I·g·z, z l’altezza del liquido nel collo sopra il suo livello nel corpo (Güémez e colleghi); la pressione di vapore secondo Antoine, la temperatura di bulbo umido secondo l’equazione psicrometrica di Stull.",
+            "why": "Verifica quanto sotto il suo limite lavora l’uccello: una testa alla temperatura di bulbo umido, 15,76 °C, reggerebbe 96,3 cm, e l’uccello si inclina già a 7,4 cm. Una g dimenticata, grammi invece di chilogrammi in ρ o l’aria invece del bulbo umido nella testa darebbero un’altra colonna.",
+            "step": "La temperatura di bulbo umido risolve r_w − β·(T − T_w) = r con r = ε·e/(P − e) ed e = φ·e_s(T), cercata di nuovo a mano; poi z = (p(T) − p(T_w))/(ρ_I·g), p dall’equazione di Antoine."
+          },
+          "carnot": {
+            "title": "Il limite di Carnot tra l’aria e il bulbo umido: 2,3 %",
+            "setting": "L’aria della stanza, 22,5 °C al 50 %.",
+            "reads": "Il rendimento di una macchina di Carnot è η = 1 − T_C/T_H, entrambe le temperature assolute. Il lavoro massimo che può dare l’acqua bevuta dall’uccello si calcola dalla differenza tra termometro asciutto e bagnato, con il limite di Carnot e la psicrometria.",
+            "why": "Verifica il limite che la pagina indica: 2,28 %, il bulbo umido come lato freddo e l’aria come lato caldo, entrambi in kelvin. In Celsius sarebbe il 30 %; la temperatura a cui l’uccello si inclina come lato freddo darebbe solo lo 0,16 %."
+          },
+          "heat": {
+            "title": "Il calore per inchino: 1,26 J misurati",
+            "setting": "L’uccello nell’aria della stanza, 22,5 °C al 50 %.",
+            "reads": "C·ΔT = −Δm_E·Δh_v^E, C la capacità termica efficace della testa; per l’acqua al 50 % Güémez e colleghi hanno misurato C·ΔT = −1,30 ± 0,07 J e −1,22 ± 0,06 J, in media −1,26 J, e da ciò C = 4,75 J/K.",
+            "why": "Verifica quanto si raffredda la testa a ogni inchino, dal collo dell’uccello e dall’equazione di Antoine: 0,256 °C, dove Güémez e colleghi hanno calcolato 0,266 °C dalla salita di 4,2 cm che hanno misurato. Per il loro C sono 1,22 J, il 3,4 % sotto 1,26 J. Ammesso l’8 %, quanto si estendono le loro due misure attorno alla media."
+          },
+          "interval": {
+            "title": "La pausa al 65 %: 19,5 s misurati",
+            "setting": "L’uccello a 22,5 °C e 65 % di umidità.",
+            "reads": "Secondo Fick l’acqua evapora in proporzione a 100 − H, ma l’uccello che si inchina se ne scosta: fino a circa il 75 % Güémez e colleghi hanno trovato che la pausa cresce come (100 − H)^−1,82, e lo attribuiscono alla corrente d’aria. Misurato al 65 %: 19,5 ± 0,5 s.",
+            "why": "Verifica il calcolo dove tralascia di più: si inchina ogni 13,9 s, il 29 % troppo spesso. Dal 50 al 65 % la sua pausa diventa 1,42 volte più lunga, quella misurata circa il doppio; la corrente d’aria dell’uccello che si inchina, che fa la differenza, non è nel calcolo. Ammesso il 35 %."
+          }
+        }
+      },
+      "symbols": {
+        "bird_Tw": "temperatura di bulbo umido",
+        "bird_T": "temperatura dell’aria",
+        "bird_RH": "umidità relativa in percentuale",
+        "bird_P": "pressione di vapore del diclorometano",
+        "bird_TK": "temperatura",
+        "bird_ABC": "costanti di Antoine del NIST",
+        "bird_z": "colonna sopra il livello nel corpo",
+        "bird_p": "pressione di vapore del diclorometano secondo Antoine",
+        "bird_rhoI": "densità del diclorometano",
+        "bird_rw": "rapporto di mescolanza dell’aria satura a T_w",
+        "bird_r": "rapporto di mescolanza dell’aria",
+        "bird_beta": "costante psicrometrica",
+        "bird_eta": "limite di Carnot",
+        "bird_TC": "lato freddo: il bulbo umido",
+        "bird_TH": "lato caldo: l’aria",
+        "bird_C": "capacità termica efficace della testa",
+        "bird_dT": "raffreddamento della testa per inchino",
+        "bird_dm": "acqua evaporata per inchino",
+        "bird_dh": "calore di vaporizzazione dell’acqua",
+        "bird_T01": "temperatura nella testa quando l’uccello si raddrizza e quando si inclina",
+        "bird_tau": "tempo da un inchino al successivo",
+        "bird_H": "umidità relativa in percentuale",
+        "bird_kappa": "fattore misurato",
+        "bird_beta_fit": "esponente misurato"
+      }
+    }
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "zip": {
+      "at": {
+        "slips": "A verse lies on the table in which much stands twice. You cut out every repeat and put a slip in its place: so far back, copy so many characters.",
+        "back": "Follow the slips from front to back and you have the verse again, character for character. Nothing is missing; it is only that nothing stands there twice.",
+        "history": "Abraham Lempel and Jacob Ziv described such pointers in 1977, David Huffman the shortest words for what comes often in 1952. Phil Katz joined the two for his program PKZIP. The method is called Deflate and is at work in zip files and in PNG pictures."
+      },
+      "view_text": "The text, character by character: what a pointer copies is tinted, the place it copies from has a dashed frame",
+      "view_sizes": "The text and its file: the bytes as it stands, with short words only, with pointers only, with both",
+      "view_again": "The file, packed once to five times",
+      "view_course": "The file's bytes against the bytes of text read",
+      "text": {
+        "caption": "Tinted: copied by a pointer, a bar where each copy begins. Strong: the pointer picked. Dashed: the place it copies from. “␣” is the space."
+      },
+      "file": {
+        "title": "What stands in the file:",
+        "pointer": "Pointer: {{back}} bytes back, copy {{length}} bytes",
+        "caption": "“←5 ×18” means: go back 5 bytes and copy 18 bytes from there. A press shows the place in the text. Letters such as ä have two bytes; where a pointer cuts one in two, the single byte stands as a hexadecimal number in ‹ ›.",
+        "back": "Unpacked again from the file's bits:"
+      },
+      "sizes": {
+        "raw": "as it stands: {{n}} bytes",
+        "words": "short words only: {{n}} bytes",
+        "pointers": "pointers only: {{n}} bytes",
+        "packed": "packed: {{n}} bytes",
+        "caption": "Every bar as long as its bytes. “Short words only” includes the table of the words. Strong in the lowest bar: the table, where the file needs one of its own. The envelope of a zip file, with name and date, would come on top each time."
+      },
+      "course": {
+        "axis_file": "bytes in the file",
+        "axis_text": "bytes of text read",
+        "caption": "Solid: the file of the text above. It starts with its table, if it has one. Dashed: the text as it stands, a byte for a byte."
+      },
+      "play": {
+        "title": "A text and its file",
+        "hint": "Write a text with repeats, or choose one that is ready. Run puts it together again from the file, “+1” reads one piece.",
+        "empty_again": "Empty",
+        "step": "Read one piece",
+        "source": "What is packed",
+        "text": "Text",
+        "text_hint": "At most {{most}} characters. What you write stays in your browser, neither stored nor sent.",
+        "back": "How far back a pointer reaches",
+        "back_hint": "At the far left there are no pointers. Deflate allows up to 32,768 bytes.",
+        "bytes": "bytes",
+        "packed_tile": "Packed",
+        "bits_note": "{{bits}} bits",
+        "share_tile": "Share of the text",
+        "pointers_tile": "Pointers",
+        "copied_note": "copy {{n}} bytes",
+        "plain_tile": "Written out",
+        "sample": "The stream jumps over the first stone, the stream jumps over the second stone, the stream jumps over the third stone, and under the last stone a fish is asleep.",
+        "status": {
+          "empty": "Write a text to have it packed.",
+          "start": "Nothing stands here yet, there is only the file of {{n}} bytes. Now it is read.",
+          "pointer": "Piece {{i}} of {{all}}: go back {{back}} bytes and copy {{length}} bytes from there.",
+          "letter": "Piece {{i}} of {{all}}: “{{a}}” stands in the file itself.",
+          "shorter": "{{raw}} bytes fit in {{packed}}. Unpacked, the text is the same again.",
+          "longer": "This text gets longer: {{packed}} bytes instead of {{raw}}. There is too little to save.",
+          "same": "Nothing is gained here: {{packed}} bytes before and after."
+        }
+      },
+      "sources": {
+        "text": "Your own text",
+        "blah": "Blah blah blah",
+        "run": "The letter a, 300 times",
+        "letters": "120 drawn letters"
+      },
+      "credits": {
+        "blah": "The example from Antaeus Feldspar's explanation of Deflate (1997).",
+        "run": "One a, then two pointers to the character before: a pointer copies at most 258 bytes.",
+        "letters": "Each of the 26 letters equally likely, drawn once. Nothing repeats; what is saved is saved only because 26 letters do not need 8 bits."
+      },
+      "again": {
+        "title": "And once more?",
+        "hint": "The packed file is packed again, five times in a row.",
+        "raw": "the text: {{n}} bytes",
+        "once": "packed once: {{n}} bytes",
+        "times": "packed {{k}} times: {{n}} bytes",
+        "caption": "Every bar is the file of the bar above, packed once more.",
+        "first": "The first packing makes {{once}} bytes out of {{raw}}. After that it gets no shorter; after the fifth time there are {{last}}.",
+        "later": "Here a further time helps too: packed once there are {{once}} bytes, packed {{k}} times {{least}}. In five times it gets no smaller. That is the exception.",
+        "never": "No packing makes this text shorter: {{raw}} bytes, after the fifth time {{last}}.",
+        "rare": "Of all files of {{raw}} bytes, a method can make fewer than one in 10{{power}} shorter by {{saved}} bytes, whichever method it is. A text with repeats is one of those few.",
+        "rare_none": "Of all files of a length, a method can make fewer than one in 255 a byte shorter, whichever method it is. With Deflate, this one is not among them."
+      },
+      "model": {
+        "intro": "The file is a row of bits. In it stand characters written out, and pointers. Both are code words, and none is the beginning of another, so no gaps are needed.",
+        "pointer": "A pointer costs the bits of two code words, one for the length and one for the distance, and a few bits more that name the exact one within a group of lengths or distances.",
+        "pointer_numbers": "In “Blah blah blah blah blah!” the pointer costs 7 + 1 + 5 + 1 = 14 bits. It replaces 18 characters, which would take 144 bits. And it reaches into itself: 5 back, 18 long. While copying, what is needed next always stands there already.",
+        "words": "The second trick: what comes often gets short words. Deflate has a fixed table for this, or builds the text one of its own, after Huffman. How his tree comes about is shown by the exhibit “How much is in a message?”. A table of its own has to go into the file as well; with short texts it often costs more than it saves.",
+        "file": "The whole file: 3 bits say how it is written, then come the table, if it has one of its own, all the pieces and a word for the end.",
+        "file_numbers": "In the fixed table a common character costs 8 bits and the end 7. “Blah blah blah blah blah!” takes 3 + 7 · 8 + 14 + 7 = 80 bits, that is 10 bytes instead of 25.",
+        "counting": "No method shortens everything. There are 256ⁿ files of n bytes, but far fewer that are k bytes shorter. Out of one short file only one long one can be unpacked; so nearly all of them must go away empty-handed.",
+        "counting_numbers": "Fewer than one file in 255 can be made one byte shorter, fewer than one in 65,280 two bytes. Texts, tables and drawings are among the few because much in them repeats."
+      },
+      "symbols": {
+        "byte": "bytes",
+        "b": "bits of a pointer",
+        "cL": "code word for the length",
+        "eL": "extra bits for the length",
+        "cD": "code word for the distance",
+        "eD": "extra bits for the distance",
+        "B": "bits of the whole file",
+        "T": "bits of its own table, otherwise 0",
+        "bi": "bits of piece i, a character or a pointer",
+        "m": "number of pieces",
+        "E": "bits of the word for the end",
+        "n": "length of the file",
+        "k": "shorter by at least this much",
+        "L": "length of the pointer",
+        "D": "distance, so far back",
+        "F": "the furthest a pointer reaches back",
+        "x": "the byte at place i of the text",
+        "l": "possible length",
+        "j": "counts the bytes copied"
+      },
+      "computed": {
+        "system": "There is no equation of motion to solve, only searching and counting. At every place the page looks for the longest piece that already stood earlier in the text.",
+        "longest": "At place i, the bytes that agree are counted for every distance. The longest piece wins, of two alike the nearer; from 3 bytes on it becomes a pointer.",
+        "text": "Then the page writes the file in several ways: with the fixed table and with one of its own, with pointers and without, and unchanged behind a head of 40 bits. The shortest counts. The bits are real ones: in our tests the library zlib unpacks them without a fault.",
+        "left_out": "Left out: the envelope of the zip file with name, date and check sum; the cleverer search of real programs, whose files may therefore be a little shorter; and methods that leave something out on purpose, as for pictures and sound."
+      },
+      "sweet": {
+        "trick": "The trick: the file only grows where something new comes. Where the text repeats itself, its line runs nearly level: in the fixed table a pointer from the same distance costs no more for 10 characters than for 3.",
+        "again": "That is why a second time mostly does not help. Hardly anything stands twice in the file, it looks almost like thrown dice. Pack it again, and only a new head is added."
+      }
+    },
+    "checks": {
+      "cases": {
+        "zip": {
+          "blah": {
+            "title": "Blah blah: 18 characters out of 5",
+            "setting": "The text “Blah blah blah blah blah!”.",
+            "reads": "Six characters stand there, then a pointer: 5 back, 18 long (Feldspar).",
+            "why": "Checks the search for the longest piece, even where it reaches into itself."
+          },
+          "file": {
+            "title": "The same file: 80 bits",
+            "setting": "The text “Blah blah blah blah blah!”.",
+            "reads": "Head 3 bits, seven characters of 8, pointer 14, end 7.",
+            "why": "Checks that every piece costs as many bits as the standard says.",
+            "step": "From the tables of RFC 1951: the length 18 has the code 268 with 7 bits and 1 extra, the distance 5 the code 4 with 5 bits and 1 extra."
+          },
+          "run": {
+            "title": "The letter a 300 times: 46 bits",
+            "setting": "The text of 300 letters a.",
+            "reads": "Head 3, one a 8, pointer over 258 bytes 13, pointer over 41 bytes 15, end 7.",
+            "why": "Checks the greatest length a pointer may have, and what is left after it.",
+            "step": "The length 258 has a code of its own with 8 bits, the length 41 the code 273 with 7 bits and 3 extra; the distance 1 costs 5 bits both times."
+          },
+          "longer": {
+            "title": "Three letters: 34 bits instead of 24",
+            "setting": "The text “xyz”.",
+            "reads": "Head 3, three characters of 8, end 7: the file has 5 bytes, the text 3.",
+            "why": "Checks that the page shows it when packing is of no use.",
+            "step": "Without a repeat only characters are left. Head and end always come on top."
+          },
+          "rarity": {
+            "title": "15 bytes shorter: one file in 10³⁶",
+            "setting": "The text “Blah blah blah blah blah!”, 25 bytes, packed 10.",
+            "reads": "All files of 25 bytes, divided by all of at most 10, as a power of ten.",
+            "why": "Checks what stands beside the bars of the second card. The page uses a formula; by hand it is eleven terms.",
+            "step": "The pigeonhole principle: two long files must not give the same short one. So there can be at most as many files that can be shortened as there are short ones."
+          }
+        }
+      },
+      "symbols": {
+        "zip_L": "length of the pointer",
+        "zip_D": "distance, so far back",
+        "zip_x": "the byte at place i",
+        "zip_B": "bits of the whole file",
+        "zip_p": "power of ten: at most one file in 10 to the x",
+        "zip_n": "bytes of the text",
+        "zip_k": "shorter by so many bytes",
+        "zip_j": "counts the lengths of the short files"
+      }
+    }
+  }
+}

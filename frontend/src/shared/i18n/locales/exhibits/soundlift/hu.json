@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "soundlift": {
+      "at": {
+        "drop": "Két kis hangszóró áll egymás fölött, és ugyanazt a 40 kHz-es hangot adja, amely túl magas ahhoz, hogy halljuk. Közöttük egy vízcsepp lebeg a levegőben.",
+        "flat": "Aki közelről nézi, észreveszi: a csepp nem gömbölyű, hanem olyan, mint egy összenyomott párna. Ha felerősítik a hangot, egyre laposabb lesz.",
+        "limits": "Ha lehalkítják, a csepp leesik. Ha túl hangos, hirtelen szétterül és szétporlad."
+      },
+      "view_scene": "Két hangszóró, köztük a csepp; mellettük a csepp felnagyítva, körülötte az ide-oda áramló levegő",
+      "view_window": "A leghalkabb és a leghangosabb szint, amelynél egy csepp lebeg, a mérete szerint",
+      "view_trick": "Milyen lapos a csepp az egyes szinteken, amíg szét nem szakad",
+      "play": {
+        "title": "Leesés és szétszakadás között",
+        "hint": "Állítsa be a szintet, a méretet és a folyadékot. Két gomb állítja be a leghalkabb szintet, amely megtartja a cseppet, és a leghangosabbat, amelyet a modellben kibír.",
+        "softest": "Leghalkabb",
+        "loudest": "Leghangosabb",
+        "liquid": "Folyadék",
+        "liquids": {
+          "water": "Víz",
+          "ethanol": "Etanol (alkohol)",
+          "mercury": "Higany"
+        },
+        "level": "Szint",
+        "level_hint": "Milyen hangos az állóhullám hangos helyein. 20 dB-lel több tízszeres nyomást jelent.",
+        "diameter": "Átmérő (gömbként)",
+        "diameter_hint": "Ilyen széles lenne a csepp a hang nélkül. A modell kis cseppekre érvényes, nagyjából 1,7 mm-ig; a nagyobbakat csak durván számolja.",
+        "caption": "Balra méretarányosan: a hangszórók, egymástól 40 mm-re, szaggatva az állóhullám nyomáscsomópontjai. Jobbra a csepp felnagyítva: egy csomópontnál lebeg, ahol a levegő a legerősebben áramlik ide-oda (a vonalak vázlatosak, erősen lassítva). A nyilak a szívást mutatják, a szaggatott kör a gömbölyű cseppet.",
+        "node": "csomópont",
+        "aspect": "Szélesség / magasság",
+        "width": "Szélesség",
+        "height": "Magasság",
+        "bond": "Szívás / tartás (Ba)",
+        "bond_note": "a modellben {{most}} fölött szakad szét",
+        "least": "Megtartja ettől",
+        "most": "Szétszakad efölött",
+        "measured_note": "egy kísérletben a kritikus tartomány {{low}}–{{high}} dB",
+        "wind": "Levegő a csomópontnál",
+        "pressure": "Nyomás a hangos helyeken",
+        "carry": "Tartóerő / súly",
+        "sag": "A csomópont alatt",
+        "falls_note": "leesik",
+        "bursts_note": "szétszakadt",
+        "status": {
+          "falls": "Túl halk: a hang legfeljebb a súly {{share}} %-át tartja meg, a csepp leesik. A lebegéshez legalább ennyi kell: {{least}} dB.",
+          "floats": "A csepp lebeg, szélessége a magasságának {{aspect}}-szorosa: {{width}} mm × {{height}} mm. {{least}} dB alatt leesik, {{most}} dB fölött a modellben szétszakad.",
+          "bursts": "Túl hangos: {{most}} dB fölött egy ekkora csepp a modellben nem talál olyan alakot, amelyben a felszíne ellenáll a szívásnak. Szétszakad.",
+          "rough": "A sugara nagyobb a hullámhossz tizedénél: itt a modell csak durva közelítés."
+        }
+      },
+      "chart": {
+        "bursts": "szétszakad",
+        "floats": "lebeg",
+        "falls": "leesik",
+        "level": "Szint (dB)",
+        "size": "A gömbölyű csepp átmérője (mm)",
+        "caption": "Az alsó határ minden méretre majdnem ugyanaz, a felső a mérettel csökken: a kis cseppek több hangot bírnak ki. A sáv víz esetén azt mutatja, hol váltak kritikussá a cseppek egy 1993-as kísérletben. A pont az Ön cseppje."
+      },
+      "trick": {
+        "limit": "nincs több alak",
+        "aspect": "Szélesség / magasság",
+        "level": "Szint (dB)",
+        "caption": "Az 1,5 mm-es vízcsepp a modellben: sokáig majdnem gömbölyű marad, aztán egyre gyorsabban lapul, míg a görbe függőleges nem lesz. Ennél hangosabban nincs nyugvó alak."
+      },
+      "model": {
+        "intro": "Két egyforma, egymással szemben haladó hang állóhullámot alkot. A nyomáscsomópontjaiban a nyomás nem ingadozik, viszont a levegő ott áramlik a legerősebben ide-oda. Közvetlenül egy ilyen csomópont alatt a hang megtartja a kis tárgyakat. Hogy golyócskákkal hogyan teszi, azt külön oldal mutatja; itt arról van szó, mit tesz ugyanez a hang egy cseppel, amely enged.",
+        "wind": "A csomópontnál a levegő v₀ sebességgel áramlik ide-oda, és meg kell kerülnie a cseppet. A csepp derekánál a leggyorsabb, és ahol a levegő gyorsabb, ott kisebb a nyomása (Bernoulli): kifelé szívja a csepp derekát. A képlet a még gömbölyű cseppre ható átlagos szívást adja meg a pólusainál lévő nyomáshoz képest.",
+        "wind_numbers": "165 dB-nél a levegő legfeljebb 12,2 m/s sebességgel áramlik ide-oda, ez 44 km/h. Egy gömbölyű csepp derekánál átlagosan 100 Pa-lal szív. Az 1,5 mm-es vízcsepp felszíne 194 Pa-lal tartja össze a belsejét: a szívás már elég ahhoz, hogy jól láthatóan eltorzítsa.",
+        "bond": "Egyetlen szám dönt az alakról: a levegő szívása a felületi feszültség tartásához képest, az akusztikus Bond-szám. A nyomás négyzetével és a csepp méretével nő.",
+        "shape": "A modell csak azonos térfogatú, lapított gömböket enged meg. A lapulás felszínbe (s) kerül, és energiát hoz, mert egy lapos test több levegőt mozgat magával (κ). A csepp abban az alakban nyugszik, amelyben a kettő együtt a legkisebb; ez minden alakhoz megadja a hozzá tartozó Bond-számot.",
+        "shape_numbers": "165 dB-nél az 1,5 mm-es csepp Bond-száma 1,84, szélessége a magasságának 1,41-szorosa. 167 dB-nél ez az arány már 2,1. 3,72-ig minden laposabb alakhoz nagyobb Bond-szám tartozik, azután ismét kisebb. 3,27 fölött nincs: hangosabban ezek közül egyik alak sem tart.",
+        "burst": "Ebből következik a legnagyobb nyomás, amelyet a csepp a modellben kibír. A felületi feszültséggel nő, a méret gyökével csökken: egy feleakkora átmérőjű csepp 3 dB-lel többet bír.",
+        "burst_numbers": "A modellben egy 1,5 mm-es vízcsepp 167,5 dB-ig bírja, egy 0,4 mm-es 173,2 dB-ig, egy 3 mm-es csak 164,5 dB-ig. Az etanol felületi feszültsége kisebb, 1,5 mm-es cseppje már 162,4 dB fölött szétszakad, a higanyé csak 175,8 dB fölött.",
+        "measured": "A kísérlet: Anilkumar, Lee és Wang 1993-ban, főleg vízcseppekkel, nagyobb cseppekre körülbelül 2,6-os, kicsikre 3,6-os kritikus Bond-számot talált; cseppjeik ekkor 1,5–1,4-szer olyan szélesek voltak, mint gömbként, a modellben 1,55-ször. Máshol hamarabb bekövetkezett: Saroj és Thaokar 2023-ban 1,36-nál látta szétszakadni a cseppjeit, ez itt 163,7 dB volna, Andrade és Marzo 2019-es, 2 mm átmérőjű cseppjénél pedig akkor kezdődött, amikor szélessége a magasságának 2,1-szerese volt. Ott maga a lapos csepp erősítette a hullámot a készülékben.",
+        "least": "Az alsó határ: a legkisebb nyomás, amelynél a hang legerősebb lökése éppen megtartja a súlyt. A lökés és a súly is a térfogattal nő, ezért a méret csak a lapultságon (κ) keresztül számít: egy lapos cseppet kicsit jobban tart a hang, mint egy gömbölyűt, amelyre Φ = 5/6.",
+        "least_numbers": "Egy vízcseppnek 155,8 dB kell, akár 0,4, akár 1,5 mm-es, az etanolnak 154,7 dB, a higanynak 167,0 dB. A leghalkabb szinten a vízcsepp még majdnem gömbölyű, szélessége a magasságának 1,03-szorosa.",
+        "rain": "A nagy esőcseppet is ellapítja a levegő, amelyen átesik:"
+      },
+      "computed": {
+        "system": "Nincs időlépés: az oldal azt az alakot keresi, amelyben a felületi feszültség és a szívás egyensúlyban van, és összeveti a hang lökését a súllyal.",
+        "spheroid": "A lapított gömb: először a felszíne a gömbölyűéhez képest, alatta a magával mozgatott levegő a saját térfogatához képest. A gömbre s = 1 és κ = ½.",
+        "solved": "Egy szinthez egy Bond-szám tartozik; a hozzá illő lapultságot az oldal ismételt felezéssel keresi meg a gömb és a leglaposabb nyugvó alak között. Ugyanígy találja meg a leghalkabb szintet, amely megtartja a cseppet.",
+        "left_out": "Kihagyva: hogy a leghalkabb szinten a csepp mélyebben lebeg, ahol a levegő gyengébben áramlik, és ezért még gömbölyűbb; hogy a csepp megváltoztatja az őt tartó hullámot; hogy a nagyobb cseppek a hullámhosszhoz képest már nem kicsik; a lapított gömbtől eltérő alakok, például a korong, amelyet Anilkumar, Lee és Wang a nagyon lapos cseppeknél látott; a rezgés, a forgás és a párolgás; és hogy pontosan hogyan esik szét egy csepp."
+      },
+      "sweet": {
+        "trick": "Ugyanaz a hang szakítja szét a cseppet, amelyik tartja. Hogy lebegjen, a levegőnek gyorsan kell körülötte ide-oda áramlania; ugyanez a levegő szélesre szívja. A széles csepp pedig jobban útjában áll a levegőnek: annak még gyorsabban kell megkerülnie, és még erősebben szív. Egy ideig a felületi feszültség ellenáll, aztán hirtelen már nem.",
+        "numbers": "A modellben egy 1,5 mm-es vízcsepp 155,8 és 167,5 dB között lebeg; a két vég között nem egészen négyszeres a nyomás. Milyen hangos lehet hát a hang? Valamivel kevesebb mint 12 dB-lel hangosabb a szükségesnél, kisebb cseppeknél többel, nagyobbaknál kevesebbel."
+      },
+      "symbols": {
+        "v0": "a levegő sebessége a csomópontnál, amplitúdó",
+        "p0": "a nyomás amplitúdója a hangos helyeken",
+        "rho0": "a levegő sűrűsége",
+        "c": "hangsebesség a levegőben",
+        "dp": "a gömbölyű cseppre ható átlagos nyomás a pólusokhoz képest",
+        "theta": "szög a felső pólustól, 90° a csepp derekánál",
+        "Ba": "akusztikus Bond-szám",
+        "a": "a gömbölyű csepp sugara",
+        "sigma": "felületi feszültség",
+        "E": "a csepp energiája a hangban, a súlya nélkül",
+        "chi": "a csepp szélessége osztva a magasságával",
+        "s": "a csepp felszíne osztva a gömbölyűével",
+        "kappa": "a magával mozgatott levegő a saját térfogatához képest",
+        "pmax": "a legnagyobb nyomás, amelyet a csepp a modellben kibír",
+        "pmin": "a legkisebb nyomás, amely megtartja a cseppet",
+        "rhol": "a folyadék sűrűsége",
+        "g": "nehézségi gyorsulás",
+        "Phi": "kontraszttényező",
+        "k": "hullámszám, 2π osztva a hullámhosszal",
+        "e": "a lapított gömb excentricitása",
+        "alpha": "a lapított gömb körüli áramlás együtthatója"
+      }
+    },
+    "checks": {
+      "cases": {
+        "soundlift": {
+          "burst": {
+            "title": "A leghangosabb hang, amelyet a csepp kibír: 3,1-es Bond-szám",
+            "setting": "Egy 1,5 mm-es vízcsepp 167,505 dB-nél, a leghangosabb szinten, amelyet a modellben kibír.",
+            "reads": "Az az akusztikus Bond-szám, amelynél egy csepp a kísérletben kritikussá vált: nagyobb cseppeknél 2,6, kicsiknél 3,6.",
+            "why": "A felső határt ellenőrzi, az oldal kérdését. Kézzel: 2,6 és 3,6 közepe 3,1. A modell nem ismeri a hullámhosszhoz viszonyított méretet, és mindenre 3,27-et ad; a mért tartomány fele megengedett."
+          },
+          "wide": {
+            "title": "Közvetlenül a szétszakadás előtt: 1,45-ször olyan széles, mint gömbként",
+            "setting": "Ugyanaz az 1,5 mm-es vízcsepp 167,505 dB-nél.",
+            "reads": "A csepp szélessége a gömbölyűéhez képest, amelynél a kísérletben kritikussá vált: 1,4–1,5.",
+            "why": "A modell leglaposabb alakját ellenőrzi. Kézzel: 1,4 és 1,5 közepe 1,45. A modell 1,55-tel kicsit messzebb megy minden mért cseppnél, valószínűleg azért, mert csak lapított gömböket ismer."
+          },
+          "wind": {
+            "title": "2400 Pa hangnyomás: 5,78 m/s-os levegő",
+            "setting": "Egy 1,5 mm-es vízcsepp; a szint 158,6 dB, ez 2400 Pa a hangos helyeken.",
+            "reads": "A levegő sebessége a csomópontnál a nyomásból; a forrás az U effektív értéket adja meg, az oldal az amplitúdót, √2-ször annyit.",
+            "why": "A cseppet lapító szelet ellenőrzi. Kézzel: √2 · 4,09 m/s = 5,78 m/s. Saroj és Thaokar 1,22 kg/m³-rel és 340 m/s-mal számol, az oldal 20 °C-os levegővel; ez 0,4 % eltérés."
+          },
+          "least": {
+            "title": "A leghalkabb hang, amely a vizet megtartja: 155,80 dB",
+            "setting": "Egy 0,4 mm-es vízcsepp 160 dB-nél és 40 kHz-nél, 20 °C-os levegőben.",
+            "reads": "A legkisebb nyomás, amelynél a hang megtart egy kis, gömbölyű golyót, és ennek szintje; a sugár kiesik.",
+            "why": "Az alsó határt ellenőrzi. Kézzel: az áttekintő cikk képlete vízre 40 kHz-nél 155,80 dB-t ad. Az oldal cseppje már egy hajszálnyit lapos, ezért egy hajszállal jobban tartja a hang; 0,01 dB-lel kevesebb kell neki."
+          },
+          "twice": {
+            "title": "Kétszer olyan széles, mint magas: 166,8 dB-nél",
+            "setting": "Egy 1,5 mm-es vízcsepp 166,8 dB-nél, vagyis 2,80-as Bond-számnál.",
+            "reads": "A nyugvó alakban egy kicsivel több vagy kevesebb lapultság nem változtat az energián.",
+            "why": "A csepp alakját ellenőrzi a gömbölyű és a szétszakadt között. Kézzel: a lapított gömb energiáját 2 : 1-nél numerikusan deriváljuk; a meredeksége 2,80-as Bond-számnál nulla, ebből adódik a szint.",
+            "step": "Egyik olvasott forrás sem adja meg ezt a képletet. A lapított gömb felszíne a Wikipédiából való; a szélben nyert energia ½ρ₀⟨v²⟩V(1 + κ), gömbre, κ = ½-del, az áramlás ismert része a hang erejében. 4πa²σ-val osztva s − (Ba/12)(1 + κ) marad."
+          },
+          "half": {
+            "title": "Fele olyan széles: 3,01 dB-lel több",
+            "setting": "Egy 0,75 mm-es vízcsepp 170 dB-nél; a leghangosabb szintjét az 1,5 mm-es cseppéhez hasonlítjuk.",
+            "reads": "Az a nyomás, amelynél a kritikus Bond-szám elérhető, a sugár gyökével fordítottan arányos.",
+            "why": "Azt ellenőrzi, hogy a kis cseppek többet bírnak. Kézzel: 10 · log₁₀ 2 = 3,01 dB.",
+            "step": "A forrás Bond-számából, Ba = A²R_s/(σρc²), rögzített Ba mellett az következik, hogy A² fordítottan arányos R_s-sel. Feleakkora méret kétszeres A²-et jelent, ez 10 · log₁₀ 2 decibel. A kísérletben maga a kritikus szám is függött még a mérettől."
+          }
+        }
+      },
+      "symbols": {
+        "soundlift_Bacr": "kritikus akusztikus Bond-szám",
+        "soundlift_A": "nyomásamplitúdó",
+        "soundlift_Rs": "a gömbölyű csepp sugara",
+        "soundlift_sigma": "felületi feszültség",
+        "soundlift_rho": "a levegő sűrűsége",
+        "soundlift_c": "hangsebesség a levegőben",
+        "soundlift_Rstar": "kritikus szélesség osztva a gömbölyű cseppével",
+        "soundlift_R": "sugár a csepp derekánál",
+        "soundlift_U": "a levegő effektív sebessége",
+        "soundlift_Uhat": "a levegő sebességének amplitúdója",
+        "soundlift_pmin": "a legkisebb nyomásamplitúdó, amely megtartja a gömböt",
+        "soundlift_rhop": "a gömb, itt a víz sűrűsége",
+        "soundlift_g": "nehézségi gyorsulás",
+        "soundlift_k": "hullámszám",
+        "soundlift_L": "szint",
+        "soundlift_chi": "a csepp szélessége osztva a magasságával",
+        "soundlift_s": "felszín osztva a gömbölyű cseppével",
+        "soundlift_Ba": "akusztikus Bond-szám",
+        "soundlift_kappa": "a mozgatott levegő a csepp térfogatához képest",
+        "soundlift_Acr": "kritikus nyomásamplitúdó",
+        "soundlift_dL": "a leghangosabb szintek különbsége"
+      }
+    }
+  }
+}

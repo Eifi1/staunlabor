@@ -10,6 +10,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
 import { ClutchComputed, ClutchModel, ClutchTrick } from "./clutch-sections";
 import { SceneView, SwingChart, WINDOW_S, type Sample } from "./clutch-views";
+import { CHECKS } from "./checks/clutch";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton } from "./play-controls";
@@ -153,6 +154,7 @@ export function ClutchPage() {
   return (
     <ExhibitFrame
       exhibit="clutch"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.clutch.at.rig")}</p>

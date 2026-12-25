@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "gps": {
+      "at": {
+        "listen": "Sobre nosotros giran satélites con relojes atómicos a bordo. Cada uno comunica sin cesar dónde está y qué hora es. El móvil no les envía nada, solo escucha. El mensaje llega con retraso, y el retraso delata la distancia: la radio recorre 300 km en una milésima de segundo.",
+        "clock": "Para eso el móvil tendría que saber la hora exacta. Pero su reloj no es atómico. Si adelanta una sola milésima de segundo, cada satélite parece estar 300 km demasiado lejos.",
+        "you": "Aquí el reloj del móvil va mal y usted lo pone en hora: primero con dos satélites, luego con tres. La página lo dibuja todo en un plano, donde bastan tres; en el espacio hacen falta cuatro. La página no pregunta por su propia ubicación."
+      },
+      "view_sky": "La Tierra con el móvil, encima los satélites en su órbita, un anillo alrededor de cada uno; a la derecha una lupa sobre el móvil",
+      "view_fixes": "200 lugares hallados, como una nube de puntos alrededor del móvil",
+      "view_miss": "Cuánto se aparta el anillo 3 del cruce de los otros, según la corrección del reloj: una línea descendente que pasa por cero una sola vez",
+      "scene": {
+        "lens": "Lupa de {{km}} km"
+      },
+      "fixes": {
+        "caption": "Localizado 200 veces seguidas, con el reloj en hora. La cruz es el móvil. Arriba es arriba; la escala, abajo a la izquierda, se adapta a la nube."
+      },
+      "miss": {
+        "axis": "restado al reloj del móvil, ms"
+      },
+      "play": {
+        "title": "Ponga en hora el reloj del móvil",
+        "hint": "Escuche primero dos satélites, luego los tres, y réstele al reloj del móvil hasta que los tres anillos se encuentren en un punto. Los satélites se pueden arrastrar.",
+        "caption": "A la izquierda, la Tierra y la órbita a escala; a la derecha, la zona del móvil ampliada. En cada anillo estaría el móvil según el reloj tal como está ahora. El punto: donde se cruzan los anillos 1 y 2; si cae fuera de la lupa, aparece hueco en el borde.",
+        "taken": "Restar al reloj del móvil",
+        "taken_hint": "Cada milisegundo reduce todos los anillos en {{km}} km. Por debajo de cero, se suma tiempo.",
+        "satellite": "Satélite {{number}}",
+        "satellite_hint": "El ángulo en el centro de la Tierra desde la vertical del móvil, positivo hacia la derecha. A 60° el satélite aún está 17° sobre el horizonte.",
+        "jitter": "Dispersión de una medición",
+        "jitter_hint": "Cuánto se dispersa un tiempo de recorrido medido, en milmillonésimas de segundo (una desviación estándar). Aquí son {{metres}} m en cada distancia.",
+        "off": "Cruce, lejos del móvil",
+        "across": "Dispersión lateral",
+        "up": "Dispersión en altura",
+        "blur": "Dispersión total",
+        "heard": "El móvil escucha",
+        "heard_two": "dos satélites",
+        "heard_three": "tres satélites",
+        "reckon": "Que calcule el móvil",
+        "random": "Otro móvil",
+        "status": {
+          "apart": "Los anillos 1 y 2 son demasiado pequeños y ya no se tocan: se ha restado demasiado.",
+          "two": "Los dos anillos se cruzan, pero a {{off}} km del móvil. El móvil no nota nada: dos anillos no delatan que el reloj va mal.",
+          "two_right": "Los dos anillos se cruzan justo en el móvil. Pero no puede saberlo: con el reloj mal también se cruzaban, solo que en otro sitio.",
+          "open": "Los anillos 1 y 2 se cruzan a {{off}} km del móvil, y el anillo 3 pasa a {{miss}} km de ese punto. Así que el reloj aún va mal.",
+          "met_fast": "Los tres anillos se encuentran en el móvil. Con eso quedan fijados el lugar y que el reloj adelantaba {{ms}} ms.",
+          "met_slow": "Los tres anillos se encuentran en el móvil. Con eso quedan fijados el lugar y que el reloj atrasaba {{ms}} ms."
+        }
+      },
+      "sweet": {
+        "trick": "Así sabe un móvil dónde está: escucha un satélite más de los que necesitaría para el lugar. En el plano, dos anillos se cruzan aunque el reloj vaya mal. Solo el tercero protesta. Como el error es igual en todas las distancias, hay una única corrección con la que los tres se encuentran.",
+        "caption": "El cielo del inicio de la página, con el reloj 3 ms adelantado: a cuántos kilómetros pasa el anillo 3 del cruce de los anillos 1 y 2. Por debajo de cero, el cruce queda dentro del anillo 3. Solo en 3 ms (punto) se encuentran todos.",
+        "clock": "De paso, el móvil obtiene también la hora exacta. Toma prestados los relojes atómicos del cielo en vez de llevar uno."
+      },
+      "model": {
+        "intro": "Cada satélite comunica su lugar y su hora. El móvil compara la hora con la suya. La diferencia por la velocidad de la luz es la distancia, y el móvil tiene que estar en algún punto del anillo de ese radio alrededor del satélite. Un error del reloj del móvil está por igual en todas las distancias.",
+        "ring": "Hay una ecuación así por cada satélite: a la izquierda la distancia, a la derecha el tiempo de recorrido según el reloj del móvil, corregido por su error. Se desconocen el lugar x, y y el error b, tres números; hacen falta tres ecuaciones.",
+        "ring_numbers": "Aquí una señal tarda entre 67 y 80 milésimas de segundo. Con el reloj 3 ms adelantado, cada anillo es 900 km demasiado grande, y al inicio de la página los anillos 1 y 2 se cruzan incluso a 1470 km del móvil, bajo el suelo.",
+        "space": "En el espacio los anillos se vuelven esferas y el lugar tiene un número más. Por eso allí hacen falta cuatro satélites. Estados Unidos se compromete a mantener para su GPS al menos 24 el 95 % del tiempo, cuatro en cada uno de seis planos orbitales, repartidos de modo que casi en toda la Tierra haya cuatro sobre el horizonte.",
+        "blur": "Cuánto se dispersa el lugar hallado cuando cada tiempo de recorrido se dispersa por su cuenta en τ. D dice cuánto peor es el lugar que una sola distancia. Solo depende de cómo están los satélites.",
+        "blur_numbers": "10 milmillonésimas de segundo son 3 m en cada distancia. Al inicio de la página D = 3,2, así que el lugar tiene una dispersión de 9,5 m, casi toda en altura. Con dos satélites a 60° a izquierda y derecha y el tercero arriba son 5,6 m; si los dos se acercan a 10° son 141 m, 25 veces más. En el espacio, un satélite en la vertical y tres alrededor a 30° de altura dan D = 2,7; con los tres a 60°, D = 8,9. Según GPS.gov, un teléfono a cielo abierto suele tener una exactitud de 4,9 m.",
+        "orbit": "La tercera ley de Kepler para una órbita circular: del tiempo de una vuelta sale la distancia al centro de la Tierra.",
+        "orbit_numbers": "Un satélite GPS da la vuelta a la Tierra dos veces al día, en rigor en medio día sidéreo. De ahí resultan unos 20 200 km de altura.",
+        "gain": "Según Einstein, un reloj en el satélite va más rápido que uno al nivel del mar en esta proporción. El primer término recoge la atracción y el giro de la Tierra al nivel del mar; el segundo, la atracción y la velocidad en la órbita.",
+        "gain_numbers": "Son 38,6 millonésimas de segundo al día: 45,8 más porque arriba la atracción es menor, y 7,2 menos porque vuela muy deprisa. Por eso los relojes se ajustan algo más lentos antes del lanzamiento, o se comunica su marcha y se tiene en cuenta.",
+        "gain_sober": "Por la velocidad de la luz son 11,6 km al día, y suele decirse que el lugar estaría mal en esa medida. En este modelo no es así: si todos los relojes de los satélites adelantaran lo mismo, el móvil lo tomaría por un error de su propio reloj y hallaría el lugar igualmente. Estarían mal su hora y, en unos 15 cm por cada día, los lugares de los satélites, que mientras tanto siguen volando. Lo malo es que los relojes se desvíen de forma distinta."
+      },
+      "computed": {
+        "closed": "Una fórmula dice dónde se cruzan dos anillos. El móvil del modelo no conoce su lugar, así que lo busca por pasos, según Newton: empieza en el centro de la Tierra con un reloj que cree correcto.",
+        "newton": "Un paso: alrededor del lugar actual, los anillos se sustituyen por rectas. Las tres ecuaciones dicen entonces cuánto hay que mover el lugar y el reloj.",
+        "newton_numbers": "Con el cielo del inicio de la página, tras el primer paso el móvil aún se equivoca en 1583 km, tras el segundo en 86 km, tras el tercero en 261 m y tras el cuarto en unos 2 mm.",
+        "dilution": "Las mismas rectas dicen cómo pasan al lugar los pequeños errores de medida. De Q solo cuentan para D las dos entradas del lugar; la tercera es del reloj.",
+        "cloud": "Para cada localización, la nube sortea tres errores de medida de la campana de Gauss, con un generador aleatorio con semilla (Mulberry32). Se supone que todos los satélites se miden con igual exactitud y de forma independiente.",
+        "left_out": "Se han dejado fuera el aire, que frena la señal, los ecos en las paredes, los errores de los propios satélites y que satélites y Tierra siguen moviéndose mientras la señal viaja. La página tampoco muestra cómo el móvil extrae del ruido las débiles señales. Una localización real es, pues, más que este modelo."
+      },
+      "symbols": {
+        "c": "velocidad de la luz, 299 792 458 m/s",
+        "GM": "atracción de la Tierra: constante de gravitación por masa, 3,986·10¹⁴",
+        "T": "tiempo de una vuelta, medio día sidéreo, 43 082 s",
+        "a": "distancia del satélite al centro de la Tierra, 26 562 km",
+        "g": "proporción en que el reloj del satélite va más rápido",
+        "Phi": "atracción y giro de la Tierra al nivel del mar, como energía por kilogramo",
+        "D": "cuántas veces más disperso es el lugar que una distancia",
+        "b": "error del reloj del móvil, positivo si adelanta",
+        "xy": "lugar del móvil",
+        "xyj": "lugar del satélite número j",
+        "tj": "tiempo de recorrido de su señal, según el reloj del móvil",
+        "sigma": "dispersión del lugar",
+        "tau": "dispersión de un tiempo de recorrido",
+        "uv": "dirección del satélite j al lugar actual, como flecha de longitud uno",
+        "dxy": "desplazamiento del lugar en este paso",
+        "db": "cambio del error del reloj en este paso",
+        "pj": "distancia medida, c por el tiempo según el reloj del móvil",
+        "rj": "distancia del satélite j al lugar actual",
+        "b_so_far": "error del reloj supuesto hasta ahora",
+        "Q": "tabla con las dispersiones de lugar y reloj al cuadrado",
+        "G": "tabla con una fila (u, v, 1) por satélite, T: traspuesta"
+      }
+    },
+    "checks": {
+      "cases": {
+        "gps": {
+          "nanosecond": {
+            "title": "Una milmillonésima de segundo son 30 cm",
+            "setting": "Dispersión de una medición: 1 ns.",
+            "reads": "Un error de tiempo de 1 ns produce un error del orden de 30 cm.",
+            "why": "Comprueba la medida de todas las distancias. A mano: 299 792 458 · 10⁻⁹ = 0,2998 m. Se admite un 1 % porque la fuente redondea."
+          },
+          "orbit": {
+            "title": "Dos vueltas a la Tierra al día: a 20 200 km de altura",
+            "setting": "El cielo del inicio de la página, con tres satélites.",
+            "reads": "Los satélites vuelan a unos 20 200 km de altura y dan dos vueltas a la Tierra al día.",
+            "why": "Comprueba la órbita en que se dibujan los satélites. A mano, con 43 082 s: 26 562 km del centro de la Tierra, es decir, 20 191 km sobre el suelo. Se admite un 0,1 % porque la fuente redondea."
+          },
+          "rate": {
+            "title": "Los relojes del satélite adelantan",
+            "setting": "El cielo del inicio de la página, con tres satélites.",
+            "reads": "2,5046·10⁻¹⁰ − 6,9693·10⁻¹⁰ = −4,4647·10⁻¹⁰; el menos significa que el reloj en órbita va demasiado rápido.",
+            "why": "Comprueba la fórmula de Einstein del trasfondo. Por 86 400 s son 38,6 millonésimas de segundo al día. La página da la proporción sin el menos."
+          },
+          "clock": {
+            "title": "El reloj erróneo, hallado a mano",
+            "setting": "Satélites 1 y 2 a 40° a izquierda y derecha, satélite 3 en la vertical. El reloj del móvil adelanta 3 ms.",
+            "reads": "Se miden 22 964,27 km a los satélites 1 y 2 y 21 090,38 km al satélite 3. Así, K = 28 435,89 km, y = 6371 km y b = 3,000 ms.",
+            "why": "Comprueba la búsqueda por pasos con una solución de una vez. Deducido: en la vertical del móvil, p₃ = a − y + c·b. Al poner c·b en la ecuación del satélite 1, y² desaparece.",
+            "step": "La fuente da las ecuaciones, no su solución. En la vertical del teléfono vale p₃ = a − y + c·b; al poner este c·b en la ecuación del satélite 1 desaparece y², e y y b se calculan directamente."
+          },
+          "plane": {
+            "title": "Tres satélites: el lugar, 2,6 veces más disperso",
+            "setting": "Satélites 1 y 2 a izquierda y derecha a 30° de altura (48° en el centro de la Tierra), satélite 3 en la vertical.",
+            "reads": "De lado es 1/(2·0,75) = 0,667, en altura 1,5/0,25 = 6; D = √6,667 = 2,58.",
+            "why": "Comprueba cómo pasan al lugar los errores de medida. Deducido: la diferencia entre los errores de los satélites 1 y 2 desplaza el lugar de lado; su media frente al error del satélite 3 lo sube o lo baja.",
+            "step": "La matriz de la fuente, aquí con tres incógnitas: lado, altura y reloj. De lado queda 1/(2·cos² 30°), en altura 1,5/(1 − sin 30°)²; D es la raíz de la suma."
+          },
+          "space": {
+            "title": "Cuatro satélites en el espacio",
+            "setting": "Un satélite en la vertical, tres alrededor a 30° de altura, separados 120°. Se dibuja el caso plano, con dos a 30° de altura.",
+            "reads": "De lado, ambas direcciones juntas, (4/3)/0,75 = 1,78, en altura (4/3)/0,25 = 5,33; D = √7,11 = 2,67.",
+            "why": "Comprueba el paso del plano al espacio, con cuatro incógnitas en vez de tres. Deducido como en el caso plano.",
+            "step": "La misma matriz de la fuente con cuatro incógnitas. Tres satélites alrededor dan de lado (4/3)/cos² 30°; su media frente al de arriba, (4/3)/(1 − sin 30°)²; D es la raíz de la suma."
+          }
+        }
+      },
+      "symbols": {
+        "gps_c": "velocidad de la luz, 299 792 458 m/s",
+        "gps_GM": "atracción de la Tierra: constante de gravitación por masa, 3,986·10¹⁴",
+        "gps_T": "tiempo de una vuelta, medio día sidéreo, 43 082 s",
+        "gps_a": "distancia del satélite al centro de la Tierra, 26 562 km",
+        "gps_g": "proporción en que el reloj del satélite va más rápido",
+        "gps_Phi": "atracción y giro de la Tierra al nivel del mar, como energía por kilogramo",
+        "gps_D": "cuántas veces más disperso es el lugar que una distancia",
+        "gps_b": "error del reloj del móvil, positivo si adelanta",
+        "gps_s": "recorrido de la luz",
+        "gps_t": "tiempo",
+        "gps_h": "altura sobre el suelo",
+        "gps_R": "radio de la Tierra, 6371 km",
+        "gps_p1": "distancia medida al satélite 1 y al satélite 2",
+        "gps_p3": "distancia medida al satélite 3",
+        "gps_y": "distancia del móvil al centro de la Tierra",
+        "gps_theta": "ángulo en el centro de la Tierra hacia los satélites 1 y 2, 40°",
+        "gps_K": "abreviatura en la que se cancela el error del reloj",
+        "gps_e": "altura de los satélites laterales sobre el horizonte, 30°"
+      }
+    }
+  }
+}

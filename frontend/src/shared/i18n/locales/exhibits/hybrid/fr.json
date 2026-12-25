@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "hybrid": {
+      "at": {
+        "picture": "Une image est accrochée au mur. De près, c’est un poisson, avec ses écailles et ses nageoires. Reculez de quelques pas, et un chat vous regarde. Rien n’a changé dans l’image.",
+        "page": "Ici, vous reculez avec le curseur ou à pied : restez au départ, l’image de gauche en grand, et éloignez-vous de l’écran. À gauche, l’image est aussi petite qu’on la voit de là-bas. À droite se trouve ce qui en arrive dans l’œil, agrandi de nouveau."
+      },
+      "view_scene": "À gauche, l’image, aussi petite que depuis la distance choisie ; à droite, agrandi, ce que la courbe de l’œil en laisse ; dessous, le chemin qui s’éloigne de l’image avec l’endroit où elle bascule",
+      "view_eye": "À quel point l’œil voit bien les rayures, des larges à gauche aux fines à droite, et ce qui passe des taches et des lignes depuis cette distance",
+      "view_recipe": "Trois images : les larges taches du chat, les lignes fines du poisson et les deux ensemble",
+      "scene": {
+        "small": "vue de là-bas",
+        "eye": "dans l’œil, agrandie de nouveau"
+      },
+      "recipe": {
+        "far": "larges taches",
+        "near": "lignes fines",
+        "both": "ensemble",
+        "caption": "Du chat, il ne reste que ce qui est large, du poisson que ce qui est fin. Additionnés, ils donnent l’image."
+      },
+      "chart": {
+        "eye": "à quel point l’œil voit bien les rayures",
+        "far": "larges taches",
+        "near": "lignes fines",
+        "axis": "ondes par degré, les fines à droite",
+        "caption": "En tirets, ce que contient l’image ; rempli, ce que l’œil en reçoit. Quand on recule, les deux vont vers la droite, vers des rayures plus fines : les lignes sortent de la courbe, les taches passent sous son sommet."
+      },
+      "play": {
+        "title": "Éloignez-vous de l’image",
+        "hint": "Regardez d’abord de près. Reculez ensuite jusqu’à ce que le poisson devienne un chat pour vous, et marquez l’endroit avec le bouton. Il ne pose qu’un repère sur cette page ; rien n’est enregistré ni envoyé.",
+        "pair": "Quelle image",
+        "pairs": {
+          "fish_cat": "Poisson et chat",
+          "scowl_laugh": "Deux visages"
+        },
+        "show": "Quelle partie",
+        "shows": {
+          "both": "Les deux",
+          "far": "Taches seules",
+          "near": "Lignes seules"
+        },
+        "distance": "Distance",
+        "width": "Largeur de l’image",
+        "width_hint": "Pour votre propre essai : à 0,5 m, mesurez à la règle l’image de gauche sur l’écran et réglez ici sa largeur. Le calcul vaut alors pour vous si votre œil est à un demi-mètre de l’écran.",
+        "low_cut": "Taches jusqu’à (ondes par image)",
+        "low_cut_hint": "À ce nombre d’ondes sur la largeur de l’image, il reste la moitié de l’image lointaine ; les plus fines disparaissent vite. Davantage rend les taches plus nettes.",
+        "high_cut": "Lignes dès (ondes par image)",
+        "high_cut_hint": "À ce nombre d’ondes sur la largeur de l’image, il reste la moitié de l’image proche ; les plus larges disparaissent vite. Davantage ne laisse que les lignes les plus fines, et l’image bascule plus tôt.",
+        "mine": "Ça bascule ici",
+        "caption": "L’anneau sur le chemin du bas est votre place. Jusqu’au changement de couleur, les lignes l’emportent dans le modèle ; au-delà, les taches. Un triangle marque l’endroit où cela bascule pour vous. L’image de droite est toujours dessinée avec la même force, même quand il ne reste dans l’œil que peu de son contraste.",
+        "status": {
+          "only_far": "Les larges taches seules : quand on recule, l’image reste longtemps ce qu’elle est.",
+          "only_near": "Les lignes fines seules : quand on recule, elles pâlissent ; à droite, elles sont renforcées de nouveau.",
+          "near_fish_cat": "À {{distance}} m, le poisson l’emporte dans le modèle. Dès {{swap}} m, c’est le chat.",
+          "far_fish_cat": "À {{distance}} m, le chat l’emporte dans le modèle. À moins de {{swap}} m, c’est le poisson.",
+          "near_scowl_laugh": "À {{distance}} m, le visage sombre l’emporte dans le modèle. Dès {{swap}} m, il rit.",
+          "far_scowl_laugh": "À {{distance}} m, le visage rieur l’emporte dans le modèle. À moins de {{swap}} m, il a l’air sombre."
+        },
+        "tiles": {
+          "swap": "Bascule dans le modèle à",
+          "mine": "Bascule pour vous à",
+          "swap_angle": "L’image couvre alors",
+          "angle": "Elle couvre maintenant",
+          "share": "Part des lignes dans le contraste",
+          "low": "Taches : ondes par degré",
+          "high": "Lignes : ondes par degré"
+        }
+      },
+      "model": {
+        "intro": "Toute image peut se composer d’ondes, de rayures larges et fines de clair et de sombre. Les ondes larges donnent les taches, les fines les lignes et les bords.",
+        "recipe": "De l’image lointaine, un flou ne laisse passer que les ondes larges ; de la proche, il reste ce qu’un second filtre de ce genre, avec sa propre limite, enlèverait : les fines. À chaque limite, il en reste la moitié. Les deux sont additionnées. C’est ainsi que le décrivent Oliva, Torralba et Schyns, qui ont appelé ces images « hybrid images » en 2006.",
+        "pixels_link": "Comment on décompose une image en ondes et la recompose, c’est ce que montre",
+        "angle": "Pour l’œil, ce qui compte n’est pas la taille d’une image, mais l’angle qu’elle couvre. Quand on recule, les mêmes ondes tombent sur un angle plus petit : il y en a davantage par degré, elles deviennent plus fines.",
+        "angle_numbers": "Une image de 8 cm couvre à 0,5 m un angle de 9,1°. À leurs limites, les taches ont alors 0,9 onde par degré et les lignes 2,6. À 5 m, elle ne couvre plus que 0,9°, et ce sont 8,7 et 26.",
+        "eye": "Voilà à quel point l’œil voit bien les rayures, selon leur nombre par degré : 1 serait le mieux. La formule est de Mannos et Sakrison (1974), ici d’après une thèse de la TU Wien. L’œil voit mal les rayures très larges et pas du tout les très fines.",
+        "eye_numbers": "Cet œil voit le mieux à un peu moins de 8 ondes par degré. À 5 m, les taches s’y trouvent presque exactement : à leur limite, c’est 98 % de 1, pour les lignes seulement 28 %.",
+        "other_eyes": "Les yeux et les mesures divergent : Campbell et Robson ont trouvé le sommet vers 4 ondes par degré en 1968, d’autres donnent 2 à 5. S’il était à la moitié, l’image basculerait dans le modèle à la moitié de la distance, à 1,1 au lieu de 2,1 m.",
+        "hermann_link": "Si l’œil rend mal compte des larges surfaces, c’est à cause de cellules qui comparent des voisins entre eux. Il est aussi question de telles cellules dans"
+      },
+      "symbols": {
+        "H": "l’image finie, onde par onde",
+        "I": "l’image lointaine et l’image proche, onde par onde",
+        "G": "ce que le flou laisse d’une onde, de 0 à 1",
+        "k": "ondes sur la largeur de l’image",
+        "ki": "les limites : il y reste la moitié",
+        "V": "angle que couvre l’image",
+        "S": "largeur de l’image",
+        "D": "distance",
+        "f": "ondes par degré",
+        "A": "sensibilité de l’œil, au plus environ 1",
+        "C": "contraste des taches et des lignes tel que l’œil le reçoit",
+        "P": "combien de contraste au carré chaque dessin a pour ce nombre d’ondes",
+        "Vs": "angle auquel l’image bascule",
+        "Ds": "distance à laquelle elle bascule"
+      },
+      "computed": {
+        "waves": "Chaque dessin a 256 points sur 256. Une transformation de Fourier le décompose en ondes, les formules ci-dessus pondèrent chaque onde, et l’inverse recompose l’image. Les ondes obliques comptent selon leur longueur, arrondie à un nombre entier.",
+        "contrast": "Le contraste de chaque moitié tel que l’œil le reçoit : chaque onde compte autant que le filtre et l’œil en laissent.",
+        "swap": "L’image bascule là où les deux moitiés ont le même contraste. Cela ne dépend que de l’angle ; la distance découle de la largeur. On la cherche par dichotomie.",
+        "own": "Que la moitié la plus contrastée l’emporte est l’hypothèse de cette page, pas une mesure. Les inventeurs de ces images écrivent que le changement découle de la taille de l’image et des limites des filtres, et parlent pour leurs exemples de « a few meters », quelques mètres.",
+        "screen": "L’image de gauche est légèrement floutée en rapetissant, pour que ses points ne scintillent pas. Pour cette raison, et parce qu’un écran n’a qu’un certain nombre de points, elle peut basculer plus tôt pour vous que dans le modèle. Reculer devant la grande image est l’essai le plus honnête.",
+        "left_out": "Il manque ce que le cerveau fait des lignes et des taches : il les groupe en choses et prend le reste pour du bruit. L’âge, les lunettes, la lumière, la couleur et le seuil sous lequel on ne voit plus rien manquent aussi."
+      },
+      "sweet": {
+        "trick": "Ce sont deux images en une, et l’œil ne peut pas voir les deux aussi bien. De près, les lignes fines ressortent ; les taches derrière elles sont trop larges pour l’œil et ressemblent à des ombres.",
+        "away": "Quand on recule, tout rapetisse. Les lignes deviennent si fines que l’œil ne les distingue plus, et les taches rapetissent jusqu’à la taille qu’il voit le mieux. C’est pourquoi le poisson devient un chat sans que rien ne change dans l’image.",
+        "thumb": "Dans le modèle, le poisson bascule dès que l’image ne couvre plus que 2,2°, à peu près comme un pouce à bout de bras. Pour 8 cm de large, c’est à 2,1 m, pour 16 cm à 4,2 m, pour une affiche de 40 cm seulement à 10,5 m. Les deux visages basculent à 1,9 m pour 8 cm."
+      }
+    },
+    "checks": {
+      "cases": {
+        "hybrid": {
+          "cut": {
+            "title": "À la limite, il reste la moitié",
+            "setting": "Taches seules, limite à 8 ondes par image.",
+            "reads": "Ce que le filtre laisse d’une onde située juste à la limite : la hauteur de la courbe en tirets à cet endroit.",
+            "why": "Vérifie que les limites ont le même sens que chez les inventeurs de ces images. Ils appellent limite l’endroit où le filtre laisse passer la moitié."
+          },
+          "peak": {
+            "title": "À 8 ondes par degré, l’œil voit le mieux : 1",
+            "setting": "Image de 8 cm à 4,58 m, donc large de 1° ; taches jusqu’à 8 ondes par image.",
+            "reads": "La sensibilité de l’œil à la limite des taches.",
+            "why": "Vérifie la courbe de l’œil à son sommet. La source le dit d’environ 1 ; sa propre formule donne 0,98, d’où la tolérance de 3 %."
+          },
+          "angle": {
+            "title": "Un centimètre à un mètre : 0,57°",
+            "setting": "Image de 4 cm à 4 m, le même rapport.",
+            "reads": "L’angle que couvre l’image.",
+            "why": "Vérifie l’angle dont tout le reste découle. La source arrondit à deux décimales, c’est la tolérance."
+          },
+          "lines": {
+            "title": "Les lignes à 2 m : 0,936 de la meilleure vue",
+            "setting": "Image de 8 cm à 2 m, lignes dès 24 ondes par image.",
+            "reads": "La sensibilité de l’œil à la limite des lignes.",
+            "why": "Vérifie à la suite l’angle, les ondes par degré et la courbe de l’œil.",
+            "step": "8 cm à 2 m couvrent 2 · arctan(0,04/2) = 2,29°. 24 ondes là-dessus en font 10,5 par degré, et la formule donne alors 2,6 · (0,0192 + 0,114 · 10,5) · e^(−(0,114 · 10,5)^1,1) = 0,936."
+          },
+          "double": {
+            "title": "Deux fois plus large bascule deux fois plus loin",
+            "setting": "Image de 16 cm au lieu de 8 cm.",
+            "reads": "La distance à laquelle elle bascule, divisée par celle pour 8 cm.",
+            "why": "Vérifie que seul l’angle compte. Les inventeurs de ces images écrivent qu’il faut reculer davantage devant des images plus grandes.",
+            "step": "L’image bascule à un angle fixe. Celui-ci ne dépend que de la largeur divisée par la distance : si la largeur double, la distance doit doubler aussi."
+          },
+          "points": {
+            "title": "Autant de contraste point par point qu’onde par onde",
+            "setting": "Lignes seules, image de 8 cm à 2 m.",
+            "reads": "Le contraste des lignes tel que l’œil le reçoit, d’après la somme sur les ondes.",
+            "why": "Vérifie l’une par l’autre la décomposition en ondes et la recomposition.",
+            "step": "D’après le théorème de Parseval, la somme des carrés sur les points est égale à celle sur les ondes. À la main veut dire ici : l’image de droite finie, ses 65 536 points au carré, en moyenne, racine : 0,103."
+          }
+        }
+      },
+      "symbols": {
+        "hybrid_G": "ce que le flou laisse d’une onde",
+        "hybrid_k1": "limite des taches, ondes par image",
+        "hybrid_k2": "limite des lignes, ondes par image",
+        "hybrid_A": "sensibilité de l’œil, au plus environ 1",
+        "hybrid_f": "ondes par degré",
+        "hybrid_V": "angle que couvre l’image",
+        "hybrid_S": "largeur de l’image",
+        "hybrid_D": "distance",
+        "hybrid_Ds": "distance à laquelle l’image bascule",
+        "hybrid_C2": "contraste des lignes tel que l’œil le reçoit",
+        "hybrid_N": "nombre de points, 256 · 256",
+        "hybrid_h": "contraste d’un point de l’image de droite"
+      }
+    }
+  }
+}

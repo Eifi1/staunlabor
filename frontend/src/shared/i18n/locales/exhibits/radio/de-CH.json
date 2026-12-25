@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "radio": {
+      "at": {
+        "waves": "Die Luft ist voller Radiowellen. Jeder Sender schickt seine eigene, und alle treffen zugleich auf die Antenne. Im Draht schwingen die Ladungen mit allen durcheinander.",
+        "circuit": "Das einfachste Radio heisst Detektorempfänger. Es hat eine Spule, einen Kondensator, den ein Knopf verstellt, eine Diode und einen Ohrhörer. Eine Batterie braucht es nicht: Die Welle selbst bringt die Energie für den Ton.",
+        "page": "Hier treffen fünf erfundene Sender gleich stark ein. Drehen Sie am Knopf und hören Sie, wer übrig bleibt. Zwei liegen dicht beieinander: Bekommen Sie sie auseinander?"
+      },
+      "view_scene": "Oben das Radio: Antenne, Spule, Kondensator mit verschiebbarer Platte, Diode und Ohrhörer zwischen zwei Drähten. Unten die Skala mit fünf Sendern, einem Zeiger und der Kurve, die zeigt, wie weit der Kreis schwingt.",
+      "view_near": "Die Skala rund um den Zeiger: die Kurve des Kreises mit ihrer Bandbreite und die Sender, die in der Nähe liegen.",
+      "view_envelope": "Die Schwingung des stärksten Senders als Band über der Zeit. Die obere Hälfte ist dunkel, die untere blass, der obere Rand ist der Ton.",
+      "view_trick": "Drei Kurven eines Kreises auf 972 kHz, für die Güten 30, 100 und 300. Je höher die Güte, desto schmaler die Kurve. Daneben der Sender auf 981 kHz.",
+      "scene": {
+        "aerial": "Antenne",
+        "coil": "Spule",
+        "capacitor": "Kondensator",
+        "diode": "Diode",
+        "earphone": "Ohrhörer"
+      },
+      "play": {
+        "title": "Drehen Sie am Knopf",
+        "hint": "Lassen Sie den Knopf laufen oder drehen Sie selbst. Erhöhen Sie danach die Güte und achten Sie auf die Höhen.",
+        "next": "Nächster Sender",
+        "caption": "Oben das Radio, unten die Skala. Blasse Striche: so stark treffen die Sender ein. Kräftige Striche: so weit schwingt der Kreis mit ihnen.",
+        "sound_hint": "Jeder Sender spielt einen eigenen Ton und drei Oktaven darüber einen hellen. Je weiter der Kreis mitschwingt, desto lauter.",
+        "dial": "Frequenz des Kreises",
+        "dial_hint": "Der Knopf verstellt den Kondensator und damit den eigenen Takt des Kreises. Die Marken sind die fünf Sender.",
+        "quality": "Güte Q",
+        "quality_hint": "Eine hohe Güte heisst: Der Kreis verliert wenig Energie und schwingt lange nach. Der Bereich ist angenommen.",
+        "first_tile": "Stärkster Sender",
+        "beside_tile": "Zweitstärkster",
+        "beside_note": "vom stärksten",
+        "treble_tile": "Höhen bei 4.5 kHz",
+        "treble_note": "des stärksten Senders",
+        "width_tile": "Bandbreite",
+        "capacitor_tile": "Kondensator",
+        "losses_tile": "Verlustwiderstand",
+        "ring_tile": "Nachschwingen",
+        "swings_tile": "Schwingungen dabei",
+        "status": {
+          "none": "Auf {{dial}} kHz ragt kein Sender heraus. Am weitesten schwingt der Kreis mit {{first}} kHz: {{share}} % der vollen Weite.",
+          "one": "Ein Sender ragt heraus: {{first}} kHz mit {{share}} % der vollen Weite. Der nächste, {{second}} kHz, kommt auf {{other}} %.",
+          "two": "Zwei Sender zugleich: {{first}} kHz mit {{share}} % und {{second}} kHz mit {{other}} % der vollen Weite."
+        }
+      },
+      "near": {
+        "caption": "Die Skala aus der Nähe: So weit schwingt der Kreis bei jeder Frequenz. Hell unterlegt ist der Platz, den der Ton eines Senders braucht. Die gestrichelte Linie ist die Bandbreite."
+      },
+      "envelope": {
+        "caption": "Der stärkste Sender an der Diode, fünf Tausendstelsekunden lang. Die Schwingung ist so schnell, dass sie als Fläche erscheint. Die Diode lässt die dunkle Hälfte durch; ihr Rand ist der Ton. Gestrichelt: der Rand, wie ihn der Sender schickt."
+      },
+      "trick": {
+        "caption": "Ein Kreis auf 972 kHz mit drei Güten. Hell unterlegt ist der Platz, den der Ton jedes Senders braucht: 4.5 kHz nach beiden Seiten."
+      },
+      "model": {
+        "intro": "Spule und Kondensator reichen einander eine Ladung hin und her. Wie schnell, bestimmen ihre Grössen. Der Kreis hat also einen eigenen Takt, wie eine Schaukel.",
+        "beat": "Die eigene Frequenz des Kreises. Viermal so viel Kapazität macht ihn halb so schnell.",
+        "beat_numbers": "Die Spule hat hier 200 µH, das ist eine Annahme. Die Mittelwelle reicht in Europa, Afrika und Asien von 531 bis 1602 kHz: 120 Kanäle, 9 kHz auseinander. Dafür muss der Kondensator von 449 bis 49 pF gehen.",
+        "swing": "So weit schwingt der Kreis unter einer Welle der Frequenz f, verglichen mit einer gleich starken in seinem eigenen Takt. Hergeleitet aus Spule, Kondensator und Verlusten, die nebeneinander liegen.",
+        "swing_numbers": "Auf 972 kHz und mit Q = 100 bleiben vom Sender auf 765 kHz noch 2 %, vom Nachbarn auf 981 kHz aber 48 %.",
+        "width": "In diesem Bereich schwingt der Kreis mit mindestens 71 % der vollen Weite, das ist die halbe Leistung. Alles, was Energie kostet, steckt im Widerstand R. Er liegt neben dem Kreis: je grösser, desto kleiner die Verluste. Auf 972 kHz und mit Q = 100 sind es 122 kΩ und eine Bandbreite von 9.7 kHz.",
+        "sound_intro": "Der Ton steckt in der Stärke der Welle: Der Sender macht sie im Takt des Tons stärker und schwächer. Das heisst Amplitudenmodulation, kurz AM.",
+        "sidebands": "Ausgerechnet sind das drei Wellen: der Träger auf der Frequenz des Senders und je eine Seitenwelle darüber und darunter. Je höher der Ton, desto weiter aussen liegen sie.",
+        "diode": "Ohne Diode bliebe der Ohrhörer stumm: Die beiden Hälften der schnellen Schwingung heben sich im Mittel auf. Die Diode lässt nur die eine durch. Der Ohrhörer folgt dann ihrem Rand, der sogenannten Hüllkurve.",
+        "kept": "So viel bleibt von einem Ton der Höhe F. Ist der Kreis auf den Sender eingestellt, schwächt er die Seitenwellen mehr als den Träger. Darum fehlen zuerst die Höhen. Hergeleitet; genau stimmt es für schwache Modulation.",
+        "history": "Schon früh zeigte sich, dass ein einziger Kreis nahe Sender zu wenig trennt. Forscher nahmen darum zwei gekoppelte, im Sender wie im Empfänger. Später brachten fast alle Radios den gewählten Sender zuerst auf eine feste Frequenz und trennten ihn erst dort sauber von den Nachbarn.",
+        "links": "Verwandte Exponate:"
+      },
+      "computed": {
+        "system": "Der Strom aus der Antenne stösst den Kreis an. Für die Spannung am Kondensator gilt die Gleichung einer gedämpften Schwingung, die angetrieben wird.",
+        "equation": "Links der Kreis für sich, rechts der Antrieb. Ohne Antrieb klingt die Schwingung in der Zeit τ auf 1/e ab, also auf 37 %.",
+        "solved": "Die Seite rechnet ohne Zeitschritte. Für jede Welle nimmt sie die fertige Lösung nach dem Einschwingen. Die Hüllkurve ist die Summe aus dem Träger und vier Seitenwellen, zwei für jeden der beiden Töne eines Senders.",
+        "left_out": "Weggelassen sind die Antenne mit ihrer eigenen Kapazität, die Schwelle der Diode und der Strom, den sie zieht. Bei einem echten Kreis ändert sich die Güte über die Skala. Und jeder Sender wird hier für sich gerechnet. In einer echten Diode mischen sich zwei Nachbarn: Dazu kommt ein Pfeifen mit 9 kHz, dem Abstand ihrer Träger."
+      },
+      "sweet": {
+        "step": "Ein einfaches Radio wie dieses sucht nicht. Alle Wellen stossen den Kreis zugleich an, wie viele Hände eine Schaukel. Nur die Stösse in seinem eigenen Takt treffen jedes Mal richtig und summieren sich. Die andern kommen bald zu früh, bald zu spät und heben sich auf. Der Knopf stellt den Takt ein.",
+        "sharp": "Eine höhere Güte hält den Nachbarn besser fern. Auf 972 kHz bleiben vom Sender auf 981 kHz bei Q = 30 noch 88 %, bei 100 noch 48 % und bei 300 noch 18 %. Doch auch der eigene Sender verliert: Von seinen höchsten Tönen, bei 4.5 kHz, bleiben 96, 73 und 34 %. Er klingt dumpf.",
+        "slow": "Beides hat denselben Grund: Ein Kreis mit hoher Güte schwingt lange nach und folgt darum nur langsam. Bei Q = 300 klingt er in 98 Millionstelsekunden auf 37 % ab. Ein Ton von 4.5 kHz will schon in 111 Millionstelsekunden vom lauten zum leisen Augenblick. Und weil der Nachbar nur doppelt so weit weg liegt wie die eigenen Höhen, bleibt von ihnen in diesem Modell nie mehr als doppelt so viel wie von ihm."
+      },
+      "symbols": {
+        "f0": "eigene Frequenz des Kreises",
+        "L": "Induktivität der Spule",
+        "C": "Kapazität des Kondensators",
+        "H": "Schwingung des Kreises, verglichen mit der vollen Weite",
+        "Q": "Güte: wie wenig Energie der Kreis verliert",
+        "f": "Frequenz der Welle",
+        "df": "Bandbreite",
+        "R": "Widerstand, der für alle Verluste steht",
+        "m": "Tiefe der Modulation",
+        "F": "Frequenz des Tons",
+        "t": "Zeit",
+        "aF": "was von einem Ton bleibt, 1 heisst alles",
+        "Hf": "Schwingung unter dem Träger und den Seitenwellen, als komplexe Zahl",
+        "star": "komplex konjugiert",
+        "u": "Spannung am Kondensator",
+        "i": "Strom aus der Antenne",
+        "w0": "eigene Kreisfrequenz des Kreises",
+        "tau": "Zeit, in der die Schwingung auf 1/e abklingt"
+      }
+    },
+    "checks": {
+      "cases": {
+        "radio": {
+          "capacitor": {
+            "title": "Unterster Sender: 449 pF",
+            "setting": "Der Kreis auf 531 kHz, Güte 100.",
+            "reads": "Wikipedia gibt für den Detektorempfänger die Frequenz aus Spule und Kondensator an. Die Mittelwelle beginnt in Europa bei 531 kHz.",
+            "why": "Prüft, wie der Knopf den Takt einstellt. Die Spule hat 200 µH."
+          },
+          "bandwidth": {
+            "title": "Güte 108: genau ein Kanal",
+            "setting": "Der Kreis auf 972 kHz, Güte 108.",
+            "reads": "Wikipedia: Die Bandbreite ist die Frequenz geteilt durch die Güte. 972 durch 108 sind 9 kHz.",
+            "why": "Prüft die Breite der Kurve. Die Seite sucht die beiden Ränder, an denen die halbe Leistung bleibt, und nimmt ihren Abstand."
+          },
+          "losses": {
+            "title": "Güte 100: 122 kΩ neben dem Kreis",
+            "setting": "Der Kreis auf 972 kHz, Güte 100.",
+            "reads": "Wikipedia: Liegen die drei Teile nebeneinander, ist die Güte der Widerstand geteilt durch ω₀L.",
+            "why": "Prüft den Widerstand, in dem alle Verluste stecken."
+          },
+          "dying": {
+            "title": "Nachschwingen: 33 Millionstelsekunden",
+            "setting": "Der Kreis auf 972 kHz, Güte 100.",
+            "reads": "Wikipedia: Die Bandbreite, als Kreisfrequenz, ist das Doppelte der Dämpfung α, mit der die Schwingung abklingt.",
+            "why": "Prüft, dass schmal und langsam dasselbe sind: Aus 9.72 kHz Bandbreite folgen 32.7 µs."
+          },
+          "neighbour": {
+            "title": "Der Nachbar 9 kHz daneben: 48 %",
+            "setting": "Der Kreis auf 972 kHz, Güte 100.",
+            "reads": "Wikipedia: Die Leitwerte von Spule, Kondensator und Widerstand addieren sich, die ersten beiden mit entgegengesetztem Zeichen.",
+            "why": "Prüft, wie gut der Kreis den Nachbarn auf 981 kHz abhält.",
+            "step": "Bei 981 kHz hat die Spule 811.2 µS, der Kondensator 826.3 µS. Übrig bleiben 15.1 µS. Der Widerstand hat 8.19 µS. 8.19 geteilt durch √(8.19² + 15.1²) sind 47.7 %."
+          },
+          "treble": {
+            "title": "Scharfer Kreis: 34 % der Höhen",
+            "setting": "Der Kreis auf 972 kHz, Güte 300.",
+            "reads": "Wikipedia: Ein Ton steckt in zwei Seitenwellen neben dem Träger. In einem Kanal von 9 kHz haben Töne bis 4.5 kHz Platz.",
+            "why": "Prüft, was ein scharfer Kreis vom eigenen Sender wegnimmt.",
+            "step": "Die Seitenwellen liegen bei 967.5 und 976.5 kHz. Aus den drei Leitwerten folgt: Mit jeder schwingt der Kreis noch zu 34 %. Die eine eilt so viel vor, wie die andere nachhinkt, also bleibt vom Ton ihr Mittel: 33.9 %."
+          }
+        }
+      },
+      "symbols": {
+        "radio_f0": "eigene Frequenz des Kreises",
+        "radio_L": "Induktivität der Spule",
+        "radio_C": "Kapazität des Kondensators",
+        "radio_Q": "Güte des Kreises",
+        "radio_df": "Bandbreite",
+        "radio_R": "Widerstand der Verluste",
+        "radio_tau": "Zeit des Abklingens auf 1/e",
+        "radio_H": "Schwingung, verglichen mit der vollen Weite",
+        "radio_w": "Kreisfrequenz der Welle",
+        "radio_a": "was vom Ton bleibt",
+        "radio_Hpm": "Schwingung unter der oberen und der unteren Seitenwelle",
+        "radio_star": "komplex konjugiert"
+      }
+    }
+  }
+}

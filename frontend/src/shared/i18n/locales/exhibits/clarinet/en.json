@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "clarinet": {
+      "at": {
+        "tubes": "Three tubes, each 60 cm long, much simplified: a flute, a clarinet and a cone, roughly the shape of an oboe or a saxophone. The flute is open at both ends. At the left of the clarinet sits the reed, a thin piece of cane that shuts the entrance but for a narrow slit.",
+        "puff": "At the left every tube gets a puff of air at the same moment. It runs to and fro at the speed of sound. A tone arises when this repeats regularly: the longer it takes until the puff comes back as it set out, the lower the tone. Count along."
+      },
+      "view_tubes": "Flute, clarinet and cone under one another, a puff of air running to and fro in each",
+      "view_reed": "The pressure in the clarinet’s mouthpiece and the strength of its partials",
+      "view_tones": "All tones of the three tubes up to 1250 Hz: the clarinet’s lie in the flute’s gaps",
+      "scene": {
+        "flute": "Flute: both ends open",
+        "clarinet": "Clarinet: shut by the reed at the left",
+        "cone": "Cone: shut at its tip, open at the right",
+        "home": "{{n}}× back"
+      },
+      "chart": {
+        "wave": "Pressure in the mouthpiece, %",
+        "legend": "dashed: pressure in the mouth; tinted: reed shut",
+        "time": "time, two swings",
+        "partials": "Partials, strength",
+        "none": "no tone",
+        "caption": "The clarinet’s mouthpiece, in per cent of the pressure that shuts the reed altogether. At the right, how strong each partial is, the first at full height."
+      },
+      "trick": {
+        "flute": "Flute",
+        "clarinet": "Clarinet",
+        "cone": "Cone",
+        "axis": "pitch, Hz",
+        "caption": "All the tones three tubes of one length can take. The empty rings are the even multiples the clarinet lacks: exactly the flute’s tones."
+      },
+      "play": {
+        "title": "Send a puff of air through three tubes",
+        "hint": "How often must the puff run to and fro in each tube until it stands at the left end as a + again? Then shorten the clarinet until it sounds like the flute. And blow too softly once, and too hard.",
+        "caption": "+ is pressed air, − thinned air. {{times}} times slower than in reality; the tubes are drawn too thick.",
+        "heard": "To be heard",
+        "tubes": {
+          "flute": "Flute",
+          "clarinet": "Clarinet",
+          "cone": "Cone"
+        },
+        "to_half": "Half as long",
+        "to_same": "Same length",
+        "length": "Length of the clarinet",
+        "length_hint": "From the reed to the open end. A real clarinet gets shorter as its holes are opened. The flute and the cone stay 60 cm long.",
+        "blow": "Pressure in the mouth",
+        "blow_hint": "100 % shuts the reed altogether. How much that is depends on reed and lip; on a clarinet blown by a machine it was some 10 kPa.",
+        "opening": "Opening at the reed",
+        "opening_hint": "How much air the slit lets through against what the tube takes. For clarinets the number mostly lies between 0.1 and 0.5.",
+        "sound_hint": "The clarinet with the five odd partials the reed makes in the model. The flute and the cone with their lowest tone only, without timbre: they are there to compare the pitch.",
+        "loud": "Volume",
+        "tone": "Clarinet, lowest tone",
+        "next": "Clarinet, next tone",
+        "flute": "Flute and cone, lowest tone",
+        "flute_next": "Flute and cone, next tone",
+        "least": "Sounds only from",
+        "swing": "Swing in the mouthpiece",
+        "shut": "Reed shut, share of the time",
+        "status": {
+          "hiss": "Too soft: the air hisses through the slit, but no tone grows. In this model it starts from {{least}} % of the pressure that shuts the reed.",
+          "shut": "Too hard: the pressure in the mouth holds the reed shut. No air gets into the tube, and the clarinet stays silent.",
+          "lower": "At {{hz}} Hz the clarinet sounds {{steps}} semitones lower than the flute at {{flute}} Hz.",
+          "higher": "The clarinet is now shorter than half the flute, and at {{hz}} Hz sounds {{steps}} semitones higher than the flute at {{flute}} Hz.",
+          "same": "Both sound at the same pitch, {{flute}} Hz: the clarinet needs only half the length for it."
+        }
+      },
+      "sweet": {
+        "laps": "At the open end the pressed air shoots out and drags a little too much along: thinned air runs back. A + becomes a −. At the shut end the puff bounces off and stays what it was. In the flute it turns over at both ends and is its old self after two lengths of the tube. In the clarinet it turns over at one end only and needs four. One swing takes twice as long, and the tone lies an octave lower.",
+        "gaps": "The same rule says which other tones fit. The flute can do all multiples of its lowest tone, the clarinet only the odd ones. So its next tone is not twice as high but three times: overblown, the flute jumps an octave, the clarinet an octave and a fifth.",
+        "cone": "The cone is shut at its tip too, yet it sounds like the flute. Towards the tip the puff is squeezed onto less and less area, and its pressure grows. Take pressure times distance from the tip: this quantity runs as in a straight tube, and at the tip itself it is naught, like the pressure at an open end. So the puff turns over there too. That is why an oboe, about as long and shut by its reed, plays about as high as a flute.",
+        "reed": "Without supplies the puff would soon have died away. The reed governs the supply: when pressed air comes back it pushes the slit open, and more flows in from the mouth; when thinned air comes, it shuts. This works only within a range. In this model a tone grows from 36 % of the pressure that shuts the reed, and from 100 % on it stays shut. Blown hard, the reed lies shut almost half of the time.",
+        "soft": "Played softly it sounds mellower. At 37 % the third partial has in the model 20 % of the first one’s strength and the fifth only 5 %; at 60 % it is 33 % and 20 %: the round swing becomes an almost square one."
+      },
+      "model": {
+        "intro": "First the tubes, as straight tubes without holes, bell or tapered mouthpiece. A tone fits when the pressure is naught at an open end and swings the most at a shut one.",
+        "open": "Both ends open, as in the flute: half a wave fits into the tube, or two halves, or three. At 0.6 m and 350 m/s the lowest tone is 292 Hz.",
+        "closed": "One end shut, as in the clarinet: only a quarter wave fits, or three quarters, or five. The lowest tone is 146 Hz, half as high.",
+        "cone": "In the cone: the pressure is a sine wave divided by the distance from the tip. It must be naught at the open end; at the tip the pressure stays finite and swings the most. That gives the same tones as the flute’s.",
+        "real": "With real instruments it is not quite an octave. The lowest tones are mostly C4 at 262 Hz for the flute and D3 at 147 Hz for the B-flat clarinet: ten semitones, not twelve. Above all the bell, which is no straight tube, makes the difference. That the model almost hits the 147 Hz is partly chance.",
+        "reed": "Then the reed: in the model a spring without mass that the pressure in the mouth pushes shut. All pressures are shares of the one at which it shuts.",
+        "flow": "A larger pressure difference drives more air through the slit but also narrows it. Up to a third of the shutting pressure the first wins, above it the second: there a higher pressure in the mouthpiece lets more air follow, and the swing strengthens itself. At Δp = 1 the slit is shut.",
+        "to_pipes": "Open and stopped pipes that sound without a reed:",
+        "to_timbre": "What partials do to the sound of a tone:"
+      },
+      "computed": {
+        "back": "What sets out from the reed comes back turned over after one way there and back, and somewhat weaker, since the wall brakes it. At 0.6 m 94 % is left.",
+        "steps": "The way there and back is cut into 60 steps. At each step the browser looks for the pressure in the mouthpiece at which the slit supplies exactly as much air as the tube takes. What is shown are the swings after 120 periods, counted from the moment the tongue lets go of the reed. Just above the limit the tone grows slowly and is not finished by then.",
+        "least": "The least pressure at which a tone grows. Without losses it is exactly a third of the shutting pressure, with them somewhat more: here 36 %.",
+        "rounding": "One thing is chosen, not measured: on each way there and back the corners of the swing are rounded a little, since real tubes damp high tones more. Without this the swings would be exactly square.",
+        "left_out": "Left out are: the air before the open ends, which swings along; bell and holes; the reed’s mass, from which the squeak comes; and the player’s mouth. In its low notes a real clarinet has weak even partials too, the model none. The cone is computed right to its tip, where real instruments are cut off. Its reed is not computed."
+      },
+      "symbols": {
+        "fn": "the tube’s n-th tone",
+        "n": "number of the tone",
+        "c": "speed of sound, 350 m/s in warm, moist air",
+        "L": "length of the tube",
+        "P": "swing of the pressure in the cone; ∝ means: in proportion to",
+        "r": "distance from the tip",
+        "u": "flow of air through the slit, as a share",
+        "zeta": "opening at the reed",
+        "dp": "pressure difference between mouth and mouthpiece",
+        "gamma": "pressure in the mouth",
+        "p": "pressure in the mouthpiece",
+        "p_out": "wave running away from the reed",
+        "p_back": "wave coming back",
+        "lambda": "what is left after the way there and back",
+        "alpha": "damping by the wall",
+        "gamma0": "least pressure in the mouth at which a tone grows",
+        "s": "losses against the opening"
+      }
+    },
+    "checks": {
+      "cases": {
+        "clarinet": {
+          "lowest": {
+            "title": "A clarinet of 60 cm: some 140 Hz",
+            "setting": "Clarinet 60 cm, pressure 60 %, opening 0.4.",
+            "reads": "The lowest tone of a tube shut at one end: speed over four lengths.",
+            "why": "Checks the four laps. The page finds 145.8 Hz, 4 % more: the source takes 340 m/s and rounds, the page 350 m/s."
+          },
+          "half": {
+            "title": "Half as long, the same pitch",
+            "setting": "Clarinet 30 cm, pressure 60 %, opening 0.4.",
+            "reads": "A clarinet of 30 cm sounds as high as a flute of 60 cm.",
+            "why": "Checks the answer to the page’s question from the other side. Both come to 291.7 Hz."
+          },
+          "twelfth": {
+            "title": "The next tone: three times as high",
+            "setting": "Clarinet 50 cm, pressure 60 %, opening 0.4.",
+            "reads": "The shut tube’s second tone is three times its first, here 525 Hz.",
+            "why": "Checks that the even multiples are missing."
+          },
+          "least": {
+            "title": "The tone starts from 39 %",
+            "setting": "Clarinet 52 cm, pressure 60 %, opening 0.1858.",
+            "reads": "The least pressure for a tone, from the figures measured on a clarinet blown by a machine: 3.98 of 10.12 kPa.",
+            "why": "Checks the losses at the wall and the formula for the limit. The researchers worked out their 3.98 kPa with this formula too, from the shutting pressure and opening they had measured; in the experiment, with the pressure falling, the clarinet went silent already at some 4.5 kPa."
+          },
+          "swing": {
+            "title": "From −60 % to +60 %",
+            "setting": "Clarinet 60 cm, pressure 60 %, opening 0.4.",
+            "reads": "The swing in the mouthpiece is twice the pressure in the mouth, here 1.2 times the shutting pressure.",
+            "why": "Checks the time loop with the reed. The page finds 1.186, since its walls brake and the formula’s do not.",
+            "step": "For a cone the source gives two pressures that depend on the share β of the missing piece. The straight cylinder answers to the string bowed at its middle, so β = 1/2: then they are +0.6 and −0.6, together 1.2."
+          },
+          "third": {
+            "title": "The third partial: a third",
+            "setting": "Clarinet 60 cm, pressure 80 %, opening 0.4.",
+            "reads": "In a square swing the third partial has a third of the first one’s strength.",
+            "why": "Checks the shape of the swing and how it is taken apart into partials. The page finds 33.0 %, since it rounds the corners a little.",
+            "step": "As in the example before, the pressure jumps to and fro between two steps of equal length. That is a square wave, whose series has the factor 1/3 for the third partial."
+          }
+        }
+      },
+      "symbols": {
+        "clarinet_f1": "the clarinet’s lowest tone",
+        "clarinet_f2": "the clarinet’s next tone",
+        "clarinet_c": "speed of sound",
+        "clarinet_L": "length of the clarinet",
+        "clarinet_LF": "length of the flute, 0.6 m",
+        "clarinet_gamma0": "least pressure in the mouth at which a tone grows",
+        "clarinet_s": "losses against the opening",
+        "clarinet_alpha": "damping by the wall",
+        "clarinet_zeta": "opening at the reed",
+        "clarinet_gamma": "pressure in the mouth",
+        "clarinet_D": "swing in the mouthpiece",
+        "clarinet_beta": "share of the missing piece, 1/2 for the cylinder",
+        "clarinet_a3": "strength of the third partial",
+        "clarinet_a1": "strength of the first partial"
+      }
+    }
+  }
+}

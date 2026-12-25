@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "iceage": {
+      "at": {
+        "ice": "Una y otra vez crecieron en el norte de la Tierra enormes mantos de hielo que después se fundieron. Milutin Milankovitch buscó en el cielo lo que marcaba el compás: la Tierra cambia despacio su postura y su órbita, y con ellas la luz que recibe el extremo norte en verano.",
+        "page": "Aquí deja correr hasta 900 000 años. Arriba ve la órbita y el eje; debajo, la luz del día más largo del año y lo que el lodo del fondo marino cuenta del hielo. Pruebe también a dejar correr solo uno de los tres movimientos."
+      },
+      "view_scene": "A la izquierda, la órbita de la Tierra alrededor del Sol vista desde arriba; a la derecha, la Tierra inclinada en junio con su casquete de hielo",
+      "view_time": "La luz del solsticio de junio y el lodo del fondo marino a lo largo de 900 000 años",
+      "view_beats": "Qué ritmos hay en la luz del solsticio y cuáles en el lodo",
+      "play": {
+        "title": "Órbita, eje y hielo",
+        "hint": "Deje correr los milenios; al reiniciar se empieza hace 240 000 años. «Frío» salta a 22 000 años antes de 1950, hacia el final de la última glaciación; «Cálido», a 126 000 años, el periodo cálido anterior.",
+        "caption": "A la izquierda, la órbita desde arriba, seis veces más estirada que en la realidad; el punto rojo es donde la Tierra pasa más cerca del Sol. A la derecha, la Tierra en junio de perfil: la oscilación del eje está dibujada cinco veces mayor. El casquete blanco crece con el valor del lodo; es un signo, no un mapa.",
+        "chart_caption": "Arriba, la luz del día del solsticio de junio, promediada en 24 horas, en lo alto de la atmósfera; en trazos, el valor de 1950. Abajo, una medición, no un cálculo: oxígeno pesado en conchas del fondo marino (LR04, Lisiecki y Raymo 2005). Cuanto más baja la curva, más hielo y más frío el mar profundo.",
+        "cold": "Frío",
+        "warm": "Cálido",
+        "time": "Miles de años desde 1950",
+        "time_hint": "El pasado es negativo. Están marcados 1950 y los momentos de los dos botones.",
+        "lat": "Latitud norte",
+        "lat_hint": "Está marcado 65°, la latitud en la que se fijó Milankovitch por la mucha tierra que hay allí.",
+        "moves": "Se mueve",
+        "options": {
+          "all": "todo",
+          "tilt": "inclinación",
+          "turn": "dirección",
+          "shape": "forma"
+        },
+        "when": {
+          "past": "{{years}} años antes de 1950",
+          "now": "En el año 1950",
+          "ahead": "{{years}} años después de 1950"
+        },
+        "status": {
+          "more": "{{when}}: {{light}} W/m² el día del solsticio de junio a {{lat}}° norte, un {{pct}} % más que en 1950.",
+          "less": "{{when}}: {{light}} W/m² el día del solsticio de junio a {{lat}}° norte, un {{pct}} % menos que en 1950.",
+          "same": "{{when}}: {{light}} W/m² el día del solsticio de junio a {{lat}}° norte, el valor de comparación de 1950."
+        },
+        "ice": {
+          "much": "El lodo indica mucho hielo.",
+          "between": "El lodo indica una cantidad intermedia de hielo.",
+          "little": "El lodo indica poco hielo.",
+          "none": "Del hielo futuro, el lodo no sabe nada."
+        },
+        "alone": "Solo se calcula uno de los tres movimientos; los demás quedan como en 1950.",
+        "tile_light": "Luz del solsticio de junio",
+        "tile_over": "Respecto a 1950",
+        "tile_tilt": "Inclinación del eje",
+        "tile_shape": "Excentricidad (0 = círculo)",
+        "tile_june": "Distancia al Sol en junio",
+        "million_km": "mill. km",
+        "tile_mud": "Oxígeno pesado en el lodo (δ¹⁸O)",
+        "mud_none": "sin medición"
+      },
+      "scene": {
+        "june": "junio",
+        "december": "diciembre",
+        "nearest": "lo más cerca del Sol",
+        "axis": "eje"
+      },
+      "chart": {
+        "light": "Luz del solsticio a {{lat}}° norte, W/m²",
+        "mud": "Lodo del fondo marino: arriba poco hielo, abajo mucho",
+        "axis": "miles de años desde 1950"
+      },
+      "trick": {
+        "light": "en la luz del solsticio a 65° norte",
+        "mud": "en el lodo del fondo marino",
+        "axis": "un ciclo, en miles de años",
+        "caption": "Con qué fuerza oscila cada ritmo en los últimos 800 000 años, arriba en la luz, abajo en el lodo; el pico más alto de cada curva está dibujado a la misma altura. En 100 la luz no tiene casi nada; el lodo, lo máximo."
+      },
+      "sweet": {
+        "trick": "El truco: no cuenta el invierno frío, sino el verano con poca luz. En el extremo norte nieva cada invierno; un manto de hielo crece cuando el verano ya no lo funde todo. Lo que quita luz a los veranos son tres movimientos lentos: cuánto se inclina el eje, en qué estación pasa la Tierra más cerca del Sol y cuán estirada es su órbita.",
+        "numbers": "Así, los veranos a 65° norte laten sobre todo con ritmos de 19 000 a 24 000 y de 41 000 años. El hielo, en cambio, siguió con más fuerza en los últimos 800 000 años un ritmo de unos 100 000 años, que en la luz del verano casi no existe: solo tiene un 4 % de la fuerza del más fuerte. El cielo da, pues, la entrada, y el hielo le pone su propio ritmo. Por qué precisamente ese, no está aclarado del todo."
+      },
+      "model": {
+        "intro": "Se calcula la luz del día del solsticio de junio, cuando el Sol está más alto en el norte. Solo depende de la latitud, de la inclinación del eje y de la distancia al Sol.",
+        "light": "La media del día en lo alto de la atmósfera. H es la mitad del arco diurno; si el lado derecho de cos H es menor que −1, el Sol no se pone y H es π.",
+        "nearness": "Cuánto más cerca que en promedio está la Tierra del Sol en junio. Con ϖ = 90° el punto más cercano cae en el solsticio de junio; en 1950 estaba en 282°, a principios de enero.",
+        "alone": "En los últimos 800 000 años la luz a 65° norte varía en este cálculo entre 434 y 557 W/m². Si solo corriera la inclinación (de 22,0° a 24,5°), la diferencia sería de 39 W/m²; solo la dirección del punto más cercano, 33; solo la forma de la órbita, 43.",
+        "year": "En todo el año y en toda la Tierra, la forma de la órbita no cambia casi nada: con la órbita más estirada de ese tiempo (e = 0,053) llega un 0,14 % más de luz que con un círculo. Solo reparte la luz de otro modo entre las estaciones.",
+        "hundred": "¿Por qué le falta a la luz el ritmo de 100 000 años, si la órbita se estira con él? Porque el punto más cercano recorre las estaciones: una órbita estirada hace el verano más luminoso una vez y menos media vuelta después, y en promedio se compensa. Si se mantuviera la dirección de 1950, la luz oscilaría 9,5 W/m² con un ritmo de 95 000 años; así quedan 0,8.",
+        "lag": "El hielo necesita tiempo. El último mínimo de la luz del verano fue, según este cálculo, hace 24 000 años; el valor más alto del lodo está en 18 000. Los mantos crecen despacio y se funden deprisa; los modelos informáticos lo atribuyen a su peso, que hunde el suelo. También interviene el dióxido de carbono del aire.",
+        "open": "Además, las edades del lodo se ajustaron en parte con un modelo sencillo de hielo movido por la luz de verano a 65° norte. Por eso, que las dos curvas vayan al paso no demuestra nada por sí solo.",
+        "warming": "Estos movimientos no explican el calentamiento actual. Según la NASA son demasiado lentos para eso: sin la influencia humana, ahora debería hacer más bien más frío.",
+        "link_seasons": "Por qué el eje inclinado produce verano e invierno lo muestra otro objeto:",
+        "link_precession": "Y por qué el eje se desplaza:"
+      },
+      "computed": {
+        "system": "Aquí nada se calcula por pasos de tiempo. Los planetas tiran de la Tierra con tanta regularidad que el eje y la órbita se pueden escribir como sumas de oscilaciones. Los números son de André Berger (1978); cada oscilación tiene su fuerza, su ritmo y su comienzo en el año 1950.",
+        "tilt": "La inclinación oscila en torno a 23,3°. Su oscilación más fuerte dura 41 000 años. De los 47 términos de Berger, la página usa los 10 más fuertes.",
+        "shape": "La forma y la dirección de la órbita van juntas en una flecha: su longitud es e, su dirección π, y es la suma de 19 flechas pequeñas que giran a ritmos distintos.",
+        "turn": "Para las estaciones cuenta la dirección respecto al equinoccio de marzo. Ese punto se desplaza ψ porque el eje gira; también es una suma, de cuyos 78 términos se usan aquí 5.",
+        "beat": "Así encuentra la página los ritmos: compara la curva con oscilaciones de cada duración T y mide lo bien que la acompañan. El peso w atenúa los extremos, para que el principio y el final de la curva no simulen ritmos.",
+        "holds": "Frente a la tabla posterior de Berger y Loutre (1991), la luz de junio a 60° norte se desvía como máximo un 2 % en los últimos 800 000 años. Por eso el control termina ahí; según el modelo climático E3SM, en cuyo programa están los números, el método vale para un millón de años.",
+        "left_out": "Se omite todo lo que hay entre la luz y el hielo: cómo fluyen los mantos y hunden el suelo, el dióxido de carbono, el mar. Por eso la página no calcula hielo, sino que pone al lado la medición. Además, el oxígeno pesado no solo indica hielo, sino también lo frío que estaba el mar profundo."
+      },
+      "symbols": {
+        "Q": "luz media del día sobre una superficie horizontal",
+        "S": "luz del Sol a la distancia media, 1361 W/m²",
+        "near": "distancia media al Sol dividida por la de junio",
+        "H": "mitad del arco diurno del Sol",
+        "phi": "latitud",
+        "eps": "inclinación del eje de la Tierra",
+        "e": "excentricidad de la órbita, cero para un círculo",
+        "varpi": "dirección del punto más cercano al Sol, desde el equinoccio de marzo",
+        "ratio": "luz de todo el año respecto a la de un círculo",
+        "eps_mid": "inclinación media, 23,32°",
+        "A": "fuerza de cada oscilación",
+        "f": "su ritmo",
+        "delta": "su posición en 1950",
+        "t": "tiempo, desde 1950",
+        "pi": "dirección del punto más cercano al Sol respecto a las estrellas",
+        "M": "longitud de cada flecha",
+        "g": "ritmo de la flecha y su posición en 1950",
+        "psi": "desplazamiento del equinoccio de marzo, 50,4″ al año de media",
+        "B": "fuerza del ritmo T",
+        "T": "duración de un ciclo",
+        "x": "valor de la curva, luz o lodo, y su media",
+        "w": "peso, cero en ambos extremos",
+        "N": "número de valores"
+      }
+    },
+    "checks": {
+      "cases": {
+        "iceage": {
+          "june_1950": {
+            "title": "Junio de 1950 a 60° norte",
+            "setting": "Año 1950, 60° norte, todo se mueve.",
+            "reads": "La tabla de Berger y Loutre (1991) da 475,95 W/m² para junio. Calcula con un Sol de 1360 W/m²; la página, con 1361.",
+            "why": "Comprueba la fórmula de la luz. La pequeña diferencia viene de los términos omitidos."
+          },
+          "cool": {
+            "title": "Un verano con poca luz hace 116 000 años",
+            "setting": "116 000 años antes de 1950, 60° norte, todo se mueve.",
+            "reads": "La misma tabla da 440,20 W/m².",
+            "why": "Comprueba el eje y la órbita en un pasado lejano, cuando en junio la Tierra está más lejos del Sol. La página obtiene un 0,4 % más; la tabla viene de un cálculo posterior."
+          },
+          "warm": {
+            "title": "Un verano luminoso hace 126 000 años",
+            "setting": "126 000 años antes de 1950, 60° norte, todo se mueve.",
+            "reads": "La misma tabla da 541,25 W/m².",
+            "why": "Comprueba el caso contrario, 10 000 años antes: en junio la Tierra está cerca del Sol y el eje muy inclinado. La página obtiene un 0,6 % menos."
+          },
+          "stretched": {
+            "title": "Cerca frente a lejos: 23 % más de luz",
+            "setting": "595 000 años antes de 1950, 65° norte, solo se mueve la forma.",
+            "reads": "Según la NASA, con la órbita más estirada llega en el punto más cercano un 23 % más de luz solar que en el más lejano.",
+            "why": "Comprueba cuánto se estira la órbita. En 800 000 años la página halla como máximo e = 0,053, es decir, un 23,6 %."
+          },
+          "tilt_beat": {
+            "title": "El ritmo de la inclinación: 41 000 años",
+            "setting": "240 000 años antes de 1950, 65° norte, solo se mueve la inclinación.",
+            "reads": "Según la NASA, un ciclo de la inclinación dura unos 41 000 años (41 ka).",
+            "why": "Comprueba la búsqueda del ritmo en la luz de los últimos 800 000 años. La página obtiene 40,8 ka."
+          },
+          "ice_beat": {
+            "title": "El ritmo del hielo: 100 000 años",
+            "setting": "22 000 años antes de 1950, 65° norte, todo se mueve.",
+            "reads": "Según un trabajo en Nature (2013), en el hielo del último millón de años domina un ritmo de unos 100 000 años (100 ka).",
+            "why": "Comprueba la misma búsqueda en la medición. La página obtiene 95 ka; en 800 000 años un ritmo tan largo solo da unas ocho vueltas, por eso no se puede precisar más."
+          }
+        }
+      },
+      "symbols": {
+        "iceage_Q": "luz media del día sobre una superficie horizontal",
+        "iceage_S": "luz del Sol a la distancia media, 1361 W/m²",
+        "iceage_near": "distancia media al Sol dividida por la de junio",
+        "iceage_H": "mitad del arco diurno del Sol",
+        "iceage_phi": "latitud",
+        "iceage_eps": "inclinación del eje de la Tierra",
+        "iceage_e": "excentricidad de la órbita, cero para un círculo",
+        "iceage_T": "duración de un ciclo",
+        "iceage_B": "fuerza del ritmo T",
+        "iceage_Tm": "el ritmo más fuerte",
+        "iceage_q": "luz en el punto más cercano dividida por la del más lejano"
+      }
+    }
+  }
+}

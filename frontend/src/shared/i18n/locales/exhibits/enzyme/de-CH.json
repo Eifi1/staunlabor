@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "enzyme": {
+      "at": {
+        "helper": "Enzyme sind die Helfer der lebenden Zelle: grosse Moleküle, die eine Arbeit tun und danach für die nächste bereit sind. Dieses hier, die Invertase, spaltet Haushaltzucker in Traubenzucker und Fruchtzucker. Jeder Helfer im Bild ist eine Stelle des Enzyms, an der genau ein Stück Zucker Platz hat.",
+        "play": "Verdoppeln Sie den Zucker, immer wieder, und achten Sie darauf, wie viel schneller es jedes Mal wird. Geben Sie dann Fruchtzucker dazu: Er passt in dieselben Hände, wird aber nicht gespalten.",
+        "real": "Wie viel Zucker dieses Enzym braucht, massen Leonor Michaelis und Maud Menten 1913 in Berlin. Wie schnell ein einzelner Helfer ist, konnten sie nicht wissen; im Bild dauert ein Stück im Mittel eine Sekunde."
+      },
+      "view_helpers": "Die Helfer mit leeren Händen, mit Zucker oder mit Fruchtzucker, und die Stücke, die um sie schwimmen",
+      "view_rate": "Wie viele Stücke ein Helfer pro Sekunde spaltet, über der Menge Zucker",
+      "view_time": "Wie lange ein Helfer für ein Stück braucht, bei immer doppelt so viel Zucker",
+      "view_jar": "Wie viel Zucker in den fünf Lösungen von 1913 gespalten ist, über den Minuten, gerechnet und gemessen",
+      "scene": {
+        "clock": "{{s}} s im Bild",
+        "split": "gespalten: {{n}}"
+      },
+      "chart": {
+        "axis_rate": "Stücke pro Helfer und Sekunde",
+        "axis_sugar": "Zucker (mM)",
+        "limit": "Hände immer voll",
+        "caption": "Kurve: was ein Helfer spaltet. Gestrichelt schräg: doppelt so viel Zucker, immer doppelt so schnell. Voller Punkt: Ihr Zucker; leerer Punkt: doppelt so viel; Kreuz: im Bild gezählt. Mit Fruchtzucker zeigt die dünne Linie dasselbe ohne ihn."
+      },
+      "time": {
+        "work": "mit Zucker in den Händen",
+        "wait": "ohne Zucker"
+      },
+      "jar": {
+        "axis_share": "gespalten (%)",
+        "axis_time": "Minuten"
+      },
+      "play": {
+        "title": "Zucker, Helfer und einer, der im Weg ist",
+        "hint": "Starten Sie die Helfer, und verdoppeln Sie mit «Zucker ×2» den Zucker. Jede Änderung beginnt die Zählung neu. Der Zucker bleibt gleich viel: Was gespalten wird, kommt sofort nach.",
+        "halve": "Zucker ÷2",
+        "double": "Zucker ×2",
+        "sugar": "Zucker S",
+        "sugar_hint": "In Millimol pro Liter: 1 mM Haushaltzucker sind 0.34 g im Liter. Die Marke: 16.7 mM, dort arbeitet das Enzym ohne Fruchtzucker halb so schnell, wie es kann.",
+        "fructose": "Fruchtzucker F",
+        "fructose_hint": "Er besetzt die Hände, wird nicht gespalten und geht nach einer Weile wieder. Die Marke: 58.8 mM, dort braucht es für dasselbe Tempo doppelt so viel Zucker.",
+        "helpers": "Helfer",
+        "helpers_hint": "So viele Stellen des Enzyms zeigt das Bild. Doppelt so viele spalten doppelt so viel.",
+        "caption": "Sechseck und Fünfeck zusammen sind ein Stück Haushaltzucker, das Fünfeck allein ist Fruchtzucker. Frei schwimmt ein Stück für je 2 mM, mindestens eines. Wer wann zugreift, rechnet das Modell; wo die Stücke schwimmen, wählt das Bild.",
+        "rate_tile": "Alle zusammen, gerechnet",
+        "counted_tile": "Alle zusammen, gezählt",
+        "counted_note": "{{n}} Stücke in {{s}} s",
+        "doubled_tile": "Mit doppelt so viel Zucker",
+        "half_tile": "Halbes Höchsttempo bei",
+        "wait_tile": "Ohne Zucker, je Stück",
+        "work_tile": "Mit Zucker, je Stück",
+        "speeds": {
+          "1": "Einfach",
+          "10": "Zehnfach"
+        },
+        "status": {
+          "alone": "Ein Helfer hat {{busy}} % der Zeit Zucker in den Händen, {{empty}} % sind sie leer.",
+          "rival": "Ein Helfer hat {{busy}} % der Zeit Zucker in den Händen, {{blocked}} % besetzt sie Fruchtzucker, {{empty}} % sind sie leer.",
+          "more": "Doppelt so viel Zucker: {{gain}}-mal so schnell.",
+          "full": "Mehr Zucker hilft kaum noch: Doppelt so viel wäre nur {{gain}}-mal so schnell. Doppelt so viele Helfer wären doppelt so schnell."
+        }
+      },
+      "model": {
+        "intro": "Eine Stelle des Enzyms ist leer oder hält ein Stück Zucker, nie zwei. Die Stücke treffen zufällig auf leere Stellen, umso öfter, je mehr von ihnen da sind. Was eine Stelle gefasst hat, spaltet sie, oder sie lässt es ungespalten wieder los.",
+        "scheme": "Enzym und Zucker finden zusammen. Danach gehen sie wieder auseinander, oder der Zucker wird gespalten, und die Stelle ist frei für das nächste Stück.",
+        "steady": "Bald werden pro Sekunde so viele Stellen besetzt, wie wieder frei werden. Diese Annahme führten Briggs und Haldane 1925 ein; Michaelis und Menten hatten angenommen, dass sich Fassen und Loslassen die Waage halten. Beides führt auf dasselbe Gesetz.",
+        "law": "Das ist das Gesetz von Michaelis und Menten. Bei wenig Zucker wächst das Tempo v mit ihm. Bei viel Zucker nähert es sich k_cat·E₀: Dann ist fast jede Stelle besetzt. Bei S = K_m ist es halb so gross.",
+        "law_numbers": "Für Invertase und Haushaltzucker fanden Michaelis und Menten 16.7 mM, das sind 5.7 g im Liter. Dort hat ein Helfer die Hälfte der Zeit Zucker in den Händen. Für neun Zehntel der Zeit braucht es neunmal so viel Zucker, 150 mM.",
+        "doubling": "So viel schneller geht es mit doppelt so viel Zucker: fast doppelt so schnell bei sehr wenig, ein Drittel schneller bei S = K_m, kaum schneller bei sehr viel.",
+        "time": "Dasselbe Gesetz als Zeit, die eine Stelle für ein gespaltenes Stück braucht: erst mit Zucker, dann ohne. Der Zucker S steht nur im zweiten Teil.",
+        "clock": "Wie gross k_cat bei ihrer Invertase war, konnten Michaelis und Menten nicht sagen: Niemand konnte das Enzym damals zählen. Das Bild setzt dafür 1 pro Sekunde. Echte Enzyme liegen weit auseinander: In einer Tabelle von sechs bei Wikipedia reicht k_cat von 0.14 pro Sekunde (Chymotrypsin) bis 400 000 (Carboanhydrase).",
+        "rival": "Fruchtzucker passt an dieselbe Stelle. Er macht K_m grösser; das höchste Tempo bleibt, denn genug Zucker verdrängt ihn.",
+        "rival_numbers": "K_F ist 58.8 mM, auch das von 1913. Mit so viel Fruchtzucker hat ein Helfer bei 16.7 mM Zucker noch ein Drittel statt der Hälfte der Zeit Zucker in den Händen, bei 512 mM 94 statt 97 %. Den Konkurrenten macht das Enzym selbst: Er ist die eine Hälfte jedes gespaltenen Stücks. Auch die andere, der Traubenzucker, ist im Weg, aber schwächer (91 mM).",
+        "fails": "Das Gesetz gilt, solange viel mehr Zucker da ist als Enzym. Ohne die Annahme gerechnet, bei 16.7 mM: Kommt eine Stelle auf tausend Stücke, so sind höchstens 49.96 % der Stellen gleichzeitig besetzt, nach dem Gesetz 50 %. Bei einer auf zehn sind es 47.5 %, bei gleich vielen nur 33 %. Wie oft ungespalten losgelassen wird, ist dabei unsere Annahme; mit einer anderen wären es dort 31 bis 38 %."
+      },
+      "computed": {
+        "system": "Jede Stelle im Bild ändert sich zufällig: leer, besetzt, wieder leer. Gewürfelt wird, wann die nächste Änderung irgendeiner Stelle kommt, und dann, welche es ist.",
+        "pause": "u ist eine Zufallszahl zwischen 0 und 1. Je mehr geschehen kann, desto kürzer ist die Pause bis zum nächsten Ereignis.",
+        "counted": "24 Helfer, 2000 Sekunden lang gezählt, spalten bei 16.7 mM je 0.4999 Stücke pro Sekunde; das Gesetz sagt 0.5. Wer kurz zählt, sieht den Zufall: Mit der Einstellung vom Anfang der Seite sind es in der ersten Minute 68 Stücke, nach dem Gesetz wären es im Mittel 77.",
+        "jars": "1913 kam kein Zucker nach. Michaelis und Menten setzten fünf Lösungen mit verschieden viel Zucker an und massen, wie viel davon nach und nach gespalten war. Dabei geht der Zucker aus, und seine beiden Hälften sammeln sich an und sind im Weg. Auch das lässt sich ohne Zeitschritte rechnen:",
+        "integral": "t ist die Zeit, bis die Menge P gespalten ist. C/K_m steht für die Menge des Enzyms und seine Güte zusammen. Für diese Konstante fanden Michaelis und Menten in allen fünf Lösungen etwa denselben Wert, im Mittel 0.0454 pro Minute.",
+        "jar_caption": "Die Punkte massen Michaelis und Menten, die Linien sind gerechnet, alle mit derselben Konstanten. Die Zahl an der Linie: der Zucker am Anfang.",
+        "jar_numbers": "Die 29 Messungen im Bild liegen im Mittel 1.8 Prozentpunkte neben den Linien (quadratisches Mittel). Unabhängig ist dieser Vergleich nicht ganz: Die Konstante stammt aus denselben Messungen. Zwei späte Messungen, nach 1052 und 1372 Minuten, zeigt das Bild nicht.",
+        "assumed": "Zwei Zahlen des Bildes sind angenommen: Von zwei gefassten Stücken wird im Mittel eines ungespalten losgelassen, und Fruchtzucker bleibt im Mittel eine Sekunde. Das Gesetz ändern sie nicht, denn K_m und K_F stehen fest. Nur die Prozentzahlen weiter oben, die ohne die Annahme des Gesetzes gerechnet sind, hängen von der ersten ab.",
+        "left_out": "Weggelassen: Wärme und Säure, die beide Zahlen eines Enzyms verändern; das Wasser, das beim Spalten verbraucht wird; Traubenzucker im Bild der Helfer; Enzyme mit mehreren Stellen, die einander beeinflussen. Auch ist eine lebende Zelle mehr als ein Glas mit einem Enzym und einem Zucker: Sie ist dicht gepackt und regelt, wie viel ihre Enzyme tun."
+      },
+      "sweet": {
+        "trick": "Zu jedem gespaltenen Stück gehören zwei Zeiten: eine ohne Zucker, bis der Helfer wieder eines fasst, und eine mit Zucker in den Händen. Mehr Zucker verkürzt nur die erste. Doppelt so viel Zucker, halb so lange leere Hände; die Arbeit selbst dauert gleich lang.",
+        "numbers": "Bei 2 mM wartet ein Helfer im Bild 8.35 Sekunden auf ein Stück, an dem er eine Sekunde arbeitet. Fast alles ist Warten, darum ist doppelt so viel Zucker 1.81-mal so schnell. Bei 256 mM wartet er noch 0.07 Sekunden, und doppelt so viel Zucker ist nur 1.03-mal so schnell. Schneller als ein Stück pro Sekunde wird er nie. Mehr schaffen dann nur mehr Helfer.",
+        "caption": "Die Zeit eines Helfers je gespaltenem Stück, im Mittel und ohne Fruchtzucker. Jede Zeile hat doppelt so viel Zucker wie die darüber."
+      },
+      "symbols": {
+        "scheme_E": "eine leere Stelle des Enzyms",
+        "scheme_S": "ein Stück Haushaltzucker",
+        "scheme_X": "die Stelle mit dem Stück Zucker darin",
+        "scheme_P": "die beiden Hälften: Traubenzucker und Fruchtzucker",
+        "k1": "wie leicht Zucker und leere Stelle zusammenfinden",
+        "k1m": "wie oft pro Sekunde eine Stelle das Stück ungespalten loslässt",
+        "kcat": "wie oft pro Sekunde eine besetzte Stelle spaltet",
+        "E0": "alle Stellen des Enzyms, leer und besetzt",
+        "X": "mit Zucker besetzte Stellen",
+        "S": "Zucker in der Lösung",
+        "v": "Tempo: gespaltener Zucker pro Sekunde",
+        "Km": "Michaelis-Konstante: der Zucker, bei dem das Tempo halb so gross ist wie das höchste",
+        "T": "Zeit einer Stelle je gespaltenem Stück, im Mittel",
+        "F": "Fruchtzucker in der Lösung",
+        "KF": "der Fruchtzucker, der K_m verdoppelt",
+        "dt": "Zeit bis zur nächsten Änderung irgendeiner Stelle",
+        "u": "Zufallszahl von 0 bis 1",
+        "R": "wie oft pro Sekunde irgendetwas geschieht, alle Stellen zusammen",
+        "t": "Zeit seit dem Anfang",
+        "S0": "Zucker am Anfang",
+        "P": "gespaltener Zucker",
+        "C": "höchstes Tempo, k_cat·E₀",
+        "Ks": "die Konstanten von Zucker, Fruchtzucker und Traubenzucker: 16.7, 58.8 und 91 mM"
+      }
+    },
+    "checks": {
+      "cases": {
+        "enzyme": {
+          "half": {
+            "title": "Halb so schnell bei 16.7 mM",
+            "setting": "16.7 mM Zucker, 12 Helfer, kein Fruchtzucker.",
+            "reads": "Wikipedia: Die Michaelis-Konstante ist die Konzentration, bei der das Tempo halb so gross ist wie das höchste. Johnson und Goody: Michaelis und Menten bestimmten sie für Haushaltzucker zu 16.7 mM.",
+            "why": "Prüft, ob ein Helfer der Seite dort genau die Hälfte der Zeit Zucker in den Händen hat. Bis auf Rundungsfehler exakt."
+          },
+          "rival": {
+            "title": "Mit Fruchtzucker noch ein Drittel",
+            "setting": "16.7 mM Zucker, 58.8 mM Fruchtzucker, 12 Helfer.",
+            "reads": "Johnson und Goody: v = C·S/(S + K_S(1 + F/K_F + G/K_G)), mit K_S = 16.7 mM und K_F = 58.8 mM. Wikipedia: Ein Konkurrent ändert nur K_m, das höchste Tempo bleibt.",
+            "why": "Prüft den Fruchtzucker im Weg: 16.7/(16.7 + 2·16.7) = 1/3, ohne ihn wäre es die Hälfte. Bis auf Rundungsfehler exakt."
+          },
+          "turned": {
+            "title": "5.175 Sekunden für ein Stück",
+            "setting": "4 mM Zucker, 12 Helfer, kein Fruchtzucker.",
+            "reads": "Johnson und Goody: Umgekehrt gelesen heisst das Gesetz 1/v = 1/(C·Φ) + k/(C·Φ·S). Für eine Stelle, die pro Sekunde ein Stück spaltet, sind das 1 + 16.7/4 Sekunden.",
+            "why": "Prüft die beiden Zeiten der Seite zusammen: eine Sekunde mit Zucker, 4.175 ohne. Bis auf Rundungsfehler exakt."
+          },
+          "counted": {
+            "title": "Im Bild gezählt: ein halbes Stück pro Sekunde",
+            "setting": "16.7 mM Zucker, 24 Helfer, kein Fruchtzucker; 2000 Sekunden lang gezählt.",
+            "reads": "Wikipedia: v = k_cat·e₀·a/(K_m + a); k_cat ist die höchste Zahl der Moleküle, die eine Enzymstelle pro Zeit umsetzt. Bei a = K_m und k_cat = 1 pro Sekunde ist das je Stelle ½ pro Sekunde.",
+            "why": "Prüft die gewürfelten Helfer gegen das Gesetz. Bei rund 24 000 Stücken streut die Zahl um höchstens etwa 0.65 %; erlaubt ist das Dreifache, 2 %."
+          },
+          "scarce": {
+            "title": "Das Gesetz gilt, wenn Enzym knapp ist",
+            "setting": "16.7 mM Zucker, 12 Helfer, kein Fruchtzucker; gerechnet mit einer Stelle auf tausend Stücke Zucker.",
+            "reads": "Wikipedia: Briggs und Haldane nahmen an, dass sich die Menge der besetzten Stellen nicht ändert, während man misst. Johnson und Goody: weil viel weniger Enzym da ist als Zucker, vom ersten Augenblick abgesehen.",
+            "why": "Prüft die Annahme: Ohne sie gerechnet sind höchstens 49.96 % der Stellen zugleich besetzt, nach dem Gesetz 50 %. Bis sich die Stellen gefüllt haben, sinkt der Zucker um knapp zwei Tausendstel; erlaubt sind drei.",
+            "step": "Keine Quelle gibt die Zahl. Aus dem Schema folgen dS/dt = −k₁·E·S + k₋₁·X und dX/dt = k₁·E·S − (k₋₁ + k_cat)·X mit E = E₀ − X. Diese beiden Gleichungen rechnet die Prüfung in kleinen Schritten (Runge-Kutta), bis X nicht mehr wächst."
+          },
+          "middle": {
+            "title": "1913 gemessen: 69 % nach 125 Minuten",
+            "setting": "83 mM Zucker, 12 Helfer, kein Fruchtzucker; verglichen mit der Lösung von 1913, die mit 83 mM anfing.",
+            "reads": "Tabelle von Michaelis und Menten bei Johnson und Goody: In der Lösung mit 83 mM waren nach 125 Minuten 69.0 % gespalten. Ihre Konstante ist im Mittel 0.0454 ± 0.0032 pro Minute.",
+            "why": "Prüft die Linien im Bild der fünf Lösungen an der mittleren Messung der mittleren Lösung: Gerechnet sind es 126.0 Minuten. Erlaubt ist, was ihre Konstante von Messung zu Messung streut, 7 %."
+          }
+        }
+      },
+      "symbols": {
+        "enzyme_v": "Anteil des höchsten Tempos",
+        "enzyme_S": "Zucker in der Lösung",
+        "enzyme_Km": "Michaelis-Konstante, 16.7 mM",
+        "enzyme_F": "Fruchtzucker in der Lösung",
+        "enzyme_KF": "Konstante des Fruchtzuckers, 58.8 mM",
+        "enzyme_T": "Zeit einer Stelle je gespaltenem Stück",
+        "enzyme_kcat": "Stücke, die eine besetzte Stelle pro Sekunde spaltet, im Bild 1",
+        "enzyme_n": "gezählte Stücke",
+        "enzyme_N": "Helfer",
+        "enzyme_t": "Zeit",
+        "enzyme_X": "mit Zucker besetzte Stellen",
+        "enzyme_E0": "alle Stellen, hier ein Tausendstel des Zuckers",
+        "enzyme_S0": "Zucker am Anfang",
+        "enzyme_P": "gespaltener Zucker",
+        "enzyme_KG": "Konstante des Traubenzuckers, 91 mM"
+      }
+    }
+  }
+}

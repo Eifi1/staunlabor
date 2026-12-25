@@ -1,0 +1,143 @@
+{
+  "experiments": {
+    "buffer": {
+      "at": {
+        "glasses": "Trois verres d’un litre chacun, tous à la température du corps. Le premier contient de l’eau pure. Dans les deux autres est dissous du bicarbonate, autant que dans le sang. Il capte l’acide, et du dioxyde de carbone se forme. Un tel mélange s’appelle un tampon.",
+        "drip": "Faites tomber le même acide dans les trois. L’eau est acide après une goutte. Le verre au couvercle résiste plus longtemps, celui aux poumons le plus longtemps : le dioxyde de carbone s’en échappe, comme à l’expiration.",
+        "model": "Le pH dit à quel point une chose est acide : plus il est bas, plus elle est acide. À la température du corps, l’eau est neutre à 6,81 ; en dessous, elle est acide. Le sang a normalement 7,35 à 7,45. Les verres sont calculés et ne contiennent que ce seul tampon ; le vrai sang en a d’autres."
+      },
+      "view_scene": "Trois verres, chacun sous un compte-gouttes : de l’eau, un tampon sous un couvercle et le même avec poumons, chacun de la couleur de son pH ; en dessous, le pH des trois selon les gouttes",
+      "view_trick": "La quantité d’acide qu’un litre absorbe par unité de pH, selon le pH : avec couvercle une bosse à 6,1, avec poumons une courbe montante",
+      "scene": {
+        "water": "Eau",
+        "lid": "avec couvercle",
+        "lungs": "avec poumons"
+      },
+      "chart": {
+        "neutral": "neutre",
+        "axis": "gouttes d’acide"
+      },
+      "trick": {
+        "axis_acid": "mmol d’acide par litre et unité de pH",
+        "blood": "sang",
+        "lid": "avec couvercle",
+        "lungs": "avec poumons",
+        "caption": "L’acide qu’un litre absorbe, calculé pour une unité entière de pH. Les points : le sang à pH 7,40, sans et avec poumons. En pointillé à 6,1 : là, le tampon sous couvercle est le plus fort."
+      },
+      "play": {
+        "title": "Goutte à goutte",
+        "hint": "Laissez couler l’acide, autant dans les trois verres. Changez ensuite la respiration et voyez quel verre réagit.",
+        "one": "+1 goutte",
+        "sprint": "Après le sprint",
+        "caption": "Chaque signe est une millimole dans un litre : blanc le bicarbonate, foncé le dioxyde de carbone, un plus l’acide libre. La couleur montre le pH : rouge acide, vert neutre, bleu au-dessus.",
+        "drops": "Gouttes d’acide",
+        "drops_hint": "Chaque goutte apporte 0,05 mmol d’acide au litre : 0,05 mL d’un acide à 1 mol/L.",
+        "breath": "Dioxyde de carbone dans le sang",
+        "breath_hint": "Sa pression, en millimètres de mercure. En respirant calmement, elle est d’environ 40. Une respiration rapide l’abaisse, le souffle retenu la fait monter. Le couvercle a été fermé à 40.",
+        "status": {
+          "start": "Pas encore d’acide. L’eau est neutre, pH {{water}} ; les deux tampons sont à {{lid}}.",
+          "breath": "Pas encore d’acide, et pourtant le verre aux poumons est à pH {{lungs}} au lieu de {{lid}} : la respiration seule fait cela.",
+          "neither": "Gouttes : {{n}}. L’eau est acide, pH {{water}}. Les tampons pas encore : {{lid}} avec couvercle, {{lungs}} avec poumons.",
+          "lid": "Gouttes : {{n}}. Sous le couvercle, c’est acide depuis la goutte {{lid_drop}}, pH {{lid}}. Avec poumons, le pH est encore à {{lungs}} ; ce serait acide à la goutte {{lungs_drop}}.",
+          "both": "Gouttes : {{n}}. Avec poumons aussi, c’est maintenant acide, depuis la goutte {{lungs_drop}} : pH {{lungs}}, avec couvercle {{lid}}.",
+          "spent": "Gouttes : {{n}}. Le bicarbonate est épuisé et les trois sont acides : eau {{water}}, avec couvercle {{lid}}, avec poumons {{lungs}}."
+        },
+        "acid_tile": "Acide dans chaque verre",
+        "bicarbonate_tile": "Bicarbonate restant, avec poumons",
+        "dioxide_tile": "Dioxyde de carbone sous le couvercle",
+        "hydrogen_tile": "Ions hydrogène, avec poumons",
+        "lid_tile": "Acide par unité de pH, avec couvercle",
+        "lungs_tile": "Acide par unité de pH, avec poumons"
+      },
+      "model": {
+        "intro": "L’acide libère des ions hydrogène, H⁺. Dans l’eau pure, ils restent libres, et quelques-uns suffisent à la rendre acide. Le bicarbonate, HCO₃⁻, les fixe : il se forme de l’eau et du dioxyde de carbone, CO₂. Le pH ne dépend alors que de la quantité de l’un et de l’autre.",
+        "ph": "Le pH suit le rapport entre le bicarbonate et le dioxyde de carbone dissous. Dix fois plus de bicarbonate l’élève de 1. La quantité de dioxyde de carbone dissous dépend de sa pression.",
+        "ph_numbers": "Le sang contient 24 mmol/L de bicarbonate. À 40 mmHg, 1,2 mmol/L de dioxyde de carbone est dissous. Le rapport est de 20 pour 1, le pH de 7,40.",
+        "lid": "Avec couvercle : chaque millimole d’acide enlève un bicarbonate en haut et ajoute un dioxyde de carbone en bas.",
+        "lid_numbers": "Après 100 gouttes, 5 mmol/L, il reste 19 mmol/L de bicarbonate et il y a déjà 6,2 mmol/L de dioxyde de carbone : pH 6,59. Le pH passe sous le point neutre à la goutte 59.",
+        "lungs": "Avec poumons : en haut, l’acide enlève autant. En bas, rien ne change, car le nouveau dioxyde de carbone est expiré.",
+        "lungs_numbers": "Après 200 gouttes, ce verre est encore à 7,17 ; il n’est neutre qu’à la goutte 357. Après 480, le bicarbonate est épuisé et le pH s’effondre. La respiration seule déplace aussi le pH : à 7,70 pour la moitié de la pression, à 7,10 pour le double.",
+        "capacity": "Le pouvoir tampon dit combien d’acide un litre absorbe, calculé pour une unité entière de pH. Avec couvercle, il est le plus grand là où h est égal à K, à pH 6,1. Avec poumons, seul compte le bicarbonate qui reste.",
+        "capacity_numbers": "À pH 7,40, c’est 2,6 mmol/L avec couvercle et 55 mmol/L avec poumons. En dessous de pH 6,65, le couvercle aurait l’avantage, car avec poumons il n’y reste que 4 des 24 mmol/L de bicarbonate.",
+        "sprint": "« Après le sprint » règle 273 gouttes et 31,4 mmHg. La pression est mesurée ; l’acide, 13,7 mmol/L, est choisi pour donner le pH mesuré de 7,14. Le même acide amène l’eau à 1,86 et le verre au couvercle à 5,94. À 40 mmHg, donc sans la respiration plus forte d’après, ce serait 7,04 avec poumons. Le lactate du sang est monté à 16,4 mmol/L au plus. Si tout cela était de l’acide, le modèle donnerait 7,01 : le corps supporte plus que ce verre.",
+        "proteins": "Car le vrai sang a d’autres tampons, surtout l’hémoglobine. Dans un échantillon de sang, ils font l’essentiel : le sang entier y absorbe 31 à 38 mmol/L par unité de pH. C’est la respiration qui rend le bicarbonate si fort. Les reins ajustent ensuite, en quelques heures à quelques jours."
+      },
+      "computed": {
+        "system": "Ici, on ne calcule pas par pas de temps. À chaque nombre de gouttes correspond, pour chaque verre, une équation pour h = [H⁺]. Elle vaut encore quand le bicarbonate est épuisé, là où les formules ci-dessus échouent.",
+        "charges": "Les charges s’équilibrent, toutes dans la même unité. À gauche, ce qui reste du sodium une fois l’acide retranché, et le H⁺ ; à droite, le bicarbonate et l’OH⁻ de l’eau. Avec couvercle (1), la somme du bicarbonate et du dioxyde de carbone ne change pas ; avec poumons (2), c’est le dioxyde de carbone.",
+        "solved": "Avec poumons, c’est une équation du second degré, comme dans l’eau, où le bicarbonate manque. Avec couvercle, la solution se trouve en coupant 56 fois en deux. Le produit ionique de l’eau à 37 °C, 10⁻¹³·⁶², est lue entre les valeurs du tableau pour 30 et 40 °C.",
+        "left_out": "On a laissé de côté les autres tampons du sang, les reins et le temps que prennent le mélange et la respiration. Face à l’acide, le corps respire plus fort de lui-même ; ici, c’est vous qui réglez la respiration. On néglige aussi l’eau qu’apportent les gouttes, 3 % après 600, et le carbonate, moins d’un centième du bicarbonate."
+      },
+      "sweet": {
+        "trick": "Quand une millimole d’acide arrive dans le litre, il reste 23 des 24 mmol de bicarbonate, presque autant. Mais sous le couvercle, le dioxyde de carbone passe de 1,2 à 2,2 mmol. Le pH suit le rapport des deux et tombe de 7,40 à 7,12. Les poumons expirent le nouveau dioxyde de carbone. Il reste à 1,2 mmol, et le pH ne tombe qu’à 7,38.",
+        "numbers": "Sous le couvercle, ce serait un tampon mal choisi : il est le plus fort à pH 6,1, et le sang en est à 1,3 unité. Avec les poumons, il absorbe 21 fois plus d’acide à pH 7,40.",
+        "body": "Après un sprint, le sang devient donc plus acide, mais pas acide. 13 hommes ont pédalé une minute à fond ; dix minutes plus tard, le pH était tombé en moyenne à 7,14. C’est nettement moins que d’habitude, mais encore au-dessus du neutre. Les poumons ont aidé : la pression du dioxyde de carbone était alors descendue à 31 mmHg."
+      },
+      "symbols": {
+        "pH": "mesure de l’acidité : plus il est bas, plus c’est acide",
+        "B": "bicarbonate ; indice 1 avec couvercle, 2 avec poumons",
+        "C": "dioxyde de carbone dissous",
+        "s": "quantité de dioxyde de carbone dissous par pression, 0,03",
+        "p": "pression du dioxyde de carbone que maintiennent les poumons",
+        "p0": "pression du dioxyde de carbone à la fermeture du couvercle, 40",
+        "c0": "bicarbonate au départ, 24",
+        "a": "acide ajouté",
+        "beta": "pouvoir tampon, acide par unité de pH ; 1 avec couvercle, 2 avec poumons",
+        "T": "bicarbonate et dioxyde de carbone ensemble, 25,2",
+        "K": "constante de dissociation du dioxyde de carbone dissous, 10⁻⁶·¹",
+        "h": "concentration des ions hydrogène",
+        "Kw": "produit ionique de l’eau à 37 °C"
+      }
+    },
+    "checks": {
+      "cases": {
+        "buffer": {
+          "blood": {
+            "title": "Sang au repos : pH 7,40",
+            "setting": "Pas d’acide, 40 mmHg de dioxyde de carbone.",
+            "reads": "Wikipédia : le pH est 6,1 plus le logarithme décimal du rapport entre bicarbonate et dioxyde de carbone, dont 0,03 mmol/L se dissout par mmHg. 24 pour 1,2, c’est 20 pour 1.",
+            "why": "Vérifie que le tampon est au pH du sang. La formule néglige les ions de l’eau, qui ne comptent qu’à la cinquième décimale."
+          },
+          "lid": {
+            "title": "100 gouttes sous le couvercle : pH 6,59",
+            "setting": "100 gouttes, 5 mmol/L d’acide ; le verre au couvercle.",
+            "reads": "Wikipédia donne la formule du pH, OpenStax la réaction : le bicarbonate capte l’acide, et du dioxyde de carbone se forme.",
+            "why": "Vérifie le verre dont rien ne s’échappe.",
+            "step": "Chaque millimole d’acide change une millimole de bicarbonate en une de dioxyde de carbone. De 24 et 1,2, on passe à 19 et 6,2 mmol/L."
+          },
+          "lungs": {
+            "title": "200 gouttes avec poumons : pH 7,17",
+            "setting": "200 gouttes, 10 mmol/L d’acide, 40 mmHg ; le verre aux poumons.",
+            "reads": "Wikipédia donne la formule du pH. OpenStax : en expirant, les poumons règlent la quantité de dioxyde de carbone dans le sang.",
+            "why": "Vérifie le verre dont le dioxyde de carbone s’échappe. Deux fois plus d’acide que dans le cas précédent, et le pH reste plus haut.",
+            "step": "Le bicarbonate baisse de 24 à 14 mmol/L. Le dioxyde de carbone reste à 1,2, car sa pression est maintenue."
+          },
+          "capacity_lid": {
+            "title": "Pouvoir tampon avec couvercle : 2,6 mmol/L",
+            "setting": "Pas d’acide ; le verre au couvercle à pH 7,40.",
+            "reads": "Wikipédia, d’après Van Slyke : 2,303 fois la quantité de tampon fois K·h/(K + h)². Pour un rapport de 20 pour 1, la fraction vaut 20/21². Bellelli donne 2,5 pour le bicarbonate d’un échantillon de sang.",
+            "why": "Vérifie combien le tampon est faible sans poumons. La page compte aussi les ions de l’eau, environ un millième."
+          },
+          "capacity_lungs": {
+            "title": "Pouvoir tampon avec poumons : 55 mmol/L",
+            "setting": "Pas d’acide, 40 mmHg ; le verre aux poumons.",
+            "reads": "Wikipédia : le pouvoir tampon est l’acide par variation de pH. OpenStax : l’expiration règle le dioxyde de carbone.",
+            "why": "Vérifie le facteur 21 qu’apportent les poumons.",
+            "step": "Si le dioxyde de carbone ne change pas, pH = constante + log₁₀(c₀ − a). Dérivé par rapport à a puis inversé, cela donne ln 10 · (c₀ − a), au départ 2,303 · 24."
+          },
+          "sprint": {
+            "title": "Après un vrai sprint : 74 nmol/L",
+            "setting": "328 gouttes, 16,4 mmol/L d’acide, 31,4 mmHg ; le verre aux poumons.",
+            "reads": "Chez 13 hommes, dix minutes après un sprint d’une minute, Merrells et d’autres ont mesuré en moyenne pH 7,14, 74 nmol/L d’ions hydrogène et 31,4 mmHg, et au plus 16,4 mmol/L de lactate.",
+            "why": "Compare le modèle au corps. Si l’on prend tout le lactate pour de l’acide, la page calcule 98 au lieu de 74 nmol/L d’ions hydrogène, un tiers de trop : l’hémoglobine lui manque, et tout l’acide n’est pas forcément dans le sang. Les ions mesurés varient d’environ un sixième."
+          }
+        }
+      },
+      "symbols": {
+        "buffer_pH": "mesure de l’acidité",
+        "buffer_beta": "pouvoir tampon, acide par litre et unité de pH",
+        "buffer_H": "concentration des ions hydrogène"
+      }
+    }
+  }
+}

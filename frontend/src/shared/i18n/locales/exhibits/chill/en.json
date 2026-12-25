@@ -1,0 +1,189 @@
+{
+  "experiments": {
+    "chill": {
+      "at": {
+        "report": "A weather report in winter: −5 °C, a wind of 30 km/h, feels like −13 °C. Every weather app shows that number once it is cold and windy – and in the wind the cold does bite the face harder than in still air.",
+        "question": "What does the number mean? Does the wind make it colder? Hang a thermometer beside the face in the same wind: what does it show?"
+      },
+      "play": {
+        "title": "The face in the wind",
+        "hint": "Set the air's temperature and the wind. The arrows show how much heat the skin gives off, the face's colour how warm the skin is.",
+        "air": "Air temperature",
+        "air_hint": "As the weather station measures it, in the shade. The formula holds up to 10 °C.",
+        "wind": "Wind",
+        "wind_hint": "At 10 m, as the weather station measures it; the ticks under the track are the Beaufort forces. The formula holds from 4.8 km/h.",
+        "face_view": "A face in profile in the wind at {{air}} °C and {{wind}} km/h; the skin is {{skin}} °C warm and loses {{loss}} W per square metre. Beside it hangs a thermometer in the same wind.",
+        "path_view": "The heat's way: from 38 °C inside through the tissue to the skin at {{skin}} °C and across the layer of air to the air at {{air}} °C; dashed, the same skin walking through still air at {{felt}} °C.",
+        "air_at": "Air {{air}} °C",
+        "wind_at": "Wind {{wind}} km/h · force {{force}}",
+        "skin_at": "Skin {{skin}} °C",
+        "still_at": "still air {{felt}} °C",
+        "tissue": "Tissue",
+        "air_layer": "Layer of air",
+        "caption_face": "The air flows round the head; the lines behind it pass at its sides. The arrows are as long as the skin's heat loss in the model.",
+        "caption_path": "Inside 38 °C; the tissue holds the heat back, the air in front of the skin carries it off. In the wind (solid) the warm layer of air is thin; dashed, the same skin walking through still air that takes as much heat: this model's felt temperature.",
+        "status": "At {{air}} °C and {{wind}} km/h ({{force}}) the face loses as much heat as walking through still air at {{felt}} °C.",
+        "risk": {
+          "none": "No risk of frostbite: the air is above 0 °C, and skin can only freeze below it.",
+          "low": "Low risk: a slight increase in discomfort.",
+          "moderate": "Moderate risk: out for long without protection, one risks hypothermia and frostbite.",
+          "high": "High risk:",
+          "very_high": "Very high risk:",
+          "severe": "Severe risk:",
+          "extreme": "Extreme risk:"
+        },
+        "freeze": "Exposed skin can freeze in {{low}} to {{high}} minutes.",
+        "freeze_under": "Exposed skin can freeze in less than {{high}} minutes.",
+        "gusts": "In sustained winds over 50 km/h it can happen faster.",
+        "thermometer": "The thermometer shows {{air}} °C, the air's temperature – in the wind as in still air. It has no warmth of its own for the wind to carry off; the wind only brings it to the air's temperature sooner."
+      },
+      "beaufort": {
+        "1": "light air",
+        "2": "light breeze",
+        "3": "gentle breeze",
+        "4": "moderate breeze",
+        "5": "fresh breeze",
+        "6": "strong breeze",
+        "7": "near gale",
+        "8": "gale",
+        "9": "strong gale",
+        "10": "storm"
+      },
+      "figures": {
+        "felt": "Felt temperature",
+        "force": "Beaufort force",
+        "skin": "Skin (model)",
+        "loss": "Heat loss (model)",
+        "thermometer": "Thermometer in the wind"
+      },
+      "chart": {
+        "title": "Felt temperature and wind",
+        "hint": "The felt temperature by the formula against the wind, for air from 10 to −50 °C. The red lines are where Environment Canada's bands begin: from there, exposed skin can freeze in so many minutes.",
+        "felt": "Felt temperature",
+        "wind": "Wind",
+        "air": "Air {{t}} °C",
+        "here": "Here ({{air}} °C)",
+        "zone": {
+          "high": "−28: 10–30 min",
+          "very_high": "−40: 5–10 min",
+          "severe": "−48: 2–5 min",
+          "extreme": "−55: < 2 min"
+        }
+      },
+      "model": {
+        "intro": "A thermometer in the wind shows, after a while, exactly the air's temperature. A face does not: it is warm inside and gives off heat all the time. In front of the skin lies a thin layer of warmed air; the wind carries it off, the skin cools, and the face loses more heat.",
+        "index": "The weather services of Canada, the United States and the United Kingdom have used this formula since November 2001, T in °C, V in km/h at 10 m. It holds at 10 °C and below and from 4.8 km/h. At −5 °C and 30 km/h it gives −13.0 °C, at −20 °C and 30 km/h −32.6 °C, reported as −33: the weather services round to whole degrees. At 30 km/h each degree of air is 1.30 felt degrees.",
+        "path": "Behind the formula is a model of a face (Bluestein and Osczevski): the windward side of a cylinder 18 cm across. Heat flows from inside, at 38 °C, through the tissue to the skin, and from there to the air by convection and radiation side by side. The tissue holds it back with R = 0.091 m²·K/W, the 95th percentile of a trial with twelve volunteers, fitting the less fit.",
+        "convection": "Two thirds of the weather station's wind blow past the face, and the walker's own 1.34 m/s into it. How much heat the air takes along, Churchill and Bernstein's correlation for a cylinder across the wind says, with the air at 0 °C (Pr = 0.711): walking alone h_c = 10.1 W/(m²·K), at 30 km/h 27.6.",
+        "radiation": "The skin (ε = 0.98) also radiates to surroundings as cold as the air, without sun: at −5 °C and 30 km/h h_r = 4.6 W/(m²·K).",
+        "felt": "The felt temperature T_f is the temperature of still air – the walking pace alone – in which the same skin loses as much heat. At −5 °C and 30 km/h the model's skin is 6.0 °C warm and loses 352 W per square metre; it would lose as much walking through still air at −18.7 °C. With no wind the model feels exactly the air's temperature.",
+        "differ": "So this model is 5.7 °C colder than the formula. Bluestein and Osczevski computed the convection at the cheek, 50° from the wind, where it is about the average over the front 160° of the cylinder. The correlation here averages over the whole cylinder and grows faster with the wind. That is why the shape agrees and the size does not: both get colder with the wind, steeply at first, then flatter; at 5 km/h the model lies 1.8 °C below the formula, at 30 km/h 5.7 °C."
+      },
+      "symbols": {
+        "t_wc": "felt temperature (wind chill index)",
+        "t": "air temperature",
+        "v": "wind speed at 10 m",
+        "q": "the skin's heat loss per area",
+        "t_i": "temperature inside, 38 °C",
+        "r": "the tissue's thermal resistance, 0.091 m²·K/W",
+        "h_c": "heat transfer coefficient by convection",
+        "h_r": "heat transfer coefficient by radiation",
+        "t_s": "skin temperature",
+        "nu": "Nusselt number: the heat transfer without units",
+        "re": "Reynolds number",
+        "pr": "the air's Prandtl number, 0.711",
+        "k": "the air's thermal conductivity",
+        "d": "the cylinder's diameter, 0.18 m",
+        "v_face": "the air past the face",
+        "nu_air": "the air's kinematic viscosity",
+        "epsilon": "the skin's emissivity, 0.98",
+        "sigma": "Stefan–Boltzmann constant",
+        "t_kelvin": "skin and air in kelvin",
+        "h_0": "heat transfer coefficients walking through still air",
+        "t_f": "the model's felt temperature"
+      },
+      "sweet": {
+        "thermometer": "The trick: the felt temperature is not the temperature of anything. It is a heat loss, told in degrees. A thermometer in the wind cools to the air's temperature, no further, only faster; a face is 38 °C inside, and its skin always stays warmer than the air. So skin can only freeze when the air itself is below 0 °C.",
+        "limit": "And more wind adds less and less cold: at −5 °C the step from 5 to 10 km/h makes 2.0 °C, the one from 30 to 60 km/h only 2.7 °C. The tissue under the skin is the brake: even in the strongest wind the face at −5 °C loses at most (38 − T)/R = 473 W per square metre.",
+        "chart_hint": "The felt temperature at {{air}} °C against the wind, by the formula and by the model of the face. With no wind the model feels the air; the formula starts at 4.8 km/h. Both fall steeply at first, then flatter, the model further. Dashed: the model's limit in an endless wind, {{limit}} °C."
+      },
+      "trick": {
+        "index": "The weather services' formula",
+        "model": "Model of the face",
+        "limit": "endless wind",
+        "here": "Here",
+        "felt": "Felt temperature",
+        "wind": "Wind"
+      },
+      "computed": {
+        "system": "Nothing here is stepped in time. The felt temperature is the weather services' formula, a closed form. The model of the face looks for two balances: the skin at which as much heat comes through the tissue as the air and the radiation carry off, and the still air in which the same skin loses as much. The page finds both as Bluestein and Osczevski did: it puts the last answer back in, 40 times, until nothing changes.",
+        "data": "The face's numbers are Bluestein and Osczevski's: 18 cm, 38 °C inside, 0.091 m²·K/W, 1.34 m/s and two thirds of the wind. The air has its values at 0 °C and 1 bar from Engineering ToolBox (ν = 13.49 mm²/s, k = 24.35 mW/(m·K), Pr = 0.711), the skin ε = 0.98 from Wikipedia's table (0.97 to 0.999). The bands of risk and the minutes to freezing are Environment Canada's, the forces those of the Beaufort scale.",
+        "check": "The tests compare the formula with the tables of Bluestein and Osczevski and of Environment Canada and with the US weather service's formula in °F and miles per hour; across the page's range the two are at most 0.11 °F apart. Environment Canada's table differs in one place: at −30 °C and 30 km/h it says −45, where the formula gives −45.6, rounded −46. The tests solve the face's balances a second time by halving and check that with no wind the model feels the air. The computing happens in your browser, with the same formulas as the site's engine.",
+        "left_out": "Left out: the sun – the formula assumes a clear night sky, and according to the US weather service bright sunshine can raise the felt temperature by 10 to 18 °F (5.6 to 10 K); how fast the skin cools on its way to the balance, which sets the minutes to freezing – here they come from Environment Canada's bands, not from a calculation, and according to Bluestein and Osczevski frostbite comes sooner in strong wind and moderate cold than in light wind and great cold with the same felt temperature; wet skin; that the air changes with its temperature; shelter from houses, trees, a hood or other people."
+      }
+    },
+    "checks": {
+      "cases": {
+        "chill": {
+          "chart": {
+            "title": "The chart at −5 °C and 30 km/h",
+            "setting": "Air at −5 °C, wind 30 km/h at 10 m.",
+            "reads": "Bluestein and Osczevski, Table 2: WCT = 13.12 + 0.6215T − 11.37V^0.16 + 0.3965TV^0.16; at 30 km/h and −5 °C, −13.0. Environment Canada's chart says −13.",
+            "why": "Checks the page's formula at its weather, as the table prints it: −12.997 °C against −13.0."
+          },
+          "edge": {
+            "title": "The warm, calm edge of the chart",
+            "setting": "Air at 10 °C, wind 10 km/h.",
+            "reads": "Bluestein and Osczevski's Table 2: at 10 km/h and 10 °C, 8.6. Wikipedia: the felt temperature is defined only at 10 °C and below and for winds above 4.8 km/h.",
+            "why": "Checks the formula at the warm edge of its range: 8.632 °C against 8.6, hardly colder than the air."
+          },
+          "canada": {
+            "title": "An example from Environment Canada",
+            "setting": "Air at −20 °C, wind 30 km/h.",
+            "reads": "Environment Canada: −20 °C and 30 km/h give −33; from −28 to −39 exposed skin can freeze in 10 to 30 minutes. Wikipedia gives the same example.",
+            "why": "Checks the felt temperature by which the page names the risk of frostbite: −32.57 °C, reported as −33, in the band “high risk”."
+          },
+          "nws": {
+            "title": "The same formula in Fahrenheit",
+            "setting": "0 °F (−17.8 °C) and 15 mph (24.1 km/h).",
+            "reads": "US weather service: Wind chill (°F) = 35.74 + 0.6215T − 35.75V^0.16 + 0.4275TV^0.16, T in °F, V in mph; 0 °F and 15 mph give −19 °F, and exposed skin can freeze in 30 minutes.",
+            "why": "Checks the metric formula against the American one, which follows the same model with rounded numbers of its own: −19.45 °F against −19.40 °F. Across the page's range the two are at most 0.11 °F apart."
+          },
+          "cylinder": {
+            "title": "The cylinder's correlation",
+            "setting": "Wind 30 km/h: 6.90 m/s at the face, Re = 92,010.",
+            "reads": "Churchill and Bernstein: Nu = 0.3 + 0.62·Re^(1/2)·Pr^(1/3)/[1 + (0.4/Pr)^(2/3)]^(1/4)·[1 + (Re/282,000)^(5/8)]^(4/5), for Re·Pr ≥ 0.2, accurate to about 20 %. Bluestein and Osczevski: a cylinder of 18 cm, a walking pace of 1.34 m/s, two thirds of the wind at 10 m at the face. The air at 0 °C: ν = 13.49 mm²/s, μ = 17.22 µPa·s, c_p = 1.006 kJ/(kg·K), k = 24.35 mW/(m·K).",
+            "why": "Checks the Nusselt number from which the page computes the convection: Nu = 203.9, h_c = 27.6 W/(m²·K)."
+          },
+          "face": {
+            "title": "The face at −5 °C and 30 km/h",
+            "setting": "Air at −5 °C, wind 30 km/h.",
+            "reads": "Bluestein and Osczevski: Q = (38 − T_a)·[0.091 + (h_c + h_r)⁻¹]⁻¹ and Q = (38 − T_s)/0.091 for the skin in the wind; then Q = (h_c + h_r)·(T_s − WCT) in still air, 1.34 m/s, the coefficients taken anew. Skin: ε = 0.97 to 0.999 (Wikipedia), here 0.98.",
+            "why": "Checks the model's felt temperature: −18.67 °C, 5.7 °C colder than the formula, because the correlation averages over the whole cylinder instead of computing at the cheek.",
+            "step": "The skin at which as much heat comes through the tissue as convection and radiation carry off is found by halving 60 times; then, the same way, the still air in which the same skin loses as much. The convection by Churchill and Bernstein, the radiation εσ(T_s⁴ − T⁴) divided by T_s − T."
+          }
+        }
+      },
+      "symbols": {
+        "chill_Twc": "felt temperature (wind chill index)",
+        "chill_T": "air temperature",
+        "chill_V": "wind at 10 m",
+        "chill_TwcF": "felt temperature in Fahrenheit",
+        "chill_TF": "air temperature in Fahrenheit",
+        "chill_Vm": "wind in miles per hour",
+        "chill_Nu": "Nusselt number, averaged over the cylinder",
+        "chill_Re": "the cylinder's Reynolds number",
+        "chill_Pr": "the air's Prandtl number",
+        "chill_vface": "the air past the face",
+        "chill_D": "the cylinder's diameter, 0.18 m",
+        "chill_nu": "the air's kinematic viscosity",
+        "chill_air": "the air's dynamic viscosity, heat capacity and thermal conductivity",
+        "chill_Q": "the skin's heat loss per area",
+        "chill_Ts": "skin temperature",
+        "chill_h": "heat transfer coefficients by convection and radiation in the wind",
+        "chill_h0": "the same walking through still air",
+        "chill_Tf": "the model's felt temperature"
+      }
+    }
+  }
+}

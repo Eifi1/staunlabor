@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "vessels": {
+      "at": {
+        "fork": "Un vaso sanguigno arriva da sinistra e si divide in due rami. Lei decide quanto è largo ciascuno dei tre.",
+        "costs": "In un vaso stretto il cuore deve spingere il sangue con molta pressione. Un vaso largo contiene molto sangue, e mantenerlo costa energia al corpo. Da qualche parte in mezzo il vaso costa meno di tutto. Trova il punto?",
+        "model": "Cecil D. Murray descrisse l'idea nel 1926. La pagina mostra un modello per vasi larghi circa 1 mm. Non dice nulla su un vaso preciso di una persona."
+      },
+      "view_fork": "Un vaso sanguigno che si divide in due rami, con il sangue che vi scorre",
+      "view_cost": "Quanto costa il vaso scelto, secondo la sua larghezza",
+      "view_drag": "Quanto il sangue sfrega sulla parete, secondo la larghezza, per due vasi",
+      "scene": {
+        "label": "{{width}} mm, attrito {{drag}} Pa"
+      },
+      "chart": {
+        "up": "Costo in µW per 1 cm",
+        "along": "Larghezza del vaso in mm",
+        "push": "Pompaggio",
+        "keep": "Mantenimento",
+        "sum": "Insieme",
+        "caption": "Quanto costa 1 cm del vaso scelto, per il sangue che porta. Il punto è la Sua larghezza. Se costa più di quanto l'immagine mostra, sta sul bordo superiore."
+      },
+      "drag": {
+        "up": "Attrito sulla parete in Pa",
+        "along": "Larghezza del vaso in mm",
+        "narrow": "stretto: allargare",
+        "wide": "largo: restringere",
+        "caption": "Linea intensa: un vaso con 2,5 mL al minuto. Linea pallida: un ramo con la metà. Ciascuno costa meno dove incrocia la linea tratteggiata."
+      },
+      "play": {
+        "title": "Cercare la larghezza più economica",
+        "hint": "Scelga un vaso e ne cambi la larghezza finché la parete diventa verde. Poi il prossimo. I pulsanti sotto impostano tutti e tre insieme.",
+        "vessel": "Quale vaso?",
+        "parts": {
+          "trunk": "Tronco",
+          "upper": "Ramo superiore",
+          "lower": "Ramo inferiore"
+        },
+        "rules_label": "Impostare le tre larghezze secondo una regola",
+        "rules": {
+          "cubes": "Più economica (3)",
+          "coronary": "Come al cuore (2,39)",
+          "squares": "Stessa sezione (2)"
+        },
+        "half": "Dimezzare",
+        "width": "Larghezza",
+        "width_hint": "Il diametro interno del vaso scelto.",
+        "flow": "Sangue nel tronco",
+        "flow_hint": "Tanto ne scorre, per quanto larghi siano i vasi. Il modello tiene fisso il flusso.",
+        "share": "Di cui nel ramo superiore",
+        "share_hint": "Il resto scorre nel ramo inferiore.",
+        "caption": "Parete ocra: troppo stretto. Parete blu: troppo largo. Parete verde: la larghezza più economica. I punti vanno 40 volte più lenti del sangue, quelli molto veloci ancora più lenti.",
+        "fork_title": "La biforcazione",
+        "push_tile": "Pompaggio",
+        "keep_tile": "Mantenimento del sangue",
+        "drag_tile": "Attrito sulla parete",
+        "speed_tile": "Velocità del sangue",
+        "drop_tile": "Perdita di pressione",
+        "drop_note": "{{times}} volte quella alla larghezza più economica",
+        "trunk_cube_tile": "Larghezza del tronco al cubo",
+        "branch_cubes_tile": "Larghezze dei rami al cubo, sommate",
+        "exponent_tile": "Esponente della biforcazione",
+        "no_exponent": "nessuno: un ramo è largo quanto il tronco o di più",
+        "status": {
+          "narrow": "{{name}}: troppo stretto. Il pompaggio è troppo caro, il centimetro costa il {{more}} % più del necessario. Il sangue sfrega sulla parete con {{drag}} Pa.",
+          "wide": "{{name}}: troppo largo. Il mantenimento è troppo caro, il centimetro costa il {{more}} % più del necessario. Il sangue sfrega sulla parete con {{drag}} Pa.",
+          "best": "{{name}}: la larghezza più economica. Il sangue sfrega sulla parete con {{drag}} Pa.",
+          "fork": "L'intera biforcazione costa il {{more}} % più del necessario.",
+          "fork_best": "Tutte e tre sono giuste: i cubi delle larghezze dei rami danno all'incirca il cubo di quella del tronco."
+        }
+      },
+      "sweet": {
+        "feel": "Nessun vaso conosce il piano di tutta la rete. Nel modello non ne ha nemmeno bisogno. Alla larghezza più economica il sangue sfrega su ogni parete con la stessa forza, qui 1,5 Pa, che ne scorra molto o poco. Basta quindi una regola: se sfrega di più, allargati. Se sfrega di meno, restringiti.",
+        "answer": "Anche nelle arterie vere l'attrito conta molto per la loro larghezza, sul momento e a lungo andare. Gli esperimenti lo hanno ben stabilito. Ma lì non è uguale dappertutto. Nelle persone si sono misurati in media da 1,1 a 1,3 Pa nella carotide, da 0,3 a 0,5 Pa nelle arterie del braccio e della coscia; negli animali, circa da 1 a 5 Pa nelle arterie più piccole.",
+        "nearly": "Un vaso non deve centrare la larghezza esatta, perché attorno al punto più economico la curva è piatta. Un'analisi di 18 studi ha trovato per le arterie del cuore l'esponente 2,39 invece di 3. Se il sangue si divide in due metà, un ramo è allora largo 0,75 volte il tronco invece di 0,79 volte. In questo modello una biforcazione così costa solo lo 0,8 % più della più economica."
+      },
+      "model": {
+        "intro": "Ogni tratto di vaso costa due volte: il sangue deve passarvi, e il sangue che contiene va mantenuto. L'una cosa parla per vasi larghi, l'altra per vasi stretti.",
+        "cost": "A sinistra la potenza per pompare, secondo la legge di Hagen e Poiseuille, a destra quella per mantenere il sangue. Il pompaggio costa meno con la quarta potenza della larghezza, il mantenimento di più con la seconda.",
+        "prices": "Il sangue è preso con 3,5 mPa·s. Quanto costi mantenerlo è qui un'ipotesi: λ è scelto in modo che l'attrito più economico sia di 1,5 Pa, il valore che Reneman e Hoeks indicano come quello della teoria. Ne risultano 643 W/m³. I rapporti tra le larghezze non ne dipendono.",
+        "best": "Il vaso costa meno di tutto dove il mantenimento costa esattamente il doppio del pompaggio. Allora il flusso cresce con il cubo della larghezza: otto volte più sangue vuole un vaso largo solo il doppio.",
+        "flat": "Per 2,5 mL al minuto è 1,00 mm, per la metà 0,79 mm. Un quinto troppo stretto costa il 24 % in più, un quinto troppo largo il 12 % in più.",
+        "cubes": "Quello che arriva dal tronco prosegue nei rami. Se tutti e tre hanno la larghezza più economica, i cubi delle larghezze dei rami danno insieme il cubo di quella del tronco. È la legge di Murray.",
+        "drag": "Così forte il sangue sfrega su ogni metro quadrato di parete. Alla larghezza più economica il flusso sparisce dalla formula: l'attrito è uguale in ogni vaso.",
+        "measured": "La legge non vale per tutto il corpo. Reneman e Hoeks concludono dalle misure che l'esponente cambia, forse da 2 nelle arterie grandi a circa 3 nelle più piccole. Con l'esponente 2 la sezione resta uguale, e con essa la velocità.",
+        "plants": "Anche le piante conducono acqua in tubi. Katherine McCulloh e i suoi coautori hanno trovato in foglie composte e in piante rampicanti un accordo generale con la legge. Nel legno delle conifere non l'hanno trovato: lì i tubi sostengono anche l'albero.",
+        "half": "Largo la metà con lo stesso flusso vuol dire perdere 16 volte più pressione a ogni centimetro. Quel vaso costa allora 5,5 volte il più economico. In un corpo il flusso non deve per forza restare uguale.",
+        "heart": "Perché il sangue scorre anche tra due battiti:",
+        "lung": "Tubi che si biforcano ancora e ancora, con aria invece di sangue:",
+        "tree": "Come l'acqua sale nei tubi del legno:"
+      },
+      "computed": {
+        "closed": "Per ogni vaso bastano formule chiuse, senza passi di tempo. Si calcola 1 cm del tronco e di ciascun ramo.",
+        "exponent": "Per tre larghezze la pagina cerca, dimezzando di continuo l'intervallo, l'esponente x con cui il conto torna. Viceversa, un esponente fissa quanto è largo un ramo per la sua parte di sangue. Così i tre pulsanti impostano i rami.",
+        "assumed": "Con tutti e tre i pulsanti il tronco riceve la sua larghezza più economica. Qui conta come tale quella che se ne scosta al massimo dell'1,5 %; costa meno dello 0,1 % in più.",
+        "left_out": "Sono lasciati fuori il polso, le pareti elastiche, il sangue che diventa più fluido nei vasi stretti e quando scorre veloce, le perdite nella biforcazione stessa, i vortici e l'angolo dei rami."
+      },
+      "symbols": {
+        "P": "Potenza che costa un tratto di vaso",
+        "Q": "Flusso, il sangue al secondo",
+        "r": "Raggio del vaso, metà della larghezza",
+        "r_best": "Raggio più economico del vaso",
+        "l": "Lunghezza del tratto",
+        "mu": "Viscosità del sangue",
+        "lambda": "Potenza per mantenere un metro cubo di sangue",
+        "Q0": "Flusso nel tronco",
+        "Q12": "Flussi nei rami",
+        "d0": "Larghezza del tronco",
+        "d12": "Larghezze dei rami",
+        "tau": "Attrito sulla parete (sforzo di taglio)",
+        "x": "Esponente della biforcazione"
+      }
+    },
+    "checks": {
+      "cases": {
+        "vessels": {
+          "cost": {
+            "title": "Quanto costa un tronco di 1,4 mm",
+            "setting": "2,5 mL al minuto, il tronco largo 1,4 mm.",
+            "reads": "La somma come la scrive Wikipedia secondo Murray: 0,64 µW per pompare e 9,90 µW per mantenere, insieme 10,54 µW al centimetro.",
+            "why": "Verifica i due costi di un vaso."
+          },
+          "drag": {
+            "title": "Dappertutto lo stesso attrito",
+            "setting": "2,5 mL al minuto, tutti e tre i vasi alla larghezza più economica.",
+            "reads": "Alarcón, Byrne e Maini: l'attrito è la radice di mantenimento per viscosità. Con 643 W/m³ e 3,5 mPa·s sono 1,5 Pa.",
+            "why": "Verifica l'attrito nel ramo superiore, che porta solo metà del sangue."
+          },
+          "young": {
+            "title": "Due rami uguali: 1,26",
+            "setting": "2,5 mL al minuto, metà in ciascun ramo.",
+            "reads": "La regola di Thomas Young, dell'inizio del XIX secolo: a due rami uguali corrisponde un tronco più largo della radice cubica di 2, cioè 1,26 volte.",
+            "why": "Verifica il rapporto tra le larghezze più economiche."
+          },
+          "half": {
+            "title": "Largo la metà: 16 volte la pressione",
+            "setting": "2,5 mL al minuto, il tronco con 0,498 mm, metà della larghezza più economica.",
+            "reads": "La resistenza cala con la quarta potenza del raggio. A metà larghezza è 16 volte più grande.",
+            "why": "Verifica la perdita di pressione.",
+            "step": "Con lo stesso flusso la perdita di pressione cresce tante volte quanto la resistenza. 1 diviso ½ alla quarta fa 16."
+          },
+          "least": {
+            "title": "Il punto più basso, trovato provando",
+            "setting": "2,5 mL al minuto, il tronco alla larghezza più economica di 0,997 mm.",
+            "reads": "A mano si provano larghezze e si restringe l'intervallo ancora e ancora. Sotto 7,52 µW al centimetro non c'è nulla.",
+            "why": "Verifica che la larghezza più economica lo sia davvero e che lì il pompaggio costi un terzo.",
+            "step": "La pagina prende tre volte il costo del pompaggio alla sua larghezza più economica. Può essere il punto più basso solo se lì il mantenimento costa esattamente il doppio."
+          },
+          "coronary": {
+            "title": "Una biforcazione come al cuore",
+            "setting": "2,5 mL al minuto, metà e metà, il tronco largo 0,997 mm e i rami 0,746 mm.",
+            "reads": "Un'analisi di 18 studi ha trovato l'esponente 2,39 per le arterie del cuore. In questo modello una biforcazione così costa lo 0,81 % più della più economica.",
+            "why": "Verifica il costo in più dell'intera biforcazione.",
+            "step": "I rami sono larghi 2 elevato a −1/2,39 volte il tronco, cioè 0,748 volte. La formula del costo dà una somma per loro e una per la biforcazione più economica; si confrontano le due."
+          }
+        }
+      },
+      "symbols": {
+        "vessels_P": "Potenza che costa un tratto di vaso",
+        "vessels_Pmin": "Potenza minima",
+        "vessels_l": "Lunghezza del tratto",
+        "vessels_Q": "Flusso, il sangue al secondo",
+        "vessels_r": "Raggio del vaso",
+        "vessels_mu": "Viscosità del sangue",
+        "vessels_lambda": "Potenza per mantenere un metro cubo di sangue",
+        "vessels_tau": "Attrito sulla parete (sforzo di taglio)",
+        "vessels_d0": "Larghezza del tronco",
+        "vessels_d1": "Larghezza di un ramo",
+        "vessels_p": "Perdita di pressione alla larghezza più economica",
+        "vessels_ph": "Perdita di pressione a metà larghezza",
+        "vessels_k": "Costo in più della biforcazione"
+      }
+    }
+  }
+}

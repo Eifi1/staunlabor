@@ -1,0 +1,187 @@
+{
+  "experiments": {
+    "conway": {
+      "at": {
+        "field": "Un campo di 112 × 56 cellule, ognuna viva o morta. A ogni passo ogni cellula conta le sue otto vicine: con due o tre vive continua a vivere, con meno o con più muore; una cellula morta con esattamente tre vicine vive nasce. Tutte le cellule cambiano insieme.",
+        "play": "Tocchi le cellule per farle vivere o cancellarle, scelga una figura o una zuppa a caso e lasci scorrere le generazioni: una alla volta, cento in un colpo o di continuo.",
+        "conway": "John Horton Conway ideò il gioco nel 1970; Martin Gardner lo presentò nell’ottobre di quell’anno nella sua rubrica su Scientific American."
+      },
+      "view_field": "Il campo di cellule",
+      "view_chart": "Cellule vive nel corso delle generazioni",
+      "view_trick": "Cellule vive dell’R-pentomino e del cannone di alianti su 1200 generazioni",
+      "view_glider": "L’aliante nelle generazioni da 0 a 4",
+      "patterns": {
+        "glider": "Aliante",
+        "pulsar": "Germe del pulsar",
+        "rpentomino": "R-pentomino",
+        "pi": "Eptomino pi",
+        "diehard": "Diehard",
+        "gun": "Cannone di alianti",
+        "soup": "Zuppa a caso",
+        "empty": "Campo vuoto",
+        "drawn": "Disegno proprio"
+      },
+      "worlds": {
+        "plane": "Piano aperto",
+        "torus": "Toro"
+      },
+      "play": {
+        "title": "Cellule, quattro regole, generazioni",
+        "hint": "Un tocco fa vivere una cellula o la cancella; con il mouse si può anche disegnare trascinando. Lasci scorrere, avanzi di una generazione o di cento in un colpo.",
+        "pattern": "Figura",
+        "world": "Bordi",
+        "speeds": {
+          "slow": "Lento",
+          "medium": "Medio",
+          "fast": "Veloce"
+        },
+        "density": "Densità della zuppa",
+        "density_hint": "La quota di cellule vive all’inizio. Cornu e Hilhorst trovarono la stessa densità finale dal 15 al 75 %.",
+        "step": "Una generazione avanti",
+        "hundred": "Cento generazioni avanti",
+        "new": "Nuova zuppa",
+        "again": "Dall’inizio",
+        "caption": "Il campo, 112 × 56 cellule: sul piano aperto una finestra su di esso, sul toro tutto intero, con i bordi uniti.",
+        "generation": "Generazione",
+        "cells": "Cellule vive",
+        "peak": "Massimo finora",
+        "peak_note": "alla generazione {{g}}",
+        "density_tile": "Densità",
+        "density_note": "Cornu e Hilhorst: {{rho}} %",
+        "status": {
+          "empty": "Il campo è vuoto: tocchi delle cellule o scelga una figura.",
+          "start": "Generazione 0: {{n}} cellule vive.",
+          "changing": "Generazione {{g}}: {{n}} cellule vive, ancora in mutamento.",
+          "dies": "Alla generazione {{at}} è morta l’ultima cellula.",
+          "still": "Dalla generazione {{at}} la figura è ferma: una natura morta di {{n}} cellule.",
+          "oscillates": "Dalla generazione {{at}} la figura torna ogni {{p}} generazioni: un oscillatore di {{n}} cellule.",
+          "moves": "La figura si ricostruisce spostata ogni {{p}} generazioni e così viaggia a {{v}}: un’astronave.",
+          "settles_one": "Dalla generazione {{at}} il numero di cellule resta a {{n}}: restano nature morte, lampeggiatori e alianti che volano via. Un aliante ancora diretto verso il resto potrebbe cambiarlo.",
+          "settles": "Dalla generazione {{at}} il numero di cellule torna ogni {{p}} generazioni: restano nature morte, oscillatori e alianti che volano via. Un aliante ancora diretto verso il resto potrebbe cambiarlo.",
+          "grows": "Cresce: ogni {{p}} generazioni {{k}} cellule in più, senza fine.",
+          "capped_generations": "La pagina calcola al massimo {{max}} generazioni.",
+          "capped_cells": "Oltre {{max}} cellule vive: qui la pagina si ferma."
+        }
+      },
+      "chart": {
+        "caption": "Cellule vive nel corso delle generazioni; tratteggiato, da quando si ripete la figura o il suo numero.",
+        "axis_generation": "generazione",
+        "axis_cells": "cellule vive"
+      },
+      "trick": {
+        "caption": "Cellule vive sul piano aperto: l’R-pentomino, calmo a 116 dalla generazione 1103 (tratteggiato), e il cannone di alianti, cinque cellule in più ogni 30 generazioni.",
+        "axis_generation": "generazione",
+        "axis_cells": "cellule vive",
+        "pentomino": "R-pentomino",
+        "gun": "Cannone di alianti",
+        "glider": "L’aliante, generazioni da 0 a 4: dopo due specchiato, dopo quattro di nuovo sé stesso, una cellula più in basso a destra (in grigio l’angolo da cui è partito)."
+      },
+      "sweet": {
+        "trick": "Ogni cellula vede solo le sue otto vicine, eppure una forma può ricostruirsi da sola una cellula più in là: quattro generazioni dopo la partenza l’aliante è di nuovo le stesse cinque cellule, spostato di una cellula in diagonale. È movimento fatto di nient’altro che contare, un quarto di ciò che può andare più veloce.",
+        "numbers": "Da pezzi così segue il resto. Le cinque cellule dell’R-pentomino crescono fino a 319 alla generazione 821 e si calmano dopo 1103 generazioni a 116, mentre sei alianti volano via. Il cannone di alianti ne lascia andare uno ogni 30 generazioni, cinque cellule in più ogni volta, e cresce senza fine. Gli alianti possono portare segnali, cannoni e blocchi fare da interruttori e da memoria: così il gioco può calcolare tutto ciò che calcola un computer, e se una figura si calmerà mai non si può prevedere in generale."
+      },
+      "model": {
+        "intro": "Ogni cellula è viva (1) o morta (0), e ogni generazione segue dalla precedente secondo un’unica regola, applicata a tutte le cellule insieme.",
+        "rule": "Una cellula vive nella generazione successiva se ora vivono esattamente tre delle sue otto vicine, oppure se vive lei stessa e ne vivono due: la regola B3/S23, nascere con tre, sopravvivere con due o tre.",
+        "rule_numbers": "Gardner: tutte le nascite e le morti avvengono insieme, e ogni cellula conta le vicine come erano prima del passo. Una cellula sola e ogni coppia muoiono subito; tre in fila ruotano attorno a quella di mezzo, il lampeggiatore.",
+        "light": "Una cellula vede solo le sue vicine, perciò tutto si propaga al massimo di una cellula per generazione, in ogni direzione: Conway la chiamò la velocità della luce, c. Una figura che si ricostruisce d cellule più in là ogni p generazioni viaggia a v = d/p · c.",
+        "light_numbers": "L’aliante: d = 1 cellula in diagonale, p = 4, dunque c/4, «un quarto della velocità della luce» di Gardner; va verso il basso a destra.",
+        "gun": "Il cannone stesso torna ogni 30 generazioni, e ogni volta c’è in viaggio un aliante in più, cinque cellule: il suo numero cresce di cinque ogni 30 generazioni, un sesto di cellula per generazione.",
+        "gun_numbers": "Il suo primo aliante si stacca alla generazione 15 (Wikipedia); dopo 1200 generazioni le cellule vive sono 236. Il premio che Conway aveva promesso per una figura che cresce senza fine lo vinse nel novembre 1970 un gruppo guidato da Bill Gosper al MIT, con questo cannone.",
+        "torus": "Sul toro il campo ha un numero finito di stati, 2 elevato al numero delle sue cellule. Prima o poi uno deve ripresentarsi, e da lì tutto gira in tondo: sul toro ogni figura finisce in un ciclo. Non sul piano aperto, dove il cannone cresce senza fine.",
+        "torus_numbers": "112 × 56 cellule: 2⁶²⁷², un numero di 1889 cifre. Sul toro gli alianti del cannone tornano dall’altro lato e lo distruggono: dalla generazione 605 restano 62 cellule. Anche gli alianti dell’R-pentomino ricadono nei suoi resti, che si calmano solo dopo 1710 generazioni.",
+        "density": "Anche una zuppa a caso sul toro si calma, e resta una quota fissa di cellule vive: Cornu e Hilhorst trovarono ρ* = 0,02872 su tori grandi, la stessa per densità iniziali da circa 0,15 a 0,75.",
+        "density_numbers": "La zuppa della pagina (seme 1970, 30 %): 1928 cellule, 2133 dopo una generazione, dalla generazione 4253 un ciclo di periodo 2 con 180 cellule, 2,87 %. Venti zuppe (semi da 0 a 19) finiscono tra l’1,82 e il 3,79 %, in media al 2,96 %, un po’ sopra il valore di Cornu e Hilhorst su tori molto più grandi. Con il 5 % all’inizio resta lo 0,29 %; con il 90 % muore tutto alla generazione 2.",
+        "universal": "Due alianti sparati su un blocco nel punto giusto lo avvicinano, tre lo allontanano: un contatore. Con gli alianti si possono costruire le porte logiche AND, OR e NOT. Con esse il gioco può calcolare tutto ciò che calcola un computer (Wikipedia, secondo Berlekamp, Conway e Guy). Il rovescio: se una figura si calmerà mai non è decidibile in generale."
+      },
+      "computed": {
+        "system": "Il sistema è l’insieme delle cellule vive. Una generazione: ogni cellula viva aggiunge uno al contatore di ciascuna delle sue otto vicine, poi la regola si legge sui contatori; il lavoro cresce con le cellule vive, non con il campo. Sul toro il calcolo tiene il campo come un unico lungo numero binario, un bit per cellula, e una generazione sono una sessantina di operazioni su di esso: il campo spostato in otto modi e sommato bit per bit.",
+        "sum": "Il numero di vicine come somma del campo spostato di una cellula in ciascuna delle otto direzioni.",
+        "verdict": "Che cosa diventa una figura la pagina lo legge nella sua storia: se una generazione è uguale a una delle 30 precedenti (sul piano, anche spostata), si ripete con certezza: una natura morta, un oscillatore o un’astronave. Altrimenti conta come calma quando il suo numero di cellule vive torna con un periodo di al massimo 30 da 120 generazioni, e come in crescita quando cresce in modo regolare per altrettanto. È un giudizio: un aliante diretto verso il resto potrebbe ribaltarlo.",
+        "settled": "Calma: il numero si ripete con periodo p dalla generazione t₀ fino alla generazione g raggiunta, per almeno 120 generazioni.",
+        "verdict_numbers": "La regola coincide esattamente con le fonti: l’R-pentomino calmo da 1103 a 116 cellule (giudicato alla generazione 1223), pi da 173, il pulsar da 32, il cannone cinque cellule ogni 30.",
+        "soup": "La zuppa: ogni cellula del campo vive se il suo numero casuale è sotto la densità; i numeri vengono da Mulberry32 e da un seme, riga per riga. La prima zuppa viene dal 1970, l’anno della rubrica di Gardner; «Nuova zuppa» prende il seme successivo.",
+        "left_out": "Lasciati fuori: altre regole (HighLife, Seeds) e altre griglie; Hashlife per figure enormi; un campo più grande; i computer costruiti nel gioco, che la pagina descrive ma non fa girare."
+      },
+      "symbols": {
+        "s": "stato della cellula, 1 viva, 0 morta",
+        "iverson": "1 dove l’enunciato vale, altrimenti 0",
+        "N": "vicine vive della cellula x",
+        "U": "le otto cellule accanto a x, dritte e in diagonale",
+        "t": "la generazione",
+        "v": "velocità di un’astronave",
+        "d": "di quanto si è spostata quando torna sé stessa",
+        "p": "il suo periodo",
+        "c": "la velocità della luce, una cellula per generazione",
+        "vG": "velocità dell’aliante",
+        "Nt": "le cellule vive",
+        "Z": "gli stati del campo sul toro",
+        "WH": "larghezza e altezza del campo",
+        "rho": "quota viva del campo",
+        "rhostar": "la quota a cui si calma una zuppa su un toro grande",
+        "sigma": "il campo spostato di i cellule a destra e di j in basso",
+        "ij": "lo spostamento a destra e in basso",
+        "t0": "la generazione da cui il numero si ripete",
+        "g": "la generazione raggiunta",
+        "unit_speed": "cellule/generazione",
+        "unit_cells": "cellule",
+        "unit_generations": "generazioni"
+      }
+    },
+    "checks": {
+      "cases": {
+        "conway": {
+          "glider": {
+            "title": "L’aliante: c/4",
+            "setting": "L’aliante sul piano aperto.",
+            "reads": "Gardner: dopo due mosse l’aliante è specchiato, dopo altre due si è raddrizzato ed è avanzato di una cellula in diagonale verso il basso a destra; riproducendosi in quattro mosse una cellula più in là, scivola a un quarto della velocità della luce, quella di un re negli scacchi.",
+            "why": "Verifica la regola della pagina e la sua ricerca di ripetizioni: l’aliante uguale a sé stesso quattro generazioni dopo, una cellula più in là, 1/4 = 0,25 cellule per generazione."
+          },
+          "rpentomino": {
+            "title": "R-pentomino: calmo dopo 1103",
+            "setting": "L’R-pentomino sul piano aperto, l’inizio della pagina.",
+            "reads": "Wikipedia inglese: l’R-pentomino impiega 1103 generazioni a stabilizzarsi; a quel punto ha 116 cellule e ha lanciato sei alianti, le prime astronavi mai scoperte. Gardner nel 1970: la sua sorte è ancora ignota dopo 460 mosse.",
+            "why": "Verifica tutto il calcolo della pagina su 1103 generazioni e la sua regola di calma contro il numero della fonte: da 1103 il numero resta a 116."
+          },
+          "pi": {
+            "title": "Pi: calmo dopo 173",
+            "setting": "L’eptomino pi sul piano aperto.",
+            "reads": "Gardner: se si sposta in su di una cellula la pedina centrale dell’H, formando un arco, pi, il cambiamento è drastico; solo dopo 173 mosse si è calmato in cinque lampeggiatori, sei blocchi e due stagni.",
+            "why": "Verifica la ricerca di ripetizioni su una storia lunga: dalla generazione 173 un ciclo di periodo 2, 5·3 + 6·4 + 2·8 = 55 cellule."
+          },
+          "pulsar": {
+            "title": "Il pulsar: dopo 32",
+            "setting": "Il germe del pulsar sul piano aperto: una fila di cinque con una cellula sotto ogni estremità.",
+            "reads": "Gardner: il pulsar CP 48-56-72 è un oscillatore di periodo 3 con 48, 56 e 72 pedine; nasce in 32 mosse da un eptomino, una fila di cinque pedine con una sotto ogni estremità.",
+            "why": "Verifica il calcolo della pagina e la sua ricerca di ripetizioni: dalla generazione 32 la figura si ripete ogni 3, con 48, 56 e 72 cellule."
+          },
+          "gun": {
+            "title": "Il cannone di alianti: uno ogni 30",
+            "setting": "Il cannone di alianti di Gosper sul piano aperto.",
+            "reads": "Wikipedia inglese: il cannone di alianti di Gosper produce il suo primo aliante alla 15ª generazione e da lì un altro ogni 30 generazioni; Gardner: l’aliante ha cinque pedine.",
+            "why": "Verifica come la pagina riconosce la crescita: il suo numero cresce di cinque, un aliante, ogni 30 generazioni."
+          },
+          "soup": {
+            "title": "Una zuppa sul toro: 0,02872",
+            "setting": "La zuppa della pagina sul toro: 30 % vive, seme 1970.",
+            "reads": "Cornu e Hilhorst, zuppe di densità 0,3 su tori L×L con i bordi uniti: la densità a riposo, estrapolata a un toro infinito, è ρ* = 0,02872 ± 0,00001; per densità iniziali da circa 0,15 a 0,75 è la stessa.",
+            "why": "Verifica la zuppa della pagina sul suo toro più piccolo contro la densità dei tori grandi: una sola zuppa, perciò la tolleranza è ampia, la metà; venti zuppe su questo toro si disperdono del 17 % attorno a 0,0296, e questa cade per caso a 0,07 % dalla fonte."
+          }
+        }
+      },
+      "symbols": {
+        "conway_v": "velocità dell’aliante, cellule per generazione",
+        "conway_d": "cellule percorse quando torna sé stesso",
+        "conway_p": "generazioni finché torna sé stesso",
+        "conway_c": "velocità della luce, una cellula per generazione",
+        "conway_N": "cellule vive",
+        "conway_t": "la generazione",
+        "conway_t0": "la generazione da cui è calmo",
+        "conway_P": "la figura, le sue cellule vive",
+        "conway_rho": "quota viva del toro",
+        "conway_rhostar": "la quota su un toro infinito",
+        "conway_WH": "larghezza e altezza del toro, cellule"
+      }
+    }
+  }
+}

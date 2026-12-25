@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "ultrasound": {
+      "at": {
+        "click": "Una sonda descansa sobre un bloque y envía a su interior un tono muy corto y muy agudo. El tono es tan agudo que ninguna persona lo oye: es ultrasonido. Donde cambia el material, una parte vuelve como eco. Un eco tardío viene de lo hondo, uno fuerte se dibuja claro: así, cada clic se convierte en una línea de la imagen.",
+        "page": "Deslice la sonda por el bloque y la imagen crece. Lo que hay dentro es inventado: grasa, tejido, un tubo con sangre, un trozo de hueso y alambres finos. Se trata del principio, no de una exploración médica."
+      },
+      "view_scan": "Arriba, la sonda sobre el bloque; debajo, la imagen gris hasta donde se ha explorado, con la profundidad en milímetros; al lado, los ecos de la línea actual; a la derecha, dos lupas sobre cuatro pares de alambres, cerca de la superficie y en lo hondo",
+      "view_trade": "Cuatro barras cuelgan a distinta profundidad: 2,5 MHz llegan a 240 mm y muestran 0,62 mm; 5 MHz, 120 mm y 0,31 mm; 10 MHz, 60 mm y 0,15 mm; 15 MHz, 40 mm y 0,10 mm",
+      "scene": {
+        "fat": "grasa",
+        "tissue": "tejido",
+        "blood": "sangre",
+        "bone": "hueso",
+        "trace": "ecos",
+        "upper": "Lupa: arriba",
+        "lower": "Lupa: en lo hondo",
+        "gaps": "separación, mm"
+      },
+      "chart": {
+        "deep": "{{n}} mm de fondo",
+        "fine": "{{n}} mm de finura",
+        "caption": "Hasta dónde llega el clic en tejido blando medio si se pueden perder 60 dB entre ida y vuelta. Debajo, la menor separación en profundidad que aún distingue."
+      },
+      "play": {
+        "title": "Construya la imagen",
+        "hint": "La sonda recorre sola el bloque, doce líneas por segundo. Con el control la mueve usted a mano. «Un clic» muestra un solo clic, unas 40 000 veces más lento.",
+        "caption": "El bloque es inventado, de 60 mm de ancho y 75 mm de fondo. Los marcos de la imagen muestran adónde miran las lupas; estas estiran más la profundidad que la anchura.",
+        "click": "Un clic",
+        "mhz": "Tono del clic",
+        "mhz_hint": "La frecuencia en millones de oscilaciones por segundo. Más alta: más fina, pero menos profunda.",
+        "line": "Lugar de la sonda",
+        "line_hint": "Cada línea por la que pasa la sonda se añade a la imagen.",
+        "contact": "Entre la sonda y la piel",
+        "contacts": {
+          "gel": "Gel",
+          "air": "Aire"
+        },
+        "open": "Abrir el bloque",
+        "open_note": "Dibuja lo que hay de verdad dentro del bloque.",
+        "detail_tile": "Menor separación distinguida",
+        "reach_tile": "Profundidad que alcanza el clic",
+        "reach_note": "con 60 dB de pérdida, regla práctica",
+        "pulse_tile": "Duración del clic",
+        "echo_tile": "Eco del fondo tras",
+        "pictures_tile": "Imágenes por segundo",
+        "pictures_note": "como máximo, con 120 líneas",
+        "status": {
+          "growing": "Clic a clic se añade una línea.",
+          "none": "En la lupa de arriba, ningún par muestra separados el alambre superior y el inferior: el clic es demasiado largo.",
+          "apart": "En la lupa de arriba, los dos alambres se ven separados a partir de {{gap}} mm.",
+          "deep": "La sonda recibe aún también ecos de los alambres de lo hondo.",
+          "lost": "De los alambres de lo hondo la sonda ya no recibe nada.",
+          "air": "Hay aire entre la sonda y la piel: entrar y volver a salir cuesta {{db}} dB, y la sonda ya no recibe nada del bloque."
+        }
+      },
+      "sweet": {
+        "two": "De cada eco, el aparato lee dos cosas: cuándo llega y qué fuerza tiene. El tiempo da la profundidad; la fuerza, el brillo. Línea junto a línea, eso forma una imagen. En principio no hay más.",
+        "trade": "¿Por qué no tomar simplemente el tono más agudo? Un tono agudo tiene ondas cortas, el clic se acorta y distingue cosas más finas. Pero el tejido absorbe más los tonos agudos. En este modelo la proporción no cambia: el alcance es siempre unas 390 veces la menor separación distinguida. Fino o profundo, no ambas cosas a la vez.",
+        "shadow": "La imagen muestra también lo que le ha pasado al sonido por el camino. El hueso devuelve el 41 % y absorbe casi todo el resto: detrás de él todo es negro. La sangre absorbe poco: el tejido de detrás se ve más claro, aunque allí no es distinto.",
+        "mri": "Sin sonido alguno, pero también con un eco, otro aparato mira dentro del cuerpo:"
+      },
+      "model": {
+        "depth": "El sonido va y vuelve, así que al retraso t le corresponde la mitad del camino. El aparato calcula en todas partes con la misma velocidad del sonido.",
+        "depth_numbers": "A 1540 m/s, el valor habitual para tejido blando, un eco de 10 cm de profundidad vuelve al cabo de 130 microsegundos. En nuestro bloque tarda 97 microsegundos desde el fondo. Solo entonces sigue el próximo clic. Con 120 líneas, eso permite como máximo 86 imágenes por segundo.",
+        "step": "Un eco surge donde cambia la impedancia: densidad por velocidad del sonido. R es la parte de la energía del sonido que vuelve si este llega de frente al límite.",
+        "step_numbers": "De grasa a tejido es el 1,4 %, de tejido a sangre el 0,014 %, de tejido a hueso el 41 %. El resto sigue y puede dar ecos más profundos. «Tejido» tiene aquí la impedancia del músculo.",
+        "gel": "De aire a grasa vuelve el 99,9 %. Por eso un hueco de aire entre la sonda y la piel, más ancho que una onda, ya cierra el paso al sonido: entre entrar y salir se pierden 117 dB. El gel llena el hueco; conduce el sonido de modo parecido al agua.",
+        "loss": "Por el camino el sonido pierde en cada centímetro los mismos decibelios, y más cuanto más agudo es el tono. El factor 2 representa la ida y la vuelta.",
+        "loss_numbers": "10 dB significan una décima parte de la energía; 20 dB, una centésima. Desde 5 cm de profundidad faltan 25 dB a 5 MHz y 50 dB a 10 MHz: queda una cienmilésima. El aparato amplifica en consecuencia los ecos tardíos, para que el mismo tejido sea igual de claro en todas partes.",
+        "detail": "Dos cosas una detrás de otra dan dos ecos separados si distan al menos media longitud de clic. Aquí el clic tiene dos ondas; a 5 MHz distingue 0,31 mm.",
+        "steer": "Una sonda real tiene muchas fuentes de sonido pequeñas, una junto a otra. Si cada una hace clic un poco más tarde que su vecina, el sonido sale inclinado: el haz gira sin que nada se mueva.",
+        "steer_numbers": "Con 0,15 mm de distancia y 30° son 0,05 microsegundos de fuente a fuente. Nuestra sonda no gira el haz, se desliza.",
+        "bat": "También un animal se orienta con ecos, solo que en el aire y con tonos mucho más graves:"
+      },
+      "computed": {
+        "line": "Para cada una de las 120 líneas se sabe qué materiales hay a qué profundidad. En cada límite la fórmula da el eco; entre ellos se suma la pérdida. De ahí sale directamente el gris de cada punto, sin pasos de tiempo. En la imagen, cada eco es tan largo como la menor separación distinguida.",
+        "own": "El bloque, la fuerza de los alambres, el eco más débil que la sonda aún recibe y el grano del tejido los hemos elegido nosotros. En las imágenes reales el grano nace de la superposición de innumerables ecos diminutos; aquí se sortea. Hacia los lados la imagen se vuelve más borrosa con la profundidad, porque allí el haz es más ancho.",
+        "left_out": "Se ha omitido que el sonido va algo más lento en la grasa y mucho más rápido en el hueso. A 1450 m/s, los 12 mm de grasa aparecerían en un aparato real como 12,7 mm. Faltan también los ecos desviados de lado, los que van y vienen varias veces y el ruido."
+      },
+      "symbols": {
+        "z": "profundidad",
+        "c": "velocidad del sonido",
+        "t": "tiempo del clic al eco",
+        "R": "parte de la energía que vuelve",
+        "Z1": "impedancia antes del límite",
+        "Z2": "impedancia después del límite",
+        "L": "pérdida de ida y vuelta",
+        "alpha": "pérdida por centímetro y megahercio",
+        "f": "frecuencia del clic",
+        "Delta": "menor separación en profundidad que se distingue",
+        "N": "número de ondas en un clic",
+        "lambda": "longitud de onda",
+        "tau": "retraso de una fuente a la siguiente",
+        "d": "distancia entre las fuentes",
+        "theta": "ángulo que gira el haz"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ultrasound": {
+          "step": {
+            "title": "De grasa a músculo: 1,4 %",
+            "setting": "5 MHz, gel, la sonda sobre los alambres.",
+            "reads": "La parte que devuelve el límite entre grasa y tejido.",
+            "why": "Comprueba la fórmula del eco en un límite. La fuente redondea a dos cifras; de ahí la tolerancia."
+          },
+          "air": {
+            "title": "El aire cierra el paso: vuelve el 99,9 %",
+            "setting": "5 MHz, aire en lugar de gel.",
+            "reads": "La parte que devuelve el límite entre aire y grasa.",
+            "why": "Comprueba por qué hace falta el gel. La fuente calcula con tejido blando medio; nosotros, con grasa."
+          },
+          "clock": {
+            "title": "Un eco de 7,5 cm: 97,5 microsegundos",
+            "setting": "5 MHz, gel.",
+            "reads": "El tiempo hasta que vuelve el eco del fondo del bloque.",
+            "why": "Comprueba la ida y la vuelta. La fuente da 130 microsegundos para 10 cm, redondeados; de eso, tres cuartos."
+          },
+          "detail": {
+            "title": "A 5 MHz: 0,31 mm distinguidos",
+            "setting": "5 MHz, gel, dos ondas por clic.",
+            "reads": "La menor separación en profundidad que se distingue.",
+            "why": "Comprueba la media longitud del clic. La fuente redondea a dos cifras; de ahí la tolerancia."
+          },
+          "reach": {
+            "title": "A 5 MHz: 12 cm de fondo",
+            "setting": "5 MHz, gel.",
+            "reads": "La profundidad desde la que un eco pierde 60 dB entre ida y vuelta.",
+            "why": "Comprueba la pérdida por centímetro y megahercio, y que el camino cuenta dos veces."
+          },
+          "gap": {
+            "title": "Por el hueco de aire y vuelta: 117 dB",
+            "setting": "5 MHz, aire en lugar de gel.",
+            "reads": "La pérdida en la piel, ida y vuelta.",
+            "why": "Comprueba que se cuentan los dos límites del hueco y los dos sentidos.",
+            "step": "De la tabla de impedancias sale, para cada uno de los dos límites, la parte 1 − R que pasa. Ambas partes se multiplican, se elevan al cuadrado por la vuelta y se convierten en decibelios."
+          }
+        }
+      },
+      "symbols": {
+        "ultrasound_R": "parte de la energía que vuelve",
+        "ultrasound_Z1": "impedancia antes del límite",
+        "ultrasound_Z2": "impedancia después del límite",
+        "ultrasound_t": "tiempo del clic al eco",
+        "ultrasound_z": "profundidad",
+        "ultrasound_c": "velocidad del sonido",
+        "ultrasound_Delta": "menor separación en profundidad que se distingue",
+        "ultrasound_N": "número de ondas en un clic",
+        "ultrasound_lambda": "longitud de onda",
+        "ultrasound_L": "pérdida de ida y vuelta",
+        "ultrasound_alpha": "pérdida por centímetro y megahercio",
+        "ultrasound_f": "frecuencia del clic",
+        "ultrasound_R1": "parte que vuelve en el primer límite",
+        "ultrasound_R2": "parte que vuelve en el segundo límite"
+      }
+    }
+  }
+}

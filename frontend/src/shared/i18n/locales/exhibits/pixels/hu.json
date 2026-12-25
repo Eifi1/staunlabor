@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "pixels": {
+      "at": {
+        "file": "Egy fénykép képpontokból áll, és mindegyikhez egy szám tartozik: a világossága. A JPEG azonban nem ezeket a számokat írja le. A képet kis négyzetekre vágja, mindegyiket hullámok összegeként írja fel, és elhagyja, ami alig tűnik fel.",
+        "page": "Itt a vonaltól balra a képet látja, ahogyan volt, jobbra pedig azt, ami visszajön belőle. Állítsa be a minőséget, vagy rakja össze a képet hullámról hullámra. A képeket ez az oldal maga rajzolta, szürke árnyalatokban. Az Ön képeit nem kéri.",
+        "history": "Ezt a hullámokra bontást Nasir Ahmed, T. Raj Natarajan és K. R. Rao írta le 1974 januárjában. 1992 óta ez a JPEG-szabvány magja, a legelterjedtebb formátumé a neten lévő fényképekhez."
+      },
+      "view_picture": "A kép: a vonaltól balra előtte, jobbra utána",
+      "view_waves": "Egy blokk előtte, a 64 hulláma és a blokk utána",
+      "view_edge": "Éles perem és lejtő: milyen erős a hét hullámuk az egyetlen fél rezgésűhöz képest",
+      "curtain": "Vonal az előtte és az utána között",
+      "block": "Blokk a(z) {{column}}. oszlopban, a(z) {{row}}. sorban; a nyílbillentyűk a következőt választják",
+      "before": "előtte",
+      "after": "utána",
+      "waves_axis": "hullám, fél rezgéseinek száma szerint",
+      "play": {
+        "title": "Kevesebb hullám, kevesebb szám",
+        "hint": "Húzza a vonalat ide-oda, és koppintson a kép egy pontjára: alatta megjelenik a blokkja a hullámaival.",
+        "run": "Hullámról hullámra",
+        "picture": "Kép",
+        "pictures": {
+          "lake": "Hegyi tó",
+          "face": "Arc",
+          "letters": "Betűk",
+          "one": "Egy blokk"
+        },
+        "which": "Blokk",
+        "blocks": {
+          "wikipedia": "Wikipédia",
+          "wallace": "Wallace",
+          "edge": "Éles perem",
+          "ramp": "Lejtő"
+        },
+        "caption": "Szélessége {{width}} pont. A vonaltól balra előtte, jobbra utána. Bekeretezve az a blokk, amely lent látható.",
+        "caption_block": "Egyetlen, 8-szor 8 pontos blokk. A vonaltól balra előtte, jobbra utána.",
+        "caption_waves": "Ennek a blokknak a 64 hulláma, a leglassúbbak bal felül. Megmaradt: {{left}}. A halványak hiányoznak.",
+        "way": "Így takarékoskodunk",
+        "ways": {
+          "quality": "Kerekítés",
+          "waves": "Gyorsak nélkül"
+        },
+        "quality": "Minőség",
+        "quality_hint": "50-nél a szabvány példatáblázatának lépései érvényesek. A kisebb értékek durvábban kerekítenek, a nagyobbak finomabban.",
+        "waves": "Hullám blokkonként",
+        "waves_hint": "Abban a sorrendben, ahogyan egy fájl írja őket: cikcakkban, a lassúaktól a gyorsakig.",
+        "share": "Megmaradt számok",
+        "share_note": "blokkonként 64-ből",
+        "size": "Hely",
+        "size_note": "pontonként 8 bithez képest",
+        "size_none": "csak kerekített számokra számoljuk",
+        "bits": "Bitek",
+        "bits_note": "a fájl fejléce nélkül",
+        "error": "Átlagos hiba",
+        "error_note": "szürke fokozat pontonként, 255-ből",
+        "status": {
+          "rounded": "Kerekítés után a számok {{share}} %-a nem nulla. A kép a helyének {{size}} %-át igényli.",
+          "waves": "Minden blokkból megvan a 64 hullám közül az első {{waves}}, a leglassúbbakkal kezdve. Ez a számok {{share}} %-a.",
+          "mean": "Minden blokkból csak az átlaga van meg: a 0. hullám, amely nem is rezeg.",
+          "all": "Mind a 64 hullám megvan, és minden pont pontosan visszakapta a szürke fokozatát. Maga a felbontás semmit sem veszít el."
+        }
+      },
+      "sweet": {
+        "slow": "Egy fényképen két szomszédos pont többnyire majdnem egyformán világos. Ezért szinte minden a lassú hullámokban van, a gyorsak pedig majdnem nullák. Az éles peremhez viszont a gyorsak is kellenek.",
+        "caption": "Balra nyolc egymás melletti pont. Jobbra a hullámaik erőssége, az egyetlen fél rezgésű százalékában: a peremnél a hét fél rezgésű is erős marad, a lejtőnél majdnem eltűnik.",
+        "eye": "Ehhez jön a szem: a finom, halvány mintákat rosszul látja. Ezért a fájl ezeket durvábban kerekítheti. A szabvány példatáblázata a szemmel végzett kísérleteken alapul; lépései 10-től 121-ig terjednek. Ami egy fél lépésnél kisebb, az nulla lesz.",
+        "noughts": "És a nullák szinte semmibe sem kerülnek. Ha egy blokk összes hátralévő száma nulla, ezt egyetlen négybites kódszó megmondja.",
+        "numbers": "Így fér el a mi hegyi tavunk 50-es minőségnél a helyének 10,6 %-án: egy blokk 64 számából átlagosan 10 marad. Az arcnak 6,9 % kell. A betűknek 21,0 %, kétszer annyi, mint a tónak, és mégis hamis szürkék fátyla veszi körül őket. Íráshoz és vonalas rajzokhoz ezért jobb egy olyan formátum, amely semmit sem kerekít el, például a PNG."
+      },
+      "model": {
+        "intro": "A kép szürke fokozatokból áll, a fekete 0-tól a fehér 255-ig, pontonként egyből; ez 8 bit. A képet 8-szor 8 pontos blokkokra vágjuk, és minden blokkot külön számolunk.",
+        "forward": "Minden blokkból 64 erősség lesz, hullámonként egy. Egy hullámnak vízszintesen u, lefelé v fél rezgése van. Az erőssége megmondja, mennyire hasonlít rá a blokk.",
+        "round": "Minden erősséget elosztunk a lépésével, és egész számra kerekítünk. Csak itt vész el valami. Az n-et írjuk le; olvasáskor újra megszorozzuk q-val.",
+        "inverse": "Összeadva a 64 hullám visszaadja a blokkot. Kerekítés nélkül pontosan a régit, kerekítéssel csak nagyjából.",
+        "squares": "A négyzetek összege nem változik. Ezért a hullámok hibája, négyzetekben számolva, a képen pontosan akkora, mint a papíron. Egy gyenge hullám elhagyása tehát alig árt.",
+        "edge": "Nyolc pont egy sorában az éles perem hét fél rezgésű hulláma még 20 %-a az egyetlen fél rezgésűnek. Ugyanazon két szürke közötti lejtőnél ez 0,8 %.",
+        "bits": "Egy blokk egész számait cikcakkban olvassuk, a lassú hullámoktól a gyorsakig. Így a nullák a végén gyűlnek össze. A gyakori számok rövid kódszót kapnak, a ritkák hosszút; hogy ez miért takarékos, azt a „Mennyi rejlik egy üzenetben?” című oldal mutatja meg."
+      },
+      "computed": {
+        "pictures": "A képeket kiszámoltuk, nem fényképeztük: a hegyek, a felhők és a fodrok véletlen számokból készülnek, amelyek mindig ugyanúgy jönnek ki, és a képen finom szemcse is van, mint egy fényképezőgépén. Mindegyik 192-szer 144 pontos, vagyis 432 blokk. Egy igazi fényképnek több vagy kevesebb hely is kellhet.",
+        "steps": "A minőség megnyújtja vagy összenyomja a szabvány példatáblázatát, ahogyan az Independent JPEG Group programja teszi. 75-nél a lépések fele akkorák. A szabvány szerint a kép ilyenkor többnyire alig különböztethető meg az eredetitől. A mi hegyi tavunknak ehhez a helye 16,5 %-a kell.",
+        "error": "Az átlagos hiba azt számolja, hány szürke fokozattal tér el egy pont. Azt nem mondja meg, mennyire zavaró: ugyanaz a hiba egy sima égen hamarabb látszik, mint a fenyők sűrűjében.",
+        "colour": "Színes fényképekhez Gregory Wallace, aki 1991-ben bemutatta az eljárást, ökölszabályt adott: pontonként 1,5–2 bittel a kép többnyire nem különböztethető meg az eredetitől. Tömörítés nélkül ez 24 bit, vagyis tizenkétszer-tizenhatszor annyi.",
+        "left_out": "Kimaradt a szín: a fájl két további képként írja le, többnyire durvábban. Kimaradt a fájl fejléce a táblázataival, és a szabvány többi változata is. A biteket úgy számoljuk, ahogyan egy egyszerű JPEG-fájlban állnak."
+      },
+      "symbols": {
+        "S": "egy hullám erőssége",
+        "s": "egy pont szürke fokozata, 0-tól 255-ig",
+        "s2": "a visszakapott szürke fokozat",
+        "uv": "a hullám fél rezgései vízszintesen és lefelé, 0-tól 7-ig",
+        "xy": "a pont oszlopa és sora a blokkban, 0-tól 7-ig",
+        "C": "1/√2 a 0. hullámnál, különben 1",
+        "n": "a fájlban álló egész szám",
+        "q": "ennek a hullámnak a lépése",
+        "R": "kerekített erősség",
+        "S17": "az egy és a hét fél rezgésű hullám erőssége",
+        "one": "éles perem",
+        "two": "egyenletes lejtő",
+        "Q": "lépés a példatáblázatban",
+        "G": "minőség, 1-től 100-ig",
+        "p": "a táblázat léptéke százalékban",
+        "e": "átlagos hiba, szürke fokozatokban",
+        "N": "a pontok száma"
+      }
+    },
+    "checks": {
+      "cases": {
+        "pixels": {
+          "mean": {
+            "title": "Az első szám az átlag",
+            "setting": "A Wikipédia blokkja, csak az átlaga.",
+            "reads": "A 64 szürke fokozat összege 4869. 8-cal osztva és 8 · 128-cal csökkentve ez −415,375; a Wikipédiában −415,38 áll.",
+            "why": "A felbontást ellenőrzi egy közzétett példán. A többi 63 számot egy teszt veti össze."
+          },
+          "error": {
+            "title": "Négy szürke fokozat és hét nyolcad",
+            "setting": "A Wikipédia blokkja, 50-es minőség.",
+            "reads": "A 64 pont együtt 312 szürke fokozattal tér el, átlagosan 4,875-tel.",
+            "why": "Egyszerre ellenőrzi a kerekítést és az összerakást: egyetlen hibás pont már más számot adna."
+          },
+          "bits": {
+            "title": "512 bitből 34 lesz",
+            "setting": "Gregory Wallace blokkja, 50-es minőség.",
+            "reads": "Kódszó és szám: 3 + 2 az elsőnek, 5 + 2 a −2-nek, háromszor 2 + 1, aztán 5 + 1, még egyszer 2 + 1, és 4 a végének.",
+            "why": "A bitek számolását ellenőrzi. Wallace 31-et kap, mert egy számot 0-nak ír: −7,1 osztva 14-gyel −0,51, és ez −1-re kerekül.",
+            "step": "A kódszavak a forrásokban állnak. Az eggyel több számot és a 3 bitjét mi tettük hozzá."
+          },
+          "squares": {
+            "title": "A felbontás semmit sem veszít el",
+            "setting": "A Wikipédia blokkja mind a 64 hullámmal.",
+            "reads": "A 64 szürke fokozat négyzetei, mindegyiket 128-cal csökkentve, 200 537-et adnak. A 64 erősség négyzetei ugyanennyit.",
+            "why": "Azt ellenőrzi, helyes-e a hullámok mértéke: egy rosszul megnyújtott hullám megváltoztatná az összeget.",
+            "step": "A forrás szerint a hullámok merőlegesek egymásra. Ha mindegyik hossza egy is, a négyzetek összege nem változik, mint a Pitagorasz-tételben."
+          },
+          "step": {
+            "title": "A 75-ös minőség felezi a lépéseket",
+            "setting": "A hegyi tó, 75-ös minőség.",
+            "reads": "75-nél a táblázat 200 − 2 · 75 = 50 %-ára zsugorodik. Az átlag 16-os lépéséből 8 lesz.",
+            "why": "Azt ellenőrzi, mit jelent a csúszka. A felezett lépésekről a szabvány azt mondja, hogy a kép többnyire alig különböztethető meg az eredetitől."
+          },
+          "edge": {
+            "title": "A peremhez a leggyorsabb hullám is kell",
+            "setting": "Az éles peremű blokk, mind a 64 hullám.",
+            "reads": "A hét fél rezgésű hullám még 19,9 %-a az egyetlen fél rezgésűnek. Ez a π/16 tangense.",
+            "why": "A gyors hullámokat ellenőrzi, amelyek sima képeken majdnem nullák, és megmagyarázza, miért kell a betűknek több hely.",
+            "step": "Négy sötét és négy világos pontra egy sorban a páratlan hullámok erőssége úgy csökken, mint 1/sin(uπ/16). A sin(7π/16) pedig cos(π/16)."
+          }
+        }
+      },
+      "symbols": {
+        "pixels_S00": "a 0. hullámnak, vagyis az átlagnak az erőssége",
+        "pixels_e": "átlagos hiba, szürke fokozatokban",
+        "pixels_B": "a blokk bitjei",
+        "pixels_s": "egy pont szürke fokozata",
+        "pixels_S": "egy hullám erőssége",
+        "pixels_q": "a 0. hullám lépése 75-ös minőségnél",
+        "pixels_S17": "az egy és a hét fél rezgésű hullám erőssége",
+        "pixels_s2": "a visszakapott szürke fokozat"
+      }
+    }
+  }
+}

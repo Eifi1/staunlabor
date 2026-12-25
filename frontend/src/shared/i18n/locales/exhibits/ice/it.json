@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "ice": {
+      "at": {
+        "lake": "Un classico dell’inverno: dopo qualche notte fredda un lago gela. Quanto è spesso il ghiaccio dopo una settimana a −10 °C – e dopo due?",
+        "question": "Il ghiaccio cresce dal basso. L’acqua sotto resta a 0 °C, e il calore che libera gelando deve salire attraverso il ghiaccio fino all’aria fredda. Più il ghiaccio è spesso, più lunga è la strada – per questo il doppio del tempo non dà il doppio del ghiaccio."
+      },
+      "play": {
+        "title": "Il lago in sezione",
+        "hint": "Impostate il gelo e lasciate scorrere i giorni. Il ghiaccio cresce dalla faccia inferiore. Questa non è una guida alla sicurezza: andate solo sul ghiaccio che le autorità hanno aperto.",
+        "air": "Temperatura dell’aria",
+        "air_hint": "La media del giorno, uguale per tutto il gelo.",
+        "days": "Giorni di gelo",
+        "days_hint": "Dal primo sottile strato di ghiaccio: da 1 a 60 giorni.",
+        "snow": "Neve sul ghiaccio",
+        "snows": {
+          "none": "nessuna",
+          "some": "5 cm"
+        },
+        "wind": "Vento, W/(m²·K)",
+        "wind_hint": "Quanto calore l’aria toglie al ghiaccio per ogni grado di differenza: fra 10 e 25 W/(m²·K) nella letteratura, a seconda del vento.",
+        "speeds": {
+          "12": "½ giorno al secondo",
+          "24": "1 giorno al secondo",
+          "48": "2 giorni al secondo"
+        },
+        "ready": "Il lago è appena gelato. Avviate il gelo.",
+        "running": "Giorno {{day}}: il ghiaccio è spesso {{thickness}} cm.",
+        "restart": "Nuovo gelo",
+        "air_at": "Aria {{air}} °C",
+        "day_at": "Giorno {{day}}",
+        "top_at": "Faccia superiore del ghiaccio {{top}} °C",
+        "top_snow_at": "Ghiaccio sotto la neve {{top}} °C",
+        "water_at": "Acqua 0 °C",
+        "view": "Il lago in sezione il giorno {{day}}: ghiaccio spesso {{thickness}} cm, la sua faccia superiore a {{top}} °C, con l’aria a {{air}} °C",
+        "caption": "Il ghiaccio disegnato in scala accanto al righello, in cm dalla sua faccia superiore. Sotto è a 0 °C, dove l’acqua gela; sopra è più freddo, ma più caldo dell’aria."
+      },
+      "figures": {
+        "day": "Giorno",
+        "thickness": "Ghiaccio",
+        "top": "Faccia superiore del ghiaccio"
+      },
+      "chart": {
+        "thickness": "Ghiaccio",
+        "days": "Giorni di gelo",
+        "lake": "Questo lago",
+        "stefan": "Stefan, √t",
+        "rule": "Regola pratica",
+        "slrg": "SSS: 10–12 cm",
+        "air": "{{air}} °C"
+      },
+      "numbers": {
+        "title": "Il gelo in cifre",
+        "hint": "L’ultimo giorno del gelo, secondo ciascuna legge della pagina.",
+        "ice": "Il ghiaccio",
+        "degree_days": "Gradi-giorno",
+        "lake": "Questo lago",
+        "stefan": "√t di Stefan",
+        "neumann": "Neumann, esatto",
+        "rule": "Regola pratica",
+        "why": "Perché meno che con Stefan",
+        "top": "Faccia superiore del ghiaccio",
+        "cover": "Aria e neve, come ghiaccio",
+        "stefan_cm_day": "Coefficiente di Stefan",
+        "rule_cm_day": "Coefficiente della regola",
+        "stefan_number": "Numero di Stefan St"
+      },
+      "model": {
+        "intro": "Sotto il ghiaccio l’acqua è a 0 °C, il suo punto di congelamento. Perché il ghiaccio cresca di un centimetro, l’acqua che gela libera calore, e quel calore deve attraversare il ghiaccio fino all’aria. Attraverso ghiaccio di spessore h scorre solo tanto in fretta quanto lo permette la differenza fra le sue facce: il ghiaccio spesso ne lascia passare meno, quindi cresce più lentamente.",
+        "balance": "Il calore che l’acqua libera ogni secondo gelando, a sinistra, è il calore che sale attraverso il ghiaccio, a destra – se la faccia superiore del ghiaccio è alla temperatura dell’aria e la sua temperatura scende in modo uniforme dal basso verso l’alto (l’immagine di Stefan).",
+        "stefan": "Da h = 0 questo dà la legge di Stefan: il ghiaccio cresce con la radice quadrata del tempo – più precisamente, dei gradi-giorno di gelo θ. Con i valori del ghiaccio (2,22 W/(m·K), 916,2 kg/m³, 333,55 kJ/kg) sono 3,54 cm per ogni √(°C·giorno): una settimana a −10 °C, 70 gradi-giorno, dà 29,6 cm.",
+        "neumann": "L’immagine di Stefan trascura che anche il ghiaccio stesso deve raffreddarsi sotto 0 °C. La soluzione esatta, quella di Franz Neumann, ne tiene conto: il confine sta a 2λ√(α_i t). A −10 °C St = 0,061 e il ghiaccio dopo la settimana è spesso 29,3 cm, solo l’1,0 % in meno. Il calore proprio del ghiaccio conta appena.",
+        "air": "Ciò che frena un lago vero è l’aria: toglie calore al ghiaccio solo in ragione di h_ia per grado di differenza, fra 10 e 25 W/(m²·K) nella letteratura, a seconda del vento. Sul ghiaccio l’aria vale quanto 22,2 cm di ghiaccio a 10 W/(m²·K), 12,7 cm con i 17,5 della pagina e 8,9 cm a 25. La neve isola molto di più: 5 cm di neve assestata, 0,23 W/(m·K), valgono 48 cm di ghiaccio. Entrambe si sommano al ghiaccio: dopo la settimana 19,6 cm con i 17,5 della pagina, 14,8 cm a 10, 22,1 cm a 25 – e 6,8 cm sotto la neve.",
+        "rule": "Gli ingegneri stimano il ghiaccio di un lago dai soli gradi-giorno. Il Corpo degli ingegneri dell’esercito statunitense prende C = 0,8 pollici per √(°F·giorno) per un lago ventoso senza neve, 2,73 cm per √(°C·giorno), e da 0,5 a 0,7 per un lago comune con neve; la pagina prende 0,6, 2,04 cm. Dopo la settimana ciò dà 22,8 cm e 17,1 cm.",
+        "guide": "Questa pagina non è una guida per andare sul ghiaccio e non dice nulla di ciò che il ghiaccio regge. La Società Svizzera di Salvataggio SSS raccomanda di attendere uno spessore del ghiaccio di 10–12 cm prima di aprire uno specchio d’acqua al pubblico – le due linee orizzontali del grafico – e di andare solo sul ghiaccio che le autorità hanno aperto. Il ghiaccio vero non è uniforme: ha crepe, bolle d’aria e ghiaccio bianco, è più sottile dove sfociano i ruscelli e vicino alla riva, e la neve nasconde tutto."
+      },
+      "symbols": {
+        "h": "spessore del ghiaccio",
+        "rho": "densità del ghiaccio, 916,2 kg/m³",
+        "L": "calore di fusione dell’acqua, 333,55 kJ/kg",
+        "k": "conduttività termica del ghiaccio, 2,22 W/(m·K)",
+        "t": "tempo da quando il lago è gelato",
+        "TF": "punto di congelamento dell’acqua, 0 °C",
+        "TA": "temperatura dell’aria",
+        "theta": "i gradi-giorno di gelo, in kelvin-secondi",
+        "lambda": "numero di Neumann, dall’equazione accanto",
+        "alpha": "diffusività termica del ghiaccio, k_i/(ρ_i·c_i)",
+        "St": "numero di Stefan",
+        "c": "capacità termica specifica del ghiaccio, 2,05 kJ/(kg·K)",
+        "R": "ciò che sta sul ghiaccio: la resistenza dell’aria e della neve",
+        "hia": "scambio di calore dal ghiaccio all’aria, da 10 a 25 W/(m²·K)",
+        "ds": "altezza della neve sul ghiaccio",
+        "ks": "conduttività termica della neve, 0,23 W/(m·K)",
+        "C": "coefficiente della regola: 2,73 per un lago ventoso senza neve, 2,04 per un lago con neve",
+        "theta_d": "gradi-giorno di gelo"
+      },
+      "sweet": {
+        "degree_days": "Il trucco: contano solo i gradi-giorno, i gradi di gelo per i suoi giorni. 70 gradi-giorno danno 19,6 cm di ghiaccio sul lago della pagina, che vengano da una settimana a −10 °C, da 3,5 giorni a −20 °C o da due settimane a −5 °C.",
+        "root": "E il doppio dei gradi-giorno non dà il doppio del ghiaccio: ogni nuovo centimetro deve cedere il suo calore attraverso tutto il ghiaccio che ha sopra. Dopo due settimane a −10 °C il ghiaccio è spesso 31,1 cm, non 39. Il ghiaccio di Stefan, con la faccia superiore alla temperatura dell’aria, segue esattamente la radice: √2 volte più spesso, 41,9 cm invece di 29,6. Su un lago vero l’aria frena in più il ghiaccio, tanto più quanto è sottile.",
+        "snow": "Ecco perché la neve conta tanto: 5 cm sul ghiaccio valgono 48 cm di ghiaccio. Sotto, la settimana dà solo 6,8 cm, circa un terzo del lago scoperto.",
+        "chart_hint": "Il ghiaccio in funzione dei giorni a −5, −10 e −20 °C, con il vostro vento e la vostra neve. Le linee orizzontali: i 10–12 cm che la SSS raccomanda di attendere prima di aprire un lago al pubblico."
+      },
+      "computed": {
+        "system": "Tutto il modello è un’equazione differenziale del primo ordine per lo spessore: il calore che l’acqua libera gelando attraversa il ghiaccio e ciò che vi sta sopra, una resistenza dopo l’altra. Si separa e si risolve esattamente; nulla è calcolato passo dopo passo nel tempo.",
+        "solved": "Separata e integrata da h = 0: un’equazione di secondo grado in h la cui radice positiva è lo spessore in ogni istante del gelo. Letta al contrario, la stessa riga dice quando il ghiaccio è abbastanza spesso per un carico.",
+        "neumann": "La pagina trova il λ di Neumann dimezzando un intervallo 64 volte; λ·e^(λ²)·erf λ è sommato come serie di potenze, i cui termini sono tutti positivi.",
+        "data": "Densità, conduttività termica e calore specifico del ghiaccio a 0 °C vengono dalla tabella di Engineering ToolBox, il calore di fusione da Wikipedia. Lo scambio di calore con l’aria, da 10 a 25 W/(m²·K), e la conduttività della neve vengono dalla rassegna di Zhaka, Bridges, Riska e Cwirzen (2022), la regola pratica dal Corpo degli ingegneri dell’esercito statunitense (2004), la raccomandazione della SSS come la riportò la SRF il 7 gennaio 2026.",
+        "check": "I test della pagina calcolano l’equazione differenziale una seconda volta, passo dopo passo con Runge-Kutta, e la confrontano con la soluzione, e verificano il λ di Neumann con la funzione degli errori. Il calcolo avviene nel vostro browser, con le stesse formule del motore del sito.",
+        "left_out": "Tralasciati: il tempo che il lago impiega a gelare – l’orologio parte dal primo sottile strato di ghiaccio; il calore che l’acqua porta dal basso, e le correnti; il sole di giorno e il cielo sereno di notte, che la temperatura dell’aria non coglie; che il ghiaccio più freddo conduce un po’ meglio; la neve che cade durante l’inverno invece di esserci dall’inizio, il suo peso che spinge il ghiaccio sott’acqua, e la neve bagnata che sopra gela in ghiaccio bianco; il ghiaccio non uniforme. Per la faccia superiore della neve si prende lo stesso scambio di calore che per l’aria sul ghiaccio."
+      }
+    },
+    "checks": {
+      "cases": {
+        "ice": {
+          "stefan": {
+            "title": "Il coefficiente di Stefan",
+            "setting": "Il ghiaccio puro della rassegna: k = 2,07 W/(m·K) secondo la formula di Yen a 0 °C, 917 kg/m³, 3,88 W·g/kg. Si misura il √(2k/(ρL)) della pagina, in mm per √(°C·giorno).",
+            "reads": "Zhaka et al.: H_I = √(2k_i·θ/(ρ_i·L_i)), θ i gradi-giorno di gelo cumulati, e la costante di Stefan a = √(2k_i/(ρ_i·L_i)); per il ghiaccio puro 34,12 mm °C^(−0,5) g^(−0,5).",
+            "why": "Verifica la legge della radice e le sue unità: i gradi-giorno in kelvin per giorni, il calore liberato dal gelo in watt-giorno per chilogrammo (la rassegna stampa W d⁻¹ kg⁻¹). Il ghiaccio della pagina, 2,22 W/(m·K), dà 35,43 mm."
+          },
+          "neumann": {
+            "title": "La soluzione esatta di Neumann",
+            "setting": "Una settimana a −10 °C, con la faccia superiore del ghiaccio alla temperatura dell’aria.",
+            "reads": "Wikipedia: s(t) = 2λ√(αt), βλ = e^(−λ²)/(√π·erf λ), β il calore latente diviso il calore sensibile specifico; ghiaccio 916,2 kg/m³, 2,22 W/(m·K), 2,050 kJ/(kg·K) (Engineering ToolBox), L = 333,55 kJ/kg (Wikipedia).",
+            "why": "Verifica lo spessore esatto che la pagina mostra accanto a quello di Stefan: 29,35 cm, l’1,0 % in meno di 29,64 cm. Il motore somma erf come serie; il calcolo a mano usa l’erf della libreria.",
+            "step": "Un passo dalla fonte: Wikipedia fonde ghiaccio a 0 °C da una parete calda; qui l’acqua a 0 °C gela da una parete fredda. È lo stesso problema con le fasi scambiate: il ghiaccio conduce, la sua faccia superiore è alla temperatura dell’aria e β = L/(c·(0 °C − T_A))."
+          },
+          "windy": {
+            "title": "La regola pratica, lago ventoso",
+            "setting": "Una settimana a −10 °C su un lago senza neve.",
+            "reads": "ERDC/CRREL TN 04-3: t_i = C·(AFDD)^0,5, il ghiaccio in pollici, AFDD la somma sui giorni di 32 °F meno la media del giorno in °F; C = 0,8 per un lago ventoso senza neve.",
+            "why": "Verifica la conversione nelle unità della pagina: −10 °C sono 14 °F, 18 °F·giorni al giorno, 126 nella settimana; 0,8·√126 = 8,98 pollici, 22,81 cm."
+          },
+          "air": {
+            "title": "Il ghiaccio sotto la sola aria",
+            "setting": "Una settimana a −10 °C senza neve, all’estremo inferiore dello scambio di calore con l’aria: h_ia = 10 W/(m²·K).",
+            "reads": "Zhaka et al.: H_I = √((k_i/h_ia)² + 2k_i·θ/(ρ_i·L_i)) − k_i/h_ia, con h_ia fra 10 e 25 W m⁻² °C⁻¹ a seconda del vento (secondo Ashton).",
+            "why": "Verifica lo spessore che la pagina mostra con il minimo scambio di calore con l’aria: 14,83 cm, la metà dei 29,64 cm di Stefan. Il motore scrive la radice in modo che il ghiaccio sottile non perda cifre."
+          },
+          "snow": {
+            "title": "Il ghiaccio sotto la neve",
+            "setting": "La stessa settimana con 5 cm di neve assestata sul ghiaccio e il vento della pagina, 17,5 W/(m²·K).",
+            "reads": "Zhaka et al.: H_I = √(k_i²·h_e² + 2k_i·θ/(ρ_i·L_i)) − k_i·h_e, h_e = H_S/k_s + 1/h_sa; k_s = 2,22362·ρ_s^1,885 (Yen), 0,23 W m⁻¹ °C⁻¹ a 300 kg m⁻³.",
+            "why": "Verifica l’isolamento della neve: 6,82 cm dopo la settimana invece di 19,56 cm. La rassegna lascia aperto h_sa alla superficie della neve; la pagina vi prende l’h_ia dell’aria."
+          }
+        }
+      },
+      "symbols": {
+        "ice_H": "spessore del ghiaccio",
+        "ice_k": "conduttività termica del ghiaccio",
+        "ice_theta_d": "gradi-giorno di gelo cumulati",
+        "ice_theta_s": "i gradi di gelo per la loro durata",
+        "ice_rho": "densità del ghiaccio",
+        "ice_L_wd": "calore liberato dal gelo, in watt-giorno per chilogrammo",
+        "ice_L": "calore liberato dal gelo",
+        "ice_a": "coefficiente di Stefan",
+        "ice_s": "posizione del confine fra ghiaccio e acqua",
+        "ice_lambda": "numero di Neumann",
+        "ice_alpha": "diffusività termica del ghiaccio",
+        "ice_t": "tempo",
+        "ice_beta": "numero di Stefan come lo scrive Wikipedia: calore latente su calore sensibile",
+        "ice_c": "capacità termica specifica del ghiaccio",
+        "ice_TA": "temperatura dell’aria",
+        "ice_ti": "spessore del ghiaccio in pollici",
+        "ice_C": "coefficiente della regola",
+        "ice_afdd": "gradi-giorno di gelo cumulati",
+        "ice_Ta": "temperatura media dell’aria del giorno",
+        "ice_hia": "scambio di calore dal ghiaccio all’aria",
+        "ice_he": "resistenza della neve e dell’aria sopra",
+        "ice_HS": "altezza della neve",
+        "ice_ks": "conduttività termica della neve",
+        "ice_hsa": "scambio di calore dalla neve all’aria",
+        "ice_rhos": "densità della neve"
+      }
+    }
+  }
+}

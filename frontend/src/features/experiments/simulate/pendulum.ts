@@ -11,7 +11,7 @@
  * in the engine since both moved out of `pendulum.py`. Nothing
  * here decides anything: the constants, the order of every sum and the step are
  * the engine's, and `simulate.test.ts` holds this file to what the engine
- * answers (`engine-cases.json`, written by `scripts/write-experiments-cases.py`).
+ * answers (`simulate/cases`, written by `scripts/write-experiments-cases.py`).
  * A change to the physics is made in Python first.
  */
 

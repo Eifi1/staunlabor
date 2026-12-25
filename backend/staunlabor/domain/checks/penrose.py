@@ -14,7 +14,7 @@ Archive's copies (the society's site refuses automated reads). Grünbaum and
 Shephard's *Tilings and Patterns* was not read.
 
 There is no time loop: the page draws the browser port (``simulate/penrose.ts``),
-held to this engine by ``engine-cases.json``; what is measured here is the
+held to this engine by ``simulate/cases``; what is measured here is the
 engine the port copies: its cuts, counted (:func:`figures`), its tiles'
 areas (:func:`tile_area`), and its vertices (:func:`corner_patterns`,
 :func:`notches_filled`). The expected values are worked by hand from the

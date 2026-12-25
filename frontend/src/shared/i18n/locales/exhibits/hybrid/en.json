@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "hybrid": {
+      "at": {
+        "picture": "A picture hangs on the wall. Up close it is a fish, with scales and fins. Take a few steps back and a cat is looking at you. Nothing about the picture has changed.",
+        "page": "Here you step back with the slider or on your own feet: stay at the start, with the left picture large, and walk away from the screen. On the left the picture is as small as it looks from there. On the right is what reaches the eye of it, enlarged again."
+      },
+      "view_scene": "On the left the picture, as small as from the chosen distance; on the right, enlarged, what the eye’s curve leaves of it; below, the way from the picture with the place where it flips",
+      "view_eye": "How well the eye sees stripes, from broad ones on the left to fine ones on the right, and what gets through of the patches and the lines from this distance",
+      "view_recipe": "Three pictures: the cat’s broad patches, the fish’s fine lines, and both together",
+      "scene": {
+        "small": "as seen from there",
+        "eye": "in the eye, enlarged again"
+      },
+      "recipe": {
+        "far": "broad patches",
+        "near": "fine lines",
+        "both": "together",
+        "caption": "Of the cat only what is broad is left, of the fish only what is fine. Added up they make the picture."
+      },
+      "chart": {
+        "eye": "how well the eye sees stripes",
+        "far": "broad patches",
+        "near": "fine lines",
+        "axis": "waves per degree, fine ones on the right",
+        "caption": "Dashed, what is in the picture; filled, what the eye has of it. As you walk away both move to the right, to finer stripes: the lines drop out of the curve, the patches move under its peak."
+      },
+      "play": {
+        "title": "Walk away from the picture",
+        "hint": "Look at it up close first. Then step back until the fish becomes the cat for you, and mark the place with the button. It only sets a mark on this page; nothing is stored or sent.",
+        "pair": "Which picture",
+        "pairs": {
+          "fish_cat": "Fish and cat",
+          "scowl_laugh": "Two faces"
+        },
+        "show": "What of it",
+        "shows": {
+          "both": "Both",
+          "far": "Patches only",
+          "near": "Lines only"
+        },
+        "distance": "Distance",
+        "width": "Width of the picture",
+        "width_hint": "For a trial of your own: at 0.5 m, measure the left picture on the screen with a ruler and set its width here. The reckoning then holds for you if your eye is half a metre from the screen.",
+        "low_cut": "Patches up to (waves per picture)",
+        "low_cut_hint": "At this many waves across the picture half of the far picture is left; finer ones vanish quickly. More makes the patches sharper.",
+        "high_cut": "Lines from (waves per picture)",
+        "high_cut_hint": "At this many waves across the picture half of the near picture is left; broader ones vanish quickly. More leaves only the finest lines, and the picture flips sooner.",
+        "mine": "It flips here",
+        "caption": "The ring on the way below is your place. Up to the change of colour the lines win in the model, beyond it the patches. A triangle marks where it flips for you. The right picture is always drawn equally strong, even when little of its contrast is left in the eye.",
+        "status": {
+          "only_far": "Only the broad patches: as you walk away the picture stays what it is for a long while.",
+          "only_near": "Only the fine lines: as you walk away they fade; on the right they are strengthened again.",
+          "near_fish_cat": "From {{distance}} m the fish wins in the model. From {{swap}} m on it is the cat.",
+          "far_fish_cat": "From {{distance}} m the cat wins in the model. Closer than {{swap}} m it is the fish.",
+          "near_scowl_laugh": "From {{distance}} m the grim face wins in the model. From {{swap}} m on it laughs.",
+          "far_scowl_laugh": "From {{distance}} m the laughing face wins in the model. Closer than {{swap}} m it looks grim."
+        },
+        "tiles": {
+          "swap": "Flips in the model at",
+          "mine": "Flips for you at",
+          "swap_angle": "The picture then fills",
+          "angle": "It now fills",
+          "share": "The lines’ share of the contrast",
+          "low": "Patches: waves per degree",
+          "high": "Lines: waves per degree"
+        }
+      },
+      "model": {
+        "intro": "Any picture can be put together from waves, broad and fine stripes of light and dark. Broad waves make the patches, fine ones the lines and edges.",
+        "recipe": "Of the far picture a blur lets only the broad waves through; of the near one what is left is what a second such blur, with a limit of its own, would take away: the fine ones. At each limit half is still there. The two are added. This is how Oliva, Torralba and Schyns describe it, who called such pictures “hybrid images” in 2006.",
+        "pixels_link": "How a picture is taken apart into waves and put together again is shown by",
+        "angle": "What counts for the eye is not how large a picture is but what angle it fills. If you walk away, the same waves fall on a smaller angle: more of them to each degree, so they get finer.",
+        "angle_numbers": "A picture 8 cm wide fills an angle of 9.1° from 0.5 m. At their limits the patches then have 0.9 waves per degree and the lines 2.6. From 5 m it fills only 0.9°, and there are 8.7 and 26.",
+        "eye": "This is how well the eye sees stripes, depending on how many there are to a degree: 1 would be best. The formula is Mannos and Sakrison’s (1974), here as a thesis of TU Wien gives it. The eye sees very broad stripes badly and very fine ones not at all.",
+        "eye_numbers": "This eye sees best at just under 8 waves per degree. From 5 m the patches lie almost exactly there: at their limit it is 98 % of 1, for the lines only 28 %.",
+        "other_eyes": "Eyes and measurements differ: Campbell and Robson found the peak at about 4 waves per degree in 1968, others say 2 to 5. If it were at half the number, the picture would flip at half the distance in the model, at 1.1 instead of 2.1 m.",
+        "hermann_link": "That the eye reports broad areas badly comes from cells that compare neighbours with each other. Such cells are also the subject of"
+      },
+      "symbols": {
+        "H": "the finished picture, wave by wave",
+        "I": "the far and the near picture, wave by wave",
+        "G": "what the blur leaves of a wave, 0 to 1",
+        "k": "waves across the picture",
+        "ki": "the limits: half is left there",
+        "V": "angle the picture fills",
+        "S": "width of the picture",
+        "D": "distance",
+        "f": "waves per degree",
+        "A": "sensitivity of the eye, about 1 at most",
+        "C": "contrast of the patches and of the lines as the eye has it",
+        "P": "how much squared contrast each drawing has at that many waves",
+        "Vs": "angle at which the picture flips",
+        "Ds": "distance at which it flips"
+      },
+      "computed": {
+        "waves": "Each drawing has 256 by 256 points. A Fourier transform takes it apart into waves, the formulas above weight each wave, and the inverse puts the picture together again. Slanting waves count by their length, rounded to whole numbers.",
+        "contrast": "The contrast of each half as the eye has it: every wave counts as much as the filter and the eye leave of it.",
+        "swap": "The picture flips where both halves have the same contrast. That depends on the angle alone; the distance follows from the width. It is found by halving.",
+        "own": "That the half with more contrast wins is this page’s assumption, not a measurement. The pictures’ inventors write that the change follows from the size of the picture and the limits of the filters, and for their examples they speak of “a few meters”.",
+        "screen": "The left picture is blurred slightly as it shrinks, so that its points do not flicker. For that reason, and because a screen has only so many points, it may flip sooner for you than in the model. Stepping back from the large picture is the more honest trial.",
+        "left_out": "Left out is what the brain makes of lines and patches: it groups them into things and takes the rest for noise. Age, glasses, light, colour and the threshold below which one sees nothing are missing too."
+      },
+      "sweet": {
+        "trick": "There are two pictures in one, and the eye cannot see both equally well. Up close the fine lines stand out; the patches behind them are too broad for the eye and look like shadows.",
+        "away": "As you walk away everything shrinks. The lines get so fine that the eye no longer resolves them, and the patches shrink to the size it sees best. That is why the fish turns into a cat although nothing about the picture changes.",
+        "thumb": "In the model the fish flips once the picture fills only 2.2°, about as much as a thumb at arm’s length. For a width of 8 cm that is from 2.1 m, for 16 cm from 4.2 m, for a poster of 40 cm only from 10.5 m. The two faces flip from 1.9 m at 8 cm."
+      }
+    },
+    "checks": {
+      "cases": {
+        "hybrid": {
+          "cut": {
+            "title": "At the limit half is left",
+            "setting": "Patches only, limit at 8 waves per picture.",
+            "reads": "What the filter leaves of a wave exactly at the limit: the height of the dashed curve there.",
+            "why": "Checks that the limits mean what the pictures’ inventors mean by them. They call limit the place where the filter lets half through."
+          },
+          "peak": {
+            "title": "At 8 waves per degree the eye sees best: 1",
+            "setting": "Picture 8 cm wide from 4.58 m, so 1° wide; patches up to 8 waves per picture.",
+            "reads": "The eye’s sensitivity at the limit of the patches.",
+            "why": "Checks the eye’s curve at its peak. The source calls it approximately 1; its own formula gives 0.98, hence the tolerance of 3 %."
+          },
+          "angle": {
+            "title": "One centimetre from one metre: 0.57°",
+            "setting": "Picture 4 cm wide from 4 m, the same ratio.",
+            "reads": "The angle the picture fills.",
+            "why": "Checks the angle from which all the rest follows. The source rounds to two places, which is the tolerance."
+          },
+          "lines": {
+            "title": "The lines from 2 m: 0.936 of the best sight",
+            "setting": "Picture 8 cm wide from 2 m, lines from 24 waves per picture.",
+            "reads": "The eye’s sensitivity at the limit of the lines.",
+            "why": "Checks the angle, the waves per degree and the eye’s curve one after the other.",
+            "step": "8 cm from 2 m fill 2 · arctan(0.04/2) = 2.29°. 24 waves on that are 10.5 per degree, and for that the formula gives 2.6 · (0.0192 + 0.114 · 10.5) · e^(−(0.114 · 10.5)^1.1) = 0.936."
+          },
+          "double": {
+            "title": "Twice as wide flips twice as far away",
+            "setting": "Picture 16 cm wide instead of 8 cm.",
+            "reads": "The distance at which it flips, divided by the one for 8 cm.",
+            "why": "Checks that only the angle counts. The pictures’ inventors write that larger pictures make you go farther away.",
+            "step": "The picture flips at a fixed angle. That depends only on width over distance: if the width doubles, so must the distance."
+          },
+          "points": {
+            "title": "As much contrast point by point as wave by wave",
+            "setting": "Lines only, picture 8 cm wide from 2 m.",
+            "reads": "The contrast of the lines as the eye has it, from the sum over the waves.",
+            "why": "Checks taking apart into waves and putting together against each other.",
+            "step": "By Parseval’s theorem the sum of the squares over the points equals the one over the waves. By hand here means: the finished right picture, all 65,536 points squared, averaged, square root: 0.103."
+          }
+        }
+      },
+      "symbols": {
+        "hybrid_G": "what the blur leaves of a wave",
+        "hybrid_k1": "limit of the patches, waves per picture",
+        "hybrid_k2": "limit of the lines, waves per picture",
+        "hybrid_A": "sensitivity of the eye, about 1 at most",
+        "hybrid_f": "waves per degree",
+        "hybrid_V": "angle the picture fills",
+        "hybrid_S": "width of the picture",
+        "hybrid_D": "distance",
+        "hybrid_Ds": "distance at which the picture flips",
+        "hybrid_C2": "contrast of the lines as the eye has it",
+        "hybrid_N": "number of points, 256 · 256",
+        "hybrid_h": "contrast of one point in the right picture"
+      }
+    }
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "experiments": {
+    "secretary": {
+      "at": {
+        "queue": "A hundred applicants come one by one, in random order. After each you must decide at once: take or turn away. Turned away is turned away, and taking one ends the round. All you see is how the applicant compares with those before.",
+        "rule": "You win only with the best of them all. Take too early and you miss the best still to come; wait too long and you have already turned it away. If no better one comes by the last, you must take the last.",
+        "guess": "Guess before you start: how many of the hundred should you only look at before taking one, and how often do you then get the best?"
+      },
+      "view_queue": "The applicants in the order they come, and under them those so far by their place",
+      "view_chart": "The rule's chance against the number only looked at",
+      "view_places": "How often the rule took which place in many rounds",
+      "view_trick": "The chance of the best against the share only looked at, with the diagonal",
+      "view": {
+        "looked": "Only looked at: {{n}}",
+        "better": "better",
+        "worse": "worse"
+      },
+      "play": {
+        "title": "One after another",
+        "hint": "Each applicant shows only how it compares with those before. Take one, turn it away, or let the rule play: only look at the first ones, then take the first who is better than all before.",
+        "goal": "You win with",
+        "goals": {
+          "best": "the best",
+          "two": "one of the best two"
+        },
+        "best_rule": "Best rule",
+        "applicants": "Applicants",
+        "applicants_hint": "How many come, from 2 to 1000; the thresholds keep their share. Another number gives a new order.",
+        "look": "Only look at the first",
+        "look_hint": "The rule only looks at this many; then it takes the first applicant who is better than all before.",
+        "look_two": "Only the best up to",
+        "look_two_hint": "Up to and with this applicant the rule takes only a best so far, after it a second best too.",
+        "again": "Again",
+        "new": "New round",
+        "take": "Take",
+        "pass": "Turn away",
+        "looked": "Only looked at",
+        "chance_best": "Chance of the best",
+        "chance_two": "Chance of one of the best two",
+        "best_look": "Best rule: only look at",
+        "best_look_two": "from applicant {{s}} a second best too",
+        "best_chance_best": "Best rule: chance of the best",
+        "best_chance_two": "Best rule: chance of one of the best two",
+        "limit": "For very many applicants",
+        "reach_last": "Waited for the last",
+        "caption_best": "Each applicant a circle, in the order they come; on grey those only looked at. In colour one who was the best so far as it came; ringed the current one, ringed in colour the one taken, a star at the end the best. Below, those so far from the best to the worst, the current one marked.",
+        "caption_two": "Each applicant a circle, in the order they come; on grey those only looked at, dashed the threshold from which the rule takes a second best too. In colour a best so far, paler a second best; ringed in colour the one taken, a star at the end the best. Below, those so far by their place.",
+        "status": {
+          "best_so_far": "Applicant {{k}} of {{n}}: the best so far.",
+          "place": "Applicant {{k}} of {{n}}: place {{x}} among the {{k}} so far.",
+          "last": "The last: you must take it.",
+          "rule_takes": "The rule would take it.",
+          "rule_passes": "The rule would turn it away.",
+          "taken_you": "You took applicant {{k}}: place {{place}} of {{n}}.",
+          "taken_rule": "The rule took applicant {{k}}: place {{place}} of {{n}}.",
+          "won_best": "The best of all – you win!",
+          "won_second": "The second best: a win with one of the best two.",
+          "lost": "The best was applicant {{best}}."
+        }
+      },
+      "chart": {
+        "limit": "for very many",
+        "best": "best rule:",
+        "axis_look": "only looked at, up to",
+        "axis_best": "chance of the best (%)",
+        "axis_two": "chance of one of the best two (%)",
+        "caption_best": "The chance of the best against the number of applicants only looked at: the dot the rule now, dashed upright the best rule, dashed across the limit for very many, 1/e.",
+        "caption_two": "The chance of one of the best two against the number of applicants only looked at, the second threshold as set: the dot the rule now, dashed upright the best rule, dashed across the limit for very many."
+      },
+      "rounds": {
+        "title": "Many rounds",
+        "hint": "One round is chance. A thousand rounds, from this round on, played by the rule above, show how often it gets which place – beside the exact chances.",
+        "run": "+1000 rounds",
+        "empty": "No rounds played yet. Press «+1000 rounds».",
+        "caption": "How often the rule took which place, in per cent of the rounds; dashed over the first two bars the exact chances of the best and the second best.",
+        "count": "Rounds",
+        "best": "With the best",
+        "two": "With one of the best two",
+        "last": "Taken at the last",
+        "exact": "exactly {{p}} %",
+        "rest": "11+",
+        "axis_place": "place of the one taken",
+        "axis_share": "rounds (%)"
+      },
+      "trick": {
+        "diagonal": "chance = share",
+        "axis_share": "only looked at, share up to",
+        "axis_chance": "chance of the best",
+        "caption": "The chance of the best against the share only looked at: dots for 10 applicants, the thin line for 100, the thick one for very many (−x·ln x). Dashed the diagonal, where chance and share are equal: the thick curve touches it at its top, at 1/e."
+      },
+      "sweet": {
+        "trick": "The best comes at some point, at every place as likely. If it comes k-th, the rule takes it exactly when the best of the k − 1 before was among those only looked at. Look at too few and the bar is set too low, so you take too early; look at too many and you have too often already turned the best away.",
+        "numbers": "For very many applicants the chance is −x·ln x, x the share only looked at. Its top is where the derivative −ln x − 1 is naught, at ln x = −1, and there the chance is −x·(−1) = x. Hence the same number twice: look at 37 %, the best in 37 % of cases."
+      },
+      "model": {
+        "intro": "The problem as Ferguson states it: n applicants, n known; they can be ranked from best to worst without ties; they come in random order, each of the n! as likely; each is taken or turned away for good, and the decision may use only how it compares with those before. The aim is the best of all. If none is taken by the last, the last is taken, as in Gardner's game of slips; this changes no chance of the best.",
+        "chance": "The rule only looks at the first r − 1 and then takes the first who is better than all before. The best comes k-th with 1/n, and the rule takes it if the best of the k − 1 before was among the first r − 1 (Ferguson, eq. 3).",
+        "numbers": "Of 100 applicants, 10 only looked at: 23.5 %. 37 looked at: 37.1 %, nothing does better. The top is flat: anything from 25 to 49 stays above 35 %.",
+        "threshold": "Looking at one more pays as long as the sum from r + 1 is greater than 1; the best rule takes from the first place where it no longer is (Ferguson's eq. 4).",
+        "table": "Three applicants: look at one, then take, 1/2. Eight: look at 3, 41.0 %. Eleven, as many candidates as Johannes Kepler weighed when he looked for a second wife: take from the fifth on, and Kepler took the fifth (Ferguson 1989). Twenty: look at 7, 38.4 %. A thousand: 368, 36.82 %.",
+        "limit": "For very many applicants the sum becomes an integral, x the share only looked at (Ferguson 1989). At the top x = 1/e, and the chance is 1/e too.",
+        "limit_numbers": "1/e = 36.79 %. With finitely many applicants the best chance lies above it, 37.1 % with 100, 36.82 % with 1000. Of 100, looking at a quarter to a half keeps it above ln 2/2 = 34.7 % (German Wikipedia).",
+        "two_intro": "If the second best wins too, it pays to take a second best so far later on as well. What taking is worth depends only on the place among those so far (Ferguson, §2.2 and exercise 3).",
+        "worth": "What taking the k-th is worth if it is the best or the second best so far: the chance that it is one of the best two of all. For the best alone w_k(1) = k/n and w_k(2) = 0.",
+        "two_numbers": "Of 100 applicants, look at 34, then take a best so far, and from the 67th a second best too: 57.96 %. For very many 57.36 %, with Ferguson's y = 2/3 and x = 0.3470 from his equation (he prints .3475; the chance, .574, holds). The plain rule of 37 gets one of the best two in 51.0 %, the second best alone for very many in 1/e² = 13.5 % (German Wikipedia)."
+      },
+      "computed": {
+        "system": "The places among those so far do not depend on each other: the k-th is the best of the first k with 1/k, the second best with 1/k, and so on (Ferguson). A rule takes the places 1 to a_k at the k-th: none while only looking, then 1, later 2, at the last all.",
+        "product": "The rule reaches the k-th with the product of the chances of not taking before, and then takes it with 1/k for each place it allows, each with its worth.",
+        "backward": "The best rule backwards: going on after the k-th is worth C_k, the mean over the next one's places of the larger of taking and going on. An applicant is taken where taking is worth at least as much as going on.",
+        "solved": "Both are sums over the n places, with no time steps; page and server work the same sums. For the best alone the backward pass gives exactly Ferguson's eq. 4, and both goals are checked against every order of up to six applicants.",
+        "rounds": "A round shuffles the places 1 to n by Fisher and Yates, the random numbers from Mulberry32 and a seed, in the browser bit for bit as on the server. The page's first round has the seed 1960, the year of Gardner's column; a thousand rounds are those of the seeds from the current round on.",
+        "left_out": "Left out: applicants who say no or can be called back (Kepler asked the fourth again, and she said no); a number not known beforehand; the applicants' worth itself, when its spread is known (then more is possible, after Gilbert and Mosteller); a cost of looking."
+      },
+      "symbols": {
+        "P": "chance of getting the best",
+        "n": "number of applicants",
+        "r": "first applicant who may be taken",
+        "k": "the applicant's place in the order",
+        "r1": "the best rule's threshold",
+        "x": "share only looked at",
+        "t": "share of the applicants up to the place",
+        "e": "Euler's number, 2.71828",
+        "w": "worth of taking the k-th at place x so far",
+        "place": "place among those so far",
+        "Prule": "the rule's chance of the goal",
+        "a": "places the rule takes at the k-th",
+        "j": "a place before k",
+        "C": "worth of going on after the k-th"
+      }
+    },
+    "checks": {
+      "cases": {
+        "secretary": {
+          "three": {
+            "title": "Three applicants: 1/2",
+            "setting": "Three applicants, the first only looked at, a win with the best.",
+            "reads": "German Wikipedia counts the six orders of the qualities 1, 2, 3: the first is turned away, the second taken if it is better than the first, otherwise the third. The best comes in (1,3,2), (2,3,1) and (2,1,3), in 3 of 6 cases: 1/2. Ferguson's table: n = 3, r₁ = 2, .500.",
+            "why": "Checks the page's chance, summed place by place, against counting all six orders by hand."
+          },
+          "kepler": {
+            "title": "Kepler's eleven: from the fifth on",
+            "setting": "Eleven applicants, the best rule: four only looked at.",
+            "reads": "Ferguson 1989: of the eleven candidates Johannes Kepler interviewed, he eventually decided on the fifth, and for n = 11 the chance has its maximum at r = 5. Ferguson's eq. 4: r₁ is the smallest r for which the sum of 1/(k − 1) from k = r + 1 to n is at most 1.",
+            "why": "Checks the page's backward pass against equation 4 in fractions: summed from k = 6 it is 0.8456, from k = 5 1.0956, so r₁ = 5."
+          },
+          "hundred": {
+            "title": "A hundred applicants: 37.1043 %",
+            "setting": "A hundred applicants, 37 only looked at, a win with the best.",
+            "reads": "Ferguson 1989, eq. 2.1: the chance of the best is φ_n(r) = ((r − 1)/n)·Σ 1/(j − 1), j from r to n; for large n it is about best to wait until 37 % have been interviewed, and the chance is also about 37 %. Wikipedia calls the solution the 37% rule.",
+            "why": "Checks the page's chance, worked place by place as a product, against Ferguson's sum in fractions; its largest value over all hundred r is at r = 38: 0.371043."
+          },
+          "limit": {
+            "title": "A thousand applicants: close to 1/e",
+            "setting": "A thousand applicants, the best rule: 368 only looked at.",
+            "reads": "Ferguson 1989, eqs. 2.2 and 2.3: as n tends to infinity the sum becomes the integral x·∫ dt/t from x to 1 = −x·log x, with the best x = 1/e = .367879 and the best chance 1/e. His book: pass up e⁻¹ = 36.8 % and win with about e⁻¹.",
+            "why": "Checks the page's best chance with 1000 applicants against the limit: 0.368196 is 0.086 % above it; a thousandth is allowed, the step 1/n by which the sum approaches the integral."
+          },
+          "two_best": {
+            "title": "One of the best two: 57.9561 %",
+            "setting": "A hundred applicants, a win with one of the best two: 34 only looked at, from the 67th a second best too.",
+            "reads": "Ferguson's exercise 3 (after Gilbert and Mosteller): the best rule only looks up to r − 1, takes a best so far from r to s − 1, a best or second best from s on. The chance of the best is ((r − 1)/n)·[Σ 1/(k − 1) from r to s − 1 + (s − 2)·Σ 1/((k − 1)(k − 2)) from s to n], of the second best ((r − 1)/n)·[(1/(n − 1))·Σ (n − k)/(k − 1) + (s − 2)·Σ 1/((k − 1)(k − 2))]. For very many: y = 2/3, the chance .574.",
+            "why": "Checks the page's backward pass against Ferguson's two sums, worked in fractions for every pair r ≤ s: the best pair is r = 35, s = 67, with 0.579561."
+          },
+          "rounds": {
+            "title": "A thousand rounds: the best 372 times",
+            "setting": "A hundred applicants, 37 only looked at: 1000 rounds from the page's first seed, 1960.",
+            "reads": "Ferguson's rule N_r: reject the first r − 1, then take the next who is the best so far. Its chance is ((r − 1)/n)·Σ 1/(k − 1), for r = 38 of 100: 0.371043.",
+            "why": "Checks the page's rounds as played against the exact chance: 372 of 1000 are 0.26 % above it; three standard errors are allowed, √(0.371·0.629/1000) = 0.0153 each, 12.4 % of the chance."
+          }
+        }
+      },
+      "symbols": {
+        "secretary_P": "chance of getting the best by the rule",
+        "secretary_n": "number of applicants",
+        "secretary_r": "first applicant who may be taken",
+        "secretary_k": "the applicant's place",
+        "secretary_r1": "the best rule's threshold",
+        "secretary_phi": "Ferguson's chance of the best",
+        "secretary_j": "the applicant's place",
+        "secretary_x": "share only looked at, the limit of r/n",
+        "secretary_t": "share up to place j, the limit of j/n",
+        "secretary_s": "first applicant at which a second best is taken too",
+        "secretary_P2": "chance of one of the best two",
+        "secretary_hat": "share of the rounds with the best",
+        "secretary_W": "rounds with the best",
+        "secretary_R": "number of rounds",
+        "secretary_sigma": "standard error of the share"
+      }
+    }
+  }
+}

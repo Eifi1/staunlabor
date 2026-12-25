@@ -6,6 +6,7 @@ import type { FourColoursRequest } from "@/shared/types/experiments";
 import { WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/fourcolours";
 import { ExhibitFrame } from "./exhibit-frame";
 import { Brushes, FourColoursColumn } from "./fourcolours-column";
 import { MapView, type Names } from "./fourcolours-map";
@@ -65,6 +66,7 @@ export function FourColoursPage() {
   return (
     <ExhibitFrame
       exhibit="fourcolours"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.fourcolours.at.map")}</p>

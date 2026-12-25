@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "qrcode": {
+      "at": {
+        "code": "Davanti a lei c’è un codice QR su cui qualcuno ha rovesciato del caffè. Il lettore, per esempio un telefono, lo legge lo stesso e mostra tutto il testo. Se manca troppo, non mostra nulla.",
+        "play": "Trascini la macchia sul codice e la ingrandisca. Ci scriva un testo suo. Dove disturba meno la macchia, e dove ne basta una piccola?"
+      },
+      "view_code": "Un codice QR con una macchia, accanto i suoi 44 byte e sotto ciò che legge il lettore",
+      "view_line": "Sei punti di una retta, alcuni persi o falsi, e la retta che trova il lettore",
+      "view_levels": "I quattro livelli: quanti dei 44 byte portano il testo e quanti controllano",
+      "view": {
+        "text": "{{n}} byte di testo",
+        "checks": "{{n}} byte di controllo",
+        "reads": "Il lettore legge:"
+      },
+      "play": {
+        "title": "Una macchia sul codice",
+        "hint": "Trascini la macchia o tocchi un punto. I livelli L, M, Q e H hanno sempre più riserva.",
+        "caption": "A destra i 44 byte, ognuno di otto quadretti del codice. Con una croce: letto male. Con il bordo marrone: toccato ma ancora giusto, perché sotto la macchia ci sono solo quadretti scuri. Una cornice rossa nel codice segna un angolo che non si riconosce più.",
+        "restart": "Torna all’inizio",
+        "level": "Livello di correzione degli errori",
+        "radius": "Raggio della macchia",
+        "radius_hint": "In quadretti del codice. L’intero codice è largo 25 quadretti.",
+        "largest": "Grande quanto possibile qui",
+        "x": "Macchia in orizzontale",
+        "x_hint": "Dove sta il centro della macchia, in quadretti dal bordo sinistro del codice.",
+        "y": "Macchia in verticale",
+        "y_hint": "Dove sta il centro della macchia, in quadretti dal bordo superiore del codice.",
+        "known": "Il lettore sa dove si trova la macchia",
+        "known_hint": "Allora ogni byte toccato conta come perso, non come forse sbagliato.",
+        "text": "Testo nel codice",
+        "text_hint": "Al massimo {{most}} caratteri, senza accenti. Tanti ne stanno anche nel livello H.",
+        "share_tile": "Coperto",
+        "share_note": "{{n}} quadretti su {{all}}",
+        "hit_tile": "Byte toccati",
+        "wrong_tile": "Byte sbagliati",
+        "limit_tile": "Sbagliati che ripara",
+        "limit_known_tile": "Persi che ricostruisce",
+        "status": {
+          "read": "Letto. Byte sbagliati: {{n}}. Qui il lettore può ripararne fino a {{limit}}.",
+          "read_known": "Letto. Byte persi: {{n}}. Qui il lettore può ricostruirne fino a {{limit}}.",
+          "empty": "Letto, ma nel codice non c’è testo.",
+          "refused": "Non si legge più. Byte sbagliati: {{n}}. Qui il lettore potrebbe ripararne al massimo {{limit}}.",
+          "refused_known": "Non si legge più. Byte persi: {{n}}. Qui il lettore potrebbe ricostruirne al massimo {{limit}}.",
+          "corner": "Non si legge: i tre angoli non si riconoscono più tutti. Senza di essi il lettore non trova nemmeno il codice.",
+          "format": "Non si legge: il codice indica due volte il suo livello, ed entrambi i punti sono rovinati.",
+          "misread": "Letto male: i byte sbagliati sono così tanti che il lettore ottiene un altro testo."
+        }
+      },
+      "line": {
+        "title": "Lo stesso con due numeri",
+        "hint": "Due numeri a e b viaggiano come sei punti di una retta. Tocchi un punto: è perso, poi falso, poi di nuovo giusto.",
+        "caption": "Il lettore cerca la retta che passa per più punti. Un anello mostra dove quella retta mette un punto perso o falso.",
+        "restart": "Tutti i punti di nuovo giusti",
+        "point": "Punto {{x}}: {{state}}",
+        "marks": {
+          "right": "giusto",
+          "gone": "perso",
+          "wrong": "falso"
+        },
+        "a": "Primo numero a",
+        "a_hint": "A che altezza comincia la retta, un passo prima del primo punto.",
+        "b": "Secondo numero b",
+        "b_hint": "Di quanto sale la retta da un punto all’altro.",
+        "status": {
+          "read": "Il lettore trova a = {{a}} e b = {{b}}. È giusto.",
+          "refused": "Nessuna retta va abbastanza bene. Il lettore rinuncia.",
+          "misread": "Il lettore trova a = {{a}} e b = {{b}}. È sbagliato, e non se ne accorge."
+        },
+        "gone_tile": "Punti persi",
+        "off_tile": "Punti falsi",
+        "used_tile": "Consumato",
+        "used_note": "su {{n}}; un punto falso conta doppio"
+      },
+      "levels": {
+        "row": "{{text}} + {{checks}} byte: ripara {{wrong}} sbagliati o {{lost}} persi",
+        "caption": "I quattro livelli di un codice di questa grandezza. Davanti i byte del testo, dietro quelli di controllo. Perso significa che il lettore sa quali byte mancano. Il cerchio segna il livello scelto sopra."
+      },
+      "sweet": {
+        "answer": "Non lo si legge, lo si calcola. Al livello H solo 16 dei 44 byte portano il testo. Gli altri 28 ne sono calcolati, in modo che 16 byte qualsiasi fissino tutti gli altri. È come con due punti: chi li conosce, conosce tutta la retta.",
+        "twice": "Ma il lettore non sa dove si trova la macchia. Vede solo chiaro o scuro, e un byte sbagliato sembra uguale a uno giusto. Perciò ogni byte sbagliato costa due byte di controllo: uno per il posto e uno per il valore. Così il livello H ripara 14 byte sbagliati su 44, poco meno di un terzo. Se sapesse il posto, sarebbero 25; la norma trattiene allora tre byte di controllo per sicurezza.",
+        "third": "Un terzo dei byte non è un terzo dell’immagine. Nel posto di partenza la macchia rotonda può coprire in questo modello il 15 % dell’immagine, nel posto migliore che abbiamo trovato il 26 %. Al centro di uno dei tre angoli basta poco più del 3 %, sul suo bordo persino meno dell’1 %, e non funziona più nulla. Lì non c’è testo, ma senza gli angoli il lettore non trova il codice.",
+        "hamming": "Come si trova un solo bit sbagliato su sette lo mostra:",
+        "barcode": "Un codice a barre si accorge solo che qualcosa è sbagliato e non ripara nulla:"
+      },
+      "model": {
+        "intro": "Questo codice QR ha 25 per 25 quadretti. I tre angoli, le linee guida e l’indicazione del livello ne occupano una parte. Per il messaggio restano {{modules}} quadretti, cioè 44 byte da otto. Un byte è un numero da 0 a 255. Qui la macchia vale come scura. Un byte diventa quindi sbagliato appena essa copre uno dei suoi quadretti chiari.",
+        "line": "Ecco l’idea con due numeri. Diventano una retta, e se ne spediscono sei punti. Due bastano per ritrovare la retta. Gli altri quattro sono di riserva.",
+        "rule": "Ecco quanto può mancare. Un byte perso in un posto noto costa un byte di controllo. Uno sbagliato di cui nessuno sa nulla ne costa due. Per la retta d = 4 e p = 0.",
+        "rule_numbers": "Al livello H d = 28 e p = 0. Fanno 14 byte sbagliati, il 31,8 % dei 44. Al livello L d = 10 e p = 2, quindi 4. Se i posti sono noti e se ne va più della metà dei byte di controllo, la norma chiede p = 3. Allora al livello H possono mancare 25 byte.",
+        "field": "Il codice QR calcola con i byte, e ogni risultato dev’essere di nuovo un byte. Perciò ha regole sue. Si somma bit per bit: uguali danno 0, diversi 1. Sottrarre è lo stesso. Moltiplicando, ciò che supera gli otto bit viene ripiegato con la seconda regola. La divisione riesce sempre esatta, tranne che per zero.",
+        "word": "Così nascono i byte di controllo. I byte del testo sono i coefficienti di un polinomio m. Dietro si lascia posto per altri d byte, e lì va il resto della divisione per g. Così l’intera parola c si divide per g senza resto.",
+        "values": "Leggendo, si mettono nella parola letta gli stessi d numeri. Se tutto è giusto, viene sempre zero. Altrimenti i valori S dipendono solo dagli errori, perché il testo dà zero. Da d valori si trovano i posti e le grandezze degli errori, due incognite per errore.",
+        "elsewhere": "Irving Reed e Gustave Solomon descrissero questi codici nel 1960. Con il CD entrarono nelle case nel 1982. L’azienda Denso Wave sviluppò il codice QR nel 1994 per pezzi di automobili."
+      },
+      "computed": {
+        "reader": "La pagina scrive un vero codice QR di grandezza 2 e lo legge secondo le regole della norma: cercare gli angoli, leggere il livello, raccogliere 44 byte, riparare gli errori, restituire il testo. Il programma libero ZXing è arrivato quasi allo stesso raggio nel posto di partenza; in un altro posto ha rinunciato prima. Provi anche con il suo telefono.",
+        "locator": "Questo polinomio si annulla proprio dove un byte è sbagliato. Il metodo di Berlekamp e Massey trova il più corto che si accorda ai valori S. Poi una formula di Forney dice che cosa cambiare in ogni posto. Alla fine si controlla che ora venga zero dappertutto.",
+        "corners": "Per gli angoli vale una regola di questa pagina: un angolo è trovato finché il suo motivo di 1, 1, 3, 1 e 1 quadretti resta in una riga e in una colonna che passano per il suo centro. La norma indica il motivo, ma non dice quanto ne può mancare. I programmi veri possono decidere diversamente.",
+        "left_out": "È tralasciata la fotocamera: l’immagine è piana, nitida e illuminata in modo uniforme. Per evitare grandi superfici vuote, ogni codice QR inverte parte dei suoi quadretti secondo un motivo. La norma ne prova otto e prende il migliore. Qui è sempre lo stesso, e il codice resta leggibile anche così."
+      },
+      "symbols": {
+        "ab": "i due numeri che viaggiano",
+        "x": "numero del punto",
+        "y": "altezza del punto, il numero spedito",
+        "e": "byte persi di cui si conosce il posto",
+        "t": "byte sbagliati in posti ignoti",
+        "d": "numero di byte di controllo",
+        "p": "byte di controllo tenuti solo per riconoscere un caso senza speranza",
+        "uv": "due byte",
+        "xor": "o l’uno o l’altro, non entrambi",
+        "alpha": "il byte 2; le sue potenze percorrono tutti i byte tranne 0",
+        "g": "il polinomio per cui si divide, uguale per ogni codice dello stesso livello",
+        "c": "l’intera parola, 44 byte",
+        "m": "i byte del testo come polinomio",
+        "z": "la variabile; il suo esponente numera i byte",
+        "mod": "resto della divisione",
+        "S": "valore della parola letta in α elevato a i",
+        "r": "la parola letta come polinomio",
+        "ej": "errore del byte j, zero dove è giusto",
+        "j": "numero di un byte sbagliato, contato dalla fine",
+        "Lambda": "polinomio che indica i posti degli errori"
+      }
+    },
+    "checks": {
+      "cases": {
+        "qrcode": {
+          "low": {
+            "title": "Quattro byte sbagliati al livello L",
+            "setting": "Livello L, macchia di raggio 2,5.",
+            "reads": "La norma calcola questo caso: 10 byte di controllo, 2 dei quali trattenuti, ne lasciano 8 per 4 errori.",
+            "why": "Controlla la regola con i byte di controllo trattenuti. Senza di essi sarebbero 5."
+          },
+          "quarter": {
+            "title": "Un quarto al livello Q",
+            "setting": "Livello Q, la macchia come all’inizio.",
+            "reads": "Denso Wave: di 200 byte se ne possono riparare 50, cioè il 25 %. Corrisponde al livello Q.",
+            "why": "Controlla che anche i 44 byte di qui sopportino un quarto di errori: 11."
+          },
+          "modules": {
+            "title": "Quadretti per il messaggio",
+            "setting": "Il codice senza macchia.",
+            "reads": "Tabella 1 della norma: dai 25 per 25 quadretti se ne tolgono 235 per i motivi fissi e 31 per l’indicazione del livello.",
+            "why": "Conta i quadretti che restano nel codice disegnato: 359, cioè 44 byte e 7 quadretti di resto."
+          },
+          "thirty": {
+            "title": "Circa il 30 % al livello H",
+            "setting": "Livello H, macchia di raggio 5,7 nel posto di partenza.",
+            "reads": "Tabella 8 della norma: il livello H ripara circa il 30 %.",
+            "why": "Lascia davvero che la macchia rovini 14 dei 44 byte e legge lo stesso il testo: 31,8 %. La norma arrotonda."
+          },
+          "told": {
+            "title": "Quando il posto è noto",
+            "setting": "Livello H, macchia di raggio 7,9, e il lettore sa dove si trova.",
+            "reads": "La norma: e + 2t ≤ d − p, con p = 3 appena più della metà dei byte di controllo se ne va in byte persi.",
+            "why": "Lascia perdere 25 dei 44 byte e legge lo stesso il testo. Sono quasi il doppio che senza l’indicazione.",
+            "step": "Senza errori ignoti t = 0. Con d = 28 e p = 3 resta e ≤ 25; diviso per 44 fa il 56,8 %."
+          },
+          "two_points": {
+            "title": "Bastano due punti",
+            "setting": "I numeri 4 e 4, arrivano solo i punti 2 e 5.",
+            "reads": "Reed e Solomon (secondo Wikipedia): il lettore forma il polinomio da k degli n valori. Qui k = 2.",
+            "why": "Controlla che due punti su sei restituiscano entrambi i numeri. È mostrato b.",
+            "step": "Il punto 2 ha altezza 12, il punto 5 altezza 24. In tre passi la retta sale di 12, quindi di 4 a passo. Allora a = 12 − 2 · 4 = 4."
+          }
+        }
+      },
+      "symbols": {
+        "qrcode_t": "byte sbagliati in posti ignoti",
+        "qrcode_d": "numero di byte di controllo",
+        "qrcode_p": "byte di controllo tenuti solo per riconoscere un caso senza speranza",
+        "qrcode_e": "byte persi di cui si conosce il posto",
+        "qrcode_n": "tutti i byte del codice",
+        "qrcode_A": "quadretti per lato",
+        "qrcode_B": "quadretti dei motivi fissi",
+        "qrcode_C": "quadretti per l’indicazione del livello",
+        "qrcode_D": "quadretti per il messaggio",
+        "qrcode_b": "salita della retta da punto a punto",
+        "qrcode_yx": "altezza del punto x"
+      }
+    }
+  }
+}

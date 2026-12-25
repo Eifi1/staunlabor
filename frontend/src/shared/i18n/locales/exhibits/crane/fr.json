@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "crane": {
+      "at": {
+        "site": "Sur un chantier se dresse une grue à tour : devant, une flèche de 50 m ; derrière, une courte avec des blocs de béton. Rien ne pend au crochet pour l’instant. Pourquoi la grue ne tombe-t-elle pas en arrière ? Et pourquoi ne tombe-t-elle pas en avant quand une charge pend très loin ?",
+        "page": "Ici, vous accrochez des charges, vous les éloignez et vous changez le contrepoids. Une flèche montre où tout le poids de la grue appuie sur sa base. S’il tombe à côté de la base, la grue bascule."
+      },
+      "view_scene": "La grue de côté avec contrepoids, chariot et charge, et à côté sa base agrandie avec tout le poids sous forme de flèche",
+      "view_chart": "Charge selon la portée : ce que permet la courbe de charge, la charge pour laquelle rien ne tire sur la tour et celle qui fait basculer la grue",
+      "view_trick": "Trois barres : le moment sur la tour, de la grue vide à la grue pleine, sans contrepoids, avec un contrepoids pour la flèche seule et avec celui de la fiche technique",
+      "play": {
+        "title": "Chargez la grue",
+        "hint": "« Vide », « Tour à zéro » et « Pleine » n’accrochent rien, la charge qui équilibre ou la plus grande charge permise pour la portée choisie.",
+        "hang_none": "Vide",
+        "hang_even": "Tour à zéro",
+        "hang_full": "Pleine",
+        "base": "Largeur de la base",
+        "caption": "La tour est dessinée plus courte pour que l’on voie la base. Une grue qui bascule est dessinée au début de sa chute. À plus de 3,4 m du milieu, la flèche du poids reste au bord.",
+        "load": "Charge",
+        "load_hint": "Ce qui pend au crochet. Le repère indique ce que permet la courbe de charge à cette portée.",
+        "reach": "Portée",
+        "reach_hint": "La distance entre la tour et le chariot avec la charge.",
+        "counter": "Contrepoids",
+        "counter_hint": "Les blocs de béton à l’arrière. Les repères : 7,3 t équilibrent la flèche seule, 11,2 t sont celles de la fiche technique.",
+        "ballast": "Lest sur la base",
+        "ballast_hint": "Du poids en bas, au milieu. Il ne change pas ce qui tire sur la tour, mais rend le basculement plus difficile.",
+        "status": {
+          "back": "La grue est tirée en arrière, avec {{tm}} t·m. Son poids agit {{x}} m derrière le milieu : elle tient debout.",
+          "front": "La grue est tirée en avant, avec {{tm}} t·m. Son poids agit {{x}} m devant le milieu : elle tient debout.",
+          "even": "La charge et le contrepoids s’équilibrent : rien ne tire sur la tour et le poids agit juste au milieu.",
+          "falls_back": "La grue bascule en arrière : son poids agit {{x}} m derrière le milieu, à côté de la base.",
+          "falls_front": "La grue bascule en avant : son poids agit {{x}} m devant le milieu, à côté de la base.",
+          "over": "La charge dépasse la courbe de charge : ici, {{allowed}} t sont permises."
+        },
+        "moment": "Moment sur la tour",
+        "to_back": "en arrière",
+        "to_front": "en avant",
+        "reserve": "Manque avant de basculer",
+        "fallen": "elle bascule",
+        "allowed": "Permis à cette portée",
+        "tips": "Bascule en avant dès",
+        "tips_bare": "bascule même vide",
+        "tips_far": "plus de 8 t",
+        "even": "Tour à zéro avec",
+        "even_none": "tire en avant même vide",
+        "even_far": "plus que permis",
+        "weight": "Poids total",
+        "least": "Contrepoids minimal",
+        "most": "Contrepoids maximal",
+        "inset": "La base, 5 fois plus grande",
+        "rear": "arrière",
+        "front": "avant",
+        "off_middle": "à {{x}} m du milieu",
+        "counter_label": "Contrepoids {{t}} t",
+        "load_label": "Charge {{t}} t, à {{m}} m"
+      },
+      "chart": {
+        "tips": "La grue bascule en avant",
+        "allowed": "Permis ; cercles : fiche technique",
+        "even": "Rien ne tire sur la tour",
+        "axis_load": "Charge, t",
+        "axis_reach": "Portée, m",
+        "caption": "Le point est votre charge. Plus elle pend loin, moins elle peut peser. Une courbe manque là où elle dépasserait 8 t ou passerait sous zéro."
+      },
+      "trick": {
+        "none": "Sans contrepoids",
+        "jib": "{{t}} t : équilibre la flèche seule",
+        "half": "{{t}} t : équilibre aussi la moitié de la charge",
+        "caption": "Moment sur la tour en t·m, en arrière à gauche, en avant à droite. Chaque barre va de la grue vide, chariot près de la tour, à la grue pleine."
+      },
+      "sweet": {
+        "trick": "L’astuce : le contrepoids est trop lourd exprès. Il équilibre non seulement la flèche, mais aussi la moitié du maximum qui y pend, chariot et crochet compris. La grue vide est donc tirée en arrière, la grue pleine en avant, et à peu près aussi fort.",
+        "numbers": "De la grue vide à la grue pleine, le moment sur la tour change toujours d’environ 84 t·m ; aucun contrepoids n’y peut rien. Il ne peut que décaler la plage. Avec 7,3 t, elle va de 1 à 85 t·m en avant ; avec 11,2 t, de 42 en arrière à 43 en avant (arrondi). La plus forte traction sur la tour est ainsi réduite de moitié.",
+        "real": "Voilà pourquoi la grue ne bascule pas : vide ou pleine, son poids agit au plus à un bon mètre du milieu, et la base s’étend jusqu’à 1,9 m. Dans ce modèle, sans vent et sans lest sur la base, elle tomberait en avant même vide sans contrepoids, et avec 7,3 t en levant la pleine charge."
+      },
+      "model": {
+        "intro": "Un poids fait tourner d’autant plus fort qu’il pend loin. Ce moment est la masse multipliée par la distance. Il est donné ici en tonnes-mètres : 1 t·m correspond à 9,81 kN·m.",
+        "moment": "Sur la tour, la flèche et la charge tirent en avant, le contrepoids tire en arrière. Un signe moins veut dire en arrière.",
+        "numbers": "À vide, chariot près de la tour, c’est 42 t·m en arrière ; à pleine charge, 43 t·m en avant. Quand le chariot vide s’éloigne, la traction en arrière diminue : à 30 m, elle est de 30 t·m.",
+        "curve_intro": "La fiche technique d’une grue dit combien elle peut lever à quelle portée : ici 5 t jusqu’à 15,8 m, mais seulement 1,3 t à 50 m.",
+        "curve": "Derrière le tableau se cache une règle simple : charge, chariot et crochet ne doivent pas dépasser ensemble un certain moment.",
+        "curve_numbers": "Avec C = 85,5 t·m et 0,41 t pour le chariot et le crochet, cette règle retrouve les 14 valeurs du tableau à 15 kg près. Les deux nombres sont calculés à partir des deux bouts de la courbe ; la fiche technique ne les donne pas.",
+        "edge_intro": "C’est en bas que se décide si la grue tient debout. On imagine tout son poids en un seul endroit : là où tous les moments s’annulent.",
+        "edge": "Cet endroit est à la distance x du milieu. Tant qu’il est au-dessus de la base, la grue tient debout. S’il atteint un bord, elle commence à basculer par-dessus.",
+        "edge_numbers": "À vide, c’est au plus 1,03 m en arrière ; à pleine charge, au plus 1,02 m en avant ; le bord est à 1,9 m. À 50 m de portée, la grue du modèle bascule dès 2,07 t ; 1,30 t sont permises. Elle tient debout vide et pleine avec 8,3 à 15,1 t de contrepoids.",
+        "out": "Ne sont pas dans le modèle : le vent, une charge qui se balance, donne des à-coups ou se décroche, le sol qui cède et la tour qui plie. Ce qui manque ici avant le basculement ne dit donc rien de la sécurité d’une vraie grue."
+      },
+      "computed": {
+        "source": "Les charges, les portées, le contrepoids et la largeur de la base viennent de la fiche technique d’une grue Liebherr (85 EC-B 5 FR.tronic) avec une flèche de 50 m. Elle ne dit pas avec quelle force la flèche elle-même tire en avant.",
+        "half": "La page le fixe par une règle de la Wikipédia allemande : à mi-charge de la flèche, il ne doit pas y avoir de moment sur la tour. Cela donne 80,5 t·m.",
+        "tips_intro": "Pour le basculement, on additionne les moments autour du bord avant : à gauche ce qui fait tourner en avant, à droite ce qui retient.",
+        "tips": "En isolant m, on obtient la charge à laquelle la grue bascule. Pour le bord arrière, on fait de même.",
+        "assumed": "Trois choses sont supposées : le contrepoids agit 11 m derrière la tour, à peu près là où la fiche dessine les blocs. Sans contrepoids, lest ni crochet, la grue pèse 29 t, à peu près la somme de la liste de colisage pour une tour de 43,5 m. Et la flèche est perpendiculaire à un côté de la base, là où le bord est le plus proche."
+      },
+      "symbols": {
+        "M": "moment sur la tour, positif en avant",
+        "M0": "moment avec lequel la grue elle-même tire en avant",
+        "m": "charge au crochet",
+        "mT": "chariot et crochet, 0,41 t",
+        "r": "portée de la charge",
+        "G": "contrepoids",
+        "a": "bras de levier du contrepoids, 11 m",
+        "C": "plus grand moment de charge permis, 85,5 t·m",
+        "x": "distance du poids total au milieu, positive en avant",
+        "W": "poids total de la grue avec sa charge, en masse",
+        "b": "largeur de la base",
+        "G0": "contrepoids de la fiche technique, 11,2 t",
+        "m_tips": "charge à laquelle la grue bascule en avant",
+        "mK": "la grue sans contrepoids, lest ni crochet, 29 t",
+        "B": "lest sur la base"
+      }
+    },
+    "checks": {
+      "cases": {
+        "crane": {
+          "thirty": {
+            "title": "Charge permise à 30 m : 2,43 t",
+            "setting": "La grue avec 2,43 t au crochet, à 30 m.",
+            "reads": "La charge permise à une portée de 30 m.",
+            "why": "Vérifie la courbe de charge avec le tableau du fabricant. À la main : 85,47/30 − 0,41 = 2,44 t, 10 kg de plus que dans le tableau."
+          },
+          "twenty": {
+            "title": "Charge permise à 20 m : 3,85 t",
+            "setting": "La grue avec 3,85 t au crochet, à 20 m.",
+            "reads": "La charge permise à une portée de 20 m.",
+            "why": "Vérifie la courbe à un deuxième endroit. À la main : 85,47/20 − 0,41 = 3,86 t, 14 kg de plus que dans le tableau."
+          },
+          "half": {
+            "title": "Tour à zéro à 50 m : 0,45 t",
+            "setting": "La grue avec 0,45 t au bout de la flèche.",
+            "reads": "La charge pour laquelle il n’y a pas de moment sur la tour.",
+            "why": "Vérifie la règle de la mi-charge. À 50 m, la flèche porte au plus 1,30 t, et 0,41 t de chariot et de crochet ; la moitié fait 0,85 t, soit 0,45 t sans chariot ni crochet."
+          },
+          "full": {
+            "title": "À pleine charge : 42,7 t·m en avant",
+            "setting": "1,30 t au bout de la flèche, à 50 m.",
+            "reads": "Le moment sur la tour.",
+            "why": "Vérifie le moment de la grue pleine. Il doit valoir la moitié du moment de charge, car le contrepoids porte l’autre moitié.",
+            "step": "À la moitié du moment de charge, le moment sur la tour est nul. De la moitié au total s’ajoute encore une fois la moitié : 85,47/2 = 42,7 t·m."
+          },
+          "forwards": {
+            "title": "Bascule en avant dès 2,07 t",
+            "setting": "2,07 t au bout de la flèche : le poids agit juste au-dessus du bord avant.",
+            "reads": "La charge à partir de laquelle la grue bascule en avant.",
+            "why": "Vérifie le bord avant par les moments autour de lui. Les 11 m et les 29 t sont des hypothèses de la page.",
+            "step": "Ce qui retient en arrière : 29 · 1,9 + 11,2 · 12,9 = 199,6 t·m. La flèche en prend 80,5. Le reste, divisé par 48,1 m, fait 2,48 t, soit 2,07 t sans chariot ni crochet."
+          },
+          "backwards": {
+            "title": "Vide, bascule en arrière dès 15,1 t de contrepoids",
+            "setting": "La grue vide, le chariot près de la tour, 15,1 t de contrepoids : le poids agit juste au-dessus du bord arrière.",
+            "reads": "Le plus grand contrepoids avec lequel la grue vide tient debout.",
+            "why": "Vérifie le bord arrière. Ici aussi, les 11 m et les 29 t sont des hypothèses de la page.",
+            "step": "Ce qui retient en avant : 29 · 1,9 + 80,5 + 0,41 · 4,3 = 137,3 t·m. Le contrepoids pend 9,1 m derrière le bord : 137,3/9,1 = 15,1 t."
+          }
+        }
+      },
+      "symbols": {
+        "crane_m": "charge permise",
+        "crane_mT": "chariot et crochet, 0,41 t",
+        "crane_C": "plus grand moment de charge permis, 85,5 t·m",
+        "crane_r": "portée",
+        "crane_even": "charge pour laquelle rien ne tire sur la tour",
+        "crane_M": "moment sur la tour, positif en avant",
+        "crane_M0": "moment avec lequel la grue elle-même tire en avant, 80,5 t·m",
+        "crane_G": "contrepoids, 11,2 t",
+        "crane_a": "bras de levier du contrepoids, 11 m",
+        "crane_tips": "charge à laquelle la grue bascule",
+        "crane_mK": "la grue sans contrepoids ni crochet, 29 t",
+        "crane_h": "moitié de la largeur de la base, 1,9 m",
+        "crane_Gmost": "contrepoids avec lequel la grue vide bascule"
+      }
+    }
+  }
+}

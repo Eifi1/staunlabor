@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "chromatography": {
+      "at": {
+        "stroke": "En una tira de papel hay un trazo de rotulador negro. La tira tiene el pie en el agua y el trazo queda justo por encima. El agua sube por el papel, llega al trazo y se lleva su color. Por el camino, el negro se convierte en azul, rojo y amarillo.",
+        "pens": "Puede elegir entre cuatro rotuladores, dos de ellos negros. En el papel parecen iguales, pero su mezcla es distinta. El agua muestra cuál era. Las mezclas son inventadas; los rotuladores reales tienen otras. Esto solo funciona con tinta soluble en agua: el trazo de un rotulador permanente se queda donde está.",
+        "tsvet": "Hacia 1900 el botánico Mijaíl Tsvet separó así los colorantes de las hojas, en carbonato de calcio en vez de en papel. En 1906 llamó al método cromatografía en letra impresa, escritura de colores. En los laboratorios, otras formas han sustituido hoy casi siempre al papel, por ejemplo capas finas sobre placas."
+      },
+      "view_strip": "Una tira de papel en un vaso de agua con los colorantes del rotulador; al lado, a la misma altura, las moléculas de cada colorante bajo su curva de campana",
+      "view_trick": "Gráfico según el recorrido del agua: la distancia entre dos manchas es una recta, su anchura una curva cada vez más plana",
+      "dyes": {
+        "blue": "Azul",
+        "red": "Rojo",
+        "yellow": "Amarillo",
+        "turquoise": "Turquesa",
+        "violet": "Violeta",
+        "orange": "Naranja"
+      },
+      "scene": {
+        "water": "agua",
+        "rf": "Rf {{rf}}",
+        "scale": "mm"
+      },
+      "chart": {
+        "gap": "distancia",
+        "width": "anchura",
+        "apart": "separados",
+        "way": "recorrido del agua más allá del trazo, mm",
+        "caption": "El azul y el rojo del rotulador negro: la distancia entre las dos manchas y su anchura media. En la zona gris, la distancia es al menos una vez y media la anchura."
+      },
+      "play": {
+        "title": "Un trazo en el agua que sube",
+        "hint": "Deje subir el agua. En cada segundo pasan dos minutos. Compare después los dos rotuladores negros.",
+        "draw": "Nuevo sorteo",
+        "to_apart": "Hasta separarse",
+        "pen": "Rotulador",
+        "pens": {
+          "black": "negro",
+          "other": "negro, otro",
+          "green": "verde",
+          "red": "rojo"
+        },
+        "time": "Tiempo en el agua",
+        "time_hint": "El agua va cada vez más despacio: para el doble de altura necesita cuatro veces más tiempo.",
+        "hold": "Agarre al papel",
+        "hold_hint": "Otro papel u otro líquido. Con 2, cada colorante se adhiere el doble de tiempo de lo normal aquí; con 0,5, la mitad.",
+        "stroke": "Anchura del trazo",
+        "stroke_hint": "Cada mancha es desde el principio tan ancha como el trazo.",
+        "step": "Recorrido por sorteo",
+        "step_hint": "Tras cada trozo de recorrido de esta longitud, el azar decide de nuevo si una molécula avanza con el agua. El medio milímetro es un supuesto. Cuanto más corto el trozo, más estrechas las manchas.",
+        "caption": "A la izquierda, la tira en su vaso. A la derecha, a la misma altura, los colorantes uno por uno: los puntos son moléculas sorteadas, la curva es el cálculo. La escala cuenta desde el trazo. Rf es la parte del recorrido del agua que logra un colorante.",
+        "way_tile": "Agua más allá del trazo",
+        "dye_tile": "{{dye}}, recorrido",
+        "rf_note": "Rf {{rf}}",
+        "gap_tile": "Distancia de los dos más próximos",
+        "width_tile": "Su anchura media",
+        "resolution_tile": "Resolución Rs",
+        "apart_tile": "Todos separados tras",
+        "status": {
+          "start": "El trazo aún está seco. Deje subir el agua.",
+          "below": "El agua está a {{front}} mm de altura y aún no ha llegado al trazo.",
+          "single": "El agua ha pasado el trazo en {{way}} mm. Este rotulador tiene un solo colorante: su mancha mide {{width}} mm de ancho y sigue siendo una.",
+          "together": "El agua ha pasado el trazo en {{way}} mm. Los dos colorantes más próximos aún se mezclan: {{gap}} mm de distancia, {{width}} mm de anchura, un {{percent}} % de cada uno en el lado equivocado.",
+          "apart": "El agua ha pasado el trazo en {{way}} mm y todos los colorantes están separados. Los dos más próximos distan {{gap}} mm y miden {{width}} mm de ancho.",
+          "never": "Con estos ajustes no se separan en los 40 minutos de esta tira."
+        }
+      },
+      "model": {
+        "intro": "El papel está hecho de fibras con huecos finos entre ellas, y por ellos sube el agua. Una molécula de colorante está por turnos en el agua y en el papel. En el agua avanza con ella, en el papel se queda quieta. El tiempo que se adhiere es distinto en cada colorante.",
+        "front": "El agua sube como la raíz cuadrada del tiempo (ley de Lucas y Washburn). Para el doble de altura necesita cuatro veces más tiempo.",
+        "front_numbers": "Para un papel de cromatografía corriente se indican 130 mm en 30 minutos. Los primeros 65 mm los recorre el agua ya en 7,5 minutos. El trazo está 15 mm por encima del agua, que lo alcanza a los 24 segundos.",
+        "rf": "k compara el tiempo en el papel con el tiempo en el agua. De ahí sale Rf, la parte del tiempo en el agua. El centro de una mancha llega Rf veces tan lejos como el agua.",
+        "rf_numbers": "El azul de esta página tiene un Rf de 0,70, el rojo de 0,50 y el amarillo de 0,30. Cuando el agua ha pasado el trazo en 100 mm, los colores están a 70, 50 y 30 mm. Estos valores son inventados: no se encontró ninguna tabla para colorantes reales de rotulador en papel con agua. Los valores reales dependen también del papel, del líquido y de la temperatura.",
+        "walk": "No todas las moléculas de un colorante llegan igual de lejos. La página divide el recorrido en trozos de medio milímetro. En cada trozo el azar decide por cada molécula: con probabilidad Rf avanza con el agua, si no, se queda. También Martin y Synge dividieron para su teoría el recorrido en trozos, en los que la sustancia se reparte entre ambos lados. El medio milímetro es aquí un supuesto, y de él depende la anchura de las manchas.",
+        "width": "La anchura de una mancha, contada como cuatro desviaciones típicas: dentro está el 95 % de las moléculas. Bajo la raíz están la anchura del trazo y lo que añade el azar.",
+        "width_numbers": "Cuando el agua ha pasado el trazo en 100 mm, son 200 sorteos. El azul mide entonces 13,1 mm de ancho y el rojo 14,3 mm. Tras una cuarta parte de ese recorrido eran 6,8 y 7,3 mm, ya algo más de la mitad.",
+        "resolution": "La resolución Rs compara la distancia entre dos manchas con su anchura media. A partir de 1,5 esta página las llama separadas: entonces queda aún un 0,13 % de cada colorante en el lado del otro.",
+        "resolution_numbers": "Con estos supuestos, el rotulador negro queda separado tras 26 minutos, cuando el agua ha pasado el trazo en 105 mm. El verde tarda 3 minutos, porque sus dos colorantes se adhieren de forma muy distinta."
+      },
+      "computed": {
+        "system": "Las manchas salen directamente de las fórmulas, sin pequeños pasos de tiempo. Los puntos de al lado están sorteados, 150 moléculas por colorante. Cada una tiene su propio sorteo para cada trozo de recorrido. Deberían llenar la curva de la fórmula.",
+        "lot": "El lugar de una molécula: su sitio en el trazo más todos los trozos en los que el azar la dejó avanzar.",
+        "tail": "La parte de una curva de campana que queda más allá del límite. El límite está donde ambas manchas quedan a igual número de desviaciones típicas, a saber, 2 Rs.",
+        "cling": "Por qué un colorante se adhiere al papel dentro del agua es algo que esta página no responde. El sitio web Chemguide escribe que no encontró ninguna explicación sencilla para el agua. Aquí solo se dice con qué fuerza se adhiere.",
+        "left_out": "En el modelo cada trozo de recorrido cuenta lo mismo. En la realidad el agua se frena al subir y los trozos no son todos iguales. También se dejan fuera la gravedad, la evaporación, el color que se corre hacia los lados y las colas que las manchas reales suelen arrastrar."
+      },
+      "sweet": {
+        "trick": "¿Por qué el agua separa los colores en vez de solo emborronarlos? La distancia entre dos manchas crece con el recorrido, su anchura solo con la raíz cuadrada del recorrido. Que el azul avance más a menudo que el rojo cuenta en cada trozo. La buena y la mala suerte de una molécula se compensan en parte a lo largo de muchos sorteos.",
+        "numbers": "Tras 25 mm de recorrido del agua, el azul y el rojo distan 5 mm y miden 7,1 mm de ancho: se mezclan. Tras 100 mm distan 20 mm con una anchura de 13,7 mm. Un recorrido más largo separa mejor, aunque las manchas se ensanchen.",
+        "hold": "Demasiado fuerte es aquí tan malo como demasiado flojo. Si todo se adhiere cuatro veces más tiempo, o solo la cuarta parte, los tres colorantes del rotulador negro no están separados en el modelo ni siquiera tras 40 minutos.",
+        "black": "¿Y de qué está hecha la tinta negra? Puede ser una mezcla de colorantes de colores. Cada uno absorbe una parte de la luz, y donde todos se superponen apenas queda nada. Cuáles son cambia de un rotulador a otro."
+      },
+      "symbols": {
+        "h": "altura del agua en el papel",
+        "t": "tiempo en el agua",
+        "Rf": "parte del tiempo que un colorante está en el agua",
+        "k": "tiempo en el papel dividido por tiempo en el agua",
+        "x": "recorrido del centro de una mancha",
+        "l": "recorrido del agua más allá del trazo",
+        "w": "anchura de una mancha",
+        "s": "anchura del trazo, 2",
+        "delta": "recorrido por sorteo, 0,5",
+        "Rs": "resolución de dos manchas",
+        "xs": "recorridos de las dos manchas",
+        "ws": "anchuras de las dos manchas",
+        "y": "lugar de una molécula por encima del centro del trazo",
+        "y0": "su sitio en el trazo al principio",
+        "n": "número de sorteos hasta ahora",
+        "z": "1 si avanza en el sorteo i, si no 0",
+        "q": "parte de cada colorante en el lado equivocado",
+        "u": "distancia al centro en desviaciones típicas"
+      }
+    },
+    "checks": {
+      "cases": {
+        "chromatography": {
+          "water": {
+            "title": "Tras 7,5 minutos: 65 mm",
+            "setting": "Rotulador negro, 7,5 minutos.",
+            "reads": "Espinosa et al.: en el papel el agua sube 130 mm en 30 minutos. Kalish et al.: el recorrido del agua es proporcional a la raíz cuadrada del tiempo.",
+            "why": "Comprueba cómo sube el agua: una cuarta parte del tiempo, la mitad de la altura. Exacto salvo redondeos."
+          },
+          "held": {
+            "title": "Tres veces más tiempo en el papel: 25 mm",
+            "setting": "Rotulador rojo, agarre al papel 3, el agua 100 mm más allá del trazo.",
+            "reads": "Wikipedia: de k, el tiempo en el papel en relación con el tiempo en el agua, sale R = 1/(1 + k). Rf es el recorrido de la sustancia dividido por el del agua.",
+            "why": "Comprueba hasta dónde llega una mancha. Con k = 3 el colorante está en el agua una cuarta parte del tiempo. Exacto salvo redondeos."
+          },
+          "tosses": {
+            "title": "Cien lanzamientos de moneda: 10 mm de ancho",
+            "setting": "Rotulador rojo, trazo sin anchura, 0,5 mm por sorteo, el agua 50 mm más allá del trazo.",
+            "reads": "LibreTexts: las partículas se quedan o avanzan, y la banda se convierte en una curva de campana; su anchura son cuatro desviaciones típicas. Wikipedia: la varianza de n sorteos con probabilidad p es n p (1 − p).",
+            "why": "Comprueba las moléculas sorteadas con la fórmula, 20 series de 150. Su anchura oscila en torno a un 1,3 %; se admite un 4 %.",
+            "step": "50 mm son 100 sorteos. El rojo avanza con probabilidad ½, como con una moneda. La desviación típica es √(100 · ½ · ½) = 5 trozos, es decir, 2,5 mm, y cuatro veces eso es la anchura."
+          },
+          "neighbours": {
+            "title": "El azul junto al rojo: resolución 1,48",
+            "setting": "Rotulador negro, trazo sin anchura, 0,5 mm por sorteo, el agua 100 mm más allá del trazo.",
+            "reads": "LibreTexts: la resolución es el doble de la distancia dividido por la suma de las dos anchuras.",
+            "why": "Comprueba lo bien separadas que están dos manchas: 20 mm de distancia con anchuras de 12,96 y 14,14 mm. Exacto salvo redondeos."
+          },
+          "four_times": {
+            "title": "Cuatro veces más lejos: el doble de bien separados",
+            "setting": "Rotulador verde, trazo sin anchura, 0,5 mm por sorteo, el agua 120 mm más allá del trazo.",
+            "reads": "LibreTexts: la resolución crece con la raíz cuadrada del número de platos, y el número de platos con la longitud.",
+            "why": "Comprueba el truco de la página: a 30 mm la resolución es 1,69 a mano, a 120 mm el doble. Exacto salvo redondeos."
+          },
+          "overlap": {
+            "title": "Resolución 1,5: un 0,13 % en el lado equivocado",
+            "setting": "Rotulador verde, trazo de 0,8 mm de ancho, 0,5 mm por sorteo, el agua 24 mm más allá del trazo.",
+            "reads": "LibreTexts: con dos manchas iguales y una resolución de 1,50 solo se solapa un 0,13 %.",
+            "why": "Comprueba desde cuándo se llaman separados los colorantes aquí. La fuente da dos cifras, el cálculo un 0,135 %; se admite un 5 %."
+          }
+        }
+      },
+      "symbols": {
+        "chromatography_h": "altura del agua",
+        "chromatography_x": "recorrido del centro de la mancha",
+        "chromatography_l": "recorrido del agua más allá del trazo",
+        "chromatography_k": "tiempo en el papel dividido por tiempo en el agua, 3",
+        "chromatography_w": "anchura de la mancha",
+        "chromatography_delta": "recorrido por sorteo, 0,5",
+        "chromatography_n": "número de sorteos, 100",
+        "chromatography_R": "probabilidad de avanzar, ½",
+        "chromatography_Rs": "resolución de dos manchas",
+        "chromatography_xs": "recorridos de las dos manchas",
+        "chromatography_ws": "anchuras de las dos manchas",
+        "chromatography_q": "parte de cada colorante en el lado equivocado"
+      }
+    }
+  }
+}

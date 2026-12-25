@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "raindrop": {
+      "at": {
+        "drops": "Cuatro gotas de agua empiezan a caer a la vez: la suya, una grande de 5 mm, una de llovizna de 0,5 mm y otra igual a la suya, pero que cae sin aire.",
+        "try": "Usted elige el tamaño de su gota y la altura desde la que cae, y la suelta. Al lado la ve ampliada, con las dos fuerzas que tiran de ella: su peso y la resistencia del aire.",
+        "shape": "Las grandes y las pequeñas llegan a velocidades distintas. Pero que una gota caiga de un tejado o de una nube apenas cambia nada."
+      },
+      "view_scene": "Cuatro gotas que caen una junto a otra y la propia ampliada, con su peso y la resistencia del aire",
+      "view_chart": "La velocidad de las gotas según la distancia que han caído",
+      "view_trick": "La velocidad final según el tamaño de la gota, con las mediciones de 1949",
+      "play": {
+        "title": "Dejar caer gotas",
+        "hint": "Elija un tamaño y una altura y suelte las gotas. Compare el tejado con la nube.",
+        "eaves": "Del tejado, 10 m",
+        "cloud": "De la nube, 2 km",
+        "size": "Diámetro",
+        "size_hint": "El de una bola con la misma cantidad de agua. A la izquierda del todo, una gotita de nube de 0,02 mm; las marcas son la llovizna, una gota de lluvia corriente y una grande. La página termina en 6 mm: las mayores se rompen con facilidad.",
+        "height": "Altura de caída",
+        "height_hint": "Las marcas son el borde de un tejado, 10 m, y una nube, 2000 m.",
+        "caption": "A la izquierda, las gotas en su camino, dibujadas más grandes de lo que son. A la derecha, su gota ampliada: las flechas son su peso y la resistencia del aire; cuanto más rápido cae, más la aplasta el aire.",
+        "ground_tile": "En el suelo",
+        "bare_tile": "En el suelo sin aire",
+        "end_tile": "Velocidad final",
+        "nearly_tile": "Caída hasta el 95 %",
+        "time_tile": "Tiempo de caída",
+        "shape_tile": "Altura entre anchura",
+        "droplets_tile": "Gotitas de nube que contiene",
+        "mass_tile": "Masa",
+        "status": {
+          "ready": "Una gota de {{d}} mm, a {{h}} m del suelo. Suéltela.",
+          "gaining": "{{v}} km/h, y sigue acelerando: su peso es mayor que la resistencia del aire.",
+          "carried": "{{v}} km/h: la resistencia del aire casi equilibra su peso. Apenas irá ya más rápido.",
+          "landed": "En el suelo tras {{t}}, a {{v}} km/h. Sin aire serían {{bare}} km/h, tras {{bare_t}}.",
+          "landed_short": "En el suelo tras {{t}}, a {{v}} km/h. El camino era demasiado corto para su velocidad final de {{end}} km/h. Sin aire serían {{bare}} km/h, tras {{bare_t}}."
+        }
+      },
+      "scene": {
+        "bare": "sin aire",
+        "drag": "Resistencia del aire",
+        "share": "{{share}} % del peso",
+        "weight": "Peso"
+      },
+      "film": {
+        "faster": "Cámara rápida: {{k}} veces más rápido",
+        "slower": "Cámara lenta: {{k}} veces más lento",
+        "real": "en tiempo real"
+      },
+      "chart": {
+        "axis_depth": "caídos, en m",
+        "axis_speed": "velocidad en m/s",
+        "caption": "A qué velocidad va una gota después de qué distancia; de un número al siguiente hay diez veces más. Sin aire (a trazos) acelera cada vez más; con aire, apenas ya después de unos metros. El punto es su gota ahora, la línea de puntos la altura desde la que cae."
+      },
+      "trick": {
+        "axis_size": "diámetro en mm",
+        "axis_speed": "velocidad final en m/s",
+        "measured": "medido en 1949",
+        "caption": "La velocidad final según el modelo (línea) y como la midieron Gunn y Kinzer en 1949 (puntos). A trazos: el modelo sin su segundo factor; las bolas grandes caerían en realidad más despacio. El anillo es su gota.",
+        "one_factor": "sin el segundo factor"
+      },
+      "model": {
+        "intro": "Dos fuerzas tiran de la gota: su peso hacia abajo y la resistencia del aire hacia arriba. El peso no cambia; la resistencia crece con la velocidad. Cuando son iguales, la gota ya no acelera. La página usa el modelo de John van Boxel (1997).",
+        "forces": "El peso del agua y la resistencia del aire. La resistencia parte de la ley de Stokes, 3π·d·μ·V, que basta para gotas diminutas; dos factores la hacen mayor para las más grandes.",
+        "stirring": "Detrás de una gota más grande o más rápida el aire ya no se cierra con suavidad: forma remolinos. Cuánto, lo dice el número de Reynolds.",
+        "flattening": "La presión del aire que viene de frente aplasta la gota; la tensión superficial la mantiene redonda. Su cociente es el número de Weber. Van Boxel eligió los tres números a, b y c para que las velocidades coincidan con las mediciones: aquí el modelo está ajustado, no predice.",
+        "numbers": "Para la gota de 2 mm el número de Reynolds es al final 895: la resistencia es 15,9 veces la de Stokes, y el segundo factor la multiplica además por 1,14; con 5 mm, por 2,37. Ahí hay más que el aplastamiento: para gotas grandes el primer factor es demasiado pequeño incluso para una esfera, y el segundo, ajustado, lo compensa.",
+        "small_intro": "En la niebla y las nubes solo queda la ley de Stokes, y la velocidad se puede escribir directamente:",
+        "stokes": "La velocidad final de una gotita diminuta: el doble de grande, cuatro veces más rápida.",
+        "small_numbers": "Una gotita de nube de 0,02 mm baja así a 1,2 cm/s; en aire quieto necesitaría 46 horas para 2 km. Una corriente ascendente débil la mantiene arriba. Hace falta un millón de esas gotitas para una sola gota de lluvia de 2 mm.",
+        "bare": "Sin aire, la gota aceleraría todo el camino: desde 2000 m llegaría a 198 m/s, 713 km/h, sea cual sea su tamaño.",
+        "shape_intro": "Una gota de lluvia nunca tiene forma de lágrima. Las pequeñas son bolas; las grandes son planas por abajo, como un panecillo. La página las dibuja como una bola aplastada, igual por arriba que por abajo:",
+        "shape": "Lo plana que es una gota a su velocidad final: su tensión superficial equilibra la presión del aire y la del agua (según Green, 1975). Esta forma solo se dibuja; en la resistencia, el aplastamiento ya está en el segundo factor.",
+        "shape_numbers": "Una gota de 2 mm tiene de alto el 92 % de su ancho; una de 5 mm, el 71 %. Las gotas de más de unos 6 mm son raras; el aire las infla con facilidad como una bolsa y las rompe."
+      },
+      "computed": {
+        "system": "El modelo es una ecuación diferencial de primer orden para la velocidad; la distancia caída es su suma a lo largo del tiempo.",
+        "motion": "La gota acelera con la aceleración de la gravedad, menos la resistencia del aire por cada kilogramo de agua. Parte del reposo.",
+        "solved": "El navegador calcula el comienzo con el método de Runge y Kutta, mil pasos, veinte veces lo que tardaría una caída libre hasta la velocidad final; después la gota sigue cayendo a velocidad constante. La velocidad final la encuentra dividiendo por la mitad: busca dónde la resistencia es igual al peso. Cuanto menor es la gota, más cortos son los pasos.",
+        "left_out": "Se deja fuera: el viento y las corrientes ascendentes; el aire más ligero de arriba, pues el aire es en todas partes tan denso como en el suelo; que las gotas se evaporan, chocan y se rompen por el camino; que las gotas grandes tiemblan al caer; el empuje del aire. En un chubasco de verdad caen mezcladas gotas de muchos tamaños."
+      },
+      "sweet": {
+        "trick": "La resistencia del aire crece con la velocidad; el peso, no. A los pocos metros son iguales, y la gota sigue cayendo a velocidad constante. Por eso la altura de la nube apenas importa.",
+        "numbers": "Una gota de 2 mm tiene ya el 95 % de su velocidad final después de 5,6 m. Desde el tejado, a 10 m, llega a 23,9 km/h; desde 2 km, a 24,1 km/h. Sin aire serían 713 km/h, y golpearía con 876 veces más energía. En este modelo ninguna gota de hasta 6 mm necesita más de 7,4 m para llegar al 95 %.",
+        "size": "El tamaño sí cuenta: la llovizna de 0,5 mm llega a 7,4 km/h; una gota de 5 mm, a 33 km/h. Pero también eso tiene un límite: el aire aplasta las gotas grandes, que le presentan más superficie, y apenas ninguna cae más rápido que unos 9 m/s. Una bola rígida de 5 mm y del mismo peso llegaría a algo más de 40 km/h, según la fórmula de Faith Morrison para esferas (2013)."
+      },
+      "symbols": {
+        "Fg": "peso de la gota",
+        "Fd": "resistencia del aire",
+        "d": "diámetro de una bola con la misma cantidad de agua",
+        "V": "velocidad de caída",
+        "rhow": "densidad del agua, 1000 kg/m³",
+        "mu": "viscosidad del aire, 18·10⁻⁶ Pa·s",
+        "g": "aceleración de la gravedad, 9,81 m/s²",
+        "Ct": "factor del aire arremolinado",
+        "Cd": "factor de la gota aplastada",
+        "Re": "número de Reynolds: inercia del aire frente a su viscosidad",
+        "rhoa": "densidad del aire, 1,2041 kg/m³ a 20 °C",
+        "We": "número de Weber: presión del aire frente a la tensión superficial",
+        "sigma": "tensión superficial del agua, 0,073 N/m",
+        "abc": "números ajustados: 0,013, 2,28 y 2,12",
+        "Vend": "velocidad final",
+        "v": "velocidad en el suelo sin aire",
+        "h": "altura de caída",
+        "q": "altura de la gota entre su anchura",
+        "rhos": "densidad del agua y del aire",
+        "z": "distancia caída",
+        "t": "tiempo",
+        "factors": "factores del aire arremolinado y de la gota aplastada"
+      }
+    },
+    "checks": {
+      "cases": {
+        "raindrop": {
+          "droplet": {
+            "title": "Una gotita de nube: 1,21 cm/s",
+            "setting": "Una gotita de 0,02 mm, su velocidad final.",
+            "reads": "Las gotitas de menos de 0,05 mm son redondas y el aire fluye con suavidad a su alrededor. Igualando el peso g·ρw·π·d³/6 a la fricción 3π·d·μ·V se obtiene la ley de Stokes, Vt = ρw·g·d²/(18·μ), con μ = 18·10⁻⁶ Pa·s a 20 °C.",
+            "why": "Comprueba las gotas más pequeñas con la ley de Stokes. A mano: 1000 · 9,81 · (20·10⁻⁶)²/(18 · 18·10⁻⁶) = 0,0121 m/s. La página queda un 1 % por debajo, porque su resistencia ya cuenta aquí algo de remolino."
+          },
+          "drizzle": {
+            "title": "Llovizna de 0,5 mm: 2,06 m/s",
+            "setting": "Una gota de 0,5 mm, su velocidad final.",
+            "reads": "Gunn y Kinzer midieron en 1949 206 cm/s para 0,5 mm. Sus mediciones se consideran las más completas y los meteorólogos las usan casi en todas partes. Por debajo de 1 mm el modelo encaja muy bien con ellas.",
+            "why": "Comprueba el modelo con una medición de una gota que todavía sigue redonda: su aplastamiento supone aquí solo un 0,2 %."
+          },
+          "two_mm": {
+            "title": "Una gota de lluvia de 2 mm: 6,49 m/s",
+            "setting": "La gota de la página, su velocidad final.",
+            "reads": "Gunn y Kinzer midieron 649 cm/s para 2,0 mm. Donde más se separan el modelo y la medición es cerca de los 2 mm; allí el modelo es alrededor de un 4 % demasiado rápido.",
+            "why": "Comprueba el lugar donde peor encaja el modelo. La página es un 3,1 % demasiado rápida, menos que el 4 % que indica su autor."
+          },
+          "largest": {
+            "title": "La mayor gota medida, 5,8 mm: 9,17 m/s",
+            "setting": "Una gota de 5,8 mm, su velocidad final.",
+            "reads": "Gunn y Kinzer midieron 917 cm/s para 5,8 mm, el último valor de su serie. Los números del aplastamiento a = 0,013, b = 2,28 y c = 2,12 están ajustados a sus mediciones.",
+            "why": "Comprueba el extremo superior: de 5,0 a 5,8 mm las gotas medidas solo ganaron 0,08 m/s. Como el modelo está ajustado a estas mediciones, la comparación muestra lo bien que asienta el ajuste."
+          },
+          "run_up": {
+            "title": "Hasta el 95 % de la velocidad final: 5,6 m",
+            "setting": "Una gota de 2 mm, soltada desde 10 m.",
+            "reads": "Una gota de 1,0 mm necesita unos 2,2 m para llegar al 95 % de su velocidad final; una de 2,0 mm, unos 5,6 m.",
+            "why": "Comprueba el recorrido de la página, calculado paso a paso, con el cálculo del propio van Boxel con el mismo modelo. También acierta sus 2,2 m para 1 mm."
+          },
+          "no_air": {
+            "title": "Desde 2 km sin aire: 198 m/s",
+            "setting": "La gota de la página desde 2000 m, sin aire.",
+            "reads": "Si un cuerpo cae desde el reposo y se prescinde de la resistencia del aire, su velocidad tras la distancia d es v = √(2·g·d).",
+            "why": "Comprueba el número del que trata la pregunta. A mano: √(2 · 9,81 · 2000) = 198,1 m/s, 713 km/h."
+          }
+        }
+      },
+      "symbols": {
+        "raindrop_V": "velocidad final de la gota",
+        "raindrop_d": "diámetro de una bola con la misma cantidad de agua",
+        "raindrop_mu": "viscosidad del aire",
+        "raindrop_rhow": "densidad del agua",
+        "raindrop_Ct": "factor del aire arremolinado, 1 + 0,16·Re^(2/3)",
+        "raindrop_Cd": "factor de la gota aplastada",
+        "raindrop_zstar": "distancia hasta el 95 % de la velocidad final",
+        "raindrop_z": "distancia caída",
+        "raindrop_Vend": "velocidad final",
+        "raindrop_v": "velocidad en el suelo sin aire",
+        "raindrop_h": "altura de caída"
+      }
+    }
+  }
+}

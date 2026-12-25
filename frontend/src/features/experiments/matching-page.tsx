@@ -6,6 +6,7 @@ import type { MatchingRequest } from "@/shared/types/experiments";
 import { WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/matching";
 import { ExhibitFrame } from "./exhibit-frame";
 import { MatchingColumn } from "./matching-column";
 import { PeopleView, PlacingsView } from "./matching-people";
@@ -49,6 +50,7 @@ export function MatchingPage() {
   return (
     <ExhibitFrame
       exhibit="matching"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.matching.at.table")}</p>

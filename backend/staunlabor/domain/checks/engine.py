@@ -11,7 +11,7 @@ them. The task's «30-40 %» is replaced by Wikipedia's range for road cars;
 OpenStax names 25 to 30 % for a tuned engine.
 
 There is no time loop: the page draws the browser port (``simulate/engine.ts``),
-held to this engine by ``engine-cases.json``.
+held to this engine by ``simulate/cases``.
 """
 
 from __future__ import annotations

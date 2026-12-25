@@ -1,0 +1,200 @@
+{
+  "experiments": {
+    "acoustic": {
+      "at": {
+        "arrays": "Két kis hangszórókból álló mező néz egymással szembe, az egyik fent, a másik lent. Mindkettő ugyanazt a 40 kHz-es hangot adja, amely túl magas ahhoz, hogy halljuk.",
+        "beads": "Csipesszel kis habosított polisztirol golyócskákat tesznek a köztük lévő térbe. Ott maradnak a levegőben, egymás fölött, egyenlő, 4,3 mm-es távolságban, fél hullámhossznyira.",
+        "quieter": "Ha halkítják a hangot, kissé lejjebb süllyednek, végül leesnek. Egy vízcseppnek sokkal több hang kell, mint egy polisztirol golyócskának; az viszont, hogy mekkora egy kis golyócska, nem számít."
+      },
+      "view_scene": "Az oszlop a két hangszórómező között az állóhullámmal és a golyócskákkal, mellette egy golyócska energiája",
+      "view_trick": "A hang lökése egy csomópont körül és a golyócskák súlya",
+      "play": {
+        "title": "Hangosabban, halkabban, nehezebben",
+        "hint": "Állítsa be a szintet, a hangot, a golyócskát és a levegőt. Az „Épp elég” a leghalkabb szintet állítja be, amely még megtartja a golyócskát.",
+        "enough": "Épp elég",
+        "material": "Golyócska anyaga",
+        "materials": {
+          "eps": "Habosított polisztirol (21,5 kg/m³)",
+          "water": "Víz (1000 kg/m³)",
+          "sugar": "Cukor (1500 kg/m³)",
+          "silica": "Kvarcüveg (2200 kg/m³)",
+          "iridium": "Irídium (22 560 kg/m³)"
+        },
+        "level": "Szint",
+        "level_hint": "Milyen hangos a hullám hangos helyein. A kezdeti 150 dB olyan hangos, mint egy sugárhajtómű 1 m-ről, csak túl magas ahhoz, hogy halljuk.",
+        "frequency": "Hang",
+        "frequency_hint": "A két hangszórómező frekvenciája. A TinyLev 40 kHz-en működik, a legtöbb kis ultrahangos átalakító frekvenciáján. Minél magasabb a hang, annál sűrűbbek a csomópontok.",
+        "diameter": "A golyócska átmérője",
+        "diameter_hint": "Gor'kov számítása addig érvényes, amíg a sugár a hullámhossz tizede, 40 kHz-en 1,7 mm átmérőig. A fél hullámhossznál nagyobb golyócska nem fér el két hangos hely között.",
+        "temp": "A levegő hőmérséklete",
+        "temp_hint": "Meleg levegőben gyorsabban halad a hang, és nő a hullámhossz: 40 kHz-en 0 °C-on 8,28 mm, 40 °C-on 8,87 mm.",
+        "caption": "Méretarányosan, oldalról: fent és lent a hangszórómezők, 40 mm-re egymástól; köztük az, hogy mennyire ingadozik a nyomás (sáv), és hogyan ingadozik éppen (vonal, erősen lassítva); szaggatottan a csomópontok. Jobbra egy golyócska energiája ugyanabban a magasságban: a mélyedéseiben marad.",
+        "energy": "A golyócska energiája",
+        "energy_axis": "magasabb →",
+        "spacing_short": "λ/2 =",
+        "amplitude": "Nyomás a hangos helyeken",
+        "threshold": "A lebegéshez kell",
+        "threshold_note": "{{pa}} Pa",
+        "carry": "Tartóerő per súly",
+        "wavelength": "Hullámhossz",
+        "sag": "A csomópont alatt",
+        "trap": "Rezgése",
+        "weight": "Súly felhajtóerő nélkül",
+        "share": "Sugár per hullámhossz",
+        "share_note": "Gor'kov 0,1-ig érvényes",
+        "falls_note": "leesik",
+        "status": {
+          "floats": "Lebegő golyócskák: {{n}}, mindegyik {{sag}} µm-rel egy csomópont alatt, egymás fölött {{spacing}} mm-re. A hang ereje a súlyuk többszöröse: {{carry}} ×.",
+          "falls": "Túl halk: a hang legfeljebb a súly {{share}} %-át tartja meg, a golyócskák leesnek. Lebegéshez legalább ennyi kell: {{db}} dB.",
+          "too_big": "Túl nagy: a {{d}} mm-es golyócska szélesebb a fél hullámhossznál ({{half}} mm), és nem fér el két hangos hely között. Leesik.",
+          "rough": "A sugara több, mint a hullámhossz tizede: itt Gor'kov számítása már csak durván érvényes."
+        }
+      },
+      "trick": {
+        "caption": "A hang lökése az 1 mm-es polisztirol golyócskára 150 dB-en egy csomópont körül (szaggatott): alatta felfelé, fölötte lefelé, a legerősebb a hullámhossz nyolcadára tőle. Ahol egyenlő a súllyal, ott lóg a golyócska (pont); egy vízcsepp súlyát sehol sem éri el.",
+        "axis_push": "Lökés felfelé",
+        "node": "csomópont",
+        "eighth": "λ/8",
+        "below": "← alatta",
+        "above": "fölötte →",
+        "foam_line": "Polisztirol",
+        "water_line": "Víz"
+      },
+      "model": {
+        "intro": "Két kis hangszórókból álló mező ugyanazt a hangot küldi egymás felé. Hullámaik áthaladnak egymáson, és állóhullámmá adódnak össze: egyes helyeken erősen ingadozik a nyomás, máshol egyáltalán nem. Egy kis golyócska ezt a legközelebbi csendes hely felé mutató lökésként érzi.",
+        "wave": "Az állóhullám a mezők között: a nyomás a hang frekvenciájával ingadozik, legjobban középen, a csomópontokban pedig egyáltalán nem; ezek a közepétől negyed hullámhossznyira, majd minden fél hullámhossznál vannak. A hangsebesség csak a levegő hőmérsékletétől függ.",
+        "wave_numbers": "20 °C-on a hang 343,2 m/s-mal halad; 40 kHz-en egy hullámhossz 8,58 mm, a csomópontok 4,29 mm-re vannak egymástól. 25 °C-on 8,65 mm, ahogy a TinyLev megadja.",
+        "level": "A decibelben mért szint a hangos helyeken mért effektív nyomást, az amplitúdó √2-ed részét veti össze 20 µPa-lal, a hallásküszöbbel.",
+        "level_numbers": "150 dB 894 Pa amplitúdó és 632 Pa effektív érték: olyan hangos, mint egy sugárhajtómű 1 m-ről, amelyet a Wikipédia 630 Pa-lal és 150 dB-lel ad meg – csak a 40 kHz-et nem halljuk.",
+        "potential_intro": "Ahol a nyomás erősen ingadozik, ott egy golyócska energiája magas; ahol a levegő erősen áramlik ide-oda, ott alacsony. Gor'kov (1962) mindkettőt egyetlen kifejezésbe foglalta, amely csak a golyócska helyén lévő nyomástól és áramlástól függ, amíg a golyócska sokkal kisebb a hullámhossznál.",
+        "potential": "Egy a sugarú kis golyócska Gor'kov-féle energiája: a nyomás ingadozása növeli, a levegő áramlása csökkenti. f₁ azt mondja meg, mennyivel merevebb a golyócska a levegőnél (szilárd golyócskára 1), f₂ azt, hogy mennyivel sűrűbb.",
+        "force": "A lökés ennek az energiának a lejtése. Az állóhullámban mindkét oldalról a legközelebbi csomópont felé mutat, sin(2kz) szerint kétszer olyan gyakran ingadozik, mint a nyomás, és a csomóponttól a hullámhossz nyolcadára a legerősebb.",
+        "force_numbers": "Az 1 mm-es polisztirol golyócskára 150 dB-en Φ = 0,79, csaknem 5 %-kal kevesebb, mint egy sűrű golyócska 5/6-a, mert csak 18-szor sűrűbb a levegőnél. A hang legfeljebb 1,29 µN-nal löki; tömege 11,3 µg, súlya a levegő felhajtóereje nélkül 0,104 µN.",
+        "sag": "A súly a golyócskát a csomópontja alá húzza, amíg a lökés ugyanakkora nem lesz. A hullámhossz nyolcadánál mélyebbre nem mehet: ott a legnagyobb a lökés, és ha ott túl gyenge, a golyócska leesik.",
+        "sag_numbers": "150 dB-en a polisztirol golyócska 55 µm-rel lóg a csomópontja alatt; a hang a súlyának 12,3-szeresét is elbírná. 40 kHz-en a határ 1,07 mm-rel a csomópont alatt van.",
+        "threshold": "A leghalkabb hang, amely még megtart egy golyócskát: a lökés és a súly is a térfogatával nő, ezért az átmérője nem szerepel benne.",
+        "threshold_numbers": "40 kHz-en a polisztirolnak 255 Pa (139,1 dB), egy vízcseppnek 1743 Pa (155,8 dB), a kvarcüvegnek 2586 Pa (159,2 dB), az irídiumnak 8281 Pa (169,3 dB) kell. Minél magasabb a hang, annál kevesebb kell: a polisztirolnak 100 kHz-en 135,1 dB, 20 kHz-en 142,1 dB.",
+        "tremble": "Helyéből kilökve a golyócska úgy rezeg körülötte, mint egy rugón függő tömeg. A rugó a lökés meredeksége azon a helyen; minél mélyebben lóg a golyócska, annál puhább.",
+        "tremble_numbers": "150 dB-en a polisztirol golyócska másodpercenként 65-ször rezeg, egy vízcsepp 160 dB-en 30-szor, 266 µm-rel a csomópontja alatt."
+      },
+      "computed": {
+        "system": "Nincs időlépés: a golyócska ott lóg, ahol a lökés és a súly egyenlő, F_max · sin(2kδ) = W, egyetlen egyenlet, amelyet az arkusz szinusz old meg. Meglökve e hely körül rezeg, ez másodrendű mozgás.",
+        "motion": "A golyócska fel-le mozgása: a hang lökése mínusz a súly. Az egyensúlyi helyzet közelében ez egy K merevségű rugón függő tömeg, amely Ω-val rezeg.",
+        "solved": "Az oldal mindent zárt alakban számol: a hullámhosszt, a legnagyobb lökést, a csomópont alatti helyet, a leghalkabb szintet és a rezgést, anélkül hogy lépésről lépésre követné a mozgást. A hullámot erősen lassítva mutatja: másodpercenként 40 000 rezgést egyetlen képernyő sem mutat.",
+        "left_out": "Kimarad: hogy egy valódi készülék hulláma fókuszált és középen a legerősebb, valamint a tengelyre merőleges erők, amelyek sorban tartják a golyócskákat; a hullámhossz tizedénél nagyobb sugarú golyócskák, amelyekre Gor'kov számítása csak durván érvényes; hogy egy golyócska kissé enged; a levegő viszkozitása és a rezgés csillapodása; az áramlás, amelyet az erős hang kelt; a hullám torzulása magas szinten; hogy a golyócskák hogyan zavarják a hullámot és egymást."
+      },
+      "sweet": {
+        "trick": "A hang a golyócskát mindig a legközelebbi csendes hely felé löki, alulról felfelé és felülről lefelé. Ilyen hely csak minden fél hullámhossznál van, ezért ilyen távolságban lebegnek a golyócskák – mindegyik kicsit alatta, ahol a lökés megtartja a súlyát.",
+        "numbers": "150 dB-en és 40 kHz-en a hang egy polisztirol golyócska súlyának 12,3-szeresét tartja, egy ugyanakkora vízcseppnek csak 26 %-át: az leesik. Ahhoz, hogy lebegjen, 155,8 dB kell, csaknem hétszer akkora nyomás, mint a polisztirolhoz."
+      },
+      "symbols": {
+        "p1": "az állóhullám nyomásingadozása",
+        "p0": "a nyomás amplitúdója a hangos helyeken",
+        "z": "magasság a mezők közötti középpont fölött",
+        "k": "hullámszám",
+        "omega": "a hang körfrekvenciája, 2π·f",
+        "lambda": "hullámhossz",
+        "f": "a hang frekvenciája",
+        "c": "hangsebesség a levegőben",
+        "gamma": "a levegő hőkapacitásainak aránya, 1,4",
+        "R": "gázállandó",
+        "M": "a levegő moláris tömege",
+        "T": "a levegő hőmérséklete",
+        "L": "szint",
+        "U": "a golyócska Gor'kov-féle energiája",
+        "a": "a golyócska sugara",
+        "means": "a nyomásnégyzet és az áramlásnégyzet átlaga egy rezgésre",
+        "rho0": "a levegő sűrűsége",
+        "kappa": "a golyócska és a levegő összenyomhatósága",
+        "rhotilde": "a golyócska sűrűsége a levegőéhez viszonyítva",
+        "f12": "a nyomás és az áramlás részei",
+        "F": "a hang lökése a golyócskára, felfelé számolva",
+        "Phi": "kontraszttényező",
+        "Eac": "a hullám energiasűrűsége",
+        "W": "a golyócska súlya a levegő felhajtóereje nélkül",
+        "rhop": "a golyócska sűrűsége",
+        "V": "a golyócska térfogata",
+        "g": "nehézségi gyorsulás",
+        "delta": "a golyócska távolsága a csomópontja alatt",
+        "Fmax": "legnagyobb lökés, a csomóponttól a hullámhossz nyolcadára",
+        "pmin": "a legkisebb amplitúdó, amely megtartja a golyócskát",
+        "Omega": "a golyócska rezgésének körfrekvenciája",
+        "K": "a hang alkotta rugó merevsége",
+        "m": "a golyócska tömege",
+        "zn": "a csomópont magassága",
+        "epsilon": "kitérés az egyensúlyi helyzetből"
+      }
+    },
+    "checks": {
+      "cases": {
+        "acoustic": {
+          "spacing": {
+            "title": "TinyLev 25 °C-on: a golyócskák 4,33 mm-re",
+            "setting": "A 40 kHz-es hang 25 °C-os levegőben; az 1 mm-es polisztirol golyócska 150 dB-en.",
+            "reads": "A hangsebesség száraz levegőben, ideális gázként, γ = 1,4-del; az állóhullám csomópontjai a hangos helytől negyed hullámhossznyira, majd minden fél hullámhossznál, a golyócskák mind ugyanannyival alattuk.",
+            "why": "A golyócskák távolságát, az oldal kérdését ellenőrzi. Kézzel: √(1,4 · 287,055 · 298,15 K) = 346,15 m/s, osztva 2 · 40 kHz-cel 4,327 mm; a TinyLev 8,65 mm-ének fele 4,33 mm."
+          },
+          "review": {
+            "title": "Vízcsepp 20 kHz-en: 2466 Pa",
+            "setting": "Egy 1 mm-es vízcsepp (1000 kg/m³), a hang 20 kHz, a levegő 20 °C-os.",
+            "reads": "A legkisebb nyomás, amelynél a hang lökése megtartja egy kis, sűrű gömb súlyát; a sugara kiesik.",
+            "why": "A leghalkabb hangot ellenőrzi, amely megtart egy vízcseppet. Kézzel, az oldal levegőjével: 2465,7 Pa. Az áttekintés 343 m/s-mal és 1,2 kg/m³-rel számol, és 2458 Pa-t kap, az ő „≈2460 Pa”-ját. Az oldal hozzáveszi a felhajtóerőt és az f₂ = 0,998-et; együtt 6 százezreléket tesznek ki."
+          },
+          "push": {
+            "title": "A legnagyobb lökés a polisztirol golyócskára: 1,285 µN",
+            "setting": "Az 1 mm-es polisztirol golyócska 150 dB-en és 40 kHz-en, a levegő 20 °C-os.",
+            "reads": "Egy kis golyócska Gor'kov-potenciálja, itt a sík állóhullámban; a lökés a negatív lejtése.",
+            "why": "A golyócskákat tartó lökést és egy könnyű golyócska kontraszttényezőjét ellenőrzi. Kézzel: Bruus potenciálja f₁ = 1-gyel és f₂ = 0,918-cal, numerikusan deriválva a hullámhossz nyolcadára a csomópont alatt, 1,285 µN-t ad."
+          },
+          "sag": {
+            "title": "Vízcsepp 170 dB-en: 25,9 µm-rel a csomópont alatt",
+            "setting": "Egy 1 mm-es vízcsepp 170 dB-en és 40 kHz-en, a levegő 20 °C-os.",
+            "reads": "A csomópont közelében a hang K merevségű rugóként hat; a súly mg/K-val nyújtja meg.",
+            "why": "Azt ellenőrzi, milyen mélyen lóg egy golyócska a csomópontja alatt. Kézzel: 4 · 1,204 · 1000 · 343,23² · 9,807 / (5 · 732,2² · 8944²) = 25,9 µm. Az oldal a rugó helyett az arkusz szinusszal számol, felhajtóerővel és kontraszttal; 1,2 tízezreléknyit tér el."
+          },
+          "tremble": {
+            "title": "Kvarcüveg 170 dB-en 66 Hz-cel rezeg",
+            "setting": "Egy 1 mm-es kvarcüveg golyócska (2200 kg/m³) 170 dB-en és 40 kHz-en, a levegő 20 °C-os.",
+            "reads": "Csillapítás nélkül egy meglökött gömb harmonikus oszcillátorként rezeg a csomópont körül, és frekvenciája a nyomásamplitúdóval nő.",
+            "why": "A golyócska rezgését ellenőrzi. Kézzel: √(5 · 732,2² · 8944² / (4 · 1,204 · 2200 · 343,23²)) / 2π = 66,0 Hz. Az oldal golyócskája 57 µm-rel a csomópont alatt lóg, ahol puhább a rugó; 65,8 Hz-cel rezeg, 0,2 %-kal kevesebbel."
+          },
+          "edge": {
+            "title": "Épp hogy megtartva: a hullámhossz nyolcadára a csomópont alatt",
+            "setting": "Az 1 mm-es polisztirol golyócska 40 kHz-en, a szint egy milliomod decibellel a még megtartó leghalkabb fölött, 139,09 dB.",
+            "reads": "A csomópont alatt a lökés sin(2kδ) szerint nő, és 2kδ = π/2-nél a legnagyobb; ha ott épp egyenlő a súllyal, a golyócska ott lóg.",
+            "why": "Azt a határt ellenőrzi, ahol a golyócskák leesnek. Kézzel: 343,23 m/s / (8 · 40 kHz) = 1,073 mm; egy milliomod decibellel fölötte a golyócska 0,04 %-kal magasabban lóg.",
+            "step": "Egyetlen forrás sem nevezi meg a hullámhossz nyolcadát. Bruus 4πΦka³E_ac·sin(2kz) lökése ott a legnagyobb, ahol sin(2kδ) = 1, vagyis δ = π/(4k) = λ/8-nál; halkabban sehol sem tartja meg a súlyt."
+          }
+        }
+      },
+      "symbols": {
+        "acoustic_lambda": "hullámhossz",
+        "acoustic_c": "hangsebesség a levegőben",
+        "acoustic_f": "a hang frekvenciája",
+        "acoustic_gamma": "a hőkapacitások aránya",
+        "acoustic_Rstar": "a levegő fajlagos gázállandója, R/M",
+        "acoustic_T": "a levegő hőmérséklete",
+        "acoustic_zn": "az n-edik csomópont magassága",
+        "acoustic_pmin": "a gömböt megtartó legkisebb nyomásamplitúdó",
+        "acoustic_rho0": "a levegő sűrűsége",
+        "acoustic_rhop": "a gömb sűrűsége",
+        "acoustic_g": "nehézségi gyorsulás",
+        "acoustic_k": "hullámszám",
+        "acoustic_U": "az akusztikus sugárzási erő potenciálja",
+        "acoustic_a": "a gömb sugara",
+        "acoustic_f12": "monopólus- és dipólusegyüttható",
+        "acoustic_kappa0": "a levegő összenyomhatósága, 1/(ρ₀c₀²)",
+        "acoustic_means": "a beeső hullám nyomás- és sebességnégyzetének időátlaga",
+        "acoustic_F": "akusztikus sugárzási erő",
+        "acoustic_Phi": "kontraszttényező",
+        "acoustic_Eac": "a hullám energiasűrűsége",
+        "acoustic_dz": "a gömb távolsága a csomópont alatt",
+        "acoustic_mK": "a gömb tömege és az akusztikus rugó merevsége",
+        "acoustic_Omega": "a rezgés körfrekvenciája",
+        "acoustic_pa": "nyomásamplitúdó",
+        "acoustic_delta": "távolság a csomópont alatt",
+        "acoustic_WF": "súly per legnagyobb lökés"
+      }
+    }
+  }
+}

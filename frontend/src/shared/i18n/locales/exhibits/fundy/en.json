@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "fundy": {
+      "at": {
+        "shore": "At the inner end of the Bay of Fundy in Canada the water rises and falls twice a day by about 13 m, at spring tide by about 16 m. The average worldwide is 1 m. The moon pulls no harder there than elsewhere.",
+        "page": "Here you see a bay cut open along its length. Outside, the sea rises and falls by 1 m. Set how long and how deep the bay is, and see what becomes of it at the inner end."
+      },
+      "view_bay": "The bay cut along its length: the open sea on the left, the inner end on the right, the swinging water between",
+      "view_chart": "The tide at the inner end against the length of the bay",
+      "view_three": "Three bays in the same tide: too short, a quarter of a wave long, too long",
+      "scene": {
+        "clock": "{{hours}} h after high water at the mouth",
+        "mouth": "Mouth",
+        "head": "Inner end"
+      },
+      "play": {
+        "title": "Tune the bay",
+        "hint": "Let the water swing and move the length of the bay. “Quarter wave” sets the length that fits best, “Fundy” the page’s start.",
+        "to_fundy": "Fundy",
+        "to_quarter": "Quarter wave",
+        "to_alone": "Bay without the gulf",
+        "tide": "The tide comes",
+        "twice": "twice a day",
+        "once": "once a day",
+        "length": "Length of the bay",
+        "length_hint": "From the mouth to the inner end. The marks: 255 km for the Bay of Fundy alone, 375 km with the Gulf of Maine before it, both for a stand-in bay 100 m deep everywhere.",
+        "depth": "Depth of the water",
+        "depth_hint": "The same everywhere. In deeper water the tidal wave runs faster and is longer; then only a longer bay fits.",
+        "fade": "Sloshing down",
+        "fade_hint": "How long the bay, no longer pushed from outside, takes to slosh down to a good third (1/e). Short means much friction. 21 h is chosen so that the Bay of Fundy’s quality factor comes out.",
+        "caption": "One second is {{hours}} hours. Dashed: how high and how low the water comes at each place. Heights and depth are much enlarged, each to its own scale.",
+        "status": {
+          "swing": "1 m outside becomes {{head}} m at the inner end. One slosh to and fro takes {{own}} h in this bay; the tide comes every {{tide}} h.",
+          "fits": "The bay is a quarter of a wave long: the two go together.",
+          "short": "The bay is {{km}} km short of a quarter of a wave.",
+          "long": "The bay is {{km}} km too long for a quarter of a wave."
+        },
+        "head": "Range at the inner end",
+        "own": "The bay’s own period",
+        "tide_tile": "The tide’s period",
+        "quarter": "Quarter wave in this water",
+        "lag": "High water after the mouth’s",
+        "speed": "Speed of the tidal wave",
+        "quality": "Quality factor Q",
+        "lake": "As a lake, mouth shut"
+      },
+      "chart": {
+        "caption": "The range at the inner end against the length of the bay, with the depth and friction as set. Dashed level: 1 m outside. Dashed upright: the quarter wave, while it fits in the picture. The dot: your bay.",
+        "axis_range": "Range at the inner end, m",
+        "axis_length": "Length of the bay, km",
+        "quarter": "Quarter wave"
+      },
+      "model": {
+        "intro": "A tidal wave of this kind is hundreds of kilometres long. To it every sea is shallow, and in shallow water a wave’s speed depends on the depth alone.",
+        "speed": "Speed times duration gives the length of the wave. In water 100 m deep it runs at 113 km/h and is some 1400 km long if the tide comes every 12.4 h.",
+        "own": "The bay’s own period: at the inner end the water goes up and down most, at the mouth, left alone, not at all. A quarter of a wave fits between, so one slosh takes as long as the wave needs for four lengths of the bay.",
+        "fundy": "The Bay of Fundy alone sloshes in some 9 h by Rao’s calculation of 1968, much too fast for the tide. Together with the Gulf of Maine before it, Garrett reads about 13.3 h from the measured tides; others arrive at 12.5 to 13.4 h. That is close to 12.4 h, but not right on it.",
+        "lake": "A lake is shut at both ends. There the water goes up and down at both, and half a wave fits in: Merian’s formula of 1828.",
+        "geneva": "Lake Geneva taken as a box, 73 km long and 153.4 m deep, gives 63 minutes. François-Alphonse Forel found 73 minutes at the lake itself; it is, after all, no box.",
+        "raised": "How many times as far the water goes up and down at the inner end as at the mouth, here without friction. The closer the bay’s own period comes to the tide’s, the more. For the page’s bay it would be 9.0 times; with its friction it is 5.0 times.",
+        "quality": "How sharply the bay is tuned: a high quality factor means little friction and a steep hill in the curve, a low one a flat hill. For bay and gulf Garrett gives about 5.",
+        "rest": "If the tide comes only once a day, every 23.9 h, the same bay is much too short: in the model 1 m becomes 1.5 m.",
+        "to_tides": "Where the tides come from:",
+        "to_resonance": "The same with rods on a shaking table:",
+        "to_tsunami": "Another long wave, one that grows in shallow water:"
+      },
+      "computed": {
+        "system": "The whole model in two equations: the water flows down the slope of its surface and is braked by friction; where more flows in than out, it rises. At the mouth the sea sets the height, at the inner end nothing flows through.",
+        "solution": "For a tide of one steady period this is solved at a stroke, without time steps. The complex wave number κ says at once how far the wave turns over a metre and how much it loses. The size gives the height at each place, the angle how much later high water comes there.",
+        "chosen": "The page’s bay is a stand-in, not a survey. The depth of 100 m is assumed; the length of 375 km and the 21 h of sloshing down are chosen so that Garrett’s 13.3 h and his quality factor of about 5 come out. The 1 m outside is set too, the worldwide average.",
+        "left_out": "Left out: the funnel and the shallower water towards the end; the two arms at the end of the Bay of Fundy; the turning of the earth; that friction really grows with the square of the current; the moon’s pull on the water in the bay itself; and the bay’s effect back on the sea before it."
+      },
+      "sweet": {
+        "push": "A tidal wave runs into the bay, turns back at the inner end and returns to the mouth. If the bay is a quarter of a wave long, that takes exactly half the time from one high water to the next. At the open mouth it turns once more, and there its crest becomes a trough. Just then the sea, too, sends in a trough. So something is added every time, as when a swing is pushed at the right moment, until friction takes away as much.",
+        "fundy": "In the model, with 100 m of depth, 1 m outside becomes 6.8 m at the end of a bay of 350 km, only 1.3 m at 150 km and 1.2 m at 550 km. The page’s bay, 375 km long, comes to 5.0 m.",
+        "both": "The model does not reach the 13 m measured; some sources even give 16 m as the average. In reality the bay grows narrower and shallower towards its end, and that raises the water further. The matching beat is thus a large part of the answer, not all of it."
+      },
+      "trick": {
+        "caption": "Three bays in the same tide, from the mouth on the left to the inner end on the right. At each place the band runs from low to high water; beside it the range at the end.",
+        "short": "too short",
+        "fits": "a quarter wave",
+        "long": "too long"
+      },
+      "symbols": {
+        "c": "speed of the long wave",
+        "g": "acceleration of gravity",
+        "h": "depth of the water",
+        "wave": "length of the tidal wave",
+        "T": "time from one high water to the next",
+        "T0": "time of one slosh of the bay left alone",
+        "L": "length of the bay or the lake",
+        "TS": "time of one slosh in a lake",
+        "V": "range at the inner end over that at the mouth",
+        "kappa": "wave number with friction, complex",
+        "omega": "angular frequency of the tide, 2π/T",
+        "lambda": "braking by friction, 2/τ",
+        "eta": "height of the water over its mean",
+        "u": "current into the bay",
+        "i": "imaginary unit",
+        "Q": "quality factor of the bay",
+        "tau": "time in which the bay sloshes down to 1/e",
+        "x": "place, from the mouth",
+        "t": "time",
+        "eta0": "height at the mouth"
+      }
+    },
+    "checks": {
+      "cases": {
+        "fundy": {
+          "shelf": {
+            "title": "A quarter wave over 100 m of water: 350 km",
+            "setting": "Length 350 km, depth 100 m, sloshing down 21 h, tide twice a day.",
+            "reads": "A quarter of the way the wave runs from one high water to the next.",
+            "why": "Checks the speed of the wave. The source rounds to 30 m/s and 12 h and so arrives at about 300 km."
+          },
+          "own": {
+            "title": "260 km and 53 m: 12.67 h",
+            "setting": "Length 260 km, depth 53 m, sloshing down 21 h, tide twice a day.",
+            "reads": "Merian’s formula for a bay: four lengths over the speed of the wave.",
+            "why": "Checks only the arithmetic of Merian’s formula, for an even bay with the length and depth Pelling and Green take for the Bay of Fundy. With the real widths and depths Rao gets some 9 h for the bay alone. That 12.67 h falls within the span of 12.5 to 13.4 h therefore says nothing about the bay itself."
+          },
+          "geneva": {
+            "title": "Lake Geneva as a box: a good hour",
+            "setting": "Length 73 km, depth 153.4 m, sloshing down 21 h, tide twice a day.",
+            "reads": "Merian’s formula for a lake: two lengths over the speed of the wave.",
+            "why": "Checks the case with the mouth shut. It is 63 minutes; Forel found 73 at the lake, since the lake is not equally deep and wide everywhere."
+          },
+          "alone": {
+            "title": "The bay without the gulf: 2.5 times",
+            "setting": "Length 255 km, depth 100 m, sloshing down 60 h, tide twice a day.",
+            "reads": "The range at the inner end over that at the mouth.",
+            "why": "Checks the page against someone else’s calculation with the real widths and depths, without friction. The even bay with the same period of its own, 9.05 h, and the page’s least friction comes to 2.41, 4 % less."
+          },
+          "echoes": {
+            "title": "All the echoes added up: 5.05 m",
+            "setting": "Length 375 km, depth 100 m, sloshing down 21 h, tide twice a day.",
+            "reads": "Each time the wave reaches the inner end it counts double, and after each return to the mouth with its sign reversed.",
+            "why": "Checks the page’s bay by another way: as a sum of 200 trips to and fro instead of the finished formula.",
+            "step": "No source read writes the sum out. It follows from the speed of the wave and two rules: a wall throws it back unchanged, an open mouth of set height reversed. Added up, the series gives 1/cos κL."
+          },
+          "once": {
+            "title": "Once a day: only 1.54 m",
+            "setting": "Length 375 km, depth 100 m, sloshing down 21 h, tide once a day.",
+            "reads": "The model’s two equations, stepped from the inner end to the mouth.",
+            "why": "Checks the finished solution against the equations themselves, and that the slower beat does not fit the bay.",
+            "step": "The source computes a gulf this way from its inner end, in steps and with linear friction, but gives no figure for this bay. Here it is 4000 steps, starting with height 1 and no current; one over the height at the mouth is the result."
+          }
+        }
+      },
+      "symbols": {
+        "fundy_g": "acceleration of gravity",
+        "fundy_h": "depth of the water",
+        "fundy_wave": "length of the tidal wave",
+        "fundy_T": "time from one high water to the next",
+        "fundy_T0": "time of one slosh of the bay left alone",
+        "fundy_L": "length of the bay or the lake",
+        "fundy_TS": "time of one slosh in a lake",
+        "fundy_V": "range at the inner end over that at the mouth",
+        "fundy_kappa": "wave number with friction, complex",
+        "fundy_omega": "angular frequency of the tide, 2π/T",
+        "fundy_lambda": "braking by friction, 2/τ",
+        "fundy_eta": "height of the water over its mean",
+        "fundy_u": "current into the bay",
+        "fundy_i": "imaginary unit",
+        "fundy_q": "turning and loss over one trip through the bay",
+        "fundy_y": "place, from the inner end"
+      }
+    }
+  }
+}

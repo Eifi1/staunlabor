@@ -11,6 +11,7 @@ import { useBatSound, type PlayTone } from "./bat-sound";
 import { HuntView, RateChart } from "./bat-views";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/bat";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton, SoundSwitch, SpeedToggle } from "./play-controls";
@@ -60,6 +61,7 @@ export function BatPage() {
   return (
     <ExhibitFrame
       exhibit="bat"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.bat.at.home")}</p>

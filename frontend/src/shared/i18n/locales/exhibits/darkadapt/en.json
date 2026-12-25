@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "darkadapt": {
+      "at": {
+        "dark": "The light goes out and you see next to nothing. Six cats sit on a wall, each a tenth as bright as the one before. Minute by minute another one turns up, the later ones only in grey.",
+        "lamp": "Then someone switches on a lamp, just for a minute. Afterwards cats are missing again and the waiting starts anew. For how long depends on how bright the lamp is and on its colour."
+      },
+      "view_scene": "Six cats on a wall at night, and which of them the eye sees",
+      "view_chart": "How much light the eye needs, minute by minute",
+      "view_trick": "The pigment returns, the sensitivity lags behind",
+      "play": {
+        "title": "Wait for the cats",
+        "hint": "Let the night run: one second shows two minutes. Switch the lamp on whenever you like, and change its colour.",
+        "lamp": "Lamp",
+        "lamp_white": "White",
+        "lamp_red": "Red",
+        "lamp_none": "None",
+        "lamp_now": "Lamp now",
+        "minute": "Minute of the night",
+        "minute_hint": "Minutes since the light went out. Dragging stops the night.",
+        "luminance": "How bright the lamp is",
+        "luminance_hint": "The luminance of the surface you look at, as the daylight eye rates it; red and white are thus equally bright for the cones. The light enters through a pupil 3 mm wide.",
+        "seconds": "How long it shines",
+        "seconds_hint": "For this long you look at the lamp. The longer, the more pigment is bleached.",
+        "lamp_min": "When it comes on",
+        "lamp_min_hint": "The minute of the night at which the lamp comes on. The lamp button sets it to the minute shown.",
+        "bleached": "Bleached at the start",
+        "bleached_hint": "How much of the rods' and cones' pigment the light before the night has bleached. 98 % is nearly all, as after very bright light in Lamb and Pugh's measurement.",
+        "caption": "Shown are the cats the model's eye makes out just now: in colour where the cones reach, grey where only the rods see. The picture itself is not as dim as the cats.",
+        "need": "Light it needs",
+        "need_note": "compared with the fully adapted eye",
+        "need_lit": "not computed while the lamp is on",
+        "pigment": "Rods' pigment ready",
+        "takeover": "The rods take over after",
+        "all_cats": "All six cats after",
+        "undisturbed": "without a lamp",
+        "white_back": "A white lamp costs",
+        "red_back": "A red lamp costs",
+        "back": "until all six are back",
+        "rod_td": "The lamp's light for the rods",
+        "lost": "Pigment missing after the lamp",
+        "lost_note": "in the rods",
+        "status": {
+          "lit": "Minute {{min}}: the lamp is on. What can still be seen beside it the model does not compute; that is why the cats are missing from the picture.",
+          "cones": "Minute {{min}}: the cones are still doing the seeing. Cats to be seen: {{seen}} of {{all}}, all in colour.",
+          "rods": "Minute {{min}}: now the rods see more than the cones. Cats to be seen: {{seen}} of {{all}}, in colour: {{coloured}}."
+        }
+      },
+      "scene": {
+        "minute": "Minute {{min}}",
+        "brightness": "How bright each cat is, in cd/m²",
+        "lamp": "The lamp is on",
+        "rods": "The rods see",
+        "cones": "The cones see"
+      },
+      "chart": {
+        "caption": "How many times more light than at its best the eye needs (thick, each line ten times the one below), what the cones alone would need (dashed) and the lamp (band). The dot is the minute shown.",
+        "minutes": "Minutes in the dark",
+        "light": "Light it needs (× the best)"
+      },
+      "trick": {
+        "caption": "The rods' pigment comes back (solid, from none to all), and the light they still need falls (dashed, in powers of ten). At the mark, after 15.9 minutes, a hundredth of the pigment is still missing.",
+        "pigment": "{{pct}} % is back",
+        "light": "still {{n}}× the light"
+      },
+      "model": {
+        "intro": "The retina holds two kinds of light-sensitive cells: cones for the day and for colours, rods for the night. Both catch the light with a pigment, called rhodopsin or visual purple in the rods. Light bleaches it: what remains is the protein opsin, which lacks a part, 11-cis retinal. Only when that part has been delivered again is the pigment back.",
+        "pigment": "How the bleached share O changes: the lamp bleaches what is still there, and the delivery restores it. While much is missing it runs at a nearly steady pace; once little is missing it slows in proportion to O.",
+        "rates": "For the rods v = 0.094 a minute and K = 0.17 (Lamb and Pugh 2006), for the cones about 0.5 a minute and 0.2 (Mahroo and Lamb 2004): they recover a good five times as fast. Q is 10⁷ scotopic troland seconds for the rods and 1.4 million for the cones.",
+        "threshold_intro": "Opsin is more than missing pigment. According to Lamb and Pugh it acts like a faint steady light that only the cell itself sees: everything dim has to stand out against that inner light. T says how many times more light the eye needs than at its best, about 10⁻⁵ cd/m².",
+        "rods": "The rods' threshold. The factor k is chosen so that a fifth of the opsin raises it by 3.5 powers of ten, as Lamb and Pugh read off one person's curve.",
+        "cones": "The cones' threshold. They never get below 5000 times that of the rods at their best. That it rises in step with their opsin is this page's assumption; after a total bleach it stands at 100,000 times, as measured.",
+        "takeover": "Whichever needs less light does the seeing. After a nearly total bleach those are the cones for 7.5 minutes, then the rods. Above the cones' lowest threshold the cones hide the rods in the measurements used here, and the model leaves the rods out there. The two brightest cats lie above the cones' threshold and stay in colour; the other four only the rods find: at night they are grey.",
+        "lamp_intro": "Why the lamp's colour counts: the rods see blue-green light best and deep red hardly at all. What they hardly see hardly bleaches them either.",
+        "lamp": "The lamp's light on the retina, weighted as the rods see: luminance times the pupil's area times the ratio R. It is 1.41 for white incandescent light (w) and 0.0157 for red light of 650 nm (r).",
+        "lamp_numbers": "A minute before a white surface of 100 cd/m² bleaches 0.44 % of the rhodopsin. That is enough to lose the two dimmest cats for 6.6 minutes. Equally bright red gives the rods 90 times less light, and in the model all six stay visible. At 10,000 cd/m² the white costs 17.3 minutes, but the red 6.8 as well: red spares the rods, it is not without effect.",
+        "doubt": "How exact is this? The curves were measured on few people, and the sources do not agree. The rods take over after 5 to 8 minutes according to Webvision, after approximately 10 for Lamb and Pugh's subject. Webvision writes that bleaching one per cent of the rhodopsin raises the threshold tenfold; the model, which follows Lamb and Pugh, gets 214 times.",
+        "to_pupil": "The pupil widens in the dark too, but that is only a small part of it:",
+        "to_afterimage": "Another trace that light leaves in the eye:"
+      },
+      "computed": {
+        "dark": "In the dark the lamp's term drops out, and the equation can be solved for the time. That is where every time on this page comes from: the change to the rods, the appearance of each cat, the cost of a lamp.",
+        "time": "How long it takes until only O is left of the starting share O₀: an even part and a logarithmic one, which prevails at the end.",
+        "solved": "The other way round, from the time to the share, takes Lambert's W function; the page finds it by Newton's method. While the lamp shines, the equation is solved by the classical Runge–Kutta method in steps of a second at most.",
+        "left_out": "Left out: the time after any lamp for which one is dazzled even if hardly any pigment is bleached; the pupil, which widens; the steps between rhodopsin and opsin; the glow of the night sky against which one really sees; the place, size and duration of what is seen, since there are no rods at the centre of gaze; age and illness. All the cats are coloured such that cones and rods find them equally bright."
+      },
+      "sweet": {
+        "trick": "The trick is the wait for the last little bit. After 15.9 minutes 99 % of the pigment is back, and yet the rods still need 214 times as much light as at their best; at 99.9 %, after 19.5 minutes, still 27 times. For the little opsin left makes the cell believe there is light. So one sees more after a while because this false light goes out.",
+        "red": "That is why people who want to keep their night eyes use red light: the cones read by it, and the rods hardly notice. Wilhelm Trendelenburg invented red goggles for this in 1916; physicians wore them before looking at X-ray images on a fluorescent screen in a dark room."
+      },
+      "symbols": {
+        "O": "bleached share of the pigment, as opsin",
+        "t": "time in the dark",
+        "I": "the lamp's light on the retina",
+        "Q": "amount of light that bleaches all but 37 %",
+        "v": "pace of the return when all is bleached",
+        "K": "opsin share below which the return slows markedly",
+        "Ts": "the rods' threshold, as a multiple of the best",
+        "Tz": "the cones' threshold, in the same unit",
+        "R": "how much the light counts for the rods, compared with the cones",
+        "L": "the lamp's luminance",
+        "d": "width of the pupil",
+        "k": "how strongly opsin counts as light",
+        "Oz": "bleached share in the cones",
+        "O0": "bleached share at the start"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "darkadapt_O": "bleached share of the pigment, as opsin",
+        "darkadapt_t": "time in the dark",
+        "darkadapt_I": "the lamp's light on the retina",
+        "darkadapt_Q": "amount of light that bleaches all but 37 %",
+        "darkadapt_v": "pace of the return when all is bleached",
+        "darkadapt_K": "opsin share below which the return slows markedly",
+        "darkadapt_Ts": "the rods' threshold, as a multiple of the best",
+        "darkadapt_Tz": "the cones' threshold, in the same unit",
+        "darkadapt_R": "how much the light counts for the rods, compared with the cones",
+        "darkadapt_L": "the lamp's luminance",
+        "darkadapt_d": "width of the pupil",
+        "darkadapt_s": "fall of the threshold, in powers of ten a minute",
+        "darkadapt_T": "the eye's threshold, as a multiple of the best",
+        "darkadapt_L6": "brightness of the dimmest cat",
+        "darkadapt_L0": "the dimmest the eye sees at its best",
+        "darkadapt_H": "the flash's amount of light for the rods"
+      },
+      "cases": {
+        "darkadapt": {
+          "slope": {
+            "title": "The threshold falls by 0.24 powers of ten a minute",
+            "setting": "The page's night without a lamp, from minute 14 to minute 20.",
+            "reads": "The straight lines in Lamb and Pugh's figure fall by 0.24 powers of ten a minute, apparently a universal value for normal young adults.",
+            "why": "Checks the rods' pace where the page's curve is straightest: 0.2393 on average, 0.3 % off."
+          },
+          "takeover": {
+            "title": "The rods take over after 5 to 8 minutes",
+            "setting": "The page's night without a lamp, minute 7.5.",
+            "reads": "After 5 to 8 minutes a second mechanism of vision comes into play, and the threshold falls rapidly again.",
+            "why": "Checks the change-over: 7.5 minutes, compared with the middle, 6.5, and allowed the source's span. Lamb and Pugh's subject took approximately 10 minutes."
+          },
+          "all_six": {
+            "title": "Fully adapted after 20 to 30 minutes",
+            "setting": "The page's night without a lamp, minute 24.",
+            "reads": "The eye takes approximately 20–30 minutes to fully adapt from bright sunlight to complete darkness.",
+            "why": "Checks the duration. Fully adapted here means that the sixth cat appears, at three times the best threshold: after 23.9 minutes, compared with the middle, 25."
+          },
+          "fifth": {
+            "title": "A fifth of the opsin after 9.76 minutes",
+            "setting": "Everything bleached at the start, no lamp, minute 9.76.",
+            "reads": "The opsin share left follows a Lambert W function of the time, with v = 0.094 a minute and K = 0.17.",
+            "why": "Checks how the page solves the W function: at the time worked out by hand exactly a fifth must be left.",
+            "step": "From y = W(x) follows y + ln y = ln x. With y = O/K and B = 1 this becomes (1 − O) + K·ln(1/O) = (1 + K)·v·t, and for O = 0.2 t = 9.76 minutes."
+          },
+          "flash": {
+            "title": "A flash bleaches 0.5 %",
+            "setting": "After 30 minutes in the dark five seconds of white light of 1005.7 cd/m²: 10^4.7 scotopic troland seconds in all.",
+            "reads": "Exposures of 10^4.7 to 10^7.6 scotopic troland seconds were estimated to bleach 0.5 % to 98 % of the rhodopsin.",
+            "why": "Checks how much the page's lamp bleaches: 0.487 % instead of 0.5 %, as a little comes back already within the five seconds. Q was chosen from the same figure, so this checks the reckoning above all."
+          },
+          "red_lamp": {
+            "title": "Red gives the rods 11.1 trolands",
+            "setting": "The page's red lamp, 100 cd/m² through a pupil 3 mm wide.",
+            "reads": "At 650 nm a watt of light is worth 73.081 lumens to the cones and 1.151 to the rods. Trolands are luminance times pupil area.",
+            "why": "Checks how the page rates the colour. By hand: 100 · 7.07 mm² · 0.01575 = 11.13.",
+            "step": "No source gives the number itself. The same power of light gives R = 1.151/73.081 scotopic trolands for each photopic one; the lamp gives 100 · π · 3²/4 = 707 photopic ones."
+          }
+        }
+      }
+    }
+  }
+}

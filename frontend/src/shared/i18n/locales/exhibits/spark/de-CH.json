@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "spark": {
+      "at": {
+        "tube": "In einem Glasrohr stehen sich zwei Metallscheiben gegenüber, einen Zentimeter voneinander entfernt. An ihnen hängt ein Hochspannungsgerät, am Rohr eine Pumpe.",
+        "pump": "Bei Normaldruck geschieht nichts, bis das Gerät Zehntausende Volt liefert; dann knallt ein Funke über. Pumpen Sie die Luft ab, und einige hundert Volt genügen: Der Spalt füllt sich mit einem sanften Leuchten. Pumpen Sie weiter, steigt die nötige Spannung wieder, und zwar steil; im fast leeren Rohr schlägt der Spalt gar nicht mehr durch.",
+        "question": "Dünnere Luft macht es leichter, noch dünnere wieder schwerer. Warum?"
+      },
+      "view_scene": "Das Rohr mit den beiden Scheiben, dem Hochspannungsgerät und der Pumpe",
+      "view_curve": "Die Spannung, bei der der Spalt durchschlägt, über dem Druck",
+      "view_trick": "Freie Wege und Ionisierungen über den Spalt, über Druck mal Abstand",
+      "play": {
+        "title": "Die Luft abpumpen",
+        "hint": "Starten Sie die Pumpe und sehen Sie zu, wann das Gas bei der eingestellten Spannung durchschlägt. «Minimum» stellt den Druck ein, bei dem der Spalt am leichtesten durchschlägt; «Luft einlassen» füllt das Rohr wieder.",
+        "minimum": "Minimum",
+        "vent": "Luft einlassen",
+        "gas": "Gas im Rohr",
+        "gases": {
+          "air": "Luft",
+          "nitrogen": "Stickstoff",
+          "argon": "Argon",
+          "helium": "Helium",
+          "hydrogen": "Wasserstoff",
+          "co2": "Kohlendioxid"
+        },
+        "supply": "Spannung des Geräts",
+        "supply_hint": "Die Spannung über dem Spalt. Die Marken: 1 kV wie auf dieser Seite und 30 kV, 3 kV je Millimeter über einen Zentimeter.",
+        "pressure": "Druck im Rohr",
+        "pressure_hint": "Der Druck des Gases, von der Luft draussen, 101.3 kPa, bis zur Grenze der Pumpe, 0.1 Pa. Die Marke: wo dieser Spalt am leichtesten durchschlägt.",
+        "gap": "Abstand der Scheiben",
+        "gap_hint": "Wie weit die beiden Scheiben auseinander stehen. Die Marke: 1 cm wie auf dieser Seite. Es zählt nur Druck mal Abstand: Der doppelte Abstand bei halbem Druck schlägt bei derselben Spannung durch.",
+        "gamma": "Ausbeute der Kathode γ",
+        "gamma_hint": "Wie viele Elektronen ein Ion des Gases aus der negativen Scheibe schlägt, wenn es auf sie trifft: bei Nickel oder Kupfer bis zu einem von hundert. Je mehr, desto leichter hält sich die Entladung selbst. Die Marke: 0.01 wie auf dieser Seite.",
+        "caption": "Das Rohr von der Seite: die beiden Scheiben (ihr Abstand logarithmisch gezeichnet), oben das Hochspannungsgerät, unten die Pumpe. Schlägt das Gas durch, leuchtet der Spalt: im dichten Gas als dünner Funke, im dünnen als Leuchten, das das Rohr füllt.",
+        "status": {
+          "lit": "Das Gas schlägt durch: Bei {{p}} braucht der Spalt {{vb}}, und das Gerät liefert {{supply}}.",
+          "dense": "Zu dicht: Bei {{p}} braucht der Spalt {{vb}}, das Gerät liefert aber nur {{supply}}. Pumpen Sie weiter: Unter {{high}} schlägt er durch.",
+          "thin": "Zu dünn: Bei {{p}} braucht der Spalt wieder {{vb}}, mehr als die {{supply}} des Geräts. Über {{low}} würde er durchschlagen.",
+          "weak": "Das Gerät liefert nur {{supply}}, und dieser Spalt braucht mindestens {{least}}, bei {{at}}. Bei {{p}} braucht er {{vb}}.",
+          "wall": "Zu dünn für jede Spannung: Unter {{wall}} findet ein Elektron im Spalt weniger als {{k}} freie Wege. Selbst wenn jeder ionisierte, würden seine Ionen kein neues Elektron aus der Kathode schlagen."
+        },
+        "tiles": {
+          "breakdown": "Schlägt durch bei",
+          "never": "bei keiner Spannung",
+          "field": "Feld dabei",
+          "e_over_p": "E/p dabei",
+          "outside_fit": "ausserhalb des Bereichs der Konstanten",
+          "least": "Kleinste Spannung",
+          "measured": "Kleinste, gemessen",
+          "lights": "Leuchtet unter",
+          "out": "Erlischt unter",
+          "too_weak": "Gerät zu schwach",
+          "paths": "Freie Wege im Spalt",
+          "per_path": "Volt je freiem Weg"
+        }
+      },
+      "scene": {
+        "supply": "Gerät",
+        "pump": "Pumpe",
+        "breakdown": "Schlägt durch bei",
+        "never": "nie"
+      },
+      "chart": {
+        "caption": "Die Spannung, bei der dieser Spalt durchschlägt, über dem Druck, beide logarithmisch: Paschens Gesetz, gestrichelt, wo die Konstanten des Gases über das Feld hinaus gebraucht werden, für das sie angepasst sind; gepunktet die Wand, unter der keine Spannung reicht. Der Ring ist die gemessene kleinste Spannung; für Luft sind die Punkte Paschens eigene Funken von 1889 und das Kreuz 3 kV je Millimeter bei Normaldruck. Wo die Kurve unter der Linie des Geräts liegt, schlägt das Gas durch.",
+        "axis_p": "Druck (Pa)",
+        "wall": "Wand",
+        "supply": "Gerät"
+      },
+      "trick": {
+        "caption": "Über den Spalt, über Druck mal Abstand: die freien Wege eines Elektrons (gestrichelt) und die Ionisierungen, die es bei den 1 kV dieser Seite macht (durchgezogen). Wo sie die Linie des Nötigen erreichen, schattiert, schlägt der Spalt durch; gepunktet das Minimum.",
+        "axis_pd": "p·d (Pa·m)",
+        "needed": "nötig: {{k}}",
+        "paths": "freie Wege",
+        "ions": "Ionisierungen bei {{v}}"
+      },
+      "model": {
+        "intro": "Ein Gas enthält immer einige freie Elektronen, losgeschlagen von natürlicher Radioaktivität oder kosmischer Strahlung. Das Feld zwischen den Scheiben treibt jedes zur positiven Scheibe, und zwischen zwei Stössen gewinnt es Energie. Ob ein Stoss ein Molekül ionisiert, hängt davon ab, wie weit das Elektron seit dem letzten geflogen ist.",
+        "townsend": "Townsends erster Koeffizient: die Ionisierungen eines Elektrons je Meter. A·p zählt seine freien Wege je Meter, umso mehr, je dichter das Gas, und e^(−B·p/E) ist der Anteil, der lang genug ist, um die nötige Energie zu gewinnen. A und B sind für jedes Gas an Messungen angepasst.",
+        "condition": "Jedes Elektron, das den Spalt durchquert, hinterlässt e^(αd) − 1 Ionen. Sie wandern zur negativen Scheibe, und jedes, das auf sie trifft, schlägt γ Elektronen heraus. Ersetzen diese das Elektron, von dem sie stammen, hält sich die Entladung selbst: Das Gas schlägt durch.",
+        "condition_numbers": "Mit γ = 0.01, einem Elektron auf hundert Ionen, muss ein Elektron auf seinem Weg über den Spalt ln 101 = 4.6 Ionisierungen machen.",
+        "law": "Paschens Gesetz: die Bedingung mit E = V/d, nach der Spannung aufgelöst. Druck und Abstand kommen nur als ihr Produkt p·d vor.",
+        "law_numbers": "Für Luft, A = 10.95 je Pa·m und B = 273.8 V/(Pa·m), braucht ein Zentimeter bei Normaldruck, 101.3 kPa, 35.6 kV, ein Feld von 3.56 MV/m. Gemessen ist weniger, etwa 3 MV/m (Wikipedia): Dort ist E/p 35 V/(Pa·m), und die Konstanten sind ab 75 angepasst; die Formel ist über ihren Bereich hinaus gezeichnet. Bei Normaldruck ergibt sie über einen Millimeter 5.1 kV/mm und über 10 cm 2.75 kV/mm; Kelvins Wassergewitter nimmt für jeden Abstand 3 kV/mm.",
+        "least": "Wo die Kurve am tiefsten liegt, ist ihre Steigung null: das Produkt, bei dem der Spalt am leichtesten durchschlägt, und dort ist die Spannung einfach B mal dieses. e ist die Eulersche Zahl.",
+        "least_numbers": "Für Luft mit γ = 0.01 ist die kleinste Spannung 313.7 V bei p·d = 1.146 Pa·m, 115 Pa über einen Zentimeter. Dort hat ein Elektron 12.5 freie Wege über den Spalt und gewinnt auf jedem 25.0 V. Gemessen sind 327 V bei 0.756 Pa·m (Naidu, in Lux' Handbuch; Wikipedia: 327 V über 7.5 µm bei einer Atmosphäre): Das Minimum der Formel liegt 4 % tiefer, beim 1.5-fachen Produkt.",
+        "wall": "Links des Minimums steigt die Kurve immer steiler, und bei diesem Produkt ist ihr Nenner null: Der Spalt fasst gerade ln(1 + 1/γ) freie Wege. Selbst wenn jeder ionisierte, schlügen die Ionen eines Elektrons kein neues aus der Kathode; darunter bringt keine Spannung den Spalt zum Durchschlag.",
+        "wall_numbers": "Für Luft mit γ = 0.01: 4.6 freie Wege, 0.42 Pa·m, 42 Pa über einen Zentimeter. Ein echtes Rohr bietet der Entladung dort einen längeren Weg um die Scheiben herum, den das Gesetz nicht kennt.",
+        "gases": "A und B und der Bereich von E/p, in dem sie gelten, stammen für sechs Gase aus der deutschsprachigen Wikipedia (nach Lehr und Ron, 2017); die gemessenen kleinsten Spannungen sind Naidus. Das Minimum der Formel kommt für Luft und Helium nahe, 314 gegen 327 V und 142 gegen 156 V, für Argon aber nicht, 217 gegen 137 V: Die Konstanten sind dort angepasst, wo die Kurve nach rechts steigt, und γ hängt von Kathode und Gas ab. Verschieben Sie γ und sehen Sie selbst.",
+        "paschen": "Paschen (1889) mass Luft, Wasserstoff und Kohlensäure zwischen zwei Kugeln von 1 cm Radius, bei Produkten von 0.2 bis 45 Zentimetern Quecksilber mal Zentimetern, und fand: Für dasselbe Gas entscheidet das Produkt aus Druck und Abstand über die Spannung. Seine Luft sind die Punkte auf der Kurve: Von P·δ = 5 bis 10 liegt die Formel innerhalb von 4 % bei ihnen, bei seinem kleinsten Produkt 41 % darunter, bei seinem grössten 14 % darüber. Das Minimum erreichte er nie; es wurde später gefunden."
+      },
+      "computed": {
+        "system": "Paschens Gesetz ist eine geschlossene Formel: Die Seite rechnet die Spannung für jeden Druck direkt aus, die Kurve Punkt für Punkt. Wo ein Gerät den Spalt durchschlagen lässt, ist die umgekehrte Formel: Die Ionisierungen α·d bei dieser Spannung steigen und fallen mit p·d, am höchsten bei p·d = V/B, und ihre beiden Schnitte mit ln(1 + 1/γ) findet die Seite, indem sie das Intervall 64-mal halbiert, einmal auf jeder Seite des Gipfels.",
+        "pump": "Die Pumpe saugt jede Sekunde dasselbe Volumen S aus dem Volumen Vᵣ des Rohrs: Der Druck fällt im Verhältnis zu sich selbst, eine lineare Differentialgleichung erster Ordnung, und ihre Lösung ist eine Exponentialfunktion.",
+        "pump_numbers": "Die Pumpe der Seite braucht Vᵣ/S = 1 s, beschleunigt: Von 101.3 kPa bis zu ihrer Grenze von 0.1 Pa, die eine zweistufige Drehschieberpumpe erreicht (Wikipedia), braucht sie 13.8 s. Mit jedem Bild wird der Druck mit e^(−Δt·S/Vᵣ) multipliziert.",
+        "window": "Mit 1 kV über einen Zentimeter Luft schlägt das Gas von 1.23 kPa bis hinunter zu 48 Pa durch; unter 314 V schlägt es bei keinem Druck durch.",
+        "left_out": "Weggelassen: warum die Konstanten der Formel schwanken, das Feld, für das sie angepasst sind, und wie γ vom Metall und der Oberfläche der Kathode abhängt; die Feldemission aus der Kathode in Spalten von Mikrometern; die Streamer, die den Funken über lange Strecken tragen; Elektronen, die vom Sauerstoff eingefangen werden; die Temperatur des Gases; und was nach dem Durchschlag folgt, wenn der Strom ein Glimmen oder einen Lichtbogen macht."
+      },
+      "sweet": {
+        "trick": "Ein Elektron muss auf seinem Weg über den Spalt etwa 4.6 Ionisierungen machen. Im dichten Gas hat es sehr viele freie Wege, gewinnt aber auf jedem zu wenig Energie, und nur ein seltener langer ionisiert. Im dünnen Gas ist jeder freie Weg lang und bringt reichlich, aber im Spalt sind es zu wenige. Dazwischen halten sich beide die Waage, und dort genügt die kleinste Spannung.",
+        "numbers": "In einem Zentimeter Luft bei Normaldruck hat ein Elektron 11 095 freie Wege und gewinnt auf jedem 3.2 V bei der Durchschlagspannung von 35.6 kV. Im Minimum, bei 115 Pa, hat es 12.5 freie Wege und gewinnt auf jedem 25.0 V, bei 314 V. Unter 42 Pa sind es weniger als 4.6: Keine Spannung reicht."
+      },
+      "symbols": {
+        "alpha": "Ionisierungen eines Elektrons je Meter (Townsends erster Koeffizient)",
+        "A": "Konstante des Gases: freie Wege je Meter und Pascal",
+        "B": "Konstante des Gases für die Energie, die eine Ionisierung braucht",
+        "p": "Druck des Gases",
+        "E": "Feld zwischen den Scheiben",
+        "V": "Spannung über dem Spalt",
+        "d": "Abstand der Scheiben",
+        "gamma": "Elektronen, die ein Ion aus der Kathode schlägt",
+        "Vb": "Durchschlagspannung",
+        "pd_min": "Druck mal Abstand im Minimum",
+        "Vmin": "kleinste Durchschlagspannung",
+        "e": "Eulersche Zahl, 2.718",
+        "pd_wall": "Druck mal Abstand an der Wand",
+        "S": "Saugvermögen der Pumpe, das Volumen, das sie je Sekunde absaugt",
+        "Vr": "Volumen des Rohrs",
+        "p0": "Druck beim Start der Pumpe",
+        "t": "Zeit seit dem Start der Pumpe"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spark": {
+          "least": {
+            "title": "Kleinste Spannung in Luft: 313.69 V",
+            "setting": "Luft mit γ = 0.01, ein Zentimeter zwischen den Scheiben, im Minimum der Formel, bei 114.6 Pa.",
+            "reads": "Wikipedia: Paschen fand die Durchschlagspannung V_B = Bpd/(ln(Apd) − ln[ln(1 + 1/γ_se)]), p in Pascal und d in Metern; ihre Ableitung null gesetzt ergibt das Minimum bei pd = e·ln(1 + 1/γ_se)/A. Deutschsprachige Wikipedia: für Luft A = 10.95 je Pa·m und B = 273.8 V/(Pa·m), gültig für E/p von 75 bis 600 V/(Pa·m). Lux' Handbuch: für Luft γ = 10⁻².",
+            "why": "Prüft die kleinste Spannung, die die Seite zeigt, gegen das Minimum der Quelle, von Hand gerechnet: pd = 2.71828 · ln 101 / 10.95 = 1.1457 Pa·m, und dort V = 273.8 · 1.1457 = 313.69 V."
+          },
+          "measured_least": {
+            "title": "Gemessene kleinste Spannung: 327 V",
+            "setting": "Luft mit γ = 0.01, ein Zentimeter zwischen den Scheiben, bei 75.6 Pa: die 0.567 Torr·cm des gemessenen Minimums.",
+            "reads": "Lux' Handbuch, nach Naidu: Die kleinste Funkenspannung von Luft ist 327 V bei pd = 0.567 Torr·cm. Wikipedia: 327 V in Luft bei Normaldruck über 7.5 µm. Deutschsprachige Wikipedia: 340 V bei ca. 7.3 bar·µm. Ein Torr ist genau 1/760 von 101 325 Pa.",
+            "why": "Prüft die Formel gegen das gemessene Minimum: Bei 0.756 Pa·m gibt sie 354.3 V, 8.3 % mehr als die gemessenen 327 V. Die kleinste Spannung hängt von γ und der Oberfläche der Kathode ab, die die Messung nicht nennt, und die Quellen weichen um 4 % voneinander ab (327 und 340 V): Ein Zehntel ist erlaubt. Das eigene Minimum der Formel, 313.7 V, liegt beim 1.5-fachen Produkt."
+          },
+          "paschen": {
+            "title": "Paschen 1889, P·δ = 7.5: 4991.5 V",
+            "setting": "Luft mit γ = 0.01, 0.75 cm zwischen den Scheiben, bei 10 cm Quecksilber, 13.33 kPa: Paschens erster Funke bei P·δ = 7.5.",
+            "reads": "Paschen, 1889: «Für dasselbe Medium ist das Product P.δ aus Druck und Funkenstrecke die für das Entladungspotential massgebende Grösse.» P ist der Druck in Zentimetern Quecksilber von 0°, das Gas durchschnittlich 20 °C warm, die Potentiale in absoluten elektrostatischen CGS-Einheiten. Seine acht Funken in Luft bei P·δ = 7.5: 16.23 bis 17.00, Mittel 16.65. Wikipedia: Ein Statvolt sind 299.792458 Volt.",
+            "why": "Prüft die Formel gegen Paschens eigene Messung: 16.65 · 299.792458 V = 4991.5 V, wo die Seite bei 99.99 Pa·m 5005.9 V gibt, 0.29 % mehr. Erlaubt ist, so weit seine acht Funken von ihrem Mittel liegen: 16.23 liegt 2.5 % darunter."
+          },
+          "centimetre": {
+            "title": "Ein Zentimeter bei Normaldruck: 35.637 kV",
+            "setting": "Luft mit γ = 0.01, ein Zentimeter zwischen den Scheiben, bei 101 325 Pa: der Start der Seite.",
+            "reads": "Wikipedia: Paschen fand die Durchschlagspannung V_B = Bpd/(ln(Apd) − ln[ln(1 + 1/γ_se)]). Deutschsprachige Wikipedia: für Luft A = 10.95 je Pa·m und B = 273.8 V/(Pa·m), gültig für E/p von 75 bis 600 V/(Pa·m). Lux' Handbuch: γ = 10⁻². Wikipedia: Luft beginnt bei etwa 3 MV/m, 3 kV/mm, durchzuschlagen.",
+            "why": "Prüft den Start der Seite gegen die Formel, von Hand: 273.8 · 1013.25 / (ln(10.95 · 1013.25) − ln ln 101) = 35 637 V, 3.56 MV/m. Gemessen sind etwa 3 MV/m: Hier ist E/p = 35 V/(Pa·m), unter den 75, ab denen die Konstanten gelten, und die Formel liegt 19 % zu hoch."
+          },
+          "wall": {
+            "title": "Unter 42.15 Pa keine Spannung",
+            "setting": "Luft mit γ = 0.01, ein Zentimeter zwischen den Scheiben, bei 40 Pa, knapp unter der Wand.",
+            "reads": "Wikipedia: Paschen fand die Durchschlagspannung V_B = Bpd/(ln(Apd) − ln[ln(1 + 1/γ_se)]); in Luft bei einer Atmosphäre sagt die Gleichung fälschlich eine unendliche Spannung bei einem Spalt von etwa 2.7 µm voraus. Deutschsprachige Wikipedia: für Luft A = 10.95 je Pa·m. Lux' Handbuch: γ = 10⁻².",
+            "why": "Prüft den Druck, unter dem die Seite keine Spannung den Spalt durchschlagen lässt: ln 101 / 10.95 = 0.4215 Pa·m, 42.15 Pa über einen Zentimeter. Bei einer Atmosphäre ist das ein Spalt von 4.2 µm; die 2.7 µm der Wikipedia stammen aus anderen Konstanten.",
+            "step": "Keine Quelle gibt die Wand. Der Nenner der Formel, ln(A·pd) − ln[ln(1 + 1/γ)], ist bei A·pd = ln(1 + 1/γ) null und darunter negativ: Dort erfüllt keine Spannung die Bedingung."
+          },
+          "glow": {
+            "title": "1 kV zündet den Spalt unter 1233 Pa",
+            "setting": "Luft mit γ = 0.01, ein Zentimeter zwischen den Scheiben, ein Gerät von 1 kV, bei 1200 Pa: knapp innerhalb.",
+            "reads": "Wikipedia: Paschen fand die Durchschlagspannung V_B = Bpd/(ln(Apd) − ln[ln(1 + 1/γ_se)]). Deutschsprachige Wikipedia: für Luft A = 10.95 je Pa·m und B = 273.8 V/(Pa·m). Lux' Handbuch: γ = 10⁻².",
+            "why": "Prüft, wo das Leuchten der Seite einsetzt, während die Pumpe die Luft absaugt: Die nach pd umgestellte Formel für 1000 V, von Hand wiederholt eingesetzt, ergibt 12.33 Pa·m, 1233 Pa über einen Zentimeter; die Seite halbiert stattdessen das Intervall.",
+            "step": "Keine Quelle stellt die Formel um. V = B·pd/(ln(A·pd) − ln[ln(1 + 1/γ)]) wird nach pd als pd = V·(ln(A·pd) − ln[ln(1 + 1/γ)])/B aufgelöst und ab pd = V/B wiederholt eingesetzt; rechts des Minimums schrumpft der Fehler mit jedem Schritt auf etwa ein Drittel."
+          }
+        }
+      },
+      "symbols": {
+        "spark_VB": "Durchschlagspannung",
+        "spark_p": "Druck des Gases",
+        "spark_d": "Abstand der Elektroden",
+        "spark_pd": "Druck mal Abstand",
+        "spark_A": "Konstante A des Gases",
+        "spark_B": "Konstante B des Gases",
+        "spark_gamma": "Elektronen, die ein Ion aus der Kathode schlägt",
+        "spark_e": "Eulersche Zahl",
+        "spark_torr": "ein Torr, 1/760 einer Atmosphäre",
+        "spark_V": "Paschens Potential",
+        "spark_P": "Druck in Zentimetern Quecksilber",
+        "spark_delta": "Funkenstrecke",
+        "spark_E": "Durchschlagfeld",
+        "spark_pdn": "das Produkt nach n Schritten",
+        "spark_Vs": "Spannung des Geräts"
+      }
+    }
+  }
+}

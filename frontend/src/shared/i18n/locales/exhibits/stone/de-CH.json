@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "stone": {
+      "at": {
+        "column": "Eine runde Säule aus Granit, acht Tonnen schwer und fast vier Meter hoch, steht auf einem Sockel. Unter ihr presst eine Pumpe Wasser in eine flache Mulde, und ringsum quillt es unter dem Stein hervor.",
+        "push": "Legen Sie die Hand an den Rand und schieben Sie: Die Säule beginnt sich zu drehen, erst kaum merklich, dann deutlich. Lassen Sie los, dreht sie sich weiter, minutenlang.",
+        "dry": "Steht die Pumpe still, sitzt Stein auf Stein. Dann bewegen die Säule auch viele Hände nicht."
+      },
+      "view_scene": "Die Säule von oben und im Schnitt auf ihrem Sockel, mit dem Wasserfilm und dem Druck darunter",
+      "view_chart": "Die Drehzahl der Säule über die Zeit",
+      "view_trick": "Die Kraft am Rand, die die Säule zurückhält, über der Geschwindigkeit des Randes",
+      "scene": {
+        "above": "von oben",
+        "rpm": "{{n}} U/min",
+        "film": "Film {{mm}} mm, vergrössert",
+        "dry": "Stein auf Stein"
+      },
+      "chart": {
+        "axis_t": "Minuten seit dem letzten Anstoss",
+        "axis_rpm": "U/min"
+      },
+      "trick": {
+        "caption": "Die Kraft am Rand, die die Säule zurückhält, über der Geschwindigkeit ihres Randes, in Zehnerpotenzen: oben Stein auf Stein, gleich bei jeder Geschwindigkeit; gestrichelt Ihre Hand; unten auf Wasser, von null an mit der Geschwindigkeit wachsend. Der Punkt: die Säule nach dem Anschieben.",
+        "axis_v": "Geschwindigkeit am Rand (m/s)",
+        "axis_f": "Kraft am Rand (N)",
+        "dry": "Stein auf Stein: {{kn}} kN",
+        "hand": "Ihre Hand: {{n}} N",
+        "water": "auf Wasser: {{n}} N"
+      },
+      "play": {
+        "title": "Anschieben und zuschauen",
+        "hint": "«Anschieben» schiebt fünf Sekunden lang mit Ihrer Kraft am Rand, und die Zeit läuft so schnell, wie Sie wählen. «Pumpe aus» setzt die Säule auf den Sockel. Stellen Sie die Säule, die Mulde, die Pumpe und Ihre Kraft ein.",
+        "push": "Anschieben",
+        "pump_off": "Pumpe aus",
+        "pump_on": "Pumpe ein",
+        "mass": "Masse der Säule",
+        "mass_hint": "So schwer ist die Säule aus Granit; ihre Höhe folgt aus der Masse und dem Fuss. Die Marke: 8 t wie auf dieser Seite.",
+        "radius": "Radius des Fusses",
+        "radius_hint": "So breit steht die Säule auf dem Sockel. Die Marke: 0.5 m, ein Meter Durchmesser.",
+        "pocket": "Mulde",
+        "pocket_hint": "Wie weit die Mulde im Sockel reicht, in Prozent des Radius. Bei 53 % braucht die Pumpe für einen Film gegebener Dicke am wenigsten Leistung (Hamrock).",
+        "flow": "Pumpe",
+        "flow_hint": "So viel Wasser presst die Pumpe unter die Säule. Mehr Wasser macht den Film dicker, aber nur mit der dritten Wurzel: das Achtfache für das Doppelte. Die Marke: 20 L/min wie auf dieser Seite.",
+        "force": "Ihre Kraft am Rand",
+        "force_hint": "So fest schiebt Ihre Hand am Rand entlang, fünf Sekunden lang. Die Marke: 100 N, etwa das Gewicht von 10 kg.",
+        "caption": "Links die Säule von oben, gestrichelt die Mulde darunter, mit einer Marke, die sich mit ihr dreht, und dem Pfeil Ihrer Hand, solange sie schiebt. Rechts die Säule auf dem Sockel im Schnitt: blau der Wasserfilm, viel dicker gezeichnet, als er ist, und darunter der Druck über den Fuss, flach in der Mulde und zum Rand hin fallend.",
+        "chart_caption": "Wie schnell sich die Säule dreht, über die Minuten seit dem letzten Anstoss: angeschoben, dann losgelassen und langsamer werdend. Gestrichelt, solange Sie noch nicht geschoben haben: was ein Anstoss jetzt bewirken würde.",
+        "film_tile": "Wasserfilm",
+        "carry_tile": "Druck in der Mulde",
+        "lift_tile": "Druck zum Abheben",
+        "pump_tile": "Leistung der Pumpe",
+        "pushed_tile": "Nach dem Anschieben",
+        "rpm_unit": "U/min",
+        "tau_tile": "Zeitkonstante",
+        "turns_tile": "Umdrehungen danach",
+        "dry_tile": "Ohne Wasser nötig",
+        "speeds": {
+          "1": "Echtzeit",
+          "10": "Zehnfach",
+          "60": "1 min pro Sekunde"
+        },
+        "status": {
+          "dry": "Ohne Wasser sitzt Stein auf Stein. Ihre {{force}} N am Rand gegen {{dry}} kN Reibung: Die Säule rührt sich nicht.",
+          "braking": "Die Pumpe steht still, und Stein reibt auf Stein: Die Säule steht sofort.",
+          "floating": "Die Säule schwebt auf {{film}} mm Wasser, {{bar}} bar in der Mulde tragen sie. Schieben Sie sie an.",
+          "pushing": "Ihre Hand schiebt mit {{force}} N: {{rpm}} U/min, und es werden mehr.",
+          "running": "Sie dreht sich weiter: {{rpm}} U/min. Bis auf ein Zehntel davon braucht sie {{tenth}} min."
+        }
+      },
+      "model": {
+        "intro": "Die Säule steht auf einem hydrostatischen Lager: Eine Pumpe presst Wasser in die Mulde im Sockel, und das Wasser fliesst zwischen dem flachen Fuss der Säule und dem Rand des Sockels nach aussen ab. Die Formeln sind die eines solchen Lagers mit kreisrunder Mulde, wie Hamrock (NASA, 1991) sie aus der Reynolds-Gleichung für dünne Filme herleitet. Brunnen, in denen eine Granitkugel auf Wasser dreht, beruhen auf demselben Lager (Snoeijer und van der Weele, 2014).",
+        "profile": "In der Mulde, die tief ist gegen den Film, ist der Druck überall gleich. Über dem Rand fällt er nach aussen ab, logarithmisch, bis er am Rand dem der Luft gleich ist.",
+        "load": "Über den ganzen Fuss zusammengezählt trägt dieser Druck das Gewicht. Daraus folgt der Druck in der Mulde, unabhängig davon, wie viel Wasser fliesst und wie zäh es ist.",
+        "load_numbers": "Die Säule dieser Seite wiegt 8 t, 78.5 kN, auf einem Fuss von 0.5 m Radius; aus Granit (2750 kg/m³) ist sie 3.70 m hoch. In der Mulde braucht es 1.76 bar Überdruck, im Mittel über den Fuss 1.0 bar.",
+        "lift": "Bevor Wasser fliesst, sitzt der Fuss auf dem Rand des Sockels, und nur die Mulde drückt: Um die Säule abzuheben, muss ihr Druck allein das Gewicht tragen.",
+        "lift_numbers": "Hier sind das 3.56 bar, gut das Doppelte dessen, was die Säule danach trägt.",
+        "film": "Wie dick der Film wird, entscheidet die Pumpe: Durch einen dünnen Spalt fliesst Wasser mit der dritten Potenz der Spaltdicke. Der Film stellt sich so ein, dass genau das gepumpte Wasser hinausfliesst und dabei den Druck hält, der die Säule trägt.",
+        "film_numbers": "20 L/min halten einen Film von 0.132 mm. Eine doppelt so schwere Säule an derselben Pumpe sinkt tiefer, auf 0.105 mm, und braucht 3.53 bar: Das Lager regelt sich selbst. Dreimal so viel Wasser hebt den Film nur auf 0.190 mm.",
+        "pump": "Die Pumpe leistet den Druck in der Mulde mal den Durchfluss. Für einen Film gegebener Dicke ist diese Leistung am kleinsten, wenn die Mulde 53 % des Radius einnimmt (Hamrock); so ist die Mulde hier.",
+        "pump_numbers": "Für die Säule dieser Seite sind das 58.8 W, bei dreimal so viel Wasser 176 W.",
+        "drag": "Dreht sich die Säule, nimmt ihr Fuss das Wasser mit: Im Film wächst seine Geschwindigkeit gleichmässig von null am Sockel bis zu ω·r am Fuss. Seine Zähigkeit bremst mit einem Drehmoment, das mit der Drehung wächst und in Ruhe null ist (Hamrock; die tiefe Mulde trägt kaum etwas bei).",
+        "drag_numbers": "Hier ist c = 0.686 N·m je rad/s. Nach dem Anschieben dreht sich die Säule mit 0.250 rad/s, ihr Rand bewegt sich mit 12.5 cm/s, und das Wasser hält sie am Rand mit 0.34 N zurück.",
+        "dry": "Ohne Wasser liegt der Fuss auf dem Rand des Sockels, gleichmässig gedrückt, und Stein reibt auf Stein. Die Reibung hält ihn wie ein Bundlager fest (Mechanics Map), mit f ≈ 0.6 für Granit auf Granit (Snoeijer und van der Weele), ob er sich dreht oder nicht.",
+        "dry_numbers": "Das sind 18.6 kN·m: Am Rand müsste man mit 37.1 kN schieben, mehr als hunderttausendmal so stark wie gegen das Wasser. Dreht sich die Säule, wenn die Pumpe stoppt, steht sie in weniger als einer Fünfzigstelsekunde."
+      },
+      "computed": {
+        "system": "Die Drehung ist eine Differentialgleichung erster Ordnung: Das Trägheitsmoment der Säule, eines Vollzylinders, mal ihre Winkelbeschleunigung ist das Drehmoment Ihrer Hand weniger das des Films. Snoeijer und van der Weele stellen dieselbe Gleichung für ein Granitrad auf einem Wasserfilm auf, ohne die Hand.",
+        "motion": "Solange die Hand schiebt, strebt die Drehung auf ω∞ zu, danach auf null. Beides geschieht exponentiell mit derselben Zeitkonstante τ, dem Trägheitsmoment geteilt durch c.",
+        "numbers": "Hier ist I = 1000 kg·m² und τ = 24.3 min. 100 N während 5 s bringen die Säule auf 0.250 rad/s, 2.38 Umdrehungen in der Minute, eine Umdrehung in 25.2 s. Zehn Minuten nach dem Loslassen dreht sie noch mit 0.165 rad/s, nach 56 min mit einem Zehntel, und insgesamt dreht sie sich danach noch 57.9-mal.",
+        "solved": "Die Gleichung ist exakt lösbar: Die Seite rechnet keine Zeitschritte, sondern setzt die Zeit in die Lösung ein, und dieselben Formeln rechnet der Browser. Ohne Wasser bremst die Reibung mit festem Drehmoment, und die Drehung fällt gleichmässig bis null.",
+        "left_out": "Weggelassen: die Trägheit des Wassers, das im Film langsamer wird und die Säule dabei ein wenig ansaugt (nach der Korrektur von Armengol und Kollegen, die Snoeijer und van der Weele angeben, nähme sie hier 0.64 % des Gewichts, bei dreimal so viel Wasser 2.7 %); das Wasser, das am Rand mit einem Teil der Drehung abfliesst; die Luft, ein nicht ganz ebener Fuss, ein Zapfen in der Mitte und das Abfliessen des Films, wenn die Pumpe stoppt. An einer Granitkugel von einem Meter auf 0.3 mm Wasser schätzten Snoeijer und van der Weele die Zeitkonstante auf rund 400 s und massen 220 s: Wirklich bremst es stärker als der reine Film, etwa doppelt so stark."
+      },
+      "sweet": {
+        "trick": "Das Wasser trägt die Säule mit Druck, nicht mit Berührung. Was dann noch bremst, ist allein das Wasser im Film, das geschert wird, und das bremst umso mehr, je schneller sich die Säule dreht; in Ruhe bremst es gar nicht. Darum bringt sie jede noch so kleine Kraft in Gang, und darum dreht sie lange nach. Stein auf Stein hält die Reibung dagegen mit voller Kraft fest, schon bevor sich etwas bewegt.",
+        "numbers": "Im Bild bräuchte es Stein auf Stein am Rand 37.1 kN, bei jeder Geschwindigkeit gleich. Ihre Hand schiebt mit 100 N. Auf Wasser hält der Film die Säule bei den 12.5 cm/s nach dem Anschieben mit 0.34 N zurück, mehr als hunderttausendmal weniger."
+      },
+      "symbols": {
+        "p": "Überdruck des Wassers unter dem Fuss",
+        "pr": "Überdruck in der Mulde",
+        "r": "Abstand von der Mitte",
+        "ri": "Radius der Mulde",
+        "R": "Radius des Fusses",
+        "W": "Gewicht der Säule",
+        "M": "Masse der Säule",
+        "g": "Fallbeschleunigung",
+        "plift": "Druck, der die Säule zuerst abhebt",
+        "Q": "Durchfluss der Pumpe",
+        "h": "Dicke des Wasserfilms",
+        "eta": "Viskosität des Wassers, 1.00 mPa·s",
+        "P": "Leistung der Pumpe",
+        "T": "bremsendes Drehmoment des Films",
+        "omega": "Winkelgeschwindigkeit der Säule",
+        "c": "Drehmoment des Films je Winkelgeschwindigkeit",
+        "Mf": "Drehmoment der Reibung, Stein auf Stein",
+        "f": "Reibungszahl von Granit auf Granit, 0.6",
+        "I": "Trägheitsmoment der Säule",
+        "F": "Kraft Ihrer Hand am Rand",
+        "t": "Zeit",
+        "omegas": "Winkelgeschwindigkeit am Anfang und die, auf die sie zustrebt",
+        "tau": "Zeitkonstante"
+      }
+    },
+    "checks": {
+      "cases": {
+        "stone": {
+          "weight": {
+            "title": "Der Druck trägt 78 453 N",
+            "setting": "Die Säule der Seite: 8 t auf einem Fuss von 0.5 m Radius, die Mulde 53 % davon, 20 L/min.",
+            "reads": "Hamrock: In der Mulde ist der Druck überall p_r, wenn sie mehr als zehnmal so tief ist wie der Film; über dem Rand ist p = p_r·ln(r/r_o)/ln(r_i/r_o). Die Last trägt der ganze Druck: w_z = π·r_i²·p_r + ∫p·2πr·dr = π·p_r·(r_o² − r_i²)/(2·ln(r_o/r_i)).",
+            "why": "Prüft den Druck, den die Seite unter den Fuss zeichnet: Ring für Ring mit der Simpson-Regel zusammengezählt, ergibt er 8000 kg · 9.80665 m/s² = 78 453 N. Erlaubt sind 10⁻⁹."
+          },
+          "lift": {
+            "title": "Zum Abheben: 3.56 bar",
+            "setting": "Die Säule der Seite, die Pumpe eben angelaufen.",
+            "reads": "Hamrock: Der Druck in der Mulde steigt, bis er über der Fläche der Mulde gerade die Last hebt, der Abhebedruck; abgehoben wird, wenn (Abhebedruck)·π·r_i² = w_z.",
+            "why": "Prüft den Abhebedruck, den die Seite zeigt: 78 453 N auf die 0.2206 m² der Mulde, 355 606 Pa, gut das Doppelte der 1.76 bar, die die Säule danach tragen."
+          },
+          "film": {
+            "title": "Der Film: 0.1318 mm",
+            "setting": "Die Säule der Seite an der Pumpe mit 20 L/min.",
+            "reads": "Hamrock: Der Durchfluss ist q = π·h_o³·p_r/(6·η₀·ln(r_o/r_i)); bei gleichem Durchfluss trägt das Lager mehr, je dünner der Film wird, es regelt sich selbst. Snoeijer und van der Weele: Wasser hat die Viskosität 1.00 · 10⁻³ Pa·s.",
+            "why": "Prüft die Dicke des Films, die die Seite zeigt, gegen die nach h aufgelöste Gleichung, mit dem Druck aus der Last: (6 · 0.001 · 0.000333 · 0.6349 / (π · 176 381))^(1/3) = 0.1318 mm."
+          },
+          "pocket": {
+            "title": "Die Mulde: 53 % des Radius",
+            "setting": "Die Säule der Seite, die Mulde bei 53 % des Radius.",
+            "reads": "Hamrock: Die Pumpleistung nach dem Radius der Mulde abgeleitet und null gesetzt ergibt ln(r_o/r_i) = ¼·(r_o²/r_i² − 1), also r_i/r_o = 0.53: die kleinste Pumpleistung.",
+            "why": "Prüft die Mulde, die das Rechenwerk für die kleinste Leistung bei gegebenem Film findet, durch Halbieren bis zur letzten Stelle: 0.5335. Hamrock gibt zwei Stellen, 0.53; erlaubt ist 1 %, die Abweichung ist 0.7 %."
+          },
+          "spin_down": {
+            "title": "Zehn Minuten nach dem Anschieben: 0.1654 rad/s",
+            "setting": "Die Säule der Seite, 5 s lang mit 100 N am Rand angeschoben, dann losgelassen.",
+            "reads": "Hamrock: Wächst die Geschwindigkeit des Wassers gleichmässig über den Film und zählt die Mulde nicht, bremst der Film mit t_q = π·η₀·ω·(r_o⁴ − r_i⁴)/(2·h_o). Snoeijer und van der Weele: Dieses Drehmoment bremst die Drehung nach T = I·dω/dt mit I = ½·M·R², und die Drehung nimmt exponentiell ab.",
+            "why": "Prüft die Drehung, die die Seite zehn Minuten nach dem Loslassen zeigt, gegen die Gleichung, von Hand mit dem Runge-Kutta-Verfahren gelöst, in Schritten von 0.01 s während des Schiebens und 1 s danach: 0.1654 rad/s. Erlaubt sind 10⁻⁹.",
+            "step": "Keine Quelle nennt die schiebende Hand. Ihr Drehmoment F·R kommt zu dem des Films hinzu, I·dω/dt = F·R − c·ω, solange sie schiebt; danach gilt die Gleichung der Quellen."
+          },
+          "dry": {
+            "title": "Ohne Wasser: 37 143 N am Rand",
+            "setting": "Die Säule der Seite, die Pumpe aus: Stein auf Stein.",
+            "reads": "Mechanics Map: Bei gleichmässigem Druck und gleicher Reibungszahl hält ein ringförmiges Bundlager mit M = (2/3)·μ_k·F·(R_o³ − R_i³)/(R_o² − R_i²). Snoeijer und van der Weele: Ohne Schmiermittel wäre das Verhältnis f ≈ 0.6 für Granit auf Granit.",
+            "why": "Prüft die Kraft am Rand, die die Seite ohne Wasser nennt: (2/3) · 0.6 · 78 453 N · 0.5918 m / 0.5 m = 37 143 N, mehr als hunderttausendmal die 0.34 N, mit denen das Wasser bremst."
+          }
+        }
+      },
+      "symbols": {
+        "stone_M": "Masse der Säule",
+        "stone_pr": "Druck in der Mulde",
+        "stone_r": "Abstand von der Mitte",
+        "stone_ri": "Radius der Mulde",
+        "stone_R": "Radius des Fusses",
+        "stone_plift": "Abhebedruck",
+        "stone_h": "Dicke des Films",
+        "stone_Q": "Durchfluss der Pumpe",
+        "stone_eta": "Viskosität des Wassers",
+        "stone_riR": "Radius der Mulde und des Fusses",
+        "stone_I": "Trägheitsmoment der Säule",
+        "stone_omega": "Winkelgeschwindigkeit",
+        "stone_t": "Zeit",
+        "stone_F": "Kraft der Hand am Rand",
+        "stone_Ff": "Kraft am Rand gegen die Reibung",
+        "stone_Mf": "Drehmoment der Reibung",
+        "stone_f": "Reibungszahl von Granit auf Granit"
+      }
+    }
+  }
+}

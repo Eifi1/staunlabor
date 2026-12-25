@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "queue": {
+      "at": {
+        "shop": "Un negozio con una cassa. Pagare richiede in media un minuto, e arrivano in media 54 persone all’ora. I conti tornano: alla cassa avanzano sei minuti all’ora. Eppure presto si forma una coda.",
+        "play": "Lei decide quante persone arrivano, quante casse sono aperte e se c’è un’unica fila per tutte o una fila per cassa. E può togliere il caso: allora tutti arrivano secondo l’orologio e ogni persona impiega esattamente un minuto.",
+        "real": "Il negozio è un modello. Le persone arrivano una alla volta, in ogni minuto con la stessa probabilità, e nessuno torna indietro alla vista della coda. Un negozio vero ha le ore di punta, e chi è in coda cerca la fila più corta."
+      },
+      "view_shop": "Le casse del negozio e tutte le persone che aspettano o vengono servite",
+      "view_day": "Quante persone si trovano alle casse nel corso della giornata",
+      "view_trick": "Persone in media a una cassa, a seconda di quanto è occupata",
+      "play": {
+        "title": "Una giornata alla cassa",
+        "hint": "Il negozio è aperto dieci ore. Tolga il caso e lo rimetta.",
+        "another": "Altra giornata",
+        "close": "Alla chiusura",
+        "chance": "Quando si arriva e quanto si impiega",
+        "by_chance": "A caso",
+        "by_clock": "Secondo l’orologio",
+        "lines": "Fare la coda",
+        "one_line": "Un’unica fila",
+        "each_line": "Una fila per cassa",
+        "speeds": {
+          "2": "2 min al secondo",
+          "10": "10 min al secondo"
+        },
+        "arrivals": "Persone all’ora",
+        "arrivals_hint": "A tutte le casse insieme. Una cassa ne serve in media 60; al segno ogni cassa è occupata per il 90 % del tempo.",
+        "tills": "Casse aperte",
+        "tills_hint": "Con due o più casse può scegliere come si fa la coda.",
+        "caption": "Chi aspetta è disegnato in un colore, chi paga nell’altro. Una fila lunga si ripiega; chi non ci sta più compare come numero alla fine.",
+        "busy_tile": "Cassa occupata",
+        "people_tile": "Persone, a lungo andare",
+        "wait_tile": "Attesa, a lungo andare",
+        "must_tile": "Devono aspettare",
+        "other_each_tile": "Persone con una fila per cassa",
+        "other_one_tile": "Persone con un’unica fila",
+        "today_tile": "Persone, oggi finora",
+        "today_wait_tile": "Attesa, oggi finora",
+        "came_tile": "Arrivate oggi",
+        "endless": "cresce senza fine",
+        "status": {
+          "spare": "A lungo andare ogni cassa non ha niente da fare per {{spare}} min all’ora. Eppure {{must}} persone su 100 devono aspettare.",
+          "easy": "A lungo andare ogni cassa non ha niente da fare per {{spare}} min all’ora, e quasi nessuno deve aspettare.",
+          "closed": "Chiusura. Oggi alle casse c’erano in media {{today}} persone; a lungo andare sarebbero {{people}}. Ogni giornata va in modo diverso.",
+          "clock": "Tutto va secondo l’orologio: nessuno aspetta, anche se ogni cassa è occupata per il {{busy}} % del tempo.",
+          "full": "In media arrivano tante persone quante le casse riescono a servirne. È già troppo: in media la coda si allunga sempre più.",
+          "over": "Arrivano più persone di quante le casse riescano a servirne. La coda cresce finché il negozio è aperto."
+        }
+      },
+      "scene": {
+        "clock": "Aperto da {{clock}} h",
+        "count": "Alle casse: {{n}}, in attesa: {{waiting}}",
+        "idle": "libera"
+      },
+      "chart": {
+        "axis_hours": "ore dall’apertura",
+        "axis_people": "persone alle casse",
+        "this_day": "questa giornata",
+        "all_days": "media di tutte le giornate",
+        "long_run": "a lungo andare",
+        "caption": "Una singola giornata si scosta molto dalla media. Al mattino il negozio è vuoto; più le casse sono occupate, più la media di tutte le giornate tarda a raggiungere il suo valore a lungo andare.",
+        "caption_clock": "Secondo l’orologio tutte le giornate sono uguali. Dove il numero sale e scende in fretta, la linea diventa una fascia."
+      },
+      "trick": {
+        "axis_busy": "tempo occupato, in %",
+        "axis_people": "persone alla cassa, in media",
+        "chance": "tutto a caso",
+        "even": "tutti impiegano lo stesso tempo",
+        "clock": "tutto secondo l’orologio",
+        "caption": "Una cassa. La linea punteggiata è quanto è occupata la cassa che ha regolato sopra."
+      },
+      "sweet": {
+        "lost": "Un minuto libero non si può mettere da parte. Se in quel momento non arriva nessuno, è perso. Se poi arrivano cinque persone insieme, la cassa deve servirle una dopo l’altra, e il minuto libero di prima non aiuta nessuno. Il caso ammucchia gli arrivi e le spese lunghe; l’orologio li distribuirebbe in modo uniforme.",
+        "climb": "Meno margine ha una cassa, più tempo le serve per smaltire un mucchio così. Occupata per metà del tempo, ha in media una persona; all’80 % sono 4, al 90 % 9 e al 95 % 19. Tra il 90 e il 95 % le avanzano solo tre minuti in meno all’ora, e ci sono più del doppio delle persone.",
+        "help": "La coda si accorcia in tre modi. Se tutti impiegano lo stesso tempo, aspetta la metà delle persone. Se il negozio apre una seconda cassa per le sue 54 persone all’ora, ce ne sono in media 1,1 invece di 9. E se 108 persone all’ora formano un’unica fila davanti a due casse, aspettano 4,3 minuti invece di 9: nessuna cassa resta libera finché qualcuno aspetta."
+      },
+      "model": {
+        "intro": "Il modello si chiama M/M/c: arrivi e tempi di servizio sono puramente casuali, c casse sono aperte. Un arrivo è ugualmente probabile in ogni istante, qualunque sia stato il momento dell’ultimo. I tempi di servizio hanno una distribuzione esponenziale: molti brevi, pochi lunghi.",
+        "busy": "Quanto è occupata una cassa: il lavoro che arriva al minuto, diviso per il numero di casse. Sotto 1, a lungo andare le casse tengono il passo.",
+        "balance": "Una cassa. A lungo andare il numero di persone sale da n − 1 a n tante volte quante scende da n a n − 1. Ne segue quanto spesso ci sono n persone. Il negozio è vuoto per la frazione 1 − ϱ del tempo.",
+        "mean": "Il numero medio di persone, compresa quella che sta pagando. Quando ϱ si avvicina a 1, cresce oltre ogni limite.",
+        "numbers": "Con ϱ = 0,9 sono 9 persone: 0,9 pagano, 8,1 aspettano. Nove su dieci che arrivano trovano la cassa occupata.",
+        "little": "La legge di Little: a lungo andare ci sono tante persone quante ne arrivano nel tempo in cui una rimane. Vale per ogni tipo di caso e ogni ordine nella coda.",
+        "little_numbers": "Con 0,9 arrivi al minuto e 9 persone, ognuna rimane in media 10 minuti: 9 minuti di attesa per un minuto di pagamento.",
+        "erlang": "Più casse, un’unica fila. C è la probabilità che tutte le casse siano occupate (formula C di Erlang). Ne segue l’attesa media.",
+        "together": "Due casse, entrambe occupate per il 90 % del tempo: con un’unica fila ci sono in media 9,5 persone, che aspettano 4,3 minuti. Con una fila per cassa sono due negozi separati, 18 persone in tutto, e ognuna aspetta 9 minuti. La differenza è così grande perché nel modello ognuno sceglie una fila alla cieca e ci resta. Chi guarda e cambia fila la riduce.",
+        "even": "Una cassa, arrivi a caso, tempi di servizio con dispersione qualsiasi (formula di Pollaczek e Chinčin). Con tempi a distribuzione esponenziale la dispersione σ è grande quanto la media s. Se tutti impiegano lo stesso tempo, σ = 0 e aspetta esattamente la metà delle persone.",
+        "history": "Il primo lavoro sulle code lo pubblicò Agner Krarup Erlang a Copenaghen nel 1909. Riguardava il telefono: una centralinista collega chiamate che arrivano a caso e non può farsi aiutare dalle vicine. Per un’occupazione di 0,9 la sua tabella riporta il numero 0,100: solo una chiamata su dieci riceve subito risposta."
+      },
+      "computed": {
+        "system": "La pagina calcola due cose: una singola giornata, persona per persona, e la media di tutte le giornate possibili.",
+        "day": "Una singola giornata. Un numero casuale u diventa il tempo z fino al prossimo arrivo, e così ogni tempo di servizio, con s al posto di 1/λ. A una cassa il servizio comincia all’arrivo o quando la persona precedente ha finito. Con un’unica fila si va alla cassa che si libera per prima.",
+        "course": "La media di tutte le giornate. Per ogni numero n di persone un’equazione differenziale del primo ordine dice come cambia la sua probabilità, qui per una cassa e n da 1 in poi; per n = 0 cadono i termini con p₋₁ e con −p₀/s.",
+        "solved": "Queste equazioni si risolvono con un battito casuale: a ogni colpo arriva qualcuno, se ne va qualcuno o non succede niente. Il browser calcola le probabilità colpo per colpo e poi fa la media su quanti colpi sono caduti fino a un dato momento. Al mattino il negozio è vuoto. Con la cassa occupata per il 90 % del tempo, la media di tutte le giornate è di 8,8 persone dopo dieci ore invece di 9; solo dopo circa quattordici ore manca appena l’1 % (Abate e Whitt, 1987). Una singola giornata si scosta molto di più: circa una volta su cinque la media del giorno è sotto le 4,5 persone, circa una su quattro sopra le 9.",
+        "left_out": "Sono tralasciati le ore di punta; i gruppi; chi torna indietro, cerca la fila più corta o cambia fila; le casse che si affrettano quando in molti aspettano. Che il servizio duri in media un minuto è un’ipotesi, e i tempi veri sono distribuiti diversamente."
+      },
+      "symbols": {
+        "rho": "frazione del tempo in cui una cassa è occupata",
+        "lambda": "persone che arrivano in media al minuto",
+        "s": "tempo medio di servizio, qui 1 minuto",
+        "c": "numero di casse aperte",
+        "pn": "frazione del tempo in cui ci sono n persone",
+        "L": "numero medio di persone alla cassa",
+        "W": "tempo medio che una persona passa alla cassa",
+        "C": "probabilità che tutte le casse siano occupate",
+        "a": "λ·s, il lavoro misurato in casse",
+        "Wq": "attesa media fino al servizio",
+        "Lq": "numero medio di persone in attesa",
+        "sigma": "dispersione (deviazione standard) del tempo di servizio",
+        "z": "tempo fino al prossimo arrivo",
+        "u": "numero casuale da 0 a 1",
+        "ak": "arrivo della k-esima persona",
+        "bk": "inizio del suo servizio",
+        "sk": "il suo tempo di servizio",
+        "pnt": "probabilità che al tempo t ci siano n persone",
+        "t": "tempo dall’apertura"
+      }
+    },
+    "checks": {
+      "cases": {
+        "queue": {
+          "nine": {
+            "title": "Occupata per nove decimi: 9 persone",
+            "setting": "Una cassa, 54 persone all’ora.",
+            "reads": "Con ϱ = 0,9 ci sono in media 0,9 diviso 0,1 persone.",
+            "why": "Verifica il numero principale della pagina, le persone a una cassa a lungo andare."
+          },
+          "telephone": {
+            "title": "La tabella di Erlang del 1909",
+            "setting": "Una cassa, 54 persone all’ora.",
+            "reads": "Erlang tabula la probabilità di aspettare al massimo un tempo z. Con z = 0 e un’occupazione di 0,9 scrive 0,100; quindi il 90 % aspetta.",
+            "why": "Verifica quanti devono aspettare. Per Erlang ogni chiamata durava lo stesso tempo; su questo numero non influisce."
+          },
+          "together": {
+            "title": "Due casse, una fila",
+            "setting": "Due casse, 108 persone all’ora, un’unica fila.",
+            "reads": "Per due casse e ϱ = 0,9 Adan e Resing danno un’attesa di 4,26, in tempi medi di servizio.",
+            "why": "Verifica la formula C di Erlang e l’attesa che ne segue."
+          },
+          "spare": {
+            "title": "Due casse con altrettanto poco margine",
+            "setting": "Due casse, 114 persone all’ora, un’unica fila.",
+            "reads": "Due casse al 95 % hanno insieme lo stesso margine di una al 90 %: un decimo di cassa. Adan e Resing danno 9,26 minuti.",
+            "why": "Verifica la formula più vicino al limite, dove i piccoli errori diventano grandi."
+          },
+          "even": {
+            "title": "Tutti impiegano lo stesso tempo",
+            "setting": "Una cassa, 40 persone all’ora; il numero appartiene alla curva di mezzo del trucco.",
+            "reads": "Con ϱ = 2/3 e servizi di uguale durata aspettano in media 0,6667 persone.",
+            "why": "Verifica la curva per servizi di uguale durata; a caso sarebbero il doppio."
+          },
+          "morning": {
+            "title": "Dopo 3 ore e 20 minuti",
+            "setting": "Una cassa, 54 persone all’ora, il negozio apre vuoto.",
+            "reads": "Dopo 200 tempi di servizio, secondo la tabella di Abate e Whitt, manca ancora il 15,0 % alle 9 persone.",
+            "why": "Verifica la media di tutte le giornate nel grafico finché sta ancora salendo."
+          }
+        }
+      },
+      "symbols": {
+        "queue_L": "numero medio di persone alla cassa",
+        "queue_rho": "frazione del tempo in cui una cassa è occupata",
+        "queue_P": "probabilità di dover aspettare",
+        "queue_f": "probabilità di non aspettare, secondo Erlang",
+        "queue_Wq": "attesa media",
+        "queue_C": "probabilità che tutte le casse siano occupate",
+        "queue_c": "numero di casse",
+        "queue_s": "tempo medio di servizio",
+        "queue_Lq": "numero medio di persone in attesa",
+        "queue_Lt": "numero medio di persone al tempo t dopo l’apertura"
+      }
+    }
+  }
+}

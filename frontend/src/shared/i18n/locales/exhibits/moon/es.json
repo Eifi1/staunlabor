@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "moon": {
+      "at": {
+        "harness": "Usted se pone un arnés colgado de una cuerda. Sostiene cinco sextos de su peso: sus piernas cargan solo lo que cargarían en la Luna.",
+        "walk": "Intente caminar como en casa: no acaba de salir. Cada paso lo levanta del suelo, y pronto va dando saltos. Si se impulsa para saltar, sube mucho más alto que en casa y baja despacio.",
+        "here": "Esta página calcula sin arnés: un caminante en la Tierra, en Marte o en la Luna, o bajo una gravedad a su elección."
+      },
+      "view": "El caminante de lado, detrás de él el camino de su cadera",
+      "view_world": "{{world}}: g = {{g}} m/s²",
+      "view_jump": "{{height}} cm más alto",
+      "worlds": {
+        "earth": "Tierra",
+        "moon": "Luna",
+        "mars": "Marte",
+        "own": "Propia"
+      },
+      "play": {
+        "title": "El caminante",
+        "hint": "Elija un mundo y una velocidad. Por debajo del cambio, el caminante camina y bascula sobre su pierna estirada; por encima, corre, y en la Luna sus vuelos se vuelven saltos. La línea de color es el camino de su cadera.",
+        "caption": "A escala, una pierna de {{leg}} m",
+        "world": "Mundo",
+        "gravity": "Gravedad g",
+        "gravity_hint": "Tierra 9,81, Marte 3,73, Luna 1,62 m/s² (NASA). Si la mueve, el mundo pasa a ser el suyo.",
+        "speed": "Velocidad",
+        "speed_hint": "La velocidad de la cadera en lo alto del arco. Paso habitual en la Tierra: de 1,1 a 1,65 m/s.",
+        "jump": "Saltar"
+      },
+      "status": {
+        "walk": "Camina: Fr = {{fr}} está por debajo de {{change}}, donde las personas pasan a correr en este mundo.",
+        "run": "Aquí una persona correría: Fr = {{fr}} supera {{change}}. Caminar aún sería posible hasta Fr = 1.",
+        "beyond": "Caminar es imposible: Fr = {{fr}} supera 1. La gravedad no puede mantener la cadera en su arco; el caminante corre o salta."
+      },
+      "figures": {
+        "froude": "Número de Froude Fr",
+        "change_froude": "Cambio en Fr*",
+        "change": "Pasa a correr a",
+        "limit": "La marcha termina a",
+        "jump_height": "Altura del salto",
+        "jump_time": "Tiempo en el aire",
+        "step_length": "Longitud del paso",
+        "step_time": "Duración de un paso",
+        "mean_speed": "Velocidad media al caminar",
+        "swap": "Energía intercambiada por paso"
+      },
+      "change": {
+        "title": "Cambie el caminante",
+        "hint": "Una pierna más larga camina más rápido antes de tener que correr; un impulso más fuerte salta más alto.",
+        "leg": "Pierna, de la cadera al suelo",
+        "leg_hint": "En un adulto, unos 0,9 m; en un niño pequeño, cerca de la mitad.",
+        "jump": "Impulso del salto",
+        "jump_hint": "La velocidad hacia arriba con la que los pies dejan el suelo.",
+        "energy_hint": "Un paso a esta velocidad, por kilogramo de cuerpo: la energía cinética baja mientras la cadera sube hacia lo alto, y la energía potencial sube otro tanto; su suma se mantiene.",
+        "beyond_note": "A esta velocidad la cadera no puede seguir en su arco: no hay paso que mostrar."
+      },
+      "chart": {
+        "kinetic": "Cinética",
+        "potential": "Potencial",
+        "total": "Suma",
+        "energy": "Energía por kilogramo",
+        "angle": "Pierna respecto a la vertical",
+        "change_hint": "La velocidad a la que las personas pasan a correr y aquella a la que termina la marcha, frente a la gravedad, para esta pierna. Los puntos marcan la Tierra, Marte y la Luna; la línea discontinua es la velocidad del caminante.",
+        "change": "Paso a correr",
+        "limit": "Fin de la marcha",
+        "gravity": "Gravedad g",
+        "speed": "Velocidad",
+        "you": "el caminante"
+      },
+      "model": {
+        "intro": "Caminar es bascular: el cuerpo se vuelca sobre la pierna estirada apoyada en el suelo, y la cadera pasa por encima del pie describiendo un arco, como un péndulo invertido. En ese arco hay que tirar de ella hacia el pie. Una pierna puede empujar, pero no tirar: solo la gravedad tira.",
+        "froude": "El número de Froude compara el tirón que necesita el arco en lo alto con el que da la gravedad.",
+        "limit": "La gravedad da como mucho g. Así que la marcha termina donde el arco necesita más: en Fr = 1.",
+        "change": "Las personas pasan a correr mucho antes: en la Tierra a unos 2 m/s. Con un arnés que sostenía parte de su peso, las personas cambiaban a velocidades tanto menores cuanto menor era la gravedad, pero a un número de Froude mayor, hasta 1,1 con una décima parte de la gravedad terrestre; la Luna misma no se probó. Un ajuste a esas mediciones da Fr*; la página nunca lo deja pasar de 1.",
+        "numbers": "Para una pierna de 0,9 m: en la Tierra se pasa a correr a 1,93 m/s (Fr* = 0,42), y la marcha terminaría a 2,97 m/s. En Marte el cambio llega a 1,45 m/s (0,63) y la marcha termina a 1,83 m/s. En la Luna el cambio llega a 1,14 m/s (0,89) y la marcha termina a 1,21 m/s: más despacio que un paseo habitual en la Tierra a 1,4 m/s.",
+        "energy": "En el arco la energía se conserva, y sus dos formas se intercambian como en un péndulo: la cadera va más despacio arriba, donde está más alta.",
+        "energy_numbers": "En un paso de 0,62 m, con la pierna a 20° a cada lado de la vertical, la cadera sube y baja 5,4 cm. En la Tierra se intercambian en cada paso 0,53 J por kilogramo, en la Luna solo 0,088.",
+        "jump": "Un salto vertical es un lanzamiento: hacia arriba hasta que se agota el impulso, y otro tanto de vuelta hacia abajo.",
+        "jump_numbers": "El mismo impulso de 1,5 m/s lo eleva 11 cm en la Tierra, 30 cm en Marte y 69 cm en la Luna, 6,05 veces más alto que en la Tierra; permanece 0,31, 0,80 y 1,85 s en el aire.",
+        "suit": "Los astronautas del Apolo se movían a menudo a saltos en la Luna. Con sus trajes presurizados, que sostenían su propio peso, pasaban a correr ya con Fr ≈ 0,36, para esta pierna a 0,72 m/s. La página calcula sin traje."
+      },
+      "symbols": {
+        "Fr": "número de Froude",
+        "v": "velocidad de la cadera en lo alto del arco",
+        "g": "gravedad, la aceleración de caída",
+        "L": "pierna, de la cadera al suelo",
+        "vmax": "la marcha más rápida",
+        "Frstar": "número de Froude al que se pasa a correr",
+        "C": "factor del ajuste, 0,42",
+        "k": "exponente del ajuste, −0,42",
+        "g0": "gravedad estándar de la Tierra, 9,81 m/s²",
+        "vstar": "velocidad a la que se pasa a correr",
+        "theta": "ángulo de la pierna respecto a la vertical",
+        "vtheta": "velocidad de la cadera allí",
+        "h": "cuánto eleva un salto el cuerpo",
+        "t": "tiempo en el aire",
+        "w": "impulso: la velocidad hacia arriba al despegar",
+        "T": "duración de un paso",
+        "s": "longitud del paso",
+        "theta0": "amplitud de la pierna a cada lado, 20°"
+      },
+      "sweet": {
+        "pull": "El truco es un tirón que nadie siente: en lo alto de cada paso, la gravedad tira de la cadera a lo largo de su arco. Cuanto más débil tira, más despacio hay que ir para seguir en el arco.",
+        "root": "El límite crece con la raíz cuadrada de g: en la Luna la gravedad es 6,05 veces menor, y la marcha termina a una velocidad 2,46 veces menor.",
+        "moon": "En la Luna la marcha termina a 1,21 m/s, más despacio que un paseo habitual en la Tierra: a 1,4 m/s el número de Froude allí es 1,34. Quien camine allí como en casa tiene que correr o saltar.",
+        "jump": "Y cada impulso lo lleva 6,05 veces más alto y más tiempo: el vuelo al final de cada zancada dura en la Luna 0,74 s en lugar de 0,12 s.",
+        "harness": "En el arnés solo el cuerpo se aligera; las piernas siguen balanceándose con su peso terrestre. En la Luna también serían ligeras. Es una de las razones por las que las mediciones con arnés no son del todo la Luna."
+      },
+      "computed": {
+        "system": "No se resuelve paso a paso ninguna ecuación de movimiento: los números de la página son fórmulas cerradas de la velocidad, la pierna y la gravedad. Solo la duración de un paso es una suma.",
+        "step": "En cada paso la pierna oscila 20° a cada lado de la vertical, y la cadera recorre el arco a su propia velocidad: despacio arriba, más rápido al bajar. La página suma la duración del paso con la regla de Simpson en 512 tramos.",
+        "drawing": "El dibujo lleva la cadera por ese arco, así que su velocidad media es algo mayor que v: en la Tierra, a 1,4 m/s, 1,48 m/s. Pasado el cambio, el caminante corre: cada zancada, un breve contacto y un vuelo tras un ligero impulso de 0,6 m/s, igual en todos los mundos. El contacto al correr está dibujado, no calculado; el vuelo sí está calculado.",
+        "left_out": "Se omiten: el peso y el balanceo de las propias piernas, rodilla, tobillo y el rodar del pie, y el momento en que ambos pies están en el suelo. Con ellos, las personas siguen caminando donde una pierna rígida al final de su paso ya tendría que tirar. También se omiten el aire y el traje espacial. Que en la Luna también se cambie en Fr* es una estimación del ajuste: allí nadie fue medido sin traje."
+      }
+    },
+    "checks": {
+      "cases": {
+        "moon": {
+          "earth": {
+            "title": "Tierra: el cambio a unos 2 m/s",
+            "setting": "Tierra, una pierna de 0,9 m, el caminante a 1,9 m/s, justo por debajo del cambio.",
+            "reads": "Las personas pasan de caminar a correr a unos 2,0 m/s; cómo se mide lo cambia un poco.",
+            "why": "Comprueba el ajuste que la página toma para el cambio frente a la Tierra, donde la gente camina cada día: un ajuste que fallara ya en la Tierra no sería creíble con una sexta parte de su gravedad.",
+            "step": "El ajuste con la gravedad terrestre, g/g₀ = 1: Fr* = 0,42. Para una pierna de 0,9 m, v* = √(0,42 · 9,81 m/s² · 0,9 m) = 1,93 m/s. La fuente no indica la pierna: 5 % permitido por su «unos» y por la pierna."
+          },
+          "moon": {
+            "title": "Una sexta parte de la gravedad terrestre: Fr* = 0,9",
+            "setting": "Gravedad una sexta parte de la terrestre, 1,63 m/s²; una pierna de 0,9 m.",
+            "reads": "Sin traje, el número de Froude al que se cambia se mantiene en torno a 0,5 al bajar la gravedad, pero por debajo de unos 0,4 g sube con fuerza, hasta 0,9 con una sexta parte de la gravedad terrestre.",
+            "why": "Comprueba que la página lleva el ajuste hasta la Luna como su fuente: si hubiera mantenido el 0,5 de la Tierra, su caminante correría en la Luna mucho antes que las personas."
+          },
+          "mars": {
+            "title": "Marte: el cambio a 1,45 m/s",
+            "setting": "Marte, 3,73 m/s²; una pierna de 0,9 m, el caminante a 1,4 m/s.",
+            "reads": "La gravedad media en la superficie de Marte es 3,73 m/s². El cambio se sigue del ajuste a las mediciones y del número de Froude v²/(g·L).",
+            "why": "Comprueba el mundo que la página ofrece entre la Luna y la Tierra, calculado a mano con la gravedad de la NASA y el ajuste: una gravedad errónea o un fallo en el ajuste se vería aquí."
+          },
+          "limit": {
+            "title": "Luna: la marcha termina a 1,21 m/s",
+            "setting": "Luna, 1,62 m/s²; una pierna de 0,9 m, el caminante a 1,2 m/s, justo por debajo del límite.",
+            "reads": "Visto como una masa en un arco sobre el pie, un caminante alcanza como mucho Fr = 1, donde el tirón que necesita el arco iguala a la gravedad; por encima, el pie dejaría el suelo.",
+            "why": "Comprueba el límite mismo, a mano: el tirón v²/L en lo alto igualado a la gravedad de la Luna. Por encima, el caminante de la página no debe caminar."
+          },
+          "jump_height": {
+            "title": "Un salto en la Luna: 69 cm de altura",
+            "setting": "Luna, 1,62 m/s²; un impulso de 1,5 m/s hacia arriba.",
+            "reads": "Lanzado verticalmente hacia arriba con v₀, un cuerpo sube v₀²/(2g).",
+            "why": "Comprueba el salto que dibuja la página frente a un lanzamiento vertical sin aire; en la Luna no lo hay."
+          },
+          "jump_time": {
+            "title": "… y 1,85 s en el aire",
+            "setting": "Luna, 1,62 m/s²; un impulso de 1,5 m/s hacia arriba.",
+            "reads": "Lanzado hacia arriba con v₀ desde el suelo, un cuerpo vuelve a caer tras 2v₀/g; sin resistencia del aire.",
+            "why": "Comprueba el tiempo que flota el caminante, la otra mitad de lo que se siente en el arnés: 6,05 veces más que en la Tierra."
+          }
+        }
+      },
+      "symbols": {
+        "moon_vstar": "velocidad a la que se pasa a correr",
+        "moon_frstar": "número de Froude en el cambio",
+        "moon_g": "gravedad",
+        "moon_L": "pierna, de la cadera al suelo, 0,9 m",
+        "moon_C": "factor del ajuste, 0,42",
+        "moon_G": "gravedad en gravedades terrestres, g/g₀",
+        "moon_k": "exponente del ajuste, −0,42",
+        "moon_vmax": "la marcha más rápida",
+        "moon_v": "velocidad de la cadera en lo alto",
+        "moon_h": "cuánto sube el cuerpo",
+        "moon_w": "impulso hacia arriba, 1,5 m/s",
+        "moon_t": "tiempo en el aire"
+      }
+    }
+  }
+}

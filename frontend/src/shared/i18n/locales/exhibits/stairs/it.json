@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "stairs": {
+      "at": {
+        "clap": "A dieci metri dal piede di una lunga e ripida scalinata di pietra battete le mani una volta. Non torna un’eco semplice, ma un breve cinguettio: un suono che scende dall’acuto al grave in meno di un quinto di secondo.",
+        "steps": "Ogni gradino rimanda il battito, ciascuno un po’ più tardi di quello sotto. Tante eco così fitte l’orecchio non le sente una per una, ma come un suono.",
+        "pyramid": "La più famosa è la scalinata della piramide di Chichén Itzá, in Messico: 92 gradini, ciascuno profondo e alto circa 26 cm; la sua eco ricorda il richiamo del quetzal. Già nel 1693 Christiaan Huygens sentì un suono nel fruscio di una fontana davanti a una scalinata del giardino di Chantilly."
+      },
+      "view_scene": "La scalinata di lato, chi batte le mani, il battito in viaggio e le eco dei gradini",
+      "view_chart": "L’eco nel tempo: il battito, le eco dei gradini e il loro suono",
+      "view_trick": "Il suono di due gradini secondo l’angolo sotto cui si vedono",
+      "scene": {
+        "steps": "{{steps}} gradini, profondi {{tread}} cm, alti {{riser}} cm"
+      },
+      "chart": {
+        "caption": "Sopra, il battito e le eco, una per gradino; sotto, il suono di ogni due eco vicine, uno diviso la loro distanza, e sopra, più chiara, la frequenza doppia. Tratteggiate: gradini visti all’altezza dell’orecchio e lungo la scalinata.",
+        "axis_time": "tempo dopo il battito, fino a",
+        "axis_hz": "suono (Hz)",
+        "clap": "battito",
+        "level_line": "all’altezza dell’orecchio",
+        "slope_line": "lungo la scalinata"
+      },
+      "trick": {
+        "caption": "Ogni punto è una coppia di gradini vicini della scalinata sopra, la curva la regola: il gradino proiettato sulla linea di vista. Più in alto si vedono i gradini, più lungo è il percorso in più e più grave il suono. Nell’angolo un gradino in grande, la linea di vista tratteggiata, il percorso in più in grassetto.",
+        "projected": "percorso in più T·cos θ + H·sin θ",
+        "level": "all’altezza dell’orecchio",
+        "slope": "lungo la scalinata",
+        "axis_angle": "angolo sopra l’orecchio",
+        "axis_hz": "suono (Hz)"
+      },
+      "play": {
+        "title": "Battere e ascoltare",
+        "hint": "«Batti» manda il colpo alla scalinata; al rallentatore le eco tornano gradino dopo gradino. Con «Suono» lo si sente in tempo reale.",
+        "clap": "Batti",
+        "caption": "Il cerchio grande è il battito in viaggio, i piccoli archi sono le eco dei gradini sulla via del ritorno. Colorati i gradini la cui eco è già tornata.",
+        "sound_hint": "Il battito e le sue eco, con i tempi della pagina.",
+        "steps": "Gradini",
+        "steps_hint": "Chichén Itzá: 92",
+        "tread_m": "Pedata, profondità di un gradino",
+        "tread_m_hint": "Chichén Itzá 26,2 cm, Chantilly 45,9 cm",
+        "riser_m": "Alzata, altezza di un gradino",
+        "riser_m_hint": "Chichén Itzá 26,4 cm",
+        "distance_m": "Distanza dal piede della scalinata",
+        "distance_m_hint": "Bilsen: 10 m",
+        "ear_m": "Altezza di mani e orecchio",
+        "ear_m_hint": "Bilsen: 1,8 m",
+        "first": "Prima eco",
+        "span": "Il cinguettio dura",
+        "from": "Suono all’inizio",
+        "to": "Suono alla fine",
+        "gap": "Un’eco in media ogni",
+        "level": "Gradini all’altezza dell’orecchio, c/2T",
+        "slope": "Lungo la scalinata",
+        "status": {
+          "ready": "Un battito: la prima eco torna dopo {{first}} ms dal piede della scalinata, l’ultima dopo {{last}} ms dal gradino {{steps}}.",
+          "out": "Il battito è in viaggio verso la scalinata.",
+          "foot": "Il gradino 1, al piede della scalinata, risponde dopo {{t}} ms.",
+          "step": "Il gradino {{k}} risponde dopo {{t}} ms, {{gap}} ms dopo quello sotto: {{hz}} Hz.",
+          "done": "Tutti i {{steps}} gradini hanno risposto: il suono è sceso da {{from}} a {{to}} Hz, in {{span}} ms."
+        }
+      },
+      "model": {
+        "intro": "Il battito è un colpo breve. Ogni gradino lo rimanda; così Bilsen (2006) calcola la piramide, come una successione di riflessioni, ogni gradino un punto, un gradino più indietro e più in alto del precedente.",
+        "path": "Il percorso dall’orecchio al punto del gradino k + 1: k pedate più indietro, k alzate più in alto, per Pitagora; k = 0 è il piede della scalinata, a terra.",
+        "arrival": "L’eco è tornata quando il suono ha percorso il cammino di andata e ritorno, a 343 m/s come in Bilsen, aria a 20 °C.",
+        "pitch": "Due eco distanti τ si sentono come un suono di frequenza 1/τ, l’altezza di ripetizione (Bilsen 1966); la serie porta anche i multipli m/τ.",
+        "numbers": "Alla piramide da 10 m, l’orecchio a 1,8 m: la prima eco torna dopo 59,2 ms, l’ultima dopo 236,1 ms. In mezzo il suono scende da 795 a 471 Hz, in 176,8 ms, un’eco in media ogni 1,94 ms. Bilsen, con gradini di 26,3 cm, calcola da 796 a 471 Hz in 177 ms.",
+        "far_intro": "Perché scende: visti da lontano, due gradini vicini stanno quasi nella stessa direzione. Il percorso verso quello superiore è più lungo del gradino proiettato sulla linea di vista (dedotto).",
+        "far": "Se si vedono i gradini sotto l’angolo θ sopra l’altezza dell’orecchio, il percorso in più è T·cos θ + H·sin θ, il doppio fra andata e ritorno; il suono è la velocità del suono divisa per questo doppio percorso in più.",
+        "limits": "All’altezza dell’orecchio conta solo la pedata, lungo la scalinata tutta la pendenza; in mezzo il suono scende.",
+        "limits_numbers": "Alla piramide 26,2 cm di pedata, 52,4 cm fra andata e ritorno, danno 654,6 Hz; lungo la scalinata ripida 45° la pendenza di 37,2 cm dà 461,1 Hz. I gradini sotto l’orecchio si vedono dall’alto, il loro percorso in più è più corto della pedata: per questo il cinguettio comincia a 795 Hz, sopra c/2T.",
+        "harmonics": "Lubman (1998) calcolava con c/T e c/√(T² + H²), 1310 e 922 Hz: il percorso una volta, non andata e ritorno. È la frequenza doppia, la seconda armonica, che anche una serie di eco uguali porta. Nel sonogramma della registrazione Bilsen trovò dalla seconda alla quarta armonica e nulla della fondamentale stessa; secondo lui si sente comunque la fondamentale."
+      },
+      "computed": {
+        "system": "Nessun passo di tempo: ogni eco ha il suo tempo in forma chiusa. La pagina ricalcola percorso e tempo di ogni gradino appena si muove un cursore, e da essi i suoni.",
+        "sum": "Ciò che arriva all’orecchio, come somma: il battito e le N eco, ciascuna un colpo ugualmente forte.",
+        "solved": "Con «Suono» la pagina suona proprio questa somma: un breve schiocco di rumore per il battito e una copia più debole a ogni arrivo, in tempo reale. Il suono che si sente lo fa solo la distanza fra le copie.",
+        "left_out": "Tralasciato: quanto è forte ogni eco, perché ogni gradino diffonde diversamente secondo frequenza e angolo (Declercq e colleghi lo calcolano come diffrazione); il timbro del battito; l’eco del suolo davanti alla scalinata; temperatura e vento; mani e orecchio come un solo punto; gradini consumati, la loro larghezza, le balaustre."
+      },
+      "sweet": {
+        "trick": "Ogni gradino è più lontano di quello sotto, ma solo della parte del gradino che sta nella direzione dello sguardo. In basso, all’altezza dell’orecchio, è la pedata; più in alto anche l’alzata sta nella direzione dello sguardo, e il percorso in più cresce fino a tutta la pendenza. Più percorso vuol dire più tempo fra due eco, quindi un suono più grave: l’eco scende.",
+        "numbers": "Alla piramide 26,2 cm fra andata e ritorno sono 1,53 ms, cioè 655 Hz; la pendenza di 37,2 cm 2,17 ms, cioè 461 Hz. A Chantilly Huygens sentì un suono costante, 370 Hz secondo Bilsen, da gradini profondi 17 pollici."
+      },
+      "symbols": {
+        "r": "percorso dall’orecchio al punto del gradino k",
+        "x": "distanza dell’orecchio dal piede della scalinata",
+        "y": "altezza dell’orecchio dal suolo",
+        "T": "pedata, profondità di un gradino",
+        "H": "alzata, altezza di un gradino",
+        "k": "numero del gradino, contato da 0 al piede",
+        "N": "numero di gradini",
+        "t": "tempo dopo cui torna l’eco del gradino k",
+        "c": "velocità del suono",
+        "f": "suono di due eco vicine",
+        "m": "numero dell’armonica",
+        "theta": "angolo sotto cui si vedono i gradini sopra l’altezza dell’orecchio",
+        "f_far": "suono di due gradini visti da lontano",
+        "phi": "angolo di pendenza della scalinata",
+        "s": "pressione sonora all’orecchio nel tempo",
+        "delta": "un colpo breve (un impulso di Dirac)",
+        "a": "forza di un’eco rispetto al battito",
+        "t_now": "tempo dopo il battito"
+      }
+    },
+    "checks": {
+      "cases": {
+        "stairs": {
+          "bilsen": {
+            "title": "La piramide di Bilsen, primo suono: 796,38 Hz",
+            "setting": "92 gradini, profondi e alti 26,3 cm; il piede 9,959 m davanti all’orecchio, l’orecchio a 1,841 m: il gradino 0 di Bilsen, all’altezza dell’orecchio e a 11,8 m, è l’ottavo della pagina.",
+            "reads": "Bilsen: i gradini sono numerati da −7 a 84, lo 0 all’altezza dell’orecchio. Il percorso verso il gradino n è S(n) = √((11,8 + n·0,263)² + (n·0,263)²); a 343 m/s l’eco torna dopo T(n) = 2·S(n)/343; due eco distano τ(n) = T(n + 1) − T(n), la fondamentale è 1/τ(n), le sue armoniche m/τ(n). Scende da 796 a 471 Hz in 177 ms. L’orecchio sta a 1,8 m di altezza, a 10 m dal piede. Wikipedia: l’altezza di ripetizione è l’inverso del ritardo, RP = 1/T.",
+            "why": "Verifica il suono delle prime due eco, dal suolo e dal gradino sopra, contro le equazioni di Bilsen a mano: 796,38 Hz, il suo 796. Ammesso: 10⁻⁹."
+          },
+          "bilsen_end": {
+            "title": "La piramide di Bilsen, ultimo suono: 471,32 Hz",
+            "setting": "La piramide di Bilsen come sopra: 92 gradini di 26,3 cm, l’orecchio a 1,841 m, a 9,959 m dal piede.",
+            "reads": "Bilsen: il percorso verso il gradino n è S(n) = √((11,8 + n·0,263)² + (n·0,263)²), n da −7 a 84; l’eco torna dopo T(n) = 2·S(n)/343, la fondamentale è 1/(T(n + 1) − T(n)). Scende da 796 a 471 Hz in 177 ms.",
+            "why": "Verifica il suono dei due gradini più alti, n = 83 e 84, contro le equazioni di Bilsen a mano: 471,32 Hz, il suo 471. Ammesso: 10⁻⁹."
+          },
+          "span": {
+            "title": "La piramide di Bilsen: un cinguettio di 176,84 ms",
+            "setting": "La piramide di Bilsen come sopra: 92 gradini di 26,3 cm, l’orecchio a 1,841 m, a 9,959 m dal piede.",
+            "reads": "Bilsen: l’eco del gradino n torna dopo T(n) = 2·S(n)/343. La fondamentale scende da 796 a 471 Hz in un intervallo di 177 ms, che è la somma di tutti i singoli ritardi.",
+            "why": "Verifica quanto dura il cinguettio, dal piede al gradino più alto: T(84) − T(−7), la somma dei 91 ritardi, 176,84 ms, i 177 ms di Bilsen. Ammesso: 10⁻⁹."
+          },
+          "lubman": {
+            "title": "La fine di Lubman: 922,19 Hz, la frequenza doppia",
+            "setting": "La scalinata della pagina: i gradini di Lubman, profondi 26,2 cm e alti 26,4 cm.",
+            "reads": "Lubman: il tempo fra le eco è proporzionale alla pedata T, la frequenza circa f = c/T, c circa 343 m/s; al limite è proporzionale all’ipotenusa di pedata e alzata. Misurato: pedata di 26,2 cm, che dà circa 1310 Hz all’inizio; alzata di 26,4 cm, un’ipotenusa di 37,3 cm e 922 Hz alla fine. Bilsen: il sonogramma mostra energia alla seconda, terza e quarta armonica di una fondamentale che scivola ed è assente.",
+            "why": "Verifica la seconda armonica della pagina lungo la scalinata, 2·c/(2·√(T² + H²)), contro il c/√(T² + H²) di Lubman a mano: 922,19 Hz. Lubman conta il percorso una volta, l’eco lo fa andata e ritorno: le sue frequenze sono il doppio della fondamentale. La sua ipotenusa è 37,19 cm, non 37,3 cm; con essa vengono i suoi 922 Hz. Ammesso: 10⁻¹²."
+          },
+          "chantilly": {
+            "title": "Chantilly: 373,6 Hz contro 369,8 Hz misurati",
+            "setting": "I gradini di Huygens, 17 pollici da 27 mm, profondi 45,9 cm; dieci gradini, il resto come nella pagina.",
+            "reads": "Huygens (1693): ogni rumore della fontana torna all’orecchio da ogni gradino tanto più tardi quanto più è lontano, del tempo che l’aria impiega a percorrere la larghezza di un gradino andata e ritorno; la misurò in 17 pollici. Bilsen: nella sua registrazione del 1993 le prime 9 eco dei gradini arrivano in 24,337 ms, distanti in media 2,704 ms; con 459 mm e 340 m/s calcola 2,7 ms e 370 Hz. Wikipedia: a 20 °C il suono va a circa 343 m/s.",
+            "why": "Verifica il suono di gradini visti di fronte, c/(2T), contro la registrazione: 1/2,704 ms fanno 369,8 Hz, la pagina dà 373,6 Hz, l’1,0 % in più. Ammesso: 2 %, perché Bilsen calcola con 340 m/s e la pagina con 343 m/s, lo 0,9 % in più, e il pollice di Huygens con 27 mm."
+          },
+          "far_field": {
+            "title": "Da lontano: 524,84 Hz dal gradino sulla linea di vista",
+            "setting": "La scalinata della pagina da 50 m: i due gradini più alti a 77 m.",
+            "reads": "Bilsen: il percorso verso un gradino per Pitagora, l’eco di ritorno dopo il doppio del percorso a 343 m/s, il suono l’inverso della distanza fra due eco. Lubman: al limite il tempo fra le eco è proporzionale all’ipotenusa di pedata e alzata.",
+            "why": "Verifica l’ultimo suono della pagina contro la regola del trucco, il gradino proiettato sulla linea di vista verso il punto a metà fra i due gradini: 524,84 Hz. Ammesso: 3·10⁻⁵, perché la regola trascura termini dell’ordine di (L/r)², qui (0,37 m/77 m)² = 2·10⁻⁵.",
+            "step": "Nessuna fonte dà la regola così. Se due punti distanti un gradino (T, H) stanno lontano nella direzione θ sopra l’altezza dell’orecchio, il percorso verso quello superiore è più lungo della proiezione del gradino su quella direzione: T·cos θ + H·sin θ. Fra andata e ritorno è il doppio, quindi f = c/(2·(T·cos θ + H·sin θ)); per θ = 0 la pedata di Lubman, lungo la scalinata la sua ipotenusa."
+          }
+        }
+      },
+      "symbols": {
+        "stairs_S": "percorso dall’orecchio al gradino n",
+        "stairs_n": "numero del gradino secondo Bilsen, 0 all’altezza dell’orecchio",
+        "stairs_Tn": "tempo dopo cui torna l’eco del gradino n",
+        "stairs_tau": "distanza fra due eco",
+        "stairs_fm": "m-esima armonica del suono",
+        "stairs_m": "numero dell’armonica",
+        "stairs_dt": "durata del cinguettio",
+        "stairs_c": "velocità del suono",
+        "stairs_T": "pedata, profondità di un gradino",
+        "stairs_H": "alzata, altezza di un gradino",
+        "stairs_f": "suono",
+        "stairs_flevel": "suono di gradini visti di fronte",
+        "stairs_theta": "angolo sopra l’altezza dell’orecchio"
+      }
+    }
+  }
+}

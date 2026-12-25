@@ -11,6 +11,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
 import { ConwayComputed, ConwayModel, ConwayTrick } from "./conway-sections";
 import { CountChart, FieldView } from "./conway-views";
+import { CHECKS } from "./checks/conway";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { IconAction, RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
@@ -123,6 +124,7 @@ export function ConwayPage() {
   return (
     <ExhibitFrame
       exhibit="conway"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.conway.at.field")}</p>

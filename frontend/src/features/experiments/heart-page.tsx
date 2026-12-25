@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/heart";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeartComputed, HeartModel, HeartTrick } from "./heart-sections";
 import { HeartView, PressureView, WINDOW_S, type Beat } from "./heart-views";
@@ -118,6 +119,7 @@ export function HeartPage() {
   return (
     <ExhibitFrame
       exhibit="heart"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.heart.at.beat")}</p>

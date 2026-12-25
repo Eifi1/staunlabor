@@ -1,0 +1,169 @@
+{
+  "experiments": {
+    "waggle": {
+      "at": {
+        "home": "A bee has found a good patch of flowers. Back in the dark hive she runs a short way straight ahead on the upright comb, waggling her abdomen. Then she loops back to the start, once to the right, once to the left, and runs the same stretch again. Other bees follow close behind her and then fly out.",
+        "code": "Karl von Frisch deciphered the dance; in 1973 he received the Nobel Prize. “Up” on the comb stands for the sun. If the flowers lie 40° to the left of the sun, the straight run points 40° to the left of up. And the further away they are, the longer the bee waggles.",
+        "play": "Here the comb and the map stand side by side. Put flowers on the map and see how the bee dances for them. Or read a dance and look for the flowers yourself."
+      },
+      "view_dance": "On the left the comb with the dancing bee, on the right the map with the hive, the sun and the flowers",
+      "view_run": "How long a waggle run takes over the distance of the flowers",
+      "view_turn": "How far the dance for one place turns in an hour, through a day in June and one in September",
+      "scene": {
+        "comb": "in the hive: up = sun",
+        "map": "outside: the map",
+        "north": "N",
+        "east": "E",
+        "south": "S",
+        "west": "W",
+        "no_dance": "no dance"
+      },
+      "chart": {
+        "axis_run": "waggle run (s)",
+        "axis_distance": "distance (km)"
+      },
+      "turn": {
+        "axis_turn": "turn in one hour (°)",
+        "axis_clock": "time of day",
+        "even": "evenly: 15°",
+        "june": "21 June",
+        "autumn": "23 September"
+      },
+      "play": {
+        "title": "The comb and the map",
+        "hint": "Drag the flowers on the map, or tap a spot. “+1 hour” lets the sun move on while the flowers stay. Under “Read a dance” only the bee knows the place: read the angle off the ring, one mark every 10°, and the time at the bottom left. The curve tells how far that is.",
+        "mode": "What would you like to do?",
+        "mode_set": "Place flowers",
+        "mode_read": "Read a dance",
+        "hour": "+1 hour",
+        "another": "New dance",
+        "check": "Check",
+        "distance_set": "Distance of the flowers",
+        "distance_read": "Distance of your flag",
+        "bearing_set": "Direction of the flowers",
+        "bearing_read": "Direction of your flag",
+        "bearing_hint": "From the hive, clockwise: 0° is north, 90° east, 180° south, 270° west.",
+        "clock": "Time of day",
+        "clock_hint": "The clock in Winterthur, on summer time in summer. It decides where the sun stands.",
+        "day": "Day",
+        "sun_up": "Turn the map until the sun is up",
+        "sun_up_hint": "The run on the comb and the way on the map then point in the same direction.",
+        "patch": "Show how much dances scatter",
+        "patch_hint": "The patch into which nearly half of the dances for this place point in this model. When you read a dance, only after “Check”.",
+        "caption_dance": "Dashed yellow: “up” on the left, the sun on the right. Pink: the waggle run on the left, the way to the flowers on the right. The angle between them is the same on both sides.",
+        "caption_run": "A curve measured on bees: how long the waggle run takes for flowers at this distance. Dashed, the time from above; the band is the scatter from dance to dance.",
+        "sun_tile": "Direction of the sun, from north",
+        "angle_tile": "Angle of the run, positive to the right of up",
+        "run_tile": "Time of one waggle run",
+        "turn_tile": "Turn of the dance in the next hour, to the left",
+        "stale_tile": "Off the mark in an hour with the angle of now",
+        "aside_tile": "Scatter of the dances at the goal, to either side",
+        "status": {
+          "night": "{{clock}}: the sun is below the horizon, and in this model no bee dances now.",
+          "up": "The flowers are {{distance}} m away, almost exactly in the direction of the sun. The bee runs almost straight up and waggles for {{run}} s.",
+          "down": "The flowers are {{distance}} m away, almost exactly opposite the sun. The bee runs almost straight down and waggles for {{run}} s.",
+          "right": "The flowers are {{distance}} m away, {{angle}}° to the right of the sun. The bee’s run points {{angle}}° to the right of up, and she waggles for {{run}} s.",
+          "left": "The flowers are {{distance}} m away, {{angle}}° to the left of the sun. The bee’s run points {{angle}}° to the left of up, and she waggles for {{run}} s.",
+          "reading": "Where are the flowers? Put your flag on the map and press “Check”.",
+          "inside": "Well read: your flag stands {{apart}} m from the flowers. In this model, nearly half of the dances themselves are this exact.",
+          "outside": "Your flag stands {{apart}} m from the flowers: off by {{aside}}° in direction and by {{beyond}} m in distance."
+        }
+      },
+      "model": {
+        "intro": "A dance holds two pieces of information, a direction and a distance. Both are in the straight part, the waggle run. The loop back only brings the bee to the start again.",
+        "angle": "The angle of the run from up is the compass bearing of the flowers minus that of the sun. Positive means right, negative left. The bee thus translates a direction in the sky into a direction to gravity, for in the dark hive there is no sun to be seen, but there is an up.",
+        "sun": "Outside, too, the sun need not be in sight. A patch of blue sky is enough: its light is polarised, in a direction that depends on where the sun stands, and bees perceive that.",
+        "time": "This is how long the waggle run takes, in rounded numbers: two straight lines that meet at about one kilometre. One second means about 500 m, 1.7 s one kilometre; beyond that every further second adds about 1.5 km.",
+        "measured": "Patrick Kohl and Benjamin Rutschmann worked out these lines in 2021 from 56 dances of Carniolan bees, with feeders 100 m to 1.7 km away. Beyond that the second line is merely carried on. That fits von Frisch, who gave about 4 s for 4.5 km; here it is 4.1 s. Other bees in other country waggle for other times: another calibration reads only 2.8 km from four seconds, not 4.4 km.",
+        "aside": "Dances for one place do not all point exactly the same way. They typically stray to the side by the angle σ. At the goal that matters the more, the further away it is.",
+        "numbers": "Here σ = 11.6°, the value with which one research group puts the dances it has read on maps. At one kilometre that is 200 m to either side, at 4.5 km over 900 m. In distance the dance is more exact: for flowers one kilometre away the scatter runs from about 890 to 1190 m.",
+        "arrive": "So the dance brings the others near, not to the goal. In one experiment 47 bees that had followed a dance were tracked by radar on their flight: first a straight stretch roughly in the direction shown, then a winding search. Only 3 found the feeder, which had no scent. With flowers, the scent that clings to the dancer helps on the last stretch. The bees also search closer round the goal than single runs point to it, which fits with their averaging over about eight runs.",
+        "proof": "Do the bees really read the dance, or do they just follow the scent? That was long disputed. Von Frisch laid a hive on its side and screened off the sky: without an up and without a sun the bees danced in confusion, and those flying out searched in all four directions. He set the hive upright again, and within a few minutes they flew in the direction of the food. Nothing had changed about the scent.",
+        "real": "Real bees do not measure metres. They judge the way by how much landscape passes their eyes. For flowers close to the hive they only dance in circles, at some angles their dances regularly point a little aside, and how lively they dance tells the others how good the food is. None of this is in this model."
+      },
+      "computed": {
+        "order": "Nothing is followed step by step here; there is no differential equation. The day and the time give the position of the sun over Winterthur, by the same reckoning as at the exhibit “The sundial you stand in”. The direction of the flowers less the sun’s is the angle, and the distance is translated into seconds. As you drag, this is done anew for every picture.",
+        "azimuth": "The compass direction of the sun, counted from north through east. The hour angle H grows by 15° every hour, but A does not: that is the heart of the trick.",
+        "spread": "The scatter in direction is σ = 1/√κ with κ = 24.5, a number from the statistics of directions. The scatter of the time here rises in a straight line from 0.10 s at 100 m to 0.19 s at 1.7 km. These two ends were measured; the line between and beyond them is our assumption. The patch on the map reaches one scatter to every side; 47 % of the dances lie in it.",
+        "left_out": "Left out are wind, hills and detours, the scatter from run to run within one dance, the round dance, and all that the bees already know of their country. The length of the run in the picture is not to scale; its time is right."
+      },
+      "sweet": {
+        "up": "The bee says it with an angle and a time: fly so far to the side of the sun, for so long. The trick is that she replaces the sun with “up”. Turn the map until the sun is up, and both pictures show the same.",
+        "turn": "Only, the sun does not stand still. The flowers do, and so the dance for them turns in the course of the day, by the same angle as the sun but the other way round. And not evenly.",
+        "caption": "How far the dance for one place turns to the left in an hour, drawn at the middle of the hour. Dashed: 15°, as if the sun ran evenly round the horizon.",
+        "speed": "On 21 June in Winterthur it is about 10° an hour in the early morning and 33° around noon. The sun then stands high, and a short piece of its path sweeps over many compass directions. Anyone who kept to the old angle from 13:00 to 14:00 would end up 570 m from flowers one kilometre away. In September it is 20° at most.",
+        "clock": "Bees make up for that. They know the sun’s course and have an inner clock: a bee that dances on in the hive for long turns her dance along."
+      },
+      "symbols": {
+        "alpha": "angle of the waggle run from up, positive to the right, in degrees",
+        "beta": "compass bearing of the flowers from the hive, in degrees",
+        "A": "compass bearing of the sun, its azimuth, in degrees",
+        "t": "time of one waggle run, in seconds",
+        "d": "distance of the flowers, in kilometres",
+        "s": "distance to the side at the goal, in metres",
+        "D": "distance of the flowers, in metres",
+        "sigma": "typical deviation of the dances in direction, 11.6°",
+        "H": "hour angle of the sun, 15° an hour from true noon",
+        "delta": "declination of the sun, its angle above the celestial equator, in degrees",
+        "phi": "latitude, 47.5° in Winterthur"
+      }
+    },
+    "checks": {
+      "cases": {
+        "waggle": {
+          "left": {
+            "title": "40° to the left of the sun",
+            "setting": "Flowers at 1000 m, bearing 50°; 21 June, 9:00. The sun stands at 90°.",
+            "reads": "Von Frisch 1973: if the goal lies 40° to the left of the sun, the dancer shifts the straight run 40° to the left of the vertical.",
+            "why": "Checks the translation from the sun to “up” and the sign: left stays left. At nine the sun stands at 89.9°; half a degree is allowed."
+          },
+          "west": {
+            "title": "At noon for food in the west",
+            "setting": "Flowers at 1000 m, bearing 270°; 21 June, 13:27. The sun stands in the south, at 180°.",
+            "reads": "Schürch and Couvillon 2013: food west of the hive, the sun in the south, so 90° to the right of the sun. The bee likewise dances at 90°.",
+            "why": "Checks the other side and the sun’s position at once. True noon in Winterthur is at 13:27 summer time on that day."
+          },
+          "run": {
+            "title": "Flowers at 1.7 km",
+            "setting": "Flowers at 1700 m, bearing 165°; 21 June, 11:00.",
+            "reads": "Kohl and Rutschmann 2021: at 1.7 km the waggle run took 2.20 s on average, with a scatter of 0.19 s.",
+            "why": "Checks the line at the furthest point measured. It was fitted to this measurement, so this is no forecast. The scatter itself is allowed, 8.6 %."
+          },
+          "far": {
+            "title": "Far beyond the measurement",
+            "setting": "Flowers at 4500 m, bearing 165°; 21 June, 11:00.",
+            "reads": "Von Frisch 1973: for distances of 200 to 4500 m the time of waggling rises from about 0.5 to about 4 seconds.",
+            "why": "Checks the carried-on line against a measurement it was not fitted to. The source gives whole seconds; half of one is allowed, 12.5 %."
+          },
+          "noon": {
+            "title": "The fast noon",
+            "setting": "Flowers at 1000 m in the south; 21 June, 13:00. The turn until 14:00 is counted.",
+            "reads": "The U.S. Naval Observatory gives the formula for the sun’s compass direction. Von Frisch 1973: the dance turns by the same angle as the sun, but the other way round.",
+            "step": "Around true noon H is small. A then changes cos δ/sin(φ − δ) times as much as H, and H grows by 15° an hour. With φ = 47.5° and δ = 23.44° that is 33.8°.",
+            "why": "Checks how fast the dance turns. Over a whole hour it is 33.2°, a little less than at the moment of noon; 3 % are allowed."
+          },
+          "aside": {
+            "title": "Two hundred metres to the side",
+            "setting": "Flowers at 1000 m, bearing 165°; 21 June, 11:00.",
+            "reads": "Ohlinger and others 2025: the direction of a dance is reckoned as a von Mises distribution with κ = 24.5, since dances are imprecise.",
+            "step": "For so narrow a distribution the standard deviation is 1/√κ = 0.202, in radians, or 11.6°. Two places at the distance D, turned by σ from each other, lie 2D·sin(σ/2) apart.",
+            "why": "Checks the scatter to the side. At one kilometre it is 202 m."
+          }
+        }
+      },
+      "symbols": {
+        "waggle_alpha": "angle of the waggle run from up, positive to the right",
+        "waggle_beta": "compass bearing of the flowers",
+        "waggle_A": "compass bearing of the sun",
+        "waggle_t": "time of one waggle run",
+        "waggle_da": "turn of the dance in an hour, negative to the left",
+        "waggle_delta": "declination of the sun, 23.44° on 21 June",
+        "waggle_phi": "latitude, 47.5°",
+        "waggle_s": "distance to the side at the goal",
+        "waggle_D": "distance of the flowers, 1000 m",
+        "waggle_sigma": "standard deviation of the direction",
+        "waggle_kappa": "measure of how sharp the direction is, 24.5; the larger, the narrower"
+      }
+    }
+  }
+}

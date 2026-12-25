@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "heatpump": {
+      "at": {
+        "house": "Il fait −7 °C dehors, et pourtant la chaleur du salon vient de là. Un appareil devant la maison souffle de l’air sur des tuyaux froids et envoie de l’eau chaude au chauffage. Il lui faut pour cela de l’électricité, mais moins qu’il ne fournit de chaleur.",
+        "ring": "Dans les tuyaux, un fluide frigorigène tourne en rond. Dehors, il est encore plus froid que l’air et il bout ; ce faisant, il prend de la chaleur. Le compresseur serre la vapeur jusqu’à ce qu’elle soit plus chaude que l’eau du chauffage. À l’intérieur, elle devient liquide et rend sa chaleur. Une vanne la laisse revenir.",
+        "fridge": "Vous avez sans doute vous aussi un tel appareil : le réfrigérateur tire la chaleur de son intérieur et la rend à la cuisine par l’arrière. Changez d’appareil et regardez ce qu’il en reste à la cuisine."
+      },
+      "view_scene": "La pompe à chaleur entre son côté froid et son côté chaud : la chaleur du froid, l’électricité et la chaleur rendue en bandes, et entre elles le circuit du fluide",
+      "view_chart": "Chaleur par kilowattheure d’électricité avec −20 à 15 °C du côté froid, avec des valeurs mesurées",
+      "view_trick": "Dix kilowattheures de chaleur et leur électricité : avec un chauffage au sol, avec des radiateurs, avec une résistance",
+      "scene": {
+        "electricity": "électricité",
+        "squeeze": "comprimer",
+        "let_go": "détendre",
+        "boils": "bout",
+        "condenses": "se liquéfie",
+        "house": {
+          "cold": "air dehors",
+          "warm": "eau de chauffage",
+          "drawn": "de l’air",
+          "out": "dans la maison",
+          "back": "{{n}} kWh ressortent par les murs"
+        },
+        "fridge": {
+          "cold": "dans le frigo",
+          "warm": "grille arrière",
+          "drawn": "de l’intérieur",
+          "out": "dans la cuisine",
+          "back": "{{n}} kWh rentrent par les parois et la porte"
+        }
+      },
+      "play": {
+        "title": "Faire monter la chaleur",
+        "hint": "Réglez le froid qu’il fait dehors et la température que doit avoir l’eau du chauffage. Ou faites de la pompe à chaleur un réfrigérateur.",
+        "caption": "Les bandes : ce qui circule pour un kilowattheure d’électricité, toutes à la même échelle. Dans le circuit, les gouttes pleines sont liquides, les anneaux sont de la vapeur. En tirets : ce qui revient si les deux côtés doivent garder leur température.",
+        "place": "L’appareil",
+        "house": {
+          "name": "Chauffe la maison",
+          "cold": "Air dehors",
+          "cold_hint": "−7 °C et 7 °C sont des points d’essai de la norme pour les pompes à chaleur.",
+          "warm": "Eau du chauffage",
+          "warm_hint": "La température de l’eau qui part vers le chauffage. 35 °C suffisent à beaucoup de chauffages au sol ; 55 °C représentent ici des radiateurs.",
+          "gain_tile": "Chaleur pour la maison",
+          "status": "1 kWh d’électricité fait monter {{drawn}} kWh de chaleur d’un air à {{cold}} °C. La maison en reçoit {{heat}} kWh."
+        },
+        "fridge": {
+          "name": "Refroidit comme un frigo",
+          "cold": "Dans le réfrigérateur",
+          "cold_hint": "Environ 4 °C dans un réfrigérateur, environ −18 °C dans un congélateur.",
+          "warm": "Grille arrière",
+          "warm_hint": "La température derrière le réfrigérateur ; 35 °C sont supposés.",
+          "gain_tile": "Reste à la cuisine",
+          "status": "1 kWh d’électricité sort {{drawn}} kWh de chaleur, et l’arrière en rend {{heat}} kWh. Il reste 1 kWh à la cuisine, car {{drawn}} kWh rentrent à nouveau, que la porte soit fermée ou ouverte."
+        },
+        "share": "Part du possible",
+        "share_hint": "À quel point l’appareil approche la limite de la physique. 38 % correspondent à 26 pompes à chaleur mesurées ; aucune n’atteint 100 %.",
+        "cop_tile": "Chaleur par kWh d’électricité",
+        "limit_tile": "Jamais plus de",
+        "lift_tile": "Écart de température",
+        "ten_tile": "Électricité pour 10 kWh de chaleur",
+        "low_tile": "Pression où il bout",
+        "high_tile": "Pression où il se liquéfie",
+        "squeeze_tile": "Rapport des pressions"
+      },
+      "chart": {
+        "caption": "La ligne : l’eau que vous avez choisie ; l’anneau : votre réglage. En tirets : de l’eau à 35 et à 55 °C. Points : les médianes mesurées sur 19 à 26 pompes à chaleur au centre d’essais suisse WPZ, pleins à 35 °C, creux à 55 °C.",
+        "axis_heat": "kWh de chaleur par kWh d’électricité",
+        "axis_cold": "côté froid (°C)"
+      },
+      "trick": {
+        "caption": "Trois fois 10 kWh de chaleur par −7 °C dehors, calculés avec 38 % du possible. À gauche la part de la prise, à droite la part de l’air.",
+        "floor": "Chauffage au sol, 35 °C : {{n}} kWh d’électricité",
+        "radiators": "Radiateurs, 55 °C : {{n}} kWh d’électricité",
+        "rod": "Résistance : {{n}} kWh d’électricité"
+      },
+      "sweet": {
+        "trick": "On ne paie pas la chaleur, mais la hauteur. De la chaleur, il y en a assez même dans l’air froid : à −7 °C, l’air est 266 degrés au-dessus du zéro absolu. Mais d’elle-même elle ne coule que vers le bas de la pente, du chaud vers le froid. Vers le haut, il faut la hisser, et plus l’écart de température est grand, plus chaque kilowattheure coûte de travail.",
+        "numbers": "Voilà pourquoi le chauffage au sol va si bien avec la pompe à chaleur : sa grande surface chauffe déjà avec de l’eau à 35 °C. Des radiateurs à 55 °C demandent, par −7 °C dehors, 62 degrés d’écart au lieu de 42, et dans ce modèle la même chaleur coûte 39 % d’électricité en plus : 5,0 au lieu de 3,6 kWh pour 10 kWh de chaleur.",
+        "kitchen": "Avec le réfrigérateur, la cuisine ne gagne rien à cette montée. Ce qu’il rend à l’arrière, il l’a pour l’essentiel pris auparavant à la cuisine, car il entre toujours de la chaleur par les parois et la porte. Il reste ce qui est venu de la prise. Même ouvert, un réfrigérateur ne refroidit donc pas la cuisine à la longue : il la chauffe."
+      },
+      "model": {
+        "intro": "Nous suivons un kilowattheure d’électricité. Q désigne la chaleur, W le travail, l’indice w le côté chaud et c le côté froid.",
+        "balance": "L’énergie ne se perd pas : il sort au chaud ce qui est venu du froid, et le travail en plus. Combien de fois plus de chaleur que d’électricité, c’est le coefficient de performance.",
+        "limit_intro": "Combien de chaleur un kilowattheure peut-il faire monter ? Le second principe de la thermodynamique fixe la limite. Les températures comptent ici en kelvins, à partir du zéro absolu.",
+        "limit": "On divide la chaleur par sa température : du côté chaud, il ne peut pas en sortir moins qu’il n’en est entré du côté froid. De là vient le plus grand coefficient de performance possible, qui porte le nom de Sadi Carnot.",
+        "limit_numbers": "De −7 °C à 35 °C, cela fait 308,15 K sur 42 K : au plus 7,34 kWh de chaleur par kilowattheure.",
+        "share": "Aucun appareil n’y arrive : le compresseur frotte, la vanne perd du travail, et aux deux tuyaux il faut une chute de température pour que la chaleur passe. Le tout tient ici dans un seul nombre g.",
+        "share_numbers": "g = 0,38 est ajusté aux mesures du centre d’essais WPZ : en huit points, les appareils médians ont atteint 0,36 à 0,41 de la limite. Avec −7 °C et 35 °C, cela donne 2,79 kWh de chaleur, dont 1,79 kWh de l’air. Pris un à un, les appareils y allaient de 2,2 à 3,6.",
+        "refrigerant": "Pour que la chaleur passe d’elle-même de l’air au fluide, celui-ci doit être plus froid que l’air, et à l’intérieur plus chaud que l’eau. La pression s’occupe des deux : sous faible pression, un liquide bout déjà à basse température ; sous forte pression, la vapeur se liquéfie à une température élevée. On calcule ici avec du propane et un écart supposé de 5 degrés des deux côtés.",
+        "refrigerant_numbers": "Par −7 °C dehors, le propane bout donc à −12 °C sous 3,2 bars et se liquéfie à 40 °C sous 13,7 bars. Le compresseur multiplie la pression par 4,2. Pour des radiateurs à 55 °C, il faut 21,2 bars, 6,6 fois.",
+        "fridge_intro": "Le réfrigérateur est le même appareil, seulement ses deux côtés sont dans la cuisine. Si l’intérieur doit rester aussi froid, il y rentre autant de chaleur qu’il en sort.",
+        "fridge": "Il reste à la cuisine la différence : exactement l’électricité. Cela vaut pour tout coefficient de performance, porte fermée ou ouverte ; ouverte, l’appareil tourne seulement plus longtemps."
+      },
+      "computed": {
+        "intro": "Il n’y a rien à simuler : chaque nombre suit d’une formule. Pour une chaleur voulue, on demande combien d’électricité elle coûte.",
+        "work": "L’électricité pour une chaleur Q croît avec l’écart de température. Pour 10 kWh de −7 °C à 35 °C, il en faut 3,6 kWh.",
+        "measured": "Les valeurs mesurées viennent du tableau du centre d’essais WPZ du 29 mai 2026, de la partie selon la norme EN 14511 de 2011 et 2013 : 26 pompes à chaleur air-eau, dont la médiane à chaque point. Avec un seul g, la page atteint les huit points à 8 % près. Calculée entre les températures du fluide au lieu de l’air et de l’eau, la part est plus grande, 0,43 à 0,52.",
+        "pressure": "Un tableau de l’institut américain NIST donne la pression du propane tous les 5 degrés. Entre deux points, son logarithme est presque droit en fonction de 1/T, et c’est ainsi qu’on la lit.",
+        "left_out": "Laissés de côté : le givre sur l’appareil dehors, sauf ce qu’en contiennent les mesures ; les appareils qui tournent au ralenti ; les pompes du chauffage et l’eau chaude de la douche ; la quantité de chaleur que l’appareil peut fournir ; et l’année avec ses jours doux et froids. Que le réfrigérateur atteigne lui aussi 38 % du possible est une hypothèse ; ce qui reste à la cuisine n’en dépend pas."
+      },
+      "symbols": {
+        "Qw": "chaleur qui sort au chaud",
+        "Qc": "chaleur du côté froid",
+        "W": "travail, ici l’électricité",
+        "cop": "coefficient de performance : chaleur par électricité",
+        "Tw": "température du côté chaud, absolue",
+        "Tc": "température du côté froid, absolue",
+        "max": "plus grand coefficient de performance possible",
+        "g": "part du possible que l’appareil atteint",
+        "Qw_fridge": "chaleur que le réfrigérateur rend à l’arrière",
+        "Qc_fridge": "chaleur qu’il tire de l’intérieur et qui rentre de la cuisine",
+        "ps": "pression à laquelle le propane bout et se liquéfie",
+        "T": "température du propane, absolue",
+        "T12": "les deux températures du tableau, au-dessous et au-dessus",
+        "p12": "les pressions correspondantes"
+      }
+    },
+    "checks": {
+      "cases": {
+        "heatpump": {
+          "textbook": {
+            "title": "De 0 à 35 °C : au plus 8,8",
+            "setting": "0 °C du côté froid, eau à 35 °C.",
+            "reads": "Le plus grand coefficient de performance possible est la température chaude divisée par l’écart, les deux en kelvins. La source calcule avec 308 K et 273 K.",
+            "why": "Vérifie la limite de Carnot. À la main : 308/(308 − 273) = 8,8. La page prend 308,15 K et trouve 8,804."
+          },
+          "frost": {
+            "title": "Mesuré à −7 °C, eau à 35 °C : 2,85",
+            "setting": "Air à −7 °C, eau à 35 °C, 38 % du possible.",
+            "reads": "La médiane de 26 pompes à chaleur du tableau du centre d’essais WPZ. La médiane est de nous ; le tableau donne chaque appareil à part.",
+            "why": "Vérifie le modèle un jour de gel. La part 0,38 est ajustée aux huit points du tableau, ce n’est donc pas une prédiction. La page calcule 2,79, soit 2,2 % de moins."
+          },
+          "radiators": {
+            "title": "Mesuré à 7 °C, eau à 55 °C : 2,80",
+            "setting": "Air à 7 °C, eau à 55 °C, 38 % du possible.",
+            "reads": "La médiane des 24 pompes à chaleur mesurées à ce point.",
+            "why": "Vérifie le modèle là où il convient le moins. La page calcule 2,60, soit 7,2 % de moins : une seule part pour tous les points est une simplification."
+          },
+          "boils": {
+            "title": "Propane à −12 °C : 3,23 bars",
+            "setting": "Air à −7 °C ; le propane bout 5 degrés plus bas.",
+            "reads": "La pression de vapeur du propane à −12 °C d’après le Chemistry WebBook du NIST.",
+            "why": "Vérifie la lecture entre deux points du tableau, −15 et −10 °C. La page calcule 3,2297 bars."
+          },
+          "condenses": {
+            "title": "Propane à 43 °C : 14,67 bars",
+            "setting": "Eau à 38 °C ; le propane se liquéfie 5 degrés plus haut.",
+            "reads": "La pression de vapeur du propane à 43 °C d’après le Chemistry WebBook du NIST.",
+            "why": "Vérifie la lecture à l’extrémité chaude, entre 40 et 45 °C."
+          },
+          "kitchen": {
+            "title": "Ce qui reste à la cuisine : 1 kWh",
+            "setting": "Le réfrigérateur avec 4 °C dedans et 35 °C derrière, sans aucune perte.",
+            "reads": "Pour chauffer, on compte la chaleur qui sort au chaud ; pour refroidir, celle qu’on tire du froid. Les deux coefficients de performance diffèrent exactement de 1 : l’électricité.",
+            "why": "Vérifie le bilan de la cuisine. L’étape : la chaleur tirée rentre à nouveau de la cuisine, il reste donc la différence. À la main : 308,15/31 − 277,15/31 = 1.",
+            "step": "Pour chaque kWh d’électricité, T_w/(T_w − T_c) sort à l’arrière et T_c/(T_w − T_c) quitte l’intérieur. La chaleur retirée rentre de nouveau depuis la cuisine ; il reste la différence, exactement 1."
+          }
+        }
+      },
+      "symbols": {
+        "heatpump_max": "plus grand coefficient de performance possible",
+        "heatpump_cop": "coefficient de performance",
+        "heatpump_g": "part du possible",
+        "heatpump_Tw": "température du côté chaud",
+        "heatpump_Tc": "température du côté froid",
+        "heatpump_ps": "pression de vapeur du propane",
+        "heatpump_Qw": "chaleur qui sort à l’arrière",
+        "heatpump_Qc": "chaleur tirée de l’intérieur",
+        "heatpump_W": "électricité"
+      }
+    }
+  }
+}

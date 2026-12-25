@@ -10,6 +10,7 @@ import { AtomclockComputed, AtomclockModel, AtomclockTrick } from "./atomclock-s
 import { ErrorChart, FringeChart, SceneView, type Answer } from "./atomclock-views";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/atomclock";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton } from "./play-controls";
@@ -88,6 +89,7 @@ export function AtomclockPage() {
   return (
     <ExhibitFrame
       exhibit="atomclock"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.atomclock.at.count")}</p>

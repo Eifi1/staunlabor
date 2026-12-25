@@ -15,7 +15,7 @@ Degnan's slides for the SLR school (Stuttgart, 2019) instead, whose printed form
 η lost a ``μ`` and a 2 (its figures, 9° and 13°, are the two-circle overlap's).
 
 There is no time loop: the page draws the browser port (``simulate/catseye.ts``),
-held to this engine by ``engine-cases.json``; what is measured here is the
+held to this engine by ``simulate/cases``; what is measured here is the
 engine's :func:`figures` and the functions the page calls. The expected values
 are the sources' statements worked by hand, never the engine's own.
 """

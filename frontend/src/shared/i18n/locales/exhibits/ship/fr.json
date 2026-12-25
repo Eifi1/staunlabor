@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "ship": {
+      "at": {
+        "basin": "Une coque de maquette flotte dans un bassin. Un poids coulisse vers le haut d’un mât ou vers le bas dans une quille sous la coque.",
+        "low": "Avec le poids en bas, on incline la coque à la main et on la lâche : elle se balance et se redresse.",
+        "high": "Avec le poids en haut du mât, une petite poussée suffit : la coque se retourne et flotte quille en l’air."
+      },
+      "view": "Le bassin avec la coque en coupe, le poids sur le mât ou la quille, le centre de gravité G et le centre de carène B",
+      "play": {
+        "title": "Incliner la coque",
+        "hint": "Saisissez la coque, inclinez-la et lâchez-la. Faites ensuite monter ou descendre le poids et recommencez.",
+        "push": "Pousser",
+        "upright": "Redresser",
+        "tilt": "Gîte de la coque : les flèches l’inclinent, en lâchant elle se balance librement",
+        "weight": "Hauteur du poids",
+        "weight_hint": "Au-dessus du fond de la coque : sous zéro il est dans la quille, au-dessus de 12 cm sur le mât.",
+        "caption": "Une coupe transversale de la coque. En teinte, ce qui est sous l’eau : la poussée monte par son centre B, le poids descend par G, et leur distance horizontale est le bras GZ.",
+        "motion": {
+          "held": "Votre main tient la coque.",
+          "upright": "Elle flotte droite.",
+          "on_edge": "Elle est en équilibre instable : une petite poussée et elle bascule.",
+          "loll": "Elle reste inclinée : droite, elle ne peut pas tenir.",
+          "keel_up": "Elle a chaviré et flotte quille en l’air.",
+          "capsizing": "Elle chavire.",
+          "rolling": "Elle roule."
+        },
+        "heel": "Gîte",
+        "arm": "Bras GZ",
+        "gm": "Hauteur métacentrique GM",
+        "period": "Période de roulis"
+      },
+      "change": {
+        "title": "Transformer la coque",
+        "hint": "Rendez la coque plus large ou plus étroite, le poids plus lourd ou plus léger, et laissez l’eau freiner plus ou moins.",
+        "beam": "Largeur de la coque",
+        "beam_hint": "Plus la flottaison est large, plus le métacentre est haut : BM croît avec le carré de la largeur.",
+        "weight": "Masse du poids",
+        "weight_hint": "La coque seule pèse 2 kg.",
+        "damping": "Amortissement par l’eau",
+        "damping_hint": "La vitesse à laquelle l’eau freine le roulis ; à zéro, elle roule sans fin."
+      },
+      "figures": {
+        "draft": "Tirant d’eau",
+        "kb": "Centre de carène KB",
+        "bm": "Rayon métacentrique BM",
+        "kg": "Centre de gravité KG",
+        "limit": "Hauteur du poids à partir de laquelle elle bascule",
+        "vanishing": "Gîte jusqu’à laquelle elle revient"
+      },
+      "chart": {
+        "curve_hint": "Le bras GZ selon la gîte, avec le poids à la hauteur réglée ; en tirets GM·sin φ, l’approximation pour les petits angles. Là où la courbe passe sous zéro, elle chavire.",
+        "arm": "Bras GZ",
+        "small": "GM·sin φ",
+        "heel": "Gîte",
+        "trick_hint": "Le bras GZ selon la gîte pour trois hauteurs du poids : au pied de la quille, sur le pont et en haut du mât.",
+        "weight_at": "Poids à {{cm}} cm"
+      },
+      "model": {
+        "intro": "La coque est ici une boîte fermée, un rectangle en coupe. Elle s’enfonce jusqu’à ce que l’eau déplacée pèse autant que la coque et le poids ensemble.",
+        "draft": "Archimède pour la boîte : l’eau déplacée pèse autant que la coque et le poids. Ici, elle s’enfonce de 3,0 cm.",
+        "gravity": "Le centre de gravité de la coque et du poids, mesuré depuis le fond K. Quand le poids se déplace, seul lui se déplace ; le tirant d’eau reste le même.",
+        "arm": "Inclinée, le centre de carène B, le centre de la partie immergée, se trouve à une distance horizontale GZ du centre de gravité. Si GZ est positif, B est du côté bas, et la poussée et le poids ramènent la coque.",
+        "metacentre": "Pour les petits angles, la verticale par B coupe toujours l’axe de la coque au même point, le métacentre M ; GM est sa hauteur au-dessus de G. Pour la boîte ici, B est à 1,5 cm au-dessus du fond, BM vaut 11,1 cm et M est à 12,6 cm au-dessus du fond.",
+        "wall": "Tant que les parois sont verticales dans l’eau, cette formule est exacte pour la boîte, ici jusqu’à 16,7°, où le fond émerge ; pour les petits angles reste GM·sin φ. Au-delà, la page calcule géométriquement la partie immergée, jusqu’à ce que la coque soit sur le flanc ou quille en l’air."
+      },
+      "symbols": {
+        "rho": "masse volumique de l’eau",
+        "l": "longueur de la coque",
+        "b": "largeur de la coque",
+        "d": "tirant d’eau",
+        "mh": "masse de la coque",
+        "mw": "masse du poids",
+        "kg": "hauteur du centre de gravité G au-dessus du fond K",
+        "zh": "hauteur du centre de gravité de la coque vide",
+        "zw": "hauteur du poids",
+        "gz": "bras entre poussée et poids",
+        "phi": "gîte",
+        "yzb": "position du centre de carène B dans la coque, en travers et en hauteur",
+        "gm": "hauteur métacentrique",
+        "kb": "hauteur du centre de carène au-dessus du fond",
+        "bm": "distance du centre de carène au métacentre",
+        "i": "moment quadratique de la flottaison",
+        "v": "volume déplacé",
+        "inertia": "moment d’inertie autour de l’axe longitudinal passant par G",
+        "m": "masse de la coque et du poids",
+        "g": "accélération de la pesanteur",
+        "beta": "amortissement par l’eau",
+        "kh": "rayon de giration de la coque vide",
+        "t": "période de roulis"
+      },
+      "sweet": {
+        "moves": "L’astuce : quand la coque s’incline, le côté bas s’enfonce et le côté haut émerge. L’eau déplacée, et avec elle le centre de carène B, passe du côté bas. Tant que le métacentre M est au-dessus du centre de gravité G, B est plus à l’extérieur que G, et la poussée et le poids ramènent la coque.",
+        "numbers": "Ici, M est à 12,6 cm au-dessus du fond. Avec le poids sur le pont, G est à 7,3 cm : GM vaut 5,3 cm, et elle revient jusqu’à 75° de gîte. Au pied de la quille, G est sous le fond, GM vaut 14,3 cm, et elle revient de n’importe quelle position, même du flanc, où un bras de 7,7 cm la redresse.",
+        "high": "Monter le poids élève G et rien d’autre : le tirant d’eau, B et M restent où ils sont. À partir de 27,8 cm sur le mât, G est au-dessus de M. Droite, elle est alors en équilibre instable, et une petite poussée la fait chavirer ; à 35 cm, GM vaut −2,4 cm. Quille en l’air, en revanche, elle flotte alors de façon stable."
+      },
+      "computed": {
+        "system": "La page calcule le roulis pas à pas, toutes les 2 ms (Runge-Kutta). À chaque pas, elle cherche pour la gîte la flottaison qui laisse exactement le déplacement sous l’eau, découpe la partie immergée dans la section et prend son centre comme centre de carène.",
+        "roll": "La rotation autour du centre de gravité : le bras GZ ramène, l’eau freine. Le moment d’inertie est celui de la coque, déplacé en G par le théorème de Steiner, et celui du poids.",
+        "period": "Pour les petits angles, elle roule comme un pendule : avec le poids sur le pont toutes les 0,58 s. Plus GM est petit, plus elle est lente : avec le poids à 25 cm sur le mât, GM ne vaut plus que 0,9 cm, et elle roule toutes les 2,3 s.",
+        "check": "Les tests de la page confrontent GM à KB + BM − KG, le bras à 15° à la formule des parois verticales, la coque sur le flanc au centre du rectangle immergé, et la période de roulis à la formule des petits angles. Le calcul se fait dans votre navigateur, avec les mêmes formules que le moteur du site.",
+        "left_out": "Omis : l’eau que la coque entraîne en roulant (elle allonge la période) ; la coque qui monte et descend en s’inclinant (ici, elle flotte tout de suite sur son déplacement, à chaque angle) ; la dérive latérale et les vagues du roulis ; le volume et le poids de la quille et du mât ; l’eau qui entre. Les valeurs sont un modèle supposé : une boîte de 20 cm de large, 12 cm de haut, 50 cm de long et 2 kg, son propre centre de gravité à 5 cm au-dessus du fond ; un poids de 1 kg, de 15 cm sous la coque à 40 cm sur le mât."
+      }
+    },
+    "checks": {
+      "cases": {
+        "ship": {
+          "metacentric_height": {
+            "title": "La hauteur métacentrique de la boîte",
+            "setting": "La coque de la page, 20 cm de large, 2 kg, avec 1 kg sur le pont (12 cm) ; inclinée de 0,01°, calculée comme GZ/sin φ.",
+            "reads": "Le tirant d’eau découle d’Archimède : d = m/(ρ·L·b) = 3,006 cm. La partie immergée est un rectangle dont le centre est à mi-hauteur, KB = d/2. La flottaison est un rectangle de largeur b, son moment quadratique L·b³/12, et BM = I_t/∇ = b²/(12·d) = 11,09 cm.",
+            "why": "Vérifie la courbe sur laquelle tourne la boucle temporelle de la page par rapport à GM = KB + BM − KG = 5,259 cm. À 0,01°, elle est au-dessus de ½·BM·tan²φ, soit 3 · 10⁻⁸ de GM.",
+            "step": "Les sources donnent GM = KB + I_t/∇ − KG et I_t = L·b³/12 ; KB = d/2 est le centre du rectangle immergé."
+          },
+          "wall_sided": {
+            "title": "Le bras à 15° : parois verticales",
+            "setting": "La coque avec le poids sur le pont, inclinée de 15°.",
+            "reads": "Pour une coque à parois verticales à la flottaison, le point où la ligne de poussée coupe l’axe monte avec la gîte : GN_φ = KB + BM·(1 + ½·tan²φ) − KG, et GZ = GN_φ·sin φ.",
+            "why": "Vérifie la géométrie de la page à une gîte où GM·sin φ seul est déjà 7 % trop petit : 1,464 cm. Pour la boîte, la formule est exacte jusqu’à ce que le fond émerge à 16,7°.",
+            "step": "La source donne la formule (Scribanti) pour 5 à 15°. Pour une boîte, elle est exacte tant que les deux parois sont dans l’eau : les coins qui entrent et sortent sont alors des triangles."
+          },
+          "on_its_side": {
+            "title": "Couchée sur le flanc",
+            "setting": "Le poids au pied de la quille, 15 cm sous le fond ; la coque inclinée de 90°, sur le flanc.",
+            "reads": "Sur le flanc, la partie immergée est un rectangle sur toute la hauteur H de la coque ; son centre, le centre de carène, est à mi-hauteur. Le bras est la distance horizontale entre les deux lignes d’action, désormais le long de la coque : H/2 − KG.",
+            "why": "Vérifie la coupe à 90°, où deux coins sont à la même hauteur : 7,667 cm, positif car G (−1,67 cm) est sous la mi-hauteur. Elle se redresse, même depuis le flanc.",
+            "step": "La première source dit que la poussée s’applique au centre de la partie immergée, la seconde que GZ est la distance horizontale entre les deux lignes ; le centre du rectangle immergé est à mi-hauteur."
+          },
+          "roll_period": {
+            "title": "La période de roulis",
+            "setting": "Le poids sur le pont ; la coque inclinée de 0,5° et lâchée, sans amortissement ; trois oscillations.",
+            "reads": "Pour les petits angles, la coque roule comme un pendule : avec le rayon de giration k autour de l’axe longitudinal passant par G et la hauteur métacentrique comme rappel.",
+            "why": "Vérifie la boucle temporelle de la page par rapport à la période de 0,5774 s. À 0,5°, le bras est plus raide que GM·sin φ de ½·BM·tan²φ, et la période plus courte de 2,5 · 10⁻⁵.",
+            "step": "La source ajoute l’eau entraînée sous forme de a₄₄ ; la page l’omet, a₄₄ = 0. k² = I/m, avec I par Steiner : la coque, 2 kg avec 7 cm de rayon de giration autour de son propre centre de gravité, déplacée en G, et le poids comme un point."
+          }
+        }
+      },
+      "symbols": {
+        "ship_GM": "hauteur métacentrique",
+        "ship_KB": "hauteur du centre de carène au-dessus du fond",
+        "ship_It": "moment quadratique de la flottaison autour de l’axe longitudinal",
+        "ship_volume": "volume déplacé",
+        "ship_KG": "hauteur du centre de gravité au-dessus du fond",
+        "ship_d": "tirant d’eau",
+        "ship_L": "longueur de la coque",
+        "ship_b": "largeur de la coque",
+        "ship_m": "masse de la coque et du poids",
+        "ship_rho": "masse volumique de l’eau",
+        "ship_GZ": "bras entre poussée et poids",
+        "ship_GN": "distance de G au point où la ligne de poussée coupe l’axe",
+        "ship_phi": "gîte",
+        "ship_KB90": "hauteur du centre de carène au-dessus du fond, couchée sur le flanc",
+        "ship_H": "hauteur de la coque",
+        "ship_a44": "rayon de giration de l’eau entraînée",
+        "ship_k": "rayon de giration autour de l’axe longitudinal passant par G",
+        "ship_I": "moment d’inertie autour de l’axe longitudinal passant par G"
+      }
+    }
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "epidemic": {
+      "at": {
+        "school": "Un collegio in Inghilterra, gennaio 1978: 763 ragazzi, e uno porta l’influenza. Dopo cinque giorni 225 sono a letto, il sesto 298, poi meno, e dopo due settimane è finita. Si ammalarono in 512.",
+        "board": "Qui la scuola è un tabellone di 763 punti, uno per ragazzo. Avviate i giorni: diventa rosso chi è malato, grigio chi l’ha superata. Regolate quanto è contagiosa l’influenza, per quanto tempo un malato contagia e quanti sono vaccinati.",
+        "end": "Alla fine contate i punti blu: alcuni non si sono mai contagiati, benché l’influenza abbia attraversato tutta la scuola."
+      },
+      "view_school": "La scuola come 763 punti che l’influenza colora",
+      "view_course": "Suscettibili, malati e immuni nel corso dei giorni, con i ragazzi a letto del 1978",
+      "view_trick": "La parte che si è ammalata secondo R₀, accanto alla soglia dell’immunità di gregge",
+      "school": {
+        "day": "Giorno {{day}}"
+      },
+      "course": {
+        "axis_days": "giorni",
+        "axis_boys": "ragazzi",
+        "turn": "N/R₀ = {{n}}",
+        "caption": "Nel corso dei giorni: in blu chi può ancora contagiarsi, in rosso i malati, in grigio gli immuni. I punti sono i ragazzi a letto dal 22 gennaio al 4 febbraio 1978. Sotto la linea tratteggiata N/R₀ i malati diminuiscono."
+      },
+      "trick": {
+        "caption": "In rosso, quanti si sono ammalati alla fine, secondo R₀; tratteggiata, la soglia dell’immunità di gregge 1 − 1/R₀, dove l’onda gira. L’onda supera la soglia, ma mai fino al 100 %. I punti: il vostro R₀.",
+        "axis_r0": "R₀",
+        "caught": "si sono ammalati",
+        "herd": "immunità di gregge 1 − 1/R₀",
+        "marked": "{{n}} %"
+      },
+      "play": {
+        "title": "Contagiarsi e guarire",
+        "hint": "«Avvia» fa scorrere i giorni. «Come nel 1978» regola l’influenza com’è passata per la scuola; «Alla fine» salta alla fine dell’onda. Regolate quanto è contagiosa, per quanto tempo un malato contagia e quanti sono vaccinati.",
+        "school": "Come nel 1978",
+        "to_end": "Alla fine",
+        "r0": "Contagio R₀",
+        "r0_hint": "Quanti contagia in media un malato finché tutti possono contagiarsi. Per l’influenza per lo più da 2 a 3. I segni: 1, sotto il quale non c’è onda, e 3,77 come la scuola.",
+        "days": "Contagioso",
+        "days_unit": "giorni",
+        "days_hint": "Per quanti giorni un malato contagia, in media. Cambia la velocità dell’onda, non quanti ne raggiunge. Il segno: 2,26 giorni come la scuola.",
+        "vaccinated": "Vaccinati",
+        "vaccinated_hint": "Questa parte degli altri 762 ragazzi è immune fin dall’inizio; il vaccino si considera pienamente efficace. Con R₀ = 3,77 dal 73,4 % non c’è più onda. Il segno: la metà.",
+        "caption": "La scuola, un punto per ragazzo: blu chi può contagiarsi, rosso chi è malato, grigio chi l’ha superata, cerchiato di verde chi è vaccinato. Quanti sono lo calcola il modello; chi sono lo sceglie a caso il disegno.",
+        "peak_tile": "Al massimo malati",
+        "peak_day_tile": "Il giorno",
+        "caught_tile": "Si sono ammalati",
+        "never_tile": "Mai malati",
+        "counted_tile": "Malati contati nel 1978",
+        "herd_tile": "Immunità di gregge dal",
+        "beds_tile": "Scarto dai letti",
+        "speeds": {
+          "1": "1 giorno al secondo",
+          "3": "3 giorni al secondo",
+          "10": "10 giorni al secondo"
+        },
+        "status": {
+          "none": "Il primo malato ne contagia in media solo {{r}}: non c’è onda; alcuni si contagiano, poi è finita. Con questo R₀ bastano il {{herd}} % di vaccinati.",
+          "year": "Dopo un anno non è ancora finita: {{i}} malati, e l’onda cresce ancora.",
+          "over": "Finita dopo {{over}} giorni: {{caught}} si sono ammalati, {{never}} mai, benché l’influenza abbia attraversato tutta la scuola.",
+          "start": "Un ragazzo è malato, {{s}} possono contagiarsi. Ne contagia {{r}} in media: arriva un’onda.",
+          "growing": "Giorno {{day}}: {{i}} malati, {{s}} ancora suscettibili. Ogni malato ne contagia {{r}} in media: l’onda cresce.",
+          "falling": "Giorno {{day}}: {{i}} malati, solo {{s}} ancora suscettibili, meno di N/R₀ = {{rho}}. Ogni malato ne contagia ormai solo {{r}} in media: l’onda si ritira."
+        }
+      },
+      "model": {
+        "intro": "Il modello divide la scuola in tre gruppi: S, chi può contagiarsi; I, chi è malato e contagia; R, chi è immune, guarito o vaccinato. Ognuno incontra ognuno altrettanto spesso, e ogni incontro di un malato con un suscettibile contagia con la stessa probabilità. Risale a Kermack e McKendrick (1927). Come un essere vivente si contagia e guarisce vi compare solo come due numeri: quanto è contagioso e per quanto tempo.",
+        "sir": "Ogni giorno si contagiano β·S·I/N: un malato incontra β persone, e la parte S/N di esse può contagiarsi. Ogni giorno guarisce la parte γ dei malati. I tre insieme restano N.",
+        "sir_numbers": "Per la scuola N = 763; all’inizio uno è malato e 762 possono contagiarsi. Con R₀ = 3,77 e D = 2,26 giorni, β = 1,668 e γ = 0,442 al giorno.",
+        "r0": "Il numero di riproduzione di base R₀ dice quanti contagia un malato finché tutti possono contagiarsi: β al giorno, per D giorni.",
+        "r0_numbers": "Per l’influenza la Wikipedia tedesca indica per lo più da 2 a 3. Alla scuola si adatta meglio 3,77: in un collegio i ragazzi si incontrano più spesso delle persone in una città (Avilov e colleghi).",
+        "grow": "I malati aumentano finché R₀·S/N supera 1: allora ognuno ne contagia più di uno prima di guarire. All’inizio quasi tutti possono contagiarsi, e il loro numero cresce in modo esponenziale; raddoppia ogni t_d.",
+        "grow_numbers": "Nella scuola il primo malato ne contagia in media 3,77, e dopo 0,567 giorni, circa 14 ore, sono due.",
+        "herd": "L’onda gira quando solo ρ = N/R₀ possono ancora contagiarsi. Allora la parte p_c è immune: la soglia dell’immunità di gregge. Vaccinare altrettanti in anticipo impedisce del tutto l’onda.",
+        "herd_numbers": "Con R₀ = 3,77 l’onda gira quando 202 ragazzi sono ancora suscettibili e il 73,5 % è immune. Con R₀ = 2 basta la metà, con R₀ = 10 serve il 90 %. Dei 762 sani andrebbe vaccinato il 73,4 %: con il 74 % il primo malato ne contagia meno di uno, e non c’è onda.",
+        "peak": "Dividendo l’equazione di I per quella di S, la si può integrare (Wikipedia tedesca): I + S − ρ·ln S resta uguale per tutta l’onda. In cima S = ρ, e ne segue quanti sono malati insieme al massimo.",
+        "peak_numbers": "Nella scuola sono 292, al giorno 6,35. Al giorno 6, il 27 gennaio, il modello ha 287 malati; quel giorno furono contati 298 a letto, il massimo delle due settimane.",
+        "final": "Alla fine nessuno è più malato. La parte s∞ che non si è mai contagiata segue dalla parte s₀ suscettibile all’inizio e dalla parte r₀ già immune (Wikipedia inglese). Non è mai zero: l’onda si ferma prima che tutti si siano ammalati.",
+        "final_numbers": "Nella scuola se ne contagiano 744, il 97,5 %, e 19 mai. Con metà degli altri 762 vaccinati, se ne ammalano solo 292, e 90 non vaccinati restano sani.",
+        "school": "I punti del disegno sono i ragazzi a letto, giorno per giorno dal 22 gennaio al 4 febbraio 1978. La nota «Influenza in a boarding school» del British Medical Journal del 4 marzo 1978 li mostra in una figura; i numeri qui sono quelli letti da essa nel pacchetto R «outbreaks»."
+      },
+      "computed": {
+        "system": "Tutto il modello sono due equazioni differenziali del primo ordine, per S e I; R è il resto di N. Sono legate dal prodotto S·I e non hanno soluzione in forma chiusa, perciò la pagina calcola a piccoli passi.",
+        "step": "Il metodo classico di Runge-Kutta: quattro pendenze all’interno di un passo h danno lo stato successivo.",
+        "solved": "Passi di un centesimo di giorno, dal solo malato finché è malato meno di un milionesimo di ragazzo, almeno due settimane e al massimo un anno. Una parabola per i tre passi attorno alla cima la colloca. Per prova: con passi dieci volte più piccoli in dieci giorni nulla cambia prima dell’ottava cifra, e I + S − ρ·ln S resta uguale su nove cifre. Il browser calcola gli stessi passi.",
+        "fit": "Adattato alla scuola: R₀ e D scelti in modo che i quadrati degli scarti tra I e i ragazzi contati a letto siano insieme i più piccoli.",
+        "fit_numbers": "Con un malato il 21 gennaio, come contano Grinsztajn e colleghi, e R₀ e D al centesimo, risulta R₀ = 3,77 e D = 2,26 giorni; in media il modello si scosta di 17,2 ragazzi dai letti. Il loro adattamento con un altro modello d’errore trovò R₀ = 3,23, tra 2,75 e 3,84; con le loro medie il modello si scosta di 31,8.",
+        "left_out": "Tralasciato: chi incontra chi (nel modello ognuno ognuno altrettanto spesso, mentre la scuola era divisa in case); i giorni prima che un contagiato contagi a sua volta; che i malati a letto erano tenuti fuori dalla vita scolastica; ragazzi già immuni o ammalati senza dover stare a letto; e il caso: il primo malato può guarire prima di contagiare qualcuno.",
+        "living": "Dove la scuola è più del modello: adattato ai letti, fa ammalare 744 dei 763; la scuola ne contò 512, due terzi. Nessun modello che coglie i letti ha colto anche questo numero, scrisse M. Y. Li nel 2023, un «enigma epidemico». Avilov e colleghi (2024) colgono entrambi con sei stadi invece di tre e molti ragazzi fuori gioco fin dall’inizio: già immuni o protetti nella loro casa."
+      },
+      "sweet": {
+        "trick": "Un’epidemia non si ferma perché non resta nessuno, ma perché i malati trovano troppo pochi che possano ancora contagiare. Appena meno di N/R₀ possono contagiarsi, ogni malato ne contagia in media meno di uno: i malati diminuiscono e guariscono prima di aver trovato gli ultimi. La Wikipedia tedesca: «Si vede che alla fine di un’epidemia mancano più gli infetti che i suscettibili.»",
+        "numbers": "L’onda supera la soglia dell’immunità di gregge, perché quando gira molti sono ancora malati. Con R₀ = 3,77 gira al 73,5 % di immuni, e alla fine si è ammalato il 97,5 %. Con R₀ = 2 sono il 50 % e l’80 %: un quinto non si contagia mai."
+      },
+      "symbols": {
+        "S": "suscettibili: chi può ancora contagiarsi",
+        "I": "malati e contagiosi",
+        "R": "immuni: guariti o vaccinati",
+        "N": "tutti i ragazzi della scuola, 763",
+        "beta": "contagi che un malato trasmetterebbe al giorno se tutti potessero contagiarsi",
+        "gamma": "parte dei malati che guarisce al giorno, 1/D",
+        "t": "tempo",
+        "R0": "numero di riproduzione di base",
+        "D": "giorni in cui un malato contagia, in media",
+        "S0": "suscettibili all’inizio",
+        "td": "tempo di raddoppio all’inizio",
+        "rho": "suscettibili ai quali l’onda gira",
+        "pc": "parte immune per l’immunità di gregge",
+        "Imax": "il massimo dei malati insieme",
+        "I0": "malati all’inizio: uno",
+        "sr_inf": "parti alla fine: mai contagiati, immuni",
+        "sr_0": "parti all’inizio: suscettibili, immuni (vaccinati)",
+        "y": "lo stato dopo n passi: S e I",
+        "k": "le quattro pendenze di un passo",
+        "h": "passo",
+        "B": "ragazzi a letto il giorno k",
+        "day": "giorni dopo il 21 gennaio 1978"
+      }
+    },
+    "checks": {
+      "cases": {
+        "epidemic": {
+          "peak": {
+            "title": "292 malati insieme",
+            "setting": "L’influenza della scuola: R₀ = 3,77, contagiosa per 2,26 giorni, nessuno vaccinato.",
+            "reads": "Wikipedia tedesca: I + S − ρ·ln S resta uguale; il massimo dei malati è a S = ρ, e con R(0) = 0, I_max = N − ρ + ρ·ln(ρ/S₀). Wikipedia inglese: il sistema di equazioni e R₀ = β/γ.",
+            "why": "Controlla la cima dell’onda che mostra la pagina con la formula della fonte: ρ = 763/3,77 = 202,39, I_max = 292,3. Ammesso: 10⁻⁷."
+          },
+          "threshold": {
+            "title": "L’onda gira al 73,5 % di immuni",
+            "setting": "L’influenza della scuola: R₀ = 3,77, contagiosa per 2,26 giorni, nessuno vaccinato.",
+            "reads": "Wikipedia tedesca: i malati diminuiscono appena S scende sotto ρ = N/R₀. Wikipedia inglese: l’immunità di gregge richiede la parte p_c = 1 − 1/R₀ di immuni.",
+            "why": "Controlla quanti sono immuni sulla pagina quando l’onda è al massimo: 1 − 1/3,77 = 0,7347. La cima cade tra passi di un centesimo di giorno; ammesso: 10⁻⁵."
+          },
+          "final": {
+            "title": "Metà vaccinati: 11,8 % mai malati",
+            "setting": "L’influenza della scuola, con metà degli altri 762 ragazzi vaccinati.",
+            "reads": "Wikipedia inglese: s∞ = s₀·e^(−R₀·(r∞ − r₀)), risolta con la funzione W di Lambert. Un’epidemia di solito non finisce perché non resta nessuno da contagiare.",
+            "why": "Controlla quanti la pagina mostra alla fine come mai malati con la funzione W a mano: l’11,8 % della scuola, 90 ragazzi. Ammesso: 10⁻⁶."
+          },
+          "doubling": {
+            "title": "Due malati dopo 0,567 giorni",
+            "setting": "L’influenza della scuola: R₀ = 3,77, contagiosa per 2,26 giorni, nessuno vaccinato.",
+            "reads": "Wikipedia tedesca: all’inizio i malati crescono in modo esponenziale con il tasso A = α·γ, e A = ln 2/t_d con il tempo di raddoppio t_d; senza malati all’inizio, α = S₀/ρ − 1.",
+            "why": "Controlla quando la pagina mostra due malati: ln 2/((762/202,39 − 1)/2,26) = 0,567 giorni. Il primo ragazzo contagia già mentre diventano due, e intanto i suscettibili calano un poco; perciò la pagina si scosta dello 0,1 %. Ammesso: 1 %."
+          },
+          "school": {
+            "title": "27 gennaio: 287 invece di 298 a letto",
+            "setting": "L’influenza della scuola, il giorno 6, il 27 gennaio 1978.",
+            "reads": "Grinsztajn e colleghi: 763 alunni, 512 si ammalarono, dal 22 gennaio al 4 febbraio; un ragazzo contagiato diede inizio all’epidemia. Il 27 gennaio erano a letto in 298. Contano un malato dal giorno prima.",
+            "why": "Controlla i malati che la pagina mostra il 27 gennaio con quelli contati: 286,9 contro 298, il 3,7 % di scarto. Ammesso: 6 %, lo scarto medio dell’adattamento sui 14 giorni, 17,2 su 298."
+          },
+          "textbook": {
+            "title": "744 malati, come nei manuali",
+            "setting": "L’influenza della scuola: R₀ = 3,77, contagiosa per 2,26 giorni, nessuno vaccinato.",
+            "reads": "M. Y. Li: i modelli adattati dei manuali prevedono quasi 730 malati, il 96 %; il BMJ ne indica 512, il 67 %. Avilov e colleghi: i modelli SIR senza immuni all’inizio arrivano quasi al 100 %.",
+            "why": "Controlla quanti la pagina mostra alla fine come ammalati: 744, l’1,9 % sopra «quasi 730». Ammesso: 3 %; «quasi» non è un numero, e i manuali adattano altre copie dei conteggi. I 512 della scuola il modello non li coglie."
+          }
+        }
+      },
+      "symbols": {
+        "epidemic_Imax": "il massimo dei malati insieme",
+        "epidemic_N": "tutti i ragazzi della scuola, 763",
+        "epidemic_rho": "suscettibili ai quali l’onda gira",
+        "epidemic_S0": "suscettibili all’inizio, 762",
+        "epidemic_R0": "numero di riproduzione di base",
+        "epidemic_Stop": "suscettibili quando i malati sono di più",
+        "epidemic_pc": "parte immune per l’immunità di gregge",
+        "epidemic_sinf": "parti alla fine: mai contagiati, immuni",
+        "epidemic_s0r0": "parti all’inizio: suscettibili, immuni (vaccinati)",
+        "epidemic_W": "funzione W di Lambert, il ramo principale",
+        "epidemic_td": "tempo di raddoppio all’inizio",
+        "epidemic_A": "tasso di crescita all’inizio",
+        "epidemic_alpha": "S₀/ρ − 1",
+        "epidemic_gamma": "tasso di guarigione, 1/D",
+        "epidemic_D": "giorni in cui un malato contagia, in media",
+        "epidemic_I6": "malati del modello il giorno 6, il 27 gennaio",
+        "epidemic_B6": "ragazzi a letto il 27 gennaio 1978",
+        "epidemic_Sinf": "mai contagiati alla fine"
+      }
+    }
+  }
+}

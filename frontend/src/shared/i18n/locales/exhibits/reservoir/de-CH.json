@@ -1,0 +1,205 @@
+{
+  "experiments": {
+    "reservoir": {
+      "at": {
+        "lakes": "Oben am Berg liegt ein See, unten ein zweiter, dazwischen läuft ein Rohr durch den Fels. Unten im Rohr steht eine Maschine, die beides kann: Wasser hinaufpumpen oder sich vom fallenden Wasser drehen lassen und Strom erzeugen.",
+        "day": "Eine Stadt mit 100 000 Haushalten braucht rund um die Uhr Strom, abends am meisten. Die Sonne liefert ihn nur am Tag. Mittags ist viel zu viel da, und das Wasser steigt; in der Nacht lebt die Stadt vom See.",
+        "try": "Machen Sie das Rohr schmal, und am Abend sitzt ein Teil der Stadt im Dunkeln, obwohl oben noch Wasser ist. Oder tauschen Sie die Sonne gegen ein Kraftwerk, das Tag und Nacht gleich läuft: Dann steigt das Wasser vor allem in der Nacht."
+      },
+      "view_scene": "Der obere und der untere See mit dem Rohr dazwischen, die Stadt und was gerade fliesst",
+      "view_chart": "Der Tag der Stadt: erzeugter und verbrauchter Strom und der Stand des Sees über 24 Stunden",
+      "view_trick": "Ein Mensch neben drei Würfeln aus Wasser: so viel braucht es für einen Haushalt und für ein Elektroauto",
+      "play": {
+        "title": "Die Stadt durch den Tag bringen",
+        "hint": "Der Tag läuft von selbst, eine Stunde pro Sekunde. Stellen Sie See, Rohr und Strom so ein, dass kein Fenster dunkel wird.",
+        "caption": "Leuchten alle Fenster, reicht der Strom für die ganze Stadt. Die Striche im Rohr laufen so, wie das Wasser fliesst; Höhe, See und Stadt sind nicht im gleichen Massstab gezeichnet.",
+        "source": "Was Strom erzeugt",
+        "sun": "Sonne",
+        "steady": "Tag und Nacht gleich",
+        "fit": "Passend einstellen",
+        "volume": "Wasser im vollen See oben",
+        "volume_unit": "Mio. m³",
+        "volume_hint": "Der obere See von Nant de Drance im Wallis fasst 25 Millionen Kubikmeter.",
+        "head": "Höhe zwischen den Seen",
+        "head_hint": "Die Marke: 323 m, die mittlere Fallhöhe von Nant de Drance. Das Rohr ist dreimal so lang wie die Höhe angenommen.",
+        "pipe": "Breite des Rohrs",
+        "pipe_hint": "Im schmalen Rohr muss dasselbe Wasser schneller fliessen und verliert an der Wand mehr.",
+        "supply": "Strom, der am Tag erzeugt wird",
+        "supply_hint": "Im Verhältnis zu dem, was die Stadt am ganzen Tag braucht.",
+        "homes": "Haushalte in der Stadt",
+        "homes_hint": "Jeder mit 4500 kWh im Jahr, dem typischen Haushalt der Schweizer Elektrizitätskommission. Gewerbe und Bahn sind nicht dabei.",
+        "fill": "Stand des Sees um Mitternacht",
+        "fill_hint": "Der nächste Tag beginnt mit dem Stand, bei dem der vorige aufhörte.",
+        "clock": "Tag {{day}}, {{time}}",
+        "made_word": "erzeugt",
+        "used_word": "verbraucht",
+        "going_up": "Wasser hinauf",
+        "going_down": "Wasser hinunter",
+        "standing": "Wasser steht",
+        "status": {
+          "up": "Zu viel Strom: Die Maschine pumpt Wasser hinauf.",
+          "down": "Zu wenig Strom: Das Wasser kommt herunter und liefert den Rest.",
+          "even": "Gerade so viel Strom, wie die Stadt braucht: Das Wasser steht.",
+          "full": "Der See ist voll. Was jetzt noch zu viel ist, bleibt übrig.",
+          "empty": "Der See ist leer: Ein Teil der Stadt hat keinen Strom.",
+          "narrow_up": "Das Rohr ist zu eng für so viel Wasser: Ein Teil des Stroms bleibt übrig.",
+          "narrow_down": "Oben ist noch Wasser, aber das Rohr ist zu eng: Ein Teil der Stadt hat keinen Strom.",
+          "dark": "Der See ist leer, und erzeugt wird nichts: Die ganze Stadt hat keinen Strom."
+        },
+        "lake_tile": "Strom aus dem vollen See",
+        "lake_note": "reicht {{homes}} Haushalten einen Tag",
+        "given_tile": "Heute aus dem See",
+        "given_note": "{{share}} % des Verbrauchs",
+        "pumped_tile": "Heute zum Pumpen",
+        "cycle_tile": "Kommt zurück",
+        "cycle_note": "vom Strom, der das Wasser hinaufpumpte",
+        "missing_tile": "Fehlt der Stadt heute",
+        "spilled_tile": "Bleibt heute übrig",
+        "needed_tile": "So gross müsste der See sein",
+        "needed_note": "damit er an diesem Tag weder leerläuft noch überläuft",
+        "enough_tile": "So viel müsste erzeugt werden",
+        "enough_note": "vom Verbrauch des Tages, wegen der Verluste mehr als 100 %",
+        "enough_none": "geht nicht: Das Rohr ist zu eng",
+        "most_tile": "Mehr gibt das Rohr nicht her",
+        "most_note": "bei {{flow}} m³/s"
+      },
+      "chart": {
+        "caption": "Der ganze Tag auf einmal. Wo mehr erzeugt als verbraucht wird, nimmt der See die Fläche dazwischen auf; wo weniger, gibt er sie zurück. Die senkrechte Linie ist jetzt.",
+        "made": "erzeugt",
+        "used": "verbraucht",
+        "lake": "in den See oder aus ihm",
+        "lost": "fehlt oder bleibt übrig",
+        "level": "Stand des Sees",
+        "hours": "Uhr"
+      },
+      "trick": {
+        "caption": "So viel Wasser muss 400 m weit herunterkommen, mit den Verlusten der Maschine, aber ohne die des Rohrs. Der Mensch ist 1.70 m gross; der kleine Würfel ist ein Kubikmeter.",
+        "household": "ein Haushalt, ein Tag",
+        "car": "Akku eines Elektroautos"
+      },
+      "sweet": {
+        "trick": "Der See speichert keinen Strom, er speichert Höhe. Wer Wasser hinaufpumpt, steckt Arbeit hinein, und wenn es wieder fällt, gibt es den grössten Teil davon zurück. Ein Kubikmeter Wasser wiegt eine Tonne, und doch liefert er aus 400 m Höhe nur 0.98 kWh. Für den Tag eines Haushalts, 12.3 kWh, braucht es 12.6 Kubikmeter, einen Würfel von 2.3 m Kantenlänge; für den Akku eines Elektroautos mit 50 kWh 51 Kubikmeter. Darum braucht es für eine ganze Stadt einen See und einen Berg.",
+        "sun": "Wie gross der See sein muss, hängt daran, wann der Strom kommt. Liefert ihn allein die Sonne, braucht die Stadt der Seite in diesem Modell einen See von 0.67 Millionen Kubikmetern und 13 % mehr Strom, als sie verbraucht. Läuft das Kraftwerk Tag und Nacht gleich, genügen 0.10 Millionen und 2 % mehr. Verloren geht nur etwas, wo Strom den Umweg über den See nimmt.",
+        "nant": "In Nant de Drance im Wallis fasst der obere See 25 Millionen Kubikmeter, im Mittel 323 m über dem unteren. Die Rechnung der Seite ergibt dafür 19.8 GWh, der Betreiber nennt 20: genug für 1.6 Millionen Haushalte einen Tag lang. Solche Werke versorgen aber nicht eine einzelne Stadt; sie nehmen Strom aus dem ganzen Netz und geben ihn dorthin zurück.",
+        "season": "Vom Tag in die Nacht reicht ein See gut, vom Sommer in den Winter viel schwerer. Wollte die Stadt der Seite hundert Tage allein aus dem See leben, brauchte sie 126 Millionen Kubikmeter aus 400 m Höhe, fünfmal den oberen See von Nant de Drance."
+      },
+      "model": {
+        "intro": "Gerechnet wird in Schritten vom Wasser zum Strom: was im See steckt, was das Rohr davon nimmt, und was zurückkommt.",
+        "energy": "Was ein See hergibt: das Gewicht seines Wassers mal die Höhe, um die es fällt, mal den Teil, den die Maschine in Strom verwandelt.",
+        "energy_numbers": "Eine Million Kubikmeter aus 400 m Höhe geben mit η = 0.9 also 0.98 GWh. Die Stadt mit 100 000 Haushalten braucht 1.23 GWh am Tag.",
+        "friction": "Das Wasser reibt an der Wand des Rohrs. Man drückt den Verlust als Höhe aus, die verloren geht (Darcy und Weisbach); er wächst mit dem Quadrat der Geschwindigkeit.",
+        "friction_numbers": "Im Rohr von 3 m Breite gehen mittags, wenn am meisten Wasser fliesst, nur 5 von 400 m verloren. Mit 1.5 m sind es 113 m, und das Rohr gibt höchstens 61 MW her. Am Abend braucht die Stadt 68 MW: Ein Teil bleibt dunkel, auch wenn der See noch halb voll ist.",
+        "power": "Hinauf muss die Maschine das Wasser um H heben und dazu die Reibung überwinden; herunter bleibt ihr nur, was die Reibung übrig lässt.",
+        "cycle": "Was von einer hinaufgepumpten Kilowattstunde zurückkommt: Die Maschine verliert zweimal, das Rohr auch.",
+        "cycle_numbers": "Mit η = 0.9 sind es ohne Reibung 81 %, im Rohr der Seite 80 %. In Nant de Drance waren es 2024 nach Angabe des Betreibers 81.6 %. Der Wert 0.9 ist so gewählt, dass er dazu passt."
+      },
+      "computed": {
+        "day_intro": "Der Tag ist ein Konto. Alle fünf Minuten vergleicht die Seite, was erzeugt und was verbraucht wird, und sucht den Durchfluss, der den Unterschied gerade aufnimmt oder liefert. Ist der See voll oder leer oder das Rohr zu eng, bleibt ein Rest.",
+        "account": "Der Stand des Sees nach einem Schritt: der alte Stand und das Wasser, das in fünf Minuten dazukam oder abfloss.",
+        "use": "Der Verbrauch der Stadt über den Tag, eine angenommene Kurve: in der Nacht am kleinsten, am Abend am grössten.",
+        "sun": "Die Sonne ist die eines wolkenlosen Tages um die Tagundnachtgleiche ohne Luft, auf flach liegenden Modulen: eine halbe Sinuswelle von 6 bis 18 Uhr.",
+        "rough": "Der Reibungsbeiwert einer rauen Wand bei sehr schneller Strömung (Colebrook und White).",
+        "most": "Mehr Wasser bringt mehr, verliert aber auch mehr. Am meisten gibt ein Rohr her, wenn ein Drittel der Höhe verloren geht; noch mehr Durchfluss bringt weniger. Für das Rohr der Seite sind das 370 MW bei 157 m³/s. Hergeleitet; mehr als das lässt die Seite auch beim Pumpen nicht fliessen.",
+        "fit": "«Passend einstellen» sucht durch Halbieren, wie viel Strom für die Stadt gerade reicht, und nimmt den kleinsten See dafür, beides auf Hundertstel aufgerundet, den See mit einem Fünfzigstel Reserve.",
+        "sources": "Volumen, Speichermenge und Wirkungsgrad von Nant de Drance stammen vom Betreiber, die Fallhöhe vom Bundesamt für Energie, der Haushalt von der Elektrizitätskommission. Angenommen sind die Kurve des Verbrauchs, die Länge des Rohrs und seine Rauheit von einem halben Millimeter.",
+        "left_out": "Weggelassen: Regen, Bäche und Verdunstung; dass die Fallhöhe mit dem Stand der Seen schwankt; Maschinen, die für die Stadt zu klein sind, und die Zeit zum Umschalten; Bögen, Ventile und Druckstösse im Rohr; Transformator und Leitungen; und der Handel mit anderen, von dem ein wirkliches Werk lebt."
+      },
+      "symbols": {
+        "E": "Strom, den der volle See liefert",
+        "eta": "Teil, den die Maschine weitergibt, pro Weg: 0.9",
+        "rho": "Dichte des Wassers",
+        "g": "Fallbeschleunigung",
+        "V": "Volumen des Wassers",
+        "H": "Höhe zwischen den Seen",
+        "h": "Höhe, die an die Reibung verloren geht",
+        "f": "Reibungsbeiwert der Wand",
+        "L": "Länge des Rohrs",
+        "D": "Breite des Rohrs",
+        "v": "Geschwindigkeit des Wassers",
+        "Q": "Wasser pro Sekunde",
+        "Pup": "Leistung, die das Pumpen braucht",
+        "Pdown": "Leistung, die das fallende Wasser gibt",
+        "Eout": "Strom, der zurückkommt",
+        "Ein": "Strom, der zum Pumpen diente",
+        "hh": "verlorene Höhe auf dem Weg hinunter und hinauf",
+        "Vi": "Wasser im See vor dem Schritt",
+        "Qi": "Durchfluss im Schritt, hinauf positiv",
+        "dt": "Dauer eines Schritts, 300 s",
+        "Pt": "Verbrauch der Stadt zur Zeit t",
+        "Pmean": "Verbrauch im Mittel des Tages",
+        "t": "Uhrzeit",
+        "eps": "Rauheit der Wand, 0.0005 m angenommen",
+        "Pmax": "grösste Leistung, die das Rohr hergibt",
+        "Qmost": "Durchfluss, bei dem das eintritt"
+      }
+    },
+    "checks": {
+      "cases": {
+        "reservoir": {
+          "nant": {
+            "title": "Der See von Nant de Drance: 20 GWh",
+            "setting": "25 Millionen Kubikmeter, 323 m hoch, und eine Stadt mit einer Million Haushalten.",
+            "reads": "Gewicht mal Höhe mal Wirkungsgrad. Das Volumen und die 20 Millionen kWh nennt der Betreiber, die mittlere Fallhöhe das Bundesamt für Energie.",
+            "why": "Prüft die Energie im See an einem wirklichen Werk. Die Seite rechnet 19.8 GWh, 1 % weniger als die gerundete Angabe."
+          },
+          "cycle": {
+            "title": "Hinauf und wieder herunter: 81.6 %",
+            "setting": "Dieselben Seen, mit einem Rohr so weit wie die beiden Schächte zusammen (9.9 m).",
+            "reads": "Der Betreiber gibt für 2024 an, dass 81.6 % des Stroms zurückkamen; erwartet waren 80 %.",
+            "why": "Prüft die angenommenen Verluste an einem wirklichen Werk. 0.9 pro Weg passt: 0.9 · 0.9 = 0.81. Die Seite rechnet 80.7 %, weil das Rohr noch etwas nimmt."
+          },
+          "town": {
+            "title": "Eine Stadt, ein Tag: 1.23 GWh",
+            "setting": "Die Stadt der Seite mit 100 000 Haushalten.",
+            "reads": "Der typische Haushalt der Elektrizitätskommission braucht 4500 kWh im Jahr.",
+            "why": "Prüft, dass die Verbrauchskurve über den Tag gerade das ergibt. Von Hand: 100 000 · 4500 kWh / 365 = 1.23 GWh."
+          },
+          "friction": {
+            "title": "Hundert Kubikmeter pro Sekunde: 54.0 m verloren",
+            "setting": "Das Rohr der Seite, 3 m breit und 1200 m lang, die Wand 0.5 mm rau, mit 100 m³/s.",
+            "reads": "Darcy und Weisbach, nach dem Durchfluss geschrieben, mit dem Beiwert von Colebrook und White für sehr schnelle Strömung.",
+            "why": "Prüft den Verlust im Rohr. Die Seite rechnet mit der Geschwindigkeit, die Prüfung mit dem Durchfluss: f = 0.0132, h = 54.0 m."
+          },
+          "most": {
+            "title": "Ein Drittel für die Reibung: 370 MW",
+            "setting": "Das Rohr der Seite, 3 m breit, 400 m Höhe.",
+            "reads": "Hergeleitet: Q·(H − k·Q²) ist am grössten, wo die Ableitung H − 3·k·Q² null ist, also bei h = H/3.",
+            "why": "Prüft, was ein Rohr höchstens hergibt. Von Hand: Q = 157 m³/s, davon zwei Drittel der Höhe und 0.9 für die Maschine: 370 MW.",
+            "step": "Die Leistung ist proportional zu Q·(H − k·Q²). Ihre Ableitung H − 3·k·Q² ist null, wo die Reibung k·Q² gerade ein Drittel der Höhe nimmt; daraus folgt Q."
+          },
+          "night": {
+            "title": "Was nachts übrig ist: 0.102 GWh",
+            "setting": "Die Stadt der Seite mit einem Kraftwerk, das Tag und Nacht gleich läuft und genau so viel erzeugt, wie sie braucht.",
+            "reads": "Hergeleitet: Gepumpt wird mit allem, was der mittlere Verbrauch über dem augenblicklichen liegt, über den Tag zusammengezählt.",
+            "why": "Prüft das Konto des Tages: die Schritte von fünf Minuten gegen eine Summe Sekunde für Sekunde.",
+            "step": "Die Quellen nennen kein solches Ergebnis. Das Werk liefert stets den Mittelwert; wo die Stadt weniger braucht, bleibt die Differenz übrig, und die ist hier über den Tag aufsummiert."
+          }
+        }
+      },
+      "symbols": {
+        "reservoir_E": "Strom, den der volle See liefert",
+        "reservoir_eta": "Teil, den die Maschine pro Weg weitergibt",
+        "reservoir_rho": "Dichte des Wassers",
+        "reservoir_g": "Fallbeschleunigung",
+        "reservoir_V": "Volumen des Wassers",
+        "reservoir_H": "Höhe zwischen den Seen",
+        "reservoir_Eout": "Strom, der zurückkommt",
+        "reservoir_Ein": "Strom, der zum Pumpen diente",
+        "reservoir_hh": "verlorene Höhe auf dem Weg hinunter und hinauf",
+        "reservoir_h": "Höhe, die an die Reibung verloren geht",
+        "reservoir_f": "Reibungsbeiwert der Wand",
+        "reservoir_L": "Länge des Rohrs",
+        "reservoir_D": "Breite des Rohrs",
+        "reservoir_Q": "Wasser pro Sekunde",
+        "reservoir_Pt": "Verbrauch der Stadt zur Zeit t",
+        "reservoir_Pmean": "Verbrauch im Mittel des Tages",
+        "reservoir_t": "Uhrzeit",
+        "reservoir_eps": "Rauheit der Wand",
+        "reservoir_Etown": "Strom der Stadt an einem Tag",
+        "reservoir_P": "grösste Leistung des Rohrs",
+        "reservoir_k": "verlorene Höhe, geteilt durch das Quadrat des Durchflusses",
+        "reservoir_Enight": "Strom, der übrig ist, wenn wenig verbraucht wird"
+      }
+    }
+  }
+}

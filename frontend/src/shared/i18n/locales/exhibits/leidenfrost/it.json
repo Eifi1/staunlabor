@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "leidenfrost": {
+      "at": {
+        "plate": "Una piastra di metallo è scaldata alla temperatura che impostate, e una pipetta sopra di essa vi lascia cadere acqua goccia a goccia. Poco sopra i 100 °C una goccia si allarga sul metallo, bolle e sparisce sfrigolando in un secondo o due.",
+        "drop": "Portate la piastra oltre i 200 °C circa e le gocce si comportano in tutt’altro modo: si raccolgono in palline, sfrecciano sulla piastra come se fosse unta e durano un minuto o più. Ancora più calda, se ne vanno di nuovo un po’ prima – ma mai così presto come sulla piastra più fredda."
+      },
+      "view_hanging": "La goccia pende dalla pipetta sopra la piastra a {{plate}} °C",
+      "view_floating": "La goccia galleggia sopra la piastra a {{plate}} °C su {{film}} µm di vapore",
+      "view_touching": "La goccia giace allargata sulla piastra a {{plate}} °C e bolle",
+      "view_gone": "La goccia è sparita; la piastra a {{plate}} °C",
+      "play": {
+        "title": "La piastra calda",
+        "hint": "Impostate la temperatura della piastra e lasciate cadere una goccia. Potete alzare o abbassare la piastra mentre la goccia vive.",
+        "plate": "Temperatura della piastra",
+        "plate_hint": "Sopra {{point}} °C, il punto di Leidenfrost della piastra, la goccia galleggia.",
+        "drop": "Lasciar cadere una goccia",
+        "caption": "Una goccia di {{radius}} mm di raggio. Lo strato di vapore sotto una goccia che galleggia è disegnato dieci volte più spesso di quanto sia.",
+        "ready": "La goccia pende dalla pipetta. Impostate la piastra e lasciatela cadere.",
+        "floating": "La goccia galleggia su {{film}} µm di vapore. Su questa piastra vive {{life}} s.",
+        "touching": "La goccia tocca il metallo e svanisce sfrigolando: in {{life}} s.",
+        "gone": "Dopo {{time}} s la goccia era sparita."
+      },
+      "figures": {
+        "time": "Da quando la goccia è caduta",
+        "radius": "Raggio della goccia",
+        "film": "Strato di vapore sotto di essa",
+        "life": "Durata su questa piastra"
+      },
+      "chart": {
+        "lifetime": "Durata",
+        "plate": "Temperatura della piastra",
+        "point": "Punto di Leidenfrost",
+        "here": "voi siete qui",
+        "flux": "Flusso di calore nella parte inferiore",
+        "lifetime_hint": "Quanto vive una goccia fresca sulla piastra, in funzione della temperatura della piastra, in scala logaritmica: ogni decade vale dieci volte quella sotto."
+      },
+      "change": {
+        "title": "Cambiare la piastra e la goccia",
+        "hint": "Una piastra ruvida, incrostata od ossidata alza il punto di Leidenfrost; una goccia più grande vive più a lungo.",
+        "radius": "Raggio della goccia",
+        "radius_hint": "Oltre la lunghezza capillare, 2,5 mm, una goccia vera si appiattisce in una pozza; il calcolo la tiene rotonda.",
+        "point": "Punto di Leidenfrost della piastra",
+        "point_hint": "Circa 193 °C per l’acqua su metallo liscio.",
+        "at_point": "Al punto di Leidenfrost, {{point}} °C",
+        "peak": "Durata al punto, la più lunga",
+        "touching": "Appena sotto, a contatto",
+        "film": "Strato di vapore al punto",
+        "ratio": "Attraverso il punto la vita della goccia si moltiplica per {{times}}."
+      },
+      "model": {
+        "intro": "Dove il lato inferiore della goccia tocca la piastra calda, bolle subito. Sopra il punto di Leidenfrost il vapore che ne nasce solleva il resto della goccia dal metallo prima che possa toccarlo di nuovo. Da quel momento tutto il calore deve attraversare un sottile strato di vapore, e il vapore conduce male il calore: la goccia vive del proprio isolamento.",
+        "flux": "Il calore condotto attraverso lo strato, k·ΔT/e al metro quadrato, fa evaporare l’acqua dal lato inferiore della goccia: J chilogrammi al metro quadrato e al secondo. Più sottile lo strato, più in fretta.",
+        "film": "Quanto è spesso lo strato lo decide la sua stessa pressione: il vapore deve sfuggire di lato attraverso la fessura stretta, il che richiede una pressione, e questa pressione sostiene il peso della goccia. Più calore fa più vapore e uno strato più spesso. Sotto una goccia di 2 mm sulla piastra a 250 °C sono 62 µm.",
+        "shrink": "L’acqua che la goccia perde dà un’equazione del primo ordine per il suo raggio r: il calore attraverso lo strato su tutta la larghezza della goccia, πr², e quello del vapore caldo che la circonda, come attorno a una pallina, 4πk·r·ΔT. A 250 °C l’89 % passa per lo strato. Una goccia di 2 mm vi vive 148 s; al punto, a 193 °C, 225 s, il più a lungo.",
+        "touch": "Sotto il punto la goccia tocca il metallo. Questo è calcolato in modo grossolano: la goccia si allarga in una pozza di s = 3 volte il suo raggio e ne riceve calore con un h = 40 000 W/(m²·K) fisso, così il suo raggio cala a velocità costante. A 120 °C sparisce in 2,4 s, a 150 °C in 0,96 s; appena sotto il punto in 0,52 s, 436 volte prima che appena sopra."
+      },
+      "symbols": {
+        "J": "acqua evaporata dal lato inferiore, al metro quadrato e al secondo",
+        "q": "flusso di calore attraverso lo strato",
+        "k": "conducibilità termica del vapore",
+        "dT": "temperatura della piastra oltre i 100 °C della goccia",
+        "L": "calore di vaporizzazione dell’acqua, 2256 kJ/kg",
+        "e": "spessore dello strato di vapore",
+        "mu": "viscosità del vapore",
+        "r": "raggio della goccia",
+        "rho_v": "densità del vapore",
+        "rho_w": "densità dell’acqua a 100 °C, 958 kg/m³",
+        "g": "accelerazione di gravità",
+        "t": "tempo",
+        "s": "raggio della pozza rispetto a quello della goccia, 3",
+        "h": "coefficiente di scambio termico della pozza a contatto, 40 000 W/(m²·K)",
+        "tau": "durata della goccia",
+        "r0": "raggio della goccia quando cade",
+        "E": "numero di evaporazione",
+        "gamma": "tensione superficiale dell’acqua a 100 °C",
+        "lc": "lunghezza capillare, 2,5 mm"
+      },
+      "computed": {
+        "system": "Il raggio è calcolato con il metodo di Runge-Kutta classico ogni 10 ms, in r², il cui tasso resta finito quando la goccia scompare – perché la piastra può essere girata in qualsiasi momento e la goccia deve rispondere subito; a contatto, il raggio cala alla sua velocità costante, esattamente. Per il grafico, che chiede la durata a trecento temperature, la stessa equazione è sommata per quadratura, con la regola di Simpson in r^(1/4); le due coincidono a una frazione di millisecondo.",
+        "lifetime": "La durata è il tempo che il raggio impiega a passare da r₀ a zero: ogni pezzetto dr del raggio richiede dr diviso la velocità con cui cala.",
+        "number": "Lo strato scritto con il numero di evaporazione E di Sobac e colleghi: conducibilità e viscosità del vapore per la sovratemperatura della piastra, rapportate alla tensione superficiale e al calore di vaporizzazione dell’acqua. Lo strato cresce come la radice quarta di E, l’esponente che Biance, Clanet e Quéré trovarono sotto una pozza; sotto una goccia piccola trovarono la radice cubica.",
+        "data": "Densità, calore di vaporizzazione e tensione superficiale dell’acqua a 100 °C, e densità, viscosità e conducibilità del vapore a 1 atm sono del NIST; quelle del vapore sono prese alla temperatura media dello strato, a metà tra piastra e goccia, come le prendono Sobac e colleghi (175 °C sopra la piastra a 250 °C).",
+        "check": "I test della pagina confrontano i passi con la quadratura e con un Runge-Kutta loro proprio nel raggio stesso; scrivono la pressione dello strato come somma di forze e ritrovano il peso della goccia. A 370 °C l’E della pagina vale 1,214·10⁻⁶, lo 0,37 % sopra l’1,21·10⁻⁶ di Sobac e colleghi. Il calcolo avviene nel vostro browser, con le stesse formule del motore del sito.",
+        "compare": "Sobac e colleghi calcolano la forma vera dello strato, un anello sottile attorno a una sacca più spessa, e il vapore tutto attorno alla goccia; danno a una goccia di 0,1 ml a 300 °C 230 s. Questa pagina le dà 189 s, il 18 % in meno.",
+        "left_out": "Tralasciato: la forma vera dello strato (sotto una goccia è un anello sottile, il collo, attorno a una sacca più spessa, e la maggior parte dell’acqua evapora al collo; qui lo strato è piatto e largo quanto la goccia); che una goccia oltre la lunghezza capillare, 2,5 mm, si appiattisce in una pozza; che sotto una goccia piccola lo strato cresce con la radice cubica di E anziché con la quarta; l’aria nel vapore attorno alla goccia e la convezione che ne scalda la sommità; il raffreddamento della piastra sotto la goccia; l’irraggiamento; la transizione sotto il punto, dove una goccia vera tocca di tanto in tanto e la sua durata sale nelle ultime decine di gradi verso il picco – qui salta; e che il punto stesso dipende dalla piastra."
+      },
+      "sweet": {
+        "jump": "Il trucco: più calore ne porta meno. Appena sotto il punto il metallo riversa nella goccia 3,7 MW al metro quadrato; appena sopra il vapore ne lascia passare 51 kW, 73 volte meno. La durata della goccia lo rispecchia: da mezzo secondo a quasi quattro minuti.",
+        "flux": "Sopra il punto una piastra più calda forma uno strato più spesso, che lascia passare il calore un po’ peggio; perciò la goccia se ne va prima, ma solo lentamente: a 400 °C una goccia di 2 mm vive ancora 77 s, su 85 µm di vapore. Al punto il numero di evaporazione vale {{number}}.",
+        "chart_hint": "Il flusso di calore nel lato inferiore della goccia in funzione della temperatura della piastra, in scala logaritmica: attraverso il metallo sotto il punto, attraverso il vapore sopra. Il suo crollo al punto è il minimo della curva di ebollizione."
+      }
+    },
+    "checks": {
+      "cases": {
+        "leidenfrost": {
+          "point": {
+            "title": "La vita più lunga al punto di Leidenfrost",
+            "setting": "La goccia di 2 mm della pagina; il suo grafico percorso ogni mezzo grado da 105 a 400 °C.",
+            "reads": "Il punto di Leidenfrost dell’acqua è di circa 193 °C; lo si può prendere anche come la temperatura alla quale la goccia sospesa dura più a lungo.",
+            "why": "Verifica che la durata della pagina culmini dove la goccia comincia a galleggiare: a 193,0 °C, 225 s, contro mezzo secondo appena sotto. Uno strato che si assottigliasse con la piastra più calda, o una goccia a contatto che resistesse, sposterebbe il picco."
+          },
+          "number": {
+            "title": "Il numero di evaporazione di Sobac e colleghi",
+            "setting": "La piastra a 370 °C; il vapore alla temperatura media dello strato, 235 °C.",
+            "reads": "E = λ_v·μ_v·ΔT/(γ·ρ_v·ℓ_c·L), le proprietà del vapore alla temperatura media dello strato, quelle del liquido all’ebollizione; per l’acqua a 1 atm e 370 °C, E = 1,21·10⁻⁶.",
+            "why": "Verifica i dati dell’acqua e del vapore con cui lo strato è costruito: le righe del NIST danno 1,214·10⁻⁶, lo 0,37 % sopra le tre cifre della fonte. Il vapore preso alla temperatura della piastra invece che a quella dello strato darebbe un altro E."
+          },
+          "film": {
+            "title": "Lo strato di vapore sotto la goccia",
+            "setting": "Una goccia di 2 mm sulla piastra a 250 °C; il vapore a 175 °C.",
+            "reads": "Il vapore esce dallo strato come un flusso di Stokes, q = −(e³/12μ_v)·∇P; nasce dal calore condotto attraverso lo strato, J = λ_v·(T_w − T_sat)/(L·e). Biance e colleghi misurarono per primi lo strato: da 30 a 100 µm.",
+            "why": "Verifica lo strato che la pagina disegna e su cui poggia ogni durata: 62,49 µm, dentro l’intervallo misurato. Con 1/6 al posto di 1/12, o senza il peso della goccia, sarebbe un altro.",
+            "step": "Il vapore prodotto sulla larghezza πr² della goccia sfugge di lato: con w = J/ρ_v la pressione sotto di essa è p = 3μ_v·w·(r² − x²)/e³ (x la distanza dal centro), la sua forza πr²·3μ_v·w·r²/(2e³). Questa forza è il peso, (4/3)πr³·ρ_w·g: e⁴ = 9μ_v·λ_v·ΔT·r/(8ρ_v·L·ρ_w·g)."
+          },
+          "scaling": {
+            "title": "La radice quarta di Biance e colleghi",
+            "setting": "Una goccia di 2 mm sulla piastra a 250 °C e a 400 °C.",
+            "reads": "Lo spessore dello strato cresce come una potenza di E: come E^(1/4) sotto una pozza, trovarono Biance e colleghi, come E^(1/3) sotto una goccia piccola; Sobac e colleghi trovano E^(1/3) nel punto più sottile, il collo, per ogni grandezza.",
+            "why": "Verifica come lo strato cresce con il calore della piastra: da 250 a 400 °C, 1,365 volte più spesso. Lo strato della pagina tiene la radice quarta della pozza per ogni goccia, uno strato piatto largo quanto la goccia che ne regge il peso; la radice cubica sotto le gocce piccole è una delle cose che tralascia.",
+            "step": "A raggio dato lo strato va come e ∝ E^(1/4), ed E ∝ λ_v·μ_v·ΔT/ρ_v (γ, ℓ_c e L dell’acqua sono gli stessi per le due piastre), con il vapore del NIST a 175 e 250 °C."
+          },
+          "lifetime": {
+            "title": "Una goccia di 2 mm a 250 °C",
+            "setting": "Una goccia di 2 mm lasciata cadere sulla piastra tenuta a 250 °C, calcolata passo per passo finché sparisce.",
+            "reads": "Attraverso lo strato il calore passa per conduzione, J = λ_v·ΔT/(L·e); attorno a una goccia isolata il vapore ha la temperatura T(r) = T₁ + (T₀ − T₁)·R/r, T₁ lontano, qui quella della piastra; la durata è τ = ρ_w∫dV/(−Ṁ). Il modello più completo di Sobac e colleghi dà a 0,1 ml a 300 °C 230 s.",
+            "why": "Verifica l’orologio della pagina contro la stessa legge sommata a mano: 148,41 s, a meno di un milionesimo. Passi che perdessero la fine della goccia dentro un passo, o un tasso in r² preso per uno in r, sbaglierebbero di un passo o di un fattore.",
+            "step": "L’acqua persa, ρ_w·4πr²·dr/dt, è il calore attraverso lo strato, πr²·λ_v·ΔT/e, e dal vapore attorno alla goccia, 4π·λ_v·r·ΔT, diviso per L: dr/dt = −(λ_v·ΔT/(ρ_w·L))·(1/(4e) + 1/r). Poi τ = ∫₀^r₀ dr/|dr/dt|, sommata con la regola del punto medio in 20 000 pezzi."
+          }
+        }
+      },
+      "symbols": {
+        "leidenfrost_TL": "punto di Leidenfrost",
+        "leidenfrost_tau": "durata della goccia",
+        "leidenfrost_Tw": "temperatura della piastra",
+        "leidenfrost_T12": "temperature delle due piastre",
+        "leidenfrost_E": "numero di evaporazione",
+        "leidenfrost_k": "conducibilità termica del vapore",
+        "leidenfrost_mu": "viscosità del vapore",
+        "leidenfrost_dT": "temperatura della piastra oltre l’ebollizione, T_w − T_sat",
+        "leidenfrost_gamma": "tensione superficiale dell’acqua",
+        "leidenfrost_rho_v": "densità del vapore",
+        "leidenfrost_lc": "lunghezza capillare",
+        "leidenfrost_L": "calore di vaporizzazione",
+        "leidenfrost_e": "spessore dello strato di vapore",
+        "leidenfrost_r": "raggio della goccia",
+        "leidenfrost_r0": "raggio della goccia quando cade",
+        "leidenfrost_rho_w": "densità dell’acqua",
+        "leidenfrost_g": "accelerazione di gravità",
+        "leidenfrost_q": "portata di vapore attraverso lo strato",
+        "leidenfrost_P": "pressione nello strato",
+        "leidenfrost_J": "acqua evaporata al metro quadrato e al secondo"
+      }
+    }
+  }
+}

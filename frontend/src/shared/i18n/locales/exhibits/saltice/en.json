@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "saltice": {
+      "at": {
+        "glass": "In the glass lie 100 grams of ice at 0 °C, right at its melting point. Sprinkle salt on it: the ice begins to melt.",
+        "cold": "And the thermometer falls. With five grams of salt it stands at −21.1 °C in this model, and with ten grams too: table salt takes it no colder.",
+        "why": "Then let heat in from the room, or begin with colder ice. The glass is computed: it lets no other heat through and is always fully stirred. In a real glass it takes time, and heat keeps coming in from outside."
+      },
+      "view_scene": "A glass with ice cubes, salt and brine, a thermometer, and on the same scale the freezing curve of salt water",
+      "view_line": "The freezing point over the share of salt: the measured curve and the straight line for thin solutions",
+      "view_road": "How much ice a gram of salt melts, over the temperature of the ground",
+      "scene": {
+        "ice": "Ice: {{n}} g"
+      },
+      "chart": {
+        "brine": "brine",
+        "ice": "ice and",
+        "ice_two": "brine",
+        "solid": "ice and solid salt",
+        "axis": "salt in the brine"
+      },
+      "line_view": {
+        "measured": "measured",
+        "straight": "straight line",
+        "axis": "salt in the brine, %",
+        "caption": "The temperature at which salt water begins to freeze: the measured curve and, dashed, the straight line for thin solutions."
+      },
+      "road_view": {
+        "ice": "g of ice per g of salt",
+        "axis": "ground, °C",
+        "slow": "too cold in practice",
+        "caption": "How much ice a gram of salt melts at most. Line: from the freezing curve. Dots: the University of Wisconsin–Green Bay’s chart for winter services. Grey: colder than −9.4 °C, where the same source no longer lists table salt as effective."
+      },
+      "play": {
+        "title": "Salt into the glass",
+        "hint": "Sprinkle salt on the ice and watch the thermometer. Then start the heat: it comes in from the room until the ice is gone.",
+        "spoon": "+5 g salt",
+        "salt": "Salt",
+        "salt_hint": "On 100 g of ice. The salt is as cold as the ice.",
+        "ice": "Ice at the start",
+        "ice_hint": "Below −21.1 °C table salt does nothing.",
+        "heat": "Heat from the room",
+        "heat_hint": "Until all the ice has melted.",
+        "caption": "On the left the glass, in the middle the thermometer. On the right, on the same scale, the freezing curve; the dot is the brine in the glass. Right of the thin line no more salt dissolves. Dashed upright: how strong it would be with all the ice melted and all the salt dissolved.",
+        "celsius_tile": "Temperature in the glass",
+        "melted_tile": "Ice melted",
+        "dissolved_tile": "Salt dissolved",
+        "percent_tile": "Salt in the brine",
+        "melting_tile": "Heat for melting",
+        "dissolving_tile": "Heat for dissolving",
+        "status": {
+          "ice_start": "Ice without salt at 0 °C. Nothing has melted yet.",
+          "ice_cold": "Ice without salt, {{t}} °C. It melts only at 0 °C.",
+          "ice_melting": "Ice without salt at 0 °C: {{melted}} g have melted, and the temperature stays.",
+          "frozen": "{{t}} °C, and the salt lies on the ice without anything melting. There is brine only from {{least}} °C on.",
+          "plateau": "{{t}} °C, table salt takes it no colder. {{melted}} g of ice have melted, {{salt}} g of salt still lie there.",
+          "climbing": "The salt is all dissolved: {{t}} °C, {{melted}} g of ice have melted. More salt makes it colder.",
+          "gone": "The ice is gone, at {{t}} °C. It took {{heat}} kJ from the room."
+        }
+      },
+      "model": {
+        "intro": "Between ice and water molecules keep changing over: some leave the ice, others freeze onto it. In pure water the two balance at 0 °C. Dissolved salt dilutes the water. Fewer molecules freeze on, and the ice melts. Only when it is colder is there a balance again.",
+        "line": "In thin solutions the freezing point falls in step with the particles added. Table salt comes apart into two ions in water and so counts twice.",
+        "line_numbers": "By this rule a gram of salt in 100 grams of water lowers the freezing point by 0.64 °C; from the measured values it is 0.58. Up to about 18 % of salt the line promises too much, by 10 % at most, and after that too little: at 23.3 % it is 19.3 instead of 21.1 °C. That is why the page computes with the measured curve.",
+        "lever": "The ice melts until the brine is so thin that it just begins to freeze at the temperature in the glass. Its strength p on the curve tells how much ice goes with a gram of dissolved salt.",
+        "lever_numbers": "At −21.1 °C the brine holds 23.3 % of salt: every gram dissolved has melted 3.3 g of ice. At −5 °C it would be 11.7 g.",
+        "closed": "This is the balance without heat from the room, for ice and salt at 0 °C. Melting and dissolving take heat, and what is in the glass gives it by growing colder. C says how much it gives for every degree.",
+        "closed_numbers": "With 5 g of salt C is about 237 J/K. Growing 21.1 degrees colder, the contents give 5.0 kJ; that melts 14.4 g of ice and dissolves 4.4 g of salt.",
+        "end": "At −21.1 °C it ends: the brine then holds no more than 23.3 % of salt, and what you sprinkle on top stays lying there. Below that the brine freezes too, into ice and solid salt side by side. This lowest point is called the eutectic point. If the ice is colder than that from the start, nothing melts."
+      },
+      "computed": {
+        "system": "No time runs here. To every amount of salt and heat belongs a state in which nothing changes any more, and it follows from one balance: the heat in the glass at the end is what it was at the start and what came in from the room.",
+        "balance": "Counted from ice, water and salt at 0 °C. H is the glass’s heat content, first with all the ice and salt at the starting temperature, then with what has melted and dissolved.",
+        "solved": "While ice and salt both still lie there, the temperature is −21.1 °C and only M is sought. Once the salt is all dissolved, M hangs on the temperature by the freezing curve; then the computer finds the temperature by halving, 60 times.",
+        "table": "The curve is from the CRC Handbook of Chemistry and Physics: 19 rows, straight lines between them. Clarke and Glew, who evaluated 2428 measurements, are at most 0.21 °C off it. Melting all the ice at −21.1 °C takes 234 J per gram of brine in this model; a review of cold stores gives 233 and 222.",
+        "left_out": "Left out is how long it takes. Left out, too, is that solid salt builds water into its crystals in the cold, and the heat of the glass itself. The heats of melting and dissolving were measured for 0 °C and are carried to lower temperatures with fixed heat capacities."
+      },
+      "sweet": {
+        "trick": "No, salt does not make the ice warm. It lowers the temperature at which ice can last beside water. Beside brine, ice at 0 °C is too warm and melts. But melting takes heat, and nothing else in the glass gives any: ice and brine give it themselves and grow colder, until the brine suits the ice again.",
+        "numbers": "With 5 g of salt on ice at 0 °C, 14.4 g of ice melt in the model. That takes 4.8 kJ; dissolving the salt takes only 0.2 kJ. Exactly these 5.0 kJ are what the contents of the glass give as they cool to −21.1 °C.",
+        "road": "On the road, heat comes from the ground. Let us assume that it holds the temperature. Then what counts is how much ice a gram of salt can do: at −5 °C 11.7 g at most, at −10 °C still 6.1 g. In the Swiss canton of Grisons some 10 to 15 g are spread on a square metre at a time. At −5 °C, 15 g of it melt a layer of ice 0.19 mm thick in the model.",
+        "practice": "The colder, the longer it takes: the chart for winter services gives five minutes at −1 °C and an hour at −9 °C; at −12 °C it calls dry salt ineffective. For greater cold there is calcium chloride. The Minnesota Stormwater Manual lists it as practical down to −29 °C."
+      },
+      "symbols": {
+        "dT": "how far the freezing point falls",
+        "i": "particles the salt comes apart into; 2 for table salt",
+        "Kf": "water’s cryoscopic constant, 1.86",
+        "b": "dissolved salt per kilogram of water (1 mol of table salt is 58.44 g)",
+        "M": "melted ice",
+        "S": "dissolved salt",
+        "p": "salt in the brine, by weight",
+        "L": "heat a gram of ice takes to melt, 333.55",
+        "q": "heat a gram of salt takes to dissolve",
+        "C": "heat the contents give for every degree",
+        "T": "temperature in the glass",
+        "T0": "temperature of ice and salt at the start",
+        "Q": "heat from the room",
+        "H": "the glass’s heat content",
+        "m": "ice at the start, 100 g",
+        "s": "salt in the glass",
+        "ci": "heat capacity of ice, salt and brine"
+      }
+    },
+    "checks": {
+      "cases": {
+        "saltice": {
+          "coldest": {
+            "title": "No colder than −21.1 °C",
+            "setting": "100 g of ice at 0 °C, 30 g of salt, no heat from outside.",
+            "reads": "Wikipedia after Ullmann’s Encyclopedia: the lowest freezing point of a mixture of water and salt is −21.12 °C, at 23.31 % of salt.",
+            "why": "Checks where the thermometer stops. The page’s curve is from another table, which gives −21.1 °C."
+          },
+          "twenty": {
+            "title": "Brine with 20 % of salt",
+            "setting": "100 g of ice, 25 g of salt; enough heat to melt all the ice.",
+            "reads": "Clarke and Glew, table 16 B: brine with 20 % of salt freezes at −16.611 °C.",
+            "why": "Checks the freezing curve against a second source. The CRC Handbook, which the page computes with, has −16.46 °C."
+          },
+          "line": {
+            "title": "One gram of salt: the straight line",
+            "setting": "100 g of ice, 1 g of salt; enough heat to melt all the ice.",
+            "reads": "Wikipedia: ΔT = i·K_f·b, with two ions for table salt and 1.86 K·kg/mol for water.",
+            "why": "Checks the textbook’s formula against the measured curve. The line is meant for thin solutions; here it promises 0.64 °C, and 0.58 are measured."
+          },
+          "gram": {
+            "title": "A gram of salt melts some 3 g of ice",
+            "setting": "100 g of ice at 0 °C, 30 g of salt, no heat from outside.",
+            "reads": "Chart for winter services (University of Wisconsin–Green Bay): at −6 °F, which is −21.1 °C, a pound of salt melts 3.2 pounds of ice.",
+            "why": "Checks how much ice goes with every gram of dissolved salt. From the page’s freezing curve it is 3.29 g."
+          },
+          "store": {
+            "title": "Heat for all the ice at −21.1 °C",
+            "setting": "100 g of ice at −21.1 °C, 31 g of salt; enough heat to melt all the ice.",
+            "reads": "Oró and others, review of cold stores, table 1: water with 23.3 % of salt takes 233 kJ/kg to melt.",
+            "why": "Checks the balance of heat at the lowest point. The same table gives 222 kJ/kg for 22.4 %, from another source."
+          },
+          "closed": {
+            "title": "How much ice melts in the closed glass",
+            "setting": "100 g of ice at 0 °C, 5 g of salt, no heat from outside.",
+            "reads": "Wikipedia: melting 1 kg of ice takes 333.55 kJ. Clarke and Glew: heat of solution and heat capacity of brine at 0 °C. University of Illinois: to get to around −18 °C, roughly a sixth of the ice has to melt.",
+            "why": "Checks the balance without the room. For −18 °C the page finds about an eighth, not the sixth the Illinois physicists give as a rough figure.",
+            "step": "At −21.1 °C every gram of melted ice goes with 0.304 g of salt. Both take heat: L to melt, q to dissolve. But the brine has a greater heat capacity than the ice and salt it is made from, and cooling by 21.1 degrees it gives w more. Z is what ice and salt give as they cool."
+          }
+        }
+      },
+      "symbols": {
+        "saltice_TE": "the lowest freezing point of salt water",
+        "saltice_p": "salt in the brine",
+        "saltice_T": "where the brine begins to freeze",
+        "saltice_i": "ions per unit of table salt, 2",
+        "saltice_Kf": "water’s cryoscopic constant, 1.86",
+        "saltice_b": "1 g of salt in 100 g of water: 0.171",
+        "saltice_M": "melted ice",
+        "saltice_S": "dissolved salt",
+        "saltice_Q": "heat until all the ice has melted",
+        "saltice_L": "ice’s heat of fusion, 333.55",
+        "saltice_q": "heat of solution of 0.304 g of salt, 12.9",
+        "saltice_w": "what the brine gives more as it cools, 40.8",
+        "saltice_Z": "what ice and salt give as they cool by 21.1 degrees"
+      }
+    }
+  }
+}

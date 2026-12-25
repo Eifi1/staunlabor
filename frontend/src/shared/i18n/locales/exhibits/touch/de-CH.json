@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "touch": {
+      "at": {
+        "grid": "Unter dem Glas eines Telefons liegen zwei Lagen feiner, durchsichtiger Leiter, die sich kreuzen, ohne sich zu berühren. Hier sind es 12 Spalten und 9 Zeilen, 5 mm auseinander. An jeder Kreuzung steht ein kleines elektrisches Feld.",
+        "finger": "Ein Finger leitet Strom. Kommt er nahe genug, führt er einen Teil dieses Feldes über den Körper zur Erde ab. Das Telefon misst, wie viel an jeder Kreuzung fehlt.",
+        "do": "Ziehen Sie den Finger über das Glas, auch zwischen die Drähte. Streifen Sie ihm dann einen Handschuh über, geben Sie einen Wassertropfen oder einen zweiten Finger dazu. Das Gitter ist vereinfacht: Die Messwerte sind die eines Modells, nicht die eines bestimmten Telefons."
+      },
+      "view_panel": "Das Glas von oben: die gekreuzten Drähte, die Messwerte, die Finger und die berechneten Orte",
+      "view_profile": "Die Messwerte quer über das Glas, mit dem wahren und dem berechneten Ort des Fingers",
+      "view_trick": "Eine Kreuzung von der Seite: ohne Finger, mit Finger und mit Finger im Handschuh",
+      "scene": {
+        "finger": "Finger {{n}}",
+        "drop": "Tropfen"
+      },
+      "chart": {
+        "caption": "Die Messwerte entlang der Zeile, die Finger 1 am nächsten liegt, bei «Nur Zeilen und Spalten» die aller Spalten. Gestrichelt die Mitte des Fingers, durchgezogen der berechnete Ort."
+      },
+      "trick": {
+        "free": "frei",
+        "bare": "Finger",
+        "gloved": "mit Handschuh",
+        "column": "Spalte",
+        "row": "Zeile",
+        "caption": "Eine Kreuzung von der Seite, die Drähte unten, das Glas darüber. Von 13 Feldlinien enden drei im blossen Finger und eine im Finger mit 1 mm Handschuh. Das sind die Anteile des Modells, gerundet: 23 % und 10 %. Die Form der Linien ist nur angedeutet."
+      },
+      "play": {
+        "title": "Wo liegt der Finger?",
+        "hint": "Ziehen Sie einen Finger oder den Tropfen, oder tippen Sie auf das Glas. Mit der Tastatur wählen Sie ihn an und verschieben ihn mit den Pfeiltasten.",
+        "glove_on": "Handschuh",
+        "drop_on": "Tropfen",
+        "again": "Neu messen",
+        "read": "Gemessen wird",
+        "reads": {
+          "crossings": "Jede Kreuzung",
+          "lines": "Nur Zeilen und Spalten"
+        },
+        "fingers": "Finger",
+        "glove": "Dicke des Handschuhs",
+        "glove_hint": "0 heisst blosser Finger. Gerechnet wird mit Kunststoff.",
+        "threshold": "Schwelle",
+        "threshold_hint": "Als Anteil dessen, was ein blosser Finger auf einer Kreuzung ergibt. Tiefer eingestellt, spürt das Glas auch dickere Handschuhe, hält aber eher Rauschen für einen Finger.",
+        "noise": "Rauschen",
+        "noise_hint": "Der zufällige Fehler jeder einzelnen Messung. Eine unberührte Kreuzung hat hier 1000 fF (Femtofarad).",
+        "pitch": "Abstand der Drähte",
+        "pitch_hint": "Die Fingerkuppe liegt auf etwa 8 mm auf. Liegen die Drähte weiter auseinander, wird der Ort ungenauer.",
+        "cover": "Dicke des Glases",
+        "cover_hint": "Je dicker das Glas, desto weiter ist der Finger von den Drähten entfernt.",
+        "caption": "Das Glas von oben. Je grösser ein gefüllter Punkt, desto mehr Feld fehlt an dieser Kreuzung; ein offener Ring heisst, dass die Kapazität gestiegen ist. Bei «Nur Zeilen und Spalten» stehen dafür Balken am Rand. Gestrichelt die Finger, mit dem Fadenkreuz die berechneten Orte.",
+        "share": "Signal eines Fingers",
+        "share_note": "gemessen am blossen Finger, ohne Rauschen",
+        "most": "Grösster Messwert",
+        "readings": "Messungen für ein Bild",
+        "scan": "Zeit für ein Bild",
+        "scan_note": "nach Beispielzeiten von Microchip, 2010",
+        "status": {
+          "one": "Gefunden: Der berechnete Ort liegt {{mm}} mm neben der Mitte des Fingers.",
+          "two": "Beide Finger gefunden. Der ungenauere der zwei Orte liegt {{mm}} mm neben der Mitte seines Fingers.",
+          "half": "Nur einer der beiden Finger ist gefunden.",
+          "under": "Nicht gespürt: Der Finger ergibt nur {{share}} % dessen, was ein blosser ergibt. Die Schwelle liegt bei {{threshold}} %.",
+          "hidden": "Kein berechneter Ort liegt innerhalb von 4 mm um einen Finger: Rauschen, zu weit auseinanderliegende Drähte oder ein zu naher Nachbar können ihn verschieben oder verdecken.",
+          "extra": "Berechnete Orte ohne Finger: {{n}}.",
+          "ghosts": "Berechnete Orte ohne Finger: {{n}}. Zeilen und Spalten allein verraten nicht, welche zusammengehören.",
+          "drop": "Der Tropfen erhöht die Kapazität unter sich, statt sie zu senken.",
+          "drop_lines": "Der Tropfen belastet die Drähte in der gleichen Richtung wie ein Finger."
+        }
+      },
+      "model": {
+        "intro": "An jeder Kreuzung bilden Spalte und Zeile einen winzigen Kondensator. Schickt das Telefon einen Spannungsstoss in die Spalte, kommt über ihn etwas Ladung in der Zeile an. Gemessen wird diese Ladung, nicht der Druck.",
+        "left": "Was von einer Kreuzung übrig bleibt, nach dem Leitfaden des Herstellers Microchip: Der Weg durch den Finger zur Erde nimmt Ladung weg, zugleich verbindet der Finger Spalte und Zeile ein wenig.",
+        "ways": "Der Weg zur Erde führt durch drei Kondensatoren hintereinander: Fingerkuppe, Körper und Telefon. Für Körper und Telefon nehmen wir je 100 pF an, das Beispiel des Leitfadens. Die Brücke ist hier hergeleitet, für einen Leiter, der halb über den Spalten und halb über den Zeilen liegt.",
+        "numbers": "Genau auf einer Kreuzung fehlen so 230 von 1000 fF. Ein kleines Gerät mit Batterie kann laut dem Leitfaden viel weniger als 100 pF gegen Erde haben. Dann nimmt der Finger weniger weg: bei 5 pF nur 115 fF, und mit 1 mm Handschuh blieben davon 57 statt 39 %. Ein Wassertropfen hat keinen Weg zur Erde. Bei ihm bleibt nur die Brücke, und die Kapazität steigt: unter einem Tropfen von 4 mm um bis zu 82 fF. Reicht Wasser aber bis zu anderen Teilen der Schaltung, kann es laut dem Leitfaden doch als Berührung gelten.",
+        "contact": "Die Fingerkuppe als Scheibe von 8 mm Durchmesser. Glas und Handschuh liegen als zwei Schichten zwischen ihr und den Drähten.",
+        "contact_numbers": "Durch 1 mm Glas sind es 1.78 pF, mit 1 mm Handschuh ein Drittel davon. Für die Kreuzungen eines Gitters ist diese Formel laut dem Leitfaden nicht anwendbar, und eine einfache gibt es nicht. Sie steht hier nur dafür, wie die Wirkung mit der Dicke abnimmt.",
+        "spread": "Wie sich der Finger auf die Drähte verteilt, ist angenommen: eine Glockenkurve, so breit, dass ein 5 mm entfernter Draht noch ein Zehntel abbekommt. Dieses Verhältnis steht in einem Zahlenbeispiel von Microchip.",
+        "place": "Der Ort ist der Schwerpunkt der neun Messwerte rund um den stärksten, in beiden Richtungen gleich gerechnet. Als Berührung zählen sie nur, wenn ihre Summe die Schwelle erreicht.",
+        "place_numbers": "Ohne Rauschen verfehlt der Schwerpunkt in diesem Modell den Finger in jeder der zwei Richtungen um weniger als 0.12 mm. Der nächste Draht allein läge bis zu 2.5 mm daneben, eine einfachere Formel aus drei Messwerten, die Microchip beschreibt, hier bis zu 0.4 mm. Das geht nur, weil die Fingerkuppe breiter ist als der Abstand der Drähte: Bei 10 mm Abstand liegt auch der Schwerpunkt bis zu 2.7 mm daneben, und mitten zwischen zwei Drähten bleibt sogar ein blosser Finger unter der Schwelle von 50 %.",
+        "lines": "Einfacher ist es, jeden Draht einzeln gegen die Erde zu messen. Der Finger ändert ihn stärker, hier um 751 fF, und 21 Messungen genügen. Zwei Finger ergeben aber zwei Spalten und zwei Zeilen, und die kreuzen sich viermal: Zwei der vier Orte sind Geister."
+      },
+      "computed": {
+        "system": "Hier läuft keine Zeit. Für jedes Bild wird jede Kreuzung ausgerechnet, mit einem zufälligen Fehler dazu, und daraus werden die Orte gesucht. Was mehrere Finger und der Tropfen ändern, wird einfach addiert.",
+        "noise": "Wie weit das Rauschen den Ort in einer Richtung verschiebt, im quadratischen Mittel über viele Bilder.",
+        "noise_numbers": "Bei 5 fF Rauschen sind es etwa 0.2 mm. Bei 20 fF und ohne Finger meldet das Modell in 100 Bildern ein- bis zweimal eine Berührung, die keine ist; mit der Schwelle bei 25 % etwa 50-mal.",
+        "scan": "Alle 108 Kreuzungen zu messen dauert länger als 21 Drähte. Mit Microchips Beispielzeiten von 2010 sind es 108 ms statt 8.4 ms. Microchip beschreibt einen Mittelweg: zuerst die Drähte, dann nur die Kreuzungen der berührten. Bei zwei Fingern sind das vier, zusammen 12.4 ms.",
+        "left_out": "Weggelassen sind die Form und der Widerstand der Drähte, der Bildschirm darunter, die Handfläche, der Rand des Glases und alles, was die Software eines Telefons über mehrere Bilder hinweg tut."
+      },
+      "sweet": {
+        "trick": "Das Glas misst nicht, ob etwas drückt, sondern wie viel Feld fehlt. Dazu muss etwas Leitendes nahe herankommen, das mit der Erde verbunden ist. Der Finger im Handschuh leitet genauso gut, aber er ist zu weit weg: 1 mm Kunststoff zählt so viel wie 2 mm Glas.",
+        "numbers": "Hinter 1 mm Glas bleiben in diesem Modell mit 1 mm Handschuh 39 % des Messwerts. Das liegt unter der Schwelle von 50 %, mit der die Seite beginnt. Durch 0.2 mm wird der Finger noch gespürt, mit 76 %. Manche Geräte lassen sich für Handschuhe empfindlicher stellen: Mit einer Schwelle von 25 % ginge es hier bis 1.9 mm. Dafür hält das Glas eher Rauschen für einen Finger.",
+        "place": "Auch der Ort kommt aus dem fehlenden Feld. Die Fingerkuppe liegt immer über mehreren Drähten, und jeder verliert so viel, wie er ihr nahe ist. Aus diesen Anteilen lässt sich ihre Mitte viel feiner berechnen, als die Drähte liegen."
+      },
+      "symbols": {
+        "left": "was von der Kreuzung übrig bleibt",
+        "Cxy": "Kapazität der unberührten Kreuzung, hier 1 pF",
+        "Cf": "der Weg durch den Finger zur Erde",
+        "Cxyt": "die Brücke, die der Finger zwischen Spalte und Zeile bildet",
+        "Ct": "Teil der Fingerkuppe über dieser Kreuzung",
+        "Ch": "Körper gegen Erde, hier 100 pF",
+        "Cg": "Telefon gegen Erde, hier 100 pF angenommen",
+        "cxy": "Teil der Fingerkuppe über dieser Spalte und über dieser Zeile",
+        "C": "die ganze Fingerkuppe gegen die Drähte",
+        "Cb": "Körper und Telefon hintereinander, 50 pF",
+        "eps0": "elektrische Feldkonstante",
+        "A": "Fläche der Fingerkuppe",
+        "d": "Dicke des Glases",
+        "dg": "Dicke des Handschuhs",
+        "eps": "Permittivität des Glases, hier 4",
+        "epsg": "Permittivität des Handschuhs, hier 2",
+        "w": "Anteil, den ein Draht abbekommt",
+        "u": "Abstand des Drahts von der Mitte des Fingers, quer oder längs",
+        "p": "Abstand der Drähte",
+        "s": "Breite der Glockenkurve, 2.33 mm",
+        "x": "berechneter Ort in einer Richtung",
+        "Si": "was an der Kreuzung i fehlt",
+        "xi": "Ort der Kreuzung i",
+        "sigmax": "Unschärfe des Orts",
+        "sigma": "Rauschen einer Messung"
+      }
+    },
+    "checks": {
+      "cases": {
+        "touch": {
+          "plate": {
+            "title": "Eine Fingerkuppe durch Kunststoff: 0.89 pF",
+            "setting": "Ein blosser Finger durch 2 mm Glas. Mit der doppelten Permittivität zählen sie so viel wie der 1 mm Kunststoff der Quelle.",
+            "reads": "Der Leitfaden rechnet mit einer Scheibe von 8 mm: 0.89 pF.",
+            "why": "Prüft die Fingerkuppe als Kondensator, an der auch der Handschuh hängt. Die Quelle rundet die Feldkonstante."
+          },
+          "crossing": {
+            "title": "Genau auf der Kreuzung fehlen 230 fF",
+            "setting": "Ein blosser Finger genau auf einer Kreuzung, 1 mm Glas, kein Rauschen.",
+            "reads": "Gleichung 2-1 des Leitfadens, von Hand: 4/5.272 = 0.759 pF bleiben, dazu die Brücke von 0.011 pF.",
+            "why": "Prüft, wie viel Feld der Finger wegnimmt. Die Gleichung ist die der Quelle; wie viel der Fingerkuppe auf eine Kreuzung fällt, ist die Annahme dieser Seite."
+          },
+          "glove": {
+            "title": "Mit 1 mm Handschuh bleibt ein Drittel der Fingerkuppe",
+            "setting": "1 mm Glas und 1 mm Handschuh, der Finger auf einer Kreuzung.",
+            "reads": "Zwei Schichten hintereinander: 1/4 für das Glas, 1/2 für den Handschuh. Es bleibt 1/4 von 3/4.",
+            "why": "Prüft, dass der Handschuh nur als Abstand wirkt. An der Kreuzung bleibt etwas mehr als ein Drittel des Messwerts, denn dort sinkt er nicht im gleichen Verhältnis."
+          },
+          "wire": {
+            "title": "Ein Draht unter dem Finger: 0.5 bis 1.0 pF",
+            "setting": "Nur Zeilen und Spalten, der Finger genau auf einem Draht.",
+            "reads": "Microchip nennt für eine starke Berührung 0.5 bis 1.0 pF. Verglichen wird mit der Mitte, 0.75 pF.",
+            "why": "Prüft die Grössenordnung des Modells an den Beispielwerten eines Herstellers. Es findet 0.75 pF; dass es die Mitte so genau trifft, ist Zufall."
+          },
+          "between": {
+            "title": "1 mm neben dem Draht: berechnet bei 23.42 mm",
+            "setting": "Der Finger bei 23.5 mm, der nächste Draht bei 22.5 mm, kein Rauschen.",
+            "reads": "Der Schwerpunkt der Messwerte dreier Spalten, von Hand gerechnet: 23.42 mm.",
+            "why": "Prüft, dass der Ort feiner ist als das Gitter. Der Schwerpunkt liegt 0.08 mm neben dem Finger, der nächste Draht 1 mm.",
+            "step": "Die Quelle sagt, dass man zwischen den Drähten interpoliert. Der Schwerpunkt ist hier die Art, es zu tun; die Anteile folgen aus der Gleichung des Leitfadens und der angenommenen Glockenkurve."
+          },
+          "ghosts": {
+            "title": "Zwei Finger, vier Orte",
+            "setting": "Nur Zeilen und Spalten, zwei Finger auf den Spalten 2 und 5 und den Zeilen 3 und 7.",
+            "reads": "Microchips Beispiel: zwei berührte Spalten und zwei berührte Zeilen, vier Kreuzungen, zwei davon echte Berührungen.",
+            "why": "Prüft, warum Zeilen und Spalten allein für zwei Finger nicht genügen."
+          }
+        }
+      },
+      "symbols": {
+        "touch_C": "Fingerkuppe gegen den Draht",
+        "touch_eps0": "elektrische Feldkonstante, 8.85·10⁻¹²",
+        "touch_eps": "Permittivität der Abdeckung",
+        "touch_A": "Fläche der Fingerkuppe, 50.3",
+        "touch_d": "Dicke der Abdeckung",
+        "touch_S": "was an der Kreuzung fehlt",
+        "touch_Cxy": "unberührte Kreuzung",
+        "touch_Cf": "der Weg durch den Finger zur Erde",
+        "touch_Cxyt": "die Brücke durch den Finger",
+        "touch_q": "was mit Handschuh von der Fingerkuppe bleibt",
+        "touch_dg": "Dicke des Handschuhs",
+        "touch_epsg": "Permittivität des Handschuhs",
+        "touch_dC": "Änderung eines Drahts unter dem Finger",
+        "touch_x": "berechneter Ort",
+        "touch_Si": "was in der Spalte i fehlt",
+        "touch_xi": "Ort der Spalte i",
+        "touch_n": "gefundene Orte",
+        "touch_nxy": "berührte Spalten und berührte Zeilen"
+      }
+    }
+  }
+}

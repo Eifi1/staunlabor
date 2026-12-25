@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "gravitypendulum": {
+      "at": {
+        "clock": "Two pendulum clocks of the same kind. One stays where it was set right: in the valley by the Zugspitze, Germany’s highest mountain. The other goes to the summit, 2206 m higher.",
+        "you": "You take the second clock to another latitude, to another height, into the warm or the cold. After 30 days you compare the hands."
+      },
+      "view_scene": "Left, the northern half of the earth with the two places; right, the two pendulum clocks with gravity and the clock’s error",
+      "view_parts": "Four bars and their sum: what latitude, height, rock and warmth change in the clock’s rate",
+      "view_chart": "How much a clock from the valley loses higher up: in free air, on a plateau, and by the measurements on the Wank and the Zugspitze",
+      "scene": {
+        "home": "set right here",
+        "there": "on its journey",
+        "days": "Noon after {{n}} days",
+        "slow": "{{time}} slow",
+        "fast": "{{time}} fast",
+        "right": "runs true",
+        "pole": "Pole",
+        "equator": "Equator"
+      },
+      "parts": {
+        "slow": "← slows",
+        "fast": "speeds up →",
+        "latitude": "Latitude",
+        "height": "Height",
+        "rock": "Rock beneath",
+        "warmth": "Warmth",
+        "total": "together",
+        "caption": "What changes the rate, in seconds a day. The longest bar always fills half the width."
+      },
+      "chart": {
+        "loss": "Loss in s a day",
+        "height": "Height in m",
+        "air": "free air",
+        "plate": "plateau",
+        "caption": "Dots: from gravity measured in the valley, on the Wank and on the Zugspitze. Both mountains lie between the model’s lines: their rock keeps back part of the loss."
+      },
+      "play": {
+        "title": "Send the clock on a journey",
+        "hint": "Where do you have to take the clock so that it runs fast, not slow?",
+        "zugspitze": "Up the Zugspitze",
+        "balloon": "As high by balloon",
+        "cayenne": "Paris to Cayenne",
+        "pole": "Equator to pole",
+        "set_here": "Set it right here",
+        "caption": "Heights drawn much too tall, the two places on two sides of the earth. The difference in the swing cannot be seen; only the hands show it.",
+        "days": "Days",
+        "days_hint": "How long the clock has run in its new place.",
+        "there_deg": "Latitude",
+        "there_deg_hint": "0° at the equator, 90° at the pole, north or south alike.",
+        "there_m": "Height above the sea",
+        "there_m_hint": "The mark: the station on the Zugspitze.",
+        "rock": "Rock beneath",
+        "rock_hint": "0 %: in a balloon. 100 %: on a very wide plateau. Mountains lie between; 67 % gives what was measured for the Zugspitze.",
+        "warmer": "Warmer than at the start",
+        "warmer_hint": "A steel rod grows longer in the warm. Below nought: colder.",
+        "home_deg": "Start: latitude",
+        "home_deg_hint": "Here the clock was set right.",
+        "home_m": "Start: height",
+        "home_m_hint": "The share of rock holds here too.",
+        "gain": "Rate per day",
+        "gain_note": "Minus: it runs slow",
+        "gravity": "Gravity in the new place",
+        "gravity_note": "at the start {{g}} m/s²",
+        "kilo": "A kilogram weighs",
+        "kilo_note": "on the spring scale from the start",
+        "screw": "Adjust the pendulum by",
+        "screw_note": "Minus: shorter, to make the clock right",
+        "status": {
+          "slow": "The clock loses {{s}} s a day. In 30 days it falls {{time}} behind.",
+          "fast": "The clock gains {{s}} s a day. In 30 days it gets {{time}} ahead.",
+          "right": "Here the clock is true to less than 0.05 s a day."
+        }
+      },
+      "model": {
+        "answer": "No, things are not equally heavy everywhere. The earth pulls half a per cent harder at the pole than at the equator, and a little less on a mountain than in the valley. A spring scale that is right at the pole shows 994.7 g for a kilogram at the equator, in this model. A beam balance notices nothing: its weights grow lighter in the same measure.",
+        "period": "A pendulum keeps falling back to the middle. Where the earth pulls less it falls more slowly, and each swing takes longer. The clock only counts swings: if they take longer, it runs slow. The formula holds for small swings.",
+        "gain": "What the clock gains in a day: only the change in gravity and in the pendulum’s length since the start counts. A thousandth less gravity costs 43 seconds a day.",
+        "places": "At the equator gravity is smaller for two reasons: the earth turns fastest there, and it bulges there, so the surface is further from the centre. With height gravity falls because one moves away from the whole earth. In free air 100 m cost about 1.4 seconds a day.",
+        "rock": "The rock under the clock pulls too. The formula holds for a flat, very wide plate as thick as the height; the model counts the share p of it. A mountain is no such plate, so you set p yourself.",
+        "richer": "It was first noticed in 1672. In Cayenne, near the equator, Jean Richer compared a seconds pendulum with the measure from Paris: it had to be one and a quarter lines shorter, which is 2.8 mm. The model gives 2.9 mm. His clock, Newton writes, lost 2 min 28 s a day there; in the model it is 2 min 8 s.",
+        "caves": "A hole in the ground makes things lighter too. An empty hollow of 10 m radius with its centre 20 m below the clock would, in our model’s rock, slow it by 0.008 s a day, a second in about four months. For this one takes sensitive gravity meters; they are used to look for hollows in the ground.",
+        "to_escapement": "What keeps a clock’s pendulum going:",
+        "to_foucault": "A pendulum that shows the earth turning:"
+      },
+      "computed": {
+        "normal": "Gravity at sea level by latitude: the formula of the world model WGS 84. The earth’s turning and its flattening are already in it.",
+        "fall": "The fall with height in free air. Even at 9000 m the last term is only a small part.",
+        "screw": "This is how far the pendulum has to be adjusted so that it again takes a second for one swing across in the new place. l is its length there, grown with the warmth.",
+        "parts": "The bars take the causes one after another: first the latitude, then the height, then the rock, then the warmth. So together they make up the rate exactly.",
+        "chosen": "The share of rock is fitted, not predicted: 67 % gives the loss on the Zugspitze that follows from the gravity measured, 23.0 s a day. The Wank would need 87 %, Bouguer’s measurement in Quito 46 %.",
+        "left_out": "Left out is the air. It carries the pendulum a little, less up there than below: by measurements at observatories, 0.15 s a day for each centimetre of mercury, the clock on the Zugspitze would win back about 2.5 s a day. Also left out are the width of the swing, the escapement’s push, and heavy or light rocks nearby."
+      },
+      "sweet": {
+        "rock": "A mountain is made of rock, and rock pulls too. Should the clock not run faster up there? The rock does help, but too little. Even an endlessly wide plateau gives back, in the model, only a good third of what the height costs.",
+        "measured": "On the Wank, a mountain nearby, and on the Zugspitze gravity has been measured very precisely. By that a clock from the valley would lose 9.3 s a day on the Wank and 23.0 s on the Zugspitze. In a balloon beside the Zugspitze’s summit it would be 30.3 s, in the model.",
+        "cold": "A real clock would not give the mountain away so easily: up there it is colder, and a cold steel rod is shorter. At 14.3 °C less, the clock on the Zugspitze loses only 15.9 s a day in the model."
+      },
+      "symbols": {
+        "T": "time of a whole swing, there and back",
+        "l": "length of the pendulum in the new place",
+        "l0": "length at the start",
+        "g": "gravity’s acceleration in the new place",
+        "g0": "gravity’s acceleration at the start",
+        "dt": "what the clock gains in a day; below nought it loses",
+        "h": "height above the sea",
+        "phi": "latitude",
+        "dl": "adjustment of the pendulum; below nought shorter",
+        "gamma": "gravity at sea level",
+        "gplate": "pull of the rock under the place",
+        "p": "share of the rock plate that counts",
+        "G": "gravitational constant",
+        "rho": "density of the rock, 2670",
+        "gammae": "gravity at the equator at sea level, 9.7803",
+        "k": "gravity’s shape number, 0.0019319",
+        "e2": "flattening as the eccentricity squared, 0.0066944",
+        "gh": "gravity at the height h, in free air",
+        "a": "radius of the earth at the equator, 6,378,137",
+        "f": "flattening of the earth, 0.0033528",
+        "m": "centrifugal force against gravity at the equator, 0.0034498"
+      }
+    },
+    "checks": {
+      "cases": {
+        "gravitypendulum": {
+          "cayenne": {
+            "title": "Richer’s pendulum in Cayenne",
+            "setting": "From Paris, 49°, to Cayenne, 5°, both at sea level.",
+            "reads": "How much shorter the seconds pendulum has to be there.",
+            "why": "Compares with the very first measurement, of 1672. One and a quarter lines of 2.2558 mm are 2.82 mm; Richer gave it to a quarter of a line."
+          },
+          "quito": {
+            "title": "As high as Quito, without the plateau",
+            "setting": "From the sea to 2857 m at the equator, only air beneath.",
+            "reads": "How much lighter a kilogram becomes on the spring scale.",
+            "why": "Compares with the figure given for Bouguer’s journey: one part in 1118, from the inverse square law for a round earth. Bouguer measured only one part in 1331, because the plateau pulls too."
+          },
+          "wank": {
+            "title": "A clock on the Wank",
+            "setting": "From the valley, 735 m, up the Wank, 1738 m, with a wide plate of rock beneath.",
+            "reads": "How much the clock loses there in a day.",
+            "why": "Compares with the gravity measured in 2019 in the valley and on the mountain. The mountain is no endless plate: the measured loss is a little larger."
+          },
+          "pole": {
+            "title": "Gravity at the pole",
+            "setting": "From the equator to the pole, at sea level.",
+            "reads": "Gravity’s acceleration in the new place.",
+            "why": "Checks the formula by latitude at its end. The mapping agency’s sheet prints the value at the pole separately."
+          },
+          "warm": {
+            "title": "A steel rod in the warm",
+            "setting": "The same place, 2.2 °C warmer, which is 4 °F.",
+            "reads": "How much the clock loses in a day.",
+            "why": "Compares with the rule of thumb in the Encyclopædia Britannica of 1911: about 4 °F more cost a second a day. The source rounds to whole degrees."
+          },
+          "gain": {
+            "title": "Equator to pole: 229 s fast",
+            "setting": "From the equator to the pole, at sea level.",
+            "reads": "How much the clock gains in a day.",
+            "why": "Checks the step from gravity to the clock. At sea level latitude alone can make no more difference than this.",
+            "step": "The sheet gives 9.83218 m/s² at the pole and 9.78033 m/s² at the equator. Their ratio is 1.0053024, its root 1.0026477. What is over one, times 86400 seconds, gives 228.8 s."
+          }
+        }
+      },
+      "symbols": {
+        "gravitypendulum_T": "time of a whole swing, there and back",
+        "gravitypendulum_l": "length of the pendulum in the new place",
+        "gravitypendulum_l0": "length at the start",
+        "gravitypendulum_g": "gravity’s acceleration in the new place",
+        "gravitypendulum_g0": "gravity’s acceleration at the start",
+        "gravitypendulum_dt": "what the clock gains in a day; below nought it loses",
+        "gravitypendulum_h": "height above the sea",
+        "gravitypendulum_phi": "latitude",
+        "gravitypendulum_dl": "adjustment of the pendulum; below nought shorter",
+        "gravitypendulum_gamma": "gravity at sea level",
+        "gravitypendulum_loss": "what the clock loses in a day",
+        "gravitypendulum_short": "how much shorter the pendulum is",
+        "gravitypendulum_dm": "how much less the spring scale shows per kilogram",
+        "gravitypendulum_gp": "gravity at the pole at sea level",
+        "gravitypendulum_ge": "gravity at the equator at sea level",
+        "gravitypendulum_alpha": "expansion of steel",
+        "gravitypendulum_theta": "how much warmer it is"
+      }
+    }
+  }
+}

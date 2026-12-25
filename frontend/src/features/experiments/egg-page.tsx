@@ -11,6 +11,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
 import { ALTITUDE, EggBuild, EggComputed, EggModel, EggTrick, WISH_HUES } from "./egg-sections";
 import { EggView, minutes } from "./egg-views";
+import { CHECKS } from "./checks/egg";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import { useRunning } from "./play";
@@ -82,6 +83,7 @@ export function EggPage() {
   return (
     <ExhibitFrame
       exhibit="egg"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.egg.at.kitchen")}</p>

@@ -11,6 +11,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
 import { EpicyclesComputed, EpicyclesModel, EpicyclesTrick } from "./epicycles-sections";
 import { digitsOf, DrawingBoard, MissChart, percent, SceneView } from "./epicycles-views";
+import { CHECKS } from "./checks/epicycles";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { IconAction, RestartButton, RunPauseButton } from "./play-controls";
@@ -50,6 +51,7 @@ export function EpicyclesPage() {
   return (
     <ExhibitFrame
       exhibit="epicycles"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.epicycles.at.machine")}</p>

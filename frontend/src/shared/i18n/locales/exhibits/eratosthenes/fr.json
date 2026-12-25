@@ -1,0 +1,191 @@
+{
+  "experiments": {
+    "eratosthenes": {
+      "at": {
+        "sticks": "Deux bâtons de même longueur sont plantés droit dans le sol, l’un loin au nord de l’autre. À midi du même jour, on mesure l’ombre de chacun. Elles sont différentes. Si le sol sous les bâtons est courbe, l’écart révèle à quel point.",
+        "syene": "C’est ainsi qu’Ératosthène mesura la Terre vers 240 av. J.-C., selon le récit de Cléomède. Au solstice d’été, les aiguilles des cadrans solaires de Syène, l’actuelle Assouan, ne portaient pas d’ombre ; à Alexandrie, l’ombre mesurait un cinquantième de cercle. 5000 stades les séparent, la Terre fait donc 250 000 stades de tour.",
+        "page": "Ici, vous déplacez vous-même les bâtons, lisez les ombres et calculez le tour de la Terre. Et un troisième bâton tranche ce que deux ne peuvent pas : la Terre est-elle une boule, ou un disque sous un soleil proche ?"
+      },
+      "view_ball": "La Terre en coupe avec des rayons de soleil parallèles et trois bâtons ; l’angle entre les deux premiers au centre de la Terre est rempli. À droite, chaque bâton de près avec son ombre.",
+      "view_disc": "Une Terre plate en coupe avec un soleil proche au-dessus de trois bâtons. À droite, chaque bâton de près avec son ombre, pour le troisième aussi celle que prévoit le disque.",
+      "view_girth": "Le tour de la Terre calculé, sur une échelle de 30 000 à 50 000 km, avec la marge que laisse la lecture et la vraie valeur.",
+      "view_chart": "L’ombre à midi d’un bâton d’un mètre selon la latitude, sur la boule et sur le disque.",
+      "scene": {
+        "shadow": "Ombre {{length}}",
+        "expected": "Disque : {{length}}",
+        "sun_height": "à {{height}}",
+        "far_sun": "Boule, soleil très lointain",
+        "near_sun": "Disque, soleil proche",
+        "n": "N",
+        "s": "S",
+        "girth": "Votre tour de la Terre : {{girth}}"
+      },
+      "chart": {
+        "ball": "Boule",
+        "disc": "Disque",
+        "axis_lat": "latitude",
+        "axis_shadow": "Ombre vers le nord (cm)",
+        "caption": "L’ombre à midi d’un bâton d’un mètre le jour du solstice d’été de 240 av. J.-C. : trait plein sur la boule, tirets sur le disque sous un soleil à 6 311 km de hauteur. À Syène et à Alexandrie (les deux premiers points), les deux coïncident ; à Saint-Pétersbourg (le troisième), plus du tout."
+      },
+      "play": {
+        "title": "Deux bâtons à midi",
+        "hint": "Faites glisser les bâtons sur le globe ou réglez leur latitude. Chacun mesure un mètre. Comparez ensuite la boule et le disque, et observez le troisième bâton.",
+        "caption_ball": "À gauche, la Terre en coupe, le pôle en haut, les rayons du soleil lointain parallèles ; les bâtons sont dessinés géants. À droite, chaque bâton de près, haut d’un mètre, son ombre à la même échelle, le nord à droite.",
+        "caption_disc": "À gauche, une Terre plate, le nord à droite : le soleil est là où il donne aux deux premiers bâtons exactement les ombres mesurées. En bas à droite, en tirets, l’ombre que le disque prévoit pour le troisième bâton ; au-dessus, celle qui est mesurée.",
+        "caption_girth": "Le point est votre tour de la Terre, la bande la marge que laisse la lecture, le trait le tour par les pôles, 40 008 km.",
+        "places": "Où sont les bâtons ?",
+        "place_syene": "Syène et Alexandrie",
+        "place_lugano": "Lugano et Hambourg",
+        "world": "La Terre est …",
+        "world_ball": "une boule",
+        "world_disc": "un disque",
+        "measure": "Distance mesurée",
+        "measure_north": "plein nord",
+        "measure_direct": "de lieu à lieu",
+        "measure_stadia": "5000 stades",
+        "south": "Bâton 1, au sud",
+        "south_hint": "Sa latitude. Les repères : Syène, 24,09°, et Lugano, 46,0°.",
+        "north": "Bâton 2, au nord",
+        "north_hint": "Sa latitude, au moins un degré au nord du bâton 1. Les repères : Alexandrie, 31,2°, et Hambourg, 53,55°.",
+        "third": "Bâton 3",
+        "third_hint": "Il ne compte pas pour le tour de la Terre : il départage la boule et le disque. Les repères : Syène, Hambourg et Saint-Pétersbourg.",
+        "sun": "Soleil à la verticale de",
+        "sun_hint": "La latitude au-dessus de laquelle le soleil est à la verticale à midi ce jour-là : 23,44° au solstice d’été, 0° aux équinoxes, −23,44° en décembre. En 240 av. J.-C., l’axe de la Terre penchait un peu plus, 23,73°.",
+        "east": "Bâton 2 plus à l’est de",
+        "east_hint": "La différence de longitude ; Alexandrie est à 3° à l’ouest de Syène, donc −3°. Chaque bâton est lu à son propre midi.",
+        "error": "Erreur de lecture",
+        "error_hint": "De combien vous pouvez vous tromper sur chaque ombre. Le bord de l’ombre est flou ; 5 mm, c’est déjà bien lu.",
+        "stadion": "Longueur d’un stade",
+        "stadion_hint": "Personne ne la connaît exactement ; les estimations vont de 150 à 210 m. Les repères : 157 m et le stade attique de 185 m.",
+        "shadow1_tile": "Ombre 1",
+        "shadow2_tile": "Ombre 2",
+        "apart_tile": "Angle entre elles",
+        "ground_tile": "Distance",
+        "girth_tile": "Tour de la Terre",
+        "low_tile": "Au moins",
+        "high_tile": "Au plus",
+        "no_most": "sans limite : les ombres pourraient être égales",
+        "true_tile": "Tour par les pôles",
+        "later_tile": "Midi au bâton 2 plus tard de",
+        "blur_tile": "Flou au bord de l’ombre 2",
+        "status": {
+          "sum": "Les ombres diffèrent de {{apart}}°, ce qui entre {{parts}} fois dans le cercle. Autant de fois la distance de {{ground}} km donne {{girth}} km.",
+          "short": "C’est {{off}} % de moins que la vraie valeur.",
+          "over": "C’est {{off}} % de plus que la vraie valeur.",
+          "disc_fails": "Un soleil à {{height}} km de hauteur explique aussi les deux premières ombres sur un disque. Pour le troisième bâton, il prévoit {{disc}} cm, et on mesure {{ball}} cm. Les erreurs de lecture expliquent au plus {{slack}} cm d’écart : le disque est réfuté.",
+          "disc_holds": "Un soleil à {{height}} km de hauteur explique aussi les deux premières ombres sur un disque. Pour le troisième bâton, il prévoit {{disc}} cm, et on mesure {{ball}} cm. Les erreurs de lecture expliquent jusqu’à {{slack}} cm d’écart : ici, rien ne distingue la boule du disque. Placez-le plus loin ou lisez plus finement."
+        }
+      },
+      "model": {
+        "intro": "Le modèle suppose trois choses que Cléomède nomme aussi : les deux lieux sont sur un même méridien, leur distance est connue, et le soleil est si loin que ses rayons arrivent partout parallèles. « Midi » est l’instant où le soleil est au plus haut en ce lieu.",
+        "shadow": "À midi, le soleil s’écarte du zénith de la différence entre la latitude du lieu et celle au-dessus de laquelle il est à la verticale. L’ombre d’un bâton vertical révèle cet angle.",
+        "girth": "Deux bâtons verticaux pointent tous deux vers le centre de la Terre. Comme les rayons sont parallèles, l’angle y est égal à la différence des deux angles d’ombre. Autant de fois il entre dans le cercle, autant de fois la distance entre dans le tour de la Terre. Le jour s’élimine : n’importe quel midi ensoleillé convient.",
+        "numbers": "Les nombres de Cléomède : 7,2° sont un cinquantième de cercle, 50 × 5000 = 250 000 stades. Avec les vraies latitudes, ce sont 7,11°, qui entrent 50,6 fois dans le cercle, et 787,7 km vers le nord : 39 893 km, 0,3 % de moins que le vrai tour par les pôles, 40 007,863 km. Lugano et Hambourg donnent 40 041 km n’importe quel jour de l’année.",
+        "stadion": "Personne ne sait si Ératosthène était précis, car la longueur de son stade est inconnue : 250 000 stades font 37 500 km à 150 m, 39 250 km à 157 m, 46 250 km à 185 m et 52 500 km à 210 m. Le vrai tour demande 160 m.",
+        "wrong": "Deux de ses hypothèses ne sont pas tout à fait justes. Syène n’est pas sur le tropique : en 240 av. J.-C., il passait à 23,73°, et un bâton d’un mètre y portait 6 mm d’ombre. C’est sans conséquence si l’on mesure les deux ombres. Et Alexandrie est 3° plus à l’ouest : le chemin de lieu à lieu fait 843 km, et qui compte avec lui trouve 42 706 km, 6,7 % de trop.",
+        "reading": "Si chaque ombre n’est lue qu’à e près, le tour de la Terre se trouve entre deux valeurs : dans l’une, l’ombre longue est lue trop longue et la courte trop courte, dans l’autre l’inverse.",
+        "reading_numbers": "À 5 mm près, Syène et Alexandrie permettent de 36 942 à 43 359 km, 7 % de moins à 9 % de plus. On ne peut guère faire mieux : le soleil est un disque de 0,53°, et le bord de l’ombre d’un bâton d’un mètre à Alexandrie est flou sur 9 mm. La distance aide : de Syène à Hambourg, il reste moins de 2 %.",
+        "disc_intro": "Deux ombres ne prouvent pas la boule. Sur une Terre plate sous un soleil proche, les rayons s’écarteraient et donneraient les deux mêmes ombres. C’est ainsi que des savants chinois du IIᵉ siècle av. J.-C. calculaient la hauteur du soleil.",
+        "disc": "Pour deux ombres quelconques, il existe toujours une hauteur d’où un soleil proche les projette sur un sol plat. Cela se déduit de deux triangles rectangles dont le soleil est le sommet.",
+        "third": "Le troisième bâton tranche. Sur le disque, l’ombre croît régulièrement avec la distance, sur la boule de plus en plus vite. Les deux ne s’accordent qu’aux deux premiers bâtons.",
+        "disc_numbers": "Pour Syène et Alexandrie, le soleil proche serait à 6 311 km de hauteur. À Saint-Pétersbourg, il donnerait 63,7 cm d’ombre, la boule en donne 73,2. À Hambourg, c’est 52,4 contre 57,3 cm, et là, c’est juste : le disque extrapole à partir de deux ombres qui peuvent elles-mêmes être mal lues. 5 mm à chaque bâton y expliquent déjà 42 des 49 mm d’écart. Et il devrait monter et descendre avec les saisons : Lugano et Hambourg exigent 5 105 km en juin, 2 637 km aux équinoxes, 505 km en décembre.",
+        "earth": "Là où la Terre est plus que le modèle : elle est aplatie aux pôles ; un degré de latitude mesure 110,6 km à l’équateur et 111,5 km à 65° nord. Toutes les paires de lieux ne donnent donc pas exactement le même tour. L’air relève un peu un soleil bas, et aucun sol n’est tout à fait plat."
+      },
+      "computed": {
+        "system": "Ici, le temps ne s’écoule pas : des latitudes suivent les ombres, des ombres les angles, des angles le tour de la Terre. Pour ne pas simplement retrouver ce qu’on y a mis, la distance est la vraie, sur l’ellipsoïde terrestre WGS 84, qu’utilise aussi la navigation par satellite.",
+        "arc": "Le morceau de méridien entre deux latitudes : chaque petit morceau est long comme le rayon de courbure à cet endroit fois le petit angle, et la courbure diminue vers le pôle.",
+        "solved": "La page calcule l’intégrale par la méthode de Simpson en 200 pas, dans le navigateur comme dans le calcul de référence. D’un pôle à l’autre et retour, elle donne 40 007,863 km, comme Wikipédia. Le chemin de lieu à lieu est pris comme un grand cercle sur une sphère de même tour.",
+        "rays": "Les rayons ne sont pas tout à fait parallèles, car le soleil n’est qu’à 149,6 millions de km. Entre Syène et Alexandrie, cela ajoute 1,1 seconde d’arc à l’angle et retire 1,7 km au tour de la Terre. La page le néglige dans ses ombres.",
+        "left_out": "Laissés de côté : la réfraction de la lumière dans l’air, qui relève un soleil bas ; les montagnes et les bâtons penchés ; une erreur sur la distance, qui fausse le tour dans la même proportion ; le léger déplacement du soleil entre les deux midis."
+      },
+      "sweet": {
+        "trick": "Une ombre mesure un angle, et des angles s’obtiennent sans faire le tour du monde. Deux bâtons mesurent de combien le sol s’incline entre eux ; la distance connue, tout le cercle découle d’un petit morceau. Que le sol soit bel et bien courbe, seul le troisième bâton le dit.",
+        "numbers": "Syène, Alexandrie et 5 mm d’erreur de lecture : le tour de la Terre à 7 à 9 % près. Un troisième bâton à Saint-Pétersbourg : 73,2 cm d’ombre sur la boule, 63,7 cm sur le disque, 95 mm d’écart. Les erreurs de lecture aux trois bâtons expliquent au plus 51 mm : le disque est réfuté."
+      },
+      "symbols": {
+        "z": "angle du soleil par rapport au zénith à midi",
+        "phi": "latitude du lieu",
+        "delta": "latitude au-dessus de laquelle le soleil est à la verticale ce jour-là",
+        "s": "longueur de l’ombre, positive vers le nord",
+        "l": "longueur du bâton, ici 1 m",
+        "U": "tour de la Terre",
+        "D": "distance entre les bâtons, plein nord",
+        "dz": "angle entre les bâtons au centre de la Terre",
+        "z12": "angle du soleil au bâton du sud et à celui du nord",
+        "s12": "ombre du bâton du sud et de celui du nord",
+        "e": "erreur de lecture",
+        "H": "hauteur du soleil proche au-dessus du disque",
+        "s3": "ombre du troisième bâton",
+        "D13": "distance du premier au troisième bâton, positive vers le nord",
+        "phi3": "latitude du troisième bâton",
+        "a": "rayon de l’équateur",
+        "ecc": "excentricité du méridien, e² = 0,00669",
+        "f": "aplatissement de la Terre",
+        "dzp": "angle entre les ombres avec le soleil à sa vraie distance",
+        "p": "de combien le soleil est plus bas vu du sol que vu du centre de la Terre",
+        "R": "rayon moyen du méridien, 6 367 km",
+        "r": "distance du soleil, 149 597 870,7 km"
+      }
+    },
+    "checks": {
+      "cases": {
+        "eratosthenes": {
+          "cleomedes": {
+            "title": "Cléomède : 250 000 stades",
+            "setting": "Le soleil à la verticale du bâton 1, le bâton 2 7,2° plus au nord, 5000 stades entre eux.",
+            "reads": "Cléomède (dans la traduction de Heath) : Syène et Alexandrie sont sous le même méridien, à 5000 stades, et les rayons du soleil sont parallèles. L’arc de l’ombre à Alexandrie est un cinquantième de son cercle ; la distance est donc aussi un cinquantième de celui de la Terre : 250 000 stades.",
+            "why": "Vérifie la méthode elle-même : la page retrouve 7,2° à partir de l’ombre de 12,6 cm et trouve cinquante fois la distance."
+          },
+          "syene": {
+            "title": "Syène, 240 av. J.-C. : 6 mm d’ombre",
+            "setting": "Un bâton d’un mètre à Syène à midi du solstice d’été de 240 av. J.-C.",
+            "reads": "Wikipédia : à midi, l’angle zénithal du soleil est la latitude moins sa déclinaison. L’axe de la Terre est aujourd’hui incliné de 23,44°, et l’inclinaison diminue de 46,8″ par siècle. Assouan est à 24°05′20″ nord.",
+            "why": "Vérifie l’ombre : 24,0889° − 23,7311° = 0,3578°, 6,25 mm à la main, 6,26 mm sur la page, qui arrondit le soleil à 23,73°.",
+            "step": "Au solstice d’été, la déclinaison est égale à l’inclinaison de l’axe. 240 av. J.-C. se situe 22,39 siècles avant l’an 2000, car il n’y a pas eu d’an zéro : 23,44° + 22,39 · 46,8″ = 23,73°."
+          },
+          "ground": {
+            "title": "De Lugano à Hambourg : 839 km plein nord",
+            "setting": "Lugano à 46,005°, Hambourg à 53,55° nord.",
+            "reads": "Wikipédia : sur l’ellipsoïde WGS 84, la distance à l’équateur le long du méridien est une série de sinus de la latitude. Lugano est à 46°00′18″ nord, Hambourg à 53°33′ nord.",
+            "why": "Vérifie la distance : l’intégrale de la page contre la série imprimée, 839 189 m toutes deux."
+          },
+          "crow": {
+            "title": "De Syène à Alexandrie : 843 km de lieu à lieu",
+            "setting": "Syène et Alexandrie, à 3° de longitude l’une de l’autre, la distance mesurée de lieu à lieu.",
+            "reads": "Wikipédia : l’angle entre deux lieux d’une sphère découle de la loi des cosinus sphérique, et la distance est cet angle fois le rayon ; un cercle aussi long que le méridien a un rayon de 6 367 449,146 m. Assouan 24°05′20″ N 32°53′59″ E, Alexandrie 31°11′51″ N 29°53′33″ E.",
+            "why": "Vérifie le mauvais chemin : il est 7 % plus long que les 788 km plein nord, et le tour de la Terre devient trop grand d’autant."
+          },
+          "disc": {
+            "title": "Le disque : un soleil à 6 316 km de hauteur",
+            "setting": "L’angle de 7,2° de Cléomède, dessiné comme une Terre plate.",
+            "reads": "Le projet européen eTwinning « Eratosthenes 2024 » : sur une Terre plate, le soleil devrait être si proche que ses rayons divergeraient nettement. Wikipédia : dans le Huainanzi, IIᵉ siècle av. J.-C., la hauteur du soleil est calculée ainsi, le calcul d’Ératosthène à l’envers.",
+            "why": "Vérifie l’hypothèse rivale : 797,86 km / tan 7,2° = 6 316 km.",
+            "step": "Le soleil est à la verticale du bâton 1. Le soleil, le bâton 1 et le bâton 2 forment un triangle rectangle dont la distance est un côté ; l’angle au soleil vaut 7,2°, la hauteur est donc la distance divisée par tan 7,2°."
+          },
+          "meridian": {
+            "title": "Le méridien entier : 40 007,863 km",
+            "setting": "Au choix ; la valeur figure parmi les nombres sous « Tour par les pôles ».",
+            "reads": "Wikipédia : la circonférence polaire est de 40 007,863 km, le périmètre d’une ellipse ; un cercle de même longueur a un rayon de 6 367 449,146 m.",
+            "why": "Vérifie l’ellipsoïde et la méthode de Simpson : quatre fois l’intégrale de l’équateur au pôle donne la valeur de la source, arrondie au mètre."
+          }
+        }
+      },
+      "symbols": {
+        "eratosthenes_Us": "tour de la Terre en stades",
+        "eratosthenes_Ds": "distance de Syène à Alexandrie en stades",
+        "eratosthenes_s": "longueur de l’ombre",
+        "eratosthenes_l": "longueur du bâton, 1 m",
+        "eratosthenes_phi": "latitude",
+        "eratosthenes_eps": "inclinaison de l’axe de la Terre en 240 av. J.-C.",
+        "eratosthenes_D": "distance plein nord",
+        "eratosthenes_m": "distance à l’équateur le long du méridien",
+        "eratosthenes_d": "chemin de lieu à lieu",
+        "eratosthenes_R": "rayon d’un cercle aussi long que le méridien",
+        "eratosthenes_dl": "différence de longitude",
+        "eratosthenes_H": "hauteur du soleil proche",
+        "eratosthenes_z": "angle du soleil par rapport au zénith",
+        "eratosthenes_U": "tour de la Terre par les pôles"
+      }
+    }
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "positron": {
+      "at": {
+        "pair": "Un positrone è l’opposto di un elettrone: altrettanto pesante, ma con carica positiva. Quando i due si incontrano spariscono, e due lampi di luce gamma partono in direzioni quasi esattamente opposte. La medicina se ne serve: una sostanza radioattiva emette positroni nel corpo, e un anello di rivelatori raccoglie i lampi. Il metodo si chiama tomografia a emissione di positroni, in breve PET.",
+        "page": "Qui vede l’anello di fronte. Lasci arrivare coppie di lampi e faccia un’immagine con le loro linee. Oppure tiri il dado per nascondere una sorgente, e la trovi."
+      },
+      "view_scene": "A sinistra l’anello di rivelatori con le linee delle coppie di lampi, a destra l’immagine che ne risulta",
+      "view_cut": "Luminosità lungo una linea orizzontale per il punto più chiaro dell’immagine",
+      "view_trick": "Un anello da 1, 4, 12 e 90 direzioni: sopra con il centro chiaro, sotto con il centro scuro",
+      "play": {
+        "title": "Trovare la sorgente",
+        "hint": "Una coppia c’è già. Ne lasci arrivare altre: prima una alla volta, poi sempre più in fretta. Il dado nasconde una nuova sorgente.",
+        "dice": "Nascondere un’altra sorgente",
+        "reveal": "Mostra",
+        "conceal": "Nascondi",
+        "scene": "Sorgente",
+        "scenes": {
+          "spot": "Una macchia",
+          "three": "Tre macchie",
+          "ring": "Un anello"
+        },
+        "way": "Immagine da",
+        "ways": {
+          "lines": "Linee",
+          "sharp": "Linee accentuate",
+          "timed": "Pezzi di linea"
+        },
+        "pairs": "Coppie di lampi",
+        "pairs_hint": "Da una coppia a 20 000. Da 10 coppie in poi la pagina cerca il punto più chiaro dell’immagine.",
+        "clock": "Errore dell’orologio",
+        "clock_hint": "Conta solo per l’immagine fatta di pezzi di linea. In millesimi di miliardesimo di secondo (ps). Segnati: 179, l’apparecchio per pazienti più veloce in una rassegna del 2026, e 26, un allestimento di laboratorio.",
+        "caption": "A sinistra l’anello, con le prime {{n}} coppie disegnate. In realtà i lampi raggiungono l’anello in poco più di un miliardesimo di secondo. A destra, ingrandito, ciò che racchiude il cerchio tratteggiato: l’immagine da tutte le coppie, più è chiaro, più ce ne sono. In blu ciò che l’accentuazione porta sotto zero.",
+        "energy_tile": "Energia di un lampo",
+        "late_tile": "Ultima coppia: differenza di arrivo",
+        "off_tile": "Ultima coppia: distanza dal centro della linea",
+        "piece_tile": "Pezzo di linea che lascia l’orologio",
+        "piece_note": "non usato in questa immagine",
+        "inside_tile": "Luce dell’immagine che cade nella sorgente",
+        "hole_tile": "Luminosità del centro vuoto rispetto all’anello",
+        "miss_tile": "Dal punto più chiaro al centro della sorgente",
+        "status": {
+          "none": "Ancora nessuna coppia: l’immagine è vuota.",
+          "one": "Una coppia, una linea: è nata in un punto qualsiasi di essa. La linea non dice dove.",
+          "one_timed": "Una coppia, e l’orologio: probabilmente è nata su un pezzo della linea di circa {{mm}} mm.",
+          "few": "{{n}} coppie: dove la luce si accumula c’è probabilmente una sorgente. Può ancora essere un caso.",
+          "found": "{{n}} coppie: il punto più chiaro è a {{mm}} mm dal centro della sorgente più vicina.",
+          "ring": "{{n}} coppie: nell’immagine la luminosità del centro vuoto è il {{share}} % di quella dell’anello."
+        }
+      },
+      "scene": {
+        "ring": "Anello di rivelatori, 80 cm",
+        "picture": "Immagine, coppie: {{n}}"
+      },
+      "chart": {
+        "up": "Luminosità",
+        "along": "Distanza dal centro dell’anello in mm",
+        "wait": "Da 10 coppie in poi",
+        "caption": "Un taglio orizzontale dell’immagine per il suo punto più chiaro. Le barre rosse in basso sono le sorgenti su questa linea, finché sono mostrate."
+      },
+      "sweet": {
+        "trick": "Il trucco: una linea non sa dov’è la sorgente, ma molte linee da tutte le direzioni si incrociano lì. Perciò il computer spalma ogni linea su tutta l’immagine e somma. Così si trova una macchia, ma con un largo alone. Il secondo accorgimento lo toglie: prima di spalmare si sottrae qualcosa accanto a ogni linea. Da tutti i lati insieme l’alone allora si annulla.",
+        "numbers": "In numeri, per l’anello che questa pagina mostra per primo, con 20 000 coppie nel modello: con linee semplici il centro vuoto ha ancora l’81 % della luminosità dell’anello. Con linee accentuate è il 6 %, e si vede il buco."
+      },
+      "trick": {
+        "smeared": "Linee spalmate",
+        "sharpened": "Prima accentuate, poi spalmate",
+        "caption": "Lo stesso anello da 1, 4, 12 e 90 direzioni, calcolato senza alcun caso. Sopra il centro si riempie, sotto resta scuro. In blu ciò che è stato sottratto accanto alle linee."
+      },
+      "model": {
+        "intro": "La pagina calcola in un piano: un anello di rivelatori di 80 cm di diametro e dentro una sorgente che manda coppie di lampi in direzioni casuali. Se due rivelatori vedono quasi insieme un lampo ciascuno, i due vanno insieme, e la coppia è nata sulla linea fra loro.",
+        "energy": "La massa delle due particelle diventa luce. Ogni lampo porta l’energia a riposo di un elettrone. Un lampo solo non è possibile, lo vieta la quantità di moto: prima era quasi nulla e tale deve restare. Di solito sono due, e volano in versi opposti.",
+        "binding": "La stessa formula fa splendere il Sole:",
+        "clock": "Se la coppia non nasce nel centro della sua linea, uno dei lampi ha una strada più corta e arriva prima. La differenza rivela il luogo sulla linea, con la precisione dell’orologio.",
+        "clock_numbers": "Se la coppia nasce a 100 mm dal centro, uno dei lampi arriva 667 ps prima. Un orologio con un errore di 179 ps lascia un pezzo di 27 mm, troppo lungo per un’immagine nitida. Con 26 ps sarebbero 4 mm, e l’immagine nasce quasi senza calcoli.",
+        "shadow": "Senza un orologio così buono si conta: quante linee corrono in una direzione, e a che distanza dal centro dell’anello passano? È l’ombra della sorgente da quella direzione. Qui le direzioni sono 90.",
+        "smear": "Se ogni ombra viene spalmata di nuovo sull’immagine lungo le sue linee e si fa la media su tutte le direzioni, una piccola sorgente conserva un alone che cala solo come uno diviso la distanza. Più coppie lo rendono più liscio, non più stretto.",
+        "sharpen": "Perciò si accentua prima ogni ombra. Il filtro rafforza i dettagli tanto più quanto più sono fini, esattamente quanto lo spalmare li indebolisce. Ne risulta quante coppie sono nate su ogni millimetro quadrato.",
+        "ring_numbers": "Per la macchia singola con cui la pagina comincia, le linee semplici mettono il 5 % della luce dell’immagine dove sta la sorgente, dopo 100 coppie come dopo 20 000. Accentuate, è il 51 % dopo 20 000 coppie. Il resto è rumore e il bordo un po’ sfocato.",
+        "real": "La realtà è più difficile. Molti lampi vengono assorbiti o deviati nel corpo, e a volte si accoppiano due lampi che non vanno insieme. Il positrone prima vola per un tratto, in media 0,7 mm per il fluoro-18. E poiché la coppia prima si muove ancora un poco, le direzioni non sono del tutto opposte: in un anello di 80 cm ciò sfuma il luogo di circa 1,7 mm. I punti dell’immagine di questa pagina misurano 4 mm. Gli apparecchi di oggi per lo più migliorano l’immagine passo dopo passo invece di filtrare soltanto.",
+        "mri": "Un’altra via verso un’immagine dell’interno:"
+      },
+      "computed": {
+        "run": "Il computer tira a sorte per ogni coppia: dove nasce nella sorgente, in che direzione vola e di quanto sbaglia l’orologio. La stessa sorgente dà sempre la stessa sequenza. Poi conta le linee in strisce di 4 mm e accentua ogni ombra con una somma:",
+        "filter": "Ogni striscia conserva il suo valore e toglie qualcosa a tutte le strisce a distanza dispari, soprattutto alle più vicine. Poi si smussa con un quarto delle due vicine, perché il rumore non prenda il sopravvento.",
+        "picture": "Infine ognuno degli 81 × 81 punti dell’immagine prende da tutte le 90 ombre il valore della linea che lo attraversa e somma. Con i pezzi di linea non serve filtro: ogni coppia è posata sulla sua linea come una curva a campana, lunga quanto l’orologio è impreciso.",
+        "bent": "Non è nel modello: poiché le due direzioni non sono del tutto opposte, la linea fra i rivelatori passa un po’ accanto al luogo, tanto più quanto più grande è l’anello. In acqua si sono misurati circa 0,5 gradi.",
+        "left_out": "Sono tralasciati anche i lampi assorbiti o deviati, le coppie false, la grandezza dei rivelatori e la terza dimensione."
+      },
+      "symbols": {
+        "positron": "positrone",
+        "electron": "elettrone",
+        "gamma": "un lampo: un fotone di luce gamma",
+        "E": "energia di un lampo",
+        "m": "massa di un elettrone",
+        "c": "velocità della luce",
+        "dt": "differenza di arrivo, o l’errore dell’orologio su di essa",
+        "x": "distanza della coppia dal centro della sua linea",
+        "dx": "lunghezza del pezzo di linea che resta",
+        "b": "luminosità dell’immagine spalmata",
+        "place": "luogo nell’immagine",
+        "p": "ombra dalla direzione θ: coppie per millimetro",
+        "s": "distanza della linea dal centro dell’anello",
+        "theta": "direzione della linea",
+        "N": "numero di coppie",
+        "r": "distanza da una piccola sorgente",
+        "f": "coppie per millimetro quadrato",
+        "h": "filtro che accentua",
+        "star": "convoluzione: somma mobile con i pesi del filtro",
+        "hhat": "guadagno di un’onda di k",
+        "k": "onde per millimetro, i dettagli fini hanno k grande",
+        "pj": "ombra nella striscia j",
+        "qi": "ombra accentuata nella striscia i",
+        "hn": "peso della striscia a distanza n",
+        "n": "distanza in strisce",
+        "tau": "larghezza di una striscia, 4 mm",
+        "delta": "larghezza della sfocatura al centro dell’anello, a metà altezza",
+        "D": "diametro dell’anello",
+        "alpha": "scarto dall’opposto, 0,5 gradi a metà altezza"
+      }
+    },
+    "checks": {
+      "cases": {
+        "positron": {
+          "energy": {
+            "title": "Un lampo: 511 keV",
+            "setting": "Una macchia e una sola coppia di lampi.",
+            "reads": "Ognuno dei due lampi porta l’energia a riposo di un elettrone, massa per velocità della luce al quadrato.",
+            "why": "Verifica massa, velocità della luce e conversione con il numero dell’istituto di misura americano NIST, 510,999 keV."
+          },
+          "bent": {
+            "title": "Non del tutto opposti: 1,7 mm",
+            "setting": "Una macchia e una sola coppia di lampi.",
+            "reads": "In un anello di 800 mm, il fatto che i lampi non volino esattamente opposti sfuma il luogo di circa 1,7 mm.",
+            "why": "Verifica se la pagina può tralasciarlo: è meno di un punto dell’immagine di 4 mm. Con l’angolo misurato di 0,5 gradi ottiene 1,75 mm."
+          },
+          "direct": {
+            "title": "Un orologio preciso a 26 ps: 4 mm",
+            "setting": "Una macchia, 20 000 coppie, immagine da pezzi di linea, errore dell’orologio 26 ps.",
+            "reads": "Un allestimento di laboratorio è arrivato a 4 mm con 26 ps e non aveva più bisogno di una ricostruzione dalle linee.",
+            "why": "Verifica la formula c·Δt/2 su un apparecchio reale. La pagina ottiene 3,9 mm; la fonte arrotonda."
+          },
+          "spread": {
+            "title": "179 ps: pezzi di 26,8 mm",
+            "setting": "Una macchia, 20 000 coppie, immagine da pezzi di linea, errore dell’orologio 179 ps.",
+            "reads": "Un errore di 179 ps diventa sulla linea 179 ps per la velocità della luce, diviso due.",
+            "why": "Verifica gli errori sorteggiati: si misura quanto disperdono le 20 000 coppie sulle loro linee."
+          },
+          "hill": {
+            "title": "Due volte più lontano, metà luminosità",
+            "setting": "Una macchia, 20 000 coppie, immagine da linee semplici.",
+            "reads": "Tutte le linee passano per la sorgente. Su un cerchio due volte più grande attorno a essa sono fitte la metà.",
+            "why": "Verifica lo spalmare, calcolato senza caso, a 64 e 128 mm dalla sorgente. È l’alone che l’accentuazione deve togliere.",
+            "step": "Per la macchia passano N linee. Ognuna taglia due volte un cerchio di raggio r, la cui circonferenza è 2πr. A ogni millimetro toccano dunque N/(πr) linee: a 64 mm il doppio che a 128 mm."
+          },
+          "ring": {
+            "title": "Accentuata: tante coppie quante sono",
+            "setting": "Un anello, 20 000 coppie, immagine da linee accentuate.",
+            "reads": "L’immagine accentuata dà la densità stessa delle coppie: un milione di coppie distribuite sull’area dell’anello sono 103,6 per millimetro quadrato.",
+            "why": "Verifica insieme filtro e spalmatura, calcolati senza caso. Il passo dalle fonti: chi filtra così le ombre riottiene la sorgente, anche nella sua altezza.",
+            "step": "L’area dell’anello tra 32 e 64 mm è π · (64² − 32²) = 9651 mm². Un milione diviso per 9651 dà 103,6."
+          }
+        }
+      },
+      "symbols": {
+        "positron_E": "energia di un lampo",
+        "positron_m": "massa di un elettrone",
+        "positron_c": "velocità della luce",
+        "positron_delta": "larghezza della sfocatura al centro dell’anello, a metà altezza",
+        "positron_D": "diametro dell’anello",
+        "positron_alpha": "scarto dall’opposto, 0,5 gradi a metà altezza",
+        "positron_dx": "lunghezza del pezzo di linea che resta",
+        "positron_dt": "differenza di arrivo, o l’errore dell’orologio su di essa",
+        "positron_b": "luminosità dell’immagine spalmata",
+        "positron_N": "numero di coppie",
+        "positron_r": "distanza da una piccola sorgente",
+        "positron_f": "coppie per millimetro quadrato",
+        "positron_r12": "raggio interno ed esterno della sorgente ad anello"
+      }
+    }
+  }
+}

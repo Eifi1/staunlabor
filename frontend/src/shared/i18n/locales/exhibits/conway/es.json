@@ -1,0 +1,187 @@
+{
+  "experiments": {
+    "conway": {
+      "at": {
+        "field": "Un campo de 112 × 56 células, cada una viva o muerta. En cada paso, cada célula cuenta sus ocho vecinas: con dos o tres vivas sigue viviendo, con menos o con más muere; una célula muerta con exactamente tres vecinas vivas nace. Todas las células cambian a la vez.",
+        "play": "Toque células para darles vida o quitársela, elija una figura o una sopa al azar y deje correr las generaciones: de una en una, cien de golpe o sin parar.",
+        "conway": "John Horton Conway ideó el juego en 1970; Martin Gardner lo presentó en octubre de ese año en su columna de Scientific American."
+      },
+      "view_field": "El campo de células",
+      "view_chart": "Células vivas a lo largo de las generaciones",
+      "view_trick": "Células vivas del R-pentominó y del cañón de planeadores durante 1200 generaciones",
+      "view_glider": "El planeador en las generaciones 0 a 4",
+      "patterns": {
+        "glider": "Planeador",
+        "pulsar": "Germen del púlsar",
+        "rpentomino": "R-pentominó",
+        "pi": "Heptominó pi",
+        "diehard": "Diehard",
+        "gun": "Cañón de planeadores",
+        "soup": "Sopa al azar",
+        "empty": "Campo vacío",
+        "drawn": "Dibujo propio"
+      },
+      "worlds": {
+        "plane": "Plano abierto",
+        "torus": "Toro"
+      },
+      "play": {
+        "title": "Células, cuatro reglas, generaciones",
+        "hint": "Un toque da vida a una célula o la borra; con el ratón también se puede dibujar arrastrando. Déjelo correr, avance una generación o cien de golpe.",
+        "pattern": "Figura",
+        "world": "Bordes",
+        "speeds": {
+          "slow": "Lento",
+          "medium": "Medio",
+          "fast": "Rápido"
+        },
+        "density": "Densidad de la sopa",
+        "density_hint": "La parte de las células vivas al principio. Cornu y Hilhorst hallaron la misma densidad final para un 15 a un 75 %.",
+        "step": "Una generación más",
+        "hundred": "Cien generaciones más",
+        "new": "Sopa nueva",
+        "again": "Desde el principio",
+        "caption": "El campo, 112 × 56 células: en el plano abierto, una ventana a él; en el toro, todo entero, con los bordes unidos.",
+        "generation": "Generación",
+        "cells": "Células vivas",
+        "peak": "Máximo hasta ahora",
+        "peak_note": "en la generación {{g}}",
+        "density_tile": "Densidad",
+        "density_note": "Cornu y Hilhorst: {{rho}} %",
+        "status": {
+          "empty": "El campo está vacío: toque células para darles vida o elija una figura.",
+          "start": "Generación 0: {{n}} células vivas.",
+          "changing": "Generación {{g}}: {{n}} células vivas, todavía cambiando.",
+          "dies": "En la generación {{at}} murió la última célula.",
+          "still": "Desde la generación {{at}} la figura está quieta: una naturaleza muerta de {{n}} células.",
+          "oscillates": "Desde la generación {{at}} la figura vuelve cada {{p}} generaciones: un oscilador de {{n}} células.",
+          "moves": "La figura se reconstruye desplazada cada {{p}} generaciones y así viaja a {{v}}: una nave espacial.",
+          "settles_one": "Desde la generación {{at}} el número de células se queda en {{n}}: quedan naturalezas muertas, parpadeadores y planeadores que se alejan. Un planeador que aún vuela hacia el resto podría cambiarlo.",
+          "settles": "Desde la generación {{at}} el número de células vuelve cada {{p}} generaciones: quedan naturalezas muertas, osciladores y planeadores que se alejan. Un planeador que aún vuela hacia el resto podría cambiarlo.",
+          "grows": "Crece: cada {{p}} generaciones {{k}} células más, sin fin.",
+          "capped_generations": "La página calcula como mucho {{max}} generaciones.",
+          "capped_cells": "Más de {{max}} células vivas: aquí se detiene la página."
+        }
+      },
+      "chart": {
+        "caption": "Células vivas a lo largo de las generaciones; a trazos, desde cuándo se repite la figura o su número.",
+        "axis_generation": "generación",
+        "axis_cells": "células vivas"
+      },
+      "trick": {
+        "caption": "Células vivas en el plano abierto: el R-pentominó, en calma desde la generación 1103 con 116 (a trazos), y el cañón de planeadores, cinco células más cada 30 generaciones.",
+        "axis_generation": "generación",
+        "axis_cells": "células vivas",
+        "pentomino": "R-pentominó",
+        "gun": "Cañón de planeadores",
+        "glider": "El planeador, generaciones 0 a 4: tras dos, reflejado; tras cuatro, otra vez él mismo, una célula más abajo y a la derecha (en gris, la esquina de la que partió)."
+      },
+      "sweet": {
+        "trick": "Cada célula solo ve a sus ocho vecinas y, sin embargo, una forma puede reconstruirse a sí misma una célula más allá: cuatro generaciones después de empezar, el planeador vuelve a ser las mismas cinco células, desplazado una célula en diagonal. Es movimiento hecho solo de contar, la cuarta parte de lo más rápido que puede ir algo.",
+        "numbers": "De piezas así se sigue el resto. Las cinco células del R-pentominó crecen hasta 319 en la generación 821 y se calman tras 1103 generaciones con 116, mientras seis planeadores se alejan. El cañón de planeadores suelta uno cada 30 generaciones, cinco células más cada vez, y crece sin fin. Los planeadores pueden llevar señales, y cañones y bloques sirven de interruptores y de memoria: así el juego puede calcular todo lo que calcula un ordenador, y si una figura llegará a calmarse no se puede predecir en general."
+      },
+      "model": {
+        "intro": "Cada célula está viva (1) o muerta (0), y cada generación se sigue de la anterior por una sola regla, aplicada a todas las células a la vez.",
+        "rule": "Una célula vive en la generación siguiente si ahora viven exactamente tres de sus ocho vecinas, o si ella vive y viven dos: la regla B3/S23, nacer con tres, sobrevivir con dos o tres.",
+        "rule_numbers": "Gardner: todos los nacimientos y muertes ocurren a la vez, y cada célula cuenta las vecinas tal como estaban antes del paso. Una célula sola y cualquier par mueren enseguida; tres en fila giran en torno a la del medio, el parpadeador.",
+        "light": "Una célula solo ve a sus vecinas, así que todo se propaga como mucho una célula por generación, en cualquier dirección: Conway lo llamó la velocidad de la luz, c. Una figura que se reconstruye d células más allá cada p generaciones viaja a v = d/p · c.",
+        "light_numbers": "El planeador: d = 1 célula en diagonal, p = 4, es decir c/4, «la cuarta parte de la velocidad de la luz» de Gardner; avanza hacia abajo y a la derecha.",
+        "gun": "El propio cañón vuelve cada 30 generaciones, y cada vez hay un planeador más en camino, cinco células: su número crece en cinco cada 30 generaciones, una sexta parte de célula por generación.",
+        "gun_numbers": "Su primer planeador se suelta en la generación 15 (Wikipedia); tras 1200 generaciones hay 236 células vivas. El premio que Conway había ofrecido por una figura que creciera sin fin lo ganó en noviembre de 1970 un grupo dirigido por Bill Gosper en el MIT, con este cañón.",
+        "torus": "En el toro el campo tiene un número finito de estados, 2 elevado al número de sus células. Tarde o temprano uno tiene que repetirse, y desde entonces todo gira en círculo: en el toro toda figura acaba en un ciclo. No así en el plano abierto, donde el cañón crece sin fin.",
+        "torus_numbers": "112 × 56 células: 2⁶²⁷², un número de 1889 cifras. En el toro los planeadores del cañón vuelven por el otro lado y lo destrozan: desde la generación 605 quedan 62 células. También los planeadores del R-pentominó vuelven a sus restos, que solo se calman tras 1710 generaciones.",
+        "density": "También una sopa al azar en el toro se calma, y queda una parte fija de células vivas: Cornu y Hilhorst hallaron ρ* = 0,02872 en toros grandes, la misma para densidades iniciales de 0,15 a 0,75 aproximadamente.",
+        "density_numbers": "La sopa de la página (semilla 1970, 30 %): 1928 células, 2133 tras una generación, desde la generación 4253 un ciclo de periodo 2 con 180 células, 2,87 %. Veinte sopas (semillas 0 a 19) terminan entre 1,82 y 3,79 %, 2,96 % de media, algo por encima del valor de Cornu y Hilhorst en toros mucho mayores. Con un 5 % al principio queda un 0,29 %; con un 90 % todo muere en la generación 2.",
+        "universal": "Dos planeadores disparados contra un bloque en el sitio justo lo acercan, tres lo alejan: un contador. Con planeadores se pueden construir las puertas lógicas Y, O y NO. Con ellas el juego puede calcular todo lo que calcula un ordenador (Wikipedia, según Berlekamp, Conway y Guy). La otra cara: si una figura llegará a calmarse no se puede decidir en general."
+      },
+      "computed": {
+        "system": "El sistema es el conjunto de células vivas. Una generación: cada célula viva suma uno al contador de cada una de sus ocho vecinas y luego se lee la regla en los contadores; el trabajo crece con las células vivas, no con el campo. En el toro el cálculo guarda el campo como un solo número binario largo, un bit por célula, y una generación son unas sesenta operaciones sobre él: el campo desplazado de ocho maneras y sumado bit a bit.",
+        "sum": "El número de vecinas como suma del campo desplazado una célula en cada una de las ocho direcciones.",
+        "verdict": "Qué será de una figura lo lee la página en su historia: si una generación es igual a una de las 30 anteriores (en el plano, también desplazada), se repite con certeza: una naturaleza muerta, un oscilador o una nave espacial. Si no, cuenta como en calma cuando su número de células vivas vuelve con un periodo de 30 como mucho durante 120 generaciones, y como creciente cuando crece así de regular durante el mismo tiempo. Es un juicio: un planeador camino del resto podría echarlo abajo.",
+        "settled": "En calma: el número se repite con periodo p desde la generación t₀ hasta la generación g alcanzada, durante 120 generaciones como mínimo.",
+        "verdict_numbers": "La regla da exactamente lo de las fuentes: el R-pentominó en calma desde 1103 con 116 células (juzgado en la generación 1223), pi desde 173, el púlsar desde 32, el cañón cinco células cada 30.",
+        "soup": "La sopa: cada célula del campo vive si su número aleatorio queda por debajo de la densidad; los números salen de Mulberry32 y una semilla, fila a fila. La primera sopa sale de 1970, el año de la columna de Gardner; «Sopa nueva» toma la semilla siguiente.",
+        "left_out": "Fuera quedan: otras reglas (HighLife, Seeds) y otras redes; Hashlife para figuras enormes; un campo mayor; los ordenadores construidos en el juego, que la página describe pero no ejecuta."
+      },
+      "symbols": {
+        "s": "estado de la célula, 1 viva, 0 muerta",
+        "iverson": "1 donde se cumple el enunciado, si no 0",
+        "N": "vecinas vivas de la célula x",
+        "U": "las ocho células junto a x, en recto y en diagonal",
+        "t": "la generación",
+        "v": "velocidad de una nave espacial",
+        "d": "cuánto se ha desplazado cuando vuelve a ser ella misma",
+        "p": "su periodo",
+        "c": "la velocidad de la luz, una célula por generación",
+        "vG": "velocidad del planeador",
+        "Nt": "las células vivas",
+        "Z": "los estados del campo en el toro",
+        "WH": "anchura y altura del campo",
+        "rho": "parte del campo que está viva",
+        "rhostar": "la parte en la que se calma una sopa en un toro grande",
+        "sigma": "el campo desplazado i células a la derecha y j hacia abajo",
+        "ij": "el desplazamiento a la derecha y hacia abajo",
+        "t0": "la generación desde la que se repite el número",
+        "g": "la generación alcanzada",
+        "unit_speed": "células/generación",
+        "unit_cells": "células",
+        "unit_generations": "generaciones"
+      }
+    },
+    "checks": {
+      "cases": {
+        "conway": {
+          "glider": {
+            "title": "El planeador: c/4",
+            "setting": "El planeador en el plano abierto.",
+            "reads": "Gardner: tras dos jugadas el planeador está reflejado; tras otras dos se ha enderezado y ha avanzado una célula en diagonal hacia abajo y a la derecha; como se reproduce en cuatro jugadas una célula más allá, se desliza a la cuarta parte de la velocidad de la luz, la de un rey de ajedrez.",
+            "why": "Comprueba la regla de la página y su búsqueda de repeticiones: el planeador igual a sí mismo cuatro generaciones después, una célula más allá, 1/4 = 0,25 células por generación."
+          },
+          "rpentomino": {
+            "title": "R-pentominó: en calma tras 1103",
+            "setting": "El R-pentominó en el plano abierto, el comienzo de la página.",
+            "reads": "Wikipedia en inglés: el R-pentominó tarda 1103 generaciones en estabilizarse; para entonces tiene 116 células y ha lanzado seis planeadores, las primeras naves espaciales halladas. Gardner en 1970: su destino aún se desconoce tras 460 jugadas.",
+            "why": "Comprueba todo el cálculo de la página a lo largo de 1103 generaciones y su regla de calma frente al número de la fuente: desde 1103 el número se queda en 116."
+          },
+          "pi": {
+            "title": "Pi: en calma tras 173",
+            "setting": "El heptominó pi en el plano abierto.",
+            "reads": "Gardner: si la ficha central de la H sube una célula y forma un arco, pi, el cambio es drástico; hasta pasadas 173 jugadas no se calma en cinco parpadeadores, seis bloques y dos estanques.",
+            "why": "Comprueba la búsqueda de repeticiones en una historia larga: desde la generación 173, un ciclo de periodo 2, 5·3 + 6·4 + 2·8 = 55 células."
+          },
+          "pulsar": {
+            "title": "El púlsar: tras 32",
+            "setting": "El germen del púlsar en el plano abierto: una fila de cinco con una célula bajo cada extremo.",
+            "reads": "Gardner: el púlsar CP 48-56-72 es un oscilador de periodo 3 con 48, 56 y 72 fichas; se genera en 32 jugadas a partir de un heptominó, una fila de cinco fichas con una debajo de cada extremo.",
+            "why": "Comprueba el cálculo de la página y su búsqueda de repeticiones: desde la generación 32 la figura se repite cada 3, con 48, 56 y 72 células."
+          },
+          "gun": {
+            "title": "El cañón de planeadores: uno cada 30",
+            "setting": "El cañón de planeadores de Gosper en el plano abierto.",
+            "reads": "Wikipedia en inglés: el cañón de planeadores de Gosper produce su primer planeador en la generación 15 y desde entonces otro cada 30 generaciones; Gardner: el planeador tiene cinco fichas.",
+            "why": "Comprueba cómo reconoce la página el crecimiento: su número crece en cinco, un planeador, cada 30 generaciones."
+          },
+          "soup": {
+            "title": "Una sopa en el toro: 0,02872",
+            "setting": "La sopa de la página en el toro: 30 % vivas, semilla 1970.",
+            "reads": "Cornu y Hilhorst, sopas de densidad 0,3 en toros L×L con los bordes unidos: la densidad en reposo, extrapolada a un toro infinito, es ρ* = 0,02872 ± 0,00001; para densidades iniciales de 0,15 a 0,75 aproximadamente es la misma.",
+            "why": "Comprueba la sopa de la página en su toro más pequeño frente a la densidad de los toros grandes: una sola sopa, por eso la tolerancia es amplia, la mitad; veinte sopas en este toro se dispersan un 17 % en torno a 0,0296, y esta queda por azar a un 0,07 % de la fuente."
+          }
+        }
+      },
+      "symbols": {
+        "conway_v": "velocidad del planeador, células por generación",
+        "conway_d": "células que ha avanzado cuando vuelve a ser él mismo",
+        "conway_p": "generaciones hasta que vuelve a ser él mismo",
+        "conway_c": "velocidad de la luz, una célula por generación",
+        "conway_N": "células vivas",
+        "conway_t": "la generación",
+        "conway_t0": "la generación desde la que está en calma",
+        "conway_P": "la figura, sus células vivas",
+        "conway_rho": "parte del toro que está viva",
+        "conway_rhostar": "la parte en un toro infinito",
+        "conway_WH": "anchura y altura del toro, células"
+      }
+    }
+  }
+}

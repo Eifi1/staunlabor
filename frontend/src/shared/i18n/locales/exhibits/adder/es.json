@@ -1,0 +1,221 @@
+{
+  "experiments": {
+    "adder": {
+      "at": {
+        "switches": "En un tablero hay ocho interruptores en dos filas de cuatro. Cada fila es un número: el interruptor de la derecha vale 1, los siguientes 2, 4 y 8. Abajo hay cinco lámparas, y muestran la suma.",
+        "carry": "En medio no hay nada que sepa qué es un número, solo puertas sencillas. Cada una mira dos hilos y decide si su salida lleva corriente. Donde coinciden dos unos en una posición, pasa un acarreo a la siguiente. Aquí puede verlo correr.",
+        "real": "También un procesador suma con puertas así, solo que con 32 o 64 posiciones en lugar de cuatro, inimaginablemente más deprisa y con atajos para el acarreo que aquí faltan."
+      },
+      "view_row": "Dos filas de cuatro interruptores, debajo cuatro posiciones, el hilo del acarreo y cinco lámparas",
+      "view_place": {
+        "five": "Una posición por dentro: cinco puertas entre tres hilos a la izquierda y dos salidas a la derecha",
+        "nand": "Una posición por dentro: nueve puertas NAND entre tres hilos a la izquierda y dos salidas a la derecha"
+      },
+      "view_count": "Ninguno, uno, dos o tres hilos encendidos, debajo el acarreo y la lámpara como número binario",
+      "view_circuits": "Tres circuitos con dos interruptores y una lámpara cada uno: en serie, en paralelo y como la luz de una escalera",
+      "view_runs": "Dos números binarios al azar, uno sobre otro, debajo una barra por cada acarreo, y las lámparas",
+      "row": {
+        "ninth": "Noveno interruptor, uno más: {{state}}",
+        "switch": "Número {{number}}, interruptor del {{value}}: {{state}}",
+        "place": "Abrir la posición {{value}}",
+        "not_counted": "no cuenta"
+      },
+      "gate": {
+        "xor": "XOR",
+        "and": "AND",
+        "or": "OR"
+      },
+      "count": {
+        "wires": "Hilos",
+        "carry": "Acarreo",
+        "lamp": "Lámpara",
+        "binary": "juntos"
+      },
+      "circuits": {
+        "and": "hacen falta ambos",
+        "or": "basta uno",
+        "xor": "exactamente uno"
+      },
+      "play": {
+        "title": "Ocho interruptores, cinco lámparas",
+        "hint": "Accione los interruptores y siga el acarreo de derecha a izquierda. Un clic en una posición muestra lo que hay dentro.",
+        "again": "Otra vez",
+        "step": "Un paso más",
+        "caption": "Arriba los números A y B, abajo las lámparas, en medio las cuatro posiciones; sus puntos muestran cuántos de sus tres hilos están encendidos. Lo naranja lleva corriente.",
+        "caption_signed": "Los mismos interruptores y lámparas, leídos de otro modo: la posición de la izquierda vale −8, y la quinta lámpara no cuenta.",
+        "place_caption": {
+          "five": "La posición {{value}} por dentro. =1: está encendida exactamente una de las dos entradas. &: lo están ambas. ≥1: lo está al menos una. c viene de la derecha, c′ sigue hacia la izquierda.",
+          "nand": "La posición {{value}} hecha de puertas todas iguales. Cada una está apagada solo si sus dos entradas están encendidas; el circulito significa «no»."
+        },
+        "status": {
+          "running": "Paso {{step}}: las lámparas muestran ahora {{value}}.",
+          "sum": "{{sum}} = {{total}}.",
+          "over": "{{sum}} = {{total}}. Sin la quinta lámpara pondría {{shown}}.",
+          "signed": "Leído con signo: {{sum}} = {{total}}. Las cuatro lámparas aciertan.",
+          "signed_over": "Leído con signo: {{sum}} = {{total}}. Pero cuatro posiciones solo llegan de −8 a 7, y las lámparas muestran {{shown}}."
+        },
+        "longest": "1111 + 0001",
+        "negate": "Convertir B en −B",
+        "clear": "Todo apagado",
+        "signed": "Leer con signo",
+        "signed_hint": "Los mismos hilos, la posición izquierda vale −8. Así cuatro interruptores representan de −8 a 7.",
+        "place": "Posición abierta",
+        "build": "Una posición consta de",
+        "builds": {
+          "five": "cinco puertas",
+          "nand": "nueve NAND"
+        },
+        "steps": "Pasos",
+        "steps_note": "desde el último cambio",
+        "carries": "Acarreos",
+        "carries_note": "posiciones que pasan un uno",
+        "gates": "Puertas",
+        "gates_note": {
+          "five": "cinco por posición",
+          "nand": "nueve por posición"
+        }
+      },
+      "wide": {
+        "title": "¿Y con 64 posiciones?",
+        "hint": "Ensanche la fila y sortee números nuevos. ¿Hasta dónde llega el acarreo más largo?",
+        "again": "Números nuevos",
+        "rows": "A, B, los acarreos y la suma",
+        "caption": "Una celda llena es un 1. Cada barra es un acarreo: nace donde ambos números tienen un 1 y corre hacia la izquierda mientras haya exactamente un 1. La gruesa es la más larga.",
+        "width": "Posiciones",
+        "width_hint": "Cuántos interruptores tiene cada número.",
+        "status": "Posiciones que recorre el acarreo más largo: {{longest}}. El número mayor con estos interruptores: {{largest}}.",
+        "status_none": "Estos dos números no provocan ningún acarreo. El número mayor con estos interruptores: {{largest}}.",
+        "longest": "Acarreo más largo",
+        "longest_note": "en posiciones, estos dos números",
+        "mean": "En promedio",
+        "mean_note": "sobre todos los pares de números",
+        "gates": "Puertas",
+        "steps": "Pasos, como mucho",
+        "steps_note": "una puerta tras otra"
+      },
+      "chart": {
+        "worst": "peor caso",
+        "mean": "promedio sobre todos los pares de números",
+        "axis_run": "acarreo más largo (posiciones)",
+        "axis_places": "posiciones",
+        "caption": "Hasta dónde llega el acarreo más largo: en el peor caso por todas las posiciones, en promedio solo por unas pocas. La línea vertical es la anchura elegida."
+      },
+      "model": {
+        "intro": "Un interruptor solo conoce encendido y apagado, es decir, 1 y 0. Para que de ahí salgan números, cada interruptor vale el doble que su vecino de la derecha:",
+        "value": "El valor de un número es la suma de las posiciones cuyo interruptor está encendido. 0110 es 4 + 2 = 6.",
+        "half_intro": "Dos cifras juntas dan 0, 1 o 2. Dos puertas lo escriben en binario; se llaman semisumador:",
+        "half": "La lámpara luce si exactamente una de las dos cifras es 1. Si lo son ambas, queda apagada, y el 2 pasa como acarreo a la posición siguiente.",
+        "full": "De la derecha llega además un acarreo. Un segundo semisumador lo recoge, y una puerta OR transmite lo que acarree cualquiera de los dos.",
+        "full_numbers": "Los dos semisumadores nunca acarrean a la vez: si g = 1, entonces x = 0. Así s y c′ contienen siempre el número de unos, de 0 a 3, en binario.",
+        "nand": "Basta un solo tipo de puerta. Una NAND está apagada solo si sus dos entradas están encendidas, y cuatro de ellas forman una XOR.",
+        "nand_numbers": "Dos XOR de cuatro NAND cada una y una novena para el acarreo forman la posición completa; cuatro posiciones necesitan así 36 puertas en vez de 20.",
+        "row": "En la fila, el acarreo de cada posición es el tercer hilo de la siguiente. El último, la quinta lámpara, vale 16.",
+        "row_numbers": "5 + 11 = 16: aquí acarrean todas las posiciones. Sin la quinta lámpara, las otras cuatro muestran 0: cuentan como un cuentakilómetros, y después de 15 vuelve el 0.",
+        "delay": "Cada puerta tarda un paso. Con cinco puertas por posición, el camino más largo pasa por tres puertas en la primera posición y por dos en cada una de las demás.",
+        "delay_numbers": "Son 9 pasos con cuatro posiciones y 65 con 32; con nueve NAND por posición son 12 para cuatro posiciones. 1111 + 0001 tarda 8 con cinco puertas por posición, y por el camino las lámparas muestran 14, 12, 8 y 0 antes de llegar a 16. Quien lea el resultado tiene que esperar, pues, el peor caso. Por eso los procesadores calculan los acarreos por adelantado con puertas adicionales (Weinberger y Smith, 1958).",
+        "signed": "Para los números negativos no hace falta otro circuito. Basta con que la posición más alta cuente en negativo, y −B se obtiene cambiando todos los interruptores de B y sumando 1.",
+        "signed_numbers": "Así 1111 es −1, pues 1111 + 0001 da 0000. Para 7 − 3 la fila calcula 0111 + 1100 + 1 y muestra 4. Con 7 + 1 muestra −8: el 8 ya no cabe en cuatro posiciones.",
+        "mean": "Un acarreo nace donde ambas cifras son 1 y sigue donde lo es exactamente una. Por eso la probabilidad de una cadena de v posiciones se reduce a la mitad con cada una más.",
+        "mean_numbers": "En promedio sobre todos los pares de números, el acarreo más largo recorre 1,2 posiciones con 4, 4,62 con 40 y 5,3 con 64. El doble de posiciones cuesta en promedio más o menos una más. Así lo calcularon Burks, Goldstine y von Neumann en 1946 para la máquina de 40 posiciones que proyectaban.",
+        "history": "Leibniz publicó el cálculo con 0 y 1 en 1703. Esta página empieza con su primer ejemplo, 110 + 111 = 1101. En 1937 Claude Shannon mostró en su tesis de máster en el MIT que los circuitos de conmutación obedecen a las reglas de la lógica, y diseñó con ellas un sumador eléctrico de relés. Por la misma época George Stibitz construyó uno de una sola posición en la mesa de su cocina, con relés desechados."
+      },
+      "computed": {
+        "system": "Aquí no se integra nada. El estado es una lista de ceros y unos, uno por puerta. En cada paso todas las puertas miran a la vez cómo estaban sus entradas hace un momento:",
+        "step": "Cuando ya no cambia nada, la fila está en reposo. Como ningún hilo vuelve atrás, siempre llega a él, aunque usted accione otro interruptor por el camino.",
+        "wide": "Los números más anchos vienen de un generador de azar sencillo, cada cifra 0 o 1 con la misma probabilidad. El promedio no se sortea, sino que se calcula sobre todos los pares de números con la fórmula de p.",
+        "left_out": "Se ha omitido: las tensiones, y que puertas distintas tardan tiempos distintos; los atajos para el acarreo; el reloj que espera a que las lámparas acierten; la multiplicación. Un paso dura aquí 0,6 segundos para que se vea."
+      },
+      "sweet": {
+        "count": "Una posición no sabe qué está calculando. Solo cuenta cuántos de sus tres hilos están encendidos y escribe ese número en binario: a la derecha la lámpara, a la izquierda el acarreo. Con uno o tres hilos luce la lámpara; desde dos, el acarreo sigue. De todo lo demás se encarga la fila.",
+        "count_caption": "Está enmarcado lo que cuenta la posición abierta {{value}} cuando la fila está en reposo.",
+        "wiring": "Y las propias puertas son interruptores. Dos en serie dejan pasar la corriente solo si ambos están cerrados. Dos en paralelo, si lo está uno. La tercera la conoce de la escalera: un interruptor abajo y otro arriba, y cada uno de ellos cambia la luz.",
+        "wiring_caption": "a y b están como en la posición abierta. En la escalera, la luz luce cuando los dos interruptores están en posiciones distintas.",
+        "relay": "Solo falta que un circuito accione el interruptor del siguiente. Eso lo hace un relé, un interruptor con electroimán, y hoy un transistor. Por cierto, «Todas las lámparas encendidas» tampoco necesita más que saber si es par o impar, y así reconoce el fallo «Un error que se delata solo»."
+      },
+      "symbols": {
+        "A": "valor del número A",
+        "aj": "cifra en la posición j, 0 o 1; j = 0 está a la derecha del todo",
+        "n": "número de posiciones",
+        "ab": "las dos cifras de esta posición, 0 o 1",
+        "x": "1 si exactamente una de las dos es 1",
+        "g": "1 si ambas son 1",
+        "xor": "XOR, la o exclusiva: 1 si las dos son distintas",
+        "c": "acarreo que llega de la derecha",
+        "s": "lámpara de esta posición",
+        "c1": "acarreo a la posición siguiente",
+        "or": "OR: 1 si al menos una de las dos es 1",
+        "nand": "NAND: 0 solo si ambas son 1, si no 1",
+        "h": "salida de la primera de las cuatro NAND",
+        "AB": "los dos números de los interruptores",
+        "c0": "noveno interruptor: uno más o no",
+        "cn": "último acarreo, la quinta lámpara",
+        "S": "número en las lámparas bajo las posiciones",
+        "T": "pasos necesarios como mucho con cinco puertas por posición, una puerta un paso",
+        "Apm": "valor de las mismas cifras, leídas con signo",
+        "Bbar": "B con todos los interruptores cambiados",
+        "mod": "iguales salvo múltiplos de 2 elevado a n, que lleva el último acarreo",
+        "an": "acarreo más largo en posiciones, en promedio sobre todos los pares de números de n posiciones",
+        "pn": "probabilidad de que un acarreo recorra v posiciones o más; 0 si v es mayor que n",
+        "v": "longitud de un acarreo en posiciones",
+        "y": "salida de la puerta i, 0 o 1",
+        "uw": "sus dos entradas: interruptores o salidas de otras puertas",
+        "f": "su regla: AND, OR, XOR o NAND",
+        "k": "paso"
+      }
+    },
+    "checks": {
+      "cases": {
+        "adder": {
+          "leibniz": {
+            "title": "Leibniz, 1703: 101 + 1011",
+            "setting": "A = 5, B = 11.",
+            "reads": "Leibniz escribe 5 + 11 en ceros y unos, uno debajo de otro, y obtiene 10000, es decir, 16.",
+            "why": "Comprueba la fila entera con un ejemplo impreso en el que acarrean todas las posiciones. Leibniz puso un punto debajo de cada una."
+          },
+          "shannon": {
+            "title": "La regla de Shannon para una posición",
+            "setting": "Los ocho estados de los tres hilos; está puesto el último, los tres encendidos.",
+            "reads": "Según Shannon, la cifra de la suma es 1 si lo son exactamente una o las tres cifras, y el acarreo es 1 si lo son dos o tres. En los ocho casos se cumple.",
+            "why": "Comprueba por completo una sola posición; no hay más estados que estos ocho."
+          },
+          "nine_nand": {
+            "title": "Una posición de nueve NAND",
+            "setting": "Una posición consta de: nueve NAND.",
+            "reads": "Cuatro NAND para cada XOR y una para el acarreo, en total nueve (Wikipedia).",
+            "why": "Comprueba la segunda construcción: sus puertas solo se cuentan si cuenta bien en los ocho estados y de verdad no contiene más que NAND."
+          },
+          "sixty_five": {
+            "title": "32 posiciones: 65 pasos",
+            "setting": "32 posiciones.",
+            "reads": "Tres puertas en la primera posición y dos en cada una de las otras 31 son 65 (Wikipedia).",
+            "why": "Comprueba el recorrido del acarreo: la página acciona el interruptor menos favorable y cuenta los pasos hasta el reposo, sin usar la fórmula."
+          },
+          "minus_one": {
+            "title": "−1 + 3 = 2",
+            "setting": "A = 1111, B = 0011, leído con signo.",
+            "reads": "1111 + 0011 da 10010. Sin la quinta posición queda 0010, es decir, 2 (Wikipedia).",
+            "why": "Comprueba la lectura con signo: sin él pondría 15 + 3 = 18."
+          },
+          "average": {
+            "title": "40 posiciones: 4,62 en promedio",
+            "setting": "40 posiciones.",
+            "reads": "Burks, Goldstine y von Neumann dan 4,62 como promedio del acarreo más largo con 40 posiciones.",
+            "why": "Comprueba la curva de la segunda tarjeta con la cifra del informe de 1946. La página calcula 4,619; el informe da dos decimales."
+          }
+        }
+      },
+      "symbols": {
+        "adder_two": "leído como número binario",
+        "adder_abc": "las dos cifras de la posición y el acarreo de la derecha",
+        "adder_s": "lámpara de la posición",
+        "adder_c1": "acarreo a la posición siguiente",
+        "adder_wires": "las dos entradas de una puerta, 0 o 1",
+        "adder_nand": "NAND: no ambas",
+        "adder_T": "pasos necesarios como mucho",
+        "adder_n": "número de posiciones",
+        "adder_an": "acarreo más largo en posiciones, en promedio sobre todos los pares de números",
+        "adder_pn": "probabilidad de que un acarreo recorra v posiciones o más"
+      }
+    }
+  }
+}

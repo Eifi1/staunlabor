@@ -1,0 +1,221 @@
+{
+  "experiments": {
+    "adder": {
+      "at": {
+        "switches": "Sur une planche se trouvent huit interrupteurs en deux rangées de quatre. Chaque rangée est un nombre : l’interrupteur tout à droite vaut 1, les suivants 2, 4 et 8. En bas, cinq lampes montrent la somme.",
+        "carry": "Entre les deux, rien ne sait ce qu’est un nombre ; il n’y a que des portes toutes simples. Chacune regarde deux fils et décide si sa sortie conduit le courant. Là où deux uns se rencontrent, une retenue passe au rang suivant. Vous pouvez ici la regarder courir.",
+        "real": "Un processeur additionne lui aussi avec de telles portes, mais sur 32 ou 64 rangs au lieu de quatre, incomparablement plus vite, et avec des raccourcis pour la retenue qui manquent ici."
+      },
+      "view_row": "Deux rangées de quatre interrupteurs, dessous quatre rangs, le fil de la retenue et cinq lampes",
+      "view_place": {
+        "five": "Un rang vu de l’intérieur : cinq portes entre trois fils à gauche et deux sorties à droite",
+        "nand": "Un rang vu de l’intérieur : neuf portes NAND entre trois fils à gauche et deux sorties à droite"
+      },
+      "view_count": "Aucun, un, deux ou trois fils allumés, dessous la retenue et la lampe comme nombre binaire",
+      "view_circuits": "Trois circuits avec deux interrupteurs et une lampe chacun : en série, en parallèle et comme l’éclairage d’un escalier",
+      "view_runs": "Deux nombres binaires tirés au sort, l’un sous l’autre, dessous une barre par retenue, et les lampes",
+      "row": {
+        "ninth": "Neuvième interrupteur, un de plus : {{state}}",
+        "switch": "Nombre {{number}}, interrupteur du {{value}} : {{state}}",
+        "place": "Ouvrir le rang {{value}}",
+        "not_counted": "non compté"
+      },
+      "gate": {
+        "xor": "XOR",
+        "and": "AND",
+        "or": "OR"
+      },
+      "count": {
+        "wires": "Fils",
+        "carry": "Retenue",
+        "lamp": "Lampe",
+        "binary": "ensemble"
+      },
+      "circuits": {
+        "and": "il faut les deux",
+        "or": "un seul suffit",
+        "xor": "exactement un"
+      },
+      "play": {
+        "title": "Huit interrupteurs, cinq lampes",
+        "hint": "Basculez des interrupteurs et suivez la retenue de droite à gauche. Un clic sur un rang montre ce qu’il contient.",
+        "again": "Encore une fois",
+        "step": "Une étape de plus",
+        "caption": "En haut les nombres A et B, en bas les lampes, entre les deux les quatre rangs ; leurs points montrent combien de leurs trois fils sont allumés. Ce qui est orange conduit le courant.",
+        "caption_signed": "Les mêmes interrupteurs et lampes, lus autrement : le rang tout à gauche vaut −8, et la cinquième lampe ne compte pas.",
+        "place_caption": {
+          "five": "Le rang {{value}} vu de l’intérieur. =1 : exactement une des deux entrées est allumée. & : les deux le sont. ≥1 : une au moins l’est. c vient de la droite, c′ continue vers la gauche.",
+          "nand": "Le rang {{value}} fait de portes toutes pareilles. Chacune n’est éteinte que si ses deux entrées sont allumées ; le petit cercle signifie « non »."
+        },
+        "status": {
+          "running": "Étape {{step}} : les lampes montrent en ce moment {{value}}.",
+          "sum": "{{sum}} = {{total}}.",
+          "over": "{{sum}} = {{total}}. Sans la cinquième lampe, on lirait {{shown}}.",
+          "signed": "Lu avec un signe : {{sum}} = {{total}}. Les quatre lampes ont raison.",
+          "signed_over": "Lu avec un signe : {{sum}} = {{total}}. Mais quatre rangs ne vont que de −8 à 7, et les lampes montrent {{shown}}."
+        },
+        "longest": "1111 + 0001",
+        "negate": "Changer B en −B",
+        "clear": "Tout éteindre",
+        "signed": "Lire avec un signe",
+        "signed_hint": "Les mêmes fils, le rang de gauche vaut −8. Quatre interrupteurs vont ainsi de −8 à 7.",
+        "place": "Rang ouvert",
+        "build": "Un rang se compose de",
+        "builds": {
+          "five": "cinq portes",
+          "nand": "neuf NAND"
+        },
+        "steps": "Étapes",
+        "steps_note": "depuis le dernier basculement",
+        "carries": "Retenues",
+        "carries_note": "rangs qui transmettent un un",
+        "gates": "Portes",
+        "gates_note": {
+          "five": "cinq par rang",
+          "nand": "neuf par rang"
+        }
+      },
+      "wide": {
+        "title": "Et avec 64 rangs ?",
+        "hint": "Élargissez la rangée et tirez de nouveaux nombres. Jusqu’où court la plus longue retenue ?",
+        "again": "Nouveaux nombres",
+        "rows": "A, B, les retenues et la somme",
+        "caption": "Une case pleine est un 1. Chaque barre est une retenue : elle naît là où les deux nombres ont un 1 et court vers la gauche tant qu’il y a exactement un 1. L’épaisse est la plus longue.",
+        "width": "Rangs",
+        "width_hint": "Combien d’interrupteurs a chaque nombre.",
+        "status": "Rangs que parcourt la plus longue retenue : {{longest}}. Le plus grand nombre avec ces interrupteurs : {{largest}}.",
+        "status_none": "Ces deux nombres ne déclenchent aucune retenue. Le plus grand nombre avec ces interrupteurs : {{largest}}.",
+        "longest": "Plus longue retenue",
+        "longest_note": "en rangs, ces deux nombres",
+        "mean": "En moyenne",
+        "mean_note": "sur toutes les paires de nombres",
+        "gates": "Portes",
+        "steps": "Étapes, au plus",
+        "steps_note": "une porte après l’autre"
+      },
+      "chart": {
+        "worst": "pire cas",
+        "mean": "moyenne sur toutes les paires de nombres",
+        "axis_run": "plus longue retenue (rangs)",
+        "axis_places": "rangs",
+        "caption": "Jusqu’où court la plus longue retenue : dans le pire cas à travers tous les rangs, en moyenne à travers quelques-uns seulement. Le trait vertical est la largeur choisie."
+      },
+      "model": {
+        "intro": "Un interrupteur ne connaît que allumé et éteint, donc 1 et 0. Pour en faire des nombres, chaque interrupteur vaut le double de son voisin de droite :",
+        "value": "La valeur d’un nombre est la somme des rangs dont l’interrupteur est allumé. 0110 vaut 4 + 2 = 6.",
+        "half_intro": "Deux chiffres font ensemble 0, 1 ou 2. Deux portes l’écrivent en binaire ; on les appelle un demi-additionneur :",
+        "half": "La lampe brille si exactement un des deux chiffres est 1. S’ils le sont tous les deux, elle reste éteinte, et le 2 passe comme retenue au rang suivant.",
+        "full": "De la droite arrive encore une retenue. Un second demi-additionneur la prend en compte, et une porte OR transmet ce que l’un ou l’autre retient.",
+        "full_numbers": "Les deux demi-additionneurs ne retiennent jamais en même temps : si g = 1, alors x = 0. Ainsi s et c′ contiennent toujours le nombre de uns, de 0 à 3, en binaire.",
+        "nand": "Une seule sorte de porte suffit. Une NAND n’est éteinte que si ses deux entrées sont allumées, et quatre d’entre elles font une XOR.",
+        "nand_numbers": "Deux XOR de quatre NAND chacune et une neuvième pour la retenue forment le rang entier ; quatre rangs demandent alors 36 portes au lieu de 20.",
+        "row": "Dans la rangée, la retenue de chaque rang devient le troisième fil du suivant. La dernière, la cinquième lampe, vaut 16.",
+        "row_numbers": "5 + 11 = 16 : ici, chaque rang a une retenue. Sans la cinquième lampe, les quatre autres montrent 0 : elles comptent comme un compteur kilométrique, et après 15 revient 0.",
+        "delay": "Chaque porte prend une étape. Avec cinq portes par rang, le plus long chemin traverse trois portes au premier rang et deux à chacun des suivants.",
+        "delay_numbers": "Cela fait 9 étapes pour quatre rangs et 65 pour 32 ; avec neuf NAND par rang, c’est 12 pour quatre rangs. 1111 + 0001 en demande 8 avec cinq portes par rang, et en route les lampes montrent 14, 12, 8 et 0 avant que 16 s’affiche. Qui lit le résultat doit donc attendre le pire cas. C’est pourquoi les processeurs calculent les retenues à l’avance avec des portes supplémentaires (Weinberger et Smith, 1958).",
+        "signed": "Les nombres négatifs ne demandent pas d’autre circuit. On fait seulement compter négativement le rang le plus haut, et −B s’obtient en basculant tous les interrupteurs de B et en ajoutant 1.",
+        "signed_numbers": "Ainsi 1111 vaut −1, car 1111 + 0001 donne 0000. Pour 7 − 3, la rangée calcule 0111 + 1100 + 1 et montre 4. Pour 7 + 1, elle montre −8 : le 8 n’a plus de place sur quatre rangs.",
+        "mean": "Une retenue naît là où les deux chiffres sont 1 et continue là où exactement un l’est. La probabilité d’une chaîne de v rangs diminue donc de moitié à chaque rang de plus.",
+        "mean_numbers": "En moyenne sur toutes les paires de nombres, la plus longue retenue parcourt 1,2 rang pour 4 rangs, 4,62 pour 40 et 5,3 pour 64. Deux fois plus de rangs en coûtent en moyenne environ un de plus. C’est ce qu’ont calculé Burks, Goldstine et von Neumann en 1946 pour la machine de 40 rangs qu’ils projetaient.",
+        "history": "Leibniz a publié le calcul avec 0 et 1 en 1703. Cette page s’ouvre sur son premier exemple, 110 + 111 = 1101. En 1937, Claude Shannon montra dans son mémoire de master au MIT que les circuits de commutation obéissent aux règles de la logique, et conçut avec elles un additionneur électrique à relais. Vers la même époque, George Stibitz en construisit un d’un seul rang sur la table de sa cuisine, avec des relais mis au rebut."
+      },
+      "computed": {
+        "system": "Ici, rien n’est intégré. L’état est une liste de zéros et de uns, un par porte. À chaque étape, toutes les portes regardent en même temps ce qu’étaient leurs entrées l’instant d’avant :",
+        "step": "Quand plus rien ne change, la rangée est au repos. Comme aucun fil ne revient en arrière, elle y arrive toujours, même si vous basculez encore un interrupteur en route.",
+        "wide": "Les nombres plus larges viennent d’un simple générateur aléatoire, chaque chiffre valant 0 ou 1 avec la même probabilité. La moyenne n’est pas tirée au sort, mais calculée sur toutes les paires de nombres avec la formule de p.",
+        "left_out": "Laissés de côté : les tensions, et le fait que des portes différentes prennent des temps différents ; les raccourcis pour la retenue ; l’horloge qui attend que les lampes aient raison ; la multiplication. Une étape dure ici 0,6 seconde, pour qu’on la voie."
+      },
+      "sweet": {
+        "count": "Un rang ne sait pas ce qu’il calcule. Il compte seulement combien de ses trois fils sont allumés et écrit ce nombre en binaire : à droite la lampe, à gauche la retenue. Avec un ou trois fils, la lampe brille ; à partir de deux, la retenue continue. La rangée se charge de tout le reste.",
+        "count_caption": "Le cadre montre ce que compte le rang ouvert {{value}} une fois la rangée au repos.",
+        "wiring": "Et les portes elles-mêmes sont des interrupteurs. Deux en série ne laissent passer le courant que si les deux sont fermés. Deux en parallèle, si l’un est fermé. La troisième, vous la connaissez de l’escalier : un interrupteur en bas, un en haut, et chacun des deux change la lumière.",
+        "wiring_caption": "a et b sont comme dans le rang ouvert. Dans l’escalier, la lumière brille quand les deux interrupteurs sont dans des positions différentes.",
+        "relay": "Il ne manque plus qu’un circuit qui bascule l’interrupteur du suivant. C’est ce que fait un relais, un interrupteur avec un électroaimant, et aujourd’hui un transistor. D’ailleurs, « Toutes les lampes allumées » n’a pas besoin non plus d’autre chose que pair ou impair, et c’est à cela que « Une erreur qui se trahit » reconnaît la faute."
+      },
+      "symbols": {
+        "A": "valeur du nombre A",
+        "aj": "chiffre au rang j, 0 ou 1 ; j = 0 est tout à droite",
+        "n": "nombre de rangs",
+        "ab": "les deux chiffres de ce rang, 0 ou 1",
+        "x": "1 si exactement un des deux est 1",
+        "g": "1 si les deux sont 1",
+        "xor": "XOR, le ou exclusif : 1 si les deux diffèrent",
+        "c": "retenue qui vient de la droite",
+        "s": "lampe de ce rang",
+        "c1": "retenue vers le rang suivant",
+        "or": "OR : 1 si au moins un des deux est 1",
+        "nand": "NAND : 0 seulement si les deux sont 1, sinon 1",
+        "h": "sortie de la première des quatre NAND",
+        "AB": "les deux nombres des interrupteurs",
+        "c0": "neuvième interrupteur : un de plus ou non",
+        "cn": "dernière retenue, la cinquième lampe",
+        "S": "nombre sur les lampes sous les rangs",
+        "T": "étapes nécessaires au plus avec cinq portes par rang, une porte une étape",
+        "Apm": "valeur des mêmes chiffres, lus avec un signe",
+        "Bbar": "B avec tous les interrupteurs basculés",
+        "mod": "égaux à des multiples de 2 puissance n près, que porte la dernière retenue",
+        "an": "plus longue retenue en rangs, en moyenne sur toutes les paires de nombres de n rangs",
+        "pn": "probabilité qu’une retenue parcoure v rangs ou plus ; 0 si v est plus grand que n",
+        "v": "longueur d’une retenue en rangs",
+        "y": "sortie de la porte i, 0 ou 1",
+        "uw": "ses deux entrées : interrupteurs ou sorties d’autres portes",
+        "f": "sa règle : AND, OR, XOR ou NAND",
+        "k": "étape"
+      }
+    },
+    "checks": {
+      "cases": {
+        "adder": {
+          "leibniz": {
+            "title": "Leibniz, 1703 : 101 + 1011",
+            "setting": "A = 5, B = 11.",
+            "reads": "Leibniz écrit 5 + 11 en zéros et en uns, l’un sous l’autre, et obtient 10000, donc 16.",
+            "why": "Vérifie toute la rangée sur un exemple imprimé où chaque rang a une retenue. Leibniz a mis un point sous chacun."
+          },
+          "shannon": {
+            "title": "La règle de Shannon pour un rang",
+            "setting": "Les huit états des trois fils ; est réglé le dernier, les trois allumés.",
+            "reads": "D’après Shannon, le chiffre de la somme est 1 si exactement un ou les trois chiffres sont 1, et la retenue est 1 si deux ou trois le sont. C’est vrai dans les huit cas.",
+            "why": "Vérifie complètement un seul rang ; il n’y a pas d’autres états que ces huit."
+          },
+          "nine_nand": {
+            "title": "Un rang fait de neuf NAND",
+            "setting": "Un rang se compose de : neuf NAND.",
+            "reads": "Quatre NAND pour chaque XOR et une pour la retenue, neuf en tout (Wikipédia).",
+            "why": "Vérifie la seconde construction : ses portes ne sont comptées que si elle compte juste dans les huit états et ne contient vraiment que des NAND."
+          },
+          "sixty_five": {
+            "title": "32 rangs : 65 étapes",
+            "setting": "32 rangs.",
+            "reads": "Trois portes au premier rang et deux à chacun des 31 autres font 65 (Wikipédia).",
+            "why": "Vérifie la course de la retenue : la page bascule l’interrupteur le moins favorable et compte les étapes jusqu’au repos, sans utiliser la formule."
+          },
+          "minus_one": {
+            "title": "−1 + 3 = 2",
+            "setting": "A = 1111, B = 0011, lus avec un signe.",
+            "reads": "1111 + 0011 donne 10010. Sans le cinquième rang, il reste 0010, donc 2 (Wikipédia).",
+            "why": "Vérifie la lecture avec un signe : sans lui, on lirait 15 + 3 = 18."
+          },
+          "average": {
+            "title": "40 rangs : 4,62 en moyenne",
+            "setting": "40 rangs.",
+            "reads": "Burks, Goldstine et von Neumann donnent 4,62 comme moyenne de la plus longue retenue pour 40 rangs.",
+            "why": "Vérifie la courbe de la seconde carte avec le chiffre du rapport de 1946. La page calcule 4,619 ; le rapport donne deux décimales."
+          }
+        }
+      },
+      "symbols": {
+        "adder_two": "lu comme nombre binaire",
+        "adder_abc": "les deux chiffres du rang et la retenue de droite",
+        "adder_s": "lampe du rang",
+        "adder_c1": "retenue vers le rang suivant",
+        "adder_wires": "les deux entrées d’une porte, 0 ou 1",
+        "adder_nand": "NAND : pas les deux",
+        "adder_T": "étapes nécessaires au plus",
+        "adder_n": "nombre de rangs",
+        "adder_an": "plus longue retenue en rangs, en moyenne sur toutes les paires de nombres",
+        "adder_pn": "probabilité qu’une retenue parcoure v rangs ou plus"
+      }
+    }
+  }
+}

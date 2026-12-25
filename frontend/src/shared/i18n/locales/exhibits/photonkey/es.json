@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "photonkey": {
+      "at": {
+        "photons": "Anna envía a Ben una clave secreta, una serie de ceros y unos al azar. Cada cifra va en una sola partícula de luz, un fotón: en la dirección en que vibra.",
+        "crosses": "Para ello Anna tiene dos cruces de filtros: + para horizontal y vertical, × para las dos inclinadas. Ben no sabe cuál toma ella y elige la suya al azar. Después los dos dicen abiertamente qué cruz tenían, pero no qué cifra. Si era la misma, se quedan con la cifra.",
+        "you": "Usted está en medio y espía. Lea un fotón y envíelo de nuevo. Al final Anna y Ben comparan en voz alta una parte de sus cifras, y entonces se ve si usted ha dejado huellas."
+      },
+      "view_scene": "Un fotón de camino de Anna a Ben pasando por la espía, con los filtros y las cifras; debajo, los bits comparados",
+      "view_table": "Tabla de los últimos fotones: filtro y bit de Anna, de la espía y de Ben, y en qué quedaron",
+      "view_errors": "Proporción de bits erróneos según el ángulo del filtro espía: sube para +, baja para ×, en promedio siempre 25 %",
+      "view_left": "Lo que queda de la clave según la proporción de bits erróneos: de 100 % a nada en 11 %",
+      "scene": {
+        "anna": "Anna",
+        "listener": "Espía",
+        "ben": "Ben",
+        "bit": "Bit {{bit}}",
+        "passes": "deja pasar",
+        "dropped": "Cruces distintas: el bit se descarta.",
+        "same": "Misma cruz, mismo bit.",
+        "wrong": "Misma cruz y, aun así, ¡bits distintos!"
+      },
+      "table": {
+        "anna_filter": "Anna: cruz",
+        "anna_bit": "Anna: bit",
+        "listener_filter": "Espía: filtro",
+        "listener_bit": "Espía: bit",
+        "ben_filter": "Ben: cruz",
+        "ben_bit": "Ben: bit",
+        "result": "Comparación",
+        "caption": "Los últimos ocho fotones, el más reciente a la derecha. Sombreados, aquellos en que Anna y Ben tenían la misma cruz. ✓: mismo bit, ✗: bit distinto, punto: descartado."
+      },
+      "errors": {
+        "upright": "bits con +",
+        "slanted": "bits con ×",
+        "mean": "todos juntos",
+        "axis": "Ángulo del filtro espía respecto a +",
+        "caption": "Cuántos de los bits guardados son erróneos si la espía lee todos los fotones, según el ángulo de su filtro. 0° es +, 45° es ×."
+      },
+      "left": {
+        "axis": "Proporción de bits erróneos",
+        "limit": "11 %: se acabó",
+        "all": "todo espiado",
+        "caption": "Qué proporción de los bits queda como clave secreta, según la demostración de Shor y Preskill. Con 5 % de errores es todavía 43 %; a partir de 11 %, nada."
+      },
+      "play": {
+        "title": "Espiar en la línea",
+        "hint": "Lea el próximo fotón con + o con ×, o déjelo pasar. O envíe muchos y deje que la espía trabaje según sus ajustes.",
+        "burst": "{{photons}} de golpe",
+        "caption": "La flecha doble muestra cómo vibra el fotón: horizontal o inclinada hacia arriba a la derecha significa 0, vertical o inclinada hacia arriba a la izquierda significa 1. Las casillas son los bits comparados en voz alta: una marca si son iguales, una cruz sobre rojo si son distintos.",
+        "hand": "El próximo fotón",
+        "hands": {
+          "upright": "leer con +",
+          "slanted": "leer con ×",
+          "pass": "dejar pasar"
+        },
+        "filter": "Filtro de la espía",
+        "filters": {
+          "coin": "+ o × a cara o cruz",
+          "fixed": "ángulo fijo"
+        },
+        "filter_deg": "Ángulo de su filtro",
+        "filter_deg_hint": "0° es la cruz +, 45° la cruz ×. La marca, 22,5°, está justo en medio.",
+        "read_pct": "Fotones espiados",
+        "read_pct_hint": "Qué proporción de los fotones lee la espía. Los demás los deja intactos.",
+        "compared": "Bits comparados en voz alta",
+        "compared_hint": "Tantos de los bits guardados se dicen Anna y Ben abiertamente. Después ya no son secretos; la clave se hace con los demás.",
+        "noise_pct": "Errores de la línea",
+        "noise_pct_hint": "Tantos bits de cada cien invierte la propia línea. La marca, 11 %, es el límite para una clave secreta.",
+        "theory": "Según la teoría",
+        "error": "Erróneos entre los bits guardados",
+        "once": "Todos los comparados iguales: una vez de cada",
+        "tries": "casos",
+        "learned": "Lo que sabe de cada bit guardado",
+        "bit": "bit",
+        "key_left": "Queda como clave",
+        "status": {
+          "none": "Aún no hay ningún fotón en camino.",
+          "waiting": "Enviados: {{sent}}. Anna y Ben aún no han tenido nunca la misma cruz.",
+          "clean": "Comparados: {{compared}}, ninguna diferencia. Si alguien lee todos los fotones, eso ocurre como mucho en un caso de cada {{odds}}.",
+          "caught": "Comparados: {{compared}}, distintos: {{wrong}}. Esta línea no comete errores propios, así que alguien ha espiado. La clave se desecha.",
+          "high": "Comparados: {{compared}}, distintos: {{wrong}}, es decir {{rate}} %. Es más de 11 %: la clave se desecha, sea culpa de la línea o de la espía.",
+          "low": "Comparados: {{compared}}, distintos: {{wrong}}, es decir {{rate}} %. No se ve si fue la línea o la espía. Anna y Ben suponen lo peor y acortan la clave."
+        }
+      },
+      "model": {
+        "intro": "Un filtro hace al fotón una pregunta con dos respuestas posibles: ¿a lo largo o a través? Después el fotón vibra tal como ha respondido; lo que había antes se pierde.",
+        "pass": "La probabilidad de que un fotón salga a lo largo del filtro. Si la cruz está bien puesta, la respuesta es segura. Si está desviada 45°, es como tirar una moneda.",
+        "sift": "Anna y Ben eligen sus cruces por separado, así que en promedio coinciden en uno de cada dos fotones. Sin espía y sin errores de la línea, todos esos bits concuerdan.",
+        "quarter": "La proporción de erróneos entre los bits guardados si la espía lee todos los fotones. El primer sumando vale para los bits con +, el segundo para los bits con ×; juntos dan lo mismo con cualquier ángulo (deducido). Si una moneda decide entre + y ×, es también una cuarta parte.",
+        "unseen": "La probabilidad de que n bits comparados concuerden todos aunque se haya leído cada fotón.",
+        "unseen_numbers": "Con 20 bits son 3 casos de cada 1000; con 72 bits, uno solo de cada mil millones. Nunca queda del todo excluido.",
+        "noise": "Una línea real también comete errores propios, y a un bit erróneo nadie le ve de dónde viene. Anna y Ben suponen lo peor: todos los errores son de la espía. Corrigen los errores y acortan la clave hasta que ella no sabe casi nada de ella.",
+        "left": "Esta proporción de los bits queda como clave secreta, según la demostración de Peter Shor y John Preskill (2000). Con 11 % de errores es cero.",
+        "fibre": "En el vidrio se pierde la mayoría de los fotones. En 2018 un grupo en torno a la Universidad de Ginebra comunicó una clave así a través de 421 km de fibra óptica enrollada, con un método emparentado. Con una pérdida de 71,9 decibelios llega uno de cada algo más de 15 millones de fotones; quedó más o menos un bit secreto cada cuatro segundos. Un amplificador no ayuda: tendría que copiar un fotón desconocido, y la mecánica cuántica lo excluye.",
+        "history": "Charles Bennett y Gilles Brassard propusieron el método en 1984; por ellos se llama BB84. En la bibliografía, Anna, Ben y la espía se llaman Alice, Bob y Eve. En octubre de 2007 el cantón de Ginebra protegió con un aparato de la empresa ID Quantique la línea que se usaba en el recuento de las elecciones federales suizas."
+      },
+      "computed": {
+        "draws": "No hacen falta pasos de tiempo. Para cada fotón se sacan ocho números al azar: el bit de Anna, su cruz, si la espía lee, su moneda, su respuesta, la cruz de Ben, la respuesta de él y si la línea invierte el bit. El generador de azar tiene una semilla (Mulberry32), así que cada fotón se puede calcular por separado.",
+        "both": "La espía y la línea juntas: un bit es erróneo si exactamente una de las dos lo ha invertido.",
+        "first": "Aquí se comparan los primeros bits guardados. En realidad se sortean cuando ya han llegado todos los fotones; si no, la espía dejaría en paz justamente esos. Además, 20 bits dan solo una estimación aproximada de la proporción de errores; una clave de verdad necesita series mucho más largas.",
+        "left_out": "Se omite que las fuentes de luz reales envían a veces dos fotones a la vez; entonces la espía puede quedarse con uno. Además, la de aquí mide cada fotón en el acto. La demostración de Shor y Preskill le permite todo lo que admite la mecánica cuántica, pero da por supuesta una fuente perfecta. Qué ocurre al medir, el modelo no lo dice; solo con qué frecuencia sale cada respuesta.",
+        "genuine": "La conversación posterior la puede oír cualquiera, pero nadie debe poder falsificarla. Si no, la espía se haría pasar ante cada uno por el otro, como la falsificadora de «Un secreto acordado ante todos». Allí protege la clave un cálculo difícil; aquí, la medición."
+      },
+      "sweet": {
+        "trick": "La espía tiene que adivinar. A un fotón no se le nota si fue enviado con + o con ×, y solo puede leerlo una vez. En uno de cada dos toma la cruz equivocada; después el fotón vibra en la dirección de ella y no en la de Anna. Si Ben pregunta ahora con la cruz de Anna, en la mitad de esos casos obtiene el bit erróneo. En conjunto es, en promedio, una cuarta parte.",
+        "between": "¿Y si pone el filtro en medio? A 22,5° lee bien incluso 85 bits de cada 100; con una de las cruces, solo 75. No le sirve de nada: la respuesta de Ben a los fotones de ella es igual de insegura, y de nuevo una cuarta parte es errónea. Si gira el filtro hacia +, respeta los bits con + y estropea tantos más con ×.",
+        "price": "Leer, pues, tiene su precio. Un fotón leído le revela en promedio medio bit como mucho y vuelve erróneo uno de cada cuatro bits guardados. Si lee solo uno de cada diez, es erróneo apenas uno de cada cuarenta; con 20 bits comparados eso pasa inadvertido en seis de cada diez casos. A cambio, no sabe casi nada."
+      },
+      "symbols": {
+        "P": "probabilidad de salir a lo largo del filtro",
+        "alpha": "dirección en que vibra el fotón",
+        "beta": "ángulo del filtro",
+        "e": "proporción de erróneos entre los bits guardados",
+        "phi": "ángulo de su filtro respecto a +",
+        "U": "probabilidad de que no aparezca ninguna diferencia",
+        "n": "número de bits comparados",
+        "r": "proporción de los bits que queda como clave",
+        "h": "entropía: lo incierto que es un bit erróneo con la proporción e",
+        "q": "proporción que invierte la espía",
+        "f": "proporción que invierte la línea",
+        "p": "proporción de los fotones que ella lee"
+      }
+    },
+    "checks": {
+      "cases": {
+        "photonkey": {
+          "half": {
+            "title": "La misma cruz: uno de cada dos fotones",
+            "setting": "Nadie espía, una línea sin errores.",
+            "reads": "Ben obtiene bits útiles solo de la mitad de los fotones, aquellos en los que acertó la cruz.",
+            "why": "Comprueba la elección de las cruces con fotones sacados al azar. De 40 000 se guarda el 50,0 %."
+          },
+          "quarter": {
+            "title": "Cada fotón leído con +: una cuarta parte errónea",
+            "setting": "La espía lee todos los fotones, con el filtro fijo a 0°.",
+            "reads": "Si alguien lee y reemplaza todos los fotones con la misma cruz, es errónea una cuarta parte de los bits que Ben lee con la cruz de Anna.",
+            "why": "Comprueba el espionaje fotón a fotón. De unos 20 000 bits guardados, el 24,6 % es erróneo: una cuarta parte dentro del margen del azar."
+          },
+          "learned": {
+            "title": "Lo que averigua: medio bit como mucho",
+            "setting": "La espía lee todos los fotones, + o × a cara o cruz.",
+            "reads": "Ninguna medición hecha antes de que se anuncie la cruz da en promedio más de medio bit por fotón.",
+            "why": "Comprueba lo que aporta espiar. A mano: con la cruz correcta averigua un bit entero, con la equivocada nada; ambas cosas son igual de frecuentes."
+          },
+          "seventytwo": {
+            "title": "72 bits: una vez de cada mil millones",
+            "setting": "La espía lee todos los fotones, se comparan 72 bits.",
+            "reads": "Para descubrir a una espía con la probabilidad 0,999999999 hay que comparar 72 bits.",
+            "why": "Comprueba la posibilidad de pasar inadvertida. A mano: (3/4)⁷² = 1,01·10⁻⁹. Se admite un 2 %, porque la fuente redondea a bits enteros."
+          },
+          "limit": {
+            "title": "A partir de 11 % de errores, sin clave",
+            "setting": "Nadie espía, la línea invierte el 11 % de los bits.",
+            "reads": "El método funciona mientras sea erróneo menos del 11 % de los bits; ahí 1 − 2h(e) llega a cero.",
+            "why": "Comprueba la fórmula de lo que queda de la clave. La página busca su cero y encuentra 0,1100."
+          },
+          "between": {
+            "title": "El filtro justo en medio: otra vez una cuarta parte",
+            "setting": "La espía lee todos los fotones, con el filtro fijo a 22,5°.",
+            "reads": "Un solo fotón atraviesa un filtro con la probabilidad cos²(α − β) y, si no, es absorbido.",
+            "why": "Comprueba que ningún ángulo la salva. A mano: c = cos² 22,5° = 0,8536, así que 1 − 0,7286 − 0,0214 = 0,25.",
+            "step": "A 22,5° su filtro está igual de inclinado respecto a las dos cruces. El bit de Ben es correcto si ambos filtros responden bien, c², o ambos mal, (1 − c)². Lo que queda es erróneo."
+          }
+        }
+      },
+      "symbols": {
+        "photonkey_k": "proporción de los fotones que se guardan",
+        "photonkey_e": "proporción de erróneos entre los bits guardados",
+        "photonkey_I": "lo que averigua de un bit guardado, en bits",
+        "photonkey_U": "probabilidad de que no aparezca ninguna diferencia",
+        "photonkey_n": "número de bits comparados",
+        "photonkey_h": "entropía: lo incierto que es un bit erróneo con la proporción e",
+        "photonkey_c": "probabilidad de que un filtro responda bien",
+        "photonkey_phi": "ángulo del filtro respecto a la cruz"
+      }
+    }
+  }
+}

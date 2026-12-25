@@ -1,0 +1,169 @@
+{
+  "experiments": {
+    "reverb": {
+      "at": {
+        "clap": "Vous êtes dans une salle et frappez une fois dans vos mains. Au salon, le silence revient presque aussitôt. Dans l’église, le son reste en l’air pendant des secondes.",
+        "hits": "Le son vole de surface en surface à 343 mètres par seconde. Chacune de celles qu’il frappe en avale une partie. Ce qui reste, vous l’entendez comme réverbération.",
+        "question": "Frappez dans vos mains, puis remplissez l’église de monde. Qu’est-ce qui décide de la durée du son ?"
+      },
+      "view_hall": "La salle vue de côté avec les points de son",
+      "view_decay": "Comment le son s’éteint avec le temps",
+      "view_fogg": "Les mesures de Sabine dans la salle de cours et la formule",
+      "play": {
+        "title": "Un claquement dans la salle",
+        "hint": "Frappez dans vos mains et regardez le son voler de surface en surface et faiblir. Changez la taille, les revêtements et le public, puis recommencez.",
+        "clap": "Claquer",
+        "before": "Avant le claquement",
+        "rooms": "Salle",
+        "room_names": {
+          "church": "Église",
+          "fifth": "Église, cinq fois plus petite",
+          "hall": "Salle de concert, pleine",
+          "living": "Salon"
+        },
+        "people": "Personnes",
+        "people_hint": "D’après Sabine, une personne dans un public avale autant que 0,44 m² de fenêtre ouverte. Qui ne trouve pas de place en bas s’assied sur une galerie.",
+        "cushions": "Coussins",
+        "cushions_hint": "Sabine apportait des coussins de siège d’un théâtre. 1 m² en avale autant que 0,8 m² de fenêtre ouverte.",
+        "length_m": "Longueur",
+        "width_m": "Largeur",
+        "height_m": "Hauteur",
+        "walls": "Murs",
+        "ceiling": "Plafond",
+        "floor": "Sol",
+        "materials": {
+          "brick": "Brique",
+          "plaster": "Plâtre sur lattis",
+          "wood": "Bois",
+          "carpet": "Tapis",
+          "curtain": "Rideau",
+          "felt": "Feutre"
+        },
+        "sabine": "réverbération, Sabine",
+        "eyring": "réverbération, Eyring",
+        "dots": "points éteints",
+        "open": "vaut une fenêtre ouverte de",
+        "surface": "toutes les surfaces",
+        "path": "chemin entre deux chocs",
+        "sound_hint": "Un bruit autour de 512 Hz qui s’éteint dans le temps que donne la formule de Sabine. En temps réel seulement.",
+        "caption": "La salle vue de côté, toujours dessinée aussi grande que possible ; les personnes donnent l’échelle. Chaque point est un morceau de son et pâlit à mesure qu’il perd. Plus la couleur d’une surface est forte, plus elle avale.",
+        "status": {
+          "rings": "D’après la formule de Sabine, un claquement est tombé ici à un millionième après {{time}} s. D’ici là, le son frappe une surface environ {{hits}} fois, {{rate}} fois par seconde.",
+          "empty": "Sans les personnes, ce serait {{time}} s.",
+          "soft": "Ici, beaucoup est avalé : la formule d’Eyring donne {{time}} s.",
+          "full": "Ici, il est avalé plus que la salle n’a de surface : la formule d’Eyring ne dit rien."
+        }
+      },
+      "chart": {
+        "level": "Niveau, dB",
+        "time": "temps après le claquement",
+        "dots": "Points",
+        "caption": "Ce qu’il reste du son. À −60 dB, il reste un millionième de l’énergie ; on compte la réverbération jusque-là."
+      },
+      "fogg": {
+        "seconds": "Durée, s",
+        "metres": "coussins apportés, m",
+        "read": "mesures de Sabine",
+        "line": "formule de la page",
+        "caption": "Quatorze mesures dans la salle de cours de 2740 m³. Ce qu’avale la salle vide, Sabine l’a tiré des mêmes mesures ; le facteur 0,161 vient de la vitesse du son. La ligne s’écarte de 8 % au plus. Sabine mesurait combien de temps le son restait audible ; la formule calcule jusqu’à un millionième. Ce n’est pas tout à fait la même chose, et la ligne passe presque partout un peu plus haut."
+      },
+      "model": {
+        "intro": "Le modèle ne connaît le son que comme une énergie qui vole dans la salle et perd quelque chose à chaque choc. Il vaut pour un seul son, une octave au-dessus du do central (512 Hz) : c’est pour lui que Wallace Sabine a mesuré vers 1900 ce que chaque matériau avale.",
+        "path": "Entre deux chocs, le son parcourt en moyenne quatre fois le volume divisé par toutes les surfaces.",
+        "path_numbers": "Dans l’église de la page, cela fait 10,6 m, donc 32 chocs par seconde. Pour une salle de cours de la bibliothèque de Boston, Sabine a trouvé de 7,8 à 8,0 m ; un parallélépipède de ce volume et de ces proportions donne 7,8 m.",
+        "open": "Chaque surface compte autant qu’une fenêtre ouverte qui laisse sortir autant de son. S’y ajoutent les personnes et les coussins ; là où des gens sont assis, le sol sous eux ne compte pas.",
+        "open_numbers": "L’église vide a 1896 m² de surface et avale autant que 66 m² de fenêtre ouverte. 200 personnes ajoutent 82 m², plus que toute l’église.",
+        "sabine": "La réverbération dure jusqu’à ce qu’il reste un millionième de l’énergie (60 dB). Elle croît avec le volume et diminue avec tout ce qui avale le son.",
+        "sabine_numbers": "L’église vide résonne 12,2 s, avec 200 personnes 5,5 s.",
+        "eyring": "Sabine calcule comme si l’énergie s’écoulait en continu. En 1930, Carl Eyring a compté les chocs : à chacun, il reste la part 1 − ᾱ. Son temps est toujours plus court.",
+        "eyring_numbers": "Dans l’église vide, cela change peu, 12,0 au lieu de 12,2 s. Dans la salle de concert pleine, c’est 2,0 au lieu de 2,3 s, dans une salle toute en feutre 0,11 au lieu de 0,22 s.",
+        "real": "Les vraies salles s’en écartent. Une table plus récente donne au plâtre sur lattis 0,10 à 500 Hz au lieu du 0,034 de Sabine ; avec elle, l’église vide résonnerait moins longtemps. Pour la salle de concert de Boston, Sabine a calculé 2,31 s avant sa construction ; les pages HyperPhysics de la Georgia State University donnent aujourd’hui 1,8 s."
+      },
+      "computed": {
+        "why": "Pourquoi justement 4V/S ? Dans un parallélépipède, le son vole aussi souvent dans toutes les directions. Il frappe deux murs distants de L d’autant plus souvent qu’il va droit sur eux ; en moyenne sur toutes les directions, c’est la moitié de c/L.",
+        "rate": "Voilà combien de fois par seconde le son frappe une surface : les trois paires de murs additionnées.",
+        "count": "À côté, la page compte, sans aucune formule pour le temps. Chaque point garde à chaque choc la part 1 − α. Le son est éteint quand il reste à tous les points ensemble un millionième.",
+        "dots": "Les points partent du claquement dans toutes les directions, volent tout droit et quittent chaque surface dans une direction tirée au hasard, comme d’un mur rugueux. 240 sont dessinés ; dans les salles qui avalent beaucoup, la page en calcule jusqu’à dix fois plus.",
+        "mixed": "Dans l’église vide, ils sont éteints après 12,1 s, comme le disent les formules. Dans la salle de concert pleine, dès 1,7 s ; le hasard déplace cela de quelques dixièmes. Là, presque seul le sol avale, et le son n’est pas mélangé uniformément, comme le supposent les deux formules. Des murs lisses comme des miroirs feraient le contraire : dans un calcul pour la même église vide, le son reste 25 s, car une partie vole longtemps dans la longueur.",
+        "left_out": "Absents du modèle : les autres hauteurs, l’air, qui avale aussi dans les très grandes salles et aux sons aigus, les fenêtres, les colonnes et les bas-côtés, les échos isolés et les sons propres des petites pièces."
+      },
+      "sweet": {
+        "trick": "Une église est dure et grande. Ce sont deux choses différentes. La matière de la salle décide à combien de chocs le son survit. Sa taille décide du temps qu’il met d’un choc au suivant.",
+        "numbers": "L’église vide et la même église, cinq fois plus petite, demandent toutes deux 395 chocs. Dans la grande, 31 millièmes de seconde les séparent, dans la petite 6,2. C’est pourquoi l’une résonne 12,2 s et l’autre 2,4 s.",
+        "sabine": "Wallace Sabine l’a découvert à partir de 1895 à l’université Harvard. La nuit, il mesurait avec un tuyau d’orgue et une horloge combien de temps un son restait audible dans une salle de cours, et y apportait des coussins d’un théâtre : sans coussins 5,61 s, avec 242 mètres de coussins 2,22 s."
+      },
+      "symbols": {
+        "l": "chemin moyen entre deux chocs",
+        "V": "volume de la salle",
+        "S": "toutes les surfaces ensemble",
+        "A": "fenêtre ouverte qui avale autant",
+        "alpha": "part qu’avale la surface i",
+        "Si": "taille de la surface i",
+        "N": "nombre de personnes",
+        "K": "surface des coussins",
+        "T": "temps de réverbération selon Sabine",
+        "c": "vitesse du son, 343 m/s",
+        "TE": "temps de réverbération selon Eyring",
+        "abar": "part moyenne qu’avale une surface",
+        "n": "chocs par seconde",
+        "LWH": "longueur, largeur et hauteur",
+        "E": "part de l’énergie encore là",
+        "M": "nombre de points",
+        "nk": "chocs du point k jusqu’au temps t",
+        "akj": "part qu’avale la surface au choc j"
+      }
+    },
+    "checks": {
+      "cases": {
+        "reverb": {
+          "gewandhaus": {
+            "title": "Le Gewandhaus de Leipzig : 2,30 s",
+            "setting": "38 × 19 × 15,8 m, plâtre sur lattis, sol en bois, 1597 personnes.",
+            "reads": "Pour le Gewandhaus avec public et orchestre, Sabine calcule 2,30 s.",
+            "why": "Vérifie la formule de Sabine sur une salle pleine. La page donne 2,33 s : elle prend 0,161 au lieu du 0,164 mesuré par Sabine, et un parallélépipède."
+          },
+          "boston": {
+            "title": "Boston, calculée avant sa construction : 2,31 s",
+            "setting": "39,5 × 22,8 × 20,3 m, murs comme en brique (le plâtre sur carreaux de Sabine avale autant), plafond en plâtre, sol en bois, 2659 personnes.",
+            "reads": "Pour la nouvelle salle de concert de Boston, Sabine prédit 2,31 s.",
+            "why": "Vérifie la même chose sur une salle plus grande. La hauteur est choisie pour que le volume soit juste, scène comprise ; la page donne 2,33 s."
+          },
+          "path": {
+            "title": "Le chemin entre deux chocs : 7,8 m",
+            "setting": "23,4 × 11,7 × 7,8 m, vide.",
+            "reads": "De ses mesures, Sabine tire un chemin moyen de 7,8, 8,0 et 8,0 m.",
+            "why": "Vérifie le chemin moyen dans une salle du volume et des proportions de sa salle de cours. La page donne 7,80 m."
+          },
+          "cube": {
+            "title": "Un cube de brique : 10,74 s",
+            "setting": "10 × 10 × 10 m, tout en brique.",
+            "reads": "Le temps de réverbération est 0,1611 s/m fois le volume, divisé par la surface fois le coefficient d’absorption.",
+            "why": "Vérifie la formule sur une salle d’un seul matériau. À la main : 0,1611 · 1000 / (600 · 0,025) = 10,74 s."
+          },
+          "felt": {
+            "title": "Une salle de feutre : 0,112 s",
+            "setting": "10 × 8 × 4 m, tout en feutre.",
+            "reads": "Au lieu du coefficient d’absorption a, la formule d’Eyring porte le logarithme −ln(1 − a).",
+            "why": "Vérifie le temps d’Eyring là où il s’écarte fortement de celui de Sabine. À la main : 0,161 · 320 / (304 · 1,514) = 0,112 s."
+          },
+          "twice": {
+            "title": "Deux fois plus grand : deux fois plus long",
+            "setting": "20 × 20 × 20 m, tout en brique.",
+            "reads": "Le chemin moyen croît avec les dimensions de la salle ; le matériau reste le même.",
+            "why": "Vérifie l’astuce de la page. À la main : 2 · 10,74 s = 21,48 s.",
+            "step": "Aucune source ne l’écrit ainsi. Longueur, largeur et hauteur doublées donnent huit fois le volume et quatre fois la surface, donc le double de V/S."
+          }
+        }
+      },
+      "symbols": {
+        "reverb_T": "temps de réverbération selon Sabine",
+        "reverb_V": "volume de la salle",
+        "reverb_A": "fenêtre ouverte qui avale autant",
+        "reverb_l": "chemin moyen entre deux chocs",
+        "reverb_S": "toutes les surfaces ensemble",
+        "reverb_TE": "temps de réverbération selon Eyring",
+        "reverb_a": "part qu’avale la surface"
+      }
+    }
+  }
+}

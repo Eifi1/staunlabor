@@ -1,0 +1,204 @@
+{
+  "experiments": {
+    "inductor": {
+      "at": {
+        "build": "Una bobina grande de muchas espiras de hilo está montada sobre un eje con una manivela. Dos cables van a un medidor con el cero en el centro.",
+        "turn": "Gire la manivela, y la aguja oscila de un lado a otro, una vez hacia cada lado en cada vuelta. No hay ningún imán: el único es la Tierra.",
+        "axle": "El eje se puede orientar: vertical, horizontal de norte a sur o de este a oeste. La aguja no oscila igual de lejos en cada caso."
+      },
+      "view": "La bobina sobre su eje encima de una rosa de los vientos, con la manivela, la flecha del campo terrestre y sus partes a lo largo del eje y transversal a él",
+      "play": {
+        "title": "Girar la manivela",
+        "hint": "Sujete la manivela y gírela en círculo, o fije una velocidad. Elija un eje y observe hasta dónde oscila la aguja.",
+        "axle": "Eje",
+        "axle_vertical": "Vertical",
+        "axle_north_south": "Norte–sur",
+        "axle_east_west": "Este–oeste",
+        "axle_field": "A lo largo del campo",
+        "north": "N",
+        "east": "E",
+        "south": "S",
+        "west": "O",
+        "meter": "El medidor, con el cero en el centro, hasta ±{{range}} mA",
+        "crank": "Manivela",
+        "crank_at": "{{speed}} vueltas por segundo",
+        "scope": "La tensión de la bobina en los últimos cuatro segundos, hasta ±{{range}} mV",
+        "caption": "Arriba la bobina, vista desde el suroeste y desde arriba. B es el campo terrestre, B⊥ su parte transversal al eje – solo ella atraviesa la bobina –, en trazos la parte a lo largo del eje. Debajo, el medidor, la manivela para girar y la tensión de los últimos cuatro segundos, hasta ±{{range}} mV.",
+        "speed": "Velocidad",
+        "turns_unit": "rev/s",
+        "speed_hint": "Vueltas por segundo, constantes. Si suelta la manivela, sigue girando a la velocidad a la que la giró por última vez.",
+        "azimuth": "Dirección del eje",
+        "azimuth_hint": "Medida desde el norte hacia el este: a 0° el eje está norte–sur, a 90° este–oeste.",
+        "dip": "Inclinación del eje",
+        "dip_hint": "Cuánto apunta el extremo del eje por debajo de la horizontal en su dirección: a 0° está horizontal, a 90° vertical; en negativo el extremo se eleva.",
+        "status_vertical": "Eje vertical: la bobina corta la parte horizontal del campo, {{b}} µT.",
+        "status_north_south": "Eje norte–sur: la bobina corta la parte vertical del campo y la pequeña hacia el este, {{b}} µT.",
+        "status_east_west": "Eje este–oeste: la bobina corta la parte hacia el norte y la vertical, {{b}} µT – casi todo el campo.",
+        "status_field": "Eje a lo largo del campo: la bobina no corta nada de él, y la aguja se queda quieta.",
+        "status_own": "Transversales a este eje hay {{b}} µT de los {{total}} µT del campo.",
+        "off_scale": "La aguja choca con el tope: la corriente supera el rango del medidor.",
+        "voltage": "Tensión",
+        "current": "Corriente",
+        "across": "Campo transversal al eje",
+        "peak": "Tensión máxima",
+        "swing": "Oscilación de la aguja",
+        "verdict": "Este–oeste: transversales a este eje hay {{eastWest}} µT, casi todo el campo de {{total}} µT. Norte–sur son {{northSouth}} µT, vertical solo {{upright}} µT: en Winterthur el campo terrestre apunta más hacia abajo que hacia el norte."
+      },
+      "change": {
+        "title": "Cambiar la bobina y el medidor",
+        "hint": "Más espiras y una bobina más grande dan más tensión. La aguja lleva su propio ritmo.",
+        "turns": "Espiras",
+        "turns_hint": "Más espiras, más tensión – pero también más hilo y más resistencia.",
+        "diameter": "Diámetro de la bobina",
+        "diameter_hint": "La tensión crece con el área, es decir, con el cuadrado del diámetro; el hilo solo con el diámetro.",
+        "period": "Periodo propio de la aguja",
+        "period_hint": "Lo que tardaría la aguja, sin amortiguación, en ir y volver. Una aguja lenta no sigue a una manivela rápida."
+      },
+      "figures": {
+        "area": "Área de todas las espiras",
+        "resistance": "Resistencia del circuito",
+        "best": "Mejor velocidad",
+        "best_swing": "Oscilación máxima",
+        "brake": "Freno de la Tierra",
+        "power": "Potencia de la mano"
+      },
+      "chart": {
+        "swing": "Oscilación de la aguja",
+        "peak": "Tensión máxima",
+        "speed": "Velocidad",
+        "speed_caption": "La tensión crece con la velocidad, la oscilación no: la aguja oscila más cuando la manivela gira a su propio ritmo.",
+        "dip": "Inclinación del eje hacia el norte",
+        "dip_caption": "Una vuelta por segundo, el eje inclinado en el plano hacia el que apunta la brújula: cero donde queda a lo largo del campo, a 63,6°."
+      },
+      "model": {
+        "intro": "Las espiras de la bobina abarcan una parte del campo terrestre, su flujo. Al girar la bobina, el flujo cambia – y cada cambio del flujo impulsa una tensión por el hilo (Faraday).",
+        "flux": "Por la bobina solo pasa la parte del campo transversal al eje, B⊥; la parte a lo largo del eje queda siempre en su plano. Con la bobina perpendicular a B⊥, la atraviesa entera; un cuarto de vuelta después, nada.",
+        "faraday": "La tensión es el cambio del flujo. Al girar de forma constante es una sinusoide, máxima donde el flujo cambia más deprisa: justo cuando no pasa campo por la bobina.",
+        "field": "El campo terrestre en Winterthur mide 48,4 µT y apunta con fuerte pendiente hacia el suelo: 63,6° por debajo de la horizontal, hacia el norte, 3,7° al este del norte geográfico (World Magnetic Model 2025, para el 3 de diciembre de 2026). Su parte horizontal es de 21,5 µT, la vertical de 43,4 µT; hacia el este 1,4 µT.",
+        "axles": "Transversal al eje queda lo que resta del campo al quitarle la parte a lo largo del eje. Un eje vertical corta la parte horizontal, √(X² + Y²) = 21,5 µT; un eje norte–sur la vertical y la que va hacia el este, √(Y² + Z²) = 43,4 µT; un eje este–oeste la que va hacia el norte y la vertical, √(X² + Z²) = 48,4 µT, el 99,96 % de todo el campo.",
+        "build": "Las medidas de la exposición no están publicadas y aquí se suponen: 300 espiras de hilo de cobre de 1 mm sobre un aro de 1,0 m de diámetro, 236 m² de área en total. El hilo tiene 20,2 Ω, el medidor 40 Ω y un rango de ±1 mA. A una vuelta por segundo la bobina da como máximo 31,8 mV vertical, 64,3 mV norte–sur y 71,7 mV este–oeste; entonces circulan 1,19 mA.",
+        "current": "La corriente es la tensión dividida por la resistencia de todo el circuito: el hilo de la bobina y el medidor.",
+        "needle": "La aguja es un pequeño péndulo sobre un muelle, amortiguado. Supuesto: sin amortiguación iría y volvería una vez por segundo, y está amortiguada al 0,7 de la amortiguación crítica, como un medidor que se asienta rápido y sin oscilar.",
+        "swing": "La corriente tira de la aguja, el muelle la devuelve, la amortiguación la frena. Al girar de forma constante oscila al ritmo de la manivela, tan lejos como dice la segunda fórmula.",
+        "needle_numbers": "Este–oeste a una vuelta por segundo la aguja recorre el 85 % de su rango, un cuarto de periodo por detrás de la corriente; vertical el 38 %, norte–sur el 76 %.",
+        "brake": "La corriente convierte la bobina en un imán, y el campo terrestre tira de él – contra la manivela (Lenz). Así la mano paga el calor del hilo: este–oeste a una vuelta por segundo con como máximo 13,6 µN·m, 43 µW de media. Es minúsculo."
+      },
+      "symbols": {
+        "phi": "flujo a través de todas las espiras",
+        "n": "espiras",
+        "a": "área de una espira",
+        "b_perp": "parte del campo terrestre transversal al eje",
+        "theta": "ángulo de la bobina, contado desde la posición perpendicular a B⊥",
+        "u": "tensión de la bobina",
+        "omega": "velocidad angular de la manivela",
+        "t": "tiempo",
+        "u0": "tensión máxima",
+        "b": "campo terrestre",
+        "u_hat": "dirección del eje",
+        "xyz": "partes del campo terrestre hacia el norte, hacia el este y hacia abajo",
+        "i": "corriente",
+        "r": "resistencia de todo el circuito",
+        "rho": "resistividad del cobre",
+        "d_coil": "diámetro de la bobina",
+        "d_wire": "grosor del hilo",
+        "r_meter": "resistencia del medidor",
+        "s": "posición de la aguja, como fracción de su rango",
+        "omega_n": "frecuencia angular propia de la aguja",
+        "zeta": "amortiguación, como fracción de la crítica",
+        "i_fs": "corriente hasta el final de la escala",
+        "s_hat": "oscilación de la aguja",
+        "i0": "corriente máxima",
+        "tau": "par del campo terrestre alrededor del eje",
+        "mu": "momento magnético de la bobina",
+        "n_hat": "dirección perpendicular a la bobina",
+        "p": "potencia media de la mano",
+        "b_ab": "partes del campo transversales al eje: la horizontal y la perpendicular a ella",
+        "theta_dot": "lo rápido que gira la manivela",
+        "v": "velocidad de la aguja",
+        "h": "paso de tiempo",
+        "delta": "inclinación del eje hacia el norte, en el plano de la brújula",
+        "incl": "inclinación del campo terrestre"
+      },
+      "computed": {
+        "system": "La tensión se sigue directamente del flujo para cada ángulo de la manivela, aunque su mano gire de forma irregular. La aguja la calcula la página paso a paso: su posición y su velocidad, dos números, en su navegador con las mismas reglas que el cálculo de la página.",
+        "step": "Runge–Kutta clásico, cada paso como máximo de 1 ms. Dentro de un fotograma la manivela gira de manera uniforme desde el ángulo donde estaba hasta aquel al que la ha llevado su mano.",
+        "check": "Al girar de forma constante, la aguja se ajusta tras unos segundos a la oscilación de la fórmula: tras 20 s con una precisión de 10⁻¹⁰.",
+        "left_out": "Se omite: la inductancia de la bobina, 0,24 H – a una vuelta por segundo retrasaría la corriente 1,4°; la tensión que genera el propio medidor cuando oscila su aguja; el rozamiento de los cojinetes; las variaciones diarias del campo terrestre y el hierro cercano, que lo desvía."
+      },
+      "sweet": {
+        "trick": "El truco: una bobina que gira alrededor del propio campo no corta nada de él. Incline el eje en el plano hacia el que apunta la brújula hasta que la aguja se quede quieta: entonces está a lo largo del campo, en Winterthur 63,6° por debajo de la horizontal hacia el norte, 3,7° al este del norte. Así se medía antes la inclinación del campo terrestre, con un inductor terrestre.",
+        "dip": "En el plano de la brújula, la parte transversal al eje es todo el campo por el seno del ángulo entre el eje y el campo.",
+        "numbers": "Horizontal, el eje solo corta allí la parte vertical, 43,4 µT. Con su extremo norte elevado 26,4°, transversal al campo, corta los 48,4 µT y da 71,7 mV a una vuelta por segundo.",
+        "speed": "Y más rápido no siempre es mejor. La tensión crece con la velocidad, pero la aguja lleva su propio ritmo: oscila más cuando la manivela da una vuelta por segundo, el 85 % en este–oeste. A media vuelta y a dos vueltas por segundo oscila igual de lejos, el 58 %, a cuatro solo el 30 % – con cuatro veces la tensión."
+      }
+    },
+    "checks": {
+      "cases": {
+        "inductor": {
+          "peak": {
+            "title": "La tensión en el eje vertical",
+            "setting": "El eje vertical, una vuelta por segundo; la tensión máxima durante una vuelta.",
+            "reads": "Una bobina de N espiras de área A, girada uniformemente a ω en un campo B, da ε = N·B·A·ω·sen ωt, como máximo ε₀ = N·A·B·ω. Alrededor de un eje vertical, B es la parte horizontal del campo terrestre, en Winterthur 21509 nT según el World Magnetic Model, que el British Geological Survey desarrolló conjuntamente.",
+            "why": "Comprueba la tensión de la página frente a Faraday y el campo terrestre: a mano 31,84 mV, en la página 1,8·10⁻⁶ menos, porque la página toma las tres partes del campo que la calculadora redondea a nanoteslas enteros."
+          },
+          "east_west": {
+            "title": "El eje este–oeste",
+            "setting": "El eje horizontal de este a oeste, una vuelta por segundo.",
+            "reads": "Transversales a un eje este–oeste están la parte del campo hacia el norte, X, y la que va hacia abajo, Z: B⊥ = √(X² + Z²), la tensión máxima N·A·B⊥·ω.",
+            "why": "Comprueba qué parte del campo asigna la página a un eje: a mano 71,70 mV, la página igual. Si el eje fuera norte–sur, serían 64,3 mV.",
+            "step": "La primera fuente da la tensión para un campo transversal al eje. La segunda descompone el campo terrestre en X hacia el norte, Y hacia el este y Z hacia abajo. A lo largo de un eje este–oeste solo está Y; transversales a él quedan X y Z, perpendiculares entre sí. Sus valores los da la tercera."
+          },
+          "dip": {
+            "title": "Donde la aguja se queda quieta",
+            "setting": "El eje en el plano hacia el que apunta la brújula, 3,7° al este del norte, inclinado hacia el norte hasta que la tensión desaparece.",
+            "reads": "Un inductor terrestre mide la inclinación del campo terrestre: su bobina giratoria se coloca de modo que su eje quede paralelo al campo, lo que se reconoce porque la tensión alterna desaparece. El World Magnetic Model da 63,644° para Winterthur.",
+            "why": "Comprueba la dirección del campo en la página: su tensión cambia de signo a 63,6434°, a 10⁻⁵ de los 63,644° redondeados a milésimas."
+          },
+          "needle": {
+            "title": "La oscilación de la aguja",
+            "setting": "El eje este–oeste, una vuelta por segundo; la aguja tras 20 s, cuando su arranque se ha extinguido.",
+            "reads": "Un oscilador amortiguado, impulsado con sen(ωt), oscila una vez extinguido el arranque con la amplitud F₀/(m·Z_m·ω). En un medidor, la desviación es proporcional a la corriente, y una amortiguación hace que la aguja se asiente rápido.",
+            "why": "Comprueba la aguja con el paso de la página: a mano el 85,12 % de su rango, la aguja de la página igual con 2·10⁻¹¹.",
+            "step": "Para la aguja F₀/m = ω₀²·I₀/I_fs: una corriente constante I la mantiene en I/I_fs. I₀ es la tensión máxima del caso anterior dividida por la resistencia del circuito: el hilo, según el cobre de la tercera fuente, 20,16 Ω, y el medidor, 40 Ω."
+          },
+          "energy": {
+            "title": "La mano paga el calor",
+            "setting": "El eje este–oeste, dos vueltas por segundo, durante diez vueltas.",
+            "reads": "La corriente convierte la bobina en un dipolo magnético μ = N·I·A·n̂, y el campo tira de él con τ = μ × B. Según Lenz esto se opone al giro: el trabajo de la mano contra este par es el calor en el hilo.",
+            "why": "Comprueba el par de frenado de la página frente al calor: a mano 0,854 mJ en 5 s, el trabajo de la mano el mismo con 10⁻¹⁵.",
+            "step": "La primera fuente da el momento de la bobina y el par del campo, la segunda dice que la tensión inducida se opone al movimiento. La tensión U₀·sen ωt impulsa la corriente U/R; su cuadrado es en promedio la mitad del de su pico, así que el calor es U₀²/(2R) por 5 s."
+          }
+        }
+      },
+      "symbols": {
+        "inductor_eps": "tensión de la bobina",
+        "inductor_eps0": "tensión máxima",
+        "inductor_N": "espiras",
+        "inductor_A": "área de una espira",
+        "inductor_B": "campo magnético transversal al eje",
+        "inductor_omega": "velocidad angular",
+        "inductor_t": "tiempo",
+        "inductor_Bperp": "parte del campo terrestre transversal al eje",
+        "inductor_X": "campo terrestre hacia el norte",
+        "inductor_Z": "campo terrestre hacia abajo",
+        "inductor_Btotal": "campo terrestre completo",
+        "inductor_delta": "inclinación del eje hacia el norte",
+        "inductor_incl": "inclinación del campo terrestre",
+        "inductor_s": "oscilación de la aguja, como fracción de su rango",
+        "inductor_I0": "corriente máxima",
+        "inductor_Ifs": "corriente hasta el final de la escala",
+        "inductor_omega0": "frecuencia angular propia de la aguja",
+        "inductor_zeta": "amortiguación, como fracción de la crítica",
+        "inductor_Zm": "módulo de la impedancia de la aguja, por masa",
+        "inductor_mu": "momento magnético de la bobina",
+        "inductor_current": "corriente",
+        "inductor_n": "dirección perpendicular a la bobina",
+        "inductor_tau": "par del campo",
+        "inductor_W": "trabajo de la mano, igual al calor en el hilo",
+        "inductor_theta": "ángulo de la bobina",
+        "inductor_R": "resistencia del circuito",
+        "inductor_T": "duración"
+      }
+    }
+  }
+}

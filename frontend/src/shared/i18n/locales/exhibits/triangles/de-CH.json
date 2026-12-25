@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "triangles": {
+      "at": {
+        "lamp": "Eine Lampe mit einem kleinen Leuchtkörper steht vor einer Wand, hier 2 m davor. Auf die Wand ist ein Muster aus gleichseitigen Dreiecken gemalt, hier jedes 40 cm auf jeder Seite.",
+        "hold": "Sie halten ein Dreieck aus Karton ins Licht: gleichseitig, rechtwinklig, lang und schmal oder stumpf. Sein Schatten fällt auf die Wand, meist schief und verzerrt.",
+        "any": "Kippen, drehen und verschieben Sie es, bis sein Schatten eines der Dreiecke an der Wand genau deckt. Es gelingt mit jedem der vier, auch mit dem langen, schmalen."
+      },
+      "view_scene": "Lampe, Dreieck und Wand von der Seite und von oben",
+      "view_wall": "Die Wand von vorn, mit dem Schatten",
+      "view_map": "Welche Dreiecksformen das Licht dieser Lampe gleichseitig werfen kann",
+      "scene": {
+        "lamp": "Lampe",
+        "wall": "Wand"
+      },
+      "map": {
+        "corner": "{{corner}} 180°"
+      },
+      "play": {
+        "title": "Das Dreieck ins Licht halten",
+        "hint": "Kippen und drehen Sie die Ebene, in der Sie das Dreieck halten, und schieben Sie sie zur Lampe oder zur Wand. Die Seite legt das Dreieck in dieser Ebene dorthin, wo es den Schnitt der Ebene mit dem Licht am besten deckt.",
+        "find": "Lage finden",
+        "flat": "Flach halten",
+        "triangle": "Dreieck",
+        "triangles": {
+          "equilateral": "Gleichseitig",
+          "right": "Rechtwinklig",
+          "thin": "Schmal",
+          "obtuse": "Stumpf"
+        },
+        "tilt": "Kippen",
+        "tilt_hint": "Positiv kippt die obere Kante zur Wand. Bei 0° steht die Ebene parallel zur Wand.",
+        "turn": "Drehen",
+        "turn_hint": "Positiv dreht die rechte Kante zur Lampe.",
+        "distance": "Abstand der Ebene von der Lampe",
+        "distance_hint": "Wo die Ebene das Lot von der Lampe auf die Wand kreuzt.",
+        "lamp": "Abstand der Lampe von der Wand",
+        "lamp_hint": "Je näher die Lampe an der Wand, desto weiter fächert ihr Licht auf.",
+        "miss": "Grösste Abweichung",
+        "spread": "Fächer θ des Lichts",
+        "mid": "Mitte von AB im Schatten",
+        "cross": "Doppelverhältnis im Schatten",
+        "caption": "Links die Lampe, ihr Licht zu den Ecken des Dreiecks an der Wand (Linien), wo die Ebene dieses Licht schneidet (gestrichelt), Ihr Dreieck und sein Schatten. Rechts die Wand von vorn: das Dreieck vor der Lampe umrandet, der Schatten mit seinen Ecken A, B, C und dem Weg (gestrichelt) zu den Ecken, die sie decken sollen.",
+        "cut": {
+          "sides": "Die Ebene schneidet aus dem Licht ein Dreieck mit {{cut}} cm; Ihres misst {{held}} cm.",
+          "none": "Die Ebene trifft das Licht zur Ecke {{corner}} des Dreiecks an der Wand nicht."
+        },
+        "poses": {
+          "none": "Von dieser Lampe aus gibt es für dieses Dreieck keine Lage, in der sein Schatten deckt.",
+          "one": "Von dieser Lampe aus gibt es eine Lage, in der sein Schatten deckt.",
+          "some": "Von dieser Lampe aus gibt es {{n}} Lagen, in denen sein Schatten deckt.",
+          "at": "Lage {{k}} von {{n}}."
+        },
+        "status": {
+          "covers": "Der Schatten deckt das Dreieck an der Wand: Keine Ecke liegt 5 mm daneben.",
+          "misses": "Der Schatten verfehlt das Dreieck an der Wand um bis zu {{miss}} cm.",
+          "behind": "Das Dreieck reicht hinter die Lampe und wirft keinen ganzen Schatten.",
+          "wall": "Das Dreieck stösst durch die Wand."
+        }
+      },
+      "trick": {
+        "caption": "Jeder Punkt ist eine Dreiecksform mit Winkeln in ganzen Vielfachen von 5°: oben ist der Winkel bei A gross, links der bei B, rechts der bei C, in der Mitte das gleichseitige Dreieck. Gefüllt, wo das Licht der Lampe {{lamp}} m vor der Wand es schneiden kann: {{possible}} von {{all}}. Gestrichelt ein Winkel gleich dem Fächer θ = {{theta}}°, gepunktet ein rechter Winkel. Die Ringe sind die vier Kartondreiecke, gefüllt das gehaltene."
+      },
+      "sweet": {
+        "trick": "Das Licht hält nur Geraden fest. Jede Ecke Ihres Dreiecks wirft ihren Schatten dorthin, wo ihr Lichtstrahl die Wand trifft; liegen die drei Ecken auf den drei Strahlen zu den Ecken eines Dreiecks an der Wand, deckt der Schatten dieses Dreieck. Was nahe bei der Lampe ist, wird gross, was nahe bei der Wand ist, kaum: Schräg gehalten, wird ein Dreieck in der einen Richtung gestreckt und in der anderen fast nicht.",
+        "numbers": "Das lange, schmale Dreieck, 15 cm breit und 60 cm lang, deckt, wenn es fast längs zum Licht steht: um 70.9° gekippt, die Spitze 1.32 m und die kurze Seite 0.755 m von der Lampe, oder um 84.1° andersherum, die Spitze nur 15.9 cm vor der Lampe. Nicht jede Form gelingt: Von 2 m aus fächert das Licht zu zwei Ecken um θ = 11.4° auf, und eine Ecke an der Lampe hat genau diesen Winkel. Die Karte findet jede Form mit höchstens einem Winkel unter θ, 583 von 595, und keine mit zweien. Das stumpfe Dreieck mit 120° und zweimal 30° gelingt erst, wenn die Lampe mindestens 0.74 m vor der Wand steht; von 0.5 m aus findet nur das gleichseitige eine Lage."
+      },
+      "model": {
+        "intro": "Die Lampe ist ein Punkt, H vor der Wand. Ein Punkt Ihres Dreiecks, z vor der Lampe (dem Lot zur Wand entlang) und (x, y) daneben, wirft seinen Schatten dorthin, wo die Gerade von der Lampe durch ihn die Wand trifft. Nach dem Strahlensatz:",
+        "shadow": "Was näher bei der Lampe ist, wird grösser, um den Faktor H/z. Halbwegs zur Wand gehalten, ist der Schatten doppelt so gross: Am Anfang der Seite ist er 30 cm breit und verfehlt das Dreieck an der Wand um bis zu 56.3 cm.",
+        "lines": "Geraden bleiben Geraden, aus einem Dreieck wird wieder ein Dreieck. Längen, Winkel und sogar Verhältnisse von Längen ändern sich, sobald das Dreieck schräg steht. Erhalten bleibt nur das Doppelverhältnis von vier Punkten auf einer Geraden, auf der Seite AB etwa von A, B, ihrer Mitte M und dem Viertelpunkt Q:",
+        "cross": "Das Doppelverhältnis: auf dem Karton 3 und im Schatten wieder 3, wie auch immer das Dreieck steht. Die Strecken zählen mit Vorzeichen, in einer Richtung der Geraden positiv.",
+        "midpoint": "Die Mitte dagegen bleibt nicht die Mitte. Ihr Schatten teilt den Schatten der Seite im Verhältnis der Tiefen z ihrer Enden, ein Schritt aus der Schattenformel. Hält man die Spitze des schmalen Dreiecks 15.9 cm vor die Lampe, liegt der Schatten der Mitte von AB bei 82.6 % des Weges von A aus, in der anderen Lage bei 36.4 %.",
+        "pose_intro": "Wann deckt der Schatten? Genau dann, wenn jede Ecke auf dem Lichtstrahl zur passenden Ecke an der Wand liegt, s₁, s₂ und s₃ von der Lampe entfernt. Die Seiten des Dreiecks verbinden diese Punkte, und der Kosinussatz gibt drei Gleichungen für die drei Abstände:",
+        "pose": "Das Dreipunktproblem der Zentralperspektive (P3P): gegeben die Seiten a, b, c und die Winkel α, β, γ zwischen den Strahlen an der Lampe, gesucht die Abstände. Grunert hat es 1841 auf eine Gleichung vierten Grades zurückgeführt; sie hat höchstens vier reelle Lösungen, meist zwei.",
+        "grunert": "Darum gibt es meist zwei Lagen: Das schmale, das rechtwinklige und das stumpfe Dreieck haben von 2 m aus je zwei. Das gleichseitige hat vier: flach an der Wand, wo es sein eigener Schatten ist, und drei schräge, um 13.2° gekippt, in denen zwei Ecken an der Wand bleiben und die dritte 1.934 m vor der Lampe steht. Steht die Lampe vor der Mitte des Dreiecks, liegen die drei Strahlen gleich weit auseinander, um den Winkel θ:",
+        "spread": "Der Fächer des Lichts, der Winkel zwischen den Strahlen zu zwei Ecken, aus dem Kosinussatz im Dreieck Lampe–Ecke–Ecke. Je näher die Lampe an der Wand steht, desto weiter fächert das Licht auf.",
+        "numbers": "Von 2 m aus ist θ = 11.4°, von 1 m aus 22.5°, von 0.5 m aus 42.6° und von 4 m aus 5.7°."
+      },
+      "computed": {
+        "system": "Die Seite braucht keine Zeitschleife: Sie rechnet alles in Ihrem Browser, mit denselben Rechenschritten wie der Rechenkern der Seite. Für die Lagen geht sie der dritten Gleichung entlang. Liegen die Ecken 1 und 2 im Abstand c auf ihren Strahlen, beschreibt ein Winkel φ alle Möglichkeiten; die zweite Gleichung gibt dazu zwei Abstände der Ecke 3, und von der ersten bleibt ein Rest r(φ):",
+        "walk": "Die Seite geht in 2000 Schritten durch φ, für beide Vorzeichen, und halbiert jedes Intervall, in dem der Rest sein Vorzeichen wechselt, bis es sich nicht mehr halbieren lässt. Zwei Lösungen, die näher als ein Schritt beieinanderliegen, verpasst sie; das geschieht nur am Rand des Möglichen, wo zwei Lagen zusammenfallen.",
+        "fit_intro": "Damit Sie nur die Ebene halten müssen, legt die Seite das Dreieck selbst hinein: dorthin, wo es den Schnitt der Ebene mit dem Licht am besten deckt, jede Ecke auf jede und die Vorder- oder die Rückseite zum Licht.",
+        "fit": "Die Drehung ϑ, mit der die Summe der Quadrate der Abstände der Ecken am kleinsten wird, und diese Summe E: das Procrustes-Problem in der Ebene, geschlossen gelöst. Von den sechs Zuordnungen der Ecken und den zwei Seiten nimmt die Seite die mit dem kleinsten E.",
+        "left_out": "Weggelassen: die Grösse der Lampe (ein Punkt, also scharfe Schatten); die Dicke des Kartons; die Hand im Licht; die Masse der Dreiecke im Museum, die seine Beschreibung nicht nennt (die Seite nimmt 40 cm für die Wand an). Eine Lage zählt nur, wenn jede Ecke zwischen Lampe und Wand liegt und die Ebene höchstens um 89° gekippt oder gedreht ist."
+      },
+      "symbols": {
+        "xy_wall": "der Schatten des Punktes an der Wand, von der Mitte des Dreiecks dort aus",
+        "xy": "der Punkt quer zum Lot von der Lampe auf die Wand",
+        "z": "der Punkt vor der Lampe, dem Lot entlang",
+        "H": "von der Lampe bis zur Wand",
+        "AB": "zwei Ecken Ihres Dreiecks",
+        "MQ": "die Mitte von AB und der Viertelpunkt von A aus",
+        "signed": "Strecken auf der Geraden, mit Vorzeichen",
+        "t": "wo der Schatten der Mitte auf dem Schatten von AB liegt, als Anteil von A aus",
+        "zAB": "die Tiefen von A und B vor der Lampe",
+        "s": "die Abstände der Ecken von der Lampe, ihren Strahlen entlang",
+        "abc": "die Seiten des Dreiecks, a = |BC|, b = |CA|, c = |AB|",
+        "angles": "die Winkel an der Lampe zwischen den Strahlen zu den Ecken 2 und 3, 1 und 3, 1 und 2",
+        "theta": "der Fächer, der Winkel zwischen den Strahlen zu zwei Ecken",
+        "R": "von der Mitte des Dreiecks an der Wand zu einer Ecke",
+        "side": "die Seite der Dreiecke an der Wand, 40 cm",
+        "phi": "der Winkel bei der Ecke 1 im Dreieck Lampe–Ecke 1–Ecke 2",
+        "r": "der Rest der ersten Gleichung",
+        "x_held": "die Ecken Ihres Dreiecks, von ihrem Schwerpunkt aus",
+        "y_cut": "die Ecken des Schnitts, von ihrem Schwerpunkt aus",
+        "vartheta": "die Drehung Ihres Dreiecks in der Ebene",
+        "E": "die Summe der Quadrate der Abstände der Ecken"
+      }
+    },
+    "checks": {
+      "cases": {
+        "triangles": {
+          "parallel": {
+            "title": "Parallel zur Wand: ein Schnitt von 0.20 m",
+            "setting": "Der Anfang der Seite: das schmale Dreieck flach, die Ebene 1 m vor der Lampe, die Lampe 2 m vor der Wand.",
+            "reads": "Zwei Strahlen von einem Punkt S, von zwei Parallelen geschnitten: Die Abschnitte auf den Parallelen verhalten sich wie die Abstände von S, |AC|/|BD| = |SA|/|SB|; bei mehr Strahlen gilt das für jede Strecke auf den Parallelen. Die Bildebene liegt im Abstand f vor dem Zentrum der Perspektive.",
+            "why": "Prüft, wo die Ebene das Licht schneidet. Von Hand: 0.40 m · 1 m/2 m = 0.20 m. Ein Schnitt im falschen Abstand oder in falscher Grösse fiele hier auf."
+          },
+          "grunert": {
+            "title": "Die Spitze 0.15894 m vor der Lampe, aus Grunerts Gleichung",
+            "setting": "Das schmale Dreieck, 15, 60 und 60 cm, in seiner zweiten Lage, die Spitze zur Lampe; die Lampe 2 m vor der Wand.",
+            "reads": "Grunert (1841) setzt s₂ = u·s₁ und s₃ = v·s₁ in die drei Kosinussätze ein und erhält eine Gleichung vierten Grades in v mit den Koeffizienten A₄ bis A₀; zu jeder Lösung v gibt (8) das u und (5) das s₁. Haralick und Mitautoren schreiben die Koeffizienten aus.",
+            "why": "Prüft die Lagen der Seite an einer anderen Gleichung als der, der sie entlanggeht. Von Hand: cos α = cos β = cos γ = 0.98026; die Gleichung hat die Lösung v = 4.75, dazu u = 4.75 und s₁ = 0.15894 m."
+          },
+          "two_poses": {
+            "title": "Das rechtwinklige Dreieck: zwei Lagen",
+            "setting": "Das rechtwinklige Dreieck, 30, 40 und 50 cm, in seiner ersten Lage; die Lampe 2 m vor der Wand.",
+            "reads": "Die Gleichung vierten Grades kann bis zu vier reelle Lösungen haben; meist gibt sie zwei.",
+            "why": "Prüft, dass die Seite keine Lage verpasst und keine erfindet. Von Hand: die Lösungen v > 0 der Gleichung, deren drei Abstände positiv sind und vor der Wand enden, gezählt: zwei."
+          },
+          "four_poses": {
+            "title": "Das gleichseitige Dreieck schräg: eine Ecke 1.93382 m vor der Lampe",
+            "setting": "Das gleichseitige Dreieck, 40 cm, in seiner dritten Lage, um 13.2° gekippt; die Lampe 2 m vor der Wand.",
+            "reads": "Die drei Kosinussätze des P3P-Problems, Y² + Z² − YZp = b′² und so fort, mit p = 2 cos α. Bis zu vier reelle Lösungen.",
+            "why": "Prüft, dass die Seite alle vier Lagen findet, nicht nur die flache an der Wand. Von Hand: ℓ = 2.01329 m, cos θ = 0.98026, s₁ = 0.96053 · 2.01329 m = 1.93382 m.",
+            "step": "Bleiben zwei Ecken an der Wand, s₂ = s₃ = ℓ, ist die Seite zwischen ihnen 2ℓ²(1 − cos θ) im Quadrat, und der Kosinussatz für s₁ wird s₁² − 2ℓ·cos θ·s₁ − ℓ²(1 − 2cos θ) = 0: s₁ = ℓ (flach an der Wand) oder s₁ = (2cos θ − 1)·ℓ."
+          },
+          "cross_ratio": {
+            "title": "Das Doppelverhältnis bleibt: 3",
+            "setting": "Das schmale Dreieck in seiner zweiten Lage, wie im zweiten Fall.",
+            "reads": "Das Doppelverhältnis (A, B; C, D) = (AC·BD)/(BC·AD) von vier Punkten auf einer Geraden, die Strecken mit Vorzeichen, bleibt bei einer Zentralprojektion erhalten; Längen und ihre Verhältnisse nicht.",
+            "why": "Prüft den Schatten der Seite AB mit ihrer Mitte M und ihrem Viertelpunkt Q. Von Hand: (½ · (−¾))/((−½) · ¼) = 3, auf dem Karton wie an der Wand."
+          },
+          "midpoint": {
+            "title": "Die Mitte wird nicht die Mitte: bei 0.82609 des Weges",
+            "setting": "Das schmale Dreieck in seiner zweiten Lage, wie im zweiten Fall.",
+            "reads": "Eine Zentralprojektion ist nicht verhältnistreu, nur das Doppelverhältnis bleibt. Ein Punkt (x̄, ȳ, z̄) fällt bei (x̄/(1 − z̄/d), ȳ/(1 − z̄/d)) auf die Bildtafel.",
+            "why": "Prüft den Schatten der Mitte von AB. Von Hand, mit Grunerts Abständen aus dem zweiten Fall: 0.75498/(0.15894 + 0.75498) = 0.82609.",
+            "step": "Aus der Projektionsformel: Der Punkt A + t·(B − A) wirft seinen Schatten bei t·z_B/((1 − t)·z_A + t·z_B) des Weges von A' nach B', die Mitte also bei z_B/(z_A + z_B). Die Tiefen sind z = s·H/ℓ, für alle drei Strahlen mit demselben Faktor."
+          }
+        }
+      },
+      "symbols": {
+        "tri_cut": "die Seite des Schnitts der Ebene mit dem Licht",
+        "tri_side": "die Seite der Dreiecke an der Wand",
+        "tri_d": "von der Lampe zur Ebene",
+        "tri_H": "von der Lampe zur Wand",
+        "tri_uv": "die Abstände der Ecken 2 und 3, geteilt durch den der Ecke 1",
+        "tri_A": "Grunerts Koeffizienten, aus den Seiten und den Winkeln",
+        "tri_K": "(a² − c²)/b²",
+        "tri_s1": "der Abstand der Ecke 1 von der Lampe",
+        "tri_abc": "die Seiten des Dreiecks, a = |BC|, b = |CA|, c = |AB|",
+        "tri_angles": "die Winkel an der Lampe zwischen den Strahlen",
+        "tri_N": "die Zahl der Lagen",
+        "tri_s": "die Abstände der Ecken von der Lampe",
+        "tri_ell": "von der Lampe zu einer Ecke des Dreiecks an der Wand",
+        "tri_theta": "der Winkel zwischen den Strahlen zu zwei Ecken",
+        "tri_AB": "zwei Ecken des Dreiecks",
+        "tri_MQ": "die Mitte von AB und ihr Viertelpunkt von A aus",
+        "tri_primes": "ihre Schatten",
+        "tri_signed": "Strecken auf der Geraden, mit Vorzeichen",
+        "tri_t": "der Schatten der Mitte, als Anteil des Weges von A' nach B'",
+        "tri_z": "die Tiefen von A und B vor der Lampe",
+        "tri_sAB": "die Abstände von A und B von der Lampe"
+      }
+    }
+  }
+}

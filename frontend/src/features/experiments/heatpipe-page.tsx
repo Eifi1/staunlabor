@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/heatpipe";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeatpipeComputed, HeatpipeModel, HeatpipeTrick } from "./heatpipe-sections";
 import { dropDigits, DropView, LimitChart, PipeView } from "./heatpipe-views";
@@ -52,6 +53,7 @@ export function HeatpipePage() {
   return (
     <ExhibitFrame
       exhibit="heatpipe"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.heatpipe.at.pipe")}</p>

@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "silence": {
+      "at": {
+        "phones": "All’esterno della cuffia c’è un microfono. Sente il rumore, per esempio il ronzio di un aereo. L’altoparlante nel padiglione suona lo stesso rumore un’altra volta, ma capovolto: dove il rumore comprime l’aria, l’altoparlante la distende.",
+        "answer": "Spenga il controsuono, poi lo metta «così com’è» e infine «capovolto». Una volta è più forte, l’altra c’è silenzio.",
+        "late": "Il controsuono arriva sempre un po’ in ritardo. Scelga prima 100 Hz e poi 3000 Hz, senza toccare il ritardo: il ronzio grave scompare, il fischio acuto non del tutto. Qui cuffia e orecchio sono calcolati, non misurati."
+      },
+      "view_scene": "A sinistra il padiglione della cuffia con microfono, altoparlante e orecchio; a destra tre onde: il rumore, il controsuono e quello che danno insieme all’orecchio",
+      "view_chart": "Di quanto il suono cala o cresce all’orecchio, per ogni altezza da 50 a 20 000 Hz",
+      "view_trick": "Una testa vista dall’alto e, all’orecchio destro, tre zone di silenzio: grande a 300 Hz, piccola a 1000 Hz, minuscola a 3000 Hz",
+      "scene": {
+        "noise": "il rumore",
+        "counter": "il controsuono",
+        "ear": "insieme all’orecchio",
+        "silent": "silenzio",
+        "even": "forte uguale",
+        "quieter": "{{db}} dB in meno",
+        "louder": "{{db}} dB in più",
+        "swing": "un’oscillazione: {{ms}} ms"
+      },
+      "chart": {
+        "axis": "altezza in Hz",
+        "alone": "forte come il rumore da solo",
+        "caption": "Quanto è forte all’orecchio, in decibel rispetto al rumore da solo, con il ritardo e l’intensità scelti. Il punto è la Sua altezza. Sotto −40 dB la curva è tagliata."
+      },
+      "trick": {
+        "patch": "{{hz}} Hz: larga {{cm}} cm",
+        "speaker": "altoparlante",
+        "caption": "Dall’alto, tutto alla stessa scala: una testa, 21,5 cm da orecchio a orecchio, e dove nella stanza ci sono almeno 10 dB in meno. La larghezza è quella verso l’altoparlante. Che la testa stessa disturbi il suono è trascurato."
+      },
+      "play": {
+        "title": "Rumore e controsuono",
+        "hint": "Scelga che cosa suona l’altoparlante, poi l’altezza e il ritardo. La linea tratteggiata va da una cresta del rumore a ciò che l’altoparlante ne fa: più è inclinata, più è in ritardo.",
+        "counter": "L’altoparlante suona",
+        "counters": {
+          "off": "niente",
+          "same": "il rumore così com’è",
+          "inverted": "il rumore capovolto"
+        },
+        "kind": "Rumore",
+        "kinds": {
+          "tone": "suono continuo",
+          "knock": "uno scoppio"
+        },
+        "whole": "In ritardo di un’oscillazione",
+        "pitch": "Altezza",
+        "pitch_hint": "Oscillazioni al secondo. 100 Hz è un ronzio grave, 3000 Hz un fischio acuto. Per lo scoppio: quanto in fretta oscilla la sua pressione.",
+        "delay": "Ritardo del controsuono",
+        "delay_hint": "In milionesimi di secondo. I 20 µs iniziali sono supposti; è il tempo che serve al suono per 7 mm.",
+        "strength": "Intensità del controsuono",
+        "strength_hint": "100 % è forte esattamente come il rumore. Troppo debole o troppo forte nuoce allo stesso modo, se niente è in ritardo.",
+        "caption": "In alto quello che sente il microfono, in mezzo quello che suona l’altoparlante, in basso i due insieme. Il numero nel padiglione è quello per cui il rumore viene moltiplicato. L’immagine mostra sempre quattro oscillazioni, molto rallentate.",
+        "level_tile": "All’orecchio, rispetto al rumore da solo",
+        "silent_note": "non resta niente",
+        "left_tile": "Resta della pressione",
+        "energy_note": "per lo scoppio, la radice dell’energia",
+        "way_tile": "Strada del suono in questo tempo",
+        "quiet_tile": "10 dB in meno fino all’altezza di",
+        "gain_tile": "Un guadagno fino all’altezza di",
+        "steady_note": "solo per il suono continuo, capovolto",
+        "every_note": "a ogni altezza",
+        "never_note": "a nessuna: l’intensità non è giusta",
+        "patch_tile": "Zona di silenzio in una stanza, 10 dB in meno",
+        "sound_hint": "Solo il suono continuo, forte quanto ne resta all’orecchio. I piccoli altoparlanti rendono appena i 100 Hz; a 440 Hz la differenza si sente meglio.",
+        "status": {
+          "off": "Si sente solo il rumore. Aggiunga il controsuono.",
+          "silent": "All’orecchio non resta niente.",
+          "even": "All’orecchio è forte come senza controsuono.",
+          "quieter": "All’orecchio ci sono {{db}} dB in meno che senza controsuono.",
+          "louder": "All’orecchio ci sono {{db}} dB in più che senza controsuono.",
+          "late": "Il ritardo è pari a {{late}} % di un’oscillazione."
+        }
+      },
+      "model": {
+        "intro": "Il suono è un piccolo su e giù della pressione dell’aria. Dove due onde sonore arrivano insieme, le loro pressioni si sommano, segno compreso. Una sovrappressione e una depressione della stessa grandezza danno la pressione normale dell’aria, e quella non si sente.",
+        "sum": "All’orecchio arriva il rumore e, con esso, la sua immagine capovolta, g volte altrettanto forte e in ritardo di τ. Il segno meno è il capovolgimento. Senza ritardo e con g = 1 non resta niente.",
+        "left": "Ecco quanto resta di un suono continuo che da solo avrebbe intensità 1. Conta solo il prodotto fτ: quale parte di un’oscillazione è il ritardo.",
+        "level": "Lo stesso in decibel. 20 dB in meno sono un decimo della pressione, 10 dB in meno un decimo dell’energia; il doppio della pressione sono 6 dB in più.",
+        "numbers": "Con un ritardo di 20 milionesimi di secondo, come supposto qui: a 100 Hz è un cinquecentesimo di oscillazione e resta l’1,3 % della pressione, 38 dB in meno. A 3000 Hz è circa un diciassettesimo e resta il 37 %, solo 8,5 dB in meno. Anche l’intensità dev’essere giusta: se è sbagliata di un decimo, si guadagnano al massimo 20 dB.",
+        "limits": "Si guadagnano dieci decibel finché il ritardo resta sotto un ventesimo di oscillazione. Da un sesto in poi non si guadagna più niente, e oltre diventa più forte. Entrambe le cose valgono per g = 1 e per ritardi sotto mezza oscillazione.",
+        "limits_numbers": "A 20 µs i limiti sono a circa 2500 e 8300 Hz. Con metà del ritardo, entrambi sono al doppio.",
+        "knock_intro": "Un suono continuo ha una particolarità: si ripete. Se il controsuono arriva in ritardo di un’oscillazione intera, incontra la successiva, che è uguale. Uno scoppio non si ripete.",
+        "knock": "Lo scoppio di questa pagina: un’oscillazione che si smorza in fretta da entrambi i lati e finisce dopo circa tre oscillazioni.",
+        "knock_numbers": "Con un’oscillazione intera di ritardo il suono continuo tace di nuovo, ma lo scoppio è 1 dB più forte che senza controsuono. Per questo il rumore regolare di motori ed eliche è più facile da cancellare: ciò che sta per arrivare c’era appena stato.",
+        "room_intro": "In una stanza invece che in cuffia: il rumore viene da ogni parte, il controsuono da un altoparlante. In un punto i due combaciano. Accanto, ogni suono ha un’altra strada, e di nuovo qualcosa arriva troppo presto o troppo tardi.",
+        "room": "Questa parte dell’energia resta alla distanza Δ dal punto di silenzio. Sulla linea verso l’altoparlante, la zona con almeno 10 dB in meno è larga 0,088 lunghezze d’onda, di traverso circa il doppio.",
+        "room_numbers": "A 100 Hz sono 30 cm, a 1000 Hz 3 cm, a 3000 Hz appena 1 cm. La regola dei libri è un decimo della lunghezza d’onda.",
+        "real": "I 38 dB sono di questo modello, non di una cuffia vera: microfono, altoparlante e condotto uditivo cambiano il suono, ogni altezza in modo un po’ diverso. Una cuffia antirumore del 1957 guadagnava al massimo circa 20 dB, all’incirca da 50 a 500 Hz. Gli acuti li smorza l’imbottitura. Paul Lueg aveva depositato il brevetto del procedimento in Germania nel 1933; il brevetto americano gli fu concesso nel 1936."
+      },
+      "computed": {
+        "system": "Qui niente è calcolato a piccoli passi. Per il suono continuo vale la formula di sopra; per lo scoppio la stessa, con un’altra misura di quanto il rumore somiglia a sé stesso quando viene spostato.",
+        "energy": "Per lo scoppio, r² è la parte di energia che resta. ρ è 1 senza ritardo e tende a zero quando lo scoppio e il suo contrario non si incontrano più: allora si sentono entrambi, 3 dB più forte.",
+        "solved": "La larghezza della zona di silenzio si trova per bisezione: il computer prende una distanza, guarda se lì resta più di un decimo dell’energia e dimezza l’intervallo, 52 volte. Quello che sta sotto un milionesimo della pressione conta come silenzio.",
+        "left_out": "Sono trascurati l’imbottitura, le particolarità di microfono, altoparlante e condotto uditivo e il fruscio dell’elettronica. Molte cuffie hanno un secondo microfono all’interno, vicino all’orecchio, e si correggono di continuo; anche questo manca qui. Nella stanza è trascurato che l’altoparlante da vicino è più forte."
+      },
+      "sweet": {
+        "trick": "Il suono non è solo più o meno, ha un segno: spinge o tira. Ecco come più suono può fare meno rumore, se il secondo tira proprio quando il primo spinge. Ma «proprio quando» si misura sull’oscillazione. 20 milionesimi di secondo, il ritardo supposto qui, non sono quasi niente per un ronzio grave e un bel pezzo per un fischio acuto.",
+        "space": "Lo stesso vale per il luogo. A qualche centimetro dall’orecchio il controsuono arriva prima o dopo il rumore. Per i suoni gravi la zona di silenzio è grande come una testa, per gli acuti piccola come un’unghia, e più lontano in certi punti è più forte di prima. Per questo il silenzio riesce molto meglio in cuffia che in una stanza: sotto il padiglione l’orecchio sta sempre nello stesso posto."
+      },
+      "symbols": {
+        "pear": "pressione all’orecchio, rispetto alla pressione normale dell’aria; la cresta del rumore è 1",
+        "p": "pressione del rumore da solo, la sua cresta è 1",
+        "t": "tempo",
+        "g": "intensità del controsuono; 1 è forte come il rumore",
+        "tau": "ritardo del controsuono",
+        "r": "quanto resta all’orecchio, il rumore da solo è 1",
+        "f": "altezza: oscillazioni al secondo",
+        "L": "di quanto è più forte del rumore da solo; sotto zero, più debole",
+        "f10": "fin qui 10 dB in meno",
+        "f0": "fin qui un guadagno",
+        "eps": "parte dell’energia che resta",
+        "k": "2π diviso per la lunghezza d’onda",
+        "Delta": "distanza dal punto di silenzio",
+        "phi": "angolo con la linea verso l’altoparlante",
+        "lambda": "lunghezza d’onda: la strada del suono in un’oscillazione",
+        "rho": "quanto lo scoppio somiglia a sé stesso spostato di τ; 1 è uguale",
+        "q": "un numero di circa 0,00005"
+      }
+    },
+    "checks": {
+      "cases": {
+        "silence": {
+          "late": {
+            "title": "In ritardo a 3000 Hz: resta un buon terzo",
+            "setting": "Suono continuo di 3000 Hz, capovolto, 20 µs di ritardo, forte uguale.",
+            "reads": "Un lavoro del 2023 sugli errori di orologio: il quadrato dell’errore è 2·[1 − cos(ωΔt)] se il rumore ha intensità 1; ω è 2π volte l’altezza.",
+            "why": "Verifica che cosa un piccolo ritardo lascia di un suono acuto: 0,375, cioè 8,5 dB in meno. Esatto a meno degli arrotondamenti."
+          },
+          "doubled": {
+            "title": "Così com’è: 6 dB in più",
+            "setting": "Suono continuo di 100 Hz, non capovolto, senza ritardo, forte uguale.",
+            "reads": "Wikipedia: due onde uguali in fase ne danno una alta il doppio. I decibel sono 20 volte il logaritmo decimale del rapporto.",
+            "why": "Verifica il contrario del silenzio: lo stesso altoparlante, senza capovolgere, rende il rumore più forte."
+          },
+          "weak": {
+            "title": "Più debole di un decimo: 20 dB",
+            "setting": "Suono continuo di 100 Hz, capovolto, senza ritardo, al 90 % dell’intensità.",
+            "reads": "Wikipedia: il controsuono deve avere la stessa ampiezza del rumore. Se manca un decimo, resta un decimo.",
+            "why": "Verifica l’effetto della sola intensità sbagliata. Così non si guadagnano più di 20 dB a nessuna altezza.",
+            "step": "All’orecchio resta 1 − 0,9 = 0,1 della pressione. 20 volte il logaritmo decimale di 0,1 fanno −20 dB."
+          },
+          "ears": {
+            "title": "Silenzio a un orecchio, il doppio all’altro",
+            "setting": "Suono continuo di 800 Hz, capovolto, 627 µs di ritardo: il tempo del suono sui 21,5 cm da orecchio a orecchio.",
+            "reads": "Wikipedia: un suono di 800 Hz che viene di lato è esattamente rovesciato alle due orecchie. Ciò che lo cancella a un orecchio lo rinforza all’altro.",
+            "why": "Verifica l’effetto di mezza oscillazione di ritardo: la pressione raddoppia, 6 dB in più.",
+            "step": "La strada di 0,215 m richiede il tempo d/c a 343 m/s. Di due onde forti uguali resta 2·|sen(πf·d/c)|."
+          },
+          "knock": {
+            "title": "Uno scoppio, in ritardo di un’oscillazione",
+            "setting": "Uno scoppio di 2000 Hz, capovolto, 500 µs di ritardo, forte uguale.",
+            "reads": "Wikipedia: un rumore che si ripete è più facile da cancellare. La forma dello scoppio la sceglie questa pagina.",
+            "why": "Verifica che a uno scoppio non serve aspettare l’oscillazione successiva: è 1 dB più forte, mentre il suono continuo tacerebbe.",
+            "step": "La pressione dello scoppio e quella della sua copia in ritardo si sommano a passi di un millesimo di oscillazione, si elevano al quadrato e si dividono per l’energia dello scoppio da solo; r è la radice."
+          },
+          "patch": {
+            "title": "La zona di silenzio a 300 Hz: 10 cm",
+            "setting": "Suono continuo di 300 Hz, in una stanza, rumore da ogni parte.",
+            "reads": "Rafaely (2001): la zona con 10 dB in meno a 300 Hz è larga circa 0,088 lunghezze d’onda, un po’ meno della regola di un decimo.",
+            "why": "Verifica la grandezza della zona di silenzio. È ammesso quanto lascia aperto l’ultima cifra di 0,088."
+          }
+        }
+      },
+      "symbols": {
+        "silence_r": "quanto resta all’orecchio, il rumore da solo è 1",
+        "silence_f": "altezza",
+        "silence_tau": "ritardo del controsuono",
+        "silence_L": "livello rispetto al rumore da solo",
+        "silence_g": "intensità del controsuono, 0,9",
+        "silence_d": "da orecchio a orecchio, 0,215 m",
+        "silence_c": "velocità del suono, 343 m/s",
+        "silence_p": "pressione dello scoppio",
+        "silence_t": "tempo",
+        "silence_b": "larghezza della zona di silenzio",
+        "silence_lambda": "lunghezza d’onda"
+      }
+    }
+  }
+}

@@ -8,7 +8,7 @@ read one back would check nothing. The first, fourth and fifth cases are worked 
 law or the raw file, the others come from another source than the spectra.
 
 There is no time loop to check: the page draws the browser port (``simulate/fluorescence.ts``), held to
-this engine by ``engine-cases.json``. The expected values are never the engine's own.
+this engine by ``simulate/cases``. The expected values are never the engine's own.
 """
 
 from __future__ import annotations

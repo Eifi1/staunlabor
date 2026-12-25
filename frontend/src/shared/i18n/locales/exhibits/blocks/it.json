@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "blocks": {
+      "at": {
+        "blocks": "Due blocchi su una pista liscia davanti a una parete: quello leggero è fermo, quello pesante scivola verso di lui. Lo urta, il leggero rimbalza sulla parete, torna indietro e urta di nuovo, sempre più veloce, finché il pesante si gira, si allontana e il leggero non lo raggiunge più. Si conta ogni urto, tra i blocchi e contro la parete.",
+        "try": "Se sono ugualmente pesanti, gli urti sono 3. Rendete il pesante 100 volte più pesante, poi 10 000 volte, poi un milione di volte, e contate. Un esperimento mentale di Gregory Galperin (2003): costruito, fallirebbe per l’attrito e per il tempo che dura ogni urto."
+      },
+      "view_scene": "La parete, il blocco leggero e quello pesante di lato, con il contatore degli urti",
+      "view_circle": "Le due velocità come un punto sul cerchio dell’energia, ogni urto un passo",
+      "view_trick": "Il numero di urti in funzione del rapporto delle masse",
+      "play": {
+        "title": "Spingere i blocchi",
+        "hint": "Impostate quanto è più pesante il blocco grande; ogni modifica lo spinge di nuovo. Il contatore conta ogni urto, tra i blocchi e contro la parete. La velocità cambia solo quanto in fretta va tutto. Con e sotto 1 ogni urto restituisce solo quella parte della velocità.",
+        "ratio": "Rapporto delle masse M/m",
+        "ratio_hint": "Quante volte il blocco grande è più pesante di quello piccolo. I segni: 1, 100, 10 000 e così via, le potenze di 100.",
+        "speed": "Velocità del blocco pesante",
+        "speed_hint": "Quanto velocemente il blocco pesante arriva su quello leggero. Non cambia il numero di urti, solo quando arrivano.",
+        "restitution": "Restituzione e",
+        "restitution_hint": "Quale parte della velocità con cui due corpi si avvicinano un urto restituisce come velocità di separazione, tra i blocchi e contro la parete. 1 è un urto senza perdita.",
+        "caption": "A sinistra la parete, sul pavimento il blocco leggero m e quello pesante M; in alto a destra il contatore. La grandezza dei blocchi mostra solo all’incirca quanto pesano.",
+        "circle_caption": "Le velocità dopo ogni urto come un punto (√M·V, √m·u), scalate in modo che la partenza sia in (−1, 0). Senza perdita resta sul cerchio tratteggiato: la parete lo riflette nell’asse orizzontale, un urto dei blocchi lo sposta lungo una retta di uguale quantità di moto. Nel cuneo ombreggiato, largo θ, non segue più alcun urto.",
+        "hits_tile": "Urti",
+        "formula_tile": "⌈π/θ⌉ − 1",
+        "estimate_tile": "π·√(M/m)",
+        "angle_tile": "Angolo θ",
+        "nearest_tile": "Blocco pesante più vicino alla parete",
+        "fastest_tile": "Blocco leggero al massimo",
+        "shortest_tile": "Pausa più breve",
+        "collapse_tile": "Senza fine con e ≤",
+        "kept_tile": "Energia rimasta",
+        "endless": "senza fine",
+        "too_many": "oltre 400 000",
+        "status": {
+          "coming": "Il blocco pesante arriva a {{v}} m/s.",
+          "hits": "{{n}} urti finora.",
+          "apart": "{{n}} urti. Il blocco pesante si allontana a {{v}} m/s, il leggero lo segue a {{u}} m/s e non lo raggiunge mai più.",
+          "apart_rest": "{{n}} urti. Il blocco pesante si allontana a {{v}} m/s, il leggero resta fermo.",
+          "pinched": "Il blocco leggero è in trappola: gli urti arrivano sempre più rapidi e non finiscono mai. Dopo {{t}} s entrambi sono contro la parete; ne sono stati contati {{n}}, sarebbero infiniti.",
+          "beyond": "Più di {{n}} urti: la pagina non conta così lontano."
+        }
+      },
+      "scene": {
+        "heavy": "M = {{ratio}} m",
+        "counter": "urti"
+      },
+      "trick": {
+        "caption": "Il numero di urti in funzione del rapporto delle masse, entrambi in potenze di dieci: continua ⌈π/θ⌉ − 1, tratteggiata π·√(M/m). A ogni potenza di 100 è scritto il numero di urti: le cifre di π. Il punto è l’impostazione qui sopra.",
+        "axis_ratio": "rapporto delle masse M/m",
+        "axis_hits": "urti",
+        "dot": "{{hits}} urti"
+      },
+      "model": {
+        "intro": "Tra due urti i blocchi scivolano a velocità costante. In ogni urto tra loro la quantità di moto si conserva; contro la parete il leggero inverte solo il verso. Senza perdita si conserva anche l’energia, e questo basta per contare gli urti.",
+        "hit": "Un urto tra i blocchi: la quantità di moto resta, e la velocità con cui si avvicinano torna, moltiplicata per e, come velocità con cui si separano. Contro la parete il blocco leggero si gira con e volte la sua velocità. Senza perdita e = 1.",
+        "hit_numbers": "Se il blocco pesante ha 100 volte la massa e arriva a 0,5 m/s, il leggero lascia il primo urto verso la parete a 0,990 m/s, quasi il doppio; il pesante rallenta appena.",
+        "circle": "Senza perdita l’energia resta la stessa. Scalate con √M e √m, le due velocità stanno perciò sempre su un cerchio (Galperin).",
+        "count": "Un urto tra i blocchi mantiene la quantità di moto e riflette il punto in una retta per il centro; la parete lo riflette nell’asse orizzontale; due riflessioni lo ruotano di 2θ. Non segue più alcun urto quando ha fatto quasi mezzo giro e il blocco leggero si allontana dalla parete più lentamente del pesante: il numero di urti è il più grande intero N con N·θ < π.",
+        "count_numbers": "Con 100 volte la massa θ = 5,71° e π/θ = 31,52: 31 urti, e due riflessioni ruotano di 11,42°. Con 10 000 volte sono 314, con un milione 3141, con 10¹⁰ 314 159. Blocchi uguali danno esattamente π/θ = 4 e 3 urti, il triplo della massa esattamente π/θ = 6 e 5: lì la rotazione finisce proprio sul confine.",
+        "digits": "Per M/m = 100ⁿ, θ = arctan 10⁻ⁿ, quasi esattamente 10⁻ⁿ, e il numero di urti è π·10ⁿ senza decimali: le prime n + 1 cifre di π. Galperin mostra che potrebbe essere maggiore di uno solo se alle prime n cifre seguissero n − 1 nove.",
+        "times": "L’istante del k-esimo urto, ricavato dall’immagine di Galperin: scalate con √m e √M e dispiegate, le due posizioni percorrono un’unica retta, e ogni urto sta dove questa incrocia il raggio di angolo kθ. a è la distanza iniziale del blocco leggero dalla parete, b quella del pesante dal leggero.",
+        "times_numbers": "Gli urti si affollano nel mezzo: con 100 volte la massa la pausa più breve, 9,98 ms, arriva quando il blocco pesante si gira dopo 1,99 s, appena prima che da solo avrebbe raggiunto la parete (dopo 2 s). Le si avvicina fino a 4,99 cm, il leggero raggiunge 5,00 m/s, e l’ultimo urto arriva dopo 3,93 s. Con 10¹⁰ il pesante si avvicina fino a 5,0 µm, il leggero raggiunge 50 km/s, e la pausa più breve dura 0,10 ns.",
+        "loss": "Con una perdita il cerchio si restringe a ogni urto, e un giro, parete e blocco, ruota il punto solo di ψ, meno di 2θ (ricavato: la matrice di un giro ha gli autovalori e·e^(±iψ)). Da ρ(1 − e)² ≥ 4e in poi, ρ = M/m, non lo ruota più affatto: il blocco leggero è intrappolato tra la parete e il pesante, e gli urti non finiscono mai.",
+        "loss_numbers": "Un po’ di perdita porta più urti, non meno: con 100 volte la massa sono ancora 31 con e = 0,99, già 32 con 0,95, 37 con 0,9, e resta solo il 2,0 % dell’energia; un giro ruota di 9,70° invece di 11,42°. Con e = 0,819 e meno gli urti non finiscono mai; con 10 000 volte già da 0,980, con un milione da 0,998, con 10¹⁰ da 0,99998."
+      },
+      "computed": {
+        "system": "Qui non c’è un’equazione differenziale da risolvere: tra due urti i blocchi scivolano a velocità costante. La pagina va da urto a urto e calcola, dalla distanza e dalla velocità con cui si chiude, quando arriva il prossimo: il blocco leggero contro la parete finché va verso di essa, altrimenti i due blocchi finché il leggero è il più veloce.",
+        "step": "Il tempo fino al prossimo urto: contro la parete dalla distanza x del blocco leggero, tra i blocchi dalla loro distanza y − x.",
+        "solved": "Così la pagina calcola fino a 400 000 urti. Un ultimo urto che arriverebbe meno di un miliardesimo di radiante prima del mezzo giro non conta: così formula e passi arrivano esattamente sul confine con blocchi uguali e con il triplo della massa, e ovunque allo stesso numero. Dove gli urti non finiscono mai, calcola finché il blocco pesante è a un nanometro dalla parete. Se un giro ruota il punto o no lo decidono gli autovalori della sua matrice: argomento delle basi.",
+        "machin": "π secondo Machin, e l’arcotangente come serie: entrambi calcolati in numeri interi, ogni termine arrotondato per difetto.",
+        "exact_text": "La pagina calcola il numero di urti per 100ⁿ in numeri interi: π e arctan 10⁻ⁿ con 2n + 20 cifre, con un limite all’errore dell’arrotondamento, e con il doppio delle cifre finché i due estremi del limite danno lo stesso intero. Fino a n = 50 coincide con le 51 cifre che Galperin stampa, a 10²⁰ con i 31415926535 di Brown. In virgola mobile (double, quasi 16 cifre) ⌈π/θ⌉ − 1 è giusto fino a n = 14; a n = 15 il quoziente si arrotonda a un intero e ne esce uno in meno, così anche a 16; da 17 le ultime cifre sono rumore.",
+        "exact": "esatto",
+        "doubles": "in double",
+        "table_caption": "Il numero di urti per M/m = 100ⁿ, esatto in numeri interi e come ⌈π/θ⌉ − 1 in virgola mobile; ✗ segna dove differisce.",
+        "left_out": "Tralasciato: l’attrito sul pavimento; blocchi che si ribaltano o ruotano; il tempo che dura un urto, e un urto in cui tre corpi si toccano insieme (dove gli urti non finiscono mai, il calcolo si ferma lì); la relatività, benché il blocco leggero raggiunga 50 km/s a 10¹⁰ e Galperin chieda blocchi sempre più pesanti per più cifre."
+      },
+      "sweet": {
+        "trick": "I blocchi calcolano con un cerchio. Scalate con √m e √M, le loro due velocità stanno su un cerchio finché non si perde energia. Ogni urto riflette il punto, ogni due lo ruotano dell’angolo 2θ, tan θ = √(m/M). Quando ha fatto quasi mezzo giro, il blocco leggero non raggiunge più il pesante: il numero di urti è quante volte θ sta in π. E poiché per un blocco pesante θ è quasi esattamente √(m/M), sono quasi esattamente π·√(M/m) urti.",
+        "numbers": "Con 100 volte la massa θ = 5,71° sta 31,52 volte in 180°: 31 urti, e π·√100 = 31,42. Con 100ⁿ, √(M/m) = 10ⁿ, e gli urti scrivono π·10ⁿ senza virgola: 3, 31, 314, 3141, 31 415, 314 159."
+      },
+      "symbols": {
+        "masses": "massa del blocco leggero e di quello pesante",
+        "speeds": "velocità del blocco leggero e di quello pesante, contata allontanandosi dalla parete",
+        "after": "le velocità dopo l’urto",
+        "e": "restituzione: la parte della velocità di avvicinamento che torna come velocità di separazione",
+        "v0": "velocità iniziale del blocco pesante",
+        "theta": "angolo del cuneo, metà della rotazione di un giro",
+        "N": "numero di urti",
+        "n": "numero di cifre dopo il 3",
+        "tk": "istante del k-esimo urto dopo la spinta",
+        "a": "distanza iniziale del blocco leggero dalla parete",
+        "b": "distanza iniziale del blocco pesante dal leggero",
+        "k": "numero dell’urto",
+        "psi": "rotazione del punto in un giro con perdita",
+        "rho": "rapporto delle masse M/m",
+        "x": "distanza del blocco leggero dalla parete",
+        "y": "distanza del blocco pesante dalla parete, meno la larghezza del leggero",
+        "dt": "tempo fino al prossimo urto",
+        "xm": "intero al denominatore: 5, 239 o 10ⁿ",
+        "j": "numero del termine della serie"
+      }
+    },
+    "checks": {
+      "cases": {
+        "blocks": {
+          "equal": {
+            "title": "Blocchi uguali: 3 urti",
+            "setting": "Due blocchi ugualmente pesanti, uno che arriva a 0,5 m/s su quello fermo, senza perdita.",
+            "reads": "Galperin (2003): palle uguali si scambiano le velocità nell’urto; quella in moto rimbalza sulla parete e restituisce la sua velocità, due collisioni e una riflessione, Π(0) = 3. Il suo lemma 2: se π/α è intero, sono π/α − 1.",
+            "why": "Verifica il caso in cui π/θ è intero: θ = π/4, π/θ = 4, e l’ultimo urto non arriva: 3 urti, non 4."
+          },
+          "hundred": {
+            "title": "100 volte la massa: 31 urti",
+            "setting": "Il blocco pesante 100 volte più pesante del leggero, a 0,5 m/s, senza perdita.",
+            "reads": "Galperin (2003): Π(1) = 31 per M = 100m. MathWorld: gli urti sono N = ⌈π/θ⌉ − 1, θ = tan⁻¹√(m/M).",
+            "why": "Verifica gli urti che la pagina conta passo per passo rispetto alla formula: θ = arctan(1/10), π/θ = 31,52, quindi 31."
+          },
+          "million": {
+            "title": "Un milione di volte la massa: 3141",
+            "setting": "Il blocco pesante un milione di volte più pesante del leggero, a 0,5 m/s, senza perdita.",
+            "reads": "MathWorld: per M/m = 10⁶ sono esattamente 3141. Brown (2020): M = 10⁶ → 3141 collisioni.",
+            "why": "Verifica che 3141 passi di fila non deviano: π/θ = 3141,59, e la pagina conta esattamente 3141."
+          },
+          "first_push": {
+            "title": "Primo urto: 0,990 m/s",
+            "setting": "Il blocco pesante della pagina, 100 volte più pesante, a 0,5 m/s sul leggero fermo.",
+            "reads": "Wikipedia, urto elastico in una dimensione: v_B2 = 2m_A/(m_A + m_B)·v_A1 + (m_B − m_A)/(m_A + m_B)·v_B1.",
+            "why": "Verifica un singolo urto: con v_B1 = 0 il blocco leggero parte verso la parete a 2·100/101·0,5 m/s = 0,990 m/s."
+          },
+          "last_hit": {
+            "title": "Ultimo urto dopo 3,926 s",
+            "setting": "Il blocco pesante della pagina, 100 volte più pesante, a 0,5 m/s; il leggero a 0,5 m dalla parete, il pesante 0,5 m dietro.",
+            "reads": "Galperin (2003): poiché la pallina piccola è ferma all’inizio, il primo tratto della traiettoria è parallelo all’asse Y, e la traiettoria dispiegata è una retta parallela all’asse Y. Il cuneo ha tan α = √(m/M).",
+            "why": "Verifica gli istanti che la pagina somma urto dopo urto rispetto a un’unica frazione: il 31° urto sta sul raggio a 31θ = 177,0°, dopo 3,926 s. Ricavato: Galperin dà la retta, non gli istanti.",
+            "step": "Con X = √m·x e Y = √M·y il punto dispiegato scende lungo la retta X = √m·a alla velocità √M·V₀. Incrocia il raggio di angolo kθ con l’asse Y in Y = √m·a·cot(kθ); dalla partenza in Y = √M·(a + b) ci vuole (√M·(a + b) − √m·a·cot(kθ))/(√M·V₀)."
+          },
+          "lossy": {
+            "title": "e = 0,9: 37 urti",
+            "setting": "Il blocco pesante della pagina, 100 volte più pesante, a 0,5 m/s; ogni urto restituisce 0,9 della velocità.",
+            "reads": "Wikipedia, urto anelastico: nel sistema del centro di massa v_a = −C_R·u_a e v_b = −C_R·u_b. Coefficiente di restituzione: per un oggetto che rimbalza su un ostacolo fermo, e è il rapporto tra la sua velocità dopo l’impatto e quella prima.",
+            "why": "Verifica gli urti con perdita, calcolati a mano urto dopo urto nel sistema del centro di massa: 37, sei più che senza perdita. Ricavato: nessuna fonte conta gli urti con perdita.",
+            "step": "Tra i blocchi: la velocità del centro di massa v* = (m·u + M·V)/(m + M), ogni velocità relativa a essa invertita e moltiplicata per e. Contro la parete: u′ = −e·u. Si ripete finché il blocco leggero non raggiunge più la parete o non raggiunge più il pesante."
+          }
+        }
+      },
+      "symbols": {
+        "blocks_masses": "massa del blocco leggero e di quello pesante",
+        "blocks_theta": "angolo del cuneo",
+        "blocks_N": "numero di urti",
+        "blocks_mA": "massa del corpo che urta, il blocco pesante",
+        "blocks_mB": "massa del corpo urtato, il blocco leggero",
+        "blocks_vA1": "velocità del corpo che urta, prima",
+        "blocks_vB": "velocità del corpo urtato, prima e dopo",
+        "blocks_XY": "le posizioni, scalate con √m e √M",
+        "blocks_a": "distanza iniziale del blocco leggero dalla parete",
+        "blocks_b": "distanza iniziale del blocco pesante dal leggero",
+        "blocks_k": "numero dell’urto",
+        "blocks_V0": "velocità iniziale del blocco pesante",
+        "blocks_tk": "istante del k-esimo urto",
+        "blocks_vstar": "velocità del centro di massa",
+        "blocks_speeds": "velocità del blocco leggero e di quello pesante",
+        "blocks_CR": "coefficiente di restituzione"
+      }
+    }
+  }
+}

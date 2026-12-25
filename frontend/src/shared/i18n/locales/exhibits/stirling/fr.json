@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "stirling": {
+      "at": {
+        "engine": "Sur une tasse d’eau chaude est posé un moteur plat : deux plaques métalliques rondes l’une au-dessus de l’autre, de l’air entre elles et, au-dessus, un grand volant. Au bout d’un moment, le volant se met à tourner, parfois seulement après une petite poussée, et il continue tant que l’eau reste chaude.",
+        "inside": "La plaque du bas prend la chaleur de la tasse ; celle du haut reste à la température de la pièce. Entre elles, un déplaceur léger en mousse pousse l’air de haut en bas, tantôt vers la plaque chaude, tantôt vers la froide. Un petit piston dans le couvercle entraîne le volant par une manivelle.",
+        "ice": "Posez le moteur sur de la glace : il tourne aussi – mais dans l’autre sens."
+      },
+      "view": "Le moteur Stirling sur un support à {{plate}} °C",
+      "play": {
+        "title": "Le moteur sur la tasse",
+        "hint": "Réglez la température sous le moteur, de la glace à l’eau chaude, et donnez au volant une poussée dans un sens ou dans l’autre. « Arrêter » le bloque ; s’il repart tout seul dépend de l’endroit où il s’est arrêté.",
+        "push_clockwise": "Poussée dans le sens horaire",
+        "push_anticlockwise": "Poussée dans le sens antihoraire",
+        "hold": "Arrêter",
+        "caption": "À gauche, le moteur de côté et son volant de face, au-dessus la pièce à {{room}} °C. À droite, la pression de l’air en fonction de son volume : l’aire de la boucle est le travail d’un tour ; en tirets, le cycle de Stirling idéal, en pointillés, la pression de la pièce.",
+        "loop_view": "Pression en fonction du volume ; la boucle enferme {{work}} mJ par tour",
+        "volume": "Volume",
+        "pressure": "Pression",
+        "clockwise": "Le volant tourne dans le sens horaire, {{rpm}} tours par minute.",
+        "anticlockwise": "Le volant tourne dans le sens antihoraire, {{rpm}} tours par minute.",
+        "still": "Le volant est immobile.",
+        "warmer": "Le support est plus chaud que la pièce : dans le sens horaire, l’air fournit du travail.",
+        "colder": "Le support est plus froid que la pièce : dans le sens antihoraire, l’air fournit du travail.",
+        "same": "Le support est à la température de la pièce : l’air ne fournit aucun travail.",
+        "plate": "Température sous le moteur",
+        "plate_hint": "La plaque du bas la prend aussitôt ; celle du haut reste aux 20 °C de la pièce.",
+        "marks": {
+          "ice": "Glace",
+          "hand": "Main",
+          "water": "Eau chaude"
+        }
+      },
+      "figures": {
+        "speed": "Vitesse",
+        "rpm": "tr/min",
+        "work": "Travail par tour",
+        "steady": "Vitesse à la longue",
+        "carnot": "Limite de Carnot",
+        "ideal": "Cycle de Stirling idéal",
+        "power": "Puissance à la longue"
+      },
+      "change": {
+        "title": "Modifier le moteur",
+        "hint": "De combien le piston suit le déplaceur, de combien il se déplace, combien d’air reste à côté du déplaceur et à quel point paliers et piston frottent. La température sous le moteur reste celle que vous avez réglée plus haut.",
+        "phase": "Piston derrière le déplaceur",
+        "phase_hint": "Un quart de tour, 90°, donne le plus de travail ; 30° ou 150°, la moitié ; 0° et 180°, rien.",
+        "stroke": "Course du piston",
+        "stroke_hint": "Une course double, presque le double de travail par tour.",
+        "clearance": "Air au-dessus et au-dessous du déplaceur",
+        "clearance_hint": "Cet air est seulement poussé de-ci de-là et amortit le changement de pression : sans lui, 46,3 mJ par tour ; avec 3 mm, 26,8 mJ.",
+        "friction": "Frottement des paliers et du piston",
+        "friction_hint": "Le moteur continue de tourner seulement si le travail d’un tour paie ce frottement.",
+        "volumes": "Le déplaceur déplace {{displacer}} cm³ d’air, le piston {{piston}} cm³ ; au-dessus et au-dessous du déplaceur restent {{dead}} cm³ chacun.",
+        "starts": "Le moteur continue de tourner s’il fait sous lui moins de {{below}} °C ou plus de {{above}} °C.",
+        "never": "Entre −40 et 150 °C, le travail ne paie jamais le frottement : le moteur reste immobile."
+      },
+      "model": {
+        "intro": "Le moteur enferme une quantité d’air donnée, dans deux espaces : sous le déplaceur, où l’air est aussi chaud que la plaque du bas, et au-dessus avec le cylindre du piston, où il est à la température de la pièce. Le déplaceur et le piston montent et descendent avec la manivelle, le piston un quart de tour plus tard.",
+        "volumes": "Voici la taille des deux espaces à l’angle de manivelle θ. Le déplaceur ne fait que passer l’air d’un espace à l’autre ; seul le piston change le volume total, de 4 % : de 78,5 à 81,8 cm³.",
+        "pressure": "La loi des gaz pour les deux espaces, avec la même pression p dans les deux : l’air chaud pousse plus fort que l’air froid. Quand l’air est surtout en bas, contre la plaque chaude, la pression monte. C’est ainsi que calculait Gustav Schmidt, avec un air qui prend aussitôt la température de chaque espace. Sur de l’eau chaude (80 °C), la pression oscille entre 939 et 1093 hPa ; sa moyenne est celle de la pièce, 1013 hPa, car le piston n’est pas tout à fait étanche.",
+        "work": "Le travail d’un tour est l’aire de la boucle que décrivent ensemble pression et volume : à l’aller, l’air pousse le piston, au retour, le piston pousse l’air. Sur de l’eau chaude, il reste 37,2 mJ par tour.",
+        "carnot": "Le rendement est le travail divisé par la chaleur que l’air prend en bas. Aucun moteur entre deux températures ne dépasse la limite de Carnot : 17,0 % sur de l’eau à 80 °C, 6,8 % sur de la glace. Le modèle l’atteint exactement, car il suppose que la chaleur que l’air cède en allant vers la plaque froide lui revient au retour. Un vrai moteur de table n’en atteint qu’une fraction.",
+        "ideal": "Pour comparer, le cycle de Stirling idéal entre les mêmes volumes : tout l’air chaud pendant qu’il se dilate, tout froid pendant qu’il est comprimé. Il donnerait 61,0 mJ ; les mouvements doux de la manivelle en obtiennent 61 %.",
+        "ice": "Sur de la glace, la plaque du bas est plus froide que la pièce, et tout s’inverse : l’air est froid quand le piston sort et chaud quand il revient. Un tour dans le sens horaire coûte alors du travail, −14,2 mJ. Dans le sens antihoraire, c’est exactement l’inverse : le moteur tourne à l’envers."
+      },
+      "symbols": {
+        "vu": "volume sous le déplaceur, à la température de la plaque du bas",
+        "vo": "volume au-dessus du déplaceur et dans le cylindre, à la température de la pièce",
+        "vd": "air qui reste au-dessus et au-dessous du déplaceur",
+        "v_displacer": "volume que déplace le déplaceur",
+        "v_piston": "volume que balaie le piston",
+        "theta": "angle de manivelle ; à 0 le déplaceur est en bas",
+        "phi": "retard du piston sur le déplaceur, un quart de tour",
+        "p": "pression de l’air, la même dans les deux espaces",
+        "mr": "quantité d’air dans le moteur fois la constante des gaz",
+        "tu": "température de la plaque du bas, absolue",
+        "to": "température de la pièce et de la plaque du haut, absolue",
+        "w": "travail par tour",
+        "v": "volume total de l’air, V_u + V_o",
+        "eta": "rendement",
+        "qu": "chaleur que l’air prend en bas, par tour",
+        "w_ideal": "travail par tour du cycle de Stirling idéal",
+        "v_extremes": "plus grand et plus petit volume de l’air",
+        "omega": "vitesse angulaire du volant",
+        "t": "temps",
+        "i": "moment d’inertie du volant",
+        "p0": "pression de la pièce derrière le piston",
+        "tau_r": "frottement sec des paliers et du piston",
+        "b": "frein qui croît avec la vitesse",
+        "omega_bar": "vitesse angulaire moyenne une fois la roue stabilisée"
+      },
+      "computed": {
+        "system": "Dans le modèle, l’air suit la manivelle sans retard : sa pression ne dépend que de l’angle de manivelle. Ce qui bouge dans le temps, c’est le volant. L’air pousse le piston contre l’air de la pièce derrière lui, et le frottement freine.",
+        "flywheel": "Le volant en équation : la pression de l’air le fait tourner par la manivelle, le frottement sec τ_R freine autant à toute vitesse, le frein b d’autant plus qu’il tourne vite. À l’arrêt, le frottement sec le retient tant que l’air pousse moins fort.",
+        "steps": "La page calcule le volant par pas d’une milliseconde avec la méthode classique de Runge-Kutta, dans votre navigateur, avec les mêmes formules que le moteur de calcul de la page. Le travail d’un tour, elle le somme sur 360 pas de la manivelle (méthode des trapèzes) ; pour une courbe lisse qui se répète, c’est exact jusqu’aux derniers chiffres, comme la formule fermée de Schmidt.",
+        "steady": "Après quelques secondes, la roue s’est stabilisée : le travail d’un tour paie alors juste le frottement. Si elle tournait tout à fait régulièrement, ce serait sa vitesse : sur de l’eau chaude 148 tours par minute, dont 90 % atteints après un peu plus de 6 s ; sur une main 24 ; sur de la glace 48, à l’envers. Sous 4,6 K d’écart avec la pièce, le travail ne paie pas le frottement sec : le moteur reste immobile.",
+        "left_out": "Laissé de côté : que l’air met du temps à se réchauffer et à se refroidir – dans un vrai moteur, il ne suit pas les tours rapides, et cela limite sa vitesse plus que les paliers ; ici, le frein b en tient lieu. Que le déplaceur ne rend pas toute la chaleur que l’air cède en chemin : un vrai moteur la perd et n’atteint qu’une fraction du rendement de Carnot. Dans le modèle, les plaques prennent aussitôt la température de ce sur quoi le moteur est posé ; un vrai a besoin d’un moment. Et encore : l’air qui s’échappe le long du piston pendant un tour ; l’inclinaison des bielles (les mouvements sont des sinus purs) ; le voilage du volant."
+      },
+      "sweet": {
+        "loop": "L’astuce : le piston sort pendant que l’air est surtout en bas, contre la plaque chaude, et pousse fort, et il revient pendant qu’il est surtout en haut, contre la plaque froide, et pousse faiblement. À l’aller, il gagne plus qu’il ne paie au retour. C’est pourquoi il suit le déplaceur d’un quart de tour : le déplaceur envoie l’air vers la plaque chaude juste avant que le piston sorte.",
+        "order": "Sur de la glace, chaud et froid sont échangés. Dans le sens horaire, la pression arrive alors au mauvais moment, dans le sens antihoraire au bon – la même manivelle, simplement tournée à l’envers. S’il fait aussi chaud sous le moteur que dans la pièce, le piston gagne à l’aller exactement ce qu’il paie au retour : aucun travail.",
+        "chart_hint": "Le travail d’un tour dans le sens horaire et la vitesse à la longue en fonction de la température sous le moteur, négative dans le sens antihoraire ; en tirets, le cycle de Stirling idéal. Autour de la température de la pièce, le travail ne paie pas le frottement et le moteur reste immobile.",
+        "small": "La boucle est étroite : le piston ne change le volume que de 4 %, la pression oscille de moins d’un dixième. Les 37,2 mJ d’un tour, c’est peu, mais ils reviennent 148 fois par minute : environ 92 mW, qui à la longue partent en frottement."
+      },
+      "chart": {
+        "work": "Travail par tour",
+        "ideal": "Cycle de Stirling idéal",
+        "speed": "Vitesse",
+        "work_axis": "Travail",
+        "room": "Pièce"
+      }
+    },
+    "checks": {
+      "cases": {
+        "stirling": {
+          "work": {
+            "title": "La formule de Schmidt pour le travail",
+            "setting": "Le moteur sur de l’eau chaude à 80 °C, la pièce à 20 °C, le piston un quart de tour derrière le déplaceur.",
+            "reads": "L’analyse isotherme de Schmidt pour un moteur à deux pistons (type alpha) : W = Wc + We, avec Wc = π·Vswc·p_mean·sin β·(√(1 − b²) − 1)/b et We = π·Vswe·p_mean·sin(β − α)·(√(1 − b²) − 1)/b.",
+            "why": "Vérifie le travail d’un tour, l’aire de la boucle : 37,25 mJ, sommés sur la page en 360 pas de la manivelle, contre la formule fermée de Schmidt. Un mauvais signe de la phase ou un volume mort oublié donnerait un autre nombre.",
+            "step": "Les formules d’Urieli valent pour le moteur alpha ; pour un moteur gamma comme celui-ci, on prend les mouvements sinusoïdaux équivalents. L’espace sous le déplaceur est l’espace de détente (Vswe = V_D, Vcle = V_d). L’espace au-dessus, avec le cylindre, oscille comme un seul sinus, (V_D/2)·cos θ − (V_P/2)·cos(θ − φ) = A·cos(θ + δ) : Vswc = 2A, et l’espace de détente le devance de α = π − δ."
+          },
+          "carnot": {
+            "title": "Le rendement de Carnot",
+            "setting": "Le moteur sur de l’eau chaude à 80 °C (353,15 K), la pièce à 20 °C (293,15 K).",
+            "reads": "η = W/Q_H = 1 − T_C/T_H ; aucun moteur entre deux températures n’a un meilleur rendement.",
+            "why": "Vérifie la chaleur que l’air prend en bas et le travail, tous deux sommés sur la manivelle : 16,99 %. L’analyse de Schmidt, où la chaleur revient entièrement au retour, atteint exactement la limite de Carnot. Mettre les températures en °C donnerait 75 %."
+          },
+          "ideal": {
+            "title": "Le cycle de Stirling idéal",
+            "setting": "Le moteur sur de l’eau chaude à 80 °C, entre son plus petit et son plus grand volume.",
+            "reads": "W = nR·(T_H − T_C)·ln CR, avec CR = V2/V1, le plus grand volume de l’air divisé par le plus petit.",
+            "why": "Vérifie la boucle en tirets et son travail, 60,99 mJ : le même air, dilaté tout chaud et comprimé tout froid. La boucle de Schmidt en enferme 61 %.",
+            "step": "La quantité d’air, nR, est celle du moteur : d’après la pression moyenne d’Urieli, p_mean = MR/(s·√(1 − b²)), avec la pression de la pièce comme p_mean. V1 est le volume du déplaceur avec les deux volumes morts, V2 y ajoute celui du piston."
+          },
+          "speed": {
+            "title": "La vitesse qui s’établit",
+            "setting": "Le moteur sur de l’eau chaude à 80 °C, le volant lâché depuis le repos.",
+            "reads": "Un couple qui agit le long d’un angle fournit le travail W = ∫ τ dθ ; il change l’énergie de rotation ½Iω².",
+            "why": "Vérifie le volant de la page, calculé pas à pas : après 30 s, il tourne en moyenne à 15,51 rad/s, 148 tours par minute. Comme il accélère et ralentit deux fois par tour, il freine un peu plus qu’en marche régulière : 9 cent-millièmes, un millième étant permis.",
+            "step": "Sur un tour stabilisé, l’énergie de rotation revient à la même valeur. Le travail de l’air, le W de Schmidt, paie donc juste le frottement : en marche régulière W = 2π·τ_R + 2π·b·ω, donc ω = (W/2π − τ_R)/b."
+          },
+          "ice": {
+            "title": "À l’envers sur la glace",
+            "setting": "Le moteur sur de la glace à 0 °C, le volant poussé dans le sens horaire.",
+            "reads": "Si la glace carbonique refroidit la plaque du haut au lieu de celle du bas, la roue tourne dans l’autre sens, car chaud et froid sont échangés.",
+            "why": "Vérifie l’inversion : la poussée horaire s’éteint, la roue fait demi-tour et, après 30 s, tourne en moyenne à −5,02 rad/s, 48 tours par minute dans le sens antihoraire. Plus lente que sur l’eau chaude, elle oscille davantage ; cela coûte 0,15 %, 0,3 % étant permis.",
+            "step": "Le travail de Schmidt d’un tour horaire est négatif sur la glace ; dans le sens antihoraire, il est positif et paie le frottement : ω = −(|W|/2π − τ_R)/b."
+          }
+        }
+      },
+      "symbols": {
+        "stirling_W": "travail par tour",
+        "stirling_WcWe": "travail de l’espace de compression et de celui de détente par tour",
+        "stirling_Vsw": "cylindrée de l’espace de compression et de celui de détente",
+        "stirling_p_mean": "pression moyenne, celle de la pièce",
+        "stirling_alpha": "avance de l’espace de détente sur l’espace de compression",
+        "stirling_beta": "angle auxiliaire du triangle rectangle d’Urieli",
+        "stirling_b": "oscillation relative du dénominateur de la loi des gaz, c/s",
+        "stirling_eta": "rendement",
+        "stirling_QH": "chaleur que l’air prend à la plaque chaude",
+        "stirling_TH": "température de la plaque chaude, absolue",
+        "stirling_TC": "température de la plaque froide, absolue",
+        "stirling_nR": "quantité d’air fois la constante des gaz",
+        "stirling_V12": "plus petit et plus grand volume de l’air",
+        "stirling_tau": "couple de l’air sur la manivelle",
+        "stirling_theta": "angle de manivelle",
+        "stirling_omega": "vitesse angulaire du volant",
+        "stirling_tau_R": "frottement sec",
+        "stirling_brake": "frein qui croît avec la vitesse"
+      }
+    }
+  }
+}

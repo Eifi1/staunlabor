@@ -1,0 +1,133 @@
+{
+  "experiments": {
+    "metronomes": {
+      "at": {
+        "board": "Egy könnyű deszkán öt metronóm áll, mind ugyanarra a tempóra állítva. A deszka két üres italos dobozon fekszik, és oldalra gurulhat. A metronómokat egymás után, tetszőleges pillanatban indítják el.",
+        "agree": "Eleinte összevissza ketyegnek. Kevesebb mint egy perc múlva mind együtt lengenek, és a deszka velük ring. Az asztalon álló deszkán soha nem találnak össze."
+      },
+      "view": "A két dobozon fekvő deszka elölről, rajta a metronómok",
+      "play": {
+        "title": "A metronómok elindítása",
+        "hint": "Koppintson egy metronómra az elindításához vagy megállításához. A deszka mozgása {{times}}-szeres nagyításban látható. A kör mutatja, hol tart lengésében az egyes metronóm; a nyíl az átlaguk.",
+        "random": "Mind véletlenszerűen indítani",
+        "stop_all": "Mind megállítani",
+        "each": "A metronómok egyenként",
+        "start_one": "A(z) {{n}}. metronóm indítása",
+        "stop_one": "A(z) {{n}}. metronóm megállítása",
+        "board": "A deszka",
+        "free": "A dobozokon",
+        "held": "Az asztalon",
+        "dial": "Hol tart lengésében az egyes metronóm, és átlaguk nyílként",
+        "trace": "Mennyire értettek egyet az utolsó percben",
+        "answer": "Most egyetértenek: R 0,99 fölött van. Az asztalon maguktól soha nem találnak össze."
+      },
+      "figures": {
+        "order": "Egyetértés R",
+        "time": "Idő",
+        "coupling": "Csatolás β"
+      },
+      "change": {
+        "title": "A kiállítási tárgy módosítása",
+        "hint": "A könnyebb deszka erősebben csatol. Ha a tempók túl messze vannak egymástól, a metronómok már nem találnak össze.",
+        "count": "A metronómok száma",
+        "board": "A deszka tömege",
+        "board_hint": "A metronómok nélkül. A nehezebb deszka kevésbé mozog, és a csatolás gyengül.",
+        "spread": "Tempókülönbség",
+        "spread_hint": "Mennyivel jár gyorsabban a leggyorsabb metronóm a leglassabbnál; a többi a kettő között van."
+      },
+      "model": {
+        "intro": "James Pantaleone 2002-ben két és hét metronómmal végezte el ezt a kísérletet, és egyszerű modellt állított fel hozzá. Minden metronóm egy inga; az őt hajtó gátlómű egy tag, amely a kis lengéseket táplálja, a nagyokat fékezi.",
+        "equation": "Az i-edik metronóm egyenlete, az időt lengésekben mérve: a súly, a hajtás, amely a lengést kb. 45°-on tartja (θ₀ = 0,39 rad, μ = 0,010), és a metronóm alatt mozgó deszka tehetetlenségi ereje.",
+        "board": "Kívülről senki sem tol: a deszka és a metronómok tömegközéppontja ott marad, ahol van. Ha az ingák jobbra lendülnek, a deszka balra gurul. β megmondja, milyen erősen érzi ezt minden metronóm; Pantaleone két metronómjára az ő deszkáján x₀ = 0,088 cm és β = 0,011.",
+        "order": "Hogy mennyire értenek egyet, azt mutatóik átlaga méri: R = 1, ha mind egy ütemre lengenek, közel 0, ha szétszórtak.",
+        "lock": "Két metronómra Pantaleone ebből egyetlen egyenletet vezet le a ψ fáziskülönbségükre. Ez megnyugszik, ha Δ elég kicsi: ekkor a gyorsabb ψ* = arcsin(μΔ/(β(3γ + β))) értékkel jár elöl. Az ő két, fél százalékkal eltérő metronómjára ez 3,1°; a számítómag 3,3°-ot talál."
+      },
+      "symbols": {
+        "theta": "az i-edik inga kitérése",
+        "tau": "az idő, a lengés radiánjaiban számolva",
+        "omega": "a metronómok körfrekvenciája, 10,9 1/s (percenként 208 ütés)",
+        "delta": "mennyivel gyorsabbra vagy lassabbra van állítva az i-edik metronóm",
+        "mu": "a hajtás erőssége",
+        "theta0": "a szög, amelynél a hajtás fékezésbe vált át: a kitérés fele",
+        "beta": "a deszkán keresztüli csatolás",
+        "x": "hol áll a deszka",
+        "mr": "egy inga tömege szorozva súlypontjának a tengelytől mért távolságával",
+        "M": "minden, ami a dobozokon gurul: deszka és metronómok",
+        "g": "nehézségi gyorsulás, 9,81 m/s²",
+        "R": "mennyire értenek egyet, 0-tól 1-ig",
+        "phi": "hol tart lengésében a j-edik metronóm",
+        "N": "a járó metronómok száma",
+        "psi": "a kettő fáziskülönbsége",
+        "gamma": "mennyire lassítja az ingát a nagy kitérés",
+        "F": "amit a súly és a hajtás egymagában gyorsít",
+        "S": "Σ sin θⱼ második deriváltja: ami a deszkát mozgatja"
+      },
+      "sweet": {
+        "push": "Minden ütés kicsit meglöki a deszkát – együtt lengve kb. 1,4 mm-t ide-oda –, és a deszka mozgása minden metronómot ugyanazon fázis felé tol.",
+        "in_step": "A kiállítási tárgy kiinduló helyzetéből a dobozokon {{seconds}} s múlva egy ütemre lengenek (R 0,99 fölött). Az asztalon R ugyanezen két perc alatt legfeljebb {{most}}.",
+        "never": "A dobozokon két perc alatt nem találnak össze: tempóik túl messze vannak egymástól ehhez a csatoláshoz. Az asztalon R legfeljebb {{most}}.",
+        "why": "Az asztalon éppen ez hiányzik: a deszka áll, egyik sem érzi a többit, és mindegyik megtartja saját tempóját. Távolságaik lassan vándorolnak, ahogy tempóik különböznek."
+      },
+      "chart": {
+        "order": "Egyetértés R",
+        "time": "Idő"
+      },
+      "computed": {
+        "solve": "A deszka minden inga gyorsulásától függ, és minden inga a deszkáétól. Mivel mind ugyanazon a deszkán osztoznak, ez egy lépésben megoldható: először S egy összegből, aztán minden gyorsulás.",
+        "system": "Így a 2N elsőrendű egyenlet, a kitérések és sebességeik, explicitté válik. A számítómag Runge–Kutta-módszerrel oldja meg 4 ms-os lépésekben, lengésenként 144-gyel; az oldal ugyanezekkel a lépésekkel teszi, képkockánként néhánnyal."
+      }
+    },
+    "checks": {
+      "cases": {
+        "metronomes": {
+          "lone": {
+            "title": "Egy magányos metronóm 2θ₀-lal leng",
+            "setting": "Egy metronóm, a deszka az asztalon, 10°-ról elengedve; két perc után az utolsó öt másodperc legnagyobb kitérése.",
+            "reads": "A hajtás a kis lengéseket táplálja, a nagyokat fékezi. Egy magányos metronóm kb. 2θ₀ kitérésnél nyugszik meg, Pantaleone θ₀ = 0,39 rad értékével 44,69°-nál.",
+            "why": "A hajtást, tagjának előjelét és θ₀ szögét ellenőrzi: a számítómag 44,84°-kal leng. A 2θ₀ μ-ben elsőrendben érvényes; az inga teljes szinusza 0,3 %-kal szélesebbé teszi a lengést."
+          },
+          "drift": {
+            "title": "Az asztalon kettő elcsúszik egymástól",
+            "setting": "Két metronóm fél százalékkal eltérve (Δ = 0,005), a deszka az asztalon, együtt elengedve; periódusuk 200 s alatt.",
+            "reads": "Csatolás nélkül a fáziskülönbség egyenletesen nő, a frekvenciák Δ különbségével: a gyorsabb 2π/(ωΔ(1 − 3γ/2)) alatt nyer egy teljes lengést.",
+            "why": "Ellenőrzi, hogy az asztalon álló deszka semmit sem csatol, és hogy Δ ott áll, ahol Pantaleonénál: kézzel 119,95 s, a számítómagban 119,96 s.",
+            "step": "Az első forrás a Δ szerinti sodródást adja, a második, hogy 2θ₀ kitérés minden körfrekvenciát az 1 − 3γ/2 tényezővel lassít, és így a különbségüket is; a harmadik θ₀-t. A gyorsabb egy teljes lengést 2π osztva a körfrekvenciák különbségével idő alatt nyer."
+          },
+          "lag": {
+            "title": "A dobozokon a gyorsabb előre siet",
+            "setting": "Két metronóm Pantaleone deszkáján (58 g), fél százalékkal eltérve, a dobozokon, együtt elengedve; 200 s után.",
+            "reads": "A kettő összekapcsolódik, a gyorsabb ψ* = arcsin(μΔ/(β(3γ + β))) értékkel elöl, β = x₀ω²/g-vel Pantaleone x₀ = 0,088 cm értékéből.",
+            "why": "A deszkán keresztüli csatolást, erősségét és előjelét ellenőrzi: a képlet szerint 3,11°, a számítómagban 3,27°. A képlet elsőrendű, és a deszka lökésében a 45°-os kitérés szinuszát és koszinuszát úgy veszi, mint egy kicsiét; ez adja az 5,4 %-ot."
+          },
+          "inphase": {
+            "title": "Majdnem ellentétesen indítva kettő hamar egyformán leng",
+            "setting": "Két egyforma metronóm a dobozokon, 170°-kal eltolva elengedve; fáziskülönbségük 200 s után.",
+            "reads": "Az ellentétes lengés a szabad deszkán instabil: a kettő az együttes lengés felé vándorol, fél lengéssel odébb, ahogy Pantaleone 2. ábrája mutatja.",
+            "why": "Ellenőrzi, hogy a szabad deszka az együttes lengést teszi stabillá, nem az ellentéteset: 200 s után a kettő 0,0006°-ra van egymástól."
+          },
+          "five": {
+            "title": "Öt egyforma eggyé válik",
+            "setting": "Öt egyforma metronóm Pantaleone deszkáján, a dobozokon, a kiállítási tárgy szétszórt kiinduló helyzetében (R = 0,015); R két perc után.",
+            "reads": "Az R rendparaméter az összes fázis mutatóinak átlaga: 1, ha mind egy ütemre lengenek. Pantaleone hét metronómot is mindig együttes lengésbe kapcsolódni látott.",
+            "why": "A deszkát kettőnél több metronómmal és az oldal rendparaméterét ellenőrzi: két perc után R-ből még 5 · 10⁻⁶ hiányzik az 1-hez."
+          }
+        }
+      },
+      "symbols": {
+        "metronomes_amplitude": "a kitérés, amelynél egy magányos metronóm megnyugszik",
+        "metronomes_theta0": "a szög, amelynél a hajtás fékezésbe vált át",
+        "metronomes_T_drift": "az idő, amely alatt a gyorsabb egy lengést nyer",
+        "metronomes_omega": "a metronómok körfrekvenciája",
+        "metronomes_delta": "a két körfrekvencia különbsége ω egységében",
+        "metronomes_gamma": "mennyire lassítja az ingát a nagy kitérés",
+        "metronomes_psi": "mennyivel jár elöl a gyorsabb",
+        "metronomes_mu": "a hajtás erőssége",
+        "metronomes_beta": "a deszkán keresztüli csatolás",
+        "metronomes_x0": "mennyit mozdul a deszka Σ sin θⱼ egységenként",
+        "metronomes_R": "a rendparaméter: mennyire értenek egyet",
+        "metronomes_phi": "a j-edik metronóm fázisa",
+        "metronomes_N": "a metronómok száma"
+      }
+    }
+  }
+}

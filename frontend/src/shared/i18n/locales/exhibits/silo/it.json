@@ -1,0 +1,189 @@
+{
+  "experiments": {
+    "silo": {
+      "at": {
+        "silos": "Due silo uguali stanno uno accanto all’altro. In uno va grano, nell’altro acqua, alla stessa altezza. Le superfici colorate mostrano quanto forte il contenuto preme sulla parete e sul fondo.",
+        "play": "Li riempia entrambi, allarghi il silo o renda più liscia la parete, e confronti che cosa arriva in basso."
+      },
+      "view_scene": "Un silo di grano e uno d’acqua in sezione, con la pressione su parete e fondo",
+      "view_chart": "Pressione sul fondo secondo l’altezza di riempimento",
+      "view_layers": "Tre strati di grano e ciò che la parete ne regge",
+      "view_box": "Misure di Janssen del 1895: carico sul fondo secondo il grano versato",
+      "scene": {
+        "wheat": "Grano, {{height}} m",
+        "water": "Acqua, {{height}} m",
+        "floor": "Pressione sul fondo: {{kpa}} kPa",
+        "side": "Al piede della parete: {{kpa}} kPa",
+        "carry": "Fondo {{floor}} t, parete {{wall}} t"
+      },
+      "play": {
+        "title": "Grano accanto all’acqua",
+        "hint": "Riempia prima i due silo. Poi cambi l’altezza: al piede del grano non succede quasi nulla.",
+        "fill": "Riempire",
+        "skip": "Alla fine",
+        "smooth": "Senza attrito",
+        "cell": "La cassa di Janssen",
+        "large": "Silo grande",
+        "caption": "Superfici colorate: quanto forte il contenuto preme verso l’esterno sulla parete e verso il basso sul fondo, nella stessa scala per entrambi. La larghezza dei silo non è nella scala dell’altezza.",
+        "height": "Altezza di riempimento",
+        "height_hint": "Fin dove arrivano grano e acqua. Verso il 1895 le celle di silo più grandi arrivavano a 25 m.",
+        "diameter": "Larghezza del silo",
+        "diameter_hint": "In un silo largo c’è meno parete che aiuti a reggere, in rapporto al grano.",
+        "friction": "Attrito sulla parete",
+        "friction_hint": "0,3: la parete può reggere il grano con il 30 % della forza con cui esso preme su di lei. Su una tavola di legno Janssen misurò da 0,302 a 0,346.",
+        "side": "Pressione laterale",
+        "side_hint": "Quale parte della pressione verso il basso agisce anche di lato. Per l’acqua tutta, 1; per il grano Janssen contava circa 0,7.",
+        "share_tile": "Grano retto dal fondo",
+        "ninety_tile": "90 % della pressione massima in basso da",
+        "never": "la pressione cresce sempre",
+        "rim_tile": "Carico per metro di perimetro della parete",
+        "burst_tile": "Parete d’acciaio contro lo scoppio",
+        "buckle_tile": "Parete d’acciaio contro l’ingobbamento",
+        "water_tile": "Contro lo scoppio, pieno d’acqua",
+        "status": {
+          "filling": "Grano e acqua stanno entrando.",
+          "empty": "Entrambi i silo sono vuoti.",
+          "smooth": "Senza attrito la parete non regge nulla. Tutte le {{grain}} t di grano poggiano sul fondo.",
+          "holds": "Di {{grain}} t di grano il fondo regge {{floor}} t, cioè il {{share}} %. Il resto lo tiene la parete. L’acqua alla stessa altezza preme al piede della parete {{times}} volte più forte."
+        }
+      },
+      "chart": {
+        "up": "Pressione sul fondo (kPa)",
+        "along": "Altezza di riempimento (m)",
+        "water": "Acqua",
+        "wheat": "Grano",
+        "caption": "Con l’acqua la pressione cresce sempre, anche oltre il bordo dell’immagine. Con il grano si avvicina al limite tratteggiato. Punto: il Suo silo."
+      },
+      "layers": {
+        "wall": "pieno: lo regge la parete",
+        "down": "vuoto: passa in basso",
+        "depth": "A {{depth}} m",
+        "caption": "Tre strati di grano ugualmente pesanti nel silo dell’inizio, largo 4 m. La barra è il peso dello strato, la parte piena ciò che regge la parete."
+      },
+      "box": {
+        "up": "Carico sul fondo (kg)",
+        "along": "Grano versato (kg)",
+        "liquid": "come con un liquido",
+        "wheat": "formula di Janssen",
+        "caption": "Punti: quarta prova di Janssen in una cassa di legno di 40 cm per 40 cm. Ricavò la costante della curva dall’ultima misura di questa prova."
+      },
+      "sweet": {
+        "trick": "Immagini il grano a strati sottili. Tutti pesano uguale. In alto ognuno poggia quasi del tutto sul successivo. Più in basso il grano è premuto più forte contro la parete, e l’attrito ne regge di più. A 5 m di profondità la parete porta già il 63 % di ogni nuovo strato, a 25 m il 99 %. Ciò che la parete porta per intero, il fondo non lo sente più. Perciò il grano al piede preme verso l’esterno appena più che a mezza altezza, 26 invece di 24 kPa. L’acqua non si aggrappa alla parete: lì sono 245 kPa.",
+        "price": "Il peso non è sparito. Delle 251 t di grano, 202 t sono appese alla parete e la comprimono per il lungo. Una parete sottile di lamiera lo sopporta peggio della pressione interna: secondo il calcolo più sotto, con un attrito di 0,3, contro lo scoppio bastano 0,22 mm d’acciaio, contro l’ingobbamento ne servono 1,6. In acciaio, questo silo si accartoccerebbe quindi prima di scoppiare.",
+        "smooth": "La differenza la fa l’attrito. Con una parete senza attrito tutte le 251 t poggiano sul fondo, e al piede il grano preme sulla parete circa cinque volte più forte."
+      },
+      "model": {
+        "intro": "Nel 1895 l’ingegnere H. A. Janssen, di Brema, lo misurò con grano in casse di legno e lo mise in una formula. Considera uno strato sottile del silo. La pressione p è il carico su ogni metro quadrato: 10 kPa corrispondono a circa una tonnellata.",
+        "layer": "A ogni metro di profondità x si aggiunge il peso del grano, e l’attrito sulla parete ne toglie una parte. Questa parte è tanto maggiore quanto più il grano già preme in quel punto.",
+        "solved": "Questa è la pressione alla profondità x. La lunghezza λ dice quanti metri di grano il fondo sente al massimo: più in basso la pressione si avvicina soltanto a ρgλ.",
+        "numbers": "Il silo dell’inizio è largo 4 m e pieno di grano fino a 25 m. Con un attrito di 0,3 e una pressione laterale di 0,67, λ è circa 5 m. Il fondo regge 49,7 t su 251, un quinto. Da 11,5 m di altezza in basso c’è già il 90 % della pressione massima di 39 kPa.",
+        "wide": "Conta la larghezza, non l’altezza. In un silo largo il doppio anche la pressione massima è doppia, e a 25 m il fondo regge il 37 %.",
+        "janssen": "Nella cassa di Janssen, di 192 kg di grano 60 kg poggiavano sul fondo. Con il doppio, 384 kg, erano 63 kg. La sua formula si scosta al massimo del 4 % da ognuna di queste misure.",
+        "wall_intro": "Ciò che il fondo non regge è appeso alla parete. Al piede, la parete deve portare tutto ciò che si aggrappa a lei più in alto.",
+        "hangs": "Questo è il carico su ogni metro del perimetro della parete, al piede: il peso del grano senza la parte che poggia sul fondo. Per il silo dell’inizio sono 157 kN, quanto pesano 16 t.",
+        "steel": "Sopra: quanto spessa dev’essere una parete d’acciaio perché la pressione interna non la stiri in modo permanente. Sotto: quanto, perché il carico non la ingobbi.",
+        "steel_numbers": "Con acciaio da costruzione risultano 0,22 mm contro lo scoppio e 1,6 mm contro l’ingobbamento. Se nel silo ci fosse acqua, ne servirebbero 2,1 contro lo scoppio. Il calcolo usa un attrito di 0,3, all’incirca quello che Janssen misurò sul legno. Sull’acciaio può essere diverso, e con esso i due spessori per il grano.",
+        "real": "Questo vale per una parete perfettamente rotonda. Quelle vere non lo sono mai, e piccole ammaccature le fanno ingobbare molto prima. Il calcolo confronta solo i due pericoli e non serve a progettare un silo.",
+        "flowing": "Tutto questo vale per grano fermo. Quando il silo si svuota dal basso, il grano che scorre preme sulla parete nettamente di più; lo mostrarono già misure dei primi tempi. I silo di metallo si ingobbano spesso proprio mentre si svuotano.",
+        "heap": "L’attrito tiene insieme anche un mucchio senza parete:",
+        "runs": "Che cosa segna la bilancia mentre la sabbia scorre:",
+        "water": "Con l’acqua conta solo la profondità:"
+      },
+      "computed": {
+        "system": "Le formule hanno una soluzione chiusa. La pagina le ricalcola a ogni impostazione e in ogni momento del riempimento. Il riempimento è un filmato senza scala dei tempi: ogni immagine mostra un silo fermo, pieno in parte.",
+        "box": "Le casse di Janssen erano quadrate. Per la pressione conta solo quanta parete c’è per ogni metro quadrato di fondo, ed è la stessa per un quadrato di lato s e per un cerchio di diametro s. Vale quindi la stessa formula, qui per masse invece che per pressioni.",
+        "left_out": "Sono tralasciati: l’attrito che dopo il riempimento non agisce ovunque appieno (Janssen sollevava le sue casse perché lo facesse), il grano più denso in basso, un’uscita laterale, il cono in alto, la tramoggia in basso, umidità, calore, vento e il peso della parete. La densità è 800 kg/m³ per il grano, come in Janssen, e 1000 kg/m³ per l’acqua."
+      },
+      "symbols": {
+        "p": "pressione nello strato, verso il basso",
+        "x": "profondità sotto la superficie del grano",
+        "rho": "densità del grano, 800",
+        "g": "accelerazione di gravità, 9,80665",
+        "f": "attrito del grano sulla parete",
+        "k": "pressione laterale, divisa per la pressione verso il basso",
+        "D": "larghezza (diametro) del silo",
+        "lambda": "metri di grano che il fondo sente al massimo",
+        "h": "altezza di riempimento",
+        "N": "carico su ogni metro del perimetro della parete, al piede",
+        "R": "raggio del silo, D/2",
+        "tb": "spessore contro lo scoppio",
+        "tk": "spessore contro l’ingobbamento",
+        "ps": "pressione del grano sulla parete, al piede",
+        "sigma": "tensione oltre la quale l’acciaio resta stirato, 235 MPa",
+        "nu": "coefficiente di Poisson dell’acciaio, 0,3: quanto si restringe se stirato",
+        "E": "rigidezza dell’acciaio (modulo di Young), 200 GPa",
+        "P": "carico sul fondo della cassa",
+        "m": "grano versato",
+        "M": "massimo carico che il fondo arriva a reggere",
+        "s": "lato della cassa quadrata",
+        "K": "costante di Janssen, il prodotto f · k"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "silo_P": "carico sul fondo della cassa",
+        "silo_m": "grano versato",
+        "silo_M": "massimo carico che il fondo arriva a reggere",
+        "silo_rho": "densità del grano, 800",
+        "silo_s": "lato della cassa quadrata",
+        "silo_K": "costante di Janssen, il prodotto f · k",
+        "silo_x": "profondità sotto la superficie del grano",
+        "silo_ps": "pressione del grano sulla parete, al piede",
+        "silo_g": "accelerazione di gravità, 9,80665",
+        "silo_h": "altezza di riempimento",
+        "silo_N": "carico su ogni metro del perimetro della parete, al piede",
+        "silo_E": "rigidezza dell’acciaio (modulo di Young), 200 GPa",
+        "silo_nu": "coefficiente di Poisson dell’acciaio, 0,3: quanto si restringe se stirato",
+        "silo_R": "raggio del silo, D/2",
+        "silo_f": "attrito del grano sulla parete",
+        "silo_k": "pressione laterale, divisa per la pressione verso il basso",
+        "silo_p": "pressione sul fondo",
+        "silo_pg": "pressione nello strato, verso il basso",
+        "silo_pw": "pressione dell’acqua",
+        "silo_rhow": "densità dell’acqua, 1000",
+        "silo_t": "spessore della parete d’acciaio"
+      },
+      "cases": {
+        "silo": {
+          "midway": {
+            "title": "La cassa di 40 cm di Janssen: 47 % sul fondo",
+            "setting": "Larghezza 0,4 m, 0,83 m di grano, attrito 0,302, pressione laterale 0,67.",
+            "reads": "Janssen 1895, quarta prova: di 106,8 kg di grano, 50 kg poggiano sul fondo.",
+            "why": "Verifica la forma della curva a metà della prova. La costante 0,203 viene dall’ultima misura della stessa prova."
+          },
+          "bigger": {
+            "title": "La cassa più grande, di 60 cm: 21 % sul fondo",
+            "setting": "Larghezza 0,6 m, 3,09 m di grano, attrito 0,302, pressione laterale 0,67.",
+            "reads": "Janssen 1895, sesta prova: di 890 kg di grano, 190 kg poggiano sul fondo.",
+            "why": "Verifica se la costante della cassa piccola vale anche per una più grande. Il modello dà il 10 % in più; le stesse costanti di Janssen variano da 0,203 a 0,235 da una prova all’altra."
+          },
+          "four": {
+            "title": "Cella di 4 m, 10 m di grano: 3,44 t per metro quadrato di fondo",
+            "setting": "Larghezza 4 m, 10 m di grano, attrito 0,3, pressione laterale 0,67.",
+            "reads": "Janssen 1895, esempio 1 (tabella 5): con 10 m di riempimento, p = 3,44.",
+            "why": "Verifica la pressione sul fondo con l’esempio di calcolo dello stesso Janssen. Lo lesse da una curva; la formula dà 3,46."
+          },
+          "three": {
+            "title": "Cella di 3 m, 12 m di grano: 2,16 t per metro quadrato di parete",
+            "setting": "Larghezza 3 m, 12 m di grano, attrito 0,27, pressione laterale 0,75.",
+            "reads": "Janssen 1895, esempio 2 (tabella 6): con 12 m di riempimento, 2,16 t/m² di pressione laterale.",
+            "why": "Verifica la pressione sulla parete, di cui tratta la domanda della pagina."
+          },
+          "water": {
+            "title": "25 m d’acqua: 245 kPa al piede",
+            "setting": "Il silo dell’inizio: largo 4 m, pieno fino a 25 m.",
+            "reads": "Wikipedia: la pressione in un liquido di densità uniforme è p = ρgh.",
+            "why": "Verifica il secondo silo, con cui si confronta il grano."
+          },
+          "buckles": {
+            "title": "Ingobbamento sotto il carico del grano: 1,61 mm d’acciaio",
+            "setting": "Il silo dell’inizio: largo 4 m, pieno fino a 25 m, attrito 0,3, pressione laterale 0,67.",
+            "reads": "Gutiérrez e altri 2014: un cilindro sottile perfetto si ingobba quando la tensione lungo la parete supera E · t/(√(3(1 − ν²)) · R).",
+            "why": "Verifica lo spessore della parete, che nel silo dell’inizio, con questo attrito, è sette volte quello contro lo scoppio.",
+            "step": "Si somma l’attrito f · k · p su 20 000 anelli stretti della parete: 157 kN su ogni metro di perimetro. Diviso per lo spessore t, è la tensione lungo la parete. Uguagliata alla formula della fonte e risolta per t, dà 1,61 mm."
+          }
+        }
+      }
+    }
+  }
+}

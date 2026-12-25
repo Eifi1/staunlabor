@@ -10,7 +10,7 @@ That Gauss solved the puzzle is a story; Bowtell and Keevash (arXiv:2109.08083),
 Campbell 1977, have him find 72 of the 92.
 
 The page runs the browser port (``simulate/queens.ts``), held to this engine by
-``engine-cases.json``.
+``simulate/cases``.
 """
 
 from __future__ import annotations

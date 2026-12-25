@@ -1,0 +1,210 @@
+{
+  "experiments": {
+    "shares": {
+      "at": {
+        "sheets": "Két átlátszó fólia, mindegyikre fekete pontok nyomtatva, amelyek találomra szórtnak látszanak: messziről mindegyik egyenletes szürke. Tegye az egyiket pontosan a másikra, és megjelenik egy kép.",
+        "shift": "Tolja el a felső fóliát néhány ponttal, és a kép újra eltűnik.",
+        "naor": "Az eljárás neve vizuális kriptográfia (Moni Naor és Adi Shamir, 1994): a szem fejti meg, számolás nélkül. A kép minden pixele mindkét fólián négy ponttá válik, közülük kettő fekete."
+      },
+      "view_sheets": "Az 1. és a 2. fólia egy világítóasztalon, a 2. fólia eltolható",
+      "view_counts": "A hat minta közül mindegyik hányszor esik világos és hányszor sötét pixelre",
+      "view_trick": "A hat minta: az 1. fólia, a 2. fólia világos és sötét pixel fölött, és amit egymásra téve adnak",
+      "play": {
+        "title": "Fóliák egymásra",
+        "hint": "Az „Egymásra” pontosan az 1. fóliára tolja a 2. fóliát; a csúszkák pontonként tolják, egérrel pedig közvetlenül húzhatja (telefonon a kék fülénél). Az „Új fóliák” új párt húz. Az „átlagosan” azt jelenti: minden fólián át, amelyet a véletlen húzhat.",
+        "lay": "Egymásra",
+        "apart": "Mellé",
+        "new": "Új fóliák",
+        "sheet1": "1. fólia",
+        "sheet2": "2. fólia",
+        "picture": "Kép",
+        "pictures": {
+          "heart": "Szív",
+          "key": "Kulcs",
+          "star": "Csillag",
+          "eye": "Szem"
+        },
+        "scheme": "Minták az 1. fólián",
+        "schemes": {
+          "six": "Véletlenül 6-ból",
+          "two": "Véletlenül 2-ből",
+          "one": "Mindig ugyanaz"
+        },
+        "dx": "2. fólia jobbra (pont)",
+        "dx_hint": "Milyen messze van a 2. fólia az 1. fóliától jobbra, pontban: 0 pontosan rajta, 44 mellette. 2 ponttól a kép eltűnik.",
+        "dy": "2. fólia lefelé (pont)",
+        "dy_hint": "Mennyivel van lejjebb a 2. fólia az 1. fóliánál, pontban; negatív érték: feljebb.",
+        "subpixel": "Egy pont mérete",
+        "subpixel_hint": "Milyen széles egy pont a fólián. A jel: 1,75 mm, ilyen távol lévő éleket választ el egy ép szem 6 m-ről éppen még.",
+        "distance": "Az Ön távolsága",
+        "distance_hint": "Hány méterről nézi a fóliákat. Ha egy pont egy ívpercnél kisebbnek látszik, a pontok szürkévé olvadnak össze.",
+        "caption": "A két fólia világítóasztalon, a 2. fólia kék szegéllyel. A kép minden pixele mindkét fólián 2 × 2 pontból álló négyzet, közülük kettő fekete. Messziről a rajz minden négyzetet a szürkéjeként mutat.",
+        "status": {
+          "beside": "Egymás mellett: minden fólia magában egyenletes zaj, minden pixelben négy pontból kettő fekete.",
+          "exact": "Pontosan egymáson: a világos pixelek {{light}} %-a fekete, a sötéteké {{dark}} %.",
+          "shifted": "Eltolás jobbra {{dx}}, lefelé {{dy}}: a világos pixelek {{light}} %-a fekete, a sötéteké {{dark}} %.",
+          "seen": {
+            "clear": "A kép jól látszik.",
+            "faint": "A kép még halványan látszik.",
+            "negative": "Halvány negatív látszik: átlagosan a világos pixelek sötétebbek a sötéteknél.",
+            "gone": "A kép eltűnt: átlagosan a világos és a sötét pixelek egyformán sötétek."
+          },
+          "far": "{{distance}} m-ről a pontok szürkévé olvadnak ({{merge}} m-től)."
+        },
+        "light": "Világos: fekete",
+        "dark": "Sötét: fekete",
+        "expected_light": "Világos, átlagosan",
+        "expected_dark": "Sötét, átlagosan",
+        "merge": "A pontok összeolvadnak ettől"
+      },
+      "test": {
+        "title": "Egyetlen fólia vizsgálata",
+        "hint": "Akinek van egy fóliája és egy sejtése a képről, számolhat: mindegyik minta hányszor esik a világos és hányszor a sötét pixelekre. Ha a minták a képtől függenek, Pearson χ²-próbája megmutatja. A „Minták számolása” megszámolja a fenti fóliát, és még 1000 párt vizsgál.",
+        "count": "Minták számolása",
+        "sheet": "Fólia",
+        "first": "1. fólia",
+        "second": "2. fólia",
+        "waiting": "Még nincs megszámolva. Mit gondol: a 2. fólia, amely mégiscsak a képből készül, elárul belőle valamit?",
+        "caption": "A hat minta közül mindegyik hányszor esik a kép világos pixeleire és hányszor a sötétekre, mindig arányként; szaggatott vonallal az arány, amelyet egyenletes véletlen ad.",
+        "light_bars": "világos pixeleken",
+        "dark_bars": "sötét pixeleken",
+        "verdict": {
+          "same": "Ezen a fólián mindenütt ugyanaz a minta van: nincs mit számolni, és semmit sem árul el.",
+          "leaks": "p ≤ {{p}}: a véletlen szinte soha nem oszlik el ilyen egyenlőtlenül. Ez a fólia elárulja a képet.",
+          "flagged": "p = {{p}}: feltűnő – de a puszta véletlen is ezt teszi húsz fóliából eggyel. Hogy milyen gyakran, az 1000 pár mutatja.",
+          "quiet": "p = {{p}}: a minták úgy oszlanak el a világos és sötét pixeleken, ahogy a véletlen teszi. Semmi nyom a képre."
+        },
+        "chi": "E fólia χ²-e",
+        "dof": "Szabadsági fokok",
+        "p": "p-érték",
+        "flagged": "Feltűnő 1000-ből (p ≤ 5 %)",
+        "mean": "Átlagos χ² 1000-ből",
+        "mean_note": "puszta véletlen: {{dof}}"
+      },
+      "trick": {
+        "sheet1": "1. fólia, egyenként 1/6",
+        "white2": "2. fólia, világos",
+        "white_stack": "egymáson",
+        "black2": "2. fólia, sötét",
+        "black_stack": "egymáson",
+        "caption": "A hat minta, mindegyik 1/6 valószínűséggel az 1. fólián. Világos pixel fölött a 2. fólián ugyanaz a minta van, egymáson félig fekete; sötét fölött a kiegészítője, egymáson teljesen fekete. A 2. fólia mindkét sora mind a hat mintát egyszer tartalmazza."
+      },
+      "sweet": {
+        "trick": "Az 1. fólia egy hatoldalú kocka, amelyet azelőtt dobnak el, hogy bárki a képre nézne. A 2. fólia ugyanazt az oldalt mutatja vagy az ellenkezőjét, aszerint, hogy a pixel világos vagy sötét. Mivel a hat minta mindegyikének ott van a kiegészítője a hat között, a 2. fólia is szabályos kocka – világos és sötét pixeleken egyaránt. A kép csak a párban van: az egyforma szürkét ad, az ellentétes feketét.",
+        "numbers": "A szív 1000 fóliapárján számolva: a próba a 2. fóliák 5,9 %-ánál jelez, ahol a puszta véletlen 5 %-nál jelezne; átlagos χ²-ük 5,01, a véletlen 5-öt ad. Véletlen nélkül, mindig ugyanazzal a mintával az 1. fólián, a 2. fólia χ² = 400-zal elárulja a szívet."
+      },
+      "model": {
+        "intro": "A kép 20 × 20 pixeles, világos vagy sötét. Mindkét fólián minden pixel 2 × 2 ponttá válik, kettő fekete és kettő átlátszó: Naor és Shamir hat mintájának egyike, két vízszintes, két függőleges, két átlós. Az 1. fólia minden pixelhez véletlenül választ egyet, a képre nézés nélkül; a 2. fólia ugyanazt a világos pixeleken, a kiegészítőjét a sötéteken.",
+        "share": "A szabály: az 1. fólia mintája a hat közül az egyik, mindegyik 1/6 valószínűséggel. Világos pixel fölött a 2. fólián ugyanaz a minta van, sötét fölött a kiegészítője, amelyben a fekete és az átlátszó helyet cserél.",
+        "stack": "Egymásra téve a fekete pont fekete marad, akármi van fölötte (egy „vagy”). Egyforma minták négy pontból kettő feketét adnak, a kiegészítők mind a négyet. A különbség a négy ponttal osztva Naor és Shamir α kontrasztja.",
+        "stack_numbers": "Így egy világos pixel egymáson félig fekete, középszürke, egy sötét pedig teljesen fekete: a kontraszt 1/2. Az oldal szívének 400 pixeléből 178 sötét.",
+        "alone_intro": "Egyetlen fólia: az 1. fólia azelőtt készül, hogy a kép eldőlne, így semmit sem tudhat róla. A 2. fólia az ő mintája vagy annak kiegészítője. Mivel a hat minta kiegészítői maguk is a hat között vannak, egy egyenletesen húzott minta kiegészítője ismét egyenletesen húzott.",
+        "alone": "A 2. fólia világos és sötét pixeleken egyaránt minden mintát ugyanazzal az 1/6 valószínűséggel hordoz. Akinek csak ez a fólia van meg, nem tudja megkülönböztetni a világos pixeleket a sötétektől, akármekkora számítási erővel sem.",
+        "test_intro": "Ellenőrizni a képpel a kézben lehet: megszámoljuk, mindegyik minta hányszor esik világos és sötét pixelekre, egy 2 soros és 6 oszlopos táblázatban, és Pearson szerint megvizsgáljuk, függenek-e a minták a színtől.",
+        "test": "Pearson χ²-e azt méri, mennyire térnek el a megszámolt O pixelek azoktól, amelyek függetlenség esetén várhatók, E. Egy 2 soros, 6 oszlopos táblázatnak 5 szabadsági foka van; a p-érték annak a valószínűsége, hogy a puszta véletlen ekkora vagy nagyobb χ²-et ad.",
+        "test_numbers": "5 szabadsági foknál χ² = 11,07 a határ p = 5 %-hoz: a puszta véletlen húsz fóliából eggyel átlépi. Az oldal fóliái χ² = 9,11-et adnak az 1. és 4,25-öt a 2. fóliára (p = 0,10 és 0,51). 1000 pár közül a próba az 1. fóliák 5,7 %-ánál és a 2. fóliák 5,9 %-ánál jelez, ugyanolyan gyakran, mint puszta zajnál. Csak a két vízszintes mintával így marad; mindig ugyanazzal a mintával a 2. fólia magát a képet hordozza, χ² = 400, annyi, mint a pixelek száma.",
+        "shift_intro": "Eltolva: ha a 2. fólia félrecsúszik, az 1. fólia egy pontja a 2. fólia olyan pontjával találkozik, amely egy másik pixelhez tartozik vagy ugyanahhoz. Két pixel mintáját egymástól függetlenül húzzák, minden pont 1/2 valószínűséggel fekete.",
+        "shift": "Két különböző pixelből származó pont egymáson fekete, hacsak nem mindkettő átlátszó: 3/4 valószínűséggel. Egy egész pixellel eltolva ez minden pontra igaz, akár világos a pixel, akár sötét.",
+        "shift_numbers": "Két ponttal eltolva tehát minden pixel átlagosan 75 %-ban fekete, és a kép eltűnt. Egy ponttal eltolva minden pixel két pontja még ugyanannak a pixelnek a pontjaival találkozik: a világos pixelek ekkor átlagosan 79,2 %-ban feketék, a sötétek 70,8 %-ban, halvány negatív; egy ponttal átlósan 77,1 % és 72,9 %.",
+        "eye_intro": "A szem: Naor és Shamir olyan sűrűn nyomtatja a pontokat, hogy a szem átlagolja őket. Egy ép szem (1,0-s visus) szétválaszt két fénypontot, amelyek egy ívpercnyire vannak egymástól.",
+        "eye": "Egy S szélességű pont D távolságból V látószög alatt látszik. Attól a távolságtól kezdve, ahonnan egy ívperc alatt látszik, a pontok összeolvadnak; az oldal ezt éles határnak veszi.",
+        "eye_numbers": "A 2 mm-es pontok 6,9 m-től olvadnak össze, az 1 mm-esek 3,4 m-től. Messziről minden fólia magában mindenütt ugyanazt a szürkét mutatja: négy pontból kettő fekete."
+      },
+      "computed": {
+        "system": "Itt semmi sem mozog egyenlet szerint: az oldal véletlen számokat húz, mintákat rak le és számol. A fóliák egy kezdőértékkel indított véletlengenerátorból jönnek (Mulberry32): az i-edik pixel soronként az i-edik u_i számot kapja, és vele a mintáját. Egy kezdőérték tehát egy fóliapár; az „Új fóliák” a következőt veszi.",
+        "draw": "Az 1. fólia mintája az i-edik pixelre: az i-edik véletlen szám hatszorosa, lefelé kerekítve.",
+        "pvalue": "A p-érték, a k szabadsági fokú χ²-eloszlás felső farka, páratlan k-ra zárt alakban: a kiegészítő hibafüggvény és egy rövid összeg.",
+        "solved": "Amit a fóliák egymáson mutatnak, azt pontonként számoljuk. Amit átlagosan mutatnak, azt minden pixelre pontosan összegezzük az 1. fólia összes mintáján: egy pixelen belül magukon a mintákon, különböző pixelek között két független valószínűség szorzataként. A próba 1000 párjának kezdőértékei az oldaléval kezdődnek.",
+        "left_out": "Kimarad: a szem fokozatos elmosódása (az oldal éles határt húz); nem egészen átlátszó fóliák és nem egészen fekete pontok; ferdén vagy elforgatva ráfektetett fóliák; a három vagy több fóliás és a szürkeárnyalatos eljárások. És a kétszer használt 1. fólia: két kép két 2. fóliája egymásra téve megmutatja, hol különböznek a képek (teljesen fekete) és hol nem (félig). Mint az egyszer használatos kulcs, az 1. fólia csak egyszer szolgál."
+      },
+      "symbols": {
+        "a": "az 1. fólia mintája az i-edik pixelre, a hat egyike",
+        "b": "a 2. fólia mintája az i-edik pixelre",
+        "abar": "a minta kiegészítője: fekete és átlátszó felcserélve",
+        "x": "az i-edik pixel színe: 0 világos, 1 sötét",
+        "j": "a hat minta egyike",
+        "H": "egy pixel fekete pontjainak száma egymáson",
+        "or": "egymáson: fekete, ahol a két fólia egyike fekete",
+        "alpha": "kontraszt Naor és Shamir szerint",
+        "m": "pontok pixelenként",
+        "chi": "Pearson próbastatisztikája",
+        "O": "az r színű, c mintájú megszámolt pixelek",
+        "E": "függetlenség esetén várt szám",
+        "N": "a pixelek száma",
+        "k": "szabadsági fokok",
+        "Ps": "annak valószínűsége, hogy egy pont egymáson fekete, ha a két pont különböző pixelből származik",
+        "V": "látószög",
+        "S": "egy pont szélessége",
+        "D": "a szem távolsága",
+        "u": "a generátor véletlen száma az i-edik pixelre",
+        "p": "p-érték",
+        "y": "a χ² fele",
+        "Gamma": "gammafüggvény"
+      }
+    },
+    "checks": {
+      "cases": {
+        "shares": {
+          "contrast": {
+            "title": "Egymáson: 1/2 kontraszt",
+            "setting": "Az oldal fóliái a szívhez, pontosan egymáson.",
+            "reads": "Minden egyes fólia két fekete és két fehér pont véletlen választása, és középszürkének hat. Egymásra téve az eredmény vagy középszürke (a fehérre), vagy teljesen fekete (a feketére). Az α kontraszt a fekete pontok relatív különbsége a kettő között.",
+            "why": "Ellenőrzi, hogy az oldal a szabály szerint készíti-e a fóliákat, és helyesen teszi-e őket egymásra. Kézzel: (4 − 2)/4 = 1/2, mint 1/2^(k−1) k = 2 fóliára."
+          },
+          "critical": {
+            "title": "χ² = 11,07 5 szabadsági foknál: p = 0,05",
+            "setting": "A próba, amellyel az oldal egy fóliát vizsgál: 2 × 6 mező, tehát 5 szabadsági fok.",
+            "reads": "A forrás táblázata 5 szabadsági fokra a 0,05-ös p-értéknél χ² = 11,07-et ad. A p-érték annak valószínűsége, hogy legalább ilyen szélsőséges értéket kapunk: 1 mínusz az eloszlásfüggvény.",
+            "why": "Az oldal p-értékét ellenőrzi ott, ahol egy fóliát „feltűnőnek” nevez. Kézzel: a táblázat; az oldal 0,05001-et ad, a táblázat századokra kerekít, ami p-t 0,0001-gyel tolja el."
+          },
+          "mean_chi": {
+            "title": "1000 db 2. fólia: átlagos χ² = 5",
+            "setting": "1000 fóliapár a szívhez az oldal kezdőértékétől, minden 2. fólia külön vizsgálva.",
+            "reads": "Egy k szabadsági fokú χ²-eloszlású változó várható értéke k, varianciája 2k; n ilyen átlagának varianciája 2k/n. Egy r soros és c oszlopos táblázatnak (r − 1)(c − 1) szabadsági foka van.",
+            "why": "Ellenőrzi, hogy a 2. fólia úgy viselkedik-e, mint a puszta zaj: ha a képtől függne, χ²-e átlagosan nagyobb lenne. Kézzel: (2 − 1)(6 − 1) = 5; az oldal 5,01-et ad, három standard hiba megengedett, 3·√(10/1000)/5 = 6 %."
+          },
+          "one_subpixel": {
+            "title": "Egy ponttal eltolva: halvány negatív",
+            "setting": "Az oldal fóliái a szívhez, a 2. fólia egy ponttal jobbra.",
+            "reads": "Minden pixel mindkét fólián 2 × 2 ponttá válik hat forma egyikében: vízszintes, függőleges, átlós. Egymáson a „vagy” érvényes: egy pont fekete, ha valamelyik fólián fekete.",
+            "why": "Ellenőrzi, mit mutat az oldal átlagosan, ha a fóliák nem illeszkednek. Kézzel: a hat minta végigszámolva a sötét pixelekre 17/24-et, a világosakra 19/24-et ad, a különbség −1/12.",
+            "step": "Egyetlen forrás sem számolja ki az eltolást. Egy ponttal jobbra az 1. fólia egy pixelének jobb oszlopa a 2. fólia ugyanazon pixelének bal oszlopa alatt van (világos pixel fölött ugyanaz a minta, sötét fölött a kiegészítő); a bal oszlopa egy másik pixel alatt, amelynek pontjai egymástól függetlenül egyenként 1/2 valószínűséggel feketék, együtt 3/4-del. A hat mintára átlagolva: világos 19/24, sötét 17/24."
+          },
+          "no_chance": {
+            "title": "Véletlen nélkül: a 2. fólia elárulja a képet, χ² = 400",
+            "setting": "Az 1. fólián mindenütt ugyanaz a minta; a 2. fólia külön vizsgálva.",
+            "reads": "A phi-együttható, a gépi tanulásban MCC, két, egyenként kétértékű ismérv kapcsolatát méri: +1 a tökéletes előrejelzés. Egy 2 × 2-es táblázatra |MCC| = √(χ²/n).",
+            "why": "Ellenőrzi, hogy az oldal próbája megtalálja a szivárgást, ahol van: véletlen nélkül a 2. fólia mintája minden pixel színét előre jelzi, |φ| = 1. Kézzel: χ² = n = 400 pixel."
+          },
+          "acuity": {
+            "title": "Az 1,75 mm-es pontok 6 m-től olvadnak össze",
+            "setting": "1,75 mm-es pontok, 6 m-ről nézve.",
+            "reads": "A 6/6-os (20/20-as) látás azt jelenti, hogy két, egy ívpercnyire lévő fénypontot külön látunk; 6 m-ről egy ilyen szem kb. 1,75 mm-re lévő kontúrokat választ szét. A látószög V = 2·arctan(S/2D).",
+            "why": "Ellenőrzi a távolságot, ahonnan az oldal szürkévé olvasztja a pontokat. Kézzel: a forrás 6 m-e; az oldal 6,016 m-t ad, 0,27 %-kal többet, a forrás 1,75 mm-e pedig 0,29 %-on belül kerekített."
+          }
+        }
+      },
+      "symbols": {
+        "shares_alpha": "kontraszt Naor és Shamir szerint",
+        "shares_H1": "egy sötét pixel fekete pontjai egymáson",
+        "shares_H0": "egy világos pixel fekete pontjai egymáson",
+        "shares_m": "pontok pixelenként",
+        "shares_k": "a fóliák száma",
+        "shares_p": "p-érték",
+        "shares_F": "a χ²-eloszlás eloszlásfüggvénye",
+        "shares_chi": "Pearson χ²-e",
+        "shares_dof": "szabadsági fokok",
+        "shares_rc": "a táblázat sorai és oszlopai",
+        "shares_sigma": "az átlag varianciája",
+        "shares_sheets": "a vizsgált fóliák száma",
+        "shares_d1": "a fekete aránya a sötét pixeleken, átlagosan",
+        "shares_d0": "a fekete aránya a világos pixeleken, átlagosan",
+        "shares_phi": "phi-együttható",
+        "shares_pixels": "a pixelek száma",
+        "shares_D": "távolság, ahonnan a pontok összeolvadnak",
+        "shares_S": "egy pont szélessége",
+        "shares_V": "látószög, egy ívperc"
+      }
+    }
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "staging": {
+      "at": {
+        "pad": "Auf der Rampe steht eine Rakete von 100 Tonnen. Davon sind 88 Tonnen Treibstoff, knapp 10 Tonnen Tanks und Triebwerke, und nur 2 Tonnen sind das, was hinauf soll: die Nutzlast.",
+        "flight": "Schon nach wenigen Minuten fällt sie auseinander: Der unterste Teil ist leer gebrannt und bleibt zurück, dann der nächste. Was wie ein Unfall aussieht, ist geplant.",
+        "you": "Bauen Sie die Rakete aus einer bis vier Stufen und sehen Sie nach, wie schnell sie wird. Oder nehmen Sie die Saturn V der ersten Mondlandung und lassen Sie sie ihre leeren Tanks behalten."
+      },
+      "view_scene": "Die Rakete mit ihren Stufen und dem Treibstoff darin, daneben eine Leiter der Geschwindigkeit mit Marken für die Umlaufbahn und den Mond",
+      "view_chart": "Die grösste Nutzlast bis in die Umlaufbahn mit einer, zwei, drei, vier und beliebig vielen Stufen",
+      "view_trick": "Die Geschwindigkeit der Saturn V, einmal mit abgeworfenen Stufen und einmal mit allen leeren Tanks an Bord",
+      "scene": {
+        "orbit": "Umlaufbahn",
+        "moon": "zum Mond"
+      },
+      "play": {
+        "title": "Stufen bauen und starten",
+        "hint": "Wählen Sie die Rakete und ob sie leere Tanks abwirft. Die Regler ändern Nutzlast, Leergewicht und Auspuffstrahl.",
+        "caption": "In der Rakete zählen die Flächen: farbig der Treibstoff, grau Tanks und Triebwerke, oben die Nutzlast. Die Leiter zeigt, wie schnell die Rakete ohne Schwerkraft und Luft würde; was diese kosten, steckt in den Marken. Der Ablauf ist nicht massstäblich in der Zeit.",
+        "rocket": "Die Rakete",
+        "one": "1 Stufe",
+        "two": "2 Stufen",
+        "three": "3 Stufen",
+        "four": "4 Stufen",
+        "saturn": "Saturn V",
+        "drop": "Leere Stufen abwerfen",
+        "drop_hint": "Ausgeschaltet bleibt jeder leere Tank bis zum Schluss an der Rakete.",
+        "payload": "Nutzlast",
+        "payload_hint": "Was ans Ziel soll, von 100 t beim Start.",
+        "structure": "Leergewicht einer Stufe",
+        "structure_hint": "Tanks und Triebwerke als Anteil der vollen Stufe.",
+        "exhaust": "Auspuffstrahl",
+        "exhaust_hint": "So schnell schiesst das Gas hinten hinaus. Kerosin kommt auf rund 3.4 km/s, mit den besten Triebwerken im leeren Raum auf gut 3.5 km/s, Wasserstoff bis etwa 4.5 km/s.",
+        "saturn_note": "Die Saturn V von Apollo 11 mit den Gewichten aus der Tabelle der NASA. Ihre Werte sind fest.",
+        "status_short": "{{v}} km/s: Für die Umlaufbahn fehlen {{gap}} km/s.",
+        "status_orbit": "{{v}} km/s: Das reicht in die Umlaufbahn, aber nicht zum Mond.",
+        "status_moon": "{{v}} km/s: Das reicht bis auf den Weg zum Mond.",
+        "status_saturn": "{{v}} km/s in dieser Rechnung, etwas weniger als die 12.6 der Marke. In Wirklichkeit flog sie 1969 zum Mond: Die erste Stufe ist hier mit ihrem Strahl am Boden gerechnet, und der ist weiter oben schneller.",
+        "total_tile": "Geschwindigkeit",
+        "kept_tile": "mit allen Tanks an Bord",
+        "launch_tile": "Gewicht beim Start",
+        "fuel_tile": "davon Treibstoff",
+        "payload_tile": "davon Nutzlast",
+        "dropped_tile": "unterwegs weggeworfen"
+      },
+      "chart": {
+        "axis": "Nutzlast bis in die Umlaufbahn, von 100 t",
+        "stages": "Zahl der Stufen",
+        "caption": "So viele Tonnen kommen höchstens in die Umlaufbahn, mit dem Leergewicht und dem Auspuffstrahl, die Sie gewählt haben. ∞ steht für einen Tank, der sich laufend selbst wegwirft."
+      },
+      "trick": {
+        "flown": "Stufen abgeworfen: {{n}} km/s",
+        "kept": "alles behalten: {{n}} km/s",
+        "caption": "Die Saturn V mit demselben Treibstoff, gerechnet einmal wie geflogen und einmal ohne Abwurf. Die Abschnitte sind ihre drei Stufen."
+      },
+      "sweet": {
+        "trick": "Der letzte Treibstoff muss alles beschleunigen, was dann noch da ist. Bleiben die leeren Tanks an der Rakete, schiebt er vor allem leere Tanks. Wirft sie sie weg, schiebt derselbe Treibstoff viel weniger Gewicht und macht es viel schneller. Darum fallen Raketen auseinander.",
+        "numbers": "Unsere Rakete mit 2 Tonnen Nutzlast kommt aus einem Stück auf 7.3 km/s, zu wenig für die 9.4 km/s bis in die Umlaufbahn. Mit gleich viel Treibstoff, auf zwei Stufen verteilt, werden es 10.1 km/s, mit drei 10.9 und mit vier 11.2. Jede weitere Stufe bringt weniger, und jede ist ein Triebwerk mehr, das zünden muss.",
+        "saturn": "Bei der Saturn V macht das Wegwerfen 11.8 statt 7.7 km/s aus. Mit allen Tanks an Bord hätte sie in dieser Rechnung nicht einmal die Umlaufbahn erreicht, geschweige denn den Mond.",
+        "single": "Ganz verboten ist die Rakete aus einem Stück nicht: Mit Wasserstoff und 10 % Leergewicht brächte sie in diesem Modell 2.6 von 100 Tonnen hinauf, zwei Stufen brächten 7.8. Wasserstoff braucht aber grosse, schwere Tanks. Bis heute hat keine einstufige Rakete von der Erde aus eine Umlaufbahn erreicht."
+      },
+      "model": {
+        "intro": "Eine Rakete stösst Gas nach hinten und wird dafür nach vorn gestossen. Wie viel schneller sie wird, hängt nur davon ab, wie schnell das Gas ist und um wie viele Male sie leichter wird.",
+        "burn": "Das ist die Raketengleichung von Konstantin Ziolkowski. Der Logarithmus wächst langsam: Zehnmal leichter bringt nur doppelt so viel wie gut dreimal leichter.",
+        "burn_numbers": "Darum kommt das Tempo erst am Schluss. In unserer Rakete aus einem Stück bringt die erste Hälfte des Treibstoffs 2.0 km/s, die zweite 5.3 km/s: Sie schiebt eine viel leichtere Rakete.",
+        "goal": "Um in einer niedrigen Umlaufbahn zu bleiben, braucht es rund 7.8 km/s; jedes Kilogramm trägt dann 30 Megajoule Bewegungsenergie. Auf dem Weg hinauf zehren Schwerkraft und Luft weitere 1.5 bis 2 km/s auf. Die Seite rechnet mit zusammen 9.4 km/s, und mit 3.2 km/s mehr für den Weg zum Mond.",
+        "limit": "Wer nichts wegwirft, behält Tanks und Triebwerke bis zuletzt. Selbst ohne jede Nutzlast ist deshalb bei einer festen Geschwindigkeit Schluss.",
+        "limit_numbers": "Mit 10 % Leergewicht und einem Strahl von 3.4 km/s sind das 7.8 km/s, zu wenig. Erst unter 6.3 % Leergewicht käme die Rakete aus einem Stück überhaupt hinauf, und dann noch ohne Nutzlast.",
+        "stages": "Mit Stufen beginnt die Rechnung jedes Mal neu, mit einer kleineren Rakete ohne die Last der alten. Die Geschwindigkeiten zählen sich zusammen. Bei lauter gleichartigen Stufen ist es am besten, wenn jede gleich viel beiträgt.",
+        "stages_numbers": "Bei unserer Rakete mit drei Stufen trägt jede das 0.27-Fache ihres Startgewichts weiter und bringt 3.6 km/s, zusammen 10.9 km/s."
+      },
+      "computed": {
+        "intro": "Es gibt nichts zu simulieren: Jede Zahl folgt aus der Raketengleichung. Umgekehrt gelesen sagt sie, wie viel Nutzlast ein Ziel höchstens zulässt.",
+        "most": "Ist die Klammer negativ, kommt nichts an. Mit 10 % Leergewicht und 3.4 km/s sind es mit einer Stufe 0, mit zweien 2.8, mit dreien 3.6 und mit vieren 3.9 von 100 Tonnen. Mehr als 4.6 Tonnen gehen auch mit beliebig vielen Stufen nicht.",
+        "saturn": "Bei der Saturn V sind die Stufen verschieden, also wird jede für sich gerechnet. Es gibt 3.3, 4.6 und 4.0 km/s, zusammen 11.8 km/s.",
+        "data": "Die Gewichte und der verbrannte Treibstoff stammen aus der Tabelle der NASA zu Apollo 11: 2938 Tonnen beim Start. 90 % davon waren Treibstoff, der im Flug verbrannte, 46 Tonnen waren Nutzlast. Mitgezählt ist bei jedem Abwurf der Rest im Tank. Die Strahlgeschwindigkeiten sind Nennwerte, bei der ersten Stufe der Wert am Boden.",
+        "left_out": "Weggelassen ist der Flug selbst. Schwerkraft und Luft sind für jede Rakete mit derselben Zahl angesetzt, obwohl eine schwache Rakete länger gegen die Schwerkraft kämpft. Nicht gerechnet sind Seitenraketen, die gleichzeitig brennen, und der Treibstoff, den eine Stufe zum Landen zurückbehält. Gleichartige Stufen sind eine Vereinfachung.",
+        "water": "Wie der Rückstoss selbst entsteht, zeigt",
+        "orbit": "Warum man oben so schnell sein muss, zeigt"
+      },
+      "symbols": {
+        "v": "Geschwindigkeit, die die Rakete gewinnt",
+        "ve": "Geschwindigkeit des Auspuffstrahls",
+        "m0": "Gewicht vor dem Brennen",
+        "m1": "Gewicht nach dem Brennen",
+        "ln": "natürlicher Logarithmus",
+        "eps": "Leergewicht: Anteil von Tank und Triebwerken an der vollen Stufe",
+        "p": "Anteil des Startgewichts, den jede Stufe weiterträgt",
+        "n": "Zahl der Stufen",
+        "pi": "Nutzlast als Anteil des ganzen Startgewichts",
+        "vk": "Strahlgeschwindigkeit der Stufe k",
+        "mk": "Gewicht der Rakete, wenn die Stufe k zündet",
+        "fk": "Treibstoff, den die Stufe k verbrennt"
+      }
+    },
+    "checks": {
+      "cases": {
+        "staging": {
+          "three": {
+            "title": "Drei Stufen: das 4.83-Fache des Strahls",
+            "setting": "Drei gleichartige Stufen, 11.1 % Leergewicht, 0.1 % Nutzlast, Strahl 3.4 km/s.",
+            "reads": "Jede Stufe ist zu 80 % Treibstoff und zu 10 % leer, die restlichen 10 % sind die Rakete darüber. Sie wird also fünfmal leichter, dreimal nacheinander.",
+            "why": "Prüft das Zusammenzählen der Stufen. Von Hand: 3 · 3.4 · ln 5 = 16.42 km/s."
+          },
+          "single": {
+            "title": "Aus einem Stück: das 2.19-Fache",
+            "setting": "Eine Stufe, 11.1 % Leergewicht, 0.1 % Nutzlast, Strahl 3.4 km/s.",
+            "reads": "Dieselbe Nutzlast und dasselbe Leergewicht, aber nichts wird abgeworfen. Übrig bleiben 11.2 % des Startgewichts.",
+            "why": "Prüft die Rakete aus einem Stück: 7.44 km/s, nicht einmal halb so viel wie mit drei Stufen. Die Quelle rundet den Faktor auf 2.19."
+          },
+          "saturn": {
+            "title": "Saturn V: genug für den Mond?",
+            "setting": "Die Saturn V von Apollo 11 mit den Gewichten der NASA.",
+            "reads": "Für die Umlaufbahn rechnet man mit 9.4 km/s, von dort zum Mond mit 3.2 km/s, zusammen 12.6.",
+            "why": "Prüft die Rechnung an einer Rakete, die geflogen ist. Die Seite kommt auf 11.8 km/s, 6 % darunter: Der Strahl der ersten Stufe ist mit dem Wert am Boden gerechnet, und die Umlaufbahn der Quelle liegt höher als die von Apollo 11."
+          },
+          "moon_burn": {
+            "title": "Der Schub zum Mond, gemessen",
+            "setting": "Die dritte Stufe der Saturn V, von der Umlaufbahn aus noch einmal gezündet.",
+            "reads": "Die NASA nennt die Geschwindigkeit vorher und nachher: 7.79 und 10.83 km/s. Dazwischen stieg die Rakete 143 km; ohne diesen Anstieg wäre sie um 3.16 km/s schneller geworden.",
+            "why": "Prüft die Raketengleichung dort, wo keine Luft bremst. Der Schritt: Der Anstieg wird über die Energie zurückgerechnet. Die Seite gibt 3.10 km/s, 2 % darunter.",
+            "step": "Ohne den Anstieg wäre die Energie dieselbe gewesen: v² = v₂² + 2·GM·(1/r₁ − 1/r₂), mit r₁ und r₂ vor und nach der Zündung. Davon geht die Geschwindigkeit vor der Zündung ab."
+          },
+          "most": {
+            "title": "Die grösste Nutzlast mit zwei Stufen",
+            "setting": "Zwei Stufen, 10 % Leergewicht, Strahl 3.4 km/s, 2.81 % Nutzlast.",
+            "reads": "Jede Stufe bringt die Hälfte von 9.4 km/s. Danach ist noch der Anteil e^(−4.7/3.4) = 0.251 übrig, und darin stecken auch Tank und Triebwerke.",
+            "why": "Prüft die umgekehrte Formel: ((0.251 − 0.1)/0.9)² = 2.81 %. Mit dieser Nutzlast muss die Rakete genau 9.4 km/s erreichen.",
+            "step": "Von der Masse m einer Stufe samt allem darüber bleibt nach dem Ausbrennen m·e^(−Δv/vₑ). Wiegt sie leer ein Zehntel von Stufe und Treibstoff zusammen, trägt sie den Anteil (e^(−Δv/vₑ) − 0.1)/0.9; zwei gleiche Stufen tragen sein Quadrat."
+          },
+          "split": {
+            "title": "Zwei Stufen teilen sich die Arbeit halb und halb",
+            "setting": "Zwei gleichartige Stufen, 2 % Nutzlast.",
+            "reads": "Die Quelle sagt: Gleichartige Stufen sollen gleich viel Geschwindigkeit bringen. Von Hand sind alle Aufteilungen in Tausendsteln durchprobiert; am meisten Nutzlast bringt die Hälfte.",
+            "why": "Prüft, dass die Seite die Stufen so gross macht, wie es am besten ist. Der Wert ist der Anteil der ersten Stufe an der Geschwindigkeit."
+          }
+        }
+      },
+      "symbols": {
+        "staging_v": "Geschwindigkeit, die die Rakete gewinnt",
+        "staging_ve": "Geschwindigkeit des Auspuffstrahls",
+        "staging_m0": "Gewicht vor dem Brennen",
+        "staging_m1": "Gewicht nach dem Brennen",
+        "staging_eps": "Leergewicht: Anteil von Tank und Triebwerken an der vollen Stufe",
+        "staging_p": "Anteil des Startgewichts, den jede Stufe weiterträgt",
+        "staging_n": "Zahl der Stufen",
+        "staging_pi": "Nutzlast als Anteil des ganzen Startgewichts",
+        "staging_vk": "Strahlgeschwindigkeit der Stufe k",
+        "staging_mk": "Gewicht der Rakete, wenn die Stufe k zündet",
+        "staging_fk": "Treibstoff, den die Stufe k verbrennt"
+      }
+    }
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "experiments": {
+    "rust": {
+      "at": {
+        "bucket": "A galvanised bucket has a narrow scratch down to the iron. It stands in the rain for years, and the scratch hardly rusts. The zinc no longer covers the iron there, and still it protects.",
+        "tin": "A food can is coated with tin, which itself is hardly attacked. Scratch it on the outside and leave it wet, and it rusts in the scratch faster than bare iron would. Two coats, two scratches: what does the zinc do differently?"
+      },
+      "view_scene": "A scratched steel sheet under a drop of water, cut open",
+      "view_chart": "What iron and zinc lose along the drop",
+      "view_trick": "How many electrons iron and zinc give at which potential",
+      "coats": {
+        "none": "none",
+        "zinc": "zinc",
+        "tin": "tin"
+      },
+      "waters": {
+        "rain": "rain",
+        "tap": "tap water",
+        "sea": "sea water"
+      },
+      "chart": {
+        "axis_loss": "loss (mm a year)",
+        "axis_along": "distance from the middle (mm)",
+        "iron": "iron",
+        "zinc": "zinc",
+        "caption": "What the metal under the drop loses for as long as the drop stands on it. Dashed: bare iron. No loss of its own is computed for tin."
+      },
+      "trick": {
+        "axis_potential": "potential (V)",
+        "axis_current": "electrons given (A/m²)",
+        "oxygen": "what the oxygen takes",
+        "alone": "iron alone",
+        "beside": "the same iron beside zinc",
+        "zinc": "zinc",
+        "caption": "The higher the potential, the more electrons a metal gives; each number further right means a hundred times as many. Alone, each metal comes to rest where its line meets the dashed one. Joined, the zinc holds both at its own low potential, and there the iron gives hardly anything."
+      },
+      "play": {
+        "title": "Scratch the sheet",
+        "hint": "Choose the coat and the water, and widen the scratch. Every change starts with a new sheet. The clock runs eight days a second while the drop stands: until something is eaten through, a year at most.",
+        "coat": "Coat",
+        "water": "Drop of",
+        "scratch": "Width of the scratch",
+        "scratch_hint": "This much iron lies bare in the middle of the drop. The drop is 20 mm across and 1 mm deep.",
+        "scratch_none": "Without a coat the iron lies bare under the whole drop.",
+        "sheet": "steel sheet",
+        "days": "after {{days}} days",
+        "caption": "The sheet cut open, depths drawn five times as large as widths: the zinc 0.085 mm thick, the sheet 0.5 mm. In the water: oxygen (O₂) on its way to the metal, and ions of the metal that dissolves (with tin, that is the iron). Below the sheet: the way the electrons (e⁻) take in the metal. The number and pace of the dots are drawn, not computed.",
+        "mm_year": "mm a year",
+        "years": "years",
+        "iron_tile": "Iron in the scratch loses",
+        "times_tile": "Compared with bare iron",
+        "zinc_tile": "Zinc at the scratch’s edge loses",
+        "widest_tile": "Protected up to a width of",
+        "widest_over_tile": "Still protected at a width of",
+        "air_tile": "Zinc in the open lasts about",
+        "middle_tile": "Potential in the middle",
+        "status": {
+          "bare": "In this model bare iron loses {{rate}} mm a year, as much everywhere under the drop and in each of the three waters.",
+          "protected": "In this model the iron in the scratch loses almost nothing, although it lies bare: the zinc gives the electrons. At the scratch’s edge that costs the zinc {{zinc}} mm a year.",
+          "too_wide": "In this model the scratch is too wide for this water: it conducts too badly, and the zinc does not reach the middle. There the iron loses {{share}}% of what bare iron would.",
+          "tin": "In this model, at its worst spot, the iron in the scratch loses {{rate}} mm a year, {{times}} times as much as bare iron: the tin passes electrons on to the oxygen, and the iron has to give them.",
+          "zinc_through": "By this reckoning the zinc at the edge is gone after {{days}} days under standing water, and the scratch grows wider. In reality the rust and the zinc’s skin slow this down.",
+          "hole": "By this reckoning the sheet has a hole after {{days}} days under standing water. In reality the rust slows this down."
+        }
+      },
+      "model": {
+        "intro": "Rusting is a trade in electrons. The oxygen in the water takes them up, and a metal has to give them: its atoms go into the water as ions, and the metal dissolves. Iron ions, water and oxygen then make rust. Because the sheet conducts electrons, the metal that gives them need not lie where the oxygen fetches them. With two metals and a wire between them this becomes a battery:",
+        "reactions": "Iron and zinc give two electrons an atom, a molecule of oxygen takes four. The sum has to balance: as many electrons as the oxygen takes, the metals must give.",
+        "limit_intro": "Here the oxygen sets the pace. It has to make its way from the air through the still water to the metal.",
+        "limit": "The deeper the drop, the longer the way and the less oxygen arrives. No more electrons are fetched than it can take.",
+        "faraday": "Two electrons belong to every dissolved atom. So the current through an area becomes a depth by which the metal shrinks with time (Faraday’s law).",
+        "limit_numbers": "Through a drop 1 mm deep, oxygen for 0.20 A/m² arrives at 25 °C. Bare iron under it would lose 0.23 mm a year if the drop always stood there. The drop’s depth is chosen: half as deep would mean twice as fast.",
+        "tafel_intro": "Which metal gives the electrons is decided by the potential: the sheet’s voltage against the water. Zinc and iron are joined by metal, so close together they have almost the same one.",
+        "tafel": "A small step in the potential multiplies what a metal gives (Tafel’s equation). Each metal has an E₀ of its own, where it comes to rest alone in sea water.",
+        "tafel_numbers": "In sea water zinc lies at −1.00 V and iron at −0.65 V, measured against a reference electrode. For tin the page uses −0.32 V; its source does not name the electrode, so that value is less certain. With the values a steelmaker found in five per cent salt water, iron at zinc’s potential gives some 37,000 times less than alone. The page uses these values for rain and tap water too, which is an assumption.",
+        "water_intro": "The current flows back through the water, carried by ions. Water conducts far worse than metal. So the further from the zinc, the higher the potential climbs, and the more the iron itself has to give.",
+        "water": "Along the drop the potential bends wherever the metal gives more or fewer electrons than the oxygen takes at that spot.",
+        "reach": "This far from the zinc the potential climbs to where iron alone rests: the reach of the protection, from one edge. Water that conducts better or stands deeper carries it further.",
+        "reach_numbers": "Under 1 mm of rain that is 1.7 mm, under tap water 13 mm, under sea water 132 mm. Well protected, with less than a hundredth of the loss, is a scratch of up to 2.4 mm under rain. Tests found full protection up to 2 mm in town air and up to 5 mm in industrial air by the sea. That the page comes so close hangs on the depth chosen: thinner layers of water protect less far.",
+        "areas": "With tin it is the other way round. On the tin, too, the oxygen takes up electrons, but the tin hardly dissolves. All of them have to come from the narrow scratch, as long as the water conducts well enough.",
+        "areas_numbers": "So a 2 mm scratch under a 20 mm drop rusts ten times as fast as bare iron in sea water, and in rain 2.3 times as fast at its edge: there the scratch reaches only the nearest tin. In this model salt speeds things up in this way only. In reality it also attacks the protecting layers.",
+        "air": "In the open everything goes far more slowly, for there the metal is wet only at times, and a protecting skin of zinc carbonate grows on the zinc. By Empa’s data, zinc today loses some 7 g per square metre a year at the sites of an international network, measured on standard samples, of titanium zinc for example, not on galvanised steel. A coat of 85 µm, usual on thick steel, would last 87 years at that rate. Steel in the clean air on the Chaumont near Neuchâtel loses 30 g per square metre, which is 4 µm a year, and in industrial areas 100 to 150 g."
+      },
+      "computed": {
+        "system": "What is sought is a potential for every spot of the drop. The page divides it from the scratch’s middle to the rim into 200 strips and asks for the same balance in each.",
+        "cells": "What flows in through the water from the two neighbouring strips makes up the difference between what the metal gives and what the oxygen takes. At the middle and at the rim one neighbour is missing: nothing flows there.",
+        "solved": "Because the current grows so steeply with the potential, the page feels its way to the solution in Newton’s steps until nothing changes any more. The current stays the same with time; the depth simply grows with the days. What the chart and the figures show as loss is averaged over 1 mm to either side, for the model does not hold on scales finer than the drop’s depth.",
+        "left_out": "Some things are left out: the rust, and the skin on the zinc, which slow both; the dissolved ions, which make rain and tap water conduct better with time, so that there the protection should reach further than computed; that more oxygen arrives at a drop’s rim than in its middle; and the shape the attack gives the sheet. Tin is assumed not to dissolve at all. Inside a can, with acid food and no air, the model does not hold."
+      },
+      "sweet": {
+        "trick": "The zinc protects not only as a lid but as a donor. It gives up its electrons more easily than iron does, and through the metal they get into the scratch. There the oxygen now takes the zinc’s electrons, and the iron keeps its own. In return the zinc dissolves, above all at the edge. As long as there is some within reach, the iron is spared. The zinc blocks on a ship’s hull work in the same way.",
+        "tin": "Tin sits on the other side of iron: it gives up its electrons less easily. Unhurt, it is a good lid. With a scratch it becomes a collecting surface on which far more oxygen fetches electrons, and the little iron that lies bare has to pay for them."
+      },
+      "symbols": {
+        "Fe": "iron atom in the sheet, iron ion in the water",
+        "Zn": "zinc atom in the coat, zinc ion in the water",
+        "e": "electron",
+        "O2": "oxygen dissolved in the water",
+        "OH": "hydroxide ion",
+        "iO": "current per area that the oxygen can take",
+        "F": "Faraday constant, 96,485",
+        "D": "how fast oxygen spreads in water, 1.9·10⁻⁹",
+        "c": "oxygen dissolved at the surface, 0.267",
+        "d": "depth of the drop, 0.001",
+        "s": "depth by which the metal has shrunk",
+        "i": "current per area that the metal gives",
+        "t": "time",
+        "M": "molar mass: 0.0558 for iron, 0.0654 for zinc",
+        "rho": "density: 7874 for iron, 7140 for zinc",
+        "iE": "current per area that the metal gives at the potential E",
+        "i0": "current per area at E₀: 0.18 for iron, 0.25 for zinc",
+        "alpha": "measured steepness: 0.38 for iron, 1.2 for zinc",
+        "E": "potential of the metal against the water",
+        "E0": "potential of the metal alone in sea water",
+        "Rg": "gas constant, 8.314",
+        "T": "temperature, 298",
+        "kappa": "conductivity: 0.0008 for rain, 0.05 for tap water, 4.8 for sea water",
+        "x": "place along the drop",
+        "L": "reach of the protection from the zinc’s edge",
+        "dE": "gap between the potentials where iron and zinc rest alone, 0.36",
+        "iFe": "current per area that the iron in the scratch gives",
+        "B": "width of the drop, 0.020",
+        "b": "width of the scratch",
+        "a": "width of a strip, 0.00005",
+        "Ek": "potential in strip number k"
+      }
+    },
+    "checks": {
+      "cases": {
+        "rust": {
+          "faraday": {
+            "title": "1 µA/cm² eats 11.6 µm of iron a year",
+            "setting": "A sheet without a coat.",
+            "reads": "King Fahd University of Petroleum & Minerals: for iron, 1 µA/cm² is equivalent to 0.457 thousandths of an inch a year. A thousandth of an inch is 25.4 µm.",
+            "why": "Checks how the page turns a current into a depth. The source uses a density of 7.86 g/cm³, the page 7.874. Allowed are 0.3%."
+          },
+          "bare": {
+            "title": "Bare iron under the drop: 0.23 mm a year",
+            "setting": "A sheet without a coat under sea water.",
+            "reads": "Okada, Nishihara and Matsumoto (Nippon Steel): the current at the cathode is set by the oxygen that arrives, four electrons a molecule; with their formula for the dissolved oxygen and their value for its spreading. DoITPoMS, Cambridge: the metal cannot lose more than that.",
+            "why": "Checks the loss with which the page compares everything else.",
+            "step": "No source works it out for 1 mm of water. The oxygen’s way is the drop’s chosen depth here, the rest is Faraday’s law."
+          },
+          "beside_zinc": {
+            "title": "Beside zinc 28 millionths of the loss remain",
+            "setting": "Zinc with a 2 mm scratch under sea water.",
+            "reads": "Okada, Nishihara and Matsumoto: α = 1.2 and 0.25 A/m² for zinc, α = 0.38 and 0.18 A/m² for steel, found in five per cent salt water. A notice at asti.com.au: in sea water zinc lies at −1.0 V, mild steel at −0.65 V.",
+            "why": "Checks the solution along the drop on a case that can be worked by hand. Allowed are 3%, for sea water too has a resistance.",
+            "step": "If the water conducts very well, the whole drop has one potential. Then 18 mm of zinc give the electrons for 20 mm of drop; from that follows the potential, and from it the iron’s current."
+          },
+          "tin": {
+            "title": "With tin the scratch rusts ten times as fast",
+            "setting": "Tin with a 2 mm scratch under sea water.",
+            "reads": "DoITPoMS, Cambridge: tin does not react in most aqueous solutions; if the barrier fails, the steel in the can corrodes. A notice at asti.com.au: the larger the cathode’s area against the anode’s, the faster the corrosion.",
+            "why": "Checks that in water that conducts well only the areas count. Allowed is 0.5%.",
+            "step": "No source gives the factor. The oxygen takes as many electrons everywhere along 20 mm, and only 2 mm of these are iron that can give them."
+          },
+          "width": {
+            "title": "Rain: zinc protects scratches of about 2 mm",
+            "setting": "Zinc with a 2 mm scratch under rain.",
+            "reads": "American Galvanizers Association: in urban air, bare areas up to 2 mm wide are completely protected, in another study up to 5 mm in industrial air by the sea. Canton of Ticino: rain conducts at 5 to 12 µS/cm in the yearly mean; the page takes 8.",
+            "why": "Compares the page’s reach with tests in the open. It is 2.4 mm here and hangs on the drop’s chosen depth; the agreement shows only the order of size. Allowed are 25%."
+          },
+          "air": {
+            "title": "85 µm of zinc in the open: 87 years",
+            "setting": "A galvanised sheet.",
+            "reads": "Empa, on the Swiss government’s site: zinc today loses only some 7 g per square metre at all sites. Galvanizers Association: 85 µm are required for steel 7 mm thick and in the UK and Ireland often protect for 60 to 100 years. Wikipedia: density 7.14 g/cm³.",
+            "why": "Checks how long the coat lasts at a steady loss. The measurement is for one year; in wet or salty places it goes faster."
+          }
+        }
+      },
+      "symbols": {
+        "rust_s": "depth by which the metal has shrunk",
+        "rust_i": "current per area that the metal gives",
+        "rust_t": "time",
+        "rust_M": "molar mass: 0.0558 for iron, 0.0654 for zinc",
+        "rust_F": "Faraday constant, 96,485",
+        "rust_rho": "density: 7874 for iron, 7140 for zinc",
+        "rust_iO": "current per area that the oxygen can take",
+        "rust_D": "how fast oxygen spreads in water, 1.9·10⁻⁹",
+        "rust_c": "oxygen dissolved at the surface, 0.267",
+        "rust_d": "depth of the drop, 0.001",
+        "rust_E": "potential of the metal against the water",
+        "rust_iFe": "current per area that the iron in the scratch gives",
+        "rust_iM": "current per area that zinc and iron give at the potential E",
+        "rust_q": "the iron’s loss compared with bare iron’s",
+        "rust_B": "width of the drop",
+        "rust_b": "width of the scratch",
+        "rust_iMid": "the iron’s current per area in the scratch’s middle",
+        "rust_ta": "years until the coat is used up",
+        "rust_sZn": "thickness of the zinc",
+        "rust_rhoZn": "density of zinc",
+        "rust_v": "zinc lost a year in the open"
+      }
+    }
+  }
+}

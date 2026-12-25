@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "seats": {
+      "at": {
+        "share": "Les voix sont comptées, il faut maintenant en faire des sièges. Un cinquième des voix devrait donner un cinquième des sièges. Mais cela tombe rarement juste : une liste aurait droit à 2,53 sièges, et il n’y a pas de demi-sièges. Il faut donc bien que quelqu’un arrondisse.",
+        "page": "Ici, vous répartissez les sièges d’un conseil entre quatre listes inventées, selon trois règles qui existent vraiment. Donnez au conseil un siège de plus et observez la liste Cerise.",
+        "history": "On s’en est aperçu aux États-Unis. Après le recensement de 1880, C. W. Seaton, du bureau du recensement, a calculé combien de sièges aurait chaque État dans une Chambre des représentants de 275 à 350 sièges. Avec 299 sièges, l’Alabama en avait 8, avec 300 plus que 7. On appelle cela aujourd’hui le paradoxe de l’Alabama."
+      },
+      "view_house": "Conseil en demi-cercle, chaque point un siège de la couleur de sa liste",
+      "view_sizes": "Quatre lignes, une par liste : ce que le dernier siège lui apporte ou lui prend dans chaque conseil de 1 à 60 sièges",
+      "view_states": "Trois flèches : les restes de l’Alabama, du Texas et de l’Illinois avec 299 et avec 300 sièges",
+      "view_bias": "Barres pour quatre listes, par taille : ce que chacune des trois règles leur donne en moyenne en plus de leur part",
+      "view_cantons": "Barres pour les restes de 21 cantons, par taille, en couleur les 13 qui ont reçu un siège de plus",
+      "house_seats": "sièges",
+      "sizes_axis": "Sièges du conseil",
+      "states_axis": "Reste : la part sans ses sièges entiers",
+      "bias_axis": "Sièges en plus ou en moins de la part exacte",
+      "cantons_axis": "Reste : la part sans ses sièges entiers",
+      "lists": {
+        "apple": "Pomme",
+        "pear": "Poire",
+        "cherry": "Cerise",
+        "plum": "Prune"
+      },
+      "methods": {
+        "remainder": "Plus fort reste",
+        "dhondt": "D’Hondt",
+        "sainte": "Sainte-Laguë"
+      },
+      "states": {
+        "AL": "Alabama",
+        "TX": "Texas",
+        "IL": "Illinois"
+      },
+      "ranks": {
+        "first": "La plus grande",
+        "second": "Deuxième",
+        "third": "Troisième",
+        "last": "La plus petite"
+      },
+      "play": {
+        "title": "Le conseil",
+        "hint": "« Un siège de plus » agrandit le conseil d’un siège. « Autre perte » saute au prochain conseil où ce siège en fait justement perdre un à une liste.",
+        "more": "Un siège de plus",
+        "next_loss": "Autre perte",
+        "method": "Règle",
+        "house_caption": "Chaque point est un siège. ▼ : avec un siège de moins au conseil, cette liste en aurait un de plus.",
+        "sizes_caption": "Tous les conseils de 1 à 60 sièges. Barre : le dernier siège en apporte un à la liste. Triangle rouge : il lui en coûte un. Fond teinté : elle a plus que sa part arrondie vers le haut, ou moins que vers le bas. Avec un nombre : le conseil ci-dessus.",
+        "seats": "Sièges du conseil",
+        "votes": "Voix pour {{list}}",
+        "table": {
+          "list": "Liste",
+          "share": "Exact",
+          "caption": "La part exacte de chaque liste et ce que les trois règles en font."
+        },
+        "losers": "Pertes",
+        "losers_note": "conseils de 1 à 60 sièges où le dernier en coûte un à une liste",
+        "outside": "Hors de l’arrondi",
+        "outside_note": "conseils de 1 à 60 sièges où une liste a plus que l’arrondi vers le haut ou moins que vers le bas",
+        "status": {
+          "loss": "Un siège de plus, et la liste {{list}} en perd un : avec {{before}} sièges, elle en recevait {{had}}, avec {{seats}} plus que {{has}}.",
+          "above": "La liste {{list}} a {{has}} sièges. Exactement, il lui en reviendrait {{share}} : elle a plus que l’arrondi vers le haut.",
+          "below": "La liste {{list}} a {{has}} sièges. Exactement, il lui en reviendrait {{share}} : elle a moins que l’arrondi vers le bas.",
+          "whole": "Ici, tout tombe juste : chaque liste a exactement les sièges qui lui reviennent.",
+          "fine": "Chaque liste a sa part, arrondie vers le haut ou vers le bas, et aucune ne perd un siège à cause du dernier.",
+          "lots": "Des listes sont exactement à égalité pour le dernier siège. Ici, celle du haut l’obtient ; ailleurs, on tire au sort."
+        }
+      },
+      "sweet": {
+        "growth": "Une règle vient à l’esprit : chaque liste reçoit d’abord ses sièges entiers, et ce qui reste va aux plus forts restes. Si le conseil a un siège de plus, toutes les parts croissent dans la même proportion. Une grande part augmente alors davantage qu’une petite, et son reste peut dépasser celui de la petite. Un siège change alors de place, alors qu’il y en a plus à répartir.",
+        "states_caption": "Les parts de trois États après le recensement de 1880. Chaque flèche va du reste avec 299 sièges au reste avec 300. Point plein : le reste suffit pour un siège de plus.",
+        "overtaken": "Le Texas et l’Illinois sont plus grands que l’Alabama, et leurs restes croissent plus vite. Avec 299 sièges, l’Alabama est devant ; avec 300, les deux le devancent, le Texas d’un cheveu seulement.",
+        "one_by_one": "D’Hondt et Sainte-Laguë répartissent siège après siège, chacun à la liste dont c’est le tour d’après ses voix. Ce qui est donné reste donné : ici, aucune liste ne perd jamais un siège parce que le conseil grandit. En revanche, une liste peut recevoir plus que sa part arrondie vers le haut : avec 21 sièges et les voix du début, Pomme en a 12 selon D’Hondt, alors que ce serait exactement 10,92.",
+        "proof": "Il n’y a pas de règle sans défaut. Michel Balinski et Peyton Young l’ont démontré, pour au moins quatre listes et au moins trois sièges de plus que de listes : aucune règle ne peut se contenter toujours d’arrondir vers le haut ou vers le bas et, en même temps, ne jamais faire passer un siège d’une liste à une autre qui a perdu des voix par rapport à elle. C’est donc à chaque pays de décider ce qui est équitable, de préférence avant l’élection."
+      },
+      "model": {
+        "share": "La part exacte d’une liste. Avec 190 voix sur 1500, il reviendrait à Cerise 2,66 sièges dans un conseil de 21.",
+        "remainder": "Le plus fort reste, qui porte aussi les noms de Hare, de Hamilton ou de Niemeyer : chaque liste reçoit les sièges entiers de sa part, et les listes aux plus forts restes en reçoivent chacune un de plus, jusqu’à épuisement.",
+        "quotients": "Deux règles pour le siège suivant, à gauche D’Hondt, à droite Sainte-Laguë : il va à la liste qui a le plus grand de ces nombres, puis on recalcule. Chez Sainte-Laguë, le dénominateur augmente de deux à chaque siège au lieu d’un. Le tour d’une petite liste vient ainsi plus tôt.",
+        "bias": "Qui D’Hondt favorise, selon une formule de Friedrich Pukelsheim pour quatre listes : en moyenne sur toutes les élections imaginables, la plus grande reçoit 0,54 siège de plus que sa part, la deuxième 0,04 de plus, la troisième 0,21 de moins et la plus petite 0,38 de moins. Pour les deux autres règles, la moyenne est nulle.",
+        "bias_caption": "Moyenne de 2000 élections tirées au hasard, avec quatre listes et 30 sièges. Ce qui s’écarte de zéro pour les deux autres règles est dû au hasard.",
+        "outside": "Dans 276 de ces 2000 élections, D’Hondt donne à une liste plus que sa part arrondie vers le haut. Avec Sainte-Laguë, une liste sort de l’arrondi dans 3 élections ; avec le plus fort reste, jamais.",
+        "swiss": "La Suisse a besoin de deux de ces règles. Les 200 sièges du Conseil national vont aux cantons selon le plus fort reste. Dans les cantons qui ont plusieurs sièges, ils vont aux listes selon Hagenbach-Bischoff, un autre calcul qui aboutit aux sièges de D’Hondt. Autrefois, on répartissait aussi de cette façon entre les cantons ; on y a renoncé en 1962, parce que cela favorisait trop les grands, disait-on.",
+        "council": "Pour l’élection de 2023, c’est la population de fin 2020 qui comptait. Uri, Obwald, Nidwald, Glaris et Appenzell Rhodes-Intérieures avaient trop peu d’habitants pour un siège entier et en ont reçu un quand même, car la Constitution en donne au moins un à chaque canton. Pour les autres, il y avait un siège pour 43 563 habitants. Cela faisait 182 sièges, et les 13 derniers sont allés aux plus forts restes.",
+        "cantons_caption": "Les restes des 21 autres cantons. En couleur : a reçu un siège de plus. Lucerne (LU) et Bâle-Ville (BS) auraient été les suivants.",
+        "basel": "Le paradoxe se cache ici aussi. Avec les mêmes chiffres, Bâle-Ville reçoit 5 sièges dans un conseil de 202, mais 4 seulement dans un conseil de 203. À l’élection, cela n’arrive pas, car le nombre de sièges est fixé dans la Constitution."
+      },
+      "computed": {
+        "sizes": "À chaque mouvement d’un curseur, la page répartit de nouveau tous les conseils de 1 à 60 sièges et compare chacun à celui qui a un siège de moins.",
+        "crosswise": "Laquelle de deux listes reçoit le siège suivant se décide en nombres entiers : au lieu de diviser, la page multiplie en croix. Aucune erreur d’arrondi de l’ordinateur ne déplace ainsi un siège. Si deux listes sont exactement à égalité, celle du haut l’obtient.",
+        "random": "Pour une élection au hasard, elle coupe un segment en trois points tirés au hasard. Les quatre morceaux sont les voix, et toutes les façons de les répartir sont également probables. Les vraies élections se répartissent autrement.",
+        "left_out": "Laissés de côté : les seuils d’accès, les listes qui s’apparentent et les circonscriptions. Si chaque petite circonscription arrondit pour elle-même, les petites listes repartent facilement les mains vides. C’est pourquoi la ville de Zurich répartit depuis 2006 ses sièges deux fois : d’abord entre les listes de toute la ville, puis entre les circonscriptions, de sorte que les deux comptes soient justes."
+      },
+      "symbols": {
+        "q": "part exacte de la i-ème liste, en sièges",
+        "v": "voix de la i-ème liste",
+        "V": "toutes les voix réunies",
+        "h": "nombre de sièges du conseil",
+        "s": "sièges de la i-ème liste",
+        "down": "part, arrondie vers le bas à un nombre entier",
+        "e": "1 pour les listes aux plus forts restes, sinon 0",
+        "so_far": "sièges que la liste a déjà",
+        "b": "sièges que la k-ième plus grande liste reçoit en moyenne en plus de sa part",
+        "k": "rang de la liste, 1 pour la plus grande",
+        "i": "indice de la somme, de k à 4",
+        "two": "voix de deux listes",
+        "d": "leurs dénominateurs : pour D’Hondt, les sièges déjà obtenus plus 1 ; pour Sainte-Laguë, le double plus 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "seats": {
+          "paradox": {
+            "title": "Onze sièges au lieu de dix",
+            "setting": "Plus fort reste, voix 600, 600 et 200, 11 sièges.",
+            "reads": "6, 6 et 2 sur 14 donnent 4,714, 4,714 et 1,571 de 11 sièges. Cela en fait 9 ; les deux derniers vont aux plus forts restes, et C en garde 1. Avec 10 sièges, il en avait 2 (Wikipédia).",
+            "why": "Vérifie le plus fort reste sur un petit exemple du paradoxe de l’Alabama, avec des nombres faciles à calculer sur papier."
+          },
+          "alabama": {
+            "title": "L’Alabama dans une Chambre de 300 sièges",
+            "setting": "Les 38 États après le recensement de 1880, 300 sièges, au moins un pour chacun.",
+            "reads": "Seaton a trouvé pour l’Alabama 8 sièges avec 299 et 7 avec 300 (Wikipédia).",
+            "why": "Vérifie le calcul avec la vraie population de tous les États contre ce qui est sorti en 1880."
+          },
+          "dhondt": {
+            "title": "Huit sièges selon D’Hondt",
+            "setting": "D’Hondt, voix 1000, 800, 300 et 200, 8 sièges.",
+            "reads": "Les huit plus grands quotients vont de 100 à 25, en milliers de voix. Quatre appartiennent à la première liste (Wikipédia).",
+            "why": "Vérifie D’Hondt sur un exemple publié où la plus petite liste n’obtient rien."
+          },
+          "sainte": {
+            "title": "Les mêmes voix selon Sainte-Laguë",
+            "setting": "Sainte-Laguë, voix 1000, 800, 300 et 200, 8 sièges.",
+            "reads": "Divisées par 1, 3, 5 et ainsi de suite, les voix donnent huit plus grands quotients de 100 à 16, en milliers. Trois appartiennent à la première liste (Wikipédia).",
+            "why": "Vérifie Sainte-Laguë avec les mêmes voix. La plus grande liste a un siège de moins, la plus petite un de plus."
+          },
+          "zurich": {
+            "title": "Les 36 sièges de Zurich",
+            "setting": "Conseil national de 2023, 200 sièges, population de fin 2020.",
+            "reads": "1 553 423 habitants divisés par 43 563 font 35,66. Le reste suffit pour le 36e siège (ordonnance du Conseil fédéral).",
+            "why": "Vérifie le procédé pour les cantons contre la répartition officielle. Un test compare aussi les 25 autres cantons."
+          },
+          "bias": {
+            "title": "Ce que la plus grande liste gagne en moyenne",
+            "setting": "D’Hondt, 2000 élections au hasard avec quatre listes et 30 sièges.",
+            "reads": "La moitié de 1/2 + 1/3 + 1/4 fait 0,542 siège (Pukelsheim, d’après Wikipédia).",
+            "why": "Vérifie les élections au hasard contre une formule. La moyenne de 2000 élections fluctue de près de 2 pour cent, et la formule vaut pour beaucoup de sièges ; d’où les 8 pour cent admis."
+          }
+        }
+      },
+      "symbols": {
+        "seats_q": "parts exactes de A, B et C sur 11 sièges",
+        "seats_sC": "sièges de C",
+        "seats_qA": "part exacte de l’Alabama sur 300 sièges",
+        "seats_sA": "sièges de l’Alabama",
+        "seats_s1": "sièges de la première liste",
+        "seats_sZ": "sièges de Zurich",
+        "seats_b1": "sièges que la plus grande de quatre listes reçoit en moyenne en plus de sa part"
+      }
+    }
+  }
+}

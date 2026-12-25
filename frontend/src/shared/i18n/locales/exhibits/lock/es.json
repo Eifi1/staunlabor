@@ -1,0 +1,148 @@
+{
+  "experiments": {
+    "lock": {
+      "at": {
+        "pins": "Dentro de la cerradura de una puerta hay un cilindro que debe girar. Cinco pequeños pernos se lo impiden: unos muelles los empujan desde arriba hacia dentro de él. Cada perno está cortado de través, cada uno en un lugar distinto.",
+        "key": "La llave levanta los pernos, cada uno tanto como alto es su borde en ese punto. Cuando todos los cortes quedan justo en el borde del cilindro, el camino está libre. Aquí la cerradura está abierta en sección, y usted decide a qué profundidad se corta la llave en cada lugar.",
+        "history": "La idea es antigua: quizá ya hacia el 2000 a. C. hubo en Egipto cerraduras con pernos de madera; allí bastaba con levantarlos lo suficiente. Desde una patente de 1805 tampoco vale pasarse, y en 1861 Linus Yale hijo patentó la llave plana y dentada."
+      },
+      "view_scene": "La cerradura en sección, de lado, con la llave y los pernos, y a su lado de frente",
+      "view_chart": "El número de llaves con cuatro a siete pernos",
+      "play": {
+        "title": "Cortar la llave",
+        "hint": "Ajuste cada corte hasta que bajo su perno aparezca un ✓ y gire. O pruebe una llave al azar.",
+        "turn": "Girar",
+        "stranger": "Llave al azar",
+        "other_lock": "Otra cerradura",
+        "line": "Línea de corte",
+        "caption": "A la izquierda, la cerradura en sección: la llave levanta los pernos, los muelles los devuelven. El número bajo cada perno es la profundidad del corte; ✓ quiere decir bien, ↑ demasiado alto, ↓ demasiado bajo. A la derecha, el cilindro de frente. Con llave maestra hay en cada perno una pieza intermedia: así tiene dos cortes.",
+        "kind": "La cerradura se abre con",
+        "kinds": {
+          "single": "una llave",
+          "master": "también una maestra"
+        },
+        "cut": "Llaves a medida",
+        "own": "Llave que encaja",
+        "master_key": "Llave maestra",
+        "mixed_key": "Mitad y mitad",
+        "cut_at": "Corte {{pin}}",
+        "cut_hint": "1 es el corte menos profundo y levanta más el perno. Cada paso más hondo lo baja lo mismo.",
+        "pins": "Pernos",
+        "pins_hint": "Lo habitual son de cuatro a siete. Cada cambio aquí hace una cerradura nueva al azar.",
+        "depths": "Profundidades por corte",
+        "depths_hint": "Los fabricantes solo cortan en pasos fijos; lo habitual son de cuatro a diez.",
+        "step": "Mayor salto al vecino",
+        "step_hint": "Dos cortes contiguos pueden diferir como mucho en este número de pasos. En el extremo derecho todo está permitido.",
+        "keys": "Llaves posibles",
+        "of_all": "de {{all}} sin la regla de los vecinos",
+        "opening": "De ellas giran esta cerradura",
+        "one_in": "Una ajena encaja: 1 de",
+        "bits": "Información en la llave",
+        "bit": "bits",
+        "status": {
+          "fits": "Los {{pins}} pernos tienen a la vez un corte en la línea: ya nada sujeta el cilindro, que gira.",
+          "master": "También la llave maestra lo gira: cada perno tiene un segundo corte, y los {{pins}} están ahora en la línea.",
+          "mixed": "Gira, aunque no es ni la llave propia ni la maestra: cada perno tiene uno de sus cortes en la línea, y la cerradura no comprueba nada más.",
+          "blocked": "Bien: {{at}} de {{pins}} pernos. Demasiado altos: {{high}}, demasiado bajos: {{low}}. El cilindro está bloqueado.",
+          "steep": "Los cortes {{first}} y {{second}} distan {{apart}} pasos, se permiten {{step}}. El fabricante no corta una llave así; aquí no cuenta como llave."
+        }
+      },
+      "chart": {
+        "all": "todas las series",
+        "keys": "permitidas",
+        "mastered": "con llave maestra",
+        "pins": "Pernos",
+        "caption": "Cuántas llaves hay con siete profundidades: cada raya hacia arriba es diez veces más. A trazos, cuántas llaves permitidas hay por cada una que encaja si todos los pernos están cortados también para una llave maestra."
+      },
+      "model": {
+        "intro": "El cilindro solo gira cuando ningún perno atraviesa su borde, la línea de corte. Para ello cada perno debe tener su corte exactamente allí. La llave no es, pues, más que una serie de números: a qué profundidad está cortada bajo cada perno.",
+        "fits": "La cerradura gira cuando cada corte de la llave es tan profundo como pide su perno, y todos a la vez. Basta uno equivocado para que siga cerrada.",
+        "all": "Para cada perno hay D profundidades, y cada una puede ir con cualquiera del perno siguiente. Con cinco pernos y siete profundidades son 16 807 llaves.",
+        "rule": "No todas esas series sirven: junto a un corte muy poco profundo, uno muy hondo no deja sitio para el flanco entre ambos. Por eso los fabricantes limitan el salto.",
+        "step": "Dos cortes contiguos pueden distar como mucho m pasos. La página toma un ejemplo del informático Matt Blaze: siete profundidades, cuatro pasos como mucho.",
+        "rule_numbers": "De las 16 807 llaves quedan así 10 483, alrededor del 62 %. Con un sexto perno serían 65 449.",
+        "master": "Si además debe encajar una llave maestra, cada perno se corta una segunda vez: una para la llave propia y otra para la que abre toda la casa. Pero los pernos no saben nada unos de otros. Cada uno se conforma con cualquiera de sus dos cortes.",
+        "chance": "Con dos cortes por perno, todas las mezclas de las dos llaves giran la cerradura: con cinco pernos, 32 en vez de las dos previstas. Si todas las llaves permitidas son igual de frecuentes, una ajena encaja con probabilidad K entre N: en el ejemplo 1 de 328, sin llave maestra 1 de 10 483.",
+        "real": "Una cerradura real es más que este modelo. Su ranura tiene un perfil en el que la mayoría de las llaves ajenas ni siquiera entra. Los pernos tienen algo de juego y las llaves se desgastan. Los fabricantes tampoco usan todas las series permitidas. Blaze habla de varios miles a varios millones de llaves en las cerraduras corrientes."
+      },
+      "computed": {
+        "system": "Todo son números enteros: para cada perno la página compara la profundidad del corte con la exigida. Cuenta las llaves permitidas exactamente, sin escribirlas, perno a perno.",
+        "recursion": "¿Cuántas series permitidas terminan en el perno i con la profundidad a? En el primero, una por profundidad. Para el siguiente se suman todas aquellas cuya última profundidad está como mucho a m pasos. En el último perno la suma es N. Este recuento es una deducción, comprobada probando todas las series.",
+        "bits": "Cuántas preguntas de sí o no hace la cerradura a la llave: 13,4 bits en el ejemplo, y solo 8,4 con una llave maestra para los cinco pernos. Cada corte adicional cuesta aquí un bit.",
+        "drawn": "Las cerraduras nuevas y las llaves ajenas se sortean; cada serie permitida es igual de probable. La llave maestra difiere de la propia en todos los pernos.",
+        "left_out": "Se omite: el juego y el desgaste, el perfil de la ranura y que los fabricantes evitan algunas series. Las series de las cerraduras de ejemplo son inventadas. Cómo abrir una cerradura sin su llave no es tema de esta página."
+      },
+      "sweet": {
+        "all_at_once": "En este modelo la cerradura solo nota una cosa: si todos los pernos están bien a la vez. No dice cuál falla ni por cuánto. Por eso las posibilidades se multiplican de perno en perno: un sexto convierte 10 483 llaves en 65 449, algo más de seis veces más. Una cerradura real no es tan discreta, pues sus pernos tienen holgura.",
+        "master": "Con una llave maestra, la misma multiplicación juega en contra. Cada perno se conforma ahora el doble de fácil, y los cinco juntos 32 veces: en lugar de una de 10 483 encaja una de 328. Incluso con seis pernos es solo una de 1023. Más seguros, pero más caros, son dos cilindros en cada cerradura, uno para cada llave."
+      },
+      "symbols": {
+        "a": "profundidad del corte bajo el perno i (1 = la menor)",
+        "c": "profundidad que pide el perno i",
+        "P": "número de pernos",
+        "D": "número de profundidades posibles",
+        "m": "mayor salto permitido al vecino, en pasos",
+        "K": "número de llaves que giran la cerradura",
+        "p": "probabilidad de que encaje una llave al azar",
+        "N": "número de todas las llaves permitidas",
+        "w": "número de series permitidas que terminan en el perno i con la profundidad a",
+        "ab": "profundidades de dos cortes contiguos",
+        "B": "información en la llave"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lock": {
+          "all_rows": {
+            "title": "Cinco pernos, siete profundidades: 16 807",
+            "setting": "La cerradura de la página, sin aplicar la regla de los vecinos.",
+            "reads": "Sin restricciones para los cortes contiguos, el número de llaves distintas es D elevado a P.",
+            "why": "Comprueba cuántas series de cortes hay en total. A mano: 7 · 7 · 7 · 7 · 7 = 16 807."
+          },
+          "four_steps": {
+            "title": "Como mucho cuatro pasos: 10 483",
+            "setting": "La cerradura de la página con cinco pernos, siete profundidades y como mucho cuatro pasos al vecino.",
+            "reads": "En un sistema de siete profundidades la regla podría exigir que los cortes contiguos no disten más de cuatro pasos; un 1 junto a un 7 estaría prohibido.",
+            "why": "Comprueba el recuento perno a perno probándolo todo: escritas las 16 807 series y tachadas las prohibidas, quedan 10 483.",
+            "step": "La fuente da la regla, no el número de llaves que deja. Se obtiene comprobando cada serie una por una."
+          },
+          "ten_depths": {
+            "title": "Diez profundidades, como mucho siete pasos: 79 666",
+            "setting": "Cinco pernos con diez profundidades y como mucho siete pasos al vecino.",
+            "reads": "Si la diferencia entre dos cortes supera el número del fabricante, la llave no funciona bien; para la marca Schlage el comerciante da 7. El número de profundidades suele ir de cuatro a diez.",
+            "why": "Comprueba el mismo recuento en una cerradura mayor: de 100 000 series, al probarlas todas quedan 79 666.",
+            "step": "Las fuentes dan la regla y el número de profundidades, no el de llaves. Se cuenta comprobando cada serie una por una."
+          },
+          "stranger": {
+            "title": "Una llave ajena: 1 de 1024",
+            "setting": "Cinco pernos, cuatro profundidades, todo permitido, sin llave maestra; la llave solo falla en el último perno.",
+            "reads": "El número de llaves distintas posibles da la probabilidad de que una llave cortada al azar abra una cerradura determinada.",
+            "why": "Comprueba la probabilidad de una llave ajena. A mano: 4 · 4 · 4 · 4 · 4 = 1024 llaves, y solo una encaja."
+          },
+          "lock_a": {
+            "title": "Con llave maestra, cinco pernos: 32 llaves",
+            "setting": "Cinco pernos, cuatro profundidades; llave propia 1-1-1-1-1, maestra 4-4-4-4-4, en la cerradura una mezcla: 1-1-1-1-4.",
+            "reads": "La cerradura no solo se acciona con 11111 y 44444, sino con un total de 2 elevado a 5 llaves distintas, como 11114 o 11141.",
+            "why": "Comprueba cuántas llaves giran una cerradura con llave maestra. A mano: 2 · 2 · 2 · 2 · 2 = 32."
+          },
+          "six_pins": {
+            "title": "Con llave maestra, seis pernos: 64 llaves",
+            "setting": "Seis pernos, siete profundidades, como mucho cuatro pasos; la maestra difiere en todos los pernos.",
+            "reads": "Un cilindro corriente de seis pernos, pensado para una sola llave, puede accionarse con hasta 2 elevado a 6 = 64 llaves si cada perno tiene dos cortes.",
+            "why": "Comprueba lo mismo con un perno más. Las series están elegidas para que las 64 mezclas cumplan la regla de los vecinos."
+          }
+        }
+      },
+      "symbols": {
+        "lock_D": "número de profundidades",
+        "lock_P": "número de pernos",
+        "lock_N": "número de llaves permitidas",
+        "lock_m": "mayor salto al vecino",
+        "lock_a": "profundidad del corte i",
+        "lock_p": "probabilidad de una llave ajena",
+        "lock_K": "llaves que giran la cerradura",
+        "lock_Z": "número de todas las series de cortes"
+      }
+    }
+  }
+}

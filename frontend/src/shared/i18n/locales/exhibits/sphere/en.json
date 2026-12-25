@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "sphere": {
+      "at": {
+        "sphere": "A clear sphere hangs between a rope to the ceiling and a rope to the floor, with a ball inside. The ropes keep it moving in a horizontal plane: you can push it left and right, forward and back, or round in circles.",
+        "push": "Push it round in circles at the right tempo and the ball starts to circle too, climbing the inner wall until it runs round the equator, in that plane only. To take it higher you have to circle faster — and find the sweet spot again."
+      },
+      "play": {
+        "title": "Push the sphere",
+        "who": "Who pushes",
+        "modes": {
+          "hand": "You",
+          "circle": "A steady circle",
+          "perfect": "Auto: perfect timing",
+          "release": "No hand"
+        },
+        "hint_hand": "Drag in the view from above: the sphere follows your finger as a hand would. Circle round the middle — slowly at first, about once a second, then faster as the ball climbs.",
+        "hint_circle": "The sphere is pushed round a 2 cm circle at the tempo you set. Change the tempo slowly and the ball follows; change it at once and it falls behind.",
+        "hint_perfect": "Here the sphere is pushed with the best timing there is. Watch where the sphere is while the ball climbs, and how fast it goes round in the end.",
+        "tempo": "Tempo",
+        "change": "Change the tempo",
+        "slowly": "Slowly",
+        "at_once": "At once",
+        "angle": "Ball, up the wall",
+        "depth": "Below the equator",
+        "your_tempo": "Your tempo",
+        "needed": "Tempo for this height",
+        "lead": "Sphere ahead of the ball",
+        "reading": "Below {{f0}} Hz there is no circle: the ball only wobbles at the bottom. Each height has its own tempo — the line in the chart — and the higher, the faster.",
+        "hint_release": "Choose where the ball starts and how fast it rolls sideways, and let it go: the sphere stays still.",
+        "start_angle": "Start: angle from the bottom",
+        "start_speed": "Start: sideways at",
+        "release": "Let go"
+      },
+      "views": {
+        "top": "The sphere from above: drag to push it",
+        "top_caption": "From above — push here",
+        "side": "The sphere from the side: how high the ball rides",
+        "side_caption": "From the side",
+        "goal": "Goal: the equator"
+      },
+      "chart": {
+        "circle": "Round and round",
+        "swing": "Back and forth",
+        "tempo": "Tempo",
+        "angle": "Angle from the bottom",
+        "you": "You"
+      },
+      "change": {
+        "title": "Change the exhibit",
+        "hint": "The exhibit's real size is not published; a table-top sphere is assumed. Every change starts the ball again.",
+        "shell": "Sphere's diameter",
+        "shell_hint": "The size changes the tempo needed low down — not how far below the equator a given tempo rides.",
+        "ball": "Ball's diameter",
+        "kind": "Ball",
+        "solid": "Solid",
+        "hollow": "Hollow",
+        "rolling": "Rolling resistance"
+      },
+      "model": {
+        "rolling_intro": "A ball rolling on the inside of a sphere moves its centre exactly like a pendulum on a string of length ρ — but under less gravity.",
+        "rolling": "Part of gravity's pull goes into spinning the ball up, so its centre feels only g′: 5/7 of gravity for a solid ball, 3/5 for a hollow one. This holds exactly while the ball has no spin about the line to the wall, and a ball that starts at rest never gets any.",
+        "push": "Moving the sphere is a second gravity: in the sphere's frame, its acceleration A pulls the ball the other way — through the same 5/7.",
+        "orbit": "A ball circling at rate Ω rides at this depth below the equator. Faster circles ride higher; the equator itself would take an endless tempo. The size of the sphere does not enter.",
+        "lowest": "The slowest circle there is — below it the ball only wobbles at the bottom. It is also the rate of a small swing.",
+        "wobble": "A circle that is slightly tilted bobs up and down at this rate: near the equator once a revolution — the ball not yet “in the plane”.",
+        "swing": "Back and forth is the opposite: a pendulum swings slower the wider it swings. Round and round, it is faster the higher it rides."
+      },
+      "symbols": {
+        "g_share": "the gravity the ball's centre feels",
+        "g": "gravity",
+        "k": "how much of the ball's mass sits far from its centre",
+        "inertia": "the ball's moment of inertia",
+        "mass": "the ball's mass",
+        "ball_radius": "the ball's radius",
+        "push": "the sphere's acceleration, from your push",
+        "rho": "how far the ball's centre stays from the sphere's",
+        "shell_radius": "the sphere's inner radius",
+        "theta": "the ball's angle up the wall, from the bottom",
+        "omega": "the ball's rate round the sphere (2π times the tempo)",
+        "depth": "how far below the equator it rides",
+        "omega0": "the lowest circle's rate",
+        "wobble": "how often a tilted circle bobs",
+        "amplitude": "how far the swing goes out each side",
+        "f0": "the small-swing tempo",
+        "elliptic": "the complete elliptic integral of the first kind"
+      },
+      "sweet": {
+        "moves": "The resonance moves while you pump. The tempo you circle at sets how high the ball rides — so to take it higher you have to circle faster, with the ball, and the sweet spot you just found is gone.",
+        "ahead": "A push does the most work a quarter turn ahead of the ball: the sphere pushed towards where the ball is going. “Auto: perfect timing” does exactly that, and climbs faster than any steady sweep.",
+        "too_fast": "Speed up too quickly and the ball falls behind and drops back. The engine shows it: a slow sweep from 0.7 to 2.5 Hz over 30 s carries the ball to 81°; jumping straight to 2.5 Hz leaves it near the bottom. Physicists call this autoresonance. These figures hold for the default build.",
+        "limit": "Is there a top speed? On a steady circle the ball goes round exactly as often as the sphere, and every height has its own tempo — the equator itself would take an endless one. So the ball does not keep speeding up on its own: leave the sphere alone and the ball slows and sinks, and the limit is the arm. At 4 Hz, about as fast as one can circle, it rides 1.1 cm below the equator, at 86°, its centre at 4.5 m/s, pressed to the wall with nearly twelve times its weight. These figures hold for the default build.",
+        "figures_note": "Tempos and depths are the engine's orbits for this sphere; the push needed is what rolling resistance takes at that height."
+      },
+      "figures": {
+        "f0": "Lowest circle",
+        "at": "Tempo at {{angle}}°",
+        "depth": "Below equator at {{angle}}°",
+        "push": "Push needed at {{angle}}°",
+        "friction": "Grip needed, at most",
+        "share": "Share of gravity"
+      },
+      "computed": {
+        "system": "Six differential equations of first order: the ball centre's position and velocity in three dimensions, with the push of your hand in them as A. They have no closed-form solution either, so the engine steps them forward with RK4 every {{step}} ms, and after each step puts the centre back on its sphere and its velocity back along the wall, which RK4 drifts off by its own tiny error. Your browser runs the same steps, with your hand's push in them.",
+        "centripetal": "The last term keeps the ball on the wall: v²/ρ is the acceleration a circle of radius ρ asks for.",
+        "p": "the ball centre's position, from the sphere's centre",
+        "v": "its velocity",
+        "along": "the part along the wall",
+        "normal": "the wall's push, per kilogram",
+        "n": "the direction from the sphere's centre to the ball's",
+        "cr": "rolling resistance, a share of N",
+        "fade": "below {{fade}} mm/s rolling resistance fades in, so a ball at rest has no direction to resist"
+      }
+    },
+    "checks": {
+      "cases": {
+        "sphere": {
+          "small_swing": {
+            "title": "A small swing at the bottom",
+            "setting": "Sphere Ø 40 cm, solid ball Ø 4 cm, no rolling resistance, no hand: let go 2° up the wall.",
+            "reads": "Rolling, the ball swings like a pendulum of length ρ under 5/7 of gravity; the other 2/7 spin it.",
+            "why": "Checks the rolling: sliding, the same ball would swing at 1.17 Hz. The 0.008 % off is the 2° swing's own, as the formula is for the smallest."
+          },
+          "hollow_ball": {
+            "title": "The hollow ball",
+            "setting": "As above, with a thin hollow ball.",
+            "reads": "The same formula with k = 2/3: a hollow ball has its mass outside and takes more to spin.",
+            "why": "Checks that the moment of inertia enters, not a fixed 5/7.",
+            "step": "The first source gives the formula for any k = I/(m r²); put in is the hollow ball's k = 2/3 from the second."
+          },
+          "wide_swing": {
+            "title": "A wide swing up to the level",
+            "setting": "Solid ball, no rolling resistance, let go 90° up the wall.",
+            "reads": "Swung wide, a pendulum slows, by π/(2K) with the elliptic integral K.",
+            "why": "Checks the equation of motion far from small angles: 0.84 Hz, not 0.99 Hz. K is summed here as an integral, not by the arithmetic-geometric mean the engine uses.",
+            "step": "The first source shows the rolling ball obeys the pendulum equation exactly, with g/(1+k); the second gives its period at any amplitude."
+          },
+          "circle_any_size": {
+            "title": "A circle, as deep in any sphere",
+            "setting": "Sphere Ø 1 m, not 40 cm, solid ball Ø 4 cm, no rolling resistance: started on the circle for 2 Hz and run for 10 s.",
+            "reads": "A circle at rate Ω lies g′/Ω² below the equator, whatever the sphere's size.",
+            "why": "Checks the motion in space, not in one plane only: after 10 s the ball is still 4.4358 cm down, as in the 40 cm sphere.",
+            "step": "For the rolling ball this is a conical pendulum under g′ = g/(1+k). The sources show the spin about the normal is kept (Routh). That the centre then moves as a spherical pendulum under g′ follows in one step none of them writes out."
+          },
+          "wobble": {
+            "title": "The wobble of a tilted circle",
+            "setting": "Solid ball on the circle at 60°, but started 0.3° too high.",
+            "reads": "A slightly disturbed circle bobs at Ω·√(1 + 3cos²θ).",
+            "why": "Checks how stable the circle is, which the page calls “not in the plane yet”. 0.3° is not infinitely small, hence 0.02 % off.",
+            "step": "The source does the spherical pendulum, with the angle from the downward vertical as here; for the rolling ball under g′ = g/(1+k), as for the circle."
+          },
+          "energy": {
+            "title": "Energy is kept",
+            "setting": "Solid ball started at 60° with 0.3 m/s sideways, no rolling resistance, no hand, for 20 s.",
+            "reads": "With no losses, motion, spin and height add to the same; the spin carries k times the motion's.",
+            "why": "Checks the time loop itself: after 20,000 steps the energy is the same to 10⁻¹¹."
+          },
+          "grip": {
+            "title": "How much grip rolling needs",
+            "setting": "Solid ball let go at 60°; read at the turning point.",
+            "reads": "Rolling without slipping needs a grip of at least tan θ/(1 + m r²/I), (2/7)·tan θ for a solid ball.",
+            "why": "Checks the friction the page gives: 0.49 at 60°.",
+            "step": "The source does the incline. At the turning point the ball stands still and lies as on an incline of the same slope."
+          },
+          "leaves_wall": {
+            "title": "Where the ball falls off the wall",
+            "setting": "Solid ball pushed at the bottom so fast that without the wall it would reach 120°.",
+            "reads": "The wall pushes with g·cos θ + 2g′(cos θ − cos θ₀). Where that is zero the ball falls: at cos θ = 2cos θ₀/(3 + k).",
+            "why": "Checks the wall's push, by which the page notices the ball falling: at 107.1°.",
+            "step": "The source gives the simple pendulum's string tension, mg(3cos θ − 2cos θ_m). For the rolling ball the energy carries the factor 1 + k; the push across the wall is still g·cos θ + v²/ρ."
+          }
+        }
+      },
+      "symbols": {
+        "f0": "the smallest swing's frequency",
+        "k": "the ball's inertia factor I/(m r²)",
+        "rho": "the ball centre's distance from the sphere's centre, R − r",
+        "Omega": "the circle's rate",
+        "omega": "the bob's angular frequency",
+        "mu": "the grip needed"
+      }
+    }
+  }
+}

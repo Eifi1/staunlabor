@@ -18,7 +18,7 @@ Wikipedia's air constants (11.25 and 273.75) differ by 3 %, Raizer's (15 and
 paper measured only right of the minimum, between balls of 1 cm radius.
 
 There is no time loop: the page draws the browser port (``simulate/spark.ts``),
-held to this engine by ``engine-cases.json``; what is measured here is the
+held to this engine by ``simulate/cases``; what is measured here is the
 engine's :func:`figures`, the numbers the page shows. The expected values are
 the sources' formulas worked by hand, never the engine's.
 """

@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "front": {
+      "at": {
+        "tank": "Une longue cuve pleine d’air : froid d’un côté, chaud de l’autre, rendu visible par du brouillard, une vanne entre les deux. Quand on la lève, l’air froid glisse sur le fond sous l’air chaud, tandis que le brouillard chaud monte au-dessus de l’air froid et s’écoule le long du plafond dans l’autre sens.",
+        "weather": "Dans la météo, cela commence de la même façon, mais sur des kilomètres de hauteur. L’air froid soulève l’air chaud ; l’air chaud se refroidit en montant et, s’il est assez humide, sa vapeur d’eau devient un nuage."
+      },
+      "play": {
+        "title": "La cuve",
+        "hint": "Choisissez la cuve ou la météo, l’écart de température et le point de rosée de l’air chaud. Puis levez la vanne.",
+        "scale": "Échelle",
+        "scales": {
+          "tank": "Cuve (50 cm de haut)",
+          "weather": "Météo (2 km de haut)"
+        },
+        "contrast": "L’air froid est plus froid de",
+        "contrast_hint": "L’écart de température entre les deux masses d’air ; l’air chaud garde sa température.",
+        "dew": "Point de rosée de l’air chaud",
+        "dew_hint": "Plus le point de rosée est proche de la température de l’air, plus l’air est humide. Refroidi jusqu’à son point de rosée, il est saturé.",
+        "ready": "La vanne sépare l’air froid de l’air chaud. Lancez, et elle se lève.",
+        "running": "En route depuis {{time}} : chaque front est à {{distance}} de la vanne.",
+        "done": "Après {{time}}, les deux fronts atteignent les parois, à {{speed}} km/h. Ici s’arrête le modèle.",
+        "cloud_yes": "L’air du sol est soulevé jusqu’à {{lift}}, au-dessus de sa base de nuage à {{base}} : un nuage se forme.",
+        "cloud_no": "L’air du sol n’est soulevé que jusqu’à {{lift}} ; sa base de nuage est à {{base}} : pas de nuage.",
+        "restart": "Baisser la vanne",
+        "view": "La cuve vue de côté, {{time}} après la levée de la vanne : en bas de l’air froid à {{cold}} °C, en haut de l’air chaud à {{warm}} °C, chaque front à {{distance}} de la vanne",
+        "caption": "Une cuve de {{depth}} de haut et quatre fois plus longue, de l’air froid à {{cold}} °C à côté d’air chaud à {{warm}} °C. En pointillé, l’air qui était au sol devant le front froid ; en tirets, sa base de nuage, si elle se trouve dans la cuve. La forme des têtes est dessinée, non calculée ; l’horloge va en accéléré.",
+        "gate": "vanne",
+        "cold": "froid, {{cold}} °C",
+        "warm": "chaud, {{warm}} °C",
+        "length": "{{length}} de long",
+        "base_label": "base du nuage"
+      },
+      "figures": {
+        "time": "Temps depuis la levée de la vanne",
+        "distance": "Trajet de chaque front",
+        "base": "Base du nuage",
+        "lift": "Sommet de l’air froid",
+        "speed": "Vitesse des fronts"
+      },
+      "chart": {
+        "way": "Trajet du front",
+        "time": "Temps",
+        "wall": "Paroi",
+        "temperature": "Température de l’air soulevé",
+        "dew": "son point de rosée",
+        "degrees": "Température",
+        "height": "Hauteur",
+        "base": "Base du nuage",
+        "lift": "Sommet de l’air froid"
+      },
+      "change": {
+        "title": "Régler précisément la cuve et l’air",
+        "hint": "Choisissez librement la profondeur de la cuve et la température de l’air chaud.",
+        "depth": "Profondeur de la cuve",
+        "depth_hint": "De 10 cm à 5 km ; la cuve est quatre fois plus longue que profonde.",
+        "warm": "Température de l’air chaud",
+        "warm_hint": "Le point de rosée garde son écart avec la température de l’air.",
+        "gprime": "Gravité réduite g′",
+        "kmh": "Vitesse en km/h",
+        "length": "Longueur de la cuve",
+        "wall": "Temps jusqu’aux parois"
+      },
+      "model": {
+        "intro": "Le calcul porte sur un échange de deux masses d’air dans un canal : une cuve de profondeur H et quatre fois plus longue, la vanne au milieu, l’air au repos des deux côtés.",
+        "buoyancy": "À pression égale, la masse volumique de l’air est inversement proportionnelle à sa température absolue. La différence des deux masses volumiques divisée par leur moyenne est donc exactement l’écart de température divisé par la température absolue moyenne : 8 K sur 289,15 K donnent g′ = 0,271 m/s².",
+        "speed": "Sans pertes, un seul écoulement est possible : l’air froid occupe la moitié de la profondeur et court sur le fond sous l’air chaud à U = ½·√(g′H) (Benjamin, 1968). L’air chaud s’écoule tout aussi vite dans l’autre sens le long du plafond.",
+        "place": "Les deux fronts avancent à vitesse constante jusqu’à atteindre les parois après 2H/U ; là s’arrête le modèle. Pour 2 km de profondeur et 8 K, cela fait 11,65 m/s ou 41,9 km/h, et 343 s, 5,7 min, jusqu’aux parois à 4 km de la vanne ; dans la cuve de 50 cm, 18 cm/s et 5,4 s.",
+        "lift": "L’air qui se trouvait au sol devant le front froid est soulevé par-dessus sa tête jusqu’au sommet de l’air froid, à mi-profondeur : 1000 m pour 2 km de profondeur.",
+        "dry": "En montant, l’air se détend et se refroidit sans céder de chaleur, tant qu’il n’est pas saturé : de g/c_p = 9,77 K par kilomètre, avec c_p = 1003,5 J/(kg·K) pour l’air sec.",
+        "dew": "Son point de rosée baisse lui aussi en montant, parce que la pression baisse, mais seulement d’environ 1,8 K par kilomètre.",
+        "base": "Là où température et point de rosée se rejoignent, l’air est saturé et sa vapeur d’eau se condense : la base du nuage, 125,4 m pour chaque degré entre la température et le point de rosée au sol. Si elle se trouve sous le sommet de l’air froid, un nuage se forme."
+      },
+      "symbols": {
+        "gprime": "gravité réduite : la force avec laquelle l’air froid pousse vers le bas",
+        "g": "accélération de la pesanteur, 9,80665 m/s²",
+        "rho": "masse volumique de l’air froid et de l’air chaud",
+        "rho_mean": "moyenne des deux masses volumiques",
+        "dT": "écart de température entre les deux masses d’air",
+        "T_mean": "température absolue moyenne des deux",
+        "U": "vitesse des fronts",
+        "H": "profondeur de la cuve",
+        "x": "trajet de chaque front depuis la vanne",
+        "t": "temps depuis la levée de la vanne",
+        "T_z": "température de l’air soulevé à la hauteur z",
+        "T": "sa température au sol",
+        "z": "hauteur au-dessus du sol",
+        "Gamma_d": "gradient adiabatique sec",
+        "c_p": "capacité thermique massique de l’air sec à pression constante",
+        "Td_z": "point de rosée de l’air soulevé à la hauteur z",
+        "T_d": "son point de rosée au sol",
+        "Gamma_tau": "la vitesse à laquelle le point de rosée baisse quand l’air monte, environ 1,8 K/km",
+        "z_B": "base du nuage : la hauteur à laquelle l’air soulevé est saturé"
+      },
+      "sweet": {
+        "speed": "L’astuce de la vitesse : elle croît comme la racine carrée de l’écart de température et de la profondeur. Quatre fois plus profond, deux fois plus rapide. Dans la cuve de 50 cm, le front rampe donc à 18 cm/s, alors que dans un air de 2 km de haut le même front file à 41,9 km/h.",
+        "cloud": "L’astuce du nuage : l’air froid n’a qu’à soulever l’air chaud jusqu’à sa base de nuage. À 20 °C avec un point de rosée de 15 °C, elle est à 627 m, sous le sommet de l’air froid à 1000 m : un nuage. Avec un point de rosée de 12 °C, elle serait à 1003 m, juste au-dessus : pas de nuage. Ici, un nuage se forme tant que le point de rosée est à moins de 7,97 K sous la température de l’air.",
+        "tank": "Dans la cuve, le soulèvement ne suffit jamais : l’air froid soulève l’air chaud de 25 cm, ce qui le refroidit de 0,0024 K. C’est pourquoi on rend l’air chaud visible dans une cuve avec du brouillard ; un nuage a besoin de la hauteur de la météo.",
+        "chart_hint": "Température et point de rosée de l’air du sol, soulevé, en fonction de la hauteur, pour votre réglage. Là où les lignes se croisent se trouve la base du nuage ; au-dessus, l’air serait sursaturé et se condense, et le modèle ne le suit plus."
+      },
+      "computed": {
+        "system": "Rien n’est calculé ici pas à pas dans le temps. Le trajet de chaque front est x = U·t jusqu’aux parois, la base du nuage une formule ; l’horloge de la page va en accéléré, si bien que les fronts atteignent les parois en quelques secondes, et le temps affiché est le vrai.",
+        "data": "La pesanteur est la pesanteur normale, 9,80665 m/s² ; la capacité thermique de l’air sec, 1003,5 J/(kg·K), et la baisse du point de rosée, environ 1,8 K/km, viennent de Wikipédia. Les masses volumiques découlent de la loi des gaz : à pression égale, la masse volumique varie comme 1/T.",
+        "check": "Les tests de la page recalculent la gravité réduite à partir des masses volumiques des deux masses d’air et vérifient que la température et le point de rosée de l’air soulevé se rejoignent exactement à la base du nuage. Le calcul se fait dans votre navigateur, avec les mêmes formules que le moteur de la page.",
+        "left_out": "Omis : la faible pente des vrais fronts – un front chaud monte d’environ 1 sur 200, le front du modèle est raide ; la rotation de la Terre, qui oriente les vrais fronts ; le mélange à l’interface, qui dans les expériences freine le courant de quelques pour cent ; le couvercle – l’air réel n’en a pas au-dessus du front ; la forme des têtes, que le dessin ne fait que suggérer ; l’humidité de l’air chaud au-dessus du sol – seul l’air du sol est suivi ; la chaleur libérée par la condensation, qui fait refroidir plus lentement l’air dans le nuage ; l’épaisseur du nuage ; et ce qui se passe quand les fronts atteignent les parois."
+      }
+    },
+    "checks": {
+      "cases": {
+        "front": {
+          "froude": {
+            "title": "Le front de Benjamin : deux fois moins vite que l’onde",
+            "setting": "La météo de la page : un canal de 2 km de profondeur, de l’air chaud à 20 °C à côté d’air froid à 12 °C.",
+            "reads": "Politis et Priede : dans l’échange sur toute la profondeur, les fronts avancent au nombre de Froude 1/2, mesuré en C = √(2Hg·(ρ_k − ρ_w)/(ρ_k + ρ_w)) ; la solution conserve la masse, la quantité de mouvement et l’énergie. Benjamin : sans dissipation, l’interface est à mi-hauteur. Les masses volumiques par la loi des gaz, ρ = p/(R·T).",
+            "why": "Vérifie le facteur ½ et la gravité réduite : à pression égale, la différence des masses volumiques sur leur moyenne vaut exactement ΔT/T̄, la page donne donc exactement 0,5. Shin, Dalziel et Linden trouvent les courants réels plus lents de quelques pour cent, à cause du mélange."
+          },
+          "minute": {
+            "title": "Le front après une minute",
+            "setting": "La météo de la page, l’horloge une minute après la levée de la vanne.",
+            "reads": "Politis et Priede : le front avance à ½·C, C = √(2Hg·(ρ_k − ρ_w)/(ρ_k + ρ_w)) ; les masses volumiques par la loi des gaz.",
+            "why": "Vérifie le trajet affiché par la page : 698,8 m après 60 s.",
+            "step": "Un pas depuis les sources : le front avance à vitesse constante, son trajet après le temps t est donc ½·C·t."
+          },
+          "lapse": {
+            "title": "Le gradient adiabatique sec",
+            "setting": "De l’air qui monte sans être saturé.",
+            "reads": "Wikipédia : Γ_d = −dT/dz = g/c_p = 9,8 °C/km, avec c_p = 1003,5 J/(kg·K) pour l’air sec.",
+            "why": "Vérifie à quelle vitesse l’air soulevé se refroidit sur la page : 9,772 K/km, 0,28 % sous le 9,8 arrondi."
+          },
+          "espy": {
+            "title": "125 m par degré",
+            "setting": "De l’air chaud à 20 °C avec un point de rosée de 16 °C, 4 K plus bas.",
+            "reads": "Espy (d’après Wikipédia) : h_LCL = (T − T_d)/(Γ_d − Γ_dew) = 125·(T − T_d), avec Γ_d d’environ 9,8 K/km et Γ_dew d’environ 1,8 K/km ; exact à environ 1 % près.",
+            "why": "Vérifie la base du nuage de la page : 501,7 m pour 4 K, 125,43 m par degré, 0,35 % au-dessus des 125 d’Espy."
+          },
+          "lawrence": {
+            "title": "La particule soulevée de Lawrence",
+            "setting": "De l’air à 15 °C et 80 % d’humidité relative, son point de rosée selon la formule de Magnus 11,58 °C.",
+            "reads": "Lawrence (2005), tableau 3 : une particule à 15 °C et 80 % sous 1013 hPa, soulevée pas à pas, est saturée à 429,3 m. La formule de Magnus avec b = 17,625 et c = 243,04 °C donne le point de rosée.",
+            "why": "Vérifie la base du nuage par un calcul plus exact que la règle empirique : la page donne 429,30 m, les 125 m par degré d’Espy donneraient 427,8 m."
+          }
+        }
+      },
+      "symbols": {
+        "front_U": "vitesse des fronts",
+        "front_C": "échelle de vitesse de Politis et Priede",
+        "front_H": "profondeur du canal",
+        "front_rho": "masses volumiques de l’air froid (k) et de l’air chaud (w)",
+        "front_p": "pression de l’air, la même pour les deux",
+        "front_R": "constante spécifique de l’air sec",
+        "front_T": "température absolue de l’air",
+        "front_x": "trajet du front depuis la vanne",
+        "front_t": "temps depuis la levée de la vanne",
+        "front_Gamma_d": "gradient adiabatique sec",
+        "front_cp": "capacité thermique massique de l’air sec à pression constante",
+        "front_h": "base du nuage, le niveau de condensation par soulèvement",
+        "front_Tair": "température de l’air au sol",
+        "front_Td": "point de rosée au sol",
+        "front_Gamma_dew": "la vitesse à laquelle le point de rosée baisse quand l’air monte",
+        "front_RH": "humidité relative",
+        "front_gamma": "grandeur auxiliaire de la formule de Magnus",
+        "front_bc": "les constantes de Magnus, 17,625 et 243,04 °C"
+      }
+    }
+  }
+}

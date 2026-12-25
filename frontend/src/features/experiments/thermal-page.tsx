@@ -9,6 +9,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/thermal";
 import { ExhibitFrame } from "./exhibit-frame";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import {
@@ -83,6 +84,7 @@ export function ThermalPage() {
   return (
     <ExhibitFrame
       exhibit="thermal"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.thermal.at.table")}</p>

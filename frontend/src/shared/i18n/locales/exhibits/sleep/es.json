@@ -1,0 +1,193 @@
+{
+  "experiments": {
+    "sleep": {
+      "at": {
+        "week": "Dos cosas deciden cuándo se duerme una persona: una presión de sueño que sube en vela y vuelve a bajar al dormir, y un reloj interno que fija con qué presión se duerme y con cuál se despierta. Así lo describió Alexander Borbély en Zúrich en 1982.",
+        "play": "Aquí transcurre una semana. El segundo día se interpone algo: una noche sin dormir, una siesta, turnos de noche o un vuelo a través de husos horarios. Observe cuándo la curva toca los dos umbrales.",
+        "end": "Los números son promedios de adultos jóvenes. Nadie duerme exactamente según esta curva, y no es un consejo para su sueño."
+      },
+      "view_front": "La presión de sueño durante tres días, entre el umbral de dormirse y el de despertarse",
+      "view_week": "El sueño de la semana, una fila por día",
+      "view_sleepy": "Cuánto está la presión de sueño por encima o por debajo del umbral de dormirse",
+      "view_length": "Cuánto se duerme según la hora de acostarse",
+      "front": {
+        "day": "Día {{day}}",
+        "now": "Día {{day}}, {{clock}}",
+        "pressure": "Presión de sueño {{s}} %",
+        "upper": "aquí se duerme",
+        "lower": "aquí se despierta"
+      },
+      "week": {
+        "caption": "Toda la semana, de medianoche a medianoche. Barras gruesas: sueño. Barras finas: despierto aunque la presión supera el umbral de dormirse."
+      },
+      "sleepy": {
+        "axis_day": "día",
+        "axis_points": "puntos sobre el umbral",
+        "over": "aquí uno se dormiría",
+        "caption": "La presión de sueño menos el umbral de dormirse, mientras se está despierto. Por encima de la línea uno se dormiría si nada lo mantuviera despierto."
+      },
+      "length": {
+        "axis_bed": "a la cama a las (h)",
+        "axis_hours": "sueño (horas)",
+        "caption": "Cuánto se duerme al acostarse tras 16 a 40 horas despierto. Línea: el modelo. Puntos: seis hombres en Estocolmo que durmieron hasta despertarse solos (Åkerstedt y Gillberg 1981, leído de su figura)."
+      },
+      "play": {
+        "title": "Una semana en vela y dormido",
+        "hint": "Pulse «5 h» y luego «12 h» y compare la presión con el umbral. «Empezar» hace correr la semana. Elija después qué se interpone el segundo día.",
+        "to_five": "5 h",
+        "to_noon": "12 h",
+        "what": "El día 2 se interpone",
+        "whats": {
+          "usual": "nada",
+          "awake": "no dormir",
+          "nap": "siesta",
+          "shift": "turno de noche",
+          "flight": "vuelo"
+        },
+        "speeds": {
+          "2": "1 s = 2 h",
+          "6": "1 s = 6 h",
+          "12": "1 s = 12 h"
+        },
+        "points": "pt",
+        "awake": "Seguir despierto",
+        "awake_hint": "Tantas horas se sigue despierto desde el despertar del día 2. Las marcas: 24, hasta la mañana siguiente; 40, hasta la noche siguiente; 64, dos noches.",
+        "nap_at": "Siesta a las",
+        "nap_at_hint": "A esta hora uno se echa. Antes de las 11:30, más o menos, aquí no funciona: la presión sigue por debajo del umbral de despertarse.",
+        "nap": "Duración",
+        "nap_hint": "Se duerme este tiempo, salvo que la presión ya baja despierte antes.",
+        "nights": "Turnos de noche",
+        "nights_hint": "Tantas noches se trabaja de 22 a 6 h y luego se va directamente a la cama. El reloj interno se queda aquí donde está.",
+        "zones": "Husos horarios",
+        "zones_hint": "Hacia el este, más; hacia el oeste, menos. Se aterriza el día 2 a las 12, hora local; después el reloj interno recupera una hora al día.",
+        "rise": "Subida τw",
+        "rise_hint": "Cuanto mayor, más despacio sube la presión en vela y más tarde se duerme uno. La marca: 18,18 horas. Los adolescentes son más lentos según Hagenauer y Lee (2013).",
+        "fall": "Bajada τs",
+        "fall_hint": "Cuanto mayor, más despacio baja la presión al dormir y más se duerme. La marca: 4,2 horas.",
+        "swing": "Reloj interno A",
+        "swing_hint": "Tanto sube y baja el reloj interno ambos umbrales. Con 0 no hay reloj y el sueño se desplaza por la semana. La marca: 12.",
+        "caption": "La presión de sueño en tanto por ciento durante tres días. Sombreado: sueño. Arriba el umbral de dormirse, abajo el de despertarse; el reloj interno sube y baja ambos.",
+        "habit": "Normalmente: sueño de {{bed}} a {{wake}}.",
+        "next": "Después: el día {{day}} de {{bed}} a {{wake}}.",
+        "usual_tile": "Sueño habitual",
+        "next_tile": "Sueño después",
+        "mean_tile": "Sueño al día, esta semana",
+        "sleepiest_tile": "Máximo sobre el umbral",
+        "misses_tile": "Diferencia con lo medido",
+        "status": {
+          "asleep": "Día {{day}}, {{clock}}: dormido. La presión ha bajado al {{s}} %; el despertar llega al {{mark}} %.",
+          "awake": "Día {{day}}, {{clock}}: {{awake}} h despierto. La presión está en el {{s}} %; uno se duerme al {{mark}} %.",
+          "over": "Día {{day}}, {{clock}}: {{awake}} h despierto, presión {{s}} %, umbral {{mark}} %. Son {{over}} puntos por encima."
+        },
+        "wanders": "Sin hora fija: cada día uno se duerme a otra hora."
+      },
+      "model": {
+        "intro": "El modelo sigue una sola magnitud, la presión de sueño S entre 0 y 1, aquí en tanto por ciento. Representa lo que se acumula en vela; qué es eso en el cerebro, el modelo lo deja abierto. Al dormir se nota en las ondas lentas del EEG.",
+        "awake": "En vela la presión sube, primero deprisa y luego cada vez más despacio: tras el tiempo τw se han recorrido casi dos tercios del camino hasta 1.",
+        "asleep": "Al dormir baja, al principio más deprisa: tras el tiempo τs queda algo más de un tercio.",
+        "pressure_numbers": "Para adultos jóvenes, Serge Daan, Domien Beersma y Borbély hallaron en 1984 los tiempos 18,18 y 4,2 horas. Tras 16 horas despierto la presión está aquí en el 62 %, tras 40 en el 90 %, tras 64 en el 97 %. No puede subir mucho más: una segunda noche sin dormir apenas alarga el sueño que la sigue.",
+        "clock": "El reloj interno sigue andando también sin sueño, una vuelta en 24 horas. Cinco senos hacen su onda asimétrica: sube más deprisa de lo que baja.",
+        "clock_numbers": "Está en lo más bajo a las 4:36 y en lo más alto a las 12:36: ocho horas de subida, dieciséis de bajada. La hora t₀ = 8,6 se eligió en esta página para que uno se despierte a las 7.",
+        "thresholds": "El reloj sube y baja juntos dos umbrales. Si la presión alcanza desde abajo el superior, H, uno se duerme; si alcanza desde arriba el inferior, L, uno se despierta.",
+        "threshold_numbers": "De media los umbrales están en el 67 y el 17 %, y el reloj los mueve 12 puntos arriba y abajo. Con eso uno se duerme aquí a las 22:57 y se despierta a las 7:00, tras 8,1 horas.",
+        "sleepy": "El sueño que se tiene lo indica la distancia al umbral superior. Si M es menor que cero, uno sigue despierto por sí solo; en cero se duerme; por encima, solo otra cosa lo mantiene despierto.",
+        "sleepy_numbers": "En la noche sin dormir, M es máxima a las 5:41, 18 puntos, y mínima a las 11:46, 3 puntos. Luego vuelve a crecer, hasta 28 puntos a las 23 h. También los seis hombres de Estocolmo dijeron tener más sueño entre las 5 y las 7.",
+        "disturbed": "Una siesta de una hora a las 15 h baja la presión: uno no se duerme hasta las 0:49. Tras un turno de noche hasta las 6 se duermen 4,5 horas en vez de 8,1. Tras un vuelo de seis husos hacia el este uno no se duerme hasta la 1:44 y duerme hasta las 11:20; hacia el oeste, ya a las 20:29, y a las 2:32 está despierto.",
+        "wrong": "En dos puntos el modelo falla con seguridad. Mucha gente tiene sueño a primera hora de la tarde y está especialmente despierta por la noche antes de dormir; aquí el sueño crece de forma regular toda la tarde. Y Randy Gardner, que en 1964 se acostó tras 264 horas sin dormir, durmió según él mismo algo más de 14 horas; el modelo lo despierta, si se acuesta de madrugada, tras poco más de cinco."
+      },
+      "computed": {
+        "system": "Todo el modelo es una ecuación diferencial de primer orden para S y una regla para el cambio. z es 0 en vela y 1 al dormir.",
+        "equation": "En vela S tiende a 1, al dormir a 0, y tanto más deprisa cuanto más lejos está. En el umbral superior z salta a 1, en el inferior vuelve a 0.",
+        "solved": "Entre dos umbrales valen las dos fórmulas de S; no hacen falta pasos de tiempo. Solo se busca el instante en que la curva toca un umbral: primero en pasos de seis minutos, luego dividiendo a la mitad. La página calcula también las tres semanas anteriores a la mostrada, para que la semana empiece con la costumbre. El navegador calcula las mismas fórmulas.",
+        "clockless": "Sin reloj interno los umbrales no se mueven, y un día dura lo que el camino de L₀ a H₀ y de vuelta: 16,77 horas despierto y 5,76 dormido, en total 22,53.",
+        "misses": "Así de lejos queda, de media, el sueño del modelo de los siete medidos: la media cuadrática de las diferencias, 0,6 horas.",
+        "source": "El trabajo de Borbély de 1982 no se leyó para esta página, y del de 1984 solo el resumen. Las ecuaciones están en Skeldon, Dijk y Derks (2014), los números en Hagenauer y Lee (2013) y en Rajdev y otros (2013). Para la tercera parte del reloj, Skeldon y otros imprimen 0,007 en vez de 0,07; con ello uno se despertaría casi cinco minutos antes.",
+        "left_out": "Se omite: la luz, el café, el despertador y la voluntad; las fases del sueño; las horas en el avión; que el reloj interno pueda desplazarse algo con el trabajo nocturno; y que presión y reloj se influyan mutuamente, de lo que hay indicios."
+      },
+      "symbols": {
+        "S": "presión de sueño, entre 0 y 1",
+        "S0": "presión de sueño al despertarse o al dormirse",
+        "t": "tiempo desde entonces",
+        "tauw": "cuán despacio sube la presión en vela",
+        "taus": "cuán despacio baja al dormir",
+        "taus_both": "cuán despacio sube y baja la presión",
+        "C": "estado del reloj interno, más o menos entre −1 y 1",
+        "a": "parte del k-ésimo seno",
+        "hour": "hora del día",
+        "t0": "hora a la que la onda pasa por cero subiendo",
+        "HL": "umbral de dormirse y de despertarse",
+        "H0L0": "sus promedios, 0,67 y 0,17",
+        "A": "cuánto mueve el reloj interno los umbrales",
+        "M": "somnolencia: distancia al umbral de dormirse",
+        "z": "0 en vela, 1 al dormir",
+        "T": "duración de un día sin reloj interno",
+        "Delta": "diferencia media con las mediciones",
+        "D": "duración del sueño en el modelo tras wᵢ horas despierto",
+        "Di": "duración medida del sueño",
+        "w": "horas despierto antes del sueño"
+      },
+      "sweet": {
+        "trick": "No se tiene sueño porque la presión sea alta, sino porque está por encima del umbral de dormirse. En una noche sin dormir la presión no deja de subir. Pero desde la madrugada el reloj interno levanta el umbral, y más deprisa de lo que sube la presión. Por eso uno se despeja por la mañana sin haber dormido.",
+        "numbers": "A las 5, tras 22 horas despierto, la presión está en el 73 % y el umbral en el 55 %: 18 puntos por encima. A las 12 la presión ha subido al 82 %, pero el umbral al 79 %: solo quedan 3 puntos. Los hombres de Estocolmo puntuaron su sueño, en una escala de 1 a 13, con casi 11 de madrugada y con unos 6½ hacia el mediodía.",
+        "length": "El mismo reloj decide cuánto se duerme. Quien se acuesta a las 7 tras la noche se despierta a las 4,2 horas, la mitad de lo habitual. Quien aguanta hasta las 19 h duerme 11,0 horas. Y quien espera hasta las 23 h, 8,6: una noche perdida no se recupera hora por hora."
+      }
+    },
+    "checks": {
+      "cases": {
+        "sleep": {
+          "sleepiest": {
+            "title": "Más sueño entre las 5 y las 7",
+            "setting": "24 horas despierto desde el despertar del día 2; mostrado el día 3 a las 5:42.",
+            "reads": "Åkerstedt y Gillberg, 1981 (resumen): el sueño que declararon seis hombres variaba claramente con la hora del día y era máximo entre las 5 y las 7 de la mañana.",
+            "why": "Comprueba cuándo es máximo el sueño en la página: a las 5,7 h, a un 5 % del punto medio entre 5 y 7. Se admite una hora a cada lado, un sexto. Así se comprueba también t₀, que eligió la propia página."
+          },
+          "morning": {
+            "title": "A la cama por la mañana: la mitad de sueño",
+            "setting": "24 horas despierto y a la cama a las 7; mostrado al despertar a las 11:12.",
+            "reads": "Åkerstedt y Gillberg, 1981: la duración del sueño variaba mucho con la hora del día, máxima al acostarse por la noche. Al acostarse por la mañana se reducía a más o menos la mitad.",
+            "why": "Comprueba el sueño tras una noche en vela frente al habitual: 4,2 de 8,0 horas, 0,52 en vez de ½, un 4,9 % de diferencia. «Más o menos la mitad» es una expresión, no un número; se admite un 20 %, es decir, de 0,4 a 0,6."
+          },
+          "evening": {
+            "title": "A la cama a las 19 h: más de 11 horas",
+            "setting": "36 horas despierto y a la cama a las 19 h; mostrado poco antes de despertar el día 4.",
+            "reads": "Åkerstedt y Gillberg, 1981, figura 3: duración media del sueño de seis hombres a siete horas de acostarse. El sueño de las 19 h fue más largo que el de las 23 h, que probablemente acorta la creciente vigilia de la mañana.",
+            "why": "Comprueba el sueño medido más largo. De la figura se leyeron 672 minutos, 11,2 horas; el modelo da 11,05, un 1,4 % menos. Se admite el error estándar que dibuja la figura, unos 40 minutos o un 6 %."
+          },
+          "engineers": {
+            "title": "3,3 horas menos tras el turno de noche",
+            "setting": "Cuatro turnos de noche de 22 a 6 h; mostrado el día 3 al despertar tras el primero.",
+            "reads": "Torsvall, Åkerstedt y Gillberg, 1981: en maquinistas de dos grupos de edad, el sueño de día tras el trabajo nocturno era unas 3,3 horas más corto que el de noche tras el trabajo diurno.",
+            "why": "Comprueba lo que cuesta un turno de noche: el modelo da 4,45 en vez de 8,06 horas, 3,6 menos, a un 9,3 % de la medición. Sus turnos acababan a otras horas; acostarse una hora antes o después supone unas 0,3 horas. Se admite un 15 %."
+          },
+          "clockless": {
+            "title": "Sin reloj interno el día dura 22,5 horas",
+            "setting": "Reloj interno en 0, una semana en la que nada se interpone; mostrado el día 2 al dormirse.",
+            "reads": "Skeldon, Dijk y Derks, 2014: la presión baja exponencialmente al dormir y tiende en vela a un límite superior; se cambia en dos umbrales. Hagenauer y Lee, 2013: 18,18 y 4,2 horas, umbrales de 0,17 y 0,67 de media.",
+            "why": "Comprueba todo el cálculo de la página, incluida la búsqueda de los umbrales, con dos logaritmos a mano: 16,77 horas despierto y 5,76 dormido, en total 22,53. Exacto salvo redondeo.",
+            "step": "Las fuentes dan las curvas y los números, no la duración del día. De 0,17 a 0,67 la presión tarda 18,18·ln(0,83/0,33) horas, de vuelta 4,2·ln(0,67/0,17)."
+          },
+          "usual": {
+            "title": "La noche habitual: 8,06 horas",
+            "setting": "Una semana en la que nada se interpone; mostrado al despertar el día 3 a las 7:00.",
+            "reads": "Daan, Beersma y Borbély, 1984 (resumen): el sueño empieza cuando S se acerca al umbral superior y termina en el inferior; ambos varían con el reloj interno. Las partes de su onda están en Rajdev y otros, 2013.",
+            "why": "Comprueba que la semana de la página se asienta en la costumbre correcta: dormirse a las 22:57 y despertarse a las 7:00. A mano se deduce de los dos extremos de la noche, sin calcular una semana. Se admite 10⁻⁹.",
+            "step": "Ninguna fuente da las horas. En ambos extremos la presión está en un umbral; una ecuación es la bajada de la noche, la otra la subida del día. Las dos juntas dejan un solo par b y w, hallado dividiendo a la mitad."
+          }
+        }
+      },
+      "symbols": {
+        "sleep_M": "somnolencia",
+        "sleep_S": "presión de sueño",
+        "sleep_H": "umbral de dormirse",
+        "sleep_hour": "hora del día",
+        "sleep_D": "duración del sueño tras tantas horas despierto",
+        "sleep_DN": "sueño de noche tras el trabajo diurno",
+        "sleep_DT": "sueño de día tras el trabajo nocturno",
+        "sleep_T": "duración de un día sin reloj interno",
+        "sleep_bw": "hora de dormirse y de despertarse",
+        "sleep_HL": "umbral de dormirse y de despertarse",
+        "sleep_taus": "cuán despacio sube y baja la presión"
+      }
+    }
+  }
+}

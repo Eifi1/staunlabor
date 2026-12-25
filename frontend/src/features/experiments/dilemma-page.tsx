@@ -20,6 +20,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
 import { AXELROD, DilemmaComputed, DilemmaModel, DilemmaTrick } from "./dilemma-sections";
 import { GameStrip, STRATEGY_HUE, TableView } from "./dilemma-views";
+import { CHECKS } from "./checks/dilemma";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import { useRunning } from "./play";
@@ -122,6 +123,7 @@ export function DilemmaPage() {
   return (
     <ExhibitFrame
       exhibit="dilemma"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.dilemma.at.game")}</p>

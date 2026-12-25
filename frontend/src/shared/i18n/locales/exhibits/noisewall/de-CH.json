@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "noisewall": {
+      "view_scene": "Strasse, Wand und Ohr von der Seite: Die Wellen eines Tons laufen über die Kante der Wand und biegen dahinter nach unten.",
+      "view_bands": "Balken für acht Oktaven: was das Fahrzeug abgibt und was davon über die Wand kommt.",
+      "view_detour": "Kurven für Licht und drei Töne: wie viel eine Kante wegnimmt, je länger der Umweg über sie ist.",
+      "at": {
+        "wall": "Eine Strasse, eine Wand, dahinter ein Garten. Von dort sieht man keinen Lastwagen mehr, aber man hört ihn: Der Schall kommt über die Kante der Wand und biegt sich dahinter nach unten. Das Licht tut das auch, nur so wenig, dass man es nicht bemerkt.",
+        "page": "Hier bauen Sie die Wand selbst, stellen das Ohr dahinter und wählen, welcher Ton gezeichnet wird. Die Balken zeigen, wie viel jede Tonlage durch die Wand verliert."
+      },
+      "play": {
+        "title": "Eine Wand an der Strasse",
+        "hint": "Wählen Sie einen tiefen und einen hohen Ton und vergleichen Sie, wie viel hinter der Wand ankommt. Heben Sie dann das Ohr, bis es über die Wand sieht.",
+        "caption": "Massstäblich, die Wellen stark verlangsamt: jeder Wellenberg des gewählten Tons, hinter der Wand umso blasser, je schwächer er ist. Kräftig: der Weg über die Kante; gestrichelt: der gerade Weg.",
+        "caption_some": "Massstäblich, die Wellen stark verlangsamt; bei diesem Ton ist nur jeder {{step}}. Wellenberg gezeichnet, hinter der Wand umso blasser, je schwächer er ist. Kräftig: der Weg über die Kante; gestrichelt: der gerade Weg.",
+        "vehicle": "Was vorbeifährt",
+        "vehicles": {
+          "lorry": "Lastwagen",
+          "car": "Personenwagen"
+        },
+        "tone": "Gezeichneter Ton (Hz)",
+        "wall": "Höhe der Wand",
+        "wall_hint": "Vom Boden bis zur Kante. Im Modell ist die Wand dünn, dicht und endlos lang.",
+        "ear": "Höhe des Ohrs",
+        "ear_hint": "1.6 m: jemand steht im Garten. Über 2 m: am Fenster eines Hauses.",
+        "behind": "Ohr hinter der Wand",
+        "behind_hint": "Wie weit das Ohr von der Wand weg ist.",
+        "road": "Strasse vor der Wand",
+        "road_hint": "Wie weit das Fahrzeug von der Wand weg ist. Je näher, desto länger der Umweg.",
+        "speed": "Tempo",
+        "speed_hint": "Mit dem Tempo werden die Reifen rascher lauter als der Motor.",
+        "tiles": "So viel nimmt die Wand",
+        "whole": "vom ganzen Lärm",
+        "from_engine": "vom Motor allein",
+        "from_tyres": "von den Reifen allein",
+        "from_road": "von einer ganzen Strasse",
+        "light": "so tief käme Licht in den Schatten",
+        "sound_hint": "Rauschen, in dem jede Oktave so stark ist wie berechnet. Kleine Lautsprecher geben die beiden tiefsten kaum wieder; am besten geht es mit Kopfhörern.",
+        "place": "Zu hören",
+        "places": {
+          "behind": "mit der Wand",
+          "open": "ohne die Wand"
+        },
+        "status": {
+          "shadow": "Der Weg über die Kante ist {{detour}} länger als der gerade. Von {{hz}} Hz nimmt die Wand {{loss}} dB; {{share}} % der Leistung kommen an.",
+          "most": "Der Weg über die Kante ist {{detour}} länger als der gerade. Von {{hz}} Hz nimmt die Wand {{loss}} dB: Mehr traut das Modell einer Kante nicht zu.",
+          "seen": "Das Ohr sieht über die Wand auf die Strasse. Von {{hz}} Hz nimmt ihm die Kante trotzdem noch {{loss}} dB.",
+          "nothing": "Das Ohr sieht über die Wand auf die Strasse. Von {{hz}} Hz nimmt ihm die Wand nichts."
+        }
+      },
+      "chart": {
+        "level": "Schallleistung, dB",
+        "octave": "Oktave um … Hz",
+        "caption": "Umriss: was das Fahrzeug abgibt. Gefüllt: was davon über die Wand kommt, ohne den Weg durch die Luft, der alle Töne gleich schwächt. Darüber der Unterschied in dB.",
+        "loss": "was die Kante nimmt, dB",
+        "detour": "Umweg über die Kante",
+        "light": "Licht",
+        "detour_caption": "Dieselbe Kurve viermal, für Licht und für 8000, 1000 und 63 Hz; nach rechts in Zehnerschritten. Gestrichelt: der Umweg an Ihrer Wand, sofern sie im Weg steht."
+      },
+      "model": {
+        "intro": "Wo die Wand den geraden Weg versperrt, bleibt dem Schall der Weg über ihre Kante. Es kommt nur darauf an, wie viel länger er ist: auf den Umweg.",
+        "detour": "Der Umweg ist die Strecke vom Fahrzeug zur Kante und von dort zum Ohr, weniger die gerade Strecke. Sieht das Ohr über die Wand, zählt er negativ.",
+        "fresnel": "Ob ein Umweg viel ist, entscheidet die Wellenlänge. Der Japaner Maekawa mass 1968 hinter einem Schirm, wie viel Schall verloren geht, und zeichnete es über der Fresnel-Zahl auf, dem Umweg in halben Wellenlängen. Durch seine Messpunkte läuft diese Formel recht gut:",
+        "loss": "Je länger der Umweg und je kürzer die Welle, desto mehr geht verloren. Streift die Kante gerade die Sichtlinie, sind es 4.8 dB. Über 20 dB lässt das Modell eine einzelne Kante nicht kommen, wie die Norm ISO 9613-2; unter null zählt es null.",
+        "numbers": "Am Anfang der Seite ist die Wand 3 m hoch, die Strasse 8 m davor, das Ohr 20 m dahinter: Der Umweg misst 53 cm. Von der tiefsten Oktave um 63 Hz nimmt das 8.4 dB, ein Siebtel der Leistung bleibt; ab 2000 Hz sind es 20 dB, ein Hundertstel bleibt. Vor der Wand ist beim Lastwagen die Oktave um 1000 Hz die stärkste, dahinter die um 63 Hz.",
+        "real": "Wirkliche Wände leisten weniger. Die Strassenbehörde der USA rechnet mit 5 dB, sobald die Wand die Sicht versperrt, und mit rund 1.5 dB für jeden weiteren Meter: Für diese Wand wären das 8.8 dB. Das Modell gibt für ein Fahrzeug direkt gegenüber 17.4 dB(A), für eine ganze Strasse 13.8 dB(A). Das (A) heisst: Jede Tonlage zählt etwa so, wie das Ohr sie hört.",
+        "left_out": "Das Modell lässt weg: den Boden, der Schall zurückwirft und schluckt; die Enden der Wand und was durch sie hindurchgeht; Häuser, die Schall zurückwerfen; und die Luft. Wind und Schichten verschieden warmer Luft krümmen die Wege des Schalls.",
+        "decibel": "Was ein Dezibel ist und warum sich Dezibel nicht einfach zusammenzählen:"
+      },
+      "computed": {
+        "source": "Der Lärm am Anfang stammt aus der europäischen Methode für Lärmkarten, CNOSSOS-EU. Für jede Oktave steht dort, wie stark die Reifen und wie stark der Motor sind und wie das mit dem Tempo steigt; die Zahlen sind für 70 km/h aufgeschrieben. Beides kommt aus einem Punkt 5 cm über der Strasse, und die Leistungen zählen zusammen.",
+        "weighting": "Dann zieht die Rechnung von jeder Oktave ab, was die Wand nimmt, gewichtet sie wie das Ohr und zählt die Leistungen zusammen.",
+        "road": "Eine ganze Strasse sind Fahrzeuge in jeder Richtung vom Ohr aus. Bei den fernen ist der Umweg kaum mehr länger als der gerade Weg, und die Wand nimmt ihnen weniger. Gemittelt wird, was übrig bleibt, über gleich grosse Winkel; diese Formel ist hier hergeleitet.",
+        "closed": "Alles sind geschlossene Formeln, ohne Schritte in der Zeit. Die Wellen im Bild sind Kreise um das Fahrzeug und, hinter der Wand, Bögen um die Kante; wie blass ein Bogen ist, sagt dieselbe Formel."
+      },
+      "sweet": {
+        "answer": "Der Trick: Jede Welle biegt um eine Kante, aber sie misst den Umweg an ihrer eigenen Länge. Bis in diesem Modell nur noch ein Hundertstel übrig ist, darf er 2.4 Wellenlängen betragen. Für einen Ton von 63 Hz sind das 13 m, für 1000 Hz 83 cm, für 8000 Hz 10 cm. Für Licht ist es ein Tausendstelmillimeter.",
+        "light": "Darum sieht man nicht um die Ecke. Eine Welle von 63 Hz ist 5.4 m lang, eine von grünem Licht zehn Millionen Mal kürzer. Nach derselben Formel käme das Licht an der Wand vom Anfang nur 14 mm tief in den Schatten, 20 m hinter der Wand gemessen, bis ein Hundertstel übrig ist. Für den Schall steht dort der ganze Garten offen.",
+        "weighted": "Dass hinter der Wand «das Brummen bleibt und das Zischen geht», stimmt für die Tonlagen, nicht für Motor und Reifen. Auch die Reifen sind um 1000 Hz am stärksten. In dB(A) nimmt die Wand vom Anfang dem Motor 17.2 und den Reifen 17.5: fast gleich viel. Ohne die Gewichtung des Ohrs sind es 11 und 16 dB, weil der Motor viel tiefen Schall abgibt.",
+        "slits": "Dass auch Licht um Kanten biegt, sieht man, wenn die Öffnung schmal genug ist:",
+        "whisper": "Umgekehrt gehorchen kurze Wellen einem Spiegel, lange laufen an ihm vorbei:"
+      },
+      "symbols": {
+        "delta": "Umweg über die Kante",
+        "a": "Abstand der Strasse von der Wand",
+        "b": "Abstand des Ohrs von der Wand",
+        "H": "Höhe der Wand",
+        "h": "Höhe des Ohrs",
+        "s": "Höhe der Schallquelle über der Strasse, 0.05 m",
+        "loss": "was die Wand dem Ton nimmt",
+        "lambda": "Wellenlänge: 343 m/s durch die Tonhöhe",
+        "LR": "Schallleistung der Reifen in einer Oktave",
+        "LM": "Schallleistung des Motors in einer Oktave",
+        "tyres": "Zahlen der Tabelle für die Reifen",
+        "engine": "Zahlen der Tabelle für den Motor",
+        "v": "Tempo",
+        "v0": "Tempo, für das die Tabelle gilt: 70 km/h",
+        "loss_road": "was die Wand einer ganzen Strasse in einer Oktave nimmt",
+        "loss_k": "was sie einem Fahrzeug in der Richtung k nimmt",
+        "n": "Zahl der gleich grossen Winkel, 90"
+      }
+    },
+    "checks": {
+      "cases": {
+        "noisewall": {
+          "touch": {
+            "title": "Die Kante streift die Sichtlinie: 5 dB",
+            "setting": "Eine Wand von 1 m, ein Ohr in 3.375 m Höhe, 20 m dahinter; die Strasse 8 m davor.",
+            "reads": "Wie viel eine Wand nimmt, die gerade die Sicht versperrt.",
+            "why": "Prüft den Anfang der Kurve an der Faustregel der Strassenbehörde. Die Formel gibt 4.77 dB, die Regel rundet auf 5; daher die Toleranz."
+          },
+          "chart": {
+            "title": "Maekawas Kurve, anders angenähert: 14.9 dB",
+            "setting": "Die Wand vom Anfang: 3 m hoch, 8 m Strasse, 20 m Garten; die Oktave um 500 Hz.",
+            "reads": "Was die Wand dieser Oktave nimmt, nach der Formel von Yamamoto und Takagi.",
+            "why": "Prüft die Formel der Seite an einer zweiten, genaueren Näherung an dieselbe gemessene Kurve. Die beiden liegen 0.4 dB auseinander."
+          },
+          "tanh": {
+            "title": "Eine dritte Formel: 12.1 dB",
+            "setting": "Dieselbe Wand; die Oktave um 250 Hz.",
+            "reads": "Was die Wand dieser Oktave nimmt, nach der Formel, mit der ein Ingenieurbüro rechnet.",
+            "why": "Prüft die Formel der Seite an einer von anderer Bauart. Sie liegen 0.6 dB auseinander: So genau ist das alles."
+          },
+          "lorry": {
+            "title": "Der Lastwagen bei 70 km/h: 108 dB",
+            "setting": "Ein Lastwagen mit 70 km/h; die Oktave um 1000 Hz.",
+            "reads": "Die Schallleistung von Reifen und Motor zusammen.",
+            "why": "Prüft den Lärm am Anfang der Rechnung an der Tabelle. Bei 70 km/h fällt das Tempo aus beiden Formeln heraus."
+          },
+          "rule": {
+            "title": "Was echte Wände leisten: 8.8 dB",
+            "setting": "Die Wand vom Anfang; verglichen wird die ganze Strasse, nicht das eine Fahrzeug.",
+            "reads": "5 dB an der Sichtlinie und 1.5 dB für jeden Meter darüber.",
+            "why": "Zeigt, wie weit das Modell über der Erfahrung liegt: Es gibt 13.8 dB(A), gut die Hälfte mehr. Boden, Wandenden und Wind fehlen ihm; daher die weite Toleranz."
+          },
+          "light": {
+            "title": "Licht hinter derselben Wand: 14 mm",
+            "setting": "Die Wand vom Anfang, 20 m hinter ihr gemessen; grünes Licht von 550 nm.",
+            "reads": "Wie tief im Schatten noch ein Hundertstel des Lichts ankommt.",
+            "why": "Prüft die Antwort auf die Frage der Seite: dieselbe Formel, nur mit der Wellenlänge des Lichts.",
+            "step": "Die Formel erreicht 20 dB, wenn 40 mal der Umweg durch die Wellenlänge 97 ist: bei 1.33 Tausendstelmillimetern. So viel länger wird der Weg nach Pythagoras 13.7 mm unter der Schattengrenze; gesucht ist das durch Halbieren, ohne die Näherung der Seite."
+          }
+        }
+      },
+      "symbols": {
+        "noisewall_loss": "was die Wand nimmt",
+        "noisewall_delta": "Umweg über die Kante",
+        "noisewall_lambda": "Wellenlänge",
+        "noisewall_N": "Fresnel-Zahl: der Umweg in halben Wellenlängen",
+        "noisewall_L": "Schallleistung zusammen",
+        "noisewall_AR": "Reifen, aus der Tabelle: 105.3 dB",
+        "noisewall_AM": "Motor, aus der Tabelle: 104.6 dB",
+        "noisewall_H": "Höhe der Wand, 3 m",
+        "noisewall_H0": "Höhe, in der die Sichtlinie die Wand trifft, 0.49 m",
+        "noisewall_y": "Tiefe im Schatten, in der ein Hundertstel übrig ist",
+        "noisewall_a": "Strasse bis Wand, 8 m",
+        "noisewall_b": "Wand bis Ohr, 20 m"
+      }
+    }
+  }
+}

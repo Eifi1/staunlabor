@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "twoways": {
+      "at": {
+        "mirrors": "Una particella di luce, un fotone, incontra uno specchio semitrasparente. Dietro ci sono due vie: dritto o verso l’alto. Due specchi comuni riuniscono le due vie su un secondo specchio semitrasparente.",
+        "exits": "Dietro ci sono due uscite, ciascuna con un rivelatore. Se le due vie sono libere e lunghe esattamente uguali, il clic arriva sempre all’uscita 1. L’uscita 2 resta buia, anche se i fotoni viaggiano uno alla volta.",
+        "you": "Metta qualcosa in una delle vie: ora si sentono clic anche all’uscita buia. Oppure prenda la scatola coperta. Riesce a scoprire se c’è dentro qualcosa senza che un fotone lo colpisca?"
+      },
+      "view_scene": "Due vie tra due specchi semitrasparenti, con due uscite, i loro rivelatori e il numero di clic",
+      "view_chart": "Quota dei fotoni all’uscita 2 secondo il ritardo della via 2: sale e scende con entrambe libere, sempre uguale con una chiusa",
+      "view_trick": "Frecce di ciò che le due vie portano a ogni uscita: a quella buia si annullano finché una via non è chiusa",
+      "scene": {
+        "source": "Fotoni singoli",
+        "way_one": "Via 1",
+        "way_two": "Via 2",
+        "exit_one": "Uscita 1",
+        "exit_two": "Uscita 2",
+        "hit": "Colpito:"
+      },
+      "chart": {
+        "free": "entrambe le vie libere",
+        "blocked": "via 2 chiusa",
+        "axis": "Ritardo della via 2",
+        "caption": "Quanti fotoni arrivano all’uscita 2 secondo il ritardo della via 2. 360° sono un’intera onda di luce. Tratteggiata: la Sua impostazione."
+      },
+      "trick": {
+        "free": "entrambe libere",
+        "blocked": "via 2 chiusa",
+        "caption": "Sopra la freccia della via 1; sotto, a partire dalla sua punta, quella della via 2. Il quadrato di ciò che resta è la quota dei fotoni a quell’uscita."
+      },
+      "play": {
+        "title": "Mettere qualcosa sulla via",
+        "hint": "Invii fotoni, uno o molti. Poi chiuda una delle vie, oppure esamini la scatola coperta.",
+        "send_one": "Invia {{photons}} fotone",
+        "send_many": "Invia {{photons}} fotoni",
+        "caption": "Le diagonali tratteggiate sono specchi semitrasparenti, quelle spesse specchi comuni. Le macchie sulle due vie sono le due possibilità del calcolo, non due fotoni. Ogni volta il clic arriva al massimo in un solo posto.",
+        "place": "Che cosa c’è sulla via?",
+        "places": {
+          "none": "niente",
+          "two": "qualcosa nella via 2",
+          "one": "qualcosa nella via 1",
+          "box": "scatola coperta"
+        },
+        "open": "Scoprire la scatola",
+        "through": "Il primo specchio lascia passare",
+        "through_hint": "Questa parte della probabilità va alla via 1. Il secondo specchio è il suo complemento e ne riflette altrettanta; così l’uscita 2 resta buia.",
+        "phase": "La via 2 è in ritardo di",
+        "phase_hint": "360° sono un’intera onda di luce. Con specchi semitrasparenti, a 180° le uscite si scambiano i ruoli; a 60° all’uscita 2 arriva quanto con una via chiusa.",
+        "theory": "Secondo la teoria",
+        "theory_box": "Secondo la teoria, se nella scatola c’è qualcosa",
+        "exit_one": "All’uscita 1",
+        "exit_two": "All’uscita 2",
+        "hit": "Colpisce ciò che sta sulla via",
+        "found": "Trovato senza colpirlo",
+        "photons": "Fotoni in media per saperlo",
+        "status": {
+          "none": "Non è ancora arrivato nessun fotone.",
+          "all_one": "Inviati: {{sent}}, tutti all’uscita 1. L’uscita 2 resta buia.",
+          "free": "Inviati: {{sent}}. Uscita 1: {{one}}, uscita 2: {{two}}. Le vie non sono più lunghe uguali, perciò l’uscita 2 non è più buia.",
+          "bright": "Inviati: {{sent}}. Colpito: {{hit}}, uscita 1: {{one}}, uscita 2: {{two}}. Con questo ritardo qualcosa arriverebbe all’uscita 2 anche senza ostacolo. Un clic lì non prova nulla.",
+          "blocked": "Inviati: {{sent}}. Colpito: {{hit}}, uscita 1: {{one}}. All’uscita 2 non c’è ancora stato nessun clic.",
+          "found": "Inviati: {{sent}}. Colpito: {{hit}}, uscita 1: {{one}}, uscita 2: {{two}}. Ogni clic all’uscita 2 dice: c’è qualcosa sulla via, e questo fotone non l’ha colpito.",
+          "box_none": "Nella via 2 c’è una scatola. Forse è vuota, forse c’è dentro qualcosa.",
+          "box_open": "Inviati: {{sent}}, tutti all’uscita 1. Con la scatola vuota è sempre così; con qualcosa dentro, in un caso su {{odds}}.",
+          "box_found": "Inviati: {{sent}}. Un clic all’uscita 2: nella scatola c’è qualcosa, e nessun fotone l’ha colpito!",
+          "box_hit": "Inviati: {{sent}}. Questa volta nessun clic a nessuna uscita: nella scatola c’è qualcosa, e l’ultimo fotone l’ha colpito.",
+          "box_empty": "Scoperta, fotoni inviati: {{sent}}. La scatola è vuota.",
+          "box_full": "Scoperta, fotoni inviati: {{sent}}. Nella scatola c’è qualcosa. I fotoni non l’avevano tradito."
+        }
+      },
+      "model": {
+        "intro": "Nel calcolo a ogni via appartiene un numero, l’ampiezza. La si può immaginare come una freccia con lunghezza e direzione. A ogni uscita si mettono una dopo l’altra le frecce delle due vie. Il quadrato della lunghezza che ne risulta è la probabilità che lì arrivi un clic.",
+        "amplitudes": "Ciò che le due vie portano all’uscita 1 e all’uscita 2. Il primo specchio lascia passare la quota T e riflette R, il secondo al contrario. Ogni riflessione gira la freccia di un quarto di giro. Perciò, con vie uguali, le frecce puntano nella stessa direzione all’uscita 1 e l’una contro l’altra all’uscita 2. Una rotazione comune alle due vie è omessa.",
+        "free": "Entrambe le vie libere. Se sono lunghe uguali, φ = 0, all’uscita 2 non arriva mai un clic, qualunque siano gli specchi. Se gli specchi lasciano passare esattamente la metà, a 180° ogni fotone arriva lì.",
+        "wave": "180° sono mezza onda di luce. Con luce verde di 500 nm di lunghezza d’onda è un quattromillesimo di millimetro. Contano differenze così piccole tra le due vie.",
+        "blocked": "Se c’è qualcosa nella via 2, la sua freccia sparisce. Con specchi semitrasparenti 50 fotoni su 100 lo colpiscono e 25 arrivano a ciascuna delle due uscite. Allora la lunghezza delle vie non conta più.",
+        "again": "Se il clic arriva all’uscita 1, non si sa ancora nulla; allora si invia il fotone seguente. O prima o poi arriva un clic all’uscita 2, o l’ostacolo viene colpito.",
+        "found": "Ecco quanto spesso vince l’uscita 2 se c’è qualcosa nella via 2 e le vie sono lunghe uguali. Con specchi semitrasparenti è un terzo. Se il primo specchio lascia passare il 95 %, sono 49 casi su 100, ma servono in media 10 fotoni. Con questa disposizione la metà non si raggiunge mai.",
+        "history": "La disposizione porta i nomi di Ludwig Zehnder e Ludwig Mach, che la descrissero nel 1891 e nel 1892. Nel 1986 Philippe Grangier, Gérard Roger e Alain Aspect vi inviarono fotoni singoli e videro le due uscite diventare chiare e buie a turno.",
+        "later": "Nel 1993 Avshalom Elitzur e Lev Vaidman proposero di cercare qualcosa in questo modo. Il loro esempio era una bomba immaginaria che un solo fotone basta a far scoppiare. Da allora l’esperimento è stato fatto con fotoni singoli, senza bomba. Con un altro metodo, che ogni volta chiede solo debolmente, il gruppo di Paul Kwiat superò la metà nel 1999, fino al 73 %."
+      },
+      "computed": {
+        "draws": "Non servono passi di tempo. Per ogni fotone si estrae un numero casuale; secondo le tre probabilità decide dove il fotone finisce. Un altro decide se nella scatola c’è qualcosa. Il generatore casuale ha un seme (Mulberry32), perciò ogni fotone si può ricalcolare da solo. Il primo seme è scelto in modo che i primi 100 fotoni con la via 2 chiusa diano esattamente 50, 25 e 25; altre centinaia si discostano.",
+        "rounds": "Ecco quanto è probabile che n fotoni di fila diano tutti un clic all’uscita 1 benché ci sia qualcosa nella via 2, e quanti fotoni servono in media per saperlo. Entrambe valgono per vie uguali. Con specchi semitrasparenti, dopo cinque fotoni la questione resta aperta in un caso su 1024, e in media servono 4/3 di fotone.",
+        "spots": "Le macchie nel disegno si muovono solo a scopo illustrativo. Il calcolo conosce le probabilità dei tre luoghi in cui un fotone può finire, ma nessuna traiettoria nel mezzo.",
+        "left_out": "Qui ogni fotone arriva e ogni rivelatore lo sente. L’uscita buia è del tutto buia e l’ostacolo inghiotte tutto ciò che lo colpisce. Gli apparecchi reali non sono così buoni. Nel 1986 il contrasto tra chiaro e buio superava il 98 %. Con esattamente il 98 %, un fotone su 100 arriverebbe ancora all’uscita buia, e un solo clic non proverebbe più altrettanto."
+      },
+      "sweet": {
+        "trick": "Qui più vie portano meno. All’uscita buia due possibilità si annullano, ½ dalla via 1 e −½ dalla via 2. Chi chiude la via 2 ne toglie una, e resta l’altra: ½ al quadrato fa ¼. Un fotone su quattro ora fa clic dove altrimenti non ne arriva nessuno.",
+        "found": "Così si può trovare qualcosa senza che un fotone lo colpisca, solo non con certezza. Se arriva un clic all’uscita 2, c’è qualcosa sulla via. C’era un solo fotone in viaggio, e quello è arrivato all’uscita. Su 100 fotoni ci riescono in media 25. Altri 25 fanno clic all’uscita 1 e non rivelano nulla, e 50 lo colpiscono comunque.",
+        "laser": "Con molta luce insieme non ci sarebbe nulla di enigmatico. Metà colpirebbe l’ostacolo e nello stesso momento un quarto arriverebbe all’uscita 2. Un singolo fotone però fa clic in un solo posto. Solo così il clic diventa un ritrovamento senza colpo.",
+        "touch": "«Senza toccare» qui vuol dire: nessun fotone è stato assorbito o deviato. Non vuol dire che luce e ostacolo non abbiano nulla a che fare. Kwiat e i suoi colleghi sottolineano che l’ostacolo deve poter fermare il fotone, altrimenti non ci sarebbe nulla da trovare.",
+        "argued": "Misurati sono i clic, e la teoria ne prevede correttamente la frequenza. Si discute invece di che cosa accade tra gli specchi. Alcuni dicono che chiedere della via non ha senso senza una misura. Secondo de Broglie e Bohm ogni particella prende una via, guidata da un’onda che le prende entrambe. Nell’interpretazione a molti mondi l’ostacolo viene anche colpito, ma in un altro ramo del mondo. Sul numero dei clic tutti prevedono la stessa cosa.",
+        "more": "Esperimenti affini:"
+      },
+      "symbols": {
+        "A1": "ampiezza all’uscita 1",
+        "A2": "ampiezza all’uscita 2",
+        "T": "quota che il primo specchio lascia passare",
+        "R": "quota che riflette, 1 − T",
+        "phi": "ritardo della via 2; 360° sono un’onda di luce",
+        "i": "unità immaginaria: un quarto di giro della freccia",
+        "P1": "probabilità dell’uscita 1",
+        "P2": "probabilità dell’uscita 2",
+        "PH": "probabilità di colpire l’ostacolo",
+        "G": "probabilità di trovarlo senza colpirlo",
+        "W": "probabilità che tutti gli n facciano clic all’uscita 1",
+        "n": "numero dei fotoni",
+        "m": "numero medio di fotoni per saperlo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "twoways": {
+          "dark": {
+            "title": "Entrambe le vie libere: l’uscita 2 resta buia",
+            "setting": "Specchi semitrasparenti, vie uguali, nulla in mezzo.",
+            "reads": "Gli specchi si possono disporre in modo che a uno dei rivelatori non arrivi nessuna particella e all’altro tutte.",
+            "why": "Verifica l’annullamento su 40 000 fotoni estratti. Tutti fanno clic all’uscita 1, nessuno all’uscita 2."
+          },
+          "quarter": {
+            "title": "Via 2 chiusa: un quarto all’uscita 2",
+            "setting": "Specchi semitrasparenti, vie uguali, qualcosa nella via 2.",
+            "reads": "Con la probabilità 1/4 scatta il rivelatore buio. Allora si sa che c’è qualcosa sulla via senza averlo «toccato».",
+            "why": "Verifica i fotoni uno a uno. Di 40 000 estratti, il 24,8 % fa clic all’uscita 2, un quarto entro i limiti del caso."
+          },
+          "third": {
+            "title": "Inviare finché è chiaro: un terzo trovato",
+            "setting": "Specchi semitrasparenti, vie uguali, qualcosa nella via 1.",
+            "reads": "Se dopo ogni clic all’uscita 1 si invia un altro fotone, la somma di tutti gli 1/4ⁿ è la probabilità di trovare l’ostacolo senza colpirlo: 1/3.",
+            "why": "Verifica la formula chiusa della pagina con la somma a mano: 1/4 + 1/16 + 1/64 + … = 1/3."
+          },
+          "almost": {
+            "title": "95 % lasciato passare: 95 ritrovamenti su 100 colpi",
+            "setting": "Il primo specchio lascia passare il 95 %, qualcosa nella via 2.",
+            "reads": "I clic all’uscita 2 stanno ai colpi come la quota che il primo specchio lascia passare sta a uno. Se è quasi uno, si trova circa la metà senza colpire.",
+            "why": "Verifica gli specchi diseguali. A mano: 0,95 · 0,05 all’uscita 2, 0,05 colpi, quindi 0,95."
+          },
+          "turn": {
+            "title": "Via 2 in ritardo di 60°: anche un quarto",
+            "setting": "Specchi semitrasparenti, nulla in mezzo, via 2 in ritardo di 60°.",
+            "reads": "Le probabilità alle due uscite sono cos² e sin² della metà del ritardo.",
+            "why": "Verifica il passaggio dal buio al chiaro. A mano: sin² 30° = 0,25. Perciò un clic all’uscita 2 prova qualcosa solo se le vie sono esattamente uguali."
+          },
+          "photons": {
+            "title": "In media 4/3 di fotone per saperlo",
+            "setting": "Specchi semitrasparenti, vie uguali, qualcosa nella via 2.",
+            "reads": "Ogni fotone decide con 1/4 + 1/2 = 3/4; con 1/4 resta aperto, e il seguente ha le stesse probabilità.",
+            "why": "Verifica il numero medio di fotoni, a mano come serie: 1 · 3/4 + 2 · 3/16 + 3 · 3/64 + … = 4/3.",
+            "step": "Il fotone numero n decide se gli n − 1 precedenti non hanno rivelato nulla, (1/4)ⁿ⁻¹, e se decide lui stesso, 3/4. Pesato con n e sommato, dà la media."
+          }
+        }
+      },
+      "symbols": {
+        "twoways_T": "quota che il primo specchio lascia passare",
+        "twoways_R": "quota che riflette, 1 − T",
+        "twoways_phi": "ritardo della via 2; 360° sono un’onda di luce",
+        "twoways_P1": "probabilità dell’uscita 1",
+        "twoways_P2": "probabilità dell’uscita 2",
+        "twoways_PH": "probabilità di colpire l’ostacolo",
+        "twoways_G": "probabilità di trovarlo senza colpirlo",
+        "twoways_n": "numero dei fotoni",
+        "twoways_m": "numero medio di fotoni per saperlo"
+      }
+    }
+  }
+}

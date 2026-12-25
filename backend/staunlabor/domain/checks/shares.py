@@ -13,7 +13,7 @@ The task's references hold: Naor and Shamir's paper (EUROCRYPT '94, LNCS 950,
 page's: the paper recommends 2 × 2 subpixels, and the page uses those.
 
 There is no time loop: the page draws the browser port (``simulate/shares.ts``),
-held to this engine by ``engine-cases.json``; what is measured here is the
+held to this engine by ``simulate/cases``; what is measured here is the
 engine's :func:`figures`, :func:`run`, :func:`expected_darkness` and the
 functions behind them. The expected values are worked by hand from the
 sources, never taken from the engine.

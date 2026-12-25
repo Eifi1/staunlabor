@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "seats": {
+      "at": {
+        "share": "Los votos están contados y ahora deben convertirse en escaños. A una quinta parte de los votos le tocaría una quinta parte de los escaños. Pero eso rara vez sale exacto: a una lista le corresponderían 2,53 escaños, y no hay medios escaños. Así que alguien tiene que redondear.",
+        "page": "Aquí reparte usted los escaños de un consejo entre cuatro listas inventadas, según tres reglas que existen de verdad. Dé al consejo un escaño más y fíjese en la lista Cereza.",
+        "history": "Salió a la luz en Estados Unidos. Tras el censo de 1880, C. W. Seaton, de la Oficina del Censo, calculó cuántos escaños tendría cada estado en una Cámara de Representantes de 275 a 350 escaños. Con 299, a Alabama le tocaban 8; con 300, solo 7. Hoy se llama paradoja de Alabama."
+      },
+      "view_house": "Consejo en semicírculo, cada punto un escaño del color de su lista",
+      "view_sizes": "Cuatro filas, una por lista: lo que el último escaño le da o le quita en cada consejo de 1 a 60 escaños",
+      "view_states": "Tres flechas: los restos de Alabama, Texas e Illinois con 299 y con 300 escaños",
+      "view_bias": "Barras para cuatro listas, por tamaño: lo que cada una de las tres reglas les da de media por encima de su parte",
+      "view_cantons": "Barras para los restos de 21 cantones, por tamaño, en color los 13 con un escaño más",
+      "house_seats": "escaños",
+      "sizes_axis": "Escaños del consejo",
+      "states_axis": "Resto: la parte sin sus escaños enteros",
+      "bias_axis": "Escaños por encima o por debajo de la parte exacta",
+      "cantons_axis": "Resto: la parte sin sus escaños enteros",
+      "lists": {
+        "apple": "Manzana",
+        "pear": "Pera",
+        "cherry": "Cereza",
+        "plum": "Ciruela"
+      },
+      "methods": {
+        "remainder": "Resto mayor",
+        "dhondt": "D’Hondt",
+        "sainte": "Sainte-Laguë"
+      },
+      "states": {
+        "AL": "Alabama",
+        "TX": "Texas",
+        "IL": "Illinois"
+      },
+      "ranks": {
+        "first": "La mayor",
+        "second": "Segunda",
+        "third": "Tercera",
+        "last": "La menor"
+      },
+      "play": {
+        "title": "El consejo",
+        "hint": "«Un escaño más» agranda el consejo en un escaño. «Otra pérdida» salta al siguiente consejo en el que justo ese escaño le cuesta uno a una lista.",
+        "more": "Un escaño más",
+        "next_loss": "Otra pérdida",
+        "method": "Regla",
+        "house_caption": "Cada punto es un escaño. ▼: con un escaño menos en el consejo, esta lista tendría uno más.",
+        "sizes_caption": "Todos los consejos de 1 a 60 escaños. Barra: el último escaño le da uno más a la lista. Triángulo rojo: le cuesta uno. Sombreado: tiene más que su parte redondeada hacia arriba o menos que hacia abajo. Con número: el consejo de arriba.",
+        "seats": "Escaños del consejo",
+        "votes": "Votos para {{list}}",
+        "table": {
+          "list": "Lista",
+          "share": "Exacto",
+          "caption": "La parte exacta de cada lista en los escaños y lo que las tres reglas hacen de ella."
+        },
+        "losers": "Pérdidas",
+        "losers_note": "consejos de 1 a 60 escaños en los que el último le cuesta uno a una lista",
+        "outside": "Fuera del redondeo",
+        "outside_note": "consejos de 1 a 60 escaños en los que una lista tiene más que redondeando hacia arriba o menos que hacia abajo",
+        "status": {
+          "loss": "Un escaño más, y la lista {{list}} pierde uno: con {{before}} escaños recibía {{had}}, con {{seats}} solo {{has}}.",
+          "above": "La lista {{list}} tiene {{has}} escaños. Exactamente le corresponderían {{share}}: tiene más que redondeando hacia arriba.",
+          "below": "La lista {{list}} tiene {{has}} escaños. Exactamente le corresponderían {{share}}: tiene menos que redondeando hacia abajo.",
+          "whole": "Aquí sale exacto: cada lista tiene justo los escaños que le corresponden.",
+          "fine": "Cada lista tiene su parte, redondeada hacia arriba o hacia abajo, y ninguna pierde un escaño por culpa del último.",
+          "lots": "Hay listas exactamente empatadas por el último escaño. Aquí se lo lleva la de más arriba; en otros casos decide el sorteo."
+        }
+      },
+      "sweet": {
+        "growth": "Hay una regla que parece evidente: cada lista recibe primero sus escaños enteros, y lo que queda va a los restos mayores. Si el consejo tiene un escaño más, todas las partes crecen en la misma proporción. Una parte grande aumenta entonces más que una pequeña, y su resto puede adelantar al de la pequeña. Así un escaño cambia de sitio, aunque haya más para repartir.",
+        "states_caption": "Las partes de tres estados tras el censo de 1880. Cada flecha va del resto con 299 escaños al resto con 300. Punto lleno: el resto alcanza para un escaño más.",
+        "overtaken": "Texas e Illinois son mayores que Alabama, y sus restos crecen más deprisa. Con 299 escaños va delante Alabama; con 300 la adelantan los dos, Texas solo por un pelo.",
+        "one_by_one": "D’Hondt y Sainte-Laguë reparten escaño a escaño, cada uno a la lista a la que le toca según sus votos. Lo repartido queda repartido, y por eso aquí ninguna lista pierde nunca un escaño porque el consejo crezca. A cambio, una puede recibir más que su parte redondeada hacia arriba: con 21 escaños y los votos del principio, Manzana tiene 12 según D’Hondt, cuando exactamente serían 10,92.",
+        "proof": "No hay regla sin inconveniente. Michel Balinski y Peyton Young lo demostraron, para al menos cuatro listas y al menos tres escaños más que listas: ninguna regla puede limitarse siempre a redondear hacia arriba o hacia abajo y, a la vez, no pasar nunca un escaño de una lista a otra que ha perdido votos en comparación con ella. Qué es justo lo tiene que decidir, pues, cada país, mejor antes de las elecciones."
+      },
+      "model": {
+        "share": "La parte exacta de una lista. Con 190 de 1500 votos, a Cereza le corresponderían 2,66 escaños en un consejo de 21.",
+        "remainder": "El resto mayor, llamado también método de Hare, de Hamilton o de Niemeyer: cada lista recibe los escaños enteros de su parte, y las listas con los restos mayores uno más cada una, hasta que se acaban.",
+        "quotients": "Dos reglas para el siguiente escaño, a la izquierda D’Hondt, a la derecha Sainte-Laguë: va a la lista con el mayor de estos números, y luego se calcula de nuevo. Con Sainte-Laguë el denominador crece con cada escaño en dos en lugar de uno. Así a una lista pequeña le toca antes.",
+        "bias": "A quién favorece D’Hondt, según una fórmula de Friedrich Pukelsheim para cuatro listas: de media sobre todas las elecciones imaginables, la mayor recibe 0,54 escaños más que su parte, la segunda 0,04 más, la tercera 0,21 menos y la menor 0,38 menos. Con las otras dos reglas la media es cero.",
+        "bias_caption": "Media de 2000 elecciones al azar con cuatro listas y 30 escaños. Lo que se aparta de cero con las otras dos reglas es casualidad.",
+        "outside": "En 276 de estas 2000 elecciones, D’Hondt da a una lista más que su parte redondeada hacia arriba. Con Sainte-Laguë hay una lista fuera del redondeo en 3 elecciones; con el resto mayor, nunca.",
+        "swiss": "Suiza necesita dos de estas reglas. Los 200 escaños del Consejo Nacional van a los cantones por el resto mayor. En los cantones con varios escaños se reparten entre las listas según Hagenbach-Bischoff, otra forma de calcular que lleva a los mismos escaños que D’Hondt. Antes también se repartía así entre los cantones; se abandonó en 1962 porque, según se dijo, favorecía demasiado a los grandes.",
+        "council": "Para las elecciones de 2023 contaba la población de finales de 2020. Uri, Obwalden, Nidwalden, Glaris y Appenzell Rodas Interiores tenían muy pocos habitantes para un escaño entero y aun así recibieron uno, pues la Constitución da al menos uno a cada cantón. En los demás correspondía un escaño a cada 43 563 habitantes. Con eso quedaban repartidos 182 escaños, y los 13 últimos fueron a los restos mayores.",
+        "cantons_caption": "Los restos de los otros 21 cantones. En color: recibió un escaño más. Lucerna (LU) y Basilea-Ciudad (BS) habrían sido los siguientes.",
+        "basel": "También aquí se esconde la paradoja. Si se calcula con las mismas cifras para 202 escaños, a Basilea-Ciudad le tocan 5; para 203, solo 4. En las elecciones no ocurre, porque el número de escaños está fijado en la Constitución."
+      },
+      "computed": {
+        "sizes": "Con cada movimiento de un control, la página reparte de nuevo todos los consejos de 1 a 60 escaños y compara cada uno con el inmediatamente menor.",
+        "crosswise": "Cuál de dos listas recibe el siguiente escaño se decide con números enteros: en lugar de dividir, la página multiplica en cruz. Así ningún error de redondeo del ordenador cambia un escaño de sitio. Si dos están exactamente empatadas, se lo lleva la de más arriba.",
+        "random": "Para unas elecciones al azar corta un segmento por tres puntos al azar. Los cuatro trozos son los votos, y cada forma de repartirlos es igual de probable. Las elecciones reales se reparten de otra manera.",
+        "left_out": "Quedan fuera los umbrales mínimos, las listas que se unen y las circunscripciones. Si cada circunscripción pequeña redondea por su cuenta, las listas pequeñas se quedan fácilmente sin nada. Por eso la ciudad de Zúrich reparte sus escaños por partida doble desde 2006: primero entre las listas de toda la ciudad y luego entre las circunscripciones, de modo que cuadren ambas cosas."
+      },
+      "symbols": {
+        "q": "parte exacta de la lista i, en escaños",
+        "v": "votos de la lista i",
+        "V": "todos los votos juntos",
+        "h": "número de escaños del consejo",
+        "s": "escaños de la lista i",
+        "down": "parte, redondeada hacia abajo a un número entero",
+        "e": "1 para las listas con los restos mayores, si no 0",
+        "so_far": "escaños que la lista tiene hasta ahora",
+        "b": "escaños que la k-ésima lista más grande recibe de media por encima de su parte",
+        "k": "puesto de la lista, 1 para la mayor",
+        "i": "contador de la suma, de k a 4",
+        "two": "votos de dos listas",
+        "d": "sus denominadores: con D’Hondt los escaños hasta ahora más 1, con Sainte-Laguë el doble más 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "seats": {
+          "paradox": {
+            "title": "Once escaños en lugar de diez",
+            "setting": "Resto mayor, votos 600, 600 y 200, 11 escaños.",
+            "reads": "6, 6 y 2 de 14 dan 4,714, 4,714 y 1,571 de 11 escaños. Así se reparten 9; los dos últimos van a los restos mayores y C se queda con 1. Con 10 escaños tenía 2 (Wikipedia).",
+            "why": "Comprueba el resto mayor con un pequeño ejemplo de la paradoja de Alabama, con números para lápiz y papel."
+          },
+          "alabama": {
+            "title": "Alabama en una Cámara de 300 escaños",
+            "setting": "Los 38 estados tras el censo de 1880, 300 escaños, al menos uno para cada uno.",
+            "reads": "Seaton halló para Alabama 8 escaños con 299 y 7 con 300 (Wikipedia).",
+            "why": "Comprueba el cálculo con la población real de todos los estados frente a lo que salió en 1880."
+          },
+          "dhondt": {
+            "title": "Ocho escaños según D’Hondt",
+            "setting": "D’Hondt, votos 1000, 800, 300 y 200, 8 escaños.",
+            "reads": "Los ocho cocientes mayores van de 100 a 25, en miles de votos. Cuatro son de la primera lista (Wikipedia).",
+            "why": "Comprueba D’Hondt con un ejemplo publicado en el que la lista menor se queda sin nada."
+          },
+          "sainte": {
+            "title": "Los mismos votos según Sainte-Laguë",
+            "setting": "Sainte-Laguë, votos 1000, 800, 300 y 200, 8 escaños.",
+            "reads": "Divididos por 1, 3, 5, etcétera, los ocho cocientes mayores van de 100 a 16, en miles de votos. Tres son de la primera lista (Wikipedia).",
+            "why": "Comprueba Sainte-Laguë con los mismos votos. La lista mayor tiene un escaño menos, la menor uno más."
+          },
+          "zurich": {
+            "title": "Los 36 escaños de Zúrich",
+            "setting": "Consejo Nacional de 2023, 200 escaños, población de finales de 2020.",
+            "reads": "1 553 423 habitantes entre 43 563 son 35,66. El resto alcanza para el escaño 36 (ordenanza del Consejo Federal).",
+            "why": "Comprueba el procedimiento para los cantones con el reparto oficial. Una prueba compara también los otros 25 cantones."
+          },
+          "bias": {
+            "title": "Lo que gana de media la lista mayor",
+            "setting": "D’Hondt, 2000 elecciones al azar con cuatro listas y 30 escaños.",
+            "reads": "La mitad de 1/2 + 1/3 + 1/4 son 0,542 escaños (Pukelsheim, según Wikipedia).",
+            "why": "Comprueba las elecciones al azar con una fórmula. La media de 2000 elecciones varía en casi un 2 por ciento, y la fórmula vale para muchos escaños; por eso se admite un 8 por ciento."
+          }
+        }
+      },
+      "symbols": {
+        "seats_q": "partes exactas de A, B y C en 11 escaños",
+        "seats_sC": "escaños de C",
+        "seats_qA": "parte exacta de Alabama en 300 escaños",
+        "seats_sA": "escaños de Alabama",
+        "seats_s1": "escaños de la primera lista",
+        "seats_sZ": "escaños de Zúrich",
+        "seats_b1": "escaños que la mayor de cuatro listas recibe de media por encima de su parte"
+      }
+    }
+  }
+}

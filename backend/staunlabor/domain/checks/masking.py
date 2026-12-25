@@ -10,7 +10,7 @@ built on. Painter and Spanias were read as a university's course copy of the pri
 standard itself, ISO/IEC 11172-3, was not read (it is sold).
 
 There is no time loop: the page draws the browser port (``simulate/masking.ts``), held to this
-engine by ``engine-cases.json``. The expected values are the sources' formulas worked by hand,
+engine by ``simulate/cases``. The expected values are the sources' formulas worked by hand,
 one tone at a time, without the threshold in quiet the engine adds under them.
 """
 

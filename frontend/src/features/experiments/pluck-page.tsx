@@ -9,6 +9,7 @@ import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
 import { useGlidingTones, type Voice } from "./doppler-sound";
+import { CHECKS } from "./checks/pluck";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld } from "./held";
 import { useRunning } from "./play";
@@ -105,6 +106,7 @@ export function PluckPage() {
   return (
     <ExhibitFrame
       exhibit="pluck"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.pluck.at.string")}</p>

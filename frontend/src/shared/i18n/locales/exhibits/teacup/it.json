@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "teacup": {
+      "at": {
+        "cylinder": "Un cilindro di vetro pieno d’acqua, sul fondo lamelle colorate, un po’ più pesanti dell’acqua. Si può mettere l’acqua in rotazione lasciando fermo il cilindro, oppure far girare il cilindro stesso e fermarlo di nuovo.",
+        "stir": "Quando l’acqua gira sopra il fondo fermo, come il tè dopo averlo mescolato, le lamelle vanno al centro del fondo, non al bordo, dove la rotazione sembra scagliarle. Quando gira il cilindro e l’acqua lo segue solo dopo, vanno verso l’esterno, alla parete.",
+        "einstein": "Albert Einstein spiegò nel 1926 con la tazza di tè perché i fiumi formano meandri e erodono la riva all’esterno delle loro curve."
+      },
+      "view": {
+        "top": "Il cilindro visto dall’alto: il fondo con le lamelle, tacche sul bordo che girano con il cilindro, punti sull’acqua che girano con l’acqua e frecce per la corrente sul fondo",
+        "side": "Il cilindro in sezione, visto di lato: l’acqua, lo strato limite sul fondo disegnato più spesso, frecce per la corrente in esso e sopra, e le lamelle sul fondo"
+      },
+      "play": {
+        "title": "Mescolare e girare",
+        "hint": "«Mescolare» mette l’acqua in rotazione, il cilindro resta fermo: come il tè dopo il cucchiaino. «Girare il cilindro» lo fa girare, e l’acqua lo segue solo dopo; «Fermare il cilindro» lo ferma, e l’acqua continua a girare. «Distribuire di nuovo» sparge di nuovo le lamelle. Le lamelle sono disegnate più grandi di quanto siano.",
+        "stir": "Mescolare",
+        "turn": "Girare il cilindro",
+        "brake": "Fermare il cilindro",
+        "scatter": "Distribuire di nuovo",
+        "top": "Dall’alto. Frecce: dove l’acqua sul fondo spinge le lamelle.",
+        "side": "In sezione. Lo strato limite sul fondo è disegnato {{times}} volte più spesso; tratteggiata, la via in discesa lungo la parete, che il modello non calcola.",
+        "speed": "Giri nel mescolare e del cilindro",
+        "speed_hint": "Vale per il prossimo «Mescolare»; un cilindro che gira passa subito a questa velocità.",
+        "rpm_unit": "giri/min",
+        "depth": "Profondità dell’acqua",
+        "depth_hint": "Più l’acqua è profonda, più a lungo continua a girare: l’attrito sul fondo deve frenare più acqua.",
+        "status": {
+          "still": "Acqua e cilindro sono fermi. Mescoli, o faccia girare il cilindro.",
+          "stirred": "L’acqua gira più in fretta del fondo: sul fondo scorre verso l’interno, e dove trascina più di quanto trattiene l’attrito, le lamelle vanno al centro.",
+          "spun": "Il cilindro gira più in fretta dell’acqua: sul fondo scorre verso l’esterno, e dove trascina più di quanto trattiene l’attrito, le lamelle vanno alla parete.",
+          "together": "Acqua e cilindro girano insieme: sul fondo non scorre più nulla, e le lamelle restano dove sono."
+        }
+      },
+      "figures": {
+        "water": "Giri dell’acqua",
+        "cup": "Giri del cilindro",
+        "layer": "Spessore dello strato limite δ",
+        "spin": "Tempo di smorzamento τ ai giri impostati",
+        "inflow": "Corrente sul fondo vicino al bordo, verso l’interno",
+        "upflow": "Corrente in salita dallo strato limite",
+        "since": "Dall’ultima pressione"
+      },
+      "chart": {
+        "rotation_hint": "Quanto in fretta girano l’acqua e il cilindro dall’ultima pressione, dalle formule chiuse; in verticale: adesso e il tempo di smorzamento τ.",
+        "water": "Acqua",
+        "cup": "Cilindro",
+        "rate": "Giri",
+        "time": "Tempo dalla pressione",
+        "now": "adesso",
+        "along": "con la rotazione",
+        "inward": "verso l’interno",
+        "share": "Frazione della velocità dell’acqua sopra il fondo",
+        "height": "Altezza sopra il fondo, in spessori dello strato limite z/δ",
+        "hint": "La corrente nello strato limite rispetto al fondo, come frazione della velocità dell’acqua sopra: con la rotazione (sale dal fondo e supera 1) e verso l’interno (massima a π/4, nulla a π)."
+      },
+      "model": {
+        "intro": "L’acqua che gira ha bisogno di una spinta verso il centro per restare sui suoi cerchi. Questa spinta la dà la pressione: cresce verso l’esterno, tanto più ripida quanto più in fretta gira l’acqua.",
+        "pressure": "La pressione cresce con la distanza dall’asse, appena quanto serve a tenere l’acqua sui suoi cerchi.",
+        "floor": "Sul fondo l’acqua aderisce. In uno strato sottile sopra, lo strato limite, gira più lentamente; ma la pressione dall’alto spinge altrettanto forte. Così spinge l’acqua più lenta verso l’interno (Einstein 1926). Nel modello lineare (secondo Ekman, come lo prendono Greenspan e Davidson & Pothérat) lo strato ha uno spessore che dipende solo dalla viscosità e dalla rotazione:",
+        "thickness": "Lo spessore dello strato limite: 0,57 mm a 30 giri al minuto. Ω è la rotazione che fissa il riferimento: quella del cilindro finché gira, altrimenti quella dell’acqua.",
+        "spiral": "La corrente nello strato limite rispetto al fondo. Sul fondo va a 45° verso l’interno rispetto alla rotazione dell’acqua; verso l’interno scorre più in fretta all’altezza π/4·δ, con 0,32 della velocità dell’acqua sopra il fondo; all’altezza π·δ torna parallela all’acqua sopra. Se il fondo gira più in fretta dell’acqua, Δ è negativo e tutto va al contrario: verso l’esterno.",
+        "upflow": "Ciò che scorre verso l’interno sale: dallo strato limite l’acqua sale con w nell’acqua sopra (1,78 mm/s a 30 giri al minuto), in alto torna verso l’esterno e scende lungo la parete. Lo strato limite esatto di Bödewadt manda in su circa il 35 % in più (1,349 invece di 1); questo modello lo tralascia.",
+        "slows": "L’acqua che sale porta acqua dall’interno verso l’esterno; conserva il suo momento angolare e lì gira più lentamente: così lo strato limite frena tutta l’acqua. Con il cilindro fermo, lo strato si ispessisce quanto più lentamente gira l’acqua, e la frenata si attenua (Davidson & Pothérat):",
+        "spin_down": "Acqua mescolata in un cilindro fermo: a 30 giri al minuto e 10 cm d’acqua τ = 56 s; dopo 47 s gira a metà velocità, dopo 56 s a 4/9 (13,3 giri/min), dopo un minuto a 12,8 giri/min.",
+        "spin_up": "Quando il cilindro gira, l’acqua lo raggiunge, con il tempo di Greenspan e Howard alla rotazione del cilindro; dopo τ l’acqua ha recuperato il 63 % del suo ritardo. La profondità H prende il posto di metà altezza del loro recipiente fra due dischi: la superficie libera agisce come un piano di simmetria.",
+        "flakes": "Le lamelle giacciono nello strato limite sul fondo (ipotesi: il loro centro 0,1 mm sopra il fondo). Una lamella va con l’acqua alla sua altezza, più lenta di quanto le toglie l’attrito sul fondo (ipotesi: 2 mm/s); dove lì l’acqua è più lenta, resta ferma. È un modello semplificato, non misurato.",
+        "flake": "La velocità di una lamella sul fondo: nella direzione dell’acqua alla sua altezza, più lenta di u_s. Dopo aver mescolato, tutte le lamelle sono così a meno di 5 mm dal centro dopo 10 s; una lamella a 9 cm è ancora a 1 cm dal centro dopo 5,9 s. Nel cilindro fatto girare, tutte sono alla parete dopo 20 s.",
+        "left_out": "Ciò che il modello tralascia: lo strato limite alla parete, dove l’acqua scende e che in un cilindro stretto frena anch’esso; i vortici di un vero mescolare; le onde e l’avvallamento della superficie, che prende piana; il profilo esatto di Bödewadt, più spesso e con una corrente in salita più forte di quello lineare; come l’acqua di un cilindro messo in rotazione da fermo lo raggiunge davvero, dalla parete verso l’interno (Wedemeyer 1964), dove la legge lineare la fa recuperare ovunque insieme; il peso delle lamelle oltre il loro attrito, la loro inerzia e come finiscono una sopra l’altra al centro."
+      },
+      "symbols": {
+        "p": "pressione",
+        "r": "distanza dall’asse",
+        "rho": "densità dell’acqua",
+        "omega": "rotazione dell’acqua sopra lo strato limite",
+        "delta": "spessore dello strato limite",
+        "nu": "viscosità cinematica dell’acqua, 1,00 mm²/s a 20 °C",
+        "Omega": "rotazione che fissa il riferimento: quella del cilindro finché gira, altrimenti quella dell’acqua",
+        "ur": "corrente nello strato limite verso l’esterno, negativa verso l’interno",
+        "utheta": "corrente nello strato limite con la rotazione, rispetto al fondo",
+        "Delta": "di quanto l’acqua gira più in fretta del fondo",
+        "z": "altezza sopra il fondo",
+        "Omegac": "rotazione del cilindro",
+        "w": "corrente in salita dallo strato limite",
+        "omega0": "rotazione dell’acqua alla pressione",
+        "t": "tempo dalla pressione",
+        "tau": "tempo di smorzamento",
+        "H": "profondità dell’acqua",
+        "vf": "velocità di una lamella sul fondo",
+        "uzf": "corrente rispetto al fondo all’altezza del centro della lamella",
+        "zf": "altezza del centro di una lamella, 0,1 mm",
+        "us": "ciò che l’attrito toglie alla velocità, 2 mm/s",
+        "rf": "distanza di una lamella dall’asse",
+        "theta": "angolo di una lamella attorno all’asse",
+        "vfparts": "velocità di una lamella verso l’esterno e con la rotazione"
+      },
+      "computed": {
+        "system": "L’acqua sopra lo strato limite gira come un tutto; ciò che lo strato manda in su la frena o la spinge. Un’equazione differenziale del primo ordine per la sua rotazione:",
+        "water": "Con il cilindro fermo Ω = ω e l’equazione diventa dω/dt = −ω·√(νω)/H; si separa e dà ω₀/(1 + t/2τ)². Con il cilindro che gira è lineare e dà l’esponenziale.",
+        "closed": "Nessuna delle due si calcola passo per passo; entrambe sono formule chiuse: la rotazione dell’acqua, lo strato limite e la corrente sopra in ogni istante. Solo le lamelle si calcolano passo per passo:",
+        "flakes": "Ogni lamella si muove verso l’esterno e attorno all’asse; al suo scivolare sul fondo si aggiunge la rotazione del cilindro.",
+        "steps": "La pagina calcola le lamelle con il metodo classico di Runge-Kutta in passi di al massimo 1/60 s, anche alle velocità rapide, esattamente come il server; una lamella che raggiunge la parete vi resta.",
+        "check": "Il browser calcola i numeri della pagina con una trasposizione del codice del server, che i test confrontano con esso numero per numero."
+      },
+      "sweet": {
+        "intro": "Il trucco: la rotazione non scaglia le foglie verso l’esterno; tiene l’acqua sui cerchi, e per questo la pressione cresce verso l’esterno. Sul fondo l’acqua è più lenta e ha bisogno di meno spinta, ma riceve la spinta intera: viene spinta verso l’interno e porta con sé le foglie.",
+        "now": "A {{rpm}} giri al minuto lo strato limite è spesso {{delta}} mm. Verso l’interno la corrente è più rapida a {{peak}} mm sopra il fondo, al bordo all’inizio con {{inflow}} cm/s; da {{parallel}} mm di altezza l’acqua torna parallela all’acqua sopra.",
+        "spin": "Se il fondo gira più in fretta dell’acqua, è il contrario: l’acqua sul fondo viene trascinata, gira più in fretta dell’acqua sopra e vola verso l’esterno. Per questo le lamelle vanno alla parete quando si fa girare il cilindro, e tornano al centro quando lo si ferma.",
+        "rivers": "In una curva di fiume succede lo stesso: sul fondo l’acqua scorre verso l’interno della curva, in alto verso l’esterno. Lì l’acqua veloce erode la riva, all’interno si deposita sabbia, e la curva diventa sempre più forte: così nascono i meandri (Einstein 1926)."
+      }
+    },
+    "checks": {
+      "cases": {
+        "teacup": {
+          "floor": {
+            "title": "45° verso l’interno sul fondo",
+            "setting": "Mescolato a 30 giri/min, 10 cm d’acqua; la corrente a un milionesimo di strato sopra il fondo, a metà strada dal bordo.",
+            "reads": "La spirale di Ekman sul fondo: vicino al fondo la corrente differisce di 45 gradi dalla corrente sopra, verso il lato della pressione più bassa (Wikipedia, «Ekman transport»; Davidson & Pothérat, eq. 19). Einstein: le foglioline di tè vengono portate verso il centro della tazza.",
+            "why": "Verifica dove va la corrente sul fondo: a 45° verso l’interno rispetto alla rotazione dell’acqua, a 6·10⁻⁷. Un segno sbagliato manderebbe le lamelle verso l’esterno."
+          },
+          "parallel": {
+            "title": "Di nuovo parallela: 1,78 mm sopra il fondo",
+            "setting": "Mescolato a 30 giri/min; a metà strada dal bordo.",
+            "reads": "A z/d = π la corrente torna nella direzione della corrente sopra (Wikipedia, «Ekman transport»), con d = δ_Ω = (ν/Ω)^½ (Davidson & Pothérat).",
+            "why": "Verifica lo spessore dello strato limite attraverso la sua forma: l’altezza alla quale la pagina non mostra più corrente verso l’interno o l’esterno, trovata per bisezione, è π·δ = 1,78 mm. Un fattore √2 sbagliato in δ la sposterebbe del 40 %."
+          },
+          "catch_up": {
+            "title": "Il cilindro messo in rotazione: 56,32 s",
+            "setting": "Il cilindro messo in rotazione a 30 giri/min, l’acqua ferma, profonda 10 cm.",
+            "reads": "Il tempo di Greenspan e Howard, T = (L²/νΩ)^½: il tempo finché l’acqua si avvicina fino a 1/e alla nuova rotazione; L è metà altezza del loro recipiente fra due dischi.",
+            "why": "Verifica quando l’acqua della pagina è ancora indietro di 1/e rispetto alla rotazione del cilindro: dopo 56,32 s, uguale a 10⁻¹².",
+            "step": "Greenspan e Howard prendono due dischi distanti 2L, con uno strato di Ekman su ciascuno. Il cilindro ha solo il fondo; la sua superficie libera agisce come un piano di simmetria (così la prendono Davidson & Pothérat). Così la profondità dell’acqua H sta per L."
+          },
+          "spin_down": {
+            "title": "Mescolato, un minuto dopo: 12,77 giri/min",
+            "setting": "Mescolato a 30 giri/min, 10 cm d’acqua, 60 s dopo.",
+            "reads": "Davidson & Pothérat: Ω/Ω₀ = (1 + t/t_E)⁻², con 1/t_E = ½·ε₀·Ω₀ e ε₀ = (ν/Ω₀W²)^½, W la profondità di una vasca a superficie libera.",
+            "why": "Verifica come rallenta l’acqua della pagina: dopo 60 s 12,77 invece di 30 giri/min, uguale a 10⁻¹². Uno smorzamento esponenziale darebbe 10,3 giri/min."
+          },
+          "bodewadt": {
+            "title": "La corrente in salita: 1,78 invece di 2,40 mm/s",
+            "setting": "Mescolato a 30 giri/min, nell’istante in cui si mescola.",
+            "reads": "Lo strato limite esatto di Bödewadt manda in su H∞ = 1,349 volte √(νΩ); l’approssimazione lineare (di Ekman) sottostima H∞ di circa il 35 % (Davidson & Pothérat).",
+            "why": "Mostra dove il modello della pagina semplifica: manda in su 1,78 mm/s dallo strato limite, lo strato di Bödewadt 2,40 mm/s, il 26 % in meno. È ammesso il 30 %: tanto si scosta l’approssimazione lineare secondo Davidson & Pothérat."
+          },
+          "arrival": {
+            "title": "Una lamella a 9 cm: 5,86 s fino a 1 cm",
+            "setting": "Mescolato a 30 giri/min, 10 cm d’acqua; una lamella a 9 cm dal centro.",
+            "reads": "La rotazione dell’acqua secondo Davidson & Pothérat, la corrente all’altezza della lamella secondo la spirale di Ekman, meno 2 mm/s di attrito: dr/dt = −e^(−ζ)·sin ζ·(ωr − u_s/m(ζ)).",
+            "why": "Verifica i passi della pagina: la sua lamella, calcolata fotogramma per fotogramma, raggiunge 1 cm dopo 5,86 s, come il calcolo a mano con passi sedici volte più piccoli, uguale a 10⁻⁵.",
+            "step": "Nessuna fonte calcola una lamella. Il calcolo a mano mette insieme le fonti: ω(t) secondo Davidson & Pothérat, ζ = z_f·√(ω/ν) con δ = (ν/ω)^½, la corrente verso l’interno e^(−ζ)·sin ζ e il suo modulo m(ζ) = |1 − e^(−(1+i)ζ)| secondo la spirale di Ekman, e toglie l’attrito u_s dal modulo. Calcola dr/dt con Runge-Kutta in passi di 1/960 s."
+          }
+        }
+      },
+      "symbols": {
+        "teacup_uv": "corrente nello strato limite rispetto al fondo, trasversale e longitudinale",
+        "teacup_uvbar": "corrente sopra lo strato limite",
+        "teacup_z": "altezza sopra il fondo",
+        "teacup_d": "spessore dello strato di Ekman",
+        "teacup_nuE": "viscosità, qui quella dell’acqua",
+        "teacup_f": "parametro di Coriolis, 2Ω in una vasca che gira a Ω",
+        "teacup_nu": "viscosità cinematica dell’acqua",
+        "teacup_Omega": "rotazione, qui quella dell’acqua mescolata",
+        "teacup_T": "tempo di messa in rotazione",
+        "teacup_L": "metà altezza del recipiente fra due dischi",
+        "teacup_H": "profondità dell’acqua",
+        "teacup_Omega_t": "rotazione dell’acqua al tempo t",
+        "teacup_Omega0": "rotazione dell’acqua quando si mescola",
+        "teacup_t": "tempo da quando si è mescolato",
+        "teacup_tE": "tempo d’attrito di uno strato di Ekman lineare",
+        "teacup_eps0": "radice del numero di Ekman all’inizio",
+        "teacup_W": "profondità della vasca",
+        "teacup_winf": "corrente in salita dallo strato limite",
+        "teacup_Hinf": "corrente in salita divisa per √(νΩ)",
+        "teacup_r": "distanza della lamella dall’asse",
+        "teacup_omega": "rotazione dell’acqua",
+        "teacup_zeta": "altezza del centro della lamella divisa per lo spessore dello strato",
+        "teacup_zf": "altezza del centro della lamella sopra il fondo, 0,1 mm",
+        "teacup_us": "ciò che l’attrito toglie alla velocità della lamella",
+        "teacup_m": "modulo della corrente nello strato diviso per la velocità dell’acqua sopra"
+      }
+    }
+  }
+}

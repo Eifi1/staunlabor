@@ -11,7 +11,7 @@ from Wikipedia. The bulge's ``(C − A)/C`` was itself fitted to the measured
 precession, so ``rate`` is no test of it, only of the reckoning.
 
 The page draws the browser port (``simulate/precession.ts``), held to this engine by
-``engine-cases.json``. The expected values are the sources' own numbers.
+``simulate/cases``. The expected values are the sources' own numbers.
 """
 
 from __future__ import annotations

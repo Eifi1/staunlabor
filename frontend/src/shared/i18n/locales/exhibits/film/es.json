@@ -1,0 +1,122 @@
+{
+  "experiments": {
+    "film": {
+      "at": {
+        "rings": "Dos aros de alambre se sumergen juntos en agua jabonosa y se separan despacio. Entre ellos se tiende una película de jabón, estrechada en el centro como una cintura.",
+        "waist": "Cuanto más se separan los aros, más estrecha es la cintura. A unos dos tercios del diámetro de los aros la película cede de repente: en cada aro queda un disco plano."
+      },
+      "view": "Dos aros vistos de lado con la película de jabón entre ellos; el aro derecho se puede arrastrar o mover con las flechas",
+      "play": {
+        "title": "Separarlos",
+        "hint": "Arrastre el aro derecho a la derecha o a la izquierda, o selecciónelo con la tecla Tab y muévalo con las flechas, de centímetro en centímetro con Mayús. En discontinua, a través de la película: su cintura.",
+        "dip": "Sumergir de nuevo",
+        "ring": "Aro derecho",
+        "distance": "Distancia entre los aros",
+        "distance_hint": "De centro a centro de los aros.",
+        "radius": "Radio de los aros",
+        "radius_hint": "Los dos aros son del mismo tamaño.",
+        "thin": "Mostrar la forma estrecha",
+        "thin_hint": "A cada distancia le corresponde también una segunda película, más estrecha. Es inestable: la película de jabón nunca la adopta.",
+        "caption": "Vista lateral, a escala: aros de {{diameter}} cm de diámetro. «Sumergir de nuevo» vuelve a juntar los aros.",
+        "least": "La película tiene la menor área posible: {{area}} cm²; dos discos planos tendrían {{discs}} cm².",
+        "held": "Dos discos planos tendrían ahora menos área, {{discs}} cm² en lugar de {{area}} cm². Aun así la película se mantiene – por ahora.",
+        "torn": "Rota: en cada aro ha quedado un disco plano. Juntándolos siguen siendo discos; vuelva a sumergir los aros."
+      },
+      "figures": {
+        "neck": "Cintura (radio)",
+        "area": "Área de la película",
+        "discs": "Dos discos",
+        "tear": "Se rompe a"
+      },
+      "model": {
+        "intro": "Una película de jabón se contrae hasta la menor área que permite su borde: su energía es la tensión superficial por el área. Entre dos aros iguales sobre un eje esa superficie es un catenoide, una catenaria girada alrededor del eje – la misma curva que la de la cadena colgante del arco.",
+        "catenoid": "El radio de la película a una distancia z de su cintura; c es el radio de la cintura.",
+        "rings": "La película tiene que llegar a ambos aros: eso fija la cintura c – si la hay.",
+        "ratio": "Con t = h/(2c) queda una ecuación solo para t. Su lado derecho primero sube y luego vuelve a bajar.",
+        "peak": "Es máximo donde t·tanh t = 1, en t ≈ 1,1997: allí h/R ≈ 1,3255. Por debajo caben dos películas entre los aros, una ancha y una estrecha; por encima, ninguna.",
+        "area": "El área de la película y la de los dos discos que deja una película rota.",
+        "two": "La película ancha es estable, la estrecha no: si se la empuja, vuelve a la ancha o se rompe. A la distancia de ruptura ambas coinciden; la cintura se ha reducido entonces al 55 % del radio de los aros."
+      },
+      "symbols": {
+        "r": "radio de la película",
+        "z": "distancia a la cintura, a lo largo del eje",
+        "c": "radio de la cintura",
+        "R": "radio de los aros",
+        "h": "distancia entre los aros",
+        "t": "media distancia entre los aros, en radios de la cintura",
+        "hmax": "la mayor distancia a la que una película con cintura alcanza los aros",
+        "A": "área de la película",
+        "discs": "área de los dos discos"
+      },
+      "sweet": {
+        "least": "El truco: la película siempre se contrae hasta la menor área que puede alcanzar. A partir de 1,055 radios, con aros de 5 cm a partir de 5,28 cm, dos discos planos tendrían menos área. Pero para llegar allí la película tendría que crecer primero: por eso se mantiene.",
+        "tear": "A partir de 1,3255 radios, con aros de 5 cm a partir de 6,63 cm, ninguna película con cintura alcanza ya ambos aros. La cintura se estrangula y la película salta a los dos discos. Justo antes tiene una quinta parte más de área que ellos.",
+        "equal_tile": "Discos menores desde h/R",
+        "tear_tile": "Se rompe desde h/R",
+        "t_tile": "t con t·tanh t = 1",
+        "seen": "Así ocurre también con películas reales: Ito y Sato (2010) filmaron cómo el salto a los discos no se produce donde estos tendrían menos área. La película aguanta hasta poco antes de la distancia de ruptura y luego se estrangula en un instante."
+      },
+      "chart": {
+        "hint": "El área de la película frente a la de los dos discos, según la distancia entre los aros: la película ancha y estable, la estrecha e inestable, y los discos. Donde las dos películas se encuentran terminan las curvas: allí se rompe la película.",
+        "wide": "película ancha (estable)",
+        "thin": "película estrecha (inestable)",
+        "discs": "dos discos",
+        "area": "área / dos discos",
+        "distance": "distancia / radio del aro"
+      },
+      "computed": {
+        "system": "Para cada distancia la página busca t partiendo un intervalo por la mitad una y otra vez, una vez a la izquierda y otra a la derecha del máximo en t·tanh t = 1, y de ahí calcula la cintura y el área. Aquí nada avanza en el tiempo: la mano fija la distancia. Se calcula en su navegador, con las mismas fórmulas que el motor de cálculo del sitio.",
+        "left_out": "Se omite: la gravedad, que hace combarse un poco una película real; el grosor de la película, su escurrido y que a veces estalle antes de tiempo; el alambre de los aros, aquí una línea; y cómo se estrangula la cintura cuando ya no tiene apoyo."
+      }
+    },
+    "checks": {
+      "cases": {
+        "film": {
+          "tear": {
+            "title": "La distancia de ruptura",
+            "setting": "Aros de 5 cm de radio, a 6,5 cm: siga separando el aro derecho.",
+            "reads": "La mayor distancia a la que y₀ = a·cosh(x₀/a) todavía tiene solución está en u = coth u; allí h/R = 2x₀/y₀ = 2·csch u.",
+            "why": "Comprueba dónde la página hace romperse la película: a 1,32549 radios, a 6,6274 cm con aros de 5 cm – bisecada sobre la propia respuesta de la página, no leída de su constante."
+          },
+          "critical_area": {
+            "title": "El área justo antes de romperse",
+            "setting": "Aros de 5 cm de radio, a 6,6 cm, cerca de la distancia de ruptura.",
+            "reads": "A la distancia de ruptura la cintura está en a = R/cosh u; la fórmula del área de Ito y Sato da allí el área, frente a los 2πR² de los dos discos.",
+            "why": "Comprueba el área que la página da a la película donde más importa: 1,19968 veces los dos discos, el propio número u."
+          },
+          "flat": {
+            "title": "A un radio de distancia: la película ancha",
+            "setting": "Aros de 5 cm de radio, a 5 cm.",
+            "reads": "Con x₀ = ½ e y₀ = 1, 1 = a·cosh(1/(2a)) tiene dos soluciones. La plana, a = 0,8483…, tiene el área A = 5,9917…; con aros de 5 cm cada área es 25 cm² veces mayor.",
+            "why": "Comprueba el área de la película que muestra la página: 149,795 cm², recalculada con el ejemplo de MathWorld."
+          },
+          "deep": {
+            "title": "A un radio de distancia: la película estrecha",
+            "setting": "Aros de 5 cm de radio, a 5 cm; active la forma estrecha.",
+            "reads": "La solución profunda, a = 0,2350…, es la película estrecha con mayor área, A = 6,8456…: no es un mínimo.",
+            "why": "Comprueba la forma estrecha en discontinua de la página: su cintura de 1,1755 cm con aros de 5 cm."
+          },
+          "equal": {
+            "title": "Desde dónde dos discos tendrían menos área",
+            "setting": "Aros de 5 cm de radio, a 5,4 cm, justo después.",
+            "reads": "El área de la película igual a la de dos discos: u·√(u² − 1) + cosh⁻¹u − u² = 0 con u = y₀/a; entonces h/R = 2·cosh⁻¹(u)/u.",
+            "why": "Comprueba dónde la página pasa de «la menor área posible» a «Dos discos planos tendrían ahora menos área»: a 1,05539 radios, a 5,2770 cm con aros de 5 cm."
+          }
+        }
+      },
+      "symbols": {
+        "film_u_tear": "u = x₀/a a la mayor distancia",
+        "film_u_equal": "u = y₀/a, el radio de los aros en radios de la cintura",
+        "film_x0": "media distancia entre los aros",
+        "film_y0": "radio de los aros",
+        "film_R": "radio de los aros",
+        "film_hmax": "la mayor distancia con película",
+        "film_h0": "distancia a la que película y discos tienen la misma área",
+        "film_a": "radio de la cintura",
+        "film_A": "área de la película",
+        "film_S": "área de la película",
+        "film_Abar": "área de la película entre la de los dos discos"
+      }
+    }
+  }
+}

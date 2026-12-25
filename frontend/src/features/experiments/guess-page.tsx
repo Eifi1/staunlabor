@@ -11,6 +11,7 @@ import { NumberField } from "@/shared/ui/number-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/guess";
 import { ExhibitFrame } from "./exhibit-frame";
 import { GuessComputed, GuessModel, GuessTrick, JAR_NAMES } from "./guess-sections";
 import { GEOMETRIC_HUE, GuessesView, JarView, MEAN_HUE, MEDIAN_HUE, READER_HUE } from "./guess-views";
@@ -79,6 +80,7 @@ export function GuessPage() {
   return (
     <ExhibitFrame
       exhibit="guess"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.guess.at.jar")}</p>

@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "slingshot": {
+      "at": {
+        "probe": "Une sonde spatiale dérive vers Jupiter, moteur éteint. La planète l’attire, elle accélère, tourne autour et s’éloigne. Voyager 2 l’a fait en 1979 et voyageait ensuite autour du Soleil environ deux fois plus vite qu’avant.",
+        "puzzle": "C’est étrange : ce que la sonde gagne en tombant, elle le reperd en s’éloignant, car Jupiter l’attire toujours. Vue de Jupiter, elle repart aussi vite qu’elle est venue. Et pourtant il en reste quelque chose.",
+        "you": "Vous voyez ici le même vol deux fois : à gauche comme si Jupiter était immobile, à droite tel qu’on le voit du Soleil. Faites passer la sonde derrière Jupiter, puis devant."
+      },
+      "view_flight": "Le même survol deux fois : à gauche Jupiter est immobile, à droite il avance vers la droite ; dessous, la vitesse de la sonde",
+      "view_speed": "La vitesse de la sonde au fil des jours, vue de Jupiter et du Soleil",
+      "view_trick": "Flèches : la vitesse de Jupiter et, à sa pointe, celle de la sonde avant et après, toutes deux jusqu’au même cercle",
+      "scene": {
+        "planet": "Vu de Jupiter",
+        "sun": "Vu du Soleil"
+      },
+      "chart": {
+        "axis": "jours avant et après le point le plus proche",
+        "caption": "La courbe symétrique est la vitesse vue de Jupiter, l’autre celle vue du Soleil, en km/s. En tirets : la vitesse vue du Soleil, longtemps avant et longtemps après."
+      },
+      "play": {
+        "title": "Faites passer la sonde près de Jupiter",
+        "hint": "Déplacez la visée derrière ou devant Jupiter et comparez la vitesse avant et après.",
+        "caption": "Même échelle à gauche et à droite ; seuls Jupiter et la sonde sont dessinés trop grands. En tirets : le trajet sans l’attraction de Jupiter. En bas, la vitesse à cet instant.",
+        "behind": "Par derrière",
+        "front": "Par devant",
+        "aim": "Visée à côté de Jupiter",
+        "mkm": "mio de km",
+        "aim_hint": "À quelle distance du centre de Jupiter la sonde vise. Au-dessus de zéro : derrière Jupiter ; au-dessous : devant. Près de zéro, elle le percute.",
+        "speed": "Vitesse d’arrivée",
+        "speed_hint": "À quelle vitesse la sonde approche de Jupiter, très loin et vue de Jupiter.",
+        "angle": "Direction d’arrivée",
+        "angle_hint": "L’angle entre la direction de vol de Jupiter et celle de la sonde, vu de Jupiter. Au-delà de 90°, elle arrive de face.",
+        "before_tile": "Avant, vu du Soleil",
+        "after_tile": "Après, vu du Soleil",
+        "turn_tile": "Déviée de",
+        "nearest_tile": "Point le plus proche, depuis le centre",
+        "nearest_note": "{{radii}} rayons de Jupiter",
+        "peak_tile": "Vitesse maximale, vue de Jupiter",
+        "planet_loses": "Jupiter ralentit de",
+        "planet_gains": "Jupiter accélère de",
+        "planet_note": "pour une sonde d’une tonne",
+        "status": {
+          "gained": "Le point le plus proche est du côté arrière de Jupiter : la sonde arrive à {{before}} km/s et repart à {{after}} km/s. Elle a gagné de la vitesse.",
+          "lost": "Le point le plus proche est du côté avant de Jupiter : la sonde arrive à {{before}} km/s et repart à {{after}} km/s. Elle a perdu de la vitesse.",
+          "same": "Le point le plus proche est sur le côté de Jupiter : la sonde repart à {{after}} km/s, aussi vite qu’elle est venue. Seule sa direction a changé.",
+          "hits": "Visée trop proche : la sonde plonge dans les nuages de Jupiter."
+        }
+      },
+      "trick": {
+        "planet": "Jupiter {{speed}} km/s",
+        "before": "avant {{speed}} km/s",
+        "after": "après {{speed}} km/s"
+      },
+      "sweet": {
+        "train": "La NASA l’explique avec une balle et un train. Quelqu’un lance une balle à 30 contre un train qui arrive à 50. Le conducteur la voit arriver à 80 et rebondir à 80. Vue du quai, elle repart à 80 + 50 = 130. Jupiter est le train, sauf qu’il attire la sonde au lieu de la heurter.",
+        "arrows": "La sonde tire donc sa vitesse de Jupiter, parce qu’il se déplace. Vu de Jupiter, le survol ne change que la direction : la flèche de la sonde tourne sur un cercle. Vue du Soleil, la flèche de Jupiter s’y ajoute, et la somme s’allonge ou se raccourcit. Si la sonde passe derrière Jupiter, il l’entraîne vers l’avant ; si elle passe devant, il la retient.",
+        "caption": "Le vol du début de la page. À l’horizontale, la vitesse de Jupiter ; à sa pointe, celle de la sonde vue de Jupiter : en tirets avant, en trait plein après. De l’origine au cercle : la vitesse vue du Soleil.",
+        "payer": "Rien n’est gratuit. Jupiter ralentit, de 6·10⁻²¹ m/s pour une sonde d’une tonne. À cette vitesse, on avancerait d’un cinquième de millimètre en un milliard d’années."
+      },
+      "model": {
+        "intro": "Vue de Jupiter, la sonde vient de loin, est attirée et repart au loin. Seul Jupiter tire. Son trajet est alors une hyperbole, une courbe ouverte aux deux bouts droits.",
+        "path": "La vitesse et la visée fixent tout le trajet : a est son échelle, e dit à quel point il est ouvert, et il en découle à quelle distance la sonde s’approche.",
+        "turn": "La sonde est déviée de cet angle : d’autant plus qu’elle vise près et qu’elle arrive lentement.",
+        "path_numbers": "Au début de la page, a = 2,19 millions de km et e = 1,33. La sonde s’approche à 722 000 km du centre de Jupiter, soit dix rayons de Jupiter, y file à 20,2 km/s et est déviée de 98°.",
+        "sun": "Mais Jupiter vole lui-même autour du Soleil, à 12,7 km/s. Pour ce bref survol, le modèle prend son trajet pour droit.",
+        "sum": "Vues du Soleil, les flèches de Jupiter et de la sonde s’ajoutent, avant et après. La flèche de la sonde garde sa longueur et pointe seulement ailleurs.",
+        "gain": "C’est l’énergie de mouvement que gagne chaque kilogramme de la sonde. Ce qui compte, c’est où se trouve le point le plus proche : juste derrière Jupiter, φ = 0 et le gain est le plus grand pour une même déviation ; sur le côté il est nul ; devant, il devient une perte.",
+        "gain_numbers": "Au début de la page, le point le plus proche n’est qu’à 8° de juste derrière. La flèche de la sonde change de 11,4 km/s, dont 11,3 dans le sens de Jupiter, et chaque kilogramme gagne 144 millions de joules. Si elle vise 4,8 millions de km devant Jupiter, la sonde repart à seulement 5,1 km/s.",
+        "loss": "La quantité de mouvement que la sonde gagne dans le sens de Jupiter, Jupiter la perd. Comme il a bien plus de masse, cela ne se remarque pas.",
+        "loss_numbers": "Jupiter a 1,9·10²⁷ kg. Une tonne qui gagne 11,3 km/s le freine de 6·10⁻²¹ m/s.",
+        "voyager": "Le modèle est Voyager 2 le 9 juillet 1979, légèrement arrondi. Selon les données d’orbite du JPL de la NASA, elle volait autour du Soleil à 10,0 km/s 30 jours avant et à 19,9 km/s 30 jours après. Aux mêmes jours, le calcul donne 9,6 et 20,2 km/s ; il lui manque surtout l’attraction du Soleil. Les 9,7 et 19,5 km/s de la page valent loin de Jupiter, là où lui non plus ne tire plus."
+      },
+      "computed": {
+        "system": "Une équation différentielle du second ordre : l’accélération pointe vers Jupiter et diminue avec le carré de la distance.",
+        "kepler": "On connaît la solution de cette équation. Le temps donne le nombre auxiliaire H, et H donne le lieu.",
+        "solved": "La première équation ne se résout pas en H. La page trouve H pour chaque image en quelques pas de la méthode de Newton. Un test recalcule les mêmes trajets avec la méthode de Runge-Kutta, par petits pas de temps.",
+        "left_out": "Sont laissés de côté l’attraction du Soleil, les lunes de Jupiter, son aplatissement et la troisième dimension : la trajectoire de Voyager était inclinée de 6° par rapport à la direction de Jupiter. Au début de la page, le vol montré dure 16 jours ; à ses extrémités, Jupiter tire encore nettement, et les courbes y restent donc à côté des tirets."
+      },
+      "symbols": {
+        "a": "échelle de l’hyperbole",
+        "GM": "attraction de Jupiter : constante de gravitation fois masse, 1,267·10⁸",
+        "v": "vitesse de la sonde très loin, vue de Jupiter",
+        "e": "excentricité : à quel point l’hyperbole est ouverte, au moins 1",
+        "B": "visée : à quelle distance du centre de Jupiter la sonde passerait sans attraction",
+        "rmin": "distance du point le plus proche au centre de Jupiter",
+        "delta": "angle dont la sonde est déviée",
+        "w": "vitesse de la sonde vue du Soleil, avant et après",
+        "u": "vitesse de Jupiter autour du Soleil, 12,7 km/s",
+        "vv": "vitesse de la sonde vue de Jupiter, avant et après",
+        "phi": "angle entre juste derrière Jupiter et le point le plus proche",
+        "du": "changement de la vitesse de Jupiter",
+        "m": "masse de la sonde",
+        "M": "masse de Jupiter",
+        "dwx": "vitesse que la sonde gagne dans le sens de Jupiter",
+        "r": "lieu de la sonde depuis le centre de Jupiter ; r est la distance",
+        "t": "temps depuis le point le plus proche",
+        "H": "nombre auxiliaire, zéro au point le plus proche"
+      }
+    },
+    "checks": {
+      "cases": {
+        "slingshot": {
+          "closest": {
+            "title": "À quelle distance Voyager 2 est passée",
+            "setting": "Voyager 2 le 9 juillet 1979 : 7,616 km/s, visée 1,916 million de km derrière Jupiter.",
+            "reads": "2 184 219 km · 0,330267 = 721 375 km, comme le disent les données d’orbite du JPL.",
+            "why": "Vérifie le trajet autour de Jupiter avec la distance que donne le JPL pour le point le plus proche."
+          },
+          "turn": {
+            "title": "Déviée de 98°",
+            "setting": "Le vol du début de la page.",
+            "reads": "2 · arctan(126 686 532 / (1 920 000 · 7,6²)) = 97,6°.",
+            "why": "Vérifie la déviation avec une autre formule que celle de la page : à partir de la visée et non de l’excentricité."
+          },
+          "before": {
+            "title": "Voyager 2, un mois avant",
+            "setting": "Voyager 2 le 9 juillet 1979.",
+            "reads": "Le 10 juin 1979, elle volait autour du Soleil à 9,96 km/s selon les données d’orbite ; le modèle donne 9,59.",
+            "why": "Vérifie le modèle sur le vol réel. 5 % sont admis, car le modèle omet l’attraction du Soleil."
+          },
+          "after": {
+            "title": "Voyager 2, un mois après",
+            "setting": "Voyager 2 le 9 juillet 1979.",
+            "reads": "Le 9 août 1979, elle volait autour du Soleil à 19,93 km/s selon les données d’orbite ; le modèle donne 19,53 loin de Jupiter.",
+            "why": "Vérifie le gain sur le vol réel. 5 % sont admis : après 30 jours, Jupiter tirait encore la sonde, et le modèle omet l’attraction du Soleil."
+          },
+          "in_front": {
+            "title": "Droit contre la marche de Jupiter",
+            "setting": "Visée 4,81 millions de km devant Jupiter, vitesse et direction comme au début de la page.",
+            "reads": "La déviation est de 49° ; avec 131°, cela fait 180°. Il reste 12,749 − 7,6 = 5,149 km/s.",
+            "why": "Vérifie que passer devant freine. Déduit : quand les deux flèches s’opposent, on les soustrait.",
+            "step": "Vue de Jupiter, la vitesse reste la même, seule la direction tourne. Si elle pointe ensuite droit contre le chemin de Jupiter, la vitesse par rapport au Soleil est la différence des deux."
+          },
+          "loss": {
+            "title": "Ce que perd Jupiter",
+            "setting": "Le vol du début de la page, avec une sonde d’une tonne.",
+            "reads": "5·10⁻²⁵ km/s pour chaque km/s gagné, fois 11,33 : 5,7·10⁻²¹ m/s.",
+            "why": "Vérifie qui paie. 6 % sont admis, car la source arrondit ; la page trouve 6,0·10⁻²¹ m/s."
+          }
+        }
+      },
+      "symbols": {
+        "slingshot_dwx": "vitesse que la sonde gagne dans le sens de Jupiter",
+        "slingshot_u": "vitesse de Jupiter autour du Soleil, 12,7 km/s",
+        "slingshot_du": "changement de la vitesse de Jupiter",
+        "slingshot_B": "visée : à quelle distance du centre de Jupiter la sonde passerait sans attraction",
+        "slingshot_e": "excentricité : à quel point l’hyperbole est ouverte, au moins 1",
+        "slingshot_delta": "angle dont la sonde est déviée",
+        "slingshot_a": "échelle de l’hyperbole",
+        "slingshot_v": "vitesse de la sonde très loin, vue de Jupiter",
+        "slingshot_GM": "attraction de Jupiter : constante de gravitation fois masse, 1,267·10⁸",
+        "slingshot_rmin": "distance du point le plus proche au centre de Jupiter",
+        "slingshot_alpha": "angle entre la direction de Jupiter et la sonde qui arrive",
+        "slingshot_w": "vitesse de la sonde vue du Soleil, avant",
+        "slingshot_wp": "vitesse de la sonde vue du Soleil, après",
+        "slingshot_k": "perte par gain pour une tonne, selon Wikipédia environ 5·10⁻²⁵"
+      }
+    }
+  }
+}

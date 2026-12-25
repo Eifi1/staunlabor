@@ -1,0 +1,142 @@
+{
+  "experiments": {
+    "moire": {
+      "at": {
+        "sheets": "Zwei durchsichtige Folien, jede mit feinen schwarzen Linien im Abstand von einem Millimeter bedruckt, liegen aufeinander auf einem Leuchtkasten.",
+        "turn": "Drehen Sie die obere um ein paar Grad: Breite dunkle Streifen erscheinen, viele Linien breit, fast quer zu den Linien. Drehen Sie ein wenig weiter, rücken sie zusammen und schwenken herum.",
+        "slide": "Schieben Sie die obere Folie um ein Haar, wandern die Streifen über sie hinweg, viel weiter, als sich die Folie bewegt hat."
+      },
+      "view": "Die beiden Folien mit Linien auf dem Leuchtkasten: die untere quadratisch, die obere eine Scheibe mit Knopf und Griff",
+      "play": {
+        "title": "Zwei Folien mit Linien",
+        "hint": "Drehen Sie die obere Folie am orangen Knopf, schieben Sie sie am Griff in ihrer Mitte, oder nehmen Sie die Schieberegler. Ein Schalter zeichnet ein, wo die dunklen Streifen liegen sollten.",
+        "angle": "Drehung der oberen Folie",
+        "angle_hint": "Gegen den Uhrzeigersinn, gegenüber den Linien der unteren Folie.",
+        "slide": "Verschiebung quer zu ihren Linien",
+        "slide_hint": "Wie weit die Mitte der oberen Folie quer zu ihren eigenen Linien neben der Mitte der unteren liegt.",
+        "caption": "Die untere Folie füllt das Quadrat, die obere ist die Scheibe. Gezeichnet sind nur die Linien; die breiten Streifen macht Ihr Auge daraus. Feine Linien können ein wenig flimmern: Auch die Pixel Ihres Bildschirms sind ein Raster.",
+        "predicted": "Berechnete dunkle Streifen einzeichnen",
+        "predicted_hint": "Gestrichelte Linien dort, wo die Formel die Mitte jedes dunklen Streifens hinlegt.",
+        "back": "Obere Folie zurück in die Mitte",
+        "status_bands": "Dunkle Streifen, {{spacing}} mm auseinander.",
+        "status_none": "Keine Streifen: Die Linien liegen überall gleich aufeinander.",
+        "narrow": "Diese Streifen sind kaum breiter als die Linien, weniger als drei Linienabstände: Das Auge sieht keine breiten Streifen, und das Bild aus der Ferne gilt nicht mehr.",
+        "speedup": "Schieben Sie die obere Folie um eine ihrer Linien, {{line}} mm, rückt jeder Streifen um einen ganzen Streifen weiter, {{spacing}} mm: {{speedup}}-mal so weit."
+      },
+      "figures": {
+        "spacing": "Abstand der Streifen",
+        "angle": "Streifen zu den Linien",
+        "speedup": "Streifen wandern weiter um"
+      },
+      "change": {
+        "title": "Die Folien ändern",
+        "hint": "Drucken Sie die Linien der einen oder der anderen Folie enger oder weiter.",
+        "bottom": "Linienabstand, untere Folie",
+        "bottom_hint": "Von der Mitte einer Linie zur nächsten.",
+        "top": "Linienabstand, obere Folie",
+        "top_hint": "Ungleiche Abstände geben Streifen auch bei parallelen Folien."
+      },
+      "model": {
+        "intro": "Das Auge sieht an jeder Stelle, wie die Linien der beiden Folien aufeinanderliegen: Linie auf Linie, dann lassen die Lücken das Licht durch; Linie auf Lücke, dann ist es dunkel.",
+        "shift": "Wie weit die Linien der beiden Folien an einer Stelle auseinanderliegen, gezählt in Linien. Ist δ eine ganze Zahl, liegen Linien auf Linien: ein heller Streifen. Ist es eine halbe, deckt jede Folie die Lücken der anderen: ein dunkler Streifen.",
+        "light": "Das Licht aus der Ferne, gemittelt über einige Linien: der Teil einer Lücke, der über einer Lücke liegt. Die Linien jeder Folie sind so breit wie ihre Lücken, also ist es in einem hellen Streifen die Hälfte des Lichts des Leuchtkastens, in einem dunklen nichts.",
+        "spacing": "Von einem dunklen Streifen zum nächsten ändert sich δ um eins. Sind die Folien fast gleich, ändert es sich langsam, und die Streifen liegen weit auseinander.",
+        "special": "Zwei Fälle davon: gleiche Folien, um θ gedreht; und parallele Folien mit zwei Abständen. Dann kommen die Streifen so oft, wie sich die Linien pro Meter der beiden Folien unterscheiden: die Schwebung der beiden, so wie zwei Stimmgabeln |f₁ − f₂|-mal pro Sekunde schweben.",
+        "speedup": "Schiebt man die obere Folie um eine ihrer Linien, wächst δ überall um eins: Jeder Streifen rückt um einen ganzen Streifen weiter. Die Streifen wandern D/a₂-mal so weit wie die Folie."
+      },
+      "symbols": {
+        "delta": "wie weit die Linien der beiden Folien auseinanderliegen, in Linien",
+        "x": "quer zu den Linien der unteren Folie, von ihrer Mitte aus",
+        "xp": "quer zu den Linien der oberen Folie, von ihrer Mitte aus",
+        "a1": "Linienabstand der unteren Folie",
+        "a2": "Linienabstand der oberen Folie",
+        "t": "Licht aus der Ferne, als Anteil des Lichts des Leuchtkastens",
+        "n": "die ganze Zahl, die δ am nächsten liegt",
+        "d": "von einem dunklen Streifen zum nächsten",
+        "theta": "Drehung der oberen Folie",
+        "a": "Linienabstand beider Folien",
+        "per_m": "Linien pro Meter der beiden Folien",
+        "vb": "Geschwindigkeit der Streifen, quer zu ihnen",
+        "vf": "Geschwindigkeit der oberen Folie, quer zu ihren Linien"
+      },
+      "sweet": {
+        "bands": "Der Trick: Die Streifen sind nirgends gedruckt. Ist die obere Folie um 5° gedreht, rücken ihre Linien von denen der unteren erst alle 11.5 mm um eine ganze Linie weg. Dort liegen die Streifen: 11.5-mal so weit auseinander wie die Linien und unter 87.5° zu ihnen, fast quer.",
+        "beats": "Legen Sie zwei Folien parallel, eine mit Linien im Abstand von 1 mm, 1000 pro Meter, die andere mit 1.25 mm, 800 pro Meter. Die Streifen kommen 200-mal pro Meter, alle 5 mm: die Differenz. Es ist die Rechnung zweier Stimmgabeln, die ein wenig verschieden gestimmt sind und |f₁ − f₂|-mal pro Sekunde schweben – eine Schwebung im Raum.",
+        "speedup": "Und die Streifen rasen: Schieben Sie die obere Folie um eine Linie, 1 mm, rückt jeder Streifen um einen ganzen Streifen weiter, 11.5 mm. Drehen Sie sie von 5° auf 6°, rücken die Streifen von 11.5 auf 9.6 mm zusammen; bei 1° liegen sie 57.3 mm auseinander. Je kleiner der Unterschied der Folien, desto breiter die Streifen und desto schneller wandern sie – so macht Moiré kleinste Dehnungen sichtbar."
+      },
+      "chart": {
+        "hint": "Der Abstand der Streifen über der Drehung, für Ihre beiden Folien; Ihre Drehung ist markiert.",
+        "spacing": "Abstand der Streifen",
+        "angle": "Drehung der oberen Folie",
+        "now": "jetzt"
+      },
+      "computed": {
+        "system": "Hier ist keine Gleichung zu lösen, und nichts läuft in der Zeit ab: Das Licht an jeder Stelle ist eine geschlossene Formel dafür, wie die beiden Folien liegen. Wo die dunklen Streifen liegen, wie weit auseinander, unter welchem Winkel und wie weit sie wandern, rechnet die Seite in Ihrem Browser, mit denselben Formeln wie im Rechenkern der Seite.",
+        "drawing": "Die Zeichnung zeigt die Linien selbst, jede so breit wie die Lücke daneben, die der oberen Folie gedreht und verschoben, wie Sie es einstellen. Kein Streifen ist gezeichnet: Was Sie als Streifen sehen, mittelt Ihr Auge, wie am Exponat. Die gestrichelten Linien sind die der Formel, zum Vergleich darübergelegt.",
+        "check": "Die Tests der Seite verwischen das Licht durch die Linien beider Folien über einen Millimeter, wie ein Auge aus einem Schritt Abstand, und finden es auf ein Tausendstel beim Licht aus der Ferne, das die Formel gibt. Sie suchen die dunkelsten Stellen entlang von Linien quer zu den Streifen und vergleichen deren Abstand mit der Formel – für gedrehte, parallele, gleiche und verschobene Folien.",
+        "left_out": "Weggelassen: Das Mitteln des Auges ist als ideal angenommen. Wo die Streifen nicht viel breiter sind als die Linien, weniger als drei Linienabstände, gibt es keine breiten Streifen, und die Seite sagt es. Moirés höherer Ordnung, bei denen jede zweite oder dritte Linie auf eine trifft (Abstände nahe 2:1 oder 3:2), sind nicht in der Formel; die Schieberegler halten die Abstände zwischen 0.8 und 1.25 mm, wo sie schwach bleiben. Ausserdem: der Spalt zwischen den Folien, der die eine gegen die andere verschiebt, wenn man schräg darauf schaut; Tinte, die nicht ganz schwarz, und Folien, die nicht ganz klar sind; und das Pixelraster Ihres Bildschirms, auf dem die Zeichnung liegt."
+      }
+    },
+    "checks": {
+      "cases": {
+        "moire": {
+          "rotated": {
+            "title": "Gedreht: Abstand und Richtung der Streifen",
+            "setting": "Das Exponat: zwei Folien mit Linien im Abstand von 1 mm, die obere um 5° gedreht; die dunklen Streifen entlang einer Linie quer zu ihnen.",
+            "reads": "Zwei Muster mit demselben Abstand p, das zweite um α gedreht: Die hellen Linien stehen unter α/2 zur Senkrechten auf die Linien jedes Musters und liegen D = (p/2)/sin(α/2) auseinander.",
+            "why": "Prüft Abstand und Richtung zugleich: Die dunklen Streifen der Seite werden entlang der Linie gesucht, die die Quelle quer zu ihnen legt, und liegen 11.463 mm auseinander. Falsch gedrehte Streifen kämen entlang dieser Linie breiter heraus."
+          },
+          "parallel": {
+            "title": "Parallele Folien mit zwei Abständen",
+            "setting": "Zwei parallele Folien, Linien im Abstand von 1 mm und 1.05 mm; die dunklen Streifen entlang einer Linie quer zu den Linien.",
+            "reads": "Bei Abständen p und p + δp rücken die Linien von Linie zu Linie um δp auseinander; von einer dunklen Zone zur nächsten sind es 2d = p²/δp + p.",
+            "why": "Prüft, dass die Seite das Auseinanderrücken der Linien zählt, nicht die Linien selbst: 20 + 1 = 21 mm, wo die 21. Linie der ersten Folie auf die 20. der zweiten trifft."
+          },
+          "speedup": {
+            "title": "Verschoben: Die Streifen wandern",
+            "setting": "Wie oben; die obere Folie um 0.01 mm quer zu ihren Linien verschoben, der dunkle Streifen nahe der Mitte vorher und nachher.",
+            "reads": "Um eine ihrer Linien verschoben, gibt die obere Folie wieder dasselbe Bild, also sind die Streifen um einen Streifen gewandert: Sie wandern p_b/(p_b − p_r)-mal so schnell, in die Gegenrichtung, wenn die Linien der oberen Folie weiter auseinanderliegen.",
+            "why": "Prüft Geschwindigkeit und Richtung: Der Streifen wandert 0.2 mm, während die Folie 0.01 mm wandert, 20-mal so weit und in die Gegenrichtung: −20."
+          },
+          "inclined": {
+            "title": "Zwei Abstände, gedreht",
+            "setting": "Linien im Abstand von 1 mm unter Linien im Abstand von 1.1 mm, die obere Folie um 10° gedreht; die dunklen Streifen entlang einer Linie quer zu ihnen.",
+            "reads": "Für Linien im Abstand T_b und T_r mit den Neigungen α_b und α_r laufen die Streifen unter α_m und liegen T_m auseinander: die allgemeine Formel, aus der die beiden Fälle oben folgen.",
+            "why": "Prüft den Fall, den die Schieberegler am häufigsten treffen, zwei Abstände und eine Drehung zugleich: Die Streifen liegen 5.279 mm auseinander, unter 56.4° zu den Linien der unteren Folie."
+          },
+          "beat": {
+            "title": "Schwebung im Raum",
+            "setting": "Zwei parallele Folien, Linien im Abstand von 1 mm und 1.25 mm: 1000 und 800 Linien pro Meter; die dunklen Streifen gezählt über 10 cm.",
+            "reads": "Zwei Muster sin(k₁x) und sin(k₂x) übereinander gedruckt ergeben sin(Ax)·cos(Bx) mit B = (k₁ − k₂)/2. Zwei Töne mit f₁ und f₂ schweben f₁ − f₂ Mal pro Sekunde.",
+            "why": "Prüft, dass die Streifen die Schwebung der Linien sind: 200 dunkle Streifen pro Meter, alle 5 mm, die Differenz von 1000 und 800.",
+            "step": "In der ersten Quelle ist die Summe der beiden Muster sin(Ax) unter der Hüllkurve cos(Bx). Wie die zweite Quelle von der Schwebung sagt, wird die Hüllkurve mit der doppelten Frequenz wahrgenommen: Alle π/B = 2π/|k₁ − k₂| entlang x kommt ein Streifen. Mit k = 2π/a sind das |1/a₁ − 1/a₂| Streifen pro Meter – das f₁ − f₂ zweier Töne, mit Linien pro Meter statt Schwingungen pro Sekunde. Die Linien der Seite sind schwarz und klar, keine Wellen aus Grau; ihre dunklen Streifen kommen gleich oft."
+          }
+        }
+      },
+      "symbols": {
+        "moire_D": "Abstand der Streifen",
+        "moire_p": "Linienabstand eines Musters",
+        "moire_alpha": "Winkel, um den das zweite Muster gedreht ist",
+        "moire_2d": "von einer dunklen Zone zur nächsten",
+        "moire_dp": "um so viel liegen die Linien des zweiten Musters weiter auseinander",
+        "moire_vm": "Geschwindigkeit der Moiré-Streifen",
+        "moire_vr": "Geschwindigkeit der aufgelegten, oberen Folie",
+        "moire_pm": "Abstand der Moiré-Streifen",
+        "moire_pb": "Linienabstand der unteren Folie",
+        "moire_pr": "Linienabstand der oberen Folie",
+        "moire_Tm": "Abstand der Streifen, quer zu ihnen",
+        "moire_Tb": "Linienabstand der unteren Folie, quer zu ihren Linien",
+        "moire_Tr": "Linienabstand der oberen Folie, quer zu ihren Linien",
+        "moire_ab": "Neigung der Linien der unteren Folie",
+        "moire_ar": "Neigung der Linien der oberen Folie",
+        "moire_am": "Neigung der Streifen",
+        "moire_f3": "Grau der beiden übereinander gedruckten Muster",
+        "moire_k12": "wie schnell das Grau jedes Musters wechselt (Wellenzahlen)",
+        "moire_AB": "Mittel und halbe Differenz von k₁ und k₂",
+        "moire_x": "Ort entlang der Muster",
+        "moire_f12": "Frequenzen der beiden Töne",
+        "moire_a12": "Linienabstände der beiden Folien"
+      }
+    }
+  }
+}

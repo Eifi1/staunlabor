@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/hybrid";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HybridComputed, HybridModel, HybridTrick } from "./hybrid-sections";
 import { EyeChart, SceneView } from "./hybrid-views";
@@ -70,6 +71,7 @@ export function HybridPage() {
   return (
     <ExhibitFrame
       exhibit="hybrid"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.hybrid.at.picture")}</p>

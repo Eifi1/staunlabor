@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "vessels": {
+      "at": {
+        "fork": "Un vaisseau sanguin arrive de la gauche et se divise en deux branches. Vous décidez de la largeur de chacun des trois.",
+        "costs": "Dans un vaisseau étroit, le cœur doit pousser le sang avec beaucoup de pression. Un vaisseau large contient beaucoup de sang, et l'entretenir coûte de l'énergie au corps. Quelque part entre les deux, le vaisseau revient le moins cher. Trouverez-vous l'endroit ?",
+        "model": "Cecil D. Murray a décrit l'idée en 1926. La page montre un modèle pour des vaisseaux d'environ 1 mm de large. Elle ne dit rien d'un vaisseau précis chez une personne."
+      },
+      "view_fork": "Un vaisseau sanguin qui se divise en deux branches, avec le sang qui y coule",
+      "view_cost": "Ce que coûte le vaisseau choisi, selon sa largeur",
+      "view_drag": "La force avec laquelle le sang frotte la paroi, selon la largeur, pour deux vaisseaux",
+      "scene": {
+        "label": "{{width}} mm, frottement {{drag}} Pa"
+      },
+      "chart": {
+        "up": "Coût en µW pour 1 cm",
+        "along": "Largeur du vaisseau en mm",
+        "push": "Pompage",
+        "keep": "Entretien",
+        "sum": "Ensemble",
+        "caption": "Ce que coûte 1 cm du vaisseau choisi, pour le sang qu'il transporte. Le point est votre largeur. Si elle coûte plus que l'image ne montre, il se place au bord supérieur."
+      },
+      "drag": {
+        "up": "Frottement sur la paroi en Pa",
+        "along": "Largeur du vaisseau en mm",
+        "narrow": "trop étroit : élargir",
+        "wide": "trop large : rétrécir",
+        "caption": "Ligne vive : un vaisseau avec 2,5 mL par minute. Ligne pâle : une branche avec la moitié. Chacun revient le moins cher là où il croise la ligne en tirets."
+      },
+      "play": {
+        "title": "Chercher la largeur la moins chère",
+        "hint": "Choisissez un vaisseau et changez sa largeur jusqu'à ce que sa paroi devienne verte. Puis passez au suivant. Les boutons au-dessous règlent les trois d'un coup.",
+        "vessel": "Quel vaisseau ?",
+        "parts": {
+          "trunk": "Tronc",
+          "upper": "Branche du haut",
+          "lower": "Branche du bas"
+        },
+        "rules_label": "Régler les trois largeurs selon une règle",
+        "rules": {
+          "cubes": "La moins chère (3)",
+          "coronary": "Comme au cœur (2,39)",
+          "squares": "Même section (2)"
+        },
+        "half": "Moitié",
+        "width": "Largeur",
+        "width_hint": "Le diamètre intérieur du vaisseau choisi.",
+        "flow": "Sang dans le tronc",
+        "flow_hint": "Cette quantité passe quelle que soit la largeur des vaisseaux. Le modèle garde le débit fixe.",
+        "share": "Dont vers la branche du haut",
+        "share_hint": "Le reste passe par la branche du bas.",
+        "caption": "Paroi ocre : trop étroit. Paroi bleue : trop large. Paroi verte : la largeur la moins chère. Les points vont 40 fois moins vite que le sang, les très rapides encore moins vite.",
+        "fork_title": "La bifurcation",
+        "push_tile": "Pompage",
+        "keep_tile": "Entretien du sang",
+        "drag_tile": "Frottement sur la paroi",
+        "speed_tile": "Vitesse du sang",
+        "drop_tile": "Perte de pression",
+        "drop_note": "{{times}} fois celle de la largeur la moins chère",
+        "trunk_cube_tile": "Largeur du tronc au cube",
+        "branch_cubes_tile": "Largeurs des branches au cube, additionnées",
+        "exponent_tile": "Exposant de la bifurcation",
+        "no_exponent": "aucun : une branche est aussi large que le tronc, ou plus",
+        "status": {
+          "narrow": "{{name}} : largeur trop petite. Le pompage est trop cher, le centimètre coûte {{more}} % de plus que nécessaire. Le sang frotte la paroi avec {{drag}} Pa.",
+          "wide": "{{name}} : largeur trop grande. L'entretien est trop cher, le centimètre coûte {{more}} % de plus que nécessaire. Le sang frotte la paroi avec {{drag}} Pa.",
+          "best": "{{name}} : la largeur la moins chère. Le sang frotte la paroi avec {{drag}} Pa.",
+          "fork": "Toute la bifurcation coûte {{more}} % de plus que nécessaire.",
+          "fork_best": "Les trois sont justes : les cubes des largeurs des branches donnent à peu près le cube de celle du tronc."
+        }
+      },
+      "sweet": {
+        "feel": "Aucun vaisseau ne connaît le plan de tout le réseau. Dans le modèle, il n'en a pas besoin. À la largeur la moins chère, le sang frotte toutes les parois avec la même force, ici 1,5 Pa, qu'il en passe beaucoup ou peu. Une règle suffit donc : s'il frotte plus fort, élargis-toi. S'il frotte moins, rétrécis.",
+        "answer": "Dans les vraies artères aussi, le frottement compte beaucoup dans leur largeur, sur le moment et à la longue. Les expériences l'ont bien établi. Mais il n'y est pas partout le même. Chez l'être humain, on a mesuré en moyenne 1,1 à 1,3 Pa dans la carotide, 0,3 à 0,5 Pa dans les artères du bras et de la cuisse ; chez des animaux, environ 1 à 5 Pa dans les plus petites artères.",
+        "nearly": "Un vaisseau n'a pas à tomber juste, car la courbe est plate autour du point le moins cher. Une analyse de 18 études a trouvé pour les artères du cœur l'exposant 2,39 au lieu de 3. Si le sang se partage en deux moitiés, une branche est alors 0,75 fois aussi large que le tronc au lieu de 0,79 fois. Dans ce modèle, une telle bifurcation ne coûte que 0,8 % de plus que la moins chère."
+      },
+      "model": {
+        "intro": "Chaque tronçon de vaisseau coûte deux fois : le sang doit y passer, et le sang qu'il contient doit être entretenu. L'un plaide pour des vaisseaux larges, l'autre pour des vaisseaux étroits.",
+        "cost": "À gauche, la puissance du pompage, selon la loi de Hagen et Poiseuille ; à droite, celle de l'entretien du sang. Le pompage devient moins cher avec la puissance quatre de la largeur, l'entretien plus cher avec son carré.",
+        "prices": "Le sang est pris à 3,5 mPa·s. Ce que coûte son entretien est supposé ici : λ est choisi pour que le frottement le moins cher soit de 1,5 Pa, la valeur que Reneman et Hoeks donnent comme celle de la théorie. Cela fait 643 W/m³. Les rapports des largeurs n'en dépendent pas.",
+        "best": "Le vaisseau est le moins cher là où l'entretien coûte exactement deux fois plus que le pompage. Le débit croît alors avec le cube de la largeur : huit fois plus de sang ne demande qu'un vaisseau deux fois plus large.",
+        "flat": "Pour 2,5 mL par minute, c'est 1,00 mm ; pour la moitié, 0,79 mm. Un cinquième trop étroit coûte 24 % de plus, un cinquième trop large 12 % de plus.",
+        "cubes": "Ce qui arrive par le tronc continue par les branches. Si les trois sont à leur largeur la moins chère, les cubes des largeurs des branches donnent ensemble le cube de celle du tronc. C'est la loi de Murray.",
+        "drag": "C'est la force avec laquelle le sang frotte chaque mètre carré de paroi. À la largeur la moins chère, le débit disparaît de la formule : le frottement est le même dans chaque vaisseau.",
+        "measured": "La loi ne vaut pas pour tout le corps. Reneman et Hoeks concluent de mesures que l'exposant change, peut-être de 2 dans les grandes artères à environ 3 dans les plus petites. Avec l'exposant 2, la section reste la même, et la vitesse aussi.",
+        "plants": "Les plantes aussi conduisent l'eau dans des tubes. Katherine McCulloh et ses coauteurs ont trouvé un accord général avec la loi dans des feuilles composées et des plantes grimpantes. Dans le bois des conifères, ils n'en ont pas trouvé : là, les tubes soutiennent aussi l'arbre.",
+        "half": "Deux fois moins large au même débit veut dire 16 fois plus de pression perdue par centimètre. Ce vaisseau coûte alors 5,5 fois plus que le moins cher. Dans un corps, le débit ne reste pas forcément le même.",
+        "heart": "Pourquoi le sang coule aussi entre deux battements :",
+        "lung": "Des tubes qui bifurquent encore et encore, avec de l'air au lieu de sang :",
+        "tree": "Comment l'eau monte dans les tubes du bois :"
+      },
+      "computed": {
+        "closed": "Pour chaque vaisseau, des formules toutes faites suffisent, sans pas de temps. On calcule 1 cm du tronc et de chaque branche.",
+        "exponent": "Pour trois largeurs, la page cherche, en coupant sans cesse l'intervalle en deux, l'exposant x qui fait tomber le compte juste. À l'inverse, un exposant fixe la largeur d'une branche selon sa part du sang. C'est ainsi que les trois boutons règlent les branches.",
+        "assumed": "Avec les trois boutons, le tronc reçoit sa largeur la moins chère. Compte ici comme telle celle qui s'en écarte d'au plus 1,5 % ; cela coûte moins de 0,1 % de plus.",
+        "left_out": "Sont laissés de côté : le pouls, les parois élastiques, le sang qui devient plus fluide dans les vaisseaux étroits et quand il coule vite, les pertes à la bifurcation même, les tourbillons et l'angle des branches."
+      },
+      "symbols": {
+        "P": "Puissance que coûte un tronçon de vaisseau",
+        "Q": "Débit, le sang par seconde",
+        "r": "Rayon du vaisseau, la moitié de sa largeur",
+        "r_best": "Rayon le moins cher du vaisseau",
+        "l": "Longueur du tronçon",
+        "mu": "Viscosité du sang",
+        "lambda": "Puissance pour entretenir un mètre cube de sang",
+        "Q0": "Débit dans le tronc",
+        "Q12": "Débits dans les branches",
+        "d0": "Largeur du tronc",
+        "d12": "Largeurs des branches",
+        "tau": "Frottement sur la paroi (contrainte de cisaillement)",
+        "x": "Exposant de la bifurcation"
+      }
+    },
+    "checks": {
+      "cases": {
+        "vessels": {
+          "cost": {
+            "title": "Ce que coûte un tronc de 1,4 mm",
+            "setting": "2,5 mL par minute, le tronc large de 1,4 mm.",
+            "reads": "La somme telle que Wikipédia l'écrit d'après Murray : 0,64 µW pour le pompage et 9,90 µW pour l'entretien, ensemble 10,54 µW par centimètre.",
+            "why": "Vérifie les deux coûts d'un vaisseau."
+          },
+          "drag": {
+            "title": "Partout le même frottement",
+            "setting": "2,5 mL par minute, les trois vaisseaux à leur largeur la moins chère.",
+            "reads": "Alarcón, Byrne et Maini : le frottement est la racine de l'entretien fois la viscosité. Avec 643 W/m³ et 3,5 mPa·s, cela fait 1,5 Pa.",
+            "why": "Vérifie le frottement dans la branche du haut, qui ne transporte que la moitié du sang."
+          },
+          "young": {
+            "title": "Deux branches égales : 1,26",
+            "setting": "2,5 mL par minute, la moitié dans chaque branche.",
+            "reads": "La règle de Thomas Young, du début du XIXe siècle : à deux branches égales correspond un tronc plus large de la racine cubique de 2, soit 1,26 fois.",
+            "why": "Vérifie le rapport des largeurs les moins chères."
+          },
+          "half": {
+            "title": "Deux fois moins large : 16 fois la pression",
+            "setting": "2,5 mL par minute, le tronc à 0,498 mm, la moitié de la largeur la moins chère.",
+            "reads": "La résistance diminue avec la puissance quatre du rayon. À la moitié de la largeur, elle est 16 fois plus grande.",
+            "why": "Vérifie la perte de pression.",
+            "step": "Au même débit, la perte de pression augmente autant de fois que la résistance. 1 divisé par ½ à la puissance 4 donne 16."
+          },
+          "least": {
+            "title": "Le point le plus bas, trouvé en essayant",
+            "setting": "2,5 mL par minute, le tronc à sa largeur la moins chère de 0,997 mm.",
+            "reads": "À la main, on essaie des largeurs et on resserre l'intervalle encore et encore. Rien ne descend sous 7,52 µW par centimètre.",
+            "why": "Vérifie que la largeur la moins chère l'est vraiment et que le pompage y compte pour un tiers.",
+            "step": "La page prend trois fois le coût du pompage à sa largeur la moins chère. Ce ne peut être le point le plus bas que si l'entretien y coûte exactement le double."
+          },
+          "coronary": {
+            "title": "Une bifurcation comme au cœur",
+            "setting": "2,5 mL par minute, moitié-moitié, le tronc de 0,997 mm et les branches de 0,746 mm.",
+            "reads": "Une analyse de 18 études a trouvé l'exposant 2,39 pour les artères du cœur. Dans ce modèle, une telle bifurcation coûte 0,81 % de plus que la moins chère.",
+            "why": "Vérifie le surcoût de toute la bifurcation.",
+            "step": "Les branches sont 2 à la puissance −1/2,39 fois aussi larges que le tronc, soit 0,748 fois. La formule du coût donne une somme pour elles et une pour la bifurcation la moins chère ; on compare les deux."
+          }
+        }
+      },
+      "symbols": {
+        "vessels_P": "Puissance que coûte un tronçon de vaisseau",
+        "vessels_Pmin": "Puissance la plus petite",
+        "vessels_l": "Longueur du tronçon",
+        "vessels_Q": "Débit, le sang par seconde",
+        "vessels_r": "Rayon du vaisseau",
+        "vessels_mu": "Viscosité du sang",
+        "vessels_lambda": "Puissance pour entretenir un mètre cube de sang",
+        "vessels_tau": "Frottement sur la paroi (contrainte de cisaillement)",
+        "vessels_d0": "Largeur du tronc",
+        "vessels_d1": "Largeur d'une branche",
+        "vessels_p": "Perte de pression à la largeur la moins chère",
+        "vessels_ph": "Perte de pression à la moitié de la largeur",
+        "vessels_k": "Surcoût de la bifurcation"
+      }
+    }
+  }
+}

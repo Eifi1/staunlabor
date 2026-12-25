@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "codon": {
+      "at": {
+        "strand": "Devant vous, une bande de 60 lettres, et il n’y en a que quatre différentes : U, C, A et G. C’est le début d’un vrai plan, celui d’une partie de l’hémoglobine, le rouge du sang. La cellule le lit par mots de trois lettres, sans intervalle, et ajoute pour chaque mot une brique à une chaîne, un acide aminé.",
+        "typo": "Échangez une lettre : dans environ un cas sur quatre, la chaîne reste la même, le plus souvent à la dernière lettre d’un mot. Enlevez-en une : tous les mots suivants sont alors différents. Enlevez-en trois, et le reste est de nouveau juste.",
+        "history": "C’est ainsi que Francis Crick, Leslie Barnett, Sydney Brenner et Richard Watts-Tobin ont trouvé les groupes de trois en 1961. Ils ajoutaient des lettres dans un gène d’un virus ou en enlevaient. Avec une, le gène était souvent inutilisable ; avec trois, il fonctionnait de nouveau."
+      },
+      "view_strand": "La bande, mot par mot, et sous chaque mot lu sa brique",
+      "view_table": "Le tableau des 64 mots avec leurs briques",
+      "view_heap": "Des codes tirés au sort, empilés selon ce qu’y coûte une lettre fausse, et la place du vrai",
+      "view_lengths": "Combien il y a de mots d’une, deux et trois lettres, face aux 21 qu’il faut",
+      "view_places": "Ce que font les lettres fausses à la première, à la deuxième et à la troisième place d’un mot",
+      "strand": {
+        "caption": "Au-dessus de chaque mot, son numéro ; en dessous, sa brique avec l’abréviation usuelle. Teinte forte : la brique aime l’eau. Bord épais : elle est nouvelle dans la chaîne. ■ : fin. Ce qui est pâle, la cellule ne le lit plus."
+      },
+      "table": {
+        "word": "{{word}} signifie {{block}}. Sur neuf fautes : {{same}} sans effet, {{other}} avec une autre brique, {{stop}} avec arrêt.",
+        "caption": "À gauche la première lettre, en haut la deuxième. Cadre épais : le mot choisi. Fin : les neuf mots qu’une faute en fait ; = même sens, ≠ une autre brique, ■ arrêt."
+      },
+      "heap": {
+        "title": "Et si l’on tirait le tableau au sort ?",
+        "hint": "Les mots qui ont le même sens restent les mêmes. Quelle brique va avec quel groupe, le sort en décide.",
+        "more": "En tirer {{n}} de plus",
+        "real": "le vrai code : {{cost}}",
+        "axis": "ce que coûte en moyenne une lettre fausse",
+        "caption": "Chaque barre : des codes tirés au sort de coût à peu près égal. En tirets : le vrai. Plus à gauche veut dire qu’une faute amène en moyenne une brique plus semblable.",
+        "some": "Sur {{drawn}} codes tirés au sort, meilleurs que le vrai : {{better}}.",
+        "none": "Sur {{drawn}} codes tirés au sort, aucun n’est meilleur que le vrai.",
+        "real_tile": "Coût dans le vrai code",
+        "mean_tile": "moyenne des codes tirés"
+      },
+      "play": {
+        "title": "Un plan et sa chaîne",
+        "hint": "Choisissez une lettre, sur la bande ou avec le curseur, et changez-la. Lancée, la bande se lit mot par mot ; « +1 » lit un mot.",
+        "original": "Bande d’origine",
+        "step": "Lire un mot",
+        "place": "La lettre choisie",
+        "place_hint": "Comptée depuis le début. Le mot de départ AUG reste tel quel.",
+        "letter": "Ici se trouve",
+        "lose": "Enlever",
+        "double": "Doubler",
+        "chain_tile": "Briques dans la chaîne",
+        "kept_tile": "dont comme avant",
+        "kept_note": "sur les {{n}} d’origine, comptées par l’avant et par l’arrière",
+        "silent_tile": "Fautes sans effet",
+        "silent_note": "sur neuf, dans le mot de la lettre choisie",
+        "status": {
+          "start": "La bande est lue dès que vous démarrez.",
+          "reading": "Mot {{i}} : {{word}} signifie {{block}}.",
+          "original": "La bande d’origine : {{n}} mots, {{n}} briques. Changez une lettre.",
+          "same": "La bande est une autre, la chaîne la même : les {{n}} briques sont comme avant.",
+          "one": "Le mot {{i}} est un autre : {{new}} au lieu de {{old}}. Toutes les autres briques sont comme avant.",
+          "stop": "Le mot {{i}}, {{word}}, signifie maintenant la fin. La chaîne s’arrête après {{n}} briques.",
+          "shift_stop": "Les groupes de trois sont décalés, et le mot {{i}}, {{word}}, signifie par hasard la fin : la chaîne se termine après {{n}} briques.",
+          "shift": "Les groupes de trois sont décalés. Seules les {{n}} premières briques sont comme avant.",
+          "several": "À l’avant {{front}} et à l’arrière {{back}} briques sont comme avant. Entre les deux : nouvelles {{fresh}}, autrefois {{gone}}."
+        }
+      },
+      "blocks": {
+        "A": "alanine",
+        "R": "arginine",
+        "N": "asparagine",
+        "D": "acide aspartique",
+        "C": "cystéine",
+        "Q": "glutamine",
+        "E": "acide glutamique",
+        "G": "glycine",
+        "H": "histidine",
+        "I": "isoleucine",
+        "L": "leucine",
+        "K": "lysine",
+        "M": "méthionine",
+        "F": "phénylalanine",
+        "P": "proline",
+        "S": "sérine",
+        "T": "thréonine",
+        "W": "tryptophane",
+        "Y": "tyrosine",
+        "V": "valine",
+        "stop": "la fin de la chaîne"
+      },
+      "model": {
+        "intro": "La bande est de l’ARN messager, une copie tirée du patrimoine génétique ; dans l’ADN, il y a un T à la place du U. Un mot de trois lettres s’appelle un codon. Quel mot signifie quel acide aminé, le tableau ci-dessus le dit, et il vaut, à peu d’exceptions près, pour tout ce qui vit.",
+        "length": "Quatre lettres donnent 4ⁿ mots de n lettres. Il en faut 21 : pour vingt briques et pour la fin.",
+        "length_numbers": "Avec deux lettres, il y a 16 mots, trop peu. Avec trois, 64 : assez, et 43 de plus qu’il n’en faut. Cela dit pourquoi deux ne suffisent pas, non comment on en est venu à trois.",
+        "frame": "La cellule ne met pas les intervalles, elle ne fait que compter jusqu’à trois. S’il manque v lettres avant, le mot k commence v lettres plus loin sur l’ancienne bande.",
+        "frame_numbers": "S’il en manque une, chaque mot suivant commence par la deuxième lettre d’un ancien. S’il en manque trois, il commence de nouveau par une première : c’est simplement l’ancien mot suivant. Sur cette bande, la lecture décalée d’une lettre tombe sur un mot de fin au plus tard au 19ᵉ mot, sauf si la lettre manque tout à la fin.",
+        "count": "61 mots signifient une brique. Dans chacun, à trois places, peut se trouver l’une de trois lettres fausses. Tous ces cas se laissent passer en revue.",
+        "count_numbers": "134 des 549 fautes, 24 sur cent, ne changent rien. 392 amènent une autre brique, 23 arrêtent la chaîne. Sur la bande ci-dessus, 44 sur 171 sont sans effet. Ici, chaque faute compte autant ; dans la nature, certaines sont plus fréquentes.",
+        "cost": "Une autre brique peut être semblable ou étrangère. David Haig et Laurence Hurst l’ont mesuré en 1991 à son goût pour l’eau : le coût est le carré de l’écart, en moyenne sur toutes les fautes qui n’arrêtent pas la chaîne. Les fautes sans effet comptent pour 0.",
+        "cost_numbers": "Dans le vrai code, une faute coûte ainsi 5,19 en moyenne, dans les codes tirés au sort 9,41. Haig et Hurst en ont trouvé deux meilleurs sur 10 000. En 1998, Stephen Freeland et Hurst ont pondéré les fautes selon leur fréquence : c’était alors un sur un million. La sélection a-t-elle ainsi formé le code, et jusqu’où ? Ce n’est pas tranché.",
+        "limits": "Le nombre de briques ne dit pas combien une faute est grave. À la 20ᵉ lettre, un U au lieu du A change l’acide glutamique en valine, la sixième brique si l’on ne compte pas le mot de départ. Ce seul échange donne l’hémoglobine S de la drépanocytose."
+      },
+      "symbols": {
+        "n": "lettres d’un mot",
+        "p": "place sur l’ancienne bande où commence le mot k",
+        "k": "numéro du mot",
+        "v": "lettres qui manquent avant",
+        "same": "fautes sans effet",
+        "other": "fautes qui amènent une autre brique",
+        "stop": "fautes qui arrêtent la chaîne",
+        "cost": "coût moyen d’une lettre fausse",
+        "x": "exigence polaire de l’acide aminé i : son goût pour l’eau, un nombre pur",
+        "Nij": "fautes qui mènent de l’acide aminé i à j",
+        "mean": "le même coût, en moyenne sur tous les codes que le sort peut donner",
+        "xa": "exigence polaire de l’acide aminé a"
+      },
+      "computed": {
+        "system": "Il n’y a rien à intégrer, seulement à consulter et à compter. La page lit la bande du mot de départ au premier mot de fin et compare la chaîne à celle d’origine par l’avant et par l’arrière. Pour le tableau, elle passe en revue les 549 fautes.",
+        "lottery": "Pour un code tiré au sort, elle mélange les vingt acides aminés et les distribue aux vingt groupes de mots de même sens ; les trois mots de fin restent. Puis elle calcule le coût. Le tirage part d’une graine fixe, si bien que tous voient les mêmes 10 000 premiers : l’un d’eux est meilleur. Sur 300 000, il y en a 34, environ un sur 9000.",
+        "mean": "La moyenne se donne sans tirage : dans un code tiré au sort, à chaque frontière entre deux groupes, chaque paire d’acides aminés différents se rencontre aussi souvent.",
+        "left_out": "Laissé de côté : comment la cellule trouve le mot de départ et taille d’abord la copie ; comment la chaîne se replie et ce qu’elle fait ensuite ; que les mots de même sens ne sont pas partout lus aussi volontiers ; et les tableaux différents, celui des mitochondries par exemple."
+      },
+      "sweet": {
+        "three": "L’astuce a deux parties. La première : trois est le plus petit nombre avec lequel les mots suffisent.",
+        "length": "lettres : {{length}}, mots : {{n}}",
+        "lengths_caption": "En tirets : les 21 sens qu’il faut.",
+        "spare": "La seconde : les mots en trop ne sont pas vides. Ils ont le même sens que d’autres, et ceux de même sens sont le plus souvent côte à côte et diffèrent par la dernière lettre. Là, 69 fautes sur cent restent sans effet ; au milieu, aucune ; en tout, environ une sur quatre.",
+        "place": "place {{i}} : sans effet {{same}}, autre {{other}}, arrêt {{stop}}",
+        "places_caption": "183 fautes chacune. De gauche à droite : sans effet, autre brique, arrêt.",
+        "near": "Et là où la brique change, elle est souvent semblable : tous les mots avec un U au milieu signifient des briques qui fuient l’eau. À la page « Une erreur qui se trahit », une erreur est trouvée et corrigée ; ici, rien n’est trouvé, la faute coûte seulement moins."
+      }
+    },
+    "checks": {
+      "cases": {
+        "codon": {
+          "chain": {
+            "title": "Vingt mots, vingt briques",
+            "setting": "La bande d’origine.",
+            "reads": "Les 20 briques concordent avec celles que le NCBI donne pour cet ARN messager.",
+            "why": "Vérifie le tableau et la lecture par trois sur un vrai plan."
+          },
+          "sickle": {
+            "title": "Une lettre : la sixième brique",
+            "setting": "La 20ᵉ lettre est un U au lieu d’un A.",
+            "reads": "La 20ᵉ lettre fait partie du septième mot. Sans le mot de départ, c’est le sixième.",
+            "why": "Vérifie qu’un échange touche exactement la brique que nomme MedlinePlus : la valine au lieu de l’acide glutamique à la sixième place."
+          },
+          "third": {
+            "title": "Troisième lettre : 69 % sans effet",
+            "setting": "Les 61 mots, avec chacun trois lettres fausses à la troisième place.",
+            "reads": "Les fautes sans effet, divisées par toutes celles de cette place.",
+            "why": "Vérifie le compte selon la place dans le mot. La source donne des pour cent entiers."
+          },
+          "silent": {
+            "title": "134 fautes sans effet",
+            "setting": "Les 549 fautes dans les 61 mots.",
+            "reads": "Huit groupes de quatre, douze paires, les trois mots de l’isoleucine, et à la première place la leucine et l’arginine.",
+            "why": "Vérifie le compte sans passer tous les cas en revue.",
+            "step": "Dans un groupe de quatre, chacune des 4 · 3 fautes à la troisième place est sans effet ; dans une paire, il y en a 2 ; pour l’isoleucine, 3 · 2. À la première place, 4 fautes relient les mots de la leucine et 4 ceux de l’arginine."
+          },
+          "cost": {
+            "title": "Le vrai code : 5,19",
+            "setting": "Le vrai tableau.",
+            "reads": "Le carré moyen de l’écart sur toutes les fautes qui n’arrêtent pas la chaîne.",
+            "why": "Vérifie le coût d’après la valeur que la littérature donne pour le vrai code."
+          },
+          "dealt": {
+            "title": "Codes tirés au sort : 9,41 en moyenne",
+            "setting": "Les 10 000 premiers codes tirés au sort.",
+            "reads": "392 fautes sur 526 mènent à une autre brique ; là vaut le carré moyen de l’écart entre deux acides aminés.",
+            "why": "Vérifie le tirage : s’il favorisait certains acides aminés, la moyenne s’écarterait.",
+            "step": "Dans un code tiré au sort, chaque paire se trouve à chaque frontière aussi souvent. Le carré moyen sur toutes les paires est 12,63 ; fois 392/526, cela donne 9,41. On admet un demi pour cent, la dispersion de 10 000 tirages."
+          }
+        }
+      },
+      "symbols": {
+        "codon_m": "briques qui concordent",
+        "codon_a": "brique k de la chaîne",
+        "codon_b": "brique k selon le NCBI",
+        "codon_k": "numéro de la brique sans le mot de départ",
+        "codon_q": "part sans effet à la troisième place",
+        "codon_N": "fautes sans effet",
+        "codon_D": "coût moyen d’une lettre fausse",
+        "codon_x": "exigence polaire de l’acide aminé",
+        "codon_Nij": "fautes qui mènent de l’acide aminé i à j"
+      }
+    }
+  }
+}

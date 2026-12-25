@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "heatpipe": {
+      "at": {
+        "pipe": "Ante usted hay un tubo de cobre de 30 cm, cortado a lo largo. A la izquierda lo calienta un chip de ordenador, a la derecha lo enfrían unas aletas, chapas finas al aire. En el tubo no hay aire, solo un sorbo de agua y su vapor. Por dentro, la pared lleva la mecha, un fieltro de finas fibras de cobre.",
+        "play": "Levante el extremo caliente. Entonces el agua tiene que volver cuesta arriba hasta el chip. ¿A partir de qué inclinación ya no puede la mecha?"
+      },
+      "view_scene": "Un tubo cortado entre el chip y las aletas: el vapor fluye por el centro hacia el extremo frío, el agua vuelve por la mecha",
+      "view_drop": "Dos barras: la diferencia de temperatura a lo largo del tubo de calor y de la barra de cobre",
+      "view_limit": "El calor máximo que transporta el tubo según la inclinación",
+      "view_measured": "Seis límites: los del modelo frente a los medidos",
+      "scene": {
+        "chip": "chip",
+        "vapour": "vapor",
+        "water": "agua en la mecha",
+        "fins": "aletas"
+      },
+      "drop": {
+        "pipe": "Tubo de calor: {{k}} K",
+        "dry": "Tubo de calor: seco, cada vez más caliente",
+        "rod": "Barra de cobre, igual de gruesa: {{k}} K",
+        "caption": "Esta es la diferencia de temperatura que necesita el calor del chip para recorrer el tubo o la barra. Una diferencia de un kelvin (K) equivale a un grado Celsius. Para el tubo de calor se usa siempre el valor medido en horizontal en su parte central; la mecha de ambos extremos cuesta algo más."
+      },
+      "limit": {
+        "up": "Calor en W",
+        "along": "Inclinación en grados (positiva: chip arriba)",
+        "most": "lo máximo que puede",
+        "now": "calor del chip",
+        "caption": "Si el punto queda por encima de la línea, la mecha se seca."
+      },
+      "measured": {
+        "up": "Límite en el modelo, W",
+        "along": "Límite medido, W",
+        "equal": "ambos iguales",
+        "fitted": "usados para el ajuste",
+        "tested": "para comprobar",
+        "caption": "Los límites de dos tubos, en horizontal y en vertical, medidos en la Universidad de Auburn. Cuatro de ellos el modelo no los conocía."
+      },
+      "play": {
+        "title": "Agua en circuito",
+        "hint": "Incline el tubo o suba el calor. Todos los números valen para este modelo de dos tubos medidos.",
+        "caption": "Los puntos solo muestran el camino: en realidad el vapor y el agua van a otras velocidades. El tubo está dibujado cuatro veces más grueso de lo que es en proporción a su largo.",
+        "pipes": {
+          "wide": "Tubo de 9,5 mm",
+          "thin": "Tubo de 6,35 mm"
+        },
+        "positions": {
+          "level": "horizontal",
+          "above": "chip arriba",
+          "below": "chip abajo"
+        },
+        "heat": "Calor del chip",
+        "heat_hint": "Cuánto calor cede el chip cada segundo. 1 vatio (W) es 1 julio por segundo.",
+        "tilt": "Inclinación",
+        "tilt_hint": "A 90° el tubo está vertical con el chip arriba; a −90°, con el chip abajo.",
+        "temp": "Temperatura del tubo",
+        "temp_hint": "El agua caliente es más fluida y pasa mejor por la mecha.",
+        "limit_tile": "Como máximo",
+        "pipe_tile": "Diferencia a lo largo del tubo de calor",
+        "rod_tile": "Diferencia en la barra de cobre",
+        "flow_tile": "Agua que se evapora",
+        "round_tile": "Una vuelta de toda el agua",
+        "dry_tile": "Se seca a partir de",
+        "no_drop": "seco: sin valor fijo",
+        "never_dry": "con ninguna inclinación",
+        "always_dry": "seco con cualquier inclinación",
+        "status": {
+          "wet": "El tubo transporta {{heat}} W y a lo largo de él la temperatura baja solo unos {{pipe}} K. Una barra de cobre igual de gruesa necesitaría {{rod}} K. En esta posición la mecha daría abasto para {{limit}} W.",
+          "dry": "Demasiado: el chip cede {{heat}} W, pero la mecha solo devuelve agua para {{limit}} W. El extremo caliente se seca y el chip se calienta cada vez más."
+        }
+      },
+      "model": {
+        "intro": "El agua necesita mucho calor para evaporarse. Ese calor queda luego en el vapor y se libera donde vuelve a ser agua. Como en el tubo no hay aire, el agua se evapora también muy por debajo de 100 °C, y el vapor fluye por sí solo hacia el extremo frío.",
+        "carry": "El calor es el agua que se evapora cada segundo por el calor que necesita un kilogramo para ello. Para 40 W bastan, a 60 °C, 17 miligramos por segundo.",
+        "pull": "El agua la trae de vuelta la mecha. Sus finos poros succionan como una esponja, con más fuerza cuanto más estrechos. Si el chip está más alto, se resta el peso del agua. Si está más bajo, el peso ayuda.",
+        "darcy": "La presión que queda empuja el agua por los poros. Cuanto más largo el camino y más viscosa el agua, menos llega. Si en el chip se evapora más de lo que llega, la mecha se seca.",
+        "warm": "Caliente, el tubo puede con más: en horizontal, como máximo 34 W a 20 °C, 63 W a 60 °C y 88 W a 100 °C. Se debe sobre todo a que a 100 °C el agua es 3,6 veces más fluida que a 20 °C.",
+        "bird": "También en este objeto un líquido se evapora y se condensa en un recipiente cerrado, y así mantiene en movimiento a un pájaro:"
+      },
+      "computed": {
+        "limit": "Todo junto da el calor máximo que la mecha soporta. Es una fórmula cerrada; la página la recalcula con cada cambio.",
+        "fitted": "Los tubos existen: se midieron en 2020 para una tesis de máster en la Universidad de Auburn. Allí no se sabía cuán fina es la mecha. Por eso hay dos números ajustados, al tubo grueso en horizontal y en vertical con el extremo caliente arriba: poros de 36 micrómetros de radio y la facilidad con que pasa el agua. Otras cuatro medidas las acierta el modelo con un error de hasta el 13 %.",
+        "rough": "La diferencia de temperatura en el tubo no la calcula el modelo. Toma la conductividad medida del tubo grueso, en horizontal y en su límite: 80 000 W/(m·K), 205 veces la del cobre. Allí se midieron solo 1,5 °C, como diferencia entre dos sensores, cada uno exacto hasta 0,5 °C; así que el valor puede desviarse alrededor de la mitad. El autor estima en unos 0,1 °C la exactitud de sus sensores calibrados. En vertical fueron 142 veces con el extremo caliente abajo y 56 veces con el extremo caliente arriba.",
+        "left_out": "Se omite el camino del chip al tubo y del tubo al aire; también ahí el calor necesita una diferencia de temperatura. Tampoco está la que necesita para atravesar la mecha mojada en ambos extremos: la medición solo abarcó la parte central. Faltan el rozamiento del vapor, como máximo un 4 % de la presión, y otros límites, por ejemplo cuando el agua empieza a hervir en la mecha."
+      },
+      "sweet": {
+        "answer": "Así sale el calor del ordenador: junto al chip se evapora agua y se lo lleva. En el otro extremo del tubo el vapor vuelve a ser agua y lo cede a las aletas, y allí se lo lleva el aire. No hace falta bomba: la mecha succiona el agua de vuelta.",
+        "trick": "El truco es la evaporación. Un gramo de agua se lleva así tanto calor como unos 560 gramos que se calientan un grado, y él mismo no se calienta más. Por eso en el tubo grueso bastan 2,7 gramos de agua y casi ninguna diferencia de temperatura por el camino.",
+        "rod": "En el cobre, en cambio, no fluye agua: el calor solo se va pasando. Cuanto más deba fluir, mayor ha de ser la diferencia de temperatura: 334 K para 40 W por una barra de 9,5 mm de grosor, y unos 1,6 K a lo largo del tubo. Con 1,6 K la barra transportaría solo 0,2 W.",
+        "price": "El precio es la posición. En el modelo, a 60 °C, el tubo grueso puede con 63 W en horizontal, 113 W con el chip abajo y solo 14 W con el chip arriba. Para 40 W se acaba a 28 grados. A más de 38 cm esta mecha no podría ni levantar el agua.",
+        "wire": "Que el cobre, para ser un metal, conduce muy bien de todos modos lo muestra este objeto:"
+      },
+      "symbols": {
+        "Q": "calor que fluye cada segundo",
+        "Qmax": "calor máximo que soporta la mecha",
+        "flow": "agua que se evapora cada segundo",
+        "mmax": "agua que la mecha trae como máximo cada segundo",
+        "h": "calor de vaporización del agua, 2,36 MJ/kg a 60 °C",
+        "dp": "presión que empuja el agua por la mecha",
+        "sigma": "tensión superficial del agua",
+        "r": "radio de los poros de la mecha, 36 µm",
+        "rho": "densidad del agua",
+        "g": "aceleración de la gravedad, 9,81 m/s²",
+        "L": "longitud del tubo",
+        "phi": "inclinación, positiva con el extremo caliente arriba",
+        "kappa": "permeabilidad de la mecha, referida a sus poros",
+        "a": "sección de los poros de la mecha",
+        "mu": "viscosidad del agua",
+        "way": "camino medio del extremo caliente al frío",
+        "lambda": "conductividad térmica, 390 W/(m·K) para el cobre",
+        "A": "sección de la barra",
+        "dT": "diferencia de temperatura en ese camino"
+      }
+    },
+    "checks": {
+      "cases": {
+        "heatpipe": {
+          "wide_below": {
+            "title": "Tubo grueso, chip abajo: 141,6 W",
+            "setting": "Tubo de 9,5 mm, vertical con el extremo caliente abajo, 88,2 °C.",
+            "reads": "Tesis de máster de C. Gomes, Universidad de Auburn 2020, tabla 6-2: a 141,6 W este tubo empezó a secarse. La tesis indica un 8 % de incertidumbre.",
+            "why": "Comprueba cuánto ayuda la gravedad. El modelo solo está ajustado a las otras dos posiciones de este tubo; aquí calcula 147,7 W, un 4 % más. Se permite un 8 %."
+          },
+          "thin_level": {
+            "title": "Tubo fino, horizontal: 16,4 W",
+            "setting": "Tubo de 6,35 mm, horizontal, 28,1 °C.",
+            "reads": "La misma tabla: en horizontal, el tubo fino llegó a 16,4 W.",
+            "why": "Muestra dónde el modelo es más tosco: 18,5 W, un 13 % de más. El límite se leyó a ojo al calentar por pasos. Se permite un 15 %."
+          },
+          "thin_below": {
+            "title": "Tubo fino, chip abajo: 38,4 W",
+            "setting": "Tubo de 6,35 mm, vertical con el extremo caliente abajo, 38,3 °C.",
+            "reads": "La misma tabla: con ayuda de la gravedad, el tubo fino llegó a 38,4 W.",
+            "why": "Comprueba el modelo en un tubo al que no se ha ajustado nada: 38,2 W. Se permite el 8 % de la medida."
+          },
+          "thin_above": {
+            "title": "Tubo fino, chip arriba: 5,6 W",
+            "setting": "Tubo de 6,35 mm, vertical con el extremo caliente arriba, 26,4 °C.",
+            "reads": "La misma tabla: contra la gravedad, el tubo fino ya no pudo más con 5,6 W.",
+            "why": "Comprueba cuánto queda de la succión cuando el agua debe subir toda la longitud: 5,4 W. Se permite un 8 %."
+          },
+          "rod": {
+            "title": "La barra de cobre necesitaría 334 K",
+            "setting": "40 W, 9,5 mm de grosor, horizontal, 60 °C.",
+            "reads": "Wikipedia, «Thermal conduction»: el calor por una barra es la conductividad por la sección por la diferencia de temperatura, dividido por la longitud.",
+            "why": "Comprueba la comparación de la que vive la página.",
+            "step": "El camino es la parte central y la mitad de cada extremo, 23,2 cm. La sección de la barra es de 71,3 mm². 40 W por 0,232 m, dividido por 390 W/(m·K) y por la sección, son 334 K."
+          },
+          "flow": {
+            "title": "17 miligramos de agua por segundo",
+            "setting": "40 W, tubo de 9,5 mm, horizontal, 60 °C.",
+            "reads": "Wikipedia, «Latent heat»: el calor es la masa por el calor latente de la sustancia. Y la tesis, tabla 3-1: 2359 kJ/kg para el agua a 60 °C.",
+            "why": "Comprueba qué poca agua basta para llevarse el calor de un chip.",
+            "step": "40 W son 40 julios por segundo. Divididos por 2359 julios por gramo dan 0,017 gramos."
+          }
+        }
+      },
+      "symbols": {
+        "heatpipe_Q": "calor que fluye cada segundo",
+        "heatpipe_Qmax": "calor máximo que soporta la mecha",
+        "heatpipe_flow": "agua que se evapora cada segundo",
+        "heatpipe_h": "calor de vaporización del agua, 2,36 MJ/kg a 60 °C",
+        "heatpipe_sigma": "tensión superficial del agua",
+        "heatpipe_r": "radio de los poros de la mecha, 36 µm",
+        "heatpipe_rho": "densidad del agua",
+        "heatpipe_g": "aceleración de la gravedad, 9,81 m/s²",
+        "heatpipe_L": "longitud del tubo",
+        "heatpipe_phi": "inclinación, positiva con el extremo caliente arriba",
+        "heatpipe_kappa": "permeabilidad de la mecha, referida a sus poros",
+        "heatpipe_a": "sección de los poros de la mecha",
+        "heatpipe_mu": "viscosidad del agua",
+        "heatpipe_way": "camino medio del extremo caliente al frío",
+        "heatpipe_lambda": "conductividad térmica, 390 W/(m·K) para el cobre",
+        "heatpipe_A": "sección de la barra",
+        "heatpipe_dT": "diferencia de temperatura entre los extremos"
+      }
+    }
+  }
+}

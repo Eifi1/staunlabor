@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "decay": {
+      "at": {
+        "box": "Száz dobókocka egy dobozban. Dobja el mindet, vegyen ki minden kockát, amelyik hatost mutat, és dobja el újra a többit. És újra.",
+        "fall": "Senki sem tudja, melyik kocka megy ki legközelebb. A doboz mégis mindig ugyanúgy ürül ki: valamivel kevesebb mint négy dobás után nagyjából a fele eltűnt, valamivel kevesebb mint nyolc után a háromnegyede.",
+        "atoms": "Így bomlik egy radioaktív minta. Minden atom magában, véletlenszerűen bomlik el, a minta mégis mindig ugyanannyi idő alatt feleződik: ez a felezési ideje."
+      },
+      "view": "A doboz felülről: a még bent lévő kockák az utolsó dobásuk számával; színesen azok, amelyeket ez a dobás kivesz",
+      "play": {
+        "title": "Kockadobás",
+        "hint": "Dobjon egyszer, vagy addig, amíg a doboz ki nem ürül. Színesek azok a kockák, amelyeket az utolsó dobás kivesz; a következő dobásnál már hiányoznak. Az „Új kockák” új futást indít más véletlen számokkal; ugyanaz a futás mindig ugyanúgy esik.",
+        "once": "Dobás",
+        "until": "Dobás, amíg ki nem ürül",
+        "all": "A végéig",
+        "again": "Mind vissza a dobozba",
+        "new": "Új kockák",
+        "caption": "{{dice}} kocka ({{die}}), {{run}}. futás, vázlatosan.",
+        "waiting": "{{dice}} kocka vár a dobozban.",
+        "status": "{{throw}}. dobás: {{out}} ki, {{left}} még a dobozban.",
+        "done_one": "A doboz {{throws}} dobás után üres. Egy kocka átlagosan {{stay}} dobásig maradt.",
+        "done_other": "A doboz {{throws}} dobás után üres. Egy kocka átlagosan {{stay}} dobásig maradt.",
+        "expected": "Folytonos vonal: a várható szám, a bomlási törvény; szaggatott: egy szórásnyival fölötte és alatta."
+      },
+      "figures": {
+        "throws": "Dobások",
+        "left": "A dobozban",
+        "out": "Az utolsó dobásnál ki",
+        "stay": "Dobás kockánként átlagosan",
+        "expected_left": "Várhatóan a dobozban",
+        "expected_spread": "Várható szórás σₖ",
+        "half_life": "Felezési idő (dobás)"
+      },
+      "chart": {
+        "hint": "A dobozban lévő kockák minden dobás után. Amint a válasz kint van, a várható szám és a sávja is megjelenik.",
+        "count": "Kockák a dobozban",
+        "expected": "Várható",
+        "upper": "Várható + σₖ",
+        "lower": "Várható − σₖ",
+        "half": "Fele",
+        "dice": "Kocka",
+        "throws": "Dobás",
+        "trick_hint": "A dobozban maradó hányad a választott kockánál: a kockák, minden dobás után egy pont, és a görbe, amely p-t rátának véve adódna.",
+        "law": "Kockák, (1 − p)ᵏ",
+        "continuous": "p ráta, e^(−p·t)",
+        "share": "Hányad a dobozban (%)"
+      },
+      "change": {
+        "title": "A doboz megtöltése",
+        "hint": "Több vagy kevesebb kocka, másik kocka, több oldal, amely kivesz egy kockát. Minden változtatás visszateszi az összes kockát a dobozba.",
+        "die": "Kocka",
+        "die_option": "k{{sides}}",
+        "dice": "Kockák a dobozban",
+        "dice_hint": "Hány kocka van kezdetben a dobozban.",
+        "marked": "Kivevő oldalak",
+        "marked_hint": "Hány oldala veszi ki a kockát: a legnagyobbak; k6-nál egy oldallal a hatos.",
+        "status": "Egy kocka kikerül, ha a dobott szám: {{faces}}; p = {{p}} dobásonként.",
+        "faces_one": "{{face}}",
+        "faces_two": "{{a}} vagy {{b}}",
+        "faces_range": "{{from}}–{{to}}"
+      },
+      "model": {
+        "intro": "A kockának nincs emlékezete: hogy hányszor dobták már, semmit sem változtat a következő dobásán. Ezért minden dobás ugyanúgy bánik vele, és minden más egyetlen számból következik: annak valószínűségéből, hogy kikerül.",
+        "chance": "Egy s oldalú kocka kikerül, ha m meghatározott oldala közül egyet mutat: a kiállítás kockájánál hatból egyet, p = 1/6 = 0,167.",
+        "law": "Minden dobás átlagosan a kockák öthatodát hagyja a dobozban, k dobás tehát (5/6)ᵏ részüket. Ez a radioaktív bomlás törvénye, minden egész dobásnál pontosan, λ = ln(6/5) = 0,182 bomlási állandóval dobásonként.",
+        "half_life": "Ennyi dobás után átlagosan a kockák fele eltűnt: a hatosoknál 3,80, akár száz kocka van a dobozban, akár tíz. Kétszer ennyi után egy negyedük maradt.",
+        "spread": "Száz kocka egy dobása átlagosan 16,7-et vesz ki, 3,7-es szórással: ez a binomiális eloszlás. A dobozban maradó kockák ugyanígy szórnak: négy dobás után 48,2, plusz-mínusz 5,0.",
+        "limit": "Ha egyre gyakrabban dobunk, minden alkalommal kisebb valószínűséggel, a lépésekből ez a differenciálegyenlet lesz, egy radioaktív minta törvénye, amelynek atomjai bármely pillanatban elbomolhatnak. A megoldása a kockák pontjain átmenő görbe."
+      },
+      "symbols": {
+        "p": "annak valószínűsége, hogy egy kocka egy dobásnál kikerül",
+        "m": "a kockát kivevő oldalak",
+        "s": "a kocka oldalai",
+        "mean": "kockák a dobozban k dobás után, átlagosan",
+        "n0": "kockák kezdetben",
+        "k": "dobások",
+        "lambda": "bomlási állandó",
+        "per_throw": "dobásonként",
+        "throws": "dobás",
+        "e": "Euler-féle szám, 2,718…",
+        "half": "felezési idő",
+        "sigma": "egy dobás által kivett kockák szórása",
+        "n": "eldobott kockák",
+        "sigma_k": "a dobozban lévő kockák szórása k dobás után",
+        "rate": "milyen gyorsan csökken a kockák száma",
+        "t": "idő, dobásokban számolva"
+      },
+      "computed": {
+        "system": "Itt semmi sem mozog differenciálegyenlet szerint: minden kockáról a véletlen dönt, az oldal pedig azt számolja, mit tesz átlagosan, dobásról dobásra.",
+        "steps": "Minden dobás p hányadot vesz el az átlagból. A variancia megkapja az új dobás szórását, p·(1 − p)-szer az eldobott kockák számát, a régi fölé, amely (1 − p)²-szeresére zsugorodik (a teljes variancia tétele).",
+        "variance": "a dobozban lévő kockák varianciája k dobás után",
+        "random": "Magukat a dobásokat egy kezdőértékes véletlenszám-generátor adja (Mulberry32, 32 bites egész számokkal). Dobásról dobásra a még dobozban lévő kockák sorban veszik a következő számot. Ugyanaz a kezdőérték ugyanazokat a dobásokat adja az Ön böngészőjében, az oldal számítómagjában és a tesztjeiben; az „Új kockák” a következőt veszi.",
+        "face": "Az u számból lesz az a dobott szám. Egy kocka kikerül, ha a az m legnagyobb közül való; k6-nál egy oldallal a hatos.",
+        "a": "a kocka által mutatott szám",
+        "u": "a véletlenszám-generátor száma, 0-tól 1 alattig",
+        "check": "Az oldal tesztjei pontos törtekkel újraszámolják a várható számot, a szórást pedig a még bent lévő kockák binomiális eloszlásával. Ezer kockás futásokon ellenőrzik, hogy a kockák négy szóráson belül követik a görbét. A számítás az Ön böngészőjében fut, ugyanazokkal a képletekkel, mint az oldal számítómagjában.",
+        "left_out": "Kimaradt: a nem igazságosan eső vagy élen megálló kockák; a rosszul számoló kéz. És a dobások közti idő: egy kocka csak dobáskor kerülhet ki, egy atom bármely pillanatban. A kockák a bomlás modelljei, nem minta."
+      },
+      "sweet": {
+        "memory": "A trükk: a kocka nem tudja, mióta van a dobozban. Ezért minden dobás átlagosan ugyanazt a hányadot veszi el abból, ami még megvan, és a lépésenként állandó hányad exponenciális függvényt ad: 3,80 dobás után a fele eltűnt, újabb 3,80 után a maradék fele, akárhány kocka van még a dobozban. Egy kocka átlagosan hat dobásig marad, az utolsót is beleszámítva.",
+        "rate": "Egy rejtvény: ha 1/6-ot vesszük rátának, dN/dt = −N/6, a felezési idő 6·ln 2 = 4,16 dobás. A kockák 3,80-at mondanak. Csak dobáskor mennek, egyszerre, nem fokozatosan közben: dobásonként öthatod ln(6/5) = 0,182-es rátának felel meg, valamivel többnek, mint 1/6 = 0,167. Minél kisebb a valószínűség dobásonként, annál közelebb kerül egymáshoz a kettő: egy kivevő oldallal a k20-nál 13,51 a 13,86 dobással szemben.",
+        "half": "A kockák felezési ideje (dobás)",
+        "continuous": "p rátával (dobás)",
+        "life": "Dobás kockánként átlagosan",
+        "empty": "Amíg {{dice}} kocka elfogy (dobás)",
+        "band": "És a véletlen? A kockák száma N₀-lal nő, a szórásuk csak √N₀-lal. Egy felezési idő után a sáv ±√N₀/2 széles: 100 kockánál 5, 1000-nél 15,8. Ezért követi az ezerkockás doboz a görbét, a tízkockás pedig ugrál körülötte. Egy radioaktív mintában elképzelhetetlenül sok atom van; a görbéje sima.",
+        "empty_text": "Amíg a doboz teljesen kiürül, az sokkal tovább tart egy felezési időnél, és alig függ a kockák számától: száz kocka átlagosan 29 dobás után fogy el, ezer csak 12,6 dobással később."
+      }
+    },
+    "checks": {
+      "cases": {
+        "decay": {
+          "half_life": {
+            "title": "A kockák felezési ideje",
+            "setting": "Száz kocka, a hatosok kikerülnek.",
+            "reads": "t dobás után (5/6)ᵗ·N₀ kocka marad; a fele τ = ln(2)/ln(6/5) ≈ 3,80 dobásnál.",
+            "why": "Az oldal által megadott felezési időt ellenőrzi: 3,8018 dobás, ott 1 − 1/6 logaritmusából számolva, itt 6/5-éből. A forrás a rossz választ is mellé teszi: 1/6-os rátával 6·ln 2 = 4,16."
+          },
+          "four_throws": {
+            "title": "Négy dobás után",
+            "setting": "Száz kocka, a hatosok kikerülnek, négy dobás.",
+            "reads": "t dobás után átlagosan (5/6)ᵗ·N₀ kocka marad: négy után 100·625/1296 = 48,23.",
+            "why": "A várható számot ellenőrzi, amelyet az oldal dobásról dobásra az 5/6-os tényezővel számol, a pontos törttel szemben."
+          },
+          "three_half_lives": {
+            "title": "Három felezési idő",
+            "setting": "Száz kocka, a hatosok kikerülnek; a görbe három felezési idő, 11,4 dobás után.",
+            "reads": "Három felezési idő után 1/2³ = 1/8 marad: 100 kockából 12,5.",
+            "why": "Azt ellenőrzi, hogy az oldal által a dobások között rajzolt görbe, N₀·e^(−λt), illik-e a felezési idejéhez: 3 · 3,80 dobásnál 12,5 kockát mutat."
+          },
+          "spread": {
+            "title": "A sáv négy dobás után",
+            "setting": "Száz kocka, a hatosok kikerülnek, négy dobás.",
+            "reads": "Minden kocka q⁴ = (5/6)⁴ valószínűséggel van még a dobozban négy dobás után, bármit tesznek a többiek. A maradék száma ezért binomiális eloszlású, √(N₀·q⁴·(1 − q⁴)) = 5,00 kocka szórással.",
+            "why": "A sávot ellenőrzi, amelyet az oldal másképp számol: dobásról dobásra, mindegyiket a saját √(N·p·(1 − p)) szórásával. A két útnak ugyanazt a szélességet kell adnia, 4,997 kockát.",
+            "step": "A források megadják a binomiális eloszlás n·p·(1 − p) varianciáját és a teljes variancia tételét. Egy kocka q⁴ valószínűséggel marad négy dobáson át a dobozban, így a maradék kockák binomiális eloszlásúak n = N₀ és q⁴ valószínűség mellett: variancia N₀·q⁴·(1 − q⁴). Az oldal ehelyett dobásról dobásra számol: N kockából a következő dobás binomiális számút vesz ki, N·p·q varianciával, és átlagosan q·N marad. A teljes variancia a dobás után tehát p·q·⟨N⟩ + q²·Var(N)."
+          },
+          "stay": {
+            "title": "Meddig marad egy kocka",
+            "setting": "Ezer kocka, a hatosok kikerülnek, 1907-es kezdőérték.",
+            "reads": "Egy kockának átlagosan 1/p = 6 dobás kell az első hatosig. N kocka átlaga 6 körül szór, (√(1 − p)/p)/√N standard hibával, ezer kockánál 0,173 dobással.",
+            "why": "Az oldal által dobott kockákat ellenőrzi: az ezer kocka átlagosan 6,017 dobásig marad, 0,1 standard hibával 6 fölött. Három megengedett, 6-nak 8,66 %-a. Egy véletlenszám-generátor, amely kedvez a hatosnak vagy kerüli, itt elbukna.",
+            "step": "A források megadják a geometriai eloszlás, az első hatosig tartó dobások 1/p átlagát és (1 − p)/p² varianciáját, valamint N kocka átlagának σ/√N standard hibáját. Három standard hibánál messzebb az átlag csak nagyjából ezer futásból háromban kerül; ez a megengedett eltérés, 3·√30/√1000/6 = 8,66 %."
+          },
+          "six_or_one": {
+            "title": "A hatos vagy az egyes",
+            "setting": "Száz kocka, a hat oldal közül kettő vesz ki.",
+            "reads": "Ha a kockák hatosnál vagy egyesnél kerülnek ki, p = 2/6 = 1/3, és τ dobás után (2/3)^τ marad: a fele τ = ln 2/ln(3/2) = 1,71 dobásnál.",
+            "why": "Egy másik kocka felezési idejét ellenőrzi, ahogy a forrás javasolja. Az oldal a legnagyobb oldalakat veszi ki, itt az ötöst és a hatost; a felezési időhöz csak a számuk számít.",
+            "step": "A forrás rákérdez erre a felezési időre, de nem adja meg. A lépés ugyanaz, mint a hatosoknál: egy dobás a kockák 1 − 1/3 = 2/3 részét hagyja a dobozban, így (2/3)^τ = 1/2, ha τ = ln 2/ln(3/2). Ez ln 2/λ, λ = ln(3/2)-vel, ahogy a bomlási törvény írja."
+          }
+        }
+      },
+      "symbols": {
+        "decay_tau": "felezési idő, dobásokban",
+        "decay_n0": "kockák kezdetben",
+        "decay_left": "kockák t dobás után",
+        "decay_throws": "dobások",
+        "decay_curve": "kockák a bomlási görbén a t időpontban",
+        "decay_half": "felezési idő",
+        "decay_spread": "a dobozban lévő kockák szórása k dobás után",
+        "decay_k": "dobások",
+        "decay_p": "annak valószínűsége, hogy egy kocka egy dobásnál kikerül",
+        "decay_q": "annak valószínűsége, hogy a dobozban marad",
+        "decay_life": "egy kocka dobásai a kivevő dobásig",
+        "decay_stay": "ezek átlaga N kockára",
+        "decay_dice": "a kockák száma",
+        "decay_standard_error": "ennek az átlagnak a standard hibája"
+      }
+    }
+  }
+}

@@ -14,7 +14,7 @@ is what the papers above quote.
 The wait after a long eruption is where the model's one free power was set, so
 that case shows the setting, not a success; the wait after a short one follows
 from it. The page draws the browser port (``simulate/geyser.ts``), held to this
-engine by ``engine-cases.json``. The expected values are the sources' formulas
+engine by ``simulate/cases``. The expected values are the sources' formulas
 worked by hand, or their printed numbers, never the engine's.
 """
 

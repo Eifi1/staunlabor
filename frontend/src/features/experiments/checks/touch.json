@@ -1,0 +1,182 @@
+[
+ {
+  "key": "plate",
+  "unit": "pF",
+  "expected": 0.889699039497,
+  "measured": 0.890120044358,
+  "deviation": 0.000473199186441,
+  "tolerance": 0.001,
+  "derived": false,
+  "setting": {
+   "cover_mm": 2.0,
+   "glove_mm": 0.0,
+   "pitch_mm": 5.0,
+   "noise_ff": 0.0,
+   "threshold_pct": 50.0,
+   "read": "crossings",
+   "fingers": 1.0,
+   "x1": 22.5,
+   "y1": 22.5,
+   "drop": "off"
+  },
+  "sources": [
+   {
+    "cite": "Microchip Technology, Capacitive Touch Sensor Design Guide, AN2934 (DS00002934B, 2020), §1.2.1",
+    "url": "https://circuits.mit.edu/_static/S25/labs/rc/touchsensor_design.pdf",
+    "quote": "Fingertip area model: 8 mm diameter disc • Touch cover: 1 mm plastic with relative permittivity ϵr = 2 • The vacuum permittivity ϵ0 is given as 8.85 × 10−12 F/m → The resulting capacitance is calculated as: … = 0.89pF"
+   }
+  ]
+ },
+ {
+  "key": "crossing",
+  "unit": "fF",
+  "expected": 230.004569884,
+  "measured": 230.004569884,
+  "deviation": 0.0,
+  "tolerance": 1e-09,
+  "derived": false,
+  "setting": {
+   "cover_mm": 1.0,
+   "glove_mm": 0.0,
+   "pitch_mm": 5.0,
+   "noise_ff": 0.0,
+   "threshold_pct": 50.0,
+   "read": "crossings",
+   "fingers": 1.0,
+   "x1": 22.5,
+   "y1": 22.5,
+   "drop": "off"
+  },
+  "sources": [
+   {
+    "cite": "Microchip Technology, Capacitive Touch Sensor Design Guide, AN2934 (DS00002934B, 2020), §2.1, equation 2-1",
+    "url": "https://circuits.mit.edu/_static/S25/labs/rc/touchsensor_design.pdf",
+    "quote": "To model touch effects in the circuit, the sensor capacitance Cxy is replaced with an equivalent overall capacitance formed by two capacitors in series each of value 2Cxy. … The touch capacitance Ct forms a ground return path via Ch - human body model (HBM) capacitance - and Cg (ground-to-earth capacitance), which reduces the amount of charge transferred from X to Y, causing an apparent decrease in the X–Y capacitance. … where Cf is the series combination of Ct, Ch and Cg."
+   },
+   {
+    "cite": "Microchip Technology, Capacitive Touch Sensor Design Guide, AN2934 (DS00002934B, 2020), §2.2.1",
+    "url": "https://circuits.mit.edu/_static/S25/labs/rc/touchsensor_design.pdf",
+    "quote": "Unlike for self-capacitance measurements, there is no simple way to approximate the expected touch capacitance for a given mutual sensor layout. The parallel plate approximation is not applicable"
+   }
+  ]
+ },
+ {
+  "key": "glove",
+  "unit": "",
+  "expected": 0.333333333333,
+  "measured": 0.333333333333,
+  "deviation": 0.0,
+  "tolerance": 1e-09,
+  "derived": false,
+  "setting": {
+   "cover_mm": 1.0,
+   "glove_mm": 1.0,
+   "pitch_mm": 5.0,
+   "noise_ff": 0.0,
+   "threshold_pct": 50.0,
+   "read": "crossings",
+   "fingers": 1.0,
+   "x1": 22.5,
+   "y1": 22.5,
+   "drop": "off"
+  },
+  "sources": [
+   {
+    "cite": "Touch sensor device and electronic apparatus, US patent 8,766,948 B2 (Google Patents)",
+    "url": "https://patents.google.com/patent/US8766948B2/en",
+    "quote": "Since the glove and the cover glass are present between the finger tip and the transparent conductive layer, the capacitance is the serially-connected capacitances stored in the glove and the cover glass."
+   }
+  ]
+ },
+ {
+  "key": "wire",
+  "unit": "pF",
+  "expected": 0.75,
+  "measured": 0.75083153763,
+  "deviation": 0.00110871684035,
+  "tolerance": 0.3333333333333333,
+  "derived": false,
+  "setting": {
+   "cover_mm": 1.0,
+   "glove_mm": 0.0,
+   "pitch_mm": 5.0,
+   "noise_ff": 0.0,
+   "threshold_pct": 50.0,
+   "read": "lines",
+   "fingers": 1.0,
+   "x1": 22.5,
+   "y1": 22.5,
+   "drop": "off"
+  },
+  "sources": [
+   {
+    "cite": "T. O'Connor, mTouch Projected Capacitive Touch Screen Sensing Theory of Operation, Microchip TB3064 (2010), table 1",
+    "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/93064a.pdf",
+    "quote": "Strong Electrode Touch 0.5 to 1.0 pF; Weak Electrode Touch 0.05 pF … The Strong Electrode Touch capacitance is the change in capacitance from a touch directly over an electrode. The Weak Electrode Touch capacitance is the change in capacitance from a touch next to an electrode."
+   }
+  ]
+ },
+ {
+  "key": "between",
+  "unit": "mm",
+  "expected": 23.4222051508,
+  "measured": 23.4222051508,
+  "deviation": 0.0,
+  "tolerance": 1e-09,
+  "derived": true,
+  "setting": {
+   "cover_mm": 1.0,
+   "glove_mm": 0.0,
+   "pitch_mm": 5.0,
+   "noise_ff": 0.0,
+   "threshold_pct": 50.0,
+   "read": "crossings",
+   "fingers": 1.0,
+   "x1": 23.5,
+   "y1": 22.5,
+   "drop": "off"
+  },
+  "sources": [
+   {
+    "cite": "T. O'Connor, mTouch Projected Capacitive Touch Screen Sensing Theory of Operation, Microchip TB3064 (2010), §Resolution",
+    "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/93064a.pdf",
+    "quote": "if the electrodes are spaced 5 mm apart on the sensor, then the course touch resolution is 5 mm. … The touch resolution can be greatly improved from the course sensor's electrode pitch by more finely interpolating touch positions between adjacent electrodes."
+   },
+   {
+    "cite": "Microchip Technology, Capacitive Touch Sensor Design Guide, AN2934 (DS00002934B, 2020), §2.1, equation 2-1",
+    "url": "https://circuits.mit.edu/_static/S25/labs/rc/touchsensor_design.pdf",
+    "quote": "To model touch effects in the circuit, the sensor capacitance Cxy is replaced with an equivalent overall capacitance formed by two capacitors in series each of value 2Cxy. … The touch capacitance Ct forms a ground return path via Ch - human body model (HBM) capacitance - and Cg (ground-to-earth capacitance), which reduces the amount of charge transferred from X to Y, causing an apparent decrease in the X–Y capacitance. … where Cf is the series combination of Ct, Ch and Cg."
+   }
+  ]
+ },
+ {
+  "key": "ghosts",
+  "unit": "",
+  "expected": 4.0,
+  "measured": 4.0,
+  "deviation": 0.0,
+  "tolerance": 0.0,
+  "derived": false,
+  "setting": {
+   "cover_mm": 1.0,
+   "glove_mm": 0.0,
+   "pitch_mm": 5.0,
+   "noise_ff": 0.0,
+   "threshold_pct": 50.0,
+   "read": "lines",
+   "fingers": 2.0,
+   "x1": 7.5,
+   "y1": 32.5,
+   "drop": "off",
+   "x2": 22.5,
+   "y2": 12.5
+  },
+  "sources": [
+   {
+    "cite": "T. O'Connor, mTouch Projected Capacitive Touch Screen Sensing Theory of Operation, Microchip TB3064 (2010), §Dual Touch Example",
+    "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/93064a.pdf",
+    "quote": "Identify the touched X electrodes as X02 and X05 … Identify the touched Y electrodes as Y03 and Y07 … Identify two peaks from the four mutual measurements, in order to correlate the four touched electrodes (X02, X05, Y03, and Y07) into two unique (X,Y) touch locations"
+   }
+  ]
+ }
+]

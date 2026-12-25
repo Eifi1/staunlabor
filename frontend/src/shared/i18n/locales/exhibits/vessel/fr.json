@@ -1,0 +1,138 @@
+{
+  "experiments": {
+    "vessel": {
+      "at": {
+        "build": "Sur un support, au-dessus d’un long bassin, se dresse un tube transparent d’un mètre de haut et de 8 cm de large, rempli d’eau jusqu’à 90 cm. Sur son côté, trois trous l’un au-dessus de l’autre, à 5, 35 et 65 cm, chacun fermé par un bouchon.",
+        "drain": "Retirez le bouchon du bas : un jet jaillit loin dans le bassin. Puis il retombe toujours plus près du tube, et le niveau de l’eau baisse toujours plus lentement ; les derniers centimètres sont les plus longs. Avec les trois trous ouverts, le jet du milieu va le plus loin, et ceux du haut et du bas retombent au même endroit.",
+        "origin": "Un classique des cours de physique, construit ici assez haut pour voir le jet raccourcir."
+      },
+      "view": "Le tube sur son support au-dessus du bassin, dessiné en coupe : l’eau, les bouchons et les jets, avec une règle le long du fond du bassin",
+      "play": {
+        "title": "Retirer les bouchons",
+        "hint": "Cliquez sur un bouchon dans l’image ou sur l’un des boutons pour ouvrir un trou ou le refermer. Le chronomètre part au premier trou ouvert.",
+        "refill": "Remplir à nouveau",
+        "caption": "Un tube de {{diameter}} cm de large avec des trous de {{hole}} mm ; la marque en pointillés montre jusqu’où il était rempli. Tout à la même échelle.",
+        "plugs": "Trous, de haut en bas",
+        "hole": "Trou à {{height}} cm",
+        "full": "Le tube est rempli jusqu’à {{fill}} cm, tous les trous sont bouchés.",
+        "time": "Temps",
+        "level": "Niveau de l’eau",
+        "flow": "Débit sortant",
+        "jet": "Jet le plus long",
+        "halved": "À mi-hauteur ({{height}} cm) après"
+      },
+      "change": {
+        "title": "Modifier le tube",
+        "hint": "Changez le tube, les trous, le remplissage et le support. Le tube est alors rempli à nouveau et tous les bouchons remis ; les trous restent à 5, 35 et 65 cm. Les chiffres valent pour le trou du bas seul.",
+        "diameter": "Largeur du tube",
+        "diameter_hint": "Diamètre intérieur. Deux fois plus large, c’est quatre fois plus d’eau : cela dure quatre fois plus longtemps. Celle du module : 8 cm.",
+        "hole": "Largeur des trous",
+        "hole_hint": "Au plus un quart de la largeur du tube. Deux fois plus large, vide en un quart du temps. Celle du module : 8 mm.",
+        "fill": "Remplissage",
+        "fill_hint": "La hauteur de l’eau au-dessus du fond du tube au départ. Celle du module : 90 cm.",
+        "discharge": "Coefficient de débit μ",
+        "discharge_hint": "À quel point le jet se resserre juste après le trou : environ 0,61 pour un trou à arête vive, plus de 0,9 si l’eau sort par un petit tube court. Celui du module : 0,61.",
+        "stand": "Hauteur du support",
+        "stand_hint": "La hauteur du fond du tube au-dessus du fond du bassin. Plus elle est grande, plus les jets tombent longtemps et plus ils vont loin. Celle du module : 20 cm.",
+        "dry": "Les trous au-dessus du niveau de l’eau restent secs."
+      },
+      "figures": {
+        "drain": "Vide jusqu’au trou du bas",
+        "half": "Mi-hauteur après",
+        "speed": "Vitesse du premier jet",
+        "flow": "Premier débit",
+        "volume": "Eau au-dessus du trou du bas",
+        "farthest": "Jet le plus long possible"
+      },
+      "chart": {
+        "range": "Portée",
+        "hole": "Hauteur du trou au-dessus du fond du tube",
+        "range_hint": "Jusqu’où va un jet du tube plein selon la hauteur de son trou : le plus loin depuis le milieu entre la surface de l’eau et le fond du bassin.",
+        "depth": "Eau au-dessus du trou",
+        "time": "Temps après l’ouverture",
+        "time_hint": "Le trou du bas seul, pour le montage réglé ci-dessus : le niveau baisse toujours plus lentement, la portée diminue à un rythme régulier, en ligne droite."
+      },
+      "model": {
+        "intro": "L’eau appuie sur un trou d’autant plus fort que le trou est profond sous la surface. Elle jaillit aussi vite que tomberait une pierre de la surface jusqu’au trou. Juste après le trou, le jet se resserre : par un trou à arête vive ne sort qu’un peu plus des six dixièmes de ce que laisserait attendre sa surface.",
+        "torricelli": "La loi de Torricelli : la vitesse du jet selon la profondeur du trou sous la surface.",
+        "flow": "Ce qui sort chaque seconde : la surface du trou, réduite à celle du jet contracté, fois sa vitesse.",
+        "balance": "Ce qui sort manque dans le tube : la surface baisse aussi vite que tous les trous ouverts sous elle laissent sortir d’eau ensemble. Une équation différentielle du premier ordre pour le niveau de l’eau.",
+        "range": "Le jet quitte la paroi à l’horizontale et tombe comme une pierre lancée à l’horizontale : il touche le fond du bassin à cette distance du tube."
+      },
+      "symbols": {
+        "v": "la vitesse du jet",
+        "g": "l’accélération de la pesanteur",
+        "h": "le niveau de l’eau au-dessus du fond du tube",
+        "y": "la hauteur du trou au-dessus du fond du tube",
+        "q": "le débit sortant",
+        "mu": "le coefficient de débit, le resserrement du jet",
+        "a": "la surface d’un trou",
+        "area": "la section du tube",
+        "t": "le temps",
+        "yk": "la hauteur du trou ouvert k ; la somme porte sur les trous ouverts sous la surface",
+        "x": "à quelle distance de la paroi le jet touche le fond du bassin",
+        "s": "la hauteur du support",
+        "half": "le temps jusqu’à ce que la profondeur au-dessus du trou soit tombée de moitié"
+      },
+      "computed": {
+        "system": "Les trous s’ouvrent et se ferment quand vous le voulez ; la page calcule donc le niveau pas à pas : toutes les 5 ms un pas de Runge-Kutta de l’équation ci-dessus, dans votre navigateur, avec les mêmes formules que le moteur de calcul du site. Avec un seul trou ouvert, il existe aussi une solution exacte.",
+        "exact": "La racine carrée de la profondeur d’eau au-dessus du trou diminue à un rythme régulier jusqu’à ce que l’eau atteigne le trou, après le temps T.",
+        "h0": "le niveau de l’eau à l’ouverture",
+        "T": "le temps jusqu’à ce que l’eau au-dessus du trou soit écoulée",
+        "check": "Les tests de la page confrontent les pas à cette solution : jusqu’à une seconde avant la fin, le niveau s’en écarte de moins d’un milliardième de la profondeur, et le tube est vide à un pas près.",
+        "left_out": "Laissé de côté : la vitesse à laquelle l’eau descend dans le tube lui-même (ici moins d’un dix-millième du calcul) ; le freinage du jet par la viscosité et l’air (mesuré sous un millième pour des jets rapides sortant de trous à arête vive) ; l’inertie de la colonne d’eau quand un trou s’ouvre ou se ferme ; la tension superficielle, qui à la fin brise le mince jet en gouttes ; la largeur des bouchons."
+      },
+      "sweet": {
+        "root": "L’astuce, c’est la racine carrée. L’eau sort d’autant plus vite qu’elle est haute, mais seulement selon la racine carrée de la hauteur. Quand la surface baisse, le jet ralentit, et la surface baisse encore plus lentement. C’est pourquoi la première moitié de l’eau sort bien plus vite que la seconde.",
+        "numbers": "Au module, avec le trou du bas seul : après 20 s, l’eau ne se trouve plus qu’à mi-hauteur au-dessus du trou, mais le tube n’est vide qu’après 68 s. La moitié de l’eau ne demande pas la moitié du temps, mais 29 % ; le dernier dixième demande 32 %. Avec les trois trous ouverts, le tube est descendu après 57 s, à peine plus tôt, car les trous du haut se retrouvent vite à sec.",
+        "jet": "Le jet, lui, raccourcit à un rythme régulier : sa portée croît avec la racine carrée de la profondeur, et c’est justement cette racine qui diminue régulièrement. Au début, il jaillit à 4,1 m/s, 7,5 litres par minute, et tombe à 0,92 m du tube ; à mi-temps, après 34 s, il tombe à 0,46 m.",
+        "half": "La profondeur au-dessus du trou diminue comme le carré du temps restant : la moitié est sortie après (1 − 1/√2) T, après 29 % du temps, quelle que soit la largeur du tube et du trou."
+      }
+    },
+    "checks": {
+      "cases": {
+        "vessel": {
+          "flow": {
+            "title": "Le premier jet",
+            "setting": "Le tube de la page : 8 cm de large, rempli jusqu’à 90 cm ; le trou du bas, à 5 cm, ouvert, de 8 mm, μ = 0,61.",
+            "reads": "Torricelli : l’eau quitte le trou à v = √(2gH). Par le trou s’écoule μ·A_A·v, avec la contraction μ, environ 0,611 pour un trou à arête vive.",
+            "why": "Vérifie le débit de la page au premier instant : 7,512 litres par minute sous 85 cm d’eau au-dessus du trou. Un facteur 2 oublié sous la racine ou une surface de trou sans contraction se verrait aussitôt."
+          },
+          "drain_time": {
+            "title": "Jusqu’à ce que le tube soit vide",
+            "setting": "Comme ci-dessus ; calculé pas à pas jusqu’à ce que l’eau arrive au trou du bas.",
+            "reads": "Un récipient cylindrique percé d’un trou au fond est vide après T = (A/A_A)·√(2H/g).",
+            "why": "Vérifie les pas de la page sur toute la minute : 68,25 s. Compté en pas de 5 ms, d’où une précision d’un dix-millième.",
+            "step": "La première source calcule avec la surface entière du trou A_A, la deuxième la remplace par celle du jet contracté, μ·A_A. H est la profondeur d’eau au-dessus du trou, situé ici à 5 cm au-dessus du fond du tube."
+          },
+          "half": {
+            "title": "La mi-hauteur",
+            "setting": "Comme ci-dessus ; jusqu’à ce que la profondeur au-dessus du trou soit tombée de moitié, à 42,5 cm.",
+            "reads": "Le niveau de l’eau baisse selon h(t) = H·(1 − t/T)².",
+            "why": "Vérifie l’idée maîtresse de la page : la mi-hauteur est atteinte après 19,99 s, après (1 − 1/√2) = 29 % des 68,25 s. Mesuré dans le pas où cela se produit, à un milliardième près.",
+            "step": "De h(t) = H·(1 − t/T)² = H/2 découle 1 − t/T = 1/√2. T est le temps de la deuxième source, avec la contraction de la troisième."
+          },
+          "farthest": {
+            "title": "Le jet le plus long",
+            "setting": "Le tube de la page avec les trois bouchons retirés. Mesurée depuis le fond du bassin, la surface est à 110 cm et les trous à 25, 55 et 85 cm.",
+            "reads": "Un trou à la hauteur h sous une surface à la hauteur H lance son jet à D = 2√(h(H − h)) ; le plus loin, soit H, depuis h = H/2.",
+            "why": "Vérifie les jets de la page, en cherchant sur toutes les hauteurs de trou la plus grande portée : 1,1 m depuis 55 cm au-dessus du fond du bassin, exactement au trou du milieu. Ceux du haut et du bas sont aussi loin au-dessus qu’au-dessous et vont tous deux à 0,92 m."
+          }
+        }
+      },
+      "symbols": {
+        "vessel_flow": "débit sortant",
+        "vessel_mu": "coefficient de débit, A_C/A_A",
+        "vessel_hole": "surface du trou",
+        "vessel_speed": "vitesse du jet au trou",
+        "vessel_head": "profondeur d’eau au-dessus du trou au départ",
+        "vessel_area": "section du tube",
+        "vessel_T": "temps jusqu’à ce que l’eau au-dessus du trou soit écoulée",
+        "vessel_depth": "profondeur d’eau au-dessus du trou",
+        "vessel_D": "portée du jet au fond du bassin",
+        "vessel_orifice": "hauteur du trou au-dessus du fond du bassin",
+        "vessel_surface": "hauteur de la surface au-dessus du fond du bassin"
+      }
+    }
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "spark": {
+      "at": {
+        "tube": "Dans un tube de verre, deux disques de métal se font face, à un centimètre l’un de l’autre. Ils sont reliés à une alimentation haute tension, et le tube à une pompe.",
+        "pump": "À la pression normale, rien ne se passe tant que l’alimentation ne donne pas des dizaines de milliers de volts ; alors une étincelle claque. Pompez l’air, et quelques centaines de volts suffisent : l’intervalle se remplit d’une douce lueur. Pompez encore, et la tension nécessaire remonte, abruptement ; dans un vide presque parfait, l’intervalle ne claque plus du tout.",
+        "question": "Un air plus mince facilite la décharge, un air plus mince encore la rend de nouveau plus difficile. Pourquoi ?"
+      },
+      "view_scene": "Le tube avec ses deux disques, l’alimentation et la pompe",
+      "view_curve": "La tension à laquelle l’intervalle claque, en fonction de la pression",
+      "view_trick": "Libres parcours et ionisations à travers l’intervalle, en fonction de la pression fois la distance",
+      "play": {
+        "title": "Pomper l’air",
+        "hint": "Lancez la pompe et observez quand le gaz claque à la tension réglée. « Minimum » règle la pression à laquelle l’intervalle claque le plus facilement ; « Faire entrer l’air » remplit de nouveau le tube.",
+        "minimum": "Minimum",
+        "vent": "Faire entrer l’air",
+        "gas": "Gaz dans le tube",
+        "gases": {
+          "air": "Air",
+          "nitrogen": "Azote",
+          "argon": "Argon",
+          "helium": "Hélium",
+          "hydrogen": "Hydrogène",
+          "co2": "Dioxyde de carbone"
+        },
+        "supply": "Tension de l’alimentation",
+        "supply_hint": "La tension aux bornes de l’intervalle. Les repères : 1 kV comme sur cette page, et 30 kV, 3 kV par millimètre sur un centimètre.",
+        "pressure": "Pression dans le tube",
+        "pressure_hint": "La pression du gaz, de l’air extérieur, 101,3 kPa, jusqu’à la limite de la pompe, 0,1 Pa. Le repère : là où cet intervalle claque le plus facilement.",
+        "gap": "Distance entre les disques",
+        "gap_hint": "L’écart entre les deux disques. Le repère : 1 cm comme sur cette page. Seul compte le produit pression fois distance : deux fois la distance à la moitié de la pression claque à la même tension.",
+        "gamma": "Rendement de la cathode γ",
+        "gamma_hint": "Combien d’électrons un ion du gaz arrache au disque négatif en le frappant : jusqu’à un sur cent pour le nickel ou le cuivre. Plus il y en a, plus la décharge s’entretient facilement. Le repère : 0,01 comme sur cette page.",
+        "caption": "Le tube vu de côté : les deux disques (leur écart dessiné à l’échelle logarithmique), l’alimentation en haut, la pompe en bas. Quand le gaz claque, l’intervalle s’illumine : dans un gaz dense comme une fine étincelle, dans un gaz mince comme une lueur qui remplit le tube.",
+        "status": {
+          "lit": "Le gaz claque : à {{p}}, l’intervalle demande {{vb}}, et l’alimentation donne {{supply}}.",
+          "dense": "Trop dense : à {{p}}, l’intervalle demande {{vb}}, mais l’alimentation ne donne que {{supply}}. Pompez encore : sous {{high}}, il claque.",
+          "thin": "Trop mince : à {{p}}, l’intervalle demande de nouveau {{vb}}, plus que les {{supply}} de l’alimentation. Au-dessus de {{low}}, il claquerait.",
+          "weak": "L’alimentation ne donne que {{supply}}, et cet intervalle demande au moins {{least}}, à {{at}}. À {{p}}, il demande {{vb}}.",
+          "wall": "Trop mince pour toute tension : sous {{wall}}, un électron trouve moins de {{k}} libres parcours dans l’intervalle. Même si chacun ionisait, ses ions n’arracheraient pas de nouvel électron à la cathode."
+        },
+        "tiles": {
+          "breakdown": "Claque à",
+          "never": "à aucune tension",
+          "field": "Champ alors",
+          "e_over_p": "E/p alors",
+          "outside_fit": "hors du domaine des constantes",
+          "least": "Plus petite tension",
+          "measured": "Plus petite, mesurée",
+          "lights": "S’allume sous",
+          "out": "S’éteint sous",
+          "too_weak": "alimentation trop faible",
+          "paths": "Libres parcours dans l’intervalle",
+          "per_path": "Volts par libre parcours"
+        }
+      },
+      "scene": {
+        "supply": "Alimentation",
+        "pump": "Pompe",
+        "breakdown": "Claque à",
+        "never": "jamais"
+      },
+      "chart": {
+        "caption": "La tension à laquelle cet intervalle claque, en fonction de la pression, toutes deux à l’échelle logarithmique : la loi de Paschen, en tirets là où les constantes du gaz servent au-delà du champ pour lequel elles ont été ajustées ; en pointillé, la paroi sous laquelle aucune tension ne suffit. L’anneau est la plus petite tension mesurée ; pour l’air, les points sont les propres étincelles de Paschen de 1889, et la croix 3 kV par millimètre à la pression normale. Là où la courbe passe sous la ligne de l’alimentation, le gaz claque.",
+        "axis_p": "pression (Pa)",
+        "wall": "paroi",
+        "supply": "alimentation"
+      },
+      "trick": {
+        "caption": "À travers l’intervalle, en fonction de la pression fois la distance : les libres parcours d’un électron (en tirets) et les ionisations qu’il produit au 1 kV de cette page (en trait plein). Là où elles atteignent la ligne du nécessaire, en grisé, l’intervalle claque ; en pointillé, le minimum.",
+        "axis_pd": "p·d (Pa·m)",
+        "needed": "nécessaire : {{k}}",
+        "paths": "libres parcours",
+        "ions": "ionisations à {{v}}"
+      },
+      "model": {
+        "intro": "Un gaz contient toujours quelques électrons libres, arrachés par la radioactivité naturelle ou le rayonnement cosmique. Le champ entre les disques pousse chacun vers le disque positif, et entre deux chocs il gagne de l’énergie. Qu’un choc ionise une molécule dépend de la distance parcourue par l’électron depuis le précédent.",
+        "townsend": "Le premier coefficient de Townsend : les ionisations d’un électron par mètre. A·p compte ses libres parcours par mètre, d’autant plus nombreux que le gaz est dense, et e^(−B·p/E) est la part d’entre eux assez longue pour gagner l’énergie nécessaire. A et B sont ajustés sur des mesures pour chaque gaz.",
+        "condition": "Chaque électron qui traverse l’intervalle laisse derrière lui e^(αd) − 1 ions. Ils dérivent vers le disque négatif, et chacun de ceux qui le frappent en arrache γ électrons. Dès que ceux-ci remplacent l’électron dont ils proviennent, la décharge s’entretient d’elle-même : le gaz claque.",
+        "condition_numbers": "Avec γ = 0,01, un électron pour cent ions, un électron doit produire ln 101 = 4,6 ionisations en traversant.",
+        "law": "La loi de Paschen : la condition avec E = V/d, résolue pour la tension. Pression et distance n’y figurent que par leur produit p·d.",
+        "law_numbers": "Pour l’air, A = 10,95 par Pa·m et B = 273,8 V/(Pa·m), un centimètre à la pression normale, 101,3 kPa, demande 35,6 kV, un champ de 3,56 MV/m. La mesure donne moins, environ 3 MV/m (Wikipédia) : E/p y vaut 35 V/(Pa·m), et les constantes sont ajustées à partir de 75 ; la formule est tracée au-delà de son domaine. À la pression normale, elle donne 5,1 kV/mm sur un millimètre et 2,75 kV/mm sur 10 cm ; l’orage de Kelvin prend 3 kV/mm pour toute distance.",
+        "least": "Là où la courbe est la plus basse, sa pente est nulle : le produit auquel l’intervalle claque le plus facilement, et la tension y vaut simplement B fois ce produit. e est le nombre d’Euler.",
+        "least_numbers": "Pour l’air avec γ = 0,01, la plus petite tension est de 313,7 V à p·d = 1,146 Pa·m, 115 Pa sur un centimètre. Un électron y a 12,5 libres parcours à travers l’intervalle et gagne 25,0 V sur chacun. La mesure donne 327 V à 0,756 Pa·m (Naidu, dans le manuel de Lux ; Wikipédia : 327 V sur 7,5 µm à une atmosphère) : le minimum de la formule est 4 % plus bas, à 1,5 fois le produit.",
+        "wall": "À gauche du minimum, la courbe monte de plus en plus raide, et à ce produit son dénominateur est nul : l’intervalle contient tout juste ln(1 + 1/γ) libres parcours. Même si chacun ionisait, les ions d’un électron n’en arracheraient pas de nouveau à la cathode ; en dessous, aucune tension ne fait claquer l’intervalle.",
+        "wall_numbers": "Pour l’air avec γ = 0,01 : 4,6 libres parcours, 0,42 Pa·m, 42 Pa sur un centimètre. Un vrai tube offre là à la décharge un chemin plus long autour des disques, que la loi ignore.",
+        "gases": "A et B, et le domaine de E/p où ils valent, viennent de Wikipédia en allemand pour six gaz (d’après Lehr et Ron, 2017) ; les plus petites tensions mesurées sont celles de Naidu. Le minimum de la formule s’en approche pour l’air et l’hélium, 314 contre 327 V et 142 contre 156 V, mais pas pour l’argon, 217 contre 137 V : les constantes sont ajustées là où la courbe monte vers la droite, et γ dépend de la cathode et du gaz. Déplacez γ et voyez.",
+        "paschen": "Paschen (1889) a mesuré l’air, l’hydrogène et le dioxyde de carbone entre deux boules de 1 cm de rayon, à des produits de 0,2 à 45 centimètres de mercure fois centimètres, et a trouvé que, pour un même gaz, le produit de la pression et de la distance décide de la tension. Son air, ce sont les points sur la courbe : de P·δ = 5 à 10, la formule reste à moins de 4 % d’eux, à son plus petit produit 41 % en dessous, à son plus grand 14 % au-dessus. Il n’a jamais atteint le minimum ; on l’a trouvé plus tard."
+      },
+      "computed": {
+        "system": "La loi de Paschen est une formule fermée : la page calcule directement la tension pour chaque pression, et la courbe point par point. Là où une alimentation fait claquer l’intervalle, c’est la formule inversée : les ionisations α·d à cette tension montent puis descendent avec p·d, au plus haut à p·d = V/B, et leurs deux croisements avec ln(1 + 1/γ) sont trouvés en coupant l’intervalle en deux 64 fois, une fois de chaque côté du sommet.",
+        "pump": "La pompe aspire chaque seconde le même volume S dans le volume Vᵣ du tube : la pression baisse en proportion d’elle-même, une équation différentielle linéaire du premier ordre, dont la solution est une exponentielle.",
+        "pump_numbers": "La pompe de la page prend Vᵣ/S = 1 s, accélérée : de 101,3 kPa jusqu’à sa limite de 0,1 Pa, qu’atteint une pompe à palettes à deux étages (Wikipédia), il lui faut 13,8 s. À chaque image, la pression est multipliée par e^(−Δt·S/Vᵣ).",
+        "window": "Avec 1 kV sur un centimètre d’air, le gaz claque de 1,23 kPa jusqu’à 48 Pa ; sous 314 V, il ne claque à aucune pression.",
+        "left_out": "Laissés de côté : pourquoi les constantes de la formule varient, le champ pour lequel elles sont ajustées et la dépendance de γ au métal et à la surface de la cathode ; l’émission de champ de la cathode dans des intervalles de quelques micromètres ; les streamers qui portent l’étincelle sur de longues distances ; les électrons captés par l’oxygène ; la température du gaz ; et ce qui suit le claquage, quand le courant produit une lueur ou un arc."
+      },
+      "sweet": {
+        "trick": "Un électron doit produire environ 4,6 ionisations en traversant l’intervalle. Dans un gaz dense, il a de très nombreux libres parcours, mais gagne trop peu d’énergie sur chacun, et seul un rare long parcours ionise. Dans un gaz mince, chaque libre parcours est long et rapporte beaucoup, mais il y en a trop peu dans l’intervalle. Entre les deux, ils s’équilibrent, et là la plus petite tension suffit.",
+        "numbers": "Dans un centimètre d’air à la pression normale, un électron a 11 095 libres parcours et gagne 3,2 V sur chacun à la tension de claquage, 35,6 kV. Au minimum, à 115 Pa, il a 12,5 libres parcours et gagne 25,0 V sur chacun, à 314 V. Sous 42 Pa, il y en a moins de 4,6 : aucune tension ne suffit."
+      },
+      "symbols": {
+        "alpha": "ionisations d’un électron par mètre (premier coefficient de Townsend)",
+        "A": "constante du gaz : libres parcours par mètre et par pascal",
+        "B": "constante du gaz pour l’énergie que demande une ionisation",
+        "p": "pression du gaz",
+        "E": "champ entre les disques",
+        "V": "tension aux bornes de l’intervalle",
+        "d": "distance entre les disques",
+        "gamma": "électrons qu’un ion arrache à la cathode",
+        "Vb": "tension de claquage",
+        "pd_min": "pression fois distance au minimum",
+        "Vmin": "plus petite tension de claquage",
+        "e": "nombre d’Euler, 2,718",
+        "pd_wall": "pression fois distance à la paroi",
+        "S": "débit de la pompe, le volume aspiré par seconde",
+        "Vr": "volume du tube",
+        "p0": "pression au démarrage de la pompe",
+        "t": "temps depuis le démarrage de la pompe"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spark": {
+          "least": {
+            "title": "Plus petite tension dans l’air : 313,69 V",
+            "setting": "Air avec γ = 0,01, un centimètre entre les disques, au minimum de la formule, 114,6 Pa.",
+            "reads": "Wikipédia : Paschen a trouvé la tension de claquage V_B = Bpd/(ln(Apd) − ln[ln(1 + 1/γ_se)]), p en pascals et d en mètres ; en annulant sa dérivée, on trouve le minimum à pd = e·ln(1 + 1/γ_se)/A. Wikipédia en allemand : pour l’air A = 10,95 par Pa·m et B = 273,8 V/(Pa·m), valables pour E/p de 75 à 600 V/(Pa·m). Manuel de Lux : pour l’air γ = 10⁻².",
+            "why": "Vérifie la plus petite tension affichée par la page avec le minimum de la source calculé à la main : pd = 2,71828 · ln 101 / 10,95 = 1,1457 Pa·m, et là V = 273,8 · 1,1457 = 313,69 V."
+          },
+          "measured_least": {
+            "title": "Plus petite tension mesurée : 327 V",
+            "setting": "Air avec γ = 0,01, un centimètre entre les disques, à 75,6 Pa : les 0,567 torr·cm du minimum mesuré.",
+            "reads": "Manuel de Lux, d’après Naidu : le potentiel d’étincelle minimal de l’air est de 327 V à pd = 0,567 torr·cm. Wikipédia : 327 V dans l’air à la pression atmosphérique normale sur 7,5 µm. Wikipédia en allemand : 340 V à environ 7,3 bar·µm. Un torr vaut exactement 1/760 de 101 325 Pa.",
+            "why": "Vérifie la formule avec le minimum mesuré : à 0,756 Pa·m, elle donne 354,3 V, 8,3 % de plus que les 327 V mesurés. La plus petite tension dépend du γ et de la surface de la cathode, que la mesure ne précise pas, et les sources diffèrent de 4 % (327 et 340 V) : un dixième est admis. Le minimum propre de la formule, 313,7 V, se trouve à 1,5 fois le produit."
+          },
+          "paschen": {
+            "title": "Paschen 1889, P·δ = 7,5 : 4991,5 V",
+            "setting": "Air avec γ = 0,01, 0,75 cm entre les disques, à 10 cm de mercure, 13,33 kPa : la première étincelle de Paschen à P·δ = 7,5.",
+            "reads": "Paschen, 1889 : pour un même milieu, le produit P·δ de la pression et de la distance d’éclatement détermine le potentiel de décharge ; P est la pression en centimètres de mercure à 0°, le gaz en moyenne à 20 °C, les potentiels en unités électrostatiques CGS absolues. Ses huit étincelles dans l’air à P·δ = 7,5 : 16,23 à 17,00, moyenne 16,65. Wikipédia : un statvolt vaut 299,792458 volts.",
+            "why": "Vérifie la formule avec la propre mesure de Paschen : 16,65 · 299,792458 V = 4991,5 V, là où la page donne 5005,9 V à 99,99 Pa·m, 0,29 % de plus. Est admis l’écart de ses huit étincelles à leur moyenne : 16,23 est 2,5 % en dessous."
+          },
+          "centimetre": {
+            "title": "Un centimètre à la pression normale : 35,637 kV",
+            "setting": "Air avec γ = 0,01, un centimètre entre les disques, à 101 325 Pa : le départ de la page.",
+            "reads": "Wikipédia : Paschen a trouvé la tension de claquage V_B = Bpd/(ln(Apd) − ln[ln(1 + 1/γ_se)]). Wikipédia en allemand : pour l’air A = 10,95 par Pa·m et B = 273,8 V/(Pa·m), valables pour E/p de 75 à 600 V/(Pa·m). Manuel de Lux : γ = 10⁻². Wikipédia : l’air commence à claquer vers 3 MV/m, 3 kV/mm.",
+            "why": "Vérifie le départ de la page avec la formule à la main : 273,8 · 1013,25 / (ln(10,95 · 1013,25) − ln ln 101) = 35 637 V, 3,56 MV/m. La mesure donne environ 3 MV/m : ici E/p = 35 V/(Pa·m), en dessous des 75 à partir desquels les constantes valent, et la formule est 19 % trop haute."
+          },
+          "wall": {
+            "title": "Aucune tension sous 42,15 Pa",
+            "setting": "Air avec γ = 0,01, un centimètre entre les disques, à 40 Pa, juste sous la paroi.",
+            "reads": "Wikipédia : Paschen a trouvé la tension de claquage V_B = Bpd/(ln(Apd) − ln[ln(1 + 1/γ_se)]) ; dans l’air à une atmosphère, l’équation prédit à tort une tension infinie pour un intervalle d’environ 2,7 µm. Wikipédia en allemand : pour l’air A = 10,95 par Pa·m. Manuel de Lux : γ = 10⁻².",
+            "why": "Vérifie la pression sous laquelle la page ne laisse aucune tension faire claquer l’intervalle : ln 101 / 10,95 = 0,4215 Pa·m, 42,15 Pa sur un centimètre. À une atmosphère, c’est un intervalle de 4,2 µm ; les 2,7 µm de Wikipédia viennent d’autres constantes.",
+            "step": "Aucune source ne donne la paroi. Le dénominateur de la formule, ln(A·pd) − ln[ln(1 + 1/γ)], est nul à A·pd = ln(1 + 1/γ) et négatif en dessous : là, aucune tension ne remplit la condition."
+          },
+          "glow": {
+            "title": "1 kV allume l’intervalle sous 1233 Pa",
+            "setting": "Air avec γ = 0,01, un centimètre entre les disques, une alimentation de 1 kV, à 1200 Pa : juste à l’intérieur.",
+            "reads": "Wikipédia : Paschen a trouvé la tension de claquage V_B = Bpd/(ln(Apd) − ln[ln(1 + 1/γ_se)]). Wikipédia en allemand : pour l’air A = 10,95 par Pa·m et B = 273,8 V/(Pa·m). Manuel de Lux : γ = 10⁻².",
+            "why": "Vérifie où la lueur de la page s’allume quand la pompe aspire l’air : la formule inversée pour 1000 V, itérée à la main, donne 12,33 Pa·m, 1233 Pa sur un centimètre ; la page coupe plutôt l’intervalle en deux.",
+            "step": "Aucune source n’inverse la formule. V = B·pd/(ln(A·pd) − ln[ln(1 + 1/γ)]) est résolue pour pd sous la forme pd = V·(ln(A·pd) − ln[ln(1 + 1/γ)])/B et itérée à partir de pd = V/B ; à droite du minimum, chaque pas réduit l’erreur à environ un tiers."
+          }
+        }
+      },
+      "symbols": {
+        "spark_VB": "tension de claquage",
+        "spark_p": "pression du gaz",
+        "spark_d": "distance entre les électrodes",
+        "spark_pd": "pression fois distance",
+        "spark_A": "constante A du gaz",
+        "spark_B": "constante B du gaz",
+        "spark_gamma": "électrons qu’un ion arrache à la cathode",
+        "spark_e": "nombre d’Euler",
+        "spark_torr": "un torr, 1/760 d’atmosphère",
+        "spark_V": "potentiel de Paschen",
+        "spark_P": "pression en centimètres de mercure",
+        "spark_delta": "distance d’éclatement",
+        "spark_E": "champ de claquage",
+        "spark_pdn": "le produit après n pas",
+        "spark_Vs": "tension de l’alimentation"
+      }
+    }
+  }
+}

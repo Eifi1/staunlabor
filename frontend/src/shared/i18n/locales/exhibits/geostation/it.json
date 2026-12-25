@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "geostation": {
+      "at": {
+        "roofs": "Sui tetti di una via le parabole guardano di solito tutte dalla stessa parte, in Svizzera verso sud e in obliquo verso l’alto. Sono avvitate. Eppure il satellite che ascoltano vola intorno alla Terra a 3,07 km/s.",
+        "turn": "Anche la Terra gira, e la casa gira con lei. Se il satellite impiega per un giro sopra l’equatore quanto la Terra per una rotazione, visto dal tetto sta fermo.",
+        "you": "Qui Lei manda il satellite più in alto o più in basso e inclina la sua orbita. La parabola viene puntata su di lui all’inizio e poi resta com’è. Per quanto tempo lo sente?"
+      },
+      "view_orbit": "A sinistra la Terra vista da nord, con la casa, l’orbita del satellite e la direzione della parabola. A destra il cielo sopra la casa come un disco, con il satellite e il punto a cui mira la parabola",
+      "view_chart": "Curva della durata di un giro in funzione dell’altezza. Sale sempre e incontra la rotazione della Terra una volta sola, a 35 786 km",
+      "view": {
+        "space": "La Terra da nord, in scala",
+        "sky": "Cielo sopra la casa",
+        "north": "N",
+        "south": "S",
+        "east": "E",
+        "west": "O",
+        "clock": "dopo {{hours}} h",
+        "heard": "Segnale: sì",
+        "unheard": "Segnale: no"
+      },
+      "chart": {
+        "turn": "una rotazione della Terra",
+        "axis_lap": "Durata di un giro, h",
+        "axis_height": "Altezza, km",
+        "caption": "I due assi sono logaritmici: passi uguali significano multipli uguali."
+      },
+      "play": {
+        "title": "Mandi il satellite in orbita",
+        "hint": "Sposti il cursore dell’altezza e guardi dove va il satellite. Trova una seconda altezza in cui sta fermo?",
+        "caption": "A sinistra gira la Terra, e la linea che parte dalla casa mostra dove guarda la parabola. A destra il cielo: il centro è la verticale sopra la casa, il bordo l’orizzonte, le direzioni sono come su una carta. Tratteggiato: l’anello di tutti i satelliti che stanno fermi. Il cerchio della mira è disegnato più grande del fascio della parabola. I satelliti bassi passano al rallentatore.",
+        "height": "Altezza dal suolo",
+        "height_hint": "Sono segnati 550 km, l’altezza dei primi satelliti Starlink, e l’altezza in cui un giro dura quanto una rotazione della Terra.",
+        "tilt": "Inclinazione dell’orbita rispetto all’equatore",
+        "tilt_hint": "Con 0° il satellite vola sempre sopra l’equatore, con 90° sopra i poli. All’inizio si trova dove la sua orbita è più vicina alla latitudine della casa.",
+        "lat": "Latitudine della casa",
+        "lat_hint": "Il nord è positivo, il sud negativo. Sono segnati l’equatore e 47,4°, una casa a Zurigo.",
+        "east": "Satellite a est della casa",
+        "east_hint": "Di tanti gradi di longitudine il satellite si trova all’inizio più a est, a ovest negativo. Da Zurigo ai satelliti Astra a 19,2° Est sono 10,7°.",
+        "eastward": "verso est",
+        "westward": "verso ovest",
+        "compass": "90° è est, 180° sud",
+        "presets": {
+          "tv": "Satellite televisivo",
+          "low": "1000 km troppo basso",
+          "tilted": "Orbita inclinata di 10°",
+          "swarm": "Sciame a 550 km"
+        },
+        "tiles": {
+          "lap": "Un giro",
+          "drift": "Spostamento sul suolo al giorno, in media",
+          "up": "Sopra l’orizzonte all’inizio",
+          "round": "Direzione della bussola all’inizio",
+          "distance": "Distanza dalla casa al satellite",
+          "delay": "Segnale andata e ritorno",
+          "share": "Parte della Terra che lo vede",
+          "edge": "Visibile fino a questa distanza dal punto sotto di lui",
+          "speed": "Velocità sull’orbita"
+        },
+        "status": {
+          "still": "Sta fermo, {{up}}° sopra l’orizzonte in direzione {{round}}°. La parabola non ha bisogno di un motore.",
+          "still_overhead": "Sta fermo, quasi sulla verticale della casa. La parabola non ha bisogno di un motore.",
+          "stays": "Dopo una rotazione della Terra è ancora nel fascio della parabola. Ma fermo non sta.",
+          "leaves": "Dopo {{time}} la parabola non lo sente più. Dovrebbe seguirlo.",
+          "below": "All’inizio è sotto l’orizzonte. La parabola non ha nulla a cui mirare."
+        }
+      },
+      "model": {
+        "intro": "Due movimenti procedono insieme: il satellite gira intorno alla Terra, e la Terra gira su sé stessa.",
+        "lap": "La terza legge di Keplero: più grande è il cerchio, più dura un giro. Il percorso è più lungo, e più lontano il satellite vola anche più piano.",
+        "lap_numbers": "A 550 km di altezza un giro dura 96 minuti; a 20 200 km, dove volano i satelliti GPS, 12,0 ore.",
+        "height": "Risolta per l’altezza: a ogni durata del giro corrisponde esattamente un’altezza. Qui è il tempo di una rotazione della Terra.",
+        "height_numbers": "Risultano 35 786 km. Una rotazione rispetto alle stelle dura 23 ore e 56 minuti. Finché il Sole torna nello stesso punto passano in media quattro minuti in più, perché intanto la Terra avanza sulla sua orbita intorno al Sole.",
+        "drift": "Il satellite percorre al secondo un angolo diverso da quello del suolo sotto di lui. La differenza è la sua deriva: positiva verso est, negativa verso ovest.",
+        "drift_numbers": "100 km troppo in alto, e scivola ogni giorno di 1,3° verso ovest. 1000 km troppo in basso, e avanza di 13,2° verso est. In questo modello una parabola fissa a Zurigo lo sente allora solo per 2,4 ore.",
+        "tilt": "Anche il piano deve essere giusto. Ogni orbita circolare ha il centro della Terra nel suo centro, perciò nessun satellite può girare soltanto sopra Zurigo. Se l’orbita è inclinata rispetto all’equatore, il satellite oscilla una volta al giorno verso nord e verso sud e traccia sul suolo un otto stretto. Con 10° di inclinazione, a Zurigo si trova ora a 45°, ora a 24° sopra l’orizzonte.",
+        "look": "Dove deve guardare la parabola, per un satellite sopra l’equatore. L’angolo γ sta nel centro della Terra, tra la casa e il satellite. Nell’emisfero nord α si conta da sud verso est.",
+        "look_numbers": "A Zurigo sono 34,5° sopra l’orizzonte e 14° a est del sud. Più a nord lo stesso satellite sta più in basso: a 60° di latitudine, quando è esattamente a sud, restano 21,9°. Oltre 81,3° di latitudine nessuno di questi satelliti sorge.",
+        "delay": "Il segnale radio sale e torna giù alla velocità della luce.",
+        "delay_numbers": "Da Zurigo in alto e di nuovo a Zurigo sono 255 millisecondi, un quarto di secondo. Se qualcuno fa una domanda attraverso il satellite e la risposta arriva per la stessa via, passa mezzo secondo. Si aggiunge il tempo che serve alla tecnica.",
+        "swarm": "A 550 km di altezza sono solo 4,5 millisecondi per un satellite quasi sopra la casa. In cambio vede il 4,0 % della Terra invece del 42 %, e nell’esempio dello sciame resta sopra l’orizzonte solo 13 minuti. Servono quindi molti satelliti, e l’antenna a terra deve seguirli.",
+        "real": "Un satellite vero non resta al suo posto da solo. La Luna, il Sole e lo schiacciamento della Terra inclinano la sua orbita, secondo Wikipedia di circa 0,85° all’anno all’inizio. Piccoli propulsori lo tengono al suo posto finché c’è propellente.",
+        "orbit": "Perché un satellite non cade lo mostra",
+        "gps": "Che cosa si può fare con satelliti che non stanno fermi lo mostra"
+      },
+      "computed": {
+        "system": "In questo modello il satellite e la Terra girano in modo uniforme. Perciò il luogo del satellite si calcola direttamente per ogni momento, senza procedere passo dopo passo.",
+        "place": "Prima l’angolo sull’orbita, poi la latitudine e la longitudine del punto sotto il satellite. Dalla longitudine si toglie quanto la Terra ha girato nel frattempo.",
+        "dish": "Dai luoghi del satellite e della casa segue la direzione. La parabola sente il satellite finché sta al massimo a 1,46° dalla sua mira. È metà del fascio di una parabola di 60 cm a 12 GHz, due valori supposti. In realtà la ricezione si indebolisce a poco a poco verso il bordo.",
+        "left_out": "Sono tralasciati la Luna e il Sole, lo schiacciamento della Terra, le orbite che non sono cerchi, l’atmosfera e tutto ciò che all’orizzonte ostacola la vista. La Terra è una sfera. Per un satellite esattamente a sud, questo cambia l’angolo sopra l’orizzonte di 0,033° al massimo."
+      },
+      "sweet": {
+        "trick": "A ogni chilometro di altezza il giro dura di più. Perciò incontra la rotazione della Terra esattamente una volta, a 35 786 km. Più in basso il satellite supera la Terra, più in alto le resta indietro.",
+        "ring": "E può stare fermo solo sopra l’equatore. Tutti i satelliti che stanno fermi si trovano perciò su un unico anello. Dall’emisfero nord sta nella metà sud del cielo, dall’emisfero sud nella metà nord. Chi in una via ascolta lo stesso satellite orienta la parabola allo stesso modo: è così lontano che qualche casa non fa differenza."
+      },
+      "symbols": {
+        "T": "durata di un giro",
+        "r": "distanza del satellite dal centro della Terra",
+        "mu": "attrazione della Terra (costante di gravitazione per massa della Terra), 398 600,4418 km³/s²",
+        "R": "raggio della Terra all’equatore, 6378,137 km",
+        "h": "altezza dal suolo",
+        "TE": "durata di una rotazione della Terra rispetto alle stelle, 86 164,09 s",
+        "delta": "deriva sul suolo, positiva verso est",
+        "phi": "latitudine della casa",
+        "dlambda": "gradi di longitudine di cui il satellite sta a est della casa",
+        "gamma": "angolo nel centro della Terra tra la casa e il satellite",
+        "epsilon": "angolo della parabola sopra l’orizzonte",
+        "alpha": "direzione della parabola, nell’emisfero nord contata da sud verso est",
+        "tau": "tempo di andata e ritorno",
+        "d": "distanza dalla casa al satellite",
+        "c": "velocità della luce, 299 792,458 km/s",
+        "u": "angolo sull’orbita, contato dall’equatore",
+        "u0": "questo angolo all’inizio",
+        "t": "tempo dall’inizio",
+        "i": "inclinazione dell’orbita rispetto all’equatore",
+        "beta": "latitudine del punto sotto il satellite",
+        "lambda": "longitudine di questo punto, contata dalla casa",
+        "lambda0": "longitudine in cui all’inizio l’orbita attraversa l’equatore verso nord"
+      }
+    },
+    "checks": {
+      "cases": {
+        "geostation": {
+          "height": {
+            "title": "L’altezza in cui sta fermo: 35 786 km",
+            "setting": "Il satellite della pagina: un giro dura quanto una rotazione della Terra.",
+            "reads": "La terza legge di Keplero, risolta per l’altezza.",
+            "why": "Verifica il numero intorno a cui ruota la pagina. La fonte arrotonda al chilometro, la pagina calcola 35 786,03 km."
+          },
+          "elevation": {
+            "title": "Casa a 45° nord: 38,2° sopra l’orizzonte",
+            "setting": "La casa a 45° di latitudine, il satellite esattamente a sud.",
+            "reads": "L’angolo sopra l’orizzonte, dal triangolo tra il centro della Terra, la casa e il satellite.",
+            "why": "Verifica quanto deve essere ripida la parabola. La tabella usa numeri più tondi per la Terra e l’orbita (6371 e 42 200 km), il che fa 0,02°."
+          },
+          "azimuth": {
+            "title": "Satellite 30° più a est: direzione 140,8°",
+            "setting": "La casa a 45° di latitudine, il satellite 30° a est di essa.",
+            "reads": "La direzione della bussola in cui guarda la parabola. Non dipende né dalla grandezza della Terra né dall’altezza del satellite.",
+            "why": "Verifica che la pagina non confonda est e ovest e che trovi la direzione fino ai quattro decimali della tabella."
+          },
+          "delay": {
+            "title": "Andata e ritorno: circa 240 ms",
+            "setting": "La casa sull’equatore, il satellite sulla sua verticale.",
+            "reads": "Due volte l’altezza, diviso per la velocità della luce.",
+            "why": "Verifica il tempo che impiega il segnale. La fonte indica circa 240 ms, la pagina calcola 238,7 ms."
+          },
+          "edge": {
+            "title": "Oltre 81,3° non sorge più",
+            "setting": "Una casa a 81° di latitudine. Il satellite sta appena sopra l’orizzonte.",
+            "reads": "Dove la linea di vista verso il satellite sfiora il globo.",
+            "why": "Verifica fin dove si vede un satellite che sta fermo. Anche qui la fonte usa numeri più tondi, il che fa 0,03°."
+          },
+          "slip": {
+            "title": "100 km troppo in alto: 1,28° al giorno verso ovest",
+            "setting": "Il satellite della pagina, ma 100 km più in alto.",
+            "reads": "L’angolo che il satellite percorre in 24 ore, meno quello che percorre la Terra.",
+            "why": "Verifica che vada bene davvero una sola altezza. Basta un piccolo errore e il satellite si sposta.",
+            "step": "Nessuna delle fonti indica questa deriva. Segue dalla terza legge di Keplero: con r = 42 264,17 km un giro dura 86 470,80 s, 306,7 s più di una rotazione della Terra. In 24 ore il satellite resta così indietro di 360° · 86 400 · (1/86 470,80 − 1/86 164,09) = −1,28°."
+          }
+        }
+      },
+      "symbols": {
+        "geostation_T": "durata di un giro",
+        "geostation_r": "distanza del satellite dal centro della Terra",
+        "geostation_mu": "attrazione della Terra (costante di gravitazione per massa della Terra), 398 600,4418 km³/s²",
+        "geostation_R": "raggio della Terra all’equatore, 6378,137 km",
+        "geostation_h": "altezza dal suolo",
+        "geostation_TE": "durata di una rotazione della Terra rispetto alle stelle, 86 164,09 s",
+        "geostation_delta": "deriva sul suolo, positiva verso est",
+        "geostation_phi": "latitudine della casa",
+        "geostation_dlambda": "gradi di longitudine di cui il satellite sta a est della casa",
+        "geostation_epsilon": "angolo della parabola sopra l’orizzonte",
+        "geostation_tau": "tempo di andata e ritorno",
+        "geostation_c": "velocità della luce, 299 792,458 km/s",
+        "geostation_A": "direzione della bussola della parabola, contata da nord passando per est",
+        "geostation_phimax": "latitudine più alta a cui un satellite esattamente a sud sta ancora all’orizzonte"
+      }
+    }
+  }
+}

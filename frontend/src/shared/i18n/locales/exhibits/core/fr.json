@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "core": {
+      "at": {
+        "quake": "Un grand séisme envoie des ondes à travers toute la Terre, et des stations du monde entier les enregistrent. Deux sortes parcourent la roche : les ondes P la compriment et l'étirent dans leur direction, les ondes S la secouent en travers.",
+        "ring": "Mais de l'autre côté de la Terre s'étend un large anneau où les deux manquent : aucune n'y parvient directement. Quelque chose, au milieu, dévie les unes et arrête les autres.",
+        "try": "Ici, la Terre est ouverte en coupe. Faites-la trembler : une fois sans noyau, une fois avec un noyau liquide, une fois avec le noyau interne à l'intérieur. Déplacez votre station et voyez ce qui lui parvient."
+      },
+      "view_earth": "La Terre en coupe, le séisme en haut, les ondes à l'intérieur et les stations sur le bord",
+      "view_times": "Le temps de parcours des ondes selon la distance de la station",
+      "view_depth": "Le point le plus profond d'une onde P selon la distance où elle ressort",
+      "play": {
+        "title": "Un séisme, quatre Terres",
+        "hint": "Lancez : une minute dure ici une seconde. Faites glisser votre station le long du bord de la Terre. « Toutes les ondes » saute à la fin ; ensuite, chaque autre Terre montre aussitôt toutes ses ondes.",
+        "all": "Toutes les ondes",
+        "earth": "Terre",
+        "earths": {
+          "none": "Sans noyau",
+          "liquid": "Noyau liquide",
+          "inner": "Avec noyau interne",
+          "sketch": "Croquis de Lehmann"
+        },
+        "notes": {
+          "none": "Une Terre inventée : la roche du manteau descend jusqu'au centre.",
+          "liquid": "La Terre telle qu'on se la représentait avant 1936 : un manteau de roche et, dedans, un seul noyau, liquide.",
+          "inner": "La Terre telle que les séismes la montrent aujourd'hui : dans le noyau liquide, il y en a encore un, solide.",
+          "sketch": "La Terre simplifiée d'Inge Lehmann, de 1936 : 10 km/s dans le manteau, 8 km/s dans le noyau, d'où des trajets droits. Les ondes S n'y figurent pas."
+        },
+        "wave": "Onde",
+        "waves": {
+          "p": "Onde P",
+          "s": "Onde S"
+        },
+        "caption": "Le séisme est en haut. Les rayons montrent jusqu'où ses ondes sont allées ; le trait épais est le trajet de la première onde vers votre station. Les petits triangles sont d'autres stations : plein signifie qu'une onde est arrivée.",
+        "clock": "Temps depuis le séisme",
+        "clock_hint": "Faites avancer et reculer les ondes à la main.",
+        "station": "Votre station",
+        "station_hint": "La distance de la station au séisme, en faisant le tour de la Terre : 90°, c'est un quart de tour, 180°, juste en face.",
+        "first_tile": "Première onde après",
+        "depth_tile": "Son point le plus profond",
+        "ways_tile": "Trajets vers votre station",
+        "surface_tile": "Par la surface",
+        "from_tile": "Ombre de",
+        "to_tile": "Ombre à",
+        "status": {
+          "ready": "La terre va trembler en haut. Votre station est à {{d}}°, soit {{km}} km par la surface. Lancez.",
+          "waiting": "Les ondes sont en route. Aucune n'a encore atteint votre station.",
+          "p_mantle": "Après {{min}} min, la première onde P est arrivée. Elle a traversé le manteau, jusqu'à {{km}} km de profondeur.",
+          "p_core": "Après {{min}} min, la première onde P est arrivée. Elle a traversé le noyau, jusqu'à {{km}} km de profondeur.",
+          "p_inner": "Après {{min}} min, la première onde P est arrivée. Elle a traversé le noyau interne, jusqu'à {{km}} km de profondeur.",
+          "p_dark": "Aucune onde P ne vous parvient. De {{from}}° à {{to}}° s'étend l'ombre dans ce modèle : le noyau en détourne les ondes.",
+          "s_mantle": "Après {{min}} min, la première onde S est arrivée. Elle a traversé le manteau, jusqu'à {{km}} km de profondeur.",
+          "s_dark": "Aucune onde S ne vous parvient. À partir de {{from}}°, elle devrait dans ce modèle traverser le noyau liquide, et elle ne le peut pas."
+        }
+      },
+      "scene": {
+        "quake": "séisme",
+        "mantle": "manteau",
+        "core": "noyau",
+        "inner": "n. interne",
+        "shadow": "ombre"
+      },
+      "times": {
+        "axis_time": "Minutes après le séisme",
+        "axis_station": "Distance de la station au séisme",
+        "caption": "Quand les ondes arrivent, et où ; la ligne horizontale monte avec l'horloge. Là où la courbe a un trou, aucune onde n'arrive. Là où elle a plusieurs branches, plusieurs arrivent l'une après l'autre."
+      },
+      "depth": {
+        "axis_depth": "Profondeur en km",
+        "axis_station": "Distance au séisme",
+        "last": "98° : la dernière qui passe",
+        "core": "noyau",
+        "caption": "Jusqu'où plonge une onde P selon la distance où elle ressort. En tirets : la suite s'il n'y avait pas de noyau. En pointillés : le trajet droit. Dans le zigzag vers 20°, la vitesse saute dans la roche, et plusieurs ondes y arrivent. Le cercle est votre station, sur la Terre sans noyau."
+      },
+      "model": {
+        "intro": "Une onde sismique traverse la Terre comme la lumière traverse le verre : là où sa vitesse change, elle change de direction. Dans le manteau, elle va de plus en plus vite en descendant ; une onde P court à 5,8 km/s juste sous la surface et à 13,7 km/s au fond du manteau.",
+        "snell": "La loi de la réfraction dans une Terre ronde : tout au long du trajet, p garde sa valeur. Plus l'onde devient rapide en profondeur, plus elle court à plat, jusqu'à être horizontale, faire demi-tour et remonter.",
+        "snell_numbers": "Au noyau, la vitesse de l'onde P tombe de 13,7 à 8,0 km/s. Une onde qui y arrive à 64° de la verticale continue à 32°, donc plus droit vers le centre. Le noyau agit comme une lentille : il jette les ondes de l'autre côté, et dans ce modèle aucune ne ressort à moins de 144°. La dernière onde qui passe encore à côté du noyau ressort à 98°. Entre les deux s'étend l'ombre.",
+        "shear": "Voilà la vitesse d'une onde S. Un liquide ne revient pas en place quand on le pousse de côté : son module de cisaillement est nul, et l'onde S ne passe pas. C'est pourquoi, dans ce modèle, aucune ne ressort à partir de 99°.",
+        "sketch_intro": "Deux vitesses suffisent pour une ombre. Inge Lehmann l'a montré en 1936 sur une Terre simplifiée : 10 km/s dans le manteau, 8 km/s dans un noyau dont le rayon vaut cinq neuvièmes de celui de la Terre. Les trajets y sont droits et ne se brisent qu'au noyau.",
+        "near": "Un bord : l'onde qui effleure tout juste le noyau ressort ici. Lehmann donne 112°.",
+        "far": "L'autre bord : une onde qui traverse le noyau se brise deux fois. L'endroit où elle ressort dépend de l'angle de départ, mais aucune ne ressort plus près qu'ici. Lehmann donne 154°.",
+        "inner": "Or les enregistrements montraient des ondes en pleine ombre, par exemple celles du séisme de Nouvelle-Zélande du 16 juin 1929. Lehmann plaça donc dans le noyau un second, plus petit, où les ondes vont plus vite. Il en renvoie quelques-unes dans l'ombre, dans ce modèle à partir de 114°. C'est ainsi qu'elle trouva le noyau interne en 1936.",
+        "warning": "L'ombre n'est jamais tout à fait silencieuse. Des ondes sont aussi diffractées autour du noyau, courent à la surface ou rebondissent en route ; le modèle les laisse de côté. Les bords aussi sont donnés différemment : 104° à 140° ou 103° à 142°, chez Lehmann 102° à 143°. Les rayons directs de ce modèle laissent vide de 98° à 144°."
+      },
+      "computed": {
+        "shells": "Les vitesses viennent du modèle IASPEI 1991 de Kennett et Engdahl. Il est construit pour que ses temps de parcours s'accordent avec les heures d'arrivée signalées des séismes de 1964 à 1987. Il a onze couches ; la page les découpe en coques de 100 km au plus.",
+        "shell": "Dans chaque coque, la vitesse est une puissance du rayon. On peut alors calculer directement de combien l'onde y fait le tour de la Terre et combien de temps il lui faut. Toutes les coques ensemble, à la descente et à la montée, donnent le lieu et le temps.",
+        "solved": "Il n'y a donc rien à résoudre pas à pas. Pour votre station, le navigateur cherche tous les rayons qui y ressortent : il coupe en deux l'intervalle entre deux rayons jusqu'à ce que l'un tombe juste. Des temps publiés du même modèle, donnés dans les exemples, il s'écarte de moins d'un dixième de seconde.",
+        "earths": "Deux des quatre Terres sont inventées : sans noyau, l'onde continue à l'intérieur aussi vite qu'au fond du manteau ; avec un noyau seulement liquide, aussi vite qu'à l'extrémité inférieure de celui-ci.",
+        "left_out": "Laissés de côté : les ondes qui rebondissent sur une couche ou changent de nature, comme les ondes S qui traversent le noyau en ondes P ; les ondes diffractées et celles de surface ; la force d'une onde ; la profondeur du séisme ; l'aplatissement de la Terre et toutes les différences d'un lieu à l'autre. Que le noyau externe soit liquide, le modèle ne le découvre pas : l'onde S y a d'emblée une vitesse nulle."
+      },
+      "sweet": {
+        "trick": "Pas besoin de descendre pour mesurer à quelle profondeur se trouve le noyau. Dans le manteau, à chaque distance correspond une profondeur : plus une onde ressort loin, plus elle a plongé. Là où les ondes cessent soudain, la dernière venait de passer juste à côté du noyau.",
+        "numbers": "Une onde P qui ressort à 30° est descendue à 800 km dans ce modèle, à 60° c'est 1500 km, à 90° 2700 km. La dernière ressort à 98°, et son point le plus profond est à 2889 km sous nos pieds : là commence le noyau. Par le trajet droit, elle ne serait descendue qu'à 2200 km.",
+        "far": "En 1914, Beno Gutenberg arriva à 2900 km. Et comme au-delà aucune onde S n'arrive plus par le chemin direct, le noyau doit être liquide à l'extérieur."
+      },
+      "symbols": {
+        "p": "paramètre du rayon, un nombre fixe pour chaque onde",
+        "r": "distance au centre de la Terre",
+        "i": "angle entre l'onde et la verticale",
+        "v": "vitesse de l'onde à cette profondeur",
+        "vS": "vitesse de l'onde S",
+        "mu": "module de cisaillement : la résistance à une poussée de côté",
+        "rho": "masse volumique",
+        "D1": "distance où ressort l'onde qui effleure le noyau",
+        "rK": "rayon du noyau",
+        "R": "rayon de la Terre",
+        "D2": "plus petite distance où ressort une onde passée par le noyau",
+        "alpha": "angle avec la verticale à la surface",
+        "beta": "angle avec la verticale au noyau, à l'extérieur",
+        "gamma": "angle avec la verticale au noyau, à l'intérieur",
+        "dtheta": "de combien l'onde fait le tour de la Terre dans la coque",
+        "dt": "le temps qu'il lui faut",
+        "u": "rayon divisé par vitesse, en haut et en bas de la coque",
+        "ab": "nombres qui décrivent la vitesse dans la coque"
+      }
+    },
+    "checks": {
+      "cases": {
+        "core": {
+          "quarter": {
+            "title": "Onde P, un quart de tour de la Terre : 781,33 s",
+            "setting": "La Terre avec le noyau interne, la station à 90°, l'onde P.",
+            "reads": "Dans le modèle IASPEI 1991, l'onde P met 781,33 s d'un séisme en surface à une station située à 90°.",
+            "why": "Vérifie les rayons à travers le manteau par le temps que le programme TauP donne pour le même modèle. Cela fait 13 minutes. La page calcule avec des coques de 100 km au plus, d'où quelques centièmes de seconde d'écart."
+          },
+          "shear": {
+            "title": "Onde S, un quart de tour de la Terre : 1435,77 s",
+            "setting": "La Terre avec le noyau interne, la station à 90°, l'onde S.",
+            "reads": "Dans le modèle IASPEI 1991, l'onde S met 1435,77 s d'un séisme en surface à une station située à 90°.",
+            "why": "Vérifie la seconde vitesse du modèle : 24 minutes, presque deux fois plus que l'onde P."
+          },
+          "through": {
+            "title": "En plein à travers la Terre : 1212,08 s",
+            "setting": "La Terre avec le noyau interne, la station à 180°, donc juste en face.",
+            "reads": "Dans le modèle IASPEI 1991, l'onde P qui traverse tout droit le manteau, le noyau liquide et le noyau interne met 1212,08 s.",
+            "why": "Vérifie toutes les couches à la fois, y compris les deux noyaux. Tout droit par le centre, 12 742 km, il faut 20 minutes."
+          },
+          "ring": {
+            "title": "Là où le noyau rassemble les ondes : environ 145°",
+            "setting": "La Terre avec le noyau liquide, l'onde P, la station à 145°.",
+            "reads": "Le noyau agit comme une lentille et rassemble les ondes P dans un anneau à environ 145° de l'épicentre. Son ombre s'étend entre 100° et 145°.",
+            "why": "Vérifie le bord éloigné de l'ombre. C'est la plus petite distance où ressort une onde passée par le noyau ; la page trouve 144,5°. La source arrondit au degré."
+          },
+          "sketch_near": {
+            "title": "Croquis de Lehmann, bord proche : 112°",
+            "setting": "La Terre de Lehmann : 10 km/s dans le manteau, 8 km/s dans le noyau, dont le rayon vaut cinq neuvièmes de celui de la Terre.",
+            "reads": "La courbe des ondes P qui restent dans le manteau s'arrête à 112° de l'épicentre.",
+            "why": "Vérifie le bord proche de l'ombre par le nombre de Lehmann elle-même. À la main : 2 · arccos(5/9) = 112,5°. Elle donne des degrés entiers."
+          },
+          "sketch_far": {
+            "title": "Croquis de Lehmann, bord éloigné : 154°",
+            "setting": "La même Terre, la station à 154°.",
+            "reads": "Entre 112° et 154°, aucun rayon ne ressort.",
+            "why": "Vérifie la réfraction au noyau, deux fois de suite. À la main, 180° + 2(β − α − γ) est minimal pour α = 26,3°, β = 52,9° et γ = 39,7°, et vaut alors 153,9°."
+          }
+        }
+      },
+      "symbols": {
+        "core_T": "temps de parcours de l'onde",
+        "core_r": "distance au centre de la Terre",
+        "core_R": "rayon de la Terre",
+        "core_rt": "distance du point le plus profond au centre de la Terre",
+        "core_p": "paramètre du rayon qui ressort à la station",
+        "core_vP": "vitesse de l'onde P dans le modèle",
+        "core_vS": "vitesse de l'onde S dans le modèle",
+        "core_D": "distance où l'onde ressort",
+        "core_D1": "bord proche de l'ombre",
+        "core_D2": "bord éloigné de l'ombre",
+        "core_rK": "rayon du noyau",
+        "core_alpha": "angle avec la verticale à la surface",
+        "core_beta": "angle avec la verticale au noyau, à l'extérieur",
+        "core_gamma": "angle avec la verticale au noyau, à l'intérieur",
+        "core_u": "rayon divisé par vitesse"
+      }
+    }
+  }
+}

@@ -10,7 +10,7 @@ textbooks they are from were not read. What the forum's askers and helpers work 
 agrees with the centre of mass worked by hand.
 
 The page draws the browser port (``simulate/tugofwar.ts``), held to this engine by
-``engine-cases.json``; the expected values are the sources' numbers worked by hand,
+``simulate/cases``; the expected values are the sources' numbers worked by hand,
 never the engine's functions.
 """
 

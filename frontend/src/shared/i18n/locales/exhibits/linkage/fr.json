@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "linkage": {
+      "at": {
+        "rods": "Devant vous, quelques barres percées, tenues ensemble par des axes. Deux axes sont fixés dans la planche, tous les autres se déplacent. L’un d’eux porte un crayon. Une barre seule ne peut que tourner autour de son axe, et son bout trace un cercle.",
+        "watt": "Une règle n’aide pas à répondre : son bord aussi, quelqu’un a dû un jour le rendre droit, et avec quoi l’a-t-il vérifié ? Un compas n’a pas besoin de modèle. Peut-on donc faire du droit rien qu’avec des cercles ?",
+        "you": "Tirez sur le crayon ou laissez tourner le moteur. Vous avez le choix entre deux mécanismes, celui de James Watt et celui de Charles-Nicolas Peaucellier, et vous pouvez allonger ou raccourcir les barres."
+      },
+      "view_rods": "Le mécanisme avec tout le chemin du crayon et, à côté, le même chemin avec son écart latéral agrandi quarante fois",
+      "view_trick": "Un cercle passant par O et la ligne qu’il devient, avec trois rayons de O par C jusqu’à P",
+      "scene": {
+        "watt": "Watt, 1784",
+        "peaucellier": "Peaucellier, 1864"
+      },
+      "play": {
+        "title": "Tirer sur le crayon",
+        "hint": "À gauche le mécanisme, à droite le même chemin du crayon, agrandi 40 fois sur le côté. Tant que le crayon reste dans la bande grise, il est à 1 mm au plus de la ligne.",
+        "caption": "À gauche, à l’échelle : les axes fixes sur leurs supports, le chemin du crayon en trait plein, les arcs des autres axes en pointillé. À droite, l’écart en millimètres ; un point creux au bord veut dire : encore plus loin.",
+        "linkage": "Mécanisme",
+        "watt": "Watt (3 barres)",
+        "peaucellier": "Peaucellier (7 barres)",
+        "turn": "Moteur",
+        "turn_hint": "Où en est le crayon dans son tour. À 0°, le mécanisme est en son milieu ; après 360°, le crayon a fait tout son chemin.",
+        "beam_cm": "Barres longues",
+        "beam_cm_hint": "Les deux barres aux axes fixes. Les axes se déplacent avec elles, de sorte qu’au milieu les barres longues sont horizontales et la courte verticale.",
+        "coupler_cm": "Barre courte",
+        "coupler_cm_hint": "Elle relie les bouts des barres longues. Le crayon est en son milieu.",
+        "pin_cm": "Distance des axes fixes O et Q",
+        "pin_cm_hint": "La barre de Q à C mesure {{crank}} cm. Si la distance est exactement la même, C parcourt un cercle passant par O.",
+        "long_cm": "Barres longues, a",
+        "long_cm_hint": "Les deux barres de O aux coins du losange.",
+        "short_cm": "Barres courtes, b",
+        "short_cm_hint": "Les quatre côtés du losange.",
+        "off": "Écart à la ligne",
+        "straight": "Partie droite, à {{mm}} mm près",
+        "status": {
+          "least": "moins de {{mm}} mm",
+          "off": "{{mm}} mm",
+          "watt_near": "Le crayon est presque sur la ligne : écart {{off}}.",
+          "watt_far": "L’écart du crayon à la ligne est de {{off}}. Le chemin de Watt n’est presque droit qu’en son milieu ; en entier, c’est un huit penché.",
+          "line": "Le crayon est exactement sur la ligne, et cela dans toutes les positions.",
+          "circle_far": "Les axes O et Q sont trop éloignés de {{pins}} mm. Le crayon trace donc un cercle de {{radius}} m de rayon. Ici, son écart à la ligne est de {{off}}.",
+          "circle_close": "Les axes O et Q sont trop proches de {{pins}} mm. Le crayon trace donc un cercle de {{radius}} m de rayon. Ici, son écart à la ligne est de {{off}}."
+        }
+      },
+      "sweet": {
+        "trick": "Le mécanisme de Peaucellier retourne un cercle comme un gant. Plus C s’approche de O, plus le losange repousse P, et de telle façon que OC fois OP donne toujours la même valeur. C parcourt un cercle passant par O. Si C arrivait jusqu’à O, P devrait être infiniment loin. Or un cercle qui va jusqu’à l’infini n’est plus un cercle, c’est une droite.",
+        "caption": "Avec les longueurs du début de la page : sur chaque rayon partant de O, C est sur le cercle et P sur la ligne. À côté, OC fois OP en centimètres, toujours 525.",
+        "why": "Aucune règle ne s’y cache. Les barres peuvent même être tordues, car seule compte la distance entre leurs trous. Et c’est justement ce que sait faire un compas : garder une distance."
+      },
+      "model": {
+        "intro": "L’idée de Watt : les bouts des deux barres longues parcourent des arcs courbés vers des côtés opposés. Le crayon est exactement entre les deux, et là les deux courbures s’annulent presque.",
+        "fifth": "Voilà de combien le crayon s’écarte sur le côté près du milieu. Deux fois plus haut veut dire 32 fois plus loin de la ligne. C’est pourquoi on ne remarque longtemps rien, et puis cela va vite.",
+        "fifth_numbers": "Avec des barres longues de 20 cm et une courte de 10 cm, le crayon n’est qu’à 0,1 mm de la ligne à 5 cm du milieu, à 1,3 mm à 8 cm et déjà à 4,6 mm à 10 cm. La formule ne vaut que près du milieu : à 8 cm elle donne 1,0 mm. À un millimètre près, le chemin est droit sur 15,3 cm, avec les barres les plus longues sur 22,6 cm.",
+        "cell": "Peaucellier prend sept barres. Deux longues vont de l’axe fixe O à deux coins d’un losange de quatre courtes. Les deux autres coins s’appellent C et P. Comme tout est symétrique, O, C et P sont toujours sur un même rayon. La septième barre tourne autour de l’axe fixe Q et mène C sur un cercle.",
+        "product": "Deux fois Pythagore, dans le triangle formé d’une barre longue et d’un demi-losange et dans le demi-losange lui-même : si l’on soustrait une équation de l’autre, il ne reste que OC fois OP. La position n’y figure pas.",
+        "line": "Si le cercle de C passe par O, OC est le diamètre 2r fois le cosinus de l’angle. En divisant le produit par cela, il reste pour P : sa distance vers la droite à partir de O ne dépend pas de l’angle. C’est une droite verticale.",
+        "line_numbers": "Ici a = 25 cm, b = 10 cm et r = 10 cm. Le produit est 525 cm², la ligne est à 26,25 cm à droite de O et mesure 46,3 cm, environ trois fois la partie droite de Watt. À ses extrémités, le losange est replié à plat.",
+        "circle": "Si la distance des axes n’est pas exactement la longueur de la septième barre, le cercle de C manque O, et P trace un grand cercle. Plus l’erreur est petite, plus le cercle est grand.",
+        "circle_numbers": "Un seul millimètre de trop fait de la droite un cercle de 26 m de rayon ; au bout de son chemin, le crayon est alors à un peu plus de 1 mm de la ligne. Avec 1 cm de trop, le rayon est de 2,5 m. Kempe proposait justement cela comme compas pour de très grands cercles.",
+        "history": "Watt avait besoin de son guidage en 1784 pour la machine à vapeur. La vapeur ne devait plus seulement tirer le piston, mais aussi le pousser, et là une chaîne ne servait plus à rien. La tige du piston doit aller droit, tandis que le bout du balancier suit un arc. Quatre-vingts ans plus tard, en 1864, l’officier français Peaucellier résolut le problème exactement. On le remarqua à peine, et l’étudiant Lipkin trouva la même solution une nouvelle fois. Avec trois barres mobiles seulement, c’est impossible, dit Kempe, et cela se démontre.",
+        "sober": "Pour la technique, la solution exacte venait tard : dès 1877, écrivait Kempe, les mécaniciens savaient faire de très bons plans et de très bonnes règles. Et la ligne n’est exacte que dans le modèle. En réalité, les axes ont du jeu et les longueurs ne sont jamais tout à fait justes."
+      },
+      "computed": {
+        "system": "Un seul angle meut le mécanisme. Chez Watt, il fixe la barre longue de gauche, chez Peaucellier la barre de Q à C. Tous les autres axes se déduisent des longueurs, sans pas de temps et sans forces.",
+        "watt": "Chez Watt, le bout droit de la barre courte est sur deux cercles à la fois : l’un autour du bout gauche, l’autre autour de l’axe fixe de droite. Deux cercles se coupent deux fois. Au cours d’un tour entier, les deux intersections ont leur tour, et c’est ainsi que naît le huit.",
+        "cell": "Chez Peaucellier, P est sur le rayon de O par C. On allonge la flèche de O à C jusqu’à ce que le produit soit juste.",
+        "search": "La page cherche la partie droite par demi-degrés à partir du milieu, vers le haut et vers le bas, jusqu’à ce que le crayon soit à plus de 1 mm de la ligne, puis coupe le dernier pas en deux, encore et encore. Ce millimètre est un choix de cette page.",
+        "left_out": "On a laissé de côté le jeu des axes, le frottement, le poids et la flexion des barres. Sur le dessin, les barres passent les unes par-dessus les autres, comme si chacune était dans sa propre couche. Les longueurs sont choisies pour que tout tienne dans le dessin."
+      },
+      "symbols": {
+        "OC": "distance de O au coin C du losange",
+        "OP": "distance de O au crayon P",
+        "a": "longueur des deux barres longues",
+        "b": "longueur des quatre barres courtes",
+        "r": "longueur de la barre de Q à C, 10 cm",
+        "theta": "angle entre le rayon OP et la droite par O et Q",
+        "rho": "rayon du cercle que trace le crayon",
+        "e": "distance des axes fixes O et Q",
+        "x": "écart latéral du crayon",
+        "y": "hauteur du crayon au-dessus du milieu",
+        "c": "longueur de la barre courte",
+        "R": "longueur des deux barres longues de Watt",
+        "uv": "place du bout droit de la barre courte, à partir du milieu",
+        "xy1": "place du bout gauche de la barre courte, à partir du milieu",
+        "P": "flèche de O au crayon P",
+        "C": "flèche de O au coin C du losange"
+      }
+    },
+    "checks": {
+      "cases": {
+        "linkage": {
+          "product": {
+            "title": "OC fois OP ne change pas",
+            "setting": "Peaucellier avec 25 et 10 cm, le moteur à 50°.",
+            "reads": "25² − 10² = 525 cm², dans toutes les positions.",
+            "why": "Vérifie le losange. OC et OP sont mesurés sur les places dessinées, puis multipliés."
+          },
+          "line": {
+            "title": "La ligne est à 26,25 cm de O",
+            "setting": "Peaucellier avec les axes à 10 cm l’un de l’autre, le moteur à 50°.",
+            "reads": "525 cm² divisés par le diamètre de 20 cm font 26,25 cm.",
+            "why": "Vérifie la démonstration de Kempe : si C parcourt un cercle passant par O, P est toujours aussi loin vers la droite."
+          },
+          "compass": {
+            "title": "5 mm d’erreur : un cercle d’un peu plus de 5 m",
+            "setting": "Les axes sont à 10,5 cm au lieu de 10 cm, le moteur à 50°.",
+            "reads": "Le cercle de C coupe la droite OQ à 20,5 cm et à 0,5 cm. Cela devient 25,61 cm et 1050 cm ; la moitié de la différence est 512,2 cm.",
+            "why": "Vérifie le grand cercle. On mesure le rayon du cercle passant par trois places du crayon. Déduit du produit constant ; que l’on obtient un cercle se trouve chez Kempe.",
+            "step": "D’après les sources, OC·OP vaut toujours 525 cm². Les deux points où le cercle de C coupe la droite OQ deviennent ainsi 525/20,5 et 525/0,5 cm ; ils sont opposés sur le nouveau cercle."
+          },
+          "eight": {
+            "title": "La courbe de Watt, mesurée en travers",
+            "setting": "Watt avec 20 et 10 cm. Le crayon est exactement à angle droit de la droite qui joint les axes fixes.",
+            "reads": "√(20² + 5²) = 20,616 cm ; s = √(20² − 15,616²) = 12,50 cm.",
+            "why": "Vérifie le mécanisme de Watt loin du milieu avec la formule de la courbe de Watt, pour un angle de 90°."
+          },
+          "fifth": {
+            "title": "La puissance cinq",
+            "setting": "Watt avec 20 et 10 cm, le moteur à 13°. Le crayon est à 3,0854 cm au-dessus du milieu.",
+            "reads": "3,0854⁵ / (4 · 10 · 20³) = 0,00087 cm, soit 0,0087 mm. La page a 0,0090 mm.",
+            "why": "Vérifie combien l’écart est petit près du milieu. La puissance cinq vient de la source, le facteur est déduit ici. 3 % sont admis, car la formule ne vaut que près du milieu.",
+            "step": "La source donne la cinquième puissance, pas le facteur. En développant la position du crayon pour de petites hauteurs y, les termes inférieurs s’annulent et il reste y⁵/(4·k·r³), avec la bielle k et le bras r."
+          },
+          "stroke": {
+            "title": "La ligne mesure 46,3 cm",
+            "setting": "Peaucellier avec 25 et 10 cm, le losange replié à plat (90°).",
+            "reads": "OP vaut alors 25 + 10 = 35 cm ; √(35² − 26,25²) = 23,15 cm vers le haut et autant vers le bas.",
+            "why": "Vérifie où finit le chemin du crayon. Déduit avec Pythagore.",
+            "step": "Quand le losange est à plat, OP est aussi long que les deux tiges ensemble. La droite est à 26,25 cm de O ; Pythagore donne la moitié du trajet."
+          }
+        }
+      },
+      "symbols": {
+        "linkage_OC": "distance de O au coin C du losange",
+        "linkage_OP": "distance de O au crayon P",
+        "linkage_a": "longueur des deux barres longues",
+        "linkage_b": "longueur des quatre barres courtes",
+        "linkage_d": "distance de la ligne à O",
+        "linkage_r": "longueur de la barre de Q à C, 10 cm",
+        "linkage_rho": "rayon du cercle que trace le crayon",
+        "linkage_e": "distance des axes fixes O et Q",
+        "linkage_s": "distance du crayon au milieu",
+        "linkage_R": "longueur des deux barres longues de Watt",
+        "linkage_h": "demi-longueur de la barre courte, 5 cm",
+        "linkage_x": "écart latéral du crayon",
+        "linkage_y": "hauteur du crayon au-dessus du milieu",
+        "linkage_c": "longueur de la barre courte",
+        "linkage_L": "longueur de la ligne"
+      }
+    }
+  }
+}

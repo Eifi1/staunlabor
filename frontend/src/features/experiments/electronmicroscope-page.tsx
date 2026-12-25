@@ -14,6 +14,7 @@ import {
   ElectronmicroscopeTrick,
 } from "./electronmicroscope-sections";
 import { ScenesView, SizesView } from "./electronmicroscope-views";
+import { CHECKS } from "./checks/electronmicroscope";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { PreviewPending, type PreviewProps } from "./preview-mode";
@@ -53,6 +54,7 @@ export function ElectronmicroscopePage() {
   return (
     <ExhibitFrame
       exhibit="electronmicroscope"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.electronmicroscope.at.waves")}</p>

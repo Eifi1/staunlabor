@@ -5,7 +5,7 @@
  * sequence of moves has reached; and the sampled run the engine writes.
  *
  * Line for line, as the other ports are (`sphere.ts`, `coil.ts`):
- * `engine-cases.json` holds the engine's answers and `simulate.test.ts` holds
+ * `simulate/cases` holds the engine's answers and `simulate.test.ts` holds
  * this file to them. The page calls `inertia`, `pullN` and `frictionStep` every
  * frame — the run is there so the cases can replay whole sequences.
  */

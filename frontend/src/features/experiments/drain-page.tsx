@@ -10,6 +10,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
 import { DrainComputed, DrainModel, DrainTrick } from "./drain-sections";
 import { SceneView, SpeedChart } from "./drain-views";
+import { CHECKS } from "./checks/drain";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RunPauseButton, SpeedToggle } from "./play-controls";
@@ -57,6 +58,7 @@ export function DrainPage() {
   return (
     <ExhibitFrame
       exhibit="drain"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.drain.at.vessel")}</p>

@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "oximeter": {
+      "at": {
+        "clip": "Una clip stringe la punta del dito. In alto brillano due piccole lampade, una rossa e una infrarossa; l’occhio vede solo quella rossa. In basso un sensore misura la luce che attraversa il dito, e poco dopo si legge: 98 %. È la parte del pigmento rosso del sangue che porta ossigeno.",
+        "problem": "Eppure quasi tutta la luce resta nel dito: nella pelle, nell’osso, nei muscoli e nelle vene. Ogni dito ha il suo spessore e il suo colore, e nessuno lo ha misurato prima. Come fa la clip a sapere quale parte è dovuta al sangue delle arterie?",
+        "you": "Qui guarda dentro un dito calcolato. Regoli quanto ossigeno porta il suo sangue e poi provi a ingannare la clip. Su di Lei non si misura nulla."
+      },
+      "view_clip": "La clip sul dito, di lato: due lampade in alto, il sensore di luce in basso, accanto il display",
+      "view_trace": "Quanto è intensa la luce rossa e infrarossa che arriva durante tre battiti",
+      "view_reading": "La lettura secondo il rapporto R, con taratura e secondo la sola legge",
+      "view_spectrum": "Quanta luce assorbe il pigmento del sangue con e senza ossigeno, secondo la lunghezza d’onda",
+      "scene": {
+        "red": "Rosso 660 nm",
+        "infrared": "Infrarosso 940 nm",
+        "artery": "Arteria",
+        "vein": "Vena",
+        "shows": "La clip mostra",
+        "arteries": "nelle arterie",
+        "beating": "il sangue che pulsa"
+      },
+      "trace": {
+        "axis": "battiti del cuore",
+        "caption": "La luce che arriva in basso, ogni colore rispetto al suo momento più chiaro. A ogni battito le arterie si gonfiano e diventa un po’ più buio. Attenzione alla scala a sinistra: si adatta."
+      },
+      "reading": {
+        "axis": "rapporto R: calo rosso diviso calo infrarosso",
+        "arteries": "arterie",
+        "calibration": "con taratura",
+        "law": "la sola legge",
+        "caption": "Così il rapporto diventa un numero. Il punto è il Suo dito sulla linea scelta; punteggiato, il sangue delle arterie. Se il punto sta sulla linea punteggiata, la lettura è giusta."
+      },
+      "spectrum": {
+        "axis": "lunghezza d’onda (nm)",
+        "empty": "senza ossigeno",
+        "loaded": "con ossigeno"
+      },
+      "play": {
+        "title": "Inganni la clip",
+        "hint": "Prima lasci passare pochissima luce rossa, poi indebolisca il polso. La lettura resta? Provi poi con una mano che si muove.",
+        "caption": "Le cifre sotto la clip dicono quanta luce passa tra due battiti; pelle e osso nel modello sono ipotizzati. Arteria e vena sono disegnate troppo spesse. Che cosa c’è nelle arterie lo sa solo questa pagina, non la clip.",
+        "reads": "La clip calcola",
+        "reads_calibration": "con taratura",
+        "reads_law": "con la sola legge",
+        "dim": "Quasi niente rosso",
+        "weak": "Polso debole",
+        "moved": "Mano in movimento",
+        "back": "Come all’inizio",
+        "saturation": "Ossigeno nelle arterie",
+        "saturation_hint": "È la parte del pigmento del sangue arterioso che porta ossigeno. Meno ce n’è, più il sangue è rosso scuro. I segni: 98, l’inizio, e 85,5, dove i due colori calano allo stesso modo.",
+        "red_through": "Rosso che passa",
+        "red_through_hint": "È la parte di luce rossa che arriva in basso tra due battiti. Dito spesso, filtro scuro: nel modello entrambi indeboliscono solo la luce.",
+        "layer": "Forza del polso",
+        "layer_hint": "Al culmine del battito la luce rossa deve attraversare questo strato di sangue in più rispetto a tra due battiti.",
+        "veins": "Quota delle vene nel polso",
+        "veins_hint": "In una mano che si muove anche il sangue delle vene oscilla. Ha già ceduto ossigeno, qui si suppongono 25 punti percentuali.",
+        "red_tile": "Calo del rosso",
+        "infrared_tile": "Calo dell’infrarosso",
+        "ratio_tile": "Rapporto R",
+        "calibrated_tile": "Lettura con taratura",
+        "law_tile": "Secondo la sola legge",
+        "status": {
+          "fits": "La clip mostra {{read}} %; nelle arterie è {{arteries}} %.",
+          "dim": "Non passa quasi più rosso, ma la lettura non ne risente: {{read}} % con {{arteries}} % nelle arterie.",
+          "veins": "Anche le vene pulsano, e la clip scambia per sangue arterioso tutto ciò che pulsa: mostra {{read}} %; nelle arterie è {{arteries}} %.",
+          "law": "Senza taratura la clip calcola come se la luce andasse dritta: mostra {{read}} %; nelle arterie è {{arteries}} %.",
+          "low": "Così in basso la retta della taratura nel modello non si adatta più tanto bene: {{read}} % invece di {{arteries}} %."
+        }
+      },
+      "model": {
+        "intro": "Il pigmento del sangue si chiama emoglobina. Con l’ossigeno è rosso vivo, senza è rosso scuro: senza ossigeno assorbe dieci volte più luce rossa. Con l’infrarosso è il contrario: senza ossigeno ne assorbe solo poco più della metà.",
+        "beer": "Ogni strato di sangue in più lascia passare la stessa parte di luce. È la legge di Beer e Lambert: ciò che passa cala per potenze di dieci con lo spessore dello strato.",
+        "colour": "Quanta luce assorbe il sangue dipende da quanta parte del suo pigmento porta ossigeno. Sta tra il pigmento carico e quello vuoto, mescolati nella stessa proporzione.",
+        "ratio": "Per ogni colore la clip confronta la luce più chiara con la più scura dello stesso battito. Pelle e osso spariscono, perché non cambiano. Dividendo il rosso per l’infrarosso se ne va anche lo spessore dello strato di sangue.",
+        "ratio_numbers": "All’inizio il calo rosso è del 2,0 % e l’infrarosso del 4,2 %, misurati come ln(I₀/I). Ne risulta R = 0,48. Nel modello i due cali sono uguali con l’85,5 % di ossigeno, e al 70 % R vale 1,73. Blaney, Sassaroli e Fantini danno lì circa 1,4: così in basso il modello è impreciso.",
+        "calibration": "Una retta porta da R alla lettura. Questa si trova in un progetto di riferimento di Texas Instruments ed è diffusa nella letteratura. Non viene dalla legge, ma da misure su persone.",
+        "volunteers": "Perché tarare? La luce non attraversa il dito in linea retta: viene diffusa avanti e indietro nel tessuto, e quella rossa percorre nel sangue che pulsa un cammino più lungo di quella infrarossa. La sola legge, con cammini uguali, mostra nel modello 91,6 invece di 98 %. Perciò si misura R su volontari sani insieme all’ossigeno in campioni del loro sangue e si traccia una linea, da rifare per ogni tipo di sensore.",
+        "skin": "Nel modello non importa quanta luce assorbe la pelle. In realtà non è proprio così: l’agenzia statunitense FDA elenca ciò che può influire sull’accuratezza, come cattiva circolazione, pigmentazione, spessore e temperatura della pelle, fumo e smalto per unghie. Secondo i dati attuali, scrive, vi sono alcune differenze di accuratezza tra pelle più chiara e più scura.",
+        "monoxide": "Con due colori si distinguono solo due tipi di pigmento, con e senza ossigeno. Se porta invece monossido di carbonio, il conto non torna. L’agenzia sanitaria statunitense CDC scrive che il comune pulsossimetro a due lunghezze d’onda in tal caso non è accurato."
+      },
+      "computed": {
+        "law": "La legge si può risolvere per la quota di ossigeno S. Con ℓ = 0,65 restituisce esattamente il sangue che pulsa nel modello; con ℓ = 1 è la sola legge.",
+        "solved": "Si calcola direttamente, senza passi nel tempo: dallo strato di sangue la luce nel momento più chiaro e nel più scuro, da qui i due cali, il rapporto e la lettura. I dati del pigmento sono la tabella di Scott Prahl, 150 grammi per litro di sangue. Che la luce infrarossa percorra nel sangue che pulsa solo 0,65 volte il cammino della rossa è il valore di Blaney, Sassaroli e Fantini (2024), con cui legge e retta concordano tra 90 e 100 %.",
+        "left_out": "Non è nel modello: questa deviazione cambia con il sangue e da dito a dito; qui resta fissa. Mancano anche il rumore e la luce parassita, che rendono inaffidabile un segnale debole, e il fatto che le lampade non emettono un solo colore. La forma del polso è ipotizzata."
+      },
+      "sweet": {
+        "beat": "Il trucco: la clip guarda solo ciò che cambia al ritmo del cuore. Pelle, osso e sangue fermo delle vene sono uguali a ogni battito, ma il sangue nelle arterie aumenta a ogni battito. Perciò si può perdere quasi tutta la luce: con 200 volte meno rosso la lettura nel modello resta esattamente la stessa.",
+        "colours": "Servono per questo due colori. Uno solo vedrebbe soltanto che è arrivato più sangue, non quale. Il sangue povero di ossigeno scurisce soprattutto il rosso, quello ricco soprattutto l’infrarosso.",
+        "caption": "Quanto il pigmento assorbe la luce, in l/(mol·cm); ogni passo verso l’alto è un multiplo. Ombreggiate, le due lampade: a 660 nm le linee sono molto distanti, a 940 nm nell’ordine inverso. Poco prima di 800 nm si incrociano.",
+        "aoyagi": "Lo scoprì in Giappone nel 1972 l’ingegnere Takuo Aoyagi. Voleva seguire un colorante nel sangue con la luce attraverso l’orecchio, e il polso disturbava la sua curva. Dal disturbo fece lo strumento."
+      },
+      "symbols": {
+        "I": "luce che arriva in basso al culmine del battito",
+        "I0": "la stessa luce tra due battiti",
+        "eps": "quanto il pigmento assorbe la luce",
+        "c": "pigmento nel sangue, 150 g/l o 0,0023 mol/l",
+        "d": "spessore dello strato di sangue in più",
+        "S": "parte del pigmento che porta ossigeno",
+        "epsO2": "assorbimento del pigmento con ossigeno",
+        "eps0": "assorbimento del pigmento senza ossigeno",
+        "eps2": "assorbimento del sangue a 660 e a 940 nm",
+        "R": "calo rosso diviso calo infrarosso",
+        "l": "cammino della luce infrarossa diviso quello della rossa, 0,65",
+        "Sp": "quota di ossigeno che mostra la clip"
+      }
+    },
+    "checks": {
+      "cases": {
+        "oximeter": {
+          "swing": {
+            "title": "Uno strato di sangue nella luce rossa",
+            "setting": "Sangue con il 100 % di ossigeno, forza del polso 0,10 mm.",
+            "reads": "2,303 · 319,6 · 150 / 64500 · 0,01 cm = 1,71 %.",
+            "why": "Verifica quanta luce rossa assorbe il sangue, con la regola di Prahl e la sua tabella."
+          },
+          "full": {
+            "title": "Sangue carico: rapporto piccolo",
+            "setting": "Sangue con il 100 % di ossigeno.",
+            "reads": "L’articolo dà circa 0,4; il modello dice 0,405.",
+            "why": "Verifica il rapporto dei due cali al limite superiore. È ammesso il 2 %, perché la fonte dà una sola cifra."
+          },
+          "even": {
+            "title": "I due cali uguali",
+            "setting": "85,5 % di ossigeno; si calcola quale sangue corrisponde a R = 1.",
+            "reads": "1,08 − 0,23 · 1 = 85 %; il modello dice 85,5.",
+            "why": "Verifica la legge con la deviazione della luce rispetto all’approssimazione di Blaney, Sassaroli e Fantini. È ammesso l’1 %, perché le loro cifre sono arrotondate."
+          },
+          "dark": {
+            "title": "Quasi niente rosso, stessa lettura",
+            "setting": "98 % di ossigeno, passa solo lo 0,01 % della luce rossa.",
+            "reads": "R = 377,7 / (0,65 · 1203,6) = 0,4828; 110 − 25 · 0,4828 = 97,93 %.",
+            "why": "Verifica che il rosso mancante sparisca dal conto: l’R fatto a mano non lo conosce affatto."
+          },
+          "law": {
+            "title": "La sola legge",
+            "setting": "98 % di ossigeno, la clip calcola senza taratura.",
+            "reads": "R = 0,4828; (3226,6 − 0,4828 · 693,4) / (2907,0 + 0,4828 · 520,6) = 91,6 %.",
+            "why": "Verifica di quanto sbaglia la lettura senza taratura. Derivato: l’R con la deviazione è messo nella formula senza.",
+            "step": "Prima R nasce con il percorso più lungo della luce rossa; poi questo R va nella formula della fonte, che prende i due percorsi per uguali. Il risultato è ciò che la pinza mostra senza taratura."
+          },
+          "veins": {
+            "title": "Anche le vene pulsano",
+            "setting": "98 % nelle arterie, 73 % nelle vene, quota delle vene 40 %.",
+            "reads": "0,98 − 0,25 · 0,4 = 0,88; R = 0,893; 110 − 25 · 0,893 = 87,7 %.",
+            "why": "Verifica che cosa mostra la clip quando non pulsano solo le arterie. Derivato: se pulsano due tipi di sangue, le loro quote si mescolano.",
+            "step": "Quando pulsano due tipi di sangue, per la luce conta la miscela: 0,6 · 98 % + 0,4 · 73 % = 88 %. Ne segue R e, con la retta di taratura della fonte, la lettura."
+          }
+        }
+      },
+      "symbols": {
+        "oximeter_eps": "quanto il pigmento assorbe la luce",
+        "oximeter_c": "pigmento nel sangue, 150 g/l o 0,0023 mol/l",
+        "oximeter_d": "spessore dello strato di sangue in più",
+        "oximeter_S": "parte del pigmento che porta ossigeno",
+        "oximeter_epsO2": "assorbimento del pigmento con ossigeno",
+        "oximeter_eps0": "assorbimento del pigmento senza ossigeno",
+        "oximeter_R": "calo rosso diviso calo infrarosso",
+        "oximeter_Sp": "quota di ossigeno che mostra la clip",
+        "oximeter_Sb": "quota di ossigeno del sangue che pulsa",
+        "oximeter_v": "quota delle vene nel polso",
+        "oximeter_dip": "calo della luce rossa"
+      }
+    }
+  }
+}

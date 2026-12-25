@@ -1,0 +1,122 @@
+{
+  "experiments": {
+    "film": {
+      "at": {
+        "rings": "Due anelli di filo metallico vengono immersi insieme in acqua saponata e allontanati lentamente. Tra di loro si tende una pellicola di sapone, stretta al centro come una vita.",
+        "waist": "Più gli anelli si allontanano, più la vita si assottiglia. A circa due terzi del diametro degli anelli la pellicola cede all’improvviso: in ogni anello resta un disco piatto."
+      },
+      "view": "Due anelli visti di lato con la pellicola di sapone in mezzo; l’anello destro si può trascinare o spostare con i tasti freccia",
+      "play": {
+        "title": "Allontanarli",
+        "hint": "Trascini l’anello destro a destra o a sinistra, oppure lo selezioni con il tasto Tab e lo sposti con le frecce, di centimetro in centimetro con Maiusc. Tratteggiata attraverso la pellicola: la sua vita.",
+        "dip": "Immergere di nuovo",
+        "ring": "Anello destro",
+        "distance": "Distanza tra gli anelli",
+        "distance_hint": "Da centro a centro degli anelli.",
+        "radius": "Raggio degli anelli",
+        "radius_hint": "I due anelli hanno la stessa grandezza.",
+        "thin": "Mostrare la forma stretta",
+        "thin_hint": "A ogni distanza corrisponde anche una seconda pellicola, più stretta. È instabile: la pellicola di sapone non la assume mai.",
+        "caption": "Di lato, in scala: anelli di {{diameter}} cm di diametro. «Immergere di nuovo» riavvicina gli anelli.",
+        "least": "La pellicola ha la minima area possibile: {{area}} cm²; due dischi piatti avrebbero {{discs}} cm².",
+        "held": "Due dischi piatti avrebbero ora meno area, {{discs}} cm² invece di {{area}} cm². La pellicola resta comunque – per ora.",
+        "torn": "Rotta: in ogni anello è rimasto un disco piatto. Riavvicinati restano dischi; immerga di nuovo gli anelli."
+      },
+      "figures": {
+        "neck": "Vita (raggio)",
+        "area": "Area della pellicola",
+        "discs": "Due dischi",
+        "tear": "Si rompe a"
+      },
+      "model": {
+        "intro": "Una pellicola di sapone si contrae fino alla minima area che il suo bordo consente: la sua energia è la tensione superficiale per l’area. Tra due anelli uguali su uno stesso asse questa superficie è un catenoide, una catenaria ruotata attorno all’asse – la stessa curva della catena sospesa dell’arco.",
+        "catenoid": "Il raggio della pellicola alla distanza z dalla sua vita; c è il raggio della vita.",
+        "rings": "La pellicola deve raggiungere entrambi gli anelli: questo fissa la vita c – se ce n’è una.",
+        "ratio": "Con t = h/(2c) resta un’equazione nella sola t. Il suo membro destro prima sale e poi ridiscende.",
+        "peak": "È massimo dove t·tanh t = 1, a t ≈ 1,1997: lì h/R ≈ 1,3255. Al di sotto tra gli anelli stanno due pellicole, una larga e una stretta; al di sopra, nessuna.",
+        "area": "L’area della pellicola, e quella dei due dischi che lascia una pellicola rotta.",
+        "two": "La pellicola larga è stabile, quella stretta no: spinta, ricade in quella larga o si rompe. Alla distanza di rottura le due si incontrano; la vita si è allora ridotta al 55 % del raggio degli anelli."
+      },
+      "symbols": {
+        "r": "raggio della pellicola",
+        "z": "distanza dalla vita, lungo l’asse",
+        "c": "raggio della vita",
+        "R": "raggio degli anelli",
+        "h": "distanza tra gli anelli",
+        "t": "metà della distanza degli anelli, in raggi della vita",
+        "hmax": "la massima distanza alla quale una pellicola con vita raggiunge gli anelli",
+        "A": "area della pellicola",
+        "discs": "area dei due dischi"
+      },
+      "sweet": {
+        "least": "Il trucco: la pellicola si contrae sempre fino alla minima area che riesce a raggiungere. Da 1,055 raggi, con anelli di 5 cm da 5,28 cm, due dischi piatti avrebbero sì meno area. Ma per arrivarci la pellicola dovrebbe prima crescere: per questo resta.",
+        "tear": "Da 1,3255 raggi, con anelli di 5 cm da 6,63 cm, nessuna pellicola con vita raggiunge più entrambi gli anelli. La vita si strozza e la pellicola salta nei due dischi. Appena prima ha un quinto di area in più di loro.",
+        "equal_tile": "Dischi minori da h/R",
+        "tear_tile": "Si rompe da h/R",
+        "t_tile": "t con t·tanh t = 1",
+        "seen": "Così è anche con le pellicole vere: Ito e Sato (2010) hanno filmato come il salto ai dischi non avvenga là dove avrebbero meno area. La pellicola tiene fino a poco prima della distanza di rottura e poi si strozza in un istante."
+      },
+      "chart": {
+        "hint": "L’area della pellicola rispetto a quella dei due dischi, secondo la distanza tra gli anelli: la pellicola larga e stabile, quella stretta e instabile, e i dischi. Dove le due pellicole si incontrano le curve finiscono: lì la pellicola si rompe.",
+        "wide": "pellicola larga (stabile)",
+        "thin": "pellicola stretta (instabile)",
+        "discs": "due dischi",
+        "area": "area / due dischi",
+        "distance": "distanza / raggio dell’anello"
+      },
+      "computed": {
+        "system": "Per ogni distanza la pagina cerca t dimezzando un intervallo più e più volte, una volta a sinistra e una a destra del massimo in t·tanh t = 1, e ne ricava la vita e l’area. Qui nulla avanza nel tempo: la mano fissa la distanza. Il calcolo avviene nel suo browser, con le stesse formule del motore di calcolo del sito.",
+        "left_out": "Tralasciato: la gravità, che fa incurvare un poco una pellicola vera; lo spessore della pellicola, il suo sgocciolare e il fatto che talvolta scoppi prima del tempo; il filo degli anelli, qui una linea; e come la vita si strozza quando non ha più appoggio."
+      }
+    },
+    "checks": {
+      "cases": {
+        "film": {
+          "tear": {
+            "title": "La distanza di rottura",
+            "setting": "Anelli di 5 cm di raggio, a 6,5 cm: allontani ancora l’anello destro.",
+            "reads": "La massima distanza alla quale y₀ = a·cosh(x₀/a) ha ancora una soluzione si trova a u = coth u; lì h/R = 2x₀/y₀ = 2·csch u.",
+            "why": "Verifica dove la pagina fa rompere la pellicola: a 1,32549 raggi, a 6,6274 cm con anelli di 5 cm – trovata per bisezione sulla risposta stessa della pagina, non letta dalla sua costante."
+          },
+          "critical_area": {
+            "title": "L’area appena prima della rottura",
+            "setting": "Anelli di 5 cm di raggio, a 6,6 cm, vicino alla distanza di rottura.",
+            "reads": "Alla distanza di rottura la vita sta in a = R/cosh u; la formula dell’area di Ito e Sato dà lì l’area, rispetto ai 2πR² dei due dischi.",
+            "why": "Verifica l’area che la pagina dà alla pellicola dove conta di più: 1,19968 volte i due dischi, il numero u stesso."
+          },
+          "flat": {
+            "title": "A un raggio di distanza: la pellicola larga",
+            "setting": "Anelli di 5 cm di raggio, a 5 cm.",
+            "reads": "Con x₀ = ½ e y₀ = 1, 1 = a·cosh(1/(2a)) ha due soluzioni. Quella piatta, a = 0,8483…, ha l’area A = 5,9917…; con anelli di 5 cm ogni area è 25 cm² volte più grande.",
+            "why": "Verifica l’area della pellicola mostrata dalla pagina: 149,795 cm², ricalcolata sull’esempio di MathWorld."
+          },
+          "deep": {
+            "title": "A un raggio di distanza: la pellicola stretta",
+            "setting": "Anelli di 5 cm di raggio, a 5 cm; attivi la forma stretta.",
+            "reads": "La soluzione profonda, a = 0,2350…, è la pellicola stretta con l’area maggiore, A = 6,8456…: non è un minimo.",
+            "why": "Verifica la forma stretta tratteggiata della pagina: la sua vita di 1,1755 cm con anelli di 5 cm."
+          },
+          "equal": {
+            "title": "Da dove due dischi avrebbero meno area",
+            "setting": "Anelli di 5 cm di raggio, a 5,4 cm, appena oltre.",
+            "reads": "L’area della pellicola uguale a quella di due dischi: u·√(u² − 1) + cosh⁻¹u − u² = 0 con u = y₀/a; allora h/R = 2·cosh⁻¹(u)/u.",
+            "why": "Verifica dove la pagina passa da «la minima area possibile» a «Due dischi piatti avrebbero ora meno area»: a 1,05539 raggi, a 5,2770 cm con anelli di 5 cm."
+          }
+        }
+      },
+      "symbols": {
+        "film_u_tear": "u = x₀/a alla massima distanza",
+        "film_u_equal": "u = y₀/a, il raggio degli anelli in raggi della vita",
+        "film_x0": "metà della distanza tra gli anelli",
+        "film_y0": "raggio degli anelli",
+        "film_R": "raggio degli anelli",
+        "film_hmax": "la massima distanza con pellicola",
+        "film_h0": "distanza alla quale pellicola e dischi hanno la stessa area",
+        "film_a": "raggio della vita",
+        "film_A": "area della pellicola",
+        "film_S": "area della pellicola",
+        "film_Abar": "area della pellicola rapportata a quella dei due dischi"
+      }
+    }
+  }
+}

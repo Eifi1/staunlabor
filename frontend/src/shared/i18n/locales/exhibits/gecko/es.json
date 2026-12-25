@@ -1,0 +1,141 @@
+{
+  "experiments": {
+    "gecko": {
+      "at": {
+        "foot": "Un geco cuelga de una sola pata bajo un cristal horizontal. No tiene pegamento: las patas de los lagartos carecen de glándulas. Lo que tiene son pelos, casi medio millón en cada pata, y cada uno se divide en cientos de puntas.",
+        "play": "Aquí la pata empieza sin pelos, como una sola pieza redonda, y el geco está en el suelo. Divida la planta. Su superficie es siempre la misma, 1 cm², y el material también. ¿A partir de cuándo cuelga el geco?"
+      },
+      "view_scene": {
+        "hangs": "Un geco cuelga de una pata bajo un cristal; al lado, su planta ampliada",
+        "lies": "Un geco yace en el suelo bajo el cristal; al lado, su planta ampliada"
+      },
+      "view_chart": "La fuerza que aguanta la pata según el número de puntas, con el peso como línea",
+      "view_hairs": "Dos pelos en el cristal: el tendido aguanta, el empinado se ha soltado",
+      "scene": {
+        "pane": "Cristal",
+        "sole": "Planta en el cristal, ampliada",
+        "window": "Se ven {{width}} de ancho",
+        "holds": "La pata aguanta {{force}}",
+        "pulls": "El peso tira con {{force}}"
+      },
+      "chart": {
+        "up": "fuerza",
+        "along": "puntas en la pata",
+        "weight": "peso con la carga",
+        "gecko": "tokay",
+        "caption": "Los dos ejes van en potencias de diez. Inclinada: lo que aguanta la pata. A trazos: lo que tira de ella. Punteada: tantas puntas como en la pata de un tokay, un geco grande. El anillo marca su pata."
+      },
+      "hairs": {
+        "flat": "Tendido, menos de 30°",
+        "steep": "Más empinado que 30°",
+        "holds": "El pelo aguanta.",
+        "lets_go": "El pelo se suelta.",
+        "caption": "Cuando el geco enrolla el dedo desde la punta, empina los pelos, una fila tras otra. No está a escala."
+      },
+      "play": {
+        "title": "Dividir la planta",
+        "hint": "Divida la planta varias veces, hasta que el geco cuelgue. Después cuélguele una carga y deje que menos puntas toquen el cristal.",
+        "caption": "A la derecha, ocho puntas como máximo una junto a otra, por pequeñas que sean; en color, donde tocan el cristal. Se calcula con un tirón recto hacia abajo.",
+        "split": "Dividir cada punta en 100",
+        "as_gecko": "Tan fina como la del geco",
+        "tips": "Puntas en la pata",
+        "tips_hint": "En tantas puntas redondas se divide 1 cm² de planta. La marca está en 250 millones, tantas como en una pata de tokay.",
+        "load": "Carga en la cola",
+        "load_hint": "Se añade a los 70 g del geco.",
+        "touching": "Parte de las puntas en el cristal",
+        "touching_hint": "El polvo y las asperezas apartan puntas del cristal. Se calcula en promedio.",
+        "width_tile": "Ancho de una punta",
+        "carries_tile": "La pata sostiene",
+        "needed_tile": "Puntas necesarias",
+        "status": {
+          "holds": "El geco cuelga: su pata aguanta hasta {{foot}} y tiran {{weight}}.",
+          "falls": "El geco cae: su pata aguanta como máximo {{foot}}, pero tiran {{weight}}."
+        }
+      },
+      "model": {
+        "intro": "Entre todos los átomos que se acercan lo bastante hay una atracción débil, sea cual sea el material: la fuerza de Van der Waals. En la vida diaria apenas se nota, porque dos cosas duras solo se tocan de verdad en pocos lugares.",
+        "gap": "Con esta fuerza atrae una cara plana a una punta redonda. La distancia está al cuadrado bajo la fracción: a una distancia diez veces mayor queda una centésima. Por eso solo cuenta lo que se acerca al cristal a fracciones de nanómetro.",
+        "stm": "También allí deciden fracciones de nanómetro:",
+        "tip": "Con este tirón se suelta una punta redonda pegada a una cara plana. Crece con el radio de la punta, no con su superficie. Ese es todo el secreto.",
+        "split": "Divida cada punta en cuatro de la mitad de ancho. Cada una aguanta la mitad, pero hay cuatro veces más: juntas aguantan el doble, en la misma superficie. Cien veces más puntas aguantan diez veces más.",
+        "gecko": "De una pieza, la planta aguanta en este modelo 1,5 mN, el peso de 0,15 g. A partir de 220 000 puntas el geco cuelga, y cada una mide entonces 24 µm de ancho. Un tokay tiene unos 250 millones en una pata. Con ellas aguantaría 23 N, 34 veces el peso del animal. Tres puntas de cada cien bastarían para el animal solo.",
+        "measured": "Se midió un solo pelo: 40 µN; el modelo da 46. Un dedo aguantó unos 22 N en 1 cm² de silicio, tirando a lo largo de la superficie; el modelo da 23. Pero no es tan bueno: una sola punta aguantó 11 nN en el vidrio, y el modelo da ocho veces más. Que la suma cuadre es en parte suerte. Una pata entera aguantó unos 10 N; probablemente los pelos nunca se pegan todos a la vez.",
+        "scaling": "En los animales con pelos así, de los insectos al geco, las puntas miden de 5 µm a 0,2 µm de ancho; en conjunto, los más pesados tienen las más finas. Y es que el peso crece más deprisa que la superficie de las patas:"
+      },
+      "computed": {
+        "system": "No corre el tiempo. La fuerza se deduce directamente del número de puntas, y el geco cuelga mientras sea al menos igual al peso. La caída solo está dibujada, no calculada.",
+        "needed": "Tantas puntas hacen falta como mínimo. El doble de masa pide cuatro veces más.",
+        "numbers": "Para el trabajo W se eligen 55 mJ/m², el centro de los 50 a 60 que se consideran típicos de estas superficies. Con los extremos, la pata del tokay aguantaría de 21 a 25 N. 500 000 pelos de 500 puntas cada uno son números redondos; en un pelo se contaron de 100 a 1000 puntas.",
+        "left_out": "Las puntas reales son láminas planas, no medias bolas, y no se sueltan todas en el mismo momento. Un pelo solo aguanta si antes se aprieta y se arrastra un poco por el cristal. También ayuda el agua del aire: en aire húmedo una punta aguantó 12 nN en lugar de 7. Y aquí no se habla de plantas blandas ni de pegamento, que se amoldan aun sin dividir."
+      },
+      "sweet": {
+        "trick": "Al geco no lo sujeta un pegamento, sino la débil atracción entre los átomos del pelo y del cristal. Dividir la hace fuerte: muchas puntas pequeñas aguantan juntas más que una grande de la misma superficie.",
+        "off": "Soltarse es más difícil que pegarse. El geco despega una pata en 15 milésimas de segundo. Y es que un pelo solo aguanta mientras está tendido junto al cristal. Si se empina más de unos 30°, se suelta, por mucho que aguantara antes.",
+        "reserve": "Necesita esa gran reserva porque una pared real es áspera y tiene polvo, y solo la toca una parte de las puntas. En el teflón, por cierto, no se sostiene: sus átomos atraen demasiado poco."
+      },
+      "symbols": {
+        "Fv": "atracción entre la punta y la cara plana",
+        "H": "constante de Hamaker: con qué fuerza se atraen los dos materiales",
+        "R": "radio de una punta",
+        "D": "distancia entre la punta y la cara plana",
+        "F1": "fuerza con la que se suelta una punta",
+        "W": "trabajo necesario para separar 1 m²",
+        "n": "número de puntas",
+        "A": "superficie de la planta",
+        "F": "fuerza que aguanta toda la pata",
+        "s": "parte de las puntas en el cristal, entre 0 y 1",
+        "nmin": "menor número de puntas que aguanta",
+        "m": "masa del geco y la carga",
+        "g": "aceleración de la gravedad, 9,81 m/s²"
+      }
+    },
+    "checks": {
+      "cases": {
+        "gecko": {
+          "hair": {
+            "title": "Un solo pelo: 40 µN",
+            "setting": "250 millones de puntas, todas en el cristal, sin carga.",
+            "reads": "Autumn y otros, 2002: un solo pelo de tokay se soltó con 40,4 µN. Una pata tiene casi 500 000 pelos.",
+            "why": "Comprueba la fuerza de la pata dividida entre los pelos: 46,2 µN. El trabajo W y el número de puntas de un pelo solo se conocen aproximadamente; se admite un 15 %."
+          },
+          "toe": {
+            "title": "Un dedo: 21,8 N en 1 cm²",
+            "setting": "250 millones de puntas, todas en el cristal, sin carga.",
+            "reads": "Autumn y otros, 2002: con un dedo, tokays vivos aguantaron 0,218 N en cada milímetro cuadrado de silicio.",
+            "why": "Comprueba la fuerza por superficie: 23,1 N/cm². Se midió a lo largo de la superficie y se calcula en perpendicular; se admite un 10 %."
+          },
+          "stress": {
+            "title": "Puntas apretadas: 576 kPa",
+            "setting": "Tantas puntas que cada una tiene un radio de 0,145 µm.",
+            "reads": "Autumn y otros, 2002: según el mismo modelo, a 576 000 N/m² corresponden puntas de 0,13 a 0,16 µm de radio.",
+            "why": "Comprueba la fuerza por superficie en el centro de esos radios: 569 kPa. Su intervalo abarca una décima parte a cada lado; se admite un 10 %."
+          },
+          "hundred": {
+            "title": "Cien veces más puntas",
+            "setting": "1 millón de puntas, comparado con 10 000.",
+            "reads": "Arzt, Gorb y Spolenak, 2003: dividido en n partes, un contacto aguanta √n veces más.",
+            "why": "Comprueba la división misma: exactamente diez veces la fuerza."
+          },
+          "threshold": {
+            "title": "Las menos puntas que aguantan",
+            "setting": "220 384 puntas, todas en el cristal, sin carga: el geco cuelga por muy poco.",
+            "reads": "Autumn y otros: fuerza por superficie de puntas apretadas, 3/2 · W/R, y la planta de 100 mm². Wikipedia: un geco adulto de 70 g.",
+            "why": "Comprueba el número necesario por otro camino, con la fuerza por superficie en lugar de la suma de las puntas.",
+            "step": "70 g pesan 0,686 N. En 1 cm² son 6865 N/m², y les corresponde un radio de 3/2 · 0,055 J/m² / 6865 N/m² = 12,0 µm. Tantos círculos así llenan 1 cm²: 220 384."
+          }
+        }
+      },
+      "symbols": {
+        "gecko_F": "fuerza que aguanta la pata",
+        "gecko_N": "número de pelos de la pata, 500 000",
+        "gecko_W": "trabajo necesario para separar 1 m², 0,055 J/m²",
+        "gecko_A": "superficie de la planta, 1 cm²",
+        "gecko_n": "número de puntas; al dividir: en cuántas partes",
+        "gecko_R": "radio de una punta",
+        "gecko_m": "masa del geco, 70 g",
+        "gecko_g": "aceleración de la gravedad",
+        "gecko_F1": "fuerza después de dividir"
+      }
+    }
+  }
+}

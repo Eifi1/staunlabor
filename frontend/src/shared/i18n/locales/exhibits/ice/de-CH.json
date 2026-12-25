@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "ice": {
+      "at": {
+        "lake": "Ein Winterklassiker: Nach ein paar kalten Nächten friert ein See zu. Wie dick ist das Eis nach einer Woche bei −10 °C – und nach zwei?",
+        "question": "Eis wächst von unten. Das Wasser darunter bleibt bei 0 °C, und die Wärme, die es beim Gefrieren abgibt, muss durch das Eis hinauf an die kalte Luft. Je dicker das Eis, desto länger der Weg – doppelt so viel Zeit gibt darum nicht doppelt so viel Eis."
+      },
+      "play": {
+        "title": "Der See im Schnitt",
+        "hint": "Stellen Sie den Frost ein und lassen Sie die Tage laufen. Das Eis wächst an seiner Unterseite. Dies ist keine Anleitung zur Sicherheit: Betreten Sie nur Eis, das die Behörden freigegeben haben.",
+        "air": "Lufttemperatur",
+        "air_hint": "Das Tagesmittel, gleich über den ganzen Frost.",
+        "days": "Tage Frost",
+        "days_hint": "Ab der ersten dünnen Eisschicht: 1 bis 60 Tage.",
+        "snow": "Schnee auf dem Eis",
+        "snows": {
+          "none": "keiner",
+          "some": "5 cm"
+        },
+        "wind": "Wind, W/(m²·K)",
+        "wind_hint": "Wie viel Wärme die Luft dem Eis je Grad Unterschied abnimmt: in der Literatur 10 bis 25 W/(m²·K), je nach Wind.",
+        "speeds": {
+          "12": "½ Tag pro Sekunde",
+          "24": "1 Tag pro Sekunde",
+          "48": "2 Tage pro Sekunde"
+        },
+        "ready": "Der See ist eben zugefroren. Starten Sie den Frost.",
+        "running": "Tag {{day}}: Das Eis ist {{thickness}} cm dick.",
+        "restart": "Neuer Frost",
+        "air_at": "Luft {{air}} °C",
+        "day_at": "Tag {{day}}",
+        "top_at": "Oberseite des Eises {{top}} °C",
+        "top_snow_at": "Eis unter dem Schnee {{top}} °C",
+        "water_at": "Wasser 0 °C",
+        "view": "Der See im Schnitt am Tag {{day}}: Eis {{thickness}} cm dick, seine Oberseite bei {{top}} °C, in Luft von {{air}} °C",
+        "caption": "Das Eis massstäblich gezeichnet, am Massstab in cm ab seiner Oberseite. Unten hat es 0 °C, dort friert das Wasser an; oben ist es kälter, aber wärmer als die Luft."
+      },
+      "figures": {
+        "day": "Tag",
+        "thickness": "Eis",
+        "top": "Oberseite des Eises"
+      },
+      "chart": {
+        "thickness": "Eis",
+        "days": "Tage Frost",
+        "lake": "Dieser See",
+        "stefan": "Stefan, √t",
+        "rule": "Faustregel",
+        "slrg": "SLRG: 10–12 cm",
+        "air": "{{air}} °C"
+      },
+      "numbers": {
+        "title": "Der Frost in Zahlen",
+        "hint": "Am letzten Tag des Frosts, nach jedem Gesetz der Seite.",
+        "ice": "Das Eis",
+        "degree_days": "Frostgradtage",
+        "lake": "Dieser See",
+        "stefan": "Stefans √t",
+        "neumann": "Neumann, exakt",
+        "rule": "Faustregel",
+        "why": "Warum weniger als bei Stefan",
+        "top": "Oberseite des Eises",
+        "cover": "Luft und Schnee, als Eis",
+        "stefan_cm_day": "Stefans Koeffizient",
+        "rule_cm_day": "Koeffizient der Regel",
+        "stefan_number": "Stefan-Zahl St"
+      },
+      "model": {
+        "intro": "Unter dem Eis hat das Wasser 0 °C, seinen Gefrierpunkt. Damit das Eis um einen Zentimeter wächst, gibt das gefrierende Wasser Wärme ab, und diese Wärme muss durch das Eis an die Luft. Durch Eis der Dicke h fliesst sie nur so schnell, wie es der Unterschied darüber erlaubt: Dickes Eis lässt weniger durch, also wächst es langsamer.",
+        "balance": "Die Wärme, die das gefrierende Wasser je Sekunde abgibt, links, ist die Wärme, die durch das Eis nach oben fliesst, rechts – wenn die Oberseite des Eises die Temperatur der Luft hat und seine Temperatur von unten nach oben gleichmässig sinkt (Stefans Bild).",
+        "stefan": "Ab h = 0 ergibt das Stefans Gesetz: Das Eis wächst mit der Wurzel aus der Zeit – genauer: aus den Frostgradtagen θ. Mit den Werten von Eis (2.22 W/(m·K), 916.2 kg/m³, 333.55 kJ/kg) sind das 3.54 cm für jede √(°C·Tag): Eine Woche bei −10 °C, 70 Frostgradtage, macht 29.6 cm.",
+        "neumann": "Stefans Bild lässt weg, dass sich auch das Eis selbst unter 0 °C abkühlen muss. Die exakte Lösung, die von Franz Neumann, nimmt das mit: Die Grenze liegt bei 2λ√(α_i t). Bei −10 °C ist St = 0.061 und das Eis nach der Woche 29.3 cm dick, nur 1.0 % weniger. Die eigene Wärme des Eises zählt kaum.",
+        "air": "Was einen echten See bremst, ist die Luft: Sie nimmt dem Eis Wärme nur mit h_ia je Grad Unterschied ab, in der Literatur 10 bis 25 W/(m²·K), je nach Wind. Auf dem Eis wiegt die Luft so viel wie 22.2 cm Eis bei 10 W/(m²·K), 12.7 cm bei den 17.5 der Seite und 8.9 cm bei 25. Schnee isoliert noch viel mehr: 5 cm gesetzter Schnee, 0.23 W/(m·K), wiegen 48 cm Eis auf. Beides kommt zum Eis dazu: nach der Woche 19.6 cm bei den 17.5 der Seite, 14.8 cm bei 10, 22.1 cm bei 25 – und 6.8 cm unter dem Schnee.",
+        "rule": "Ingenieure schätzen Seeeis allein aus den Frostgradtagen. Das U.S. Army Corps of Engineers nimmt C = 0.8 Zoll pro √(°F·Tag) für einen windigen See ohne Schnee, 2.73 cm pro √(°C·Tag), und 0.5 bis 0.7 für einen gewöhnlichen See mit Schnee; die Seite nimmt 0.6, 2.04 cm. Nach der Woche gibt das 22.8 cm und 17.1 cm.",
+        "guide": "Diese Seite ist keine Anleitung, aufs Eis zu gehen, und sie sagt nichts darüber, was Eis trägt. Die Schweizerische Lebensrettungs-Gesellschaft SLRG empfiehlt, eine Eisdicke von 10 bis 12 cm abzuwarten, bevor ein Gewässer für die Bevölkerung freigegeben wird – die beiden Linien quer im Diagramm –, und nur Eis zu betreten, das die Behörden freigegeben haben. Echtes Eis ist nicht gleichmässig: Es hat Risse, Luftblasen und weisses Eis, es ist dünner, wo Bäche einmünden und nahe am Ufer, und Schnee verdeckt das alles."
+      },
+      "symbols": {
+        "h": "Dicke des Eises",
+        "rho": "Dichte von Eis, 916.2 kg/m³",
+        "L": "Schmelzwärme von Wasser, 333.55 kJ/kg",
+        "k": "Wärmeleitfähigkeit von Eis, 2.22 W/(m·K)",
+        "t": "Zeit, seit der See zugefroren ist",
+        "TF": "Gefrierpunkt des Wassers, 0 °C",
+        "TA": "Temperatur der Luft",
+        "theta": "die Frostgradtage, in Kelvin mal Sekunden",
+        "lambda": "Neumanns Zahl, aus der Gleichung daneben",
+        "alpha": "Temperaturleitfähigkeit von Eis, k_i/(ρ_i·c_i)",
+        "St": "Stefan-Zahl",
+        "c": "spezifische Wärmekapazität von Eis, 2.05 kJ/(kg·K)",
+        "R": "was auf dem Eis liegt: der Widerstand der Luft und des Schnees",
+        "hia": "Wärmeübergang vom Eis an die Luft, 10 bis 25 W/(m²·K)",
+        "ds": "Höhe des Schnees auf dem Eis",
+        "ks": "Wärmeleitfähigkeit des Schnees, 0.23 W/(m·K)",
+        "C": "Koeffizient der Regel: 2.73 für einen windigen See ohne Schnee, 2.04 für einen See mit Schnee",
+        "theta_d": "Frostgradtage"
+      },
+      "sweet": {
+        "degree_days": "Der Trick: Es zählen nur die Frostgradtage, die Grade des Frosts mal seine Tage. 70 Frostgradtage machen auf dem See der Seite 19.6 cm Eis, ob sie als eine Woche bei −10 °C kommen, als 3.5 Tage bei −20 °C oder als zwei Wochen bei −5 °C.",
+        "root": "Und doppelt so viele Frostgradtage machen nicht doppelt so viel Eis: Jeder neue Zentimeter muss seine Wärme durch das ganze Eis über ihm abgeben. Nach zwei Wochen bei −10 °C ist das Eis 31.1 cm dick, nicht 39. Stefans Eis, oben auf der Temperatur der Luft, geht genau mit der Wurzel: √2-mal so dick, 41.9 cm statt 29.6. Auf einem echten See hält die Luft das Eis zusätzlich zurück, umso mehr, je dünner es ist.",
+        "snow": "Darum zählt Schnee so viel: 5 cm davon auf dem Eis wiegen 48 cm Eis auf. Darunter macht die Woche nur 6.8 cm, etwa ein Drittel des blanken Sees.",
+        "chart_hint": "Das Eis gegen die Tage bei −5, −10 und −20 °C, mit Ihrem Wind und Schnee. Die Linien quer: die 10 bis 12 cm, welche die SLRG abzuwarten empfiehlt, bevor ein See für die Bevölkerung freigegeben wird."
+      },
+      "computed": {
+        "system": "Das ganze Modell ist eine Differentialgleichung erster Ordnung für die Dicke: Die Wärme, die das gefrierende Wasser abgibt, geht durch das Eis und was darauf liegt, ein Widerstand nach dem anderen. Sie lässt sich trennen und genau lösen; nichts wird Schritt für Schritt gerechnet.",
+        "solved": "Getrennt und ab h = 0 integriert: eine quadratische Gleichung in h, deren positive Wurzel die Dicke zu jedem Zeitpunkt des Frosts ist. Umgekehrt gelesen sagt dieselbe Zeile, wann das Eis dick genug für eine Last ist.",
+        "neumann": "Neumanns λ findet die Seite, indem sie ein Intervall 64-mal halbiert; λ·e^(λ²)·erf λ wird als Potenzreihe summiert, deren Glieder alle positiv sind.",
+        "data": "Dichte, Wärmeleitfähigkeit und spezifische Wärme von Eis bei 0 °C stammen aus der Tabelle der Engineering ToolBox, die Schmelzwärme aus Wikipedia. Der Wärmeübergang an die Luft, 10 bis 25 W/(m²·K), und die Leitfähigkeit des Schnees stammen aus der Übersichtsarbeit von Zhaka, Bridges, Riska und Cwirzen (2022), die Faustregel vom U.S. Army Corps of Engineers (2004), die Empfehlung der SLRG, wie SRF sie am 7. Januar 2026 wiedergab.",
+        "check": "Die Tests der Seite rechnen die Differentialgleichung ein zweites Mal Schritt für Schritt mit Runge-Kutta und vergleichen mit der Lösung, und sie prüfen Neumanns λ an der Fehlerfunktion. Gerechnet wird in Ihrem Browser, mit denselben Formeln wie im Rechenkern der Seite.",
+        "left_out": "Weggelassen: die Zeit, bis der See zufriert – die Uhr beginnt mit der ersten dünnen Eisschicht; die Wärme, die das Wasser von unten bringt, und Strömungen; die Sonne am Tag und der klare Himmel in der Nacht, die die Lufttemperatur nicht erfasst; dass kälteres Eis etwas besser leitet; Schnee, der über den Winter fällt, statt von Anfang an zu liegen, sein Gewicht, das das Eis unter Wasser drückt, und der Matsch, der oben zu weissem Eis gefriert; Eis, das nicht gleichmässig ist. Für die Oberseite des Schnees gilt derselbe Wärmeübergang wie für die Luft am Eis."
+      }
+    },
+    "checks": {
+      "cases": {
+        "ice": {
+          "stefan": {
+            "title": "Stefans Koeffizient",
+            "setting": "Reines Eis aus der Übersichtsarbeit: k = 2.07 W/(m·K) nach Yens Formel bei 0 °C, 917 kg/m³, 3.88 W·d/kg. Gemessen wird √(2k/(ρL)) der Seite, in mm pro √(°C·Tag).",
+            "reads": "Zhaka et al.: H_I = √(2k_i·θ/(ρ_i·L_i)), θ die aufsummierten Frostgradtage, und Stefans Konstante a = √(2k_i/(ρ_i·L_i)); für reines Eis 34.12 mm °C^(−0.5) d^(−0.5).",
+            "why": "Prüft das Wurzelgesetz und seine Einheiten: Frostgradtage in Kelvin mal Tagen, die beim Gefrieren frei werdende Wärme in Watt-Tagen pro Kilogramm (die Arbeit druckt W d⁻¹ kg⁻¹). Das Eis der Seite, 2.22 W/(m·K), gibt 35.43 mm."
+          },
+          "neumann": {
+            "title": "Neumanns exakte Lösung",
+            "setting": "Eine Woche bei −10 °C, die Oberseite des Eises auf der Temperatur der Luft gehalten.",
+            "reads": "Wikipedia: s(t) = 2λ√(αt), βλ = e^(−λ²)/(√π·erf λ), β die latente durch die spezifische fühlbare Wärme; Eis 916.2 kg/m³, 2.22 W/(m·K), 2.050 kJ/(kg·K) (Engineering ToolBox), L = 333.55 kJ/kg (Wikipedia).",
+            "why": "Prüft die exakte Dicke, die die Seite neben Stefans zeigt: 29.35 cm, 1.0 % weniger als 29.64 cm. Der Rechenkern summiert erf als Reihe, die Rechnung von Hand nimmt das erf der Bibliothek.",
+            "step": "Ein Schritt von der Quelle: Wikipedia schmilzt Eis von 0 °C an einer warmen Wand; hier gefriert Wasser von 0 °C an einer kalten. Es ist dasselbe Problem mit vertauschten Phasen: Das Eis leitet, seine Oberseite hat die Temperatur der Luft, und β = L/(c·(0 °C − T_A))."
+          },
+          "windy": {
+            "title": "Die Faustregel, windiger See",
+            "setting": "Eine Woche bei −10 °C auf einem See ohne Schnee.",
+            "reads": "ERDC/CRREL TN 04-3: t_i = C·(AFDD)^0.5, das Eis in Zoll, AFDD die Summe über die Tage von 32 °F minus dem Tagesmittel in °F; C = 0.8 für einen windigen See ohne Schnee.",
+            "why": "Prüft die Umrechnung in die Einheiten der Seite: −10 °C sind 14 °F, 18 °F·Tage je Tag, 126 in der Woche; 0.8·√126 = 8.98 Zoll, 22.81 cm."
+          },
+          "air": {
+            "title": "Eis nur unter der Luft",
+            "setting": "Eine Woche bei −10 °C ohne Schnee, am unteren Ende des Wärmeübergangs an die Luft: h_ia = 10 W/(m²·K).",
+            "reads": "Zhaka et al.: H_I = √((k_i/h_ia)² + 2k_i·θ/(ρ_i·L_i)) − k_i/h_ia, mit h_ia zwischen 10 und 25 W m⁻² °C⁻¹, je nach Wind (nach Ashton).",
+            "why": "Prüft die Dicke, welche die Seite beim kleinsten Wärmeübergang an die Luft zeigt: 14.83 cm, die Hälfte von Stefans 29.64 cm. Der Rechenkern schreibt die Wurzel so, dass dünnes Eis keine Stellen verliert."
+          },
+          "snow": {
+            "title": "Eis unter Schnee",
+            "setting": "Dieselbe Woche mit 5 cm gesetztem Schnee auf dem Eis und dem Wind der Seite, 17.5 W/(m²·K).",
+            "reads": "Zhaka et al.: H_I = √(k_i²·h_e² + 2k_i·θ/(ρ_i·L_i)) − k_i·h_e, h_e = H_S/k_s + 1/h_sa; k_s = 2.22362·ρ_s^1.885 (Yen), 0.23 W m⁻¹ °C⁻¹ bei 300 kg m⁻³.",
+            "why": "Prüft, wie der Schnee isoliert: 6.82 cm nach der Woche statt 19.56 cm. Die Arbeit lässt h_sa an der Schneeoberfläche offen; die Seite nimmt dafür das h_ia der Luft."
+          }
+        }
+      },
+      "symbols": {
+        "ice_H": "Dicke des Eises",
+        "ice_k": "Wärmeleitfähigkeit von Eis",
+        "ice_theta_d": "aufsummierte Frostgradtage",
+        "ice_theta_s": "die Frostgrade mal ihrer Dauer",
+        "ice_rho": "Dichte von Eis",
+        "ice_L_wd": "beim Gefrieren frei werdende Wärme, in Watt-Tagen pro Kilogramm",
+        "ice_L": "beim Gefrieren frei werdende Wärme",
+        "ice_a": "Stefans Koeffizient",
+        "ice_s": "Lage der Grenze zwischen Eis und Wasser",
+        "ice_lambda": "Neumanns Zahl",
+        "ice_alpha": "Temperaturleitfähigkeit von Eis",
+        "ice_t": "Zeit",
+        "ice_beta": "Stefan-Zahl, wie Wikipedia sie schreibt: latente durch fühlbare Wärme",
+        "ice_c": "spezifische Wärmekapazität von Eis",
+        "ice_TA": "Lufttemperatur",
+        "ice_ti": "Dicke des Eises in Zoll",
+        "ice_C": "Koeffizient der Regel",
+        "ice_afdd": "aufsummierte Frostgradtage",
+        "ice_Ta": "Tagesmittel der Lufttemperatur",
+        "ice_hia": "Wärmeübergang vom Eis an die Luft",
+        "ice_he": "Widerstand des Schnees und der Luft darüber",
+        "ice_HS": "Höhe des Schnees",
+        "ice_ks": "Wärmeleitfähigkeit des Schnees",
+        "ice_hsa": "Wärmeübergang vom Schnee an die Luft",
+        "ice_rhos": "Dichte des Schnees"
+      }
+    }
+  }
+}

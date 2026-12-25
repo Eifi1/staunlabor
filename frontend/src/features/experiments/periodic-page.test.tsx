@@ -104,7 +104,7 @@ describe("the gaps in the table", () => {
   it("has a finished sentence for every element", async () => {
     renderWithProviders(<PeriodicPage />);
     await seats();
-    const names = Object.values(M.elements);
+    const names = Object.values<string>(M.elements);
     expect(names).toHaveLength(118);
     names.forEach((name, i) => {
       put(i + 1);

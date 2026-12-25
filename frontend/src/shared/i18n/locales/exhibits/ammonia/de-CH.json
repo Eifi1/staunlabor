@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "ammonia": {
+      "at": {
+        "air": "Luft ist zum grössten Teil Stickstoff, und Pflanzen brauchen Stickstoff zum Wachsen. Direkt aus der Luft können die meisten ihn aber nicht nehmen. Zuerst muss er sich mit Wasserstoff verbinden: zu Ammoniak, dem Grundstoff für Stickstoffdünger.",
+        "play": "Hier strömt ein Gemisch der beiden Gase über heisses Eisen. Stellen Sie Temperatur, Druck und Zeit ein, und suchen Sie die Temperatur, bei der am Ende am meisten Ammoniak da ist.",
+        "real": "Fritz Haber zeigte 1909, dass es geht. Ab 1913 machte ein Werk in Oppau in Deutschland so Ammoniak im Grossen. Das Verfahren ist bis heute in Gebrauch, bei etwa 400 bis 500 °C."
+      },
+      "view_gas": "32 Portionen Gas über dem Eisen, manche schon Ammoniak; darunter, wie schnell es entsteht und zerfällt",
+      "view_warmth": "Der Anteil Ammoniak über der Temperatur: höchstens möglich und nach dem Eisen",
+      "view_times": "Der Anteil Ammoniak über der Temperatur bei 200 atm, nach drei verschieden langen Zeiten",
+      "view_measured": "Der höchstmögliche Anteil Ammoniak über dem Druck bei vier Temperaturen, gerechnet und gemessen",
+      "scene": {
+        "time": "{{s}} von {{all}} s über dem Eisen",
+        "share": "Ammoniak: {{share}} %",
+        "made": "entsteht",
+        "apart": "zerfällt"
+      },
+      "chart": {
+        "axis_share": "Ammoniak (%)",
+        "axis_warmth": "Temperatur (°C)",
+        "axis_pressure": "Druck (atm)",
+        "most": "höchstens möglich",
+        "after": "nach {{s}} s",
+        "hill": "{{s}} s: am besten {{c}} °C",
+        "caption": "Bei Ihrem Druck und Ihrer Zeit. Gestrichelt: so viel Ammoniak kann es höchstens geben. Farbig: so viel ist nach dem Eisen da. Der Punkt ist Ihre Temperatur."
+      },
+      "play": {
+        "title": "Heiss, gepresst und über Eisen",
+        "hint": "Ändern Sie die Temperatur, und achten Sie darauf, wie viel Ammoniak am Ende da ist. Im Bild dauert jeder Durchgang acht Sekunden, wie lang er auch wirklich ist.",
+        "best": "Beste Temperatur",
+        "celsius": "Temperatur T",
+        "celsius_hint": "Von Eisen und Gas. Hitze macht alles schneller: das Entstehen und das Zerfallen.",
+        "atm": "Druck P",
+        "atm_hint": "1 atm ist der Druck der Luft am Meer. Die zweite Marke: 200 atm, etwa damit arbeiteten 1920 laut Haber die Werke.",
+        "contact": "Zeit über dem Eisen τ",
+        "contact_hint": "Bei 1 s kommt auf jeden Liter Eisen ein Liter Gas pro Sekunde, gemessen bei 0 °C und 1 atm. Doppelt so viel Eisen gibt doppelt so viel Zeit.",
+        "caption": "Jedes Feld ist 1/32 des Gases: ein N₂ und drei H₂, oder farbig hinterlegt zwei NH₃. Wie viele Felder Ammoniak sind, rechnet das Modell; welche es sind und wie oft sie wechseln, wählt das Bild. Balken: So viel zerfällt, während die volle Länge entsteht.",
+        "share_tile": "Ammoniak am Ende",
+        "most_tile": "Höchstens möglich",
+        "turned_tile": "Vom Gas umgewandelt",
+        "rounds_tile": "Runden",
+        "rounds_note": "bis 98 % umgewandelt sind",
+        "status": {
+          "cold": "Zu kalt: Die Zeit reicht nur für {{share}} % Ammoniak, möglich wären {{most}} %. Heisser wäre am Ende mehr da.",
+          "best": "Kaum zu verbessern: {{share}} % Ammoniak von höchstens {{most}} %. Mehr gibt es bei diesem Druck und dieser Zeit mit keiner anderen Temperatur, oder nur wenig mehr.",
+          "hot": "Zu heiss: Mehr als {{most}} % Ammoniak kann es hier nicht geben, {{share}} % sind da. Kühler wäre am Ende mehr da."
+        }
+      },
+      "model": {
+        "intro": "Im Modell strömen ein Teil Stickstoff und drei Teile Wasserstoff über heisses Eisen. Zwei Dinge geschehen zugleich: Ammoniak entsteht, und Ammoniak zerfällt.",
+        "scheme": "Aus einem Stickstoff und drei Wasserstoff werden zwei Ammoniak, und aus zwei Ammoniak werden wieder die vier Moleküle vom Anfang.",
+        "balance": "Irgendwann zerfällt so viel, wie entsteht: Das ist das Gleichgewicht. Dort stehen die drei Teildrücke in einem festen Verhältnis K. Bei einem Gemisch von eins zu drei folgt daraus der Anteil z des Ammoniaks.",
+        "pressure": "Rechts steht der Druck P: Je höher er ist, desto mehr Ammoniak. Denn aus vier Molekülen werden zwei, und zwei brauchen weniger Platz. Bei 450 °C sind es im Modell bei 10 atm höchstens 2.1 %, bei 100 atm 16.4 % und bei 1000 atm 69.7 %.",
+        "heat": "Das ist van ’t Hoffs Gleichung. Wenn Ammoniak entsteht, wird Wärme frei; ΔH ist darum negativ, und K sinkt, wenn es heisser wird. Das ist der Preis der Hitze.",
+        "heat_numbers": "Bei 450 °C werden im Modell 52 kJ pro Mol Ammoniak frei, das sind 17 g. Bei 200 atm kann es bei 300 °C höchstens 66.7 % Ammoniak geben, bei 500 °C 18.8 % und bei 700 °C 4.4 %.",
+        "rate": "So schnell geht es, nach Temkin und Pyzhev (1939). Der erste Teil ist das Entstehen, der zweite das Zerfallen; beide werden mit der Hitze grösser. Je mehr Ammoniak schon da ist, desto langsamer geht es weiter.",
+        "iron": "Das Eisen beschleunigt beides. Es ändert, wie bald das Gleichgewicht erreicht ist, nicht, wo es liegt.",
+        "rounds": "Gas, das noch nicht reagiert hat, kommt wieder über das Eisen. Wandelt jeder Durchgang den Anteil X um, so bleibt nach n Runden (1 − X)ⁿ übrig. Die Seite zählt, bis es höchstens 2 % sind.",
+        "rounds_numbers": "Bei 493 °C, 200 atm und 0.2 s wandelt ein Durchgang 29 % des Gases um, das ergibt 12 Runden. Der Chemielehrer Jim Clark nennt für echte Anlagen rund 15 % pro Durchgang und 98 % insgesamt. Nach dieser Formel wären das 25 Runden."
+      },
+      "computed": {
+        "constant": "So rechnet die Seite K: mit der Gleichung von Gillespie und Beattie (1930), wie Månsson und Andresen sie abdrucken. Der letzte Teil wächst mit dem Druck, denn stark gepresste Gase verhalten sich nicht mehr wie ideale.",
+        "measured_caption": "Punkte: Messwerte von Larson und Dodge, veröffentlicht 1923 und 1924. Linien: gerechnet. Beim Druck steht jeder gleich grosse Schritt nach rechts für gleich viel Mal mehr.",
+        "measured": "Die 20 Messwerte im Bild liegen im Mittel 0.2 Prozentpunkte neben den Linien (quadratisches Mittel), höchstens 0.5. Unabhängig ist dieser Vergleich nicht ganz: Die Gleichung stammt aus einer Arbeit über eben solche Messungen. Bei 427 °C und 1 atm gibt sie 0.285 % Ammoniak; aus den heutigen Tabellen des NIST folgen 0.306 %.",
+        "haber": "Fritz Haber gab 1920 in seinem Nobelvortrag für 400 °C und 200 atm 36.3 % an; die Seite gibt 38.8 %. Die Zahlen seiner Tabelle folgen bei jeder Temperatur einem einzigen K für alle Drücke, wie bei idealen Gasen.",
+        "time": "Die Zeit τ, bis der Anteil X umgewandelt ist: Jeder kleine Schritt dauert umso länger, je langsamer es dort geht. Die Seite zählt die Schritte zusammen und liest dann ab, wie weit das Gas nach Ihrer Zeit ist.",
+        "iron": "Unsicher ist vor allem das Tempo, denn jedes Eisen ist anders. Die Seite nimmt den ersten von drei Sätzen Konstanten, die Månsson und Andresen abdrucken; mit den beiden anderen läge die beste Temperatur bei 200 atm und 0.2 s nicht bei 493 °C, sondern bei 476 oder 459 °C. Ein Buch von 1928 nennt für 475 °C und 300 atm etwa 25 % Ammoniak nach 0.36 s und 10 % nach 0.036 s. Die Seite gibt 26 und 13 %. Geprüft ist die Gleichung laut Månsson und Andresen von 100 bis 1000 atm; darunter setzt die Seite sie ungeprüft fort.",
+        "left_out": "Weggelassen: die Wärme, die frei wird (im Modell bleibt das Gas überall gleich heiss); andere Gase wie Argon und Methan; Ammoniak, das beim Kreislauf im Gas bleibt; und dass Eisen mit der Zeit nachlässt. Auch ohne Eisen rechnet die Seite nicht: Laut Jim Clark geschieht dann praktisch nichts."
+      },
+      "sweet": {
+        "trick": "Hitze hilft und schadet zugleich. Sie macht das Entstehen schneller, aber das Zerfallen noch mehr. Ist es zu kalt, reicht die Zeit nicht. Ist es zu heiss, zerfällt das meiste gleich wieder. Die beste Temperatur liegt dazwischen.",
+        "numbers": "Ein Beispiel im Modell, bei 200 atm und 0.2 Sekunden. Bei 350 °C wären 52.5 % Ammoniak möglich, aber es werden nur 6.3 %. Bei 600 °C ist da, was möglich ist, doch das sind nur 8.8 %. Am meisten ist es bei 493 °C: 17.1 %; wo genau die beste Temperatur liegt, hängt vom Eisen ab. Mehr Druck gibt dagegen bei jeder Temperatur mehr Ammoniak. Darum presst und erhitzt man das Gas.",
+        "caption": "Alles bei 200 atm. Gestrichelt: höchstens möglich. Farbig: nach 1, 0.2 und 0.05 Sekunden über dem Eisen; der Punkt ist die beste Temperatur.",
+        "iron": "Auch das Eisen hilft. Fünfmal so viel davon gibt dem Gas fünfmal so viel Zeit: Dann genügen 454 °C, und es sind 23.5 %. Ein Eisen, das fünfmal so schnell arbeitet, täte dasselbe. Danach holt man das Ammoniak heraus, und der Rest des Gases kommt wieder über das Eisen, Runde um Runde.",
+        "world": "Haber sagte 1920, der Bauer verwandle in der guten Erde Steine in Brot, und die chemische Industrie komme ihm dabei zu Hilfe. Heute ernährt Stickstoffdünger, so eine unsichere Schätzung bei Our World in Data, etwa die Hälfte der Menschheit. Das Verfahren braucht laut Wikipedia 1 bis 2 % der Energie der Welt. Derselbe Fritz Haber machte im Ersten Weltkrieg Chlor zur Waffe."
+      },
+      "symbols": {
+        "N2": "ein Molekül Stickstoff",
+        "H2": "ein Molekül Wasserstoff",
+        "NH3": "ein Molekül Ammoniak",
+        "K": "Gleichgewichtskonstante; hängt von der Temperatur ab, bei hohem Druck auch etwas vom Druck",
+        "p": "Teildrücke von Stickstoff, Wasserstoff und Ammoniak: ihr Anteil am ganzen Druck",
+        "z": "Anteil des Ammoniaks an allen Molekülen",
+        "P": "Druck des Gases",
+        "T": "Temperatur über dem absoluten Nullpunkt",
+        "dH": "Reaktionswärme pro Mol Ammoniak, negativ, weil sie frei wird",
+        "R": "Gaskonstante, 8.314",
+        "r": "Tempo der Reaktion: umgewandelter Stickstoff pro Sekunde und Kubikmeter Eisen",
+        "k": "wie leicht Ammoniak entsteht und zerfällt; beide wachsen mit der Temperatur",
+        "alpha": "ein fester Exponent, hier 0.75",
+        "X": "umgewandelter Anteil des Gases aus Stickstoff und Wasserstoff",
+        "n": "Zahl der Runden",
+        "abc": "fünf feste Zahlen aus der Arbeit von 1930",
+        "g": "Korrektur für stark gepresste Gase; hängt von Temperatur und Gemisch ab",
+        "tau": "Zeit über dem Eisen: Volumen des Eisens durch Volumen des Gases pro Sekunde, bei 0 °C und 1 atm gemessen",
+        "n0": "Moleküle in einem Kubikmeter des Gases bei 0 °C und 1 atm: 44.6 mol"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ammonia": {
+          "haber": {
+            "title": "Habers Tabelle von 1920: 17.6 % bei 500 °C und 200 atm",
+            "setting": "500 °C und 200 atm; verglichen wird, wie viel Ammoniak höchstens möglich ist.",
+            "reads": "Haber, Nobelvortrag, Tabelle der Gleichgewichte: bei 500 °C 0.129, 3.62, 10.4 und 17.6 % Ammoniak bei 1, 30, 100 und 200 atm. Um 200 atm arbeiteten 1920 die Werke.",
+            "why": "Prüft Druck und Hitze zusammen, dort, wo die ersten Werke arbeiteten. Die Seite gibt 18.8 %, 7 % mehr als Haber: Seine Spalten folgen einem K für alle Drücke, wie bei idealen Gasen. Erlaubt sind 8 %."
+          },
+          "hundred": {
+            "title": "Gemessen: 16.36 % bei 450 °C und 100 atm",
+            "setting": "450 °C und 100 atm; verglichen wird, wie viel Ammoniak höchstens möglich ist.",
+            "reads": "Glasstones Lehrbuch druckt die Messungen von Larson und Dodge ab: bei 723 K und 100 atm 16.36 % Ammoniak im Gleichgewicht.",
+            "why": "Prüft die Gleichung für K an einer Messung. Die Seite gibt 16.40 %. Alle 20 Messwerte des Bildes weiter oben liegen innerhalb von 2 %, das ist auch hier erlaubt."
+          },
+          "thousand": {
+            "title": "Gemessen: 69.4 % bei 1000 atm",
+            "setting": "450 °C und 1000 atm; verglichen wird, wie viel Ammoniak höchstens möglich ist.",
+            "reads": "Dieselbe Tabelle bei Glasstone: bei 723 K und 1000 atm 69.4 % Ammoniak im Gleichgewicht.",
+            "why": "Prüft, dass Druck hilft, auch bei stark gepressten Gasen, die keine idealen mehr sind. Die Seite gibt 69.7 %. Erlaubt sind 2 %."
+          },
+          "tables": {
+            "title": "Bei Luftdruck fast nichts: 0.306 %",
+            "setting": "427 °C (700 K) und 1 atm; verglichen wird, wie viel Ammoniak höchstens möglich ist.",
+            "reads": "NIST-JANAF, Tabelle für Ammoniak: log K = −2.029 bei 700 K, für Drücke in bar. Für ein ideales Gas aus eins zu drei folgt daraus der Anteil z.",
+            "why": "Prüft die Gleichung von 1930 gegen unabhängige Tabellen von heute. Die Seite gibt 0.285 %, 7 % weniger. Erlaubt sind 8 %."
+          },
+          "heat": {
+            "title": "Beim Entstehen werden 52.6 kJ frei",
+            "setting": "427 °C (700 K) und 1 atm; verglichen wird die Wärme pro Mol Ammoniak.",
+            "reads": "NIST-JANAF, Tabelle für Ammoniak: Bildungswärme −52.618 kJ pro Mol bei 700 K. Das Minus heisst: Sie wird frei.",
+            "why": "Prüft, wie stark K mit der Hitze sinkt: Aus dieser Neigung folgt nach van ’t Hoff die Wärme. Die Seite gibt 52.1 kJ. Erlaubt sind 2 %."
+          },
+          "flow": {
+            "title": "Eisen von 1928: etwa 25 % nach 0.36 Sekunden",
+            "setting": "475 °C, 300 atm und 0.36 Sekunden über dem Eisen; verglichen wird das Ammoniak am Ende.",
+            "reads": "Ernst, «Fixation of Atmospheric Nitrogen»: Bei 300 atm und 10 000 Litern Gas pro Stunde und Liter Katalysator enthielt das Gas danach etwa 25 % Ammoniak.",
+            "why": "Prüft das Tempo. Die Seite gibt 26.4 %; erlaubt sind 10 %, denn die Quelle sagt «etwa». Zehnmal so schnell durchgeströmt, nennt sie 10 %, und die Seite gibt 13.0 %: Dort liegt das Modell 30 % zu hoch."
+          }
+        }
+      },
+      "symbols": {
+        "ammonia_z": "Anteil des Ammoniaks im Gleichgewicht",
+        "ammonia_K": "Gleichgewichtskonstante für ein Mol Ammoniak",
+        "ammonia_P": "Druck",
+        "ammonia_q": "Hilfsgrösse: K mal Druck, mit dem Faktor des Gemischs",
+        "ammonia_dH": "Wärme pro Mol Ammoniak",
+        "ammonia_T": "Temperatur, 700 K",
+        "ammonia_R": "Gaskonstante, 8.314",
+        "ammonia_tau": "Zeit über dem Eisen"
+      }
+    }
+  }
+}

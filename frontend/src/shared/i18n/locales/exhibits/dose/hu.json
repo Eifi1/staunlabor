@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "dose": {
+      "at": {
+        "stand": "Itt egy nap telik: egy csésze filteres kávé 90 mg koffeinnel 07:00, 13:00 és 19:00 órakor, 23:00-kor ágyba. Két sáv mutatja, mi vár még a gyomorban és mi van a testben.",
+        "play": "Állítsa be, hány csészével iszik, milyen erősek, mikor jön az első és milyen távol vannak egymástól; továbbá a tömegét, a felezési idejét és a lefekvés idejét.",
+        "end": "Minden szám egészséges felnőttek átlaga, és erősen szór. Az oldal csak a mennyiséget számolja, nem a hatást, és semmilyen tanácsot nem ad – sem kávéról, sem alvásról, sem gyógyszerről."
+      },
+      "view_body": "A csésze, a gyomor és a test a mostani órában",
+      "view_course": "A koffein a vérben a nap folyamán, a csészékkel és a lefekvés idejével",
+      "view_trick": "Mi marad egy csészéből, óráról órára az ivás után",
+      "body": {
+        "clock": "{{clock}}",
+        "cups": "{{drunk}} / {{cups}} csésze",
+        "cup": "Csésze: {{mg}} mg érkezik",
+        "stomach": "A gyomorban: {{mg}} mg",
+        "body": "A testben: {{mg}} mg",
+        "level": "{{level}} mg vérliterenként",
+        "over": "100 mg fölött",
+        "under": "100 mg alatt"
+      },
+      "course": {
+        "bed": "ágyba",
+        "quiet": "100 mg alatt {{clock}}-tól",
+        "axis_clock": "Óra",
+        "axis_level": "Koffein a vérben (mg/L)",
+        "now": "{{clock}}: {{level}} mg/L",
+        "caption": "A vonal a modell, a pont a mostani óra; minden csésze alul látszik. Szaggatott függőleges: a lefekvés. A szaggatott görbe: ugyanaz a nap, minden nap újra."
+      },
+      "trick": {
+        "axis_after": "Órák a csésze után",
+        "axis_share": "A csésze hányada",
+        "yours": "Az Ön felezési ideje {{half}} h, lebomlás {{rate}} óránként",
+        "caption": "A folytonos vonal az Ön felezési ideje, a pontok a csésze felét, negyedét, nyolcadát jelölik. Szaggatva: 3,5 óra, mint dohányzóknál, és 11,5 óra, mint a terhesség végén."
+      },
+      "play": {
+        "title": "Ivás és lebomlás",
+        "hint": "Az «Indítás» elindítja az órát, a «Lefekvéshez» az ágyhoz ugrik, a «Szokásos nap» visszaállítja a három csészét. Keresse meg az utolsó csészét, amely után 23:00-kor kevesebb mint 100 mg marad.",
+        "to_bed": "Lefekvéshez",
+        "as_usual": "Szokásos nap",
+        "caption": "A csésze, a gyomor és a test: a sávok a nap legnagyobb értékének hányadai, így összehasonlíthatók.",
+        "cups": "Csészék",
+        "cups_hint": "Ennyi csészével iszik aznap, az elsőtől kezdve mindig azonos távolságra. A nulla csésze is beállítás.",
+        "mg": "Koffein csészénként",
+        "mg_hint": "Ennyi koffein van egy csészében. A jel: 90 mg, egy csésze filteres kávé. Az EFSA táblázatának adataival egy 30 ml-es eszpresszóban mintegy 40 mg, egy 200 ml-es csésze feketeteában mintegy 44 mg van.",
+        "first": "Első csésze",
+        "first_hint": "Ebben az órában issza az első csészét.",
+        "every": "Csészék távolsága",
+        "every_hint": "Ennyi óra telik két csésze között. Minél közelebb vannak, annál több halmozódik.",
+        "mass": "Testtömeg",
+        "mass_hint": "A koffein a test vizében oszlik el, kilogrammonként 0,671 liter. A jel: 70 kg. Ugyanaz a csésze könnyebb testben magasabb szintet ér el.",
+        "half": "Felezési idő",
+        "half_hint": "Ennyi idő alatt a fele lebomlik. A jelek: átlagosan 4 óra, 3,5 dohányzóknál, 6 ugyanazon vizsgálat nemdohányzóinál, 11,5 a terhesség végén.",
+        "bed": "Ágyba",
+        "bed_hint": "Ebben az órában fekszik le. A jel: 23:00.",
+        "peak_tile": "Csúcs ennyi után",
+        "high_tile": "Legmagasabb szint",
+        "bed_level_tile": "Szint lefekvéskor",
+        "bed_tile": "A testben lefekvéskor",
+        "share_tile": "Az utolsó csészéből",
+        "awake_tile": "100 mg fölött még",
+        "piles_tile": "Naponta több",
+        "water_tile": "Testvíz",
+        "speeds": {
+          "1": "1 s = 1 h",
+          "3": "1 s = 3 h",
+          "10": "1 s = 10 h"
+        },
+        "status": {
+          "dry": "{{clock}}: aznap nincs kávé, nincs koffein a testben.",
+          "before": "{{clock}}: még semmit sem ivott. Az első csésze {{first}}-kor jön.",
+          "over": "{{clock}}: {{mg}} mg a testben, több, mint amennyit egy {{wakeful}} mg-os csésze ad. Lefekvés {{bed}}-kor.",
+          "under": "{{clock}}: {{mg}} mg a testben, kevesebb, mint amennyit egy {{wakeful}} mg-os csésze ad. Lefekvés {{bed}}-kor.",
+          "bed": "{{bed}}, itt az ágy ideje: {{mg}} mg a testben, {{level}} mg vérliterenként, az utolsó csésze {{share}} %-a."
+        }
+      },
+      "model": {
+        "intro": "A modell milligrammokat számol, semmi mást. A test benne egyetlen víztartály, előtte a gyomor: ami a csészében volt, először ott vár, majd átmegy a vérbe. Hogy valaki mennyire éber, egyik egyenletben sem szerepel.",
+        "system": "A gyomorból a koffein a vérbe megy át, a testből lebomlik – mindkettő azzal arányosan, ami éppen ott van. Két elsőrendű egyenlet, egymás után.",
+        "rates": "Egészséges felnőttek felezési ideje körülbelül 4 óra, a tartomány 2-től 8-ig terjed; a koffein kilogrammonként 0,671 liter testvízben oszlik el, és egy csésze 99 %-a jut a vérbe. A felszívódás sebessége itt nem mért, hanem úgy választott, hogy a csúcs 45 perc után legyen – a közölt 30-120 perc közepén. A szintén közölt percenkénti 0,33-as sebességgel már 14 perc után jönne.",
+        "numbers": "A lebomlási sebesség a felezési időből, a testvíz a tömegből adódik.",
+        "numbers_said": "70 kilogrammra ez 46,97 liter víz, és 4 óra mellett óránként a jelenlévő 0,173-a tűnik el.",
+        "curve": "A két egyenlet együtt két exponenciális görbét ad, egymásból kivonva: a gyors tölt, a lassú ürít. Egy bomlási sor középső tagja ugyanilyen alakú.",
+        "curve_numbers": "Egy 90 mg-os csészéből 89 mg érkezik meg. A szint 45 percig emelkedik 1,67 mg/literre; ekkor a 89 mg-ból 81 van a testben, a többi már lebomlott.",
+        "peak": "A csúcs ott van, ahol épp annyi érkezik, amennyi lebomlik. A szint ekkor az egész csésze a test vizében, levonva azt, ami addigra elment.",
+        "peak_numbers": "0,173 és 4,52 óránként mellett ez 0,75 óra, vagyis 45 perc, és 1,67 mg literenként. Aki 50 kilogramm, ugyanazzal a csészével 2,33 mg/litert ér el: kevesebb víz, nagyobb töménység.",
+        "sum": "Mivel mindkét egyenlet lineáris, minden csésze önmagáért számít: a szint a csészék összege, mindegyik a saját órájától. Ha ugyanazt a napot minden nap megisszák, minden csészéhez hozzáadódik az összes korábbi nap maradéka – mértani sor.",
+        "sum_numbers": "A nap három csészéje 19:45-kor adja a legmagasabb szintet, 2,49 mg/litert. Így minden nap megiva a szint 23:00-kor csak 1,6 %-kal magasabb, mint az első napon – 11,5 órás felezési időnél viszont 31 %-kal.",
+        "sleep": "Mennyi a sok az alváshoz? Az EFSA szerint a lefekvés előtt nem sokkal bevett, mintegy 100 mg-os egyszeri adagok egyes felnőtteknél késleltethetik az elalvást és rövidíthetik az alvást, a kisebbek úgy tűnik, nem. Az oldal ezért jelöli azt az órát, ameddig még annyi van a testben, mint egy 100 mg-os csésze: ezen a napon 20:49-ig, és 23:00-kor még 68 mg van, a 19:00-s csésze fele. Hogy ez egy adott embernek mit jelent, egyik szám sem mondja meg."
+      },
+      "computed": {
+        "system": "Az egész modell két elsőrendű differenciálegyenlet, egymás után. Mivel a sebességek rögzítettek, zárt alakban megoldhatók, időlépések nélkül; minden csészét külön számolunk és hozzáadunk. Ez addig szabad, amíg a kinetika lineáris – a közölt határ 10 mg kilogrammonként, felnőttnél bő 700 mg.",
+        "body": "Ugyanaz a két exponenciális görbe adja azt is, mennyi van összesen a testben: a gyomor és a vér együtt. A minden nap ismétlődő naphoz mindegyik görbét összegezzük az összes korábbi napra; ez mértani sor, zárt összeggel.",
+        "solved": "Csak két órát keresünk, nem számolunk: a nap csúcsát, amely valamelyik csészénél van, és azt az órát, amikor a test 100 mg alá esik. Két csésze között a mennyiség csak csökken, ezért az utolsó ilyen szakaszt ötvenszer felezzük. Ellenőrzésül mindkét egyenletet kis lépésekben is kiszámoltuk (Runge-Kutta): az értékek kilenc jegyre egyeznek a képletekkel. A böngésző ugyanezeket a képleteket számolja.",
+        "sources": "Elolvastuk az EFSA koffeinről szóló véleményét a 2015. januári nyilvános konzultáció változatában és egy 2026-os nyílt hozzáférésű áttekintést. A kiadónál lévő végleges változat 403-mal válaszol az automata olvasóknak, a Institute of Medicine 2001-es fejezete pedig robotellenőrzés mögött áll; egyiket sem kerültük meg, és egyiket sem olvastuk.",
+        "left_out": "Kihagyva: a bomlástermékek, amelyek maguk is hatnak; a máj, az agy és a bél mint külön terek; az az idő, amíg a koffein eloszlik; a tele gyomor, amely lassítja a felszívódást; gyerekek, a akár 100 órás felezési idejű újszülöttek és betegek. És mindenekelőtt a hatás: a hozzászokás, az alvásnyomás és a belső óra egyik egyenletben sem szerepel."
+      },
+      "sweet": {
+        "trick": "A lebomlás nem minden órában ugyanannyi milligrammot visz el, hanem mindig ugyanazt a hányadot. Ezért négy óra után a fele elment, nyolc után negyede maradt, tizenkettő után nyolcada: a görbe egyre laposabban esik, de sosem ér el a nulláig. Egy csésze viszont bő egy óra alatt felszívódik – az ivás gyors, a megszabadulás lassú.",
+        "numbers": "A 19:00-s csészéből 23:00-kor még 50 % van, 03:00-kor 25 %, 07:00-kor 12,5 % és 11:00-kor 6,2 %. A dohányzókra jellemző 3,5 órás felezési időnél 23:00-kor már csak negyede; a terhesség végére jellemző 11,5 óránál viszont 79 %."
+      },
+      "symbols": {
+        "A": "a gyomorban még váró koffein",
+        "c": "koffein vérliterenként",
+        "ka": "felszívódási sebesség: a gyomortartalom óránként átmenő hányada",
+        "ke": "lebomlási sebesség: a testben lévő mennyiség óránként eltűnő hányada",
+        "V": "testvíz, amelyben a koffein eloszlik",
+        "t": "idő a csésze óta",
+        "thalf": "felezési idő: ennyi idő alatt a fele elmegy",
+        "m": "testtömeg",
+        "F": "a csésze vérbe jutó hányada",
+        "D": "koffein egy csészében",
+        "tmax": "idő a csészétől a csúcsig",
+        "cmax": "a legmagasabb szint egy csésze után",
+        "c1": "egyetlen csésze utáni szint",
+        "ti": "az az óra, amikor a csészét megisszák",
+        "cinf": "a szint, ha ugyanazt a napot minden nap megisszák",
+        "mt": "koffein az egész testben, a gyomor és a vér együtt",
+        "q": "egy csésze 24 óra múlva még meglévő hányada"
+      }
+    },
+    "checks": {
+      "cases": {
+        "dose": {
+          "plasma": {
+            "setting": "Három csésze 90 mg-mal 07:00, 13:00 és 19:00 órakor, 70 kg, felezési idő 4 óra; 19:45-kor mutatva, a legmagasabb szintnél.",
+            "title": "Mérve: 2–10 mg literenként",
+            "reads": "Wikipédia: a plazma koffeinszintje kávéivóknál rendszerint 2 és 10 mg/L között van. Az EFSA: a koffein teljesen felszívódik, a megoszlási térfogat 0,671 L/kg testtömeg.",
+            "why": "A teljes láncot ellenőrzi – csésze, testvíz, felszívódás, lebomlás – mért vérértékekkel szemben. Az oldal 2,49 mg/litert ad, 58 %-kal a 6-os közép alatt, de a közölt tartományon belül; a megengedett annak fele szélessége, 67 %. A megoszlási térfogat vagy az adag hibája azonnal kiderülne."
+          },
+          "peak": {
+            "setting": "Egy csésze 90 mg-mal 07:00 órakor, 70 kg, felezési idő 4 óra; 07:45-kor mutatva.",
+            "title": "Csúcs 30–120 perc után",
+            "reads": "Az EFSA: a koffein gyorsan (tmax 30–120 perc) és teljesen felszívódik. Liu és Xu táblázata 30–60 percet ad a csúcsig, mintegy 4 órás felezési időt és körülbelül percenkénti 0,33-as felszívódási sebességet, amellyel a 99 % mintegy 45 perc alatt érkezik meg.",
+            "why": "A csészétől a csúcsig tartó időt ellenőrzi. Az oldal 45 percet mutat, 40 %-kal az ablak 75 perces közepe alatt; a megengedett annak fele szélessége, 60 %. Az oldal felszívódási sebessége épp úgy van megválasztva, hogy ez jöjjön ki: azt ellenőrizzük, hogy a közölt ablakba esik-e, nem azt, honnan származik."
+          },
+          "cmax": {
+            "setting": "Egy csésze 90 mg-mal 07:00 órakor, 70 kg, felezési idő 4 óra; 07:45-kor, a csúcson mutatva.",
+            "title": "A csúcs: 1,67 mg literenként",
+            "reads": "A Wikipédia az egykompartmentes modellről: az elsőrendű kiürülés dC/dt = −k·C, megoldása C = C₀·e^(−k·t). A Wikipédia a Bateman-egyenletről: egy A → B → C láncra N_B = λ_A/(λ_B − λ_A)·N_A0·(e^(−λ_A t) − e^(−λ_B t)).",
+            "why": "Egy lépésben levezetve: a csúcson a derivált nulla, tehát épp annyi érkezik, amennyi lebomlik; a szint ekkor az egész csésze a test vizében, szorozva e^(−k_e·t_max)-szal. Kézzel ez 1,67 mg/liter, és az oldal tizenkét jegyre eltalálja. A két exponenciális előjel- vagy szorzóhibája itt látszana.",
+            "step": "A deriváltat nullára állítva: a csúcson k_a·A = k_e·V·c, tehát A(t_max) = (k_e/k_a)·V·c(t_max). Behelyettesítve A = F·D·e^(−k_a·t)-t, a két exponenciális kiesik, és marad c_max = F·D/V · e^(−k_e·t_max) – az egész csésze a test vizében, levonva azt, ami ez idő alatt lebomlott. Maga a csúcs t_max = ln(k_a/k_e)/(k_a − k_e)-nél van."
+          },
+          "bedtime": {
+            "setting": "Egy csésze 90 mg-mal 16:00 órakor, 70 kg, felezési idő 4 óra; 23:00-kor mutatva.",
+            "title": "Hét óra után még 26,5 mg",
+            "reads": "Az EFSA: a koffein plazma-felezési ideje mintegy 4 óra, a tartomány körülbelül 2–8 óra; a kinetika 10 mg/kg-ig lineáris. Továbbá: a lefekvés előtt nem sokkal bevett, mintegy 100 mg-os egyszeri adagok késleltetik az elalvást és rövidítik az alvást, a 100 mg alattiak láthatóan nem.",
+            "why": "Azt ellenőrzi, mi marad a testben 23:00-kor egy 16:00-s csészéből, pusztán a felezési idő alapján: 89 mg szorozva 2^(−7/4)-nel = 26,5 mg. Az oldal 27,5 mg-ot mutat, 4,0 %-kal többet, mert a csészét az ivás órájától számoljuk, de csak az utána következő órában megy át; a visszaszámolt görbe az adag k_a/(k_a − k_e) = 1,040-szeresét adja. A megengedett 4,5 %, és a 100 mg itt már rég alatta van."
+          },
+          "smoker": {
+            "setting": "Egy csésze 90 mg-mal 16:00 órakor, 70 kg, felezési idő 3,5 óra, mint dohányzóknál; 23:00-kor mutatva.",
+            "title": "Dohányzók: a nemdohányzók 0,56-a",
+            "reads": "Liu és Xu: az átlagos clearance dohányzóknál 2,0 ± 0,8, nemdohányzóknál 1,5 ± 0,7 mL·kg⁻¹·min⁻¹ volt, a felezési idő pedig 6,0-ról 3,5 órára csökkent. Az EFSA átlagosan mintegy 4 órát ad meg, 2–8 óra tartománnyal.",
+            "why": "A két közölt felezési idő különbségét ellenőrzi ugyanazon a csészén: 2^(−7/3,5) a 2^(−7/6) ellenében, azaz 0,561. Az oldal 0,572-t ad, 1,9 %-kal többet – ugyanaz az eltolódás, mint fent, amely a rövidebb felezési időnél nagyobb (1,046 az 1,026 ellenében). A megengedett 2,2 %. Egy felcserélt felezési idő azonnal látszana."
+          },
+          "repeats": {
+            "setting": "Három csésze 90 mg-mal 07:00, 13:00 és 19:00 órakor, 70 kg, felezési idő 11,5 óra, mint a terhesség végén; 23:00-kor mutatva.",
+            "title": "Minden nap újra: 1,308-szor annyi",
+            "reads": "Az EFSA: a felezési idő mintegy 4 óra, a tartomány 2–8, és a kinetika 10 mg/kg-ig lineáris. A Wikipédia: az elsőrendű kiürülés dC/dt = −k·C, megoldása C = C₀·e^(−k·t).",
+            "why": "Levezetve: 24 óra múlva egy csészéből még q = 2^(−24/11,5) = 0,236 van meg; az összes korábbi nap együtt 1 + q + q² + … = 1/(1 − q) = 1,308-at ad. Az oldal 2·10⁻⁹-ig ugyanezt adja, a maradék a gyomorban van; a megengedett 10⁻⁷. Ha a sorból hiányozna egy nap, itt más szám állna.",
+            "step": "Egy csészéből 24 óra múlva q = e^(−k_e·24) = 2^(−24/t½) van még meg. Ha ugyanazt a napot minden nap megisszák, minden csészéhez hozzáadódik az összes korábbi nap maradéka: 1 + q + q² + …, és q < 1 esetén ez az összeg 1/(1 − q). 11,5 óra mellett q = 0,2355 és az összeg 1,30783."
+          }
+        }
+      },
+      "symbols": {
+        "dose_c": "koffein vérliterenként",
+        "dose_F": "a csésze vérbe jutó hányada",
+        "dose_D": "koffein egy csészében",
+        "dose_V": "testvíz, 0,671 L kilogrammonként",
+        "dose_ka": "felszívódási sebesség a gyomorból",
+        "dose_ke": "lebomlási sebesség a testben",
+        "dose_ti": "az az óra, amikor a csészét megisszák",
+        "dose_tmax": "idő a csészétől a csúcsig",
+        "dose_cmax": "a legmagasabb szint egy csésze után",
+        "dose_m": "koffein a testben",
+        "dose_dt": "idő a csésze óta",
+        "dose_thalf": "felezési idő",
+        "dose_mrn": "koffein a testben dohányzóknál és nemdohányzóknál",
+        "dose_trn": "a két felezési idejük, 3,5 és 6 óra",
+        "dose_q": "egy csésze 24 óra múlva még meglévő hányada",
+        "dose_k": "a korábbi napok száma, 0, 1, 2, …"
+      }
+    }
+  }
+}

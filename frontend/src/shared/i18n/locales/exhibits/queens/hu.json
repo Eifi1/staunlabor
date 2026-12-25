@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "queens": {
+      "at": {
+        "board": "Egy sakktábla és nyolc vezér. A vezér vízszintesen, függőlegesen és átlósan lép, amilyen messzire csak akar. Állítsa fel mind a nyolcat úgy, hogy egyik se álljon egy másik vonalán.",
+        "page": "Itt Ön teszi le a vezéreket, vagy az oldal keres. Minden sorba egy vezért tesz, felülről lefelé. Ha egy sorban nem marad szabad mező, visszaveszi az utolsó vezért, és a következő mezővel próbálkozik. Egy fa mutatja, hol járt már, és mi van még előtte.",
+        "history": "Max Bezzel sakkozó 1848-ban tette fel a feladatot. Franz Nauck 1850-ben mind a 92 megoldást megadta. Carl Friedrich Gauss, akinek a rejtvényt gyakran tulajdonítják, addig 72-t talált. Hogy 92-nél nincs több, azt 1874-ben James Glaisher és Emil Pauls bizonyította be."
+      },
+      "view_board": "Sakktábla, amelyre Ön vezéreket tesz",
+      "view_tree": "Az összes ütközés nélküli felállás fája, egyik sor a másik alatt",
+      "view_ways": "Oszlopok négyféle kereséshez: hány felállást kell megnézni",
+      "view_levels": "Soronként két oszlop: az összes felállás és az ütközés nélküliek",
+      "square": {
+        "queen": "{{row}}. sor, {{column}}. mező: vezér",
+        "free": "{{row}}. sor, {{column}}. mező: szabad",
+        "threatened": "{{row}}. sor, {{column}}. mező: fenyegetett"
+      },
+      "play": {
+        "title": "A tábla",
+        "hint": "Koppintson egy mezőre, ha vezért tenne le vagy venne el. A „Keresés” lépésenként halad, az „Új megoldás” a következőig ugrik.",
+        "search": "Keresés",
+        "clear": "Tábla ürítése",
+        "next": "Új megoldás",
+        "pace": "A keresés tempója",
+        "paces": {
+          "slow": "Nézhető",
+          "fast": "Gyors",
+          "full": "Nagyon gyors"
+        },
+        "board_caption": "Piros pontok: fenyegetett mezők. Piros vonalak: egymást fenyegető vezérek.",
+        "tree_caption": "Minden vonal egy vezért tesz a következő sorba, az alsó pontok a megoldások. Színes: már megnézve. Vastag: a táblán álló vezérek, ha felülről hézag és ütközés nélkül állnak.",
+        "side": "Sorok és vezérek",
+        "boards": "Megnézett felállások",
+        "boards_note": "összesen {{all}}, az üres táblával",
+        "tests": "Vizsgált mezők",
+        "tests_note": "fenyegetve lenne-e ott egy vezér",
+        "found": "Talált megoldások",
+        "found_note": "összesen {{all}}",
+        "free": "Szabad mezők",
+        "free_note": "se nem foglalt, se nem fenyegetett",
+        "possible": "Lehetséges megoldások",
+        "possible_note": "a vezérek mostani állásával",
+        "count": "{{n}} × {{n}} mező, {{n}} vezér: ennyiféleképpen állíthatók fel: {{ways}}. Ebből helyes: {{all}}.",
+        "families": "Az elforgatottakat és tükrözötteket csak egyszer számolva: {{families}}.",
+        "status": {
+          "start": "Üres tábla, vezérek száma: {{n}}.",
+          "clash": "Két vezér fenyegeti egymást.",
+          "clashes": "Egymást fenyegető vezérpárok: {{pairs}}.",
+          "going": "Eddig egyik vezér sem fenyeget másikat. Még hiányzik: {{missing}}.",
+          "lost": "Még egyik sem fenyeget másikat, és van szabad mező. Innen mégsem vezet út megoldáshoz.",
+          "stuck": "Nincs több szabad mező. Még hiányzik: {{missing}}. Egy vezérnek mennie kell.",
+          "hopeless": "Ennek a táblának nincs megoldása, akárhogy is kezdi.",
+          "solved": "Sikerült! A keresés sorrendjében ez a megoldás a(z) {{i}}., összesen {{all}} van.",
+          "begin": "A keresés az 1. sorban kezdődik.",
+          "set": "{{row}}. sor: a vezér a következő szabad mezőre került.",
+          "back": "{{row}}. sor: vezér visszavéve. Alatta minden ki van próbálva.",
+          "found": "{{i}}. megoldás, összesen {{all}}.",
+          "done": "Kész, minden kipróbálva. Megoldások: {{all}}. Megnézett felállások: {{boards}}.",
+          "none": "Kész, minden kipróbálva: ennek a táblának nincs megoldása. Megnézett felállások: {{boards}}."
+        }
+      },
+      "ways": {
+        "anywhere": "Nyolc tetszőleges mező",
+        "row": "Minden sorban egy vezér",
+        "column": "Minden sorban és oszlopban egy",
+        "back": "Visszafordulás az első ütközésnél",
+        "time_anywhere": "140 év",
+        "time_row": "194 nap",
+        "time_column": "11 óra",
+        "time_back": "34 perc"
+      },
+      "levels_axis": "Sorok, amelyekben vezér áll",
+      "sweet": {
+        "early": "Ha valaki minden kész felállást külön megnézne, másodpercenként egyet, 140 évig tartana. De elég soronként egy vezér, hiszen kettő ugyanabban a sorban úgyis fenyegeti egymást. Így 194 nap marad. Az igazi trükk az, hogy minden vezér után ellenőrzünk. Ha már az első kettő fenyegeti egymást, senkinek sem kell megnéznie, hogyan tölthető ki 262 144-féleképpen a többi hat sor.",
+        "ways_caption": "A megnézendő felállások, és az idő másodpercenként eggyel. Az oszlop minden szakasza tízszer annyit jelent. Visszafordulásnál a nyolcnál kevesebb vezéres felállások is számítanak.",
+        "rows": "Soronként látszik, mennyit spórolunk. Szabad választásnál minden sorral nyolcszor annyi felállás lenne. Ütközés nélkül öt vezérrel van a legtöbb, 568, utána megint fogynak. Mindent összevéve, az üres táblával együtt, a keresés 2057 felállást néz meg, és egyetlen megoldás sem kerüli el.",
+        "levels_caption": "Balra az összes felállás, amelyben eddig minden sorban áll egy vezér, jobbra, számmal, az ütközés nélküliek. Vonalról vonalra ezerszer annyi.",
+        "lost": "Előre nézni a keresés nem tud. Ha az első vezér a sarokban áll, a második pedig a második sor harmadik mezőjén, egyik sem fenyegeti a másikat. Megoldás viszont így már nincs. A keresés ezt csak akkor veszi észre, amikor mind a 38 felálláson túl van, amelyben ez a kettő szerepel."
+      },
+      "model": {
+        "intro": "Nyolc vezérnek nyolc sora van, és kettő ugyanabban a sorban fenyegeti egymást. Ezért minden sorban pontosan egy áll. Egy felállás így nem más, mint nyolc szám listája: minden sorhoz a vezérének oszlopa.",
+        "rule": "A szabály két vezérre: ne álljanak ugyanabban az oszlopban, se ugyanazon az átlón. Akkor állnak egy átlón, ha ugyanannyi oszlop választja el őket, mint sor. Hogy áll-e köztük egy harmadik, az itt nem számít.",
+        "ways": "Ennyiféleképpen választható ki nyolc mező a 64-ből. Egy megoldásra 48 millió felállás jut.",
+        "fewer": "Ha minden sorban egy vezér áll, 8⁸ = 16 777 216 felállás marad. Ha minden oszlopban is csak egy, akkor 8! = 40 320.",
+        "cut": "Ennyi teljes felállás esik ki, amint csupán az első két sort ellenőriztük. A 64-féle módból, ahogyan ide soronként egy vezér tehető, 22 hibás, és mindegyiknek 8⁶ folytatása lenne.",
+        "families": "Ha egy megoldást elforgatunk vagy tükrözünk, megint megoldást kapunk. Tizenegy megoldásból így nyolc-nyolc lesz. A tizenkettedik fél fordulat után ugyanúgy fest, és csak négyet ad.",
+        "sizes": "Más táblákon másképp van. Két és három vezérrel egyáltalán nem megy, öttel tízféleképpen, hattal csak négyféleképpen, tízzel 724-féleképpen. Pontos képletet senki sem ismer, számolni kell. 27 vezérre a számítás valamivel több mint egy évig futott, 2016-ig, erre beállított csipeken: 234 907 967 154 122 528 megoldás. Az egész számok sorozatainak online enciklopédiája (OEIS) ma már 30 vezérig közöl értékeket."
+      },
+      "computed": {
+        "search": "A keresés soronként halad felülről lefelé, és minden sorban balról jobbra. A vezért az első olyan mezőre teszi, amelyet egyik felső sem fenyeget. Ha nincs ilyen, visszaveszi a fölötte álló vezért, és ott a következő mezőnél folytatja. Az informatikában ezt visszalépéses keresésnek (backtracking) hívják. Így semmi sem marad ki: ha a végére ér, biztos, hogy 92-nél nincs több megoldás.",
+        "boards": "Az összes felállás, amelyet a keresés megnéz, a vezérek száma szerint: az üres táblától a 92 megoldásig.",
+        "tests": "Ennyiszer vizsgálja meg, fenyegetett-e egy mező: minden még nem teljes felállásnál a következő sor mind a nyolc mezőjét. Az első megoldásig ez 876 vizsgálat.",
+        "page": "Ha Ön teszi le a vezéreket, az oldal minden koppintás után újra keres, és az Ön vezérei a helyükön maradnak. Ezért tudja, hány megoldás lehetséges még.",
+        "left_out": "Kimaradtak a rövidítések. Aki kihasználja a tükörképeket, annak az első sornak csak a felét kell kipróbálnia. Akinek egyetlen megoldás is elég, annak nem kell keresnie, mert négy sortól minden táblához van építési szabály. Az is lehet, hogy az összes vezért letesszük, majd újra meg újra egy fenyegetettet jobb mezőre tolunk. Egy 1992-es beszámoló így egymillió vezért helyez el kevesebb mint négy perc alatt."
+      },
+      "symbols": {
+        "c": "a vezérek oszlopa az i-edik és a j-edik sorban",
+        "ij": "két sor száma, felülről számolva",
+        "A": "ahányféleképpen nyolc vezér 64 mezőre tehető",
+        "W": "teljes felállások soronként egy vezérrel, amelyeket már senkinek sem kell megnéznie",
+        "all": "az összes megoldás száma",
+        "eleven": "megoldások, amelyek egyik elforgatottjukkal sem egyeznek",
+        "alike": "ennyi különböző megoldás lesz forgatással és tükrözéssel",
+        "B": "a keresés által megnézett felállások száma",
+        "bk": "ezek közül a k vezéresek",
+        "k": "a táblán álló vezérek száma",
+        "T": "ahányszor megvizsgálja, fenyegetett-e egy mező",
+        "b8": "teljes felállások, vagyis a megoldások"
+      }
+    },
+    "checks": {
+      "cases": {
+        "queens": {
+          "ways": {
+            "title": "Több mint négymilliárd mód",
+            "setting": "Nyolc sor, üres tábla.",
+            "reads": "Nyolc mező a 64-ből: 64 · 63 · … · 57 osztva ezzel: 8 · 7 · … · 1, az eredmény 4 426 165 368 (Wikipédia).",
+            "why": "Azt ellenőrzi, hányféle felállítást ad meg az oldal."
+          },
+          "families": {
+            "title": "Tizenegyszer nyolc és egyszer négy",
+            "setting": "Nyolc sor, a keresés a végén.",
+            "reads": "Tizenegy alapmegoldás forgatással és tükrözéssel nyolc-nyolc megoldást ad, a tizenkettedik négyet: 88 + 4 = 92 (Wikipédia).",
+            "why": "A megoldások számát ellenőrzi más úton: a tizenkét alapmegoldást elforgatjuk és tükrözzük, és megszámoljuk, mi lesz belőlük."
+          },
+          "four": {
+            "title": "Négy vezér, végig kézzel",
+            "setting": "Négy sor, a keresés a végén.",
+            "reads": "Nullától négy vezérig 1, 4, 6, 4 és 2 ütközés nélküli felállás van, összesen 17 (OEIS A319283).",
+            "why": "Az egész keresést ellenőrzi egy olyan táblán, amely papíron is végigjátszható."
+          },
+          "nodes": {
+            "title": "2057 felállás milliárdok helyett",
+            "setting": "Nyolc sor, a keresés a végén.",
+            "reads": "Nullától nyolc vezérig 1, 8, 42, 140, 344, 568, 550, 312 és 92 ütközés nélküli felállás van (OEIS A319235), összesen 2057.",
+            "why": "Azt ellenőrzi, hogy a keresés mindegyiket pontosan egyszer nézi meg."
+          },
+          "tests": {
+            "title": "15 720 vizsgált mező",
+            "setting": "Nyolc sor, a keresés a végén.",
+            "reads": "Minden még nem teljes felállásnál a következő sor nyolc mezőjét vizsgálja: 8 · (2057 − 92) = 15 720 (Wikipédia).",
+            "why": "Azt ellenőrzi, hogy a keresés egyetlen mezőt sem hagy ki, és egyet sem vizsgál kétszer.",
+            "step": "A forrás csak az eredményt adja meg, és ellenőrzött állásokról beszél. A nem teljes felállásonként nyolc mezővel végzett számolás pontosan ezt a számot adja."
+          },
+          "first": {
+            "title": "Az első megoldás 876 vizsgálat után",
+            "setting": "Nyolc sor, egyszer „Új megoldás”.",
+            "reads": "Niklaus Wirth tankönyvének programja 876 mezőt vizsgál meg az első megoldásig (3.2. táblázat).",
+            "why": "A keresés sorrendjét is ellenőrzi, nem csak a végét."
+          }
+        }
+      },
+      "symbols": {
+        "queens_A": "ahányféleképpen nyolc vezér felállítható",
+        "queens_L": "a megoldások száma",
+        "queens_B": "a keresés által megnézett felállások száma",
+        "queens_T": "a vizsgált mezők száma",
+        "queens_T1": "az első megoldásig vizsgált mezők"
+      }
+    }
+  }
+}

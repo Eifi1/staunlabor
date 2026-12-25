@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "dominoes": {
+      "at": {
+        "row": "Thirteen dominoes stand in a line. The first is as small as a fingernail, every other one 1.5 times as large in every direction. The last is 1.04 m high and, reckoned in wood, weighs 49 kg.",
+        "you": "Nudge the smallest one. Then look for the limit: how much larger may the next stone be before one stays standing?",
+        "history": "Lorne Whitehead described such a row in 1983. Its first stone was less than 10 mm high, and he nudged it with a bit of cotton. The thirteenth was 64 times as high. From 0.024 millionths of a joule came 51 joules. The University of Toronto shows a row like the one on this page in its lectures, from 8 mm to 1.07 m."
+      },
+      "view_row": "The row of stones from the side, above it a lens on the foremost falling stone",
+      "view_energy": "For every stone the energy it takes to tip it and the energy it gives as it falls",
+      "view_limit": "The largest factor from stone to stone with which a long row goes on falling, over the gap",
+      "scene": {
+        "time": "Time: {{t}} s of {{total}} s",
+        "front": "In front: stone {{n}}, {{height}} high",
+        "lens": "Lens: {{times}} times larger",
+        "last": "Last stone: {{height}}, {{mass}}"
+      },
+      "play": {
+        "title": "Nudge the smallest one",
+        "hint": "Start the row. A fall of less than 3 s runs slower here than in the model, one of more than 8 s faster. Changing a setting stands the stones up again.",
+        "step": "The page's row with a factor of {{times}}",
+        "caption": "All the stones to one scale. The lens follows the stone that falls in front and always shows it the same size.",
+        "factor": "Factor from stone to stone",
+        "factor_hint": "How much higher, wider and thicker each stone is than the last. At 1 all are the same.",
+        "gap": "Gap",
+        "gap_hint": "The free space between two stones, in per cent of the larger one's height.",
+        "thickness": "Thickness",
+        "thickness_hint": "In per cent of the height. The thinner a stone, the easier it tips.",
+        "first": "Height of the first stone",
+        "first_hint": "It changes the time and the energies, but not whether the row falls to the end.",
+        "stones": "Number of stones",
+        "stones_hint": "With a factor of 1.5 and 8 mm at the start, the 25th stone is 135 m high.",
+        "knock": "Strength of the nudge",
+        "knock_hint": "As a multiple of the energy the first stone needs to tip. Below 1 it falls back if it does not reach the second.",
+        "last_tile": "Height of the last stone",
+        "mass_tile": "Its mass, in wood",
+        "knock_tile": "Energy of the nudge",
+        "energy_tile": "Energy of the last stone",
+        "pays_tile": "The fall gives, tipping costs 1",
+        "limit_tile": "Largest factor",
+        "limit_note": "long row, this gap, this thickness",
+        "kept_tile": "Energy of motion left by the last hit",
+        "no_hit": "no hit",
+        "speed_tile": "Speed at the last stone",
+        "no_speed": "not all of them fall",
+        "status": {
+          "stands": "{{n}} stones are standing.",
+          "falls": "The row is falling.",
+          "all": "All {{n}} stones are down. The last was {{height}} high and gave {{times}} times as much energy as there was in the nudge.",
+          "short": "The first stone falls without touching the second: the gap is wider than it is high.",
+          "weak": "The nudge was too weak: the first stone does not tip over its edge and falls back.",
+          "stops": "Stone {{n}} does not tip over its edge and falls back. The row ends here. With this gap and this thickness a long row carries a factor of {{limit}} at most.",
+          "feeble": "Stone {{n}} does not tip over its edge and falls back: this nudge does not get the row going. A long row that is once running carries a factor of {{limit}} here."
+        }
+      },
+      "chart": {
+        "caption": "The scale goes in powers of ten. In the page's row every stone gives far more as it falls than the next one takes to tip.",
+        "gives": "what the stone gives as it falls",
+        "needs": "what it takes to tip it",
+        "knock": "the nudge",
+        "axis_stone": "stone",
+        "axis_energy": "energy in J"
+      },
+      "limit": {
+        "goes_on": "the row falls",
+        "stops": "a stone stays standing",
+        "axis_factor": "factor from stone to stone",
+        "axis_gap": "gap in % of the larger stone's height"
+      },
+      "sweet": {
+        "trick": "It is not the nudge that fells the tower. That is done by the energy each stone was given when someone stood it up. It only has to be brought over its edge, here 7 degrees; then it falls by itself and gives 112 times the energy that tipping it costs. The next stone takes 5.06 times as much to tip as it did. So there is 22 times as much on offer as is needed, and that from stone to stone.",
+        "hit": "Most of it is lost. In the page's row the hit leaves only 12 % of the energy of motion, less than half of what the struck stone would need to tip on its own. It tips all the same, because the fallen stones lean on it and go on pushing. For the whole row the hurdle is only 3 % as high as for that stone alone.",
+        "caption": "Under the curve a long row that is once under way goes on falling for ever in the model; a weak nudge may not get it going. Above the curve a stone stays standing. On the right the curve drops because the stones hardly reach the next one. The ring is your row.",
+        "limit": "That is why there is a largest factor. At the page's gap it is 1.67. Its stones stand best a good half of a height apart, which makes 1.89. Thinner stones manage more: 2.4 if they are a twentieth as thick as they are high, but only 1.5 at a quarter. So much for the model, in which the stones slide along each other without friction; real ones lose energy there too.",
+        "tower": "And the tower? With a factor of 1.5 the 25th stone is 135 m high, higher than the Dom Tower in Utrecht with its 112 m. A Dutch science quiz asked about that tower in 2012. In the model the same nudge on 8 mm is enough for it. Whether such a stone would stand without breaking is not reckoned."
+      },
+      "model": {
+        "intro": "The model is the physicist J. M. J. van Leeuwen's. A stone can only tip over its lower edge, not slide. When it hits the next one it does not bounce off; from then on it leans on it and slides down it without friction.",
+        "energy": "To tip, the middle of the stone has to rise over the edge; that costs E_tip. When it then falls flat, it gives E_fall.",
+        "energy_numbers": "Their ratio depends on the thickness alone. If the stone is an eighth as thick as it is high, it gives 112 times what it needs; at a quarter only 24 times.",
+        "growth": "If each stone is r times as large as the last, its mass grows with the third power and its energy with the fourth, since it is higher as well.",
+        "growth_numbers": "With a factor of 1.5 that is 5.06 times from stone to stone. After twelve steps the last is 130 times as high as the first. The page's nudge is 1.5 times as strong as it need be and has 0.01 microjoules, the last stone gives 218 J: some 21 billion times as much.",
+        "lean_intro": "Since every stone leans on the next, the whole row moves together. Whoever knows the tilt of the foremost knows them all.",
+        "lean": "A stone's tilt follows from that of the stone in front of it: its upper edge lies on that one's back.",
+        "reach": "At the hit the foremost stone is tilted by θ_c, in the page's row by 32 degrees. If r·s were more than 1, it would be too short and fall into the void.",
+        "hit_intro": "The hit is wholly inelastic: afterwards both stones move together, and the jolt runs back through all that still lean.",
+        "hit": "Of the row's energy of motion K the share (J − 1)/J is left. J is the inertia of the whole row, measured by that of the struck stone. The larger that stone is by comparison, the less is left.",
+        "hit_numbers": "In the page's row 12 % is left. That is 45 % of the energy the struck stone would need to tip on its own. But since the stones behind it go on falling and supplying energy, the hurdle for the whole row is only 3 % of that. If the factor is too large, a hard nudge hardly helps either: at 1.8 the second stone stays standing even if the first is nudged twenty times as hard as it needs.",
+        "speed": "With stones of equal size the wave soon runs evenly. Ron Larham measured it on dominoes 5 cm high: 1.37 times √(g·h) at a gap of 62 % of the height. The model gives 1.63, a fifth more. It has no friction."
+      },
+      "computed": {
+        "system": "The row has only one unknown, the tilt θ of the foremost stone. Between two hits energy is kept, and from that follows how fast it turns.",
+        "energy": "H is the height of all the stones' middles, J their inertia, both measured by the foremost stone. What is lost in height becomes motion. The time τ says how leisurely a stone of its size falls: four times as high means twice as long.",
+        "solved": "The time to the next hit is the sum of dθ/ω over 200 small steps. Then comes the loss, the next stone is the foremost, and it starts afresh. If the row does not get over its highest point, it falls back, and the calculation is over.",
+        "limit": "In a long row every step is like the last, only larger. It goes on falling if the motion after the hit carries it over the highest point of H. The largest factor r for which that still holds is found by halving.",
+        "fuel": "In one place the page departs from van Leeuwen. As the drive of one step he takes the whole fall of one stone. That is right for stones of equal size. If they grow, the ones behind give less; the page counts them one by one. So for his stones it arrives at 1.81 at most, where his drawing reads 1.85.",
+        "left_out": "Left out: the friction between the stones, sliding on the floor, above all when a stone is hit low down, bouncing, the air, and the breaking of large stones. The density of 700 kg/m³ and the width of half a height are assumed; they change nothing in the fall."
+      },
+      "symbols": {
+        "Etip": "energy to tip a stone over its edge",
+        "Efall": "energy it gives from standing to lying",
+        "m": "mass of the stone",
+        "g": "acceleration of free fall",
+        "h": "height of the stone",
+        "d": "thickness of a stone over its height",
+        "hn": "height of stone n",
+        "mn": "mass of stone n",
+        "En": "either of the two energies of stone n",
+        "r": "factor from stone to stone",
+        "n": "number of the stone, the first being 1",
+        "thetai": "tilt of the i-th stone behind the foremost",
+        "i": "counts from the foremost stone (0) backwards",
+        "s": "gap over the larger stone's height",
+        "thetac": "tilt at the hit",
+        "K": "energy of motion of the row before the hit",
+        "Kp": "energy of motion afterwards",
+        "J": "inertia of the row over that of the foremost stone",
+        "w": "how fast stone i turns compared with the foremost",
+        "theta0": "tilt of the foremost falling stone",
+        "omega": "how fast it turns",
+        "H": "potential energy of the row over m·g·h/2 of the foremost stone",
+        "tau": "the foremost stone's own time",
+        "omega0": "how fast it turns right after the hit"
+      }
+    },
+    "checks": {
+      "cases": {
+        "dominoes": {
+          "equal": {
+            "title": "Stones of equal size: 1.679 times √(g·h)",
+            "setting": "25 equal stones, 17.9 % as thick as they are high, half a height apart.",
+            "reads": "Van Leeuwen's table for stones that slide along each other without friction: at a gap of 0.5 the wave runs at 1.67865 times √(g·h).",
+            "why": "Checks the whole calculation, hit and fall, against the table of the model's own author. There the row is endless, here it has 25 stones."
+          },
+          "measured": {
+            "title": "Measured: 1.37 times √(g·h)",
+            "setting": "Stones like Larham's, 7.9 mm thick and 51.6 mm high, 62 % of the height apart.",
+            "reads": "Measured several times, a gap of 0.62 gave 1.37 times √(g·h) in the mean, with a spread of about 0.07.",
+            "why": "Checks the model against real dominoes. It arrives at 1.63 and is a fifth too fast, since it has no friction."
+          },
+          "whitehead": {
+            "title": "Whitehead: two billion out of a nudge",
+            "setting": "Thirteen stones, the last 64 times as high as the first, so a factor of 1.41, and a nudge that is just enough.",
+            "reads": "The first stone was less than 10 mm high, the thirteenth 64 times as high. From 0.024 microjoules came 51 joules, about two billion times as much.",
+            "why": "Checks how the energy multiplies. By hand: 51 J / 0.024 µJ = 2.1 billion; the page arrives at 1.9. The account does not say how thick Whitehead's stones were; an eighth of the height is assumed."
+          },
+          "toronto": {
+            "title": "Toronto: from 0.32 to 42 inches",
+            "setting": "Thirteen stones with a factor of 1.5, the first 8.1 mm high.",
+            "reads": "Each stone is 1.5 times as wide, high and thick as the last. The largest is 42 inches high, the smallest 0.32 inches.",
+            "why": "Checks how the row grows. By hand: 0.32 inches · 1.5¹² = 1.055 m against 42 inches = 1.067 m. The source's figures are rounded."
+          },
+          "reach": {
+            "title": "Too far away: 1/s at most",
+            "setting": "A gap of 70 % of the larger stone's height.",
+            "reads": "At large gaps the curve falls as r = 1/s: the foremost stone has to be hit by the one before it in order to tip.",
+            "why": "Checks the right flank of the curve. By hand: 1/0.7 = 1.429."
+          },
+          "best": {
+            "title": "The best gap: a factor of 1.85",
+            "setting": "Stones like van Leeuwen's, 14.6 % as thick as they are high, 53.5 % of the height apart.",
+            "reads": "The result of the calculation is a drawing: the largest factor over the gap, for massive and for hollow stones.",
+            "why": "Checks the top of the curve. The 1.85 was read off the drawing for massive stones. The page arrives at 1.81, since it counts the drive of the stones behind one by one."
+          }
+        }
+      },
+      "symbols": {
+        "dominoes_v": "speed of the wave",
+        "dominoes_g": "acceleration of free fall",
+        "dominoes_h": "height of a stone",
+        "dominoes_d": "thickness of a stone over its height",
+        "dominoes_s": "gap over the larger stone's height",
+        "dominoes_E13": "energy the thirteenth stone gives",
+        "dominoes_E0": "energy of the nudge",
+        "dominoes_h1": "height of the first stone",
+        "dominoes_h13": "height of the thirteenth stone",
+        "dominoes_r": "factor from stone to stone",
+        "dominoes_rmax": "largest factor with which the row goes on falling"
+      }
+    }
+  }
+}

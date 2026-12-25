@@ -1,0 +1,146 @@
+{
+  "experiments": {
+    "snake": {
+      "at": {
+        "row": "Sesenta dados, lanzados y puestos en una larga fila: una serpiente. Empiece en uno de los seis primeros, lea sus puntos y avance otros tantos dados. Lea allí los puntos y avance de nuevo, hasta que el siguiente paso se salga del final: ese es su último dado.",
+        "other": "Otra persona empieza en otro de los seis primeros y cuenta del mismo modo. Casi siempre termina en su último dado.",
+        "trick": "Así un mago puede nombrar su último dado sin saber dónde empezó usted: él mismo cuenta desde el primer dado."
+      },
+      "view": "La fila de dados puesta como una serpiente desde la cabeza arriba a la izquierda, cada dado con sus puntos; los saltos de los caminos como arcos, el último dado de cada camino rodeado, el dado donde se encuentran todos los caminos resaltado",
+      "play": {
+        "title": "Lanzar y contar",
+        "hint": "Marque los dados en los que empiezan los caminos, entre los {{count}} primeros, o haga clic en ellos en la fila; cada camino se dibuja salto a salto. «Nueva fila» lanza la fila siguiente; diez, cien o mil filas más cuentan con qué frecuencia los caminos terminan en el mismo dado. Las mismas filas salen siempre igual.",
+        "starts": "Empezar en el dado",
+        "all": "Los {{count}}",
+        "new": "Nueva fila",
+        "throw": "Lanzar {{batch}} filas",
+        "caption": "Fila {{row}} de la serie: {{dice}} dados desde la cabeza arriba a la izquierda, los comienzos en los {{count}} primeros. Arcos: los saltos de cada camino; rodeados: los últimos dados; resaltado: donde se encuentran todos los caminos. Esquemático.",
+        "status_one": "Fila {{row}}: el camino desde el dado {{start}} termina en el dado {{last}}.",
+        "status_met": "Fila {{row}}: los caminos desde los dados {{starts}} se encuentran en el dado {{meet}} y todos terminan en el dado {{last}}.",
+        "status_apart": "Fila {{row}}: los caminos desde los dados {{starts}} terminan en {{count}} dados distintos: {{lasts}}.",
+        "expected": "Calculado exactamente para una fila de esta longitud: la probabilidad de que los caminos desde los dados marcados terminen en el mismo dado, y de que lo hagan los caminos desde los {{count}} comienzos."
+      },
+      "figures": {
+        "rows": "Filas lanzadas",
+        "together": "Filas con un solo último dado",
+        "share": "Parte de las filas (%)",
+        "chance": "Probabilidad, estos comienzos (%)",
+        "all": "Probabilidad, los {{count}} comienzos (%)"
+      },
+      "length": {
+        "title": "La longitud de la fila",
+        "hint": "La probabilidad de que los caminos terminen en el mismo dado, frente al número de dados de la fila: desde los dados marcados y desde los {{count}} comienzos. Discontinua: la fila ajustada.",
+        "these": "Dados marcados",
+        "all": "Los {{count}} comienzos",
+        "dice": "Dados en la fila",
+        "value": "Terminar en un solo dado (%)",
+        "now": "esta fila"
+      },
+      "change": {
+        "title": "Cambiar la serpiente",
+        "hint": "Alargue o acorte la fila, o tome otros dados. Una fila más larga conserva sus dados y recibe otros nuevos en la cola.",
+        "dice": "Dados en la fila",
+        "die": "Dado",
+        "die_option": "d{{sides}}",
+        "status": "Un camino avanza {{mean}} dados de media; los caminos empiezan en los {{count}} primeros dados."
+      },
+      "model": {
+        "intro": "Dos caminos que caen en el mismo dado leen desde entonces los mismos puntos: siguen juntos, hasta el mismo último dado. Así que lo único que importa es si se encuentran antes de que acabe la fila.",
+        "step": "Un camino avanza tanto como muestra su dado, de media la media de las caras: 3,5 dados con un dado de seis caras.",
+        "hop": "Hasta que se encuentran, el camino de atrás da el siguiente salto. Cae en uno de los seis dados que tiene delante, cada uno tan probable como los demás, y el camino de delante está en uno de ellos: cada uno de esos saltos lo alcanza con la probabilidad 1/6, pase lo que pasara antes.",
+        "landing": "La probabilidad de que un camino caiga en un dado dado se estabiliza pronto en uno entre el paso medio: un camino cae en dos de cada siete dados.",
+        "numbers": "En una fila de sesenta dados, dos caminos dan entre los dos unos 2 · 60/3,5 ≈ 34 saltos, cada uno con su probabilidad de 1/6. Los caminos desde los dados 1 y 5 terminan en el mismo dado con una probabilidad del 99,6 %, los seis con el 99,1 %. En una fila de veinte, los seis solo lo hacen con el 58,8 %; en una de treinta, con el 83,8 %.",
+        "fade": "Suficientemente lejos en la fila, cada dado más multiplica la probabilidad de seguir separados por el mismo factor: 0,908 con dados de seis caras, así que se reduce a la mitad cada 7,2 dados."
+      },
+      "symbols": {
+        "step": "paso medio: cuántos dados avanza un camino de media",
+        "a": "puntos que muestra un dado",
+        "s": "caras del dado",
+        "hop": "probabilidad de que un salto caiga en el dado del otro camino",
+        "u": "probabilidad de que el camino desde el primer dado caiga en el dado n",
+        "n": "lugar del dado en la fila",
+        "q": "probabilidad de que los caminos no terminen todos en el mismo dado",
+        "N": "dados en la fila",
+        "alpha": "ritmo al que baja esa probabilidad, por dado",
+        "C": "un factor que fijan los comienzos"
+      },
+      "computed": {
+        "system": "Aquí nada se mueve según una ecuación diferencial. La página calcula la probabilidad exactamente, con una cadena de Markov sobre las distancias entre los caminos (la cadena de saltos de rana de Lagarias, Rains y Vanderbei): su estado es cuánto va cada camino por delante del último y cuántos dados le quedan por delante al primero.",
+        "chain": "Para dos caminos: el último avanza a = 1 … s, cada uno con la probabilidad 1/s. Sobre el dado del otro: son uno. Antes de él: la distancia se reduce. Más allá: el otro queda ahora detrás, y al de delante le quedan menos dados; un salto más allá del final de la fila deja los caminos separados para siempre, lo que cuenta el último término.",
+        "q": "probabilidad de que los dos caminos nunca caigan en el mismo dado",
+        "d": "distancia: cuántos dados va por delante el camino de delante",
+        "m": "dados que le quedan por delante al camino de delante",
+        "a": "puntos del dado en el que está el último camino",
+        "s": "caras del dado",
+        "many": "Con más caminos, el estado es el conjunto de sus distancias: como mucho 2⁵ = 32 conjuntos para seis comienzos con dados de seis caras, 2¹¹ para doce. Un dado en el que aún no ha estado ningún camino es una tirada nueva y justa, por eso la cadena es exacta. La probabilidad de seguir separados se calcula por sí misma, no como uno menos la probabilidad de encontrarse: así conserva sus cifras donde es diminuta.",
+        "random": "Las filas salen de un generador aleatorio con semilla (Mulberry32, sobre números enteros de 32 bits). La fila k de la serie se lanza con la semilla más k, sus dados en orden. La misma semilla da la misma fila en su navegador, en el motor de la página y en sus pruebas.",
+        "face": "El i-ésimo número del generador se convierte en los puntos del i-ésimo dado.",
+        "ai": "puntos del dado i",
+        "ui": "i-ésimo número del generador aleatorio, de 0 a menos de 1",
+        "check": "Las pruebas de la página lanzan todas las filas posibles de unos pocos dados y cuentan, en números enteros, con qué frecuencia los caminos terminan juntos; contrastan la cadena con las tablas del artículo para cartas de valor 1 a 10, y las filas lanzadas con la probabilidad exacta, dentro de tres errores estándar. Se calcula en su navegador, con las mismas fórmulas que en el motor de la página.",
+        "left_out": "Se deja fuera: dados que no caen de forma justa o que se colocan desordenados, y un visitante que se equivoca al contar. Y una baraja de verdad, cuyas cartas no son independientes entre sí como los dados: para 52 cartas, el artículo halla una diferencia de menos del uno por ciento."
+      },
+      "sweet": {
+        "trick": "El truco: es un truco de cartas, el de Martin Kruskal. Un espectador elige en secreto una de las primeras cartas de una baraja mezclada y avanza por ella según los valores de las cartas; el mago también cuenta, desde la primera carta, y nombra la última carta del espectador. Acierta porque los dos caminos casi siempre se encuentran. Empezar por la primera carta es su mejor opción.",
+        "magician": "El mago acierta (%)",
+        "landing": "Camino desde el dado 1 termina en el último dado (%)",
+        "factor": "Seguir separados, factor por dado",
+        "halving": "Se reduce a la mitad cada … dados",
+        "cards": "Con dados de diez caras, una fila de 52 equivale a una baraja de 52 cartas de valor 1 a 10: allí el mago falla en el 15,1 % de los casos, como calcularon Lagarias, Rains y Vanderbei. Con dados de seis caras en una fila de sesenta, acierta en el 99,7 % de los casos: cuanto más cortos los pasos, antes se encuentran los caminos.",
+        "chart_hint": "La probabilidad de que el mago falle frente a la longitud de la fila, logarítmica, para cada dado. Rectas: la probabilidad baja por el mismo factor con cada dado, tanto más despacio cuanto mayor es el dado.",
+        "misses": "El mago falla",
+        "halves": "Se reduce a la mitad cada 3,4 dados con cuatro caras, cada 7,2 con seis, 12,4 con ocho, 19,0 con diez y 27,0 con doce: más o menos como el cuadrado del número de caras.",
+        "last": "Y el camino desde el primer dado termina exactamente en el último dado de la fila solo dos veces de cada siete: si cuenta desde la cabeza, lo más probable es que se pase de la cola. Corte la fila después de su último dado y cuente de nuevo desde otro comienzo: ahora la cuenta cae justo en el final siempre que el nuevo camino encuentre al antiguo, es decir, casi siempre."
+      }
+    },
+    "checks": {
+      "cases": {
+        "snake": {
+          "landing": {
+            "title": "Un camino cae en dos de cada siete dados",
+            "setting": "Una fila de sesenta dados de seis caras; el camino desde el primer dado.",
+            "reads": "Un dado muestra 3,5 puntos de media, así que un camino avanza 3,5 dados por salto y, lejos en la fila, cae en un dado dado con la probabilidad 1/3,5 = 2/7.",
+            "why": "Comprueba la probabilidad de la página de que el camino desde el primer dado caiga en el último dado de la fila: 0,2857142873 en el sexagésimo dado, 5,5 milmillonésimas por encima de 2/7. Un salto mal contado o una cara olvidada la movería.",
+            "step": "Las fuentes dan la media de un dado, 3,5, y el teorema de renovación: el número esperado de llegadas entre t y t + h tiende a h/μ, con μ el paso medio. Con h = 1, es la probabilidad de caer en un dado, 1/3,5."
+          },
+          "cards": {
+            "title": "El truco de cartas con cartas del 1 al 10",
+            "setting": "Una fila de 52 dados de diez caras: una baraja de 52 cartas con valores aleatorios del 1 al 10.",
+            "reads": "El mago cuenta desde la primera carta, el espectador desde una de las diez primeras, elegida al azar. Lagarias, Rains y Vanderbei calcularon exactamente con qué frecuencia terminan en cartas distintas: 0,150944.",
+            "why": "Comprueba toda la cadena frente a una cifra calculada en otro lugar: la página da 0,1509440, dentro de media unidad de la última cifra de la tabla."
+          },
+          "rows": {
+            "title": "Diez mil filas",
+            "setting": "Sesenta dados de seis caras, caminos desde los dados 1 y 2, 10 000 filas desde la semilla 1975.",
+            "reads": "La cadena de saltos de rana para dos caminos da la probabilidad de que terminen en el mismo dado: p = 99,650 %. La parte de R filas que lanza la página se dispersa en torno a p con el error estándar √(p·(1 − p)/R).",
+            "why": "Comprueba las filas que lanza la página: en 9973 de las 10 000 los caminos terminan juntos, 99,73 %, 1,4 errores estándar por encima de p. Se permiten tres, 0,18 % de p. Un generador que favoreciera algunas caras fallaría aquí.",
+            "step": "La cadena de saltos de rana del artículo avanza la ficha de atrás el valor de una carta, cada uno con la probabilidad 1/B, hasta que las dos comparten una carta; para dos caminos en una fila de sesenta dados da p. Una fila cuenta 1 si los caminos terminan juntos, si no 0: media p, dispersión √(p·(1 − p)); la parte de R filas tiene el error estándar √(p·(1 − p)/R). Se aleja más de tres solo unas tres veces de cada mil."
+          },
+          "rate": {
+            "title": "Con qué rapidez baja la probabilidad de seguir separados",
+            "setting": "Dados de seis caras, dos caminos, una fila larga.",
+            "reads": "La probabilidad de seguir separados baja como exp(−αN). El artículo acota α entre α⁺ = 0,0901 y α⁻ = 0,1192, las raíces de sus dos ecuaciones para B = 6.",
+            "why": "Comprueba la probabilidad lejos en la fila: el α de la página, 0,0961, está entre las cotas. Una cadena que hiciera encontrarse a los caminos demasiado a menudo o demasiado poco quedaría fuera.",
+            "step": "Teorema 4.1: la probabilidad baja como exp(−αN). (4.13) la sitúa entre P⁺ y P⁻, que según el teorema 4.2 bajan como exp(−α⁺N) y exp(−α⁻N); por tanto α está entre α⁺ y α⁻. El caso toma su punto medio, 0,1047, y permite la mitad de su distancia, 13,9 %."
+          }
+        }
+      },
+      "symbols": {
+        "snake_mu": "el paso medio: cuántos dados avanza un camino de media",
+        "snake_eyes": "puntos que muestra un dado, de 1 a 6",
+        "snake_renewal": "número esperado de dados en los que cae el camino hasta el dado t",
+        "snake_die": "lugar del dado en la fila",
+        "snake_miss": "probabilidad de que el mago nombre una última carta equivocada",
+        "snake_q": "probabilidad de que los caminos desde las cartas 1 y j de 52 terminen en cartas distintas",
+        "snake_start": "la carta en la que empieza el espectador, una de las diez primeras",
+        "snake_share": "parte de las R filas en las que los caminos terminan en el mismo dado",
+        "snake_together": "filas en las que los caminos terminan en el mismo dado",
+        "snake_rows": "filas lanzadas",
+        "snake_p": "probabilidad de que los caminos terminen en el mismo dado",
+        "snake_error": "error estándar de la parte",
+        "snake_alpha": "ritmo al que baja la probabilidad de seguir separados, por dado",
+        "snake_bounds": "las cotas del artículo para ese ritmo, para B = 6"
+      }
+    }
+  }
+}

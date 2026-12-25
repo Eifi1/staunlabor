@@ -9,7 +9,7 @@ The task's references were written from memory. Gabor's Nobel lecture (nobelpriz
 was not read; who did what, and when, is Wikipedia's ("Holography", "Physics of optical holography").
 
 Nothing moves by itself: the page draws the browser port (``simulate/hologram.ts``), held to this engine
-by ``engine-cases.json``. The expected values are worked by hand from the sources' formulas.
+by ``simulate/cases``. The expected values are worked by hand from the sources' formulas.
 """
 
 from __future__ import annotations

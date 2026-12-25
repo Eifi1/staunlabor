@@ -1,0 +1,114 @@
+{
+  "experiments": {
+    "gyroscope": {
+      "at": {
+        "wheel": "Une lourde roue sur un axe pend à un fil par une extrémité de l'axe. Lâchée immobile, elle tombe aussitôt. Tournant vite, l'axe reste presque horizontal et la roue tourne lentement autour du fil.",
+        "suitcase": "À côté se trouve une valise dans laquelle tourne une telle roue. Qui la porte et veut tourner à un coin la sent basculer sur le côté."
+      },
+      "view": "La roue au bout de son fil, vue un peu d'en haut, un rayon en couleur",
+      "trace": "La trace de l'axe : de combien il descend sous sa hauteur de départ, sur le dernier tour autour du fil",
+      "trace_caption": "La trace de l'axe sur le dernier tour autour du fil : de combien il descend sous sa hauteur de départ",
+      "play": {
+        "title": "Lancer et lâcher",
+        "hint": "Lâchez la roue une fois immobile, puis à 200 tr/min. Montré quatre fois plus lentement, on voit l'axe hocher.",
+        "let_go": "Lâcher",
+        "start": "Au lâcher",
+        "starts": {
+          "rest": "Au repos",
+          "steady": "Déjà en rond"
+        },
+        "rpm": "Rotation de la roue",
+        "rpm_unit": "tr/min",
+        "tilt": "Inclinaison de l'axe",
+        "tilt_hint": "Par rapport à la verticale vers le haut : 90° signifie horizontal.",
+        "round": "Un tour du fil",
+        "nods": "Hochements par seconde",
+        "dip": "L'axe descend de",
+        "suitcase": "Tourner la valise",
+        "suitcase_hint": "Qui tourne la valise avec cette roue d'un quart de tour par seconde à un coin doit fournir ce couple en travers.",
+        "dropped": "Sans rotation, la roue tombe : après {{t}} s, elle pend presque à la verticale.",
+        "no_steady": "Aussi lente, la roue ne peut pas tourner en rond régulièrement à cette inclinaison : elle est lâchée au repos."
+      },
+      "model": {
+        "intro": "Une roue qui tourne a un moment cinétique le long de son axe. La pesanteur tire sur la roue, le fil retient l'extrémité de l'axe : cela donne un couple en travers de l'axe, horizontal.",
+        "torque": "Un couple change le moment cinétique dans sa propre direction – et celle-ci est horizontale, en travers de l'axe. Donc l'axe tourne sur le côté au lieu de tomber.",
+        "precession": "La vitesse à laquelle l'axe tourne autour du fil : plus la roue tourne vite, plus c'est lent.",
+        "lagrange": "Ce que calcule la page : l'inclinaison de l'axe selon Lagrange, pour une toupie à point fixe. Le moment cinétique autour de l'axe et celui autour du fil se conservent.",
+        "suitcase": "Qui tourne l'axe doit fournir ce couple en travers ; sans lui, la valise bascule."
+      },
+      "symbols": {
+        "l": "le moment cinétique de la roue",
+        "m": "le couple",
+        "omega_p": "la vitesse à laquelle l'axe tourne autour du fil",
+        "mass": "la masse de la roue",
+        "d": "la distance du fil au centre de la roue",
+        "i3": "le moment d'inertie autour de l'axe : un cerceau de rayon r",
+        "omega3": "la vitesse de rotation de la roue sur son axe",
+        "theta": "l'inclinaison de l'axe par rapport à la verticale",
+        "phi": "de combien l'axe a tourné autour du fil",
+        "i1": "le moment d'inertie en travers de l'axe, autour de son extrémité",
+        "turn": "la vitesse à laquelle on tourne la valise"
+      },
+      "sweet": {
+        "sideways": "La roue ne cède pas dans la direction où on la tire, mais en travers. Sans rotation, elle pend presque à la verticale après 0,37 s ; à 200 tours par minute, l'axe reste en haut et fait le tour du fil en 8,1 s. Tournée deux fois plus vite, elle tourne deux fois plus lentement.",
+        "nod": "Mais pas tout à fait sans tomber : lâché, l'axe descend d'abord de 3,2°, dépasse la rotation régulière et revient – il hoche, un peu plus de quatre fois par seconde, et sa trace dessine des arcs à pointes. Aussi bas que l'énergie et les deux moments cinétiques conservés le permettent, et pas plus.",
+        "suitcase": "Voilà pourquoi la valise bascule : la tourner avec cette roue d'un quart de tour par seconde à un coin demande 5,9 N·m en travers – autant que 600 g au bout d'un mètre."
+      },
+      "computed": {
+        "system": "La roue est une toupie symétrique à point fixe, l'extrémité de l'axe au fil ; sa masse est dans le cerceau. Selon Lagrange, deux moments cinétiques se conservent, autour de l'axe et autour du fil ; seule l'inclinaison est calculée pas à pas, par Runge–Kutta par pas d'une milliseconde. Le test vérifie l'énergie, la rotation régulière, et la profondeur de descente de l'axe par rapport au calcul à partir des seules grandeurs conservées.",
+        "left_out": "Laissé de côté : que le fil lui-même oscille et s'étire (son extrémité est le point fixe), le frottement dans le palier et au fil, l'air. Rayons et moyeu ne comptent pas à côté du cerceau."
+      }
+    },
+    "checks": {
+      "cases": {
+        "gyroscope": {
+          "steady_turn": {
+            "title": "Déjà en rond : un tour du fil",
+            "setting": "Un cerceau de 2 kg et Ø 60 cm sur un axe de 15 cm ; 200 tours par minute, lâché à l’horizontale et déjà en rond ; pendant 8 s.",
+            "reads": "Le couple de la pesanteur fait tourner le moment cinétique de la roue au lieu de la faire basculer : l’axe tourne autour du fil à Ω = m·g·d/L₃.",
+            "why": "Vérifie la boucle des pas de temps dans son cas le plus simple : l’axe met 8,05 s pour un tour. À l’horizontale, l’approximation de la source est exacte, car le terme qu’elle omet va avec cos θ.",
+            "step": "La première source donne ω_P = rMg/(Iω), la deuxième la même chose à partir de τ = Ω × L ; on y met le I₃ = m·r² du cerceau, tiré de la troisième."
+          },
+          "dip": {
+            "title": "Lâchée au repos : de combien l’axe descend",
+            "setting": "La même roue, 200 tours par minute, lâchée à l’horizontale et au repos ; pendant 3 s.",
+            "reads": "Une fois la roue lâchée, l’axe descend jusqu’à ce que l’énergie et les deux moments cinétiques conservés ne le permettent plus, puis remonte en hochant. Au point le plus bas, cos α − cos β = (2mgd·I₁/L₃²)·sin²β.",
+            "why": "Vérifie l’équation du mouvement, y compris le moment d’inertie en travers de l’axe : l’axe descend de 3,19°, comme l’indique la page.",
+            "step": "La source donne cette équation pour une toupie lâchée sans élan. Avec α = 90°, cos α = 0, et il reste une équation du second degré en u = cos β. I₁ est celui du cerceau autour d’un diamètre, ½·m·r², déplacé de d le long de l’axe (théorème de Huygens) : ½·m·r² + m·d²."
+          },
+          "nods": {
+            "title": "Le hochement",
+            "setting": "La même roue, 600 tours par minute, lâchée à l’horizontale et au repos ; les hochements comptés sur 3 s.",
+            "reads": "Pour de petites amplitudes, le hochement est une oscillation de pulsation L₃/I₁, soit L₃/(2π·I₁) hochements par seconde.",
+            "why": "Vérifie à quelle vitesse l’axe hoche dans la boucle des pas de temps : 13,33 fois par seconde. La formule vaut pour les plus petites amplitudes, d’où la rotation la plus rapide de la page ; la boucle des pas de temps hoche 3 · 10⁻⁵ plus vite, car son axe descend tout de même un peu.",
+            "step": "La source donne θ̇² pour une toupie lâchée sans élan. Avec α = 90° et x = θ − 90° petit, cela devient θ̇² ≈ B·x − (L₃/I₁)²·x² : une oscillation harmonique autour de x = B·I₁²/(2L₃²), de pulsation L₃/I₁."
+          },
+          "suitcase": {
+            "title": "La valise au coin",
+            "setting": "La même roue, 200 tours par minute, l’axe horizontal ; la valise tournée d’un quart de tour par seconde autour de la verticale.",
+            "reads": "Qui tourne l’axe horizontal à Ω autour de la verticale tourne son moment cinétique : il faut pour cela le couple τ = Ω × L, en travers de la rotation.",
+            "why": "Vérifie le couple qu’indique la page, avec la vitesse de rotation et l’angle dans leurs unités : 5,92 N·m.",
+            "step": "La source donne τ = Ω × L, de norme Ω·L·sin θ ; l’axe est horizontal, sin θ = 1, et L = I₃·ω₃ avec le I₃ = m·r² du cerceau, tiré de la seconde."
+          }
+        }
+      },
+      "symbols": {
+        "round_time": "temps d’un tour autour du fil",
+        "precession": "vitesse à laquelle l’axe tourne autour du fil",
+        "axle_length": "distance du fil au centre de la roue",
+        "hoop_radius": "rayon du cerceau",
+        "spin_momentum": "moment cinétique de la roue autour de son axe",
+        "i3_hoop": "moment d’inertie autour de l’axe",
+        "spin_rate": "vitesse de rotation de la roue sur son axe",
+        "i1_pivot": "moment d’inertie en travers de l’axe, autour de son extrémité",
+        "tilt_start": "inclinaison de l’axe au lâcher, par rapport à la verticale vers le haut",
+        "tilt_lowest": "inclinaison de l’axe au point le plus bas",
+        "axle_tilt": "inclinaison de l’axe par rapport à la verticale vers le haut",
+        "top_b": "2mgd/I₁",
+        "below_level": "de combien l’axe est sous l’horizontale",
+        "torque": "couple que fournissent les mains",
+        "suitcase_turn": "vitesse à laquelle on tourne la valise"
+      }
+    }
+  }
+}

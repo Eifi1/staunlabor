@@ -1,0 +1,152 @@
+{
+  "experiments": {
+    "matching": {
+      "at": {
+        "table": "Egy asztal tele kívánságlistákkal. A tanulók gyakorlati helyet keresnek, és minden cégnek pontosan egy helye van. Mindenki sorba rakta a másik oldalt, az első kívánságtól az utolsóig. Ossza el a helyeket úgy, hogy sehol ne legyen kettő, aki inkább egymást választaná annál, amit kapott.",
+        "page": "Itt Ön osztja el a helyeket, vagy az oldal kérdezteti végig őket. Minden körben az összes hely nélküli megkérdezi a listáján következő céget. A cég megtartja a legjobb nevet, de csak annyit mond: „talán”. A többieket elutasítja. Ez addig megy, amíg már senkit sem utasítanak el.",
+        "history": "David Gale és Lloyd Shapley 1962-ben írta le az eljárást, egyetemi helyekre és házasságokra. Alvin Roth 1984-ben megmutatta, hogy az Egyesült Államok kórházai az 1950-es évek óta gyakorlatilag ugyanígy osztották el az új orvosok helyeit. Shapley és Roth 2012-ben közgazdasági Nobel-díjat kapott."
+      },
+      "view_people": "Fent a tanulók, lent a cégek, mindenki a kívánságlistájával",
+      "view_placings": "Pontok az összes elosztáshoz: hogyan járnak a tanulók, és hogyan a cégek",
+      "view_crowd": "Oszlopok: saját listájuk hányadik helyén találnak párra a kérdezők és a megkérdezettek, oldalanként öttől százig",
+      "person": {
+        "apprentices_free": "{{name}}, helyet keres, még nincs cége. Kívánságok: {{list}}",
+        "apprentices_placed": "{{name}}, helye a következő cégnél van: {{other}}. Kívánságok: {{list}}",
+        "firms_free": "{{name}}. cég, a helye még szabad. Kívánságok: {{list}}",
+        "firms_placed": "{{name}}. cég, a helyét megkapta: {{other}}. Kívánságok: {{list}}"
+      },
+      "axis_apprentices": "Tanulók: helyezés a listán, átlagosan",
+      "axis_firms": "Cégek: átlagos helyezés",
+      "play": {
+        "title": "A helyek",
+        "hint": "Koppintson valakire, majd valakire a másik oldalon: ők ketten egymáshoz kerülnek. A „Kérdezzenek” körről körre halad.",
+        "run": "Kérdezzenek",
+        "clear": "Minden hely legyen szabad",
+        "redraw": "Új kívánságok",
+        "round": "Egy kör",
+        "ask": "Ki kérdez",
+        "sides": {
+          "apprentices": "Tanulók",
+          "firms": "Cégek"
+        },
+        "people_caption": "Mindenkinél a legjobb kívánság áll legfelül. Vastag vonal: ők ketten egymáshoz kerültek. Szaggatott: egy kérdés. Piros pontok: ketten, akik inkább egymást választanák. Áthúzva: elutasítva.",
+        "placings_caption": "Minden pont egy elosztás vagy több egyformán jó, a nagy pontok a stabilak. Balrább a tanulóknak jobb, lejjebb a cégeknek. A gyűrű a képen látható elosztást jelöli, pirosan, ha ketten inkább egymást választanák.",
+        "choose": "Megváltoztatna egy listát? Koppintson a képen a személyre vagy a cégre.",
+        "chosen_apprentices": "Kiválasztva: {{name}}. Koppintson a képen egy cégre, hogy megkapja a helyet, vagy itt egyre, amely a lista élére kerüljön.",
+        "chosen_firms": "Kiválasztva: {{name}}. cég. Koppintson a képen egy személyre, hogy megkapja a helyet, vagy itt egyre, aki a lista élére kerüljön.",
+        "first_apprentices": "{{name}} az első helyre",
+        "first_firms": "{{name}}. cég az első helyre",
+        "size": "Tanulók, és ugyanennyi cég",
+        "place_apprentices": "Tanulók: helyezés a listán",
+        "place_firms": "Cégek: helyezés a listán",
+        "place_note": "átlag, 1 = első kívánság",
+        "rounds": "Körök",
+        "asked": "Kérdések",
+        "placed": "Kiosztott helyek",
+        "placed_note": "összesen {{n}}",
+        "rather": "Inkább egymást választanák",
+        "rather_note": "párok a hellyel rendelkezők közt",
+        "count": "Tanulók: {{n}}, cégek: {{n}}. Ennyiféleképpen helyezhető el mindenki: {{all}}. Ebből stabil: {{stable}}.",
+        "status": {
+          "start": "Még senkinek sincs helye.",
+          "rather": "{{apprentice}} és a(z) {{firm}}. cég inkább egymást választaná.",
+          "rathers": "Párok, akik inkább egymást választanák: {{pairs}}.",
+          "going": "Eddig nincs kettő, aki inkább egymást választaná. Még hely nélkül: {{missing}}.",
+          "solved": "Sikerült! Mindenkinek van helye, és nincs kettő, aki inkább egymást választaná.",
+          "asking": "{{round}}. kör. Kérdeznek: {{who}}.",
+          "answered": "{{round}}. kör, megvannak a válaszok. Tovább kell kérdezniük: {{who}}.",
+          "done": "Kész. Körök: {{rounds}}, kérdések: {{asked}}. Nincs kettő, aki inkább egymást választaná."
+        }
+      },
+      "crowd": {
+        "askers": "Akik kérdeznek",
+        "asked": "Akiket kérdeznek",
+        "axis": "Ennyien az egyes oldalakon"
+      },
+      "sweet": {
+        "no": "Igen, ez mindig megoldható, bármilyenek is a listák. Tegyük fel, hogy A a végén szívesebben lenne a 2. cégnél, mint a sajátjánál. Akkor ott már kérdezett, mert a listán fentről lefelé haladnak. A 2. cég azért utasította el A-t, mert volt valakije, aki jobban tetszett neki. Azóta csak még jobbat kaphatott. Tehát nem akarja vissza A-t. A nem azért marad helyes, mert az igen csak „talán” volt.",
+        "asker": "Nem mindenkinek egyformán jó. Aki kérdez, a legjobbat kapja, ami bármelyik stabil elosztásban járhat neki. Akit kérdeznek, a legrosszabbat. Ha mindkét oldalon százan vannak, véletlen listákkal, a kérdezők átlagosan nagyjából az ötödik kívánságuknál kötnek ki, a megkérdezettek a huszadiknál.",
+        "crowd_caption": "Helyezés a saját listán, hatvan húzás átlaga véletlen listákkal. Az alacsonyabb a jobb.",
+        "real": "Gyakran csak egy stabil elosztás van, és akkor mindegy, ki kérdez. Oldalanként öt fővel és véletlen listákkal ez nagyjából minden második alkalommal így van. Az Egyesült Államokban sokáig a kórházak kérdeztek. 1997-ben a bírálatok után átalakították az eljárást, azóta azok kérdeznek, akik helyet keresnek. A számítások szerint ott kicsi volt a mozgástér, többek közt azért, mert mindenki csak néhány kórházban jár állásinterjún."
+      },
+      "model": {
+        "intro": "A modellben ugyanannyi cég van, mint tanuló, és minden cégnek egy helye van. Mindenki sorba rakja az egész másik oldalt, holtverseny nélkül. Egy elosztás akkor stabil, ha nincs benne kettő, aki inkább egymást választaná.",
+        "rather": "Ketten akkor választanák inkább egymást, ha mindkettő igaz: f előrébb áll a listáján, mint az a cég, amelyet a kapott, és a előrébb áll f listáján, mint az a személy, akit f kapott. A kis szám jó helyezést jelent.",
+        "all": "Ennyiféleképpen helyezhető el mindenki: oldalanként ötnél 120, hatnál 720.",
+        "ends": "A kérdezés biztosan véget ér. Akit egyszer megkérdeztek, annak onnantól mindig van valakije. Ha már mindenkit megkérdeztek, mindenkinek van valakije, és vége.",
+        "asks": "A megkérdezett oldalon legalább egyvalakit csak az utolsó körben kérdeznek meg, és csak egyszer. Ennek az oldalnak a többi n − 1 tagját mindenki legfeljebb egyszer kérdezi meg. Ennél több kérdés soha nincs.",
+        "rounds": "Az első körben mind az n kérdez, minden későbbiben legalább egyvalaki. Oldalanként négynél tehát legfeljebb tíz kör kell, ötnél legfeljebb 17.",
+        "limits": "Fontos, hogy két külön oldal legyen. Ha egyetlen csoportból négy embernek kell két kétágyas szobán osztoznia, néha egyáltalán nincs stabil megoldás. Akkor sem biztos már, ha párok egymáshoz közeli két helyet keresnek."
+      },
+      "computed": {
+        "page": "Az oldal pontosan úgy hajtja végre a köröket, ahogy fent áll. Mellette végigpróbál minden elosztást, és megtartja a stabilakat. Két út ugyanoda: a kérdezés mindig ezek egyikénél ér véget.",
+        "mean": "Aki a harmadik kívánságánál köt ki, háromszor kérdezett. A kérdezők átlagos helyezése ezért a kérdések száma osztva n-nel. A kezdeti listákkal az öt tanuló nyolcszor kérdez, ez 1,6.",
+        "bound": "Ha a kérdezők listái véletlenek, a helyezésük az összes lehetséges lista átlagában legfeljebb ennyi. Ezt Wilson bizonyította 1972-ben. Oldalanként száznál a képlet 5,19-ot ad, ennek az oldalnak a hatvan húzása 4,96-ot.",
+        "left_out": "A valóságban vannak több helyet kínáló cégek, nem egyforma nagyságú oldalak és hiányos listák. Az eljárás ezekkel is boldogul, az oldal csak nem mutatja. A bérek, a holtversenyek és a nem őszinte listák is hiányoznak innen."
+      },
+      "symbols": {
+        "af": "egy tanuló és egy cég, akik nem egymáshoz kerültek",
+        "fa": "a cég, amelyet a kapott",
+        "af_has": "a személy, akit f kapott",
+        "pa": "f helyezése a listáján, 1 a legjobb",
+        "pf": "a helyezése f listáján, 1 a legjobb",
+        "Z": "ennyiféleképpen helyezhető el mindenki",
+        "n": "a tanulók száma, és ugyanennyi a cégeké",
+        "A": "a kérdések száma, amíg mindenkinek lesz valakije",
+        "R": "a körök száma",
+        "p": "átlagosan a saját listájuk hányadik helyén találnak párra a kérdezők",
+        "p_many": "ugyanez a helyezés, a kérdezők összes lehetséges listájának átlagában"
+      }
+    },
+    "checks": {
+      "cases": {
+        "matching": {
+          "three": {
+            "title": "Hatból három stabil elosztás",
+            "setting": "Oldalanként három, Gale és Shapley első példája, a tanulók kérdeznek.",
+            "reads": "A hat lehetséges elosztásból három stabil: minden tanulónál az első kívánság, mindnél a második, mindnél a harmadik (Gale és Shapley 1962).",
+            "why": "Ellenőrzi, hogy az oldal mindet végigpróbálva megtalál-e minden stabil elosztást, és hibásat egyet sem."
+          },
+          "turned": {
+            "title": "A cégek kérdeznek, a tanulók veszítenek",
+            "setting": "Ugyanazok a listák, a cégek kérdeznek.",
+            "reads": "Ha minden cég megkapja az első kívánságát, minden tanulónak az utolsó marad, a harmadik (Gale és Shapley 1962).",
+            "why": "Ellenőrzi, hogy számít, ki kérdez: a megkérdezettek a stabil elosztások legrosszabbját kapják."
+          },
+          "four": {
+            "title": "Senki sem kapja az első kívánságát",
+            "setting": "Oldalanként négy, Gale és Shapley második példája, a tanulók kérdeznek.",
+            "reads": "Az egyetlen stabil elosztásban a négy tanuló a harmadik, második, második és második kívánságát kapja. Ez összesen kilenc kérdés (Gale és Shapley 1962).",
+            "why": "Olyan listákat ellenőriz, amelyekhez csak egy stabil elosztás van, és az mindenkitől engedményt kér.",
+            "step": "A forrás a helyezéseket adja meg. A lépés onnan: aki a harmadik kívánságánál köt ki, háromszor kérdezett, így a helyezések összege a kérdések száma."
+          },
+          "doctors": {
+            "title": "Három orvos, két kör",
+            "setting": "Oldalanként három, a tanulók az orvosokat jelentik.",
+            "reads": "Először mindhárman ugyanazt a kórházat kérdezik, amely csak egyet tart meg. A második körben a másik kettő még egyszer-egyszer kérdez: 3 + 2 = 5 (Svéd Királyi Tudományos Akadémia 2012).",
+            "why": "Olyan kört ellenőriz, amelyben mindenki ugyanazt akarja."
+          },
+          "ten": {
+            "title": "Tíz kör négyüknek",
+            "setting": "Oldalanként négy, Gale és Shapley utolsó példája, a tanulók kérdeznek.",
+            "reads": "n² − 2n + 2 körnél több soha nem kell, négynél tehát 10. Ehhez a példához a cikk pontosan tízet ad meg (Gale és Shapley 1962).",
+            "why": "A körök számlálását ellenőrzi egy olyan eseten, amely eléri a határt."
+          },
+          "slowest": {
+            "title": "21 kérdés ötüknek",
+            "setting": "Oldalanként öt, a legkedvezőtlenebb listák, a tanulók kérdeznek.",
+            "reads": "n(n − 1) + 1 kérdésnél több soha nincs, ötnél tehát 21. Ezekhez a listákhoz mind kell (Wayne, diák Kleinberg és Tardos könyvéhez).",
+            "why": "A kérdések számlálását ellenőrzi a legrosszabb esetben."
+          }
+        }
+      },
+      "symbols": {
+        "matching_S": "a stabil elosztások száma",
+        "matching_p": "átlagos helyezés a tanulók listáin",
+        "matching_A": "a kérdések száma",
+        "matching_R": "a körök száma",
+        "matching_n": "a tanulók száma, és ugyanennyi a cégeké"
+      }
+    }
+  }
+}

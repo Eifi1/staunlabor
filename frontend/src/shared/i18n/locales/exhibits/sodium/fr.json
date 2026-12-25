@@ -1,0 +1,169 @@
+{
+  "experiments": {
+    "sodium": {
+      "at": {
+        "room": "Une chemise rouge et une verte pendent à un fil ; dessous, sur la table, un citron, une orange et une aubergine à côté d’une cruche bleue. Au-dessus brûle une lampe jaune au sodium.",
+        "play": "Tout a le même jaune, plutôt orange à l’écran, seulement plus clair ou plus sombre. Changez de lampe : à la lumière du jour, et même à la bougie, les couleurs sont là.",
+        "twin": "Essayez aussi la lampe faite de rouge et de vert. Elle brille presque du même jaune que le sodium, et pourtant la chemise rouge y est rouge."
+      },
+      "play": {
+        "title": "Six lampes au-dessus de la même table",
+        "hint": "Changez de lampe, ou composez la vôtre avec les curseurs.",
+        "lamp": "Lampe",
+        "lamps": {
+          "sodium": "Sodium",
+          "day": "Lumière du jour",
+          "led": "LED blanche",
+          "candle": "Bougie",
+          "twin": "Rouge + vert",
+          "own": "La vôtre"
+        },
+        "eye": "Vu",
+        "eyes": {
+          "camera": "au premier regard",
+          "used": "œil habitué à la lumière"
+        },
+        "thing": "Objet suivi",
+        "things": {
+          "red": "chemise rouge",
+          "green": "chemise verte",
+          "blue": "cruche bleue",
+          "yellow": "citron",
+          "orange": "orange",
+          "purple": "aubergine",
+          "white": "nappe blanche"
+        },
+        "centre": "Votre lampe : milieu",
+        "centre_hint": "La longueur d’onde au milieu de votre lumière : 450 nm est bleu, 520 vert, 589 le jaune du sodium, 640 rouge.",
+        "width": "Votre lampe : largeur",
+        "width_hint": "Sur combien de nanomètres s’étale votre lumière. Plus elle est large, plus la couleur revient.",
+        "caption": "« Au premier regard » montre l’image comme la prend un appareil réglé sur la lumière du jour. « Œil habitué à la lumière » la montre comme si l’œil prenait la lampe pour blanche ; sous une lumière aussi jaune, l’œil réel ne va pas tout à fait si loin.",
+        "left": "Couleur restante",
+        "left_note": "moyenne des six objets colorés, lumière du jour = 100",
+        "bright": "Renvoie",
+        "chroma": "Chroma C*",
+        "chroma_note": "0 est gris",
+        "status": {
+          "sodium": "Ici il n’y a plus que plus clair et plus sombre : la chemise rouge renvoie {{red}} % de la lumière, la verte {{green}} %. Il ne reste aucune couleur.",
+          "day": "La lumière du jour contient toutes les longueurs d’onde visibles. Chaque objet en renvoie sa propre sélection, et c’est elle que vous voyez comme couleur.",
+          "led": "La LED blanche émet du bleu et un large reste. Les couleurs sont là : {{left}} % de leur vivacité à la lumière du jour.",
+          "candle": "La bougie aussi éclaire en jaunâtre, mais avec toutes les longueurs d’onde visibles. Pour un œil qui s’y est habitué, il reste dans ce modèle {{left}} % de la couleur du jour.",
+          "twin": "Presque le même jaune que le sodium, mais mélangé de rouge et de vert. La chemise rouge renvoie le rouge et redevient rouge.",
+          "single": "Presque une seule longueur d’onde : de nouveau, seulement plus clair et plus sombre. La chemise rouge renvoie {{red}} %, la verte {{green}} %.",
+          "equal": "À cette longueur d’onde, les deux chemises renvoient environ {{red}} % de la lumière : la rouge et la verte paraissent identiques.",
+          "band": "Votre lumière contient maintenant plusieurs longueurs d’onde, et les couleurs reviennent : {{left}} % de celles du jour.",
+          "vivid": "Votre lumière est maintenant bleutée et large, et les couleurs ressortent ici plus vives qu’à la lumière du jour : {{left}} %. Cela tient à la mesure : elle prend pour blanc la lumière de la lampe elle-même."
+        }
+      },
+      "curve": {
+        "up": "Part en %",
+        "along": "Longueur d’onde en nm",
+        "caption": "En pâle, la lumière de la lampe, sa longueur d’onde la plus forte à 100. La ligne dit quelle part l’objet suivi renvoie ; en couleur vive, ce qui en atteint votre œil."
+      },
+      "view_scene": "Deux chemises, une cruche et des fruits dans la lumière de la lampe choisie",
+      "view_curve": "La lumière de la lampe et ce que l’objet suivi en renvoie, selon la longueur d’onde",
+      "view_twin": "Deux lampes de presque le même jaune et les deux chemises sous chacune",
+      "sweet": {
+        "trick": "La couleur n’est pas dans la chemise seule. Une chemise rouge est rouge parce que, de nombreuses longueurs d’onde, elle renvoie surtout les rouges. Si la lampe n’en offre qu’une, il n’y a rien à choisir. Il reste un nombre : combien en revient.",
+        "twin": "Que le jaune n’y est pour rien, la seconde lampe le montre : de la lumière rouge de 640 nm et de la verte de 550 nm, mélangées presque au même jaune. La chemise rouge renvoie 65 % du rouge, mais seulement 5 % du vert. Pour la verte, ce sont 8 % et 32 %.",
+        "left": "Sodium : une couleur",
+        "right": "Rouge + vert",
+        "caption": "En haut la couleur des lampes, dessous leurs longueurs d’onde, en bas les deux chemises telles qu’un appareil photo les prend.",
+        "any": "Cela marche avec n’importe quelle longueur d’onde unique, pas seulement le jaune. Réglez votre lampe, étroite, sur 640 nm : la chemise rouge est alors la claire avec 65 % et la verte la sombre avec 8 %. À 520 nm c’est l’inverse, 4 % contre 32 %."
+      },
+      "model": {
+        "intro": "Un objet qui ne luit pas lui-même ne montre que la lumière qu’il reçoit de la lampe. De chaque longueur d’onde, il renvoie une certaine part. Dans l’œil, trois sensibilités pèsent cette lumière, et les trois sommes donnent la couleur.",
+        "sum": "Lampe fois objet fois sensibilité, additionnés sur toutes les longueurs d’onde. Pour Y et Z, il en va de même avec les deux autres sensibilités ; Y est la clarté.",
+        "sodium": "La vapeur de sodium ne luit presque que dans deux raies jaunes, à 588,995 et 589,592 nm, séparées d’à peine 0,6 nm. Pour l’œil, c’est une seule longueur d’onde.",
+        "balmer": "Pourquoi chaque élément a ses propres raies, c’est ce que montre",
+        "single": "Avec une seule longueur d’onde, il reste un terme de chaque somme. Toutes trois diminuent du même facteur R : la lumière de chaque objet a la couleur de la lampe, seulement plus faible.",
+        "numbers": "Au jaune du sodium, R vaut 11 % pour la chemise rouge et 16 % pour la verte. À la lumière du jour, elles renvoient 12 % et 24 % de la clarté, mais aussi chacune sa couleur.",
+        "metamer": "Deux lumières faites de longueurs d’onde différentes que l’œil prend pour égales sont dites métamères. Sur un mur blanc, on les distingue à peine ; sur des objets colorés, si. Comment la lumière se mélange, c’est ce que montrent",
+        "cri": "L’indice de rendu des couleurs, 100 au plus, dit à quel point une lampe montre bien les couleurs. Une lampe LED courante a environ 83, la lampe au sodium à basse pression −44. Les lampes orangées au sodium à haute pression ont des raies plus larges et atteignent 24 : il y reste un peu de couleur."
+      },
+      "symbols": {
+        "X": "première des trois sommes de l’œil",
+        "S": "intensité de la lampe à cette longueur d’onde",
+        "R": "part que l’objet renvoie",
+        "xbar": "première des trois sensibilités de l’œil",
+        "lambda": "longueur d’onde",
+        "XYZ": "les trois sommes pour l’objet",
+        "XYZn": "les mêmes pour la lumière de la lampe elle-même",
+        "lambda0": "la seule longueur d’onde de la lampe",
+        "L": "clarté apparente, de 0 noir à 100 blanc",
+        "a": "du vert (sous 0) au rouge (au-dessus de 0)",
+        "b": "du bleu (sous 0) au jaune (au-dessus de 0)",
+        "f": "racine cubique (une droite près de zéro)",
+        "C": "chroma : à quelle distance du gris est une couleur",
+        "x": "coordonnée de couleur : part de la première somme dans les trois",
+        "xgr": "première sensibilité au vert et au rouge",
+        "sgr": "somme des trois sensibilités à cet endroit",
+        "q": "intensité de la lumière rouge, la verte = 1"
+      },
+      "computed": {
+        "data": "Les objets de l’image sont dessinés, mais leurs couleurs ont été mesurées : chacun porte un champ de la charte ColorChecker telle que Noboru Ohta l’a donnée en 1997, tous les 5 nm de 380 à 780 nm. La lumière du jour et la LED sont les illuminants D65 et LED-B3, la bougie est un corps noir à 1850 K. Votre propre lampe est additionnée en 41 points.",
+        "lab": "C’est ainsi que nous calculons la clarté et la couleur d’un objet, la lampe elle-même étant prise pour blanche (CIELAB).",
+        "chroma": "Si les trois fractions sont égales, comme sous la lampe au sodium, a* et b* s’annulent, et le chroma aussi. À la lumière du jour, la chemise rouge a 59.",
+        "twin": "La lampe rouge et verte : nous choisissons q pour que x soit celui du sodium, 0,5702. Il faut 4,2 fois plus de rouge que de vert. La seconde coordonnée diffère alors de 0,0015.",
+        "left_out": "Laissé de côté : le peu de lumière de néon et d’argon d’une vraie lampe au sodium ; les colorants fluorescents, qui changent la lumière en d’autres longueurs d’onde et peuvent donc montrer de la couleur même ici ; le fait que l’œil ne s’habitue jamais tout à fait à une lumière aussi jaune et devine les couleurs connues. Votre écran ne montre qu’à peu près les couleurs très saturées."
+      }
+    },
+    "checks": {
+      "cases": {
+        "sodium": {
+          "red_grey": {
+            "title": "La chemise rouge renvoie 0,105",
+            "setting": "Lampe au sodium, chemise rouge.",
+            "reads": "NIST : les deux raies sont à 588,995 et 589,592 nm, la première deux fois plus forte. Ohta : le champ rouge renvoie 0,086 à 585 nm et 0,109 à 590 nm.",
+            "why": "Vérifie que sous une seule longueur d’onde seule cette part compte. Un millième est admis, car l’œil pèse les deux raies un peu différemment.",
+            "step": "Moyenne des raies : (2 · 588,995 + 589,592)/3 = 589,194 nm. En ligne droite entre les deux : 0,086 + 4,194/5 · 0,023 = 0,1053."
+          },
+          "no_colour": {
+            "title": "L’orange n’a plus de couleur",
+            "setting": "Lampe au sodium, orange.",
+            "reads": "Wikipédia : la lumière de la lampe est pratiquement monochromatique ; a* et b* sont les différences entre X/Xₙ, Y/Yₙ et Z/Zₙ.",
+            "why": "Vérifie le cœur de la page. On admet 0,02 sur environ 65 à la lumière du jour, car il y a deux raies et non une.",
+            "step": "Avec une longueur d’onde, X/Xₙ = Y/Yₙ = Z/Zₙ = R, donc a* = b* = 0."
+          },
+          "twin_yellow": {
+            "title": "Le même jaune avec du rouge et du vert",
+            "setting": "Lampe rouge + vert.",
+            "reads": "CIE : les trois sensibilités valent 0,9786, 0,8163 et 0,0014 à 585 nm, et 1,0263, 0,757 et 0,0011 à 590 nm. Le NIST donne les raies du sodium.",
+            "why": "Vérifie que la lampe mélangée atteint la couleur de celle au sodium. Un dix-millième est admis, car le calcul à la main prend la moyenne des raies.",
+            "step": "À 589,194 nm : 1,0186/(1,0186 + 0,7666 + 0,0011) = 0,5702."
+          },
+          "red_by_day": {
+            "title": "Le rouge à la lumière du jour : L* = 41",
+            "setting": "Lumière du jour, chemise rouge.",
+            "reads": "Wikipédia : le fabricant donne au champ rouge la couleur d’écran #af363c. Il en résulte Y = 0,1208 et L* = 41,3.",
+            "why": "Vérifie le passage de la courbe mesurée à la couleur par une donnée du fabricant. La page obtient 40,9 ; 3 % sont admis."
+          },
+          "daylight": {
+            "title": "La couleur de la lumière du jour",
+            "setting": "Lumière du jour, nappe blanche.",
+            "reads": "Wikipédia : l’illuminant D65 a pour coordonnées de couleur x = 0,31272 et y = 0,32903.",
+            "why": "Vérifie x pour la lumière de la lampe. Un dix-millième est admis, car la page compte par pas de 5 nm."
+          },
+          "white_led": {
+            "title": "La couleur de la LED blanche",
+            "setting": "LED blanche, nappe blanche.",
+            "reads": "Wikipédia : l’illuminant LED-B3 a pour coordonnées de couleur x = 0,3756 et y = 0,3723.",
+            "why": "Vérifie x pour la seconde lampe à lumière large. La source donne quatre chiffres."
+          }
+        }
+      },
+      "symbols": {
+        "sodium_R": "part que l’objet renvoie",
+        "sodium_XYZ": "les trois sommes pour l’objet",
+        "sodium_XYZn": "les mêmes pour la lumière de la lampe elle-même",
+        "sodium_a": "du vert (sous 0) au rouge (au-dessus de 0)",
+        "sodium_b": "du bleu (sous 0) au jaune (au-dessus de 0)",
+        "sodium_x": "coordonnée de couleur : part de la première somme dans les trois",
+        "sodium_L": "clarté apparente, de 0 noir à 100 blanc",
+        "sodium_mean": "moyenne des deux raies",
+        "sodium_sens": "les trois sensibilités de l’œil",
+        "sodium_Y": "clarté, celle de la lampe = 1"
+      }
+    }
+  }
+}

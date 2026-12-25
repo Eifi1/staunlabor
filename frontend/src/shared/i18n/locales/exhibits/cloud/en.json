@@ -1,0 +1,205 @@
+{
+  "experiments": {
+    "cloud": {
+      "at": {
+        "chamber": "A glass box stands on a black plate cooled far below freezing. At the top, under the warm lid, alcohol evaporates from a felt and sinks down.",
+        "tracks": "Just above the plate, fine streaks of mist appear, last a moment and sink: mostly long, thin, straight tracks, now and then short, thick ones. None comes twice in the same place.",
+        "muons": "The thin tracks are muons. They are made some 15 km up and live only 2.2 millionths of a second on average: without relativity's time dilation hardly any would reach the ground."
+      },
+      "view_top": "The plate from above: the tracks of the last moments",
+      "view_side": "The chamber cut through: the warm lid, the cold plate, the sensitive layer, and beside it the supersaturation against the height",
+      "view_trick": "The share of muons that reach the ground against the height they are made at: with and without time dilation",
+      "play": {
+        "title": "The chamber",
+        "hint": "The muons come at random, one a square centimetre a minute on average. Count along for a minute, or jump a minute ahead.",
+        "minute": "1 minute on",
+        "new_run": "New run",
+        "dilation": "Time dilation",
+        "dilation_on": "with",
+        "dilation_off": "without",
+        "plate": "The plate's temperature",
+        "plate_hint": "The lid stays at 20 °C. The mark at −26 °C: Wikipedia says the plate is generally colder than that.",
+        "made": "Where the muon is made",
+        "made_hint": "Typically about 15 km up (Particle Data Group).",
+        "energy": "The muon's energy at the ground",
+        "energy_hint": "About 4 GeV on average, its rest energy of 0.106 GeV included.",
+        "loss": "Energy lost on the way",
+        "loss_hint": "About 2 GeV over 15 km, spread evenly: 133.3 MeV a km.",
+        "top_caption": "The plate from above, 20 × 20 cm: thin the muons, thick the alphas.",
+        "side_caption": "Cut through, 10 cm high: light the layer where tracks form; on the right the supersaturation S against the height, dashed the threshold.",
+        "status": {
+          "counting": "{{n}} muons through the plate in {{seconds}} s. Expected in a minute: {{mean}} ± {{spread}}.",
+          "minute": "In the last minute {{n}} muons through the plate. Expected: {{mean}} ± {{spread}}.",
+          "blind": "The plate is too warm: nowhere does the vapour reach {{threshold}} times saturation. The muons still fly through the chamber, but they leave no track.",
+          "without": "Without time dilation a muon would cross this plate only once every {{years}} years on average. What still leaves tracks now are alphas from the radon."
+        }
+      },
+      "side": {
+        "lid": "Lid",
+        "plate": "Plate",
+        "axis": "Supersaturation S"
+      },
+      "figures": {
+        "counted": "Muons counted",
+        "clock": "Time",
+        "expected": "Expected a minute",
+        "alphas": "Alphas a minute",
+        "layer": "Sensitive layer",
+        "peak": "Highest supersaturation",
+        "survival": "Reach the ground",
+        "dilation": "Muon's clock slower",
+        "years": "Without dilation one muon every",
+        "years_unit": "years",
+        "without_note": "{{share}} would arrive.",
+        "decay": "Decay length at the ground"
+      },
+      "trick": {
+        "with": "with time dilation",
+        "without": "without",
+        "axis_share": "Share that arrives",
+        "axis_height": "Height made at (km)",
+        "caption": "The share of muons that reach the ground against the height they are made at, for the energy and the loss set above; each line a power of ten. Dashed the height chosen."
+      },
+      "model": {
+        "intro": "The muons come independently of each other, at random times, like the decays of a radioactive sample: what is counted is a Poisson stream. The Particle Data Group's rule of thumb is about one muon a square centimetre a minute through a level surface.",
+        "poisson": "On average J·A·t muons come; the count in a minute scatters by its square root, on 20 × 20 cm 400 ± 20. The page draws the waits from evenly spread random numbers u.",
+        "zenith": "The intensity falls with the zenith angle as cos²θ (Particle Data Group). Through a level plate another factor cos θ comes in, since it looks smaller from a slant; so cos θ = (1 − u)^(1/4) (derived). Then tan θ is π/4 on average: a track is on average a little over three quarters as long as the layer is thick.",
+        "vapour_intro": "The lid is warm, the plate cold. Heat and vapour both spread by diffusion, steadily and without a draught: temperature and vapour pressure run straight from bottom to top. At the lid the vapour is saturated, at the plate it condenses.",
+        "vapour": "The saturation pressure p_s falls with the temperature far faster than a straight line. In between, the air therefore holds more vapour than it can: S is above 1 everywhere, most, 4.01 times, 2.1 cm above the plate. Where S reaches the threshold 3, droplets grow on a track's ions: from 0.7 to 4.6 cm above the plate. The threshold is assumed; the sources read give none for isopropanol. With it the chamber goes blind once the plate is warmer than −24.9 °C.",
+        "antoine": "Isopropanol's saturation pressure by Antoine's form, laid through the CRC Handbook's three points: 1 mmHg at −26.1 °C, 10 mmHg at 2.4 °C, 40 mmHg at 23.8 °C. Three points fix A, B and C (derived). At 20 °C that is 42.4 hPa, at −30 °C 0.92 hPa.",
+        "alphas_intro": "The air holds radon, 48 Bq a cubic metre in a home on average (Wikipedia): in the chamber's 4 litres 11.5 decays a minute. Each sends an alpha particle in a random direction.",
+        "geiger": "The alpha gets the part of the decay energy Q = 5.590 MeV that the recoiling nucleus leaves: 5.49 MeV (derived from the conservation of momentum). Its range by Geiger's rule is 4.18 cm at 15 °C, only 3.72 cm in the middle of the cold layer at −16.7 °C: cold air is denser.",
+        "decay_intro": "A muon decays after τ = 2.197 µs on average, on its own clock. Flying at nearly the speed of light, that clock runs slower by the factor γ.",
+        "decay": "The share e^(−τ'/τ) arrives, τ' the time on the muon's clock. Without dilation τ' would be t, the time on the clocks on the ground, and half would be gone after only 456 m (Wikipedia, \"Muon\").",
+        "closed": "The muon loses energy evenly on the way, γ falls from γ₀ to γ₁; then both times integrate in closed form (derived). From 6 GeV 15 km up to 4 GeV at the ground: γ from 56.8 to 37.9, t = 50.0 µs measured below, τ' = 1.07 µs on the muon's clock, 46.7 times less. 61 % arrive; without dilation it would be 1.3 · 10⁻¹⁰."
+      },
+      "computed": {
+        "system": "Nothing is stepped in time. The muon's way down is a system of first order in the distance: its energy falls by k a metre, and the clocks on the ground and the muon's run at 1/(βc) and 1/(βγc) a metre. Both integrate in closed form (the basics' lesson \"First order\").",
+        "ode": "The muon's way down as equations of first order in the distance x: γ falls in a straight line, the two clocks run at the inverse of the speed.",
+        "heat": "The saturation pressure's slope, by Clausius and Clapeyron, hangs on the heat of vaporisation. So the curve gives the heat of vaporisation, which the page checks against Wikipedia.",
+        "clapeyron": "Clausius–Clapeyron, the vapour an ideal gas, the liquid's volume left out: at 25 °C the curve gives {{heat}} kJ/mol.",
+        "drawing": "The muons and alphas are drawn by a generator of the page's own (Mulberry32), run for run the same in the engine and the browser: the muons from the seed, the alphas from the next. A muon crosses the plate at an evenly drawn place; what is drawn is the stretch of its path inside the sensitive layer, within the walls. In the first run, from 1963, 359 muons come in the first minute, a little over two standard deviations below the mean; of the first 400, 381 leave a track. A track stays visible for 1.5 s.",
+        "left_out": "Left out: electrons and their curly tracks, protons, the radon's daughters; convection, the vapour's weight and the warmth the droplets give off; a threshold that changes with the temperature; tracks that spread and sink; muons that come in and leave through the walls without crossing the plate; the muons' spectrum and their longer slanting paths; the real atmosphere, denser below."
+      },
+      "sweet": {
+        "trick": "The trick: the muon has time because its clock runs slow. Made 15 km up, it needs 50 µs to reach the ground, 23 times its mean life; on its own clock only a little over a microsecond passes. For the muon itself the atmosphere is shorter by the same factor.",
+        "numbers": "From {{km}} km, with {{gev}} GeV at the ground: {{lab}} µs measured below, {{proper}} µs on the muon's clock. {{share}} % arrive, without time dilation {{without}}.",
+        "frisch": "Frisch and Smith counted 563 muons an hour at 0.9950 to 0.9954 c on Mount Washington, 1917 m above the sea, and 412 an hour at sea level (Am. J. Phys. 1963). Without dilation there would have been about 30; Wikipedia gives 27, from their measured decay times. For their descent the page works out 396 an hour and a clock 8.35 times slower; the authors gave 8.4."
+      },
+      "symbols": {
+        "N": "mean number of muons",
+        "J": "muons per area and time",
+        "A": "the plate's area",
+        "t": "time",
+        "sigma": "scatter of the count",
+        "dt": "wait until the next muon",
+        "u": "evenly drawn random number between 0 and 1",
+        "I": "intensity at the zenith angle θ",
+        "Iv": "intensity straight from above",
+        "theta": "zenith angle",
+        "T": "temperature at height z",
+        "Tpd": "temperatures of the plate and the lid",
+        "z": "height above the plate",
+        "H": "the chamber's height",
+        "p": "the alcohol's vapour pressure",
+        "ps": "saturation pressure at the temperature",
+        "S": "saturation, p over p_s",
+        "theta_c": "temperature in °C",
+        "ABC": "the curve's constants",
+        "Ea": "the alpha's energy",
+        "Q": "energy the decay releases, 5.590 MeV",
+        "An": "mass number of the decaying nucleus, 222",
+        "R": "range in air",
+        "TK": "the air's temperature",
+        "share": "share that arrives",
+        "proper": "time on the muon's clock",
+        "tau": "mean life at rest, 2.197 µs",
+        "gamma": "Lorentz factor",
+        "E": "the muon's energy, rest energy included",
+        "m": "the muon's rest energy, 105.66 MeV",
+        "beta": "speed over the speed of light",
+        "lab": "flight time on the clocks on the ground",
+        "L": "way from where it is made to the ground",
+        "g01": "Lorentz factor at the top and at the bottom",
+        "c": "speed of light",
+        "x": "distance from the top",
+        "k": "energy lost a metre",
+        "Lv": "molar heat of vaporisation",
+        "gas": "gas constant"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cloud": {
+          "flux": {
+            "title": "A minute on 20 × 20 cm: 400 muons",
+            "setting": "The page's first run (seed 1963), counted for a minute.",
+            "reads": "Particle Data Group: the integral intensity of vertical muons above 1 GeV/c at sea level is ≈ 70 m⁻² s⁻¹ sr⁻¹; experimentalists know it as I ≈ 1 cm⁻² min⁻¹ for horizontal detectors. Wikipedia: about 10,000 muons reach every square metre of the earth's surface a minute.",
+            "why": "Checks the page's random stream against the rule of thumb. By hand: 1 · 20 · 20 · 1 = 400. The first run counts 359; a count about 400 scatters by √400 = 20, 5 %. Three times that is allowed, 15 %; 359 lies a little over two standard deviations low."
+          },
+          "decay_length": {
+            "title": "A muon of 2.4 GeV: a decay length of 15 km",
+            "setting": "A muon of 2.4 GeV, losing no energy.",
+            "reads": "Particle Data Group: 2.4 GeV muons have a decay length of 15 km. The muon's mass is 105.6583755 MeV/c², its mean life 2.1969811 µs (Wikipedia, after the Particle Data Group).",
+            "why": "Checks the page's time dilation against a figure of the source. By hand: γ = 2400/105.66 = 22.71, βγ = 22.69, c·τ = 658.6 m, λ = 14.946 km. The source gives two figures, 15 km; half a kilometre is allowed, 3.4 %."
+          },
+          "dilation": {
+            "title": "Frisch and Smith: the clock 8.4 times slower",
+            "setting": "Their descent: 1917 m, 0.9952 c at the top, 0.9889 c below, the middles of their ranges; the energy lost evenly.",
+            "reads": "Frisch and Smith: muons on top of Mount Washington selected to have speeds between 0.9950 c and 0.9954 c; the effective time dilation factor calculated for them is 8.4 ± 2. Wikipedia: on the way down the atmosphere slows them to 0.9881 c to 0.9897 c; the factor falls from about 10.2 to 6.8.",
+            "why": "Checks the page's closed form against the authors' calculation. By hand: γ₀ = 10.22, γ₁ = 6.73, (βγ₀ − βγ₁)/(arcosh γ₀ − arcosh γ₁) = 3.514/0.4207 = 8.35. Over the speeds' ranges the factor runs from 8.31 to 8.41; 1.5 % is allowed.",
+            "step": "No source writes the closed form. If the muon loses the same energy on every metre, dE = −k·dx, the flight time is t = ∫dx/(βc) = (p₀c − p₁c)/(k·c) and the time on its clock τ' = ∫dx/(βγc) = mc²·(arcosh γ₀ − arcosh γ₁)/(k·c); their ratio depends on γ₀ and γ₁ alone."
+          },
+          "sea_level": {
+            "title": "At sea level: 396 instead of 412 an hour",
+            "setting": "As above: 1917 m, from 0.9952 c to 0.9889 c.",
+            "reads": "Wikipedia: approximately 563 muons per hour on Mount Washington at 1917 m above sea level; without time dilation only 27 an hour would reach Cambridge at sea level, but approximately 412 arrived, a time dilation factor of 8.8 ± 0.8.",
+            "why": "Checks the page against a measurement. By hand: τ' = 6.441 µs/8.352 = 0.771 µs, 563 · e^(−0.771/2.197) = 396.3 an hour, 3.8 % under the 412 counted. 10 % is allowed: the measured factor is good to 9 %, an hour's count to 5 %.",
+            "step": "The sources give the counts and the speeds at the top and below. The time on the muon's clock in between is the page's closed form for an even loss of energy, as in the case before; the share e^(−τ'/τ) arrives."
+          },
+          "alpha_range": {
+            "title": "An alpha of 5.5 MeV: 4.19 cm instead of 4.12 cm",
+            "setting": "The chamber as it starts; the range at 15 °C and one atmosphere.",
+            "reads": "Akrawy and Poenaru: approximately Rα = 0.325·Eα^(3/2), Eα in MeV, the range in air (at 15 °C and one atmosphere) in cm. NIST ASTAR, dry air: at 5.5 MeV a range (CSDA) of 5.048 · 10⁻³ g/cm². Wikipedia: the density of air at 101.325 kPa and 15 °C is 1.2250 kg/m³.",
+            "why": "Checks Geiger's rule, as the page takes it for the alphas, against the table: 0.325 · 5.5^1.5 = 4.192 cm against 5.048 · 10⁻³/1.2250 · 10⁻³ = 4.121 cm, 1.7 % more. 3 % is allowed: the rule holds \"approximately\", and the path along the track (CSDA) is 0.76 % longer than the range in the direction of flight."
+          },
+          "latent_heat": {
+            "title": "The heat of vaporisation from the curve: 43.4 kJ/mol",
+            "setting": "The chamber as it starts; the saturation curve at 25 °C.",
+            "reads": "Wikipedia: isopropanol's enthalpy of vaporisation is 44.0 kJ/mol. Clausius–Clapeyron: dP/dT = PL/(T²R) at low temperatures and pressures, with molar values too, L in kJ/mol. The page's curve runs through 1, 10 and 40 mmHg at −26.1, 2.4 and 23.8 °C (CRC Handbook).",
+            "why": "Checks the curve's shape, not only its three points: its slope at 25 °C gives L = 8.314 · 298.15² · ln 10 · 1631.86/252.98² = 43.39 kJ/mol, 1.4 % under 44.0. The source names no temperature; the page takes 25 °C, the standard state's. 3 % is allowed: the vapour is not quite ideal, and the curve rests on three points 50 °C apart."
+          }
+        }
+      },
+      "symbols": {
+        "cloud_N": "mean number of muons in the minute",
+        "cloud_I": "muons per area and time through a level surface",
+        "cloud_A": "the plate's area",
+        "cloud_t": "time",
+        "cloud_sigma": "scatter of the count",
+        "cloud_lambda": "decay length",
+        "cloud_E": "the muon's energy",
+        "cloud_m": "the muon's rest energy",
+        "cloud_tau": "mean life at rest",
+        "cloud_c": "speed of light",
+        "cloud_lab": "flight time on the clocks on the ground",
+        "cloud_proper": "time on the muon's clock",
+        "cloud_g01": "Lorentz factor at the top and below",
+        "cloud_b01": "speed at the top and below, over the speed of light",
+        "cloud_N01": "muons an hour at the top and below",
+        "cloud_L": "height of the descent",
+        "cloud_RG": "range by Geiger's rule",
+        "cloud_RA": "range by ASTAR",
+        "cloud_Ea": "the alpha's energy",
+        "cloud_Rrho": "range as mass per area",
+        "cloud_rho": "the air's density at 15 °C",
+        "cloud_p": "saturation pressure",
+        "cloud_T": "temperature",
+        "cloud_Lv": "molar heat of vaporisation",
+        "cloud_gas": "gas constant",
+        "cloud_BC": "constants of Antoine's curve",
+        "cloud_theta": "temperature in °C"
+      }
+    }
+  }
+}

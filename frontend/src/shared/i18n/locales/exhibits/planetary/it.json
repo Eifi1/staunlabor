@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "planetary": {
+      "parts": {
+        "sun": "sole",
+        "carrier": "portante",
+        "ring": "corona"
+      },
+      "at": {
+        "parts": "Al centro c’è una ruota dentata, il sole. Intorno girano ruote più piccole, i pianeti, tutti su un unico portante. All’esterno li circonda una corona con i denti rivolti verso l’interno. Tutto è sempre in presa.",
+        "play": "Tenga ferma una delle tre parti (sole, portante o corona), ne muova un’altra e guardi che cosa fa la terza. I segni rotondi partono tutti dall’alto.",
+        "real": "In un semplice mozzo a tre marce il sole è fisso sull’asse della bicicletta. Cambiare marcia cambia solo quale parte è girata dal pignone e quale trascina la ruota."
+      },
+      "view_gear": "Il rotismo epicicloidale di fronte, con un contatore per l’entrata e uno per l’uscita",
+      "view_ways": "Le sei vie attraverso lo stesso ingranaggio e la velocità dell’uscita",
+      "view_roll": "Un pianeta tra sole e corona: la velocità del piede, del centro e della testa",
+      "play": {
+        "title": "Tenere, muovere, contare",
+        "hint": "Scelga una marcia del mozzo, oppure decida lei che cosa è fermo, che cosa muove e che cosa esce. «1 giro» fa compiere all’entrata esattamente un giro.",
+        "once": "1 giro",
+        "hub": "Mozzo",
+        "gears": {
+          "low": "1ª",
+          "middle": "2ª",
+          "high": "3ª"
+        },
+        "held": "Fermo",
+        "driver": "Entrata",
+        "output": "Uscita",
+        "sun": "Denti del sole",
+        "sun_hint": "All’inizio 20. Più il sole è grande rispetto ai pianeti, più le marce del mozzo sono distanti.",
+        "planet": "Denti di un pianeta",
+        "planet_hint": "La corona cresce con lui: ha tanti denti quanti il sole e due pianeti insieme.",
+        "planets": "Pianeti",
+        "planets_hint": "Quanti ne stanno uno accanto all’altro. Il loro numero non cambia le velocità.",
+        "rpm": "Velocità dell’entrata",
+        "rpm_unit": "giri/min",
+        "ratio": "Uscita per giro dell’entrata",
+        "torque": "Coppia in uscita",
+        "hold": "Coppia per tenere la parte ferma",
+        "no_hold": "niente da tenere",
+        "with_driver": "nel verso dell’entrata",
+        "against_driver": "contro l’entrata",
+        "ring": "Denti della corona",
+        "spin": "Pianeta su se stesso, visto dal portante",
+        "out_rpm": "Velocità dell’uscita",
+        "turned": "{{turns}} giri",
+        "caption": "L’ingranaggio di fronte, con i denti semplificati. Si vede anche ciò che trattiene la parte ferma: l’asse quadro nel sole, due blocchi alla corona o un puntone al portante. A destra due lancette contano i giri.",
+        "status": {
+          "roles": "Fermo: {{held}}, entrata: {{driver}}, uscita: {{output}}.",
+          "direct": "Uno a uno, senza passare dall’ingranaggio: le ruote girano solo a vuoto.",
+          "on_slow": "Per ogni giro dell’entrata l’uscita ne fa {{turns}} nello stesso verso: più lenta ma, senza contare l’attrito, con {{torque}} volte la coppia.",
+          "on_fast": "Per ogni giro dell’entrata l’uscita ne fa {{turns}} nello stesso verso: più veloce, ma, senza contare l’attrito, con solo {{torque}} volte la coppia.",
+          "back_slow": "Per ogni giro dell’entrata l’uscita ne fa {{turns}} all’indietro: più lenta ma, senza contare l’attrito, con {{torque}} volte la coppia.",
+          "back_fast": "Per ogni giro dell’entrata l’uscita ne fa {{turns}} all’indietro: più veloce, ma, senza contare l’attrito, con solo {{torque}} volte la coppia.",
+          "uneven": "Qui {{n}} pianeti non sono distribuiti in modo del tutto uniforme: {{places}} posti possibili non si dividono per {{n}}."
+        }
+      },
+      "ways": {
+        "slower": "più lento",
+        "faster": "più veloce",
+        "caption": "Lo stesso ingranaggio, sei vie: a sinistra ciò che è fermo, poi entrata → uscita. Il numero dice quanti giri fa l’uscita per ogni giro dell’entrata; un meno vuol dire all’indietro. La cornice mostra la sua scelta; in 2ª non c’è, perché quella marcia non passa dall’ingranaggio."
+      },
+      "sweet": {
+        "trick": "Un pianeta rotola come una ruota sulla strada. Se il sole è la strada e sta fermo, la testa del pianeta si muove due volte più veloce del suo centro. Il centro trascina il portante, la testa la corona: due parti girano a velocità diverse, anche se tutto è in presa.",
+        "numbers": "Con le ruote dell’inizio: quando il portante fa un giro, il centro del pianeta percorre 40 denti, la testa quindi 80. La corona ha 60 denti e perciò fa 1,33 giri: la 3ª. Scambiando entrata e uscita si ottiene 0,75: la 1ª. La 2ª non passa dall’ingranaggio.",
+        "caption": "Il pianeta tra corona (in alto) e sole (in basso), entrambi distesi in piano, con le sue impostazioni. Le frecce mostrano di quanto si sposta ogni punto per un giro dell’entrata: denti per giri. Il centro sta sempre esattamente a metà tra testa e piede.",
+        "held": "Cambiare marcia qui non vuol dire far scorrere altre ruote dentate. Vuol dire tenere, muovere e trascinare altre parti. Se si tiene la corona invece del sole, lo stesso ingranaggio fa girare l’uscita a un quarto; se si tiene il portante, gira all’indietro."
+      },
+      "model": {
+        "intro": "Dove due ruote dentate ingranano, i loro denti si muovono alla stessa velocità. Un pianeta ingrana in due punti: all’interno con il sole, all’esterno con la corona. Ne segue un’unica relazione tra le tre velocità, la formula di Willis.",
+        "relation": "La velocità del sole e quella della corona, ciascuna pesata con il suo numero di denti, danno insieme quella del portante. Note due velocità, la terza è fissata; per questo servono una parte ferma e una mossa.",
+        "sun_held": "Con il sole fermo il portante gira più piano della corona. Con 20 e 60 denti è 0,75, o al contrario 1,33: la 1ª e la 3ª.",
+        "others": "Con il sole fermo la marcia veloce sta sempre tra 1 e 2, qualunque sia la grandezza delle ruote. Con la corona ferma e il sole in entrata, il portante fa 0,25 giri con le ruote dell’inizio. Con il portante fermo sole e corona girano in versi opposti, la corona a un terzo. Le tre marce di un semplice mozzo a tre marce fanno a meno di questi due casi.",
+        "middle": "In 2ª il pignone gira la corona, e la corona stessa trascina la ruota. Pianeti e portante continuano a girare, ma non trasmettono nulla.",
+        "teeth": "Tra sole e corona sta esattamente un pianeta per parte. Con denti della stessa grandezza la corona ha quindi tanti denti quanti il sole e due pianeti.",
+        "real_teeth": "I 20, 20 e 60 denti dell’inizio sono una scelta: danno il 3 a 4 dei semplici mozzi a tre marce. I mozzi veri si scostano dalla regola: l’SW di Sturmey-Archer ha 20 e 52 denti, a cui spettano pianeti da 16; furono fatti da 15, con la forma dei denti adattata. Per le velocità contano solo sole e corona.",
+        "even": "Un pianeta entra solo dove sole e corona gli offrono un vano nello stesso momento. Questi posti sono tanti quanti i denti di sole e corona insieme. Perciò n pianeti sono distribuiti in modo uniforme solo se quel numero si divide per n.",
+        "even_numbers": "All’inizio i posti sono 80: 4 o 5 pianeti sono distribuiti in modo uniforme, 3 non del tutto; la pagina li mette allora nei posti più vicini. Un sesto non avrebbe spazio.",
+        "torque": "Senza attrito esce tanta potenza quanta ne entra: se l’uscita gira più piano, ha più coppia nella stessa misura. La differenza tra uscita ed entrata deve reggerla la parte ferma.",
+        "torque_numbers": "In 1ª la ruota riceve 1,33 volte la coppia del pignone, e un terzo della coppia del pignone cerca di girare l’asse all’indietro. In 3ª ne riceve 0,75 volte, e un quarto della coppia del pignone cerca di trascinare l’asse in avanti. Per questo l’asse di un cambio al mozzo va assicurato contro la rotazione; solo nella presa diretta non sente nulla."
+      },
+      "computed": {
+        "system": "Il modello è una sola equazione lineare: tre velocità, ciascuna con un peso, a somma zero. La parte ferma scompare, e il rapporto tra le altre due è quello dei loro pesi.",
+        "weights": "Il rapporto è il peso dell’entrata diviso per quello dell’uscita, con il segno meno. Poiché solo il portante ha un peso negativo, l’ingranaggio gira all’indietro esattamente quando il portante è fermo. L’angolo dell’uscita segue quello dell’entrata nello stesso rapporto.",
+        "drawing": "Nulla è simulato passo per passo: dall’angolo dell’entrata seguono tutti gli altri. L’angolo iniziale di ogni ruota è calcolato dai numeri di denti in modo che a ogni contatto un dente stia in un vano.",
+        "left_out": "Tralasciati: l’attrito e ogni perdita; il gioco tra i denti; la loro vera forma, qui sono semplici cunei; i nottolini, l’innesto e la ruota libera che collegano le parti in un mozzo vero; i mozzi con più di tre marce, che hanno pianeti a gradini o più ingranaggi di questo tipo in fila.",
+        "gears": "La vera forma dei denti ha una pagina tutta sua:"
+      },
+      "symbols": {
+        "N": "denti di sole e corona",
+        "omega": "velocità di sole, corona e portante",
+        "low": "portante per giro della corona: 1ª",
+        "high": "corona per giro del portante: 3ª",
+        "Np": "denti di un pianeta",
+        "n": "numero di pianeti",
+        "Z": "i numeri interi",
+        "Tin": "coppia dell’entrata",
+        "Tout": "coppia in uscita",
+        "Theld": "coppia che tiene la parte ferma; negativa: contro l’entrata",
+        "i": "giri dell’uscita per giro dell’entrata",
+        "w": "pesi di sole, portante e corona",
+        "winout": "pesi di entrata e uscita",
+        "phi": "angoli percorsi da entrata e uscita"
+      }
+    },
+    "checks": {
+      "cases": {
+        "planetary": {
+          "low": {
+            "title": "Prima: 3 giri ogni 4",
+            "setting": "Sole fermo, la corona muove, il portante trascina la ruota; 20, 20 e 60 denti.",
+            "reads": "Nella marcia corta il pignone muove la corona e il portante muove il mozzo: la ruota fa 3 giri ogni 4 del pignone, il 25 % in meno. Alcuni modelli hanno altri rapporti.",
+            "why": "Verifica la marcia lenta della pagina con la descrizione della fonte: 3/4 = 0,75, con i denti 60/(20 + 60)."
+          },
+          "high": {
+            "title": "Terza: 4 giri ogni 3",
+            "setting": "Sole fermo, il portante muove, la corona trascina la ruota; 20, 20 e 60 denti.",
+            "reads": "Nella marcia lunga il pignone muove il portante e la corona muove il mozzo: fa 4 giri ogni 3 del pignone, il 33 % in più.",
+            "why": "Verifica la marcia veloce della pagina con la descrizione della fonte: 4/3 = 1,3333, con i denti (20 + 60)/60."
+          },
+          "super_wide": {
+            "title": "Il mozzo SW: 38,4 % più veloce",
+            "setting": "La 3ª dello Sturmey-Archer SW: sole da 20, corona da 52 denti, tre pianeti; la pagina dà loro 16 denti.",
+            "reads": "Rispetto al 25 % e al 33,33 % dell’AW, l’SW aveva una scalatura un po’ più ampia: 27,7 % più lento in prima, 38,4 % più veloce in terza. La sua corona ha 52 denti, il sole 20.",
+            "why": "Verifica la formula su un mozzo vero con altri denti. Dai denti segue 72/52 = 1,3846; la fonte dà tre cifre, 1,384."
+          },
+          "ring_held": {
+            "title": "Corona ferma: 0,3",
+            "setting": "Corona ferma, il sole muove, il portante è l’uscita; 24, 16 e 56 denti.",
+            "reads": "Con la corona ferma e il sole in entrata, l’uscita è il portante, nel rapporto Ns/(Ns + Nr). Un ingranaggio così non può scendere di più.",
+            "why": "Verifica il caso della corona ferma. A mano: 24/(24 + 56) = 0,3."
+          },
+          "backwards": {
+            "title": "Portante fermo: all’indietro",
+            "setting": "Portante fermo, il sole muove, la corona è l’uscita; 24, 16 e 56 denti.",
+            "reads": "Con il portante bloccato, un giro del sole dà −Ns/Nr giri della corona.",
+            "why": "Verifica valore e verso. A mano: −24/56 = −0,4286; un meno dimenticato si vedrebbe qui."
+          },
+          "axle": {
+            "title": "Che cosa regge l’asse: un terzo",
+            "setting": "La 1ª della pagina: sole fermo, la corona muove.",
+            "reads": "Le coppie applicate dall’esterno a sole e corona stanno come i loro numeri di denti: τs = τr·Ns/Nr. L’asse di un cambio al mozzo porta una coppia in ogni marcia tranne la diretta e va assicurato contro la rotazione.",
+            "why": "Verifica la coppia sulla parte ferma. A mano: 20/60 = 0,3333 di quella dell’entrata; la pagina la ricava dalla differenza tra uscita ed entrata.",
+            "step": "La fonte dà il rapporto tra le coppie. Qui muove la corona, quindi τr è la coppia dell’entrata, e il sole fermo va tenuto con τs: per 1 in entrata, 20/60."
+          }
+        }
+      },
+      "symbols": {
+        "planetary_i": "giri dell’uscita per giro dell’entrata",
+        "planetary_Ns": "denti del sole",
+        "planetary_Nr": "denti della corona",
+        "planetary_ts": "coppia che tiene il sole",
+        "planetary_tr": "coppia sulla corona, l’entrata"
+      }
+    }
+  }
+}

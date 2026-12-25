@@ -10,6 +10,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
 import { CopierComputed, CopierModel, CopierTrick } from "./copier-sections";
 import { COPY_S, DischargeChart, SceneView, type Picture } from "./copier-views";
+import { CHECKS } from "./checks/copier";
 import { ExhibitFrame } from "./exhibit-frame";
 import { startsRunning, useRunning } from "./play";
 import { RestartButton, RunPauseButton } from "./play-controls";
@@ -45,6 +46,7 @@ export function CopierPage() {
   return (
     <ExhibitFrame
       exhibit="copier"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.copier.at.drum")}</p>

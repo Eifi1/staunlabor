@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "boatwalk": {
+      "at": {
+        "jetty": "Ein kleines Boot liegt mit dem Bug kurz vor dem Steg, nicht festgemacht. Sie stehen hinten und gehen nach vorne, um auszusteigen. Vorne angekommen, ist der Steg weiter vom Boot entfernt als zuvor.",
+        "page": "Hier sehen Sie das Boot von der Seite. Sie bestimmen, wie schwer Person und Boot sind, wie weit und wie schnell es nach vorne geht und wie das Wasser bremst. Und Sie sehen, was das Boot nach dem letzten Schritt tut."
+      },
+      "view_scene": "Ein Boot von der Seite, darin geht eine Person auf den Steg zu; gestrichelt, wo das Boot am Anfang lag, unter dem Wasser der gemeinsame Schwerpunkt",
+      "view_place": "Der Ort des Bugs über der Zeit: oben der Steg, gestrichelt der Start, ein Punkt für den gezeigten Moment",
+      "view_trick": "Der Ort des Bugs über 70 s für drei Arten, wie das Wasser bremst: Einmal bleibt das Boot weg, einmal nähert es sich dem Start, einmal fährt es darüber hinaus bis zum Steg",
+      "scene": {
+        "jetty": "Steg",
+        "centre": "gemeinsamer Schwerpunkt",
+        "behind": "Boot: {{cm}} cm weiter weg",
+        "ahead": "Boot: {{cm}} cm näher am Steg",
+        "start": "Boot: am Start"
+      },
+      "chart": {
+        "axis": "Ort des Bugs in m, 0 = Start",
+        "none": "ohne Bremsen",
+        "linear": "im Verhältnis zum Tempo",
+        "towed": "wie ein geschleppter Rumpf",
+        "caption_place": "Der Bug über der Zeit, bis {{minutes}} Minuten nach dem Gehen oder bis er den Steg berührt. Gestrichelt: der Start.",
+        "caption_trick": "Dieselben drei Schritte, 70 kg im Boot von 80 kg, dreimal gerechnet. Die 2 N Bremskraft bei 0.5 m/s sind in beiden Fällen mit Bremsen gleich."
+      },
+      "play": {
+        "title": "Gehen Sie nach vorne",
+        "hint": "Lassen Sie die Person zuerst ohne bremsendes Wasser gehen. Schalten Sie dann das Bremsen ein und warten Sie nach dem letzten Schritt: Was tut das Boot?",
+        "walker": "Masse der Person",
+        "boat": "Masse des Boots",
+        "way": "Weg im Boot",
+        "way_hint": "2.1 m sind drei Schritte zu 70 cm.",
+        "pace": "Tempo im Boot, im Mittel",
+        "drag": "Bremskraft bei 0.5 m/s",
+        "drag_hint": "So stark bremst das Wasser, wenn das Boot einen halben Meter pro Sekunde schnell ist. Rund 2 N hatte ein geschlepptes Schiffsmodell von 4.5 m Länge.",
+        "water": "Das Wasser bremst",
+        "slip": "Boot weggerutscht nach dem Gehen",
+        "ground": "Weg der Person über Grund",
+        "gap": "Vom Bug zum Steg nach dem Gehen",
+        "centre": "Schwerpunkt verschoben nach dem Gehen",
+        "push": "Schwung zum Steg hin nach dem Gehen",
+        "last": "Boot {{s}} s nach dem Gehen",
+        "farther": "weiter weg als am Start",
+        "nearer": "näher am Steg als am Start",
+        "caption": "Von der Seite gesehen, massstäblich. Gestrichelt: das Boot am Start. Das Dreieck unter dem Wasser zeigt den gemeinsamen Schwerpunkt von Person und Boot.",
+        "waters": {
+          "none": "gar nicht",
+          "linear": "im Verhältnis zum Tempo",
+          "towed": "wie bei einem geschleppten Rumpf"
+        },
+        "status": {
+          "slid": "Nach {{way}} m im Boot liegt es {{cm}} cm weiter vom Steg weg.",
+          "none": "Dort bleibt es, denn nichts schiebt es zurück.",
+          "linear": "Dann schiebt das Wasser es langsam zurück. Zwei Minuten später fehlen noch {{rest}} cm, und in diesem Modell kommt es dem Start beliebig nahe, aber nie darüber hinaus.",
+          "linear_there": "Dann schiebt das Wasser es zurück. Zwei Minuten später liegt es wieder am Start, auf den Zentimeter genau.",
+          "coming": "Dann schiebt das Wasser es langsam zurück. Zwei Minuten später fehlen bis zum Start noch {{rest}} cm.",
+          "touched": "Dann kommt es zurück: {{back}} s nach dem Gehen ist es wieder am Start, nach {{seconds}} s berührt es den Steg.",
+          "past": "Dann kommt es zurück: {{back}} s nach dem Gehen ist es wieder am Start, und nach zwei Minuten liegt es {{rest}} cm näher am Steg als zuvor."
+        }
+      },
+      "sweet": {
+        "answer": "Warum rutscht das Boot weg? Wer nach vorne geht, stösst sich mit den Füssen nach hinten ab. An Land stösst man die Erde, und die ist zu schwer, um etwas davon zu merken. Im Boot stösst man das Boot. Es wiegt hier kaum mehr als die Person, also bekommt es fast die Hälfte des Wegs ab: Von drei Schritten, zusammen 2.1 m, rutscht es 98 cm zurück, und die Person kommt dem Steg nur 1.12 m näher. Ob sie schleicht oder eilt, ändert daran ohne Bremsen nichts.",
+        "water": "Bremst das Wasser, wird es seltsam. Während das Boot wegrutscht, hält das Wasser dagegen und schiebt so beide ein wenig zum Steg hin. Beim letzten Schritt steht das Boot deshalb nicht still, es gleitet zurück. Wächst die Bremskraft im gleichen Verhältnis wie das Tempo, dann kriecht es in diesem Modell genau bis zum Start zurück. Bremst das Wasser stärker, rutscht das Boot weniger weit weg und ist schneller zurück. Am Start endet es in jedem Fall.",
+        "past": "Ein echter Rumpf bremst anders: Doppelt so schnell heisst fast viermal so viel Bremskraft. Beim schnellen Wegrutschen gibt ihm das Wasser viel mit, beim langsamen Zurückgleiten bremst es kaum noch. Darum fährt das Boot in diesem Modell über den Start hinaus: 40 s nach dem letzten Schritt ist es wieder dort, nach 63 s am Steg.",
+        "open": "Verlassen sollte man sich darauf nicht. Gemessen ist die Bremskraft nur für ein Schiffsmodell und erst ab 0.56 m/s; das Boot kommt hier mit höchstens 2.4 cm/s zurück. Und auf einem See schieben auch Wind und Wellen."
+      },
+      "model": {
+        "intro": "Person und Boot liegen zuerst still. Solange von aussen nichts schiebt, bleibt ihr gemeinsamer Schwerpunkt, wo er ist. Geht die Person nach vorne, muss das Boot also nach hinten.",
+        "shift": "Der Ort des Boots nach dem Gehen, ohne bremsendes Wasser. Der Bruch ist der Anteil der Person an der ganzen Masse. Im Boot von 500 kg wären es statt 98 nur 26 cm.",
+        "rope_link": "Dass Kräfte zwischen zweien ihren gemeinsamen Schwerpunkt nicht verschieben, zeigt auch",
+        "push": "Der Schwung von Boot und Person zusammen. Ihn ändert nur die Bremskraft des Wassers, denn nur sie kommt von aussen. Rutscht das Boot vom Steg weg, ist V negativ, und das Wasser schiebt zum Steg hin. Nach drei Schritten sind so 3.6 bis 3.8 kg m/s zusammengekommen, je nach Bremsgesetz.",
+        "linear": "Bremst das Wasser im Verhältnis zum Tempo, gehört zu jedem Meter Weg gleich viel Schwung. Die Summe aus Schwung und b mal Ort bleibt null. Steht am Ende alles still, ist der Schwung null, also auch der Ort: Das Boot ist zurück am Start.",
+        "stool": "Chang und Jeon nennen das Selbsterholung durch Dämpfung und beweisen es 2013 für eine ganze Klasse von Maschinen. Bekannt ist es vom Drehstuhl, dessen Lager bremst; soweit sie wissen, hat es Andy Ruina zuerst gezeigt. Wer darauf ein Rad andreht und wieder anhält, dreht sich danach um ebenso viele Umdrehungen zurück. In Versuchen schwang der Stuhl sogar über den Start hinaus."
+      },
+      "computed": {
+        "steps": "Der Schwung und der Ort des Boots werden mit dem Verfahren von Runge und Kutta Schritt für Schritt berechnet, bis zwei Minuten nach dem Gehen oder bis der Bug den Steg berührt.",
+        "law": "Die Bremskraft des Wassers, immer gegen die Bewegung des Boots. Mit n = 1 wächst sie im Verhältnis zum Tempo, mit n = 1.9 wie bei einem geschleppten Rumpf.",
+        "tank": "Die Zahl 1.9 kommt aus einer Messreihe in einem Schlepptank: Ein Schiffsmodell von 4.46 m Länge brauchte bei 0.555 m/s 2.5 N und bei 1.277 m/s 12.3 N. Auf 0.5 m/s umgerechnet sind das die 2 N des Starts. Darunter setzt das Modell dasselbe Gesetz einfach fort.",
+        "assumed": "Angenommen sind das Boot von 4 m Länge, der halbe Meter bis zum Steg und die Schritte von 70 cm. Die Person geht sanft los und hält sanft an, das Tempo ist ein Mittelwert.",
+        "left_out": "Weggelassen sind das Wasser, das ein Boot beim Anfahren mitnimmt, Wellen, Wind, Strömung und Leinen, das Schaukeln, das Ruckeln der einzelnen Schritte und das Aussteigen selbst."
+      },
+      "symbols": {
+        "X": "Ort des Boots, zum Steg hin positiv, null am Start",
+        "m": "Masse der Person",
+        "M": "Masse des Boots",
+        "L": "Weg der Person im Boot",
+        "P": "Schwung (Impuls) von Boot und Person",
+        "V": "Tempo des Boots über Grund",
+        "u": "Tempo der Person im Boot",
+        "F": "Bremskraft des Wassers",
+        "t": "Zeit",
+        "b": "Bremskraft pro Tempo",
+        "F0": "Bremskraft bei 0.5 m/s",
+        "n": "Exponent: 1 oder 1.9"
+      }
+    },
+    "checks": {
+      "cases": {
+        "boatwalk": {
+          "canoe": {
+            "title": "Kanu, 55 kg gegen 65 kg: 1.15 m",
+            "setting": "Person 55 kg, Boot 65 kg, 2.5 m Weg, das Wasser bremst nicht.",
+            "reads": "Wie weit das Kanu unter dem Gehenden wegrutscht.",
+            "why": "Eine vorgerechnete Übungsaufgabe: Trifft die Seite sie, stimmt der Anteil der Person."
+          },
+          "twice": {
+            "title": "Doppelt so schweres Boot: halb so weit",
+            "setting": "Person 70 kg, Boot 140 kg, das Wasser bremst nicht.",
+            "reads": "Wie viel weiter die Person über Grund kommt als das Boot.",
+            "why": "Ohne Kraft von aussen teilen sich beide den Weg im umgekehrten Verhältnis ihrer Massen."
+          },
+          "centre": {
+            "title": "Der gemeinsame Schwerpunkt bleibt liegen",
+            "setting": "Der Start: Das Wasser bremst nicht.",
+            "reads": "Um wie viel sich der gemeinsame Schwerpunkt beim Gehen verschiebt.",
+            "why": "Das ist der Satz, aus dem alles andere folgt. Die Rechnung kennt ihn nicht, sie zählt nur Kräfte."
+          },
+          "closed": {
+            "title": "Mit Bremsen: 94.2 cm am Ende des Gehens",
+            "setting": "Der Start, das Wasser bremst im Verhältnis zum Tempo.",
+            "reads": "Wie weit das Boot beim letzten Schritt weggerutscht ist.",
+            "why": "Prüft die Rechnung in kleinen Schritten an einer Formel.",
+            "step": "Aus dP/dt = −b V folgt (m + M) dX/dt + b X = −m u. Mit u = ū (1 − cos ωt) lässt sich das von Hand lösen. Mit τ = 150 kg / (4 kg/s) = 37.5 s und T = 3 s kommen 0.942 m heraus."
+          },
+          "back": {
+            "title": "Genau zurück an den Start",
+            "setting": "Bremskraft 20 N bei 0.5 m/s, im Verhältnis zum Tempo.",
+            "reads": "Wo das Boot zwei Minuten nach dem Gehen liegt.",
+            "why": "Chang und Jeon beweisen, dass es immer an den Anfang zurückkehrt. Mit so viel Bremskraft sind zwei Minuten lang genug."
+          },
+          "towed": {
+            "title": "2.3-mal so schnell, 4.9-mal so viel Bremskraft",
+            "setting": "Der Start, das Wasser bremst wie bei einem geschleppten Rumpf.",
+            "reads": "Das Verhältnis der Bremskräfte bei 1.277 und 0.555 m/s.",
+            "why": "Zwei Zeilen aus der Tabelle eines Schlepptanks. Das Gesetz der Seite trifft das Verhältnis auf rund 1 %."
+          }
+        }
+      },
+      "symbols": {
+        "boatwalk_X": "Ort des Boots, zum Steg hin positiv, null am Start",
+        "boatwalk_L": "Weg der Person im Boot",
+        "boatwalk_m": "Masse der Person",
+        "boatwalk_M": "Masse des Boots",
+        "boatwalk_u": "mittleres Tempo der Person im Boot",
+        "boatwalk_tau": "Zeit, in der das Boot ohne Gehen auf rund ein Drittel langsamer wird",
+        "boatwalk_T": "Dauer des Gehens",
+        "boatwalk_omega": "Kreisfrequenz des sanften Losgehens und Anhaltens",
+        "boatwalk_b": "Bremskraft pro Tempo",
+        "boatwalk_F": "Bremskraft des Wassers",
+        "boatwalk_V": "zwei Tempi des Boots"
+      }
+    }
+  }
+}

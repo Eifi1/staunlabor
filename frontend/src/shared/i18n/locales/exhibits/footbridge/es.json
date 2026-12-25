@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "footbridge": {
+      "at": {
+        "bridge": "Una pasarela vista desde arriba. Puede oscilar hacia los lados, y quien la cruza la empuja un poco a la izquierda o a la derecha con cada paso. El modelo es el Millennium Bridge de Londres: cuando muchísima gente cruzó el puente nuevo el 10 de junio de 2000, se balanceó tanto que se cerró dos días después.",
+        "page": "Deje que crucen más o menos personas. Hasta cierto número no pasa casi nada. Si se suman unas cuantas, crece un balanceo que nadie pretende."
+      },
+      "view_bridge": "El puente desde arriba con su gente, desviado hacia un lado, y al lado un disco con los pasos de todos",
+      "view_chart": "Evolución en el tiempo: arriba el número de personas, abajo el balanceo del puente",
+      "view_steady": "El balanceo que queda según el número de personas para dos amortiguamientos: cero hasta el número crítico, luego crece deprisa",
+      "scene": {
+        "now": "{{n}} personas, balanceo {{mm}} mm a cada lado",
+        "push": "empuja hacia ahí ahora",
+        "along": "con el balanceo",
+        "against": "en contra"
+      },
+      "chart": {
+        "people": "personas",
+        "sway": "balanceo (mm)",
+        "time": "tiempo (min)",
+        "caption": "Arriba, el número de personas; a trazos, el número crítico del modelo si cabe en la imagen. Abajo, cuánto oscila el puente a cada lado.",
+        "remains": "balanceo que queda (mm)",
+        "remains_caption": "Cuánto oscila al final el puente en el modelo con una multitud grande: con 0,75 % de amortiguamiento (línea continua) desde 149 personas, con 1 % (a trazos) solo desde 198."
+      },
+      "play": {
+        "title": "¿A cuánta gente aguanta tranquilo?",
+        "hint": "Ajuste el número de personas. Un balanceo tarda minutos en hacerse grande; «+1 minuto» adelanta uno. El ensayo empieza con 100 personas sobre el puente en reposo y deja entrar a diez más cada minuto, hasta 200.",
+        "caption": "El tramo norte del puente desde arriba, muy acortado; el balanceo está ampliado diez veces. A trazos: hasta dónde oscila ahora. En el disco cada punto es una persona; arriba está quien empuja justo con el balanceo. La barra muestra su media y llega al borde si todos empujan a la vez.",
+        "people": "Personas en el puente",
+        "people_hint": "Todas en el tramo norte, de 81 m de largo.",
+        "test": "Ensayo: 10 más cada minuto",
+        "minute": "+1 minuto",
+        "others": "Otras personas",
+        "damping": "Amortiguamiento",
+        "damping_hint": "En porcentaje del amortiguamiento con el que el puente ya no oscilaría en absoluto. En 2000 se midió de 0,6 a 0,8 %.",
+        "spread": "Dispersión de los ritmos de paso",
+        "spread_hint": "Cuánto se dispersan los ritmos de la gente en torno al del puente (desviación estándar).",
+        "sway": "Balanceo ahora, a cada lado",
+        "shake": "Aceleración máxima, en milésimas de la gravedad",
+        "together": "Pasos a la vez (100 %: todos)",
+        "carried": "Personas que arrastra ese balanceo",
+        "least": "En el modelo, el balanceo crece desde … personas",
+        "steady": "Balanceo que queda, multitud grande",
+        "arup": "Límite según la fórmula de los ingenieros",
+        "status": {
+          "quiet": "{{n}} personas. Con una multitud grande, el balanceo solo crece por sí mismo en este modelo a partir de {{least}}. El azar empuja un poco el puente; no da para mucho.",
+          "calming": "{{n}} personas, menos de las {{least}} desde las que el balanceo crece por sí mismo en este modelo. Con una multitud grande, ahora se apaga.",
+          "growing": "{{n}} personas: desde {{least}} el balanceo crece por sí mismo en este modelo. Con una multitud grande, uno pequeño se hace 2,7 veces mayor cada {{min}} minutos, y al final quedan {{mm}} mm a cada lado."
+        }
+      },
+      "sweet": {
+        "trick": "La culpa no es de un empujón fuerte, sino de una cuenta que se invierte. El amortiguamiento quita a todo balanceo una parte fija de su energía. A la vez, el balanceo hace que la gente empuje un poco con él, tanto más cuanto más fuerte es. Así que también la ganancia es una parte fija, pero crece con el número de personas. Mientras predomina la pérdida, el puente se calma. Cuando predomina la ganancia, el menor azar se convierte en un gran balanceo.",
+        "cause": "¿Por qué empuja la gente con el puente? Durante mucho tiempo se dijo que porque acaba llevando el mismo paso, y así calcula también el modelo de esta página. Trabajos más recientes discrepan. Quien mantiene el equilibrio sobre un suelo que se balancea ya empuja, en promedio, con él, aunque cada cual ande a su propio ritmo. El paso común sería entonces una consecuencia y no la causa. La cuenta de pérdida y ganancia es la misma en ambos casos.",
+        "cure": "No se quería limitar el número de personas, así que se aumentó el amortiguamiento; en el modelo, el doble de amortiguamiento aguanta al doble de gente. Se proyectaron amortiguadores para más del 20 % del amortiguamiento crítico. Unos veinte meses después del cierre, el puente se reabrió. También una torre se puede calmar así:"
+      },
+      "model": {
+        "intro": "Se calcula el tramo norte del puente tal como era en 2000, según un modelo que Steven Strogatz y cuatro colegas publicaron en 2005. Tiene dos partes: un puente que puede oscilar y personas cuyo paso puede ser desplazado por el balanceo. Los propios autores llaman a la segunda parte mucho más provisional que la primera.",
+        "bridge": "El puente oscila como una sola masa: a la izquierda, la inercia, el amortiguamiento y la fuerza que lo devuelve; a la derecha, la suma de todos los empujes laterales. Si la gente anda sin orden, los empujes casi se anulan.",
+        "numbers": "El tramo norte actúa como 113 toneladas que oscilan 1,03 veces por segundo, con el 0,75 % del amortiguamiento crítico. Cada persona empuja alternadamente a la izquierda y a la derecha con 30 N como máximo, lo que pesan unos 3 kg.",
+        "walker": "Cada persona tiene su propio ritmo. El balanceo acelera o frena su paso de modo que su empuje se acerca al compás del puente, tanto más cuanto más oscila. La gente no se fija en los demás; solo el puente la conecta.",
+        "fitted": "Nadie ha medido el valor C = 16. Los autores lo eligieron de modo que su modelo encajara con un ensayo en el puente. Que el número crítico quede cerca del observado no prueba, pues, nada.",
+        "critical": "Con más personas que este número crítico, una multitud grande hace que el puente se balancee. Con el doble de amortiguamiento el número es el doble, y lo mismo si los ritmos de la gente se dispersan el doble.",
+        "critical_numbers": "Para el tramo norte son 148; desde 149 personas el balanceo crece. En un ensayo en el puente ocurrió con unas 165. Allí se iba añadiendo gente más deprisa de lo que el balanceo podía seguir; eso, escriben los autores, hace parecer demasiado grande el número crítico.",
+        "balance": "Los ingenieros de Arup prescindieron de los pasos. Determinaron con qué fuerza empuja una persona al compás del puente: unos 300 N por cada metro por segundo con que este se mueve. Eso actúa como un amortiguamiento con el signo cambiado.",
+        "arup": "Esta cantidad de personas, repartidas por igual en el tramo, anula justo el amortiguamiento.",
+        "arup_numbers": "Con los datos del tramo norte son 73, la mitad que en el modelo de los pasos. Los ingenieros llaman prudente a su método: en los ensayos el número real fue mayor.",
+        "seen": "Apenas se ha visto a la gente llevar el mismo paso. En el modelo, el puente arrastra al final a nueve de cada diez de 200 personas; en otro puente, en Japón, se estimó por vídeo un quinto como máximo. Un trabajo de 2021 (Belykh y otros) repasa las observaciones en casi 30 puentes y concluye: primero se balancea el puente y solo después, si acaso, la gente anda al compás.",
+        "metronomes": "Mecanismos que un soporte móvil lleva al mismo compás se ven en"
+      },
+      "computed": {
+        "loop": "El puente y la gente se calculan juntos hacia delante, en pasos de 0,04 segundos como máximo (Runge-Kutta, cuarto orden). El ritmo y el primer paso de cada persona se sortean; los ritmos, según una campana de Gauss en torno al del puente.",
+        "steady": "El balanceo que queda al final con una multitud grande cumple esta ecuación. A la derecha está lo bien que la gente impulsa aún el puente cuando ya oscila A, comparado con un balanceo minúsculo: tanto peor cuanto más oscila. Con 160 personas quedan 31 mm, con 200 son 66 mm.",
+        "growth": "Un balanceo pequeño se hace 2,7 veces mayor en el tiempo 1/λ. Justo por encima del número crítico eso tarda: 4,6 minutos con 160 personas, 1,1 minutos con 200.",
+        "chance": "Una multitud sorteada no se atiene exactamente a esto. En el ensayo, la primera de esta página se queda por debajo de 7 mm hasta 150 personas y al final, con 200, se balancea 5 cm; otra no pasa de 5 mm en el mismo tiempo. Depende de quién se suma y cuándo.",
+        "left_out": "Se deja fuera que, sobre un suelo que se balancea, la gente anda con los pies más separados y empuja más fuerte; eso haría crecer el balanceo más deprisa. También se deja fuera que se detiene cuando es demasiado. Con muchísima gente el modelo se pasa: con 300 quedan 119 mm, mientras que el día de la inauguración se vieron como mucho unos 70 mm, en el tramo central y con mucha más gente. Faltan también las demás oscilaciones y tramos del puente y el lugar por donde anda cada cual."
+      },
+      "symbols": {
+        "X": "desplazamiento lateral del puente",
+        "M": "masa con que oscila el puente",
+        "B": "amortiguamiento del puente",
+        "K": "rigidez del puente",
+        "G": "mayor empuje lateral de una persona",
+        "N": "número de personas",
+        "Theta": "punto del paso de la i-ésima persona",
+        "Omegai": "ritmo propio de la i-ésima persona",
+        "C": "cuánto desplaza el balanceo un paso, 16/(m·s)",
+        "A": "balanceo a cada lado",
+        "Psi": "punto de la oscilación del puente",
+        "Nc": "número crítico de personas",
+        "zeta": "amortiguamiento como parte del crítico",
+        "P0": "parte de la gente por anchura de ritmo, en el del puente",
+        "sigma": "dispersión de los ritmos (desviación estándar)",
+        "NL": "límite para personas repartidas por igual",
+        "f": "oscilaciones del puente por segundo",
+        "k": "empuje de una persona con el puente por velocidad de este, 300 N·s/m",
+        "Omega0": "compás propio del puente, 6,47 rad/s",
+        "Asteady": "balanceo que queda, a cada lado",
+        "theta": "punto del paso sobre el que se suma",
+        "lambda": "crecimiento de un balanceo pequeño",
+        "erfc": "área bajo la cola de la campana de Gauss (función error complementaria)"
+      }
+    },
+    "checks": {
+      "cases": {
+        "footbridge": {
+          "beat": {
+            "setting": "100 personas, 0,75 % de amortiguamiento, ritmos con una dispersión de 0,1 Hz.",
+            "title": "El compás del puente",
+            "reads": "Rigidez entre masa y la raíz de ello: 6,47 rad/s son 1,03 oscilaciones por segundo.",
+            "why": "Comprueba la masa y la rigidez del tramo norte. Se admite una milésima, porque la fuente da tres cifras."
+          },
+          "critical": {
+            "setting": "149 personas, 0,75 % de amortiguamiento, ritmos con una dispersión de 0,1 Hz.",
+            "title": "El número crítico: 148",
+            "reads": "Hasta esta cantidad de personas, el puente sigue tranquilo con una multitud grande.",
+            "why": "Comprueba la fórmula del número crítico con el valor que dan los propios autores. Se admite medio por ciento, porque lo redondean a un entero; aquí son 148,2."
+          },
+          "onset": {
+            "setting": "164 personas, 0,75 % de amortiguamiento, ritmos con una dispersión de 0,1 Hz.",
+            "title": "Dieciséis de más: 200 segundos",
+            "reads": "Es lo que tarda, con 164 personas, un balanceo pequeño en hacerse 2,7 veces mayor.",
+            "why": "Comprueba lo despacio que crece el balanceo justo por encima del número crítico. Se admite un 5 %: la regla de la fuente vale exactamente en el número crítico y está redondeada; la página calcula 206 segundos."
+          },
+          "steady": {
+            "setting": "200 personas, 0,75 % de amortiguamiento, ritmos con una dispersión de 0,1 Hz.",
+            "title": "Lo que queda con 200 personas: 66 mm",
+            "reads": "El balanceo que queda a cada lado, calculado por otro camino a partir de la misma ecuación.",
+            "why": "Comprueba cuánto oscila al final el puente en el modelo. Se admite una millonésima; ambos caminos suman un número finito de términos.",
+            "step": "Se introduce la campana de Gauss en la ecuación de la fuente. Con cos²θ = (1 + cos 2θ)/2 y sin²θ = (1 − cos 2θ)/2, la integral se convierte en dos funciones de Bessel, y s se obtiene de N_c/N = 0,741."
+          },
+          "arup": {
+            "setting": "100 personas, 0,75 % de amortiguamiento, ritmos con una dispersión de 0,1 Hz.",
+            "title": "El límite de los ingenieros: 73",
+            "reads": "Esta cantidad de personas repartidas por igual anula el amortiguamiento del tramo norte.",
+            "why": "Comprueba la segunda fórmula, independiente, que no supone nada sobre los pasos.",
+            "step": "La fórmula y k = 300 N·s/m están en Dallard y otros; la masa, el compás y el amortiguamiento del tramo norte proceden de los datos de Strogatz y otros."
+          },
+          "swing": {
+            "setting": "160 personas, 0,75 % de amortiguamiento, ritmos con una dispersión de 0,1 Hz.",
+            "title": "Un balanceo de 20 mm: unos 80 milli-g",
+            "reads": "La aceleración máxima de un puente que oscila 20 mm a cada lado, en milésimas de la gravedad.",
+            "why": "Comprueba la conversión de balanceo en aceleración con el valor máximo del ensayo antes de detenerlo. Se admite un 10 %, porque la fuente redondea a 20 mm: 80 milli-g serían 18,7 mm."
+          }
+        }
+      },
+      "symbols": {
+        "footbridge_Omega0": "compás propio del puente, 6,47 rad/s",
+        "footbridge_K": "rigidez del puente",
+        "footbridge_M": "masa con que oscila el puente",
+        "footbridge_Nc": "número crítico de personas",
+        "footbridge_zeta": "amortiguamiento como parte del crítico",
+        "footbridge_sigma": "dispersión de los ritmos (desviación estándar)",
+        "footbridge_G": "mayor empuje lateral de una persona",
+        "footbridge_C": "cuánto desplaza el balanceo un paso, 16/(m·s)",
+        "footbridge_N": "número de personas",
+        "footbridge_A": "balanceo a cada lado",
+        "footbridge_NL": "límite para personas repartidas por igual",
+        "footbridge_f": "oscilaciones del puente por segundo",
+        "footbridge_k": "empuje de una persona con el puente por velocidad de este, 300 N·s/m",
+        "footbridge_T": "tiempo en que el balanceo se hace 2,7 veces mayor",
+        "footbridge_s": "medida del balanceo, (C·A/2σ)²",
+        "footbridge_I": "funciones de Bessel modificadas, sumadas como serie",
+        "footbridge_a": "aceleración máxima del puente"
+      }
+    }
+  }
+}

@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/girder";
 import { ExhibitFrame } from "./exhibit-frame";
 import { GirderComputed, GirderModel, GirderTrick } from "./girder-sections";
 import { SceneView, SectionView } from "./girder-views";
@@ -62,6 +63,7 @@ export function GirderPage() {
   return (
     <ExhibitFrame
       exhibit="girder"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.girder.at.plank")}</p>

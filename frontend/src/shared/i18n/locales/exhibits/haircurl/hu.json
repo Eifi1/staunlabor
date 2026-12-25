@@ -1,0 +1,144 @@
+{
+  "experiments": {
+    "haircurl": {
+      "at": {
+        "curls": "Két egyenes hajszálat 10 mm átmérőjű pálcára tekernek. A bal oldali csak nedves volt, és a pálcán száradt meg. A jobb oldalit dauerolták. Aztán mindkettőt levágják a pálcáról, és kinyílhatnak.",
+        "you": "Itt Ön állítja be a levegő páratartalmát és azt, mennyi ideig voltak a hajszálak a pálcán, és mindkettőt vízbe mártja. Melyik fürt tart ki, és meddig?"
+      },
+      "view_scene": {
+        "dry": "Két hajfürt levegőben, fölöttük felnagyítva a kénhidak és a hidrogénkötések",
+        "wet": "A két hajszál vízben: a bal oldali kiegyenesedik, a jobb oldali hajlott marad; a hidrogénkötések nyitva vannak"
+      },
+      "view_chart": "Mennyit őriz meg a két fürt a görbületéből az idő múlásával",
+      "scene": {
+        "wave": "Vízzel formázva",
+        "perm": "Dauer",
+        "sulphur": "Kénhíd",
+        "hydrogen": "Hidrogénkötés",
+        "keeps": "a görbület {{share}} %-a"
+      },
+      "chart": {
+        "up": "Megmaradt görbület",
+        "along": "A levágás óta eltelt idő",
+        "caption": "Az idő tízhatványokban halad. Szaggatott: a fele. Vékony: a bal hajszál a legszárazabb (fent) és a legnedvesebb levegőben (lent). A körök a mostani állapotot mutatják; vízben elhagyják a vonalukat."
+      },
+      "play": {
+        "title": "Két fürt kinyílik",
+        "hint": "Indítsa el az időt: egyre gyorsabban halad, 3 másodpercenként tízszer olyan messzire jut. Tegye nedvesebbé a levegőt, és a végén mártsa vízbe a hajszálakat.",
+        "caption": "Lent a hajszálak a pálcához (szaggatott) képest valódi arányban. Fent két fehérjelánc közti hidak, vázlatosan: minél ferdébbek a kénhidak, annál messzebb van a hajszál attól az alaktól, amelyet rögzítenek.",
+        "soak": "A vízbe",
+        "air": "A levegő páratartalma",
+        "air_hint": "Ebben a levegőben száradnak a hajszálak, ebben vannak a pálcán, és ebben lógnak utána. 15 és 82 % között mértek. A víz után minden csúszka új hajszálakkal kezd.",
+        "held": "Idő a pálcán",
+        "held_hint": "Ennyi ideig voltak a hajszálak szárazon a pálcán a levágás előtt: 10 perctől 1 napig.",
+        "time": "A levágás óta eltelt idő",
+        "time_hint": "10 másodperctől valamivel több mint 3 évig.",
+        "straight": "egyenes",
+        "later": "több mint 3 év után",
+        "wave_tile": "Bal gyűrű",
+        "perm_tile": "Jobb gyűrű",
+        "half_tile": "A bal félig nyitva ennyi idő után",
+        "soft_tile": "A haj ennyinél lágyul meg",
+        "status": {
+          "dry": "{{time}} {{air}} %-os páratartalmú levegőben: bal oldalt a görbület {{wave}} %-a van meg, a dauernél {{perm}} %-a.",
+          "wet": "Nedvesen: bal oldalt nem maradt görbület, a dauernél {{perm}} % maradt."
+        }
+      },
+      "model": {
+        "intro": "A hajszál fehérjéből áll. Finom, rugalmas szálak, a filamentumok ülnek egy kitöltő anyagban, a mátrixban. A filamentumok a meghajlított hajszálat abba az alakba húzzák vissza, amelyben nőtt. Ezt az alakot a kénhidak rögzítik; a dauer részben megváltoztatja. A mátrix abban az alakban tartja, amelyben megszáradt. A fürt ott áll meg, ahol a kettő egyensúlyban van.",
+        "balance": "Ennyi marad a pálca görbületéből. Minél merevebb a mátrix, annál közelebb van S az 1-hez. Dauer nélkül P = 0. Hogy a dauer P-ként ugyanebbe az egyensúlyba illeszthető, a mi feltevésünk.",
+        "water": "Vízben a mátrix már semmit sem tart, k értéke 0. Ekkor S = P marad: bal oldalt semmi, a dauernél 63 %. Ezt az értéket vízben lévő hajszálakon mérték, közepesen erős kezelés után.",
+        "creep": "A mátrix szárazon is enged, de egyre lassabban. Csak az számít, hányszor annyi ideje lóg a fürt, mint amennyit a pálcán töltött. Ha tízszer annyi ideig marad ott, a modellben tízszer annyi ideig tart.",
+        "creep_numbers": "Egy órányi pálca után a bal fürt a modellben 82 % páratartalomnál 50 perc, 74 %-nál 3 óra, 65 %-nál körülbelül egy hét múlva van félig nyitva, 45 %-nál pedig még 3 év múlva sem.",
+        "soft": "Miért lágyítja meg a víz a mátrixot: a kis vízmolekulák a fehérjeláncok közé férkőznek. A mátrix szárazon üveg, és a Tg hőmérséklet fölött meglágyul. Minél több víz van a hajban, annál alacsonyabb a Tg.",
+        "soft_numbers": "Teljesen szárazon a haj csak 144 °C-on lágyul meg. 65 %-os páratartalomnál ez a képlet 56 °C-ot ad, 82 %-nál 34 °C-ot. Nedves hajra 2 °C-ot ad; egy másik munka 0 °C alatti értéket említ. A nedves haj így is, úgy is lágy már szobahőmérsékleten.",
+        "to_vulcanise": "A gumit is kénhidak tartják össze:"
+      },
+      "computed": {
+        "closed": "Semmit sem számolunk lépésről lépésre: minden pillanat közvetlenül a képletekből adódik. Csak az van rajzolva, hogyan nyílnak ki a gyűrűk a vízben.",
+        "half": "Ennyi idő után a mátrix éppen olyan merev, mint a filamentumok, és a bal fürtnek a görbülete fele marad meg.",
+        "numbers": "K és τ európaiak kezeletlen haján végzett kísérletekből származik, 20 °C-on, hat páratartalomnál. Közöttük egyeneseket húzunk. A víznél a képlet a hagyományos 136 K értékkel számol, amely vitatott. A hosszú, akár 3 éves időket a képlettel becsültük tovább, nem mérték őket.",
+        "left_out": "Nem számoljuk a hajszál súlyát, csavarodását, a szomszédos hajszálakat, a hőt és az olyan levegőt, amelynek páratartalma változik, miközben a fürt lóg. A dauer mátrixát változatlannak vesszük; a valóságban a kezelés megtámadja a hajat. Hogy mely hidak vannak nyitva, rajzolva van, nem számolva."
+      },
+      "sweet": {
+        "trick": "Száradáskor a haj fehérjeláncai között hidrogénkötések jönnek létre: sok gyenge kötés. Ezek tartják a fürtöt. A víz a helyükre lép, a láncok megint elcsúsznak egymás mellett, és a haj rugalmas szálai, a filamentumok visszahúzzák a régi alakjába. Hogy melyik ez az alak, azt az erősebb kénhidak rögzítik. Ezért veszíti el a nedves haj a csak vízzel formázott fürtöt.",
+        "perm": "A víz a kénhidakat nem nyitja ki. A dauernél egy vegyszer kinyitja egy részüket, amíg a haj a pálcán van, egy második pedig újra bezárja őket. Ettől kezdve az új alakot rögzítik, esőben is.",
+        "natural": "Akinek természettől göndör a haja, fordítva ismeri: a simára szárított haj nedves levegőben újra begöndörödik. Ez ugyanabba a képbe illik, hiszen a kénhidak azt az alakot rögzítik, amelyben a haj nőtt. Itt nem számoljuk.",
+        "hygrometer": "A haj olyan megbízhatóan vesz fel vizet a levegőből, hogy mérni lehet vele. A teljesen száraz levegőtől a telítettig körülbelül 2,5 %-kal nyúlik meg, egy 20 cm-es hajszál tehát 5 mm-rel. A genfi Horace-Bénédict de Saussure 1783-ban mutatott be hajszálas higrométert."
+      },
+      "symbols": {
+        "S": "a pálca görbületének az a része, amelyet a haj megtart",
+        "k": "a mátrix merevsége a filamentumokéhoz képest",
+        "P": "a pálca görbületének az a része, amelyet a dauer újonnan rögzít: 0 vagy 0,63",
+        "K": "ugyanez a merevség közvetlenül a levágáskor, 2,4–6,2",
+        "t": "a levágás óta eltelt idő",
+        "tA": "idő a pálcán",
+        "tau": "az engedés mértéke, a kísérletekből",
+        "Tg": "hőmérséklet, amelyen a mátrix meglágyul",
+        "w": "a víz része a haj súlyában",
+        "TW": "ugyanez a hőmérséklet víznél, 136 K",
+        "TH": "ugyanez a hőmérséklet száraz hajnál, 417 K",
+        "half": "idő, amíg a görbület a felére csökken"
+      }
+    },
+    "checks": {
+      "cases": {
+        "haircurl": {
+          "start": {
+            "title": "Közvetlenül a levágás után",
+            "setting": "65 % páratartalom, 1 nap a pálcán, 10 s múlva.",
+            "reads": "Wortmann, Stapels és Chandra, 2010, I. táblázat: 65 %-nál a haj azonnal 0,18 részt veszít. A szerzők ezt a saját K értékükből számolták, ugyanazzal a képlettel, mint mi itt.",
+            "why": "Azt ellenőrzi, hogy az oldal úgy számol-e, mint a cikk, nem magát a hajat: 81,3 % a 82 %-kal szemben. Az oldal órája csak 10 s-nál indul; 2 % eltérés megengedett."
+          },
+          "years": {
+            "title": "Három év után",
+            "setting": "65 % páratartalom, 10 perc a pálcán, 100 millió másodperc múlva. Azt hasonlítjuk össze, ami elveszett.",
+            "reads": "Ugyanaz a munka: 65 %-os páratartalomnál nagyon hosszú idő után minden görbe körülbelül 0,6 veszteséghez közelít. Ezeket a görbéket is számolták a szerzők, nem mérték.",
+            "why": "Azt ellenőrzi, hogy az oldal úgy számolja-e a lassú kinyílást, mint a cikk: 60,3 % a 60 %-kal szemben. A forrás egyetlen számjegyet ad; 5 % eltérés megengedett."
+          },
+          "damp": {
+            "title": "Három év nedves levegőben",
+            "setting": "82 % páratartalom, 10 perc a pálcán, 100 millió másodperc múlva. Azt hasonlítjuk össze, ami elveszett.",
+            "reads": "Ugyanaz a munka: a végső veszteség egyenes mentén nő a haj víztartalmával, víz nélküli 0,32-ről 1-re körülbelül 25 %-nál.",
+            "why": "A víz hatását ellenőrzi: 75,8 % a 79,1 %-kal szemben. Az egyenes mintegy 3000 évre érvényes; 5 % eltérés megengedett.",
+            "step": "82 % páratartalomnál a hajban 17,3 % víz van: 0,32 + 0,68 · 17,3/25 = 0,791."
+          },
+          "half": {
+            "title": "Mikor van félig nyitva a fürt",
+            "setting": "65 % páratartalom, 1 óra a pálcán, a fele görbület pillanatában.",
+            "reads": "Az I. táblázat 65 %-os sora: K = 4,7 és lg τ = 0,031.",
+            "why": "Az időre megoldott képletet ellenőrzi más úton.",
+            "step": "Az időt felezéssel szűkítjük, amíg a mátrix pontosan olyan merev, mint a filamentumok: 6,85 nap."
+          },
+          "perm": {
+            "title": "A dauer egy nap után",
+            "setting": "65 % páratartalom, 1 óra a pálcán, 1 nap múlva.",
+            "reads": "Wortmann és Kure, 1990, II. táblázat: 20 perc 0,3 mol/l-es tioglikolsav után a haj 0,37 részt húzódik vissza.",
+            "why": "Az egyensúlyt ellenőrzi a mi P = 0,63 kiegészítésünkkel.",
+            "step": "Ismételt felezéssel azt a görbületet keressük, amelynél a két húzás éppen kiegyenlíti egymást: 83,2 %."
+          },
+          "soft": {
+            "title": "Hol lágyul meg a haj",
+            "setting": "65 % páratartalom: 13 % víz a hajban.",
+            "reads": "Száraz haj 144 °C, víz 136 K, a Fox-egyenlet szerint keverve. Egy másik munka a száradó hajra 50–100 °C-ot ad, a levegőtől függően.",
+            "why": "A haj víztartalmától a hőmérsékletig vezető lépést ellenőrzi.",
+            "step": "0,13/136 K + 0,87/417,15 K = 1/328,8 K, azaz 55,6 °C."
+          }
+        }
+      },
+      "symbols": {
+        "haircurl_S": "a pálca görbületének az a része, amelyet a haj megtart",
+        "haircurl_k": "a mátrix merevsége a filamentumokéhoz képest",
+        "haircurl_K": "ugyanez a merevség közvetlenül a levágáskor, 2,4–6,2",
+        "haircurl_t": "a levágás óta eltelt idő",
+        "haircurl_tA": "idő a pálcán",
+        "haircurl_tau": "az engedés mértéke, a kísérletekből",
+        "haircurl_w": "a víz része a haj súlyában",
+        "haircurl_P": "a pálca görbületének az a része, amelyet a dauer újonnan rögzít: 0 vagy 0,63",
+        "haircurl_Tg": "hőmérséklet, amelyen a mátrix meglágyul",
+        "haircurl_TW": "ugyanez a hőmérséklet víznél, 136 K",
+        "haircurl_TH": "ugyanez a hőmérséklet száraz hajnál, 417 K"
+      }
+    }
+  }
+}

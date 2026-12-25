@@ -7,6 +7,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/ice";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import { IceChart, IceComputed, IceModel, IceNumbers, IceTrick } from "./ice-sections";
@@ -67,6 +68,7 @@ export function IcePage() {
   return (
     <ExhibitFrame
       exhibit="ice"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.ice.at.lake")}</p>

@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "iondrive": {
+      "at": {
+        "ships": "Two identical spacecraft start side by side in empty space. One has a chemical engine, which burns its propellant. The other has an ion engine: it gives the atoms of the gas xenon an electric charge and hurls them backwards with a high voltage. Charged atoms are called ions.",
+        "page": "Mass, tank and ion engine are those of the space probe Dawn, which set off for Vesta and Ceres in 2007. The chemical engine gets just as much propellant. You run the race and change the voltage, the power and the masses."
+      },
+      "view_scene": "Two spacecraft racing, below them the ion engine’s push as sheets of paper",
+      "view_chart": "Chart: speed of both ships over the days",
+      "view_trick": "Chart: push against exhaust speed at the same power",
+      "scene": {
+        "day": "Day {{day}}",
+        "chemical": "Chemical",
+        "ion": "Ion",
+        "lane": "{{v}} km/s · {{s}} million km",
+        "unit": "million km",
+        "sheets": "Push {{mn}} mN, as much as {{n}} sheets of paper"
+      },
+      "play": {
+        "title": "Run the race",
+        "hint": "On which day does the ion ship catch up with the other? Then change the voltage.",
+        "caption": "The scale grows with the leading ship’s way, which is why that ship stays at the right. The colour in a ship shows what is left in its tank. A sheet is A4 office paper of 80 g/m² and weighs 5 g.",
+        "day": "Day",
+        "day_hint": "Since the start. The race goes on at least until the xenon tank is empty.",
+        "voltage": "Voltage",
+        "voltage_hint": "It accelerates the ions. Dawn’s engine worked at 1100 V at full thrust.",
+        "power": "Electric power",
+        "power_hint": "It comes from solar cells. For Dawn’s engine 2325 W was the highest level.",
+        "xenon": "Propellant per ship",
+        "xenon_hint": "Xenon for the ion engine, as many kilograms of propellant for the chemical one.",
+        "ship": "Ship without propellant",
+        "ship_hint": "For Dawn 793 kg: 1218 kg at launch less 425 kg of xenon.",
+        "dawn": "Like Dawn",
+        "slow": "Slow jet",
+        "fast": "Fast jet",
+        "thrust_tile": "Push",
+        "ion_tile": "Speed of an ion",
+        "exhaust_tile": "Exhaust speed, on average",
+        "beam_tile": "Current in the beam",
+        "flow_tile": "Xenon per day",
+        "burn_tile": "Xenon tank empty on day",
+        "level_tile": "Equally fast on day",
+        "end_tile": "Speed with an empty tank",
+        "need_tile": "Needed chemically for that speed",
+        "status": {
+          "start": "Both ships are ready. The chemical engine pushes with {{chemical}} N, {{times}} times as hard as the ion engine’s {{mn}} mN.",
+          "behind": "The chemical engine burnt for only {{min}} minutes. Its ship flies at {{chemical}} km/s and is {{lead}} million km ahead. The ion ship has reached {{v}} km/s and keeps getting faster.",
+          "faster": "The ion ship is faster now, {{v}} against {{chemical}} km/s. But it is still {{lead}} million km behind. It catches up around day {{day}}.",
+          "faster_empty": "The xenon tank is empty. The ion ship coasts on at {{v}} km/s, faster than the other at {{chemical}} km/s. It is still {{lead}} million km behind and catches up around day {{day}}.",
+          "ahead": "The ion ship is {{lead}} million km ahead, flies at {{v}} km/s and is still pushing. It has used {{kg}} kg of xenon.",
+          "over": "The xenon tank is empty. At {{v}} km/s the ion ship is {{times}} times as fast as the other. For that speed the chemical engine would have needed {{need}} t of propellant."
+        }
+      },
+      "chart": {
+        "axis_speed": "Speed, km/s",
+        "axis_day": "Days since the start",
+        "caught": "caught up",
+        "chemical": "chemical",
+        "ion": "ion",
+        "caption": "The chemical engine gives all its speed on the first day. The ion engine adds a little every day, and ever a bit more as the ship gets lighter. Only long after it is as fast does it catch up with the other."
+      },
+      "trick": {
+        "axis_thrust": "Push, mN",
+        "axis_exhaust": "Exhaust speed, km/s",
+        "caption": "Always 2325 W, from 400 to 2500 V, in this model: the faster the jet, the weaker the push."
+      },
+      "sweet": {
+        "fast": "A spacecraft pushes itself off from what it throws backwards. The faster it throws, the more speed it gains from each kilogram. The chemical engine throws at about 3 km/s, Dawn’s ion engine at 31 km/s on average. That is why the ion ship gets ten times as fast on the same amount of propellant. In empty space what counts in the end is not how hard an engine pushes but how fast it throws.",
+        "weak": "The push is weak for the same reason. A fast jet costs a lot of energy, and here that comes from solar cells, not from the propellant. At the same power a faster jet therefore pushes more weakly: 114 mN at 500 V, 68 mN at 2500 V. At 500 V the ion ship catches up with the other as early as day 311 but reaches only 8.9 km/s. At 2500 V it takes until day 538, but ends at 19.8 km/s.",
+        "earth": "An ion engine cannot lift off from the Earth: its push does not carry even 10 grams. For the chemical engine’s 489 N, an ion beam like this one would need some 12 million watts. Dawn, too, first had to be carried into space by an ordinary rocket."
+      },
+      "model": {
+        "intro": "In the engine each xenon atom loses an electron and is then positively charged. Between two fine grids there is a voltage that pulls the ion backwards. A second beam adds the electrons again; otherwise the ship would charge up and draw the ions back.",
+        "ion": "This is how fast an ion is once it has fallen through the voltage: all the electric energy turns into motion. At 1100 V it is 40.2 km/s.",
+        "thrust": "The push is the mass of the ions per second times their speed. The current says how many ions there are, and the power limits it. The factor γ takes off what the beam loses because it spreads and some of the ions carry a double charge.",
+        "exhaust": "In this model about a fifth of the xenon escapes without ever having been an ion. For the ship, what counts is therefore an average exhaust speed of only 30.7 km/s.",
+        "fitted": "Two numbers are fitted: ε = 221 V and η = 0.796. With them the push and the consumption of Dawn’s engine at its highest level come out right, 92.7 mN and 3127 s in NASA’s table. We take them as the same everywhere, even where the engine never ran.",
+        "jet": "The same seen from the energy: Pₛ is the useful power in the jet, here 1414 W. Current times voltage would be 1936 W; the rest does nothing for the push, because the beam spreads and some xenon leaves slowly. At the same useful power, twice as fast means half as strong.",
+        "rocket": "The rocket equation says how much speed the ship has gained when its mass has fallen from m₀ to m. The push does not appear in it. Here it comes to 13.2 km/s, with the chemical engine to 1.31 km/s.",
+        "dawn": "By June 2018 the real Dawn had used about 416 kg of xenon and with it changed its speed by almost 11.5 km/s, all changes added up. For that the engine ran 51,250 hours, almost six years. On as much xenon our model comes to 12.8 km/s in 4.4 years, because it always has full power. Far from the Sun, solar cells give less. For 11.5 km/s a chemical engine would have needed some 33 tonnes of propellant in this model.",
+        "to_staging": "What the rocket equation demands at a launch from the Earth is shown by",
+        "to_lightsail": "Without any propellant at all pushes"
+      },
+      "computed": {
+        "way": "The consumption per second stays the same, so the mass falls evenly. The way then follows from the rocket equation in closed form, without small time steps. Once the tank is empty, the ship flies on at the same speed.",
+        "solved": "The day on which both are equally fast comes from the rocket equation turned round: day 196. The day of catching up is found by halving: day 390. Both ships are then 44 million kilometres away. The chemical engine is the R-4D, which steered the attitude of the Apollo spacecraft, with 489 N and a specific impulse of 312 s, that is 3.06 km/s.",
+        "left_out": "The Sun is left out. Dawn needed its push mostly to climb away from it and to slow down at Vesta and Ceres. The solar panels are missing too, which a chemical ship would not have to carry, and so are the fuel of the small steering thrusters (hydrazine on Dawn) and the wear of the grids. Whether an engine can manage so much current at 400 V or stand 2500 V, the model does not check."
+      },
+      "symbols": {
+        "vi": "speed of an ion",
+        "e": "charge of an ion, one elementary charge",
+        "V": "voltage between the grids",
+        "M": "mass of a xenon atom",
+        "T": "push",
+        "gamma": "share of the push that is left, 0.958",
+        "I": "current of the ions in the beam",
+        "P": "electric power of the engine",
+        "eps": "cost of making the ions, 221 V",
+        "ve": "average exhaust speed",
+        "eta": "share of the xenon that leaves as ions, 0.796",
+        "Ps": "useful power in the jet, T·vₑ/2",
+        "v": "speed gained",
+        "m0": "mass at the start, with a full tank",
+        "m": "mass at the moment",
+        "s": "way since the start",
+        "t": "time since the start",
+        "mdot": "mass used per time"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "iondrive_vi": "speed of an ion",
+        "iondrive_e": "charge of an ion, one elementary charge",
+        "iondrive_V": "voltage between the grids",
+        "iondrive_M": "mass of a xenon atom",
+        "iondrive_T": "push",
+        "iondrive_gamma": "share of the push that is left, 0.958",
+        "iondrive_I": "current of the ions in the beam",
+        "iondrive_P": "electric power of the engine",
+        "iondrive_eps": "cost of making the ions, 221 V",
+        "iondrive_v": "speed gained",
+        "iondrive_ve": "average exhaust speed",
+        "iondrive_m0": "mass at the start, with a full tank",
+        "iondrive_mdot": "mass used per time",
+        "iondrive_t": "time since the start",
+        "iondrive_vc": "speed of the chemical ship after its burn",
+        "iondrive_Isp": "specific impulse of the chemical engine",
+        "iondrive_g0": "standard gravity, 9.80665 m/s²",
+        "iondrive_m1": "mass with an empty tank"
+      },
+      "cases": {
+        "iondrive": {
+          "ion": {
+            "title": "An ion at 1100 V: 40.2 km/s",
+            "setting": "Dawn’s engine at 1100 V.",
+            "reads": "The speed of a xenon ion that has fallen through the voltage.",
+            "why": "It decides how sparing the engine is. The textbook writes the same formula with rounded constants, so the values differ by 0.04 %."
+          },
+          "nstar": {
+            "title": "Dawn’s engine: 92.7 mN",
+            "setting": "1100 V and 2325 W, the highest level.",
+            "reads": "The push, compared with the engine’s table.",
+            "why": "The current of 1.76 A is fitted, the formula for the push is not. It meets the value to 0.5 %."
+          },
+          "xips": {
+            "title": "Another engine: 165 mN",
+            "setting": "1200 V and 3 A in the beam; for that the model needs 4263 W.",
+            "reads": "The push, compared with that of the XIPS engine of communications satellites.",
+            "why": "Nothing in the model was fitted to this engine. Even so the push agrees to 0.5 %."
+          },
+          "leg": {
+            "title": "Dawn’s first 270 days of thrust: 1.81 km/s",
+            "setting": "Dawn with 1218 kg at the start, 270 days at full thrust.",
+            "reads": "The speed gained, compared with the flight. The engine ran on 270 days, 85 % of the first phase of the flight.",
+            "why": "Here the model has to meet a real flight. The consumption fits too: 70 kg in the model, less than 72 kg for Dawn."
+          },
+          "chemical": {
+            "title": "The same ship, chemical: 1.31 km/s",
+            "setting": "1218 kg, 425 kg of them propellant, on the first day.",
+            "reads": "The chemical ship’s speed after its burn.",
+            "why": "It is the speed the ion ship is measured against. It follows from the rocket equation and the R-4D’s specific impulse."
+          },
+          "level": {
+            "title": "Equally fast on day 196",
+            "setting": "Both ships like Dawn, on day 196.",
+            "reads": "The day on which the ion ship is as fast as the chemical one.",
+            "why": "From this day on the ion ship gains on the other. No source names it; we derive it from the two engines.",
+            "step": "The rocket equation solved for the mass used: for 1.31 km/s, 51 kg of xenon must be gone. At 0.26 kg a day that takes 196 days."
+          }
+        }
+      }
+    }
+  }
+}

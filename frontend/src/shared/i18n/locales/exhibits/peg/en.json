@@ -1,0 +1,114 @@
+{
+  "experiments": {
+    "peg": {
+      "at": {
+        "peg": "A pendulum swings in front of a wall. Below its pivot sits a peg: each time the string swings through the vertical, the peg catches it, and the bob swings on round a smaller circle about the peg.",
+        "height": "The path is different, the height is not: the bob rises exactly to the line it was let go from. Set the peg low enough and it cannot – it swings right over, or the string goes slack."
+      },
+      "refused": "The peg has to sit between the pivot and the bob.",
+      "view": "The pendulum, the peg and, dashed, the height the bob was let go from; the peg can be moved with a finger",
+      "play": {
+        "title": "Let the pendulum go",
+        "hint": "Drag the peg up or down, or pick one of the three cases below.",
+        "drag_hint": "Or take the bob with the mouse or a finger, pull it out and let go.",
+        "let_go": "Let go",
+        "outcome_same_height": "At the peg the bob rises exactly as high as on the other side.",
+        "outcome_slack": "Too much swing for the small circle, too little to go over: the string goes slack.",
+        "outcome_over_the_top": "Swing enough: the bob goes right over the peg.",
+        "events": {
+          "caught": "The peg catches the string.",
+          "released": "The string comes off the peg.",
+          "slack": "The string goes slack: the bob flies free.",
+          "taut": "The string jerks taut.",
+          "over_the_top": "Over the top: the string winds round the peg.",
+          "wound": "In flight the string has passed over the peg: it stays wound round it."
+        }
+      },
+      "figures": {
+        "height": "Height let go from",
+        "radius": "Small circle",
+        "loop": "Needed to go over",
+        "slack": "Slack from a height of",
+        "reached": "Reached at the peg, computed"
+      },
+      "change": {
+        "title": "Change the exhibit",
+        "hint": "Every change lets the bob go again.",
+        "start": "Swing when let go",
+        "peg": "Depth of the peg",
+        "peg_hint": "How far below the pivot the peg sits.",
+        "length": "Length of the string"
+      },
+      "model": {
+        "intro": "The string always pulls across the bob's motion. It turns the bob, but does no work: whatever motion the bob has, it has from its fall alone.",
+        "energy": "So its speed depends only on how far it is below the height it was let go from – whichever circle it is on. At the top, where it turns, it is back at that height.",
+        "pull": "A string can only pull. Above the peg it has to hold the bob on its circle, and gravity helps; is the bob too slow there, the string would have to push – it goes slack, and the bob flies free until the string is taut again."
+      },
+      "symbols": {
+        "v": "the bob's speed",
+        "z": "its height above the lowest point",
+        "h": "the height it was let go from",
+        "g": "gravitational acceleration, 9.81 m/s²",
+        "f": "the string's pull",
+        "r": "the small circle's radius: the string's length less the peg's depth",
+        "phi": "the angle round the peg, from below",
+        "z_slack": "the height at which the string goes slack"
+      },
+      "sweet": {
+        "height": "The path changes, the height does not: the energy remembers where the bob came from. That is how Galileo showed that a ball rolling down a ramp rises as high again on any ramp opposite.",
+        "loop": "It goes over the peg when let go from at least two and a half radii of the small circle: at the top it must still be fast enough for the string to pull.",
+        "slack": "In between, the string goes slack at this height.",
+        "now": "Here the bob was let go {{h}} cm above the lowest point; going over would take {{loop}} cm.",
+        "cases": {
+          "same_height": "Same height",
+          "slack": "Slack string",
+          "over_the_top": "Over the top"
+        }
+      },
+      "computed": {
+        "system": "Three motions, an equation each: the pendulum round the pivot, the shorter one round the peg, and free flight while the string is slack. The engine steps on with the Runge–Kutta method a millisecond at a time and finds each switch – the peg catching, the string coming off, going slack, jerking taut – within its step by halving, so that it happens exactly where it belongs.",
+        "gravity": "gravity, which alone acts in free flight"
+      }
+    },
+    "checks": {
+      "cases": {
+        "peg": {
+          "same_height": {
+            "title": "As high on both sides",
+            "setting": "A 1 m string, the peg 50 cm below the pivot, let go at 30°; for six seconds.",
+            "reads": "The string pulls across the motion and does no work: round the peg the bob rises again to the height L(1 − cos θ₀) it was let go from.",
+            "why": "Checks that the peg, catching the string, keeps the bob's speed and not its angular velocity: 13.3975 cm high. The page reads the bob every millisecond, and the turning point lies between two readings: hence the deviation of 2 · 10⁻⁷."
+          },
+          "period": {
+            "title": "The period on two circles",
+            "setting": "As above: a 1 m string, the peg 50 cm down, let go at 30°; timed from the first to the fourth time the peg catches the string.",
+            "reads": "Out, the bob swings half a period on the whole string, back half a period round the peg, each at its own amplitude.",
+            "why": "Checks both equations of motion and the switches between them, which the page finds within its step: 1.755778 s, to 10⁻⁹. K is summed here as an integral, not by the arithmetic-geometric mean as in the engine.",
+            "step": "The first source gives ω = √(g/L), the second the pendulum's equation in the time ω·t and its period 4K, the third K. Half a period in seconds is thus 2√(ℓ/g)·K(sin(α/2)): once with ℓ = L and α = θ₀, once with ℓ = r and the amplitude φ₀ that reaches the same height round the peg."
+          },
+          "loop": {
+            "title": "How deep the peg must be for the bob to loop",
+            "setting": "A 1 m string, let go from the horizontal, the peg 60 cm down: at the edge. The edge is found by halving between 55 and 65 cm.",
+            "reads": "At the top of the small circle the string must still pull. With the speed from the starting height that means h ≥ 5r/2; from the horizontal, h = 1 m, so r ≤ 40 cm, the peg at least 60 cm down.",
+            "why": "Checks the loop in the time loop itself, not the page's formula: from 59.99999 cm. With the peg a hair higher the string would be slack at the top only for an instant, shorter than a step; the page does not see that, hence the deviation of 2 · 10⁻⁷.",
+            "step": "The source gives the string's pull, mg(3cos θ − 2cos θ_m), for a pendulum turning at θ_m. Round the peg the radius is r, and the starting height stands in for cos θ_m: 1 − h/r. At the top, cos θ = −1, the pull is mg(2h/r − 5)."
+          },
+          "slack": {
+            "title": "Where the string goes slack",
+            "setting": "A 1 m string, the peg 55 cm down, let go from the horizontal: the case “Slack string”.",
+            "reads": "The string goes slack where its pull falls to zero: v²/r + g·cos φ = 0. With the speed from the starting height that is at the height (r + 2h)/3.",
+            "why": "Checks where the page lets the free flight begin: 81.6667 cm above the bottom, to 10⁻⁹, since the page finds the moment within its step.",
+            "step": "The source gives the pull mg(3cos θ − 2cos θ_m) for a pendulum turning at θ_m. Round the peg the starting height stands in for cos θ_m: 1 − h/r. Set to zero, that gives cos φ = 2(1 − h/r)/3, and the height r(1 − cos φ) = (r + 2h)/3."
+          }
+        }
+      },
+      "symbols": {
+        "r_small": "radius of the small circle: the string's length less the peg's depth",
+        "phi_peg": "angle round the peg, from below",
+        "phi0_peg": "amplitude round the peg",
+        "pull": "the string's pull",
+        "depth": "depth of the peg below the pivot"
+      }
+    }
+  }
+}

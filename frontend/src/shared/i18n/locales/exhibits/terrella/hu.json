@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "terrella": {
+      "at": {
+        "globe": "Egy kis fémgömb, benne mágnessel, egy nagy, ritka gázzal töltött üveggömbben áll.",
+        "stream": "Gombnyomásra egy feszültség elektronokat küld a gömb felé: mesterséges napszelet. Ahol a gömb közelében a gázba ütköznek, az világít: a pólusok körül, sarki fény kicsiben.",
+        "magnet": "Ha az északi pólusnál megváltoztatjuk a mágneses mezőt, a fény is vele vándorol."
+      },
+      "play": {
+        "title": "Elektronok a terrellán",
+        "hint": "Az elektronok balról jönnek. Tegye a mágnest erősebbé vagy gyengébbé, az elektronokat gyorsabbá vagy lassabbá, és döntse meg a mágnest: hol csapódnak be most?",
+        "side_view": "A gömb oldalról, a mágnes erővonalaival, Störmer tiltott gyűrűjével és a közeledő elektronokkal; becsapódások: {{struck}}",
+        "pole_view": "A becsapódások az északi pólus fölül és a déli pólus alól nézve",
+        "caption": "Balra oldalról: az elektronok balról, az erővonalak színesen, Störmer tiltott gyűrűje szaggatottan. Jobbra a becsapódások az északi pólus fölül és a déli pólus alól nézve, a 30° és 60° szélességi körökkel és Störmer szélességével szaggatottan. Az elektronok sokkal lassabban repülnek, mint a valóságban.",
+        "north": "Északi pólus",
+        "south": "Déli pólus",
+        "restart": "Újrakezdés",
+        "field": "Mágneses mező a gömb egyenlítőjén",
+        "field_hint": "Az oldal 34 mT-val indul. Az erősebb mágnes a pólusok felé szorítja a becsapódásokat.",
+        "energy": "Az elektronok energiája",
+        "energy_hint": "Az oldal 1 keV-vel indul, ez nagyjából 19 000 km másodpercenként. A lassabb elektronok jobban eltérülnek.",
+        "tilt": "A mágnes dőlése",
+        "tilt_hint": "Pozitív értéknél az északi pólus az elektronok felé dől, negatívnál el tőlük.",
+        "status": {
+          "flying": "Úton lévő elektronok: {{sent}}, még nincs becsapódás.",
+          "struck": "Elektronok: {{sent}}, ebből a gömböt eltalálta: {{struck}}. Egyik sem került az egyenlítőhöz közelebb, mint {{lowest}}° szélesség. Störmer határa: {{limit}}°.",
+          "open": "Elektronok: {{sent}}, ebből a gömböt eltalálta: {{struck}}, a legalacsonyabb {{lowest}}° szélességnél. A mágnes olyan gyenge, hogy Störmer egyetlen szélességet sem zár ki."
+        },
+        "gyro": "Girációs sugár az egyenlítőn",
+        "stormer": "Störmer-hossz",
+        "limit": "Störmer határa",
+        "lowest": "Legalacsonyabb becsapódás",
+        "sent": "Elektronok",
+        "struck": "Becsapódások"
+      },
+      "chart": {
+        "label": "A becsapódások mágneses szélesség szerint (összesen: {{count}})",
+        "axis": "Mágneses szélesség: dél balra, észak jobbra",
+        "caption": "Hány elektron csapódik be melyik mágneses szélességnél, 3°-os sávokban; szaggatottan Störmer határa északon és délen."
+      },
+      "model": {
+        "intro": "A mágneses mező oldalra nyomja az elektront, sosem előre vagy hátra: az irányát változtatja meg, a sebességét nem. Az oldal minden elektront végigkövet a pályáján.",
+        "path": "A repülés iránya az út mentén annál jobban fordul, minél erősebb a pályára merőleges mező és minél kisebb az impulzus. 1 keV-nél γ = 1,002: alig van még relativitás.",
+        "dipole_intro": "A gömbön kívül a benne lévő mágnes úgy hat, mint egy dipólus a közepén.",
+        "dipole": "Egy dipólus mezeje. A gömb egyenlítőjén erőssége B₀, a pólusain ennek kétszerese. Az oldal a mágnest B₀-val adja meg: a 34 mT 42,5 A·m² nyomatéknak felel meg.",
+        "gyro_intro": "Egyenletes mezőben az elektron körpályán futna.",
+        "gyro": "A girációs sugár, ennek a körnek a sugara. 1 keV-nél és 34 mT-nál a gömb egyenlítőjén 3,1 mm, a pólusain ennek fele.",
+        "stormer_intro": "Carl Størmer kiszámította, hová juthatnak el egy dipólus mezejében a nagyon messziről érkező töltött részecskék. Az a hossz, amelyen ez múlik, ma az ő nevét viseli.",
+        "stormer": "A Störmer-hossz és Störmer határa: a nagyon messziről érkező elektron a λ mágneses szélességnél sosem kerül r-nél közelebb a középponthoz. A tiltott tartomány egy gyűrű az egyenlítő körül. Az oldalon C_st = 20 cm, a gömb sugarának négyszerese; a gyűrű az egyenlítőnél 8,3 cm-ig ér, és 42,3° szélességnél éri el a gömböt.",
+        "rings": "Ezért az elektronok csak Störmer szélességétől északra és délre érik el a gömböt. Az oldal első 3000 elektronjából 40 csapódik be, 19 északon és 21 délen, mind 43,6° és 64,5° szélesség között; a többi továbbrepül. Mivel mind ugyanarról az oldalról jönnek, ezeken a sávokon belül foltokban érkeznek.",
+        "tilt": "Ha a mágnest 30°-kal az elektronok felé döntjük, 3000-ből 7 csapódik be, mind északon 68° és 71° között; ha elfelé, 9, mind délen. A gyenge mágnes gyors elektronokkal (5 mT, 5 keV) semmit sem zár ki: ekkor 3000-ből 402 csapódik be, egészen az egyenlítőig."
+      },
+      "computed": {
+        "system": "Az oldal gömbsugárban számol, a mezőt B₀ egységében. Ekkor egy pálya csak egyetlen számtól függ, κ = a/r_g0-tól, a gömb sugarától girációs sugárban az egyenlítőn (1 keV-nél és 34 mT-nál 15,9), valamint a mágnes dőlésétől.",
+        "boris": "Egy lépés Boris szerint, ahogy a plazmafizika részecskeprogramjaiban: az irányt elforgatja, majd az elektron h-val továbblép. Elektromos mező nélkül a lépés tiszta forgatás; a sebesség az utolsó jegyekig változatlan marad.",
+        "step": "A h lépés a kettő közül a rövidebb: az irány lépésenként legfeljebb 0,1 rad-dal fordul, és h legfeljebb a középponttól mért távolság 2 %-a. A forgatás az előző és a mostani lépés h̄ átlagával történik. Csak a mostani lépés hosszával Störmer megmaradó mennyisége elvándorolt, míg elektronok ott nem csapódtak be, ahol Störmer ezt kizárja.",
+        "integral": "Störmer megmaradó mennyisége: a mágnes tengelye körüli impulzusmomentum a mező részével együtt. A lépések minden becsapódásnál fél százalékon belül tartják.",
+        "stream": "Az elektronok a középponttól 16 gömbsugárnyira balra indulnak, mind azonos energiával, irányuk legfeljebb 5,7°-kal tér el az áramlásétól, egy az áramlásra merőleges ablakból, amely a Störmer-hosszal együtt nő. A távolabbról induló elektronok nem érik el a gömböt; az oldal el sem indítja őket. Minden elektron saját kezdőértékből húzza véletlenszámait, így az n-edik elektron mindig ugyanúgy repül.",
+        "left_out": "Kimarad: a gáz, a fénye és a kisülés, amely az elektronoknak az energiájukat adja (itt egyszerűen megkapják, ahelyett hogy egy mező gyorsítaná őket); az elektronok és ionok elektromos mezeje és tértöltése; az ütközések, amelyek a valódi üveggömbben eltérítik őket; hogy a valódi gömbben a mágnes nem pont. Feltételezve, mivel a felépítés nincs közzétéve: 10 cm átmérőjű gömb, 34 mT az egyenlítőjén, 1 keV-es elektronok."
+      },
+      "sweet": {
+        "trick": "A trükk: a mező a gömb egyenlítőjét egy gyűrűvel veszi körül, amelybe kívülről egyetlen elektron sem juthat be. Csak a pólusok közelében, ahol az erővonalak befutnak a gömbbe, jutnak át.",
+        "numbers": "Minél erősebb a mágnes és minél lassabbak az elektronok, annál nagyobb a Störmer-hossz, és annál közelebb van a határ a pólusokhoz: 60 mT-nál 50,8°, 0,25 keV-es elektronokkal 58,3°; 17 mT-nál és 1 keV-nél csak 24,9°.",
+        "energy": "{{kev}} keV",
+        "latitude": "Störmer határa",
+        "field": "Mágneses mező az egyenlítőn",
+        "yours": "Az Ön mágnese",
+        "caption": "Störmer határa a mágnes erőssége szerint, 0,25, 1 és 5 keV-es elektronokra; függőlegesen az Ön beállítása."
+      },
+      "symbols": {
+        "v_hat": "az elektron repülési iránya, egységvektor",
+        "s": "a pálya mentén megtett út",
+        "q": "az elektron töltése, −e",
+        "p": "az elektron impulzusa",
+        "B": "mágneses mező",
+        "gamma": "Lorentz-tényező",
+        "m": "az elektron tömege",
+        "v": "sebesség",
+        "c": "fénysebesség",
+        "EK": "mozgási energia",
+        "mu0": "mágneses állandó",
+        "r": "hely, a gömb középpontjától",
+        "M": "a mágnes mágneses nyomatéka",
+        "B0": "mező a gömb egyenlítőjén",
+        "a": "a gömb sugara",
+        "rg": "girációs sugár",
+        "B_abs": "a pályára merőleges mező erőssége",
+        "Cst": "Störmer-hossz",
+        "rg0": "girációs sugár a B₀ mezőben",
+        "r_abs": "távolság a középponttól",
+        "lambda": "mágneses szélesség",
+        "u": "repülési irány a forgatás előtt és után",
+        "x": "hely, gömbsugárban",
+        "b": "mező az x helyen, B₀ egységében",
+        "kappa": "a gömb sugara girációs sugárban az egyenlítőn, a/r_g0",
+        "h": "a lépés hossza",
+        "h_bar": "az előző és a mostani lépés átlaga",
+        "p_phi": "impulzusmomentum a mágnes tengelye körül, a mező részével együtt",
+        "rho": "távolság a mágnes tengelyétől",
+        "v_phi": "a repülési irány tengely körüli része"
+      }
+    },
+    "checks": {
+      "cases": {
+        "terrella": {
+          "gyroradius": {
+            "title": "A girációs sugár az egyenlítőn: 3,138 mm",
+            "setting": "Az oldal induláskor: 34 mT a gömb egyenlítőjén, 1 keV-es elektronok.",
+            "reads": "Relativisztikus részecskékre r_c = p⊥/(|q|·B) = γ·m·v⊥/(|q|·B), γ a Lorentz-tényező; ez a lassúakra is érvényes. A mozgási energia a teljes γ·m·c² energia mínusz az m·c² nyugalmi energia. Az elektron tömege: 9,1093837139 · 10⁻³¹ kg.",
+            "why": "Az oldalon látható girációs sugarat ellenőrzi, amelyből κ-t képzi. Kézzel: γ = 1 + 1 keV/(m·c²) = 1,00196, v = c·√(1 − 1/γ²) = 18,728 Mm/s, r = γ·m·v/(e·B) = 3,138 mm."
+          },
+          "dipole": {
+            "title": "A mező a gömbön 50° szélességnél: 56,49 mT",
+            "setting": "A mágnes 30°-kal az elektronok felé döntve; a mező a gömbön 50° mágneses szélességnél.",
+            "reads": "Egy dipólus mezeje B = μ₀/(4π)·[3r(m·r)/r⁵ − m/r³]; ha a nyomaték a z-tengelyen fekszik, egyszerűbben H = |m|/(4π·r³)·(2·cos θ·r̂ + sin θ·θ̂).",
+            "why": "Azt a mezőt ellenőrzi, amellyel minden pálya minden lépése számol, egy minden tengelytől távoli helyen. Kézzel: az egyenlítőn B₀ = μ₀M/(4πa³) = 34 mT, a pólustól θ = 40°-nál B = B₀·√(4·cos²40° + sin²40°) = 34 mT · 1,6614 = 56,49 mT."
+          },
+          "stormer": {
+            "title": "A Störmer-hossz: 19,96 cm",
+            "setting": "Az oldal induláskor.",
+            "reads": "A C_st = √(M·q·μ₀/(4π·γ·m·v)) tényező hossz dimenziójú, neve Störmer-hossz; ez szabja meg, meddig ér a tiltott tartomány.",
+            "why": "Az oldal Störmer-hosszát ellenőrzi. Kézzel: M = 4π·a³·B₀/μ₀ = 42,5 A·m², γ·m·v = 1,7093 · 10⁻²³ kg·m/s, C_st = √(42,5 · 1,602 · 10⁻¹⁹ · 10⁻⁷/(1,7093 · 10⁻²³)) m = 19,96 cm, a gömb sugarának négyszerese."
+          },
+          "ring": {
+            "title": "A legalacsonyabb becsapódás: 43,59° Störmer 42,28°-ával szemben",
+            "setting": "Az oldal induláskor; az első 3000 elektron.",
+            "reads": "A nagy távolságból érkező részecske sosem juthat be egy belső tiltott tartományba, amelynek határa r = C_st·cos²λ/(1 + √(1 + cos³λ)), λ a mágneses szélesség, r a dipólus középpontjától mért távolság.",
+            "why": "A pályákat Störmer elméletével veti össze: egyetlen becsapódás sincs közelebb az egyenlítőhöz Störmer szélességénél, és az első 3000 elektron 40 becsapódása közül a legalacsonyabb 1,3°-kal fölötte van (3,1 %). 5 % megengedett, csak felfelé.",
+            "step": "A határ ott éri el a gömböt, ahol r = a: C_st·cos²λ/(1 + √(1 + cos³λ)) = a, C_st = 19,96 cm-rel és a = 5 cm-rel felezéssel megoldva λ = 42,28°. Hogy a legalacsonyabb becsapódás felülről megközelíti ezt a szélességet, azt a forrás nem írja; a határt adja meg."
+          },
+          "speed": {
+            "title": "A sebesség a leghosszabb repülés végén: 18,728 Mm/s",
+            "setting": "Az oldal induláskor; az első 3000 elektron leghosszabb repülése, 3161 lépés.",
+            "reads": "Elektromos mező nélküli, állandó mágneses mezőben a Lorentz-erő mindig merőleges a pályára, ezért a részecske sebessége állandó. A Boris-lépés: u′ = u + (u + u × h) × s, h = q′·B, s = 2h/(1 + h²), q′ = Δt·q/(2m).",
+            "why": "Azt ellenőrzi, hogy az oldal lépései nem változtatják meg a sebességet: 3161 lépés után az eltérés 4 · 10⁻¹⁴, az utolsó jegyek kerekítése. Kézzel: v = c·√(1 − 1/γ²) = 18,728 Mm/s.",
+            "step": "Elektromos mező nélkül a lépés így számol: (v_{k+1/2} − v_{k−1/2})/Δt = q/m·(v_{k+1/2} + v_{k−1/2})/2 × B; a változás merőleges a két sebesség összegére, így |v_{k+1/2}|² − |v_{k−1/2}|² = (v_{k+1/2} − v_{k−1/2})·(v_{k+1/2} + v_{k−1/2}) = 0. A forrás ezt nem írja le; a lépést adja meg."
+          }
+        }
+      },
+      "symbols": {
+        "terrella_rc": "girációs sugár",
+        "terrella_gamma": "Lorentz-tényező",
+        "terrella_m": "az elektron tömege",
+        "terrella_v": "az elektron sebessége",
+        "terrella_q": "az elektron töltése",
+        "terrella_B": "mágneses mező",
+        "terrella_EK": "mozgási energia",
+        "terrella_c": "fénysebesség",
+        "terrella_mu0": "mágneses állandó",
+        "terrella_M": "a mágnes mágneses nyomatéka",
+        "terrella_a": "a gömb sugara",
+        "terrella_theta": "szög a mágnes pólusától",
+        "terrella_B0": "mező a gömb egyenlítőjén",
+        "terrella_Cst": "Störmer-hossz",
+        "terrella_lambda": "mágneses szélesség",
+        "terrella_vk": "sebesség egy lépés előtt és után",
+        "terrella_dt": "időlépés"
+      }
+    }
+  }
+}

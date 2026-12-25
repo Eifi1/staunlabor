@@ -1,0 +1,187 @@
+{
+  "experiments": {
+    "launcher": {
+      "at": {
+        "machine": "Dos ruedas, separadas por el ancho de una pelota, giran una contra otra. Una pelota empujada entre ellas queda atrapada por ambas llantas y sale disparada por delante.",
+        "throw": "Si las dos ruedas giran igual de rápido, la pelota vuela recta. Si una gira más rápido, la pelota sale girando y en vuelo su trayectoria se curva: con las ruedas una al lado de la otra, hacia la izquierda o la derecha; con una encima de la otra, hacia arriba o hacia abajo.",
+        "pitching": "Así funcionan las máquinas lanzadoras de béisbol: las velocidades de las dos ruedas fijan lo rápido que vuela la pelota y cuánto gira."
+      },
+      "flight_view": "El lanzamiento visto desde arriba (arriba) y de lado (abajo), con la máquina ampliada a la izquierda de cada vista. Continua: la pelota con el efecto de las ruedas; discontinua: el mismo lanzamiento sin efecto.",
+      "trick_view": "A través de la pelota, de la primera llanta (abajo) a la segunda (arriba): lo rápido que avanza cada punto de la pelota",
+      "play": {
+        "title": "La máquina",
+        "hint": "Ajuste la velocidad de la llanta de cada rueda, ponga las ruedas una al lado de la otra o una encima de la otra, y lance. El ángulo, la altura y el aire se ajustan más abajo.",
+        "throw": "Lanzar",
+        "caption": "Arriba: desde arriba, con la izquierda del lanzador arriba. Abajo: de lado. Continua: con el efecto de las ruedas; discontinua: el mismo lanzamiento sin efecto. La línea transversal discontinua marca dónde se lee la desviación. Transversalmente al vuelo, la escala está estirada.",
+        "above": "Desde arriba",
+        "side": "De lado",
+        "layout": "Ruedas",
+        "layouts": {
+          "side": "Una al lado de la otra",
+          "stacked": "Una encima de la otra"
+        },
+        "wheel1": {
+          "side": "Llanta de la rueda izquierda",
+          "stacked": "Llanta de la rueda inferior"
+        },
+        "wheel2": {
+          "side": "Llanta de la rueda derecha",
+          "stacked": "Llanta de la rueda superior"
+        },
+        "wheel_hint": "Lo rápido que se mueve cada llanta donde agarra la pelota. 10 m/s son 36 km/h.",
+        "distance": "Leer la desviación a",
+        "distance_hint": "A lo largo del suelo, desde la máquina.",
+        "phase": {
+          "ready": "Listo. Lance la pelota.",
+          "flying": "En vuelo: {{t}} s.",
+          "done": "En el suelo tras {{t}} s, a {{landing}} m de la máquina."
+        },
+        "verdict": {
+          "straight": "Recta: las dos llantas van igual de rápido, la pelota no gira y vuela como sin efecto.",
+          "airless": "Nada se curva: sin aire el efecto no tiene contra qué empujar, y la pelota vuela como sin efecto.",
+          "right": "Hacia la derecha, hacia la rueda más lenta: a {{distance}} m la pelota está {{bend}} cm a la derecha del lanzamiento sin efecto.",
+          "left": "Hacia la izquierda, hacia la rueda más lenta: a {{distance}} m la pelota está {{bend}} cm a la izquierda del lanzamiento sin efecto.",
+          "floats": "Flota: la rueda inferior es más rápida y le da efecto hacia atrás. A {{distance}} m está {{bend}} cm más alta que sin efecto.",
+          "dives": "Cae en picado: la rueda superior es más rápida y le da efecto hacia delante. A {{distance}} m está {{bend}} cm más baja que sin efecto.",
+          "short": "La pelota cae antes de {{distance}} m. Lea la desviación más cerca de la máquina, o lance más alto o más rápido."
+        }
+      },
+      "figures": {
+        "launch": "Velocidad al lanzar",
+        "spin": "Efecto, vueltas por segundo",
+        "spin_factor": "Factor de giro S",
+        "lift": "Fuerza de Magnus al lanzar, del peso",
+        "landing": "Cae tras",
+        "bend": "Desviación a la distancia",
+        "short": "cae antes",
+        "drag": "Resistencia al lanzar, por masa",
+        "lift_accel": "Fuerza de Magnus al lanzar, por masa",
+        "top": "Punto más alto",
+        "flight": "Tiempo en el aire",
+        "plain_landing": "Sin efecto cae tras"
+      },
+      "chart": {
+        "hint_side": "La trayectoria vista desde arriba: cuánto a la derecha, frente a cuánto a lo largo del suelo, con efecto y sin él. Negativo es a la izquierda.",
+        "hint_stacked": "La trayectoria vista de lado: la altura frente a cuánto a lo largo del suelo, con efecto y sin él.",
+        "ahead": "A lo largo del suelo",
+        "across": "Hacia la derecha",
+        "height": "Altura",
+        "spin": "Con efecto",
+        "plain": "Sin efecto",
+        "read": "se lee aquí"
+      },
+      "change": {
+        "title": "Cambiar el lanzamiento",
+        "hint": "El ángulo y la altura de la máquina, y el aire. Sin aire la pelota sigue girando, pero nada se curva.",
+        "elevation": "Ángulo del lanzamiento",
+        "elevation_hint": "Sobre la horizontal. 0° lanza en horizontal.",
+        "height": "Altura de la máquina",
+        "height_hint": "Donde la pelota la deja, sobre el suelo.",
+        "air": "Densidad del aire",
+        "air_hint": "{{sea}} kg/m³ es el aire de Nathan, cerca del nivel del mar; más arriba es más ligero. 0 es el vacío."
+      },
+      "model": {
+        "intro": "La página calcula una pelota de béisbol lanzada por dos ruedas en dos partes: el lanzamiento desde las llantas, en forma cerrada, y luego el vuelo, paso a paso.",
+        "contact": "La pelota rueda sobre las dos llantas sin deslizar: donde toca una llanta, su superficie se mueve tan rápido como ella. Si gira a ω, un lado se mueve a v + rω y el otro a v − rω. Así sale a la media de las llantas y gira a su diferencia dividida por su diámetro.",
+        "factor": "Cuánto cuenta el giro frente a la velocidad lo dice el factor de giro S. A partir de las llantas es su diferencia dividida por su suma: el tamaño de la pelota se cancela. Con una rueda parada, S = 1.",
+        "drag": "En vuelo el aire frena la pelota, en contra de su movimiento y con el cuadrado de su velocidad.",
+        "magnus": "Una pelota que gira además es empujada de través a su trayectoria, en ángulo recto con su movimiento y con su eje: la fuerza de Magnus. Apunta del lado de la pelota junto a la llanta más rápida al lado junto a la más lenta, así que la pelota se curva hacia la rueda más lenta.",
+        "fit": "Cuánto vale C_L se ha medido. Nathan (2008) lanzó pelotas de béisbol con una máquina de dos ruedas y las filmó, con factores de giro de 0,09 a 0,6; de 0,1 a 0,3 sus valores siguen las dos rectas de Sawicki, Hubbard y Stronge (2003). Por encima de 0,6 la página prolonga la recta más allá de las mediciones.",
+        "ball": "La pelota es una pelota oficial de béisbol como la de Nathan, de 0,145 kg y 36,4 mm de radio; el aire tiene 1,23 kg/m³, también el suyo. Para la resistencia la página toma C_D = 0,35: Kagan y Nathan hallaron 0,346 para un lanzamiento, y entre 0,28 y 0,58 en miles."
+      },
+      "symbols": {
+        "v": "velocidad de la pelota al salir",
+        "v12": "velocidades de la primera y la segunda llanta",
+        "omega": "giro de la pelota (velocidad angular)",
+        "r": "radio de la pelota",
+        "S": "factor de giro",
+        "FD": "resistencia del aire",
+        "CD": "coeficiente de resistencia",
+        "rho": "densidad del aire",
+        "A": "sección de la pelota, πr²",
+        "FM": "fuerza de Magnus",
+        "CL": "coeficiente de sustentación",
+        "hats": "direcciones del eje de giro y del movimiento",
+        "m": "masa de la pelota",
+        "vec_v": "velocidad de la pelota",
+        "g": "aceleración de la gravedad, hacia abajo",
+        "vec_omega": "giro de la pelota, como vector a lo largo de su eje",
+        "vec_r": "posición de la pelota",
+        "t": "tiempo desde el lanzamiento"
+      },
+      "sweet": {
+        "intro": "El truco ocurre donde la pelota toca las llantas. Rueda sobre las dos a la vez, así que junto a cada llanta su superficie se mueve tan rápido como ella. A través de la pelota, la velocidad de sus puntos cambia de manera uniforme de una llanta a la otra: el centro recibe la media, y la diferencia la hace girar.",
+        "view_hint": "Cada flecha es lo rápido que avanza ese punto de la pelota; en discontinua, el cambio uniforme de una llanta a la otra. La flecha del medio es la velocidad con la que sale la pelota; lo inclinada que está la línea es su giro.",
+        "now": "Aquí las llantas van a {{v1}} y {{v2}} m/s: la pelota sale a {{v}} m/s y da {{turns}} vueltas por segundo. Su factor de giro es {{s}}, la diferencia de las llantas dividida por su suma.",
+        "faster": "Las dos llantas más rápidas en la misma proporción dan el mismo factor de giro y el mismo coeficiente de sustentación; la fuerza de Magnus crece entonces con el cuadrado de la velocidad. Aquí, al lanzar, es el {{share}} % del peso de la pelota.",
+        "air": "Ponga abajo la densidad del aire en 0: la pelota sigue girando, pero nada la empuja de lado, y vuela como sin efecto. La desviación es obra del aire."
+      },
+      "computed": {
+        "system": "El vuelo es un sistema de seis ecuaciones, la posición y la velocidad de la pelota en tres direcciones, con la gravedad, la resistencia del aire y la fuerza de Magnus:",
+        "motion": "La parte del giro transversal al movimiento fija en cada momento el factor de giro S, y con él C_L. El giro mismo se queda como lo dieron las ruedas.",
+        "steps": "Se resuelve con el método clásico de Runge-Kutta en pasos de 5 ms, en su navegador con los mismos pasos que en el motor de la página. Dónde la pelota llega al suelo y dónde pasa la distancia se halla dentro de su paso, partiendo el paso por la mitad cuarenta veces. Cada lanzamiento se vuela dos veces, con efecto y sin él; la desviación es lo separados que están los dos donde pasan la distancia.",
+        "check": "Las pruebas de la página contrastan el cálculo con las fuentes: el giro a partir de las llantas, derivado de la rodadura sin deslizamiento; la fuerza de Magnus y la resistencia al lanzar con las fórmulas de Nathan, el ajuste de Sawicki, Hubbard y Stronge y el coeficiente de resistencia de Kagan y Nathan; la desviación de un lanzamiento a 75 mph con 1800 vueltas por minuto tras 55 pies con la tabla de Nathan, 21 pulgadas, la página 21,3; y el alcance sin aire con la fórmula del libro de texto.",
+        "left_out": "Se deja fuera: el lento decaimiento del giro en vuelo; cómo cambia la resistencia con la velocidad y el giro; las costuras; el agarre de las ruedas, que aquí nunca desliza, y la pelota aplastada entre ellas; el viento. Por encima de un factor de giro de 0,6 la recta de C_L sigue más allá de las mediciones."
+      }
+    },
+    "checks": {
+      "cases": {
+        "launcher": {
+          "contact": {
+            "title": "Rodando sobre dos llantas: 21,86 vueltas por segundo",
+            "setting": "El inicio de la página: llantas a 30 y 20 m/s, las ruedas una al lado de la otra.",
+            "reads": "Al rodar sin deslizar, los puntos de contacto de un cuerpo se mueven como las superficies que tocan (Wikipedia, «Rolling»). En una máquina lanzadora de dos ruedas, la velocidad y el giro de la pelota los fijan las velocidades de las dos ruedas (Nathan 2008).",
+            "why": "Comprueba el giro con el que la página hace volar la pelota: (30 − 20)/(2 · 36,4 mm) = 137,4 por segundo, 21,86 vueltas.",
+            "step": "Los dos puntos de contacto están a un diámetro de distancia, transversales al lanzamiento. Si la pelota avanza a v y gira a ω, uno se mueve a v + rω y el otro a v − rω. Igualados a las llantas: v = (v₁ + v₂)/2 y ω = (v₁ − v₂)/(2r)."
+          },
+          "lift": {
+            "title": "La fuerza de Magnus al lanzar: 2,32 m/s²",
+            "setting": "El inicio de la página: la pelota sale a 25 m/s con un factor de giro de 0,2.",
+            "reads": "F_M = ½·C_L·ρ·A·v², en la dirección de ω̂ × v̂ (Nathan 2008), con C_L = 0,09 + 0,6·S por encima de S = 0,1 (Sawicki, Hubbard y Stronge, como lo dan Meyer y Bohn); esto describe de forma excelente las mediciones de Nathan de S = 0,1 a 0,3.",
+            "why": "Comprueba lo que el giro añade a la aceleración de la pelota en las ecuaciones de movimiento de la página al lanzar: C_L = 0,21, 2,317 m/s², alrededor de un cuarto de g."
+          },
+          "drag": {
+            "title": "La resistencia al lanzar: 3,86 m/s²",
+            "setting": "El inicio de la página: la pelota sale a 25 m/s.",
+            "reads": "F_D = ½·C_D·ρ·A·v², contra el movimiento (Nathan 2008); para una pelota de béisbol lanzada, Kagan y Nathan hallaron C_D = 0,346, y de 0,28 a 0,58 en casi 8000 lanzamientos.",
+            "why": "Comprueba la resistencia en las ecuaciones de movimiento de la página: con 0,346 serían 3,818 m/s². La página toma 0,35, el valor con dos cifras, así que sus 3,862 m/s² son un 1,2 % más, dentro de media unidad de su última cifra."
+          },
+          "table": {
+            "title": "El lanzamiento de Nathan: 21 pulgadas tras 55 pies",
+            "setting": "Un lanzamiento a 75 mph (33,5 m/s) con 1800 vueltas por minuto, S = 0,20: llantas a 40,39 y 26,67 m/s, una al lado de la otra, lanzado en horizontal desde 2 m; la desviación leída a 55 pies (16,76 m).",
+            "reads": "La tabla de Nathan da la desviación de un lanzamiento así tras 55 pies como 21 pulgadas, calculada con la resistencia de Adair y la sustentación de Sawicki, Hubbard y Stronge, y de acuerdo con las observaciones.",
+            "why": "Comprueba el vuelo de la página en su conjunto: su desviación tras 55 pies, 54,0 cm (21,3 pulgadas), frente a los 53,3 cm de la tabla, dentro de media pulgada, el redondeo de la tabla."
+          },
+          "vacuum": {
+            "title": "Sin aire: 56,87 m",
+            "setting": "Sin aire; llantas iguales a 25 m/s, así que sin giro; lanzada a 30° desde 1 m.",
+            "reads": "Un cuerpo lanzado a v y θ desde la altura y₀ cae tras d = (v·cos θ/g)·(v·sin θ + √((v·sin θ)² + 2g·y₀)) (Wikipedia, «Projectile motion»).",
+            "why": "Comprueba el vuelo calculado paso a paso y la caída hallada dentro de su paso: 56,87 m a lo largo del suelo."
+          }
+        }
+      },
+      "symbols": {
+        "launcher_v": "velocidad de la pelota al salir",
+        "launcher_r": "radio de la pelota",
+        "launcher_omega": "giro de la pelota",
+        "launcher_v12": "velocidades de las dos llantas",
+        "launcher_f": "vueltas por segundo",
+        "launcher_aM": "fuerza de Magnus por masa de la pelota",
+        "launcher_FM": "fuerza de Magnus",
+        "launcher_m": "masa de la pelota",
+        "launcher_CL": "coeficiente de sustentación",
+        "launcher_rho": "densidad del aire",
+        "launcher_A": "sección de la pelota",
+        "launcher_S": "factor de giro",
+        "launcher_aD": "resistencia por masa de la pelota",
+        "launcher_FD": "resistencia del aire",
+        "launcher_CD": "coeficiente de resistencia",
+        "launcher_d": "desviación tras 55 pies",
+        "launcher_x": "posición transversal al lanzamiento, con efecto y sin él",
+        "launcher_range": "alcance a lo largo del suelo",
+        "launcher_theta": "ángulo del lanzamiento sobre la horizontal",
+        "launcher_y0": "altura desde la que sale la pelota"
+      }
+    }
+  }
+}

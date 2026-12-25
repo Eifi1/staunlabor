@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/maglev";
 import { ExhibitFrame } from "./exhibit-frame";
 import { MaglevComputed, MaglevModel, MaglevTrick } from "./maglev-sections";
 import { ForceChart, SceneView } from "./maglev-views";
@@ -73,6 +74,7 @@ export function MaglevPage() {
   return (
     <ExhibitFrame
       exhibit="maglev"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.maglev.at.track")}</p>

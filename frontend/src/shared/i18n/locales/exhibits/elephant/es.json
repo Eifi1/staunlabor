@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "elephant": {
+      "view": "El elefante visto de lado, soplando hacia arriba por la trompa, con la pelota en el aire por encima",
+      "at": {
+        "blow": "Un elefante está de pie con la trompa levantada y sopla una corriente de aire constante hacia arriba, en vertical. A su lado hay una pelota hinchable de unos 15 cm de diámetro.",
+        "float": "Ponga la pelota en el extremo de la trompa y esta despega, sube un palmo y se queda allí, oscilando un poco. Dele un pequeño empujón y vuelve a su sitio."
+      },
+      "play": {
+        "title": "En la trompa",
+        "hint": "La pelota descansa sobre la trompa hasta que el aire la levanta. Cambie el aire, incline la trompa o empuje la pelota, y observe dónde la sostiene el aire y cuándo ya no puede.",
+        "hint_auto": "La trompa se inclina cada vez más, hasta que el aire ya no puede sostener la pelota; después la pelota se vuelve a colocar sobre la trompa.",
+        "push_left": "Empujar a la izquierda",
+        "push_right": "Empujar a la derecha",
+        "air": "Aire que sale de la trompa",
+        "air_hint": "{{flow}} m³ de aire por hora a través de la trompa",
+        "tilt": "Inclinación de la trompa",
+        "tilt_hint": "La trompa de la exposición no se inclina; aquí sí, para encontrar dónde cae la pelota.",
+        "auto": "Automático: inclinar hasta que caiga",
+        "auto_hint": "Inclina la trompa {{rate}}° por segundo desde la vertical hasta que la pelota cae del chorro de aire, y después la vuelve a colocar.",
+        "height": "Centro de la pelota sobre la trompa",
+        "air_at_ball": "Aire en la pelota",
+        "off_axis": "Distancia al eje del chorro",
+        "falls_at": "Estable hasta una inclinación de",
+        "resting": "Sobre la trompa: el aire no puede levantarla",
+        "floating": "Flotando",
+        "fallen": "Ha caído del chorro de aire"
+      },
+      "change": {
+        "title": "Modifique la exposición",
+        "hint": "Los valores reales de la exposición no están publicados; estos coinciden con lo que ve un visitante: una trompa de unos 10 cm de diámetro y una pelota de unos 15 cm, que flota a unos 30 cm de altura. Un cambio actúa de inmediato, sobre la pelota en el aire.",
+        "opening": "Abertura de la trompa",
+        "diameter": "Diámetro de la pelota",
+        "mass": "Masa de la pelota",
+        "coanda": "Succión lateral (modelo)",
+        "coanda_hint": "El único valor supuesto del modelo: qué parte de la succión del aire actúa lateralmente. Alrededor de 1 es lo que da la forma de una esfera; con 0, nada mantiene la pelota en el chorro."
+      },
+      "model": {
+        "intro": "Sobre la pelota actúan tres cosas: el aire que la empuja hacia arriba, el aire que la atrae hacia el chorro, y su peso menos el empuje de Arquímedes del aire que desplaza.",
+        "jet": "El aire sale de la trompa como un chorro que se ensancha al subir: más rápido en su eje, más lento hacia el borde, y unos 12 cm más ancho por cada metro.",
+        "momentum": "Lo que el chorro lleva hacia arriba, su cantidad de movimiento, sigue siendo lo que la trompa le dio. Así que, al ensancharse, el chorro se frena: el mismo empuje, más repartido.",
+        "lift": "La pelota nota el aire que cubre: la fuerza de arrastre de una esfera, con la velocidad del aire promediada sobre la sección transversal de la pelota.",
+        "weight": "Hacia abajo tira el peso, menos el peso del aire que desplaza la pelota, que en una pelota hinchable no es despreciable.",
+        "balance": "La pelota flota donde el empuje del aire vale exactamente eso.",
+        "side": "Fuera del eje, el aire pasa más rápido por el lado más cercano al centro, y el aire más rápido presiona menos (Bernoulli): la pelota es atraída de nuevo hacia el centro. Qué parte de ello actúa lateralmente es el único valor supuesto del modelo.",
+        "tilt": "Con la trompa inclinada, el peso se divide en dos: a lo largo del chorro lo soporta el empuje; transversalmente, la succión. La pelota se desplaza hacia el lado bajo hasta que ambas fuerzas se equilibran, o cae en cuanto la succión ya no puede."
+      },
+      "symbols": {
+        "u": "la velocidad del aire",
+        "r": "la distancia al eje del chorro",
+        "s": "la distancia desde la trompa a lo largo del eje",
+        "b": "la anchura del chorro",
+        "uc": "la velocidad en el eje",
+        "u0": "la velocidad del aire a la salida de la trompa",
+        "d": "la abertura de la trompa",
+        "k": "lo rápido que se ensancha el chorro",
+        "rho": "la densidad del aire",
+        "cd": "el coeficiente de arrastre de una esfera",
+        "f": "el empuje del aire",
+        "area": "la sección transversal de la pelota",
+        "m": "la masa de la pelota",
+        "v": "el volumen de la pelota",
+        "g": "la aceleración de la gravedad",
+        "cb": "la fracción de la succión que actúa lateralmente",
+        "phi": "la dirección hacia un punto de la sección transversal, medida desde el lado más cercano al eje",
+        "beta": "la inclinación de la trompa",
+        "fs": "la atracción lateral",
+        "w": "la velocidad del aire relativa a la pelota",
+        "p": "la posición de la pelota",
+        "mean": "la velocidad del aire en la pelota, promediada sobre su sección transversal",
+        "a": "el eje del chorro",
+        "n": "transversal al eje, hacia su lado bajo",
+        "y": "en vertical hacia arriba"
+      },
+      "computed": {
+        "system": "Cuatro ecuaciones diferenciales, la posición y la velocidad de la pelota en horizontal y en vertical, resueltas con el método de Runge–Kutta de cuarto orden cada 2 ms. Las integrales sobre la sección transversal de la pelota son sumas sobre 288 puntos, las mismas en las cifras y en su navegador, así que la pelota se detiene exactamente donde dicen las cifras.",
+        "inertia": "la masa de la pelota, más la mitad de la masa del aire que desplaza, que tiene que moverse con ella"
+      },
+      "sweet": {
+        "height": "Por qué se queda a su altura: más arriba, el chorro es más ancho que la pelota, así que la pelota capta menos de él y baja; más abajo capta más y sube. Flota donde el empuje se cruza con su peso, {{height}} cm por encima de la trompa, y oscila alrededor de ese punto {{bob}} veces por segundo mientras el aire la amortigua.",
+        "middle": "Por qué se queda en el centro: si se la aparta hacia un lado, el aire más rápido de su lado interior la atrae de vuelta, tanto más fuerte cuanto más se aleja, hasta unos {{offset}} cm del eje. Más allá, está saliendo del chorro.",
+        "rise": "De la trompa a su altura: la pelota sube más allá, vuelve y se asienta, y el balanceo se apaga como el de un resorte amortiguado. La curva es la simulación del motor de cálculo para el montaje en pantalla, la misma que la página reproduce arriba.",
+        "tilt": "Cuánto puede inclinarse la trompa: hasta {{limit}}°. Antes de eso, la pelota cuelga más baja y hacia el lado bajo. Más allá no cae enseguida: empieza a balancearse, a lo largo del chorro y de través, cada vez un poco más, hasta que cae. Eso lleva tiempo, y quien inclina la trompa deprisa, como el modo automático, llega más lejos antes de que la pelota caiga.",
+        "lift_off": "Para que la pelota llegue siquiera a despegar de la trompa, el aire tiene que ser lo bastante rápido: a partir de {{speed}} m/s.",
+        "buoyancy": "Una pelota hinchable desplaza aire que pesa el {{share}} % de su propio peso, y ese peso no tiene que sostenerlo el chorro.",
+        "assumed": "Lo que se supone: la forma del chorro justo a la salida de la trompa (un chorro real mantiene toda su velocidad en el eje durante los primeros diámetros), un coeficiente de arrastre de 0.47 para una pelota lisa y la fracción lateral de la succión. Las cifras son las del modelo, no las de la exposición al centímetro.",
+        "none": "Esta pelota no flota: el aire solo la despega de la trompa a partir de {{speed}} m/s."
+      },
+      "chart": {
+        "lift": "Empuje del aire",
+        "weight": "Peso menos empuje de Arquímedes",
+        "height": "Centro de la pelota sobre la trompa",
+        "side": "Atracción hacia el eje",
+        "offset": "Distancia al eje",
+        "tilt": "Inclinación de la trompa",
+        "sag": "Distancia de la pelota al eje",
+        "sink": "Altura de la pelota sobre la trompa",
+        "force": "Fuerza",
+        "time": "Tiempo"
+      },
+      "figures": {
+        "height": "Flota a",
+        "lift_off": "Despega a partir de",
+        "air": "Aire en la pelota",
+        "limit": "Estable hasta una inclinación de",
+        "bob": "Oscila",
+        "flow": "Aire por la trompa"
+      }
+    },
+    "checks": {
+      "cases": {
+        "elephant": {
+          "momentum_flux": {
+            "title": "El chorro conserva su cantidad de movimiento",
+            "setting": "El elefante de la página: 14,5 m/s por una trompa de 10 cm; leído a la altura a la que flota la pelota.",
+            "reads": "Un chorro libre se hace más ancho y más lento, pero la cantidad de movimiento que lleva hacia arriba cada segundo, ∫2πr·ρ·u² dr, sigue siendo la que le da la abertura: ρ·U₀²·πD²/4.",
+            "why": "Comprueba el chorro del que la página saca el empuje y la succión: 1,98 N en la abertura, lo mismo 36 cm más arriba.",
+            "step": "La fuente muestra que el flujo de cantidad de movimiento de un chorro redondo no cambia con la altura. En la abertura el aire fluye uniformemente a U₀ a través del área πD²/4; más arriba el chorro tiene el perfil de la página, u_c·e^(−r²/b²), aquí sumado anillo a anillo."
+          },
+          "lift_off": {
+            "title": "Con qué corriente de aire despega la pelota",
+            "setting": "Como arriba; la pelota descansa sobre el borde de la trompa.",
+            "reads": "La pelota despega en cuanto la fuerza de arrastre ½·ρ·⟨u²⟩·c_d·A supera su peso menos el empuje de Arquímedes. ⟨u²⟩ es la media sobre su sección transversal, aquí integrada en forma cerrada; crece con U₀².",
+            "why": "Comprueba la cifra «Despega a partir de» de la página: 12,07 m/s. La página suma la sección transversal en 288 puntos, aquí se integra exactamente; las dos difieren en 5 · 10⁻⁴.",
+            "step": "La primera fuente da la cantidad de movimiento conservada, de la que la página saca la velocidad en el eje, u_c = U₀·D/(√2·b), con la anchura b = D/√2 + s/(√2·6). Promediado sobre un disco de radio r, eso da ⟨u²⟩ = u_c²·b²/(2r²)·(1 − e^(−2r²/b²)). Las otras fuentes dan la fuerza de arrastre, con c_d = 0,47 para una esfera, y el empuje de Arquímedes."
+          },
+          "float_balance": {
+            "title": "Dónde flota la pelota",
+            "setting": "Como arriba; la pelota, dejada a su aire desde el borde durante 20 s.",
+            "reads": "La pelota se queda quieta donde la fuerza de arrastre sostiene su peso menos el empuje de Arquímedes: donde el aire en la pelota va a u = √(2(m − ρV)g/(ρ·c_d·A)).",
+            "why": "Comprueba el bucle de pasos de tiempo de la página: hace flotar la pelota donde el aire en ella va a 7,407 m/s, como se exige. Tras 20 s, la oscilación se ha apagado hasta 10⁻¹¹."
+          }
+        }
+      },
+      "symbols": {
+        "m_flux": "cantidad de movimiento que el chorro lleva hacia arriba cada segundo",
+        "r_jet": "distancia al eje del chorro",
+        "u_jet": "velocidad del aire en el chorro",
+        "U0_jet": "velocidad del aire en la abertura",
+        "opening_d": "diámetro de la abertura de la trompa",
+        "uc_jet": "velocidad del aire en el eje del chorro",
+        "b_jet": "anchura del chorro",
+        "cd": "coeficiente de arrastre de una esfera, 0,47",
+        "A_ball": "sección transversal de la pelota",
+        "u2_mean": "media de u² sobre la sección transversal de la pelota",
+        "m_ball": "masa de la pelota",
+        "V_ball": "volumen de la pelota",
+        "s_jet": "altura del centro de la pelota sobre la abertura",
+        "B_decay": "constante de decaimiento del chorro redondo, aquí 6",
+        "u_ball": "velocidad del aire en la pelota",
+        "elephant_rho_air": "densidad del aire"
+      }
+    }
+  }
+}

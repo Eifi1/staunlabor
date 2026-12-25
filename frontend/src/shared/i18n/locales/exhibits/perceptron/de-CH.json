@@ -1,0 +1,224 @@
+{
+  "experiments": {
+    "perceptron": {
+      "at": {
+        "dots": "Auf einem Feld liegen zwanzig Punkte, Kreise und Quadrate. Eine Maschine soll sagen, was ein Punkt ist, und kennt nur seinen Platz. Sie teilt das Feld mit einer geraden Linie: Auf der einen Seite sagt sie «Kreis», auf der anderen «Quadrat».",
+        "play": "Zeigen Sie ihr einen Punkt nach dem anderen. Rät sie falsch, rückt sie ihre Linie ein Stück; liegt sie richtig, lässt sie alles, wie es ist. Nach 21 Fehlern stimmt jeder Punkt. Setzen Sie auch eigene Punkte, und suchen Sie eine Anordnung, an der sie scheitert."
+      },
+      "view_plane": "Das Feld mit den Punkten und der Linie der Maschine",
+      "view_sum": "Die Rechnung hinter der letzten Antwort",
+      "view_layers": "Was zwei Schichten zu den vier Ecken sagen",
+      "view_rounds": "Die Fehler in jeder Runde",
+      "view_length": "Wie lang die Gewichte mit jedem Fehler werden, zwischen einer Geraden und einer Wurzelkurve",
+      "view_curve": "Der Anteil richtiger Antworten bei neuen Punkten über der Zahl der gezeigten",
+      "kinds": {
+        "circle": "Kreis",
+        "square": "Quadrat"
+      },
+      "dot": "Punkt {{k}}: {{kind}}",
+      "axes": {
+        "iris_x": "Länge des Kelchblatts, cm",
+        "iris_y": "Länge des Kronblatts, cm",
+        "mixed_x": "Breite des Kelchblatts, cm",
+        "mixed_y": "Breite des Kronblatts, cm",
+        "mistakes": "Fehler",
+        "round": "Runde",
+        "length": "Länge der Gewichte",
+        "taught": "gezeigte Punkte",
+        "fresh": "neue Punkte richtig, %"
+      },
+      "sum": {
+        "sum": "Summe",
+        "says": "sagt",
+        "is": "ist",
+        "wrong": "falsch",
+        "right": "richtig"
+      },
+      "table": {
+        "corner": "Ecke",
+        "first": "mind. eine 1",
+        "second": "nicht beide",
+        "last": "sagt"
+      },
+      "play": {
+        "title": "Der Maschine Punkte zeigen",
+        "hint": "«Zeigen» führt der Maschine einen Punkt nach dem anderen vor, Runde für Runde. «Nächster Fehler» springt dorthin, wo sie das nächste Mal falsch rät.",
+        "show": "Zeigen",
+        "forget": "Alles vergessen",
+        "next": "Nächster Fehler",
+        "shuffle": "Neue Reihenfolge",
+        "board": "Punkte",
+        "boards": {
+          "rule": "Verborgene Regel",
+          "own": "Eigene",
+          "corners": "Vier Ecken",
+          "iris": "Blumen, getrennt",
+          "mixed": "Blumen, gemischt"
+        },
+        "speed": "Punkte pro Sekunde",
+        "speeds": {
+          "3": "3",
+          "30": "30",
+          "1000": "1000"
+        },
+        "dots": "Gezeigte Punkte",
+        "gap": "Abstand zur Regel",
+        "gap_hint": "So weit bleibt jeder Punkt mindestens von der verborgenen Linie weg. Je schmaler der Streifen, desto mehr Fehler sind möglich.",
+        "new_rule": "Neue Regel",
+        "reveal": "Regel zeigen",
+        "brush": "Neuer Punkt",
+        "throw": "Zufälliger Punkt",
+        "wipe": "Feld leeren",
+        "layers": "Maschine",
+        "layer_one": "Eine",
+        "layer_two": "Zwei Schichten",
+        "step": "Schrittweite η",
+        "step_hint": "Macht die Gewichte grösser oder kleiner, alle im gleichen Mass. Die Linie bleibt dieselbe, weil die Maschine bei null beginnt.",
+        "captions": {
+          "rule": "Dicke Linie: Hier wechselt die Antwort. Gestrichelt: die Linie vor dem letzten Fehler. Dicker Rand: Dieser Punkt liegt noch falsch. Ring: der zuletzt gezeigte Punkt.",
+          "own": "Drücken Sie ins Feld, um einen Punkt zu setzen. Ein Druck auf einen Punkt der gewählten Sorte entfernt ihn, auf einen der anderen wechselt er die Sorte.",
+          "corners": "Drücken Sie eine Ecke, um ihre Sorte zu wechseln. Von 16 Belegungen sind nur zwei nicht zu lernen; eine davon steht am Anfang da.",
+          "iris": "Quadrat: Iris setosa. Kreis: Iris versicolor. Je 50 wirkliche Blumen; manche liegen aufeinander.",
+          "mixed": "Kreis: Iris versicolor. Quadrat: Iris virginica. Je 50 wirkliche Blumen, und keine Linie trennt sie ganz.",
+          "sum": "Der zuletzt gezeigte Punkt, mit den Gewichten, die in diesem Augenblick galten. Ist die Summe nicht unter null, sagt die Maschine «Kreis».",
+          "rounds": "Eine Runde zeigt jeden Punkt einmal. Hat die Maschine alle hintereinander richtig, ist sie fertig.",
+          "layers": "1 heisst «ja», 0 heisst «nein». Zwei Maschinen schauen auf die Ecke, die dritte schaut nur auf die beiden."
+        },
+        "status": {
+          "empty": "Das Feld ist leer. Setzen Sie Kreise und Quadrate.",
+          "start": "Die Maschine weiss noch nichts: Alle Gewichte sind null, und sie hält jeden Punkt für einen Kreis.",
+          "joined": "Ein Punkt mehr. Die Maschine behält, was sie gelernt hat.",
+          "right": "Richtig, zum {{k}}. Mal hintereinander. Die Linie bleibt.",
+          "missed_circle": "Falsch: Das war ein Kreis. Die Linie rückt.",
+          "missed_square": "Falsch: Das war ein Quadrat. Die Linie rückt.",
+          "running": "{{looks}} Punkte gezeigt, Fehler bisher: {{m}}.",
+          "done": "Fertig: Alle {{n}} Punkte liegen richtig. Fehler bis dahin: {{m}}.",
+          "endless": "Fehler bisher: {{m}}, und es hört nie auf. Keine gerade Linie trennt diese Punkte.",
+          "two": "Zwei Linien statt einer: Dazwischen sagt das Netz «Kreis», aussen «Quadrat». Die Gewichte sind von Hand gesetzt."
+        }
+      },
+      "figures": {
+        "mistakes": "Fehler",
+        "limit": "Höchstens möglich",
+        "limit_none": "keine Linie trennt sie",
+        "looks": "Gezeigt",
+        "wrong": "Jetzt falsch",
+        "of": "von {{n}} Punkten",
+        "fresh": "Neue Punkte richtig",
+        "fresh_note": "1000 nie gezeigte"
+      },
+      "length": {
+        "most": "höchstens so lang",
+        "least": "mindestens so lang",
+        "real": "{{k}} Fehler",
+        "limit": "Schluss nach höchstens {{k}}"
+      },
+      "sweet": {
+        "told": "Niemand nennt der Maschine die Regel. Am Schluss hat sie eine eigene Linie, die zu allen Punkten passt, aber nicht unbedingt die verborgene ist. Sie erfährt nur, ob ein Punkt ein Kreis oder ein Quadrat war. Lag sie richtig, ändert sie nichts. Lag sie falsch, rechnet sie den Punkt selbst in ihre Gewichte ein, und die Linie rückt zu seinen Gunsten. Die Regel steckt in den Beispielen.",
+        "end": "Warum hört das auf? Jeder Fehler schiebt die Gewichte um ein Mindestmass in die Richtung einer Linie, die alles richtig hätte. Darum müssen sie mit jedem Fehler wachsen wie die Gerade. Sie wachsen aber höchstens wie die Wurzelkurve, denn jede Korrektur geht gegen das, was die Maschine gerade falsch gesagt hat. Beides zusammen geht nur bis zum Schnittpunkt: Hier wären höchstens 107 Fehler möglich, gemacht hat sie 21.",
+        "caption_length": "Die Länge der Gewichte nach jedem Fehler, für die zwanzig Punkte, mit denen die Seite beginnt, bei Schrittweite 1.",
+        "fresh": "Gelernt ist mehr als die gezeigten Punkte. Von 1000 neuen Punkten, die sie nie gesehen hat, erkennt die Maschine nach 5 gezeigten im Durchschnitt 84 %, nach 20 schon 97 % und nach 100 dann 99.5 %.",
+        "caption_curve": "Durchschnitt über 100 verborgene Regeln. Jede Stufe nach rechts verdoppelt etwa die gezeigten Punkte. Die gezeigten selbst hat sie am Schluss alle richtig, die neuen nicht ganz.",
+        "limits": "Das gelingt, weil hinter diesen Punkten wirklich eine gerade Linie steckt. Wo keine passt, hilft alles Üben nichts: Bei den vier Ecken lernt sie nie aus."
+      },
+      "model": {
+        "intro": "Die Maschine ist eine einzige Rechnung. Sie bekommt zwei Zahlen, den Platz des Punktes, und hat drei Gewichte, die sie selbst verstellt. Dass es eine Regel gibt, weiss sie nicht.",
+        "sum": "Jede Zahl wird mit ihrem Gewicht malgenommen, dann wird addiert. Ist die Summe nicht unter null, sagt die Maschine «Kreis», sonst «Quadrat». Wo die Summe genau null ist, verläuft ihre Linie.",
+        "rule": "Nur nach einem Fehler ändern sich die Gewichte. Der falsch erkannte Punkt wird dazugezählt, wenn er ein Kreis war, und abgezogen, wenn er ein Quadrat war.",
+        "push": "Um so viel rückt die Summe desselben Punktes nach der Korrektur in Richtung seiner Sorte. Beim ersten Punkt des Feldes, bei −1.25 und 0.28, sind es 2.64. Ob das schon reicht, ist nicht gesagt, und andere Punkte können dadurch wieder falsch werden.",
+        "order": "Es kommt darauf an, in welcher Folge die Punkte kommen: In 400 ausgelosten Reihenfolgen brauchte die Maschine für dieselben zwanzig Punkte zwischen 2 und 30 Fehler. Auch der Anfang zählt, und am Schluss stehen verschiedene Linien da, die alle passen. Die Schrittweite ändert daran nichts, solange alles bei null beginnt.",
+        "limit": "Albert Novikoff bewies 1962: Trennt überhaupt eine Linie die Sorten, macht die Maschine höchstens so viele Fehler, in jeder Reihenfolge. Je schmaler der freie Streifen, desto grösser die Zahl. Für die zwanzig Punkte sind es 107.",
+        "corners": "Nicht alles lässt sich mit einer Geraden trennen. Von den 16 Belegungen der vier Ecken lernt die Maschine 14. Die übrigen zwei sind das «entweder oder»: ein Kreis, wenn genau eine der beiden Zahlen 1 ist, oder gerade umgekehrt. Dort macht sie von der dritten Runde an in jeder Runde vier Fehler, und dieselben vier Gewichte kommen immer wieder.",
+        "xor": "So viel verlangen drei der vier Ecken: Die Ecke 0, 0 ist ein Quadrat, 1, 0 und 0, 1 sind Kreise. Zusammen zwingen sie die Summe der vierten Ecke über null, aber auch dort soll ein Quadrat liegen. Das geht mit keinen Gewichten.",
+        "layers": "Eine zweite Schicht hilft. Eine Maschine meldet «mindestens eine 1», eine andere «nicht beide», und eine dritte verlangt beides. Hier sind die neun Gewichte von Hand gesetzt, denn Rosenblatts Regel lehrt nur die letzte Schicht: Niemand sagt den mittleren Maschinen, was sie hätten melden sollen.",
+        "irises": "Zwei Felder zeigen wirkliche Schwertlilien, 1936 von Ronald Fisher veröffentlicht. Iris setosa und Iris versicolor trennt die Maschine nach zehn Fehlern, in der sechsten Runde stimmt alles. Versicolor und virginica überlappen sich. Nach 25 Runden liegen 47 von 100 Blumen falsch, einmal durchmischt nur 7: Wo sie nie fertig wird, zählt vor allem, was sie zuletzt gesehen hat.",
+        "history": "Frank Rosenblatt beschrieb das Perzeptron 1958. Seine «Mark I» sah mit 400 Fotozellen, und Elektromotoren verstellten die Gewichte. Die «New York Times» schrieb von einem Computer, der einmal gehen, sprechen und schreiben werde. 1969 zeigten Marvin Minsky und Seymour Papert, was eine einzelne Schicht nicht kann, und das Interesse ging für Jahre zurück.",
+        "today": "Ein Perzeptron ist kein Verstand, sondern eine Linie, die sich verschieben lässt. Heutige Netze verbinden sehr viele solcher Rechnungen in vielen Schichten, AlexNet von 2012 etwa 650 000 mit 60 Millionen Gewichten. Sie lernen anders: Jedes Gewicht rückt ein wenig in die Richtung, in der der Fehler des ganzen Netzes kleiner wird."
+      },
+      "symbols": {
+        "s": "Summe; das Vorzeichen ist die Antwort",
+        "x": "Platz des Punktes, nach rechts und nach oben",
+        "w": "Gewichte der beiden Zahlen",
+        "b": "drittes Gewicht, es verschiebt die Linie",
+        "eta": "Schrittweite",
+        "y": "Sorte des Punktes: +1 Kreis, −1 Quadrat",
+        "ds": "Änderung der Summe dieses Punktes",
+        "k": "Zahl der Fehler",
+        "R": "Länge des längsten Punktes, mit einer 1 als dritter Zahl",
+        "gamma": "Rand: wie weit bei der besten Linie der knappste Punkt auf seiner Seite liegt, mit einer 1 als dritter Zahl gerechnet",
+        "wb": "die drei Gewichte",
+        "lambda": "Anteil des Punktes i an der Mischung",
+        "yi": "Sorte des Punktes i: +1 oder −1",
+        "xi": "Platz des Punktes i"
+      },
+      "computed": {
+        "counting": "Hier läuft keine Zeit, und es gibt keine Differentialgleichung: Es wird addiert und verglichen. Die Punkte liegen auf einem feinen Raster, und die Seite zählt in ganzen Rasterteilen. Ob ein Punkt genau auf der Linie liegt, entscheidet darum kein Rundungsfehler.",
+        "margin": "Der Rand ist der kürzeste Abstand vom Nullpunkt zu allen Mischungen der Punkte, jeder mit einer 1 als dritter Zahl und mit dem Vorzeichen seiner Sorte. Liegt der Nullpunkt selbst in der Mischung, gibt es keine trennende Linie. So weiss die Seite, was die Maschine nicht weiss: ob sie je fertig wird.",
+        "boards": "Für die verborgene Regel zieht ein fester Zufallsgenerator eine Linie, wirft Punkte auf das Feld und lässt weg, was der Linie zu nahe kommt. Die 1000 neuen Punkte stammen aus demselben Wurf. Die Masse der Schwertlilien stammen aus dem Archiv der Universität von Kalifornien in Irvine; bei einer der gezeigten Blumen weicht die Länge des Kronblatts um 1 mm von Fishers Tabelle ab.",
+        "left_out": "Weggelassen: Rosenblatts vorgeschaltete, zufällig verdrahtete Zellen, falsch beschriftete Punkte und das Lernen mehrerer Schichten. Mit einer Nervenzelle hat die Rechnung nur die Grundidee gemein: Eingänge werden gewichtet und addiert, und über einer Schwelle gibt es ein Signal."
+      }
+    },
+    "checks": {
+      "cases": {
+        "perceptron": {
+          "iris": {
+            "title": "Hundert Schwertlilien: Gewicht 1.82",
+            "setting": "Blumen, getrennt; Schrittweite 0.2; in der Reihenfolge der Tabelle bis zum Schluss.",
+            "reads": "Sebastian Raschkas Programm lernt an denselben Blumen die Gewichte −0.4, −0.68 und 1.82 und ist nach der sechsten Runde fertig. Seine Schrittweite 0.1 zählt doppelt, weil er die Differenz von +1 und −1 nimmt.",
+            "why": "Prüft alle zehn Fehler auf einmal. Ein einziger anderer unterwegs ergäbe andere Gewichte."
+          },
+          "corners": {
+            "title": "Vier Ecken: 14 von 16 Belegungen",
+            "setting": "Vier Ecken; jede der 16 Belegungen wird gelehrt.",
+            "reads": "Von den 16 Verknüpfungen zweier Ja-Nein-Werte lassen sich 14 mit einer Geraden trennen.",
+            "why": "Prüft, was die Maschine überhaupt lernen kann. Gezählt wird, wo sie am Schluss alle vier Ecken richtig hat."
+          },
+          "colourings": {
+            "title": "Sechs Punkte: 32 von 64 Färbungen",
+            "setting": "Eigene Punkte, die sechs vom Anfang; jede der 64 Färbungen wird gelehrt.",
+            "reads": "Sechs Punkte, von denen keine drei auf einer Geraden liegen, lassen sich auf 32 Arten mit einer Linie trennen. K ist 3, weil die dritte Zahl jedes Punktes eine 1 ist.",
+            "why": "Prüft die Maschine an 64 Aufgaben, von denen genau die Hälfte lösbar ist."
+          },
+          "pair": {
+            "title": "Zwei Quadrate: zwei Fehler, mehr geht nicht",
+            "setting": "Eigene Punkte: zwei Quadrate, je 1 links und rechts der Mitte.",
+            "reads": "Nach Novikoff macht die Maschine höchstens (R/γ)² Fehler.",
+            "why": "Prüft die Grenze dort, wo sie genau erreicht wird.",
+            "step": "Mit der 1 als dritter Zahl ist jeder Punkt √2 lang. Die beste Linie nennt alles «Quadrat»; der Rand ist dann 1, und (√2/1)² ist 2. Bei null beginnt die Maschine mit «Kreis»: der erste Fehler. Die Korrektur lässt die Summe des zweiten Punktes bei genau null, also wieder «Kreis»: der zweite."
+          },
+          "push": {
+            "title": "Ein Fehler rückt die Summe um 2.64",
+            "setting": "Verborgene Regel, der erste Punkt gezeigt, Schrittweite 1.",
+            "reads": "Nach einem Fehler wird der Punkt, mit seiner Sorte malgenommen, zu den Gewichten gezählt.",
+            "why": "Prüft einen einzelnen Lernschritt.",
+            "step": "Zu jedem Gewicht kommt y mal die eigene Zahl des Punktes. Rechnet man die Summe für denselben Punkt neu aus, wird jede seiner Zahlen mit sich selbst malgenommen: 1.25² + 0.28² + 1² = 2.64."
+          },
+          "layers": {
+            "title": "Zwei Schichten: 4 von 4 Ecken",
+            "setting": "Vier Ecken, zwei Schichten.",
+            "reads": "«Entweder oder» ist dasselbe wie «mindestens eines und nicht beide».",
+            "why": "Prüft die neun von Hand gesetzten Gewichte an allen vier Ecken."
+          }
+        }
+      },
+      "symbols": {
+        "perceptron_w2": "Gewicht der Kronblattlänge am Schluss",
+        "perceptron_eta": "Schrittweite",
+        "perceptron_yk": "Sorte der Blume beim k-ten Fehler: +1 oder −1",
+        "perceptron_x2k": "Kronblattlänge der Blume beim k-ten Fehler",
+        "perceptron_Z": "Zahl der Färbungen, die eine Linie trennt",
+        "perceptron_n": "Zahl der Punkte, 6",
+        "perceptron_binom": "auf so viele Arten lassen sich k von n − 1 Dingen auswählen",
+        "perceptron_k": "Zahl der Fehler",
+        "perceptron_R": "Länge des längsten Punktes, mit einer 1 als dritter Zahl",
+        "perceptron_gamma": "Rand der besten Linie",
+        "perceptron_y": "Sorte des Punktes: +1 Kreis, −1 Quadrat",
+        "perceptron_ds": "Änderung der Summe dieses Punktes",
+        "perceptron_x": "Platz des Punktes",
+        "perceptron_AB": "die beiden Zahlen der Ecke, 1 oder 0",
+        "perceptron_xor": "entweder oder",
+        "perceptron_gates": "mindestens eines, beide, nicht"
+      }
+    }
+  }
+}

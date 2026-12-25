@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "heatpump": {
+      "at": {
+        "house": "It is −7 °C outside, and yet that is where the warmth of the living room comes from. A machine in front of the house blows air over cold pipes and sends warm water into the heating. It needs electricity for that, but less than the heat it supplies.",
+        "ring": "A refrigerant runs round in the pipes. Outside it is colder still than the air, and it boils; doing so it takes in heat. The compressor squeezes the vapour until it is hotter than the water of the heating. Indoors it turns liquid and gives off its heat. A valve lets it back.",
+        "fridge": "You probably own such a machine too: the fridge draws heat from its inside and gives it off to the kitchen at the back. Switch over and see how much of it stays with the kitchen."
+      },
+      "view_scene": "The heat pump between its cold and its warm side: the heat from the cold, the electricity and the heat given off as bands, and between them the refrigerant's circuit",
+      "view_chart": "Heat per kilowatt-hour of electricity with −20 to 15 °C on the cold side, with measured values",
+      "view_trick": "Ten kilowatt-hours of heat and the electricity for them: with underfloor heating, with radiators, with a heating rod",
+      "scene": {
+        "electricity": "electricity",
+        "squeeze": "compress",
+        "let_go": "let expand",
+        "boils": "boils",
+        "condenses": "turns liquid",
+        "house": {
+          "cold": "air outside",
+          "warm": "heating water",
+          "drawn": "from the air",
+          "out": "into the house",
+          "back": "{{n}} kWh go back out through the walls"
+        },
+        "fridge": {
+          "cold": "in the fridge",
+          "warm": "coil behind",
+          "drawn": "from inside",
+          "out": "into the kitchen",
+          "back": "{{n}} kWh come back in through walls and door"
+        }
+      },
+      "play": {
+        "title": "Lift heat",
+        "hint": "Set how cold it is outside and how warm the water for the heating has to be. Or turn the heat pump into a fridge.",
+        "caption": "The bands: what flows for one kilowatt-hour of electricity, all to one scale. In the circuit, full drops are liquid and rings are vapour. Dashed: what flows back if both sides are to stay as warm as they are.",
+        "place": "The machine",
+        "house": {
+          "name": "Heats the house",
+          "cold": "Air outside",
+          "cold_hint": "−7 °C and 7 °C are test points of the standard for heat pumps.",
+          "warm": "Heating water",
+          "warm_hint": "How warm the water flows to the heating. 35 °C is enough for many underfloor heatings; 55 °C stands for radiators here.",
+          "gain_tile": "Heat for the house",
+          "status": "1 kWh of electricity lifts {{drawn}} kWh of heat out of air at {{cold}} °C. {{heat}} kWh reach the house."
+        },
+        "fridge": {
+          "name": "Cools as a fridge",
+          "cold": "In the fridge",
+          "cold_hint": "About 4 °C in a fridge, about −18 °C in a freezer.",
+          "warm": "Coil behind",
+          "warm_hint": "How warm it gets behind the fridge; 35 °C is assumed.",
+          "gain_tile": "Stays in the kitchen",
+          "status": "1 kWh of electricity draws out {{drawn}} kWh of heat, and {{heat}} kWh come off at the back. 1 kWh stays in the kitchen, because {{drawn}} kWh get back in, whether the door is shut or open."
+        },
+        "share": "Share of what is possible",
+        "share_hint": "How close the machine comes to the limit physics sets. 38% fits 26 heat pumps measured; none reaches 100%.",
+        "cop_tile": "Heat per kWh of electricity",
+        "limit_tile": "Never more than",
+        "lift_tile": "Temperature difference",
+        "ten_tile": "Electricity for 10 kWh of heat",
+        "low_tile": "Pressure where it boils",
+        "high_tile": "Pressure where it turns liquid",
+        "squeeze_tile": "Pressure ratio"
+      },
+      "chart": {
+        "caption": "The line: the water you chose, the ring your setting. Dashed: water at 35 and 55 °C. Dots: the median measured values of 19 to 26 heat pumps at the Swiss test centre WPZ, full at 35 °C, hollow at 55 °C.",
+        "axis_heat": "kWh of heat per kWh of electricity",
+        "axis_cold": "cold side (°C)"
+      },
+      "trick": {
+        "caption": "Three times 10 kWh of heat with −7 °C outside, reckoned at 38% of what is possible. On the left the part from the socket, on the right the part from the air.",
+        "floor": "Underfloor heating, 35 °C: {{n}} kWh of electricity",
+        "radiators": "Radiators, 55 °C: {{n}} kWh of electricity",
+        "rod": "Heating rod: {{n}} kWh of electricity"
+      },
+      "sweet": {
+        "trick": "You do not pay for the heat but for the height. There is plenty of heat even in cold air: air at −7 °C is 266 degrees above absolute zero. But by itself it only flows downhill, from warm to cold. Uphill it has to be lifted, and the greater the temperature difference, the more work each kilowatt-hour costs.",
+        "numbers": "That is why underfloor heating suits a heat pump so well: its large area warms the room with water of only 35 °C. Radiators at 55 °C ask for a difference of 62 degrees instead of 42 when it is −7 °C outside, and in this model the same heat costs 39% more electricity: 5.0 instead of 3.6 kWh for 10 kWh of heat.",
+        "kitchen": "With the fridge, the lifting gains the kitchen nothing. Most of what it gives off at the back it took from the kitchen before, because heat always gets in through walls and door. What is left is what came out of the socket. So even an open fridge does not cool the kitchen in the long run, it warms it."
+      },
+      "model": {
+        "intro": "We follow one kilowatt-hour of electricity. Q stands for heat, W for work, the index w for the warm side and c for the cold one.",
+        "balance": "Energy is not lost: what comes out warm is what came from the cold and the work on top. How many times more heat than electricity that is, is called the coefficient of performance.",
+        "limit_intro": "How much heat can one kilowatt-hour lift? The second law of thermodynamics sets the limit. Temperatures count in kelvins here, from absolute zero.",
+        "limit": "Divide the heat by its temperature: no less may come out on the warm side than went in on the cold one. From this follows the greatest possible coefficient of performance, named after Sadi Carnot.",
+        "limit_numbers": "From −7 °C to 35 °C it is 308.15 K over 42 K: at most 7.34 kWh of heat per kilowatt-hour.",
+        "share": "No machine reaches that: the compressor has friction, work is lost at the valve, and at both coils it takes a temperature drop for the heat to flow at all. All of it together is put into a single number g here.",
+        "share_numbers": "g = 0.38 is fitted to the measurements of the test centre WPZ: at eight test points the median machines reached 0.36 to 0.41 of the limit. With −7 °C and 35 °C that gives 2.79 kWh of heat, 1.79 kWh of it from the air. Single machines lay between 2.2 and 3.6 there.",
+        "refrigerant": "For heat to flow from the air into the refrigerant by itself, the refrigerant must be colder than the air, and indoors hotter than the water. Pressure does both: under low pressure a liquid boils at a low temperature already, under high pressure the vapour turns liquid again at a high one. The page reckons with propane and an assumed gap of 5 degrees on both sides.",
+        "refrigerant_numbers": "So with −7 °C outside the propane boils at −12 °C under 3.2 bar and turns liquid again at 40 °C under 13.7 bar. The compressor raises the pressure 4.2 times. Radiators at 55 °C take 21.2 bar, 6.6 times.",
+        "fridge_intro": "The fridge is the same machine, except that both its sides are in the kitchen. If it is to stay equally cold inside, as much heat gets back in as it draws out.",
+        "fridge": "The kitchen keeps the difference: exactly the electricity. That holds for every coefficient of performance, for a shut door and for an open one; with the door open the machine just runs longer."
+      },
+      "computed": {
+        "intro": "There is nothing to simulate: every number follows from a formula. For the heat one wants, the question is how much electricity it costs.",
+        "work": "The electricity for a heat Q grows with the temperature difference. For 10 kWh from −7 °C to 35 °C it is 3.6 kWh.",
+        "measured": "The measured values come from the table of the test centre WPZ of 29 May 2026, from the part by the standard EN 14511 of 2011 and 2013: 26 air-to-water heat pumps, of which the median at each point. With a single g the page meets all eight points within 8%. Reckoned between the temperatures of the refrigerant instead of air and water, the share gets larger, 0.43 to 0.52.",
+        "pressure": "A table of the American institute NIST gives the pressure of propane every 5 degrees. Between them its logarithm runs almost straight over 1/T, and that is how it is read off.",
+        "left_out": "Left out: the frost on the machine outside, except for what is in the measurements; machines that run throttled; the pumps of the heating and hot water for the shower; how much heat the machine can supply at all; and the year with its mild and cold days. That the fridge reaches 38% of what is possible too is assumed; what stays in the kitchen does not depend on it."
+      },
+      "symbols": {
+        "Qw": "heat that comes out warm",
+        "Qc": "heat from the cold side",
+        "W": "work, here the electricity",
+        "cop": "coefficient of performance: heat per electricity",
+        "Tw": "temperature of the warm side, absolute",
+        "Tc": "temperature of the cold side, absolute",
+        "max": "greatest possible coefficient of performance",
+        "g": "share of the possible the machine reaches",
+        "Qw_fridge": "heat the fridge gives off at the back",
+        "Qc_fridge": "heat it draws from inside, which gets back in from the kitchen",
+        "ps": "pressure at which propane boils and turns liquid again",
+        "T": "temperature of the propane, absolute",
+        "T12": "the table's two temperatures below and above",
+        "p12": "the pressures that go with them"
+      }
+    },
+    "checks": {
+      "cases": {
+        "heatpump": {
+          "textbook": {
+            "title": "From 0 to 35 °C: at most 8.8",
+            "setting": "0 °C on the cold side, water at 35 °C.",
+            "reads": "The greatest possible coefficient of performance is the warm temperature over the difference, both in kelvins. The source reckons with 308 K and 273 K.",
+            "why": "Checks Carnot's limit. By hand: 308/(308 − 273) = 8.8. The page takes 308.15 K and gets 8.804."
+          },
+          "frost": {
+            "title": "Measured at −7 °C, water 35 °C: 2.85",
+            "setting": "Air at −7 °C, water at 35 °C, 38% of what is possible.",
+            "reads": "The median of 26 heat pumps in the table of the test centre WPZ. The median is ours; the table lists each machine by itself.",
+            "why": "Checks the model on a frosty day. The share 0.38 is fitted to all eight test points of the table, so this is no prediction. The page computes 2.79, 2.2% off."
+          },
+          "radiators": {
+            "title": "Measured at 7 °C, water 55 °C: 2.80",
+            "setting": "Air at 7 °C, water at 55 °C, 38% of what is possible.",
+            "reads": "The median of the 24 heat pumps measured at this point.",
+            "why": "Checks the model where it fits worst. The page computes 2.60, 7.2% too little: a single share for all points is a simplification."
+          },
+          "boils": {
+            "title": "Propane at −12 °C: 3.23 bar",
+            "setting": "Air at −7 °C; the propane boils 5 degrees lower.",
+            "reads": "The vapour pressure of propane at −12 °C from the NIST Chemistry WebBook.",
+            "why": "Checks the reading between two points of the table, −15 and −10 °C. The page computes 3.2297 bar."
+          },
+          "condenses": {
+            "title": "Propane at 43 °C: 14.67 bar",
+            "setting": "Water at 38 °C; the propane turns liquid 5 degrees higher.",
+            "reads": "The vapour pressure of propane at 43 °C from the NIST Chemistry WebBook.",
+            "why": "Checks the reading at the warm end, between 40 and 45 °C."
+          },
+          "kitchen": {
+            "title": "What stays in the kitchen: 1 kWh",
+            "setting": "The fridge with 4 °C inside and 35 °C at the back, without any losses.",
+            "reads": "In heating the heat that comes out warm counts, in cooling the heat drawn out cold. The two coefficients of performance differ by exactly 1: the electricity.",
+            "why": "Checks the kitchen's balance. The step: the heat drawn out gets back in from the kitchen, so the difference is what stays. By hand: 308.15/31 − 277.15/31 = 1.",
+            "step": "For each kWh of electricity T_w/(T_w − T_c) comes out at the back, and T_c/(T_w − T_c) goes from the inside. The heat drawn out gets back in from the kitchen; what stays is the difference, exactly 1."
+          }
+        }
+      },
+      "symbols": {
+        "heatpump_max": "greatest possible coefficient of performance",
+        "heatpump_cop": "coefficient of performance",
+        "heatpump_g": "share of the possible",
+        "heatpump_Tw": "temperature of the warm side",
+        "heatpump_Tc": "temperature of the cold side",
+        "heatpump_ps": "vapour pressure of propane",
+        "heatpump_Qw": "heat that comes out at the back",
+        "heatpump_Qc": "heat drawn from inside",
+        "heatpump_W": "electricity"
+      }
+    }
+  }
+}

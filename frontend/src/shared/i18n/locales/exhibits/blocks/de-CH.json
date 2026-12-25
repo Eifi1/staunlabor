@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "blocks": {
+      "at": {
+        "blocks": "Zwei Klötze auf einer glatten Bahn vor einer Wand: Der leichte liegt still, der schwere gleitet auf ihn zu. Er stösst ihn an, der leichte prallt an die Wand, kommt zurück und stösst wieder, immer schneller, bis der schwere umkehrt, davonfährt und der leichte ihn nicht mehr einholt. Gezählt wird jeder Stoss, zwischen den Klötzen und an der Wand.",
+        "try": "Sind beide gleich schwer, sind es 3 Stösse. Machen Sie den schweren 100-mal so schwer, dann 10 000-mal, dann eine Million Mal, und zählen Sie mit. Ein Gedankenexperiment von Gregory Galperin (2003): Gebaut würde es an der Reibung scheitern und an der Zeit, die jeder Stoss braucht."
+      },
+      "view_scene": "Die Wand, der leichte und der schwere Klotz von der Seite, mit dem Zähler der Stösse",
+      "view_circle": "Die beiden Tempi als Punkt auf dem Kreis der Energie, jeder Stoss ein Schritt",
+      "view_trick": "Die Zahl der Stösse über dem Massenverhältnis",
+      "play": {
+        "title": "Klötze anstossen",
+        "hint": "Stellen Sie ein, wie viel schwerer der grosse Klotz ist; jede Änderung stösst ihn neu an. Der Zähler zählt jeden Stoss, zwischen den Klötzen und an der Wand. Das Tempo ändert nur, wie schnell alles geht. Mit e unter 1 gibt jeder Stoss nur diesen Anteil des Tempos zurück.",
+        "ratio": "Massenverhältnis M/m",
+        "ratio_hint": "Wie viel Mal schwerer der grosse Klotz ist als der kleine. Die Marken: 1, 100, 10 000 und so fort, die Potenzen von 100.",
+        "speed": "Tempo des schweren Klotzes",
+        "speed_hint": "Wie schnell der schwere Klotz auf den leichten zukommt. Es ändert die Zahl der Stösse nicht, nur wann sie kommen.",
+        "restitution": "Rückprall e",
+        "restitution_hint": "Welchen Anteil des Tempos, mit dem sich zwei Körper nähern, ein Stoss als Tempo der Trennung zurückgibt, zwischen den Klötzen und an der Wand. 1 ist ein Stoss ohne Verlust.",
+        "caption": "Links die Wand, auf dem Boden der leichte Klotz m und der schwere M; oben rechts der Zähler. Die Grösse der Klötze zeigt nur ungefähr, wie schwer sie sind.",
+        "circle_caption": "Die Tempi nach jedem Stoss als Punkt (√M·V, √m·u), so gestreckt, dass der Start bei (−1, 0) liegt. Ohne Verlust bleibt er auf dem gestrichelten Kreis: Die Wand spiegelt ihn an der waagrechten Achse, ein Stoss der Klötze längs einer Linie gleichen Impulses. Im getönten Keil, θ breit, folgt kein Stoss mehr.",
+        "hits_tile": "Stösse",
+        "formula_tile": "⌈π/θ⌉ − 1",
+        "estimate_tile": "π·√(M/m)",
+        "angle_tile": "Winkel θ",
+        "nearest_tile": "Schwerer Klotz am nächsten an der Wand",
+        "fastest_tile": "Leichter Klotz am schnellsten",
+        "shortest_tile": "Kürzeste Pause",
+        "collapse_tile": "Endlos ab e ≤",
+        "kept_tile": "Energie übrig",
+        "endless": "endlos",
+        "too_many": "über 400 000",
+        "status": {
+          "coming": "Der schwere Klotz kommt mit {{v}} m/s.",
+          "hits": "{{n}} Stösse bisher.",
+          "apart": "{{n}} Stösse. Der schwere Klotz fährt mit {{v}} m/s davon, der leichte folgt mit {{u}} m/s und holt ihn nie mehr ein.",
+          "apart_rest": "{{n}} Stösse. Der schwere Klotz fährt mit {{v}} m/s davon, der leichte bleibt liegen.",
+          "pinched": "Der leichte Klotz ist gefangen: Die Stösse kommen immer schneller und hören nie auf. Nach {{t}} s stehen beide an der Wand; gezählt sind {{n}}, es wären unendlich viele.",
+          "beyond": "Mehr als {{n}} Stösse: So weit zählt die Seite nicht."
+        }
+      },
+      "scene": {
+        "heavy": "M = {{ratio}} m",
+        "counter": "Stösse"
+      },
+      "trick": {
+        "caption": "Die Zahl der Stösse über dem Massenverhältnis, beide in Zehnerpotenzen: durchgezogen ⌈π/θ⌉ − 1, gestrichelt π·√(M/m). Bei jeder Potenz von 100 steht die Zahl der Stösse: die Ziffern von π. Der Punkt ist die Einstellung oben.",
+        "axis_ratio": "Massenverhältnis M/m",
+        "axis_hits": "Stösse",
+        "dot": "{{hits}} Stösse"
+      },
+      "model": {
+        "intro": "Zwischen zwei Stössen gleiten die Klötze mit festem Tempo. Bei jedem Stoss zwischen ihnen bleibt der Impuls erhalten, an der Wand kehrt der leichte nur seine Richtung um. Ohne Verlust bleibt auch die Energie erhalten, und das genügt, um die Stösse zu zählen.",
+        "hit": "Ein Stoss zwischen den Klötzen: Der Impuls bleibt, und das Tempo, mit dem sie sich nähern, kommt mal e als Tempo zurück, mit dem sie sich trennen. An der Wand kehrt der leichte Klotz um, mit dem e-fachen Tempo. Ohne Verlust ist e = 1.",
+        "hit_numbers": "Ist der schwere Klotz 100-mal so schwer und kommt mit 0.5 m/s, fährt der leichte nach dem ersten Stoss mit 0.990 m/s zur Wand, fast doppelt so schnell; der schwere wird kaum langsamer.",
+        "circle": "Ohne Verlust bleibt die Energie gleich. Mit √M und √m gestreckt, liegen die beiden Tempi darum immer auf einem Kreis (Galperin).",
+        "count": "Ein Stoss zwischen den Klötzen hält den Impuls fest und spiegelt den Punkt an einer Geraden durch die Mitte, die Wand spiegelt ihn an der waagrechten Achse; zwei Spiegelungen drehen ihn um 2θ. Kein Stoss folgt mehr, sobald er fast halb herum ist und der leichte Klotz sich langsamer von der Wand entfernt als der schwere: Die Zahl der Stösse ist die grösste ganze Zahl N mit N·θ < π.",
+        "count_numbers": "Bei 100-mal so schwer ist θ = 5.71° und π/θ = 31.52: 31 Stösse, und zwei Spiegelungen drehen um 11.42°. Bei 10 000-mal sind es 314, bei einer Million 3141, bei 10¹⁰ 314 159. Gleich schwere Klötze geben genau π/θ = 4 und 3 Stösse, dreimal so schwere genau π/θ = 6 und 5: Dort endet die Drehung genau auf der Grenze.",
+        "digits": "Für M/m = 100ⁿ ist θ = arctan 10⁻ⁿ, fast genau 10⁻ⁿ, und die Zahl der Stösse ist π·10ⁿ ohne die Stellen nach dem Komma: die ersten n + 1 Ziffern von π. Galperin zeigt, dass sie nur dann um eins grösser sein könnte, wenn auf die ersten n Ziffern n − 1 Neunen folgten.",
+        "times": "Die Zeit des k-ten Stosses, hergeleitet aus Galperins Bild: Mit √m und √M gestreckt und entfaltet, laufen die beiden Orte auf einer einzigen Geraden, und jeder Stoss liegt dort, wo sie den Strahl unter dem Winkel kθ kreuzt. a ist der Abstand des leichten Klotzes von der Wand am Anfang, b der des schweren vom leichten.",
+        "times_numbers": "Die Stösse drängen sich in der Mitte: Bei 100-mal so schwer liegt die kürzeste Pause, 9.98 ms, bei der Umkehr des schweren Klotzes nach 1.99 s, kurz bevor er allein die Wand erreicht hätte (nach 2 s). Er kommt ihr bis auf 4.99 cm nahe, der leichte erreicht 5.00 m/s, und der letzte Stoss kommt nach 3.93 s. Bei 10¹⁰ kommt der schwere bis auf 5.0 µm heran, der leichte erreicht 50 km/s, und die kürzeste Pause dauert 0.10 ns.",
+        "loss": "Mit Verlust schrumpft der Kreis bei jedem Stoss, und eine Runde, Wand und Klotz, dreht den Punkt nur noch um ψ, weniger als 2θ (hergeleitet: Die Matrix einer Runde hat die Eigenwerte e·e^(±iψ)). Ab ρ(1 − e)² ≥ 4e, ρ = M/m, dreht sie ihn gar nicht mehr: Der leichte Klotz ist zwischen Wand und schwerem gefangen, und die Stösse hören nie auf.",
+        "loss_numbers": "Ein wenig Verlust bringt mehr Stösse, nicht weniger: Bei 100-mal so schwer sind es mit e = 0.99 noch 31, mit 0.95 schon 32, mit 0.9 37, und nur 2.0 % der Energie bleiben; eine Runde dreht um 9.70° statt um 11.42°. Bei e = 0.819 und darunter enden die Stösse nie; bei 10 000-mal schon ab 0.980, bei einer Million ab 0.998, bei 10¹⁰ ab 0.99998."
+      },
+      "computed": {
+        "system": "Hier ist keine Differentialgleichung zu lösen: Zwischen zwei Stössen gleiten die Klötze mit festem Tempo. Die Seite rechnet von Stoss zu Stoss, aus dem Abstand und dem Tempo, mit dem er sich schliesst, wann der nächste kommt: der leichte Klotz an der Wand, solange er auf sie zufährt, sonst die beiden Klötze, solange der leichte schneller ist.",
+        "step": "Die Zeit bis zum nächsten Stoss: an der Wand aus dem Abstand x des leichten Klotzes, zwischen den Klötzen aus ihrem Abstand y − x.",
+        "solved": "So rechnet die Seite bis zu 400 000 Stösse. Ein letzter Stoss, der weniger als ein Milliardstel Radiant vor der halben Drehung käme, zählt nicht: So landen Formel und Schritte bei gleich schweren und bei dreimal so schweren Klötzen genau auf der Grenze, und überall auf derselben Zahl. Wo die Stösse nie enden, rechnet sie, bis der schwere Klotz einen Nanometer vor der Wand steht. Ob eine Runde den Punkt dreht oder nicht, entscheiden die Eigenwerte ihrer Matrix: Stoff der Grundlagen.",
+        "machin": "π nach Machin und der Arcustangens als Reihe: beides in ganzen Zahlen gerechnet, jedes Glied abgerundet.",
+        "exact_text": "Die Zahl der Stösse für 100ⁿ rechnet die Seite in ganzen Zahlen: π und arctan 10⁻ⁿ auf 2n + 20 Stellen, mit einer Schranke für den Fehler aus dem Abrunden, und mit doppelt so vielen Stellen, bis beide Enden der Schranke dieselbe ganze Zahl geben. Bis n = 50 stimmt das mit den 51 Ziffern überein, die Galperin abdruckt, bei 10²⁰ mit Browns 31415926535. In Gleitkommazahlen (doubles, knapp 16 Stellen) stimmt ⌈π/θ⌉ − 1 bis n = 14; bei n = 15 rundet der Quotient auf eine ganze Zahl, und es kommt einer zu wenig heraus, ebenso bei 16; ab 17 sind die letzten Stellen Rauschen.",
+        "exact": "genau",
+        "doubles": "in Gleitkomma",
+        "table_caption": "Die Zahl der Stösse für M/m = 100ⁿ, genau in ganzen Zahlen und als ⌈π/θ⌉ − 1 in Gleitkommazahlen; ✗ markiert, wo sie abweicht.",
+        "left_out": "Weggelassen: die Reibung auf dem Boden; dass Klötze kippen oder sich drehen; die Zeit, die ein Stoss dauert, und ein Stoss, bei dem drei Körper zugleich aneinanderliegen (wo die Stösse nie enden, hört die Rechnung dort auf); die Relativität, obwohl der leichte Klotz bei 10¹⁰ schon 50 km/s erreicht und Galperin für mehr Ziffern immer schwerere Klötze verlangt."
+      },
+      "sweet": {
+        "trick": "Die Klötze rechnen mit einem Kreis. Mit √m und √M gestreckt, liegen ihre beiden Tempi auf einem Kreis, solange keine Energie verloren geht. Jeder Stoss spiegelt den Punkt, je zwei drehen ihn um den Winkel 2θ, tan θ = √(m/M). Ist er fast halb herum, holt der leichte Klotz den schweren nicht mehr ein: Die Zahl der Stösse ist, wie oft θ in π passt. Und weil θ bei einem schweren Klotz fast genau √(m/M) ist, sind das fast genau π·√(M/m) Stösse.",
+        "numbers": "Bei 100-mal so schwer passt θ = 5.71° 31.52-mal in 180°: 31 Stösse, und π·√100 = 31.42. Bei 100ⁿ ist √(M/m) = 10ⁿ, und die Stösse schreiben π·10ⁿ ohne Komma: 3, 31, 314, 3141, 31 415, 314 159."
+      },
+      "symbols": {
+        "masses": "Masse des leichten und des schweren Klotzes",
+        "speeds": "Tempo des leichten und des schweren Klotzes, von der Wand weg gezählt",
+        "after": "die Tempi nach dem Stoss",
+        "e": "Rückprall: der Anteil des Tempos der Annäherung, der als Tempo der Trennung zurückkommt",
+        "v0": "Tempo des schweren Klotzes am Anfang",
+        "theta": "Winkel des Keils, die halbe Drehung einer Runde",
+        "N": "Zahl der Stösse",
+        "n": "Zahl der Ziffern nach der 3",
+        "tk": "Zeit des k-ten Stosses nach dem Anstossen",
+        "a": "Abstand des leichten Klotzes von der Wand am Anfang",
+        "b": "Abstand des schweren Klotzes vom leichten am Anfang",
+        "k": "Nummer des Stosses",
+        "psi": "Drehung des Punkts in einer Runde mit Verlust",
+        "rho": "Massenverhältnis M/m",
+        "x": "Abstand des leichten Klotzes von der Wand",
+        "y": "Abstand des schweren Klotzes von der Wand, ohne die Breite des leichten",
+        "dt": "Zeit bis zum nächsten Stoss",
+        "xm": "ganze Zahl im Nenner: 5, 239 oder 10ⁿ",
+        "j": "Nummer des Glieds der Reihe"
+      }
+    },
+    "checks": {
+      "cases": {
+        "blocks": {
+          "equal": {
+            "title": "Gleich schwer: 3 Stösse",
+            "setting": "Zwei gleich schwere Klötze, der eine mit 0.5 m/s auf den ruhenden, ohne Verlust.",
+            "reads": "Galperin (2003): Gleich schwere Kugeln tauschen beim Stoss ihr Tempo; die bewegte prallt an der Wand ab und gibt ihr Tempo wieder ab, zwei Stösse und eine Reflexion, Π(0) = 3. Sein Lemma 2: Ist π/α ganz, sind es π/α − 1.",
+            "why": "Prüft den Fall, in dem π/θ ganz ist: θ = π/4, π/θ = 4, und der letzte Stoss bleibt aus: 3 Stösse, nicht 4."
+          },
+          "hundred": {
+            "title": "100-mal so schwer: 31 Stösse",
+            "setting": "Der schwere Klotz 100-mal so schwer wie der leichte, mit 0.5 m/s, ohne Verlust.",
+            "reads": "Galperin (2003): Π(1) = 31 für M = 100m. MathWorld: Es sind N = ⌈π/θ⌉ − 1 Stösse, θ = tan⁻¹√(m/M).",
+            "why": "Prüft die Stösse, die die Seite Schritt für Schritt zählt, gegen die Formel: θ = arctan(1/10), π/θ = 31.52, also 31."
+          },
+          "million": {
+            "title": "Eine Million Mal so schwer: 3141",
+            "setting": "Der schwere Klotz eine Million Mal so schwer wie der leichte, mit 0.5 m/s, ohne Verlust.",
+            "reads": "MathWorld: Für M/m = 10⁶ sind es genau 3141. Brown (2020): M = 10⁶ → 3141 Stösse.",
+            "why": "Prüft, dass 3141 Schritte nacheinander nicht vom Weg abkommen: π/θ = 3141.59, und die Seite zählt genau 3141."
+          },
+          "first_push": {
+            "title": "Erster Stoss: 0.990 m/s",
+            "setting": "Der schwere Klotz der Seite, 100-mal so schwer, mit 0.5 m/s auf den ruhenden leichten.",
+            "reads": "Wikipedia, elastischer Stoss in einer Dimension: v_B2 = 2m_A/(m_A + m_B)·v_A1 + (m_B − m_A)/(m_A + m_B)·v_B1.",
+            "why": "Prüft den einzelnen Stoss: Mit v_B1 = 0 fährt der leichte Klotz mit 2·100/101·0.5 m/s = 0.990 m/s zur Wand."
+          },
+          "last_hit": {
+            "title": "Letzter Stoss nach 3.926 s",
+            "setting": "Der schwere Klotz der Seite, 100-mal so schwer, mit 0.5 m/s; der leichte 0.5 m vor der Wand, der schwere 0.5 m dahinter.",
+            "reads": "Galperin (2003): Weil die kleine Kugel am Anfang ruht, ist das erste Stück der Bahn parallel zur Y-Achse, und die entfaltete Bahn ist eine Gerade parallel zur Y-Achse. Der Keil hat tan α = √(m/M).",
+            "why": "Prüft die Zeiten, die die Seite Stoss für Stoss aufsummiert, gegen einen einzigen Bruch: Der 31. Stoss liegt beim Strahl unter 31θ = 177.0°, nach 3.926 s. Hergeleitet: Galperin gibt die Gerade, nicht die Zeiten.",
+            "step": "Mit X = √m·x und Y = √M·y läuft der Punkt nach dem Entfalten auf der Geraden X = √m·a nach unten, mit dem Tempo √M·V₀. Den Strahl unter dem Winkel kθ zur Y-Achse kreuzt sie bei Y = √m·a·cot(kθ); vom Start bei Y = √M·(a + b) dauert das (√M·(a + b) − √m·a·cot(kθ))/(√M·V₀)."
+          },
+          "lossy": {
+            "title": "e = 0.9: 37 Stösse",
+            "setting": "Der schwere Klotz der Seite, 100-mal so schwer, mit 0.5 m/s; jeder Stoss gibt 0.9 des Tempos zurück.",
+            "reads": "Wikipedia, unelastischer Stoss: Im Schwerpunktsystem ist v_a = −C_R·u_a und v_b = −C_R·u_b. Stossziffer: An einem ruhenden Hindernis ist e das Verhältnis des Tempos nach dem Aufprall zu dem davor.",
+            "why": "Prüft die Stösse mit Verlust, Stoss für Stoss von Hand im Schwerpunktsystem gerechnet: 37, sechs mehr als ohne Verlust. Hergeleitet: Keine Quelle zählt die Stösse mit Verlust.",
+            "step": "Zwischen den Klötzen: das Tempo des Schwerpunkts v* = (m·u + M·V)/(m + M), jedes Tempo relativ zu ihm umgedreht und mal e genommen. An der Wand: u′ = −e·u. Wiederholt, bis der leichte Klotz die Wand nicht mehr erreicht oder den schweren nicht mehr einholt."
+          }
+        }
+      },
+      "symbols": {
+        "blocks_masses": "Masse des leichten und des schweren Klotzes",
+        "blocks_theta": "Winkel des Keils",
+        "blocks_N": "Zahl der Stösse",
+        "blocks_mA": "Masse des stossenden Körpers, des schweren Klotzes",
+        "blocks_mB": "Masse des gestossenen Körpers, des leichten Klotzes",
+        "blocks_vA1": "Tempo des stossenden Körpers vorher",
+        "blocks_vB": "Tempo des gestossenen Körpers vorher und nachher",
+        "blocks_XY": "die Orte, mit √m und √M gestreckt",
+        "blocks_a": "Abstand des leichten Klotzes von der Wand am Anfang",
+        "blocks_b": "Abstand des schweren Klotzes vom leichten am Anfang",
+        "blocks_k": "Nummer des Stosses",
+        "blocks_V0": "Tempo des schweren Klotzes am Anfang",
+        "blocks_tk": "Zeit des k-ten Stosses",
+        "blocks_vstar": "Tempo des Schwerpunkts",
+        "blocks_speeds": "Tempo des leichten und des schweren Klotzes",
+        "blocks_CR": "Stossziffer, der Rückprall"
+      }
+    }
+  }
+}

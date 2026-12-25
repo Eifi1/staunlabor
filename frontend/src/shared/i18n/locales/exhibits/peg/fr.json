@@ -1,0 +1,114 @@
+{
+  "experiments": {
+    "peg": {
+      "at": {
+        "peg": "Un pendule oscille devant un mur. Sous son point de suspension se trouve une cheville : chaque fois que le fil passe par la verticale, la cheville l'arrête, et la boule continue sur un cercle plus petit autour de la cheville.",
+        "height": "Le chemin change, la hauteur non : la boule monte exactement jusqu'à la ligne d'où elle a été lâchée. Avec une cheville assez basse, elle ne le peut plus – elle fait un tour complet, ou le fil se détend."
+      },
+      "refused": "La cheville doit se trouver entre la suspension et la boule.",
+      "view": "Le pendule, la cheville et, en pointillé, la hauteur d'où la boule a été lâchée ; la cheville se déplace au doigt",
+      "play": {
+        "title": "Lâcher le pendule",
+        "hint": "Faites glisser la cheville vers le haut ou le bas, ou choisissez plus bas l'un des trois cas.",
+        "drag_hint": "Ou prenez la boule avec la souris ou le doigt, écartez-la et lâchez-la.",
+        "let_go": "Lâcher",
+        "outcome_same_height": "À la cheville, la boule monte exactement aussi haut que de l'autre côté.",
+        "outcome_slack": "Trop d'élan pour le petit cercle, trop peu pour faire le tour : le fil se détend.",
+        "outcome_over_the_top": "Assez d'élan : la boule fait le tour de la cheville.",
+        "events": {
+          "caught": "La cheville arrête le fil.",
+          "released": "Le fil quitte la cheville.",
+          "slack": "Le fil se détend : la boule vole librement.",
+          "taut": "Le fil se tend d'un coup sec.",
+          "over_the_top": "Tour complet : le fil s'enroule autour de la cheville.",
+          "wound": "En vol, le fil est passé par-dessus la cheville : il reste enroulé autour."
+        }
+      },
+      "figures": {
+        "height": "Hauteur de départ",
+        "radius": "Petit cercle",
+        "loop": "Nécessaire pour faire le tour",
+        "slack": "Détendu dès la hauteur",
+        "reached": "Atteinte à la cheville, calculée"
+      },
+      "change": {
+        "title": "Modifier l'objet exposé",
+        "hint": "Chaque changement relâche la boule.",
+        "start": "Amplitude au lâcher",
+        "peg": "Profondeur de la cheville",
+        "peg_hint": "À quelle distance sous la suspension se trouve la cheville.",
+        "length": "Longueur du fil"
+      },
+      "model": {
+        "intro": "Le fil tire toujours en travers du mouvement de la boule. Il la dévie, mais ne fournit aucun travail : tout le mouvement de la boule vient de sa seule chute.",
+        "energy": "Sa vitesse ne dépend donc que de la distance qui la sépare, vers le bas, de sa hauteur de départ – quel que soit le cercle. En haut, là où elle fait demi-tour, elle est revenue à cette hauteur.",
+        "pull": "Un fil ne peut que tirer. Au-dessus de la cheville, il doit maintenir la boule sur son cercle, et la pesanteur l'y aide ; si la boule y est trop lente, le fil devrait pousser – il se détend, et la boule vole librement jusqu'à ce qu'il se tende à nouveau."
+      },
+      "symbols": {
+        "v": "la vitesse de la boule",
+        "z": "sa hauteur au-dessus du point le plus bas",
+        "h": "la hauteur d'où elle a été lâchée",
+        "g": "accélération de la pesanteur, 9,81 m/s²",
+        "f": "la traction du fil",
+        "r": "le rayon du petit cercle : la longueur du fil moins la profondeur de la cheville",
+        "phi": "l'angle autour de la cheville, mesuré depuis le bas",
+        "z_slack": "la hauteur à laquelle le fil se détend"
+      },
+      "sweet": {
+        "height": "Le chemin change, la hauteur non : l'énergie se souvient d'où vient la boule. C'est ainsi que Galilée a montré qu'une boule descendant une rampe remonte aussi haut sur n'importe quelle rampe opposée.",
+        "loop": "Elle passe par-dessus la cheville si elle a été lâchée d'au moins deux rayons et demi du petit cercle : en haut, elle doit encore aller assez vite pour que le fil tire.",
+        "slack": "Entre les deux, le fil se détend à cette hauteur.",
+        "now": "Ici la boule a été lâchée {{h}} cm au-dessus du point le plus bas ; pour faire le tour, il faudrait {{loop}} cm.",
+        "cases": {
+          "same_height": "Même hauteur",
+          "slack": "Fil détendu",
+          "over_the_top": "Tour complet"
+        }
+      },
+      "computed": {
+        "system": "Trois mouvements, une équation chacun : le pendule autour de la suspension, le plus court autour de la cheville, et le vol libre tant que le fil est détendu. Le moteur avance par la méthode de Runge-Kutta, une milliseconde à la fois, et trouve chaque changement – la cheville arrête, le fil se libère, se détend, se tend – à l'intérieur de son pas, par dichotomie, pour qu'il ait lieu exactement là où il doit.",
+        "gravity": "la pesanteur, seule à agir pendant le vol libre"
+      }
+    },
+    "checks": {
+      "cases": {
+        "peg": {
+          "same_height": {
+            "title": "Aussi haut des deux côtés",
+            "setting": "Fil de 1 m, cheville 50 cm sous la suspension, lâché à 30° ; pendant six secondes.",
+            "reads": "Le fil tire en travers du mouvement et ne fournit aucun travail : autour de la cheville, la boule remonte à la hauteur L(1 − cos θ₀) d’où elle a été lâchée.",
+            "why": "Vérifie que la cheville, en arrêtant le fil, conserve la vitesse de la boule et non sa vitesse angulaire : 13,3975 cm de haut. La page relève la boule chaque milliseconde, et le point de retour tombe entre deux relevés : d’où l’écart de 2 · 10⁻⁷."
+          },
+          "period": {
+            "title": "La période sur deux cercles",
+            "setting": "Comme ci-dessus : fil de 1 m, cheville 50 cm plus bas, lâché à 30° ; mesuré de la première à la quatrième fois où la cheville arrête le fil.",
+            "reads": "À l’aller, la boule oscille une demi-période sur tout le fil, au retour une demi-période autour de la cheville, chacune avec sa propre amplitude.",
+            "why": "Vérifie les deux équations du mouvement et les passages de l’une à l’autre, que la page cherche à l’intérieur de son pas : 1,755778 s, à 10⁻⁹ près. K est ici sommée comme une intégrale, et non par la moyenne arithmético-géométrique qu’utilise le moteur de calcul.",
+            "step": "La première source donne ω = √(g/L), la deuxième l’équation du pendule dans le temps ω·t et sa période 4K, la troisième K. Une demi-période en secondes vaut donc 2√(ℓ/g)·K(sin(α/2)) : une fois avec ℓ = L et α = θ₀, une fois avec ℓ = r et l’amplitude φ₀ qui atteint la même hauteur autour de la cheville."
+          },
+          "loop": {
+            "title": "À partir de quelle profondeur la boule fait le tour",
+            "setting": "Fil de 1 m, lâché depuis l’horizontale, la cheville 60 cm plus bas : à la limite. La limite est cherchée par dichotomie entre 55 et 65 cm.",
+            "reads": "En haut du petit cercle, le fil doit encore tirer. Avec la vitesse tirée de la hauteur de départ, cela veut dire h ≥ 5r/2 ; depuis l’horizontale, h = 1 m, donc r ≤ 40 cm, la cheville au moins 60 cm plus bas.",
+            "why": "Vérifie le tour complet dans la boucle des pas de temps elle-même, et non la formule de la page : dès 59,99999 cm. Avec la cheville à peine plus haut, le fil ne serait détendu en haut qu’un instant, moins qu’un pas ; la page ne le voit pas, d’où l’écart de 2 · 10⁻⁷.",
+            "step": "La source donne la traction du fil, mg(3cos θ − 2cos θ_m), pour un pendule qui rebrousse chemin en θ_m. Autour de la cheville, le rayon est r, et la hauteur de départ remplace cos θ_m : 1 − h/r. En haut, pour cos θ = −1, la traction vaut mg(2h/r − 5)."
+          },
+          "slack": {
+            "title": "Où le fil se détend",
+            "setting": "Fil de 1 m, cheville 55 cm plus bas, lâché depuis l’horizontale : le cas « Fil détendu ».",
+            "reads": "Le fil se détend là où sa traction s’annule : v²/r + g·cos φ = 0. Avec la vitesse tirée de la hauteur de départ, cela se produit à la hauteur (r + 2h)/3.",
+            "why": "Vérifie où la page fait commencer le vol libre : 81,6667 cm au-dessus du point le plus bas, à 10⁻⁹ près, car la page cherche l’instant à l’intérieur de son pas.",
+            "step": "La source donne la traction mg(3cos θ − 2cos θ_m) pour un pendule qui rebrousse chemin en θ_m. Autour de la cheville, la hauteur de départ remplace cos θ_m : 1 − h/r. Égalée à zéro, elle donne cos φ = 2(1 − h/r)/3, et la hauteur r(1 − cos φ) = (r + 2h)/3."
+          }
+        }
+      },
+      "symbols": {
+        "r_small": "rayon du petit cercle : la longueur du fil moins la profondeur de la cheville",
+        "phi_peg": "angle autour de la cheville, mesuré depuis le bas",
+        "phi0_peg": "amplitude autour de la cheville",
+        "pull": "traction du fil",
+        "depth": "profondeur de la cheville sous la suspension"
+      }
+    }
+  }
+}

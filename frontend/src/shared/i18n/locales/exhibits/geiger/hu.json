@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "geiger": {
+      "at": {
+        "counter": "A Geiger-számláló minden alkalommal kattan, amikor olyan részecske éri, amelyet észrevesz. Nem úgy szól, mint egy óra: katt, katt, aztán sokáig semmi, aztán négy egyszerre. Az ember csomókat hall, és azon tűnődik, mi váltja ki őket.",
+        "page": "Itt egy perc telik el számított részecskékkel. Egyik sem tud a másikról. Ön dönti el, átlagosan hány érkezzen, és összehasonlításul meghallgathat ugyanennyi kattanást egyenlő közökkel."
+      },
+      "view_tape": "Egy Geiger-számláló és hat tíz másodperces sor: minden kattanás egy vonás, a vonások csomókban és hézagokkal állnak, a leghosszabb szünet árnyékolt",
+      "view_gaps": "Hányszor fordult elő eddig az egyes közhosszúság, oszlopokkal, és hányszor kívánja a véletlen, pontokkal",
+      "view_trick": "Rutherford és Geiger 1910-es számlálása: a 0–14 részecskés szakaszok oszlopokkal, a legtöbb 3 és 4 részecskés, mellettük a véletlen pontjai, amelyek szinte mindenütt közel esnek",
+      "scene": {
+        "clicks": "kattanás",
+        "pause": "leghosszabb szünet: {{seconds}} s",
+        "lost": "nem számolt: {{n}}"
+      },
+      "chart": {
+        "axis": "közök száma",
+        "foot": "köz, {{seconds}} s-os átlagos közökben",
+        "counted": "megszámolt",
+        "chance": "véletlen szerint",
+        "caption": "Minél rövidebb a köz, annál gyakoribb. Az utolsó oszlop mindent összefog, ami négy átlagos köznél hosszabb. Holtidővel a legrövidebbek hiányoznak."
+      },
+      "play": {
+        "title": "Számoljon egy percig",
+        "hint": "Minden vonás egy kattanás. Keresse meg a csomókat és a szüneteket, majd váltson egyenlő közökre.",
+        "caption": "Egy perc hat sorban. Árnyékolt az eddigi leghosszabb szünet. Holtidő esetén a nem számolt részecskék a vonal alatt állnak; szürke az az idő, amíg a számláló vak.",
+        "whole": "Teljes perc",
+        "again": "Másik perc",
+        "order": "A kattanások",
+        "order_chance": "a számlálóé",
+        "order_even": "egyenletesek",
+        "rate": "Részecske másodpercenként",
+        "rate_hint": "Átlagosan ennyi éri el a számlálót, és ennyit venne észre. Egy-egy másodpercben jóval több is lehet, vagy egy sem.",
+        "dead": "Holtidő",
+        "dead_hint": "Ennyi ideig vak a számláló minden kattanás után. Egy valódi számlálócsőnél ez jellemzően 50–100 µs; itt erősen megnyújtottuk, hogy látható legyen.",
+        "sound_hint": "Minden kattanás egy pattanás; ha egy képkockára több esik, csak egy szól.",
+        "short": "Közök a fél átlag alatt",
+        "long": "Közök a dupla átlag felett",
+        "chance_note": "véletlen: {{percent}} %",
+        "longest": "Leghosszabb szünet",
+        "shortest": "Legrövidebb köz",
+        "lost": "Holtidő miatt elveszett, átlagosan",
+        "percent": "Számlálási idő 1 % szóráshoz",
+        "status": {
+          "wait": "{{time}} s: még nincs két kattanás, így köz sincs.",
+          "running": "{{time}} s, {{n}} kattanás. Átlagosan {{gap}} s telik el kettő között; a leghosszabb szünet {{longest}} s volt.",
+          "minute": "Letelt a perc: {{n}} kattanás, a várható szám {{mean}} ± {{scatter}}. Átlagosan {{gap}} s telik el kettő között; a leghosszabb szünet {{longest}} s volt.",
+          "even": "{{time}} s, {{n}} kattanás, pontosan {{gap}} s-os közökkel. Átlagosan ugyanannyi, de ilyen egyenletesen óra jár, nem Geiger-számláló.",
+          "blind": "A holtidőben nem számolt: {{lost}}."
+        }
+      },
+      "model": {
+        "intro": "A modell egyetlen dolgot ismer: minden rövid pillanatban ugyanakkora egy részecske esélye, bármi történt is előtte. Hosszú szünet után tehát egy kattanás sem „esedékes”.",
+        "gaps": "A t-nél hosszabb közök aránya. Kezdettől csökken, és ott a legmeredekebben: a legrövidebb közök a leggyakoribbak.",
+        "shares": "Egy köz átlagosan 1/r ideig tart. A közök 63 %-a rövidebb ennél az átlagnál, 39 %-a a felénél is, 14 %-a pedig hosszabb a kétszeresénél.",
+        "counts": "Mekkora az esélye n részecskének egy rögzített időszakaszban, ha átlagosan x érkezik: a Poisson-eloszlás. Harry Bateman 1910-ben vezette le Rutherford és Geiger számlálásához.",
+        "scatter": "Holtidő nélkül a kattanások száma a gyökével szór. 120 kattanás 9 %-ra pontos; 1 %-hoz 10 000 kattanás kell, másodpercenként kettővel 83 perc. Holtidővel a kattanások kevésbé szórnak, a hosszú számlálásból kiszámított r viszont ismét 1/√N-nel.",
+        "dead": "Minden kattanás után a számláló τ ideig vak. Az ekkor érkező részecske hiányzik a számlálásból. A megszámolt kattanásokból átlagosan visszaszámítható, hány érkezett.",
+        "tube": "Csak r·τ számít. Egy 100 µs-os cső másodpercenként 10 000 részecskénél a felét elveszíti, éppúgy, mint az itteni megnyújtott a 100 ms-ával tíznél. Másodpercenként két részecskénél ötezerből csak egyet veszít: a csomókat akkor úgy halljuk, ahogy jönnek.",
+        "decay": "Hogy az atomok így, emlékezet nélkül bomlanak, az a véletlenből felezési időt csinál:",
+        "shielding": "Mi állítja meg a részecskéket, mielőtt elérnék a számlálót:"
+      },
+      "computed": {
+        "draw": "A következő részecskére várás ideje, egy u véletlen számból húzva. Minden várakozást újra húzunk, és egyik sem függ a korábbiaktól.",
+        "minute": "Így áll össze egy perc, részecskéről részecskére. Ha egy részecske a kattanás utáni holtidőbe esik, nem számoljuk, és nem is nyújtja meg azt. Ugyanaz a kezdőérték mindig ugyanazt a percet adja; a „Másik perc” a következőt veszi.",
+        "left_out": "Kimarad a számlálás közben gyengülő forrás, a cső saját kattanásai és a holtidőt megnyújtó részecskék. Nagyon erős sugárzásban ezért egy valódi cső túl keveset mutathat; ezt ez az oldal nem mutatja."
+      },
+      "sweet": {
+        "answer": "Igen, és éppen ezért jönnek csomókban. Minden pillanatban ugyanakkora egy kattanás esélye, bármikor volt is az utolsó. Ezért a rövid közök a leggyakoribbak: 39 %-uk rövidebb az átlagos köz felénél, 14 %-uk mégis hosszabb a kétszeresénél. Az előbbieket csomónak halljuk, az utóbbiakat szünetnek. Másodpercenként két kattanásnál a leghosszabb szünet a percek több mint felében meghaladja a 2,5 s-ot.",
+        "worry": "1910-ben Ernest Rutherford és Hans Geiger biztosan akarta tudni: kiváltja-e a bomló atom a szomszédai bomlását? 10 097 polóniumból származó alfa-részecskét számoltak meg, nem számlálócsővel, hanem szemmel, egy ernyő felvillanásaiként, és az időt 2608 darab {{seconds}} s-os szakaszra osztották.",
+        "verdict": "Átlagosan 3,87 részecske jutott egy szakaszra, 57-szer mégsem jött egy sem, egyszer pedig 14. A véletlen 54 üres szakaszt kíván. A nyolcas a legfeltűnőbb, 45 a 68 helyett; az összes számot együtt nézve a számlálás nem tér el jobban, mint a véletlen gyakran. Ha a részecskék kiváltanák egymást, a számok jobban szórnának, mint véletlenül, amikor a szórás négyzete egyenlő az átlaggal. A mért érték ennek {{ratio}}-szorosa: itt senki sem csomóz.",
+        "runs": "Az érméknél is csomósabbnak látszik az igazi véletlen, mint ahogy kitaláljuk:"
+      },
+      "trick": {
+        "axis": "szakaszok száma",
+        "foot": "alfa-részecskék 7,5 s alatt",
+        "counted": "számolt, 1910",
+        "chance": "véletlen szerint",
+        "caption": "A 2608 szakaszból hány hozott 0, 1, 2 … részecskét (Rutherford és Geiger 1910, táblázat a 701. oldalon), és hány lenne ez átlagosan tiszta véletlennel."
+      },
+      "symbols": {
+        "S": "a t-nél hosszabb közök aránya",
+        "t": "az utolsó részecske óta eltelt idő",
+        "r": "részecske másodpercenként, átlagosan",
+        "Pn": "n részecske valószínűsége egy időszakaszban",
+        "n": "a részecskék száma, 0, 1, 2 …",
+        "x": "a részecskék átlagos száma egy szakaszban",
+        "factorial": "n faktoriális, 1·2·3 … n; 0! értéke 1",
+        "sigma": "a kattanások számának szórása",
+        "N": "a kattanások száma, átlagosan",
+        "m": "kattanás másodpercenként, átlagosan",
+        "tau": "a kattanás utáni holtidő",
+        "wait": "várakozás a következő részecskére",
+        "u": "véletlen szám 0-tól 1 alattig, mind egyformán valószínű"
+      }
+    },
+    "checks": {
+      "cases": {
+        "geiger": {
+          "none": {
+            "title": "Üres szakaszok: 54 a 2608-ból",
+            "setting": "Másodpercenként 0,52 részecske, mint 1910-ben, holtidő nélkül.",
+            "reads": "Hány szakaszt hagy üresen a véletlen: a trükk ábrájának első pontja.",
+            "why": "Az oldal Poisson-eloszlását ahhoz a számhoz méri, amelyet Bateman 1910-ben Rutherfordnak és Geigernek kiszámított. Egész szakaszokra van kerekítve."
+          },
+          "scatter": {
+            "title": "Csomóz valaki? 0,95 az 1 helyett",
+            "setting": "Másodpercenként 0,52 részecske, mint 1910-ben, holtidő nélkül.",
+            "reads": "A szórás négyzete osztva az átlaggal, az 1910-es számlálásból.",
+            "why": "Tiszta véletlennél az arány 1, egymást kiváltó részecskéknél nagyobb. Ez mérés: 2608 szakasznál maga az arány is 3 %-ot ingadozik; ennek a kétszerese megengedett."
+          },
+          "short": {
+            "title": "Rövid közök: 39 %",
+            "setting": "Másodpercenként két részecske, holtidő nélkül.",
+            "reads": "A 0,25 s-nál, az átlag felénél rövidebb közök aránya.",
+            "why": "Ezek a csomók. A közök eloszlását a tankönyvi képlettel ellenőrzi."
+          },
+          "minute": {
+            "title": "Egy perc: 120 ± 11 kattanás",
+            "setting": "Másodpercenként két részecske, holtidő nélkül.",
+            "reads": "Mennyivel szór a kattanások száma percről percre.",
+            "why": "A szám gyökét ellenőrzi, amely minden számláláshoz hozzátartozik. Körülbelül minden harmadik percben a szám ennél messzebb esik."
+          },
+          "dead": {
+            "title": "Holtidővel: 0,2 s-onként egy kattanás",
+            "setting": "Másodpercenként tíz részecske, 100 ms holtidő.",
+            "reads": "Két kattanás átlagos köze.",
+            "why": "A holtidő önmagával nyújtja meg az átlagos közt. Itt megkétszerezi, és a részecskék fele elvész."
+          },
+          "percent": {
+            "title": "Egy százalékra pontosan: 83 perc",
+            "setting": "Másodpercenként két részecske, holtidő nélkül.",
+            "reads": "Meddig kell számolni, hogy a kattanások száma 1 %-kal szórjon.",
+            "why": "A számlálási időt ellenőrzi. Kétszer olyan pontos eredményhez négyszer annyi ideig kell számolni.",
+            "step": "Az N szám √N-nel szór, arányában tehát 1/√N-nel. Ez 0,01, ha N = 1/0,01² = 10 000. Másodpercenként két kattanással ez 5000 s."
+          }
+        }
+      },
+      "symbols": {
+        "geiger_K0": "az üres szakaszok száma",
+        "geiger_F": "a szórás négyzete az átlaghoz képest",
+        "geiger_sigma2": "a részecskeszámok szórásnégyzete",
+        "geiger_x": "a részecskék átlagos száma egy szakaszban",
+        "geiger_A": "az átlag felénél rövidebb közök aránya",
+        "geiger_sigma": "a percenkénti kattanásszám szórása",
+        "geiger_T": "két kattanás átlagos köze",
+        "geiger_r": "részecske másodpercenként, átlagosan",
+        "geiger_tau": "a kattanás utáni holtidő",
+        "geiger_tN": "számlálási idő 1 % szórásig"
+      }
+    }
+  }
+}

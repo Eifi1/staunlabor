@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "zebra": {
+      "at": {
+        "skin": "Ein Gepard hat Flecken und am Schwanz Ringe, ein Zebra Streifen. Niemand malt sie: Das Muster wird im Embryo angelegt, nach wenigen Wochen, und wächst danach mit dem Tier.",
+        "play": "Hier ist die Haut ein Gitter aus Zellen, ein Körper und ein Schwanz, der schmaler wird. In jeder Zelle reagieren zwei Stoffe, und beide wandern zu den Nachbarn, der Hemmstoff schneller. Lassen Sie die Zeit laufen: Aus einem Hauch Rauschen wachsen Flecken oder Streifen.",
+        "life": "Alan Turing schlug 1952 vor, dass solche Stoffe die Muster der Lebewesen anlegen. Ob ein Zebra so zu seinen Streifen kommt, weiss niemand; das Modell zeigt, dass es so gehen kann."
+      },
+      "view_skin": "Die Haut von oben, Zelle für Zelle: dunkel, wo viel Aktivator ist",
+      "view_ring": "Turings Ring aus Zellen, jede mit ihrem Aktivator",
+      "view_trick": "Wie schnell eine Welle wächst, über ihre Länge",
+      "play": {
+        "title": "Muster wachsen lassen",
+        "hint": "Lassen Sie die Zeit laufen. Oben wählen Sie das Fell eines Zebras oder eines Geparden; die Regler ändern, wie schnell die beiden Stoffe wandern und wie viel Nachschub der Hemmstoff bekommt. «Neues Rauschen» beginnt mit einem anderen Zufall.",
+        "coat": "Fell",
+        "coats": {
+          "zebra": "Zebra",
+          "cheetah": "Gepard"
+        },
+        "noise": "Neues Rauschen",
+        "speeds": {
+          "slow": "langsam",
+          "medium": "mittel",
+          "fast": "schnell"
+        },
+        "d_u": "Aktivator wandert, D_u",
+        "d_u_hint": "So viel des Unterschieds zur Nachbarzelle wandert pro Zeiteinheit hinüber. Die Marke ist 0.25.",
+        "d_v": "Hemmstoff wandert, D_v",
+        "d_v_hint": "Logarithmisch. Ein Muster wächst nur, wenn der Hemmstoff um mehr als die Schwelle schneller wandert als der Aktivator. Die Marke ist 5, zwanzigmal so schnell wie 0.25.",
+        "supply": "Nachschub B",
+        "supply_hint": "So viel Hemmstoff kommt in jeder Zelle nach; Aktivator 0.05. Die Marken sind der Gepard, 1.0, und das Zebra, 1.55.",
+        "ring_cells": "Zellen im Ring",
+        "ring_cells_hint": "So viele Zellen hat Turings Ring; die Marke ist seine 20.",
+        "caption": "Die Haut von oben, jede Zelle ein Pixel: links der Körper, rechts der Schwanz, der in Stufen bis auf zwei Zellen schmaler wird. Dunkel, wo der Aktivator über seinem gleichmässigen Wert liegt.",
+        "time_tile": "Zeit",
+        "lambda_tile": "Abstand λ* in Zellen",
+        "rate_tile": "Wachstum p*",
+        "critical_tile": "Schwelle D_v/D_u",
+        "rings_tile": "Ringe am Schwanz",
+        "peaks_tile": "Spitzen im Ring",
+        "status": {
+          "none": "D_v/D_u = {{r}} liegt unter der Schwelle {{c}}: Jede Welle stirbt, und die Haut bleibt gleichmässig.",
+          "start": "Gleichmässig, mit einem Hauch Rauschen. D_v/D_u = {{r}} liegt über der Schwelle {{c}}: Ein Muster mit {{l}} Zellen Abstand wird wachsen.",
+          "growing": "{{t}} Zeiteinheiten: Das Muster wächst aus dem Rauschen.",
+          "spots": "{{t}} Zeiteinheiten: {{n}} Flecken auf dem Körper.",
+          "stripes": "{{t}} Zeiteinheiten: Streifen auf dem Körper.",
+          "mixed": "{{t}} Zeiteinheiten: Flecken und Streifen gemischt.",
+          "holes": "{{t}} Zeiteinheiten: helle Flecken auf dunklem Grund.",
+          "rings": "Ringe an der Schwanzspitze: {{n}}.",
+          "no_rings": "An der Schwanzspitze noch keine Ringe."
+        }
+      },
+      "ring": {
+        "peaks": "{{n}} Spitzen",
+        "rule": "N/λ* = {{x}}",
+        "none": "kein Muster",
+        "caption": "Turings Ring aus Zellen, jede mit zwei Nachbarn, aus denselben Stoffen: ein Strich nach aussen, wo der Aktivator über seinem gleichmässigen Wert liegt. In der Mitte die Spitzen und Turings Regel, die Zellen geteilt durch die chemische Wellenlänge.",
+        "even": "noch gleichmässig"
+      },
+      "trick": {
+        "axis_lambda": "Wellenlänge λ in Zellen",
+        "axis_rate": "Wachstum p pro Zeiteinheit, Wurzelmassstab",
+        "yours": "Ihre Einstellung, D_v/D_u = {{r}}",
+        "even": "gleich schnell: jede Welle stirbt",
+        "caption": "Wie schnell eine Welle wächst, über ihre Länge: mit Ihrer Einstellung (durchgezogen) und mit einem Hemmstoff, der nicht schneller wandert als der Aktivator (gestrichelt). Wo die Kurve über null liegt, wachsen die Wellen (hinterlegt); der grosse Punkt ist die schnellste, die chemische Wellenlänge. Die kleinen Punkte sind die Wellen, die genau in Turings Ring passen. Die senkrechte Achse wächst mit der Wurzel von p, nach oben wie nach unten, damit das kleine Wachstum neben dem raschen Abklingen sichtbar bleibt."
+      },
+      "model": {
+        "intro": "Ein Muster aus dem Nichts braucht zweierlei: einen Stoff, der sich selbst vermehrt, und einen Gegenspieler, der schneller wandert. Das Modell ist die Reaktion von Schnakenberg, die Maini und andere als Beispiel für Turings Idee nehmen, in einer Haut aus Zellen, wie Turing sie dachte.",
+        "reaction": "Der Aktivator u kommt mit der Rate A nach und zerfällt; zwei u und ein v machen ein drittes u. Der Aktivator vermehrt sich also selbst und verbraucht dabei den Hemmstoff v, der mit der Rate B nachkommt. Die Zeit zählt in der Lebensdauer des Aktivators.",
+        "reaction_numbers": "Die Seite nimmt A = 0.05, für das Zebra B = 1.55, für den Geparden 1.0. Gleichmässig bleiben u* = A + B und v* = B/(A + B)², beim Zebra 1.6 und 0.605. Ohne Wandern ist das stabil: Jede kleine Störung klingt ab.",
+        "cells": "Jede Zelle tauscht beide Stoffe mit ihren vier Nachbarn aus, pro Zeiteinheit so viel des Unterschieds, wie D_u und D_v sagen: Turings Ring aus Zellen, flach ausgelegt. Am Rand der Haut geht nichts verloren.",
+        "cells_numbers": "Die Haut hat 1610 Zellen, 1404 im Körper und 206 im Schwanz, der in Stufen von 8 auf 2 Zellen schmaler wird. Die Seite nimmt D_u = 0.25 und D_v = 5: Der Hemmstoff wandert zwanzigmal so schnell.",
+        "wave": "Ein schwaches Muster aus Wellen der Länge λ wächst oder schwindet mit der Rate p, der grösseren Lösung dieser Gleichung (Turings 6.8). Die Zahlen f_u bis g_v sagen, wie die Reaktion auf eine kleine Änderung von u und v antwortet.",
+        "wave_numbers": "Beim Zebra ist f_u = 0.9375, f_v = 2.56, g_u = −1.9375 und g_v = −2.56. Am schnellsten wächst die Welle mit 4.83 Zellen, mit 0.073 pro Zeiteinheit; alle zwischen 3.57 und 6.51 Zellen wachsen.",
+        "turing": "Turings Bedingung: Ein Muster wächst nur, wenn der Hemmstoff um genug schneller wandert als der Aktivator. Wo der Aktivator zunimmt, verbraucht er den Hemmstoff; der wandert schnell aus der Umgebung nach und fehlt dann dort, sodass ringsum kein Aktivator wachsen kann.",
+        "turing_numbers": "Beim Zebra muss D_v mehr als 16.66-mal so gross sein wie D_u, beim Geparden 7.63-mal. Bei zwanzigmal gibt es bis B = 1.71 ein Muster, darüber keines. Wandern beide gleich schnell, stirbt jede Welle, die langsamste mit −0.81 pro Zeiteinheit.",
+        "ring": "Auf einem Ring müssen die Wellen ganz hineinpassen. Turing: Die Zahl der Spitzen ist ungefähr der Umfang geteilt durch die chemische Wellenlänge λ*, und immer eine der beiden nächsten ganzen Zahlen.",
+        "ring_numbers": "Turings 20 Zellen geben beim Zebra 20/4.83 = 4.14, und es wachsen 4 Spitzen; 40 Zellen geben 8.28 und 8 Spitzen.",
+        "tail": "Ein Streifen von w Zellen Breite mit geschlossenen Rändern trägt quer nur Wellen mit q mindestens 4 sin²(π/(2w)). Liegt das über dem grössten q, das noch wächst, kann quer nichts wachsen, und das Muster läuft nur noch über den Streifen hinweg: Ringe. Woolley, Baker und Maini: Wird das Gebiet kleiner, gehen Flecken in Streifen über; der Schwanz des Geparden zeigt es.",
+        "tail_numbers": "Beim Zebra wachsen Wellen bis q₊ = 2.38: Schmaler als 1.79 Zellen wächst quer nichts, beim Geparden schmaler als 1.45. Wo der Schwanz 2 Zellen breit ist, hat die Welle quer q = 2 und wächst langsamer als die schnellste entlang. Nach 150 Zeiteinheiten trägt das Zebra 6 Ringe, schon wo der Schwanz 4 Zellen breit ist; der Gepard nach 40 Zeiteinheiten 45 Flecken und 3 Ringe an der 2 Zellen breiten Spitze."
+      },
+      "computed": {
+        "system": "Die Haut ist ein System von 3220 Differentialgleichungen erster Ordnung, zwei für jede ihrer 1610 Zellen; Turings Ring hat zwei für jede seiner Zellen. Alles beginnt gleichmässig, jede Zelle um bis zu ein Hundertstel gestört.",
+        "step": "Ein Schritt nach Euler: Der neue Wert ist der alte plus Δt mal die Änderung. Ein fehlender Nachbar am Rand ist die Zelle selbst und trägt nichts bei. Δt ist ein Fünftel dessen, was das Wandern erlaubt, höchstens 0.05; bei Zebra und Gepard 0.04.",
+        "noise": "Das Rauschen zieht Mulberry32, ein Zufallsgenerator in ganzen Zahlen mit 32 Bit, den der Browser genau gleich rechnet: Derselbe Zufall gibt dasselbe Muster. Die Schritte brauchen nur Summen und Produkte, so stimmen die Zahlen der Seite mit denen des Servers bis aufs letzte Bit.",
+        "pattern": "Was die Haut zeigt: Eine Zelle ist dunkel, wo u über u* liegt. Ein Fleck ist ein dunkles Stück, nicht grösser als λ*². Liegen drei Viertel des Dunklen im Körper in Flecken, trägt er Flecken; liegt weder vom Dunklen noch vom Hellen mehr als ein Viertel in Flecken, Streifen. Ein Ring ist eine Folge von Spalten des Schwanzes, die von Rand zu Rand dunkel sind, gezählt von der Spitze bis zur ersten gemischten Spalte. Gleichmässig heisst: nirgends mehr als 5 % von u* weg.",
+        "cost": "Das Zebra braucht 3750 Schritte bis 150 Zeiteinheiten, der Gepard 1000 bis 40: Seine schnellste Welle wächst viereinhalbmal so schnell. Der Server rechnet höchstens zwei Millionen Zellschritte auf einmal.",
+        "left_out": "Weggelassen: das Wachsen der Haut; dass Körper und Schwanz Röhren sind, keine Flächen; das quadratische Gitter bevorzugt seine beiden Achsen ein wenig.",
+        "living": "Wo ein Lebewesen mehr ist als das Modell: Für das Zebra kennt man die beiden Stoffe nicht. Beim Zebrafisch fanden Nakamasu und andere Pigmentzellen, die sich aus der Nähe verdrängen und aus der Ferne stützen, wie Turings Bedingung es verlangt. Bei Säugetieren wird das Fell im Embryo angelegt und wächst danach nur noch mit (Kondo und Asai). Und der Lemur hat einen einfarbigen Körper und einen geringelten Schwanz, das Gegenteil dessen, was das Modell erwartet."
+      },
+      "sweet": {
+        "trick": "Der Trick ist der Vorsprung des Hemmstoffs. Wächst der Aktivator irgendwo ein wenig, verbraucht er dort Hemmstoff; weil der schnell wandert, strömt er aus der Umgebung nach und fehlt dann dort. So wächst die Spitze, und ringsum kann keine wachsen. Kurze Wellen glättet das Wandern, lange sind wie die gleichmässige Haut, die stabil ist: Dazwischen wächst eine Länge am schnellsten, und sie setzt den Abstand der Flecken und Streifen.",
+        "numbers": "Beim Zebra wachsen die Wellen zwischen 3.57 und 6.51 Zellen, am schnellsten mit 4.83 Zellen. Wandert der Hemmstoff nicht schneller als der Aktivator, liegt die ganze Kurve unter null."
+      },
+      "symbols": {
+        "u": "Aktivator, Menge in einer Zelle",
+        "v": "Hemmstoff, Menge in einer Zelle",
+        "AB": "Nachschub von Aktivator und Hemmstoff",
+        "t": "Zeit, in der Lebensdauer des Aktivators",
+        "uk": "Aktivator und Hemmstoff in Zelle k",
+        "j": "die vier Nachbarzellen von k",
+        "D": "Wandern von Aktivator und Hemmstoff: Anteil des Unterschieds pro Zeiteinheit",
+        "p": "Wachstumsrate der Welle, pro Zeiteinheit",
+        "q": "wie stark die Welle von Zelle zu Zelle wechselt",
+        "lambda": "Länge der Welle, in Zellen",
+        "rates": "Antwort der Reaktion von u und v auf kleine Änderungen von u und v, pro Zeiteinheit",
+        "n": "Spitzen im Ring",
+        "N": "Zellen im Ring",
+        "lambda_star": "chemische Wellenlänge, die schnellste, in Zellen",
+        "w": "Breite des Streifens, in Zellen",
+        "q_top": "das grösste q, das noch wächst",
+        "u_new": "Aktivator in Zelle k nach dem Schritt",
+        "neighbours": "Aktivator in den vier Nachbarzellen",
+        "dt": "Schritt, in Zeiteinheiten"
+      }
+    },
+    "checks": {
+      "cases": {
+        "zebra": {
+          "still": {
+            "title": "Gleich schnell: Die Haut bleibt glatt",
+            "setting": "Das Zebra, doch der Hemmstoff wandert so langsam wie der Aktivator: D_u = D_v = 0.25; Turings Ring aus 20 Zellen, 40 Zeiteinheiten.",
+            "reads": "Khudhair, Zhang und Fukawa: Der gleichmässige Zustand ist u = b = A + B; er ist stabil, wenn tr J < 0 und det J > 0. Damit ein Muster wächst, muss der Hemmstoff schneller wandern.",
+            "why": "Prüft, dass ohne Vorsprung des Hemmstoffs kein Muster wächst. Jede Welle stirbt, die langsamste mit −0.81 pro Zeiteinheit; nach 40 Zeiteinheiten liegt jede Zelle des Rings bei u = 1.6, bis auf Rundung."
+          },
+          "critical": {
+            "title": "Die Schwelle des Zebras: 16.665",
+            "setting": "Das Zebra: A = 0.05 und B = 1.55, bei Khudhair und anderen a = 1.5 und b = 1.6.",
+            "reads": "Khudhair, Zhang und Fukawa: Ein Muster wächst ab a_cr = b²r(br + 2) mit r = √(D_u/D_v).",
+            "why": "Prüft die Schwelle, die die Seite zeigt, an der Formel der Quelle. b³r² + 2b²r = a gibt r = 0.245 und D_v/D_u = 1/r² = 16.665, wie die Seite."
+          },
+          "fastest": {
+            "title": "Die chemische Wellenlänge des Geparden: 5.967 Zellen",
+            "setting": "Der Gepard: B = 1.0, D_u = 0.25, D_v = 5.",
+            "reads": "Turing: Die chemische Wellenlänge ist die, bei der die Instabilität am grössten ist, also die Welle, deren grössere Lösung von (6.8) am grössten ist.",
+            "why": "Prüft den Abstand, den die Seite zeigt, an einer eigenen Rechnung. Turings Gleichung, Welle für Welle im Abstand eines Tausendstels und dann eines Zehnmillionstels einer Zelle abgesucht, hat ihre grösste Lösung bei 5.9671 Zellen."
+          },
+          "growth": {
+            "title": "Eine Welle im Ring wächst wie bei Turing",
+            "setting": "Das Zebra; Turings Ring aus 20 Zellen mit genau einer Welle von 4 Bergen, 60 Zeiteinheiten.",
+            "reads": "Turing (6.8): Die Welle s auf einem Ring aus N Zellen wächst mit der grösseren Lösung p von (p − a + 4μ sin²(πs/N))(p − d + 4ν sin²(πs/N)) = bc.",
+            "why": "Prüft die Schritte der Seite an der Theorie. Für s = 4 und N = 20 gibt die Gleichung 0.07220 pro Zeiteinheit, die Schritte 0.07210: Euler wächst pro Schritt um 1 + 0.04·p statt um e^(0.04·p), 0.14 % zu langsam. Erlaubt sind 0.5 %."
+          },
+          "ring": {
+            "title": "Turings Regel: 40 Zellen, 8 Spitzen",
+            "setting": "Das Zebra; Turings Ring aus 40 Zellen, 200 Zeiteinheiten.",
+            "reads": "Turing: Die Zahl der Spitzen ist ungefähr der Umfang geteilt durch die chemische Wellenlänge, und immer eine der beiden nächsten ganzen Zahlen.",
+            "why": "Prüft das Muster des Rings an Turings Regel. 40 Zellen durch 4.833 sind 8.28; der Ring der Seite hat 8 Spitzen, 3.3 % darunter. Erlaubt ist eine der beiden nächsten ganzen Zahlen: höchstens 1 von 8.28, 12 %."
+          },
+          "tail": {
+            "title": "Wie schmal ein Schwanz für Ringe sein muss: 1.785 Zellen",
+            "setting": "Das Zebra: A = 0.05, B = 1.55, D_u = 0.25, D_v = 5.",
+            "reads": "Woolley, Baker und Maini, (16) und (20): Wellen wachsen zwischen k₋ und k₊; in einem Gebiet der Länge L nur die Wellen m mit Lk₋/π < m < Lk₊/π. Wird das Gebiet kleiner, gehen Flecken in Streifen über.",
+            "why": "Hergeleitet für Zellen. Quer über einen Streifen aus w Zellen hat die längste Welle q = 4 sin²(π/(2w)), wie auf Turings Ring 4 sin²(πs/N); liegt das über k₊² = 2.38, wächst quer nichts. Das gibt 1.785 Zellen, wie die Seite.",
+            "step": "Keine Quelle gibt die Formel für Zellen. Woolleys Wellen über ein Gebiet der Breite w mit geschlossenen Rändern sind cos(mπx/w); auf w Zellen ist die längste davon cos(π(j + ½)/w), und die Zellen spüren sie wie Turings Ring seine Wellen, mit 4 sin²(π/(2w)) statt (π/w)². Ist das grösser als k₊², wächst keine Welle quer."
+          }
+        }
+      },
+      "symbols": {
+        "zebra_ur": "Aktivator in Zelle r des Rings",
+        "zebra_ueven": "gleichmässiger Wert des Aktivators",
+        "zebra_AB": "Nachschub von Aktivator und Hemmstoff",
+        "zebra_D": "Wandern von Aktivator und Hemmstoff, pro Zeiteinheit",
+        "zebra_ab": "a = B − A und b = B + A, wie Khudhair und andere sie schreiben",
+        "zebra_r": "Wurzel aus D_u/D_v",
+        "zebra_p": "Wachstumsrate der Welle, pro Zeiteinheit",
+        "zebra_lambda": "Länge der Welle in Zellen; λ* die schnellste",
+        "zebra_rates": "Antwort der Reaktion auf kleine Änderungen, Turings a, b, c und d",
+        "zebra_s": "Berge der Welle rund um den Ring",
+        "zebra_N": "Zellen im Ring",
+        "zebra_n": "Spitzen im Ring",
+        "zebra_w": "Breite des Streifens, in Zellen",
+        "zebra_k": "Grenzen der wachsenden Wellen; k² entspricht q"
+      }
+    }
+  }
+}

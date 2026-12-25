@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "dominoes": {
+      "at": {
+        "row": "Trece fichas de dominó están de pie en fila. La primera es tan pequeña como una uña; cada una de las siguientes es 1,5 veces mayor en todas las direcciones. La última mide 1,04 m de alto y, calculada en madera, pesa 49 kg.",
+        "you": "Dé un toque a la más pequeña. Después busque el límite: ¿cuánto mayor puede ser la ficha siguiente antes de que una quede en pie?",
+        "history": "Lorne Whitehead describió una fila así en 1983. Su primera ficha medía menos de 10 mm, y la empujó con un poco de algodón. La decimotercera era 64 veces más alta. De 0,024 millonésimas de julio salieron 51 julios. La Universidad de Toronto muestra en sus clases una fila como la de esta página, de 8 mm a 1,07 m."
+      },
+      "view_row": "La fila de fichas vista de lado y, encima, una lupa sobre la primera ficha que cae",
+      "view_energy": "Para cada ficha, la energía que necesita para volcar y la que entrega al caer",
+      "view_limit": "El mayor factor de ficha a ficha con el que una fila larga sigue cayendo, según la separación",
+      "scene": {
+        "time": "Tiempo: {{t}} s de {{total}} s",
+        "front": "Delante: ficha {{n}}, de {{height}} de alto",
+        "lens": "Lupa: {{times}} aumentos",
+        "last": "Última ficha: {{height}}, {{mass}}"
+      },
+      "play": {
+        "title": "Dar un toque a la más pequeña",
+        "hint": "Ponga en marcha la fila. Una caída de menos de 3 s va aquí más despacio que en el modelo; una de más de 8 s, más deprisa. Cambiar un ajuste vuelve a poner en pie las fichas.",
+        "step": "La fila de la página con un factor de {{times}}",
+        "caption": "Todas las fichas a la misma escala. La lupa sigue a la ficha que cae delante y la muestra siempre del mismo tamaño.",
+        "factor": "Factor de ficha a ficha",
+        "factor_hint": "Cuánto más alta, ancha y gruesa es cada ficha que la anterior. Con 1 son todas iguales.",
+        "gap": "Separación",
+        "gap_hint": "El espacio libre entre dos fichas, en porcentaje de la altura de la mayor.",
+        "thickness": "Grosor",
+        "thickness_hint": "En porcentaje de la altura. Cuanto más delgada es una ficha, más fácilmente vuelca.",
+        "first": "Altura de la primera ficha",
+        "first_hint": "Cambia la duración y las energías, pero no si la fila cae hasta el final.",
+        "stones": "Número de fichas",
+        "stones_hint": "Con un factor de 1,5 y 8 mm al principio, la ficha 25 mide 135 m de alto.",
+        "knock": "Fuerza del toque",
+        "knock_hint": "Como múltiplo de la energía que la primera ficha necesita para volcar. Por debajo de 1 vuelve atrás si no alcanza la segunda.",
+        "last_tile": "Altura de la última ficha",
+        "mass_tile": "Su masa, en madera",
+        "knock_tile": "Energía del toque",
+        "energy_tile": "Energía de la última ficha",
+        "pays_tile": "La caída da, volcar cuesta 1",
+        "limit_tile": "Mayor factor",
+        "limit_note": "fila larga, esta separación, este grosor",
+        "kept_tile": "Energía de movimiento tras el último golpe",
+        "no_hit": "ningún golpe",
+        "speed_tile": "Velocidad en la última ficha",
+        "no_speed": "no caen todas",
+        "status": {
+          "stands": "Hay {{n}} fichas en pie.",
+          "falls": "La fila cae.",
+          "all": "Las {{n}} fichas han caído. La última medía {{height}} de alto y entregó {{times}} veces la energía que había en el toque.",
+          "short": "La primera ficha cae sin tocar la segunda: la separación es mayor que su altura.",
+          "weak": "El toque fue demasiado débil: la primera ficha no vuelca sobre su borde y vuelve atrás.",
+          "stops": "La ficha {{n}} no vuelca sobre su borde y vuelve atrás. La fila termina aquí. Con esta separación y este grosor, una fila larga admite como mucho un factor de {{limit}}.",
+          "feeble": "La ficha {{n}} no vuelca sobre su borde y vuelve atrás: este toque no pone la fila en marcha. Una fila larga que ya está en marcha admite aquí un factor de {{limit}}."
+        }
+      },
+      "chart": {
+        "caption": "La escala va en potencias de diez. En la fila de la página, cada ficha entrega al caer mucho más de lo que la siguiente necesita para volcar.",
+        "gives": "lo que entrega la ficha al caer",
+        "needs": "lo que necesita para volcar",
+        "knock": "el toque",
+        "axis_stone": "ficha",
+        "axis_energy": "energía en J"
+      },
+      "limit": {
+        "goes_on": "la fila cae",
+        "stops": "una ficha queda en pie",
+        "axis_factor": "factor de ficha a ficha",
+        "axis_gap": "separación en % de la altura de la ficha mayor"
+      },
+      "sweet": {
+        "trick": "No es el toque el que derriba la torre. Lo hace la energía que cada ficha recibió cuando alguien la puso de pie. Solo hay que llevarla más allá de su borde, aquí 7 grados; luego cae sola y entrega 112 veces la energía que cuesta volcarla. La ficha siguiente necesita para volcar 5,06 veces más que ella. La oferta es, pues, 22 veces mayor que la demanda, y eso de ficha a ficha.",
+        "hit": "La mayor parte se pierde. En la fila de la página, el golpe deja solo el 12 % de la energía de movimiento, menos de la mitad de lo que la ficha golpeada necesitaría para volcar por sí sola. Vuelca de todos modos, porque las fichas caídas se apoyan en ella y siguen empujando. Para la fila entera, el obstáculo es solo un 3 % de alto que para ella sola.",
+        "caption": "Bajo la curva, en el modelo una fila larga ya en marcha sigue cayendo sin fin; un toque débil quizá no la ponga en marcha. Por encima, una ficha queda en pie. A la derecha la curva baja porque las fichas apenas alcanzan la siguiente. El anillo es su fila.",
+        "limit": "Por eso hay un factor máximo. Con la separación de la página es 1,67. Sus fichas están mejor a algo más de media altura una de otra: entonces es 1,89. Las fichas más delgadas consiguen más: 2,4 si su grosor es una vigésima parte de la altura, pero solo 1,5 si es una cuarta parte. Esto dice el modelo, en el que las fichas se deslizan una sobre otra sin rozamiento; las de verdad también pierden energía ahí.",
+        "tower": "¿Y la torre? Con un factor de 1,5, la ficha 25 mide 135 m de alto, más que la torre de la catedral de Utrecht, con 112 m. Por esa torre preguntó en 2012 un concurso científico neerlandés. En el modelo basta también para eso el mismo toque sobre 8 mm. No calcula si una ficha así se sostendría sin romperse."
+      },
+      "model": {
+        "intro": "El modelo es del físico J. M. J. van Leeuwen. Una ficha solo puede volcar sobre su borde inferior, no resbalar. Cuando golpea la siguiente no rebota: desde entonces se apoya en ella y se desliza hacia abajo sin rozamiento.",
+        "energy": "Para volcar, el centro de la ficha tiene que subir por encima del borde; eso cuesta E_tip. Si después cae plana, entrega E_fall.",
+        "energy_numbers": "Su relación depende solo del grosor. Si la ficha tiene de grueso un octavo de su altura, entrega 112 veces lo que necesita; con un cuarto, solo 24 veces.",
+        "growth": "Si cada ficha es r veces mayor que la anterior, su masa crece con la tercera potencia y su energía con la cuarta, porque además es más alta.",
+        "growth_numbers": "Con un factor de 1,5 son 5,06 veces de ficha a ficha. Tras doce pasos, la última es 130 veces más alta que la primera. El toque de la página es 1,5 veces más fuerte de lo necesario y tiene 0,01 microjulios; la última ficha entrega 218 J: unos 21 000 millones de veces más.",
+        "lean_intro": "Como cada ficha se apoya en la siguiente, toda la fila se mueve a la vez. Quien conoce la inclinación de la primera las conoce todas.",
+        "lean": "La inclinación de una ficha se deduce de la de la ficha que tiene delante: su borde superior descansa sobre la espalda de esta.",
+        "reach": "En el golpe, la ficha de delante está inclinada θ_c, en la fila de la página 32 grados. Si r·s fuera mayor que 1, sería demasiado corta y caería en el vacío.",
+        "hit_intro": "El golpe es totalmente inelástico: después ambas fichas se mueven juntas, y la sacudida recorre hacia atrás todas las que aún se apoyan.",
+        "hit": "De la energía de movimiento K de la fila queda la parte (J − 1)/J. J es la inercia de toda la fila, medida con la de la ficha golpeada. Cuanto mayor es esta en comparación, menos queda.",
+        "hit_numbers": "En la fila de la página queda el 12 %. Es el 45 % de la energía que la ficha golpeada necesitaría para volcar por sí sola. Pero como las fichas de detrás siguen cayendo y aportan energía, el obstáculo de toda la fila es solo el 3 % de eso. Si el factor es demasiado grande, tampoco ayuda mucho un toque fuerte: con 1,8 la segunda ficha queda en pie aunque se empuje la primera veinte veces más de lo necesario.",
+        "speed": "Con fichas iguales, la onda pronto avanza de modo uniforme. Ron Larham la midió con fichas de 5 cm de alto: 1,37 veces √(g·h) con una separación del 62 % de la altura. El modelo da 1,63, una quinta parte más. Le falta el rozamiento."
+      },
+      "computed": {
+        "system": "La fila tiene una sola incógnita, la inclinación θ de la ficha de delante. Entre dos golpes la energía se conserva, y de ahí se deduce a qué velocidad gira.",
+        "energy": "H es la altura de los centros de todas las fichas, J su inercia, ambas medidas con la ficha de delante. Lo que se pierde en altura se convierte en movimiento. El tiempo τ dice con qué calma cae una ficha de su tamaño: cuatro veces más alta significa el doble de tiempo.",
+        "solved": "El tiempo hasta el golpe siguiente es la suma de dθ/ω en 200 pasos pequeños. Luego viene la pérdida, la ficha siguiente pasa a ser la de delante y se empieza de nuevo. Si la fila no supera su punto más alto, vuelve atrás y el cálculo termina.",
+        "limit": "En una fila larga cada paso es como el anterior, solo que mayor. Sigue cayendo si el movimiento tras el golpe la lleva por encima del punto más alto de H. El mayor factor r con el que eso aún se cumple se busca dividiendo por la mitad.",
+        "fuel": "En un punto la página se aparta de van Leeuwen. Él toma como impulso de un paso toda la caída de una ficha. Eso es correcto con fichas iguales. Si crecen, las de detrás entregan menos; la página las cuenta una por una. Así llega, para las fichas de él, a 1,81 como mucho; en su dibujo se lee 1,85.",
+        "left_out": "Omitido: el rozamiento entre las fichas, el deslizamiento sobre el suelo, sobre todo cuando una ficha recibe el golpe muy abajo, el rebote, el aire y la rotura de las fichas grandes. La densidad de 700 kg/m³ y la anchura de media altura son supuestas; no cambian nada en la caída."
+      },
+      "symbols": {
+        "Etip": "energía para volcar una ficha sobre su borde",
+        "Efall": "energía que entrega desde que está de pie hasta que está tumbada",
+        "m": "masa de la ficha",
+        "g": "aceleración de caída libre",
+        "h": "altura de la ficha",
+        "d": "grosor de una ficha dividido por su altura",
+        "hn": "altura de la ficha n",
+        "mn": "masa de la ficha n",
+        "En": "cualquiera de las dos energías de la ficha n",
+        "r": "factor de ficha a ficha",
+        "n": "número de la ficha; la primera es la 1",
+        "thetai": "inclinación de la ficha i-ésima detrás de la de delante",
+        "i": "cuenta hacia atrás desde la ficha de delante (0)",
+        "s": "separación dividida por la altura de la ficha mayor",
+        "thetac": "inclinación en el golpe",
+        "K": "energía de movimiento de la fila antes del golpe",
+        "Kp": "energía de movimiento después",
+        "J": "inercia de la fila dividida por la de la ficha de delante",
+        "w": "a qué velocidad gira la ficha i, comparada con la de delante",
+        "theta0": "inclinación de la ficha que cae delante",
+        "omega": "su velocidad de giro",
+        "H": "energía potencial de la fila dividida por m·g·h/2 de la ficha de delante",
+        "tau": "tiempo propio de la ficha de delante",
+        "omega0": "velocidad de giro justo después del golpe"
+      }
+    },
+    "checks": {
+      "cases": {
+        "dominoes": {
+          "equal": {
+            "title": "Fichas iguales: 1,679 veces √(g·h)",
+            "setting": "25 fichas iguales, con un grosor del 17,9 % de la altura, a media altura una de otra.",
+            "reads": "La tabla de van Leeuwen para fichas que se deslizan una sobre otra sin rozamiento: con una separación de 0,5, la onda avanza a 1,67865 veces √(g·h).",
+            "why": "Comprueba todo el cálculo, golpe y caída, con la tabla del propio autor del modelo. Allí la fila es infinita, aquí tiene 25 fichas."
+          },
+          "measured": {
+            "title": "Medido: 1,37 veces √(g·h)",
+            "setting": "Fichas como las de Larham, de 7,9 mm de grosor y 51,6 mm de alto, separadas un 62 % de la altura.",
+            "reads": "Medida varias veces, la separación de 0,62 dio de media 1,37 veces √(g·h), con una dispersión de unos 0,07.",
+            "why": "Comprueba el modelo con fichas de verdad. Llega a 1,63 y es una quinta parte demasiado rápido, porque le falta el rozamiento."
+          },
+          "whitehead": {
+            "title": "Whitehead: de un toque, dos mil millones",
+            "setting": "Trece fichas, la última 64 veces más alta que la primera, es decir, factor 1,41, y un toque que basta justo.",
+            "reads": "La primera ficha medía menos de 10 mm, la decimotercera era 64 veces más alta. De 0,024 microjulios salieron 51 julios, unos dos mil millones de veces más.",
+            "why": "Comprueba cómo se multiplica la energía. A mano: 51 J / 0,024 µJ = 2100 millones; la página llega a 1900. El relato no dice qué grosor tenían las fichas de Whitehead; se supone un octavo de la altura."
+          },
+          "toronto": {
+            "title": "Toronto: de 0,32 a 42 pulgadas",
+            "setting": "Trece fichas con un factor de 1,5, la primera de 8,1 mm de alto.",
+            "reads": "Cada ficha es 1,5 veces más ancha, alta y gruesa que la anterior. La mayor mide 42 pulgadas de alto, la menor 0,32 pulgadas.",
+            "why": "Comprueba el crecimiento de la fila. A mano: 0,32 pulgadas · 1,5¹² = 1,055 m frente a 42 pulgadas = 1,067 m. Los datos de la fuente están redondeados."
+          },
+          "reach": {
+            "title": "Demasiado lejos: como mucho 1/s",
+            "setting": "Una separación del 70 % de la altura de la ficha mayor.",
+            "reads": "Con separaciones grandes la curva baja como r = 1/s: la ficha de delante tiene que ser golpeada por la anterior para volcar.",
+            "why": "Comprueba el flanco derecho de la curva. A mano: 1/0,7 = 1,429."
+          },
+          "best": {
+            "title": "La mejor separación: factor 1,85",
+            "setting": "Fichas como las de van Leeuwen, con un grosor del 14,6 % de la altura, separadas un 53,5 % de la altura.",
+            "reads": "El resultado del cálculo es un dibujo: el mayor factor según la separación, para fichas macizas y huecas.",
+            "why": "Comprueba el punto más alto de la curva. El 1,85 se ha leído en el dibujo para fichas macizas. La página llega a 1,81, porque cuenta una por una el impulso de las fichas de detrás."
+          }
+        }
+      },
+      "symbols": {
+        "dominoes_v": "velocidad de la onda",
+        "dominoes_g": "aceleración de caída libre",
+        "dominoes_h": "altura de una ficha",
+        "dominoes_d": "grosor de una ficha dividido por su altura",
+        "dominoes_s": "separación dividida por la altura de la ficha mayor",
+        "dominoes_E13": "energía que entrega la decimotercera ficha",
+        "dominoes_E0": "energía del toque",
+        "dominoes_h1": "altura de la primera ficha",
+        "dominoes_h13": "altura de la decimotercera ficha",
+        "dominoes_r": "factor de ficha a ficha",
+        "dominoes_rmax": "mayor factor con el que la fila sigue cayendo"
+      }
+    }
+  }
+}

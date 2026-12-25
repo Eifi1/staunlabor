@@ -10,6 +10,7 @@ import { AfterimageComputed, AfterimageModel, AfterimageTrick } from "./afterima
 import { FieldView, PairView, TimeChart } from "./afterimage-views";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/afterimage";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld } from "./held";
 import { useRunning } from "./play";
@@ -59,6 +60,7 @@ export function AfterimagePage() {
   return (
     <ExhibitFrame
       exhibit="afterimage"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.afterimage.at.stare")}</p>

@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "conics": {
+      "at": {
+        "laser": "Un laser manda il suo raggio sempre in tondo tramite uno specchio rotante: il raggio percorre la superficie di un cono, qui a 30° dal suo asse. Gira così in fretta che l’occhio vede sullo schermo una linea intera.",
+        "screen": "Lo schermo ruota attorno a un asse verticale che incrocia il cono di luce a 1 m dal laser. Di traverso al raggio mostra un cerchio, un po’ ruotato un’ellisse.",
+        "cut": "Ruotatelo ancora, finché lo schermo è inclinato sull’asse quanto il raggio stesso: allora la linea non si chiude più. Ciò che lo schermo mostra è sempre un taglio del cono di luce: una sezione conica."
+      },
+      "view_screen": "Lo schermo visto di fronte, con la traccia del raggio",
+      "view_plan": "Il laser, il suo cono di luce e lo schermo visti dall’alto, con le sfere di Dandelin",
+      "view_trick": "Eccentricità in funzione dell’angolo dello schermo",
+      "plan": {
+        "laser": "Laser",
+        "screen": "Schermo"
+      },
+      "play": {
+        "title": "Ruotare lo schermo",
+        "hint": "Il raggio gira; la linea sullo schermo è la sua traccia. Ruotate lo schermo con il primo cursore, spostatelo con il terzo o fermate il raggio con l’ultimo.",
+        "across": "Di traverso",
+        "parallel": "Parallelo al raggio",
+        "show": "Dalla macchia",
+        "shows": {
+          "foci": "Ai fuochi",
+          "directrix": "Alla direttrice"
+        },
+        "tilt": "Angolo dello schermo con l’asse",
+        "tilt_hint": "A 90° lo schermo sta di traverso al raggio. Il segno è l’angolo del raggio stesso.",
+        "half_angle": "Angolo del raggio con l’asse",
+        "half_angle_hint": "Metà dell’angolo d’apertura del cono di luce.",
+        "distance": "Distanza dello schermo",
+        "distance_hint": "Dal laser, lungo l’asse, fino all’asse di rotazione dello schermo.",
+        "turn": "Rotazione del raggio",
+        "turn_hint": "0° punta all’estremità lontana dello schermo. Spostarlo ferma il raggio.",
+        "caption": "Lo schermo di fronte: la traccia, i fuochi (punti), le direttrici (tratteggiate) e l’asse di rotazione (punteggiato). Dall’alto: il laser, il suo cono, lo schermo e le sfere di Dandelin, che toccano il cono lungo un anello (tratteggiato) e lo schermo in un fuoco.",
+        "eccentricity": "Eccentricità ε",
+        "semi_latus": "Semilato retto p",
+        "semi_major": "Semiasse maggiore a",
+        "semi_minor": "Semiasse minore b",
+        "share": "Giro sul piano",
+        "kinds": {
+          "circle": "Cerchio",
+          "ellipse": "Ellisse",
+          "parabola": "Parabola",
+          "hyperbola": "Iperbole"
+        },
+        "status": {
+          "circle": "Un cerchio: lo schermo sta di traverso all’asse, ε = 0. Raggio {{r}} m.",
+          "ellipse": "Un’ellisse: lo schermo è più ripido rispetto all’asse ({{beta}}°) del raggio ({{alpha}}°), ε = {{e}}.",
+          "parabola": "Una parabola: lo schermo è inclinato sull’asse quanto il raggio, {{alpha}}°, ε = 1. Un raggio corre parallelo allo schermo e non lo raggiunge mai.",
+          "hyperbola": "Un ramo d’iperbole: lo schermo è più piatto rispetto all’asse ({{beta}}°) del raggio ({{alpha}}°), ε = {{e}}. Il raggio raggiunge il piano dello schermo solo per il {{share}} % del suo giro."
+        },
+        "spot": {
+          "sum": "Alla macchia: |PF₁| = {{d1}} m, |PF₂| = {{d2}} m, insieme {{focal}} m.",
+          "difference": "Alla macchia: |PF₁| = {{d1}} m, |PF₂| = {{d2}} m, differenza {{focal}} m.",
+          "one": "Alla macchia: |PF| = {{d1}} m; una parabola ha un solo fuoco.",
+          "directrix": "Alla macchia: |PF₁| = {{d1}} m, alla direttrice {{dl}} m, rapporto {{ratio}}.",
+          "circle": "Alla macchia: |PF| = {{d1}} m, il raggio; la direttrice di un cerchio è infinitamente lontana.",
+          "away": "Il raggio punta ora dalla parte opposta allo schermo.",
+          "off": "La macchia cade ora accanto allo schermo."
+        }
+      },
+      "trick": {
+        "caption": "L’eccentricità ε = cos β/cos α in funzione dell’angolo β dello schermo, per il raggio a {{alpha}}°. Sotto 1 un’ellisse, a 1 la parabola, sopra 1 un’iperbole; il punto è il vostro schermo.",
+        "axis_e": "ε",
+        "axis_beta": "angolo dello schermo β"
+      },
+      "model": {
+        "intro": "Il laser sta nel vertice del cono. Il suo raggio forma l’angolo α con l’asse ed è ruotato di φ attorno a esso, φ = 0 verso l’estremità lontana dello schermo. Lo schermo ruota attorno a un asse che incrocia l’asse del cono a distanza D dal laser e forma con esso l’angolo β; sullo schermo, u va da quest’asse di rotazione allontanandosi dal laser, v verso l’alto.",
+        "beam": "Dove il raggio raggiunge il piano dello schermo: la luce va diritta e solo in avanti, quindi solo dove s, il cammino lungo il raggio, risulta positivo.",
+        "quarter": "Dopo un quarto di giro il raggio punta verso l’alto e raggiunge lo schermo sempre esattamente sopra il suo asse di rotazione, a un’altezza di D·tan α: 0,577 m con 30° e 1 m.",
+        "vertex_intro": "La Wikipedia in tedesco ricava la curva direttamente dal cono. Con s_z = D·sin β, la distanza del laser dal piano dello schermo, e x′ contato lungo u dal vertice più vicino al laser:",
+        "vertex": "L’equazione al vertice: la sua eccentricità ε decide la forma, 0 un cerchio, sotto 1 un’ellisse, 1 una parabola, sopra 1 un’iperbole.",
+        "vertices": "I vertici: dove cade il raggio più vicino al laser (φ = 180°) e dove cade il più lontano (φ = 0), contati dall’asse di rotazione. In un’iperbole il secondo sta sull’altra metà del cono, dietro il laser; una parabola non ne ha.",
+        "kinds": "Dunque un cerchio con β = 90°, un’ellisse con β > α, una parabola con β = α e un’iperbole con β < α. All’inizio della pagina, con α = 30°, β = 60° e D = 1 m: ε = 0,577 e p = 0,50 m; l’ellisse comincia 0,50 m prima dell’asse di rotazione e finisce 1,00 m dopo, i suoi semiassi misurano 0,75 m e 0,61 m.",
+        "dandelin_intro": "Le sfere di Dandelin stanno dentro il cono; ciascuna lo tocca tutt’attorno lungo un cerchio e tocca lo schermo in un punto. I loro centri stanno sull’asse:",
+        "dandelin": "Dove stanno le sfere, quanto sono grandi, dove toccano lo schermo e dove il piano del loro cerchio di contatto taglia lo schermo.",
+        "spheres": "All’inizio della pagina le sfere hanno raggi di 0,32 m e 1,18 m; toccano lo schermo 0,18 m prima e 0,68 m dopo l’asse di rotazione. Una parabola ne ha una sola; in un’iperbole la seconda sta sull’altra metà del doppio cono, dietro il laser.",
+        "focal": "Due segmenti da uno stesso punto tangenti alla stessa sfera sono lunghi uguali. Perciò |PF₁| è lungo quanto il tratto della generatrice per P fino al primo cerchio di contatto, e |PF₂| quanto il tratto fino al secondo: sommati (ellisse) o sottratti (iperbole), sempre la distanza tra i due cerchi, 2a. E |PF₁| è ε volte la distanza dalla direttrice.",
+        "focal_numbers": "All’inizio della pagina: 1,5 m insieme, ovunque si trovi la macchia; a 20° (iperbole) la differenza è di 2,227 m."
+      },
+      "computed": {
+        "system": "La pagina non ha bisogno di alcun ciclo temporale: per ogni rotazione φ del raggio calcola la macchia in forma chiusa, e così le sfere, i fuochi e le direttrici, nel vostro browser con gli stessi passi di calcolo del motore della pagina. Il raggio gira lentamente, perché l’occhio possa seguire la macchia.",
+        "eigen_intro": "Quale curva ne risulta lo mostrano anche gli autovalori. Negli assi dello schermo la parte quadratica dell’equazione non ha termine misto:",
+        "eigen": "La matrice della forma quadratica ha gli autovalori λ₁ lungo u e λ₂ lungo v. Con lo stesso segno la curva si chiude; se uno è nullo risulta una parabola; con segni opposti un’iperbole. Decide il loro prodotto, il determinante.",
+        "eigen_numbers": "All’inizio: λ₁ = 0,5 e λ₂ = 0,75, quindi un’ellisse, e ε² = 1 − λ₁/λ₂ = 1/3.",
+        "share": "Per quanta parte del suo giro il raggio raggiunge il piano dello schermo: in un’iperbole gli passa accanto finché tan α·cos φ ≥ tan β.",
+        "left_out": "Tralasciato: la larghezza del raggio e la grandezza della macchia; come il modulo fa girare il raggio e quanto in fretta (la pagina suppone uno specchio rotante); la luce diffusa lungo il cammino; uno schermo che passi per il laser stesso, dove la curva degenera in un punto, una retta o una coppia di rette. Lo schermo misura 2,4 m di lato; ciò che lo oltrepassa non lo raggiunge."
+      },
+      "sweet": {
+        "trick": "Lo schermo mostra una parabola quando è parallelo a un raggio: quel solo raggio non lo raggiunge mai, e la linea si apre all’infinito. Succede quando l’angolo dello schermo con l’asse è uguale a quello del raggio, β = α, qui 30°.",
+        "numbers": "Più ripido, ogni raggio corre verso lo schermo e la linea si chiude in un’ellisse: a 60° con ε = 0,577, lunga 1,5 m. Più piatto, due raggi corrono paralleli allo schermo e un intero arco del giro lo manca: a 20° il raggio raggiunge il piano dello schermo solo per il 71,7 % del suo giro e gli passa accanto fino a 50,9° da ciascun lato dell’estremità lontana. L’altro ramo dell’iperbole starebbe sul secondo cono, dietro il laser, dove non cade luce."
+      },
+      "symbols": {
+        "s": "cammino lungo il raggio fino al piano dello schermo",
+        "D": "dal laser, lungo l’asse, fino all’asse di rotazione dello schermo",
+        "alpha": "angolo del raggio con l’asse del cono",
+        "beta": "angolo dello schermo con l’asse",
+        "phi": "rotazione del raggio attorno all’asse, 0 verso l’estremità lontana dello schermo",
+        "u": "di traverso sullo schermo dall’asse di rotazione, allontanandosi dal laser",
+        "v": "su per lo schermo",
+        "x": "lungo u dal vertice più vicino al laser",
+        "y": "su per lo schermo (v)",
+        "eps": "eccentricità",
+        "p": "semilato retto: metà della larghezza della curva nel fuoco",
+        "sz": "distanza del laser dal piano dello schermo",
+        "u1": "vertice più vicino al laser, dall’asse di rotazione",
+        "u2": "l’altro vertice, dall’asse di rotazione",
+        "z": "centro di una sfera sull’asse, dal laser (dietro: negativo)",
+        "r": "raggio di una sfera",
+        "uF": "dove la sfera tocca lo schermo: un fuoco",
+        "ul": "la direttrice: dove il piano del cerchio di contatto taglia lo schermo",
+        "P": "un punto della curva: la macchia",
+        "F": "i fuochi",
+        "l": "la direttrice della prima sfera",
+        "a": "semiasse maggiore",
+        "lambda": "autovalori della parte quadratica lungo u e v",
+        "xy": "coordinate sullo schermo, dal vertice",
+        "q": "parte del giro in cui il raggio raggiunge il piano dello schermo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "conics": {
+          "circle": {
+            "title": "Di traverso: un cerchio di 0,57735 m",
+            "setting": "Lo schermo di traverso all’asse (90°), il raggio a 30° da esso, l’asse di rotazione a 1 m dal laser; il raggio fermato a 120°.",
+            "reads": "Con un angolo di taglio β = 90° l’ellisse è un cerchio. Nell’equazione al vertice p = s_z·tan α, s_z la distanza del vertice del cono dal piano; nel cerchio il raggio è p. Dove una sfera di Dandelin tocca il piano c’è un fuoco.",
+            "why": "Verifica la distanza della macchia dal fuoco quando lo schermo sta di traverso. A mano: s_z = 1 m · sin 90° = 1 m, p = tan 30° = 0,57735 m. Un fuoco fuori dal centro si noterebbe subito."
+          },
+          "eccentricity": {
+            "title": "Ellisse: |PF|/|Pl| = cos 60°/cos 30° = 0,57735",
+            "setting": "L’inizio della pagina: lo schermo a 60°, il raggio a 30°, l’asse di rotazione a 1 m; il raggio fermato dopo un quarto di giro, la macchia esattamente sopra l’asse di rotazione.",
+            "reads": "Una conica è l’insieme dei punti la cui distanza da un fuoco è e volte la loro distanza da una direttrice, e l’eccentricità. Se la superficie del cono forma l’angolo β con il suo asse e il piano di taglio l’angolo α, e = cos α/cos β (la Wikipedia in tedesco li chiama al contrario, come la pagina). Le direttrici sono le intersezioni dei piani dei cerchi di contatto con il piano della conica.",
+            "why": "Verifica il fuoco e la direttrice che la pagina ricava dalla prima sfera di Dandelin rispetto all’eccentricità della fonte. A mano: cos 60°/cos 30° = 0,5/0,86603 = 0,57735."
+          },
+          "focal_sum": {
+            "title": "Ellisse: |PF₁| + |PF₂| = 2a = 1,5 m",
+            "setting": "L’inizio della pagina, il raggio fermato a 120°.",
+            "reads": "Per un punto P dell’ellisse, PF1 = PP1 e PF2 = PP2 lungo la generatrice per P, quindi PF1 + PF2 = P1P2, la distanza tra i due cerchi, per ogni P. Questa costante è 2a, a il semiasse maggiore, i vertici ad a dal centro. La Wikipedia in tedesco dà i vertici principali come x₁,₂ = s_z(cos β sin β ± cos α sin α)/(cos²α − cos²β).",
+            "why": "Verifica i fuochi e la macchia della pagina rispetto all’asse maggiore dai vertici della fonte. A mano: s_z = sin 60° = 0,86603 m; 2a = x₁ − x₂ = 2 · 0,86603 · 0,86603 · 0,5/(0,75 − 0,25) = 1,5 m."
+          },
+          "parabola_vertex": {
+            "title": "Parabola: il vertice 0,57735 m prima dell’asse di rotazione",
+            "setting": "Lo schermo parallelo al raggio, entrambi a 30° dall’asse; l’asse di rotazione a 1 m dal laser.",
+            "reads": "Con β = α il taglio è una parabola, e l’equazione del suo vertice è lineare, x_S = s_z/tan 2α. La fonte conta x dal piede della perpendicolare dal vertice del cono al piano, verso dove l’asse taglia il piano.",
+            "why": "Verifica dove cade il raggio più vicino al laser. A mano: s_z = sin 30° = 0,5 m, x_S = 0,5/tan 60° = 0,28868 m; l’asse taglia il piano D·cos β = 0,86603 m più avanti, quindi il vertice sta a 0,28868 − 0,86603 = −0,57735 m dall’asse di rotazione."
+          },
+          "parabola_focus": {
+            "title": "Parabola: il fuoco p/2 = 0,14434 m dopo il vertice",
+            "setting": "Lo schermo parallelo al raggio a 30°, come nel caso precedente.",
+            "reads": "Dal vertice, il fuoco di una parabola sta a p/2, con p = s_z·tan α. Dove la sfera di Dandelin tocca il piano c’è il fuoco.",
+            "why": "Verifica l’unica sfera della pagina rispetto al fuoco della fonte. A mano: p = 0,5 · tan 30° = 0,28868 m, p/2 = 0,14434 m."
+          },
+          "hyperbola": {
+            "title": "Iperbole: ||PF₁| − |PF₂|| = 2a = 2,22668 m",
+            "setting": "Lo schermo a 20° dall’asse, più piatto del raggio a 30°; l’asse di rotazione a 1 m; il raggio fermato a 120°.",
+            "reads": "In un’iperbole le sfere di Dandelin stanno ai due lati del vertice del doppio cono, e |PF₁ − PF₂| = |PP₁ − PP₂| = P₁P₂ è costante. Questa costante è 2a, i vertici ad a dal centro; la Wikipedia in tedesco li dà come x₁,₂ = s_z(cos β sin β ± cos α sin α)/(cos²α − cos²β).",
+            "why": "Verifica la seconda sfera della pagina, dietro il laser sull’altra metà del cono, e la macchia. A mano: s_z = sin 20° = 0,34202 m; 2a = 2 · 0,34202 · 0,86603 · 0,5/|0,75 − 0,88302| = 2,22668 m."
+          }
+        }
+      },
+      "symbols": {
+        "conics_r": "raggio del cerchio",
+        "conics_p": "semilato retto",
+        "conics_sz": "distanza del laser dal piano dello schermo",
+        "conics_D": "dal laser all’asse di rotazione dello schermo",
+        "conics_alpha": "angolo del raggio con l’asse",
+        "conics_beta": "angolo dello schermo con l’asse",
+        "conics_eps": "eccentricità",
+        "conics_PF": "dalla macchia a un fuoco",
+        "conics_Pl": "dalla macchia alla direttrice",
+        "conics_a": "semiasse maggiore",
+        "conics_x12": "i vertici principali, dal piede della perpendicolare",
+        "conics_xS": "vertice della parabola, dal piede della perpendicolare",
+        "conics_uS": "vertice della parabola, dall’asse di rotazione",
+        "conics_uF": "il fuoco, dall’asse di rotazione"
+      }
+    }
+  }
+}

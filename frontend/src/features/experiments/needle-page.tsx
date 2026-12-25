@@ -11,6 +11,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/needle";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import { useRunning } from "./play";
@@ -110,6 +111,7 @@ export function NeedlePage() {
   return (
     <ExhibitFrame
       exhibit="needle"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.needle.at.floor")}</p>

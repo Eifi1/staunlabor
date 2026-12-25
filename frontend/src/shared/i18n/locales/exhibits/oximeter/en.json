@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "oximeter": {
+      "at": {
+        "clip": "A clip sits on a fingertip. At the top two small lamps shine, one red, one infrared; the eye sees only the red one. At the bottom a light sensor measures what comes through the finger, and shortly it says: 98 %. So much of the blood’s red pigment is carrying oxygen.",
+        "problem": "Yet almost all the light gets stuck in the finger: in skin, bone, muscle and in the veins. Every finger has its own thickness and its own colour, and nobody measured it beforehand. How does the clip know what part of that was the blood in the arteries?",
+        "you": "Here you look into a computed finger. Set how much oxygen its blood carries, and then try to fool the clip. Nothing is measured on you."
+      },
+      "view_clip": "The clip on the finger from the side: two lamps at the top, the light sensor below, beside it the display",
+      "view_trace": "How bright the red and the infrared light arrive over three heartbeats",
+      "view_reading": "The reading over the ratio R, with calibration and by the bare law",
+      "view_spectrum": "How strongly the blood’s pigment swallows light with and without oxygen, over the wavelength",
+      "scene": {
+        "red": "Red 660 nm",
+        "infrared": "Infrared 940 nm",
+        "artery": "Artery",
+        "vein": "Vein",
+        "shows": "The clip shows",
+        "arteries": "in the arteries",
+        "beating": "the blood that beats"
+      },
+      "trace": {
+        "axis": "heartbeats",
+        "caption": "The light that arrives below, each colour compared with its brightest moment. At each beat the arteries swell and it gets a little darker. Mind the scale on the left: it adapts."
+      },
+      "reading": {
+        "axis": "ratio R: the red dip over the infrared dip",
+        "arteries": "arteries",
+        "calibration": "with calibration",
+        "law": "bare law",
+        "caption": "How a ratio turns into a number. The dot is your finger on the chosen line; dotted, the blood in the arteries. If the dot lies on the dotted line, the reading is right."
+      },
+      "spectrum": {
+        "axis": "wavelength (nm)",
+        "empty": "without oxygen",
+        "loaded": "with oxygen"
+      },
+      "play": {
+        "title": "Fool the clip",
+        "hint": "First let hardly any red light through, then make the pulse weak. Does the reading stay? Then try it with a moving hand.",
+        "caption": "The figures under the clip say how much light comes through between two beats; skin and bone in the model are assumed. Artery and vein are drawn far too thick. Only this page knows what is in the arteries, not the clip.",
+        "reads": "The clip reckons",
+        "reads_calibration": "with calibration",
+        "reads_law": "by the bare law",
+        "dim": "Hardly any red",
+        "weak": "Weak pulse",
+        "moved": "Hand moving",
+        "back": "As at first",
+        "saturation": "Oxygen in the arteries",
+        "saturation_hint": "So much of the pigment in the arteries’ blood carries oxygen. The less, the darker red the blood. The marks: 98, where the page starts, and 85.5, where both colours dip equally.",
+        "red_through": "Red that gets through",
+        "red_through_hint": "So much of the red light arrives below between two beats. A thick finger, a dark filter: in the model both only weaken the light.",
+        "layer": "Strength of the pulse",
+        "layer_hint": "At the height of the beat the red light has to cross so much more blood than between two beats.",
+        "veins": "The veins’ share of the beat",
+        "veins_hint": "In a moving hand the blood in the veins sloshes too. It has already given off oxygen, here assumed 25 percentage points.",
+        "red_tile": "Dip in the red",
+        "infrared_tile": "Dip in the infrared",
+        "ratio_tile": "Ratio R",
+        "calibrated_tile": "Reading, calibrated",
+        "law_tile": "By the bare law",
+        "status": {
+          "fits": "The clip shows {{read}} %; in the arteries it is {{arteries}} %.",
+          "dim": "Hardly any red gets through, yet that leaves the reading untouched: {{read}} % with {{arteries}} % in the arteries.",
+          "veins": "The veins beat along, and the clip takes everything that beats for arterial blood: it shows {{read}} %; in the arteries it is {{arteries}} %.",
+          "law": "Without calibration the clip reckons as if light went straight: it shows {{read}} %; in the arteries it is {{arteries}} %.",
+          "low": "This far down the calibration’s straight line no longer fits so well in the model: {{read}} % instead of {{arteries}} %."
+        }
+      },
+      "model": {
+        "intro": "The blood’s pigment is called haemoglobin. With oxygen it is bright red, without it dark red: without oxygen it swallows ten times as much red light. With infrared it is the other way round; there it swallows without oxygen only a little over half as much as with it.",
+        "beer": "Every further layer of blood lets the same share of the light through. That is Beer and Lambert’s law: what comes through falls in powers of ten as the layer thickens.",
+        "colour": "How strongly the blood swallows light depends on how much of its pigment carries oxygen. It lies between the loaded and the empty pigment, mixed in the same proportion.",
+        "ratio": "For each colour the clip compares the brightest light with the darkest of the same beat. Skin and bone drop out, since they do not change. Divide red by infrared, and the thickness of the layer of blood goes as well.",
+        "ratio_numbers": "At the start the red dip is 2.0 % deep and the infrared one 4.2 %, measured as ln(I₀/I). That makes R = 0.48. In the model both dips are equally deep at 85.5 % oxygen, and at 70 % R is 1.73. Blaney, Sassaroli and Fantini give about 1.4 there: that far down the model is inaccurate.",
+        "calibration": "A straight line leads from R to the reading. This one is in a reference design by Texas Instruments and is widely used in the literature. It comes not from the law but from measurements on people.",
+        "volunteers": "Why calibrate? Light does not go straight through a finger; it is scattered to and fro in the tissue, and red light’s path through the beating blood is longer than infrared’s. The bare law with equally long paths shows 91.6 instead of 98 % in the model. So R is measured on healthy volunteers together with the oxygen in samples of their blood, and a line is laid through, anew for each kind of sensor.",
+        "skin": "In the model it does not matter how much light the skin swallows. In reality it is not quite so: the US agency FDA lists what can affect the accuracy, such as poor circulation, skin pigmentation, skin thickness and temperature, tobacco use and nail polish. It says current evidence suggests some differences in accuracy between lighter and darker skin.",
+        "monoxide": "Two colours can tell only two kinds of pigment apart, with and without oxygen. If it carries carbon monoxide instead, the sum does not work out. The US health agency CDC writes that the conventional two-wavelength pulse oximeter is then not accurate."
+      },
+      "computed": {
+        "law": "The law can be solved for the share of oxygen S. With ℓ = 0.65 it gives back exactly the blood that beats in the model; with ℓ = 1 it is the bare law.",
+        "solved": "It is computed directly, without steps in time: from the layer of blood the light at the brightest and the darkest moment, from these the two dips, the ratio and the reading. The figures for the pigment are Scott Prahl’s table, 150 grams of it in a litre of blood. That infrared light travels only 0.65 times as far as red in the beating blood is Blaney, Sassaroli and Fantini’s value (2024), with which law and calibration line agree between 90 and 100 %.",
+        "left_out": "Not in the model: this detour changes with the blood and from finger to finger; here it stays fixed. Noise and stray light, which make a weak signal unreliable, are missing too, and so is the fact that the lamps do not send out a single colour only. The pulse’s shape is assumed."
+      },
+      "sweet": {
+        "beat": "The trick: the clip looks only at what changes in time with the heart. Skin, bone and still venous blood are the same at every beat, but the blood in the arteries grows at every beat. So almost all the light may get lost: with 200 times less red the reading in the model stays exactly the same.",
+        "colours": "For this it takes two colours. One alone would only see that more blood came, not which kind. Blood poor in oxygen darkens the red above all, blood rich in it the infrared.",
+        "caption": "How strongly the pigment swallows light, in l/(mol·cm), each step up a multiple. Shaded, the two lamps: at 660 nm the lines lie far apart, at 940 nm in the opposite order. Just before 800 nm they cross.",
+        "aoyagi": "The engineer Takuo Aoyagi found this in Japan in 1972. He wanted to follow a dye in the blood with light through the ear, and the pulse disturbed his curve. Out of the disturbance he made the instrument."
+      },
+      "symbols": {
+        "I": "light that arrives below at the height of the beat",
+        "I0": "the same light between two beats",
+        "eps": "how strongly the pigment swallows the light",
+        "c": "pigment in the blood, 150 g/l or 0.0023 mol/l",
+        "d": "thickness of the extra layer of blood",
+        "S": "share of the pigment that carries oxygen",
+        "epsO2": "absorption of the pigment with oxygen",
+        "eps0": "absorption of the pigment without oxygen",
+        "eps2": "absorption of the blood at 660 and at 940 nm",
+        "R": "the red dip over the infrared dip",
+        "l": "path of the infrared light over that of the red, 0.65",
+        "Sp": "share of oxygen the clip shows"
+      }
+    },
+    "checks": {
+      "cases": {
+        "oximeter": {
+          "swing": {
+            "title": "A layer of blood in red light",
+            "setting": "Blood with 100 % oxygen, strength of the pulse 0.10 mm.",
+            "reads": "2.303 · 319.6 · 150 / 64500 · 0.01 cm = 1.71 %.",
+            "why": "Checks how much red light the blood swallows, with Prahl’s own recipe and his table."
+          },
+          "full": {
+            "title": "Full blood: a small ratio",
+            "setting": "Blood with 100 % oxygen.",
+            "reads": "The paper gives about 0.4; the model says 0.405.",
+            "why": "Checks the ratio of the two dips at the upper end. 2 % is allowed, since the source gives one digit only."
+          },
+          "even": {
+            "title": "Both dips equally deep",
+            "setting": "85.5 % oxygen; computed is which blood belongs to R = 1.",
+            "reads": "1.08 − 0.23 · 1 = 85 %; the model says 85.5.",
+            "why": "Checks the law with the light’s detour against Blaney, Sassaroli and Fantini’s approximation. 1 % is allowed, as their figures are rounded."
+          },
+          "dark": {
+            "title": "Hardly any red, the same reading",
+            "setting": "98 % oxygen, only 0.01 % of the red light gets through.",
+            "reads": "R = 377.7 / (0.65 · 1203.6) = 0.4828; 110 − 25 · 0.4828 = 97.93 %.",
+            "why": "Checks that the missing red drops out: R worked by hand does not know of it at all."
+          },
+          "law": {
+            "title": "The bare law",
+            "setting": "98 % oxygen, the clip reckons without calibration.",
+            "reads": "R = 0.4828; (3226.6 − 0.4828 · 693.4) / (2907.0 + 0.4828 · 520.6) = 91.6 %.",
+            "why": "Checks how far off the reading is without calibration. Derived: the R with the detour is put into the formula without it.",
+            "step": "First R comes about with the red light's longer way; then this R is put into the source's formula, which takes both ways to be equally long. What comes out is what the clip shows without calibration."
+          },
+          "veins": {
+            "title": "The veins beat along",
+            "setting": "98 % in the arteries, 73 % in the veins, the veins’ share 40 %.",
+            "reads": "0.98 − 0.25 · 0.4 = 0.88; R = 0.893; 110 − 25 · 0.893 = 87.7 %.",
+            "why": "Checks what the clip shows when not only the arteries beat. Derived: when two kinds of blood beat, their shares mix.",
+            "step": "When two kinds of blood beat, the light counts their mixture: 0.6 · 98 % + 0.4 · 73 % = 88 %. From this follows R, and with the source's calibration line the reading."
+          }
+        }
+      },
+      "symbols": {
+        "oximeter_eps": "how strongly the pigment swallows the light",
+        "oximeter_c": "pigment in the blood, 150 g/l or 0.0023 mol/l",
+        "oximeter_d": "thickness of the extra layer of blood",
+        "oximeter_S": "share of the pigment that carries oxygen",
+        "oximeter_epsO2": "absorption of the pigment with oxygen",
+        "oximeter_eps0": "absorption of the pigment without oxygen",
+        "oximeter_R": "the red dip over the infrared dip",
+        "oximeter_Sp": "share of oxygen the clip shows",
+        "oximeter_Sb": "share of oxygen of the blood that beats",
+        "oximeter_v": "the veins’ share of the beat",
+        "oximeter_dip": "dip in the red light"
+      }
+    }
+  }
+}

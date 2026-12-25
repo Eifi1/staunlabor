@@ -7,6 +7,7 @@ import type { IcebergRequest } from "@/shared/types/experiments";
 import { WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/iceberg";
 import { ExhibitFrame } from "./exhibit-frame";
 import { IcebergSliders, IcebergTiles } from "./iceberg-controls";
 import { IcebergComputed, IcebergModel, IcebergTrick } from "./iceberg-sections";
@@ -53,6 +54,7 @@ export function IcebergPage() {
   return (
     <ExhibitFrame
       exhibit="iceberg"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.iceberg.at.berg")}</p>

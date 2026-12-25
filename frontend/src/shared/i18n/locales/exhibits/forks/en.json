@@ -1,0 +1,145 @@
+{
+  "experiments": {
+    "forks": {
+      "at": {
+        "setup": "Two forks are pushed into each other by their tines, and a toothpick is wedged between the tines. Its tip is laid on the rim of a glass.",
+        "hangs": "The forks hang beside the glass, out in the air, and stay there. Nudged, they rock and come back.",
+        "burn": "The part of the toothpick over the glass can even be burnt away, back to the rim: the forks keep hanging."
+      },
+      "view": "The glass from the side, the toothpick on its rim and the two forks hanging from it; the circles at the forks' joint and at the handles' ends can be dragged",
+      "play": {
+        "title": "Hang the forks",
+        "hint": "Drag the circle at the handles' ends to change the forks' angle, and the one at the joint to move the forks along the toothpick, or use the sliders. Then nudge them.",
+        "angle": "Angle of the forks below the toothpick",
+        "angle_hint": "At 0° the forks lie along the toothpick, at 90° they hang at right angles to it, beyond that they point away from the glass; below 0° the handles point up.",
+        "crossing": "Forks out from the rim",
+        "crossing_hint": "How far out from the rim the forks hold the toothpick; the rest of its {{length}} cm lies over the glass.",
+        "grip_handles": "Handles' ends: the arrow keys change the forks' angle",
+        "grip_joint": "Forks' joint: the arrow keys move it along the toothpick",
+        "nudge": "Nudge",
+        "still": "Let it rest",
+        "burn": "Burn it back",
+        "fresh": "New toothpick",
+        "caption": "From the side, at the tilt it rests at. The two forks lie one behind the other; their handles pass the glass on either side. The dot, once you have tried it, is the common centre of mass of forks and toothpick; the dashed line is the vertical through the rim.",
+        "holds": "It holds: the forks hang from the rim.",
+        "leans": "It hangs only if the rim grips the toothpick with a friction coefficient of at least {{mu}}: at rest it slopes {{tilt}}°, and only friction keeps it from sliding off.",
+        "tips": "It tips: the centre of mass lies above the toothpick. No tilt brings it below the rim while the toothpick lies on it, so the forks turn over and fall.",
+        "where": "The centre of mass hangs {{depth}} cm below the rim, straight below the point where the toothpick rests – in the air beside the glass.",
+        "tilt": "Tilt, outer end down",
+        "reach": "Forks reach out past the rim",
+        "back": "Handles reach back behind the rim",
+        "depth": "Centre of mass below the rim",
+        "period": "Period of a small swing",
+        "friction": "Friction needed at the rim, μ"
+      },
+      "model": {
+        "intro": "Seen from the side, forks and toothpick are one rigid body resting on a single point: where the toothpick lies on the rim. Every part is placed from that point, along the toothpick outwards (x) and across it, upwards while it lies level (z). Each fork is a head (a block) and a handle (a rod) in one line; the two lie one behind the other.",
+        "centre": "The common centre of mass is the average of the parts' centres, each weighed by its mass: two forks of {{fork}} g each and a toothpick of {{pick}} g, {{total}} g in all.",
+        "rest": "Hung from the rim, the body turns until its centre of mass lies straight below the rim, on the plumb line through it; that sets the toothpick's tilt. It can only hang while the centre lies below the toothpick (z_S < 0). Here it lies {{depth}} cm below the rim, and the toothpick lies almost level, its outer end {{tilt}}° up.",
+        "inertia": "The moment of inertia about the rim: each part's own about its centre, plus its mass times the square of its distance from the rim (Steiner).",
+        "period": "Nudged, it swings about the rim as a compound pendulum: the further below the rim its centre of mass, the stiffer; the larger its moment of inertia, the slower. Here a swing takes {{period}} s.",
+        "friction": "Only friction keeps the toothpick from sliding along the rim, and the more it slopes, the more friction it takes. Here {{mu}} is enough, next to nothing. No measured friction of wood on glass was found, so from {{level}} on the page does not say “It holds” but how hard the rim must grip."
+      },
+      "symbols": {
+        "r_s": "where the common centre of mass lies, from the rim",
+        "m_i": "mass of a part: a fork's head or handle, the toothpick",
+        "r_i": "where that part's centre lies, from the rim",
+        "theta0": "the toothpick's tilt at rest, outer end down",
+        "xz_s": "the centre of mass along the toothpick and across it",
+        "d": "distance of the centre of mass from the rim",
+        "i_o": "moment of inertia about the rim",
+        "i_i": "a part's own moment of inertia about its centre",
+        "dist_i": "distance of that part's centre from the rim",
+        "t_period": "period of a small swing",
+        "m": "mass of forks and toothpick",
+        "g": "gravitational acceleration",
+        "mu": "coefficient of static friction between toothpick and rim",
+        "theta": "the toothpick's tilt, outer end down",
+        "a": "how far the nudge swings it either side",
+        "t": "time since the nudge"
+      },
+      "computed": {
+        "system": "Nothing here is stepped: the page computes the centre of mass, the rest and the period directly, in your browser, with the same formulas as the site's engine. A nudge sets the forks swinging {{nudge}}° either side of their rest; so small a swing is a cosine:",
+        "swing": "The tilt after a nudge: the rest plus a cosine with the compound pendulum's period.",
+        "check": "The page's tests hold the centre of mass to the weighted average of the parts, the tilt to the plumb line through the rim, the rest to a minimum of the potential energy, the period to the compound pendulum's formula and to a swing stepped by Runge–Kutta, and the burnt toothpick to a negative mass.",
+        "left_out": "Left out: the toothpick sliding on the rim (the page says how much friction holding it takes); the rim's roundness; the swing dying away, so here it swings until you let it rest; turning about the vertical and rocking sideways, which a side view does not see; the glass and the table in the handles' way. The fork is a ZWILLING Nova dinner fork as its maker states it, 20.5 cm and 38 g; that its mass is spread evenly along it and its head is a block 6 cm long and 1 cm high is assumed, as is the toothpick: 6.5 cm and 0.13 g, birch 2 mm thick."
+      },
+      "sweet": {
+        "below": "The trick: the forks reach back towards the glass and down. Their tines reach {{reach}} cm out past the rim, and their handles' ends as far back behind it, {{drop}} cm below it: the middle of each fork hangs under the rim. So the common centre of mass lies out in the air beside the glass, {{depth}} cm below the one point the whole thing rests on, and it hangs from the rim like a pendulum. Tilted either way, its centre of mass rises, and it swings back.",
+        "burn": "Burning the toothpick back to the rim takes away its {{inside}} cm over the glass, {{mg}} mg of the {{total}} g. The centre of mass moves by {{shift}} µm and the tilt by {{dtilt}}° – far too little to see.",
+        "down": "Hung straight down instead, 90° below the toothpick, the forks tilt it {{tilt}}°, outer end down; then the rim must hold it with a friction coefficient of {{mu}}. With the handles pointing up, the centre of mass lies above the toothpick and no tilt brings it below the rim: the forks fall."
+      },
+      "chart": {
+        "hint": "The height of the centre of mass above the rim against the toothpick's tilt, for the forks as you set them and with their handles {{up}}° up. It rests where the curve is lowest: a valley holds, a hill tips.",
+        "as_set": "As set",
+        "up": "Handles {{up}}° up",
+        "tilt": "Tilt of the toothpick, outer end down",
+        "height": "Centre of mass above the rim"
+      }
+    },
+    "checks": {
+      "cases": {
+        "forks": {
+          "centre": {
+            "title": "The common centre of mass",
+            "setting": "The page's build: the forks' joint 5 cm out from the rim, the forks 60° below the toothpick.",
+            "reads": "Each fork, its mass spread evenly, has its centre in its middle, 10.25 cm from the tines; the toothpick in its middle. The common centre is the average of the three, each weighed by its mass: R = Σ mᵢrᵢ / Σ mᵢ.",
+            "why": "Checks the page's sum over the forks' heads and handles, each a part of its own, against two whole even forks: the centre of mass lies 8.862 cm from the rim."
+          },
+          "rest_tilt": {
+            "title": "The tilt at rest",
+            "setting": "The page's build, at rest.",
+            "reads": "Hung from the rim, the centre of mass lies on the plumb line through it. Turned by θ, the centre lies x·cos θ + z·sin θ from the rim along the level; that is nought at tan θ = x/(−z).",
+            "why": "Checks the tilt the page draws the forks at: −0.787°, the outer end a little up; a sign gone wrong would show them tilted the other way.",
+            "step": "The sources say a suspended body's centre of mass lies on the plumb line through the point it hangs from, below it. The toothpick turns about the rim until the centre's horizontal distance from the rim is nought."
+          },
+          "stable": {
+            "title": "A valley, not a hill",
+            "setting": "The forks hanging straight down, 90° below the toothpick, the joint 5 cm out.",
+            "reads": "The potential energy is the weight times the height of the centre of mass. Turned about the rim, the centre keeps its distance d: its height is −d·cos(θ − θ₀), lowest at the rest, and there V'' = m·g·d.",
+            "why": "Checks that the page's rest is a minimum of the potential energy, from which a nudge is pushed back: the curvature at the rest, as a second difference of the page's heights, is m·g·d = 0.0850 N·m/rad. A centre of mass above the rim would give the same number negative.",
+            "step": "The source calls an equilibrium stable where the potential energy's second derivative is positive. V(θ) = m·g·h(θ), and h = −d·cos(θ − θ₀) for a body turning about a fixed point at the distance d from its centre of mass."
+          },
+          "period": {
+            "title": "The small swing",
+            "setting": "The page's build, nudged.",
+            "reads": "A rigid body swinging about a pivot is a compound pendulum: T = 2π·√(I_O/(m·g·r⊕)), r⊕ the distance of its centre of mass from the pivot. Each fork is a thin rod about its end at the joint, m·ℓ²/3, moved to the rim by the parallel axes; the toothpick a thin rod about its middle, moved there too.",
+            "why": "Checks the period the page swings the forks with, from the parts' own moments of inertia, against whole rods about their ends: 0.7186 s.",
+            "step": "The sources give the period, the thin rod's moments about its end and about its centre, the plate's about its centre, and the parallel axes. The head's height, which a thin rod has not, comes from the plate's (h² + w²)/12 against the rod's w²/12: m_k·h²/12 more."
+          },
+          "burnt": {
+            "title": "Burnt back to the rim",
+            "setting": "The page's build, the toothpick burnt back to the rim.",
+            "reads": "The part over the glass, 1.5 cm of the toothpick, 30 mg, is taken away as a negative mass at its middle: R' = (m·R − m_in·r_in)/(m − m_in).",
+            "why": "Checks the page's burnt toothpick: the centre of mass moves by 35.0 µm, mostly down, away from the toothpick whose part is gone. Too little to change anything one could see.",
+            "step": "The source counts a hole as a negative mass. Burnt, the toothpick is the whole one less its part over the glass, an even rod 1.5 cm long whose middle lies 0.75 cm inside the rim."
+          }
+        }
+      },
+      "symbols": {
+        "forks_R": "the common centre of mass, from the rim",
+        "forks_mi": "mass of a fork or of the toothpick",
+        "forks_ri": "where its centre lies, from the rim",
+        "forks_d": "distance of the centre of mass from the rim",
+        "forks_theta0": "the toothpick's tilt at rest, outer end down",
+        "forks_xz": "the centre of mass along the toothpick and across it",
+        "forks_V": "potential energy",
+        "forks_m": "mass of forks and toothpick, 76.13 g",
+        "forks_h": "height of the centre of mass above the rim",
+        "forks_theta": "the toothpick's tilt",
+        "forks_IO": "moment of inertia about the rim",
+        "forks_Icm": "a part's moment of inertia about its own centre of mass",
+        "forks_a": "distance between the two axes",
+        "forks_Iend": "a fork's moment of inertia about its tines",
+        "forks_mf": "mass of a fork, 38 g",
+        "forks_l": "length of a fork, 20.5 cm",
+        "forks_Icenter": "the toothpick's moment of inertia about its middle",
+        "forks_mt": "mass of the toothpick, 0.13 g",
+        "forks_L": "length of the toothpick, 6.5 cm",
+        "forks_Rb": "the centre of mass once burnt",
+        "forks_min": "mass of the toothpick's part over the glass",
+        "forks_rin": "where that part's middle lies, 0.75 cm inside the rim"
+      }
+    }
+  }
+}

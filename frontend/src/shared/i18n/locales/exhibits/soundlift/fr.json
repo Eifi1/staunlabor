@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "soundlift": {
+      "at": {
+        "drop": "Deux petits haut-parleurs se font face, l’un au-dessus de l’autre, et émettent le même son de 40 kHz, bien trop aigu pour être entendu. Entre eux, une goutte d’eau flotte dans l’air.",
+        "flat": "En regardant de près, on le remarque : la goutte n’est pas ronde, elle est posée là comme un coussin écrasé. Si l’on monte le son, elle s’aplatit de plus en plus.",
+        "limits": "Si on le baisse, la goutte tombe. Si on le monte trop, elle s’étale soudain et se pulvérise."
+      },
+      "view_scene": "Deux haut-parleurs et la goutte entre eux ; à côté, la goutte agrandie et l’air qui va et vient autour d’elle",
+      "view_window": "Le niveau le plus faible et le plus fort auxquels une goutte flotte, selon sa taille",
+      "view_trick": "L’aplatissement de la goutte à chaque niveau, jusqu’à ce qu’elle éclate",
+      "play": {
+        "title": "Entre tomber et éclater",
+        "hint": "Réglez le niveau, la taille et le liquide. Deux boutons fixent le niveau le plus faible qui porte la goutte et le plus fort qu’elle supporte dans le modèle.",
+        "softest": "Minimum",
+        "loudest": "Maximum",
+        "liquid": "Liquide",
+        "liquids": {
+          "water": "Eau",
+          "ethanol": "Éthanol (alcool)",
+          "mercury": "Mercure"
+        },
+        "level": "Niveau",
+        "level_hint": "L’intensité aux endroits bruyants de l’onde stationnaire. 20 dB de plus font dix fois la pression.",
+        "diameter": "Diamètre (ronde)",
+        "diameter_hint": "La largeur qu’aurait la goutte sans le son. Le modèle vaut pour de petites gouttes, jusqu’à 1,7 mm environ ; au-delà, il n’est qu’approximatif.",
+        "caption": "À gauche, à l’échelle : les haut-parleurs, à 40 mm l’un de l’autre, et en tirets les nœuds de pression de l’onde stationnaire. À droite, la goutte agrandie : elle se tient à un nœud, là où l’air va et vient le plus fort (lignes schématiques, très ralenties). Les flèches montrent la succion, le cercle en tirets la goutte ronde.",
+        "node": "nœud",
+        "aspect": "Largeur sur hauteur",
+        "width": "Largeur",
+        "height": "Hauteur",
+        "bond": "Succion sur tenue (Ba)",
+        "bond_note": "éclate dans le modèle au-delà de {{most}}",
+        "least": "Porte dès",
+        "most": "Éclate au-delà de",
+        "measured_note": "critique dans une expérience de {{low}} à {{high}} dB",
+        "wind": "Air au nœud",
+        "pressure": "Pression aux endroits bruyants",
+        "carry": "Force portante sur poids",
+        "sag": "Sous le nœud",
+        "falls_note": "tombe",
+        "bursts_note": "éclatée",
+        "status": {
+          "falls": "Trop faible : le son porte au plus {{share}} % du poids et la goutte tombe. Elle flotte à partir de {{least}} dB.",
+          "floats": "La goutte flotte, {{aspect}} fois plus large que haute : {{width}} mm sur {{height}} mm. En dessous de {{least}} dB elle tombe, au-dessus de {{most}} dB elle éclate dans le modèle.",
+          "bursts": "Trop fort : au-dessus de {{most}} dB, une goutte de cette taille ne trouve plus dans le modèle de forme où sa surface résiste à la succion. Elle éclate.",
+          "rough": "Son rayon dépasse un dixième de la longueur d’onde : ici, le modèle n’est qu’approximatif."
+        }
+      },
+      "chart": {
+        "bursts": "éclate",
+        "floats": "flotte",
+        "falls": "tombe",
+        "level": "Niveau (dB)",
+        "size": "Diamètre de la goutte ronde (mm)",
+        "caption": "La limite inférieure est presque la même pour toutes les tailles, la supérieure baisse avec la taille : les petites gouttes supportent plus de son. La bande montre, pour l’eau, où les gouttes devenaient critiques dans une expérience de 1993. Le point est votre goutte."
+      },
+      "trick": {
+        "limit": "plus de forme",
+        "aspect": "Largeur sur hauteur",
+        "level": "Niveau (dB)",
+        "caption": "La goutte d’eau de 1,5 mm dans le modèle : longtemps presque ronde, elle s’aplatit ensuite de plus en plus vite, jusqu’à ce que la courbe soit verticale. Plus fort, il n’y a plus de forme au repos."
+      },
+      "model": {
+        "intro": "Deux sons égaux qui vont l’un vers l’autre forment une onde stationnaire. À ses nœuds de pression, la pression ne varie pas, mais l’air y va et vient le plus fort. Juste sous un tel nœud, le son retient de petites choses. Comment il le fait avec des billes a sa propre page ; ici, il s’agit de ce que le même son fait à une goutte, qui cède.",
+        "wind": "Au nœud, l’air va et vient à la vitesse v₀ et doit contourner la goutte. Il est le plus rapide à sa taille, et là où l’air va plus vite, sa pression est plus basse (Bernoulli) : il aspire la taille vers l’extérieur. La formule donne la succion moyenne sur une goutte encore ronde, par rapport à la pression à ses pôles.",
+        "wind_numbers": "À 165 dB, l’air va et vient jusqu’à 12,2 m/s, soit 44 km/h. À la taille d’une goutte ronde, il aspire avec 100 Pa en moyenne. La surface d’une goutte d’eau de 1,5 mm maintient son intérieur avec 194 Pa : la succion suffit déjà à la déformer nettement.",
+        "bond": "Un seul nombre décide de la forme : la succion de l’air face à la tenue de la tension superficielle, le nombre de Bond acoustique. Il croît avec le carré de la pression et avec la taille de la goutte.",
+        "shape": "Le modèle n’admet que des sphères aplaties de même volume. S’aplatir coûte de la surface (s) et rapporte de l’énergie, car un corps plat entraîne plus d’air (κ). La goutte repose dans la forme où les deux ensemble sont au plus bas ; cela donne à chaque forme le nombre de Bond qui lui correspond.",
+        "shape_numbers": "À 165 dB, le nombre de Bond de la goutte de 1,5 mm est de 1,84, et elle est 1,41 fois plus large que haute. À 167 dB, elle l’est déjà 2,1 fois. Jusqu’à 3,72, chaque forme plus plate a un nombre de Bond plus grand, puis de nouveau un plus petit. Il n’y en a pas au-delà de 3,27 : plus fort, aucune de ces formes ne tient.",
+        "burst": "Il en résulte la plus grande pression que la goutte supporte dans le modèle. Elle croît avec la tension superficielle et baisse avec la racine de la taille : une goutte deux fois moins large supporte 3 dB de plus.",
+        "burst_numbers": "Dans le modèle, une goutte d’eau de 1,5 mm tient jusqu’à 167,5 dB, une de 0,4 mm jusqu’à 173,2 dB, une de 3 mm seulement jusqu’à 164,5 dB. L’éthanol a moins de tension superficielle et éclate, à 1,5 mm, dès 162,4 dB dépassés, le mercure seulement au-delà de 175,8 dB.",
+        "measured": "L’expérience : en 1993, Anilkumar, Lee et Wang ont trouvé, surtout avec des gouttes d’eau, un nombre de Bond critique d’environ 2,6 pour les plus grandes et 3,6 pour les petites ; leurs gouttes étaient alors 1,5 à 1,4 fois plus larges que rondes, dans le modèle 1,55 fois. Ailleurs, cela vient plus tôt : en 2023, Saroj et Thaokar ont vu leurs gouttes éclater à 1,36, soit ici 163,7 dB, et chez Andrade et Marzo, en 2019, cela commençait pour une goutte de 2 mm de diamètre quand elle était 2,1 fois plus large que haute. Là, la goutte aplatie renforçait elle-même l’onde de l’appareil.",
+        "least": "La limite inférieure : la plus petite pression à laquelle la plus forte poussée du son porte tout juste le poids. Poussée et poids croissent tous deux avec le volume ; la taille n’intervient donc que par l’aplatissement (κ) : une goutte plate est un peu mieux portée qu’une ronde, pour laquelle Φ = 5/6.",
+        "least_numbers": "Une goutte d’eau a besoin de 155,8 dB, qu’elle mesure 0,4 ou 1,5 mm, l’éthanol de 154,7 dB, le mercure de 167,0 dB. Au niveau le plus faible, la goutte d’eau est encore presque ronde, 1,03 fois plus large que haute.",
+        "rain": "Une grosse goutte de pluie, elle aussi, est aplatie par l’air qu’elle traverse en tombant :"
+      },
+      "computed": {
+        "system": "Pas de pas de temps : la page cherche la forme où la tension superficielle et la succion s’équilibrent, et compare la poussée du son au poids.",
+        "spheroid": "La sphère aplatie : d’abord sa surface rapportée à celle de la ronde, puis l’air entraîné rapporté à son propre volume. Pour la sphère, s = 1 et κ = ½.",
+        "solved": "À un niveau correspond un nombre de Bond ; la page trouve l’aplatissement par dichotomie entre la sphère et la forme au repos la plus plate. De même, elle trouve le niveau le plus faible qui porte la goutte.",
+        "left_out": "Laissé de côté : qu’au niveau le plus faible la goutte se tient plus bas, là où l’air va moins vite, et qu’elle est donc encore plus ronde ; que la goutte modifie l’onde qui la porte ; que les plus grandes gouttes ne sont plus petites devant la longueur d’onde ; d’autres formes que la sphère aplatie, comme le disque qu’Anilkumar, Lee et Wang ont vu pour des gouttes très plates ; ses oscillations, sa rotation et son évaporation ; et la façon exacte dont une goutte se brise."
+      },
+      "sweet": {
+        "trick": "Le son qui porte la goutte est aussi celui qui la déchire. Pour qu’elle flotte, l’air doit aller et venir vite autour d’elle ; ce même air l’élargit en l’aspirant. Et une goutte large gêne davantage l’air : il doit la contourner plus vite encore et aspire plus fort encore. Un temps, la tension superficielle résiste, puis soudain plus.",
+        "numbers": "Dans le modèle, une goutte d’eau de 1,5 mm flotte entre 155,8 et 167,5 dB, soit un peu moins du quadruple de pression d’un bout à l’autre. Quelle intensité peut donc avoir le son ? Un peu moins de 12 dB de plus que nécessaire, davantage pour de petites gouttes, moins pour de grandes."
+      },
+      "symbols": {
+        "v0": "vitesse de l’air au nœud, amplitude",
+        "p0": "amplitude de la pression aux endroits bruyants",
+        "rho0": "masse volumique de l’air",
+        "c": "vitesse du son dans l’air",
+        "dp": "pression moyenne sur la goutte ronde, par rapport aux pôles",
+        "theta": "angle depuis le pôle supérieur, 90° à la taille",
+        "Ba": "nombre de Bond acoustique",
+        "a": "rayon de la goutte ronde",
+        "sigma": "tension superficielle",
+        "E": "énergie de la goutte dans le son, sans son poids",
+        "chi": "largeur sur hauteur de la goutte",
+        "s": "surface de la goutte sur celle de la ronde",
+        "kappa": "air entraîné, en part de son propre volume",
+        "pmax": "plus grande pression que la goutte supporte dans le modèle",
+        "pmin": "plus petite pression qui porte la goutte",
+        "rhol": "masse volumique du liquide",
+        "g": "accélération de la pesanteur",
+        "Phi": "facteur de contraste",
+        "k": "nombre d’onde, 2π sur la longueur d’onde",
+        "e": "excentricité de la sphère aplatie",
+        "alpha": "coefficient de l’écoulement autour de la sphère aplatie"
+      }
+    },
+    "checks": {
+      "cases": {
+        "soundlift": {
+          "burst": {
+            "title": "Le son le plus fort que la goutte supporte : nombre de Bond 3,1",
+            "setting": "Une goutte d’eau de 1,5 mm à 167,505 dB, le niveau le plus fort qu’elle supporte dans le modèle.",
+            "reads": "Le nombre de Bond acoustique auquel une goutte devenait critique dans l’expérience : 2,6 pour les plus grandes, 3,6 pour les petites.",
+            "why": "Vérifie la limite supérieure, la question de la page. À la main : le milieu entre 2,6 et 3,6 est 3,1. Le modèle ignore la taille par rapport à la longueur d’onde et donne 3,27 pour toutes ; la moitié de l’intervalle mesuré est admise."
+          },
+          "wide": {
+            "title": "Juste avant d’éclater : 1,45 fois plus large que ronde",
+            "setting": "La même goutte d’eau de 1,5 mm à 167,505 dB.",
+            "reads": "La largeur de la goutte rapportée à la ronde à laquelle elle devenait critique dans l’expérience : 1,4 à 1,5.",
+            "why": "Vérifie la forme la plus plate du modèle. À la main : le milieu entre 1,4 et 1,5 est 1,45. Avec 1,55, le modèle va un peu plus loin que toute goutte mesurée, sans doute parce qu’il ne connaît que des sphères aplaties."
+          },
+          "wind": {
+            "title": "2400 Pa de son : air à 5,78 m/s",
+            "setting": "Une goutte d’eau de 1,5 mm ; le niveau 158,6 dB, soit 2400 Pa aux endroits bruyants.",
+            "reads": "La vitesse de l’air au nœud d’après la pression ; la source donne la valeur efficace U, la page l’amplitude, √2 fois plus.",
+            "why": "Vérifie le vent qui aplatit la goutte. À la main : √2 · 4,09 m/s = 5,78 m/s. Saroj et Thaokar prennent 1,22 kg/m³ et 340 m/s, la page de l’air à 20 °C ; cela fait 0,4 %."
+          },
+          "least": {
+            "title": "Le son le plus faible qui porte de l’eau : 155,80 dB",
+            "setting": "Une goutte d’eau de 0,4 mm à 160 dB et 40 kHz, l’air à 20 °C.",
+            "reads": "La plus petite pression à laquelle le son porte une petite sphère ronde, et son niveau ; le rayon s’élimine.",
+            "why": "Vérifie la limite inférieure. À la main : la formule de l’article de synthèse pour l’eau à 40 kHz donne 155,80 dB. La goutte de la page est déjà un rien aplatie et donc un rien mieux portée ; il lui faut 0,01 dB de moins."
+          },
+          "twice": {
+            "title": "Deux fois plus large que haute : à 166,8 dB",
+            "setting": "Une goutte d’eau de 1,5 mm à 166,8 dB, donc au nombre de Bond 2,80.",
+            "reads": "Dans la forme au repos, un peu plus ou un peu moins d’aplatissement ne change pas l’énergie.",
+            "why": "Vérifie la forme de la goutte entre ronde et éclatée. À la main : l’énergie de la sphère aplatie est dérivée numériquement à 2 contre 1 ; sa pente est nulle au nombre de Bond 2,80, d’où le niveau.",
+            "step": "Aucune source lue ne donne cette formule. La surface de la sphère aplatie vient de Wikipédia ; le gain dans le vent est ½ρ₀⟨v²⟩V(1 + κ), pour la sphère, avec κ = ½, la part connue de l’écoulement dans la force du son. Divisé par 4πa²σ, il reste s − (Ba/12)(1 + κ)."
+          },
+          "half": {
+            "title": "Deux fois moins large : 3,01 dB de plus",
+            "setting": "Une goutte d’eau de 0,75 mm à 170 dB ; on compare son niveau le plus fort à celui de la goutte de 1,5 mm.",
+            "reads": "La pression à laquelle le nombre de Bond critique est atteint varie comme l’inverse de la racine du rayon.",
+            "why": "Vérifie que les petites gouttes supportent davantage. À la main : 10 · log₁₀ 2 = 3,01 dB.",
+            "step": "Du nombre de Bond de la source, Ba = A²R_s/(σρc²), il suit, à Ba fixé, que A² est inversement proportionnel à R_s. Moitié de taille signifie double A², soit 10 · log₁₀ 2 décibels. Dans l’expérience, le nombre critique dépendait lui-même encore de la taille."
+          }
+        }
+      },
+      "symbols": {
+        "soundlift_Bacr": "nombre de Bond acoustique critique",
+        "soundlift_A": "amplitude de la pression",
+        "soundlift_Rs": "rayon de la goutte ronde",
+        "soundlift_sigma": "tension superficielle",
+        "soundlift_rho": "masse volumique de l’air",
+        "soundlift_c": "vitesse du son dans l’air",
+        "soundlift_Rstar": "largeur critique sur celle de la goutte ronde",
+        "soundlift_R": "rayon à la taille de la goutte",
+        "soundlift_U": "vitesse efficace de l’air",
+        "soundlift_Uhat": "amplitude de la vitesse de l’air",
+        "soundlift_pmin": "plus petite amplitude de pression qui porte la sphère",
+        "soundlift_rhop": "masse volumique de la sphère, ici d’eau",
+        "soundlift_g": "accélération de la pesanteur",
+        "soundlift_k": "nombre d’onde",
+        "soundlift_L": "niveau",
+        "soundlift_chi": "largeur sur hauteur de la goutte",
+        "soundlift_s": "surface sur celle de la goutte ronde",
+        "soundlift_Ba": "nombre de Bond acoustique",
+        "soundlift_kappa": "air entraîné, en part du volume de la goutte",
+        "soundlift_Acr": "amplitude de pression critique",
+        "soundlift_dL": "différence des niveaux les plus forts"
+      }
+    }
+  }
+}

@@ -15,7 +15,7 @@ measured bars Murata et al.'s (2023). The task's "Bork 1995" was found by its
 title (*Applied Acoustics* 46, 103–127) but not read.
 
 There is no time loop: the page draws the browser port
-(``simulate/xylophone.ts``), held to this engine by ``engine-cases.json``;
+(``simulate/xylophone.ts``), held to this engine by ``simulate/cases``;
 what is measured here is the engine the port copies: :func:`frequency_hz`,
 :func:`ratio`, :func:`nodes` and :func:`speed_m_s`. The expected values are the
 sources' rounded roots and formulas worked by hand, or their measurements.

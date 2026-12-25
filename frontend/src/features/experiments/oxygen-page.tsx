@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/oxygen";
 import { ExhibitFrame } from "./exhibit-frame";
 import { CARRIERS, CARRIER_NAMES, carrierOf, type CarrierName } from "./oxygen-carriers";
 import { OxygenComputed, OxygenModel, OxygenTrick } from "./oxygen-sections";
@@ -66,6 +67,7 @@ export function OxygenPage() {
   return (
     <ExhibitFrame
       exhibit="oxygen"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.oxygen.at.blood")}</p>

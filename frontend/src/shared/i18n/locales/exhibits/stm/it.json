@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "stm": {
+      "at": {
+        "needle": "Una punta sottile percorre riga per riga una superficie di rame. Non tocca il rame, eppure scorre una corrente minuscola: gli elettroni attraversano la fessura per effetto tunnel. Dove sotto c’è un atomo, la fessura è un po’ più stretta e ne scorre di più.",
+        "page": "Qui Lei guida la punta sopra un pezzo di rame di 3,2 per 2,4 nm. A sinistra c’è uno strato di atomi in cui ne manca uno, a destra uno strato in più. Il rame e la punta sono calcolati, non misurati."
+      },
+      "scene": {
+        "contact": "Contatto",
+        "current": "Corrente: {{value}}",
+        "gap": "Distanza: {{value}}",
+        "set": "impostata"
+      },
+      "control": {
+        "axis": "dislivello rimasto, %",
+        "steps": "correzioni",
+        "caption": "Un dislivello del 100 % e quello che ne resta dopo ogni correzione. Sotto lo zero la punta è stata corretta oltre il bersaglio; ciò che esce dall’immagine sta sul suo bordo."
+      },
+      "fall": {
+        "axis": "corrente, %",
+        "gap": "distanza aggiunta, nm",
+        "caption": "Per un muro di 5 eV. Il primo punto è l’altezza di cui sporge un atomo: dimezza la corrente."
+      },
+      "sweet": {
+        "trick": "Con la corrente. Cala così in fretta con la distanza che un decimo di nanometro in più ne lascia solo circa un decimo. Anche un picometro, un millesimo di nanometro, la cambia del 2,3 %.",
+        "atom": "Per la punta, un atomo di rame sporge da ciò che lo circonda di appena 0,03 nm. Eppure, alla stessa altezza, sopra di esso scorre il doppio della corrente che scorre sopra l’avvallamento accanto. Una regolazione che tiene uguale la corrente deve quindi sollevare la punta sopra ogni atomo, e quel percorso è l’immagine.",
+        "tip": "Per questo la punta non ha bisogno di essere perfetta: quasi tutta la corrente passa per l’atomo che sporge di più.",
+        "tunnel": "Come un elettrone attraversa un muro lo mostra",
+        "governor": "Una regolazione fatta di sfere e vapore la mostra"
+      },
+      "model": {
+        "intro": "Tre elementi: la corrente attraverso la fessura, la superficie di rame come la sente la punta e la regolazione che la segue.",
+        "kappa": "Nella fessura agli elettroni manca l’energia φ. La loro onda vi si spegne, tanto più in fretta quanto più alto è questo muro.",
+        "current": "La corrente cala esponenzialmente con la distanza. Il fattore davanti è una stima di questa pagina: una sola via per gli elettroni, che a distanza zero lascia passare tutto.",
+        "current_numbers": "Con 0,5 V e un muro di 5 eV scorre 1 nA a 0,46 nm di distanza, meno di due distanze tra atomi. A ogni decimo di nanometro la corrente si divide per 9,9. Come cambia non dipende dalla stima; la distanza stessa invece sì.",
+        "copper": "Nella loro faccia più densa gli atomi di rame distano 0,256 nm l’uno dall’altro, gli strati 0,209 nm. Entrambi i valori seguono dallo spigolo a del cubo del cristallo.",
+        "swell": "La punta non sente sfere ma onde dolci. La loro altezza, 0,03 nm, è la media di una misura su rame, argento e oro in aria. La teoria più semplice dava meno di un picometro, molto meno di quanto misurato. In realtà l’altezza dipende anche dalla distanza e dalla punta; qui è uguale dappertutto. Quanto appaia profondo l’atomo mancante e quanto arrotondato il gradino è un’ipotesi.",
+        "control": "La regolazione prende il logaritmo della corrente, perché questo cambia in modo uniforme con la distanza. In ogni punto dell’immagine alza o abbassa la punta della quota g dell’errore.",
+        "real": "Un’immagine reale mostra dove ci sono elettroni disponibili, e non sempre è dove sta un atomo. Neppure il muro è esattamente quello del metallo: sopra il rame un microscopio così ha misurato 4,4 eV."
+      },
+      "computed": {
+        "points": "L’immagine ha 96 per 72 punti. In ognuno la pagina calcola la corrente dalla distanza e da questa la prossima altezza della punta. Ogni riga comincia con la punta 0,1 nm troppo in alto, perché si veda come si assesta.",
+        "left": "Dedotto: dopo ogni correzione resta la quota 1 − g del dislivello. Se g è maggiore di 1 cambia segno; se g è maggiore di 2 cresce.",
+        "limit": "Con g = 0,5 servono quattro correzioni fino a un decimo, con 0,05 quarantacinque. Il limite a 2 è lo stesso del metodo di Eulero con passi troppo grandi. In uno strumento reale sta altrove, perché anche la meccanica vibra e la regolazione richiede tempo. Anche lì una regolazione troppo forte può spingere la punta nel materiale.",
+        "left_out": "Tralasciati: la forma della punta, il calore, le scosse e il rumore. Al contatto la formula della corrente non vale più. Senza rumore qui la punta segue ancora bene anche con quote maggiori di 1."
+      },
+      "view_scene": "In alto una punta sopra il rame, vista di lato, e il percorso della sua estremità; in basso a sinistra l’immagine che nasce riga per riga, accanto una scala per la corrente",
+      "view_control": "Che cosa resta di un dislivello dopo ogni correzione, per dodici correzioni",
+      "view_fall": "La corrente secondo la distanza aggiunta: cala rapidamente, dopo 0,1 nm ne resta un decimo",
+      "play": {
+        "title": "Passi sopra gli atomi",
+        "hint": "Lasci nascere l’immagine, poi sposti Lei la punta sopra un atomo, il buco e il gradino. Dopo corregga una volta troppo poco e una volta più del doppio.",
+        "caption": "In alto la riga su cui si trova la punta, altezza e larghezza nella stessa scala; la forma della punta è solo accennata. L’immagine è ombreggiata come se la luce venisse da sinistra.",
+        "mode": "Che cosa resta uguale",
+        "finish": "Immagine intera",
+        "column": "Posto nella riga",
+        "column_hint": "Sposti la punta a mano. Un atomo segue l’altro ogni 0,256 nm se la riga corre esattamente lungo una fila di atomi.",
+        "line": "Riga",
+        "gain": "Quota corretta",
+        "gain_hint": "Quanta parte dell’errore misurato la regolazione compensa in ogni punto dell’immagine. 1 è tutto l’errore, 2 il doppio.",
+        "set": "Corrente impostata",
+        "set_hint": "Più piccola è la corrente, più lontana passa la punta. Ad altezza costante è la corrente sopra un atomo dello strato inferiore.",
+        "wall": "Altezza del muro",
+        "wall_hint": "L’energia che manca agli elettroni per attraversare la fessura. La maggior parte dei metalli sta tra 4 e 6 eV, il rame tra 4,5 e 5,1.",
+        "modes": {
+          "current": "La corrente",
+          "height": "L’altezza"
+        },
+        "tiles": {
+          "set_gap": "Distanza alla corrente impostata",
+          "tenfold": "Ogni 0,1 nm la corrente si divide per",
+          "atom": "Corrente su atomo diviso corrente su avvallamento, stessa altezza",
+          "layer": "Corrente uno strato più in alto, volte",
+          "settle": "Correzioni fino a un decimo",
+          "off": "Scarto medio della distanza",
+          "never": "non si calma mai"
+        },
+        "status": {
+          "height": "La punta resta alla sua altezza. Sopra un atomo scorre {{atom}} volte la corrente di un avvallamento, sopra lo strato superiore {{times}} volte quella dello strato inferiore.",
+          "hits": "Ogni correzione va oltre il bersaglio più della precedente, finché la punta urta il rame. Punti di contatto su questa riga: {{touches}}.",
+          "grows": "Ogni correzione va oltre il bersaglio un po’ più della precedente: l’oscillazione cresce.",
+          "endless": "Ogni correzione va oltre il bersaglio esattamente di quanto la punta era fuori: oscilla e non si calma.",
+          "overshoots": "La regolazione corregge troppo; la punta va oltre il bersaglio e poi si calma. Correzioni finché resta al massimo un decimo: {{n}}.",
+          "at_once": "La regolazione compensa tutto l’errore in una volta. La punta segue il rame a circa {{gap}} nm, in ritardo di un solo punto.",
+          "follows": "La punta segue il rame a circa {{gap}} nm. Correzioni finché resta al massimo un decimo di un dislivello: {{n}}.",
+          "lags": "La regolazione corregge troppo timidamente: la punta resta indietro e l’immagine si sfoca. Correzioni finché resta al massimo un decimo: {{n}}."
+        }
+      },
+      "symbols": {
+        "kappa": "quanto in fretta l’onda si spegne nella fessura",
+        "current": "corrente attraverso la fessura",
+        "gap": "distanza tra la punta e il rame",
+        "mass": "massa dell’elettrone",
+        "wall": "altezza del muro: energia che manca agli elettroni",
+        "hbar": "costante di Planck divisa per 2π",
+        "charge": "carica dell’elettrone",
+        "planck": "costante di Planck",
+        "voltage": "tensione tra la punta e il rame, 0,5 V",
+        "spacing": "distanza tra atomi vicini",
+        "layer": "altezza di uno strato",
+        "cell": "spigolo del cubo del cristallo di rame, 0,3615 nm",
+        "height": "altezza della punta all’n-esimo punto",
+        "gain": "quota corretta dell’errore",
+        "current_n": "corrente all’n-esimo punto",
+        "set": "corrente impostata",
+        "off_n": "dislivello dopo n correzioni",
+        "off_0": "dislivello all’inizio",
+        "steps": "numero di correzioni"
+      }
+    },
+    "checks": {
+      "cases": {
+        "stm": {
+          "tenfold": {
+            "title": "Un decimo di nanometro: circa dieci volte meno",
+            "setting": "Muro 5 eV, impostato 1 nA.",
+            "reads": "Wikipedia: la corrente cala tipicamente di un ordine di grandezza quando la distanza cresce di 0,1 nm.",
+            "why": "Verifica quanto in fretta cala la corrente. La pagina arriva a 9,9; «un ordine di grandezza» è un’espressione arrotondata."
+          },
+          "wall": {
+            "title": "Un muro più basso: solo 7,8 volte meno",
+            "setting": "Muro 4 eV.",
+            "reads": "Un lavoro sulla regolazione di questi microscopi scrive l’esponente come 1,025 per la distanza in ångström per la radice del muro in eV.",
+            "why": "Verifica l’influenza del muro con la formula della fonte. Lo scarto viene dal suo numero arrotondato, 1,025."
+          },
+          "gap": {
+            "title": "1 nA scorre a 0,46 nm",
+            "setting": "Muro 5 eV, impostato 1 nA.",
+            "reads": "Le fonti danno la formula di Landauer per la conduttanza e lo spegnersi dell’onda nella fessura.",
+            "why": "Verifica la distanza con i numeri inseriti, calcolata a mano. Esatto a meno di arrotondamenti.",
+            "step": "Senza fessura scorrerebbero 77,5 µS per 0,5 V, cioè 38 700 nA. Fino a 1 nA la corrente deve calare del logaritmo di questo numero, 10,56. Diviso per 22,9 al nanometro dà 0,461 nm."
+          },
+          "atom": {
+            "title": "Sopra un atomo scorre il doppio",
+            "setting": "Altezza costante, muro 5 eV, punta sopra un atomo.",
+            "reads": "In media sono stati misurati 0,3 Å tra atomo e avvallamento, su rame, argento e oro in aria.",
+            "why": "Verifica che cosa fa alla corrente il dislivello misurato. Esatto a meno di arrotondamenti.",
+            "step": "0,03 nm per 22,9 al nanometro fanno 0,687. e elevato a 0,687 è 1,99."
+          },
+          "layer": {
+            "title": "Uno strato più in alto: 119 volte la corrente",
+            "setting": "Altezza costante, muro 5 eV, punta sopra lo strato superiore.",
+            "reads": "Le fonti danno lo spigolo del cubo del rame e la distanza tra strati di sfere a massimo impacchettamento.",
+            "why": "Verifica il gradino per una seconda via, con sfere a massimo impacchettamento. Esatto a meno di arrotondamenti.",
+            "step": "Gli atomi distano 0,3615 / √2 = 0,2556 nm, gli strati 0,8165 volte tanto, 0,2087 nm. Per 22,9 al nanometro fanno 4,78, ed e elevato a 4,78 è 119."
+          },
+          "settle": {
+            "title": "Con la quota 0,3 servono sette correzioni",
+            "setting": "Corrente costante, quota corretta 0,3.",
+            "reads": "La fonte descrive la regolazione: l’errore è la differenza dei logaritmi, la correzione lo rende più piccolo.",
+            "why": "Verifica la regolazione, sottratta correzione per correzione. Esatto.",
+            "step": "Di 1 restano 0,7; 0,49; 0,343; 0,240; 0,168; 0,118 e 0,082. Il settimo valore è il primo sotto un decimo."
+          }
+        }
+      },
+      "symbols": {
+        "stm_kappa": "quanto in fretta l’onda si spegne nella fessura",
+        "stm_current": "corrente attraverso la fessura",
+        "stm_gap": "distanza tra la punta e il rame",
+        "stm_wall": "altezza del muro: energia che manca agli elettroni",
+        "stm_voltage": "tensione tra la punta e il rame, 0,5 V",
+        "stm_spacing": "distanza tra atomi vicini",
+        "stm_layer": "altezza di uno strato",
+        "stm_cell": "spigolo del cubo del cristallo di rame, 0,3615 nm",
+        "stm_steps": "numero di correzioni",
+        "stm_quantum": "conduttanza di una via che lascia passare tutto, 2e²/h",
+        "stm_over_atom": "corrente sopra un atomo",
+        "stm_over_hollow": "corrente sopra un avvallamento",
+        "stm_swell": "altezza di cui sporge un atomo",
+        "stm_lower": "corrente sopra lo strato inferiore",
+        "stm_upper": "corrente sopra lo strato superiore, stessa altezza",
+        "stm_off": "dislivello dopo n correzioni"
+      }
+    }
+  }
+}

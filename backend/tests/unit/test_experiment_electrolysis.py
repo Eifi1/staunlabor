@@ -12,14 +12,13 @@ refusals; and the checks' figures held to their words.
 
 from __future__ import annotations
 
-import json
 import math
-from pathlib import Path
 
 import pytest
 
 from staunlabor.domain.checks import results
 from staunlabor.domain.experiments import electrolysis_advance, electrolysis_figures, water_electrolysis
+from tests.unit.written_files import words_of
 
 pytestmark = pytest.mark.unit
 
@@ -46,8 +45,7 @@ SEA_S_M, PURE_S_M = 4.8, 5.49e-6
 
 def test_pure_water_conducts_about_a_million_times_worse_than_the_sea():
     assert 0.85e6 < SEA_S_M / PURE_S_M < 1.15e6
-    locale = Path(__file__).parents[3] / "frontend/src/shared/i18n/locales/en.json"
-    said = json.loads(locale.read_text(encoding="utf-8"))["experiments"]["electrolysis"]["model"]["salt"]
+    said = words_of("en")["experiments"]["electrolysis"]["model"]["salt"]
     assert "about a million times worse than seawater" in said
 
 

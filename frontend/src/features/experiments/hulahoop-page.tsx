@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/hulahoop";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HulahoopComputed, HulahoopModel, HulahoopTrick } from "./hulahoop-sections";
 import { LiftChart, RateChart, SceneView, TRACE_S, type Moment } from "./hulahoop-views";
@@ -115,6 +116,7 @@ export function HulahoopPage() {
   return (
     <ExhibitFrame
       exhibit="hulahoop"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.hulahoop.at.hoop")}</p>

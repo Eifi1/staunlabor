@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/iceage";
 import { ExhibitFrame } from "./exhibit-frame";
 import { IceageComputed, IceageModel, IceageTrick } from "./iceage-sections";
 import { PathScene, TimeChart } from "./iceage-views";
@@ -51,6 +52,7 @@ export function IceagePage() {
   return (
     <ExhibitFrame
       exhibit="iceage"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.iceage.at.ice")}</p>

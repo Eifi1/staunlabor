@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "heatpack": {
+      "at": {
+        "pad": "A plastic pad full of clear liquid, as cool as the room. In it floats a small, domed metal disc.",
+        "click": "Flex the disc until it clicks: from it the pad turns milky white, stiff and hot within seconds. It stays equally warm for a long time, then slowly cools.",
+        "recharge": "Laid in boiling water, it turns all liquid again. Taken out, it cools, below 58 °C and down to room temperature, and still stays liquid until the next click."
+      },
+      "view_scene": "The pad from above and, beside it, its temperature over time",
+      "view_trick": "The heat in a kilogram of the salt over its temperature",
+      "scene": {
+        "solid": "{{n}} % solid",
+        "disc": "disc"
+      },
+      "chart": {
+        "axis_t": "Time ({{unit}})",
+        "axis_temp": "°C"
+      },
+      "trick": {
+        "caption": "The heat in a kilogram of the salt over its temperature, counted from the solid salt at 58 °C: below, the crystals; above, the liquid, dashed where it is supercooled. Between them, at 58 °C, stands the step of the latent heat. The click keeps the heat: from 20 °C it goes straight across to the step and lands where 40 % is solid.",
+        "axis_t": "Temperature (°C)",
+        "axis_h": "kJ/kg",
+        "solid": "solid",
+        "supercooled": "liquid, supercooled below 58 °C",
+        "landed": "{{n}} % solid"
+      },
+      "play": {
+        "title": "Click and wait",
+        "hint": "“Click” flexes the disc: the pad crystallises, and time runs as a time-lapse. “Recharge” lays it in boiling water; click it afterwards whenever you like. Set the filling, the air and the wool wrap.",
+        "click": "Click",
+        "recharge": "Recharge",
+        "mass": "Filling",
+        "mass_hint": "How much salt is in the pad; its size stays 10 × 15 cm. Twice as much stays warm twice as long. The mark: 150 g, as on this page.",
+        "air": "Air around the pad",
+        "air_hint": "How warm the air is, and how warm the pad is once it has lain in it long enough. The colder, the more turns solid at once at the click. The marks: 0 °C and 20 °C, as on this page.",
+        "wrap": "Wool felt around the pad",
+        "wrap_hint": "A wrap of wool felt holds the heat back: 5 mm lower the heat loss from 0.30 to 0.166 W/K. The mark: 5 mm.",
+        "caption": "Left, the pad from above with its disc: the warmer, the more orange, the crystals white. Right, the temperature over time: the liquid out of boiling water, the pad after the click (dashed until it is clicked) and its solid share on the right-hand scale; 58 °C and 40 °C dashed.",
+        "share_tile": "Solid at the click",
+        "plateau_tile": "At 58 °C",
+        "warm_tile": "Above 40 °C",
+        "loss_tile": "Heat loss UA",
+        "click_tile": "Set free at the click",
+        "out_tile": "Given off",
+        "recharge_tile": "To recharge",
+        "speeds": {
+          "60": "1 min a second",
+          "300": "5 min a second",
+          "900": "15 min a second"
+        },
+        "status": {
+          "dud": "The disc clicks, but nothing happens: at {{t}} °C, above the melting point, the seed crystals melt again at once.",
+          "hot": "Liquid and {{t}} °C hot, fresh out of the boiling water. Above 58 °C nothing can crystallise.",
+          "supercooled": "Liquid at {{t}} °C, {{under}} K below the melting point: supercooled. A click now turns {{share}} % solid at once.",
+          "plateau": "At the click {{share}} % turned solid, and their heat raised the pad to 58 °C. It stays there as long as liquid is left: {{plateau}} min, while it gives heat to the air.",
+          "cooling": "All solid. Now it cools like any warm body: {{t}} °C.",
+          "settled": "Solid and as warm as the air again. To recharge, into boiling water."
+        }
+      },
+      "model": {
+        "intro": "The pad holds sodium acetate trihydrate, a salt with water of crystallisation. At 58 °C it melts in its own water, and as the melt cools it stays liquid: without a seed the particles do not find their way into the crystal. The disc has fine cracks in which tiny crystals survive the recharging; flexing it sets them free (Rogerson and Cardoso, 2003), and from them the pad crystallises almost instantly.",
+        "salt": "The salt's numbers are those of Kong and colleagues (2016): the latent heat 264 kJ/kg at 58 °C, the heat capacity of the liquid 2.8 kJ/(kg·K), that of the crystals 1.9 kJ/(kg·K); the supercooled liquid counts as the liquid. Wikipedia gives the latent heat as 264 to 289 kJ/kg.",
+        "share": "The heat set free at the click stays in the pad and warms it, crystals and liquid together. At 58 °C it stops: any warmer, the crystals would melt again. So exactly as much turns solid as it takes to bring the whole pad from T₀ to the melting point.",
+        "share_numbers": "From 20 °C, 40 % turns solid at once; their 16.0 kJ warm this page's 150 g to 58 °C. From −15 °C it would be 77 %, never all of it. That is why the pad never gets hotter than 58 °C.",
+        "plateau": "From now on the pad loses heat to the air, the more the warmer it is than the air (Kong and colleagues, equation 1). Every joule lost is replaced by new crystals as long as liquid is left: the temperature stays at the melting point, and the solid share s grows steadily.",
+        "plateau_numbers": "This page's pad loses 11.4 W at 58 °C and holds the temperature for 34.6 min, until the other 60 % is solid too. Twice the filling stays warm twice as long.",
+        "newton": "Then the solid pad cools like a cup of coffee: its excess over the air shrinks by the same share in equal times (Newton's law of cooling). The time constant τ grows with the mass and the heat capacity and falls with the heat loss.",
+        "newton_numbers": "Here τ = 15.8 min: the pad stays above 40 °C for 44.7 min after the click, and after an hour and a half it is as warm as the air again.",
+        "loss": "How much heat the pad loses per kelvin above the air: its two faces of 10 × 15 cm in still air with h = 10 W/(m²·K) for convection and radiation together, assumed at the low end of what Wikipedia gives for air; a wrap of wool felt of thickness d lies in front of it like a wall.",
+        "loss_numbers": "Without a wrap UA = 0.30 W/K. 5 mm of wool felt, 0.0623 W/(m·K), bring it to 0.166 W/K: then the pad holds 58 °C for 62.3 min and stays above 40 °C for 80.6 min.",
+        "content": "What the pad gives off from the click back to the air's temperature, per kilogram (Kong and colleagues, equation 7), is less than the latent heat: the liquid lost more heat on cooling than the crystals would have lost on the same cooling, and that difference is missing.",
+        "content_numbers": "At 20 °C that is 230 kJ/kg, 34.5 kJ for this page's pad. Click it after recharging while it is still at 40 °C and you get 42.9 kJ: then 19 % turns solid at once, and it holds 58 °C for 46.8 min.",
+        "recharge": "In boiling water the solid pad turns liquid again. That takes the heat to bring the crystals to 58 °C, the latent heat, and the heat to bring the liquid to the water's temperature.",
+        "recharge_numbers": "For this page's 150 g from 20 °C to 100 °C that is 68.1 kJ. Taken out, the liquid cools with τ = 23.3 min, is below 58 °C after 17.4 min and still stays liquid. What the water puts in, the pad gives back: on cooling as a liquid and after the click."
+      },
+      "computed": {
+        "system": "The whole model is one first-order differential equation for the heat H in a kilogram, counted from the solid salt at 58 °C. It changes by the heat lost to the air. The temperature follows from H: as long as liquid is left (H > 0), it is the melting point; after that it falls with H.",
+        "enthalpy": "At the click the temperature jumps, the heat does not: H starts as the heat of the supercooled liquid. As long as H > 0 the right-hand side stays the same and H falls in a straight line; after that the equation is linear and H falls exponentially.",
+        "solved": "Both pieces solve exactly: a straight line to the end of the step, then the exponential with τ = m·c_s/UA. The page takes no time steps but puts the time into these solutions; the browser computes the same formulas.",
+        "left_out": "Left out: that the pad is warmer inside than at its surface (a thermal camera measured a sodium acetate pad at 56.2 °C at most); the seconds in which the crystals grow through the pad; extra water in the salt, which spreads the heat over temperatures below 58 °C (Dannemand and Furbo, 2014); the salt settling after many cycles; the plastic pouch and the hand; and that the heat loss grows more than in proportion to the temperature. Below −17 °C the disc sets the pad off by itself (Rogerson and Cardoso); the sliders go down to −15 °C only."
+      },
+      "sweet": {
+        "trick": "The click makes no heat, it lets it out: the supercooled liquid still carries almost all of its latent heat. At one stroke part of it turns solid, and its heat stays in the pad. It cannot warm the pad beyond the melting point, since any warmer the crystals would melt. That is why the pad stands at 58 °C until its heat has gone to the air bit by bit.",
+        "numbers": "In the picture the liquid at 20 °C lies on the dashed line. The click leads straight across, at the same heat, to the step at 58 °C and meets it where 40 % is solid. Beyond the step it cannot go: that would be hotter than 58 °C."
+      },
+      "symbols": {
+        "f": "share that turns solid at once at the click",
+        "L": "latent heat",
+        "cl": "heat capacity of the liquid, the supercooled one too",
+        "Tm": "melting point, 58 °C",
+        "T0": "temperature of the liquid at the click",
+        "m": "mass of the filling",
+        "s": "solid share",
+        "t": "time since the click",
+        "UA": "heat loss per kelvin above the air",
+        "Ta": "temperature of the air",
+        "tp": "length of the step at 58 °C",
+        "T": "temperature of the pad",
+        "cs": "heat capacity of the crystals",
+        "tau": "time constant of the cooling",
+        "A": "area of the two faces",
+        "h": "heat transfer coefficient in still air",
+        "d": "thickness of the wool felt wrap",
+        "k": "thermal conductivity of wool felt",
+        "E": "heat given off per kilogram",
+        "Q": "heat to recharge",
+        "Tb": "temperature of boiling water, 100 °C",
+        "H": "heat in a kilogram, counted from the solid salt at 58 °C",
+        "TH": "temperature that belongs to the heat H"
+      }
+    },
+    "checks": {
+      "cases": {
+        "heatpack": {
+          "melting": {
+            "title": "Never hotter than 58 °C",
+            "setting": "The page's pad: 150 g, liquid at 20 °C, unwrapped in the air, clicked.",
+            "reads": "Wikipedia (German): sodium acetate trihydrate turns liquid at 58 °C. At the click the pad warms only up to the melting temperature at most; if liquid is left then, it can crystallise further only once heat is taken away. English Wikipedia: the crystals melt at 58 to 58.4 °C.",
+            "why": "Checks the highest temperature the page shows after the click, every second until it is back at the air's temperature: exactly 58 °C, never more."
+          },
+          "share": {
+            "title": "Solid at the click: 40.3 %",
+            "setting": "The page's pad, clicked at 20 °C.",
+            "reads": "Wikipedia (German): part of the heat of crystallisation warms the still supercooled liquid. Kong and colleagues: the supercooled liquid has the same heat capacity as the liquid, 2.8 kJ/(kg·K); the latent heat is 264 kJ/kg at 58 °C.",
+            "why": "Checks the solid share the page shows at the moment of the click: 2800 J/(kg·K) · 38 K / 264,000 J/kg = 0.4030.",
+            "step": "No source gives the share. The crystals' heat, f·L, stays in the pad and warms the whole pad from T₀ to T_m, which takes c_l·(T_m − T₀); setting the two equal gives f."
+          },
+          "plateau": {
+            "title": "34.6 min at 58 °C",
+            "setting": "The page's pad, 150 g, unwrapped, clicked at 20 °C: UA = 0.3 W/K.",
+            "reads": "Kong and colleagues: the heat loss follows m·c·dT/dt = −UA·(T − T_a); the latent heat is 264 kJ/kg at 58 °C.",
+            "why": "Checks when the page lets the pad leave the melting point: 0.597 · 0.15 kg · 264,000 J/kg / (0.3 W/K · 38 K) = 2073.7 s, 34.6 min.",
+            "step": "No source gives the length of the step. As long as liquid is left, T = T_m, and new crystals cover the loss UA·(T_m − T_a): m·L·ds/dt = UA·(T_m − T_a). For the remaining (1 − f) that takes the time t_p."
+          },
+          "newton": {
+            "title": "In wool, 20 min after: 38.86 °C",
+            "setting": "The page's pad in 5 mm of wool felt, UA = 0.166 W/K; 20 min after the end of the step.",
+            "reads": "Kong and colleagues, equation 1: m·c·dT/dt = −UA·(T − T_a). Wikipedia: for layers one behind the other 1/U = 1/h₁ + d/k + 1/h₂. Wool felt conducts 0.0623 W/(m·K) at 313.2 K.",
+            "why": "Checks the temperature the page shows against the source's equation 1, solved by hand with the Runge–Kutta method in steps of 1 s: 38.86 °C. Allowed: 10⁻⁹."
+          },
+          "content": {
+            "title": "Heat given off: 229.8 kJ/kg",
+            "setting": "The page's pad at 20 °C, clicked, until it is as warm as the air again.",
+            "reads": "Kong and colleagues: the heat given off is E = ∫UA·(T_s − T_a)·dt/m, equation 3; for supercooled salt set off at the end temperature E = L − (T_m − T_end)·(c_l − c_s), equation 7, 230 kJ/kg at 20 °C.",
+            "why": "Checks the page's whole course: its heat loss, summed by Simpson's rule over the step and forty time constants after it, against equation 7: 264 − 38 · (2.8 − 1.9) = 229.8 kJ/kg."
+          },
+          "surface": {
+            "title": "Measured at the surface: 56.2 °C",
+            "setting": "The page's pad, clicked.",
+            "reads": "Mydske and colleagues (2025) measured the surface of heat pads every 30 s with a thermal camera; the sodium acetate pad reached 50.4 °C at most on average and 56.2 °C at its hottest spot.",
+            "why": "Holds the page's 58 °C against the hottest spot measured: 3.2 % above it, 5 % allowed. The page treats the pad as one temperature, the melting point; the surface is cooler than the inside, and extra water in the salt spreads the heat over temperatures below 58 °C (Dannemand and Furbo, 2014)."
+          }
+        }
+      },
+      "symbols": {
+        "heatpack_Tmax": "highest temperature of the pad",
+        "heatpack_Tm": "melting point",
+        "heatpack_f": "share that turns solid at the click",
+        "heatpack_L": "latent heat",
+        "heatpack_cl": "heat capacity of the liquid",
+        "heatpack_T0": "temperature at the click",
+        "heatpack_tp": "length of the step",
+        "heatpack_s": "solid share",
+        "heatpack_m": "mass of the filling",
+        "heatpack_UA": "heat loss per kelvin",
+        "heatpack_Tma": "melting point and air temperature",
+        "heatpack_cs": "heat capacity of the crystals",
+        "heatpack_Tta": "temperature of the pad and of the air",
+        "heatpack_t": "time",
+        "heatpack_U": "overall heat transfer coefficient",
+        "heatpack_A": "area",
+        "heatpack_h": "heat transfer coefficient in the air",
+        "heatpack_d": "thickness of the wool felt wrap",
+        "heatpack_k": "thermal conductivity of wool felt",
+        "heatpack_E": "heat given off per kilogram",
+        "heatpack_Ts": "temperature of the salt",
+        "heatpack_Tend": "air temperature, also the end temperature",
+        "heatpack_cls": "heat capacity of the liquid and of the crystals",
+        "heatpack_Tsurf": "highest surface temperature measured"
+      }
+    }
+  }
+}

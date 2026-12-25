@@ -1,0 +1,108 @@
+{
+  "experiments": {
+    "well": {
+      "at": {
+        "funnel": "Un embudo ancho, casi plano en el borde y cada vez más empinado hacia el centro. Una bola lanzada en el borde gira mucho rato alrededor del agujero del centro.",
+        "faster": "Con cada vuelta gira más abajo y más deprisa, al final en un remolino, hasta que cae dentro."
+      },
+      "view_top": "El embudo desde arriba: curvas de nivel cada 2 cm, el agujero, la bola y su rastro",
+      "view_side": "El embudo cortado de lado, con la bola a su altura",
+      "play": {
+        "title": "Lanzar y dejar girar",
+        "hint": "«Círculo» lanza la bola justo a la velocidad que la mantendría en un círculo sin fricción. Con fricción baja vuelta a vuelta; el gráfico compara cada vuelta con Kepler.",
+        "launch": "Lanzar",
+        "circle": "Círculo",
+        "push": "Velocidad del lanzamiento",
+        "aim": "Dirección",
+        "aim_hint": "Respecto a la dirección del borde, positiva hacia el agujero.",
+        "resistance": "Resistencia a la rodadura",
+        "resistance_hint": "La fracción del empuje de la pared que frena la bola. 0 significa: sin fricción.",
+        "laps": "Vueltas",
+        "last_lap": "Última vuelta",
+        "distance": "Distancia al centro",
+        "speed_now": "Velocidad",
+        "dropped": "Cayó en el agujero tras {{t}} s y {{laps}} vueltas.",
+        "out": "Salió por encima del borde: lanzada demasiado deprisa o demasiado hacia fuera."
+      },
+      "chart": {
+        "lap": "Vuelta de la bola",
+        "kepler": "Círculo según Kepler",
+        "period": "Tiempo de vuelta",
+        "radius": "Distancia media de la vuelta",
+        "caption": "Cada vuelta de la bola junto al tiempo de vuelta de un círculo a esa distancia"
+      },
+      "model": {
+        "intro": "La bola rueda sobre la pared del embudo. Como en un planeta, lo que cuenta es con qué fuerza la atrae el centro – aquí, la pendiente de la pared.",
+        "wall": "La pared del embudo: cuanto más cerca del centro, más honda, y su pendiente disminuye hacia fuera como 1/r².",
+        "circle": "En un círculo la pendiente aporta la fuerza hacia el centro – como 1/r², igual que la gravedad del Sol. El 5/7 viene de rodar: parte de cada empuje hace girar la bola.",
+        "kepler": "De ahí sale la tercera ley de Kepler: el cuadrado del tiempo de vuelta crece con el cubo de la distancia.",
+        "resistance": "La resistencia a la rodadura frena la bola con una pequeña parte de la fuerza con que la pared la empuja."
+      },
+      "symbols": {
+        "z": "la altura de la pared, medida desde la altura a la que se acerca hacia fuera",
+        "r": "la distancia al centro",
+        "k": "la forma del embudo",
+        "v": "la velocidad de la bola",
+        "g": "la aceleración de la gravedad",
+        "t": "el tiempo de vuelta",
+        "f": "la fuerza que frena",
+        "c": "la resistencia a la rodadura",
+        "n": "la fuerza con que la pared empuja la bola"
+      },
+      "sweet": {
+        "kepler": "Cuanto más abajo, más deprisa – como Mercurio frente a Neptuno. En el inicio, doce veces más lejos del centro que el borde del agujero, una vuelta dura 5,1 s; en el agujero solo 0,12 s, 42 veces menos. Es la tercera ley de Kepler, y el embudo la cumple porque su pendiente disminuye hacia fuera como la gravedad del Sol: cada vuelta de la bola coincide con el tiempo de su círculo con un 3 % de margen.",
+        "faster": "La fricción frena la bola – y aun así va más deprisa. Pierde energía, baja a un círculo más hondo, y allí la velocidad del círculo es mayor. Desde el círculo inicial cae en el agujero tras 46 s y 75 vueltas, 42 de ellas en los últimos 10 segundos, al final a más del triple de la velocidad inicial. También un satélite frenado por el aire tenue baja y se acelera.",
+        "rosette": "Aquí termina la comparación. Sin fricción y lanzada no justo en círculo – a 0,30 m/s en lugar de 0,44 m/s – la trayectoria no se cierra en una elipse como la de un planeta: su punto más cercano al centro avanza 40° en cada vuelta. La pared empinada y su curvatura también cuentan."
+      },
+      "computed": {
+        "system": "La bola rueda sin deslizar; su giro cuenta como 2/5 más de inercia, de modo que cada empuje a lo largo de la pared la mueve en 5/7. Las ecuaciones del movimiento sobre la superficie, en distancia y ángulo, se resuelven con Runge–Kutta en pasos de un milisegundo. La resistencia a la rodadura actúa contra todo el empuje de la pared, también contra la parte que mantiene la bola en su trayectoria curva. La prueba comprueba la energía y el momento angular sin fricción, el círculo y el tiempo hasta el agujero frente a un cálculo independiente a partir de la energía de los círculos.",
+        "left_out": "Se deja fuera: el giro de la bola alrededor de la normal a la pared, su tamaño frente a la curvatura de la pared, el aire. Una moneda, que rueda sobre su canto y se inclina, es otro problema."
+      }
+    },
+    "checks": {
+      "cases": {
+        "well": {
+          "kepler_period": {
+            "title": "La tercera ley de Kepler en el embudo",
+            "setting": "Sin resistencia a la rodadura, lanzada a 36 cm con la velocidad del círculo, 0,4411 m/s («Círculo»); medida la primera vuelta.",
+            "reads": "En el círculo, la pendiente de la pared tira de la bola hacia el centro con (5/7)·g·k/r²: un cuadrado inverso, como la gravedad de una estrella. Por eso vale la ley de Kepler T² = 4π²r³/(GM), con (5/7)·g·k en lugar de GM.",
+            "why": "Comprueba el movimiento hacia el centro y la fracción 5/7 de la bola que rueda: 5,127873 s por vuelta. Deslizándose, sin el 5/7, sería más rápida.",
+            "step": "La primera fuente da la ley de Kepler para una atracción de GM/r² por kilogramo. La segunda, que una bola maciza que rueda por una pendiente solo siente g·sin α/(1 + 2/5), 5/7 de lo que sentiría deslizándose, con el momento de inercia 2/5·m·r² de la bola maciza tomado de la tercera. En el círculo, esa parte mantiene la bola: (v²/r)·cos α = (5/7)·g·sin α, y con tan α = k/r² eso es v²/r = (5/7)·g·k/r²."
+          },
+          "equal_areas": {
+            "title": "Áreas iguales en tiempos iguales",
+            "setting": "Sin resistencia a la rodadura, lanzada a 36 cm a lo largo del borde con 0,30 m/s, más despacio que el círculo; leído tras 20 s.",
+            "reads": "La pared empuja en el plano que pasa por el eje, la gravedad tira verticalmente: nada hace girar la bola alrededor del eje. Así r²·φ̇ se mantiene igual: el doble del área que la línea hacia el centro barre en un segundo.",
+            "why": "Comprueba la ecuación de la vuelta alrededor del centro, en una roseta que entra mucho hacia dentro y vuelve a salir: tras 20 s son 0,108 m²/s, con una precisión de 10⁻¹⁰, como en el lanzamiento, 0,36 m por 0,30 m/s.",
+            "step": "La fuente deduce la segunda ley de Kepler de la conservación del momento angular. Aquí es el momento angular alrededor del eje, con el giro de la bola que rueda, (7/5)·r²·φ̇ por kilogramo; el factor 7/5 es fijo, así que r²·φ̇ se mantiene."
+          },
+          "energy": {
+            "title": "La energía se conserva",
+            "setting": "Como arriba: sin resistencia a la rodadura, lanzada a 36 cm con 0,30 m/s; tras 20 s, 20 000 pasos.",
+            "reads": "Sin pérdidas, la suma de movimiento, giro y altura se mantiene igual; el giro de la bola maciza lleva 2/5 de lo que lleva el movimiento.",
+            "why": "Comprueba el bucle de pasos de tiempo a lo largo de una roseta que gira un poco más en cada vuelta: −0,209407 J/kg en el lanzamiento y tras 20 s, iguales con una precisión de 10⁻¹⁰."
+          },
+          "brake": {
+            "title": "Lo que cuesta la resistencia a la rodadura",
+            "setting": "Resistencia a la rodadura 0,002 como en la página, lanzada a 36 cm en el círculo; leído a lo largo del primer paso.",
+            "reads": "La resistencia a la rodadura frena con C·N contra el movimiento; eso cuesta C·N·v por segundo. N, el empuje de la pared, es la parte del peso perpendicular a la pared más lo que mantiene la bola en su círculo.",
+            "why": "Comprueba el freno y el empuje de la pared del que procede: 8,6625 mW por kilogramo. Ya en el primer milisegundo la bola se frena un poco, y el freno con ella; y por debajo de 1 mm/s la página atenúa la resistencia hasta anularla: en conjunto, una desviación de 2 · 10⁻⁵.",
+            "step": "La primera fuente da la resistencia a la rodadura C·N. La segunda calcula la curva peraltada: N·sin θ = mv²/r y N·cos θ = mg. Sumadas en la dirección perpendicular a la pared, dan N = mg·cos α + (mv²/r)·sin α; la adherencia de la bola que rueda está en el plano de la pared y no aporta nada perpendicular a ella."
+          }
+        }
+      },
+      "symbols": {
+        "T_lap": "tiempo de una vuelta",
+        "r_well": "distancia de la bola al centro",
+        "GM": "intensidad de la atracción de una estrella: la constante de gravitación por su masa",
+        "k_funnel": "forma del embudo: la pared está en z = −k/r",
+        "phidot": "velocidad angular alrededor del centro",
+        "r0_well": "distancia en el lanzamiento",
+        "v0_push": "velocidad del lanzamiento",
+        "P_loss": "pérdida por segundo",
+        "C_rr": "resistencia a la rodadura: la fracción del empuje de la pared que frena",
+        "alpha_wall": "pendiente de la pared"
+      }
+    }
+  }
+}

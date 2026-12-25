@@ -8,6 +8,7 @@ import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
+import { CHECKS } from "./checks/maxwell";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
@@ -61,6 +62,7 @@ export function MaxwellPage() {
   return (
     <ExhibitFrame
       exhibit="maxwell"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.maxwell.at.wheel")}</p>

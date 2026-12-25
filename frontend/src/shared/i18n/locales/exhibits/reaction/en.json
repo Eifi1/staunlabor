@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "reaction": {
+      "at": {
+        "dish": "A beaker holds a clear liquid, stirred, with a dissolved dye. It is red. Suddenly it turns blue, then slowly red again – and a few minutes later blue once more, by itself, again and again, for a long time.",
+        "layer": "Poured as a thin layer into a flat dish, the same liquid does more: blue rings spread out from single spots and vanish where two meet. Where a ring is broken, its ends curl up into spirals. A classic of the chemistry lecture."
+      },
+      "play": {
+        "title": "The stirred beaker",
+        "hint": "Set the factor f and watch the colour and the two concentrations below: does the beaker settle, or does it keep switching?",
+        "view": "The beaker from the side, its liquid coloured by the share of the oxidised catalyst",
+        "caption": "Red: the catalyst reduced. Blue: oxidised.",
+        "clock": "{{min}} min",
+        "speed_60": "A minute a second",
+        "speed_240": "Four minutes a second",
+        "f": "Factor f",
+        "f_hint": "How much bromide the slow step makes for each catalyst ion it reduces back: the brake on the reaction.",
+        "regime_flashing": "It keeps switching: red, a flash of blue, slowly red again – the resting mix is unstable.",
+        "regime_starting": "The resting mix is unstable, but only just: the swing grows so slowly that it has not flashed twice in 25 minutes.",
+        "regime_resting_red": "It settles and stays red: the resting mix is stable, the catalyst reduced.",
+        "regime_resting_blue": "It settles and stays blue: the resting mix is stable, the catalyst oxidised."
+      },
+      "figures": {
+        "growth": "Largest real part of the eigenvalues",
+        "low": "Switches from f =",
+        "high": "Switches up to f =",
+        "period": "Turns blue every"
+      },
+      "chart": {
+        "x": "HBrO₂ (x)",
+        "z": "Oxidised catalyst (z)",
+        "amount": "Amount, scaled",
+        "time": "Time",
+        "growth": "Largest real part of the eigenvalues",
+        "f": "Factor f"
+      },
+      "layer": {
+        "title": "The thin layer",
+        "hint": "Tap the dish to oxidise a spot. Drag across a blue wave to wipe part of it away, and watch its ends.",
+        "view": "The thin layer in its round dish, from above",
+        "caption": "Every cell computed: a tap starts a wave, a drag wipes.",
+        "fresh": "Fresh layer"
+      },
+      "model": {
+        "intro": "Bromate oxidises malonic acid in acid, and a catalyst – ferroin, red when reduced, blue when oxidised – carries electrons on the way. Field and Noyes cut the mechanism down to five steps: the Oregonator. HBrO₂ makes more of itself and oxidises the catalyst. The oxidised catalyst is reduced back by the malonic acid, and that frees bromide, which destroys HBrO₂. The brake comes late, and the reaction swings.",
+        "equations": "Bromide is fast and is set to its steady value (Tyson and Fife). Two equations remain: HBrO₂ grows by itself and is destroyed in proportion to the oxidised catalyst; the catalyst follows HBrO₂ and is reduced back.",
+        "scales": "The scales come from Field's rate constants and concentrations: ε = 0.00992, q = 0.0000762, and one τ is 50 s. The factor f is the knob.",
+        "rest": "The mix has one resting state: z equal to x, and x the positive root of a quadratic.",
+        "eigen": "Whether the mix can stay there is decided by the Jacobian at the resting state: its trace T and its determinant D give the two eigenvalues.",
+        "edges": "D is positive at every f. So T decides: where it is positive, every small deviation grows and the mix cannot rest – it oscillates. At Field's numbers that holds between f = 0.505 and f = 2.397, where a pair of complex eigenvalues crosses the imaginary axis (Hopf). The slower the organic step, the wider the range, towards 0.5 < f < 1 + √2. At f = 1 both eigenvalues are real and positive: the deviation grows at once, the larger by 96 per τ.",
+        "left": "Left out: bromide's own pace. At Field's numbers it is not much faster than the catalyst, and the full three equations swing 4 % slower, every 7.74 τ instead of 7.45. Also left out: the catalyst's total (z is not limited by it), the reagents used up over hours, and the air above the beaker."
+      },
+      "computed": {
+        "step": "Implicit Euler: each step takes the rates at its end. Multiplied by x₁ + q this is a cubic in x₁ with exactly one positive root, which Newton's method finds from above.",
+        "stiff": "The equations are stiff: on the low branch x settles up to 180 000 times faster than z changes. Runge–Kutta would stay stable there only at steps below 1.5·10⁻⁵ τ. Implicit Euler is stable at any step and takes 2.5·10⁻⁴ τ; it is only first order, so its period runs 1.2·10⁻⁴ short.",
+        "layer": "The thin layer: the same reaction in each of 100 × 100 cells, 0.4 apart, with x and z spreading to the four neighbours, both equally fast. Each step of 0.03 τ first spreads, then reacts, implicitly as in the beaker.",
+        "layer_left": "The layer has its own numbers: ε = 0.05, q = 0.002 and f = 2.5, past its upper edge, so that it rests until a spot is oxidised. With Field's ε the fronts would be steeper still and need a far finer grid. Left out: the layer's depth, the air above it, bubbles; the waves are not to scale in space or time."
+      },
+      "sweet": {
+        "intro": "The trick lies in the eigenvalues at the resting state. Where the larger one has a positive real part, the mix cannot rest: every tiny deviation grows until it runs round the big loop – a flash of blue, slow red, a flash.",
+        "unstable": "At f = {{f}} the larger real part is {{re}} per τ: the resting mix is unstable, and the beaker turns blue every {{period}} minutes.",
+        "slow": "At f = {{f}} the larger real part is only {{re}} per τ: unstable, but the swing grows too slowly to flash twice in the 25 minutes shown.",
+        "stable": "At f = {{f}} the larger real part is {{re}} per τ: every deviation dies away, and the beaker rests.",
+        "loop": "The loop itself is chemistry: HBrO₂ makes itself, fast; the catalyst follows slowly (ε is small); and the bromide that stops it comes only when the catalyst is reduced back – late."
+      },
+      "symbols": {
+        "x": "HBrO₂, scaled",
+        "z": "the oxidised catalyst, scaled",
+        "f": "the factor: bromide per catalyst ion reduced back",
+        "eps": "how much slower the catalyst is than HBrO₂",
+        "q": "the weight of bromide's own step",
+        "tau": "time, scaled",
+        "t": "time",
+        "ab": "bromate and malonic acid",
+        "XZ": "HBrO₂ and the oxidised catalyst",
+        "k": "the rate constants of the five steps",
+        "rest": "the resting state",
+        "lambda": "an eigenvalue",
+        "TD": "trace and determinant of the Jacobian",
+        "ab_j": "how fast x answers a change of x and of z",
+        "h": "the step",
+        "x0": "the state before the step",
+        "x1": "the state after it",
+        "R": "the reaction rate of HBrO₂",
+        "laplace": "the spreading between cells",
+        "u": "x or z in cell i, j",
+        "delta": "the distance between cells"
+      }
+    },
+    "checks": {
+      "cases": {
+        "reaction": {
+          "rates": {
+            "title": "The rate equations as published",
+            "setting": "Factor f = 1, as the page opens; a mix with 0.1 mM HBrO₂ and 1 mM oxidised catalyst, one implicit Euler step of 10⁻⁹ τ.",
+            "reads": "Field and Noyes's mass-action rates: d[X]/dt = k₁AY − k₂XY + k₃AX − 2k₄X², with bromide Y at its steady value, where d[Y]/dt = 0.",
+            "why": "Checks the scaling, Field's rate constants and the reduction to two equations at once: 1.436·10⁻⁴ mol/(l·s) both ways. The step's rate is the one at its end, 5·10⁻⁸ further on.",
+            "step": "The first source gives the rate equations, the second and third the scaling and Field's numbers, the fourth bromide's steady value in scaled form. Here dY/dt = 0 is solved for Y by hand, Y = ½·f·k_c·B·Z/(k₁A + k₂X), and the engine's scaled rate is turned back with X = x·k₃A/(2k₄) and t = τ/(k_c·B)."
+          },
+          "resting": {
+            "title": "Past the upper edge the mix rests",
+            "setting": "Factor f = 3; the beaker from its resting state, nudged, read at the end of the 25 minutes the page shows.",
+            "reads": "At rest both equations stop: z = x and x(1 − x) = f·x(x − q)/(x + q), so x² + (f + q − 1)x − q(1 + f) = 0.",
+            "why": "Checks that the time loop's resting state is the equations' own: x = 1.524·10⁻⁴, red. The nudge has died away; the 4·10⁻¹³ are rounding.",
+            "step": "The source gives the two equations; setting both rates to zero leaves the quadratic, solved by the usual formula."
+          },
+          "growth": {
+            "title": "A small deviation grows at the eigenvalue",
+            "setting": "Factor f = 2.3, just inside the upper edge; the resting state nudged by 10⁻⁷, stepped as the page steps it, read at the first two maxima.",
+            "reads": "Near the resting state a deviation grows as e^(Re λ·τ), λ = (T ± √(T² − 4D))/2 from the Jacobian's trace and determinant; here the pair is complex, so Re λ = T/2.",
+            "why": "Checks the Jacobian against the time loop: 2.873 per τ by hand, 2.863 in the loop. The 3.5·10⁻³ are implicit Euler's own damping of a turning deviation, h·(Im²λ − Re²λ)/2 per τ.",
+            "step": "The first source gives the equations, the second the eigenvalues of a 2×2 matrix, the third that a complex pair crossing zero is the edge. The Jacobian is worked out by hand at the resting state (z = x): T = a − 1 and D = −a − b, a and b as on the page."
+          },
+          "edge": {
+            "title": "Where the switching stops",
+            "setting": "As the page opens, k_c = 1/(M·s); read off the tile “Switches up to f =”.",
+            "reads": "At the edge the real part of the complex pair passes through zero: the trace T vanishes. With f eliminated through the resting state, T = 0 becomes 2x³ − (1 − ε + 2q)x² + 2q(1 − q)x + (1 − ε)q² = 0.",
+            "why": "Checks the edge the page names by a second route: the engine bisects T in f, this check solves the cubic in x and turns it back into f. 2.3965 both ways.",
+            "step": "The sources say the edges are Hopf points, where a complex pair's real part passes zero. With z = x and f = (1 − x)(x + q)/(x − q) from the resting state, T = 0 is the cubic above; its smallest root above q is the upper edge."
+          },
+          "limit": {
+            "title": "The limit of a slow organic step",
+            "setting": "Not on the page: k_c a millionth of Field's, so ε is 10⁻⁸.",
+            "reads": "As k_c → 0 the range of instability approaches 0.5 < f < 1 + √2.",
+            "why": "Checks the edge in its limit: 2.4135 against 1 + √2 = 2.4142. The source's limit also lets q go to zero; Field's q of 7.6·10⁻⁵ keeps the edge 3.1·10⁻⁴ lower."
+          },
+          "period": {
+            "title": "Blue every 6.2 minutes",
+            "setting": "Factor f = 1, as the page opens; the last gap between two flashes in the 25 minutes the page shows.",
+            "reads": "Field's two equations at his numbers, stepped by an implicit Euler of the check's own at 10⁻³ and 5·10⁻⁴ τ and extrapolated to step zero: 2·T(h/2) − T(h).",
+            "why": "Checks the period the page names, and its step: 6.2065 minutes extrapolated, 6.2057 on the page. Implicit Euler is first order and runs 1.2·10⁻⁴ short at the page's step.",
+            "step": "The sources give the equations, Field's numbers and τ = k_c·B·t, so one τ is 50 s. No source gives the period at these numbers; it is computed here and extrapolated."
+          }
+        }
+      },
+      "symbols": {
+        "reaction_X": "HBrO₂",
+        "reaction_Y": "bromide",
+        "reaction_Z": "the oxidised catalyst",
+        "reaction_AB": "bromate and malonic acid",
+        "reaction_k": "the rate constants of the steps",
+        "reaction_f": "the factor f",
+        "reaction_t": "time",
+        "reaction_x": "HBrO₂, scaled",
+        "reaction_z": "the oxidised catalyst, scaled",
+        "reaction_q": "the weight of bromide's own step",
+        "reaction_eps": "how much slower the catalyst is than HBrO₂",
+        "reaction_lambda": "an eigenvalue of the Jacobian at rest",
+        "reaction_TD": "its trace and determinant",
+        "reaction_kc": "the organic step's rate constant",
+        "reaction_period": "the period",
+        "reaction_h": "the step",
+        "reaction_tau": "time, scaled"
+      }
+    }
+  }
+}

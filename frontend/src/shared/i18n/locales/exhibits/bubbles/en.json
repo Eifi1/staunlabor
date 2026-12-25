@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "bubbles": {
+      "at": {
+        "column": "A tall glass column is filled with clear, very thick silicone oil. At its foot a nozzle lets air bubbles rise into the oil.",
+        "slow": "The bubbles rise so slowly that you can follow them with your eyes, and they stay almost perfectly round.",
+        "second": "Send a second bubble after the first. If the second is larger, it catches up with the first, and the two become a single bubble. Why is the larger one faster?"
+      },
+      "view_scene": "The column of oil with the two bubbles, and beside it their height over time",
+      "view_trick": "How fast a bubble rises, over its diameter",
+      "play": {
+        "title": "Send up two bubbles",
+        "hint": "Set the oil and the two bubbles; the bubbles rise by themselves. “Same size” makes the second bubble as large as the first, “Second twice as large” twice as large. The speed makes time run faster.",
+        "equal": "Same size",
+        "double": "Second twice as large",
+        "surface": "Bubbles' surface",
+        "surface_clean": "Clean",
+        "surface_rigid": "Rigid",
+        "viscosity": "Oil's thickness",
+        "viscosity_hint": "The silicone oil's kinematic viscosity; 1 mm²/s is 1 cSt, the unit on the label. Ten times as thick an oil, ten times as slow the bubbles. The marks: 1000 mm²/s as on this page, and 10,000 mm²/s.",
+        "first": "First bubble, diameter",
+        "first_hint": "How large the bubble is that rises first. The mark: 4 mm as on this page.",
+        "second": "Second bubble, diameter",
+        "second_hint": "How large the bubble is that rises after it. The marks: 4 mm, as large as the first, and 6 mm as on this page.",
+        "delay": "Second bubble after",
+        "delay_hint": "How many seconds after the first the second bubble leaves the nozzle. The mark: 10 s as on this page.",
+        "caption": "Left, the column, 1 m from the nozzle to the surface, its heights in cm; the bubbles are drawn {{times}} times larger. The second waits at the nozzle, dashed, until it sets off. Right, each bubble's height over time; from the dot on, the two rise on as one bubble.",
+        "first_tile": "First bubble",
+        "second_tile": "Second bubble",
+        "ratio": "Second faster",
+        "catch_tile": "Caught after",
+        "height_tile": "Caught at",
+        "never": "not in the column",
+        "re": "Reynolds number of the larger",
+        "flat": "Wider than tall",
+        "slower": "Slower with inertia",
+        "clean_only": "for clean bubbles only",
+        "tau": "Time to get going τ",
+        "status": {
+          "caught": "The second bubble rises {{ratio}} times as fast and catches the first after {{t}} s, {{h}} cm above the nozzle. Together they rise on as one bubble of {{d}} mm at {{v}} mm/s.",
+          "at_once": "The second bubble touches the first right at the nozzle: the two become one bubble of {{d}} mm at once, rising at {{v}} mm/s.",
+          "too_late": "The second bubble rises {{ratio}} times as fast, but the first reaches the surface before it is caught: they are still {{gap}} cm apart then.",
+          "equal": "Bubbles of the same size rise equally fast, both at {{v}} mm/s: the gap between them stays {{gap}} cm until the first is at the top.",
+          "behind": "The second bubble is smaller and rises only {{ratio}} times as fast: it falls behind, and when the first is at the top they are {{gap}} cm apart."
+        }
+      },
+      "chart": {
+        "axis_t": "time ({{unit}})",
+        "axis_h": "height (cm)",
+        "caught": "caught"
+      },
+      "trick": {
+        "caption": "How fast a bubble rises in this page's oil, over its diameter: clean (solid) and with a rigid surface (dashed). Both are parabolas: twice the diameter, four times the speed. The dots are the two bubbles.",
+        "axis_d": "diameter (mm)",
+        "axis_v": "mm/s",
+        "rigid": "rigid",
+        "clean": "clean",
+        "dot": "{{n}}: {{v}} mm/s"
+      },
+      "model": {
+        "intro": "A bubble rises because the oil it pushes aside is heavier than the air in it. The oil holds it back the harder, the faster it rises. After a moment buoyancy and drag balance, and the bubble rises steadily.",
+        "balance": "Buoyancy equals drag: buoyancy grows with the bubble's volume, with R³, the drag in the thick oil only with its radius R and its speed u. For a sphere with a rigid surface k = 6 (Stokes), for a clean bubble k = 4.",
+        "hadamard": "Hadamard and Rybczynski (1911): this is how fast a sphere of gas or liquid rises in another liquid. As the air's viscosity is over fifty thousand times smaller than the oil's, what is left is practically g·R²/(3ν): the speed grows with the square of the size.",
+        "hadamard_numbers": "In this page's oil, 1000 mm²/s and 970 kg/m³, a bubble of 4 mm rises at 13.1 mm/s, one of 6 mm at 29.4 mm/s: 1.5 times as large, 2.25 times as fast. The air in the bubble, 1.18 kg/m³, takes only 0.12 % off the buoyancy.",
+        "surface": "Which surface? Along a clean bubble's skin the oil slips by, the air inside circulates with it, and the drag is less. In water, mere traces of soap or dirt gather on small bubbles and stiffen their skin; they then rise as solid spheres do. Silicone oil is non-polar: Takemura, Magnaudet and Dimitrakopoulos (2009) found no trace of contamination in their experiments with silicone oil, and the drag matched clean bubbles. So this page's bubbles are clean.",
+        "stokes": "Stokes (1851): a sphere with a rigid surface rises at only two thirds of this speed.",
+        "stokes_numbers": "With a rigid surface the 4 mm bubble would rise at 8.7 mm/s instead of 13.1 mm/s.",
+        "catch_intro": "Both bubbles leave the same nozzle, the second Δt later, and each rises at its own speed. The second touches the first when the distance between their centres has shrunk to the sum of their radii; then they become one bubble with the volume of both.",
+        "catch": "The heights are straight lines in time; where the second comes within the radii of the first, it has caught it. The new bubble has the volume of both, hence d³ = d₁³ + d₂³.",
+        "catch_numbers": "On this page the first bubble is 130.6 mm up when the second sets off, with 125.6 mm between their surfaces. The second gains 16.3 mm/s and touches the first 7.7 s later, 17.7 s after the first's start, 22.7 cm above the nozzle. The new bubble of 6.5 mm rises on at 34.9 mm/s and reaches the top after 39.8 s; the first alone would have taken 76.6 s.",
+        "equal": "Bubbles of the same size are equally fast and never catch each other. In creeping flow this holds even allowing for the oil each bubble drags along, which carries the other: two equal spheres keep their distance (Stimson and Jeffery, 1926). So it is the size that lets the second bubble catch up. With a little inertia this no longer quite holds: Steinberger, Pruppacher and Neiburger (1968) let two equal spheres fall one behind the other at Reynolds numbers of 0.06 to 0.22, and the one behind fell faster. This page's 6 mm bubble, at 0.18, lies in that range: so even equal bubbles may slowly come together in the column. This page leaves that out.",
+        "inertia_intro": "Without any inertia a rising bubble stays a sphere, however large it is (Taylor and Acrivos, 1964). With a little inertia, at a Reynolds number and a Weber number below 1, it flattens slightly and slows a little.",
+        "inertia": "The Reynolds number compares inertia with friction, the Weber number inertia with surface tension. By Taylor and Acrivos the bubble is χ times as wide as it is tall, and its drag coefficient C_D grows by Re/8 + We/12.",
+        "inertia_numbers": "For this page's 6 mm bubble Re = 0.18 and, with the oil's surface tension of 21 mN/m, We = 0.24: it is 3.7 % wider than tall and rises 3.8 % slower, at 28.3 mm/s instead of 29.4 mm/s. With this page's sliders Re stays below 0.2; up to Re = 1 Stokes holds to 10 %. The page lets the bubbles rise at the speed without inertia; these figures show how well that fits."
+      },
+      "computed": {
+        "system": "Each bubble follows a first-order differential equation: its speed u approaches the terminal speed u∞ the faster, the further it still is from it. What is accelerated is mostly the oil round the bubble, as much oil as fits into half the bubble's volume (the added mass, Legendre and Zenit).",
+        "relax": "The equation is linear, its solution an exponential: after the time τ the bubble has 63 % of its terminal speed, after 3τ 95 %. For a clean bubble τ = d²/(24ν), leaving out the air's mass.",
+        "relax_numbers": "For the 4 mm bubble in this page's oil τ = 0.67 ms, for the 6 mm bubble 1.5 ms: after 2.0 ms the smaller has 95 % of its speed. So the page lets each bubble start at its terminal speed at once.",
+        "solved": "So each bubble's height is a straight line, z = u·(t − t₀), and the moment the second touches the first is the solution of a linear equation: closed forms, no time steps. The browser computes the same lines as the server.",
+        "left_out": "Left out: the pull each bubble exerts on the other through the oil it drags along (in creeping flow it falls off only as the distance, and changes nothing for bubbles of the same size); the push in the wake with a little inertia (Steinberger and colleagues); the film of oil between two touching bubbles, which takes a while to drain before they merge; the column's wall, which slows a bubble near it; that the bubbles grow a little as they rise, with less oil weighing on them; the oil's temperature (the maker's viscosities are at 25 °C); the start-up and the history force."
+      },
+      "sweet": {
+        "trick": "A bubble's buoyancy grows with its volume, that is with the cube of its diameter. The drag in the thick oil grows only with the diameter itself. So a larger bubble rises faster, with the square of its diameter: twice as large, four times as fast. If the column is tall enough, the larger always catches up with the smaller.",
+        "numbers": "On this page the second bubble is 1.5 times the size of the first, 6 mm instead of 4, and rises 2.25 times as fast. Bubbles of the same size are equally fast and keep their distance. In an oil ten times as thick everything rises ten times as slowly, the ratio stays; a bubble of 1 mm takes 34 hours for the metre in an oil of 100,000 mm²/s."
+      },
+      "symbols": {
+        "rho": "density of the oil",
+        "rhob": "density of the air in the bubble",
+        "g": "gravitational acceleration",
+        "R": "radius of the bubble",
+        "k": "drag factor: 4 for a clean bubble, 6 for a rigid sphere",
+        "mu": "viscosity of the oil",
+        "u": "speed of the bubble",
+        "mub": "viscosity of the air",
+        "nu": "kinematic viscosity of the oil",
+        "us": "speed of a sphere with a rigid surface",
+        "z": "height of the centres above the nozzle",
+        "u12": "speeds of the two bubbles",
+        "t": "time since the first bubble's start",
+        "dt": "how much later the second bubble starts",
+        "d12": "diameters of the two bubbles",
+        "tc": "moment the second touches the first",
+        "d": "diameter of the merged bubble",
+        "Re": "Reynolds number",
+        "We": "Weber number",
+        "sigma": "surface tension of the oil",
+        "chi": "width over height of the bubble",
+        "CD": "drag coefficient",
+        "uinf": "terminal speed",
+        "tau": "time to get going",
+        "V": "volume of the bubble",
+        "trel": "time since the bubble was let go"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bubbles": {
+          "hadamard": {
+            "title": "Hadamard–Rybczynski, 4 mm: 13.06 mm/s",
+            "setting": "The page's first bubble, 4 mm, clean, in the silicone oil KF-96-1,000cs: 1000 mm²/s and 970 kg/m³ at 25 °C.",
+            "reads": "Wikipedia: the Hadamard–Rybczynski equation gives the terminal velocity of a slowly moving spherical bubble through a fluid, W_b = (2/3)·R²g(ρ_b − ρ₀)/μ₀·(μ₀ + μ_b)/(2μ₀ + 3μ_b); surface tension and inertia are neglected. Takemura and colleagues found no contamination in KF-96 silicone oil; the drag matched clean bubbles. The air: ρ = pM/(RT) and μ = 2.791·10⁻⁷·T^0.7355.",
+            "why": "Checks the speed at which the page lets the first bubble rise against the source's equation, with the maker's numbers and the air at 25 °C. By hand: (2/3) · (2 mm)² · 9.80665 m/s² · (970 − 1.18) kg/m³ / 0.97 Pa·s · (0.97 + 1.84·10⁻⁵)/(1.94 + 5.5·10⁻⁵) = 13.06 mm/s."
+          },
+          "stokes": {
+            "title": "Rigid surface, 4 mm: 8.71 mm/s",
+            "setting": "The same bubble with a rigid surface, as a contaminated bubble has.",
+            "reads": "Wikipedia: a particle in a viscous fluid acted on only by its weight, buoyancy and drag reaches the terminal velocity v = (2/9)·(ρ_p − ρ_f)/μ·g·R²; if ρ_p < ρ_f, upwards. Legendre and Zenit: for contaminated bubbles the solid sphere's curve holds.",
+            "why": "Checks the rigid surface against Stokes's law: (2/9) · (970 − 1.18) kg/m³ / 0.97 Pa·s · 9.80665 m/s² · (2 mm)² = 8.71 mm/s, two thirds of the clean bubble's."
+          },
+          "relaxation": {
+            "title": "Time to get going, 4 mm: 0.667 ms",
+            "setting": "The page's first bubble, 4 mm, clean, let go from rest.",
+            "reads": "Legendre and Zenit: with the added mass C_M = 1/2 the bubble follows du/dt + u/τ = −2g with τ = d²/(24νK(Re)), K = 1 at small Reynolds numbers; u = u∞(1 − exp(−t/τ)), 95 % after about 3τ. The bubble's own mass is neglected.",
+            "why": "Checks the page's time to get going against the source's formula: (4 mm)² / (24 · 1000 mm²/s) = 0.667 ms. The page adds the air's mass to the oil's added mass; that makes 0.24 % more, 0.5 % is allowed."
+          },
+          "acrivos": {
+            "title": "With inertia, 6 mm: 28.26 mm/s",
+            "setting": "The page's second bubble, 6 mm, clean, in the page's oil.",
+            "reads": "Legendre and Zenit: for Re ≪ 1 Taylor and Acrivos (1964) give χ = 1 + (5/32)·We and C_D = (16/Re)·[1 + Re/8 + We/12], with Re = ρdu/μ and We = du²ρ/σ; without inertia C_D = 16/Re, the drag 4πμRu. KF-96's surface tension is between 20 and 21 mN/m.",
+            "why": "Checks the speed with inertia that the page shows against Taylor and Acrivos's drag, solved by hand by halving: 28.26 mm/s instead of 29.38 mm/s without inertia, at Re = 0.17 and We = 0.22. The page keeps the air's viscosity in; that makes 1·10⁻⁵, 10⁻⁴ is allowed."
+          },
+          "catch": {
+            "title": "Caught after 17.69 s",
+            "setting": "The page's two bubbles: 4 mm, then 6 mm, 10 s later.",
+            "reads": "Wikipedia: the excess force grows as R³ and Stokes's drag as R, so the terminal velocity grows as R² and varies greatly with size. Each bubble's speed by Hadamard and Rybczynski.",
+            "why": "Checks the moment at which the page merges the bubbles: the first is 130.6 mm up when the second sets off, with 125.6 mm between their surfaces; the second gains 16.32 mm/s, takes 7.69 s and touches the first 17.69 s after its start.",
+            "step": "No source gives the catch. Each bubble rises at its speed from the nozzle, the second Δt later: z₁ = u₁t, z₂ = u₂(t − Δt). They touch when z₁ − z₂ is the sum of the radii, (d₁ + d₂)/2."
+          },
+          "equal": {
+            "title": "Bubbles of the same size: 126.6 mm apart",
+            "setting": "Two bubbles of 4 mm, 10 s apart.",
+            "reads": "Datt and Elfring on Stimson and Jeffery (1926): two spheres of equal size settling one behind the other in a Newtonian fluid move with equal velocities and keep their initial distance. Steinberger, Pruppacher and Neiburger (1968): at Reynolds numbers of 0.060 to 0.216 the upper of two equal spheres fell faster than the lower one, unlike Stimson and Jeffery's theory.",
+            "why": "Checks that the page does not bring bubbles of the same size together: 130.6 mm between their centres and 126.6 mm between their surfaces when the second sets off, and just as much when the first is at the top. The page leaves out the pull between the bubbles; by the source, in creeping flow it changes nothing in the distance."
+          }
+        }
+      },
+      "symbols": {
+        "bubbles_W": "terminal speed of the bubble",
+        "bubbles_R": "radius of the bubble",
+        "bubbles_rho": "density of the oil and of the air",
+        "bubbles_mu": "viscosity of the oil and of the air",
+        "bubbles_muo": "viscosity of the oil",
+        "bubbles_air": "air pressure, molar mass of air, gas constant, temperature",
+        "bubbles_v": "terminal speed, upwards",
+        "bubbles_rhopf": "density of the particle (the air) and of the fluid (the oil)",
+        "bubbles_tau": "time to get going",
+        "bubbles_d": "diameter of the bubble",
+        "bubbles_nu": "kinematic viscosity of the oil",
+        "bubbles_ub": "speed of the bubble and its terminal speed",
+        "bubbles_u": "speed of the bubble",
+        "bubbles_t": "time since it was let go",
+        "bubbles_CD": "drag coefficient",
+        "bubbles_Re": "Reynolds number",
+        "bubbles_We": "Weber number",
+        "bubbles_Rd": "radius and diameter of the bubble",
+        "bubbles_sigma": "surface tension of the oil",
+        "bubbles_tc": "moment of the touch, from the first bubble's start",
+        "bubbles_u12": "speeds of the two bubbles",
+        "bubbles_dt": "how much later the second bubble starts",
+        "bubbles_d12": "diameters of the two bubbles",
+        "bubbles_z": "height of the centres above the nozzle"
+      }
+    }
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "billiards": {
+      "at": {
+        "table": "Sul panno di un tavolo da biliardo ci sono due bilie della stessa grandezza e dello stesso peso. La stecca lancia la bilia bianca contro la bilia colorata, che colpisce di lato.",
+        "rules": "I giocatori conoscono due regole su dove va la bilia bianca. Colpita al centro, così che scivoli senza effetto, parte ad angolo retto rispetto alla bilia colorata. Colpita più in alto, così che rotoli, prosegue prima su quella linea e poi curva in avanti: dopo un colpo a mezza bilia lascia la propria linea di circa 30°.",
+        "coriolis": "Perché curvi lo calcolò Gaspard-Gustave Coriolis nel 1835, in un libro dedicato al gioco del biliardo."
+      },
+      "table_view": "Il tavolo visto dall’alto: la bilia bianca arriva da sinistra e colpisce la bilia colorata. Tratteggiate: la linea della bilia bianca e le linee a 90° e a 30°.",
+      "cue_view": "La bilia bianca vista da dietro: il punto indica dove la colpisce la stecca",
+      "trick_view": "Le velocità dopo l’urto: quella della bilia bianca stessa lungo la tangente, v₀, quella che le darebbe il suo effetto, w₀, e dove portano cinque settimi dell’una e due settimi dell’altra, v_f",
+      "play": {
+        "title": "Il tavolo",
+        "hint": "Trascini la maniglia sulla linea della bilia colorata per regolare il taglio, scelga dove colpisce la stecca e tiri. Velocità e panno si regolano più sotto.",
+        "shoot": "Tirare",
+        "caption": "Il percorso della bilia bianca è spesso mentre scivola e sottile quando rotola; il punto indica dove comincia a rotolare. Tratteggiate dal punto d’impatto: la tangente, a 90° dal percorso della bilia colorata, e la linea a 30° dalla propria.",
+        "stroke": "Dove colpisce la stecca",
+        "strokes": {
+          "draw": "Ritorno",
+          "stun": "Colpo secco",
+          "follow": "Seguito"
+        },
+        "tip": "Altezza del cuoio sopra il centro",
+        "tip_hint": "In raggi della bilia. Sopra il centro dà effetto in avanti, sotto effetto all’indietro. A 0,4, due quinti del raggio, la bilia rotola fin dall’inizio. La pagina prende questo effetto come l’effetto all’urto.",
+        "cut": "Angolo di taglio",
+        "cut_hint": "Tra la linea della bilia bianca e la linea che unisce i due centri all’urto. 0° è un colpo pieno, 30° un colpo a mezza bilia.",
+        "phase": {
+          "ready": "Pronta, con un taglio di {{cut}}°. Tiri.",
+          "coming": "La bilia bianca corre verso la bilia colorata.",
+          "sliding": "Urto. La bilia bianca scivola sul panno.",
+          "rolling": "Entrambe le bilie rotolano in linea retta.",
+          "done": "Fatto: le bilie sono ferme o sono uscite dall’immagine."
+        },
+        "verdict": {
+          "stop": "La bilia bianca si ferma di colpo: ha colpito piena e senza effetto, ha dato tutta la sua velocità alla bilia colorata e non ne ha tenuto nulla.",
+          "full": "Colpita piena, la bilia bianca non tiene velocità propria, solo il suo effetto. Il panno lo trasforma in rotolamento: va dritta avanti o indietro a {{speed}} m/s, due settimi di quanto portava il suo effetto.",
+          "stun": "Un angolo retto: senza effetto, la bilia bianca resta sulla tangente e si separa dalla bilia colorata a {{between}}°. Sul panno rallenta soltanto.",
+          "follow": "Più chiuso: la bilia bianca scivola prima lungo la tangente, ad angolo retto rispetto alla bilia colorata, poi il suo effetto la curva di {{bend}}° in avanti. Si separa dalla bilia colorata a {{between}}° e lascia la propria linea di {{cue}}°.",
+          "draw": "Più aperto: la bilia bianca scivola prima lungo la tangente, poi il suo effetto all’indietro la curva di {{bend}}° indietro. Si separa dalla bilia colorata a {{between}}° e lascia la propria linea di {{cue}}°."
+        }
+      },
+      "figures": {
+        "cut": "Angolo di taglio φ",
+        "fraction": "Frazione di bilia colpita",
+        "spin": "Effetto all’urto, R·ω/v",
+        "cue": "Bilia bianca rispetto alla sua linea, θ",
+        "between": "Tra le due bilie",
+        "bend": "Curvata mentre scivola",
+        "stopped": "Si ferma di colpo.",
+        "slide": "La bilia bianca scivola per",
+        "roll": "La bilia bianca rotola da",
+        "speed": "La bilia bianca rotola poi a",
+        "target_roll": "La bilia colorata rotola da",
+        "stun_roll": "Colpita al centro, rotola da"
+      },
+      "chart": {
+        "hint": "Dove va la bilia bianca per ogni taglio: senza effetto, rotolando e con la stecca dove l’ha messa Lei. Senza effetto resta sulla tangente, 90° − φ; rotolando resta vicina a 30° su un ampio intervallo.",
+        "stun": "Senza effetto",
+        "rolling": "Rotolando",
+        "yours": "Il Suo colpo",
+        "angle": "Bilia bianca rispetto alla sua linea θ",
+        "cut": "Angolo di taglio φ",
+        "now": "il Suo taglio"
+      },
+      "change": {
+        "title": "Cambiare il tiro",
+        "hint": "Velocità e panno cambiano quanto a lungo e per quanta strada la bilia bianca scivola, ma non dove va alla fine.",
+        "speed": "Velocità della bilia bianca all’urto",
+        "speed_hint": "Con quanta forza si tira la bilia bianca. Al doppio della velocità, la curva è quattro volte più lunga.",
+        "friction": "Attrito radente sul panno, μ",
+        "friction_hint": "Tra bilia e panno, da 0,15 a 0,4, tipicamente {{typical}}. Il doppio dell’attrito, metà curva."
+      },
+      "model": {
+        "intro": "La pagina calcola due bilie uguali su un panno orizzontale in due passi: l’urto, poi la corsa sul panno. Ognuno ha una soluzione esatta; nulla si calcola passo per passo.",
+        "hit": "All’urto le bilie si spingono solo lungo la linea che unisce i loro centri: le si prende lisce e perfettamente elastiche. Così la bilia colorata riceve la velocità della bilia bianca lungo quella linea, e la bilia bianca tiene la parte trasversale, lungo la tangente. Il suo effetto lo tiene intero: bilie lisce non ne possono trasmettere.",
+        "tip": "L’effetto viene dalla stecca. Colpita all’altezza h sopra il centro, la bilia gira mentre parte. Con h = 2R/5 la sua rotazione corrisponde alla sua velocità e rotola fin dall’inizio; sotto il centro gira all’indietro.",
+        "slip": "Sul panno il punto di contatto della bilia striscia finché la sua rotazione non corrisponde alla sua velocità. L’attrito agisce contro lo strisciamento: frena il centro della bilia e ne cambia la rotazione, entrambi nella direzione dello strisciamento stesso, così che questo si riduce senza girare.",
+        "parabola": "Una forza di grandezza e direzione costanti, come su un sasso lanciato: il percorso è una parabola, come mostrò Coriolis nel 1835. Dura Δt; poi la bilia rotola dritta.",
+        "final": "Verso dove continua a rotolare: cinque settimi della velocità che aveva dopo l’urto, più due settimi della velocità che le darebbe il suo effetto. L’attrito μ si elide.",
+        "rolling": "Per una bilia bianca che rotola all’urto, ne segue il suo angolo θ rispetto alla propria linea (Wallace e Schroeder). È al massimo 33,7°, con un taglio di 28,1°, e resta tra 27,3° e 33,7° da un quarto a tre quarti di bilia: la regola dei 30° dei giocatori.",
+        "stun": "Una bilia che scivola senza effetto – la bilia colorata dopo l’urto, o una bilia colpita al centro – rotola dopo la distanza d e tiene cinque settimi della sua velocità."
+      },
+      "symbols": {
+        "vO": "velocità della bilia colorata dopo l’urto",
+        "vC": "velocità della bilia bianca dopo l’urto, lungo la tangente",
+        "v": "velocità della bilia bianca all’urto",
+        "phi": "angolo di taglio, tra la linea della bilia bianca e la linea dei centri",
+        "R": "raggio della bilia",
+        "omega": "rotazione della bilia",
+        "h": "altezza del cuoio sopra il centro della bilia",
+        "u": "strisciamento del punto di contatto sul panno",
+        "w": "velocità che la sola rotazione darebbe alla bilia rotolando",
+        "mu": "attrito radente tra bilia e panno",
+        "g": "accelerazione di gravità",
+        "dt": "per quanto tempo la bilia scivola",
+        "u0": "strisciamento subito dopo l’urto",
+        "vf": "velocità quando rotola",
+        "v0": "velocità subito dopo l’urto",
+        "w0": "velocità che le darebbe la rotazione subito dopo l’urto",
+        "theta": "angolo della bilia bianca che rotola rispetto alla propria linea",
+        "d": "distanza finché rotola",
+        "p": "posizione del centro della bilia",
+        "p0": "posizione all’urto",
+        "t": "tempo dall’urto",
+        "u0hat": "direzione dello strisciamento, sempre la stessa"
+      },
+      "sweet": {
+        "intro": "Il trucco è lo strisciamento nel punto di contatto. L’attrito tira contro di esso in una direzione fissa finché scompare, e ciò con cui la bilia bianca finisce è già fissato all’urto: cinque settimi della sua velocità e due settimi di quanto le darebbe il suo effetto.",
+        "view_hint": "Tratteggiate: la velocità della bilia bianca dopo l’urto, v₀, e quella del suo effetto, w₀, entrambe in unità della sua velocità all’urto. Continue: cinque settimi dell’una e due settimi dell’altra, messe una dopo l’altra. La freccia v_f mostra dove continua a rotolare.",
+        "now": "Qui la bilia bianca lascia l’urto lungo la tangente a {{v0}} m/s, e il suo effetto la porterebbe a {{w0}} m/s lungo la sua vecchia linea; un meno significa all’indietro. Cinque settimi dell’uno e due settimi dell’altro: rotola poi a {{vf}} m/s, a {{cue}}° dalla sua linea.",
+        "stun": "Senza effetto non c’è nulla da aggiungere: la bilia bianca resta sulla tangente, ad angolo retto rispetto alla bilia colorata, e rallenta a cinque settimi. Rotolando, i due settimi dell’effetto puntano lungo la vecchia linea e tirano il percorso in avanti; col ritorno puntano indietro.",
+        "speed": "Né la velocità né il panno compaiono nei cinque e due settimi. Un tiro più forte o un panno più liscio allungano solo la curva: qui la bilia bianca scivola per {{slide}} s e rotola da {{roll}} cm in poi. Una bilia colpita al centro a {{speed}} m/s scivola {{stun}} cm prima di rotolare.",
+        "approach": "Sulla strada dalla stecca alla bilia colorata, anche il panno trasforma a poco a poco ogni effetto in rotolamento. Per questo i giocatori colpiscono un po’ più in basso per un colpo secco da lontano. La pagina omette quel tratto e prende l’effetto dato dalla stecca come l’effetto all’urto."
+      },
+      "computed": {
+        "system": "Qui nulla si risolve passo per passo. La corsa di ogni bilia ha una forma esatta: mentre scivola, il suo centro si muove con accelerazione costante; poi in linea retta a velocità costante.",
+        "position": "Dove si trova il centro al tempo t dopo l’urto, mentre la bilia scivola; da Δt in poi va dritta a v_f.",
+        "drawing": "Così la pagina calcola la posizione delle due bilie per ogni immagine. La corsa della bilia bianca fino alla bilia colorata è disegnata alla velocità dell’urto; ciò che il panno le fa lì è omesso.",
+        "data": "Le bilie sono bilie da pool di 57,15 mm (2,25 pollici) di diametro. L’attrito radente del panno è 0,2, il valore tipico indicato da Alciatore (da 0,15 a 0,4).",
+        "check": "I test della pagina confrontano il calcolo con le fonti: l’angolo retto del colpo secco e i 33,67° dopo un colpo a mezza bilia con le dimostrazioni tecniche di Alciatore, e l’angolo più aperto, 33,75°, trovato per bisezione; l’angolo di una bilia col ritorno con la sua formula per qualsiasi effetto; la distanza fino al rotolamento con i suoi 12/49 e quelli di Coriolis; e quanto dura la curva, letto dalle sole posizioni calcolate. Si calcola nel Suo browser, con le stesse formule del motore della pagina.",
+        "left_out": "Omesso: l’attrito tra le bilie, che devia un po’ la bilia colorata dalla linea dei centri; le piccole perdite delle bilie all’urto; l’effetto laterale; l’inclinazione della stecca e la velocità che conserva; la resistenza al rotolamento, così che le bilie rotolano finché escono dall’immagine; le sponde; e la strada dalla stecca alla bilia colorata."
+      }
+    },
+    "checks": {
+      "cases": {
+        "billiards": {
+          "stun": {
+            "title": "L’angolo retto: 90°",
+            "setting": "Un taglio di 40°, la stecca al centro: nessun effetto all’urto; 2 m/s, panno 0,2.",
+            "reads": "Due bilie lisce di uguale massa, una ferma: dopo l’urto una si muove solo lungo la tangente, l’altra solo lungo la linea dei centri. I loro percorsi sono perpendicolari (Alciatore, TP 3.1; la tangente nel glossario di Wikipedia).",
+            "why": "Verifica l’angolo tra i percorsi delle due bilie quando entrambe rotolano: 90°, anche se la bilia bianca prima scivola."
+          },
+          "half_ball": {
+            "title": "La regola dei 30°: 33,67°",
+            "setting": "Un colpo a mezza bilia, un taglio di 30°; la stecca due quinti del raggio sopra il centro, così che la bilia bianca rotoli all’urto.",
+            "reads": "Una bilia bianca che rotola lascia la sua linea di θ con tan θ = sin φ·cos φ/(sin² φ + 2/5), dove φ = arcsin(1 − f) per la frazione di bilia f (Wallace e Schroeder; Alciatore, TP 3.3).",
+            "why": "Verifica dove va la bilia bianca che rotola della pagina dopo un colpo a mezza bilia: a 33,67° dalla sua linea."
+          },
+          "widest": {
+            "title": "L’angolo più aperto: 33,75°",
+            "setting": "Rotolando, un taglio di 28,13°.",
+            "reads": "L’angolo della bilia bianca che rotola è massimo dove sin φ = √2/3, con un taglio di 28,126°: 33,749° (Alciatore, TP 3.3).",
+            "why": "Verifica l’angolo più grande che la bilia bianca della pagina raggiunge su tutti i tagli, trovato per bisezione tra 10° e 50°: 33,749°."
+          },
+          "draw": {
+            "title": "Cinque settimi e due settimi",
+            "setting": "Un colpo a mezza bilia, la stecca due quinti del raggio sotto il centro: ritorno.",
+            "reads": "La bilia bianca finisce con cinque settimi della sua velocità dopo l’urto e due settimi di quanto le darebbe il suo effetto, qualunque sia il panno (Alciatore, TP A.4; Coriolis 1835): tan θ = 5v·sin φ·cos φ/(5v·sin² φ − 2Rω).",
+            "why": "Verifica una bilia bianca col ritorno, che torna indietro: a 109,11° dalla sua linea."
+          },
+          "roll": {
+            "title": "Finché rotola: 49,95 cm",
+            "setting": "Un colpo pieno a 2 m/s, panno 0,2: la bilia colorata parte a 2 m/s senza effetto, come una bilia colpita al centro.",
+            "reads": "Una bilia che scivola senza effetto rotola dopo d = 12·v²/(49·μ·g) (Alciatore, TP 4.1; in Coriolis 24/49·W₀²/(2fg)).",
+            "why": "Verifica quanto scivola la bilia colorata della pagina prima di rotolare: 49,95 cm."
+          },
+          "bend": {
+            "title": "La fine della parabola: 0,2523 s",
+            "setting": "L’inizio della pagina: un colpo a mezza bilia, rotolando, 2 m/s, panno 0,2.",
+            "reads": "Lo strisciamento mantiene la sua direzione, quindi il percorso è una parabola (Coriolis 1835) per Δt = 2u₀/(7μg); per una bilia bianca che rotola Δt = (2v·sin φ/(7μg))·√(cos² φ + (sin φ − 1/sin φ)²) (Alciatore, TP A.4).",
+            "why": "Verifica dove il percorso calcolato smette di curvare, letto dalle sole sue posizioni: 0,2523 s dopo l’urto."
+          }
+        }
+      },
+      "symbols": {
+        "billiards_phi": "angolo di taglio",
+        "billiards_theta": "angolo della bilia bianca rispetto alla sua linea quando rotola",
+        "billiards_f": "frazione di bilia colpita",
+        "billiards_v": "velocità della bilia bianca all’urto",
+        "billiards_vC": "velocità della bilia bianca dopo l’urto",
+        "billiards_vO": "velocità della bilia colorata dopo l’urto",
+        "billiards_R": "raggio della bilia",
+        "billiards_omega": "rotazione della bilia bianca, attorno all’asse trasversale alla sua linea",
+        "billiards_omega0": "rotazione subito dopo l’urto",
+        "billiards_r": "dal punto di contatto fino al centro",
+        "billiards_mu": "attrito radente tra bilia e panno",
+        "billiards_d": "distanza finché rotola",
+        "billiards_dt": "per quanto tempo il percorso curva",
+        "billiards_u0": "strisciamento del punto di contatto dopo l’urto",
+        "billiards_vf": "velocità quando rotola",
+        "billiards_v0": "velocità dopo l’urto"
+      }
+    }
+  }
+}

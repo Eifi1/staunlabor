@@ -1,0 +1,125 @@
+[
+ {
+  "key": "locked",
+  "unit": "",
+  "expected": 2790.0,
+  "measured": 2790.0,
+  "deviation": 0.0,
+  "tolerance": 1e-09,
+  "derived": false,
+  "setting": {
+   "p": 61.0,
+   "q": 53.0,
+   "m": 65.0,
+   "key": "secret"
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “RSA cryptosystem”, §Example",
+    "url": "https://en.wikipedia.org/wiki/RSA_cryptosystem",
+    "quote": "Choose two distinct prime numbers, such as p = 61 and q = 53. … The public key is (n = 3233, e = 17). … For instance, in order to encrypt m = 65, one calculates c = 65^17 mod 3233 = 2790."
+   }
+  ]
+ },
+ {
+  "key": "secret",
+  "unit": "",
+  "expected": 413.0,
+  "measured": 413.0,
+  "deviation": 0.0,
+  "tolerance": 1e-09,
+  "derived": false,
+  "setting": {
+   "p": 61.0,
+   "q": 53.0,
+   "m": 65.0,
+   "key": "secret"
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “RSA cryptosystem”, §Example",
+    "url": "https://en.wikipedia.org/wiki/RSA_cryptosystem",
+    "quote": "Compute the Carmichael's totient function of the product as λ(n) = lcm(p − 1, q − 1) giving λ(3233) = lcm(60, 52) = 780. … Compute d, the modular multiplicative inverse of e (mod λ(n)), yielding d = 413, as 1 = (17 × 413) mod 780."
+   }
+  ]
+ },
+ {
+  "key": "greek",
+  "unit": "",
+  "expected": 948.0,
+  "measured": 948.0,
+  "deviation": 0.0,
+  "tolerance": 1e-09,
+  "derived": false,
+  "setting": {
+   "p": 47.0,
+   "q": 59.0,
+   "m": 920.0,
+   "key": "secret"
+  },
+  "sources": [
+   {
+    "cite": "R. L. Rivest, A. Shamir, L. Adleman, “A Method for Obtaining Digital Signatures and Public-Key Cryptosystems”, Commun. ACM 21, 120 (1978), §VIII A Small Example",
+    "url": "https://people.csail.mit.edu/rivest/Rsapaper.pdf",
+    "quote": "Consider the case p = 47, q = 59, n = p · q = 47 · 59 = 2773, and d = 157. … Since e = 10001 in binary, the first block (M = 920) is enciphered: M^17 = (((((1)^2 · M)^2)^2)^2)^2 · M = 948 (mod 2773)."
+   }
+  ]
+ },
+ {
+  "key": "burglar",
+  "unit": "",
+  "expected": 499990.0,
+  "measured": 499990.0,
+  "deviation": 0.0,
+  "tolerance": 1e-09,
+  "derived": true,
+  "setting": {
+   "digits": 12.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Trial division”, §Speed",
+    "url": "https://en.wikipedia.org/wiki/Trial_division",
+    "quote": "If instead a variant is used without primality testing, but simply dividing by every odd number less than the square root of n, prime or not, it can take up to about: √n ≈ 2^(ν/2)"
+   }
+  ]
+ },
+ {
+  "key": "owner",
+  "unit": "",
+  "expected": 1328.0,
+  "measured": 1328.0,
+  "deviation": 0.0,
+  "tolerance": 1e-09,
+  "derived": true,
+  "setting": {
+   "length": 200.0
+  },
+  "sources": [
+   {
+    "cite": "R. L. Rivest, A. Shamir, L. Adleman, “A Method for Obtaining Digital Signatures and Public-Key Cryptosystems”, Commun. ACM 21, 120 (1978), §VII A How to Encrypt and Decrypt Efficiently",
+    "url": "https://people.csail.mit.edu/rivest/Rsapaper.pdf",
+    "quote": "Computing M^e (mod n) requires at most 2 · log2(e) multiplications and 2 · log2(e) divisions using the following procedure (decryption can be performed similarly using d instead of e)"
+   }
+  ]
+ },
+ {
+  "key": "table",
+  "unit": "a",
+  "expected": 74.0,
+  "measured": 74.1988696561,
+  "deviation": 0.00268742778572,
+  "tolerance": 0.007,
+  "derived": false,
+  "setting": {
+   "length": 100.0
+  },
+  "sources": [
+   {
+    "cite": "R. L. Rivest, A. Shamir, L. Adleman, “A Method for Obtaining Digital Signatures and Public-Key Cryptosystems”, Commun. ACM 21, 120 (1978), §IX A Factoring n",
+    "url": "https://people.csail.mit.edu/rivest/Rsapaper.pdf",
+    "quote": "The fastest factoring algorithm known to the authors is due to Richard Schroeppel (unpublished); it can factor n in approximately exp √(ln(n) · ln(ln(n))) … steps (here ln denotes the natural logarithm function). Table 1 gives the number of operations needed to factor n with Schroeppel's method, and the time required if each operation uses one microsecond, for various lengths of the number n (in decimal digits). … 100 [digits] 2.3 × 10^15 [operations] 74 years"
+   }
+  ]
+ }
+]

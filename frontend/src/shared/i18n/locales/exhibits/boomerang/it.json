@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "boomerang": {
+      "at": {
+        "wood": "Un boomerang si lancia quasi in piedi, non piatto come un frisbee, e con una rotazione veloce. Curva a sinistra, lungo la strada si inclina sempre di più e alla fine torna alla mano planando. Per i mancini ne esiste uno speculare.",
+        "origin": "La parola viene da una lingua aborigena della regione di Sydney; i Dharawal chiamavano così il legno da lancio che ritorna. La maggior parte dei legni da caccia dei popoli aborigeni non tornava. Volava diritto.",
+        "you": "Qui lanciate una croce di due ali, di 70 g e larga 30 cm. Scegliete velocità, rotazione e inclinazione. La traiettoria è calcolata, con un modello semplice e senza vento."
+      },
+      "view_flight": "Il lancio dall’alto e di lato, e il boomerang da dietro",
+      "view_lean": "Quanto è inclinato il boomerang nel corso del volo",
+      "view_trick": "Il boomerang che ruota visto di lato e il suo cerchio dall’alto",
+      "play": {
+        "title": "Lanciate",
+        "hint": "Spostate un cursore e il lancio ricomincia. Provate che cosa impedisce al boomerang di tornare.",
+        "good": "Buon lancio",
+        "flat": "Piatto",
+        "slack": "Poca rotazione",
+        "stick": "Senza profilo alare",
+        "speed": "Velocità",
+        "speed_hint": "Quanto veloce il boomerang lascia la mano. Per confronto: 20 m/s sono 72 km/h.",
+        "spin": "Rotazione",
+        "spin_hint": "Giri al secondo al lancio.",
+        "lean": "Inclinazione al lancio",
+        "lean_hint": "0° è in piedi, 90° è piatto. La punta in alto si inclina verso l’esterno, lontano dalla testa.",
+        "climb": "Verso l’alto",
+        "climb_hint": "Di quanto si lancia sopra l’orizzontale.",
+        "mass": "Massa",
+        "mass_hint": "I boomerang sportivi pesano per lo più da 70 a 110 g. Più pesante significa un cerchio più grande.",
+        "lift": "Coefficiente di portanza",
+        "lift_hint": "Quanto portano le ali, riferito a tutto il cerchio che spazzano. 0 è un bastone senza profilo alare. Lo 0,2 iniziale è scelto, non misurato.",
+        "far_tile": "Distanza massima",
+        "high_tile": "Altezza massima",
+        "radius_tile": "Raggio del cerchio",
+        "no_circle": "Senza profilo alare, niente cerchio.",
+        "circle_spin_tile": "Rotazione per il cerchio",
+        "lift_tile": "Portanza al lancio",
+        "lift_note": "Peso: {{weight}} N",
+        "top_tile": "Aria alla punta in alto",
+        "top_note": "A quella in basso: {{bottom}} m/s",
+        "caption": "A sinistra il lancio va verso l’alto del disegno, di lato verso destra. Il cerchio tratteggiato è la vostra portata, 2 m. Il boomerang è disegnato più grande e qui gira molto più lentamente che nel calcolo; il tempo è reale.",
+        "status": {
+          "caught": "Torna: dopo {{t}} s è a portata di mano, inclinato di {{lean}}°. Al massimo era a {{far}} m.",
+          "landed": "Non torna: dopo {{t}} s è a terra, a {{miss}} m da voi.",
+          "aloft": "Dopo {{t}} s vola ancora, a {{miss}} m da voi. Qui finisce il calcolo."
+        }
+      },
+      "scene": {
+        "above": "Dall’alto",
+        "side": "Di lato",
+        "behind": "Da dietro: inclinato di {{lean}}°",
+        "grid": "Griglia: {{every}} m",
+        "lift": "Portanza",
+        "weight": "Peso"
+      },
+      "chart": {
+        "caption": "L’inclinazione dal lancio alla fine: 0° in piedi, 90° piatto. Sotto 0° il lato che porta guarda in basso.",
+        "axis": "Secondi dopo il lancio"
+      },
+      "trick": {
+        "caption": "A sinistra il boomerang vola verso destra: quanto veloce l’aria raggiunge la punta in alto e quella in basso, e quale parte della portanza dà ogni metà. A destra il suo cerchio dall’alto, senza peso né resistenza."
+      },
+      "model": {
+        "intro": "Il boomerang qui è una croce di due ali. Gira così in fretta che si può fare la media su un giro: agisce come un disco che porta. Così calcolavano anche Felix Hess, che studiò questo volo negli anni Settanta, e Hugh Hunt a Cambridge, da cui vengono le formule fino al raggio.",
+        "strip": "La portanza di un pezzetto d’ala cresce con il quadrato della velocità con cui l’aria lo raggiunge. In alto, a θ = 90°, volo e rotazione si sommano; in basso si sottraggono.",
+        "disc": "Tutti i pezzi insieme: una forza perpendicolare al disco e un momento che vuole ribaltare il bordo superiore.",
+        "disc_numbers": "A 20 m/s e 20 giri al secondo l’aria raggiunge la punta in alto a 38,8 m/s, quella in basso solo a 1,2 m/s. La metà superiore dà quindi il 92 % della portanza. In tutto sono 3,3 N, contro un peso di 0,7 N.",
+        "gyro": "La risposta di un giroscopio: il momento non lo ribalta, ma ne gira l’asse di lato, tanto più lentamente quanto più ruota.",
+        "circle": "Se l’asse gira proprio alla velocità con cui la traiettoria si curva, nasce un cerchio. Il momento cresce con velocità per rotazione. Entrambe si semplificano: il raggio dipende solo dal boomerang e dall’aria.",
+        "circle_numbers": "Per il boomerang di questa pagina sono 5,4 m, e a 20 m/s un giro dura 1,7 s. Massa doppia dà raggio doppio, portanza doppia la metà.",
+        "flick": "Perché la forza imponga proprio questo cerchio, le punte devono girare √2 volte più veloci di quanto vola il boomerang. Hunt lo chiama il colpo di polso.",
+        "flick_numbers": "A 20 m/s sarebbero 30 giri al secondo. La pagina lancia con 20. Allora il boomerang esce un po’ dalla curva, l’aria lo investe con un angolo maggiore, e porta di più.",
+        "over": "Perché si inclina? Soprattutto per il peso: il boomerang scende, la sua traiettoria punta in basso, e l’asse, che segue la traiettoria, si raddrizza. Inoltre le ali posteriori volano in aria che quelle davanti hanno già disturbato. La portanza agisce quindi un po’ davanti al centro, qui di 6 mm. Senza questi 6 mm, in questo calcolo, dopo 5,8 s sarebbe inclinato solo di 36° invece che di 50°."
+      },
+      "computed": {
+        "intro": "Nello spazio il boomerang non vola esattamente nel proprio piano. Se si muove anche di traverso, cambia l’angolo con cui l’aria raggiunge le ali, e con esso la portanza.",
+        "incidence": "La forza F di sopra, completata: se il boomerang si sposta verso il lato che porta, porta meno; se ne viene allontanato, porta di più. Il momento M cambia allo stesso modo. Questa aggiunta è ricavata per questa pagina.",
+        "system": "Tre equazioni per tutto il volo: che cosa accelera il centro, che cosa gira l’asse e che cosa frena la rotazione.",
+        "solved": "La pagina lo calcola con il metodo di Runge-Kutta ogni 5 ms, dal lancio a 1,7 m di altezza. Si ferma quando il boomerang è a terra, dopo 20 s, o quando è stato ad almeno 3 m ed è di nuovo a portata: a meno di 2 m e sotto i 2,5 m.",
+        "chosen": "Tre numeri sono scelti e non misurati: come la portanza cresce con l’angolo dell’aria (0,6), la resistenza (0,015) e quanto più avanti agisce la portanza (0,04 della lunghezza dell’ala). Insieme al coefficiente di portanza di 0,2 sono scelti in modo che un lancio normale torni. Le traiettorie sono quindi un esempio. Di questi numeri, alla regola del raggio serve solo il coefficiente di portanza.",
+        "left_out": "Tralasciato: il vento. Il solito boomerang con due bracci ad angolo, che girando porta in modo disuguale. Lo stallo, quando l’aria arriva troppo inclinata; per questo qui l’aria fa probabilmente accelerare troppo in fretta un boomerang con poca rotazione, da 10 a 31 giri al secondo in un terzo di secondo. E il fatto che l’aria raggiunge in parte da dietro le ali in basso; le formule di Hunt lo contano come se venisse da davanti."
+      },
+      "sweet": {
+        "answer": "Perché è insieme ala e giroscopio. La metà superiore gira in avanti, contro il vento del suo volo, quella inferiore all’indietro. In alto l’aria è quindi più veloce, e in alto porta di più. Una tavola si ribalterebbe. Un giroscopio cede di lato: la spinta in alto fa effetto solo un quarto di giro dopo, davanti. Così il bordo anteriore gira a sinistra, la portanza continua a tirare verso il centro e la traiettoria si chiude in un cerchio.",
+        "circle": "La cosa sorprendente: lanciarlo più forte non lo porta quasi più lontano. Con la velocità cresce anche ciò che lo fa girare, e nel modello più semplice il cerchio resta esattamente uguale. Con peso e resistenza vale ancora all’incirca: a 12 m/s il boomerang arriva qui a 10 m, a 24 m/s a 11 m. I veri boomerang sportivi arrivano per lo più a 20–40 m; questo descrive un cerchio più stretto.",
+        "needs": "Se manca una cosa, non torna. In questo modello, lanciato piatto, sale a 9 m e atterra a 9 m di distanza. Con soli 10 giri al secondo è a terra dopo 7 m. Senza profilo alare resta un bastone che cade a 16 m dopo 0,9 s."
+      },
+      "symbols": {
+        "dF": "portanza di un pezzo d’ala",
+        "rho": "densità dell’aria, 1,225",
+        "C": "coefficiente di portanza, riferito all’area del cerchio",
+        "U": "velocità dell’aria in quel punto",
+        "dA": "area del pezzo",
+        "V": "velocità del volo",
+        "theta": "angolo dell’ala nella rotazione, 90° è in alto",
+        "omega": "velocità di rotazione",
+        "r": "distanza dal centro",
+        "F": "portanza, perpendicolare al disco",
+        "M": "momento che vuole ribaltare il bordo superiore",
+        "a": "lunghezza di un’ala dal centro alla punta, 0,15",
+        "J": "momento d’inerzia della croce",
+        "Omega": "quanto veloce l’asse gira di lato",
+        "m": "massa",
+        "R": "raggio del cerchio",
+        "tip": "velocità delle punte dovuta alla rotazione",
+        "u": "velocità nel piano del disco",
+        "w": "velocità di traverso, verso il lato che porta",
+        "S": "quanto cresce il coefficiente di portanza con l’angolo dell’aria, 0,6 per radiante",
+        "v": "velocità del centro; con un punto, la sua variazione",
+        "nn": "direzione dell’asse, verso il lato che porta",
+        "e": "direzione del volo nel piano del disco",
+        "D": "resistenza dell’aria",
+        "g": "accelerazione di gravità, verso il basso",
+        "eps": "quanto davanti al centro agisce la portanza, come frazione di a, 0,04",
+        "Q": "momento che frena la rotazione"
+      }
+    },
+    "checks": {
+      "cases": {
+        "boomerang": {
+          "radius": {
+            "title": "Il raggio del cerchio: 5,39 m",
+            "setting": "Il lancio iniziale: 70 g, coefficiente di portanza 0,2.",
+            "reads": "L’equazione 7 di Hunt, calcolata a mano con il momento d’inerzia di una croce.",
+            "why": "Verifica la regola su cui poggia la pagina. Si confronta la casella «Raggio del cerchio»."
+          },
+          "any_throw": {
+            "title": "Metà velocità, stesso cerchio",
+            "setting": "Lo stesso boomerang a 10 m/s e 30 giri al secondo.",
+            "reads": "Hunt: il raggio non dipende né dalla rotazione né dalla velocità. Restano quindi 5,39 m.",
+            "why": "Verifica che la pagina non mostri solo la formula finita: la velocità è divisa per la rotazione dell’asse, che risulta da portanza e rotazione."
+          },
+          "lift": {
+            "title": "La portanza al lancio: 3,27 N",
+            "setting": "20 m/s e 20 giri al secondo, 70 g.",
+            "reads": "L’equazione 5 di Hunt, calcolata a mano.",
+            "why": "Verifica la forza che tira il boomerang nella curva."
+          },
+          "flick": {
+            "title": "La rotazione per il cerchio perfetto",
+            "setting": "15 m/s.",
+            "reads": "L’equazione 8 di Hunt: le punte girano √2 volte più veloci di quanto vola il boomerang.",
+            "why": "Verifica la casella «Rotazione per il cerchio»: 22,5 giri al secondo."
+          },
+          "strips": {
+            "title": "Un volo intero, pezzo d’ala per pezzo d’ala",
+            "setting": "Un boomerang pesante di 120 g, che non torna.",
+            "reads": "Portanza e resistenza di 48 pezzi d’ala, calcolate una per una e sommate, di nuovo a ogni passo di tempo, fino a terra.",
+            "why": "Verifica le formule mediate con la loro aggiunta e il volo calcolato. Si confronta la distanza massima, 13,1 m.",
+            "step": "Forza e momento sommati come frecce nello spazio, il momento angolare portato avanti come freccia, passo di 5 ms."
+          }
+        }
+      },
+      "symbols": {
+        "boomerang_R": "raggio del cerchio",
+        "boomerang_J": "momento d’inerzia della croce",
+        "boomerang_rho": "densità dell’aria",
+        "boomerang_C": "coefficiente di portanza",
+        "boomerang_a": "lunghezza di un’ala",
+        "boomerang_m": "massa",
+        "boomerang_V": "velocità del volo",
+        "boomerang_Omega": "quanto veloce l’asse gira di lato",
+        "boomerang_F": "portanza",
+        "boomerang_omega": "velocità di rotazione",
+        "boomerang_n": "giri al secondo",
+        "boomerang_dF": "portanza di un pezzo d’ala",
+        "boomerang_U": "velocità dell’aria in quel punto",
+        "boomerang_dA": "area del pezzo"
+      }
+    }
+  }
+}

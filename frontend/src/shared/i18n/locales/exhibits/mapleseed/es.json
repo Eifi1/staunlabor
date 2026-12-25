@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "mapleseed": {
+      "at": {
+        "seed": "Una semilla de arce tiene una nuez pesada y una sola ala delgada. Al soltarla, primero simplemente cae. Al cabo de un instante empieza a girar, sin motor alguno, y desde entonces baja más o menos a paso de peatón.",
+        "you": "Aquí caen del árbol dos semillas iguales, una junto a otra. Una gira. La otra es solo imaginada: se queda plana y no gira. Usted elige el peso, el ala, el árbol y el viento."
+      },
+      "view_scene": "Dos semillas caen de un árbol, una gira y la otra va plana; sus recorridos hasta el suelo",
+      "view_wing": "La semilla desde arriba: el círculo de la punta y el ala, impulsada por dentro, frenada por fuera",
+      "view_start": "La velocidad de caída de ambas semillas en los primeros instantes tras soltarlas",
+      "view_trick": "El efecto de giro del aire a lo largo del ala: por dentro impulsa, por fuera frena, ambas áreas son iguales",
+      "scene": {
+        "time": "{{t}} s, mostrado ×{{pace}}",
+        "spinning": "girando",
+        "flat": "plana"
+      },
+      "wing": {
+        "drives": "por dentro, el aire impulsa el ala",
+        "holds": "por fuera, lo frena",
+        "caption": "Vista desde arriba. El círculo es el recorrido de la punta del ala. Su centro es el centro de masas, que está cerca de la nuez."
+      },
+      "chart": {
+        "speed": "velocidad de caída, m/s",
+        "foot": "tiempo desde que se suelta, s",
+        "caption": "El comienzo de la caída. Al principio ambas caen casi igual. Luego el giro surte efecto y una de las semillas vuelve a frenar."
+      },
+      "trick": {
+        "drives": "impulsa",
+        "holds": "frena",
+        "up": "efecto de giro del aire",
+        "foot": "lugar en el ala, del eje (0) a la punta (100 %)",
+        "caption": "Las dos áreas son iguales. Por eso el giro ni se acelera ni se frena."
+      },
+      "play": {
+        "title": "Deje caer dos semillas",
+        "hint": "¿Qué semilla llega más lejos? Después haga el árbol muy bajo: ¿alcanza aún la altura para ponerse a girar?",
+        "caption": "Las semillas están dibujadas demasiado grandes, y la altura y la distancia tienen cada una su escala. El giro se dibuja uniforme y diez veces más lento.",
+        "natural": "Arce real",
+        "printed": "Copia impresa en 3D",
+        "time": "Tiempo desde que se suelta",
+        "time_hint": "Detiene la caída y la mueve a mano.",
+        "mass": "Peso de la semilla",
+        "mass_hint": "En el modelo, una semilla más pesada cae claramente más rápido. Las reales compensan una parte.",
+        "area": "Superficie de la semilla",
+        "area_hint": "Nuez y ala juntas, vistas desde arriba.",
+        "length": "Longitud de la semilla",
+        "length_hint": "Con la misma superficie, en este modelo la longitud solo cambia la rapidez del giro, no la de la caída.",
+        "height": "Altura sobre el suelo",
+        "wind": "Viento",
+        "wind_hint": "Igual a cualquier altura.",
+        "sink": "Velocidad de caída, girando",
+        "flat": "Velocidad de caída, plana",
+        "turns": "Vueltas por segundo",
+        "tip": "Velocidad de la punta",
+        "settled": "Recorrido hasta girar de forma estable",
+        "settled_note": "antes, hasta {{v}} m/s",
+        "air": "Tiempo en el aire",
+        "drift": "Distancia con el viento",
+        "flat_note": "plana: {{v}} {{unit}}",
+        "circle": "Parte de su círculo que cubre la semilla",
+        "status": {
+          "starting": "Tras {{t}} s: {{v}} m/s y {{n}} vueltas por segundo. La semilla aún no se ha estabilizado.",
+          "steady": "La semilla que gira cae a {{v}} m/s: con {{n}} vueltas por segundo, el aire sostiene su peso.",
+          "flat_down": "La semilla plana llegó al suelo {{u}} s después de la salida. La que gira está aún a {{h}} m de altura.",
+          "first_down": "La semilla que gira ya está abajo y la plana aún no: desde tan poca altura, el giro llegó tarde.",
+          "landed": "La semilla que gira estuvo {{t}} s en el aire y llegó a {{m}} m; la plana, {{u}} s y {{w}} m.",
+          "too_low": "Poca altura: la semilla no llegó a girar de forma estable. Estuvo {{t}} s en el aire; la plana, {{u}} s."
+        }
+      },
+      "sweet": {
+        "why": "La semilla gira porque su peso está en un extremo. Gira alrededor de su centro de masas, que está cerca de la nuez. Así, casi toda el ala sobresale hacia un lado. Al caer, el aire viene de abajo. No solo empuja el ala hacia arriba, sino también un poco hacia delante, y eso la lleva en círculo.",
+        "balance": "Aun así, no gira cada vez más rápido. En este modelo, el aire solo impulsa el 72 % interior del ala. Más afuera, el ala va tan rápida que el aire la frena. Pronto ambos efectos se anulan y el giro se mantiene.",
+        "brake": "Y el giro frena la caída. La punta del ala encuentra el aire 2,7 veces más rápido de lo que cae la semilla, y con el mismo ángulo el empuje crecería con el cuadrado de eso. Por eso, en este modelo la mitad exterior sostiene el 78 % del peso. Una hoja plana y quieta tendría que ser 2,3 veces mayor para frenar igual.",
+        "tree": "Eso ayuda al árbol. En este modelo, desde 18 m de altura la semilla que gira tarda 17 segundos; la plana, 11. Con un viento de 3 m/s cae a 44 m en lugar de 29."
+      },
+      "model": {
+        "intro": "Cuando la semilla cae de forma estable, el aire la sostiene: su fuerza hacia arriba es igual al peso. Lo bien que frena se resume en un solo número, el factor de descenso.",
+        "steady": "La velocidad de caída depende del peso por superficie. El doble de peso significa aquí 1,41 veces más rápido. La fórmula es de Lentink y otros (2009). Para el arce real se halló un factor de descenso de unos 3.",
+        "wing": "¿De dónde sale el 3? El modelo corta el ala en tiras estrechas. Cada una encuentra el aire desde abajo, porque la semilla cae, y de frente, porque gira.",
+        "speed": "Cuanto más afuera está la tira, más rápido le llega el aire.",
+        "forces": "Perpendicular al aire que llega actúa la sustentación; en su dirección, la resistencia. La sustentación levanta la tira y tira de ella hacia delante; la resistencia también la levanta, pero la retiene.",
+        "zero": "Si el giro se mantiene, impulso y freno se anulan a lo largo de toda el ala. El lugar donde uno pasa al otro queda entonces al 72 % del camino hacia la punta.",
+        "fitted": "Los números de sustentación y resistencia, 0,88 y 0,49, no están medidos. Se eligieron para que cuadren dos valores medidos: el factor de descenso 3 y una punta con unas 2,5 veces la velocidad de caída. Ese número está redondeado y vale para semillas naturales e impresas juntas; el arce real por sí solo dio 2,9. La semilla debe su gran sustentación a un pequeño remolino que se mantiene quieto sobre el borde delantero del ala. Lentink y otros lo midieron en modelos ampliados y lo confirmaron en semillas reales.",
+        "real": "Medido, el arce real caía a 1,10 ± 0,24 m/s y giraba unas 13 veces por segundo. El modelo da 1,07 m/s y 10,5 vueltas. Gira más despacio sobre todo porque toma 2,5 para la punta en lugar de 2,9. En un punto las semillas reales lo hacen mejor: cargadas con cera, giraban más rápido y más planas. La regla hallada, un promedio de cuatro especies de arce, da para el doble de peso solo 1,09 veces la velocidad. Según la especie, seguían girando hasta con 1,3 a 2,25 veces su peso.",
+        "drift": "El viento arrastra la semilla mientras está en el aire. De media se midió el 87 % de la velocidad del viento, con una gran dispersión de ± 39 puntos porcentuales. Para la semilla plana, la página supone el mismo número.",
+        "to_windturbine": "También un aerogenerador gira por alas a las que el aire llega en oblicuo. Cuánto puede quitarle al viento lo muestra:",
+        "to_parachute": "El mismo equilibrio entre aire y peso, con un paracaídas:"
+      },
+      "computed": {
+        "steps": "La caída estable tiene fórmulas cerradas: las sumas de todas las tiras se calculan de forma exacta. Solo el comienzo necesita pequeños pasos de tiempo, con la regla de Runge y Kutta. La velocidad de caída y el giro cambian a la vez.",
+        "system": "Lo que queda del peso acelera la semilla; lo que queda del impulso acelera su giro. El momento de inercia se deduce de dónde está el centro de masas, al 28,5 % de la longitud desde el extremo pesado: la página imagina la nuez como un punto al final de un ala uniforme.",
+        "start": "Así, en el modelo la semilla cae primero a hasta 1,69 m/s. Tras 0,7 s y 0,86 m, la velocidad y el giro difieren como mucho un 5 % de sus valores estables. Se observó una transición de alrededor de 1 m. En los primeros instantes, cuando el aire da de plano en el ala, el modelo es aproximado.",
+        "flat": "La semilla plana es una placa perpendicular al aire. Su coeficiente de resistencia es 1,28, según una tabla de la NASA. Una semilla real que no girase no se quedaría así: pesa en un extremo y se volcaría.",
+        "left_out": "Se omiten el cono plano que describe el ala al girar, cómo se ajusta sola su inclinación, la corriente descendente de la semilla como flujo propio y las ráfagas y remolinos del viento."
+      },
+      "symbols": {
+        "v": "velocidad de caída",
+        "m": "masa de la semilla",
+        "g": "aceleración de la gravedad, 9,81 m/s²",
+        "rho": "densidad del aire, 1,22 kg/m³",
+        "S": "superficie de la semilla",
+        "f": "factor de descenso, unos 3",
+        "Omega": "velocidad de giro en radianes",
+        "R": "distancia de la punta al eje",
+        "Cw": "arrastre por el viento, 0,87",
+        "w": "velocidad del viento",
+        "d": "distancia con el viento",
+        "r": "distancia de la tira al eje",
+        "u": "velocidad con que el aire llega a la tira",
+        "I": "momento de inercia de la semilla",
+        "T": "fuerza del aire hacia arriba",
+        "Q": "momento de giro del aire",
+        "t": "tiempo",
+        "tf": "tiempo en el aire",
+        "c": "anchura del ala del modelo",
+        "CL": "coeficiente de sustentación, 0,88",
+        "CD": "coeficiente de resistencia, 0,49",
+        "r0": "lugar hasta el que el aire impulsa"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "mapleseed_v": "velocidad de caída",
+        "mapleseed_m": "masa de la semilla",
+        "mapleseed_g": "aceleración de la gravedad, 9,81 m/s²",
+        "mapleseed_rho": "densidad del aire, 1,22 kg/m³",
+        "mapleseed_S": "superficie de la semilla",
+        "mapleseed_f": "factor de descenso, unos 3",
+        "mapleseed_Omega": "velocidad de giro en radianes",
+        "mapleseed_R": "distancia de la punta al eje",
+        "mapleseed_Cw": "arrastre por el viento, 0,87",
+        "mapleseed_w": "velocidad del viento",
+        "mapleseed_d": "distancia con el viento",
+        "mapleseed_h": "altura sobre el suelo",
+        "mapleseed_z": "distancia caída hasta la bajada estable",
+        "mapleseed_n": "vueltas por segundo",
+        "mapleseed_s": "lugar en el ala: 0 en el eje, 1 en la punta",
+        "mapleseed_s0": "lugar hasta el que el aire impulsa",
+        "mapleseed_Cp": "coeficiente de resistencia de la placa, 1,28",
+        "mapleseed_q": "peso por superficie"
+      },
+      "cases": {
+        "mapleseed": {
+          "sink": {
+            "title": "Arce real: 1,07 m/s",
+            "setting": "102,4 mg, 4,81 cm², es decir, 2,09 N/m².",
+            "reads": "La velocidad de caída según la fórmula de Lentink, con el factor de descenso 3.",
+            "why": "Comprueba la caída estable. Se midieron 1,10 ± 0,24 m/s."
+          },
+          "printed": {
+            "title": "La semilla impresa: 14,9 vueltas por segundo",
+            "setting": "183,6 mg, 5,66 cm², 5 cm de largo.",
+            "reads": "Las vueltas a partir de la velocidad de la punta; se compara con la medición, 93,7 ± 14,4 rad/s.",
+            "why": "Comprueba el giro en otra semilla más pesada. Se permite la dispersión de la medición, un 15 %."
+          },
+          "drift": {
+            "title": "Desde el árbol: a 44 m",
+            "setting": "Arce real desde 18 m de altura, viento de 3 m/s.",
+            "reads": "La distancia como tiempo de caída por el 87 % del viento.",
+            "why": "Comprueba tiempo y distancia. La fórmula supone una caída estable desde el principio; el modelo parte del reposo. Por eso se permite un 1 %."
+          },
+          "start": {
+            "title": "Hasta girar de forma estable: alrededor de 1 m",
+            "setting": "Arce real desde 18 m de altura, soltado en reposo.",
+            "reads": "El recorrido tras el cual velocidad y giro son estables al 5 %; se compara con la observación.",
+            "why": "Comprueba el comienzo de la caída. «Alrededor de 1 m» es un dato aproximado y el 5 % es elección nuestra. Por eso se permite un 25 %."
+          },
+          "balance": {
+            "title": "Impulso hasta el 72 % del ala",
+            "setting": "Arce real, la punta 2,5 veces más rápida que la caída.",
+            "reads": "El lugar donde el impulso pasa a freno, sumado con 20 000 tiras.",
+            "why": "Comprueba que el giro realmente se mantiene: impulso y freno deben anularse.",
+            "step": "Cada tira hace girar con s · u · (C_L − C_D · 2,5 s), donde u es la velocidad del aire allí. La suma de todas las tiras debe ser cero. Eso fija la razón entre C_L y C_D y, con ella, el lugar s₀ donde el paréntesis es cero."
+          },
+          "flat": {
+            "title": "Plana y sin girar: 1,64 m/s",
+            "setting": "Arce real, 102,4 mg, 4,8 cm².",
+            "reads": "La velocidad de caída de una placa perpendicular al aire, tan pesada y grande como la semilla.",
+            "why": "Comprueba la comparación con la que la página mide lo que aporta el giro.",
+            "step": "En la caída estable, la fuerza del aire sobre la placa, ½ · ρ · v² · S · 1,28, es igual al peso m · g. Despejando v se obtiene la fórmula."
+          }
+        }
+      }
+    }
+  }
+}

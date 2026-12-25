@@ -11,7 +11,7 @@ rounded figure, so its field is met to a hundredth. Of ISO/IEC 14443-2 itself on
 print of it was read.
 
 There is no time loop: the page draws the browser port (``simulate/rfid.ts``), held to this engine by
-``engine-cases.json``. The expected values are the sources' formulas worked out here, never the engine's functions.
+``simulate/cases``. The expected values are the sources' formulas worked out here, never the engine's functions.
 """
 
 from __future__ import annotations

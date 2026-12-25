@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "windturbine": {
+      "at": {
+        "wheel": "Ein Rad steht im Wind, von der Seite gesehen. Der Wind kommt von links; die farbigen Punkte sind die Luft, die durch das Rad geht, die grauen die Luft, die an ihm vorbeigeht.",
+        "brake": "Das Rad holt seine Leistung aus dem Tempo der Luft: Es bremst sie. Sie stellen ein, wie viel vom Wind weit hinter dem Rad übrig bleibt.",
+        "tube": "Bremsen Sie stärker, gibt jeder Kubikmeter mehr her. Aber gebremste Luft braucht mehr Platz: Der Schlauch wird hinten weiter und vorn enger, und mehr Wind geht aussen herum."
+      },
+      "view_scene": "Das Windrad von der Seite, die Luft durch das Rad und um es herum, und die Aufteilung des Windes als Balken",
+      "view_chart": "Leistung pro Quadratmeter Radfläche, je nach Wind",
+      "view_trick": "Was durchkommt, was es abgibt und was das Rad fängt, je nach Rest des Windes",
+      "play": {
+        "title": "Den Wind bremsen",
+        "hint": "Stellen Sie ein, wie viel vom Wind hinter dem Rad übrig bleibt, und suchen Sie die Einstellung, bei der das Rad am meisten fängt.",
+        "caption": "Der Balken teilt den Wind auf, der ohne Rad durch dessen Kreis ginge. Das Rad ist hier das ideale Rad der Rechnung. Gezeichnet ist es immer gleich gross, und die Luft läuft schneller als in Wirklichkeit.",
+        "best": "Am besten bremsen",
+        "rest": "Wind, der übrig bleibt",
+        "rest_hint": "Das Tempo der Luft weit hinter dem Rad, gemessen am Wind davor. 100 % heisst: nicht gebremst.",
+        "wind": "Wind",
+        "wind_hint": "Vor dem Rad. Die Marken: 8 m/s und das Doppelte davon.",
+        "diameter": "Durchmesser",
+        "diameter_hint": "Die Marke bei 126 m ist die Referenzanlage, ein veröffentlichter Entwurf für 5 MW. Andere Grössen sind gleich gebaut angenommen, mit gleicher Leistung pro Quadratmeter.",
+        "mean": "Wind im Jahresmittel",
+        "mean_hint": "Nur für den Jahresertrag. Wie oft es schwächer und stärker weht, ist angenommen (Rayleigh-Verteilung).",
+        "ahead": "vor dem Rad",
+        "at_wheel": "am Rad, {{m}} m",
+        "behind": "weit dahinter",
+        "share": {
+          "caught": "gefangen",
+          "left": "zieht weiter",
+          "round": "aussen herum",
+          "most": "höchstens"
+        },
+        "status": {
+          "free": "Das Rad bremst nicht: Aller Wind geht durch, und es fängt nichts.",
+          "gentle": "Sanft gebremst: {{through}} % des Windes gehen durch das Rad, geben aber nur {{given}} % ihrer Energie ab. Gefangen: {{caught}} %.",
+          "best": "Besser geht es in diesem Modell nicht: {{through}} % des Windes gehen durch das Rad und geben {{given}} % ihrer Energie ab. Gefangen: {{caught}} %.",
+          "hard": "Zu stark gebremst: Was durchkommt, gibt {{given}} % seiner Energie ab, aber {{round}} % des Windes gehen aussen herum. Gefangen: {{caught}} %."
+        },
+        "wind_tile": "Im Wind durch diesen Kreis",
+        "caught_tile": "Fängt das ideale Rad jetzt",
+        "best_tile": "Fängt es höchstens",
+        "machine_tile": "Strom der Referenzanlage",
+        "machine_off": "Sie steht: Sie läuft nur zwischen 3 und 25 m/s.",
+        "year_tile": "Strom im Jahr",
+        "capacity_tile": "Anteil eines Jahres unter Volllast",
+        "even_tile": "Strom im Jahr, wehte es immer gleich"
+      },
+      "chart": {
+        "caption": "Die Kurven: die Leistung im Wind, das Höchste, was ein ideales Rad davon fängt, und der Strom der Referenzanlage. Die Punkte: das ideale Rad, wie Sie es bremsen (der Punkt fehlt, wenn er über den Rand hinausginge), und die Anlage.",
+        "wind_line": "im Wind",
+        "best_line": "höchstens 59.3 %",
+        "machine_line": "Referenzanlage",
+        "axis_wind": "Wind (m/s)",
+        "axis_power": "W pro m²"
+      },
+      "trick": {
+        "caption": "Von links nach rechts bremst das Rad immer weniger. Die eine Kurve steigt, die andere fällt; das Rad fängt ihr Produkt.",
+        "through": "Wind, der durch das Rad geht",
+        "given": "Energie, die er dabei abgibt",
+        "caught": "gefangen: beides malgenommen",
+        "axis": "Wind, der übrig bleibt"
+      },
+      "sweet": {
+        "trick": "Das Rad braucht zweierlei: viel Luft, und von ihr viel Tempo. Beides zugleich geht nicht. Luft, die langsamer weiterzieht, braucht mehr Platz, darum staut es sich vor dem Rad, und ein Teil des Windes geht aussen herum. Wer alles nehmen will, bekommt weniger Luft.",
+        "numbers": "Am besten bleibt ein Drittel des Tempos übrig. Teilt man die Leistung des Windes in 27 Teile, gehen dann 9 aussen herum, 2 ziehen mit der Luft weiter, und 16 fängt das Rad: 16/27 oder 59.3 %. Genau treffen muss man das nicht: Zwischen einem Fünftel und der Hälfte bleibt es über 56 %.",
+        "real": "Die Zahl gilt für ein einzelnes, dünnes, ideales Rad in freiem Wind. Die Referenzanlage macht im günstigsten Bereich 45.5 % zu Strom; an der Welle sind es 48.2 %, 81 % des Möglichen. Bei stärkerem Wind nimmt sie absichtlich weniger, sobald ihr Generator ausgelastet ist.",
+        "year": "Wichtiger als das letzte Prozent ist der Wind selbst: Doppelt so schneller Wind trägt achtmal so viel Leistung. Wechselnder Wind mit 6 m/s im Mittel bringt der Referenzanlage in diesem Modell darum 1.6-mal so viel Strom wie ein gleichmässiger mit 6 m/s."
+      },
+      "model": {
+        "intro": "Gedacht ist ein Rad als dünne Scheibe, die der Luft auf ihrer ganzen Fläche gleichmässig Energie entzieht, ohne Reibung und ohne sie in Drehung zu versetzen. So hat Albert Betz gerechnet; Frederick Lanchester war schon vor ihm auf dasselbe Höchstmass gekommen.",
+        "wind": "Die Leistung des Windes durch einen Kreis so gross wie das Rad. Das Tempo zählt dreimal: Doppelt so schnelle Luft trägt pro Kilogramm viermal so viel Energie, und es kommt doppelt so viel Luft.",
+        "wind_numbers": "Bei 4 m/s sind das 39 W auf jeden Quadratmeter, bei 8 m/s 314 W. Auf den Kreis von 126 m Durchmesser kommen bei 8 m/s 3.91 MW.",
+        "middle": "Kraft mal Tempo am Rad ist die Leistung, die das Rad bekommt; links steht sie aus dem Impuls, den die Luft verliert, rechts aus ihrer Energie. Beides muss gleich sein: Am Rad hat die Luft gerade das Mittel aus dem Tempo davor und dem dahinter.",
+        "share": "Der gefangene Anteil. Der erste Faktor ist die Luft, die durch das Rad geht, gemessen an der, die ohne Rad durch seinen Kreis ginge. Der zweite ist der Teil ihrer Energie, den sie abgibt.",
+        "best": "Am höchsten Punkt ist die Steigung null. Das ist bei einem Drittel der Fall: Zwei Drittel des Windes kommen durch und geben acht Neuntel ihrer Energie ab.",
+        "best_numbers": "Für das Rad von 126 m heisst das: Es fängt Luft, die weit davor durch einen Kreis von 103 m käme; weit dahinter ist ihr Schlauch 178 m weit. Von den 3.91 MW fängt es 2.32 MW.",
+        "stop": "Und wenn hinter dem Rad gar kein Wind übrig bleibt? Dann sagt die Formel noch immer 50 %, aber die stehende Luft bräuchte unendlich viel Platz. So starkes Bremsen beschreibt das Modell schlecht: Hinter einem wirklichen Rad verwirbelt die Luft dann, statt ruhig weiterzuziehen."
+      },
+      "computed": {
+        "machine_intro": "Die Referenzanlage ist ein Entwurf, den das amerikanische Forschungsinstitut NREL veröffentlicht hat, damit alle mit denselben Zahlen rechnen: 126 m Durchmesser, 5 MW, in Betrieb von 3 bis 25 m/s.",
+        "machine": "Ihr Strom: ihr bester Anteil an der Leistung des Windes, bis der Generator ausgelastet ist, und dann nicht mehr.",
+        "machine_numbers": "Mit 48.2 % an der Welle und 94.4 % davon als Strom sind es bei 8 m/s 1779 kW; in der Tabelle des NREL stehen 1771 kW. Voll ausgelastet ist sie hier ab 11.3 m/s, im Bericht ab 11.4 m/s. Bei schwachem Wind ist diese einfache Regel zu günstig: Bei 3 m/s gibt sie mehr als das Doppelte an.",
+        "often": "Wie oft der Wind wie schnell weht, wenn man nur sein Jahresmittel kennt: die Rayleigh-Verteilung. Sie ist einfacher und ungenauer als eine Messung am Ort.",
+        "year": "Der Ertrag eines Jahres: jede Windstärke mit ihrer Dauer. Geteilt durch ein Jahr unter Volllast gibt er den Anteil k. Die Seite addiert in 200 Schritten bis zur Volllast (Simpson-Regel); darüber gibt es eine geschlossene Formel.",
+        "year_numbers": "Mit 6 m/s im Mittel sind es 10.8 GWh, 25 % eines Jahres unter Volllast; wehte es immer mit 6 m/s, wären es 6.6 GWh. Mit 7 m/s im Mittel, 17 % mehr, sind es 38 % mehr Strom. Dieser Anteil hat mit den 59.3 % nichts zu tun. Zum Vergleich: Das Windrad in Haldenstein bei Chur mit 3 MW lieferte 2025 laut wind-data.ch 4.27 GWh, 16 % eines Jahres unter Volllast.",
+        "drawing": "Gezeichnet ist die Luft im Schlauch mit den drei Tempi der Rechnung; der glatte Übergang dazwischen kommt aus der Formel für einen Schlauch aus Wirbeln. Seine Weite folgt daraus, dass keine Luft verloren geht.",
+        "left_out": "Weggelassen: dass der Wind weiter oben stärker ist und in Böen kommt; dünnere Luft in der Höhe; die Form der Flügel; die Luft, die sich hinter dem Rad dreht; Nachbaranlagen, die im gebremsten Wind stehen; und Stillstand für Wartung."
+      },
+      "symbols": {
+        "PW": "Leistung des Windes durch den Kreis des Rades",
+        "rho": "Dichte der Luft, 1.225 kg/m³",
+        "A": "Fläche des Kreises, den das Rad überstreicht",
+        "v1": "Tempo des Windes vor dem Rad",
+        "v": "Tempo der Luft am Rad",
+        "v2": "Tempo der Luft weit hinter dem Rad",
+        "F": "Kraft, mit der das Rad die Luft bremst",
+        "cP": "gefangener Anteil der Windleistung",
+        "r": "Rest des Windes: Tempo weit dahinter durch Tempo davor",
+        "P": "Strom der Anlage, als Leistung",
+        "PN": "volle Leistung ihres Generators (Nennleistung)",
+        "cM": "ihr bester Anteil an der Welle, 0.482",
+        "eta": "Wirkungsgrad des Generators, 0.944",
+        "f": "Anteil des Jahres pro m/s Windtempo",
+        "mean": "Jahresmittel des Windes",
+        "E": "Ertrag eines Jahres",
+        "T": "Dauer eines Jahres",
+        "k": "Anteil eines Jahres unter Volllast"
+      }
+    },
+    "checks": {
+      "cases": {
+        "windturbine": {
+          "betz": {
+            "title": "Das Höchste: 59.3 %",
+            "setting": "Ein Drittel des Windes bleibt übrig.",
+            "reads": "Bei r = 1/3 kommen zwei Drittel der Luft durch und geben acht Neuntel ihrer Energie ab.",
+            "why": "Prüft die Grenze von Betz. Von Hand: 2/3 · 8/9 = 16/27 = 0.5926."
+          },
+          "two_thirds": {
+            "title": "Der Schlauch davor: 102.9 m",
+            "setting": "Das Rad von 126 m, am besten gebremst.",
+            "reads": "Weit vor dem Rad ist der Schlauch nur zwei Drittel so gross wie der Kreis des Rades, der Fläche nach.",
+            "why": "Prüft, wie viel Luft durch das Rad geht. Von Hand: 126 m · √(2/3) = 102.9 m."
+          },
+          "eightfold": {
+            "title": "Doppelter Wind, achtfache Leistung",
+            "setting": "25 m/s gegen 12.5 m/s.",
+            "reads": "Die Leistung des Windes wächst mit der dritten Potenz seines Tempos.",
+            "why": "Prüft die dritte Potenz. Von Hand: 2³ = 8."
+          },
+          "table": {
+            "title": "Die Tabelle des NREL bei 8 m/s: 1771 kW",
+            "setting": "Die Referenzanlage von 126 m bei 8 m/s.",
+            "reads": "Bester Anteil an der Welle mal Wirkungsgrad des Generators mal Leistung des Windes.",
+            "why": "Prüft die einfache Regel der Seite gegen die simulierte Kurve der Quelle. Die Seite rechnet 1779 kW, 0.5 % mehr."
+          },
+          "rated": {
+            "title": "Volle Leistung: ab 11.4 m/s",
+            "setting": "Die Referenzanlage bei 11.4 m/s.",
+            "reads": "Der Wind, bei dem der beste Anteil gerade die 5 MW des Generators gibt.",
+            "why": "Prüft, wo die Kurve abknickt. Die Seite rechnet 11.29 m/s, 1 % weniger: In der Nähe der vollen Leistung nimmt die Regelung im Bericht etwas weniger als den besten Anteil."
+          },
+          "year": {
+            "title": "Ein Jahr mit 6 m/s im Mittel: 24.7 % Volllast",
+            "setting": "Die Referenzanlage in Rayleigh-verteiltem Wind mit 6 m/s im Jahresmittel.",
+            "reads": "Das Integral über alle Windstärken, geschlossen gelöst mit der unvollständigen Gammafunktion.",
+            "why": "Prüft die Summe der Seite gegen einen anderen Rechenweg. Hergeleitet: Setzt man s = π/4 · (v/6)² ein, wird aus v³ mal der Verteilung die Funktion γ(5/2, s). Das gibt 0.2467.",
+            "step": "Die Quellen nennen Verteilung und Turbine, nicht den Ertrag. Mit s = π/4 · (v/6)² wird aus v³ mal Verteilung bis zur Nennleistung γ(5/2, s); darüber zählt nur, wie oft der Wind zwischen Nenn- und Abschaltwind liegt."
+          }
+        }
+      },
+      "symbols": {
+        "windturbine_cP": "gefangener Anteil der Windleistung",
+        "windturbine_r": "Rest des Windes hinter dem Rad",
+        "windturbine_d1": "Durchmesser des Schlauchs weit vor dem Rad",
+        "windturbine_d": "Durchmesser des Rades",
+        "windturbine_A1": "Fläche des Schlauchs weit vor dem Rad",
+        "windturbine_A": "Fläche des Kreises, den das Rad überstreicht",
+        "windturbine_PW": "Leistung des Windes",
+        "windturbine_P": "Strom der Anlage, als Leistung",
+        "windturbine_cM": "bester Anteil an der Welle, 0.482",
+        "windturbine_eta": "Wirkungsgrad des Generators, 0.944",
+        "windturbine_rho": "Dichte der Luft",
+        "windturbine_v1": "Tempo des Windes",
+        "windturbine_vN": "Wind, der den Generator auslastet",
+        "windturbine_PN": "volle Leistung des Generators",
+        "windturbine_k": "Anteil eines Jahres unter Volllast",
+        "windturbine_mean": "Jahresmittel des Windes",
+        "windturbine_gamma": "unvollständige Gammafunktion",
+        "windturbine_s": "Abkürzung für das Quadrat des Windtempos, am Mittel gemessen"
+      }
+    }
+  }
+}

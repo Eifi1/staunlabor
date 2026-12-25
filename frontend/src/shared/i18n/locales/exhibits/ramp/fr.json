@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "ramp": {
+      "at": {
+        "track": "Un rail en bois, légèrement incliné, et au-dessus de petites clochettes qu’on peut faire glisser le long du rail. Lâchez une bille en haut : elle roule vers le bas et frappe chaque clochette devant laquelle elle passe. Également espacées, les clochettes sonnent de plus en plus vite.",
+        "question": "Déplacez les clochettes jusqu’à ce qu’elles sonnent à une cadence régulière. Puis poussez la bille vers le haut depuis le bas : quelle cadence entendez-vous ?"
+      },
+      "view_track": "Le rail vu de côté avec {{count}} clochettes et la bille",
+      "view_odd": "La vitesse en fonction du temps par temps égaux ; dessous, le chemin de chaque temps en triangles égaux : 1, 3, 5, 7 …",
+      "play": {
+        "title": "Faire rouler la bille",
+        "hint": "Lâchez la bille en haut ou poussez-la vers le haut depuis le bas. Saisissez une clochette et faites-la glisser le long du rail. Comment les écarts doivent-ils grandir pour que les clochettes sonnent à une cadence régulière ?",
+        "caption": "Le rail de côté et à l’échelle, aussi raide qu’il l’est ; la bille et les clochettes dessinées plus grandes. Une clochette s’allume quand la bille la frappe.",
+        "release": "Lâcher",
+        "push": "Pousser en haut",
+        "count": "Clochettes",
+        "equal": "Espacer également",
+        "even": "Espacer pour une cadence régulière",
+        "angle": "Pente du rail",
+        "angle_hint": "La page commence à 2°. Plus raide, la bille roule plus vite, mais les emplacements pour une cadence régulière restent les mêmes.",
+        "sound_hint": "Chaque clochette un son pur, de C6 à D7 (pentatonique), qui s’éteint en 0,3 s (supposé). Faites rouler la bille pour l’entendre.",
+        "volume": "Volume",
+        "run": "Parcours jusqu’au pied",
+        "uneven": "Écart à une cadence régulière",
+        "momentum": "Quantité de mouvement de la bille",
+        "status": {
+          "even": "Cadence régulière : une clochette toutes les {{beat}} s.",
+          "uneven": "Cadence irrégulière : entre deux coups, de {{shortest}} s à {{longest}} s."
+        },
+        "verdict": "Comme les nombres impairs : 1 : 3 : 5 : 7 … La bille gagne la même vitesse à chaque temps ; elle parcourt donc à chaque temps un même bout de plus qu’au temps précédent. Poussée vers le haut, elle perd la même vitesse à chaque temps et sonne la même cadence à l’envers.",
+        "beat": "La cadence, espacées pour une cadence régulière",
+        "last_gap": "Dernier écart, fois le premier"
+      },
+      "chart": {
+        "place": "Chemin depuis le départ",
+        "time": "Temps",
+        "caption": "Le chemin de la bille en fonction du temps, depuis le lâcher ou la poussée : une parabole. Chaque point est un coup de clochette, de la couleur de sa clochette."
+      },
+      "table": {
+        "bell": "Clochette",
+        "place": "Position (cm)",
+        "gap": "Écart (cm)",
+        "ratio": "÷ premier",
+        "interval": "Intervalle (s)"
+      },
+      "change": {
+        "title": "Modifier le rail",
+        "hint": "La longueur du rail, une rainure au lieu d’un rail plat, une bille plus lourde.",
+        "length": "Longueur du rail",
+        "length_hint": "La page commence à 2 m. Les clochettes gardent leur part de la longueur.",
+        "groove": "Largeur de la rainure",
+        "groove_hint": "0 est un rail plat. Dans une rainure, la bille roule sur ses deux arêtes, sur un rayon plus petit : elle tourne plus vite et accélère moins. La bille fait 40 mm ; marquée, la moitié, 20 mm.",
+        "mass": "Masse de la bille",
+        "mass_hint": "La page commence à 260 g. Une bille plus lourde roule exactement de même ; seule sa quantité de mouvement grandit.",
+        "share": "Part de g·sin α",
+        "acceleration": "Accélération",
+        "run": "Parcours jusqu’au pied",
+        "foot": "Vitesse au pied",
+        "force": "Force le long du rail",
+        "momentum": "Quantité de mouvement au pied"
+      },
+      "model": {
+        "intro": "Le rail de la page mesure 2 m et est incliné de 2° ; la bille fait 4 cm et pèse 260 g. Lâchée en haut, elle gagne la même vitesse à chaque seconde : elle accélère uniformément, à 0,2445 m/s², et arrive au pied après 4,05 s.",
+        "motion": "Depuis le repos, à accélération fixe a : la vitesse croît avec le temps, le chemin avec son carré.",
+        "odd": "En des temps égaux, la bille parcourt donc des chemins qui sont comme les nombres impairs, 1 : 3 : 5 : 7. Après un temps elle a parcouru un bout, après deux quatre, après trois neuf : les carrés croissent des nombres impairs. Galilée l’a écrit en 1638, dans ses « Discorsi ».",
+        "odd_reads": "Le chemin pendant le k-ième de plusieurs intervalles de temps égaux vaut 2k − 1 fois le chemin pendant le premier.",
+        "bells": "La bille frappe une clochette située à s_k sous le départ à l’instant t_k. Six clochettes également espacées, tous les 33,3 cm, sonnent après 1,65, 2,34, 2,86, 3,30, 3,69 et 4,05 s : les intervalles rétrécissent de 1,65 s à 0,35 s. Pour une cadence régulière, elles doivent se trouver à 5,6, 22,2, 50, 88,9, 138,9 et 200 cm : elles sonnent alors toutes les 0,674 s, et leurs écarts croissent comme 1 : 3 : 5 : 7 : 9 : 11.",
+        "beat": "Quand la bille frappe la clochette située en s_k. N clochettes en L·(k/N)² sonnent à une cadence régulière, T/N ; T est le parcours entier.",
+        "rolling": "Une bille qui roule doit aussi tourner. Une part de la traction de la pente part dans sa rotation, et elle accélère moins qu’un bloc qui glisse sans frottement. Une bille pleine sur un rail plat accélère avec cinq septièmes de g·sin α.",
+        "rolling_reads": "L’accélération de la bille qui roule : la traction de la pente, partagée entre la masse de la bille et sa rotation. r_c est le rayon sur lequel elle roule, de son axe au rail ; sur un rail plat, son rayon r.",
+        "groove": "Dans une rainure plus étroite que la bille, celle-ci roule sur les deux arêtes de la rainure. Elles touchent la bille à w/2 de part et d’autre de son milieu, plus près de son axe qu’un rail plat : r_c est plus petit que r, la bille tourne plus vite et accélère moins. Dans une rainure de 20 mm, la moitié de la largeur de la bille, cela fait 15/23 = 0,652 de g·sin α au lieu de 5/7, et le parcours dure 4,23 s ; dans la rainure la plus large de la page, 36 mm, plus que 0,32. Les sources ne donnent pas cette étape ; elle est déduite ici.",
+        "groove_reads": "Le rayon sur lequel la bille roule dans la rainure : de son axe aux deux arêtes de la rainure.",
+        "push": "Poussée depuis le pied juste assez fort pour s’arrêter au départ, à 0,99 m/s, elle ralentit avec le même a. Elle parcourt la même parabole à l’envers : après 4,05 s elle est en haut, après 8,09 s de nouveau en bas. En montant elle sonne la cadence à l’envers, en descendant de nouveau à l’endroit.",
+        "push_reads": "La poussée qui porte la bille juste jusqu’au départ est la vitesse qu’elle aurait au pied, lâchée en haut. Le chemin depuis le départ est la même parabole, décalée de T.",
+        "momentum": "En termes de quantité de mouvement : la force le long du rail qui reste après la rotation, F = m·a, est partout la même, 0,064 N. Elle donne à la bille la même quantité de mouvement à chaque temps, à la cadence régulière de 0,674 s 0,043 kg·m/s chaque fois ; au pied elle a 0,26 kg·m/s. Une bille plus lourde gagne plus de quantité de mouvement, mais roule exactement de même.",
+        "momentum_reads": "La quantité de mouvement que la force F ajoute pendant le temps Δt. Si F ne change pas, elle croît d’autant en des temps égaux."
+      },
+      "symbols": {
+        "s": "chemin depuis le départ, le long du rail",
+        "a": "accélération de la bille le long du rail",
+        "t": "temps depuis le lâcher",
+        "v": "vitesse de la bille",
+        "dt": "durée d’un temps",
+        "k": "numéro du temps ou de la clochette",
+        "tk": "instant où la bille frappe la k-ième clochette",
+        "sk": "position de la k-ième clochette depuis le départ",
+        "L": "longueur du rail",
+        "N": "nombre de clochettes",
+        "T": "parcours du départ au pied",
+        "g": "accélération de la pesanteur, 9,80665",
+        "alpha": "pente du rail",
+        "I": "moment d’inertie de la bille par rapport à son centre",
+        "m": "masse de la bille",
+        "r": "rayon de la bille",
+        "rc": "rayon sur lequel la bille roule",
+        "w": "distance entre les deux arêtes de la rainure",
+        "v0": "vitesse de la poussée au pied",
+        "dp": "quantité de mouvement ajoutée en Δt",
+        "F": "force le long du rail qui accélère la bille",
+        "Ak": "intensité du son de la k-ième clochette",
+        "tau": "vitesse à laquelle le son d’une clochette s’éteint, supposée",
+        "fk": "son de la k-ième clochette",
+        "nk": "numéro de la note, compté depuis C0 (A4 = 69)"
+      },
+      "computed": {
+        "system": "La page n’a besoin d’aucune boucle temporelle : la position et la vitesse de la bille sont des formules fermées, calculées dans votre navigateur avec les mêmes formules que dans le moteur de la page. À chaque image, la page demande où se trouve la bille ; quand elle frappe chaque clochette est calculé d’avance, t_k = √(2s_k/a), et poussée vers le haut T − t_k et T + t_k.",
+        "sound": "Ce que joue le haut-parleur : chaque clochette comme un son pur, une gamme pentatonique de C6 (1046,5 Hz) à D7 (2349,3 Hz), frappée quand le milieu de la bille passe et s’éteignant avec τ = {{tau}} s. Les deux sont supposés, non calculés à partir des clochettes.",
+        "left_out": "Laissé de côté : la résistance au roulement et l’air, qui freineraient la bille un peu plus à chaque mètre ; la vitesse que chaque clochette prend quand elle est frappée ; le glissement : la page suppose que la bille roule sans glisser ; la taille de la bille à côté des clochettes (une clochette sonne quand le milieu de la bille passe) ; la butée au pied, où la bille s’arrête simplement ; une poussée plus forte ou plus faible que celle qui atteint juste le départ."
+      },
+      "sweet": {
+        "trick": "L’astuce : à chaque temps de même durée, la bille gagne la même vitesse. Le chemin d’un temps est l’aire sous la vitesse : au premier un triangle, au deuxième trois de même taille, au troisième cinq. Chaque temps a deux triangles de plus que le précédent.",
+        "momentum": "En termes de quantité de mouvement : la pente ajoute la même quantité de mouvement à chaque temps, d’où les marches égales de vitesse. En montant, elle en retire autant à chaque temps : les mêmes marches, à l’envers.",
+        "galileo": "Dans ses « Discorsi » de 1638, Galilée fit rouler une bille de bronze dans une rainure d’une poutre en bois et mesura le temps avec l’eau qui s’écoulait d’un récipient : un quart du canal prenait exactement la moitié du temps. Sur la page, avec six clochettes espacées pour une cadence régulière, la troisième pend à 50 cm, un quart du rail, et sonne après 2,02 s, la moitié de 4,05 s. Thomas Settle a refait l’expérience en 1961 avec les moyens de Galilée, avec des résultats aussi précis que ceux rapportés par Galilée."
+      },
+      "odd": {
+        "time": "temps",
+        "speed": "vitesse",
+        "caption": "La vitesse en fonction du temps, une droite ; l’aire en dessous est le chemin. À chaque temps, deux triangles égaux de plus : 1, 3, 5, 7 …"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ramp": {
+          "quarter": {
+            "title": "Un quart du rail en la moitié du temps",
+            "setting": "Le rail de la page, 2 m à 2°, six clochettes espacées pour une cadence régulière ; la bille lâchée en haut.",
+            "reads": "Galilée fit rouler la bille sur un quart seulement du canal et trouva le temps exactement de moitié ; en cent essais, les chemins étaient comme les carrés des temps, pour toute pente. Son expérience a été refaite avec ses moyens, et la précision concordait avec son récit.",
+            "why": "Vérifie quand la bille frappe une clochette : la troisième de six est à 50 cm, un quart du rail, et sonne après la moitié du parcours entier, 2,02 s sur 4,05 s."
+          },
+          "odd": {
+            "title": "Les nombres impairs : sept fois plus loin au quatrième temps",
+            "setting": "Le rail de la page, la bille lâchée en haut ; le parcours découpé en six temps égaux.",
+            "reads": "En des intervalles de temps égaux comptés depuis le début, un corps uniformément accéléré parcourt des chemins qui sont comme les nombres impairs 1, 3, 5, 7 : tombant depuis le repos, dans chaque intervalle suivant de même durée 3, 5, 7 fois plus que dans le premier.",
+            "why": "Vérifie la position de la bille, que la page dessine à chaque image : le chemin au quatrième temps, s(4Δt) − s(3Δt), vaut 7 fois celui du premier."
+          },
+          "rolling": {
+            "title": "La bille pleine qui roule : cinq septièmes",
+            "setting": "Le rail de la page sans rainure : 2°, une bille pleine de 4 cm.",
+            "reads": "Un corps qui roule sur un plan incliné, mû seulement par le frottement statique, la force normale et son poids, accélère avec g·sin θ/(1 + (r_g/r)²) ; r_g = √(I/m) est son rayon de giration. La bille pleine a I = 2/5·m·r².",
+            "why": "Vérifie l’accélération à partir de laquelle la page calcule tout : 5/7 · 9,80665 m/s² · sin 2° = 0,24446 m/s²."
+          },
+          "groove": {
+            "title": "Dans la rainure : un rayon plus petit",
+            "setting": "Le rail de la page avec une rainure de 20 mm, la moitié de la largeur de la bille.",
+            "reads": "r_g/r dépend de la forme et de la répartition de la masse, non de la taille ni de la densité. Il change cependant quand le corps roule sur un autre rayon, comme un essieu monté sur ses roues ou sur son axe.",
+            "why": "Vérifie la rainure : la bille roule sur r_c = √3/2·r et accélère avec 15/23 de g·sin α, 0,22320 m/s² au lieu de 0,24446.",
+            "step": "Les arêtes de la rainure touchent la bille à w/2 de part et d’autre de son milieu, dans le plan transversal au rail ; elles s’y trouvent √(r² − (w/2)²) sous son axe. Si elle roule sans glisser, ces points sont immobiles : v = ω·r_c. Le rayon sur lequel elle roule est donc r_c, et dans la formule de la première source entre (r_g/r_c)² = 2/5·r²/r_c² ; avec w = r, r_c² = 3/4·r², et le dénominateur devient 1 + 8/15 = 23/15."
+          },
+          "beat": {
+            "title": "La cadence régulière : toutes les 0,6742 s",
+            "setting": "Le rail de la page, six clochettes espacées pour une cadence régulière ; la bille lâchée en haut.",
+            "reads": "À accélération fixe a depuis le repos (vitesse initiale u = 0), le chemin est s = ut + ½·a·t². Jusqu’au pied, s = L, la bille met T = √(2L/a).",
+            "why": "Vérifie l’intervalle entre la troisième et la quatrième clochette : T/6 = 0,6742 s, comme tous les autres."
+          },
+          "push": {
+            "title": "Poussée vers le haut : la clochette du haut après cinq sixièmes",
+            "setting": "Le rail de la page, six clochettes espacées pour une cadence régulière ; la bille poussée depuis le pied, juste jusqu’au départ.",
+            "reads": "Sur un plan incliné vers le bas, un corps accélère ; sur un plan incliné vers le haut, il ralentit. À accélération fixe valent v = u + at, s = ut + ½at² et v² = u² + 2as, l’accélération étant ici opposée au mouvement.",
+            "why": "Vérifie la bille dans sa montée : la poussée u = √(2aL) ne laisse rien en haut, et la bille frappe la clochette du haut, L/36 sous le départ, après 3,3709 s, cinq sixièmes du parcours, un temps avant de s’arrêter."
+          }
+        }
+      },
+      "symbols": {
+        "ramp_s": "chemin depuis le départ",
+        "ramp_a": "accélération de la bille",
+        "ramp_t": "temps depuis le lâcher ou la poussée",
+        "ramp_L": "longueur du rail",
+        "ramp_dt": "durée d’un temps",
+        "ramp_theta": "pente du rail",
+        "ramp_rg": "rayon de giration de la bille",
+        "ramp_r": "rayon de la bille",
+        "ramp_I": "moment d’inertie de la bille",
+        "ramp_m": "masse de la bille",
+        "ramp_rc": "rayon sur lequel la bille roule",
+        "ramp_w": "largeur de la rainure",
+        "ramp_u": "vitesse initiale",
+        "ramp_T": "parcours du départ au pied"
+      }
+    }
+  }
+}

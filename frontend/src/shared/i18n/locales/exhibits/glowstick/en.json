@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "glowstick": {
+      "at": {
+        "stick": "A glow stick is a plastic tube with two liquids. Bend it until it snaps and they mix, and a chemical reaction begins. Its energy passes to a dye, and the dye glows. The faster the reaction, the brighter the light.",
+        "play": "Here two equal sticks are snapped at the same moment. One lies in ice water, the other in hot water. Set both temperatures and see which stick is brighter and which glows longer.",
+        "milk": "What the stick shows holds for many reactions: cold does not stop them, but it slows them a lot. Milk turns sour in the fridge too, only much later."
+      },
+      "view_sticks": "Two glowing sticks in two beakers of water; below them temperature, brightness and the light given so far",
+      "view_time": "The brightness of both sticks over time, from one minute to a hundred hours",
+      "view_tail": "The share of molecules with at least so much energy, over the energy, at 0 and at 60 °C",
+      "view_measured": "The measured light of real glow sticks over time, and the model's line",
+      "time": {
+        "min": "{{n}} min",
+        "h": "{{n}} h",
+        "d": "{{n}} days"
+      },
+      "scene": {
+        "time": "{{time}} after the snap",
+        "light": "{{light}} % bright now",
+        "half": "half as bright in {{time}}",
+        "given": "light given: {{given}} %"
+      },
+      "chart": {
+        "axis_time": "time after the snap",
+        "axis_light": "brightness (%)",
+        "left": "left, {{c}} °C",
+        "right": "right, {{c}} °C",
+        "caption": "Upwards each step is ten times as much; to the right long times are drawn closer together. 100 % is a fresh stick at 22 °C. Dashed: 1 %, below which a stick counts as nearly dark here.",
+        "axis_energy": "energy (kJ/mol)",
+        "axis_share": "share with at least so much energy",
+        "needed": "needed: {{kj}}",
+        "one_in": "{{c}} °C: 1 in {{n}} billion",
+        "axis_minutes": "minutes after the snap",
+        "axis_lamberts": "brightness (foot-lamberts)"
+      },
+      "play": {
+        "title": "Two sticks, two temperatures",
+        "hint": "Change a temperature and let the time run. In the picture a hundred hours pass in twenty seconds, slowly at first, then faster and faster.",
+        "level": "Equally bright",
+        "left_c": "Left stick T₁",
+        "left_c_hint": "Temperature of the water and the stick. In the model the stick is as warm as the water at once.",
+        "right_c": "Right stick T₂",
+        "right_c_hint": "At most 70 °C: above that the tube melts, warns the University of California in San Diego.",
+        "minutes": "Time after the snap t",
+        "minutes_hint": "The marks stand at one hour and at one day.",
+        "energy_kj": "Energy needed E",
+        "energy_kj_hint": "The energy the reaction needs to get going. The marks: 56.4 kJ/mol for glow sticks, 66.7 for milk turning sour in one experiment.",
+        "caption": "Both sticks hold the same. 100 % bright is a fresh stick at 22 °C. The picture squeezes the brightness: equal steps in it are equal ratios. The bar shows how much of all its light a stick has given.",
+        "fresh_tile": "Freshly snapped",
+        "fresh_note": "times as bright is the warmer stick",
+        "level_tile": "Equally bright after",
+        "left_tile": "Left nearly dark after",
+        "right_tile": "Right nearly dark after",
+        "faint_note": "under 1 % of a fresh stick at 22 °C",
+        "unit": {
+          "min": "min",
+          "h": "h",
+          "d": "days"
+        },
+        "status": {
+          "same": "Both sticks are equally warm and so equally bright: {{light}} %.",
+          "warm": "The warmer stick is now {{times}} times as bright as the cooler one.",
+          "level": "Both sticks are now about equally bright.",
+          "cool": "Now the cooler stick is the brighter one: {{times}} times as bright as the warmer.",
+          "burnt": "The warmer stick is nearly dark. The cooler one still glows at {{light}} %.",
+          "dark": "Both sticks are nearly dark: under 1 %."
+        }
+      },
+      "model": {
+        "intro": "Molecules collide all the time, but most just bounce off. A reaction only succeeds when enough energy comes together. This threshold is called the activation energy E.",
+        "arrhenius": "This is Arrhenius's equation for the pace k of a reaction. The factor with e is the share of molecules that have at least the energy E. The warmer it is, the larger that share.",
+        "rule": "A well-known rule of thumb says: ten degrees more, and a reaction runs two to three times as fast. It is no law of nature. From 25 to 35 °C it holds only if E lies between about 53 and 84 kJ/mol.",
+        "fading": "In every minute the same share of the stock c is used up. The light I is as strong as the reaction is fast, so it falls in the same way.",
+        "half": "This is how long it takes until the light is half as strong. If the reaction runs twice as fast, it takes half as long.",
+        "total": "All the light added up: a fast stick starts with a larger I₀, but its k is larger in the same measure. The result is the same at every temperature."
+      },
+      "computed": {
+        "ratio": "This is how the page computes: it compares each stick with the same stick at 22 °C. The factor A drops out. At 22 °C the model's light halves every 100 minutes.",
+        "energy": "The 56.4 kJ/mol are Bassam Shakhashiri's, measured on sticks in baths of −5 to 50 °C; above that the page carries the equation on untested. Others, with other sticks and methods, found 49 to 105 kJ/mol. That matters a lot: with 105 the stick at 60 °C would be not 88 but 4100 times as bright as the one at 0 °C.",
+        "level": "At this moment both sticks are equally bright. Before it the warmer one is brighter, after it the cooler one.",
+        "measured_caption": "Points: the light of 14 real sticks on average, read off a figure. Line: a halving every 100 minutes, drawn through the point at 30 minutes.",
+        "measured": "The 100 minutes come from real sticks. In 1998 Lee Task, at a laboratory of the US Air Force, reported on 14 sticks sold for 12 hours. From the 30th to the 210th minute his values lie at most 9 % off the line. He does not say how warm the room was; the page assumes 22 °C.",
+        "real": "In the first minutes the model does not fit: after 3 minutes a real stick is 41 % brighter than the line says, and then it fades much faster. Temperature, too, acts differently from the model. After an hour Task's sticks at 10 °C gave about a fifth as much light as those at 21 °C; in the model it is half. And at 27 °C they were no brighter than at 21 °C.",
+        "left_out": "Left out: the dye, which may glow differently with temperature; that the liquid is thicker when cold; and that a stick takes time to become as warm as the water."
+      },
+      "sweet": {
+        "trick": "From 0 to 60 °C the temperature, counted from absolute zero, rises by only 22 %. Yet the model's light becomes 88 times as strong. The reason: the average molecule does not count, only the rare ones with a great deal of energy. Warmth multiplies those.",
+        "numbers": "In the model one in 61 billion molecules has the energy needed at 0 °C, and one in 0.7 billion at 60 °C. Where the lines begin, at little energy, the two temperatures lie close together. Far to the right they part.",
+        "caption": "Share of molecules that have at least so much energy, in the simplest model. Every labelled step down is ten thousand times fewer. The points stand at the energy the glow stick needs.",
+        "same": "The bright light does not come free. In the model the hot stick is nearly dark after a good hour, the cold one only after almost two days. Added up, both give the same amount of light.",
+        "milk": "That is why milk keeps longer in the fridge: in the cold, whatever turns it sour runs more slowly. Eric Xu and Laisheng Sun worked out from an experiment: milk at 25 °C is as far after 53 hours as at 4 °C after 17 days. But bacteria are behind it, which multiply, and cold often slows them even more. In a study of 2018 milk kept 30 days at 5 °C, but only 24 hours at 19 °C. That is 30 times as long; with the 66.7 kJ/mol of the first experiment it would be 4 times.",
+        "safe": "Cold slows, it does not stop. And whether a food is still safe, this page does not say. Switzerland's Federal Food Safety and Veterinary Office advises keeping perishable food and leftovers cool."
+      },
+      "symbols": {
+        "k": "pace of the reaction: the share of the stock used up per minute",
+        "A": "how often molecules collide in the right way; hardly depends on temperature",
+        "E": "activation energy; 56,400 J/mol for the glow stick",
+        "R": "gas constant, 8.314",
+        "T": "temperature above absolute zero: °C plus 273.15",
+        "c": "what is left of the stock",
+        "t": "time after the snap",
+        "I": "brightness now and at the start",
+        "half": "time in which the light halves",
+        "k22": "pace at the temperature T and at 22 °C",
+        "T22": "the stick's temperature and that of 22 °C, 295.15 K",
+        "level": "time until both are equally bright",
+        "k12": "pace in the cooler and in the warmer stick"
+      }
+    },
+    "checks": {
+      "cases": {
+        "glowstick": {
+          "share": {
+            "title": "1.21 in a billion molecules",
+            "setting": "Left 20 °C, right 30 °C, energy needed 50 kJ/mol; compared is the share of molecules with enough energy at 20 °C.",
+            "reads": "Jim Clark works it out on chemguide: at 293 K and 50 kJ/mol the share is 1.21 · 10⁻⁹.",
+            "why": "Tests the factor everything rests on. The page gives 1.23, 2 % more, because Clark rounds R and the temperature. 3 % are allowed."
+          },
+          "double": {
+            "title": "Ten degrees more: almost twice as fast",
+            "setting": "Left 20 °C, right 30 °C, energy needed 50 kJ/mol; compared is how many times as fast the reaction on the right runs.",
+            "reads": "In Clark's example the share rises from 1.21 to 2.38 · 10⁻⁹. He calls it the value behind the rule of thumb, and limits it: only at about 50 kJ/mol and near room temperature.",
+            "why": "Tests how strongly the pace rises with temperature. The page gives 1.97. 1 % is allowed."
+          },
+          "cooler": {
+            "title": "Ten degrees colder: twice as long",
+            "setting": "Left 14 °C, right 24 °C, 56.4 kJ/mol; compared is how many times as long the light on the left takes to halve.",
+            "reads": "A dealer in Cyalume sticks writes: the same stick is half as bright at 14 °C as at 24 °C, but glows twice as long.",
+            "why": "Tests the duration against the rule of thumb for real sticks. The page gives 2.21, 11 % more. 12 % are allowed, since the rule is rounded."
+          },
+          "warmer": {
+            "title": "Ten degrees warmer: twice as bright",
+            "setting": "Left 24 °C, right 34 °C, 56.4 kJ/mol; compared is how many times as bright the fresh stick on the right is.",
+            "reads": "The same dealer: at 34 °C the stick is twice as bright as at 24 °C, but glows half as long.",
+            "why": "Tests the brightness against the same rule. The page gives 2.10, 5 % more. 12 % are allowed."
+          },
+          "milk": {
+            "title": "Milk: 17 days at 4 °C, 53 hours at 25 °C",
+            "setting": "Left 4 °C, right 25 °C, 66.7 kJ/mol; compared is how many times as long the same takes on the left.",
+            "reads": "Xu and Sun let milk turn sour at four temperatures, one sample each, and found 66.7 kJ/mol. By their reckoning 53 hours at 25 °C cost 404 hours at 4 °C.",
+            "why": "Tests that the equation is not for glow sticks alone. The page gives 7.68 instead of 7.62. 2 % are allowed. It compares two calculations with the same measured energy; it is no new measurement."
+          },
+          "school": {
+            "title": "A school class measures 58.6 kJ/mol",
+            "setting": "Left 35 °C, right 65 °C, 56.4 kJ/mol; compared is the energy that follows from the two brightnesses.",
+            "reads": "Smith and Kraft let sticks cool from about 65 to 35 °C. Their groups found 53.0 to 74.0 kJ/mol, 58.6 on average.",
+            "why": "Tests the glow stick's value against a second measurement. The page gives back its 56.4, 4 % less. 5 % are allowed."
+          }
+        }
+      },
+      "symbols": {
+        "glowstick_E": "activation energy",
+        "glowstick_R": "gas constant, 8.31",
+        "glowstick_T": "temperature, 293 K",
+        "glowstick_k": "pace of the reaction",
+        "glowstick_half": "time in which the light halves",
+        "glowstick_I": "brightness of a fresh stick",
+        "glowstick_t": "time until the milk is equally far",
+        "glowstick_I12": "brightness of the cooler and of the warmer stick",
+        "glowstick_T12": "the two temperatures"
+      }
+    }
+  }
+}

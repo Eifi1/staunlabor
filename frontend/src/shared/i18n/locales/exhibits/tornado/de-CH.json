@@ -1,0 +1,143 @@
+{
+  "experiments": {
+    "tornado": {
+      "at": {
+        "ring": "In einem Kranz aus senkrechten Lamellen, 30 cm weit und 90 cm hoch, brennt auf einem Brenner von 4 cm eine kleine Flamme. Die Lamellen stehen schräg: Luft kommt nur seitlich herein, und zwar schräg.",
+        "whirl": "Das Feuer saugt Luft an. Die Lamellen geben ihr einen Drall, die Luft dreht sich um die Flamme, und die Flamme wird zu einer schlanken, wirbelnden Säule – viel höher als die Flamme allein."
+      },
+      "play": {
+        "title": "Der Turm aus Lamellen",
+        "hint": "Drehen Sie die Lamellen und stellen Sie das Feuer ein: der Turm von der Seite und von oben mit dem Weg der Luft.",
+        "caption_side": "Von der Seite: die Flamme im Turm; gestrichelt, wie hoch sie ohne Drall wäre.",
+        "caption_top": "Von oben: die Lamellen um {{angle}}° gegen den Radius gedreht, die Luft auf ihren Spiralen nach innen, gestrichelt der Kern.",
+        "side_view": "Der Turm von der Seite, die Lamellen um {{angle}}° gedreht; ohne Drall wäre die Flamme {{plain}} hoch.",
+        "top_view": "Der Kranz von oben, die Lamellen um {{angle}}° gedreht, die Luft auf Spiralen zur Mitte.",
+        "plain_label": "ohne Drall",
+        "core_label": "Kern",
+        "angle": "Winkel der Lamellen",
+        "angle_hint": "Bei 0° strömt die Luft gerade zur Mitte, ohne Drall. Gemessen wurde zwischen den beiden Marken.",
+        "power": "Leistung des Feuers",
+        "power_hint": "Gemessen bis 1.9 kW.",
+        "whirling": "Die Luft dreht sich mit einer Zirkulation von {{circulation}} m²/s: Die Flamme wächst zu einem Wirbel.",
+        "weak": "Der Drall ist zu schwach für einen Wirbel: Die Flamme bleibt {{plain}} hoch, wie ohne Drall.",
+        "outside": "Ausserhalb der Messungen: Hier ist das Gesetz verlängert, nicht gemessen.",
+        "answer": "Der Wirbel ist {{flame}} hoch, die Flamme ohne Drall {{plain}}: {{ratio}}-mal so hoch."
+      },
+      "figures": {
+        "circulation": "Zirkulation",
+        "swirl": "Drall am Kern",
+        "pull": "Zug am Kern",
+        "plain": "Flamme ohne Drall",
+        "flame": "Flamme mit Drall",
+        "ratio": "So viel höher"
+      },
+      "symbols": {
+        "Gamma": "Zirkulation der Luft um die Achse",
+        "R": "Radius des Kranzes, 0.15 m",
+        "u": "Geschwindigkeit der Luft durch die Lamellen, angenommen 0.25 m/s",
+        "alpha": "Winkel der Lamellen gegen den Radius",
+        "v": "Geschwindigkeit, mit der sich die Luft um die Achse dreht",
+        "r": "Abstand von der Achse",
+        "a": "Radius des Kerns, so weit wie der Brenner: 2 cm",
+        "phi": "wie weit sich die Luft von den Lamellen an um die Achse gedreht hat",
+        "Phi": "Rayleighs Diskriminante",
+        "Omega": "Winkelgeschwindigkeit des Kerns, Γ/(2πa²)",
+        "a_z": "Zug nach aussen am Rand des Kerns",
+        "v_a": "Drall am Rand des Kerns",
+        "L": "mittlere Höhe der Flamme ohne Drall",
+        "Q": "Leistung des Feuers",
+        "D": "Durchmesser des Brenners, 4 cm",
+        "H": "Höhe des Wirbels",
+        "Gamma_star": "dimensionslose Zirkulation",
+        "g": "Fallbeschleunigung"
+      },
+      "model": {
+        "intro": "Wie ein Feuerwirbel entsteht, rechnet das Modell nicht: Von Grund auf ist das nicht gelöst. Es setzt zusammen, was bekannt und gemessen ist – den Drall, den die Lamellen der Luft geben, den Wirbel, zu dem er sich nach innen zusammenzieht, die Flamme ohne Drall und die Höhe, die an einem Feuerwirbel dieser Grösse gemessen wurde.",
+        "circulation": "Die Lamellen lenken die einströmende Luft um den Winkel α ab: Neben ihrer Geschwindigkeit u nach innen hat sie den Drall u·tan α. Um den Kranz herum ergibt das die Zirkulation Γ. Wie schnell das Feuer die Luft ansaugt, rechnet das Modell nicht; es nimmt 0.25 m/s an. Bei 55° ist Γ = 0.34 m²/s.",
+        "vortex": "Nach innen behält die Luft ihren Drehimpuls, r·v = Γ/2π: Sie dreht sich immer schneller, an den Lamellen mit 0.36 m/s, am Rand des Kerns, 7.5-mal näher an der Achse, mit 2.68 m/s. Im Kern dreht sie sich wie ein fester Körper (ein Rankine-Wirbel). Den Kern nimmt das Modell so weit an wie den Brenner.",
+        "spiral": "Geschwindigkeit nach innen und Drall wachsen beide wie 1/r. Die Luft läuft darum auf einer logarithmischen Spirale zur Mitte, überall im Winkel der Lamellen. Bei 55° dreht sie sich von den Lamellen bis zum Kern um 165°.",
+        "rayleigh": "Rayleighs Kriterium: Eine Drehung ist stabil gegen Umwälzen, wo der Drehimpuls je Masse nach aussen nicht abnimmt. Im Kern nimmt er zu, ausserhalb bleibt er gleich: Nichts treibt dort die Wirbel an, die sonst Luft zum Brennstoff mischen.",
+        "pull": "Am Rand des Kerns zieht die Drehung nach aussen, bei 55° mit dem 37-Fachen der Schwerkraft. Das heisse, leichte Gas bleibt innen, die kalte, schwere Luft aussen – geschichtet wie Öl auf Wasser. Eine solche Schichtung dämpft das Mischen.",
+        "plain": "Die Flamme ohne Drall nach Heskestads Korrelation, wie die US-Atomaufsicht (NRC) sie für Brände rechnet: L in Metern, Q in Kilowatt, D in Metern. Bei 1.5 kW auf dem Brenner von 4 cm ist sie 24 cm hoch.",
+        "whirl": "Die Höhe des Wirbels, wie Hartl, Blackburn und Smits sie an einem Brenner von 4 cm zwischen zwei Halbzylindern von 30 cm gemessen haben, bis 1.9 kW: Sie hängt von der Zirkulation ab, kaum von der Leistung. Gemessen wurde bei Γ* von 6.6 bis 20.3, mit diesen Lamellen zwischen 35° und 65°. Gibt das Gesetz weniger als die Flamme ohne Drall, ist der Drall zu schwach für einen Wirbel, und die Seite zeigt die Flamme ohne Drall."
+      },
+      "sweet": {
+        "mixing": "Die Drehung bremst das Mischen. Eine Flamme ist so hoch, wie der Brennstoff steigen muss, bis er genug Luft gefunden hat. Ohne Drall wirbelt die Luft in die Flamme hinein; im Feuerwirbel kommt sie kaum noch an den Brennstoff heran, und er steigt höher.",
+        "layered": "Am Rand des Kerns dreht sich die Luft mit {{swirl}} m/s und zieht mit dem {{pull}}-Fachen der Schwerkraft nach aussen. Das heisse, leichte Gas liegt innen, die kalte, schwere Luft aussen, geschichtet wie Öl auf Wasser.",
+        "fit": "Gemessen an einem Wirbel dieser Grösse: Die Höhe hängt von der Zirkulation ab, kaum von der Leistung des Feuers. Viermal so viel Zirkulation macht die Flamme doppelt so hoch.",
+        "chart_hint": "Die Höhe der Flamme gegen die Zirkulation, bei {{power}} kW. Gemessen wurde zwischen den senkrechten Linien; gestrichelt das Gesetz allein, auch wo es unter der Flamme ohne Drall liegt."
+      },
+      "chart": {
+        "flame": "Flamme",
+        "law": "Gesetz des Wirbels",
+        "height": "Höhe",
+        "circulation": "Zirkulation",
+        "measured": "gemessen",
+        "plain": "ohne Drall",
+        "here": "{{angle}}°"
+      },
+      "computed": {
+        "system": "Keine Bewegungsgleichung: Alles ist in geschlossener Form gerechnet. Aus dem Winkel der Lamellen folgen die Zirkulation, der Drall am Kern und die Höhe des Wirbels, aus der Leistung die Flamme ohne Drall. Die Seite zeigt die höhere der beiden.",
+        "data": "Der Browser rechnet mit einer Übertragung der Python-Formeln, die an der Python-Rechnung geprüft wird.",
+        "drawn": "Das Flackern der Flamme, ihre Windungen und die Punkte auf den Spiralen sind gezeichnet, nicht gerechnet; die Höhen und die Spiralen sind die des Modells.",
+        "left_out": "Weggelassen: wie schnell das Feuer die Luft ansaugt (angenommen, nicht gerechnet) und dass ein stärkeres Feuer schneller ansaugt; die Grenzschicht am Boden, durch die die Luft in Wirklichkeit hereinströmt (die Spirale gilt für die Luft darüber); dass eine Schale mit flüssigem Brennstoff im Wirbel schneller verbrennt – so werden Wirbel über Lachen von Brennstoff 10- bis 30-mal so hoch wie die Flamme allein, während der Brenner hier immer gleich viel Gas bekommt; das Aufplatzen des Wirbels weiter oben; und dass dieselbe Gruppe später ein etwas anderes Gesetz angepasst hat. Ein Feuerwirbel von mehreren Metern liegt weit ausserhalb der Messungen."
+      }
+    },
+    "checks": {
+      "cases": {
+        "tornado": {
+          "heskestad": {
+            "title": "Heskestads Flamme im Beispiel der NRC",
+            "setting": "Ein Feuer von 250 kW auf 0.28 m², dem Kreis von 0.597 m Durchmesser – weit grösser als das Feuer der Seite; einstellen lässt es sich nicht.",
+            "reads": "NUREG-1805, Beispiel 19.11-6: L = −1.02·D + 0.235·Q^(2/5), L in m, Q in kW, D in m, nach dem SFPE-Handbuch; heraus kommen 1.53 m. Die Formel ist Heskestads Korrelation von 1983.",
+            "why": "Prüft die Flamme ohne Drall an einem Beispiel, das die Quelle selbst durchrechnet: Die Seite sagt 1.5301 m."
+          },
+          "rankine": {
+            "title": "Der Drall am Rand des Kerns",
+            "setting": "Die Lamellen bei 55°, das Feuer bei 1.5 kW.",
+            "reads": "Rankine-Wirbel (Wikipedia): ausserhalb des Kerns v = Γ/(2πr), im Kern v = Γ·r/(2πa²), a der Radius des Kerns. Die Zirkulation der Lamellen ist Γ = 2πR·u·tan α.",
+            "why": "Prüft, dass die Luft ihren Drehimpuls nach innen trägt: An den Lamellen hat sie 0.36 m/s Drall, am Rand des Kerns, 7.5-mal näher an der Achse, 2.68 m/s."
+          },
+          "hartl": {
+            "title": "Die Höhe des Wirbels nach Hartl, Blackburn und Smits",
+            "setting": "Die Lamellen bei 55°, das Feuer bei 1.5 kW.",
+            "reads": "Hartl, Blackburn und Smits (2014), Brenner 4 cm, bis 1.9 kW: an ihre Messungen angepasst Γ* = 6.6·x^−0.65 und H* = 8.7·x^−0.32, mit x = S*/√q*; das eine ins andere eingesetzt H* = 3.4·√Γ*, mit H* = H/D und Γ* = Γ/(D·√(gD)). Die Höhe hänge also kaum von der Leistung ab.",
+            "why": "Prüft das Gesetz der Seite gegen die beiden Anpassungen, aus denen es kommt: 0.498 m gegen 0.494 m, 0.95 % auseinander. Die Quelle rundet auf 3.4 und auf die Wurzel; erlaubt sind 1.5 %."
+          },
+          "rayleigh": {
+            "title": "Rayleighs Kriterium im Kern",
+            "setting": "Die Lamellen bei 55°, halbwegs in den Kern hinein, 1 cm von der Achse.",
+            "reads": "Rayleigh (Wikipedia): Eine Drehung ohne Zähigkeit ist genau dann stabil, wenn überall Φ = r⁻³·d(r·v)²/dr ≥ 0, wenn also der Drehimpuls je Masse nach aussen zunimmt. Im Rankine-Wirbel dreht sich der Kern wie ein fester Körper, mit Ω = Γ/(2πa²).",
+            "why": "Prüft die Stabilität, die das Mischen bremst: Von Hand als Differenz gerechnet ist Φ im Kern 7.17·10⁴ 1/s², genau 4Ω² mit Ω = 134 1/s; ausserhalb des Kerns ist Φ = 0."
+          },
+          "ratio": {
+            "title": "Wie viel höher die Flamme wird",
+            "setting": "Die Lamellen bei 55°, das Feuer bei 1.5 kW.",
+            "reads": "Hartl, Blackburn und Smits: H = 3.4·D·√Γ*. NUREG-1805: L = 0.235·Q^(2/5) − 1.02·D. Tohidi, Gollner und Xiao: Über Lachen von Brennstoff werden Feuerwirbel 10- bis 30-mal so hoch wie die Flamme ohne Drall, auch weil sie schneller brennen.",
+            "why": "Prüft die Antwort der Seite: 0.498 m gegen 0.236 m, 2.12-mal so hoch. Der Brenner der Seite bekommt immer gleich viel Gas; darum wächst die Flamme hier weniger als über einer Lache.",
+            "step": "Ein Schritt von den Quellen: Die Seite teilt die Höhe des Wirbels durch die der Flamme ohne Drall, beide beim Feuer und bei den Lamellen der Seite."
+          }
+        }
+      },
+      "symbols": {
+        "tornado_L": "mittlere Höhe der Flamme ohne Drall",
+        "tornado_Q": "Leistung des Feuers",
+        "tornado_D": "Durchmesser des Feuers oder des Brenners",
+        "tornado_A": "Fläche des Brennstoffs",
+        "tornado_v": "Geschwindigkeit der Drehung",
+        "tornado_r": "Abstand von der Achse",
+        "tornado_a": "Radius des Kerns, 2 cm",
+        "tornado_Gamma": "Zirkulation",
+        "tornado_R": "Radius des Kranzes, 0.15 m",
+        "tornado_u": "Geschwindigkeit der Luft durch die Lamellen, 0.25 m/s",
+        "tornado_alpha": "Winkel der Lamellen gegen den Radius",
+        "tornado_Hstar": "dimensionslose Höhe des Wirbels",
+        "tornado_Gstar": "dimensionslose Zirkulation",
+        "tornado_x": "Spalt über der Wurzel aus der Leistung, dimensionslos (Hartl, Blackburn und Smits)",
+        "tornado_H": "Höhe des Wirbels",
+        "tornado_Phi": "Rayleighs Diskriminante",
+        "tornado_Omega": "Winkelgeschwindigkeit des Kerns"
+      }
+    }
+  }
+}

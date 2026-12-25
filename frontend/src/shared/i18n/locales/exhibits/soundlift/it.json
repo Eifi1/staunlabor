@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "soundlift": {
+      "at": {
+        "drop": "Due piccoli altoparlanti stanno uno sopra l’altro ed emettono lo stesso suono di 40 kHz, troppo acuto per essere udito. Tra loro una goccia d’acqua sta sospesa nell’aria.",
+        "flat": "Chi guarda da vicino lo nota: la goccia non è rotonda, ma sta lì come un cuscino schiacciato. Alzando il suono diventa sempre più piatta.",
+        "limits": "Abbassandolo, la goccia cade. Alzandolo troppo, la goccia si allarga di colpo e si disperde."
+      },
+      "view_scene": "Due altoparlanti con la goccia in mezzo e, accanto, la goccia ingrandita con l’aria che le scorre avanti e indietro intorno",
+      "view_window": "Il livello più basso e il più alto a cui una goccia resta sospesa, secondo la sua grandezza",
+      "view_trick": "Quanto è piatta la goccia a ogni livello, finché si rompe",
+      "play": {
+        "title": "Tra cadere e rompersi",
+        "hint": "Regoli il livello, la grandezza e il liquido. Due pulsanti impostano il livello più basso che regge la goccia e il più alto che essa sopporta nel modello.",
+        "softest": "Minimo",
+        "loudest": "Massimo",
+        "liquid": "Liquido",
+        "liquids": {
+          "water": "Acqua",
+          "ethanol": "Etanolo (alcol)",
+          "mercury": "Mercurio"
+        },
+        "level": "Livello",
+        "level_hint": "Quanto è forte il suono nei punti rumorosi dell’onda stazionaria. 20 dB in più sono dieci volte la pressione.",
+        "diameter": "Diametro (rotonda)",
+        "diameter_hint": "Così larga sarebbe la goccia senza il suono. Il modello vale per gocce piccole, fino a circa 1,7 mm; quelle più grandi le tratta solo in modo approssimativo.",
+        "caption": "A sinistra, in scala: gli altoparlanti, a 40 mm l’uno dall’altro; tratteggiati, i nodi di pressione dell’onda stazionaria. A destra la goccia ingrandita: sta a un nodo, dove l’aria va avanti e indietro più forte (linee schematiche, molto rallentate). Le frecce mostrano il risucchio, il cerchio tratteggiato la goccia rotonda.",
+        "node": "nodo",
+        "aspect": "Larghezza su altezza",
+        "width": "Larghezza",
+        "height": "Altezza",
+        "bond": "Risucchio su tenuta (Ba)",
+        "bond_note": "nel modello si rompe oltre {{most}}",
+        "least": "Regge da",
+        "most": "Si rompe oltre",
+        "measured_note": "critico in un esperimento da {{low}} a {{high}} dB",
+        "wind": "Aria al nodo",
+        "pressure": "Pressione nei punti rumorosi",
+        "carry": "Forza portante su peso",
+        "sag": "Sotto il nodo",
+        "falls_note": "cade",
+        "bursts_note": "rotta",
+        "status": {
+          "falls": "Troppo debole: il suono regge al massimo il {{share}} % del peso e la goccia cade. Resta sospesa da {{least}} dB.",
+          "floats": "La goccia resta sospesa, larga {{aspect}} volte la sua altezza: {{width}} mm per {{height}} mm. Sotto {{least}} dB cade, sopra {{most}} dB nel modello si rompe.",
+          "bursts": "Troppo forte: sopra {{most}} dB una goccia di questa grandezza non trova più nel modello una forma in cui la sua superficie resista al risucchio. Si rompe.",
+          "rough": "Il suo raggio supera un decimo della lunghezza d’onda: qui il modello è solo approssimativo."
+        }
+      },
+      "chart": {
+        "bursts": "si rompe",
+        "floats": "sospesa",
+        "falls": "cade",
+        "level": "Livello (dB)",
+        "size": "Diametro della goccia rotonda (mm)",
+        "caption": "Il limite inferiore è quasi uguale per tutte le grandezze, quello superiore scende con la grandezza: le gocce piccole sopportano più suono. La fascia mostra, per l’acqua, dove le gocce diventavano critiche in un esperimento del 1993. Il punto è la Sua goccia."
+      },
+      "trick": {
+        "limit": "nessuna forma",
+        "aspect": "Larghezza su altezza",
+        "level": "Livello (dB)",
+        "caption": "La goccia d’acqua di 1,5 mm nel modello: a lungo resta quasi rotonda, poi si appiattisce sempre più in fretta, finché la curva è verticale. Con più suono non c’è più una forma in quiete."
+      },
+      "model": {
+        "intro": "Due suoni uguali che si vengono incontro formano un’onda stazionaria. Ai suoi nodi di pressione la pressione non oscilla, ma lì l’aria va avanti e indietro più forte. Appena sotto un nodo simile il suono trattiene piccole cose. Come lo fa con le palline ha una pagina propria; qui si tratta di ciò che lo stesso suono fa a una goccia, che cede.",
+        "wind": "Al nodo l’aria va avanti e indietro con la velocità v₀ e deve girare attorno alla goccia. È più veloce alla vita, e dove l’aria scorre più veloce la sua pressione è minore (Bernoulli): risucchia la vita verso l’esterno. La formula dà il risucchio medio su una goccia ancora rotonda, rispetto alla pressione ai poli.",
+        "wind_numbers": "A 165 dB l’aria va avanti e indietro fino a 12,2 m/s, cioè 44 km/h. Alla vita di una goccia rotonda risucchia in media con 100 Pa. La superficie di una goccia d’acqua di 1,5 mm tiene insieme il suo interno con 194 Pa: il risucchio basta già a deformarla chiaramente.",
+        "bond": "Un solo numero decide la forma: il risucchio dell’aria rispetto alla tenuta della tensione superficiale, il numero di Bond acustico. Cresce con il quadrato della pressione e con la grandezza della goccia.",
+        "shape": "Il modello ammette solo sfere schiacciate dello stesso volume. Appiattirsi costa superficie (s) e fa guadagnare energia, perché un corpo piatto muove con sé più aria (κ). La goccia riposa nella forma in cui le due cose insieme sono minime; questo dà a ogni forma il numero di Bond che le corrisponde.",
+        "shape_numbers": "A 165 dB il numero di Bond della goccia di 1,5 mm è 1,84, ed essa è larga 1,41 volte la sua altezza. A 167 dB lo è già 2,1 volte. Fino a 3,72 a ogni forma più piatta corrisponde un numero di Bond maggiore, poi di nuovo uno minore. Oltre 3,27 non ce n’è: con più suono nessuna di queste forme regge.",
+        "burst": "Ne segue la massima pressione che la goccia sopporta nel modello. Cresce con la tensione superficiale e cala con la radice della grandezza: una goccia larga la metà sopporta 3 dB in più.",
+        "burst_numbers": "Nel modello una goccia d’acqua di 1,5 mm regge fino a 167,5 dB, una di 0,4 mm fino a 173,2 dB, una di 3 mm solo fino a 164,5 dB. L’etanolo ha meno tensione superficiale e a 1,5 mm si rompe già oltre 162,4 dB, il mercurio solo oltre 175,8 dB.",
+        "measured": "L’esperimento: nel 1993 Anilkumar, Lee e Wang trovarono, soprattutto con gocce d’acqua, un numero di Bond critico di circa 2,6 per le gocce più grandi e 3,6 per le piccole; le loro gocce erano allora da 1,5 a 1,4 volte più larghe che da rotonde, nel modello 1,55 volte. Altrove accadde prima: nel 2023 Saroj e Thaokar videro le loro gocce rompersi a 1,36, che qui sarebbero 163,7 dB, e con Andrade e Marzo, nel 2019, cominciò in una goccia di 2 mm di diametro quando era larga 2,1 volte la sua altezza. Lì la goccia piatta rafforzava essa stessa l’onda nell’apparecchio.",
+        "least": "Il limite inferiore: la minima pressione a cui la spinta più forte del suono regge appena il peso. Spinta e peso crescono entrambi con il volume, perciò la grandezza entra solo attraverso l’appiattimento (κ): una goccia piatta è retta un po’ meglio di una rotonda, per la quale Φ = 5/6.",
+        "least_numbers": "Una goccia d’acqua ha bisogno di 155,8 dB, che misuri 0,4 o 1,5 mm, l’etanolo di 154,7 dB, il mercurio di 167,0 dB. Al livello più basso la goccia d’acqua è ancora quasi rotonda, larga 1,03 volte la sua altezza.",
+        "rain": "Anche una grossa goccia di pioggia è appiattita dall’aria attraverso cui cade:"
+      },
+      "computed": {
+        "system": "Nessun passo temporale: la pagina cerca la forma in cui tensione superficiale e risucchio si equilibrano, e confronta la spinta del suono con il peso.",
+        "spheroid": "La sfera schiacciata: prima la sua superficie rispetto a quella rotonda, sotto l’aria trascinata rispetto al proprio volume. Per la sfera s = 1 e κ = ½.",
+        "solved": "A un livello corrisponde un numero di Bond; la pagina trova l’appiattimento per bisezione tra la sfera e la forma in quiete più piatta. Allo stesso modo trova il livello più basso che regge la goccia.",
+        "left_out": "Tralasciato: che al livello più basso la goccia sta più in basso, dove l’aria scorre meno, ed è quindi ancora più rotonda; che la goccia modifica l’onda che la regge; che le gocce più grandi non sono più piccole rispetto alla lunghezza d’onda; forme diverse dalla sfera schiacciata, come il disco che Anilkumar, Lee e Wang videro nelle gocce molto piatte; che oscilla, ruota ed evapora; e come esattamente si rompe una goccia."
+      },
+      "sweet": {
+        "trick": "Il suono che regge la goccia è anche quello che la rompe. Perché resti sospesa, l’aria deve andare avanti e indietro veloce intorno a lei; la stessa aria la risucchia in larghezza. E una goccia larga ostacola di più l’aria: questa deve girarle attorno ancora più veloce e risucchia ancora più forte. Per un po’ la tensione superficiale resiste, poi all’improvviso non più.",
+        "numbers": "Nel modello una goccia d’acqua di 1,5 mm resta sospesa tra 155,8 e 167,5 dB: da un estremo all’altro poco meno del quadruplo della pressione. Quanto può essere forte dunque il suono? Poco meno di 12 dB più del necessario, di più per gocce piccole, di meno per grandi."
+      },
+      "symbols": {
+        "v0": "velocità dell’aria al nodo, ampiezza",
+        "p0": "ampiezza della pressione nei punti rumorosi",
+        "rho0": "densità dell’aria",
+        "c": "velocità del suono nell’aria",
+        "dp": "pressione media sulla goccia rotonda, rispetto ai poli",
+        "theta": "angolo dal polo superiore, 90° alla vita",
+        "Ba": "numero di Bond acustico",
+        "a": "raggio della goccia rotonda",
+        "sigma": "tensione superficiale",
+        "E": "energia della goccia nel suono, senza il suo peso",
+        "chi": "larghezza su altezza della goccia",
+        "s": "superficie della goccia su quella della rotonda",
+        "kappa": "aria trascinata, come quota del proprio volume",
+        "pmax": "massima pressione che la goccia sopporta nel modello",
+        "pmin": "minima pressione che regge la goccia",
+        "rhol": "densità del liquido",
+        "g": "accelerazione di gravità",
+        "Phi": "fattore di contrasto",
+        "k": "numero d’onda, 2π diviso la lunghezza d’onda",
+        "e": "eccentricità della sfera schiacciata",
+        "alpha": "coefficiente del flusso attorno alla sfera schiacciata"
+      }
+    },
+    "checks": {
+      "cases": {
+        "soundlift": {
+          "burst": {
+            "title": "Il suono più forte che la goccia sopporta: numero di Bond 3,1",
+            "setting": "Una goccia d’acqua di 1,5 mm a 167,505 dB, il livello più alto che sopporta nel modello.",
+            "reads": "Il numero di Bond acustico a cui una goccia diventava critica nell’esperimento: 2,6 per le gocce più grandi, 3,6 per le piccole.",
+            "why": "Verifica il limite superiore, la domanda della pagina. A mano: il centro tra 2,6 e 3,6 è 3,1. Il modello non conosce la grandezza rispetto alla lunghezza d’onda e dà 3,27 per tutte; è ammessa metà dell’intervallo misurato."
+          },
+          "wide": {
+            "title": "Appena prima di rompersi: 1,45 volte più larga che da rotonda",
+            "setting": "La stessa goccia d’acqua di 1,5 mm a 167,505 dB.",
+            "reads": "La larghezza della goccia rispetto a quella rotonda a cui diventava critica nell’esperimento: da 1,4 a 1,5.",
+            "why": "Verifica la forma più piatta del modello. A mano: il centro tra 1,4 e 1,5 è 1,45. Con 1,55 il modello va un po’ oltre ogni goccia misurata, probabilmente perché conosce solo sfere schiacciate."
+          },
+          "wind": {
+            "title": "2400 Pa di suono: aria a 5,78 m/s",
+            "setting": "Una goccia d’acqua di 1,5 mm; il livello 158,6 dB, cioè 2400 Pa nei punti rumorosi.",
+            "reads": "La velocità dell’aria al nodo dalla pressione; la fonte dà il valore efficace U, la pagina l’ampiezza, √2 volte tanto.",
+            "why": "Verifica il vento che appiattisce la goccia. A mano: √2 · 4,09 m/s = 5,78 m/s. Saroj e Thaokar prendono 1,22 kg/m³ e 340 m/s, la pagina aria a 20 °C; ciò fa lo 0,4 %."
+          },
+          "least": {
+            "title": "Il suono più debole che regge l’acqua: 155,80 dB",
+            "setting": "Una goccia d’acqua di 0,4 mm a 160 dB e 40 kHz, l’aria a 20 °C.",
+            "reads": "La minima pressione a cui il suono regge una piccola sfera rotonda, e il suo livello; il raggio si semplifica.",
+            "why": "Verifica il limite inferiore. A mano: la formula della rassegna per l’acqua a 40 kHz dà 155,80 dB. La goccia della pagina è già un’idea appiattita e quindi retta un’idea meglio; le servono 0,01 dB in meno."
+          },
+          "twice": {
+            "title": "Larga il doppio dell’altezza: a 166,8 dB",
+            "setting": "Una goccia d’acqua di 1,5 mm a 166,8 dB, cioè al numero di Bond 2,80.",
+            "reads": "Nella forma in quiete, un po’ più o un po’ meno di appiattimento non cambia l’energia.",
+            "why": "Verifica la forma della goccia tra rotonda e rotta. A mano: l’energia della sfera schiacciata è derivata numericamente a 2 a 1; la sua pendenza è nulla al numero di Bond 2,80, e da qui segue il livello.",
+            "step": "Nessuna fonte letta dà questa formula. La superficie della sfera schiacciata è quella di Wikipedia; il guadagno nel vento è ½ρ₀⟨v²⟩V(1 + κ), per la sfera, con κ = ½, la quota nota del flusso nella forza del suono. Diviso per 4πa²σ resta s − (Ba/12)(1 + κ)."
+          },
+          "half": {
+            "title": "Larga la metà: 3,01 dB in più",
+            "setting": "Una goccia d’acqua di 0,75 mm a 170 dB; si confronta il suo livello più alto con quello della goccia di 1,5 mm.",
+            "reads": "La pressione a cui si raggiunge il numero di Bond critico va come l’inverso della radice del raggio.",
+            "why": "Verifica che le gocce piccole sopportano di più. A mano: 10 · log₁₀ 2 = 3,01 dB.",
+            "step": "Dal numero di Bond della fonte, Ba = A²R_s/(σρc²), segue a Ba fisso che A² è inversamente proporzionale a R_s. Metà grandezza significa il doppio di A², cioè 10 · log₁₀ 2 decibel. Nell’esperimento il numero critico stesso dipendeva ancora dalla grandezza."
+          }
+        }
+      },
+      "symbols": {
+        "soundlift_Bacr": "numero di Bond acustico critico",
+        "soundlift_A": "ampiezza della pressione",
+        "soundlift_Rs": "raggio della goccia rotonda",
+        "soundlift_sigma": "tensione superficiale",
+        "soundlift_rho": "densità dell’aria",
+        "soundlift_c": "velocità del suono nell’aria",
+        "soundlift_Rstar": "larghezza critica su quella della goccia rotonda",
+        "soundlift_R": "raggio alla vita della goccia",
+        "soundlift_U": "velocità efficace dell’aria",
+        "soundlift_Uhat": "ampiezza della velocità dell’aria",
+        "soundlift_pmin": "minima ampiezza di pressione che regge la sfera",
+        "soundlift_rhop": "densità della sfera, qui d’acqua",
+        "soundlift_g": "accelerazione di gravità",
+        "soundlift_k": "numero d’onda",
+        "soundlift_L": "livello",
+        "soundlift_chi": "larghezza su altezza della goccia",
+        "soundlift_s": "superficie su quella della goccia rotonda",
+        "soundlift_Ba": "numero di Bond acustico",
+        "soundlift_kappa": "aria trascinata, come quota del volume della goccia",
+        "soundlift_Acr": "ampiezza di pressione critica",
+        "soundlift_dL": "differenza dei livelli più alti"
+      }
+    }
+  }
+}

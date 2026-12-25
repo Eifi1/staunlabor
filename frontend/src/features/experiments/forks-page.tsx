@@ -12,6 +12,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/forks";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld } from "./held";
 import { PreviewPending, type PreviewProps } from "./preview-mode";
@@ -108,6 +109,7 @@ export function ForksPage() {
   return (
     <ExhibitFrame
       exhibit="forks"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.forks.at.setup")}</p>

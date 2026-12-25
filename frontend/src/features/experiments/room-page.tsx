@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/room";
 import { ExhibitFrame } from "./exhibit-frame";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import { RoomBuild, RoomComputed, RoomModel, RoomTrick } from "./room-sections";
@@ -44,6 +45,7 @@ export function RoomPage() {
   return (
     <ExhibitFrame
       exhibit="room"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.room.at.look")}</p>

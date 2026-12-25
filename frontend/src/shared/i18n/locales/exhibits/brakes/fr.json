@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "brakes": {
+      "at": {
+        "cars": "Deux voitures identiques roulent côte à côte, l’une à 50, l’autre à 60 km/h. Les deux conducteurs voient un ballon sur la route au même moment et au même endroit, et tous deux freinent aussi fort que la route le permet. Le ballon se trouve là où la voiture la plus lente s’arrête tout juste.",
+        "reaction": "Tant que le conducteur ne freine pas, la voiture continue sans ralentir. Le Bureau suisse de prévention des accidents (BPA, en allemand BFU) compte avec un temps de réaction normal d’environ 2 secondes ; cette page commence de même.",
+        "wheels": "Une roue freinée tourne moins vite que la voiture n’avance. Si l’on freine trop fort, elle cesse de tourner et ne fait plus que glisser. Un système antiblocage (ABS) l’évite, et la voiture reste dirigeable."
+      },
+      "view_scene": "Deux voitures sur la route avec leur distance de réaction et leur distance de freinage",
+      "view_speed": "La vitesse des deux voitures le long du trajet",
+      "view_grip": "L’adhérence selon le glissement sur quatre routes",
+      "view_trick": "Les carrés des vitesses 50 et 60 et ce qui reste entre eux",
+      "play": {
+        "title": "Les deux freinent au même moment",
+        "hint": "Faites rouler les deux voitures et changez la vitesse, le temps de réaction et la route. Chaque changement les ramène au départ.",
+        "caption": "Chaque ligne donne la vitesse au départ, puis distance de réaction + distance de freinage = trajet jusqu’ici. La ligne en tirets montre où la voiture la plus lente s’arrête. Les distances sont à l’échelle, les voitures sont dessinées plus grandes.",
+        "now": "maintenant {{v}} km/h",
+        "here": "ici encore {{v}} km/h",
+        "reaction_way": "Distance de réaction",
+        "braking_way": "Distance de freinage",
+        "slow": "Vitesse de la première",
+        "slow_hint": "La plus lente des deux voitures.",
+        "more": "La seconde roule plus vite de",
+        "more_hint": "L’avance de vitesse de la seconde voiture.",
+        "reaction": "Temps de réaction",
+        "reaction_hint": "Entre voir et freiner, le même pour les deux conducteurs. Le BPA compte environ 2 s.",
+        "road": "Route",
+        "roads": {
+          "dry": "sèche",
+          "wet": "mouillée",
+          "snow": "neige",
+          "ice": "glace"
+        },
+        "brakes": "Roues",
+        "kinds": {
+          "abs": "avec ABS",
+          "locked": "bloquées",
+          "abs_note": "Dans ce modèle, l’ABS tient toujours le meilleur glissement. Un vrai ABS oscille autour.",
+          "locked_note": "Les roues sont à l’arrêt dès le premier instant et glissent. La voiture n’est alors plus dirigeable non plus."
+        },
+        "status": {
+          "drive": "Les deux conducteurs voient le ballon au même moment et au même endroit.",
+          "rest": "Là où la voiture partie de {{slow}} km/h est arrêtée, après {{way}} m, la seconde roule encore à {{rest}} km/h.",
+          "unbraked": "Là où la voiture partie de {{slow}} km/h est arrêtée, après {{way}} m, le second conducteur n’a pas encore freiné. Sa voiture roule à {{rest}} km/h."
+        },
+        "rest_tile": "La seconde, là où la première est arrêtée",
+        "floor_tile": "De même sans temps de réaction",
+        "further_tile": "La seconde va plus loin de",
+        "ratio_tile": "Freinage de la seconde comparé à la première",
+        "slows_tile": "Décélération",
+        "slip_tile": "Glissement des roues"
+      },
+      "chart": {
+        "way": "Trajet en m",
+        "speed": "Vitesse en km/h",
+        "from": "à {{v}} km/h",
+        "speed_caption": "La vitesse le long du trajet. Elle reste d’abord la même, tant que le conducteur réagit. Puis elle baisse, doucement au début et brusquement sur les derniers mètres. L’anneau montre la vitesse de la seconde voiture là où la première est arrêtée.",
+        "slip": "Glissement en %",
+        "grip": "Adhérence",
+        "grip_caption": "La force avec laquelle un pneu adhère selon qu’il glisse plus ou moins : à gauche la roue tourne librement, à droite elle est bloquée. La ligne en tirets marque le meilleur glissement. Le point plein montre à quel glissement les roues freinent maintenant."
+      },
+      "sweet": {
+        "trick": "Un frein retire à une voiture la même énergie à chaque mètre, pas la même vitesse. L’énergie croît comme le carré de la vitesse : 50 × 50 font 2500, 60 × 60 font 3600. La distance de freinage de la première voiture consomme 2500. Sur la même longueur de freinage, la seconde perd aussi 2500, et il lui en reste 1100. C’est le carré de 33 : elle roule encore à 33 km/h, pas à 10.",
+        "caption": "À gauche, le carré de 60 avec celui de 50 à l’intérieur. Le bord qui reste est aussi grand que le carré de droite, de côté 33.",
+        "reaction": "À cela s’ajoute le temps de réaction. En 2 s, la seconde voiture parcourt 5,6 m de plus que la première avant de freiner, et ces mètres lui manquent à la fin. Les 33 km/h deviennent ainsi 50. Avec 1 s de réaction, ce serait 42.",
+        "double": "D’où le titre de cette page : deux fois plus vite, quatre fois plus loin. À 100 km/h, la distance de freinage sur route sèche est de 39,3 m, à 50 km/h de 9,8 m. La distance de réaction ne fait que doubler. Avec 2 s de réaction, la distance d’arrêt entière devient donc deux fois et demie plus longue : 94,9 m au lieu de 37,6."
+      },
+      "model": {
+        "intro": "La distance d’arrêt a deux parties. Pendant la première, la voiture ne sent encore rien : le conducteur voit, décide et appuie sur le frein.",
+        "reaction": "La distance de réaction est la vitesse fois le temps de réaction. Avec 2 s, cela fait 27,8 m à 50 km/h et 33,3 m à 60 km/h.",
+        "energy_intro": "Dans la seconde partie, la voiture cède son énergie de mouvement aux freins et aux pneus. La route la retient au plus avec l’adhérence μ fois son poids.",
+        "energy": "L’énergie de mouvement est égale à la force de freinage fois la distance de freinage. La masse s’élimine, et la distance de freinage croît comme le carré de la vitesse.",
+        "energy_numbers": "Sur route sèche, le BPA compte pour une voiture une adhérence de 1,0, comme cette page. À 50 km/h, cela donne 9,8 m de freinage et 37,6 m d’arrêt ; à 60 km/h, 14,2 m et 47,5 m. Une vitesse 1,2 fois plus grande donne une distance de freinage 1,44 fois plus grande.",
+        "rest_intro": "À quelle vitesse la seconde voiture roule-t-elle donc là où la première est arrêtée ? On retranche de son énergie ce que le frein a pris jusque-là.",
+        "rest": "Le carré de la vitesse restante est la différence des deux carrés, plus une part pour le temps de réaction. La formule vaut si la seconde voiture freine déjà à cet endroit ; sinon, elle roule encore à pleine vitesse.",
+        "rest_numbers": "Sans temps de réaction, la route disparaît du calcul : sur l’asphalte comme sur la glace, il reste 33 des 60 km/h ; seulement, sur la glace, l’endroit est bien plus loin. À 50 km/h, la distance de freinage est de 12,0 m sur route mouillée, 32,8 m sur la neige et 98,4 m sur la glace. Et là où une voiture partie de 30 km/h est arrêtée, après 20,2 m, un conducteur à 50 km/h avec 2 s de réaction n’a pas encore freiné du tout.",
+        "slip_intro": "D’où vient l’adhérence ? Un pneu ne freine que s’il glisse un peu. Combien, c’est le glissement qui le dit.",
+        "slip": "Le glissement compare la vitesse à laquelle la roue roule à celle de la voiture. À 0, la roue tourne librement ; à 1, soit 100 %, elle est à l’arrêt.",
+        "grip": "La « Magic Formula » de Hans B. Pacejka décrit des pneus mesurés avec quatre nombres. Sa forme n’a pas de raison physique particulière ; elle convient bien, voilà tout.",
+        "grip_numbers": "Avec les nombres utilisés ici, le pneu adhère le mieux à 18 % de glissement sur route sèche et à 9 % sur route mouillée ; une autre source donne environ 8 à 25 % pour le meilleur glissement. Sur la neige et la glace, le maximum plat de ces courbes est plus haut, à 31 et 39 %. Dans ce modèle, des roues bloquées demandent 9 % de freinage en plus sur route sèche et 29 % sur route mouillée.",
+        "antilock": "Un ABS relâche le frein d’une roue sur le point de se bloquer, puis le serre à nouveau, 15 fois par seconde sur certains systèmes. Son principal avantage est que la voiture reste dirigeable : un pneu bloqué ne transmet aucune force latérale. Un vrai ABS ne raccourcit pas toujours la distance de freinage. Sur route sèche, elle peut aussi s’allonger, et même nettement sur du gravier ou de la neige. Dans ce modèle, cela n’arrive pas."
+      },
+      "computed": {
+        "system": "Pour chaque instant, la page calcule jusqu’où chaque voiture est arrivée. Tant que le conducteur réagit, c’est la vitesse fois le temps ; ensuite la vitesse baisse régulièrement. Ce sont des formules exactes ; rien n’est approché pas à pas.",
+        "way": "Le trajet pendant le freinage, jusqu’à l’arrêt.",
+        "best": "Le meilleur glissement. Le sinus est maximal là où son angle atteint π/2. On en tire φ, et le glissement correspondant se cherche en coupant l’intervalle en deux.",
+        "left_out": "Sont laissés de côté : le court instant avant que le frein morde à fond ; les oscillations d’un vrai ABS ; le fait que l’adhérence change avec la vitesse, la charge, la température et l’usure ; l’aquaplanage ; la résistance de l’air et la pente. La page ne calcule pas ce qui se passe lors d’un choc.",
+        "cautious": "D’autres comptent plus prudemment. Sur route mouillée, le BPA prend 0,75 au lieu du 0,82 de cette page et trouve 13,1 m de freinage à 50 km/h. Pour reconstituer un accident, 0,7 est une valeur de base courante ; cela donne 14 m au lieu de 9,8."
+      },
+      "symbols": {
+        "sr": "distance de réaction",
+        "sb": "distance de freinage",
+        "v": "vitesse au départ",
+        "t": "temps de réaction",
+        "m": "masse de la voiture",
+        "mu": "adhérence entre pneu et route",
+        "g": "accélération de la pesanteur",
+        "vr": "vitesse de la seconde voiture là où la première est arrêtée",
+        "v1": "vitesse de la première voiture",
+        "v2": "vitesse de la seconde voiture",
+        "kappa": "glissement, de 0 à 1",
+        "omega": "vitesse angulaire de la roue",
+        "R": "rayon de la roue",
+        "phi": "grandeur intermédiaire qui croît avec le glissement",
+        "B": "raideur du début de la courbe",
+        "C": "forme de la courbe",
+        "D": "adhérence maximale",
+        "E": "courbure près du maximum",
+        "x": "trajet depuis l’instant où le conducteur voit le ballon",
+        "tau": "temps depuis cet instant",
+        "best": "meilleur glissement"
+      }
+    },
+    "checks": {
+      "cases": {
+        "brakes": {
+          "fifty": {
+            "title": "À 50 km/h : 37,6 m jusqu’à l’arrêt",
+            "setting": "Route sèche, 2 s de réaction, la première voiture à 50 km/h.",
+            "reads": "Pour 50 km/h, le tableau du BPA donne 27,8 m de réaction, 9,8 m de freinage et 37,6 m d’arrêt. Il suppose un coefficient de frottement de 1,0 et un temps de réaction de 2 secondes.",
+            "why": "Vérifie toute la distance d’arrêt avec le tableau du bureau suisse. La page trouve 37,613 m ; le tableau est arrondi à 0,1 m."
+          },
+          "sixty": {
+            "title": "À 60 km/h : 14,2 m de freinage",
+            "setting": "Route sèche, la seconde voiture à 60 km/h.",
+            "reads": "Distance de freinage d’une voiture de tourisme sur chaussée sèche à 60 km/h : 14,2 m.",
+            "why": "Vérifie la distance de freinage de la voiture la plus rapide. La page trouve 14,163 m ; le tableau est arrondi à 0,1 m."
+          },
+          "hundred": {
+            "title": "Deux fois plus vite : 39,3 m",
+            "setting": "50 contre 100 km/h sur route sèche.",
+            "reads": "Le tableau du BPA donne une distance de freinage de 39,3 m pour 100 km/h et de 9,8 m pour 50 km/h.",
+            "why": "Vérifie qu’une vitesse double donne une distance de freinage quadruple. La page trouve 39,341 m."
+          },
+          "thirty": {
+            "title": "30 contre 50 : pas encore freiné",
+            "setting": "La première voiture à 30, la seconde à 50 km/h, 2 s de réaction.",
+            "reads": "Là où une voiture partie de 30 km/h s’arrête après un freinage à fond, la voiture à 50 km/h est encore dans la phase de réaction.",
+            "why": "Vérifie qu’il ne manque rien à la vitesse de la seconde voiture à cet endroit. La première s’arrête après 20,2 m, la seconde ne freine qu’après 27,8 m."
+          },
+          "ice": {
+            "title": "Sans temps de réaction, sur la glace : 33 km/h",
+            "setting": "50 contre 60 km/h sur la glace, temps de réaction 0.",
+            "reads": "La distance de freinage est le carré de la vitesse divisé par deux fois l’accélération de la pesanteur fois le coefficient de frottement.",
+            "why": "Vérifie que la route disparaît sans temps de réaction. À la main : √(60² − 50²) = √1100 = 33,166 km/h.",
+            "step": "Aucune source n’écrit la formule ainsi. La seconde voiture freine sur la distance de freinage de la première, v₁²/(2μg). Le carré de sa vitesse y perd 2μg fois cette distance, soit exactement v₁². Il reste v₂² − v₁²."
+          },
+          "locked": {
+            "title": "Roues bloquées sur route mouillée : 0,64",
+            "setting": "Route mouillée, roues bloquées : 100 % de glissement.",
+            "reads": "La Magic Formula, avec les nombres pour l’asphalte mouillé : B = 12, C = 2,3, D = 0,82, E = 1.",
+            "why": "Vérifie l’adhérence au bout de la courbe. À la main : 0,82 · sin(2,3 · arctan(arctan 12)) = 0,6372."
+          }
+        }
+      },
+      "symbols": {
+        "brakes_s": "distance d’arrêt",
+        "brakes_sb": "distance de freinage",
+        "brakes_v": "vitesse au départ",
+        "brakes_t": "temps de réaction",
+        "brakes_mu": "adhérence entre pneu et route",
+        "brakes_g": "accélération de la pesanteur",
+        "brakes_s1": "distance d’arrêt de la première voiture",
+        "brakes_v1": "vitesse de la première voiture",
+        "brakes_v2": "vitesse de la seconde voiture",
+        "brakes_vr": "vitesse de la seconde voiture là où la première est arrêtée",
+        "brakes_B": "raideur du début de la courbe",
+        "brakes_C": "forme de la courbe",
+        "brakes_D": "adhérence maximale"
+      }
+    }
+  }
+}

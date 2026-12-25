@@ -9,6 +9,7 @@ import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
 import { HIGHEST_PLAYED_HZ, useGlidingTones, type Voice } from "./doppler-sound";
+import { CHECKS } from "./checks/tuningfork";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RunPauseButton, SoundSwitch } from "./play-controls";
@@ -104,6 +105,7 @@ export function TuningForkPage() {
   return (
     <ExhibitFrame
       exhibit="tuningfork"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.tuningfork.at.fork")}</p>

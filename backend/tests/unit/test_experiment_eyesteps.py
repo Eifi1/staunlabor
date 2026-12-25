@@ -175,5 +175,5 @@ def test_the_check_cases_agree_and_the_browser_has_them():
     assert [r.key for r in values.values() if r.derived] == ["climb", "odds"]
     assert f"{e.cone_sr(180) / e.cone_sr(25):.1f}" == "42.2"
     root = Path(__file__).parents[3] / "frontend/src/features/experiments"
-    cases = json.loads((root / "simulate/engine-cases.json").read_text(encoding="utf8"))["eyesteps"]
+    cases = json.loads((root / "simulate/cases/eyesteps.json").read_text(encoding="utf8"))
     assert cases["constants"]["PAPER_STEPS"] == PAPER[0]

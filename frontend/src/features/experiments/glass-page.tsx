@@ -10,6 +10,7 @@ import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
 import { useGlidingTones } from "./doppler-sound";
+import { CHECKS } from "./checks/glass";
 import { ExhibitFrame } from "./exhibit-frame";
 import { CHART_POINTS, GlassBuild, GlassComputed, GlassModel, GlassTrick } from "./glass-sections";
 import { SideView, TopView } from "./glass-views";
@@ -53,6 +54,7 @@ export function GlassPage() {
   return (
     <ExhibitFrame
       exhibit="glass"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.glass.at.table")}</p>

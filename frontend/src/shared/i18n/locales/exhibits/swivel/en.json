@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "swivel": {
+      "front_view": "The person on the chair from the front, holding the wheel by its axle; the view turns with the chair",
+      "top_view": "The chair from above, with the person and the wheel; the marks on the floor stand still",
+      "at": {
+        "sit": "A chair turns freely on its column. You sit on it and hold a bicycle wheel by two handles at the ends of its axle; someone spins the wheel by hand, its axle upright.",
+        "tilt": "Tilt the axle to one side and the chair starts to turn. Upside down, it turns faster still; bring the wheel back upright and the chair stops again – almost."
+      },
+      "play": {
+        "title": "On the swivel chair",
+        "hint": "Take the axle’s upper handle and tilt it, or turn the wheel over with the button. The chair turns as soon as the wheel’s spin no longer points up.",
+        "turn_over": "Turn over",
+        "tilt": "Tilt of the axle",
+        "tilt_hint": "Where the hands turn the axle to, from upright (0°) to upside down (180°); half a turn a second at most.",
+        "reach": "Wheel in front of the body",
+        "reach_hint": "From the column to the hub: close to the chest, or held out with straight arms. Pull it in while the chair turns, and it turns faster.",
+        "spin": "Spin of the wheel",
+        "spin_hint": "Turns a second, set before sitting down: a new spin starts again from rest.",
+        "caption": "Left, from the front, the view turning with the chair; right, from above, the floor standing still. The coloured dot is the end of a spoke.",
+        "verdict": "Turned over, the chair turns at {{flip}} turns a second, the way the wheel spun at the start – a little more than twice as fast as with the axle level ({{level}})."
+      },
+      "figures": {
+        "turn": "Chair’s turn",
+        "per_s": "per s",
+        "tilt": "Tilt",
+        "torque": "Torque in the hands",
+        "push": "Torque on the chair",
+        "chair_share": "Chair’s angular momentum",
+        "wheel_up": "Wheel’s, pointing up",
+        "wheel_inertia": "Wheel’s moment of inertia",
+        "wheel_momentum": "Wheel’s angular momentum",
+        "chair_inertia": "Chair’s moment of inertia",
+        "stops": "Turned over, stops after"
+      },
+      "chart": {
+        "hint": "The chair’s turn against the tilt, from rest and without friction, for the wheel’s place set above; the line marks the tilt now.",
+        "turn": "Chair’s turn",
+        "tilt": "Tilt",
+        "now": "now",
+        "time": "Time"
+      },
+      "change": {
+        "title": "Change the exhibit",
+        "hint": "The exhibit’s numbers are not published: a 28-inch wheel with a weighted rim and a seated person of about 70 kg are assumed. Every change starts again from rest.",
+        "rim": "Mass of the rim",
+        "rim_hint": "The rim with its tyre, as a thin ring; spokes and hub are left out.",
+        "seated": "Chair and seated person",
+        "seated_hint": "Their moment of inertia about the column, without the arms. Assumed: we found no measurement of a seated person about the vertical.",
+        "friction": "Bearing friction",
+        "friction_hint": "A steady torque against the chair’s turn, assumed; it never turns the chair back."
+      },
+      "model": {
+        "intro": "The chair’s bearing holds the column against every push but one: turning it. About the vertical only its small friction acts from outside, so the angular momentum about the vertical stays what it was.",
+        "kept": "The angular momentum about the vertical has two parts: the turn of the chair with everything on it, and the part of the wheel’s spin that points up. What one loses, the other gains.",
+        "wheel": "The wheel’s angular momentum lies along its axle: the rim, a thin ring, has the moment of inertia m·r² about it. Its bearing is taken as free, so the spin about the axle stays; the hands only turn its direction.",
+        "chair": "What turns with the chair: the chair with the seated person (assumed), each arm a rod from the shoulder to the hub, the wheel carried round in front, and the tilted wheel’s own turn about the vertical, which is not along its axle: half of m·r², the more the more it is tilted.",
+        "turn": "Started at rest with the axle upright, the chair turns by the tilt alone: upright not at all, level a little less than half as fast as at its fastest, and fastest upside down, when it has twice the wheel’s angular momentum.",
+        "hands": "Tilting the axle turns the direction of the spin, and that takes a torque from the hands. Its vertical part is the push the chair gets back: none as the tilt begins, all of it with the axle level.",
+        "left_out": "Left out: the spokes and the hub, the wheel’s bearing, the arms’ own motion while tilting, the handles’ distance from the hub, the air. While the chair carries the tilted wheel round, the hands feel a further torque across; the readout leaves it out."
+      },
+      "symbols": {
+        "Lz": "angular momentum about the vertical",
+        "Ic": "moment of inertia of what turns with the chair",
+        "Omega": "the chair’s turn",
+        "Iw": "the wheel’s moment of inertia about its axle",
+        "omega": "the wheel’s spin",
+        "theta": "the axle’s tilt from upright",
+        "m": "the rim’s mass",
+        "r": "the rim’s radius",
+        "n": "the wheel’s turns a second",
+        "I0": "the chair and the seated person without the arms",
+        "ma": "the mass of one arm",
+        "s": "how far each shoulder is to the side of the column",
+        "d": "how far the hub is in front of the column",
+        "tau": "the torque that turns the axle",
+        "theta_dot": "how fast the axle is tilted",
+        "tau_z": "its vertical part, the push on the chair",
+        "Omega_flip": "the chair’s turn with the wheel turned over",
+        "h": "the chair’s part of the angular momentum, its moment of inertia times its turn",
+        "tau_f": "the bearing’s friction torque",
+        "dt": "the time of one frame"
+      },
+      "sweet": {
+        "flip": "Upside down, the wheel’s spin points down: the chair has to make up twice what pointed up. In this build it turns at {{flip}} turns a second, tilted level at {{level}} – turned over, then, {{ratio}} times as fast. A little more than twice, because level the wheel’s own diameter turns with the chair too.",
+        "formula": "Turned over from rest: twice the wheel’s angular momentum, shared out over everything that turns with the chair.",
+        "hands": "The turn is not free. Turning the wheel over in a second takes {{torque}} N·m in the hands, and the turning chair has {{energy}} J of energy. It can only come from the person’s muscles, since the wheel spins as fast as before.",
+        "replay_free": "The chart: turned over after a second, held for ten, brought back. Without friction in the bearing the chair keeps its turn while the wheel is held over, and stops exactly when the wheel is upright again.",
+        "replay": "The chart: turned over after a second, held for ten, brought back. The bearing has meanwhile taken some of the chair’s angular momentum, so brought back the chair does not stop: it turns backwards at {{back}} turns a second until the friction halts it. Turned over and held, it would stand still after {{stops}} s."
+      },
+      "computed": {
+        "system": "There is no differential equation to solve for the turn: what is kept gives the chair’s turn at every tilt directly. Only the bearing’s friction acts over time, and a steady torque takes the same from the chair’s part every second until it is naught – that is exact. The page takes one step a frame, a sixtieth of a second:",
+        "step": "The chair’s part of the angular momentum, what the bearing leaves of it, the angular momentum after the step, and the chair’s turn.",
+        "hands": "The hands turn the axle towards the tilt asked for, half a turn a second at most: a wheel turned over in a second, and the torque in the hands the gyroscopic one of that rate.",
+        "check": "The same step runs in Python (the engine) and in the browser; both are held to the same numbers, and the checks below run the engine’s loop at the page’s step."
+      }
+    },
+    "checks": {
+      "cases": {
+        "swivel": {
+          "wheel": {
+            "title": "The wheel’s angular momentum",
+            "setting": "The page’s wheel: 2 kg of rim at 33 cm, three turns a second.",
+            "reads": "The rim, a thin ring, has m·r² about its axle; times the spin, that is the angular momentum along the axle.",
+            "why": "Checks the number everything else stands on: 4.11 kg·m²/s."
+          },
+          "flip": {
+            "title": "Turned over: twice the wheel’s",
+            "setting": "From rest, the wheel upright, turned over in a second; no friction in the bearing.",
+            "reads": "Upright the wheel holds all of the angular momentum; upside down its own points the other way, so the chair takes up twice the wheel’s.",
+            "why": "Checks the page’s loop against the textbook result: 2.58 rad/s, 0.41 turns a second. The chair’s moment of inertia is summed here, the arms with the parallel-axis rule.",
+            "step": "The first source gives the twice; the second that a sum is kept where no torque acts – about the vertical here, since the bearing cannot turn the chair; the third the rod about its middle, moved to the column; the fourth the ring."
+          },
+          "level": {
+            "title": "Tilted level",
+            "setting": "From rest, the axle tilted level in half a second; no friction.",
+            "reads": "Level, nothing of the spin points up: the chair has all of it. The level wheel also turns about its own diameter with the chair, ½·m·r².",
+            "why": "Checks the chair’s turn with the axle level, 1.25 rad/s: a little less than half of the turn after a flip, as the page says.",
+            "step": "No source treats the tilt halfway; the kept vertical part (the first two sources) and the ring about a diameter (the third) give it."
+          },
+          "push": {
+            "title": "The push with the axle level",
+            "setting": "Turned over in a second, without friction: the axle turned at half a turn a second.",
+            "reads": "Turning the direction of the spin at θ̇ takes τ = θ̇·L; with the axle level it is all about the vertical, and the chair gets it.",
+            "why": "Checks the push the loop gives the chair with the axle level: 12.9 N·m.",
+            "step": "Tatum’s τ = Ω × L is for a top turned about the vertical; here the axle is turned across instead, Ω ⊥ L, so τ = θ̇·L, and with the axle level it points up."
+          },
+          "bearing": {
+            "title": "What the bearing takes",
+            "setting": "Turned over in a second and held, 0.1 N·m of friction in the bearing.",
+            "reads": "The bearing’s torque takes the same angular momentum every second: ten seconds after the flip began, the chair has twice the wheel’s angular momentum less ten seconds of the bearing’s torque.",
+            "why": "Checks the turn’s slow fall on the page: 2.27 rad/s after ten seconds, from 2.58.",
+            "step": "The first source gives dL/dt = Στ; the bearing’s friction is the only torque about the vertical, and it acts from the flip’s first step on, when the chair starts to turn."
+          }
+        }
+      },
+      "symbols": {
+        "swivel_L": "the wheel’s angular momentum along its axle",
+        "swivel_I": "the rim’s moment of inertia about its axle",
+        "swivel_omega": "the wheel’s spin",
+        "swivel_m": "the rim’s mass",
+        "swivel_r": "the rim’s radius",
+        "swivel_n": "the wheel’s turns a second",
+        "swivel_Omega": "the chair’s turn",
+        "swivel_Ic": "what turns with the chair, the axle upright",
+        "swivel_I0": "the chair and the seated person without the arms",
+        "swivel_ma": "the mass of one arm",
+        "swivel_l": "the length of one arm, from the shoulder to the hub",
+        "swivel_s": "how far each shoulder is to the side of the column",
+        "swivel_d": "how far the hub is in front of the column",
+        "swivel_tau": "the push on the chair",
+        "swivel_theta_dot": "how fast the axle is turned",
+        "swivel_tauf": "the bearing’s friction torque",
+        "swivel_t": "the time since the flip began"
+      }
+    }
+  }
+}

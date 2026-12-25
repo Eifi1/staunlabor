@@ -10,6 +10,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
 import { CruisingComputed, CruisingModel, CruisingTrick } from "./cruising-sections";
 import { EnergyChart, SceneView } from "./cruising-views";
+import { CHECKS } from "./checks/cruising";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RunPauseButton } from "./play-controls";
@@ -46,6 +47,7 @@ export function CruisingPage() {
   return (
     <ExhibitFrame
       exhibit="cruising"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.cruising.at.car")}</p>

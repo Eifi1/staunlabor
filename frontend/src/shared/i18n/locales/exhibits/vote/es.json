@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "vote": {
+      "names": {
+        "mountain": "Montaña",
+        "lake": "Lago",
+        "town": "Ciudad"
+      },
+      "at": {
+        "ballots": "Una clase con 21 votos decide adónde va de excursión: a la montaña, al lago o a la ciudad. Cada cual ordena los tres destinos en su papeleta. La clase y las papeletas son inventadas.",
+        "do": "Tres reglas habituales cuentan las mismas papeletas: más primeros puestos, segunda vuelta y puntos por cada puesto. Al lado, cada destino se enfrenta a cada uno de los otros. Mueva los votos: ¿cuándo coinciden las reglas y cuándo ningún destino gana a los otros dos?"
+      },
+      "view": {
+        "ballots": "Seis papeletas con los seis órdenes posibles de los tres destinos, cada una con su cantidad al lado",
+        "counts": "Cuatro paneles: el recuento por más votos, con segunda vuelta y por puntos, y los tres duelos"
+      },
+      "panel": {
+        "most": "Más votos",
+        "runoff": "Segunda vuelta",
+        "points": "Puntos",
+        "duels": "Duelos",
+        "tied": "Empate: sin ganador",
+        "most_note": "Se cuentan los primeros puestos",
+        "points_note": "1.er puesto 2 puntos, 2.º 1",
+        "final": "Segunda vuelta sin: {{name}}",
+        "final_tied": "Segunda vuelta: empate",
+        "who_meets": "Empate: ¿quién pasa?",
+        "at_once": "Más de la mitad a la primera",
+        "champion": "Gana los dos: {{name}}",
+        "nobody": "Ninguno gana los dos",
+        "circle": "En círculo: ninguno gana dos"
+      },
+      "play": {
+        "title": "Contar",
+        "hint": "Cada control fija cuántas papeletas tienen ese orden.",
+        "circle": "En círculo",
+        "year": "Condorcet 1785",
+        "counts_caption": "Las mismas papeletas, contadas tres veces (✓ en el ganador), y cada destino contra cada otro (ganador en negrita).",
+        "ballots_caption": "Las seis papeletas posibles y cuántas hay de cada una.",
+        "ballots_tile": "Papeletas",
+        "turns_tile": "Cambia con valor",
+        "turns_note": "de un 1.er puesto: si un 2.º vale tanto, el destino con más votos ya no va solo en cabeza.",
+        "turns_never": "Sin cambio entre 0 y 1, o ninguno va solo en cabeza.",
+        "status": {
+          "three": "Las mismas papeletas, tres recuentos, tres ganadores.",
+          "two": "Los tres recuentos dan dos ganadores distintos.",
+          "one": "Los tres recuentos tienen el mismo ganador: {{name}}.",
+          "tied": "No todos los recuentos dan un ganador: hay empate.",
+          "champion": "Gana sus dos duelos: {{name}}.",
+          "nobody": "Ningún destino gana sus dos duelos.",
+          "circle": "Los duelos van en círculo: {{a}} ante {{b}}, {{b}} ante {{c}}, {{c}} ante {{a}}."
+        }
+      },
+      "lots": {
+        "title": "Si todos votan al azar",
+        "hint": "Aquí cada votante saca al azar uno de los seis órdenes. ¿Con qué frecuencia van los duelos en círculo?",
+        "more": "1000 votaciones más",
+        "caption": "La proporción de círculos entre las votaciones sorteadas hasta ahora. La línea horizontal es la calculada.",
+        "voters": "Votantes por votación",
+        "voters_hint": "Un número impar, para que ningún duelo acabe en empate.",
+        "drawn_tile": "Sorteado",
+        "expected_tile": "Calculado",
+        "limit_tile": "Con cada vez más votos",
+        "status": "{{circles}} de {{elections}} votaciones van en círculo: {{share}} %. Calculado: {{expected}} %."
+      },
+      "chart": {
+        "score": "Puntos",
+        "worth": "Valor de un 2.º puesto (1.er puesto = 1)",
+        "points": "la mitad",
+        "share": "Círculos, %",
+        "elections": "Votaciones sorteadas",
+        "expected": "calculado",
+        "caption": "El ejemplo del principio. A la izquierda solo cuentan los primeros puestos; en el centro, un segundo vale la mitad."
+      },
+      "sweet": {
+        "worth": "¿Cuánto vale un segundo puesto? Ninguna papeleta lo dice. Por más votos no cuenta nada; por puntos, la mitad que un primero. En el ejemplo del principio la montaña solo va en cabeza mientras un segundo puesto valga menos de un séptimo de un primero. Por encima lidera la ciudad. El lago nunca lidera y aun así gana la segunda vuelta.",
+        "withdraw": "Tache mentalmente el lago de todas las papeletas. Nadie cambia de opinión sobre la montaña y la ciudad. Sin embargo, por más votos ya no gana la montaña, sino la ciudad, por 13 a 8. Que participe un destino que no gana decide entre los otros dos.",
+        "fair": "¿Se pueden contar los votos de forma justa? Con dos opciones decide quien tiene más de la mitad. A partir de tres, toda regla que solo cuenta órdenes incumple, con algunas papeletas, una exigencia que parecería evidente. A cuál renunciar no lo dice la matemática. Eso deben acordarlo las personas, mejor antes de votar.",
+        "seats": "Una vez contados los votos, a menudo hay que repartir escaños, y eso tampoco cuadra:",
+        "dice": "También los dados pueden ganarse en círculo:"
+      },
+      "model": {
+        "intro": "Tres destinos se pueden ordenar de seis maneras, así que hay seis papeletas distintas. En las fórmulas los destinos se llaman A, B y C; en la página son montaña, lago y ciudad. Si dos empatan en un lugar decisivo, la página no nombra ganador. Una votación real necesita para eso otra regla, por ejemplo un sorteo.",
+        "score": "Cada primer puesto da un punto, cada segundo g puntos, el último ninguno. Con g = 0 es el recuento por más votos; con g = 1/2, el recuento por puntos.",
+        "points": "Lo habitual son dos puntos por el primer puesto y uno por el segundo. Sale lo mismo si un destino recibe en cada papeleta un punto por cada otro que está debajo: sus puntos son los votos de sus dos duelos juntos. Jean-Charles de Borda describió este recuento en un escrito de 1784.",
+        "circle": "Si se cumplen las tres a la vez, A gana a B, B gana a C y C gana a A. Se elija el destino que se elija, más de la mitad preferiría otro determinado. Y nadie está confundido: cada orden por separado es claro. Sobre esto escribió el marqués de Condorcet en 1785.",
+        "arrow": "El economista Kenneth Arrow demostró en 1951 que esto no se debe a una regla concreta. Pidió lo siguiente: una regla forma un orden común con cualquier conjunto de papeletas. Si todos prefieren X a Y, el resultado también. Que X o Y esté más arriba depende solo de cómo ordena la gente a esos dos. Y nadie decide solo. A partir de tres opciones, ninguna regla lo cumple todo.",
+        "arrow_limits": "El teorema no dice que toda votación salga mal. Dice que para cada regla de este tipo hay papeletas con las que se incumple una exigencia, no con qué frecuencia ocurre. Y vale para reglas que solo conocen órdenes. Si la gente pone notas, no se aplica; entonces surgen otras preguntas.",
+        "limit": "Si cada votante saca al azar uno de los seis órdenes, la proporción de círculos se acerca al 8,77 % cuantos más votantes haya. Con tres votantes es del 5,6 %; con 101, del 8,69 %.",
+        "real": "Los votantes reales no votan al azar; el supuesto es desfavorable a propósito. En un estudio de 883 elecciones entre tres candidaturas, formadas con papeletas reales, el 0,7 % iba en círculo."
+      },
+      "symbols": {
+        "S": "puntuación del destino X",
+        "e": "número de primeros puestos de X",
+        "z": "número de segundos puestos de X",
+        "g": "valor de un segundo puesto, de 0 a 1",
+        "P": "puntos de X según la regla 2–1–0",
+        "nXY": "papeletas en las que X está por encima de Y",
+        "nXZ": "papeletas en las que X está por encima de Z, el tercer destino",
+        "nAB": "papeletas en las que A está por encima de B",
+        "nBC": "papeletas en las que B está por encima de C",
+        "nCA": "papeletas en las que C está por encima de A",
+        "N": "número total de papeletas",
+        "pinf": "proporción de círculos a la que se tiende con cada vez más votantes",
+        "pn": "proporción de votaciones que van en círculo",
+        "qn": "probabilidad de que A gane a B y B gane a C",
+        "n": "número de votantes",
+        "w": "probabilidad de que, de n votantes, i pongan A por encima de B y j pongan B por encima de C",
+        "ij": "estos dos números, cada uno de 0 a n"
+      },
+      "computed": {
+        "counts": "Los recuentos solo suman números enteros. Quien tiene más de la mitad de los primeros puestos gana sin segunda vuelta. Si no, queda fuera el destino con menos primeros puestos, y cada papeleta cuenta para el que esté más arriba de los otros dos.",
+        "step": "La proporción de círculos se construye votante a votante. Se sigue cuántos ponen A por encima de B y cuántos B por encima de C. De los seis órdenes, uno no aumenta ningún número, dos solo el primero, dos solo el segundo y uno ambos.",
+        "share": "De la probabilidad de que A gane a B y a la vez B gane a C se obtiene la proporción de círculos. Vale para un número impar de votantes.",
+        "drawn": "Las votaciones al azar salen de un generador con inicio fijo; todos ven las mismas. Con 101 votantes, la proporción sorteada se aparta de la calculada, en el 95 % de los casos, como mucho: 1,7 puntos porcentuales tras 1000 votaciones, 0,6 tras 10 000.",
+        "left_out": "No está en el modelo: papeletas que omiten un destino o igualan dos, más de tres opciones, y personas que escriben un orden distinto del suyo porque conocen la regla. No hay ecuación diferencial."
+      }
+    },
+    "checks": {
+      "cases": {
+        "vote": {
+          "duel": {
+            "title": "Ciudad contra montaña: 13 a 8",
+            "setting": "Las papeletas del principio: 1, 7, 0, 7, 0 y 6.",
+            "reads": "Las papeletas en las que C, la ciudad, está por encima de A, la montaña.",
+            "why": "Comprueba el duelo que pierde el ganador por más votos. El ejemplo figura así en la fuente."
+          },
+          "points": {
+            "title": "El ejemplo de Condorcet: 109 puntos",
+            "setting": "81 papeletas: 30, 1, 29, 10, 10 y 1.",
+            "reads": "Dos puntos por cada primer puesto y uno por cada segundo de B, el lago.",
+            "why": "Comprueba los puntos con un ejemplo de 1785. El lago gana por puntos, pero pierde su duelo contra la montaña."
+          },
+          "three": {
+            "title": "Tres votantes al azar: 5,556 % de círculos",
+            "setting": "3 votantes por votación.",
+            "reads": "La proporción calculada; la fuente la da en su tabla.",
+            "why": "Comprueba la construcción votante a votante en el caso más pequeño. Se puede contar a mano: 12 de 216 posibilidades."
+          },
+          "hundred": {
+            "title": "101 votantes al azar: 8,690 % de círculos",
+            "setting": "101 votantes por votación.",
+            "reads": "La proporción calculada; la fuente la da en su tabla.",
+            "why": "Comprueba cien pasos seguidos: aquí un error se acumularía."
+          },
+          "worth": {
+            "title": "Desde un séptimo la montaña ya no lidera",
+            "setting": "Las papeletas del principio: 1, 7, 0, 7, 0 y 6.",
+            "reads": "El valor g de un segundo puesto con el que montaña y ciudad tienen los mismos puntos.",
+            "why": "Comprueba dónde la regla cambia de ganador.",
+            "step": "La montaña tiene 8 primeros puestos y ningún segundo; la ciudad, 6 primeros y 14 segundos. De 8 = 6 + 14·g sale g = 1/7. También el lago tiene entonces 7 + 7/7 = 8."
+          },
+          "drawn": {
+            "title": "10 000 votaciones al azar: 5,75 % de círculos",
+            "setting": "3 votantes por votación, 10 000 votaciones sorteadas.",
+            "reads": "La proporción calculada, 5,556 %, está en la tabla de la fuente. En la página salen 575 círculos.",
+            "why": "Comprueba el sorteo de la página con el cálculo. Con tantas votaciones, la proporción sorteada se aparta, en el 95 % de los casos, 0,45 puntos porcentuales como mucho."
+          }
+        }
+      },
+      "symbols": {
+        "vote_nCA": "papeletas en las que C está por encima de A",
+        "vote_PB": "puntos de B según la regla 2–1–0",
+        "vote_eB": "número de primeros puestos de B",
+        "vote_zB": "número de segundos puestos de B",
+        "vote_p": "proporción de votaciones que van en círculo",
+        "vote_q": "probabilidad de que A gane a B y B gane a C",
+        "vote_g": "valor de un segundo puesto, de 0 a 1",
+        "vote_K": "votaciones al azar que van en círculo"
+      }
+    }
+  }
+}

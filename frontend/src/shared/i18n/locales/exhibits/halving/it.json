@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "halving": {
+      "at": {
+        "number": "Pensi un numero intero da 1 a un milione. La pagina chiede «È maggiore di …?» e Lei risponde onestamente con sì o no. Dopo al massimo venti domande il numero è lì, senza alcuna fortuna.",
+        "page": "Può anche scambiare i ruoli: la pagina pensa un numero e Lei domanda. Oppure la pagina si sottrae. Allora non si decide per nessun numero e dà ogni volta la risposta che ne lascia il più possibile.",
+        "history": "Venti domande da sì o no sono un vecchio gioco di società, a Londra vi si giocava già negli anni Ottanta del Settecento. I computer cercano allo stesso modo in elenchi ordinati; si chiama ricerca binaria. Con i nomi la domanda è: viene nell’alfabeto dopo il nome che sta in mezzo?"
+      },
+      "view_line": "Retta dei numeri: ciò che resta dopo le ultime domande, ingrandito ogni volta a tutta la larghezza",
+      "view_stairs": "Scala: quanti numeri sono ancora possibili dopo ogni domanda",
+      "view_tree": "Albero di tre domande con otto estremità",
+      "view_cut": "Curva: domande in media, a seconda di dove si taglia",
+      "stairs_axis": "domande",
+      "cut_axis_questions": "domande in media",
+      "cut_axis_share": "parte inferiore in per cento",
+      "play": {
+        "title": "Il gioco dell’indovinare",
+        "hint": "Pensi un numero e risponda «Sì» o «No». «Indietro» toglie l’ultima risposta. Se domanda Lei, regoli con il cursore dove taglia la Sua domanda. «A metà» lo mette nel mezzo.",
+        "who": "Chi pensa il numero?",
+        "whos": {
+          "reader": "Io",
+          "page": "La pagina",
+          "dodge": "La pagina si sottrae"
+        },
+        "yes": "Sì",
+        "no": "No",
+        "undo": "Indietro",
+        "ask": "Domanda",
+        "half": "A metà",
+        "restart": "Da capo",
+        "line_caption": "In alto l’intera fila dei numeri, a colori ciò che resta. Sotto le ultime domande: la parte colorata rimane e viene ingrandita a tutta la larghezza. Il trattino mostra dove taglia la prossima domanda.",
+        "stairs_caption": "Numeri ancora possibili dopo ogni domanda. La scala è logaritmica: gradini della stessa altezza significano frazioni uguali. I punti mostrano il dimezzare continuo.",
+        "numbers": "Numeri da 1 a",
+        "sizes": {
+          "1000000": "1 milione",
+          "1000000000": "1 miliardo",
+          "10000000000": "10 miliardi"
+        },
+        "share": "La pagina taglia al",
+        "share_hint": "Tanti per cento di ciò che resta stanno sotto il taglio. Il 50 % è la metà. Un nuovo taglio comincia una nuova partita.",
+        "cut": "È maggiore di",
+        "asked": "Domande fatte",
+        "asked_note": "con questo taglio al massimo {{most}}",
+        "asked_note_own": "dimezzando al massimo {{most}}",
+        "left": "Ancora possibili",
+        "left_note": "su {{numbers}}",
+        "missing": "Ne servono almeno",
+        "missing_note": "domande ancora, per essere sicuri",
+        "facts": "Con il taglio al {{share}} %: {{average}} domande in media, {{most}} al massimo.",
+        "facts_own": "Dimezzando: {{average}} domande in media, {{most}} al massimo.",
+        "others": "Guardati uno dopo l’altro: {{one}} in media. Se una risposta può essere una bugia: {{lie}} domande, purché sia ammessa ogni domanda da sì o no.",
+        "status": {
+          "think": "Pensi un numero intero da 1 a {{numbers}}. È maggiore di {{cut}}?",
+          "question": "Domanda {{i}}: il Suo numero è maggiore di {{cut}}?",
+          "found_reader": "Il Suo numero è {{x}}. Domande fatte: {{i}}.",
+          "start_page": "La pagina ha pensato un numero da 1 a {{numbers}}. Domandi!",
+          "start_dodge": "La pagina non si decide per nessun numero da 1 a {{numbers}}. Domandi!",
+          "yes": "Sì, maggiore di {{cut}}.",
+          "no": "No, non maggiore di {{cut}}.",
+          "found_page": "Trovato: {{x}}. Domande fatte: {{i}}. Dimezzando ne bastano al massimo {{least}}.",
+          "found_dodge": "Solo {{x}} è ancora possibile. Domande fatte: {{i}}. Qui non si riesce mai con meno di {{least}}."
+        }
+      },
+      "sweet": {
+        "ways": "Una risposta è sì o no. Due risposte possono riuscire in quattro modi, tre in otto e venti in 1 048 576. Basta per dare a ciascuno di un milione di numeri la sua serie di risposte. Con diciannove domande ci sono solo 524 288 serie. Almeno due numeri ne avrebbero allora una in comune, e nessun modo di domandare, per quanto astuto, potrebbe distinguerli.",
+        "tree_caption": "Tre domande hanno otto estremità; con esse non si distinguono più di otto numeri. Con no si va a sinistra, con sì a destra. In grassetto: la via verso il 6.",
+        "double": "Per questo il numero di domande cresce così piano. Il doppio dei numeri costa una sola domanda in più, mille volte tanti ne costano al massimo dieci. Per mille sono dieci, per un milione venti, per un miliardo trenta. Fra tutte le persone della Terra, circa 8,3 miliardi, si troverebbe chiunque con 33 domande.",
+        "cut": "Non occorre colpire esattamente il mezzo. Chi taglia sempre a un terzo ha bisogno in media di poco più di due domande in più, a un quarto di quasi cinque. Diventa caro quando si tira a indovinare invece di tagliare. «È il 7?» non ci prende quasi mai, e un no esclude un solo numero.",
+        "cut_caption": "Domande in media per trovare uno fra un milione di numeri, a seconda di quanti per cento stanno sotto il taglio. Intorno alla metà la curva è piatta."
+      },
+      "model": {
+        "intro": "Ciò che è ancora possibile è sempre un pezzo senza buchi della fila dei numeri. La domanda «maggiore di m?» lo taglia in due parti, e la risposta ne tiene una. Dimezzando, di un milione restano dopo dieci domande al massimo 977 numeri, e dopo venti uno solo.",
+        "least": "Con q domande ci sono 2 alla q serie di risposte, e ognuna porta al massimo a un numero. Devono quindi esserci almeno tante serie quanti sono i numeri. Dimezzare si accontenta del più piccolo numero di domande che lo permette, il logaritmo binario arrotondato per eccesso.",
+        "average": "Non tutti i numeri hanno bisogno di tutte e venti le domande: 48 576 si trovano già dopo diciannove. In media, sull’intero milione, sono 19,95.",
+        "one": "Chi scorre un elenco voce per voce ne guarda in media la metà. A uno sguardo al secondo, per un milione ci vogliono quasi sei giorni. Venti sguardi durano venti secondi.",
+        "sorted": "Dimezzare funziona solo se c’è un ordine. In un elenco disordinato il nome in mezzo non dice nulla su dove si trovi quello cercato. Ordinare ha un prezzo: chi ordina un milione di nomi soltanto confrontandoli ha bisogno, nel caso peggiore, di almeno 18,5 milioni di confronti. Per una sola ricerca non conviene, solo a partire da una quarantina.",
+        "share": "Con un taglio disuguale ogni risposta dice in media meno di un bit, cioè H(p). A un quarto sono 0,81 bit, e l’approssimazione dà 24,6 domande per un milione. La pagina conta esattamente e arriva a 24,8.",
+        "lie": "Se una delle q risposte può essere una bugia, a ogni numero appartengono q + 1 serie di risposte: una senza bugie e q con una. Per un milione 24 domande allora non bastano, perché 25 milioni è più di 2²⁴ = 16 777 216. Con 25 i conti tornano: 26 milioni è meno di 2²⁵ = 33 554 432.",
+        "ulam": "La domanda sul numero e sull’unica bugia è di Stanisław Ulam. Che 25 domande siano anche sufficienti lo dimostrò Andrzej Pelc nel 1987, però con domande di ogni tipo, come «È uno di questi?». La sua condizione è proprio questa disuguaglianza se n è pari, e un po’ più severa se è dispari."
+      },
+      "computed": {
+        "steps": "La pagina ricorda solo due numeri: il più piccolo, a, e il più grande, b, ancora possibili. Da essi segue la prossima domanda. Un sì fa di m + 1 il nuovo a, un no fa di m il nuovo b. Quando a e b sono uguali, il numero è trovato.",
+        "cut": "La parte inferiore riceve la quota p di ciò che resta, arrotondata per difetto, ma almeno un numero. Dimezzando, p = 0,5.",
+        "sum": "Per la media la pagina somma le domande di tutti gli n numeri. La prima domanda li riguarda tutti, poi si va avanti allo stesso modo nella parte inferiore e in quella superiore. Con un solo numero non c’è più nulla da chiedere: S(1) = 0.",
+        "dodge": "Quando la pagina si sottrae, dopo ogni domanda tiene la parte più grande. Non è una bugia: ogni sua risposta è vera per tutti i numeri che restano. Contro di lei la fortuna non aiuta. Con un milione non finisce mai prima della ventesima domanda.",
+        "binary": "Se ci sono esattamente 16 numeri, o un’altra potenza di due, le risposte ottenute dimezzando scrivono il numero meno uno in binario, con 1 per sì e 0 per no. Venti risposte sono venti bit.",
+        "bug": "Per quanto il metodo sia semplice, è facile sbagliare. Nel 2006 l’informatico Joshua Bloch riferì di un errore nella ricerca binaria che aveva scritto per il linguaggio di programmazione Java e che vi stava da circa nove anni. Con circa un miliardo di voci o più, la somma di due posizioni, da cui si ricava il mezzo, poteva diventare troppo grande per il suo posto in memoria.",
+        "left_out": "È lasciato da parte il fatto che in un elenco si può incontrare prima il nome cercato; questo fa risparmiare in media circa uno sguardo. Chi apre un dizionario verso la fine per una parola con la Z sfrutta ancora di più e stima il punto. Con voci distribuite in modo uniforme, questa ricerca per interpolazione richiede in media ancora meno sguardi."
+      },
+      "symbols": {
+        "q": "numero di domande che basta di sicuro",
+        "n": "numero di possibilità all’inizio",
+        "mean": "domande in media su tutti i numeri",
+        "looks": "voci guardate in media",
+        "p": "quota della parte inferiore in ciò che resta",
+        "bits": "informazione media di una risposta, in bit",
+        "q_lie": "numero di domande se al massimo una risposta è una bugia",
+        "m": "numero che la domanda nomina",
+        "ab": "più piccolo e più grande numero ancora possibile",
+        "sum": "domande di tutti gli n numeri sommate",
+        "u": "numeri nella parte inferiore"
+      }
+    },
+    "checks": {
+      "cases": {
+        "halving": {
+          "million": {
+            "title": "Venti per un milione",
+            "setting": "Un milione di numeri, tagliati a metà.",
+            "reads": "Venti domande distinguono 2²⁰ = 1 048 576 cose, diciannove solo 524 288 (Wikipedia).",
+            "why": "Verifica quante domande servono al massimo alla pagina: a mano si raddoppia fino a raggiungere il milione."
+          },
+          "average": {
+            "title": "In media 19,95",
+            "setting": "Un milione di numeri, tagliati a metà.",
+            "reads": "Una ricerca fra 999 999 voci che finisce in uno spazio vuoto richiede in media 19 + 2 − 2²⁰/10⁶ = 19,951424 passi (Wikipedia, secondo Knuth).",
+            "why": "Verifica la media su tutti i numeri: un elenco di 999 999 voci ha esattamente un milione di spazi, uno per ogni numero."
+          },
+          "one": {
+            "title": "Uno dopo l’altro",
+            "setting": "Un milione di numeri.",
+            "reads": "Se ogni voce è ugualmente probabile, se ne guardano in media (n + 1)/2: 500 000,5 (Wikipedia).",
+            "why": "Verifica il numero con cui si può misurare il dimezzare."
+          },
+          "quarter": {
+            "title": "Tagliato a un quarto",
+            "setting": "Un milione di numeri, tagliati al 25 %.",
+            "reads": "Una risposta porta in media H(1/4) = 0,811 bit (Wikipedia), ne servono log₂ 10⁶ = 19,93: 24,57 domande.",
+            "why": "Verifica il conteggio della pagina con un ragionamento del tutto diverso. È ammesso il 2 %, perché l’approssimazione non conosce numeri interi: alla fine un piccolo resto non si può dividere esattamente nel rapporto 1 a 3.",
+            "step": "La fonte dà solo H(p). Dividere i bit necessari per i bit di una risposta è esatto solo se ogni taglio riesce giusto."
+          },
+          "dodge": {
+            "title": "Chi si sottrae resiste trenta domande",
+            "setting": "Un miliardo di numeri, la pagina si sottrae, si taglia sempre a metà, fino alla fine.",
+            "reads": "Chi risponde non deve decidersi prima (Osthus e Watkinson). 29 domande danno solo 2²⁹ = 536 870 912 serie di risposte, meno di un miliardo. Ne servono 30 per averne abbastanza: 2³⁰ = 1 073 741 824.",
+            "why": "Verifica il gioco stesso, domanda per domanda, e non solo la formula.",
+            "step": "La fonte descrive la risposta che si sottrae per il gioco con una bugia. Senza bugie, dopo ogni risposta resta almeno la metà; servono quindi almeno tante domande quante volte bisogna raddoppiare partendo da 1."
+          },
+          "lie": {
+            "title": "Una bugia costa cinque domande",
+            "setting": "Un milione di numeri.",
+            "reads": "Per n pari è il più piccolo numero q con n ≤ 2^q/(q + 1), per un milione 25 (teorema di Pelc, secondo Osthus e Watkinson).",
+            "why": "Verifica il numero che la pagina dà per al massimo una risposta falsa."
+          }
+        }
+      },
+      "symbols": {
+        "halving_q": "numero di domande che basta di sicuro",
+        "halving_mean": "domande in media su tutti i numeri",
+        "halving_looks": "voci guardate in media",
+        "halving_bits": "informazione media di una risposta, in bit",
+        "halving_share": "quota della parte inferiore, qui 1/4"
+      }
+    }
+  }
+}

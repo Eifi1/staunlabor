@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "geiger": {
+      "at": {
+        "counter": "A Geiger counter clicks each time a particle that it notices hits it. It does not sound like a clock: click, click, then nothing for a long while, then four at once. One hears bunches and wonders what sets them off.",
+        "page": "Here a minute runs with computed particles. None knows of any other. You decide how many come on average, and can listen to as many clicks at equal gaps for comparison."
+      },
+      "view_tape": "A Geiger counter and six lines of ten seconds: each click is a stroke, the strokes stand in clusters and gaps, the longest pause is shaded",
+      "view_gaps": "How often each length of gap has come so far, as bars, and how often chance asks for it, as dots",
+      "view_trick": "Rutherford and Geiger’s count of 1910: intervals with 0 to 14 particles as bars, most at 3 and 4, with the dots of chance lying close by nearly everywhere",
+      "scene": {
+        "clicks": "clicks",
+        "pause": "longest pause: {{seconds}} s",
+        "lost": "not counted: {{n}}"
+      },
+      "chart": {
+        "axis": "number of gaps",
+        "foot": "gap in mean gaps of {{seconds}} s",
+        "counted": "counted",
+        "chance": "by chance",
+        "caption": "The shorter the gap, the more often it comes. The last bar takes together all over four mean gaps. With a dead time the shortest are missing."
+      },
+      "play": {
+        "title": "Count along for a minute",
+        "hint": "Each stroke is a click. Look for the bunches and the pauses, then switch to equal gaps.",
+        "caption": "A minute in six lines. Shaded is the longest pause so far. With a dead time the particles not counted stand below the line; grey is the time in which the counter is blind.",
+        "whole": "Whole minute",
+        "again": "Another minute",
+        "order": "The clicks come",
+        "order_chance": "as in the counter",
+        "order_even": "evenly",
+        "rate": "Particles a second",
+        "rate_hint": "So many reach the counter on average and would be noticed. In a single second it can be many more, or none.",
+        "dead": "Dead time",
+        "dead_hint": "For so long the counter is blind after each click. With a real tube it is typically 50 to 100 µs; here the time is stretched a great deal, so that one can see it.",
+        "sound_hint": "A tick for each click; several in the same frame give a single one.",
+        "short": "Gaps under half the mean",
+        "long": "Gaps over twice the mean",
+        "chance_note": "chance: {{percent}} %",
+        "longest": "Longest pause",
+        "shortest": "Shortest gap",
+        "lost": "Lost to the dead time, on average",
+        "percent": "Counting time for 1 % scatter",
+        "status": {
+          "wait": "{{time}} s: No two clicks so far, and so no gap.",
+          "running": "{{time}} s, {{n}} clicks. On average one comes every {{gap}} s; the longest pause lasted {{longest}} s.",
+          "minute": "The minute is over: {{n}} clicks, where {{mean}} ± {{scatter}} were to be expected. On average one comes every {{gap}} s; the longest pause lasted {{longest}} s.",
+          "even": "{{time}} s, {{n}} clicks, one exactly every {{gap}} s. On average there are as many, but so evenly clicks a clock, not a Geiger counter.",
+          "blind": "Not counted during the dead time: {{lost}}."
+        }
+      },
+      "model": {
+        "intro": "The model knows one thing only: in each short moment the prospect of a particle is the same, whatever happened before. So after a long pause no click is “due”.",
+        "gaps": "The part of the gaps that are longer than t. It falls from the very start, and steepest there: the shortest gaps are the most frequent.",
+        "shares": "On average a gap lasts 1/r. Shorter than this mean are 63 % of the gaps, shorter than half of it 39 %, longer than twice it 14 %.",
+        "counts": "How likely n particles are in a fixed stretch of time when x come on average: the Poisson distribution. Harry Bateman derived it in 1910 for Rutherford and Geiger’s count.",
+        "scatter": "Without a dead time the number of clicks scatters by its root. 120 clicks are good to 9 %; 1 % takes 10,000 clicks, at two a second 83 minutes. With a dead time the clicks scatter less, but the r worked out from a long count of them again by 1/√N.",
+        "dead": "After each click the counter is blind for the time τ. A particle that comes then is missing from the count. From the clicks counted one can work back, on average, to how many came.",
+        "tube": "Only r·τ matters. A tube with 100 µs loses half at 10,000 particles a second, just as the stretched one here with 100 ms does at ten. At two particles a second it loses only one in five thousand: then one hears the bunches as they come.",
+        "decay": "That atoms decay in this way, without a memory, makes a half-life out of chance:",
+        "shielding": "What stops the particles before they reach the counter:"
+      },
+      "computed": {
+        "draw": "The wait for the next particle, drawn from a random number u. Each wait is drawn afresh and depends on none before.",
+        "minute": "So a minute arises, particle by particle. If one falls into the dead time after a click it is taken as not counted, and does not make it longer. The same seed always gives the same minute; “Another minute” takes the next one.",
+        "left_out": "Left out are a source that grows weaker while one counts, clicks the tube makes by itself, and particles that lengthen the dead time. In very strong radiation a real tube can therefore show far too little; this page does not show that."
+      },
+      "sweet": {
+        "answer": "Yes, and that is just why they come in bunches. Each moment has the same prospect of a click, whenever the last one was. So short gaps are the most frequent: 39 % are shorter than half the mean one, and yet 14 % are longer than twice it. The ones are heard as a bunch, the others as a pause. At two clicks a second the longest pause lasts over 2.5 s in more than half of all minutes.",
+        "worry": "In 1910 Ernest Rutherford and Hans Geiger wanted to know for certain: does an atom that decays perhaps set off its neighbours? They counted 10,097 alpha particles from polonium, not with a counter tube but by eye, as flashes of light on a screen, and divided the time into 2608 intervals of {{seconds}} s.",
+        "verdict": "On average 3.87 particles came in an interval, yet 57 times none and once 14. Chance asks for 54 empty intervals. The eight stands out most, 45 instead of 68; over all numbers together the count strays no further than chance often does. If the particles set each other off, the numbers would scatter more than by chance, where the square of the scatter equals the mean. Measured is {{ratio}} times that: nobody bunches here.",
+        "runs": "With coins too, true chance looks more clustered than one makes it up:"
+      },
+      "trick": {
+        "axis": "number of intervals",
+        "foot": "alpha particles in 7.5 s",
+        "counted": "counted 1910",
+        "chance": "by chance",
+        "caption": "How many of the 2608 intervals brought 0, 1, 2 … particles (Rutherford and Geiger 1910, table on p. 701), and how many it would be on average by pure chance."
+      },
+      "symbols": {
+        "S": "part of the gaps longer than t",
+        "t": "time since the last particle",
+        "r": "particles a second, on average",
+        "Pn": "chance of n particles in a stretch of time",
+        "n": "number of particles, 0, 1, 2 …",
+        "x": "mean number of particles in a stretch",
+        "factorial": "n factorial, 1·2·3 … n; 0! is 1",
+        "sigma": "scatter of the number of clicks (standard deviation)",
+        "N": "number of clicks, on average",
+        "m": "clicks a second, on average",
+        "tau": "dead time after a click",
+        "wait": "wait for the next particle",
+        "u": "random number from 0 to under 1, each as likely as the next"
+      }
+    },
+    "checks": {
+      "cases": {
+        "geiger": {
+          "none": {
+            "title": "Empty intervals: 54 of 2608",
+            "setting": "0.52 particles a second as in 1910, no dead time.",
+            "reads": "How many intervals chance leaves empty: the first dot in the picture under “The trick”.",
+            "why": "Holds the page’s Poisson distribution to the number Bateman worked out for Rutherford and Geiger in 1910. It is rounded to whole intervals."
+          },
+          "scatter": {
+            "title": "Does anybody bunch? 0.95 instead of 1",
+            "setting": "0.52 particles a second as in 1910, no dead time.",
+            "reads": "The square of the scatter divided by the mean, from the count of 1910.",
+            "why": "For pure chance the ratio is 1, for particles that set each other off it is larger. This is a measurement: with 2608 intervals the ratio itself varies by 3 %; twice that is allowed."
+          },
+          "short": {
+            "title": "Short gaps: 39 %",
+            "setting": "Two particles a second, no dead time.",
+            "reads": "The part of the gaps under 0.25 s, half the mean one.",
+            "why": "These are the bunches. Checks the distribution of the gaps against the textbook’s formula."
+          },
+          "minute": {
+            "title": "One minute: 120 ± 11 clicks",
+            "setting": "Two particles a second, no dead time.",
+            "reads": "By how much the number of clicks scatters from minute to minute.",
+            "why": "Checks the root of the number that belongs to every count. In about one minute in three the number lies further away."
+          },
+          "dead": {
+            "title": "With a dead time: a click every 0.2 s",
+            "setting": "Ten particles a second, 100 ms dead time.",
+            "reads": "The mean gap between two clicks.",
+            "why": "The dead time lengthens the mean gap by itself. Here it doubles it, and half the particles are lost."
+          },
+          "percent": {
+            "title": "Good to one per cent: 83 minutes",
+            "setting": "Two particles a second, no dead time.",
+            "reads": "How long one has to count until the number of clicks scatters by 1 %.",
+            "why": "Checks the counting time. Twice as exact means counting four times as long.",
+            "step": "The number N scatters by √N, so in proportion by 1/√N. That is 0.01 when N = 1/0.01² = 10,000. At two clicks a second this takes 5000 s."
+          }
+        }
+      },
+      "symbols": {
+        "geiger_K0": "number of empty intervals",
+        "geiger_F": "square of the scatter over the mean",
+        "geiger_sigma2": "square of the scatter (variance) of the numbers of particles",
+        "geiger_x": "mean number of particles in an interval",
+        "geiger_A": "part of the gaps under half the mean one",
+        "geiger_sigma": "scatter of the number of clicks in a minute",
+        "geiger_T": "mean gap between two clicks",
+        "geiger_r": "particles a second, on average",
+        "geiger_tau": "dead time after a click",
+        "geiger_tN": "counting time to 1 % scatter"
+      }
+    }
+  }
+}

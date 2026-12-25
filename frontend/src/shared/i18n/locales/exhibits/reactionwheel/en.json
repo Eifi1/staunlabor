@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "reactionwheel": {
+      "at": {
+        "space": "A telescope floats in space and is to look at another star. There is no floor, and hardly any air, to push against. Thrusters could have been built in, but their exhaust could contaminate the view, writes NASA; the Hubble Space Telescope turns without propellant.",
+        "wheel": "Inside sits a heavy wheel with a motor. As the motor drives the wheel, it pushes off from the telescope: the wheel turns one way, the telescope the other. Hubble has four such wheels, each about 60 cm wide and 45 kg with its housing.",
+        "you": "Here you turn a simplified telescope with Hubble’s numbers and only one wheel. Set the angle, or hold on to a star while something pushes from outside."
+      },
+      "view_scene": "The telescope with the wheel in its middle and the star it is to point at; beside it the wheel’s speed, the angle and the time",
+      "view_course": "The telescope’s angle and the wheel’s speed over time",
+      "view_torques": "The wheel’s speed during the same turn with three motors of different strength",
+      "play": {
+        "title": "Turn the telescope",
+        "hint": "A turn begins and ends at rest: the wheel spins up, the telescope turns, the wheel brakes again. While a star is held, something pushes from outside, and the wheel has to take it up.",
+        "rpm_unit": "rpm",
+        "scene_wheel": "The wheel’s speed",
+        "scene_angle": "The telescope’s angle",
+        "scene_time": "Time gone by",
+        "scene_lapse": "{{times}} times as fast",
+        "star": "Star",
+        "target": "Target",
+        "scene": "What should the telescope do?",
+        "scene_turn": "Turn",
+        "scene_hold": "Hold a star",
+        "caption_turn": "In the middle the wheel with a coloured mark. It is drawn much slower than it runs, the telescope much faster. The pale star is the one it pointed at in the beginning.",
+        "caption_hold": "The bent arrow is the push from outside, the two lines along the tube are the magnetic rods: coloured when switched on. The wheel is drawn much slower than it runs.",
+        "angle": "Angle",
+        "angle_hint": "How far the telescope is to turn: positive anticlockwise, negative clockwise.",
+        "torque": "The motor’s torque",
+        "torque_hint": "The motor drives the wheel with this torque and pushes the telescope just as hard. Hubble’s give 0.8 N·m a wheel.",
+        "rods": "Magnetic rods",
+        "rods_hint": "They push against the Earth’s magnetic field and take the wheel’s spin away, with 0.34 N·m at most. Switching begins anew, with the wheel as fast as it is running now.",
+        "load": "Push from outside",
+        "load_hint": "For Hubble it is mainly gravity, pulling unequally at the two ends, and the thin air that is left: 0 to 0.25 N·m together. Here it always pushes equally hard.",
+        "start": "Wheel at the start",
+        "start_hint": "How fast the wheel is already running while the telescope is still at rest. Positive means anticlockwise. The model allows no more than 3000 rpm.",
+        "wheel": "The wheel’s inertia",
+        "wheel_hint": "The moment of inertia says how hard it is to set something turning. Each of Hubble’s wheels has 0.84 kg·m².",
+        "craft": "The telescope’s inertia",
+        "craft_hint": "A calculation of NASA’s has 86,868 kg·m² for Hubble, about an axis across the tube. About its long axis it turns more easily.",
+        "turns_tile": "Turns of the wheel for it",
+        "lasts_tile": "Quickest turn",
+        "peak_tile": "The telescope’s top speed",
+        "per_minute": "°/min",
+        "extreme_tile": "The wheel’s speed then",
+        "full_tile": "Wheel full after",
+        "empty_tile": "Wheel empty after",
+        "most_tile": "Spin the wheel can hold",
+        "ratio": "Turns of the wheel for one of the telescope",
+        "never": "it does not come to that",
+        "to_end": "To the end",
+        "status": {
+          "blocked": "The wheel is already turning at {{most}} rpm and may go no faster. It cannot turn the telescope this way, but it can the other way.",
+          "still": "No angle, no turn: set how far the telescope is to turn.",
+          "turning": "After {{minutes}} minutes the telescope is at {{angle}}°, and the wheel is doing {{rpm}} rpm.",
+          "done": "{{angle}}° in {{minutes}} minutes. For that the wheel made {{turns}} turns the other way, and now both stand still.",
+          "done_spinning": "{{angle}}° in {{minutes}} minutes. That took {{turns}} turns of the wheel the other way, counted against those it would have made anyway. The telescope stands still, and the wheel runs as it did at the start.",
+          "level": "The wheel keeps its speed ({{rpm}} rpm), and the telescope goes on pointing at the star.",
+          "loading": "After {{minutes}} minutes the telescope still points exactly at the star. The wheel makes up for the push from outside: it is now doing {{rpm}} rpm.",
+          "lost": "For {{minutes}} minutes the wheel has been at its limit ({{most}} rpm) and can take up no more. The telescope has drifted {{angle}}° off the star.",
+          "unloading": "After {{minutes}} minutes the magnetic rods have brought the wheel to {{rpm}} rpm, and the telescope goes on pointing at the star.",
+          "empty": "The wheel stands still, and the telescope points at the star. Whatever pushes from outside is now taken up by the magnetic rods."
+        }
+      },
+      "chart": {
+        "angle": "The telescope’s angle",
+        "speed": "The wheel’s speed, rpm",
+        "time": "Time to",
+        "course_caption": "Above, where the telescope points; below, how fast the wheel runs. The upright line is the moment in the picture above.",
+        "torques_caption": "Three quarter turns, with the full torque, half and a quarter of it. The three areas are equal: each is the number of turns, 25,854."
+      },
+      "model": {
+        "kept": "Whatever turns has angular momentum: motion in the round, the more of it the faster it turns and the farther out its mass sits. It changes only if something outside exerts a torque. If everything begins at rest, the sum is naught, and it stays naught: what the wheel gets one way, the telescope gets the other way.",
+        "rates": "At every moment the telescope turns against the wheel, slower than it in the ratio of the moments of inertia.",
+        "turns": "As the ratio is always the same, it holds for the angles too: so many turns does it cost the wheel to turn the telescope by an angle. Time does not come into it.",
+        "numbers": "With Hubble’s numbers, 86,868 kg·m² against 0.84 kg·m², that is 103,415 turns of the wheel for one of the telescope, and 25,854 for a quarter turn.",
+        "duration": "How long it takes depends on the motor: it speeds the telescope up at α until the wheel is at its limit; then the telescope coasts, and at the end it brakes the same way. For small angles or a weak motor the wheel does not reach its limit, and the time is 2·√(θ/α).",
+        "minutes": "For 90° that is 14.1 minutes: 5.5 to speed up, 3.1 of coasting, 5.5 to brake. NASA writes that Hubble at its fastest moves as quickly as the minute hand of a clock, about 90° in 15 minutes. Only the duration agrees: in the model the telescope gets up to 10.4° a minute in between, while the minute hand does 6°. Here a single wheel lies exactly along the axis, while on Hubble four wheels mounted at a slant share every turn.",
+        "outside": "If the telescope is to hold a star, it must not turn, even when something pushes from outside. The motor hands the push on to the wheel: the telescope stays put, and the wheel turns faster and faster.",
+        "fills": "The push from outside gathers in the wheel until it reaches its highest speed. The wheel is then said to be saturated. From rest, at 0.25 N·m, it takes 17.6 minutes.",
+        "rods": "Simply braking a full wheel does not help: then the telescope turns. The spin has to go outside. For that Hubble has four magnetic rods, which push against the Earth’s magnetic field, with 0.34 N·m at most together. If 0.25 N·m go on pushing from outside, 0.09 N·m are left in the model, and the full wheel is empty after 48.9 minutes.",
+        "to_swivel": "The same with a bicycle wheel in your hands, on a swivel chair:",
+        "to_cat": "Without any wheel, with nothing but its own body:",
+        "to_rocket": "Whoever wants to get ahead, not only turn, has to throw something away:"
+      },
+      "computed": {
+        "system": "Three quantities describe it all: the telescope’s angle, its rate of turn and the wheel’s speed. The motor acts on both equally and oppositely, the push from outside on the telescope only.",
+        "equations": "While turning, m is first +τ, then naught, then −τ, and D is naught. While holding, the motor chooses m = −D, and ω stays naught. Each stretch is evenly accelerated and can be worked out without time steps.",
+        "lost": "Once the wheel is at its limit, telescope and wheel turn together as one body, faster and faster. At 0.25 N·m that makes 30° ten minutes later.",
+        "sources": "The numbers come from three papers: the wheel’s torque, speed and moment of inertia from a study of 2023, the telescope’s moment of inertia from a NASA simulation of 2005, the magnetic rods’ torque from a report of 2008.",
+        "left_out": "Left out are: that Hubble has four slanted wheels and turns about three axes; that the push from outside varies along every orbit; that the magnetic rods can only push across the magnetic field; and friction and the trembling of the solar panels."
+      },
+      "sweet": {
+        "count": "The telescope pushes off from its own wheel. So what counts is how often the wheel has turned, not how fast: 25,854 turns are a quarter turn. When the wheel stops, the telescope stops too, of itself and right there.",
+        "area": "With half the torque the same quarter turn takes 19.5 minutes instead of 14.1, with a quarter of it 27.5. The wheel gets less fast, but makes just as many turns.",
+        "outside": "The wheel can only store the spin, not destroy it. If the push from outside always comes from the same side, it is full at some point, and then only something that really reaches outside helps: for Hubble, the Earth’s magnetic field."
+      },
+      "symbols": {
+        "I": "moment of inertia of the telescope without the wheel",
+        "J": "moment of inertia of the wheel",
+        "omega": "the telescope’s rate of turn",
+        "Omega": "the wheel’s rate of turn against the telescope",
+        "N": "turns of the wheel against the telescope",
+        "theta": "angle the telescope turns by",
+        "T": "how long the whole turn takes",
+        "omax": "the telescope’s highest rate of turn, with the wheel at its limit",
+        "alpha": "how quickly the telescope’s turning speeds up",
+        "tau": "the motor’s torque",
+        "D": "torque from outside",
+        "tfull": "time until the wheel, from rest, is at its limit",
+        "Omax": "the wheel’s highest rate of turn",
+        "m": "the motor’s torque on the telescope, with its sign",
+        "t": "time since the start"
+      }
+    },
+    "checks": {
+      "cases": {
+        "reactionwheel": {
+          "momentum": {
+            "title": "A full wheel: 264 N·m·s",
+            "setting": "A quarter turn at 0.8 N·m, wheel 0.84 kg·m², 3000 rpm at most.",
+            "reads": "The wheel’s moment of inertia times its highest rate of turn.",
+            "why": "Checks the quantity that decides all the rest: no more spin fits into the wheel. 0.84 kg·m² times 314 rad/s is 264 N·m·s."
+          },
+          "turns": {
+            "title": "A quarter turn: 25,854 turns",
+            "setting": "A quarter turn at 0.8 N·m, telescope 86,868 kg·m², wheel 0.84 kg·m².",
+            "reads": "A quarter times the sum of the moments of inertia, over the wheel’s.",
+            "why": "Checks the ratio between wheel and telescope. The turns are counted against the telescope, which is why the sum stands on top.",
+            "step": "The sources give the opposite direction in words and the moments of inertia in numbers. If the angular momentum stays naught, I·ω = −J·(ω + Ω), and summed over time the angles stand in the same ratio."
+          },
+          "minute_hand": {
+            "title": "A quarter turn in about 15 minutes",
+            "setting": "A quarter turn at 0.8 N·m, telescope 86,868 kg·m², wheel 0.84 kg·m², all at rest at the start.",
+            "reads": "The angle over the highest rate, plus once the time it takes to reach that rate.",
+            "why": "Compares the duration with the real telescope’s: about 15 minutes for 90°, writes NASA; in the model it is 14.1, 5.9 % less. The top speed does not agree: 10.4° a minute in the model, 6° for the minute hand, which NASA names as the limit. 10 % are allowed, since the figure is rounded and Hubble has four slanted wheels instead of one along the axis."
+          },
+          "gentle": {
+            "title": "Turned gently: 27.5 minutes",
+            "setting": "A quarter turn at 0.2 N·m, all else as at the start.",
+            "reads": "Twice the root of angle times moment of inertia over torque.",
+            "why": "Checks the turn in which the wheel does not reach its limit: it only gets to 1878 rpm.",
+            "step": "No source read has this formula. Half the turn is evenly accelerated, θ/2 = α·(T/2)²/2 with α = τ/I, and the other half is its mirror image."
+          },
+          "saturation": {
+            "title": "Full after 17.6 minutes",
+            "setting": "A star is held, 0.25 N·m push from outside, the wheel starts at rest, no magnetic rods.",
+            "reads": "The angular momentum the wheel can hold, over the torque from outside.",
+            "why": "Checks how long a wheel can hold a star if the push always comes from the same side. 0.25 N·m is the study’s highest value; for Hubble it varies.",
+            "step": "The sources give the torque and say that spin builds up in the wheel, but give no time. A steady torque D adds D every second; here it is summed second by second."
+          },
+          "unloading": {
+            "title": "Empty after 48.9 minutes",
+            "setting": "A star is held, the wheel is full at the start, 0.25 N·m push from outside, the magnetic rods are on.",
+            "reads": "The full angular momentum, over what the magnetic rods push beyond the disturbance.",
+            "why": "Checks that the spin only goes away again through something outside. The 0.34 N·m are the most all four rods give; depending on how they lie to the magnetic field it is less.",
+            "step": "The sources give both torques, but no time. Acting against each other they leave the difference U − D, which takes the same amount from the wheel every second."
+          }
+        }
+      },
+      "symbols": {
+        "reactionwheel_I": "moment of inertia of the telescope without the wheel",
+        "reactionwheel_J": "moment of inertia of the wheel",
+        "reactionwheel_N": "turns of the wheel against the telescope",
+        "reactionwheel_theta": "angle the telescope turns by",
+        "reactionwheel_T": "how long the whole turn takes",
+        "reactionwheel_omax": "the telescope’s highest rate of turn, with the wheel at its limit",
+        "reactionwheel_tau": "the motor’s torque",
+        "reactionwheel_D": "torque from outside",
+        "reactionwheel_tfull": "time until the wheel, from rest, is at its limit",
+        "reactionwheel_Omax": "the wheel’s highest rate of turn",
+        "reactionwheel_H": "angular momentum the wheel can hold at most",
+        "reactionwheel_tempty": "time until the full wheel is empty",
+        "reactionwheel_U": "the four magnetic rods’ greatest torque together"
+      }
+    }
+  }
+}

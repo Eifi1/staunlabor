@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "runs": {
+      "view_rows": "La sua sequenza e una lanciata, casella per casella: testa e croce in due colori, la serie più lunga di ogni sequenza incorniciata appena la risposta è visibile",
+      "face": {
+        "heads": "T",
+        "tails": "C"
+      },
+      "at": {
+        "rows": "Su una lavagna ci sono due sequenze di cento lanci di moneta ciascuna, T per testa e C per croce. Una è stata lanciata con una moneta, l’altra l’ha inventata qualcuno che voleva imitarne una lanciata.",
+        "guess": "Quale è stata lanciata? Se si chiede quale sequenza sembri casuale, i più scelgono quella che cambia più spesso. Eppure basta uno sguardo nel punto giusto.",
+        "class": "L’esperimento viene da un’aula: l’insegnante T. Varga faceva lanciare una moneta 200 volte a metà della classe e inventare 200 lanci all’altra metà, e poi rimetteva in ordine i fogli quasi sempre correttamente, come racconta Pál Révész nel 1978."
+      },
+      "play": {
+        "title": "Due sequenze",
+        "hint": "Scriva con testa e croce una sequenza come potrebbe uscire lanciando. La pagina ne lancia accanto una vera. Può annullare l’ultimo lancio, cancellare la sua sequenza e far lanciare di nuovo la pagina.",
+        "heads": "Testa",
+        "tails": "Croce",
+        "undo": "Annulla l’ultimo lancio",
+        "clear": "Cancella la sequenza",
+        "new_throw": "Lancia di nuovo",
+        "mine": "La sua sequenza",
+        "thrown": "Lanciata",
+        "caption": "Sopra la sua sequenza, sotto una lanciata con la moneta della pagina; la casella tratteggiata è il suo prossimo lancio. Incorniciata la serie più lunga di ogni sequenza, appena la risposta è visibile.",
+        "left": "Ancora {{left}} lanci su {{tosses}}.",
+        "full": "La sua sequenza è completa.",
+        "tosses": "Lanci per sequenza",
+        "tosses_hint": "La pagina comincia con 100; la classe di Varga lanciava 200 volte.",
+        "figures": {
+          "mine_longest": "La sua serie più lunga",
+          "mine_switches": "I suoi cambi",
+          "thrown_longest": "Lanciata: serie più lunga",
+          "thrown_switches": "Lanciata: cambi",
+          "longer": "Lanciate con serie più lunga",
+          "as_many": "Lanciate con altrettanti cambi"
+        },
+        "verdict": {
+          "empty": "La sua sequenza è ancora vuota.",
+          "mine_thrown": "La sua serie più lunga è di {{run}} lanci: la regola di Varga, una serie di sei o più, considererebbe lanciata la sua sequenza.",
+          "mine_made": "La sua serie più lunga è di soli {{run}} lanci: la regola di Varga, una serie di sei o più, considererebbe inventata la sua sequenza.",
+          "thrown_thrown": "La lanciata ha una serie di {{run}}: la regola la riconosce.",
+          "thrown_made": "La lanciata ha solo una serie di {{run}}: qui la regola sbaglia, come per il {{chance}} % di tutte le sequenze lanciate di {{tosses}} lanci.",
+          "switches": "La sua sequenza cambia {{switches}} volte in {{pairs}} coppie, cioè il {{share}} %. Le lanciate cambiano circa il 50 % delle volte; chi inventa lanci, per lo più circa il {{person}} %."
+        }
+      },
+      "stand": {
+        "title": "Dove stanno le sequenze",
+        "hint": "Le probabilità delle sequenze lanciate di questa lunghezza, calcolate esattamente: a sinistra la serie più lunga, a destra i cambi. Faccia lanciare e contare alla pagina mille sequenze in una volta.",
+        "run": "Lancia 1000 sequenze",
+        "series_thrown": "Lanciata, esatta",
+        "series_person": "Chi cambia al 60 %",
+        "series_rows": "Lanciate dalla pagina",
+        "mark_mine": "Sua",
+        "mark_thrown": "Lanciata",
+        "axis_share": "Quota delle sequenze (%)",
+        "axis_longest": "Serie più lunga (lanci)",
+        "axis_switches": "Cambi",
+        "six": "Lanciata: serie di 6 o più",
+        "six_person": "Chi cambia al 60 %: serie di 6 o più",
+        "mean": "Serie più lunga in media",
+        "count": "Sequenze lanciate",
+        "six_rows": "Di cui con serie di 6 o più",
+        "mean_rows": "La loro serie più lunga in media"
+      },
+      "model": {
+        "intro": "Schilling (1990) non conta la serie più lunga passando in rassegna tutte le 2ⁿ sequenze, ma con una partizione: una sequenza in cui non si susseguono mai più di x teste comincia con C, TC, TTC … oppure x teste e una C, e poi segue di nuovo una sequenza così, solo più corta.",
+        "recursion": "A_n(x) conta le sequenze di n lanci in cui non si susseguono mai più di x teste. Fino a n = x sono tutte le 2ⁿ, oltre la somma sui possibili inizi. Delle 256 sequenze di otto lanci, 208 non hanno serie di teste oltre tre: 0,8125.",
+        "either": "Per testa o croce conta solo se due vicini sono uguali o diversi: n lanci danno n − 1 coppie, e una serie di x lanci sono x − 1 coppie uguali di fila. Che il primo lancio sia testa o croce non ha importanza.",
+        "shift": "La serie più lunga di testa o croce in n lanci è quindi distribuita come la serie di teste più lunga in un lancio in meno, spostata di uno (equazione 2 di Schilling). In 100 lanci è lunga in media 6,98, più spesso 6 (26,4 %); una sequenza lanciata ha una serie di 6 o più con l’80,7 %.",
+        "typical": "La lunghezza tipica cresce solo con il logaritmo dei lanci, e la sua dispersione σ dipende appena da n. Per testa o croce in 200 lanci l’approssimazione di Schilling dà 7,97; calcolata esattamente è 7,98: «circa otto», come scrive.",
+        "switches": "Con una moneta vera ogni coppia è uguale con una metà e diversa con l’altra, indipendentemente dalle altre coppie. Il numero di cambi è quindi binomiale (derivato dalle coppie di Schilling).",
+        "binomial": "In 100 lanci una sequenza lanciata cambia in media 49,5 volte, con una dispersione di 4,97. Chi cambia al 60 % arriva in media a 59,4.",
+        "alternation": "Falk e Konold (1997) misurano una sequenza con la sua quota di cambi, P(A), dal numero r delle sue serie. Per le sequenze lanciate è intorno a 0,5; chi deve scrivere una sequenza casuale arriva in molti studi a circa 0,6, nella loro tabella 1 da 0,56 a 0,61.",
+        "person": "Una persona che cambia soltanto più spesso e per il resto scrive a caso è come una moneta le cui coppie sono diverse con a = 0,6. Per lei vale la stessa partizione, pesata con le probabilità invece che contata (derivato).",
+        "weighted": "In 100 lanci una tale persona scrive ancora nel 45,6 % delle sequenze una serie di sei o più, e la sua serie più lunga è in media di 5,60. I bambini della classe di Varga evitavano serie oltre quattro, gli studenti di Schilling non ne scrivevano quasi nessuna oltre cinque: le persone evitano le serie lunghe ancora più di quanto spieghi il solo cambiare spesso."
+      },
+      "computed": {
+        "system": "La pagina calcola le probabilità esattamente, non lanciando: per ogni lunghezza x della serie più lunga la partizione, finché resta meno di 10⁻¹⁵. I cambi li conta in modo binomiale, dal numero più frequente verso entrambi i lati.",
+        "recursion": "Sottraendo dalla somma di Schilling p volte la stessa somma una coppia prima, resta un solo termine (derivato): una sottrazione per coppia invece di x + 1 addendi. Rispetto ai numeri interi di Schilling lo scarto è inferiore a 10⁻¹³.",
+        "draw": "Si lancia con Mulberry32, un generatore casuale su numeri interi a 32 bit che nel browser dà bit per bit lo stesso che in Python: il lancio i è testa se il numero u_i è sotto un mezzo. La prima sequenza della pagina viene dal seme 1990, l’anno dell’articolo di Schilling; ogni nuovo lancio prende il seguente, e le mille sequenze cominciano da questo seme.",
+        "left_out": "Non calcolato: una moneta vera non cade esattamente a metà, e chi lancia porta le proprie abitudini. Chi inventa lanci tiene anche in equilibrio teste e croci ed evita schemi, non solo serie lunghe. Ciò che scrive non viene salvato: la pagina lo misura dove si trova."
+      },
+      "sweet": {
+        "trick": "Chi inventa il caso cambia troppo spesso e interrompe le serie troppo presto. Una moneta non ha memoria: dopo cinque teste la sesta è esattamente probabile quanto qualsiasi altro lancio, e poiché in cento lanci cominciano una cinquantina di serie, una di esse arriva facilmente a sei.",
+        "numbers": "In 100 lanci una sequenza lanciata ha una serie di sei o più con l’80,7 %, in 200 con il 96,5 %: per questo a Varga bastava uno sguardo con 200 lanci. Chi cambia al 60 % invece che a metà arriva al 45,6 % in 100 lanci e al 71,2 % in 200."
+      },
+      "trick": {
+        "thrown": "Lanciata",
+        "person": "Chi cambia al 60 %",
+        "axis_chance": "Probabilità di una serie di 6 o più (%)",
+        "axis_tosses": "Lanci nella sequenza",
+        "caption": "Più lunga è la sequenza, più è sicuro che contenga una serie di sei: in quattro sequenze lanciate di 100 su cinque, in quasi tutte quelle di 200."
+      },
+      "symbols": {
+        "A": "numero di sequenze di n lanci senza serie di teste oltre x",
+        "F": "probabilità che la serie di teste più lunga in n lanci sia lunga al massimo x",
+        "n": "lanci della sequenza",
+        "x": "lunghezza di una serie, in lanci",
+        "j": "teste prima della prima C",
+        "Fprime": "probabilità che la serie più lunga di testa o croce sia lunga al massimo x",
+        "L": "serie più lunga di testa o croce in n lanci",
+        "ER": "lunghezza media della serie di teste più lunga in n lanci",
+        "gamma": "costante di Eulero, 0,5772",
+        "sigma": "dispersione della serie più lunga, in lanci",
+        "S": "numero di cambi tra testa e croce",
+        "s": "un dato numero di cambi",
+        "a": "probabilità che un lancio sia diverso dal precedente",
+        "Sbar": "numero medio di cambi",
+        "sigmaS": "dispersione dei cambi",
+        "PA": "quota dei cambi tra le coppie",
+        "r": "numero di serie della sequenza",
+        "Q": "probabilità che m coppie non abbiano mai più di x uguali di fila",
+        "m": "numero di coppie",
+        "p": "probabilità che una coppia sia uguale",
+        "Qk": "la stessa probabilità per le prime k coppie",
+        "k": "coppie fin qui",
+        "w": "lancio i: 1 per testa, 0 per croce",
+        "u": "numero i del generatore casuale"
+      }
+    },
+    "checks": {
+      "cases": {
+        "runs": {
+          "eight": {
+            "title": "Otto lanci: 208 su 256",
+            "setting": "Sequenze di nove lanci: la serie più lunga di testa o croce in nove lanci è distribuita come la serie di teste più lunga in otto.",
+            "reads": "Schilling: ogni sequenza favorevole comincia con C, TC, TTC o TTTC e prosegue con una sequenza senza più di tre teste di fila, quindi A_n(3) = A_{n−1}(3) + A_{n−2}(3) + A_{n−3}(3) + A_{n−4}(3). Per otto lanci la probabilità che la serie di teste più lunga sia al massimo tre è 208/2⁸ = 0,8125. Per testa o croce vale F′_n(x) = F_{n−1}(x − 1).",
+            "why": "Verifica il calcolo della pagina sull’esempio stesso di Schilling, che si può contare a mano: 1, 2, 4, 8, 15, 29, 56, 108, 208."
+          },
+          "no_six": {
+            "title": "100 lanci senza serie di sei: 19,3 %",
+            "setting": "Sequenze di 100 lanci, la prima sequenza lanciata della pagina.",
+            "reads": "La ricorsione (1) di Schilling in numeri interi, A_99(4), divisa per 2⁹⁹, con la sua equazione (2) per testa o croce. Révész racconta la regola di Varga: i fogli con serie più lunghe di cinque vengono dai lanci.",
+            "why": "Verifica la probabilità con cui la regola di Varga considererebbe inventata una sequenza lanciata di 100: A_99(4)/2⁹⁹ = 0,193179, uguale su 15 cifre."
+          },
+          "typical": {
+            "title": "200 lanci: la serie più lunga, 7,98 in media",
+            "setting": "Sequenze di 200 lanci.",
+            "reads": "Schilling: E R_n = log₂(n/2) + γ/ln 2 − 1/2 + r₁(n) + ε₁(n), r₁ minore di 0,000016, ε₁ tende a zero per n grande. Per 200 lanci la serie di teste più lunga è in media di circa sette, quella di testa o croce, per la (2), di circa otto.",
+            "why": "Verifica la media della pagina rispetto all’approssimazione di Schilling per 199 lanci più uno: 7,969 contro esattamente 7,977. L’approssimazione non conosce ε₁(200); lo scarto è un millesimo."
+          },
+          "schilling": {
+            "title": "La sequenza lanciata di Schilling: serie più lunga 8",
+            "setting": "Le due sequenze di 200 lanci di Schilling: sopra l’inventata, sotto la lanciata.",
+            "reads": "Schilling stampa due sequenze di 200 lanci, una lanciata davvero, una inventata. Quella vera è la numero 1, la sua serie più lunga è di otto teste, due volte; la più lunga della numero 2 è di sole cinque teste.",
+            "why": "Verifica come la pagina misura una sequenza, sulla sequenza della fonte: un lancio letto male trasformerebbe l’otto in un sette o un nove. L’inventata ne ha solo cinque."
+          },
+          "person": {
+            "title": "Chi cambia al 60 %: serie di sei nel 45,6 %",
+            "setting": "Sequenze di 100 lanci.",
+            "reads": "Falk e Konold: n − 1 transizioni, r − 1 cambi, P(A) = (r − 1)/(n − 1); il valore preferito di circa 0,6 è stabile in molti studi (tabella 1: Bakan 0,59, Rapoport e Budescu 0,59). Con la partizione di Schilling, pesata con le probabilità.",
+            "why": "Verifica la curva della persona nei diagrammi: contata lancio per lancio sulla serie in corso, in frazioni, e non con la partizione della pagina, dà 0,455621.",
+            "step": "Nessuna fonte calcola una persona che cambia soltanto più spesso. Il passo: ogni coppia è diversa con 3/5, indipendentemente dalle altre; la serie in corso torna a uno a ogni cambio e altrimenti cresce di uno, e la probabilità di una serie di sei è ciò che dopo 99 coppie non resta più sotto sei."
+          },
+          "thousand": {
+            "title": "1000 sequenze lanciate: 807 con serie di sei",
+            "setting": "Sequenze di 100 lanci, 1000 sequenze dal primo seme della pagina.",
+            "reads": "La ricorsione (1) e l’equazione (2) di Schilling: la probabilità di una serie di sei o più in 100 lanci è 1 − A_99(4)/2⁹⁹ = 0,80682.",
+            "why": "Verifica il generatore casuale della pagina: su 1000 sequenze, 807 hanno una serie di sei o più. La quota si disperde di 0,0125; tre dispersioni sono il 4,6 %, ed è ammesso il 5 %."
+          }
+        }
+      },
+      "symbols": {
+        "runs_Fprime": "probabilità che la serie più lunga di testa o croce in n lanci sia lunga al massimo x",
+        "runs_F": "probabilità che la serie di teste più lunga in n lanci sia lunga al massimo x",
+        "runs_A": "numero di sequenze di n lanci senza serie di teste oltre x",
+        "runs_L": "serie più lunga di testa o croce in n lanci",
+        "runs_EL": "serie più lunga media di testa o croce in n lanci",
+        "runs_ER": "serie di teste più lunga media in n lanci",
+        "runs_gamma": "costante di Eulero, 0,5772",
+        "runs_L1": "serie più lunga nella sequenza n. 1 di Schilling, quella lanciata",
+        "runs_L2": "serie più lunga nella sequenza n. 2 di Schilling, quella inventata",
+        "runs_pi": "probabilità che dopo i coppie sia in corso una serie di lunghezza r",
+        "runs_r": "lunghezza della serie in corso, in lanci",
+        "runs_a": "probabilità che un lancio sia diverso dal precedente",
+        "runs_Phat": "quota delle sequenze lanciate con una serie di sei o più",
+        "runs_N6": "numero di tali sequenze su 1000"
+      }
+    }
+  }
+}

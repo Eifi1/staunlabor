@@ -1,0 +1,224 @@
+{
+  "experiments": {
+    "salesman": {
+      "at": {
+        "board": "Su una tavola ci sono dieci spilli, ognuno una città della Svizzera. Un filo deve passare per ogni città esattamente una volta e tornare alla fine alla prima. Si cerca il giro che richiede meno filo.",
+        "play": "Tenda il filo a mano, spillo per spillo, e confronti: con la regola «sempre alla città più vicina», con il giro più corto e con un computer che prova tutti i 181 440 giri uno dopo l’altro."
+      },
+      "view_board": "La tavola con gli spilli e il filo",
+      "view_lengths": "Le lunghezze dei giri come barre",
+      "view_tried": "Quanti dei giri provati hanno quale lunghezza",
+      "view_crossing": "Quattro spilli: a sinistra il filo si incrocia, a destra no",
+      "view_growth": "Il numero dei giri e dei passi di calcolo secondo il numero delle città",
+      "pin": "{{name}}",
+      "pin_stop": "{{name}}, tappa {{k}}",
+      "towns": {
+        "zurich": "Zurigo",
+        "geneva": "Ginevra",
+        "basel": "Basilea",
+        "bern": "Berna",
+        "lausanne": "Losanna",
+        "lucerne": "Lucerna",
+        "st_gallen": "San Gallo",
+        "chur": "Coira",
+        "lugano": "Lugano",
+        "sion": "Sion",
+        "neuchatel": "Neuchâtel",
+        "schaffhausen": "Sciaffusa"
+      },
+      "play": {
+        "title": "Tendere il filo",
+        "hint": "Prema gli spilli uno dopo l’altro. Uno spillo a cui il filo è già appeso scioglie tutto ciò che è venuto dopo. «Provarli tutti» passa in rassegna ogni giro e tiene il migliore.",
+        "try_all": "Provarli tutti",
+        "clear": "Ricominciare",
+        "untangle": "Sciogliere",
+        "again": "Altri spilli",
+        "board": "Tavola",
+        "boards": {
+          "swiss": "Svizzera",
+          "random": "Caso",
+          "ring": "Cerchio",
+          "burma": "Birmania",
+          "hundred": "100 spilli"
+        },
+        "speed": "Giri al secondo",
+        "speeds": {
+          "4": "4",
+          "1000": "1000",
+          "1000000": "1 milione"
+        },
+        "pins": "Spilli",
+        "nearest": "Sempre alla più vicina",
+        "shortest": "Giro più corto",
+        "caption_boards": {
+          "swiss": "Linee rette tra città svizzere, il confine solo abbozzato. L’anello indica la prima città; dove il filo si incrocia c’è un piccolo cerchio.",
+          "random": "Spilli piantati a caso in un quadrato di 200 km di lato. L’anello indica il primo; dove il filo si incrocia c’è un piccolo cerchio.",
+          "ring": "Spilli su un cerchio di 100 km di raggio. Qui il giro più corto si vede subito.",
+          "burma": "Quattordici città della Birmania dalla TSPLIB, una raccolta di problemi di prova. È dimostrato: meno di 3323 km non è possibile.",
+          "hundred": "Cento spilli in un quadrato di 200 km di lato. Qui questa pagina non trova il giro più corto, solo una lunghezza sotto la quale nessuno scende."
+        },
+        "caption_lengths": "La regola e lo scioglimento partono dal Suo primo spillo, altrimenti dal numero 1 della tavola. Tratteggiato: nessun giro è più corto.",
+        "caption_tried": "Ogni giro provato conta nella barra della sua lunghezza.",
+        "status": {
+          "empty": "Prema uno spillo: lì comincia il filo.",
+          "laying": "{{k}} spilli su {{n}}. Avanti con il prossimo ancora libero.",
+          "trying": "{{tried}} giri provati su {{all}}. A colori: il migliore finora.",
+          "all": "Tutti i {{all}} provati. Il più corto misura {{km}} km.",
+          "shortest": "{{km}} km: questo è il giro più corto.",
+          "crossed": "{{km}} km, e il filo si incrocia ({{x}}×). Scioglierlo lo accorcia.",
+          "longer": "{{km}} km, il {{over}} % più del necessario. Sciogliere aiuta ancora.",
+          "stuck": "{{km}} km, il {{over}} % più del necessario. Qui sciogliere non aiuta più.",
+          "bound": "{{km}} km, al massimo il {{over}} % più del necessario."
+        },
+        "count": "Per {{n}} spilli passano {{all}} giri. A un milione al secondo, provarli richiede {{time}}.",
+        "times": {
+          "none": "meno di un decimo di secondo",
+          "seconds": "{{n}} s",
+          "minutes": "{{n}} min",
+          "hours": "{{n}} h",
+          "days": "{{n}} giorni",
+          "years": "{{n}} anni"
+        }
+      },
+      "figures": {
+        "string": "Filo",
+        "over": "Più del necessario",
+        "over_bound": "Più del necessario, al massimo",
+        "crossings": "Incroci",
+        "tried": "Provati",
+        "best": "Il migliore di questi",
+        "steps": "Passi fino alla prova",
+        "steps_none": "troppi per questa pagina"
+      },
+      "lengths": {
+        "yours": "Il Suo filo",
+        "nearest": "Sempre alla città più vicina",
+        "untangled": "Poi sciolto",
+        "tried": "Il migliore dei provati",
+        "shortest": "Giro più corto",
+        "bound": "Nessun giro è più corto"
+      },
+      "tried": {
+        "least": "il più corto: {{km}} km",
+        "mean": "media di tutti: {{km}} km",
+        "axis": "lunghezza"
+      },
+      "crossing": {
+        "before": "incrociato: più lungo",
+        "after": "sciolto: più corto"
+      },
+      "growth": {
+        "second": "1 secondo",
+        "day": "1 giorno",
+        "year": "1 anno",
+        "universe": "l’età dell’universo",
+        "axis": "città",
+        "tours": "tutti i giri",
+        "steps": "calcolo di Held e Karp"
+      },
+      "sweet": {
+        "growth": "Ogni città in più moltiplica il lavoro: l’undicesima porta dieci volte i giri di dieci città, la dodicesima ancora undici volte tanti. A un milione al secondo, dieci città richiedono 0,2 secondi, dodici 20 secondi e quattordici 52 minuti. Per venti città sono 1900 anni, per venticinque quasi dieci miliardi.",
+        "caption_growth": "Verso l’alto, ogni gradino di 10¹⁰ significa dieci miliardi di volte tanto. Tratteggiato: quanto riesce a fare in quel tempo un computer a un milione al secondo. La linea verticale è la Sua tavola.",
+        "faster": "Un computer più veloce sposta soltanto il limite. Uno un miliardo di volte più veloce avrebbe ancora bisogno di 140 milioni di anni per trenta città.",
+        "cross": "Un buon giro si trova comunque in fretta. Se il filo si incrocia, è di sicuro troppo lungo: si tolgono le due tratte incrociate, si uniscono le quattro città nell’altro modo, e si accorcia. È quello che fa «Sciogliere», anche dove due tratte non si incrociano ma lo scambio conviene.",
+        "caption_cross": "Le vie da A a B e da C a D sono insieme più corte delle due incrociate. Tratteggiato, il resto del giro, che non cambia.",
+        "clever": "E per dimostrare che più corto non si può non serve provare tutto. Il solo numero dei giri non rende ancora difficile il compito: sul cerchio sono altrettanti, e la soluzione si vede subito. Difficile è che nessuno conosce una scorciatoia che aiuti su ogni carta."
+      },
+      "model": {
+        "intro": "Il modello conosce solo spilli e le lunghezze tra loro. Tra le città svizzere vale la linea retta; montagne, strade e orari non compaiono. Un vero viaggio in treno ha perciò un altro aspetto.",
+        "length": "La lunghezza di un giro è la somma delle sue tratte; l’ultima riporta alla prima città. Il più corto per le dieci città passa per Zurigo, Lucerna, Basilea, Berna, Losanna, Ginevra, Sion, Lugano, Coira e San Gallo e misura 768 km.",
+        "count": "La prima città si sceglie liberamente, perché un giro non ha inizio. Dopo, con dieci città, ne restano nove tra cui scegliere, poi otto e così via. Si divide per due perché ogni giro è lungo uguale nei due sensi.",
+        "mean": "Così lungo è un giro nella media di tutti, per le dieci città 1388 km. Ogni tratta compare in altrettanti giri. Quelli buoni sono rari: solo 13 dei 181 440 superano il più corto al massimo del 10 %.",
+        "nearest": "Chi va sempre alla città più vicina che ancora manca finisce in fretta, ma alla fine paga per quelle lasciate indietro. Da Zurigo il giro misura 945 km, il 23 % di troppo, e si incrocia due volte. Per cento punti a caso sta in media circa il 25 % sopra un limite sotto il quale nessun giro scende (Johnson e McGeoch, 1997).",
+        "cross": "Le tratte incrociate AC e BD si tagliano in un punto. Con AB e CD formano due triangoli, e in ognuno un lato è più corto degli altri due insieme. Perciò il giro più corto non si incrocia mai.",
+        "two": "Sciogliere due tratte e unirle nell’altro modo finché si accorcia: il metodo si chiama 2-opt ed è del 1958. Da Zurigo trova il giro più corto in tre passi. Può anche bloccarsi: con dodici città e Losanna come prima finisce il 9 % troppo lungo, e nessuna coppia di tratte aiuta più. Per cento punti resta in media circa il 5 % sopra lo stesso limite.",
+        "hard": "Nessuno conosce un metodo che trovi con certezza il giro più corto su ogni carta e il cui tempo cresca solo come una potenza fissa del numero delle città. Nessuno ha nemmeno dimostrato che non esiste. Se qualcuno lo trovasse, P sarebbe uguale a NP, e una delle grandi domande aperte dell’informatica avrebbe risposta; i più si aspettano il contrario.",
+        "records": "Difficile non vuol dire irrisolvibile. Nel 1954 Dantzig, Fulkerson e Johnson dimostrarono il giro più corto per 49 città degli Stati Uniti; nel 2006 ci si riuscì per 85 900 punti di un microchip. Non provando, ma escludendo: si calcola una lunghezza sotto la quale nessun giro scende e la si alza finché raggiunge il migliore trovato.",
+        "history": "Il matematico viennese Karl Menger descrisse il compito intorno al 1930 come «problema del messaggero», perché ogni postino deve risolverlo. È noto come problema del commesso viaggiatore. Si trova anche nella foratura dei circuiti stampati e nell’ordine in cui un telescopio punta i suoi bersagli.",
+        "ants": "Giri buoni, ma non di sicuro i più corti, li trova anche un metodo imparato dalle formiche: molti viandanti segnano di più le vie corte. Come funziona con due vie lo mostra la pagina «Le formiche trovano la via più breve»."
+      },
+      "symbols": {
+        "L": "lunghezza del giro, km",
+        "d": "tratta dalla prima alla seconda città, km; le altre allo stesso modo",
+        "n": "numero delle città",
+        "Z": "numero dei giri; 9! significa 9 · 8 · 7 fino a 1",
+        "mean": "media di tutti i giri, km",
+        "dij": "tratta tra le città i e j, ogni coppia una volta, km",
+        "ABCD": "quattro città, i capi delle due tratte incrociate",
+        "AB": "tratta da A a B, km; le altre allo stesso modo",
+        "W": "via più corta dalla prima città per tutte quelle dell’insieme M che finisce in k, km",
+        "M": "una scelta di città; M senza k è la stessa senza la città k",
+        "jk": "città della scelta; j è la penultima, k l’ultima",
+        "S": "numero delle addizioni"
+      },
+      "computed": {
+        "search": "Qui non scorre il tempo e nulla oscilla: si conta e si confronta. «Provarli tutti» tiene ferma la prima città e passa gli ordini delle altre come le parole di un dizionario, di ogni giro un solo senso.",
+        "table": "Il giro più corto viene da una tabella (Bellman, e Held e Karp, 1962). Per ogni scelta di città e ogni ultima città tiene solo la via più corta fin lì. Chi arriva per le stesse città alla stessa città ha davanti lo stesso seguito; le vie più lunghe si possono dimenticare.",
+        "steps": "Tante addizioni chiede la tabella: per dieci città 9216 invece di 181 440 giri, per dodici 56 320 invece di 20 milioni. Anche questo cresce in fretta, a poco più del doppio per ogni città. Venti città sarebbero 45 milioni di addizioni: 45 secondi invece di 1900 anni, a un milione al secondo.",
+        "bound": "Per cento spilli anche la tabella è troppo grande. Lì la pagina calcola una lunghezza sotto la quale nessun giro scende (Held e Karp, 1970): la rete più corta che unisce tutti gli spilli, con supplementi su quelli a cui pendono troppi fili. Per moltissimi punti a caso sta solo lo 0,6 % sotto il giro più corto.",
+        "boards": "Le posizioni delle dodici città vengono dai loro articoli di Wikipedia, convertite nel reticolo nazionale svizzero e arrotondate a 0,1 km. Le città della Birmania e le loro distanze seguono la regola della TSPLIB, che arrotonda ogni tratta per eccesso a chilometri interi. Gli spilli a caso vengono da un generatore fisso, perciò sono gli stessi su ogni apparecchio.",
+        "left_out": "Tralasciati: strade, ferrovie, sensi unici, tempi di viaggio e pause. La pagina non mostra nemmeno come si risolvono davvero i problemi grandi; servono molta più matematica e molti computer."
+      }
+    },
+    "checks": {
+      "cases": {
+        "salesman": {
+          "burma": {
+            "title": "Quattordici città della Birmania: 3323 km",
+            "setting": "Tavola Birmania, il giro più corto.",
+            "reads": "La TSPLIB raccoglie problemi di prova con soluzioni dimostrate. Per burma14 dà 3323 e prescrive come calcolare e arrotondare le distanze sul globo.",
+            "why": "Verifica il giro più corto su una carta altrui con una soluzione altrui. Si sommano chilometri interi, quindi deve coincidere esattamente."
+          },
+          "tours": {
+            "title": "Dieci città: 181 440 giri",
+            "setting": "Svizzera, 10 spilli, tutti provati.",
+            "reads": "Per n città passano (n − 1)!/2 giri; l’inizio e il senso non contano.",
+            "why": "Verifica «Provarli tutti»: si conta ciò che ha avuto davvero il suo turno finché non è rimasto nulla."
+          },
+          "nearest": {
+            "title": "Sempre alla più vicina: circa il 25 % sopra il limite",
+            "setting": "200 tavole di 100 spilli a caso ciascuna; si imposta la prima.",
+            "reads": "Johnson e McGeoch misurarono, per 100 punti a caso, il 25,6 % sopra il limite di Held e Karp, la cui media danno come formula.",
+            "why": "Verifica la regola e gli spilli a caso. La media di 200 tavole oscilla di circa 0,6 punti percentuali; è ammesso l’8 % del valore, perché anche il loro è misurato."
+          },
+          "steps": {
+            "title": "Dodici città: 56 320 addizioni",
+            "setting": "Svizzera, 12 spilli, il giro più corto.",
+            "reads": "Il metodo di Held e Karp richiede (n − 1)(n − 2) · 2ⁿ⁻³ addizioni.",
+            "why": "Verifica che la tabella non salti nessuna scelta e non ne calcoli nessuna due volte: il contatore gira dentro il metodo."
+          },
+          "mean": {
+            "title": "Media di tutti i giri per otto città: 1077 km",
+            "setting": "Svizzera, 8 spilli, tutti i 2520 giri provati.",
+            "reads": "Ci sono (n − 1)!/2 giri; ogni tratta sta in 2/(n − 1) di essi.",
+            "why": "Verifica tutte insieme le lunghezze provate: una sbagliata tra le 2520 sposterebbe la media.",
+            "step": "Ogni giro ha n tratte, e ne sono possibili n(n − 1)/2. Nessuna è favorita, quindi ognuna compare in una parte di n diviso n(n − 1)/2, cioè 2/(n − 1)."
+          },
+          "ring": {
+            "title": "Dodici spilli sul cerchio: 621 km",
+            "setting": "Cerchio, 12 spilli, il giro più corto.",
+            "reads": "Il giro più corto non si incrocia mai. Su un cerchio resta allora solo la via da vicino a vicino.",
+            "why": "Verifica il metodo dove la risposta si conosce in anticipo.",
+            "step": "Se il giro salta uno spillo del cerchio, deve prenderlo più tardi e incrociare la tratta che lo ha saltato. Restano n corde uguali, lunghe ciascuna 2r · sin(π/n)."
+          }
+        }
+      },
+      "symbols": {
+        "salesman_L": "lunghezza del giro",
+        "salesman_dk": "lunghezza della tratta k, in chilometri interi",
+        "salesman_R": "raggio della Terra della TSPLIB, 6378,388 km",
+        "salesman_alpha": "angolo tra le due città, visto dal centro della Terra",
+        "salesman_Z": "numero dei giri",
+        "salesman_n": "numero degli spilli",
+        "salesman_q": "di quanto la regola è troppo lunga in media",
+        "salesman_Lbar": "media dei giri secondo la regola",
+        "salesman_LHK": "lunghezza sotto la quale nessun giro scende, in media su tavole simili",
+        "salesman_A": "area del quadrato, 200 km per 200 km",
+        "salesman_S": "numero delle addizioni",
+        "salesman_mean": "media di tutti i giri",
+        "salesman_dij": "tratta tra gli spilli i e j",
+        "salesman_r": "raggio del cerchio, 100 km"
+      }
+    }
+  }
+}

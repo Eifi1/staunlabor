@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "igloo": {
+      "at": {
+        "house": "Kanada középső sarkvidékén az inuitok télre hóból építettek házat: szél tömörítette kemény hótömbökből raktak kupolát. Fókazsírt égető lámpával fűtöttek. Hogyan lehet meleg egy hóból épült házban úgy, hogy nem olvad el?",
+        "page": "Itt egy ilyen ház áll Ön előtt félbevágva, kint −40 °C van. Ön dönti el, ki ül benne, milyen erősen ég a lámpa, és milyen vastag a fal."
+      },
+      "view_scene": "Félbevágott hókunyhó: emberek és egy lámpa a kupola alatt, kifelé egyre hidegebb hófal, jobbra a mélyebben fekvő bejárat",
+      "view_chart": "A szoba és a fal belső oldalának hőmérséklete a fal vastagsága szerint",
+      "play": {
+        "title": "Fűtsük a hókunyhót",
+        "hint": "Először oltsa el a lámpát. Aztán gyújtson nagy tüzet, és nézze, hogyan olvad a fal. Próbáljon ki egy nagyon vastag falat is: melegebb lesz bent?",
+        "lamp_off": "Lámpa ki",
+        "big_fire": "Nagy tűz",
+        "lamp": "A lámpa hője",
+        "lamp_hint": "600 W napi 1,3 kg fókazsírnak felel meg. A nagy tűz 1500 W-ot ad.",
+        "people": "Emberek a házban",
+        "wall": "A fal vastagsága",
+        "outside": "Kinti levegő",
+        "density": "A hó sűrűsége",
+        "density_hint": "Minél sűrűbb a hó, annál kevesebb benne a levegő. Jelölve van a szél tömörítette kemény hó, 400 kg/m³, és a tömör jég, 917 kg/m³.",
+        "floor": "Belső átmérő",
+        "caption": "A ház metszete. A kék nulla foknál hidegebb, a narancs melegebb; minél erősebb a szín, annál messzebb van tőle. A szaggatott vonal mutatja, hol kezdődött a fal az olvadás előtt. A bejárat mélyebben van a padlónál, felül pedig szellőzőnyílás van; ezek csak rajzoltak, nem számítottak.",
+        "heat_tile": "Az emberek és a lámpa hője",
+        "heat_note": "a lámpa napi {{fat}} kg fókazsírt éget el",
+        "loss_tile": "Veszteség a falon át",
+        "loss_note": "minden fok különbségre",
+        "holds_tile": "A legvastagabb fal, amely kitart",
+        "holds_note": "a vastagabb belül olvad",
+        "holds_all": "Ennél a hőnél minden fal fagyott marad",
+        "melt_tile": "Egy nap alatt elolvad",
+        "melt_note": "a pillanatnyi ütemben",
+        "status": {
+          "nobody": "Senki sem fűt: ebben a modellben bent ugyanolyan hideg van, mint kint.",
+          "cold": "Bent {{air}} °C van. Ez {{warmer}} fokkal több, mint kint, de még mindig fagy. A fal fagyott marad.",
+          "warm": "Bent {{air}} °C van, {{warmer}} fokkal több, mint kint. A fal fagyott marad.",
+          "melting": "A fal olvad: a belső oldala 0 °C-os, a szoba {{air}} °C-os. Ezzel a fűtéssel nem is lesz melegebb.",
+          "settled": "A falból {{left}} cm maradt. Most ugyanannyi hő megy ki, amennyi bejön, és a modellben már alig olvad valami."
+        }
+      },
+      "scene": {
+        "outside": "kint {{value}} °C",
+        "wall": "fal belül {{value}} °C",
+        "left": "Fal {{value}} cm",
+        "day": "nap: {{value}}"
+      },
+      "chart": {
+        "air": "A szoba levegője",
+        "wall": "A fal belső oldala",
+        "across": "a fal vastagsága cm-ben",
+        "caption": "Ennyire lesz meleg az Ön fűtésével különböző vastagságú falak mögött. A pontok az Ön háza. A pontozott vonaltól jobbra a fal olvad: a belső oldala 0 °C-on marad, és a szoba sem lesz melegebb."
+      },
+      "sweet": {
+        "trick": "A trükk: a hó nem lehet 0 °C-nál melegebb. Ezért a vastagabb fal csak addig segít, amíg a belső oldala el nem éri ezt a határt. Azután minden fölösleges hő az olvasztásra megy el, nem a szobára.",
+        "numbers": "Számokban, kint −40 °C-nál, két emberrel és 600 W-os lámpával: 10 cm hó mögött a modellben −6,1 °C van, 15 cm mögött 4,5 °C. 20 cm mögött 8,2 °C, és 60 cm mögött még mindig 8,2 °C.",
+        "stop": "És miért nem olvad el az egész ház? A vékonyabb fal több hőt enged ki. A nagy tűznél a 15 cm-es fal a modellben egy hét alatt 7,4 cm-re fogy. Akkor minden elszökik, amit az emberek és a lámpa adnak, és az olvadás megáll."
+      },
+      "model": {
+        "air": "A hó nem termel hőt. Csak lassan engedi ki. A szél tömörítette, 400 kg/m³-es kemény hó 56 %-a levegő, és a jégszemcsék egy helyben tartják. A nyugvó levegő rosszul vezeti a hőt.",
+        "conductivity": "Ennyire jól vezeti a hó a hőt a sűrűsége szerint. A képletet 488 méréshez illesztették; egyes minták 0,1-del eltérnek tőle. 400 kg/m³-re 0,25-öt ad, jégre nagyjából nyolcszor annyit. Egy ugyanilyen, tömör jégből épült ház háromszor annyi hőt veszítene: kint −40 °C-nál bent körülbelül −25 °C lenne.",
+        "balance": "A ház addig melegszik, amíg a falon át annyi hő nem megy ki, amennyit az emberek és a lámpa adnak.",
+        "flow": "A hőáram a hőmérsékletek különbsége, osztva mindennel, ami fékezi: a fal menti levegővel belül, a hóval és a fal menti levegővel kívül. A hó fékez a legjobban.",
+        "people": "Egy ember itt 145 W-ot ad le, annyit, amennyit napi 3000 kcal mellett felhasznál. Két ember egyedül csak 14,5 fokkal teszi melegebbé a házat a kintinél: −40 °C-nál körülbelül −25 °C marad. A modellben a szoba csak a lámpával jut nulla fölé. A kanadai északon, Resolute-ban két hókunyhóval végzett kísérletben a kutatók egy ember részét a szükséges hő 8–14 %-ára becsülték.",
+        "melting": "Ha több hő jön be, mint amennyi 0 °C-os belső oldalnál kimegy, a belső oldal 0 °C-on marad, a többi pedig havat olvaszt.",
+        "most": "Legfeljebb ennyire melegszik ekkor a szoba. A fal vastagsága már nem szerepel a képletben.",
+        "glaze": "A valóságban a víz nem csöpög el egyszerűen. Beszivárog a hóba, és ott jéggé fagy. Ettől a fal erősebb lesz, de rosszabbul szigetel. Ezért is akasztottak fel bőröket: a bőr és a fal között hidegebb marad. A beszámolók szerint a szoba így 1–3 °C-ról 10–20 °C-ra melegedett.",
+        "entrance": "A meleg levegő felszáll, a hideg lesüllyed. Ezért van a bejárat mélyebben a padlónál, és ezért alszanak magasított helyen. A modell csak egyetlen szobahőmérsékletet ismer. Nagy különbségeket mértek: a táblázat első házában 54 fokot a bejárat és a tető között.",
+        "vent": "A lángnak friss levegő kell, és mérgező szén-monoxidot adhat le. Az Egyesült Államok antarktiszi programjának terepi kézikönyve ezért teniszlabda átmérőjű szellőzőnyílást kér a mennyezeten, mielőtt hóból készült menedékben főzőt gyújtanak. Kutatók 1959-ben komolynak nevezték a mérgezés veszélyét a rosszul szellőző hókunyhókban, főleg ha a falak belül eljegesedtek. A resolute-i házakon 8 cm-es nyílás volt.",
+        "thermos": "A levegőnél is jobban szinte csak a semmi tartja vissza a hőt:",
+        "cellar": "A talaj is sokáig megőrzi a hőt:"
+      },
+      "measured": {
+        "caption": "Négy lakott hókunyhóban mérték, 1928-ban és 1944-ben közölték. A vonal azt jelenti: nem mérték.",
+        "house": "Ház",
+        "outside": "kint",
+        "door": "bejárat",
+        "platform": "fekhely",
+        "middle": "középen",
+        "roof": "a tető alatt",
+        "stefansson": "fűtött",
+        "bare": "bőrök nélkül",
+        "rooms": "több szoba, négy lámpa",
+        "skins": "kicsi, bőrökkel, két lámpa"
+      },
+      "computed": {
+        "shell": "Ennyire fékez a hó. A házat félgömbként számoljuk, és a fala kifelé egyre nagyobb. Ezért minden további centiméter egy kicsit kevesebbet hoz az előzőnél.",
+        "films": "A fal menti levegő is fékez egy kicsit. Az értékek a szokásos épületfalakéi: belül 0,13 m²·K/W, kívül 0,04 m²·K/W, mindkettő a felülettel osztva.",
+        "melt": "Ilyen gyorsan vékonyodik a fal. A fölösleg havat olvaszt, és 1 kg megolvasztásához 334 kJ kell. Minél közelebb jut a fal a kitartó vastagsághoz, annál lassabban megy, mint amikor egy csésze tea hűl. Feltesszük, hogy a víz eltűnik, és a szoba mérete nem változik.",
+        "real": "A valósággal összevetve: a resolute-i mérésekből a kisebb házra nagyjából 30 W adódik minden fok különbségre, a modell 23 W-ot ad. A valódi hókunyhóknak tehát több fűtés kell, mint ami itt áll, ennek nagyjából egyharmaddal több. Ennyivel nagyobb veszteség mellett a kezdeti szoba is nulla alatt maradna.",
+        "left_out": "Kimaradt a szellőzőnyílás, az ajtó és a rések, a szél és a levegő rétegződése. A talaj is hiányzik: egy üres hókunyhót Resolute-ban 5 fokkal melegebben tartott a kinti levegőnél. És a modell nem tudja, hogy egy ilyen vékony fal áll-e még.",
+        "myth": "Gyakran olvasni, hogy a test melege egymagában akár 16 °C-ra fűti az iglut, miközben kint −45 °C van. A szám egy 2003-as diákmunkából származik. Ott azonban kint −12 °C volt, és egy ruhátlan ember bőrét rögzítve 37 °C-on tartották."
+      },
+      "symbols": {
+        "k": "a hó hővezetési tényezője",
+        "rho": "a hó sűrűsége",
+        "Q": "az emberek és a lámpa hője másodpercenként",
+        "Ti": "a szoba levegőjének hőmérséklete",
+        "Ta": "a kinti levegő hőmérséklete",
+        "Ria": "a fal menti levegő ellenállása, belül és kívül",
+        "Ri": "a fal menti levegő ellenállása belül",
+        "Rs": "a hó ellenállása",
+        "Tmax": "a szoba legmagasabb hőmérséklete, ha a fal olvad",
+        "r1": "belső sugár",
+        "r2": "külső sugár",
+        "d": "a fal vastagsága",
+        "t": "idő",
+        "Q0": "a falon átmenő hő, ha a belső oldal 0 °C-os",
+        "rho_kg": "a hó sűrűsége",
+        "L": "a jég olvadáshője",
+        "A": "a fal belső felülete"
+      }
+    },
+    "checks": {
+      "cases": {
+        "igloo": {
+          "snow": {
+            "title": "A szél tömörítette hó 0,25 W/(m·K)-t vezet",
+            "setting": "400 kg/m³-es hó.",
+            "reads": "A 488 mérésből kapott képlet a sűrűségből adja a hővezetési tényezőt.",
+            "why": "Azt ellenőrzi, milyen jól szigetel a fal. Az oldal minden hőmérséklete ezen múlik.",
+            "step": "0,138 − 1,01 · 0,4 + 3,233 · 0,16 = 0,2513."
+          },
+          "ice": {
+            "title": "Tömör jég: 2,2 W/(m·K)",
+            "setting": "Jégfal, 917 kg/m³.",
+            "reads": "A képlet szerzői jégre körülbelül 2,2 W/(m·K)-t adnak meg, és azt írják, hogy a képlet közel jár ehhez.",
+            "why": "A csúszka végét ellenőrzi. A képlet hóra készült, és jégre 1,93-at ad, 12 %-kal kevesebbet."
+          },
+          "resolute": {
+            "title": "A resolute-i ház: 30 W minden fokra",
+            "setting": "3,05 m átmérő, 14,7 cm 416 kg/m³-es hó, kint −30 °C.",
+            "reads": "A resolute-i mérésekből a fal minden négyzetméterére és minden fok különbségre 2,24 W adódott; a kisebb ház fala 13,41 m² volt.",
+            "why": "A modellt egy valódi házon ellenőrzi. Kevesebbet veszít a valódinál, mert nem ismer sem réseket, sem nedves havat, és az azonos sűrűségű hó vezetése is erősen szór. Ebben a házban ráadásul az idő egy részében bőrök lógtak a fal előtt.",
+            "step": "2,24 · 13,41 = 30,0 W minden fokra."
+          },
+          "alone": {
+            "title": "Két ember egyedül: 14,5 fokkal melegebb",
+            "setting": "Lámpa nélkül, 15 cm hó, 3 m átmérő, kint −40 °C.",
+            "reads": "Egy ember napi 3000 kcal-t használ fel. A források azt is megadják, mennyire fékezi a hőt a hó és a fal menti levegő.",
+            "why": "Az egész számítást ellenőrzi a hőtől a szoba hőmérsékletéig.",
+            "step": "Két ember 291 W-ot ad. A hó 38,4 ezred K/W-tal fékez, a belső levegő 9,2-del, a külső 2,3-del, összesen 49,9. 291 · 0,0499 = 14,5 fok."
+          },
+          "most": {
+            "title": "Legfeljebb 16,5 °C egy olvadó fal mögött",
+            "setting": "Két ember, az 1500 W-os nagy tűz, 40 cm hó.",
+            "reads": "A fal belső oldala menti levegőre 0,13 m²·K/W-tal számolnak.",
+            "why": "A felső határt ellenőrzi: ez csak a hőtől és a felülettől függ, a vastagságtól nem.",
+            "step": "Az emberek és a tűz 1791 W-ot adnak, a fal belül 14,14 m². 0,13 · 1791 / 14,14 = 16,5 °C a fal fölött, amely 0 °C-os."
+          },
+          "holds": {
+            "title": "A legvastagabb fal, amely kitart: 16,8 cm",
+            "setting": "Két ember, 600 W-os lámpa, kint −40 °C.",
+            "reads": "Ugyanazok a források, mint a két embernél egyedül.",
+            "why": "Azt ellenőrzi, hol áll meg az olvadás. Az oldal lépésenként keresi a vastagságot, itt az egyenlet meg van oldva.",
+            "step": "Belül 0 °C-nál 891 W-nak kell kimennie 40 fok különbséggel. A hó és a külső levegő együtt tehát csak 44,9 ezred K/W-tal fékezhet. Ezt egy 16,8 cm-es fal tudja."
+          }
+        }
+      },
+      "symbols": {
+        "igloo_k": "hővezetési tényező",
+        "igloo_rho": "a hó sűrűsége",
+        "igloo_G": "hőveszteség minden fok különbségre",
+        "igloo_q": "hőveszteség négyzetméterenként és fokonként",
+        "igloo_A": "a fal belső felülete",
+        "igloo_DT": "mennyivel melegebb van bent",
+        "igloo_Q": "az emberek és a lámpa hője",
+        "igloo_Ri": "a belső levegő ellenállása",
+        "igloo_Rs": "a hó ellenállása",
+        "igloo_Ra": "a külső levegő ellenállása",
+        "igloo_T": "a szoba hőmérséklete",
+        "igloo_d": "a fal vastagsága",
+        "igloo_Ta": "a kinti hőmérséklet"
+      }
+    }
+  }
+}

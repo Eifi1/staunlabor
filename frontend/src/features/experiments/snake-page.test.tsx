@@ -1,7 +1,7 @@
 /**
  * The dice snake against a mocked engine whose answer is the real engine's
  * (`src/test/experiments.ts`): the exhibit's first row with the paths from
- * dice 1 and 5, met on die 20 as the engine walks them (`engine-cases.json`),
+ * dice 1 and 5, met on die 20 as the engine walks them (`simulate/cases`),
  * the chances and the chart of the row's length held back, more starts
  * ticked, rows thrown until the answer is out, and another die.
  */
@@ -10,7 +10,7 @@ import { fireEvent, screen, within } from "@testing-library/react";
 import { E, legends, mockExperiments, showAnswer } from "@/test/experiments";
 import { renderWithProviders } from "@/test/render";
 import { SnakePage } from "./snake-page";
-import cases from "./simulate/engine-cases.json";
+import cases from "./simulate/cases/snake.json";
 import { path, throwRow } from "./simulate/snake";
 import { useTried } from "./tried";
 
@@ -28,7 +28,7 @@ const caption = (row: number, dice: number, count: number) => fill(P.caption, { 
 
 /** The engine's first row of the exhibit: sixty six-sided dice from the seed 1975. */
 const exhibitRow = () => {
-  const row = cases.snake.rows.find((r) => r.dice === 60 && r.sides === 6 && r.seed === 1975);
+  const row = cases.rows.find((r) => r.dice === 60 && r.sides === 6 && r.seed === 1975);
   expect(row).toBeDefined();
   return row!;
 };

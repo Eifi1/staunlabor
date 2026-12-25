@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "blocks": {
+      "at": {
+        "blocks": "Dos bloques sobre una pista lisa delante de una pared: el ligero está quieto, el pesado se desliza hacia él. Lo golpea, el ligero rebota en la pared, vuelve y golpea de nuevo, cada vez más rápido, hasta que el pesado da la vuelta, se aleja y el ligero ya no lo alcanza. Se cuenta cada choque, entre los bloques y contra la pared.",
+        "try": "Si ambos pesan lo mismo, hay 3 choques. Haga el pesado 100 veces más pesado, luego 10 000 veces, luego un millón de veces, y cuente. Un experimento mental de Gregory Galperin (2003): construido, fallaría por el rozamiento y por el tiempo que dura cada choque."
+      },
+      "view_scene": "La pared, el bloque ligero y el pesado de lado, con el contador de choques",
+      "view_circle": "Las dos velocidades como un punto en el círculo de la energía, cada choque un paso",
+      "view_trick": "El número de choques frente a la razón de masas",
+      "play": {
+        "title": "Empujar los bloques",
+        "hint": "Ajuste cuánto más pesado es el bloque grande; cada cambio lo vuelve a empujar. El contador cuenta cada choque, entre los bloques y contra la pared. La velocidad solo cambia lo rápido que va todo. Con e menor que 1, cada choque devuelve solo esa parte de la velocidad.",
+        "ratio": "Razón de masas M/m",
+        "ratio_hint": "Cuántas veces más pesado es el bloque grande que el pequeño. Las marcas: 1, 100, 10 000 y así sucesivamente, las potencias de 100.",
+        "speed": "Velocidad del bloque pesado",
+        "speed_hint": "Con qué rapidez se acerca el bloque pesado al ligero. No cambia el número de choques, solo cuándo llegan.",
+        "restitution": "Restitución e",
+        "restitution_hint": "Qué parte de la velocidad con que se acercan dos cuerpos devuelve un choque como velocidad de separación, entre los bloques y contra la pared. 1 es un choque sin pérdida.",
+        "caption": "A la izquierda la pared, en el suelo el bloque ligero m y el pesado M; arriba a la derecha el contador. El tamaño de los bloques solo indica aproximadamente cuánto pesan.",
+        "circle_caption": "Las velocidades tras cada choque como un punto (√M·V, √m·u), escaladas para que la salida esté en (−1, 0). Sin pérdida se queda en el círculo discontinuo: la pared lo refleja en el eje horizontal, un choque de los bloques lo mueve a lo largo de una línea de igual cantidad de movimiento. En la cuña sombreada, de anchura θ, ya no sigue ningún choque.",
+        "hits_tile": "Choques",
+        "formula_tile": "⌈π/θ⌉ − 1",
+        "estimate_tile": "π·√(M/m)",
+        "angle_tile": "Ángulo θ",
+        "nearest_tile": "Bloque pesado más cerca de la pared",
+        "fastest_tile": "Bloque ligero en su máximo",
+        "shortest_tile": "Pausa más corta",
+        "collapse_tile": "Sin fin con e ≤",
+        "kept_tile": "Energía restante",
+        "endless": "sin fin",
+        "too_many": "más de 400 000",
+        "status": {
+          "coming": "El bloque pesado llega a {{v}} m/s.",
+          "hits": "{{n}} choques hasta ahora.",
+          "apart": "{{n}} choques. El bloque pesado se aleja a {{v}} m/s, el ligero lo sigue a {{u}} m/s y ya nunca lo alcanza.",
+          "apart_rest": "{{n}} choques. El bloque pesado se aleja a {{v}} m/s, el ligero se queda quieto.",
+          "pinched": "El bloque ligero está atrapado: los choques llegan cada vez más rápido y nunca terminan. Tras {{t}} s ambos están en la pared; se han contado {{n}}, y serían infinitos.",
+          "beyond": "Más de {{n}} choques: la página no cuenta tan lejos."
+        }
+      },
+      "scene": {
+        "heavy": "M = {{ratio}} m",
+        "counter": "choques"
+      },
+      "trick": {
+        "caption": "El número de choques frente a la razón de masas, ambos en potencias de diez: continua ⌈π/θ⌉ − 1, discontinua π·√(M/m). En cada potencia de 100 figura el número de choques: las cifras de π. El punto es el ajuste de arriba.",
+        "axis_ratio": "razón de masas M/m",
+        "axis_hits": "choques",
+        "dot": "{{hits}} choques"
+      },
+      "model": {
+        "intro": "Entre dos choques los bloques se deslizan a velocidad constante. En cada choque entre ellos se conserva la cantidad de movimiento; en la pared el ligero solo invierte su sentido. Sin pérdida se conserva también la energía, y eso basta para contar los choques.",
+        "hit": "Un choque entre los bloques: la cantidad de movimiento se mantiene, y la velocidad con que se acercan vuelve, multiplicada por e, como velocidad con que se separan. En la pared el bloque ligero da la vuelta con e veces su velocidad. Sin pérdida e = 1.",
+        "hit_numbers": "Si el bloque pesado tiene 100 veces la masa y llega a 0,5 m/s, el ligero sale del primer choque hacia la pared a 0,990 m/s, casi el doble de rápido; el pesado apenas frena.",
+        "circle": "Sin pérdida la energía no cambia. Escaladas con √M y √m, las dos velocidades están por eso siempre en un círculo (Galperin).",
+        "count": "Un choque entre los bloques fija la cantidad de movimiento y refleja el punto en una recta que pasa por el centro; la pared lo refleja en el eje horizontal; dos reflexiones lo giran 2θ. Ya no sigue ningún choque cuando ha dado casi media vuelta y el bloque ligero se aleja de la pared más despacio que el pesado: el número de choques es el mayor número entero N con N·θ < π.",
+        "count_numbers": "Con 100 veces la masa θ = 5,71° y π/θ = 31,52: 31 choques, y dos reflexiones giran 11,42°. Con 10 000 veces son 314, con un millón 3141, con 10¹⁰ 314 159. Bloques iguales dan exactamente π/θ = 4 y 3 choques, el triple de masa exactamente π/θ = 6 y 5: ahí el giro termina justo en el borde.",
+        "digits": "Para M/m = 100ⁿ, θ = arctan 10⁻ⁿ, casi exactamente 10⁻ⁿ, y el número de choques es π·10ⁿ sin sus decimales: las primeras n + 1 cifras de π. Galperin muestra que solo podría ser uno más si a las primeras n cifras siguieran n − 1 nueves.",
+        "times": "El instante del k-ésimo choque, deducido de la imagen de Galperin: escaladas con √m y √M y desplegadas, las dos posiciones recorren una sola recta, y cada choque está donde esta cruza el rayo de ángulo kθ. a es la distancia inicial del bloque ligero a la pared, b la del pesado al ligero.",
+        "times_numbers": "Los choques se agolpan en el centro: con 100 veces la masa la pausa más corta, 9,98 ms, llega cuando el bloque pesado da la vuelta tras 1,99 s, justo antes de que él solo hubiera llegado a la pared (tras 2 s). Se le acerca hasta 4,99 cm, el ligero alcanza 5,00 m/s, y el último choque llega tras 3,93 s. Con 10¹⁰ el pesado se acerca hasta 5,0 µm, el ligero alcanza 50 km/s, y la pausa más corta dura 0,10 ns.",
+        "loss": "Con pérdida el círculo se encoge en cada choque, y una vuelta, pared y bloque, gira el punto solo ψ, menos que 2θ (deducido: la matriz de una vuelta tiene los valores propios e·e^(±iψ)). A partir de ρ(1 − e)² ≥ 4e, ρ = M/m, ya no lo gira en absoluto: el bloque ligero queda atrapado entre la pared y el pesado, y los choques nunca terminan.",
+        "loss_numbers": "Un poco de pérdida trae más choques, no menos: con 100 veces la masa siguen siendo 31 con e = 0,99, ya 32 con 0,95, 37 con 0,9, y solo queda el 2,0 % de la energía; una vuelta gira 9,70° en lugar de 11,42°. Con e = 0,819 o menos los choques no terminan nunca; con 10 000 veces ya desde 0,980, con un millón desde 0,998, con 10¹⁰ desde 0,99998."
+      },
+      "computed": {
+        "system": "Aquí no hay ecuación diferencial que resolver: entre dos choques los bloques se deslizan a velocidad constante. La página va de choque en choque y calcula, a partir de la distancia y de la velocidad con que se cierra, cuándo llega el siguiente: el bloque ligero contra la pared mientras se mueve hacia ella, si no los dos bloques mientras el ligero es el más rápido.",
+        "step": "El tiempo hasta el siguiente choque: en la pared a partir de la distancia x del bloque ligero, entre los bloques a partir de su separación y − x.",
+        "solved": "Así la página calcula hasta 400 000 choques. Un último choque que llegaría menos de una milmillonésima de radián antes de la media vuelta no cuenta: así la fórmula y los pasos llegan exactamente al borde con bloques iguales y con el triple de masa, y en todas partes al mismo número. Donde los choques no terminan nunca, calcula hasta que el bloque pesado está a un nanómetro de la pared. Si una vuelta gira el punto o no lo deciden los valores propios de su matriz: tema de los fundamentos.",
+        "machin": "π según Machin, y el arcotangente como serie: ambos calculados en números enteros, cada término redondeado hacia abajo.",
+        "exact_text": "La página calcula el número de choques para 100ⁿ en números enteros: π y arctan 10⁻ⁿ con 2n + 20 cifras, con una cota del error del redondeo, y con el doble de cifras hasta que ambos extremos de la cota dan el mismo entero. Hasta n = 50 coincide con las 51 cifras que imprime Galperin, en 10²⁰ con los 31415926535 de Brown. En coma flotante (doubles, casi 16 cifras) ⌈π/θ⌉ − 1 es correcto hasta n = 14; en n = 15 el cociente se redondea a un entero y sale uno de menos, también en 16; desde 17 las últimas cifras son ruido.",
+        "exact": "exacto",
+        "doubles": "en doubles",
+        "table_caption": "El número de choques para M/m = 100ⁿ, exacto en números enteros y como ⌈π/θ⌉ − 1 en coma flotante; ✗ marca dónde difiere.",
+        "left_out": "Se omite: el rozamiento con el suelo; que los bloques vuelquen o giren; el tiempo que dura un choque, y un choque en que tres cuerpos se tocan a la vez (donde los choques no terminan, el cálculo se detiene ahí); la relatividad, aunque el bloque ligero alcanza 50 km/s con 10¹⁰ y Galperin pide bloques cada vez más pesados para más cifras."
+      },
+      "sweet": {
+        "trick": "Los bloques calculan con un círculo. Escaladas con √m y √M, sus dos velocidades están en un círculo mientras no se pierda energía. Cada choque refleja el punto, cada dos lo giran el ángulo 2θ, tan θ = √(m/M). Cuando ha dado casi media vuelta, el bloque ligero ya no alcanza al pesado: el número de choques es cuántas veces cabe θ en π. Y como θ es casi exactamente √(m/M) para un bloque pesado, son casi exactamente π·√(M/m) choques.",
+        "numbers": "Con 100 veces la masa, θ = 5,71° cabe 31,52 veces en 180°: 31 choques, y π·√100 = 31,42. Con 100ⁿ, √(M/m) = 10ⁿ, y los choques escriben π·10ⁿ sin coma: 3, 31, 314, 3141, 31 415, 314 159."
+      },
+      "symbols": {
+        "masses": "masa del bloque ligero y del pesado",
+        "speeds": "velocidad del bloque ligero y del pesado, contada alejándose de la pared",
+        "after": "las velocidades tras el choque",
+        "e": "restitución: la parte de la velocidad de acercamiento que vuelve como velocidad de separación",
+        "v0": "velocidad inicial del bloque pesado",
+        "theta": "ángulo de la cuña, la mitad del giro de una vuelta",
+        "N": "número de choques",
+        "n": "número de cifras después del 3",
+        "tk": "instante del k-ésimo choque tras el empujón",
+        "a": "distancia inicial del bloque ligero a la pared",
+        "b": "distancia inicial del bloque pesado al ligero",
+        "k": "número del choque",
+        "psi": "giro del punto en una vuelta con pérdida",
+        "rho": "razón de masas M/m",
+        "x": "distancia del bloque ligero a la pared",
+        "y": "distancia del bloque pesado a la pared, sin la anchura del ligero",
+        "dt": "tiempo hasta el siguiente choque",
+        "xm": "número entero del denominador: 5, 239 o 10ⁿ",
+        "j": "número del término de la serie"
+      }
+    },
+    "checks": {
+      "cases": {
+        "blocks": {
+          "equal": {
+            "title": "Bloques iguales: 3 choques",
+            "setting": "Dos bloques igual de pesados, uno llegando a 0,5 m/s sobre el que está en reposo, sin pérdida.",
+            "reads": "Galperin (2003): bolas iguales intercambian sus velocidades al chocar; la que se mueve rebota en la pared y devuelve su velocidad, dos colisiones y una reflexión, Π(0) = 3. Su lema 2: si π/α es entero, son π/α − 1.",
+            "why": "Comprueba el caso en que π/θ es entero: θ = π/4, π/θ = 4, y el último choque no llega: 3 choques, no 4."
+          },
+          "hundred": {
+            "title": "100 veces la masa: 31 choques",
+            "setting": "El bloque pesado 100 veces más pesado que el ligero, a 0,5 m/s, sin pérdida.",
+            "reads": "Galperin (2003): Π(1) = 31 para M = 100m. MathWorld: hay N = ⌈π/θ⌉ − 1 choques, θ = tan⁻¹√(m/M).",
+            "why": "Comprueba los choques que la página cuenta paso a paso frente a la fórmula: θ = arctan(1/10), π/θ = 31,52, es decir 31."
+          },
+          "million": {
+            "title": "Un millón de veces la masa: 3141",
+            "setting": "El bloque pesado un millón de veces más pesado que el ligero, a 0,5 m/s, sin pérdida.",
+            "reads": "MathWorld: para M/m = 10⁶ son exactamente 3141. Brown (2020): M = 10⁶ → 3141 colisiones.",
+            "why": "Comprueba que 3141 pasos seguidos no se desvían: π/θ = 3141,59, y la página cuenta exactamente 3141."
+          },
+          "first_push": {
+            "title": "Primer choque: 0,990 m/s",
+            "setting": "El bloque pesado de la página, 100 veces más pesado, a 0,5 m/s sobre el ligero en reposo.",
+            "reads": "Wikipedia, colisión elástica en una dimensión: v_B2 = 2m_A/(m_A + m_B)·v_A1 + (m_B − m_A)/(m_A + m_B)·v_B1.",
+            "why": "Comprueba un único choque: con v_B1 = 0 el bloque ligero sale hacia la pared a 2·100/101·0,5 m/s = 0,990 m/s."
+          },
+          "last_hit": {
+            "title": "Último choque tras 3,926 s",
+            "setting": "El bloque pesado de la página, 100 veces más pesado, a 0,5 m/s; el ligero a 0,5 m de la pared, el pesado 0,5 m detrás.",
+            "reads": "Galperin (2003): como la bola pequeña está en reposo al principio, el primer tramo de la trayectoria es paralelo al eje Y, y la trayectoria desplegada es una recta paralela al eje Y. La cuña tiene tan α = √(m/M).",
+            "why": "Comprueba los tiempos que la página suma choque a choque frente a una sola fracción: el choque 31 está en el rayo de 31θ = 177,0°, tras 3,926 s. Deducido: Galperin da la recta, no los tiempos.",
+            "step": "Con X = √m·x e Y = √M·y el punto desplegado baja por la recta X = √m·a a la velocidad √M·V₀. Cruza el rayo de ángulo kθ con el eje Y en Y = √m·a·cot(kθ); desde la salida en Y = √M·(a + b) eso tarda (√M·(a + b) − √m·a·cot(kθ))/(√M·V₀)."
+          },
+          "lossy": {
+            "title": "e = 0,9: 37 choques",
+            "setting": "El bloque pesado de la página, 100 veces más pesado, a 0,5 m/s; cada choque devuelve 0,9 de la velocidad.",
+            "reads": "Wikipedia, colisión inelástica: en el sistema del centro de masas v_a = −C_R·u_a y v_b = −C_R·u_b. Coeficiente de restitución: para un objeto que rebota en un obstáculo fijo, e es la razón entre su velocidad tras el impacto y la de antes.",
+            "why": "Comprueba los choques con pérdida, calculados a mano choque a choque en el sistema del centro de masas: 37, seis más que sin pérdida. Deducido: ninguna fuente cuenta los choques con pérdida.",
+            "step": "Entre los bloques: la velocidad del centro de masas v* = (m·u + M·V)/(m + M), cada velocidad relativa a ella invertida y multiplicada por e. En la pared: u′ = −e·u. Se repite hasta que el bloque ligero ya no llega a la pared o ya no alcanza al pesado."
+          }
+        }
+      },
+      "symbols": {
+        "blocks_masses": "masa del bloque ligero y del pesado",
+        "blocks_theta": "ángulo de la cuña",
+        "blocks_N": "número de choques",
+        "blocks_mA": "masa del cuerpo que golpea, el bloque pesado",
+        "blocks_mB": "masa del cuerpo golpeado, el bloque ligero",
+        "blocks_vA1": "velocidad del cuerpo que golpea, antes",
+        "blocks_vB": "velocidad del cuerpo golpeado, antes y después",
+        "blocks_XY": "las posiciones, escaladas con √m y √M",
+        "blocks_a": "distancia inicial del bloque ligero a la pared",
+        "blocks_b": "distancia inicial del bloque pesado al ligero",
+        "blocks_k": "número del choque",
+        "blocks_V0": "velocidad inicial del bloque pesado",
+        "blocks_tk": "instante del k-ésimo choque",
+        "blocks_vstar": "velocidad del centro de masas",
+        "blocks_speeds": "velocidad del bloque ligero y del pesado",
+        "blocks_CR": "coeficiente de restitución"
+      }
+    }
+  }
+}

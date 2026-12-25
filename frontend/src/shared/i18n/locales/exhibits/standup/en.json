@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "standup": {
+      "at": {
+        "chair": "Sit on an ordinary chair, your back straight against its back, your feet flat on the floor, roughly under your knees. Now stand up slowly, without leaning forward and without using your arms. It cannot be done.",
+        "you": "Here you lean a figure forward, draw its feet back or give it a swing. Then you let it stand up."
+      },
+      "view_scene": "A person on a chair from the side; a plumb line from the centre of mass to the floor shows whether it lies over the feet",
+      "view_chart": "How far the centre of mass lies ahead of or behind the heels over the lean of the back, for these feet and for upright shins",
+      "view_trick": "The moments at knee and hip over the lean of the back: one falls, the other grows, the sum stays the same",
+      "scene": {
+        "centre": "centre of mass",
+        "swing": "how far the swing carries it",
+        "feet": "feet",
+        "lean": "back leaning {{deg}}°",
+        "shins": "shins leaning {{deg}}°"
+      },
+      "chart": {
+        "this": "with these feet",
+        "upright": "with upright shins",
+        "feet": "over the feet",
+        "lean": "lean of the back",
+        "caption": "Centimetres ahead of (+) or behind (−) the heels. The figure can stand up slowly only where the line lies in the band over the feet.",
+        "moment": "moment per leg in N·m",
+        "knee": "knee",
+        "hip": "hip",
+        "sum": "together always the same"
+      },
+      "play": {
+        "title": "Stand up",
+        "hint": "First let the figure stand up with a straight back. Then lean it forward until the plumb line falls on the feet.",
+        "caption": "Lengths and centre of mass are to scale. What is computed is the moment of leaving the seat. The way up and the tipping forward are only drawn.",
+        "try": "Stand up",
+        "sit": "Sit down",
+        "straight": "Straight back",
+        "enough": "Leaning just enough",
+        "swing": "With a swing",
+        "square": "Upright shins",
+        "lean": "Lean of the back",
+        "lean_hint": "0° is upright. In the model trunk, head and arms lean as one piece.",
+        "shins": "Lean of the shins",
+        "shins_hint": "The farther you draw the feet back, the more the shins lean. At 0° the feet are under the knees.",
+        "speed": "Forward swing",
+        "speed_hint": "How fast the centre of mass moves forward as the body leaves the seat. In everyday life this swing comes from leaning forward.",
+        "seat": "Seat height",
+        "seat_hint": "In the model the hip joint lies 11 cm above the seat.",
+        "load": "Load",
+        "load_hint": "It counts towards the centre of mass. Where it sits is assumed: 20 cm behind the trunk or 60 cm ahead of the shoulders.",
+        "load_at": "Where is the load?",
+        "on_back": "On the back",
+        "in_hands": "In the hands",
+        "ahead": "Centre ahead of the heels",
+        "ahead_note": "negative means behind",
+        "needed": "Lean needed",
+        "needed_note": "without a swing",
+        "needed_none": "not even 60° is enough",
+        "needed_speed": "Swing that is enough here",
+        "knee": "Knee",
+        "hip": "Hip",
+        "joint_note": "per leg, slowly",
+        "sum": "Knee and hip",
+        "sum_note": "does not change with the lean",
+        "status": {
+          "back": "It stays seated: the centre of mass lies {{away}} cm behind the heels. Without a swing it takes about {{lean}}° of lean.",
+          "back_feet": "It stays seated: the centre of mass lies {{away}} cm behind the heels. Like this, not even 60° of lean is enough without a swing.",
+          "back_swing": "Too little swing: the centre of mass lies {{away}} cm behind the heels. It would take {{needed}} m/s, it has {{speed}}.",
+          "edge": "Just enough: the centre of mass is over the heels. It gets up even slowly.",
+          "up": "It gets up even slowly: the centre of mass lies {{away}} cm ahead of the heels, over the feet.",
+          "swing": "It gets up with a swing: the centre of mass is still {{away}} cm behind the heels, but {{speed}} m/s carry it over the feet.",
+          "forward": "Too much: the centre of mass goes past the toes. It would have to take a step forward."
+        }
+      },
+      "sweet": {
+        "trick": "Leaning forward does more than bring the centre of mass over the feet: it also shares out the work anew. With a straight back the knee alone would have to hold on leaving the seat: 110 N·m per leg. At 46° the knee has 61 N·m left, and the hip 49 N·m. In this model the sum stays exactly the same however far one leans.",
+        "caption": "Knee and hip on top of one another, for the figure as it starts. Left of the dashed line it does not get up without a swing.",
+        "load": "The reason: what separates the hip from the knee is the thigh. Its level length sets the sum, together with the weight above it. So a load of 10 kg raises the sum to 131 N·m, on the back as in the hands. The lean needed, though, depends strongly on the place: 55° with the load on the back, 19° with the load in the hands.",
+        "answer": "So why does one lean forward? Because the upper body with head and arms has far more than half of the mass and sits behind the feet. Without a swing it has to come forward first. Three things help in this model: drawing the feet back, sitting higher, or being faster."
+      },
+      "model": {
+        "intro": "The model is a person of 66 kg and 1.76 m made of four stiff pieces: feet, shanks, thighs, and the upper body with head and arms. Lengths, masses and centres of mass come from a published model of standing up. All distances count forwards from the heels.",
+        "centre": "The centre of mass is the mean of all places, weighted by mass. Whoever stands up slowly stays up only if it lies over the feet, between heels and toes.",
+        "numbers": "With a straight back, shins at 20° and a seat of 40 cm it lies 15 cm behind the heels.",
+        "lean": "As the back leans, the centre of mass moves forward with the sine of the lean. The least lean that is enough is 45.8° here.",
+        "feet": "With the feet drawn back until the shins lean 30°, 24° is enough. With upright shins the centre of mass lies 29 cm behind the heels, and even at 60° it is still 11 cm short. On a seat of 60 cm, 28° is enough.",
+        "swing": "With a swing the centre of mass may still be behind the heels: it keeps moving. How far is given by the rule of Hof and colleagues for a stick standing on the floor. With a straight back it would take 0.57 m/s, at 30° of lean 0.18 m/s.",
+        "measured": "Many people stand up like that. A study from Heidelberg reckons with the area on which flat feet can bear weight; it is a little smaller than the sole. As they left the seat, the centre of mass of nearly all young adults was still behind it, typically by 4.0 cm, at about 40 cm/s. With the model’s heels put at its rear edge, the swing carries the centre 6.3 cm into it. The researchers found 5.7 cm by a method of their own.",
+        "hip": "With the body at rest, the hip has to hold the upper body that juts out over it. The farther it leans, the more. This is per leg and without a load.",
+        "sum": "The knee holds the rest. Add the two, and the lean drops out: what remains are the thighs and the weight on them. A load counts towards the upper body's mass.",
+        "searched": "One study computed more than five million ways of standing up and found that the easiest ones always took about 1.53 N·m per kilogram and leg together. This model gives 1.66, 8 % more.",
+        "to_forearm": "How hard a muscle has to pull to make such a moment:",
+        "to_crane": "Something else whose centre of mass has to stay over its foot:"
+      },
+      "computed": {
+        "closed": "Everything here follows from closed formulas. Only for the picture does the page work out each posture on the way up: the back leans so that the centre of mass moves forward evenly.",
+        "stick": "The rule for the swing comes from the upside-down pendulum: the farther the centre of mass is behind the heels, the harder it is drawn back. At exactly this speed it comes to rest over the heels.",
+        "shares": "Sources differ on how heavy each part of the body is. The page takes Dempster's shares, in which the upper body has 68 % of the mass. With the shares after de Leva it would be 49° instead of 46°.",
+        "left_out": "Not in the model: a rounded back, knees that move forward as one leans, arms that swing or push, the weight of the outstretched arms, the strength of the muscles, and where the swing comes from. The moments are those of standing up slowly. Bodies differ; the page explains a balance and is no health advice."
+      },
+      "symbols": {
+        "x": "place of the centre of mass, forwards from the heels",
+        "masses": "masses of the parts of the body and of the load",
+        "places": "places of their centres of mass",
+        "foot": "length of the feet, 0.27 m",
+        "x0": "place of the centre of mass with a straight back",
+        "b": "how far forward the back can bring it at most",
+        "theta": "lean of the back",
+        "v": "forward speed of the centre of mass",
+        "l": "height of the centre of mass on leaving the seat",
+        "g": "acceleration of free fall",
+        "hip": "moment at the hip, per leg",
+        "trunk": "mass of the upper body",
+        "h": "distance from the hip to the upper body's centre of mass",
+        "knee": "moment at the knee, per leg",
+        "thighs": "mass of both thighs",
+        "k": "distance from the knee to the thighs' centre of mass",
+        "thigh": "length of the thigh",
+        "tau": "angle of the thighs to the level",
+        "acceleration": "acceleration of the centre of mass",
+        "vmin": "speed that is just enough"
+      }
+    },
+    "checks": {
+      "cases": {
+        "standup": {
+          "joints": {
+            "title": "Knee and hip together: 1.53 N·m/kg",
+            "setting": "Straight back, shins at 29°, seat 40 cm.",
+            "reads": "The sum of the moments per leg, divided by the body's mass.",
+            "why": "Compares with a study that computed millions of ways of standing up. It took another body and looked for the easiest movements, so 8 % remain between them."
+          },
+          "young": {
+            "title": "Young adults: 5.7 cm inside the area of support",
+            "setting": "The centre of mass lies 4.0 cm behind the heels and moves at 39.9 cm/s.",
+            "reads": "How far ahead of the heels the swing carries it.",
+            "why": "Checks the rule for the swing on people who were measured. The study measures from the rear edge of the area on which flat feet can bear weight, a little ahead of the heel; the page puts the heels at that edge. The study also reckons by another method, and its people differ by 1.4 cm."
+          },
+          "standing": {
+            "title": "Standing: 10 cm above the hip",
+            "setting": "The figure stands upright.",
+            "reads": "How high the centre of mass lies above the hip joint.",
+            "why": "Checks whether masses and lengths make a believable body. The source measures from the trochanter, a point of the bone close to the joint."
+          },
+          "enough": {
+            "title": "Just enough: 45.8°",
+            "setting": "Shins at 20°, seat 40 cm, no swing.",
+            "reads": "The least lean at which the centre of mass comes over the heels.",
+            "why": "Checks the page's answer by hand.",
+            "step": "With a straight back the centre of mass lies 0.150 m behind the heels. The upper body, 44.75 of 66 kg, brings it forward by 0.2095 m at most."
+          },
+          "swing": {
+            "title": "At 30°, 0.18 m/s is enough",
+            "setting": "Back at 30°, shins at 20°, seat 40 cm.",
+            "reads": "The least speed the centre of mass needs.",
+            "why": "Checks the rule for the swing the other way round.",
+            "step": "The centre of mass lies 4.5 cm behind the heels and 0.655 m high. The way divided by √(l/g) gives the speed."
+          },
+          "anywhere": {
+            "title": "10 kg, wherever: 131 N·m",
+            "setting": "Back at 20°, 10 kg in the hands.",
+            "reads": "Knee and hip together, per leg.",
+            "why": "Checks that neither the lean nor the place of the load is in the sum.",
+            "step": "Half the weight of the thighs times 0.246 m plus half the weight of upper body and load times 0.431 m, both times the cosine of the slope."
+          }
+        }
+      },
+      "symbols": {
+        "standup_hip": "moment at the hip, per leg",
+        "standup_knee": "moment at the knee, per leg",
+        "standup_mass": "mass of the body",
+        "standup_x": "place of the centre of mass, forwards from the heels",
+        "standup_reach": "how far the swing carries it",
+        "standup_speed": "speed of the centre of mass",
+        "standup_height": "height of the centre of mass",
+        "standup_g": "acceleration of free fall",
+        "standup_hip_height": "height of the hip joint",
+        "standup_lean": "lean of the back",
+        "standup_upright": "place of the centre of mass with a straight back",
+        "standup_turn": "farthest way by leaning",
+        "standup_tau": "angle of the thighs to the level",
+        "standup_thighs": "mass of both thighs",
+        "standup_thigh_centre": "distance from the knee to their centre of mass",
+        "standup_trunk": "mass of the upper body",
+        "standup_load": "mass of the load",
+        "standup_thigh": "length of the thigh"
+      }
+    }
+  }
+}

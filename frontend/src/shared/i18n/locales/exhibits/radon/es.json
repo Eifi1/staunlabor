@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "radon": {
+      "at": {
+        "stone": "En la roca hay un poco de uranio por todas partes. Se desintegra, pero no de una vez: en catorce pasos se vuelve plomo. Unos duran miles de años, otros minutos. Todas las estaciones de este camino se quedan en la piedra, menos una: el radón es un gas.",
+        "cellar": "El gas se cuela en el sótano por las grietas del suelo y allí sigue desintegrándose. Usted fija cuánto llega y cuánto aire se renueva, abre la ventana y deja correr los días.",
+        "official": "La Oficina Federal de Salud Pública de Suiza (OFSP) escribe, traducido: «El radón causa entre 200 y 300 muertes al año en Suiza y es, después del tabaco, la causa más importante de cáncer de pulmón». Esta página muestra un modelo y no mide ninguna casa. Mapa del radón, servicios de medición y asesoramiento:"
+      },
+      "view_scene": "Una casa en sección: en el suelo las estaciones del uranio al radio, el radón que sube al sótano por una grieta; a la izquierda, con qué frecuencia se desintegra cada estación en el aire del sótano",
+      "view_course": "El radón del sótano en los últimos diez días",
+      "view_trick": "El nivel final del radón según la renovación del aire, ambos ejes de diez en diez veces",
+      "scene": {
+        "level": "radón en el sótano",
+        "ground": "en la roca",
+        "gas": "Rn-222, un gas",
+        "bars": "Desintegraciones por segundo en 1 m³ de aire",
+        "stone": {
+          "0": "4500 M de años",
+          "1": "24 días",
+          "2": "1,2 minutos",
+          "3": "246 000 años",
+          "4": "75 000 años",
+          "5": "1600 años"
+        },
+        "air": {
+          "0": "3,8 días",
+          "1": "3,1 minutos",
+          "2": "27 minutos",
+          "3": "20 minutos",
+          "4": "0,16 ms"
+        }
+      },
+      "chart": {
+        "axis": "días",
+        "reference": "valor de referencia suizo, una media anual",
+        "caption": "El radón de los últimos diez días, en Bq/m³. En puntos: el nivel hacia el que va."
+      },
+      "trick": {
+        "level": "nivel final, Bq/m³",
+        "axis": "renovaciones de aire por hora",
+        "even": "ventilar quita lo mismo",
+        "sealed": "← hermético",
+        "caption": "Dónde se detiene el radón en el sótano de esta página según la renovación del aire; ambos ejes van de diez en diez veces. En puntos: si el radón no se desintegrara. Línea horizontal: el valor de referencia, 300 Bq/m³ de media anual."
+      },
+      "play": {
+        "title": "Un sótano en sección",
+        "hint": "Deje correr los días: el radón se acumula hasta que desaparece tanto como llega. Ventile una hora. O no renueve nada de aire y espere un mes.",
+        "month": "+30 días",
+        "open": "Ventilar 1 h",
+        "inflow": "Radón del suelo y las paredes",
+        "inflow_hint": "Un becquerel (Bq) es una desintegración por segundo. El control dice cuántos Bq/m³ sube el nivel en una hora. 46 es el valor de una casa modelo del UNSCEAR, el comité de las Naciones Unidas sobre radiaciones; 87, el de una casa de mampostería en Finlandia. Ambos incluyen también el poco radón que viene del agua del grifo.",
+        "air": "Renovación del aire",
+        "air_unit": "por hora",
+        "air_hint": "Cuántas veces por hora se cambia todo el aire del sótano por aire exterior, también por las grietas. A la izquierda del todo, ninguna. El 0,1 del comienzo es nuestra elección para un sótano cerrado. Al ventilar, la página cuenta con 10.",
+        "caption": "Abajo, las estaciones del uranio al radio y cuánto tarda en desintegrarse la mitad. Un punto en el sótano vale 10 Bq/m³ de radón; la página no dibuja más de 300 puntos. A la izquierda, lo que se desintegra en el aire del sótano.",
+        "radon_tile": "Radón ahora",
+        "final_tile": "Nivel final con esta renovación",
+        "decays_tile": "Desintegraciones por segundo y m³, las cinco",
+        "atoms_tile": "Átomos de radón en 1 m³",
+        "million": "millones",
+        "here_tile": "Se desintegra en el sótano en vez de escapar",
+        "half_tile": "Medio camino hasta el nivel final",
+        "status": {
+          "rising": "Tras {{days}} días: {{radon}} Bq/m³ de radón. Aún sube, hacia {{final}}.",
+          "falling": "Tras {{days}} días: {{radon}} Bq/m³ de radón. Aún baja, hacia {{final}}.",
+          "settled": "Tras {{days}} días: {{radon}} Bq/m³ de radón, y ahí se queda. Llega tanto como desaparece.",
+          "only_decay": "Tras {{days}} días: {{radon}} Bq/m³ de radón. Nada entra, nada sale. Solo se desintegra, la mitad cada 3,8 días.",
+          "open": "La ventana está abierta de par en par durante una hora: {{radon}} Bq/m³ de radón."
+        }
+      },
+      "model": {
+        "intro": "El número tras el nombre cuenta las partículas del núcleo del átomo. El uranio-238 expulsa un paquete de cuatro partículas, un núcleo alfa, y pasa a ser torio-234. Y así sigue; a veces solo sale un electrón, y entonces el número no cambia. Al final está el plomo-206. Cuándo se desintegra un átomo concreto, el modelo no lo predice. Cómo muchos azares dan una curva lisa lo muestra «Desintegración con dados».",
+        "activity": "La actividad dice con qué frecuencia hay una desintegración en un conjunto de N átomos. Un becquerel (Bq) es una desintegración por segundo. T es el periodo de semidesintegración: pasado ese tiempo queda la mitad.",
+        "activity_numbers": "300 Bq/m³ quiere decir: en cada metro cúbico de aire se desintegran 300 átomos de radón por segundo; en un litro, más o menos uno cada tres segundos. Para eso bastan 143 millones de átomos en el metro cúbico. Por cada uno de ellos hay más de 10¹⁷ moléculas de aire.",
+        "balance": "En una roca antigua que no pierde nada, cada estación se desintegra con la misma frecuencia: recibe tantos átomos como entrega. Por eso hay muchos de los que duran mucho y pocos de los que duran poco.",
+        "balance_numbers": "Por cada átomo de radón hay allí 427 000 millones de átomos de uranio. En el suelo bajo la casa modelo del UNSCEAR se desintegran 50 átomos de radio por segundo en cada kilogramo. Una quinta parte del radón sale de los granos: diez átomos por segundo.",
+        "cellar": "El aire del sótano se toma por bien mezclado. S llega del suelo y las paredes, v·C_out con el aire exterior. Se va de dos maneras: con el aire (v) y por desintegración (λ).",
+        "end": "Aquí se detiene el radón: lo que llega en una hora, dividido por la parte que desaparece en una hora.",
+        "end_numbers": "Para el radón, λ = 0,0076 por hora. Con S = 46 y v = 0,1, el sótano acaba en 437 Bq/m³. De cien átomos de radón, 7 se desintegran entonces en la casa; los demás escapan. Con v = 0,5 son 100 Bq/m³, y solo 1,5 de cada cien se desintegran aquí.",
+        "children": "El radón se vuelve polonio-218, este plomo-214, este bismuto-214. Cada uno nace del anterior, se desintegra y sale con el aire.",
+        "children_numbers": "Tras el bismuto viene el polonio-214. Dura 0,16 milisegundos y por eso se desintegra con la misma frecuencia. En un sótano sin renovación de aire todos alcanzan al radón, y por cada desintegración de un átomo de radón hay cuatro más. A las tres horas el bismuto solo está en 93 Bq/m³ y el radón en 146. Con una renovación por hora, una parte escapa antes de su turno, y el bismuto solo llega al 38 % del radón. Queda el plomo-210, un polvo con un periodo de 22 años.",
+        "reference": "En Suiza rige desde 2018 un valor de referencia de 300 Bq/m³. Se refiere al radón de media en un año, en locales donde hay personas con regularidad durante varias horas al día (OFSP). Un solo valor de este modelo no dice nada sobre eso."
+      },
+      "computed": {
+        "system": "El modelo tiene cuatro ecuaciones de primer orden: una para el radón y tres para sus productos de desintegración. Cada una depende solo de la anterior.",
+        "solution": "La distancia al nivel final se apaga al ritmo λ + v. Sin renovación se reduce a la mitad cada 3,82 días; con v = 0,1, cada 6,4 horas.",
+        "chain": "Para una cadena entera, Harry Bateman halló la solución en 1910. Cada estación aporta una parte propia que se apaga, aquí al ritmo λ_i + v; son los valores propios del sistema. Así cada instante se calcula directamente, sin pasos de tiempo. Si usted cambia algo, el cálculo empieza de nuevo con el aire que hay.",
+        "houses": "Para comparar: para dos tipos de casa en Finlandia, el UNSCEAR da 180 y 140 Bq/m³. Con sus entradas de radón, el modelo llega a 181 y 142. En un sótano de Kazajistán, un ventilador hizo bajar el radón de unos 3750 a unos 330 Bq/m³ en unas diez horas. El modelo acaba allí en 381, un 16 % más arriba.",
+        "left_out": "Se deja fuera que la entrada cambia con el tiempo y la calefacción, y que un ventilador también puede aspirar más aire del suelo. Los productos de desintegración se posan en paredes y muebles. En las viviendas suelen estar por eso a 0,4 de su equilibrio (UNSCEAR); aquí, con una renovación por hora, a 0,53. También se dejan fuera el radón de la serie del torio, raras vías laterales de menos del 0,03 % y el camino del radón por el suelo: S está dado."
+      },
+      "sweet": {
+        "gas": "Por eso es radiactivo el aire de un sótano: una estación del camino del uranio al plomo es un gas, y la mitad dura más de 3,8 días. Eso basta para llegar del suelo a la casa. El radón de la serie del torio solo tiene un minuto más o menos; de lo hondo llega poco.",
+        "airing": "En el sótano, el radón desaparece de dos maneras: se desintegra o sale con el aire. La desintegración es la lenta. En este modelo, una sola renovación de aire en cinco días y medio ya quita lo mismo. Del todo hermético, el sótano de esta página subiría en unas semanas a 6089 Bq/m³. Si el aire se renueva una vez en diez horas, acaba en 437; una vez por hora, en 56.",
+        "hour": "Una hora de ventilación, contada como diez renovaciones, lo lleva de 437 a 14,6 Bq/m³. Pero del suelo sigue llegando radón: algo más de diez horas después vuelve a estar en 300. A la larga cuenta cuánto aire se renueva todo el tiempo."
+      },
+      "symbols": {
+        "A": "actividad: desintegraciones por segundo",
+        "N": "número de átomos",
+        "lambda": "constante de desintegración: la parte que se desintegra por unidad de tiempo",
+        "T": "periodo de semidesintegración",
+        "Ni": "átomos de cada estación de la cadena",
+        "lambdai": "constante de desintegración de cada estación",
+        "C": "radón en el aire del sótano",
+        "t": "tiempo",
+        "S": "radón del suelo y las paredes",
+        "v": "renovaciones de aire por hora",
+        "Ca": "radón del aire exterior, 10 Bq/m³ (UNSCEAR)",
+        "lambdah": "constante de desintegración del radón, 0,0076 por hora",
+        "Cend": "nivel final",
+        "C0": "radón al principio",
+        "Ai": "actividad de una estación en el aire del sótano",
+        "Aii": "actividad de la estación anterior; al comienzo de la cadena, C",
+        "li": "constante de desintegración de la estación"
+      }
+    },
+    "checks": {
+      "cases": {
+        "radon": {
+          "house": {
+            "title": "La casa modelo del UNSCEAR",
+            "setting": "46 Bq/m³ por hora del suelo y las paredes, una renovación de aire por hora, a los 30 días.",
+            "reads": "UNSCEAR: con el aire exterior llegan 56 Bq/m³ por hora, 10 de ellos de fuera. Con una renovación por hora hay 56 Bq/m³ en el aire.",
+            "why": "Comprueba el nivel final con buena renovación. El informe deja fuera la desintegración del radón, que supone un 0,75 %."
+          },
+          "finland": {
+            "title": "Una casa de mampostería en Finlandia",
+            "setting": "87 Bq/m³ por hora del suelo y las paredes, media renovación por hora, a los 30 días.",
+            "reads": "UNSCEAR: todo junto aporta 90 Bq/m³ por hora, 3 de ellos el aire exterior. Con media renovación son 180 Bq/m³.",
+            "why": "Comprueba el nivel final con menos renovación. El aire exterior de la página aporta algo más, la desintegración quita algo."
+          },
+          "basement": {
+            "title": "Un sótano ventilado en Kazajistán",
+            "setting": "300 Bq/m³ por hora, 0,8 renovaciones por hora, a las 12 horas.",
+            "reads": "Spotar y otros midieron en un cuarto del sótano mientras funcionaba un ventilador. Sus tres últimos puntos, entre 9 y 15 horas, están en torno a 330 Bq/m³, leídos a ojo en la figura.",
+            "why": "Comprueba el modelo con un cuarto real. Los autores estimaron los 300 con la misma serie. El sótano de la página empieza con aire exterior; a las 12 horas eso ya no cuenta."
+          },
+          "half_life": {
+            "title": "Nada llega, nada se va",
+            "setting": "Sin entrada, sin renovación, durante 3,8232 días. Al principio, aire exterior con 10 Bq/m³.",
+            "reads": "LNHB: el periodo de semidesintegración del radón-222 es de 3,8232 días. Después queda la mitad, 5 Bq/m³.",
+            "why": "Comprueba solo la desintegración, sin nada más."
+          },
+          "month": {
+            "title": "Lleno en un mes",
+            "setting": "46 Bq/m³ por hora, sin renovación de aire, durante 30 días.",
+            "reads": "Wikipedia: la fórmula de Bateman para una pareja, aquí radio-226 y radón-222. El radio produce tanto radón como trae la entrada.",
+            "why": "Comprueba la lenta subida: a los 30 días está el 99,6 % del nivel final. El propio radio apenas mengua en ese tiempo.",
+            "step": "Radio de actividad S/λ produce S de radón nuevo por hora. Se suma lo que queda a los 30 días de los 10 Bq/m³ del aire exterior."
+          },
+          "chain": {
+            "title": "El bismuto va detrás",
+            "setting": "46 Bq/m³ por hora, sin renovación de aire, durante 3 horas; se compara el bismuto-214.",
+            "reads": "Wikipedia: la fórmula de Bateman para una cadena de cualquier longitud, aquí con cinco estaciones: radio-226, radón-222, polonio-218, plomo-214, bismuto-214.",
+            "why": "Comprueba toda la cadena en plena subida: el radón está en 146 Bq/m³, el bismuto solo en 93.",
+            "step": "Dos veces la misma fórmula: una para el radón que llega, con el radio como primera estación, y otra para el del aire exterior, con el radón como primera. Ambas juntas dan la actividad del bismuto."
+          }
+        }
+      },
+      "symbols": {
+        "radon_C": "radón en el aire",
+        "radon_S": "lo que llega por hora, incluido el aire exterior",
+        "radon_v": "renovaciones de aire por hora",
+        "radon_Cm": "radón medido, de 9 a 15 horas tras encender el ventilador",
+        "radon_C0": "radón del aire exterior al principio, 10 Bq/m³",
+        "radon_t": "tiempo",
+        "radon_T": "periodo de semidesintegración del radón-222, 3,8232 días",
+        "radon_Si": "entrada, 46 Bq/m³ por hora",
+        "radon_l": "constante de desintegración del radón-222, 0,00755 por hora",
+        "radon_lRa": "constante de desintegración del radio-226",
+        "radon_A5": "actividad del bismuto-214",
+        "radon_li": "constantes de desintegración de las cinco estaciones, del radio al bismuto"
+      }
+    }
+  }
+}

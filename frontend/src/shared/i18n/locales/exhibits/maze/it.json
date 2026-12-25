@@ -1,0 +1,208 @@
+{
+  "experiments": {
+    "maze": {
+      "at": {
+        "maze": "Lei si trova in mezzo a un labirinto. Non ha la pianta. Una vecchia regola dice: metta una mano sul muro e non la stacchi più.",
+        "play": "Qui vede il labirinto dall’alto. Prima cammini Lei, poi lasci fare alle regole: la mano, un contatore, il gesso, il caso e l’acqua. Osservi i muri colorati."
+      },
+      "view_maze": "Un labirinto dall’alto con la strada percorsa finora",
+      "view_share": "In quanti labirinti su cinquanta la mano arriva alla meta, secondo il numero di isole",
+      "view_trick": "A sinistra un giro attorno a un’isola, a destra un giro all’interno del muro esterno",
+      "scene": {
+        "you": "Lei. Cammini con i tasti freccia.",
+        "island": "attorno a un’isola",
+        "outer": "lungo il muro esterno"
+      },
+      "chart": {
+        "axis_share": "labirinti in cui la mano arriva",
+        "axis_islands": "isole",
+        "caption": "Strada: {{way}}. Per ogni numero di isole sono stati disegnati cinquanta labirinti del Suo tipo. In colore pieno: la Sua scelta."
+      },
+      "trick": {
+        "caption": "La mano destra tocca il muro. A sinistra l’isola resta alla Sua destra: quattro volte a destra. A destra il muro esterno resta alla Sua destra: quattro volte a sinistra."
+      },
+      "play": {
+        "title": "Trovi l’uscita",
+        "hint_self": "Trascini la figura, tocchi una cella dello stesso corridoio o usi i tasti freccia.",
+        "hint": "Avvii il cammino oppure disegni un nuovo labirinto.",
+        "new": "Nuovo labirinto",
+        "method": "Chi cammina",
+        "methods": {
+          "self": "Lei",
+          "hand": "Mano",
+          "pledge": "Contatore",
+          "marks": "Gesso",
+          "drunk": "Caso",
+          "water": "Acqua"
+        },
+        "rule": {
+          "self": "Cammina Lei, dall’anello alla bandiera.",
+          "hand": "La mano destra resta sul muro: a destra se si può, altrimenti dritto, altrimenti a sinistra, altrimenti indietro.",
+          "pledge": "Dritto verso l’alto finché c’è un muro. Poi la mano sul muro, contando ogni svolta: sinistra +1, destra −1. Quando il contatore è a 0, di nuovo verso l’alto.",
+          "marks": "Un segno di gesso in ogni corridoio. Prima in un corridoio senza segno. Se si arriva in un posto già noto: indietro. Per nessun corridoio più di due volte.",
+          "drunk": "In ogni cella decide la sorte, anche se tornare indietro.",
+          "water": "L’acqua scorre in tutti i corridoi insieme, una cella a passo. Dove arriva per prima, la strada era la più breve."
+        },
+        "way": "Strada",
+        "ways": {
+          "out": "Fuori",
+          "in": "Verso il centro",
+          "through": "Da porta a porta"
+        },
+        "inside": "Vedere solo ciò che si vede da dentro",
+        "inside_hint": "La pianta mostra solo i corridoi in cui ha già guardato.",
+        "caption": "Anello: partenza. Bandiera: meta. I muri colorati appartengono a un’isola, gli altri sono uniti al muro esterno. La strada: forte dove si è passati una volta, più pallida dove di più.",
+        "steps": "Passi",
+        "turns": "Contatore",
+        "turns_note": "sinistra +1, destra −1",
+        "islands": "Isole",
+        "islands_hint": "Pezzi di muro che non sono uniti al muro esterno. Per ogni isola si toglie un muro.",
+        "side": "Celle per lato",
+        "side_hint": "Il labirinto è largo e lungo questo numero di celle. In quelli piccoli c’è meno posto per le isole.",
+        "kind": "Tipo di labirinto",
+        "kinds": {
+          "long": "Corridoi lunghi",
+          "short": "Molti vicoli ciechi",
+          "even": "Tutti ugualmente spesso"
+        },
+        "grown": {
+          "long": "Cresce come un solo corridoio che prosegue finché può e poi mette rami.",
+          "short": "I muri spariscono in ordine casuale, ognuno solo se separa ancora due parti.",
+          "even": "Disegnato con cammini a caso senza anelli: così, senza isole, tutti i labirinti possibili sono ugualmente probabili."
+        },
+        "this_maze": "Questo labirinto",
+        "shortest": "Strada più breve, passi",
+        "lap": "Un giro con la mano, passi",
+        "lap_note": "contatore alla fine: {{turns}}",
+        "dead_ends": "Vicoli ciechi",
+        "dead_ends_note": "in cinquanta di questo tipo in media il {{share}} % delle celle; senza fine e tutti ugualmente spesso: {{endless}} %",
+        "mean": "Il caso in media, passi",
+        "mean_note": "andata e ritorno: {{back}}",
+        "mean_none": "qui calcolato solo senza isole",
+        "count": "Quanti labirinti esistono",
+        "digits": "cifre",
+        "count_note": "di questa misura, senza isole",
+        "compared": "{{count}} labirinti così",
+        "arrived": "alla meta",
+        "median": "passi",
+        "compared_note": "Stessa strada, stesso tipo, altrettante isole. Passi: la mediana di quelli arrivati: metà ne ha richiesti meno, metà di più.",
+        "status": {
+          "your_turn": "Tocca a Lei.",
+          "on_your_way": "Passi finora: {{steps}}.",
+          "there": "Alla meta. Passi: {{steps}}, per la strada più breve {{shortest}}.",
+          "ready": "Non ancora partito.",
+          "walking": "In cammino.",
+          "rising": "L’acqua entra in tutti i corridoi.",
+          "paused": "Fermo. Passi finora: {{steps}}.",
+          "water": "L’acqua è alla meta. Passi per la strada più breve: {{shortest}}.",
+          "round_island": "In tondo. Dopo un giro di {{steps}} passi di nuovo alla partenza, il contatore segna {{turns}}: la mano tocca un’isola.",
+          "round_outer": "In tondo. Dopo un giro di {{steps}} passi di nuovo alla porta, il contatore segna {{turns}}: la mano tocca il muro esterno, e questo non passa davanti alla meta.",
+          "runs_on": "Il contatore non torna più a 0 e ora segna {{turns}}. Questa regola porta fuori, ma non sempre al centro.",
+          "lost": "Abbandonato dopo {{steps}} passi."
+        }
+      },
+      "model": {
+        "intro": "Se la mano porta fuori lo decidono i muri. Se sono tutti uniti, anche al muro esterno, nel suo giro la mano passa davanti a ogni muro, e quindi a ogni porta. Se un pezzo di muro sta da solo, è un’isola. Chi vi appoggia la mano gira soltanto attorno a quella.",
+        "islands": "Le isole si possono contare senza guardare un solo muro. Senza anelli un labirinto ha un passaggio in meno delle celle. Ogni passaggio in più chiude un anello, e in ogni anello c’è un’isola.",
+        "islands_numbers": "Il labirinto iniziale ha 196 celle e 201 passaggi, dunque 6 isole. In cinquanta labirinti così la mano porta fuori 24 volte, con un’isola 46 volte, senza isole sempre. A volte il giro attorno a un’isola passa davanti alla porta; allora vale come arrivo. Da porta a porta arriva sempre, anche con le isole: comincia dal muro esterno, e lì si trovano entrambe le porte.",
+        "round": "Un giro intero con la mano quando non ci sono isole: attraversa ogni passaggio una volta all’andata e una al ritorno. Con 14 per 14 celle sono 390 passi.",
+        "counter": "Dopo un giro si guarda di nuovo nella direzione di prima, quindi ci si è girati una volta del tutto: verso destra attorno a un’isola, verso sinistra all’interno del muro esterno. Così il contatore rivela che cosa tocca la mano.",
+        "pledge": "Su questo si basa la regola del contatore. Prende il nome da Jon Pledge di Exeter. Si cammina sempre nella stessa direzione finché c’è un muro, e si comincia da +1. Attorno a un’isola il contatore scende di 4 a ogni giro. Passa quindi per lo 0, e lì ci si stacca e si prosegue. Al muro esterno sale di 4 a ogni giro. A un certo punto non torna più a 0, e la mano resta lì fino alla porta.",
+        "pledge_in": "Questo porta fuori da ogni labirinto piano. Dentro no: in cinquanta labirinti con 6 isole il contatore è arrivato al centro solo 30 volte.",
+        "marks": "Con il gesso funziona sempre, verso fuori e verso dentro. La regola di Trémaux comparve nel 1882 in un libro di Édouard Lucas; nel 1895 Gaston Tarry ne dimostrò una più semplice: il corridoio per cui si è giunti la prima volta in un posto si riprende solo quando non ne resta altro. Così si percorre ogni corridoio al massimo una volta all’andata e una al ritorno. Senza isole il gesso di questa pagina procede passo per passo come la mano, perché prende sempre per primo il corridoio più a destra.",
+        "water": "Nessuna di queste regole conosce la strada più breve. Chi sta dentro può saperla solo dopo aver visto abbastanza. L’acqua la trova perché è dappertutto insieme: dalla meta si cammina all’indietro, sempre verso dove era un passo prima.",
+        "random": "Anche il caso arriva, solo tardi. Senza isole si sa esattamente quanti passi gli servono in media per andata e ritorno: due volte il numero di tutti i passaggi per la lunghezza della strada.",
+        "random_numbers": "In cinquanta labirinti come quello iniziale gli sono serviti per uscire circa cento volte i passi della strada più breve: la mediana è 2190,5 invece di 22,5. Mediana significa: metà ne ha richiesti meno, metà di più.",
+        "real": "Una siepe non è una griglia. In un labirinto vero possono esserci ponti, piazze e buchi nella siepe. Con i ponti la regola della mano non è più sicura.",
+        "others": "Sullo stesso tema:"
+      },
+      "computed": {
+        "system": "Qui non corre alcuna equazione differenziale. Il labirinto è una rete di celle e passaggi, e ogni regola va cella per cella. Il caso parte da un numero fisso, perciò dopo un riavvio ogni labirinto è lo stesso.",
+        "count": "Tanti sono i labirinti senza anelli su un quadrato. Con 4 per 4 celle sono 100 352, con 14 per 14 è un numero di 89 cifre.",
+        "kinds": "I tre tipi si distinguono per i vicoli ciechi. Con 14 per 14 celle i corridoi lunghi finiscono nell’11 % delle celle, gli altri due tipi nel 30 % e nel 29 %.",
+        "dead_ends": "Se tutti i labirinti sono ugualmente probabili e la griglia non ha bordo, questa parte delle celle è un vicolo cieco.",
+        "islands": "Per un’isola la pagina toglie un muro. Nessun palo resta mai del tutto spoglio, altrimenti la mano afferrerebbe il vuoto.",
+        "sources": "La regola del contatore si trova in «Turtle Geometry» di Abelson e diSessa. Quel libro qui non è stato letto; la regola viene da Wikipedia e dalla pagina «Think Labyrinth» di Walter Pullen, e l’articolo di Tarry è stato letto nella traduzione di Michael Behrend.",
+        "left_out": "Tralasciati: piazze e muri storti, ponti e gallerie, ciò che si vede o si sente oltre la siepe, altre persone, e il tempo per girarsi e per segnare."
+      },
+      "sweet": {
+        "trick": "Prenda uno spago al posto della mano. Se tutti i muri sono uniti, il loro bordo è una sola linea chiusa, come quello di un guanto con molte dita. Chi la segue passa dappertutto. Un’isola ha un bordo tutto suo, e nessuna mano porta da un bordo all’altro.",
+        "answer": "C’è dunque un modo sicuro? Sì, ma la sola mano lo è soltanto senza isole. Chi vuole uscire conti anche le svolte. Chi vuole arrivare in un posto qualsiasi ha bisogno del gesso."
+      },
+      "symbols": {
+        "K": "numero di isole",
+        "P": "numero di passaggi",
+        "C": "numero di celle",
+        "s": "passi di un giro intero",
+        "z": "contatore dopo un giro, in quarti di giro",
+        "nL": "quarti di giro a sinistra",
+        "nR": "quarti di giro a destra",
+        "n12": "passi del caso all’andata, in media",
+        "n21": "passi del caso al ritorno, in media",
+        "d": "passi sull’unica strada",
+        "N": "numero di labirinti senza anelli",
+        "a": "celle per lato",
+        "ij": "vanno da 0 ad a − 1, non entrambi 0",
+        "p": "parte dei vicoli ciechi fra le celle"
+      }
+    },
+    "checks": {
+      "cases": {
+        "maze": {
+          "count": {
+            "title": "100 352 labirinti da 16 celle",
+            "setting": "4 per 4 celle, nessuna isola.",
+            "reads": "Teorema di Kirchhoff: il numero di labirinti senza anelli è un determinante. L’elenco di numeri interi OEIS A007341 dà 100 352 per 4 per 4 celle.",
+            "why": "Verifica il prodotto della pagina con il determinante di 15 righe, calcolato in numeri interi. Esattamente uguale."
+          },
+          "round": {
+            "title": "Un giro sono 390 passi",
+            "setting": "14 per 14 celle, nessuna isola, la mano.",
+            "reads": "Tarry, 1895: ogni labirinto si può percorrere in un solo tratto, ogni viale due volte in direzioni opposte.",
+            "why": "Verifica la regola della mano su un giro intero: 195 passaggi, ognuno andata e ritorno. Esattamente uguale.",
+            "step": "Senza isole ogni corridoio sta lungo lo stesso muro, perciò anche la mano passa due volte per ciascuno."
+          },
+          "turns": {
+            "title": "Attorno all’isola: contatore −4",
+            "setting": "14 per 14 celle, 6 isole, la mano.",
+            "reads": "Wikipedia, curvatura totale: gli angoli esterni di un poligono sommano a 360°.",
+            "why": "Verifica il contatore dopo un giro. 360° sono quattro quarti di giro, e con l’isola a destra si gira a destra. Esattamente uguale.",
+            "step": "Il giro attorno a un’isola è una strada chiusa che non si incrocia, anche se torna indietro nei vicoli ciechi."
+          },
+          "drunk": {
+            "title": "Il caso, andata e ritorno: 630 passi",
+            "setting": "8 per 8 celle, nessuna isola, il caso.",
+            "reads": "Sylvester, 2016: per andata e ritorno un cammino a caso richiede in media due volte il numero di spigoli per la resistenza elettrica fra i due posti.",
+            "why": "Verifica la media che la pagina somma passaggio per passaggio: 241 all’andata, 389 al ritorno. A mano 2 per 63 per 5. Esattamente uguale.",
+            "step": "Senza anelli la resistenza vale quanto il numero di passaggi dell’unica strada, qui 5."
+          },
+          "dead_ends": {
+            "title": "Il 29,1 % delle celle è un vicolo cieco",
+            "setting": "20 per 20 celle, tutti i labirinti ugualmente spesso; la media sta sotto «Vicoli ciechi».",
+            "reads": "Hladký, Nachmias e Tran, 2017: su una grande griglia senza bordo è 8/π² per (1 − 2/π), circa 0,294. La tabella di Pullen dà il 29 % per questo tipo.",
+            "why": "Verifica se la pagina disegna davvero tutti i labirinti ugualmente spesso. Cinquanta labirinti danno il 29,1 % invece del 29,5 %; è ammesso uno scarto del 3 %, perché variano e hanno un bordo."
+          },
+          "filling": {
+            "title": "Riempire i vicoli ciechi: restano 122 passi",
+            "setting": "14 per 14 celle, nessuna isola, l’acqua.",
+            "reads": "Wikipedia: se in un labirinto senza anelli si riempiono tutti i vicoli ciechi, resta solo la strada giusta.",
+            "why": "Verifica la strada dell’acqua in tutt’altro modo: riempire cella per cella finché non si può più. Esattamente uguale."
+          }
+        }
+      },
+      "symbols": {
+        "maze_N": "numero di labirinti senza anelli",
+        "maze_L": "matrice della griglia: i vicini sulla diagonale, −1 per ogni coppia di vicini; senza l’ultima riga e l’ultima colonna",
+        "maze_s": "passi di un giro intero",
+        "maze_C": "numero di celle",
+        "maze_z": "contatore dopo un giro, in quarti di giro",
+        "maze_n12": "passi del caso all’andata, in media",
+        "maze_n21": "passi del caso al ritorno, in media",
+        "maze_P": "numero di passaggi",
+        "maze_d": "passi sull’unica strada",
+        "maze_p": "parte dei vicoli ciechi fra le celle",
+        "maze_rest": "celle che restano dopo il riempimento"
+      }
+    }
+  }
+}

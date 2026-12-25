@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "rotor": {
+      "at": {
+        "motor": "A szivattyúkban, ventilátorokban és szerszámgépekben gyakran csúszóérintkező nélküli motor van. A közepén fémrudakból álló kerék ül, a rudakat mindkét végükön összekötötték. Csak a csapágyaihoz ér: egyetlen vezeték sem megy bele.",
+        "coils": "A kerék körül rögzített tekercsek állnak. Mindegyikben váltakozó áram folyik, mindegyikben egy kicsit később, mint az előzőben.",
+        "you": "Itt látja az így keletkező mezőt. Ön megterheli a kereket, felcserél két vezetéket, és tekercseket vesz el."
+      },
+      "view_scene": "Balra a motor szemből: tekercsek egy gyűrűn, középen nyíl jelzi a mezőt, és ott a kerék egy színes rúddal; jobbra a tekercsek árama és a fordulatszámok",
+      "view_torque": "A motor forgatónyomatéka minden fordulatszámon, a terhelés és a mostani pont",
+      "view_kinds": "A forgatónyomaték három, két és egy tekerccsel: csak egynél nulla álló helyzetben",
+      "scene": {
+        "currents": "A tekercsek árama",
+        "field": "Mező: {{n}}/min",
+        "swings": "Mező: csak ide-oda leng",
+        "wheel": "Kerék: {{n}}/min",
+        "pulls": "Motor: {{n}} Nm",
+        "brakes": "Terhelés: {{n}} Nm",
+        "slowed": "25-ször lassítva"
+      },
+      "chart": {
+        "axis_speed": "A kerék fordulatszáma, fordulat/min",
+        "load": "szaggatott: terhelés",
+        "torque_caption": "Milyen erősen húz a motor az egyes fordulatszámokon: balra hátrafelé, jobbra előre. A pont a kerék most. Ott állapodik meg, ahol a görbe meredeken esik, és metszi a terhelést.",
+        "kind_3": "3 tekercs",
+        "kind_2": "2 tekercs",
+        "kind_1": "1 tekercs",
+        "kinds_caption": "Ugyanazok a tekercsek egyforma erős árammal: mind a három, kettő derékszögben, végül csak egy. Egyetlen tekerccsel álló helyzetben nulla a forgatónyomaték."
+      },
+      "play": {
+        "title": "Tekercsek, mező és kerék",
+        "hint": "Hasonlítsa össze a mező nyilát a kerék színes rúdjával. Aztán növelje a terhelést, cseréljen fel két vezetéket, vagy hagyjon meg csak egy tekercset.",
+        "push": "Meglökés",
+        "coils": "Áram alatti tekercsek",
+        "three": "Három",
+        "two": "Kettő",
+        "one": "Egy",
+        "wires": "Vezetékek",
+        "wires_right": "Sorrendben",
+        "wires_swapped": "Kettő felcserélve",
+        "caption": "Vékonyan az egyes tekercsek mezője, vastagon az összegük; a szaggatott vonal a nyílhegy útja. A nagy színes pont a kerék egyik rúdja: lemarad a nyíl mögött, terhelés alatt gyorsabban.",
+        "load": "Terhelés",
+        "load_hint": "Fék, amely mindig egyforma erővel tart. A jobb oldali jel, 65,9 Nm, a névleges terhelés: ennyit kell a példafeladat motorjának tartósan húznia.",
+        "most": "A motor ereje: billenőnyomaték",
+        "most_hint": "A legnagyobb forgatónyomaték, amelyre három tekerccsel képes. Kevesebb tekerccsel kisebb, mert gyengébb a mező.",
+        "slip": "Lemaradás a legerősebb húzásnál: billenőszlip",
+        "slip_hint": "Ennyire marad le a kerék, amikor a motor a legerősebben húz. Ha a rudak rosszabbul vezetnek, az érték nagyobb: a motor erősebben indul, viszont terhelés alatt jobban lemarad.",
+        "field": "A mező fordul",
+        "field_swings": "csak leng",
+        "wheel": "Kerék járás közben",
+        "too_heavy": "túl nagy terhelés",
+        "lag": "Lemaradás (szlip)",
+        "start": "Húzás állva",
+        "strongest": "Legerősebb húzás",
+        "run_up": "A felfutás ideje",
+        "run_up_note": "állásból a végső fordulatszám 95 %-áig, nem lassítva",
+        "run_up_none": "magától nem indul",
+        "status": {
+          "against": "A mező most a kerékkel szemben forog, és fékezi.",
+          "hums": "A mező csak ide-oda leng, a kerék áll. Lökje meg, terhelés alatt többször.",
+          "one_heavy": "Egyetlen tekercs legfeljebb {{most}} Nm-re képes. Ekkora terhelésnél a lökés sem segít.",
+          "starts": "Álló helyzetben a motor erősebben húz, mint amennyire a terhelés fékez: a kerék elindul.",
+          "stays": "A kerék áll: álló helyzetből a motor csak {{start}} Nm-rel húz, a terhelés erősebben tart. Mozgásban már elbírná.",
+          "heavy": "A kerék áll. Ez a motor semmilyen fordulatszámon nem képes {{most}} Nm-nél többre.",
+          "free": "Terhelés nélkül a kerék ebben a számításban teljesen utoléri a mezőt. A valódi kerék mindig súrlódik egy kicsit, ezért kissé lemarad.",
+          "run": "A kerék percenként {{n}} fordulatot tesz meg, {{less}} fordulattal kevesebbet, mint a mező. Ennél a lemaradásnál a motor épp olyan erősen húz, ahogy a terhelés fékez.",
+          "run_only": "A kerék percenként {{n}} fordulatot tesz meg, {{less}} fordulattal a hálózat 3000-e alatt, és bírja a terhelést. Állásból így nem indulna el.",
+          "faster": "A motor erősebben húz, mint amennyire a terhelés fékez: a kerék gyorsul.",
+          "slower": "A terhelés erősebben fékez, mint ahogy a motor húz: a kerék lassul."
+        }
+      },
+      "model": {
+        "sum_intro": "Egy tekercs mezője mindig a tengelye mentén mutat. A váltakozó árammal erősödik, gyengül és megfordul, de nem forog. Ha három tekercs a kör harmadával van eltolva, és az áramuk is egy-egy harmad periódussal később jön, az összeg valami új.",
+        "sum": "Minden tekercs a saját tengelye mentén adja hozzá a mezőjét, mindegyik a maga idejében. Az összeg minden pillanatban egyforma erős, másfélszerese egyetlen tekercsének, és periódusonként egyszer fordul körbe.",
+        "sum_numbers": "Másodpercenként 50 periódusnál ez percenként 3000 fordulat. Ha két vezetéket felcserélünk, az áramok fordított sorrendben jönnek, és a mező a másik irányba forog. Két derékszögben álló tekercs is elég, ha a második áram negyed periódussal később jön; mezőjük olyan erős, mint egyetlen tekercsé.",
+        "halves_intro": "Egyetlen tekercs nem kelt forgó mezőt. A lengése azonban ugyanúgy felírható két, egymással szemben forgó mezőként.",
+        "halves": "Két feleakkora nyíl egyforma gyorsan forog ellenkező irányban. A tekercsre merőlegesen kioltják egymást, a tekercs mentén épp az ide-oda lengés marad. Az álló kerékre mindkettő egyformán hat, mindkét irányba: állva marad.",
+        "slip_intro": "Amikor a mező elhalad a kerék mellett, áramot indít a rúdjaiban, mint egy generátorban. A mágneses mezőben folyó áramra erő hat, és ez húzza a kereket a mező után. Ha a kerék ugyanolyan gyors volna, semmi sem haladna el mellette: se áram, se erő. Ezért kell lemaradnia.",
+        "slip": "A szlip megmondja, a mező fordulatszámának mekkora része hiányzik a kerékből: 0 azt jelenti, egyforma gyors, 1 azt, hogy áll. Több póluspár, vagyis több tekercskészlet a kerület mentén lassabbá teszi a mezőt.",
+        "slip_numbers": "Egy, két és három póluspárral a mező 50 Hz-nél percenként 3000, 1500 és 1000 fordulatot tesz meg. Névleges terhelés alatt a kerék itt 2900-at fordul, ez 3,3 % szlip. A valódi motoroknál a német Wikipédia szerint többnyire 1–8 %.",
+        "kloss": "Max Kloss képlete. A forgatónyomaték eleinte nő a lemaradással, a billenőszlipnél a legnagyobb, azután ismét csökken: a rudakban az áram ugyan tovább erősödik, de egyre jobban elkésik.",
+        "kloss_numbers": "A kezdeti számokkal a motor legfeljebb 132 Nm-rel húz, állva csak 32 Nm-rel. A kettő közötti terhelést elbírja, ha már forog, de elindítani nem tudja. Ha a terhelés nagyobb a billenőnyomatéknál, a kerék megáll. 40 %-os billenőszlippel állva 91 Nm-rel húzna, névleges terhelés alatt viszont 11 % szlipje lenne 3,3 % helyett.",
+        "real": "A valódi kalickás motorok erősebben indulnak, mint ez a képlet. A modellben álló helyzetben a névleges terhelés fele körül van; egy elterjedt amerikai típusra a Wikipédia 75–275 %-ot ad meg. Rúdjaikat úgy formálják, hogy az induláskor gyorsan váltakozó áram csak a szélüket használja, és ott nagyobb ellenállásra talál.",
+        "homopolar": "A mágneses mezőben folyó áramra ható erőt, forgó mező nélkül, ez mutatja:",
+        "coins": "Ott is egy mozgó mágneses mező ragad magával fémet, amelyhez nem ér hozzá:"
+      },
+      "computed": {
+        "steps": "Az áramokat és a mezőt minden pillanatra közvetlenül számoljuk ki. A kerék fordulatszáma lépésről lépésre adódik a lendületéből, legfeljebb fél ezredmásodperces lépésekben.",
+        "motion": "Amennyivel a motor erősebben húz, mint ahogy a terhelés fékez, attól gyorsul a kerék. Minél tehetetlenebb a kerék, annál lassabban. Az álló kereket a terhelés addig tartja, amíg a motor erősebb nem lesz nála.",
+        "chosen": "A billenőnyomaték és a billenőszlip a Rostocki Egyetem egy megoldott feladatából való. Annak motorja két póluspáros, és percenként 1450-et fordul; itt egy póluspárja van, hogy a mező és a rajz egy ütemben járjon. A mi választásunk a 0,05 kg·m² tehetetlenségi nyomaték: ezen múlik, hogy a kezdeti beállítással a felfutás a végső fordulatszám 95 %-áig 0,33 s.",
+        "left_out": "Kihagytuk: hogy a vas csak korlátozottan mágnesezhető; a tekercsek veszteségeit; a bekapcsolás lökésszerű áramait; és az egytekercses motor remegését. Ilyenkor a valóságban a forgó kerék áramai gyengítik a visszafelé forgó fél mezőt; itt egyforma erős marad."
+      },
+      "sweet": {
+        "trick": "A motorban semmi sem taszítja a kereket. Csak a mágneses mező forog: a tekercsek sorban egymás után erősek, így a maximum körbejár, ahogy a hullám végigfut a stadionon, pedig mindenki a helyén marad. A mező magában a kerékben kelt áramot, és annál fogva húzza maga után. Ez csak addig működik, amíg a kerék lassabb a mezőnél: mindig le kell maradnia egy kicsit, terhelés alatt jobban.",
+        "wires": "A három tekercsnek van még egy előnye: áramaik összege minden pillanatban nulla. Ami az egyik vezetéken befolyik, a többin visszajön. Ezért elég három vezeték, negyedik nem kell a visszaúthoz.",
+        "one": "Egyetlen tekerccsel álló helyzetben minden kioltja egymást. Ha azonban a kerék már forog, a vele tartó fél mező erősebben húz a másiknál: tovább gyorsul, bármelyik irányba lökték is meg. Ezért az ilyen felépítésű motoroknak közönséges konnektorról járatva indítási segítség kell, gyakran egy második tekercselés kondenzátorral.",
+        "history": "Galileo Ferraris 1885-ben mutatott be egy modellt két derékszögben álló tekerccsel, és 1888-ban közölte. Tőle függetlenül Nikola Teslának 1887-ben volt ilyen motorja, és 1888-ban kapott rá szabadalmat. Az összekötött rudakból álló kereket, a kalickás forgórészt 1889-ben Mihail Dolivo-Dobrovolszkij találta fel."
+      },
+      "symbols": {
+        "B": "az összes tekercs együttes mezője",
+        "Bhat": "egyetlen tekercs legnagyobb mezője",
+        "t": "idő",
+        "s": "szlip: a kerék ekkora hányaddal lassabb a mezőnél",
+        "sk": "billenőszlip: a szlip a legerősebb húzásnál",
+        "Mk": "billenőnyomaték: a legnagyobb forgatónyomaték",
+        "M": "a motor forgatónyomatéka",
+        "J": "a kerék tehetetlenségi nyomatéka, 0,05",
+        "f": "a váltakozó áram frekvenciája, 50 Hz",
+        "k": "a tekercs sorszáma: 0, 1, 2",
+        "ek": "1 hosszúságú nyíl a k. tekercs tengelye mentén",
+        "phi": "az áram csúcsa óta megtett szög, 2πft",
+        "ephi": "1 hosszúságú nyíl, a tekercs tengelyétől φ szöggel elforgatva",
+        "n0": "a mező fordulatszáma",
+        "n": "a kerék fordulatszáma",
+        "p": "a póluspárok száma, itt 1",
+        "omega": "a kerék szögsebessége",
+        "ML": "a terhelés forgatónyomatéka"
+      }
+    },
+    "checks": {
+      "cases": {
+        "rotor": {
+          "field": {
+            "title": "Három tekercs: 1,5-szeres mező",
+            "setting": "Három tekercs, a vezetékek sorrendben, 10 Nm terhelés, a kezdeti motor; az első tekercs csúcsa után tized periódussal számolva.",
+            "reads": "A mező együtt másfélszer olyan erős, mint egyetlen tekercs legnagyobb mezője.",
+            "why": "Azt ellenőrzi, jól adódik-e össze a három mező. Az érték minden pillanatban ugyanaz."
+          },
+          "rated": {
+            "title": "Névleges terhelésnél 3,3 % hiányzik",
+            "setting": "Három tekercs, 65,9 Nm terhelés, 131,8 Nm billenőnyomaték, 12,4 % billenőszlip, a kerék már forog.",
+            "reads": "Az 1450-es percenkénti fordulatú motorra a rostocki feladat 3,3 % névleges és 12,4 % billenőszlipet ad meg.",
+            "why": "Azt ellenőrzi, hol állapodik meg a kerék terhelés alatt. Kézzel: 0,124 · (2 − √3) = 3,32 %. A feladat egy tizedesre kerekít."
+          },
+          "start": {
+            "title": "Állva: 32,29 Nm",
+            "setting": "Három tekercs, 33 Nm terhelés, 131,8 Nm billenőnyomaték, 12,4 % billenőszlip, állásból. Ez a terhelés épp túl nagy: a kerék állva marad.",
+            "reads": "Álló helyzetben a szlip 1. A rostocki feladat erre 32,29 Nm indítónyomatékot ad meg.",
+            "why": "A görbét az elején ellenőrzi. Kézzel 32,19 Nm, mert a billenőszlip itt 12,4 %-ra van kerekítve."
+          },
+          "curve": {
+            "title": "A görbe egy pontja: 146,4 Nm",
+            "setting": "Három tekercs, 182,6 Nm billenőnyomaték, 10 % billenőszlip; 20 % szlipnél, percenként 2400 fordulatnál számolva. A gomb a motort és 60 Nm terhelést állít be.",
+            "reads": "A darmstadti megoldás táblázatot ad e motor görbéjéről; 20 % szlipnél 146,4 Nm áll benne.",
+            "why": "A görbét a csúcsán túl ellenőrzi. Kézzel 2 · 182,6/2,5 = 146,1 Nm; a megoldás kerekített 183 Nm-rel számolt."
+          },
+          "one": {
+            "title": "Egyetlen tekercs: legfeljebb 12,7 Nm",
+            "setting": "Egy tekercs, 12 Nm terhelés, három tekerccsel 131,8 Nm billenőnyomaték, 12,4 % billenőszlip, a kerék már forog.",
+            "reads": "A két fél mező közül az egyik húz, a másik fékez. A különbség marad.",
+            "why": "A két ellentétes mezővel végzett számítást ellenőrzi. Kézzel 14,64 · (1 − 0,132) = 12,72 Nm.",
+            "step": "Mindkét fél mező harmadannyi erős, mint a három tekercs együtt, a forgatónyomaték pedig a mező négyzetével nő: egykilenced. Ha a kerék szlipje az egyikhez képest s, a másikhoz képest 2 − s."
+          },
+          "run_up": {
+            "title": "Felfutás terhelés nélkül: 0,262 s",
+            "setting": "Három tekercs, terhelés nélkül, 131,8 Nm billenőnyomaték, 12,4 % billenőszlip, állásból 5 % szlipig.",
+            "reads": "Terhelés nélkül a teljes forgatónyomaték a kereket gyorsítja. A mező fordulatszámának 95 %-áig tartó idő ekkor kézzel is kiszámítható.",
+            "why": "A futó számítást az egész felfutáson ellenőrzi. A mi tehetetlenségi nyomatékunkkal 0,262 s.",
+            "step": "Terhelés nélkül J·ω₀ szorozva a szlip másodpercenkénti csökkenésével egyenlő a forgatónyomatékkal. Ha Kloss képletével osztunk, és az 1 szliptől 0,05-ig összegzünk, az egyik rész négyzetet, a másik logaritmust ad."
+          }
+        }
+      },
+      "symbols": {
+        "rotor_B": "az összes tekercs együttes mezője",
+        "rotor_Bhat": "egyetlen tekercs legnagyobb mezője",
+        "rotor_s": "szlip: a kerék ekkora hányaddal lassabb a mezőnél",
+        "rotor_sk": "billenőszlip: a szlip a legerősebb húzásnál",
+        "rotor_Mk": "billenőnyomaték: a legnagyobb forgatónyomaték",
+        "rotor_M": "a motor forgatónyomatéka",
+        "rotor_J": "a kerék tehetetlenségi nyomatéka, 0,05",
+        "rotor_MN": "a névleges terhelés nyomatéka, fele a billenőnyomatéknak",
+        "rotor_MA": "forgatónyomaték álló helyzetben",
+        "rotor_t": "a felfutás ideje",
+        "rotor_omega0": "a mező szögsebessége",
+        "rotor_s1": "szlip a felfutás végén, 0,05"
+      }
+    }
+  }
+}

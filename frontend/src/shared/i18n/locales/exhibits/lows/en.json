@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "lows": {
+      "at": {
+        "chart": "A weather chart with a low in the middle. Along each of the lines the air pressure is the same; the closer together the lines, the harder it pushes the air inwards. All round stand parcels of air, all at rest, one of them in colour.",
+        "try": "You let the air go. On the equator it runs straight into the middle. At our latitude it turns aside and goes round: anticlockwise in the northern hemisphere, clockwise in the southern."
+      },
+      "view_map": "Weather chart: the lines of equal pressure round a low, parcels of air on their way and your own in colour",
+      "view_forces": "Your parcel of air with the wind and the forces that act on it",
+      "view_trick": "How far your parcel is from the middle over three days, compared with an earth that stands still",
+      "scene": {
+        "low": "L",
+        "clock": "after {{h}} h"
+      },
+      "play": {
+        "title": "Let the air go",
+        "hint": "Let the air go at 47.5° north, then on the equator. Where you tap the chart, your parcel starts.",
+        "north": "{{deg}}° north",
+        "equator": "Equator",
+        "south": "{{deg}}° south",
+        "latitude": "Latitude",
+        "latitude_hint": "Negative: south of the equator. The marks are 47.5° north and south and the equator. A low on the equator is a thought experiment; in reality hardly any vortex forms there, because the earth's turning deflects too weakly.",
+        "drag": "Drag of the ground",
+        "drag_hint": "How much of its speed the air would lose in an hour if it went on being slowed as strongly. 0: high above the ground. The mark at 22 gives an angle of 30° at 47.5° of latitude, as over land on average.",
+        "depth": "Depth of the low",
+        "depth_hint": "How much lower the pressure is in the middle than far outside, where it is 1015 hPa.",
+        "start": "Start of your parcel",
+        "start_hint": "Its distance from the middle. You can tap the chart instead.",
+        "caption": "2400 by 1800 km, north is up. The lines of equal pressure are 2.5 hPa apart. In colour: your parcel and its way. Whatever reaches the dashed circle, 50 km round the middle, has arrived.",
+        "slope_tile": "Pressure slope at the start",
+        "straight_tile": "Wind along straight lines",
+        "round_tile": "Wind that circles there",
+        "crossing_tile": "Angle to straight lines",
+        "fastest_tile": "Fastest wind",
+        "nearest_tile": "Nearest to the middle",
+        "arrived_tile": "In the middle after",
+        "swing_tile": "One swing",
+        "status": {
+          "ready": "The air is at rest, your parcel {{r}} km from the middle. Let it go.",
+          "moving": "After {{h}} h: {{v}} km/h, {{r}} km from the middle.",
+          "left": "Your parcel is going round the low anticlockwise.",
+          "right": "Your parcel is going round the low clockwise.",
+          "in": "Your parcel is heading for the middle.",
+          "out": "Your parcel is swinging outwards again.",
+          "arrived": "After {{h}} h your parcel is in the middle, at {{v}} km/h. From there the only way on would be up.",
+          "ended": "Three days have passed, and your parcel is not in the middle: it is {{r}} km away, and the nearest it came was {{near}} km."
+        }
+      },
+      "forces": {
+        "wind": "Wind",
+        "pressure": "Pressure, towards the low",
+        "coriolis": "Coriolis force",
+        "drag": "Drag",
+        "caption": "Your parcel, north is up. The broad arrow is the wind, the narrow ones are the forces on a kilogram of air. Dashed: the direction of the line of equal pressure."
+      },
+      "trick": {
+        "axis_time": "hours",
+        "axis_distance": "km from the middle",
+        "still": "on the equator, without drag",
+        "aloft": "at the chosen latitude, without drag",
+        "own": "as set",
+        "caption": "How far your parcel is from the middle, hour by hour. A dot at the end of a line: arrived."
+      },
+      "model": {
+        "intro": "Three forces act on every kilogram of air: the pressure pushes it into the low, the Coriolis force deflects it across its motion, and near the ground drag slows it. The Coriolis force is a fictitious one: it exists only because we turn with the earth.",
+        "forces": "The closer together the lines of equal pressure (isobars), the harder the pressure pushes. The Coriolis force grows with the wind and with the latitude. In the northern hemisphere it points to the right, in the southern to the left, and on the equator it is zero.",
+        "numbers": "In this page's low the pressure falls by 2.3 hPa in 100 km, 600 km from the middle. That pushes every kilogram of air with 1.9 mN, a five-thousandth of its weight. It is little, but it acts for hours.",
+        "straight": "If the lines were straight, pressure and Coriolis force would balance exactly at this wind. It is called the geostrophic wind and blows along the lines. For the slope just given it is 65 km/h. In the tropics the formula is no use, because f is small there; below 10° of latitude this page leaves the figure blank.",
+        "round": "Round a low the plus sign holds: part of the pressure has to keep the air on its circle, and the wind is slower, 53 instead of 65 km/h. Round a high the minus sign holds: there it is faster, and it circles the other way.",
+        "high": "For a high the equation has a solution only as long as the pressure does not fall too steeply: 500 km from the middle, at 47.5° of latitude, by at most 1.7 hPa in 100 km. For a low there is no such limit. That is why the lines can crowd there, and why it is stormy there.",
+        "drag": "Near the ground drag slows the wind; here it grows in proportion to the wind. The slower wind is deflected less and blows across the lines, towards the low pressure. With straight lines the angle is α. Over land it is about 30° on average, over the sea usually less.",
+        "rising": "So near the ground air flows into the low from all sides. It has to rise, cools as it does, and clouds and rain form. The low lasts only if at least as much air flows away higher up.",
+        "turning": "Why air without drag never gets right in is a matter of spin. Air at rest at the distance R is already turning with the earth. As it comes nearer to the middle it has to circle faster, like a figure skater pulling in her arms: at the distance r, at this speed.",
+        "turning_numbers": "To get from 600 to 300 km it would need 174 km/h for that. But this page's low can give it only 123 km/h on the way. At 388 km it is over.",
+        "bath": "In the drain of a bath the earth's turning decides nothing: there all is over in minutes, and the Coriolis force needs hours."
+      },
+      "computed": {
+        "system": "The model is four first-order differential equations for each parcel, two for its place and two for its speed.",
+        "motion": "The parcel is accelerated towards the low, deflected across its motion and slowed. It starts at rest. The shape of the low is this page's choice: flat in the middle, steepest 500 km away from it.",
+        "solved": "The browser computes three days by the method of Runge and Kutta, in steps of five minutes. As the low is round, one way is enough for each distance; the other parcels go the same one, only turned.",
+        "swing": "Air that is let go does not hit the balanced wind at once. It swings about it, for ever if there is no drag. Over straight lines one swing takes 2π/f: 16.2 hours at 47.5° of latitude, 12.0 at the pole. Round a low it goes faster. Drag makes the swinging die away.",
+        "left_out": "Left out: that air flowing in fills the low, for the pressure is given here and stays; that air rises and sinks; that f changes across the low from south to north; that real drag grows faster than the wind and fades with height; that lows wander and have fronts. A real weather chart shows no round lows."
+      },
+      "sweet": {
+        "trick": "What bars the way to the middle is the turning of the earth. No sooner has the pressure set the air moving than the Coriolis force deflects it, to the right in the northern hemisphere, and the more so the faster it gets. Soon the wind blows across the pressure: the pressure pushes inwards, the Coriolis force holds against it, outwards.",
+        "numbers": "In this model, air let go 600 km from a low 20 hPa deep is in the middle after 6.7 hours on the equator if nothing slows it. At 47.5° of latitude, without drag, it never comes nearer than 388 km. Near the ground it is slowed and deflected less; then its way winds inwards in a spiral, with the drag over land in 51 hours.",
+        "rule": "From this follows a rule named after the Dutchman Buys Ballot: in the northern hemisphere, with the wind at your back, the low is on your left, near the ground somewhat towards the front. In the southern hemisphere it is on the right."
+      },
+      "symbols": {
+        "ap": "push of the pressure on a kilogram of air",
+        "aC": "Coriolis force on a kilogram of air",
+        "rho": "density of the air, here 1.2",
+        "slope": "slope of the pressure across the lines",
+        "v": "wind",
+        "f": "Coriolis parameter",
+        "Omega": "turning of the earth, 7.292·10⁻⁵",
+        "phi": "latitude",
+        "vg": "geostrophic wind, along the lines",
+        "r": "distance from the middle",
+        "aR": "drag on a kilogram of air",
+        "K": "strength of the drag",
+        "alpha": "angle between the wind and straight lines",
+        "vtheta": "speed round the middle",
+        "R": "distance at which the air was at rest",
+        "xy": "place of the parcel, to the east and to the north",
+        "uw": "speed to the east and to the north",
+        "P": "push of the pressure for each metre of distance",
+        "dp": "depth of the low",
+        "a": "distance at which the low is steepest, 500 km"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lows": {
+          "swing": {
+            "title": "One swing, f = 10⁻⁴ 1/s: 17.45 h",
+            "setting": "43.3° of latitude, without drag.",
+            "reads": "Let go from rest, the wind never reaches the balance, it rotates around the geostrophic wind. Such an inertial oscillation takes 2π/f, 17.45 h in the example.",
+            "why": "Checks the earth's turning and the latitude. By hand: 2π over 10⁻⁴ 1/s, over 3600."
+          },
+          "straight": {
+            "title": "2.5 hPa in 100 km: 18.9 m/s",
+            "setting": "49.0° of latitude, 500 km from a low of 20.6 hPa.",
+            "reads": "The pressure falls by 2 kPa in 800 km, the density is 1.2 kg/m³ and f = 1.1·10⁻⁴ 1/s. The geostrophic wind is 18.9 m/s.",
+            "why": "Checks the slope of the low's pressure and the wind along straight lines. The depth is chosen so that the slope at the start is the example's. By hand: 0.0025 Pa/m over 1.2 and over 1.1·10⁻⁴."
+          },
+          "round": {
+            "title": "Round a low: 8.54 instead of 10 m/s",
+            "setting": "43.3° of latitude, 500 km from a low of 9.9 hPa.",
+            "reads": "Along straight lines it would be 10 m/s, f is 10⁻⁴ 1/s, the circle has a radius of 500 km: the wind round the low is 8.54 m/s.",
+            "why": "Checks that the wind round a low is slower than along straight lines. By hand: 25 · (√1.8 − 1)."
+          },
+          "drag": {
+            "title": "Drag on a day of thermals: 31.4°",
+            "setting": "43.3° of latitude, drag 22% an hour.",
+            "reads": "With b_D = 1.83·10⁻³, w_B = 50 m/s, z_i = 1.5 km and f = 10⁻⁴ 1/s the wind crosses the lines at an angle of 31.4°. Over land it is about 30° on average.",
+            "why": "Checks the drag against the earth's turning. By hand: K = 1.83·10⁻³ · 50/1500 = 6.1·10⁻⁵ 1/s, so tan α = 0.61."
+          },
+          "nearest": {
+            "title": "Without drag no nearer than 388 km",
+            "setting": "47.5° of latitude, without drag, 600 km from a low of 20 hPa.",
+            "reads": "The source gives the equations of motion towards the middle and across.",
+            "why": "Checks the whole way, computed step by step.",
+            "step": "Across there is no push of the pressure, so r·v + f·r²/2 stays the same, and the speed round the middle is f·(R² − r²)/2r. The parcel is nearest where that is all the speed the pressure has given it."
+          },
+          "equator": {
+            "title": "Into the middle on the equator: 41.2 m/s",
+            "setting": "On the equator, without drag, 600 km from a low of 20 hPa.",
+            "reads": "Without the earth's turning air would flow along the straightest line and quickly even out the differences in pressure.",
+            "why": "Checks the free way into the low.",
+            "step": "With f = 0 the pressure difference passed turns into energy of motion, v²/2 = Δp/ρ. From 600 to 50 km that is 10.2 hPa, so 41.2 m/s or 148 km/h."
+          }
+        }
+      },
+      "symbols": {
+        "lows_T": "time of one swing",
+        "lows_f": "Coriolis parameter",
+        "lows_Omega": "turning of the earth, 7.292·10⁻⁵",
+        "lows_phi": "latitude",
+        "lows_vg": "geostrophic wind",
+        "lows_rho": "density of the air, 1.2",
+        "lows_slope": "slope of the pressure",
+        "lows_v": "wind",
+        "lows_r": "distance from the middle",
+        "lows_alpha": "angle between the wind and straight lines",
+        "lows_K": "strength of the drag",
+        "lows_bD": "drag factor on a day of thermals",
+        "lows_wB": "speed the buoyancy of the thermals gives",
+        "lows_zi": "height of the layer of air at the ground",
+        "lows_rn": "smallest distance from the middle",
+        "lows_R": "distance at the start",
+        "lows_dp": "depth of the low, 2000",
+        "lows_a": "distance at which the low is steepest, 500 km"
+      }
+    }
+  }
+}

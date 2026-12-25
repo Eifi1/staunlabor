@@ -1,0 +1,190 @@
+{
+  "experiments": {
+    "differential": {
+      "at": {
+        "bend": "Egy autó jobbkanyarban halad. A bal hátsó kerék a nagyobb körön gördül, és messzebbre kell jutnia, mint a jobbnak. Ha mindkettő mereven ülne egy tengelyen, legalább az egyiknek csúsznia kellene. A gokartok és egyes villamosok így közlekednek.",
+        "gears": "Mellette nyitva látszik a hátsó tengely hajtóműve. A motor egy fogaskoszorút forgat egy kosárral együtt. A kosárban két kis kúpkerék ül lazán egy csapon, és balra-jobbra egy-egy nagyobbal kapcsolódik, amely a saját kerekével van összekötve. Kormányozzon, majd tegye az egyik kereket jégre."
+      },
+      "view_scene": "Az autó felülről, mellette a hátsó tengelyének kúpkerekei",
+      "view_trick": "A kis kúpkerék a két nagy között: egyenesen, kanyarban, az egyik kereket tartva",
+      "view_chart": "A legnagyobb emelkedő az egyik kerék tapadása szerint, nyitva és zárva",
+      "play": {
+        "title": "Kormányozni, és egy kerék a jégen",
+        "hint": "Kormányozzon balra és jobbra, és figyelje a kis kúpkerekeket. Utána: „Jégen”.",
+        "scene": "Menet",
+        "scene_bend": "Kanyar",
+        "scene_ice": "Jégen",
+        "axle": "Differenciálmű",
+        "axle_open": "nyitott",
+        "axle_locked": "zárt",
+        "ice": "Jég hol",
+        "ice_none": "sehol",
+        "ice_left": "balra",
+        "ice_right": "jobbra",
+        "ice_both": "mindkettő",
+        "ice_short": "jég",
+        "steer": "Kormányzás",
+        "steer_hint": "Az első kerekek középső szöge, jobbra pozitív. Végállásban, 32°-nál az oldal autójának 11,7 m-es kör kell.",
+        "track": "Nyomtáv",
+        "track_hint": "A két hátsó kerék távolsága, középtől középig. Egyedül ez szabja meg, mennyivel megy messzebb a külső kerék.",
+        "slope": "Emelkedő",
+        "slope_hint": "Amin az autónak fel kell jutnia. A jelek: a legnagyobb emelkedő egy jégen álló kerékkel (tapadás 0,1), nyitva 5 %, zárva 25 %, mindkettővel aszfalton 45 %.",
+        "grip": "Tapadás a jégen",
+        "grip_hint": "A terhelésének legfeljebb mekkora részét viszi át egy kerék tolóerőként az útra. Jégre 0,10 a szokásos érték, mérve erősen ingadozik. Száraz aszfalt: 0,9.",
+        "caption_bend": "Balra az autó felülről: a hátsó kerekek két körön gördülnek egy pont körül, és minden negyedfordulatnál a gumi festékfoltot hagy. Jobbra a hátsó tengely hátulról, minden részen egy fog vagy küllő sötétre festve.",
+        "caption_ice": "Balra az autó felülről az emelkedőn, a nyilak mutatják, mekkora erővel tol az egyes hátsó kerék. Ha nem jut fel, az első kerekek fékje tartja. Jobbra a hátsó tengely hátulról.",
+        "above": "felülről",
+        "behind": "hátulról",
+        "per_ten": "az autó 10 m-ére",
+        "asks": "{{slope}} %-hoz {{need}} N kell",
+        "per_turn": "fordulat a kosár egy fordulatára",
+        "tile_left": "Bal gördült",
+        "tile_right": "Jobb gördült",
+        "tile_quarter": "Kívül többlet, negyedkanyar",
+        "quarter_note": "minden sugárnál ugyanannyi",
+        "tile_circle": "A legkülső kerék köre",
+        "no_circle": "egyenesen, nincs kör",
+        "tile_front_left": "Bal első kerék szöge",
+        "tile_front_right": "Jobb első kerék szöge",
+        "tile_need": "Szükséges tolóerő",
+        "tile_most": "Lehetséges tolóerő",
+        "tile_left_nm": "Nyomaték balra",
+        "tile_right_nm": "Nyomaték jobbra",
+        "tile_open": "Legmeredekebb, nyitva",
+        "tile_locked": "Legmeredekebb, zárva",
+        "status": {
+          "straight": "Egyenesen: mindkét kerék ugyanannyit gördül, és a kis kúpkerekek nem forognak a csapjukon.",
+          "way_right": "Jobbkanyar, {{radius}} m sugár: az autó 10 m-ére a bal keréknek {{outer}} m, a jobbnak {{inner}} m út jut.",
+          "way_left": "Balkanyar, {{radius}} m sugár: az autó 10 m-ére a jobb keréknek {{outer}} m, a balnak {{inner}} m út jut.",
+          "evens": "A kis kúpkerekek elfordulnak a csapjukon, és kiegyenlítik ezt.",
+          "scrubs": "Zárva mindkettő egyformán gyorsan forog: mindegyik gumi az út {{scrub}} %-án csúszik.",
+          "level": "Síkon ebben a modellben az autónak nem kell tolóerő, hogy mozgásban maradjon: bármilyen tapadással gördül.",
+          "climbs": "Az autó felmegy: {{need}} N kell neki, a hátsó kerekek együtt {{most}} N-nal tudnának tolni.",
+          "left_spins": "A bal kerék kipörög, kétszer olyan gyorsan, mint a kosár, a jobb pedig áll. Mindkettő egyformán keveset tol, együtt {{most}} N-t; {{need}} N kellene.",
+          "right_spins": "A jobb kerék kipörög, kétszer olyan gyorsan, mint a kosár, a bal pedig áll. Mindkettő egyformán keveset tol, együtt {{most}} N-t; {{need}} N kellene.",
+          "both_spin": "Mindkét hátsó kerék kipörög: együtt {{most}} N-nal tolnak, {{need}} N kellene."
+        }
+      },
+      "model": {
+        "bend_intro": "Kanyarban mind a négy kerék ugyanazon pont körüli körökön gördül. A pont a hátsó tengely meghosszabbításán van. A két hátsó kerék nyomtávnyira áll egymástól, ezért az egyik kör nagyobb a másiknál.",
+        "ways": "Az út szög szorozva sugárral. Ha az egyik utat kivonjuk a másikból, a sugár kiesik: az marad, amennyivel az autó elfordul, szorozva a nyomtávval.",
+        "bend_numbers": "1,5 m-es nyomtávnál ez 2,36 m egy negyedkanyarban és 9,42 m egy teljes körben, a parkolóban ugyanannyi, mint a tágas országúton. 20°-os kormányzásnál a hátsó tengely közepe 7,4 m-es sugáron halad: 10 m-re a külső keréknek 11,0 m, a belsőnek 9,0 m az útja.",
+        "ackermann": "Hogy elöl se csússzon oldalra egyetlen gumi sem, minden első keréknek merőlegesen kell állnia a saját sugarára. A belső ezért jobban elfordul: középen 20°-nál 22° a 18°-kal szemben (Ackermann-kormányzás).",
+        "gears_intro": "A motor a kosarat forgatja, nem a kerekeket. A kosár a csapjukon körbeviszi a kis kúpkerekeket, ezek pedig balra és jobbra egy-egy nagyot tolnak.",
+        "average": "Csak az összeg van megkötve: a kosár a két kerék átlagával forog. Amennyivel az egyik gyorsabb, annyival lassabb a másik. Hogy az összeg hogyan oszlik meg, azt az út dönti el.",
+        "small": "Ilyen gyorsan forognak a kis kúpkerekek a csapjukon. Egyenesen haladva állnak rajta, és ékként viszik magukkal mindkét oldalt. Ez az oldal 16 és 10 foggal számol.",
+        "torque": "A kis kúpkerék egyenlő karú mérleg: ha balra jobban nyomna, mint jobbra, egyszerűen elfordulna. Ezért mindkét kerék mindig ugyanakkora nyomatékot kap, bármilyen gyorsan forog is. A hajtómű súrlódását itt elhagyjuk.",
+        "ice_intro": "Ha az egyik kerék jégen áll, az igazságosság hátránnyá válik: a másik sem kap többet, mint amennyit ez át tud vinni az útra. Zárva a két kerék össze van kötve, és mindegyik annyira tol, amennyire a talaja engedi.",
+        "push": "Nyitva a gyengébb tapadás kétszerese számít, zárva a kettő összege. A terhelés szorozva a tapadással a kerék legnagyobb tolóereje.",
+        "ice_numbers": "Az oldal számai: tapadás 0,9 száraz aszfalton, 0,1 jégen, 1400 kg, ennek fele a hátsó tengelyen (feltevés). 10 %-os emelkedőn az autónak 1366 N kell. Nyitva mindkét kerék 342 N-t visz át, együtt 683 N-t, és az autó áll. Zárva az aszfalton álló kerék 1025 N-nal tol, és az autó megy.",
+        "remedies": "A terepjáróknak, teherautóknak és traktoroknak ezért gyakran van zárjuk. Más autók lefékezik a kipörgő kereket: ekkor az több nyomatékot vesz fel, és ugyanannyi jut a másiknak."
+      },
+      "computed": {
+        "system": "Itt semmit sem kell lépésenként szimulálni: a kormányzásból, a nyomtávból és a tengelytávból adódnak az utak, azokból a fordulatszámok. Az emelkedőn egy egyensúly elég: a hátsó kerekek tolóerejének el kell bírnia a súly lejtő irányú részét.",
+        "slope": "Tolóerő a lejtő húzása ellen: a tömeg és a nehézségi gyorsulás kiesik. Egy jégen álló kerékkel nyitva legfeljebb 5 %, zárva 25 %, mindkettővel száraz aszfalton 45 %, ha a motor elég erős.",
+        "solved": "Feltevés: kis autó 2,7 m tengelytávval, 1,5 m nyomtávval, 0,3 m gördülési sugarú és 0,2 m széles gumikkal, lépésben, 1 m/s-mal. Végállásban 11,7 m-es kör kell neki.",
+        "left_out": "Elhagyva: a gumik csúszása terhelés alatt és gyors menetben, ahol Ackermann szögei már nem érvényesek; a gördülési ellenállás; hogy az emelkedőn a terhelés hátrafelé tolódik; hogy a kipörgő kerék rosszabbul tapad, mint a kipörgés határán lévő; a hajtómű súrlódása; a motor és a kosár közötti áttétel. Hogy a zárt tengely egyenlően osztja el a tolóerőt, amíg mindkét kerék tapad, feltevés."
+      },
+      "sweet": {
+        "trick": "A kis kúpkerék lazán ül a csapján. Ha a csapot toljuk, mindkét oldalt magával viszi. Ha az egyik oldal lemarad, legördül rajta, és a másik pontosan ennyivel jut előrébb. Így forgat egy tengely két kereket különböző sebességgel: csak az átlagot szabja meg.",
+        "price": "Az ára: mindkét oldalra egyformán erősen is nyom. Ha az egyik kerék jégen áll, egyedül ő dönti el, mennyit tol a kettő. Ebben a modellben egy jégen álló kerékkel az autó nyitva 5 %, zárva 25 % emelkedőre jut fel."
+      },
+      "trick": {
+        "caption": "A kis kúpkerék szemből, balra és jobbra a két nagy pereme. A nyilak mutatják, meddig jut az egyes perem és közöttük a csap: a csap mindig középen van.",
+        "straight": "egyenesen",
+        "bend": "kanyarban",
+        "held": "a jobb áll"
+      },
+      "chart": {
+        "caption": "Az egyik kerék a vízszintes tengely talaján, a másik száraz aszfalton: legfeljebb mekkora az emelkedő. A pontok a jégre beállított tapadást mutatják.",
+        "slope": "Legnagyobb emelkedő, %",
+        "grip": "Az egyik kerék tapadása"
+      },
+      "symbols": {
+        "s": "a külső és a belső hátsó kerék útja",
+        "phi": "szög, amennyivel az autó a kanyarban elfordul",
+        "R": "a kanyar sugara a hátsó tengely közepén",
+        "w": "nyomtáv: a hátsó kerekek távolsága",
+        "delta": "az első kerekek középső kormányszöge",
+        "delta_io": "a belső és a külső első kerék kormányszöge",
+        "L": "tengelytáv: a tengelyek távolsága",
+        "omega_lr": "a bal és a jobb kerék szögsebessége",
+        "omega_k": "a kosár szögsebessége",
+        "omega_z": "a kis kúpkerekek szögsebessége a csapjukon",
+        "Z": "egy nagy kúpkerék fogszáma, itt 16",
+        "z": "egy kis kúpkerék fogszáma, itt 10",
+        "M_lr": "nyomaték a bal és a jobb keréken",
+        "M_k": "nyomaték a kosáron",
+        "F": "a hátsó tengely legnagyobb tolóereje, nyitva és zárva",
+        "F_any": "a hátsó tengely legnagyobb tolóereje: felső sor nyitva, alsó zárva",
+        "mu": "tapadás a bal és a jobb kerék alatt",
+        "N": "egy hátsó kerék terhelése",
+        "m": "az autó tömege",
+        "g": "nehézségi gyorsulás",
+        "theta": "az emelkedő szöge; tangense szorozva 100-zal az emelkedő százalékban"
+      }
+    },
+    "checks": {
+      "cases": {
+        "differential": {
+          "twice": {
+            "title": "Az egyik kerék áll: a másik kétszer olyan gyors",
+            "setting": "A bal kerék jégen, 10 %-os emelkedő, nyitott differenciálmű: a jobb áll.",
+            "reads": "Az egyik tengely fordulatszáma a másik kettő átlaga. Szélső esetben az egyik kerék megáll, a másik kétszer olyan gyorsan forog.",
+            "why": "Az átlagot ott ellenőrzi, ahol a legfeltűnőbb. Kézzel: a kosár 1 m/s ÷ 0,3 m = 3,33 rad/s-mal forog; ha az egyik kerék nullán áll, a másiknak 6,67 rad/s marad."
+          },
+          "inner": {
+            "title": "A belső első kerék 5 m-es sugáron: 32,4°",
+            "setting": "28,4°-os középső kormányszög jobbra, amely a hátsó tengelyt 5 m-es sugárra viszi.",
+            "reads": "Az Ackermann-egyenletek három derékszögű háromszögből adódnak, az l tengelytávval és a fordulási középponttól mért r, r − w/2 és r + w/2 távolsággal: tan φ = l/r, tan φᵢ = l/(r − w/2), tan φₒ = l/(r + w/2).",
+            "why": "Azt ellenőrzi, hogy a belső kerék jobban elfordul, és mennyivel. Kézzel: arctan(2,7 m ÷ (5 m − 0,75 m)) = 32,4°."
+          },
+          "circle": {
+            "title": "Végállásban: 11,7 m-es kör",
+            "setting": "Az oldal legnagyobb kormányszöge, középen 32°.",
+            "reads": "A járdaszegélytől járdaszegélyig mért fordulási sugár egyszerűsítve a tengelytáv osztva a kormányszög szinuszával, plusz a fél gumiszélesség. A kormányszög itt a külső első keréké.",
+            "why": "A legkülső kerék körét ellenőrzi. Kézzel: a hátsó tengely 4,32 m-en, a külső kerék 28,0°-on, 2 · (2,7 m ÷ sin 28,0° + 0,1 m) = 11,7 m."
+          },
+          "extra": {
+            "title": "Egy teljes kör: kívül 9,42 m-rel több",
+            "setting": "Az oldal kanyarja, 20°-os kormányzás, 1,5 m nyomtáv, egyszer teljesen körbe.",
+            "reads": "Kanyarban a külső kerekeknek messzebbre kell menniük, mint a belsőknek, mert nagyobb sugáron haladnak.",
+            "why": "Mindkét kerék útját ellenőrzi egy teljes körön. Kézzel: 2π · 8,17 m − 2π · 6,67 m = 9,42 m.",
+            "step": "A forrás azt mondja, hogy a külső kerék messzebb megy, azt nem, mennyivel. A kör kerülete 2π szorozva a sugárral; a sugarak a w nyomtávval térnek el, a kerületek tehát 2π·w-vel."
+          },
+          "seventy": {
+            "title": "A jégen álló kerék 70 N·m-nél kipörög: a másik is csak 70-et kap",
+            "setting": "A bal kerék olyan síkos jégen, hogy 70 N·m-nél kipörög (tapadás 0,068), 10 %-os emelkedő.",
+            "reads": "Az egyik gumi talán már 70 N·m-nél kipörög, mert jégen áll. Mivel mindkét keréken mindig ugyanakkora nyomaték hat, a tapadó kerék sem kap 70 N·m-nél többet, sokkal kevesebbet, mint amennyi a jármű elindításához kell.",
+            "why": "Az egyenlő nyomatékokat a forrás példáján ellenőrzi. Kézzel: balra 70 N·m, tehát jobbra is 70 N·m, bár a jobb kerék aszfalton áll."
+          },
+          "locked": {
+            "title": "Zárva, egy kerékkel a jégen: 25 %",
+            "setting": "A bal kerék jégen (0,1), a jobb száraz aszfalton (0,9), zárt differenciálmű, 25 %-os emelkedő.",
+            "reads": "Zárva mindkét kerék egyformán gyorsan forog, és mindegyik annyi erőt fejthet ki, amennyit az alatta lévő tapadás enged. Tapadás: nedves jégen 0,1, száraz aszfalton 0,9; jégre 0,10 a jellemző érték, a mérések erősen szórnak.",
+            "why": "A legnagyobb emelkedőt ellenőrzi zárral. Kézzel: (0,1 + 0,9) ÷ 4 = 0,25, ötször annyi, mint zár nélkül az 5 %.",
+            "step": "A forrás nem ad emelkedőt. Minden hátsó kerék a súly negyedét viseli (feltevés), N = m·g·cos θ/4; a (0,1 + 0,9)·N tolóerőnek m·g·sin θ-t kell elbírnia, tehát tan θ = (0,1 + 0,9)/4."
+          }
+        }
+      },
+      "symbols": {
+        "differential_omega_lr": "a bal és a jobb kerék szögsebessége",
+        "differential_omega_K": "a kosár szögsebessége",
+        "differential_w": "nyomtáv: a hátsó kerekek távolsága",
+        "differential_l": "tengelytáv: a tengelyek távolsága",
+        "differential_r": "a kanyar sugara a hátsó tengely közepén",
+        "differential_M": "nyomaték a bal és a jobb keréken",
+        "differential_mu": "tapadás a bal és a jobb kerék alatt",
+        "differential_N": "egy hátsó kerék terhelése",
+        "differential_m": "az autó tömege",
+        "differential_g": "nehézségi gyorsulás",
+        "differential_theta": "az emelkedő szöge; tangense szorozva 100-zal az emelkedő százalékban",
+        "differential_phi_i": "a belső első kerék kormányszöge",
+        "differential_phi_o": "a külső első kerék kormányszöge",
+        "differential_D": "a legkülső keréknek szükséges kör átmérője",
+        "differential_b": "a gumi szélessége",
+        "differential_ds": "a külső hátsó kerék többletútja egy teljes körön"
+      }
+    }
+  }
+}

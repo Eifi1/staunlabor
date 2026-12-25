@@ -1,0 +1,199 @@
+{
+  "experiments": {
+    "fluorescence": {
+      "at": {
+        "room": "Egy sötét szobában fehér ing lóg, mellette egy pohár tonik és egy nyomtatott bankjegy áll. Fölöttük feketefény-lámpa függ: a fénye ultraibolya, szem nem látja. Az ing, az ital és a nyomat mégis világít.",
+        "play": "Változtassa meg a lámpa színét, és figyelje, mi gyullad ki, és mi marad sötét. Minden dolognak saját színe van, bármelyik lámpa készteti is világításra.",
+        "dyes": "Az ingben optikai fehérítő van, a tonikban kinin. A bankjegy kitalált; két olyan festékkel nyomtatták, amilyen a sárga és a rózsaszín szövegkiemelőkben is előfordulhat."
+      },
+      "view_scene": "Sötét szoba egy lámpával, alatta egy ing, egy pohár tonik és egy sárga és rózsaszín nyomatú bankjegy",
+      "view_spectrum": "Két görbe a hullámhossz függvényében: milyen fényt nyel el a festék, és milyet bocsát ki, valamint a lámpa",
+      "view_levels": "A lámpa egy kvantumának energiája felfelé mutató nyílként, a hő lépcsői, és a kibocsátott fény lefelé mutató nyílként",
+      "view_shirt": "Mennyi fényt ad vissza az ing nappal a hullámhossz függvényében, fehérítő nélkül, kevéssel és többel",
+      "scene": {
+        "lamp": "Lámpa: {{nm}} nm",
+        "unseen": "ultraibolya, láthatatlan",
+        "shirt": "Ing",
+        "tonic": "Tonik",
+        "yellow": "Sárga",
+        "pink": "Rózsaszín"
+      },
+      "chart": {
+        "lamp": "Lámpa",
+        "axis": "Hullámhossz (nm)",
+        "takes": "ezt a fényt nyeli el",
+        "sends": "ezt a fényt bocsátja ki",
+        "caption": "Ugyanannak a festéknek két mérése, mindkettő azonos magasságra hozva. Ha a lámpa a szürke területre esik, a festék világít. Saját színe ettől jobbra, a vörös felé van. A lenti csíkban a szürke az ultraibolya."
+      },
+      "levels": {
+        "axis": "Energia (eV)",
+        "lamp": "lámpa",
+        "own": "saját fény",
+        "warmth": "hő: {{ev}}",
+        "passes": "alig nyelődik el",
+        "caption": "Egy kvantum útja: fel a lámpa energiájával, kis lépcsőkön valamennyit le, ez hővé válik, a maradékkal pedig fényként ki. A lépcsők csak jelzésszerűek; egy részük valójában az alsó végre tartozik."
+      },
+      "play": {
+        "title": "Egy lámpa, négy festék",
+        "hint": "Válasszon egy dolgot és egy lámpát, húzza a csúszkát, vagy hagyja, hogy a lámpa végigfusson a színeken. Világításra tudja-e bírni a zöld fény az inget?",
+        "thing": "Amit nézünk",
+        "things": {
+          "shirt": "Ing",
+          "tonic": "Tonik",
+          "yellow": "A bankjegy sárgája",
+          "pink": "A bankjegy rózsaszínje"
+        },
+        "lamp": "Lámpa",
+        "lamps": {
+          "nm365": "Fekete fény",
+          "nm450": "Kék",
+          "nm532": "Zöld",
+          "nm630": "Vörös"
+        },
+        "wavelength": "A lámpa hullámhossza",
+        "wavelength_hint": "Körülbelül 380 nm alatt a szem már szinte semmit sem lát. A jelek a fenti négy lámpa.",
+        "caption": "Úgy rajzolva, mintha egy szűrő visszatartaná a lámpa fényét: csak az világos, ami magától világít. Hogy mennyire, az a számítást követi; a színek a képernyőn csak közelítők. Alá van húzva, amit kiválasztott.",
+        "taken": "A lámpa fényéből elnyelt rész",
+        "back": "100 kvantumból visszajön",
+        "lamp_quantum": "A lámpa egy kvantuma",
+        "own_quantum": "A saját fény egy kvantuma, átlagosan",
+        "peak": "Legerősebben itt világít",
+        "heat": "Az elnyelt energiából hővé válik",
+        "dark_note": "itt nem világít",
+        "colours": {
+          "shirt": "kék",
+          "tonic": "kék",
+          "yellow": "sárgászöld",
+          "pink": "sárga"
+        },
+        "status": {
+          "dark": "{{name}}: a {{nm}} nm-es fény alig nyelődik el, csak {{taken}} %-a. Sötét marad.",
+          "glows": "{{name}}: a lámpa 100 kvantumából {{back}} jön vissza {{colour}} fényként.",
+          "poorer": "Mindegyiknek átlagosan {{loss}} eV-tal kevesebb az energiája, mint a lámpa egy kvantumának; a többi a festéket melegíti.",
+          "even": "Átlagosan majdnem annyi energiájuk van, mint a lámpa kvantumainak.",
+          "bluer": "100 kibocsátott közül {{share}} kékebb a lámpánál: ami hiányzott nekik, azt a festék hője adta hozzá."
+        }
+      },
+      "model": {
+        "intro": "A fény egyes adagokban, kvantumokban érkezik. Hogy egy adagnak mennyi az energiája, az csak a színtől függ. Az ilyen kis energiákat elektronvoltban (eV) számolják: ennyit nyer egy elektron, amikor egy volton áthalad.",
+        "quantum": "Minél rövidebb a hullámhossz, annál több egy kvantum energiája. Egy kéké több, mint egy vörösé, egy ultraibolyáé még több.",
+        "way": "Amikor a festék egy molekulája elnyel egy kvantumot, az energia felemel egy elektront. A molekula remegni kezd, és ezt a remegést hőként azonnal átadja a környezetének. Csak ezután esik vissza az elektron, és ami megmaradt, új fénykvantumként távozik. Ezt fluoreszcenciának hívják, a két szín távolságát pedig Stokes-eltolódásnak.",
+        "loss": "Balra az, amit egy kvantum átlagosan elveszít. Jobbra az elnyelt energiának az a része, amely hőként marad: ebbe azok az elnyelt kvantumok is beletartoznak, amelyekért egy sem jön vissza.",
+        "numbers": "A tonik a 365 nm-es fekete fényben: a lámpa egy kvantumának 3,40 eV az energiája, a kék ragyogás egy kvantumának átlagosan 2,66 eV. A kettő között 0,73 eV van. Mivel ráadásul 100 elnyelt kvantumból csak 55 jön vissza, az energia 57 %-a hővé válik.",
+        "taken": "Hogy mennyi fény nyelődik el, az Beer és Lambert törvényét követi. Minden elnyelt kvantumért legfeljebb egy jön vissza: a toniknál 0,546, a sárgánál 0,97.",
+        "same": "A fény többnyire csak akkor indul el, amikor a molekula a legalsó gerjesztett lépcsőre ért. Hogy hogyan jutott oda, az akkor már nem számít: a lámpa dönti el, világít-e egy dolog és milyen erősen, de azt nem, hogy milyen színben. Ez Michael Kasha szabálya 1950-ből. Vannak kivételei, például az azulén.",
+        "bluer": "A fény csak átlagosan vörösebb. Egy molekula, amely már előtte is remegett, ezt a hőt is hozzáadhatja. Ez akkor feltűnő, ha a lámpa annak a szélét éri, amit a festék elnyel: 575 nm-en a bankjegy rózsaszínje ebben a modellben 100 kvantumból 53-at a lámpánál kékebben bocsát ki, és átlagosan a kettő majdnem egyenlő. Különleges pigmentek még a láthatatlan infravörösből is látható fényt csinálnak; ezeket itt nem számoljuk.",
+        "lasts": "Ha a lámpa kialszik, a ragyogásnak azonnal vége. A szokásos festékeknek 0,5–20 milliárdod másodperc kell; ennyi idő alatt a fény 15 cm-től 6 m-ig jut. A hálószoba mennyezetén világító csillagok viszont percekig vagy órákig derengenek: ott az energia egy kristály hibáiban akad el. Ezt foszforeszcenciának hívják.",
+        "banknote": "Az igazi bankjegyek azt is kihasználják, ami világít, és azt is, ami sötét marad. Papírjuk nem tartalmaz fehérítőt, ezért fekete fényben sötét marad, míg a közönséges papír gyakran kéken felragyog. Sok országban olyan jeleket is nyomtatnak rájuk, amelyek csak fekete fényben jelennek meg.",
+        "history": "George Gabriel Stokes 1852-ben leírta, hogyan alakítja át a folypát és sok más anyag a láthatatlan fényt láthatóvá. A folypát angol neve, a fluor-spar után fluoreszcenciának nevezte el.",
+        "photoeffect": "Hogy a szín számít, nem a fény erőssége, azt ez az oldal is mutatja:",
+        "quantumdot": "Itt nem az anyag dönt a ragyogás színéről, hanem szemcséinek mérete:",
+        "glowstick": "Itt pedig az energia nem lámpából, hanem a kémiából jön:"
+      },
+      "computed": {
+        "spectra": "Hogy az egyes festékek mit nyelnek el és mit bocsátanak ki, az mért, nem számított: a színképek a PhotochemCAD gyűjteményből valók, 1995-ben vették fel őket, itt 5 nm-enként átlagoljuk. Az ing a kumarin 1-et képviseli, amelyet textíliák és mosószerek fehérítőjeként használnak, a tonik a kinin-szulfátot híg kénsavban, a sárga a fluoreszceint, a rózsaszín a rodamin B-t, mindkettőt alkoholban.",
+        "mean": "Egy kibocsátott kvantum átlagos energiája: a ragyogás összes színére vett átlag, mindegyik annyiszor számít, ahányszor előfordul.",
+        "day": "A nappali inghez az oldal a Nemzetközi Világítástechnikai Bizottság (CIE) D65 szabványos fényét veszi, 300-tól 700 nm-ig.",
+        "shirt": "Balra az a fény, amelyet a szövet visszaver, amennyire a fehérítő nem nyeli el. Jobbra a saját ragyogás: az összes elnyelt kvantum együtt, a ragyogás színei szerint elosztva, és összevetve azzal, ami ott a nappali fényből érkezik.",
+        "assumed": "Két értéket mi választottunk. A sötét szobában minden dologban annyi festék van, hogy a legjobb színénél a fénynek csak ezredrésze jut át. A „világít” pedig azt jelenti, hogy a lámpa fényének legalább 5 %-a elnyelődik.",
+        "left_out": "Nem számoljuk, hogy a festék a saját fényének egy részét újra elnyeli, és így még kissé vörösebben világít, hogy a szövetben, a tintában vagy az italban kicsit másként világít, mint ezekben az oldatokban, és hogy idővel kifakul. Az ingnél ráadásul a ragyogásból semmi sem vész el a szövetben: az érték inkább túl magas."
+      },
+      "sweet": {
+        "trick": "Egyes dolgok azért világítanak fekete fényben, mert egy bennük lévő festék elnyeli a láthatatlan fényt, és az energia egy részét látható fényként visszaadja. Egy másik része hőként marad vissza, ezért az új fény átlagosan vörösebb: az ultraibolyából kék lesz, a kékből zöld, a zöldből sárga. Fordítva ezeknél a festékeknél nem megy: a zöld fény sem az inget, sem a tonikot nem bírja világításra.",
+        "shirt": "A nappali fényben is van ultraibolya. A modellben egy fehér ing fehérítő nélkül a fény 89 %-át veri vissza, minden színnél. Ha a fehérítő a legjobb színénél a fény felét nyeli el, a kékben, 435 nm-en már 101 % jön vissza, kilenc tizednél 115 %: több kék, mint amennyi ott az ingre esik.",
+        "caption": "Hány kvantum hagyja el az inget ahhoz képest, amennyi ugyanazon a hullámhosszon ráesik, ebben a modellben. A „kevés” a legjobb színnél a fény felét nyeli el, a „több” kilenc tizedét. Balra hiányzik az az ibolya, amelyet a fehérítő elnyel.",
+        "real": "Egy 2026-os tanulmány is 100 % fölötti értékeket mért körülbelül 400 és 450 nm között, két másik fehérítővel kezelt, fehérített pamuton. A többletkék kiegyenlíti azt a sárgás árnyalatot, amely a mosott szövetnek különben volna.",
+        "limits": "Ez nem a semmiből jövő fény. Ha az ultraibolyát is számoljuk, kevesebb kvantum hagyja el az inget, mint amennyi ráesik. És csak a kékben fényesebb a fehérnél: az a világosság, amelyet a szem az összes színre együtt érzékel, a modellben csupán 89-ről 91 %-ra nő."
+      },
+      "symbols": {
+        "E": "egy fénykvantum energiája",
+        "h": "Planck-állandó, 6,626·10⁻³⁴ J·s",
+        "c": "fénysebesség, 299 792 458 m/s",
+        "lambda": "a fény hullámhossza",
+        "dE": "az az energia, amelyet egy kvantum átlagosan elveszít",
+        "EL": "a lámpa egy kvantumának energiája",
+        "Ebar": "egy kibocsátott kvantum átlagos energiája",
+        "W": "az elnyelt energiának a hővé váló része",
+        "Phi": "kvantumhasznosítás: kibocsátott kvantumok elnyelt kvantumonként",
+        "S": "a fénynek az elnyelt része",
+        "A": "abszorbancia: milyen erősen nyeli el a festék ezt a színt",
+        "n": "kibocsátott kvantumok a lámpa egy kvantumára",
+        "ek": "a k-adik szín gyakorisága a saját fényben",
+        "lambdak": "a k-adik szín hullámhossza",
+        "Fk": "az inget a k színnél elhagyó fény a ráesőhöz képest",
+        "R": "a fehér szövet által visszavert rész, 0,888",
+        "Sk": "a fehérítő által a k színnél elnyelt rész",
+        "Nk": "a nappali fény kvantumai a k színnél"
+      },
+      "shirt": {
+        "up": "Visszajövő fény (%)",
+        "along": "Hullámhossz (nm)",
+        "falls": "annyi, amennyi ráesik",
+        "none": "nélküle: {{peak}} %",
+        "some": "kevés: {{peak}} %",
+        "more": "több: {{peak}} %"
+      }
+    },
+    "checks": {
+      "cases": {
+        "fluorescence": {
+          "black_light": {
+            "title": "A fekete fény egy kvantuma: 3,397 eV",
+            "setting": "A tonik 365 nm-en.",
+            "reads": "Wikipédia: a feketefény-lámpák csúcsaként általában 365 nm-t adnak meg.",
+            "why": "Azt az energiát ellenőrzi, amelyből az oldal kiindul. A kerekítésektől eltekintve pontos.",
+            "step": "6,62607·10⁻³⁴ J·s · 299 792 458 m/s / 365·10⁻⁹ m = 5,442·10⁻¹⁹ J, osztva 1,602177·10⁻¹⁹ J/eV-tal."
+          },
+          "tonic_blue": {
+            "title": "A tonik kéken világít, 460 nm körül",
+            "setting": "A tonik 350 nm-en.",
+            "reads": "Wikipédia: a kinin 350 nm körül nyel el a legtöbbet, és 460 nm körül világít a legerősebben.",
+            "why": "A színt az oldal színképétől független forrással ellenőrzi. Ennek csúcsa 450 nm-en van, 2 %-kal lejjebb; 3 % a megengedett, mert a „460 körül” kerekített."
+          },
+          "shirt_blue": {
+            "title": "A fehérítők 420 és 470 nm között világítanak",
+            "setting": "Az ing 355 nm-en.",
+            "reads": "Wikipédia: az optikai fehérítők általában a 340–370 nm-es fényt nyelik el, és jellemzően 420–470 nm-es fényt bocsátanak ki.",
+            "why": "Azt ellenőrzi, hogy az ingben lévő festék jellegzetes fehérítő-e. A tartomány közepével, 445 nm-rel vetjük össze; a szélességének fele a megengedett."
+          },
+          "pink_quantum": {
+            "title": "A rózsaszín átlagos kvantuma: 2,136 eV",
+            "setting": "A bankjegy rózsaszínje 532 nm-en.",
+            "reads": "PhotochemCAD: a rodamin B ragyogása alkoholban, 561 mérési érték 520-tól 800 nm-ig.",
+            "why": "Azt ellenőrzi, hogy az 5 nm-es átlagolás torzít-e. Az oldal 2,139 eV-ot kap; 0,5 % a megengedett, mert a legszélső vöröset elhagyja.",
+            "step": "Az 561 érték mindegyike szorozva h·c/λ-val a saját hullámhosszán, mind összeadva, és osztva az értékek összegével: 2,1357 eV."
+          },
+          "yellow_best": {
+            "title": "A sárga a legjobb színénél: 100-ból 97",
+            "setting": "A bankjegy sárgája 500 nm-en.",
+            "reads": "PhotochemCAD: a fluoreszcein 500 nm-en nyel el a legerősebben, és egy elnyelt kvantumért 0,97 jön vissza. Wikipédia: az abszorbancia az el nem nyelt rész negatív logaritmusa.",
+            "why": "Azt ellenőrzi, hogyan köti össze az oldal az elnyelést és a világítást. A kerekítésektől eltekintve pontos.",
+            "step": "A legjobb színnél az oldal 3-as abszorbanciát vesz: 1 − 10⁻³ = 0,999, szorozva 0,97-tel 0,969."
+          },
+          "cotton": {
+            "title": "Több kék, mint amennyi ráesik: 400–450 nm",
+            "setting": "Az ing; az ellenőrzött görbe „A trükk” részben a több fehérítővel készült.",
+            "reads": "Egy 2026-os tanulmány a Scientific Reportsban: a két fehérítővel kezelt pamut körülbelül 400 és 450 nm között több mint 100 %-ot adott vissza.",
+            "why": "Azt ellenőrzi, hol ad vissza az ing a legtöbbet: az oldalon 435 nm-en. A mért tartomány közepével, 425 nm-rel vetjük össze; a szélességének fele a megengedett."
+          }
+        }
+      },
+      "symbols": {
+        "fluorescence_E": "egy fénykvantum energiája",
+        "fluorescence_h": "Planck-állandó, 6,626·10⁻³⁴ J·s",
+        "fluorescence_c": "fénysebesség, 299 792 458 m/s",
+        "fluorescence_lambda": "a fény hullámhossza",
+        "fluorescence_top": "az a hullámhossz, ahol a ragyogás a legerősebb",
+        "fluorescence_e": "hány kvantum távozik a λ hullámhosszon",
+        "fluorescence_Ebar": "egy kibocsátott kvantum átlagos energiája",
+        "fluorescence_Nk": "a k-adik mérési érték: megszámolt kvantumok",
+        "fluorescence_lambdak": "a k-adik mérési érték hullámhossza",
+        "fluorescence_n": "kibocsátott kvantumok a lámpa egy kvantumára",
+        "fluorescence_Phi": "kvantumhasznosítás: kibocsátott kvantumok elnyelt kvantumonként",
+        "fluorescence_A": "abszorbancia: milyen erősen nyeli el a festék ezt a színt",
+        "fluorescence_topF": "az a hullámhossz, ahol az ing a legtöbbet adja vissza",
+        "fluorescence_F": "az inget elhagyó fény a ráesőhöz képest"
+      }
+    }
+  }
+}

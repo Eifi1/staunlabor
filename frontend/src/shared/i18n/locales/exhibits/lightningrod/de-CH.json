@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "lightningrod": {
+      "at": {
+        "storm": "Auf vielen Dächern stehen Metallstangen, die mit der Erde verbunden sind. Sie halten den Blitz nicht fern. Sie fangen ihn ein und leiten seinen Strom am Haus vorbei in den Boden. Aber wie weit reicht ihr Schutz?",
+        "page": "Hier rollen Sie eine Kugel über ein Haus. Ihr Mittelpunkt ist die Spitze des Blitzes, kurz bevor er einschlägt. Stellen Sie Stangen auf und sehen Sie, wo die Kugel das Dach trotzdem noch berührt."
+      },
+      "view_scene": "Ein Haus mit flachem Dach von der Seite, darauf Stangen; der Blitz kommt herab, um seine Spitze eine Kugel, die etwas berührt",
+      "view_chart": "Welcher Teil der Blitze das Dach trifft, je nach Sprungweite",
+      "play": {
+        "title": "Die Kugel rollt über das Haus",
+        "hint": "Lassen Sie die Kugel rollen und achten Sie auf das Rote: Dort trifft der Blitz das Dach. Versuchen Sie es dann mit zwei Stangen, und danach mit einem schwachen Blitz.",
+        "pair": "Zwei Stangen am Rand",
+        "weak": "Schwacher Blitz",
+        "radius": "Sprungweite des Blitzes",
+        "radius_hint": "So weit reicht der letzte Sprung, und so gross ist der Radius der Kugel. Je stärker der Blitz, desto weiter. Markiert sind die vier Stufen der Norm: 20, 30, 45 und 60 m.",
+        "rods": "Stangen auf dem Dach",
+        "rods_hint": "Eine steht in der Mitte. Zwei und mehr verteilen sich gleichmässig von einem Rand zum anderen.",
+        "rod": "Höhe der Stangen",
+        "house": "Höhe des Hauses",
+        "leader": "Wo der Blitz herabkommt",
+        "leader_hint": "Gemessen von der Mitte des Hauses. Das Dach reicht von −15 bis 15 m.",
+        "caption": "Schnitt durch ein Haus mit 30 m breitem Flachdach. Gestrichelt die Kugel um die Spitze des Blitzes, dick sein letzter Sprung. Blau ist, was die Kugel nie erreicht, rot das Dach, das sie berührt. Der Zickzack darüber ist nur ausgedacht.",
+        "current_tile": "Strom des Blitzes",
+        "needed_tile": "Nötige Stangenhöhe",
+        "needed_note": "damit die Kugel das Dach nicht berührt",
+        "needed_none": "keine Stange aufgestellt",
+        "needed_never": "Keine Höhe genügt: Die Mitte ist zu weit vom Rand weg",
+        "share_tile": "Treffen das Dach",
+        "catch_tile": "Einzugsbreite",
+        "catch_note": "aus diesem Streifen kommen Blitze zu Haus oder Stangen",
+        "status": {
+          "rod": "Dieser Blitz trifft eine Stange.",
+          "edge": "Dieser Blitz trifft die Dachkante.",
+          "roof": "Dieser Blitz trifft das flache Dach.",
+          "ground": "Dieser Blitz schlägt neben dem Haus in den Boden.",
+          "safe": "In diesem Modell kommt kein so starker oder stärkerer Blitz an das Dach selbst.",
+          "open": "Von den so starken Blitzen, die zu Haus oder Stangen kommen, treffen in diesem Modell etwa {{share}} % das Dach selbst.",
+          "few": "Von den so starken Blitzen, die zu Haus oder Stangen kommen, trifft in diesem Modell weniger als 1 % das Dach selbst.",
+          "bare": "Ohne Stange trifft jeder Blitz, der zum Haus kommt, das Dach."
+        }
+      },
+      "scene": {
+        "radius": "Sprungweite {{r}} m"
+      },
+      "chart": {
+        "axis": "% der Blitze zu Haus und Stangen, die das Dach treffen",
+        "across": "Sprungweite in m",
+        "caption": "So viele treffen das Dach, wenn überall gleich viele Blitze derselben Stärke herabkommen, mit den Stangen, die Sie gewählt haben. Links die schwachen Blitze, rechts die starken. I bis IV sind die Stufen der Norm."
+      },
+      "sweet": {
+        "trick": "Der Kniff: Der starke Blitz ist leichter einzufangen als der schwache. Der starke springt weit, seine Kugel ist gross und bleibt oben auf den Stangen liegen. Der schwache muss näher heran. Seine Kugel ist klein und sinkt zwischen die Stangen.",
+        "numbers": "In Zahlen: Zwei Stangen von 3 m an den Dachrändern stehen 30 m auseinander. Eine Kugel von 45 m sinkt dazwischen 2.6 m ein und berührt das Dach nicht. Eine von 20 m sänke 6.8 m ein. Sie liegt auf dem Dach auf, und etwa 13 % dieser schwachen Blitze treffen es im Modell. Mit einer dritten Stange in der Mitte sind es nur noch 1.5 m, und das Dach ist frei.",
+        "study": "Auch genauere Rechnungen sagen: Der Rand zählt. Für ein Gebäude von 40 m mal 40 m und 10 m Höhe kam eine Studie der TU Ilmenau 2022 auf 61 % gefangene Blitze mit einer Stange in der Mitte und auf über 99 % mit Drähten rund um den Dachrand."
+      },
+      "model": {
+        "leader": "Ein Blitz kommt meist als schwach leuchtender Vorläufer aus der Wolke herab, in Schritten von etwa 50 m. Erst ganz zuletzt entscheidet sich, was er trifft: Kommt seine Spitze einem Gegenstand nahe genug, überspringt er den Rest auf einmal. Wie weit dieser letzte Sprung reicht, nennt man die Sprungweite.",
+        "ball": "Alles, was der Blitz jetzt erreichen kann, liegt in einer Kugel um seine Spitze. Das Modell nimmt an, dass er senkrecht herabkommt und das Erste trifft, was diese Kugel berührt. Fachleute rollen sie darum in Gedanken über ein Gebäude und nennen das Verfahren Blitzkugelverfahren. Wo die Kugel nicht hinkommt, ist der Schutzraum.",
+        "current": "Je stärker der Strom des Blitzes, desto weiter springt er. Die Formel ist eine Näherung aus Beobachtungen. 20 m gehören danach zu einem Strom von 2.9 kA. Ein durchschnittlicher negativer Blitz von 30 kA käme auf 91 m, mehr, als der Regler hier zulässt.",
+        "sag": "Zwischen zwei Stangen sinkt die Kugel ein. Sind die Stangen höher als diese Tiefe, berührt sie das Dach dazwischen nicht.",
+        "sag_numbers": "Darum hilft eine zusätzliche Stange oft mehr als eine höhere: Halber Abstand bedeutet nur etwa ein Viertel der Tiefe.",
+        "reach": "So weit vom Fuss einer Spitze berührt die Kugel wieder die Fläche, auf der diese steht. Bis dorthin reicht ihr Schatten. Die Formel gilt, solange die Spitze niedriger ist als der Radius der Kugel.",
+        "attract": "Zieht die Stange den Blitz an? In diesem Modell nur, weil sie das Haus höher macht: Zwei Stangen von 3 m an den Rändern verbreitern den Streifen, aus dem Blitze der Stufe III kommen, von 87 auf 93 m, um 8 %.",
+        "after": "Einfangen ist erst der Anfang. Der Strom muss über Leitungen in die Erde und breitet sich dort aus. Nach dem Wetterdienst der USA ist dieser Strom im Boden die häufigste Ursache von Tod und Verletzung durch Blitze; er ist umso gefährlicher, je weiter die Stellen auseinanderliegen, an denen ein Körper den Boden berührt. MeteoSchweiz empfiehlt darum, im offenen Gelände bei Blitzschlag in Kauerstellung zu gehen, mit geschlossenen Füssen und möglichst wenig Kontakt zum Boden, und sich nicht hinzulegen.",
+        "car": "Die Schweizer Behörden raten, bei Gewitter in einem Gebäude oder im Auto Schutz zu suchen. Warum eine Hülle aus Metall den Blitz draussen hält, zeigt der Käfig:",
+        "thunder": "Und warum der Blitz sofort vorbei ist, der Donner aber nicht:"
+      },
+      "levels": {
+        "caption": "Die vier Stufen der Norm IEC 62305-1. Stufe I ist die strengste: Ihre Kugel ist die kleinste.",
+        "level": "Stufe",
+        "radius": "Radius der Kugel",
+        "current": "Kleinster Strom",
+        "share": "Blitze, die stärker sind"
+      },
+      "computed": {
+        "section": "Gerechnet wird in einem Schnitt durch die Stangen. Das flache Dach ist 30 m breit. Nichts wird Schritt für Schritt simuliert, alles folgt aus Kreisen und Dreiecken.",
+        "rest": "Hier bleibt die Spitze stehen, wenn sie an der Stelle x herabkommt. Für jeden Punkt von Stangen, Dach und Boden, der näher als r liegt, wird gerechnet, in welcher Höhe die Kugel ihn berührt. Der höchste Wert gewinnt: Dort schlägt es ein.",
+        "share": "Der Anteil des Dachs: aus welcher Breite Blitze zum Dach selbst kommen, geteilt durch die Breite, aus der sie zu Haus oder Stangen kommen. Angenommen ist, dass überall gleich viele herabkommen, alle gleich stark.",
+        "left_out": "Weggelassen ist viel: die dritte Dimension, denn neben einer Reihe von Stangen sinkt die Kugel tiefer ein; Blitze, die sich verzweigen oder von der Seite kommen und auch Wände treffen; und alles nach dem Einschlag, also Leitungen, Erdung und Funken im Haus.",
+        "real": "Auch die Kugel selbst ist nur ein Modell. Fachleute berichten von Einschlagspuren etwa einen Meter neben den Stellen, die sie berührt. Und sie sagt, wo ein Blitz einschlagen kann, nicht, wie wahrscheinlich das ist. Diese Seite ist deshalb kein Plan für ein Haus."
+      },
+      "symbols": {
+        "r": "Sprungweite, Radius der Kugel",
+        "I": "grösster Strom des Blitzes, in tausend Ampere",
+        "p": "wie tief die Kugel zwischen den Stangen einsinkt",
+        "d": "Abstand der beiden Stangen",
+        "a": "Reichweite des Schattens",
+        "t": "Höhe der Spitze über der Fläche",
+        "y": "Höhe der Blitzspitze über dem Boden, wenn die Kugel anstösst",
+        "x": "Stelle, an der der Blitz herabkommt",
+        "ti": "Ort und Höhe eines Punktes von Stange, Dach oder Boden",
+        "s": "Anteil der Blitze, die das Dach selbst treffen",
+        "broof": "Breite, aus der Blitze zum Dach selbst kommen",
+        "b": "Einzugsbreite: Breite, aus der Blitze zu Haus oder Stangen kommen"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lightningrod": {
+          "sag": {
+            "title": "Zwischen zwei Stangen: 2.57 m tief",
+            "setting": "Kugel von 45 m, zwei Stangen von 3 m, 30 m auseinander.",
+            "reads": "Die Tabelle eines Herstellers von Blitzschutzanlagen nennt für 30 m Abstand und einen Radius von 45 m einen Durchhang von 2.57 m.",
+            "why": "Prüft, wie tief die Kugel zwischen zwei Stangen hängt, und damit, ob Stangen von 3 m genügen."
+          },
+          "dense": {
+            "title": "Drei Stangen gegen schwache Blitze: 1.46 m",
+            "setting": "Kugel von 20 m, drei Stangen von 3 m, je 15 m auseinander.",
+            "reads": "Dieselbe Tabelle nennt für 15 m Abstand und einen Radius von 20 m einen Durchhang von 1.46 m.",
+            "why": "Prüft die Verteilung der Stangen und die kleinste Kugel zugleich: Die dritte Stange hält auch die Blitze der Stufe I vom Dach fern."
+          },
+          "single": {
+            "title": "Eine einzige Stange: Spitze auf 16.3 m",
+            "setting": "Kugel von 60 m, ein Haus von 6 m, in der Mitte eine Stange von 10.4 m.",
+            "reads": "Die Tabelle des Verbands der Elektrotechnik (VDE) nennt für ein 6 m hohes Objekt, dessen Rand 15 m von der Stange entfernt ist, in Stufe IV eine Spitze auf 16.3 m über dem Boden.",
+            "why": "Prüft den Schutz der Dachkante: Die Kugel liegt neben dem Haus auf dem Boden und lehnt sich an Kante und Stange zugleich."
+          },
+          "current": {
+            "title": "60 m Sprungweite: 16 kA",
+            "setting": "Kugel von 60 m, zwei Stangen von 3 m.",
+            "reads": "Die Norm ordnet der Stufe IV einen Radius von 60 m und einen kleinsten Strom von 16 kA zu.",
+            "why": "Prüft die Formel zwischen Strom und Sprungweite. Sie gibt 15.7 kA; die Norm rundet auf ganze Zahlen."
+          },
+          "catch": {
+            "title": "Ein Haus ohne Stange: 86.6 m Einzugsbreite",
+            "setting": "Kugel von 45 m, ein Haus von 10 m, keine Stange.",
+            "reads": "Die Formel des VDE sagt, wie weit von einem hohen Gegenstand die Kugel den Boden berührt.",
+            "why": "Prüft, wie viel Boden das Haus neben sich beschattet. Dieser Wert ist die Grundlage aller Prozentzahlen.",
+            "step": "Mit der Höhe 10 m und dem Radius 45 m gibt die Formel 28.3 m. Auf beiden Seiten des 30 m breiten Dachs macht das 86.6 m."
+          },
+          "slip": {
+            "title": "Zwischen den Stangen hindurch: 4.8 %",
+            "setting": "Kugel von 30 m, zwei Stangen von 3 m auf einem Haus von 10 m.",
+            "reads": "Dieselbe Formel sagt, wie weit der Schatten einer Stange auf dem Dach reicht und wie weit der von Haus und Stange am Boden.",
+            "why": "Prüft den Anteil der Blitze, die das Dach selbst treffen: Bei Stufe II ist es noch ein schmaler Streifen in der Mitte.",
+            "step": "Jede Stange beschattet 13.08 m Dach. Von 30 m bleiben 3.85 m offen. Haus und Stange sind zusammen 13 m hoch und beschatten den Boden 24.72 m weit; mit dem Dach ist die Einzugsbreite 79.44 m. 3.85 geteilt durch 79.44 ist 4.8 %."
+          }
+        }
+      },
+      "symbols": {
+        "lightningrod_p": "Durchhang der Kugel",
+        "lightningrod_r": "Radius der Kugel",
+        "lightningrod_d": "Abstand der Stangen",
+        "lightningrod_H": "nötige Höhe der Spitze über dem Boden",
+        "lightningrod_A": "Abstand der Dachkante von der Stange",
+        "lightningrod_h": "Höhe des Hauses",
+        "lightningrod_I": "grösster Strom des Blitzes",
+        "lightningrod_b": "Einzugsbreite",
+        "lightningrod_B": "Breite des Dachs",
+        "lightningrod_a": "Schatten einer Spitze dieser Höhe",
+        "lightningrod_t": "Höhe einer Stange über dem Dach",
+        "lightningrod_T": "Höhe von Haus und Stange zusammen",
+        "lightningrod_s": "Anteil der Blitze, die das Dach treffen"
+      }
+    }
+  }
+}

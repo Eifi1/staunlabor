@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "countercurrent": {
+      "at": {
+        "duck": "Un canard se tient sur la glace. Son corps est à 40 °C, ses pieds sont nus. Il leur faut pourtant du sang, et celui-ci arrive chaud du corps.",
+        "vein": "Vous voyez ici l’intérieur de sa patte : une artère fait descendre le sang, une veine le ramène. Placez-les côte à côte et regardez combien de chaleur les pieds coûtent encore."
+      },
+      "view_leg": "La patte du canard avec l’artère et la veine, colorées selon la température du sang",
+      "view_chart": "La température du sang dans l’artère et la veine, du corps au pied",
+      "view_loss": "La perte de chaleur selon le contact entre les vaisseaux, pour les trois dispositions",
+      "scene": {
+        "body": "Corps {{c}} °C",
+        "arrives": "vers le pied",
+        "leaves": "du pied",
+        "returns": "de retour au corps",
+        "ground": "Sol {{c}} °C",
+        "loss": "{{watts}} W passent dans le sol"
+      },
+      "play": {
+        "title": "Déplacez la veine",
+        "hint": "Choisissez la position de l’artère et de la veine dans la patte. Observez les watts qui passent dans le sol.",
+        "arrangement": "Artère et veine",
+        "arrangements": {
+          "apart": "séparées",
+          "same": "même sens",
+          "opposite": "sens contraire"
+        },
+        "caption": "Le bleu est du sang froid, le rouge du sang chaud ; la patte est dessinée bien trop large. Les petites flèches montrent où va le sang, pas à quelle vitesse. Pour aller dans le même sens, la veine doit d’abord monter, puis descendre le long de l’artère et remonter.",
+        "contact": "Contact entre les vaisseaux",
+        "contact_hint": "Combien de chaleur passe d’un vaisseau à l’autre pour chaque degré d’écart. N’agit que s’ils sont côte à côte.",
+        "flow": "Sang vers les pieds",
+        "flow_hint": "Pour les deux pieds ensemble. Un canard peut resserrer ses vaisseaux.",
+        "ground": "Sol",
+        "ground_hint": "0 °C, c’est de la glace qui fond.",
+        "loss": "Les pieds coûtent",
+        "saved": "Économisé",
+        "exchanged": "Cédé dans la patte",
+        "arrives": "Sang vers le pied",
+        "leaves": "Sang quittant le pied",
+        "returns": "Sang de retour au corps",
+        "status": {
+          "frost": "Le sang quitte le pied à {{leaves}} °C : dans ce modèle, le pied gèlerait. Plus de sang le garde au chaud, mais coûte plus de chaleur.",
+          "apart": "Vaisseaux séparés, le sang arrive au pied à 40 °C. Des pieds chauds, et ils coûtent {{loss}} W.",
+          "none": "Sans contact, rien ne passe d’un vaisseau à l’autre : {{loss}} W, comme séparés.",
+          "same": "Même sens : {{loss}} W au lieu de {{apart}} W. En route, les deux courants arrivent tout au plus à la même température, et c’est fini.",
+          "opposite": "Sens contraire : {{loss}} W au lieu de {{apart}} W. Le sang arrive au pied à {{arrives}} °C et revient au corps à {{returns}} °C."
+        }
+      },
+      "chart": {
+        "up": "Température du sang, °C",
+        "body": "Corps",
+        "foot": "Pied",
+        "artery": "dans l’artère",
+        "vein": "dans la veine",
+        "caption": "Voici la température du sang le long des deux vaisseaux. L’écart teinté pousse la chaleur de l’autre côté quand ils se touchent. Les triangles montrent où va le sang."
+      },
+      "loss": {
+        "up": "Perte en W",
+        "along": "Contact entre les vaisseaux en W/K",
+        "apart": "séparées",
+        "same": "même sens",
+        "opposite": "sens contraire",
+        "measured": "mesuré sur des colverts dans l’eau : {{watts}} W",
+        "caption": "5 ml de sang par minute, sol à 0 °C. Dans le même sens, plus de contact n’aide bientôt plus ; en sens contraire, il aide toujours."
+      },
+      "model": {
+        "intro": "Deux courants de sang égaux se côtoient, l’un chaud, l’autre froid. La chaleur qui passe dépend de leur contact, de la quantité de sang qui coule et du sens.",
+        "stream": "À gauche, la chaleur que le sang emporte pour chaque degré. N dit combien le contact entre les vaisseaux est grand en comparaison.",
+        "same": "Si les deux coulent dans le même sens, cette part passe, mesurée à l’écart à l’entrée. C’est la moitié au plus : les deux sont alors à la même température.",
+        "opposite": "S’ils coulent l’un contre l’autre, c’est cette part. Avec assez de contact, elle devient presque tout.",
+        "loss": "Dans le pied, le sang cède la part φ de ce qu’il a de plus chaud que le sol. Ce qui passe dans le sol dépend des deux : du pied et de ce qui a déjà été cédé dans la patte.",
+        "numbers": "Avec 5 ml de sang par minute et de la glace sous les pieds, des vaisseaux séparés coûtent 9,0 W, le même sens 5,2 W, le sens contraire 1,1 W. Moins de sang économise encore plus : avec 2 ml par minute, en sens contraire, il ne reste que 0,2 W.",
+        "measured": "Sur des canards colverts, on a mesuré en 1975 que dans de l’eau de 0 à 20 °C les pieds perdaient environ 0,49 W. C’est 5 % de toute leur chaleur, écrit Canards Illimités Canada ; le canard entier céderait donc quelque 10 W. Avec ses valeurs supposées, notre modèle part d’un peu plus du double. Il rejoindrait la mesure avec plus de contact, 7,4 W/K, ou avec moins de sang, 3,2 ml par minute.",
+        "frost": "Il ne faut pas être trop économe. Sur un sol à −10 °C, le sang en sens contraire quitterait le pied à −8 °C, et celui-ci gèlerait. Dans le modèle, 12 ml par minute le gardent juste au-dessus de zéro et coûtent 5,8 W au lieu de 1,4 W. Selon Ducks Unlimited, les oiseaux d’eau laissent eux aussi passer de nouveau plus de sang dans leurs pieds quand il gèle.",
+        "links": "Comment d’autres animaux économisent la chaleur, et un tube qui doit la conduire le mieux possible :"
+      },
+      "computed": {
+        "system": "On calcule un équilibre : partout dans la patte, la température reste la même au fil du temps, elle ne change que d’un endroit à l’autre.",
+        "balance": "Ce que l’artère perd sur un bout de chemin, la veine le gagne. Plus vaut pour le même sens, moins pour le sens contraire.",
+        "solved": "Les deux équations ont une solution exacte ; rien n’est approché pas à pas. Puis la boucle se ferme : la température du sang qui quitte le pied décide de celle du sang qui y arrive ensuite.",
+        "assumed": "Sont supposés : 5 ml de sang par minute pour les deux pieds, 3 W/K entre les vaisseaux et 0,4 W/K entre les pieds et le sol. Nous n’en avons trouvé aucune mesure pour un canard.",
+        "left_out": "Absents du modèle : ce que la patte perd dans l’air en chemin, les veines sous la peau qui contournent l’échange, et les poussées de sang chaud dans les pieds froids. Un vrai colvert n’a pas non plus deux vaisseaux, mais tout un réseau."
+      },
+      "sweet": {
+        "trick": "L’astuce, c’est le sens. Si les deux courants vont pareillement, le sang le plus chaud rencontre d’abord le plus froid. L’écart fond, et à la moitié, c’est fini.",
+        "against": "En sens contraire, le sang chaud rencontre du sang déjà presque chaud, et le sang refroidi du sang très froid. Il reste ainsi partout un petit écart, ici 3,6 °C, et la chaleur passe tout le long du chemin. Le sang arrive au pied à 5,0 °C et revient à 36 °C. Les pieds froids ne sont donc pas le dommage, mais la protection : ce qui est déjà froid ne perd presque plus de chaleur.",
+        "gill": "Les branchies font de même avec l’oxygène : le sang coule contre l’eau et en tire, selon Wikipédia, plus de 80 %. Dans le même sens, avec deux courants égaux, la moitié au plus passerait."
+      },
+      "symbols": {
+        "C": "chaleur que le sang emporte pour chaque degré",
+        "rho": "masse volumique du sang, 1,06",
+        "c": "capacité thermique du sang, prise comme celle du tissu animal, 3,5",
+        "V": "sang par seconde",
+        "k": "contact entre les vaisseaux",
+        "N": "contact comparé au courant de sang",
+        "eps_same": "part cédée, même sens",
+        "eps_opposite": "part cédée, sens contraire",
+        "phi": "part que le sang cède dans le pied",
+        "G": "chaleur des pieds vers le sol, 0,4",
+        "Q": "perte de chaleur des pieds",
+        "Tb": "température du corps, 40",
+        "Tg": "température du sol",
+        "eps": "part cédée dans la patte",
+        "Ta": "température dans l’artère",
+        "Tv": "température dans la veine",
+        "x": "endroit dans la patte : 0 au corps, 1 au pied"
+      }
+    },
+    "checks": {
+      "cases": {
+        "countercurrent": {
+          "half": {
+            "title": "Même sens : jamais plus de la moitié",
+            "setting": "Même sens, contact 10 W/K, 1 ml de sang par minute.",
+            "reads": "Wikipedia : avec des courants égaux, la moitié seulement passe, quelle que soit la longueur de l’échangeur.",
+            "why": "Vérifie la limite avec beaucoup de contact : 50 %."
+          },
+          "same": {
+            "title": "Même sens avec peu de contact",
+            "setting": "Même sens, contact 0,3 W/K, 5 ml de sang par minute.",
+            "reads": "Wikipedia : ε = (1 − e^(−N(1+C_r)))/(1 + C_r). Pour des courants égaux, C_r = 1.",
+            "why": "Vérifie la part cédée avant que la moitié soit atteinte : 42,8 %."
+          },
+          "opposite": {
+            "title": "Sens contraire : plus de neuf dixièmes",
+            "setting": "Sens contraire, contact 3 W/K, 5 ml de sang par minute.",
+            "reads": "Wikipedia : pour des courants égaux l’un contre l’autre, ε = N/(1 + N).",
+            "why": "Vérifie la part cédée en sens contraire : 90,7 %."
+          },
+          "apart": {
+            "title": "Vaisseaux séparés : 8,98 W",
+            "setting": "Séparées, 5 ml de sang par minute, sol à 0 °C.",
+            "reads": "Wikipedia : face à une température fixe, un courant cède la part 1 − e^(−N). Les 104 °F du corps, soit 40 °C, viennent d’Ehrlich et autres.",
+            "why": "Vérifie ce que coûtent les pieds sans échange.",
+            "step": "5 ml par minute emportent 1,06 · 3,5 · 5/60 = 0,309 W/K. Le pied en prend 1 − e^(−0,4/0,309) = 72,6 %. Multiplié par 40 °C d’écart, cela fait 8,98 W."
+          },
+          "loop": {
+            "title": "Sens contraire : 1,12 W, tour après tour",
+            "setting": "Sens contraire, contact 3 W/K, 5 ml de sang par minute, sol à 0 °C.",
+            "reads": "Wikipedia : les parts pour des courants contraires et pour un courant face à une température fixe.",
+            "why": "Vérifie la boucle fermée de la patte et du pied.",
+            "step": "Commencez avec 0 °C dans la veine. Le sang vers le pied est alors à 40 − 0,907 · 40 = 3,7 °C, et après le pied il en reste 27,4 %. Recommencez avec cette valeur jusqu’à ce que rien ne change : 4,97 °C à l’aller, 1,36 °C au retour, multiplié par 0,309 W/K, cela fait 1,12 W."
+          }
+        }
+      },
+      "symbols": {
+        "countercurrent_N": "contact comparé au courant de sang",
+        "countercurrent_k": "contact entre les vaisseaux",
+        "countercurrent_C": "chaleur que le sang emporte pour chaque degré",
+        "countercurrent_Q": "perte de chaleur des pieds",
+        "countercurrent_G": "chaleur des pieds vers le sol, 0,4",
+        "countercurrent_Tb": "température du corps, 40",
+        "countercurrent_Tg": "température du sol",
+        "countercurrent_phi": "part que le sang cède dans le pied",
+        "countercurrent_Ta": "température dans l’artère",
+        "countercurrent_Tv": "température dans la veine",
+        "countercurrent_epsilon": "part cédée dans la patte"
+      }
+    }
+  }
+}

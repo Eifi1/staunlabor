@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "stirling": {
+      "at": {
+        "engine": "Auf einer Tasse mit heissem Wasser steht ein flacher Motor: zwei runde Metallplatten übereinander, dazwischen Luft, darüber ein grosses Schwungrad. Nach einer Weile beginnt sich das Schwungrad zu drehen, manchmal erst nach einem kleinen Schubs, und es dreht sich weiter, solange das Wasser warm ist.",
+        "inside": "Die untere Platte nimmt die Wärme der Tasse an, die obere bleibt so warm wie der Raum. Zwischen ihnen schiebt ein leichter Verdränger aus Schaumstoff die Luft auf und ab, mal zur warmen, mal zur kalten Platte. Ein kleiner Kolben im Deckel treibt über eine Kurbel das Schwungrad an.",
+        "ice": "Stellen Sie den Motor auf Eis, läuft er ebenfalls – aber in die andere Richtung."
+      },
+      "view": "Der Stirlingmotor auf einer Unterlage bei {{plate}} °C",
+      "play": {
+        "title": "Der Motor auf der Tasse",
+        "hint": "Stellen Sie ein, wie warm es unter dem Motor ist, vom Eis bis zum heissen Wasser, und geben Sie dem Schwungrad einen Schubs in die eine oder die andere Richtung. «Festhalten» hält es an; ob es von selbst wieder anläuft, hängt davon ab, wo es steht.",
+        "push_clockwise": "Schubs im Uhrzeigersinn",
+        "push_anticlockwise": "Schubs gegen den Uhrzeigersinn",
+        "hold": "Festhalten",
+        "caption": "Links der Motor von der Seite, das Schwungrad von vorn, darüber der Raum bei {{room}} °C. Rechts der Druck der Luft über ihrem Volumen: Die Fläche der Schleife ist die Arbeit einer Umdrehung; gestrichelt der ideale Stirling-Prozess, punktiert der Druck des Raums.",
+        "loop_view": "Druck über Volumen; die Schleife umschliesst {{work}} mJ pro Umdrehung",
+        "volume": "Volumen",
+        "pressure": "Druck",
+        "clockwise": "Das Schwungrad dreht im Uhrzeigersinn, {{rpm}} Umdrehungen pro Minute.",
+        "anticlockwise": "Das Schwungrad dreht gegen den Uhrzeigersinn, {{rpm}} Umdrehungen pro Minute.",
+        "still": "Das Schwungrad steht still.",
+        "warmer": "Die Unterlage ist wärmer als der Raum: Im Uhrzeigersinn gibt die Luft Arbeit ab.",
+        "colder": "Die Unterlage ist kälter als der Raum: Gegen den Uhrzeigersinn gibt die Luft Arbeit ab.",
+        "same": "Die Unterlage ist so warm wie der Raum: Die Luft gibt keine Arbeit ab.",
+        "plate": "Temperatur unter dem Motor",
+        "plate_hint": "Die untere Platte nimmt sie sofort an; die obere bleibt bei den 20 °C des Raums.",
+        "marks": {
+          "ice": "Eis",
+          "hand": "Hand",
+          "water": "heisses Wasser"
+        }
+      },
+      "figures": {
+        "speed": "Drehzahl",
+        "rpm": "U/min",
+        "work": "Arbeit pro Umdrehung",
+        "steady": "Drehzahl auf Dauer",
+        "carnot": "Carnots Grenze",
+        "ideal": "Idealer Stirling-Prozess",
+        "power": "Leistung auf Dauer"
+      },
+      "change": {
+        "title": "Den Motor ändern",
+        "hint": "Wie weit der Kolben dem Verdränger nachläuft, wie weit er sich bewegt, wie viel Luft neben dem Verdränger bleibt und wie stark Lager und Kolben reiben. Die Temperatur unter dem Motor bleibt, wie Sie sie oben eingestellt haben.",
+        "phase": "Kolben hinter dem Verdränger",
+        "phase_hint": "Eine Vierteldrehung, 90°, gibt am meisten Arbeit; 30° oder 150° die Hälfte, 0° und 180° keine.",
+        "stroke": "Hub des Kolbens",
+        "stroke_hint": "Doppelter Hub, fast doppelte Arbeit pro Umdrehung.",
+        "clearance": "Luft über und unter dem Verdränger",
+        "clearance_hint": "Diese Luft wird nur hin und her geschoben und dämpft den Wechsel des Drucks: ohne sie 46.3 mJ pro Umdrehung, mit 3 mm 26.8 mJ.",
+        "friction": "Reibung von Lagern und Kolben",
+        "friction_hint": "Erst wenn die Arbeit einer Umdrehung diese Reibung bezahlt, läuft der Motor weiter.",
+        "volumes": "Der Verdränger verschiebt {{displacer}} cm³ Luft, der Kolben {{piston}} cm³; über und unter dem Verdränger bleiben je {{dead}} cm³.",
+        "starts": "Der Motor läuft weiter, wenn es unter ihm kälter ist als {{below}} °C oder wärmer als {{above}} °C.",
+        "never": "Zwischen −40 und 150 °C reicht die Arbeit nirgends für die Reibung: Der Motor bleibt stehen."
+      },
+      "model": {
+        "intro": "Im Motor ist eine abgeschlossene Menge Luft, in zwei Räumen: unter dem Verdränger, wo sie so warm ist wie die untere Platte, und darüber samt dem Zylinder des Kolbens, wo sie so warm ist wie der Raum. Verdränger und Kolben bewegen sich mit der Kurbel auf und ab, der Kolben eine Vierteldrehung später.",
+        "volumes": "So gross sind die beiden Räume beim Kurbelwinkel θ. Der Verdränger schiebt nur Luft von einem Raum in den anderen; das ganze Volumen ändert allein der Kolben, um 4 %: von 78.5 auf 81.8 cm³.",
+        "pressure": "Das Gasgesetz für beide Räume, mit demselben Druck p in beiden: Warme Luft drückt stärker als kalte. Steht die Luft vor allem unten an der heissen Platte, steigt der Druck. So rechnete Gustav Schmidt, mit Luft, die in jedem Raum sofort dessen Temperatur hat. Auf heissem Wasser (80 °C) schwankt der Druck zwischen 939 und 1093 hPa; im Mittel ist er der des Raums, 1013 hPa, denn der Kolben ist nicht ganz dicht.",
+        "work": "Die Arbeit einer Umdrehung ist die Fläche der Schleife, die Druck und Volumen zusammen beschreiben: Hinaus drückt die Luft den Kolben, zurück drückt der Kolben die Luft. Auf heissem Wasser bleiben 37.2 mJ pro Umdrehung.",
+        "carnot": "Der Wirkungsgrad ist die Arbeit durch die Wärme, die die Luft unten aufnimmt. Kein Motor zwischen zwei Temperaturen kommt über Carnots Grenze hinaus: auf 80 °C heissem Wasser 17.0 %, auf Eis 6.8 %. Das Modell erreicht sie genau, weil es annimmt, dass die Wärme, die die Luft auf dem Weg zur kalten Platte abgibt, auf dem Rückweg wieder zurückkommt. Ein echter Tischmotor erreicht nur einen Bruchteil davon.",
+        "ideal": "Zum Vergleich der ideale Stirling-Prozess zwischen denselben Volumen: alle Luft warm, während sie sich ausdehnt, alle kalt, während sie zusammengedrückt wird. Er gäbe 61.0 mJ; die weichen Bewegungen der Kurbel schaffen 61 % davon.",
+        "ice": "Auf Eis ist die untere Platte kälter als der Raum, und alles kehrt sich um: Die Luft ist kalt, wenn der Kolben hinausgeht, und warm, wenn er zurückkommt. Eine Umdrehung im Uhrzeigersinn kostet dann Arbeit, −14.2 mJ. Gegen den Uhrzeigersinn ist es genau umgekehrt: Der Motor läuft rückwärts."
+      },
+      "symbols": {
+        "vu": "Volumen unter dem Verdränger, bei der Temperatur der unteren Platte",
+        "vo": "Volumen über dem Verdränger und im Zylinder, bei der Temperatur des Raums",
+        "vd": "Luft, die über und unter dem Verdränger bleibt",
+        "v_displacer": "Volumen, das der Verdränger verschiebt",
+        "v_piston": "Volumen, das der Kolben verschiebt",
+        "theta": "Kurbelwinkel; bei 0 ist der Verdränger unten",
+        "phi": "wie weit der Kolben dem Verdränger nachläuft, eine Vierteldrehung",
+        "p": "Druck der Luft, in beiden Räumen gleich",
+        "mr": "Menge der Luft im Motor mal Gaskonstante",
+        "tu": "Temperatur der unteren Platte, absolut",
+        "to": "Temperatur des Raums und der oberen Platte, absolut",
+        "w": "Arbeit pro Umdrehung",
+        "v": "ganzes Volumen der Luft, V_u + V_o",
+        "eta": "Wirkungsgrad",
+        "qu": "Wärme, die die Luft unten pro Umdrehung aufnimmt",
+        "w_ideal": "Arbeit pro Umdrehung des idealen Stirling-Prozesses",
+        "v_extremes": "grösstes und kleinstes Volumen der Luft",
+        "omega": "Drehgeschwindigkeit des Schwungrads",
+        "t": "Zeit",
+        "i": "Trägheitsmoment des Schwungrads",
+        "p0": "Druck des Raums hinter dem Kolben",
+        "tau_r": "trockene Reibung von Lagern und Kolben",
+        "b": "Bremse, die mit der Drehzahl wächst",
+        "omega_bar": "mittlere Drehgeschwindigkeit, wenn das Rad eingelaufen ist"
+      },
+      "computed": {
+        "system": "Die Luft im Modell folgt der Kurbel ohne Verzögerung: Ihr Druck hängt nur vom Kurbelwinkel ab. Was sich in der Zeit bewegt, ist das Schwungrad. Die Luft drückt den Kolben gegen die Luft des Raums dahinter, die Reibung bremst.",
+        "flywheel": "Das Schwungrad als Gleichung: Der Druck der Luft dreht es über die Kurbel, die trockene Reibung τ_R bremst bei jeder Drehzahl gleich stark, die Bremse b umso stärker, je schneller es dreht. Steht es still, hält die trockene Reibung es fest, solange die Luft schwächer drückt.",
+        "steps": "Die Seite rechnet das Schwungrad in Schritten von einer Millisekunde mit dem klassischen Runge-Kutta-Verfahren, in Ihrem Browser mit denselben Formeln wie der Rechenkern der Seite. Die Arbeit einer Umdrehung summiert sie über 360 Schritte der Kurbel (Trapezregel); für eine glatte, sich wiederholende Kurve ist das bis auf die letzten Stellen genau, gleich wie Schmidts geschlossene Formel.",
+        "steady": "Nach einigen Sekunden ist das Rad eingelaufen: Die Arbeit einer Umdrehung bezahlt dann gerade die Reibung. Drehte es ganz gleichmässig, wäre dies seine Drehzahl: auf heissem Wasser 148 Umdrehungen pro Minute, 90 % davon nach gut 6 s; auf der Hand 24; auf Eis 48, rückwärts. Unter 4.6 K Unterschied zum Raum reicht die Arbeit nicht für die trockene Reibung: Der Motor bleibt stehen.",
+        "left_out": "Weggelassen: dass die Luft Zeit braucht, um warm und kalt zu werden – in einem echten Motor kommt sie schnellen Umdrehungen nicht nach, und das begrenzt seine Drehzahl mehr als die Lager; hier steht die Bremse b dafür. Dass der Verdränger die Wärme nicht ganz zurückgibt, die die Luft auf ihrem Weg abgibt: Ein echter Motor verliert sie und erreicht nur einen Bruchteil von Carnots Wirkungsgrad. Die Platten werden im Modell sofort so warm wie das, worauf der Motor steht; ein echter braucht dafür eine Weile. Weiter: Luft, die während einer Umdrehung am Kolben vorbei entweicht; die Schräglage der Pleuel (die Bewegungen sind reine Sinuskurven); das Taumeln des Schwungrads."
+      },
+      "sweet": {
+        "loop": "Der Trick: Der Kolben geht hinaus, während die Luft vor allem unten an der warmen Platte ist und stark drückt, und er kommt zurück, während sie vor allem oben an der kalten ist und schwach drückt. Hinaus gewinnt er mehr, als er zurück bezahlt. Darum läuft er eine Vierteldrehung hinter dem Verdränger: Der Verdränger schickt die Luft zur warmen Platte, kurz bevor der Kolben hinausgeht.",
+        "order": "Auf Eis sind warm und kalt vertauscht. Im Uhrzeigersinn kommt der Druck dann zur falschen Zeit, gegen den Uhrzeigersinn zur richtigen – dieselbe Kurbel, nur rückwärts gedreht. Ist es unter dem Motor so warm wie im Raum, gewinnt der Kolben hinaus genau, was er zurück bezahlt: keine Arbeit.",
+        "chart_hint": "Die Arbeit einer Umdrehung im Uhrzeigersinn und die Drehzahl auf Dauer über der Temperatur unter dem Motor, gegen den Uhrzeigersinn negativ; gestrichelt der ideale Stirling-Prozess. Um die Temperatur des Raums herum reicht die Arbeit nicht für die Reibung, und der Motor steht.",
+        "small": "Die Schleife ist schmal: Der Kolben ändert das Volumen nur um 4 %, der Druck schwankt um weniger als ein Zehntel. Die 37.2 mJ einer Umdrehung sind wenig, aber sie kommen 148-mal in der Minute: rund 92 mW, die auf Dauer in die Reibung gehen."
+      },
+      "chart": {
+        "work": "Arbeit pro Umdrehung",
+        "ideal": "Idealer Stirling-Prozess",
+        "speed": "Drehzahl",
+        "work_axis": "Arbeit",
+        "room": "Raum"
+      }
+    },
+    "checks": {
+      "cases": {
+        "stirling": {
+          "work": {
+            "title": "Schmidts Formel für die Arbeit",
+            "setting": "Der Motor auf heissem Wasser bei 80 °C, der Raum bei 20 °C, der Kolben eine Vierteldrehung hinter dem Verdränger.",
+            "reads": "Schmidts isotherme Rechnung für einen Motor mit zwei Kolben (Alpha-Typ): W = Wc + We, mit Wc = π·Vswc·p_mean·sin β·(√(1 − b²) − 1)/b und We = π·Vswe·p_mean·sin(β − α)·(√(1 − b²) − 1)/b.",
+            "why": "Prüft die Arbeit einer Umdrehung, die Fläche der Schleife: 37.25 mJ, auf der Seite über 360 Schritte der Kurbel summiert, gegen Schmidts geschlossene Formel. Ein falsches Vorzeichen der Phase oder ein vergessenes Totvolumen gäbe eine andere Zahl.",
+            "step": "Urielis Formeln gelten für den Alpha-Motor; für einen Gamma-Motor wie diesen nimmt man die gleichwertigen Sinusbewegungen. Der Raum unter dem Verdränger ist der Expansionsraum (Vswe = V_D, Vcle = V_d). Der Raum darüber samt Zylinder schwankt als eine einzige Sinuskurve, (V_D/2)·cos θ − (V_P/2)·cos(θ − φ) = A·cos(θ + δ): Vswc = 2A, und der Expansionsraum läuft ihm um α = π − δ voraus."
+          },
+          "carnot": {
+            "title": "Carnots Wirkungsgrad",
+            "setting": "Der Motor auf heissem Wasser bei 80 °C (353.15 K), der Raum bei 20 °C (293.15 K).",
+            "reads": "η = W/Q_H = 1 − T_C/T_H; kein Motor zwischen zwei Temperaturen ist wirkungsvoller.",
+            "why": "Prüft die Wärme, die die Luft unten aufnimmt, und die Arbeit, beide über die Kurbel summiert: 16.99 %. Schmidts Rechnung, in der die Wärme auf dem Rückweg ganz zurückkommt, erreicht Carnots Grenze genau. Wer die Temperaturen in °C einsetzte, käme auf 75 %."
+          },
+          "ideal": {
+            "title": "Der ideale Stirling-Prozess",
+            "setting": "Der Motor auf heissem Wasser bei 80 °C, zwischen seinem kleinsten und seinem grössten Volumen.",
+            "reads": "W = nR·(T_H − T_C)·ln CR, mit CR = V2/V1, dem grössten Volumen der Luft durch das kleinste.",
+            "why": "Prüft die gestrichelte Schleife und ihre Arbeit, 60.99 mJ: dieselbe Luft, ganz warm ausgedehnt und ganz kalt zusammengedrückt. Schmidts Schleife umschliesst 61 % davon.",
+            "step": "Die Menge der Luft, nR, ist die des Motors: aus Urielis mittlerem Druck p_mean = MR/(s·√(1 − b²)), mit dem Druck des Raums als p_mean. V1 ist das Volumen des Verdrängers mit beiden Totvolumen, V2 dazu das des Kolbens."
+          },
+          "speed": {
+            "title": "Die Drehzahl, die sich einstellt",
+            "setting": "Der Motor auf heissem Wasser bei 80 °C, das Schwungrad aus der Ruhe losgelassen.",
+            "reads": "Ein Drehmoment, das über einen Winkel wirkt, leistet die Arbeit W = ∫ τ dθ; sie ändert die Drehenergie ½Iω².",
+            "why": "Prüft das Schwungrad der Seite, Schritt für Schritt gerechnet: Nach 30 s dreht es im Mittel mit 15.51 rad/s, 148 Umdrehungen pro Minute. Weil es zweimal pro Umdrehung schneller und langsamer wird, bremst es ein wenig mehr als bei gleichmässigem Lauf: 9 Hunderttausendstel, erlaubt ist ein Tausendstel.",
+            "step": "Über eine eingelaufene Umdrehung kehrt die Drehenergie zum selben Wert zurück. Die Arbeit der Luft, Schmidts W, bezahlt also gerade die Reibung: bei gleichmässigem Lauf W = 2π·τ_R + 2π·b·ω, also ω = (W/2π − τ_R)/b."
+          },
+          "ice": {
+            "title": "Auf Eis rückwärts",
+            "setting": "Der Motor auf Eis bei 0 °C, das Schwungrad im Uhrzeigersinn angestossen.",
+            "reads": "Kühlt Trockeneis die obere statt die untere Platte, dreht das Rad in die andere Richtung, weil warm und kalt vertauscht sind.",
+            "why": "Prüft die Umkehr: Der Schubs im Uhrzeigersinn verebbt, das Rad kehrt um und dreht nach 30 s im Mittel mit −5.02 rad/s, 48 Umdrehungen pro Minute gegen den Uhrzeigersinn. Langsamer als auf heissem Wasser schwankt es stärker; das kostet 0.15 %, erlaubt sind 0.3 %.",
+            "step": "Schmidts Arbeit einer Umdrehung im Uhrzeigersinn ist auf Eis negativ; gegen den Uhrzeigersinn ist sie positiv und bezahlt die Reibung: ω = −(|W|/2π − τ_R)/b."
+          }
+        }
+      },
+      "symbols": {
+        "stirling_W": "Arbeit pro Umdrehung",
+        "stirling_WcWe": "Arbeit des Kompressions- und des Expansionsraums pro Umdrehung",
+        "stirling_Vsw": "Hubvolumen des Kompressions- und des Expansionsraums",
+        "stirling_p_mean": "mittlerer Druck, der des Raums",
+        "stirling_alpha": "Vorlauf des Expansionsraums vor dem Kompressionsraum",
+        "stirling_beta": "Hilfswinkel aus Urielis rechtwinkligem Dreieck",
+        "stirling_b": "relative Schwankung des Nenners im Gasgesetz, c/s",
+        "stirling_eta": "Wirkungsgrad",
+        "stirling_QH": "Wärme, die die Luft an der warmen Platte aufnimmt",
+        "stirling_TH": "Temperatur der warmen Platte, absolut",
+        "stirling_TC": "Temperatur der kalten Platte, absolut",
+        "stirling_nR": "Menge der Luft mal Gaskonstante",
+        "stirling_V12": "kleinstes und grösstes Volumen der Luft",
+        "stirling_tau": "Drehmoment der Luft auf die Kurbel",
+        "stirling_theta": "Kurbelwinkel",
+        "stirling_omega": "Drehgeschwindigkeit des Schwungrads",
+        "stirling_tau_R": "trockene Reibung",
+        "stirling_brake": "Bremse, die mit der Drehzahl wächst"
+      }
+    }
+  }
+}

@@ -12,7 +12,7 @@ makes a third more hydrogen ions of it than were found, and the case says so. Th
 (it prints "mmol/l" for mol/L); the ions of its mean pH, 7.14, would be 72.
 
 There is no time loop: the page draws the browser port (``simulate/buffer.ts``), held to
-this engine by ``engine-cases.json``. The expected values are worked by hand from the
+this engine by ``simulate/cases``. The expected values are worked by hand from the
 sources' formulas, never by the engine's balance of charges.
 """
 

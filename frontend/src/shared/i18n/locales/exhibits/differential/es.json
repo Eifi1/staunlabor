@@ -1,0 +1,190 @@
+{
+  "experiments": {
+    "differential": {
+      "at": {
+        "bend": "Un coche toma una curva a la derecha. La rueda trasera izquierda rueda por el círculo mayor y tiene que ir más lejos que la derecha. Si ambas estuvieran fijas en un mismo eje, al menos una tendría que patinar. Así ruedan los karts y algunos tranvías.",
+        "gears": "Al lado queda a la vista el mecanismo del eje trasero. El motor hace girar una corona dentada con una jaula. En la jaula, dos pequeños engranajes cónicos van sueltos en un pasador y engranan a izquierda y derecha con otro mayor, unido a su rueda. Gire el volante y ponga después una rueda sobre hielo."
+      },
+      "view_scene": "El coche visto desde arriba y, al lado, los engranajes cónicos de su eje trasero",
+      "view_trick": "El engranaje pequeño entre los dos grandes: en recta, en curva, con una rueda sujeta",
+      "view_chart": "La pendiente máxima según el agarre de una rueda, abierto y bloqueado",
+      "play": {
+        "title": "Girar, y una rueda sobre hielo",
+        "hint": "Gire a izquierda y derecha y fíjese en los engranajes pequeños. Después: «Sobre hielo».",
+        "scene": "Marcha",
+        "scene_bend": "Curva",
+        "scene_ice": "Sobre hielo",
+        "axle": "Diferencial",
+        "axle_open": "abierto",
+        "axle_locked": "bloqueado",
+        "ice": "Hielo bajo",
+        "ice_none": "ninguna",
+        "ice_left": "izquierda",
+        "ice_right": "derecha",
+        "ice_both": "ambas",
+        "ice_short": "hielo",
+        "steer": "Giro",
+        "steer_hint": "El ángulo medio de las ruedas delanteras, positivo hacia la derecha. A tope, con 32°, el coche de esta página necesita un círculo de 11,7 m.",
+        "track": "Ancho de vía",
+        "track_hint": "La distancia entre las dos ruedas traseras, de centro a centro. Solo ella determina cuánto más tiene que recorrer la rueda exterior.",
+        "slope": "Pendiente",
+        "slope_hint": "Lo que el coche debe subir. Las marcas: la pendiente máxima con una rueda sobre hielo (agarre 0,1), 5 % abierto y 25 % bloqueado, y con ambas sobre asfalto 45 %.",
+        "grip": "Agarre en el hielo",
+        "grip_hint": "Qué parte de su carga puede transmitir como máximo una rueda como empuje. Para hielo el valor habitual es 0,10; medido, varía mucho. Asfalto seco: 0,9.",
+        "caption_bend": "A la izquierda, el coche desde arriba: las ruedas traseras ruedan por dos círculos en torno a un punto y a cada cuarto de vuelta el neumático deja una marca de pintura. A la derecha, el eje trasero visto desde atrás, con un diente o un radio de cada pieza pintado de oscuro.",
+        "caption_ice": "A la izquierda, el coche desde arriba en su pendiente; las flechas muestran con qué empuja cada rueda trasera. Si no sube, lo sujetan los frenos de las ruedas delanteras. A la derecha, el eje trasero visto desde atrás.",
+        "above": "desde arriba",
+        "behind": "desde atrás",
+        "per_ten": "por 10 m del coche",
+        "asks": "{{slope}} % pide {{need}} N",
+        "per_turn": "vueltas por vuelta de la jaula",
+        "tile_left": "Izquierda, recorrido",
+        "tile_right": "Derecha, recorrido",
+        "tile_quarter": "Exterior de más, cuarto de curva",
+        "quarter_note": "igual con cualquier radio",
+        "tile_circle": "Círculo de la rueda más exterior",
+        "no_circle": "en recta, sin círculo",
+        "tile_front_left": "Giro delantera izquierda",
+        "tile_front_right": "Giro delantera derecha",
+        "tile_need": "Empuje necesario",
+        "tile_most": "Empuje posible",
+        "tile_left_nm": "Par, izquierda",
+        "tile_right_nm": "Par, derecha",
+        "tile_open": "Máxima, abierto",
+        "tile_locked": "Máxima, bloqueado",
+        "status": {
+          "straight": "En recta: ambas ruedas recorren lo mismo y los engranajes pequeños no giran en su pasador.",
+          "way_right": "Curva a la derecha, radio {{radius}} m: por 10 m del coche, la rueda izquierda tiene {{outer}} m de camino y la derecha {{inner}} m.",
+          "way_left": "Curva a la izquierda, radio {{radius}} m: por 10 m del coche, la rueda derecha tiene {{outer}} m de camino y la izquierda {{inner}} m.",
+          "evens": "Los engranajes pequeños giran en su pasador y lo compensan.",
+          "scrubs": "Bloqueado, ambas giran igual de rápido: cada neumático patina un {{scrub}} % del camino.",
+          "level": "En llano, en este modelo, el coche no necesita empuje para seguir: rueda con cualquier agarre.",
+          "climbs": "El coche sube: necesita {{need}} N y las ruedas traseras juntas podrían empujar con {{most}} N.",
+          "left_spins": "La rueda izquierda patina, el doble de rápido que la jaula, y la derecha está quieta. Ambas empujan igual de poco, {{most}} N en total; harían falta {{need}} N.",
+          "right_spins": "La rueda derecha patina, el doble de rápido que la jaula, y la izquierda está quieta. Ambas empujan igual de poco, {{most}} N en total; harían falta {{need}} N.",
+          "both_spin": "Ambas ruedas traseras patinan: juntas empujan con {{most}} N y harían falta {{need}} N."
+        }
+      },
+      "model": {
+        "bend_intro": "En la curva las cuatro ruedas ruedan por círculos en torno al mismo punto, situado en la prolongación del eje trasero. Las dos ruedas traseras distan entre sí el ancho de vía, y por eso un círculo es mayor que el otro.",
+        "ways": "El camino es ángulo por radio. Al restar un camino del otro, el radio desaparece: queda el ángulo que gira el coche por el ancho de vía.",
+        "bend_numbers": "Con un ancho de vía de 1,5 m son 2,36 m en un cuarto de curva y 9,42 m en un círculo completo, tanto en un aparcamiento como en una carretera amplia. Con un giro de 20°, el centro del eje trasero sigue un radio de 7,4 m: por 10 m, la rueda exterior tiene que recorrer 11,0 m y la interior 9,0 m.",
+        "ackermann": "Para que tampoco delante patine de lado ningún neumático, cada rueda delantera debe estar perpendicular a su radio. Por eso la interior gira más: con 20° en el centro, 22° frente a 18° (dirección de Ackermann).",
+        "gears_intro": "El motor hace girar la jaula, no las ruedas. La jaula lleva en círculo los engranajes pequeños en su pasador, y estos empujan uno grande a cada lado.",
+        "average": "Solo está fijada la suma: la jaula gira a la media de las dos ruedas. Lo que una va más rápido, la otra va más lento. Cómo se reparte la suma lo decide la carretera.",
+        "small": "Así de rápido giran los engranajes pequeños en su pasador. En recta están quietos en él y arrastran ambos lados como una cuña. Esta página calcula con 16 y 10 dientes.",
+        "torque": "Un engranaje pequeño es una balanza de brazos iguales: si apretara más a la izquierda que a la derecha, simplemente giraría. Por eso ambas ruedas reciben siempre el mismo par, vayan a la velocidad que vayan. Aquí se omite el rozamiento del mecanismo.",
+        "ice_intro": "Cuando una rueda está sobre hielo, la equidad se vuelve desventaja: la otra no recibe más de lo que esta puede transmitir. Con el bloqueo, ambas ruedas quedan unidas y cada una empuja tanto como permite su suelo.",
+        "push": "Abierto cuenta dos veces el agarre más débil; bloqueado, la suma de ambos. Carga por agarre es el mayor empuje de una rueda.",
+        "ice_numbers": "Los números de esta página: agarre 0,9 en asfalto seco, 0,1 en hielo, 1400 kg, la mitad sobre el eje trasero (supuesto). En una pendiente del 10 % el coche necesita 1366 N. Abierto, cada rueda transmite 342 N, 683 N en total, y el coche no avanza. Bloqueado, la rueda sobre asfalto empuja con 1025 N, y el coche sube.",
+        "remedies": "Por eso los todoterrenos, camiones y tractores suelen llevar un bloqueo. Otros coches frenan la rueda que patina: entonces absorbe más par, y otro tanto llega a la otra."
+      },
+      "computed": {
+        "system": "Aquí no hay que simular nada paso a paso: del giro, el ancho de vía y la batalla salen los caminos, y de ellos las velocidades. En la pendiente basta un equilibrio: el empuje de las ruedas traseras debe sostener la parte del peso que tira cuesta abajo.",
+        "slope": "Empuje contra la fuerza de la pendiente: la masa y la gravedad se cancelan. Con una rueda sobre hielo son como máximo 5 % abierto y 25 % bloqueado; con ambas en asfalto seco, 45 %, siempre que el motor tenga fuerza suficiente.",
+        "solved": "Se supone un coche pequeño con batalla de 2,7 m, ancho de vía de 1,5 m y neumáticos de 0,3 m de radio de rodadura y 0,2 m de ancho, a paso de peatón, 1 m/s. Con el volante a tope necesita un círculo de 11,7 m.",
+        "left_out": "Se omiten: el deslizamiento de los neumáticos bajo carga y a gran velocidad, donde los ángulos de Ackermann ya no valen; la resistencia a la rodadura; que en la pendiente la carga se desplaza hacia atrás; que una rueda que patina agarra peor que una a punto de hacerlo; el rozamiento del mecanismo; la relación entre motor y jaula. Que un eje bloqueado reparta el empuje por igual mientras ambas ruedas agarran es un supuesto."
+      },
+      "sweet": {
+        "trick": "El engranaje pequeño va suelto en su pasador. Al empujar el pasador, arrastra ambos lados. Si un lado se retrasa, rueda sobre él y el otro avanza exactamente eso de más. Así un eje mueve dos ruedas a distinta velocidad: solo fija la media.",
+        "price": "El precio: también aprieta igual de fuerte a ambos lados. Si una rueda está sobre hielo, ella sola decide cuánto empujan las dos. En este modelo, con una rueda sobre hielo, el coche sube un 5 % abierto y un 25 % bloqueado."
+      },
+      "trick": {
+        "caption": "El engranaje pequeño de frente, con los bordes de los dos grandes a izquierda y derecha. Las flechas muestran hasta dónde llegan cada borde y el pasador: el pasador queda siempre en el medio.",
+        "straight": "en recta",
+        "bend": "en la curva",
+        "held": "derecha quieta"
+      },
+      "chart": {
+        "caption": "Una rueda sobre el suelo del eje horizontal, la otra sobre asfalto seco: la pendiente máxima. Los puntos muestran el agarre elegido para el hielo.",
+        "slope": "Pendiente máxima en %",
+        "grip": "Agarre de una rueda"
+      },
+      "symbols": {
+        "s": "camino de la rueda trasera exterior y de la interior",
+        "phi": "ángulo que gira el coche en la curva",
+        "R": "radio de la curva, en el centro del eje trasero",
+        "w": "ancho de vía: distancia entre las ruedas traseras",
+        "delta": "giro medio de las ruedas delanteras",
+        "delta_io": "giro de la rueda delantera interior y de la exterior",
+        "L": "batalla: distancia entre los ejes",
+        "omega_lr": "velocidad de giro de la rueda izquierda y de la derecha",
+        "omega_k": "velocidad de giro de la jaula",
+        "omega_z": "velocidad de giro de los engranajes pequeños en su pasador",
+        "Z": "dientes de un engranaje grande, aquí 16",
+        "z": "dientes de un engranaje pequeño, aquí 10",
+        "M_lr": "par en la rueda izquierda y en la derecha",
+        "M_k": "par en la jaula",
+        "F": "mayor empuje del eje trasero, abierto y bloqueado",
+        "F_any": "mayor empuje del eje trasero: línea superior abierto, inferior bloqueado",
+        "mu": "agarre bajo la rueda izquierda y la derecha",
+        "N": "carga sobre una rueda trasera",
+        "m": "masa del coche",
+        "g": "aceleración de la gravedad",
+        "theta": "ángulo de la pendiente; su tangente por 100 es la pendiente en tanto por ciento"
+      }
+    },
+    "checks": {
+      "cases": {
+        "differential": {
+          "twice": {
+            "title": "Una rueda quieta: la otra al doble",
+            "setting": "La rueda izquierda sobre hielo, pendiente del 10 %, diferencial abierto: la derecha está quieta.",
+            "reads": "La velocidad de giro de un eje es la media de las de los otros. En el caso extremo, una rueda se queda quieta y la otra gira al doble.",
+            "why": "Comprueba la media donde más se nota. A mano: la jaula gira a 1 m/s ÷ 0,3 m = 3,33 rad/s; con una rueda a cero, a la otra le quedan 6,67 rad/s."
+          },
+          "inner": {
+            "title": "La rueda delantera interior con radio de 5 m: 32,4°",
+            "setting": "Un giro medio de 28,4° a la derecha, que lleva el eje trasero a un radio de 5 m.",
+            "reads": "Las ecuaciones de Ackermann salen de tres triángulos rectángulos con la batalla l y las distancias r, r − w/2 y r + w/2 al centro de giro: tan φ = l/r, tan φᵢ = l/(r − w/2), tan φₒ = l/(r + w/2).",
+            "why": "Comprueba que la rueda interior gira más, y cuánto. A mano: arctan(2,7 m ÷ (5 m − 0,75 m)) = 32,4°."
+          },
+          "circle": {
+            "title": "A tope: un círculo de 11,7 m",
+            "setting": "El mayor giro de esta página, 32° en el centro.",
+            "reads": "El radio de giro entre bordillos se expresa de forma simplificada como la batalla dividida por el seno del ángulo de giro más media anchura del neumático. El ángulo es aquí el de la rueda delantera exterior.",
+            "why": "Comprueba el círculo de la rueda más exterior. A mano: eje trasero a 4,32 m, rueda exterior a 28,0°, 2 · (2,7 m ÷ sen 28,0° + 0,1 m) = 11,7 m."
+          },
+          "extra": {
+            "title": "Un círculo completo: 9,42 m más por fuera",
+            "setting": "La curva de la página, giro de 20°, ancho de vía de 1,5 m, una vuelta entera.",
+            "reads": "En las curvas las ruedas exteriores deben recorrer más que las interiores, porque van por un radio mayor.",
+            "why": "Comprueba el camino de ambas ruedas en un círculo completo. A mano: 2π · 8,17 m − 2π · 6,67 m = 9,42 m.",
+            "step": "La fuente dice que la rueda exterior recorre más, no cuánto. La longitud de un círculo es 2π por su radio; los radios difieren en el ancho de vía w, así que las longitudes difieren en 2π·w."
+          },
+          "seventy": {
+            "title": "La rueda sobre hielo patina con 70 N·m: la otra recibe también solo 70",
+            "setting": "La rueda izquierda sobre un hielo tan resbaladizo que patina con 70 N·m (agarre 0,068), pendiente del 10 %.",
+            "reads": "Una rueda puede empezar a patinar ya con 70 N·m, porque está sobre hielo. Como en ambas actúa siempre el mismo par, la rueda con agarre tampoco recibe más de 70 N·m, mucho menos de lo necesario para mover el vehículo.",
+            "why": "Comprueba la igualdad de pares con el ejemplo de la fuente. A mano: 70 N·m a la izquierda, luego 70 N·m a la derecha, aunque la rueda derecha esté sobre asfalto."
+          },
+          "locked": {
+            "title": "Bloqueado con una rueda sobre hielo: 25 %",
+            "setting": "La rueda izquierda sobre hielo (0,1), la derecha sobre asfalto seco (0,9), diferencial bloqueado, pendiente del 25 %.",
+            "reads": "Bloqueado, ambas ruedas giran a la misma velocidad y cada una puede aplicar tanta fuerza como permite su agarre. Agarres: 0,1 en hielo mojado y 0,9 en asfalto seco; para hielo, 0,10 es el valor representativo y las mediciones varían mucho.",
+            "why": "Comprueba la pendiente máxima con bloqueo. A mano: (0,1 + 0,9) ÷ 4 = 0,25, cinco veces el 5 % sin él.",
+            "step": "La fuente no da ninguna pendiente. Cada rueda trasera lleva un cuarto del peso (supuesto), N = m·g·cos θ/4; el empuje (0,1 + 0,9)·N debe sostener m·g·sen θ, luego tan θ = (0,1 + 0,9)/4."
+          }
+        }
+      },
+      "symbols": {
+        "differential_omega_lr": "velocidad de giro de la rueda izquierda y de la derecha",
+        "differential_omega_K": "velocidad de giro de la jaula",
+        "differential_w": "ancho de vía: distancia entre las ruedas traseras",
+        "differential_l": "batalla: distancia entre los ejes",
+        "differential_r": "radio de la curva, en el centro del eje trasero",
+        "differential_M": "par en la rueda izquierda y en la derecha",
+        "differential_mu": "agarre bajo la rueda izquierda y la derecha",
+        "differential_N": "carga sobre una rueda trasera",
+        "differential_m": "masa del coche",
+        "differential_g": "aceleración de la gravedad",
+        "differential_theta": "ángulo de la pendiente; su tangente por 100 es la pendiente en tanto por ciento",
+        "differential_phi_i": "giro de la rueda delantera interior",
+        "differential_phi_o": "giro de la rueda delantera exterior",
+        "differential_D": "diámetro del círculo que necesita la rueda más exterior",
+        "differential_b": "anchura del neumático",
+        "differential_ds": "camino de más de la rueda trasera exterior en un círculo completo"
+      }
+    }
+  }
+}

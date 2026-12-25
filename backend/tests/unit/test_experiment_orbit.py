@@ -12,7 +12,6 @@ engine no longer gives.
 
 from __future__ import annotations
 
-import json
 import math
 from pathlib import Path
 
@@ -21,11 +20,12 @@ import pytest
 from staunlabor.domain import checks
 from staunlabor.domain.experiments import newton_cannon as nc
 from tests.unit.ode import rk4
+from tests.unit.written_files import words_of
 
 pytestmark = pytest.mark.unit
 
 ROOT = Path(__file__).resolve().parents[3]
-DE = json.loads((ROOT / "frontend/src/shared/i18n/locales/de-CH.json").read_text(encoding="utf-8"))["experiments"]
+DE = words_of("de-CH")["experiments"]
 PAGE = DE["orbit"]
 CASES = DE["checks"]["cases"]["orbit"]
 

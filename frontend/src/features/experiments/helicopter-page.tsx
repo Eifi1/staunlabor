@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/helicopter";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HelicopterComputed, HelicopterModel, HelicopterTrick } from "./helicopter-sections";
 import { BalanceView, HelicopterView } from "./helicopter-views";
@@ -80,6 +81,7 @@ export function HelicopterPage() {
   return (
     <ExhibitFrame
       exhibit="helicopter"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.helicopter.at.hover")}</p>

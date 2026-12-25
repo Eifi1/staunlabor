@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "metamer": {
+      "at": {
+        "lemon": "A lemon lies half in daylight and half on a screen. The screen has only three lamps: a red one, a green one and a blue one. None is yellow.",
+        "play": "Set the three lamps so that both halves look the same. The bars under the picture help: they show how strongly the three kinds of cones in the eye answer to each half.",
+        "more": "Then try it with pure light of a single wavelength, or with an eye that lacks one kind of cone."
+      },
+      "play": {
+        "title": "Mix the other half",
+        "hint": "Three sliders, three pairs of bars: bring each pair to the same height.",
+        "settle": "Match",
+        "target": "Seen on the left",
+        "targets": {
+          "yellow": "lemon",
+          "orange": "orange",
+          "blue": "blue jug",
+          "white": "white cloth",
+          "pure": "pure light"
+        },
+        "eye": "Eye",
+        "eyes": {
+          "all": "all three kinds of cones",
+          "no_l": "without L cones",
+          "no_m": "without M cones",
+          "no_s": "without S cones"
+        },
+        "lamps": {
+          "red": "the red lamp",
+          "green": "the green lamp",
+          "blue": "the blue lamp"
+        },
+        "sliders": {
+          "red": "Red lamp",
+          "green": "Green lamp",
+          "blue": "Blue lamp"
+        },
+        "lamp_hint": "All three lamps at 100 % give the screen's white. This is the amount of light, not the number a computer stores for a pixel.",
+        "nm": "Pure light: wavelength",
+        "nm_hint": "Light of one wavelength only: 500 nm is blue-green, 580 yellow. The page makes it as strong as puts the hardest-worked lamp at 80 %.",
+        "apart": "Largest difference",
+        "apart_note": "in points, the screen's white = 100",
+        "needed": {
+          "red": "Needed: red",
+          "green": "Needed: green",
+          "blue": "Needed: blue"
+        },
+        "needed_note": "Needed for an eye with all three kinds of cones. A number below zero means: there is no such mixture.",
+        "caption": "The picture shows the colours as an eye with all three kinds of cones sees them. Your own screen paints both halves; very pure colours it meets only roughly, and there the bars are the ones to trust.",
+        "status": {
+          "dark": "The screen is dark. Turn up a lamp.",
+          "alike": "The same: all three kinds of cones answer alike to both halves, to within one point. For this eye it is one colour, made of two different lights.",
+          "pure": "The same to within one point: on the left light of {{nm}} nm only, on the right light that does not contain this wavelength.",
+          "lamp": "{{nm}} nm is one of the three lamps itself. There is nothing to mix here: it is enough on its own.",
+          "beyond": "These three lamps cannot quite do it: for {{nm}} nm, {{lamp}} would have to stand at {{level}} %. The {{cone}} cones now report a difference of {{apart}} points.",
+          "apart": "Still different: the {{cone}} cones answer the left half with {{wanted}} points, the screen with {{mixed}}.",
+          "two": "The same for an eye {{eye}}. One with all three tells the halves apart: its answers differ by up to {{apart}} points.",
+          "two_same": "The same for an eye {{eye}}, and for one with all three as well."
+        }
+      },
+      "scene": {
+        "yellow": "Lemon in daylight",
+        "orange": "Orange in daylight",
+        "blue": "Jug in daylight",
+        "white": "Cloth in daylight",
+        "pure": "Pure light, {{nm}} nm",
+        "screen": "Screen"
+      },
+      "spectra": {
+        "along": "wavelength in nm",
+        "caption": "At the top the light of the left half, its strongest wavelength at full height, below it the three lamps. The lines L, M and S show how sensitive each kind of cone is, each at full height where it is best."
+      },
+      "cones": {
+        "missing": "missing",
+        "L": "long waves",
+        "M": "medium waves",
+        "S": "short waves",
+        "caption": "Each kind of cone's answer, in points: on the left to the thing, on the right to the screen. The screen's white gives 100 everywhere."
+      },
+      "gamut": {
+        "lasers": "these three lamps",
+        "ordinary": "ordinary screen"
+      },
+      "view_scene": "A thing, on the left in its own light, on the right on the screen, whose three lamps are under a magnifying glass",
+      "view_spectra": "The wavelengths of both lights and the sensitivity of the cones",
+      "view_cones": "The three kinds of cones' answers to both halves",
+      "view_gamut": "Colour chart: the pure colours round the edge, two screens' triangles and four things inside them",
+      "sweet": {
+        "trick": "Your eye does not measure wavelengths. It has three kinds of cones, and each reports only how strongly it is stimulated. So colour begins with three numbers. A screen need not copy the lemon's light, only its three numbers, and for that three lamps are enough.",
+        "lemon": "The lemon throws back light of every visible wavelength; more than a third of it lies between 533 and 629 nm, where this screen has nothing. Yet the cones report 51, 46 and 7 points for both when red stands at 58 %, green at 47.5 % and blue at 6 %.",
+        "caption": "Here every colour has its place, whatever its brightness. The pure colours lie along the curved edge. Three lamps mix everything inside their triangle, and nothing outside it.",
+        "every": "No screen with three lamps can show every colour, for the edge is curved and a triangle is not. Pure yellow of 580 nm lies just outside: blue would have to stand at −1.3 %. For pure blue-green of 500 nm it would be −27 % of red. The lemon and the page's other things lie inside both triangles."
+      },
+      "model": {
+        "intro": "The retina has three kinds of cones. The L cones respond best to long waves, the M cones to medium ones, the S cones to short ones. Each kind adds up what it receives and does not tell which wavelength it came from.",
+        "sum": "Light times sensitivity, added up over all wavelengths. The same holds for M and S with their own sensitivities.",
+        "metamer": "Two lights with the same three sums look the same, whatever they are made of. They are called metamers. Since lights simply add, one can work out how strongly the three lamps must shine.",
+        "three": "Three equations for three unknowns: together the lamps must stimulate each kind of cone as strongly as the thing does.",
+        "negative": "There is always a solution, but not always one that can be built: if a value comes out below zero, the colour lies outside the triangle. In the experiments of Wright and Guild, on which the colour chart rests, there was a way round: the troublesome lamp was moved to the other half, onto the colour sought.",
+        "two": "If one kind of cone is missing, two equations are left, and two lamps are enough as long as they are bright enough. Without M cones, the lemon in this model equals a green light (95 % green, 4.5 % blue). An eye with all three sees the difference: its M cones report 46 and 72 points. This is one form of colour blindness. A milder one is more common, in which no kind of cone is missing but one responds differently; it is not computed here.",
+        "sodium": "Looking the same is not being the same. Lit by two metameric lights, a thing can look different. This is shown by",
+        "shadows": "What three lamps mix on a wall is shown by"
+      },
+      "symbols": {
+        "L": "answer of the L cones, in points",
+        "P": "strength of the light at this wavelength",
+        "lbar": "sensitivity of the L cones",
+        "lambda": "wavelength",
+        "rgb": "strength of the red, green and blue lamp, 1 = full",
+        "lamp": "answers to the red lamp alone at full strength; likewise for green and blue",
+        "LMS": "answers of the three kinds of cones to the thing",
+        "answers": "answers of the three kinds of cones, in points",
+        "XYZ": "the CIE's three sums; Y = 1 for the screen's white",
+        "xy": "the colour's place in the chart"
+      },
+      "computed": {
+        "data": "For daylight we take the standard illuminant D65, for the things measured fields of a colour chart (ColorChecker, after Noboru Ohta), every 5 nm from 380 to 780 nm. No real lemon was measured. The eye is the CIE's standard observer of 1931.",
+        "cones": "This turns the CIE's three sums into the cones' answers (the matrix of Hunt, Pointer and Estévez, normalised to D65). The screen's white gives 100 three times.",
+        "place": "The place in the chart: shares instead of amounts, so the brightness drops out.",
+        "lamps": "Each lamp has a single wavelength, 630, 532 and 467 nm, as in a laser projector. We chose them so that they come within 0.002 of the primary colours of the television standard BT.2020. Ordinary screens have broader lights and a smaller triangle. The daylight on the things is 80 % as bright as the screen's white.",
+        "solve": "We solve the system of equations directly, by Cramer's rule. “Match” rounds to half a per cent, the sliders' step, and leaves dark a lamp that would have to be below zero. What differs by at most one point counts as the same; we set this limit, it is not a measured one.",
+        "left_out": "Left out: dim light, in which the rods have a say; the eye getting used to a light; what surrounds a colour. Nor are all eyes alike. What is the same for the standard observer may be a little different for you, above all with light of single wavelengths."
+      }
+    },
+    "checks": {
+      "cases": {
+        "metamer": {
+          "red_lamp": {
+            "title": "The red lamp's place: x = 0.708",
+            "setting": "Pure light of 630 nm, the red lamp at 80 %.",
+            "reads": "ITU-R BT.2020: the red primary lies at x = 0.708 and y = 0.292.",
+            "why": "Checks that our red lamp stands where the television standard wants it. A thousandth is allowed, since the standard gives three digits."
+          },
+          "green_share": {
+            "title": "Green carries 68 % of the brightness of white",
+            "setting": "White cloth, all three lamps at 100 %.",
+            "reads": "ITU-R BT.2020: brightness = 0.2627 R + 0.6780 G + 0.0593 B.",
+            "why": "Checks the lamps' strengths against the standard's weights. 2 in a thousand are allowed, since our lamps have whole nanometres and the standard rounded coordinates."
+          },
+          "lemon": {
+            "title": "The lemon is 0.59 times as bright as white",
+            "setting": "Lemon, lamps matched.",
+            "reads": "Wikipedia, ColorChecker: the yellow field has Y = 59.1, white 100.",
+            "why": "Checks the way from the measured curve to the brightness. The page gets 0.596; 2 % are allowed, since those values hold for a slightly different daylight (standard illuminant C)."
+          },
+          "white": {
+            "title": "White gives 100 points",
+            "setting": "White cloth, all three lamps at 100 %.",
+            "reads": "Wikipedia: the matrix, normalised to D65, gives S = 0.9182 Z. ITU-R BT.2020: the white D65 lies at x = 0.3127, y = 0.3290.",
+            "why": "Checks the mixture of all three lamps and the cones' scale, here the S cones'. A thousandth is allowed for the four digits of both sources.",
+            "step": "With Y = 1, Z = (1 − x − y)/y = 0.3583/0.3290 = 1.0891. Times 0.9182 times 100 gives 100.0."
+          },
+          "pure_yellow": {
+            "title": "Pure yellow: 0.63 parts of green to one of red",
+            "setting": "Pure light of 580 nm.",
+            "reads": "ITU-R BT.2020 gives the places of the three primaries and of white, the CIE the values 0.9163, 0.87 and 0.00165 at 580 nm.",
+            "why": "Checks the solution of the equations by another way, with the standard's coordinates instead of our wavelengths. That is why 5 in a thousand are allowed.",
+            "step": "The places give the formula for r and g. Put in: r = 1.263, g = 0.795, g/r = 0.630."
+          },
+          "missing_red": {
+            "title": "Pure blue-green: red below zero",
+            "setting": "Pure light of 500 nm, the lamps as near as they come.",
+            "reads": "Wikipedia: between blue and green some red must be added to the target. CIE at 500 nm: 0.0049, 0.323 and 0.272.",
+            "why": "Checks that the page recognises an impossible mixture. 2 % are allowed: our green lamp lies 0.0016 off the standard's place, and that weighs more here.",
+            "step": "The same formula: r = −0.175, g = 0.523, r/g = −0.335."
+          }
+        }
+      },
+      "symbols": {
+        "metamer_x": "place in the chart, across",
+        "metamer_sens": "the CIE's three matching values at 630 nm",
+        "metamer_Y": "brightness, white = 1",
+        "metamer_rgb": "strength of the three lamps, 1 = full",
+        "metamer_D": "daylight at this wavelength",
+        "metamer_R": "share the lemon throws back",
+        "metamer_ybar": "the CIE's matching value for brightness",
+        "metamer_S": "answer of the S cones, in points",
+        "metamer_xy": "the white's place in the chart",
+        "metamer_XYZ": "the CIE's values at this wavelength",
+        "metamer_rg": "needed strength of the red and of the green lamp"
+      }
+    }
+  }
+}

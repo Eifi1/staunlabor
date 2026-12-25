@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "gyrocompass": {
+      "at": {
+        "wheel": "Ein schweres Rad dreht sich 20 000 Mal pro Minute. Seine Achse liegt waagrecht in einem Ring, und dieser Ring kann sich frei um die Senkrechte drehen. Ein Magnet ist nirgends eingebaut.",
+        "north": "Lässt man die Achse los, wandert sie langsam zur Seite, schwingt über Norden hinaus, kommt zurück und bleibt schliesslich nach Norden gerichtet stehen.",
+        "you": "Hier wählen Sie den Ort auf der Erde und wie schnell das Rad dreht. Und Sie setzen das Ganze auf ein Fahrzeug: Dann zeigt die Achse nicht mehr genau nach Norden."
+      },
+      "view_scene": "Links das Rad von oben auf einer Windrose, seine Achse als Pfeil; rechts die Erde von der Seite mit ihrer Drehung am Ort des Rads",
+      "view_chart": "Wohin die Achse zeigt, im Lauf der Zeit: Sie schwingt um ihre Ruhelage und wird ruhiger",
+      "view_turns": "Drei Räder am selben Ort: eines steht, eines fliegt nach Norden, eines nach Westen; Pfeile zeigen die Drehung durch die Erde, die durch die Fahrt und die Summe",
+      "letters": {
+        "north": "N",
+        "east": "O",
+        "south": "S",
+        "west": "W"
+      },
+      "scene": {
+        "axle": "Achse: {{n}}",
+        "rest": "Ruhelage: {{n}}",
+        "real": "in Echtzeit",
+        "fast": "10-mal schneller"
+      },
+      "chart": {
+        "axis_time": "Zeit, Sekunden",
+        "caption": "Die Richtung der Achse seit dem Loslassen oder der letzten Änderung. Dünn, wie sie weiterschwingen wird; gestrichelt die Ruhelage."
+      },
+      "turns": {
+        "stands": "steht",
+        "to_north": "nach Norden",
+        "to_west": "nach Westen",
+        "off": "{{n}}° neben Norden",
+        "nothing": "kein Norden",
+        "caption": "Drei Räder auf 47° Breite von oben, Norden ist oben. Dünn der Beitrag der Erde, dazu der Beitrag der Fahrt; dick die Summe, nach der sich die Achse richtet. Rechts heben sich die beiden auf."
+      },
+      "play": {
+        "title": "Rad, Ort und Fahrt",
+        "hint": "Sehen Sie zu, wie die Achse nach Norden findet. Gehen Sie dann mit der Breite Richtung Pol, oder fliegen Sie mit 900 km/h.",
+        "tempo": "Uhr",
+        "tempo_real": "Echtzeit",
+        "tempo_fast": "10-mal schneller",
+        "caption": "Links das Rad von oben: der Pfeil ist die Achse, gestrichelt ihre Ruhelage, der Pfeil am Rand die Fahrt. Rechts die Erde von der Seite: dünn ihre Drehung, dick der Teil davon, der längs des Bodens liegt.",
+        "latitude": "Geografische Breite",
+        "latitude_hint": "0° ist der Äquator, 90° ein Pol, 47° die Schweiz. Auf der Südhalbkugel ist alles gleich.",
+        "speed": "Fahrt",
+        "speed_hint": "Die Marken: ein Schiff mit 20 Knoten, das sind 37 km/h, und ein Verkehrsflugzeug mit 900 km/h.",
+        "course": "Fahrtrichtung",
+        "course_hint": "0° ist Norden, 90° Osten, 180° Süden, 270° Westen.",
+        "spin": "Drehzahl des Rads",
+        "spin_hint": "20 000 Umdrehungen pro Minute machte das Rad eines Schiffskompasses von 1910.",
+        "damping": "Dämpfung",
+        "damping_hint": "Wie stark ein Dämpfer das Schwingen bremst. Bei 0 hört es nie auf.",
+        "start": "Loslassen bei",
+        "start_hint": "Wohin die Achse am Anfang zeigt: 90° ist Osten, −90° Westen.",
+        "earth_part": "Drehung, Anteil nach Norden",
+        "travel_part": "Drehung, Anteil nach Westen",
+        "error": "Neben Norden",
+        "no_north": "am Pol gibt es kein Norden",
+        "none": "nichts richtet das Rad",
+        "period": "Eine Schwingung",
+        "period_note": "klein und ungedämpft",
+        "settled": "Ruhig nach",
+        "settled_note": "auf 1° genau, ab dem Loslassen",
+        "settled_never": "nicht in 20 Minuten",
+        "moment": "Grösstes Drehmoment",
+        "status": {
+          "swings": "Die Achse schwingt noch.",
+          "forever": "Die Achse schwingt, und ohne Dämpfung hört sie nie auf.",
+          "stands": "Die Achse ist zur Ruhe gekommen.",
+          "upside": "Die Achse zeigt genau von ihrer Ruhelage weg. Dort hält sie sich wie ein Stift auf der Spitze: Der kleinste Stoss bringt sie zum Umkehren.",
+          "north": "Ihre Ruhelage ist Norden.",
+          "west": "Ihre Ruhelage liegt {{n}}° westlich von Norden. Schuld ist die Fahrt.",
+          "east": "Ihre Ruhelage liegt {{n}}° östlich von Norden. Schuld ist die Fahrt.",
+          "south": "Ihre Ruhelage ist Süden: Das Fahrzeug fährt schneller nach Westen, als sich der Boden hier nach Osten dreht.",
+          "pole": "Am Pol dreht sich der Boden nur noch um die Senkrechte. Davon spürt die waagrechte Achse nichts, und ein Norden gibt es hier nicht.",
+          "nothing": "Die Achse bleibt, wo sie ist, oder dreht sich ohne Ziel aus."
+        }
+      },
+      "model": {
+        "turn_intro": "Die Erde dreht sich in einer Stunde um 15°, und der Boden unter dem Rad dreht sich mit. Diese Drehung lässt sich in zwei Teile zerlegen. Der eine dreht den Boden um die Senkrechte, wie eine Drehscheibe. Der andere kippt ihn um eine waagrechte Linie, die nach Norden zeigt: Der östliche Horizont sinkt, der westliche steigt.",
+        "turn": "Der Teil, der längs des Bodens liegt. Am Äquator ist er die ganze Erddrehung, am Pol null.",
+        "turn_numbers": "Auf 47° Breite sind es 10.3° pro Stunde längs des Bodens und 11.0° um die Senkrechte. Weil der Ring sich um die Senkrechte frei drehen kann, geht der zweite Teil am Rad vorbei.",
+        "pull_intro": "Der erste Teil nicht: Die Aufhängung hält die Achse waagrecht und kippt sie deshalb mit dem Boden mit. Ein drehendes Rad gibt einem solchen Zwang nicht einfach nach, es weicht seitlich aus. Dabei schwenkt seine Achse auf die Achse zu, um die man es dreht, also nach Norden.",
+        "pull": "Das Drehmoment um die Senkrechte. Es ist am grössten, wenn die Achse nach Osten oder Westen zeigt, und null, wenn sie nach Norden zeigt. Zeigt sie nach Süden, ist es auch null, aber die kleinste Abweichung wächst.",
+        "pull_numbers": "Das Rad hier wiegt 4.5 kg und misst 15 cm. Auf 47° Breite ergibt das höchstens 1.4 Tausendstel Newtonmeter: so viel, wie 14 g an einem 1 cm langen Hebel. Deshalb muss die Aufhängung fast ohne Reibung sein.",
+        "gyroscope": "Wie ein drehendes Rad seitlich ausweicht, statt nachzugeben, zeigt",
+        "period_intro": "Ein Drehmoment, das mit dem Ausschlag wächst und immer zurückzieht, kennt man vom Pendel. Die Achse schwingt also um Norden hin und her.",
+        "period": "Die Dauer einer kleinen Schwingung ohne Dämpfung. Bei einer dünnen Scheibe ist das Trägheitsmoment quer zur Achse halb so gross wie das um die Achse. Masse und Grösse des Rads kürzen sich weg, nur Drehzahl und Breite bleiben.",
+        "period_numbers": "Bei 20 000 Umdrehungen pro Minute dauert eine Schwingung am Äquator 11.4 s, auf 47° Breite 13.8 s, auf 80° schon 27 s und auf 89° 86 s. Zum Pol hin wird der Zug immer schwächer.",
+        "travel_intro": "Wer auf der runden Erde fährt, dreht sich ebenfalls: Eine Fahrt nach Norden kippt den Boden nach vorn, um eine Linie von Ost nach West. Das Rad kann die beiden Drehungen nicht unterscheiden. Es richtet sich nach ihrer Summe.",
+        "travel": "So weit neben Norden kommt die Achse zur Ruhe, bei nördlicher Fahrt nach Westen hin. Im Nenner steht, wie schnell sich der Boden mit der Erde nach Osten bewegt, und dazu der östliche Teil der Fahrt.",
+        "travel_numbers": "Ein Schiff, das mit 20 Knoten nach Norden fährt, macht am Äquator einen Fehler von 1.3°, auf 47° Breite von 1.9°. Bei einem Flugzeug mit 900 km/h wären es dort 38°. Auf Schiffen rechnet man den Fehler aus Kurs, Tempo und Breite heraus.",
+        "real": "Ein wirklicher Kreiselkompass ist viel träger als das nackte Rad in dieser Rechnung. An ihm hängen Gehäuse, Schwimmer und Gewicht: Beim Schiffskompass von Anschütz aus dem Jahr 1910 dauerte eine Schwingung ohne Dämpfung am Äquator rund 61 Minuten, 334-mal so lang wie beim Rad allein. Mit seiner Dämpfung kam er, um knapp 45° ausgelenkt, in weniger als drei Stunden zur Ruhe.",
+        "foucault": "Auch dieses Pendel verrät die Drehung der Erde, aber gerade den Teil um die Senkrechte:"
+      },
+      "computed": {
+        "steps": "Ein Drehmoment, das zur Ruhelage zieht, und eine Bremse, die mit dem Tempo wächst: Daraus folgt die Bewegung der Achse Schritt für Schritt, in Schritten von höchstens einer Zwanzigstelsekunde. φ zählt dabei ab der Ruhelage.",
+        "motion": "Links die Trägheit der Achse gegen das Schwenken, rechts der Zug und die Dämpfung. Es ist die Gleichung eines gedämpften Pendels.",
+        "chosen": "Das Rad ist das des Anschütz-Kompasses von 1910, 10 Pfund schwer und 6 Zoll gross, als einfache Scheibe gerechnet. Die Dämpfung ist unsere Wahl: Der Regler gibt c geteilt durch I⊥ an. Mit 0.2 pro Sekunde steht die Achse beim Start nach rund 45 s auf 1° genau.",
+        "left_out": "Weggelassen: alles, was ausser dem Rad mitschwenkt; dass eine Schiffsachse sich beim Suchen leicht neigt, weil nur ein Gewicht sie waagrecht hält; feste Reibung im Lager, mit der die Achse irgendwo stecken bliebe; die Abplattung der Erde; und die Fehler, solange ein Fahrzeug beschleunigt oder abdreht."
+      },
+      "sweet": {
+        "trick": "Das Rad sucht nicht Norden. Es sucht die Achse, um die sein Untergrund gedreht wird, und will sich im selben Sinn drehen wie dieser. Der Untergrund dreht sich mit der Erde, und deren Achse liegt in der Nord-Süd-Richtung. Weil das Rad waagrecht bleiben muss, zeigt es so nahe zu ihr hin, wie es kann: nach Norden.",
+        "travel": "Darum lässt es sich auch täuschen. Kommt eine zweite Drehung dazu, folgt es der Summe. Wer auf 47° Breite mit 1141 km/h nach Westen fliegt, hebt die Erddrehung längs des Bodens gerade auf, und das Rad findet nichts mehr.",
+        "history": "Léon Foucault bemerkte schon im 19. Jahrhundert, dass sich ein Kreisel mit waagrechter Achse nach dem Meridian richtet. Hermann Anschütz-Kaempfe meldete 1904 einen Kreiselkompass zum Patent an; er wollte mit einem Unterseeboot zum Nordpol, und in dessen Eisenhülle taugt ein Magnetkompass nichts."
+      },
+      "symbols": {
+        "Omegah": "Drehung des Bodens um eine waagrechte Linie; unterwegs gehört die Drehung durch die Fahrt dazu",
+        "Omega": "Drehung der Erde, 7.29 · 10⁻⁵",
+        "lambda": "geografische Breite",
+        "M": "Drehmoment um die Senkrechte",
+        "I": "Trägheitsmoment des Rads um seine Achse",
+        "omega": "Winkelgeschwindigkeit des Rads",
+        "phi": "Winkel der Achse zu ihrer Ruhelage",
+        "m": "Masse des Rads, 4.54",
+        "r": "Radius des Rads, 0.0762",
+        "T": "Dauer einer kleinen Schwingung",
+        "Iperp": "Trägheitsmoment quer zur Achse, bei einer dünnen Scheibe I/2",
+        "delta": "Winkel zwischen Norden und der Ruhelage, nach Westen positiv",
+        "v": "Tempo der Fahrt",
+        "C": "Fahrtrichtung, von Norden nach Osten gezählt",
+        "R": "Radius der Erde, 6.371 · 10⁶",
+        "c": "Dämpfung"
+      }
+    },
+    "checks": {
+      "cases": {
+        "gyrocompass": {
+          "equator": {
+            "title": "Am Äquator: 11.4 s",
+            "setting": "Breite 0°, 20 000 Umdrehungen pro Minute, keine Dämpfung, losgelassen 5° neben Norden.",
+            "reads": "Die University of California rechnet für eine dünne Scheibe am Äquator 11.4 s aus, Chalmers nennt 1920 rund elf Sekunden.",
+            "why": "Prüft die laufende Rechnung: Gezählt wird, wie lange die Achse bis Norden braucht, eine Viertelschwingung. Die Quelle rechnet mit einer Umdrehung in 24 Stunden und rundet; der Kompass hier kommt auf 11.37 s."
+          },
+          "latitude": {
+            "title": "Auf 60°: 16.08 s",
+            "setting": "Breite 60°, 20 000 Umdrehungen pro Minute, sonst wie am Start.",
+            "reads": "Auf 60° Breite wirkt nur noch die Hälfte der Erddrehung. Nach der Formel bei Wikipedia dauert die Schwingung damit √2-mal so lang wie am Äquator.",
+            "why": "Prüft, dass die Breite mit ihrem Kosinus eingeht."
+          },
+          "ship": {
+            "title": "Das Schiff: 2.5° daneben",
+            "setting": "Breite 60°, Fahrt nach Norden mit 20 Knoten, 37.04 km/h.",
+            "reads": "Chalmers gibt für diese Fahrt 2.5° an, und so steht es auch in der Tabelle zum Anschütz-Kompass.",
+            "why": "Prüft den Fehler durch die Fahrt. Von Hand sind es 2.54°; die Quelle rundet."
+          },
+          "fast": {
+            "title": "Mit 150 km/h: 5° daneben",
+            "setting": "Äquator, Fahrt nach Norden mit 150 km/h.",
+            "reads": "Die deutsche Wikipedia nennt für 150 km/h einen Fehler von 5°.",
+            "why": "Prüft denselben Fehler bei einem anderen Tempo und am Äquator. Von Hand sind es 5.12°; die Quelle rundet auf ganze Grad."
+          },
+          "moment": {
+            "title": "Der Zug am Rad: 2.3 mN·m",
+            "setting": "Äquator, das Rad von 1910 mit 20 000 Umdrehungen pro Minute, die Achse nach Osten.",
+            "reads": "Chalmers gibt die Kraft in den Einheiten seiner Zeit an: 145 Gran an einem Hebel von einem Zoll. Das sind 2.34 Tausendstel Newtonmeter.",
+            "why": "Prüft das Drehmoment. Als einfache Scheibe kommt das Rad auf 2.01, 14 % weniger: Beim wirklichen Rad sitzt vermutlich mehr Masse aussen."
+          },
+          "damped": {
+            "title": "Nach einer Schwingung: 1.57°",
+            "setting": "Äquator, Dämpfung 0.2 pro Sekunde, losgelassen 5° neben Norden; gerechnet nach 11.56 s.",
+            "reads": "Mit der Dämpfung nimmt jeder Ausschlag um denselben Anteil ab.",
+            "why": "Prüft die Dämpfung in der laufenden Rechnung: aus 5° werden nach einer ganzen Schwingung 1.57°.",
+            "step": "Kleine Schwingungen einer gedämpften Achse sind ein Kosinus, dessen Ausschlag mit e hoch minus halbe Dämpfung mal Zeit schrumpft. Die Dämpfung verlängert die Schwingung ein wenig: Vom Quadrat ihres Takts geht ein Viertel des Quadrats der Dämpfung ab."
+          }
+        }
+      },
+      "symbols": {
+        "gyrocompass_T": "Dauer einer kleinen Schwingung",
+        "gyrocompass_omega": "Winkelgeschwindigkeit des Rads",
+        "gyrocompass_Omega": "Drehung der Erde",
+        "gyrocompass_lambda": "geografische Breite",
+        "gyrocompass_delta": "Winkel zwischen Norden und der Ruhelage",
+        "gyrocompass_v": "Tempo der Fahrt",
+        "gyrocompass_R": "Radius der Erde",
+        "gyrocompass_M": "grösstes Drehmoment um die Senkrechte",
+        "gyrocompass_m": "Masse des Rads",
+        "gyrocompass_r": "Radius des Rads",
+        "gyrocompass_phi": "Ausschlag nach einer Schwingung",
+        "gyrocompass_phi0": "Ausschlag am Anfang, 5°",
+        "gyrocompass_k": "Dämpfung, 0.2",
+        "gyrocompass_Td": "Dauer einer gedämpften Schwingung"
+      }
+    }
+  }
+}

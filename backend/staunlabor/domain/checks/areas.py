@@ -11,7 +11,7 @@ planets' pull and the comet's own gas. The model has the sun alone: hence the to
 the comet, up to a hundredth.
 
 There is no time loop: the page draws the browser port (``simulate/areas.ts``), held to this
-engine by ``engine-cases.json``. The expected values are the sources' numbers, worked by hand.
+engine by ``simulate/cases``. The expected values are the sources' numbers, worked by hand.
 """
 
 from __future__ import annotations

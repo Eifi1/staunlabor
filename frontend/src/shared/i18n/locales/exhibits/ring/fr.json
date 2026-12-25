@@ -1,0 +1,203 @@
+{
+  "experiments": {
+    "ring": {
+      "at": {
+        "build": "Une bobine d’où sort un long noyau de fer, dressé à la verticale. On enfile des anneaux sur le noyau : un en aluminium, un en cuivre, un fendu, et un qui sort tout juste de l’azote liquide.",
+        "press": "On appuie sur le bouton, et l’anneau d’aluminium s’élance à plus d’un mètre, l’anneau refroidi plus haut encore. L’anneau fendu ne bouge pas.",
+        "float": "Si l’on monte le courant lentement et qu’on le laisse, un anneau flotte à quelques centimètres au-dessus de la bobine."
+      },
+      "view": "La bobine avec son noyau de fer et l’anneau, jusqu’à trois mètres au-dessus de la bobine",
+      "closeup": "La bobine et l’anneau de près, avec la hauteur de flottement de l’anneau",
+      "kinds": {
+        "aluminium": "Aluminium",
+        "copper": "Cuivre",
+        "slit": "Fendu",
+        "cold": "Refroidi"
+      },
+      "play": {
+        "title": "Appuyer sur le bouton",
+        "hint": "Choisissez un anneau et appuyez sur le bouton : le courant passe pendant un cinquième de seconde. Ou laissez le courant : il monte en deux secondes, et l’anneau flotte. Au ralenti, la vue rapprochée montre les courants de la bobine et de l’anneau changer de sens : • sortant de l’image, × entrant.",
+        "ring": "Anneau",
+        "press": "Appuyer",
+        "reset": "Reposer l’anneau",
+        "hold": "Laisser le courant",
+        "hold_hint": "Le courant monte en deux secondes et reste jusqu’à ce que vous le coupiez.",
+        "waiting": "L’anneau repose sur la bobine.",
+        "flew": "Point le plus haut : {{m}} m au-dessus de la bobine.",
+        "ramping": "Le courant monte …",
+        "floating": "L’anneau flotte ; en moyenne, la poussée porte son poids à {{cm}} cm au-dessus de la bobine.",
+        "too_heavy": "La poussée ne suffit pas : l’anneau reste sur la bobine.",
+        "released": "Courant coupé : l’anneau retombe sur la bobine.",
+        "still": "L’anneau fendu ne bouge pas : aucun courant ne peut tourner autour de lui.",
+        "flight_caption": "Jusqu’à trois mètres ; en tirets, le point le plus haut depuis le dernier appui.",
+        "close_caption": "En tirets, la hauteur de flottement de cet anneau : {{cm}} cm.",
+        "close_none": "Cet anneau ne flotte pas : la poussée ne le porte nulle part.",
+        "best": "Vos sauts, anneau par anneau"
+      },
+      "scope": {
+        "coil": "Bobine",
+        "ring": "Anneau",
+        "coil_axis": "Courant dans la bobine",
+        "ring_axis": "Courant dans l’anneau",
+        "time": "Temps",
+        "caption": "Deux périodes, depuis un zéro du courant de la bobine. Le courant de l’anneau suit celui de la bobine avec {{lag}}° de retard, plus d’un quart de période.",
+        "none": "Aucun courant ne passe dans l’anneau fendu ; seule la bobine en montre un."
+      },
+      "figures": {
+        "z": "Hauteur actuelle",
+        "peak": "Point le plus haut",
+        "coil": "Courant de la bobine (eff.)",
+        "ring": "Courant de l’anneau (eff.)",
+        "mass": "Masse",
+        "resistance": "Résistance",
+        "inductance": "Inductance",
+        "lag": "Retard φ",
+        "push": "Poussée sur la bobine, en poids",
+        "float": "Hauteur de flottement",
+        "launch": "Hauteur du saut",
+        "tau": "Constante de temps L₂/R"
+      },
+      "change": {
+        "title": "Changer la tension",
+        "hint": "Avec moins de tension, moins de courant passe, et la poussée baisse avec son carré. Les valeurs valent pour l’anneau choisi plus haut.",
+        "voltage": "Tension",
+        "voltage_hint": "La tension efficace du secteur aux bornes de la bobine, 50 Hz. On suppose 230 V.",
+        "status": "{{ring}} : saute à {{m}} m et flotte à {{cm}} cm.",
+        "heavy": "{{ring}} : la poussée ne porte pas l’anneau, il reste sur la bobine.",
+        "slit": "{{ring}} : pas de courant autour de l’anneau, pas de poussée."
+      },
+      "model": {
+        "intro": "La bobine et l’anneau sont deux circuits, couplés par le noyau de fer. Le courant alternatif de la bobine envoie un flux dans le noyau et donc à travers l’anneau, dans un sens puis dans l’autre, cinquante fois par seconde. Cela fait circuler un courant autour de l’anneau, 4,4 kA dans celui en aluminium.",
+        "ring": "La tension de l’anneau vient du flux variable de la bobine, M·I₁. Contre elle se tiennent la résistance de l’anneau et sa propre inductance : son courant n’aime pas changer vite.",
+        "lag": "Le courant de l’anneau suit donc sa tension avec un retard φ : 58,9° dans l’anneau d’aluminium, 69,1° dans celui de cuivre, 86,8° dans l’anneau refroidi. La tension elle-même suit déjà le courant de la bobine avec un quart de période de retard, 90°.",
+        "force": "La force entre deux circuits. Si leurs courants vont dans le même sens, elle pointe là où le couplage M grandit ; s’ils vont en sens contraire, à l’opposé. Vers le haut, M diminue : des courants de sens contraire poussent l’anneau vers le haut.",
+        "mean": "En moyenne sur une période. Sans l’inductance de l’anneau, L₂ = 0, la poussée serait nulle : l’anneau serait repoussé pendant un quart de période et attiré pendant le suivant. Posé sur la bobine, l’anneau d’aluminium est poussé avec 57 N, 98 fois son poids ; le courant de la bobine vaut alors 14,4 A.",
+        "float": "Le flux dans le noyau diminue vers le haut, supposé ici exponentiel : d’un facteur e tous les 4 cm. La poussée baisse plus de deux fois plus vite, car M y figure deux fois, et l’anneau plus loin, la bobine tire aussi moins de courant. Là où elle porte tout juste le poids, l’anneau flotte : celui d’aluminium à 8,5 cm au-dessus de la bobine.",
+        "cold": "Refroidir abaisse la résistance : l’aluminium conduit 10,8 fois mieux à 80 K, −193 °C, qu’à 20 °C. Le courant prend alors presque un quart de période de retard, et la poussée monte à 164 fois le poids. Une fente, au contraire, rend R infinie : pas de courant, pas de poussée."
+      },
+      "symbols": {
+        "i1": "le courant dans la bobine",
+        "i2": "le courant dans l’anneau",
+        "l2": "l’inductance de l’anneau sur le noyau",
+        "r": "la résistance de l’anneau",
+        "m_mutual": "l’inductance mutuelle de la bobine et de l’anneau",
+        "t": "le temps",
+        "phi": "le retard du courant de l’anneau sur sa tension",
+        "omega": "la pulsation du secteur, 2π · 50 Hz",
+        "f": "la force sur l’anneau, vers le haut",
+        "z": "la hauteur de l’anneau au-dessus de la bobine",
+        "mean": "la force, en moyenne sur une période",
+        "i1_rms": "le courant efficace dans la bobine",
+        "k": "le couplage en haut de la bobine",
+        "l1": "l’inductance de la bobine",
+        "ell": "jusqu’où le flux monte le long du noyau",
+        "zs": "la hauteur de flottement",
+        "m": "la masse de l’anneau",
+        "g": "l’accélération de la pesanteur",
+        "rho": "la résistivité du métal",
+        "a": "le rayon moyen de l’anneau",
+        "w": "l’épaisseur de la paroi de l’anneau",
+        "h": "la hauteur de l’anneau",
+        "u": "la tension du secteur aux bornes de la bobine",
+        "r1": "la résistance de la bobine",
+        "m_prime": "la vitesse à laquelle M diminue avec la hauteur, dM/dz",
+        "v": "la vitesse de l’anneau",
+        "mu": "le frottement sur le noyau, en part du poids (supposé 2 %)"
+      },
+      "computed": {
+        "intro": "La bobine, l’anneau et le vol comme un seul système : deux équations pour les courants, deux pour l’anneau. La méthode de Runge-Kutta les résout par pas de 0,1 ms, 200 par période du secteur, dans le navigateur avec les mêmes pas.",
+        "circuits": "La tension de chaque circuit est la variation de son flux ; M varie aussi, parce que l’anneau vole.",
+        "motion": "L’anneau monte tant que la force dépasse son poids et son frottement sur le noyau ; sur la bobine, il reste posé jusqu’à ce qu’elle le fasse.",
+        "switch": "Un appui ferme l’interrupteur au sommet de la tension du secteur, où le courant de la bobine démarre sans à-coup, et l’ouvre après 0,2 s au zéro suivant du courant de la bobine. Après 30 ms, l’anneau d’aluminium est déjà à 12 cm et à 5,0 m/s. Si l’interrupteur se fermait au passage à zéro de la tension, un à-coup de courant continu s’y ajouterait, qui s’éteint avec L₁/R₁ = 30 ms : l’anneau d’aluminium volerait à 2,20 m, l’anneau refroidi à 7,48 m. Le bilan d’énergie – le secteur contre la chaleur dans la bobine et l’anneau, le champ, le vol, les atterrissages et l’interrupteur – se ferme à moins de 10⁻⁷.",
+        "build": "Les dimensions de l’exposition ne sont pas publiées et sont supposées ici : 230 V et 50 Hz à travers une bobine de 60 mH et 2 Ω, un couplage de 0,5 en haut de la bobine, des anneaux de 52 mm de diamètre extérieur, 36 mm intérieur et 20 mm de haut, en métaux purs. L’inductance de l’anneau, 0,121 µH, vaut trois fois celle d’un tel anneau dans l’air, comme Ladera et Donoso l’ont mesurée sur leur noyau en haut de la bobine. L’anneau frotte sur le noyau avec 2 % de son poids, supposé lui aussi.",
+        "left_out": "Laissés de côté : le fer est linéaire, sans saturation ni pertes – c’est justement un à-coup à l’enclenchement qu’un vrai noyau amortirait. L’inductance de l’anneau est la même à toute hauteur, et le noyau n’a pas de bout en haut : dans le modèle, l’anneau vole le long du noyau aussi haut qu’il va. De plus, le courant qui se concentre à la surface de l’anneau froid, l’échauffement de l’anneau, qui fait monter R pendant qu’il flotte, et l’air. Sans le frottement sur le noyau, l’anneau qui flotte ne se calmerait jamais : son oscillation grandirait lentement, parce que les courants suivent sa hauteur avec un instant de retard. Avec lui, l’anneau s’immobilise dès que le courant est monté ; un saut, il lui coûte 2 % de la hauteur."
+      },
+      "sweet": {
+        "lag": "L’astuce est le retard. La tension de l’anneau suit la variation du courant de la bobine, un quart de période derrière lui. Si l’anneau n’était qu’une résistance, son courant suivrait exactement ainsi : il serait repoussé pendant un quart de période et attiré pendant le suivant, rien en moyenne. Son inductance retient encore le courant, de 58,9° dans l’anneau d’aluminium : les deux courants vont désormais le plus souvent en sens contraire, et la répulsion l’emporte.",
+        "copper": "Le cuivre conduit 1,6 fois mieux que l’aluminium. Son courant prend plus de retard, 69,1°, et la bobine pousse l’anneau de cuivre avec 75 N au lieu de 57 N. Mais le cuivre est 3,3 fois plus lourd ; l’anneau pèse 198 g au lieu de 60 g. Ce n’est que 39 fois son poids au lieu de 98 : l’anneau de cuivre saute à 0,61 m, celui d’aluminium à 1,38 m.",
+        "cold": "Refroidi, le courant de l’anneau d’aluminium prend 86,8° de retard, presque un quart de période : la poussée vaut 164 fois son poids, et l’anneau saute à 2,53 m. Il ne flotte qu’un peu plus haut, à 9,1 cm au lieu de 8,5 cm : la poussée diminue si vite vers le haut qu’en avoir plus ne porte guère l’anneau plus haut."
+      },
+      "chart": {
+        "push": "Poussée moyenne, en poids",
+        "height": "Hauteur au-dessus de la bobine",
+        "weight": "Poids",
+        "caption": "L’anneau maintenu à chaque hauteur, {{v}} V. Là où une courbe croise 1, la poussée porte le poids : c’est là que l’anneau flotte. L’anneau fendu ne ressent aucune poussée."
+      }
+    },
+    "checks": {
+      "cases": {
+        "ring": {
+          "lag": {
+            "title": "Le courant de l’anneau est en retard",
+            "setting": "L’anneau d’aluminium maintenu sur la bobine, 230 V ; les courants sur dix périodes à partir de 0,4 s.",
+            "reads": "La tension de l’anneau suit le courant de la bobine avec un quart de période de retard ; dans l’anneau, de résistance R et d’inductance L₂, le courant suit sa tension avec un retard de tan⁻¹(ωL₂/R).",
+            "why": "Vérifie les deux circuits au pas de la page : à la main 148,877°, d’après les courants calculés la même valeur à 10⁻⁹ près. Sans l’inductance de l’anneau, ce serait 90°, et l’anneau resterait posé.",
+            "step": "Selon la première source, aux bornes d’une bobine la tension est en avance d’un quart de période sur le courant, la tension M·dI₁/dt que la bobine crée dans l’anneau aussi ; avec le signe moins de la loi d’induction, la tension motrice −M·dI₁/dt est en retard d’un quart de période. La deuxième donne, sans condensateur et avec X_L = ωL₂, le retard du courant derrière elle : tan⁻¹(ωL₂/R). L₂ selon la troisième : l’anneau comme un fil rond de sa section, Y = 1, trois fois sur le noyau."
+          },
+          "push": {
+            "title": "La poussée moyenne",
+            "setting": "L’anneau d’aluminium maintenu sur la bobine, 230 V ; la force en moyenne sur dix périodes à partir de 0,4 s.",
+            "reads": "En moyenne sur une période, la bobine pousse l’anneau avec ⟨F⟩ = I₁²·ω²L₂·M·(−M′)/(R² + ω²L₂²) ; le courant I₁ de la bobine vient des équations des deux circuits.",
+            "why": "Vérifie la force et le couplage au pas de la page : à la main 57,296 N, calculé la même valeur à 10⁻⁷ près. Le courant de la bobine vaut alors 14,44 A, contre 12,13 A sans anneau : l’anneau laisse passer plus de courant dans la bobine.",
+            "step": "La première source donne la force entre deux circuits, F = I_p·I_s·∂M/∂g. La deuxième, la tension de chaque circuit comme variation de son flux, λ = Σ L·i, et M = k·√(L₁L₂). En courant alternatif, cela donne U = Z₁·I₁ + jωM·I₂ et 0 = jωM·I₁ + Z₂·I₂, avec Z = R + jωL comme dans la troisième. La moyenne de i₁·i₂ est la partie réelle de I₁·I₂*, et la formule s’ensuit."
+          },
+          "float": {
+            "title": "Où l’anneau flotte",
+            "setting": "L’anneau d’aluminium, courant laissé et monté à 230 V en 2 s ; sa hauteur moyenne de 3 s à 4 s.",
+            "reads": "L’anneau flotte là où la poussée moyenne porte son poids : ⟨F⟩(z) = m·g, avec M(z) = k·√(L₁L₂)·e^(−z/ℓ).",
+            "why": "Vérifie le vol contre la formule : à la main l’anneau flotte à 8,481 cm, sur la page à 8,482 cm en moyenne, 10⁻⁴ plus haut. Il tremble à 100 Hz de quelques centièmes de millimètre, et sous la hauteur de flottement la poussée croît plus vite qu’elle ne baisse au-dessus.",
+            "step": "Avec la poussée moyenne du cas précédent, à chaque hauteur avec le courant de la bobine tiré des deux circuits, on coupe l’intervalle de 0 à 40 cm en deux jusqu’à ce que ⟨F⟩ = m·g."
+          },
+          "cold": {
+            "title": "L’aluminium froid",
+            "setting": "L’anneau refroidi : aluminium à 80 K au lieu de 20 °C.",
+            "reads": "La résistivité d’un métal pur chute fortement quand on le refroidit : la table donne pour l’aluminium 26,50 nΩ·m à 293 K et 2,45 nΩ·m à 80 K. La résistance de l’anneau baisse dans le même rapport.",
+            "why": "Vérifie les valeurs avec lesquelles la page calcule : l’anneau refroidi a 10,82 fois moins de résistance. La démonstration confirme la suite : l’anneau refroidi saute plus haut."
+          },
+          "slit": {
+            "title": "L’anneau fendu",
+            "setting": "L’anneau d’aluminium fendu, un appui sur le bouton, 230 V.",
+            "reads": "Aucun courant ne peut tourner autour d’un anneau fendu : I₂ = 0, donc pas de force non plus.",
+            "why": "Vérifie que rien ne pousse sans courant dans l’anneau : l’anneau reste à 0 m, comme l’anneau fendu de la démonstration. Seule la bobine tire du courant, 12,13 A."
+          },
+          "energy": {
+            "title": "Le bilan d’énergie",
+            "setting": "L’anneau d’aluminium, un appui sur le bouton, une seconde calculée.",
+            "reads": "Ce que fournit le secteur devient chaleur dans la bobine et l’anneau, champ des deux circuits, hauteur et vitesse de l’anneau, frottement sur le noyau et un petit reste dans l’interrupteur.",
+            "why": "Vérifie le pas de la page : le secteur fournit 65,50 J ; 62,27 J chauffent la bobine, 2,41 J l’anneau, 0,79 J portent l’anneau à 1,38 m, 28 mJ vont au frottement, 1,2 mJ restent dans l’interrupteur. Le bilan se ferme à 2 · 10⁻⁸ près.",
+            "step": "La première source donne l’énergie du champ de circuits couplés, W = ½ Σ iₘ·Lₘₙ·iₙ, pour deux circuits ½L₁I₁² + M·I₁I₂ + ½L₂I₂². Avec la force de la deuxième, le travail sur l’anneau vaut F·v = I₁I₂·M′·v, exactement la part dont le champ varie autrement quand l’anneau vole."
+          }
+        }
+      },
+      "symbols": {
+        "ring_lag": "le retard du courant de l’anneau sur celui de la bobine",
+        "ring_omega": "la pulsation, 2π · 50 Hz",
+        "ring_L2": "l’inductance de l’anneau",
+        "ring_R": "la résistance de l’anneau",
+        "ring_F": "la poussée moyenne sur l’anneau",
+        "ring_I1": "le courant efficace dans la bobine",
+        "ring_M": "l’inductance mutuelle de la bobine et de l’anneau",
+        "ring_Mp": "la variation de M avec la hauteur, dM/dz",
+        "ring_U": "la tension efficace du secteur",
+        "ring_Z1": "l’impédance de la bobine, R₁ + jωL₁",
+        "ring_Z2": "l’impédance de l’anneau, R + jωL₂",
+        "ring_zs": "la hauteur de flottement",
+        "ring_m": "la masse de l’anneau",
+        "ring_k": "le couplage en haut de la bobine",
+        "ring_L1": "l’inductance de la bobine",
+        "ring_ell": "jusqu’où le flux monte le long du noyau",
+        "ring_rho": "la résistivité",
+        "ring_I2": "le courant dans l’anneau",
+        "ring_Fi": "la force sur l’anneau",
+        "ring_mains": "la tension du secteur aux bornes de la bobine",
+        "ring_I12": "les courants dans la bobine et l’anneau",
+        "ring_t": "le temps",
+        "ring_R1": "la résistance de la bobine",
+        "ring_L12": "les inductances de la bobine et de l’anneau",
+        "ring_v": "la vitesse de l’anneau",
+        "ring_z": "la hauteur de l’anneau au-dessus de la bobine",
+        "ring_W": "ce qui se perd au frottement, aux atterrissages et dans l’interrupteur"
+      }
+    }
+  }
+}

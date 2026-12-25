@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/fireflame";
 import { ExhibitFrame } from "./exhibit-frame";
 import { FireflameComputed, FireflameModel, FireflameTrick } from "./fireflame-sections";
 import { FlameView } from "./fireflame-views";
@@ -47,6 +48,7 @@ export function FireflamePage() {
   return (
     <ExhibitFrame
       exhibit="fireflame"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.fireflame.at.mine")}</p>

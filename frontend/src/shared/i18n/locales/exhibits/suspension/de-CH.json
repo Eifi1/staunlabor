@@ -1,0 +1,152 @@
+{
+  "experiments": {
+    "suspension": {
+      "at": {
+        "rope": "Zwischen zwei gleich hohen Pfosten hängt ein Seil. Es trägt zuerst nur sich selbst, wie eine Halskette zwischen zwei Fingern.",
+        "road": "Sie hängen eine ebene Strasse daran, erst leicht, dann schwer. Das Seil ändert seine Kurve. Zwei gestrichelte Linien zeigen, zwischen welchen beiden Kurven es sich bewegt."
+      },
+      "view_scene": "Ein Seil zwischen zwei Pfosten, daran eine Strasse, dazu gestrichelt die Kettenlinie und die Parabel",
+      "view_gap": "Der Abstand zwischen Seil und Parabel, stark vergrössert",
+      "view_chart": "Der grösste Abstand der beiden Kurven, aufgetragen über dem Durchhang",
+      "play": {
+        "title": "Hängen Sie die Strasse an",
+        "hint": "Schieben Sie den ersten Regler von 0 auf 100 % und achten Sie auf den Ring am Seil. Hängen Sie das Seil danach flacher.",
+        "chain": "Kette",
+        "gate": "Golden Gate",
+        "caption": "Massstäblich, nur die Strasse und die Dicke des Seils nicht. Der Ring sitzt auf halbem Weg von der Mitte zum Pfosten. Alle drei Kurven haben dieselbe Spannweite und denselben Durchhang.",
+        "gap_caption": "Hier ist die Parabel gerade gezogen, und nur der senkrechte Abstand zu ihr ist vergrössert. In der Mitte und an den Pfosten ist er null.",
+        "road": "Anteil der Strasse am Gewicht",
+        "road_hint": "Je Meter, in der Mitte gemessen. 0 %: ein blosses Seil. 100 %: ein Seil ohne eigenes Gewicht. Golden Gate: 77 %.",
+        "sag": "Durchhang, Anteil der Spannweite",
+        "sag_hint": "Wie tief die Mitte unter den Pfostenspitzen hängt. Das Seil wird dafür verlängert oder verkürzt.",
+        "span": "Spannweite",
+        "span_hint": "Der Abstand der Pfosten. Er ändert die Grösse, nicht die Form.",
+        "load": "Gewicht je Meter",
+        "load_hint": "Seil und Strasse zusammen, in der Mitte. 0.01 kN/m ist rund ein Kilogramm je Meter. Es ändert den Zug, nicht die Form.",
+        "halfway": "Höhe am Ring, Anteil des Durchhangs",
+        "gap": "Grösster Abstand zur Parabel",
+        "middle": "Zug in der Mitte",
+        "tower": "Zug am Pfosten",
+        "weight": "Gewicht, das dazwischen hängt",
+        "times": "Zug am Pfosten durch Gewicht",
+        "length": "Länge des Seils",
+        "status": {
+          "tiny": "unter 0.1 mm",
+          "chain": "Das blosse Seil hängt in der Kettenlinie. Am Ring liegt es {{half}} % des Durchhangs über seinem tiefsten Punkt, eine Parabel läge dort bei {{quarter}} %.",
+          "parabola": "Das Seil selbst wiegt nichts, nur die Strasse: Es hängt in der Parabel, am Ring genau bei {{half}} % des Durchhangs. Ein blosses Seil hinge bis zu {{chain}} tiefer.",
+          "between": "Seil und Strasse wiegen beide: Das Seil hängt zwischen den zwei Kurven, am Ring bei {{half}} % des Durchhangs. Sein grösster Abstand zur Parabel: {{gap}}, bei einem blossen Seil {{chain}}.",
+          "flat": "So flach gespannt sind beide Kurven fast gleich, mit Strasse und ohne. Grösster Abstand eines blossen Seils zur Parabel: {{chain}}. Dafür ist der Zug gross."
+        }
+      },
+      "scene": {
+        "sizes": "{{span}} weit, {{sag}} tief",
+        "chain": "Kettenlinie",
+        "parabola": "Parabel",
+        "magnified": "Abstand zur Parabel, {{times}}-mal vergrössert",
+        "under": "Blosses Seil: {{chain}} · dieses Seil: {{rope}}"
+      },
+      "chart": {
+        "gap": "Abstand in % des Durchhangs",
+        "sag": "Durchhang in % der Spannweite",
+        "caption": "Wie weit das Seil höchstens unter der Parabel hängt: gestrichelt das blosse Seil, breit das Seil oben mit seiner Strasse, der Punkt Ihre Einstellung. Die senkrechte Linie steht beim Durchhang der Golden Gate Bridge."
+      },
+      "model": {
+        "intro": "Ein Seil kann nur längs ziehen. In der Mitte zieht es waagrecht, und dieser waagrechte Zug H ist überall im Seil gleich. Nach aussen kommt immer mehr Gewicht dazu, das nach oben gehalten werden muss. Darum wird das Seil nach aussen immer steiler.",
+        "slope": "Die Steigung des Seils an einer Stelle ist das Gewicht, das zwischen ihr und der Mitte hängt, geteilt durch den waagrechten Zug.",
+        "chain_intro": "Ein blosses Seil trägt nur sich selbst. Sein Gewicht ist gleichmässig entlang des Seils verteilt. Wo es steil hängt, steckt in einem Meter Breite mehr Seil und also mehr Gewicht. Daraus folgt die Kettenlinie:",
+        "chain": "Die Höhe über dem tiefsten Punkt folgt dem Kosinus hyperbolicus. Die Länge a sagt, wie stark das Seil gespannt ist: Ein Stück Seil dieser Länge wiegt so viel wie der Zug in der Mitte.",
+        "road_intro": "Eine ebene Strasse wiegt auf jedem Meter Breite gleich viel, egal, wie steil das Seil darüber hängt. Zählt nur ihr Gewicht, wächst die Steigung gleichmässig, und es entsteht eine Parabel:",
+        "parabola": "Die Höhe wächst mit dem Quadrat des Abstands von der Mitte. Auf halbem Weg zum Pfosten ist sie darum ein Viertel des Durchhangs.",
+        "history": "Galilei schrieb 1638, eine hängende Schnur sei nur angenähert eine Parabel, und zwar umso besser, je flacher sie hängt. Joachim Jungius bewies, dass sie keine ist; gedruckt wurde das 1669, nach seinem Tod. Die Gleichung fanden Leibniz, Huygens und Johann Bernoulli 1691.",
+        "arch": "Auf den Kopf gestellt, zeigt die Kettenlinie einem Bogen aus Stein die richtige Form:"
+      },
+      "computed": {
+        "both": "Seil und Strasse zusammen: Auf einen Meter Breite kommt das Gewicht der Strasse und das von so viel Seil, wie dort schräg liegt. Beides zusammen, geteilt durch den waagrechten Zug, ist die Zunahme der Steigung.",
+        "solved": "Diese Zeile ist aus dem Kräftegleichgewicht hergeleitet; die Quelle sagt nur, dass die Kurve zwischen Kettenlinie und Parabel liegt. Die Seite rechnet Breite, Höhe und Seillänge als Summen vom tiefsten Punkt nach aussen und sucht durch Halbieren die Steigung am Pfosten, bei der Spannweite und Durchhang stimmen. Einen Zeitschritt gibt es nicht: Das Seil ruht.",
+        "bridge": "Die Zahlen der Golden Gate Bridge stehen in einem Lehrbuchkapitel, das der Brückenbezirk veröffentlicht: 1280 m Spannweite, 144 m Durchhang, 330 kN Strasse je Meter, verteilt auf zwei Kabel, und 48.7 kN Kabel je Meter. Die Seite versteht die letzte Zahl als Gewicht eines der beiden Kabel; die 22 200 Tonnen, die der Bezirk für beide samt Hängern und Zubehör nennt, ergeben fast dasselbe.",
+        "left_out": "Weggelassen sind: dass sich das Seil dehnt und dass es steif ist, das Gewicht der Hänger, die Steifigkeit der Strasse, Wind und verschieden hohe Pfosten. Auf der Seite bleibt der Durchhang gleich, wenn die Strasse dazukommt. Eine Kette fester Länge gäbe nach: Die Kette vom Start sänke in diesem Modell von 1.60 auf 1.64 m, wenn nur noch die Strasse zählte."
+      },
+      "sweet": {
+        "answer": "Es kommt darauf an, wo das Gewicht sitzt. Liegt es gleichmässig entlang des Seils, hängt das Seil in der Kettenlinie. Liegt es gleichmässig entlang der Strasse, hängt es in der Parabel. Wiegen beide, liegt die Kurve dazwischen.",
+        "halfway": "Unterscheiden lassen sie sich mit einem Massstab. Messen Sie die Höhe auf halbem Weg zwischen Mitte und Pfosten: Die Parabel liegt dort immer bei genau einem Viertel des Durchhangs, die Kette tiefer. Bei der Kette vom Start sind es 19 %. Hängt sie flach, wird der Unterschied klein: Verlässt sie den Pfosten unter 45 Grad, liegt sie in diesem Modell höchstens 1.6 % des Durchhangs neben der Parabel.",
+        "gate": "An der Golden Gate Bridge wiegt die Strasse gut dreimal so viel wie die Kabel. In diesem Modell hängt ein Kabel darum höchstens 13 cm unter der Parabel, auf 1280 m Spannweite; ein blosses Kabel wären es 58 cm. Die wirkliche Brücke bewegt sich viel stärker: Ihre Mitte darf sich um 3.3 m senken, wenn sie voll beladen und heiss ist.",
+        "straight": "Ganz gerade wird ein Seil nie, so stark man auch zieht. Getragen wird sein Gewicht nur von der Schräge an den Enden; ein gerades Seil hätte keine. Bei einem Durchhang von 1 % der Spannweite ist der Zug schon 12.5-mal so gross wie das ganze Gewicht, bei halb so viel Durchhang wieder doppelt so gross. Für die Strasse allein gilt:",
+        "pull": "Der Zug in der Mitte wächst mit dem Quadrat der Spannweite und umgekehrt zum Durchhang. Darum sind die Türme einer langen Hängebrücke so hoch: Sie lassen dem Seil Durchhang.",
+        "capstan": "Auch hier geht es um Zug im Seil, aber mit Reibung:"
+      },
+      "symbols": {
+        "slope": "die Steigung des Seils",
+        "hanging": "das Gewicht, das zwischen der Mitte und der Stelle x hängt",
+        "H": "der waagrechte Zug, zugleich der Zug in der Mitte",
+        "y": "die Höhe über dem tiefsten Punkt",
+        "x": "der waagrechte Abstand von der Mitte",
+        "cosh": "der Kosinus hyperbolicus: das Mittel aus e^u und e^(−u)",
+        "a": "die Seillänge, die so viel wiegt wie der Zug in der Mitte",
+        "rope": "das Gewicht des Seils je Meter Seil",
+        "p": "das Gewicht der Strasse je Meter Breite",
+        "f": "der Durchhang",
+        "L": "die Spannweite",
+        "bend": "die Zunahme der Steigung je Meter Breite"
+      }
+    },
+    "checks": {
+      "cases": {
+        "suspension": {
+          "length": {
+            "title": "Eine Kette mit a = 1 m: 2.35 m lang",
+            "setting": "Pfosten 2 m auseinander, Durchhang 0.543 m, keine Strasse.",
+            "reads": "Die Länge der Kette zwischen den Pfosten.",
+            "why": "Prüft die Kettenlinie: Die Seite kennt nur Spannweite und Durchhang und muss dieselbe Länge finden wie die Formel der Quelle."
+          },
+          "hook": {
+            "title": "Der Zug am Haken einer Kette: 18.8 N",
+            "setting": "Pfosten 2 m auseinander, Durchhang 1.38 m, 10 N je Meter Kette, keine Strasse.",
+            "reads": "Der Zug der Kette am Pfosten.",
+            "why": "Prüft den Zug an der steilsten Stelle, wo er am grössten ist."
+          },
+          "halfway": {
+            "title": "Golden Gate, halber Weg zum Turm: ein Viertel",
+            "setting": "1280 m Spannweite, 143 m Durchhang wie in der Tabelle der Quelle, nur das Gewicht der Strasse.",
+            "reads": "Die Höhe des Kabels 320 m neben der Mitte, als Anteil des Durchhangs: 35.8 von 143 m.",
+            "why": "Prüft das Viertel, an dem man die Parabel erkennt. Die Höhen der Tabelle sind auf 0.1 m gerundet; daher die Toleranz."
+          },
+          "gate": {
+            "title": "Golden Gate, Zug in der Mitte: 237 MN",
+            "setting": "1280 m Spannweite, 144 m Durchhang, 165 kN Strasse je Meter und Kabel, das Kabel ohne Gewicht.",
+            "reads": "Der Zug in der Mitte eines Kabels, waagrecht.",
+            "why": "Prüft den Zug an einer wirklichen Brücke. Die Quelle rechnet mit geraden Stücken von 160 m statt mit einem glatten Kabel; daher liegt die Seite 0.8 % darunter."
+          },
+          "heavy": {
+            "title": "Golden Gate mit dem Gewicht des Kabels: 305 MN",
+            "setting": "Wie zuvor, dazu 48.7 kN Kabel je Meter: 77 % Strasse, zusammen 213.7 kN je Meter.",
+            "reads": "Der Zug in der Mitte eines Kabels, wenn auch das Kabel wiegt.",
+            "why": "Prüft die Kurve zwischen Kettenlinie und Parabel, für die es keine einfache Formel gibt, auf einem zweiten Weg.",
+            "step": "Die Quelle sagt nur, dass die Kurve dazwischen liegt. Die Handrechnung geht von der Mitte in 400 Schritten nach aussen. Auf jedem Schritt wächst die Steigung um das Gewicht von Seil und Strasse, geteilt durch den Zug. Der Zug wird so lange halbiert eingegrenzt, bis das Kabel nach 640 m genau 144 m höher ankommt."
+          },
+          "flat": {
+            "title": "Fast gerade gespannt: 12.5-mal das Gewicht",
+            "setting": "Pfosten 2 m auseinander, Durchhang 2 cm, nur das Gewicht der Strasse.",
+            "reads": "Der Zug am Pfosten, geteilt durch das ganze Gewicht.",
+            "why": "Prüft, warum ein Seil nie gerade wird: Je weniger es durchhängt, desto stärker muss es ziehen.",
+            "step": "Aus der Parabel der Quelle folgt der Zug in der Mitte: das Gewicht mal L/(8f), hier mal 2 m durch 16 cm, also 12.5. Am Pfosten kommt senkrecht das halbe Gewicht dazu. Beides zusammen gibt nach Pythagoras 12.51."
+          }
+        }
+      },
+      "symbols": {
+        "suspension_a": "die Seillänge, die so viel wiegt wie der Zug in der Mitte",
+        "suspension_L": "die Spannweite",
+        "suspension_f": "der Durchhang",
+        "suspension_H": "der waagrechte Zug, zugleich der Zug in der Mitte",
+        "suspension_p": "das Gewicht der Strasse je Meter Breite",
+        "suspension_slope": "die Steigung des Seils",
+        "suspension_bend": "die Zunahme der Steigung je Meter Breite",
+        "suspension_rope": "das Gewicht des Seils je Meter Seil",
+        "suspension_s": "die Länge des Seils",
+        "suspension_T": "der Zug am Pfosten",
+        "suspension_q_rope": "das Gewicht je Meter Seil, 10 N/m",
+        "suspension_y_half": "die Höhe auf halbem Weg zum Turm, über dem tiefsten Punkt",
+        "suspension_W": "das ganze Gewicht zwischen den Pfosten"
+      }
+    }
+  }
+}

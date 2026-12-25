@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "scale": {
+      "at": {
+        "hang": "Una cadena cuelga de un soporte sobre una balanza; su extremo inferior apenas toca el platillo. La balanza marca cero, porque el soporte sostiene toda la cadena.",
+        "fall": "El soporte la suelta. La cadena se desploma sobre sí misma y se amontona en el platillo; la lectura sube hasta que aterriza el último eslabón y luego vuelve de golpe al peso de la cadena.",
+        "question": "Deje caer la cadena, a cámara lenta si lo desea: ¿cuánto marca la balanza frente a lo que ya descansa en ella? ¿Y cae el extremo superior tan rápido como la bola que se suelta con él?"
+      },
+      "view_scene": "La cadena sobre la balanza con su montón, una bola y el visor; al lado, la lectura en el tiempo",
+      "view_trick": "La lectura repartida entre el peso del montón y el frenado de los eslabones que llegan, según la parte de la cadena en el platillo",
+      "scene": {
+        "ball": "Bola"
+      },
+      "chart": {
+        "axis_t": "Tiempo (s)",
+        "axis_w": "Pesos de la cadena",
+        "reading": "Lectura",
+        "three": "3 × montón",
+        "pile": "Montón",
+        "beyond": "hasta {{n}} veces"
+      },
+      "trick": {
+        "axis_x": "Parte de la cadena en el platillo",
+        "axis_w": "Pesos de la cadena",
+        "pile": "Peso del montón",
+        "push": "Frenado",
+        "three": "3 × montón",
+        "caption": "Lo que marca la balanza, en pesos de toda la cadena, según la parte de la cadena que ya está en el platillo: abajo el peso del montón, encima el empuje que detiene los eslabones que llegan; punteado, el triple del montón. En la cadena ideal el empuje es exactamente el doble del montón."
+      },
+      "play": {
+        "title": "Soltar",
+        "hint": "Deje caer la cadena, mejor a cámara lenta. Cualquier cambio vuelve a colgar la cadena.",
+        "length": "Longitud de la cadena",
+        "length_hint": "Del soporte al platillo. Una cadena más larga cae durante más tiempo, y la lectura sigue en el triple de lo que hay encima. Las marcas: 1 m y los 1,898 m de Hamm y Géminard.",
+        "mass": "Masa de la cadena",
+        "mass_hint": "Cambia los gramos, no la proporción: 100 g marcan 300 g al final. Las marcas: 100 g y los 29,6 g de Hamm y Géminard.",
+        "chain": "Cadena",
+        "ideal": "ideal",
+        "ball": "Cadena de bolas",
+        "caption": "A la izquierda, la cadena en su soporte sobre el platillo, su montón en el platillo, una bola que se suelta con el extremo superior y el visor de la balanza en gramos. A la derecha, la lectura en pesos de toda la cadena en el tiempo; a trazos el montón, punteado el triple del montón.",
+        "fall_tile": "Último eslabón tras",
+        "early_tile": "Antes que la bola",
+        "end_tile": "Lectura al último eslabón",
+        "weights_tile": "En pesos de la cadena",
+        "speed_tile": "Velocidad del último eslabón",
+        "half_tile": "Mitad caída: lectura entre montón",
+        "rest_tile": "Después",
+        "status": {
+          "ready": "Lista: {{length}} m de cadena, {{mass}} g; su extremo toca el platillo, la balanza marca 0 g.",
+          "falling": "En el platillo hay {{pile}} g y la balanza marca {{reading}} g: {{ratio}} veces más.",
+          "landed": "Ha aterrizado el último eslabón: la balanza marcó {{end}} g y ahora marca {{rest}} g, el peso de la cadena."
+        }
+      },
+      "model": {
+        "intro": "Primero la cadena ideal, como la presentan los libros: perfectamente flexible, inextensible, μ kilogramos por metro. Después una cadena real, tal como la midieron Hamm y Géminard (2010).",
+        "free": "La parte que cuelga cae libremente: cuando su extremo superior ha caído x, toda la cadena colgante se mueve a v, y en el platillo hay x de cadena.",
+        "push": "En un tiempo Δt llega un trozo μ·v·Δt a la velocidad v y se queda. El platillo le quita su cantidad de movimiento μ·v·Δt·v y para ello debe empujar con f = μ·v², además del peso del montón.",
+        "three": "En total la balanza marca W, el peso del montón y el empuje (Hamm y Géminard, ecuaciones 1 y 2). Como v² = 2·g·x, el empuje es exactamente el doble del montón y W el triple, en cada instante. El último eslabón aterriza tras T con W = 3·M·g; luego la lectura cae a M·g.",
+        "three_numbers": "Para la cadena de esta página, 1 m y 100 g: tras 0,226 s, la mitad del tiempo de caída, hay 25 g en el platillo y la balanza marca 75 g. El último eslabón aterriza tras 0,452 s a 4,43 m/s; la balanza marca 300 g y luego cae a 100 g.",
+        "real": "Una cadena real no se dobla tanto como se quiera. En el platillo se enrolla, y ese rizo tira de la parte que cuelga: Hamm y Géminard vieron su cadena de bolas caer más rápido que una bola de acero soltada con ella.",
+        "curl": "Del empuje μ·ẏ² que detiene los eslabones, el platillo solo da la parte γ; el resto lo da el rizo como un tirón Γ sobre la parte que cuelga (ecuación 11), que la acelera más allá de g (ecuación 5). y es lo que aún cuelga; γ = 1 es la cadena ideal.",
+        "reading": "La balanza marca el peso del montón y la parte γ del empuje (ecuación 7).",
+        "ball_numbers": "Para su cadena de bolas, 1,898 m y 29,6 g con eslabones de 4,46 mm, hallaron γ = 0,83. Aterriza tras 0,585 s, 37,1 ms antes que la bola (medido: 38 ms); la bola está entonces todavía a 21,9 cm del platillo, el 11,6 % de la cadena (medido: 12 %).",
+        "ball_reading": "La lectura empieza en 2,66 veces el montón, está en 2,90 veces con la mitad caída y supera el triple cuando el 60,5 % está en el platillo. Los 5,5 pesos de la cadena que Hamm y Géminard midieron como máximo los alcanza el modelo 3,5 ms antes del último eslabón, a 4,0 cm del platillo; en el último eslabón da 14,8 m/s y 12,7 veces, más fino de lo que nadie ha medido.",
+        "bound": "La cadena no puede empujar, así que γ ≤ 1. Tampoco puede ganar energía al caer: su energía E cambia en (γ − ½)·μ·ẏ³ (ecuación 13), así que γ ≥ ½.",
+        "bound_numbers": "Con γ = ½ se conservaría la energía, y el último eslabón aterrizaría ya tras 0,847 del tiempo de caída T. La página no ofrece ese límite: toda la energía iría a los últimos eslabones."
+      },
+      "symbols": {
+        "v": "velocidad de la cadena que cuelga, hacia abajo",
+        "g": "aceleración de la gravedad",
+        "x": "cuánto ha caído el extremo superior; esa cadena está en el platillo",
+        "f": "empuje del platillo que detiene los eslabones que llegan",
+        "mu": "masa de la cadena por metro",
+        "dt": "un tiempo breve",
+        "M": "masa de la cadena",
+        "L": "longitud de la cadena",
+        "W": "lectura de la balanza, como fuerza",
+        "T": "tiempo de caída de la cadena ideal, el de una bola",
+        "Gamma": "tirón del rizo sobre la parte que cuelga",
+        "gamma": "parte del empuje que da el platillo",
+        "y": "longitud que aún cuelga",
+        "ydot": "velocidad y aceleración del extremo superior, hacia arriba",
+        "E": "energía de la cadena",
+        "ell": "longitud de un eslabón, en la que el tirón del rizo se extingue al final",
+        "a": "exponente, 2·(1 − γ)",
+        "t": "tiempo desde que se suelta hasta que aún cuelga y"
+      },
+      "computed": {
+        "system": "Todo el modelo es una ecuación de segundo orden para lo que aún cuelga, y. En el extremo superior el tirón es nulo, y en el rizo también desaparece cuando por encima apenas queda más de un eslabón (Pantaleone 2019); la página lo deja extinguirse a lo largo de un eslabón ℓ, con la forma que Pantaleone deduce para una cadena de varillas (deducido).",
+        "equation": "Tomando y como variable, la ecuación es lineal en ẏ², una ecuación lineal de primer orden, y su solución es cerrada: la cadena de Hamm y Géminard, ℓ más larga, detenida cuando su extremo superior está a ℓ del platillo. En el último eslabón el tirón es nulo, y el platillo lo detiene solo.",
+        "time": "El tiempo se obtiene de la velocidad como una integral.",
+        "solved": "La página suma la integral con la regla de Simpson en dos tramos de 128 franjas cada uno: desde arriba en una variable que suaviza la raíz del inicio, abajo en otra que suaviza el pico en el platillo. La altura en un instante la halla por bisección. Para la cadena ideal todo es cerrado, y = L − g·t²/2. Sin la extinción, la cadena de bolas aterrizaría tras 0,9397 del tiempo de caída, 37,5 ms antes (la forma cerrada de Pantaleone).",
+        "left_out": "Se omite: los eslabones uno a uno (el platillo siente una granizada de golpes; Hamm y Géminard la amortiguaron con algodón); la forma y la altura del montón; la cantidad de movimiento del propio rizo; el muelle y la inercia de la balanza, que suavizan una balanza de cocina; el aire; el estiramiento de la cadena antes de soltarla; el retraso antes de que tire el rizo (Corbin y colaboradores); una cadena que cae desde una altura."
+      },
+      "sweet": {
+        "trick": "La balanza no solo sostiene: frena. Cada eslabón llega con la velocidad que ganó en caída libre, v² = 2·g·x, y se queda en el platillo. Cada segundo llegan μ·v kilogramos, cada uno a la velocidad v: ese es el empuje μ·v² = 2·μ·g·x, exactamente el doble del peso que ya descansa allí. Montón y empuje juntos: el triple del montón.",
+        "numbers": "La cadena de esta página: con la mitad caída, 25 g en el platillo y 50 g de empuje, 75 g en total; al final 100 g y 200 g, 300 g en total. La cadena de bolas de Hamm y Géminard cae más rápido, y hacia el final su empuje supera el doble."
+      }
+    },
+    "checks": {
+      "cases": {
+        "scale": {
+          "three_times": {
+            "title": "Media caída: el triple del montón, 0,7355 N",
+            "setting": "La cadena ideal de esta página, 1 m y 100 g, tras la mitad de su tiempo de caída, 0,2258 s.",
+            "reads": "Hamm y Géminard: la balanza marca el peso de la parte depositada y el empuje que detiene los eslabones que llegan, W = μ·g·x + μ·v²; en caída libre x = g·t²/2 y v = g·t, así que W = 3/2·μ·g²·t² = 3·w(t), en cada instante el triple del peso de lo que ya está en el platillo.",
+            "why": "Comprueba la lectura que muestra la página en ese instante frente a 3/2·μ·g²·t² a mano: 0,7355 N, 75 g para los 25 g del platillo."
+          },
+          "last_link": {
+            "title": "El último eslabón: 3·M·g, 88,8 g",
+            "setting": "La cadena de Hamm y Géminard, 1,898 m y 29,6 g, como cadena ideal.",
+            "reads": "Hamm y Géminard: tras T = √(2L/g) el último eslabón toca el platillo, la lectura alcanza 3·M·g y luego cae de inmediato a M·g. Una demostración de la Wesleyan University: cuando el extremo de la cadena golpea la balanza, esta marca el triple de la cadena en reposo.",
+            "why": "Comprueba la lectura que muestra la página en el último eslabón frente a 3·M·g a mano: 0,8708 N, 88,8 g para 29,6 g de cadena."
+          },
+          "ball_time": {
+            "title": "Su cadena de bolas: 0,940 del tiempo de caída",
+            "setting": "La cadena de bolas de Hamm y Géminard: 1,898 m, 29,6 g, eslabones de 4,46 mm, γ = 0,83.",
+            "reads": "Hamm y Géminard: ÿ = −g + (γ − 1)·ẏ²/y; con γ = 0,83 la caída dura τ ≈ 0,94 del tiempo de caída libre, 36 ms menos. Pantaleone da ese tiempo en forma cerrada (su ecuación 9, con α = 1 − γ): 0,93973.",
+            "why": "Comprueba el tiempo de caída de la página frente a la fórmula de Pantaleone a mano: 0,94042 frente a 0,93973, un 0,07 % de diferencia. Se permite medio por ciento, las dos cifras de Hamm y Géminard; la página extingue el tirón en el último eslabón, la ecuación 9 no."
+          },
+          "measured_early": {
+            "title": "Medido: 38 ms antes que la bola",
+            "setting": "La cadena de bolas de Hamm y Géminard, como antes.",
+            "reads": "Hamm y Géminard: fuera cual fuera el fondo, el extremo libre cayó más rápido de lo esperado, unos 38 ms, el 12 % de la longitud de la cadena. Su sensor de fuerza resuelve unos 2 ms.",
+            "why": "Comprueba cuánto antes aterriza la cadena de bolas de la página que la bola frente a la medida: 37,1 ms frente a 38 ms, un 2,4 % de diferencia; se permite un 5,3 %, los 2 ms del sensor."
+          },
+          "momentum": {
+            "title": "Newton para toda la cadena: 0,6160 N tras 0,5 s",
+            "setting": "La cadena de bolas de Hamm y Géminard, 0,5 s después de soltarla.",
+            "reads": "Hamm y Géminard: la cantidad de movimiento μ·y·ẏ de la parte que cae cambia por su peso y por la fuerza en el rizo, d/dt(μ·y·ẏ) = −μ·y·g + f; platillo y rizo juntos detienen los eslabones que llegan con μ·ẏ². Pantaleone: la tensión en el extremo libre siempre es nula y desaparece cuando sobre el pivote apenas queda más cadena que una bola.",
+            "why": "Comprueba la lectura de la página frente a la segunda ley de Newton para toda la cadena: la parte que cuelga se calcula con ÿ = −g − (1 − γ)·ẏ²/(y + ℓ) por Runge-Kutta en pasos de 10 µs; tras 0,5 s aún cuelgan 0,601 m a 5,68 m/s, y M·g + μ·(ẏ² + y·ÿ) = 0,6160 N, 2,12 pesos de la cadena. Deducido: la extinción a lo largo de un eslabón es la hipótesis de la página.",
+            "step": "Ninguna fuente extingue el tirón a lo largo del último eslabón. Pantaleone dice que desaparece en el extremo libre y da para una cadena de varillas la forma F = α·λ·V²/(1 + γ′·m/M) con m/M = s/z; con un eslabón ℓ en lugar de s queda Γ = (1 − γ)·μ·ẏ²·y/(y + ℓ), y llevado a la ecuación 3 de Hamm y Géminard, ÿ = −g − (1 − γ)·ẏ²/(y + ℓ)."
+          }
+        }
+      },
+      "symbols": {
+        "scale_W": "lectura de la balanza, como fuerza",
+        "scale_mu": "masa de la cadena por metro",
+        "scale_x": "cadena en el platillo",
+        "scale_v": "velocidad de la cadena que cuelga",
+        "scale_t": "tiempo desde que se suelta",
+        "scale_w": "peso de la cadena en el platillo",
+        "scale_T": "tiempo de caída libre sobre la longitud de la cadena",
+        "scale_L": "longitud de la cadena",
+        "scale_M": "masa de la cadena",
+        "scale_tf": "tiempo hasta que aterriza el último eslabón",
+        "scale_alpha": "parte del empuje que el rizo da como tirón",
+        "scale_gamma": "parte del empuje que da el platillo",
+        "scale_gammafn": "función gamma",
+        "scale_dt": "cuánto antes que una bola aterriza el último eslabón",
+        "scale_y": "longitud que aún cuelga",
+        "scale_ydot": "velocidad y aceleración del extremo superior, hacia arriba",
+        "scale_ell": "longitud de un eslabón, 4,46 mm"
+      }
+    }
+  }
+}

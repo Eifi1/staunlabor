@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "drift": {
+      "at": {
+        "flies": "Nel 1956 Peter Buri pubblicò un esperimento con 107 bottiglie di moscerini della frutta. In ognuna ne vivevano 16, otto femmine e otto maschi, e ogni moscerino portava due copie diverse di un gene per il colore degli occhi: una per il bianco, una per il rosso. Avere l’una o l’altra non lo aiuta e non gli nuoce.",
+        "play": "Dai piccoli di ogni bottiglia ne prendeva 16, così come capitavano, e dai piccoli di questi altri 16, per 19 generazioni. Qui Lei fa scorrere le generazioni e guarda che ne è della copia rossa. Decide Lei quanti moscerini vivono in una bottiglia e quanto è frequente la copia all’inizio.",
+        "end": "Dopo 19 generazioni la copia rossa era sparita da 30 delle bottiglie di Buri, e in altre 28 c’era soltanto lei. Nessuno aveva scelto nulla."
+      },
+      "view_shelf": "Lo scaffale con le 107 bottiglie, ognuna piena quanto è frequente la copia rossa",
+      "view_flies": "I moscerini della bottiglia 1 con i loro occhi",
+      "view_paths": "La quota della copia rossa in ogni bottiglia lungo le generazioni",
+      "view_both": "Le bottiglie che hanno ancora entrambe le copie lungo le generazioni, con il conteggio di Buri",
+      "view_trick": "La quota media e la mescolanza lungo venti generazioni",
+      "shelf": {
+        "generation": "Generazione {{g}}",
+        "lost": "senza rosso: {{n}}",
+        "both": "tutte e due: {{n}}",
+        "taken": "solo rosso: {{n}}"
+      },
+      "flies": {
+        "copies": "Bottiglia 1: {{k}} copie su {{m}} sono rosse"
+      },
+      "paths": {
+        "axis_generation": "generazione",
+        "axis_share": "copie rosse (%)",
+        "bottles": "bottiglie"
+      },
+      "both": {
+        "axis_bottles": "bottiglie con entrambe le copie"
+      },
+      "trick": {
+        "axis": "per cento",
+        "mean": "quota media della copia rossa",
+        "size": "mescolanza, {{n}} moscerini",
+        "caption": "Calcolato a partire dalla metà: la quota media (rosso) resta, la mescolanza (blu) cala, tanto più in fretta quanti meno sono i moscerini. Mescolanza significa: quanto spesso due copie estratte da una bottiglia sono diverse? I punti sono le 107 bottiglie di Buri con 16 moscerini, in rosso la loro quota media, in grigio la loro mescolanza.",
+        "flies": "{{n}} moscerini"
+      },
+      "play": {
+        "title": "Generazione dopo generazione",
+        "hint": "«Avvia» fa scorrere le generazioni, «Nuovi dadi» prende altri dadi, «Alla fine» prosegue finché ogni bottiglia è decisa. «Come Buri» imposta 16 moscerini e la metà. Cerchi il numero di moscerini con cui la linea tratteggiata cade sui punti di Buri.",
+        "again": "Nuovi dadi",
+        "as_buri": "Come Buri",
+        "to_end": "Alla fine",
+        "speed": "Generazioni al secondo",
+        "animals": "Moscerini per bottiglia",
+        "animals_hint": "Tanti moscerini entrano in una bottiglia a ogni generazione. Ognuno porta due copie del gene. I segni: 16, come Buri, e 9.",
+        "share": "Copia rossa all’inizio",
+        "share_hint": "La sua quota in ogni bottiglia all’inizio, arrotondata a copie intere, almeno una. Il segno: la metà, come Buri. Provi anche l’1 %.",
+        "caption_shelf": "Le 107 bottiglie: ognuna è piena quanto la quota della copia rossa. Vuota: è sparita. Piena: c’è soltanto lei. In alto a sinistra, marcata: la bottiglia 1.",
+        "caption_flies": "La bottiglia 1 da vicino. Occhi rossi: due copie rosse. Rosso chiaro: una. Bianchi: nessuna.",
+        "caption_paths": "La quota della copia rossa, una linea per bottiglia, la bottiglia 1 marcata. Blu: è sparita. Rosso: c’è soltanto lei. A destra: quante bottiglie stanno ora a quale altezza.",
+        "caption_both": "Quante bottiglie hanno ancora entrambe le copie. La linea: le Sue bottiglie. Tratteggiata: ciò che il modello si aspetta in media. I punti: il conteggio di Buri, visibile quando la copia rossa è la metà, come da lui.",
+        "generations": "gen.",
+        "takes_over_tile": "Probabilità di prendersi tutto",
+        "decided_tile": "Decisa in media dopo",
+        "decided_taken_tile": "… se si prende tutto",
+        "decided_lost_tile": "… se sparisce",
+        "both_tile": "Previsto: bottiglie con entrambe",
+        "mixed_tile": "Mescolanza ora",
+        "kept_tile": "Mescolanza persa a ogni generazione",
+        "status": {
+          "start": "In ogni bottiglia {{k}} copie su {{m}} sono rosse. Nulla è ancora deciso.",
+          "running": "Generazione {{g}}: la copia rossa è sparita da {{lost}} bottiglie, in {{taken}} c’è soltanto lei, in {{both}} ci sono entrambe.",
+          "done": "Dopo {{g}} generazioni ogni bottiglia è decisa: {{lost}} senza la copia rossa, {{taken}} soltanto con lei. Ora il caso non cambia più nulla.",
+          "capped": "Dopo {{g}} generazioni il calcolo si ferma: {{lost}} bottiglie senza la copia rossa, {{taken}} soltanto con lei, {{both}} con entrambe."
+        }
+      },
+      "model": {
+        "intro": "Il modello prende il nome da Sewall Wright e Ronald Fisher. Una bottiglia con N moscerini ha 2N copie del gene, perché ogni moscerino ne porta due. Ogni copia della generazione successiva viene estratta fra tutte quelle della precedente, ciascuna con la stessa probabilità, e poi rimessa dentro. Una copia dei genitori può quindi uscire più volte e un’altra mai. Non c’è altro, e soprattutto nessun vantaggio per uno dei colori.",
+        "draw": "Se oggi k delle 2N copie sono rosse, questa è la probabilità che nella generazione successiva lo siano j: altrettante estrazioni con probabilità x di successo. Con x = 0 e x = 1 non c’è più nulla da estrarre a sorte.",
+        "draw_numbers": "Con 16 moscerini e la metà all’inizio, solo una bottiglia su sette, il 14 %, ritrova esattamente 16 su 32 nella generazione successiva.",
+        "throw": "In media la quota resta com’è. Ma una singola bottiglia se ne scosta ogni volta di circa s, in su o in giù: meno sono i moscerini, più si scosta. E non torna indietro: la volta dopo estrae a partire dalla nuova quota.",
+        "throw_numbers": "A partire dalla metà sono 8,8 punti percentuali con 16 moscerini, 3,5 con 100.",
+        "hardy": "In una popolazione enorme s diventa trascurabile. Allora x resta uguale di generazione in generazione, e i moscerini si ripartiscono secondo la regola di Hardy e Weinberg: con due copie rosse, con una di ciascun tipo, con due bianche. Con x = ½ sono un quarto, la metà e un quarto.",
+        "mixed": "H è la mescolanza: la probabilità che due copie estratte da una bottiglia siano diverse, in media su tutte le bottiglie, H = 2x(1 − x). A ogni generazione se ne perde la parte 1/2N. È la probabilità che due copie nuove vengano dalla stessa copia dei genitori.",
+        "mixed_numbers": "Con 16 moscerini è il 3,1 % per generazione, con 9 il 5,6 %. Sembra poco, ma non smette.",
+        "takes_over": "Prima o poi tutte le copie di una bottiglia discendono da una sola di quelle iniziali. Ognuna aveva la stessa probabilità di esserlo. Perciò la probabilità che la copia rossa si prenda tutto è esattamente la sua quota iniziale.",
+        "newcomer": "Una copia nuova, nata da una mutazione, all’inizio è una sola. Fra 16 moscerini si prende tutto nel 3,1 % dei casi e ci mette in media 61 generazioni. Negli altri è di nuovo sparita in media dopo 6,5. Lo mostra anche il cursore sull’1 %.",
+        "time": "Tante generazioni occorrono in media perché la copia rossa si prenda tutto, quando ci riesce. Il tempo cresce con il numero di moscerini. Per una sola copia nuova in una grande popolazione diventa 4N.",
+        "time_numbers": "A partire dalla metà sono 44,4 generazioni con 16 moscerini, 277,3 con 100. Il caso agisce anche nelle grandi popolazioni, solo lentamente.",
+        "effective": "Le bottiglie di Buri erano più veloci del modello. Con 16 moscerini esso si aspetta che dopo 19 generazioni 82 delle 107 bottiglie abbiano ancora entrambe le copie; erano 49. Con 9 moscerini se ne aspetta 50. In una bottiglia vera alcuni moscerini hanno molti piccoli e altri nessuno. Buri stimò che di 32 copie solo 17,86 fossero efficaci, il 56 %. I biologi la chiamano dimensione effettiva della popolazione.",
+        "wild": "In natura c’è di più: selezione, nuove mutazioni, immigrati. Il caso si vede soprattutto dove una popolazione è stata piccola. Tutti i bisonti europei di oggi discendono da 12 animali e sono geneticamente molto simili. Nel modello una sola generazione di 12 animali costa appena il 4 % della mescolanza. Ma se restano 12 per 50 generazioni, se ne perde l’88 %."
+      },
+      "computed": {
+        "dice": "I dadi li tira il Suo browser. Per ogni copia di ogni bottiglia estrae un numero fra 0 e 1; se è minore di x, la nuova copia è rossa. Con 16 moscerini sono fino a 3424 lanci per generazione. I numeri vengono da un generatore con un inizio fisso: «Ricomincia» mostra ancora lo stesso corso, «Nuovi dadi» un altro.",
+        "handed_on": "La linea tratteggiata non ha bisogno di dadi. w è la parte delle bottiglie che ha k copie rosse. Ogni generazione la distribuisce su tutti i j con le probabilità P; ciò che arriva a 0 o a 2N ci resta.",
+        "times": "I tempi medi: passa una generazione, e poi occorre tanto quanto dal punto in cui si è arrivati. Questo dà un’equazione per ogni k, risolte tutte insieme per eliminazione.",
+        "times_numbers": "La formula dello sfondo calcola come se il tempo scorresse senza gradini. Le estrazioni stesse sono un po’ più veloci: 42,7 invece di 44,4 generazioni con 16 moscerini, 275,0 invece di 277,3 con 100.",
+        "source": "Il lavoro di Buri è stato letto per questa pagina. I punti stanno nelle sue tabelle 7 e 13; la mescolanza è ricalcolata dalla tabella 13. Aveva anche una seconda serie con 105 bottiglie più grandi. Lì tutto andò più lentamente: dopo 19 generazioni ne erano decise 43, 13 senza la copia rossa e 30 soltanto con lei. Con 11 moscerini il modello se ne aspetta 44.",
+        "left_out": "Tralasciati: la selezione (Buri non ne trovò una netta), nuove mutazioni, moscerini da fuori, bottiglie in cui il numero di moscerini varia, i due sessi, e che le due copie di un moscerino vengono da due genitori."
+      },
+      "sweet": {
+        "trick": "Il caso non favorisce nessun colore. Perciò, in media su tutte le bottiglie, la quota resta dov’era. Ma nella singola bottiglia nulla la riporta indietro quando si è scostata, e ai due estremi non c’è ritorno: ciò che non c’è più, nessuno lo può trasmettere. Così ogni bottiglia finisce a uno dei due estremi, tanto prima quanti meno sono i moscerini.",
+        "numbers": "Le bottiglie di Buri mostrano entrambe le cose. La loro quota media rimase fra il 46,9 e il 50,6 % per tutte le 19 generazioni. La mescolanza intanto scese dal 50 al 16,2 %. Il modello arriva al 16,9 % con 9 moscerini, al 27,4 % con 16, al 45,5 % con 100."
+      },
+      "symbols": {
+        "N": "moscerini in una bottiglia",
+        "k": "copie rosse oggi",
+        "j": "copie rosse nella generazione successiva",
+        "x": "quota delle copie rosse",
+        "Pkj": "probabilità che k copie rosse diventino j",
+        "xnext": "quota nella generazione successiva, in media",
+        "s": "di quanto di solito si scosta una bottiglia (deviazione standard)",
+        "xx": "quota dei moscerini con due copie rosse",
+        "xy": "con una di ciascun tipo",
+        "yy": "con due bianche",
+        "Hg": "mescolanza dopo g generazioni",
+        "H0": "mescolanza all’inizio",
+        "g": "numero di generazioni",
+        "Pall": "probabilità che la copia rossa si prenda tutto",
+        "x0": "quota delle copie rosse all’inizio",
+        "T": "numero medio di generazioni finché si è presa tutto",
+        "w": "parte delle bottiglie con k copie rosse nella generazione g",
+        "Tk": "numero medio di generazioni finché la bottiglia è decisa, da k copie rosse"
+      }
+    },
+    "checks": {
+      "cases": {
+        "drift": {
+          "four": {
+            "title": "Quattro copie, sedici possibilità",
+            "setting": "2 moscerini per bottiglia, metà delle copie rosse; dopo 1 generazione.",
+            "reads": "Wikipedia, su quattro batteri sopravvissuti di una grande colonia: ognuno porta la variante con probabilità ½, e ciascuna delle 16 combinazioni possibili è ugualmente probabile, 1/16.",
+            "why": "Verifica una sola estrazione. Due delle 16 combinazioni sono di un solo colore, tutte e quattro rosse o tutte e quattro bianche. In 14 su 16, l’87,5 %, ci sono ancora entrambe le copie."
+          },
+          "spread": {
+            "title": "Di quanto si allontanano le bottiglie",
+            "setting": "9 moscerini per bottiglia, metà delle copie rosse; dopo 19 generazioni.",
+            "reads": "Per la varianza della quota fra tutte le bottiglie Buri dà q₀(1 − q₀)[1 − (1 − 1/2Ne)ⁿ], secondo Wright. Con 2Ne = 18 la sua tabella 17 riporta 0,166 per la generazione 19; egli misurò 0,170.",
+            "why": "Verifica che la distribuzione sia trasmessa correttamente per 19 generazioni. La pagina calcola senza questa formula e arriva a 0,1656. La varianza segue dalla mescolanza H come ¼ − H/2. È ammessa mezza unità dell’ultima cifra della tabella."
+          },
+          "buri": {
+            "title": "49 bottiglie con entrambe le copie",
+            "setting": "9 moscerini per bottiglia, metà delle copie rosse; dopo 19 generazioni.",
+            "reads": "Buri, tabella 13: dopo 19 generazioni 30 delle sue 107 bottiglie avevano solo la copia bianca, 28 solo la rossa; ognuna era cominciata con 16 moscerini e la metà. Di 32 geni ne stima efficaci 17,86.",
+            "why": "Verifica il modello sull’esperimento stesso. Con 9 moscerini, cioè 18 copie, si aspetta 50,2 bottiglie con entrambe. Già il caso disperde un numero simile di 5,2; è ammesso il doppio, il 21 %. Con 16 moscerini sarebbero 82, ben lontano."
+          },
+          "fifth": {
+            "title": "Un quinto vince una volta su cinque",
+            "setting": "10 moscerini per bottiglia, il 20 % delle copie rosse, 4 su 20; all’inizio.",
+            "reads": "Wikipedia: senza selezione, la probabilità che una variante alla fine si prenda tutto è semplicemente la sua frequenza attuale. Esempio: con A al 20 % e a all’80 %, a prevale con l’80 %.",
+            "why": "Verifica la probabilità della pagina, che non la prende dalla quota ma la calcola dalle estrazioni: 19 equazioni, una per ogni numero di copie rosse non ancora deciso."
+          },
+          "newcomer": {
+            "title": "Una copia nuova ha bisogno di 200 generazioni",
+            "setting": "50 moscerini per bottiglia, l’1 % delle copie rosse, una su 100; all’inizio.",
+            "reads": "Wikipedia, secondo Kimura e Ohta (1969): una mutazione nuova che alla fine prevale impiega in media 4Ne generazioni.",
+            "why": "Verifica il tempo medio nel caso più raro. 4 · 50 = 200; le estrazioni stesse impiegano 196,7. La regola vale per copie rarissime e un tempo senza gradini; qui fa l’1,6 %, è ammesso il 2 %."
+          },
+          "half": {
+            "title": "Dalla metà a tutto rosso",
+            "setting": "16 moscerini per bottiglia, metà delle copie rosse; all’inizio.",
+            "reads": "Wikipedia: occorrono in media all’incirca T = −4Ne(1 − p)·ln(1 − p)/p generazioni perché una variante neutra con quota p si prenda tutto.",
+            "why": "Verifica il tempo medio nel caso di Buri. 64 · ln 2 = 44,4; le estrazioni stesse impiegano 42,7. L’approssimazione fa scorrere il tempo senza gradini, cioè poco meno di due generazioni; in una popolazione così piccola è il 3,7 %, è ammesso il 5 %."
+          }
+        }
+      },
+      "symbols": {
+        "drift_b1": "quota delle bottiglie che dopo una generazione hanno ancora entrambe le copie",
+        "drift_sigma2": "varianza della quota rossa fra tutte le bottiglie",
+        "drift_x0": "quota delle copie rosse all’inizio",
+        "drift_N": "moscerini in una bottiglia",
+        "drift_g": "numero di generazioni",
+        "drift_B19": "bottiglie che dopo 19 generazioni hanno ancora entrambe le copie",
+        "drift_b19": "la stessa cosa come quota, secondo il modello",
+        "drift_P": "probabilità che la copia rossa si prenda tutto",
+        "drift_T": "numero medio di generazioni finché si è presa tutto"
+      }
+    }
+  }
+}

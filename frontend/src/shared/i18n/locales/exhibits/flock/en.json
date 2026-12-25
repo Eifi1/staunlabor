@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "flock": {
+      "at": {
+        "roost": "In the evening starlings circle over their roost, sometimes tens of thousands of them, and the whole flock turns like a single animal. Who sets the direction?",
+        "play": "Here 400 birds fly, each in a random direction at first. Each knows a single rule: fly the way your neighbours fly on average. In doing so each errs a little. You decide how much the birds err, how far apart they are and whom they watch. “Startle” throws all directions into disorder.",
+        "real": "Whom real starlings watch was worked out from photographs by researchers in Rome: in ten flocks of up to 2600 birds it was six to seven neighbours on average, no matter how far away they flew (Ballerini and others, 2008)."
+      },
+      "view_flock": "The flock from above, beside it the mean direction",
+      "view_order": "The order of the flock in the last 400 steps",
+      "view_trick": "The order in the long run, over how much the birds err",
+      "play": {
+        "title": "One flock, one rule",
+        "hint": "Let the birds fly until they agree. Then startle them, and watch for the new common direction.",
+        "startle": "Startle",
+        "sight": "Each bird watches",
+        "sight_seven": "the seven nearest",
+        "sight_distance": "all within a circle",
+        "speed_usual": "Normal",
+        "speed_fast": "Fast",
+        "error": "Error, at most ±",
+        "error_hint": "This is how far off the mean direction a bird flies at most, to the left or to the right. At 180° only chance counts.",
+        "spacing": "Spacing of the birds",
+        "spacing_unit": "radii",
+        "spacing_hint": "The mean spacing, measured by the radius of the circle within which a bird watches others. The picture zooms along: pull the flock apart and the circle gets smaller. If each watches the seven nearest, the spacing changes nothing.",
+        "caption": "The large bird and the birds it is watching have colours of their own. Whoever flies out at one edge comes back in at the opposite one. The longer the arrow on the right, the more the flock agrees.",
+        "order_tile": "Order, right now",
+        "long_tile": "Order, in the long run",
+        "ceiling_tile": "At most, with this error",
+        "watched_tile": "The large bird watches",
+        "seen_tile": "Within the circle, spread at random",
+        "status": {
+          "still": "Nobody errs. Once all fly the same way, it stays like that. Which way it is, nobody has decided.",
+          "one": "In the long run {{order}} % order: one flock with a common direction, and nobody leads.",
+          "loose": "In the long run {{order}} % order: there is a common direction, but it wavers, and many fly differently.",
+          "groups": "In the long run {{order}} % order: the birds agree only at times, and in groups.",
+          "none": "In the long run {{order}} % order: no longer a flock. The error is stronger than the rule. Pure chance would give {{chance}} %.",
+          "apart": "Too far apart: spread at random, only {{seen}} others would be within the circle on average. In the long run {{order}} % order. At a spacing of {{spacing}} radii it would be {{close}} %."
+        }
+      },
+      "scene": {
+        "heading": "mean direction",
+        "order": "Order",
+        "percent": "{{order}} %",
+        "step": "Step {{step}}"
+      },
+      "chart": {
+        "axis_order": "Order in %",
+        "axis_steps": "Steps",
+        "now": "order of the birds",
+        "long": "mean in the long run",
+        "caption": "How far the birds agree. 100 % means that all fly exactly the same way. If each flies anywhere, 4 % are left on average."
+      },
+      "trick": {
+        "axis_error": "Error, at most ± °",
+        "axis_order": "Order in the long run in %",
+        "seven": "the seven nearest, at any spacing",
+        "distance": "all within the circle, spacing {{spacing}}",
+        "others": "other spacings",
+        "ceiling": "if all aim the same way",
+        "caption": "The dot is your setting. The farther apart the birds are, the farther to the left the line for the circle falls. The line of the seven nearest stays where it is."
+      },
+      "sweet": {
+        "nobody": "Nobody steers. Each bird only falls in with those it watches, and these with others again. If by chance a few more fly the same way in one place, this spreads from neighbour to neighbour until nearly all join in. Which direction wins is decided by chance.",
+        "error": "This works only as long as the rule is stronger than the error. If each watches the seven nearest, 91 % order is left in the long run at ±20°, 45 % at ±60° and only 13 % at ±100°. That it works at all is due to averaging: the neighbours’ errors go to the left and to the right and partly cancel.",
+        "apart": "Just as important is whom one watches. If all within a fixed circle count, a dense flock even bears more error, for there more than seven are inside the circle. But pull it apart and the birds lose sight of each other: at ±40° the order falls from 89 % to 33 %. With the seven nearest it stays at 75 %, however far apart the birds are.",
+        "real": "Ballerini and others suspect that this is why starlings watch a fixed number of neighbours: their flock keeps getting denser and looser, for instance when a falcon attacks, and must not fall apart all the same. And who begins a turn? Where nothing outside sets it off, with real starlings it is a few birds at the edge; from them it runs through the whole flock (Attanasi and others, 2014)."
+      },
+      "model": {
+        "intro": "Tamás Vicsek and others published the model in 1995, for many things that move together: flocks of birds, schools of fish, herds and bacteria. In every step all birds do the same at once.",
+        "rule": "First: add up one’s own direction and those of the birds watched, as arrows, and take the direction of the sum. Second: be off by a random angle. Third: fly straight on a little, all equally fast.",
+        "whom": "With Vicsek all within a fixed circle count. In the same model, Ballerini and others let each bird watch a fixed number of neighbours instead. For the starlings they had found 6.5 ± 0.9; here it is seven.",
+        "order": "The order is the length of the mean direction arrow. If all fly the same way it is 1, or 100 %. If the directions cancel, it is nought.",
+        "ceiling": "Even if all birds aim exactly the same way, the error makes them differ. There is no more order than that on average. At ±60° it is 83 %.",
+        "seen": "This is how many other birds are within the circle on average if all are spread at random. At a spacing of half a radius it is 12.5, at two radii only 0.8. Where the birds follow their rule they clump together, and it becomes more."
+      },
+      "computed": {
+        "system": "There is no differential equation behind this. The browser applies the rule to all 400 birds, step by step. A step lasts until each has flown a fifth of the mean spacing.",
+        "chance": "If each flies anywhere, the arrows do not cancel completely. With 400 birds 4 % order is left on average.",
+        "long": "The values in the long run are computed beforehand, each as a mean over 8000 steps. These runs begin with all directions alike, and the first 400 steps do not count. If the flock begins in disorder, as above, it may take some hundred steps to agree.",
+        "figure": "We compared with a figure of 1995, also with 400 birds and a fixed circle. At ±30° it fits well: 94 % order here, 91 % there. At ±60° our flock, with 77 %, is more orderly than the one of that time, with 69 %. A second program, written independently, comes to the same as ours; where the difference comes from we do not know.",
+        "left_out": "Left out: that birds want to keep their distance and stay together; here the closed field holds them together. Likewise height, wind, different speeds and the falcon. And whether with very many birds the order vanishes gradually or all at once was long disputed among experts; with 400 birds one cannot tell."
+      },
+      "symbols": {
+        "s": "direction of the i-th bird, as an arrow of length 1",
+        "U": "the birds it watches, and itself",
+        "R": "turn by the angle ξ",
+        "xi": "error, drawn anew in every step",
+        "a": "largest possible error",
+        "x": "place of the i-th bird, in mean spacings",
+        "v": "way flown in a step, 0.2 mean spacings",
+        "phi": "order, from 0 to 1",
+        "phimax": "order if all aim the same way",
+        "phi0": "mean order if each flies anywhere",
+        "N": "number of birds, 400",
+        "n": "other birds within the circle, on average",
+        "d": "mean spacing, measured by the radius of the circle"
+      }
+    },
+    "checks": {
+      "cases": {
+        "flock": {
+          "ceiling": {
+            "title": "Same aim, but inexact",
+            "setting": "Error ±60°; at first all fly the same way, then a single step.",
+            "reads": "The mean of the cosine over all angles from −60° to +60°.",
+            "why": "Checks how much order the error alone costs. 400 birds err at random, so the value may be 3 % off.",
+            "step": "Every angle between −a and +a is equally likely. Across the common aim the arrows cancel; along it the cosine of its error is left of each. The mean of that is sin a divided by a."
+          },
+          "chance": {
+            "title": "Nothing but chance",
+            "setting": "Error ±180°, the seven nearest.",
+            "reads": "The mean length of the sum of 400 arrows in random directions, divided by 400.",
+            "why": "Checks that no rule shines through at the largest error. The run is random; so the value may be 2 % off."
+          },
+          "calm": {
+            "title": "The figure of 1995, small error",
+            "setting": "Error ±30°, all within the circle, spacing 0.5.",
+            "reads": "Vicsek and others give the whole width of the error, that is 2a. There one reads off about 0.91.",
+            "why": "Compares the order in the long run with that of Vicsek and others. They too computed with 400 birds and a field ten circle radii wide. Read off the figure, the value is only approximate; so it may be 5 % off."
+          },
+          "loud": {
+            "title": "The figure of 1995, large error",
+            "setting": "Error ±60°, all within the circle, spacing 0.5.",
+            "reads": "From the same figure, at twice the error: about 0.69.",
+            "why": "Shows where this page departs from the figure. Our flock is more orderly than the one of 1995, and so is that of a second program, written independently; so 15 % are allowed here."
+          },
+          "seen": {
+            "title": "How many are within the circle",
+            "setting": "Spacing 0.5, all within the circle, before the first step.",
+            "reads": "399 other birds, times the circle’s share of the whole field.",
+            "why": "Checks whom a bird watches within the circle, across the edge of the field too. The places are drawn at random, so the value may be 5 % off.",
+            "step": "Every place in the field is equally likely. So the chance that any of the 399 other birds is within the circle is the circle’s share of the field."
+          },
+          "apart": {
+            "title": "Pulled apart, and nothing changes",
+            "setting": "Error ±20°, the seven nearest, spacing 2.",
+            "reads": "The order at spacing 2, divided by that at spacing 0.5, both after 60 steps.",
+            "why": "Checks that the circle plays no part with the seven nearest. Without it there is no length left by which the flock could notice how far it has been pulled apart."
+          }
+        }
+      },
+      "symbols": {
+        "flock_phi": "order, from 0 to 1",
+        "flock_a": "largest possible error",
+        "flock_N": "number of birds",
+        "flock_eta": "whole width of the error",
+        "flock_va": "order, as Vicsek and others call it",
+        "flock_n": "other birds within the circle, on average",
+        "flock_r": "radius of the circle, in mean spacings",
+        "flock_L": "side of the field, in mean spacings",
+        "flock_d": "mean spacing, measured by the radius of the circle"
+      }
+    }
+  }
+}

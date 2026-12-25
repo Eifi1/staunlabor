@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "halving": {
+      "at": {
+        "number": "Piense un número entero del 1 a un millón. La página pregunta «¿Es mayor que …?» y usted responde con sinceridad sí o no. Tras veinte preguntas como máximo, el número aparece, sin nada de suerte.",
+        "page": "También puede cambiar los papeles: la página piensa un número y usted pregunta. O la página se escabulle. Entonces no se decide por ningún número y da cada vez la respuesta que deja el mayor número posible de ellos.",
+        "history": "Veinte preguntas de sí o no son un viejo juego de salón, en Londres ya se jugaba en la década de 1780. Los ordenadores buscan igual en listas ordenadas; se llama búsqueda binaria. Con nombres, la pregunta es: ¿viene en el alfabeto después del nombre del medio?"
+      },
+      "view_line": "Recta numérica: lo que queda tras las últimas preguntas, ampliado cada vez a todo el ancho",
+      "view_stairs": "Escalera: cuántos números son aún posibles tras cada pregunta",
+      "view_tree": "Árbol de tres preguntas con ocho extremos",
+      "view_cut": "Curva: preguntas de media según dónde se corte",
+      "stairs_axis": "preguntas",
+      "cut_axis_questions": "preguntas de media",
+      "cut_axis_share": "parte inferior en tanto por ciento",
+      "play": {
+        "title": "El juego de adivinar",
+        "hint": "Piense un número y responda «Sí» o «No». «Atrás» retira la última respuesta. Si pregunta usted, ajuste con el deslizador dónde corta su pregunta. «Al medio» lo pone en la mitad.",
+        "who": "¿Quién piensa el número?",
+        "whos": {
+          "reader": "Yo",
+          "page": "La página",
+          "dodge": "La página se escabulle"
+        },
+        "yes": "Sí",
+        "no": "No",
+        "undo": "Atrás",
+        "ask": "Preguntar",
+        "half": "Al medio",
+        "restart": "Desde el principio",
+        "line_caption": "Arriba, toda la fila de números; en color, lo que queda. Debajo, las últimas preguntas: la parte en color se queda y se amplía a todo el ancho. La raya muestra dónde corta la próxima pregunta.",
+        "stairs_caption": "Números aún posibles tras cada pregunta. La escala es logarítmica: escalones de igual altura significan fracciones iguales. Los puntos muestran cómo sería partir siempre por la mitad.",
+        "numbers": "Números del 1 a",
+        "sizes": {
+          "1000000": "1 millón",
+          "1000000000": "mil millones",
+          "10000000000": "diez mil millones"
+        },
+        "share": "La página corta en el",
+        "share_hint": "Este tanto por ciento de lo que queda está por debajo del corte. El 50 % es la mitad. Un corte nuevo empieza un juego nuevo.",
+        "cut": "¿Es mayor que…?",
+        "asked": "Preguntas hechas",
+        "asked_note": "con este corte, como máximo {{most}}",
+        "asked_note_own": "por mitades, como máximo {{most}}",
+        "left": "Aún posibles",
+        "left_note": "de {{numbers}}",
+        "missing": "Faltan al menos",
+        "missing_note": "preguntas para estar seguros",
+        "facts": "Con el corte en el {{share}} %: {{average}} preguntas de media, {{most}} como máximo.",
+        "facts_own": "Partiendo por la mitad: {{average}} preguntas de media, {{most}} como máximo.",
+        "others": "Mirados uno tras otro: {{one}} de media. Si una respuesta puede ser mentira: {{lie}} preguntas, siempre que valga cualquier pregunta de sí o no.",
+        "status": {
+          "think": "Piense un número entero del 1 al {{numbers}}. ¿Es mayor que {{cut}}?",
+          "question": "Pregunta {{i}}: ¿es su número mayor que {{cut}}?",
+          "found_reader": "Su número es {{x}}. Preguntas hechas: {{i}}.",
+          "start_page": "La página ha pensado un número del 1 al {{numbers}}. ¡Pregunte!",
+          "start_dodge": "La página no se decide por ningún número del 1 al {{numbers}}. ¡Pregunte!",
+          "yes": "Sí, mayor que {{cut}}.",
+          "no": "No, no es mayor que {{cut}}.",
+          "found_page": "Encontrado: {{x}}. Preguntas hechas: {{i}}. Partiendo por la mitad bastan como máximo {{least}}.",
+          "found_dodge": "Solo {{x}} es aún posible. Preguntas hechas: {{i}}. Aquí nunca se logra con menos de {{least}}."
+        }
+      },
+      "sweet": {
+        "ways": "Una respuesta es sí o no. Dos respuestas pueden salir de cuatro maneras, tres de ocho y veinte de 1 048 576. Eso basta para dar a cada uno de un millón de números su propia serie de respuestas. Con diecinueve preguntas solo hay 524 288 series. Al menos dos números compartirían entonces una, y ninguna forma de preguntar, por lista que fuera, podría distinguirlos.",
+        "tree_caption": "Tres preguntas tienen ocho extremos; con ellas no se distinguen más de ocho números. Con no se sigue a la izquierda, con sí a la derecha. Grueso: el camino al 6.",
+        "double": "Por eso el número de preguntas crece tan despacio. El doble de números cuesta una sola pregunta más; mil veces más números, diez como máximo. Para mil son diez, para un millón veinte, para mil millones treinta. Entre todas las personas de la Tierra, unos 8300 millones, se podría encontrar a cualquiera con 33 preguntas.",
+        "cut": "No hace falta acertar exactamente en la mitad. Quien corta siempre en un tercio necesita de media algo más de dos preguntas adicionales; en un cuarto, casi cinco. Sale caro cuando se adivina en vez de cortar. «¿Es el 7?» casi nunca acierta, y un no descarta un único número.",
+        "cut_caption": "Preguntas de media hasta encontrar uno de un millón de números, según el tanto por ciento que queda por debajo del corte. Alrededor de la mitad la curva es plana."
+      },
+      "model": {
+        "intro": "Lo que aún es posible es siempre un tramo de la fila de números sin huecos. La pregunta «¿mayor que m?» lo corta en dos partes, y la respuesta conserva una. Partiendo por la mitad, de un millón quedan tras diez preguntas como máximo 977 números, y tras veinte, uno.",
+        "least": "Con q preguntas hay 2 elevado a q series de respuestas, y cada una lleva a un número como máximo. Así que debe haber al menos tantas series como números. Partir por la mitad se conforma con la menor cantidad de preguntas que lo cumple, el logaritmo binario redondeado hacia arriba.",
+        "average": "No todos los números necesitan las veinte preguntas: 48 576 ya se encuentran tras diecinueve. De media, en todo el millón, son 19,95.",
+        "one": "Quien recorre una lista entrada por entrada mira de media la mitad. A una mirada por segundo, con un millón se tarda casi seis días. Veinte miradas duran veinte segundos.",
+        "sorted": "Partir por la mitad solo funciona si hay un orden. En una lista desordenada, el nombre del medio no dice nada sobre dónde está el buscado. Ordenar tiene su precio: quien ordena un millón de nombres solo comparando necesita en el peor caso al menos 18,5 millones de comparaciones. Para una sola búsqueda no compensa, solo a partir de unas cuarenta.",
+        "share": "Con un corte desigual, cada respuesta dice de media menos de un bit, a saber, H(p). En un cuarto son 0,81 bits, y la aproximación da 24,6 preguntas para un millón. La página cuenta con exactitud y llega a 24,8.",
+        "lie": "Si una de las q respuestas puede ser mentira, a cada número le corresponden q + 1 series de respuestas: una sin mentira y q con una. Para un millón, 24 preguntas no bastan entonces, pues 25 millones es más que 2²⁴ = 16 777 216. Con 25 salen las cuentas: 26 millones es menos que 2²⁵ = 33 554 432.",
+        "ulam": "La pregunta por el número y la única mentira es de Stanisław Ulam. Que 25 preguntas también bastan lo demostró Andrzej Pelc en 1987, aunque con preguntas de cualquier tipo, como «¿Es uno de estos?». Su condición es exactamente esta desigualdad si n es par, y algo más estricta si es impar."
+      },
+      "computed": {
+        "steps": "La página solo recuerda dos números: el menor, a, y el mayor, b, que aún son posibles. De ellos sale la próxima pregunta. Un sí convierte m + 1 en el nuevo a, un no convierte m en el nuevo b. Cuando a y b son iguales, el número está encontrado.",
+        "cut": "La parte inferior recibe la fracción p de lo que queda, redondeada hacia abajo, pero al menos un número. Al partir por la mitad, p = 0,5.",
+        "sum": "Para la media, la página suma las preguntas de los n números. La primera pregunta afecta a todos; después se sigue igual en la parte inferior y en la superior. Con un solo número ya no hay nada que preguntar: S(1) = 0.",
+        "dodge": "Cuando la página se escabulle, conserva tras cada pregunta la parte mayor. No es mentira: cada una de sus respuestas es cierta para todos los números que quedan. Contra ella la suerte no ayuda. Con un millón nunca se acaba antes de la vigésima pregunta.",
+        "binary": "Si hay exactamente 16 números, u otra potencia de dos, las respuestas al partir por la mitad escriben el número menos uno en binario, con 1 para sí y 0 para no. Veinte respuestas son veinte bits.",
+        "bug": "Con lo sencillo que es el método, es fácil equivocarse. En 2006 el informático Joshua Bloch contó un error en la búsqueda binaria que había escrito para el lenguaje de programación Java y que llevaba allí unos nueve años. Con unos mil millones de entradas o más, la suma de dos posiciones, de la que sale la mitad, podía resultar demasiado grande para su espacio en la memoria.",
+        "left_out": "Se deja fuera que en una lista se puede dar antes con el nombre buscado; eso ahorra de media más o menos una mirada. Quien abre un diccionario casi al final para una palabra con Z aprovecha aún más y estima el lugar. Con entradas repartidas por igual, esta búsqueda por interpolación necesita de media todavía menos miradas."
+      },
+      "symbols": {
+        "q": "número de preguntas que basta con seguridad",
+        "n": "número de posibilidades al principio",
+        "mean": "preguntas de media sobre todos los números",
+        "looks": "entradas que se miran de media",
+        "p": "fracción de la parte inferior en lo que queda",
+        "bits": "información media de una respuesta, en bits",
+        "q_lie": "número de preguntas si como máximo una respuesta es mentira",
+        "m": "número que nombra la pregunta",
+        "ab": "menor y mayor número aún posible",
+        "sum": "preguntas de los n números sumadas",
+        "u": "números de la parte inferior"
+      }
+    },
+    "checks": {
+      "cases": {
+        "halving": {
+          "million": {
+            "title": "Veinte para un millón",
+            "setting": "Un millón de números, cortados por la mitad.",
+            "reads": "Veinte preguntas distinguen 2²⁰ = 1 048 576 cosas, diecinueve solo 524 288 (Wikipedia).",
+            "why": "Comprueba cuántas preguntas necesita la página como máximo: a mano se duplica hasta llegar al millón."
+          },
+          "average": {
+            "title": "De media 19,95",
+            "setting": "Un millón de números, cortados por la mitad.",
+            "reads": "Una búsqueda entre 999 999 entradas que acaba en un hueco necesita de media 19 + 2 − 2²⁰/10⁶ = 19,951424 pasos (Wikipedia, según Knuth).",
+            "why": "Comprueba la media sobre todos los números: una lista de 999 999 entradas tiene exactamente un millón de huecos, uno para cada número."
+          },
+          "one": {
+            "title": "Uno tras otro",
+            "setting": "Un millón de números.",
+            "reads": "Si todas las entradas son igual de probables, se miran de media (n + 1)/2: 500 000,5 (Wikipedia).",
+            "why": "Comprueba el número con el que se puede medir el partir por la mitad."
+          },
+          "quarter": {
+            "title": "Cortado en un cuarto",
+            "setting": "Un millón de números, cortados en el 25 %.",
+            "reads": "Una respuesta aporta de media H(1/4) = 0,811 bits (Wikipedia), hacen falta log₂ 10⁶ = 19,93 bits: 24,57 preguntas.",
+            "why": "Comprueba el recuento de la página con un razonamiento muy distinto. Se admite un 2 %, porque la aproximación no conoce números enteros: al final, un resto pequeño no se puede partir exactamente en la proporción 1 a 3.",
+            "step": "La fuente solo da H(p). Dividir los bits necesarios entre los bits por respuesta es exacto solo si cada corte sale justo."
+          },
+          "dodge": {
+            "title": "Quien se escabulle aguanta treinta preguntas",
+            "setting": "Mil millones de números, la página se escabulle, siempre se corta por la mitad, hasta el final.",
+            "reads": "Quien responde no tiene que decidirse antes (Osthus y Watkinson). 29 preguntas solo dan 2²⁹ = 536 870 912 series de respuestas, menos de mil millones. Hacen falta 30 para que alcancen: 2³⁰ = 1 073 741 824.",
+            "why": "Comprueba el juego mismo, pregunta a pregunta, y no solo la fórmula.",
+            "step": "La fuente describe la respuesta escurridiza para el juego con una mentira. Sin mentira queda tras cada respuesta al menos la mitad, así que hacen falta al menos tantas preguntas como veces hay que duplicar desde 1."
+          },
+          "lie": {
+            "title": "Una mentira cuesta cinco preguntas",
+            "setting": "Un millón de números.",
+            "reads": "Si n es par, es el menor número q con n ≤ 2^q/(q + 1); para un millón, 25 (teorema de Pelc, según Osthus y Watkinson).",
+            "why": "Comprueba el número que da la página para como máximo una respuesta falsa."
+          }
+        }
+      },
+      "symbols": {
+        "halving_q": "número de preguntas que basta con seguridad",
+        "halving_mean": "preguntas de media sobre todos los números",
+        "halving_looks": "entradas que se miran de media",
+        "halving_bits": "información media de una respuesta, en bits",
+        "halving_share": "fracción de la parte inferior, aquí 1/4"
+      }
+    }
+  }
+}

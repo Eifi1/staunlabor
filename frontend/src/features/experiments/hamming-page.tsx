@@ -9,6 +9,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/hamming";
 import { ExhibitFrame } from "./exhibit-frame";
 import { ChanceChart, LineView } from "./hamming-line-views";
 import { HammingComputed, HammingModel, HammingTrick } from "./hamming-sections";
@@ -88,6 +89,7 @@ export function HammingPage() {
   return (
     <ExhibitFrame
       exhibit="hamming"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.hamming.at.circles")}</p>

@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "samegrey": {
+      "at": {
+        "patches": "Deux rectangles gris, l’un sur fond sombre, l’autre sur fond clair. Sur le fond clair, le rectangle paraît le plus souvent plus foncé. Couvrez tout ce qui les entoure : les deux ont exactement le même gris.",
+        "match": "Quelle est la différence pour vous ? Réglez le rectangle de droite jusqu’à ce que les deux paraissent pareils. Alors seulement la page dit ce qu’il y avait à gauche. Votre réglage reste sur la page ; rien n’est enregistré ni envoyé.",
+        "history": "Goethe écrivit en 1810 que le gris paraît bien plus clair sur le noir que sur le blanc. En 1979, Michael White décrivit des morceaux gris dans des bandes noires et blanches. Eux aussi paraissent différents, mais pas comme le voudrait l’explication simple."
+      },
+      "view_grounds": "Deux rectangles gris, celui de gauche sur fond sombre, celui de droite sur fond clair",
+      "view_stripes": "Deux rectangles gris dans des bandes, celui de gauche dans une sombre, celui de droite dans une claire",
+      "view_covered": "Une feuille couvre tout sauf les deux rectangles et une languette qui les relie",
+      "view_ramp": "Tous les gris du noir au blanc, avec les deux rectangles et le gris que le filtre demande à droite",
+      "ramp": {
+        "left": "gauche {{n}}",
+        "right": "droite {{n}}",
+        "filter": "le filtre demande {{n}} à droite",
+        "caption": "De 0, noir, à 255, blanc. La ligne en tirets : aussi clair devrait être le rectangle de droite pour que le filtre simple juge les deux pareils."
+      },
+      "chart": {
+        "grounds": "deux fonds",
+        "stripes": "bandes",
+        "shift": "demandé à droite, degrés de clarté en plus",
+        "spread": "largeur de l’entourage en largeurs de rectangle",
+        "caption": "Ce que le filtre des valeurs de départ demande à droite, selon la largeur de son entourage. Au-dessus de zéro : plus clair à droite, comme la plupart le voient. Au-dessous : plus foncé, donc l’inverse."
+      },
+      "play": {
+        "title": "Pareils ou non ?",
+        "hint": "Vous voyez deux fois le même gris. Dans une nouvelle manche, un gris inconnu se trouve à gauche : accordez celui de droite, puis appuyez sur « Pareil ».",
+        "round": "Nouvelle manche",
+        "match": "Pareil",
+        "cover": "Couvrir",
+        "uncover": "Découvrir",
+        "equal": "Égaler",
+        "scene": "Les rectangles se trouvent",
+        "scene_grounds": "sur deux fonds",
+        "scene_stripes": "dans des bandes",
+        "caption_grounds": "Derrière les rectangles, il n’y a que le fond, sombre et clair. Rien ne bouge, et rien ne diffère dans les rectangles eux-mêmes tant que les nombres sont égaux.",
+        "caption_stripes": "Le rectangle de gauche est un morceau de bande sombre, celui de droite un morceau de bande claire. De part et d’autre de chacun se trouvent des bandes de l’autre sorte.",
+        "right": "Rectangle de droite",
+        "right_hint": "La valeur de gris telle que la page l’envoie à l’écran : 0 est noir, 255 blanc.",
+        "dark": "Fond sombre",
+        "light": "Fond clair",
+        "height": "Hauteur des rectangles",
+        "height_hint": "En largeurs de bande. Ne compte que dans les bandes.",
+        "weight": "Poids de l’entourage",
+        "weight_hint": "Combien l’entourage compte dans le filtre, comparé au centre. 9,2 % donnent la différence que Gilchrist a mesurée en 1988 avec du papier gris.",
+        "spread": "Largeur de l’entourage",
+        "spread_hint": "En largeurs de rectangle : jusqu’où le filtre regarde encore autour du centre. La valeur de départ 1 est supposée.",
+        "left_tile": "Gauche",
+        "right_tile": "Droite",
+        "difference_tile": "Différence",
+        "difference_note": "degrés de clarté, droite moins gauche ; 0 est noir, 100 blanc",
+        "filter_tile": "Le filtre demande à droite",
+        "filter_lighter": "{{d}} degrés plus clair qu’à gauche",
+        "filter_darker": "{{d}} degrés plus foncé qu’à gauche",
+        "filter_none": "autant qu’à gauche",
+        "beyond": "n’existe pas, au-delà du noir ou du blanc",
+        "later": "seulement après la manche",
+        "status": {
+          "matching": "À gauche se trouve un gris que vous ne connaissez pas encore. Déplacez celui de droite jusqu’à ce que les deux paraissent pareils, puis appuyez sur « Pareil ».",
+          "open_same": "Les deux rectangles ont la valeur de gris {{left}}. À la plupart, celui de gauche paraît plus clair.",
+          "open_lighter": "Gauche {{left}}, droite {{right}} : celui de droite est plus clair de {{d}} degrés.",
+          "open_darker": "Gauche {{left}}, droite {{right}} : celui de droite est plus foncé de {{d}} degrés.",
+          "covered_same": "Tout autour est couvert. Les deux rectangles ont la valeur de gris {{left}}, et la languette entre eux n’a pas de couture.",
+          "covered_lighter": "Tout autour est couvert : gauche {{left}}, droite {{right}}, plus clair de {{d}} degrés. Il y a un bord au milieu de la languette.",
+          "covered_darker": "Tout autour est couvert : gauche {{left}}, droite {{right}}, plus foncé de {{d}} degrés. Il y a un bord au milieu de la languette.",
+          "judged_same": "En plein dans le mille : les deux à {{left}}. Cette fois, l’entourage ne vous a pas trompé.",
+          "judged_lighter": "À gauche il y avait {{left}}, vous avez réglé la droite sur {{right}}. Il a fallu {{d}} degrés plus clair pour que cela vous paraisse pareil.",
+          "judged_darker": "À gauche il y avait {{left}}, vous avez réglé la droite sur {{right}}. Il a fallu {{d}} degrés plus foncé pour que cela vous paraisse pareil.",
+          "weight": "Le filtre simple y arriverait avec un entourage qui compte {{w}} % du centre.",
+          "no_weight": "Le filtre simple n’arrive à cette différence avec aucun poids de son entourage."
+        }
+      },
+      "model": {
+        "intro": "L’explication simple : l’œil ne transmet pas la lumière elle-même, mais sa comparaison avec ce qui l’entoure. Une cellule compte la lumière dans un petit centre et en retire une part de ce qui se trouve autour. Sur fond clair, on retire davantage, et le même gris arrive plus foncé. La page en fait un modèle avec un seul filtre rond.",
+        "filter": "La réponse de la cellule : la clarté au milieu du rectangle, moins une part de la clarté moyenne de l’entourage. Ce qui est plus loin compte moins dans la moyenne, selon une courbe en cloche.",
+        "grounds": "L’entourage sur un fond : une partie en est encore le rectangle lui-même, le reste est le fond. Plus l’entourage est large, moins le rectangle y pèse.",
+        "match": "D’autant plus clair doit être le rectangle de droite pour que la cellule réponde pareil aux deux. Le signe est dans k : I pour les deux fonds, II pour les bandes.",
+        "numbers": "Avec les valeurs de départ, le filtre demande sur les deux fonds 6,4 degrés de plus à droite, soit 144 au lieu de 128. Dans les bandes, il demande 1,9 degré de moins, 123 au lieu de 128.",
+        "flanks": "Pourquoi cela s’inverse dans les bandes : en haut et en bas, le rectangle touche sa propre sorte de bande, à gauche et à droite l’autre. Si le rectangle est au moins aussi haut que large, les flancs comptent toujours davantage dans le modèle. Le rectangle de gauche se trouve alors surtout à côté de clair, et le filtre le prend pour le plus foncé.",
+        "weight": "Le poids de 9,2 % n’a pas été mesuré sur une cellule ; il est choisi pour que les valeurs de départ donnent une différence mesurée. En 1988, Alan Gilchrist montra à 39 étudiants des carrés gris égaux sur du noir et sur du blanc. En moyenne, leurs jugements étaient distants de 0,64 unité Munsell, soit 6,4 degrés. Ses fonds et ses rectangles n’étaient pas ceux d’ici.",
+        "fails": "Où le modèle échoue : on voit le plus souvent plus clair le rectangle de la bande sombre, le filtre le prend pour plus foncé. Et quand les deux rectangles étaient plus clairs que les deux fonds, les observateurs de Gilchrist ne trouvèrent en moyenne aucune différence ; le filtre en a une là aussi. Des modèles à nombreux filtres de tailles et de directions différentes, équilibrés entre eux, viennent à bout des bandes de White."
+      },
+      "symbols": {
+        "E": "réponse de la cellule",
+        "g": "clarté du rectangle, de 0 à 100",
+        "w": "poids de l’entourage, de 0 à 1",
+        "M": "clarté moyenne de l’entourage",
+        "P": "part du rectangle lui-même dans l’entourage",
+        "U": "clarté du fond",
+        "s": "largeur de la courbe en cloche",
+        "widths": "largeurs de rectangle",
+        "erf": "fonction d’erreur : part d’une courbe en cloche jusqu’à une limite",
+        "D": "de combien le rectangle de droite doit être plus clair",
+        "ULD": "clarté du fond ou de la bande, claire et sombre",
+        "k": "dans quel sens et avec quelle force pousse ce qui entoure, sur les fonds et dans les bandes",
+        "A": "part des bandes de la même sorte dans l’entourage, rectangle compris",
+        "ends": "bandes de sa sorte, sans le rectangle",
+        "sides": "bandes de l’autre sorte",
+        "Y": "lumière comparée à celle du blanc",
+        "n": "valeur de gris, de 0 à 255"
+      },
+      "computed": {
+        "system": "Rien ne bouge ici, il n’y a donc pas d’équation dans le temps à résoudre. D’abord, chaque valeur de gris devient une clarté, qui monte à peu près régulièrement pour l’œil.",
+        "lightness": "De la valeur de gris à la lumière mène la courbe convenue pour les écrans (sRGB), de la lumière à la clarté la formule de la Commission internationale de l’éclairage. Près du noir, des morceaux droits remplacent les puissances. 128 ne donne que 22 % de la lumière du blanc, mais la clarté 53,6.",
+        "solved": "Morceaux gris, fonds et bandes sont des rectangles. La part d’une courbe en cloche sur un rectangle est le produit de deux fonctions d’erreur ; il y a donc une formule fermée pour tout. Dans le calcul, les fonds et les bandes se poursuivent sans fin.",
+        "left_out": "Laissé de côté : que l’œil a de nombreux filtres de tailles différentes ; ce que le cerveau fait des ombres, des couches et de ce qui va ensemble ; où vous regardez à ce moment. Des nombres égaux ne donnent une lumière égale que si l’écran est partout aussi clair. Vus de biais, certains ne le sont pas."
+      },
+      "sweet": {
+        "trick": "Le truc : l’œil n’est pas un photomètre, il compare. Si, dans le modèle, l’entourage comptait autant que le centre, il ne resterait que la différence avec le fond : un rectangle sur le fond clair devrait être plus clair de toute la distance entre les fonds, 80 degrés. Mesurés, il y en a environ 6. Selon ce modèle, nous voyons donc beaucoup de la lumière elle-même et un peu de la comparaison.",
+        "stripes": "Dans les bandes, cela ne suffit pas. Le rectangle de gauche y est entre des bandes claires et devrait, selon cette explication, paraître plus foncé. La plupart le voient plus clair. Tant que le rectangle est au moins aussi haut que large, le filtre rond indique ici le mauvais sens pour toute largeur de son entourage. Ce qui manque est débattu : des filtres orientés, ou un cerveau qui démêle quelle bande va avec quel rectangle."
+      }
+    },
+    "checks": {
+      "cases": {
+        "samegrey": {
+          "middle": {
+            "title": "Gris moyen : clarté 50",
+            "setting": "Les deux rectangles à 119, sinon les valeurs de départ.",
+            "reads": "Un carton qui renvoie (33/58)³ de la lumière, environ 18 %, a la clarté 50. La valeur de gris la plus proche est 119.",
+            "why": "Vérifie le chemin de la valeur de gris à la clarté en passant par la lumière. La page donne 50,03, car les valeurs de gris sont des nombres entiers."
+          },
+          "gilchrist": {
+            "title": "Gilchrist 1988 : 6,4 degrés",
+            "setting": "Les valeurs de départ de la page.",
+            "reads": "0,64 unité Munsell entre des carrés gris égaux sur du noir et sur du blanc ; une unité vaut dix degrés.",
+            "why": "Vérifie que le poids de l’entourage donne bien cette mesure. Le poids a été choisi pour cela ; ce n’est pas une preuve du filtre."
+          },
+          "grounds": {
+            "title": "Deux fonds, entourage étroit : 4,12 degrés",
+            "setting": "Largeur de l’entourage 0,5, sinon les valeurs de départ.",
+            "reads": "Le rectangle s’étend exactement à un écart-type de chaque côté. Jusque-là se trouvent 68,27 % d’une courbe en cloche.",
+            "why": "Vérifie par la règle bien connue la part du rectangle dans son propre entourage.",
+            "step": "P = 0,6827² = 0,466. Les deux rectangles doivent recevoir la même réponse : g + D − w(P(g + D) + (1 − P)·95,5) = g − w(P·g + (1 − P)·15,2), résolu pour D."
+          },
+          "stripes": {
+            "title": "Bandes : 2,2 degrés dans l’autre sens",
+            "setting": "Dans les bandes, largeur de l’entourage 0,5, sinon les valeurs de départ.",
+            "reads": "Les bandes suivantes de la même sorte ne commencent qu’à trois écarts-types. Presque tout ce qui compte, c’est le rectangle et ses flancs.",
+            "why": "Vérifie que le filtre simple juge les bandes de White à l’envers, comme l’ont trouvé Yu, Yamauchi et Choe.",
+            "step": "En largeur, le rectangle tient dans un écart-type, en hauteur dans deux : P = 0,6827 · 0,9545. Bandes de sa sorte : A = 0,6827 + (1 − 0,9973). Cela donne 2A − 1 − P = −0,281."
+          },
+          "whole": {
+            "title": "Plein poids : seule la différence compte",
+            "setting": "Poids de l’entourage 100 %, fonds 110 et 150, sinon les valeurs de départ.",
+            "reads": "Si l’entourage compte autant que le centre, un gris uniforme donne zéro. La réponse est alors un multiple de rectangle moins fond.",
+            "why": "Vérifie le cas limite où l’œil ne fait plus que comparer. Le rectangle de droite doit alors être plus clair de toute la distance entre les fonds, quelle que soit la largeur de l’entourage.",
+            "step": "Avec w = 1, il reste E = (1 − P)(g − U). La même réponse veut dire le même g − U, donc D est la distance entre les deux fonds."
+          }
+        }
+      },
+      "symbols": {
+        "samegrey_L": "clarté",
+        "samegrey_V": "différence en unités Munsell",
+        "samegrey_D": "de combien le rectangle de droite doit être plus clair",
+        "samegrey_w": "poids de l’entourage",
+        "samegrey_P": "part du rectangle dans l’entourage",
+        "samegrey_dU": "distance entre les fonds, 80,3 degrés",
+        "samegrey_A": "part des bandes de sa sorte, rectangle compris",
+        "samegrey_UL": "clarté du fond clair",
+        "samegrey_UD": "clarté du fond sombre"
+      }
+    }
+  }
+}

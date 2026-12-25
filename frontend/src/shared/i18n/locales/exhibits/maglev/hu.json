@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "maglev": {
+      "at": {
+        "track": "Egy vasúti kocsi alatt erős mágnesek ülnek. A pálya zárt huzaltekercsekből áll, szorosan egymás mellett, minden áramforrás nélkül. Ha a kocsi áll, nem történik semmi, a kerekein nyugszik. Ha halad, a mágnesek áramot keltenek a tekercsekben, és ez az áram taszítja a mágneseket.",
+        "play": "Indítsa el a kocsit, vagy állítsa be a sebességét. Mikortól tartják meg a tekercsek? És mi történik, ha nehezebb lesz?"
+      },
+      "view_scene": "A kocsi alja oldalról: kerekek, mágnesek, alattuk a pálya tekercsei az áramukkal",
+      "view_chart": "A mágnesek emelő- és fékezőereje és a légellenállás a sebesség függvényében, a súlyhoz hasonlítva",
+      "view_trick": "A mágnesek egy hulláma három sebességnél: hol a legerősebb az áram, hogyan emel és fékez",
+      "scene": {
+        "speed": "{{speed}} km/h →",
+        "gap": "mágnestől a huzalig: {{gap}} cm",
+        "lifts": "emel",
+        "brakes": "fékez",
+        "track": "Pálya: tekercsek áramforrás nélkül"
+      },
+      "chart": {
+        "up": "Erő a súlyhoz hasonlítva",
+        "along": "sebesség, km/h",
+        "lift": "mágnes emel",
+        "drag": "mágnes fékez",
+        "air": "levegő fékez",
+        "weight": "súly",
+        "caption": "Ahol az emelőerő eléri a súlyt, a kocsi felemelkedik. Utána a mágnesek egyre gyengébben fékeznek. Egyik vonástól a következőig a sebesség tízszeresére nő."
+      },
+      "trick": {
+        "speed": "{{speed}} km/h",
+        "lifts": "emel: {{n}} %",
+        "brakes": "fékez: {{n}} %",
+        "caption": "Pont: az áram Ön felé folyik, kereszt: Öntől el. Minél telibb a szín, annál erősebb. A százalékok az ebben a magasságban lehetséges legnagyobb emelőerőre vonatkoznak."
+      },
+      "play": {
+        "title": "Felemelkedés",
+        "hint": "Indítsa el a kocsit, és figyelje, mi történik lépésben. Utána állítsa be Ön a sebességet, és tegye nehezebbé a kocsit.",
+        "caption": "A kocsi aljának egy jó méteres darabja, a mágnesek laposabbak a valóságosnál. A mágnesekben a nyilak azt mutatják, merre néz az északi pólusuk. A vékony vonalak csak a mágnesek terét rajzolják. 1,8 km/h fölött a pálya a képen lassabban fut, mint a valóságban.",
+        "speed": "Sebesség",
+        "speed_hint": "Álló helyzettől 500 km/h-ig. A jelölés: itt emelkedik fel a kocsi.",
+        "mass": "A kocsi tömege",
+        "mass_hint": "A jelölés: 40 t, mint Post és Ryutov példájában.",
+        "decay": "Az áram utánzengése",
+        "decay_hint": "Ennyi idő alatt csökken 37 %-ra a tekercs árama, ha semmi sem hajtja. Vastagabb huzalban tovább tart.",
+        "wave": "A mágnesek hulláma",
+        "wave_hint": "Ekkora távolság után ismétlődik a mágnesek mintája. Minél hosszabb, annál mélyebbre ér a terük.",
+        "carried_tile": "A súlyból a mágnesekre jut",
+        "gap_tile": "Mágnestől a huzal közepéig",
+        "drag_tile": "A mágnesek fékezőereje",
+        "air_tile": "A levegő fékezőereje",
+        "liftoff_tile": "Felemelkedik",
+        "too_heavy": "túl nehéz",
+        "hump_tile": "A mágnesek legerősebb fékezése",
+        "hump_note": "{{speed}} km/h-nál",
+        "power_tile": "Teljesítmény e fékezés ellen",
+        "bounce_tile": "Ringások másodpercenként",
+        "on_wheels": "csak ha már lebeg",
+        "status": {
+          "still": "A kocsi a kerekein áll. A tekercsekben nem folyik áram.",
+          "rolls": "A kocsi gurul. A kerekek még a súly {{wheels}} %-át viszik. {{liftoff}} km/h-nál emelkedik fel.",
+          "never": "Ez a kocsi a kerekein marad: a mágnesek nagy sebességnél is legfeljebb {{most}} t-t tartanak meg, a kocsi pedig {{mass}} t.",
+          "floats": "A kocsi lebeg, a mágnesei {{gap}} cm-rel a huzalok közepe fölött vannak. {{drag}} kN erővel fékezik."
+        }
+      },
+      "model": {
+        "intro": "A modell az Inductracket követi, amelyet Richard Post és Dmitri Ryutov írt le a Lawrence Livermore National Laboratoryban. A kocsink 40 t. 2 m² mágnest visz, ezt a felületet mi választottuk. Ha a kerekein áll, a mágnesek 3 cm-re vannak a huzalok közepétől.",
+        "lift": "Minél gyorsabban halad a kocsi, annál többet tartanak meg a tekercsek, egy határig. A v_t sebességnél ennek a felét, kétszer akkora sebességnél már a 80 %-át. Ha az áram sokáig megmarad a tekercsben, v_t kicsi.",
+        "lift_numbers": "Ha az áram 80 ms alatt csökken 37 %-ra, v_t 3,6 km/h, vagyis lépéstempó. A kocsink 3,8 km/h-nál emelkedik fel.",
+        "drag": "Ugyanez az áram fékez is. A kerekeken gurulva a fékezőerő v_t-nél a legnagyobb. Ha a kocsi lebeg, F egyenlő a súlyával. Innentől a fékezőerő annál kisebb, minél gyorsabban halad.",
+        "drag_numbers": "3,6 km/h-nál a mágnesek 374 kN erővel fékeznek, ennyi 38 t súlya. 500 km/h-nál már csak 2,8 kN-nal, míg a levegő 58 kN-nal fékez. A mágnesek fékezése ellen a lebegő kocsinak minden sebességnél ugyanakkora teljesítmény kell, 390 kW. Ahol az ilyen áramok csak fékeznek:",
+        "hump": "Ez az erős fékezés a felemelkedés előtt a modellben a legnehezebb szakasz. Meg lehetne kerülni: ha induláskor a kerekek 10 cm-rel a huzalok fölött tartanák a mágneseket, azok legfeljebb 64 kN-nal fékeznének. Ha a kocsit csak 36 km/h-nál engednék le, lebegve 39 kN lenne. A Wikipédia szerint ez a fékezés volt az egyik oka, hogy Japánban felhagytak a tiszta taszítással.",
+        "limit": "Ennyit tartanának meg a mágnesek y magasságban, nagyon nagy sebességnél. B₀ a tér közvetlenül alattuk. Lefelé gyorsan gyengül, annál gyorsabban, minél rövidebb a λ hullámuk.",
+        "limit_numbers": "1 teslával, 2 m²-rel és 3 cm-rel ez 76 t. Ha a hullám 50 helyett 20 cm hosszú volna, 25 t maradna, és a kocsi sohasem hagyná el a kerekeit.",
+        "height": "Ha a tekercsek többet tartanak meg a súlynál, a kocsi emelkedik. Ekkor a tér a huzaloknál gyengül, amíg a két erő egyenlő nem lesz.",
+        "height_numbers": "10 km/h-nál ez 5,1 cm, 500 km/h-nál 5,6 cm. A nagyobb sebesség ekkor már alig emeli magasabbra.",
+        "bounce": "Ha a lebegő kocsit lenyomják, a tekercsek erősebben taszítják. Ha megemelik, gyengébben. Így magától visszatér, és közben másodpercenként ennyiszer ring.",
+        "bounce_numbers": "Itt ez másodpercenként 2,5 lengés, bármilyen nehéz is a kocsi. Hogy mi csillapítja, az nincs benne a modellben.",
+        "pulling": "Más vonatokat nem taszítás, hanem vonzás tart. A Transrapidnál elektromágnesek ülnek egy acélsín alatt, és felhúzzák hozzá a vonatot. Ez állva is működik. Ha azonban egy mágnes kissé közelebb kerül a sínhez, erősebben húz, és még közelebb igyekszik. Ezért egy szabályozásnak folyton igazítania kell az áramot.",
+        "japan": "A japán SCMaglev a kocsinkhoz hasonlóan olyan áramokon lebeg, amelyeket maga kelt. A mágnesei szupravezetők. A Wikipédia szerint kerekeken gurul, míg 150 km/h-nál 10 cm-re fel nem emelkedik. Ez itt minden sebesség nélkül lebeg:",
+        "motor": "A vonatot gyakran további tekercsek hajtják a pályában, ezúttal áramforrásra kötve. A mágneses terük végigfut a pályán, és magával viszi a vonat mágneseit. Ugyanez körben:"
+      },
+      "computed": {
+        "system": "Minden egyetlen tekercs áramából következik, amely fölött elhaladnak a mágnesek.",
+        "circuit": "A jobb oldalon áll, ami hajtja az áramot: a tekercsben a tér az elhaladó mágnesek ütemében változik. A bal oldalon, amit az áramnak le kell győznie: a tekercs minden változásnak ellenáll (L), és a huzalnak ellenállása van (R). L osztva R-rel a τ idő.",
+        "solution": "Így oszlik el az áram a mágnesek mentén, a nagyon nagy sebességnél fellépő legerősebbhez képest. A szinuszos rész emel, a koszinuszos fékez. A mínusz azt jelenti: Öntől el.",
+        "solved": "Ebből közvetlenül adódnak az erők és a magasság, időlépések nélkül. Az oldal minden sebességnél azt mutatja, ami egyenletes haladáskor kialakul. Induláskor a sebesség 1,2 másodpercenként megduplázódik, hogy a lépéstempó jól látszódjék. Így egyetlen igazi vonat sem indul.",
+        "left_out": "A motor itt olyan erős, amilyennek lennie kell, és a kerekek súrlódás nélkül gurulnak. A kocsi nem ring, és nem tér ki oldalra. A mágnesek sorának nincs vége. A huzalok vékonyak, és az ellenállásuk nem nő, ha a tér gyorsan változik. A levegőre Post és Ryutov 8 MW-ot becsül 500 km/h-nál; nálunk az erő a sebesség négyzetével nő. 2000-es dolgozatuk szerint teljes méretben még nem épült ilyen vonat, csak egy kis modell 20 m pályán."
+      },
+      "sweet": {
+        "late": "Az áram késik, és éppen ez emeli fel a vonatot. Ha a kocsi lassan halad, az áram a függőleges mágnesek alatt a legerősebb. Ott a tér függőlegesen megy át a huzalon, és az erő csak a pálya mentén hat: fékez. Ha gyorsan halad, a lomha tekercsek nem tudják követni. Az áram csak negyed hullámmal később a legerősebb, a vízszintes mágnesek alatt. Ott a tér a pálya mentén fut, és az erő felfelé mutat.",
+        "numbers": "3,6 km/h-nál a tekercsek elérik legnagyobb emelőerejük felét, és ugyanilyen erősen fékeznek, 50-50 %. E sebesség harmadánál 10 %-ot tartanak meg, és 30 %-kal fékeznek. A nyolcszorosánál 98 % és 12 %.",
+        "halbach": "A mágnesek is ügyesen vannak elrendezve. Mindegyik 90°-kal el van fordítva a szomszédjához képest. Így a terük alul, a tekercseknél erősíti egymást, fölül pedig szinte kioltja. Ezt Halbach-elrendezésnek hívják."
+      },
+      "symbols": {
+        "F": "a tekercsek emelőereje",
+        "Finf": "az emelőerő határa nagyon nagy sebességnél",
+        "v": "a kocsi sebessége",
+        "vt": "sebesség, amelynél megvan a határ fele",
+        "tau": "idő, amely alatt a hajtás nélküli áram 37 %-ra csökken",
+        "lambda": "a mágnesek hulláma: távolság, amely után ismétlődik a mintájuk",
+        "k": "2π osztva a hullámmal",
+        "D": "a mágnesek fékezőereje",
+        "A": "a mágnesek felülete",
+        "B0": "a tér közvetlenül a mágnesek alatt",
+        "mu0": "mágneses állandó",
+        "y": "távolság a mágnesektől a huzalok közepéig",
+        "m": "a kocsi tömege",
+        "g": "nehézségi gyorsulás",
+        "f": "lengések másodpercenként",
+        "I": "áram a tekercsben",
+        "L": "a tekercs induktivitása: mennyire áll ellen a változásnak",
+        "R": "a tekercs ellenállása",
+        "Phi0": "a legnagyobb mágneses fluxus a tekercsen át",
+        "omega": "a tér változásának üteme, másodpercenkénti szögként",
+        "t": "idő",
+        "x": "hely a mágnesek mentén a haladás irányában, 0 egy lefelé mutató alatt",
+        "Iinf": "a legerősebb áram nagyon nagy sebességnél"
+      }
+    },
+    "checks": {
+      "cases": {
+        "maglev": {
+          "power": {
+            "title": "Lebegés 500 km/h-nál",
+            "setting": "40 t, 50 cm-es hullám, az áram 115 ms alatt cseng le, 500 km/h.",
+            "reads": "Post és Ryutov: ha az emelőerő a fékezőerő 200-szorosa, egy 40 000 kg-os kocsinak 500 km/h-nál kevesebb mint 300 kW kell a lebegéshez.",
+            "why": "A lebegés közbeni fékezőerőt ellenőrzi: a súly osztva 200-zal, szorozva a sebességgel 272 kW. A 115 ms úgy van megválasztva, hogy az arány a 12. egyenletük szerint pontosan 200 legyen."
+          },
+          "walk": {
+            "title": "Elég a lépéstempó",
+            "setting": "40 t, 50 cm-es hullám, az áram 80 ms alatt cseng le, 3,6 km/h.",
+            "reads": "Post és Ryutov: wattonként 1 newton emelőerőnél, ami jellemző érték, az átmeneti sebesség 1 m/s, azaz 3,6 km/h.",
+            "why": "Azt a sebességet ellenőrzi, amelynél a tekercsek a határuk felét tartják meg. Ehhez az áram pontosan 79,6 ms alatt cseng le."
+          },
+          "eighty": {
+            "title": "Kétszer olyan gyorsan: 80 %",
+            "setting": "100 t, 50 cm-es hullám, az áram 80 ms alatt cseng le, 7,2 km/h.",
+            "reads": "Post és Ryutov: már az átmeneti sebesség kétszeresénél eléri az emelőerő a határa 80 %-át.",
+            "why": "Azt ellenőrzi, hogyan nő az emelőerő a sebességgel. A kocsi 100 t-val szándékosan túl nehéz, hogy a kerekein maradjon, és a távolság ne változzon."
+          },
+          "most": {
+            "title": "Ennyit bír 2 m² mágnes",
+            "setting": "40 t, 50 cm-es hullám, állva.",
+            "reads": "Post és Ryutov, 16. egyenlet: a felületegységre jutó emelőerő a térből, a hullámból és a távolságból. 1 teslánál B₀²/μ₀ négyzetméterenként 80 t súlyának felel meg.",
+            "why": "Az emelőerő határát ellenőrzi a kerekek magasságában: 76,4 t."
+          },
+          "takeoff": {
+            "title": "Felemelkedés 3,8 km/h-nál",
+            "setting": "40 t, 50 cm-es hullám, az áram 80 ms alatt cseng le, 3,8 km/h.",
+            "reads": "Post és Ryutov, 10. és 16. egyenlet: az emelőerő a sebességből, a térből és a távolságból. Összehasonlításul: a japán SCMaglev a Wikipédia szerint 150 km/h-nál emelkedik fel.",
+            "why": "Az oldalon látható magasságot ellenőrzi: felezéssel keresi a legkisebb sebességet, amelynél 3 cm fölé ér, ez 3,756 km/h.",
+            "step": "A felemelkedés azt jelenti: az emelőerő egyenlő a súllyal. Az F∞/(1 + (v_t/v)²) = m g egyenletből (v_t/v)² = F∞/(m g) − 1. F∞ 76,36 t súlyának felel meg, a kocsi 40 t; ez 0,909. Így v 3,581 km/h osztva √0,909-cel."
+          },
+          "height": {
+            "title": "Ilyen magasan lebeg",
+            "setting": "40 t, 50 cm-es hullám, az áram 80 ms alatt cseng le, 500 km/h.",
+            "reads": "Post és Ryutov, 16. egyenlet: nagy sebességnél a felületegységre jutó emelőerő a távolsággal úgy csökken, mint e^(−2ky).",
+            "why": "A magasságot ellenőrzi teljes sebességnél: 5,57 cm. A kézi képlet végtelen nagy sebességre érvényes; 500 km/h-nál még 0,004 % hiányzik. 0,01 % a megengedett eltérés.",
+            "step": "Lebegés közben az emelőerő egyenlő a súllyal: A B₀²/μ₀ · e^(−2ky) = m g. Ebből y = ln(A B₀²/(μ₀ m g))/(2k). A logaritmusban 162,3 t osztva 40 t-val áll, vagyis 4,06, és 2k méterenként 25,13."
+          }
+        }
+      },
+      "symbols": {
+        "maglev_P": "teljesítmény a mágnesek fékezése ellen",
+        "maglev_m": "a kocsi tömege",
+        "maglev_g": "nehézségi gyorsulás",
+        "maglev_v": "a kocsi sebessége",
+        "maglev_q": "emelőerő osztva fékezőerővel",
+        "maglev_vt": "sebesség, amelynél megvan a határ fele",
+        "maglev_K": "emelőerő wattonként: 1 N/W",
+        "maglev_F": "a tekercsek emelőereje",
+        "maglev_Finf": "az emelőerő határa nagyon nagy sebességnél",
+        "maglev_A": "a mágnesek felülete: 2 m²",
+        "maglev_B0": "a tér közvetlenül a mágnesek alatt: 1 T",
+        "maglev_mu0": "mágneses állandó",
+        "maglev_k": "2π osztva a mágnesek hullámával",
+        "maglev_y": "távolság a mágnesektől a huzalok közepéig"
+      }
+    }
+  }
+}

@@ -4,7 +4,7 @@ of motion in a turning frame, the rolled ball's turn against the ball on a
 turning plate, and how long a throw that cancels its seat's speed stays on.
 
 The page draws the browser port (``simulate/coriolis.ts``), held to this engine
-by ``engine-cases.json``; what is measured here is the engine the port copies,
+by ``simulate/cases``; what is measured here is the engine the port copies,
 the functions the page calls: the path, the miss and the time of flight.
 """
 

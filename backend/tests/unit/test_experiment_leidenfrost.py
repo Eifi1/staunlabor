@@ -10,7 +10,6 @@ numbers their words give.
 from __future__ import annotations
 
 import itertools
-import json
 import math
 from dataclasses import replace
 
@@ -296,7 +295,7 @@ def test_every_check_case_holds_within_its_tolerance():
 
 
 def test_the_browser_s_cases_cross_every_branch_the_page_can_reach():
-    stored = json.loads(load_script("write-experiments-cases.py").TARGET.read_text(encoding="utf-8"))["leidenfrost"]
+    stored = load_script("write-experiments-cases.py").stored()["leidenfrost"]
     floats = {f for h in stored["hotplates"] for f in h["floats"]}
     assert floats == {True, False}, "floating and touching"
     ends = [s["step"][1] for h in stored["hotplates"] for s in h["steps"]]

@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "ketchup": {
+      "at": {
+        "tube": "Átlátszó, felül nyitott cső, benne 12 cm ketchup. Szájával lefelé tartja, és kinyitja: semmi sem jön. Meglöki a csövet, és a ketchup most már folyik, jóval a lökés után is.",
+        "bottle": "Ugyanaz a ketchup ugyanabban a csőben, ugyanazzal a súllyal, egyszer szilárd, egyszer folyékony. Egy igazi palack több ennél a csőnél: minden kijövő adag helyére levegőnek is be kell jutnia."
+      },
+      "view_scene": "A ketchupos cső egy tányér fölött, mellette a falnál ható húzás",
+      "view_chart": "Milyen gyorsan folyik a ketchup különböző átmérőjű csövekben",
+      "view_push": "Ketchup és szirup, ha erősebben tolják",
+      "scene": {
+        "heading": "Húzás a falnál",
+        "start": "indul:",
+        "keep": "tovább:",
+        "weight": "súly",
+        "jolted": "lökéssel"
+      },
+      "play": {
+        "title": "Kinyitni, várni, meglökni",
+        "hint": "Nyissa ki a cső száját, lökje meg a csövet, vagy változtasson a csövön és a ketchupon. Minden változtatás újratölti a csövet.",
+        "open": "Kinyitni",
+        "refill": "Újratölteni",
+        "jolt": "Lökés",
+        "caption": "Balra a cső metszete, a nyíl a lökés; világos a mag, amely egy darabban csúszik. A tányér alatt az idő, zárójelben a gyorsítás. Jobbra a falnál ható húzás: kitöltve a súly, szaggatottan a lökéssel együtt. Ami magának a lökésnek az ideje alatt mozdul, az nincs lerajzolva.",
+        "after": "{{time}} után",
+        "diameter": "Csőátmérő",
+        "diameter_hint": "A belső átmérő. Minél szélesebb a cső, annál több súly jut a fal minden darabjára. 28 mm-nél véget ér az a tartomány, amelyben a ketchupot mérték.",
+        "tilt": "Dőlés",
+        "tilt_hint": "0°: fekvő cső, 90°: a szája egyenesen lefelé néz.",
+        "jolt_size": "A lökés erőssége",
+        "jolt_size_hint": "A földi nehézségi gyorsulás, g többszöröseiben: 1 g akkorát tol a ketchupon a cső mentén, mint a saját súlya.",
+        "wait": "Nyugalom a felrázás óta",
+        "wait_hint": "Mennyi ideig állt a ketchup a megfordítás előtt. Hogy milyen gyorsan szilárdul meg újra, feltevés: 1 perces időállandóval.",
+        "rest": "Szilárdság nyugalomban",
+        "rest_hint": "Mekkora húzást bír a teljesen kipihent ketchup. 20 bolti fajta, 23 és 45 °C-on mérve, 25 és 65 Pa közé esett, az átlag 45 Pa.",
+        "weight": "A súly húzása",
+        "needs": "Az induláshoz kell",
+        "least": "A legkisebb oldó lökés",
+        "speed": "Sebesség, ha folyik",
+        "wall": "Nyírási sebesség a falnál",
+        "core": "Egy darabban csúszó mag",
+        "widest": "A legszélesebb megtartó cső",
+        "steepest": "Eddig a dőlésig tart",
+        "lasts": "Felrázás után magától jön",
+        "every_width": "mindegyik megtartja",
+        "every_tilt": "bármilyen dőlésnél",
+        "always": "mindig",
+        "status": {
+          "closed": "A cső szája zárva. A súly {{weight}} Pa-lal húzza a falat; hogy a ketchup elinduljon, {{start}} Pa kell.",
+          "holds": "Nyitva van, és semmi sem jön: a súly {{weight}} Pa-lal húz, {{start}} Pa kellene.",
+          "weak": "A lökés csak {{jolted}} Pa-ra növeli a húzást, {{start}} Pa kellene: a ketchup marad.",
+          "stops": "A lökés kioldja a ketchupot, de a súly egymaga, {{weight}} Pa, nem tartja mozgásban: a lökéssel együtt vége is.",
+          "loose": "A lökés, {{jolted}} Pa, kioldotta a ketchupot, és most már elég a súlya.",
+          "comes": "A ketchup magától jön: a súlya {{weight}} Pa-lal húz, {{start}} Pa kell.",
+          "speed": "A modellben {{speed}} mm/s sebességgel folyik, és {{time}} után a cső üres.",
+          "creeps": "De csak kúszik: a cső még egy nap múlva sem lenne üres."
+        }
+      },
+      "chart": {
+        "caption": "Milyen gyorsan folyik a ketchup az Ön által beállított dőlésnél a cső átmérőjétől függően: szaggatottan csak kioldva, folytonosan magától. A pontozott határnál a modellben álló helyzetből ugrik erre a sebességre. A pont az Ön csöve.",
+        "up": "mm/s, lépésenként tízszeres",
+        "along": "csőátmérő, mm"
+      },
+      "push": {
+        "caption": "Ugyanaz a 14 mm-es cső, a ketchup már kioldva: egyszeres súly alatt a ketchup és az elképzelt szirup egyformán gyors. Kétszeres tolásnál a szirup kétszer, a ketchup 52-szer olyan gyors.",
+        "up": "mm/s",
+        "along": "tolás a súly többszöröseiben",
+        "ketchup": "Ketchup",
+        "syrup": "Szirup"
+      },
+      "model": {
+        "intro": "A ketchup finom paradicsomszemcsék pépje; a szemcsék érintkeznek, és laza vázat alkotnak. Ha gyengén húzzák, a váz szilárd testként tart. Ha elég erősen, enged, és a ketchup folyik. A csőben az egész súlya a falon függ; ott a legnagyobb a húzás, ott enged először.",
+        "wall": "A falnál ható húzás: a súly és a lökés a falra elosztva. A cső átmérőjével nő; a ketchup hossza nem számít.",
+        "numbers": "A 14 mm-es csőben a súly 39,5 Pa-lal húz. A kipihent ketchup itt 45 Pa-t bír, tehát marad. 1 g-s lökéssel 79,0 Pa az érték.",
+        "law": "Herschel és Bulkley folyástörvénye a már folyó ketchupra. τ₀ alatt áll. Fölötte az ellenállás sokkal lassabban nő, mint a sebesség, mert n kicsi: minél gyorsabban nyírják, annál hígabb.",
+        "measured": "Ha és Choi 1988-ban fagyasztva szárított, majd újra elkevert, 33 % szárazanyagú ketchupot mért 30 °C-on: τ₀ = 8,544 Pa, K = 22,5047 Pa·sⁿ, n = 0,2131, legfeljebb másodpercenként 210-es nyírási sebességig. Az oldal ezekkel számol, amint a ketchup folyik. A 14 mm-es csőben a 39,5 Pa ekkor bőven elég: 3,4 mm/s sebességgel folyik.",
+        "two": "Az induláshoz tehát több kell, mint a továbbfolyáshoz. Prágában 20 bolti ketchup nyugalomban 25 és 65 Pa közötti húzást bírt, mielőtt engedett. A váz folyás közben összetörik, állás közben újra összenő; ott néhány perc múlva a kis alakváltozásoknál mért merevség olyan volt, mint előtte. Ezt a viselkedést tixotrópiának hívják.",
+        "back": "Mekkora húzás kell, ha a ketchup t perce áll. Hogy a szilárdság így tér vissza, és hogy T egy perc, az oldal feltevése; csak azt mérték meg, hogy a merevség néhány perc után visszatért, a szilárdságot nem. Ezzel a 14 mm-es csőben a felrázott ketchup még 1,9 percig jön magától.",
+        "others": "A fogkrém és a festék is ilyen lágy szilárd anyag: a kefén és a falon marad, amíg meg nem nyomják vagy el nem kenik.",
+        "links": "Más dolgok, amelyek szilárdnak látszanak, aztán engednek, vagy fordítva:"
+      },
+      "computed": {
+        "system": "Amíg a ketchup áll, az oldal két számot hasonlít össze: a falnál ható húzást és azt, amelyet a pihenőideje után kibír. Ha a húzás elég, akár csak a lökés alatt, onnantól a folyástörvény érvényes. Ebből adódik a sebesség a középtől mért minden távolságban, abból pedig az átlag. Amint a falnál enged, a csőben lévő összes ketchup kioldottnak számít. A valóságban a törés a falnál kezdődik, és befelé halad; a határ közelében ezért eleinte sokkal lassabban folyna.",
+        "speed": "Az átlagsebesség a csőben. Belül, ahol a húzás τ₀ alatt van, egy mag egy darabban csúszik; a sugárból φ részt foglal el, a 14 mm-es csőben 22 %-ot.",
+        "assembled": "Az oldal ketchupja összerakott: a nyugalmat és a folyást különböző ketchupokon mérték, a sűrűség, 1150 kg/m³, az amerikai „Fancy” minőségi osztályé. Egy adott ketchup másként viselkedhet.",
+        "left_out": "Kimaradt: a palack a szűk nyakával és a levegővel, amelynek be kell jutnia, és amely a teli palackot még jobban visszatartja; hogy a ketchup sima falon megcsúszhat; a falon maradó réteg; a már kilógó rész húzása és a felületi feszültség; a rövid nekilendülés a teljes sebességig. Hogy maga a lökés alatt mennyi jön ki, azt az oldal nem mondja meg."
+      },
+      "sweet": {
+        "trick": "Két küszöb van, és a súly a kettő között van. Az elinduláshoz kevés, a továbbfolyáshoz elég. A lökésnek csak egyszer kell a ketchupot a felső fölé emelnie, a többit a súly végzi: ezért nem jön először semmi, aztán meg az egész.",
+        "numbers": "Van egy második dolog is. Ha a 14 mm-es csőben a folyó ketchupot kétszer olyan erősen tolják, a modellben 52-szer olyan gyors lesz, 3,4 helyett 177 mm/s. Egy szirup, amelynek a viszkozitása mindig ugyanakkora, csak kétszer olyan gyors lenne.",
+        "why": "Ezért olyan nehéz a ketchupot adagolni: kicsivel a küszöb alatt semmi sem jön, és aki türelmetlenül erősebben üt, az nem kicsit kap többet, hanem sokkal többet."
+      },
+      "symbols": {
+        "tauw": "húzás a falnál (nyírófeszültség)",
+        "rho": "a ketchup sűrűsége",
+        "g": "nehézségi gyorsulás",
+        "alpha": "a cső dőlése a vízszinteshez képest",
+        "a": "lökés g többszöröseiben",
+        "D": "a cső belső átmérője",
+        "tau0": "a már folyó ketchup folyáshatára",
+        "K": "konzisztencia, a sűrűnfolyósság mértéke",
+        "shear": "nyírási sebesség: milyen gyorsan csúsznak el egymáson a szomszédos rétegek",
+        "n": "folyási index; 1 alatt a ketchup nyírásra hígabb lesz",
+        "taus": "a teljesen kipihent ketchup által bírt húzás",
+        "phi": "a mag része a sugárból",
+        "U": "átlagsebesség a csőben",
+        "tau": "két réteg közötti húzás (nyírófeszültség)",
+        "start": "az induláshoz szükséges húzás t pihenőidő után",
+        "t": "pihenőidő a felrázás vagy a folyás óta",
+        "T": "időállandó, feltevés szerint 1 perc",
+        "S": "a gyűrű és a mag járuléka, a keresztmetszetre átlagolva"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "ketchup_tauw": "húzás a falnál (nyírófeszültség)",
+        "ketchup_rho": "a ketchup sűrűsége",
+        "ketchup_g": "nehézségi gyorsulás",
+        "ketchup_alpha": "a cső dőlése a vízszinteshez képest",
+        "ketchup_a": "lökés g többszöröseiben",
+        "ketchup_D": "a cső belső átmérője",
+        "ketchup_tau0": "a már folyó ketchup folyáshatára",
+        "ketchup_K": "konzisztencia, a sűrűnfolyósság mértéke",
+        "ketchup_shear": "nyírási sebesség: milyen gyorsan csúsznak el egymáson a szomszédos rétegek",
+        "ketchup_n": "folyási index; 1 alatt a ketchup nyírásra hígabb lesz",
+        "ketchup_taus": "a teljesen kipihent ketchup által bírt húzás",
+        "ketchup_phi": "a mag része a sugárból",
+        "ketchup_U": "átlagsebesség a csőben",
+        "ketchup_Rp": "a mag sugara",
+        "ketchup_R": "a cső belső sugara",
+        "ketchup_J": "a gyűrű és a mag járuléka, ahogy a forrás írja"
+      },
+      "cases": {
+        "ketchup": {
+          "curve": {
+            "title": "A mérés végén: másodpercenként 210",
+            "setting": "27,97 mm-es cső, szájával lefelé; a falánál a súly 78,87 Pa-lal húz.",
+            "reads": "33 %-os ketchupra 30 °C-on, másodpercenként 210-es nyírási sebességig 0,2131-es folyási indexet, 22,5047 Pa·sⁿ konzisztenciát és 8,544 Pa folyáshatárt mértek.",
+            "why": "Az oldal folyástörvényét ellenőrzi a cső falánál. Kézzel: 8,544 Pa + 22,5047 Pa · 210^0,2131 = 78,87 Pa; ekkora húzásnak másodpercenként 210-et kell adnia."
+          },
+          "core": {
+            "title": "A mag a 20 mm-es csőben: a sugár 15,15 %-a",
+            "setting": "20 mm-es cső, szájával lefelé; a ketchup magától jön.",
+            "reads": "A húzás a középtől a falig egyenletesen nő, τ_w = −(∂P/∂z)·R/2; ezért a folyáshatár úgy aránylik a falnál ható húzáshoz, mint a mag sugara a csőéhez.",
+            "why": "Azt ellenőrzi, milyen vastagra rajzolja az oldal a magot. Kézzel: 1150 · 9,81 · 0,010/2 = 56,41 Pa a falnál, 8,544/56,41 = 0,1515."
+          },
+          "speed": {
+            "title": "A sebesség a 20 mm-es csőben: 39,83 mm/s",
+            "setting": "Ugyanaz a 20 mm-es cső, szájával lefelé.",
+            "reads": "A folyástörvény a cső keresztmetszetére összegezve az n·D/2 · (τ_w/K)^(1/n) · J átlagsebességet adja, ahol φ = τ₀/τ_w.",
+            "why": "Azt a sebességet ellenőrzi, amellyel az oldal ketchupja folyik. Kézzel: 0,2131 · 10 mm · másodpercenként 74,59 · 0,2506 = 39,83 mm/s."
+          },
+          "widest": {
+            "title": "A legszélesebb cső, amelyet 45 Pa megtart: 15,96 mm",
+            "setting": "Átlagos szilárdságú, tíz percet pihent ketchup, a cső szájával lefelé.",
+            "reads": "20 bolti ketchup, 23 és 45 °C-on mérve, nyugalomban átlagosan 45 Pa-nál engedett; a legkisebb érték 25, a legnagyobb 65 Pa volt.",
+            "why": "Azt ellenőrzi, milyen átmérőtől jön az oldal ketchupja magától. Kézzel: 4 · 45/(1150 · 9,81) = 0,01596 m.",
+            "step": "Egyik forrás sem adja meg az átmérőt. A hosszegységre jutó súly, ρ·g·π·D²/4, a π·D kerületen függ; hányadosuk a ρ·g·D/4 húzás. Ez D = 4·τ_s/(ρ·g)-nél éri el τ_s-t."
+          },
+          "jolt": {
+            "title": "A legszilárdabb ketchup a 10 mm-es csőben: 1,305 g-s lökés",
+            "setting": "Szűk, 10 mm-es cső, benne 65 Pa-t bíró ketchup; a lökés 1 g-ra van állítva, és kevés.",
+            "reads": "20 bolti ketchup nyugalomban, 23 és 45 °C-on mért legnagyobb értéke 65 Pa volt.",
+            "why": "A legkisebb oldó lökést ellenőrzi. Kézzel: a súly 1150 · 9,81 · 0,010/4 = 28,20 Pa-t ad; 65/28,20 = 2,305 súly, ebből egy a sajátja.",
+            "step": "Egyik forrás sem számolja ki a lökést. A cső mentén olyan, mint a saját súly a-szorosának megfelelő többletsúly: ρ·g·(1 + a)·D/4 = τ_s, a-ra rendezve."
+          },
+          "tilt": {
+            "title": "A 20 mm-es cső 52,9°-nál enged",
+            "setting": "20 mm-es cső átlagos szilárdságú, tíz percet pihent ketchuppal.",
+            "reads": "Egy reológus tanácsa: nyissuk ki a palackot, döntsük meg, és növeljük a szöget, amíg a szósz folyni kezd.",
+            "why": "Azt ellenőrzi, milyen dőlésnél indul el az oldal ketchupja. Kézzel: sin α = 45/56,41 = 0,798, tehát α = 52,9°.",
+            "step": "A forrás nem mond szöget. A megdöntött cső mentén a súlynak csak a sin α része húz: ρ·g·sin α·D/4 = τ_s."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "washboard": {
+      "at": {
+        "road": "Personne ne les construit, personne n’en veut, et pourtant elles reviennent sans cesse sur les routes de gravier fréquentées : des rides en travers, à intervalles réguliers, le plus souvent longues d’un demi-mètre à un mètre et hautes jusqu’à 5 cm.",
+        "blade": "Des physiciens de Cambridge, de Toronto et de Lyon ont amené cette tôle ondulée au laboratoire : un anneau de sable sec et, dessus, une roue au bout d’un bras, sans ressort ni moteur. Même une lame inclinée à la place de la roue fait des rides.",
+        "here": "Ici, une telle lame avance sur un anneau de 2,5 m, passage après passage. Vous choisissez sa vitesse et sa masse, et vous nivelez la route quand elle devient trop cahoteuse."
+      },
+      "view_scene": "La route de côté, avec la lame qui avance sur le sable",
+      "view_history": "La route après chaque passage, l’une sous l’autre",
+      "view_chart": "Ce qu’un passage fait des rides de chaque longueur",
+      "view_trick": "Le trajet de la lame sur la même ride, lentement et vite",
+      "play": {
+        "title": "Rouler et niveler",
+        "hint": "Laissez passer la lame jusqu’à ce qu’il y ait des rides. Continuez ensuite sous la limite, sans niveler.",
+        "one": "1 passage",
+        "ten": "10 passages",
+        "grade": "Niveler",
+        "below": "Sous la limite",
+        "above": "Au-dessus",
+        "speed": "Vitesse",
+        "speed_hint": "Le repère est la limite pour cette lame. Pour une roue au laboratoire, elle était d’environ 1,5 m/s, un peu plus de 5 km/h.",
+        "mass": "Masse de la lame",
+        "mass_hint": "Ce qui appuie la lame dans le sable. Les valeurs de l’article vont de 150 g à 1,7 kg, pas jusqu’aux voitures.",
+        "limit": "Vitesse critique",
+        "height": "Hauteur actuelle",
+        "wave": "Ride la plus rapide",
+        "change": "Par passage",
+        "caption": "L’anneau de sable, coupé et mis à plat : derrière la lame la nouvelle route, devant elle l’ancienne. Le temps est accéléré, les hauteurs sont agrandies.",
+        "heightened": "hauteurs × {{times}}",
+        "pass": "Passages : {{n}}",
+        "status": {
+          "fresh_fast": "Route fraîchement nivelée, inégale de {{height}} mm au plus. La lame va plus vite que la limite de {{limit}} m/s : des rides vont grandir.",
+          "fresh_slow": "Route fraîchement nivelée, inégale de {{height}} mm au plus. La lame va moins vite que la limite de {{limit}} m/s : la route deviendra plus lisse.",
+          "grows": "Au-dessus de la limite : la ride la plus rapide grandit de {{percent}} % à chaque passage. Du creux à la crête, il y a maintenant {{height}} mm.",
+          "shrinks": "Sous la limite : chaque ride perd au moins {{percent}} % à chaque passage. Du creux à la crête, il y a maintenant {{height}} mm.",
+          "smooth": "La route est lisse : du creux à la crête, il y a moins d’un dixième de millimètre.",
+          "leaves": "Après {{n}} passages, la lame décolle ; la route a {{height}} mm du creux à la crête. Ici s’arrête le modèle. Roulez plus lentement ou nivelez.",
+          "leaves_first": "À cette vitesse, la lame décolle dès le premier passage. Ici s’arrête le modèle. Roulez plus lentement."
+        }
+      },
+      "history": {
+        "caption": "La route après chaque passage, la plus récente en bas ; à gauche, le nombre de passages. Des crêtes inclinées signifient que les rides se déplacent."
+      },
+      "chart": {
+        "caption": "Ce qu’un passage fait d’une ride, selon sa longueur. Au-dessus de la ligne tiretée elle grandit, au-dessous elle diminue. Chaque point est une ride qui tient un nombre entier de fois dans l’anneau.",
+        "axis_change": "Changement par passage en %",
+        "axis_length": "Longueur de la ride en cm"
+      },
+      "trick": {
+        "caption": "La même ride (surface) et le trajet de la lame au-dessus (ligne), avec 300 g. Vite, elle saute plus haut et arrive plus tard.",
+        "path": "trajet :",
+        "left": "reste dans le sable :"
+      },
+      "model": {
+        "intro": "Le modèle est de Percier, Manneville et Taberlet (2013). Ils ont mesuré comment le sable porte une lame inclinée et en ont calculé l’effet de nombreux passages. Il vaut pour de petites rides, tant que la lame touche le sable.",
+        "motion": "Ce qui lève et baisse la lame : son poids vers le bas et, vers le haut, le tas de sable qu’elle pousse. Le sable agit aussi comme un ressort et un frein : il pousse plus fort là où la route sous la lame est plus haute ou monte.",
+        "road": "Le tas grandit de ce que la lame enlève et diminue de ce qu’elle laisse. Il reste le trajet de la lame, mais à 90 % de sa hauteur seulement.",
+        "ripple_intro": "Lors d’un passage, une ride seule reste une ride de même longueur. Un nombre suffit donc : qu’en fait un passage ?",
+        "gain": "La ride après un passage divisée par la ride d’avant, sous forme de nombre complexe. Si son module dépasse 1, la ride grandit, sinon elle diminue. Son angle dit de combien elle se déplace. Le logarithme du module est le taux de croissance de l’article.",
+        "parts": "Les trois abréviations : le tas, le ressort et le frein du sable, chacun divisé par l’inertie de la lame. Toutes dépendent de la vitesse.",
+        "numbers": "Avec 300 g, la limite est à 0,89 m/s, 3,2 km/h : une marche tranquille. À 1,2 m/s, c’est une ride de 21 cm qui grandit le plus vite, de 9,4 % par passage. À 0,6 m/s, chaque ride perd au moins 5,9 %.",
+        "mass_numbers": "Dans ce modèle, une lame plus lourde peut aller plus vite : 0,58 m/s avec 100 g, 1,39 m/s avec 1 kg. En revanche ses rides sont plus longues, 50 cm au lieu de 10. Avec une roue, Taberlet et d’autres (2007) ont trouvé l’inverse : des roues plus lourdes faisaient des rides plus hautes, mais plus courtes. Ici la limite croît comme la masse à la puissance 0,38 ; l’article donne 0,35, une expérience antérieure 0,25.",
+        "takeoff": "Le sable ne peut que pousser la lame, jamais la retenir. S’il lui fallait tomber plus vite qu’une pierre, elle décolle. Pour une ride seule, c’est la plus grande hauteur du creux à la crête ; à 1,2 m/s, 13 mm.",
+        "froude": "Le nombre de Froude, selon lequel Bitbol et d’autres (2009) classent leurs expériences : il compare la force du sable en mouvement à son poids. Avec leur lame, les rides venaient à partir d’environ 2,6. Dans ce modèle, la limite se situe entre 1,3 et 2,4 selon la masse.",
+        "measured": "La vitesse critique s’accorde bien avec les valeurs de l’article : à 3 % près pour 150 g et pour 900 g. Il ne dit pas clairement si elles sont mesurées ou calculées. La longueur des rides s’accorde moins : avec 0,3 kg de sable devant la lame, donc une lame de 168 g, parmi les rides essayées dans l’expérience à 1,1 m/s, c’est celle de 19,5 cm qui grandissait le plus vite ; ici, c’est celle de 14,7 cm. Le déplacement ne s’accorde pas : ici, une ride met 18 passages pour avancer de sa propre longueur, dans une simulation avec une roue 200 à 300. Et sous une lame juste au-dessus de la limite, les rides de l’expérience allaient même en arrière."
+      },
+      "computed": {
+        "lap": "Dans l’anneau ne tiennent que des rides qui en font le tour un nombre entier de fois, ici de 4 à 50, donc longues de 62,5 à 5 cm. C’est dans ce domaine qu’on a mesuré. La route est la somme de ces 47 ondes ; après le nivelage, il y a un peu de chacune, à un endroit au hasard, 2,3 mm en tout.",
+        "pass": "Un passage multiplie chaque onde par son nombre G : cela change sa hauteur et la décale. Rien n’est calculé par petits pas de temps. La page vérifie ensuite en 250 endroits si la lame touche encore le sable.",
+        "sand": "Un nombre manque dans l’article : combien pèse le sable. La page prend 145 kg/m² (densité fois largeur de la lame), pour que la limite à 300 g corresponde aux 0,9 m/s de l’article. Avec la densité que Bitbol et d’autres donnent pour leur sable, ce serait 1,02 m/s, un septième de plus.",
+        "left_out": "Laissé de côté : ce qui vient après le décollage, quand les rides ne montent plus, fusionnent et s’allongent ; comment une roue s’enfonce et tasse le sable ; suspension et pneus ; pierres, humidité et sable projeté sur les côtés. Les nombres valent pour une lame de quelques centaines de grammes, pas pour une voiture."
+      },
+      "sweet": {
+        "trick": "Il ne faut ni nid-de-poule, ni ressort, ni roue, seulement de la vitesse. Sur chaque bosse, la lame monte un peu trop tard et un peu trop haut, car sa masse l’emporte. Ce qu’elle laisse, c’est son propre trajet.",
+        "limit": "Le sable ne garde que 90 % de ce trajet. Si la lame saute donc moins de 11 % trop haut, la bosse diminue ; si elle saute plus haut, elle grandit. À 0,6 m/s c’est 5 %, à 1,2 m/s 22 %. La répétition fait le reste : dans le modèle, 33 passages changent 2,3 mm d’inégalité en rides de 12,7 mm.",
+        "roads": "C’est pourquoi rouler lentement aide : sous la limite, chaque passage lisse ce qui est là, dans le modèle comme dans l’expérience. Mais sur les vraies routes, la limite est basse. Pour une roue au laboratoire, elle était d’environ 1,5 m/s, un peu plus de 5 km/h, et les chercheurs écrivent que c’est semblable sur la route."
+      },
+      "symbols": {
+        "m": "masse de la lame",
+        "y": "hauteur de la lame ; avec un point sa vitesse vers le haut, avec deux son accélération",
+        "g": "accélération de la pesanteur",
+        "mu": "coefficient de frottement de la lame à 45°, 0,56",
+        "heap": "masse du tas de sable devant la lame",
+        "h_before": "hauteur de la route avant le passage",
+        "b": "ressort du sable, B₀·v",
+        "c": "frein du sable, m·v·γ",
+        "rho": "densité du sable fois largeur de la lame, 145",
+        "v": "vitesse",
+        "h": "hauteur de la route après le passage",
+        "chi": "part du trajet qui reste dans le sable, 0,9",
+        "G": "ce qu’un passage fait de la ride",
+        "k": "nombre d’onde de la ride",
+        "lambda": "longueur de la ride",
+        "abc": "tas, ressort et frein du sable, divisés par l’inertie",
+        "i": "unité imaginaire",
+        "B0": "valeur mesurée du ressort, 560",
+        "C0": "valeur mesurée du frein, 0,087",
+        "v0": "valeur mesurée du frein, 0,1",
+        "H": "hauteur de la ride du creux à la crête",
+        "Fr": "nombre de Froude",
+        "A": "hauteur et position de l’onde j",
+        "j": "nombre de rides dans l’anneau",
+        "L": "longueur de l’anneau, 2,5",
+        "creep": "avance de la ride par passage, positive vers l’avant"
+      }
+    },
+    "checks": {
+      "cases": {
+        "washboard": {
+          "light": {
+            "title": "Une lame légère : 0,70 m/s",
+            "setting": "150 g à 0,70 m/s, route fraîchement nivelée.",
+            "reads": "Sur leur figure 10, Percier et d’autres donnent la limite pour diverses masses. À 150 g, nous lisons 0,70 m/s. L’article ne dit pas clairement si les points ont été mesurés ou calculés avec leur modèle.",
+            "why": "Vérifie la limite pour une masse sur laquelle rien n’a été ajusté. On compare la case « Vitesse critique »."
+          },
+          "heavy": {
+            "title": "Une lame lourde : 1,37 m/s",
+            "setting": "900 g à 1,37 m/s, route fraîchement nivelée.",
+            "reads": "Lu sur la même figure : une lame de 900 g, 1,37 m/s.",
+            "why": "Vérifie qu’une lame lourde peut aller plus vite, d’autant que dans l’article."
+          },
+          "rate": {
+            "title": "Croissance selon la formule de l’article",
+            "setting": "300 g à 1,1 m/s, douze rides dans l’anneau.",
+            "reads": "L’équation (10) de l’article, calculée à la main avec ses valeurs mesurées et la densité de sable de cette page.",
+            "why": "Vérifie que la page calcule la formule publiée. On compare le taux de croissance σ, le logarithme du changement par passage."
+          },
+          "stepped": {
+            "title": "La même chose, parcourue pas à pas",
+            "setting": "300 g à 1,1 m/s, douze rides dans l’anneau.",
+            "reads": "L’équation du mouvement (9) de l’article, calculée par petits pas de temps sur une ride de 1 mm jusqu’à ce que le début soit oublié.",
+            "why": "Vérifie la formule sur le mouvement dont elle découle.",
+            "step": "La hauteur de la crête après, fois 0,9 et divisée par la hauteur d’avant ; de cela, le logarithme."
+          },
+          "takeoff": {
+            "title": "Où la lame décolle",
+            "setting": "300 g à 1,1 m/s, douze rides dans l’anneau.",
+            "reads": "Bitbol et d’autres : la force du sable s’annule quand la lame quitte la surface.",
+            "why": "Vérifie la hauteur à laquelle le modèle s’arrête.",
+            "step": "Sur une onde de hauteur a, le trajet accélère vers le bas d’au plus a·(kv)²/χ. Égalé à g et doublé, du creux à la crête."
+          }
+        }
+      },
+      "symbols": {
+        "washboard_vc": "vitesse critique, la limite",
+        "washboard_sigma": "taux de croissance par passage",
+        "washboard_k": "nombre d’onde de la ride",
+        "washboard_abc": "tas, ressort et frein du sable, divisés par l’inertie",
+        "washboard_chi": "part du trajet qui reste dans le sable",
+        "washboard_m": "masse de la lame",
+        "washboard_y": "hauteur de la lame",
+        "washboard_g": "accélération de la pesanteur",
+        "washboard_mu": "coefficient de frottement de la lame",
+        "washboard_heap": "masse du tas de sable",
+        "washboard_b": "ressort du sable",
+        "washboard_c": "frein du sable",
+        "washboard_h": "hauteur de la route avant le passage",
+        "washboard_high": "hauteur de la ride du creux à la crête",
+        "washboard_v": "vitesse"
+      }
+    }
+  }
+}

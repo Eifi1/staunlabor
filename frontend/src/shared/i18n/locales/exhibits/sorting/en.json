@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "sorting": {
+      "at": {
+        "deck": "Twenty cards numbered 1 to 20 lie shuffled in a row. Four methods sort the same deck side by side, and each may do only one thing: compare two cards and learn which is larger. These comparisons are counted.",
+        "methods": "Bubble sort keeps comparing two neighbours and swaps them if they are the wrong way round. Insertion sort moves each card left until it fits, like cards in a hand. Merge sort halves the deck, sorts both halves and merges them. Quicksort takes the last card as the pivot and puts the smaller ones before it.",
+        "guess": "Guess before you start: which method finishes first, and how many comparisons does the slowest need?"
+      },
+      "view_race": "Four panels with the same cards as bars, one for each method",
+      "view_trick": "How much a comparison tells on average, against the number of cards",
+      "methods": {
+        "bubble": "Bubble sort",
+        "insertion": "Insertion sort",
+        "merge": "Merge sort",
+        "quick": "Quicksort"
+      },
+      "play": {
+        "title": "Four methods, one deck",
+        "hint": "Each step is one comparison, in all four panels at once; in colour the two cards just compared. “+1” takes a single step.",
+        "caption": "Each card a bar as tall as its number: bubble sort and insertion sort on top, merge sort and quicksort below. The number on the right counts the comparisons, ✓ means done; in colour the two cards compared last, all in colour a sorted panel.",
+        "order": "Deck",
+        "orders": {
+          "shuffled": "shuffled",
+          "sorted": "sorted",
+          "reversed": "reversed"
+        },
+        "pace": "Pace",
+        "paces": {
+          "40": "Slow",
+          "15": "Medium",
+          "5": "Fast"
+        },
+        "cards": "Cards in the deck",
+        "cards_hint": "From 2 to 100. Another number gives a new deck of the same kind.",
+        "again": "Again",
+        "new": "Shuffle",
+        "step": "+1",
+        "bits": "Bits in the order",
+        "orders_note": "{{orders}} possible orders",
+        "bound": "Needed at least for the worst deck",
+        "wrong": "Pairs the wrong way round",
+        "mean": "{{method}} on average",
+        "worst": "at most {{most}}",
+        "status": {
+          "ready": "{{n}} cards, {{wrong}} pairs the wrong way round. Ready.",
+          "none": "After {{k}} comparisons no method is done yet.",
+          "some": "Done after {{k}} comparisons: {{done}}.",
+          "over": "All done. Fastest {{first}} with {{fewest}} comparisons, slowest {{last}} with {{most}}."
+        }
+      },
+      "many": {
+        "title": "Many cards",
+        "hint": "The means over all orders, for up to a billion cards, and how long they take at a given speed.",
+        "cards": "Cards",
+        "cards_hint": "From 2 to a billion; marks at 20 and at a million.",
+        "speed": "Comparisons",
+        "per_second": "per s",
+        "speed_hint": "By hand about one a second, a computer some hundred million (both assumed).",
+        "status": "{{n}} cards at {{v}} comparisons a second: bubble sort takes {{slow}}, merge sort {{fast}}.",
+        "note": "{{q}} comparisons, {{b}} bit each",
+        "bound": "Lower bound on average",
+        "bound_note": "log₂ n! = {{q}} comparisons"
+      },
+      "units": {
+        "us": "µs",
+        "ms": "ms",
+        "s": "s",
+        "min": "min",
+        "h": "h",
+        "d": "days",
+        "y": "years"
+      },
+      "trick": {
+        "axis_cards": "cards",
+        "axis_bits": "bit per comparison",
+        "caption": "How much a comparison tells on average, log₂ n! divided by the mean number of comparisons, from 2 cards to a billion; dashed a whole bit."
+      },
+      "sweet": {
+        "trick": "Every comparison is a yes-or-no question and tells at most one bit. Twenty cards can lie in 20! = 2.43·10¹⁸ orders; telling them apart takes log₂ 20! = 61.1 bits, so at least 61.1 comparisons on average and 62 for the worst deck. Fast is whoever asks questions whose answer is open.",
+        "numbers": "Merge sort compares the front cards of two sorted halves, and the answer is almost always open: 0.96 bit per comparison for 20 cards, 0.99 for a million. Bubble sort keeps comparing neighbours that are already in order, and each swap mends only one of the 95 wrong pairs there are on average: 0.34 bit for 20 cards, 0.000037 for a million. Insertion sort tells 0.55 and falls towards naught too; quicksort falls towards 1/(2 ln 2) = 0.72 for very many cards."
+      },
+      "model": {
+        "intro": "Only the comparisons of two cards are counted; swapping and moving cost nothing here. Each method is written as English Wikipedia gives it in pseudocode.",
+        "bound": "A deck of n different cards can lie in n! orders, and every comparison has only two answers: after C comparisons at most 2^C cases can be told apart. So the worst deck needs at least ⌈log₂ n!⌉ comparisons, and the decks on average at least log₂ n! (English Wikipedia, “Comparison sort”).",
+        "bound_numbers": "Twenty cards: 20! = 2.43·10¹⁸ orders, 61.1 bits, so 62 comparisons for the worst deck. A single deck can be lucky: merge sort sorts the page's first deck with 61.",
+        "stirling": "For many cards Stirling's formula counts the bits: about n·log₂ n, less n·log₂ e.",
+        "stirling_numbers": "For a million cards at least 18,488,885 comparisons, as in English Wikipedia's table. Up to 1000 cards the page sums the logarithms; beyond, it takes Stirling's series.",
+        "bubble": "Bubble sort: on a reversed deck it compares and swaps every pair, n(n − 1)/2 times, and no statement runs more often (German Wikipedia, “Bubblesort”). Each swap mends exactly one pair that is the wrong way round; on average n(n − 1)/4 pairs are.",
+        "bubble_mean": "Each pass takes one larger card away from the left of every card. So it takes as many passes as the most larger cards any card has to its left, and one without a swap; against n(n − 1)/2 bubble sort saves only the last D(D − 1)/2 comparisons. The counts to the left of the cards are independent and even, and D follows from them (derived).",
+        "bubble_numbers": "Twenty cards: at most 190, on average 181.0 comparisons and 95 swaps. The page's first deck needs all 190: the 2 lies last with 18 larger cards to its left, and it moves forward only one place a pass.",
+        "insertion": "Insertion sort: every pair the wrong way round costs one swap, I in all, and every card asks once more unless it walks all the way to the start, being the smallest so far (L cards). On average n(n − 1)/4 + n − H_n comparisons (derived; the mean swaps from German Wikipedia).",
+        "insertion_numbers": "Twenty cards: on average 111.4 comparisons, at most 190. The first deck: 88 wrong pairs, 19 cards to insert, only the 1 walks to the start, so 88 + 19 − 1 = 106.",
+        "merge": "Merge sort: two sorted halves are merged by comparing their front cards and taking the smaller; once a half is used up, the rest follows without a question. At most n·l − 2^l + 1 comparisons (German Wikipedia, “Mergesort”); on average merging a and b cards costs a + b less the cards left over at the end (derived).",
+        "merge_numbers": "Twenty cards: at most 69, on average 63.5. Sixteen: on average 45.689, as in German Wikipedia's table.",
+        "quick": "Quicksort: each partition compares every card of a stretch with its last, n − 1 comparisons, and the pivot lands at a random place. This gives English Wikipedia's recurrence; solved 2(n + 1)·H_n − 4n, for very many cards about 2n·ln n = 1.39·n·log₂ n.",
+        "quick_numbers": "Twenty cards: on average 71.1. On a deck already sorted the pivot is the largest every time: 19 + 18 + … + 1 = 190 comparisons. Sorted, bubble sort and insertion sort need 19 each, merge sort 40."
+      },
+      "computed": {
+        "system": "The four methods run step by step on the page's deck, every comparison, every swap and every card moved. The race shows them in step, one comparison per panel and step; the means over all orders are formulas and sums.",
+        "time": "How long it takes: the mean number of comparisons divided by the comparisons a second.",
+        "bits": "How much a comparison tells on average: the bits in the order divided by the mean number of comparisons.",
+        "solved": "No time steps and no differential equation, only steps and sums. A million cards at a hundred million comparisons a second: bubble sort 83.3 minutes, insertion sort 41.7, merge sort 0.187 seconds, quicksort 0.248. By hand, one comparison a second: twenty cards take 3.0 minutes by bubble sort, 64 seconds by merge sort; a million take 15,844 years by bubble sort, 216 days by merge sort.",
+        "deck": "The deck is shuffled by Fisher and Yates, the random numbers from Mulberry32 and a seed. The page's first deck comes from 1945, the year John von Neumann invented merge sort (English Wikipedia, “Merge sort”); “Shuffle” takes the next seed.",
+        "left_out": "Left out: sorting without comparisons, such as putting cards into slots by their number, which the bound does not bind; what swapping, memory and a computer's caches cost; equal cards; other pivots and Hoare's partition; the hybrids in use today (Timsort, introsort)."
+      },
+      "symbols": {
+        "n": "number of cards",
+        "C": "number of comparisons",
+        "Cbar": "mean number of comparisons over all orders",
+        "Cmax": "comparisons for the worst deck",
+        "e": "Euler's number",
+        "S": "mean number of swaps",
+        "D": "passes bubble sort saves",
+        "d": "index of the passes saved",
+        "P": "probability over all orders",
+        "I": "pairs the wrong way round",
+        "L": "cards that walk to the start",
+        "H": "harmonic number, 1 + 1/2 + … + 1/n",
+        "l": "levels of halving, ⌈log₂ n⌉",
+        "M": "mean comparisons of a merge",
+        "ab": "cards of the two halves",
+        "i": "cards left of the pivot",
+        "t": "time taken",
+        "v": "comparisons a second",
+        "b": "bit per comparison"
+      }
+    },
+    "checks": {
+      "cases": {
+        "sorting": {
+          "reversed": {
+            "title": "Twenty reversed: bubble sort 190",
+            "setting": "Twenty cards, laid in reverse, by bubble sort.",
+            "reads": "German Wikipedia: on the reverse-sorted list bubble sort makes n·(n − 1)/2 swaps, and since it swaps only pairs it compared first, at least as many comparisons; no statement can run more than ½(n² − n) times.",
+            "why": "Checks the page's counted comparisons against the formula: 20·19/2 = 190; every pass swaps all it compares."
+          },
+          "sorted": {
+            "title": "Twenty sorted: quicksort 190",
+            "setting": "Twenty cards, already sorted, by quicksort.",
+            "reads": "English Wikipedia: Lomuto's partition takes the last element as the pivot, and on a list already in order the partition becomes the worst possible, O(n²). A partition of n elements makes n − 1 comparisons; in the most unbalanced case it leaves parts of 0 and n − 1 elements.",
+            "why": "Checks the page's quicksort on its worst deck: 19 + 18 + … + 1 = 190, as many as bubble sort on the reversed one.",
+            "step": "No source gives the number. On a sorted deck the last card of every stretch is its largest: the partition compares all the others with it, n − 1 comparisons, and leaves a stretch of n − 1 cards. Together (n − 1) + (n − 2) + … + 1 = n(n − 1)/2."
+          },
+          "merge_mean": {
+            "title": "Sixteen cards: merge sort 45.689 on average",
+            "setting": "Sixteen cards, merge sort on average over all orders.",
+            "reads": "German Wikipedia: merging two sorted runs of the same length l₀ takes 2·l₀²/(l₀ + 1) comparisons on average; its table gives 45.689 on average and 49 at most for a whole merge sort of 16 elements.",
+            "why": "Checks the page's mean, summed level by level over all merges, against the source's formula in fractions: 2·(2·(2·1 + 8/3) + 32/5) + 128/9 = 45.68889, the table's 45.689."
+          },
+          "quick_mean": {
+            "title": "Twenty cards: quicksort 71.105066 on average",
+            "setting": "Twenty cards, quicksort on average over all orders.",
+            "reads": "English Wikipedia: the partition makes n − 1 comparisons and the pivot lies at a random place, so C(n) = n − 1 + (2/n)·Σ C(i), i from 0 to n − 1; solved, C(n) ≈ 2n ln n ≈ 1.39·n·log₂ n.",
+            "why": "Checks the page's closed form, 2(n + 1)·H_n − 4n, against the source's recurrence, twenty steps in fractions: 71.105066."
+          },
+          "twenty": {
+            "title": "Twenty cards: at least 62",
+            "setting": "The page's twenty cards.",
+            "reads": "English Wikipedia: a method that always finishes after at most f(n) steps cannot tell more than 2^f(n) cases apart, so 2^f(n) ≥ n!, or equivalently f(n) ≥ log₂(n!); its table gives ⌈log₂(n!)⌉ = 62 for 20 elements.",
+            "why": "Checks the page's lower bound in whole numbers: 20! = 2,432,902,008,176,640,000 lies between 2⁶¹ and 2⁶², so 62."
+          },
+          "million": {
+            "title": "A million cards: at least 18,488,885",
+            "setting": "Many cards: a million.",
+            "reads": "English Wikipedia, the same table: for n = 1,000,000, ⌈log₂(n!)⌉ = 18,488,885, well approximated by n·log₂ n − n/ln 2.",
+            "why": "Checks Stirling's series, which the page takes from 1001 cards on, against the table: the same whole number."
+          }
+        }
+      },
+      "symbols": {
+        "sorting_n": "number of cards",
+        "sorting_Cmax": "comparisons for the worst deck",
+        "sorting_C": "number of comparisons",
+        "sorting_V": "mean comparisons of merging two runs",
+        "sorting_l0": "length of each of the two runs",
+        "sorting_S": "mean comparisons of a whole merge sort",
+        "sorting_Cn": "mean comparisons of quicksort for n cards",
+        "sorting_i": "cards left of the pivot",
+        "sorting_f": "comparisons after which a method is sure to be done"
+      }
+    }
+  }
+}

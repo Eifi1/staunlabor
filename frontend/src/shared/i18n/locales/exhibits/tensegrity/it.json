@@ -1,0 +1,197 @@
+{
+  "experiments": {
+    "tensegrity": {
+      "at": {
+        "prism": "Sul tavolo c’è una piccola torre: tre bastoncini di legno lunghi 17,8 cm che non si toccano da nessuna parte. Due triangoli di filo da pesca ne uniscono le estremità, e altri tre fili vanno dal piede di ogni bastoncino alla cima del successivo.",
+        "turn": "Ruotate la parte alta e torna indietro; lasciatela, e sta come prima. Annodate i tre fili laterali un millimetro più lunghi, e gli stessi bastoncini crollano in un groviglio lasco.",
+        "question": "Perché la parte alta sta ruotata di 150°, e da dove viene la rigidità, se a tenere i bastoncini sono solo fili?"
+      },
+      "view_scene": "Il prisma: tre bastoncini, due triangoli di fili d’estremità, tre fili laterali",
+      "view_chart": "La coppia della mano in funzione della torsione",
+      "view_trick": "La lunghezza del filo laterale in funzione della torsione",
+      "view_modes": "I 18 autovalori della matrice di rigidezza",
+      "scene": {
+        "hand": "mano {{torque}} mN·m",
+        "twist": "torsione {{deg}}°"
+      },
+      "chart": {
+        "axis_twist": "torsione in alto",
+        "axis_torque": "coppia della mano (mN·m)",
+        "caption": "La coppia che serve a una mano per tenere la parte alta a ogni torsione: nulla a 150°, che riporta lì da entrambi i lati, tanto più ripida quanto più tesi i fili. In grigio: dove ogni filo pende lasco. La scala arriva alle coppie a 135° e 165°; più in là la curva esce dal riquadro."
+      },
+      "trick": {
+        "tied": "annodato a",
+        "axis_twist": "torsione in alto",
+        "axis_length": "filo laterale (mm)",
+        "caption": "La lunghezza del filo laterale in funzione della torsione, con la lunghezza dei bastoncini fissa e i fili d’estremità appena tesi: la più corta a 150°. Tratteggiata la lunghezza a cui è annodato; dove la curva sta sotto, il filo pende lasco e la parte alta gira liberamente."
+      },
+      "modes": {
+        "loose": "1 mm troppo lungo",
+        "fits": "giusto",
+        "tight": "1 mm più corto",
+        "axis": "autovalore (N/m)",
+        "caption": "I 18 autovalori della matrice di rigidezza per i vostri bastoncini, con i fili laterali annodati un millimetro troppo lunghi, giusti e un millimetro più corti; quelli nulli contati a sinistra, quello della torsione (il settimo) più grande. Solo la trazione lo stacca da zero."
+      },
+      "play": {
+        "title": "Ruotare, tendere, lasciare",
+        "hint": "Trascinate di lato il triangolo in alto, o spostate la torsione, per ruotare la parte alta a mano; «Lascia» la fa tornare da sola. Fili laterali annodati più corti tirano di più; annodati più lunghi, il prisma si allenta.",
+        "caption": "Il prisma visto un po’ dall’alto, o dritto dall’alto: i bastoncini spingono (rosso), i fili tirano (blu, più spessi quanto più tirano), un filo lasco pende tratteggiato. L’arco verde è la spinta della mano sulla parte alta.",
+        "let_go": "Lascia",
+        "view": "Vista",
+        "view_side": "Di lato",
+        "view_top": "Dall’alto",
+        "twist": "Torsione in alto",
+        "twist_hint": "Misurata lungo un bastoncino, dal piede alla cima. Contata dal prisma diritto, i cui fili laterali stanno verticali, è di 120° in meno.",
+        "tighten": "Fili laterali annodati più corti",
+        "tighten_hint": "Della lunghezza giusta: di più è più teso, sotto zero più lasco. I fili d’estremità restano di 76,2 mm.",
+        "strut": "Lunghezza dei bastoncini",
+        "strut_hint": "Il modello di Burkhardt ha 7 pollici, 177,8 mm. A 111,9 mm i fili laterali risultano lunghi quanto quelli d’estremità: nove fili uguali.",
+        "status": {
+          "rest": "Sta a 150°: i fili laterali tirano con {{side}} N, i bastoncini spingono con {{strut}} N.",
+          "fits": "Giusto: sta a 150°, ma senza trazione nei fili una piccola rotazione non costa nulla, e traballa.",
+          "loose": "Lasco: da {{lo}}° a {{hi}}° ogni filo pende lasco, e lì la parte alta gira liberamente.",
+          "held": "Tenuto a {{twist}}°: la mano ha bisogno di {{torque}} mN·m, il prisma spinge indietro verso 150°.",
+          "held_free": "Tenuto a {{twist}}°: ogni filo pende lasco, la mano non sente nulla.",
+          "touch": "Qui i bastoncini si incrocerebbero: un prisma vero si blocca."
+        },
+        "twist_tile": "Torsione",
+        "height_tile": "Altezza",
+        "side_tile": "Filo laterale tira",
+        "end_tile": "Filo d’estremità tira",
+        "strut_tile": "Bastoncino spinge",
+        "torque_tile": "Coppia della mano",
+        "stiffness_tile": "Rigidezza alla rotazione",
+        "mode_tile": "Autovalore della torsione",
+        "mode_note": "{{n}} dei 18 autovalori nulli",
+        "gap_tile": "Distanza tra i bastoncini",
+        "free_tile": "Gira liberamente, per lato",
+        "free_note": "da {{lo}}° a {{hi}}°"
+      },
+      "model": {
+        "intro": "Burkhardt descrive il prisma su un cilindro: gli angoli del triangolo in basso a 0°, 120° e 240° su un cerchio di raggio r, quelli in alto ruotati di θ e più in alto di h. Ogni bastoncino va da un piede all’angolo superiore con lo stesso nome, ogni filo laterale da lì all’angolo superiore precedente.",
+        "chord": "La lunghezza di una corda tra due punti di un cilindro di raggio r, dalla loro differenza di altezza e di angolo.",
+        "side_intro": "Fissata la lunghezza s dei bastoncini, la corda del bastoncino dà l’altezza, e ne segue il filo laterale, 120° indietro:",
+        "side": "Il filo laterale alla torsione θ: il più corto dove sin(θ − π/3) = 1, a θ = 150°.",
+        "side_numbers": "I bastoncini di 7 pollici e i fili d’estremità di 3 pollici di Burkhardt (r = 43,99 mm) danno 157,82 mm, 6,2135 pollici. Annodato a questa lunghezza, il filo laterale tiene il prisma a 150°: ogni rotazione dovrebbe allungarlo.",
+        "force_intro": "Quali forze lo tengono lì, Tibert e Pellegrino lo scrivono in densità di forza, la forza di ogni elemento divisa per la sua lunghezza: in ogni angolo si bilanciano.",
+        "balance": "In ogni angolo le densità di forza per le direzioni degli elementi danno zero; in verticale un bastoncino e un filo laterale si dividono l’altezza, quindi le loro densità di forza sono uguali e opposte; in orizzontale un prisma stabile richiede q_l² = 3·q_b·q_t.",
+        "force_numbers": "Con triangoli uguali i fili laterali portano √3 volte la densità di forza dei fili d’estremità, i bastoncini −√3: l’unica autotensione che danno Aloui et al. Annodati 1 mm più corti, i fili laterali tirano con 3,41 N, quelli d’estremità con 0,95 N, e i bastoncini spingono con 3,84 N: 21,6, 12,5 e −21,6 N/m.",
+        "stretch_intro": "Da dove viene la trazione: i fili laterali sono annodati più corti della lunghezza giusta, il nylon si allunga, e il prisma si assesta al raggio in cui l’energia dei fili è minima.",
+        "stretch": "Un filo tira in proporzione al suo allungamento, uno lasco per nulla; il prisma prende il raggio in cui l’energia dei fili non scende più.",
+        "stretch_numbers": "Un filo di nylon di 0,5 mm (2,93 GPa) ha EA = 575 N. I fili si allungano dello 0,6 %, il raggio cresce da 43,99 a 44,07 mm, e il prisma è alto 156,1 mm.",
+        "hand_intro": "Una mano che ruota la parte alta sente quanto in fretta l’energia dei fili sale con la torsione:",
+        "hand": "La coppia contro cui tiene la mano: nulla a 150° e che riporta lì da entrambi i lati; la sua pendenza lì, la rigidezza alla rotazione, cresce con la trazione T.",
+        "hand_numbers": "Riportata a 140°, la mano ha bisogno di 50,2 mN·m e la parte alta sale di 1,2 mm; spinta a 160°, 50,2 mN·m nell’altro verso, e scende di 0,9 mm. A 120° servono 0,42 N·m, con i fili laterali che tirano con 13,3 N. La rigidezza è di 0,218 N·m per radiante, 3,8 mN·m per grado. A 165° i bastoncini passano a 1,6 mm l’uno dall’altro.",
+        "loose": "Annodati troppo lunghi, tutti i fili pendono laschi su un intervallo di torsioni: un millimetro di troppo, da 132,3° a 167,7°, e la parte alta ciondola di 17,7° per lato."
+      },
+      "computed": {
+        "system": "Il prisma come un solo sistema: sei angoli con tre coordinate ciascuno, 18 incognite, e dodici elementi. La sua rigidezza è la matrice di rigidezza tangente di Guest:",
+        "matrix": "Ogni elemento aggiunge la sua rigidezza assiale, meno la sua densità di forza, lungo la sua direzione, e la sua densità di forza in ogni direzione (la sua matrice delle tensioni). Gli autovalori λ della matrice sono le rigidezze del prisma, i suoi autovettori i modi in cui si muove.",
+        "maxwell_intro": "Quanti autovalori nulli aspettarsi lo dice la regola di Maxwell, estesa da Calladine (nella tesi di Tibert):",
+        "maxwell": "Tre volte gli angoli, meno gli elementi e i sei moti d’insieme, dà i meccanismi meno le autotensioni. Per il prisma zero: un’autotensione, quindi un meccanismo – la parte alta ruota e scende insieme, senza dapprima allungare alcun elemento.",
+        "solved": "Calcolato nel browser: il raggio dimezzando cento volte l’intervallo di ∂E/∂r tra i fili d’estremità appena tesi e i bastoncini distesi; dove la parte alta si ferma, per bisezione sul segno della coppia; i 18 autovalori con le rotazioni di Jacobi, ognuna delle quali azzera un termine fuori dalla diagonale, passata dopo passata.",
+        "modes_numbers": "Il prisma di Burkhardt annodato 1 mm più corto: sei autovalori nulli (il prisma che si muove tutto insieme), quello della torsione 73,4 N/m, quelli dei fili da 5,08 kN/m, quelli dei bastoncini 5,66 MN/m. Senza trazione anche quello della torsione è nullo, sette in tutto; un millimetro troppo lungo, nove.",
+        "left_out": "Tralasciato: la gravità (pochi grammi contro newton di trazione); l’accorciamento dei bastoncini stessi nella forma; nodi e occhielli; la forma di un prisma lasco, che i suoi fili non fissano (la pagina disegna i suoi triangoli alla lunghezza dei loro fili); rotazioni che rompono la simmetria di ordine tre; quanto in fretta la parte alta torna indietro."
+      },
+      "sweet": {
+        "trick": "Il «trucco» di Burkhardt: con la lunghezza dei bastoncini fissa, ruotando la parte alta le estremità di ogni filo laterale prima si avvicinano, poi si allontanano di nuovo. Annodato alla lunghezza più corta, a 150°, la parte alta non può ruotare senza allungare un filo: così i fili tengono i bastoncini dove sono.",
+        "numbers": "Vicino a 150° la lunghezza del filo cambia appena: un millimetro di troppo lascia ruotare la parte alta di 17,7° per lato. Per questo va annodato più corto: la trazione irrigidisce l’unico moto che le lunghezze da sole non fermano, 0,218 N·m per radiante a 3,41 N."
+      },
+      "symbols": {
+        "l": "lunghezza di una corda",
+        "dz": "differenza di altezza",
+        "r": "raggio del cerchio dei triangoli",
+        "dtheta": "differenza di angolo",
+        "t": "lunghezza di un filo laterale",
+        "s": "lunghezza di un bastoncino",
+        "theta": "torsione in alto, lungo un bastoncino",
+        "q": "densità di forza, forza divisa per la lunghezza (trazione positiva)",
+        "x": "posizione di un angolo",
+        "qsl": "densità di forza di un bastoncino e di un filo laterale",
+        "qbt": "densità di forza dei fili d’estremità in basso e in alto",
+        "T": "trazione di un filo",
+        "EA": "rigidezza assiale del filo, modulo per sezione",
+        "l0": "lunghezza di un filo non allungato",
+        "E": "energia dei fili",
+        "M": "coppia della mano",
+        "k": "rigidezza alla rotazione a 150°",
+        "K": "matrice di rigidezza, 18 per 18",
+        "a": "direzione di un elemento ai suoi due angoli",
+        "g": "rigidezza assiale di un elemento, e la stessa meno la sua densità di forza",
+        "S": "matrice delle tensioni di un elemento",
+        "lambda": "un autovalore, una rigidezza",
+        "v": "un autovettore, un modo di muoversi",
+        "j": "angoli, 6",
+        "b": "elementi, 12",
+        "m": "meccanismi",
+        "ss": "autotensioni"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tensegrity": {
+          "burkhardt": {
+            "title": "Il modello di Burkhardt: il filo laterale di 6,2135 pollici",
+            "setting": "Bastoncini di 7 pollici, fili d’estremità di 3 pollici, i fili laterali annodati giusti.",
+            "reads": "Burkhardt: minimizzare s² + 2r² cos θ − 2r² cos(2π/3 − θ); la soluzione è θ = 5π/6 = 150°. Nel suo esperimento s = 7 e u = 3, quindi r² = 3 e t² = 49 − 6√3 = 38,6077: t = 6,2135 pollici (158 mm). Annodata a questo minimo, la struttura è stabile: il «trucco».",
+            "why": "Verifica il filo laterale della pagina contro la cifra della fonte: √(49 − 6√3) = 6,2135 pollici = 157,82 mm. La stessa formula da un’altra mano: esatto."
+          },
+          "twist": {
+            "title": "Lasciato a 120°, di nuovo a 150°",
+            "setting": "Il modello di Burkhardt annodato 1 mm più corto, la parte alta tenuta a 120°, poi lasciata.",
+            "reads": "Burkhardt: θ = 5π/6 = 150°. Wikipedia: i triangoli delle cime e dei piedi delle aste sono ruotati l’uno rispetto all’altro di 5π/6 radianti (150 gradi). Tibert e Pellegrino: contata dal cavo laterale verticale, l’asta è più lunga a θ = π(1/2 − j/v), 30° per v = 3, j = 1.",
+            "why": "Verifica dove si ferma il prisma della pagina: procede per bisezione sulla coppia della mano da 120° e arriva a 150,000°, dove il filo laterale è più corto. I 30° della rassegna dal prisma diritto e i 120° che lì copre un bastoncino fanno gli stessi 150°."
+          },
+          "equal": {
+            "title": "Nove fili uguali: bastoncini 1,468 volte più lunghi",
+            "setting": "Bastoncini di 1,468 volte i fili d’estremità, 111,86 mm, i fili laterali annodati giusti.",
+            "reads": "Tibert e Pellegrino: un prisma triangolare con nove cavi di lunghezza 1; l’ottimizzazione di Pellegrino dà aste di 1,468, contro il valore teorico √(1 + 2/√3) ≈ 1,4679; il rilassamento dinamico di Motro è giunto a 1,468.",
+            "why": "Verifica la geometria della pagina contro due ricerche di forma numeriche: con bastoncini di 1,468 i fili laterali della pagina risultano 1,00016 volte quelli d’estremità, tutti e nove uguali. 1,468 è arrotondato all’ultima cifra, il che consente 7,3·10⁻⁴; lo scarto di 1,6·10⁻⁴ è questo arrotondamento."
+          },
+          "self_stress": {
+            "title": "L’autotensione: √3 a 1",
+            "setting": "Il modello di Burkhardt annodato 1 mm più corto, lasciato.",
+            "reads": "Aloui et al.: il Triplex ha un solo stato di autotensione, w₁[−√3, −√3, −√3, √3, √3, √3, 1, 1, 1, 1, 1, 1]: tre aste, tre cavi laterali, sei cavi orizzontali. Tibert e Pellegrino: l’equilibrio verticale dà q_s = −q_l, e un prisma stabile richiede q_l² − 3q_b q_t = 0.",
+            "why": "Verifica le forze con cui si assesta il prisma della pagina: la densità di forza dei fili laterali su quella dei fili d’estremità, 21,6/12,5 N/m = 1,7321 = √3. Il calcolo non la fissa mai: discende dall’allungamento dei fili e dal raggio di energia minima."
+          },
+          "no_prestress": {
+            "title": "Senza trazione la torsione non costa nulla",
+            "setting": "Il modello di Burkhardt, i fili laterali annodati esattamente giusti, lasciato.",
+            "reads": "Tibert, da Calladine: 3j − b − c = m − s. Aloui et al.: il prisma ha un solo stato di autotensione. Tibert: in assenza di presollecitazione la struttura non ha rigidezza in quella direzione. Guest: per ogni meccanismo la matrice di rigidezza del materiale non dà alcuna rigidezza.",
+            "why": "Con 6 angoli, 12 elementi e 6 moti d’insieme, m − s = 0: un’autotensione, quindi un meccanismo. Senza trazione il settimo autovalore della matrice di rigidezza deve essere nullo; quello della pagina è 1,2·10⁻¹⁰ N/m, arrotondamento in una matrice il cui massimo è 5,7 MN/m. Derivato: nessuna fonte conta gli autovalori del prisma.",
+            "step": "Nessuna fonte conta gli autovalori del prisma. La regola di Maxwell estesa da Calladine dà m − s = 18 − 12 − 6 = 0, Aloui et al. un’autotensione, quindi un meccanismo; lungo un meccanismo la parte materiale di Guest non dà nulla, e senza trazione anche la matrice delle tensioni è nulla: il settimo autovalore è nullo."
+          },
+          "prestress": {
+            "title": "Annodato 1 mm più corto: la torsione a 73,42 N/m",
+            "setting": "Il modello di Burkhardt annodato 1 mm più corto, lasciato.",
+            "reads": "Guest: K = AĜAᵀ + S, ĝ = g − t̂; lungo un meccanismo la parte materiale non dà nulla e la forza è solo S·m; se Q = DᵀSD è definita positiva, ogni meccanismo ha rigidezza positiva. Tibert: con la presollecitazione la rigidezza le è proporzionale.",
+            "why": "Verifica il settimo autovalore contro la matrice delle tensioni lungo il meccanismo, a mano: la parte alta ruota, l’altezza segue i bastoncini, meno la rotazione e il sollevamento dell’insieme; 3·3,41 N·√3·(44,07 mm)²/157,75 mm = 0,2181 N·m diviso 2,971·10⁻³ m²: 73,42 N/m. Il meccanismo si mescola un poco con l’allungamento dei fili: 1,7·10⁻⁵. Derivato.",
+            "step": "Nessuna fonte scrive l’autovalore della torsione del prisma. Lungo il meccanismo m (la parte alta che ruota di un radiante, l’altezza che segue i bastoncini) agisce solo la matrice delle tensioni di Guest: mᵀSm è la trazione dei fili per la derivata seconda delle loro lunghezze, 3·T·√3·r²/t, la rigidezza alla rotazione. Divisa per mᵀm, meno la rotazione e il sollevamento dell’insieme, è l’autovalore: (3√3·T·r²/t)/((3/2)(r² + (dh/dθ)²))."
+          }
+        }
+      },
+      "symbols": {
+        "tensegrity_t": "lunghezza del filo laterale",
+        "tensegrity_s": "lunghezza di un bastoncino",
+        "tensegrity_r": "raggio del cerchio dei triangoli",
+        "tensegrity_u": "lunghezza di un filo d’estremità",
+        "tensegrity_theta": "torsione in alto, lungo un bastoncino",
+        "tensegrity_v": "angoli di ogni poligono d’estremità, 3",
+        "tensegrity_jj": "di quanti angoli sono sfalsate le estremità di un bastoncino, 1",
+        "tensegrity_ql": "densità di forza dei fili laterali",
+        "tensegrity_qb": "densità di forza dei fili d’estremità in basso",
+        "tensegrity_qt": "densità di forza dei fili d’estremità in alto",
+        "tensegrity_qs": "densità di forza dei bastoncini",
+        "tensegrity_j": "angoli, 6",
+        "tensegrity_b": "elementi, 12",
+        "tensegrity_m": "meccanismi",
+        "tensegrity_ss": "autotensioni",
+        "tensegrity_lambda7": "settimo autovalore della matrice di rigidezza",
+        "tensegrity_T": "trazione dei fili laterali",
+        "tensegrity_h": "altezza del prisma",
+        "tensegrity_mvec": "il meccanismo: il moto degli angoli per un radiante di rotazione",
+        "tensegrity_S": "matrice delle tensioni"
+      }
+    }
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "ramp": {
+      "at": {
+        "track": "A wooden track, gently tilted, with little bells above it that slide along it. Let a ball go at the top: it rolls down and strikes every bell it passes. Evenly spaced, the bells ring faster and faster.",
+        "question": "Slide the bells until they ring an even beat. Then push the ball up from the bottom: what beat do you hear?"
+      },
+      "view_track": "The track from the side with {{count}} bells and the ball",
+      "view_odd": "The speed against time in equal beats; under it each beat's way in equal triangles: 1, 3, 5, 7 …",
+      "play": {
+        "title": "Let the ball roll",
+        "hint": "Let the ball go at the top or push it up from the bottom. Take a bell and slide it along the track. How must the gaps grow for the bells to ring an even beat?",
+        "caption": "The track from the side to scale, as steep as it is; the ball and the bells drawn larger. A bell lights up as the ball strikes it.",
+        "release": "Let go",
+        "push": "Push up",
+        "count": "Bells",
+        "equal": "Space evenly",
+        "even": "Space for an even beat",
+        "angle": "Slope of the track",
+        "angle_hint": "The page starts at 2°. Steeper, the ball rolls faster, but the places for an even beat stay the same.",
+        "sound_hint": "Each bell a pure tone, from C6 to D7 (pentatonic), fading in 0.3 s (assumed). Let the ball roll to hear it.",
+        "volume": "Volume",
+        "run": "Run to the foot",
+        "uneven": "Off an even beat",
+        "momentum": "The ball's momentum",
+        "status": {
+          "even": "An even beat: a bell every {{beat}} s.",
+          "uneven": "An uneven beat: from {{shortest}} s to {{longest}} s between two strokes."
+        },
+        "verdict": "As the odd numbers: 1 : 3 : 5 : 7 … The ball gains the same speed in every beat, so in every beat it covers the same stretch more than in the beat before. Pushed up, it loses the same speed in every beat and rings the same beat backwards.",
+        "beat": "The beat, spaced for an even beat",
+        "last_gap": "Last gap, times the first"
+      },
+      "chart": {
+        "place": "Way from the start",
+        "time": "Time",
+        "caption": "The ball's way against time, from the let-go or the push: a parabola. Each dot is a stroke of a bell, in that bell's colour."
+      },
+      "table": {
+        "bell": "Bell",
+        "place": "Place (cm)",
+        "gap": "Gap (cm)",
+        "ratio": "÷ first",
+        "interval": "Interval (s)"
+      },
+      "change": {
+        "title": "Change the track",
+        "hint": "The track's length, a groove instead of a flat track, a heavier ball.",
+        "length": "Length of the track",
+        "length_hint": "The page starts at 2 m. The bells keep their share of the length.",
+        "groove": "Width of the groove",
+        "groove_hint": "0 is a flat track. In a groove the ball rolls on its two edges, on a smaller radius: it spins faster and speeds up less. The ball is 40 mm across; marked, half of that, 20 mm.",
+        "mass": "Mass of the ball",
+        "mass_hint": "The page starts at 260 g. A heavier ball rolls exactly the same; only its momentum grows.",
+        "share": "Share of g·sin α",
+        "acceleration": "Acceleration",
+        "run": "Run to the foot",
+        "foot": "Speed at the foot",
+        "force": "Force along the track",
+        "momentum": "Momentum at the foot"
+      },
+      "model": {
+        "intro": "The page's track is 2 m long and tilted by 2°; the ball is 4 cm across and weighs 260 g. Let go at the top, it gains the same speed in every second: it accelerates uniformly, at 0.2445 m/s², and reaches the foot after 4.05 s.",
+        "motion": "From rest, at a fixed acceleration a: the speed grows with the time, the way with its square.",
+        "odd": "So in equal times the ball covers ways that stand as the odd numbers, 1 : 3 : 5 : 7. After one beat it has come one stretch, after two four, after three nine: the squares grow by the odd numbers. Galileo wrote it down in 1638, in his “Discorsi”.",
+        "odd_reads": "The way in the k-th of equal stretches of time is 2k − 1 times the way in the first.",
+        "bells": "The ball strikes a bell s_k below the start at the time t_k. Six bells evenly spaced, every 33.3 cm, ring after 1.65, 2.34, 2.86, 3.30, 3.69 and 4.05 s: the intervals shrink from 1.65 s to 0.35 s. For an even beat they must stand at 5.6, 22.2, 50, 88.9, 138.9 and 200 cm: then they ring every 0.674 s, and their gaps grow as 1 : 3 : 5 : 7 : 9 : 11.",
+        "beat": "When the ball strikes the bell at s_k. N bells at L·(k/N)² ring an even beat, T/N; T is the whole run.",
+        "rolling": "A rolling ball has to spin too. Part of the slope's pull goes into its spin, and it speeds up less than a block sliding without friction. A solid ball on a flat track accelerates at five sevenths of g·sin α.",
+        "rolling_reads": "The rolling ball's acceleration: the slope's pull, shared between the ball's mass and its spin. r_c is the radius it rolls on, from its axis to the track; on a flat track its radius r.",
+        "groove": "In a groove narrower than the ball, it rolls on the groove's two edges. They touch the ball w/2 either side of its middle, nearer its axis than a flat track does: r_c is smaller than r, the ball spins faster and speeds up less. In a groove of 20 mm, half the ball's width, it gets 15/23 = 0.652 of g·sin α instead of 5/7, and the run takes 4.23 s; in the page's widest groove, 36 mm, only 0.32. The sources do not give this step; it is derived here.",
+        "groove_reads": "The radius the ball rolls on in the groove: from its axis to the groove's two edges.",
+        "push": "Pushed up from the foot just hard enough to come to rest at the start, at 0.99 m/s, it slows down at the same a. It runs the same parabola backwards: after 4.05 s it stands at the top, after 8.09 s it is back at the foot. Going up it rings the beat backwards, coming down forwards again.",
+        "push_reads": "The push that just carries the ball to the start is the speed it would have at the foot, let go at the top. The way from the start is the same parabola, shifted by T.",
+        "momentum": "In terms of momentum: the force along the track that is left after the spin, F = m·a, is the same everywhere, 0.064 N. It gives the ball the same momentum in every beat, at the even beat of 0.674 s 0.043 kg·m/s each; at the foot it has 0.26 kg·m/s. A heavier ball gains more momentum but rolls exactly the same.",
+        "momentum_reads": "The momentum the force F adds in the time Δt. If F stays the same, the momentum grows by the same amount in equal times."
+      },
+      "symbols": {
+        "s": "way from the start, down the track",
+        "a": "the ball's acceleration along the track",
+        "t": "time since the let-go",
+        "v": "the ball's speed",
+        "dt": "length of one beat",
+        "k": "number of the beat or of the bell",
+        "tk": "time the ball strikes the k-th bell",
+        "sk": "place of the k-th bell, from the start",
+        "L": "length of the track",
+        "N": "number of bells",
+        "T": "run from the start to the foot",
+        "g": "gravitational acceleration, 9.80665",
+        "alpha": "slope of the track",
+        "I": "the ball's moment of inertia about its centre",
+        "m": "mass of the ball",
+        "r": "radius of the ball",
+        "rc": "radius the ball rolls on",
+        "w": "distance between the groove's two edges",
+        "v0": "speed of the push at the foot",
+        "dp": "momentum added in Δt",
+        "F": "force along the track that speeds the ball up",
+        "Ak": "strength of the k-th bell's tone",
+        "tau": "how fast a bell's tone fades, assumed",
+        "fk": "tone of the k-th bell",
+        "nk": "number of the note, counted from C0 (A4 = 69)"
+      },
+      "computed": {
+        "system": "The page needs no time loop: the ball's place and speed are closed formulas, computed in your browser with the same formulas as in the page's engine. At every frame the page asks where the ball is; when it strikes each bell is worked out beforehand, t_k = √(2s_k/a), and pushed up T − t_k and T + t_k.",
+        "sound": "What the speaker plays: each bell as a pure tone, a pentatonic scale from C6 (1046.5 Hz) to D7 (2349.3 Hz), struck as the ball's middle rolls past it and fading with τ = {{tau}} s. Both are assumed, not computed from the bells.",
+        "left_out": "Left out: rolling resistance and the air, which would slow the ball a little more on every metre; the speed each bell takes as it is struck; slipping: the page assumes the ball rolls without slipping; the ball's size next to the bells (a bell sounds as the ball's middle passes); the buffer at the foot, where the ball simply stops; a push harder or softer than the one that just reaches the start."
+      },
+      "sweet": {
+        "trick": "The trick: in every beat of equal length, the ball gains the same speed. The way in one beat is the area under the speed: in the first one triangle, in the second three of the same size, in the third five. Each beat has two triangles more than the one before.",
+        "momentum": "In terms of momentum: the slope adds the same momentum in every beat, hence the equal steps of speed. Going up, it takes the same momentum away in every beat: the same steps, backwards.",
+        "galileo": "In his “Discorsi” of 1638, Galileo had a bronze ball roll down a groove in a wooden beam and timed it with water running out of a vessel: a quarter of the channel took precisely half the time. On the page, with six bells spaced for an even beat, the third hangs at 50 cm, a quarter of the track, and rings after 2.02 s, half of 4.05 s. Thomas Settle repeated the experiment in 1961 with Galileo's means, with results as precise as Galileo had reported."
+      },
+      "odd": {
+        "time": "time",
+        "speed": "speed",
+        "caption": "The speed against time, a straight line; the area under it is the way. Each beat two equal triangles more: 1, 3, 5, 7 …"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ramp": {
+          "quarter": {
+            "title": "A quarter of the track in half the time",
+            "setting": "The page's track, 2 m at 2°, six bells spaced for an even beat; the ball let go at the top.",
+            "reads": "Galileo rolled the ball only a quarter of the channel and found the time precisely half; in a hundred trials the ways stood as the squares of the times, at every slope. His experiment was repeated with his means, and the precision matched his report.",
+            "why": "Checks when the ball strikes a bell: the third of six stands at 50 cm, a quarter of the track, and rings after half the whole run, 2.02 s of 4.05 s."
+          },
+          "odd": {
+            "title": "The odd numbers: seven times as far in the fourth beat",
+            "setting": "The page's track, the ball let go at the top; the run cut into six equal beats.",
+            "reads": "In equal intervals of time counted from the start, a uniformly accelerated body covers ways that stand as the odd numbers 1, 3, 5, 7: falling from rest, in each following interval of the same length 3, 5, 7 times as far as in the first.",
+            "why": "Checks the ball's place, which the page draws at every frame: the way in the fourth beat, s(4Δt) − s(3Δt), is 7 times the way in the first."
+          },
+          "rolling": {
+            "title": "The rolling solid ball: five sevenths",
+            "setting": "The page's track without a groove: 2°, a solid ball 4 cm across.",
+            "reads": "A body rolling on an inclined plane, moved only by static friction, the normal force and its weight, accelerates at g·sin θ/(1 + (r_g/r)²); r_g = √(I/m) is its radius of gyration. A solid ball has I = 2/5·m·r².",
+            "why": "Checks the acceleration the page computes everything from: 5/7 · 9.80665 m/s² · sin 2° = 0.24446 m/s²."
+          },
+          "groove": {
+            "title": "In the groove: a smaller radius",
+            "setting": "The page's track with a groove of 20 mm, half the ball's width.",
+            "reads": "r_g/r depends on the shape and the distribution of mass, not on the size or the density. It changes, though, when the body rolls on another radius, like a wheel set on its wheels or on its axle.",
+            "why": "Checks the groove: the ball rolls on r_c = √3/2·r and accelerates at 15/23 of g·sin α, 0.22320 m/s² instead of 0.24446.",
+            "step": "The groove's edges touch the ball w/2 either side of its middle, in the plane across the track; there they lie √(r² − (w/2)²) below its axis. Rolling without slipping, these points stand still: v = ω·r_c. So the radius it rolls on is r_c, and into the first source's formula goes (r_g/r_c)² = 2/5·r²/r_c²; with w = r, r_c² = 3/4·r², and the denominator becomes 1 + 8/15 = 23/15."
+          },
+          "beat": {
+            "title": "The even beat: every 0.6742 s",
+            "setting": "The page's track, six bells spaced for an even beat; the ball let go at the top.",
+            "reads": "At a fixed acceleration a from rest (initial speed u = 0), the way is s = ut + ½·a·t². To the foot, s = L, the ball needs T = √(2L/a).",
+            "why": "Checks the interval between the third and the fourth bell: T/6 = 0.6742 s, like all the others."
+          },
+          "push": {
+            "title": "Pushed up: the top bell after five sixths",
+            "setting": "The page's track, six bells spaced for an even beat; the ball pushed up from the foot, just to the start.",
+            "reads": "On a plane sloping down a body speeds up; on one sloping up it slows down. At a fixed acceleration, v = u + at, s = ut + ½at² and v² = u² + 2as, the acceleration here against the motion.",
+            "why": "Checks the ball on its way up: the push u = √(2aL) leaves nothing at the top, and the ball strikes the top bell, L/36 below the start, after 3.3709 s, five sixths of the run, one beat before it stops."
+          }
+        }
+      },
+      "symbols": {
+        "ramp_s": "way from the start",
+        "ramp_a": "acceleration of the ball",
+        "ramp_t": "time since the let-go or the push",
+        "ramp_L": "length of the track",
+        "ramp_dt": "length of one beat",
+        "ramp_theta": "slope of the track",
+        "ramp_rg": "the ball's radius of gyration",
+        "ramp_r": "radius of the ball",
+        "ramp_I": "the ball's moment of inertia",
+        "ramp_m": "mass of the ball",
+        "ramp_rc": "radius the ball rolls on",
+        "ramp_w": "width of the groove",
+        "ramp_u": "initial speed",
+        "ramp_T": "run from the start to the foot"
+      }
+    }
+  }
+}

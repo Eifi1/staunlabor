@@ -9,6 +9,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/twopoint";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { IconAction } from "./play-controls";
@@ -38,6 +39,7 @@ export function TwopointPage() {
   return (
     <ExhibitFrame
       exhibit="twopoint"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.twopoint.at.points")}</p>

@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "hall": {
+      "at": {
+        "strip": "In una striscia sottile passa corrente, da sinistra a destra. Sul bordo superiore e su quello inferiore c’è un filo, e tutti e due portano a uno strumento. Segna zero. Se avvicina un magnete alla faccia della striscia, la lancetta si sposta: di traverso alla corrente è nata una tensione, l’effetto Hall.",
+        "play": "Quattro strisce sono pronte, due di metallo e due del semiconduttore germanio. Corrente e magnete sono orientati allo stesso modo per tutte, eppure con due la lancetta si sposta dall’altra parte. Quali sono, e che cosa si muove dentro?"
+      },
+      "view_scene": "La striscia vista dall’alto: le cariche al suo interno, i bordi carichi, il campo magnetico e lo strumento da bordo a bordo",
+      "view_chart": "La tensione di Hall in funzione del campo magnetico per questa striscia e, tratteggiata, per quella di segno opposto",
+      "view_kinds": "Due strisce con la stessa corrente: le cariche positive vanno a destra, le negative a sinistra, e tutte sono spinte verso il bordo superiore",
+      "scene": {
+        "away": "Il campo magnetico si allontana da Lei, verso il fondo (croci)",
+        "towards": "Il campo magnetico viene verso di Lei (punti)",
+        "none": "Nessun campo magnetico",
+        "electrons": "Gli elettroni vanno a sinistra, contro la corrente",
+        "holes": "Le lacune vanno a destra, con la corrente",
+        "current": "Corrente",
+        "push_field": "spinta del campo magnetico",
+        "push_edge": "spinta dei bordi carichi"
+      },
+      "chart": {
+        "up": "bordo superiore rispetto all’inferiore, in {{unit}}",
+        "along": "campo magnetico in mT",
+        "copper": "rame",
+        "zinc": "zinco",
+        "n_germanium": "germanio n",
+        "p_germanium": "germanio p",
+        "caption": "In grassetto: la striscia inserita. Tratteggiata: quella di segno opposto, con la stessa corrente e lo stesso spessore. L’anello sta al campo magnetico impostato."
+      },
+      "kinds": {
+        "positive": "Cariche positive",
+        "negative": "Cariche negative",
+        "current": "Corrente",
+        "caption": "Stessa corrente, stesso campo magnetico, verso il fondo. La freccia colorata è la spinta del campo: tutte e due le volte verso l’alto. Cambia solo il segno dei bordi."
+      },
+      "play": {
+        "title": "Avvicinare il magnete",
+        "hint": "Cambi la striscia e guardi la lancetta. Poi giri il magnete e renda la striscia più sottile.",
+        "caption": "Lo strumento mostra il bordo superiore rispetto a quello inferiore; la sua scala è regolata per ogni striscia e spessore. Su una carica sono disegnate le due spinte, che si annullano. Numero e ritmo delle cariche non sono quelli reali.",
+        "turn": "Girare il magnete",
+        "strip": "Striscia",
+        "strips": {
+          "copper": "Rame",
+          "zinc": "Zinco",
+          "n_germanium": "Germanio n",
+          "p_germanium": "Germanio p"
+        },
+        "field": "Campo magnetico",
+        "field_hint": "Sopra lo zero il campo si allontana da Lei, sotto viene verso di Lei. A zero il magnete non c’è.",
+        "current": "Corrente",
+        "current_hint": "Qui i metalli sopportano fino a 20 A, il germanio fino a 30 mA.",
+        "thickness": "Spessore della striscia",
+        "thickness_hint": "Il segno indica lo spessore in vendita. Più sottile vuol dire che gli stessi ampere passano attraverso meno cariche, che quindi vanno più veloci.",
+        "drift_tile": "Velocità delle cariche",
+        "along_tile": "Una volta lungo la striscia",
+        "carriers_tile": "Cariche mobili",
+        "status": {
+          "none": "Senza campo magnetico le cariche vanno diritte. I due bordi sono uguali: {{u}}.",
+          "electrons_up": "Il campo spinge verso l’alto e il bordo superiore diventa negativo: {{u}}. Qui dunque corrono cariche negative, contro la corrente.",
+          "electrons_down": "Il campo spinge verso il basso e il bordo superiore diventa positivo: {{u}}. In basso si raccolgono dunque cariche negative, che vanno contro la corrente.",
+          "holes_up": "Il campo spinge verso l’alto e il bordo superiore diventa positivo: {{u}}. La corrente si comporta dunque come se con essa corressero cariche positive.",
+          "holes_down": "Il campo spinge verso il basso e il bordo superiore diventa negativo: {{u}}. In basso si raccoglie dunque qualcosa di positivo, come se cariche positive corressero con la corrente."
+        }
+      },
+      "model": {
+        "intro": "Un campo magnetico spinge di lato ogni carica in moto, di traverso al suo cammino e di traverso al campo. Nella striscia le cariche si raccolgono perciò a un bordo e mancano all’altro. I bordi carichi spingono indietro.",
+        "balance": "Si raccolgono finché le due spinte sono ugualmente forti: a sinistra quella dei bordi, a destra quella del campo magnetico. Poi le cariche vanno di nuovo diritte.",
+        "beam": "Senza bordi, liberi in un’ampolla di vetro, gli elettroni sono piegati in cerchio dalla stessa spinta:",
+        "current": "La corrente è la carica che passa ogni secondo: numero per carica per velocità per sezione.",
+        "voltage": "Se si mette la velocità ricavata dalla corrente, la larghezza scompare. Restano la corrente, il campo magnetico, lo spessore e un numero del materiale, il coefficiente di Hall R. Ha il segno della carica.",
+        "few": "Meno sono le cariche, più veloci devono andare per la stessa corrente, e più grande è la tensione. Secondo questo conto, in 1 mm³ di rame portano la corrente 1,2 · 10²⁰ elettroni, in 1 mm³ del germanio p solo 1,5 · 10¹² lacune, circa 77 milioni di volte meno. Per questo, a 250 mT, 30 mA danno 31 mV nel germanio, e 12 A solo 9 µV nella lamina di rame.",
+        "holes": "Il germanio si può produrre con elettroni in più (n) o in meno (p). Dove ne manca uno c’è una lacuna. Se un vicino la occupa, la lacuna si trova un posto più in là, nell’altro verso. Così le lacune avanzano con la corrente. Che una lacuna si comporti come una carica positiva anche in un campo magnetico, benché ci siano solo elettroni, lo spiega soltanto la meccanica quantistica. Lo stesso vale per lo zinco.",
+        "transistor": "Con lacune ed elettroni commutano anche i computer:",
+        "both": "Il modello conosce una sola specie di carica per striscia. Nello zinco corrono tutte e due, e la misura mostra ciò che ne resta. Se si scalda abbastanza il germanio p, il suo segno si rovescia: il calore libera sempre più elettroni e, poiché sono più mobili delle lacune, prevalgono nella misura ancora prima di essere altrettanti."
+      },
+      "computed": {
+        "system": "Il tempo non scorre. La tensione segue direttamente da corrente, campo, spessore e coefficiente di Hall; i bordi impiegano un istante a caricarsi, e il modello lo salta.",
+        "back": "Al contrario, la tensione rivela ciò che non si vede: quanto vanno veloci le cariche e quante sono. Nella lamina di rame a 12 A sono 1,4 mm al secondo, 24 s per 35 mm. Nel germanio p a 30 mA sono 12,5 m al secondo.",
+        "strips": "I numeri del germanio li ha misurati il produttore PHYWE sui propri cristalli; quelli di rame e zinco stanno in una tabella dell’EPFL. Il produttore delle lamine indica 10 µV per il rame (a 250 mT) e 7 µV per lo zinco (a 300 mT); il modello dà 9,0 e 4,8 µV. Nei metalli il valore dipende dalla fonte e dal campione, il segno no.",
+        "left_out": "Per il rame risultano 1,4 elettroni per atomo. Anche lì l’immagine di elettroni liberi e tutti uguali è dunque giusta solo all’incirca. È tralasciato ciò che disturba la misura: se i fili non sono esattamente di fronte, lo strumento segna qualcosa anche senza magnete, e i contatti caldi danno tensioni grandi quanto quelle dei metalli."
+      },
+      "sweet": {
+        "trick": "La sola corrente non mostra che cosa si muove: cariche positive verso destra e negative verso sinistra sono la stessa corrente. Il campo magnetico spinge le une e le altre verso lo stesso bordo. Quel bordo prende il segno di ciò che corre, e lo strumento lo mostra. Nel rame è negativo: lì gli elettroni vanno contro la corrente.",
+        "history": "Edwin Hall trovò la tensione nel 1879 su una foglia d’oro, diciotto anni prima della scoperta dell’elettrone. Il verso della corrente è solo una convenzione, dal più al meno. Nella maggior parte dei metalli le cariche vanno al contrario.",
+        "sensor": "Se si conosce la striscia, è lei a misurare il campo magnetico. Questi sensori di Hall contano i giri delle ruote, per esempio per l’antibloccaggio dei freni dell’auto, e si accorgono nei telefoni se la custodia con il suo piccolo magnete è chiusa. Per lo più sono di semiconduttore: poche cariche, molta tensione.",
+        "inductor": "Un sensore di Hall misura anche un campo fermo. Una bobina per farlo deve muoversi:"
+      },
+      "symbols": {
+        "q": "carica di un portatore, negativa per gli elettroni",
+        "E": "campo elettrico tra i bordi",
+        "v": "velocità delle cariche lungo la striscia",
+        "B": "campo magnetico",
+        "I": "corrente",
+        "n": "cariche mobili per volume",
+        "w": "larghezza della striscia",
+        "d": "spessore della striscia",
+        "U": "tensione di Hall, da bordo a bordo",
+        "R": "coefficiente di Hall del materiale",
+        "e": "carica di un elettrone senza il segno, 1,602 · 10⁻¹⁹ C"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hall": {
+          "copper_foil": {
+            "title": "Lamina di rame: 10 µV",
+            "setting": "Rame, spessore 18 µm, 12 A, 250 mT.",
+            "reads": "PHYWE, istruzioni della sua lamina di rame: per 10 µV servono circa 250 mT e circa 12 A. Lo spessore è stampato lì come «18 mm»; per una lamina sottile si intendono micrometri.",
+            "why": "Verifica la tensione e il suo segno: −9,0 µV. I dati del produttore sono tondi e il coefficiente di Hall viene da un’altra fonte; è ammesso il 12 %."
+          },
+          "zinc_foil": {
+            "title": "Lamina di zinco: 7 µV, al contrario",
+            "setting": "Zinco, spessore 25 µm, 12 A, 300 mT.",
+            "reads": "PHYWE, istruzioni della sua lamina di zinco: per 7 µV servono circa 300 mT e 12 A; il segno è quello di cariche positive.",
+            "why": "Verifica soprattutto il segno. La pagina dà 4,8 µV: il coefficiente di Hall della tabella dell’EPFL è di un terzo più piccolo di quello che il produttore presuppone. Per questo è ammesso il 35 %."
+          },
+          "copper_carriers": {
+            "title": "Quanti elettroni nel rame?",
+            "setting": "Rame, come viene venduto. Il numero non dipende da corrente e campo.",
+            "reads": "EPFL, dispensa di laboratorio H6: da R = −0,540 · 10⁻¹⁰ m³/C risultano 1,1 · 10²⁹ portatori di carica per m³.",
+            "why": "Verifica il passaggio dal coefficiente al numero: 1,156. La tabella dà solo due cifre; è ammesso il 6 %."
+          },
+          "n_volts": {
+            "title": "Germanio n: −43,2 mV",
+            "setting": "Germanio n, spessore 1 mm, 30 mA, 300 mT.",
+            "reads": "PHYWE, esperimento P2530201: la tensione cresce di 0,144 V per tesla, con segno negativo per gli elettroni.",
+            "why": "Verifica unità e segno a 0,3 T. Il coefficiente della pagina viene dalla stessa misura, perciò l’accordo è esatto."
+          },
+          "p_holes": {
+            "title": "Germanio p: quante lacune?",
+            "setting": "Germanio p, come viene venduto.",
+            "reads": "PHYWE, esperimento P2530101: 14,9 · 10²⁰ lacune per m³.",
+            "why": "Verifica il numero: 14,97. La fonte tronca la cifra; è ammesso lo 0,6 %."
+          },
+          "p_drift": {
+            "title": "Germanio p: 12,5 m/s",
+            "setting": "Germanio p, spessore 1 mm, 30 mA.",
+            "reads": "PHYWE, esperimento P2530101: mobilità 0,238 m²/(V·s), resistenza 35,0 Ω su 0,02 m. Wikipedia: la velocità è la mobilità per il campo elettrico.",
+            "why": "Verifica la velocità per un’altra strada, nel senso della lunghezza invece che di traverso: 12,51 m/s. La mobilità è arrotondata a tre cifre; è ammesso lo 0,21 %.",
+            "step": "30 mA per 35,0 Ω fanno 1,05 V. Su 0,02 m sono 52,5 V/m, e per 0,238 m²/(V·s) fanno 12,495 m/s."
+          }
+        }
+      },
+      "symbols": {
+        "hall_U": "tensione di Hall, bordo superiore rispetto all’inferiore",
+        "hall_R": "coefficiente di Hall",
+        "hall_I": "corrente",
+        "hall_B": "campo magnetico",
+        "hall_d": "spessore della striscia",
+        "hall_n": "cariche mobili per volume",
+        "hall_e": "carica di un elettrone senza il segno",
+        "hall_v": "velocità delle cariche",
+        "hall_mu": "mobilità delle lacune",
+        "hall_R0": "resistenza del cristallo",
+        "hall_l": "lunghezza del cristallo"
+      }
+    }
+  }
+}

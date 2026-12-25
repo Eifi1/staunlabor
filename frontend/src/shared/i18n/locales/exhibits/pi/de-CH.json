@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "pi": {
+      "at": {
+        "station": "Am Exponat steht ein Computer. Sie tippen sechs Ziffern ein, etwa ein Datum, und er sucht sie unter den ersten zehn Millionen Dezimalstellen von π. Fast immer findet er sie und zeigt, an welcher Stelle sie stehen.",
+        "date": "Ein Datum wird so zu Ziffern: Tag, Monat und Jahr, je zweistellig. Der 15. Juli 1970 ist 150770, mit dem ganzen Jahr 15071970, acht Ziffern.",
+        "here": "Diese Seite rechnet die erste Million Dezimalstellen von π selbst aus, auf ihrem Server, und sucht dort. Das ist ein Zehntel dessen, was das Exponat durchsucht – und macht einen grossen Unterschied."
+      },
+      "view": "Die Dezimalstellen von π um den ersten Fund des Datums: oben mit sechs Ziffern, unten mit acht, die gesuchten Ziffern umrahmt und hervorgehoben; gestrichelt, wo sie nicht in der ersten Million stehen",
+      "view_short": "6 Ziffern",
+      "view_long": "8 Ziffern",
+      "view_place": "ab Stelle {{place}}",
+      "view_absent": "nicht in der ersten Million",
+      "view_searching": "sucht …",
+      "play": {
+        "title": "Ein Datum suchen",
+        "hint": "Geben Sie ein Datum ein, zum Beispiel Ihren Geburtstag, oder ziehen Sie ein zufälliges zwischen {{first}} und {{last}}. Gesucht wird es mit sechs Ziffern (TTMMJJ) und mit acht (TTMMJJJJ).",
+        "date": "Datum",
+        "random": "Zufälliges Datum",
+        "strings": "Gesucht: {{short}} und {{long}}",
+        "caption": "Die Stellen zählen ab der ersten Ziffer nach dem Komma: Die 1 in 3.14 steht an Stelle 1. Die Ziffern rechnet der Server; Ihr Browser lädt sie nie herunter.",
+        "status": "{{date}}: {{short}}; {{long}}.",
+        "found_one": "{{string}} steht ab Stelle {{place}}, einmal in der ersten Million",
+        "found_other": "{{string}} steht ab Stelle {{place}}, {{count}}-mal in der ersten Million",
+        "absent": "{{string}} steht nicht in der ersten Million",
+        "searching": "Sucht {{short}} und {{long}} …",
+        "first_time": "Die erste Frage nach dem Start des Servers wartet einige Sekunden: Dann rechnet er die Million Stellen aus, einmal, und behält sie.",
+        "expected": "Für zufällige Ziffern: Mit sechs Ziffern steht ein Datum mit knapp zwei Dritteln Wahrscheinlichkeit in einer Million Stellen, mit acht nur etwa jedes hundertste."
+      },
+      "figures": {
+        "short": "Stelle von {{string}}",
+        "long": "Stelle von {{string}}",
+        "short_chance": "Wahrscheinlichkeit, 6 Ziffern (%)",
+        "long_chance": "Wahrscheinlichkeit, 8 Ziffern (%)"
+      },
+      "chance": {
+        "title": "Wie viele Stellen es braucht",
+        "hint": "Die Wahrscheinlichkeit, ein Datum zu finden, gegen die Zahl der durchsuchten Stellen, logarithmisch: mit sechs Ziffern und mit acht. Markiert: die Million dieser Seite und die zehn Millionen des Exponats.",
+        "short": "6 Ziffern",
+        "long": "8 Ziffern",
+        "page": "Seite",
+        "station": "Exponat",
+        "value": "Gefunden (%)",
+        "decimals": "Durchsuchte Stellen",
+        "read": "Jede Kurve steigt dort am steilsten, wo es so viele Stellen gibt wie mögliche Zahlen: bei einer Million für sechs Ziffern, bei hundert Millionen für acht. Zehnmal mehr Stellen machen aus 63 % fast Gewissheit."
+      },
+      "model": {
+        "intro": "Wären die Ziffern von π zufällig gezogen, jede gleich oft und unabhängig von den anderen, dann wäre die Rechnung einfach: An jeder Stelle kann die gesuchte Zahl beginnen, und mit der Wahrscheinlichkeit 1/10ᵏ beginnt sie dort wirklich, k die Zahl ihrer Ziffern.",
+        "finds": "Die erwartete Zahl der Funde: so viele Anfänge, wie Platz haben, mal die Wahrscheinlichkeit für jeden. Für sechs Ziffern in einer Million Stellen ist sie fast genau 1.",
+        "chance": "Viele seltene, unabhängige Gelegenheiten: Die Zahl der Funde folgt der Poisson-Verteilung, und mit der Wahrscheinlichkeit e^(−λ) gibt es keinen. Der Rest ist die Wahrscheinlichkeit, die Zahl mindestens einmal zu finden.",
+        "six_page": "6 Ziffern, 1 Million Stellen (%)",
+        "eight_page": "8 Ziffern, 1 Million Stellen (%)",
+        "six_station": "6 Ziffern, 10 Millionen Stellen (%)",
+        "eight_station": "8 Ziffern, 10 Millionen Stellen (%)",
+        "station": "Darum findet das Exponat fast alles: In zehn Millionen Stellen ist λ für sechs Ziffern 10, und von der Million sechsstelliger Zahlen fehlen im Mittel nur etwa 45. Diese Seite durchsucht ein Zehntel davon: Ein Datum mit sechs Ziffern steht nur mit 63.2 % darin, mit acht mit 1.0 %.",
+        "real": "Ob die Ziffern von π wirklich wie zufällig sind, hat niemand bewiesen. Die erste Million verhält sich so: Jede Ziffer kommt zwischen 99 548- und 100 359-mal vor. Von der Million sechsstelliger Zahlen stehen 631 548 darin, 63.15 %, wo die Rechnung 63.21 % sagt. Von den 36 525 Tagen der Jahre 1925 bis 2024 stehen 22 986 mit sechs Ziffern darin (62.9 %) und 331 mit acht (0.91 %)."
+      },
+      "symbols": {
+        "N": "Zahl der durchsuchten Stellen",
+        "k": "Zahl der Ziffern der gesuchten Zahl",
+        "lambda": "erwartete Zahl der Funde",
+        "P": "Wahrscheinlichkeit, die Zahl mindestens einmal zu finden",
+        "W": "mittlere Wartezeit: wie viele Stellen man liest, bis die Zahl zum ersten Mal ganz dasteht",
+        "R": "die Längen der Enden der Zahl, die zugleich ihr Anfang sind, ihre ganze Länge k eingeschlossen",
+        "L": "Länge eines solchen Endes, in Ziffern"
+      },
+      "computed": {
+        "system": "Hier bewegt sich nichts nach einer Differentialgleichung. Gerechnet wird π selbst: Der Server der Seite bestimmt die erste Million Dezimalstellen mit der Reihe der Brüder Chudnovsky. Jeder Term bringt gut 14 Stellen dazu.",
+        "series": "Die Reihe für 1/π. Ihre Terme werden so schnell klein, dass rund 70 500 Terme für eine Million Stellen genügen.",
+        "t": "der j-te Term der Reihe",
+        "j": "Nummer des Terms, von 0 an",
+        "abc": "die Zahlen der Reihe: A = 13591409, B = 545140134, C = 640320",
+        "split": "Die Terme werden nicht einzeln addiert, sondern in Hälften geteilt: Die Terme von a bis b werden aus den Hälften a bis m und m bis b zusammengesetzt, als drei ganze Zahlen P, Q und T. So multipliziert der Rechner am Ende wenige riesige Zahlen statt sehr vieler kleiner.",
+        "join": "Zwei Hälften zusammengesetzt. Mit allen n Termen gibt Q durch T die Zahl π; die Wurzel aus 10005 liefert das Newton-Verfahren.",
+        "PQT": "ganze Zahlen, die die Terme von a bis b zusammenfassen",
+        "amb": "erster Term, Mitte und Ende einer Hälfte",
+        "n": "Zahl der Terme",
+        "kept": "Das dauert einige Sekunden und geschieht einmal, bei der ersten Frage nach dem Start des Servers. Eine zweite Frage wartet auf dieselbe Rechnung, statt sie noch einmal anzustossen. Danach behält der Server die Million Ziffern, ein Megabyte, und jede Suche ist ein Nachschlagen in Millisekunden. Die Wahrscheinlichkeiten und Wartezeiten rechnet Ihr Browser, mit denselben Formeln wie der Rechenkern der Seite.",
+        "check": "Die Tests vergleichen die Ziffern mit veröffentlichten: die ersten tausend Stellen, die sechs Neunen ab Stelle 762 und wie oft jede Ziffer in der ersten Million vorkommt. Und sie rechnen π ein zweites Mal aus, mit der Formel von Machin, auf 20 000 Stellen.",
+        "left_out": "Weggelassen: der Beweis, dass die Ziffern von π wie zufällig sind – niemand hat ihn. Die Wahrscheinlichkeiten gelten für zufällige Ziffern; die echten werden hier nur in ihrer ersten Million geprüft. Die Poisson-Näherung nimmt die Stellen als unabhängig; für eine Zahl, die sich selbst überlappt, ist sie etwas zu hoch. Und ein Datum anders geschrieben, etwa ohne die Nullen, ist eine andere Zahl."
+      },
+      "sweet": {
+        "trick": "Der Trick: Nicht jede sechsstellige Zahl lässt gleich lang auf sich warten. Im Mittel steht jede einmal pro Million Stellen da. Aber 111111 kommt in Klumpen: Steht sie einmal da, macht schon die nächste 1 sie ein zweites Mal voll. Dafür bleiben zwischen den Klumpen grössere Lücken, und der erste Fund kommt später.",
+        "wait": "Die mittlere Wartezeit, bis eine Zahl zum ersten Mal dasteht: 10 hoch ihre Länge und dazu 10 hoch die Länge jedes Endes, das zugleich ihr Anfang ist.",
+        "table": "Zahlen, die sich selbst überlappen",
+        "string": "Zahl",
+        "borders": "Enden gleich dem Anfang",
+        "waits": "Wartezeit W",
+        "first": "Zuerst in π ab Stelle",
+        "none": "nicht in der ersten Million",
+        "clumps": "123456 hat kein solches Ende und wartet im Mittel 1 000 000 Stellen, 111111 dagegen 1 111 110, 11.1 % länger. 121212 wartet 1 010 100 Stellen, 123123 1 001 000.",
+        "luck": "Ein Mittelwert sagt wenig über den einzelnen Fall: 123456, das am kürzesten wartet, steht gar nicht in der ersten Million, 111111 dagegen ab Stelle 255 945.",
+        "nines": "Und die sechs Neunen ab Stelle 762, nach dem Physiker Richard Feynman benannt: So früh steht eine bestimmte sechsstellige Zahl nur mit 0.08 % Wahrscheinlichkeit. Ein zweites Mal stehen sie ab Stelle 193 034."
+      }
+    },
+    "checks": {
+      "cases": {
+        "pi": {
+          "feynman": {
+            "title": "Sechs Neunen ab Stelle 762",
+            "setting": "Die Zahl 999999 in der ersten Million Dezimalstellen.",
+            "reads": "Eine Folge von sechs Neunen beginnt an der 762. Stelle nach dem Komma, der sogenannte Feynman-Punkt; ein zweites Mal ab Stelle 193 034.",
+            "why": "Prüft die ersten 767 Stellen der Seite und wie sie zählt: Sie findet 999999 ab Stelle 762. Eine falsche Ziffer davor oder eine Zählung ab der 3 vor dem Komma fiele auf."
+          },
+          "counts": {
+            "title": "Wie oft jede Ziffer vorkommt",
+            "setting": "Die erste Million Dezimalstellen.",
+            "reads": "Die erste Million Stellen enthält 99 959 Nullen, 99 758 Einsen, 100 026 Zweien, 100 229 Dreien, 100 230 Vieren, 100 359 Fünfen, 99 548 Sechsen, 99 800 Siebnen, 99 985 Achten und 100 106 Neunen.",
+            "why": "Prüft alle Ziffern der Million: Die Seite zählt jede der zehn Zahlen genau so. Eine einzige falsche Ziffer irgendwo veränderte zwei davon."
+          },
+          "million": {
+            "title": "Sechs Ziffern in einer Million Stellen",
+            "setting": "Eine sechsstellige Zahl, eine Million zufällige Ziffern.",
+            "reads": "An jeder Stelle beginnt die Zahl mit der Wahrscheinlichkeit 0.1⁶; gefunden wird sie mit 1 − (1 − 0.1⁶)^N, für N = 1 000 000 also mit 63.212 %. Die Tabelle der Quelle gibt für acht Ziffern in hundert Millionen Stellen, dasselbe Verhältnis, 63 %.",
+            "why": "Prüft die Wahrscheinlichkeit der Seite, 63.2119 %. Sie zählt nur die N − 5 Anfänge, die Platz haben, und rechnet mit der Exponentialfunktion statt mit der Potenz; zusammen macht das 3.2 Millionstel aus, erlaubt sind 10."
+          },
+          "station": {
+            "title": "Sechs Ziffern in zehn Millionen Stellen",
+            "setting": "Eine sechsstellige Zahl, zehn Millionen zufällige Ziffern: so viele, wie das Exponat durchsucht.",
+            "reads": "Dieselbe Formel mit N = 10 000 000 gibt 99.99546 %. Die Tabelle der Quelle gibt für sieben Ziffern in hundert Millionen Stellen, wieder dasselbe Verhältnis, 99.995 %.",
+            "why": "Prüft die Wahrscheinlichkeit für die zehn Millionen des Exponats: Die Seite gibt 99.99546 %, auf weniger als ein Millionstel gleich. Von der Million sechsstelliger Zahlen fehlen dann im Mittel nur etwa 45."
+          },
+          "share": {
+            "title": "Die echten Ziffern gegen die Rechnung",
+            "setting": "Alle Million sechsstelligen Zahlen von 000000 bis 999999, gesucht in der ersten Million Dezimalstellen.",
+            "reads": "Wären die Ziffern zufällig, stünde jede sechsstellige Zahl mit p = 63.212 % darin. Der Anteil der gefundenen streut um p, mit dem Standardfehler √(p·(1 − p)/M) für M = 1 000 000 Zahlen.",
+            "why": "Prüft die echten Ziffern von π: 631 548 der Zahlen stehen darin, 63.155 %, 1.2 Standardfehler unter p. Erlaubt sind drei, 0.23 % von p.",
+            "step": "Jede Zahl zählt 1, wenn sie darin steht, sonst 0: im Mittel p nach der Formel der Pi-Suchseite, mit der Streuung √(p·(1 − p)). Der Anteil von M Zahlen hat den Standardfehler √(p·(1 − p)/M), wenn die Zahlen unabhängig voneinander gefunden würden. Ganz stimmt das nicht, denn Zahlen, die sich überlappen, teilen sich Stellen; die Rechnung nimmt es als Näherung."
+          },
+          "wait": {
+            "title": "111111 lässt länger auf sich warten",
+            "setting": "Die Zahl 111111, zufällige Ziffern.",
+            "reads": "Ein faires Kasino: Vor jeder Ziffer setzt ein neuer Spieler 1 Franken darauf, dass sie die erste Ziffer der Zahl ist, und setzt jeden Gewinn auf die nächste. Steht die Zahl da, haben alle gewonnen, deren Ziffern bis zuletzt stimmen: 10⁶ + 10⁵ + 10⁴ + 10³ + 10² + 10 = 1 111 110 Franken. So viele Ziffern fallen im Mittel, bis es so weit ist.",
+            "why": "Prüft die Wartezeit der Seite: 1 111 110, genau. Eine Rechnung ohne die Überlappungen gäbe 1 000 000, wie für 123456.",
+            "step": "Die Quelle rechnet es für ABRACADABRA mit 26 Buchstaben: 26¹¹ + 26⁴ + 26, denn A und ABRA sind Enden, die zugleich Anfänge sind. Mit zehn Ziffern und 111111 ist jedes Ende auch ein Anfang, und jeder der letzten sechs Spieler gewinnt."
+          }
+        }
+      },
+      "symbols": {
+        "pi_place": "Stelle, an der die Zahl beginnt, ab der ersten Ziffer nach dem Komma gezählt",
+        "pi_count": "wie oft die Ziffer d in der ersten Million der Seite vorkommt",
+        "pi_published": "wie oft sie nach der Quelle vorkommt",
+        "pi_chance": "Wahrscheinlichkeit, die Zahl mindestens einmal zu finden",
+        "pi_digits": "Zahl der Ziffern der gesuchten Zahl",
+        "pi_decimals": "Zahl der durchsuchten Stellen",
+        "pi_share": "Anteil der sechsstelligen Zahlen, die in der ersten Million stehen",
+        "pi_found": "Zahl der gefundenen sechsstelligen Zahlen",
+        "pi_strings": "Zahl aller sechsstelligen Zahlen, 1 000 000",
+        "pi_p": "Wahrscheinlichkeit für eine Zahl, nach der Formel der Pi-Suchseite",
+        "pi_error": "Standardfehler des Anteils",
+        "pi_wait": "mittlere Zahl der Ziffern, bis 111111 zum ersten Mal dasteht"
+      }
+    }
+  }
+}

@@ -10,6 +10,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
 import { DaylengthComputed, DaylengthModel, DaylengthTrick } from "./daylength-sections";
 import { SceneView, YearChart, dateText } from "./daylength-views";
+import { CHECKS } from "./checks/daylength";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton } from "./play-controls";
@@ -46,6 +47,7 @@ export function DaylengthPage() {
   return (
     <ExhibitFrame
       exhibit="daylength"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.daylength.at.clocks")}</p>

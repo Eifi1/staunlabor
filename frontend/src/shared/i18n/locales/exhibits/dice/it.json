@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "dice": {
+      "at": {
+        "dice": "Quattro dadi con numeri strani: A mostra quattro volte il 4 e due volte lo 0, B il 3 su tutte le facce, C due volte il 6 e quattro volte il 2, D tre volte il 5 e tre volte l’1. Ogni giocatore sceglie un dado, entrambi lanciano, vince il numero più alto.",
+        "second": "Lasci scegliere per primo il suo avversario, poi prenda il suo: vincerà due partite su tre, qualunque dado abbia preso lui.",
+        "circle": "Un dado migliore non c’è. A batte B, B batte C, C batte D – e D batte A."
+      },
+      "view": "I due dadi dell’ultima partita con il numero in alto, sotto le loro sei facce, e le ultime partite come punti",
+      "view_you": "Lei: {{die}}",
+      "view_them": "Avversario: {{die}}",
+      "play": {
+        "title": "Lanciare",
+        "hint": "Scelga il suo dado; il suo avversario sceglie dopo di Lei. Giochi una partita, dieci o cento: entrambi lanciano una volta, vince il numero più alto. «Nuove partite» ricomincia con altri numeri casuali; le stesse partite cadono ogni volta allo stesso modo.",
+        "yours": "Il suo dado",
+        "theirs": "Dado del suo avversario",
+        "counter": "Il suo avversario prende {{against}}, il dado che batte {{die}} più spesso.",
+        "chosen": "Lei ha dato {{against}} al suo avversario. Da solo avrebbe preso {{best}}, il dado che batte {{die}} più spesso.",
+        "roll_one": "Giocare {{batch}} partita",
+        "roll_other": "Giocare {{batch}} partite",
+        "new": "Nuove partite",
+        "caption": "Serie {{run}}: l’ultima partita, sotto ogni dado le sue sei facce. I punti: le ultime {{strip}} partite, pieni dove ha vinto il suo avversario. Schematico.",
+        "waiting": "Il suo dado {{die}} contro il {{against}} del suo avversario. Lanci.",
+        "status": "Partita {{game}}: Lei {{mine}}, il suo avversario {{theirs}}. Vinte finora: Lei {{you}}, il suo avversario {{them}}.",
+        "expected": "Tratteggiata nel grafico: la probabilità p che il suo avversario vinca una partita, e un errore standard sopra e sotto."
+      },
+      "figures": {
+        "games": "Partite N",
+        "you": "Vinte da Lei",
+        "them": "Vinte dall’avversario",
+        "share": "Quota dell’avversario (%)",
+        "expected": "Atteso p (%)",
+        "error": "Errore standard (punti)"
+      },
+      "chart": {
+        "hint": "La quota di partite vinte dal suo avversario, dopo ogni partita, rispetto al numero di partite (logaritmico). Una volta svelata la risposta: la probabilità p, tratteggiata, e un errore standard da ogni lato, che si restringe con la radice delle partite.",
+        "share": "Quota dell’avversario",
+        "chance": "p",
+        "upper": "p + σ",
+        "lower": "p − σ",
+        "games": "Partite N",
+        "value": "Vinte dall’avversario (%)"
+      },
+      "pairs": {
+        "title": "Tutte le coppie",
+        "hint": "Quanto spesso il dado a sinistra batte quello in alto, contato su tutte le coppie di facce. In grassetto: dove vince più spesso di quanto perda; ombreggiata: la coppia che sta giocando.",
+        "each": "Dadi per giocatore",
+        "one": "Uno",
+        "two": "Due, sommati",
+        "corner": "↓ batte →",
+        "table": "Probabilità che il dado della riga batta il dado della colonna",
+        "level_one": "Nessuna coppia di dadi ha un numero in comune: nessuna partita finisce in parità.",
+        "level_two": "Parità dove le due somme sono uguali: A contro C in {{ac}} delle coppie, B contro D in {{bd}}."
+      },
+      "model": {
+        "intro": "Una partita: entrambi lanciano una volta, vince il numero più alto. Ognuna delle sei facce di un dado esce ugualmente spesso, e i due dadi cadono indipendentemente l’uno dall’altro. Così ognuna delle 6 · 6 = 36 coppie di facce è ugualmente probabile, e la probabilità che un dado vinca è la quota delle coppie che vince.",
+        "count": "Si contano le coppie in cui X mostra più di Y e si divide per 36.",
+        "circle": "Tutto intorno al cerchio: A vince ogni volta che mostra il suo 4; B, ogni volta che C mostra un 2; C sempre con il suo 6, e con il 2 contro l’1; D sempre con il suo 5, e con l’1 contro lo 0. Ogni volta 24 delle 36 coppie, due terzi.",
+        "across": "Attraverso il cerchio: C batte A in 20 delle 36 coppie, 5/9; B e D vincono la metà ciascuno.",
+        "level": "Nessuna coppia di dadi ha un numero in comune, quindi nessuna partita finisce in parità: ciò che uno non vince, lo vince l’altro.",
+        "tally": "Dopo N partite, la quota vinta dal suo avversario si disperde attorno a p con l’errore standard σ della distribuzione binomiale: di 4,7 punti percentuali dopo 100 partite, di 1,5 dopo 1000. Una partita non dice nulla; cento dicono molto."
+      },
+      "symbols": {
+        "chance": "probabilità che il dado X mostri più del dado Y in una partita",
+        "x": "numero sulla faccia i di X",
+        "y": "numero sulla faccia j di Y",
+        "bracket": "1 dove la condizione vale, altrimenti 0",
+        "dice": "i quattro dadi, con i numeri sopra",
+        "share": "quota delle N partite vinte dal suo avversario",
+        "wins": "partite vinte dal suo avversario",
+        "games": "partite giocate",
+        "p": "probabilità che il suo avversario vinca una partita",
+        "sigma": "errore standard di questa quota"
+      },
+      "computed": {
+        "system": "Qui nulla si muove secondo un’equazione differenziale: la pagina conta le coppie di facce, in numeri interi; con due dadi per giocatore, le 6⁴ = 1296 coppie di somme. Così ogni probabilità è una frazione esatta.",
+        "random": "Le partite vengono da un generatore casuale con seme (Mulberry32, su numeri interi a 32 bit). La partita i prende i numeri 2i e 2i + 1, il primo per il suo dado, il secondo per quello del suo avversario. Lo stesso seme dà le stesse partite nel suo browser, nel motore di calcolo della pagina e nei suoi test; «Nuove partite» prende il successivo.",
+        "face": "Il numero u diventa la faccia in alto: quella al posto ⌊6u⌋ + 1 delle sei.",
+        "a": "numero in alto",
+        "u": "numero del generatore casuale, da 0 a meno di 1",
+        "x": "numero sulla faccia k del dado",
+        "check": "I test della pagina ricontano ogni coppia di facce una per una, in frazioni esatte, con uno e con due dadi per giocatore. Su mille partite di ogni dado contro quello che lo batte, da dieci semi, verificano che la quota resti entro tre errori standard da due terzi. Il calcolo avviene nel suo browser, con le stesse formule del motore di calcolo della pagina.",
+        "left_out": "Tralasciato: dadi che non cadono in modo equo, e una mano che lancia in modo diseguale. E quale dado prendere quando entrambi scelgono insieme anziché uno dopo l’altro: quello è un gioco di strategia a sé."
+      },
+      "sweet": {
+        "circle": "Il trucco: «batte» gira in cerchio, come a sasso, carta, forbici. A batte B, B batte C, C batte D, D batte A, ogni volta due volte su tre. Perciò non c’è un dado migliore: qualunque prenda il suo avversario, quello che lo precede nel cerchio lo batte. Chi sceglie per secondo vince.",
+        "grid_hint": "Le 36 coppie di facce: in alto il suo dado, a sinistra quello del suo avversario, ogni coppia ugualmente probabile. Piene: le coppie che vince il suo avversario.",
+        "grid": "Le 36 coppie di facce di {{die}} e {{against}}, piene dove vince {{against}}",
+        "grid_count": "{{against}} vince {{wins}} delle 36 coppie contro {{die}}, {{die}} ne vince {{losses}}.",
+        "average": "Media di {{die}}",
+        "averages": "Non dipende dalla media: A mostra in media 2,67, il meno, eppure batte B e il suo 3 due volte su tre. C mostra in media il più, 3,33, e perde contro B. Non conta quanto mostra un dado, ma quanto spesso mostra più dell’altro.",
+        "two": "Se entrambi lanciano due dadi e li sommano, il cerchio sparisce. B e D ora battono A, 5/9 ciascuno; C batte B e D, 5/9 ciascuno, e A in 11/27 delle coppie, contro 16/81 per A; i restanti 32/81 sono pareggi, come metà delle partite di B contro D. Ora C batte ogni altro dado, e A perde contro tutti. Imposti la tabella qui sopra su due dadi."
+      }
+    },
+    "checks": {
+      "cases": {
+        "dice": {
+          "a_beats_b": {
+            "title": "A contro B",
+            "setting": "Lei prende B, il suo avversario A.",
+            "reads": "B mostra il 3 su ogni faccia. A vince quindi ogni volta che mostra il suo 4: su quattro facce su sei, P = 4/6 = 2/3.",
+            "why": "Verifica la freccia più semplice del cerchio. La pagina conta tutte le 36 coppie di facce, A ne vince 24; le fonti danno 2/3, una quota di 2 a 1."
+          },
+          "d_beats_a": {
+            "title": "D contro A chiude il cerchio",
+            "setting": "Lei prende A, il suo avversario D: il dado con cui la pagina comincia e quello che lo batte.",
+            "reads": "Il 5 di D batte ogni faccia di A, l’1 solo lo 0: 3/6 + 3/6 · 2/6 = 2/3.",
+            "why": "Verifica la freccia che chiude il cerchio, in due parti: le 18 coppie del 5 e le 6 coppie dell’1 contro lo 0, insieme 24 delle 36."
+          },
+          "c_beats_a": {
+            "title": "Attraverso il cerchio: C contro A",
+            "setting": "Lei prende A, il suo avversario C.",
+            "reads": "Il 6 di C batte ogni faccia di A, il 2 solo lo 0: 2/6 + 4/6 · 2/6 = 5/9. A vince quindi 4/9.",
+            "why": "Verifica una coppia fuori dal cerchio: C batte A, ma meno nettamente che nel cerchio, in 20 invece di 24 delle 36 coppie."
+          },
+          "b_against_d": {
+            "title": "B e D sono forti uguale",
+            "setting": "Lei prende D, il suo avversario B.",
+            "reads": "Il 3 di B batte l’1 di D e perde contro il suo 5. B vince quindi quando D mostra l’1: su tre facce su sei, 1/2.",
+            "why": "Verifica la seconda coppia attraverso il cerchio: nessuno vince più spesso, ciascuno 18 delle 36 coppie."
+          },
+          "two_dice": {
+            "title": "Due dadi per giocatore: B batte A",
+            "setting": "Lei prende A, il suo avversario B; la tabella con due dadi per giocatore, sommati.",
+            "reads": "Due B fanno sempre 6. Due A fanno 0, 4 o 8, e solo l’8 batte il 6: quando entrambi gli A mostrano il 4, 4/6 · 4/6 = 4/9. B vince quindi 5/9.",
+            "why": "Verifica come la pagina somma due dadi: con un dado per giocatore A batte B, con due B batte A; la freccia si inverte. La stessa nota della fonte dice che due A non battono mai due C; contati, lo fanno in 256 delle 1296 coppie, 16/81, quando entrambi gli A mostrano il 4 ed entrambi i C il 2."
+          },
+          "seeded_run": {
+            "title": "Mille partite",
+            "setting": "Lei prende A, il suo avversario D, mille partite, seme 1970.",
+            "reads": "Il suo avversario vince ogni partita con p = 2/3. La quota di N partite si disperde quindi attorno a p con l’errore standard √(p·(1 − p)/N), 1,49 punti percentuali per mille partite.",
+            "why": "Verifica le partite che la pagina gioca: il suo avversario ne vince 637 su mille, 63,7 %, 2,0 errori standard sotto 2/3. Ne sono ammessi tre, il 6,71 % di 2/3. Un generatore casuale che favorisse una faccia dei dadi fallirebbe qui.",
+            "step": "Le fonti danno la media n·p e la varianza n·p·(1 − p) della distribuzione binomiale, e l’errore standard σ/√N di una media di N valori. Una partita conta 1 se vince il suo avversario, altrimenti 0: media p, dispersione σ = √(p·(1 − p)). La quota di partite vinte è la media di N valori così. Si discosta di più di tre errori standard solo in circa tre serie su mille; è lo scarto ammesso, 3·√(2/9)/√1000 diviso per 2/3 = 6,71 %."
+          }
+        }
+      },
+      "symbols": {
+        "dice_chance": "probabilità che il dado X mostri più del dado Y in una partita",
+        "dice_face": "quota delle facce di X che mostrano il numero x",
+        "dice_two_b": "somma dei numeri di due dadi B",
+        "dice_two_a": "somma dei numeri di due dadi A",
+        "dice_share": "quota delle N partite vinte dall’avversario",
+        "dice_wins": "partite vinte dall’avversario",
+        "dice_games": "partite giocate",
+        "dice_p": "probabilità che l’avversario vinca una partita",
+        "dice_error": "errore standard della quota"
+      }
+    }
+  }
+}

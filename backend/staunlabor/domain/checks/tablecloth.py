@@ -22,7 +22,7 @@ Wikipedia's table of friction coefficients has no cloth; UCSB's lecture
 demonstration measured a plate on its tablecloth, μ_s = 0.19 and μ_k = 0.16.
 
 There is no time loop: the page draws the browser port (``simulate/tablecloth.ts``),
-held to this engine by ``engine-cases.json``; what is measured here is the
+held to this engine by ``simulate/cases``; what is measured here is the
 engine's :func:`figures`, the numbers the page shows. The expected values are
 the source's formulas worked by hand, never the engine's.
 """

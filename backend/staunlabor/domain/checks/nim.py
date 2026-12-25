@@ -5,7 +5,7 @@ trying all moves, without the rule; the one place where the rule changes when th
 loses; and who only guesses, on a start small enough for all its games to be written down.
 
 The page runs the browser port (``simulate/nim.ts``), held to this engine by
-``engine-cases.json``. The expected values are worked by hand here.
+``simulate/cases``. The expected values are worked by hand here.
 """
 
 from __future__ import annotations

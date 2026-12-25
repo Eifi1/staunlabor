@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "titration": {
+      "at": {
+        "glass": "En el vaso hay 25 mililitros de ácido con un poco de fenolftaleína disuelta, un colorante que en ácido es incoloro. Encima cuelga un tubo con sosa cáustica, una base. La base es lo contrario del ácido: cuando se encuentran, se anulan.",
+        "drip": "Abra el grifo. Durante quinientas gotas no se ve nada. Luego cae una más, y todo el vaso es rosa.",
+        "why": "Quien cuenta las gotas sabe después cuánto ácido había en el vaso. No todos los colorantes sirven para eso: pruebe el ácido acético, el del vinagre, con naranja de metilo. El vaso de aquí está calculado; cada gota se reparte en él al instante."
+      },
+      "view_scene": "Un vaso bajo un tubo con grifo, el líquido con el color del colorante; al lado, el pH según las gotas de base",
+      "view_trick": "Las gotas antes y después del salto, una por una: arriba, cuánto ácido queda; abajo, el pH",
+      "scene": {
+        "drops": "Gotas: {{n}}"
+      },
+      "chart": {
+        "equal": "igual cantidad",
+        "axis": "gotas de base"
+      },
+      "trick": {
+        "acid": "ácido que queda",
+        "lye": "base que sobra",
+        "ph": "pH",
+        "axis": "gotas de base",
+        "caption": "Las diez últimas gotas antes de la gota 500 y las diez primeras después, en ácido clorhídrico con fenolftaleína. Arriba, lo que sobra, contado en gotas; abajo, el pH, cada punto con el color del vaso."
+      },
+      "play": {
+        "title": "Gota a gota",
+        "hint": "Deje gotear la base. El grifo corre deprisa al principio, gota a gota al final, y se cierra en cuanto ha virado la mitad del colorante. Si lo abre otra vez, sigue corriendo.",
+        "before": "Justo antes",
+        "one": "+1 gota",
+        "acid": "Ácido",
+        "acids": {
+          "hydrochloric": "Ácido clorhídrico (fuerte)",
+          "acetic": "Ácido acético (débil)"
+        },
+        "indicator": "Colorante",
+        "indicators": {
+          "phenolphthalein": "Fenolftaleína",
+          "bromothymol": "Azul de bromotimol",
+          "methyl_orange": "Naranja de metilo"
+        },
+        "drops": "Gotas de base",
+        "drops_hint": "Una gota son 0,05 mL. La base siempre tiene la misma concentración que el ácido.",
+        "volume": "Ácido en el vaso",
+        "volume_hint": "El doble de ácido necesita el doble de gotas. Cada cambio empieza con un vaso nuevo.",
+        "strength": "Concentración de ácido y base",
+        "strengths": {
+          "0": "0,1 mol/L",
+          "1": "10 veces menos",
+          "2": "100 veces menos"
+        },
+        "caption": "A la izquierda, el vaso, con el color que tiene el colorante a este pH. A la derecha, el pH según las gotas; la franja junto al eje muestra el color a cada pH. Línea vertical discontinua: tanta base como ácido.",
+        "ph_tile": "pH",
+        "share_tile": "Colorante virado",
+        "step_tile": "Subida del pH con la próxima gota",
+        "lye_tile": "Base en el vaso",
+        "acid_tile": "Ácido vertido",
+        "counted_tile": "Ácido leído en el color",
+        "counted_note": "en cuanto vire el colorante",
+        "status": {
+          "start": "Todavía ninguna gota de base: pH {{ph}}. La primera lo subirá {{step}}.",
+          "waiting": "Tras la gota {{n}}: pH {{ph}}. La próxima lo subirá {{step}}.",
+          "turning": "Tras la gota {{n}}: pH {{ph}}, y ha virado el {{share}} % del colorante. La próxima gota subirá el pH {{step}}.",
+          "sharp": "Ha sido la gota {{n}}: ha subido el pH de {{from}} a {{to}}. Antes había virado el {{before}} % del colorante; ahora, el {{after}} %.",
+          "gradual": "Con la gota {{n}} ha virado la mitad del colorante. Una décima parte ya había virado en la gota {{begun}}: aquí no ha sido una sola gota.",
+          "gradual_start": "Con la gota {{n}} ha virado la mitad del colorante. Una décima parte o más ya había virado antes de la primera: aquí no ha sido una sola gota.",
+          "after": "Tras la gota {{n}}: pH {{ph}}. El colorante viró en la gota {{turned}}; el ácido del vaso daba para {{equal}}.",
+          "at_once": "Sin nada de base ya ha virado el {{share}} % del colorante: para este ácido no sirve.",
+          "after_at_once": "Tras la gota {{n}}: pH {{ph}}. El colorante ya había virado sin base; el ácido del vaso daba para {{equal}} gotas."
+        }
+      },
+      "model": {
+        "intro": "En el agua, un ácido libera iones de hidrógeno: átomos de hidrógeno a los que les falta su electrón, escritos H⁺. Cuantos más hay en un litro, más ácido es. La sosa cáustica trae iones de sodio (Na⁺) e iones hidróxido (OH⁻). H⁺ y OH⁻ juntos se convierten en agua. Así, cada gota de base le quita al ácido la misma cantidad.",
+        "ph": "El pH no indica la cantidad de iones, sino su potencia de diez. Uno más significa diez veces menos H⁺.",
+        "ph_numbers": "El ácido clorhídrico empieza con pH 1,00. Tras la gota 499 queda todavía una quingentésima parte, en casi el doble de agua, y el pH es apenas 4,00.",
+        "balance": "Una disolución en su conjunto no tiene carga: los iones positivos y negativos se compensan. A⁻ es lo que queda del ácido sin su H⁺, cloruro en el ácido clorhídrico, acetato en el acético.",
+        "parts": "El sodio llega solo con la base. En el agua, OH⁻ y H⁺ multiplicados dan siempre K_w. El ácido clorhídrico cede todo su H⁺, y entonces la última fracción es 1; el acético cede solo una parte.",
+        "jump": "Con la gota 500 hay en el vaso tanta base como ácido: pH 7,00. La gota 501 ya no encuentra ácido que la anule. Está diluida unas mil veces en 50 mL de agua, y aun así da pH 10,00. De la gota 499 a la 501, [H⁺] baja a una millonésima parte.",
+        "half": "Es la ecuación de Henderson y Hasselbalch, K_a escrita de otro modo. HA es el ácido que aún tiene su H⁺. Si hay tanto con él como sin él, el pH es igual al pK_a.",
+        "half_numbers": "El ácido acético tiene pK_a 4,756. Al principio su pH es 2,88, no 1,00: solo el 1,3 % ha cedido su H⁺. A medio camino, tras la gota 250, el pH es 4,76, y allí una gota lo sube menos que en ningún otro punto, 0,0035. Una mezcla así se llama tampón. Con la gota 500 el pH es 8,73, no 7: lo que queda es acetato, que recupera un poco de H⁺ del agua.",
+        "dye": "El colorante es él mismo un ácido débil. Con H⁺ tiene un color, sin H⁺ otro; f es la parte sin él. La fenolftaleína puede ceder dos H⁺ y solo es rosa sin ninguno de los dos. En el azul de bromotimol y el naranja de metilo cuenta un solo paso, y el paréntesis desaparece.",
+        "dye_numbers": "A pH 8,3, donde las tablas hacen empezar el viraje de la fenolftaleína, en este modelo es rosa el 1 %; a pH 10, el 74 %. Por eso, a 0,1 mol/L, tiñe los dos ácidos con una sola gota. El naranja de metilo ya ha virado a medias a pH 3,47. En el ácido clorhídrico eso ocurre en la gota 497, justo antes del salto; en el acético, ya en la gota 23.",
+        "count": "Para esto sirve una valoración: el número de gotas hasta el viraje dice la concentración del ácido.",
+        "count_numbers": "501 gotas de 0,05 mL dan aquí 2,505 mmol de ácido; se habían vertido 2,500. La gota de más supone un 0,2 %. Para comparar: el vinagre de la tienda suele tener de 5 a 6 g de ácido acético en 100 mL, de ocho a diez veces más que la disolución de aquí."
+      },
+      "computed": {
+        "system": "Aquí no se calcula a pequeños pasos. A cada número de gotas le corresponde una ecuación con una incógnita, h = [H⁺], y es la misma antes del salto, en él y después.",
+        "root": "Todas las cargas juntas suman cero. F crece con h, por eso hay exactamente una solución. Para el ácido clorhídrico, la última fracción es 1.",
+        "solved": "Se encuentra dividiendo por la mitad: entre pH −1 y pH 15, el ordenador toma el centro, ve por el signo de F a qué lado está la solución y vuelve a dividir, 56 veces.",
+        "table": "El libro de texto «Chemistry 2e» de OpenStax calcula los mismos dos vasos con una aproximación propia para cada tramo. Sus 38 valores y los de la página difieren en 0,02 como máximo; para el ácido acético toma pK_a 4,74.",
+        "left_out": "Se omite la mezcla: en un vaso real aparece un destello rosa donde cae la gota, hasta que se agita. También se omiten el dióxido de carbono del aire, que vuelve el agua un poco ácida, otras temperaturas que 25 °C, la base que consume el propio colorante y el hecho de que los iones se estorban, por lo que un medidor marca valores algo distintos. Que el colorante cuente como virado con la mitad lo fija la página: un primer rosa puede verse antes."
+      },
+      "sweet": {
+        "trick": "Cada gota quita la misma cantidad de ácido, la primera como la última. Pero el pH y el colorante no se guían por cuánto falta, sino por la fracción a la que baja el H⁺. Al principio una gota es una quingentésima parte del ácido. Al final es todo lo que queda.",
+        "numbers": "La primera gota sube el pH del ácido clorhídrico 0,0017. La gota 499 reduce a la mitad lo que queda y lo sube 0,30. La gota 500 se lleva el resto: 3,00 de golpe. La gota 501 ya no encuentra ácido, y su base sube el pH otros 3,00. Después vuelve la calma. En disoluciones cien veces más diluidas el salto es menor: allí la gota 501 sube el pH solo de 7,00 a 8,00, y la fenolftaleína se vuelve rosa poco a poco."
+      },
+      "symbols": {
+        "pH": "lo ácido que es: por debajo de 7, ácido; por encima, básico (a 25 °C)",
+        "H": "iones de hidrógeno en un litro, en moles (1 mol son 6,02·10²³ partículas)",
+        "Na": "iones de sodio de la base",
+        "OH": "iones hidróxido",
+        "A": "ácido que ha cedido su H⁺",
+        "c": "concentración de la base y del ácido vertido",
+        "n": "gotas de base",
+        "v": "una gota, 0,05 mL",
+        "V": "ácido vertido",
+        "Kw": "producto iónico del agua, 10⁻¹⁴ a 25 °C",
+        "Ka": "lo fácil que el ácido cede su H⁺",
+        "pKa": "K_a escrita como el pH: −log₁₀ K_a",
+        "HA": "ácido que aún tiene su H⁺",
+        "f": "parte del colorante que ha virado",
+        "K12": "lo mismo que K_a para el primer y el segundo H⁺ del colorante; en la fenolftaleína, pK 9,05 y 9,50",
+        "ca": "concentración del ácido, la que se busca",
+        "nf": "gotas hasta que vira el colorante",
+        "F": "carga que sobraría"
+      }
+    },
+    "checks": {
+      "cases": {
+        "titration": {
+          "before": {
+            "title": "Dos gotas de menos: pH 3,70",
+            "setting": "25 mL de ácido clorhídrico, 0,1 mol/L; 498 gotas de base, 24,9 mL.",
+            "reads": "OpenStax: la base consume otro tanto de ácido; lo que queda se divide por todo el volumen. Son 0,01 mmol en 49,9 mL. La tabla del libro da 3,70.",
+            "why": "Comprueba el pH justo antes del salto. El libro deja fuera los iones del agua; aquí la diferencia es de menos de una millonésima."
+          },
+          "after": {
+            "title": "Dos gotas de más: pH 10,30",
+            "setting": "25 mL de ácido clorhídrico, 0,1 mol/L; 502 gotas de base, 25,1 mL.",
+            "reads": "OpenStax: después del salto cuenta la base que sobra: pH = 14 + log [OH⁻]. Son 0,01 mmol en 50,1 mL. La tabla del libro da 10,30.",
+            "why": "Comprueba el pH justo después del salto. Cuatro gotas más allá del primer ejemplo es 6,6 mayor."
+          },
+          "vinegar": {
+            "title": "El ácido acético no acaba en 7",
+            "setting": "25 mL de ácido acético, 0,1 mol/L; 500 gotas de base, 25 mL.",
+            "reads": "OpenStax: con tanta base como ácido solo queda acetato, 0,05 mol/L. Le quita H⁺ al agua: [OH⁻]² = (K_w/K_a)·0,05. El libro calcula con pK_a 4,74 y obtiene 8,72.",
+            "why": "Comprueba que el salto del ácido débil queda más arriba. La página toma pK_a 4,756, que da 8,73. Se admite cerca del triple de lo que supone la aproximación del libro."
+          },
+          "half": {
+            "title": "A medio camino: pH 4,76",
+            "setting": "25 mL de ácido acético, 0,1 mol/L; 250 gotas de base, 12,5 mL.",
+            "reads": "OpenStax: la mitad del ácido acético se ha convertido en acetato, hay tanto de uno como de otro y el logaritmo es cero. Wikipedia: pK_a = 4,756.",
+            "why": "Comprueba el tramo llano de la curva. El ácido cede por sí mismo un poco más de H⁺, lo que desplaza el pH 0,0005."
+          },
+          "thin": {
+            "title": "Cien veces más diluido: solo pH 8,00",
+            "setting": "25 mL de ácido clorhídrico, 0,001 mol/L; 501 gotas de base igual de diluida.",
+            "reads": "Wikipedia: con muy poco ácido o base cuentan también los iones del agua. OpenStax: a 25 °C, K_w = 10⁻¹⁴.",
+            "why": "Comprueba lo pequeño que es el salto en disoluciones diluidas: la misma gota sube el pH arriba hasta 10,00. Exacto salvo redondeo.",
+            "step": "Sobra una gota de base, d = 0,001·0,05/50,05 mol/L. El agua añade tantos H⁺ como OH⁻. Si x es todo el OH⁻, [H⁺] = x − d, y x·(x − d) = K_w. Es una ecuación de segundo grado."
+          },
+          "pink": {
+            "title": "Tres cuartas partes rosa con una gota",
+            "setting": "25 mL de ácido clorhídrico, 0,1 mol/L, fenolftaleína; 501 gotas de base.",
+            "reads": "Wikipedia: la fenolftaleína es incolora mientras tiene un H⁺ y rosa sin ninguno; sus pK_a son 9,05 y 9,50. La proporción de las formas sigue al pH.",
+            "why": "Comprueba el color del vaso en la gota 501: el 74 % del colorante es rosa; una gota antes no era casi nada.",
+            "step": "La ecuación de un paso, dos veces seguidas: con un H⁺ hay K₁/h veces tanto colorante como con dos, y sin H⁺, a su vez, K₂/h veces tanto. La parte sin H⁺ es entonces K₁K₂/(h² + K₁h + K₁K₂)."
+          }
+        }
+      },
+      "symbols": {
+        "titration_pH": "lo ácida que es la disolución",
+        "titration_OH": "iones hidróxido",
+        "titration_Kw": "producto iónico del agua, 10⁻¹⁴",
+        "titration_Ka": "constante de acidez del ácido acético, 10⁻⁴·⁷⁵⁶",
+        "titration_c": "concentración de ácido y base al principio",
+        "titration_pKa": "−log₁₀ K_a del ácido acético, 4,756",
+        "titration_A": "acetato",
+        "titration_HA": "ácido acético que aún tiene su H⁺",
+        "titration_x": "iones hidróxido en el vaso",
+        "titration_d": "base que sobra",
+        "titration_f": "parte del colorante que es rosa",
+        "titration_h": "iones de hidrógeno tras la gota 501, 1,001·10⁻¹⁰",
+        "titration_K12": "las dos constantes de acidez de la fenolftaleína, 10⁻⁹·⁰⁵ y 10⁻⁹·⁵⁰"
+      }
+    }
+  }
+}

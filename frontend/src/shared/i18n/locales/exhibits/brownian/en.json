@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "brownian": {
+      "at": {
+        "microscope": "A microscope over a drop of diluted milk. Tiny droplets of fat float in the picture. They do not keep still: they tremble on the spot and slowly wander off, each its own way.",
+        "nothing": "Nothing you could see pushes them. No droplet follows another, and none ever arrives anywhere.",
+        "warm": "In warm milk the droplets tremble harder, and small ones more than big ones."
+      },
+      "view": "The microscope’s field of view: droplets of fat in water, one with its track, a scale bar below",
+      "play": {
+        "title": "Through the microscope",
+        "hint": "The droplets jitter in real time for 20 seconds; one draws its track. “New droplets” takes a new run with other random numbers; the same run jitters the same way every time.",
+        "end": "To the end",
+        "new": "New droplets",
+        "scale": "{{length}} µm",
+        "caption": "Field of view {{field}} µm across, {{drawn}} droplets of {{radius}} µm radius in water at {{celsius}} °C, run {{run}}, to scale. A droplet that leaves the picture comes back in on the other side.",
+        "waiting": "The droplets are waiting. Start the run.",
+        "moving": "The droplets jitter.",
+        "done": "The {{seconds}} seconds are up: a droplet has typically wandered {{spread}} µm, measured along either direction.",
+        "expected": "Dashed: the line 2·D·t. The mean square grows steadily, the distance only with the square root of time: four times as long is twice as far."
+      },
+      "figures": {
+        "time": "Time",
+        "measured": "Measured ⟨x²⟩",
+        "spread": "Typical distance √⟨x²⟩",
+        "diffusion": "Diffusion coefficient D",
+        "viscosity": "Water’s viscosity η",
+        "expected": "Expected 2·D·t"
+      },
+      "chart": {
+        "hint": "⟨x²⟩ over time, averaged over all {{droplets}} droplets of the run and both directions, not only over those in the picture.",
+        "measured": "Measured",
+        "line": "2·D·t",
+        "squares": "Mean squared distance ⟨x²⟩",
+        "time": "Time",
+        "heat_hint": "D for the droplet you set, over the temperature: as it is, and as it would be if only k_B·T grew and the water stayed as thick as at 20 °C.",
+        "full": "D, the water thinning",
+        "heat": "k_B·T alone",
+        "diffusion": "Diffusion coefficient D",
+        "celsius": "Temperature"
+      },
+      "change": {
+        "title": "Droplet and water",
+        "hint": "Another droplet or warmer water. The run starts again with the same random numbers, so you see only what your change changes.",
+        "radius": "Droplet’s radius",
+        "radius_hint": "From 0.2 to 2 µm. A micrometre is a thousandth of a millimetre.",
+        "celsius": "Water’s temperature",
+        "celsius_hint": "From 10 to 90 °C: as far as the table of measured viscosities the formula is checked against.",
+        "status": "D = {{diffusion}} µm²/s: after one second a droplet has typically wandered {{second}} µm, measured along either direction."
+      },
+      "model": {
+        "intro": "Water is made of molecules that never keep still. They strike the droplet from every side, and never equally hard from all sides at once. What is left over is a push in a random direction, again and again: a random walk. In 1905 Einstein worked out where it leads on average.",
+        "squares": "Along any one direction, the mean square of the distance from the start grows steadily with time. The distance itself therefore grows only with the square root of time: four times as long, twice as far.",
+        "diffusion": "The diffusion coefficient: the push of heat, k_B·T, over the brake the water puts on a sphere, 6π·η·r (Stokes). The exhibit’s droplet, 0.5 µm in radius, has D = 0.43 µm²/s in water at 20 °C. It typically wanders 0.93 µm in one second, 4.1 µm in 20 seconds.",
+        "viscosity": "How thick water is depends strongly on its temperature: 1.31 mPa·s at 10 °C, 0.32 mPa·s at 90 °C. The formula of Vogel, Fulcher and Tammann meets the measured values in between to within 0.6 %.",
+        "history": "Robert Brown described the jitter in 1827, looking through a microscope at pollen in water. Jean Perrin confirmed Einstein’s explanation by experiment in 1908; in 1926 he received the Nobel Prize in Physics for his work on the discontinuous structure of matter."
+      },
+      "symbols": {
+        "squares": "mean square of the distance from the start, averaged over many droplets",
+        "x": "distance from the start along one direction",
+        "D": "diffusion coefficient",
+        "t": "time since the start",
+        "kB": "Boltzmann constant, 1.380649·10⁻²³ J/K",
+        "T": "the water’s absolute temperature",
+        "eta": "the water’s viscosity",
+        "r": "the droplet’s radius",
+        "A": "the formula’s constant for water, 0.02939 mPa·s",
+        "B": "the formula’s constant for water, 507.88 K",
+        "C": "the formula’s constant for water, 149.3 K"
+      },
+      "computed": {
+        "system": "No differential equation is stepped here: the page rolls the dice of the random walk itself. Every droplet takes a step every 0.05 s, in x and in y each a random, normally distributed distance.",
+        "step": "One step: the place so far plus a random number ξ times the span of one step, √(2·D·Δt), 0.21 µm for the exhibit’s droplet. So the mean square grows by 2·D·Δt with every step, exactly on average.",
+        "xj": "place after j steps, along one direction",
+        "dt": "time between two pictures, 0.05 s",
+        "xi": "random number from the standard normal distribution: mean 0, variance 1",
+        "random": "The random numbers come in pairs from Marsaglia’s polar method: a point drawn in the square from −1 to 1 until it lies inside the circle of radius 1, then stretched. The points come from a seeded random generator (Mulberry32, on whole numbers of 32 bits). The same seed gives the same droplets in your browser, in the page’s computing core and in its tests; “New droplets” takes the next one. Radius and temperature only stretch the steps: the paths keep their shape.",
+        "measured": "The measurement averages over all N = 500 droplets of the run, in x and in y each, not only over the 40 in the picture. The average scatters about the line 2·D·t, typically by 1/√N of it, here 4.5 %.",
+        "mean": "measured mean square of the distance",
+        "n": "number of droplets in the run",
+        "xy": "distance of droplet i from its start, in x and in y",
+        "error": "standard error of the measured mean",
+        "check": "The page’s tests recompute D with the Boltzmann constant, check the viscosity formula against all six rows of the table, the random numbers for mean 0 and variance 1, and the run against the line. The computing happens in your browser, with the same formulas as in the page’s computing core.",
+        "left_out": "Left out: the droplet’s momentum, since it forgets a push in under a microsecond, even the largest in the coldest water; its slow rise, which goes across the picture towards the cover glass; droplets touching each other or the glass; that milk is thicker than pure water; the depth of focus, through which real droplets drift out of the picture. In the picture a droplet that runs out comes back in on the other side; the measurement counts its whole way."
+      },
+      "sweet": {
+        "root": "The trick: the pushes largely cancel. What carries a droplet to the right carries it back just as randomly later. Only the squares of the steps add up reliably, and so the distance grows with the square root of time. To get twice as far, a droplet needs four times as long.",
+        "after": "After {{seconds}} s",
+        "warm": "Warmer means above all thinner. From 10 to 90 °C, k_B·T grows by only 28 %, but the water’s viscosity becomes 4.1 times smaller: D becomes 5.3 times as large. And the smallest droplet, 0.2 µm, has ten times the D of the largest, 2 µm; it gets √10 = 3.2 times as far."
+      }
+    },
+    "checks": {
+      "cases": {
+        "brownian": {
+          "viscosity": {
+            "title": "Water at 20 °C",
+            "setting": "A droplet of 0.5 µm in water at 20 °C.",
+            "reads": "The formula of Vogel, Fulcher and Tammann, η = A·e^(B/(T − C)), is to meet what was measured: 1.0016 mPa·s at 20 °C.",
+            "why": "Checks the viscosity the page computes with: the formula gives 1.0035 mPa·s, 0.19 % more. Allowed is 0.6 %, the most the formula strays from the table between 10 and 90 °C (0.57 % at 90 °C)."
+          },
+          "stokes_einstein": {
+            "title": "The exhibit’s droplet",
+            "setting": "Radius 0.5 µm, water at 20 °C.",
+            "reads": "D = k_B·T/(6π·η·r) with the measured viscosity 1.0016 mPa·s: 0.4288 µm²/s.",
+            "why": "Checks the diffusion coefficient that sets everything the picture shows: the page computes 0.4279 µm²/s, 0.19 % less, as much as its viscosity is too high."
+          },
+          "warm": {
+            "title": "Warm water",
+            "setting": "Radius 0.5 µm, water at 70 °C against 20 °C.",
+            "reads": "With the measured viscosities, 0.40355 and 1.0016 mPa·s, D at 70 °C is (343.15/293.15)·(1.0016/0.40355) = 2.905 times its value at 20 °C.",
+            "why": "Checks that warmth acts mostly through the viscosity: the temperature alone would give only 1.17 times. The page computes 2.910; allowed is 1.2 %, the 0.6 % of two viscosities."
+          },
+          "small": {
+            "title": "Small against large",
+            "setting": "Radius 0.2 µm against 2 µm, water at 20 °C.",
+            "reads": "D is inversely proportional to the radius: the smallest droplet has ten times the largest’s.",
+            "why": "Checks the radius in the formula: a slip that took r² or √r would give 100 or 3.16 instead of 10."
+          },
+          "run": {
+            "title": "The exhibit’s run",
+            "setting": "Radius 0.5 µm, 20 °C, 500 droplets, 20 s, seed 1905.",
+            "reads": "Expected is ⟨x²⟩ = 2·D·t = 2 · 0.4288 µm²/s · 20 s = 17.15 µm², with D from the measured viscosity.",
+            "why": "Checks the droplets the page sets jittering: their ⟨x²⟩ after 20 s is 17.27 µm², 0.7 % above the line. Allowed are three standard errors, 13.4 %. A random generator with the wrong variance or a step with the wrong factor would fail here.",
+            "step": "The source gives ⟨x²⟩ = 2·D·t. Each of the 2N squares x² and y² of N droplets is 2·D·t times a chi-squared number of one degree of freedom, with mean 1 and variance 2. Their average therefore has the variance 2/(2N) and the standard error 1/√N of the line, 4.47 % for 500 droplets. A run lies further off than three standard errors only about three times in a thousand: allowed is 3/√500 = 13.4 %."
+          }
+        }
+      },
+      "symbols": {
+        "brownian_eta": "the water’s viscosity",
+        "brownian_a": "the formula’s constant for water, 0.02939 mPa·s",
+        "brownian_b": "the formula’s constant for water, 507.88 K",
+        "brownian_c": "the formula’s constant for water, 149.3 K",
+        "brownian_temperature": "the water’s absolute temperature",
+        "brownian_diffusion": "diffusion coefficient",
+        "brownian_boltzmann": "Boltzmann constant",
+        "brownian_radius": "the droplet’s radius",
+        "brownian_small": "radius of the smallest droplet, 0.2 µm",
+        "brownian_large": "radius of the largest droplet, 2 µm",
+        "brownian_diffusion_at": "diffusion coefficient at 70 °C and at 20 °C",
+        "brownian_temperature_at": "absolute temperature, 343.15 K and 293.15 K",
+        "brownian_eta_at": "measured viscosity at 20 °C and at 70 °C",
+        "brownian_measured": "measured mean square of the distance after the time t",
+        "brownian_droplets": "number of droplets in the run",
+        "brownian_xy": "distance of droplet i from its start, in x and in y",
+        "brownian_time": "time since the start",
+        "brownian_error": "standard error of the measured mean"
+      }
+    }
+  }
+}

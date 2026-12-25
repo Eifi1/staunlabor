@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "soda": {
+      "at": {
+        "shut": "Une bouteille de boisson gazeuse est là, bien fermée. On n’y voit aucune bulle.",
+        "open": "Un tour de bouchon : ça siffle, et des bulles montent de partout. Un litre avec 7 g de dioxyde de carbone contient 3,8 litres de gaz.",
+        "try": "Ouvrez et refermez le bouchon, chauffez la bouteille, buvez-en la moitié ou mettez-y un bonbon à la menthe. Tout est calculé, pour de l’eau avec du dioxyde de carbone. La vitesse à laquelle le gaz s’échappe est ajustée à des mesures ou supposée."
+      },
+      "view_scene": "Une bouteille avec un manomètre, le dioxyde de carbone y figure en points ; à côté, un creux de la paroi, très agrandi, d’où une bulle peut grandir",
+      "view_course": "Le dioxyde de carbone dissous au cours du temps après l’ouverture",
+      "view_trick": "Combien de dioxyde de carbone l’eau retient selon la pression, à 5, 20 et 40 °C",
+      "scene": {
+        "gauge": "pression interne",
+        "closed": "fermée",
+        "after_h": "après {{t}} heures",
+        "after_min": "après {{t}} minutes",
+        "zoom_scratch": "rayure du verre, agrandie",
+        "zoom_mint": "creux du bonbon, agrandi",
+        "zoom_still": "verre lisse, agrandi",
+        "critical": "croissance dès {{r}} µm",
+        "shut": "la pression la retient",
+        "none": "pas de creux, pas de bulle",
+        "grows": "la bulle grandit",
+        "small": "trop petit : pas de bulle"
+      },
+      "chart": {
+        "axis_h": "heures",
+        "axis_min": "minutes",
+        "stops": "plus de bulles à partir d’ici",
+        "taste": "éventé à partir d’ici",
+        "caption": "La quantité de dioxyde de carbone dissoute dans un litre après l’ouverture. En pointillé la prévision, en trait plein ce qui est déjà passé."
+      },
+      "trick": {
+        "axis": "pression du dioxyde de carbone en bar",
+        "outside": "une atmosphère",
+        "caption": "Ce que l’eau retient à 5, 20 et 40 °C. À l’horizontale, les 7 g d’une boisson, en bas la pression qu’il leur faut. Sous une atmosphère, il reste 2,7, 1,7 et 1,1 g."
+      },
+      "play": {
+        "title": "Un tour de bouchon",
+        "hint": "Le bouton ouvre et ferme le bouchon. Un passage entier dure douze secondes : selon les creux, ce sont cinq minutes, une heure ou douze heures.",
+        "open": "Ouvrir",
+        "shut": "Fermer",
+        "germs": "Creux d’où grandissent les bulles",
+        "kinds": {
+          "scratch": "Fines rayures",
+          "mint": "Bonbon à la menthe",
+          "still": "Aucun"
+        },
+        "caption": "À gauche la bouteille : les points sont du dioxyde de carbone, aussi serrés que calculé, dans la boisson et au-dessus. À droite la paroi, très agrandie, avec du gaz piégé ; en tirets, la plus petite bulle qui peut grandir.",
+        "celsius": "Température",
+        "celsius_hint": "Avec 7 g, une bouteille neuve est à 2,6 bar à 5 °C et à 6,8 à 45 °C.",
+        "grams": "Dioxyde de carbone dans un litre",
+        "grams_hint": "Le cola en a 7 à 8 g environ. Après chaque tour de bouchon, le curseur indique ce qui était alors dissous.",
+        "litres": "Boisson dans la bouteille",
+        "litres_hint": "Neuve, elle contient un litre, avec 40 mL de gaz au-dessus. Pour boire, on ouvre la bouteille et on la referme aussitôt.",
+        "gauge_tile": "Pression dans la bouteille",
+        "left_tile": "Dissous",
+        "holds_tile": "Sous une atmosphère de ce gaz, l’eau retient",
+        "gas_tile": "Dioxyde de carbone dans la bouteille, en gaz",
+        "critical_tile": "Des bulles grandissent dans les creux dès",
+        "no_critical": "aucune ne grandit",
+        "neck_tile": "Part du gaz au-dessus de la boisson",
+        "stops_tile": "Les bulles cessent après",
+        "no_bubbles": "pas de bulles",
+        "still_shut": "encore fermée",
+        "status": {
+          "shut": "Le gaz du goulot appuie avec {{bar}} bar et retient {{left}} g de dioxyde de carbone dans chaque litre. Aucune bulle ne peut grandir.",
+          "again": "Refermée. À l’équilibre, {{neck}} % du gaz qui reste sont au-dessus de la boisson, {{left}} g/L sont dissous et il y a {{bar}} bar à l’intérieur. Dès que cette pression s’est établie, plus aucune bulle ne grandit.",
+          "bubbles": "Pour retenir {{left}} g dans chaque litre, il faudrait {{needs}} bar, et dehors il y a 1 bar. Des bulles grandissent dans les creux de plus de {{critical}} µm, et ceux d’ici ont {{size}} µm.",
+          "silent": "Il reste {{left}} g/L dissous, mais aucune bulle ne grandit : des creux de {{size}} µm sont maintenant trop petits. Le gaz ne sort plus que par la surface.",
+          "still": "Sans creux, aucune bulle ne grandit. Il reste {{left}} g/L dissous, et le gaz ne sort que par la surface.",
+          "flat": "Éventé : il ne reste que {{left}} g/L dissous. Dans le vin mousseux, il faut 1,2 g/L pour sentir un picotement."
+        }
+      },
+      "model": {
+        "intro": "Sans cesse, des molécules passent du gaz dans l’eau et d’autres en reviennent. Si la bouteille est fermée depuis assez longtemps, il y en a autant dans les deux sens. La pression du goulot et la quantité dissoute vont alors ensemble.",
+        "henry": "L’eau retient d’autant plus d’un gaz que ce gaz appuie fort sur elle, et d’autant moins qu’elle est chaude. C’est la loi de William Henry.",
+        "henry_numbers": "À 25 °C, un litre d’eau absorbe 0,0336 mol par bar, à 0 °C un peu plus du double. Une bouteille neuve avec 7 g dans chaque litre est donc à 4,0 bar à 20 °C. Dans des bouteilles de soda, Tom Kuntzleman et Andrea Sturgis ont mesuré le plus souvent 2,7 à 4,7 bar.",
+        "germ": "La peau d’une bulle la resserre, d’autant plus fort que la bulle est petite. Le gaz de la boisson doit l’emporter sur cette peau et sur l’air du dehors. Seules les bulles de rayon supérieur à r_k grandissent, les plus petites disparaissent. Dans la formule, les pressions sont en pascals : 1 bar vaut 100 000 Pa.",
+        "germ_numbers": "Juste après l’ouverture, cela fait 0,5 µm, un demi-millième de millimètre. Au milieu de l’eau, une bulle aussi grande ne se forme presque jamais d’elle-même. Les bulles grandissent donc là où du gaz est déjà piégé : dans de fines rayures, dans la poussière et les fibres ou dans les creux d’un bonbon à la menthe.",
+        "stop": "Retournée, la même formule dit combien de gaz reste dissous quand des creux de rayon r ne donnent plus de bulles.",
+        "stop_numbers": "À 20 °C, des rayures de 5 µm laissent 2,2 g/L, un tiers. Dans ce modèle, on y arrive après 36 minutes, à un rythme ajusté à du champagne. Le bonbon a fini en 4 minutes, mais avec des creux de 1,8 µm il s’arrête déjà à 3,0 g/L. Le reste ne sort que par la surface. Si la boisson se réchauffe, les bulles reviennent.",
+        "nyos": "Un lac aussi peut retenir du gaz de cette façon. Au fond du lac Nyos, au Cameroun, du dioxyde de carbone venu du sous-sol se dissout, et la pression de l’eau l’y retient. Le 21 août 1986, il est sorti d’un coup et a asphyxié beaucoup de gens et d’animaux dans les villages des environs. Aujourd’hui, des tuyaux laissent partir le gaz peu à peu."
+      },
+      "computed": {
+        "shut": "Ici, la bouteille fermée est toujours en équilibre : son gaz se partage entre la boisson et l’espace au-dessus.",
+        "sealed": "Ce qui est dans la boisson suit la loi de Henry, ce qui est au-dessus la loi des gaz, et ensemble cela fait n moles. Dans une bouteille refermée, une atmosphère d’air s’ajoute à p.",
+        "half": "C’est pourquoi la bouteille à moitié vide s’évente. Ouvrez-en une avec 7 g, buvez-en la moitié et refermez-la aussitôt : 54 % du gaz restant se trouvent alors au-dessus de la boisson, et au lieu de 6,7 il reste 3,1 g/L dissous. Dans la bouteille pleine, ce serait 6,4.",
+        "way_out": "Le premier terme, ce sont les bulles ; il disparaît dès que c passe sous c*. Le second, c’est la surface ; elle laisse sortir du gaz jusqu’à ce qu’il n’en reste presque plus.",
+        "pace": "Les deux termes s’éteignent comme une désintégration, et la solution est une formule sans petits pas. Le rythme des rayures est ajusté à du champagne dans un verre haut, qui est passé de 7,4 à 3 g/L en 15 minutes. Cette mesure ne vérifie donc rien. Le rythme du bonbon est mesuré, avec un seul bonbon dans un demi-litre et près de la limite ; une boisson forte mousse plus vite. Pour une bouteille au repos, nous n’avons trouvé aucune mesure. On suppose qu’elle perd la moitié en quatre heures. Elle est alors éventée après dix heures.",
+        "left_out": "Sont laissés de côté le sucre, l’acide et l’alcool, qui changent k, la mousse et la croissance des bulles pendant leur montée. La chaleur change aussi le rythme. Une bouteille fermée qu’on ne secoue pas met longtemps à atteindre l’équilibre, et à travers le plastique du gaz se perd en quelques mois. Une petite partie du gaz devient de l’acide carbonique."
+      },
+      "sweet": {
+        "where": "Le gaz était dans la boisson elle-même. Ses molécules nagent une à une entre celles de l’eau, et une molécule seule ne se voit pas. Le goulot de la bouteille neuve n’en contient que 4 %, mais par sa pression ce peu de gaz retient tout le reste.",
+        "pressure": "Pour que 7 g restent dissous dans un litre à 20 °C, il faut 4,2 bar de dioxyde de carbone. Après l’ouverture, seul l’air appuie, avec une atmosphère. Dans une bulle à cette pression, le gaz ne retient que 1,7 g dans le litre. Tout ce qui dépasse veut sortir en bulles.",
+        "germ": "Cela ne peut pas se faire d’un coup. Une bulle a besoin d’un creux où du gaz est déjà piégé, et il y en a peu. C’est pourquoi, dans ce modèle, la boisson pétille encore après une demi-heure, et pourquoi elle mousse aussitôt avec un bonbon à la menthe : sa surface rugueuse compte des centaines de milliers de ces creux."
+      },
+      "symbols": {
+        "c": "dioxyde de carbone dissous",
+        "M": "masse d’une mole de dioxyde de carbone, 44,01",
+        "k": "combien l’eau dissout ce gaz, 0,0336 à 25 °C",
+        "T": "température depuis le zéro absolu",
+        "p": "pression du dioxyde de carbone au-dessus de la boisson",
+        "rk": "plus petit rayon auquel une bulle grandit",
+        "gamma": "tension superficielle de l’eau, 0,072",
+        "p0": "pression de l’air au-dehors, 101 325",
+        "cs": "dioxyde de carbone dissous auquel les bulles cessent",
+        "r": "rayon du creux",
+        "n": "dioxyde de carbone dans toute la bouteille",
+        "V": "boisson dans la bouteille",
+        "VH": "espace au-dessus de la boisson, 0,04 pour la bouteille neuve",
+        "R": "constante des gaz, 0,08314",
+        "t": "temps depuis l’ouverture",
+        "kb": "rythme des bulles",
+        "ks": "rythme de la surface",
+        "ca": "ce que l’air retient dans l’eau, moins de 0,001"
+      }
+    },
+    "checks": {
+      "cases": {
+        "soda": {
+          "held": {
+            "title": "4 bar retiennent environ 6 g",
+            "setting": "Une bouteille neuve à 25 °C, à 4 bar.",
+            "reads": "Kuntzleman et Kuntzleman : 0,0336 mol par kilogramme et par bar, fois 4 bar, fois 44,01 g/mol. Ils arrondissent à 6 g.",
+            "why": "Vérifie la loi de Henry avec le nombre qu’utilise aussi la page. C’est donc le calcul qui est vérifié, pas la constante."
+          },
+          "cold": {
+            "title": "L’eau froide retient davantage",
+            "setting": "Une bouteille neuve à 5 °C ; on compare ce qu’un litre retient par bar.",
+            "reads": "Le recueil de Rolf Sander : 0,034 mol par litre et par bar à 25 °C, avec 2400 K pour la température.",
+            "why": "Vérifie la constante et sa température avec un autre recueil. La page est 1,5 % plus bas."
+          },
+          "table": {
+            "title": "Le tableau des embouteilleurs : 3,72 atm",
+            "setting": "Une bouteille neuve à 10 °C avec 8,57 g/L dissous.",
+            "reads": "Tableau de l’université de Floride : à 10 °C, 3,72 atm dissolvent 4,37 volumes de gaz, de 1,96 g/L chacun.",
+            "why": "Vérifie la pression dans la bouteille avec le tableau qui sert à gazéifier les boissons. La page est 1,4 % plus haut."
+          },
+          "germ": {
+            "title": "Le plus petit creux : un demi-micromètre",
+            "setting": "Tout juste ouverte, 6 g/L dissous, 25 °C.",
+            "reads": "Kuntzleman et Kuntzleman estiment 0,5 µm pour les mêmes valeurs.",
+            "why": "Vérifie le plus petit rayon auquel une bulle grandit. La page calcule 0,47 µm, la source arrondit."
+          },
+          "candy": {
+            "title": "Où le bonbon s’arrête",
+            "setting": "Un bonbon à la menthe dans un demi-litre d’eau avec 4,8 g/L à 20 °C, après une minute.",
+            "reads": "Mesuré en cinq essais : sous 3,2 ± 0,4 g/L, il ne vient presque plus de bulles. Les creux mesurent donc 1,8 ± 0,7 µm.",
+            "why": "Vérifie la limite avec une mesure. Les chercheurs ont calculé la taille des creux à partir de cette limite ; on vérifie donc si la formule et les constantes s’accordent. La page calcule 3,05."
+          },
+          "half": {
+            "title": "À moitié vide et refermée",
+            "setting": "Un demi-litre avec 6,7 g/L, fermé à 20 °C ; au-dessus, 0,54 litre.",
+            "reads": "Liger-Belair et Cilindre : dans la bouteille fermée, la quantité de gaz reste la même et se partage entre la boisson et l’espace au-dessus. Une atmosphère d’air s’y ajoute.",
+            "why": "Vérifie la pression dans la bouteille refermée. La source donne le système d’équations, le nombre est calculé ici.",
+            "step": "Pour chaque litre de boisson, il y a 6,7/44,01 mol. Par bar de pression, la boisson absorbe 0,0382 mol et l’espace au-dessus 0,54/(0,5·24,37) mol. La division donne la pression du gaz."
+          }
+        }
+      },
+      "symbols": {
+        "soda_c": "dioxyde de carbone dissous",
+        "soda_k": "ce qu’un litre absorbe par bar, à 5 °C",
+        "soda_p": "pression du dioxyde de carbone",
+        "soda_rk": "plus petit rayon auquel une bulle grandit",
+        "soda_cs": "dioxyde de carbone dissous auquel les bulles cessent",
+        "soda_pi": "pression dans la bouteille, avec l’air"
+      }
+    }
+  }
+}
